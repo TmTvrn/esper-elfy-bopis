@@ -1064,6 +1064,358 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
  // GOO SLUICE: Mondomold feature island (#62), now in the west outfall room of the Sluice (art-goo2 moved it)
  GROUP='curio0';ctx.group(GROUP)
  // ======================================================================================================================
+ // The live casting demonstration fits OVER the existing Nightsilk sump and last stretch of trough.
+ // Keep the original crest, drop and chrome spiral in art-goo. u goes south along the trough,
+ // v west toward the spectator. The crossing plate begins at u=2.25, the wet well ends at v=±.65.
+ {
+  const base=frame(-31.07,0,34.3,PI), tau=PI*2, rand=rng(6207)
+  const ink=0x100b23,black=0x09061a,petrol=0x15345b,grape=0x4d3467,slate=0x556181,
+    teal=0x118991,mint=0x61ffeb,blue=0x007cff,ice=0xd2fbff,silver=0x9bb2d1,cream=0xffe5a5,
+    orange=0xff7b20,honey=0xffc724,peach=0xffb064,coral=0xed405b,pink=0xff1688,
+    lime=0xd7ff1b,violet=0x6937c2,lilac=0xb673ff,white=0xfffdf7
+  // All opaque facets share a single material. Subtle variation around the cross section
+  // and a separate tint per ring give each cast a highlight, a lit edge and a deep underside.
+  const solid={pos:[],rgb:[]},glass={pos:[],rgb:[]},colours=new Map()
+  let batch=solid
+  const vert=(p,c,k=1)=>{
+   if(!colours.has(c))colours.set(c,new T.Color(c))
+   const t=colours.get(c)
+   batch.pos.push(...p);batch.rgb.push(t.r*k,t.g*k,t.b*k)
+  }
+  const tri=(a,b,c,A,B=A,C=A,k=1)=>{vert(a,A,k);vert(b,B,k);vert(c,C,k)}
+  const quad=(a,b,c,d,A,B=A,C=B,D=A,k=1)=>{tri(a,b,c,A,B,C,k);tri(c,d,a,C,D,A,k)}
+  const loop=(n,pt)=>Array.from({length:n},(_,i)=>pt(i*tau/n,i))
+  const disc=(p,r,c)=>r.forEach((a,i)=>tri(p,a,r[(i+1)%r.length],c))
+  const band=(r,s,A,B=A,facets=false)=>r.forEach((a,i)=>{
+   const j=(i+1)%r.length,k=facets ? .71+.22*cos((i+.5)*tau/r.length-1.7)+.07*sin(i*4) : 1
+   quad(a,r[j],s[j],s[i],A,A,B,B,k)
+  })
+  const eyePlane=(x,y,z,a=0,b=0)=>(u,h,d=0)=>{
+   const l=h*sin(b)+d*cos(b)
+   return [x+u*cos(a)+l*sin(a),y+h*cos(b)-d*sin(b),z-u*sin(a)+l*cos(a)]
+  }
+  const table=(x,y,z)=>(u,h,d=0)=>[x+u,y+d,z-h]
+  const oval=(f,w,h,z=0,n=12)=>loop(n,t=>f(w*cos(t),h*sin(t),z))
+  const rect=(f,w,h,z,r)=>[[-w+r,-h],[w-r,-h],[w,-h+r],[w,h-r],[w-r,h],[-w+r,h],[-w,h-r],[-w,-h+r]].map(([u,v])=>f(u,v,z))
+  const panel=(f,w,h,z,r,C,K,C2=C)=>{
+   const a=rect(f,w,h,0,r),b=rect(f,w,h,z-.006,r),d=rect(f,w-.006,h-.006,z,r)
+   band(a,b,K,C,true);band(b,d,C2);disc(f(0,0,z),d,C)
+  }
+  const lathe=(f,rings,n=12,cover=true)=>{
+   let a
+   for(const [z,r,h,c] of rings){
+    const b=oval(f,r,h,z,n)
+    if(a)band(a.pts,b,a.c,c,true)
+    else if(cover)disc(f(0,0,z),b,c)
+    a={pts:b,c}
+   }
+   if(cover)disc(f(0,0,rings.at(-1)[0]),a.pts,a.c)
+  }
+  const egg=(p,x,y,z,C,H=C,K=C,n=8)=>{
+   if(n<=5){
+    const f=table(...p),rim=oval(f,x,z,0,n)
+    for(let i=0;i<n;i++){
+     const a=rim[i],b=rim[(i+1)%n]
+     tri(f(0,0,y),a,b,H,C,C);tri(f(0,0,-y),a,b,K,C,C)
+    }
+    return
+   }
+   const f=table(...p),a=oval(f,x*.83,z*.83,-y*.55,n),b=oval(f,x,z,y*.09,n),d=oval(f,x*.69,z*.69,y*.76,n)
+   disc(f(0,0,-y),a,K);band(a,b,K,C,true);band(b,d,C,H,true);disc(f(0,0,y),d,H)
+  }
+  // Parallel-transported polygon sections for tapered fingers, flexible pipes, curls and resin.
+  const sweep=(pts,n=7,twist=0,paint=null)=>{
+   const path=pts.map(p=>new T.Vector3(...p.slice(0,3)))
+   let prev,axis
+   path.forEach((p,i)=>{
+    const dir=path[Math.min(path.length-1,i+1)].clone().sub(path[Math.max(0,i-1)]).normalize()
+    axis??=Math.abs(dir.z)>.85?new T.Vector3(1,0,0):new T.Vector3(0,0,1)
+    axis.addScaledVector(dir,-axis.dot(dir)).normalize()
+    const cross=new T.Vector3().crossVectors(dir,axis),r=pts[i][3],C=pts[i][4]
+    const next=loop(n,t=>p.clone().addScaledVector(axis,r*cos(t+i*twist)).addScaledVector(cross,r*sin(t+i*twist)).toArray())
+    if(!prev||i===path.length-1)disc(p.toArray(),next,C)
+    if(prev){
+     if(paint)prev.forEach((a,k)=>{
+      const j=(k+1)%n,[A,B]=paint(k,i)
+      quad(a,prev[j],next[j],next[k],A,B,B,A)
+     })
+     else band(prev,next,pts[i-1][4],C,true)
+    }
+    prev=next
+   })
+  }
+  const rod=(a,b,r,C,H=C,r2=r,n=6)=>sweep([[...a,r,C],[...b,r2,H]],n)
+  const coil=(f,r,w,C,z=0,turns=1.48)=>{
+   sweep(Array.from({length:19},(_,i)=>{
+    const t=i/18,a=turns*t*tau-PI/2,R=r*(1-.87*t)
+    return [...f(R*cos(a),R*sin(a),z+t*w*.6),i===18?w*.78:w,C]
+   }),5)
+  }
+  const candy=[[pink,0xffafcc],[lime,0xffffa8],[blue,mint]]
+  const resin=(pts,twist=.55)=>sweep(pts,9,twist,k=>{
+   const [A,B]=candy[Math.floor(k/3)]
+   return k%3===0?[B,A]:k%3===1?[A,A]:[A,B]
+  })
+
+  // Faceted iron jacket on the twelve existing faces, with the name on the face nearest the bend.
+  // The chrome inlay at radius .80 and every part of the standing wave remain exposed.
+  const top=table(0,0,0), bezel=1.7*cos(PI/12)
+  for(let i=0;i<12;i++){
+   const a=(i+.5)*PI/6,side=eyePlane((bezel+.003)*sin(a),.204,(bezel+.003)*cos(a),a)
+   const deck=(u,v,y)=>side(u,y-.204,v-bezel-.003)
+   const light=[0x726079,0x90496c,0x433357,0x33596c][i%4]
+   quad(side(-.423,-.18),side(.423,-.18),side(.423,.176),side(-.423,.176),ink,ink,light,grape)
+   for(const h of [-.14,.15])quad(side(-.417,h,.003),side(.417,h,.003),side(.417,h+.024,.003),side(-.417,h+.024,.003),black,black,light,slate)
+   const outer=bezel+.003
+   quad(deck(-.423,outer,.381),deck(.423,outer,.381),deck(.268,1,.382),deck(-.268,1,.382),light,petrol,ink,grape)
+   for(const s of [-1,1]){
+    const q=side(s*.338,.099,.001)
+    egg(q,.022,.022,.022,silver,cream,petrol,5)
+   }
+   for(let j=0;j<9;j++){
+    const x=rand()*.75-.375,y=rand()*.29-.145
+    tri(side(x,y,.004),side(x+.008,y+.014,.004),side(x+.013+rand()*.027,y+.003,.004),j%2?orange:slate)
+   }
+   if(i===1){
+    const p=side(-.055,.008,.024)
+    const plaque=eyePlane(...p,a)
+    panel(plaque,.338,.106,.015,.027,0xffdfaa,0x753960,cream)
+    for(let j=0;j<23;j++){
+     const x=rand()*.60-.3,s=j%2?-1:1
+     tri(plaque(x,s*.097,.016),plaque(x+.013,s*(.088-rand()*.01),.016),plaque(x+.027,s*.103,.016),0xab6e69)
+    }
+    frame(...base.at(...side(-.055,.01,.042)),PI+a).plate('mondoword',760,170,mondoWord,0,0,0,.65,.19)
+    const stamp=eyePlane(...side(.332,.017,.025),a)
+    lathe(stamp,[[0,.09,.09,black],[.024,.091,.091,teal],[.031,.083,.083,0x034557]])
+    coil(stamp,.068,.018,mint,.04)
+    sweep([[...stamp(0,-.071,.04),.021,teal],[...stamp(-.06,-.08,.045),.022,pink],[...stamp(-.091,-.065,.055),.022,pink],[...stamp(-.15,-.099,.067),.02,pink],[...stamp(-.137,-.135,.07),.015,coral]])
+   }else if(i===0){
+    panel(side,.34,.143,.012,.033,ink,black,slate)
+    for(const k of [-1,0,1]){
+     const point=(y,d=.012)=>side(k*.157,y,d)
+     const [A,B]=candy[k+1]
+     const pot=(x,h,y)=>side(k*.157+x,y,.012-.65*h)
+     lathe(pot,[[-.128,.064,.064,black],[-.101,.073,.073,silver],[-.085,.062,.062,A],[.082,.062,.062,B],[.094,.074,.074,slate],[.128,.064,.064,ice]],9)
+     for(let j=0;j<2;j++){
+      const arc=t=>pot(.063*cos(t),.063*sin(t),-.086+.08*j+.075*t/PI)
+      for(let s=0;s<7;s++){
+       const m=arc(-s*PI/7),n=arc(-(s+1)*PI/7)
+       m[1]+=.074;n[1]+=.074
+       quad(m,n,[n[0],n[1]+.019,n[2]],[m[0],m[1]+.019,m[2]],A,A,B,B)
+      }
+     }
+     rod(point(-.07,.054),point(.078,.054),.006,white,ice,.004,4)
+    }
+   }else if(i!==2){
+    for(let j=-2;j<=2;j++)quad(side(j*.115-.038,-.05,.006),side(j*.115+.017,-.05,.006),side(j*.115+.039,.05,.006),side(j*.115-.017,.05,.006),ink,ink,j===0?mint:teal,petrol)
+   }
+  }
+  // Segmented turbine and pins. The floor of the wet ring darkens under its raised inner edge.
+  const ring=(r,h,n=36)=>oval(top,r,r,h,n)
+  band(ring(.78,.417),ring(1.143,.388),0x6df4ff,ink)
+  band(ring(.831,.452),ring(.84,.518),0x45276b,mint,true)
+  band(ring(.839,.519),ring(.866,.539),ice,0x1578c8,true)
+  band(ring(.866,.539),ring(1.038,.54),black,slate,true)
+  for(let i=0;i<16;i++){
+   const a=i*PI/8,point=(t,r,y)=>[r*sin(a+t),y,r*cos(a+t)]
+   const enamel=i%3===1?0x17bfb0:0x107e96
+   for(let j=0;j<3;j++){
+    const t=-.188+j*.125,u=t+.125
+    quad(point(t,1.041,.391),point(u,1.041,.391),point(u,1.041,.532),point(t,1.041,.532),ink,grape,enamel,teal)
+    quad(point(t,1.041,.532),point(u,1.041,.532),point(u,1.022,.565),point(t,1.022,.565),teal,enamel,mint,enamel)
+    quad(point(t,1.022,.565),point(u,1.022,.565),point(u,.872,.565),point(t,.872,.565),enamel,teal,silver,i%2?mint:cream)
+    quad(point(t,.872,.565),point(u,.872,.565),point(u,.865,.532),point(t,.865,.532),silver,ice,violet,ink)
+    if(i%2===0)quad(point(t+.014,1.045,.444),point(u-.014,1.045,.444),point(u-.014,1.045,.501),point(t+.014,1.045,.501),orange,honey,white,cream)
+   }
+   egg(point(.125,.948,.567),.028,.019,.028,honey,cream,orange,5)
+   if(i%4===1){
+    const f=table(...point(0,1.122,.384))
+    lathe(f,[[0,.142,.142,black],[.027,.135,.135,silver],[.053,.11,.11,ink],[.107,.108,.108,grape],[.12,.074,.074,black],[.13,.094,.094,orange],[.21,.095,.095,orange],[.227,.076,.076,honey]],10)
+    for(let j=0;j<8;j++){
+     const t=j*PI/4
+     rod(f(.094*cos(t),.094*sin(t),.137),f(.094*cos(t),.094*sin(t),.209),.012,0xbd4929,honey,.01,4)
+    }
+    egg(f(0,0,.229),.045,.008,.045,coral,cream,orange,6)
+   }
+  }
+  for(let i=0;i<3;i++){
+   const t=i*2.1,r=.465+i*.112
+   const at=(a,k)=>[r*sin(a),.456+k,r*cos(a)]
+   for(let j=0;j<8;j++){
+    const a=t+j*.186,b=a+.186
+    const tip=at(b,.026*sin(PI*(j+1)/8))
+    if(j<7)tri(at(a,0),at(b,0),tip,ink,ink,[pink,mint,cream][i])
+    if(j>0)tri(at(a,0),tip,at(a,.026*sin(PI*j/8)),ink,[pink,mint,cream][i],lilac)
+   }
+  }
+  for(let i=0;i<3;i++){
+   const z=.14+i*.179,x=Math.sqrt(1.03-z*z)
+   sweep([[x,.48,z,.072,ink],[x+.075,.52,z,.072,slate],[x+.155,.577,z,.068,ink],[1.171,.524,z,.073,petrol]],8)
+   resin([[x,.51,z,.049,pink],[x+.085,.564,z,.045,blue],[x+.144,.593,z,.045,lime],[1.171,.557,z,.047,pink]],.22)
+  }
+  // Three shoe-mounted dies, low enough for the tabletop demo. Silicone liner has a
+  // matching negative with three feet and the twin sprue channels. Last lid is propped open.
+  panel(table(1.581,.414,.213),.657,.425,.143,.055,slate,ink,silver)
+  for(const k of [-1,1]){
+   rod([.956,.56,.213+k*.399],[2.212,.56,.213+k*.399],.016,mint,ice)
+   for(let i=0;i<3;i++){
+    const x=1.155+i*.428
+    rod([x-.12,.583,.212+k*.375],[x+.12,.583,.212+k*.375],.036,silver,cream,.036,8)
+    rod([x-.025,.583,.212+k*.375],[x+.025,.583,.212+k*.375],.039,grape,slate)
+   }
+  }
+  const die=(f,colour,fill)=>{
+   panel(f,.206,.337,.055,.071,ink,black,colour)
+   const a=oval(f,.178,.303,.057,24),b=oval(f,.159,.277,.071,24)
+   band(a,b,colour,colour,true)
+   const socket=loop(24,t=>{
+    const w=1+.14*cos(5*t+.6)-.12*sin(t)
+    return f(.117*w*cos(t),.186*w*sin(t),.082)
+   })
+   const bed=socket.map(p=>p.map((x,k)=>x+(f(0,0,.058)[k]-f(0,0,.082)[k])))
+   band(b,socket,0x095466,0x28c5b7,true)
+   band(socket,bed,teal,ink,true)
+   disc(f(0,0,.063),bed,fill)
+  }
+  const faceEye=(f,r)=>{
+   lathe(f,[[0,r,r,ink],[r*.16,r*.9,r*.9,0x86a401],[r*.48,r*.76,r*.75,lime],[r*.57,r*.54,r*.54,0xfff852]],12)
+   const pupil=oval(f,r*.46,r*.48,r*.59,10)
+   disc(f(0,0,r*.65),pupil,black)
+   egg(f(-r*.19,r*.21,r*.651),r*.16,r*.17,r*.095,white,white,ice,5)
+  }
+  const lid=eyePlane(2.011,.733,-.16,0,-.27)
+  die((x,y,z)=>lid(x*.98,y*.58,z),mint,0x052032)
+  for(let i=0;i<3;i++){
+   const x=1.155+i*.428,f=table(x,.559,.216),c=[lilac,pink,lime][i]
+   die(f,c,i===2?pink:0x063244)
+   const g=eyePlane(x,.649,.233,-.26,-.12)
+   if(i===1){
+    // The A-body, its upper seam and the three-part crest correspond to the rear kit display.
+    lathe(table(x,.643,.232),[[0,.123,.094,0xaa2c34],[.064,.143,.109,orange],[.073,.142,.108,0xb4303f],[.077,.142,.108,orange],[.18,.102,.081,honey],[.219,.055,.052,orange]],11)
+    for(const k of [-1,0,1]){
+     const p=g(k*.082,.028,.067-(k===0?0:.022))
+     egg(p,.048,.045,.057,orange,honey,coral)
+     egg(g(k*.082,.016,.116-(k===0?0:.022)),.017,.018,.018,cream,white,honey,5)
+     const end=g(k*.077,.256-.022*Math.abs(k),-.025)
+     rod(g(k*.026,.2,-.021),end,.016,violet,blue,.033)
+     egg(end,.034,.036,.032,blue,ice,violet,6)
+    }
+    for(const k of [-1,1])for(let j=0;j<3;j++)egg(g(k*(.112-j*.017),.069+j*.04,.056),.016,.018,.016,orange,honey,coral,5)
+    faceEye((u,h,d)=>g(u,.132+h,.081+d),.072)
+    egg(g(0,.058,.108),.024,.025,.009,ink,black,coral,6)
+   }else if(i===0){
+    // Half peeled out, still pulling its tail from the fitted recess.
+    sweep([[x,.625,.089,.038,teal],[x-.019,.669,.117,.047,mint],[x-.033,.717,.212,.074,teal],[x-.019,.76,.269,.084,mint]],9)
+    egg([x-.018,.761,.263],.094,.084,.083,teal,mint,blue)
+    faceEye(eyePlane(x-.033,.776,.331,-.21,-.33),.057)
+    coil(eyePlane(x-.012,.869,.283,-.15),.04,.013,pink)
+   }else{
+    egg([x,.645,.207],.107,.046,.146,pink,0xff87be,violet)
+    faceEye(eyePlane(x+.03,.679,.264,-.2,-.82),.062)
+    for(const k of [-1,1])sweep([[x+k*.051,.663,.128,.022,coral],[x+k*.078,.717,.127,.024,pink],[x+k*.063,.741,.121,.017,cream],[x+k*.039,.729,.12,.006,lime]],6)
+    for(const k of [-1,0,1])egg([x+k*.059,.646,.369-.033*Math.abs(k)],.026,.024,.029,lime,honey,pink,6)
+    egg([x,.665,.334],.011,.026,.026,lime,white,pink,6)
+   }
+  }
+  // A small resident maker on a rubber work pad, turning down and left to watch the stream.
+  const apron=0x007979,indigo=0x40218c,berry=0xc33648,skin=0xff843a
+  panel(table(1.964,.432,-.413),.265,.207,.1,.042,black,petrol,grape)
+  for(const s of [-1,1]){
+   egg([1.97+s*.124,.563,-.394],.105,.067,.144,indigo,violet,ink)
+   rod([1.97+s*.126,.573,-.401],[1.97+s*.102,.774,-.376],.083,ink,grape,.109)
+  }
+  const body=table(1.97,0,-.35)
+  lathe(body,[[.645,.22,.178,ink],[.713,.244,.198,petrol],[.738,.247,.207,mint],[.754,.244,.209,teal],[.937,.217,.197,apron],[1.076,.251,.185,teal],[1.137,.173,.159,petrol],[1.174,.102,.115,cream]],11)
+  for(const s of [-1,1]){
+   const x=1.97+s*.134
+   sweep([[x,.969,-.196,.037,apron],[x,1.085,-.181,.037,mint],[x,1.154,-.294,.038,teal],[x,1.133,-.434,.037,apron],[x,.902,-.485,.036,petrol]],5)
+   egg([x,1.036,-.158],.024,.024,.014,honey,cream,orange,6)
+  }
+  const bib=eyePlane(1.967,.898,-.15,-.11)
+  panel(bib,.123,.072,.021,.017,petrol,ink,teal)
+  rod(bib(.041,.008,.01),bib(.082,.098,.028),.013,honey,orange)
+  rod(bib(-.031,.131,.025),bib(.113,.091,.026),.017,honey,orange)
+  rod(bib(-.034,.143,.025),bib(.111,.103,.026),.009,silver,cream)
+  for(let i=0;i<28;i++){
+   const t=rand()*tau,y=.761+.302*rand(),w=.003+.008*rand()
+   egg(body(.235*cos(t),.2*sin(t),y),w,w*1.4,w,[mint,honey,pink][i%3],cream,apron,4)
+  }
+  coil(eyePlane(2.105,1.06,-.125),.044,.012,pink)
+  const head=eyePlane(1.923,1.308,-.286,-.251,.287)
+  egg(head(0,0),.248,.215,.212,skin,peach,berry,12)
+  egg(head(.003,-.128,.092),.162,.089,.126,skin,peach,berry)
+  for(const s of [-1,1]){
+   // Sectioned paddle ears. The coloured bands follow the expanding span and fold over the back.
+   const l=s===1 ? .79 : 1
+   let prev
+   for(const [u,h,r,C] of [[.171,-.021,.057,berry],[.255,.002,.083,coral],[.294,.021,.097,honey],[.34,.047,.101,coral],[.386,.064,.093,honey],[.426,.076,.075,coral],[.458,.072,.037,peach],[.467,.069,.003,honey]]){
+    const next=loop(8,t=>head(s*(.171+(u-.171)*(s===1 ? .57 : 1)),h*l+r*l*cos(t)+(s<0 ? .039 : 0),.009+r*.59*sin(t)+(s===1 ? .59 : -.24)*(u-.2)))
+    if(prev)band(prev,next,C,C,true)
+    prev=next
+   }
+   sweep([[...head(s*.078,.177,-.018),.043,indigo],[...head(s*.094,.277,-.008),.055,violet],[...head(s*.138,.341+(s<0?.016:0),.015),.062,indigo],[...head(s*.202,.358,.029),.065,violet],[...head(s*.245,.318,.038),.055,lilac],[...head(s*.234,.265,.061),.043,violet],[...head(s*.19,.268,.067),.029,indigo]],8)
+   for(let j=0;j<3;j++)egg(head(s*(.119+.023*j),-.083+.016*(j%2),.161-.013*j),.009,.008,.007,berry,coral,berry,5)
+   rod(head(s*.171,.04,.161),head(s*.246,.055,.019),.041,indigo,grape)
+   egg(head(s*.202,.033,.152),.018,.027,.021,silver,white,slate)
+  }
+  faceEye((x,y,z)=>head(x,.029+y,.159+z),.15)
+  // A single clear safety lens sits proud of the huge eye. Keep the reflection off its pupil.
+  const visor=(w,h,z)=>rect((x,y,d)=>head(x,y+.031,d),w,h,z,.046)
+  band(visor(.211,.136,.171),visor(.213,.134,.256),slate,silver,true)
+  band(visor(.213,.134,.256),visor(.198,.121,.262),white,silver)
+  band(visor(.198,.121,.262),visor(.19,.115,.257),petrol,ice)
+  batch=glass
+  disc(head(0,.031,.273),visor(.19,.115,.257),ice)
+  batch=solid
+  tri(head(-.132,.14,.267),head(.055,.14,.267),head(-.181,.078,.267),white,ice,slate)
+  tri(head(.136,-.072,.267),head(.187,-.038,.267),head(.187,.013,.267),ice,silver,white)
+  sweep([[...head(-.085,-.125,.201),.007,berry],[...head(-.019,-.127,.217),.01,ink],[...head(.037,-.114,.216),.009,black],[...head(.081,-.118,.205),.017,ink]],6)
+  egg(head(.067,-.138,.215),.024,.026,.016,cream,white,orange)
+
+  // The pour hand wraps the upper handle. Its opposite number braces the hinged lid.
+  for(const s of [-1,1]){
+   const left=s<0
+   const shoulder=[1.94+s*.191,1.041,-.347],elbow=left?[1.581,.977,-.243]:[2.139,.969,-.294],
+     wrist=left?[1.622,1.095,-.013]:[2.135,.981,-.136],palm=left?[1.628,1.108,.083]:[2.129,.958,-.064]
+   rod(shoulder,elbow,.099,skin,peach,.102,8)
+   egg(elbow,.103,.102,.108,skin,peach,berry)
+   rod(elbow,wrist,.093,berry,peach,.071)
+   const frac=t=>elbow.map((x,j)=>x+(wrist[j]-x)*t)
+   sweep([[...frac(.64),.093,apron],[...frac(.72),.11,lime],[...frac(1),.092,0xc7ee62],[...frac(1.06),.085,violet]],8)
+   egg(palm,.092,.073,.082,indigo,violet,grape)
+   for(let k=-1;k<=1;k++){
+    const [u,h,d]=palm,x=u+.045*k
+    sweep([[x,h+.025,d+.012,.033,violet],[x+.004,h+.014,d+.067,.035,lilac],[x-.005,h-.021,d+.088,.031,violet],[x-.009,h-.068,d+.081,.025,indigo],[x,h-.084,d+.064,.014,grape]],6)
+   }
+  }
+  coil(eyePlane(2.137,.98,.016),.02,.006,honey)
+  // Tipped pitcher, lower meniscus, notch, unbroken striped ribbon and a final bead on the toe.
+  const cup=(u,h,d=0)=>[1.738+.52*u+.854*h,.953-.854*u+.52*h,.143+d]
+  const jug=(u,d,h)=>cup(u,h,d)
+  const mouth=oval(jug,.093,.092,.101,12)
+  mouth[0]=cup(.098,.16,.005)
+  const heel=oval(jug,.071,.071,-.123,12)
+  batch=glass
+  band(heel,mouth,0x62dfee,ice);disc(jug(0,0,-.123),heel,mint)
+  batch=solid
+  const lip=(points,r)=>sweep([...points,points[0]].map(p=>[...p,r,ice]),5)
+  lip(mouth,.007);lip(heel,.006)
+  sweep([[...cup(-.077,-.087),.011,silver],[...cup(-.146,-.083),.013,ice],[...cup(-.16,-.024),.011,slate],[...cup(-.144,.058),.011,cream],[...cup(-.088,.071),.01,silver]])
+  rod(cup(-.035,-.113,.063),cup(-.046,.082,.078),.006,ice,white,.003)
+  resin([[...cup(.008,-.114),.063,pink],[...cup(.024,-.049),.05,lime],[...cup(.048,.024),.038,blue],[...cup(.071,.095),.032,pink],[...mouth[0],.031,lime],[1.948,.913,.155,.027,pink],[1.959,.855,.165,.023,pink],[1.959,.791,.17,.021,lime],[1.953,.727,.181,.023,blue],[1.958,.673,.191,.041,pink]],.62)
+  for(let i=0;i<5;i++)egg([1.943-.012*sin(i),.711+.043*i,.194-.007*i],.005,.009,.005,white,ice,mint,4)
+  const finish=(b,alpha,anchor,name,scale=1)=>{
+   const geometry=new T.BufferGeometry()
+   geometry.setAttribute('position',new T.Float32BufferAttribute(b.pos,3))
+   geometry.setAttribute('color',new T.Float32BufferAttribute(b.rgb,3))
+   const m=new T.Mesh(geometry,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:alpha<1,opacity:alpha,depthWrite:alpha===1}))
+   m.name=name
+   m.position.copy(V(...anchor.at(0,0,0)));m.rotation.y=anchor.ry;m.scale.setScalar(scale)
+   ctx.groups[GROUP].add(m)
+  }
+  finish(solid,1,base,'Mondomold • live pour')
+  finish(glass,.18,base,'Mondomold • safety lens and pitcher')
+  batch={pos:[],rgb:[]}
  // Moved from (-30.4, 36.2) because that spot clipped the Nightsilk pool plinth, the Mutation Station display and the Goo Crew stand,
  // and sat in the walk to the Agate Lagoon door. It now stands on the west wall of the outfall room, facing east, at 0.8 scale:
  // footprint x -39.82..-37.74, z 36.9..39.3. The spiral press and its pink coil (Products #175-176, retired) are gone.
@@ -1074,8 +1426,11 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    box:(u,h,v,w,hh,d,...r)=>raw.box(...sc(u,h,v),w*K,hh*K,d*K,...r),
    ball:(u,h,v,w,hh,d,...r)=>raw.ball(...sc(u,h,v),w*K,hh*K,d*K,...r),
    col:(u,h0,v,r,len,...c)=>raw.col(u*K,h0*K,v*K,r*K,len*K,...c),
-   ring:(u,h,v,R,th,...r)=>raw.ring(...sc(u,h,v),R*K,th*K,...r),
-   tube:(pts,r,c)=>raw.tube(pts.map(p=>sc(...p)),r*K,c),
+   ring:(u,h,v,R,th,c,lit,tilt)=>{
+    const rim=oval(eyePlane(u,h,v,0,tilt),R,R,0,9)
+    sweep([...rim,rim[0]].map(p=>[...p,.012,c]),4)
+   },
+   tube:(pts,r,c)=>sweep(pts.map(p=>[...p,r,c]),7),
    plate:(key,cw,ch,draw,u,h,v,w,hh)=>raw.plate(key,cw,ch,draw,...sc(u,h,v),w*K,hh*K)
   }
   const CREAM='#f1e5cc',YEL='#ffc21a',TEAL='#18b6b0',PINK='#ff4a9a',PURP='#4b2a9a',BRICK='#e6a85c'
@@ -1104,6 +1459,8 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    curl(-.22,1.0,PINK,1);curl(0,1.5,YEL,-1);curl(.24,1.1,TEAL,1)
   }
   island(.5,.15,1)
+  finish(batch,1,raw,'Mondomold • retail curls',K)
+ }
  }
 
  // ======================================================================================================================

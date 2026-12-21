@@ -1119,190 +1119,520 @@ function cube(F,x,y,z,s,bitten=false){
  put('seed',x-s*.5,y+s*.9,z-s*.05,s*.07,s*.05,s*.07,SOL.sugar)
  put('seed',x-s*.1,y+s*1.02,z+s*.35,s*.07,s*.07,s*.07,SOL.sugar)
 }
-function cubeSun(F,x,y,z,r){
- const {put,box,ball}=F
- box(x,y,z,.012,r*2,r*2,SOL.sun,PI/4,0,0)                              // tilted square sun, edge toward the front
- box(x-.004,y,z,.012,r*1.5,r*1.5,SOL.gold,PI/4,0,0)
- for(let i=0;i<8;i++){const a=i*PI/4+PI/8;put('stone',x,y+cos(a)*r*1.55,z+sin(a)*r*1.55,r*.1,r*.2,r*.2,SOL.sugar,a,0,0)}   // sugar-crystal rays
- for(const s of [-1,0,1]){                                             // three starry eyes
-  put('post',x-.008,y+r*.32+(s?0:r*.16),z+s*r*.52,r*.17,.01,r*.17,'#ffffff',0,0,PI/2)
-  box(x-.016,y+r*.32+(s?0:r*.16),z+s*r*.52,.006,r*.2,r*.05,SOL.star,PI/4,0,0,true);box(x-.016,y+r*.32+(s?0:r*.16),z+s*r*.52,.006,r*.05,r*.2,SOL.star,PI/4,0,0,true)
+// The PR/W gondola is art stock. Its faces have no generic boxes in the stock pass.
+// u increases to the shopper's right, d out of the shelf towards the lane.
+// Ticket values follow display-lab/floor/{post-stock,jarbar-feature}.js.
+function biscuitInk(a){
+ const ink='#331832', gold='#ffc644', white='#fff9da'
+ function word(s,x,y,size,w,c,outline='',font='sans-serif'){
+  a.font='900 '+size+'px '+font
+  a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
+  if(outline){a.lineWidth=size*.11;a.strokeStyle=outline;a.strokeText(s,x,y,w)}
+  a.fillStyle=c;a.fillText(s,x,y,w)
  }
- ball(x-.01,y-r*.35,z,.008,r*.2,r*.55,SOL.star,false,'seed')            // grin
-}
-function solarchew(F,B){
- const {box,put,sign,col}=F
- // top of the bay: one big pouch and a tray of loose cubes
- const yb=B+1.445, zc=-.12
- box(0,yb+.19,zc,.09,.38,.32,SOL.gold)
- box(0,yb+.05,zc,.095,.1,.325,SOL.indigo)
- box(0,yb+.385,zc,.09,.02,.32,SOL.cream)
- cubeSun(F,-.05,yb+.26,zc,.065)
- put('post',-.05,yb+.05,zc-.09,.042,.012,.042,'#16121f',0,0,PI/2)
- box(-.058,yb+.04,zc-.09,.006,.05,.05,SOL.pink); box(-.062,yb+.057,zc-.075,.006,.026,.026,SOL.gel,0,0,0,true)    // bitten cube in the window
- sign('Solarchew',-.049,yb+.05,zc+.07,.19,.065,SOL.indigo,W,'#ffd23a')
- box(0,yb+.012,.46,.28,.024,.36,SOL.cream)
- for(let i=0;i<4;i++)cube(F,-.05+(i%2)*.1-.02,yb+.024,.36+(i>>1)*.2,.065)
- cube(F,-.04,yb+.024,.56,.075,true)
- // lower shelf: a row of pouches, front to the guest, with the sun and a pink cube
- for(let i=0;i<7;i++){
-  const z=-1.62+i*.2
-  box(-.03,B+.45+.13,z,.07,.25,.15,SOL.gold); box(-.03,B+.45+.035,z,.073,.07,.153,SOL.indigo)
-  box(-.068,B+.45+.17,z,.008,.09,.09,SOL.sun,PI/4,0,0); box(-.073,B+.45+.17,z,.008,.045,.045,SOL.gold,PI/4,0,0)
-  box(-.072,B+.45+.035,z,.006,.03,.09,SOL.cream)
+ function disc(x,y,r,c){
+  a.fillStyle=c;a.beginPath();a.arc(x,y,r,0,tau);a.fill()
  }
- box(-.305,B+.41,-.9,.02,.06,1.5,SOL.indigo); sign('Solarchew',-.317,B+.41,-.9,1.4,.06,SOL.indigo,W,'#ffd23a')
+ function burst(x,y,r,c,n=5){
+  a.fillStyle=c;a.beginPath()
+  for(let i=0;i<n*2;i++){
+   const rr=r*(i%2?.45:1)
+   a.lineTo(x+sin(i*PI/n)*rr,y-cos(i*PI/n)*rr)
+  }
+  a.closePath();a.fill()
+ }
+ function tile(i,draw){
+  a.save();a.translate(i%4*128,Math.floor(i/4)*128)
+  a.beginPath();a.rect(0,0,128,128);a.clip();draw();a.restore()
+ }
+ for(const [i,price] of ['3','2','6'].entries())tile(i,()=>{
+  a.fillStyle='#ffe6a3';a.fillRect(0,0,128,128)
+  a.fillStyle=white;a.fillRect(0,9,128,102)
+  for(const x of [8,120])disc(x,64,4,'#b26a30')
+  word('$'+price,64,69,88,87,ink)
+ })
+ tile(3,()=>{
+  a.fillStyle='#fff';a.fillRect(0,0,128,128)
+ })
+ // Solarchew's laughing cube sun and open lime gel pocket.
+ tile(4,()=>{
+  for(let i=0;i<12;i++){
+   const t=i*PI/6
+   a.save();a.translate(64+sin(t)*44,62+cos(t)*44);a.rotate(-t)
+   a.fillStyle='#fff387';a.fillRect(-4,-9,8,19);a.restore()
+  }
+  a.translate(64,62);a.rotate(-.2)
+  a.fillStyle='#fb6c0a';a.beginPath();a.roundRect(-34,-33,68,66,12);a.fill()
+  a.fillStyle='#ffb318';a.beginPath();a.roundRect(-31,-30,62,58,11);a.fill()
+  for(const s of [-1,0,1]){disc(s*18,-10,10,white);burst(s*18,-10,8,'#f30065')}
+  a.fillStyle='#9d063b';a.beginPath();a.arc(0,3,18,0,PI);a.fill()
+  disc(2,15,7,'#ff618e')
+ })
+ tile(5,()=>{word('Solarchew',64,69,87,112,'#ee5326','#280e62','serif');word('Solarchew',64,60,85,112,white,'#351263','serif')})
+ tile(6,()=>{
+  disc(64,64,58,gold);disc(64,64,53,'#4f124c')
+  a.rotate(-.08)
+  for(const [x,y,c] of [[50,35,'#d80d4d'],[22,50,'#ff3375']]){
+   a.fillStyle=c;a.beginPath();a.roundRect(x,y,51,44,9);a.fill()
+   for(let i=0;i<32;i++)disc(x+3+i*17%44,y+4+i*13%35,1.4,'#ffbcda')
+  }
+  disc(69,82,14,'#9ace18');disc(67,79,11,'#f0ff5f')
+ })
+ tile(7,()=>word('Mintkind',64,65,90,116,'white','#006c65','"Trebuchet MS",sans-serif'))
+ tile(8,()=>{
+  const c='#91226a'
+  disc(64,58,21,c)
+  for(let i=-2;i<=2;i++){
+   a.strokeStyle=c;a.lineWidth=6;a.beginPath();a.moveTo(64,58)
+   a.bezierCurveTo(64+i*6,88,64+i*25,68,64+i*19,108-7*Math.abs(i));a.stroke()
+  }
+  for(const x of [40,64,88]){disc(x,x===64?21:37,8,c);disc(x,53,5,c)}
+ })
+ tile(9,()=>{word('Sapstone',64,43,56,115,ink,'','serif');word('Broth',64,90,51,99,ink,'','serif')})
+ tile(10,()=>word('Licoria',64,69,92,116,white,'#860b31','serif'))
+ tile(11,()=>{burst(28,59,26,'#ed3025',4);word('Red Mill',81,66,68,82,gold,'','serif')})
+ tile(12,()=>{word('Sugar',64,40,63,98,white,'#7c245c','serif');word('Comets',64,86,62,116,gold,'#551170','serif')})
+ for(const [i,s] of ['ROOTKIND','SAPSTONE BROTH','MINTKIND'].entries())tile(i+13,()=>word(s,64,67,86,116,white))
 }
 
-// ---- Quantum Cookies carton (C2-r3): printed face with three cut-out windows over modelled cookies ----------------------------------
-// Windows as fractions of the art (centre x, centre y from the top, width, height) and the cookie behind each.
-const QWIN=[[.52,.164,.299,.287,'#1fb0a0','teal'],[.258,.53,.289,.261,'#c4175f','rasp'],[.783,.53,.275,.253,'#f39a2b','tang']]
-const QASPECT=384/347
-// F: frame; lzc: centre across the bay; yb: base height; Wc: face width (height follows the art); detail: modelled domes, spirals and stars,
-// else flat coloured discs (the small stock cartons).
-function carton(F,lzc,yb,Wc,detail){
- const {box,put,face,tubeP,spiral}=F, Hc=Wc/QASPECT
- put('tri',-.012,yb-.003,lzc,Wc*.975,Hc*.98,.05,'#b9a8e8',0,PI/2,0)                // the iridescent side edge, just showing round the face
- put('tri',.0,yb,lzc,Wc*.93,Hc*.94,.06,'#1c2060',0,PI/2,0)                         // the navy body, front at x -.03 (the windows are .035 deep)
- face(quantumCarton,-.0665,yb+Hc/2,lzc,Wc,Hc)
- for(const [fx,fy,fw,fh,col,k] of QWIN){
-  const z=lzc+(.5-fx)*Wc, y=yb+(1-fy)*Hc, rz=fw*Wc/2*.97, ry=fh*Hc/2*.97
-  put('post',-.034,y,z,ry,.004,rz,'#14184a',0,0,PI/2)                              // the well floor
-  if(!detail){put('post',-.045,y,z,ry*.9,.004,rz*.9,col,0,0,PI/2,true);continue}
-  put('dome',-.034,y,z,ry*.93,.03,rz*.93,col,0,0,PI/2,true)                         // the cookie (self-lit, it sits in a deep well), apex toward the guest at x -.064
-  const r=Math.min(rz,ry)
-  tubeP(spiral(-.0625,y,z,r*.74,2.2,'front'),.0032,k==='teal'?'#8ff0df':k==='rasp'?'#ff7aa8':'#ffcf6a',true,true)
-  if(k==='rasp'){for(let i=0;i<10;i++){const a=i*2.4,rr=r*(.3+.1*(i%5));put('seed',-.063,y+Math.sin(a)*rr,z+Math.cos(a)*rr,.004,.012,.006,'#f0b93a',0,0,a)}}
-  else for(let i=0;i<5;i++){const a=i*1.3+(k==='tang'?.7:0),rr=r*(.5+.2*(i%2));const sy=y+Math.sin(a)*rr*(ry/rz),sz=z+Math.cos(a)*rr
-   box(-.0635,sy,sz,.003,.018,.005,'#fff06a',0,0,0,true);box(-.0635,sy,sz,.003,.005,.018,'#fff06a',0,0,0,true);box(-.0635,sy,sz,.003,.012,.004,'#fff06a',PI/4,0,0,true)}
+// All folded surfaces, labels and cast sweets in a fixture share one indexed mesh.
+// Separate batches for the open-window print and the translucent cloche.
+function pastry(F,B,depth=1){
+ const pos=[],rgb=[],uv=[],idx=[],paints=new Map()
+ function point([u,y,d],c,i,s,t){
+  if(!paints.has(c))paints.set(c,new T.Color(c))
+  const {r,g,b}=paints.get(c)
+  pos.push(-d*depth,y,u);rgb.push(r,g,b)
+  uv.push((i%4+.02+s*.96)/4,1-(Math.floor(i/4)+.02+t*.96)/4)
+ }
+ function quad(p,q,r,s,c,h=c,id=3){
+  const k=pos.length/3
+  point(p,c,id,0,1);point(q,c,id,1,1);point(r,h,id,1,0);point(s,h,id,0,0)
+  idx.push(k,k+1,k+2,k,k+2,k+3)
+ }
+ function tri(p,q,r,c,h=c){
+  const k=pos.length/3
+  point(p,c,3,.25,.25);point(q,c,3,.75,.25);point(r,h,3,.5,.75)
+  idx.push(k,k+1,k+2)
+ }
+ function plate(u,y,d,w,h,c,hue=c,id=3,t=0){
+  const x=w*cos(t)/2,z=-w*sin(t)/2
+  quad([u-x,y-h/2,d-z],[u+x,y-h/2,d+z],[u+x,y+h/2,d+z],[u-x,y+h/2,d-z],c,hue,id)
+ }
+ const bar=(u,y,d,w,h,l,c,lit=false)=>F.box(-d*depth,B+y,-u,l*depth,h,w,c,0,0,0,lit)
+ function star(u,y,d,r,n=5){
+  const p=i=>[u+sin(i*PI/n)*r*(i%2?.46:1),y+cos(i*PI/n)*r*(i%2?.46:1),d]
+  for(let i=0;i<n*2;i++)tri(p(i),p(i+1),[u,y,d+.23*r],i%2?'#ffae0e':'#fff26b','#fffdda')
+ }
+ function relief(u,y,d,w,h,r,c,rim,n=10){
+  const p=(i,s=1)=>[u+sin(i*tau/n)*w*s,y+cos(i*tau/n)*h*s,d+(1-s)*r*3]
+  for(let i=0;i<n;i++){
+   quad(p(i),p(i+1),p(i+1,.72),p(i,.72),rim,c)
+   tri(p(i,.72),p(i+1,.72),[u,y,d+r],c,c)
+  }
+ }
+ // A swept, faceted coil. Its negative space is open all the way to the backing.
+ function curl(u,y,d,r,k,turn=0,broken=false,large=false){
+  const dark=['#006366','#990738','#c54313'][k],base=['#04bfad','#ee145e','#ff8c0c'][k],hi=['#83fdf2','#ff91ba','#ffda52'][k]
+  const count=large?60:31,tube=r*.181
+  const p=(x,v,z)=>[u+x*cos(turn)-z*sin(turn),y+v,d+x*sin(turn)+z*cos(turn)]
+  let last
+  for(let i=0;i<=count;i++){
+   const f=i/count,theta=(f-1)*tau*1.78-1.3,rad=(.065+.77*f)*r
+   const a=cos(theta),b=sin(theta),x=rad*a,v=rad*b
+   const at=(side,depth)=>p(x+tube*side*a,v+tube*side*b,tube*depth)
+   const row=[at(-1,-.52),at(-.86,.42),at(-.4,.82),at(.31,1),at(.8,.63),at(1,-.52)]
+   if(last&&!(broken&&a>.46))for(let j=0;j<5;j++){
+    const c=[dark,base,base,hi,base][j],h=[base,base,hi,base,dark][j]
+    quad(last[j],row[j],row[j+1],last[j+1],c,h)
+   }
+   if(!i||i===count||broken&&Math.abs(a-.46)<.14){
+    for(let j=1;j<5;j++)tri(row[0],row[j],row[j+1],hi,base)
+   }
+   if(i>count*.38&&i%(large?6:4)===1&&(!broken||a<.46)){
+    const q=p(x,v,tube*1.05)
+    if(k===1)relief(...q,r*.038,r*.099,r*.03,'#ffef7f','#e89b28',4)
+    else star(...q,r*(large?.091:.138))
+   }
+   last=row
+  }
+ }
+ function finish(name,glass=false){
+  const g=new T.BufferGeometry()
+  for(const [key,p,n] of [['position',pos,3],['color',rgb,3],['uv',uv,2]])g.setAttribute(key,new T.Float32BufferAttribute(p,n))
+  g.setIndex(idx)
+  const m=glass?new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.145,depthWrite:false}):canvasMat('pastry',512,512,biscuitInk)
+  m.vertexColors=true;m.side=T.DoubleSide;m.alphaTest=glass?0:.3
+  const o=new T.Mesh(g,m);o.name=name;F.mesh(o,0,B,0)
+ }
+ return {plate,bar,quad,tri,star,relief,curl,finish}
+}
+
+// C2-r3. Use the approved alpha-cut lettering, creature and orbits unchanged.
+// The foil follows the printed contour, with a recessed navy back and three coils.
+function carton(F,P,print,u,y,d,width,turn){
+ const h=width*347/384,thick=width*.23
+ const at=(x,v,z=0)=>[u+x*cos(turn)-z*sin(turn),y+v,d+x*sin(turn)+z*cos(turn)]
+ const form=[[.024,.91],[0,.82],[0,.711],[.036,.565],[.1,.427],[.214,.281],[.351,.101],[.415,.036],[.504,0],
+  [.577,.007],[.653,.053],[.715,.144],[.855,.332],[.938,.48],[.98,.598],[1,.747],[.988,.826],[.939,.903],[.894,.931],[.08,1]]
+ const foil=['#d8b9ff','#ffeed4','#8971e4','#fed4f2','#7ce7ff','#fff6da']
+ for(let i=0;i<form.length;i++){
+  const side=(j,z)=>{const [x,v]=form[j%form.length];return at((x-.5)*width,(1-v)*h,z)}
+  P.quad(side(i,0),side(i+1,0),side(i+1,-thick),side(i,-thick),foil[i%6],foil[(i+3)%6])
+  P.tri(side(i,-thick),side(i+1,-thick),at(0,h*.45,-thick),'#12123e','#433485')
+ }
+ const o=new T.Mesh(new T.PlaneGeometry(width,h),print)
+ o.rotation.y=W-turn;o.name='Quantum Cookies · C2-r3'
+ F.mesh(o,-d,Y1+y+h/2,-u)
+ for(const [x,v,r,k] of [[.52,.164,.129,0],[.258,.53,.118,1],[.783,.53,.114,2]]){
+  P.curl(...at((x-.5)*width,(1-v)*h,-.023*width),r*width,k,turn)
  }
 }
 
-// ---- Cookie, mint and pantry bay (faces the through lane): Quantum Cookies #44/#45/#102, Mintkind #25, Red Mill #50,
-// Rootkind #53/#54, Sapstone broth #55 -------------------------------------------------------------------------------
+function sweetWall(B){
+ // Shallow relief on the solid Loop partition, facing down the long axis of the lane.
+ const F=frame(-40,18.05,PI),P=pastry(F,B,.383)
+ const {bar,plate,quad,star,relief,curl}=P
+ const gold='#ffb223',lemon='#fff89a',blue='#3dbfff',violet='#5827aa'
+ plate(0,2.65,.024,4.08,5.29,'#512344','#231443')
+ function link(x,y,X,Y,d,r,c,h=c){
+  const a=Math.atan2(Y-y,X-x),v=r*sin(a),w=r*cos(a)
+  quad([x-v,y+w,d],[X-v,Y+w,d],[X+v,Y-w,d],[x+v,y-w,d],c,h)
+ }
+ for(let i=0;i<36;i++){
+  const t=tau*i/36,a=t+tau/36
+  const p=(r,o)=>[sin(o)*r,2.21+cos(o)*r,r===1.83||r===1.92?.048:.033]
+  quad(p(1.55,t),p(1.55,a),p(1.98,a),p(1.98,t),i%2?'#b93f21':'#ee7536','#50204b')
+  quad(p(1.83,t),p(1.83,a),p(1.92,a),p(1.92,t),'#a43f25',gold)
+  if(i%2===0)quad(p(1.91,t),p(1.91,a),p(2.02,a),p(2.02,t),gold,'#d76628')
+ }
+ relief(0,2.07,.052,1.65,1.65,.024,'#ffba32','#8f251a',28)
+ // Pearl spines, swept coral gills and blue crest behind a startled face.
+ relief(-.39,4.29,.071,.53,.53,.068,'#9064ff','#1784cb')
+ for(const s of [-1,1]){
+  for(let i=0;i<4;i++){
+   const x=-.16+s*(.91+.2*i),y=4.96-i*.31-.13*s
+   link(-.16+s*.61,3.71,x,y,.092,.032,'#f35273',lemon)
+   relief(x,y,.11,.119,.119,.054,'#fff7ff','#ff8871')
+   link(-.16+s*.41,3.72,x-.26*s,y-.36,.094,.084,'#b421a0','#ff705f')
+  }
+ }
+ relief(-.16,3.81,.115,1,.705,.115,blue,violet,16)
+ for(const s of [-1,1]){
+  const x=-.16+s*.413,y=3.91+.091*s
+  relief(x,y,.212,.442,.481,.055,'#fff1cd','#ff9b8e',14)
+  relief(x+.045,y-.109,.265,.244,.266,.035,'#361133','#a33533')
+  relief(x+.125,y+.003,.307,.075,.08,.014,'#fffef9','#ffe9dd',7)
+ }
+ relief(-.138,3.54,.236,.109,.15,.05,'#451248','#ff4397')
+ relief(-.144,3.47,.285,.061,.041,.012,'#ff6f95','#d82c67')
+ curl(.075,1.974,.186,1.536,0,0,false,true)
+ for(const s of [-1,1]){
+  const x=s*.982,y=s===1?3.56:3.016
+  link(s*.69,3.66,s*1.31,3.67,.305,.129,violet,blue)
+  link(s*1.31,3.67,x,y,.306,.126,blue,violet)
+  relief(x,y,.31,.226,.159,.048,'#6fe7ff',violet)
+  for(let i=-1;i<=1;i++){
+   const v=x+.177*i,w=y-.244+.052*i*s
+   link(x+.072*i,y,v,w,.35,.058,violet,blue)
+   relief(v,w,.358,.073,.071,.024,'#a1fdff',blue,6)
+  }
+ }
+ for(const [x,y,r] of [[-.05,1.87,.135],[.67,2.54,.124],[.83,3.06,.19],[.48,.53,.152]])star(x,y,.348,r)
+ bar(.295,.32,.146,1.31,.639,.226,'#ac491f')
+ plate(.295,.32,.264,1.31,.625,gold,lemon)
+ plate(.295,.32,.27,1.135,.47,'#ffc537','#832130')
+ star(.27,.26,.283,.247)
+ for(const s of [-1,1])star(.27+s*.36,.18,.292,.103)
+ P.finish('Quantum Cookies · runaway sugar stars')
+}
+
 function bay2(F,B){
  cabinet(F,B)
- const {box,put,sign,col,discX,ball,beam,face,tubeP,spiral}=F
- const L=3.6, D=.6
- box(0,B+.15,0,D,.3,L,PLUM)
- box(D/2-.03,B+.9,0,.06,1.8,L,'#3a2230')
- for(const s of [-1,1])box(0,B+.9,s*(L/2-.025),D,1.8,.05,PLUM)
- for(const y of [.45,.85,1.2])box(-.02,B+y,0,D-.1,.03,L-.1,'#c3ccd6')
- box(0,B+1.42,0,D+.06,.05,L+.06,TEAL)
- // Quantum Cookies (Products #44-47, Image pass #45 A2 and C2-r3). Two pieces from Astra's masters:
- //  - the display case from products-44-47-quantum-cookies-r1.png: one violet tray with two wells (teal star-sprinkled swirl cookie, crimson cookie with
- //    gold grain) and the orange third cookie in the cutout, all on one plinth, with the translucent creature (chip pupils, startled mouth, coral fans,
- //    pearl antennae) peeking over the cutout. Exactly three portions.
- //  - the retail pack from c2-products-44-47-quantum-cookies-r3.png (Steven: "that quantum cookies is great"): ONE rounded-triangular navy carton with a
- //    flat base and three genuinely clear orbital windows (turquoise top, raspberry lower left, tangerine lower right), the creature in the centre, the
- //    sweeping gold "Quantum" and turquoise "COOKIES". It replaces the old pouch. The art (logos/quantum-carton.png, 384 x 347 px, 186 KB) is only the
- //    PRINTED areas, squared up from the 3/4 view, with the three windows cut out of its alpha; the cookies seen through them are modelled behind
- //    (spiral and star design), so nothing is printed twice. The older pouch art (r1/r2) is retired.
- // Cookies outside the case are teal spiral cookies with embedded sugar stars (the C2 design); nothing has a chocolate-chip look.
- {
-  const YT=B+1.445, VIO='#5a28a8', DEEP='#3a1670', TEALC='#1fb0a0', CRIM='#c4175f', ORG='#f39a2b', CHIP='#5a2aa8'
-  carton(F,-.80,YT,.44,true)                                                    // the retail carton, lz -1.02..-.58
-  // plinth and tray: wells at lz -1.14 (teal) and -1.32 (crimson), cutout card at lz -1.60
-  box(-.015,YT+.02,-1.40,.21,.04,.70,DEEP)
-  box(-.015,YT+.055,-1.24,.21,.07,.37,VIO)
-  box(-.119,YT+.092,-1.24,.012,.012,.37,'#7a46cc')                               // lit front lip
-  for(const z of [-1.14,-1.32])box(-.015,YT+.092,z,.17,.006,.165,DEEP)             // well floors
-  box(-.015,YT+.1,-1.23,.17,.03,.012,VIO)                                         // divider
-  // teal swirl cookie with sugar stars
-  put('dome',-.015,YT+.09,-1.14,.075,.045,.075,TEALC)
-  tubeP(spiral(-.015,YT+.136,-1.14,.062,2.2,'up'),.006,'#8ff0df',false,true)
-  for(const [dx,dz] of [[-.04,.03],[.03,.05],[.04,-.03],[-.02,-.05],[.0,.0]]){
-   box(-.015+dx,YT+.128,-1.14+dz,.03,.004,.012,'#f6e35a',0,0,0,true); box(-.015+dx,YT+.128,-1.14+dz,.012,.004,.03,'#f6e35a',0,0,0,true)}
-  // crimson cookie with gold grain
-  put('dome',-.015,YT+.09,-1.32,.075,.045,.075,CRIM)
-  tubeP(spiral(-.015,YT+.136,-1.32,.062,2.2,'up'),.006,'#ff7aa8',false,true)
-  for(let i=0;i<9;i++){const a=i*2.4,r=.02+.014*(i%5);put('seed',-.015+cos(a)*r,YT+.128,-1.32+sin(a)*r,.011,.005,.0055,'#f0b93a',0,a,0)}
-  // cutout card, attached to the plinth, with the orange third cookie standing in the hole
-  box(.01,YT+.2,-1.60,.03,.32,.30,'#3d1a7a')
-  box(.0,YT+.065,-1.60,.05,.05,.30,DEEP)
-  box(-.0065,YT+.07,-1.60,.004,.016,.24,'#ff8a2a'); box(-.0065,YT+.1,-1.64,.004,.012,.2,'#1fb5c0')
-  discX(-.002,YT+.2,-1.60,.112,.02,CHIP)                                       // collar of the hole
-  discX(-.012,YT+.2,-1.60,.088,.03,ORG)
-  tubeP(spiral(-.0275,YT+.2,-1.60,.07,2.1,'front'),.006,'#ffcf6a',false,true)
-  for(const [dy,dz] of [[.05,.035],[-.04,.05],[.0,-.04],[-.055,-.025],[.06,-.03]])put('spire',-.036,YT+.2+dy,-1.60+dz,.013,.026,.013,CHIP,0,0,PI/2)
-  // the translucent creature over the cutout: lilac body, big cream eyes with dark chip pupils, startled mouth, coral fans, pearl antennae
-  {
-   const cy=YT+.345, cz=-1.60
-   put('round',.005,cy,cz,.05,.075,.10,'#8f84ff'); put('round',-.005,cy+.035,cz,.045,.04,.08,'#b9a3ff')
-   for(const s of [-1,1]){
-    put('seed',-.045,cy+.01,cz+s*.04,.017,.034,.034,'#fff3e0')
-    put('seed',-.058,cy+.005,cz+s*.04,.008,.019,.019,'#3a1a14'); put('seed',-.066,cy+.014,cz+s*.034,.003,.006,.006,'#ffffff',0,0,0,true)
-    for(let k=-1;k<=1;k++)put('tri',-.01,cy+.0+k*.012,cz+s*(.11+Math.abs(k)*.0),.045,.11,.012,['#ff7a8a','#ff9d5c','#ff5fa8'][k+1],0,PI/2,s*(1.1+k*.35))
-    beam([-.01,cy+.03,cz+s*.15],[-.025,cy+.075,cz+s*.19],.003,'#ffc0ff'); put('seed',-.025,cy+.078,cz+s*.19,.011,.011,.011,'#fbeaff',0,0,0,true)
-    box(-.05,cy-.065,cz+s*.035,.014,.07,.016,'#9b87ff')                         // hands over the rim of the cutout
-   }
-   put('seed',-.05,cy-.03,cz,.009,.017,.012,'#d94f9a')                          // the little startled mouth
-   for(let k=-1;k<=1;k++){beam([0,cy+.07,cz+k*.012],[-.01,cy+.14,cz+k*.03],.003,'#ffc0ff');put('seed',-.01,cy+.145,cz+k*.03,.012,.012,.012,'#fbeaff',0,0,0,true)}
+ const P=pastry(F,B),G=pastry(F,B),S=enamelShop(-23.6,B,16.25)
+ const {plate,bar,quad,tri,star,relief,curl}=P
+ const {lathe,hose,gem}=S
+ const gild='#ffa32f',cream='#fff4c7',cherry='#531b3c',aqua='#42f5cb',sea='#05797b',navy='#14123e'
+ const print=new T.MeshBasicMaterial({map:texture(quantumCarton),side:T.DoubleSide,alphaTest:.38})
+ const top=1.445,mid=.865,base=.465
+ function shade(u,y,d,w,l){
+  quad([u-w,y+.001,d+l],[u+w,y+.001,d+l],[u+w,y+.001,d-l],[u-w,y+.001,d-l],'#c9805d','#5c2837')
+ }
+ function divider(u,y){
+  G.quad([u,y,.264],[u,y,-.162],[u,y+.089,-.162],[u,y+.066,.264],aqua,ICE)
+  bar(u,y+.033,.265,.004,.066,.004,ICE,true)
+  quad([u-.002,y+.066,.264],[u+.002,y+.066,.264],[u+.002,y+.089,-.162],[u-.002,y+.089,-.162],ICE)
+ }
+ function ticket(u,y,i){
+  const d=y===top?.343:.304
+  bar(u,y-.016,d-.008,.12,.055,.018,'#a94c1f')
+  plate(u,y-.015,d+.002,.119,.051,gild,cream)
+  plate(u,y-.014,d+.004,.109,.044,ICE,ICE,i)
+ }
+ function plaque(u,y,w,id,c){
+  bar(u,y,.282,w,.076,.021,c)
+  plate(u,y,.294,w,.074,c,gild)
+  plate(u,y,.296,w-.009,.069,c,c)
+  plate(u,y,.297,w-.017,.067,ICE,ICE,id)
+ }
+ bar(0,.15,0,3.6,.30,.6,PLUM)
+ bar(0,1,-.27,3.6,2,.058,cherry)
+ for(const s of [-1,1])bar(s*1.775,.9,0,.05,1.8,.6,PLUM)
+ for(const y of [base,mid,1.215,top]){
+  const f=y===top?.33:.27
+  bar(0,y-(y===top?.025:.015),y===top?0:.02,3.5,y===top?.05:.03,y===top?.66:.50,'#ffd294')
+  quad([-1.745,y+.00045,f],[1.745,y+.00045,f],[1.745,y+.00045,-.231],[-1.745,y+.00045,-.231],'#ffe8b8','#965050')
+  plate(0,y+.174,-.237,3.492,.344,'#691d38','#281329')
+  plate(0,y-.025,f+.028,3.494,.053,'#08334e','#229899')
+  plate(0,y-.003,f+.029,3.494,.006,'#8cf6cf')
+  for(let i=-3;i<=3;i++)plate(i*.491,y-.054,f+.017,.32,.009,'#ff9643','#ffeda1')
+ }
+ // One cloche, two cartons and a second pack behind the first. The front is
+ // angled towards the shopper while keeping all corners inside the deck.
+ function glass(u,y,d,r,h,cap,lean=0){
+  const n=12,profile=cap?[[0,1],[.65,1],[.85,.86],[.97,.51],[1,.14]]:[[0,1],[.48,.91],[.92,1]]
+  const at=(i,j)=>[u+lean*profile[j][0]+r*profile[j][1]*sin(tau*i/n),y+h*profile[j][0],d+r*profile[j][1]*cos(tau*i/n)]
+  for(let j=1;j<profile.length;j++)for(let i=0;i<n;i++){
+   G.quad(at(i,j-1),at(i+1,j-1),at(i+1,j),at(i,j),i%3?navy:ICE,ICE)
+   if(i===10||i===2)quad(at(i,j-1),at(i+.055,j-1),at(i+.055,j),at(i,j),'#a1d2fc',ICE)
   }
-  // lower shelf: stock cartons and a sampler plate of teal star cookies
-  for(let i=0;i<3;i++)carton(F,-1.68+i*.17,B+.865,.15,false)
-  // loose cookies outside the case follow the master's case cookies: bright teal spiral with embedded yellow sugar stars (the C2 spiral-cookie design),
-  // three whole and one broken in two with crumbs, on a cream sampler plate. No dark chips anywhere.
-  put('post',-.04,B+.865+.01,-.93,.15,.02,.15,'#fff2cd')
-  const cookie=(x,z,r,rot)=>{
-   const y=B+.865+.02
-   put('dome',x,y,z,r,r*.55,r,TEALC)
-   tubeP(spiral(x,y+r*.55,z,r*.78,2.1,'up'),.0045,'#8ff0df',false,true)
-   for(let k=0;k<4;k++){const a=rot+k*1.6,rr=r*(.35+.18*(k%2));const sx=x+cos(a)*rr,sz=z+sin(a)*rr
-    box(sx,y+r*.5,sz,.02,.004,.007,'#f6e35a',0,a,0,true);box(sx,y+r*.5,sz,.007,.004,.02,'#f6e35a',0,a,0,true)}
-  }
-  cookie(-.07,-.99,.05,0); cookie(-.1,-.88,.05,1.1); cookie(.0,-.84,.05,2.3)
-  for(const s of [-1,1]){                                                               // the broken one: two crescents and a few crumbs
-   put('dome',-.01,B+.865+.02,-.985+s*.03,.05,.03,.026,TEALC,0,0,s*.0)
-   box(-.01,B+.865+.045,-.985+s*.03,.03,.004,.012,'#f6e35a',0,s*.5,0,true)
-  }
-  for(const [dx,dz] of [[.03,-.985],[.06,-.96],[.05,-1.03]])put('seed',dx,B+.865+.025,dz,.007,.005,.007,TEALC)
-  sign('Quantum Cookies',-.29,B+.8,-1.28,.9,.06,'#3a1a78',W,'#ffe7b0')
  }
- // Mintkind (#25): sliding metal tins on a glass display platform, a leaf mint showing in the open slot
- box(-.02,B+.85+.02,-.12,.36,.02,1.0,'#a9f0e0',0,0,0,true)
- box(-.02,B+.85+.012,-.12,.4,.016,1.04,'#6dd5c0')
- for(let i=0;i<4;i++){
-  const z=-.5+i*.24
-  box(-.03,B+.85+.06,z,.14,.04,.17,TEAL); box(-.105,B+.85+.063,z,.01,.025,.1,'#2a8070')
-  put('seed',-.105,B+.85+.07,z+.035,.012,.012,.028,'#8de05a'); put('seed',-.105,B+.85+.07,z-.04,.012,.012,.012,'#ffffff')
- }
- sign('Mintkind',-.2,B+1.1,-.12,.8,.12,TEAL,W,'#e9fbff')
- // Red Mill (#50): black-brown tin with a brass band, a lidded top with a knob, the big red R on a cream band
- for(let i=0;i<3;i++){
-  const z=.25+i*.2                                                    // z .175..725: clear of the Sapstone plinth (z 1.0..1.4)
-  col(-.04,B+.45+.015,z,.079,.016,BRASS)
-  col(-.04,B+.45+.025,z,.075,.14,'#2a1a14'); col(-.04,B+.45+.07,z,.077,.055,'#fff0d0'); col(-.04,B+.45+.152,z,.078,.014,BRASS); col(-.04,B+.45+.165,z,.065,.03,'#c8a04a')
-  put('seed',-.04,B+.45+.205,z,.02,.02,.02,BRASS); discX(-.118,B+.45+.095,z,.038,.008,'#c93a2f')
- }
- sign('Red Mill',-.305,B+.41,.45,.6,.06,'#2a1a14',W,'#e0b85a')
- // Rootkind (#53 jar, #54 beet-like root): amber dip, cream label, gold lid, a magenta root with a tapering tail
- for(let i=0;i<3;i++){
-  const z=1.35+i*.2
-  col(-.04,B+.85+.015,z,.08,.12,'#f0a040'); col(-.04,B+.85+.06,z,.083,.06,'#fff0d0'); col(-.04,B+.85+.124,z,.084,.012,COPPER); col(-.04,B+.85+.135,z,.085,.025,BRASS)
-  ball(-.125,B+.85+.07,z,.008,.025,.02,'#b0306a',false,'seed'); put('spire',-.125,B+.85+.043,z,.007,.025,.007,'#b0306a',0,0,PI)
- }
- sign('Rootkind',-.2,B+1.1,1.55,.7,.12,'#7a1f4a',W,'#fff0d0')
- // Sapstone broth (#55): amber glass jar, wooden lid, cream wave label, on a small rock plinth + stacked spice-broth tin beside
- put('stone',-.04,B+.45+.02,1.2,.22,.04,.44,'#4a3f3a')
- box(-.04,B+.45+.042,1.2,.2,.008,.4,BRASS)
- for(let i=0;i<2;i++){
-  const z=1.1+i*.2
-  col(-.04,B+.45+.05,z,.085,.17,'#c9701c'); col(-.04,B+.45+.1,z,.088,.06,'#fff0d0'); col(-.04,B+.45+.122,z,.089,.014,'#36ae97'); col(-.04,B+.45+.22,z,.07,.025,'#d9b27c')
-  put('seed',-.04,B+.45+.252,z,.02,.016,.02,'#8a522a')
- }
- col(-.04,B+.45+.015,1.52,.062,.075,'#7a3f1c'); col(-.04,B+.45+.09,1.52,.065,.016,BRASS)
- col(-.04,B+.45+.106,1.52,.056,.065,'#a84b26'); col(-.04,B+.45+.171,1.52,.059,.016,BRASS)
- sign('Sapstone broth',-.2,B+.7,1.2,.7,.1,'#7a3f1c',W,'#fff0d0')
+ lathe(-1.572,top,.099,[[0,.134,cherry],[.034,.13,gild],[.04,.12,cream],[.044,0,cream]],12)
+ glass(-1.572,top+.044,.099,.124,.279,true)
+ gem(-1.572,top+.327,.099,.021,.014,.021,gild,cream,7)
+ curl(-1.58,top+.14,.123,.099,0,.36,true)
+ for(let i=0;i<7;i++)gem(-1.53+i*.008,top+.048+.003*(i%3),.134+.043*sin(i*2),.007,.007,.006,aqua,sea,5)
+ star(-1.516,top+.065,.185,.014)
+ carton(F,P,print,-1.156,top,.179,.439,.235)
+ carton(F,P,print,-1.136,top,-.035,.423,.127)
+ carton(F,P,print,-.70,top,.156,.414,.14)
+ for(const u of [-1.156,-.70])shade(u,top,.112,.215,.123)
+ divider(-.467,top)
+ ticket(-1.544,top,0);ticket(-1.085,top,0)
 
- solarchew(F,B)
- // header (framed with copper & brass trim matching the drinks bay)
- box(.14,B+2.0,0,.04,.32,L,'#3a2230')
- box(.12,B+2.17,0,.055,.028,L+.04,BRASS)
- box(.12,B+1.83,0,.055,.024,L+.04,COPPER)
- for(const s of [-1,1])put('stone',.078,B+2.0,s*(L/2-.04),.025,.035,.035,BRASS)
- sign('Cookies, chews, mints and pantry',0,B+2.0,0,L-.2,.28,'#3a2230',W,IVORY)
- for(const s of [-1,1])box(.14,B+1.7,s*(L/2-.03),.05,.6,.05,'#3a2230')
+ // Foil gussets, zip seams and star-eyed Solarchew packs.
+ function pouch(u,y,d,h,col='#ffaf14',band='#542596',back=false){
+  const w=h*.325,f=d+h*.132,b=d-h*.12
+  const at=(v,a,z)=>[u+v*w,y+a*h,z]
+  const a=at(-.94,0,f),j=at(.94,0,f),k=at(1,.9,f),l=at(-1,.9,f)
+  quad(a,j,k,l,'#d86e14',col)
+  quad(a,j,at(.957,.31,f+.001),at(-.957,.31,f+.001),navy,band)
+  for(const s of [-1,1]){
+   const v=at(s*.94,0,f),m=at(s*.86,.52,b),n=at(s,.91,f)
+   tri(v,m,n,band,col);tri(v,m,at(s*.96,0,b),band)
+   tri(m,n,at(s,1,d),gild,col)
+   tri(at(s*.94,.64,f+.002),at(s*.76,.75,f+.002),at(s,.9,f+.002),gild,cream)
+  }
+  quad(l,k,at(1,1,d),at(-1,1,d),col,cream)
+  plate(u,y+h*.889,f+.003,2*w,h*.035,cream,gild)
+  if(back)return
+  for(const [v,size,id] of [[.74,.342,4],[.469,.203,5],[.196,.345,6]])
+   plate(u,y+v*h,f+.004,id===5?1.96*w:size*h,size*h,ICE,ICE,id)
+  shade(u,y,d,w,h*.16)
+ }
+ for(const u of [-.315,-.042]){
+  pouch(u,top,-.076,.353,gild,'#6622ad',true)
+  pouch(u,top,.155,.371)
+ }
+ ticket(-.205,top,1);divider(.105,top)
+ // Sampler saucer with the open corner of a cube showing the lime centre.
+ lathe(-.18,top,.266,[[0,.047,cream],[.018,.057,cream],[.019,0,gild]],7)
+ cube(F,-.266,B+top+.019,.18,.05,true)
+ // Licoria sleeves with a leaning last tube and a four-armed shelf clerk.
+ for(const u of [.218,.406,.603]){
+  const d=u>.5?.104:.167
+  const t=u>.5?.052:0
+  for(const v of [0,.297])lathe(u+(v?t:0),top+v,d,[[0,.077,'#682542'],[.017,.081,ICE],[.034,.078,'#abc8dc'],[.035,0,'#efb9a0']],9)
+  const coil=Array.from({length:40},(_,j)=>[u+j*t/39+.048*cos(j*.81),top+.038+.0065*j,d+.048*sin(j*.81),.014])
+  hose(coil,'#df0742',5)
+  glass(u,top+.029,d,.079,.289,false,t)
+  plate(u+t/2,top+.171,d+.079,.159,.073,'#99112f','#f5263f')
+  plate(u+t/2,top+.171,d+.08,.152,.068,ICE,ICE,10)
+ }
+ ticket(.41,top,1)
+ const lime='#b4ed2e',pea='#529a27'
+ lathe(.866,top+.021,.141,[[0,.041,navy],[.033,.063,'#942caa'],[.118,.034,'#ff9ae3'],[.149,.018,lime]],7)
+ gem(.856,top+.219,.148,.091,.083,.078,lime,pea)
+ for(const s of [-1,1]){
+  gem(.864+s*.035,top+.019,.158,.027,.019,.034,lime,pea,6)
+  gem(.83+s*.034,top+.231,.208,.022,.031,.014,navy,lime,7)
+  gem(.82+s*.034,top+.241,.222,.006,.006,.003,ICE,ICE,5)
+  for(const j of [0,1]){
+   const x=s===-1?.69+j*.029:1.01-j*.036,y=top+.099+j*.118
+   hose([[.856,top+.097+j*.028,.14,.014],[.864+s*.086,top+.054+j*.087,.176,.012],[x,y,.169,.012]],lime,5)
+   gem(x,y,.169,.021,.018,.018,lime,pea,5)
+  }
+ }
+ gem(.821,top+.191,.217,.019,.008,.006,navy)
+ // The three-portion violet tasting case and the small peeking creature.
+ bar(1.37,top+.028,.041,.714,.055,.225,'#522591')
+ for(let i=0;i<2;i++){
+  const u=1.112+i*.186
+  bar(u,top+.072,.046,.18,.035,.199,'#2c164d')
+  curl(u,top+.167,.057,.087,i)
+ }
+ bar(1.563,top+.174,.007,.293,.261,.041,'#432294')
+ relief(1.563,top+.177,.03,.124,.127,.009,navy,'#b06dff',14)
+ curl(1.563,top+.177,.059,.112,2)
+ gem(1.555,top+.332,.049,.102,.069,.055,'#50d7ff','#6843ca')
+ for(const s of [-1,1]){
+  gem(1.555+s*.039,top+.337,.102,.034,.034,.015,cream,'#f9988b',8)
+  gem(1.555+s*.037,top+.332,.117,.018,.021,.008,navy,navy,6)
+  for(let i=0;i<3;i++){
+   const x=1.555+s*(.091+.023*i),y=top+.422-.038*i
+   hose([[1.555+s*.071,top+.343,.054,.015],[x,y,.051,.004]],'#ff4673',4)
+   gem(x,y,.05,.012,.012,.012,ICE,'#fc9097',5)
+  }
+ }
+ gem(1.555,top+.308,.108,.009,.014,.006,navy)
+ ticket(1.361,top,0)
+
+ // Rootkind amber dip and Sapstone broth. Small reserve jars omit mouldings.
+ function jar(u,y,d,h,r,dip,rear=false){
+  const neck=dip?.87:.64,glass=dip?'#8e392a':'#d5641b',lid=dip?'#ffaf21':'#cc8854'
+  const shape=rear?[[0,.86,glass],[.73,1,glass],[.86,.61,glass],[1,.67,lid],[1,0,lid]]:
+   [[0,.86,'#581838'],[.093,1,glass],[.159,1,cream],[.65,1,'#ffdfa2'],[.681,1,glass],[.76,.952,glass],[.818,neck,gild],[.855,neck*.89,'#592437'],[.885,neck*1.06,'#aa481b'],[.97,neck*1.06,lid],[1,neck,cream],[1,0,lid]]
+  lathe(u,y,d,shape.map(([f,t,c])=>[f*h,t*r,c]),rear?6:10,1,rear?0:.05)
+  if(rear)return
+  const t=-.544
+  plate(u+sin(t)*r,y+.401*h,d+cos(t)*r,1.41*r,h*.452,ICE,ICE,dip?8:9,t)
+  plate(u,y+.717*h,d+r,.014,.045*h,ICE)
+  shade(u,y,d,r,r)
+ }
+ for(let i=0;i<4;i++){
+  const u=-1.602+.26*i
+  jar(u,mid,-.112,.255,.101,true,true)
+  jar(u,mid,.125,i===0?.176:.235,.113,true)
+  jar(u,base,.128,.249,.109,false)
+  jar(u,base,-.107,.27,.097,false,true)
+ }
+ plaque(-1.317,1.16,.627,13,'#912542')
+ plaque(-1.315,.802,.671,14,'#7c3922')
+ ticket(-1.226,mid,2);ticket(-1.381,base,2)
+ divider(-.659,mid);divider(-.664,base)
+ for(let i=0;i<2;i++)jar(-.51+.21*i,base,.143,.173,.091,true)
+ ticket(-.496,base,2)
+ for(let i=0;i<4;i++){
+  const u=-.067+i*.24
+  bar(u,base+.108,.123,.217,.206,.208,'#27192a')
+  plate(u,base+.108,.229,.214,.173,'#171122','#482833')
+  plate(u,base+.109,.231,.201,.107,ICE,ICE,11)
+  for(const y of [.014,.203])bar(u,base+y,.123,.221,.015,.213,gild)
+  lathe(u,base+.21,.123,[[0,.035,'#a55923'],[.019,.019,gild],[.043,.034,gild],[.051,0,cream]],7)
+ }
+ divider(.792,base)
+ for(let i=0;i<4;i++)pouch(.921+i*.226,base,.113,.25)
+ ticket(1.167,base,1)
+
+ // Mintkind. The exposed end of the slide drawer contains a curling leaf sweet.
+ bar(-.151,mid+.018,.019,.944,.036,.43,'#82ead7',true)
+ const tin='#009884'
+ for(let i=0;i<3;i++){
+  const u=-.451+i*.302
+  for(let j=0;j<[3,2,4][i];j++){
+   const y=mid+.038+j*.052
+   bar(u,y+.019,.001,.272,.037,.151,sea)
+   bar(u,y+.043,.001,.273,.009,.153,'#cff9cb')
+   plate(u,y+.021,.078,.169,.035,ICE,ICE,7)
+  }
+ }
+ const ey=mid+.112
+ for(const [u,d,w,h,c] of [[-.158,.181,.629,.155,'#d4e5d5'],[-.158,.188,.604,.133,'#264553'],[-.253,.191,.421,.155,'#fff5e8'],[-.253,.199,.41,.143,tin]]){
+  plate(u,ey,d,w-h,h,c,c)
+  for(const s of [-1,1])relief(u+s*(w-h)/2,ey,d,h/2,h/2,.005,c,c)
+ }
+ plate(-.289,ey,.207,.284,.097,ICE,ICE,7)
+ gem(-.114,ey,.211,.034,.034,.021,ICE,'#a6cbc1')
+ gem(.057,ey,.2,.051,.061,.014,'#bef053','#349c37')
+ hose([[.025,ey-.047,.217,.005],[.04,ey-.006,.217,.005],[.072,ey+.029,.217,.004],[.083,ey+.011,.217,.004],[.068,ey+.005,.217,.003]],'#368e35',4)
+ plaque(-.052,1.162,.418,15,sea);ticket(-.262,mid,1)
+ divider(.342,mid)
+ for(let i=0;i<4;i++)pouch(.457+i*.177,mid,.142,.237,['#ed50a6','#52d6fc',gild,'#d85af0'][i])
+ ticket(.716,mid,1)
+ // Wafers and folded paper boats with raspberry heads and streaked sugar tails.
+ for(let i=0;i<3;i++)for(let j=0;j<1+i%2;j++){
+  const u=1.219+.204*i
+  lathe(u,mid+j*.085,.137,[[0,.087,navy],[.009,.094,gild],[.067,.094,'#8d43c5'],[.074,.097,'#ffc2f5'],[.081,0,'#c2279b']],8)
+  star(u,mid+j*.085+.043,.234,.031)
+ }
+ for(let i=0;i<10;i++){
+  const u=-1.584+.352*i
+  if(i===4)continue
+  if(i<4||i>6){
+   for(let j=0;j<2;j++)bar(u,1.24+j*.053,.104,.299,.047,.197,[sea,'#f8ad2d','#af4186'][i%3])
+   plate(u,1.294,.204,.18,.046,ICE,ICE,i<4?7:5)
+  }else{
+   for(let j=-2;j<=2;j++){
+    const x=u+j*.063,y=1.329-.008*(j%2)
+    hose([[u+j*.031,1.231,.113,.006],[x,y,.086,.013]],gild,5)
+    gem(x,y,.086,.02,.026,.018,'#ff366c','#aa104c',5)
+   }
+   bar(u,1.245,.08,.313,.06,.174,'#77216c')
+   plate(u,1.246,.169,.208,.058,ICE,ICE,12)
+  }
+ }
+
+ // Enamel fascia and a foil valance tucked above the stock.
+ bar(0,2.037,-.026,3.57,.315,.10,'#33142d')
+ for(const s of [-1,1]){
+  bar(1.762*s,1.91,-.033,.048,.46,.081,cherry)
+  bar(0,2.037+s*.153,.046,3.57,.019,.055,gild)
+  relief(s*1.708,2.04,.081,.077,.157,.044,'#ffed8f','#eb7407',6)
+  star(s*1.708,2.04,.128,.053,4)
+ }
+ F.plate('cookie-marquee',1024,96,(a,w,h)=>{
+  const color=a.createLinearGradient(0,0,0,h)
+  color.addColorStop(0,'#662039');color.addColorStop(.6,'#2c1126');color.addColorStop(1,'#491a27')
+  a.fillStyle=color;a.fillRect(0,0,w,h)
+  a.font='900 71px sans-serif';a.textAlign='center';a.textBaseline='middle'
+  const title='COOKIES, CHEWS, MINTS AND PANTRY'
+  a.fillStyle='#ae5b26';a.fillText(title,w/2,54,998)
+  a.shadowColor='#fa8836';a.shadowBlur=5;a.fillStyle='#fffbd3';a.fillText(title,w/2,51,998)
+ },-.052,B+2.037,0,3.29,.282)
+ for(let i=0;i<48;i++){
+  const u=(i-23.5)*.071
+  tri([u-.036,1.889,.043],[u+.036,1.889,.043],[u,1.852,.073],i%2?gild:'#dd5e28',cream)
+ }
+ F.beam([-.054,B+2.41,1.76],[-.054,B+2.41,-1.76],.018,gild)
+ for(const s of [-1,1])bar(1.72*s,2.299,.052,.019,.227,.02,gild)
+ for(let i=0;i<15;i++){
+  const x=(i-7)*.229,c=[aqua,'#ff6824',cream][i%3],p=[x-.019,2.232,.105]
+  tri([x-.084,2.399,.063],[x,2.399,.083],p,c,'#9f5346')
+  tri([x,2.399,.083],[x+.084,2.399,.063],p,c,cream)
+  bar(x-.074,2.4,.072,.014,.044,.013,gild)
+ }
+ // The lintel limits the crown to 3.07 m above the finished floor.
+ // Ribbed fabric and a narrow star conveyor stop short of the cross aisle.
+ for(let j=0;j<6;j++)bar(-1.472+j*.53,3.052,1.216,.033,.034,.033,'#552554')
+ const rib=(u,i,drop=0)=>[u,2.664+.38*sin(i*PI/8)-drop,.328+i*.222]
+ for(let j=0;j<7;j++){
+  const u=-1.48+j*.53
+  for(let i=0;i<8;i++){
+   quad(rib(u,i),rib(u+.53,i),rib(u+.53,i+1),rib(u,i+1),i%2?'#562569':'#331c58','#813786')
+   quad(rib(u,i,.033),rib(u+.034,i,.033),rib(u+.034,i+1,.033),rib(u,i+1,.033),'#993f9c','#cf86e8')
+  }
+ }
+ F.beam([-.69,B+2.737,1.49],[-.69,B+2.737,-2.23],.022,gild)
+ for(let i=0;i<6;i++){
+  const u=-1.386+i*.671
+  bar(u,2.717,.69,.012,.346,.012,gild)
+  lathe(u,2.452,.69,[[0,.038,'#a23a21'],[.052,.105,gild],[.06,.108,cream],[.066,0,'#d65411']],7)
+  star(u,2.56,.712,.087)
+ }
+ // Baked pools of light break at the paving joints, leaving the cart box untouched.
+ const bands=[[.342,'#281938'],[.49,'#492e59'],[.73,'#967095'],[1.1,'#79719c'],[1.48,'#655e88'],[1.715,'#575275']]
+ for(let i=0;i<7;i++){
+  const u=-1.78+i*.503
+  for(let j=1;j<bands.length;j++){
+   const [d,c]=bands[j-1],[e,h]=bands[j]
+   const high=i%3===1?'#f6ae89':'#cc8692'
+   quad([u,.002,d],[u+.49,.002,d],[u+.49,.002,e],[u,.002,e],j===3?high:c,j===2?high:h)
+  }
+ }
+ G.finish('Pantry Row · glass cloche and shelf dividers',true)
+ P.finish('Pantry Row · labels, foil and crimped canopy')
+ S.finish('Pantry Row · slide tins, amber bottles and pulled sweets')
+ sweetWall(B)
 }
 
 // ---- Drinks bay: Sunpogo cans (Products #70-72) and Sporesip vials (#67), faces the through lane ---------------------------

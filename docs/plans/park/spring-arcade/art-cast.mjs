@@ -13,6 +13,7 @@
 //  AGATE LAGOON (level 0)          Sniffle's walnut cabinet at the west end of the aisle, x -35.3..-34.5, z 47.5..49.0.
 import {placeCast} from './park-cast.mjs'
 import cabinetLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logos/cabinet-13.webp?url&inline'
+import grinLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp?url&inline'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI
@@ -687,25 +688,365 @@ function plinth(nx,y0,nz,w,d,h,col,trim){
  ctx.put('box',nx,y0+h+.012,nz,w+.06,.024,d+.06,trim,0,0,0,true)      // polish2: the trim is lit so the plinth edge shows at night
 }
 
+// Split Grins. The six cast clones retain the authored maps and normal detail.
+// Add a local key, a coloured rim and reflected footlight in the model frame.
+// Cast copies outside this case continue to use their unmodified material.
+function grinLight(child,turn,colour,fill){
+ const c=cos(turn),s=sin(turn),lamp=new T.Color(colour)
+ child.traverse(o=>{
+  if(!o.isMesh)return
+  const g=o.geometry,{position:p,normal:n}=g.attributes
+  const geo=new T.BufferGeometry(),rgb=new Float32Array(p.count*3)
+  for(const [k,v] of Object.entries(g.attributes))geo.setAttribute(k,v)
+  geo.setIndex(g.index)
+  for(let i=0;i<p.count;i++){
+   const u=n.getX(i)*c+n.getZ(i)*s,v=n.getY(i),w=n.getZ(i)*c-n.getX(i)*s
+   const key=Math.max(0,.79*w+.48*v-.37*u),rim=(1-Math.abs(w))**3
+   const pool=Math.max(0,1-p.getY(i)*2.5)*Math.max(0,.5-v)
+   const bounce=fill*(rim*2.8+pool*2.4)
+   rgb.set([fill*(.98+key*1.32)+bounce*lamp.r,fill*(.88+key*1.1)+bounce*lamp.g,
+            fill*(1.04+key*1.24+rim*.82)+bounce*lamp.b],3*i)
+  }
+  geo.setAttribute('color',new T.BufferAttribute(rgb,3))
+  o.geometry=geo
+  const m=o.material=o.material.clone()
+  m.vertexColors=true
+  if(m.emissiveMap)m.emissiveIntensity*=1.58
+  // Keep a little of the stage light when the gallery switches to night.
+  m.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
+    '#include <emissivemap_fragment>\ntotalEmissiveRadiance += .24 * diffuseColor.rgb;')
+  }
+ })
+}
+
+function grinCounter(){
+ const cx=-37.425,wall=60.4,group=ctx.groups.detailsG,stage=new T.Group()
+ stage.position.copy(V(cx,G,wall))
+ stage.rotation.y=PI // Right and forward from the guest's point of view.
+ group.add(stage)
+ const ink=0x1a081e,plum=0x501338,wine=0x8d113a,berry=0xdf1642,gold=0xffac36,
+       amber=0xba501c,ivory=0xffedb0,opal=0xfff8e1,sides=[-1,1]
+ const batch=()=>({pos:[],rgb:[],ix:[]}),paint=batch(),glass=batch(),colours=new Map()
+ function tint(c,f=1){
+  if(!colours.has(c))colours.set(c,new T.Color(c))
+  return colours.get(c).clone().multiplyScalar(f)
+ }
+ function face(pts,col,light,alpha){
+  const {pos,rgb,ix}=alpha?glass:paint,first=pos.length/3
+  pts.forEach((p,i)=>{
+   pos.push(...p)
+   const c=Array.isArray(col)?col[i]:col
+   rgb.push(...(c.isColor?c:tint(c,light?.[i]??1)).toArray())
+   if(alpha)rgb.push(alpha[i])
+   if(i>=2)ix.push(first,first+i-1,first+i)
+  })
+ }
+ const ring=(n,f)=>Array.from({length:n},(_,j)=>f(2*PI*j/n,j))
+ const oval=(x,y,z,w,h,n=10)=>ring(n,a=>[x+w*cos(a),y+h*sin(a),z])
+ function join(a,b,c,tones,alpha){
+  a.forEach((p,i)=>{
+   const j=(i+1)%a.length
+   face([p,a[j],b[j],b[i]],c,tones,alpha)
+  })
+ }
+ function line(a,b,r,c){
+  const [x,y,z]=a,[u,v,w]=b,t=r/Math.hypot(u-x,v-y),h=(v-y)*t,k=(x-u)*t
+  face([[x-h,y-k,z],[u-h,v-k,w],[u+h,v+k,w],[x+h,y+k,z]],c,[.48,.76,1.1,1.55])
+ }
+ function gem(x,y,z,w,h,c){
+  const tip=[x-w*.24,y+h*.19,z+w*.39],p=oval(x,y,z,w,h,4)
+  p.forEach((a,i)=>face([a,p[(i+1)%4],tip],c,[.65,.46,[1.3,2.45,.85,.48][i]]))
+ }
+ function slab(x,y,z,w,h,d,c){
+  const row=t=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+u*w/2,y+t*h/2,z+v*d/2])
+  const cap=row(1)
+  join(row(-1),cap,c,[.26,.52,1.33,.93])
+  face(cap,c,[.39,.62,1.32,1.05])
+ }
+ function tooth(x,y,z,w,h,lean,c=opal){
+  const crown=(t,r)=>ring(7,a=>[x+lean*t*t+w*r*cos(a),y-h*t,z+w*r*sin(a)*.82])
+  const a=crown(0,.88),b=crown(.32,1),d=crown(.72,.57),tip=crown(1,.08)
+  join(a,b,0xffc88e,[.43,.26,.98,1.12])
+  join(b,d,c,[.73,1.17,.96,.54])
+  join(d,tip,c,[.82,.58,1.2,.89])
+  face(tip,ivory)
+  gem(x-w*.26+lean*.21,y-h*.455,z+w*.753,w*.105,Math.abs(h)*.108,0xffffff)
+ }
+ // The lower jaw. Feet and push mechanisms are recessed inside the original lip.
+ slab(0,.134,.595,4.51,.308,1.19,plum)
+ slab(0,.008,.621,4.545,.048,1.242,0xab2947)
+ slab(0,.025,.625,4.562,.012,1.25,gold)
+ slab(0,.288,.631,4.58,.026,1.262,amber)
+ slab(0,.312,.637,4.60,.024,1.274,gold)
+ slab(0,.215,1.224,4.42,.159,.056,amber)
+ for(const s of sides){
+  for(const z of [.123,1.122])slab(s*2.096,-.044,z,.258,.066,.216,amber)
+  for(let i=0;i<3;i++)tooth(s*(2.186-.067*i),.034,1.204,.043,-.139+.033*i,-s*.014,0xf09aff)
+  slab(s*2.231,.174,1.193,.062,.288,.097,gold)
+ }
+ for(let i=-2;i<=2;i++){
+  const arch=(r,j)=>[i*.75+r*cos(j*PI/7),.031+r*.61*sin(j*PI/7),1.228]
+  for(let j=0;j<7;j++){
+   face([[i*.75,.031,1.228],arch(.149,j),arch(.149,j+1)],[0xffe9ff,0xad1bc8,0xe256ff])
+   line(arch(.157,j),arch(.157,j+1),.008,gold)
+  }
+ }
+ // Deepening ribs in the mouth. Feather the colour across each fluted return.
+ slab(0,1.326,.005,4.542,2.125,.069,0x1f0f31)
+ const rib=(t,r)=>[r*2.27*cos(t),.32+r*2.02*sin(t)**.53,.044+r*.072]
+ for(let k=0;k<5;k++)for(let j=0;j<24;j++){
+  const a=j*PI/24,b=(j+1)*PI/24,r=1-k*.118
+  for(const [u,v,c] of [[0,.023,0x983474],[.023,.118,k%2?0x3a3666:0x352045]]){
+   face([rib(a,r-u),rib(b,r-u),rib(b,r-v),rib(a,r-v)],c,[.41,.57,1.08,1.26])
+  }
+ }
+ // Velvet scallops in front of the suspended tooth lights. Fold peaks catch
+ // the raspberry uplight, the underside collapses into a blackcurrant shadow.
+ function hem(u){
+  return 1.86-.055*cos(13*u)-.362*Math.max(0,Math.min(1,(u-1.19)*1.34))
+ }
+ for(const s of sides){
+  const fold=(i,t)=>{
+   const u=2.275*i/44
+   return [s*u,hem(u)+t*(.455+.095*sin(u*5)),1.018-.051*(i%2)-.16*t*t+.03*cos(u*9)]
+  }
+  for(let i=0;i<44;i++){
+   for(const [a,b,c] of [[0,.17,wine],[.17,.39,plum],[.39,.79,0xb3103d],[.79,1,wine]]){
+    face([fold(i,a),fold(i+1,a),fold(i+1,b),fold(i,b)],c,i%2?[.3,1.6,.8,.15]:[.89,.19,.24,1.2])
+   }
+   const p=fold(i,0),q=fold(i+1,0)
+   line(p,q,.013,gold)
+   face([p,q,[q[0],q[1]-.055,q[2]],[p[0],p[1]-.047,p[2]]],gold,[.42,.76,1.42,.62])
+   const a=fold(i,1),b=fold(i+1,1)
+   face([a,b,[b[0],b[1],.03],[a[0],a[1],.03]],plum,[.99,.5,.12,.22])
+  }
+  for(const [x,w,h] of [[.184,.079,.161],[.349,.093,.192],[.941,.116,.238],[1.193,.122,.271],[1.453,.109,.242],[1.732,.122,.194],[2.094,.151,.446]]){
+   tooth(x*s,hem(x)+.04,.887,w,h,-s*w*.39)
+  }
+  // Pulled side curtains terminate behind the cast, clear of the outstretched hands.
+  for(let j=0;j<8;j++){
+   const edge=(k,y)=>[s*(2.267-k*(.016+.019*Math.abs(y-.98))),y,.19+.029*k+.036*(k%2)]
+   for(const [a,b] of [[.325,.98],[.98,1.94]]){
+    face([edge(j,a),edge(j+1,a),edge(j+1,b),edge(j,b)],wine,j%2?[1,.21,.09,1.54]:[.25,1.48,.98,.14])
+   }
+  }
+  for(const [i,u] of [1.393,1.711,2.038].entries()){
+   const x=s*u,y=[2.012,1.898,1.762][i]
+   const lid=(r,z)=>ring(12,a=>[x+.19*r*cos(a),y+.109*r*sin(a)*(1-.46*Math.abs(cos(a))),z])
+   join(lid(1.08,1.04),lid(.92,1.086),gold,[.31,.68,1.34,.62])
+   face(lid(.92,1.085),ink)
+   join(lid(.84,1.088),lid(.54,1.11),0xff9223,[.41,.72,1.54,1.06])
+   face(lid(.54,1.11),0xffdf47)
+   gem(x+s*[.023,-.033,.002][i],y,1.113,.018,.078,0x17091c)
+   gem(x-.039,y+.032,1.127,.018,.019,0xffffff)
+  }
+  // Exposed spring and jewelled end pin for the die-cut theatre sign.
+  slab(s*1.334,2.176,1.04,.062,.29,.073,amber)
+  for(const y of [2.063,2.29])gem(s*1.334,y,1.082,.051,.044,gold)
+  for(let j=0;j<6;j++)line([s*(1.128+j*.032),2.123,1.079],[s*(1.157+j*.032),2.224,1.079],.009,ivory)
+ }
+ const logo=new T.TextureLoader().load(grinLogo,()=>globalThis.study?.draw?.())
+ logo.colorSpace=T.SRGBColorSpace
+ const badge=new T.Mesh(new T.PlaneGeometry(2.376,2.376*376/1254),new T.MeshBasicMaterial({map:logo,alphaTest:.4}))
+ badge.position.set(0,2.075,1.146)
+ stage.add(badge)
+ // Scalloped enamel surround and shadow, behind the printed face.
+ for(let i=0;i<11;i++){
+  const x=(i-5)*.207
+  join(oval(x,2.052,.987,.171,.277),oval(x,2.052,1.131,.167,.277),0x561537,[.25,.63,.9,1.08])
+  face(oval(x,2.052,1.131,.167,.277),ink)
+ }
+ // Individual press faces. Raise the pictograms off the domed enamel.
+ function button(x,i,c){
+  const y=.076
+  slab(x,.053,1.213,.106,.097,.032,ink)
+  for(let k=0;k<3;k++)line([x-.071,.044+k*.027,1.225],[x+.071,.058+k*.027,1.225],.008,gold)
+  const cap=(r,z)=>ring(12,a=>[x+r*.135*cos(a),y+r*.084*sin(a),z-r*.019*sin(a)])
+  join(cap(1,1.202),cap(1,1.23),amber,[.21,.5,.94,.98])
+  join(cap(1,1.23),cap(.866,1.24),gold,[.42,1,1.62,.68])
+  join(cap(.866,1.24),cap(.67,1.252),c,[.26,.58,1,1.24])
+  face(cap(.67,1.252),c,[1.1,1.6,1.12,1.36,1.42,1,.75,.63,.47,.59,.87,.92])
+  const p=(u,v)=>[x+.055*u,y+.044*v,1.258-.01*v]
+  const mark=(a,b,r=.006)=>line(p(...a),p(...b),r,opal)
+  const disc=(a,b,r,col=opal)=>face(ring(8,t=>p(a+r*cos(t),b+r*sin(t))),col)
+  if(i===0){
+   mark([0,-.67],[0,.72])
+   for(let j=0;j<3;j++)for(const s of sides){
+    const v=.77-j*.57
+    mark([0,v],[s*(.55+j*.14),v-.13])
+    mark([s*(.55+j*.14),v-.13],[s*(.69+j*.14),v-.38])
+   }
+  }else if(i===1){
+   face([p(-1.11,0),p(-.47,.68),p(.47,.68),p(1.11,0),p(.47,-.68),p(-.47,-.68)],opal)
+   face([p(-.24,0),p(0,.67),p(.24,0),p(0,-.67)],wine)
+  }else if(i===2){
+   disc(0,-.14,.61)
+   for(let j=0;j<5;j++)mark([(j-2)*.21,0],[(j-2)*.398,.96-.155*(j-2)**2],.0066)
+  }else if(i===3){
+   for(const s of sides)face([p(0,.63),p(.42*s,.87),p(.82*s,.62),p(.56*s,-.91),p(.32*s,-.79),p(0,-.08)],opal)
+  }else if(i===4){
+   for(const [a,b,r] of [[-.54,-.27,.51],[.47,-.35,.38],[.21,.54,.47]]){
+    disc(a,b,r)
+    disc(a+.033,b-.071,r*.55,c)
+   }
+  }else{
+   for(const d of [-.6,0,.6])face([p(d-.42,-.83),p(d-.2,.28),p(d+.37,.86),p(d+.1,.1)],opal)
+  }
+ }
+ const order=[
+  // Cast, inscription, sculpt yaw, footlight, velvet, window height, fill.
+  ['ribcage_brute','Gorehusk',0,0xff631f,0x62233d,.817,1.35],
+  ['maw_maiden','Madame Devoura',0,0xfe1d59,0x82104d,.961,1.29],
+  ['apron_ghoul','Tallowgob',0,0xbb4cff,0x531876,1.035,1.19],
+  ['mab_milktooth','Mab Milktooth',0,0xffb236,0xc44b60,.974,.83],
+  ['frill_gulper','Mirebelly',-1.18,0x34ef7d,0x0c5d58,.89,1.42],
+  ['seam_stalker','Hushlurk',-1.15,0x24cced,0x133969,1.012,1.4]
+ ]
+ const foot=.421,dz=.75
+ order.forEach(([id,name,turn,c,cloth,h,fill],i)=>{
+  const x=(i-2.5)*.75
+  const mount=new T.Group()
+  mount.addEventListener('childadded',({child})=>grinLight(child,turn,c,fill))
+  group.add(mount)
+  placeCast(mount,id,V(cx-x,G+foot,wall+dz),[.69,1.04,.84],PI,false,turn)
+  ctx.sign(name,cx-x,G+.205,wall+1.266,.722,.137,'#30102b',PI,'#fff0bc')
+  button(x,i,c)
+  // A folded foil cartouche opens into each case. Side wings share the
+  // display colour but turn inward to catch the lamp from the opposite side.
+  const carton=(u,y,z)=>[x+u,y,z+.196+u*(i-2.5)*.057]
+  const low=.333,top=foot+h-.076
+  const card=(w,base,roof,z)=>[carton(-w,base,z),carton(-w,roof-.102,z),carton(0,roof,z),carton(w,roof-.102,z),carton(w,base,z)]
+  const a=card(.319,low,top,0),b=card(.307,low,top-.016,.007),d=card(.252,low,top-.086,.012)
+  join(a,b,gold,[.25,.62,1.33,.57])
+  join(b,d,cloth,[1.6,1.05,.35,.53])
+  const inset=card(.242,low+.006,top-.101,.015)
+  join(d,inset,ivory,[.51,.36,.78,.32])
+  const bright=tint(c,.39).add(tint(0xffc897,.095))
+  face(inset,[bright,tint(cloth,.21),tint(cloth,.43),tint(cloth,.33),bright])
+  for(const s of sides){
+   const wing=carton(s*.36,low,.073),end=carton(s*.36,top-.172,.073)
+   face([carton(s*.319,low,0),wing,end,carton(s*.319,top-.102,0)],cloth,[.21,.67,.93,.42])
+   line(wing,end,.004,gold)
+   const [u,,v]=carton(.278*s,0,.024)
+   line([u,low,v],[u,top-.104,v],.002,gold)
+   for(const f of [.31,.76]){
+    const y=low+(top-low)*f
+    gem(u,y,v+.006,.039,.044,gold)
+    gem(u,y,v+.022,.009,.032,ink)
+   }
+  }
+  // The cloche follows a softened rectangular footprint. This preserves
+  // clearance for Mirebelly's rear feet and the extended front claws.
+  const sq=v=>Math.sign(v)*Math.sqrt(Math.abs(v))
+  const lip=(y,r,depth=.437)=>ring(16,a=>[x+.36*r*sq(cos(a)),y,dz+depth*r*sq(sin(a))])
+  const trim=[0xff8d32,0xffdb74,0xffb725,0xfff5bb,0x96ff64,0x91ffea][i]
+  const base=lip(.325,.971),rim=lip(.351,1),edge=lip(.398,1),topEdge=lip(.418,.984)
+  join(base,rim,amber,[.27,.62,1.19,.83])
+  join(rim,edge,cloth,[.62,.21,1.68,.86])
+  join(edge,topEdge,trim,[.67,.93,1.52,.84])
+  const core=lip(foot,.874)
+  join(topEdge,core,c,[1.65,.92,.61,1.19])
+  face(core,cloth)
+  for(let j=0;j<8;j++){
+   const [u,,z]=rim[j],[v,,w]=rim[j+1],a=(u+v)/2,b=(z+w)/2
+   if(i===1||i===2||i===5){
+    const size=i===1?.04:i===2?.022+.021*(j%2):.014
+    face([[u,.4,z+.001],[v,.4,w+.001],[a,.392-size,b+.005]],trim,[.56,1.3,.84])
+   }
+   gem(a,.37,b+.007,i===4?.025:.018,i===3?.019:.025,i%2===0?trim:gold)
+  }
+  // Soft, deliberately narrow glass highlights at the returns only.
+  // No opaque sill, vertical bars or highlights in front of the faces.
+  const dome=foot+h,shoulder=lip(dome-.157,1),crown=lip(dome-.036,.842)
+  join(topEdge,shoulder,c,null,[.088,.088,.017,.017])
+  join(shoulder,crown,0xfff8f2,null,[.018,.018,.073,.073])
+  const roof=lip(dome,.512)
+  join(crown,roof,c,null,[.111,.111,.016,.016])
+  face(roof,opal,null,roof.map(()=>.026))
+  for(const j of [7,8,15,0]){
+   const a=shoulder[j],b=crown[j],p=topEdge[j]
+   const offset=(pt,d)=>[pt[0]+d*(x-pt[0]),pt[1],pt[2]+.002]
+   face([p,a,offset(a,.028),offset(p,.012)],ivory,null,[.093,.33,.07,.023])
+   face([a,b,offset(b,.064),offset(a,.028)],opal,null,[.18,.69,.1,.26])
+  }
+  const point=[x,1.824,.615]
+  face([point,[x-.344,.408,.465],[x+.344,.408,.465]],c,null,[.35,.012,.012])
+  // Low elliptical shadow pools under the feet. Deliberately separate
+  // the shoes on the two lanky figures.
+  const shadow=(u,v,w,d)=>face(ring(9,t=>[x+u+w*cos(t),foot+.001,dz+v+d*sin(t)]),ink)
+  if(i===0){for(const s of sides)shadow(.244*s,.126,.102,.118)}
+  else if(i===2||i===3){
+   for(const s of sides)shadow(i===2?s*.197-.029:s*.052-.027,i===2?s*.087:0,.085,.089)
+  }else if(i===5){
+   shadow(-.112,.012,.121,.095)
+   shadow(.253,.169,.101,.123)
+  }else shadow(0,.004,.338,.342)
+ })
+ // Wall-hung windups and a gathered curtain to the left of the case.
+ // Keep the rack shallow and entirely on the solid return before the door.
+ const pleat=(j,y)=>[-3.77+j*(.048+.038*Math.abs(y-1.284)),y,.125+.058*(j%2)]
+ for(let j=0;j<11;j++){
+  for(const [a,b] of [[.048,1.284],[1.284,2.694]]){
+   face([pleat(j,a),pleat(j+1,a),pleat(j+1,b),pleat(j,b)],wine,j%2?[1.58,.16,.27,1.08]:[.17,1.03,1.77,.21])
+  }
+  line(pleat(j,.048),pleat(j+1,.048),.019,gold)
+ }
+ slab(-3.49,1.283,.193,.565,.061,.028,gold)
+ gem(-3.286,1.174,.218,.059,.13,gold)
+ gem(-3.286,1.147,.239,.027,.047,ink)
+ for(let j=0;j<3;j++){
+  const x=-2.754,y=.496+j*.477
+  slab(x,y+.167,.125,.516,.024,.036,amber)
+  for(const s of sides){
+   line([x+s*.078,y+.174,.144],[x+s*.078,y+.088,.149],.005,gold)
+   slab(x,y+s*.058,.152,.284,.051,.115,j===1?wine:berry)
+   for(let k=-2;k<=2;k++){
+    const u=x+k*.051,v=y+s*(.026+.004*(k%2))
+    face(oval(u,v,.212,.024,.024,6),opal,[.82,.93,1.05,1,.49,.59])
+   }
+   join(oval(x+.227,y+.034*s,.174,.037,.037,7),oval(x+.227,y+.034*s,.178,.021,.021,7),gold,[.52,1.23,.82,.48])
+  }
+  line([x+.129,y,.168],[x+.218,y,.172],.012,gold)
+ }
+ // Flush checked stone reflecting the six footlights and the bites between
+ // them. Sample shared corners in world space and leave the aisle clear.
+ const floor=-.073
+ function reflection(x,z,j){
+  const a=tint(j?0x38172e:0x52203c)
+  const dist=Math.max(0,z-1.25)
+  const t=(x+.041*sin(83*z+6*x))/.75+2.5,i=Math.max(0,Math.min(5,Math.round(t)))
+  const patch=Math.exp(-((t-i)**2*11+dist**2*2.95))*(.44+.23*cos(63*z+13*x))
+  a.add(tint(order[i][3],patch))
+  a.add(tint(0xf244cc,.29*Math.exp(-dist*dist*2.9)*sin(t*PI)**6))
+  if(Math.abs(x)<2.33)a.multiplyScalar(Math.min(1,.164+dist*3.88))
+  return a
+ }
+ for(let i=-15;i<10;i++)for(let j=0;j<12;j++){
+  const tile=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>[Math.min(2.4,a*.25),floor,.016+b*.25])
+  face(tile,tile.map(([x,,z])=>reflection(x,z,(i+j)%2)))
+ }
+ for(let k=0;k<31;k++){
+  const curve=(i,d)=>[-2.43+.055*i-.368*sin(.179*i)+d,floor+.002,.511+.078*i]
+  face([curve(k,0),curve(k,.051),curve(k+1,.051),curve(k+1,0)],gold,[.221,.62,.31,.135])
+ }
+ for(const [b,name,transparent] of [[paint,'Split Grins • Devoura counter',false],[glass,'Split Grins • cloches and light',true]]){
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(b.pos,3))
+  g.setAttribute('color',new T.Float32BufferAttribute(b.rgb,transparent?4:3))
+  g.setIndex(b.ix)
+  const m=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent,depthWrite:!transparent})
+  m.forceSinglePass=true
+  const shop=new T.Mesh(g,m)
+  shop.name=name
+  stage.add(shop)
+ }
+}
+
 export default function build(){
  // ---- SPLIT GRINS pocket (Grin Theatre, level G): south wall z 60.3, aisle north of the plinth stays 2.4 m ---------------
  ctx.group('detailsG')
- {
-  const z0=60.4, depth=1.25, x0=-39.7, x1=-35.15, cz=z0+depth/2
-  plinth((x0+x1)/2,G,cz,x1-x0,depth,.3,PLUM,'#d9a441')
-  // backdrop on the south wall: plum banner, candy-pink name, the tiny zipper imp
-  ctx.put('box',(x0+x1)/2,G+1.4,60.38,x1-x0,2.2,.05,'#7a4a86',0,0,0,true)   // polish2: lit mid-mauve so the dark figures (Gorehusk, Devoura, Hushlurk) separate from the wall
-  ctx.sign('Split Grins',(x0+x1)/2,G+2.15,60.34,2.6,.42,'#2c1030',PI,'#ff5a7a')
-  const imp=frame(x1-.55,G+.3,60.9,-PI/2,.9)   // tiny round black imp with two lavender horns and a white zipper down its eyeless face
-  imp.R(0,.14,0,.1,.1,.1,INK); for(const z of [-1,1]) imp.K('spire',0,.28,z*.05,.02,.08,.02,'#b9a1e4',0,0,z*.3); imp.B(-.098,.14,0,.01,.14,.012,'#fff',true)
-  const order=[['seam_stalker','Hushlurk',-1.15],['frill_gulper','Mirebelly',-1.18],['mab_milktooth','Mab Milktooth'],
-    ['apron_ghoul','Tallowgob'],['maw_maiden','Madame Devoura'],['ribcage_brute','Gorehusk']]
-  order.forEach(([id,name,turn],i)=>{
-   const x=-39.3+i*.75
-   placeCast(ctx.groups.detailsG,id,V(x,G+.324,61.15),[.69,1.04,.84],PI,false,turn)
-   ctx.sign(name,x,G+.12,61.67,.66,.14,'#2c1030',PI,'#ffe9c0')  // and on the north face for the aisle
-  })
- }
+ grinCounter()
  // ---- Cabinet 13: Madam Lining beside the L1/W run (z 62.5..69.5), run face x -39.05; aisle to the seats x -34.7 ---------
  liningCounter()
 

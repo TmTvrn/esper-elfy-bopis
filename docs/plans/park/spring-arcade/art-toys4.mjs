@@ -45,12 +45,25 @@ function word(a,str,x,y,size,fill,stroke,lw,style='900',font=BLACK){
 }
 function star(a,cx,cy,r,r2,pts,rot,fill){a.beginPath();for(let i=0;i<pts*2;i++){const rad=i%2?r2:r,an=rot+i*PI/pts;a.lineTo(cx+rad*cos(an),cy+rad*sin(an))};a.closePath();a.fillStyle=fill;a.fill()}
 
-// #378 nameplate: cream letters on navy, steel border, like the old plate but with the new name.
+// #378. One small stamped mark shared by the cabinet and the retail cartons.
 const gyrewayPlate=(a,W,H)=>{
- a.fillStyle='#8a93a6';rr(a,0,0,W,H,H*.14);a.fill()
- a.fillStyle='#16224a';rr(a,H*.07,H*.07,W-H*.14,H-H*.14,H*.1);a.fill()
- word(a,'GYREWAY',W*.5,H*.42,H*.5,'#f6ecd2','#0b1230',H*.05)
- word(a,'TURN GATE',W*.5,H*.8,H*.2,'#9bd2ff',null,0,'800',FONT)
+ const panel=(x,y,w,h,b,c)=>{
+  a.beginPath()
+  for(const [u,v] of [[b,0],[w-b,0],[w,b],[w,h-b],[w-b,h],[b,h],[0,h-b],[0,b]])a.lineTo(x+u,y+v)
+  a.closePath();a.fillStyle=c;a.fill()
+ }
+ const alloy=a.createLinearGradient(0,0,0,H)
+ for(const [t,c] of [[0,'#fffcdb'],[.35,'#a99bb5'],[.55,'#464369'],[.78,'#ffebd0'],[1,'#b5a4b4']])alloy.addColorStop(t,c)
+ panel(0,0,W,H,29,alloy);panel(7,7,W-14,H-14,25,'#101637')
+ panel(19,H-47,W-38,15,6,'#ff771c')
+ panel(105,H-60,W-210,59,16,'#241634')
+ panel(109,H-56,W-218,54,14,alloy)
+ a.save()
+ a.font='900 136px '+BLACK
+ a.transform((W-96)/a.measureText('GYREWAY').width,0,-.18,1,W/2+13,0)
+ for(let i=6;i>=0;i--)word(a,'GYREWAY',-i,76+i,136,i?'#895229':'#ffeed1',i?'#090f26':'#fff8da',i?8:2)
+ a.restore()
+ word(a,'T U R N   G A T E',W/2,H-27,37,'#161630')
 }
 // #380 nameplate: silver italic on black with a gold border.
 const phasePlate=(a,W,H)=>{
@@ -1185,64 +1198,459 @@ export default function build(){
  const pool=(name,x,y,z,r,col,o)=>{const m=new T.Mesh(geoDisc,glow(col,o));m.rotation.x=-PI/2;m.position.copy(V(x,y,z));m.scale.setScalar(r);group(name).add(m)}
 
  // =====================================================================================================================
- //  #378 THE CROSSING, working name GYREWAY (the old "Renewal" turn gate). Level 2, A2 Crystal Choir, beside the A2/I lock-table island
- //  and facing the NW stair arrival (x -35.5). Built from Astra's proof A5 (geometry reference, not printed on anything). Kept: the
- //  rusted bezel with fasteners, the cool cyan rim, the tactile brass side wheel and a small dial. Changed: the centre is genuinely
- //  OPEN (nothing in the middle but a token), a violet sleeve lines the aperture, three offset translucent violet fins spiral away
- //  from the viewer, a violet and a cyan orbit ring tilt round the hole. The base plaque is left blank. No green. Both faces match.
- // =====================================================================================================================
+ // #378 GYREWAY. Gate-local coordinates are north (right on the badge), up and east (toward the aisle).
+ // The staggered world pieces sit behind the clear bore, with a rock spur reaching out through it.
  {
-  const g=rig('toys42',-33.6,F2,47.0), cy=1.42
-  const {K,M,TU,mesh,ring}=g
-  // plinth with a sled under the ring, blank navy plaque on both faces
-  K('box',0,.15,0,1.0,.3,2.5,'#33384a');K('box',0,.31,0,1.04,.03,2.54,'#6b7390')
-  K('box',0,.4,0,.5,.18,1.1,'#7a4a36');K('box',0,.42,0,.54,.04,1.16,'#a0623f')
-  K('box',0,.23,1.26,1.0,.12,.04,'#35d6ff',true);K('box',0,.23,-1.26,1.0,.12,.04,'#35d6ff',true)
-  for(const sd of [-1,1]){K('box',sd*.505,.17,0,.02,.26,1.5,'#8a93a6');K('box',sd*.512,.17,0,.02,.2,1.4,'#16224a')}
-  // rusted steel bezel: 28 chunky segments, rust patches on a third of them
-  const N=28
-  for(let i=0;i<N;i++){
-   const t=i*2*PI/N+.04, rust=rnd(i+5)<.34
-   K('box',0,cy+.9*sin(t),.9*cos(t),.36,.23,.22,rust?'#8a5a3c':i%2?'#7c8498':'#697186',false,t-PI/2)
-   if(i%2===0)K('box',0,cy+.9*sin(t),.9*cos(t),.4,.05,.2,'#9aa2b6',false,t-PI/2)       // raised lip, both faces
+  const g=rig('toys42',-33.6,F2,47),cy=1.42,tau=2*PI,S=[-1,1]
+  const ink='#100f2c',navy='#27234b',plum='#592d68',steel='#8a87ad',silver='#f4dbca',rust='#c36130',
+        gold='#ffab2f',cream='#fff3c1',ice='#97ffff',blue='#119bff',aqua='#00efff',rose='#ff458c',violet='#7336eb'
+  const batches=[0,1].map(()=>({p:[],c:[],i:[]})),colors=new Map()
+  const face=(pts,col,k=1,alpha)=>{
+   const {p,c,i}=batches[alpha==null?0:1],j=p.length/3
+   pts.forEach(([x,y,z],h)=>{
+    const key=Array.isArray(col)?col[h]:col,f=Array.isArray(k)?k[h]:k
+    if(!colors.has(key))colors.set(key,new T.Color(key))
+    const rgb=colors.get(key)
+    p.push(z,y,-x);c.push(rgb.r*f,rgb.g*f,rgb.b*(.12+.88*f)+.013*Math.max(0,1-f))
+    if(alpha!=null)c.push(Array.isArray(alpha)?alpha[h]:alpha)
+    if(h>1)i.push(j,j+h-1,j+h)
+   })
   }
-  for(let i=0;i<12;i++){const t=i*2*PI/12+.2
-   for(const sd of [-1,1]){K('round',sd*.19,cy+.96*sin(t),.96*cos(t),.04,.04,.04,'#c9a050');K('box',sd*.2,cy+.96*sin(t),.96*cos(t),.015,.045,.012,'#2b2f3c',false,t)}}
-  // cyan rim: lit, in the middle plane so both faces see it
-  ring(.775,0,cy,0,'#35d6ff',.04,true,40)
-  // violet sleeve lining the aperture: 24 slabs on R .66 with square clips, open behind them
-  for(let i=0;i<24;i++){const t=i*2*PI/24
-   K('box',0,cy+.66*sin(t),.66*cos(t),.34,.07,.17,i%2?'#6a3fc0':'#7d52d6',false,t-PI/2)
-   if(i%3===0)K('box',0,cy+.7*sin(t),.7*cos(t),.04,.05,.05,'#9aa2b6',false,t-PI/2)}
-  // three offset translucent violet fins, ribbons that spiral inward and away from the viewer (viewed from +f; mirrored for -f)
-  const fin=(a0,turns,r0,r1,f0,f1,wid,n=20)=>{
-   const pos=[],idx=[]
-   for(let i=0;i<=n;i++){const t=i/n,a=a0+turns*2*PI*t,r=r0+(r1-r0)*t,f=f0+(f1-f0)*t
-    for(const w of [0,1]){const rr=r+(w?wid*(1-.4*t):0);pos.push(f,rr*sin(a),-rr*cos(a))}}
-   for(let i=0;i<n;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
-   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();return geo}
-  for(let k=0;k<3;k++){
-   const a0=k*2*PI/3+.3
-   mesh(fin(a0,.55,.60,.26,.15,-.15,.14),glow(k%2?'#9a5cff':'#7b3dff',.5),0,cy,0,1,1,1)
-   // lit edge lines (violet, with one cyan)
-   const pts=[];for(let i=0;i<=14;i++){const t=i/14,a=a0+.55*2*PI*t,r=.6+(.26-.6)*t;pts.push([.15-.3*t,cy+r*sin(a),r*cos(a)])}
-   TU(pts,.014,k===1?'#35d6ff':'#c7b3ff',true,true)
+  const quad=(a,b,c,d,col,k,alpha)=>face([a,b,c,d],col,k,alpha)
+  const panel=(x,y,z,w,h,col,k,alpha)=>quad([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],col,k,alpha)
+  const card=(x,y,z,w,h,c)=>quad([x-w/2,y,z-h/2],[x+w/2,y,z-h/2],[x+w/2,y,z+h/2],[x-w/2,y,z+h/2],c)
+  const drop=(x,y,z,w,d,c,opacity)=>{
+   const p=a=>[x+w*cos(a),y,z+d*sin(a)]
+   for(let j=0;j<12;j++)face([[x,y,z],p(tau*j/12),p(tau*(j+1)/12)],c,1,[opacity,0,0])
   }
-  // orbit rings: one violet, one cyan, tilted round the hole. Kept thin and well clear of the centre.
-  for(const [R,tilt,col,ph] of [[.5,.5,'#9a5cff',0],[.4,-.7,'#35d6ff',1.7]]){
-   const pts=[];for(let i=0;i<=24;i++){const a=i*2*PI/24+ph,x=R*cos(a),y=R*.8*sin(a);pts.push([.14*sin(a+tilt),cy+x*sin(tilt)+y*cos(tilt),x*cos(tilt)-y*sin(tilt)])}
-   TU(pts,.018,col,true,true)
+  // Stacked rectangular bevels and faceted elliptical sections. Each row carries its own finish.
+  function form(rows,n=0,cut=0){
+   let prev
+   rows.forEach(([x,y,z,w,d,c],j)=>{
+    const a=w/2,b=d/2,r=Math.min(a*.9,b*.9,cut)
+    const v=n?Array.from({length:n},(_,m)=>[a*cos(m*tau/n),b*sin(m*tau/n)]):
+     r?[[a-r,b],[-a+r,b],[-a,b-r],[-a,r-b],[r-a,-b],[a-r,-b],[a,r-b],[a,b-r]]:[[a,b],[-a,b],[-a,-b],[a,-b]]
+    const row=v.map(([u,t])=>[x+u,y,z+t])
+    if(!j)face(row,c,.34)
+    else prev.forEach((p,m)=>{
+     const h=(m+1)%row.length,b=n?.8+.34*sin(tau*(m+.3)/n):r?[1,1.35,.64,.42,.58,.43,.74,1.1][m]:[1,.63,.45,.8][m]
+     quad(p,prev[h],row[h],row[m],rows[j-1][5],[b*.53,b*.78,b,b*1.21])
+    })
+    prev=row
+   })
+   face(prev,rows.at(-1)[5],1.24)
   }
-  // a small token passing through the aperture, with a short streak behind it
-  K('post',0,cy+.03,.04,.07,.02,.07,'#ffd23f',true,.3,0,PI/2+.5);K('post',0,cy+.03,.04,.045,.024,.045,'#fff4d0',true,.3,0,PI/2+.5)
-  for(let i=1;i<=5;i++)K('box',.06*i,cy+.03+.01*i,.04+.012*i,.025,.012,.012,'#ffd23f',true)
-  // tactile brass side wheel on the lower right of the bezel, a dial on the face
-  {const t=-.55,c=cos(t),n=sin(t),R=1.06,wl=R*c,wu=cy+R*n
-   K('post',0,wu,wl,.14,.09,.14,'#c9a050',false,PI/2,0,0)
-   for(let i=0;i<16;i++){const a=i*2*PI/16;K('box',0,wu+.14*sin(a),wl+.14*cos(a),.09,.018,.03,'#e3c070',false,a-PI/2)}
-   M([0,cy+.9*n,.9*c],[0,wu,wl-.09],.05,'#8a93a6')}
-  for(const sd of [-1,1]){K('post',sd*.2,cy+.52,-.72,.075,.02,.075,'#f6ecd2',false,0,0,PI/2);K('box',sd*.215,cy+.54,-.72,.012,.07,.012,'#ff7a1a',false,.7)}
-  // night: a violet pool and a cyan lamp in front of the gate
+  const box=(x,y,z,w,h,d,c,r=0)=>form([[x,y-h/2,z,w,d,c],[x,y+h/2,z,w,d,c]],0,r)
+  const gem=(x,y,z,w,h,d,c,n=5)=>form([[x,y-h/2,z,w*.44,d*.43,c],[x,y+.08*h,z,w,d,c],[x,y+h/2,z,w*.55,d*.52,c]],n)
+  const line=(a,b,r,c,end=r,n=4)=>{
+   const A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A).normalize()
+   const e=v.clone().cross(Math.abs(v.y)>.94?X3:Y3).normalize(),f=v.clone().cross(e)
+   const p=(o,h,t)=>o.clone().addScaledVector(e,h*cos(t)).addScaledVector(f,h*sin(t)).toArray()
+   for(let j=0;j<n;j++){
+    const u=tau*j/n,t=tau*(j+1)/n
+    quad(p(A,r,u),p(A,r,t),p(B,end,t),p(B,end,u),c,.86+.46*sin(u+.5))
+   }
+  }
+  // A lathed profile around the local depth axis, with one or several angular sectors.
+  const polar=(x,y,r,a,z)=>[x+r*cos(a),y+r*sin(a),z]
+  function lathe(x,y,rows,n=12,start=0,span=tau){
+   const p=([r,z],a)=>polar(x,y,r,a,z)
+   for(let j=0;j<n;j++){
+    const a=start+j*span/n,b=a+span/n
+    for(let m=1;m<rows.length;m++){
+     const A=rows[m-1],B=rows[m],v=[p(A,a)]
+     if(A[0])v.push(p(A,b))
+     v.push(p(B,b));if(B[0])v.push(p(B,a))
+     const k=A[3]??(.81+.34*sin(a-.35)+.32*Math.pow(cos(3*a),8))
+     face(v,A[2],k)
+    }
+   }
+  }
+  const disc=(x,y,z,r,c,n=10)=>lathe(x,y,[[r,z,c,1],[0,z]],n)
+  const mark=(x,y,z,w,h,side=1)=>g.plate('gyreway',768,196,gyrewayPlate,z,y,x,w,h,side*PI/2)
+  // The sled stays inside the original 1.04 x 2.54 m footprint. The end lights are inset between steel rails.
+  form([[0,.008,0,2.42,.95,ink],[0,.052,0,2.52,1,navy],[0,.254,0,2.54,1.04,steel],
+        [0,.318,0,2.45,.96,'#615887'],[0,.326,0,2.42,.94,'#594475']],0,.065)
+  for(const s of S){
+   const x=1.272*s
+   quad([x,.123,-.44],[x,.123,.44],[x,.246,.44],[x,.246,-.44],[blue,aqua,ice,aqua])
+   box(0,.18,s*.521,1.53,.286,.036,steel,.011)
+   mark(0,.177,s*.542,1.52,.298,s)
+   box(.36*s,.484,0,.178,.173,.36,rust,.029)
+   box(.36*s,.482,s*.183,.151,.045,.02,gold)
+  }
+  drop(0,.329,0,1.23,.48,ink,.96)
+  form([[0,.328,0,1.38,.64,plum],[0,.383,0,1.34,.62,rust],[0,.41,0,1.3,.565,gold],
+        [0,.419,0,1.19,.5,rust],[0,.481,0,1.13,.45,silver]],0,.034)
+  box(.68,.362,.08,.177,.068,.24,ink,.023)
+  box(.68,.41,.08,.14,.069,.2,rose,.018)
+  panel(.68,.421,.182,.11,.013,cream)
+  // Continuous dark seam bed behind the 24 individually chamfered copper and steel tiles.
+  lathe(0,cy,[[.8,.18,ink],[1.013,.18,ink],[1.013,-.18,ink],[.8,-.18,ink],[.8,.18]],48)
+  for(let j=0;j<24;j++){
+   const t=j*tau/24,a=t-.126,b=t+.126,c=[rust,'#7c7991','#454769','#a94d2a'][j%4]
+   const p=(r,q,z)=>polar(0,cy,r,q,z)
+   const k=.83+.4*sin(t-.43)+.3*cos(4*t)
+   quad(p(1.032,a,-.155),p(1.032,b,-.155),p(1.032,b,.155),p(1.032,a,.155),c,[k*.41,k*.67,k*1.39,k])
+   for(const u of [a,b])quad(p(1.006,u,-.154),p(1.032,u,-.154),p(1.032,u,.154),p(1.006,u,.154),ink)
+   for(const s of S){
+    const z=s*(j%2?.2:.214)
+    quad(p(1.032,a,.155*s),p(1.032,b,.155*s),p(1.012,b,z),p(1.012,a,z),j%3?silver:gold,[.46,k,1.38,k*.74])
+    quad(p(1.012,a,z),p(1.012,b,z),p(.832,b,z),p(.832,a,z),c,[k*.63,k*1.15,k*.8,k*.4])
+    quad(p(.832,a,z),p(.832,b,z),p(.815,b,.176*s),p(.815,a,.176*s),steel,[k,k,.32,.43])
+    for(const u of [a,b])quad(p(.816,u,.178*s),p(1.013,u,.155*s),p(1.012,u,z),p(.831,u,z),navy)
+    if(j%2)quad(p(.928,a,z+s*.002),p(.928,b,z+s*.002),p(.902,b,z+s*.002),p(.902,a,z+s*.002),steel,[.52,.75,1.4,1])
+    if(j%2)continue
+    const [x,y]=p(.93,t,z)
+    lathe(x,y,[[.065,z,ink],[.061,z+s*.014,rust],[.055,z+s*.044,gold],[.045,z+s*.052,'#ffc767'],[0,z+s*.052]],8,t)
+    const q=(u,v)=>[x+u*cos(t)-v*sin(t),y+v*cos(t)+u*sin(t),z+s*.054]
+    quad(q(-.046,-.007),q(.046,-.007),q(.046,.007),q(-.046,.007),ink)
+   }
+  }
+  for(const s of S){
+   const z=s*.268,x=-.665,y=cy+.64
+   lathe(x,y,[[.145,.19*s,ink],[.14,.241*s,silver],[.116,.26*s,cream,1],[0,.26*s]],16)
+   for(let j=0;j<11;j++){
+    const t=-.51+j*.42
+    line(polar(x,y,.08,t,z),polar(x,y,.107,t,z),.004,ink,.004,3)
+   }
+   line([x-.036,y-.041,z+.006*s],[x+.065,y+.074,z+.006*s],.013,'#ff5a10',.005)
+   disc(x,y,.284*s,.019,rust)
+   // Cyan glass gasket, followed by the violet / lapis / orchid stair-step of the open lens.
+   lathe(0,cy,[[.824,.177*s,'#004db9'],[.807,.183*s,aqua,1],[.77,.19*s,ice,1],[.76,.178*s,blue],[.75,.148*s]],48)
+  }
+  const sleeve=[[.756,.158,'#321062'],[.732,.156,'#ab63ff'],[.7,.111,'#5724ba'],[.7,.059,'#170f53'],
+    [.661,.056,'#5f57ff'],[.635,.022,'#302577'],[.635,-.028,'#291049'],[.604,-.032,'#cf70ff'],
+    [.575,-.069,'#6133c4'],[.575,-.13,'#342593'],[.62,-.16,violet],[.752,-.158,navy],[.756,.158]]
+  for(let j=0;j<32;j++){
+   const a=tau*j/32,b=a+tau/32
+   for(let h=1;h<sleeve.length;h++){
+    const [r,z,c]=sleeve[h-1],[R,Z,C]=sleeve[h],p=(r,a,z)=>polar(0,cy,r,a,z)
+    const k=.65+.52*cos(4*a+h*.46)+.4*Math.pow(sin(3*a),6)
+    quad(p(r,a,z),p(r,b,z),p(R,b,Z),p(R,a,Z),[c,c,C,C],[k,.26+k,k*1.45,k])
+   }
+  }
+  // Knurled drive projects toward the guest so the grip survives the stair camera's foreshortening.
+  {
+   const x=.905,y=cy-.578,p=(r,a,z)=>polar(x,y,r,a,z)
+   lathe(x,y,[[0,.154,ink],[.119,.18,ink],[.113,.256,rust],[.158,.269,gold],[.158,.353,gold],
+    [.148,.364,rust],[.129,.366,'#e89122'],[.115,.372,'#b65d12'],[0,.372]],24)
+   for(let j=0;j<32;j++){
+    const a=tau*j/32
+    quad(p(.159,a,.27),p(.159,a+.098,.27),p(.159,a+.098,.35),p(.159,a,.35),[rust,gold,cream,'#893619'])
+   }
+   face([p(.118,.93,.375),p(.046,.48,.375),p(.046,1.42,.375)],cream)
+   disc(x,y,.375,.025,cream)
+   for(const s of S){
+    lathe(x,y,[[.202,.369,cream,1],[.215,.369]],5,0,s*.65)
+    face([p(.181,s*.65,.37),p(.235,s*.65,.37),p(.208,s*.88,.37)],cream)
+   }
+  }
+  // Foil vanes with brilliant leading edges. The orbits cross in depth and never span the centre.
+  for(let j=0;j<3;j++){
+   const v=(t,r=0)=>polar(0,cy,.65-.13*t+r,j*tau/3+.24+t*1.95,.046+.157*t)
+   for(let i=0;i<13;i++){
+    const t=i/13,u=(i+1)/13
+    quad(v(t),v(t,.085-.05*t),v(u,.085-.05*u),v(u),[violet,rose,violet,'#dbacff'],1,[.62,.22,.34,.83])
+    quad(v(t),v(t,.012),v(u,.012),v(u),i>10?'#fff9ff':'#f29aff')
+   }
+   const [x,y,z]=v(1)
+   gem(x,y,z,.076,.062,.045,'#fff3ff')
+   disc(x,y,z+.024,.02,'#ffffff')
+  }
+  for(const s of S){
+   const v=(a,r)=>[r*cos(a),cy+.88*r*sin(a),.095+.185*sin(a+s*1.13)]
+   for(let j=0;j<36;j++){
+    const a=j*tau/36,b=a+tau/36
+    quad(v(a,.464),v(a,.483),v(b,.483),v(b,.464),s>0?[blue,ice,aqua,blue]:[violet,'#fff0ff','#e89fff',violet])
+   }
+  }
+  // Hand-laid salt bluffs. Each shelf tapers into a deep violet fang underneath.
+  const island=(x,y,z,w,h,d,flip=1)=>{
+   const edge=(a,f,u)=>[x+w*f*cos(a),y+u*flip*h,z+d*f*sin(a)]
+   for(let j=0;j<9;j++){
+    const a=tau*j/9,b=a+tau/9,p=edge(a,1,0),q=edge(b,1,0)
+    const v=i=>edge(tau*i/9,.77,-.28-.21*rnd(i%9))
+    face([[x,y+h*.12*flip,z],p,q],['#ffbad4','#fbe5ff','#babdff'],[1,.79,1.26])
+    quad(p,q,v(j+1),v(j),['#fff8f1','#d0a9ff','#8053bd','#5555b1'],.59+.72*rnd(j))
+    face([v(j),v(j+1),edge(0,.18,-1)],['#694bbc','#fe9399',navy],[.78,.87,.4])
+   }
+  }
+  // A shallow illuminated ribbon of sunset above the horizon. Clear air remains on all sides.
+  for(let j=0;j<7;j++){
+   const sky=(i,h)=>{
+    const a=-1+i*2/7
+    return [.414+a*.407,cy-.19+h*(.34-.13*a*a),-.42+.09*a*a]
+   }
+   quad(sky(j,0),sky(j+1,0),sky(j+1,1),sky(j,1),['#ffe890','#ffaf91','#884ee3','#341686'],1,[.94,.91,.15,.15])
+  }
+  island(.45,cy-.181,-.421,.393,.091,.052)
+  island(.335,cy-.221,-.236,.265,.132,.098)
+  island(.16,cy-.251,-.043,.24,.167,.108)
+  island(-.105,cy-.306,.074,.165,.137,.123)
+  island(-.27,cy-.398,.16,.142,.109,.118)
+  island(.512,cy+.314,-.343,.198,.136,.09,-1)
+  island(.382,cy+.407,-.265,.176,.089,.074,-1)
+  for(const [x,y,z,r] of [[.056,cy+.084,-.224,.169],[.192,cy-.111,-.393,.084]]){
+   const p=(a,u,d)=>[x+cos(a)*u*r,y+sin(a)*u*r,z+d*r]
+   for(let j=0;j<7;j++){
+    const a=.12+2.94*j/7,b=a+.41
+    if(j===5)continue
+    for(const s of S)quad(p(a,.67,s*.19),p(a,1,s*.19),p(b,1,s*.19),p(b,.67,s*.19),
+     ['#8957be','#ffddc9','#fff9df','#efacbf'])
+    for(const r of [.67,1])quad(p(a,r,.19),p(a,r,-.19),p(b,r,-.19),p(b,r,.19),r===1?silver:violet)
+    for(const t of [a,b])quad(p(t,.67,.19),p(t,.67,-.19),p(t,1,-.19),p(t,1,.19),steel)
+   }
+  }
+  for(const [x,y,z,r] of [[.27,cy-.127,-.055,.111],[.198,cy-.188,-.084,.06]]){
+   const p=t=>[x+r*(1-t*.87)*sin(7.9*t),y-r*(1-t*.87)*cos(7.9*t),z+.04*t]
+   for(let j=0;j<15;j++)line(p(j/15),p((j+1)/15),r*(.32-.016*j),j%3?rose:'#ff94b4',r*(.308-.016*j))
+   gem(...p(1),.025,.025,.03,cream)
+  }
+  lathe(-.055,cy+.018,[[0,.039,gold],[.079,.039,rust],[.079,.079,gold],[.069,.088,'#ffbf11'],[0,.088]],14)
+  for(let j=0;j<4;j++)face([polar(-.055,cy+.018,.059,j*PI/2,.09),[-.055,cy+.018,.09],
+     polar(-.055,cy+.018,.021,j*PI/2+.785,.09)],cream)
+  for(let j=1;j<6;j++)gem(-.012+.044*j,cy+.022+.014*j,.09+.012*j,.025,.02,.019,cream,4)
+
+  // Finish the two existing wall faces only. The dark west liner lies behind all three stair trims.
+  const palette=['#151330','#182346','#22214b','#201232','#362348']
+  for(let i=0;i<12;i++){
+   const x=-3.98+.731*i
+   quad([x,0,-1.883],[x+.731,0,-1.883],[x+.731,5.36,-1.883],[x,5.36,-1.883],
+    ['#203f65','#1e345f',palette[i%5],palette[(i+1)%5]],[.55,.78,1,.72])
+  }
+  for(let i=0;i<9;i++){
+   const z=-1.89+i*.472
+   quad([4.8,0,z],[4.8,0,z+.472],[4.8,5.43,z+.472],[4.8,5.43,z],
+    ['#813554','#ff7b41','#6c203c','#501c46'],[.88,1.15,.72,.47])
+  }
+  // Lunette over the demonstration niche. City balconies and twin moons are reliefs on the return wall.
+  {
+   const point=(t,r,x)=>[x,2.18+1.43*r*sin(t),.28+1.76*r*cos(t)]
+   for(let i=0;i<16;i++){
+    const a=PI*i/16,b=a+PI/16
+    face([point(a,1,4.787),point(b,1,4.787),[4.787,2.18,.28]],['#694495','#391e65','#ffba77'])
+    for(const [r,R,x,c] of [[1,1.04,4.72,gold],[1.04,1.15,4.69,plum],[1.15,1.17,4.66,rust]])
+     quad(point(a,r,x),point(b,r,x),point(b,R,x),point(a,R,x),c,[.75,1,.5,.85])
+   }
+   for(const [y,z,r] of [[3.19,.79,.182],[3.004,1.04,.084]])gem(4.748,y,z,.04,r*2,r*2,'#ffe4ca',10)
+   for(let j=0;j<11;j++){
+    const z=-1.126+j*.281,h=.21+.74*rnd(j+8)*sin(.5+j*.22)
+    form([[4.68,2.18,z,.156,.2,plum],[4.68,2.18+h,z,.073,.082,'#a94886'],[4.68,2.29+h,z,.015,.017,cream]],6)
+    for(const f of [.5,.88])form([[4.66,2.1+h*f,z,.089,.091,violet],[4.66,2.17+h*f,z,.27,.285,gold],
+      [4.66,2.19+h*f,z,.264,.28,'#ffad7a']],5)
+   }
+   box(4.694,2.157,.28,.243,.097,3.91,rust)
+  }
+  // Small satellite chimes suspended from the choir rail, kept over the console.
+  let last
+  for(let j=0;j<=16;j++){
+   const a=j*PI/16,x=.72-2.51*cos(a),z=-1.4+1.76*sin(a),y=3.66+.2*sin(a),low=2.87+.31*sin(2.6*a)+.19*rnd(j+22)
+   const c=[violet,blue,'#fb58a9',gold,'#a683ff'][j%5],p=[x,y,z]
+   if(last)line(last,p,.058,rust,.058,6)
+   if(!(j%4))line(p,[x,5.44,z],.014,steel)
+   last=p
+   line(p,[x,low+.28,z],.017,gold)
+   const tip=[x+.048,low,z],top=[x,y-.077,z],corner=(m,t)=>[x+.105*cos(m*PI/2),t,z+.105*sin(m*PI/2)]
+   for(let m=0;m<4;m++){
+    const u=corner(m,low+.119),v=corner(m+1,low+.119),b=corner(m,y-.18),d=corner(m+1,y-.18)
+    face([b,d,top],c)
+    quad(u,v,d,b,[c,m%2?cream:ice,plum,c],[1.4,1,.37,.58])
+    face([tip,u,v],[cream,c,ice],m%2?1.22:.76)
+   }
+   if(j%6===2){
+    for(const s of S)quad([x-.05,low+.09,z],[x+.05,low+.09,z],[x+.49,.02,z+.3*s],[x-.28,.02,z+.3*s],c,1,[.23,.16,0,0])
+    drop(x,.012,z,.61,.7,c,.59)
+   }
+  }
+  // Indigo floor insert, two interrupted brass arcs, pools of refracted light and a tight contact shadow.
+  for(let i=0;i<11;i++)for(let j=0;j<6;j++){
+   const x=-3.4+i*.748,z=-1.40+j*.644
+   quad([x-.372,.003,z-.32],[x+.372,.003,z-.32],[x+.372,.003,z+.32],[x-.372,.003,z+.32],
+    [navy,'#483775',i>7?'#823754':'#332958','#4d407f'],.74+.42*rnd(i+j*127))
+  }
+  for(const r of [1.59,2.13])for(let j=0;j<26;j++){
+   const p=(i,w)=>[cos(i*.141-.27)*r,.005,sin(i*.141-.27)*(r*.76+w)]
+   quad(p(j,0),p(j+1,0),p(j+1,.017),p(j,.017),gold,[.39,.71,.78,.42])
+  }
+  for(let i=0;i<24;i++){
+   const x=-1.68+rnd(i+72)*3.87,z=.63+rnd(i+106)*1.18,c=[violet,blue,rose,'#b38cff',gold][i%5]
+   quad([x-.15,.007,z],[x,.007,z-.107],[x+.15,.007,z],[x,.007,z+.107],c,1,[.17,.4,.63,.2])
+  }
+  drop(.01,.009,.11,1.98,1.09,violet,.94)
+  drop(.03,.012,.08,1.86,.93,ink,1)
+  card(0,.014,0,2.55,1.058,ink)
+  // Raked display boxes on the stair liner. The same open miniature is also in the try-me tray.
+  const chips=[aqua,'#ff6736','#fb50b8',gold]
+  function sample(x,y,z,r,c){
+   lathe(x,y,[[.71*r,z-.014,ink],[r,z-.014,steel],[r,z+.025,rust],[.86*r,z+.033,aqua,1],
+       [.784*r,z+.034,violet],[.692*r,z+.006]],14)
+   island(x,y-.37*r,z-.021,r*.64,r*.32,r*.24)
+   gem(x+r*.16,y-.27*r,z-.02,r*.39,r*.77,r*.26,c,5)
+   disc(x-r*.24,y+.21*r,z-.018,.16*r,cream)
+   disc(x+.88*r,y-.45*r,z+.036,r*.184,gold)
+  }
+  box(-1.777,1.32,-1.684,3.365,.071,.39,rust,.025)
+  panel(-1.777,1.34,-1.484,3.32,.042,gold)
+  for(let j=0;j<5;j++){
+   const x=-3.05+j*.645,c=chips[j%4]
+   box(x,1.799,-1.813,.595,.866,.103,navy)
+   for(const s of S){
+    box(x+s*.281,1.792,-1.681,.039,.85,.248,navy)
+    box(x+s*.279,2.189,-1.681,.051,.07,.257,gold)
+    line([x+s*.123,2.203,-1.69],[x+s*.096,2.308,-1.69],.021,gold)
+   }
+   line([x-.112,2.31,-1.69],[x+.112,2.31,-1.69],.023,gold)
+   box(x,1.494,-1.657,.586,.262,.265,ink,.022)
+   box(x,2.202,-1.657,.593,.033,.265,steel)
+   box(x,1.374,-1.527,.308,.057,.05,c,.014)
+   mark(x,1.513,-1.518,.548,.179)
+   sample(x,1.91,-1.626,.252,c)
+   form([[x,2.392,-1.637,.43,.315,rust],[x,2.453,-1.678,.424,.362,steel],[x,2.939,-1.811,.345,.116,navy]])
+   card(x,2.389,-1.639,.363,.204,cream)
+   panel(x,2.236,-1.748,.57,.445,gold,1,[0,0,.33,.15])
+  }
+  // The controllers have a big ceramic rocker and three small coloured return switches.
+  function controller(x,y,z,r,c){
+   gem(x,y,z,r*1.95,r,r*.69,c,8)
+   for(const s of S)line([x+s*r*.69,y,z],[x+s*r*.86,y-r*.84,z+r*.24],r*.45,c,r*.24)
+   disc(x-r*.47,y+.071*r,z+r*.392,r*.334,ink)
+   gem(x-r*.47,y+.09*r,z+r*.47,.55*r,.5*r,.42*r,silver)
+   for(let i=0;i<3;i++)disc(x+(.276+i*.21)*r,y+sin(i*2)*r*.14,z+r*.39,.116*r,i===1?cream:aqua,6)
+  }
+  // A wall-mounted tester cantilevers over clear floor at the near end of the display.
+  {
+   const x=-2.29
+   form([[x,.44,-1.493,1.042,.721,plum],[x,.66,-1.176,1.204,1.184,rust],
+         [x,.701,-1.177,1.228,1.149,navy],[x,1.205,-1.67,1.18,.176,gold]],0,.034)
+   box(x,.692,-.697,1.228,.043,.163,gold)
+   box(x,.687,-.577,1.176,.036,.094,cream)
+   sample(x-.367,1.015,-1.049,.172,rose)
+   for(let j=0;j<4;j++){
+    const u=x-.067+j*.181,c=chips[j]
+    box(u,.825,-.902,.166,.062,.183,ink,.012)
+    box(u,.808,-.797,.163,.022,.023,j===3?aqua:steel)
+    if(j===3)continue
+    form([[u,.885,-.956,.16,.114,c],[u,1.099,-.983,.164,.134,navy],[u,1.154,-.99,.064,.079,ice]],0,.011)
+    for(let i=-1;i<=1;i++)box(u+i*.042,.876,-.878,.024,.063,.02,gold)
+    island(u,.958,-.875,.075,.037,.032)
+    gem(u,1.019,-.865,.061,.149,.053,j?gold:ice,5)
+   }
+   for(const s of S){
+    const u=x+s*.291
+    box(u,.773,-.642,.458,.183,.115,ink,.027)
+    box(u,.679,-.567,.441,.054,.096,gold,.023)
+    controller(u,.817,-.529,.169,s<0?'#304ed9':'#ff5520')
+   }
+  }
+  // Young visitor. The swept side lobes point back, dark eyes and bright catchlights look up the gate.
+  const lilac='#d497ee',mulberry='#8849ab',pupil='#0d1032'
+  {
+   const x=-1.514,z=.019
+   drop(x,.019,z,.405,.29,ink,.96)
+   for(const s of S){
+    const u=x+.105*s
+    line([u,.095,z+s*.05],[x+.076*s,.39,z],.054,navy,.083)
+    gem(u+.014,.061,z+s*.05,.183,.11,.127,rust,6)
+    gem(u+.034,.068,z+s*.05,.174,.074,.131,gold,6)
+   }
+   form([[x,.285,z,.375,.332,cream],[x,.311,z,.397,.337,gold],[x,.478,z,.281,.238,rust],
+    [x,.527,z,.307,.271,gold],[x,.731,z,.354,.319,'#ff8621'],[x,.819,z,.23,.222,gold]],8)
+   box(x+.073,.566,z+.135,.019,.368,.022,silver)
+   gem(x-.113,.764,z,.301,.218,.328,gold)
+   line([x,.785,z],[x+.031,.953,z],.075,mulberry,.053)
+   form([[x+.056,.894,z,.171,.139,mulberry],[x+.041,.948,z,.316,.263,lilac],
+    [x+.01,1.069,z,.47,.373,lilac],[x-.019,1.168,z,.293,.269,'#f8c4ff']],8)
+   for(const s of S){
+    for(let j=0;j<2;j++)line([x-.048,1.108-.067*j,z+s*.083],[x-.308-.058*j,1.107-.104*j,z+s*.181],
+      .106-j*.017,j?mulberry:lilac,.007,6)
+    const u=x+.156,v=z+s*.118
+    gem(u,1.063,v,.143,.091,.108,ink)
+    gem(u+.006,1.068,v+.022*s,.119,.075,.095,'#bbecff')
+    gem(u+.037,1.081,v+.042*s,.07,.073,.073,pupil)
+    gem(u+.057,1.103,v+.071*s,.018,.019,.017,ice,4)
+    const elbow=[x+.084,.571,z+s*.197],wrist=[x+.266,.747,z+.097*s]
+    line([x+.057,.732,z+s*.108],elbow,.084,gold,.074,7)
+    line(elbow,wrist,.084,gold,.05,7)
+    line([x+.206,.693,z+s*.125],wrist,.067,cream,.058)
+    gem(...wrist,.099,.098,.105,lilac)
+   }
+   gem(x+.194,.979,z+.069,.077,.048,.08,pupil)
+   controller(x+.282,.777,z+.016,.105,'#2656d5')
+  }
+  // Tiny lock-and-key tableau below the city. Its shallow dais ends before the adjacent ray bay.
+  {
+   box(4.528,.072,-.074,.512,.137,3.307,plum,.044)
+   box(4.534,.15,-.074,.504,.033,3.307,rust,.022)
+   const joint=(a,b,c,r)=>line(a,b,r,c,r*.78,6)
+   const coral='#ff6555',x=4.403,z=-.225,y=.661
+   drop(x,.172,z,.284,.406,ink,.96)
+   gem(x,y,z,.296,.329,.322,coral,8)
+   for(const i of [-1,0,1]){
+    const foot=[x+(i?.067:-.094),.208,z+i*.291],knee=[foot[0]-.033,.399,z+.203*i]
+    joint([x,y-.035,z],knee,coral,.05);joint(knee,foot,coral,.043)
+    gem(...foot,.12,.066,.121,rust)
+    const a=x-(i?0:.062),b=.969+.067*cos(i*2)-.043*i,d=z+.204*i
+    line([x,y+.056,z],[a,b,d],.047,coral,.022)
+    gem(a,b,d,.156,.151,.229,coral)
+    gem(a-.066,b,d,.084,.112,.153,cream)
+    gem(a-.093,b,d-.011,.057,.077,.08,pupil)
+    gem(a-.119,b+.016,d-.026,.019,.025,.019,ice,4)
+   }
+   joint([x,y,z],[x-.064,.607,z-.224],coral,.039)
+   joint([x-.064,.607,z-.224],[4.275,.733,-.785],coral,.033)
+   joint([x,y,z],[x-.112,.812,.056],coral,.037)
+   // Chunky lock with two graduated drums, its copper shackle rising behind the case.
+   box(4.501,.543,-1.116,.403,.752,.909,ink,.057)
+   for(const s of S){
+    const u=-1.116+s*.204
+    form([[4.308,.326,u,.167,.341,rust],[4.308,.394,u,.236,.345,navy],
+     [4.308,.707,u,.236,.345,steel],[4.308,.761,u,.154,.339,steel]],6)
+    for(let j=0;j<5;j++)box(4.196,.359,u+.044*(j-2),.026,.039,.02,gold)
+    for(const yy of [.24,.854])gem(4.278,yy,u+.138*s,.085,.079,.087,gold)
+   }
+   g.plate('gy-drum',192,92,(a,w,h)=>word(a,'3   1',w*.5,h*.51,78,'#ffbd26','#391529',4),-1.116,.562,4.177,.66,.279,0)
+   for(let j=0;j<8;j++){
+    const p=t=>[4.497,.901+.254*sin(t*PI/8),-1.11+.278*cos(t*PI/8)]
+    line(p(j),p(j+1),.038,gold)
+   }
+   // Ivory-coated long-necked demonstrator with a faceted ring key.
+   const a=4.536,b=.912
+   drop(a,.174,b,.234,.422,ink,.95)
+   for(const s of S){
+    joint([a,.862,b+.075*s],[a,.211,b+.121*s],navy,.083)
+    gem(a-.032,.21,b+.123*s,.186,.09,.115,ink)
+   }
+   form([[a,.372,b,.321,.561,'#ffe6ce'],[a,.878,b,.28,.35,silver],[a,1.118,b,.186,.235,cream],
+    [a,1.345,b,.261,.411,'#fff8e2'],[a,1.411,b,.177,.188,cream]],8)
+   line([a,1.396,b],[a-.046,1.731,b-.081],.075,lilac,.053)
+   line([a-.167,.382,b-.059],[a-.096,1.106,b],.013,coral)
+   line([a-.096,1.106,b],[a-.137,1.346,b-.124],.014,coral)
+   form([[a-.068,1.637,b-.109,.188,.176,mulberry],[a-.049,1.794,b-.059,.352,.517,lilac],
+    [a-.023,1.895,b,.262,.33,'#ffeaff']],8)
+   for(const s of S){
+    gem(a-.186,1.763,b-.089+s*.12,.09,.058,.123,ink)
+    gem(a-.217,1.775,b-.108+s*.12,.034,.028,.06,ice)
+    const e=[a-.081,1.072,b+s*.207],p=[a-.247,s<0?1.318:1.003,b-.486]
+    joint([a,1.316,b+s*.149],e,cream,.064)
+    joint(e,p,cream,.052)
+    gem(...p,.128,.096,.098,lilac)
+   }
+   const p=i=>[4.26,1.471+.133*sin(i*tau/8),.404+.133*cos(i*tau/8)]
+   for(let j=0;j<8;j++)line(p(j),p(j+1),.024,gold)
+   line([4.26,1.358,.399],[4.26,1.113,.408],.025,gold)
+   box(4.257,1.161,.361,.064,.065,.09,gold)
+   gem(4.26,1.47,.405,.107,.162,.162,aqua,5)
+  }
+  batches.forEach(({p,c,i},layer)=>{
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(p,3))
+   geo.setAttribute('color',new T.Float32BufferAttribute(c,layer?4:3))
+   geo.setIndex(i)
+   const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:!!layer,depthWrite:!layer})
+   mat.forceSinglePass=true
+   g.mesh(geo,mat,0,0,0,1,1,1).name=layer?'Gyreway • glass and light':'Gyreway • stepped gate and choir'
+  })
   pool('night2',-33.6,F2+.02,47.0,1.8,'#9a5cff',.3);lamp('night2',-33.6,F2+1.5,47.0,'#8a6cff',3.5,5)
  }
 

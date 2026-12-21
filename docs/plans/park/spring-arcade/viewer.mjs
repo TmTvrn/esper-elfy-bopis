@@ -1,3 +1,4 @@
+import {sniffle} from './sniffle.mjs'
 import {brightBypass} from './bright-bypass.mjs'
 import {tideWay} from './tide-way.mjs'
 import {shiftBriefing} from './shift-briefing.mjs'
@@ -30,7 +31,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
-fit();boh();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
+fit();boh();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
 signs();seedCourt();brightBypass();tideWay();nightRig();ctx.finish()
 const views={
  'artStarPost':["Star Post · numbered tills","0",[-29.6,1.61,10.18],[-25.2,1.71,4.5],67,"The first tills seen from the quick shopping route."],
@@ -377,29 +378,46 @@ function eyeTest(mode){
  return rows
 }
 function grinTest(solid){
- const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true}
+ // Every ray is a yes/no test. Try the local walls first and stop on the
+ // first opaque hit. A prop in a hidden group or a visitor cannot screen
+ // the performance. A failed check must leave the door state intact.
+ const fixed=o=>{
+   for(;o;o=o.parent)if(!o.visible||o.name.startsWith('people'))return false
+   return true
+ }
+ const priority=o=>o.parent.name==='doorsG'?0:
+   o.parent.name==='shellG'?1:o.parent.name.endsWith('G')?2:o.isInstancedMesh?4:3
+ const ordered=solid.slice().sort((a,b)=>priority(a)-priority(b))
+ const ray=new T.Raycaster(),hits=[]
+ const blocks=o=>{
+   hits.length=0
+   ray.intersectObject(o,false,hits)
+   return hits.length>0
+ }
  const eyes=[]
  for(const s of [-1,1])for(const [x,y] of [[3.67,5.02],[4.97,3.79],[5.6,2.34]])eyes.push([-28.55+s*x,1.5+y,75])
  for(const s of [-1,1])eyes.push([-36.89+s*.58,7.08,74.45])
  const rows=[],doors=ctx.groups.doorsG,was=doors.visible
- for(const open of [false,true]){
-    doors.visible=!open
-   for(const [zone,x0,x1,z0,z1] of [['side',-19,-9,62,80],['bypass',-34,-26,50,58]]){
-    let n=0,seen=0
-    const where=new Set()
-    for(let x=x0;x<=x1;x+=2)for(let z=z0;z<=z1;z+=2){
-       const from=V(x,1.62,z)
-       for(const e of eyes){
-          const dir=V(...e).sub(from),dist=dir.length()
-          const hits=new T.Raycaster(from,dir.normalize(),.01,dist-.02).intersectObjects(solid,false)
-          n++
-          if(!hits.some(({object:o})=>!o.material.transparent&&shown(o)&&!o.parent.name.startsWith('people'))){seen++;where.add(x+','+z)}
-       }
-    }
-    rows.push([open?'open':'shut',zone,n,seen,[...where].join(' ')||'none'])
+ try{
+   for(const open of [false,true]){
+     doors.visible=!open
+     const candidates=ordered.filter(fixed)
+     for(const [zone,x0,x1,z0,z1] of [['side',-19,-9,62,80],['bypass',-34,-26,50,58]]){
+      let n=0,seen=0
+      const where=new Set()
+      for(let x=x0;x<=x1;x+=2)for(let z=z0;z<=z1;z+=2){
+         const from=V(x,1.62,z)
+         for(const e of eyes){
+            const dir=V(...e).sub(from),dist=dir.length()
+            ray.set(from,dir.normalize());ray.near=.01;ray.far=dist-.02
+            n++
+            if(!candidates.some(blocks)){seen++;where.add(x+','+z)}
+         }
+      }
+      rows.push([open?'open':'shut',zone,n,seen,[...where].join(' ')||'none'])
+     }
    }
- }
- doors.visible=was
+ }finally{doors.visible=was}
  return rows
 }
 // Texture callbacks call study.draw() in bursts while the offline art decodes.
