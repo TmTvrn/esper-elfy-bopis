@@ -567,7 +567,8 @@ function scenic(){
  {
    const pos=[],rgb=[],colors=new Map()
    const chalk='#ffedc2',cream='#fff8df',peach='#ffb47b',honey='#ee843d',umber='#843f42',
-     plum='#522441',cut='#27152b',gold='#ffb332',gleam='#ffdb75',blue='#365694',navy='#242a55',teal='#129f9f'
+     plum='#522441',cut='#27152b',gold='#ffb332',gleam='#ffdb75',blue='#365694',navy='#242a55',
+     teal='#129f9f',russet='#d45534',hazard='#dce83a',amber='#ffbe3b'
    function vertex([x,y,z],c){
      if(!colors.has(c))colors.set(c,new THREE.Color(c))
      pos.push(x,y,-z)
@@ -586,18 +587,19 @@ function scenic(){
      obj.name=name;group(groupName).add(obj)
      pos.length=rgb.length=0
    }
-   // Staggered velvet swags. Raised edges run between the hanging points.
+   // Staggered velvet swags with deep crimson pleats and warm golden bounce along ridges.
    for(let i=0;i<4;i++)for(let j=0;j<6;j++){
      const pleat=(u,v)=>{
        const sag=sin(u*Math.PI)
-       return [-18+3.5*(i+u),5.39-sag*(.1+.21*sin(v*Math.PI))-.1*sin(v*Math.PI)**2,
-         57.5+2.01*(j+v)+.4*sag]
+       return [-18+3.5*(i+u),5.39-sag*(.11+.23*sin(v*Math.PI))-.11*sin(v*Math.PI)**2,
+         57.5+2.01*(j+v)+.42*sag]
      }
-     const folds=['#321127','#57132d','#8c203d','#51132c','#2e0e25']
+     const folds=['#2a0c21','#57132d','#9e2343','#621634','#280b20']
      for(let k=0;k<6;k++)for(let m=0;m<4;m++){
        const u=k/6,v=m/4
+       const edgeGlow=(k===2||k===3)&&m===2?'#ba2d4d':folds[m]
        quad(pleat(u,v),pleat(u+1/6,v),pleat(u+1/6,v+.25),pleat(u,v+.25),
-         k?folds[m]:cut,folds[m],k===5?cut:folds[m+1],folds[m+1])
+         k?edgeGlow:cut,edgeGlow,k===5?cut:folds[m+1],folds[m+1])
      }
    }
    finish('lid0','Fossil Dig · folded canopy')
@@ -620,9 +622,19 @@ function scenic(){
      }
    }
    const front=(x,y,z)=>[x,y,z]
+   // Brass excavation suspension wire with ceiling anchor, turnbuckle barrel and clevis pulley.
    function wire([x,y,z]){
-     box(x,(y+5.38)/2,z,.016,5.38-y,.016,'#9a7181')
-     box(x,y+.045,z,.064,.1,.064,gold)
+     const h=5.38-y
+     box(x,y+h/2,z,.016,h,.016,'#9a7181')
+     box(x,5.34,z,.09,.048,.09,navy)
+     box(x,5.29,z,.056,.05,.056,gold)
+     if(h>.42){
+       const mid=y+h*.56
+       put('post',x,mid,z,.024,.15,.024,gold)
+       put('post',x,mid,z,.032,.034,.032,gleam)
+     }
+     box(x,y+.052,z,.068,.11,.068,gold)
+     box(x,y+.036,z,.082,.028,.028,umber)
    }
    // Thin struts and exposed bones use a pentagonal section.
    function strut(a,b,r,c){
@@ -634,59 +646,109 @@ function scenic(){
      join(lo,hi,[c,mix(c,cream,.27),c,mix(c,plum,.31),mix(c,plum,.55)])
      for(const e of [lo,hi])for(let i=1;i<4;i++)tri(e[0],e[i],e[i+1],c)
    }
-   // Three exploded rib sets. The inlay at the leading edge follows the
-   // lowest curve, with the remaining bones suspended on twin cables.
+   // Faceted amethyst/pink/cyan crystal spire helper for rock walls and dig displays.
+   const shard=(x,y,z,h,ax,az=0)=>{
+     const ring=R(5,(_,t)=>[x+h*.205*cos(t),y+h*.34,z+h*.175*sin(t)])
+     const tip=[x+ax*h,y+h,z+az*h]
+     const cols=['#ff82e8','#b874ff','#49c8ff','#a3f0ff','#ff9ee6']
+     for(let k=0;k<5;k++){
+       const p=ring[k],q=ring[(k+1)%5]
+       tri(p,q,tip,cols[k],'#9f67f2',cream)
+       tri(p,q,[x,y,z],'#9173ea','#6cf0ea','#6e3277')
+     }
+   }
+   // Faceted glowing amber fossil prism with dark-umber fossil core visible on the face.
+   function amberSpec(x,y,z,s=.24){
+     const b=R(6,(_,t)=>[x+s*.56*cos(t),y,z+s*.48*sin(t)])
+     const m=R(6,(_,t)=>[x+s*.62*cos(t+.18),y+s*.46,z+s*.52*sin(t+.18)])
+     const top=[x+.03*s,y+s*.92,z-.04*s]
+     join(b,m,[honey,amber,gleam,amber,russet,honey])
+     for(let k=0;k<6;k++)tri(m[k],m[(k+1)%6],top,k%2?gleam:amber,amber,cream)
+     put('stone',x,y+s*.44,z-s*.14,s*.24,s*.21,s*.16,umber,.2,.5,.1)
+   }
+   // Three exploded rib sets with neon front inlays, 6 articulated ribs and keel tie-bar.
    for(const [x,z,w,c,shade] of [[-15.87,61.12,1.08,'#ff599e','#bc2053'],[-12.92,61.04,.91,'#dbff39','#99b31c'],[-9.99,61.18,.77,'#4784ff','#293eb1']]){
-     for(let i=0;i<5;i++){
-       const cx=x+i*.075,cz=z+i*.214,rad=w-i*.045,y=4.9-i*.042
+     let keelPrev
+     for(let i=0;i<6;i++){
+       const cx=x+i*.068,cz=z+i*.195,rad=w-i*.04,y=4.9-i*.038
        let prev
        for(let j=0;j<=12;j++){
          const t=j*tau/24
-         const pt=(a,b)=>[cx-(rad+a)*cos(t),y-(.98+a-.045*i)*sin(t),cz+b]
-         const row=[pt(-.045,-.06),pt(.05,-.06),pt(.05,.06),pt(-.045,.06)]
+         const pt=(a,b)=>[cx-(rad+a)*cos(t),y-(.98+a-.04*i)*sin(t),cz+b]
+         const row=[pt(-.046,-.062),pt(.052,-.062),pt(.052,.062),pt(-.046,.062)]
          if(prev)join(prev,row,i?[cream,peach,umber,honey]:[cream,c,shade,c])
          if(!j||j===12){
-           quad(...row,gleam);wire(pt(0,0))
+           quad(...row,gleam)
+           if(i===0||i===5)wire(pt(0,0))
          }
          prev=row
        }
+       const keel=[cx,y-(.98-.04*i)-.02,cz]
+       if(keelPrev)strut(keelPrev,keel,.024,gold)
+       keelPrev=keel
      }
    }
 
-   // Open saddle vertebrae with ochre cartilage and a split ventral fork.
+   // Open saddle vertebrae with dorsal neural crests, amber cartilage collars and ventral forks.
    const arc=[]
    for(let i=0;i<13;i++){
      const x=-16.28+i*.68,y=4.22+.43*sin(i*.31),z=64+.71*sin(i*.49),r=.64+i*.032
      const bone=(a,b,d)=>[x+r*a,y+r*b+.11*a*cos(i*.31),z+r*d+.28*a*cos(i*.49)]
      arc.push([x,y,z])
-     if(i)strut(arc[i-1],arc[i],.094*r,honey)
+     if(i){
+       strut(arc[i-1],arc[i],.098*r,honey)
+       const mid=arc[i-1].map((v,k)=>(v+arc[i][k])/2)
+       put('stone',...mid,.145*r,.135*r,.145*r,i%2?amber:honey,0,i*.4,0)
+     }
      const row=(k,d)=>R(8,(j,t)=>bone(.38*k*cos(t),.27*k*sin(t)*(j%2?.78:1),d))
      let prev=row(.53,.2)
      for(const [k,d,co] of [[1,.16,[honey,chalk,peach,umber]],[1,-.15,[peach,cream,chalk,peach]],[.86,-.235,[chalk,cream,chalk,peach]],[.56,-.218,[peach,chalk,honey,peach]],[.53,.2,[umber,plum,umber,honey]]]){
        const next=row(k,d);join(prev,next,co);prev=next
      }
-     if(i%3===1)wire(bone(0,.24,0))
-     if(i<9)for(const s of [-1,1]){
-       const A=bone(.02,-.06,s*.15),B=bone(-.06,-.13,s*.64),C=bone(.26,-.69,s*1.04)
-       strut(A,B,.092*r,peach);strut(B,C,.07*r,chalk)
-       put('stone',...C,.128*r,.105*r,.143*r,peach)
+     // Sculpted dorsal neural spine crest rising cleanly from each vertebra.
+     const nL=bone(-.18,.22,.05),nR=bone(.22,.20,.05),nB=bone(-.18,.22,-.07),nRB=bone(.22,.20,-.07)
+     const nTip=bone(-.09,.57,-.01),nPeak=bone(.14,.46,-.01)
+     quad(nL,nR,nPeak,nTip,peach,chalk,cream,gleam)
+     quad(nB,nRB,nPeak,nTip,umber,honey,peach,chalk)
+     quad(nL,nB,nTip,nTip,honey,umber,gleam,gleam)
+     quad(nR,nRB,nPeak,nPeak,chalk,peach,cream,cream)
+     if(i%3===1){
+       wire(bone(0,.28,0))
+       put('stone',...bone(0,.26,0),.095*r,.06*r,.18*r,gold)
+     }
+     if(i<11)for(const s of [-1,1]){
+       const taper=i<9?1:i===9?.74:.52
+       const A=bone(.02,-.06,s*.15),B=bone(-.06,-.13,s*.64*taper),C=bone(.26,-.69*taper,s*1.04*taper)
+       strut(A,B,.092*r*taper,peach);strut(B,C,.07*r*taper,chalk)
+       put('stone',...C,.128*r*taper,.105*r*taper,.143*r*taper,peach)
      }
    }
    // Local axes tilt the shovel, sockets and hinged jaw down as a unit.
    const face=(u,v,d)=>[-7.68+.962*u-.011*v+.27*d,4.28+.847*v-.135*u+.51*d,62.48-.232*u-.526*v+.817*d]
-   strut(arc.at(-1),face(0,0,.27),.155,honey)
-   put('stone',...face(0,.08,.5),.77,.389,.366,peach)
+   strut(arc.at(-1),face(0,0,.27),.16,honey)
+   put('stone',...face(0,.08,.5),.79,.41,.38,peach)
    const bezel=[[1,.15],[1,0,peach],[.9,-.052,cream],[.79,-.057,gold],[.735,-.025,honey],[.67,.075,umber],[0,.079,cut]]
    const hinge=[[1,.063],[1,0,umber],[.8,-.02,gleam],[.52,-.02,plum],[0,-.037,gold]]
    for(const s of [-1,1]){
      const u=s*.477,v=.21+s*.036
      rim(face,u,v,0,.446,.317+s*.031,bezel,16,s*.092)
-     const gem=circle(face,u,v,-.061,.134,.187,6,.02)
-     const shades=['#b0da21','#e8ff87','#fcffd1','#c1f535','#81cd30','#64aa21']
-     for(let j=0;j<6;j++){
-       tri(gem[j],gem[(j+1)%6],face(u-.046,v+.043,-.153),shades[j],shades[j],j===1?cream:'#d7ff49')
-       tri(gem[j],gem[(j+1)%6],face(u,v,.083),'#66992e')
+     // Sculpted russet-ochre brow arch hood over each orbital socket.
+     let bPrev
+     for(let j=0;j<=6;j++){
+       const a=.18*Math.PI+j*.64*Math.PI/6
+       const cx=u+.47*cos(a)*s,cy=v+(.34+s*.02)*sin(a)+.06
+       const bRow=[face(cx,cy,.07),face(cx+.06*s,cy+.09,.01),face(cx-.03*s,cy+.13,-.05),face(cx-.05*s,cy+.04,-.06)]
+       if(bPrev)join(bPrev,bRow,[russet,honey,gold,umber])
+       bPrev=bRow
      }
+     // Faceted emerald-chartreuse crystal diamond eye with bright star gleam.
+     const gem=circle(face,u,v,-.061,.142,.196,6,.02)
+     const shades=['#a6df1f','#ecff8f','#ffffff','#c4f734','#78ca2a','#4d8e1c']
+     for(let j=0;j<6;j++){
+       tri(gem[j],gem[(j+1)%6],face(u-.048,v+.048,-.165),shades[j],shades[j],j===1||j===2?cream:'#dcff54')
+       tri(gem[j],gem[(j+1)%6],face(u,v,.085),'#4c7f22')
+     }
+     tri(face(u-.09,v+.09,-.14),face(u-.02,v+.12,-.15),face(u-.05,v+.02,-.165),cream,cream,'#efff9e')
      // Perforated cheek fans. Each opening is a recessed triangular cell.
      const fan=(a,b,d=0)=>face(s*a,b,.03+d+.17*(a-.8))
      const A=[.58,-.08],B=[1.43,.29],C=[1.21,-.27],D=[1.04,-.03],E=[1.24,.085]
@@ -704,24 +766,30 @@ function scenic(){
        }
        join(outline,lip,[peach,chalk,cream]);join(lip,hole,[umber,plum,honey])
      }
+     for(const [a,b] of [[.66,-.07],[1.06,-.04],[1.32,.21]])put('stone',...fan(a,b,-.03),.032,.032,.028,gleam)
      wire(fan(1.35,.23))
-     for(let j=0;j<3;j++){
-       const a=.14+j*.187
-       const base=face(s*a,.32,.145),tip=face(s*(a+.32+j*.05),.73-.089*j,.18)
-       const knee=face(s*(a+.137),.596-j*.043,.063)
-       tri(base,knee,tip,honey,gleam,peach)
-       tri(base,face(s*(a+.31),.35,.215),tip,umber,honey,gold)
-       tri(knee,face(s*(a+.31),.35,.215),tip,gold,honey,gleam)
+     // 5 sweeping russet/ochre/gold layered head-crest blades per side.
+     for(let j=0;j<5;j++){
+       const a=.07+j*.145
+       const base=face(s*a,.31+.03*(j%2),.135)
+       const tip=face(s*(a+.36+j*.055),.84-.095*j,.19)
+       const knee=face(s*(a+.15),.65-j*.05,.045)
+       const root=face(s*(a+.28),.34,.22)
+       tri(base,knee,tip,j%2?russet:honey,gleam,peach)
+       tri(base,root,tip,umber,russet,gold)
+       tri(knee,root,tip,gold,honey,gleam)
      }
+     // Hinged articulated lower mandible with pointed corner spur.
      let prev
-     for(const [a,b,d,r] of [[.73,-.06,-.015,.082],[.602,-.365,-.05,.086],[.376,-.54,-.093,.069],[.046,-.62,-.149,.024]]){
+     for(const [a,b,d,r] of [[.73,-.06,-.015,.084],[.602,-.365,-.05,.09],[.376,-.54,-.093,.072],[.046,-.62,-.149,.028]]){
        const row=R(6,(_,t)=>face(s*a,b+r*cos(t),d+r*sin(t)))
        if(prev)join(prev,row,[chalk,peach,umber,peach,chalk,cream])
        prev=row
      }
-     for(const [a,b,d] of [[.729,-.066,-.094],[.607,-.351,-.137]])rim(face,s*a,b,d,.087,.087,hinge,8)
+     tri(face(s*.61,-.34,-.04),face(s*.56,-.45,-.09),face(s*.82,-.50,-.08),peach,chalk,cream)
+     for(const [a,b,d] of [[.729,-.066,-.094],[.607,-.351,-.137]])rim(face,s*a,b,d,.089,.089,hinge,8)
    }
-   // A broad chisel bridge and two curved rows of small sieve plates.
+   // Broad chisel snout, dark mouth cavity backing and twin curved rows of articulated teeth.
    let prev
    const smile=t=>-.218+.19*t*t
    for(let j=0;j<=16;j++){
@@ -729,12 +797,15 @@ function scenic(){
      const row=[face(u,y+.04,.235),face(u,.105+.115*Math.exp(-t*t*12),z+.078),face(u,.019+.079*t*t,z-.05),face(u,y,z),face(u,y-.002,z+.024),face(u,y-.143,z+.06),face(u,y-.148,z+.025),face(u,y-.212,z+.025),face(u,y-.17,.185)]
      if(prev)join(prev,row,[honey,chalk,cream,peach,cut,cut,peach,chalk,umber])
      if(j){
+       const tp=t-.125
+       quad(face(.67*tp,smile(tp)-.005,-.19+.16*tp*tp),face(.67*t,smile(t)-.005,-.19+.16*t*t),
+         face(.67*t,smile(t)-.145,-.16+.16*t*t),face(.67*tp,smile(tp)-.145,-.16+.16*tp*tp),cut)
        for(const k of [0,1]){
          const tooth=(e,h)=>{
            const a=t-.117+e+.011*k
-           return face(.68*a,smile(a)-.146*k+h,-.231+.16*a*a+.024*k)
+           return face(.68*a,smile(a)-.146*k+h,-.234+.16*a*a+.022*k)
          }
-         quad(tooth(0,0),tooth(.1,0),tooth(.092,k?.05:-.063),tooth(.009,k?.05:-.063),k?peach:chalk,k?chalk:gleam)
+         quad(tooth(0,0),tooth(.096,0),tooth(.084,k?.062:-.072),tooth(.014,k?.062:-.072),k?chalk:cream,k?gleam:cream)
        }
      }
      prev=row
@@ -742,16 +813,23 @@ function scenic(){
    for(const j of [-1,0,1])rim(face,j*.133,.057-.025*Math.abs(j),-.27,.049,.068,
      [[1,.064],[1,.001,peach],[.8,-.008,gleam],[.65,0,umber],[0,.004,cut]],8)
 
-   // Oxide slabs with two flush lane inlays. No posts or steps in either route.
+   // Burnished copper/oxide floor slabs with warm spotlight pools, corner rivets and flush teal tracks.
    const slab=(x,z)=>[x,.086,z]
    for(let i=0;i<8;i++)for(let j=0;j<8;j++){
      const x=-17.8+i*1.7,z=57.2+j*1.575
-     const shade=['#a7563c','#bd613d','#ac583b','#975038'][(i*3+j*7)%4]
-     quad(slab(x,z),slab(x+1.684,z),slab(x+1.684,z+1.56),slab(x,z+1.56),
-       shade,'#dd844a',(i+j)%3?'#f5ae5c':'#dc7943','#d67b41')
+     const cx=x+.84,cz=z+.78
+     const pool=Math.max(0,1-Math.hypot((cx+11)*.26,(cz-62.8)*.32))*.42
+     const lampGlow=Math.max(0,1-Math.hypot((cx+17.2)*.36,(cz-65)*.22))*.28
+     const base=['#a7563c','#bd613d','#ac583b','#975038'][(i*3+j*7)%4]
+     const c0=mix(base,amber,pool+lampGlow),c1=mix('#dd844a',gleam,pool*.85+lampGlow)
+     const c2=mix((i+j)%3?'#f5ae5c':'#dc7943',cream,pool*.55),c3=mix('#d67b41',amber,pool*.7+lampGlow)
+     quad(slab(x,z),slab(x+1.678,z),slab(x+1.678,z+1.554),slab(x,z+1.554),c0,c1,c2,c3)
+     for(const [rx,rz] of [[x+.08,z+.08],[x+1.59,z+.08],[x+1.59,z+1.47],[x+.08,z+1.47]]){
+       quad([rx-.022,.089,rz-.022],[rx+.022,.089,rz-.022],[rx+.022,.089,rz+.022],[rx-.022,.089,rz+.022],gold,gleam,umber,gold)
+     }
    }
    for(const s of [-1,1]){
-     for(const [a,b,c] of [[-.167,.167,gleam],[-.142,.142,'#1a9a9a']]){
+     for(const [a,b,c] of [[-.172,.172,gleam],[-.142,.142,'#19a5a3']]){
        const track=(i,t)=>{
          const [w,z]=[[3.17,57.25],[3.17,64.53],[5.84,66.61],[5.84,69.8]][i]
          return [-11+s*(w+t),a<-.15?.092:.096,z]
@@ -759,63 +837,155 @@ function scenic(){
        for(let i=0;i<3;i++)quad(track(i,a),track(i,b),track(i+1,b),track(i+1,a),c)
      }
    }
-   box(-11,.103,63.5,4.38,.008,1.19,'#803f35')
-   box(-11,.11,63.5,4.12,.006,1.025,'#48223a')
-   box(-11,.103,69.35,10.88,.008,.9,'#733434')
+   // Grounded contact shadows beneath the dig table, its 4 feet, the rear counter and east curb.
+   box(-11,.101,63.5,4.52,.007,1.32,'#823f34')
+   box(-11,.107,63.5,4.16,.006,1.06,'#4a223a')
+   for(const lx of [-12.935,-9.065])for(const lz of [63.126,63.874])box(lx,.112,lz,.28,.005,.28,cut)
+   box(-11,.102,69.34,10.95,.008,.94,'#6d3034')
+   box(-5.76,.101,65.95,.46,.007,5.42,'#6e3336')
 
-   // The theatre screen is the backing of the west rock cut. Keep the
-   // relief tight to it and hang the three raking lights above the lane.
-   const strata=['#57243b','#b44336','#f67842','#178b90','#125562','#b44932','#f08645','#9a3831','#df5536','#622037']
+   // West strata rock cut tight to the theatre screen: terracotta/ochre/teal/amethyst ledges,
+   // bolted cobalt steel curbs with hazard stripes, carved fossils and glowing crystal bursts.
+   const strata=['#4c213a','#178d92','#1eb3ae','#bf4635','#f67c44','#b24531','#f5934c','#9b3733','#e25b38','#5e2038']
    const ledge=(j,k)=>{
      const z=61.02+k*.527
-     return [-19.409+.076*(1+sin(k*37+j*1.7)),j?.16+j*.459+.14*sin(k*.72)+.12*cos(j*4.6+k*.3):.14,z]
+     const step=j===1||j===2?.06:j===4||j===6?.11:.04
+     return [-19.41+.085*(1+sin(k*37+j*1.7))+step*(.5+.5*cos(k*2.1+j*1.3)),
+       j?.16+j*.459+.14*sin(k*.72)+.12*cos(j*4.6+k*.3):.14,z]
    }
    for(let k=0;k<16;k++)for(let j=0;j<9;j++){
-     const hot=(1+cos((k-2)*tau/5))*.24*(1-Math.abs(j-5)*.111)
+     const zMid=61.28+k*.527
+     const cone=Math.max(...[62.38,64.98,67.58].map(lz=>Math.max(0,1-Math.abs(zMid-lz)*.62)))
+     const hot=(.12+cone*.44)*(1-Math.abs(j-5)*.11)
      quad(ledge(j,k),ledge(j,k+1),ledge(j+1,k+1),ledge(j+1,k),
-       strata[j],mix(strata[j],peach,hot),mix(strata[j+1],peach,hot),mix(strata[j+1],cut,.49))
+       strata[j],mix(strata[j],gleam,hot),mix(strata[j+1],peach,hot),mix(strata[j+1],cut,.46))
    }
    const wallBeam=(y,h,c)=>box(-19.29,y,65.25,.29,h,8.47,c)
-   wallBeam(.31,.51,blue);wallBeam(.59,.055,gold);wallBeam(4.33,.34,blue);wallBeam(4.15,.087,navy)
+   wallBeam(.31,.51,blue);wallBeam(.59,.06,gold);wallBeam(4.33,.34,blue);wallBeam(4.15,.087,navy)
+   for(let k=0;k<9;k++){
+     const z=61.55+k*.92
+     put('stone',-19.12,.31,z,.042,.058,.058,gleam)
+     put('stone',-19.12,4.33,z,.038,.052,.052,gold)
+     if(k%2===0){
+       quad([-19.138,.12,z-.16],[-19.138,.12,z+.04],[-19.138,.52,z+.24],[-19.138,.52,z+.04],hazard,hazard,gold,gold)
+     }
+   }
    for(let k=0;k<3;k++){
      const z=62.38+2.6*k
      box(-19.1,4.24,z,.17,.36,.38,navy)
      strut([-19,4.24,z],[-18.6,3.92,z],.082,blue)
      box(-18.61,3.924,z,.22,.18,.27,gold)
+     put('stone',-18.59,3.924,z+.15,.042,.042,.042,gleam)
      put('flute',-18.62,3.795,z,.27,.22,.26,navy,0,0,-.49)
      put('post',-18.685,3.68,z,.237,.047,.237,gold,0,0,-.49)
      put('post',-18.71,3.652,z,.188,.02,.188,cream,0,0,-.49,true)
    }
+   // Sculpted segmented spiral ammonite with radiating chamber ribs + upturned fossil rib-rack.
    let trail
-   for(let i=0;i<=30;i++){
-     const t=i*.39,r=.11+.077*t
-     const p=[-19.19,2.06+r*sin(t),64.42+r*cos(t)]
-     if(i)strut(trail,p,.036+.004*i,i%4?peach:chalk)
+   for(let i=0;i<=32;i++){
+     const t=i*.375,r=.11+.076*t
+     const p=[-19.17,2.06+r*sin(t),64.42+r*cos(t)]
+     if(i){
+       strut(trail,p,.042+.0042*i,i%3?chalk:peach)
+       if(i%2===0&&i>5){
+         const ir=Math.max(.08,r-.13)
+         strut(p,[-19.19,2.06+ir*sin(t),64.42+ir*cos(t)],.028,cream)
+       }
+     }
      trail=p
    }
-   for(let i=0;i<6;i++){
+   for(let i=0;i<7;i++){
      const [x,y,z]=trail
-     const next=[x,y+.112,z+.52]
-     strut(trail,next,.097,chalk);strut(next,[x,y+.63,z+.77],.061,peach)
+     const next=[x,y+.08+.02*i,z+.44]
+     strut(trail,next,.092-.006*i,chalk)
+     strut(next,[x+.02,y+.58-.03*i,z+.64],.056,i%2?cream:peach)
      trail=next
    }
-   // Riveted lintel at Relay Works. Leave the orange lettering clear.
+   // Second delicate sinuous spine-and-rib fossil further north along the terracotta cut.
+   let f2=[-19.17,2.06,67.55]
+   for(let i=1;i<=7;i++){
+     const nxt=[-19.17,2.06+.24*sin(i*.55),67.55+i*.26]
+     strut(f2,nxt,.034,chalk)
+     strut(nxt,[-19.16,nxt[1]+.26,nxt[2]+.05],.02,peach)
+     strut(nxt,[-19.16,nxt[1]-.16,nxt[2]+.06],.018,cream)
+     f2=nxt
+   }
+   // Glowing amethyst/cyan/magenta crystal bursts emerging from the west teal stratum.
+   for(const [zc,sc] of [[61.95,.72],[65.82,.86],[68.12,.68]]){
+     for(let k=-2;k<=2;k++){
+       const h=sc*(.92-.2*Math.abs(k))
+       shard(-19.13,.60,zc+k*.135,h,.26+.06*(k%2),.24*k)
+     }
+     put('stone',-19.11,.68,zc,.12,.14,.22,'#c990ff',0,0,0,true)
+   }
+
+   // East rock outcrop framing the right edge (strictly z >= 63.3, x >= -5.82: preserves
+   // Understone cart opening z <= 60.0, SD/E z <= 61.25, east aisle >= 3.15 m and skull clearance).
+   box(-5.70,.31,65.95,.26,.51,5.32,blue)
+   box(-5.70,.59,65.95,.28,.06,5.34,gold)
+   box(-5.18,4.30,65.95,.26,.34,5.28,blue)
+   box(-5.18,4.12,65.95,.24,.08,5.28,navy)
+   for(let k=0;k<6;k++){
+     const z=63.65+k*.9
+     put('stone',-5.84,.31,z,.04,.056,.056,gleam)
+     put('stone',-5.32,4.30,z,.036,.05,.05,gold)
+     if(k%2===0){
+       quad([-5.835,.12,z-.14],[-5.835,.12,z+.06],[-5.835,.52,z+.24],[-5.835,.52,z+.04],hazard,hazard,gold,gold)
+     }
+   }
+   const eLedge=(j,k)=>{
+     const z=63.35+k*.52
+     const taper=j>4?(j-4)*.15:0
+     return [-5.78+taper+.09*(1+cos(k*19+j*2.3)),.58+j*.44+.11*sin(k*.9+j),z]
+   }
+   const eStrata=['#178d92','#20b5af','#bf4734','#f57b42','#b34432','#f08f4a','#9c3833','#df5937','#5c2038']
+   for(let k=0;k<10;k++)for(let j=0;j<8;j++){
+     const warm=(1+sin(k*.75))*.18*(1-Math.abs(j-4)*.14)
+     quad(eLedge(j,k),eLedge(j,k+1),eLedge(j+1,k+1),eLedge(j+1,k),
+       eStrata[j],mix(eStrata[j],gleam,warm),mix(eStrata[j+1],peach,warm),mix(eStrata[j+1],cut,.42))
+   }
+   // Two dramatic glowing amethyst/pink/cyan crystal clusters on the east outcrop.
+   for(const [xc,yc,zc,sc] of [[-5.69,.62,64.38,.92],[-5.48,2.04,65.92,.72]]){
+     for(let k=-2;k<=2;k++){
+       const h=sc*(.96-.19*Math.abs(k))
+       shard(xc,yc,zc+k*.145,h,-.34-.05*(k%2),.25*k)
+     }
+     put('stone',xc-.04,yc+.1,zc,.12,.14,.22,'#d49aff',0,0,0,true)
+   }
+
+   // Riveted gantry lintel & vertical steel stanchions at Relay Works. Leave orange lettering clear.
    box(-11.01,5.053,70.009,13.84,.383,.069,blue)
    box(-11.01,5.306,69.921,13.84,.064,.052,gleam,0,0,0,true)
+   for(let k=0;k<15;k++)put('stone',-17.3+k*.9,5.053,69.95,.036,.048,.034,gold)
+   for(const [x0,dir] of [[-17.1,1],[-6.4,-1]]){
+     for(let k=0;k<3;k++){
+       const sx=x0+dir*k*.36
+       quad([sx,4.90,69.96],[sx+.18,4.90,69.96],[sx+.32,5.20,69.96],[sx+.14,5.20,69.96],hazard,hazard,gold,gold)
+     }
+   }
+   for(const x of [-16.82,-14.95,-7.05,-5.76]){
+     box(x,3.58,69.86,.18,2.85,.18,blue)
+     for(const ry of [2.5,3.4,4.3])put('stone',x,ry,69.75,.034,.044,.032,gleam)
+   }
    for(const s of [-1,1]){
      const x=-12+s*4.72
      box(x,4.28,69.96,.17,1.21,.21,navy)
      box(x,3.72,69.96,.35,.21,.31,gold)
-     put('flute',x,3.644,69.96,.358,.234,.357,blue)
-     put('post',x,3.522,69.96,.31,.032,.31,cream,0,0,0,true)
+     put('flute',x,3.644,69.96,.38,.25,.38,blue)
+     put('post',x,3.522,69.96,.33,.036,.33,cream,0,0,0,true)
+     put('seed',x,3.50,69.96,.12,.06,.12,gleam,0,0,0,true)
      box(x+s*.545,4.421,69.967,.125,1.49,.129,blue,0,0,-s*.82)
    }
 
-   // The rear strata-ledge has three unused bays east of the last pack.
-   // Cross sections are cut through each mineral seam inside the brass bezel.
+   // Rear strata-ledge counter (SD/W): preserve all 11 stock faces (x -16.20..-10.48, y 1.0..1.54).
+   // Three east mineral-seam portholes framed by riveted pilasters + rich dig diorama atop y 2.1.
    for(const y of [.29,2.105]){
      box(-11,y,69.118,10.48,.224,.132,plum)
      box(-11,y+.114,69.052,10.48,.043,.042,honey)
+   }
+   for(const px of [-10.36,-8.86,-7.36,-5.87]){
+     box(px,1.20,69.14,.14,1.64,.16,plum)
+     for(const py of [.45,1.20,1.95])put('stone',px,py,69.05,.04,.04,.03,gleam)
    }
    for(let i=0;i<3;i++){
      const x=-9.614+i*1.497,y=1.195
@@ -830,97 +1000,209 @@ function scenic(){
        if(j>0)tri(section(j,k),section(j,k+1),section(j+1,k+1),c,mix(c,cut,.34),mix(c,chalk,.22))
        if(j<4)tri(section(j,k),section(j+1,k+1),section(j+1,k),c,mix(c,chalk,.22),c)
      }
+     // Sparkling mini crystal cluster tucked inside each porthole cutaway.
+     for(let c=-1;c<=1;c++)shard(x+.14*c+(i-1)*.06,y-.34,69.17,.26-.05*Math.abs(c),.28*c,-.12)
      for(let k=0;k<6;k++){
        const a=tau*k/6
        put('stone',x+.554*cos(a),y+.554*sin(a),69.113,.047,.047,.033,gleam)
      }
    }
-   const shard=(x,y,z,h,a)=>{
-     const ring=R(5,(_,t)=>[x+h*.187*cos(t),y+h*.32,z+h*.159*sin(t)])
-     for(let k=0;k<5;k++){
-       const p=ring[k],q=ring[(k+1)%5]
-       tri(p,q,[x+a*h,y+h,z],['#f687e6','#b173fc','#49c3fa','#9dedff','#ff9ce5'][k],'#9d65ef',cream)
-       tri(p,q,[x,y,z],'#997ced','#72f2eb','#743877')
-     }
-   }
+   // Terracotta rock crest, glowing crystal clusters, amber blocks, fossil eggs & survey props atop SD/W.
    for(let i=0;i<23;i++){
      const x=-15.945+i*.448
-     put('stone',x,2.198,69.332,.369,.17+.113*cos(i*7),.279,i%3===0?honey:'#ba4e36',0,i,.47)
-     if(i===2||i===18||i===21)for(let k=-1;k<=1;k++)shard(x+.12*k,2.21,69.32,.715-.244*Math.abs(k),.38*k)
+     put('stone',x,2.20,69.34,.38,.18+.115*cos(i*7),.28,i%3===0?honey:i%4===1?russet:'#ba4e36',0,i,.47)
+     if(i===2||i===18||i===21)for(let k=-1;k<=1;k++)shard(x+.12*k,2.21,69.32,.74-.23*Math.abs(k),.38*k)
    }
-   for(let i=0;i<4;i++){
+   // Glowing amber fossil specimen blocks & individually styled cracked geode eggs on the ridge.
+   for(const [ax,az,as] of [[-14.52,69.25,.28],[-13.28,69.24,.24],[-6.58,69.26,.25]])amberSpec(ax,2.24,az,as)
+   for(const [ex,ec] of [[-13.88,'#6cf5ff'],[-6.16,'#d7ff49']]){
+     put('seed',ex,2.35,69.25,.12,.16,.11,chalk)
+     put('stone',ex+.03,2.37,69.17,.065,.08,.055,ec,0,.4,0,true)
+     put('post',ex,2.23,69.25,.12,.04,.12,gold)
+   }
+   // Warm glowing brass excavation lantern on the west ridge.
+   put('post',-12.46,2.25,69.22,.085,.04,.085,gold)
+   put('post',-12.46,2.38,69.22,.068,.20,.068,cream,0,0,0,true)
+   put('flute',-12.46,2.50,69.22,.095,.065,.095,gold)
+   // Exposed articulated giant rib arch rising from the east ridge above the portholes.
+   for(let i=0;i<6;i++){
      let end
      for(let k=0;k<7;k++){
-       const a=k*tau/12,p=[-8.969+.338*cos(a)+i*.346,2.278+.56*sin(a)-i*.059,69.354+.17*cos(a)]
-       if(k)strut(end,p,.047,chalk)
+       const a=k*tau/12,p=[-9.12+.35*cos(a)+i*.29,2.28+.62*sin(a)-i*.05,69.36+.16*cos(a)]
+       if(k)strut(end,p,.046,i%2?chalk:cream)
        end=p
      }
    }
+   // Perched Hero Excavation Rover centered under the Relay Works gantry (x -11.45..-10.15, y 2.22..3.18).
+   {
+     const rx=-10.82,ry=2.24,rz=69.34
+     // 4 oversized off-road wheels facing camera with yellow lug dots + cobalt suspension axles.
+     for(const [wx,wy,wz] of [[rx-.52,ry+.28,rz-.09],[rx+.44,ry+.32,rz-.09],[rx-.42,ry+.34,rz+.14],[rx+.54,ry+.36,rz+.14]]){
+       const rW=wz<rz?.24:.21
+       put('post',wx,wy,wz,rW,.13,rW,'#1d1e2b',Math.PI/2)
+       put('post',wx,wy,wz-.05,rW*.62,.04,rW*.62,'#343850',Math.PI/2)
+       put('post',wx,wy,wz-.068,rW*.22,.03,rW*.22,gold,Math.PI/2)
+       for(let d=0;d<4;d++){
+         const a=d*tau/4+.4
+         put('stone',wx+rW*.46*cos(a),wy+rW*.46*sin(a),wz-.068,.028,.028,.02,hazard)
+       }
+     }
+     strut([rx-.52,ry+.28,rz-.05],[rx-.22,ry+.56,rz],.045,blue)
+     strut([rx+.44,ry+.32,rz-.05],[rx+.24,ry+.56,rz],.045,blue)
+     // Armored orange & cobalt rover chassis + front bumper + cab with glowing cyan visor eyes.
+     box(rx,ry+.62,rz,1.18,.22,.34,russet,0,0,.04)
+     box(rx+.02,ry+.52,rz,1.04,.12,.30,blue,0,0,.04)
+     box(rx-.56,ry+.58,rz,.16,.14,.32,gold,0,0,.04)
+     box(rx+.58,ry+.65,rz,.16,.18,.28,navy,0,0,.04)
+     box(rx+.06,ry+.84,rz,.56,.26,.30,cream,0,0,.04)
+     box(rx+.06,ry+.97,rz,.60,.05,.32,blue,0,0,.04)
+     box(rx+.04,ry+.84,rz-.152,.44,.15,.02,navy,0,0,.04)
+     for(const s of [-1,1])box(rx+.04+s*.11,ry+.84,rz-.166,.12,.08,.016,'#5ef6ff',0,0,.04,true)
+     strut([rx+.28,ry+.97,rz],[rx+.34,ry+1.18,rz],.014,gold)
+     put('seed',rx+.34,ry+1.19,rz,.032,.032,.032,gleam,0,0,0,true)
+   }
 
-   // Field lab. Retain the two pack positions, the two portrait cards
-   // and the five atlas facings. A shallow sample tray caps the latter.
+   // Field lab dig table (SD/I): preserve all 8 stock faces (2 teal crates, 2 portrait cards, 5 atlas kits).
+   // Upgrade all 4 legs with side stretchers, brass L-brackets & riveted apron beam.
    for(const x of [-12.935,-9.065]){
-     box(x,.568,63.126,.121,.965,.121,plum)
-     for(const y of [.204,1.005])box(x,y,63.102,.138,.135,.097,gold)
+     for(const z of [63.126,63.874]){
+       box(x,.568,z,.124,.965,.124,plum)
+       for(const y of [.204,1.005])box(x,y,z+(z<63.5?-.024:.024),.142,.138,.102,gold)
+     }
+     box(x,.22,63.50,.09,.095,.76,plum)
+     box(x,.22,63.50,.105,.032,.76,gold)
    }
    box(-11,1.01,63.066,3.99,.154,.055,plum)
-   box(-11,1.09,63.06,3.99,.033,.04,gold)
+   box(-11,1.09,63.06,3.99,.034,.042,gold)
+   for(let k=0;k<9;k++)put('stone',-12.7+k*.425,1.01,63.032,.024,.024,.018,gleam)
+   // Two teal expedition field crates wrapping stock/geode-quakebelly + mini stacked field case.
    for(let i=0;i<2;i++){
      const x=-12.687+i*.516
-     box(x,1.59,63.291,.496,.084,.472,teal)
-     box(x,1.487,63.283,.501,.033,.466,navy)
-     box(x,1.415,63.06,.236,.202,.022,teal)
+     box(x,1.59,63.291,.498,.086,.474,teal)
+     box(x,1.638,63.291,.46,.024,.38,'#1dc2c2')
+     box(x,1.487,63.283,.502,.034,.468,navy)
+     box(x,1.415,63.06,.238,.204,.022,teal)
      for(const s of [-1,1]){
        box(x+s*.151,1.473,63.062,.093,.169,.032,gold)
        box(x+s*.151,1.473,63.046,.064,.096,.012,navy)
        box(x+s*.151,1.491,63.036,.053,.04,.014,gleam)
+       box(x+s*.235,1.59,63.068,.042,.088,.042,gold)
      }
-     box(x,1.663,63.238,.236,.066,.069,gold)
+     box(x,1.663,63.238,.238,.066,.069,gold)
    }
+   // Mini stacked expedition kit box atop the rear crate rim.
+   box(-12.38,1.71,63.48,.46,.13,.26,teal)
+   box(-12.38,1.78,63.48,.47,.032,.27,gold)
+   for(const s of [-1,1])box(-12.38+s*.13,1.73,63.346,.05,.07,.018,gleam)
+   // Five individually styled colorful specimen kit cards fronting the 5 atlas facings.
+   const cardCols=[['#c95432',peach],['#157c85','#6bf2ef'],['#76389e','#e496ff'],['#c87c24',gleam],['#ba3463','#ff94bd']]
    for(let i=0;i<5;i++){
-     const x=-11.19+i*.4
-     box(x,1.231,63.058,.359,.277,.021,i%2?'#af542f':'#d47435')
-     box(x,1.31,63.042,.31,.039,.021,peach)
-     put('stone',x,1.21,63.03,.052,.054,.023,gleam)
+     const x=-11.19+i*.4,[bg,hi]=cardCols[i]
+     box(x,1.231,63.058,.36,.28,.021,bg)
+     box(x,1.32,63.042,.312,.042,.02,cream)
+     box(x,1.18,63.042,.26,.14,.014,mix(bg,cut,.32))
+     if(i===0)put('stone',x,1.18,63.03,.062,.062,.024,gleam)
+     else if(i===1)put('spire',x,1.18,63.03,.055,.11,.024,hi)
+     else if(i===2)put('seed',x,1.18,63.03,.048,.066,.024,hi)
+     else if(i===3){for(let r=-1;r<=1;r++)box(x,1.18+r*.034,63.03,.13,.018,.018,hi)}
+     else{put('stone',x,1.19,63.03,.068,.052,.024,chalk);for(const s of [-1,1])box(x+s*.025,1.195,63.016,.018,.018,.012,cut)}
+     for(const sx of [-.14,.14])for(const sy of [1.11,1.35])put('stone',x+sx,sy,63.04,.012,.012,.01,gold)
    }
+   // Sculpted wooden sand dig-tray capping the atlas boxes with mitered brass-cornered frame.
    box(-10.415,1.553,63.468,2.118,.073,.793,'#d48647')
-   for(const z of [63.096,63.83])box(-10.415,1.585,z,2.125,.118,.066,gold)
-   for(const x of [-11.452,-9.389])box(x,1.59,63.47,.066,.117,.778,honey)
-   for(let i=0;i<11;i++){
-     const x=-11.35+.184*i
-     put('stone',x,1.588,63.37,.23,.063+.039*sin(i),.211,i%2?'#cf8441':'#eb9f51')
-     if(i<9){
-       const y=1.624+.106*sin(i*.38),z=63.344+.089*sin(i*.6)
-       put('stone',x+.107,y,z,.129,.068,.073,chalk)
-       if(i>0)strut([x+.073,y,z],[x+.122,y-.114,z-.121],.022,chalk)
+   for(const z of [63.096,63.83])box(-10.415,1.585,z,2.125,.122,.068,gold)
+   for(const x of [-11.452,-9.389])box(x,1.59,63.47,.068,.122,.782,honey)
+   for(const cx of [-11.452,-9.389])for(const cz of [63.096,63.83])box(cx,1.60,cz,.092,.132,.092,gleam)
+   // Rolling golden sand mounds + articulated baby alien-dino skeleton with spine, twin rib arcs & skull.
+   for(let i=0;i<12;i++){
+     const x=-11.35+.172*i
+     put('stone',x,1.586,63.39+.04*cos(i*1.3),.235,.064+.038*sin(i),.22,i%2?'#d18542':'#f0a454')
+     if(i<10){
+       const y=1.622+.108*sin(i*.35),z=63.34+.082*sin(i*.58)
+       put('stone',x+.08,y,z,.105,.062,.068,i%2?chalk:cream)
+       if(i>0)strut([x-.07,1.622+.108*sin((i-1)*.35),63.34+.082*sin((i-1)*.58)],[x+.08,y,z],.024,honey)
+       if(i>1&&i<9){
+         strut([x+.08,y,z],[x+.12,y-.10,z-.13],.019,chalk)
+         strut([x+.08,y,z],[x+.11,y-.08,z+.12],.019,peach)
+       }
      }
    }
-   put('stone',-9.707,1.696,63.3,.195,.121,.139,chalk)
-   for(const s of [-1,1])put('stone',-9.707+.079*s,1.734,63.186,.046,.052,.038,cut)
-   for(const [x,c] of [[-11.369,'#f554ab'],[-10.533,'#bcf121'],[-9.766,'#ff5db1']]){
-     box(x,1.778,63.51,.019,.384,.019,gleam)
-     tri([x,1.969,63.51],[x+.202,1.918,63.548],[x,1.842,63.51],c,c,gleam)
+   // Sculpted mini alien excavator-skull in the sand with sockets, brow ridge & toothed grin.
+   put('stone',-9.71,1.698,63.31,.205,.126,.145,chalk)
+   box(-9.71,1.76,63.29,.18,.04,.09,honey)
+   for(const s of [-1,1]){
+     put('stone',-9.71+.082*s,1.736,63.188,.048,.054,.04,cut)
+     put('stone',-9.71+.082*s,1.736,63.168,.024,.028,.02,'#d4ff47',0,0,0,true)
    }
-   // Specimen rack, brush, scoop and articulated magnifier.
+   box(-9.71,1.655,63.185,.14,.022,.02,cut)
+   for(let t=-2;t<=2;t++)box(-9.71+t*.028,1.656,63.175,.014,.026,.014,cream)
+   // Tiny readable fossil stories inside the back-left of the dig tray: crystal ammonite & trilobite plate.
+   {
+     let ap
+     for(let i=0;i<=12;i++){
+       const a=i*.52,rad=.018+.009*i,pt=[-11.22+rad*cos(a),1.628+.004*i,63.64+rad*sin(a)]
+       if(i)strut(ap,pt,.014,i%2?chalk:cream)
+       ap=pt
+     }
+     shard(-11.20,1.62,63.64,.095,.25,-.18);shard(-11.24,1.62,63.65,.075,-.22,.16)
+     // Three-lobed ochre & ivory trilobite fossil plate beside the ammonite.
+     put('stone',-10.82,1.615,63.66,.13,.032,.095,umber)
+     for(let k=-2;k<=2;k++){
+       box(-10.82+k*.032,1.64,63.66,.022,.024,.105-.012*Math.abs(k),k%2?chalk:peach)
+       box(-10.82+k*.032,1.652,63.66,.02,.016,.042,cream)
+     }
+   }
+   // Three survey marker pennants on slim golden poles with finial beads.
+   for(const [x,z,c] of [[-11.369,63.51,'#f554ab'],[-10.533,63.56,'#bcf121'],[-9.766,63.51,'#ff5db1']]){
+     box(x,1.78,z,.019,.39,.019,gleam)
+     put('seed',x,1.98,z,.022,.022,.022,gold)
+     tri([x,1.969,z],[x+.206,1.918,z+.038],[x,1.842,z],c,c,gleam)
+   }
+   // Specimen rack with 4 detailed glowing specimen jars (crystal nuggets, specular glass & brass screw lids).
    box(-11.886,1.331,63.665,.713,.484,.267,teal)
+   box(-11.886,1.59,63.665,.72,.038,.275,gold)
    for(let i=0;i<4;i++){
      const x=-12.136+i*.166
-     put('post',x,1.739,63.655,.063,.318,.063,['#dc375f','#57eaff',gold,'#b555ff'][i])
-     put('post',x,1.902,63.655,.071,.052,.071,gleam)
-     box(x-.023,1.751,63.59,.016,.183,.014,cream,0,0,0,true)
+     const jarCol=['#dc375f','#57eaff',amber,'#b555ff'][i]
+     const gemCol=['#ff8eb3','#b8ffff',cream,'#e7a6ff'][i]
+     put('post',x,1.74,63.655,.064,.318,.064,jarCol)
+     put('post',x,1.906,63.655,.072,.054,.072,gleam)
+     put('post',x,1.868,63.655,.068,.022,.068,umber)
+     box(x-.024,1.752,63.588,.016,.19,.014,cream,0,0,0,true)
+     box(x,1.68,63.59,.072,.056,.01,chalk)
+     for(let g=0;g<3;g++)put('stone',x+(g-1)*.024,1.65+g*.048,63.605,.026,.024,.022,gemCol,g,i,0,true)
    }
+   // Grounded excavation tools: burgundy bristle brush, metal scoop/trowel & geologist rock-pick.
    box(-10.103,1.662,63.115,.41,.058,.07,'#ad234e',0,.085,-.07)
-   box(-10.338,1.68,63.1,.112,.091,.093,navy)
-   for(let i=0;i<5;i++)box(-10.449,1.635+i*.021,63.102,.135,.019,.089,chalk,0,0,(i-2)*.083)
-   put('stone',-9.533,1.647,63.207,.068,.029,.103,'#d5d8ea')
+   box(-10.338,1.68,63.1,.112,.092,.094,navy)
+   box(-10.31,1.68,63.052,.03,.086,.014,gleam)
+   for(let i=0;i<5;i++)box(-10.452,1.635+i*.021,63.102,.14,.019,.09,i%2?chalk:cream,0,0,(i-2)*.083)
+   put('stone',-9.533,1.647,63.207,.072,.03,.108,'#d5d8ea')
    strut([-9.539,1.653,63.281],[-9.444,1.785,63.572],.029,navy)
-   put('post',-9.184,1.141,63.246,.116,.099,.116,navy)
+   // Mini geologist rock-pick resting cleanly on the left tray rim.
+   strut([-11.39,1.66,63.20],[-11.14,1.65,63.14],.018,umber)
+   box(-11.35,1.67,63.19,.036,.042,.17,'#cdd4e6',0,.24,0)
+   // Nested pair of individually styled prehistoric fossil eggs beside the magnifier on the right tabletop.
+   put('post',-9.18,1.115,63.64,.13,.032,.13,gold)
+   put('seed',-9.22,1.205,63.63,.068,.092,.064,chalk)
+   put('stone',-9.24,1.22,63.57,.022,.028,.018,teal)
+   put('seed',-9.12,1.195,63.66,.062,.084,.06,peach)
+   put('stone',-9.12,1.21,63.60,.032,.038,.024,'#ffdf59',0,0,0,true)
+   // Articulated brass & navy desk magnifier with faceted glowing cyan glass lens.
+   put('post',-9.184,1.141,63.246,.12,.102,.12,navy)
+   put('post',-9.184,1.195,63.246,.086,.024,.086,gold)
    strut([-9.184,1.184,63.246],[-9.127,1.531,63.26],.049,gold)
    strut([-9.127,1.531,63.26],[-9.312,1.748,63.211],.037,navy)
-   rim(front,-9.132,1.53,63.176,.076,.076,hinge,8)
+   rim(front,-9.132,1.53,63.176,.078,.078,hinge,8)
    const lens=(u,v,d)=>[-9.444+u,1.869+v-.38*u,63.241+d+.35*v]
-   rim(lens,0,0,0,.236,.184,[[1,.063],[1,-.015,honey],[.942,-.037,gleam],[.81,-.037,gold],[.77,.039,navy]],16)
-   tri(lens(-.178,-.014,0),lens(-.118,.099,0),lens(.104,.097,0),'#6aafff',cream,'#bcfff1')
+   rim(lens,0,0,0,.242,.19,[[1,.066],[1,-.016,honey],[.942,-.038,gleam],[.81,-.038,gold],[.77,.04,navy]],16)
+   const glass=circle(lens,0,0,.008,.182,.144,12)
+   for(let j=0;j<12;j++){
+     const c=j<4?'#9eeeff':j<8?'#5ea4ff':'#76d6ff'
+     tri(glass[j],glass[(j+1)%12],lens(0,0,.004),c,mix(c,cream,.25),'#c6ffff')
+   }
+   quad(lens(-.13,-.02,-.008),lens(-.07,.09,-.008),lens(.02,.09,-.008),lens(-.05,-.02,-.008),cream,cream,'#c2fff4','#c2fff4')
+   quad(lens(.02,-.06,-.008),lens(.08,.05,-.008),lens(.12,.04,-.008),lens(.06,-.07,-.008),'#d8ffff',cream,'#9eeeff','#9eeeff')
    finish('details0','Fossil Dig · sky-sieve and field lab')
  }
 
