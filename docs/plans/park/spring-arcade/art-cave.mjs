@@ -157,33 +157,33 @@ export default function build(){
  B(-6.1,2.28,56.96,1.1,.6,.02,'#7a5a52',0,0,0,true)
  B(-6.1,2.28,56.95,.55,.3,.02,'#a8785a',0,0,0,true)
 
- // ===== The glimpse: a workshop corner at the south wall just inside the screen line (x -3.2..-1.0, z 57.0..57.7).
+ // ===== The glimpse: a workshop corner at the south wall just inside the screen line (x -3.65..-1.45, z 57.0..57.7; shifted 0.45 m west to clear the art3 Amber Forge).
  // Tool board (dark tools on a lit amber back panel), bench, anvil, vise, a hot work-piece and drifting sparks.
- B(-2.35,1.72,57.05,2.2,1.1,.05,'#d9964f',0,0,0,true)                         // lit backing
- B(-2.35,1.72,57.02,2.3,1.2,.03,'#14121d')                                     // frame
+ B(-2.8,1.72,57.05,2.2,1.1,.05,'#d9964f',0,0,0,true)                         // lit backing
+ B(-2.8,1.72,57.02,2.3,1.2,.03,'#14121d')                                     // frame
  const tool=(x,y,w,h,c='#1d1a2a',rz=0)=>B(x,y,57.1,w,h,.04,c,0,0,rz)
- tool(-3.1,1.8,.06,.62);tool(-3.1,2.17,.2,.16)                                 // spanner shaft and jaw
- tool(-2.8,1.7,.07,.55,'#1d1a2a',.15);tool(-2.8,2.0,.3,.14)                    // hammer
- put('saw',-2.4,1.5,57.1,.55,.4,.04,'#1d1a2a')                                // hand saw
- tool(-2.0,1.75,.05,.6,'#1d1a2a',-.12);tool(-1.9,2.12,.18,.1)                 // pliers pair
- put('post',-1.62,1.85,57.1,.18,.04,.18,'#1d1a2a',PI/2,0,0)                   // gear ring
- put('post',-1.62,1.85,57.1,.09,.045,.09,'#d9964f',PI/2,0,0,true)
+ tool(-3.55,1.8,.06,.62);tool(-3.55,2.17,.2,.16)                                 // spanner shaft and jaw
+ tool(-3.25,1.7,.07,.55,'#1d1a2a',.15);tool(-3.25,2.0,.3,.14)                    // hammer
+ put('saw',-2.85,1.5,57.1,.55,.4,.04,'#1d1a2a')                                // hand saw
+ tool(-2.45,1.75,.05,.6,'#1d1a2a',-.12);tool(-2.35,2.12,.18,.1)                 // pliers pair
+ put('post',-2.07,1.85,57.1,.18,.04,.18,'#1d1a2a',PI/2,0,0)                   // gear ring
+ put('post',-2.07,1.85,57.1,.09,.045,.09,'#d9964f',PI/2,0,0,true)
  // bench
- B(-2.1,.84,57.4,2.0,.08,.62,'#6a4f48')
- for(const x of [-3.0,-1.2])for(const z of [57.18,57.62])B(x,.42,z,.08,.84,.08,'#2a2433')
- B(-2.1,.28,57.4,1.9,.05,.56,'#3a2f3c')                                         // under shelf
+ B(-2.55,.84,57.4,2.0,.08,.62,'#6a4f48')
+ for(const x of [-3.45,-1.65])for(const z of [57.18,57.62])B(x,.42,z,.08,.84,.08,'#2a2433')
+ B(-2.55,.28,57.4,1.9,.05,.56,'#3a2f3c')                                         // under shelf
  // anvil: base block, waist, wedge top
- B(-2.5,.97,57.4,.34,.18,.24,'#3a3a48');B(-2.5,1.1,57.4,.2,.1,.2,'#4a4a5a');put('tri',-2.5,1.15,57.4,.5,.12,.2,'#5a5a6c',0,0,0)
- put('round',-2.5,1.3,57.4,.09,.05,.07,EMB,0,0,0,true)                         // the glowing work-piece
+ B(-2.95,.97,57.4,.34,.18,.24,'#3a3a48');B(-2.95,1.1,57.4,.2,.1,.2,'#4a4a5a');put('tri',-2.95,1.15,57.4,.5,.12,.2,'#5a5a6c',0,0,0)
+ put('round',-2.95,1.3,57.4,.09,.05,.07,EMB,0,0,0,true)                         // the glowing work-piece
  // vise and a tiny half-built mech hand on the bench
- B(-1.55,.97,57.5,.2,.18,.24,'#2f4a6a');B(-1.55,1.08,57.5,.06,.12,.3,'#8c96a1')
- B(-1.95,.95,57.34,.14,.12,.1,'#c3cad2');B(-1.9,1.04,57.34,.05,.14,.05,'#c3cad2',0,0,.4)
+ B(-2,.97,57.5,.2,.18,.24,'#2f4a6a');B(-2,1.08,57.5,.06,.12,.3,'#8c96a1')
+ B(-2.4,.95,57.34,.14,.12,.1,'#c3cad2');B(-2.35,1.04,57.34,.05,.14,.05,'#c3cad2',0,0,.4)
  // work lamp over the bench
- B(-2.1,2.55,57.4,.03,.32,.03,'#0c0c14');lamp(-2.1,2.36,57.4)
+ B(-2.55,2.55,57.4,.03,.32,.03,'#0c0c14');lamp(-2.55,2.36,57.4)
  // sparks: a spray of tiny lit chips arcing off the anvil
  for(let i=0;i<12;i++){
    const a=i*.62, r=.12+.09*i
-   put('box',-2.5+cos(a)*r*.7+rnd(i)*.1,1.38+rnd(i+3)*.7,57.48+sin(a*1.7)*.12+rnd(i+9)*.1,.03+.012*(i%3),.03,.03+.01*(i%2),i%3?AMB:HOT,rnd(i)*3,rnd(i+5)*3,rnd(i+8)*3,true)
+   put('box',-2.95+cos(a)*r*.7+rnd(i)*.1,1.38+rnd(i+3)*.7,57.48+sin(a*1.7)*.12+rnd(i+9)*.1,.03+.012*(i%3),.03,.03+.01*(i%2),i%3?AMB:HOT,rnd(i)*3,rnd(i+5)*3,rnd(i+8)*3,true)
  }
  // chips of rock under the roof at the inside edge and a few stalactite fins beyond the bench (above 2.45 only over the lane)
  for(let i=0;i<7;i++){
@@ -193,7 +193,7 @@ export default function build(){
 
  // ===== The bend: a warm-lit rock fin at the east end of the passage. It stands inside S5 (x -1.46..-0.84), shuts only the
  // north end of the line of sight, and leaves z 57.0..58.5 open beside it, so the glow reads as light spilling round a corner.
- const th=PI/2-.4, FX=-1.15, FZ=59.25, FT=.34
+ const th=PI/2-.4, FX=-1.15, FZ=59.8, FT=.34   // FZ was 59.25; moved north to clear the art3 Amber Forge (z to 58.8)
  let yf=Y0
  ;[.5,.4,.55,.35,.5,.45].forEach((t,i)=>{
    B(FX,yf+t/2,FZ,1.6,t,FT,rock(i+110),0,th,0)
