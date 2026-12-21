@@ -393,7 +393,7 @@ export default function build(){
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)
   for(const [f,x] of [['w',-15.33],['e',-14.67]]){const k=F(f,x,0,2.0);k.text('ORDER HERE',0,1.93,.01,.95,.2,PINK,CREAM)}
   B(-15.3,-14.7,1.2,1.5,1.5,2.5,INK2);B(-15.31,-15.27,1.25,1.45,1.55,2.45,CYAN,true)    // tablet face toward the lane
-  // pickup (the L4/I table at x -15.45..-14.55, z 8..10): separate from ordering. Burger2 seat, issue 1: the old two-post gantry
+  // pickup (the L4/I table at x -15.45..-14.55, z 10.25..11.95 after the canteen seat): separate from ordering. Burger2 seat, issue 1: the old two-post gantry
   // (a 2.4 m wide header at 2.5..2.75 m with orange ready lights on its east face) stood in the sightline from the dining edge to the
   // PETALSTACK wordmark. It is now a single-post blade at the north end of the table (z 10.15; a post at z 7.9 split the wordmark in the dining-edge view), 1 m across and edge-on from the east, so it
   // reads from the lane (both faces, north and south) and from the Loop but hides nothing behind it. Bags lie flat at 0.9..1.0 m.
@@ -404,8 +404,9 @@ export default function build(){
     k.text('PICKUP',0,2.65,.035,.92,.26,LIME,INK)
     for(let i=-1;i<=1;i++)k.q('box',i*.3,2.36,.04,.2,.1,.02,ORANGE,true)       // ready lights, now on the blade
   }
-  for(let i=0;i<4;i++){const z=8.25+i*.45;B(-15.25,-14.95,.9,.96,z,z+.3,i%2?CREAM:'#ffe6f0');B(-15.25,-14.95,.96,.99,z,z+.3,LIME)}
-  S('seed',-15.0,.97,9.85,.07,.05,.07,LEAF,true)
+  // canteen seat moved the L4/I table to z 10.25..11.95, so the bags follow it
+  for(let i=0;i<4;i++){const z=10.45+i*.38;B(-15.25,-14.95,.9,.96,z,z+.3,i%2?CREAM:'#ffe6f0');B(-15.25,-14.95,.96,.99,z,z+.3,LIME)}
+  S('seed',-15.0,.97,11.8,.07,.05,.07,LEAF,true)
   // tray-slide on the east side toward DIN with a "now serving" board visible from the tables
   // Hung from the ceiling (burger2 seat, issue 1): it used to stand on two posts at 2.15..2.65 m, right in the sightline from the
   // dining edge to the PETALSTACK wordmark. Now 3.75..4.3 m, double-sided, on two short ceiling rods; nothing below 3.7 m remains here.
