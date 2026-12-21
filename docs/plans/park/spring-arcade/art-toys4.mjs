@@ -864,6 +864,61 @@ function relayWorks(){
  casework(-9.965,2.367,76.113,.197,.155,.371,gold,.56)
  box(-9.965,2.388,75.914,.124,.047,.043,navy)
 
+ // Pass 3: five individually designed display robots on stepped plinths along the back of the island top (z 76.3..76.4, facing the aisle).
+ // Each has its own silhouette, palette and face. Display pieces only, nothing stocked, nothing past the island edge.
+ const plinth=(x,z,w,h,c,trim)=>{
+  aoDisc(x,ground+.023,z,w*.62,.7)
+  casework(x,ground+h/2,z,w,h,.3,c,.3)
+  box(x,ground+h+.006,z-.15,w*.96,.014,.02,trim)
+ }
+ // A. TITAN: cobalt bruiser, wide shoulders, twin gold cannons, visor
+ {const x=-14.45,z=76.33,b=ground+.16
+  plinth(x,z,.5,.16,plum,lemon)
+  for(const s of [-1,1]){box(x+s*.11,b+.15,z,.1,.3,.12,navy);box(x+s*.11,b+.02,z-.05,.14,.05,.2,lime);box(x+s*.34,b+.42,z,.14,.34,.12,'#6a4cd1')
+   strut([x+s*.3,b+.62,z-.02],[x+s*.36,b+.74,z-.08],.09,.12,gold);cyl(x+s*.37,b+.45,z-.12,.07,.12,gold,8)}
+  casework(x,b+.46,z,.44,.34,.26,cobalt,.3);box(x,b+.5,z-.14,.3,.1,.02,lemon);box(x,b+.4,z-.14,.2,.1,.02,ink)
+  casework(x,b+.72,z,.28,.2,.22,red,.3);box(x,b+.74,z-.12,.22,.07,.02,ink);box(x-.05,b+.74,z-.135,.06,.03,.01,mint);box(x+.05,b+.74,z-.135,.06,.03,.01,mint)
+  box(x,b+.86,z,.05,.08,.05,gold);cyl(x,b+.92,z,.025,.03,pink,6)}
+ // B. CYCLOPS: mint tripod walker, one huge eye, antennae
+ {const x=-13.25,z=76.32,b=ground+.1
+  plinth(x,z,.46,.1,navy,mint)
+  for(let j=0;j<3;j++){const lx=x+[-.2,0,.2][j],lz=z+[-.02,.1,-.02][j]
+   strut([x,b+.36,z],[lx,b+.03,lz],.06,.06,mint);box(lx,b+.015,lz,.12,.03,.12,ink)}
+  cylY(x,b+.4,z,.18,.16,mint,10);cylY(x,b+.5,z,.14,.06,lilac,10)
+  for(let i=0;i<4;i++)cylY(x,b+.56+.04*i,z,.045,.025,i%2?gold:ink,6)
+  cyl(x,b+.8,z-.02,.2,.2,snow,12);cyl(x,b+.8,z-.12,.14,.05,ink,12);cyl(x,b+.8,z-.15,.09,.03,pink,10);cyl(x+.03,b+.83,z-.17,.025,.02,snow,5)
+  strut([x-.12,b+.98,z],[x-.2,b+1.08,z],.025,.025,gold);cyl(x-.2,b+1.1,z,.03,.04,lime,6)
+  strut([x+.12,b+.98,z],[x+.17,b+1.1,z],.025,.025,gold);cyl(x+.17,b+1.12,z,.03,.04,pink,6)}
+ // C. DOZER: wide pink tracked tank with a front bucket and a lamp
+ {const x=-11.95,z=76.36,b=ground+.1
+  plinth(x,z,.6,.1,'#6650c7',pink)
+  for(const s of [-1,1]){casework(x+s*.22,b+.09,z,.14,.18,.4,ink,.4);for(const k of [-1,0,1])cyl(x+s*.22,b+.09,z-.02+k*.13,.045,.17,gold,6)}
+  casework(x,b+.2,z,.34,.14,.34,pink,.3);casework(x,b+.34,z+.02,.24,.14,.24,rose,.3);box(x,b+.37,z-.1,.16,.06,.02,ink);box(x,b+.37,z-.112,.1,.025,.01,lemon)
+  strut([x-.1,b+.22,z-.14],[x-.1,b+.3,z-.34],.04,.05,gold);strut([x+.1,b+.22,z-.14],[x+.1,b+.3,z-.34],.04,.05,gold)
+  face([[x-.2,b+.1,z-.34],[x+.2,b+.1,z-.34],[x+.24,b+.3,z-.3],[x-.24,b+.3,z-.3]],lemon,[.8,.8,1.1,1.1])
+  cylY(x+.1,b+.5,z+.04,.03,.08,gold,6);cyl(x+.1,b+.57,z+.04,.045,.06,lemon,8);gBurst(x+.1,b+.57,z-.02,.2,.2,lemon,.5)}
+ // D. SKYKITE: lilac flyer on a pole, swept wings and tail fins
+ {const x=-10.75,z=76.33,b=ground+.1
+  plinth(x,z,.42,.1,plum,lilac)
+  cylY(x,b+.42,z,.03,.65,gold,6);cyl(x,b+.78,z,.05,.05,ink,6)
+  casework(x,b+.9,z,.16,.14,.5,lilac,.45);face([[x-.05,b+.97,z-.25],[x+.05,b+.97,z-.25],[x,b+1.02,z-.34]],mint)
+  for(const s of [-1,1]){
+   face([[x+s*.08,b+.92,z-.05],[x+s*.5,b+.82,z+.1],[x+s*.5,b+.88,z+.18],[x+s*.08,b+.92,z+.2]],s<0?pink:mint,[1.1,.8,.7,1])
+   box(x+s*.48,b+.85,z+.14,.04,.12,.12,gold)
+   strut([x+s*.06,b+.9,z+.22],[x+s*.12,b+1.06,z+.27],.03,.12,pink)}
+  cyl(x,b+.92,z-.25,.05,.06,ice,6)}
+ // E. BUDDY: round-headed gold pal with springy arms and a smiling LED mouth
+ {const x=-9.5,z=76.3,b=ground+.18
+  plinth(x,z,.46,.18,navy,gold)
+  for(const s of [-1,1]){box(x+s*.08,b+.07,z,.09,.14,.1,cobalt);box(x+s*.09,b+.01,z-.04,.13,.04,.16,gold)}
+  cylY(x,b+.32,z,.17,.3,gold,10);cylY(x,b+.3,z,.175,.05,ink,10);box(x,b+.36,z-.17,.14,.12,.02,snow);cyl(x,b+.36,z-.185,.03,.02,pink,6)
+  for(const s of [-1,1])for(let i=0;i<4;i++)box(x+s*(.2+.035*i),b+.34-.014*i*(i%2?-1:1)+.02,z,.04,.025,.05,i%2?snow:red)
+  for(const s of [-1,1])cyl(x+s*.36,b+.3,z-.04,.045,.06,lime,6)
+  cyl(x,b+.64,z,.19,.3,'#ffd84d',12);cyl(x,b+.64,z-.16,.15,.03,ink,10)
+  for(const s of [-1,1])cyl(x+s*.06,b+.67,z-.19,.025,.02,mint,6)
+  path([[x-.06,b+.58,z-.2],[x-.03,b+.555,z-.2],[x+.03,b+.555,z-.2],[x+.06,b+.58,z-.2]],.015,.01,lemon)
+  box(x,b+.82,z,.03,.1,.03,gold);cyl(x,b+.89,z,.035,.05,red,6)}
+
  // ==========================================================================
  // 6. CONTROL BAY CONSOLES, TELEMETRY READOUTS & CARTRIDGE READER
  // ==========================================================================
