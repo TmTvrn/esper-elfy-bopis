@@ -12,7 +12,6 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import gpArt from './logos/prevn46-glideprints-backdrop.jpg?inline'      // N46 Neon study, 2:1 crop
 import moteArt from './logos/prevn47-moteray-wave.jpg?inline'            // N47 Neon study, 3:1 upward-biased crop
-import pcArt from './logos/prevn48-phasecore-dial.png?inline'            // N48 Neon study, circle crop (dial only)
 
 const PI=Math.PI
 const LV=ctx.D.levels
@@ -308,9 +307,8 @@ export default function build(){
   TU([[.31,cy-.4,0],[.33,cy-.22,.06],[.33,cy-.05,-.06],[.33,cy+.12,.07],[.33,cy+.28,-.05],[.31,cy+.42,0]],.052,'#c85a00',true,true)
   for(const sd of [-1,1]){K('box',.27,1.72,sd*.03,.03,.38,.025,AMB,true);K('box',.27,.62,sd*.03,.03,.1,.025,AMB,true)}
   // pointers and screws
-  K('tri',.42,cy-.43,0,.17,.17,.04,GOLD,false,0,PI/2,PI);K('tri',.22,.66,0,.14,.1,.04,GOLD,false,0,PI/2,0)
+  K('tri',.3,cy-.43,0,.17,.17,.04,GOLD,false,0,PI/2,PI);K('tri',.22,.66,0,.14,.1,.04,GOLD,false,0,PI/2,0)
   for(const [l,u] of [[-.46,.55],[.46,.55],[-.46,1.8],[.46,1.8]])K('post',.19,u,l,.04,.03,.04,'#4a4a52',false,0,0,PI/2)
-  plate('pcdial',256,256,pcArt,.4,cy,0,.8,.8,PI/2)                                  // N48 print over the modeled cog (circle crop)
   plate('pcplate',640,128,phasePlate,.19,.5,0,1.0,.16,PI/2)
   // roll arch and the eyes behind it
   TU([[-.03,1.82,-.62],[-.05,2.22,-.5],[-.08,2.5,0],[-.05,2.22,.5],[-.03,1.82,.62]],.065,'#26252b',false,true)
