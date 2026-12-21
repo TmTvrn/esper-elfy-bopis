@@ -256,6 +256,17 @@ export function theatre(group) {
     add(g,c)
   }
 
+  // Velvet backing between the lighting rail and the top of the mouth.
+  // The pleats follow the off-centre mask rather than the house centre.
+  for(let i=-22;i<22;i++){
+    const hem=k=>[centre+k*.36,6.18+.19*Math.cos(k*.92),15.38+.13*(k%2)]
+    const top=k=>[centre+k*.36,7.49,15.46+.1*(k%2)]
+    panel(i%2?0x62102d:0x390d23,hem(i),top(i),top(i+1),hem(i+1))
+  }
+  for(const s of sides){
+    curve(garnet,[[0,7.47,14.99],[1.21*s,6.93,15.03],[2.42*s,7.47,14.99]],.24)
+    curve(gold,[[0,7.24,14.85],[1.21*s,6.68,14.9],[2.42*s,7.24,14.85]],.038)
+  }
   // Amber pool on the boards with an angled shaft on the backcloth.
   for(const [c,w,d,y] of [[0x9a512d,3.18,1.44,.604],[0xe28b39,2.24,1.26,.613]]) {
     add(new THREE.CylinderGeometry(1,1,.014,32).scale(w,1,d),c,[centre,y,16.31])
