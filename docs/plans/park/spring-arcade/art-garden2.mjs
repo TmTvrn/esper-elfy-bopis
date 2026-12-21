@@ -228,7 +228,7 @@ export default function build(){
    for(const s of [-1,1]){beam([vx+s*.32,Y+.1,vz+.45],[vx+s*.32,Y+.26,vz+.45],.018,BRASS);put('post',vx+s*.32,Y+.112,vz+.45,.038,.024,.038,BRASS)}
    box(vx,Y+.38,vz+.465,.88,.28,.032,'#14392c');box(vx,Y+.38,vz+.446,.92,.32,.018,BRASS)
    sign('Hum Pot',vx,Y+.445,vz+.485,.8,.165,'#14392c',Math.PI,'#f2ead2')
-   sign('Placeholder name',vx,Y+.305,vz+.485,.8,.09,'#14392c',Math.PI,'#e7b830')
+   sign('Sound vase',vx,Y+.305,vz+.485,.8,.09,'#14392c',Math.PI,'#e7b830')
    group('night2')
    pool(vx,vy+.012,vz,.42,'255,150,90');spot([vx,Y+3.3,vz],[vx,vy+.5,vz],18,.36,7,'#ffe6c8')
    group('garden2')

@@ -568,7 +568,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
  //      jumper with long braids and looped antennae, and a lilac one in a blue collared jumper with a heart cut-out and a faceted bubble helm.
  {
   const f=frame(30.0,FY,25.5,SOUTH)
-  ped(f,1.8,1.2,'#5a2a5e','#ffd21a','(new name)')
+  ped(f,1.8,1.2,'#5a2a5e','#ffd21a','Knitwear duo')
   const H=.56
   // teal friend
   {
