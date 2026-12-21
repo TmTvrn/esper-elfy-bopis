@@ -113,7 +113,7 @@ export default function build(){
      for(let i=0;i<12;i++){const t=i*tau/12+seed;S('stone',x+cos(t)*r*.88,m+.02*r*sin(i*2.1),z+sin(t)*r*.88,.2*r,.06*r,.2*r,i%2?LEAF:'#a6ec6a',false,0,t,0)}})
    lay(.18*r,m=>{S('post',x,m,z,r*.94,.18*r,r*.94,PATTY)                          // black-bean patty
      for(let i=0;i<9;i++){const t=i*2.4+seed;S('seed',x+cos(t)*r*.6*rnd(i+seed),m+.08*r,z+sin(t)*r*.6*rnd(i+3+seed),.07*r,.04*r,.07*r,i%2?'#2a1b24':'#7a4a3a')}})
-   lay(.04*r,m=>{S('box',x,m,z,r*1.55,.04*r,r*1.55,CHEESE,false,0,.78,0)           // melted cheese with corner drips
+   lay(.04*r,m=>{S('box',x,m,z,r*1.55,.04*r,r*1.55,CHEESE,false,0,.78,0)           // melted golden sauce with corner drips
      for(let i=0;i<4;i++){const t=.78+i*Math.PI/2;S('box',x+cos(t)*r*.97,m-.1*r,z+sin(t)*r*.97,.1*r,.2*r,.1*r,CHEESE)}})
    lay(.18*r,m=>S('post',x,m,z,r*.94,.18*r,r*.94,PATTY))
    lay(.2*r,m=>{for(let i=0;i<3;i++){const t=i*2.1+seed;S('dome',x+cos(t)*r*.4,m-.1*r,z+sin(t)*r*.4,r*.45,.26*r,r*.45,MUSH)}   // portobello caps
@@ -182,7 +182,7 @@ export default function build(){
   f.text('ORDER HERE',6.75,.68,.045,.62,.17,CREAM,INK)
   f.text('EXTRA SAUCE',8.3,.7,.045,.6,.17,LIME,INK)
   f.text('STACK IT UP',9.0,.76,.045,.62,.17,PINK,CREAM)
-  f.text('GRILLED HOT',7.55,.78,.045,.58,.15,CYAN,INK)
+  f.text('ROASTED HOT',7.55,.78,.045,.58,.15,CYAN,INK)
   // tape
   for(const z of [5.95,7.55,9.0])f.q('box',z+.2,1.0,.04,.3,.09,.02,LILAC,false,.35)
   wink('e',-17.55,.83,10.0,.38,.075)                           // A1 winking alien girl die-cut sticker, bottom-right of the face (top edge 1.02, under the laminate)
@@ -392,7 +392,7 @@ export default function build(){
   }
   dripmark('n',-28.6,3.34,11.12,.96,.19)
   for(const [u,c] of [[-2.2,PINK],[-.7,LIME],[.8,PINK],[2.3,LIME]])n.q('box',u,3.98,.16,.5,.28,.03,c,false,.15)   // crown of paper tabs
-  n.q('box',-3.85,3.35,.14,1.75,.42,.04,PINK,false,.05);n.text('FIRE GRILLED',-3.85,3.35,.17,1.65,.37,PINK,INK)   // Dripburger palette (ink, lime, pink): cyan sat too close to Pantry Row's teal
+  n.q('box',-3.85,3.35,.14,1.75,.42,.04,PINK,false,.05);n.text('FIRE ROASTED',-3.85,3.35,.17,1.65,.37,PINK,INK)   // Dripburger palette (ink, lime, pink): cyan sat too close to Pantry Row's teal
   n.q('box',3.85,3.3,.14,1.75,.42,.04,CREAM,false,-.04);n.text('STACKED HIGH',3.85,3.3,.17,1.65,.37,CREAM,INK)
   // alien sticker at the left end and a big burger relief at the right end
   wink('n',-28.6-5.4,3.4,11.3,.95,.0);wink('n',-28.6+5.4,3.4,11.3,.95,.0)
@@ -426,7 +426,7 @@ export default function build(){
     }
   }
   aframe(-16.9,11.2,INK,'DRIPBURGER','HOUSE STACKS','stack')
-  aframe(-15.75,5.2,JLILAC,'JELLY MILK','FLAN  GUMMY  CUP','jelly')
+  aframe(-15.75,5.2,JLILAC,'JELLY MILK','PUDDING  GUMMY  CUP','jelly')
   aframe(-15.75,3.2,RED,'MELT HOUSE','SCOOPS THAT HIT HOME','melt')
   // order kiosk header (L4/E at x -15.3..-14.7, z 1.5..2.5, h 1.8)
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)
