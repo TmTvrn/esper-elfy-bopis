@@ -16,6 +16,7 @@ import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
 import {boh} from './boh.mjs'
+import {backstage} from './backstage.mjs'
 import {castReady} from './park-cast.mjs'
 import {theatre,sluice} from './theatre.mjs'
 import * as T from 'three'
@@ -31,9 +32,15 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
-fit();boh();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
+fit();boh();backstage();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
 signs();seedCourt();brightBypass();tideWay();nightRig();ctx.finish()
 const views={
+ 'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
+ 'artSkyInside':["Night Circuit · inside the carriage","1",[2.63,7.52,89.64],[-1.26,7.48,90.82],71,"A passenger’s view down the aisle at the upper stop."],
+ 'artCove':["Hushed Cove","1",[-26.79,7.55,26.4],[-28.22,7.68,30.1],72,"A quiet break between the upper galleries, facing the calm suite."],
+ 'artSwing':["Spring · from the helix","1",[9.9,7.53,24.28],[0.75,9.25,29.39],68,"Look back from the helix to the boat in the lantern canopy."],
+ 'artCollect':["Guest care · lockers","0",[11.06,1.55,3.75],[12.53,1.46,0.36],67,"The small lockers and drop-off point just beyond the help counter."],
+ 'bohUniform':["Crew · wardrobe","1",[-50.61,7.62,38.34],[-50.87,7.48,44.3],64,"From the changing screens into costume storage and repair."],
  'artGuestCare':["Guest care · pickup","0",[8.1,1.56,2.69],[10.68,1.65,5.29],68,"Approach the pickup desk from the lockers."],
  'bohPickPack':["Crew · packing benches","0",[-57.51,1.56,10.86],[-61,1.91,15.11],66,"Walk from the pick cart park towards the packing line and verification desk."],
  'artGameDemo':["Game Night · demo table","0",[0.12,1.61,74.77],[2.54,1.5,71.82],67,"Try the tabletop games opposite Relay Works."],
@@ -184,6 +191,10 @@ const artTour=['artPantryCoolers',
  'artFigure',
  'artFirstAid',
  'artWet',
+ 'artSkyInside',
+ 'artCove',
+ 'artSwing',
+ 'artCollect',
  'artGooQuiver',
  'artGooNightsilk',
  'artGooMondo',
@@ -215,7 +226,7 @@ const artTour=['artPantryCoolers',
  'artDockSweep',
  'artCrewTea',
  'artVeyr']
-const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohShow','bohTableTennis','bohPickPack','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
+const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohShow','bohTableTennis','bohPickPack','bohLaundry','bohUniform','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
 for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
