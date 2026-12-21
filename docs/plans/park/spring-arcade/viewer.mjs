@@ -1,3 +1,4 @@
+import {visibleInstances} from './visible-instances.mjs'
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
@@ -176,7 +177,11 @@ for(const [k,v] of Object.entries(levels)){
 }
 let openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
 castReady().then(()=>{dirty=true})
-const draw=()=>{cam.updateMatrixWorld();renderer.render(world,cam);dirty=false}
+// Kit batches and their group transforms are static after construction.
+world.updateMatrixWorld(true)
+const visible=visibleInstances(ctx.instances)
+const paint=()=>renderer.render(world,cam)
+const draw=()=>{cam.updateMatrixWorld();visible(cam,paint);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){

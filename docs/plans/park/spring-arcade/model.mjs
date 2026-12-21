@@ -9,7 +9,7 @@ function prism(pts){
  const g=new T.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g
 }
 export function kit(scene){
- const groups={}, batches=new Map(), dummy=new T.Object3D(), cache=new Map()
+ const groups={}, instances=[], batches=new Map(), dummy=new T.Object3D(), cache=new Map()
  const flat=new T.MeshStandardMaterial({roughness:.89,flatShading:true,side:T.DoubleSide})
  const light=new T.MeshBasicMaterial({side:T.DoubleSide})
  const shapes={box:new T.BoxGeometry(),stone:new T.IcosahedronGeometry(1,0),round:new T.IcosahedronGeometry(1,1),seed:new T.SphereGeometry(1,16,12),post:new T.CylinderGeometry(1,1,1,12),spire:new T.ConeGeometry(1,1,8),flute:new T.CylinderGeometry(.62,1,1,9),band:new T.TorusGeometry(1,.034,6,48),
@@ -54,10 +54,10 @@ export function kit(scene){
     for(let {g,kind,lit,rows} of batches.values()){
         const im=new T.InstancedMesh(shapes[kind],lit?light:flat,rows.length)
         rows.forEach(([m,c],i)=>{im.setMatrixAt(i,m);im.setColorAt(i,c)})
-        im.name=kind;g.add(im)
+        im.name=kind;g.add(im);instances.push(im)
     }
  }
- Object.assign(ctx,{put,box,pad,group,groups,sign,tube,beam,finish})
+ Object.assign(ctx,{put,box,pad,group,groups,sign,tube,beam,finish,instances})
  return ctx
 }
 export const tau=Math.PI*2, sin=Math.sin, cos=Math.cos
