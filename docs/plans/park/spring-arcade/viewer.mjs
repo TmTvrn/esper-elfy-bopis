@@ -333,14 +333,18 @@ resize();lighting();choose(location.hash.slice(1));draw();requestAnimationFrame(
 // and the bright bypass south of the admission curtain, with Grin shut and open.
 function eyeTest(mode){
  world.updateMatrixWorld(true)
- if(mode==='grin')return grinTest()
+ // Camera-facing light sprites have no solid extent and their own raycast
+ // requires a display camera. These rays originate at the visitor's eyes.
+ const solid=[]
+ world.traverse(o=>{if(o.isMesh&&!o.material.transparent)solid.push(o)})
+ if(mode==='grin')return grinTest(solid)
  const rows=[]
  for(const z of [1.6,13.65])for(const h of [1.03,1.62])for(const x of (z<2?[0]:[-6,-4,-2,0,2,4,6])){
     const from=V(x,h,z),row=[x,h,z]
     for(const side of [-1,1]){
        const end=V(side*1.62+.15,8.9,23.58)
        const dir=end.clone().sub(from),dist=dir.length()
-       const hits=new T.Raycaster(from,dir.normalize(),.01,dist-.32).intersectObjects(world.children,true)
+       const hits=new T.Raycaster(from,dir.normalize(),.01,dist-.32).intersectObjects(solid,false)
        const block=hits.find(({object:o,point:p})=>!o.material.transparent&&
          !(o.name==='floor'&&p.y>4&&Math.hypot(p.x,p.z+28)<14.2))
        row.push(block?(block.object.parent.name+'/'+(block.object.name||'mesh')+'@'+block.distance.toFixed(2)):'clear')
@@ -349,7 +353,7 @@ function eyeTest(mode){
  }
  return rows
 }
-function grinTest(){
+function grinTest(solid){
  const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true}
  const eyes=[]
  for(const s of [-1,1])for(const [x,y] of [[3.67,5.02],[4.97,3.79],[5.6,2.34]])eyes.push([-28.55+s*x,1.5+y,75])
@@ -364,7 +368,7 @@ function grinTest(){
        const from=V(x,1.62,z)
        for(const e of eyes){
           const dir=V(...e).sub(from),dist=dir.length()
-          const hits=new T.Raycaster(from,dir.normalize(),.01,dist-.02).intersectObjects(world.children,true)
+          const hits=new T.Raycaster(from,dir.normalize(),.01,dist-.02).intersectObjects(solid,false)
           n++
           if(!hits.some(({object:o})=>!o.material.transparent&&shown(o)&&!o.parent.name.startsWith('people'))){seen++;where.add(x+','+z)}
        }
