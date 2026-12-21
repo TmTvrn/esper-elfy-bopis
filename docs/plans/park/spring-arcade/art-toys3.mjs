@@ -225,7 +225,7 @@ export default function build(){
  }
  const LIME='#b6f23a', PUR='#8a3fe6', DPUR='#34156b', NIGHT='#1d0d3d'
  // Placements (plan metres; face = the way the viewer looks away from the wall, E/W/N/S)
- const PEP={x:24.75,z:36.25,face:'S'}, ARCH={x:17.4,z:3.1,face:'N'}, DOODLE={x:-12,z:53.45,face:'S'}, GHOUL={x:-4.55,z:75.2,face:'W'}
+ const PEP={x:24.75,z:36.25,face:'S'}, ARCH={x:17.4,z:3.1,face:'N'}, DOODLE={x:-12.05,z:54.56,face:'S'}   /* moved north to the S2/W run front so it no longer hides the Print Shop art counter */, GHOUL={x:-4.55,z:75.2,face:'W'}
  const CLOUD={x:32.85,z:41.2,face:'S'}, ROCK={x:32.95,z:79.1,face:'S'}, ODD={x:-3.83,z:66.7,face:'E',y:2.0}
 
  // =====================================================================================================================
