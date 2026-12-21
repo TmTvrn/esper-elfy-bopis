@@ -1,15 +1,17 @@
 // Art Room (#45) seat: art-art3. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Products 317-328 and 337-339 (Paintpuddle Studio, Riftwick with Amber Forge and the Bench, Rotten Glitch, Scribblepop).
+// Products 317-328 and 337-339 (Paintpuddle Studio, Riftwick with Amber Forge and the Bench, Rotten Glitch, Wavy Stars).
 //
 //  PRINT SHOP S2 (level 0)    Ink counter at the open south edge, x -14.0..-10.7, z 52.3..53.15, west of the S2/E wax-stamp bay:
-//                             Paintpuddle Studio (Puddle Pods + roller, logo wall from #317/#319) and the Scribblepop stencil kit.
+//                             Paintpuddle Studio (Puddle Pods + roller, logo wall from #317/#319) and the Wavy Stars stencil kit (B2/B3 remodel).
 //  UNDERSTONE S5 (level 0)    Riftwick rock-and-mineral pocket west of the Deep Glow cradle, x -1.6..2.0, z 57.6..58.8:
 //                             Amber Forge bench, the Bench (hammer, star key, claw ring, compass), Riftwick on a crystal plinth.
 //  GRIN THEATRE L1 (level G)  Rotten Glitch figure on a plinth beside the L1/I curio run, x -37.5..-36.3, z 70.3..71.5.
 // Group names carry the level suffix: art30 (level 0), art3G (Grin Theatre, level G).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
-const PI=Math.PI, L0=ctx.D.levels['0']+.08, G=ctx.D.levels['G']+.08
+import ppLogo from './logos/paintpuddle-logo.png?inline'
+import wsLogo from './logos/wavystars-lid.png?inline'
+const PI=Math.PI, TAU=PI*2, L0=ctx.D.levels['0']+.08, G=ctx.D.levels['G']+.08
 
 // A frame places geometry authored around a local origin (front faces -x, lz across) at plan (nx, nz) on floor height y0,
 // turned phi radians: 0 faces west, PI/2 south, PI east, -PI/2 north.
@@ -42,7 +44,7 @@ function frame(nx,y0,nz,phi,s=1,grp='art30'){
   const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w*s,h*s),canvasMat(key,cw,ch,draw))
   o.position.copy(V(X,y0+y*s,Z));o.rotation.y=-PI/2+phi;ctx.group(grp);ctx.groups[grp].add(o)
  }
- return {put,B,R,S,L,C,D,F,K,ring,path,sign,plane,P}
+ return {put,B,R,S,L,C,D,F,K,ring,path,sign,plane,P,y0,s,phi,grp}
 }
 const mats=new Map()
 function canvasMat(key,cw,ch,draw){
@@ -71,115 +73,185 @@ function sharpStar(f,x,yb,z,Rr,t,col,lit=false){
   f.K('tri',x+Rr*.5*cos(a),yb+t/2,z+Rr*.5*sin(a),Rr*.5,Rr,t,col,q,0,0,lit)
  }
 }
+
+// ---- Image pass #45 (B2 Wavy Stars, B3 Paintpuddle): extruded slabs for the stencil rings, case, gel pods and tray -------------
+// Materials are shared by colour. A slab is an extruded 2D outline given in frame-local (lx, lz); yb is its bottom, h its height, bv a rounded bevel.
+const smat=new Map()
+const mat=(col,lit)=>{const k=col+(lit?'L':'S');if(!smat.has(k))smat.set(k,lit?new T.MeshBasicMaterial({color:col,side:T.DoubleSide}):new T.MeshStandardMaterial({color:col,roughness:.5,side:T.DoubleSide}));return smat.get(k)}
+function extrude(pts,holes,h,bv){
+ const sh=new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1])))
+ for(const hp of holes) sh.holes.push(new T.Path(hp.map(p=>new T.Vector2(p[0],p[1]))))
+ const o=bv?{depth:Math.max(h-2*bv,.001),bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelOffset:-bv,bevelSegments:2,curveSegments:1}:{depth:h,bevelEnabled:false,curveSegments:1}
+ const g=new T.ExtrudeGeometry(sh,o);if(bv)g.translate(0,0,bv);return g
+}
+let LEAN=null
+// tilt the slabs built inside fn about a horizontal pivot (local lx, y, lz) so +lx rises by th: a kit on a wedge reads at cart eye
+function lean(f,lx,y,lz,th,fn){
+ const [X,Z]=f.P(lx,lz), p=V(X,f.y0+y*f.s,Z), w=new T.Group()
+ w.position.copy(p);w.quaternion.setFromAxisAngle(new T.Vector3(sin(f.phi),0,cos(f.phi)),th)
+ LEAN={w,p};fn();LEAN=null;ctx.group(f.grp);ctx.groups[f.grp].add(w)
+}
+// a small rectangle outline centred at (cx, cz), L along the angle ang
+const rectAt=(cx,cz,L,W,ang)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[cx+a*L/2*cos(ang)-b*W/2*sin(ang),cz+a*L/2*sin(ang)+b*W/2*cos(ang)])
+function slab(f,outline,yb,h,col,{holes=[],lit=false,bv=0}={}){
+ const [ox,oz]=f.P(0,0), pl=p=>{const [X,Z]=f.P(p[0],p[1]);return [X-ox,Z-oz]}
+ const m=new T.Mesh(extrude(outline.map(pl),holes.map(hp=>hp.map(pl)),h*f.s,bv*f.s),mat(col,lit))
+ m.rotation.x=-PI/2;m.position.copy(V(ox,f.y0+yb*f.s,oz))
+ if(LEAN){m.position.sub(LEAN.p);LEAN.w.add(m)}else{ctx.group(f.grp);ctx.groups[f.grp].add(m)}
+ return m
+}
+// an upright slab facing the front: pts are [u (viewer's right), v (up)] about the local point (lz, yb); the face is at lxFront, the back t behind it.
+function plate(f,lxFront,yb,lz,pts,t,col,{holes=[],lit=false,bv=0}={}){
+ const m=new T.Mesh(extrude(pts,holes,t*f.s,bv*f.s),mat(col,lit)), [X,Z]=f.P(lxFront+t,lz)
+ m.rotation.y=-PI/2+f.phi;m.position.copy(V(X,f.y0+yb*f.s,Z));ctx.group(f.grp);ctx.groups[f.grp].add(m);return m
+}
+// a decal on an upright face
+function decal(f,url,aspect,lxFront,y,lz,w,col=null){
+ const [X,Z]=f.P(lxFront,lz), o=new T.Mesh(new T.PlaneGeometry(w*f.s,w/aspect*f.s),new T.MeshBasicMaterial({map:texture(url),transparent:true,alphaTest:.02,side:T.FrontSide}))
+ o.position.copy(V(X,f.y0+y*f.s,Z));o.rotation.y=-PI/2+f.phi;ctx.group(f.grp);ctx.groups[f.grp].add(o);return o
+}
+const loader=new T.TextureLoader(), textures=new Map()
+function texture(url){
+ if(!textures.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)}
+ return textures.get(url)
+}
+// wavy five-lobed outline: tip radius R, valley 0.56 R (lobe at angle rot, theta from +lx toward +lz), minus a constant radial wall w for the inner edge
+const wavy=(cx,cz,R,rot=0,w=0,n=60)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(.78+.22*cos(5*(th-rot)))-w;return [cx+r*cos(th),cz+r*sin(th)]})
+// a puffy blob for the case: lobe at +v, amplitude a
+const lobed=(cx,cz,R,a,rot=0,n=60)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(1-a+a*cos(5*(th-rot)));return [cx+r*cos(th),cz+r*sin(th)]})
+// a bean (kidney) outline along an arc about (cx, cz): radius ra, angles a0..a1, half width hw, fat toward the start
+function bean(cx,cz,ra,a0,a1,hw,grow=0,pad=0){
+ const n=12,hwf=t=>(hw+grow)*(.82+.36*(1-t))*Math.pow(Math.sin(PI*t),.38), A=t=>a0-pad+(a1-a0+2*pad)*t, pts=[]
+ const at=(t,r)=>[cx+r*cos(A(t)),cz+r*sin(A(t))]
+ pts.push(at(0,ra));for(let i=1;i<n;i++)pts.push(at(i/n,ra+hwf(i/n)));pts.push(at(1,ra));for(let i=n-1;i>0;i--)pts.push(at(i/n,ra-hwf(i/n)))
+ return pts
+}
+const rrect=(x0,x1,z0,z1,r=.02)=>{const pts=[];for(const [cx,cz,a] of [[x1-r,z1-r,0],[x0+r,z1-r,PI/2],[x0+r,z0+r,PI],[x1-r,z0+r,PI*1.5]])for(let k=0;k<=4;k++){const t=a+k*PI/8;pts.push([cx+r*cos(t),cz+r*sin(t)])}return pts}
 const tint=(hex,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*(1-t)+255*t).toString(16).padStart(2,'0')).join('')
 
 // ================================================================================================================
-// PAINTPUDDLE STUDIO (#317 logo treatment, #319 scene pairing, #317 pods redesigned). The pods are original: teardrop gel pods
-// (no crescent jellies, no palette dish) that click into a puddle-shaped tray, plus a chunky bulb-handled roller.
+// PAINTPUDDLE STUDIO (#317 logo treatment, #319 scene pairing; pods remodelled to the B3 proof, Image pass #45). A cream five-seat pinwheel tray holds four
+// clipped bean gel pods and one empty seat; the roller has a teal loop grip, a grooved drum and a refill bay holding the same bean. The wordmark is a decal.
 // ================================================================================================================
-const PP={pink:'#f0338c',orange:'#ff7a1c',teal:'#16b5a8',blue:'#2547c6',yellow:'#f2d21c',purple:'#6b2fb0',ink:'#2d2070',cream:'#fbf1de'}
+const PP={pink:'#f0338c',orange:'#ff7a1c',teal:'#16b5a8',blue:'#2547c6',yellow:'#f2d21c',purple:'#6b2fb0',ink:'#2d2070',cream:'#fbf1de',paper:'#fdefe3'}
 function ppWall(g,w,h){
- g.fillStyle=PP.cream;g.fillRect(0,0,w,h)
+ // cream canvas with the #319 paint swatches; the #317 wordmark is a decal on top (logos/paintpuddle-logo.png)
+ g.fillStyle=PP.paper;g.fillRect(0,0,w,h)
  const blob=(cx,cy,rx,ry,col)=>{g.fillStyle=col;g.beginPath()
   for(let i=0;i<=28;i++){const a=i/28*PI*2,k=1+.12*Math.sin(i*2.7)+.07*Math.cos(i*5.1);g[i?'lineTo':'moveTo'](cx+rx*k*Math.cos(a),cy+ry*k*Math.sin(a))}
   g.fill()}
  blob(w*.92,h*.06,w*.2,h*.22,'#f2c21c')                  // yellow swatch, top right (#317/#319)
  blob(w*.05,h*.96,w*.2,h*.2,PP.pink)                     // pink swatch, bottom left
  blob(w*.93,h*.9,w*.09,h*.11,PP.teal)                    // teal splat, bottom right
- // the purple asterisk
- g.fillStyle=PP.purple;for(let k=0;k<8;k++){g.save();g.translate(w*.5,h*.15);g.rotate(k*PI/4);g.beginPath();g.ellipse(0,-h*.055,w*.012,h*.045,0,0,PI*2);g.fill();g.restore()}
- // chunky bubble letters in the original order of colours
- const word='Paintpuddle', cols=[PP.pink,PP.orange,PP.teal,PP.blue,PP.yellow,PP.orange,PP.teal,PP.purple,PP.yellow,PP.pink,PP.blue]
- let fs=h*.3;g.textBaseline='alphabetic';g.lineJoin='round'
- g.font=`bold ${Math.round(fs)}px "Trebuchet MS","DejaVu Sans",sans-serif`
- const m0=[...word].reduce((a,ch)=>a+g.measureText(ch).width,0);if(m0>w*.84){fs*=w*.84/m0;g.font=`bold ${Math.round(fs)}px "Trebuchet MS","DejaVu Sans",sans-serif`}
- const widths=[...word].map(ch=>g.measureText(ch).width), total=widths.reduce((a,b)=>a+b,0)
- let x=(w-total)/2
- ;[...word].forEach((ch,i)=>{const y=h*.52+(i%2?-1:1)*h*.018*(i%3);g.lineWidth=h*.022;g.strokeStyle=PP.ink;g.strokeText(ch,x,y);g.fillStyle=cols[i];g.fillText(ch,x,y);x+=widths[i]})
- g.fillStyle=PP.ink;g.font=`bold ${Math.round(h*.07)}px "Trebuchet MS","DejaVu Sans",sans-serif`
- const st='STUDIO', sw=[...st].map(ch=>g.measureText(ch).width+h*.03), stot=sw.reduce((a,b)=>a+b,0);let sx=w*.5-stot/2;[...st].forEach((ch,i)=>{g.fillText(ch,sx,h*.65);sx+=sw[i]})
- g.fillStyle=PP.teal;g.fillRect(w*.3,h*.74,w*.4,h*.014)
 }
+// A bean outline shared by the five tray seats, the four gel pods and the roller's refill, so the refill fits the empty seat exactly.
+const BEAN={ra:.18,a0:-.58,a1:.58,hw:.058}                       // arc radius, sweep (radians either side of its spoke), half width
+const beanAt=(cx,cz,spoke,grow=0,pad=0)=>bean(cx,cz,BEAN.ra,spoke+BEAN.a0,spoke+BEAN.a1,BEAN.hw,grow,pad)
 function paintpuddle(base){
  // base = frame at the counter's front centre (local lx runs south into the counter, lz east); counter top at y .8
- const f=base, TOP=.8
+ const f=base, TOP=.82
  f.plane('pp-wall',1050,750,ppWall,.84,1.58,-.62,2.1,1.5)
- // roller paint pods, original design. Tray first: five overlapping rounded discs make a puddle outline
- const tx=.42, tz=-1.2
- for(const [dx,dz,r] of [[0,0,.27],[-.08,.2,.16],[.12,-.2,.17],[.2,.14,.14],[-.18,-.1,.14]]) f.F(tx+dx,TOP+.018,tz+dz,r,.03,'#fff6e6')
- for(const [dx,dz,r] of [[0,0,.255],[-.08,.2,.145],[.12,-.2,.155],[.2,.14,.125],[-.18,-.1,.125]]) f.F(tx+dx,TOP+.034,tz+dz,r,.004,'#e8dcc4')
- const cols=[PP.pink,PP.yellow,PP.blue,PP.orange,PP.teal]
- const slots=[[.0,-.06],[-.15,.2],[.15,-.25],[.17,.15],[-.2,-.12]]
- slots.forEach(([dx,dz],i)=>{
-  const fx=tx+dx, fz=tz+dz, col=cols[i], hh=1+.1*(i%3)
-  // teardrop gel pod: lip, round body, pointed top, gloss and a snap cap
-  f.C(fx,TOP+.034,fz,.052,.014,'#d9cdb4')
-  f.S(fx,TOP+.034+.075,fz,.07*hh,col)
-  f.K('spire',fx,TOP+.034+.07*hh+.1,fz,.05,.12*hh,.05,col,0,0,0,false)
-  f.S(fx-.025,TOP+.034+.1,fz-.03,.018,tint(col,.65))
-  f.C(fx,TOP+.034+.07*hh+.18,fz,.014,.022,'#ffffff')
+ decal(f,ppLogo,512/264,.815,1.8,-.62,1.62)
+ // ---- #317 / B3: cream five-seat pinwheel tray: four clipped gel pods and one empty seat, on a wedge so the cart eye sees into it ----
+ const tx=.46, tz=-1.22, CREAM='#f1e6d0', WELL='#d6c8a8', clip='#f4fbfb', WH=.155, WL=.68
+ f.K('saw',tx,TOP,tz,WL,WH,.7,'#e0d2b4',0,0,0,false)
+ const spoke0=PI*1.25                                           // seat 0 (the empty one) points front-right (west), as in the proof
+ const pods=[null,'#ff7a1c','#2547c6','#f2d21c','#f0338c']
+ lean(f,tx-WL/2,TOP,tz,Math.atan(WH/WL),()=>{
+  slab(f,lobed(tx,tz,.345,.06,PI*.4),TOP,.045,CREAM,{bv:.014})
+  pods.forEach((col,i)=>{
+   const sp=spoke0+i*TAU/5
+   slab(f,beanAt(tx,tz,sp,.012,.04),TOP+.045,.01,WELL,{bv:.004})                       // seat well
+   if(col){
+    slab(f,beanAt(tx,tz,sp),TOP+.055,.05,col,{bv:.02,lit:true})                                 // glossy gel pod
+    slab(f,beanAt(tx,tz,sp,-.026,-.1),TOP+.103,.008,tint(col,.55),{bv:.003,lit:true})           // gloss streak
+   }else{
+    slab(f,beanAt(tx,tz,sp,.012,.04),TOP+.055,.012,'#f8f1e2',{bv:.004,holes:[beanAt(tx,tz,sp,.002,.02)]})   // raised lip round the empty socket
+   }
+   for(const [da,dr] of [[-.4,1],[.4,1],[0,-1]]){const a=sp+da, r=BEAN.ra+dr*(BEAN.hw+.002);slab(f,rectAt(tx+r*cos(a),tz+r*sin(a),.03,.016,a+PI/2),TOP+(col?.07:.06),.03,clip,{bv:.004})}   // clear snap clips
+  })
  })
- // the roller: chunky drum, wire bracket and a teal bulb handle with a thumb loop
- const dx=.36, dy=TOP+.085, dz=-.42
- f.K('post',dx,dy,dz,.085,.46,.085,'#fff6e4',PI/2,0,0,false)                     // sleeve, axis across
- for(const [o,c] of [[-.18,PP.pink],[-.1,PP.yellow],[-.02,PP.blue],[.06,PP.orange],[.14,PP.teal]]) f.K('post',dx,dy,dz+o,.0875,.032,.0875,c,PI/2,0,0,false)
- for(const o of [-.235,.235]) f.K('post',dx,dy,dz+o,.05,.012,.05,'#c9ced6',PI/2,0,0,false)
- f.L([dx,dy,dz+.23],[dx,dy,dz+.31],.01,'#c9ced6'); f.L([dx,dy,dz+.31],[dx+.36,dy,dz+.31],.01,'#c9ced6')
- f.R(dx+.5,dy,dz+.31,.15,.07,.07,PP.teal); f.R(dx+.62,dy,dz+.31,.09,.085,.085,PP.teal)
- f.ring(dx+.7,dy,dz+.31,.045,.016,PP.teal)
- // wavy teal ridges painted out of the roller toward the front of the counter
- for(let r=0;r<4;r++) for(let i=0;i<8;i++){
-  const t=i/7, px=dx-.1-t*.28, pz=dz-.16+r*.1+.07*sin(t*5+r*.4)
-  f.B(px,TOP+.006,pz,.06,.012,.07,PP.teal)
+ // ---- the roller: a teal loop grip, ribbed drum and a refill bay holding the same teal bean ----
+ const dm=[.26,-.64], hd=[.8,.6]                                   // drum centre on the counter and the handle heading, in counter-local (lx, lz)
+ const [rx,rz]=f.P(dm[0],dm[1])                                       // roller frame: its +lx runs along the handle, +lz across the drum
+ const [hx,hz]=f.P(dm[0]+hd[0],dm[1]+hd[1])
+ const r=frame(rx,f.y0+TOP,rz,Math.atan2(hz-rz,hx-rx),.85,f.grp)
+ const TEAL='#17b8aa', TEAL2='#0f8e84', DRUM='#1ec9b9'
+ r.K('post',0,.066,0,.058,.27,.058,TEAL2,PI/2,0,0,false)
+ for(let k=-6;k<=6;k++) r.K('post',0,.066,k*.0205,.066,.0095,.066,DRUM,PI/2,0,0,false)       // grooved drum
+ for(const z of [-.14,.14]){r.K('post',0,.066,z,.032,.014,.032,'#cfd6dd',PI/2,0,0,false);r.K('post',0,.066,z*1.12,.013,.03,.013,'#9aa3ad',PI/2,0,0,false)}
+ for(const z of [-.158,.158]) r.R(.1,.085,z,.12,.052,.017,TEAL)                                 // cheek plates
+ slab(r,rrect(.05,.41,-.152,.152,.04),.075,.072,TEAL,{bv:.02})                                  // body
+ slab(r,rrect(.11,.37,-.12,.12,.03),.147,.012,TEAL2,{bv:.004})                                  // refill bay
+ // refill pod: the same bean as the seat (bulging toward the handle), under a clear lip with four clips
+ const bx=.24-BEAN.ra
+ slab(r,bean(bx,0,BEAN.ra,BEAN.a0,BEAN.a1,BEAN.hw),.159,.05,'#27d0c0',{bv:.02,lit:true})
+ slab(r,bean(bx,0,BEAN.ra,BEAN.a0,BEAN.a1,BEAN.hw,-.026,-.1),.207,.008,tint('#27d0c0',.55),{bv:.003,lit:true})
+ slab(r,bean(bx,0,BEAN.ra,BEAN.a0,BEAN.a1,BEAN.hw,.012,.04),.159,.016,'#e6f6f4',{bv:.004,holes:[bean(bx,0,BEAN.ra,BEAN.a0,BEAN.a1,BEAN.hw,.002,.02)]})
+ for(const [da,dr] of [[-.42,1],[.42,1],[-.42,-1],[.42,-1]]){const a=da, rr=BEAN.ra+dr*(BEAN.hw+.002);r.K('box',bx+rr*cos(a),.19,rr*sin(a),.03,.026,.016,clip,0,a+PI/2,0,false)}
+ slab(r,[[.39,-.09],[.55,-.05],[.55,.05],[.39,.09]],.06,.06,TEAL,{bv:.018})                // neck
+ r.path(Array.from({length:25},(_,i)=>{const a=i/24*TAU;return [.7+.16*cos(a),.04,.095*sin(a)]}),.032,TEAL,false,true)   // loop grip
+ // paint trail: ten touching ridged strands swept out of the drum toward the front of the counter
+ const tr=[[.21,-.675],[.15,-.72],[.10,-.80],[.078,-.91],[.078,-.98]]
+ for(let j=0;j<10;j++){
+  const o=(j-4.5)*.0225, pts=tr.map(([x,z],i)=>{const k=tr[Math.min(i+1,tr.length-1)],q=tr[Math.max(i-1,0)],dx=k[0]-q[0],dz=k[1]-q[1],l=Math.hypot(dx,dz);return [x-dz/l*o,TOP+.012,z+dx/l*o]})
+  f.path(pts,.0115,'#1fcfbe',false,true)
  }
  // a cream name tile on the counter front
  f.sign('Puddle Pods',-.02,.46,-.62,1.2,.2,PP.ink,'#ffd24a')
 }
 
 // ================================================================================================================
-// SCRIBBLEPOP stencil kit (#326 blockout, #328 gooey star detail). Name and logo are open: placeholder plate only.
+// WAVY STARS stencil kit (#326 blockout, #328 gooey star detail; remodelled to the B2 proof, Image pass #45). "Wavy Stars" is the working lid name from the proof.
 // ================================================================================================================
+// Wavy Stars (B2, from #326/#328): a purple clamshell with its lid standing, three hollow wavy stencils that nest (pink in the case, yellow inside it,
+// the orange middle one lifted out onto the paper) and the traced outline, sized to the orange stencil's inner edge. The lid logo is a decal.
+// Nesting check (tip radius R, radial wall w, valley = 0.56 R): pink 0.27/0.045, orange 0.184/0.029, yellow 0.125/0.0195. Each outer valley sits at least
+// 3 mm inside the next larger opening's valley, so pink > orange > yellow stack concentrically and the orange fits the gap in the case.
+const NEST={pink:[.27,.045],orange:[.184,.029],yellow:[.125,.0195]}
+function ring(f,cx,cz,[R,w],yb,t,col,rot,lit=true){slab(f,wavy(cx,cz,R,rot),yb,t,col,{bv:.009,lit,holes:[wavy(cx,cz,R,rot,w)]})}
 function scribblepop(f){
- const TOP=.8, cx=.34, cz=.84, Rr=.27
- // panel behind the kit
- f.B(.88,1.55,1.05,.04,1.5,1.2,'#1f0f45')
- // open case: purple star tray, darker inner floor, then nested wavy stars: pink, red, yellow, gold, black star
- star(f,cx,TOP,cz,Rr+.03,.09,'#7c3fd6')
- star(f,cx,TOP+.09,cz,Rr-.02,.006,'#2d1260')
- star(f,cx,TOP+.096,cz,Rr-.04,.034,'#f12c91',.1,true)
- star(f,cx,TOP+.13,cz,Rr-.095,.034,'#e11a31',.2,true)
- star(f,cx,TOP+.164,cz,Rr-.15,.04,'#ffd91a',.3,true)
- star(f,cx,TOP+.204,cz,Rr-.185,.02,'#d9a417',.3,true)
- sharpStar(f,cx,TOP+.224,cz,.07,.026,'#15101c')
- // hinge and lid standing at the back: purple star with the placeholder plate and the holographic disc
- f.B(cx+.31,TOP+.07,cz,.03,.05,.16,'#3b1a78')
- const lx=.7, ly=TOP+.62
- f.D(lx,ly,cz,.17,.04,'#8a4be0',true)
- for(let k=0;k<5;k++){
-  const a=k*PI*2/5, q=new T.Quaternion().setFromEuler(new T.Euler(-a,0,0)).multiply(new T.Quaternion().setFromEuler(new T.Euler(0,PI/2,0)))
-  f.K('tri',lx,ly+.15*cos(a),cz+.15*sin(a),.26,.3,.04,'#8a4be0',q,0,0,true)
-  f.D(lx,ly+.27*cos(a),cz+.27*sin(a),.045,.04,'#8a4be0',true)
- }
- f.D(lx-.03,ly,cz,.21,.006,'#6a30bb')
- f.sign('Stencil Kit',lx-.045,ly+.2,cz,.42,.1,'#d9d1ee','#4a1f90')
- for(const [r,c] of [[.115,'#9fd8ff'],[.092,'#f7a8ff'],[.07,'#fff59a'],[.045,'#a8ffd0']]) f.D(lx-.05-(.115-r)*.02,ly-.1,cz,r,.006,c,true)
- for(const [dz,dy,c] of [[-.17,.02,'#ff4fa3'],[.17,-.02,'#3de0c8'],[-.12,-.2,'#ffd91a'],[.15,.15,'#ff7a1c']]) f.S(lx-.05,ly-.05+dy,cz+dz,.018,c,true)
- // gooey star from the #328 scene: purple, salmon, orange, yellow with a black star, standing in front
- const gz=1.44, gx=.19
- star(f,gx,TOP,gz,.15,.04,'#6a2fbf',.2,true)
- star(f,gx,TOP+.04,gz,.125,.03,'#ff8a7a',.1,true)
- star(f,gx,TOP+.07,gz,.097,.03,'#ff9a1f',.3,true)
- star(f,gx,TOP+.1,gz,.07,.03,'#e6f03a',.2,true)
- sharpStar(f,gx,TOP+.13,gz,.045,.024,'#15101c')
- for(const [bx,bz,r,c] of [[.34,1.3,.03,'#6a2fbf'],[.12,1.62,.026,'#ff9a1f'],[.04,1.3,.022,'#f12c91'],[.3,1.6,.02,'#e6f03a']]) f.S(bx,TOP+r,bz,r,c)
- // loose orange stencil frame on a paper sheet with its scribbled outline
- const sx=.55, sz=1.43
- f.K('box',sx,TOP+.004,sz,.3,.008,.3,'#f1e0c4',0,.2,0,false)
- star(f,sx+.07,TOP+.008,sz-.04,.085,.012,'#ff7a1c',.4)
- star(f,sx+.07,TOP+.0085,sz-.04,.05,.012,'#f1e0c4',.4)
- f.path(Array.from({length:11},(_,k)=>{const a=k*PI*2/5*.5*2.0+.2, r=k%2?.07:.1;return [sx-.07+r*cos(a*1.0),TOP+.012,sz+.06+r*sin(a)]}),.006,'#ff7a1c',false)
- f.sign('Wavy Stars',-.02,.46,1.05,1.0,.2,'#2b1658','#ffd24a')
+ const TOP=.82, cx=.46, cz=.8
+ f.B(.88,1.55,1.05,.04,1.5,1.2,'#1f0f45')                                     // dark panel behind the kit
+ // open case on a wedge: floor and a raised rim, both the same puffy five-lobed outline, then the nested stencils
+ const WH=.19, WL=.64, RISE=WH+.03
+ f.K('saw',cx,TOP,cz,WL,WH,.66,'#2a1260',0,0,0,false)
+ lean(f,cx-WL/2,TOP,cz,Math.atan(WH/WL),()=>{
+  slab(f,lobed(cx,cz,.31,.1,0),TOP,.03,'#3a1472',{bv:.006})
+  slab(f,lobed(cx,cz,.31,.1,0),TOP+.03,.045,'#8a4be0',{bv:.01,holes:[lobed(cx,cz,.285,.1,0)]})
+  // the empty slot where the orange stencil lives, a faint purple ghost of its outline
+  slab(f,wavy(cx,cz,NEST.orange[0],0),TOP+.03,.004,'#6a35b4',{holes:[wavy(cx,cz,NEST.orange[0],0,NEST.orange[1])]})
+  ring(f,cx,cz,NEST.pink,TOP+.03,.042,'#f12c91',0)
+  ring(f,cx,cz,NEST.yellow,TOP+.03,.042,'#ffd91a',0)
+ })
+ // hinge at the back of the case, lid standing on it
+ for(const dz of [-.12,.12]){f.B(cx+.31,TOP+RISE-.02,cz+dz,.06,.05,.07,'#5a2aa0');f.C(cx+.325,TOP+RISE-.025,cz+dz,.012,.1,'#c9ced6')}
+ // lid: an upright puffy plate, rim ring, the logo decal and the holographic disc
+ const lf=cx+.3, LB=blob0(.3,.07), vmin=Math.min(...LB.map(p=>p[1])), yb=TOP+RISE-vmin
+ plate(f,lf,yb,cz,LB,.03,'#3a1472',{bv:.006})
+ plate(f,lf-.02,yb,cz,LB,.02,'#8a4be0',{bv:.008,holes:[blob0(.272,.07)]})
+ decal(f,wsLogo,256/164,lf-.0225,yb+.07,cz,.42)
+ for(const [r,c] of [[.075,'#9fd8ff'],[.06,'#f7a8ff'],[.045,'#fff59a'],[.03,'#a8ffd0']]) f.D(lf-.021-(.075-r)*.02,yb-.15,cz,r,.006,c,true)
+ for(const [dz,dy,c] of [[-.2,-.04,'#ff4fa3'],[.19,-.1,'#3de0c8'],[.14,.2,'#ffd91a'],[-.17,.19,'#ff7a1c']]) f.S(lf-.03,yb+dy,cz+dz,.015,c,true)
+ // paper with the orange stencil lifted out and the trace of its inner edge below it
+ const px=.44, pz=1.37, pr=.05
+ f.K('box',px,TOP+.003,pz,.79,.006,.47,'#b9a07a',0,pr,0,false)
+ f.K('box',px,TOP+.007,pz,.76,.006,.44,'#fffaf0',0,pr,0,false)
+ const rot=(x,z)=>{const dx=x-px,dz=z-pz;return [px+dx*cos(pr)-dz*sin(pr),pz+dx*sin(pr)+dz*cos(pr)]}
+ const [ox,oz]=rot(px+.19,pz+.0), [tx,tz]=rot(px-.2,pz)
+ ring(f,ox,oz,NEST.orange,TOP+.011,.042,'#ff7a1c',pr)
+ const tr=wavy(tx,tz,NEST.orange[0],pr,NEST.orange[1],60)                 // exactly the orange stencil's inner edge
+ f.path([...tr,tr[0]].map(([x,z])=>[x,TOP+.014,z]),.0045,'#ff7a1c',false,false)
+ // gooey star (#328): purple, salmon, orange and yellow layers with a black star, at the west end of the kit
+ const gz=.17, gx=.32
+ star(f,gx,TOP,gz,.13,.04,'#6a2fbf',.2,true)
+ star(f,gx,TOP+.04,gz,.108,.03,'#ff8a7a',.1,true)
+ star(f,gx,TOP+.07,gz,.084,.03,'#ff9a1f',.3,true)
+ star(f,gx,TOP+.1,gz,.06,.03,'#e6f03a',.2,true)
+ sharpStar(f,gx,TOP+.13,gz,.04,.024,'#15101c')
+ f.sign('Wavy Stars',-.02,.46,.88,1.0,.2,'#2b1658','#ffd24a')
 }
+const blob0=(R,a)=>lobed(0,0,R,a,PI/2).map(([x,y])=>[-x,y])             // upright outline [viewer-right, up] with the lobe up
 
 // The Ink counter: indigo base, cream top, lit pink edge.
 function printCounter(){
