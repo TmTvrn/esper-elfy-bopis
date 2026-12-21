@@ -1,3 +1,4 @@
+import {visitors} from './visitors.mjs'
 // Fit-out is intentionally abstract. Never sample research images or infer art clearance.
 import {washstand,pondCeiling,guestSuite} from './care.mjs'
 import {twoPlayer,gameNight,tumbleYard} from './floor-demos.mjs'
@@ -1240,24 +1241,7 @@ function scenic(){
  }
  // Skyway: three gate hoops on the racer lap's z 43 straight (the ribbon runs along x at about 2.8 m). They replace the old 13-hoop oval that tangled with the track.
  for(const [j,x] of [29.65,31.5,33.55].entries())put('band',x,3.3,43,.7,.7,.4,jewel[(j*2)%7],0,Math.PI/2,0,true)
- // Shipping trolleys and staff scale figures. All figures may be hidden at once.
- for(let [l,x,z,crew] of [['0',-25,8],['0',-11,14],['0',9,16],['0',-31,38],['0',-30,45.85],['0',28,60],['0',-8,74],['0',-44,31,1],['0',-58,61,1],['0',-58,13,1],['1',10,3.75],['1',-54,33,1],['2',-29,38],['G',-36,71]]){
-   group('people'+l)
-   const y=D.levels[l]+.08
-   for(let s of [-1,1]){
-     beam([x+s*.16,y,z],[x+s*.12,y+.71,z],.09,ink)
-     beam([x+s*.23,y+1.14,z],[x+s*.33,y+.78,z-.21],.096,C[3])
-     put('stone',x+s*.22,y+1.69,z,.12,.24,.11,crew?C[6]:C[5],0,0,-s*.6)
-   }
-   put('flute',x,y+.96,z,.34,.65,.24,crew?C[6]:tint(String(x)),Math.PI)
-   put('round',x,y+1.48,z,.29,.27,.24,'#55babb')
-   for(let s of [-1,1])put('seed',x+s*.11,y+1.5,z-.21,.061,.073,.054,ink)
-   if((crew||x===9||x===-11)&&l==='0'){
-     box(x,y+.49,z-.89,.78,.54,1.12,C[1])
-     box(x,y+.71,z-.89,.86,.105,1.2,C[6])
-     box(x,y+.22,z-.89,.71,.081,1,C[5],0,0,0,true)
-   }
- }
+ visitors()
  group('people1')
  for(const q of seats){
    if(q.s!==1||![-8,-7.2,3.9,-48.7].some(x=>Math.abs(x-q.x)<.08))continue
