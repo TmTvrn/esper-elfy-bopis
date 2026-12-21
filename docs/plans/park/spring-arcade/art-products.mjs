@@ -465,7 +465,7 @@ function gondola(F,B){
  const cartonInk=new T.MeshBasicMaterial({map:texture(quantumCarton),side:T.DoubleSide,alphaTest:.38})
  for(const u of [-.788,-.485]){
   shade(u,mid,.154,.122)
-  carton(F,P,cartonInk,u,mid,.198,.285,.419)
+  gondolaCarton(F,P,cartonInk,u,mid,.198,.285,.419)
  }
  ticket(-.562,mid,0);divider(-.347,mid)
  function glass(u,y,d,r,h){
@@ -1856,6 +1856,27 @@ function cartonBatch(F,B,print){
   const o=new T.Mesh(g,print);o.name=name;F.mesh(o,0,B,0)
  }
  return {quad,finish}
+}
+
+// C2-r3 gondola carton (Astra Set 08; kept separate from the Set 07 cookie-shelf carton below). Use the approved alpha-cut lettering, creature and orbits unchanged.
+// The foil follows the printed contour, with a recessed navy back and three coils.
+function gondolaCarton(F,P,print,u,y,d,width,turn){
+ const h=width*347/384,thick=width*.23
+ const at=(x,v,z=0)=>[u+x*cos(turn)-z*sin(turn),y+v,d+x*sin(turn)+z*cos(turn)]
+ const form=[[.024,.91],[0,.82],[0,.711],[.036,.565],[.1,.427],[.214,.281],[.351,.101],[.415,.036],[.504,0],
+  [.577,.007],[.653,.053],[.715,.144],[.855,.332],[.938,.48],[.98,.598],[1,.747],[.988,.826],[.939,.903],[.894,.931],[.08,1]]
+ const foil=['#d8b9ff','#ffeed4','#8971e4','#fed4f2','#7ce7ff','#fff6da']
+ for(let i=0;i<form.length;i++){
+  const side=(j,z)=>{const [x,v]=form[j%form.length];return at((x-.5)*width,(1-v)*h,z)}
+  P.quad(side(i,0),side(i+1,0),side(i+1,-thick),side(i,-thick),foil[i%6],foil[(i+3)%6])
+  P.tri(side(i,-thick),side(i+1,-thick),at(0,h*.45,-thick),'#12123e','#433485')
+ }
+ const o=new T.Mesh(new T.PlaneGeometry(width,h),print)
+ o.rotation.y=W-turn;o.name='Quantum Cookies · C2-r3'
+ F.mesh(o,-d,Y1+y+h/2,-u)
+ for(const [x,v,r,k] of [[.52,.164,.129,0],[.258,.53,.118,1],[.783,.53,.114,2]]){
+  P.curl(...at((x-.5)*width,(1-v)*h,-.023*width),r*width,k,turn)
+ }
 }
 
 // C2-r3. Use the approved alpha-cut lettering, creature and orbits unchanged.
