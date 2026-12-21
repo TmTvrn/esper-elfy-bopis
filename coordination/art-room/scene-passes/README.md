@@ -43,6 +43,8 @@ The low basin stays. Keep the Dripburger girl beside the name. Preserve the exis
 
 [Set 08 · backstage, night slime, sound, gifts and the crew gate](08/README.md)
 
+[Pending studies and handoff for Sets 09–11](queue/README.md)
+
 ## One offline comparison
 
 Run the following from the repository root after downloading the contact sheets via Git LFS.
