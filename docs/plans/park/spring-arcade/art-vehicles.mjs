@@ -176,30 +176,23 @@ function ringOf(f,cx,cy,cz,rad,n,col,tiltX=0,tiltZ=0,r=.03,lit=false){
 // on a backdrop and on the plinth. The silhouette cues of #13 stay: long low seat, pink fender, number plate 14, checker band,
 // pink and chrome, a clear canopy.
 function dirtAngel(g){
- const PINK='#f23d9d', PKHI='#ff86c8', DK='#b81d72', GLOW='#ff5cc0', CHECK='#17141d', DARK='#1d1c24'
+ const PINK='#f23d9d', PKHI='#ff86c8', DK='#b81d72', CHECK='#17141d', DARK='#1d1c24'
  const f=rig(17.3,0,74.0,0,1)
- const top=drum(f,1.25,.3,'#2b2236','#f23d9d',GLOW)
+ const top=.34
+ f.K('post',0,.15,0,1.25,.3,1.25,'#2b2236')
+ f.K('post',0,.31,0,1.29,.03,1.29,PINK)
+ angelPit(g)
  const B=rig(17.3,top,74.0,0,1), {K,M,TU}=B
  const H=.16   // clean hover air gap above plinth (no chunky retail stand underneath)
  const y=v=>v+H
  // two sleek inline VEYR-style hover pads (front & rear): dark saucer housing, metallic collar, glowing hot-pink bottom & top rim rings
  const veyrPad=lx=>{
   const py=y(.16)
-  // soft projected hot-pink hover reflection on the plinth deck directly beneath the floating pad
-  K('post',lx,.012,0,.44,.008,.44,'#6e1f4e')
-  K('band',lx,.018,0,.35,.35,.16,GLOW,true,PI/2)
-  K('post',lx,.016,0,.25,.008,.25,'#ff78cc',true)
-  // glowing hot-pink bottom rim ring & lit underside emitter disc
-  K('band',lx,py-.092,0,.345,.345,.55,'#ff4ab6',true,PI/2)
-  K('post',lx,py-.098,0,.29,.022,.29,'#ff86d2',true)
-  // dark charcoal saucer housing + outer rubber bumper rim
-  K('round',lx,py,0,.425,.108,.425,DARK)
-  K('post',lx,py-.01,0,.435,.038,.435,'#2a2834')
-  // metallic silver upper bevel collar + recessed glowing hot-pink top accent ring
-  K('post',lx,py+.052,0,.355,.028,.355,'#9ea6b8')
-  K('band',lx,py+.068,0,.285,.285,.35,GLOW,true,PI/2)
+  // The faceted plated collar and baked deck reflections are in angelPit.
+  K('post',lx,py,0,.397,.098,.397,DARK)
+  K('post',lx,py-.102,0,.32,.026,.32,'#ff86d2',true)
   // central dark gunmetal suspension hub dome + horizontal axle pivot drums
-  K('dome',lx,py+.058,0,.22,.105,.22,GUN)
+  K('round',lx,py+.058,0,.223,.105,.223,GUN)
   K('post',lx,py+.125,0,.095,.28,.095,STEEL,false,PI/2)
   for(const sx of [-1,1]){
    K('post',lx,py+.125,sx*.155,.085,.045,.085,'#aeb6c8',false,PI/2)
@@ -259,24 +252,28 @@ function dirtAngel(g){
    K('box',cx,cy,sx*.192,.084,.06,.02,(i+j)%2?PINK:CHECK,false,0,0,-.08)
   }
   // prominent white #14 racing number plates on both flanks
-  K('box',.22,y(.80),sx*.202,.46,.35,.03,'#1c1a24',false,0,0,-.06)
-  K('box',.22,y(.80),sx*.210,.44,.33,.025,'#f6f3ec',false,0,0,-.06)
-  B.PL(g,'num14',256,256,logoNum,.22,y(.80),sx*.226,.42,.31,sx*PI/2,sx*.06)
+  K('box',.22,y(.80),sx*.224,.52,.385,.049,'#1c1a24',false,0,0,-.06)
+  K('box',.22,y(.80),sx*.249,.494,.366,.015,'#f6f3ec',false,0,0,-.06)
+  B.PL(g,'num14',256,256,logoNum,.22,y(.80),sx*.259,.492,.366,sx*PI/2,sx*.06)
  }
  // forward-swept clear bubble canopy arching over nose, lit dash & handlebars
- K('dome',.44,y(1.00),0,.45,.25,.24,'#d2eeff',false,0,0,-.10)
- K('band',.44,y(1.01),0,.38,.24,.18,'#6c7486',false,PI/2,0,-.10)
+ // Tinted screen, open at the back above the gauge.
+ const visor=new T.Mesh(new T.SphereGeometry(1,10,4,0,2*PI,0,PI*.5),
+  new T.MeshBasicMaterial({color:'#c894fb',transparent:true,opacity:.32,depthWrite:false}))
+ visor.position.copy(V(...B.W(.666,y(1.094),0)))
+ visor.scale.set(.31,.202,.214);visor.rotation.z=-.21;g.add(visor)
+ for(const sx of [-1,1])M([.385,y(1.155),sx*.087],[.711,y(1.123),sx*.185],.014,STEEL)
  // lit digital dash gauges tucked inside the canopy + headlight under nose
  K('box',.32,y(1.08),0,.08,.07,.16,DARK,false,0,0,.35)
  K('box',.30,y(1.09),0,.02,.045,.12,'#ffb83a',true,0,0,.35)
- K('seed',.31,y(1.10),.04,.014,.014,.014,'#52ffd8',true)
- K('seed',.78,y(.92),0,.06,.045,.075,'#fff5d6',true)
+ K('round',.31,y(1.10),.04,.014,.014,.014,'#52ffd8',true)
+ K('round',.78,y(.92),0,.06,.045,.075,'#fff5d6',true)
  // handlebars, stem clamp & dark grips positioned cleanly inside the canopy rear lip
  M([.42,y(1.04),0],[.35,y(1.10),0],.032,DARK)
  M([.34,y(1.10),-.32],[.34,y(1.10),.32],.028,DARK)
  for(const sx of [-1,1]){
   K('post',.34,y(1.10),sx*.28,.034,.11,.034,'#181620',false,PI/2)
-  K('seed',.34,y(1.10),sx*.34,.036,.036,.036,PINK)
+  K('round',.34,y(1.10),sx*.34,.036,.036,.036,PINK)
  }
  // ---- mint-skinned alien girl rider leaning into handlebars with clear foot-to-hover-hardware clearance ----
  const SK='#7ed9c4', FIN='#35bdb5', FINDK='#1e807d', SUIT='#eb4c9d', SUITDK='#b01f6b'
@@ -287,14 +284,14 @@ function dirtAngel(g){
  K('box',.05,y(1.42),0,.03,.24,.04,SUITDK,false,0,0,-.62)        // front racing suit seam/zipper
  for(const sx of [-1,1]){
   // shoulders + upper arms + forearms reaching forward to pink-gloved hands on handlebars
-  K('seed',-.02,y(1.52),sx*.17,.085,.085,.085,SUIT)
+  K('round',-.02,y(1.52),sx*.17,.085,.085,.085,SUIT)
   M([-.02,y(1.52),sx*.17],[.14,y(1.28),sx*.24],.056,SUIT)
-  K('seed',.14,y(1.28),sx*.24,.06,.06,.06,SUITDK)
+  K('round',.14,y(1.28),sx*.24,.06,.06,.06,SUITDK)
   M([.14,y(1.28),sx*.24],[.34,y(1.10),sx*.28],.048,SUIT)
-  K('seed',.34,y(1.10),sx*.29,.06,.055,.06,PINK)                  // pink racing glove gripping handlebar
+  K('round',.34,y(1.10),sx*.29,.06,.055,.06,PINK)                  // pink racing glove gripping handlebar
   // legs: thighs angled forward to bent knees, shins down to boots on silver footpegs (well clear of both hover pads!)
   M([-.38,y(1.13),sx*.13],[-.06,y(1.00),sx*.22],.072,SUIT)
-  K('seed',-.05,y(1.00),sx*.23,.068,.068,.062,PKHI)               // knee guard cap
+  K('round',-.05,y(1.00),sx*.23,.068,.068,.062,PKHI)               // knee guard cap
   M([-.06,y(1.00),sx*.22],[-.20,y(.64),sx*.22],.060,SUIT)
   // silver footpeg & pink high-top racing boot at y(.58), >0.30m above & clear of both hover pads
   M([-.18,y(.54),sx*.14],[-.18,y(.54),sx*.27],.018,STEEL)
@@ -305,13 +302,13 @@ function dirtAngel(g){
  // mint alien neck, head & tapered alien chin
  M([.02,y(1.58),0],[.12,y(1.69),0],.052,SK)
  K('seed',.17,y(1.78),0,.185,.20,.175,SK)
- K('seed',.24,y(1.66),0,.105,.085,.105,SK)
+ K('round',.24,y(1.66),0,.105,.085,.105,SK)
  // two big dark almond glinting alien eyes + tiny nose & mouth accent
  for(const sx of [-1,1]){
   K('seed',.32,y(1.76),sx*.074,.055,.086,.064,'#141022',false,sx*.15,sx*-.22,0)
-  K('seed',.345,y(1.755),sx*.072,.034,.056,.042,'#3c2866',false,sx*.15,sx*-.22,0)
-  K('seed',.368,y(1.792),sx*.064,.017,.022,.017,'#ffffff',true)   // primary bright eye glint
-  K('seed',.358,y(1.735),sx*.082,.009,.011,.009,'#d4f6ff',true)   // secondary glint
+  K('round',.35,y(1.755),sx*.072,.034,.056,.042,'#543583',false,sx*.15,sx*-.22,0)
+  K('round',.368,y(1.792),sx*.064,.017,.022,.017,'#ffffff',true)   // primary bright eye glint
+  K('stone',.382,y(1.735),sx*.082,.009,.011,.009,'#d4f6ff',true)   // secondary glint
   // scalloped 3-blade teal alien fin ears flaring out both sides of the helmet
   K('tri',.09,y(1.84),sx*.25,.11,.13,.016,FIN,false,sx*.55,sx*-.28,.55)
   K('tri',.07,y(1.77),sx*.25,.10,.12,.016,FIN,false,sx*.72,sx*-.22,.92)
@@ -319,34 +316,404 @@ function dirtAngel(g){
   M([.13,y(1.78),sx*.18],[.05,y(1.86),sx*.30],.01,FINDK)
   M([.13,y(1.76),sx*.18],[.04,y(1.77),sx*.29],.01,FINDK)
  }
- K('seed',.355,y(1.70),0,.014,.012,.014,'#5cc4ae')                // subtle alien nose tip
+ K('round',.355,y(1.70),0,.014,.012,.014,'#5cc4ae')                // subtle alien nose tip
  K('box',.335,y(1.64),0,.012,.01,.045,'#4aa896')                  // subtle mouth
  // pink open-face racing helmet with dark inner liner, temple rivets & crisp pink-and-black checker crown stripe
  K('seed',.13,y(1.82),0,.225,.225,.215,'#f25eaa')
  for(const sx of [-1,1]){
   K('round',.16,y(1.70),sx*.155,.11,.095,.055,'#f25eaa')          // cheek shell
-  K('seed',.24,y(1.76),sx*.18,.018,.018,.018,STEEL)               // temple rivet
+  K('round',.24,y(1.76),sx*.18,.018,.018,.018,STEEL)               // temple rivet
  }
- K('band',.22,y(1.77),0,.175,.19,.45,DARK,false,0,PI/2,0)         // dark face-opening liner trim
+ for(const sx of [-1,1])M([.299,y(1.85),sx*.138],[.246,y(1.69),sx*.154],.023,DARK)
  for(let i=0;i<9;i++){
   const ang=-.62+i*.26, cx=.13+sin(ang)*.228, cy=y(1.82+cos(ang)*.228)
   for(const row of [-1,1])K('box',cx,cy,row*.026,.048,.016,.048,(i+(row>0?1:0))%2?CHECK:PKHI,false,0,0,-ang)
  }
- // twin curved mint-teal antennae tipped with glowing 4-point warm-white star bulbs
+ // twin curved mint-teal antennae tipped with glowing five-point warm-white star bulbs
  for(const sx of [-1,1]){
   TU([[.26,y(1.94),sx*.07],[.28,y(2.08),sx*.11],[.25,y(2.20),sx*.15],[.20,y(2.28),sx*.18]],.016,'#6fd6c2',false,true)
-  K('seed',.20,y(2.29),sx*.18,.038,.038,.038,'#fff8cc',true)
-  K('box',.20,y(2.29),sx*.18,.095,.024,.024,'#ffe67a',true,0,0,PI/4)
-  K('box',.20,y(2.29),sx*.18,.024,.095,.024,'#ffe67a',true,0,0,PI/4)
-  K('box',.20,y(2.29),sx*.18,.024,.024,.095,'#fff8cc',true,PI/4,0,0)
+  K('round',.20,y(2.29),sx*.18,.032,.032,.032,'#fff8cc',true)
  }
  // plinth lettering and the backdrop with the original logo
- const [fx,fz]=f.P(0,0)
  ctx.sign('Dirt Angel',17.3,.16,74.0-1.28,1.9,.2,'#2b2236',0,'#ff9ccf')
  const bd=rig(15.55,0,74.0,0,1)
  bd.K('box',0,1.9,0,.12,3.8,4.0,'#2b2236');bd.K('box',.07,2.2,0,.04,1.75,3.4,'#120c12')
- bd.PL(g,'dirtangel',1024,700,logoDirtAngel,.1,2.2,0,3.3,1.7,0)
  bd.K('post',.2,1.1,-1.8,.08,2.2,.08,STEEL)
+}
+
+// All lacquer, chrome, painted light and miniature racing scenery share a single vertex colour draw.
+function angelPit(g){
+ const {box,put}=ctx,points=[],colors=[],indices=[],palette=new Map()
+ function ink(c){
+  if(c.isColor)return c
+  if(!palette.has(c))palette.set(c,new T.Color(c))
+  return palette.get(c)
+ }
+ function face(pts,...shades){
+  const base=points.length/3
+  pts.forEach(([x,y,z],i)=>{
+   const c=ink(shades[i]??shades[0])
+   points.push(x,y,-z);colors.push(c.r,c.g,c.b)
+   if(i>1)indices.push(base,base+i-1,base+i)
+  })
+ }
+ const quad=(a,b,c,d,...cols)=>face([a,b,c,d],...cols)
+ const strip=(a,b,...cols)=>{for(let i=1;i<a.length;i++)quad(a[i-1],a[i],b[i],b[i-1],...cols)}
+ // Most small rods terminate inside another piece. Five painted sides replace
+ // the kit's capped twelve-sided cylinders on these braces and visor hinges.
+ function beam(a,b,r,c,lit=false,n=5){
+  const axis=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
+  const u=new T.Vector3(0,1,0)
+  if(Math.abs(axis.y)>.9)u.set(1,0,0)
+  u.cross(axis).normalize()
+  const v=axis.clone().cross(u)
+  function sample(p,i){
+   const t=i*2*PI/n
+   return new T.Vector3(...p).addScaledVector(u,r*cos(t)).addScaledVector(v,r*sin(t)).toArray()
+  }
+  for(let i=0;i<n;i++)quad(sample(a,i),sample(a,i+1),sample(b,i+1),sample(b,i),
+   lit?c:ink(c).clone().multiplyScalar(.68+.38*sin((i+.5)*2*PI/n)))
+ }
+ const rose='#ff398a',blush='#ffa3bd',plum='#281634',frost='#fff3e3',gold='#ffaf45',lit='#fff6ad',teal='#21677b',aqua='#64ffe2'
+ const xy=(x,y,z,w,h,b,t=b)=>quad([x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z],b,b,t,t)
+ const yz=(x,y,z,w,h,b,t=b)=>quad([x,y,z],[x,y,z+w],[x,y+h,z+w],[x,y+h,z],b,b,t,t)
+ const floor=(x,y,z,w,d,b,t=b)=>quad([x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d],b,b,t,t)
+ // Inlaid five-point badge; local U follows the fascia and D is relief above it.
+ const crest=(p,r,wings=false,tone=rose)=>{
+  const v=(u,h,d=0)=>p(u*r,h*r,d*r)
+  for(let i=0;i<10;i++){
+   const tip=j=>v(sin(j*PI/5)*(j%2?.48:1),cos(j*PI/5)*(j%2?.48:1),.1)
+   face([v(0,0,.45),tip(i),tip(i+1)],i%2?tone:frost,tone,tone)
+  }
+  if(wings)for(const s of [-1,1])for(let i=0;i<3;i++){
+   const u=s*(3.2-.45*i),h=.32-i*.37
+   face([v(s*.64,h),v(u,h+.57),v(u*.88,h+.15),v(u*.72,h-.03),v(s*.49,h-.24)],'#835276',frost,'#e4e2ff','#ca9eae','#fff2dc')
+  }
+ }
+ // Pearl rims on the two field generators. Each facet has a vertical reflection.
+ const ring=(x,y,z,r,n=16)=>Array.from({length:n+1},(_,i)=>[x+r*cos(i*2*PI/n),y,z+r*sin(i*2*PI/n)])
+ const chrome=['#82748e','#d298b0','#a998bc','#f6ebff','#ffeedc','#887086','#958499','#eabdcf']
+ for(const x of [18.06,16.52]){
+  const profile=[[.32,.556],[.405,.591],[.438,.622],[.438,.674],[.401,.711],[.304,.764],[.255,.764],[.215,.751]]
+  const shades=['#ffeaff',rose,'#251a2e','#483244','#baa7b9','#39203e',rose]
+  for(let j=0;j<profile.length-1;j++){
+   const [r,y]=profile[j],[R,Y]=profile[j+1],a=ring(x,y,74,r),b=ring(x,Y,74,R)
+   for(let i=0;i<16;i++){
+    const c=j===4?chrome[i%8]:shades[j],t=j===4?frost:j===0?'#ff4fa0':j===5?'#ff669e':j===2?'#64425c':c
+    quad(a[i],a[i+1],b[i+1],b[i],c,c,t,t)
+   }
+  }
+  const q=ring(x,.364,74,.427),m=ring(x,.365,74,.34),k=ring(x,.366,74,.315)
+  strip(q,m,'#b52061','#b52061','#ff74b6','#ff74b6')
+  strip(m,k,'#ffe3f5')
+  for(let i=0;i<16;i++)face([[x,.367,74],k[i],k[i+1]],'#ffd8e5','#ff66b2','#ff66b2')
+ }
+ // The starting drum keeps its original south-facing sign clear.
+ const radial=(a,r,h)=>[17.3+r*cos(a),h,74+r*sin(a)]
+ for(let i=0;i<16;i++){
+  const a=i*PI/8,b=a+PI/8,t=a+PI/16
+  quad(radial(a,1.261,.098),radial(b,1.261,.098),radial(b,1.261,.276),radial(a,1.261,.276),'#21112a','#241934','#69264e','#622245')
+  quad(radial(a,1.302,.295),radial(b,1.302,.295),radial(b,1.25,.347),radial(a,1.25,.347),rose,'#cb2366',i%3?blush:rose,rose)
+  if(i!==1&&i!==2){
+   const p=(u,h)=>radial(t+u,1.277,h)
+   quad(p(-.099,.15),p(.099,.15),p(.099,.209),p(-.099,.209),gold,gold,lit,lit)
+  }
+ }
+ const badge=(u,h,d)=>[17.3+(1.266+d)*.831-u*.556,.2+h,74+(1.266+d)*.556+u*.831]
+ crest(badge,.116,true)
+ // Two-tone satin tiles. Rings of reflected pink fall off into a cool shadow beneath the drum.
+ const tile=(x,z)=>{
+  const r=Math.hypot(x-17.3,z-74),d=Math.max(0,Math.min(1,(r-1.2)*1.4))
+  const c=ink('#203046').clone().lerp(ink('#5c91a2'),d*(.73+.2*cos(x*1.65+z)))
+  const streak=Math.max(0,sin(5*x+1.85*z))**4
+  c.lerp(ink('#f69f73'),streak*.31*d)
+  c.lerp(ink('#ff4492'),.42*Math.exp(-(((r-1.5)*3)**2)))
+  return c
+ }
+ floor(15.2,.082,70.2,7.6,11.6,'#25304c')
+ for(let i=0;i<10;i++)for(let j=0;j<14;j++){
+  const x=15.2+i*.76,z=70.2+j*11.6/14,w=.752,d=11.6/14-.008
+  const q=[[x,.085,z],[x+w,.085,z],[x+w,.085,z+d],[x,.085,z+d]]
+  face(q,...q.map(([x,,z])=>tile(x,z)))
+ }
+ for(let i=0;i<48;i++){
+  const p=(j,r)=>radial((j-18)*PI/32,r,.092)
+  if(i<12)for(let k=0;k<2;k++)quad(p(i,1.78+.15*k),p(i+1,1.78+.15*k),p(i+1,1.93+.15*k),p(i,1.93+.15*k),(i+k)%2?'#edc3b6':'#242539')
+  else if(i<34||i%4<2)quad(p(i,1.81),p(i+1,1.81),p(i+1,1.917),p(i,1.917),'#edc3b6','#fdd8c7','#c59a9f','#bd91a3')
+ }
+ // Fairing ridges, vents, winglets, lever tips and leg armour follow the original rider rig.
+ const B=(x,y,z)=>[17.3+x,.5+y,74+z]
+ for(const s of [-1,1]){
+  const side=(x,y,z)=>B(x,y,z*s)
+  const wing=(u,h,d)=>side(-.75-u,.771+h,.175+d)
+  for(let i=0;i<3;i++){
+   const h=.052-.061*i,t=.435-.058*i
+   face([wing(-.1,h,0),wing(t,h+.105,.015),wing(t-.055,h+.018,.022),wing(.16,h-.035,.015),wing(-.08,h-.052,0)],'#9a5081',frost,'#ffe6d1','#a689a5',frost)
+  }
+  const fender=[[.35,1.09,.186],[.66,1.136,.208],[.913,1.045,.172],[1.116,.974,.134]]
+  let prev
+  for(const [x,y,w] of fender){
+   const row=[side(x,y+.03,0),side(x,y,w*.76),side(x,y-.04,w),side(x,y-.168,w*.83),side(x,y-.188,0)]
+   if(prev)for(let j=0;j<4;j++)quad(prev[j],row[j],row[j+1],prev[j+1],...[ [rose,blush,rose,rose],[blush,frost,blush,rose],['#e72374',rose,'#ac115b','#9e185d'],[plum] ][j])
+   prev=row
+  }
+  face(prev,'#95225d',rose,rose,plum,plum)
+  for(let i=0;i<4;i++)yz(17.445,.97+.036*i,74+s*.15,s*.038,.014,'#6f6581',frost)
+  for(let i=0;i<4;i++)xy(17.31,.956+.036*i,74+s*.181,.16,.014,'#8d6988',frost)
+  for(let i=0;i<5;i++)beam(side(.23+i*.018,.51+i*.044,.118),side(.23+i*.018,.51+i*.044,.144),.029,i%2?'#d97a37':'#ffbc7c')
+  beam(side(.42,1.076,.187),side(.4,1.056,.357),.012,STEEL)
+  beam(side(.025,1.448,.196),side(.121,1.315,.236),.07,'#ff60a8')
+  beam(side(.105,1.343,.231),side(.119,1.321,.234),.072,'#ffbad2')
+  beam(side(.177,1.254,.25),side(.296,1.138,.273),.065,'#f03a85')
+  beam(side(.262,1.176,.267),side(.28,1.156,.271),.067,'#a61c55')
+  put('round',...side(.142,1.281,.254),.07,.077,.068,'#ff7eb8')
+  put('round',...side(-.037,1.003,.249),.078,.092,.064,'#ff7eb8')
+  beam(side(-.376,1.13,.13),side(-.068,1.015,.219),.095,'#f73b84')
+  beam(side(-.081,.98,.22),side(-.19,.661,.223),.075,'#ce226b')
+  for(let i=0;i<2;i++){
+   const x=-.17+i*.029,y=.704+i*.078
+   beam(side(x,y,.224),side(x+.009,y+.026,.224),.081,'#ff86b4')
+   xy(17.3+x-.019,.5+y-.004,74+s*.308,.05,.04,frost)
+   xy(17.3+x-.012,.5+y+.003,74+s*.309,.036,.026,plum)
+  }
+  // Tilted cheeks, freckles and a pair of metal antenna seats.
+  for(let i=0;i<3;i++)put('stone',...side(.319-.014*i,1.695+.011*i,.095+i*.014),.009,.009,.009,'#ffc48b',0,0,0,true)
+  put('round',...side(.252,1.994,.086),.031,.024,.027,STEEL)
+  crest((u,h,d)=>side(.2+.55*d-.8*u,2.29+h,.18+s*(.8*d+.55*u)),.069,false,'#ffcf53')
+ }
+ crest((u,h,d)=>B(1.123+d,.908+h,u),.077,false,lit)
+ const grin=[[.311,1.662,-.05],[.34,1.645,-.019],[.346,1.646,.021],[.323,1.677,.064]]
+ strip(grin.map(([x,y,z])=>B(x,y,z)),grin.map(([x,y,z])=>B(x,y-.014,z)),'#572542',plum,'#8d3945',plum)
+ face([B(.341,1.644,-.008),B(.347,1.645,.022),B(.329,1.67,.056),B(.346,1.639,.018)],frost)
+ // Raked dash, a round boost gauge with tick marks, and the red launch button.
+ put('post',...B(.367,1.167,0),.076,.045,.076,plum,0,0,.94)
+ for(let i=0;i<9;i++){
+  const t=.55+i*.63
+  put('stone',...B(.344+.032*cos(t),1.184+.044*cos(t),.055*sin(t)),.008,.008,.008,i<6?gold:rose,0,0,0,true)
+ }
+ beam(B(.34,1.182,0),B(.356,1.214,.04),.006,rose,true)
+ put('round',...B(.343,1.132,.178),.022,.022,.022,'#ff2d34',0,0,0,true)
+ // The right enamel logo stays on its official plane at x=15.662. Hide the occluded
+ // repeat beneath a sweeping check, with the whole sign framed by copper and pearl.
+ yz(15.659,.14,72.02,3.96,3.62,'#331b36','#160e1d')
+ yz(15.669,.18,72.03,1.91,3.55,'#331b36','#160e1d')
+ for(const [v,h] of [[.63,.236],[2.65,.18]]){
+  const p=(i,k)=>[15.678,v+h*k+.17*sin(.42*i-1.2)+i*.015,72.046+.195*i]
+  for(let i=0;i<20;i++)for(let k=0;k<2;k++)quad(p(i,k),p(i+1,k),p(i+1,k+1),p(i,k+1),(i+k)%2?'#431d38':'#210f26')
+ }
+ for(const s of [-1,1]){
+  const z=74+1.949*s
+  box(15.628,1.931,z,.16,3.7,.094,'#714459')
+  for(const h of [.22,1.34,2.82,3.48]){
+   put('post',15.736,h,z,.045,.05,.045,'#e99154',0,0,PI/2)
+  }
+  for(const h of [.49,2.44,3.04]){
+   const bar=(w,x,c,t)=>quad([x,h,z-w],[x,h,z+w],[x,h+.45,z+w+s*.12],[x,h+.45,z-w+s*.12],c,c,t,t)
+   bar(.118,15.731,plum,'#77454b');bar(.063,15.734,'#ff761d',gold);bar(.044,15.736,gold,lit)
+  }
+  for(let i=0;i<3;i++){
+   const y=1.76+i*.245,r=.37+i*.11
+   const q=(d,h,x=15.56)=>[x,y+h,z+s*d]
+   const edge=[[0,0],[r*.76,.136],[r,.42],[0,.206]]
+   const front=edge.map(([d,h])=>q(d,h,15.646)),back=edge.map(([d,h])=>q(d,h,15.47))
+   face(front,'#935373','#dca68c',frost,'#fff8e5');face(back,'#aa7a86',frost,frost,'#d39d90')
+   strip(front,back,'#6a3b58','#a56c60','#eaa880','#ffdb9e')
+  }
+ }
+ // Visors sit proud of a faceted shell. Each lid gets different brows, fins or spikes.
+ function helmet(x,y,z,i,r=1){
+  const colors=['#fa622a','#ffe8d5','#7cdeba','#cb388f','#ff65a4','#f8ebe3']
+  const lens=['#1e8dda','#71319d','#ffa126','#fa71be','#51f9c6','#50d2ff'][i],paint=colors[i]
+  const p=(a,b,c)=>[x+a*r,y+b*r,z+c*r]
+  const shape=(k,a,b,c,w,h,d,color,...rot)=>put(k,...p(a,b,c),r*w,r*h,r*d,color,...rot)
+  shape('post',0,.034,0,.155,.068,.155,'#e89549')
+  shape('post',0,.123,0,.042,.136,.042,'#332449')
+  shape('round',0,.319,0,.248,.233,.242,paint)
+  shape('round',0,.275,.061,.252,.152,.227,plum)
+  for(const s of [-1,1]){
+   shape('post',s*.226,.28,.014,.06,.048,.06,STEEL,0,0,PI/2)
+   shape('post',s*.252,.28,.014,.032,.012,.032,plum,0,0,PI/2)
+  }
+  const wrap=[[-.239,.09],[-.166,.247],[-.076,.29],[0,.297],[.076,.29],[.166,.247],[.239,.09]]
+  const arch=(v)=>wrap.map(([a,c],j)=>p(a,.371+v*(j===3?.57:1)-a*a*.75,c))
+  strip(arch(.013),arch(-.013),frost,frost,lens,lens)
+  strip(arch(-.013),arch(-.16),lens,lens,'#231934','#322543')
+  strip(arch(-.16),arch(-.176),lens)
+  if(i===0)for(let j=-1;j<=1;j++)shape('box',.087*j,.478,.139,.049,.028,.135,frost,.58)
+  if(i===1||i===2)for(const j of i===1?[-1,1]:[-2,-1,0,1,2]){
+   const a=j*.079
+   shape('tri',a,.464-.018*j*j,-.011,.34,i===1?.207:.124,.038,i===1?'#fffbef':'#b3ffe3',0,PI/2,-.35)
+  }
+  if(i===3){
+   for(let j=-2;j<=2;j++)shape('spire',.222*sin(j*.63),.314+.242*cos(j*.63),.008,.045,.2,.045,'#fba6ec',0,0,-j*.63)
+   shape('box',0,.179,.227,.274,.077,.045,frost)
+   for(let j=-2;j<=2;j++)shape('box',j*.052,.18,.252,.029,.033,.01,plum)
+  }
+  if(i===4)for(const s of [-1,1]){
+   beam(p(s*.095,.489,.042),p(s*.152,.715,.038),r*.012,aqua)
+   crest((a,h,d)=>p(s*.152+a,.715+h,.038+d),.055,false,gold)
+  }
+  if(i===5)shape('box',0,.49,.126,.075,.025,.18,rose,.6)
+ }
+ // A flying fork and a pair of stubby skids: different silhouettes in the pit, on the
+ // near fitting bench and mid-flight overhead. Nose points along the local +x axis.
+ function racer(x,y,z,a,k,i){
+  const f=rig(x,y,z,a,k,{pitch:i===3?.2:-.05}),{K,W}=f
+  const collar=(u,y1,y2,r,c,cap=false)=>{
+   const p=(j,y)=>W(u+r*cos(j*PI/4),y,r*sin(j*PI/4))
+   for(let j=0;j<8;j++)quad(p(j,y1),p(j+1,y1),p(j+1,y2),p(j,y2),c,c,ink(c).clone().multiplyScalar(1.5),c)
+   if(cap)face(Array.from({length:8},(_,j)=>p(j,y1)),c)
+  }
+  const paint=[rose,'#9253de',aqua,'#ffad34'][i]
+  for(const s of [-1,1]){
+   const r=s===1?.134:.154
+   collar(s*.242,.02,.096,r,plum)
+   collar(s*.242,0,.024,r*.99,i===2?aqua:rose,true)
+   K('stone',s*.242,.097,0,r,.055,r,STEEL)
+   beam(W(.27,.127,s*.053),W(.096,.26,s*.068),k*.021,STEEL)
+   K('tri',-.22,.206,s*.068,.208,i===2?.183:.117,.023,i%2?gold:frost,false,0,0,.68)
+  }
+  K('stone',-.059,.191,0,.275,.118,.153,paint)
+  K('stone',.015,.267,0,.118,.095,.114,plum)
+  K('box',.145,.224,0,.062,.043,.137,lit,true)
+  if(i===1||i===2)for(const s of [-1,1])K('stone',-.016,.192,s*.106,.22,.056,.055,i===2?'#1481a1':gold)
+ }
+ // Suspended helmet rail and two peg wings either side of the existing goggles stand.
+ // The only floor supports remain the original fixture.
+ const start=17.138
+ box(18.99,1.826,70.302,4.54,2.36,.098,'#633249')
+ box(18.99,2.284,70.672,4.6,.113,.788,'#9d385f')
+ for(const x of [16.81,18.433,19.56,21.162]){
+  box(x,1.512,70.405,.099,1.692,.16,teal)
+  beam([x,1.886,70.43],[x,2.234,70.971],.065,teal)
+  put('post',x,2.296,71.074,.04,.026,.04,gold,PI/2)
+  beam([x,2.334,70.331],[x,4.82,70.331],.042,teal)
+ }
+ for(let i=0;i<5;i++){
+  const x=20.63-.808*i
+  xy(x-.354,.727,70.358,.7,1.481,'#2a1835','#ba5874')
+  xy(x-.342,2.263,71.073,.684,.042,'#ff8c2d',lit)
+  helmet(x,2.34,70.729,i,1.246)
+ }
+ for(let i=0;i<4;i++){
+  const x=[20.797,19.981,18.003,17.203][i],rim=[rose,gold,'#39dfdf',blush][i]
+  box(x,1.609,70.475,.647,1.006,.061,'#913556')
+  xy(x-.292,1.147,70.507,.584,.898,'#602552','#ea6b8c')
+  box(x,2.122,70.495,.231,.036,.088,plum)
+  for(let j=0;j<3;j++){
+   const y=1.321+j*.278
+   if(i===1){crest((a,h,d)=>[x+a,y+h,70.584+d],.092,true);continue}
+   if(i===3){put('post',x,y,70.59,.102,.146,.102,plum);put('post',x,y,70.59,.111,.026,.111,rose,0,0,0,true);continue}
+   box(x,y,70.565,.514,.172,.085,j%2?gold:rim)
+   for(const s of [-1,1]){
+    const u=x+.119*s
+    xy(u-.093,y-.067,70.612,.186,.134,plum,j%2?'#47b6da':'#be7dfa')
+    xy(u-.065,y+.017,70.614,.045,.027,frost)
+   }
+  }
+  box(x,.724,70.722,.793,.128,.754,teal)
+  xy(x-.281,.7,71.105,.562,.046,gold,lit)
+  racer(x,.815,70.793,2.48,.903,i)
+ }
+ // Small lemon pit technician hanging from the right end of the goggle station.
+ box(17.968,.794,71.13,1.159,.1,.393,teal)
+ put('post',18.268,.899,71.119,.183,.093,.183,plum)
+ put('round',18.266,1.108,71.139,.154,.222,.168,'#1aa8ae')
+ put('round',18.266,1.396,71.156,.25,.227,.194,'#ffbc22')
+ beam([18.3,1.543,71.12],[18.382,1.763,71.123],.015,'#ffdc61')
+ put('round',18.382,1.763,71.123,.048,.048,.048,'#ffda50')
+ for(let j=-1;j<=1;j++){
+  const x=18.236+j*.142,y=1.412-.028*j*j,z=71.338-.037*j*j
+  put('round',x,y,z,.079,.091,.061,plum)
+  put('stone',x,y,z+.048,.056,.068,.037,'#47d8ff',0,0,0,true)
+  put('stone',x+.018,y+.021,z+.08,.012,.015,.016,frost,0,0,0,true)
+ }
+ for(const s of [-1,1]){
+  beam([18.25,1.177,71.149+s*.133],[18.064,1.059,71.149+s*.129],.031,gold)
+  beam([18.064,1.059,71.149+s*.129],[17.921,1.216,71.149+s*.08],.025,STEEL)
+ }
+ helmet(17.697,.844,71.076,5,1.085)
+ // Cropped bench. Keep the stock pitches, lamp and tool rail accessible.
+ for(let j=0;j<4;j++){
+  const z=76.92+.45*j
+  box(18.96,.788,z,.321,.063,.394,j%2?'#8540a3':gold)
+  if(j%2===0)racer(18.96,.852,z,PI,.461,j)
+  else {
+   for(let i=0;i<5;i++)put('post',18.94,.855,z-.11+.051*i,.064,.042,.064,i%2?'#2199a0':aqua,PI/2)
+   crest((u,h,d)=>[18.947+u,.928+d,z+h],.042,true)
+  }
+ }
+ // Layered coral buttes and two inset honey moons behind the high return lane.
+ xy(15.31,2.325,70.104,6.46,3.745,'#ffb468','#a63368')
+ for(const [x,y,r] of [[16.75,3.84,.443],[17.538,4.077,.164]]){
+  put('post',x,y,70.146,r,.048,r,'#ffe6a7',PI/2,0,0,true)
+  for(let j=0;j<3;j++)put('post',x+r*.55*cos(2*j),y+r*.58*sin(2*j),70.179,r*(.09+.047*j),.025,r*(.09+.047*j),'#ffbe80',PI/2,0,0,true)
+ }
+ for(let j=0;j<11;j++){
+  const x=15.55+.584*j,h=[1.83,1.5,.65,.92,1.45,1.81,1.31,.82,1.27,1.92,1.8][j]
+  let last
+  for(const [v,w,offset] of [[0,.67,0],[.42,.367,0],[.49,.33,.03],[.63,.25,.07],[.92,.195,.04],[1,.13,.093]]){
+   const row=[-1,-.41,.31,1].map((k,i)=>[Math.max(15.08,x+k*w+offset),2.54+v*h+.043*k,70.207+(j%2)*.069+(i>0&&i<3?.129:0)])
+   if(last)for(let k=0;k<3;k++)quad(last[k],last[k+1],row[k+1],row[k],...(v===.49?['#a64042','#b34039','#e64a33','#ff8553']:[
+    ['#dc473a','#d93737','#fe9652','#fab565'],['#a12e49','#ce4142','#ef6b37','#fa8040'],['#622447','#632447','#a2423d','#bf483a']
+   ][k]))
+   last=row
+  }
+ }
+ // Closed slot circuit. The near return climbs above the field of view; the back
+ // straight banks toward the aisle above the rider's antennae.
+ const path=(t,u=0,h=0)=>{
+  const a=cos(t),b=sin(t),rise=Math.max(0,(a+b+.72)/2.134)
+  return [18.85+(2.896+u)*a,3.376+.128*b+3.135*rise*rise+u*(.29-.34*b)+h,73.33+(2.491+u)*b]
+ }
+ const section=[[-.263,.083],[-.26,0],[-.155,-.014],[.142,-.014],[.25,0],[.263,.09],[.286,.072],[.284,-.106],[.23,-.174],[.123,-.174],[-.129,-.174],[-.221,-.174],[-.274,-.093],[-.263,.083]]
+ const bands=['#ffbdd6','#fc569d','#b5156d','#ff4386','#ffb694','#ffdcde','#e93278','#cc844f','#312c47','#185062','#2c263e','#ba8056','#dd296d']
+ const n=48
+ for(let i=0;i<n;i++){
+  const t=i*2*PI/n,q=(i+1)*2*PI/n
+  for(let j=0;j<section.length-1;j++){
+   const p=section[j],r=section[j+1],c=j===9&&i%3===1?lit:bands[j]
+   quad(path(t,...p),path(q,...p),path(q,...r),path(t,...r),c,c,ink(c).clone().multiplyScalar(.52),ink(c).clone().multiplyScalar(.72))
+  }
+  if(i%5===0){
+   const [x,y,z]=path(t,.309,-.112)
+   beam([x,y,z],[x,8.26,z],.024,'#567185')
+   for(const s of [-1,1]){
+    beam(path(t,s*.32,-.12),path(t,0,-.214),.041,teal)
+    beam(path(t,s*.31,-.139),path(t,0,-.552),.06,teal)
+    put('stone',...path(t,s*.33,-.135),.049,.049,.049,gold,0,0,0,true)
+   }
+  }
+ }
+ for(const [t,j,h] of [[4.055,2,.196],[3.488,3,.074]]){
+  const [x,y,z]=path(t,0,h)
+  racer(x,y,z,Math.atan2(-2.49*cos(t),2.896*sin(t)),.82,j)
+ }
+ for(const first of [2.59,4.39,5.28]){
+  for(let i=0;i<5;i++){
+   const t=first+i*.104,s=t+.104
+   beam(path(t,-.225,.55),path(s,-.225,.55),.009,plum)
+   if(i===0||i===4){const a=i===0?t:s;beam(path(a,-.225),path(a,-.225,.63),.016,teal)}
+   const flag=(u,v)=>path(t+.052+.048*u*(1-.51*v),-.225+v*.026,.548-v*.154)
+   for(let k=-1;k<1;k++){
+    quad(flag(k,0),flag(k+1,0),flag(k+1,1),flag(k,1),(k+i)%2?frost:plum)
+    face([flag(k,1),flag(k+1,1),flag(0,2)],(k+i)%2?plum:frost)
+   }
+  }
+ }
+ box(16.023,3.138,75.368,.145,.262,.86,plum)
+ beam([16.023,3.154,75.368],[16.023,3.59,75.368],.046,teal)
+ for(let i=-1;i<=1;i++){
+  put('post',16.143,3.138,75.368+.261*i,.105,.158,.105,'#a56139',0,0,PI/2)
+  put('post',16.23,3.138,75.368+.261*i,.081,.029,.081,i===-1?'#ffa323':lit,0,0,PI/2,true)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(points,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ geo.setIndex(indices)
+ const art=new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
+ art.name='R1 · Dirt Angel pit and raceway'
+ g.add(art)
 }
 
 // ===== R2 · the launch pits ===========================================================================================================
