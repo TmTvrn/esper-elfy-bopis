@@ -41,6 +41,40 @@ function pool(){
  return poolMat=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
 }
 const disc=new T.CircleGeometry(1,24)
+let shadowMatCache
+function contactShadowMat(){
+ if(shadowMatCache)return shadowMatCache
+ const cv=document.createElement('canvas');cv.width=cv.height=64
+ const a=cv.getContext('2d'),g=a.createRadialGradient(32,32,2,32,32,31)
+ g.addColorStop(0,'rgba(11,31,26,0.44)');g.addColorStop(.52,'rgba(11,31,26,0.22)');g.addColorStop(1,'rgba(11,31,26,0)')
+ a.fillStyle=g;a.fillRect(0,0,64,64)
+ const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
+ return shadowMatCache=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2})
+}
+// Build a single batched mesh of soft painted floor contact shadows in garden2.
+function addContactShadows(quads){
+ const pos=[],uv=[]
+ for(const [x,z,rx,rz,y=FY+.009] of quads){
+   const a=[x-rx,y,-(z-rz)],b=[x+rx,y,-(z-rz)],c=[x+rx,y,-(z+rz)],d=[x-rx,y,-(z+rz)]
+   pos.push(...a,...b,...c,...a,...c,...d)
+   uv.push(0,0,1,0,1,1,0,0,1,1,0,1)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ add('garden2',new T.Mesh(g,contactShadowMat()))
+}
+// Build a single batched mesh of soft diagonal skylight sunlight bars across the green atrium floor.
+function addSunDapples(slats){
+ const pos=[]
+ for(const [x0,x1,z,w,skew,y=FY+.014] of slats){
+   const a=[x0,y,-(z-w/2)],b=[x1,y,-(z-w/2+skew)],c=[x1,y,-(z+w/2+skew)],d=[x0,y,-(z+w/2)]
+   pos.push(...a,...b,...c,...a,...c,...d)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ add('garden2',new T.Mesh(g,new T.MeshBasicMaterial({color:'#ffe48c',transparent:true,opacity:.14,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2})))
+}
 // Warm pool on the floor (flat) or the wall (facing west when wall is set).
 function glow(x,y,z,r,wall){
  const m=new T.Mesh(disc,pool());m.position.copy(V(x,y,z));m.scale.setScalar(r)
@@ -73,29 +107,44 @@ function scrollPlant(x,y,z,s,c1,c2,beads=true,turn=0){
  }
 }
 
-// One batch for all folded leaf blades and copper shell panels. The keel of each
-// blade rises above the margins so the underside reads clearly from the aisle.
+// One lit batch for all ridged alien leaf blades, split-rind lantern husks and closed ribbed pods,
+// paired with one unlit emissive batch for the faceted golden-amber inner seed cores.
 function orchard(){
- const {beam,put,box}=ctx,positions=[],colors=[]
- function face(a,b,c,tint){
+ const {beam,put,box}=ctx,positions=[],colors=[],glowPos=[],glowCol=[]
+ function pushFace(arrP,arrC,a,b,c,tint){
    const col=new T.Color(tint)
    for(const [x,y,z] of [a,b,c]){
-     positions.push(x,y,-z)
-     colors.push(col.r,col.g,col.b)
+     arrP.push(x,y,-z)
+     arrC.push(col.r,col.g,col.b)
    }
  }
- const greens=[['#184936','#28624b'],['#276751','#41845b'],['#458746','#80b650'],['#18423f','#2a645d']]
+ const face=(a,b,c,tint)=>pushFace(positions,colors,a,b,c,tint)
+ const gface=(a,b,c,tint)=>pushFace(glowPos,glowCol,a,b,c,tint)
+
+ // Deep emerald-to-olive-to-sunlit-sage 4-stop palettes: [base, shade, lit, ridge].
+ const greens=[
+   ['#133d2e','#1e5741','#327756','#579f64'],
+   ['#1b4e3c','#2c6f52','#498f59','#78b863'],
+   ['#2d643d','#468947','#71af51','#9ed161'],
+   ['#143a3a','#225855','#35786c','#5aa083']
+ ]
+ // Sculpted midrib-ridged alien leaf blade: raised central spine keel arches over bevelled margins
+ // with 4-tone color graduation from dark bough base to sunlit olive-sage ridge.
  function leaf(x,y,z,a,L,drop,tone){
    const point=(u,v,h)=>[x+L*(u*cos(a)-v*sin(a)),y+h*L-u*drop,z+L*(u*sin(a)+v*cos(a))]
-   const root=point(0,0,0),mid=point(.43,0,.24),tip=point(1,0,-.04)
+   const [base,shade,lit,ridge]=greens[tone]
+   const root=point(0,0,0),m1=point(.28,0,.21),m2=point(.56,0,.25),m3=point(.81,0,.13),tip=point(1,0,-.05)
    for(const side of [-1,1]){
-     const p=point(.34,.25*side,.09),q=point(.68,.19*side,.045)
-     const [dark,light]=greens[tone]
-     face(root,p,mid,dark)
-     face(mid,p,q,side>0?dark:light)
-     face(mid,q,tip,side>0?light:dark)
+     const e1=point(.26,.24*side,.08),e2=point(.54,.27*side,.065),e3=point(.79,.16*side,.008)
+     face(root,e1,m1,side>0?shade:base)
+     face(m1,e1,e2,side>0?lit:shade)
+     face(m1,e2,m2,side>0?ridge:lit)
+     face(m2,e2,e3,side>0?lit:shade)
+     face(m2,e3,m3,side>0?ridge:lit)
+     face(m3,e3,tip,side>0?lit:shade)
    }
  }
+ // Main lateral bough leaf clusters (maintaining full >= 3.4 m headroom above floor).
  for(let j=0;j<4;j++)for(const side of [-1,1]){
    const z=37.6+2.7*j,x=30+side*2.69
    for(let n=0;n<3;n++){
@@ -103,84 +152,328 @@ function orchard(){
      beam([x,17.32,z],[u,h,v],.074,DKGREEN)
      for(let k=0;k<7;k++){
        const m=100*j+10*n+k+side
-       leaf(u,h,v,k*tau/7+j*.71+n,1.13+rnd(m)*.82,.31+.86*rnd(m+32),[0,1,3,2,1,0,3][(k+j+n)%7])
+       leaf(u,h,v,k*tau/7+j*.71+n,1.15+rnd(m)*.80,.30+.82*rnd(m+32),[0,1,3,2,1,0,3][(k+j+n)%7])
      }
    }
+   // Upper skylight-framing leaf sprays arching cleanly along the skylight flanks while leaving
+   // the central glass strip (x 29.0..31.0) open to the sky and mullions.
+   const hx=30+side*1.78,hy=17.96
+   beam([x,17.42,z],[hx,hy,z],.055,'#255442')
+   for(let k=0;k<4;k++){
+     const m=300*j+17*k+(side>0?5:1)
+     const ang=(side>0?Math.PI:0)+(k-1.5)*.62+rnd(m)*.22
+     leaf(hx,hy,z+(k-1.5)*.34,ang,.98+rnd(m+7)*.54,.22+.36*rnd(m+19),[1,2,0,2][(k+j)%4])
+   }
  }
- // Three split panels, opening toward the north aisle. The darker lower
- // facets fold back into the husk, framing the illuminated kernel.
+
+ // Sculpted 6-fluted faceted golden-amber almond seed core in the shared unlit emissive batch.
+ function seedCore(x,y,z,s,angle){
+   const top=[x,y+s*.54,z],bot=[x,y-s*.76,z]
+   const ring=(r,h,t)=>[x+s*r*cos(angle+t),y+s*h,z+s*r*sin(angle+t)]
+   const hiC=['#fff18d','#ffe154','#ffd034','#f9b522','#ffd845','#ffea74']
+   const midC=['#ffe462','#ffca2f','#f6a61c','#ea8d16','#f9b826','#ffd94a']
+   const loC=['#f7b528','#eb9319','#d97814','#e48617','#f2a31e','#ffca3b']
+   for(let k=0;k<6;k++){
+     const t0=k*tau/6,t1=(k+1)*tau/6
+     const u0=ring(.24,.22,t0),u1=ring(.24,.22,t1)
+     const m0=ring(.36,-.12,t0),m1=ring(.36,-.12,t1)
+     const l0=ring(.22,-.46,t0),l1=ring(.22,-.46,t1)
+     gface(top,u0,u1,hiC[k])
+     gface(u0,m0,m1,midC[k]);gface(u0,m1,u1,hiC[k])
+     gface(m0,l0,l1,loC[k]);gface(m0,l1,m1,midC[k])
+     gface(l0,bot,l1,loC[(k+1)%6])
+   }
+   put('seed',x,y-s*.80,z,.042*s,.052*s,.042*s,'#fff5b8',0,0,0,true)
+ }
+
+ // Sculpted copper calyx collar + twisted vine tendrils anchoring cleanly to the bough stem.
+ function calyxAndTendril(x,y,z,s,angle,join,bough){
+   const stem=[x,y+s*.92,z]
+   const mid=[(join[0]+bough[0])*.5,Math.max(join[1],bough[1])-.06,(join[2]+bough[2])*.5]
+   beam(stem,join,.042,'#9c4e24')
+   beam(join,mid,.047,'#854320')
+   beam(mid,bough,.052,'#6e3a1e')
+   // Stepped copper calyx bell + gleaming brass collar ring + 3 bronze sepal spurs.
+   put('flute',x,y+s*.84,z,s*.25,s*.24,s*.25,'#8f4522',Math.PI,angle,0)
+   put('post',x,y+s*.95,z,s*.16,s*.055,s*.16,BRASS)
+   put('post',x,y+s*.74,z,s*.28,s*.048,s*.28,'#c86634')
+   for(let k=0;k<3;k++){
+     const a=angle+tau*k/3
+     beam([x+s*.18*cos(a),y+s*.78,z+s*.18*sin(a)],[x+s*.42*cos(a),y+s*.56,z+s*.42*sin(a)],.028*s,'#b35428')
+   }
+   // Twisted vine tendril curling neatly from the stem junction without dropping into the aisle.
+   const dir=x>30?1:-1
+   const t0=[join[0],join[1]-.04,join[2]]
+   const t1=[t0[0]+dir*.16*s,t0[1]-.08*s,t0[2]+.18*s]
+   const t2=[t1[0]-dir*.06*s,t1[1]+.14*s,t1[2]+.16*s]
+   const t3=[t2[0]-dir*.18*s,t2[1]+.10*s,t2[2]-.06*s]
+   beam(t0,t1,.018,'#607638');beam(t1,t2,.015,'#728940');beam(t2,t3,.012,'#859a4a')
+ }
+
+ // Eight hero split-rind lantern fruits: thick faceted amber/peach/coral split husks with dark
+ // cupped inner walls framing the glowing faceted golden seed core. Lowest petal base >= 15.14 m.
  for(const [x,y,z,s,angle] of [
    [33.83,15.98,45.95,.78,0],[32.28,16.14,44.65,.43,.12],
    [28.22,16.05,45.18,.55,-.53],[32.53,15.97,42.27,.54,.06],
    [28.52,15.8,42.43,.46,-.42],[31.83,15.72,39.7,.43,-.1],
    [28.7,16.12,39.5,.55,-.6],[30.31,15.41,37.8,.39,-.32]
  ]){
-   const stem=[x,y+s,z],join=[x+.16,y+s+.29,z-.12]
-   beam(stem,join,.043,'#a75827')
-   beam(join,[x>30?32.68:27.52,17.39,z-.14],.049,'#965229')
-   put('stone',x,y-.14*s,z,.55*s,.88*s,.54*s,'#ffb327',0,angle)
-   put('stone',x,y-.12*s,z,.49*s,.78*s,.48*s,'#ffce43',0,angle+.38,0,true)
+   const join=[x+(x>30?.16:-.16),y+s+.28,z-.12]
+   const bough=[x>30?32.68:27.52,17.39,z-.14]
+   calyxAndTendril(x,y,z,s,angle,join,bough)
+   seedCore(x,y,z,s,angle)
+   const crown=[x,y+s*.82,z]
    for(let k=0;k<3;k++){
      const a=angle+tau*k/3
      const point=(r,h,t)=>[x+s*r*cos(a+t),y+s*h,z+s*r*sin(a+t)]
-     const spine=point(.85,.46,0),tip=point(1.14,-.6,0),fold=point(.75,-.28,0),base=point(.22,-1.12,0)
+     const shoulder=point(.62,.62,0),spine=point(.90,.28,0),tip=point(1.12,-.54,0)
+     const innerMid=point(.58,.14,0),fold=point(.72,-.32,0),base=point(.20,-1.08,0)
      for(const side of [-1,1]){
-       const edge=point(.62,.45,.8*side),lip=point(.81,.14,.72*side)
-       face(stem,spine,edge,side>0?'#ff9554':'#df632d')
-       face(edge,spine,lip,'#f4793a')
-       face(spine,lip,tip,side>0?'#d35128':'#ff8740')
-       face(tip,lip,fold,'#913e20')
-       face(fold,lip,base,side>0?'#ba4921':'#83331c')
+       const eTop=point(.54,.54,.78*side),eMid=point(.84,.12,.72*side),eLow=point(.66,-.44,.50*side)
+       // Outer sunlit coral/peach/terracotta facets
+       face(crown,shoulder,eTop,side>0?'#ffa360':'#e66c33')
+       face(shoulder,spine,eTop,side>0?'#ff924f':'#d95c29')
+       face(eTop,spine,eMid,side>0?'#f67b3c':'#cc4f24')
+       face(spine,tip,eMid,side>0?'#dc5929':'#f48342')
+       face(eMid,tip,eLow,side>0?'#ba441d':'#d85a2a')
+       face(tip,eLow,base,side>0?'#9e3718':'#be4820')
+       // Recessed warm mahogany inner husk cavity + golden rim catchlight
+       face(crown,eTop,innerMid,side>0?'#8d3319':'#6f2512')
+       face(innerMid,eTop,eMid,'#a23e1e')
+       face(innerMid,eMid,fold,side>0?'#7b2b15':'#93361a')
+       face(fold,eMid,eLow,'#b84d25')
+       face(fold,eLow,base,side>0?'#832f17':'#6c2411')
      }
    }
  }
+
+ // Six closed faceted ribbed lantern buds hanging along the outer canopy boughs (all y >= 16.0 m,
+ // >= 1.38 m clear of Wave 2 skylight-anchored lanterns and completely clear of Ravine Club).
+ for(const [x,y,z,s,angle] of [
+   [31.95,16.75,45.55,.30,.2],[32.85,16.35,43.45,.32,-.15],
+   [27.55,16.55,45.85,.34,.4],[28.85,16.45,43.75,.28,-.3],
+   [31.55,16.25,40.95,.27,.1],[28.95,16.30,40.85,.28,-.25]
+ ]){
+   const stem=[x,y+s*.88,z],bough=[x>30?32.45:27.65,17.45,z-.12]
+   beam(stem,bough,.028,'#8f4a22')
+   put('flute',x,y+s*.82,z,s*.22,s*.22,s*.22,'#884220',Math.PI,angle)
+   put('post',x,y+s*.90,z,s*.14,s*.045,s*.14,BRASS)
+   const top=[x,y+s*.78,z],bot=[x,y-s*.86,z]
+   const pt=(r,h,t)=>[x+s*r*cos(angle+t),y+s*h,z+s*r*sin(angle+t)]
+   const cols=['#f78d4e','#e46b31','#cb5224','#b3411b','#d85e2a','#f07c3d']
+   for(let k=0;k<6;k++){
+     const t0=k*tau/6,t1=(k+1)*tau/6
+     const u0=pt(.42,.36,t0),u1=pt(.42,.36,t1)
+     const m0=pt(.56,-.12,t0),m1=pt(.56,-.12,t1)
+     face(top,u0,u1,cols[k])
+     face(u0,m0,m1,cols[(k+1)%6]);face(u0,m1,u1,cols[k])
+     face(m0,bot,m1,cols[(k+2)%6])
+   }
+ }
+
  const geometry=new T.BufferGeometry()
  geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
  geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  geometry.computeVertexNormals()
- add('garden2',new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:.9})))
+ add('garden2',new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:.86})))
 
- // Fit lids and lift handles around the three existing garden kit cartons.
- const top=FY+1,x=30.453
- for(const z of [47.738,48.158,48.578]){
-   box(x,top+.348,z,.307,.106,.405,'#efa532')
-   box(x,top+.285,z,.31,.031,.407,'#55312a')
-   box(x,top+.282,z+.21,.078,.103,.022,'#ffe1a0')
-   put('stone',x,top+.277,z+.226,.018,.018,.012,'#815036')
-   for(const dir of [-1,1]){
-     box(x+dir*.083,top+.435,z,.032,.08,.047,'#653529')
-     box(x+dir*.155,top+.286,z,.018,.098,.061,BRASS)
-   }
-   box(x,top+.47,z,.193,.03,.047,'#57362d')
+ const glowGeo=new T.BufferGeometry()
+ glowGeo.setAttribute('position',new T.Float32BufferAttribute(glowPos,3))
+ glowGeo.setAttribute('color',new T.Float32BufferAttribute(glowCol,3))
+ add('garden2',new T.Mesh(glowGeo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})))
+
+ // --- Warm timber field-kit table joinery on A4/I (footprint strictly preserved: x 30.30..31.20, z 42.88..48.88) ---
+ const top=FY+1,tx=30.75
+ // Chamfered honey-oak tabletop border rails, lower walnut reveal & brass corner brackets.
+ for(const tz of [48.888,42.872]){
+   box(tx,top-.038,tz,.932,.064,.032,'#d49552')
+   box(tx,top-.003,tz,.936,.014,.036,'#ebba77')
+   box(tx,top-.078,tz,.89,.022,.024,'#603824')
  }
+ for(const sx of [30.292,31.208]){
+   box(sx,top-.038,45.88,.030,.064,6.02,'#c78846')
+   box(sx,top-.003,45.88,.034,.014,6.03,'#e4b16e')
+   box(sx,top-.078,45.88,.022,.022,5.96,'#603824')
+ }
+ // Lower shelf warm timber edge band along both sides and ends.
+ for(const tz of [48.83,42.93])box(tx,FY+.38,tz,.82,.042,.026,'#b3773f')
+ for(const sx of [30.35,31.15])box(sx,FY+.38,45.88,.026,.042,5.88,'#a36b38')
+ // Corner joinery: brass L-plates, tenon collars, angled oak knee braces & brass foot sabots.
+ for(const sx of [30.36,31.14]){
+   const dx=sx<tx?1:-1
+   for(const tz of [42.94,48.82]){
+     const dz=tz<45.88?1:-1
+     // Brass tabletop corner guard + dowel pins
+     box(sx-dx*.064,top-.036,tz-dz*.064,.055,.070,.055,BRASS)
+     put('post',sx-dx*.068,top-.025,tz-dz*.018,.009,.018,.009,'#ffe49e',0,0,Math.PI/2)
+     // Upper mortise collar & brass leg sabot at floor
+     box(sx,FY+.865,tz,.094,.045,.094,'#b97c43')
+     box(sx,FY+.38,tz,.094,.048,.094,'#a86d39')
+     box(sx,FY+.048,tz,.092,.092,.092,BRASS)
+     box(sx,FY+.008,tz,.098,.016,.098,'#6a4a24')
+     // Angled under-apron timber knee braces
+     beam([sx,FY+.73,tz],[sx+dx*.16,FY+.89,tz],.019,'#965e32')
+     beam([sx,FY+.73,tz],[sx,FY+.89,tz+dz*.18],.019,'#965e32')
+   }
+   // Mid-span timber support legs at z 45.88 under the 6 m table
+   box(sx,FY+.45,45.88,.076,.90,.076,'#9b6a5d')
+   box(sx,FY+.048,45.88,.090,.092,.090,BRASS)
+   box(sx,FY+.38,45.88,.092,.048,.092,'#a86d39')
+ }
+ // Subtle timber cross-stretchers & brass tie rod beneath the lower shelf at both ends.
+ for(const tz of [48.82,42.94]){
+   box(tx,FY+.22,tz,.72,.038,.044,'#a96f3b')
+   beam([30.38,FY+.185,tz],[31.12,FY+.185,tz],.010,BRASS)
+ }
+
+ // --- Richly detailed botanical field-kit cases (around the three garden kit cartons at x 30.453) ---
+ const x=30.453
+ for(const z of [47.738,48.158,48.578]){
+   // Warm amber-ochre lid, dark gasket seam & recessed cream inventory tag on top
+   box(x,top+.348,z,.307,.106,.405,'#efa532')
+   box(x,top+.398,z,.292,.014,.388,'#f8bd4f')
+   box(x,top+.285,z,.312,.031,.409,'#55312a')
+   box(x,top+.407,z,.105,.006,.135,'#f7ebd0')
+   box(x,top+.411,z,.042,.004,.048,'#548c4c')
+   // Sculpted brass clasp escutcheon, keyhole latch & toggle bar on the north face
+   box(x,top+.282,z+.21,.086,.108,.020,BRASS)
+   box(x,top+.284,z+.218,.066,.086,.014,'#ffe5aa')
+   put('stone',x,top+.280,z+.228,.018,.018,.012,'#6e3e26')
+   box(x,top+.326,z+.224,.044,.014,.012,'#c9912e')
+   // Saddle-leather harness straps wrapping lid & flanks + stitched tan stripe & brass buckles
+   for(const dz of [-.115,.115]){
+     box(x,top+.404,z+dz,.314,.012,.032,'#6c3822')
+     box(x,top+.409,z+dz,.308,.006,.014,'#9a5834')
+     for(const dir of [-1,1]){
+       box(x+dir*.156,top+.275,z+dz,.012,.255,.032,'#6c3822')
+       box(x+dir*.161,top+.285,z+dz,.014,.042,.042,BRASS)
+       box(x+dir*.164,top+.285,z+dz,.010,.020,.022,'#582f1e')
+     }
+   }
+   // Four brass corner bumper guards on lid corners
+   for(const dx of [-1,1])for(const dz of [-1,1])
+     box(x+dx*.148,top+.394,z+dz*.196,.028,.028,.028,BRASS)
+   // Contoured leather lift handle with brass D-ring anchor loops
+   for(const dir of [-1,1]){
+     box(x+dir*.085,top+.432,z,.028,.068,.044,'#5e3022')
+     box(x+dir*.085,top+.412,z,.038,.024,.054,BRASS)
+     box(x+dir*.156,top+.286,z,.018,.098,.056,BRASS)
+   }
+   box(x,top+.468,z,.198,.030,.044,'#552d20')
+   box(x,top+.476,z,.128,.018,.048,'#85482e')
+ }
+
+ // Sculpted multi-lobed alien botanical sprouts (used in the foreground tray and wall ledges).
  function sprout(u,h,v,r,color,beads){
    const p=(dx,dy)=>[u+dx*r,h+dy*r,v+dx*r*.38]
-   beam(p(0,0),p(0,.82),r*.125,color)
+   beam(p(0,0),p(0,.84),r*.13,color)
+   put('round',...p(0,.04),r*.18,r*.08,r*.18,'#6a4632')
    for(const d of [-1,0,1]){
-     const end=p(.43*d,d?.74:1)
-     beam(p(0,.32),p(.21*d,.65),r*.12,color)
-     beam(p(.21*d,.65),end,r*.12,color)
-     put('round',...end,r*.16,r*.16,r*.16,beads?BEAD[d+1]:color)
+     const end=p(.45*d,d?.76:1.02)
+     beam(p(0,.32),p(.22*d,.66),r*.125,color)
+     beam(p(.22*d,.66),end,r*.115,color)
+     put('round',...end,r*.165,r*.165,r*.165,beads?BEAD[d+1]:color)
+     if(!beads)put('seed',end[0],end[1]+r*.05,end[2],r*.07,r*.07,r*.07,'#ffe0a3')
    }
  }
- box(30.9,top+.017,48.655,.5,.034,.349,'#bb7862')
+ // Foreground botanical specimen tray (x 30.65..31.15, z 48.48..48.83): birch/sandstone rim, soil bed, pebbles & twin sprouts.
+ box(30.9,top+.017,48.655,.50,.034,.349,'#b5745b')
+ box(30.9,top+.034,48.655,.45,.008,.302,'#8d523e')
  for(const dir of [-1,1]){
-   box(30.9+dir*.24,top+.04,48.655,.024,.074,.356,'#ffdbac')
-   box(30.9,top+.04,48.655+dir*.166,.49,.074,.023,'#efb780')
-   sprout(30.9+dir*.105,top+.032,48.65,.142,dir>0?'#ed7343':'#9ead48',false)
+   box(30.9+dir*.24,top+.042,48.655,.026,.076,.358,'#fce0b6')
+   box(30.9,top+.042,48.655+dir*.168,.496,.076,.024,'#edb984')
+   box(30.9+dir*.24,top+.080,48.655,.028,.010,.360,'#fff0d4')
+   sprout(30.9+dir*.108,top+.035,48.652,.148,dir>0?'#ed7343':'#90a642',false)
  }
- // A narrow display ledge in front of the stone courses.
+ for(const [dx,dz,c] of [[-.15,.08,'#e6d4b3'],[.02,-.07,'#d7bc92'],[.16,.07,'#859a3e'],[-.04,.09,'#df7b4d']])
+   put('stone',30.9+dx,top+.044,48.655+dz,.024,.016,.022,c)
+
+ // --- Stocked botanical field-kit props on the open east half of the tabletop (x 30.70..31.10, z 47.36..48.44) ---
+ // 1. Accordion-folded botanical trail map with colored river, grove contours & brass compass star.
+ {
+   const mx=30.92,mz=48.14
+   box(mx-.072,top+.010,mz,.082,.008,.275,'#f4e5c0',0,.06,.05)
+   box(mx,top+.013,mz,.086,.008,.275,'#e7d2a3',0,.06,-.06)
+   box(mx+.074,top+.011,mz,.082,.008,.275,'#f1dfb5',0,.06,.04)
+   // Printed map markings: winding cobalt creek, sage orchard patches, coral camp mark & compass pin
+   beam([mx-.08,top+.018,mz-.09],[mx-.01,top+.020,mz-.02],.008,'#3a7fe0')
+   beam([mx-.01,top+.020,mz-.02],[mx+.06,top+.018,mz+.07],.008,'#3a7fe0')
+   box(mx+.055,top+.017,mz-.055,.055,.005,.065,'#68a852',0,.2,0)
+   box(mx-.055,top+.017,mz+.055,.048,.005,.055,'#88b84c',0,-.15,0)
+   put('tri',mx+.02,top+.019,mz+.015,.028,.024,.008,'#e06238',Math.PI/2,0,0)
+   put('post',mx-.07,top+.019,mz-.095,.016,.004,.016,BRASS)
+ }
+ // 2. Turned-walnut & brass botanical magnifying lens resting across the north-west map corner.
+ {
+   const lx=30.84,lz=48.32
+   put('band',lx,top+.026,lz,.062,.062,.16,BRASS,Math.PI/2)
+   put('post',lx,top+.022,lz,.056,.007,.056,'#c6f5ee',0,0,0,true)
+   beam([lx-.052,top+.022,lz+.038],[lx-.145,top+.020,lz+.105],.015,'#5a3120')
+   beam([lx-.046,top+.022,lz+.034],[lx-.070,top+.022,lz+.051],.019,BRASS)
+   put('seed',lx-.148,top+.020,lz+.108,.016,.016,.016,BRASS)
+ }
+ // 3. Oak field vial rack with three cork-stoppered botanical specimen vials.
+ {
+   const vx=30.97,vz=47.74
+   box(vx,top+.012,vz,.115,.022,.225,'#8b522e')
+   box(vx,top+.076,vz,.105,.014,.215,'#a6673d')
+   for(const dz of [-.098,.098])box(vx,top+.046,vz+dz,.095,.066,.018,'#784426')
+   for(const [i,c] of ['#ffb845','#ff7252','#6ad87b'].entries()){
+     const pz=vz+(i-1)*.062
+     put('post',vx,top+.068,pz,.020,.095,.020,'#bcece6')
+     put('seed',vx,top+.052,pz,.014,.024,.014,c,0,0,0,true)
+     put('post',vx,top+.122,pz,.016,.022,.016,'#c9935c')
+   }
+ }
+ // 4. Clothbound botanical field journal with brass corner clips, leather clasp & brass pencil.
+ {
+   const jx=30.80,jz=47.50
+   box(jx,top+.015,jz,.162,.028,.215,'#245847',0,.14,0)
+   box(jx+.005,top+.015,jz,.148,.020,.198,'#f5ebd0',0,.14,0)
+   box(jx+.076,top+.018,jz,.024,.014,.044,'#6c3822',0,.14,0)
+   box(jx+.084,top+.022,jz,.012,.012,.020,BRASS,0,.14,0)
+   box(jx-.068,top+.030,jz-.085,.026,.006,.026,BRASS,0,.14,0)
+   box(jx-.068,top+.030,jz+.085,.026,.006,.026,BRASS,0,.14,0)
+   beam([jx-.095,top+.010,jz-.07],[jx-.078,top+.010,jz+.08],.007,BRASS)
+ }
+ // 5. Open brass pocket specimen tin cradling a glowing seed kernel and tiny pressed leaves.
+ {
+   const tx2=31.02,tz2=47.44
+   box(tx2,top+.016,tz2,.118,.030,.128,BRASS,0,-.18,0)
+   box(tx2,top+.028,tz2,.102,.008,.112,'#1d4436',0,-.18,0)
+   box(tx2+.055,top+.066,tz2-.02,.010,.092,.124,'#c99733',0,-.18,-.38)
+   put('seed',tx2,top+.040,tz2,.022,.016,.026,'#ffe058',0,0,0,true)
+   for(const d of [-1,1])put('stone',tx2+d*.028,top+.036,tz2+.022,.022,.008,.014,'#8eb942',0,d*.6,0)
+ }
+
+ // --- Narrow botanical display ledges in front of the east stone courses ---
  for(const z of [40.13,42.17,46.61]){
-   box(34.46,FY+2.22,z,.48,.073,1.68,'#ecbd86')
+   box(34.46,FY+2.22,z,.48,.073,1.68,'#efca96')
+   box(34.44,FY+2.256,z,.50,.016,1.70,'#fae0b6')
+   box(34.48,FY+2.174,z,.42,.024,1.64,'#9e704b')
+   for(const dz of [-.66,0,.66]){
+     box(34.56,FY+2.10,z+dz,.28,.12,.09,'#c8ab83')
+     box(34.62,FY+2.01,z+dz,.18,.08,.08,'#a88a64')
+   }
    for(let j=0;j<3;j++){
      const v=z+(j-1)*.48
-     box(34.45,FY+2.35,v,.31,.19,.39,'#c66437')
-     box(34.45,FY+2.439,v,.34,.052,.418,'#ef8748')
-     if(j===1)scrollPlant(34.45,FY+2.45,v,.45,'#c2dc46','#8eb934',false,1.4)
-     else sprout(34.45,FY+2.45,v,.38,j?'#edb432':'#6abac9',true)
+     box(34.45,FY+2.272,v,.26,.032,.34,'#9d4a26')
+     box(34.45,FY+2.362,v,.31,.175,.39,'#c86538')
+     box(34.45,FY+2.452,v,.345,.048,.424,'#f18a4a')
+     box(34.45,FY+2.474,v,.28,.010,.36,'#4d2f20')
+     if(j===1)scrollPlant(34.45,FY+2.46,v,.46,'#c2dc46','#8eb934',false,1.4)
+     else sprout(34.45,FY+2.46,v,.38,j?'#edb432':'#6abac9',true)
    }
  }
+ // Framed blush-pink botanical relief tablet on the north ledge beside the foreground scroll plant (echoing 06.png).
+ {
+   const px=34.48,py=FY+2.54,pz=47.34
+   box(px,py,pz,.07,.44,.42,'#f2bab9',0,0,-.10)
+   box(px-.028,py,pz,.03,.34,.32,'#d48d92',0,0,-.10)
+   for(const dz of [-.075,.075])put('half',px-.042,py-.08,pz+dz,.14,.22,.03,'#fae0dc',0,Math.PI/2,0)
+ }
 }
+
 
 export default function build(){
  const {put,box,pad,beam,tube,sign,group}=ctx
@@ -191,31 +484,67 @@ export default function build(){
  // 1. STILLGROVE ATRIUM  (Studio 068, High Orchard A4: x 26–35.5, z 35–52, glass lantern x 26–33, z 37–47)
  // =====================================================================================
  // --- Landform: a pale stone wall curves along the east side behind the Ravine Club / garden-bench run (A4/W, x 34.55–35.15),
- // rising and dipping like the rim in the reference, with a rolled cap stone. Stone courses alternate in tone.
+ // rising and dipping like the rim in the reference, with stepped warm sandstone coping, course reveals and bay pilasters.
+ const wallHgt=k=>3.35+.38*sin(k*.45)+(k>15?-.2:0)
  for(let k=0;k<22;k++){
-   const z=37.6+k*.55,hgt=3.35+.38*sin(k*.45)+(k>15?-.2:0)
+   const z=37.6+k*.55,hgt=wallHgt(k)
    for(let c=0;c<5;c++){
      const y0=c*.74,top=Math.min(.74,hgt-y0);if(top<=.05)break
      blk(35.33,Y+y0,z+(c%2)*.28,.34,top,.56,STONE[(k+c)%4])
+     if(c>0&&y0<hgt-.08)blk(35.155,Y+y0-.012,z+.27,.036,.024,.56,'#9c7e5a')
    }
-   put('round',35.2,Y+hgt+.04,z+.27,.28,.12,.34,STONE[0])
+   // Stepped warm sandstone coping cornice (max top 15.95 m, cleanly clear of the Y+4.24 ceiling brass rail).
+   blk(35.22,Y+hgt-.03,z+.27,.40,.04,.56,'#9b7b57')
+   blk(35.18,Y+hgt+.01,z+.27,.48,.085,.56,'#ebddc2')
+   blk(35.24,Y+hgt+.095,z+.27,.32,.042,.56,'#f6ebd5')
  }
- // Stone shelving: two bays flank the Ravine Club panel. Pale ledges stand proud of the wall and hold boxed stock
- // (green cartons with orange facets, the reference packaging) under the downlights.
+ // Four stepped sandstone pilasters framing the shelving bays and cleanly flanking the Ravine Club panel (z 41.0..46.0).
+ for(const [pz,full] of [[37.75,true],[40.85,false],[46.25,false],[49.40,true]]){
+   const k=(pz-37.6)/.55,hgt=wallHgt(k),yBase=full?0:2.12,span=hgt-.28-yBase
+   if(full){
+     blk(35.10,Y,pz,.34,.22,.44,'#c9b18a')
+     blk(35.12,Y+.22,pz,.30,.08,.40,'#9d7e5a')
+   }
+   const segs=Math.max(2,Math.round(span/.55)),sh=span/segs
+   for(let s=0;s<segs;s++){
+     const sy=yBase+s*sh
+     blk(35.14,Y+sy,pz,.26,sh-.024,.36,STONE[s%2?1:0])
+     blk(35.12,Y+sy+sh-.024,pz,.28,.024,.37,'#9a7a56')
+   }
+   // Subtle recessed vertical flute on the aisle-facing face
+   blk(35.005,Y+yBase+.08,pz,.024,Math.max(.2,span-.16),.11,'#b89972')
+   // Three-tier stepped sandstone corbel capital + gleaming brass collar fillet
+   blk(35.12,Y+hgt-.28,pz,.30,.07,.40,'#d4be98')
+   blk(35.10,Y+hgt-.21,pz,.34,.026,.43,BRASS)
+   blk(35.09,Y+hgt-.184,pz,.36,.08,.46,'#e7d7b8')
+   blk(35.07,Y+hgt-.104,pz,.40,.08,.50,'#f2e6ce')
+ }
+ // Stone shelving: two bays flank the Ravine Club panel. Stepped sandstone ledges with corbels and brass fascia trim
+ // hold boxed stock (green cartons with orange facets, the reference packaging) under the downlights.
  for(const [z0,z1] of [[37.9,40.7],[46.4,49.3]])for(const [t,yy] of [[0,2.3],[1,2.95]]){
-   blk(34.85,Y+yy,(z0+z1)/2,.55,.1,z1-z0,STONE[1+t])
+   const zc=(z0+z1)/2,len=z1-z0
+   blk(34.85,Y+yy,zc,.55,.1,len,STONE[1+t])
+   blk(34.88,Y+yy-.03,zc,.48,.03,len-.04,'#967856')
+   blk(34.57,Y+yy+.032,zc,.024,.032,len,BRASS)
+   for(const cz of [z0+.18,zc,z1-.18]){
+     blk(34.96,Y+yy-.12,cz,.34,.09,.10,'#cdb58e')
+     blk(35.04,Y+yy-.20,cz,.20,.08,.09,'#ab8e68')
+   }
    for(let z=z0+.25;z<z1-.1;z+=.42){
      const j=Math.floor(z*3)
      blk(34.85,Y+yy+.1,z,.3,.26+.08*rnd(j),.3,j%3?LEAF:DKGREEN)
      put('tri',34.7,Y+yy+.24,z,.14,.12,.3,COPPER,0,0,0)
    }
  }
- // Ravine Club panel: stepped sandstone layers (burnt orange), a cobalt river falling down the wall into the pack run, pierced spires.
+ // Ravine Club panel: stepped sandstone layers (burnt orange) with recessed shadow fillets, a cobalt river falling down
+ // the wall into the pack run, and pierced spires.
  for(let j=0;j<4;j++){
    const z0=41.0+rnd(j+3)*.5,z1=46.0-rnd(j+9)*.5
    blk(34.86-j*.01,Y+2.25+j*.33,(z0+z1)/2,.3,.36,z1-z0,['#c0561f','#d9702a','#e88a3c','#c25a22'][j])
+   blk(34.84-j*.01,Y+2.23+j*.33,(z0+z1)/2,.31,.026,z1-z0+.02,'#7a3716')
  }
  sign('Ravine Club',34.69,Y+2.95,43.5,3.2,.5,'#7a3716',-Math.PI/2,'#ffd9a0')
+ for(const rz of [41.96,45.04])put('post',34.68,Y+2.95,rz,.032,.022,.032,BRASS,0,0,Math.PI/2)
  tube([[34.66,Y+3.5,44.9],[34.66,Y+3.1,44.4],[34.66,Y+2.65,44.9],[34.66,Y+2.2,44.2],[34.62,Y+2.12,43.6]],.045,'#2f7bff',false,true)
  for(const z of [41.5,42.4,45.6])put('spire',34.7,Y+3.78,z,.08,.34,.08,'#9a6a4a')
  // Ravine Club camp: orange canvas tent and a Canyon Daypack (#134 line) on a plinth, at the south end of the trail wall, beside the threshold.
@@ -228,8 +557,14 @@ export default function build(){
      box(x+side*r/2,Y+h/2,z,Math.hypot(r,h),.07,1.6,side<0?'#e5833a':'#bf5426',0,0,-side*Math.atan2(h,r))
      beam([x,Y+h,z+.77],[x+side*r,Y+.035,z+.77],.03,'#ffe6a6')
      put('round',x+side*.32,Y+.19,z+.18,.19,.13,.44,'#587049')
+     // Taut corner guy-ropes & wooden tent stakes
+     for(const dz of [-.72,.72]){
+       beam([x+side*r*.88,Y+.28,z+dz],[x+side*1.08,Y+.02,z+dz],.008,'#e8cfa0')
+       beam([x+side*1.09,Y,z+dz],[x+side*1.05,Y+.14,z+dz],.014,'#6e3d24')
+     }
    }
    beam([x,Y+h,z-.78],[x,Y+h,z+.78],.035,'#592c28')
+   for(const dz of [-.79,.79])put('seed',x,Y+h,z+dz,.045,.045,.045,BRASS)
    beam([x,Y+h,z+.38],[x,Y+1.13,z+.38],.014,BRASS)
    put('stone',x,Y+1.02,z+.38,.12,.18,.12,AMBER,0,0,0,true)
  }
@@ -289,13 +624,17 @@ export default function build(){
    lanterns.filter((_,i)=>i%2===1).forEach(([x,y,z,s],i)=>{
      put('post',x,19.78,z,.055,.04,.055,BRASS)
      beam([x,19.86,z],[x,y+s,z],.012,'#5a4a2a')
-     // Copper husks split to expose the same amber seed as the camp lantern.
-     put('stone',x,y-s*.25,z,s*.63,s*1.14,s*.63,'#ffbd58',0,i,0,true)
+     // Stepped brass finial + sculpted copper calyx collar + dual-tone luminous amber seed core.
+     put('seed',x,y+s*1.02,z,s*.14,s*.16,s*.14,BRASS)
      put('flute',x,y+s*.76,z,s*.63,s*.57,s*.63,'#8e4a28',0,i)
+     put('post',x,y+s*.52,z,s*.58,s*.09,s*.58,BRASS)
+     put('stone',x,y-s*.24,z,s*.62,s*1.12,s*.62,'#ffae2a',0,i,0,true)
+     put('seed',x,y-s*.20,z,s*.42,s*.82,s*.42,'#fff08c',0,0,0,true)
      for(let k=0;k<4;k++){
        const a=i+k*tau/4,dx=cos(a),dz=sin(a)
-       put('stone',x+dx*s*.67,y,z+dz*s*.67,s*.32,s*.94,s*.53,COPPER,0,a,.27)
-       put('seed',x+dx*s*.87,y-s*.76,z+dz*s*.87,.045,.078,.045,AMBER,0,0,0,true)
+       put('stone',x+dx*s*.67,y,z+dz*s*.67,s*.32,s*.94,s*.53,k%2?'#df6b35':'#c25326',0,a,.27)
+       beam([x+dx*s*.42,y+s*.52,z+dz*s*.42],[x+dx*s*.78,y-s*.48,z+dz*s*.78],.018,'#8c4220')
+       put('seed',x+dx*s*.87,y-s*.76,z+dz*s*.87,.045,.078,.045,'#ffe16b',0,0,0,true)
      }
    })
  }
@@ -337,8 +676,35 @@ export default function build(){
  for(const [x,z,s] of [[26.6,49.8,.7],[26.4,47.8,.5],[30.2,51.4,.5],[35.2,51.2,.6]]){
    put('stone',x,Y+s*.4,z,s*1.3,s*.8,s,STONE[3]);put('round',x,Y+s*.7,z,s*1.1,s*.35,s*.9,MOSS[0])
  }
- // Ground cover (layer 4): moss runs along the stone wall's base and the east aisle.
- for(let k=0;k<16;k++)put('round',33.75+rnd(k)*.5,Y+.03,38.2+k*.7,.22+.14*rnd(k+2),.05,.2,MOSS[k%3])
+ // Ground cover (layer 4): layered olive-lime stepping pads running along the east aisle + batched floor contact shadows & sun dapples.
+ {
+   const shadows=[
+     // Field-kit table (A4/I) soft belly AO + 6 leg contact shadows (4 corners + 2 mid-span)
+     [30.75,45.88,.64,3.18],
+     [30.36,48.82,.17,.17],[31.14,48.82,.17,.17],
+     [30.36,45.88,.16,.16],[31.14,45.88,.16,.16],
+     [30.36,42.94,.17,.17],[31.14,42.94,.17,.17],
+     // Atrium furniture & display plinths
+     [33.15,36.9,1.12,.96],[34.75,37.0,.56,.56],
+     [28.15,50.7,1.56,.95],[31.7,50.5,.96,.66],[34.0,50.5,.72,.56],
+     // East shelf base contact AO run
+     [34.48,39.5,.28,1.2],[34.48,41.5,.28,1.2],[34.48,43.5,.28,1.2],[34.48,45.5,.28,1.2],[34.48,47.5,.28,1.2]
+   ]
+   for(let k=0;k<16;k++){
+     const mx=33.75+rnd(k)*.5,mz=38.2+k*.7,rx=.22+.12*rnd(k+2),rz=.19+.06*rnd(k+5)
+     put('post',mx,Y+.018,mz,rx,.024,rz,'#506f27')
+     put('post',mx,Y+.036,mz,rx*.88,.020,rz*.88,MOSS[k%3])
+     put('post',mx,Y+.048,mz,rx*.68,.008,rz*.68,'#b3d650')
+     shadows.push([mx,mz,rx*1.28,rz*1.28])
+   }
+   addContactShadows(shadows)
+   // Soft diagonal skylight sun-dapple bars across the green atrium aisle (echoing 06.png).
+   addSunDapples([
+     [31.55,33.55,41.0,.56,.52],[31.45,33.60,42.5,.62,.54],[31.50,33.65,44.1,.60,.56],
+     [31.45,33.60,45.7,.64,.55],[31.55,33.55,47.3,.66,.54],[31.50,33.45,48.9,.68,.52],
+     [28.95,29.95,43.0,.52,.38],[28.90,29.95,45.4,.56,.40],[28.95,29.95,47.6,.54,.38]
+   ])
+ }
  // Brass floor inlay (§12 path layer, §2 reveal): a thin curved line leads from the threshold, round the island, to the north bay.
  tube([[26.1,Y+.03,40.8],[27.5,Y+.03,42.2],[29.0,Y+.03,41.6],[30.6,Y+.03,40.7],[32.4,Y+.03,41.8],[33.0,Y+.03,44.8],[32.7,Y+.03,48.2],[31.6,Y+.03,49.7]],.025,BRASS,false,true)
  // Brass-green hanging planter loops (canopy) tied to the lantern edge, plus the right-hand arrangement's potted looped plants on the wall ledges.

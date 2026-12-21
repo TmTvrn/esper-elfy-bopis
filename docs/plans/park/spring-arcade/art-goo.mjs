@@ -629,6 +629,209 @@ export default function build(){
       const [edx,,edz]=L(1.755,0,8.50)
       M(cube,amberDryM,edx,.041,edz,.026,.012,12.9)
     }
+
+    // 6. PASS 2 SLUICE DEPTH (0 extra draw calls — all instanced ctx.put):
+    //    - Industrial pipework: bolted brass/iron flanges, valve handwheels, pressure-gauge collars & ceiling lamp halos
+    //    - Layered bubbling green goo surface domes with specular lime/chartreuse caps & tank apron porthole polish
+    //    - Deeper wet-vs-dry contrast on Nightsilk trough (cyan-teal lip filament, sculpted obsidian wave sheen, weep collars)
+    //    - Crisp amber walkway curb framing & painted contact shadows along tank/plinth feet (strictly |x| >= 1.785)
+    {
+      const putL=(kind,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false)=>put(kind,...L(x,y,z),w,h,d,c,rx,ry,rz,lit)
+      const IRON_D=0x0d151f, IRON_M=0x1e2c3a, BRASS_B=0xf0b23c, BRASS_D=0xb87a2e, COP_HI=0xe86b24
+      const VAL_RED=0xd9482e, DIAL_CR=0xf5efd8, LAMP_LO=0xffd95c, LAMP_HI=0xfff0a0
+      const AO_SHAD=0x050a0e, AO_CURB=0x060d14, AMBER_HI=0xffcb45, AMBER_SD=0xe07a22
+
+      // 6a. Hero cut-pipe mouth hollow bolted copper-brass flange collar (2.54, 5.12, 5.79) & neck clamp collars
+      putL('band',2.54,5.12,5.83,.70,.70,3.4,IRON_D,0,0,0)
+      putL('band',2.54,5.12,5.71,.69,.69,2.8,COP_HI,0,0,0)
+      putL('band',2.54,5.12,5.70,.61,.61,2.6,COP_HI,0,0,0)
+      putL('band',2.54,5.12,5.69,.53,.53,2.2,BRASS_D,0,0,0)
+      putL('band',2.54,5.12,5.67,.47,.47,1.8,IRON_D,0,0,0)
+      for(let k=0;k<8;k++){
+        const a=k*PI/4+PI/8, bx=2.54+.63*cos(a), by=5.12+.63*sin(a)
+        putL('box',bx,by,5.70,.16,.16,.11,COP_HI,0,0,a)
+        putL('post',bx,by,5.63,.058,.085,.058,BRASS_B,PI/2)
+        putL('seed',bx,by,5.585,.030,.030,.016,0xffe89c,0,0,0,true)
+      }
+      for(const cz2 of [6.19,6.98]){
+        putL('band',2.54,5.12,cz2,.68,.68,3.2,IRON_M,0,0,0)
+        for(let k=0;k<6;k++){
+          const a=k*PI/3
+          putL('post',2.54+.72*cos(a),5.12+.72*sin(a),cz2,.032,.055,.032,BRASS_B,0,0,a-PI/2)
+        }
+      }
+
+      // 6b. Bolted flange collars on foreground arched pipe ribs & overhead side mains + ceiling bulkhead lamp halos
+      const ribs=[2.53,7.17,9.9,12.65,14.75,16.25,17.6]
+      ribs.forEach((rz,i)=>{
+        const r=.365-.018*i, ry=9.17-i*.72
+        // Warm luminous ceiling bulkhead lamp core + brass bezel ring
+        const lr=.27-i*.018
+        putL('post',0,ry-.745,rz,lr,.036,lr,LAMP_HI,0,0,0,true)
+        putL('band',0,ry-.728,rz,lr*1.12,lr*1.12,1.15,BRASS_D,PI/2)
+        if(i>4)return
+        // Bolted brass/iron elbow flanges at upper arch shoulders & lower side bends
+        for(const s of [-1,1]){
+          putL('band',s*1.27,ry-.39,rz,r+.098,r+.098,1.25,BRASS_D,0,s*.48,0)
+          putL('band',s*2.32,4.74,rz,r+.084,r+.084,1.2,IRON_M,PI/2-.35,0,s*.28)
+          for(let k=0;k<6;k++){
+            const a=k*PI/3, rad=r+.092
+            putL('seed',s*2.32+rad*cos(a)*.65,4.74+rad*sin(a)*.5,rz-rad*.72,.028,.028,.028,BRASS_B)
+          }
+        }
+      })
+      // Side pendant lamp luminous cores + overhead main pipe flange bolt studs
+      for(const s of [-1,1]){
+        for(let z=s<0?8:3;z<18;z+=2.5){
+          putL('post',s*3.86,3.505,z,.27,.028,.27,LAMP_LO,0,0,0,true)
+          putL('band',s*3.86,3.525,z,.35,.35,1.1,BRASS_D,PI/2)
+        }
+        for(const mx of [3.45,4.43]){
+          for(const mz of [2.57,6.17,10.17,13.57]){
+            putL('band',s*mx,4.68,mz,.475,.475,1.15,BRASS_D,0,0,0)
+            for(let k=0;k<6;k++){
+              const a=k*PI/3
+              putL('seed',s*mx+.47*cos(a),4.68+.47*sin(a),mz-.065,.026,.026,.026,BRASS_B)
+            }
+          }
+        }
+      }
+
+      // 6c. Industrial valve handwheels (instanced torus + 3 crossed spokes + brass hub) & brass pressure-gauge collars
+      const valveWheel=(vx,vy,vz,r,facing,col=VAL_RED)=>{
+        // facing: 'z' faces south, 'x' faces aisle east/west
+        const ry=facing==='x'?PI/2:0
+        putL('band',vx,vy,vz,r,r,1.55,col,0,ry,0)
+        putL('post',vx,vy,vz,r*.24,.09,r*.24,BRASS_B,facing==='z'?PI/2:0,0,facing==='x'?PI/2:0)
+        for(let k=0;k<3;k++){
+          const a=k*PI/3
+          if(facing==='z') putL('post',vx,vy,vz,.022,r*1.92,.022,IRON_M,0,0,a)
+          else putL('post',vx,vy,vz,.022,r*1.92,.022,IRON_M,a,0,0)
+        }
+        // Mounting stem back into pipe
+        if(facing==='z') putL('post',vx,vy,vz+.11,.045,.20,.045,IRON_D,PI/2)
+        else putL('post',vx+(vx>0?.11:-.11),vy,vz,.045,.20,.045,IRON_D,0,0,PI/2)
+      }
+      const gaugeCollar=(gx,gy,gz,r,facing)=>{
+        const ry=facing==='x'?PI/2:0
+        const rxC=facing==='z'?PI/2:0, rzC=facing==='x'?PI/2:0
+        const dn=facing==='z'?[0,0,-.042]:[gx>0?-.042:.042,0,0]
+        putL('post',gx,gy,gz,r*1.12,.068,r*1.12,IRON_D,rxC,0,rzC)
+        putL('band',gx+dn[0]*.7,gy,gz+dn[2]*.7,r*1.06,r*1.06,1.3,BRASS_B,0,ry,0)
+        putL('post',gx+dn[0],gy,gz+dn[2],r*.90,.018,r*.90,DIAL_CR,rxC,0,rzC,true)
+        // Red needle + brass center pin
+        putL('box',gx+dn[0]*1.28,gy+r*.22,gz+dn[2]*1.28,facing==='z'?.018:.012,r*.66,facing==='x'?.018:.012,0xd82820,0,0,facing==='z'?-.55:0,true)
+        putL('seed',gx+dn[0]*1.32,gy,gz+dn[2]*1.32,.022,.022,.022,BRASS_B)
+      }
+      // 5 hero valves: cut-pipe neck, copper return pipe, east & west mains, west tank lower feed manifold (all clear of dry lane)
+      valveWheel(1.88,5.12,6.45,.26,'x',VAL_RED)
+      valveWheel(2.14,3.76,7.45,.24,'x',COP_HI)
+      valveWheel(3.04,4.48,4.35,.26,'x',VAL_RED)
+      valveWheel(-3.04,4.48,8.45,.25,'x',COP_HI)
+      valveWheel(-2.14,.61,3.22,.135,'x',VAL_RED)
+      // 5 brass pressure gauges: cut-pipe collar, east main, copper return elbow, and 2 west tank stanchions (clear of Quiver Glop)
+      gaugeCollar(3.22,5.38,6.18,.18,'z')
+      gaugeCollar(3.45,4.16,3.45,.17,'z')
+      gaugeCollar(1.65,4.02,8.92,.16,'z')
+      gaugeCollar(-2.34,1.32,4.19,.13,'x')
+      gaugeCollar(-2.34,1.32,8.07,.13,'x')
+
+      // 6d. West green tank: layered bubbling goo surface domes with specular lime/chartreuse caps & tank apron portholes
+      // Top liquid surface bubbles (y 1.338), strictly skipping Quiver Glop plinth footprint (z 11.95..13.60)
+      for(let i=0;i<34;i++){
+        const bz=2.45+i*.445
+        if(bz>11.95&&bz<13.60)continue
+        const bx=-2.48-.88*((Math.sin(i*2.37)+1)*.5)
+        const br=.105+.155*(Math.sin(i*4.13)**2)*(bz<10.5?1.12:.85)
+        const bh=br*(.78+.22*(i%3)/2)
+        // Base emerald meniscus collar -> buoyant glowing dome -> offset cream-lime specular highlight cap
+        putL('band',bx,1.344,bz,br*1.04,br*1.04,.85,0x2f9418,PI/2)
+        putL('dome',bx,1.338,bz,br,bh,br,i%3?0x9ef51c:0xc8ff2c,0,0,0,true)
+        putL('seed',bx+br*.30,1.338+bh*.68,bz-br*.26,br*.34,br*.14,br*.24,0xfbffae,0,.35,-.45,true)
+      }
+      // Foreground bay glass-behind bubbles + stanchion copper-orange corner bolts + glowing lower apron porthole frames
+      for(let i=0;i<=8;i++){
+        const rz=2.25+1.94*i
+        // Bold orange-copper corner rivet bolts at top & knee of each angled tank stanchion (echoing 02.png struts)
+        putL('post',-2.44,1.56,rz,.068,.06,.068,COP_HI,0,0,PI/2)
+        putL('seed',-2.405,1.56,rz,.036,.036,.036,0xffc966,0,0,0,true)
+        putL('post',-2.165,.57,rz,.062,.06,.062,COP_HI,0,0,PI/2)
+        putL('seed',-2.132,.57,rz,.034,.034,.034,0xffc966,0,0,0,true)
+        if(i===8)continue
+        // Lower tank apron beveled copper-orange porthole lamp bezel & bright glowing warm-gold core
+        const lz=rz+.90
+        putL('box',-2.086,.34,lz,.032,.36,.44,0xc85528)
+        putL('box',-2.074,.34,lz,.024,.30,.38,IRON_D)
+        putL('seed',-2.068,.34,lz,.028,.135,.27,0xffe46e,0,0,0,true)
+        putL('box',-2.050,.34,lz,.024,.31,.034,IRON_D)
+        // Larger translucent-look lime domes visible behind the front tank window (skip Quiver Glop sign zone z 12.15..13.35)
+        for(let j=0;j<3;j++){
+          const tz=rz+.38+j*.56
+          if(tz>12.15&&tz<13.35)continue
+          const r=(i<4?.16:.12)+.065*(Math.sin(i*3.1+j*2.2)**2)
+          const h=.78+.28*(Math.sin(i*1.7+j*2.9)**2)
+          putL('dome',-2.25,h,tz,r*.88,r*.44,r*.88,0x49b814,0,0,-PI/2)
+          putL('dome',-2.235,h+.01,tz,r*.80,r*.41,r*.80,j%2?0xb8f81e:0x8ee616,0,0,-PI/2,true)
+          putL('seed',-2.165,h+r*.36,tz-r*.22,.022,r*.24,r*.30,0xfcffb6,0,0,0,true)
+        }
+      }
+
+      // 6e. Nightsilk trough wet-vs-dry contrast: electric cyan-teal specular lip filament, sculpted obsidian wave sheen & weep collars
+      for(const [z0,z1] of [[2.32,3.82],[4.78,9.42],[10.38,13.12],[14.08,15.20]]){
+        putL('box',2.348,.456,(z0+z1)/2,.018,.012,z1-z0,0x3feae0,0,0,0,true)
+        putL('box',3.552,.454,(z0+z1)/2,.014,.010,z1-z0,0x278a8c,0,0,0,true)
+      }
+      // Sculpted obsidian-slate specular wave crests along the rolling black mounds (breaks up dark mass in daytime)
+      for(let i=0;i<24;i++){
+        const wz=2.65+i*.52, wx=2.95+.10*sin(i*1.9)
+        if((wz>3.8&&wz<4.8)||(wz>9.4&&wz<10.4)||(wz>13.1&&wz<14.1))continue
+        putL('seed',wx-.16,.485,wz,.14,.016,.075,0x365566,0,.22,0)
+        if(i%3===0) putL('seed',wx-.22,.494,wz-.04,.07,.008,.032,0x86f2ea,0,.25,0,true)
+      }
+      // Overhead black-weep chrome drip collars & crisp vertical specular catchlight threads on the hanging black droplets
+      for(const [wx,wz,hang] of [[3.45,2.9,2.6],[3.45,5.0,3.1],[3.45,8.1,2.3],[3.45,11.4,3.4],[3.45,12.6,2.0],[3.45,14.8,2.8]]){
+        putL('post',wx,4.28,wz,.26,.05,.26,IRON_D)
+        putL('band',wx,4.265,wz,.27,.27,1.25,0xc8dce2,PI/2)
+        // Thin vertical specular chrome ribbon along the hanging black strand & crisp glint on falling drop
+        const mid=(4.12+hang)/2, len=Math.max(.35,4.08-hang)
+        putL('box',wx-.052,mid,wz-.035,.014,len*.72,.014,0x8aaab8)
+        const fall=hang-.55-.15*sin(wz)
+        putL('seed',wx-.022,fall+.028,wz-.048,.018,.044,.014,0xe8fcff,0,0,0,true)
+      }
+
+      // 6f. Deepened dry amber grating walkway framing & painted tank/plinth contact shadows (STRICTLY |x| >= 1.785, zero encroachment on |x| < 1.775)
+      // Recessed dark-navy curb shadow channels under/between the amber dash blocks
+      putL('box',-1.86,.0365,10.0,.145,.006,15.9,AO_CURB)
+      putL('box',1.86,.0365,8.50,.145,.006,12.9,AO_CURB)
+      // Dark seam grooves separating amber rail from N14 brass drain-lip rails (|x| = 1.985)
+      putL('box',-1.985,.037,10.0,.040,.008,15.9,AO_SHAD)
+      putL('box',1.985,.037,8.30,.040,.008,12.5,AO_SHAD)
+      // Luminous warm-amber top specular caps & orange chamfer edges on every curb dash block (west i=0..19, east i=0..15)
+      for(let i=0;i<20;i++){
+        const dz=2.45+i*.79
+        putL('box',-1.84,.052,dz,.088,.005,.36,AMBER_HI,0,0,0,true)
+        putL('box',-1.895,.044,dz,.018,.014,.37,AMBER_SD)
+        if(dz<=14.4){
+          putL('box',1.84,.052,dz,.088,.005,.36,AMBER_HI,0,0,0,true)
+          putL('box',1.895,.044,dz,.018,.014,.37,AMBER_SD)
+        }
+      }
+      // Bolted brass rivets along both N14 brass drain-lip rails (|x| = 2.045)
+      for(let z=2.35;z<=17.65;z+=1.2){
+        putL('post',-2.045,.058,z,.018,.010,.018,BRASS_B)
+        if(z<=14.35) putL('post',2.045,.058,z,.018,.010,.018,BRASS_B)
+      }
+      // Painted ambient-occlusion contact shadow strips strictly OUTSIDE brass drain-lips (|x| > 2.07)
+      // West tank foot contact shadow + subtle wet-emerald edge sheen tucked west of the -2.045 brass drain-lip
+      putL('box',-2.115,.006,10.0,.090,.008,15.9,AO_SHAD)
+      for(let i=0;i<8;i++){
+        const sz=2.65+i*1.94
+        putL('box',-2.095,.012,sz,.022,.006,.48,0x217a36)
+      }
+      // East Nightsilk plinth foot contact shadow + round sump base contact shadow ring (all x >= 2.03)
+      putL('box',2.275,.006,8.40,.060,.008,12.3,AO_SHAD)
+      putL('post',2.93,.005,16.3,.90,.008,.90,AO_SHAD)
+    }
   }
   // Night: teal curb edges along the black goo trough, plus subtle night-readability eye/constellation glints and local accents.
   {
@@ -938,6 +1141,7 @@ export default function build(){
 function gloxnor(group){
   const pos=[],rgb=[]
   const plum=0x8a438a, bruise=0x542754, shadow=0x331b39, lime=0xd4ff08, acid=0xb5ea08, gold=0xffb541
+  const lav=0xb862be, deep=0x230d29, ivory=0xfff0aa, limeHi=0xf3ff8e, emDeep=0x329e1c
   // Sections run down, toward the viewer, or across the room. The last
   // two dimensions are radii in the section plane.
   function shell(rows,axis='y',n=8){
@@ -960,16 +1164,26 @@ function gloxnor(group){
   }
   const part=(shape,x,y,z,w,h,d,c,roll=0,lit=false)=>ctx.put(shape,...L(x,y,z),w,h,d,c,0,0,roll,lit)
   const lump=(...args)=>part('round',...args)
+  // Translucent-look lime drip bead with a bright specular catchlight pip at the teardrop crown.
+  const beadPip=(x,y,z,r)=>{
+    part('seed',x,y,z,r*.88,r*1.28,r*.88,0xdcff30,0,true)
+    part('seed',x-.02,y+r*.32,z-r*.72,r*.34,r*.44,r*.24,0xfcffc6,0,true)
+  }
   function leak(x,y,z,h,r){
     const end=y-h
     shell([[x,y,z,r*1.8,r],[x,y-h*.19,z,r*.64,r*.55,lime],
       [x,end+r*1.4,z,r*.33,r*.32,acid],[x,end+r*.65,z,r*.7,r*.68,lime],
       [x,end+r*.23,z,r*.53,r*.51,lime],[x,end,z,0,0,acid]],'y',7)
+    // Specular translucent-lime catchlight on the terminal hanging bead
+    part('seed',x-.018,end+r*.62,z-r*.62,r*.28,r*.42,r*.20,0xfbffbe,0,true)
   }
   // Arch of the forearm and broad heel of the palm.
   shell([[-3.6,3.23,8.15,.94,1.2],[-2.65,3.39,8.05,1.27,1.46,bruise],
     [-2.04,3.9,7.65,1.06,1.24,plum],[-1.33,4.24,7.02,.87,1.1,bruise],
     [-.75,4.68,6.43,.76,1.05,plum],[.18,4.82,5.96,.6,.71,bruise]],'x')
+  // Dorsal forearm & palm facet highlight ridge (gives angular low-poly bevel catchlight against dark ceiling)
+  shell([[-2.4,4.28,7.65,.22,.28],[-1.65,4.68,7.08,.30,.36,lav],
+    [-.88,5.12,6.45,.28,.34,lav],[.12,5.32,5.75,.55,.22,plum],[.18,5.16,5.12,.68,.16,lav]],'z',6)
   shell([[.04,4.81,6.55,.4,.4],[.08,4.84,6,1.17,.81,bruise],
     [.18,4.8,5.45,1.47,.85,shadow],[.17,4.72,5.03,1.25,.68,bruise],
     [.18,4.7,4.82,.76,.36,shadow]],'z')
@@ -979,10 +1193,19 @@ function gloxnor(group){
       [x,4.47,z+.31,.42,.59,shadow],[x,4.32,z-.05,.4,.54,plum],
       [x,4.25,z-.28,.33,.37,bruise],[x,4.22,z-.37,.16,.17,shadow],
       [x,4.21,z-.38,0,0,shadow]],'z')
+    // Independent sculpted dorsal knuckle crest caps (bright lavender bevel) & dark cuticle cuff around each claw root
+    shell([[root,5.10,5.55,.18,.12],[x,4.96,z+.24,.24,.15,lav],
+      [x,4.78,z-.04,.22,.14,lav],[x,4.55,z-.27,.15,.10,plum]],'z',5)
+    shell([[x,y+.18,z-.18,.23,.21],[x,y+.07,z-.26,.25,.22,deep],[x,y-.02,z-.29,.18,.16,deep]],'y',6)
+    // Faceted amber-gold claw + sharp cream-ivory front highlight rib (keeps tip >= 3.50m above dry lane)
     shell([[x,y+.16,z-.16,.11,.105],[x,y+.015,z-.307,.232,.198,gold],
       [x+.01,y-.21,z-.246,.134,.142,gold],[x-.04,y-.51,z-.066,0,0,0xee9832]],'y',6)
+    shell([[x-.03,y+.03,z-.37,.055,.042],[x-.02,y-.18,z-.31,.045,.036,ivory],
+      [x-.04,y-.48,z-.09,0,0,0xffd66b]],'y',4)
     if(i===3)continue
-    // Two stretched membranes meet at a pendant tear over the lane.
+    // Dark inter-knuckle shadow seam between adjacent fingers so each knuckle reads independently
+    shell([[x+.405,4.72,z+.35,.065,.18],[x+.405,4.54,z+.02,.058,.16,deep],[x+.405,4.40,z-.22,.042,.11,deep]],'z',4)
+    // Two stretched membranes meet at a pendant tear over the lane, plus a bright translucent chartreuse specular thread.
     for(const offset of [0,.15]){
       const bridge=[]
       for(let j=0;j<=6;j++){
@@ -992,39 +1215,78 @@ function gloxnor(group){
       }
       shell(bridge,'x',5)
     }
-    leak(x+.405,4.04,z+.09,.41+i*.098,.081)
+    const thread=[]
+    for(let j=0;j<=6;j++){
+      const t=j/6,bow=4*t*(1-t)
+      thread.push([x+.69*t+.06,4.20-.23*bow,z-.025+t*.12,.028-.012*bow,.018,limeHi])
+    }
+    shell(thread,'x',4)
+    const dropLen=.41+i*.098
+    leak(x+.405,4.04,z+.09,dropLen,.081)
+    // Translucent-look mid-drip & terminal lime beads (all >= 3.44m, well clear of 3.4m dry-lane limit)
+    beadPip(x+.405,4.04-dropLen*.48,z+.04,.044)
   }
+  // Overhead thumb: knuckle bevel highlight, dark cuticle collar & ivory front claw facet (keeps y >= 3.47m, clear of teeth)
   shell([[-.75,4.75,6,.36,.41],[-1.22,4.47,5.91,.41,.39,plum],
     [-1.49,4.12,5.38,.31,.33,bruise],[-1.55,3.77,5.14,.22,.24,shadow]])
+  shell([[-1.12,4.72,5.88,.17,.14],[-1.42,4.35,5.36,.16,.13,lav],[-1.52,3.98,5.10,.12,.10,plum]],'z',5)
+  shell([[-1.55,3.86,5.14,.21,.22],[-1.58,3.75,5.16,.19,.20,deep]],'y',6)
   shell([[-1.55,3.82,5.14,.19,.22],[-1.62,3.58,5.19,.095,.11,gold],[-1.57,3.47,5.36,0,0,gold]])
+  shell([[-1.57,3.78,5.02,.042,.032],[-1.63,3.57,5.10,.034,.026,ivory],[-1.58,3.48,5.28,0,0,0xffd66b]],'y',4)
   leak(-1.38,4.3,5.04,.71,.089)
+  beadPip(-1.38,3.88,4.99,.046)
   // The face tilts toward the aisle. Deep sockets frame a pair of hot slits.
   lump(-4.25,3.06,7.71,1.57,1.47,1.39,0xa74e9f)
   lump(-2.915,2.956,5.68,.897,.412,.276,0x290e2a,.07)
   lump(-2.918,2.691,5.64,.86,.217,.296,0x83407e,.08)
+  // Crisp faceted lower-jaw chin bevel framing the grin cleanly without touching the upper teeth
+  shell([[-3.46,2.66,5.64,.12,.14],[-3.12,2.56,5.48,.16,.14,bruise],
+    [-2.74,2.58,5.46,.16,.14,plum],[-2.36,2.72,5.62,.12,.12,bruise]],'x',5)
   for(const s of [-1,1]){
     const x=-3.3+s*.48
-    lump(x,3.77,6.24,.52,.307,.24,0x200d22,s*.42)
-    lump(x,3.76,6.025,.304,.144,.095,0xff720d,s*.41,true)
-    lump(x-.05*s,3.72,5.954,.087,.086,.038,0xffbc32,0,true)
+    // Deep recessed socket + sharp overhanging faceted V-brow armor ridge (bright lavender top bevel + dark overhang shadow)
+    lump(x,3.77,6.24,.52,.307,.24,0x16071a,s*.42)
+    // 3-layer blazing hot eyes (fiery orange-red rim -> bright tangerine iris -> hot golden-white inner slit glint)
+    lump(x,3.76,6.025,.314,.148,.095,0xff5508,s*.41,true)
+    lump(x-.02*s,3.75,5.975,.195,.098,.062,0xff9816,s*.41,true)
+    lump(x-.05*s,3.72,5.944,.082,.072,.034,0xfff38a,0,true)
     lump(x,4.07,6.11,.664,.274,.37,0xb958b6,s*.46)
+    shell([[-3.3+s*.14,3.96,5.98,.11,.08],[-3.3+s*.50,4.16,5.94,.18,.12,lav],
+      [-3.3+s*.88,4.31,6.12,.16,.11,0xc972c8],[-3.3+s*1.04,4.18,6.32,.10,.08,plum]],'x',5)
+    shell([[-3.3+s*.18,3.88,5.96,.08,.05],[-3.3+s*.52,3.98,5.93,.12,.06,deep],
+      [-3.3+s*.84,4.08,6.08,.09,.05,deep]],'x',4)
+    // Sculpted cheekbone bevels flanking the grin
     lump(-3.31+s*.88,3.39,6.4,.35,.44,.33,0x944098,-s*.39)
+    part('stone',-3.30+s*.92,3.44,6.14,.24,.30,.20,0xa952ab,-s*.35)
+    // Upper teeth: preserve Astra's exact 6ee37c49 positions + sharp ivory front specular catchlight ridge on each fang
     for(let i=0;i<4;i++){
       const t=.096+i*.176,tx=-2.82+t*s,ty=3.037+.355*t*t+.032*s
       shell([[tx,ty+.082,5.337,.074,.046],[tx,ty,5.266,.103,.076,0xffe08c],
         [tx-.029,ty-.183-.054*(i%2),5.238,.064,.052,0xffcf6b],
         [tx-.052,ty-.324-.047*(i%2),5.254,0,0,gold]],'y',5)
+      shell([[tx,ty+.01,5.205,.034,.022],[tx-.024,ty-.16-.048*(i%2),5.188,.026,.018,0xfff6c8],
+        [tx-.048,ty-.30-.042*(i%2),5.224,0,0,ivory]],'y',4)
+    }
+    // Layered interlocking lower-jaw teeth seated in the gaps between upper fangs (slightly recessed in z so upper teeth stay crisp in front)
+    for(let i=0;i<3;i++){
+      const t=.184+i*.176,tx=-2.82+t*s,by=2.665+.29*t*t+.024*s,th=.20+.045*(i%2)
+      shell([[tx,by-.03,5.395,.058,.044],[tx,by+.02,5.365,.074,.054,0xdba748],
+        [tx+.012,by+th*.62,5.348,.044,.036,0xf2d47c],[tx+.018,by+th,5.352,0,0,ivory]],'y',5)
     }
   }
+  // Sculpted nasal bridge ridge & flared dark nostrils
   lump(-3.3,3.56,6.035,.3,.197,.206,0x622659)
-  for(const s of [-1,1])lump(-3.3+.113*s,3.53,5.857,.058,.071,.047,0x170b23,s*.5)
+  part('stone',-3.3,3.68,5.96,.14,.16,.12,0x8c3f8a)
+  for(const s of [-1,1])lump(-3.3+.113*s,3.53,5.857,.058,.071,.047,0x14081f,s*.5)
   shell([[-3.28,4.86,7.05,.19,.05],[-3.35,4.7,6.51,.35,.092,lime],
     [-3.31,4.45,6.04,.23,.067,acid],[-3.38,4.04,5.83,.082,.066,lime]],'z')
   leak(-3.38,4.11,5.83,.28,.066)
   lump(-2.65,2.592,5.354,.401,.067,.125,acid,.07,true)
   leak(-2.782,2.637,5.324,1.044,.081)
   leak(-2.479,2.632,5.342,.594,.076)
-  // Weight on the rail, with the flood splitting over individual knuckles.
+  beadPip(-2.782,2.10,5.28,.044)
+  beadPip(-2.479,2.24,5.30,.040)
+  // Weight on the rail, with the flood splitting over individual knuckles (flush bevels stay strictly below grin sightline).
   shell([[-4.61,3.34,7.04,.841,.853],[-4.34,2.77,6.36,.809,.707,plum],
     [-3.92,2.169,5.57,.844,.602,bruise],[-3.541,2.031,4.93,.756,.473,plum],
     [-3.48,1.89,4.72,.67,.351,shadow]],'z')
@@ -1032,17 +1294,30 @@ function gloxnor(group){
     const x=-3.926+.362*i
     shell([[x,2.41,4.99,.14,.19],[x+.03,2.26,4.78,.25,.36,plum],
       [x+.09,2.01,4.61,.236,.302,bruise],[x+.12,1.61,4.56,.19,.21,shadow]])
+    // Flush lavender dorsal knuckle bevel + dark inter-finger shadow crevice for clean 4-knuckle read
+    shell([[x+.01,2.39,4.88,.11,.08],[x+.04,2.24,4.66,.13,.09,lav],[x+.08,1.98,4.50,.10,.07,plum]],'z',5)
+    if(i<3) shell([[x+.19,2.24,4.76,.042,.12],[x+.23,1.98,4.58,.040,.11,deep],[x+.26,1.66,4.54,.034,.08,deep]],'y',4)
     shell([[x-.924,3.75,6.92,.165,.12],[x-.93,3.422,6.47,.191,.085,lime],
       [x-.425,2.627,5.54,.106,.088,acid],[x-.114,2.51,4.94,.166,.059,lime],
       [x-.074,2.21,4.49,.075,.085,acid],[x-.032,1.65,4.44,.054,.052,lime]],'z',6)
+    part('seed',x-.07,2.18,4.40,.028,.075,.022,0xf6ff9e,0,true)
   }
-  // Return spout, with a bright crest and a deep copper catch pan.
+  // Return spout, with a bright multi-tone specular crest and a deep copper catch pan.
   shell([[2.54,4.96,5.72,.38,.23],[2.53,4.92,5.19,.443,.29,acid],
     [2.52,4.69,4.65,.434,.284,lime],[2.51,4.39,4.37,.373,.211,lime],
     [2.5,3.83,4.31,.364,.134,acid]],'z',10)
+  // Glossy chartreuse-white outer specular ribbon & deep emerald inner-curve shadow band on the pouring waterfall
+  shell([[2.46,5.08,5.68,.11,.05],[2.45,5.05,5.12,.14,.06,limeHi],
+    [2.44,4.79,4.54,.13,.06,0xf8ffb6],[2.43,4.42,4.24,.10,.05,limeHi],
+    [2.42,3.86,4.19,.09,.04,lime]],'z',5)
+  shell([[2.62,4.82,5.68,.12,.06],[2.60,4.75,5.20,.14,.07,emDeep],
+    [2.58,4.50,4.72,.13,.06,emDeep],[2.56,3.86,4.42,.11,.05,emDeep]],'z',5)
   shell([[2.54,3.84,4.78,.69,.69],[2.54,3.68,4.78,.71,.71,0xf46a23],
     [2.54,3.49,4.78,.381,.381,0x983221],[2.54,3.49,4.78,0,0,0x76221b]],'y',12)
+  // Crisp beveled copper catch-pan lip highlight + glowing pooled lime top meniscus
+  shell([[2.54,3.86,4.78,.73,.73],[2.54,3.79,4.78,.75,.75,0xff8b38],[2.54,3.74,4.78,.72,.72,0xc84b1e]],'y',12)
   leak(2.37,3.87,4.103,.448,.079)
+  beadPip(2.37,3.62,4.07,.044)
   for(let i=0;i<11;i++){
     const z=4.31+i*1.18
     shell([[-2.69,1.63,z,.062,.24],[-2.46,1.681,z,.073,.196,lime],
@@ -1058,23 +1333,28 @@ function gloxnor(group){
       lump(-2.137,h+r*.47,t-r*.16,.024,r*.22,r*.29,0xfaff94,0,true)
     }
   }
-  // Wall stock sits between Nightsilk and Galltank, clear of the existing display.
+  // Wall stock sits between Nightsilk and Galltank, clear of the existing display (exact stock counts preserved).
   for(const z of [5.02,6.59]){
     part('box',5.683,1.134,z,.17,2.27,1.56,0x63232f)
     part('box',5.423,.42,z,.76,.84,1.56,0xbb4732)
+    // Painted floor contact shadow strip beneath shelf plinth (x 5.00..5.78, far east of dry walkway)
+    part('box',5.38,.006,z,.82,.010,1.60,0x060b10)
     for(const y of [.84,1.49,2.18]){
       part('box',5.382,y,z,.754,.093,1.56,0xf39249)
+      part('box',5.382,y-.052,z,.72,.018,1.52,0x521c26)
       if(y>2)continue
       for(let j=0;j<3;j++){
         const t=z+(j-1)*.471,h=y+.251,c=[0xff971b,0x33ed9a,0xe842cd][j]
         if(z<6&&y<1&&j<2){
           part('box',5.33,y+.127,t,.45,.159,.46,0xfbaf23)
           part('box',5.33,y+.211,t,.38,.016,.39,0x985524)
+          part('box',5.33,y+.145,t,.40,.13,.026,0xe09618)
           continue
         }
         lump(5.282,h,t,.19,.208,.201,c)
         for(const s of [-1,1]){
           lump(5.15,h+.039,t-.079+s*.064,.039,.042,.039,0x28112a)
+          part('seed',5.112,h+.052,t-.085+s*.064,.012,.014,.012,0xffffff,0,true)
           lump(5.292,h+.201,t+.092*s,.031,.102,.031,c)
           lump(5.292,h+.285,t+.092*s,.053,.056,.053,c)
           lump(5.221,h-.127,t+.152*s,.085,.084,.075,c)

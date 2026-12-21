@@ -988,9 +988,26 @@ export function spring(){
  const {put,group,beam,box,tube}=ctx
  group('spring')
  const p=(a,r,y)=>[r*cos(a),y,28+r*sin(a)]
- for(let i=0;i<5;i++)put('post',0,i*.17,28,10.6-i*.48,.19,10.6-i*.48,[C[1],C[6],'#277f96',C[5],'#21888d'][i])
+ // Stepped jade-teal plinth with painted ambient-occlusion shadow recesses under each tier lip,
+ // warm brass base kerb, and luminous water-ripple rings on the pool deck.
+ put('post',0,.03,28,10.78,.06,10.78,'#d4973a')
+ const tiers=[
+   [10.60,.19,'#1a606c','#113e48'],
+   [10.12,.19,'#1f747f','#134954'],
+   [9.64,.19,'#268a91','#15545f'],
+   [9.16,.19,'#2ea0a1','#18616b'],
+   [8.68,.19,'#34b0ab',null],
+ ]
+ for(let i=0;i<tiers.length;i++){
+   const [rad,h,col,ao]=tiers[i], y=i*.17
+   put('post',0,y,28,rad,h,rad,col)
+   if(ao)put('post',0,y+.088,28,rad-.22,.024,rad-.22,ao)
+ }
+ put('post',0,.782,28,8.12,.018,8.12,'#1e7c85')
+ for(const [rr,col,lit] of [[8.42,'#d99d3e',false],[7.55,'#5de5d5',true],[5.65,'#45cbbd',false],[3.45,'#5de5d5',true]])
+   put('band',0,.798,28,rr,rr,.55,col,Math.PI/2,0,0,lit)
  // Draw the true helix between slope changes; flat landings align with three plates.
- let geometry=[],glass=[],previous
+ let geometry=[],soffit=[],glass=[],previous,midPrev
  const path=[]
  for(let n=0;n<20;n++){
    const runs=[[0,.925],[.925,8.275],[8.275,9.2]]
@@ -1002,15 +1019,39 @@ export function spring(){
         let inner=p(t,11.1,y),outer=p(t,13.9,y),q=p(t,11.17,y+1.05),r=p(t,13.83,y+1.05)
         if(previous){
            let [u,v,h,k]=previous
-           for(let b of [[u,v,outer],[u,outer,inner]])for(let a of b)(sin(t)<-.73?glass:geometry).push(...V(...a).toArray())
+           const clear=sin(t)<-.73
+           for(let b of [[u,v,outer],[u,outer,inner]])for(let a of b)(clear?glass:geometry).push(...V(...a).toArray())
            // Over the south glass the inner edge is a clear laminated fin and glass guard, so
            // standing guests west of centre keep both Tidekeeper highlights (eyes.tsv).
-           const clear=sin(t)<-.73
-           if(clear)for(let a of [u,inner,q,u,q,h])glass.push(...V(...a).toArray())
-           else beam(u,inner,.15,C[1])
-           beam(v,outer,.15,C[1])
-           beam(h,q,.045,C[3]);beam(k,r,.045,C[3])   // inner rail pale like the outer: lit orange sat exactly at cart eye (1.03 m) and slashed every ramp view (C12)
-           if(i%3===0){if(!clear)beam(inner,q,.031,C[1]);beam(outer,r,.031,C[1])}
+           if(clear){
+             for(let a of [u,inner,q,u,q,h])glass.push(...V(...a).toArray())
+             midPrev=null
+           }else{
+             // Deep twilight-plum soffit and fascia apron visible from the Spring floor below.
+             const u0=[u[0],u[1]-.09,u[2]],v0=[v[0],v[1]-.09,v[2]],in0=[inner[0],inner[1]-.09,inner[2]],out0=[outer[0],outer[1]-.09,outer[2]]
+             const uf=[u[0],u[1]-.36,u[2]],inf=[inner[0],inner[1]-.36,inner[2]]
+             for(let tri of [[u0,out0,v0],[u0,in0,out0],[u,inner,inf],[u,inf,uf]])for(let a of tri)soffit.push(...V(...a).toArray())
+             beam(u,inner,.16,'#67447c')
+             const mp=[inner[0],inner[1]+.55,inner[2]]
+             if(i%2===0||i===steps){
+               if(midPrev)beam(midPrev,mp,.026,'#dfa548')
+               midPrev=mp
+             }else if(!midPrev)midPrev=[u[0],u[1]+.55,u[2]]
+           }
+           beam(v,outer,.16,'#5c3d72')
+           // A lit inner rail crosses the Tidekeeper at seated cart height (C12).
+           beam(h,q,.045,C[3]);beam(k,r,.045,C[3])
+           if(i%3===0){
+             if(!clear)beam(inner,q,.031,'#e2ac52')
+             beam(outer,r,.031,'#7d5894')
+           }
+           // Warm amber soffit wash lamps and outer rail lanterns along the visible side/rear arcs.
+           if(!clear&&sin(t)>-.42&&y>1.4&&j===1&&(i===4||i===11)){
+             const mid=p(t,12.45,y-.13)
+             put('box',mid[0],mid[1],mid[2],1.1,.05,.55,'#ffd57a',0,t,0,true)
+             const lp=p(t,13.83,y+1.16)
+             put('seed',lp[0],lp[1],lp[2],.12,.14,.12,'#ffe189',0,0,0,true)
+           }
         }
         path.push([s,...p(t,12.5,y)])
         previous=[inner,outer,q,r]
@@ -1021,6 +1062,9 @@ export function spring(){
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.Float32BufferAttribute(geometry,3));g.computeVertexNormals()
  group('spring').add(new T.Mesh(g,new T.MeshBasicMaterial({color:'#edb488',side:T.DoubleSide})))
+ const sof=new T.BufferGeometry()
+ sof.setAttribute('position',new T.Float32BufferAttribute(soffit,3));sof.computeVertexNormals()
+ group('spring').add(new T.Mesh(sof,new T.MeshStandardMaterial({color:'#5d3d74',roughness:.88,flatShading:true,side:T.DoubleSide})))
  const pane=new T.BufferGeometry()
  pane.setAttribute('position',new T.Float32BufferAttribute(glass,3))
  group('spring').add(new T.Mesh(pane,new T.MeshBasicMaterial({color:'#66ebdf',transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide})))
@@ -1028,51 +1072,200 @@ export function spring(){
    const a=-70*Math.PI/180+92*i/11.2
    box(...p(a,14.08,6*i-.06),1.04,.12,1.98,C[6],0,a)
  }
+ // Upper twilight drum ribs and sweeping golden gallery framing halo (well above eyeTest rays).
+ put('band',0,15.35,28,12.75,12.75,4.2,'#f8bc3c',Math.PI/2,0,0,true)
+ put('band',0,15.50,28,12.96,12.96,2.8,'#7a4f34',Math.PI/2,0,0)
+ put('band',0,13.05,28,13.88,13.88,2.2,'#e9aa3b',Math.PI/2,0,0)
+ for(let i=0;i<12;i++){
+   const a=tau*i/12
+   if(sin(a)<-.52)continue
+   beam(p(a,14.05,12.2),p(a,14.05,19.6),.15,'#4c3064')
+   beam(p(a,13.92,15.35),p(a,12.85,15.35),.055,'#d99c3c')
+ }
+ // Two cloaked balcony onlookers leaning at the inner helix rail (clear of walkway and eyeTest).
+ for(const [sTarget,cloak,hood] of [[121.2,'#7f589e','#5f3c7c'],[83.8,'#2e9a98','#1d7076']]){
+   let best=path[0],bd=1e9
+   for(const row of path){const d=Math.abs(row[0]-sTarget);if(d<bd){bd=d;best=row}}
+   const t=Math.atan2(best[3]-28,best[1]), fx=11.52*cos(t), fy=best[2], fz=28+11.52*sin(t)
+   const yaw=Math.atan2(-fx,28-fz)
+   put('post',fx,fy+.015,fz,.34,.02,.34,'#38224a')
+   put('flute',fx,fy+.52,fz,.34,1.02,.34,cloak)
+   put('spire',fx,fy+1.26,fz,.38,.56,.38,hood,0,yaw,0)
+   put('round',fx,fy+1.26,fz,.25,.26,.24,'#26183b')
+   for(const k of [-1,1])put('seed',fx+sin(yaw)*.21+cos(yaw)*k*.08,fy+1.28,fz+cos(yaw)*.21-sin(yaw)*k*.08,.042,.052,.038,'#ffdf78',0,0,0,true)
+ }
+ // Six sweeping dual-tone sculpted tentacles, flared plinth roots, faceted pod columns, and radial arm boats.
  for(let i=0;i<6;i++){
-    const a=tau*i/6
+    const a=tau*i/6, teal=i%2===0
     let pts=[]
     for(let j=0;j<28;j++)pts.push(p(a+j*.095,4.1+.73*sin(j*.3)-Math.min(2.5,Math.max(0,(j-8)*.34)),.8+j*.433))
-    tube(pts,.27,i%2?'#385286':'#55dcc6',false,true)
-    for(let j=0;j<5;j++)put('round',...p(a+j*.05,7.5-j*.72,1+j*1.35),.52,.77,.51,[C[6],C[2],C[5]][j%3])
-    put('stone',...p(a,7.6,5.97),1.27,.49,.73,C[6],0,a-Math.PI/2)
-    put('seed',...p(a,7.6,6.53),.29,.64,.29,C[7],0,0,.36,true)
+    tube(pts,.31,teal?'#46d0ba':'#1f4270',false,true)
+    // Grounded flared root collar and painted dark-teal contact shadow on the plinth deck.
+    const rt=pts[0]
+    put('post',rt[0],.805,rt[2],1.06,.022,1.06,'#124a56')
+    put('flute',rt[0],1.18,rt[2],.68,.78,.68,teal?'#2ba89d':'#1a3860')
+    // Tapered sculptural ribbon scales along the lower arch (strictly below y = 6.2 to stay clear of eyeTest).
+    for(let j=1;j<=11;j++){
+      const cur=pts[j], nxt=pts[j+1], k=1-j/14
+      const w=.52*k+.22
+      beam(cur,nxt,w*.78,teal?'#4fd8c2':'#224777')
+      put('stone',(cur[0]+nxt[0])/2,(cur[1]+nxt[1])/2-.14*k,(cur[2]+nxt[2])/2,w*.72,w*.48,w*.72,teal?'#1b4668':'#142a4b',0,a+j*.12,0)
+    }
+    // Sweeping turquoise foreground leaf buttresses flaring out on the front-left and front-right plinth corners.
+    if(i===4||i===5){
+      const side=i===4?-1:1
+      const lf0=[side*4.8,1.15,23.2], lf1=[side*7.9,2.15,22.4]
+      put('stone',(lf0[0]+lf1[0])/2,(lf0[1]+lf1[1])/2+.14,(lf0[2]+lf1[2])/2,2.1,.42,.95,'#48d0ba',.12,-side*.28,side*.32)
+      put('stone',(lf0[0]+lf1[0])/2,(lf0[1]+lf1[1])/2-.16,(lf0[2]+lf1[2])/2,1.95,.36,.85,'#1c4166',.12,-side*.28,side*.32)
+    }
+    // Faceted gem/seed pods rising along each arm, grounded with warm amber anchor stones at j = 0.
+    for(let j=0;j<5;j++){
+      const pp=p(a+j*.05,7.5-j*.72,1+j*1.35)
+      if(j===0){
+        put('post',pp[0],.808,pp[2],1.18,.022,1.18,'#134955')
+        put('band',pp[0],.84,pp[2],.86,.86,.9,'#b87924',Math.PI/2,0,0)
+        put('round',pp[0],1.26,pp[2],.86,1.02,.82,'#f6af2b')
+        put('stone',pp[0],.96,pp[2],.82,.42,.78,'#c77a16',0,a,0)
+      }else{
+        const col=['#f4ab2a','#7c508e','#40baa5'][j%3], dark=['#be7418','#523163','#206d72'][j%3]
+        const sc=j===1?1.24:j===2?1.08:.98
+        put('round',pp[0],pp[1],pp[2],.54*sc,.79*sc,.52*sc,col,0,a+j*.4,0)
+        put('stone',pp[0],pp[1]-.28*sc,pp[2],.44*sc,.34*sc,.44*sc,dark,0,a,0)
+        put('post',pp[0],pp[1]-.56*sc,pp[2],.22,.14,.22,'#c88e3a')
+      }
+    }
+    // Radial arm boat (strictly kept at y = 5.97 / passenger y = 6.53 so front arms stay below eyeTest rays).
+    const bp=p(a,7.6,5.97), bpa=a-Math.PI/2
+    put('stone',bp[0],bp[1]-.12,bp[2],1.06,.32,.62,'#b86e18',0,bpa,0)
+    put('stone',bp[0],bp[1]+.04,bp[2],1.34,.46,.74,'#f3a92c',0,bpa,0)
+    for(const k of [-1,1])put('stone',bp[0]+cos(bpa)*k*.92,bp[1]+.18,bp[2]+sin(bpa)*k*.92,.42,.18,.28,'#ffd05a',0,bpa,k*.45)
+    put('seed',bp[0],bp[1]-.34,bp[2],.13,.16,.13,'#ffe288',0,0,0,true)
+    put('round',bp[0],6.51,bp[2],.31,.58,.31,'#ff7f94')
+    for(const k of [-1,1])put('seed',bp[0]+cos(bpa)*k*.11-sin(bpa)*.26,6.57,bp[2]+sin(bpa)*k*.11+cos(bpa)*.26,.042,.06,.04,'#2b1840')
  }
- // Keeper with six lobes, an illuminated clock pupil, fins and two independently readable eyes.
- put('seed',0,8.45,28,3.8,3.08,3.2,'#223865')
- put('seed',0,7.95,26.7,3.52,2.55,2.4,'#318e9b')
+ // Tidekeeper head: crisp faceted jade-teal planes, shaded lower jaw, sculpted cheeks/brow,
+ // warm brass eye bezel trim, glossy dual-glint eyes, and golden crown with coral crest fronds.
+ // ALL new head/eye geometry stays strictly behind or outside the eyeTest() ray cone to (s*1.62+.15, 8.9, 23.58).
+ put('round',0,8.52,28.05,3.92,3.06,3.18,'#1d5f6f')
+ put('round',0,8.02,26.86,3.58,2.58,2.30,'#2b9294')
+ put('round',0,9.55,27.15,3.02,1.32,2.05,'#39aba4')
+ put('round',0,6.52,26.95,2.78,1.38,1.98,'#165361')
  for(let s of [-1,1]){
-   put('round',s*3.54,9.57,28,1.57,2.1,.76,'#49c7be',.1,.09,s*-.72)
-   for(let j=0;j<3;j++)put('stone',s*(3.4+j*.55),10.77+j*.43,28,.38,1.29,.3,[C[6],C[7],C[5]][j],0,0,-s*.62)
+   // Layered cheek bevels and shaded under-cheek facets.
+   put('round',s*2.82,7.68,26.45,1.28,1.08,1.22,'#34a49f',0,s*.25,0)
+   put('stone',s*2.48,6.78,26.55,.96,.68,.92,'#185a68',0,s*.2,-s*.25)
+   // Upper sculpted brow ridge framing the eye socket (above and behind eyeTest rays).
+   put('stone',s*1.72,10.22,25.92,1.24,.46,.82,'#44bdb3',.18,0,-s*.22)
+   // Layered side ear-fins & coral-gold temple horns.
+   put('round',s*3.58,9.56,28.0,1.62,2.14,.76,'#44c5ba',.1,.09,s*-.72)
+   put('stone',s*3.72,9.28,28.35,1.34,1.62,.58,'#1e6a76',.1,.12,s*-.68)
+   for(let j=0;j<3;j++)put('stone',s*(3.42+j*.56),10.78+j*.44,28.0,.40,1.34,.32,[C[6],C[7],C[5]][j],0,0,-s*.62)
+   put('spire',s*4.42,11.62,27.7,.34,.95,.34,'#ff8a6b',0,0,-s*.72)
+   // Expressive oversized eyes with warm brass rim bezel, dark socket, cream sclera, deep iris, and twin catchlights.
    let x=s*1.62
-   put('seed',x,8.67,24.94,1.47,1.55,.83,C[0])
-   put('seed',x,8.68,24.67,1.33,1.39,.84,C[3],0,0,0,true)
-   put('seed',x,8.61,24.31,.93,1.11,.77,'#2d1e49')
-   put('seed',x+.15,8.9,23.58,.22,.29,.18,C[4],0,0,0,true)
+   put('band',x,8.68,24.84,1.53,1.61,1.35,'#d99c3b')
+   put('seed',x,8.67,24.94,1.51,1.59,.81,'#181226')
+   put('seed',x,8.68,24.67,1.36,1.42,.82,'#fff3d6',0,0,0,true)
+   put('seed',x,8.61,24.31,.97,1.14,.74,'#1e1334')
+   put('seed',x+.15,8.9,23.58,.24,.30,.18,'#fffbf0',0,0,0,true)
+   put('seed',x-.34,8.24,23.76,.095,.115,.08,'#ffecc2',0,0,0,true)
  }
- put('seed',0,6.49,25.08,.79,.68,.6,C[6],0,0,0,true)
- // The village's gold seed boats pass either side of the Keeper's
- // cheeks. Their coral passengers share the central figure's eye motif.
+ // Recessed dark-teal mouth socket with radiant multi-layered amber mouth disc.
+ put('seed',0,6.49,25.34,.93,.82,.52,'#124754')
+ put('seed',0,6.49,25.08,.80,.69,.56,'#ffb732',0,0,0,true)
+ put('seed',0,6.52,24.64,.56,.48,.14,'#ffd862',0,0,0,true)
+ // Central golden crown and fanned sea-mint coral crest fronds above Tidekeeper's brow.
+ put('spire',0,11.45,26.65,.98,1.95,.78,'#f5b22e')
+ put('tri',0,10.62,26.18,1.32,1.52,.36,'#ffd358',0,0,0,true)
+ for(const s of [-1,1]){
+   put('spire',s*.92,11.08,26.85,.56,1.28,.54,'#e49b24',0,0,-s*.34)
+   put('stone',s*.55,11.95,27.45,.42,1.68,.38,'#3bc2b0',-.12,0,-s*.24)
+   put('stone',s*1.58,11.65,27.65,.38,1.46,.34,'#258d91',-.1,0,-s*.46)
+   put('stone',s*2.32,11.25,27.85,.34,1.12,.30,'#6e4582',0,0,-s*.58)
+ }
+ put('stone',-.18,12.45,27.55,.46,1.92,.40,'#45d2bc',-.15,0,.18)
+ // The village's hanging seed boats flank Tidekeeper's cheeks: folded origami-lotus hulls,
+ // dark shaded keels, brass prow finials, underside glow-drops, V-rigged suspension cables,
+ // and expressive alien passengers (with the hero magenta boat & gold rider on the right-middle).
  for(const side of [-1,1]){
    for(let i=0;i<3;i++){
      const x=side*(5.1+i*.85),y=8.9-i*1.39,z=26+i*.43
-     put('stone',x,y,z,1.21,.47,.59,i===1?'#e55c92':'#faaa39',0,.12*side,-side*.10)
-     put('round',x,y+.38,z,.47,.57,.42,i===1?'#f3bb41':'#ff8199')
-     for(const k of [-1,1])put('seed',x+k*.165,y+.45,z-.39,.058,.085,.04,'#382252')
-     for(const k of [-1,1])put('stone',x+k*.8,y+.19,z,.49,.17,.26,'#ffcf65',0,0,k*.52)
-     beam([x,y+.83,z],[x,13.8,z],.014,'#e6b970')
+     const heroPink=side===1&&i===1
+     const hull=heroPink?'#e64691':'#eca229'
+     const keel=heroPink?'#9f225e':'#b66b16'
+     const wing=heroPink?'#ff75b5':'#ffd05a'
+     const rider=heroPink?'#f8c136':'#f57b8d'
+     const riderSh=heroPink?'#c68716':'#c54d66'
+     // Layered origami lotus hull + shaded keel + folded petals + upturned prow finials + lantern drop.
+     put('stone',x,y-.14,z,1.06,.34,.52,keel,0,.12*side,-side*.08)
+     put('stone',x,y+.02,z,1.30,.46,.66,hull,0,.12*side,-side*.08)
+     put('tri',x,y-.08,z-.34,1.45,.48,.22,wing,.22,.12*side,-side*.06)
+     for(const k of [-1,1]){
+       put('stone',x+k*.88,y+.22,z,.54,.20,.30,wing,0,.08*side,k*.52)
+       put('spire',x+k*1.22,y+.42,z,.14,.36,.14,heroPink?'#ff8ac4':'#ffe07e',0,0,-k*.58)
+       if(heroPink)put('band',x+k*1.32,y+.54,z,.17,.17,.65,'#ff6eb0')
+       // V-rigged brass suspension lines up to an overhead brass yoke finial.
+       beam([x+k*.94,y+.28,z],[x,y+1.34,z],.013,'#e7be6d')
+     }
+     put('post',x,y-.34,z,.16,.12,.16,'#b9802d')
+     put('seed',x,y-.44,z,.13,.17,.13,'#ffe58e',0,0,0,true)
+     put('post',x,y+1.34,z,.11,.10,.11,'#e6b656')
+     put('seed',x,y+1.43,z,.09,.10,.09,'#ffe58c',0,0,0,true)
+     beam([x,y+1.45,z],[x,15.2,z],.014,'#e6b970')
+     // Expressive alien passenger with seated shadow collar, glossy eyes + glints, and crown nub.
+     put('post',x,y+.16,z,.42,.07,.36,riderSh)
+     put('round',x,y+.44,z,.48,.61,.43,rider)
+     put('spire',x,y+1.00,z,.14,.20,.13,rider)
+     for(const k of [-1,1]){
+       put('seed',x+k*.165,y+.50,z-.39,.060,.088,.042,'#26163e')
+       put('seed',x+k*.165+.022,y+.53,z-.426,.022,.028,.018,'#fff8e0',0,0,0,true)
+     }
    }
-   for(let i=0;i<3;i++)put('stone',side*(1.73+.38*i),6.73+.21*i,24.96+.15*i,.13,.21,.12,'#ffb57b',0,0,-side*.48)
+   for(let i=0;i<3;i++)put('stone',side*(1.73+.38*i),6.73+.21*i,24.96+.15*i,.14,.22,.13,'#ffb57b',0,0,-side*.48)
  }
- put('band',0,8.7,28.4,5.6,5.6,4,C[6])
- put('spire',0,12.31,28,1.45,3.1,1.45,C[6])
+ // Radiant multi-ring brass halo behind Tidekeeper's head with 12 compass studs.
+ put('band',0,8.7,28.62,5.76,5.76,4.2,'#9c6419')
+ put('band',0,8.7,28.40,5.62,5.62,4.8,'#f7b332',0,0,0,true)
+ put('band',0,8.7,28.28,5.28,5.28,1.8,'#ffe38b',0,0,0,true)
+ for(let i=0;i<12;i++){
+   const a=tau*i/12
+   put('stone',5.62*cos(a),8.7+5.62*sin(a),28.36,.20,.20,.20,'#ffe184',0,0,a,true)
+ }
+ put('spire',0,12.55,28.3,1.38,2.85,1.38,'#f2ab2d')
+ // Floating sky-village ring: purple faceted rock undersides, emerald grass caps, warm-lit cottages
+ // with teal-snow pitched roofs, and pink cherry-blossom trees.
  for(let i=0;i<22;i++){
     let a=tau*i/22, y=15.41+.56*sin(3*a)
-    put('stone',...p(a,6,y),1.54,.93,1.21,C[1])
-    put('round',...p(a,6,y+.42),1.38,.36,1.23,i%2?'#4bb582':'#8ec452')
-    for(const k of [-1,1])put('stone',...p(a+k*.13,6,y+.77),.42,.72,.38,k>0?'#f478ac':'#ffb944',0,a,k*.34)
-    put('post',...p(a,6,y+1.1),.66,1.55,.66,C[3])
-    put('spire',...p(a,6,y+2.43),1.03,1.6,1.03,[C[1],C[7],C[5]][i%3])
-    put('seed',...p(a,6,y+1.15),.21,.32,.72,C[6],0,0,0,true)
+    put('flute',...p(a,6,y-.34),1.15,.68,.95,'#3d2354',Math.PI)
+    put('stone',...p(a,6,y),1.58,.88,1.24,'#5e3a76')
+    put('round',...p(a,6,y+.42),1.44,.36,1.26,i%2?'#4ab780':'#7ec758')
+    for(const k of [-1,1])put('stone',...p(a+k*.14,6,y+.82),.44,.70,.40,k>0?'#f36ca8':'#ff99c6',0,a,k*.30)
+    put('post',...p(a,6,y+1.10),.64,1.42,.64,'#ecd2a7')
+    put('box',...p(a,6,y+1.08),.84,.68,.84,'#ffda6c',0,a,0,true)
+    put('spire',...p(a,6,y+2.28),1.06,1.48,1.06,['#42a8b2','#54bcc2','#66c8c9'][i%3])
+    put('spire',...p(a,6,y+2.56),.64,.72,.64,'#dcf5f2')
  }
- for(let i=0;i<43;i++){let t=tau*i/43;put('seed',...p(t,8.4,11+sin(t*7)*2),.075,.16,.075,C[4],0,0,0,true)}
+ // Three hero floating village islands perched cleanly above Tidekeeper's crown in the Spring view.
+ for(const [ix,iy,iz,sc] of [[-4.3,15.65,28.8,.94],[0,16.15,29.4,1.02],[4.3,15.65,28.8,.94]]){
+   put('flute',ix,iy-.62*sc,iz,1.35*sc,.82*sc,1.15*sc,'#39204f',Math.PI)
+   put('stone',ix,iy-.14*sc,iz,2.15*sc,.64*sc,1.60*sc,'#5f3976')
+   put('round',ix,iy+.22*sc,iz,2.10*sc,.32*sc,1.54*sc,'#4db87e')
+   // Twin alpine cottages with warm glowing amber walls/windows and turquoise + snow-tipped pitched roofs.
+   for(const dx of [-.48,.48]){
+     const h=dx<0?.78:.92
+     put('box',ix+dx*sc,iy+(.30+h/2)*sc,iz,.82*sc,h*sc,.74*sc,'#edd3a6')
+     put('box',ix+dx*sc,iy+(.30+h*.48)*sc,iz-.37*sc,.52*sc,.44*sc,.06,'#ffd966',0,0,0,true)
+     put('tri',ix+dx*sc,iy+(.30+h)*sc,iz,1.06*sc,.70*sc,.90*sc,'#44aeb6')
+     put('tri',ix+dx*sc,iy+(.48+h)*sc,iz,.64*sc,.44*sc,.94*sc,'#e3f7f4')
+   }
+   // Flanking cherry-blossom trees with dark stems and multi-puff pink canopies.
+   for(const s of [-1,1]){
+     const tx=ix+s*1.48*sc
+     beam([tx,iy+.28*sc,iz],[tx,iy+.96*sc,iz],.06*sc,'#52325c')
+     put('round',tx,iy+1.16*sc,iz,.48*sc,.44*sc,.42*sc,'#f26aa6')
+     put('round',tx-s*.24*sc,iy+1.00*sc,iz-.10*sc,.34*sc,.32*sc,.32*sc,'#ff97c5')
+   }
+ }
+ // Floating warm firefly lantern motes drifting across the upper dome.
+ for(let i=0;i<43;i++){let t=tau*i/43;put('seed',...p(t,8.4,11+sin(t*7)*2),.085,.17,.085,'#fff2c6',0,0,0,true)}
 }

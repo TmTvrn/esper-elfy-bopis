@@ -43,82 +43,219 @@ export default function build(){
  // Sizes below are diameters for round/seed/stone (the unit meshes are radius 1) and for the width and depth of flute/post.
  const put=(k,x,y,z,w,h,d,...r)=>k==='round'||k==='seed'||k==='stone'?rawPut(k,x,y,z,w/2,h/2,d/2,...r):k==='flute'||k==='post'?rawPut(k,x,y,z,w/2,h,d/2,...r):rawPut(k,x,y,z,w,h,d,...r)
  const g=group('lagoon0')
- // Faceted cut stone, foliage and inlays share one vertex-coloured batch. Each
- // triangle receives a fixed value so the thin veins stay visible in shade.
+ // Faceted cut stone, foliage, painted contact shadows, hull bevels and inlays share one vertex-coloured batch.
+ // Each triangle receives a fixed value so the thin veins stay visible in shade.
  const vertices=[], colours=[]
  function face(a,b,c,ink,value=1){
    const col=new T.Color(ink).multiplyScalar(value)
    for(const [x,y,z] of [a,b,c]){vertices.push(x,y,-z);colours.push(col.r,col.g,col.b)}
  }
  const quad=(a,b,c,d,ink,v=1)=>{face(a,b,c,ink,v);face(a,c,d,ink,v*.9)}
- // A folded seam running across the ceiling, returning down the west wall.
- const arch=[[-35.32,.09,43.2],[-35.18,.65,43.31],[-35.33,1.48,43.6],[-35.13,2.26,43.94],[-34.72,2.71,44.18],[-34.23,2.92,44.51],[-33.55,3.15,44.84],[-32.73,3.09,45.04],[-32.25,2.89,45.15],[-31.63,2.93,45.36],[-31.18,2.76,45.39],[-30.5,2.91,45.45],[-29.69,2.8,45.39],[-29.12,2.93,45.28],[-28.64,2.86,45.12],[-27.96,3.07,44.86],[-27.3,2.93,44.54],[-26.71,2.58,44.08],[-26.15,2.23,43.4]]
- const strata=['#266275','#47b5a3','#183650','#eb7870','#ffad73','#a04470','#50285b','#9754ac','#533377','#27204a','#40316a','#231e43']
- let prev
- for(let j=0;j<=strata.length;j++){
+ // Flat floor disc/ellipse helper for crisp painted contact shadows (strictly flush on floor, zero physical obstruction).
+ function shadowDisc(cx,cz,rx,rz,y,ink,segs=16){
+   const c=[cx,y,cz]
+   for(let i=0;i<segs;i++){
+     const a0=i*tau/segs, a1=(i+1)*tau/segs
+     face(c,[cx+rx*cos(a0),y,cz+rz*sin(a0)],[cx+rx*cos(a1),y,cz+rz*sin(a1)],ink,1)
+   }
+ }
+ // A folded, stepped banded agate-geode seam sweeping across the ceiling and curving down both west and east edges.
+ const arch=[
+   [-35.34,.08,43.18],[-35.22,.66,43.30],[-35.33,1.48,43.60],[-35.14,2.26,43.94],
+   [-34.72,2.72,44.18],[-34.23,2.94,44.51],[-33.55,3.16,44.84],[-32.73,3.10,45.04],
+   [-32.25,2.90,45.16],[-31.63,2.94,45.36],[-31.18,2.78,45.40],[-30.50,2.92,45.45],
+   [-29.69,2.81,45.39],[-29.12,2.94,45.28],[-28.64,2.87,45.12],[-27.96,3.08,44.86],
+   [-27.30,2.94,44.54],[-26.72,2.58,44.08],[-26.20,2.20,43.46],[-26.12,1.46,43.36],
+   [-26.08,.74,43.28],[-26.06,.08,43.22]
+ ]
+ // Banded crystalline strata: deep teal underside -> turquoise & cream-aqua quartz veins -> warm peach/coral agate ->
+ // faceted amethyst/lilac crystalline veins -> crisp dark obsidian/basalt outer mineral rind.
+ const strata=[
+   ['#144a5e',.085,0,0],
+   ['#3bc7b5',.115,.035,-.025],
+   ['#9cf6e6',.052,.015,-.012],
+   ['#1e6476',.095,-.028,.020],
+   ['#ffae74',.115,.032,-.024],
+   ['#ef6d72',.118,.018,-.014],
+   ['#b3457d',.110,-.024,.018],
+   ['#682b7a',.120,.028,-.022],
+   ['#a956cf',.125,.022,-.018],
+   ['#e3adff',.050,.016,-.014],
+   ['#532b7a',.135,-.022,.020],
+   ['#2c1e52',.180,.025,-.018],
+   ['#171336',.280,0,0]
+ ]
+ // Inner forward-facing cutaway bevel thickness along the innermost turquoise arch lip so it reads as solid carved stone.
+ const innerBack=arch.map(([x,y,z],i)=>[
+   Math.max(-35.42,Math.min(-26.04,x+(i<4?-.06:i>17?.06:0))),
+   Math.min(4.64,y+(i<3||i>18?.02:.09)),
+   z+.16
+ ])
+ for(let i=1;i<arch.length;i++)quad(innerBack[i-1],innerBack[i],arch[i],arch[i-1],'#144658',.74+.16*sin(i*2.1))
+ let prev=arch, accOff=0, accZ=0
+ for(let j=0;j<strata.length;j++){
+   const [ink,stepW,stepY,stepZ]=strata[j]
+   // Optional stepped mineral terrace riser at crisp crystalline band transitions
+   if(stepY!==0||stepZ!==0){
+     const stepped=prev.map(([x,y,z],i)=>{
+       const side=i<4||i>17
+       return [
+         Math.max(-35.42,Math.min(-26.04,x+(i<4?-Math.abs(stepZ)*.9:i>17?Math.abs(stepZ)*.9:0))),
+         Math.min(4.64,y+(side?stepY*.18:stepY)),
+         Math.max(42.08,z+(side?stepZ*.5:stepZ))
+       ]
+     })
+     const riserVal=stepY>0?1.16:.62
+     for(let i=1;i<stepped.length;i++)quad(prev[i-1],prev[i],stepped[i],stepped[i-1],ink,riserVal*(.88+.12*sin(i*2.3+j)))
+     prev=stepped
+   }
+   accOff+=stepW
+   accZ+=.125
    const row=arch.map(([x,y,z],i)=>{
-     const offset=j*(.102+.028*cos(i*1.6+j*.33))+(j>8?(j-8)*.37:0)
-     return [Math.max(-35.39,Math.min(-26.1,x+(i<5?-1:i>15?1:0)*offset*.55)),
-       Math.min(4.63,y+offset*(i<3?.08:1)),Math.max(42.12,z-.14*j+.09*sin(i*3+j*2))]
+     const wave=accOff*(1+.22*cos(i*1.65+j*.37))+(j>9?(j-9)*.18:0)
+     const isWest=i<5, isEast=i>16
+     const xShift=(isWest?-1:isEast?1:0)*wave*.48
+     const yScale=(i<3||i>18)?.10:(i===3||i===18)?.48:1
+     const nx=Math.max(-35.42,Math.min(-26.04,x+xShift))
+     const ny=Math.min(4.64,y+wave*yScale)
+     const nz=Math.max(42.08,z-accZ+(isWest||isEast?0:.085*sin(i*2.9+j*1.8)))
+     return [nx,ny,nz]
    })
-   if(j)for(let i=1;i<row.length;i++)quad(prev[i-1],prev[i],row[i],row[i-1],strata[j-1],.82+.19*sin(i*2+j))
+   for(let i=1;i<row.length;i++)quad(prev[i-1],prev[i],row[i],row[i-1],ink,.82+.18*sin(i*2.1+j*1.3))
    prev=row
  }
- function crystal(x,y,z,h,tilt){
-   const ring=(i,t,r)=>[x+tilt*t+h*r*cos(i*tau/5),y+h*t,z+h*r*sin(i*tau/5)]
-   for(let i=0;i<5;i++){
-     const a=ring(i,.7,.235),b=ring(i+1,.7,.235)
-     quad(ring(i,0,.19),ring(i+1,0,.19),b,a,'#c369ff',.48+i*.16)
-     face(a,b,ring(0,1,0),'#f3a4ff',.5+i*.17)
+ // Three warm cream-gold ceiling accent light slats tucked radially into the agate arch underside in front of the skylight.
+ for(const [x0,z0,x1,z1] of [[-31.95,44.52,-31.50,45.24],[-30.30,44.50,-30.28,45.26],[-28.65,44.52,-29.06,45.20]]){
+   beam([x0,3.56,z0],[x1,3.06,z1],.032,'#ffeaa0',true)
+   beam([x0,3.54,z0],[x1,3.04,z1],.018,'#fff9d6',true)
+ }
+ // Hexagonal beveled quartz/amethyst crystal prism with bright specular crest facets & dark shadow facets.
+ function crystal(x,y,z,h,tiltX=0,tiltZ=0,pal=['#c36bff','#f8d9ff','#5e2391']){
+   const [mid,hi,lo]=pal
+   const sides=6
+   const ring=(i,t,r)=>[x+tiltX*t+h*r*cos(i*tau/sides+.25),y+h*t,z+tiltZ*t+h*r*sin(i*tau/sides+.25)]
+   const apex=ring(0,1,0)
+   for(let i=0;i<sides;i++){
+     const b0=ring(i,0,.20), b1=ring(i+1,0,.20)
+     const s0=ring(i,.68,.245), s1=ring(i+1,.68,.245)
+     const c0=ring(i,.80,.195), c1=ring(i+1,.80,.195)
+     const shade=[1.16,1.02,.76,.54,.68,.95][i]
+     const ink=i===0||i===5?hi:i===3?lo:mid
+     quad(b0,b1,s1,s0,ink,shade)
+     quad(s0,s1,c1,c0,i<2||i===5?hi:mid,shade*1.08)
+     face(c0,c1,apex,i===0||i===1||i===5?'#ffffff':hi,shade*1.12)
    }
+ }
+ // Multi-tooth amethyst crystal cluster anchored in dark mineral matrix.
+ function crystalCluster(x,y,z,scale,dirX=1,dirZ=-1){
+   put('stone',x,y,z,.95*scale,.44*scale,.46*scale,'#351c54',0,.25*dirX,.15*dirX)
+   put('stone',x+dirX*.16*scale,y-.05*scale,z+dirZ*.08*scale,.62*scale,.32*scale,.36*scale,'#4d2875',0,-.3,.2)
+   crystal(x,y+.02*scale,z+dirZ*.16*scale,.64*scale,.10*dirX*scale,-.06*scale)
+   crystal(x-.22*scale,y+.01*scale,z+dirZ*.20*scale,.46*scale,-.18*scale,-.08*scale)
+   crystal(x+.23*scale,y+.01*scale,z+dirZ*.18*scale,.42*scale,.22*scale,-.05*scale)
+   crystal(x+dirX*.10*scale,y-.02*scale,z+dirZ*.28*scale,.30*scale,.14*dirX*scale,-.14*scale,['#d88cff','#ffffff','#7130a8'])
+   crystal(x-dirX*.14*scale,y-.04*scale,z+dirZ*.25*scale,.24*scale,-.16*dirX*scale,-.10*scale,['#b255f0','#f5cfff','#4c1c78'])
  }
  function spray(x,y,z,r,drop=false){
    for(let i=0;i<8;i++){
      const a=i*2.4+z, l=r*(.77+.2*sin(i*7)),d=drop?-.95:.55
      const point=(t,w,h)=>[x+(drop?1:.25)*l*(cos(a)*t-sin(a)*w),y+l*h,z+l*(sin(a)*t+cos(a)*w)]
-     const root=point(0,0,0),ridge=point(.47,0,d*.5+.19),tip=point(1,0,d-.5-.25*sin(i))
+     const root=point(0,0,0),ridge=point(.47,0,d*.5+.21),tip=point(1,0,d-.5-.25*sin(i))
      for(const s of [-1,1]){
-       const edge=point(.5,s*.23,d*.5+.06),c=['#40895b','#bccf38','#76bb41','#e0da49'][i%4]
-       face(root,ridge,edge,c,s>0?.67:.95);face(ridge,tip,edge,c,s>0?.82:1.12)
+       const edge=point(.5,s*.24,d*.5+.05),c=['#2e7b54','#c4d63a','#5db447','#e5e24f'][i%4]
+       face(root,ridge,edge,c,s>0?.64:1.02);face(ridge,tip,edge,c,s>0?.80:1.18)
      }
    }
    for(let i=0;i<3;i++){
      const px=x+r*(i-1)*(drop?.34:.12),py=y-r*(drop?1+i*.34:.25+.12*i)
-     beam([x,y,z],[px,py,z-.04],r*.024,'#829436')
+     beam([x,y,z],[px,py,z-.04],r*.022,'#7c9434')
      put('round',px,py,z-.04,r*.26,r*.29,r*.26,'#ff98ad')
-     put('stone',px-r*.045,py+r*.055,z-.04-r*.11,r*.08,r*.08,r*.08,PEARL,0,0,0,true)
+     put('stone',px-r*.045,py+r*.055,z-.04-r*.11,r*.085,r*.085,r*.085,PEARL,0,0,0,true)
    }
  }
- for(const [x,y,z,r] of [[-32.8,3.25,44.76,.39],[-28.2,3.26,44.5,.5],[-26.98,2.93,44.26,.35],[-33.5,3.21,44.56,.26]])spray(x,y,z,r,true)
- for(const [x,y,z] of [[-33.67,2.94,43.85],[-27.45,2.81,43.95],[-35,.15,43.9],[-26.5,2.37,43.7]]){
-   put('stone',x,y,z,1.04,.52,.51,'#52336d',0,.2,.15)
-   for(let i=-1;i<=1;i++)crystal(x+i*.19,y,z-.21,.52-.14*Math.abs(i),.19*i)
- }
- // West-wall cutaway. A narrow relief above Splash Targets with a distant
- // headland, stilt cabanas and a closer pair of fruiting trees.
+ for(const [x,y,z,r] of [[-32.8,3.25,44.76,.41],[-28.2,3.26,44.5,.52],[-26.98,2.93,44.26,.37],[-33.5,3.21,44.56,.28],[-26.35,2.56,43.82,.27]])spray(x,y,z,r,true)
+ // Hero crystal clusters framing top-left, top-right, bottom-left & bottom-right foreground corners (clear of S7/E & Villa).
+ crystalCluster(-33.67,2.94,43.85,1.08,1,-1)
+ crystalCluster(-27.45,2.81,43.95,1.05,-1,-1)
+ crystalCluster(-26.48,2.36,43.68,.92,-1,-1)
+ crystalCluster(-35.02,F+.08,43.82,.94,1,-1)
+ crystalCluster(-26.30,F+.06,43.24,1.02,-1,-1)
+ crystalCluster(-26.18,F+.36,43.18,.70,-1,-1)
+ // Small twinkling crystalline quartz teeth tucked along the upper turquoise/amethyst cutaway arch rim.
+ for(const [x,y,z,h,tx] of [[-34.25,2.95,44.32,.22,.08],[-32.25,2.92,44.98,.20,.05],[-29.25,2.96,45.12,.21,-.06],[-27.95,3.06,44.68,.24,-.09]])
+   crystal(x,y-.06,z,h,tx,-.06,['#dca0ff','#ffffff','#7d3bb3'])
+
+ // West-wall cutaway. A narrow relief above Splash Targets with layered mountain headlands,
+ // waterfront boardwalk balustrade, stilt cabanas, sky clouds and closer fruiting palm trees.
  const wall=-35.31
  let last=F
  for(const [h,c] of [[.84,'#137e9b'],[1.35,'#2cced2'],[1.75,'#7eeedf'],[1.98,'#ccfaff'],[2.58,'#76daff'],[4.25,'#409fef']]){
    box(wall,(h+last)/2,46.56,.022,h-last,8.72,c,0,0,0,true)
    last=h
  }
+ // Crisp faceted distant headland mountain ridges (flat flush relief on the west wall)
+ const peaks=[
+   [42.5,2.45,1.15,'#2e83a6'],[43.85,2.68,1.30,'#3795b5'],[45.35,2.52,1.20,'#2c7c9e'],
+   [46.85,2.78,1.35,'#3d9dbd'],[48.55,2.60,1.25,'#3085a8'],[50.10,2.72,1.20,'#3c98b8']
+ ]
+ for(const [pz,py,w,c] of peaks){
+   const x=wall+.017
+   face([x,1.74,pz-w],[x,1.74,pz],[x,py,pz],c,1.12)
+   face([x,1.74,pz],[x,1.74,pz+w],[x,py,pz],c,.84)
+ }
+ // Midground emerald/teal faceted headland slopes
+ for(const [pz,py,w,c] of [[42.9,2.18,.88,'#3ca895'],[44.45,2.24,.95,'#49bc98'],[46.05,2.14,.85,'#389f8d'],[47.65,2.28,.98,'#50c49b'],[49.45,2.20,.92,'#3ca692']]){
+   const x=wall+.025
+   face([x,1.72,pz-w],[x,1.72,pz],[x,py,pz],c,1.10)
+   face([x,1.72,pz],[x,1.72,pz+w],[x,py,pz],c,.82)
+ }
+ // Crisp stylized low-poly white clouds in the upper sky band
+ for(const [cz,cy,w,h] of [[44.65,3.26,.55,.16],[46.95,3.48,.68,.18],[49.15,3.18,.48,.14]]){
+   const x=wall+.024
+   quad([x,cy,cz-w],[x,cy,cz+w],[x,cy+h*.55,cz+w*.7],[x,cy+h*.55,cz-w*.7],'#ffffff',1)
+   face([x,cy+h*.55,cz-w*.55],[x,cy+h*.55,cz+w*.25],[x,cy+h*1.15,cz-w*.12],'#ffffff',1)
+   face([x,cy+h*.55,cz-.05],[x,cy+h*.55,cz+w*.65],[x,cy+h*.95,cz+w*.32],'#e4f9ff',1)
+   quad([x,cy-.04,cz-w*.88],[x,cy-.04,cz+w*.88],[x,cy,cz+w],[x,cy,cz-w],'#b8ecff',1)
+ }
+ // Distant faceted headland foliage tufts & sunlit water sparkle ribbons
  for(let i=0;i<34;i++){
    const z=42.62+i*.246
-   put('stone',wall+.02,1.77,z,.075,.4+.56*(1+sin(i*1.1))*.5,1.1,i%2?'#3296ad':'#57b4c1',0,0,0,true)
-   put('stone',wall+.05,1.78,z,.065,.17+.25*(1+sin(i*2))*.5,.58,i%2?'#369476':'#5cc693',0,0,0,true)
-   box(wall+.03,1.04+.68*(.5+.5*sin(i*13)),z,.01,.018,.16+.3*cos(i)**2,i%3?MINT:PEARL,0,0,0,true)
+   put('stone',wall+.02,1.77,z,.07,.38+.50*(1+sin(i*1.1))*.5,1.02,i%2?'#3296ad':'#57b4c1',0,0,0,true)
+   put('stone',wall+.048,1.78,z,.06,.16+.24*(1+sin(i*2))*.5,.55,i%2?'#369476':'#5cc693',0,0,0,true)
+   box(wall+.028,1.02+.68*(.5+.5*sin(i*13)),z,.01,.018,.18+.32*cos(i)**2,i%3?MINT:PEARL,0,0,0,true)
  }
+ // Flush seaside waterfront boardwalk railing & coastal coral blossoms (strictly <= wall+.038 below y 1.64, clear of Splash Targets)
+ box(wall+.022,1.22,46.56,.016,.038,8.64,'#e8ad76',0,0,0,true)
+ box(wall+.022,1.03,46.56,.014,.026,8.64,'#c98756',0,0,0,true)
+ for(let i=0;i<22;i++)box(wall+.020,1.05,42.38+i*.40,.016,.38,.032,'#b87349',0,0,0,true)
+ for(const [sz,sy,r,c] of [[43.05,1.38,.26,'#ff7aa8'],[43.65,1.32,.22,'#99e05a'],[44.85,1.34,.20,'#ff96bc'],[46.85,1.36,.24,'#ff7aa8'],[49.35,1.40,.28,'#ff8eb5'],[50.15,1.34,.24,'#8ad957']]){
+   const x=wall+.032
+   face([x,sy,sz-r],[x,sy,sz+r],[x,sy+r*1.1,sz],c,1.08)
+   face([x,sy,sz],[x,sy,sz+r*1.15],[x,sy+r*.85,sz+r*.45],c,.82)
+ }
+ // Stilt cabanas with connecting timber boardwalk, water reflection strips, scalloped pink dome roofs & cream eaves
+ box(wall+.08,1.71,45.55,.09,.036,3.55,'#d49263')
  for(const [z,r] of [[44.1,.46],[46.3,.32],[47,.24],[49.78,.6]]){
-   box(wall+.099,1.735,z,.13,.055,r*2.2,PEACH)
+   box(wall+.022,1.48,z,.012,.22,r*1.85,'#198e9c',0,0,0,true)               // dark water reflection under cabana
+   box(wall+.099,1.735,z,.13,.058,r*2.25,PEACH)
    for(let k=-2;k<=2;k++)beam([wall+.14,1.64,z+k*r*.42],[wall+.14,1.75+r*.8,z+k*r*.42],.013,PEARL,true)
-   put('dome',wall+.11,1.75+r*.8,z,.12,r*.62,r,'#ff6699',0,0,0,true)
-   box(wall+.11,1.75+r*.8,z,.245,.037,r*2,'#ffc0c1',0,0,0,true)
+   box(wall+.06,1.75+r*.4,z,.04,r*.68,r*1.6,'#8ef0f5',0,0,0,true)          // bright sky-glass cabana screen
+   put('dome',wall+.11,1.75+r*.8,z,.12,r*.64,r,'#ff6096',0,0,0,true)
+   put('dome',wall+.118,1.75+r*.84,z-.03*r,.11,r*.56,r*.78,'#ff8ab4',0,0,0,true)
+   box(wall+.11,1.75+r*.8,z,.245,.040,r*2.08,'#ffe2e6',0,0,0,true)
+   put('seed',wall+.11,1.75+r*1.42,z,.05,.07,.05,PEARL,0,0,0,true)         // roof finial
  }
+ // Curved fruiting palm trees with segmented tan trunks, coconut clusters and lush faceted fronds
  for(const [z,s,r] of [[43.32,1,.69],[47.24,1,.62],[48.65,-1,.49],[45.4,-1,.39]]){
    let p=[wall+.11,1.74,z]
    for(let i=1;i<=6;i++){
      const q=[wall+.11,1.74+i*r*.28,z+s*r*(i/6)**2]
-     beam(p,q,r*(.091-i*.006),i%2?'#915451':'#ad6750');p=q
+     beam(p,q,r*(.094-i*.006),i%2?'#995a4c':'#c27d58');p=q
+   }
+   for(let c=0;c<3;c++){
+     const cz=p[2]+(c-1)*r*.14, cy=p[1]-r*.12-(c%2)*r*.06
+     put('round',p[0]+.04,cy,cz,r*.18,r*.19,r*.18,'#ffbfcc')
+     put('stone',p[0]+.09,cy+r*.03,cz-r*.03,r*.06,r*.06,r*.06,PEARL,0,0,0,true)
    }
    spray(...p,r)
  }
@@ -132,15 +269,27 @@ export default function build(){
    put('round',x,F+.647,43.31,.169,.057,.151,'#ff485a')
    put('round',-32.316+s*.183,F+.649,43.317,.074,.158,.209,'#df2340')
  }
+ // Crisp painted floor contact shadows (flat at F+.0015..0028: grounding Villa, stepping stones & table legs, zero knee-space obstruction).
+ shadowDisc(-32.95,43.35,1.22,.49,F+.0016,'#114f5e',20)
+ shadowDisc(-32.95,43.35,1.11,.41,F+.0024,'#093542',20)
+ // Soft ambient occlusion footprint under the table overhang & tight dark contact shadows under the two end frames and lagoon plinth.
+ quad([X0-.06,F+.0016,SZ0+.02],[X1+.06,F+.0016,SZ0+.02],[X1+.06,F+.0016,LZ1+.08],[X0-.06,F+.0016,LZ1+.08],'#104d5d',1)
+ quad([X0-.02,F+.0024,LZ0-.04],[X1+.02,F+.0024,LZ0-.04],[X1+.02,F+.0024,LZ1+.05],[X0-.02,F+.0024,LZ1+.05],'#093542',1)
+ for(const lx of [X0+.05,X1-.15]){
+   quad([lx-.09,F+.0020,SZ0-.03],[lx+.19,F+.0020,SZ0-.03],[lx+.19,F+.0020,SZ1+.03],[lx-.09,F+.0020,SZ1+.03],'#0d4250',1)
+   quad([lx-.035,F+.0028,SZ0+.005],[lx+.135,F+.0028,SZ0+.005],[lx+.135,F+.0028,SZ1-.005],[lx-.035,F+.0028,SZ1-.005],'#072c38',1)
+ }
  // Broken arcs tessellated directly into the dry floor and the water.
  function ripple(x,y,z,r,width,c,phase=0){
    const p=(i,d)=>[x+d*cos(i*tau/24+phase),y,z+d*sin(i*tau/24+phase)]
    for(let i=0;i<24;i++)if(i%8!==0)quad(p(i,r),p(i+1,r),p(i+1,r+width),p(i,r+width),c)
  }
  for(const [i,[x,z,r]] of [[-31.47,42.18,.094],[-31.17,42.39,.142],[-30.72,42.69,.155],[-30.25,42.99,.14],[-29.94,43.31,.083]].entries()){
-   ripple(x,F+.008,z,r*1.7,.019,'#73e4e3',i*.31)
-   put('post',x,F+.006,z,r*2,.012,r*2,'#fff4d8')
-   put('post',x,F+.013,z,r*1.7,.003,r*1.7,'#fff6de',0,0,0,true)
+   shadowDisc(x+.016,z+.016,r*1.12,r*1.12,F+.0026,'#0b3f4e',14)
+   ripple(x,F+.008,z,r*1.7,.021,'#78ebea',i*.31)
+   put('post',x,F+.006,z,r*2.04,.012,r*2.04,'#dfd3b2')
+   put('post',x,F+.0125,z,r*1.90,.005,r*1.90,'#fff4d8')
+   put('post',x,F+.0155,z,r*1.65,.002,r*1.65,'#fff9e8',0,0,0,true)
  }
  for(const [x,z,r] of [[-31.32,43.84,.118],[-30.52,43.78,.066],[-30.2,43.92,.075],[-29.03,43.85,.062]]){
    put('round',x,WHI+.026,z,r*1.8,.083,r*1.8,PEARL)
@@ -149,54 +298,120 @@ export default function build(){
 
 
  // =====================================================================================================================
- // Table body
+ // Table body (sculpted pearl rim mouldings, recessed lagoon basin depth, underwater depth rings & caustic glow steps)
  // =====================================================================================================================
  // toe plinth and body of the lagoon block (child height)
- pad([X0+.04,LZ0,W-.08,LZ1-LZ0-.04],F,.08,'#0f4f4c')
- pad([X0,LZ0,W,LZ1-LZ0],F+.08,LO-F-.08-.06,JADE)
+ pad([X0+.04,LZ0,W-.08,LZ1-LZ0-.04],F,.08,'#0d4845')
+ pad([X0,LZ0,W,LZ1-LZ0],F+.08,LO-F-.08-.065,JADE)
+ // sculpted fascia panel reveals on lagoon body (far side and ends)
+ pad([X0+.10,LZ1-.01,W-.20,.016],F+.14,.32,'#196e67')
+ pad([X0+.10,LZ1-.01,W-.20,.018],F+.455,.018,'#32a999')
+ for(const x of [X0-.006,X1-.010])pad([x,LZ0+.08,.016,LZ1-LZ0-.16],F+.14,.32,'#196e67')
  // pearl fascia dots on the far face and both ends (the faces seen from the island aisle and from the sides)
- for(let i=0;i<10;i++)put('seed',X0+.18+i*(W-.36)/9,F+.30,LZ1+.005,.10,.13,.05,PEARL)
- for(const [x,s] of [[X0,-1],[X1,1]])for(let j=0;j<4;j++)put('seed',x+s*.005,F+.30,LZ0+.14+j*.24,.05,.13,.10,PEARL)
- // rims: pearl lacquer, 0.07 thick
- const rim=(x,z,w,d,y0,y1,c=PEARL)=>box(x+w/2,(y0+y1)/2,z+d/2,w,y1-y0,d,c)
- rim(X0,LZ1-.1,W,.1,LO-.06,LO)             // far rim
- rim(X0,LZ0,.1,LZ1-LZ0,LO-.06,LO)          // west rim
- rim(X1-.1,LZ0,.1,LZ1-LZ0,LO-.06,LO)       // east rim
- rim(X0,LZ0,W,.1,LO-.06,LO)                // near rim = the weir wall under the shelf
- // lagoon basin floor (sand), shallow ring, deep water, so the water reads as having depth
- pad([X0+.1,LZ0+.1,W-.2,LZ1-LZ0-.2],F+.5,.02,'#7fd9bb')
- pad([X0+.1,LZ0+.1,W-.2,LZ1-LZ0-.2],F+.52,.055,SHALLOW)
- pad([X0+.2,LZ0+.2,W-.4,LZ1-LZ0-.4],F+.52,.056,DEEP)
- pad([X0+.28,LZ0+.28,W-.56,LZ1-LZ0-.56],F+.52,.057,WATER)
+ for(let i=0;i<10;i++)put('seed',X0+.18+i*(W-.36)/9,F+.30,LZ1+.008,.10,.13,.05,PEARL)
+ for(const [x,s] of [[X0,-1],[X1,1]])for(let j=0;j<4;j++)put('seed',x+s*.008,F+.30,LZ0+.14+j*.24,.05,.13,.10,PEARL)
+ // Sculpted 3-tier rim moulding helper: dark underside shadow reveal -> pale-mint cove -> overhanging pearl bullnose cap
+ const rim=(x,z,w,d,y0,y1,c=PEARL)=>{
+   const h=y1-y0
+   box(x+w/2,y0+h*.14,z+d/2,w-.006,h*.28,d-.006,'#125853')
+   box(x+w/2,y0+h*.44,z+d/2,w+.006,h*.34,d+.006,'#d2eae2')
+   box(x+w/2,y0+h*.79,z+d/2,w+.020,h*.42,d+.020,c)
+ }
+ rim(X0,LZ1-.1,W,.1,LO-.065,LO)             // far rim
+ rim(X0,LZ0,.1,LZ1-LZ0,LO-.065,LO)          // west rim
+ rim(X1-.1,LZ0,.1,LZ1-LZ0,LO-.065,LO)       // east rim
+ rim(X0,LZ0,W,.1,LO-.065,LO)                // near rim = the weir wall under the shelf
+ // Rounded corner cap bosses on lagoon corners
+ for(const cx of [X0+.045,X1-.045])for(const cz of [LZ0+.045,LZ1-.045])
+   put('post',cx,LO-.015,cz,.125,.030,.125,'#f7fbf6')
+ // Recessed lagoon basin inner wet-tile walls (dropping from rim underside to basin floor with meniscus sheen)
+ const bWall=(x,z,w,d,y0,y1)=>{
+   box(x+w/2,(y0+y1)/2,z+d/2,w,y1-y0,d,'#1d8780')
+   box(x+w/2,y1-.010,z+d/2,w,0.020,d,'#125a57')
+ }
+ bWall(X0+.10,LZ1-.116,W-.20,.016,F+.515,LO-.008)
+ bWall(X0+.10,LZ0+.10,W-.20,.016,F+.515,LO-.008)
+ bWall(X0+.10,LZ0+.10,.016,LZ1-LZ0-.20,F+.515,LO-.008)
+ bWall(X1-.116,LZ0+.10,.016,LZ1-LZ0-.20,F+.515,LO-.008)
+ // Stepped underwater bathymetry terraces (cleanly beneath surf at WLO+.006 and N06b wakes at WLO+.0112..0126)
+ pad([X0+.10,LZ0+.10,W-.20,LZ1-LZ0-.20],F+.515,.056,'#7ce9cf')              // shallow outer shelf (top WLO-.004)
+ pad([X0+.17,LZ0+.16,W-.34,LZ1-LZ0-.32],F+.515,.0585,'#48d5bf')             // mid-shallow aqua terrace (top WLO-.0015)
+ pad([X0+.26,LZ0+.22,W-.52,LZ1-LZ0-.44],F+.515,.0605,'#23afa2')             // mid-deep jade terrace (top WLO+.0005)
+ pad([X0+.36,LZ0+.28,W-.72,LZ1-LZ0-.56],F+.515,.0620,'#168a87')             // deep lagoon centre (top WLO+.002)
+ // Painted underwater depth contour rings & aquamarine caustic glow steps beneath the water surface
+ function depthRing(cx,cz,rx,rz,w,y,c,segs=24){
+   const clampX=v=>Math.max(X0+.13,Math.min(X1-.13,v))
+   const clampZ=v=>Math.max(LZ0+.13,Math.min(LZ1-.13,v))
+   const p=(i,dr)=>[clampX(cx+(rx+dr)*cos(i*tau/segs)),y,clampZ(cz+(rz+dr)*sin(i*tau/segs))]
+   for(let i=0;i<segs;i++)quad(p(i,0),p(i+1,0),p(i+1,w),p(i,w),c,1)
+ }
+ depthRing(IX,IZ,.48,.36,.038,WLO+.0032,'#5ce2cf',28)
+ depthRing(IX,IZ,.58,.41,.026,WLO+.0026,'#34c4b5',28)
+ depthRing(IX,IZ,.39,.31,.032,WLO+.0040,'#9af8e6',24)
+ // Underwater caustic glow diamond steps across open lagoon floor (strictly at WLO+.0034, below surf & wakes)
+ for(const [cx,cz,rx,rz] of [[-31.18,44.62,.19,.11],[-30.72,44.46,.15,.09],[-29.36,44.72,.17,.10],[-31.38,44.82,.12,.08]]){
+   const y=WLO+.0034
+   quad([cx-rx,y,cz],[cx,y,cz-rz],[cx+rx,y,cz],[cx,y,cz+rz],'#7cf0dc',1)
+   quad([cx-rx*.52,y+.0006,cz],[cx,y+.0006,cz-rz*.52],[cx+rx*.52,y+.0006,cz],[cx,y+.0006,cz+rz*.52],'#b4fff0',1)
+ }
 
- // tide shelf (0.85 m rim). Open underneath: posts at the two ends only.
+ // tide shelf (0.85 m rim). Open underneath: posts at the two ends only (0.72 m clear knee space preserved).
  const sy=F+.72
- pad([X0,SZ0+.002,W,SZ1-SZ0-.002],sy,.10,JADE2)                       // slab body
- pad([X0+.02,SZ0+.001,W-.04,.012],sy,.03,'#0f4f4c')        // dark lower lip along the knee side
- rim(X0,SZ0,W,.06,F+.82,HI)                                  // near rim (wheelchair edge)
- rim(X0,SZ0,.07,SZ1-SZ0,F+.82,HI)                            // west rim
- rim(X1-.07,SZ0,.07,SZ1-SZ0,F+.82,HI)                        // east rim
- rim(X0,SZ1-.06,1.5,.06,F+.82,HI)                            // far rim, west part (the spill gap is x -30.25..-29.95)
- rim(X0+1.8,SZ1-.06,W-1.8,.06,F+.82,HI)                      // far rim, east part
- pad([X0+.07,SZ0+.06,W-.14,SZ1-SZ0-.06],F+.82,.012,SHALLOW) // pool floor of the shelf
- pad([X0+.16,SZ0+.14,W-.32,SZ1-SZ0-.2],F+.82,.016,WATER)
- // two end frames (knee clearance 0.72 m, 2.65 m wide between them)
- for(const x of [X0+.05,X1-.15])pad([x,SZ0+.04,.1,SZ1-SZ0-.08],F,.72,JADE)
- pad([X0+.05,SZ0+.04,.1,.08],F,.02,'#0f4f4c')
+ pad([X0,SZ0+.002,W,SZ1-SZ0-.002],sy,.10,JADE2)                             // slab body (underside strictly at sy = F+.72)
+ pad([X0+.02,SZ0+.001,W-.04,.014],sy,.024,'#0f4f4c')                        // dark lower lip along the knee side
+ pad([X0+.08,SZ0-.004,W-.16,.012],sy+.032,.054,'#1c7c73')                   // recessed apron panel along wheelchair front
+ pad([X0+.08,SZ0-.005,W-.16,.014],sy+.082,.014,'#38b5a3')                   // crisp upper highlight reveal under rim
+ rim(X0,SZ0,W,.065,F+.814,HI)                                               // near rim (open wheelchair edge, zero tall barriers)
+ rim(X0,SZ0,.07,SZ1-SZ0,F+.814,HI)                                          // west rim
+ rim(X1-.07,SZ0,.07,SZ1-SZ0,F+.814,HI)                                      // east rim
+ rim(X0,SZ1-.06,1.5,.06,F+.814,HI)                                          // far rim, west part (the spill gap is x -30.25..-29.95)
+ rim(X0+1.8,SZ1-.06,W-1.8,.06,F+.814,HI)                                    // far rim, east part
+ for(const cx of [X0+.036,X1-.036])for(const cz of [SZ0+.034,SZ1-.032])
+   put('post',cx,HI-.014,cz,.10,.028,.10,'#f7fbf6')                         // rounded corner cap bosses on shelf rim
+ // Recessed tide-shelf inner wet basin walls & meniscus line (clean break at spill gap x -30.25..-29.95)
+ bWall(X0+.07,SZ0+.065,W-.14,.014,F+.812,HI-.005)
+ bWall(X0+.07,SZ0+.065,.014,SZ1-SZ0-.125,F+.812,HI-.005)
+ bWall(X1-.084,SZ0+.065,.014,SZ1-SZ0-.125,F+.812,HI-.005)
+ bWall(X0+.07,SZ1-.074,1.43,.014,F+.812,HI-.005)
+ bWall(X0+1.80,SZ1-.074,W-1.87,.014,F+.812,HI-.005)
+ // Stepped shelf bathymetry terraces & underwater caustic shimmer (strictly below surf2 at WHI+.006 and wakes at WHI+.0124)
+ pad([X0+.07,SZ0+.065,W-.14,SZ1-SZ0-.125],F+.814,.015,'#89f0d8')            // outer shallow shelf (top WHI-.001)
+ pad([X0+.14,SZ0+.12,W-.28,SZ1-SZ0-.23],F+.814,.0175,'#45d6bf')             // mid aqua channel (top WHI+.0015)
+ pad([X0+.24,SZ0+.17,W-.48,SZ1-SZ0-.33],F+.814,.0200,'#21b0a4')             // deep shelf trough (top WHI+.004)
+ for(const [cx,cz,rx,rz] of [[-31.18,43.84,.18,.08],[-30.35,43.86,.22,.09],[-29.68,43.84,.20,.08],[-29.08,43.85,.13,.07]]){
+   const y=WHI+.0048
+   quad([cx-rx,y,cz],[cx,y,cz-rz],[cx+rx,y,cz],[cx,y,cz+rz],'#7cf2df',1)
+   quad([cx-rx*.48,y+.0005,cz],[cx,y+.0005,cz-rz*.48],[cx+rx*.48,y+.0005,cz],[cx,y+.0005,cz+rz*.48],'#bcfff3',1)
+ }
+ // two sculpted end frames (knee clearance strictly 0.72 m high, 2.65 m wide clear between them)
+ for(const [x,inS] of [[X0+.05,1],[X1-.15,-1]]){
+   pad([x,SZ0+.04,.10,SZ1-SZ0-.08],F,.72,JADE)                              // core leg frame
+   pad([x-.006,SZ0+.036,.112,SZ1-SZ0-.072],F,.055,'#0e4845')                // recessed dark toe-kick plinth
+   pad([x+(inS>0?.088:-.004),SZ0+.055,.016,SZ1-SZ0-.11],F+.055,.65,'#155f59') // darker beveled inner face facing knee opening
+   pad([x+.012,SZ0+.034,.076,.014],F+.08,.60,'#2b9b8b')                     // sunlit front vertical chamfer highlight
+ }
  // support wall behind the knee space (the lagoon block's near face), painted pale so the knee space reads as intentional
  pad([X0,SZ1,W,.06],F+.54,.18,'#16615c')
- // pearl nosing on the wheelchair edge: a row of pearls on the near rim
- for(let i=0;i<11;i++)put('seed',X0+.22+i*(W-.44)/10,HI+.012,SZ0+.03,.07,.06,.07,PEARL)
+ // pearl nosing on the wheelchair edge: a row of sculpted pearl bumper domes on the near rim
+ for(let i=0;i<11;i++){
+   const px=X0+.22+i*(W-.44)/10
+   put('post',px,HI+.002,SZ0+.032,.078,.006,.078,'#d0e7df')
+   put('seed',px,HI+.012,SZ0+.032,.068,.056,.068,PEARL)
+ }
  // wheelchair marker: a small coral inlay plate in the middle of the near rim
- box(CX,F+.78,SZ0+.006,.5,.045,.012,CORAL)
+ box(CX,F+.778,SZ0-.002,.52,.048,.014,'#d95f6f')
+ box(CX,F+.778,SZ0-.006,.48,.038,.012,CORAL)
 
  // =====================================================================================================================
  // Spill from the shelf down into the lagoon
  // =====================================================================================================================
  const sx=-30.1
- box(sx,F+.70,SZ1+.0,.30,.27,.045,SHALLOW,0,0,0,true)                  // sheet of water over the weir wall
- put('box',sx,F+.60,SZ1+.17,.30,.05,.38,WATER,.9,0,0,true)             // fall into the lagoon
- for(let i=0;i<3;i++)put('band',sx+(i-1)*.08,WLO+.006,LZ0+.22+i*.04,.07+i*.03,.07+i*.03,.5,PEARL,PI/2,0,0,true)
+ box(sx,WHI+.006,SZ1-.015,.30,.012,.045,'#ecfffb',0,0,0,true)               // bright foam crest bar at weir lip
+ box(sx,F+.70,SZ1+.0,.30,.27,.045,SHALLOW,0,0,0,true)                       // sheet of water over the weir wall
+ for(const dx of [-.10,0,.10])box(sx+dx,F+.70,SZ1+.026,.024,.24,.012,'#d8fff7',0,0,0,true) // glistening vertical cascade ribs
+ put('box',sx,F+.60,SZ1+.17,.30,.05,.38,WATER,.9,0,0,true)                  // fall into the lagoon
+ for(let i=0;i<3;i++)put('band',sx+(i-1)*.08,WLO+.007,LZ0+.22+i*.04,.07+i*.03,.07+i*.03,.5,PEARL,PI/2,0,0,true)
+ ripple(sx,WLO+.0115,LZ0+.25,.11,.013,'#f0fffc',.4)
 
  // =====================================================================================================================
  // Ripples, broken island shoreline foam & directional wake helpers (flat lit pale foam, zero z-fighting above water)
@@ -239,22 +454,28 @@ export default function build(){
    put('band',x,WLO+.008,z,r,r*.68,.1,PEARL,PI/2,0,0,true)
 
  // =====================================================================================================================
- // Tidekeeper island
+ // Tidekeeper island (layered beach collar, dry-sand headland, stepped moss tiers & faceted quartz/coral shore rocks)
  // =====================================================================================================================
  const top=WLO+.14
- put('round',IX,WLO+.0,IZ,.70,.26,.58,SAND,0,.4,0)                                 // sand mound
- put('round',IX+.02,WLO+.085,IZ,.48,.12,.40,'#c7e8a8',0,.2,0)                       // mossy cap
- put('stone',IX-.30,WLO+.05,IZ+.12,.14,.10,.12,'#e9b8a8',0,.5,0)                     // pink shore rocks
- put('stone',IX+.29,WLO+.04,IZ-.14,.12,.08,.10,TEAL,0,1.2,0)
- put('stone',IX+.12,WLO+.04,IZ+.25,.10,.07,.08,'#e9b8a8',0,2.2,0)
+ put('round',IX,WLO-.012,IZ,.73,.16,.60,'#c9b183',0,.4,0)                          // wet-sand tidal beach collar
+ put('round',IX,WLO+.018,IZ,.66,.22,.54,'#f4e5bc',0,.4,0)                          // warm dry-sand beach tier
+ put('round',IX+.01,WLO+.072,IZ,.52,.13,.43,'#6cc978',0,.28,0)                     // lower emerald headland shelf
+ put('round',IX+.02,WLO+.102,IZ,.40,.095,.33,'#b3ec8d',0,.18,0)                    // sunlit upper moss terrace
+ put('stone',IX-.30,WLO+.052,IZ+.12,.14,.10,.12,'#eea9a0',0,.5,0)                  // NW pink shore rock (hugs N06b collar)
+ put('stone',IX-.23,WLO+.075,IZ+.16,.075,.065,.07,'#f7d0c4',0,1.1,0)               // secondary rose quartz pebble
+ put('stone',IX+.29,WLO+.042,IZ-.14,.12,.085,.10,TEAL,0,1.2,0)                     // SE teal shore rock (hugs N06b collar)
+ put('stone',IX+.22,WLO+.062,IZ-.19,.07,.055,.065,'#64ded0',0,.4,0)                // secondary aqua pebble
+ put('stone',IX+.12,WLO+.045,IZ+.25,.10,.07,.08,'#e9b8a8',0,2.2,0)
+ put('stone',IX-.11,WLO+.065,IZ-.22,.085,.055,.07,'#d8a4e8',0,.8,0)                // tiny amethyst beach cobble
  // tiny alien reeds (model plant helper is far too big, so these are hand-set)
- for(const [dx,dz,h,c] of [[-.22,-.16,.14,'#47a67c'],[-.17,-.2,.10,'#aace60'],[.30,.1,.12,'#47a67c'],[.25,.2,.08,'#75d9b4']]){
+ for(const [dx,dz,h,c] of [[-.22,-.16,.14,'#3c9e74'],[-.17,-.2,.10,'#aace60'],[.30,.1,.12,'#3c9e74'],[.25,.2,.08,'#75d9b4']]){
    beam([IX+dx,top-.02,IZ+dz],[IX+dx*1.15,top-.02+h,IZ+dz],.008,c)
-   put('seed',IX+dx*1.15,top-.02+h,IZ+dz,.04,.04,.04,GOLD,0,0,0,true)
+   put('seed',IX+dx*1.15,top-.02+h,IZ+dz,.044,.044,.044,GOLD,0,0,0,true)
  }
  // coral shrub beside the figure
  for(const [dx,dy,c] of [[-.18,.16,CORAL],[-.15,.12,CORAL],[-.22,.10,'#ffa6b0']]){
    beam([IX-.14,top-.01,IZ+.04],[IX+dx-.02,top+dy,IZ+.04+dx*.3],.008,c)
+   put('seed',IX+dx-.02,top+dy,IZ+.04+dx*.3,.024,.024,.024,'#ffd2d9',0,0,0,true)
  }
 
  // Tidekeeper is drawn at table scale, then enlarged by K about the island centre so he reads from the Sluice exit
@@ -265,17 +486,18 @@ export default function build(){
  const stube=(pts,r,...q)=>tube(pts.map(qp),r*K,...q)
  // --- the Tidekeeper: dome head, two gold eyes, water-twist body, leaf fins, coral crown, pink boat on the palm
  const bodyY=top+.02
- for(let i=0;i<6;i++){                       // spiral stack of translucent-teal lobes
-   const t=i/5, r=.095*(1-.55*t), y=bodyY+.03+i*.06
-   sput('round',IX+sin(i*1.3)*.028,y,IZ+cos(i*1.3)*.02,r*2.1,.072,r*2.1,i%2?MINT:TEAL)
+ for(let i=0;i<6;i++){                       // spiral stack of translucent-teal lobes with crisp shadow collar separation
+   const t=i/5, r=.095*(1-.55*t), y=bodyY+.03+i*.06, ox=sin(i*1.3)*.028, oz=cos(i*1.3)*.02
+   sput('round',IX+ox,y-.018,IZ+oz,r*1.85,.034,r*1.85,'#167d85')
+   sput('round',IX+ox,y,IZ+oz,r*2.15,.074,r*2.15,i%2?MINT:TEAL)
  }
  const hy=bodyY+.43
  sput('round',IX,hy,IZ,.27,.23,.24,INDIGO)                                       // dome head
- sput('round',IX,hy+.065,IZ+.012,.17,.10,.15,'#4252c4')                          // lighter crown facet
+ sput('round',IX,hy+.065,IZ+.012,.17,.10,.15,'#4658cf')                          // lighter crown facet
  for(const s of [-1,1]){
-   sput('seed',IX+s*.062,hy+.004,IZ-.09,.085,.095,.045,GOLD,0,0,0,true)         // gold eyes
-   sput('seed',IX+s*.058,hy+.004,IZ-.112,.032,.07,.02,PLUM)                    // slit pupils
-   sput('seed',IX+s*.05,hy+.03,IZ-.118,.018,.018,.012,PEARL,0,0,0,true)        // glints
+   sput('seed',IX+s*.062,hy+.004,IZ-.09,.088,.098,.045,GOLD,0,0,0,true)          // gold eyes
+   sput('seed',IX+s*.058,hy+.004,IZ-.112,.032,.072,.02,PLUM)                     // slit pupils
+   sput('seed',IX+s*.048,hy+.032,IZ-.119,.020,.020,.012,PEARL,0,0,0,true)        // crisp eye glints
    // leaf fins fan out behind each side of the head
    for(let k=0;k<3;k++)sput('tri',IX+s*(.11+k*.03),hy-.02+k*.035,IZ+.05+k*.012,.05+k*.01,.20-k*.03,.012,k%2?MINT:TEAL,0,s*(.5+k*.2),-s*(.75+k*.28))
  }
@@ -283,7 +505,7 @@ export default function build(){
  // coral crown
  for(const [dx,dz,tx,tz] of [[-.04,0,-.09,.03],[.035,.01,.09,.01],[0,.03,0,.1]]){
    sbeam([IX+dx,hy+.09,IZ+dz],[IX+tx,hy+.20,IZ+tz],.011,CORAL)
-   sput('seed',IX+tx,hy+.205,IZ+tz,.04,.04,.04,PEACH,0,0,0,true)
+   sput('seed',IX+tx,hy+.205,IZ+tz,.044,.044,.044,PEACH,0,0,0,true)
  }
  // the reaching arm and the pink sixth boat on the palm, held out toward the Sluice exit side
  const hx=IX+.30, hz=IZ-.18, hh=bodyY+.30
@@ -318,20 +540,46 @@ export default function build(){
    put('round',x,WLO+.015,z,r*2,.05,r*2,PEARL)
    put('seed',x-r*.3,WLO+.04,z-r*.3,r*.9,r*.7,r*.9,'#ffffff',0,0,0,true)
  })
- // petal boat: curved petal hull, cream cup, little sail, lantern, plus swept bow-wave & directional V-wake. h = heading
+ // petal boat: beveled chine hull, cream gunwale & cup, two-panel cambered main sail + foresail jib, boom spar, lantern,
+ // plus swept bow-wave & directional V-wake (N06b preserved). h = heading
  const boat=(x,y,z,h,c,sail,lantern=true)=>{
    const fx=cos(h), fz=sin(h), px=-fz, pz=fx
-   put('round',x,y+.018,z,.22,.038,.10,c,0,h,0)
-   put('round',x+fx*.10,y+.026,z+fz*.10,.07,.028,.05,c,0,h,0)                     // raised prow
-   put('round',x,y+.034,z,.14,.03,.062,'#fff0d8',0,h,0)                           // cup
-   // Broadside to the Sluice, with a contrasting folded edge and seed finial.
-   const tip=[x,y+.245,z],fold=[x,y+.054,z-.03]
-   for(const k of [-1,1])face(tip,fold,[x+k*.109*cos(h),y+.054,z+k*.109*sin(h)],sail,k>0?.74:1.14)
-   beam([x,y+.033,z],tip,.005,INDIGO)
+   const pt3=(f,s,yy)=>[x+f*fx+s*px, y+yy, z+f*fz+s*pz]
+   // Faceted beveled low-poly hull chine with crisp sunlit upper sheer, shaded lower chine, cream gunwale & dark keel shadow
+   const bowTop=pt3(.132,0,.048), bowWat=pt3(.112,0,.014)
+   const stnTopL=pt3(-.104,-.038,.042), stnTopR=pt3(-.104,.038,.042)
+   const stnWatL=pt3(-.092,-.028,.014), stnWatR=pt3(-.092,.028,.014)
+   for(const s of [-1,1]){
+     const midTop=pt3(.012,s*.056,.044), midChine=pt3(.010,s*.050,.028), midWat=pt3(.008,s*.038,.014)
+     const stnTop=s<0?stnTopL:stnTopR, stnWat=s<0?stnWatL:stnWatR
+     const stnChine=pt3(-.098,s*.034,.027)
+     const hi=s<0?1.12:.88, lo=s<0?.82:.64
+     // Fore & aft sheer facets + lower chine bevel facets
+     face(bowTop,midTop,midChine,c,hi); face(bowTop,midChine,bowWat,c,lo)
+     quad(midTop,stnTop,stnChine,midChine,c,hi); quad(midChine,stnChine,stnWat,midWat,c,lo)
+     face(bowWat,midChine,midWat,'#134f56',.85)
+     // Crisp cream gunwale lip bevel along top sheer
+     const gunInM=pt3(.010,s*.042,.047), gunInS=pt3(-.096,s*.026,.045)
+     face(bowTop,midTop,gunInM,'#fff4dc',1.02)
+     quad(midTop,stnTop,gunInS,gunInM,'#fff4dc',.96)
+   }
+   quad(stnTopL,stnTopR,stnWatR,stnWatL,c,.72)                                      // bevelled transom stern
+   put('round',x,y+.034,z,.14,.028,.062,'#fff0d8',0,h,0)                            // inner cream petal cup
+   // Two-panel cambered main sail + triangular foresail jib with sunlit/shaded facet contrast, boom spar & masthead pennant
+   const mastTop=pt3(.005,0,.252), boomFwd=pt3(.005,0,.064), boomAft=pt3(-.096,0,.060)
+   const belly=pt3(-.044,.024,.138), jibFoot=pt3(.110,0,.056), jibMid=pt3(.048,-.014,.118)
+   face(mastTop,boomFwd,belly,sail,1.16)                                            // sunlit luff facet of main sail
+   face(mastTop,belly,boomAft,sail,.84)                                             // shaded leech facet of main sail
+   face(boomFwd,boomAft,belly,sail,.96)                                             // lower cambered foot facet
+   face(mastTop,pt3(.014,0,.068),jibMid,'#fff6e3',1.12)                             // crisp cream foresail jib (upper)
+   face(pt3(.014,0,.068),jibFoot,jibMid,'#fff6e3',.88)                              // foresail jib (lower)
+   face(mastTop,pt3(.005,0,.232),pt3(-.052,.010,.242),c,1.18)                       // tiny fluttering masthead pennant
+   beam(pt3(.005,0,.034),mastTop,.0055,INDIGO)                                      // mast
+   beam(boomFwd,boomAft,.0045,'#5e3b5c')                                            // horizontal boom spar
    ripple(x,y+.012,z,.146,.01,PEARL,h)
-   put('seed',x,y+.245,z,.032,.032,.032,AMBER,0,0,0,true)
+   put('seed',x+fx*.005,y+.254,z+fz*.005,.030,.030,.030,AMBER,0,0,0,true)           // masthead seed finial
    if(lantern)put('seed',x-cos(h)*.085,y+.058,z-sin(h)*.085,.04,.045,.04,AMBER,0,0,0,true)
-   // Directional bow-wave foam strips, diverging Kelvin V-wake arms & nested stern chevrons
+   // Directional bow-wave foam strips, diverging Kelvin V-wake arms & nested stern chevrons (N06b)
    // Shelf WATER pad top is WHI+.006 (glow WHI+.010); Lagoon WATER pad top is WLO+.002 (glow WLO+.010)
    const b=y===WHI?shelfBounds:lagoonBounds
    const wy=y===WHI?WHI+.0138:WLO+.0124, wy2=y===WHI?WHI+.0124:WLO+.0112
@@ -371,29 +619,44 @@ export default function build(){
  const ceil=F+4.64
  const yS=PCY+PD/2*Math.sin(-tilt), yN=PCY-PD/2*Math.sin(-tilt)
  const zS=PCZ-PD/2*Math.cos(tilt), zN=PCZ+PD/2*Math.cos(tilt)
- // frame (pale jade lacquer) and hangers
- const fr=(a,b)=>beam(a,b,.035,'#bfe9dc')
+ // Sculpted double-stepped architectural skylight bezel frame (pale mint outer lip + recessed inner teal step) and hangers
+ const fr=(a,b,r,ink)=>beam(a,b,r,ink)
  const c=[[CX-PW/2,yS,zS],[CX+PW/2,yS,zS],[CX+PW/2,yN,zN],[CX-PW/2,yN,zN]]
- for(let i=0;i<4;i++)fr(c[i],c[(i+1)%4])
+ const cIn=[[CX-PW/2+.09,yS-.025,zS+.06],[CX+PW/2-.09,yS-.025,zS+.06],[CX+PW/2-.09,yN-.025,zN-.06],[CX-PW/2+.09,yN-.025,zN-.06]]
+ for(let i=0;i<4;i++){
+   fr(c[i],c[(i+1)%4],.052,'#dff5ee')
+   fr(cIn[i],cIn[(i+1)%4],.028,'#75beb2')
+ }
  for(const p of c){
    beam(p,[p[0],ceil,p[2]],.012,'#d8f3ea')
    put('flute',p[0],ceil,p[2],.07,.04,.07,'#bfe9dc')
  }
- // panel with ripple texture
+ // panel with crisp concentric turquoise & white agate-ripple rings
  const rip=(()=>{
    const cv=document.createElement('canvas');cv.width=1024;cv.height=560
    const a=cv.getContext('2d')
-   const gr=a.createLinearGradient(0,0,0,560);gr.addColorStop(0,'#a9f2de');gr.addColorStop(1,'#4fd1b5');a.fillStyle=gr;a.fillRect(0,0,1024,560)
-   a.lineWidth=7
-   for(const [cx,cy,n] of [[250,220,9],[700,330,10],[470,110,6],[880,120,5],[150,470,5]]){
+   const rg=a.createRadialGradient(512,280,24,512,280,540)
+   rg.addColorStop(0,'#9af7e6');rg.addColorStop(.55,'#57d9c4');rg.addColorStop(1,'#29a59c')
+   a.fillStyle=rg;a.fillRect(0,0,1024,560)
+   // Bold concentric centre skylight ripples echoing the ceiling medallion
+   for(let k=1;k<=11;k++){
+     a.lineWidth=k%2?8:5
+     a.strokeStyle=`rgba(244,255,252,${Math.max(.22,.92-k*.065)})`
+     a.beginPath();a.ellipse(512,280,k*46,k*26,0,0,tau);a.stroke()
+     a.lineWidth=4
+     a.strokeStyle=`rgba(16,118,114,${Math.max(.15,.52-k*.035)})`
+     a.beginPath();a.ellipse(512,280,k*46+11,k*26+6,0,0,tau);a.stroke()
+   }
+   // Subtle corner shimmer rings
+   a.lineWidth=5
+   for(const [cx,cy,n] of [[190,150,4],[835,410,4]]){
      for(let k=1;k<=n;k++){
-       a.strokeStyle=`rgba(255,255,255,${.85-k*.07})`;a.beginPath();a.ellipse(cx,cy,k*34,k*20,0,0,tau);a.stroke()
-       a.strokeStyle=`rgba(10,120,110,${.55-k*.04})`;a.beginPath();a.ellipse(cx,cy,k*34+11,k*20+7,0,0,tau);a.stroke()
+       a.strokeStyle=`rgba(232,255,250,${.55-k*.10})`;a.beginPath();a.ellipse(cx,cy,k*30,k*17,0,0,tau);a.stroke()
      }
    }
    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
  })()
- const panel=new T.Mesh(new T.PlaneGeometry(PW,PD),new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.58,depthWrite:false,side:T.DoubleSide}))
+ const panel=new T.Mesh(new T.PlaneGeometry(PW,PD),new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.74,depthWrite:false,side:T.DoubleSide}))
  panel.position.copy(V(CX,PCY,PCZ));panel.rotation.x=-PI/2+tilt;panel.name='ripplePanel';g.add(panel)
  // plaque hung under the south edge, readable from the Sluice exit
  sign('Little Lagoon',CX,yS-.34,zS-.01,1.5,.3,'#124f55',0,'#d8fbe9')

@@ -16,8 +16,10 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 
 const PI=Math.PI
-const C={road:'#46406e',roadD:'#2a2548',wall:'#3a3163',wallL:'#8a6fd1',orange:'#ff8a2a',yellow:'#ffd23f',lime:'#c9f23a',pink:'#f23d9d',
- cream:'#fff1c4',ink:'#16141f',blue:'#2f78ff',cyan:'#4fd3ff',silver:'#cfd5e2',red:'#e0261f',mint:'#5be3b0',teal:'#2bb7b0',white:'#f6f2ea'}
+const C={road:'#46406e',roadD:'#2a2548',wall:'#3a3163',wallL:'#8a6fd1',wallM:'#514284',orange:'#ff8a2a',orangeH:'#ff6919',
+ yellow:'#ffd23f',amber:'#ffb338',lime:'#c9f23a',pink:'#f23d9d',coral:'#ff478a',cream:'#fff1c4',ink:'#16141f',inkL:'#241e3c',
+ shadow:'#1a1533',shadowD:'#120e24',blue:'#2f78ff',cyan:'#4fd3ff',cyanH:'#24e4ff',silver:'#cfd5e2',steel:'#8d97b2',
+ red:'#e0261f',mint:'#5be3b0',teal:'#2bb7b0',white:'#f6f2ea'}
 const HW=.25            // ribbon half width
 
 // ---- small vector kit in plan space (x east, y up, z north) ----------------------------------------------------------------
@@ -100,17 +102,22 @@ function sweep(g,F,prof,color,{lit=false,mask=null,from=0,to=F.length-1}={}){
  const o=new T.Mesh(geo,mat);g.add(o);return o
 }
 const BEAM=[[-HW,0],[HW,0],[HW,-.11],[-HW,-.11],[-HW,0]]
-const KERB=(s)=>[[s*HW,0],[s*(HW-.06),0],[s*(HW-.06),.06],[s*HW,.06],[s*HW,0]]
+const KERB=(s)=>[[s*HW,0],[s*(HW-.06),0],[s*(HW-.06),.062],[s*HW,.062],[s*HW,0]]
 const LINE=[[-.012,.004],[.012,.004]]
 const WALL=(s)=>[[s*(HW-.012),.03],[s*(HW-.012),.14]]
 
 function ribbonFull(g,F,from,to,lit=false){
  sweep(g,F,BEAM,C.road,{from,to})
  sweep(g,F,[[-HW+.01,-.11],[HW-.01,-.11]],C.roadD,{from,to})
+ // recessed dark central box-girder keel along the ribbon underside for overhead silhouette depth
+ sweep(g,F,[[-.08,-.111],[.08,-.111],[.058,-.144],[-.058,-.144]],C.inkL,{from,to})
  for(const s of [-1,1]){
   sweep(g,F,KERB(s),C.orange,{from,to})
+  // contrasting dark inner guardrail bevel & crisp warm upper trim lip
+  sweep(g,F,[[s*(HW-.066),.002],[s*(HW-.066),.058],[s*(HW-.056),.066]],C.inkL,{from,to})
+  sweep(g,F,[[s*(HW-.046),.066],[s*(HW+.002),.066]],C.amber,{from,to})
   sweep(g,F,[[s*(HW+.001),-.086],[s*(HW+.001),.085]],C.roadD,{from,to})
-  for(const y of [-.111,.084])sweep(g,F,[[s*(HW+.003),y],[s*(HW+.003),y+.036],[s*(HW-.03),y+.036]],'#ff6919',{from,to,lit:true})
+  for(const y of [-.111,.084])sweep(g,F,[[s*(HW+.003),y],[s*(HW+.003),y+.036],[s*(HW-.03),y+.036]],C.orangeH,{from,to,lit:true})
  }
  sweep(g,F,[[-.012,.006],[.012,.006]],C.lime,{from,to,mask:i=>(i>>2)%3!==2})
 }
@@ -218,45 +225,94 @@ function angel(K){
 
 // The same arrow stencil appears on the deck fascia and the two outward
 // faces of the rail. Local X follows the racer, including through the banks.
-function arrows(K,side,s){
+function arrows(K,side,s,col=C.cyanH){
  for(let i=-1;i<=1;i++)for(const dir of [-1,1])
-   K('box',i*.112*s,dir*.033*s,side,.037*s,.095*s,.011,'#24e4ff',true,0,0,dir*.62)
+   K('box',i*.112*s,dir*.033*s,side,.037*s,.095*s,.012,col,true,0,0,dir*.62)
 }
+
+// Flat forward-pointing recessed speed-chevron inlay on the track roadbed (local +X forward, +Y up).
+function deckChevrons(K,col=C.cyanH,count=2,s=1){
+ K('box',0,.0035,0,(.15*count+.08)*s,.005,.25*s,C.ink)
+ for(let i=0;i<count;i++){
+   const ox=(i-(count-1)/2)*.145*s
+   for(const dir of [-1,1])
+     K('box',ox,.0085,dir*.05*s,.032*s,.006,.122*s,col,true,0,dir*.62,0)
+ }
+}
+
+const CEIL=4.42         // seated cleanly into S8 ceiling lid0 (y 4.40..4.59)
 
 function raceDetails(F,S,at){
  const {box,put,beam}=ctx,orange='#ff6616'
+ // Side fascia cyan speed arrows with subtle recessed dark backing pads
  for(const [tag,locations] of [
    ['climb',[.17,.49,.76]],['east',[.23,.47,.79]],['dive',[.16,.38]],
    ['south',[.28,.58,.86]],['ne',[.44]],['gantry',[.34]]
  ])for(const t of locations){
    const {p,f,u}=F[at(tag,t)]
    const K=place(p,f,u,1)
-   for(const dir of [-1,1])arrows(K,dir*.257,1)
- }
- for(let i=S.ne[0];i<S.sw[1];i+=5){
-   const {p,f,u}=F[i],K=place(p,f,u,1)
-   K('box',0,-.139,0,.11,.066,.57,orange)
-   K('box',.26,-.116,0,.4,.016,.128,'#139bc7',true)
- }
- // Faceted pendants tilt about the diagonal of the ceiling bay.
- for(const [x,y,z,r,c] of [[28.53,3.82,47.05,.69,orange],[29.99,3.6,46.94,.8,C.cyan],[31.51,3.72,47.45,.62,C.pink]]){
-   const pt=i=>{
-     const a=i*PI/5
-     return [x+r*cos(a),y+r*(.25*cos(a)-.16*sin(a)),z+r*.83*sin(a)]
+   for(const dir of [-1,1]){
+     K('box',0,0,dir*.253,.39,.132,.008,C.ink)
+     arrows(K,dir*.259,1)
    }
-   for(let i=0;i<10;i++){
-     beam(pt(i),pt(i+1),.031,c,true)
-     if(i===1||i===6){
-       const [u,h,v]=pt(i)
-       beam(pt(i),[u,4.39,v],.012,C.silver)
+ }
+ // Segmented glowing cyan/amber speed-chevron inlays along visible track roadbed runs
+ for(const [tag,locations] of [
+   ['climb',[.14,.32,.62,.82]],['gantry',[.2,.52,.82]],['east',[.2,.52,.8]],
+   ['south',[.18,.42,.7,.88]],['dive',[.22,.56]]
+ ])for(let k=0;k<locations.length;k++){
+   const {p,f,u}=F[at(tag,locations[k])]
+   deckChevrons(place(p,f,u,1),k%2?C.amber:C.cyanH,2,.92)
+ }
+ // Overhead transverse orange ribs & glowing cyan under-deck speed panels (headroom >= 2.25 m)
+ const ribSpan=(i0,i1)=>{
+   for(let i=i0;i<i1;i+=5){
+     const {p,f,u}=F[i]
+     if(p.y<2.42)continue
+     const K=place(p,f,u,1)
+     K('box',0,-.142,0,.114,.068,.58,orange)
+     K('box',0,-.176,0,.09,.016,.44,C.inkL)
+     K('box',.26,-.12,0,.38,.018,.134,'#18b9e6',true)
+   }
+ }
+ ribSpan(S.climb[0],S.sw[1])
+ ribSpan(S.dive[0],S.dive[1])
+ // Multi-ring glowing neon gate hoops (gold / cyan / coral) with overhead hanger shackles anchored into lid0 (y=4.42)
+ for(const [x,y,z,r,core,halo] of [
+   [28.86,3.84,47.05,.62,'#ff9424','#ffe066'],
+   [30.25,3.60,46.94,.78,C.cyanH,'#b8f8ff'],
+   [31.70,3.74,47.45,.60,C.coral,'#ffa8ca']
+ ]){
+   const N=8
+   const pt=(i,rad,dy=0)=>{
+     const a=i*2*PI/N
+     return [x+rad*cos(a),y+dy+rad*(.24*cos(a)-.15*sin(a)),z+rad*.82*sin(a)]
+   }
+   for(let i=0;i<N;i++){
+     beam(pt(i,r*1.05,.028),pt(i+1,r*1.05,.028),.042,C.inkL)          // outer dark bevel chassis ring
+     beam(pt(i,r,0),pt(i+1,r,0),.035,core,true)                        // primary glowing neon ring
+     beam(pt(i,r*.86,-.024),pt(i+1,r*.86,-.024),.016,halo,true)        // concentric inner halo ring
+     if(i%2===0)beam(pt(i,r*1.05,.028),pt(i,r*.86,-.024),.012,C.silver) // radial bridge clip joining rings
+     if(i===1||i===5){
+       const [u,h,v]=pt(i,r*1.03,.016)
+       box(u,h,v,.068,.062,.068,C.ink)                                 // U-shackle clamp housing
+       box(u,h+.01,v,.042,.038,.082,C.silver)                          // chrome shackle pin collar
+       beam([u,h+.02,v],[u,CEIL,v],.016,C.silver)                      // hanger rod seated into lid0 at 4.42
+       put('post',u,4.39,v,.052,.042,.052,C.ink)                       // ceiling rosette anchor puck
+       put('post',u,4.365,v,.034,.022,.034,C.silver)                   // ceiling trim flange
      }
    }
  }
- // Ribbed apron stops above the floor and follows the existing pad edge.
+ // Ribbed apron stops above the floor and follows the existing pad edge; framed recessed cyan chevron channel on east launch face.
  box(28.935,.44,44.71,.109,.61,1.55,C.wall)
  box(28.997,.814,46.25,.044,.054,4.69,orange,0,0,0,true)
- for(let j=0;j<9;j++)box(29.006,.455,45.54+j*.37,.047,.654,.117,'#514284')
- arrows(place(v3(29.007,.46,44.66),v3(0,0,1),UP,2.65),0,1)
+ box(28.995,.778,46.25,.036,.02,4.66,C.ink)                            // dark shadow reveal under orange rail
+ box(28.98,.11,47.05,.08,.06,3.1,C.ink)                                // grounded plinth kick along loop pad base
+ for(let j=0;j<9;j++)box(29.006,.455,45.54+j*.37,.047,.654,.117,C.wallM)
+ // Recessed dark panel housing framing the bold glowing cyan triple-chevron on the high-lane east apron
+ box(28.996,.46,44.66,.032,.41,1.38,C.ink)
+ for(const dy of [-.205,.205])box(29.002,.46+dy,44.66,.042,.024,1.42,C.wallM)
+ arrows(place(v3(29.016,.46,44.66),v3(0,0,1),UP,2.65),0,1)
  for(const t of [.25,.75]){
    const {p}=F[at('loop',t)]
    for(const dir of [-1,1]){
@@ -266,29 +322,54 @@ function raceDetails(F,S,at){
      put('post',u+dir*.05,p.y,p.z,.034,.033,.034,C.ink,0,0,PI/2)
    }
  }
- // End display and pegboard extension. The swept fin is shared by all
- // three sample colours and the boxes carry a two-tone lightning flash.
+ // End display (S8/I) and wall shelving bay (S8/W). Crisper sculpted die-cast racers and window/lightning collector packs.
  function racer(K,c){
-   K('round',0,.085,0,.47,.15,.204,c)
-   K('round',-.03,.14,0,.25,.107,.169,'#95eaff')
-   K('tri',-.14,.12,0,.12,.141,.04,C.yellow,false,0,0,.43)
-   for(const x of [-.133,.132])K('post',x,.055,0,.106,.236,.106,C.ink,false,PI/2)
- }
- function pack(K){
-   K('box',0,.14,0,.292,.28,.22,'#923bd2')
-   for(const dir of [-1,1]){
-     K('box',dir*.04,.14+dir*.042,.113,.167,.052,.009,dir>0?C.yellow:orange,true,0,0,.61)
+   K('box',0,.048,0,.42,.034,.175,C.ink)                               // dark underbody chassis
+   K('round',0,.09,0,.47,.148,.204,c)                                  // sculpted body shell
+   K('box',.205,.058,0,.055,.022,.192,C.ink)                           // front aero splitter
+   K('box',.225,.085,0,.018,.024,.138,C.cyanH,true)                    // glowing front headlight bar
+   K('box',-.22,.085,0,.02,.026,.115,'#ff5a1c',true)                   // rear thruster glow strip
+   K('round',-.025,.144,0,.25,.106,.168,'#95eaff')                     // cockpit glass canopy
+   K('tri',-.14,.122,0,.12,.142,.04,C.yellow,false,0,0,.43)            // swept yellow tail fin
+   for(const x of [-.133,.132]){
+     K('post',x,.055,0,.108,.236,.108,C.ink,false,PI/2)                // tires
+     K('post',x,.055,0,.062,.248,.062,C.silver,false,PI/2)             // silver wheel rim hubs
    }
  }
- for(const y of [.45,.74,1.06,1.41])box(30.75,y,46.345,.72,.036,.316,orange)
+ function pack(K){
+   K('box',0,.14,0,.292,.28,.22,'#8235c9')                             // vibrant purple carton body
+   for(const y of [.015,.268])K('box',0,y,0,.298,.028,.226,'#4d2080')  // bevelled top/bottom carton caps
+   K('box',0,.142,.109,.242,.215,.008,'#2c1654')                       // recessed front window/graphic panel
+   for(const dir of [-1,1]){
+     K('box',dir*.038,.144+dir*.042,.115,.165,.048,.01,dir>0?C.yellow:orange,true,0,0,.61)
+   }
+   K('box',.055,.072,.115,.1,.028,.01,C.cyanH,true)                    // mini racer silhouette accent strip
+ }
+ // S8/I south-facing end display (strictly within S8/I x 30.3..31.2, z 46.18..49.18)
+ box(30.75,.083,46.35,.82,.005,.42,C.shadow)                           // floor contact shadow pad
+ box(30.75,.14,46.35,.76,.11,.33,C.inkL)                               // grounded plinth kick
+ box(30.75,.82,46.505,.74,1.36,.028,'#2b224a')                         // dark recessed backing board
+ for(const dx of [-.372,.372])box(30.75+dx,.82,46.35,.048,1.38,.34,'#6d56ab') // framed purple side cheeks
+ for(const y of [.45,.74,1.06,1.41]){
+   box(30.75,y,46.345,.72,.036,.316,orange)
+   box(30.75,y+.012,46.186,.72,.016,.016,C.amber,0,0,0,true)           // glowing shelf front trim lip
+   box(30.75,y-.024,46.345,.71,.014,.3,C.ink)                          // under-shelf shadow strip
+ }
  for(const d of [-1,1])pack(place(v3(30.84+d*.14,.466,46.337),v3(1,0,0),UP,.87))
- for(const [y,c] of [[.758,C.pink],[1.078,C.cyan]])racer(place(v3(30.83,y,46.35),v3(-1,0,0),UP,.99),c)
+ for(const [y,c] of [[.758,C.pink],[1.078,C.cyan],[1.428,C.orange]])racer(place(v3(30.83,y,46.35),v3(-1,0,0),UP,.96),c)
+ // S8/W east wall bay visible from artSkywayLaunch (strictly within S8/W x 34.55..35.15, z 42.9..49.1)
+ box(34.81,1.535,48.412,.48,.062,1.32,'#6d56ab')                       // upper cabinet cornice header
+ box(34.58,1.50,48.412,.024,.016,1.24,C.yellow,0,0,0,true)             // warm under-valence shelf glow strip
+ for(const dz of [-.63,.63])box(34.81,.82,48.412+dz,.48,1.46,.052,'#6d56ab') // cabinet vertical side cheeks
  for(let j=0;j<3;j++){
    const h=.422+j*.374
    box(34.79,h,48.412,.44,.039,1.236,orange)
+   box(34.57,h+.012,48.412,.018,.018,1.236,C.yellow,0,0,0,true)        // crisp gold shelf lip
+   box(34.79,h-.026,48.412,.42,.014,1.22,C.ink)                        // under-shelf shadow bar
    for(const d of [-1,0,1]){
      if(j===1&&d===1)continue
-     const K=place(v3(34.741,h+.021,48.407+d*.392),v3(0,0,1),UP,d===j-1?.78:1.12)
+     // Face local +r westward into the room (-x) so pack graphics & racer profiles face artSkywayLaunch
+     const K=place(v3(34.741,h+.021,48.407+d*.392),v3(0,0,-1),UP,d===j-1?.82:1.12)
      if(d===j-1)racer(K,[C.orange,C.pink,C.cyan][j])
      else pack(K)
    }
@@ -309,11 +390,22 @@ export default function build(){
 
  // -- the launch table (SW pocket): low deck 0.60, high deck 0.85, both z 43.9..45.5 ----------------------------------------------------
  const TX0=26.7, TX1=29.0, TXM=27.85, TZ0=43.9, TZ1=45.5, PZ1=48.6
+ // Painted dark contact shadow skirt grounded cleanly on the S8 floor pad (y=0.08), clear of the aisle lane strip (x>=29.4)
+ box((TX0+TX1)/2,.0825,(TZ0+PZ1)/2,TX1-TX0+.18,.005,PZ1-TZ0+.18,'#231c42')
+ box((TX0+TX1)/2,.0845,(TZ0+TZ1)/2,TX1-TX0-.04,.005,TZ1-TZ0-.04,C.shadow)
  const deck=(x0,x1,z0,z1,top,legs=true)=>{
   box((x0+x1)/2,top-.03,(z0+z1)/2,x1-x0,.06,z1-z0,C.wallL)
   box((x0+x1)/2,top-.1,(z0+z1)/2,x1-x0-.1,.1,z1-z0-.1,C.wall)
-  box((x0+x1)/2,top-.062,z0+.004,x1-x0,.045,.027,C.orange,0,0,0,true)
-  if(legs)for(const sx of [x0+.1,x1-.1])for(const sz of [z0+.1,z1-.1])box(sx,(top-.12)/2,sz,.09,top-.12,.09,C.wall)
+  // Crisp bright orange perimeter bevel rim + dark recessed shadow reveal under the deck overhang
+  box((x0+x1)/2,top-.022,z0-.006,x1-x0+.02,.038,.034,C.orangeH,0,0,0,true)
+  box((x0+x1)/2,top-.054,z0+.004,x1-x0,.022,.028,C.ink)
+  box(x0-.004,top-.022,(z0+z1)/2,.028,.038,z1-z0,C.orangeH,0,0,0,true)
+  if(legs)for(const sx of [x0+.1,x1-.1])for(const sz of [z0+.1,z1-.1]){
+   box(sx,(top-.12)/2,sz,.09,top-.12,.09,C.wall)
+   box(sx,(top-.12)/2,sz-.042,.064,top-.14,.014,C.wallM)               // sculpted front leg pilaster rib
+   box(sx,.102,sz,.128,.044,.128,C.ink)                                // grounded dark base plinth shoe
+   box(sx,.085,sz,.22,.006,.22,C.shadowD)                              // tight leg contact shadow pad
+  }
  }
  deck(TX0,TXM,TZ0,TZ1,.6)
  deck(TXM,TX1,TZ0,TZ1,.85)
@@ -332,26 +424,80 @@ export default function build(){
   box(27.3,.65,45.18,.3,.1,.12,C.wall)
   box(27.31,.695,45.39,.3,.19,.14,C.wall)
  }
- // start gates and lights over both lanes
- for(const [x,y,team] of [[27.3,.6,C.orange],[28.45,.85,C.pink]]){
+ // Sculpted bevelled metallic launch-chute side rails, recessed glowing cyan/amber deck chevrons, and tactile launch triggers/levers
+ for(const [x,deckY,roadY,z1,chevCol,team,trigX,btnCol,knobCol] of [
+   [27.3,.6,.66,44.96,C.amber,C.orange,27.71,C.cyanH,C.yellow],
+   [28.45,.85,.91,45.06,C.cyanH,C.pink,28.86,C.lime,C.orange]
+ ]){
+  const z0=43.92, len=z1-z0, zc=(z0+z1)/2
+  for(const s of [-1,1]){
+   const rx=x+s*.258
+   box(rx,roadY+.036,zc,.044,.082,len,C.inkL)                          // dark gunmetal chute rail body
+   put('box',x+s*.236,roadY+.056,zc,.016,.032,len,C.silver,0,0,s*.45)  // bevelled metallic inner guide rail
+   box(rx,roadY+.082,zc,.048,.022,len,C.orangeH,0,0,0,true)            // crisp glowing orange top cap lip
+   for(let k=0;k<4;k++)box(rx,roadY+.042,z0+.06+k*(len-.12)/3,.058,.094,.036,C.ink) // rail stanchion clamps
+   box(rx,roadY+.042,z0-.005,.06,.09,.04,C.steel)                      // front metallic entry bumper cap
+   box(rx,roadY+.062,z0-.027,.034,.022,.012,chevCol,0,0,0,true)        // front entry LED pip
+  }
+  // Recessed glowing cyan/amber lane chevron inlays ahead of the timing mat (clear of racers)
+  deckChevrons(place(v3(x,roadY,44.08),v3(0,0,1),UP,1),chevCol,2,.82)
+  // Tactile kid/adult arcade launch trigger pod & pull-back lever (strictly on launch deck, zero aisle intrusion)
+  const tz=44.03
+  box(trigX,deckY+.029,tz,.18,.058,.2,C.ink)                           // dark control pod base
+  box(trigX,deckY+.055,tz,.186,.012,.206,team,0,0,0,true)              // glowing team trim rim
+  put('box',trigX,deckY+.062,tz,.155,.014,.175,C.steel,-.16,0,0)       // angled metallic faceplate
+  box(trigX-.038,deckY+.068,tz,.024,.014,.095,C.ink)                   // recessed lever track slot
+  beam([trigX-.038,deckY+.062,tz+.018],[trigX-.038,deckY+.175,tz-.032],.011,C.silver) // chrome pull-back lever shaft
+  put('round',trigX-.038,deckY+.185,tz-.036,.032,.032,.032,knobCol)    // tactile spherical lever handle grip
+  put('post',trigX+.04,deckY+.064,tz+.01,.042,.016,.042,C.ink)         // slap-button bezel collar
+  put('dome',trigX+.04,deckY+.071,tz+.01,.035,.032,.035,btnCol,0,0,0,true) // glowing slap-launch dome button
+ }
+ // Additional clear chute deck chevrons leading into the merge
+ deckChevrons(place(v3(27.3,.66,44.89),v3(0,0,1),UP,1),C.cyanH,1,.85)
+ deckChevrons(place(v3(28.45,.91,45.22),v3(0,0,1),UP,1),C.amber,2,.85)
+ // start gates and hooded starting-tree light housings over both lanes
+ for(const [x,y,team,lamps] of [
+   [27.3,.6,C.orange,[C.lime,C.lime,C.lime]],
+   [28.45,.85,C.pink,[C.lime,C.yellow,C.red]]
+ ]){
   // A green start. Each racer has just crossed the chequered timing mat.
   for(const side of [-1,1]){
-   box(x+side*.307,y+.355,45.09,.068,.71,.085,C.ink)
-   box(x+side*.307,y+.35,45.04,.064,.62,.022,team,0,0,0,true)
+   const px=x+side*.307
+   box(px,y+.355,45.09,.068,.71,.088,C.ink)
+   box(px,y+.35,45.042,.064,.62,.022,team,0,0,0,true)
+   box(px-side*.036,y+.355,45.09,.016,.66,.056,C.steel)                // inner metallic gantry rail trim
+   box(px,y+.02,45.09,.112,.034,.122,C.silver)                         // bolted metallic deck anchor collar
   }
-  box(x,y+.72,45.09,.72,.195,.09,C.ink)
-  for(let k=0;k<3;k++)put('post',x-.124+k*.124,y+.72,45.019,.057,.064,.057,k===2&&team===C.pink?C.red:C.lime,PI/2,0,0,true)
+  // Sculpted starting-tree light bar housing with overhanging hooded visor & individual lamp baffles
+  box(x,y+.72,45.09,.72,.20,.108,C.ink)
+  box(x,y+.828,45.09,.74,.024,.124,team,0,0,0,true)                    // glowing team top header cap
+  box(x,y+.616,45.09,.70,.016,.116,C.silver)                           // lower metallic bezel sill
+  box(x,y+.806,45.016,.49,.02,.072,C.inkL)                             // continuous hooded top brow visor
+  for(let m=0;m<4;m++)box(x+(m-1.5)*.142,y+.72,45.02,.016,.145,.062,C.inkL) // vertical glare baffles
+  for(let k=0;k<3;k++){
+   const lx=x+(k-1)*.142
+   put('post',lx,y+.72,45.036,.062,.028,.062,C.inkL,PI/2)              // recessed circular bezel ring
+   put('post',lx,y+.72,45.024,.048,.024,.048,lamps[k],PI/2,0,0,true)   // glowing starting-tree lamp lens
+   box(lx,y+.778,45.002,.108,.015,.04,C.ink)                           // individual hooded eyebrow cap
+  }
+  // Tidy compact chequered racing badges flanking the outer corners (clear of the 3 hooded lamps)
   for(const side of [-1,1])for(let i=0;i<2;i++)for(let j=0;j<2;j++)
-   box(x+side*(.226+.08*i),y+.68+j*.08,45.04,.08,.08,.015,(i+j)%2?team:C.white)
+   box(x+side*(.285+.036*i),y+.70+j*.036,45.032,.034,.034,.014,(i+j)%2?team:C.white)
   for(let i=0;i<6;i++)for(let j=0;j<2;j++)
    box(x+(i-2.5)*.062,y+.069,44.26+j*.062,.062,.006,.062,(i+j)%2?C.ink:C.white)
  }
- for(const [x,y] of [[27.3,.44],[28.45,.69]])box(x,y,TZ0+.016,.94,.225,.044,C.ink)
+ for(const [x,y] of [[27.3,.44],[28.45,.69]])box(x,y,TZ0+.016,.96,.22,.044,C.ink)
  sign('Low lane',27.3,.44,TZ0-.01,.9,.2,C.wall,0,C.yellow)
  sign('High lane',28.45,.69,TZ0-.01,.9,.2,C.wall,0,C.yellow)
- // LAP counter on a stalk between the lanes, facing the person at the table
+ // LAP counter on a stalk between the lanes, with hooded telemetry bezel & chrome mounting yokes
  beam([27.88,.85,44.45],[27.88,1.5,44.45],.025,C.ink)
- box(27.88,1.7,44.45,1.0,.44,.08,C.ink);sign('Lap 03',27.88,1.7,44.405,.9,.34,'#14101f',0,C.lime)
+ put('post',27.88,.87,44.45,.058,.034,.058,C.silver)                   // base mounting flange
+ put('post',27.88,1.47,44.45,.046,.042,.046,C.silver)                  // upper yoke collar
+ box(27.88,1.7,44.45,1.0,.44,.08,C.ink)
+ box(27.88,1.93,44.45,1.06,.032,.135,C.inkL)                           // overhanging hooded telemetry visor
+ box(27.88,1.478,44.45,.96,.018,.094,C.cyanH,0,0,0,true)               // glowing cyan bottom accent trim
+ for(const dx of [-.512,.512])box(27.88+dx,1.7,44.45,.026,.45,.096,C.steel) // metallic side end-caps
+ sign('Lap 03',27.88,1.7,44.405,.9,.34,'#14101f',0,C.lime)
  sign('Lap 03',27.88,1.7,44.495,.9,.34,'#14101f',PI,C.lime)
 
  // -- the racers, frozen mid-lap -------------------------------------------------------------------------------------------------------
@@ -415,7 +561,6 @@ export default function build(){
 
  // -- hangers, posts and the entrance sign -----------------------------------------------------------------------------------------------
  // Paired ceiling hangers embed cleanly into the S8 ceiling lid (y 4.40), stepping clear of banked walls before rising.
- const CEIL=4.42
  const hang=i=>{
   const {p,r,u}=F[i],saddle=p.clone().addScaledVector(u,-.125)
   const [a,b]=[-1,1].map(side=>saddle.clone().addScaledVector(r,side*(HW+.055)))
@@ -444,13 +589,21 @@ export default function build(){
   beam([35.32,armY,q.p.z],[34.56,armY,q.p.z],.038,C.ink)
   box(34.8,armY+.012,q.p.z,.54,.026,.1,C.silver)
   beam([35.32,armY-.44,q.p.z],[34.84,armY-.02,q.p.z],.024,C.silver)
+  // Crisp bright-orange cantilever knee-brace accent echoing 09.png's right-side coaster brackets (y >= 2.25 m, over S8/W)
+  beam([35.28,armY-.46,q.p.z],[34.78,armY-.04,q.p.z],.028,C.orangeH)
+  box(34.8,armY-.032,q.p.z,.58,.038,.125,C.orangeH)
  }
  // entrance sign hung above the gantry, readable from the corridor and from the room
- for(const x of [32.0,34.0]){beam([x,3.55,51.62],[x,CEIL,51.62],.022,C.silver);put('post',x,4.39,51.62,.045,.04,.045,C.ink)}
- box(33.0,3.82,51.62,2.58,.554,.06,'#ff6815',0,0,0,true)
- sign('Skyway circuit',33.0,3.82,51.656,2.4,.44,C.wall,PI,C.yellow)
- sign('Skyway circuit',33.0,3.82,51.584,2.4,.44,C.wall,0,C.yellow)
- box(33.0,3.54,51.62,2.5,.025,.07,C.orange,0,0,0,true)
+ for(const x of [32.0,34.0]){
+  beam([x,3.55,51.62],[x,CEIL,51.62],.022,C.silver)
+  put('post',x,4.39,51.62,.048,.04,.048,C.ink)
+  box(x,4.11,51.62,.09,.042,.092,C.silver)                             // upper shackle bracket on sign header
+ }
+ box(33.0,3.82,51.62,2.68,.62,.054,C.inkL)                             // stepped outer dark architectural rim
+ box(33.0,3.82,51.62,2.58,.554,.072,'#ff6815',0,0,0,true)              // glowing orange bevelled neon border
+ sign('Skyway circuit',33.0,3.82,51.662,2.4,.44,C.wall,PI,C.yellow)
+ sign('Skyway circuit',33.0,3.82,51.578,2.4,.44,C.wall,0,C.yellow)
+ box(33.0,3.54,51.62,2.5,.025,.08,C.orange,0,0,0,true)
 
  // -- the lane strip: painted by day, lit at night --------------------------------------------------------------------------------------
  const STRIP=[[31.75,52.0],[31.75,44.4],[29.4,44.4]]
