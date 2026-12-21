@@ -997,25 +997,42 @@ function scenic(){
  // Brass fan vault above the seven collector bays at L6.
  {
    // Local +Z points out of the cabinet. Bake the spots, brass glints and underside
-   // bounce into the surfaces so the whole case can share a single opaque material.
-   const pos=[],rgb=[],colors=new Map(),sides=[-1,1],night='#231333',wine='#62173f',
-     velvet='#c52b54',red='#f63239',gold='#ffb735',bronze='#a74b2a',glint='#fff29a',
+   // bounce into the surfaces so the case shares a single opaque vertex-color mesh,
+   // paired with one soft floor-shadow penumbra mesh and one additive museum-light mesh.
+   const pos=[],rgb=[],shPos=[],glPos=[],glRgb=[],colors=new Map(),sides=[-1,1],night='#231333',wine='#62173f',
+     plum='#341745',velvet='#c52b54',red='#f63239',gold='#ffb735',bronze='#a74b2a',glint='#fff29a',
      mint='#55ffea',sea='#08626a',peacock='#073546',ice='#93eeff',blue='#3476ba',
      chalk='#fffae1',coal='#15122b',lilac='#ba79ff',lime='#e3f936',petrol='#18617a',
+     umbra='#231031',
      halos=['#ff402d','#00d6c8','#a051ed','#ffaf22','#ef286e','#3177ef','#00b881']
    let origin,scale,yaw
    function at(x,y,z,r=1,angle=0){origin=[x,y,-z];scale=r;yaw=angle}
-   function vertex([x,y,z],color,f=1){
-     pos.push(origin[0]+scale*(x*cos(yaw)+z*sin(yaw)),origin[1]+scale*y,origin[2]+scale*(z*cos(yaw)-x*sin(yaw)))
+   function colOf(color){
      if(!colors.has(color))colors.set(color,new THREE.Color(color))
-     const c=colors.get(color)
-     rgb.push(c.r*f,c.g*f,c.b*f)
+     return colors.get(color)
    }
+   function pushV(pArr,cArr,[x,y,z],color,f=1){
+     pArr.push(origin[0]+scale*(x*cos(yaw)+z*sin(yaw)),origin[1]+scale*y,origin[2]+scale*(z*cos(yaw)-x*sin(yaw)))
+     if(cArr){
+       const c=colOf(color)
+       cArr.push(c.r*f,c.g*f,c.b*f)
+     }
+   }
+   function vertex(pt,color,f=1){pushV(pos,rgb,pt,color,f)}
    function tri(a,b,c,p,q=p,r=p,f=1){
      vertex(a,p,f);vertex(b,q,f);vertex(c,r,f)
    }
    function quad(a,b,c,d,p,q=p,r=q,s=p,f=1){
      tri(a,b,c,p,q,r,f);tri(c,d,a,r,s,p,f)
+   }
+   function glTri(a,b,c,p,q=p,r=p,f=1){
+     pushV(glPos,glRgb,a,p,f);pushV(glPos,glRgb,b,q,f);pushV(glPos,glRgb,c,r,f)
+   }
+   function glQuad(a,b,c,d,p,q=p,r=q,s=p,f=1){
+     glTri(a,b,c,p,q,r,f);glTri(c,d,a,r,s,p,f)
+   }
+   function floorQuad(arr,x0,x1,z0,z1,y){
+     arr.push(x0,y,-z0, x1,y,-z0, x1,y,-z1, x1,y,-z1, x0,y,-z1, x0,y,-z0)
    }
    const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
    const each=(list,fn)=>list.forEach((a,i)=>fn(a,list[(i+1)%list.length],i))
@@ -1027,9 +1044,13 @@ function scenic(){
      const rim=ring(n,t=>[x+w*cos(t)*cos(a)-h*sin(t)*sin(a),y+w*cos(t)*sin(a)+h*sin(t)*cos(a),z])
      each(rim,(p,q)=>tri([x,y,z],p,q,hi,c,c))
    }
+   function discXZ(x,y,z,rx,rz,c,hi=c,n=12){
+     const rim=ring(n,t=>[x+rx*cos(t),y,z+rz*sin(t)])
+     each(rim,(p,q)=>tri([x,y,z],p,q,hi,c,c))
+   }
    function bezel(x,y,z,w,h,thick,c,hi,n=12,a=0){
      const p=(t,r)=>[x+(w-r)*cos(t)*cos(a)-(h-r)*sin(t)*sin(a),y+(w-r)*cos(t)*sin(a)+(h-r)*sin(t)*cos(a),z+r*.22]
-     each(ring(n,t=>t),(t,u,i)=>quad(p(t,0),p(u,0),p(u,thick),p(t,thick),c,c,hi,hi,.66+.34*cos(t*3+.8)))
+     each(ring(n,t=>t),(t,u)=>quad(p(t,0),p(u,0),p(u,thick),p(t,thick),c,c,hi,hi,.66+.34*cos(t*3+.8)))
    }
    // Flat-sided turned forms. Each row specifies height, two radii and enamel.
    function turn(x,y,z,rows,n=8){
@@ -1073,248 +1094,487 @@ function scenic(){
    function eye(x,y,z,r,dir=0,iris=coal){
      oval(x,y,z,r,r,chalk,glint,10)
      oval(x+dir*r,y+.03*r,z+.006,r*.65,r*.71,iris,coal)
-     oval(x+(dir-.21)*r,y+.33*r,z+.012,r*.18,r*.18,'#ffffff',chalk,6)
+     oval(x+(dir-.22)*r,y+.34*r,z+.012,r*.21,r*.21,'#ffffff',chalk,6)
    }
    function key(x,y,z,r){
-     bezel(x,y,z,r,r,r*.32,gold,glint,8)
-     panel(x,y-1.82*r,z,.37*r,2*r,bronze,glint)
-     panel(x+.27*r,y-2.5*r,z+.003,.76*r,.38*r,gold,glint)
+     bezel(x,y,z,r,r,r*.34,gold,glint,8)
+     oval(x,y,z-.002,r*.52,r*.52,coal,night,6)
+     panel(x,y-1.82*r,z,.39*r,2*r,bronze,glint)
+     panel(x+.27*r,y-2.5*r,z+.003,.78*r,.38*r,gold,glint)
+     panel(x+.2*r,y-1.95*r,z+.003,.54*r,.24*r,gold,glint)
    }
-   // Seven different sculpts. The loose editions keep the identifying outlines
-   // and face paint, with simplified limbs and mouldings at shelf scale.
+   // Seven distinct collector sculpts. The loose shelf editions keep the identifying
+   // silhouettes and face paint, while the seven hero moulds carry full sculpted detail.
    function figure(j,full,trial=false){
      if(j===0){
-       // Chalkfiend's slate is a chipped wedge with chalk lines on the flat bevel.
-       const outline=[[-.4,.24],[-.31,.16],[.34,.19],[.42,.31],[.1,1.02],[-.1,.99]]
-       const face=outline.map(([x,y])=>[x,y,.16])
+       // 1. Chalkfiend: beveled dark-slate wedge golem with chalk stick, spiral eyes & neon doodles.
+       const outline=[[-.41,.23],[-.32,.15],[.35,.18],[.43,.30],[.11,1.03],[-.11,1.0]]
+       const face=outline.map(([x,y])=>[x,y,.165])
+       const back=outline.map(([x,y])=>[x*.82,y*.96+.03,-.21])
        each(face,(a,b,i)=>{
-         tri([0,.53,.16],a,b,'#243049','#425261','#253645')
-         tri([0,.48,-.24],a,b,i%2?'#253947':coal)
+         const ba=back[i],bb=back[(i+1)%back.length]
+         tri([0,.53,.168],a,b,'#24314c','#415568','#26374b')
+         quad(a,b,bb,ba,i%2?'#364a60':'#1e2a3c',i%2?'#4f667d':'#283a4e',coal,night)
+         tri([0,.5,-.22],bb,ba,coal)
        })
-       shaft([0,.95,0],[.16,1.22,0],.068,chalk)
+       // Sticking-out white chalk stick with red/gold paper sleeve at base.
+       shaft([.01,.93,.01],[.19,1.25,.02],.074,chalk,.068)
+       shaft([.01,.93,.01],[.075,1.045,.014],.082,red,.08)
+       if(full)shaft([.065,1.025,.013],[.085,1.06,.015],.085,gold,.084)
        for(const s of sides){
-         shaft([s*.22,.19,0],[s*.25,.013,.01],.075,coal,.134)
-         shaft([s*.27,.48,0],[s*.42,.78,.03],.07,'#38516a',.104)
+         // Chunky legs + stone feet with golden toe-bars.
+         shaft([s*.22,.19,0],[s*.26,.012,.02],.082,coal,.14)
+         bulb(s*.26,.06,.05,.135,.068,.125,'#253348','#425870',6)
+         // Raised blocky rock arms with sculpted 3-claw fists.
+         shaft([s*.28,.47,0],[s*.45,.79,.05],.078,'#354d66',.112)
+         bulb(s*.45,.79,.055,.108,.102,.092,'#3c5772','#587690',6)
          if(full)for(let i=-1;i<=1;i++){
-           shaft([s*.42+i*.058,.76,.028],[s*.446+i*.065,.86+.04*cos(i*2),.068],.044,'#405872',.036,4)
-           panel(s*.25+i*.074,.064,.133,.017,.085,glint)
+           shaft([s*.45+i*.056,.80,.04],[s*.48+i*.068,.92+.045*cos(i*2),.092],.045,'#45627d',.032,5)
+           panel(s*.26+i*.068,.062,.152,.02,.092,gold,glint)
          }
-         bezel(s*.106,.76,.172,s<0?.09:.057,s<0?.09:.057,.022,chalk,chalk,9)
-         oval(s*.106+.015,.76,.18,.019,.019,chalk,chalk,5)
+         // Asymmetric chalk-drawn spiral eyes over dark obsidian sockets for high contrast.
+         const er=s<0?.098:.066
+         oval(s*.11,.765,.173,er*1.08,er*1.08,coal,night,10)
+         bezel(s*.11,.765,.177,er,er,.026,chalk,'#ffffff',10)
+         oval(s*.11+.014,.765,.186,.024,.024,'#ffffff',chalk,6)
        }
-       const grin=[[-.19,.59],[-.09,.52],[-.03,.61],[.03,.51],[.12,.62],[.2,.59],[.12,.37],[.06,.42],[0,.34],[-.09,.45]]
-       each(grin,([a,b],[c,d])=>stroke(a,b,c,d,.18,.027,chalk))
-       star(-.25,.4,.18,.063,.063,'#ff76c2',5)
-       star(.25,.3,.18,.054,.054,lime,5)
-       if(full)for(let i=0;i<3;i++)stroke(-.08+i*.075,.865,-.11+i*.106,.937,.18,.026,[red,gold,mint][i])
+       // Dark recessed zigzag grin framed by crisp bright chalk teeth-strokes.
+       oval(0,.495,.174,.205,.12,coal,night,10)
+       const grin=[[-.2,.6],[-.1,.52],[-.03,.615],[.035,.51],[.125,.625],[.21,.585],[.125,.375],[.06,.43],[0,.34],[-.095,.45]]
+       each(grin,([a,b],[c,d])=>stroke(a,b,c,d,.185,.03,chalk))
+       // Vibrant neon chalk doodles on the slate chest.
+       star(-.25,.39,.183,.072,.072,'#ff6ac1',5)
+       star(.255,.30,.183,.064,.064,lime,5)
+       if(full){
+         for(let i=0;i<3;i++)stroke(-.09+i*.08,.875,-.12+i*.11,.955,.183,.028,[red,gold,mint][i])
+         // Chalk rainbow swirl & cyan mini-star on lower slab.
+         for(let i=0;i<3;i++)stroke(-.28,.22+i*.028,-.14,.28+i*.024,.181,.019,[mint,gold,'#ff6ac1'][i])
+         star(.24,.68,.182,.042,.042,mint,4)
+         stroke(-.38,.25,-.10,.99,.175,.018,'#6084a0')
+         stroke(.40,.31,.10,1.01,.175,.018,'#6084a0')
+       }
      }
      if(j===1){
-       // Honeyknuckle's pod, folded vanes and ribbed gauntlet.
-       bulb(0,.45,-.04,.32,.32,.21,bronze,gold)
-       bulb(.035,.82,.04,.29,.27,.18,bronze,glint)
+       // 2. Honeyknuckle: golden clockwork bumblebee-bot with huge cyan compound eyes & skeleton key.
+       bulb(0,.44,-.04,.325,.325,.22,bronze,gold,8)
+       bulb(.03,.82,.04,.295,.275,.19,bronze,glint,8)
+       if(full){
+         // Segmented dark-amber bumblebee torso stripes & brass chest collar.
+         for(let i=0;i<3;i++)shaft([-.24,.28+i*.115,.06],[.24,.28+i*.115,.06],.045,i%2?coal:bronze,.045,6,false)
+         turn(.02,.61,.01,[[0,.24,.16,coal],[.045,.25,.17,gold],[.08,.22,.15,glint]],8)
+       }
        for(const s of sides){
-         const x=s*.14+.035
-         shaft([s*.14,.33,0],[s*.25,.04,.03],.074,coal,.105)
-         bulb(s*.25,.08,.07,.144,.095,.131,gold,chalk,6)
-         shaft([s*.16,.51,-.1],[s*.48,1.01,-.14],.138,glint,.029)
-         shaft([s*.17,.48,-.075],[s*.408,.897,-.09],.065,'#ff9741',.012,5)
-         bulb(s*.26,.58,.039,.13,.153,.147,gold,chalk)
-         oval(x,.848,.237,.145,.17,bronze,gold)
-         oval(x,.859,.244,.116,.14,sea,mint)
-         oval(x-.037,.912,.25,.032,.042,chalk,chalk,5)
+         const x=s*.142+.03
+         shaft([s*.14,.33,0],[s*.255,.04,.03],.076,coal,.108)
+         bulb(s*.255,.08,.075,.148,.098,.134,gold,chalk,6)
+         // Swept translucent honey-gold bee wings with amber ribs & bright leading edge.
+         shaft([s*.15,.52,-.09],[s*.54,1.08,-.15],.155,glint,.032)
+         shaft([s*.17,.49,-.07],[s*.45,.95,-.095],.075,'#ff9741',.016,5)
          if(full){
-           shaft([x,.975,0],[x+s*.06,1.143,.05],.024,gold,.01)
-           bulb(x+s*.06,1.143,.05,.037,.04,.035,red,glint)
-           for(let i=0;i<2;i++)bulb(s*.102,.368+i*.116,.139,.112,.094,.09,'#dc5907',gold,6)
+           tri([s*.14,.56,-.11],[s*.53,1.08,-.15],[s*.36,.64,-.18],glint,chalk,gold)
+           stroke(s*.22,.64,s*.47,.97,-.12,.024,'#ff9a2e')
+         }
+         // Jointed bronze/gold shoulder pauldrons.
+         bulb(s*.265,.58,.04,.138,.16,.15,gold,chalk,7)
+         // Oversized glowing turquoise/cyan compound goggles with bold specular glints.
+         oval(x,.85,.236,.156,.182,bronze,gold,10)
+         oval(x,.86,.244,.128,.154,sea,mint,10)
+         oval(x+.012,.845,.249,.092,.11,'#14969e','#7afff0',8)
+         oval(x-.042,.918,.255,.038,.048,'#ffffff',chalk,6)
+         oval(x+.035,.815,.254,.018,.022,chalk,mint,5)
+         if(full){
+           // Curled golden antennae with coral-amber tips.
+           shaft([x,.98,.01],[x+s*.07,1.17,.07],.026,gold,.012)
+           bulb(x+s*.07,1.17,.07,.044,.046,.042,red,glint,6)
+           for(let i=0;i<2;i++)bulb(s*.105,.365+i*.118,.145,.115,.094,.092,'#dc5907',gold,6)
          }
        }
-       shaft([-.25,.6,.09],[-.25,.34,.22],.072,peacock)
-       shaft([-.25,.34,.22],[.16,.49,.26],.103,gold,.078)
-       bulb(.203,.485,.26,.159,.131,.088,bronze,glint)
-       key(.385,.735,.26,.091)
+       // Ribbed mechanical forearm & oversized brass skeleton key held proudly forward.
+       shaft([-.25,.60,.09],[-.25,.34,.225],.076,peacock)
+       shaft([-.25,.34,.225],[.17,.49,.265],.108,gold,.082)
+       bulb(.21,.488,.265,.162,.135,.092,bronze,glint,7)
+       key(.405,.765,.27,.105)
        if(full)for(let i=0;i<3;i++){
-         shaft([.152,.413+.065*i,.314],[.34,.44+.066*i,.321],.035,chalk,.031)
-         shaft([.34,.44+.066*i,.321],[.386,.465+.066*i,.293],.033,gold,.024)
-         panel(-.246,.385+.056*i,.293,.146,.021,glint)
+         shaft([.155,.41+.065*i,.318],[.348,.442+.066*i,.325],.037,chalk,.032)
+         shaft([.348,.442+.066*i,.325],[.396,.468+.066*i,.295],.034,gold,.025)
+         panel(-.248,.385+.056*i,.298,.15,.024,glint)
        }
      }
      if(j===2){
-       // Spiral Reef. Each tine loops back into a pierced ice-blue crown.
-       turn(0,0,0,[[.05,.29,.124,blue],[.28,.157,.155,ice],[.56,.192,.16,chalk],[.79,.066,.085,blue]],7)
-       bulb(0,.855,.055,.244,.223,.169,ice,chalk)
-       for(let i=-2;i<=2;i++){
-         const a=i*.562,x=.36*sin(a),y=.81+.364*cos(a)
-         shaft([.09*i,.86,-.02],[x,y,-.06],.064,ice,.031,5)
-         bezel(x,y,.005,.062,.11,.032,ice,chalk,8,-a)
-         if(full)bulb(x+.105*sin(a),y+.105*cos(a),.009,.029,.04,.029,lilac,chalk,5)
+       // 3. Spiral Reef: porcelain-white & ice-blue coral spirit with dramatic branching crown.
+       turn(0,0,0,[[.04,.305,.135,blue],[.28,.168,.16,ice],[.56,.202,.165,chalk],[.80,.072,.09,blue]],8)
+       bulb(0,.86,.055,.252,.228,.174,ice,'#ffffff',8)
+       // Five core pierced coral-antler crown branches (+2 lower side fronds at hero scale).
+       const span=full?3:2
+       for(let i=-span;i<=span;i++){
+         const a=i*(full?.46:.56),len=full&&Math.abs(i)===3?.31:.39
+         const x=len*sin(a),y=.82+len*cos(a)
+         shaft([.075*i,.86,-.015],[x,y,-.055],.065,ice,.032,5)
+         bezel(x,y,.008,.066,.115,.034,ice,'#ffffff',8,-a)
+         oval(x,y,.004,.034,.062,'#142d6e',peacock,6,-a)
+         if(full){
+           bulb(x+.115*sin(a),y+.115*cos(a),.012,.034,.044,.032,lilac,chalk,5)
+           if(Math.abs(i)<=1)shaft([x,y,-.02],[x+.12*sin(a+.32),y+.13*cos(a+.32),.015],.028,chalk,.014,4)
+         }
        }
        for(const s of sides){
-         bulb(.16*s,.061,.05,.115,.095,.135,ice,chalk,6)
-         oval(s*.094,.874,.219,.059,.079,peacock,coal)
-         oval(s*.094-.014,.901,.226,.014,.021,chalk,chalk,5)
-         const h=s<0?.634:.284
-         shaft([s*.128,.645,0],[s*.338,h+.07,.04],.076,ice,.05)
-         shaft([s*.29,h+.109,.03],[s*.383,h+.04,.066],.066,'#8445da',.107)
-         shaft([s*.37,h+.04,.06],[s*.476,h-.028,.12],.052,chalk,.026)
-         if(full)for(let i=0;i<3;i++)oval(s*(.063+i*.044),.314-i*.084,.137,.028,.039,sea,blue,6)
+         bulb(.165*s,.062,.052,.118,.098,.138,ice,chalk,6)
+         // Large glossy obsidian alien eyes with crisp white catchlights.
+         oval(s*.098,.878,.226,.068,.088,coal,'#11244d',8)
+         oval(s*.098-.018,.908,.234,.02,.028,'#ffffff',chalk,5)
+         oval(s*.098+.016,.845,.233,.01,.013,ice,chalk,5)
+         const h=s<0?.635:.295
+         shaft([s*.13,.648,0],[s*.348,h+.07,.045],.078,ice,.052)
+         shaft([s*.295,h+.11,.035],[s*.395,h+.04,.072],.07,'#8445da',.116)
+         shaft([s*.38,h+.04,.065],[s*.49,h-.026,.128],.054,'#ffffff',.028)
+         if(full){
+           // Lace cobalt gown perforations & lilac sleeve cuff trim.
+           for(let i=0;i<4;i++)oval(s*(.055+i*.042),.35-i*.078,.145,.03,.042,'#132e6c',blue,6)
+           bezel(s*.39,h+.045,.075,.075,.08,.024,lilac,chalk,7)
+         }
        }
-       star(0,.504,.162,.16,.18,blue,12)
-       oval(0,.504,.166,.09,.11,peacock,mint)
+       // Luminous spiral heart core on chest.
+       star(0,.505,.168,.175,.195,blue,12)
+       oval(0,.505,.173,.098,.118,peacock,mint,10)
+       oval(0,.505,.178,.044,.052,chalk,mint,6)
      }
      if(j===3){
-       // Zippermaw. Five striped horns, a sunburst furnace and a zipper curving
-       // down the back. The honey casting is displayed facing away.
+       // 4. Zippermaw (CENTERPIECE HERO): cobalt-teal striped cyclops kaiju, 5 candy-striped horns,
+       // roaring toothy crimson maw, blazing molten belly furnace & brass back zipper.
        const hide=trial?'#fca029':petrol,trim=trial?gold:red,shade=trial?bronze:peacock
-       turn(0,0,0,[[.158,0,0,shade],[.29,.34,.239,shade],[.51,.388,.282,hide],[.8,.31,.203,hide],[1.072,.312,.2,hide],[1.243,.221,.18,trial?glint:'#3b90a4'],[1.28,0,0,hide]],full?12:8)
+       turn(0,0,0,[[.158,0,0,shade],[.29,.345,.245,shade],[.51,.395,.288,hide],[.8,.318,.208,hide],[1.072,.318,.205,hide],[1.245,.226,.184,trial?glint:'#3b98b0'],[1.285,0,0,hide]],full?12:8)
+       // Sculpted horizontal body stripes at hero scale for unmistakable kaiju volume.
+       if(full&&!trial){
+         for(const [ry,rw,rd] of [[.36,.378,.268],[.62,.372,.26],[.74,.335,.226]]){
+           turn(0,ry,0,[[0,rw,rd,peacock],[.045,rw*1.01,rd*1.01,'#104358'],[.065,rw*.98,rd*.98,hide]],12)
+         }
+       }
+       // Five bold candy-striped horns radiating around the crown.
        for(let i=-2;i<=2;i++){
-         const a=i*.672,t=r=>[r*sin(a),1.031+r*cos(a),.01]
-         shaft(t(.215),t(.455),.105,trial?glint:gold,.021)
-         shaft(t(.391),t(.478),.05,trim,.017)
-         if(full)shaft(t(.303),t(.351),.083,trim,.066)
+         const a=i*.665,t=r=>[r*sin(a),1.032+r*cos(a),.012]
+         shaft(t(.21),t(.48),.114,trial?glint:chalk,.02)
+         shaft(t(.39),t(.495),.056,trim,.016)
+         if(full){
+           shaft(t(.285),t(.35),.092,trim,.074)
+           shaft(t(.22),t(.265),.108,trial?gold:gold,.098)
+         }
        }
        for(const s of sides){
-         shaft([s*.208,.358,0],[s*.337,.106,.016],.14,hide,.102)
-         shaft([s*.297,.194,.023],[s*.339,.078,.033],.132,trim,.123)
-         bulb(s*.339,.067,.081,.153,.094,.164,shade,hide)
-         shaft([s*.207,.71,.01],[s*.41,.556+.081*s,.22],.13,shade,.09)
-         shaft([s*.35,.578+.081*s,.159],[s*.414,.552+.081*s,.225],.114,trim,.11)
-         bulb(s*.43,.574+.081*s,.243,.105,.109,.115,shade,hide)
+         shaft([s*.21,.36,0],[s*.34,.105,.018],.144,hide,.104)
+         shaft([s*.3,.195,.024],[s*.342,.078,.034],.136,trim,.126)
+         bulb(s*.342,.068,.082,.156,.096,.168,shade,hide)
+         shaft([s*.208,.712,.012],[s*.418,.558+.082*s,.225],.134,shade,.092)
+         shaft([s*.352,.58+.082*s,.162],[s*.42,.554+.082*s,.23],.118,trim,.114)
+         bulb(s*.435,.576+.082*s,.248,.108,.112,.118,shade,hide)
          if(full)for(let i=-1;i<=1;i++){
-           shaft([s*.43+.054*i,.588+.081*s+.044*cos(3*i),.312],[s*.444+.081*i,.568+.081*s+.047*cos(3*i),.405],.04,glint,.009,5)
-           bulb(s*.339+.079*i,.062,.201,.039,.043,.071,gold,chalk,5)
+           shaft([s*.435+.055*i,.59+.082*s+.045*cos(3*i),.316],[s*.45+.084*i,.57+.082*s+.048*cos(3*i),.415],.042,glint,.01,5)
+           bulb(s*.342+.08*i,.062,.206,.042,.045,.074,gold,chalk,5)
          }
        }
        if(!trial){
-         star(0,.477,.286,.324,.249,trim,12)
-         star(0,.477,.289,.261,.228,glint,12)
-         oval(0,.477,.294,.154,.156,'#ed3816','#fff518',12)
-         oval(-.028,.487,.301,.077,.099,'#ff9e00',chalk)
-         star(0,1.083,.219,.303,.216,trim,11)
-         eye(0,1.105,.227,.15,-.05,sea)
-         oval(0,1.108,.246,.064,.062,coal)
-         oval(-.037,1.159,.254,.024,.024,chalk)
-         oval(0,.859,.237,.307,.159,red,wine,14)
-         oval(0,.851,.249,.272,.127,night,coal,14)
-         oval(.032,.791,.257,.143,.052,velvet,'#ff7e75')
+         // Blazing molten sunburst furnace on the belly.
+         star(0,.478,.292,.345,.268,trim,12)
+         star(0,.478,.296,.278,.242,glint,12)
+         oval(0,.478,.302,.166,.168,'#ed3816','#fff518',12)
+         oval(-.024,.49,.31,.092,.112,'#ff9e00','#fffde0',10)
+         // Giant emerald cyclops eye with spiky crimson/gold brow.
+         star(0,1.086,.222,.325,.23,trim,11)
+         if(full)star(0,1.086,.226,.255,.185,gold,11)
+         eye(0,1.106,.232,.162,-.04,'#16b888')
+         oval(0,1.108,.253,.068,.068,coal,night,8)
+         oval(-.042,1.164,.262,.028,.028,'#ffffff',chalk,6)
+         // Wide roaring crimson maw packed with gleaming ivory fangs & pink tongue.
+         oval(0,.858,.242,.322,.168,red,wine,14)
+         oval(0,.85,.254,.285,.134,night,coal,14)
+         oval(.03,.788,.262,.155,.058,velvet,'#ff8a80',10)
          for(const s of sides)for(let i=0;i<4;i++){
-           const x=(i-1.5)*.112,y=.852+s*(.132-x*x)
-           shaft([x,y,.271],[x*.94,y-s*.066,.282],.037,chalk,.01,5)
+           const x=(i-1.5)*.114,y=.852+s*(.138-x*x)
+           shaft([x,y,.274],[x*.93,y-s*.074,.288],.04,'#ffffff',.011,5)
          }
        }
        if(full||trial){
          const teeth=[[.296,-.235],[.43,-.28],[.525,-.292],[.655,-.26],[.81,-.219],[1.034,-.215],[1.198,-.195]]
          teeth.slice(1).forEach(([h,z],i)=>{
            const [b,d]=teeth[i]
-           shaft([0,b,d],[0,h,z],.036,bronze,.036,5,false)
-           for(let k=0;k<3;k++)panel(k===1?.01:-.01,b+(h-b)*k/3,d+(z-d)*k/3-.039,.075,.02,glint)
+           shaft([0,b,d],[0,h,z],.038,bronze,.038,5,false)
+           for(let k=0;k<3;k++)panel(k===1?.012:-.012,b+(h-b)*k/3,d+(z-d)*k/3-.04,.078,.022,glint)
          })
-         bezel(.038,1.054,-.27,.046,.097,.021,gold,chalk,8,.32)
+         bezel(.038,1.054,-.27,.048,.1,.022,gold,chalk,8,.32)
        }
      }
      if(j===4){
-       // Thumbsquish ties itself in knots.
-       bulb(-.058,.288,0,.32,.321,.2,'#839a10',lime,9)
+       // 5. Thumbsquish: vibrant chartreuse-lime 3-eyed eyestalk slug with violet caps & spiral tail.
+       bulb(-.058,.288,0,.33,.325,.208,'#7c9808',lime,10)
        for(let i=-1;i<=1;i++){
-         const x=-.066+.264*i,y=i?.743-i*.03:.952
-         shaft([i*.093-.053,.41,0],[x,y,0],.066,lime,.039)
-         bulb(x,y,0,.159,.162,.11,'#9035ac',lilac)
-         eye(x,y,.114,.115,-.23)
+         const x=-.066+.275*i,y=i?.775-i*.03:.985
+         shaft([i*.095-.053,.41,0],[x,y,0],.068,lime,.042)
+         bulb(x,y,0,.172,.175,.118,'#8c2eb0',lilac,8)
+         if(full)bezel(x,y,.095,.142,.146,.032,'#a842d4',lilac,8)
+         eye(x,y,.122,.124,-.22)
        }
-       oval(-.059,.401,.204,.183,.103,wine,coal)
-       panel(-.102,.454,.21,.067,.081,glint,chalk,.14)
-       panel(-.017,.452,.21,.066,.079,glint,chalk,.06)
+       // Worried wide plum mouth with bright square ivory buck teeth & tongue hint.
+       oval(-.059,.402,.212,.198,.112,wine,coal,10)
+       oval(-.059,.352,.218,.11,.04,velvet,'#ff7ca8',8)
+       panel(-.105,.458,.22,.072,.085,glint,'#ffffff',.14)
+       panel(-.015,.456,.22,.07,.082,glint,'#ffffff',.06)
        for(const s of sides){
-         shaft([s*.233-.06,.173,.094],[s*.061-.06,.245,.235],.065,lime,.057)
-         bulb(s*.059-.06,.246,.232,.076,.068,.053,'#a0b514',lime,6)
-         oval(-.058+s*.136,.107,.156,.051,.047,lilac,velvet,6)
+         shaft([s*.236-.06,.175,.096],[s*.062-.06,.246,.242],.068,lime,.06)
+         bulb(s*.06-.06,.248,.24,.082,.072,.056,'#9eb612',lime,6)
+         oval(-.058+s*.142,.108,.162,.056,.05,lilac,velvet,6)
+         if(full)oval(-.058+s*.21,.44,.182,.042,.034,'#c658e8',lilac,6)
        }
-       const coil=t=>[.333+(.185-.019*t)*sin(t),.31-(.185-.019*t)*cos(t),-.018]
-       for(let i=0;i<12;i++)shaft(coil(i*.632),coil((i+1)*.632),.056,i%2?lilac:lime,.054,5,false)
+       // Bold purple-and-lime curled snail tail on the right.
+       const coil=t=>[.345+(.202-.02*t)*sin(t),.315-(.202-.02*t)*cos(t),-.016]
+       for(let i=0;i<12;i++)shaft(coil(i*.632),coil((i+1)*.632),.066-i*.0015,i%2?'#9b3ee0':lime,.062-i*.0015,5,false)
+       if(full)bulb(...coil(12*.632),.046,.046,.042,lilac,chalk,6)
      }
      if(j===5){
-       // Coralhammer's offset knee pistons, dorsal armour and raised mallet.
-       shaft([.049,.3,0],[-.024,.715,0],.161,wine,.248)
-       bulb(-.068,.812,.054,.231,.202,.156,red,'#ff9762',7)
-       panel(-.09,.838,.234,.321,.092,coal,night,.19)
-       panel(-.115,.847,.24,.16,.045,glint,chalk,.19)
+       // 6. Coralhammer: chunky crimson-red & bone-ivory mech-bot with diagonal visor & giant hammer arm.
+       shaft([.049,.3,0],[-.024,.72,0],.168,wine,.256)
+       bulb(-.068,.818,.055,.242,.21,.162,red,'#ff9762',8)
+       // Bone-white brow visor shield + glowing gold cyclops optic slit + antenna.
+       if(full){
+         panel(-.072,.948,.228,.335,.058,chalk,'#ffffff',.19)
+         shaft([.09,.96,.04],[.16,1.16,.02],.022,gold,.012)
+         bulb(.16,1.16,.02,.034,.034,.034,red,glint,5)
+         for(let i=0;i<3;i++)panel(.02,.52+i*.065,.22,.16,.024,coal,gold)
+       }
+       panel(-.09,.842,.238,.33,.098,coal,night,.19)
+       panel(-.115,.851,.246,.182,.052,glint,'#ffffff',.19)
        for(const s of sides){
          const z=.089-s*.085
-         shaft([s*.122,.428,0],[s*.236,.31,z],.11,red,.108)
-         shaft([s*.236,.31,z],[s*.248,.084,z],.076,peacock,.056)
-         shaft([s*.242,.218,z],[s*.255,.069,z],.08,red,.133)
-         bulb(s*.259,.062,z+.045,.135,.088,.137,red,glint,6)
-         oval(s*.236,.305,z+.105,.084,.075,gold,red,6)
+         shaft([s*.124,.43,0],[s*.24,.312,z],.114,red,.112)
+         shaft([s*.24,.312,z],[s*.252,.084,z],.078,peacock,.058)
+         shaft([s*.246,.22,z],[s*.26,.069,z],.084,red,.138)
+         bulb(s*.264,.062,z+.048,.14,.092,.142,red,chalk,6)
+         oval(s*.24,.308,z+.108,.09,.082,gold,red,6)
+         if(full)oval(s*.24,.308,z+.116,.042,.038,coal,glint,5)
        }
-       for(let i=0;i<4;i++)shaft([.19,.48+i*.099,-.076],[.441-.069*i,.643+i*.139,-.077],.076,chalk,.014,5)
-       shaft([.171,.643,0],[.361,.426,.082],.115,red,.079)
-       shaft([.361,.428,.082],[.277,.334,.218],.109,bronze,.076)
-       shaft([-.14,.617,0],[-.326,.663,.154],.112,red,.096)
-       shaft([-.325,.61,.157],[-.355,.935,.177],.064,peacock,.054)
-       shaft([-.269,1.113,.139],[-.387,.906,.221],.162,red,.157,6)
-       shaft([-.377,.93,.218],[-.427,.847,.244],.172,glint,.177,6)
-       oval(-.391,.88,.392,.087,.064,red,bronze,6)
+       // Bone-ivory dorsal armour fins.
+       for(let i=0;i<4;i++)shaft([.19,.48+i*.099,-.076],[.465-.068*i,.65+i*.142,-.077],.082,chalk,.016,5)
+       shaft([.172,.645,0],[.368,.428,.085],.118,red,.082)
+       shaft([.368,.43,.085],[.282,.335,.222],.112,bronze,.078)
+       // Raised boxy red-and-gold pneumatic hammer arm.
+       shaft([-.142,.62,0],[-.332,.668,.158],.116,red,.098)
+       shaft([-.332,.612,.16],[-.362,.94,.18],.068,peacock,.058)
+       shaft([-.268,1.13,.14],[-.395,.906,.226],.174,red,.168,6)
+       shaft([-.382,.93,.222],[-.438,.845,.252],.182,glint,.188,6)
+       oval(-.402,.882,.408,.098,.074,red,bronze,6)
+       if(full){
+         bezel(-.402,.882,.404,.14,.11,.024,gold,chalk,6)
+         shaft([-.29,1.08,.16],[-.34,1.01,.195],.178,chalk,.176,6,false)
+       }
      }
      if(j===6){
-       bulb(-.052,.339,0,.316,.226,.216,bronze,gold,8)
-       shaft([-.052,.348,0],[-.052,.395,0],.32,glint,.309,9,false)
-       for(let i=-1;i<=1;i++)shaft([-.052+i*.151,.27,0],[-.052+i*.257,.006,i?0:.126],.063,gold,.032)
-       for(const s of sides){
-         const x=-.052+s*.204,y=.815+s*.067
-         shaft([-.052+s*.046,.487,0],[x,y,0],.061,lilac,.039)
-         bulb(x,y,0,.206,.203,.143,'#9d52c4','#f7baff',8)
-         for(const k of sides)eye(x+.062*k+.019*s,y+.062,.145,.042,s*.22)
-         oval(x+s*.022,y-.05,.146,.132,.061,coal,wine,8,.16*s)
-         for(let i=-1;i<=1;i++)panel(x+.06*i+s*.02,y-.026+.01*i*s,.154,.033,.041,glint,chalk)
+       // 7. Twinhead Keybot: gleaming brass clockwork cauldron, giant side wind-up key & twin purple heads.
+       bulb(-.052,.34,0,.325,.234,.222,bronze,gold,10)
+       shaft([-.052,.342,0],[-.052,.402,0],.332,glint,.32,10,false)
+       if(full){
+         // Stepped brass rim & riveted waist band.
+         turn(-.052,.505,0,[[0,.24,.18,bronze],[.04,.26,.195,gold],[.065,.22,.17,glint]],10)
+         for(let i=-2;i<=2;i++)oval(-.052+i*.11,.372,.232-Math.abs(i)*.024,.018,.018,chalk,gold,5)
        }
-       key(-.05,.354,.233,.06)
-       shaft([.21,.327,0],[.405,.327,.027],.037,gold)
-       for(let i=0;i<2;i++)bezel(.407,.244+i*.169,.063,.084,.091,.028,gold,glint,9)
+       for(let i=-1;i<=1;i++)shaft([-.052+i*.155,.27,0],[-.052+i*.265,.006,i?0:.13],.068,gold,.036)
+       for(const s of sides){
+         const x=-.052+s*.212,y=.825+s*.068
+         shaft([-.052+s*.048,.49,0],[x,y,0],.065,lilac,.042)
+         if(full)turn(-.052+s*.065,.545,0,[[0,.09,.08,lilac],[.045,.075,.07,'#9d52c4']],7)
+         bulb(x,y,0,.216,.212,.15,'#9848c4','#f8c2ff',9)
+         // Enlarged expressive twin eyes + wide toothy grin on both lavender heads.
+         for(const k of sides)eye(x+.068*k+.018*s,y+.064,.154,.054,s*.2)
+         oval(x+s*.022,y-.052,.154,.145,.068,coal,wine,8,.16*s)
+         for(let i=-1;i<=1;i++)panel(x+.064*i+s*.02,y-.025+.01*i*s,.162,.038,.045,glint,'#ffffff')
+       }
+       // Front keyhole-eye medallion on the brass cauldron belly.
+       oval(-.052,.36,.234,.112,.092,coal,peacock,10)
+       bezel(-.052,.36,.238,.112,.092,.022,gold,glint,10)
+       key(-.052,.38,.246,.052)
+       // Oversized gleaming brass wind-up butterfly key on the right flank.
+       shaft([.21,.335,0],[.445,.335,.03],.044,gold,.042)
+       for(let i=0;i<2;i++)bezel(.448,.235+i*.198,.07,.105,.11,.034,gold,glint,10)
      }
    }
-   // The rail is behind the island. Fan out from the original hub and lift
-   // the central elbow clear of the horn tips. The outer pupils look inward.
+
+   // Architectural dark plum-velvet gallery arch-wall & overhanging brass cove behind the 7 lunettes.
+   // Sits cleanly at north=55.555 (in front of shelve() rear discs at 55.565, behind the lunette bowls).
+   at(10.5,8.28,55.555)
+   {
+     const wallL=-4.36,wallR=4.36,hSide=1.86,hMid=2.12
+     // Main stepped gallery backing wall with warm overhead cove gradient.
+     quad([wallL,-.08,0],[-1.05,-.08,0],[-.92,hSide,0],[wallL+.18,hSide,0],night,plum,mix(plum,wine,.5),plum)
+     quad([1.05,-.08,0],[wallR,-.08,0],[wallR-.18,hSide,0],[.92,hSide,0],plum,night,plum,mix(plum,wine,.5))
+     quad([-1.05,-.08,0],[1.05,-.08,0],[.92,hMid,0],[-.92,hMid,0],plum,plum,wine,wine)
+     // Side architectural wing cheeks & depth return (north=55.555..55.66).
+     for(const s of sides){
+       const xb=s*4.36,xt=s*4.18
+       quad([xb,-.08,0],[xt,hSide,0],[xt,hSide,-.12],[xb,-.08,-.12],wine,plum,night,night)
+       quad([xb,-.08,.06],[xt,hSide,.06],[xt,hSide,0],[xb,-.08,0],bronze,gold,wine,plum)
+       // Sloped gold cheek trim edge.
+       shaft([xb,-.08,.07],[xt,hSide,.07],.032,gold,.028,6)
+     }
+     // Warm overhanging gallery cornice cove along the top of the arch wall.
+     for(const [x0,x1,y0,y1] of [[wallL+.18,-.92,hSide,hSide],[-.92,.92,hMid,hMid],[.92,wallR-.18,hSide,hSide]]){
+       quad([x0,y0,0],[x1,y1,0],[x1,y1+.09,.15],[x0,y0+.09,.15],wine,wine,gold,gold)
+       quad([x0,y0+.09,.15],[x1,y1+.09,.15],[x1,y1+.14,.16],[x0,y0+.14,.16],bronze,bronze,glint,glint)
+       quad([x0,y0+.01,.02],[x1,y1+.01,.02],[x1,y1+.07,.13],[x0,y0+.07,.13],plum,plum,mix(gold,wine,.35),mix(gold,wine,.35))
+     }
+     // Dark fluted inter-bay pilasters dividing the 7 lunettes.
+     for(let i=0;i<6;i++){
+       const px=-3.0+i*1.2,ph=i===2||i===3?1.98:1.82
+       panel(px,ph/2,.015,.08,ph,night,plum)
+       panel(px,ph/2,.024,.024,ph-.08,bronze,gold)
+     }
+   }
+
+   // Continuous luxury upper showcase gallery rail & deck supporting the 7 hero pedestals (y=8.12..8.28).
+   at(10.5,8.28,54.88)
+   {
+     const hw=4.38
+     // Top showcase deck with dark rear shading & warm front gold lip.
+     quad([-hw,0,0],[hw,0,0],[hw,0,-.68],[-hw,0,-.68],plum,plum,night,night)
+     // Front beveled brass cornice, mint-cyan luminous accent groove & plum fascia.
+     panel(0,-.016,.012,hw*2,.034,gold,glint)
+     panel(0,-.048,.006,hw*2,.028,mint,chalk)
+     panel(0,-.102,.004,hw*2,.088,night,wine)
+     panel(0,-.152,.01,hw*2,.026,bronze,gold)
+     // Brass rivet studs evenly spaced along the upper showcase fascia.
+     for(let i=-6;i<=6;i++)oval(i*.68,-.102,.012,.026,.026,bronze,glint,6)
+   }
+
+   // The 7 collector lunette arches, deep jewel-box coves, lit brass/velvet pedestal risers,
+   // 7 hero collector figures & overhead fan-vault museum spotlights.
    for(let j=0;j<7;j++){
-     const s=j-3,x=10.5+s*1.2,hero=!s,c=halos[j],w=hero?.68:.577,h=hero?.986:.821
-     at(x,8.28,55.51)
+     const s=j-3,x=10.5+s*1.2,hero=!s,c=halos[j],w=hero?.69:.575,h=hero?.995:.825
+     const zFwd=hero?.055:0 // Hero centerpiece arch steps proudly proud of flanking bays.
+     at(x,8.28,55.51-zFwd)
      const cy=h+.018
-     oval(0,cy,-.035,w,h,bronze,glint,20)
-     const rim=ring(20,t=>[w*cos(t),cy+h*sin(t),.056])
-     each(rim,(a,b,i)=>{
-       const back=([u,v])=>[u,v,-.035],inner=([u,v])=>[u*.895,cy+(v-cy)*.895,.039]
-       quad(a,b,back(b),back(a),bronze,gold,bronze,bronze)
-       quad(a,b,inner(b),inner(a),gold,glint,bronze,gold,.74+.26*sin(i*1.2))
-       const p=inner(a),q=inner(b),r=([u,v])=>[u*.68,cy+(v-cy)*.68,.018]
-       const shadow=mix(c,night,.69)
-       quad(p,q,r(q),r(p),shadow,shadow,c,c,.78+.22*cos(i*4))
-       tri([0,cy,-.021],r(p),r(q),mix(c,chalk,.48),c,c)
+     // Deep multi-stepped brass/gold vault moulding + recessed scalloped jewel-box alcove.
+     const nRim=24
+     const outer=ring(nRim,t=>[w*1.03*cos(t),cy+h*1.02*sin(t),.095])
+     const crown=ring(nRim,t=>[w*.97*cos(t),cy+h*.97*sin(t),.138])
+     const groove=ring(nRim,t=>[w*.905*cos(t),cy+h*.905*sin(t),.075])
+     const fillet=ring(nRim,t=>[w*.865*cos(t),cy+h*.865*sin(t),.092])
+     const cove1=ring(nRim,t=>[w*.76*cos(t),cy+h*.76*sin(t),.012])
+     const cove2=ring(nRim,t=>[w*.52*cos(t),cy+h*.52*sin(t),-.022])
+     const deepShadow=mix(c,night,.78),midShadow=mix(c,night,.42),brightCore=mix(c,chalk,.58)
+     each(outer,(a,b,i)=>{
+       const k=(i+1)%nRim,ang=i*tau/nRim
+       const backA=[a[0],a[1],-.048-zFwd],backB=[b[0],b[1],-.048-zFwd]
+       const spec=.72+.28*sin(ang+1.1)
+       // Outer dark bronze casing wall back to the gallery wall.
+       quad(a,b,backB,backA,bronze,bronze,night,night)
+       // Bold convex stepped outer brushed-gold vault moulding.
+       quad(a,b,crown[k],crown[i],bronze,bronze,gold,glint,spec)
+       // Dark recessed moulding shadow groove between outer and inner brass steps.
+       quad(crown[i],crown[k],groove[k],groove[i],gold,bronze,night,night)
+       // Inner champagne-gold stepped fillet rim.
+       quad(groove[i],groove[k],fillet[k],fillet[i],bronze,bronze,glint,gold,.76+.24*cos(ang*2))
+       // Deep concave jewel-box cove with warm overhead museum spotlight gradation & scalloped pleat ribs.
+       const topSpot=Math.max(0,sin(ang))*.48
+       const pleat=.82+.18*cos(i*4)
+       const rimCol=topSpot>.25?mix(midShadow,gold,topSpot*.65):deepShadow
+       const midCol=topSpot>.2?mix(c,glint,topSpot*.75):c
+       const inCol=mix(c,chalk,.24+topSpot*.55)
+       quad(fillet[i],fillet[k],cove1[k],cove1[i],rimCol,rimCol,midCol,midCol,pleat)
+       quad(cove1[i],cove1[k],cove2[k],cove2[i],midCol,midCol,inCol,inCol,.86+.14*cos(i*4))
+       tri([0,cy+.08*h,-.034],cove2[i],cove2[k],brightCore,inCol,inCol)
      })
-     // Recessed brass drive ring with a velvet pad and a dark contact pool.
-     const rad=hero?.621:.49
-     turn(0,0,.264,[[0,rad,.27,bronze],[.045,rad,.27,glint],[.071,rad*.93,.255,gold],[.114,rad*.91,.243,velvet],[.117,0,0,night]],12)
-     for(let k=-2;k<=2;k++)oval(k*rad*.356,.054,.265+.273*Math.sqrt(1-(k*.356)**2),.014,.018,bronze,glint,5)
-     // In the approach view the handwheel projects over bay five. A second
-     // step under the shortest casting puts its worried mouth above the rim.
+     // Decorative gold keystone crown finial at the apex of each lunette arch.
+     oval(0,cy+h*.97,.148,.075,.058,gold,glint,8)
+     oval(0,cy+h*.97,.154,.032,.028,c,chalk,6)
+
+     // Lit museum pedestal riser: painted deck shadow + dark bronze plinth + warm edge-glow groove
+     // + fluted velvet/brass drum + beveled gold top ring + dark contact shadow pool under figure feet.
+     at(x,8.28,55.51)
+     const rad=hero?.635:.50
+     // Painted contact shadow directly on the upper showcase deck under the pedestal.
+     discXZ(0,.003,.264,rad*1.12,.325,umbra,night,14)
+     turn(0,0,.264,[
+       [0,rad*1.03,.29,night],
+       [.014,rad*1.02,.288,bronze],
+       [.03,rad*.97,.272,glint],       // Warm recessed uplight groove
+       [.046,rad*.99,.278,gold],
+       [.088,rad*.93,.258,velvet],
+       [.106,rad*.97,.272,gold],
+       [.116,rad*.95,.264,glint],
+       [.119,rad*.86,.238,velvet],
+       [.121,0,0,wine]
+     ],14)
+     // Crisp vertical gold pilaster ribs & jewel rivets around the front velvet drum.
+     for(let k=-3;k<=3;k++){
+       const u=k*.26,ang=u*1.15
+       const rx=rad*.94*sin(ang),rz=.264+.262*cos(ang)
+       panel(rx,.068,rz+.004,.022,.056,bronze,glint)
+       oval(rx,.068,rz+.009,.015,.017,gold,chalk,5)
+     }
+     // Painted dark contact shadow pool on top of the velvet turntable pad under the figure's feet.
      const lift=j===4?.218:0
-     if(lift)turn(-.061,.117,.278,[[0,.35,.217,bronze],[.032,.355,.222,gold],[.175,.308,.203,wine],[.2,.344,.216,red],[lift,0,0,night]],10)
-     at(x-(lift?.066:0),8.397+lift,55.164,hero?1.099:[1.003,1.054,.99,1,1.036,.985,1.068][j],-s*.104+(hero?.081:-.105))
+     if(lift){
+       turn(-.061,.119,.278,[
+         [0,.37,.23,bronze],
+         [.022,.36,.224,glint],
+         [.04,.372,.232,gold],
+         [.172,.318,.208,wine],
+         [.198,.356,.222,gold],
+         [.212,.345,.216,glint],
+         [lift,0,0,velvet]
+       ],12)
+       for(let k=-2;k<=2;k++)panel(-.061+k*.11,.22,.496-Math.abs(k)*.015,.02,.09,bronze,gold)
+       discXZ(-.061,.121+lift,.278,.24,.15,umbra,night,12)
+     }else{
+       discXZ(0,.124,.264,rad*.62,.18,umbra,night,12)
+     }
+
+     // Hero collector character mould.
+     at(x-(lift?.066:0),8.399+lift,55.164,hero?1.105:[1.008,1.058,.995,1,1.04,.99,1.072][j],-s*.104+(hero?.081:-.105))
      figure(j,true)
-     if(hero){at(x+.48,8.397,54.993,.304,2.83);figure(3,false,true)}
+     if(hero){
+       // Glowing amber honey trial casting beside Zippermaw on a grounded lit mini brass pedestal.
+       at(x+.48,8.28,54.993)
+       discXZ(0,.003,0,.19,.19,umbra,night,10)
+       turn(0,0,0,[[0,.16,.16,bronze],[.03,.155,.155,glint],[.06,.145,.145,velvet],[.118,.158,.158,gold],[.136,.14,.14,glint],[.14,0,0,chalk]],10)
+       at(x+.48,8.42,54.993,.308,2.83)
+       figure(3,false,true)
+     }
+
+     // Brass fan-vault overhead conduit pipes & flared museum spotlight hoods.
      at(10.5,0,52.5)
      const X=x-10.5,Y=hero?10.304:9.948
      const path=[[0,10.294,0],[.67*X,10.427,-1.41],[.947*X,10.443,-2.094],[X,10.414,-2.331],[X,Y+.113,-2.407],[X,Y,-2.407]]
      for(let i=1;i<path.length;i++){
        const p=path[i-1],q=path[i]
-       shaft(p,q,.074,gold,.074,8,false)
+       shaft(p,q,.076,gold,.076,8,false)
        if(i===2||i===4){
          const band=t=>p.map((a,k)=>a+(q[k]-a)*t)
-         shaft(band(.18),band(.56),.095,bronze,.095,8,false)
-         shaft(band(.225),band(.518),.101,c,.101,8,false)
-         shaft(band(.502),band(.572),.103,glint,.104,8,false)
+         shaft(band(.16),band(.58),.098,bronze,.098,8,false)
+         shaft(band(.21),band(.53),.106,c,.106,8,false)
+         shaft(band(.49),band(.58),.109,glint,.109,8,false)
        }
      }
-     turn(X,Y,-2.407,[[.076,.107,.107,bronze],[.011,.082,.082,glint],[-.075,.159,.159,bronze],[-.091,.158,.158,gold],[-.095,0,0,chalk]],9)
-     bulb(X,Y-.102,-2.407,.101,.045,.096,glint,chalk,7)
+     // Flared museum spotlight shade with colored enamel collar, bright inner reflector & glowing dome.
+     turn(X,Y,-2.407,[
+       [.088,.115,.115,bronze],
+       [.045,.124,.124,c],
+       [.014,.105,.105,glint],
+       [-.035,.155,.155,bronze],
+       [-.085,.192,.192,gold],
+       [-.102,.186,.186,glint],
+       [-.108,0,0,'#ffffff']
+     ],10)
+     bulb(X,Y-.112,-2.407,.108,.048,.102,glint,'#ffffff',7)
+
+     // Soft additive museum spotlight cone pouring down from the hood onto the lunette & hero figure.
+     const coneTopY=Y-.115,coneBotY=8.36,coneTopR=.13,coneBotR=hero?.78:.62
+     const coneTopZ=-2.41,coneBotZ=-2.78
+     const spotTint=mix(glint,c,.28)
+     const cTop=ring(10,t=>[X+coneTopR*cos(t),coneTopY,coneTopZ+coneTopR*.8*sin(t)])
+     const cBot=ring(10,t=>[X+coneBotR*cos(t),coneBotY,coneBotZ+coneBotR*.55*sin(t)])
+     each(cTop,(a,b,i)=>{
+       const k=(i+1)%10
+       glQuad(a,b,cBot[k],cBot[i],spotTint,spotTint,'#000000','#000000',hero?.19:.15)
+     })
    }
+
    // Underside of the vault. Recessed opal spirals are picked out in decreasing
    // sizes over the graduating green panels. The original beams remain fluted.
    at(10.5,0,52.5)
@@ -1352,29 +1612,35 @@ function scenic(){
      const a=tau*i/16
      tri([.5*cos(a),10.278,.5*sin(a)],[.35*cos(a-.121),10.054,.35*sin(a-.121)],[.35*cos(a+.121),10.054,.35*sin(a+.121)],gold,glint,i%3?bronze:glint)
    }
+   // Soft warm chandelier underside glow aura.
+   {
+     const hubRing=ring(14,t=>[1.15*cos(t),10.05,1.15*sin(t)])
+     each(hubRing,(a,b)=>glTri([0,9.92,0],a,b,glint,'#000000','#000000',.26))
+   }
    // Angled, gold-edged fascia. Stroke lettering gives the crest room in the centre.
    at(10.5,10.34,51.228,1,-.245)
    const edge=(t,h,z)=>[t*1.769,h+.144*(1-t*t),z-.308*t*t+h*.39]
    for(let i=-6;i<6;i++){
      const a=i/6,b=(i+1)/6
-     for(const [bottom,top,c,d] of [[-.321,-.25,bronze,glint],[-.25,.208,night,peacock],[.208,.252,gold,glint]])
+     for(const [bottom,top,c,d] of [[-.328,-.25,bronze,glint],[-.25,.208,night,peacock],[.208,.26,gold,glint]])
        quad(edge(a,bottom,0),edge(b,bottom,0),edge(b,top,0),edge(a,top,0),c,c,d,d)
-     quad(edge(a,-.321,0),edge(b,-.321,0),edge(b,-.321,-.18),edge(a,-.321,-.18),gold,bronze,peacock,peacock)
-     quad(edge(a,.252,-.18),edge(b,.252,-.18),edge(b,-.321,-.18),edge(a,-.321,-.18),peacock,peacock,sea,sea)
+     quad(edge(a,-.328,0),edge(b,-.328,0),edge(b,-.328,-.18),edge(a,-.328,-.18),gold,bronze,peacock,peacock)
+     quad(edge(a,.26,-.18),edge(b,.26,-.18),edge(b,-.328,-.18),edge(a,-.328,-.18),peacock,peacock,sea,sea)
    }
    const letters={F:['602','34'],I:['02','17','68'],G:['20685','54'],U:['0682'],R:['60253','48'],E:['2068','34'],V:['072'],A:['618','35'],L:['068'],T:['02','17']}
    for(const [word,start] of [['FIGURE',-1.576],['VAULT',.351]])[...word].forEach((letter,i)=>{
      const point=n=>edge((start+i*(start<0?.238:.27)+(n%3-1)*.079)/1.769,.122-Math.floor(n/3)*.157,.04)
      for(const path of letters[letter])for(let k=1;k<path.length;k++)
-       shaft(point(+path[k-1]),point(+path[k]),.029,chalk,.029,5)
+       shaft(point(+path[k-1]),point(+path[k]),.03,chalk,.03,5)
    })
-   bulb(0,.116,.054,.211,.241,.104,bronze,glint,9)
-   panel(0,-.078,.122,.115,.237,gold,glint)
-   oval(0,.109,.167,.172,.122,coal,wine,12)
-   eye(0,.113,.18,.101)
+   bulb(0,.116,.054,.215,.245,.106,bronze,glint,9)
+   panel(0,-.078,.122,.118,.24,gold,glint)
+   oval(0,.109,.167,.176,.126,coal,wine,12)
+   eye(0,.113,.18,.104)
+
    // The island is a second fixture, three metres closer to the low camera.
-   // Stock addresses, shelf pitch and pick direction come from the original run.
-   const {b:[ix,iz,iw]}=D.items.find(item=>item.tag==='L6/I')
+   // Stock addresses, shelf pitch and pick direction come strictly from the L6/I manifest (30 packs).
+   const {b:[ix,iz,iw,id]}=D.items.find(item=>item.tag==='L6/I')
    const iy=D.levels['1']+.08
    const packs=stock.L6.find(run=>run.id==='L6/I').faces
    for(const f of packs){
@@ -1385,138 +1651,222 @@ function scenic(){
      at(x,y,iz)
      const w=f.w*.488
      // Wraps extend to the rear. The printed side spines sit behind the raised face.
-     const depth=window?.118:.087
+     const depth=window?.124:.087
      for(const s of sides){
        const a=s*w
        quad([a,.01,-f.d],[a,.01,-depth],[a,.477,-depth],[a,.477,-f.d],night,dark,c,dark)
        tri([a,.164,-depth],[a,.322,-depth],[a,.411,-f.d],gold,glint,c)
+       // Crisp dark bay divider contact shadows flanking each pack.
+       panel(s*(w+.009),.24,-.006,.016,.47,coal,umbra)
      }
      quad([-w,.477,-depth],[w,.477,-depth],[w,.477,-f.d],[-w,.477,-f.d],c,c,dark,dark)
      panel(0,.242,-f.d,w*2,.469,dark,c)
-     panel(0,.241,-depth,w*2,.469,dark,window?mix(c,chalk,.46):c)
-     panel(0,.043,-.001,w*2,.078,night,velvet)
-     quad([-w,.082,-.001],[w,.082,-.001],[w,.082,-depth],[-w,.082,-depth],velvet,red,velvet,wine)
-     oval(0,.26,-depth+.003,.154,.194,window?dark:night,c,12)
-     if(top&&window){
-       bezel(0,.487,-depth,.056,.041,.017,bronze,glint,8)
-       // Bevel glints on the clear shell, with an open field over the face.
+     panel(0,.241,-depth,w*2,.469,dark,window?mix(c,chalk,.48):c)
+     // Recessed velvet plinth riser with dark bottom contact shadow & beveled gold front trim lip.
+     panel(0,.008,-.002,w*2+.01,.018,coal,umbra)
+     panel(0,.046,-.001,w*2,.072,night,velvet)
+     panel(0,.082,.003,w*2,.014,bronze,glint)
+     quad([-w,.084,-.001],[w,.084,-.001],[w,.084,-depth],[-w,.084,-depth],velvet,red,velvet,wine)
+     // Crisp brass corner standoff pins anchoring each display bay.
+     for(const s of sides)oval(s*(w-.018),.044,.005,.011,.011,gold,glint,5)
+     oval(0,.26,-depth+.003,.156,.196,window?dark:night,c,12)
+     if(window){
+       // Painted dark contact shadow pool on the crimson velvet deck beneath the loose figure/hand.
+       discXZ(0,.086,-.054,w*.68,.052,umbra,night,10)
+       // Crisp 3D beveled blister/clamshell bay frame & top inner warm cove light splash.
+       quad([-w,.475,-depth],[w,.475,-depth],[w,.475,.006],[-w,.475,.006],glint,glint,gold,bronze)
        for(const s of sides){
-         quad([s*w,.12,-depth],[s*w,.423,-depth],[s*.15,.381,.008],[s*.15,.084,.008],dark,ice,'#fff3e6',c)
-         stroke(s*.149,.391,s*.114,.429,.012,.014,chalk)
+         quad([s*w,.085,-depth],[s*w,.472,-depth],[s*w,.472,.006],[s*w,.085,.006],night,dark,mix(c,chalk,.3),bronze)
+         // Clear acrylic shell edge bevel glints, leaving an unobstructed view of the mini sculpt.
+         quad([s*w,.118,-depth],[s*w,.428,-depth],[s*.152,.386,.01],[s*.152,.086,.01],dark,ice,'#fff3e6',c)
+         stroke(s*.15,.394,s*.112,.434,.014,.016,chalk)
        }
+       // Curved acrylic blister top arch glint.
+       stroke(-.112,.434,.112,.434,.014,.012,ice)
+       if(top)bezel(0,.488,-depth,.058,.043,.019,bronze,glint,8)
      }else{
+       // Crisp beveled collector-box frame & embossed standoff drop-shadow for printed card packs.
        for(const s of sides){
-         tri([s*w,.463,-depth+.009],[s*w,.33,-depth+.009],[s*.056,.45,-depth+.009],gold,glint,c)
-         star(.13*s,.169,-depth+.011,.038,.044,glint,4)
+         panel(s*(w-.012),.28,-depth+.006,.02,.39,bronze,gold)
+         tri([s*w,.465,-depth+.01],[s*w,.332,-depth+.01],[s*.058,.452,-depth+.01],gold,glint,c)
+         star(.13*s,.17,-depth+.012,.038,.044,glint,4)
        }
+       panel(0,.468,-depth+.008,w*2,.022,gold,glint)
+       // Embossed die-cut medallion standoff shadow behind character portrait.
+       oval(.01,.236,-depth+.008,.168,.205,coal,umbra,10)
      }
      if(top&&col===7){
-       // An articulated hand on the sample station, under the ruby wheel.
+       // Articulated collector hand on the center sample station, directly under the ruby handwheel.
        at(x,y,iz+.052)
-       turn(0,.079,0,[[0,.164,.088,bronze],[.035,.156,.087,gold],[.043,0,0,peacock]],10)
-       shaft([-.037,.11,0],[0,.229,.009],.064,peacock,.05)
-       bulb(0,.252,.012,.109,.086,.051,gold,chalk)
+       turn(0,.082,0,[[0,.168,.092,bronze],[.036,.16,.09,gold],[.045,0,0,peacock]],10)
+       shaft([-.037,.112,0],[0,.23,.009],.065,peacock,.052)
+       bulb(0,.254,.012,.112,.088,.052,gold,chalk)
        for(let i=-1;i<3;i++){
-         shaft([i*.048-.024,.255,.02],[i*.047-.021,.37+.016*cos(i*2),.025],.025,glint,.026)
-         shaft([i*.047-.021,.37+.016*cos(i*2),.025],[i*.047-.029,.325,.066],.026,gold,.02)
+         shaft([i*.048-.024,.258,.02],[i*.047-.021,.372+.016*cos(i*2),.025],.026,glint,.026)
+         shaft([i*.047-.021,.372+.016*cos(i*2),.025],[i*.047-.029,.326,.068],.026,gold,.02)
        }
-       shaft([-.09,.231,.037],[-.044,.293,.082],.03,chalk)
+       shaft([-.09,.232,.038],[-.044,.295,.084],.031,chalk)
      }else if(window){
        const trial=col===7
        const size=[.273,.274,.276,.229,.292,.259,.286][j]
-       at(x,y+.079,iz+.048,size,trial?Math.PI:Math.sin(col*2)*.176)
+       at(x,y+.082,iz+.048,size,trial?Math.PI:Math.sin(col*2)*.176)
        figure(j,false,trial)
      }else{
-       // Die-cut art with oversize character features. The bottom editions
-       // reverse the colour blocks and use the same eye/key registration marks.
+       // Die-cut box art with oversize character portraits. The bottom editions
+       // reverse the colour blocks and keep crisp eye/key registration marks.
        const main=['#304454',gold,ice,petrol,lime,red,lilac][j]
        at(x,y+.244,iz+depth-.021,1,0)
-       star(0,0,0,.163,.202,top?gold:mix(c,chalk,.37),9)
+       star(0,0,0,.165,.204,top?gold:mix(c,chalk,.37),9)
        if(j===0){
          tri([-.127,-.102,.008],[.127,-.102,.008],[0,.162,.008],coal,petrol,night)
-         eye(-.032,.026,.016,.029)
-         eye(.03,.026,.016,.018)
-         for(let i=0;i<4;i++)stroke(-.063+i*.032,-.036-.042*(i%2),-.031+i*.032,-.078+.042*(i%2),.027,.011,chalk)
-         panel(.014,.136,.016,.029,.071,chalk,chalk,-.31)
+         eye(-.032,.026,.016,.03)
+         eye(.03,.026,.016,.019)
+         for(let i=0;i<4;i++)stroke(-.063+i*.032,-.036-.042*(i%2),-.031+i*.032,-.078+.042*(i%2),.027,.012,chalk)
+         panel(.014,.136,.016,.03,.072,chalk,chalk,-.31)
        }else if(j===3){
-         star(0,.033,.008,.143,.152,red,7)
-         oval(0,.011,.013,.116,.125,peacock,petrol)
-         eye(0,.061,.022,.064,0,sea)
-         oval(0,-.05,.022,.089,.044,red,coal)
-         for(let i=-1;i<2;i++)panel(.041*i,-.029,.025,.017,.026,chalk)
+         star(0,.033,.008,.145,.154,red,7)
+         oval(0,.011,.013,.118,.126,peacock,petrol)
+         eye(0,.061,.022,.066,0,'#16b888')
+         oval(0,-.05,.022,.09,.045,red,coal)
+         for(let i=-1;i<2;i++)panel(.041*i,-.029,.025,.018,.027,chalk)
        }else if(j===4){
-         oval(0,-.061,.007,.108,.083,'#869e04',lime)
+         oval(0,-.061,.007,.11,.085,'#869e04',lime)
          for(let i=-1;i<2;i++){
-           stroke(.04*i,-.061,i*.086,i?.06:.115,.011,.024,lime)
-           eye(i*.086,i?.06:.115,.026,.039)
+           stroke(.04*i,-.061,i*.086,i?.06:.115,.011,.025,lime)
+           eye(i*.086,i?.06:.115,.026,.041)
          }
-         oval(0,-.056,.025,.056,.031,wine,coal)
-         panel(-.006,-.046,.031,.029,.023,chalk)
+         oval(0,-.056,.025,.058,.032,wine,coal)
+         panel(-.006,-.046,.031,.03,.024,chalk)
        }else{
-         if(j===2)star(0,.064,.009,.142,.11,ice,9)
-         oval(0,-.046,.011,.11,.081,bronze,j===6?gold:main)
+         if(j===2)star(0,.064,.009,.144,.112,ice,9)
+         oval(0,-.046,.011,.112,.082,bronze,j===6?gold:main)
          if(j===6){
            for(const s of sides){
-             oval(s*.067,.063+.016*s,.017,.063,.068,'#7e54c2',lilac)
-             eye(.067*s,.071+.016*s,.023,.034,s*.22)
+             oval(s*.067,.063+.016*s,.017,.065,.07,'#7e54c2',lilac)
+             eye(.067*s,.071+.016*s,.023,.036,s*.22)
            }
          }else{
-           oval(0,.037,.018,.113,.091,main,chalk)
+           oval(0,.037,.018,.114,.092,main,chalk)
            if(j===5){
-             panel(0,.057,.024,.208,.046,coal,night,.173)
-             panel(-.01,.061,.03,.129,.013,glint,chalk,.173)
-             panel(-.094,-.017,.031,.072,.13,red,gold,-.543)
+             panel(0,.057,.024,.21,.048,coal,night,.173)
+             panel(-.01,.061,.03,.132,.015,glint,chalk,.173)
+             panel(-.094,-.017,.031,.074,.132,red,gold,-.543)
            }else for(const s of sides){
-             oval(s*.055,.033,.027,j===1?.051:.026,.056,j===1?sea:peacock,j===1?mint:night)
-             oval(s*.055-.009,.053,.032,.012,.015,chalk,chalk,5)
+             oval(s*.055,.033,.027,j===1?.053:.028,.058,j===1?sea:peacock,j===1?mint:night)
+             oval(s*.055-.009,.053,.032,.013,.016,chalk,chalk,5)
            }
          }
        }
      }
    }
-   // Continuous piped rails with scalloped brass tips, each centred on a pair of packs.
+
+   // Continuous piped showcase rails with luminous mint under-trim, scalloped brass key medallions
+   // & ivory-and-gold collector edition plaques centred on each character pair.
    at(ix+iw/2,iy,iz)
    for(const y of [.325,.925,1.62]){
-     panel(0,y,.008,iw,.093,night,wine)
-     panel(0,y+.028,.012,iw,.014,mint,chalk)
-     panel(0,y-.032,.014,iw,.018,bronze,gold)
+     // Under-rail drop shadow reveal for crisp tier separation.
+     panel(0,y-.056,.004,iw,.026,coal,umbra)
+     panel(0,y,.009,iw,.096,night,wine)
+     panel(0,y+.032,.014,iw,.018,mint,chalk)
+     panel(0,y-.032,.016,iw,.022,bronze,glint)
      for(let i=-3;i<=3;i++){
        const x=i*.823
-       tri([x-.364,y-.025,.016],[x+.363,y-.025,.016],[x,y-.121,.016],bronze,gold,glint)
-       oval(x,y-.038,.018,.084,.079,gold,glint,8)
-       oval(x,y-.038,.022,.064,.061,peacock,night,8)
-       key(x,y-.024,.028,.021)
+       tri([x-.364,y-.025,.018],[x+.363,y-.025,.018],[x,y-.124,.018],bronze,gold,glint)
+       oval(x,y-.038,.02,.086,.082,gold,glint,8)
+       oval(x,y-.038,.024,.065,.062,peacock,night,8)
+       key(x,y-.024,.03,.022)
+       // Beveled brass-and-ivory edition number plaque on the middle & lower rails (flanking the key).
+       if(y<1.2&&i!==0){
+         const px=x+.245
+         panel(px,y-.036,.022,.265,.072,bronze,gold)
+         panel(px,y-.036,.026,.232,.05,chalk,'#ffffff')
+         // Crisp ink edition bar-glyphs reading cleanly from the approach view.
+         for(let b=-1;b<=1;b++)panel(px+b*.058,y-.036,.029,.026,.028,coal,night)
+       }
      }
    }
-   panel(0,.159,.006,iw,.197,night,wine)
-   for(const s of sides)for(const h of [.212,1.6])panel(s*2.961,h,.031,.078,.199,bronze,glint)
-   // Keep the original glyph on the reverse of the ratchet. The wheel follows
+   // Grounded dark plum toe-kick plinth & beveled gold base shoe on the island front.
+   panel(0,.156,.006,iw,.205,coal,wine)
+   panel(0,.028,.012,iw+.04,.044,bronze,gold)
+   // Sculpted brass-rimmed sloped end-cheek flanks on left & right of the island cabinet.
+   for(const s of sides){
+     for(const h of [.212,.925,1.6])panel(s*2.968,h,.033,.086,.204,bronze,glint)
+     const ex=s*(iw/2+.014)
+     quad([ex,.01,.02],[ex,1.66,.02],[ex,1.66,-id],[ex,.01,-id],night,wine,plum,night)
+     quad([ex+s*.018,.01,.026],[ex+s*.018,1.66,.026],[ex,1.66,.026],[ex,.01,.026],gold,glint,bronze,bronze)
+     for(let r=0;r<5;r++){
+       oval(ex+s*.009,.24+r*.32,.031,.015,.015,bronze,glint,6)
+       bulb(ex+s*.005,.24+r*.32,-.18,.012,.018,.018,bronze,glint,5)
+     }
+   }
+
+   // Keep the original glyph on the reverse of the ratchet. The ruby vault handwheel follows
    // its centre, set back from the front lip where it cannot obscure the hero.
    at(10.5,iy+1.97,52)
-   shaft([0,-.263,0],[0,-.233,.338],.069,bronze,.07)
-   oval(0,0,.058,.277,.277,bronze,gold,20)
-   bezel(0,0,.064,.278,.278,.041,gold,glint,20)
-   oval(0,0,.077,.214,.214,night,wine,20)
-   bezel(0,0,.11,.211,.211,.038,red,'#ff9190',18)
+   shaft([0,-.263,0],[0,-.233,.338],.072,bronze,.072)
+   oval(0,0,.052,.298,.298,umbra,night,20)
+   oval(0,0,.058,.282,.282,bronze,gold,20)
+   bezel(0,0,.066,.282,.282,.044,gold,glint,20)
+   oval(0,0,.078,.216,.216,night,wine,20)
+   bezel(0,0,.114,.215,.215,.04,red,'#ff9190',18)
    for(let i=0;i<16;i++){
      const a=tau*i/16
-     panel(.25*cos(a),.25*sin(a),.081,.03,.012,bronze,glint,a)
-     if(i%4===0)stroke(0,0,.19*cos(a),.19*sin(a),.122,.034,red)
+     panel(.252*cos(a),.252*sin(a),.082,.034,.014,bronze,glint,a)
+     if(i%4===0)stroke(0,0,.192*cos(a),.192*sin(a),.126,.038,red)
    }
-   oval(0,0,.132,.083,.083,gold,glint,10)
-   oval(0,.014,.139,.025,.025,night)
-   panel(0,-.013,.14,.025,.049,night)
+   oval(0,0,.136,.086,.086,gold,glint,10)
+   oval(0,.014,.143,.026,.026,night)
+   panel(0,-.013,.144,.026,.05,night)
+
    // The key rack is carried on the end return of the rear case, out of the aisle.
    at(14.526,7.628,55.036,1,-.332)
-   panel(0,0,0,.309,1.19,night,wine)
-   for(const s of sides)panel(s*.158,0,.009,.024,1.23,bronze,gold)
-   for(let i=0;i<4;i++)for(const s of sides)key(s*.07,.487-i*.272,.031,.049)
+   panel(0,0,0,.325,1.22,night,wine)
+   for(const s of sides)panel(s*.166,0,.01,.028,1.26,bronze,glint)
+   for(let i=0;i<4;i++)for(const s of sides)key(s*.072,.487-i*.272,.033,.052)
+
+   // Painted multi-tier floor shadows grounding EVERY showcase in L6 (island, rear vault wall & east case)
+   // plus warm dappled gallery floor light pools echoing the vault skylights.
+   at(0,0,0)
+   for(const item of D.items){
+     if(item.p!=='L6')continue
+     const [bx,bz,bw,bd]=item.b
+     // Tight dark contact umbra directly around each showcase kick plinth (baked into main opaque mesh).
+     const uPad=.11
+     quad([bx-uPad,iy+.003,-(bz-uPad)],[bx+bw+uPad,iy+.003,-(bz-uPad)],[bx+bw+uPad,iy+.003,-(bz+bd+uPad)],[bx-uPad,iy+.003,-(bz+bd+uPad)],umbra,umbra,night,night)
+     // Two-step soft translucent plum penumbra skirt (inner mid-shadow + wider outer ambient falloff).
+     const mPad=.26,oPad=.50
+     floorQuad(shPos,bx-mPad,bx+bw+mPad,bz-mPad,bz+bd+mPad,iy+.0045)
+     floorQuad(shPos,bx-oPad,bx+bw+oPad,bz-oPad,bz+bd+oPad,iy+.004)
+   }
+   // Warm dappled golden skylight floor pools along the Figure Vault approach & gallery aisle.
+   for(const [px,pz,rw,rd] of [
+     [8.2,50.3,.68,.46],[10.4,50.1,.85,.52],[12.7,50.4,.72,.48],
+     [6.4,52.8,.62,.48],[14.1,52.9,.64,.50],
+     [8.4,53.9,.76,.46],[10.5,53.8,.95,.54],[12.6,53.9,.76,.46]
+   ]){
+     const pr=ring(8,t=>[px+rw*cos(t),iy+.007,-(pz+rd*sin(t))])
+     each(pr,(a,b)=>glTri([px,iy+.007,-pz],a,b,gold,'#000000','#000000',.16))
+   }
+
    const g=new THREE.BufferGeometry()
    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3))
    g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3))
    const vault=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))
    vault.name='Figure Vault · the seven moulds'
    group('details1').add(vault)
+
+   const shGeo=new THREE.BufferGeometry()
+   shGeo.setAttribute('position',new THREE.Float32BufferAttribute(shPos,3))
+   const vaultShadow=new THREE.Mesh(shGeo,new THREE.MeshBasicMaterial({color:'#1d0d2c',transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}))
+   vaultShadow.name='Figure Vault · showcase floor shadows'
+   group('details1').add(vaultShadow)
+
+   const glGeo=new THREE.BufferGeometry()
+   glGeo.setAttribute('position',new THREE.Float32BufferAttribute(glPos,3))
+   glGeo.setAttribute('color',new THREE.Float32BufferAttribute(glRgb,3))
+   const vaultGlow=new THREE.Mesh(glGeo,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}))
+   vaultGlow.name='Figure Vault · museum spotlights and floor caustics'
+   group('details1').add(vaultGlow)
  }
  group('details2')
  for(let j=0;j<4;j++){
