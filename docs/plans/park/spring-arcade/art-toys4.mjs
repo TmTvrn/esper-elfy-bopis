@@ -1398,22 +1398,68 @@ export default function build(){
   const g=rig('toys42',33,F2,42.12),{K,plate,mesh}=g
   const ink='#14132f',blue='#39427c',lapis='#676ab4',navy='#232550',plum='#573069',
         hot='#ff6a11',peach='#ffb14b',red='#d93613',lime='#bbff13',ice='#78fffc',
-        gold='#f69e21',butter='#fff094',teal='#19bfbe',cream='#fff0b9'
+        gold='#f69e21',brass='#ffd147',butter='#fff094',teal='#19bfbe',cream='#fff0b9',
+        pink='#ff4fa0',rose='#ff92cf',jade='#47b85e',moss='#8fd13b',marigold='#ff9d12'
   const by=.886, tau=2*PI
-  // Local (east, up, north). Two batches, with hand-painted light breaks
-  // on the rubber, foil and enamel. The second uses RGBA for haze and AO.
-  const batches=[0,1].map(()=>({pos:[],rgb:[],idx:[]})),inks=new Map()
+  // Local (east, up, north). Three shared vertex-color batches (+1 draw call):
+  //  0: opaque enamel/rubber/foil/courier   1: RGBA haze & contact AO   2: additive emitter & sparkle glow
+  const batches=[0,1,2].map(()=>({pos:[],rgb:[],idx:[]})),inks=new Map()
   const identity=p=>p
   let frame=identity
+  const getInk=c=>{if(!inks.has(c))inks.set(c,new T.Color(c));return inks.get(c)}
   function face(v,c,k=1,alpha){
-   if(!inks.has(c))inks.set(c,new T.Color(c))
-   const col=inks.get(c),{pos,rgb,idx}=batches[alpha==null?0:1],start=pos.length/3
+   const col=getInk(c),{pos,rgb,idx}=batches[alpha==null?0:1],start=pos.length/3
    for(let i=0;i<v.length;i++){
     const [x,y,z]=frame(v[i]),b=Array.isArray(k)?k[i]:k
     pos.push(x,y,-z)
     rgb.push(col.r*b,col.g*b,col.b*(.18+.82*b)+.022*Math.max(0,1-b))
     if(alpha!=null)rgb.push(Array.isArray(alpha)?alpha[i]:alpha)
     if(i>1)idx.push(start,start+i-1,start+i)
+   }
+  }
+  function gFace(v,c,k=1){
+   const col=getInk(c),{pos,rgb,idx}=batches[2],start=pos.length/3
+   for(let i=0;i<v.length;i++){
+    const [x,y,z]=frame(v[i]),b=Array.isArray(k)?k[i]:k
+    pos.push(x,y,-z)
+    rgb.push(col.r*b,col.g*b,col.b*b)
+    if(i>1)idx.push(start,start+i-1,start+i)
+   }
+  }
+  function gBurst(cx,cy,cz,rx,ry,c,k=.85,mode='cam',n=10){
+   for(let i=0;i<n;i++){
+    const a0=i*tau/n,a1=(i+1)*tau/n
+    const pt=a=>{
+     if(mode==='flat')return [cx+rx*cos(a),cy,cz+ry*sin(a)]
+     if(mode==='x')return [cx,cy+ry*sin(a),cz+rx*cos(a)]
+     if(mode==='z')return [cx+rx*cos(a),cy+ry*sin(a),cz]
+     const ca=rx*cos(a),sa=ry*sin(a)
+     return [cx-.75*ca,cy+sa,cz+.66*ca]
+    }
+    gFace([[cx,cy,cz],pt(a0),pt(a1)],c,[k,0,0])
+   }
+  }
+  // Crisp crossed low-poly 4-point retro sparkle star + additive halo (zero sprites).
+  function spark4(cx,cy,cz,r,coreCol='#ffffd4',haloCol=lime,haloK=.72){
+   for(const [ux,uz] of [[-.75,.66],[.66,.75]]){
+    const p=(u,v)=>[cx+ux*u*r,cy+v*r,cz+uz*u*r]
+    for(const d of [-1,1])for(const s of [-1,1]){
+     face([p(0,0),p(d,0),p(.2*d,.2*s),p(0,s*1.25)],coreCol,1.15)
+    }
+   }
+   gBurst(cx,cy,cz,r*1.85,r*1.95,haloCol,haloK,'cam',8)
+  }
+  function octa(cx,cy,cz,rx,ry,rz,topCol,botCol,rot=0){
+   const cr=cos(rot),sr=sin(rot)
+   const ring=Array.from({length:4},(_,i)=>{
+    const a=i*PI/2+.4,lx=rx*cos(a),lz=rz*sin(a)
+    return [cx+lx*cr-lz*sr,cy,cz+lx*sr+lz*cr]
+   })
+   const top=[cx,cy+ry,cz],bot=[cx,cy-ry,cz]
+   for(let i=0;i<4;i++){
+    const n=(i+1)%4
+    face([ring[i],ring[n],top],topCol,[.95,1.15,.78,1.02][i])
+    face([ring[n],ring[i],bot],botCol,[.62,.76,.5,.68][i])
    }
   }
   function shell(rows,cuts,shine=.2){
@@ -1452,44 +1498,110 @@ export default function build(){
   }
   // Variable-width curved sections. Transport the profile perpendicular to
   // each chord so the two open handles and their rubber sleeves stay joined.
-  function pipe(rows,N,axis,opacity){
+  function pipe(rows,N,axis,opacity,additive=false){
    let last
    for(let i=0;i<rows.length;i++){
     const [x,y,z,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(i+1,rows.length-1)]
     const tangent=new T.Vector3(B[0]-A[0],B[1]-A[1],B[2]-A[2]).normalize()
-    const n=tangent.clone().cross(axis).normalize(),m=n.clone().cross(tangent)
+    const ref=tangent.clone().cross(axis).lengthSq()>1e-5?axis:(axis===Y3?X3:Y3)
+    const n=tangent.clone().cross(ref).normalize(),m=n.clone().cross(tangent)
     const next=Array.from({length:N},(_,j)=>{const a=j*tau/N,l=r*cos(a),h=r*sin(a)
      return [x+m.x*l+n.x*h,y+m.y*l+n.y*h,z+m.z*l+n.z*h]})
     if(last)for(let j=0;j<N;j++){
      const v=(j+1)%N,a=(j+.5)*tau/N,k=.73+.33*(m.y*cos(a)+n.y*sin(a))+.17*(m.x*cos(a)+n.x*sin(a))
-     const paint=rows[i-1][4]
-     face([last[j],last[v],next[v],next[j]],Array.isArray(paint)?paint[j]:paint,rows[i-1][5]??k,opacity)
+     const paint=rows[i-1][4],col=Array.isArray(paint)?paint[j]:paint,sh=rows[i-1][5]??k
+     if(additive)gFace([last[j],last[v],next[v],next[j]],col,sh)
+     else face([last[j],last[v],next[v],next[j]],col,sh,opacity)
     }
     last=next
    }
   }
   const rod=(a,b,r,c,axis=Y3)=>pipe([[...a,r,c],[...b,r]],5,axis)
-  // Oversize carrying case. Keep the original .92 x 1.42 boot and deck height.
-  drop(0,.007,0,.78,1.04,ink,.54)
+
+  // ---- 1. Stepping-stone garden plaza (artTuggle footprint only, 100% unobstructed) ----
+  // Subtle flush beveled peacock-jade tile seams & sunlit apricot dapples around plinth base.
+  for(const z of [-.98,-.34,.34,.98])face([[-.66,.004,z-.012],[1.14,.004,z-.012],[1.14,.004,z+.012],[-.66,.004,z+.012]],'#195a63',.85,.34)
+  for(const x of [-.56,.06,.68,1.12])face([[x-.012,.004,-1.04],[x+.012,.004,-1.04],[x+.012,.004,1.04],[x-.012,.004,1.04]],'#195a63',.85,.34)
+  gBurst(.55,.007,.62,.42,.26,butter,.24,'flat',10)
+  gBurst(.32,.007,-.72,.38,.24,peach,.20,'flat',10)
+  // Crown the 6 nearby east-aisle stepping pads from art-garden.mjs (k=2..7) with crisp mossy-jade
+  // faceted leaf inlays, golden chamfered rim highlights & leaf veins (flush at y = 0.022..0.056).
+  for(let k=2;k<=7;k++){
+   const px=33.75+rnd(k)*.5-33,pz=38.2+k*.7-42.12,rx=.22+.12*rnd(k+2),rz=.19+.06*rnd(k+5)
+   const N=12,outer=[],inner=[],topIn=[]
+   for(let j=0;j<N;j++){
+    const a=j*tau/N,ca=cos(a),sa=sin(a)
+    outer.push([px+rx*1.03*ca,.024,pz+rz*1.03*sa])
+    inner.push([px+rx*.92*ca,.053,pz+rz*.92*sa])
+    topIn.push([px+rx*.84*ca,.056,pz+rz*.84*sa])
+   }
+   for(let j=0;j<N;j++){
+    const n=(j+1)%N,sh=.78+.32*cos(j*tau/N-.7)
+    face([outer[j],outer[n],inner[n],inner[j]],gold,sh)
+    face([inner[j],inner[n],topIn[n],topIn[j]],brass,sh*1.06)
+    const leafCol=j<N/2?moss:jade
+    face([[px,.057,pz],topIn[j],topIn[n]],leafCol,.88+.2*cos(j*tau/N-.4))
+   }
+   // Golden central midrib & angled leaf veins flush on pad face.
+   face([[px-rx*.72,.058,pz-.011],[px+rx*.72,.058,pz-.011],[px+rx*.72,.058,pz+.011],[px-rx*.72,.058,pz+.011]],butter,1.08)
+   for(const s of [-1,1])for(const t of [-.38,0,.38]){
+    const x0=px+rx*t,x1=x0+rx*.22,z1=pz+s*rz*.56
+    face([[x0-.009,.058,pz],[x0+.009,.058,pz],[x1+.007,.058,z1],[x1-.007,.058,z1]],brass,1.02)
+   }
+  }
+
+  // ---- 2. Vivid tangerine-and-navy demo table / carry case + recessed lower display shelf ----
+  // Keep the exact .92 x 1.42 footprint and .49 deck height.
+  drop(0,.007,0,.80,1.06,ink,.56)
   shell([[0,0,0,.88,1.37,ink],[0,.048,0,.92,1.42,blue],[0,.066,0,.88,1.38,plum],
          [0,.196,0,.88,1.38,lapis],[0,.211,0,.86,1.36,ink],[-.024,.37,0,.812,1.36,blue],
          [-.062,.407,0,.736,1.38,red],[-.068,.473,0,.752,1.4,peach],[-.068,.49,0,.735,1.37,hot]],.045)
   for(const s of [-1,1]){
    box(0,.292,s*.683,.663,.152,.022,blue)
-   box(.09,.294,s*.697,.27,.125,.012,ink)
-   for(let j=0;j<3;j++)box(.021+j*.07,.296,s*.705,.055,.075,.008,j===2?'#739b35':lime)
+   // Luminous recessed green power window with brass cell dividers & additive lime glow!
+   box(.09,.294,s*.695,.284,.134,.016,ink,.01)
+   box(.09,.294,s*.702,.254,.106,.009,'#18391e')
+   for(let j=0;j<3;j++){
+    box(.015+j*.075,.294,s*.706,.056,.082,.008,j===2?'#92d62a':lime)
+    box(.015+j*.075,.308,s*.710,.032,.034,.005,butter)
+   }
+   for(const dx of [.052,.128])box(dx,.294,s*.708,.010,.096,.008,brass)
+   gBurst(.09,.294,s*.722,.20,.12,lime,.58,'z',10)
+   // Tangerine corner guards with brass hex pins & coral clasps.
    for(const x of [-.363,.355]){
     box(x,.327,s*.664,.115,.193,.078,hot,.015)
     box(x,.35,s*.704,.092,.068,.01,red)
     box(x,.355,s*.707,.065,.026,.006,peach)
+    box(x,.264,s*.706,.024,.024,.008,brass)
     box(x,.09,s*.659,.119,.11,.088,hot,.016)
+    box(x,.09,s*.706,.024,.024,.008,brass)
    }
    box(.433,.185,s*.497,.036,.125,.104,blue)
    box(.452,.173,s*.497,.012,.063,.078,'#fb515b')
-   // Screw heads, recessed into sockets at the four corners.
+   // Recessed lower display shelf cubby tucked neatly on the plinth flank, stocked with tidy Tuggle boxes!
+   box(-.01,.136,s*.694,.535,.134,.008,ink)
+   box(-.01,.074,s*.710,.545,.014,.038,gold)
+   box(-.01,.199,s*.708,.545,.012,.034,navy)
+   box(-.01,.191,s*.709,.48,.006,.014,butter)
+   gBurst(-.01,.152,s*.726,.24,.065,butter,.30,'z',8)
+   for(let b=0;b<4;b++){
+    const bx=-.192+b*.122,yawB=b===2?.14:(b===0?-.1:0)
+    const boxPal=[hot,teal,pink,gold][b],trimPal=[butter,lime,cream,ice][b]
+    frame=([lx,ly,lz])=>[bx+lx*cos(yawB)-lz*sin(yawB),.136+ly,s*(.711+lx*sin(yawB)+lz*cos(yawB))]
+    box(0,0,0,.092,.106,.028,navy,.005)
+    box(0,.034,.015,.082,.026,.004,boxPal)
+    box(0,-.012,.015,.074,.054,.004,ice)
+    // Miniature Tuggle icon inside box window (tiny orange grips + glowing lime core ring)
+    box(-.018,-.012,.018,.014,.032,.003,hot)
+    box(.018,-.012,.018,.014,.032,.003,hot)
+    box(0,-.012,.018,.022,.022,.004,lime)
+    box(.028,.043,.017,.022,.012,.003,trimPal)
+    frame=identity
+   }
+   // Recessed corner screw heads on the tangerine deck.
    for(const x of [-.324,.294])turn(x,.491,s*.622,[[0,.031,ink],[.006,.027,'#b6b2df'],[.012,.02,'#efe8ee'],[.012,.01,ink],[.012,0]],8,true)
   }
-  // The slope recedes INTO the deck to avoid projecting into the trail.
+  // Sloping front instruction bevel ("PULL BACK • AIM • RELEASE") receding INTO deck to keep trail clear.
   const pitch=.603
   face([[.45,.282,-.58],[.45,.282,.58],[.309,.487,.58],[.309,.487,-.58]],blue)
   for(const s of [-1,1])face([[.45,.282,s*.58],[.31,.487,s*.58],[.31,.282,s*.58]],red)
@@ -1497,110 +1609,205 @@ export default function build(){
   steps.quaternion.multiply(new T.Quaternion().setFromAxisAngle(X3,-pitch))
   box(.431,.224,0,.037,.085,.52,ink)
   box(.452,.232,0,.009,.022,.406,ice)
-  // Above the piston the original nameboard bridges two corner posts.
+  gBurst(.462,.222,0,.28,.085,ice,.58,'x',10)
+
+  // ---- 3. TUGGLE header signboard, chunky orange carry-handle arch & glowing marigold flower topper ----
   for(const s of [-1,1]){
    box(-.423,.815,s*.586,.046,.66,.105,navy)
    box(-.394,.808,s*.586,.016,.58,.035,blue)
+   for(const ry of [.56,.78,1.02])box(-.384,ry,s*.586,.014,.024,.024,brass)
   }
   box(-.426,1.322,0,.048,.542,1.301,navy)
   box(-.417,1.614,0,.073,.052,1.34,hot)
   box(-.378,1.627,0,.007,.009,1.298,peach)
   plate('tghead',768,304,tuggleHeader,-.394,1.325,0,1.273,.515,PI/2)
   plate('tghead',768,304,tuggleHeader,-.454,1.325,0,1.273,.515,-PI/2)
-  // Inset landing mat, shadowed cradle and rocking pin.
-  turn(0,.491,0,[[0,.306,red],[.004,.29,peach],[.004,.272,hot],[.004,.23,'#ff9234'],[.004,0]],20,true)
+  // Chunky tangerine carry-handle loop arch rising cleanly above the TUGGLE signboard (matching 08.png).
+  for(const s of [-1,1]){
+   box(-.42,1.646,s*.215,.088,.046,.088,navy,.012)
+   box(-.42,1.671,s*.215,.074,.016,.074,brass,.008)
+  }
+  const handleArch=[]
+  for(let j=0;j<=14;j++){
+   const t=j/14,a=PI*t,hz=-.215*cos(a),hy=1.662+.215*sin(a)
+   handleArch.push([-.42,hy,hz,.038,j>3&&j<11?peach:hot])
+  }
+  pipe(handleArch,10,X3)
+  // Glowing orange-gold marigold flower topper rising behind the upper-right shoulder of the TUGGLE frame.
+  {
+   const fx=-.52,fy=1.96,fz=.58
+   pipe([[-.46,1.58,.56,.022,jade],[-.50,1.74,.58,.020,moss],[-.52,1.90,.58,.017,brass]],6,X3)
+   // Two crisp folded emerald leaves framing the marigold stem.
+   for(const s of [-1,1]){
+    const lf=(u,v,w)=>[fx+.04*u-.05*w,1.73+.11*u+.03*v,fz+s*(.03+.14*u+.05*v)]
+    face([lf(0,0,0),lf(.55,.85,.4),lf(1.15,.15,0),lf(.55,-.45,-.2)],jade,1.06)
+    face([lf(0,0,0),lf(.55,.15,.08),lf(1.15,.15,0),lf(.55,-.05,.08)],brass,1.12)
+   }
+   // Marigold blossom oriented directly toward the artTuggle camera (+0.68, -0.05, +0.73).
+   const bPt=(u,v,n)=>[fx-.73*u+.68*n,fy+v-.05*n,fz+.68*u+.73*n]
+   for(let ring=0;ring<2;ring++){
+    const petals=10,rOut=ring?.155:.245,rMid=ring?.085:.13,wPet=ring?.042:.062,zOff=ring?.038:.01
+    for(let j=0;j<petals;j++){
+     const a=j*tau/petals+ring*(PI/petals),ca=cos(a),sa=sin(a),pa=-sa,pb=ca
+     const p0=bPt(.03*ca,.03*sa,zOff),pL=bPt(rMid*ca+wPet*pa,rMid*sa+wPet*pb,zOff+.018)
+     const pR=bPt(rMid*ca-wPet*pa,rMid*sa-wPet*pb,zOff+.018),pTip=bPt(rOut*ca,rOut*sa,zOff-(ring?-.01:.022))
+     const col=ring?brass:(j%2?marigold:gold)
+     face([p0,pL,pTip,pR],col,[.78,1.05,1.22,.96])
+    }
+   }
+   // Domed plum-brown seed button with golden pollen studs & warm sunlit glow.
+   const cRing=Array.from({length:10},(_,j)=>bPt(.062*cos(j*tau/10),.062*sin(j*tau/10),.044))
+   const cApex=bPt(0,0,.082)
+   for(let j=0;j<10;j++){
+    const n=(j+1)%10
+    face([cRing[j],cRing[n],cApex],'#4e2135',.85+.3*sin(j*tau/10))
+    if(j%2===0){
+     const st=bPt(.036*cos(j*tau/10),.036*sin(j*tau/10),.068)
+     box(st[0],st[1],st[2],.016,.016,.016,butter)
+    }
+   }
+   gBurst(fx+.04,fy,fz+.04,.34,.34,marigold,.48,'cam',12)
+   gBurst(fx+.05,fy,fz+.05,.18,.18,butter,.55,'cam',10)
+  }
+  // Warm fairy-light sparks floating high above the TUGGLE frame & garden canopy (clear of text & helix).
+  for(const [sx,sy,sz,sr,sc] of [
+   [-.34,1.98,-.44,.028,butter],[-.16,2.10,.14,.024,peach],[-.58,2.22,.34,.030,butter],
+   [-.46,1.88,.84,.026,marigold],[-.24,1.76,-.68,.024,butter],[.18,1.72,.78,.022,peach],
+   [-.62,1.62,-.62,.024,butter],[.36,1.66,-.58,.020,butter],[-.32,2.14,.74,.026,butter]
+  ])spark4(sx,sy,sz,sr,'#fffbe0',sc,.64)
+
+  // ---- 4. Inset landing mat, pivoting demo cradle & hero Tuggle telekinesis launcher ----
+  turn(0,.491,0,[[0,.318,red],[.004,.302,peach],[.004,.282,hot],[.004,.238,'#ff9234'],[.004,0]],20,true)
+  // Scalloped radial docking notches on the inset landing mat.
+  for(let j=0;j<8;j++){
+   const a=j*tau/8+.39,tx=.268*cos(a),tz=.268*sin(a)
+   box(tx,.496,tz,.024,.006,.024,j%2?brass:butter)
+  }
   drop(.014,.496,.026,.321,.483,'#842034',.88)
   for(const s of [-1,1])drop(.08,.496,s*.455,.16,.18,'#782440',.67)
-  shell([[0,.494,0,.319,.301,navy],[0,.552,0,.269,.278,lapis],[0,.568,0,.225,.238,blue],
-         [0,.571,0,.172,.167,navy],[0,.657,0,.173,.167,ink]],.021)
-  box(.121,.54,0,.035,.033,.059,ink)
-  for(const s of [-1,1])K('post',0,.605,.102*s,.031,.032,.031,gold,true,PI/2)
-  // Chrome return rod. The sliding grip sits below the nameboard with the
-  // last 70 mm of shaft exposed. Grooves and highlight wedges on the cap.
+  shell([[0,.494,0,.325,.308,navy],[0,.552,0,.274,.282,lapis],[0,.568,0,.228,.242,blue],
+         [0,.571,0,.174,.170,navy],[0,.657,0,.175,.170,ink]],.021)
+  box(.128,.54,0,.035,.033,.068,ink)
+  box(.146,.54,0,.008,.014,.044,ice)
+  for(const s of [-1,1]){
+   K('post',0,.605,.104*s,.032,.034,.032,gold,true,PI/2)
+   turn(0,.605,s*.098,[[0,.042,ink],[.008,.038,brass],[.014,.026,butter],[.014,0]],10)
+  }
+  // Spring-loaded pull-back plunger: brass retaining ring, 5 crisp tangerine accordion bellows,
+  // chrome piston rod with calibrated cyan/lime travel ticks & fluted orange mushroom cap.
   const axle=(rows,n=14)=>turn(0,by,0,rows,n)
-  axle([[-.45,0,red],[-.45,.077,hot],[-.436,.115,hot],[-.405,.142,peach],[-.375,.149,hot],
-        [-.358,.143,red],[-.358,.118,'#94242b'],[-.381,.093,red],[-.381,.055,'#4a3062'],
-        [-.361,.048,'#eee4ff'],[-.12,.048,ink],[-.12,0]])
+  axle([[-.458,0,red],[-.458,.055,'#9c2220'],[-.450,.082,hot],[-.436,.118,hot],[-.405,.146,peach],[-.375,.152,hot],
+        [-.358,.145,red],[-.358,.118,'#94242b'],[-.378,.092,brass],[-.381,.058,gold],
+        [-.362,.050,'#eef4ff'],[-.12,.050,ink],[-.12,0]],16)
   for(let j=0;j<12;j++){
    const a=j*tau/12,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
-   face([p(-.443,.104,a),p(-.405,.144,a-.029),p(-.371,.151,a),p(-.405,.144,a+.04)],j%2?peach:red)
+   face([p(-.445,.106,a),p(-.405,.148,a-.03),p(-.371,.154,a),p(-.405,.148,a+.04)],j%2?peach:red)
   }
-  axle([[-.308,.048,blue],[-.305,.052,'#b4bafa'],[-.297,.052,ink],[-.294,.048]],10)
+  // Brass flange ring at bellows base & sliding dark collar with brass stop ring on chrome shaft.
+  axle([[-.126,.050,ink],[-.124,.128,gold],[-.116,.128,brass],[-.114,.050]],14)
+  axle([[-.314,.049,blue],[-.310,.056,brass],[-.303,.056,'#b4bafa'],[-.296,.056,ink],[-.292,.049]],12)
   for(let i=0;i<5;i++){
-   const f=-.127-.031*i,r=.114-.006*i
-   axle([[f,.047,red],[f-.007,r-.012,hot],[f-.014,r,peach],[f-.021,r-.002,hot],[f-.032,.049]],10)
+   const f=-.129-.031*i,r=.118-.006*i
+   axle([[f,.049,red],[f-.007,r-.013,hot],[f-.014,r,peach],[f-.021,r-.002,hot],[f-.032,.050]],12)
   }
-  for(let i=0;i<3;i++)box(-.342+.012*i,by+.01,.047,.005,.018,.004,lime)
-  // Toothed lid, two nested hard shells, anodised ridge and a hinged latch.
-  axle([[-.134,0,ink],[-.134,.217,blue],[-.109,.268,navy],[-.006,.27,ink],[.004,.274,lapis],
-        [.02,.281,blue],[.036,.274,ink],[.04,.26,navy],[.107,.26,blue],[.129,.242,ink],[.129,0]],18)
+  for(let i=0;i<3;i++)box(-.344+.013*i,by+.01,.050,.005,.020,.005,i===1?ice:lime)
+  // Crisp chamfered navy disc core, radial toothed lid, brass rivets & hinged citron clasp.
+  axle([[-.136,0,ink],[-.136,.218,blue],[-.110,.270,navy],[-.006,.272,ink],[.004,.278,lapis],
+        [.020,.284,blue],[.036,.276,ink],[.042,.262,navy],[.108,.262,blue],[.130,.244,ink],[.130,0]],18)
   for(let j=0;j<14;j++){
    const a=tau*j/14,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
    const row=(x,r,w)=>[p(x,r,a-w),p(x,r,a+w)]
-   const A=row(-.124,.25,.149),B=row(-.081,.296,.156),C=row(-.009,.291,.156),D=row(.006,.267,.167)
+   const A=row(-.124,.252,.149),B=row(-.081,.298,.156),C=row(-.009,.293,.156),D=row(.006,.269,.167)
    const k=.78+.4*sin(a+.29)
    face([...A,B[1],B[0]],lapis,k)
    face([...B,C[1],C[0]],blue,k)
    face([...C,D[1],D[0]],lapis,k)
    for(const i of [0,1])face([A[i],B[i],C[i],D[i]],i?navy:ink)
+   // Brass perimeter bezel rivets around the disc collar.
+   const rv=p(.118,.251,a+.11)
+   box(rv[0],rv[1],rv[2],.014,.014,.014,brass)
   }
+  // 12 o'clock hinged citron-lime catch with brass hinge pin.
   box(.05,by+.272,0,.147,.061,.122,ink,.018)
+  box(.012,by+.295,0,.022,.020,.136,brass,.006)
   box(.088,by+.283,0,.111,.049,.096,'#a6d916',.013)
   box(.135,by+.267,0,.033,.06,.09,lime,.008)
   box(.154,by+.273,0,.009,.034,.054,'#648511')
   box(.161,by+.257,0,.013,.011,.048,butter)
+  // Chunky ribbed orange dual grip-claws with stepped brass shoulder flanges & brass grip-joint collars!
   for(const s of [-1,1]){
    const path=(rows,N=8)=>pipe(rows.map(([z,y,r,c])=>[.048,by+y,s*z,r,c]),N,X3)
-   path([[.191,.094,.085,navy],[.298,.109,.078,blue],[.403,.146,.066,blue],
-         [.47,.15,.061,navy],[.523,.128,.058,blue],[.552,.087,.064,ink],[.555,.073,.062]])
+   // Upper U-arm + brass shoulder bolt collar + brass upper grip joint!
+   path([[.191,.094,.090,brass],[.216,.098,.092,gold],[.232,.101,.084,navy],[.302,.110,.078,blue],
+         [.403,.146,.066,blue],[.47,.15,.062,navy],[.523,.128,.059,blue],[.548,.098,.070,gold],
+         [.555,.082,.072,brass],[.555,.070,.064,ink]])
    const grip=[]
    for(let j=0;j<5;j++){
     const profile=(t,r,c)=>{const a=(j+t)/5
-     grip.push([.55+.038*sin(PI*a)-.019*a,.09-.302*a,r,c])}
-    profile(0,.067,'#ff8e24');profile(.21,.079,hot);profile(.69,.08,'#ed4e0b')
+     grip.push([.55+.038*sin(PI*a)-.019*a,.084-.290*a,r,c])}
+    profile(0,.065,'#c9340e');profile(.22,.081,peach);profile(.54,.082,hot);profile(.82,.069,'#df420b')
    }
-   grip.push([.531,-.212,.067])
+   grip.push([.531,-.206,.066])
    path(grip,10)
-   path([[.535,-.201,.063,ink],[.516,-.236,.064,blue],[.473,-.261,.052,navy],
-         [.412,-.266,.049,navy],[.358,-.245,.047,blue],[.295,-.166,.051,navy],[.19,-.07,.065]])
-   // Raised twin switch pods, each with three narrow vents.
+   // Lower U-arm + brass lower grip joint + brass lower disc mount collar!
+   path([[.534,-.196,.070,brass],[.526,-.214,.068,gold],[.514,-.236,.064,blue],[.473,-.261,.052,navy],
+         [.412,-.266,.049,navy],[.358,-.245,.047,blue],[.295,-.166,.052,navy],
+         [.222,-.096,.072,gold],[.196,-.074,.074,brass],[.188,-.068,.066]])
+   // Raised twin switch pods with brass bezel collars, glowing chartreuse lamp eyes & cyan status bars.
    const z=s*.294
-   turn(0,by+.078,z,[[-.04,0,navy],[-.04,.069,blue],[.05,.087,lapis],[.104,.082,navy],
-        [.135,.069,ink],[.138,.062,blue],[.138,0]],10)
-   turn(0,by+.094,z,[[.139,.047,ink],[.143,.039,'#8ece10',1],[.15,.033,lime,1],[.16,.022,'#ffff9f',1],[.163,0]],10)
-   box(.14,by+.05,z,.01,.026,.098,ink)
-   box(.148,by+.052,z,.01,.012,.086,ice)
+   turn(0,by+.078,z,[[-.04,0,navy],[-.04,.069,blue],[.05,.088,lapis],[.104,.084,navy],
+        [.132,.072,gold],[.138,.065,brass],[.138,0]],10)
+   turn(0,by+.094,z,[[.139,.049,ink],[.143,.041,'#8ece10',1],[.151,.034,lime,1],[.162,.023,'#ffffb4',1],[.166,0]],10)
+   gBurst(.174,by+.094,z,.085,.085,lime,.72,'x',10)
+   box(.14,by+.05,z,.012,.028,.102,ink)
+   box(.149,by+.052,z,.010,.013,.088,ice)
+   gBurst(.160,by+.052,z,.07,.025,ice,.52,'x',8)
    for(let j=0;j<3;j++)box(.144,by+.081+.011*j,z+s*.051,.013,.005,.011,ink)
   }
-  // Prismatic bell. Staggered radial vanes show through a tinted glass wall.
-  axle([[.127,.231,lapis],[.139,.219,ink],[.139,.198,'#819432'],[.145,.19,navy],
-        [.154,.174,'#84cc28',1],[.156,.154,'#43551b'],[.159,.113,lime,1],[.16,.098,'#fcff51',1],[.191,.069,'#fffcc2',1],[.206,0]],20)
-  axle([[.227,.15,'#dcff55',1],[.23,.14,'#fcffaf',1],[.231,.132,'#a4ff12',1],[.226,.123]],20)
+  // Luminous concentric lime-cyan prismatic emitter bell with glowing core burst.
+  axle([[.127,.234,lapis],[.139,.222,ink],[.139,.202,brass],[.144,.194,navy],
+        [.154,.178,ice,1],[.156,.160,'#2e6a5e'],[.159,.122,lime,1],[.162,.104,'#fcff51',1],[.194,.074,'#fffed0',1],[.212,0]],20)
+  axle([[.227,.154,ice,1],[.231,.146,'#dcff55',1],[.234,.137,'#fcffaf',1],[.233,.128,lime,1],[.226,.119]],20)
   for(let j=0;j<20;j++){
    const a=j*tau/20,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
-   face([p(.153,.174,a),p(.153,.174,a+.313),p(.226,.149,a+.313),p(.226,.149,a)],'#8cf6b2',1,.17)
-   face([p(.155,.169,a),p(.155,.13,a+.19),p(.226,.145,a+.1)],j%4===0?'#fffaa5':j%2?'#71c676':'#485688')
+   face([p(.153,.176,a),p(.153,.176,a+.313),p(.226,.151,a+.313),p(.226,.151,a)],'#8cf6c8',1,.19)
+   face([p(.155,.170,a),p(.155,.130,a+.19),p(.226,.146,a+.1)],j%4===0?'#fffaa5':j%3===0?ice:j%2?'#71d676':'#485688')
   }
-  // The opposed strands lie in a slightly flattened helix so each crossing
-  // stays distinct from this three-quarter angle. White cores and lime bloom.
+  gBurst(.236,by,0,.22,.22,lime,.78,'x',14)
+  gBurst(.240,by,0,.11,.11,'#ffffdc',.92,'x',12)
+
+  // ---- 5. Crisp double-helix glowing lime-and-buttercream telekinetic wave stream ----
   for(const s of [-1,1]){
    const pts=[]
-   const edge=s>0?'#cdff17':'#a1ff0a'
+   const edge=s>0?'#c8ff17':'#ffe866',mid=s>0?'#e6ff66':'#fff6a0'
    for(let j=0;j<=48;j++){
-    const t=j/48,a=t*PI*6,r=(.096-.027*t)*(1-.63*t**9)
-    pts.push([.205+.619*t,by-.023*t+s*r*sin(a),s*.34*r*cos(a),.0103-.002*t,['#ffffdf',edge,'#e2ff66',edge],1])
+    const t=j/48,a=t*PI*6,r=(.099-.028*t)*(1-.62*t**9)
+    pts.push([.205+.622*t,by-.024*t+s*r*sin(a),s*.34*r*cos(a),.011-.0022*t,['#ffffea',edge,mid,edge],1.08])
    }
    pipe(pts,4,Z3)
-   pipe(pts.map(([x,y,z,r])=>[x,y,z,r*2.35,lime,1]),4,Z3,.22)
+   pipe(pts.map(([x,y,z,r])=>[x,y,z,r*2.45,s>0?lime:butter,.55]),4,Z3,null,true)
   }
-  g.cone([.231,by,0],[.897,by-.028,0],.145,glow(lime,.071))
-  // A rockered gable carton, folded gussets, scalloped print and barcode.
+  // Three delicate additive cyan-lime pulse rings & orbiting sparkle motes along the wave stream.
+  for(const [t,rad,col] of [[.20,.122,ice],[.50,.104,lime],[.78,.084,butter]]){
+   const rx=.205+.622*t,ry=by-.024*t
+   const loop=Array.from({length:17},(_,j)=>{const a=j*tau/16;return [rx,ry+rad*sin(a),rad*.55*cos(a),.0065,col,.62]})
+   pipe(loop,4,X3,null,true)
+  }
+  for(const [tx,ty,tz,tr,tc] of [
+   [.34,by+.09,.06,.024,butter],[.50,by-.08,-.05,.026,lime],[.66,by+.07,.05,.024,ice],
+   [.74,by-.06,.04,.022,butter],[.43,by+.02,-.08,.020,lime]
+  ])spark4(tx,ty,tz,tr,'#ffffde',tc,.68)
+  g.cone([.231,by,0],[.897,by-.028,0],.148,glow(lime,.075))
+
+  // ---- 6. Tumbling pink ribbon-wrapped gable parcel + floating packing slip ----
   const parcel=(x,y,z)=>{
    const u=y*cos(.29)-z*sin(.29),v=z*cos(.29)+y*sin(.29)
    return [.85+x*cos(.53)-v*sin(.53),by-.03+u,x*sin(.53)+v*cos(.53)]
   }
   frame=p=>parcel(...p)
   box(0,0,0,.143,.179,.134,cream)
+  // Lime under-bounce glow rim along the bottom edge of the lifted carton.
+  box(0,-.090,0,.145,.006,.136,lime)
   for(const s of [-1,1]){
    const x=.072*s
    face([[x,.089,-.068],[x,.089,.068],[x,.138,0]],'#c47c41')
@@ -1620,40 +1827,54 @@ export default function build(){
     pipe(swirl,4,X3)
    }
   }
+  // Crisp pink satin ribbon collar, gable-hugging top strap & sculpted twin-loop bow (clear of swirl & barcode)!
+  box(0,.074,0,.150,.018,.140,pink)
+  box(0,.074,0,.152,.007,.142,rose)
+  for(const s of [-1,1]){
+   face([[-.012,.083,s*.071],[.012,.083,s*.071],[.012,.141,s*.006],[-.012,.141,s*.006]],pink,[.92,.92,1.12,1.12])
+   face([[-.005,.083,s*.072],[.005,.083,s*.072],[.005,.141,s*.007],[-.005,.141,s*.007]],rose,1.15)
+   const lp=[[0,.156,.008,.008,pink],[s*.026,.178,.018,.011,rose],[s*.042,.169,.028,.012,pink],[s*.024,.152,.014,.009,rose],[0,.156,.008,.008]]
+   pipe(lp,5,Y3)
+   pipe([[0,.152,.010,.007,pink],[s*.022,.135,.036,.008,rose],[s*.038,.114,.054,.006,pink]],4,Y3)
+  }
+  box(0,.158,.010,.020,.020,.020,butter,.004)
   box(0,.15,0,.148,.026,.014,'#ffeab2')
   box(0,.147,.008,.138,.002,.002,'#d6a552')
   box(.005,-.023,.07,.083,.049,.004,cream)
   for(let j=0;j<10;j++)box(-.029+j*.0075,-.022,.073,j%3?.003:.006,.035,.002,ink)
   frame=identity
   drop(.84,.009,0,.17,.118,ink,.57)
-  for(const [x,y,z,r] of [[.953,.945,.014,.05],[.856,.716,.039,.041],[.758,1.022,.085,.031],[.982,.818,.053,.024]]){
-   const p=(u,v)=>[x-.87*u*r,y+v*r,z+.5*u*r]
-   for(const d of [-1,1])for(const s of [-1,1]){
-    face([p(0,0),p(d,0),p(.18*d,.19*s),p(0,s*1.24)],'#ffff9f')
-    face([p(0,0),p(d*1.6,0),p(1.12*d,1.12*s),p(0,s*1.6)],lime,1,[.66,0,0,0])
-   }
+  gBurst(.85,by-.03,0,.22,.22,lime,.42,'cam',12)
+  for(const [x,y,z,r] of [[.955,.948,.014,.048],[.856,.716,.039,.040],[.758,1.024,.085,.032],[.982,.818,.053,.026]]){
+   spark4(x,y,z,r,'#ffffb0',lime,.74)
   }
+  // Fluttering loose paper packing slip caught in the green updraft.
   frame=([x,y,z])=>[.724-x,.676+y+.48*z-.31*x,.036+z+.28*x]
   box(0,0,0,.094,.003,.105,cream)
   for(let j=0;j<4;j++)box(-.006,.0025,-.033+j*.019,j%2?.037:.056,.001,.007,'#c24d86')
   frame=identity
-  // Miniature shipment assortment in a narrow fitted tray beyond the grip.
-  box(-.177,.508,.548,.392,.034,.168,gold,.021)
-  box(-.177,.525,.548,.366,.01,.147,'#763241',.016)
-  for(const side of [-1,1])box(-.177,.536,.548+.072*side,.353,.017,.011,butter)
-  const tip=[-.045,.713,.544]
+
+  // ---- 7. Right-corner miniature shipment tray + sparkling floating crystal/cube targets ----
+  box(-.177,.508,.548,.396,.034,.172,gold,.021)
+  box(-.177,.525,.548,.368,.01,.149,'#763241',.016)
+  for(const side of [-1,1])box(-.177,.536,.548+.074*side,.355,.017,.011,butter)
+  for(const sx of [-.355,.002])for(const sz of [.476,.620])box(sx,.528,sz,.014,.014,.014,brass)
+  // Rose holographic faceted pyramid
+  const tip=[-.045,.715,.544]
   const base=[[-.105,.53,.493],[.014,.53,.493],[.014,.53,.605],[-.105,.53,.605]]
   for(let j=0;j<4;j++){
    const A=base[j],B=base[(j+1)%4],P=A.map((n,i)=>(B[i]+n)*.35+tip[i]*.3)
    face([A,B,P],'#cc3c97');face([A,P,tip],'#ff8ed1');face([B,P,tip],'#953bc5')
-   rod(A,tip,.004,gold,X3)
+   rod(A,tip,.0045,gold,X3)
   }
   K('stone',-.043,.589,.592,.021,.021,.012,gold,true)
+  // Strapped aqua gift cube
   box(-.174,.59,.549,.105,.116,.106,'#35dacc',.012)
   box(-.174,.641,.549,.111,.026,.114,'#81f6df',.01)
   box(-.174,.595,.549,.019,.123,.116,gold)
   box(-.174,.595,.549,.115,.124,.017,peach)
   K('stone',-.174,.668,.55,.03,.014,.018,butter,true)
+  // Translucent purple seed vial with 6-prong brass crown
   turn(-.297,.53,.546,[[0,.047,gold],[.014,.047,'#6425ac'],[.024,.04,'#c951ef'],[.129,.04,plum],
        [.142,.042,gold],[.155,.048,butter],[.155,0]],9,true)
   for(let j=0;j<6;j++){
@@ -1661,30 +1882,67 @@ export default function build(){
    K('stone',-.297+.033*cos(a),.69,.546+.033*sin(a),.011,.026,.013,gold,true)
    K('stone',-.297+.039*cos(a),.599+.014*cos(a*3),.546+.039*sin(a),.014,.029,.013,'#ffacc8',true,.43)
   }
-  // Busling 07: narrow enough to stand under the hovering sample in the
-  // clear gap between the leaf inlays at z 41.70 and 42.40. Local +x = nose.
+  // Sparkling floating geometric crystal & cube targets hovering cleanly over the right corner tray!
+  gBurst(-.175,.535,.548,.19,.085,ice,.32,'flat',12)
+  // 1) Floating faceted rose-magenta crystal octahedron
+  octa(-.075,.792,.562,.032,.052,.032,rose,'#a62288',.42)
+  spark4(-.048,.828,.578,.024,'#fff8e6',pink,.68)
+  // 2) Floating tilted aqua-and-gold target cube with glowing core rim
+  frame=([lx,ly,lz])=>[-.196+lx*.86-lz*.51,.764+ly*.90+lz*.43,.536+lx*.51+lz*.86-ly*.24]
+  box(0,0,0,.052,.052,.052,ice,.007)
+  box(0,0,0,.056,.013,.056,brass)
+  box(0,0,0,.013,.056,.056,gold)
+  frame=identity
+  gBurst(-.196,.722,.536,.048,.048,ice,.58,'flat',10)
+  spark4(-.172,.798,.558,.022,'#ffffdc',ice,.66)
+  // 3) Floating buttercream-lime prism crystal shard above the seed tube
+  octa(-.302,.776,.556,.024,.044,.024,butter,lime,-.35)
+  spark4(-.318,.808,.568,.022,'#ffffd8',butter,.65)
+
+  // ---- 8. Foreground-left wheeled alien parcel courier cart/bot (Busling 07) ----
+  // Narrow enough to stand under the hovering parcel in the clear gap between leaf inlays at z 41.70 and 42.40.
   const bus=(x,y,z)=>[.79+z,y,-.069+x]
   frame=p=>bus(...p)
+  // Preserve grounded contact shadow AND courier's defined lime bounce pool!
   drop(0,.008,0,.277,.209,'#260e39',.77)
   drop(.022,.01,0,.202,.176,lime,.24)
+  // Four splayed articulated wheel-legs with chunky navy-and-gold striped wheels!
   for(const s of [-1,1])for(const d of [-1,1]){
-   const y=d>0?0:.064,x=d*.162,z=.135*s
-   const knee=[d*.118,y+.082,.14*s]
-   rod([d*.09,.128,.081*s],knee,.021,peach,X3)
-   rod(knee,[x,y+.029,z],.018,butter,Z3)
-   shell([[x,y+.002,z,.069,.062,ink],[x,y+.02,z,.076,.062,plum],[x-.008*d,y+.05,z,.052,.044,blue]],.009)
-   box(x+.023,y+.029,z,.009,.019,.03,gold)
-   if(d===1)drop(x,.009,z,.066,.046,ink,.65)
+   const lift=d>0?0:.048,wx=d*.162,wy=.044+lift,wz=.138*s
+   const knee=[d*.118,wy+.068,.138*s]
+   rod([d*.09,.128,.081*s],knee,.020,peach,X3)
+   rod(knee,[wx,wy+.016,wz],.017,teal,Z3)
+   // Curved wheel fork guard & brass axle pin.
+   box(wx,wy+.034,wz,.064,.016,.058,navy,.006)
+   box(wx,wy+.043,wz,.044,.008,.046,gold)
+   // Chunky 12-stripe faceted tire (alternating ink-navy & sunflower-gold treads + brass hubcap).
+   const wRad=.044,wHalf=.025
+   for(let j=0;j<12;j++){
+    const a0=j*tau/12,a1=(j+1)*tau/12,tCol=j%2?gold:ink,sh=.78+.32*sin(a0+.4)
+    const p0=[wx+wRad*cos(a0),wy+wRad*sin(a0),wz-wHalf],p1=[wx+wRad*cos(a1),wy+wRad*sin(a1),wz-wHalf]
+    const q0=[wx+wRad*cos(a0),wy+wRad*sin(a0),wz+wHalf],q1=[wx+wRad*cos(a1),wy+wRad*sin(a1),wz+wHalf]
+    face([p0,p1,q1,q0],tCol,sh)
+    const sideZ=wz+s*wHalf,inZ=wz-s*wHalf
+    face([[wx,wy,sideZ],[wx+wRad*cos(a0),wy+wRad*sin(a0),sideZ],[wx+wRad*cos(a1),wy+wRad*sin(a1),sideZ]],j%2?navy:plum,.82)
+    face([[wx,wy,inZ],[wx+wRad*cos(a1),wy+wRad*sin(a1),inZ],[wx+wRad*cos(a0),wy+wRad*sin(a0),inZ]],ink,.55)
+   }
+   // Gleaming brass hubcap on outer wheel face.
+   const hz=wz+s*(wHalf+.006)
+   box(wx,wy,hz,.038,.038,.010,brass,.008)
+   box(wx,wy,hz+s*.005,.018,.018,.006,butter,.004)
+   if(d===1)drop(wx,.009,wz,.068,.048,ink,.65)
   }
-  shell([[0,.082,0,.218,.17,navy],[0,.118,0,.322,.228,teal],[0,.181,0,.342,.252,gold],
-         [0,.198,0,.344,.254,'#0b5965'],[-.005,.267,0,.302,.232,butter],[-.012,.293,0,.264,.194,'#ffbd28']],.044)
-  // Porthole bezels, custard glass, moving pupils and tiny return glints.
+  // Adorable yellow-and-navy faceted chassis with teal accent band & coral racing trim.
+  shell([[0,.082,0,.220,.172,navy],[0,.118,0,.324,.230,teal],[0,.181,0,.344,.254,gold],
+         [0,.198,0,.346,.256,'#0b5965'],[-.005,.267,0,.304,.234,butter],[-.012,.293,0,.266,.196,'#ffbd28']],.044)
+  // Expressive custard-yellow porthole eyes swiveled up toward the hovering parcel + warm eye-glints.
   function eye(x,z,a,r){
    frame=([f,u,l])=>bus(x+f*cos(a)-l*sin(a),.233+u,z+l*cos(a)+f*sin(a))
-   turn(0,0,0,[[-.021,1.1*r,ink],[.006,1.08*r,gold],[.008,r,'#482031'],[.012,.89*r,'#ffbf54'],
-         [.019,.71*r,cream,1],[.023,0]],8)
+   turn(0,0,0,[[-.021,1.12*r,ink],[.006,1.10*r,brass],[.008,r,'#482031'],[.012,.89*r,'#ffbf54'],
+         [.019,.72*r,cream,1.08],[.023,0]],8)
    turn(0,.009,.003,[[.018,r*.54,'#9f3525'],[.026,r*.44,'#371329'],[.027,0]],8)
-   turn(0,.015,.008,[[.028,.005,'#fffef1',1],[.028,0]],5)
+   turn(0,.015,.008,[[.028,.006,'#fffef1',1.15],[.028,0]],5)
+   gBurst(.030,.006,0,r*.9,r*.9,butter,.32,'x',8)
    frame=p=>bus(...p)
   }
   eye(.162,0,0,.034)
@@ -1692,36 +1950,39 @@ export default function build(){
    eye(.16,s*.061,s*.15,.029)
    eye(.141,s*.097,s*.77,.028)
    for(let j=0;j<3;j++)eye(.073-.069*j,s*.122,s*PI/2,.028)
-   // Round headlamps and coral wraparound bumper.
-   turn(0,.15,.089*s,[[.148,.027,ink],[.169,.029,gold],[.18,.021,butter,1],[.183,.013,'#ffffef',1],[.185,0]],9)
-   box(-.036,.145,s*.124,.157,.018,.009,'#ff5c4a')
-   box(-.103,.162,s*.122,.06,.007,.009,cream)
+   // Glowing round headlamps & coral wraparound bumper trim.
+   turn(0,.15,.089*s,[[.148,.027,ink],[.169,.029,gold],[.18,.021,butter,1],[.183,.013,'#ffffef',1.1],[.185,0]],9)
+   gBurst(.192,.15,.089*s,.045,.045,butter,.45,'x',8)
+   box(-.036,.145,s*.125,.157,.018,.009,'#ff5c4a')
+   box(-.103,.162,s*.123,.06,.007,.009,cream)
    turn(0,.165,s*.087,[[-.199,0,'#ff3640'],[-.192,.024,gold],[-.184,.031,red],[-.14,.031]],8)
   }
-  // A smiling grille with separately cut teeth. Seven enamel strokes make
-  // the small fleet badge readable even with the night lighting off.
+  // Smiling bumper grille with separately cut teeth & crisp "07" fleet badge.
   box(.167,.151,0,.026,.067,.126,peach,.009)
   box(.182,.151,0,.009,.061,.116,ink)
   for(let i=-2;i<=2;i++){
    const h=.046-.004*i*i
    for(const d of [-1,1])box(.187,.15+.0017*i*i+d*.26*h,.021*i,.005,.44*h,.017,cream)
   }
-  box(-.013,.15,.13,.084,.059,.008,ink)
-  box(-.013,.15,.135,.079,.054,.005,cream)
+  box(-.013,.15,.131,.084,.059,.008,ink)
+  box(-.013,.15,.136,.079,.054,.005,cream)
   for(const s of [-1,1]){
-   box(-.031,.15+s*.017,.139,.021,.006,.004,ink)
-   box(-.031+s*.009,.15,.139,.006,.036,.004,ink)
+   box(-.031,.15+s*.017,.140,.021,.006,.004,ink)
+   box(-.031+s*.009,.15,.140,.006,.036,.004,ink)
   }
-  box(.002,.167,.139,.023,.006,.004,ink)
-  rod([.013,.167,.141],[.001,.131,.141],.004,ink,Z3)
-  // Brass luggage bars, a strapped plum overnight case, and the missing
-  // parcel's deliberately vacant front half. The visor kicks up to the right.
+  box(.002,.167,.140,.023,.006,.004,ink)
+  rod([.013,.167,.142],[.001,.131,.142],.004,ink,Z3)
+  // Brass roof cargo rail with corner finials & stacked pastel parcels on rear half!
   for(const s of [-1,1]){
-   for(const x of [-.116,.006,.082])box(x,.312,.08*s,.014,.059,.013,gold)
-   box(-.017,.337,.08*s,.224,.013,.013,butter)
+   for(const x of [-.116,.006,.082]){
+    box(x,.312,.082*s,.014,.060,.014,gold)
+    box(x,.346,.082*s,.018,.014,.018,brass,.004)
+   }
+   box(-.017,.338,.082*s,.228,.013,.013,butter)
    box(-.083,.331,.04*s,.11,.064,.015,plum)
   }
-  for(let j=0;j<4;j++)box(-.115+.065*j,.312,0,.014,.012,.173,gold)
+  for(let j=0;j<4;j++)box(-.115+.065*j,.312,0,.014,.012,.176,gold)
+  // Strapped plum overnight case
   box(-.077,.363,.017,.099,.099,.117,'#8025b5',.016)
   box(-.077,.362,.017,.106,.013,.121,'#d96bf6')
   for(const x of [-.103,-.056]){
@@ -1730,31 +1991,55 @@ export default function build(){
   }
   rod([-.101,.432,.01],[-.052,.432,.01],.008,'#792f24')
   for(const x of [-.101,-.052])box(x,.422,.01,.011,.025,.012,gold)
+  // Mint-aqua star-stamped cylinder
   turn(0,.357,-.078,[[-.144,0,gold],[-.14,.031,'#46f6bf'],[-.023,.031,peach],[-.02,.03,butter],[-.02,0]],8)
   for(const x of [-.116,-.043])turn(0,.357,-.078,[[x,.033,gold],[x+.009,.033]],8)
-  // Small star on the thermos end.
   for(let i=0;i<5;i++){
    const p=(t,r)=>[-.019,.357+r*cos(t),-.078+r*sin(t)],a=i*tau/5
    face([p(a,.021),p(a+1.96,.014),p(a-1.96,.014)],teal)
   }
+  // Cute pastel rose-pink & buttercream parcel tucked on top of the suitcase!
+  box(-.072,.444,.044,.064,.054,.068,rose,.008)
+  box(-.072,.444,.044,.068,.012,.072,butter)
+  box(-.072,.444,.044,.012,.058,.072,pink)
+  box(-.072,.475,.044,.022,.012,.022,butter,.004)
+  // Snapped golden bungee cord curling upward from the conspicuously vacant front half of the roof rack!
+  pipe([[.042,.322,.055,.0045,gold],[.048,.368,.044,.004,butter],[.032,.405,.026,.0035,gold]],4,X3)
+  // Jaunty tilted magenta-purple courier visor cap with swirl badge.
   shell([[.117,.28,0,.092,.133,ink],[.131,.303,0,.139,.156,'#ed2658'],[.086,.321,0,.077,.108,'#922888']],.025)
   box(.2,.304,0,.012,.008,.09,peach)
   turn(0,.312,0,[[.148,.021,gold],[.156,.015,plum],[.157,0]],8)
-  // Tiny comic surprise marks.
+  // Comic surprise ticks beside Busling's visor.
   for(let j=0;j<3;j++){
    const a=.48+.43*j
    face([[.189,.291,.093],[.205+.057*cos(a),.291+.079*sin(a),.097],
          [.211+.065*cos(a),.28+.071*sin(a),.095]],butter)
   }
   frame=identity
+  // Tiny glowing lime-and-buttercream tether sparks & energy wisps rising from Busling's rack to the hovering parcel!
+  for(const s of [-1,1]){
+   const wisp=[]
+   for(let j=0;j<=12;j++){
+    const t=j/12,a=t*PI*3+s*1.1
+    wisp.push([.79+.055*t+.024*cos(a),.35+.41*t,-.025+.025*t+.024*sin(a),.0045*(1-.3*t),s>0?lime:ice,.52])
+   }
+   pipe(wisp,4,Z3,null,true)
+  }
+  for(const [tx,ty,tz,tr,tc] of [
+   [.79,.39,-.01,.020,butter],[.82,.47,.018,.024,lime],[.77,.54,-.022,.018,ice],
+   [.83,.61,.012,.026,butter],[.80,.69,-.015,.022,lime],[.85,.74,.020,.020,butter]
+  ])spark4(tx,ty,tz,tr,'#ffffde',tc,.68)
+
   batches.forEach(({pos,rgb,idx},i)=>{
    const geo=new T.BufferGeometry()
    geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
-   geo.setAttribute('color',new T.Float32BufferAttribute(rgb,i?4:3))
+   geo.setAttribute('color',new T.Float32BufferAttribute(rgb,i===1?4:3))
    geo.setIndex(idx)
-   const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:!!i,depthWrite:!i})
-   mat.forceSinglePass=true
-   mesh(geo,mat,0,0,0,1,1,1).name=i?'Tuggle • lift scatter':'Tuggle • enamel and courier'
+   const mat=i===2
+    ?new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.68,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide})
+    :new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:i===1,depthWrite:i===0})
+   if(i===1)mat.forceSinglePass=true
+   mesh(geo,mat,0,0,0,1,1,1).name=['Tuggle • enamel and courier','Tuggle • lift scatter','Tuggle • emitter and sparkle glow'][i]
   })
   pool('night2',33.0,F2+.02,42.1,1.4,lime,.22);lamp('night2',33.3,F2+1.4,42.1,'#d8ff6a',2.5,4)
  }
