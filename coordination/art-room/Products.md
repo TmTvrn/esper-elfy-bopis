@@ -374,3 +374,33 @@ Numbers belong to this batch. A blank rating means no button rating was recorded
 | 368 | [Eclipse Atelier · cloak](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/eclipse-atelier-grove.png>) | Astra |  |
 | 369 | [Eclipse Atelier Poster](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/eclipse-atelier/eclipse-atelier-poster.png>) | Astra |  |
 | 370 | [Ember Run](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders/ember-run.webp>) | Project |  |
+| 371 | [Ember Glass · lantern](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/08-luxury-decor-gifts/ember-glass-grove/ember-glass-grove_master.jpg>) | Neon |  |
+| 372 | [Ember Glass Sign](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/ember-glass/ember-glass-sign.png>) | Astra |  |
+| 373 | [Enamel Tide](<../../art-source/shelf-atlas/display-lab/prints/vendors/enamel-tide.webp>) | Project |  |
+| 374 | [Finders Shelf](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders-shelf.webp>) | Project |  |
+| 375 | [First Play](<../../art-source/shelf-atlas/display-lab/prints/vendors/first-play.webp>) | Project |  |
+| 376 | [Foodline](<../../art-source/shelf-atlas/display-lab/prints/vendors/foodline.webp>) | Project |  |
+| 377 | [Forecourt Post](<../../art-source/shelf-atlas/display-lab/prints/vendors/forecourt-post.webp>) | Project |  |
+| 378 | [The crossing](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/fort-collins-turn-gate/fort-collins-turn-gate_master.jpg>) | Neon |  |
+| 379 | [Fort Collins Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fort-collins/fort-collins-logo.png>) | Astra |  |
+| 380 | [Phase Core](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/fuzion-phase-core.png>) | Astra |  |
+| 381 | [Fuzion Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/fuzion/fuzion-logo.png>) | Astra |  |
+| 382 | [Gearbench](<../../art-source/shelf-atlas/display-lab/prints/vendors/gearbench.webp>) | Project |  |
+| 383 | [Geode Stair](<../../art-source/shelf-atlas/display-lab/prints/vendors/riftwick/geode-stair.webp>) | Project |  |
+| 384 | [Glass Waltz](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders/glass-waltz.webp>) | Project |  |
+| 385 | [Glidebay](<../../art-source/shelf-atlas/display-lab/prints/vendors/glidebay.webp>) | Project |  |
+| 386 | [Glideprints](<../../art-source/shelf-atlas/display-lab/prints/vendors/glideprints.webp>) | Project |  |
+| 387 | [Clip-on deck guards](<../../art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/gloss-garage-shell-kit.png>) | Astra |  |
+| 388 | [Gloss Garage Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gloss-garage/gloss-garage-logo.png>) | Astra |  |
+| 389 | [Gloss Garage Scene](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gloss-garage/gloss-garage-scene.png>) | Astra |  |
+| 390 | [Goowells Kit](<../../art-source/shelf-atlas/display-lab/prints/vendors/goowells-kit.webp>) | Project |  |
+| 391 | [Grins Fit](<../../art-source/shelf-atlas/display-lab/prints/vendors/grins-fit.webp>) | Project |  |
+| 392 | [Gritvow Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/gritvow/gritvow-logo.png>) | Astra |  |
+| 393 | [Hammer Pulse](<../../art-source/shelf-atlas/display-lab/prints/vendors/riftwick/hammer-pulse.webp>) | Project |  |
+| 394 | [Hidden Folds](<../../art-source/shelf-atlas/display-lab/prints/vendors/hidden-folds.webp>) | Project |  |
+| 395 | [Jarbar](<../../art-source/shelf-atlas/display-lab/prints/vendors/jarbar.webp>) | Project |  |
+| 396 | [Jelly Parade](<../../art-source/shelf-atlas/display-lab/prints/vendors/finders/jelly-parade.webp>) | Project |  |
+| 397 | [RIFT Echo Drums](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/05-adventure-tools-music/jireh-rift-echo-drums/jireh-rift-echo-drums_master.jpg>) | Neon |  |
+| 398 | [Updraft · Sky Seeds](<../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/01-split-grins-collectibles/jireh-updraft/jireh-updraft_master.jpg>) | Neon |  |
+| 399 | [Jireh Logo](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jireh/jireh-logo.png>) | Astra |  |
+| 400 | [Jireh Logo Lift](<../../art-source/shelf-atlas/display-lab/studies/astra/packaging/references/jireh/jireh-logo-lift.png>) | Astra |  |
