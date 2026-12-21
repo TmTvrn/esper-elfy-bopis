@@ -143,6 +143,19 @@ export function skyCoach(){
          tri([cx,cy,-.9],[cx+.5*s,cy-.05,-1.02],[cx+.2*s,cy-.84,-1],'#d6f244','#8ed842','#0f6a5e')
        }
      }
+     // Swallowtail festival banners hung from the cornice on gold rods, one colour pair per bay, with medallions.
+     {
+       const [c1,c2]=[['#e8325c','#ffb29a'],['#12b8b0','#9bfff0'],['#f3a321','#fff0a0'],['#8a45e8','#e1c2ff']][(j+(side>0?2:0))%4]
+       for(const o of [-1.3,1.3]){
+         const bx=x+o,top=19.55,bot=16.75
+         panel(bx,top+.06,-1.02,1.3,.1,gilt,sun)
+         quad([bx-.5,top,-1.03],[bx+.5,top,-1.03],[bx+.5,bot,-1.03],[bx-.5,bot,-1.03],c2,c2,c1,c1)
+         tri([bx-.5,bot,-1.03],[bx+.5,bot,-1.03],[bx,bot+.6,-1.03],c1,c1,'#3a1b3f')
+         panel(bx,top-.35,-1.05,1,.14,sun,lit)
+         gem(bx,top-1.35,-1.1,.26,sun,lit)
+         gem(bx,top-1.35,-1.16,.11,teal,'#bffff4')
+       }
+     }
      // Bright pink & golden mountain cliff flowers crowning the upper ledge.
      for(let f=0;f<3;f++){
        const fx=x+(f-1)*1.35, fy=20.15+.25*(f%2)
