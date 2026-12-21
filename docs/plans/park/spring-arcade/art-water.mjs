@@ -14,6 +14,8 @@
 // Original names and art only: no playing cards, no Earth animals, no real marks. "Three Aces" is replaced by "Drop Trio";
 // Tumbletub is replaced by "Puddlepuff"; the radiation trefoil of the old Slime Division logo is replaced by a spiral gauge.
 import * as T from 'three'
+import puddleArt from './logos/prevn32-puddlepuff-wall.jpg?inline'      // N32 Neon study, 2.56:1 crop
+import tripleArt from './logos/prevn31-triple-spray-box.jpg?inline'     // N31 Neon study, box-front label
 import {V,ctx,cos,sin,tau} from './model.mjs'
 
 const PI=Math.PI
@@ -22,7 +24,12 @@ const NAVY='#13306a', NAVY2='#1b3a86', LIME='#7fe030', SKY='#4fb4f0', WHITE='#f4
 
 // ---- canvas plates ------------------------------------------------------------------------------------------------
 const mats=new Map()
+const imgLoader=new T.TextureLoader()
 function canvasMat(key,cw,ch,draw,alpha=true){
+ if(typeof draw==='string'&&!mats.has(key)){                 // preview: a flat image print instead of the drawn plate
+  const t=imgLoader.load(draw,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide}))
+ }
  if(!mats.has(key)){
   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
   draw(cv.getContext('2d'),cw,ch)
@@ -309,6 +316,12 @@ export default function build(){
   const [ux,uy,uz]=B(.225,0,0);put('post',ux,uy,uz,.085,.04,.085,cap,PI/2,0,0)
   for(const [a,c] of [[0,'#2a7bff'],[2.1,LIME],[4.2,'#ff4a3a']]){const [nx,ny,nz]=B(.255,.035*sin(a+.6),.035*cos(a+.6));put('post',nx,ny,nz,.018,.04,.018,c,PI/2,0,0)}
  }
+ // N31 boxed Triple Spray stock: three flat boxes down each side of the blasters, the package illustration on every front
+ for(const zb of [ZN-.6,ZN+.6])for(let r=0;r<3;r++){
+  const yb=F+1.2+r*.32
+  put('box',WALL+.11,yb,zb,.08,.2,.31,'#1d5fd0')
+  const l=new T.Mesh(new T.PlaneGeometry(.3,.2),canvasMat('triplebox',256,171,tripleArt));l.position.copy(V(WALL+.152,yb,zb));l.rotation.y=E;G.add(l)
+ }
  blaster(WALL+.14,F+1.15,ZN,['#2a6fd6',LIME,'#ff8a1f'])
  blaster(WALL+.14,F+1.47,ZN,['#ff8a1f','#2a7bff','#7fe030'])
  blaster(WALL+.14,F+1.79,ZN,['#7a4ce0',LIME,'#ff8a1f'])
@@ -326,7 +339,7 @@ export default function build(){
  M(sph,gloss('#ffb420'),WALL+.33,TY+.28,50.64,.1,.1,.1)
  M(ring('#8fe8ff',.17,.025),gloss('#8fe8ff'),WALL+.33,TY+.28,50.64,1,1,1,PI/2+.35,0,.2)
  for(const [dz,dx,r,c] of [[-.45,.12,.025,'#ffffff'],[.3,-.1,.02,'#ffffff'],[-.1,.08,.018,'#e8faff']])ball(WALL+.33+dx,TY+.215,ZN+dz,r,r,r,c,true,'seed')
- plate('puddlepuff',1024,400,puddlepuff,WALL+.06,F+2.7,ZN,1.55,.605,E)
+ plate('puddlepuff',512,200,puddleArt,WALL+.06,F+2.7,ZN,1.55,.605,E)
 
  // =====================================================================================================================
  //  SLIME DIVISION stretch lab and the Sludge Wink placeholder: S7 east wall, just outside the Goo Sluice exit
