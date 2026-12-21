@@ -539,8 +539,8 @@ function understone(){
   riftwick(f)
   crystal(f,-.3,0,-.4,.34,.05,'#8f45d8','#7ff0ff',.1); crystal(f,-.36,0,-.3,.22,.04,'#b06ae8','#7ff0ff',-.2)
   crystal(f,-.28,0,.4,.3,.05,'#8f45d8','#7ff0ff',-.1); crystal(f,-.38,0,.32,.2,.035,'#c88af0','#7ff0ff',.25)
-  ctx.sign('Riftwick',cx,L0+2.02,z0-.0,1.5,.34,'#3a2370','#ffe14a',PI)
-  ctx.sign('Rocks • Crystals • Minerals',cx,L0+1.7,z0-.0,1.7,.16,'#2b2a3c','#ffb02e',PI)
+  ctx.sign('Riftwick',cx,L0+2.02,z0-.0,1.5,.34,'#3a2370',PI,'#ffe14a')
+  ctx.sign('Rocks • Crystals • Minerals',cx,L0+1.7,z0-.0,1.7,.16,'#2b2a3c',PI,'#ffb02e')
  }
 }
 
@@ -707,8 +707,8 @@ function rotten(){
  ctx.put('box',x0+.075,G+1.7,cz,.01,.05,z1-z0-.1,'#ff2f4f',0,0,0,true)
  ctx.put('box',x0+.075,G+.62,cz,.01,.03,z1-z0-.1,'#c040ff',0,0,0,true)
  const f=frame(cx+.05,G+.35,cz,PI,1.5,'art3G'); glitch(f)
- ctx.sign('Rotten Glitch',cx,G+.15,z1+.01,.9,.18,'#14102a','#b6ff3c',PI)
- ctx.sign('Rotten Glitch',cx,G+.15,z0-.01,.9,.18,'#14102a','#b6ff3c',0)
+ ctx.sign('Rotten Glitch',cx,G+.15,z1+.01,.9,.18,'#14102a',PI,'#b6ff3c')
+ ctx.sign('Rotten Glitch',cx,G+.15,z0-.01,.9,.18,'#14102a',0,'#b6ff3c')
 }
 
 export default function build(){
