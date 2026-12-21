@@ -793,7 +793,7 @@ export default function build(){
   // wall that goes in at the west end). Each cooler keeps its own Bottles / Chilled header, so the back row has one tier.
   // mast at the east end: two tiers, east/west on top, north/south below, a lit finial
   // burger2 seat (issue 1): set back from (-17.62, 15.25) to (-17.8, 16.3), 1 m further north, just east of the drinks bay end. Seen from the
-  // dining edge (x -12.5) it now sits further round to the side of the PETALSTACK counter, and its banner is 2.2 m (was 2.6) wide.
+  // dining edge (x -12.5) it now sits further round to the side of the Dripburger counter, and its banner is 2.2 m (was 2.6) wide.
   const mx=-17.8, mz=16.3
   beam([mx,Y1,mz],[mx,Y1+5.3,mz],.035,INK)
   const bn=(ang,x,yy,z,w,h)=>{const o=new T.Mesh(new T.PlaneGeometry(w,h),canvasMat('pr-banner',512,176,prBanner));o.position.copy(V(x,yy,z));o.rotation.y=ang;ctx.groups.details1.add(o)}
