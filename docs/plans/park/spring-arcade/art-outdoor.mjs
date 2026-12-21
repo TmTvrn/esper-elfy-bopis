@@ -72,229 +72,438 @@ function lens(w,h,n=18,seed=3){
  return [...R,...L.reverse().slice(1,-1)]
 }
 
-// Smooth elliptical loft along a CatmullRomCurve3 using parallel transport; radFn(t) returns [rNormal, rBinormal].
-function loft(pts,radFn,segs,rSegs,material,ref=[0,0,1]){
- const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)))
- const pos=[],idx=[]
- let prevB=new T.Vector3(...ref).normalize()
- for(let i=0;i<=segs;i++){
-   const t=i/segs,p=curve.getPoint(t),T0=curve.getTangent(t).normalize()
-   const B=prevB.clone().addScaledVector(T0,-prevB.dot(T0))
-   if(B.lengthSq()<1e-6)B.set(0,0,1).cross(T0)
-   if(B.lengthSq()<1e-6)B.set(1,0,0).cross(T0)
-   B.normalize();prevB=B
-   const N=new T.Vector3().crossVectors(B,T0).normalize()
-   const [rn,rb]=radFn(t)
-   for(let j=0;j<=rSegs;j++){
-     const ang=j/rSegs*tau,ca=cos(ang),sa=sin(ang)
-     pos.push(p.x+N.x*rn*ca+B.x*rb*sa,p.y+N.y*rn*ca+B.y*rb*sa,p.z+N.z*rn*ca+B.z*rb*sa)
-   }
- }
- const stride=rSegs+1
- for(let i=0;i<segs;i++)for(let j=0;j<rSegs;j++){
-   const a=i*stride+j,b=(i+1)*stride+j,c=(i+1)*stride+j+1,d=i*stride+j+1
-   idx.push(a,d,b,b,d,c)
- }
- const p0=curve.getPoint(0),p1=curve.getPoint(1)
- const i0=pos.length/3;pos.push(p0.x,p0.y,p0.z)
- const i1=pos.length/3;pos.push(p1.x,p1.y,p1.z)
- for(let j=0;j<rSegs;j++){idx.push(i0,j+1,j);idx.push(i1,segs*stride+j,segs*stride+j+1)}
- const g=new T.BufferGeometry()
- g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
- g.setIndex(idx);g.computeVertexNormals()
- return new T.Mesh(g,material)
-}
-
-// ---- N39 Twinmoon Steed Sculpture (brushed-gold alien quadruped): local origin at plinth cap centre (feet on y=0),
-//      facing local +u (head forward), +v up, +w viewer flank. Zero horse ears/muzzle/hooves:
-//      sweeping crescent cranial head sail, recurved plated swan neck, paired open orbital gold ring horns,
-//      high finned arched dorsal back ridge, 4 slender articulated stilt legs with 3-toed webbed fan feet, 5-strand ribbon tail.
-function steed3d(x,y,z,a){
- const g=new T.Group();g.position.copy(V(x,y,z));g.rotation.y=a;ctx.groups[GN].add(g)
- const goldMain=new T.MeshStandardMaterial({color:'#d8b054',roughness:.34,metalness:.28,emissive:'#3b2809',emissiveIntensity:.22,side:T.DoubleSide})
- const goldDark=new T.MeshStandardMaterial({color:'#a47e32',roughness:.44,metalness:.24,emissive:'#261805',emissiveIntensity:.18,side:T.DoubleSide})
- const goldBright=new T.MeshStandardMaterial({color:'#f2cb68',roughness:.24,metalness:.34,emissive:'#4e360c',emissiveIntensity:.28,side:T.DoubleSide})
- const eyeMat=new T.MeshStandardMaterial({color:'#231710',roughness:.5})
- const browGlow=new T.MeshBasicMaterial({color:'#fff0b8'})
- const add=(geo,m,px=0,py=0,pz=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{
-   const o=new T.Mesh(geo,m);o.position.set(px,py,pz);o.rotation.set(rx,ry,rz);o.scale.set(sx,sy,sz);g.add(o);return o
- }
- const rod=(pA,pB,r0,r1,m,seg=8)=>{
-   const A=new T.Vector3(...pA),B=new T.Vector3(...pB),d=B.clone().sub(A),L=d.length()
-   const o=new T.Mesh(new T.CylinderGeometry(r1,r0,L,seg),m)
-   o.position.copy(A).add(B).multiplyScalar(.5)
-   o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())
-   g.add(o);return o
- }
-
- // 1. Lean sculpted alien torso: muscular haunches, tucked waist, deep proud chest
- const torsoPts=[[-.25,.545,0],[-.15,.565,0],[-.02,.525,0],[.11,.51,0],[.21,.515,0]]
- const sq=v=>v*v
- g.add(loft(torsoPts,t=>{
-   const end=Math.sin(PI*Math.pow(t,.85)),haunch=Math.exp(-sq((t-.22)/.18)),chest=Math.exp(-sq((t-.80)/.20)),waist=1-.28*Math.exp(-sq((t-.50)/.16))
-   const rn=(.042+.054*end)*waist+.026*haunch+.038*chest
-   const rb=(.034+.046*end)*waist+.020*haunch+.028*chest
-   return [rn,rb]
- },24,14,goldMain))
- const bossGeo=new T.SphereGeometry(1,12,10)
- for(const s of [-1,1]){
-   add(bossGeo,goldMain,.185,.49,s*.056,0,0,.22,.068,.082,.042)      // sculpted shoulder deltoid
-   add(bossGeo,goldMain,-.185,.51,s*.056,0,0,-.25,.072,.086,.044)    // sculpted thigh haunch
- }
-
- // 2. Recurved plated swan neck (S-curve) with ribbed throat armor plates and nape chevrons
- const neckPts=[[.19,.52,0],[.265,.615,0],[.235,.74,0],[.228,.84,0],[.295,.895,0],[.355,.86,0]]
- g.add(loft(neckPts,t=>[.066-.028*t,.055-.023*t],22,12,goldMain))
- const neckCurve=new T.CatmullRomCurve3(neckPts.map(p=>new T.Vector3(...p)))
- const plateGeo=new T.TorusGeometry(1,.18,6,14,PI*1.15)
- const napeGeo=new T.ConeGeometry(.012,.032,5)
- for(let k=0;k<11;k++){
-   const t=.08+k*.076,p=neckCurve.getPoint(t),T0=neckCurve.getTangent(t).normalize()
-   const N=new T.Vector3(0,0,1).cross(T0).normalize()                // +N points to back/nape, -N points to anterior throat
-   const r=.062-.025*t
-   const pl=new T.Mesh(plateGeo,k%2?goldDark:goldBright)
-   const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),T0)
-   pl.position.copy(p).addScaledVector(N,-r*.18)
-   pl.quaternion.copy(q)
-   // Rotate half-torus in ring plane so arc hugs anterior throat (-N)
-   const localMinusN=N.clone().negate().applyQuaternion(q.clone().invert())
-   pl.rotateZ(Math.atan2(localMinusN.y,localMinusN.x)-PI*.575)
-   pl.scale.set(r*1.04,r*1.04,r*.9)
-   g.add(pl)
-   if(k>=1&&k<=9){
-     const sp=new T.Mesh(napeGeo,goldBright)
-     sp.position.copy(p).addScaledVector(N,r*1.05)
-     sp.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),N.clone().addScaledVector(T0,-.45).normalize())
-     g.add(sp)
-   }
- }
-
- // 3. Sleek alien visor/beak cranium (zero horse ears, zero horse muzzle)
- const headPts=[[.31,.89,0],[.37,.855,0],[.415,.795,0],[.43,.738,0],[.412,.698,0]]
- g.add(loft(headPts,t=>[.046*(1-.74*t*t),.035*(1-.76*t*t)],14,10,goldMain))
- const cheekGeo=new T.SphereGeometry(1,10,8)
- for(const s of [-1,1]){
-   add(cheekGeo,goldDark,.365,.83,s*.027,0,s*.18,-.6,.038,.016,.010) // swept cheek armor flange
-   add(cheekGeo,eyeMat,.385,.822,s*.028,0,s*.2,-.55,.018,.006,.005)  // recessed alien eye slit
- }
- add(bossGeo,browGlow,.396,.842,0,0,0,0,.008,.013,.007)              // luminous forehead jewel
-
- // 4. Sweeping crescent cranial head sail arching far back over the swan neck
- const sailPts=[[.40,.835,0],[.375,.918,0],[.29,.99,0],[.17,1.028,0],[.045,1.008,0],[-.058,.952,0]]
- g.add(loft(sailPts,t=>{
-   const s=Math.sin(PI*Math.pow(t,.72))
-   return [.014+.046*s*(1-.35*t),.021*(1-.88*t)+.002]
- },20,10,goldMain))
- g.add(loft([[.39,.86,0],[.355,.948,0],[.275,1.022,0],[.165,1.055,0],[.042,1.026,0],[-.058,.955,0]],t=>[.007*(1-.7*t),.005*(1-.7*t)],18,6,goldBright))
-
- // 5. Paired open orbital gold ring horns (TorusGeometry) emerging from the temples/brow
- const ringGeo=new T.TorusGeometry(.068,.0092,10,28,PI*1.82)
- const sockGeo=new T.SphereGeometry(.016,10,8)
- for(const s of [-1,1]){
-   add(ringGeo,goldBright,.336,.968,s*.028,s*.24,s*.18,-.38)
-   add(sockGeo,goldDark,.348,.904,s*.024)
- }
-
- // 6. High finned arched dorsal back ridge: scalloped metallic fin web + 11 swept burnished spines
- const NFIN=11,fBase=[],fTip=[]
- for(let k=0;k<NFIN;k++){
-   const f=k/(NFIN-1),u0=.135-f*.36,v0=.572+.024*Math.sin(PI*f)
-   const h=.075+.145*Math.sin(PI*Math.pow(f,.58))*(1-.36*f),du=-.042-.034*f
-   fBase.push([u0,v0-.018]);fTip.push([u0+du,v0+h])
-   rod([u0,v0-.022,0],[u0+du*1.06,v0+h*1.05,0],.0085,.002,goldBright,7)
- }
- const finSh=new T.Shape()
- finSh.moveTo(fBase[0][0],fBase[0][1])
- for(let k=1;k<NFIN;k++)finSh.lineTo(fBase[k][0],fBase[k][1])
- finSh.lineTo(fTip[NFIN-1][0],fTip[NFIN-1][1])
- for(let k=NFIN-2;k>=0;k--){
-   const [tx1,ty1]=fTip[k+1],[tx0,ty0]=fTip[k]
-   finSh.quadraticCurveTo((tx1+tx0)*.5,(ty1+ty0)*.5-.026,tx0,ty0)
- }
- finSh.closePath()
- const finGeo=new T.ExtrudeGeometry(finSh,{depth:.012,bevelEnabled:false});finGeo.translate(0,0,-.006)
- g.add(new T.Mesh(finGeo,goldMain))
-
- // 7. Four slender articulated stilt legs terminating in wide 3-toed webbed fan feet (zero hooves)
- const jointGeo=new T.SphereGeometry(.018,10,8),spurGeo=new T.ConeGeometry(.0075,.026,6)
- const webSh=new T.Shape()
- webSh.moveTo(-.018,0);webSh.lineTo(.082,-.048);webSh.quadraticCurveTo(.066,-.018,.094,0)
- webSh.quadraticCurveTo(.066,.018,.082,.048);webSh.closePath()
- const webGeo=new T.ExtrudeGeometry(webSh,{depth:.010,bevelEnabled:false})
- webGeo.rotateX(-PI/2)                                               // lay webbed fan flat on y=0..0.010, pointing +u
- function addLeg(hip,mid1,joint,ankle){
-   g.add(loft([hip,mid1,joint],t=>[.044*(1-.62*t),.034*(1-.56*t)],12,9,goldMain))
-   g.add(loft([joint,ankle],t=>[.016-.004*t+.006*t*t,.015-.004*t+.006*t*t],10,8,goldMain))
-   add(jointGeo,goldBright,...joint)
-   add(spurGeo,goldDark,joint[0]-.014,joint[1]+.004,joint[2],0,0,1.15)
-   add(spurGeo,goldDark,ankle[0]-.013,ankle[1]+.012,ankle[2],0,0,1.25,.8,.8,.8)
-   const [fx,,fz]=ankle
-   add(bossGeo,goldMain,fx,.030,fz,0,0,0,.022,.024,.022)             // flared ankle hub
-   add(webGeo,goldDark,fx,.001,fz)                                   // sculpted 3-toed webbed membrane flush on plinth
-   for(const ang of [-.52,0,.52]){                                   // 3 splayed bony toes
-     rod([fx,.030,fz],[fx+cos(ang)*.095,.006,fz+sin(ang)*.095],.0085,.0032,goldBright,6)
-   }
-   rod([fx,.028,fz],[fx-.048,.006,fz],.0075,.003,goldMain,6)         // rear stabilizing heel toe
- }
- addLeg([.18,.49,.072],[.155,.36,.082],[.17,.22,.088],[.16,.042,.095])     // front-left (viewer side)
- addLeg([.18,.49,-.072],[.225,.36,-.080],[.265,.22,-.088],[.29,.042,-.095])// front-right (stride forward)
- addLeg([-.185,.51,.072],[-.235,.37,.082],[-.31,.23,.088],[-.32,.042,.095])// hind-left (viewer side)
- addLeg([-.18,.51,-.072],[-.145,.37,-.080],[-.21,.23,-.088],[-.17,.042,-.095])// hind-right
-
- // 8. Multi-strand flowing ribbon tail (5 sinuous tapered metallic ribbons)
- const tailStrands=[
-   [goldBright,[[-.235,.545,0],[-.32,.51,.015],[-.41,.41,.030],[-.50,.40,.020],[-.59,.36,.010]],.016,.007],
-   [goldMain,  [[-.235,.545,0],[-.33,.48,-.018],[-.43,.37,-.035],[-.52,.33,-.022],[-.61,.27,-.010]],.015,.006],
-   [goldBright,[[-.235,.542,0],[-.31,.44,.008],[-.39,.34,.015],[-.48,.29,.005],[-.57,.23,.020]],.014,.006],
-   [goldMain,  [[-.235,.540,0],[-.29,.43,.045],[-.36,.32,.068],[-.43,.26,.058],[-.49,.21,.072]],.012,.005],
-   [goldDark,  [[-.235,.540,0],[-.30,.45,-.042],[-.38,.35,-.062],[-.45,.29,-.052],[-.52,.25,-.068]],.012,.005]
- ]
- for(const [m,pts,rn0,rb0] of tailStrands){
-   g.add(loft(pts,t=>[rn0*(1-.86*t)+.0018,rb0*(1-.82*t)+.0012],18,7,m))
- }
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
-// 088-089  TWINMOON RIDGE (was Arrowhead Ranch). polish2: moved from the A4 south-west wall to the west face of the Ridge screen (x 20.6, z 36-40), facing the plaza.
-//   Plum panel z 36.65-39.35, y +1.6..+3.8, no outer vector outline. Viewer's left (north): N14 emblem, name, tag line.
-//   Viewer's right (south): a lens-shaped window displaying the pure N19 twilight canyon & twin-arch landscape under twin moons (zero equine figure; the 3D N39 gold steed stands on the plinth).
-//   The brushed-gold N39 alien steed statue stands on its low plum plinth in front of the emblem half.
-// ---------------------------------------------------------------------------------------------------------------------
+// 088–089 Twinmoon Ridge. Screen-local metres from the floor. +X is the book-rack
+// side, +Z is out into the plaza. The rockwork is cantilevered from the screen
+// and cap so that the existing half-height plinth is still the only floor contact.
 function twinmoon(){
- const {put,sign}=ctx
- const PX=20.55,PY=FY+2.7,PZ=38.0,A=-PI/2,F=frame(PX,PY,PZ,A)    // polish2: on the west face of the Ridge screen (x 20.6, z 36-40), facing the plaza
- put('box',...F(0,0,0),2.7,2.2,.1,PLUM_N14,0,A,0)
- const WIN=[.65,.06],WW=1.12,WH=1.84,win=lens(WW,WH)
- // Seamless dark plum backing matching N14 emblem border so the square emblem floats with zero edge seam
- plate('twinmoon-bg',512,416,(a,w,h)=>{
-   a.fillStyle=PLUM_N14;a.fillRect(0,0,w,h)
-   for(let i=0;i<320;i++){a.fillStyle=i%2?'rgba(255,255,255,.018)':'rgba(0,0,0,.045)';a.fillRect(rnd(i)*w,rnd(i+500)*h,2+rnd(i+9)*4,2+rnd(i+90)*4)}
- },...F(0,0,.052),2.7,2.2,A)
- // Left half: N14 Twinmoon Ridge emblem (256x256, 1:1 natural aspect, zero stretching)
- const embM=new T.Mesh(new T.PlaneGeometry(1.36,1.36),imgMat(twinmoonEmblem,T.FrontSide,0))
- embM.position.copy(V(...F(-.66,.02,.056)));embM.rotation.y=A;ctx.groups[GN].add(embM)
- // Right half: N19 dusk scene clipped cleanly to the crystal lens opening with natural 170/256 cover UVs (zero stretching)
- const winSh=new T.Shape();win.forEach(([u,v],i)=>i?winSh.lineTo(u,v):winSh.moveTo(u,v));winSh.closePath()
- const winGeo=new T.ShapeGeometry(winSh)
- const wp=winGeo.attributes.position,wuv=winGeo.attributes.uv,duskW=WH*(170/256)
- for(let i=0;i<wp.count;i++)wuv.setXY(i,.5+wp.getX(i)/duskW,.5+wp.getY(i)/WH)
- wuv.needsUpdate=true
- const duskM=new T.Mesh(winGeo,imgMat(twinmoonDusk,T.FrontSide,0))
- duskM.position.copy(V(...F(WIN[0],WIN[1],.056)));duskM.rotation.y=A;ctx.groups[GN].add(duskM)
- // gold trim ring round the window: proud of the face
- slab(win.map(([u,v])=>[u*1.09+WIN[0],v*1.06+WIN[1]]),.05,GOLD,...F(0,0,.05),A,win.map(([u,v])=>[u+WIN[0],v+WIN[1]]).reverse())
- // panel edge trim: a thin brass lip on the top edge only (the outline of #88 is dropped)
- put('box',...F(0,1.12,.01),2.74,.04,.14,GOLD,0,A,0)
- // polish2: a plum skirt under the panel (y 0.1 to 1.5) is the dark ground the gold steed reads against; the bare lavender screen matched its grey value
- put('box',...F(0,-1.85,.0),2.7,1.5,.1,'#3a2352',0,A,0);put('box',...F(0,-1.1,.0),2.74,.04,.12,GOLD,0,A,0)
- // hero steed: sculpted N39 brushed-gold alien statue on the existing low plum plinth in front of the emblem half
- const G=frame(PX,FY,PZ,A),top=FY+.4,SU=-.6,SW=1.0                // statue: u -.6 (the emblem half), 1.0 m in front of the panel
- put('box',...G(SU,.2,SW),.95,.4,.7,'#4a3260',0,A,0);put('box',...G(SU,top-FY+.01,SW),1.0,.04,.75,GOLD,0,A,0)
- steed3d(...G(SU,top-FY+.03,SW),A)
- sign('Twinmoon Ridge',...G(SU,.2,SW+.355),.82,.15,PLUM,A,CREAM)       // on the plinth's front face (it faced into the plinth before polish2)
- // a rail fence stub between the statue and the screen echoes the window
- for(const du of [-.55,0,.55])put('post',...G(SU+du,.28,.25),.025,.28,.025,'#c9a24a')
- put('box',...G(SU,.42,.25),1.3,.03,.03,'#c9a24a',0,A,0);put('box',...G(SU,.3,.25),1.3,.03,.03,'#c9a24a',0,A,0)
+ const {put,sign}=ctx,A=-PI/2,G=frame(20.55,FY,38,A)
+ const block=(x,y,z,w,h,d,c,lit=false)=>put('box',...G(x,y,z),w,h,d,c,0,A,0,lit)
+ const ink='#24112e',seam='#472141',bronze='#a54a28',gold='#ffae35',honey='#ffe076',glint='#fffada',ice='#afffff',aqua='#32eddb'
+ const positions=[],colors=[],inks=new Map()
+ const blend=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t)
+ function rgb(c){
+   if(typeof c!=='string')return c
+   if(!inks.has(c))inks.set(c,new T.Color(c).toArray())
+   return inks.get(c)
+ }
+ const tint=(c,k)=>rgb(c).map(x=>x*k)
+ function tri(a,b,c,u,v=u,w=u){
+   positions.push(...a,...b,...c)
+   colors.push(...rgb(u),...rgb(v),...rgb(w))
+ }
+ function quad(a,b,c,d,u,v=u,w=u,x=u){tri(a,b,c,u,v,w);tri(a,c,d,u,w,x)}
+ const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+ // Parallel sections transported along each spine. A stripe on the sun-facing
+ // facet and reflected cyan below give the cast metal a crisp moving silhouette.
+ const alloy=[honey,'#ffd45b','#fff9cb','#eda039','#9c4821','#663032','#71b5ac','#793c25','#d9781f','#ffbd43','#ffef95','#aa4921']
+ function spine(points,radii,c=alloy,n=7,depth=1){
+   let prev,ref=new T.Vector3(0,0,1)
+   const path=points.map(p=>new T.Vector3(...p))
+   path.forEach((p,i)=>{
+     const axis=path[Math.min(i+1,path.length-1)].clone().sub(path[Math.max(0,i-1)]).normalize()
+     ref.addScaledVector(axis,-ref.dot(axis))
+     if(ref.lengthSq()<.001)ref.set(0,1,0).cross(axis)
+     ref.normalize()
+     const up=ref.clone().cross(axis),r=typeof radii==='number'?radii:radii[i]
+     const ring=seq(n,j=>{
+       const t=tau*j/n
+       return p.clone().addScaledVector(up,r*cos(t)).addScaledVector(ref,r*depth*sin(t)).toArray()
+     })
+     if(prev)for(let j=0;j<n;j++){
+       const k=(j+1)%n,t=tau*(j+.5)/n
+       const f=up.y*cos(t)+ref.y*sin(t),z=up.z*cos(t)+ref.z*sin(t)
+       const band=Array.isArray(c)?c[Math.floor((Math.atan2(z,f)/tau+1)*c.length)%c.length]:tint(c,.79+.31*f+.09*z)
+       const shade=i===1?tint(band,.68):band
+       if(typeof radii==='number'||radii[i-1])tri(prev[j],prev[k],ring[j],shade,shade,band)
+       if(r)tri(ring[j],prev[k],ring[k],band,shade,band)
+     }
+     prev=ring
+   })
+ }
+ // Closed faceted pods, lamps, glass and catchlights.
+ function pod(x,y,z,w,h,d,c,n=7,tilt=0){
+   const point=(j,r,t)=>{
+     const a=tau*j/n,u=w*r*cos(a),v=h*t
+     return [x+u*cos(tilt)-v*sin(tilt),y+v*cos(tilt)+u*sin(tilt),z+d*r*sin(a)]
+   }
+   const tip=point(0,0,1),toe=point(0,0,-1)
+   for(let j=0;j<n;j++){
+     const a=point(j,.89,-.45),b=point(j+1,.89,-.45),p=point(j,1,.24),q=point(j+1,1,.24)
+     const s=.89+.21*cos(tau*(j+.5)/n-2.3),dark=tint(c,s*.5),mid=tint(c,s)
+     tri(toe,b,a,tint(c,.33),dark,dark);quad(a,b,q,p,dark,dark,mid,mid)
+     tri(p,q,tip,mid,mid,tint(c,1.42))
+   }
+ }
+ function burst(x,y,z,r,c=glint){
+   for(const a of [-1,1])for(const b of [-1,1])
+     quad([x,y,z+.004],[x+a*r,y,z],[x+a*r*.25,y+b*r*.26,z],[x,y+b*r*1.36,z],c,honey,c,c)
+ }
+ function shadow(x,y,z,w,h,c=ink){
+   const rim=j=>[x+cos(tau*j/9)*w,y,z+sin(tau*j/9)*h]
+   for(let i=0;i<9;i++)tri([x,y,z],rim(i),rim(i+1),ink,c,c)
+ }
+ // The two sculpted crescents sit exactly over the printed ones. Convex chased
+ // bevels, a hot inner edge and deep copper returns are visible on approach.
+ function moon(x,y,z,r,angle=.76){
+   const at=(u,v,d)=>[x+r*(u*cos(angle)-v*sin(angle)),y+r*(v*cos(angle)+u*sin(angle)),z+d*r]
+   let last
+   for(let i=0;i<=16;i++){
+     const t=i/16,a=1.16+(tau-2.32)*t
+     const u=cos(a),v=sin(a),k=.42*sin(PI*t)
+     const row=[at(u,v,0),at(u,v,.13),at(u+k*.28,v,.26),at(u+k,v,.14),at(u+k,v,0)]
+     if(last)for(let j=0;j<4;j++){
+       const color=[bronze,i%4===1?honey:'#fff2ae',glint,'#f98734'][j]
+       quad(last[j],row[j],row[j+1],last[j+1],color,color,j===1?glint:color,j===1?glint:color)
+     }
+     last=row
+   }
+ }
+ block(0,2.7,0,2.7,2.2,.1,PLUM_N14)
+ block(0,.85,0,2.7,1.5,.1,'#361c49')
+ block(0,3.82,.01,2.74,.04,.14,GOLD)
+ block(0,3.841,.072,2.736,.009,.015,honey,true)
+ quad([-1.35,.1,.052],[1.35,.1,.052],[1.35,3.8,.052],[-1.35,3.8,.052],'#190e2b','#281133',PLUM_N14,PLUM_N14)
+ // Trim only blank margins of N14. Pixel scale is identical on both UV axes.
+ const logoGeo=new T.PlaneGeometry(1.29,1.93),uv=logoGeo.attributes.uv
+ for(let i=0;i<uv.count;i++)uv.setX(i,.5+(uv.getX(i)-.5)*1.29/1.93)
+ function print(geo,url,x,y){
+   const m=new T.Mesh(geo,imgMat(url,T.FrontSide,0))
+   m.position.copy(V(...G(x,y,.056)));m.rotation.y=A;ctx.groups[GN].add(m)
+ }
+ print(logoGeo,twinmoonEmblem,-.675,2.79)
+ const win=lens(1.12,1.84),geo=new T.ShapeGeometry(new T.Shape(win.map(p=>new T.Vector2(...p))))
+ const wp=geo.attributes.position
+ for(let i=0;i<wp.count;i++)geo.attributes.uv.setXY(i,.5+wp.getX(i)/(1.84*170/256),.5+wp.getY(i)/1.84)
+ print(geo,twinmoonDusk,.65,2.76)
+ for(let i=0;i<win.length;i++){
+   const edge=(j,s,d)=>[.65+win[j][0]*(1+.088*s),2.76+win[j][1]*(1+.058*s),d],k=(i+1)%win.length
+   const bevel=j=>[edge(j,0,.053),edge(j,0,.103),edge(j,.35,.137),edge(j,.98,.106),edge(j,1,.052)]
+   const p=bevel(i),q=bevel(k)
+   for(let j=0;j<4;j++)quad(p[j],p[j+1],q[j+1],q[j],[bronze,honey,i%3===1?'#cd782b':gold,seam][j], [bronze,glint,honey,bronze][j], [bronze,honey,gold,seam][j], [bronze,honey,gold,seam][j])
+ }
+ moon(.526,3.074,.057,.214,.74);moon(.866,3.32,.057,.104,.61)
+ for(const [x,y,r] of [[.39,3.32,.021],[.72,3.48,.013],[.88,2.95,.016],[.76,3.04,.011]])burst(x,y,.062,r)
+ // Overlapping ridge plates are confined to the two lavender shoulders.
+ for(const side of [-1,1]){
+   const pt=(x,y,z)=>[side*x,y,z]
+   block(side*1.382,2.75,.006,.025,2.2,.07,bronze)
+   block(side*1.382,2.75,.05,.009,2.2,.02,'#ffcd78',true)
+   for(let i=0;i<5;i++){
+     const p=seq(7,j=>pt(1.38+j*.101,1.83+.363*i+.09*sin(j*.82+i)+j*.014,.004))
+     spine(p,.009,i%2?gold:honey,4)
+   }
+   for(let k=0;k<2;k++){
+     const y=4.13-.19*k,z=.06+.063*k
+     const p=[pt(1.05,y+.098,z),pt(1.55,y+.17,z),pt(1.89,y+.063,z),pt(1.99,y-.274,z),pt(1.53,y-.035,z)]
+     const apex=pt(1.61,y+.061,z+.13)
+     for(let i=0;i<5;i++)tri(p[i],p[(i+1)%5],apex,['#da8da6','#ffb47d','#804972','#602e56','#ba7a9f'][i],'#894e79',i===1?honey:'#efa3ba')
+     spine(p.slice(2),.014,alloy,5)
+   }
+ }
+ // The edge of the poster breaks up into basalt ribs and split sandstone.
+ // Each ledge has a broken top, a thin seam of reflected light, a cut face
+ // and a deep shadow course. The front cut stops short of Tallymark.
+ const sunset=['#402144','#713757','#de5d56','#ffb370','#ffdb89']
+ const ravine=['#241737','#34304b','#5e4d70','#14818b','#52c9b0']
+ const outcrop=['#301932','#552745','#944b68','#de6a68','#ffb379']
+ function mesa(x,y,z,w,h,d,dye,seed,n=8){
+   const ring=(t,r)=>seq(n,j=>{
+     const a=tau*j/n,b=r*(.89+.2*rnd(j+seed))
+     return [x+b*w*sin(a)+t*.038*sin(seed),y+h*(t-1)+.009*cos(j+seed),z+b*d*cos(a)]
+   })
+   const rows=[ring(0,.8),ring(.38,1.04),ring(.84,.91),ring(.91,1),ring(1,.84)]
+   for(let j=0;j<n;j++){
+     const k=(j+1)%n,s=.48+.64*rnd(seed*4+j)
+     for(let i=0;i<4;i++){
+       const p=rows[i],q=rows[i+1]
+       tri(p[j],p[k],q[j],tint(dye[i],s),tint(dye[i],.74*s),tint(dye[i+1],s))
+       tri(q[j],p[k],q[k],tint(dye[i+1],s*.77),tint(dye[i],s),tint(dye[i+1],s))
+     }
+     tri(rows[4][j],rows[4][k],[x,y+.01,z],tint(dye[4],s),dye[3],dye[4])
+     tri(rows[0][j],rows[0][k],[x,y-h,z],ink)
+   }
+ }
+ block(-.6,.2,1,.95,.4,.7,'#4a3260')
+ block(-.6,.41,1,1,.04,.75,GOLD)
+ sign('Twinmoon Ridge',...G(-.6,.2,1.355),.82,.15,PLUM,A,CREAM)
+ block(-.6,.405,1.378,.994,.015,.01,honey,true)
+ for(const [i,x,y,w] of [[0,.855,2.23,.12],[1,.98,2.39,.092],[2,1.096,2.45,.075],[3,1.16,2.27,.079],[4,1.237,2.13,.056],[5,.18,1.986,.084],[6,.095,1.887,.075]])
+   mesa(x,y,.185,w,.89,.105,sunset,7+i,6)
+ mesa(.938,1.91,.366,.264,1.19,.216,sunset,29)
+ mesa(.158,1.87,.341,.183,.936,.195,outcrop,2)
+ mesa(.93,1.584,.521,.18,.814,.171,outcrop,5)
+ mesa(.811,1.332,.603,.204,.638,.17,ravine,6)
+ mesa(.536,1.167,.537,.302,.484,.192,ravine,9)
+ mesa(.118,.826,.727,.254,.326,.273,ravine,2)
+ mesa(-.277,.731,.989,.36,.362,.31,ravine,14)
+ mesa(-.712,.716,1.021,.359,.38,.319,outcrop,17)
+ mesa(-.972,.628,.902,.171,.28,.191,ravine,7)
+ // Dovetailed voussoirs, with fresh fractured ends on both sides of the joint.
+ function arch(x,y,z,w,h,thick,d,n,c){
+   const point=(i,j,t)=>{
+     const a=i*PI/n,r=j*(.86+rnd(i+3)*.21)
+     return [x+(w+r*thick)*cos(a),y+(h+r*thick)*sin(a),z+t*d*(.86+rnd(i+8)*.28)]
+   }
+   for(let i=0;i<n;i++){
+     const left=i+.008,right=i+1-.008
+     const cross=s=>[point(s,0,-1),point(s,0,1),point(s,.64,1.11),point(s,1,.83),point(s,1,-1)]
+     const a=cross(left),b=cross(right)
+     for(let j=0;j<5;j++){
+       const k=(j+1)%5,base=[c[0],c[1],c[3],c[4],c[1]][j],q=.66+.4*rnd(i+2)
+       quad(a[j],a[k],b[k],b[j],tint(base,q),tint(base,q*1.22),base,tint(base,q*.72))
+     }
+     for(const s of [a,b])for(let j=1;j<4;j++)tri(s[0],s[j],s[j+1],ink,c[1],ink)
+   }
+ }
+ arch(.508,1.55,.375,.273,.389,.104,.104,11,sunset)
+ arch(.63,.698,.716,.192,.242,.077,.084,7,outcrop)
+ // Slung footbridge below the stone crossing.
+ const step=t=>[.203+.585*t,1.544+.05*t-.069*sin(t*PI),.535+.045*t]
+ for(let i=0;i<13;i++){
+   const [x,y,z]=step(i/12)
+   block(x,y,z,.042,.017,.105,i%3===1?'#cf763d':honey)
+   if(!(i%3))for(const s of [-1,1])spine([[x,y,z+s*.048],[x,y+.091,z+s*.048]],.006,gold,4)
+ }
+ for(const s of [-1,1])spine(seq(9,i=>{const [x,y,z]=step(i/8);return [x,y+.09,z+s*.048]}),.005,honey,4)
+ // Folded strips share the same stream bed. Lighter edges curl over each lip.
+ const falls=[[.56,1.876,.094],[.493,1.833,.149],[.5,1.593,.192],[.522,1.554,.243],[.524,1.217,.262],[.56,1.194,.402],[.469,1.19,.668],[.42,1.143,.742],[.365,.84,.764],[.254,.851,.873],[.241,.854,.951],[.219,.806,.987],[.19,.598,1.004]]
+ for(let i=0;i<6;i++){
+   const p=falls.map(([x,y,z],j)=>[x+(i-2.5)*(.026+.005*sin(j)),y+(i%2)*.005,z+(i%2)*.013])
+   if(i)for(let j=1;j<p.length;j++){
+     const a=p[j-1],b=p[j],q=v=>[v[0]-.028,v[1]-.003,v[2]+(i%2?-.013:.013)]
+     const stripe=[ice,'#19c8db','#037baa',aqua,'#46ece7'][i-1]
+     quad(q(a),a,b,q(b),stripe,j%3===0?ice:stripe,j%3===1?ice:stripe,stripe)
+   }
+ }
+ for(const [x,y,z] of [falls[5],falls[9],falls[12]]){
+   pod(x,y,z,.108,.014,.049,aqua,9)
+   for(let i=0;i<7;i++)pod(x+.024*(i-3),y+.018+.031*rnd(i),z+.008,.009,.024*rnd(i)+.004,.01,ice,4)
+ }
+ // Doorway is recessed so the brass lamps and trading trunks read in silhouette.
+ quad([.44,.64,.681],[.85,.64,.681],[.85,.958,.681],[.44,.958,.681],bronze,bronze,ink,ink)
+ block(.636,.677,.734,.46,.035,.21,'#c17042')
+ function lamp(x,y,z,s){
+   spine([[x,y,z],[x,y+.06*s,z]],.007*s,bronze,4)
+   pod(x,y+.046*s,z,.02*s,.036*s,.019*s,'#fff894',5)
+   pod(x,y+.072*s,z,.028*s,.013*s,.028*s,gold,5)
+   burst(x,y+.046*s,z+.022*s,.014*s)
+ }
+ for(const x of [.534,.736]){
+   lamp(x,.698,.776,1.27)
+   block(x+.048,.718,.784,.055,.054,.052,'#824330')
+   block(x+.048,.728,.813,.055,.013,.008,gold)
+ }
+ // Gold switchbacks and tiny ridge beacons climb to the folding shelter.
+ const path=[[.734,1.24,.81],[.949,1.34,.775],[.946,1.398,.733],[.758,1.493,.69],[.788,1.594,.58],[1.036,1.684,.579],[1.051,1.746,.565],[.903,1.834,.557],[.891,1.926,.496]]
+ spine(path,.019,honey,5)
+ for(const [x,y,z] of path)lamp(x,y,z,.68)
+ const fly=[.872,2.187,.315],door=[.957,2.106,.518]
+ for(const s of [-1,1]){
+   const hem=[.965+s*.165,1.926,.515],back=[.896+s*.15,1.926,.215],fold=[.921+s*.11,2.04,.404]
+   tri(fly,back,fold,'#ffb666','#a62949','#ff504a')
+   tri(hem,back,fold,'#812949','#641837','#ff7046')
+   tri(fly,door,fold,honey,'#ec462e','#f95c56')
+   tri(hem,door,fold,'#ce2946',gold,'#ff7962')
+   tri(hem,door,[.961,1.928,.49],bronze,'#ff971c',glint)
+   spine([fly,door,hem],.008,honey,4)
+ }
+ lamp(.966,1.918,.525,1.35)
+ // Three pack-carriers of the ridge caravan. Each carries a different load.
+ for(let i=0;i<3;i++){
+   const a=1.41+.395*i,x=.508+.378*cos(a),y=1.55+.49*sin(a),z=.417
+   for(const s of [-1,1])spine([[x+s*.033,y-.014,z],[x+s*.014,y+.044,z]],.006,bronze,3)
+   pod(x,y+.047,z,.044,.024,.024,'#a64d28',5)
+   spine([[x+.026,y+.047,z],[x+.043,y+.085,z],[x+.06,y+.077,z]],.01,bronze,4)
+   pod(x-.008,y+.069,z,.027,.019+.008*i,.025,[gold,aqua,'#f64363'][i],5)
+   if(!i){
+     spine([[x,y+.055,z],[x,y+.194,z]],.003,honey,3)
+     tri([x,y+.194,z],[x-.089,y+.18,z],[x,y+.139,z],'#f94344','#ffb329','#be1c57')
+   }
+ }
+ function glass(x,y,z,s){
+   for(const j of [-1,0,1]){
+     const l=s*(1-.33*Math.abs(j))
+     spine([[x,y,z],[x+.22*l*j,y+.5*l,z],[x+.54*l*j,y+l,z]],[.013,l*.18,0],['#ffa7c7','#b886ff','#6b40cc','#63ddec',ice],5)
+   }
+ }
+ for(const p of [[.16,1.9,.414,.127],[.837,1.327,.789,.143],[.815,.692,.825,.099],[-.807,.696,1.177,.121],[.044,.812,.779,.103]])glass(...p)
+ // N39. A suspended seed capsule walks on three very different pairs of stilts.
+ // Its neck and horns curl in opposite directions, framing the mask with open air.
+ const neck=[[-.395,1.104,1.01],[-.47,1.208,1.007],[-.48,1.332,1.003],[-.499,1.437,1.013],[-.578,1.535,1.035],[-.691,1.559,1.061],[-.78,1.49,1.095],[-.838,1.393,1.127]]
+ const cut=[.141,.125,.101,.091,.088,.079,.076,.065]
+ spine(neck,cut,seam,9)
+ for(let i=1;i<neck.length;i++){
+   const a=neck[i-1],b=neck[i],r=cut[i-1]
+   spine([a,blend(a,b,.15),blend(a,b,.82),b],[r*.93,r*1.13,cut[i]*1.12,cut[i]*.93],alloy,10)
+   if(i<=5){
+     const [x,y,z]=blend(a,b,.47),dx=-(a[1]-b[1])/Math.hypot(a[0]-b[0],a[1]-b[1]),dy=(a[0]-b[0])/Math.hypot(a[0]-b[0],a[1]-b[1])
+     spine([[x,y,z],[x+.96*r*dx,y+.96*r*dy,z],[x+1.41*r*dx+.038,y+1.41*r*dy-.022,z]],[.043,.036,0],['#ffe59a','#eaa72e','#5fe4cb','#076376'],5)
+   }
+ }
+ const trunk=[[-.51,1.134,1.012],[-.403,1.085,1.01],[-.269,1.077,1.003],[-.123,1.118,.992],[.006,1.151,.977],[.099,1.123,.951],[.156,1.075,.939]]
+ const bulk=[.048,.154,.119,.082,.106,.087,.013]
+ spine(trunk,bulk,seam,9)
+ for(let i=1;i<trunk.length;i++){
+   const a=trunk[i-1],b=trunk[i]
+   spine([a,blend(a,b,.31),blend(a,b,.91),b],[bulk[i-1]*.95,bulk[i-1]*.91+bulk[i]*.32,bulk[i]*1.097,bulk[i]*.91],alloy,11,.829)
+ }
+ // Splayed pads are load-bearing tripods. The sixth reaches forward to greet
+ // the expedition leader. Offsetting each elbow keeps the far legs legible.
+ function stride(hip,knee,heel,x,y,z,raised=false){
+   const foot=[x,y+.046,z]
+   spine([hip,blend(hip,knee,.38),knee,heel,foot],[.047,.042,.02,.018,.013],alloy,7)
+   for(const [i,p] of [hip,knee,heel,foot].entries()){
+     const r=[.054,.029,.022,.021][i]
+     pod(...p,r,r*1.12,r,i?gold:bronze,6)
+     if(i===0||i===1)pod(p[0],p[1],p[2]+r*.85,r*.49,r*.49,r*.26,i?honey:aqua,5)
+   }
+   if(!raised)shadow(x,y+.003,z,.068,.049,'#6d3348')
+   const fan=[[-.069,0],[-.014,-.049],[.043,.024],[-.026,.043]].map(([u,v])=>[x+u,y+(raised?-u*.57:0),z+v])
+   for(let i=0;i<4;i++){
+     const p=fan[i],q=fan[(i+1)%4]
+     tri(foot,p,q,honey,i%2?bronze:gold,i%2?gold:honey)
+     tri([x,y,z],p,q,'#296880',bronze,seam)
+   }
+ }
+ stride([-.381,1.091,.943],[-.52,.932,.899],[-.621,.886,.867],-.649,.701,.871)
+ stride([-.191,1.097,.921],[-.148,.934,.888],[-.23,.866,.844],-.285,.723,.867)
+ stride([.046,1.129,.906],[.151,.993,.843],[.108,.92,.812],.054,.82,.813)
+ stride([-.404,1.111,1.091],[-.532,.993,1.166],[-.668,1.103,1.181],-.755,.969,1.193,true)
+ stride([-.261,1.058,1.084],[-.287,.939,1.152],[-.402,.885,1.16],-.455,.714,1.165)
+ stride([.027,1.146,1.064],[.046,.98,1.092],[-.077,.893,1.084],-.033,.731,1.068)
+ // A ribbed tidal sail. Each scallop has a recessed jewel line and a brighter
+ // inner fan, like a second crescent trapped within the first.
+ const tips=[[-.404,1.494],[-.298,1.606],[-.161,1.684],[.004,1.66],[.151,1.591],[.235,1.481],[.296,1.366],[.319,1.241],[.28,1.141]]
+ const ribs=tips.map(([x,y],i)=>{
+   const base=[-.365+.047*i,1.149+.055*sin(i*.4),1.014],tip=[x,y,1+.047*sin(i*.69)]
+   const mid=blend(base,tip,.55)
+   mid[0]-=.056;mid[1]+=.032;mid[2]+=.026
+   spine([base,mid,tip],[.016,.007,.004],alloy,5)
+   return [base,mid,tip]
+ })
+ for(let i=1;i<ribs.length;i++){
+   const [a,b,c]=ribs[i-1],[d,e,f]=ribs[i],scallop=blend(blend(c,f,.5),blend(a,d,.5),.108)
+   const fold=blend(b,e,.5)
+   fold[2]-=.022
+   quad(a,d,e,b,glint,aqua,'#107788','#1cbbb2')
+   tri(b,e,fold,'#096b75','#028395',aqua)
+   for(const [p,q] of [[b,c],[e,f]])quad(p,q,scallop,fold,'#10bab0','#163151','#085365','#17a0a6')
+   spine([c,scallop,f],.009,alloy,5)
+   const star=blend(fold,scallop,.23+.26*sin(i*1.27))
+   burst(star[0],star[1],star[2]+.031,i%2?.019:.011)
+ }
+ // Vermilion and orchid ribbons unspool into two compass stars.
+ for(const s of [-1,1]){
+   const rope=seq(13,j=>{
+     const t=j/12
+     return [.023+.577*t+s*.043*t,1.186-.31*t+.063*sin(t*7.9+s*.57)+s*.068*t,.987+.042*cos(t*6+s)]
+   })
+   spine(rope,seq(13,i=>.038-i*.0025),s>0?['#ffd373','#ff6341','#ac2147','#761342']:['#f55c91','#ae2450','#5b2243','#ffc161'],6,.42)
+   burst(...rope[12],.048)
+ }
+ // Heart mask: two halves close around a third, sapphire eye. The lower shell
+ // curves toward the viewer, putting all three pupils on the same sightline.
+ const face=(u,v,w)=>[-.856+u*.957-v*.15-w*.252,1.375+v*.967-w*.251+u*.08,1.127+u*.267+v*.223+w*.937]
+ const outline=[[0,.14],[.124,.2],[.204,.143],[.224,.05],[.171,-.065],[.067,-.187],[0,-.207]]
+ for(const s of [-1,1]){
+   const edge=outline.map(([u,v])=>face(s*u,v,.023)),lip=outline.map(([u,v])=>face(s*u*.87,v*.86,.119))
+   const cheek=face(.067*s,.012,.152),back=face(0,0,-.153)
+   for(let i=0;i<6;i++){
+     tri(back,edge[i],edge[i+1],bronze,i%2?gold:honey,bronze)
+     quad(edge[i],edge[i+1],lip[i+1],lip[i],i<3?glint:gold,bronze,i<3?gold:'#ffb256',i===2?glint:honey)
+     tri(lip[i],lip[i+1],cheek,i>3?glint:honey,i>3?glint:gold,'#ffb039')
+   }
+   // Lacquer bezels, iris, pupil and twin pin lights.
+   const eye=(u,v,w,rx,ry,rz,color)=>pod(...face(u*s,v,w),rx,ry,rz,color,9,-s*.475)
+   eye(.108,.009,.146,.078,.108,.034,seam)
+   eye(.108,.009,.158,.066,.092,.037,'#bb4379')
+   eye(.107,.016,.169,.061,.081,.037,'#24102e')
+   eye(.106,.031,.178,.054,.063,.038,'#140a23')
+   eye(.085,.057,.214,.019,.019,.013,glint)
+   eye(.119,.028,.216,.009,.009,.007,ice)
+   const lift=s>0?.03:0
+   spine([face(s*.045,.074+lift,.168),face(s*.104,.126+lift,.162),face(s*.184,.119+lift,.144),face(s*.211,.159+lift,.119)],[.006,.021,.017,0],alloy,6)
+   for(let k=0;k<3;k++)pod(...face(s*(.052+.021*k),-.088+.011*k,.145),.007,.006,.005,bronze,4)
+ }
+ pod(...face(0,.105,.146),.056,.077,.033,'#582335')
+ pod(...face(0,.105,.168),.045,.058,.03,'#0472c1')
+ pod(...face(0,.098,.189),.026,.041,.021,aqua)
+ burst(...face(0,.114,.213),.015)
+ spine([face(-.037,-.117,.146),face(-.014,-.132,.147),face(.024,-.135,.147),face(.056,-.111,.148)],[.003,.006,.006,.002],ink,5)
+ for(const s of [-1,1]){
+   const x=-.802+s*.209,y=1.734+s*.008,z=1.087+s*.035
+   const root=face(s*.135,.138,0)
+   const arc=seq(17,j=>[x+s*.099*cos(j*tau/16),y+.102*sin(j*tau/16),z-.026*cos(j*tau/16)])
+   spine([root,[x-s*.108,1.63,z],[x-s*.089,y+.049,z],[x,y+.103,z],[x+s*.074,y+.117,z],[x+s*.142,y+.085,z]],[.043,.029,.024,.014,.008,0],alloy,7)
+   spine(arc,.008,alloy,5)
+   spine([arc[4],[x,y,z]],.003,honey,3)
+   pod(x,y,z,.038,.042,.037,s>0?'#fff2af':aqua,7)
+   burst(x-.012,y+.01,z+.033,.017)
+ }
+ // A child-sized expedition figurine on the return, offering a pocket model.
+ // All three sampling cartons hang from the left rail, clear of the floor.
+ function souvenir(x,y,z,s,dye,pose){
+   pod(x,y+.035*s,z,.04*s,.021*s,.017*s,dye,5)
+   for(const j of [-1,1])spine([[x+.022*j*s,y+.034*s,z],[x+.032*j*s,y,z]],.004*s,dye,4)
+   const head=[x+(.049+.008*pose)*s,y+(.071+.006*pose)*s,z]
+   spine([[x+.02*s,y+.04*s,z],[x+.026*s,y+.078*s,z],head],[.012*s,.007*s,.01*s],dye,4)
+   pod(...head,.015*s,.012*s,.01*s,dye,5)
+   tri([x-.053*s,y+.072*s,z],[x+.016*s,y+.049*s,z],[x-.026*s,y+.038*s,z],honey,dye,aqua)
+ }
+ block(-1.508,.912,.269,.829,.064,.354,'#cf9659')
+ block(-1.508,.931,.449,.829,.016,.016,honey,true)
+ for(let i=0;i<3;i++){
+   const x=-1.865+.233*i,c=[gold,'#55dfd2','#ff645c'][i]
+   block(x,1.135,.277,.227,.377,.169,'#422344')
+   block(x,1.137,.367,.191,.328,.017,ink)
+   for(const s of [-1,1]){
+     spine([[x+.093*s,1.01,.378],[x+.093*s,1.221,.378],[x,1.298,.378]],.006,gold,4)
+     block(x+s*.068,.997,.403,.031,.044,.021,s>0?c:CREAM)
+   }
+   souvenir(x,1.044,.411,1.411,c,i-1)
+   moon(x-.023,1.223,.38,.036)
+   block(x,1.03,.39,.192,.012,.019,bronze)
+ }
+ block(-1.188,.579,.767,.361,.068,.49,'#5e304d')
+ block(-1.188,.579,.389,.361,.069,.388,'#5e304d')
+ shadow(-1.224,.614,.9,.132,.1)
+ for(const s of [-1,1]){
+   pod(-1.237+.046*s,.678,.902,.043,.092,.053,'#29244c',6)
+   pod(-1.209+.046*s,.631,.899,.067,.032,.051,'#ff9856',6)
+ }
+ pod(-1.25,.791,.903,.109,.164,.123,'#166399',8,.22)
+ pod(-1.353,.783,.904,.078,.113,.122,'#23294d')
+ spine([[-1.365,.883,.779],[-1.365,.883,1.022]],.051,'#28c2ba',9)
+ pod(-1.365,.883,1.024,.052,.052,.013,'#135269',8)
+ pod(-1.365,.883,1.037,.029,.027,.012,aqua,8)
+ for(let i=0;i<3;i++){
+   const y=1.037+.048*i
+   spine([[-1.25,1.036,.902],[-1.31+.013*i,y,.896],[-1.358+.032*i,y+.03,.897],[-1.401+.035*i,y+.008,.912]],[.023,.037,.031,.009],['#ffb352','#ff7943','#d62245','#ec3455'],7)
+ }
+ pod(-1.225,.995,.91,.128,.127,.123,'#ff8a2c',10)
+ for(const s of [-1,1]){
+   pod(-1.144,1.023,.91+s*.066,.038,.051,.031,ink,7,.424)
+   pod(-1.135,1.046,.91+s*.09,.013,.015,.009,glint,5)
+   const hand=[-1.047,.988,1.025+.04*s]
+   spine([[-1.217,.81,.908+.086*s],[-1.137,.866,.961+.089*s],hand],[.033,.028,.017],'#ff963b',6)
+   pod(...hand,.045,.018,.022,'#ffb050',6)
+ }
+ souvenir(-1.05,1.003,1.034,1.147,honey,-1)
+ // Crescent control and brass detents on the right-hand end of the base.
+ block(.791,.519,.647,.327,.312,.19,seam)
+ pod(.791,.552,.748,.117,.116,.033,ink,12)
+ moon(.791,.552,.788,.084)
+ for(let i=0;i<13;i++){
+   const a=i*PI/12
+   spine([[.791+.115*cos(a),.552+.115*sin(a),.754],[.791+.134*cos(a),.552+.134*sin(a),.754]],.004,honey,3)
+ }
+ const relief=new T.BufferGeometry()
+ relief.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+ relief.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ const model=new T.Mesh(relief,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+ model.position.copy(V(...G(0,0,0)));model.rotation.y=A
+ model.name='Twinmoon Ridge · The last crossing'
+ ctx.groups[GN].add(model)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
