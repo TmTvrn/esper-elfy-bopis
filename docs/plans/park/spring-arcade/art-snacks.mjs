@@ -167,6 +167,10 @@ function thrum(F,lz0,lz1,B){
  box(.235,B+.75,lc,.01,.9,w,'#fbe9bd',0,0,0,true)                                  // warm lit back
  // middle shelf: hero bottle in the centre, honey vials on both sides
  thrumBottle(F,lc,B+.716)
+ // c23: shelf-edge name tags, readable at 0.6 m and from the lane (the bottle's own 10 cm label is a hero detail only)
+ for(const [y,str,tw] of [[.7,'Thrum honey',.46],[.35,'Vials · jars',.4]]){
+  box(-.226,B+y,lc,.012,.052,tw+.04,GOLD); sign(str,-.2325,B+y,lc,tw,.04,CREAM,W,MAROON)
+ }
  for(let i=0;i<4;i++)for(const s of [-1,1])vialH(F,-.04,B+.716,lc+s*(.24+i*.06),[HONEY,'#ffb02a',HONEY2,'#ffc531'][i%4],1.0)
  // lower shelf: one cream riser carrying the three #81 vials, faces forward (they used to stand inside a solid case, buried), and the two gold-lid
  // jars grouped side by side next to it. The open-door wedge that hid the front is gone.
