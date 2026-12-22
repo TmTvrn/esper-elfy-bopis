@@ -7,12 +7,15 @@ import {ctx,V} from '../model.mjs'
 import {builder,solid,lit,glass,mix,PI,tau,sin,cos,clamp} from './kit.mjs'
 import {time} from './clock.mjs'
 import {pave,stream} from './surfaces.mjs'
+import {ring,fall} from './water.mjs'
 const CZ=28, rad=d=>d*PI/180
 const at=(a,r,y)=>[r*cos(a),y,CZ+r*sin(a)]
 export const hash=(a,b=0)=>{const v=Math.sin(a*127.1+b*311.7+74.7)*43758.5453;return v-Math.floor(v)}
 const col=new Map(),rgb=c=>{if(!col.has(c))col.set(c,new T.Color(c));return col.get(c)}
 const GOLD='#e8ae48',BRONZE='#8d5a2b',PLUM='#2f2350',VIOLET='#4f3a7d',LILAC='#7d62ad',SEA='#39d8e6'
 const SEAT='spring'
+// Rail glass is thinner than shop glass: guests look through four layers of it at once.
+const clear=new T.MeshBasicMaterial({color:'#a9e4ec',transparent:true,opacity:.09,depthWrite:false,side:T.DoubleSide})
 const nest=name=>{const g=new T.Group();g.name=name;g.userData.moving=true;ctx.group(SEAT).add(g);return g}
 function put(parent,b,{ground=false,name='hub',mats={}}={}){
  const g=b.done?.(ground)??b,all={solid,glow:lit,glass,...mats},out=[]
@@ -137,7 +140,7 @@ function tidekeeper(){
   // drops that rise off the climb
   for(let i=0;i<26;i++){const a=hash(i)*tau,r=1.9+hash(i,2)*2.1,y=1.3+hash(i,3)*5;if(sin(a)<-.2&&y>4.6)continue;const q=.05+.13*hash(i,4)**2;b.ball(q,r*cos(a),y,27.6+r*sin(a),{c:hash(i,5)>.6?'#eaffff':'#6fe6f4',glow:true,s:[1,1.35,1],detail:1})}
   // foam where the water leaves the pool
-  for(let i=0;i<34;i++){const a=tau*i/34,k=i%2?0:PI,r=.45+.7*hash(i,6),base=k+rad(200);b.ball(.14+.16*hash(i,7),3.1*cos(base)+r*cos(a),.93,27.55+2.66*sin(base)+r*sin(a),{c:i%3?'#c8fbff':'#ffffff',glow:true,s:[1.3,.55,1.3],detail:0})}
+  for(let i=0;i<34;i++){const a=tau*i/34,k=i%2?0:PI,r=.45+.7*hash(i,6),base=k+rad(200);b.ball(.14+.16*hash(i,7),3.1*cos(base)+r*cos(a),.82,27.55+2.66*sin(base)+r*sin(a),{c:i%3?'#c8fbff':'#ffffff',glow:true,s:[1.3,.55,1.3],detail:0})}
   put(G,b,{name:'opal'})}
  // The giving arm: one long sheet from under the chin to an open hand. Three fingers curl up behind the boat.
  const A=nest('tide-arm'),armGem=new Gem(),up=[0,1,0]
@@ -193,6 +196,11 @@ function tidekeeper(){
  // brow gem and a small crown of water flames
  b.ball(.36,0,10.05,25.35,{c:'#fff0b0',gem:true,glow:true,s:[1,1.4,.6]});b.ring(.5,.05,0,10.05,25.5,{c:GOLD,n:8,s:[1,1.35,1]})
  for(const [x,h,z,c] of [[0,2.3,27.2,'#5fd8f8'],[-.75,1.8,27.3,'#3a86f4'],[.75,1.8,27.3,'#3a86f4'],[-1.5,1.35,27.5,'#7ff0e4'],[1.5,1.35,27.5,'#7ff0e4']])b.lathe([[.34,0],[.42,h*.25],[.2,h*.7],[0,h]],x,10.7-Math.abs(x)*.16,z,{n:5,c:[mix(c,'#1d1f9a',.5),c],glow:true,rz:-x*.28})
+ // From the north balconies the back of the head shows a whirlpool: three arms of light turning into a pearl.
+ {const on=(x,y,o=.05)=>[x,y,27.75+3.2*Math.sqrt(Math.max(.02,1-(x/4.25)**2-((y-8.62)/2.6)**2))+o]
+  for(let k=0;k<3;k++){const P=Array.from({length:16},(_,i)=>{const t=i/15,r=.42+1.75*t,a=k*tau/3+t*4.4;return on(r*1.3*cos(a),8.72+r*.92*sin(a))});b.bar(P,t=>.13-.09*t,{c:['#7ff0ea','#e9b85c','#58b4ff'][k],n:5,seg:30,glow:k!==1});for(const i of [5,8,11,14])b.ball(.1,...on(P[i][0]*1.12,8.72+(P[i][1]-8.72)*1.12),{c:'#ffe9a8',gem:true,glow:true})}
+  b.ball(.34,...on(0,8.72,-.02),{c:'#eafffb',glow:true,gem:true});b.bar(Array.from({length:17},(_,i)=>on(.48*cos(i*PI/8),8.72+.46*sin(i*PI/8))),.05,{c:GOLD,n:5,seg:24})
+  for(const s of [-1,1])for(let i=0;i<5;i++){const x=s*(1.5+i*.45),p=on(x,10.2-i*.42),q=on(x+s*.5,9.35-i*.36,.42);b.bar([p,[(p[0]+q[0])/2,(p[1]+q[1])/2+.12,(p[2]+q[2])/2+.25],q],t=>.13-.1*t,{c:i%2?'#49b8f5':'#2f7be0',n:5,seg:6})}}
  put(H,b,{name:'face'})
  const E=nest('tide-pupils'),e=builder()
  for(const s of [-1,1]){const x=s*1.62
@@ -237,16 +245,13 @@ function basin(){
  // scalloped lip where the pool spills
  for(let i=0;i<40;i++){const a=tau*i/40,[x,,z]=at(a,8.78,0);b.at(x,.74,z,PI/2+a,()=>{b.slab([[-.5,.2],[.5,.2],[.42,.02],[0,-.16],[-.42,.02]],.06,0,0,-.02,{c:i%2?VIOLET:LILAC});b.ball(.05,0,.02,-.08,{c:GOLD})})}
  // pads and flowers on the water, and six little listeners on the rim
- for(let i=0;i<9;i++){const a=hash(i,40)*tau,r=5.2+hash(i,41)*2.4,[x,,z]=at(a,r,0),q=.42+.3*hash(i,42);b.cyl(q,.05,x,.95,z,{c:i%2?'#c9546f':'#2f9a86',n:9});b.ring(q,.03,x,.975,z,{c:i%2?'#ff9ab6':'#7fdcb0',n:9,rx:PI/2});if(i%2===0)for(let j=0;j<7;j++){const w=tau*j/7;b.ball(.14,x+.12*cos(w),1.08,z+.12*sin(w),{c:j%2?'#ffb8d2':'#ff7fae',s:[.6,1.3,.6],rz:-cos(w)*.6,rx:-sin(w)*.6,detail:0})}}
+ for(let i=0;i<9;i++){const a=hash(i,40)*tau,r=5.2+hash(i,41)*2.4,[x,,z]=at(a,r,0),q=.42+.3*hash(i,42);b.cyl(q,.05,x,.82,z,{c:i%2?'#c9546f':'#2f9a86',n:9});b.ring(q,.03,x,.845,z,{c:i%2?'#ff9ab6':'#7fdcb0',n:9,rx:PI/2});if(i%2===0)for(let j=0;j<7;j++){const w=tau*j/7;b.ball(.14,x+.12*cos(w),.95,z+.12*sin(w),{c:j%2?'#ffb8d2':'#ff7fae',s:[.6,1.3,.6],rz:-cos(w)*.6,rx:-sin(w)*.6,detail:0})}}
  put(ctx.group(SEAT),b,{ground:false,name:'pool'})
- const w=new Gem(),flat=gemMaterial({flow:true,opacity:.96,rim:.35}),K=60
- const ink=(lo,hi)=>(nn,p,h)=>ramp(['#0b3f9c','#0f6cc4','#17a2d8','#3cd4e6','#a6f7f0'],lerp(lo,hi,h))
- for(const [r0,r1,y,lo,hi] of [[0,2.6,.93,.55,.9],[2.6,4.6,.93,.3,.62],[4.6,6.6,.92,.16,.46],[6.6,8.5,.92,.05,.34],[8.8,9.42,.36,.35,.7]])
-  for(let i=0;i<K;i++){const a0=tau*(i+(r0>3?.5:0))/K,a1=a0+tau/K,A=at(a0,r0,y),B=at(a1,r0,y),C=at(a1,r1,y),D=at(a0,r1,y);const f=p=>[p[0]*.6,(p[2]-CZ)*.35];if(r0)w.tri(A,C,B,ink(lo,hi),f(A),f(C),f(B));w.tri(A,D,C,ink(lo,hi),f(A),f(D),f(C))}
- const sk=new Gem();for(let i=0;i<K*2;i++){const a0=tau*i/K/2,a1=tau*(i+1)/K/2,A=at(a0,8.86,1.02),B=at(a1,8.86,1.02),C=at(a1,9.02,.36),D=at(a0,9.02,.36);sk.quad(A,B,C,D,(nn,p,h)=>ramp(WATER,.5+h*.5),[0,a0*4],[0,a1*4],[-1,a1*4],[-1,a0*4])}
- ctx.group(SEAT).add(w.mesh(flat,'pool-water'),sk.mesh(gemMaterial({flow:true,opacity:.55,rim:.5}),'pool-spill'))
- // rings of light on the water
- {const l=builder();for(const r of [2.7,4.65,6.65])l.ring(r,.02,0,.95,CZ,{c:'#c9fbff',glow:true,rx:PI/2,n:64,m:4});put(ctx.group(SEAT),l,{name:'ripple'})}
+ // Real water: the pool, the runnel it spills into, the spill itself, and four falls from the ring the boats ride.
+ const tone='spring',W={group:SEAT,tone}
+ ring({...W,y:.8,at:[0,CZ],r0:0,r1:8.46,speed:.3,foam:.5});ring({...W,y:.37,at:[0,CZ],r0:8.74,r1:9.42,speed:.6,foam:.12})
+ for(let i=0;i<36;i++){const a=tau*(i+.5)/36,A=at(a,8.84,1.07),B=at(a,9.02,.38);fall({...W,from:A,to:B,w:1.64,speed:1.6,bow:.2})}
+ for(const d of [48,132]){const a=rad(d);fall({...W,from:at(a,6.98,3.2),to:at(a,6.5,.82),w:1.2,speed:3})}
 }
 
 // ---------------------------------------------------------------- the ramp
@@ -303,7 +308,7 @@ function helix(){
    for(const s of [s0,s1]){const a=angleOf(s);b.bar([at(a,13.83,y+1.06),at(a,14.34,y+1.12)],.045,{c:'#c98a3c',n:6});b.bar([at(a,13.83,y+.5),at(a,14.34,y+.55)],.02,{c:BRONZE,n:4});const [x,,z]=at(a,14.34,0);b.cyl(.06,1.3,x,y+.7,z,{c:GOLD,n:8});b.ball(.13,x,y+1.46,z,{c:'#ffe7a0',glow:true,gem:true,s:[1,1.4,1]})}}
  // Station mouth: two shell posts and a first sill
  {const a=angleOf(0);for(const r of [11.1,13.9]){const [x,,z]=at(a-.02,r,0);b.lathe([[.3,.08],[.24,.3],[.12,.6],[.14,1.15],[.24,1.3],[0,1.36]],x,0,z,{n:8,c:[PLUM,LILAC]});b.ball(.2,x,1.55,z,{c:'#ffe9b0',glow:true,gem:true,s:[1,1.5,1]});b.ring(.24,.03,x,1.3,z,{c:GOLD,rx:PI/2,n:10})}}
- put(ctx.group(SEAT),b,{name:'ramp'});put(ctx.group(SEAT),g,{name:'ramp-glass'})
+ put(ctx.group(SEAT),b,{name:'ramp'});put(ctx.group(SEAT),g,{name:'ramp-glass',mats:{glass:clear}})
 }
 
 // ---------------------------------------------------------------- planting under the low end of the ramp
@@ -365,7 +370,7 @@ function galleries(){
            const L=.5+.9*hash(i,k+30),ro=13.93;for(let v=0;v<Math.ceil(L/.17);v++){const pv=at(q+.004*sin(v*1.7),ro,fy-.05-v*.17);b.ball(.075-.004*v,...pv,{c:v%3===2?'#ff8fbe':v%2?'#2a8f74':'#3fb07c',s:[.9,1.25,.6],detail:0})}}
        }
      }
-     put(G,gl,{name:'gallery-glass'})
+     put(G,gl,{name:'gallery-glass',mats:{glass:clear}})
    }
    put(G,b,{name:'gallery'+l})
  }
@@ -387,8 +392,7 @@ function village(){
  isles.forEach(([x,y,z,r],i)=>{if(i===6)return;const [u,v,w,q]=isles[(i+1)%9],d=Math.hypot(u-x,w-z),A=[lerp(x,u,r/d*.9),y+.3,lerp(z,w,r/d*.9)],B=[lerp(u,x,q/d*.9),v+.3,lerp(w,z,q/d*.9)];for(const h of [0,.32]){const M=[(A[0]+B[0])/2,(A[1]+B[1])/2-.3+h,(A[2]+B[2])/2];b.bar([[A[0],A[1]+h,A[2]],M,[B[0],B[1]+h,B[2]]],h?.014:.05,{c:h?GOLD:'#8a5a3a',n:4,seg:8});if(h)b.ball(.06,...M,{c:'#ffe58c',glow:true})}})
  put(G,b,{name:'village'})
  // thin falls drop from three islands
- const w=new Gem();for(const i of [1,4,7]){const [x,y,z,r]=isles[i],a=Math.atan2(z-CZ,x),q=[x-cos(a)*r*.93,y+.1,z-sin(a)*r*.93];ribbon(w,Array.from({length:7},(_,j)=>({p:[q[0]-cos(a)*.18*Math.sqrt(j/6),q[1]-2.6*(j/6),q[2]-sin(a)*.18*Math.sqrt(j/6)],w:lerp(.5,.16,j/6),th:.06,side:[-sin(a),0,cos(a)]})),{seed:70+i,tone:t=>.75+.2*t})}
- G.add(w.mesh(gemMaterial({flow:true,opacity:.7,rim:.4}),'village-falls'))
+ for(const i of [1,4,7]){const [x,y,z,r]=isles[i],a=Math.atan2(z-CZ,x);fall({group:SEAT,tone:'spring',from:[x-cos(a)*r*.9,y+.16,z-sin(a)*r*.9],to:[x-cos(a)*(r+.25),y-2.7,z-sin(a)*(r+.25)],w:.45,speed:3.4})}
  const m=builder();for(let i=0;i<46;i++){const t=tau*i/46,r=7.6+2.4*hash(i,80);const p=at(t,r,10.6+4*hash(i,81));if(sin(t)<-.4&&p[1]<11.5)continue;m.ball(.07,...p,{c:hash(i,82)>.7?'#9ff4ff':'#fff2c6',glow:true,s:[.8,1.5,.8]})}
  put(nest('motes'),m,{name:'motes'})
 }

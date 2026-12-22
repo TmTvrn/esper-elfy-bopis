@@ -7,6 +7,7 @@ ROOMS0={k:dict(r,b=list(r['b'])) for k,r in rooms.items()}      # as modelled
 ITEMS0=len(solids)
 MOVES={};CLUSTERS=[]
 lands=[];borders=[];routes=[];streams=[];medals=[];walls=[];cores=[];gates=[];edges=[];rails=[];props=[];signs=[];groups=[];crowds=[];walks=[];icons=[];jobs=[];skylights=[[26,37,7,10]]
+parts=[]          # doors, hatch rooms and machines a seat draws itself: dict(kind,level,x,z,ang,...), read by its land file
 SOUTH,EAST,NORTH,WEST=0,pi/2,pi,-pi/2
 
 def carried(b,home,to):
@@ -125,7 +126,7 @@ def guest(l):
     """Open guest floor on a level, without rooms, towers, voids and the spring."""
     g=plate(l).intersection(box(-40,0,40,90)).difference(built(l))
     return g.difference(spring) if l=='0' else g
-SIDES={'PL-W':'E','PL-E':'W','PL-N':'S','FL-SW':'E','FL-SE':'W','FL-NW':'E','FL-NE':'E','FL-N':'N','GR':'S'}
+SIDES={'PL-W':'E','PL-E':'W','PL-N':'S','FL-SW':'E','FL-SE':'N','FL-NW':'E','FL-NE':'E','FL-N':'N','GR':'S'}
 def dress(land,level,*tags,**k):
     """Dress lift, stair, freight and riser towers by tag: dress('market','1','PL-W','ST-SW'). Twin lifts share one tower."""
     for t in tags:
@@ -155,5 +156,6 @@ def write(streets=True):
     if streets:
         D.update(streets=True,lands=lands,borders=borders,routes=routes,streams=streams,medals=medals,walls=walls,cores=cores,gates=gates,
             edges=edges,rails=rails,props=props,signs=signs,groups=groups,crowds=crowds,walks=walks,icons=icons,jobs=jobs,skylights=skylights,wells=wells)
+    D['parts']=parts
     (HERE/'layout.json').write_text(json.dumps(D,separators=(',',':'))+'\n')
     return D

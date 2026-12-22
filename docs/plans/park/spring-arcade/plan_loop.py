@@ -37,7 +37,7 @@ def rooms_():
     room('HATCHN','Crew hatch','1',[-2.4,76.1,10.4,2.1],3.3,'WORK')
     room('LANE1','Crew lane','1',[-40,20.6,2.9,18],4,'WORK')
     for k in ('L2','L3','L4','L6','SHOW','REST1','WC1','REED1'):strip(k,'fascia','sign','crest')
-    strip('L6','floor');strip('REST1','floor');strip('SHOW','floor','back','lid','strips');strip('REED1','back');strip('L3','back')
+    strip('L6','floor');strip('REST1','floor','strips');strip('SHOW','floor','back','lid','strips');strip('REED1','back');strip('L3','back')
     for k in ('PARADE','NOOK','STAGE','LANE1','HATCHN'):strip(k,'back')
     solid('1','pantry',[-26.2,12.4,7,.85],2.9,'cold');solid('1','pantry',[-26.1,15.8,9.9,2.85],2.6,'middle')
     solid('1','pantry',[-25.2,21.4,5.7,.6],1.6,'snack');solid('1','pantry',[-26.6,13.25,.6,1.5],2.4,'grown')
@@ -100,8 +100,14 @@ def small_():
     p('bin',Q,-6.1,53.2,E_);p('clock',Q,-4.3,52.5,N);p('map',Q,0,52.65,N)
     p('water',Q,2.6,52.7,N)
     for z in (62.8,65.4,68):p('bench',Q,14.5,z,E_)
-    p('bin',Q,11.6,72.6);p('tree',Q,10.4,67.6);p('perch',Q,8.8,67.6,W_);p('perch',Q,10.4,69.2,N);p('lamp',Q,12.8,71.6);p('planter',Q,12.9,60.6,E_);p('bin1',Q,17.4,58.4,S_)
+    p('bin',Q,8.2,69.6);p('tree',Q,10.4,67.6);p('perch',Q,8.8,67.6,W_);p('perch',Q,10.4,69.2,N);p('lamp',Q,12.8,71.6);p('planter',Q,12.9,60.6,E_);p('bin1',Q,17.4,58.4,S_)
     p('lamp',Q,18.2,58.4)
+    # Cast Parade: three of the cast stand out on the floor, each closing one line of sight, under their own lamps
+    for who,x,z,a,k in (('snorkmaw',-1.1,74.5,pi/4,1),('drizzle_bead',4.9,63.95,N,1),('dahl_ironbloom',-1.2,64.4,3*pi/4,1)):
+        p('plinth',Q,x,z,a);p('fig_'+who,Q,x,z,a,y=.45,s=k)
+    for x,z in ((-.2,65.6),(-.2,69.5),(.4,73),(4.9,65.4),(4.9,69),(4.6,72.6)):p('pendant',Q,x,z,y=3.55)
+    # Hushed Cove: low lanterns in place of ceiling tubes
+    for x,z in ((-29.4,26.8),(-26.4,28.2),(-28.6,31),(-26.2,33.6)):p('pendant',C,x,z,y=3.1)
     # Clockwork Row
     p('bin1',C,-21.1,59.4);p('bin',C,-31.2,59.1,S_);p('map',C,-26,59.2,S_)
     p('safety',C,-19.9,59.3,S_);p('clock',C,-11,51.6,N);p('water',C,-12.5,51.7,N)
@@ -118,10 +124,10 @@ def small_():
     p('map',M,15.7,12.4,N);p('tree',M,18.6,13.6)
     # Showground
     p('bin',G,21.2,12.6,N);p('safety',G,29.7,15.5,N);p('bin',G,38.9,20.6,W_)
-    p('bench',G,38.9,12.4,W_);p('bin1',G,38.9,10.6,W_);p('bench',G,33,20.4,S_);p('planter',G,36,20.4);p('tree',G,28.2,21.4)
-    p('bin',G,25.2,31.2,W_);p('map',G,20.2,32.2,N);p('clock',G,18.6,41.6);p('tree',G,17.4,33.6);p('lamp',G,24.9,34.4);p('bin1',G,17.4,23.6);p('lamp',G,24.9,37)
+    p('bench',G,38.9,12.4,W_);p('bin1',G,38.9,10.6,W_);p('bench',G,33,20.8,S_);p('planter',G,36,20.8);p('tree',G,28.2,21.4)
+    p('bin',G,25.5,32.4,W_);p('map',G,20.2,32.2,N);p('clock',G,18.6,41.6);p('tree',G,17.4,33.6);p('lamp',G,24.9,34.4);p('bin1',G,17.4,23.6);p('lamp',G,24.9,37)
     p('water',G,24.9,40.6,W_);p('bin',G,24.6,43.6,S_)
-    p('cartbay',G,23.4,46.4,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35);p('perch',G,16.8,36);p('perch',G,16.8,37.6);p('safety',G,25.4,38.8,W_)
+    p('cartbay',G,37.6,38.6,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35);p('perch',G,16.8,36);p('perch',G,16.8,37.6);p('safety',G,25.4,38.8,W_)
     p('bin',G,33.4,53)
     p('bench',G,29,55.1,S_);p('bench',G,36,55.1,S_);p('lamp',G,32.4,55.2);p('map',G,37.4,52.9)
     p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-30.3,20.9,E_);p('safety',M,-30.3,22.6,E_);p('water',G,25.1,22.8,W_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,24.4,14.2)
@@ -129,7 +135,7 @@ def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='1',x=x,y=y,z=z,ang=ang,text=text,**k))
     s('shop','market',-24,4.15,12.2,N,'Sky Canteen')
     s('shop','clock',-30.7,4.3,38.95,0,'Clock Garden');s('shop','clock',-17.5,3.9,52.1,N,'Reed Baths')
-    s('shop','collect',-7.95,4.13,48.72,0,'Vault Cross',w=2.2);s('shop','tide',-7.95,4.13,50.48,N,'The Spring',w=2.2)
+    s('shop','collect',-7.95,4.13,48.46,0,'Vault Cross',w=2.2);s('shop','tide',-7.95,4.13,50.74,N,'The Spring',w=2.2)
     s('shop','collect',9.4,2.95,60.1,N,'Figure Nook')
     s('shop','collect',-2.5,2.95,69.5,-pi/2,'Cast Parade')
     s('shop','midway',33,4.3,29.5,N,'Pulse Arcade');s('shop','midway',33,4.3,29.3,0,'Pulse Arcade');s('shop','midway',30.4,3.9,11.6,N,'Pond Baths')
@@ -143,7 +149,7 @@ def people_():
     walk([(round(x,2),round(z,2)) for x,z in ringp],22,11,closed=True)
     walk([(-4.7,82),(-4.7,58),(-7.95,53.8),(-7.95,46.4)],14,12,closed=False)
     walk([(-34,54),(-12,54)],8,14,closed=False)
-    walk([(20,17.2),(37,17.2)],6,15,closed=False)
+    walk([(20,18.85),(37,18.85)],6,15,closed=False)
     g=lambda x,z,ang,kind,seed:groups.append(['1',x,z,ang,kind,seed])
     g(-1,56.4,E_,dict(type='watching',n=5,r=2.6),21);g(9,58.3,S_,'pair',22)
     g(5,82.4,N,'family',25);g(-9,83,N,'friends',26);g(30.5,37.8,S_,dict(type='watching',n=9,r=3.6),27)
@@ -165,5 +171,8 @@ def jobs_():
         what,_,land=name.partition('_')
         note=dict(bin='Change the bags',bin1='Change the bag',water='Clean the fountain',wash='Refill the soap')
         if l=='1' and what in note:job('bin' if what.startswith('bin') else what,'1',x+.95*sin(a),z-.95*cos(a),a+pi,note[what])
+    # One light switch for each land, on the crew side's wall, and the spot to stand at.
+    for land,x,z,a,name in (('market',-38.5,20.25,0,'Canopy Market lights'),('clock',-38.5,38.95,N,'Clockwork Row lights'),('collect',-2.75,77.2,W_,"Collectors' Quarter lights"),('midway',25.65,47.35,W_,'Showground lights')):
+        put('switch',land,'1',x,z,a);job('power','1',x+.7*sin(a),z-.7*cos(a),a+pi,name,land=land)
     j('fix',-30,69.8,N,'Oil the chattering teeth','G');j('fix',-22.2,70.5,N,'Close the exit drape','G')
 tau=2*pi

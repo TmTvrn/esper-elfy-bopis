@@ -69,7 +69,7 @@ function stamp(g,pile,x,y,z,ang=0,sx=1,sy=1){
 export function finishWalls(){
  const mats={solid,glow:lit,glass}; let tris=0, draws=0
  for(const [key,p] of piles){
-   const [land,level]=key.split('|'),group=ctx.group('walls'+level)
+   const [land,level]=key.split('|'),group=ctx.group((level.startsWith('doors')?'':'walls')+level)
    for(const k of ['solid','glow','glass']){const [P,C]=p[k];if(!P.length)continue
      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.computeVertexNormals();g.computeBoundingSphere()
      const m=new T.Mesh(g,mats[k]);m.name='walls_'+land+'_'+k;group.add(m);tris+=P.length/9;draws++
@@ -929,6 +929,10 @@ export function edge({land,level='1',y=0,path,closed=false}){
  }
  return tris
 }
+
+// Other modules may add parts in a land's own shapes. They join the same mesh, so they cost no extra draw.
+export {pal,head,trim,spandrel,crest,cornice}
+export const fit=(key,build,land,level,x,y,z,ang=0,ground=true)=>stamp(part(key,build,ground,false),pal(land).k+'|'+level,x,y,z,ang)
 
 // ------------------------------------------------------------------ review sheet
 export const SHEET={lands:['tide','star','pipe','dig','yard','market','clock','collect','midway','paper','cloud','orchard','crew','under'],kinds:['niche','shop','works','living','relief','plain']}

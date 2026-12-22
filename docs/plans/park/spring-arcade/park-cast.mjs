@@ -1,19 +1,20 @@
 // Cabinet 13 and reviewed sculpts from display-lab/floor/cabinet-casts.js.
-// Static imports keep the private offline viewer limited to the figures on display.
+// Static imports keep the offline page to the figures on display. These are small copies: park/cast-bake.py makes them
+// from the originals listed in park/cast/sources.txt.
 import {Box3, Vector3} from 'three'
 import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
-import mab_milktooth from '../../../../art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb?url&inline'
-import seam_stalker from '../../../../art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/hushlurk/hushlurk_r3_zerocross.glb?url&inline'
-import madam_lining from '../../../../art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/madam_lining/madam_lining.glb?url&inline'
-import frill_gulper from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/frill_gulper/frill_gulper.glb?url&inline'
-import apron_ghoul from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/apron_ghoul/apron_ghoul.glb?url&inline'
-import maw_maiden from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/maw_maiden/maw_maiden.glb?url&inline'
-import ribcage_brute from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ribcage_brute/ribcage_brute.glb?url&inline'
-import jellykeep from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jellykeep/jellykeep.glb?url&inline'
-import dame_clast from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dame_clast/dame_clast.glb?url&inline'
+import mab_milktooth from './park/cast/mab_milktooth.glb?url&inline'
+import seam_stalker from './park/cast/seam_stalker.glb?url&inline'
+import madam_lining from './park/cast/madam_lining.glb?url&inline'
+import frill_gulper from './park/cast/frill_gulper.glb?url&inline'
+import apron_ghoul from './park/cast/apron_ghoul.glb?url&inline'
+import maw_maiden from './park/cast/maw_maiden.glb?url&inline'
+import ribcage_brute from './park/cast/ribcage_brute.glb?url&inline'
+import jellykeep from './park/cast/jellykeep.glb?url&inline'
+import dame_clast from './park/cast/dame_clast.glb?url&inline'
 
-import jelly_gardener from '../../../../art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jelly_gardener/jelly_gardener.glb?url&inline'
-import spout_tortoise from '../../../../art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb?url&inline'
+import jelly_gardener from './park/cast/jelly_gardener.glb?url&inline'
+import spout_tortoise from './park/cast/spout_tortoise.glb?url&inline'
 
 const models={jelly_gardener, spout_tortoise, mab_milktooth, seam_stalker, madam_lining, frill_gulper, apron_ghoul, maw_maiden, ribcage_brute, jellykeep, dame_clast}
 

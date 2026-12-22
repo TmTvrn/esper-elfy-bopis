@@ -2517,7 +2517,7 @@ function scenic(){
 
  choir()
  paperHouses()
- for(let [l,x,z,k] of D.clearings){
+ if(!ctx.P.streets)for(let [l,x,z,k] of D.clearings){      // the new streets carry their own signs
    group('details'+l)
    const y=D.levels[l]+.067
    put('band',x,y,z,1.83,1.83,.89,C[6],tau/4)

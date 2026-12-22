@@ -131,6 +131,9 @@ const SHOTS={
  bin:[.55,k=>{k.noise({f:800,q:1.5,d:.14,g:.45});k.bell(.02,310,.16,.35,0,[1,2.32,3.9]);k.noise({t:.2,type:'lowpass',f:300,d:.12,g:.3})}],
  mop:[1.2,k=>{for(const [t,a,b] of [[0,500,1800],[.52,1900,600]]){k.noise({t,f:a,f2:b,q:1.3,a:.2,d:.3,g:.4});k.noise({t:t+.05,type:'highpass',f:4000,a:.2,d:.25,g:.07})}}],
  wind:[1.65,k=>{let t=0;for(let i=0;i<16;i++){k.noise({t,f:1500+i*60,q:8,a:.002,d:.025,g:.35});t+=.11-i*.0042}k.tone({t,f:300,f2:900,type:'triangle',a:.02,d:.25,g:.12,lp:2000})}],
+ // the evening show: a deep thump, a rush of air and a long crackle
+ burst:[2.8,k=>{k.tone({f:86,f2:38,d:.5,g:.7});k.noise({type:'lowpass',f:420,f2:120,d:.6,g:.8});k.noise({t:.02,type:'highpass',f:2600,d:.12,g:.12});for(let i=0;i<34;i++)k.noise({t:.35+i*.055+k.r(0,.04),type:'highpass',f:k.r(2600,5200),a:.001,d:.02,g:.16*(1-i/36),pan:k.r(-.8,.8)})}],
+ shell:[1.3,k=>{k.noise({f:500,f2:1500,q:4,a:.12,hold:.5,d:.6,g:.2});k.tone({f:900,f2:1700,a:.15,hold:.4,d:.6,g:.035})}],
  // sounds that belong to a place
  spring:[5,k=>{k.bed(4,{type:'bandpass',f:1300,q:.8,g:.14,swell:.25,wave:7});k.bed(4,{f:380,g:.16,brown:true});k.every(4,.05,.22,t=>k.tone({t,f:k.r(380,900),f2:k.r(900,1900),d:k.r(.03,.09),g:k.r(.03,.11)}))},true],
  train:[5,k=>{k.bed(4,{f:210,g:.55,brown:true});k.bed(4,{type:'bandpass',f:520,q:2,g:.1,swell:.5,wave:9});k.hum(4,92,.09);k.hum(4,138.5,.05);k.hum(4,277,.015)},true],
@@ -144,7 +147,7 @@ const SHOTS={
 // footsteps by floor
 const STEPS={stone:[900,2,.05,.5,2600],wood:[420,5,.07,.6,0],metal:[1500,9,.11,.4,2900],gravel:[2300,.9,.09,.45,900],soft:[300,.8,.06,.5,0],rubber:[520,1.5,.05,.55,0],wet:[1100,1.4,.13,.5,4200]}
 for(const [m,[f,q,d,g,ring]] of Object.entries(STEPS))SHOTS['step_'+m]=[.3,k=>{k.noise({f,q,a:.004,d,g});k.tone({f:110,f2:70,d:.06,g:.22});if(ring)m==='metal'?k.bell(.005,ring*.4,.05,.14,0,[1,2.7]):k.noise({t:.03,type:'highpass',f:ring,a:.01,d:d*.9,g:g*.25})}]
-export const CUES=['scan','wrong','picked','tote','bell','order','late','done','bin','mop','wind']
+export const CUES=['scan','wrong','picked','tote','bell','order','late','done','bin','mop','wind','shell','burst']
 export const BED_NAMES=Object.keys(BEDS).filter(n=>n!=='murmur')
 const FLOOR_OF={tide:'stone',star:'stone',pipe:'metal',dig:'gravel',yard:'metal',market:'stone',clock:'wood',collect:'stone',midway:'wood',paper:'wood',cloud:'soft',orchard:'gravel',crew:'rubber',under:'rubber',out:'gravel',quiet:'soft',stage:'soft'}
 // which sound each room has; rooms not listed take their plan colour (CREW, WORK ...), else the street around them
@@ -349,5 +352,5 @@ export function wire(btn,range){
  if(range){range.value=vol;range.hidden=true;range.addEventListener('input',()=>volume(+range.value))}
 }
 export function sound(state){if(on&&eng)eng.update(state)}
-export function cue(name){const ok=!!(on&&eng&&CUES.includes(name));if(ok)eng.shot(name,.9);return ok} // false when the park is silent
+export function cue(name,loud=.9){const ok=!!(on&&eng&&CUES.includes(name));if(ok)eng.shot(name,loud);return ok} // false when the park is silent
 export function source(id,x,y,z){travel[id]=[x,y,z];eng?.source(id,x,y,z)}

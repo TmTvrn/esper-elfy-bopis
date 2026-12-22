@@ -151,7 +151,7 @@ def small(strict=False):
     faults=[]
     for l in '012':
         slab=plate(l).buffer(.02);if_solid=[(q['k']+' '+q['tag'],B(q['b'])) for q in solids if q['l']==l and q['solid']]
-        placed=[(p,foot(p)) for p in props if p[1]==l]
+        placed=[(p,foot(p)) for p in props if p[1]==l and p[5]>=0]          # things set below the floor finish stand outdoors
         placed=[(p,g) for p,g in placed if g]
         for p,g in placed:
             if g.difference(slab).area>.02:faults.append(('off the floor',p))

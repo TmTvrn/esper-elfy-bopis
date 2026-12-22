@@ -7,6 +7,7 @@
 //   HOURS                 the named times the page offers
 import * as T from 'three'
 import {waterSky} from './water.mjs'
+import {airSky} from './air.mjs'
 
 export const HOURS={dawn:6.3,morning:9,day:14.5,golden:17.9,dusk:19.25,night:22}
 /** Lamps, windows and pools are out from here on. */
@@ -15,7 +16,7 @@ export const isNight=h=>h>=19.05||h<5.9
 // top, high, low, rim: the sky at 70, 32, 12 and 2 degrees. key: the sun or moon and its strength. amb: light from above,
 // from below, strength. relit: how much the far peaks answer to the real sun. n: how much of the night paint is on.
 const NIGHT={n:1,stars:1,planet:1,top:'#0a0d2e',high:'#161a4c',low:'#2c2a70',rim:'#51428e',halo:'#9fc4ff',haloK:.2,cloud:'#3a3a72',under:'#241f4e',peak:'#2b2b62',mist:'#2f2c6c',haze:.34,relit:.5,
- key:'#a9d4ee',keyK:.62,amb:['#5e70b8','#241a3c',.4],fog:['#1a1a44',70,300],indoor:[1.25,1.1,1.5],lamp:1.05,shine:.85,glow:.9,air:[.011,.0006,.03,.003],out:1,shade:.85,paint:[.24,.27,.46],side:.34}
+ key:'#a9d4ee',keyK:.62,amb:['#5e70b8','#241a3c',.4],fog:['#1a1a44',70,300],indoor:[1.25,1.1,1.5],lamp:1.05,shine:.85,glow:.9,air:[.0066,.0006,.03,.003],out:1,shade:.85,paint:[.24,.27,.46],side:.34}
 const TABLE=[
  {h:0,...NIGHT},{h:4.7,...NIGHT},
  {h:6.3,n:.3,stars:.12,planet:.5,top:'#4656b0',high:'#9a94e0',low:'#f6aebf',rim:'#ffdcae',halo:'#ffd3a0',haloK:.9,cloud:'#ffd9cf',under:'#b79fe0',peak:'#b7a0d8',mist:'#f0b4c4',haze:.36,relit:.8,
@@ -29,7 +30,7 @@ const TABLE=[
  {h:17.9,n:.06,stars:0,planet:.42,top:'#4a50b8',high:'#9d8fe0',low:'#ffb896',rim:'#ffdf93',halo:'#ffc46a',haloK:1,cloud:'#ffe0b8',under:'#d79ac8',peak:'#f0b8b8',mist:'#ffbe96',haze:.28,relit:.85,
   key:'#ffb866',keyK:2.1,amb:['#d6c6ff','#c67c86',1.4],fog:['#e8b4a4',105,330],indoor:[.67,.6,.8],lamp:1,shine:1,glow:.78,air:[.0075,.0022,.03,.0028],out:.6,shade:1,paint:[1,.78,.74],side:.8},
  {h:19.25,n:.35,stars:.25,planet:.85,top:'#2a2674',high:'#7a4cc0',low:'#e8729e',rim:'#ffac78',halo:'#ff9a5c',haloK:1,cloud:'#f59ac0',under:'#7450b0',peak:'#8a64b4',mist:'#a85ca8',haze:.4,relit:.9,
-  key:'#ff9c78',keyK:.85,amb:['#a98ff0','#6e4276',1.02],fog:['#8c5ca4',95,310],indoor:[.82,.73,.98],lamp:1.02,shine:.95,glow:.86,air:[.0095,.0014,.03,.003],out:.95,shade:1,paint:[.6,.45,.7],side:.5},
+  key:'#ff9c78',keyK:.85,amb:['#a98ff0','#6e4276',1.02],fog:['#8c5ca4',95,310],indoor:[.82,.73,.98],lamp:1.02,shine:.95,glow:.86,air:[.0074,.0014,.03,.003],out:.95,shade:1,paint:[.6,.45,.7],side:.5},
  {h:20.5,...NIGHT},{h:24,...NIGHT}
 ]
 for(const k of TABLE)for(const [n,v] of Object.entries(k)){
@@ -127,7 +128,7 @@ void main(){
 }
 export function setSky(day,{sun,sky,world}){
  for(const [k,n] of [['uTop','top'],['uHigh','high'],['uLow','low'],['uRim','rim'],['uHalo','halo'],['uCloud','cloud'],['uUnder','under'],['uPeak','peak'],['uMist','mist'],['uKey','key']])u[k].value.copy(day[n])
- waterSky(day.low);u.uHaloK.value=day.haloK;u.uHaze.value=day.haze;u.uStars.value=day.stars;u.uPlanet.value=day.planet;u.uRelit.value=day.relit;u.uDisc.value.copy(day.night&&(day.hour<5.6||day.hour>19.9)?day.light:day.disc)
+ waterSky(day.low);airSky(day.key,.5*day.keyK/1.78+.2*day.amb[2]/1.93);u.uHaloK.value=day.haloK;u.uHaze.value=day.haze;u.uStars.value=day.stars;u.uPlanet.value=day.planet;u.uRelit.value=day.relit;u.uDisc.value.copy(day.night&&(day.hour<5.6||day.hour>19.9)?day.light:day.disc)
  sun.color.copy(day.key);sun.intensity=day.keyK;sun.position.copy(day.light).multiplyScalar(190)
  sky.color.copy(day.amb[0]);sky.groundColor.copy(day.amb[1]);sky.intensity=day.amb[2]
  const far=day.fog[0];(world.background??=new T.Color()).copy(far);world.fog??=new T.Fog(far,1,2);world.fog.color.copy(far);world.fog.near=day.fog[1];world.fog.far=day.fog[2]

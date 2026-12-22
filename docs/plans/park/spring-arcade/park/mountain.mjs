@@ -1,0 +1,197 @@
+// The mountain the store grew inside: one terraced strata mesh, with the kit's crags, vines and planting set into it.
+// Coordinates are park metres. Heights are absolute, so the rock bands run unbroken from peak to peak and across the roof.
+import * as T from 'three'
+import {ctx} from '../model.mjs'
+import {solid,place,mix,clamp,PI,tau,sin,cos} from './kit.mjs'
+import {OUT} from './props-out.mjs'
+
+const ROOF=19.67, GROUND=-.35, DIP=.11
+const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
+const noise=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,s=u*u*(3-2*u),t=v*v*(3-2*v)
+ return (hash(i,j)*(1-s)+hash(i+1,j)*s)*(1-t)+(hash(i,j+1)*(1-s)+hash(i+1,j+1)*s)*t}
+
+// Each feature is a ridge from (x0,z0) to (x1,z1): crest heights h0 to h1, half widths w0 to w1, standing on `floor`.
+const F=[]
+const ridge=(x0,z0,x1,z1,h0,h1,w0,w1=w0,floor=0)=>F.push({x0,z0,x1,z1,h0,h1,w0,w1,floor})
+const peak=(x,z,h,rx,rz,floor=0)=>F.push({x0:x,z0:z,x1:x,z1:z,h0:h,h1:h,w0:rx,w1:rx,kz:rx/rz,floor})
+const spurs=(x,z,h,r,n,turn,floor=0)=>{for(let i=0;i<n;i++){const a=turn+i*tau/n+hash(i,x)*.7,d=r*(.75+hash(i,z)*.4);ridge(x,z,x+cos(a)*d,z+sin(a)*d,h*.86,floor+(h-floor)*.22,r*.32,r*.17,floor)}}
+// The Shoulder, over the south-east corner, falling west.
+peak(31,8,41,13.5,11.5,ROOF);peak(36.5,4,34,8,7);peak(39,9,31,6,6);peak(25,10,35,8,8,ROOF)
+ridge(30,8,14,9,36,30,9.5,8,ROOF);ridge(14,9,0,9,30,27,8,7.5,ROOF);ridge(0,9,-22,7,26.5,24,6.5,5.5,ROOF);ridge(-22,7,-38,5,24,22,5.5,4.5,ROOF)
+spurs(31,8,41,13,6,.4,ROOF);spurs(36.5,6,35,9,4,-1.2)
+// The ridge north along the east parapet, through the cutting, to the north-east peak.
+ridge(35,15,39,24,31,27,7,5,ROOF);ridge(39.5,24,39.5,40,27,28,5,4.6,ROOF);ridge(39.5,40,40,53,28,23,4.8,4.5,ROOF);ridge(42,62,46,70,30,34,6,8)
+peak(50,74,43,14,12);peak(45,79,33,8,7);peak(56,70,29,8,8)
+spurs(50,74,43,15,7,.2)
+// The far range: uneven summits joined by low saddles, hiding the service sides from the train.
+peak(37,102,47,22,10);peak(28,100,33,10,8);peak(48,105,35,11,9);peak(14,108,32,19,12);peak(6,104,22,9,7)
+peak(83,28,32,8,17);peak(85,37,27,7,9);peak(79,6,23,6,10);peak(82,80,25,8,12);peak(53,55,14,9,3)
+peak(-65,123,40,24,9);peak(-78,120,28,12,8);peak(-48,120,30,13,8);peak(-55,-3.5,6.5,14,2.8)
+ridge(50,74,37,102,16,18,6,6);ridge(37,102,14,107,20,19,6,6);ridge(83,29,82,80,10,11,6,6);ridge(83,29,78,6,12,9,5,5);ridge(50,74,82,80,13,12,5,5)
+ridge(14,107,-20,112,16,12,7,6);ridge(-20,112,-48,120,11,18,5,7)
+for(const [x,z,h,r] of [[37,102,47,21],[14,108,32,17],[-65,123,40,24],[83,28,35,12],[82,80,25,11]])spurs(x,z,h,r,6,x)
+// Cliffs against the back of the building.
+ridge(-43,84.6,-30,84,13,17,3.4,3.6);ridge(-30,84,-16,84.4,17,11,3.6,2.8);ridge(15,84.4,26,84,11,19,2.8,3.8);ridge(26,84,43,83,19,24,3.8,5)
+
+const inside=(x,z,[a,b,w,d],m=0)=>x>a-m&&x<a+w+m&&z>b-m&&z<b+d+m
+export const SKYLIGHTS=[[26,37,7,10],[27,24,9,9]]
+let rail
+// Highest the rock may stand at a point: clear of the train envelope, platforms, paths and the roof openings.
+function cap(x,z){
+ let c=99
+ rail??=ctx.D.track.filter((_,i)=>i%2===0)
+ for(const [u,v,t] of rail)if(Math.abs(x-u)<4.4&&Math.abs(z-v)<4.4&&Math.hypot(x-u,z-v)<4.4)c=Math.min(c,t-1.7)
+ if(z>54&&z<66&&x<60)c=Math.min(c,11)
+ if(x>40.3&&x<70&&z>11.5&&z<52)c=Math.min(c,z<19||x>44.6?GROUND:17.6+Math.max(0,44-x)*3)
+ return c
+}
+function height(x,z){
+ let h=GROUND,f=0
+ for(const q of F){
+   const dx=q.x1-q.x0,dz=q.z1-q.z0,L=dx*dx+dz*dz,t=L?clamp(((x-q.x0)*dx+(z-q.z0)*dz)/L):0
+   const w=q.w0+(q.w1-q.w0)*t, u=x-q.x0-dx*t, v=(z-q.z0-dz*t)*(q.kz||1)
+   const r=Math.hypot(u,v)/w*(1+.6*(noise(x*.21,z*.21)-.5)+.45*(noise(x*.5+7,z*.5)-.5))
+   if(r>=1)continue
+   const k=.45*Math.pow(1-r*r,.6)+.55*Math.pow(1-r,.75), y=q.floor+(q.h0+(q.h1-q.h0)*t-q.floor)*k
+   if(y>h){h=y;f=k}
+ }
+ if(h>GROUND){
+   h+=(noise(x*.47+9,z*.47)-.5)*4.2*f+(noise(x*.13,z*.13+4)-.5)*3*f
+   // Terraces in the dipping bedding planes: a shallow ledge, then a cliff.
+   const s=4.4, y=h+DIP*x, n=Math.floor(y/s), t=y/s-n
+   h=(n+(t<.5?t*.1:.05+(t-.5)*1.9))*s-DIP*x
+ }
+ return h
+}
+// Moss meadow on the store roof: low rolls, kept off the glass eye, the skylights and the station.
+function meadow(x,z){
+ if(x<-40.3||x>40.3||z<.2||z>55.4)return -99
+ if(Math.hypot(x,z-28)<13.8||SKYLIGHTS.some(r=>inside(x,z,r,.7))||(Math.abs(x)<21.5&&z>49.5))return -99
+ return ROOF+.45+Math.pow(noise(x*.14+3,z*.14),2)*2.6
+}
+// What the rock stands on in one cell: the ground, a roof, or (for the lips that overhang a facade) thin air.
+function base(x,z){
+ if(z<0){if(x>40.3||x<-58)return GROUND;if(x<-40.3)return 11.2
+   return Math.abs(x)<8.6?16.4:17+noise(x*.3,3)*1.3}
+ if(x>40.3&&x<45&&z>11.5&&z<53)return 16.6+noise(z*.3,x*.3)*1.4
+ if(x>-40.3&&x<40.3&&z<82.2){
+   if(z>55.4)return 10.45
+   return ROOF
+ }
+ return GROUND
+}
+const BANDS=[[1.6,OUT.deep],[1.9,'#62408c'],[.6,'#a9647a'],[1.5,'#6e4896'],[.14,OUT.seam],[1.7,OUT.ame],[1.4,'#62408c'],[.75,OUT.sand],[1.3,'#8154a8'],[.3,OUT.sand2],[1.2,OUT.ame]]
+const PERIOD=BANDS.reduce((n,b)=>n+b[0],0)
+const band=y=>{let t=((y%PERIOD)+PERIOD)%PERIOD,lo=y-t;for(const [h,c] of BANDS){if(t<h)return{c,lo,hi:lo+h};t-=h;lo+=h}return{c:OUT.ame,lo,hi:lo+.1}}
+function mesher(){
+ const pos=[],col=[],C=new T.Color()
+ const put=(a,b,c,k)=>{C.set(k);for(const p of [a,b,c]){pos.push(p[0],p[1],-p[2]);col.push(C.r,C.g,C.b)}}
+ // cut a polygon by the plane y' = level, keeping one side
+ const lay=p=>p[1]+DIP*p[0]+(noise(p[0]*.11,p[2]*.11)-.5)*2.4
+ const cut=(P,level,above)=>{const out=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],fa=lay(a)-level,fb=lay(b)-level
+     const ia=above?fa>=0:fa<=0,ib=above?fb>=0:fb<=0
+     if(ia)out.push(a);if(ia!==ib){const t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}return out}
+ const fan=(P,k)=>{for(let i=1;i+1<P.length;i++)put(P[0],P[i],P[i+1],k)}
+ function strata(P,v){
+   let lo=Math.min(...P.map(lay)),hi=Math.max(...P.map(lay))
+   for(let y=lo,n=0;y<hi-1e-3&&n<40;n++){const b=band(y+1e-3),top=Math.min(hi,b.hi)
+     let Q=cut(P,y,true);if(Q.length>2)Q=cut(Q,top,false)
+     if(Q.length>2)fan(Q,b.c===OUT.seam?b.c:v>0?mix(b.c,'#efd2ff',v):mix(b.c,'#1a0f2e',-v))
+     y=top}
+ }
+ function tri(a,b,c,seed){
+   const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2]
+   const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz);if(l<1e-4)return
+   const flat=Math.abs(ny)/l,y=(a[1]+b[1]+c[1])/3,x=(a[0]+b[0]+c[0])/3,z=(a[2]+b[2]+c[2])/3,r=hash(seed,7)
+   if(flat>.8||flat>.6&&noise(x*.19+2,z*.19)>.56){
+     // Ledges: peach where the summits catch the sun, moss everywhere else.
+     const peach=y>33+noise(x*.2,z*.2)*5
+     put(a,b,c,peach?mix(OUT.sand2,OUT.cream,r*.8):y<.6?'#4d8a6a':mix(OUT.moss,OUT.moss2,noise(x*.35,z*.35)*.85+r*.1))
+   }else strata([a,b,c],(r-.5)*.4+nx/l*.12+.03)
+ }
+ function mesh(name){
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals()
+   const m=new T.Mesh(g,solid);m.name=name;m.userData.settled=true;ctx.group('Site').add(m)
+   ctx.rockTris=(ctx.rockTris||0)+pos.length/9;pos.length=col.length=0
+ }
+ return {tri,put,mesh}
+}
+// Grid lines with the building's walls among them, so no cell straddles a wall.
+function lines(a,b,step,fixed){
+ const marks=[a,...fixed,b].sort((p,q)=>p-q),out=[]
+ for(let i=0;i+1<marks.length;i++){const n=Math.max(1,Math.round((marks[i+1]-marks[i])/step));for(let k=0;k<n;k++)out.push(marks[i]+(marks[i+1]-marks[i])*k/n)}
+ out.push(b);return out
+}
+export let rockTop
+export function mountain(){
+ const xs=lines(-92,98,2.3,[-58,-40.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2])
+ const fixedX=new Set([-58,-40.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2])
+ const V=xs.map((x,i)=>zs.map((z,j)=>{
+   const u=fixedX.has(x)?x:x+(hash(i,j)-.5)*1.5, v=fixedZ.has(z)?z:z+(hash(j,i+31)-.5)*1.5
+   const lim=cap(u,v)
+   return {x:u,z:v,rock:Math.min(height(u,v),lim),lim}}))
+ const lipZ=(x,z)=>z<0&&x>=-58&&x<=40.3
+ const cells=xs.slice(1).map((_,i)=>zs.slice(1).map((_,j)=>{
+   const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2,B=base(x,z)
+   if(z<-2.6&&x>=-58&&x<=40.3&&!(Math.abs(x)<8.6&&z>-5))return null
+   const q=[V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]]
+   const top=q.map(p=>{
+     let h=p.rock
+     if(B>=ROOF-.1&&z>0)h=Math.max(h,Math.min(meadow(p.x,p.z),p.lim))
+     // The lips keep a broken parapet of rock even where no summit stands behind them.
+     if(lipZ(x,z))h=Math.max(h,Math.abs(p.x)<8.6?18.4:x<-40.3?12.6:19.6+noise(p.x*.33,1)*2.2)
+     if(x>40.3&&x<45&&z>11.5&&z<53)h=Math.max(h,18.6+noise(p.z*.3,2)*2.4)
+     return Math.max(h,B)})
+   const open=SKYLIGHTS.some(r=>inside(x,z,r,.3))||(B===ROOF&&Math.hypot(x,z-28)<13.4)
+   return !open&&Math.max(...top)>B+.3?{B,q,top,hung:B>1&&(z<0||x>40.3)}:null
+ }))
+ const chunk={south:mesher(),east:mesher(),north:mesher(),far:mesher()}
+ cells.forEach((col,i)=>col.forEach((c,j)=>{
+   if(!c)return
+   const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2
+   const m=chunk[z>82?'north':x>45?'far':z<20?'south':'east']
+   const P=c.q.map((p,k)=>[p.x,c.top[k],p.z]),low=c.q.map(p=>[p.x,c.B,p.z]),s=i*97+j
+   if((i+j)%2){m.tri(P[0],P[1],P[2],s);m.tri(P[0],P[2],P[3],s+.5)}else{m.tri(P[0],P[1],P[3],s);m.tri(P[1],P[2],P[3],s+.5)}
+   if(c.hung){m.put(low[0],low[3],low[2],'#3a2760');m.put(low[0],low[2],low[1],'#432a66')}
+   // Close the sides wherever the neighbour does not carry on at the same footing.
+   for(const [di,dj,a,b] of [[0,-1,0,1],[1,0,1,2],[0,1,2,3],[-1,0,3,0]]){
+     const n=cells[i+di]?.[j+dj]
+     if(n&&Math.abs(n.B-c.B)<.05)continue
+     if(c.top[a]-c.B<.05&&c.top[b]-c.B<.05)continue
+     m.tri(P[a],low[a],low[b],s+a);m.tri(P[a],low[b],P[b],s+b)
+   }
+ }))
+ for(const [k,m] of Object.entries(chunk))m.mesh('Mountain · '+k)
+ rockTop=(x,z)=>{let i=xs.findIndex(v=>v>x)-1,j=zs.findIndex(v=>v>z)-1;const c=cells[i]?.[j];return c?c.top.reduce((a,b)=>a+b)/4:null}
+ dress(cells,xs,zs)
+}
+// Kit pieces set on the finished mesh: crags against walls and faces, vines off the lips, life on the ledges.
+function dress(cells,xs,zs){
+ const P=(n,x,y,z,a=0,s=1)=>place(n,'out',x,y,z,a,s)
+ let trees=0,bushes=0
+ cells.forEach((col,i)=>col.forEach((c,j)=>{
+   if(!c)return
+   const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2,y=c.top.reduce((a,b)=>a+b)/4,spread=Math.max(...c.top)-Math.min(...c.top),r=hash(i+5,j+11)
+   if(spread<1.1&&y>.3){
+     const roof=c.B>9&&y<ROOF+4, big=r<(roof?.035:.05)
+     if(big&&trees<85){trees++;P(['otree_a','otree_e','otree_c','otree_b','otree_d'][(i*3+j)%5],x,y-.15,z,r*90,roof?.42+r*4:.6+r*7)}
+     else if(r<.2&&bushes<260){bushes++;P(['shrub_a','shrub_b','tuft','shrub_c','tuft','boulder_c'][(i+j*5)%6],x,y-.08,z,r*40,roof?.8:1.2)}
+     else if(r>.985)P('basalt',x,y-.2,z,r*50,.7)
+   }
+ }))
+ // South lip: vines and hung ledges over the facade.
+ for(let x=-37;x<=39;x+=4.6){const near=Math.abs(x)<8.6;P('vine',x+hash(x,1),near?16.6:17.4,near?-4.4:-2.7,0,.9+hash(x,2)*.6)}
+ for(const [x,y,z,s] of [[-30,17.4,-2.1,1.3],[-17,17.8,-2,1],[17,17.6,-2.1,1.2],[27,18.6,-2.2,1.5],[36,17.9,-2.1,1.3],[-49,11.8,-2,1]])P('ledge',x,y,z,0,s)
+ // East parapet: ledges facing the RAIL side.
+ for(let z=20;z<=50;z+=7.5){P('ledge',44.6,17.6+hash(z,3),z,-PI/2,1.3);P('vine',45.1,17.8,z+2.6,-PI/2,1.4)}
+ // Crags with their lit windows stand proud of the faces: each walks out from inside the rock to where the face is low.
+ const crags=[['crag_l_a',33,6,-PI/2*-1],['crag_xl_b',34,11,PI/2],['crag_m_b',33,2,PI/2],['crag_l_b',49,72,PI/2],['crag_xl_a',50,75,-PI/2],
+   ['crag_xl_a',38,101,0],['crag_l_a',15,107,0],['crag_l_b',-62,122,0],['crag_l_b',8,108,PI],['crag_xl_b',83,30,-PI/2],['crag_l_a',83,26,PI/2],['crag_m_a',80,8,-PI/2]]
+ for(const [n,x0,z0,a] of crags){
+   const dx=sin(a),dz=-cos(a);let x=x0,z=z0
+   for(let i=0;i<40&&height(x,z)>(n.includes('xl')?11:n.includes('_l_')?8:5);i++){x+=dx*.7;z+=dz*.7}
+   if(Math.min(height(x,z),cap(x,z))>-1&&cap(x+dx*3,z+dz*3)>12)P(n,x,-.3,z,a)
+ }
+ for(const [n,x,z,a,s] of [['crag_m_b',-71.9,43,-PI/2,1],['crag_s_a',-71.6,49,-PI/2,1.2],['crag_m_a',-71.9,54,-PI/2,1.05],
+   ['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9],['crag_l_a',23,85.4,PI,.95],['crag_xl_a',35,85.6,PI,.9]])P(n,x,-.3,z,a,s)
+}

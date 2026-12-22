@@ -116,7 +116,7 @@ function plate(fr,str,u,h,v,w,hh,bg=NAVY,fg=WARM,shape=null,double=false){
 }
 const badge=(fr,s,u,h,v,size,double=false)=>plate(fr,String(s.n),u,h,v,size,size,NAVY,s.c,s.shape,double)
 // ---- Boundary of the Underway floors -----------------------------------------------------------------------------
-const FL=D.floors.B
+const FL=ctx.P.streets?ctx.P.floors.B:D.floors.B
 const inFl=(x,z)=>FL.some(([a,b,w,d])=>x>=a-1e-6&&x<=a+w+1e-6&&z>=b-1e-6&&z<=b+d+1e-6)
 function edges(){
  const raw=[]
@@ -186,7 +186,7 @@ function walls(){
  }
 }
 // ---- Floors: tugger lane, walking lane, kerbs, bollards, sector stripes and thresholds ---------------------------
-const CURBS=[[-35.5,35.5,54.8,55.2],[-35.5,35.5,51.45,51.8],[-70,-48.7,27.05,27.75],[-41.6,-41.4,16.4,35.8],[-44.95,-44.78,41.0,51.4]]
+const CURBS=[[-35.5,35.5,54.8,55.2],...(ctx.P.streets?[[-35.5,-10.4,51.45,51.8],[-7.2,19.8,51.45,51.8],[23,35.5,51.45,51.8]]:[[-35.5,35.5,51.45,51.8]]),[-70,-48.7,27.05,27.75],[-41.6,-41.4,16.4,35.8],[-44.95,-44.78,41.0,51.4]]
 const ZEBRA=[[-37.6,-35.6,9,12,'x'],[35.8,37.8,9,12,'x'],[-39.6,-36.6,52.05,54.8,'x'],[11.85,13.85,55.2,57,'z']]
 const hit=(r,x,z,m=0)=>x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m
 // Visible stretches of one side of a lane rectangle: skip where another lane takes the edge.
@@ -631,10 +631,10 @@ function cart(fr,W,Dp,S,k,id){
 // ---- Portals: every stair and lift landing reads as a lit station ---------------------------------------------------
 const PORTALS=[
  ['stair',-37.75,9,'N',3.1,'Stair ST-SW'],['stair',37.75,9,'N',3.1,'Stair ST-SE'],
- ['stair',-37.75,52,'N',3.1,'Stair ST-NW'],['stair',37.75,52,'N',3.1,'Stair ST-NE'],['stair',10.25,71,'S',3.0,'Stair ST-N2'],
+ ['stair',-37.75,52,'N',3.1,'Stair ST-NW'],['stair',37.75,52,'N',3.1,'Stair ST-NE'],['stair',10.25,ctx.P.streets?75:71,'S',3.0,'Stair ST-N2'],
  ['lift',-46.4,16.5,'S',2.5,'Lift WL-W'],['lift',-42.25,40.3,'S',2.9,'Lift OPS0'],['lift',-44.15,47.2,'W',2.9,'Lift OPS1'],
  ['lift',-36.6,13,'S',2.4,'Lift DW-SW'],['lift',-33.4,13,'S',2.7,'Lift FL-SW'],['lift',33.4,12,'S',2.7,'Lift FL-SE'],
- ['lift',-12.1,48,'S',2.7,'Lift FL-NW'],['lift',18.1,48,'S',2.7,'Lift FL-NE'],['lift',10.1,63,'S',2.7,'Lift FL-N'],
+ ['lift',-12.1,48,'S',2.7,'Lift FL-NW'],['lift',18.1,48,'S',2.7,'Lift FL-NE'],['lift',...(ctx.P.streets?[6.4,78.2]:[10.1,63]),'S',2.7,'Lift FL-N'],
  ['lift',-50.1,56.2,'S',2.7,'Lift FL-DK0'],['lift',-46.3,56.2,'S',2.7,'Lift FL-DK1'],['lift',-61.3,31,'S',2.7,'Lift CREW']
 ]
 function portal([kind,x,z,face,w,label]){
@@ -692,7 +692,7 @@ function gate([axis,x,z,len,before,after,sb,sa,pillars]){
 }
 // ---- "You are here" boards: the Underway in sector colours, red pin, pipe colour key --------------------------------
 const MX=-15,MZ=41
-const MAPR=D.floors.B.slice().sort((a,b)=>b[2]*b[3]-a[2]*a[3])
+const MAPR=FL.slice().sort((a,b)=>b[2]*b[3]-a[2]*a[3])
 function board(x,z,face,hx,hz,big=false){
  const fr=F(x,z,face),sc=(big?1.5:1)*.0158,S=sec(hx,hz),k=big?1.5:1
  const m=(px,pz)=>[(px-MX)*sc,1.95+.0*k+(pz-MZ)*sc]
@@ -1640,7 +1640,7 @@ function props(){
  grp('shellB')
  const [i0,i1,j0,j1]=SOUTH_ISLAND
  // island: planters, benches that face the walking lane, a tote staging pad, a fire cabinet
- for(const [x,h] of [[-14,0],[14,1],[-1,2]]){bx(x-.8,x+.8,13.0,14.4,.24,.7,'#6a4c3a');plant(x,Y0+.7,13.7,.65,h)}
+ for(const [x,h] of [[-14,0],[14,1],[-1,2]]){bx(x-.8,x+.8,13.0,14.4,.24,.7,'#2b4a5c');bx(x-.88,x+.88,12.92,14.48,.62,.74,'#ffb845');bx(x-.7,x+.7,13.1,14.3,.7,.77,'#3a2c33');plant(x,Y0+.7,13.7,.65,h)}
  for(const x of [-7.5,8.5]){bench(x-1.1,x+1.1,14.6,15.2,TIDE,true)}
  // a lunch left on the island bench, with a tooth-shaped cookie
  bx(-7.2,-6.8,14.8,15.1,.3,.36,'#f2d6a2');ctx.put('spire',-7.0,Y0+.45,14.95,.09,.16,.09,'#ffffff')
@@ -1654,7 +1654,7 @@ function props(){
  grp('shellB')
  // north lounge row: benches, planters and a water cooler between the lift islands
  for(const x of [-28,-2,6,21,31])bench(x-1.1,x+1.1,47.3,47.9,WORKS,false)
- for(const [x,h] of [[-22,1],[-6,2],[13,0],[27,1]]){bx(x-.6,x+.6,48.2,49.0,0,.55,'#6a4c3a');plant(x,Y0+.55,48.6,.6,h)}
+ for(const [x,h] of [[-22,1],[-6,2],[13,0],[27,1]]){bx(x-.6,x+.6,48.2,49.0,0,.55,'#2b4a5c');bx(x-.67,x+.67,48.13,49.07,.48,.59,'#ffb845');bx(x-.52,x+.52,48.28,48.92,.55,.62,'#3a2c33');plant(x,Y0+.55,48.6,.6,h)}
  // plaza: sector compass rose and sign tree at the heart of the Underway
  const [cx,cz]=[-31.2,35.3]
  ctx.put('post',cx,Y0+L0+.01,cz,2.2,.02,2.2,'#2a3350');ctx.put('post',cx,Y0+L0+.03,cz,2.05,.02,2.05,CREAM)

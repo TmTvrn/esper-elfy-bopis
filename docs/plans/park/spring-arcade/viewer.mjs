@@ -36,6 +36,7 @@ import {wireLight,fillField,sunShadow,mood} from './park/light.mjs'
 import {makeLens} from './park/lens.mjs'
 import {tuner} from './park/tune.mjs'
 import {finishWater} from './park/water.mjs'
+import {finale,finaleOn} from './park/finale.mjs'
 import {HOURS,isNight,dayAt,setSky,paintSky,skyTime,hang} from './park/sky.mjs'
 import {buildPower,setPower,tickPower,powerAt,regionAt,powerKeys,power} from './park/power.mjs'
 import {night as streetNight} from './park/surfaces.mjs'
@@ -531,4 +532,4 @@ function setHour(h){
  if(turn)return lighting()
  day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
 }
-window.study={work,hour:h=>h==null?hour:(setHour(h),hour),lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}

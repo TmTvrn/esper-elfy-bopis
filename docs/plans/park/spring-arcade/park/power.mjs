@@ -79,5 +79,7 @@ function write(){
  power.uPowerOn.value=low<.995?1:0;texture.needsUpdate=true
 }
 export function powerAt(l,x,z){const cx=Math.floor(x-X0),cz=Math.floor(z-Z0);return cx<0||cz<0||cx>=NX||cz>=NZ?1:level[slot(l)][cx+cz*NX]}
+/** The land a spot lies in ('market', 'out') and whether it is inside a room of that land. */
+export function landAt(l,x,z){const cx=Math.floor(x-X0),cz=Math.floor(z-Z0);if(cx<0||cz<0||cx>=NX||cz>=NZ)return {land:'out',room:false};const i=region[slot(l)][cx+cz*NX],land=i?(names[i]==='spring'?'tide':parent[i].replace(/[012BG]$/,'')):'out';return {land:land==='spring'?'tide':land,room:parent[i]!==names[i]}}
 /** The land or room a spot belongs to. */
 export function regionAt(l,x,z){const cx=Math.floor(x-X0),cz=Math.floor(z-Z0);return cx<0||cz<0||cx>=NX||cz>=NZ?'out':names[region[slot(l)][cx+cz*NX]]}

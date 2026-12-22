@@ -13,7 +13,7 @@ const field=new T.Data3DTexture(new Uint16Array(N*4),NX,NZ,NY)
 Object.assign(field,{format:T.RGBAFormat,type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,wrapR:T.ClampToEdgeWrapping,unpackAlignment:1})
 // Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.
 // shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
-export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()}}
+export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()},uPkFlash:{value:new T.Color(0,0,0)}}
 export const FIELD={min:new T.Vector3(X0,Y0,Z0),size:new T.Vector3(NX,NY*DY,NZ)}
 
 // ---------------------------------------------------------------- shader patches, before anything compiles
@@ -21,7 +21,7 @@ const C=T.ShaderChunk
 C.common+=`
 #if defined(PARK_FIELD)||defined(PARK_GLOW)
 uniform highp sampler3D uPkField;
-uniform float uPkLamp,uPkShine,uPkOut;uniform vec3 uPkIndoor;
+uniform float uPkLamp,uPkShine,uPkOut;uniform vec3 uPkIndoor,uPkFlash;
 vec4 pkField(vec3 p){return texture(uPkField,(vec3(p.x,-p.z,p.y)-vec3(${X0}.,${Z0}.,${Y0}))/vec3(${NX}.,${NZ}.,${(NY*DY).toFixed(1)}));}
 #endif
 #if defined(PARK_GLOW)
@@ -37,7 +37,7 @@ C.lights_fragment_begin=C.lights_fragment_begin
 	vec3 pkPos=cameraPosition+geometryPosition*pkTurn,pkNor=geometryNormal*pkTurn;
 	vec4 pk=pkField(pkPos+pkNor*.8);
 	pk.rgb*=mix(1.,uPkOut,pk.a);                                  // a lamp hardly shows in full daylight
-	irradiance=irradiance*mix(uPkIndoor,vec3(1.),pk.a)+pk.rgb*uPkLamp;
+	irradiance=irradiance*mix(uPkIndoor,vec3(1.),pk.a)+pk.rgb*uPkLamp+uPkFlash*(pk.a*2.4);
 	#endif
 	#if NUM_LIGHT_PROBE_GRIDS > 0`)
  .replace('vec3 clearcoatRadiance = vec3( 0.0 );',`vec3 clearcoatRadiance = vec3( 0.0 );
@@ -68,7 +68,7 @@ C.opaque_fragment=`
 #if defined(PARK_GLOW)
 {vec4 pk=pkField(pkW);float pkHot=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
 vec3 pkN=normalize(cross(dFdx(pkW),dFdy(pkW)));
-vec3 pkPaint=uPkPaint*(1.-.3*uPkSun.w)+uPkSunC*(max(dot(pkN,uPkSun.xyz),0.)*uPkSun.w)+pk.rgb*uPkLamp*.2;
+vec3 pkPaint=uPkPaint*(1.-.3*uPkSun.w)+uPkSunC*(max(dot(pkN,uPkSun.xyz),0.)*uPkSun.w)+pk.rgb*uPkLamp*.2+uPkFlash;
 outgoingLight*=mix(vec3(1.),min(pkPaint,vec3(1.35)),pk.a*(1.-.8*smoothstep(.86,1.,pkHot)));}
 {float pkTop=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));float pkSat=1.-min(outgoingLight.r,min(outgoingLight.g,outgoingLight.b))/max(pkTop,1e-3);outgoingLight*=1.+uPkGlow*smoothstep(.35,.95,pkTop)*smoothstep(.1,.5,pkSat);}
 #endif

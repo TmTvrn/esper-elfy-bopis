@@ -543,6 +543,10 @@ function merged(list,names){
  return geo
 }
 // Call once, after every sign() and maps(). Returns what it built, for the budget sheet.
+// Fills the blank panel a prop carries. p is the panel the prop exports; draw(g,W,H,letters) paints it.
+export function board({key,level,x,y,z,ang=0,p,s=[1,1,1],bg='#1b2a3c',px=200,draw}){
+ face(level,tex('board|'+key,p.w*px,p.h*px,bg,(g,W,H)=>draw(g,W,H,letters)),x,y,z,ang,p.x*s[0],p.y*s[1],p.z*s[2]-.006,p.w*s[0],p.h*s[1])
+}
 export function finishSigns(){
  const pages=pack(),buckets=new Map(),put=(level,mat,g)=>{const k=level+'|'+mat;if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(g)}
  for(const {level,name,x,y,z,a} of parts){

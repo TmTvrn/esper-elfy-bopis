@@ -1,0 +1,12 @@
+Originals of the small copies in this folder (written by ../cast-bake.py)
+mab_milktooth art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/mab-milktooth/mab_milktooth_r3_zerocross.glb
+seam_stalker art-source/shelf-atlas/display-lab/studies/neon/round-3/hero-zero-crossing-fix/hushlurk/hushlurk_r3_zerocross.glb
+madam_lining art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/madam_lining/madam_lining.glb
+frill_gulper art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/frill_gulper/frill_gulper.glb
+apron_ghoul art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/apron_ghoul/apron_ghoul.glb
+maw_maiden art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/maw_maiden/maw_maiden.glb
+ribcage_brute art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/ribcage_brute/ribcage_brute.glb
+jellykeep art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jellykeep/jellykeep.glb
+dame_clast art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/dame_clast/dame_clast.glb
+jelly_gardener art-source/shelf-atlas/display-lab/studies/neon/vendor-art/sculpts/jelly_gardener/jelly_gardener.glb
+spout_tortoise art-source/shelf-atlas/display-lab/studies/neon/batch-3/polish/spout-tortoise/spout_tortoise_b3_v2.glb

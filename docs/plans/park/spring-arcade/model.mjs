@@ -102,23 +102,6 @@ export function railClear(x,y,z,r){
    if(Math.hypot(x-u,z-v)<2.75+r&&y-r<t+4.6&&y+r>t-1.4)return false
  return true
 }
-// Low strata ridges join the peaks; the rail cuts through them as a railway cutting rather than dodging round.
-function saddles(){
- const {put}=ctx, T_=D.terrain
- for(const [a,b,top] of [[0,6,10],[0,1,15],[1,2,20],[3,5,9],[0,5,12]]){
-    const [x0,z0,,,h0]=T_[a],[x1,z1,,,h1]=T_[b], n=Math.ceil(Math.hypot(x1-x0,z1-z0)/2.2)
-    for(let k=0;k<=n;k++){
-       const s=k/n, x=x0+(x1-x0)*s, z=z0+(z1-z0)*s, crest=Math.min(top,Math.min(h0,h1)*.6)*(.75+.25*Math.sin(Math.PI*s))
-       for(let j=0;j<4;j++){
-          const y=crest*(j+.5)/4, wide=(7-j*1.4)*(1+.25*rnd(k*7+j))
-          if(!railClear(x,y,z,wide*.6))continue
-          put('box',x,y,z,wide,crest/4*(j===2?.7:1.05),wide*.8,['#353651','#50426d','#614d77','#7f6685'][j],DIP,Math.atan2(z1-z0,x1-x0)+rnd(k+j)*.4,0)
-          if(j===1)put('box',x,y+crest/8,z,wide*1.12,crest/20,wide*.9,'#241d38',DIP,Math.atan2(z1-z0,x1-x0))
-       }
-       if(k%3===0&&railClear(x,crest+1,z,1))plant(x+2*rnd(k),crest,z,.7,1)
-    }
- }
-}
 export function site(){
  const {put,box,pad,beam,tube,sign,group}=ctx
  group('Site')
@@ -132,25 +115,7 @@ export function site(){
  plate(-166.5,136.5,-85,143,-.75,1.2,'#377573')
  plate(-152,108,-62,98,-.32,.44,'#559386')
  for(const [x,z,w,d] of basinCut)pad([x,z,w,d],-2.3,.2,'#1f5566')
- // One landform: every tier and saddle shares the same strata dip, so the bands read through the whole range.
- // Recessed tiers under projecting ledges give shadowed overhangs; detail runs big, medium and small.
- for(let [i,[x,z,w,d,h]] of D.terrain.entries()){
-    for(let j=0;j<9;j++){
-        let f=(1-j*.09)*(j%3===1?.88:1)
-        const y=h*(j+.5)/9-.36, band=['#353651','#50426d','#614d77','#7f6685','#947e98'][Math.floor(j/2)]
-        put('flute',x+w*.03*sin(j),y,z+d*.03*cos(j),w*f,h*(j%3===2?.1:.15),d*f,band,DIP,.04*j,0)
-        if(j%3===2)put('flute',x,y-h*.06,z,w*f*1.02,h*.025,d*f*1.02,'#241d38',DIP)
-        const n=j<3?11:j<6?8:6
-        for(let a=0;a<n;a++){
-            let t=a*tau/n+j*.37+i, size=a%5===0?.5:a%2?.17:.3, r=f*(.62+size*.4)
-            if(i<6&&j<7&&a%3===1)plant(x+w*f*.8*cos(t),h*(j+.45)/9,z+d*f*.78*sin(t),(.5+.09*(7-j))*(1-j*.05),i%2)
-            const m=Math.min(w,d), px=x+w*r*cos(t), pz=z+d*r*sin(t)
-            if(size<.2)put('stone',px,y+h*.04,pz,m*size,h*.05,m*size*.8,j>6?'#eab98d':'#8a76a0',DIP,t,0)
-            else put('box',px,y,pz,m*size*1.5,h*(size>.4?.07:.045),m*size*.6,j>6?'#eab98d':size>.4?'#5d4a78':'#75618b',DIP,t+Math.PI/2,0)
-        }
-    }
- }
- saddles()
+ // The near peaks, saddles and roof crest are one strata mesh now (park/mountain.mjs, drawn from park/land-out.mjs).
  for(let i=0;i<76;i++){
    let t=tau*i/76, h=18+13*sin(7*t)+9*cos(13*t)
    put('spire',193*cos(t),h/2-4,30+165*sin(t),27,h+3,25,'#536285')
@@ -159,7 +124,7 @@ export function site(){
     const x=107+9*sin(i*2.1)+5*cos(i*.31),z=115-i*1.15
     plant(x,0,z,1.7+sin(i),i%3)
     // A low shore plant at the boarding lookout keeps the two ramps visible.
-    if(i<42&&-137+i*2.3>-112)plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:2+.7*cos(i),i%2)
+    if(i<42&&-137+i*2.3>-112&&!(P.streets&&Math.abs(-137+i*2.3+71)<16))plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:2+.7*cos(i),i%2)
  }
  for(const [k,[x,X,z,Z]] of Object.entries(D.site)){
     if(k==='Basin')continue // open water, not paving
@@ -173,6 +138,7 @@ export function site(){
     }
  }
  for(const [k,[x,X,z,Z]] of Object.entries(D.stalls)){
+   if(P.streets&&/^(Bay|Hold|Berth)/.test(k))continue // dock.mjs paints its own bays
    pad([x+.1,z+.1,X-x-.2,Z-z-.2],0,.055,k.startsWith('Bay')?'#b98993':'#8b92a4')
    if(k[0]==='B'||parseInt(k.slice(1))%3===1||['G06','G08','G09'].includes(k))continue
    let a=(x+X)/2,b=(z+Z)/2
@@ -372,10 +338,10 @@ export function structure(){
  box(0,12.4,-.12,13,15,.5,C[1])
  // The portal rings and dimensional marquee are fitted in sky-coach.mjs.
  for(let x=-70;x<36;x+=6){
-   // The dock hall (x -65..-44) runs to z 84, so the rear facade steps back behind it there.
+   // The dock hall (x -70..-44) runs to z 84, so the rear facade steps back behind it there.
    // The Sky Gate opens the upper floor behind the platform; the skin keeps its lower half there.
    const gate=P.streets&&x>=-16&&x<0, hi=x<0&&!gate
-   box(x+3,hi?5:2.85,x>=-64&&x<-44?84.15:81.85,5.85,hi?10:5.7,.2,hi?C[0]:'#286584')
+   box(x+3,hi?5:2.85,x>=-70&&x<-44?84.15:81.85,5.85,hi?10:5.7,.2,hi?C[0]:'#286584')
  }
  group('shell0')
  sign('The sixth berth',0,3.36,8.55,5.8,.91)
@@ -548,16 +514,15 @@ function crewWing(){
  const hue=i=>{i=Math.abs(Math.round(i));return i%3===2?2:i%2}
  // ---- Station: rock at the cores, a colonnade and the entrance court
  group('shell0')
- brow([-70.6,0],[-70.6,9],[-1,0],0,0,2.4,3.4,71)
  brow([-70.6,46],[-70.6,55.6],[-1,0],0,0,2.4,3.4,83)
- for(const z of [10.5,16.5,22.5,28.5,34.5,40.5,45.5]){
+ for(const z of [.4,9.2,14.2,22.5,28.5,34.5,40.5,45.5]){
    box(X-.25,.7,z,.9,1.4,.9,STRATA[1])                       // strata foot, a basalt stub under each column
    box(X-.25,3.4,z,.44,4.0,.44,MIST)
    box(X-.25,5.4,z,.7,.25,.7,NAVY)                           // capital
  }
  box(X-.3,5.3,28,.7,.62,54,NAVY)                             // continuous fascia beam, the datum under the terrace
  box(X-.62,4.98,28,.1,.06,54,ORANGE,0,0,0,true)              // warm soffit line (the 10 %)
- for(const z of [10.5,22.5,34.5,45.5])beam([X,3.7,z],[X-2.9,5.55,z],.1,NAVY)   // raking brackets carry the terrace
+ for(const z of [9.2,22.5,34.5,45.5])beam([X,3.7,z],[X-2.9,5.55,z],.1,NAVY)   // raking brackets carry the terrace
  // Power room (MEP) is screened in Go Away Green louvres so nobody reads it as a front door.
  box(X+.1,2.6,20,.12,5.2,12,GAG[1])
  for(let y=.7;y<4.9;y+=.36)box(X-.06,y,20,.1,.16,11.4,GAG[y*3%2<1?0:2])
@@ -651,8 +616,10 @@ function crewWing(){
  box(-53.2,15.4,29,.28,.2,43,NAVY);box(-48.2,15.4,29,.28,.2,43,NAVY)
  for(let z=9;z<50;z+=5)put('seed',-50.7,15.2,z,.18,.12,.18,SAFE,0,0,0,true)
  for(let i=0;i<7;i++){const z=10+i*6.4,x=-51+1.4*sin(i);put('post',x,12.38,z,1.6,.7,1.6,'#e3d4c2');put('post',x,12.1,z,.2,.2,.2,NAVY);put('dome',x,12.75,z,2.4,.5,2.4,[ORANGE,SAFE,'#4cd6c5'][i%3])}
+ if(!P.streets){
  for(let i=0;i<10;i++){const z=4+i*5,x=-43.5-.7*cos(i);plant(x,12.0,z,.7+.3*sin(i*2),hue(i))}
  for(const x of [-47.6,-45.2])for(let z=10;z<50;z+=10)box(x,12.35,z,2,.4,.7,'#a67c52')   // benches
+ }
  group('shell0')
 }
 
@@ -678,53 +645,53 @@ function liftTower(){
 // stripes are warm. The low inspection zone to the south stays under the train's envelope (the track runs along z 60 at y 12).
 function dockHall(){
  const {put,box,pad,beam,group,sign}=ctx
- const x0=-65,x1=-44,z0=63.5,z1=84,H=12.6
+ const x0=-70,x1=-44,z0=63.5,z1=84,H=12.6
  group('shell0')
  liftTower()
  // Low inspection zone: closed ends under the train's envelope, open to the crew side to the south.
- box(-65.2,4.8,61,.4,9.6,2,GAG[1]);box(-44.2,4.8,61.75,.4,9.6,3.5,GAG[1])
+ box(-70.2,4.8,61.2,.4,9.6,2.4,GAG[1]);box(-44.2,4.8,61.75,.4,9.6,3.5,GAG[1])
  // Walls: west with a cargo mouth (z 72.5 to 82.5, 6.4 tall), north solid, east with a service opening to BACK.
  const wall=(x,za,zb,ya,yb,c=GAG[1],t=.4)=>box(x,(ya+yb)/2,(za+zb)/2,t,yb-ya,zb-za,c)
  // West wall: three roll-up doors for inbound berths 1 (returns, z 62 to 67), 3 (z 71 to 76) and 4 (z 78 to 83), each 4.8 m tall.
- for(const [a,b] of [[67,71],[76,78],[83,z1]])wall(-65.2,a,b,0,H)
- for(const [a,b] of [[z0,67],[71,76],[78,83]])wall(-65.2,a,b,4.8,H)
- wall(-65.2,62,z0,4.8,9.6)
- wall(-44.2,z0,70,0,H);wall(-44.2,78,z1,0,H);wall(-44.2,70,78,4.6,H)
- box((x0+x1)/2-.2,H/2,z1+.2,x1-x0+.8,H,.4,GAG[1])
+ for(const [a,b] of [[67.5,71],[76,78],[83,z1]])wall(-70.2,a,b,0,H)
+ for(const [a,b] of [[z0,67.5],[71,76],[78,83]])wall(-70.2,a,b,4.8,H)
+ wall(-70.2,62.4,z0,4.8,9.6)
+ wall(-44.2,z0,z1,0,H)
+ // North wall with the way out to the waste yard at x -60.4 to -57.6.
+ for(const [a,b,y] of [[x0-.6,-60.4,0],[-57.6,x1+.2,0],[-60.4,-57.6,3]])box((a+b)/2,(H+y)/2,z1+.2,b-a,H-y,.4,GAG[1])
  // High south wall of the hall above the low zone: glazed band under the eave, so the train sees light and not a blank wall.
  glass([x0,z0-.1,x1-x0,.2],10.1,2.5,'shell0');group('shell0')
  for(let x=x0;x<=x1+.01;x+=3.5)box(x,11.35,z0,.26,2.7,.3,GAG[0])
  // Pilasters and bands give the ribbed rhythm (§9): deep piers, three horizontal courses, a lit clerestory.
  for(let z=z0+1.2;z<z1;z+=3.5){
-   if((z>62&&z<67)||(z>71&&z<76)||(z>78&&z<83))continue
-   box(-65.7,6.3,z,.7,12.6,.6,GAG[0])
+   if((z>62&&z<68)||(z>71&&z<76)||(z>78&&z<83))continue
+   box(-70.7,6.3,z,.7,12.6,.6,GAG[0])
  }
- for(let x=x0+1.8;x<x1-1;x+=3.5)box(x,6.3,z1+.65,.6,12.6,.7,GAG[0])
- for(const y of [4.2,8.4]){box(-65.55,y,73,.3,.34,21,GAG[3]);box((x0+x1)/2,y,z1+.5,x1-x0+.8,.34,.3,GAG[3])}
- box(-65.45,11.2,73.5,.14,.5,20,'#9eeee4',0,0,0,true);box((x0+x1)/2,11.2,z1+.4,x1-x0,.5,.14,'#9eeee4',0,0,0,true)
- // Rock where the hangar meets the landform: strata at the north and west feet (§3).
- brow([x0-.8,z1+.8],[x1+.6,z1+.8],[0,1],0,0,2.0,2.8,41)
- brow([x0-1.4,z0],[x0-1.4,72.4],[-1,0],0,0,1.6,2.2,47)
+ for(let x=x0+2.6;x<x1-1;x+=4.2)if(Math.abs(x+59)>2)box(x,6.3,z1+.65,.6,12.6,.7,GAG[0])
+ for(const y of [4.2,8.4]){box(-70.55,y,73,.3,.34,21,GAG[3]);box((x0+x1)/2,y,z1+.5,x1-x0+.8,.34,.3,GAG[3])}
+ box(-70.45,11.2,73.5,.14,.5,20,'#9eeee4',0,0,0,true);box((x0+x1)/2,11.2,z1+.4,x1-x0,.5,.14,'#9eeee4',0,0,0,true)
+ // Rock where the hangar meets the landform, east of the waste yard (§3).
+ brow([-55.6,z1+.8],[x1+.6,z1+.8],[0,1],0,0,2.0,2.8,41)
 // Door fittings: a deep header, hazard-chevron jambs, a half-raised roll-up curtain and a lit lane number over each berth.
- for(const [a,b,n] of [[62,67,1],[71,76,3],[78,83,4]]){
+ for(const [a,b,n] of [[62.5,67.5,1],[71,76,3],[78,83,4]]){
    const zc=(a+b)/2,w=b-a
-   box(-65.8,5.25,zc,.9,.9,w+1.0,NAVY)
-   box(-66.3,5.75,zc,.14,.14,w+1.0,ORANGE,0,0,0,true)
-   for(const z of [a,b])box(-65.8,2.4,z,.6,4.8,.5,NAVY)
-   for(const z of [a+.15,b-.15])for(let k=0;k<9;k++)box(-66.18,.3+k*.5,z,.06,.25,.25,k%2?'#2b3558':SAFE)
-   put('post',-65.7,4.7,zc,.5,w,.5,'#4d5068',Math.PI/2)
-   box(-65.6,4.0,zc,.08,1.5,w-.2,'#6a6f86')
-   for(let k=0;k<4;k++)box(-65.67,3.4+k*.3,zc,.05,.06,w-.2,GAG[0])
-   put('seed',-66.2,6.35,zc,.35,.35,.35,SAFE,0,0,0,true)
+   box(-70.8,5.25,zc,.9,.9,w+1.0,NAVY)
+   box(-71.3,5.75,zc,.14,.14,w+1.0,ORANGE,0,0,0,true)
+   for(const z of [a,b])box(-70.8,2.4,z,.6,4.8,.5,NAVY)
+   for(const z of [a+.15,b-.15])for(let k=0;k<9;k++)box(-71.18,.3+k*.5,z,.06,.25,.25,k%2?'#2b3558':SAFE)
+   put('post',-70.7,4.7,zc,.5,w,.5,'#4d5068',Math.PI/2)
+   box(-70.6,4.0,zc,.08,1.5,w-.2,'#6a6f86')
+   for(let k=0;k<4;k++)box(-70.67,3.4+k*.3,zc,.05,.06,w-.2,GAG[0])
+   put('seed',-71.2,6.35,zc,.35,.35,.35,SAFE,0,0,0,true)
  }
- sign('Air freight',-66.4,8.4,77.5,6.2,1.1,'#251e40',-Math.PI/2,'#ffdf94')
+ sign('Air freight',-71.4,8.4,77.5,6.2,1.1,'#251e40',-Math.PI/2,'#ffdf94')
  // ---- Roof (group roof hides in the plan cutaways)
  group('roof')
- const hx0=-60.5,hx1=-48.5,hz0=67,hz1=81, cz=(hz0+hz1)/2
+ const hx0=-65.5,hx1=-53.5,hz0=67,hz1=81, cz=(hz0+hz1)/2
  for(const [x,z,w,d] of cutRects([[x0-.4,z0,x1-x0+.8,z1-z0+.4]],[[hx0,hz0,hx1-hx0,hz1-hz0]]))pad([x,z,w,d],H,.3,GAG[2])
  // Low zone under the track: a thin green slab held below 10.1 m, a clerestory step up to the hall.
  pad([x0-.4,56,x1-x0+.8,z0-56],9.62,.36,GAG[2])
- for(const x of [-63,-58,-53,-48])box(x,9.55,59.5,.4,.9,6.5,GAG[0]);       // green frames below the roof deck, never above 10.1 near the rail
+ for(const x of [-68,-63,-58,-53,-48])box(x,9.55,59.5,.4,.9,6.5,GAG[0]);       // green frames below the roof deck, never above 10.1 near the rail
  // Roof ribs: short deep ribs around the hatch and long ribs along the eaves.
  for(let z=z0+.8;z<z1;z+=1.6){
    for(const [xa,xb] of [[x0,hx0-.4],[hx1+.4,x1]]){if(z>hz0-.3&&z<hz1+.3)box((xa+xb)/2,H+.4,z,xb-xa,.36,.34,GAG[0])}
@@ -739,7 +706,7 @@ function dockHall(){
    put('seed',x,H+h+.35,z,.5,.5,.5,SAFE,0,0,0,true)
  }
  // Vent stacks painted away.
- for(const z of [66,75,82])for(const x of [-63.2,-45.8]){put('post',x,H+1.9,z,1.3,3.2,1.3,GAG[0]);put('post',x,H+3.65,z,1.7,.3,1.7,GAG[3])}
+ for(const z of [66,75,82])for(const x of [-68.2,-45.8]){put('post',x,H+1.9,z,1.3,3.2,1.3,GAG[0]);put('post',x,H+3.65,z,1.7,.3,1.7,GAG[3])}
  // Hatch coaming with a hazard top, and the two leaves lifted open (65 degrees) on hydraulic struts.
  const cw=.7
  for(const [x,z,w,d] of [[hx0-.3,hz0-.3,hx1-hx0+.6,.6],[hx0-.3,hz1-.3,hx1-hx0+.6,.6],[hx0-.3,hz0,.6,hz1-hz0],[hx1-.3,hz0,.6,hz1-hz0]])pad([x,z,w,d],H+.3,cw,NAVY)
@@ -760,13 +727,13 @@ function dockHall(){
  for(const x of [gx0,gx1]){plank([x,gy,hz0-1.2],[x,gy,hz1+1.2],.55,.7,SAFE);plank([x,gy-1.6,hz0-.5],[x,gy-.1,hz0-1.4],.14,.14,NAVY);plank([x,gy-1.6,hz1+.5],[x,gy-.1,hz1+1.4],.14,.14,NAVY)}
  plank([gx0-.2,gy+.55,cz-1.5],[gx1+.2,gy+.55,cz-1.5],.7,.8,ORANGE)
  plank([gx0-.2,gy+.55,cz+1.5],[gx1+.2,gy+.55,cz+1.5],.7,.8,ORANGE)
- box(-54.5,gy+1.15,cz,2.4,.9,3.8,NAVY)                               // trolley
- box(-54.5,gy+1.65,cz,.9,.5,.9,ORANGE,0,0,0,true)
- for(const dx of [-1.1,1.1])for(const dz of [-1.5,1.5])beam([-54.5+dx*.4,gy+.7,cz+dz*.4],[-54.5+dx,H+3.3,cz+dz],.045,'#2b3558')
- box(-54.5,H+3.1,cz,3.0,.18,2.6,'#8b6a4a')                          // the pallet, mid-lift, with a carton tower
- for(const [dx,dz,h,c] of [[-.8,-.6,1.1,'#e8b07c'],[.7,-.5,1.5,'#7fb6a0'],[-.5,.6,.9,'#c9a0d4'],[.8,.7,1.2,'#e8b07c']])box(-54.5+dx,H+3.2+h/2,cz+dz,1.15,h,1.1,c)
+ box(-59.5,gy+1.15,cz,2.4,.9,3.8,NAVY)                               // trolley
+ box(-59.5,gy+1.65,cz,.9,.5,.9,ORANGE,0,0,0,true)
+ for(const dx of [-1.1,1.1])for(const dz of [-1.5,1.5])beam([-59.5+dx*.4,gy+.7,cz+dz*.4],[-59.5+dx,H+3.3,cz+dz],.045,'#2b3558')
+ box(-59.5,H+3.1,cz,3.0,.18,2.6,'#8b6a4a')                          // the pallet, mid-lift, with a carton tower
+ for(const [dx,dz,h,c] of [[-.8,-.6,1.1,'#e8b07c'],[.7,-.5,1.5,'#7fb6a0'],[-.5,.6,.9,'#c9a0d4'],[.8,.7,1.2,'#e8b07c']])box(-59.5+dx,H+3.2+h/2,cz+dz,1.15,h,1.1,c)
  // Tentacle catch cradle on the west leaf: a landing pad ring the tips can find.
- put('band',-54.5,H+.45,cz,4.6,4.6,.5,SAFE,Math.PI/2,0,0,true)
+ put('band',-59.5,H+.45,cz,4.6,4.6,.5,SAFE,Math.PI/2,0,0,true)
  group('shell0')
  // ---- Interior portal frames, the ribbed hall from inside; clear of the hatch so the lift line stays open.
  for(const z of [z0+1,z0+2.8,z1-1.5,z1-3.3]){
@@ -783,7 +750,6 @@ function yard(){
  const hov=[-91,70]
  for(const [r,c] of [[10.2,'#2b3558'],[9.6,SAFE],[7.2,'#2b3558'],[6.7,'#e9e0c9']])put('band',hov[0],.025,hov[1],r,r,1.2,c,Math.PI/2,0,0)
  for(const [w,d] of [[20,.3],[.3,20]])pad([hov[0]-w/2,hov[1]-d/2,w,d],.0,.03,SAFE)
- for(let z=63.5;z<=83.6;z+=4.1)pad([-83,z,10,.16],.0,.03,'#e9e0c9')
  pad([-78.5,62.6,.3,21.4],.0,.03,SAFE)
  for(let z=63;z<83.5;z+=1.6)put('tri',-71.4,.04,z+.5,.8,.8,.04,z%3.2<1.6?SAFE:'#2b3558',-Math.PI/2)
  // Rock edge, planted screen between the crew yard and the apron, a gap for the gate.
@@ -796,16 +762,17 @@ function yard(){
  }
  // Loading canopy: butterfly plates over four bays with navy columns, lit soffit stripes and orange eaves.
  group('shell0')
- const cx=-77.8
+ const cx=-78.6
+ // Columns stand between the berths, never in one.
+ for(const z of [61,69.25,77,84])box(cx,3.6,z,.4,7.2,.4,NAVY)
+ box(cx,7,72.5,.5,.4,23.6,NAVY)
  for(let k=0;k<4;k++){
-   const za=63+k*5.25, zc=za+2.625
-   box(cx,3.6,za,.4,7.2,.4,NAVY)
-   if(k===3)box(cx,3.6,za+5.25,.4,7.2,.4,NAVY)
-   for(const [xe,ye] of [[-68.2,8.2],[-84.4,7.9]]){
-     plank([cx,7.1,zc],[xe,ye,zc],5.05,.26,'#4d5068')
+   const za=61+k*5.8, zc=za+2.9
+   for(const [xe,ye] of [[-70.6,8.2],[-85.2,7.9]]){
+     plank([cx,7.1,zc],[xe,ye,zc],5.6,.26,'#4d5068')
      const xm=(cx+xe)/2,ym=(7.1+ye)/2-.28
      box(xm,ym-.02,zc,Math.abs(xe-cx)*.9,.06,.14,'#ffe4a6',0,0,0,true)
-     box(xe,ye,zc,.14,.34,5.05,ORANGE)
+     box(xe,ye,zc,.14,.34,5.6,ORANGE)
      beam([cx,5.8,zc],[(cx+xe)/2,ym-.1,zc],.09,NAVY)
    }
  }
@@ -813,12 +780,7 @@ function yard(){
  for(const [x,z] of [[-106,62],[-106,80],[-83.5,57.2],[-83.5,83]]){
    beam([x,0,z],[x,9,z],.16,NAVY);box(x,9.1,z,1.6,.2,.5,'#2b3558');put('seed',x,8.8,z,.6,.18,.3,'#ffe4a6',0,0,0,true)
  }
- for(let z=63;z<84;z+=2.6)put('post',-71.3,.5,z,.3,1,.3,SAFE)
- // Story props at the dock face: pallets waiting for the carrier, one trolley with a tote stack, a hand truck parked on the line.
- for(const [x,z,n,c] of [[-74.2,66.5,3,'#e8b07c'],[-74.2,70.5,2,'#7fb6a0'],[-74.2,79,4,'#c9a0d4'],[-72.6,67.5,2,'#e8b07c']]){
-   box(x,.12,z,1.6,.14,1.6,'#8b6a4a')
-   for(let j=0;j<n;j++)box(x+.06*j,.2+.5*(j+.5),z,1.35,.5,1.3,c)
- }
+ for(const z of [61.7,68.3,70.2,76.8,77.3,83.8])put('post',-71.3,.5,z,.3,1,.3,SAFE)
  // Gate house at the freight road: a booth, two piers and a raised boom.
  box(-110.6,1.6,62.6,3.2,3.2,3.2,GAG[1]);box(-110.6,3.45,62.6,4.4,.3,4.4,NAVY)
  box(-110.6,2.0,64.25,2.4,1.1,.1,'#9eeee4',0,0,0,true)
@@ -829,7 +791,9 @@ function yard(){
 
 function bohShell(){
  // The underway seat draws the tunnel's walls, vaults and dressing from the same floors, so the plain base shell stays off (integrator).
- portals();crewWing();dockHall();yard()
+ if(!P.streets)portals()   // the plan dresses every lift and stair
+ crewWing()
+ const was=ctx.plan;ctx.plan=true;dockHall();yard();ctx.plan=was
 }
 
 // ---- Skyline, brow and ground (architecture pass) ----
@@ -948,56 +912,24 @@ function skyline(){
  }
  group('roof')
  const R=20.01
- // West works: north-light sawtooth over the Sluice block, with stepped stacks that shrink upward.
- for(let z=15;z<52;z+=5.2)put('saw',-27,R,z+2.6,5.2,2.3+(z%3)*.3,26,'#4d5068',0,Math.PI/2)
- for(let z=15;z<52;z+=5.2)box(-27,R+1.25,z+5.15,25.6,1.9,.12,'#6fa7b3')
- for(const [x,z,h] of [[-36,10,7.5],[-22,30,5],[-31,47,6.2],[-17,8,3.6]]){
-    for(let j=0,y=R;j<3;j++){const hh=h*[.5,.3,.2][j],rr=[1.2,.9,.65][j];put('post',x,y+hh/2,z,rr,hh,rr,[C[1],'#5c5f78','#7a7d93'][j]);box(x,y+hh,z,rr*2.3,.22,rr*2.3,C[6]);y+=hh}
- }
- // Spring court: a low drum and dome over the eye, with a seed lantern on its crown.
+ // The atrium's glass eye: a low drum and sixteen panes, with a seed lantern at the pupil.
  put('post',0,R+.8,28,13,1.6,13,C[1])
- put('dome',0,R+1.6,28,12,4.6,12,'#8d76a5')
- // Six ribs on the six boat bearings. Five seed pods stay dark; only the sixth berth is lit (story seat).
- for(let i=0;i<6;i++){const a=tau*i/6;beam([12.1*cos(a),R+1.6,28+12.1*sin(a)],[4*cos(a),R+5.9,28+4*sin(a)],.16,C[6])}
+ {const m=new T.Mesh(new T.SphereGeometry(12,16,5,0,Math.PI*2,0,Math.PI/2),new T.MeshStandardMaterial({color:'#8fe4e8',emissive:'#2a5a78',roughness:.15,metalness:.2,transparent:true,opacity:.55,depthWrite:false,flatShading:true,side:T.DoubleSide}))
+  m.scale.y=.4;m.position.copy(V(0,R+1.6,28));m.name='Glass eye';group('roof').add(m)
+  for(let i=0;i<16;i++){const a=tau*i/16
+   for(let j=0;j<4;j++){const P=k=>{const t=k*Math.PI/8;return [12.05*cos(t)*cos(a),R+1.6+4.85*sin(t),28+12.05*cos(t)*sin(a)]};beam(P(j),P(j+1),.11,C[6])}}
+  for(const t of [.02,Math.PI/8,Math.PI/4])for(let i=0;i<16;i++){const P=k=>[12.1*cos(t)*cos(tau*k/16),R+1.6+4.86*sin(t),28+12.1*cos(t)*sin(tau*k/16)];beam(P(i),P(i+1),.13,C[6])}}
  put('post',0,R+6.7,28,2,1.6,2,C[3]);put('spire',0,R+8.3,28,2.4,1.7,2.4,C[1])
+ // Five seed pods stay dark; only the sixth berth is lit (story seat).
  for(let i=0;i<6;i++){const a=tau*i/6,lit=i==5;put('seed',3*cos(a),R+6.3,28+3*sin(a),.9,.8,.9,lit?C[6]:C[7],0,0,0,lit)}
- // Orchard side: pointed gables of different heights, finials at every ridge end.
- for(const [x0,x1,z0,z1,h,along] of [[14,26,14,24,3.4,0],[14,26,25,36,4.6,0],[14,25,38,54,2.8,0],[36.3,40,17,36,2.4,1],[33.5,40,47.5,55,2.6,1],[-14,14,44,54,2.2,0]]){
-    const cx=(x0+x1)/2,cz=(z0+z1)/2
-    if(along)put('tri',cx,R,cz,x1-x0,h,z1-z0,'#7d5b86')
-    else put('tri',cx,R,cz,z1-z0,h,x1-x0,'#7d5b86',0,Math.PI/2)
-    for(const e of [0,1]){
-      const ex=along?cx:(e?x1:x0), ez=along?(e?z1:z0):cz
-      put('spire',ex,R+h+.5,ez,.35,1.1,.35,C[6])
-    }
- }
  // The skylight becomes a pitched glass lantern: a lit landmark from outside and a bright volume inside.
  {const g=new T.Mesh(prism([[-.5,0],[.5,0],[0,1]]),new T.MeshBasicMaterial({color:'#c7fff3',transparent:true,opacity:.28,depthWrite:false,side:T.DoubleSide}))
   g.scale.set(7.4,4.2,10.4);g.position.copy(V(29.5,R,42));group('roof').add(g)
   for(let i=0;i<5;i++){const z=37+i*2.5;beam([25.8,R,z],[29.5,R+4.2,z],.09,C[6]);beam([33.2,R,z],[29.5,R+4.2,z],.09,C[6])}
   beam([29.5,R+4.2,36.8],[29.5,R+4.2,47.2],.13,C[6]);put('spire',29.5,R+5.2,42,.5,2,.5,C[6],0,0,0,true)}
- // North working roof under the rail: sawtooth over the receiving dock, boat-shed gables over the skiff works.
- for(let z=64;z<82;z+=4.5){
-    for(const [x0,x1] of [[15,23],[23,31.5],[31.5,40]])if(railClear((x0+x1)/2,11.5,z+2.25,2.5))put('tri',(x0+x1)/2,10.41,z+2.25,x1-x0,2.1,4.4,'#7d5b86')
- }
  // Receiving yard: a cantilevered canopy over the apron and a pair of goo tanks (round, but service grey).
  group('shell0')
  for(const [x,z] of [[-60,10],[-64,10]]){put('post',x,12.01+2.2,z,1.6,4.4,1.6,GAG[2]);put('dome',x,16.4,z,1.6,.7,1.6,GAG[3]);box(x,13.2,z,3.5,.18,3.5,C[6])}
- group('Facade')
- // Brow: the mountain's strata run in from the south-west rock, along the front and up the east side.
- brow([-58,-.4],[-40,-.4],[0,-1],11.4,12.6,2.2,3.6,11,['#43266a','#7b3a86','#b04a86','#d96a82','#f08f72','#ffb784','#ffd99c'],true)
- brow([-40,-.2],[40,-.2],[0,-1],17.1,17.6,3.6,7.6,31,['#43266a','#7b3a86','#b04a86','#d96a82','#f08f72','#ffb784','#ffd99c'],true)
- brow([40.2,0],[40.2,52.5],[1,0],17.6,16.4,7.6,10,57)
- for(let q=0;q<5;q++){
-    // Step the rock down from the parapet to the north-east spur, staying south of the rail envelope.
-    const x=41.5+q*2.2, topY=26-q*2.6, bot=Math.max(5.5,topY-8)
-    for(let j=0,y=bot;j<3;j++){const th=(topY-bot)*[.45,.2,.35][j];if(railClear(x,y+th/2,53.6,2.4))box(x,y+th/2,53.6,2.6+(2-j)*.5,th,3.4+(j===1?-.8:.4),STRATA[j*2],DIP,0,DIP);y+=th}
- }
- // Over the portal, one deep lip frames the sign like the top edge of a picture (§3 overhang framing).
- box(0,17.3,-2.6,17,1.3,5.4,STRATA[2],0,0,DIP*.4)
- box(0,16.5,-1.9,15.6,.35,3.9,'#241d38')
- for(let i=0;i<9;i++)beam([-7+i*1.75,16.4,-4.6+.3*sin(i)],[-7+i*1.75,14.6-.6*(i%3),-4.6+.3*sin(i)],.06,'#2f6b52')
- for(const [x0,x1] of [[-58,-52],[-54,-50]])for(let y=6.1,j=0;y<11.4;j++){const th=[1.6,.8,1.3,.9][j%4];box((x0+x1)/2+j*.3,y+th/2,-1,x1-x0-j*.5,th,1.8-j*.15,STRATA[j%7]);y+=th}
 }
 export function spring(){
  if(P.streets)return hub()

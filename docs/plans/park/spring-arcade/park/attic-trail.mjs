@@ -64,8 +64,10 @@ function giant(){
 // ---- the gate ---------------------------------------------------------------------------------------------------------
 function ridgeGate(){
  const g=new Gem(),b=builder(),z=14.2
- for(let i=0;i<5;i++){const u=i/4;for(const s of [-1,1]){const w=lerp(.86,.6,u),x=s<0?15.02:20.02;mass(g,[x-s*.1*sin(u*PI)+(hash(i,s+3)-.5)*.3,F+.5+u*3.3,z+(hash(i,s+6)-.5)*.3],[w*.72,.68+.12*hash(i,s+8),.98-.2*u],{seed:i*3+s,pal:RIDGE,band:.34,dip:.3*s,step:.05,rough:.12,turn:(hash(i,s)-.5)*.9,lean:(hash(i,s+1)-.5)*.35,lift:.12})}}
- for(let i=0;i<=8;i++){const u=i/8,x=lerp(15.1,19.95,u),y=F+4.05+.85*sin(PI*u);mass(g,[x,y,z+(hash(i,14)-.5)*.14],[.62,.5+.08*hash(i,15),.86],{seed:i+40,pal:RIDGE,band:.34,dip:.25,step:.05,rough:.12,lean:(.5-u)*.9,turn:(hash(i,2)-.5)*.6,lift:.12})}
+ // each leg is three tall leaning boulders with smaller ones wedged between, the lintel five long ones
+ for(const s of [-1,1]){const X=s<0?14.95:20.08
+   for(const [dx,y,dz,w,h,d,l,k] of [[.1,.8,0,.72,1.05,.95,.1,1],[-.08,2.2,.12,.6,1.1,.8,-.16,2],[.02,3.5,-.08,.62,.95,.82,-.3,3],[-.3,1.5,-.55,.36,.5,.4,.4,4],[.3,.35,-.7,.4,.42,.4,0,5],[-.32,.4,.7,.42,.5,.4,.2,6],[.26,2.9,-.5,.3,.45,.34,-.5,7]])mass(g,[X+s*dx,F+y,z+dz],[w,h,d],{seed:k*5+s*2+11,detail:k<4?3:2,pal:RIDGE,band:.42,dip:.35*s,step:.045,rough:.1,square:.72,turn:k*.8,lean:s*l,lift:.17})}
+ for(const [u,w,h,l] of [[.08,.95,.62,.75],[.3,.95,.6,.4],[.52,.9,.66,0],[.72,.95,.58,-.4],[.93,.95,.62,-.75]])mass(g,[lerp(15.1,19.95,u),F+4.1+.8*sin(PI*u),z+.1*sin(u*20)],[w,h,.84],{seed:u*90|0,detail:3,pal:RIDGE,band:.4,dip:.2,step:.045,rough:.1,square:.74,lean:l,lift:.17})
  for(const [x,h,w] of [[14.9,1.25,.7],[16.1,1.7,.8],[17.5,2.15,1],[18.7,1.55,.8],[20.1,1.1,.6]]){const y=F+4.4+.55*sin(PI*(x-14.9)/5.3);shard(g,[x,y,z],[x+.35,y+.1+h,z+.15],w,.7,{pal:RIDGE,seed:x*9|0})}
  // crystals in the seams, moss on top, vines and one seed lantern on a chain
  for(let i=0;i<9;i++){const s=i%2?1:-1,x=s<0?15.35+.1*hash(i):19.7-.1*hash(i);b.ball(.1+.06*hash(i,2),x,F+.5+i*.4,z-.8,{c:['#ff9ae0','#7ff0ff','#c99bff'][i%3],gem:true,glow:true,s:[.6,1.8,.6],rz:s*.5})}
@@ -117,10 +119,11 @@ function camp(){
 }
 // ---- a bean trellis covers the backs of the shop shelves that face the giant ----------------------------------------------
 function trellis(x0,x1,z,y0,h){
- const b=builder(),n=Math.round((x1-x0)/.75),fruit=['#ff9a4a','#ff6f8f','#ffd25a','#8fe0a0']
+ const b=builder(),n=Math.round((x1-x0)/.75);b.chamfer(x1-x0+.1,h+.1,.05,(x0+x1)/2,F+y0+h/2,z+.05,{c:['#123b3f','#1f5f55'],r:.02})
+ const fruit=['#ff9a4a','#ff6f8f','#ffd25a','#8fe0a0']
  for(let i=0;i<=n;i++){const x=lerp(x0,x1,i/n);b.cyl(.035,h,x,F+y0+h/2,z,{c:BARK,n:6});b.ball(.06,x,F+y0+h+.03,z,{c:GOLD})}
  for(const s of [-1,1])for(let i=-3;i<n;i++){const a=[lerp(x0,x1,(s>0?i:n-i)/n),y0],e=[a[0]+s*(x1-x0)/n*3,y0+h],t0=Math.max(0,s>0?(x0-a[0])/(e[0]-a[0]):(x1-a[0])/(e[0]-a[0])),t1=Math.min(1,s>0?(x1-a[0])/(e[0]-a[0]):(x0-a[0])/(e[0]-a[0]));if(t1-t0>.05)b.bar([[lerp(a[0],e[0],t0),F+lerp(a[1],e[1],t0),z-.02],[lerp(a[0],e[0],t1),F+lerp(a[1],e[1],t1),z-.02]],.018,{c:'#a5764f',n:4,seg:2})}
- for(let i=0;i<n*9;i++){const x=lerp(x0,x1,hash(i,90)),y=F+y0+h*hash(i,91);leafBlade(b,[x,y,z-.05],-PI/2+(hash(i,92)-.5)*2.4,.24+.16*hash(i,93),.1,GREEN[i%4],-.35+.5*hash(i,94));if(i%7===0)b.ball(.085,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
+ for(let i=0;i<n*26;i++){const x=lerp(x0,x1,hash(i,90)),y=F+y0+h*hash(i,91);leafBlade(b,[x,y,z-.05],-PI/2+(hash(i,92)-.5)*2.4,.34+.2*hash(i,93),.15,GREEN[i%4],-.35+.5*hash(i,94));if(i%9===0)b.ball(.1,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
  put(b,'bean trellis')
 }
 export function trail(){giant();ridgeGate();lavaPath();camp();trellis(26.6,32.1,34.98,.35,2.6)}
