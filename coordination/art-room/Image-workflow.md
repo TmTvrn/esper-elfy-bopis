@@ -1,5 +1,7 @@
 # Image direction and production
 
+Gemini Neon artists can create and apply [supporting environment graphics](../../docs/plans/park/environment-art.md#neon-environment-graphics) with Nano Banana as needed, including decal atlases, trims, signage, scenic art and lighting masks.
+
 For major 3D builds, follow the [GPT Image modeling turnaround workflow](../../docs/plans/park/environment-art.md#gpt-image-modeling-turnarounds) before sculpting.
 
 Steven’s direction from Products & Brands #25. Tool access and available resolutions can change.

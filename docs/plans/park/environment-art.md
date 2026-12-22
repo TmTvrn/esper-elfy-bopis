@@ -98,13 +98,24 @@ Ask Neon for the highest useful native Nano Banana master available. Keep master
 
 Test KTX2/Basis Universal on supported devices. Compare high-quality normal compression against uncompressed references. A 512² map with mipmaps is about 171 KiB at 4 bits per pixel or 341 KiB at 8. Budget every map, including fallback formats. Pack AO, roughness and metalness into RGB only when sampling the same coordinates and honoring the shader channel conventions. Skip redundant maps. Measure download size, decoded GPU memory and frame time separately.
 
+## Neon environment graphics
+
+Gemini Neon artists in Antigravity may use Nano Banana for any supporting artwork their assigned scene needs. They can identify and make these assets during a pass without waiting for a separate request for each graphic. Check the library first, coordinate shared files on issue 45 and prioritize assets visible at walking distance.
+
+- **Decal atlases** group related motifs on one sheet. For Goo Sluice, combine splash edges, drips, valve symbols and grate wear. For the crew dock, combine bay numbers, directional arrows, pallet marks and cart scuffs.
+- **Trim sheets** supply repeating bands for banisters, arches, cabinet lips and ceiling ribs. Mark the repeat axis and keep ornamental end caps separate.
+- **Environmental graphics** include maps, wayfinding panels, murals, stage scenery and display cards. Composite approved logo files and typeset exact lettering separately. Verify routes and numbers against the plan.
+- **Lighting and effects** can use cutout silhouettes, projected light patterns, emissive masks, water caustics and small sprite sheets. Check readability with motion disabled. Keep set-piece geometry and circulation intact.
+
+For an atlas, generate clean isolated motifs, extract and inspect alpha, then pack with padded, color-extended edges. Supply named UV rectangles or a labeled layout alongside the clean sheet. Test distant mip levels, halos against light and dark surfaces, and transparent overdraw. Share the atlas and material across compatible surfaces. Keep an editable master and ship only the compact export.
+
 ## Handoff and approval
 
-Each Astra specialist posts one surface request on [group issue 45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) after the geometry pass. Prioritize floors, walls, ceilings, arches and banisters, then large fixtures. The Antigravity director assigns a Neon texture artist per request. Posting alone does not start an agent.
+Each Astra specialist posts a combined material and graphics request on [group issue 45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) after the geometry pass. Prioritize floors, walls, ceilings, arches and banisters, then large fixtures. The Antigravity director assigns a Neon environment artist per request. Posting alone does not start an agent.
 
 - Include set, camera, screenshot, reference, source SHA, module, function or mesh, dimensions, repeat length, UV direction, exposed edges and adjacent surfaces.
 - Provide the exact prompt, palette, master size, runtime target, maps needed and reuse opportunities. Example prompt for the base color follows.
 
 > Seamless orthographic square tile of broad, irregular violet basalt paving for an offworld toy park. Softly chamfered slab borders, muted teal mineral flecks, fine plum mortar. Two metres across. Calm readable planes, restrained hand-painted color breaks. Match opposite edges on both axes. Neutral diffuse color only. Exclude perspective, sunlight, baked shadows, glare, markings, text and props.
 
-Neon tests tiling, derives registered maps, applies the material, checks adjacent rooms and posts the commit and proof on [Show & Tell](https://github.com/TmTvrn/esper-elfy-bopis/issues/46). Astra compares the previous build, target study, rebuilt geometry and textured result. Include day and night captures, cart and standing views, route checks, triangles, draw calls, texture memory and frame timing on named hardware. Record unresolved mismatches and the next owner in the [shared TODO](https://github.com/TmTvrn/esper-elfy-bopis/issues/47). Keep the Art Room selection review open independently.
+Neon tests the relevant repeats, atlas boundaries or graphics, derives registered maps where needed, applies the assets, checks adjacent rooms and posts the commit and proof on [Show & Tell](https://github.com/TmTvrn/esper-elfy-bopis/issues/46). Astra compares the previous build, target study, rebuilt geometry and textured result. Include day and night captures, cart and standing views, route checks, triangles, draw calls, texture memory and frame timing on named hardware. Record unresolved mismatches and the next owner in the [shared TODO](https://github.com/TmTvrn/esper-elfy-bopis/issues/47). Keep the Art Room selection review open independently.
