@@ -197,6 +197,7 @@ export function basaltSkin(){
      mat.quad(points.map(toWorld),u,v(points[0]),u+7*.59/count,v(points[2]),[gain*.62,gain*.86,gain*1.24,gain])
    },
    column(bottom,mid,top,seed){
+     const up=l=>l.map(([x,y,z])=>[x,y+12.08,z]);bottom=up(bottom);mid=up(mid);top=up(top)
      for(let i=0;i<6;i++){
        const j=(i+1)%6,u=i/6+seed*.23,k=.84+.43*sin(tau*(i+.4)/6)
        mat.quad([bottom[i],bottom[j],mid[j],mid[i]],u,.01,u+1/6,.63,[.31,.44,k,k])

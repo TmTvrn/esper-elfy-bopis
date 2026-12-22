@@ -92,8 +92,8 @@ Run `python3 -B simulation.py` here against [layout.json](layout.json) to regene
 
 | Source | Drive-up | HELP | Through pack | Last pack vs hour |
 | --- | --- | --- | --- | --- |
-| OPS | 24 | 8 | 232/232/232 | 119 |
-| OPS surge | 36 | 12 | 584/907/937 | 862 |
+| OPS | 24 | 8 | 248/248/248 | 135 |
+| OPS surge | 36 | 12 | 600/923/953 | 878 |
 | Floor sensitivity | 24 | 8 | 810/1020/1020 | 907 |
 
 ### Prepacked curbside

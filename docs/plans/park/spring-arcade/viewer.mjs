@@ -13,7 +13,7 @@ import {horizon} from './horizon.mjs'
 import {treeStation} from './tree-station.mjs'
 import {arrival} from './arrival.mjs'
 import {skyCoach} from './sky-coach.mjs'
-import {visibleInstances} from './visible-instances.mjs'
+import {quick} from './park/quick.mjs'
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
@@ -28,6 +28,7 @@ import {streets} from './park/streets.mjs'
 import {landFront} from './park/land-front.mjs'
 import {landNorth} from './park/land-north.mjs'
 import {landLoop} from './park/land-loop.mjs'
+import {washrooms} from './park/washroom.mjs'
 import {landAttic} from './park/land-attic.mjs'
 import {landCrew} from './park/land-crew.mjs'
 import {landOut} from './park/land-out.mjs'
@@ -42,6 +43,7 @@ import {buildPower,setPower,tickPower,powerAt,regionAt,powerKeys,power} from './
 import {night as streetNight} from './park/surfaces.mjs'
 import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound.mjs'
 import {headcount} from './park/motion.mjs'
+import {page} from './park/page.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
 const D=ctx.D, $=id=>document.getElementById(id)
@@ -62,7 +64,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
 build({fit,boh,backstage,sniffle,crewFeast,shiftBriefing,stockControl,canopyDining,arrivalDock,
  ...(ctx.P.streets?{}:{signs}),seedCourt,brightBypass,tideWay,scenicTrim,worldSurfaces,nightRig})
 // New work drawn straight in the present plan. The streets come last: they close the kit's instancing.
-if(ctx.P.streets){ctx.plan=true;build({landFront,landNorth,landLoop,landAttic,landCrew,landOut});ctx.plan=false;build({streets})}
+if(ctx.P.streets){ctx.plan=true;build({landFront,landNorth,landLoop,landAttic,landCrew,landOut,washrooms});ctx.plan=false;build({streets})}
 ctx.finish()
 finishWater()
 const views={
@@ -270,16 +272,28 @@ for(const v of Object.values(views))if(v[1]!=='all'){
  const {l,pts}=movePoint(v[1],v[3],v[2])
  v[1]=l;v[3]=pts[0];v[2]=pts[1]
 }
+// New rooms north of the spring, in the present plan's coordinates.
+Object.assign(views,{
+ northRelay:["Switchyard · Relay arch","0",[-11.6,1.62,70.9],[-7.8,2.7,75],84,"Two hands join one controller over the way in. The arch is also a wall of games."],
+ northCourt:["Switchyard · Turntable court","0",[8.6,1.62,61],[14,1.7,67.6],70,"The yard engine waits on its table. Ink Arcade opens behind it and the canyon runs on to the east."],
+ northMech:["Understone · Sleeping mech","0",[5.6,1.62,58],[0.6,2.2,67],74,"The shell plates are shelves. One raised finger lights the build table."],
+ northInk:["Ink Arcade · The press","0",[14.4,1.62,57.6],[20,3,62.6],76,"Paper comes off the drums, over the room and up to the balcony. The brush spirit paints the mountain."],
+ northCanyon:["Crawler Canyon · The lane","0",[15,1.62,72.3],[38,3.2,72],74,"Rock arches frame the ride-ons and the way out to the ridge."],
+ northGrove:["Tumble Grove · Keystone arch","0",[30.2,1.62,20.8],[31.6,1.9,32],74,"Big soft shapes, a ball run and Mendmoss with the last stone."],
+ northGames:["Game Night · Dice door","0",[-.3,1.62,71.4],[0,1.9,79],74,"Stacked dice hold a fan of cards over the door."],
+ northGate:["East Gate · Claim and pay","0",[29.6,1.62,23.6],[31,1.7,15],74,"Collect at the hatch, pay beside it, then leave for the Rail."],
+})
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
 // Sculpts arrive after the build. Move them the same way.
-const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();visible=visibleInstances(ctx.instances,world);dirty=true})
+const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();visible.reset();dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
 wireLight(world)
 const filled=fillField(world),castSun=sunShadow(renderer,sun,world),lens=makeLens(renderer)
 const tune=tuner({lens,resize:()=>resize()})
 buildPower(ctx.P)
-let visible=visibleInstances(ctx.instances,world)
+// Draws only what can be seen (park/quick.mjs). ?whole draws everything, for comparisons.
+const visible=location.search.includes('whole')?Object.assign((c,render)=>render(),{reset(){},probe:()=>({ms:0}),stats:{}}):quick(world,{cam})
 const paint=()=>renderer.render(world,cam)
 const draw=()=>{tune.frame(performance.now());cam.updateMatrixWorld();visible(cam,()=>lens.draw(paint,cam),canvas.height);dirty=false}
 // The hour of the day (park/sky.mjs) sets the sky, the sun or moon, the base light and the strength of the lamps.
@@ -532,4 +546,6 @@ function setHour(h){
  if(turn)return lighting()
  day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
 }
-window.study={work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+// The page round the park: opening card, map, places.
+page({ctx,cam,views,levels,choose,state:()=>({deck,cut})})

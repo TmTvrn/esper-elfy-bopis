@@ -309,7 +309,8 @@ export function structure(){
  for(let z of [37,47])box(29.5,19.94,z,7.1,.31,.13,C[1])
  box(-55,11.84,28,30,.32,56,C[2])
  for(const x of [-32,32])box(x,20.75,9,14,1.5,13,C[0])
- box(-2,10.21,69,84,.41,26,C[2])
+ if(!P.streets)box(-2,10.21,69,84,.41,26,C[2])
+ else{for(const [x,z,w,d] of cutRects([[-44,56,84,26],[14,82,26,4.6]],P.skylights||[]))box(x+w/2,10.21,z+d/2,w,.41,d,C[2]);box(-17,5.76,83.25,6,.3,6.7,C[2])}   // over the shops moved up to the Sky platform
  skyline()
  group('shell0')
  if(!P.streets)for(const x of [-4.25,4.25])for(let j=0;j<4;j++)
@@ -336,12 +337,18 @@ export function structure(){
     for(let k=0,y=0;k<7;k++){const th=[2.4,1.1,1.9,.8,1.5,.7,1.2][k];box(side*(5.75+.12*k),y+th/2,.1-.25*(k%3),2.6-.15*k,th,1.6+.5*(k%3),STRATA[k],0,0,DIP*side);y+=th}
  }
  box(0,12.4,-.12,13,15,.5,C[1])
+ if(P.streets)box(-20.06,2.85,84.2,.16,5.6,4.4,C[0])
  // The portal rings and dimensional marquee are fitted in sky-coach.mjs.
  for(let x=-70;x<36;x+=6){
    // The dock hall (x -70..-44) runs to z 84, so the rear facade steps back behind it there.
-   // The Sky Gate opens the upper floor behind the platform; the skin keeps its lower half there.
-   const gate=P.streets&&x>=-16&&x<0, hi=x<0&&!gate
-   box(x+3,hi?5:2.85,x>=-70&&x<-44?84.15:81.85,5.85,hi?10:5.7,.2,hi?C[0]:'#286584')
+   if(P.streets&&x>=-22){
+     // The Station's north wall stands at z 86.4 now. The upper floor stays open behind the platform: the Sky Gate.
+     const a=Math.max(-20,x),w=Math.min(40,x+6)-a
+     box(a+w/2,x>13?5:2.85,86.42,w,x>13?10:5.6,.16,x>13?'#8c3f30':C[0])
+     if(x<-20)box(-18.1,7.85,81.85,4,4.3,.2,C[0])
+     continue
+   }
+   box(x+3,x<0?5:2.85,x>=-70&&x<-44?84.15:81.85,5.85,x<0?10:5.7,.2,x<0?C[0]:'#286584')
  }
  group('shell0')
  if(!P.streets)sign('The sixth berth',0,3.36,8.55,5.8,.91)

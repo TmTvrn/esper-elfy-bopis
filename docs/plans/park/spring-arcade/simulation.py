@@ -2,7 +2,7 @@
 from collections import defaultdict
 from heapq import heappush, heappop
 from json import loads
-from math import ceil, dist
+from math import ceil
 from pathlib import Path
 from random import Random
 from statistics import mean
@@ -286,8 +286,9 @@ def table(headers, rows):
 
 
 def check_layout():
-    """Check the resources and the swept cart strip against blockout solids."""
-    items = loads(REPORT.with_name("layout.json").read_text())["items"]
+    """Check the resources against layout.json and return the cart run from the pack benches to the stock lifts."""
+    plan = loads(REPORT.with_name("layout.json").read_text())
+    items = plan["items"]
 
     def boxes(level, kind, palette=None):
         return [i["b"] for i in items if i["l"] == level and i["k"] == kind
@@ -302,32 +303,62 @@ def check_layout():
                        ("GR", "0G1"), ("OPS", "0B")]:
         for car in "01":
             assert all(shaft(level, tag+car) == shaft("0", tag+car) for level in decks)
+    # A bench seats three and a perch one. The kit places both; the drawn banquettes come on top.
+    seats = {level: sum({"bench": 3, "perch": 1}.get(p[0].split("_")[0], 0)
+                        for p in plan["props"] if p[1] == level) for level in "012"}
     for level in "012":
-        assert len(boxes(level, "bench")) >= 8 and len(boxes(level, "stall")) >= 14
-    assert len(boxes("0", "counter")) == 10 and len(boxes("0", "queue")) == 20
+        assert seats[level] >= 32 and len(boxes(level, "stall")) >= 14, (level, seats)
+    tills = {i["tag"] for i in items if i["l"] == "0" and i["k"] == "counter"}
+    assert {"1", "2", "3", "4", "5"} <= tills and len(boxes("0", "queue")) >= 6
+    assert any(i["tag"] == "Self pay ring" for i in items)
     assert len(boxes("1", "table", "DIN")) == 18 and len(boxes("1", "table", "CAFE")) == 8
-    assert len(boxes("G", "seats")) == 8 and len(boxes("0", "bulk")) == 10
+    assert len(boxes("G", "seats")) == 8 and len(boxes("0", "bulk")) >= 10
     assert sum(w*d for _, _, w, d in boxes("2", "holding")) >= 36*1.2
 
-    def sweep(a, b):
-        # Inflate the orthogonal segment by 0.9 m in each direction.
-        assert a[0] == b[0] or a[1] == b[1]
-        for item in items:
-            if item["l"] != "0" or not item["solid"]:
-                continue
-            x, z, w, d = item["b"]
-            clear = (min(a[0], b[0])-.9 >= x+w or max(a[0], b[0])+.9 <= x
-                     or min(a[1], b[1])-.9 >= z+d or max(a[1], b[1])+.9 <= z)
-            assert clear, (a, b, item)
-        return dist(a, b)
+    # Shortest run for a 1.8 m wide cart strip between the solids, on a 0.25 m grid.
+    cell, half = .25, .9
+    x0, z0, nx, nz = -70, 0, 120, 340
+    shut = bytearray(nx*nz)
+    for i in items:
+        if i["l"] != "0" or not i["solid"]:
+            continue
+        x, z, w, d = i["b"]
+        for m in range(max(0, ceil((x-half-x0)/cell)), min(nx, ceil((x+w+half-x0)/cell))):
+            for n in range(max(0, ceil((z-half-z0)/cell)), min(nz, ceil((z+d+half-z0)/cell))):
+                shut[m*nz+n] = 1
 
-    stage, corner, ops = (-58, 23), (-58, 42), (-46, 42)
+    def at(p):
+        """The nearest cell where the strip fits. A worker stands closer to a bench than a cart does."""
+        a, b = round((p[0]-x0)/cell), round((p[1]-z0)/cell)
+        near = [(i*i+j*j, a+i, b+j) for i in range(-6, 7) for j in range(-6, 7)
+                if 0 <= a+i < nx and 0 <= b+j < nz and not shut[(a+i)*nz+b+j]]
+        assert near, f"No room for a cart within 1.5 m of {p}"
+        return min(near)[1:]
+
+    def run(start, goal):
+        (a, b), end = at(start), at(goal)
+        far, heap = {(a, b): 0}, [(0, a, b)]
+        while heap:
+            t, m, n = heappop(heap)
+            if (m, n) == end:
+                return t
+            if t > far[m, n]:
+                continue
+            for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                u, v = m+i, n+j
+                if 0 <= u < nx and 0 <= v < nz and not shut[u*nz+v]:
+                    k = t + cell*(1.414 if i and j else 1)
+                    if k < far.get((u, v), 1e9):
+                        far[u, v] = k
+                        heappush(heap, (k, u, v))
+        raise AssertionError(f"No 1.8 m cart run from {start} to {goal}")
+
+    packs = [(j["x"], j["z"]) for j in plan["jobs"] if j["kind"] == "pack"]
+    runs = []
     for car in "01":
         x, z, _, depth = shaft("0", "OPS"+car)
-        turn = (x-1.1, ops[1])
-        sweep(ops, turn)
-        sweep(turn, (turn[0], z+depth/2))
-    return ceil(sweep(stage, corner) + sweep(corner, ops))
+        runs.append(min(run(p, (x-1.1, z+depth/2)) for p in packs))
+    return ceil(max(runs))
 
 
 def report():

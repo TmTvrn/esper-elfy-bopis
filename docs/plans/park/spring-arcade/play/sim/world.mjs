@@ -68,7 +68,7 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
    for(const [l,g] of Object.entries(grids))plain[l]=g.open.slice()
    burn(grids)
    for(const [l,g] of Object.entries(grids)){
-     const T=[...wish.sites.filter(s=>s.l===l&&s.kind!=='department').map(s=>({x:s.stand[0],z:s.stand[1],name:`${s.kind} ${s.tag||s.temp||''}`.trim()})),
+     const T=[...wish.sites.filter(s=>s.l===l&&s.kind!=='department').map(s=>({x:s.stand[0],z:s.stand[1],name:`${s.kind} ${s.tag||s.temp||s.note||''}`.trim().replace(/^task /,'')})),
        ...wish.links.filter(k=>k.stops[l]&&k.kind==='lift').map(k=>({x:k.stops[l][0],z:k.stops[l][1],name:`lift ${k.tag}`})),
        ...wish.addresses.flatMap(a=>[a.l===l&&{x:a.stand[0],z:a.stand[1],name:a.fixture,soft:true},a.lane?.l===l&&{x:a.lane.stand[0],z:a.lane.stand[1],name:`reserve ${a.lane.label}`,soft:true}]).filter(Boolean)]
      openings.push(...mend(g,plain[l],T))
@@ -231,11 +231,30 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
    const r=world.routes.to({l:b.l,x:b.stand[0],z:b.stand[1]},true),ok=(l,s)=>world.routes.cost(world.routes.level(r,l,true),l,s)<Infinity
    const lost=new Set(),keep=(q,name)=>ok(q.l,q.stand)||(lost.add(name+' cannot be reached with a cart'),false)
    world.addresses=addresses.filter(a=>keep(a,`${a.name} (${a.fixture})`));for(const a of world.addresses)if(a.lane&&!keep(a.lane,`reserve ${a.lane.label}`))a.lane=null
-   world.sites=sites.filter(s=>s===b||['start','carts','stage'].includes(s.kind)||keep(s,`${s.word||s.kind} ${s.tag||s.note||''}`.trim()));notes.push(...lost)
+   // Orders are carried to the counter by hand, so a person's width will do. If its own side is shut in, serve from the open one.
+   const foot=world.routes.to({l:b.l,x:b.stand[0],z:b.stand[1]},false)
+   for(const s of sites)if(s.kind==='counter'){
+     const F=world.routes.level(foot,s.l,false),n=nav[s.l];if(world.routes.cost(F,s.l,s.stand)<Infinity&&n.clear[n.at(...s.stand)]>=.3)continue
+     const at=n.stand(s.x,s.z,4,(X,Z)=>F[n.at(X,Z)]<Infinity);if(!at)continue
+     const d=Math.hypot(at[0]-s.x,at[1]-s.z)||1;s.stand=at;s.beside=true;s.nx=(at[0]-s.x)/d;s.nz=(at[1]-s.z)/d;s.yaw=Math.atan2(-s.nx,-s.nz)
+   }
+   world.sites=sites.filter(s=>s===b||s.kind==='counter'&&world.routes.cost(world.routes.level(foot,s.l,false),s.l,s.stand)<Infinity||['start','carts','stage'].includes(s.kind)||keep(s,`${s.word||s.kind} ${s.tag||s.note||''}`.trim()));notes.push(...lost)
  }
  return world
 }
 // Every land has a light switch. The plan names the spot, or it is the wall nearest the land's staff door.
+/** Real shelf work: `list` holds {l,x,y,z,ang,word,note,open,fix}. Only spots a cart can reach are added. */
+export function shelfWork(world,list){
+ const b=world.of('bench')[0];if(!b)return 0
+ const r=world.routes.to({l:b.l,x:b.stand[0],z:b.stand[1]},true);let n=0
+ for(const q of list){
+   const nav=world.nav[q.l];if(!nav)continue
+   const nx=Math.sin(q.ang),nz=-Math.cos(q.ang),stand=nav.stand(q.x+nx*.95,q.z+nz*.95,.7);if(!stand)continue
+   if(!(world.routes.cost(world.routes.level(r,q.l,true),q.l,stand)<Infinity))continue
+   world.sites.push({...q,y:q.y-world.levels[q.l]+.12,kind:'task',tag:'',stand,nx,nz,yaw:Math.atan2(-nx,-nz),room:world.roomAt(q.l,q.x,q.z)});n++
+ }
+ return n
+}
 export const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway',clock:'Clock Garden',collect:'Figure Vault',cloud:'Cloud Garden'}
 function switches(D,nav,links,sites,{x:hx,z:hz}){
  const home=[hx,hz]

@@ -36,7 +36,9 @@ export class Goods{
    const reach=(s,x,y,z)=>{const [a,b]=[s.lo,s.hi],q=s.b;x-=q[0];y-=q[1];z-=q[2];a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.min(a[2],z);b[0]=Math.max(b[0],x);b[1]=Math.max(b[1],y);b[2]=Math.max(b[2],z)}
    const home=(x,y,z)=>cells.get(key(Math.floor(x/CELL),Math.floor(y/CELL),Math.floor(z/CELL)))
    const whole=(s,b)=>inside(s.b,b.min.x,b.min.y,b.min.z)&&inside(s.b,b.max.x,b.max.y,b.max.z)
-   const piece=(o,g,i,extra)=>{box.copy(g.boundingBox||(g.computeBoundingBox(),g.boundingBox)).applyMatrix4(W);const c=box.getCenter(v);for(const s of home(c.x,c.y,c.z)||[])if(whole(s,box)){s.parts.push({o,i,...extra});s.n++;reach(s,box.min.x,box.min.y,box.min.z);reach(s,box.max.x,box.max.y,box.max.z)}}
+   // A printed pack may have a tab or a lid that reaches past its place, so its middle decides.
+   const most=(s,b)=>inside(s.b,(b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,(b.min.z+b.max.z)/2)&&b.max.x-b.min.x<(s.b[3]-s.b[0])*1.4&&b.max.y-b.min.y<(s.b[4]-s.b[1])*1.4&&b.max.z-b.min.z<(s.b[5]-s.b[2])*1.4
+   const piece=(o,g,i,extra)=>{box.copy(g.boundingBox||(g.computeBoundingBox(),g.boundingBox)).applyMatrix4(W);const c=box.getCenter(v);for(const s of home(c.x,c.y,c.z)||[])if(whole(s,box)||extra&&most(s,box)){s.parts.push({o,i,...extra});s.n+=extra?3:1;reach(s,box.min.x,box.min.y,box.min.z);reach(s,box.max.x,box.max.y,box.max.z)}}
    scene.traverseVisible(o=>{
      if(!o.isMesh||!o.geometry?.attributes.position||o.isSkinnedMesh)return
      for(let q=o;q;q=q.parent)if(SKIP.test(names.get(q)||q.name||''))return

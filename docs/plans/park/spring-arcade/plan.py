@@ -6,6 +6,10 @@ import plan_front,plan_north,plan_loop,plan_attic,plan_crew,plan_out
 clear('screen','lintel','grove','bench','park','refuge','stage','help','root')
 # Two risers slide against their neighbours, so the ways from the spring to the north side of the Loop are over 4 m wide.
 core_to('MEP2',-5.4,48.6);core_to('MEP3',24,48)
+# The kitchen riser stands across its old place, behind the goods lift, so the south-west stair opens onto a 2 m passage.
+for k in [k for k in shafts if k[1]=='GREASE']:shafts[k]=[-38,10.95,2.45,2.05]
+for q in solids:
+    if q['tag']=='GREASE':q['b']=[-38,10.95,2.45,2.05]
 for area in (plan_crew,plan_front,plan_north,plan_loop,plan_attic,plan_out):area.lay()
 # Any tower no area has dressed yet gets a plain one, so nothing is ever missing.
 done={(q['level'],q['tag']) for q in cores}

@@ -156,7 +156,7 @@ export class Shift{
  chore(){
    if(this.tasks.filter(t=>t.type==='chore'&&t.state==='open').length>=2)return
    const done=new Set(this.tasks.filter(t=>t.type==='chore').map(t=>t.site)),me=this.me
-   const list=this.world.of('task').filter(s=>!done.has(s)).sort((a,b)=>this.near2(a)-this.near2(b));if(!list.length)return
+   const list=this.world.of('task').filter(s=>!done.has(s)&&(!s.open||s.open())).sort((a,b)=>this.near2(a)-this.near2(b));if(!list.length)return
    const site=list[this.rng.int(0,Math.min(5,list.length-1))],w=WORK[site.word]||[]
    this.task({type:'chore',site,step:0,title:site.note||w[0]||'Lend a hand',verb:w[0]||'Do it',secs:w[1]||2})
  }
@@ -342,7 +342,7 @@ export class Shift{
      ?{text:'Take the bag to the compactor',where:'Waste bay',verb:'Drop the bag in',at,act:()=>this.work(1,'Compacting',()=>{this.hand=null;this.stats.cleaned++;this.finish(k,'Waste bay done')})}
      :{text:k.title,verb:'Change the bag',at,act:()=>this.work(1.5,'Changing the bag',()=>{this.park();k.bin.fill=0;k.bin.task=false;k.step=1;this.hand={type:'bag',task:k}})}
    if(k.type==='spill')return {text:k.title,verb:'Mop',at,act:()=>this.work(2.6,'Mopping',()=>{this.stats.cleaned++;this.finish(k,'Floor is dry')})}
-   if(k.type==='chore')return {text:k.title,where:this.world.rooms[at.room]?.name,verb:k.verb,at,act:()=>this.work(k.secs,k.title,()=>{this.stats.chores=(this.stats.chores||0)+1;this.finish(k,'Done')})}
+   if(k.type==='chore')return {text:k.title,where:this.world.rooms[at.room]?.name,verb:k.verb,at,act:()=>this.work(k.secs,k.title,()=>{this.stats.chores=(this.stats.chores||0)+1;k.site.fix?.();this.finish(k,'Done')})}
    if(k.type==='return')return {text:k.title,where:'Packing bench',verb:'Look it over',at,act:()=>{
      this.choice={title:`${name(k.key)}. ${k.opened?'The seal is torn and a piece is missing':'Still sealed, box is clean'}`,at,right:k.opened?'aside':'back',options:[{id:'back',label:'Back into stock'},{id:'aside',label:'Set aside'}],on:id=>{
        this.choice=null;const good=id==='back';this.ledger.receive(k.key,1,good);if(good===k.opened)this.slip(good?'That one was opened':'That one was fine to sell');if(good)this.inboundAt=this.t+25

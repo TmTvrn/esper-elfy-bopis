@@ -1,27 +1,111 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wonder Wheel · The Sixth Berth</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#0d1a28;color:#fff8e8;overflow:hidden}#view{display:block;width:100%;height:100%;position:absolute;cursor:grab;touch-action:none}#view:active{cursor:grabbing}
-header,footer,#readout,#hint,#error{position:absolute}header{flex-wrap:wrap}header,footer{left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 26px;gap:12px;pointer-events:none}
-header{top:0;background:linear-gradient(#0e172bce,transparent);padding-bottom:50px}
-footer{bottom:0;background:linear-gradient(transparent,#0b1223d9 78%);padding-top:60px}
-header>*,button,select,input{pointer-events:auto}button,select{border:1px solid #fff4;border-radius:7px;background:#142039e3;color:inherit;padding:10px 12px;font:600 13px system-ui;cursor:pointer}
-button:hover,select:hover{background:#304561}button.active{color:#141e36;background:#ffda85;border-color:#ffda85}select{max-width:30vw}nav{display:flex;gap:5px;flex-wrap:wrap}
-b{display:block;font:bold 24px Georgia,serif;letter-spacing:-.8px}small{color:#a2f8e5;font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase}
-#readout{bottom:83px;left:26px;text-shadow:0 1px 6px #15203f,0 2px 16px #162448;pointer-events:none}
-h1{font:600 clamp(28px,3vw,45px) Georgia;margin:4px 0 7px;letter-spacing:-1px}#hint{right:26px;bottom:87px;font-size:12px;color:#fff;text-shadow:0 1px 5px #000;pointer-events:none}#error{top:30%;left:10%;right:10%;background:#290e39;padding:24px}
-#key{max-width:min(58vw,670px);font-weight:550}body.clean header,body.clean footer,body.clean #readout,body.clean #hint{display:none}
-@media(max-width:1000px){header,footer{padding:12px;flex-wrap:wrap}b{font-size:19px}small{font-size:9px}#readout{bottom:118px;left:12px}#key{max-width:90vw}#hint{display:none}button,select{font-size:12px;padding:7px}select{max-width:50vw}}
-@media(max-width:550px){header{gap:4px}header nav,footer nav{gap:3px}#readout{bottom:103px}b{font-size:16px}#key{font-size:12px}button{padding:6px;font-size:11px}footer{gap:4px}}
-@media(max-width:1250px){footer{flex-wrap:wrap;padding:10px;gap:5px}footer button{padding:6px 8px}#readout{bottom:116px}#hint{display:none}header{flex-wrap:wrap}}
-@media(max-width:600px){footer nav{flex-wrap:nowrap;overflow:auto;max-width:95vw;pointer-events:auto}#readout{bottom:100px}#goto{max-width:45vw}}
+*{box-sizing:border-box}
+:root{--ink:#fff4da;--dim:#d8cdea;--glass:rgba(34,19,62,.9);--brass:#c9974c;--brass-soft:rgba(226,172,79,.45);--warm:#ffd98a}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;background:#140b28;color:var(--ink);overflow:hidden}
+#view{display:block;width:100%;height:100%;position:absolute;cursor:grab;touch-action:none}#view:active{cursor:grabbing}#view:focus{outline:0}
+[hidden]{display:none!important}
+button,select,input{font:600 13px system-ui,sans-serif;color:var(--ink)}
+button,select{border:1px solid var(--brass-soft);border-radius:10px;background:var(--glass);padding:9px 13px;cursor:pointer;min-height:38px}
+button:hover{border-color:var(--warm);background:#3a2468}
+button.active,button[role=tab][aria-selected=true],button.primary,#picture button[aria-pressed=true],#times button[aria-pressed=true]{color:#241242;background:var(--warm);border-color:var(--warm)}
+:focus-visible{outline:3px solid #7ef0ff;outline-offset:2px}
+.glass{background:var(--glass);border:1px solid var(--brass);border-radius:16px;box-shadow:0 14px 44px #0a041899;color:var(--ink)}
+#top,#readout,#hint,#error,#bar,#more,#times{position:absolute}
+#top{left:16px;top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+#top>*{pointer-events:auto}
+#brand{padding:9px 16px 10px;border-radius:14px;background:var(--glass);border:1px solid var(--brass-soft)}
+#brand small{display:block;color:var(--warm);font:700 10px system-ui;letter-spacing:3px;text-transform:uppercase}#brand b{display:block;font:700 19px Georgia,serif}
+#goto{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;min-width:0;padding:0;border:0;opacity:0;pointer-events:none}
+#bar{right:16px;top:14px;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:var(--glass);border:1px solid var(--brass)}
+#bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:62px;min-height:52px;padding:6px 8px;background:transparent;border-color:transparent;font-size:12px}
+#bar button:hover{border-color:var(--brass);background:#3a2468}#bar button.active{background:var(--warm);color:#241242}
+#bar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#volume{width:74px;accent-color:var(--warm)}
+#more{right:16px;top:90px;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 200px);overflow:auto;padding:14px;z-index:3}
+#times{right:16px;top:90px;width:min(360px,calc(100vw - 24px));padding:14px;z-index:3;display:flex;flex-direction:column;gap:10px}
+#times div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#more h3{margin:12px 0 7px;font:700 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}#more h3:first-child{margin-top:0}
+#more div,#more nav{display:flex;flex-wrap:wrap;gap:6px}
+#readout{bottom:20px;left:20px;max-width:min(560px,60vw);text-shadow:0 1px 4px #170a30,0 0 18px #170a30,0 0 6px #170a30;pointer-events:none}
+#readout small{color:var(--warm);font:700 11px system-ui;letter-spacing:2px;text-transform:uppercase}
+h1{font:600 clamp(24px,2.6vw,38px) Georgia,serif;margin:2px 0 4px}#key{font-weight:550}
+#hint{right:20px;bottom:20px;font-size:12px;text-shadow:0 1px 5px #000,0 0 8px #000;pointer-events:none}
+#loading{position:fixed;inset:0;z-index:8;display:grid;place-items:center;text-align:center;background:#140b28;transition:opacity .5s}
+#loading.done{opacity:0;pointer-events:none}#loading small{display:block;color:var(--warm);font:700 12px system-ui;letter-spacing:5px;text-transform:uppercase}#loading b{display:block;font:700 30px Georgia,serif;margin:4px 0 18px}
+#loading .bar{width:min(320px,70vw);height:8px;margin:0 auto;border:1px solid var(--brass);border-radius:6px;overflow:hidden}#loading .bar i{display:block;height:100%;width:100%;background:var(--warm);transform-origin:left;animation:fill 14s cubic-bezier(.1,.7,.3,1) both}
+#loading p{max-width:36ch;margin:14px auto;padding:0 16px;color:var(--dim)}#loading.failed .bar{display:none}
+@keyframes fill{from{transform:scaleX(.03)}to{transform:scaleX(.9)}}
+body.clean #loading{display:none}
+#error{top:30%;left:10%;right:10%;background:#290e39;padding:24px;z-index:9}
+body.clean #top,body.clean #bar,body.clean #more,body.clean #times,body.clean #readout,body.clean #hint,body.clean #placename,body.working #bar,body.working #more,body.working #times{display:none!important}
+dialog{padding:0;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}dialog::backdrop{background:#0d061fa6}
+dialog h2{margin:0;font:600 22px Georgia,serif}
+.x{font-size:22px;line-height:1;min-width:40px;padding:6px}
+#welcome{width:min(560px,calc(100vw - 24px));text-align:center;padding:22px 24px 20px}#welcome::backdrop{background:#0d061f66}
+#welcome .x{position:absolute;right:10px;top:10px}
+#welcome .mark{display:block;width:min(360px,86%);margin:18px auto 6px}
+#welcome p{margin:8px auto;max-width:42ch;font-size:16px}#welcome .kicker{color:var(--warm);font:700 11px system-ui;letter-spacing:4px;text-transform:uppercase;margin:0 auto}
+#welcome .choices{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 12px}#welcome .choices button{min-height:46px;padding:10px 18px;font-size:15px}
+#welcome .controls{font-size:12.5px;color:var(--dim);max-width:none}
+#map[open]{display:flex;flex-direction:column;width:min(1280px,calc(100vw - 20px));height:calc(100dvh - 20px)}
+#map header,#places header{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}#map h2{margin-right:6px}
+#map [role=tablist]{display:flex;gap:4px;flex-wrap:wrap}#map .zoom{display:flex;gap:4px;margin-left:auto}#map .zoom button{min-width:40px;font-size:18px}
+#map .sheet{flex:1;min-height:0;overflow:auto;background:#1a0f33;border-block:1px solid var(--brass-soft);display:grid;align-items:safe center;justify-items:safe center}
+#map svg{display:block}#map .slab{fill:#2f2152}#map .hole{fill:#1a0f33}
+#map .land{stroke-width:.7;stroke-linejoin:round;stroke-opacity:.85;cursor:pointer}
+#map .room{cursor:pointer}#map .room rect{stroke-width:.35}#map .rname{text-anchor:middle;font-weight:700;pointer-events:none}
+#map [data-go]:hover,#map [data-go]:focus-visible{filter:brightness(1.22);outline:none}#map [data-go]:focus-visible rect,#map path[data-go]:focus-visible,#map .stop:focus-visible circle{stroke:#7ef0ff;stroke-width:.9}
+#map .spring .halo{fill:#39d8e6;opacity:.22}#map .spring .eye{fill:#17506a;stroke:#aef6ff;stroke-width:.6}#map .spring path{fill:none;stroke:#aef6ff;stroke-width:.55;stroke-linecap:round}
+#map .track{fill:none;stroke:#ff9ac0;stroke-width:1;stroke-dasharray:2 .8;pointer-events:none}#map .track.far{opacity:.3;stroke-width:.6}
+.badge circle{fill:#fff4da;stroke:#241242;stroke-width:1.4}.badge path,.badge text{fill:#241242}#map .marks{pointer-events:none}#map .stop{cursor:pointer}
+#map .lane{fill:#4a3a72}#map .lane.walk{fill:#3f6b72}#map .street text{font-weight:700;fill:#ffd98a}
+#map .lname text{text-anchor:middle;font-weight:800;fill:#fff4da;stroke:#1a0f33;stroke-width:.28em;paint-order:stroke;pointer-events:none}
+.you circle{fill:#7ef0ff;opacity:.3}.you path{fill:#7ef0ff;stroke:#12082a;stroke-width:1.6;vector-effect:non-scaling-stroke}#map .you{pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:9px 14px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend svg{width:20px;height:20px}
+#places[open]{display:flex;flex-direction:column;width:min(720px,calc(100vw - 20px));height:min(720px,calc(100dvh - 20px))}#places header{justify-content:space-between}
+.find{display:flex;flex-direction:column;gap:4px;padding:0 14px 10px;font-size:12px;color:var(--dim)}.find input{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--brass);background:#1a0f33}
+#places .list{overflow:auto;padding:0 14px 16px;flex:1}#places h3{margin:14px 0 6px;font:700 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}
+#places section{display:flex;flex-wrap:wrap;gap:6px}#places section h3{width:100%}#places section button{text-align:left;font-weight:550}
+#placename{position:absolute;left:50%;top:104px;transform:translate(-50%,6px);width:max-content;max-width:calc(100vw - 32px);text-align:center;padding:10px 24px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--accent,var(--brass));border-bottom-width:4px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s}
+#placename.on{opacity:1;transform:translate(-50%,0)}#placename b{display:block;font:600 24px Georgia,serif;color:var(--accent)}#placename span{font-size:13px}#placename:empty{display:none}
+@media(pointer:coarse){button,select,input[type=range]{min-height:44px;min-width:44px}}
+@media(max-width:700px){
+ #top{left:8px;top:8px}#brand{padding:6px 11px}#brand b{font-size:15px}#brand small{font-size:9px;letter-spacing:2px}button{min-height:44px;min-width:44px}
+ #bar{left:6px;right:6px;top:auto;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-between;gap:0;padding:4px}
+ #bar button{min-width:0;flex:1;padding:5px 1px;font-size:11px}#home{position:fixed;right:8px;top:8px;width:58px;flex:none!important;background:var(--glass)!important;border-color:var(--brass-soft)!important}
+ #bar #home.active{background:var(--warm)!important}
+ #volume{position:fixed;right:12px;bottom:80px;width:140px}
+ #more{left:8px;right:8px;width:auto;top:auto;bottom:80px;max-height:60dvh}#times{left:8px;right:8px;width:auto;top:auto;bottom:80px}
+ #readout{left:12px;bottom:82px;max-width:calc(100vw - 24px)}#key{display:none}#hint{display:none}
+ #placename{top:132px}#map .zoom{margin-left:0}#map h2{flex:1}#map header .x{order:-1;margin-left:auto}#map [role=tablist]{order:2;width:100%;flex-wrap:nowrap;overflow:auto}#map [role=tab]{flex:1;padding:8px 6px}#map .zoom{order:3;position:absolute;right:16px;top:132px}
+ .legend{font-size:11.5px;gap:4px 10px}
+}
+@media(prefers-reduced-motion:reduce){#loading .bar i{animation:none!important;transform:scaleX(.5)}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<canvas id="view" aria-label="Three dimensional floor study"></canvas>
-<header><div><small>Wonder Wheel &nbsp; / &nbsp; 03</small><b>The Sixth Berth</b></div>
-<select id="goto" aria-label="Choose a viewpoint"></select>
-<nav><button id="sit" class="active" hidden>Sit</button><button id="eye">Cart eye</button><button id="night">Night</button><button id="shafts" aria-pressed="true" title="Toggle the new shafts of light in spray, dust and steam">Light shafts</button><button id="motion" title="Trains, crowds, water and signs">Motion</button><button id="sound" aria-pressed="false" title="Sound, made in the page. Off until you press">Sound</button><input id="volume" type="range" min="0" max="1" step="0.05" aria-label="Sound volume" style="width:76px" hidden><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="gray">Grayscale</button><button id="plain" title="Flat, even light: check original colours without glow, gloss or shadow">Plain light</button><button id="reset">Reset</button></nav></header>
+<div id="loading" role="status"><div><small>Wonder Wheel</small><b>The Sixth Berth</b><div class="bar"><i></i></div><p id="loadtext">Fetching and building the park: mountain, rooms, streets and train…</p></div></div>
+<canvas id="view" aria-label="Wonder Wheel in three dimensions. Drag to look, W A S D to walk, M for the map."></canvas>
+<header id="top"><div id="brand"><small>Wonder Wheel</small><b>The Sixth Berth</b></div></header>
+<select id="goto" aria-label="Choose a viewpoint" tabindex="-1" aria-hidden="true"></select>
+<nav id="bar" aria-label="Controls"><button id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10"/></svg><span>Home</span></button><button id="sit" class="active" hidden>Sit</button><button id="night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10Z"/></svg><span>Night</span></button><button id="motion" title="Trains, crowds, water and signs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5 18 12 7 19Z"/></svg><span>Motion</span></button><button id="sound" aria-pressed="false" title="Sound, made in the page. Off until you press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4ZM16 9q2 3 0 6M19 7q3 5 0 10"/></svg><span>Sound</span></button><input id="volume" type="range" min="0" max="1" step="0.05" aria-label="Sound volume" hidden><button id="mapbtn" aria-haspopup="dialog" title="Park map (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 9 4l6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14M15 6v14"/></svg><span>Map</span></button><button id="placesbtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Places</span></button><button id="morebtn" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg><span>More</span></button></nav>
+<div id="more" class="glass" role="group" aria-label="More controls" hidden>
+<h3>See it</h3><div><button id="eye">Cart eye</button><button id="gray">Grayscale</button><button id="plain" title="Flat, even light: check original colours without glow, gloss or shadow">Plain light</button><button id="shafts" aria-pressed="true" title="Toggle the shafts of light in spray, dust and steam">Light shafts</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="reset">Reset</button></div>
+<h3 id="picture-label">Picture</h3><div id="picture" role="group" aria-labelledby="picture-label"><button data-tune="" aria-pressed="true" title="Lowers itself on slower machines">Auto</button><button data-tune="0" aria-pressed="false">Best</button><button data-tune="4" aria-pressed="false" title="For phones and slower computers">Lighter picture</button></div>
+<h3>Cutaway floors</h3><nav id="decks" aria-label="Cutaway floors"></nav>
+<h3>Tours</h3><nav id="tours" aria-label="Tours"></nav></div>
+<div id="times" class="glass" role="group" aria-label="Time of day" hidden><div><button data-hour="dawn" aria-pressed="false">Dawn</button><button data-hour="morning" aria-pressed="false">Morning</button><button data-hour="day" aria-pressed="false">Day</button><button data-hour="golden" aria-pressed="false">Golden</button><button data-hour="dusk" aria-pressed="false">Dusk</button><button data-hour="night" aria-pressed="false">Night</button></div><button id="closing" title="Fireworks over the spring, 45 seconds">Closing show</button><button id="dayrun" aria-pressed="false" title="A whole day in about eight minutes">Let the day run</button></div>
 <div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>
-<div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; H hides controls</div>
-<footer><nav id="tours"></nav><nav id="decks"></nav></footer><div id="error" hidden></div>
-<script>window.onerror=m=>{const e=document.querySelector('#error');e.hidden=false;e.textContent=m}</script>
+<div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; M map &nbsp; · &nbsp; H hides controls</div>
+<div id="error" hidden></div>
+<script>(()=>{const $=id=>document.getElementById(id)
+const fail=(text,detail='')=>{const l=$('loading');l.hidden=false;l.className='failed';$('loadtext').textContent=text+(detail?' ('+detail+')':'')}
+window.parkFailed=fail
+const cannot='This computer’s graphics cannot run the park. Try a current version of Chrome, Edge, Firefox or Safari, with hardware acceleration switched on.'
+let gl=null;try{gl=document.createElement('canvas').getContext('webgl2')}catch{}
+if(!gl)fail(cannot);else gl.getExtension('WEBGL_lose_context')?.loseContext()
+addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT')fail('A piece of the park did not arrive. Check the connection and reload the page.')},true)
+window.onerror=m=>{const loading=!$('loading').hidden&&!$('loading').classList.contains('done')
+ if(loading)return fail(/WebGL/i.test(m)?cannot:'The park could not open.',/WebGL/i.test(m)?'':m)
+ $('error').hidden=false;$('error').textContent=m}})()</script>
 <!-- /*license*/ --><script>/*viewer*/</script></html>

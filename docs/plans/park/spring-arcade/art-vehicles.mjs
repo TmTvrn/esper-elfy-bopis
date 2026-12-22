@@ -2652,7 +2652,7 @@ function hoverGear(g){
  const tile=(x,z)=>{
   const r=Math.hypot(x-CX,z-CZ),k=Math.max(0,Math.min(1,r-2.01))
   const ray=Math.max(0,sin(x*2.143-z*1.033))**4
-  const shade=mix('#b75f59','#ffd882',.50+.16*sin(x*.811+z)+.34*ray)
+  const shade=mix('#8e4038','#e8925a',.50+.16*sin(x*.811+z)+.34*ray)
   const rimBounce=Math.exp(-(((r-2.65)*1.8)**2))*.18
   return mix('#533550',mix(shade,GL,rimBounce),k)
  }

@@ -73,6 +73,7 @@ export class Stage{
    this.cart=this.makeCart();r.add(this.cart)
    this.hold=new T.Group();cam.add(this.hold);this.things=new Map();this.flying=[];this.hands();this.table=new T.Group();r.add(this.table)
    for(const w of world.of('power'))if(!w.drawn){const q=piece('land_switch');q.position.copy(V(w.stand[0]+(w.x-w.stand[0])*.62,world.levels[w.l],w.stand[1]+(w.z-w.stand[1])*.62));q.rotation.y=Math.atan2(w.nx,-w.nz);q.level=w.l;q.key=w.key;r.add(q);(this.switches??=[]).push(q)}
+   this.ledges=world.of('stage').filter(S=>!S.top).map(S=>{const q=piece('stage_shelf');q.position.copy(V(S.x+S.nx*.15,world.levels[S.l]+.92,S.z+S.nz*.15));q.rotation.y=Math.atan2(S.nx,-S.nz);q.level=S.l;r.add(q);return q})
    this.boards=this.board()
    this.bins=world.of('bin').map(b=>b.drawn||b.plan?null:this.bin(b));wireLight(r);wireLight(this.hold)
  }
@@ -168,9 +169,9 @@ export class Stage{
      const b=c.bay,o=c.order,out=c.state==='out',gone=out?s.t-c.left:0,since=s.t-c.at,here=s.me.l===b.l
      const who=this.put('guest'+o.no,()=>person(o.no+c.hue));let gx,gz,face,step=0
      if(b.kind==='counter'){ // on foot: up to the far side of the counter, and away with the bag
-       const gate=[b.x-b.nx*8+b.nz*2,b.z-b.nz*8],at=[b.x-b.nx*1.55,b.z-b.nz*1.55],e=out?Math.min(1,Math.max(0,gone-.7)/4):1-Math.min(1,since/4)
+       const by=b.beside,gate=by?[b.stand[0]+b.nx*6-b.nz*1.2,b.stand[1]+b.nz*6+b.nx*1.2]:[b.x-b.nx*8+b.nz*2,b.z-b.nz*8],at=by?[b.stand[0]-b.nz*1.2,b.stand[1]+b.nx*1.2]:[b.x-b.nx*1.55,b.z-b.nz*1.55],e=out?Math.min(1,Math.max(0,gone-.7)/4):1-Math.min(1,since/4)
        gx=at[0]+(gate[0]-at[0])*e;gz=at[1]+(gate[1]-at[1])*e;const moving=move&&e>0&&e<1,D=Math.hypot(gate[0]-at[0],gate[1]-at[1])
-       face=moving?Math.atan2((gate[0]-at[0])*(out?1:-1),-(gate[1]-at[1])*(out?1:-1)):Math.atan2(b.nx,-b.nz);step=moving?e*D:0;who.visible=here&&(move?e<1:!out)
+       face=moving?Math.atan2((gate[0]-at[0])*(out?1:-1),-(gate[1]-at[1])*(out?1:-1)):by?Math.atan2(b.stand[0]-at[0],at[1]-b.stand[1]):Math.atan2(b.nx,-b.nz);step=moving?e*D:0;who.visible=here&&(move?e<1:!out)
      }else{
        const dx=b.car[0]-b.stand[0],dz=b.car[1]-b.stand[1],side=Math.abs(dx)>=Math.abs(dz)?[Math.sign(dx),0]:[0,Math.sign(dz)]
        const p=this.put('car'+o.no,()=>this.vehicle(o.no)),e=out?Math.max(0,gone-1.3)/3:Math.max(0,1-since/2.6),off=move?18*Math.min(1,e)**2:0
@@ -209,6 +210,7 @@ export class Stage{
    for(const [k,q] of this.things)if(!q.seen){this.root.remove(q);free(q);this.things.delete(k)}
    // The pin keeps about the same size on screen, so it never covers what it points at.
    if(this.pin.visible)this.pin.scale.setScalar(Math.min(1,Math.max(.24,Math.hypot(this.pin.position.x-eye.x,this.pin.position.y-eye.y-1.62,this.pin.position.z+eye.z)/6)))
+   for(const q of this.ledges)q.visible=q.level===s.me.l
    for(const q of this.switches||[])q.visible=q.level===s.me.l||s.me.l==='0'&&q.level==='G'
    this.writeBoard(s);for(const g of this.boards)g.visible=g.level===s.me.l
    s.bins.forEach((b,i)=>{const g=this.bins[i];if(!g)return;const f=Math.min(1.25,b.fill);g.visible=b.l===s.me.l;g.heap.position.y=.25+.62*Math.min(1,f);g.heap.scale.y=f>.8?.5+(f-.8)*1.4:.3})
@@ -278,7 +280,7 @@ export class Stage{
    const busy=!!s.busy||!!s.ride;H.visible=!s.ride;H.position.set(bx,by-(busy&&!h?.12:0),0)
    this.gun.visible=!both&&!(s.cart.held&&!h);this.palm.visible=h?.type==='item';this.left.visible=this.right.visible=!!both
    const aim=this.pulse?.018:0;this.gun.position.set(.25,-.235+aim*.4,-.5+aim);this.gun.rotation.set(.1,.2,0)
-   if(h?.type==='item'){const y=-.2-z[1]*.38,d=-.52-Math.max(0,Math.max(...z)-.2)*.7;this.load.position.set(-.17,y-.12*(1-up),d);this.load.rotation.set(.08,.32,0);this.palm.position.set(-.17,y-.12*(1-up)-.002,d);this.palm.rotation.set(.1,.1,0)}
+   if(h?.type==='item'){const y=-.12-z[1]*.42,d=-.6-Math.max(0,Math.max(...z)-.2)*1.1;this.load.position.set(-.17,y-.12*(1-up),d);this.load.rotation.set(.08,.32,0);this.palm.position.set(-.17,y-.12*(1-up)-.002,d);this.palm.rotation.set(.1,.1,0)}
    if(both){const y=-.36-.1*(1-up)-(z[1]>.3?.1:0);this.load.position.set(0,y,-.72);this.load.rotation.set(.2,0,0);for(const [q,x] of [[this.left,-1],[this.right,1]]){q.position.set(x*(z[0]/2+.004),y+.1,-.66);q.rotation.set(.14,0,0)}}
  }
  /** Packing in plain view: things go in, the lid closes, tape runs across, the label lands. */

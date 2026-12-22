@@ -4,7 +4,7 @@ import layout from '../layout.json'
 import stock from '../stock.json'
 import products from './products.json'
 import spots from './spots.json'
-import {buildWorld,audit} from './sim/world.mjs'
+import {buildWorld,shelfWork,audit} from './sim/world.mjs'
 import {Shift} from './sim/shift.mjs'
 import {Race} from './sim/race.mjs'
 import {Bot} from './sim/bot.mjs'
@@ -64,7 +64,16 @@ export function workShift(view){
    enter();hud.show(true);hud.intro(!!world,best())
    setTimeout(()=>{if(!saved||shift)return;prepare();if(running)return;hud.intro(true,best())},world?0:60)
  }
- const plan=()=>world??=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
+ const plan=()=>{
+   if(world)return world
+   world=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
+   // The shelves themselves say what needs filling or turning.
+   const S=ctx.stock,name=p=>world.addresses.find(a=>a.key==='stock/'+p)?.name,at=(q,word,note,open,fix)=>({l:String(q.level),x:q.x,y:q.y,z:q.z,ang:q.ang,word,note,open,fix})
+   if(S)world.shelf=[S.gaps.length,S.untidy.length,shelfWork(world,[
+     ...S.gaps.map(g=>at(g,'fill',`Fill the gap${name(g.product)?': '+name(g.product):' on the shelf'}`,()=>g.need>0,()=>S.restock(g))),
+     ...S.untidy.map(q=>at(q,'face',`Straighten ${name(q.product)||'the shelf'}`,()=>S.untidy.includes(q),()=>S.faceUp(q)))])]
+   return world
+ }
  function lens(){cam.near=.06;cam.fov=innerWidth<innerHeight?82:FOV;cam.updateProjectionMatrix()}
  function prepare(options={}){
    plan()
@@ -154,6 +163,7 @@ export function workShift(view){
    if(/^start:/.test(a)){mode=a.slice(6);prepare({mode});return begin()}
    if(a==='choose')return hud.intro(true,best())
    if(a==='leave')return close()
+   if(a==='show'){const h=saved?.hour;close();S().choose?.('Ridge');S().hour?.('night');S().finale?.();setTimeout(()=>{if(!shift&&!roam&&h!=null)S().hour?.(h)},47e3);return}
    if(a==='restart'){prepare({mode});return begin()}
    if(!running)return
    if(roam)return a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?(resting=!!window.study?.map,resting&&look.release(),window.study?.map?.()):a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0

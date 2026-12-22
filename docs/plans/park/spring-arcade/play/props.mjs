@@ -76,6 +76,11 @@ define('land_switch',b=>{
  b.bar([[0,1.33,-.05],[0,1.42,-.13]],.016,{c:STEEL,n:7,smooth:false});b.ball(.036,0,1.43,-.145,{c:ORANGE,n:10});b.ball(.022,.085,1.47,-.06,{c:GO,n:8,glow:true});b.ball(.022,-.085,1.47,-.06,{c:WAIT,n:8,glow:true})
  b.lathe([[.05,0],[.11,.05],[.115,.07],[.001,.075]],0,1.66,-.06,{c:ORANGE,n:12});b.cyl(.075,.012,0,1.655,-.06,{c:'#fff3c8',glow:true,n:12});b.chamfer(.05,1.12,.05,0,.56,.03,{c:STEEL2,r:.01});b.chamfer(.16,.05,.12,0,.025,.02,{c:DARK,r:.015})
 })
+// The two boards that ready orders stand on, on the front of a staging bay. Top of the lower one is 0.
+define('stage_shelf',b=>{
+ for(const y of [0,.245]){b.chamfer(1.46,.022,.3,0,y-.011,0,{c:STEEL,r:.006});b.chamfer(1.46,.05,.014,0,y-.02,-.156,{c:ORANGE,r:.005});for(const x of [-.44,0,.44])b.box(.2,.03,.004,x,y-.02,-.165,{c:CREAM})}
+ for(const x of [-.7,0,.7]){b.chamfer(.03,.62,.03,x,.1,.14,{c:SLATE,r:.006});b.bar([[x,-.17,.13],[x,-.03,-.09]],.011,{c:STEEL2,n:6,smooth:false})}
+})
 // ---- parcels. Unit size .34 x .24 x .26, front south, stands on y 0.
 const parcel=(name,c,c2,cold)=>define(name,b=>{
  b.chamfer(.34,.24,.26,0,.12,0,{c:[mix(c,DARK,.12),c],r:.008});b.box(.055,.004,.264,0,.2405,0,{c:TAPE});b.box(.055,.07,.004,0,.206,-.1315,{c:TAPE});b.box(.055,.07,.004,0,.206,.1315,{c:TAPE})

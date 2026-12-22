@@ -186,7 +186,7 @@ function dress(cells,xs,zs){
  // East parapet: ledges facing the RAIL side.
  for(let z=20;z<=50;z+=7.5){P('ledge',44.6,17.6+hash(z,3),z,-PI/2,1.3);P('vine',45.1,17.8,z+2.6,-PI/2,1.4)}
  // Crags with their lit windows stand proud of the faces: each walks out from inside the rock to where the face is low.
- const crags=[['crag_l_a',33,6,-PI/2*-1],['crag_xl_b',34,11,PI/2],['crag_m_b',33,2,PI/2],['crag_l_b',49,72,PI/2],['crag_xl_a',50,75,-PI/2],
+ const crags=[['crag_l_a',33,6,-PI/2*-1],['crag_xl_b',34,11,PI/2],['crag_m_b',33,2,PI/2],['crag_l_b',49,72,PI/2],
    ['crag_xl_a',38,101,0],['crag_l_a',15,107,0],['crag_l_b',-62,122,0],['crag_l_b',8,108,PI],['crag_xl_b',83,30,-PI/2],['crag_l_a',83,26,PI/2],['crag_m_a',80,8,-PI/2]]
  for(const [n,x0,z0,a] of crags){
    const dx=sin(a),dz=-cos(a);let x=x0,z=z0
@@ -194,5 +194,5 @@ function dress(cells,xs,zs){
    if(Math.min(height(x,z),cap(x,z))>-1&&cap(x+dx*3,z+dz*3)>12)P(n,x,-.3,z,a)
  }
  for(const [n,x,z,a,s] of [['crag_m_b',-71.9,43,-PI/2,1],['crag_s_a',-71.6,49,-PI/2,1.2],['crag_m_a',-71.9,54,-PI/2,1.05],
-   ['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9],['crag_l_a',23,85.4,PI,.95],['crag_xl_a',35,85.6,PI,.9]])P(n,x,-.3,z,a,s)
+   ['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9]])P(n,x,-.3,z,a,s)
 }

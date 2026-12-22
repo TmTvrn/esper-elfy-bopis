@@ -314,14 +314,18 @@ export function seedCourt(){
    }
  }
  face(9,45.55)
- surface(5.99,.01,4.29,.004,['#49234e','#673165','#85457a','#6d3b72','#4b2955'],12,7)
+ // In the park the wall is a low planter back, so the court sees the street and the Switchyard behind it.
+ const low=!!ctx.P.streets
+ if(low){surface(5.99,.01,1.36,.004,['#49234e','#673165','#85457a','#6d3b72','#4b2955'],12,2);plate(0,.68,-.1,5.99,1.36,.19,'#4a2856',.03,plum);plate(0,1.4,-.08,6.1,.1,.34,gold,.03,sun)}
+ else surface(5.99,.01,4.29,.004,['#49234e','#673165','#85457a','#6d3b72','#4b2955'],12,7)
  for(const [y,h,c] of [[.18,.158,plum],[1.42,.064,gold],[3.34,.098,gold],[4.236,.118,bronze]]){
+   if(low&&y>1.3)continue
    plate(0,y,.046,5.985,h,.045,c,.018,sun)
  }
  // Recessed dark-aubergine seating alcove so family silhouettes pop crisply
  face(7.67,45.55)
  plate(0,.91,.041,3.34,1.18,.025,'#35153c',.08,plum)
- for(const s of sides){
+ if(!low)for(const s of sides){
    plate(s*1.63,2.38,.045,.07,1.9,.042,gold,.015,sun)
    // Upper frieze structural ribs framing the central 1.56m x 0.778m (2:1) M11 bay
    plate(s*1.63,3.783,.045,.07,.79,.042,gold,.015,sun)
@@ -329,7 +333,7 @@ export function seedCourt(){
  }
  // M11 (#146): Carved purple-opal & gold seed frieze — one fitted 2:1 repeat recessed
  // 34 mm behind the gold transom/cornice rails & ribs, 8 mm proud of base wall (x∈[6.89,8.45], y∈[3.394,4.172]).
- {const loader=new T.TextureLoader()
+ if(!low){const loader=new T.TextureLoader()
   const friezeTex=(url,cs)=>{
     const t=loader.load(url,()=>globalThis.study?.draw?.())
     t.colorSpace=cs;t.wrapS=T.ClampToEdgeWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4
@@ -384,7 +388,7 @@ export function seedCourt(){
   ctx.group('details0').add(strawField)
  }
  // Embossed golden branching tendrils, sapphire side leaves & glowing wall-gems
- for(const s of sides){
+ if(!low)for(const s of sides){
    for(let j=0;j<3;j++){
      const root=[-.42+s*.03,1.457,.084],k=1.75+j*.49
      const trace=[root,[-.42+s*.24,k-.22,.084],[-.42+s*(.65+j*.088),k,.078],[-.42+s*1.32,k+.05,.078],[-.42+s*1.98,k-.3,.072]]
@@ -395,10 +399,12 @@ export function seedCourt(){
    }
  }
  // Hero giant sculpted glowing golden leaf-prism relief!
+ if(!low){
  bevelLeaf([-.44,1.46,.105],[-.98,3.26,.085],.33,'#30236b','#5b46a8','#a684eb',gold,.05)
  bevelLeaf([-.42,1.466,.125],[.76,3.18,.135],.52,'#a83d20','#f07e28','#ffdf6e',sun,-.03)
  bevelLeaf([-.36,1.55,.215],[.54,2.98,.235],.34,'#e86f22','#ffae33','#fff9bd',cream,.04)
  for(const [x,y] of [[-.08,2.24],[.16,2.68],[-1.12,2.16],[1.22,2.58]])star(x,y,.42,.115,cream)
+ }
  // Two-tier curved inlaid plum-wood slat bench with brass nosing & armrests
  for(let i=0;i<12;i++){
    const x=-1.37+i*.247,d=.68-.079*x*x

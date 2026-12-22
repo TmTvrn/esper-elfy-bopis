@@ -1802,6 +1802,7 @@ export default function build(){
 // name the scary show and the straight-on family route (plates start 2.5 m up, so carts and hover traffic pass under); a calm
 // green dash line follows the lane at floor level. The release gets a blade on the theatre wall and the same dash line south.
 export function familyCues(){
+ if(ctx.P.streets)return                     // the street signs carry these words now, from the plan
  ctx.group('details0')
  const GREEN='#6fd6b4', PLUMD='#2c1030'
  // bypass blades: slim pole against the plinth face, arm over the lane, double-sided plates

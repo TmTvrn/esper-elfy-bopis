@@ -208,6 +208,7 @@ const rideBlade=(name,sub)=>canvasMat('c10ride'+name,704,236,(a,W,H)=>{
  a.strokeStyle=CYAN;a.lineWidth=8;a.strokeRect(4,4,W-8,H-8)
 })
 function aisleLabels(){
+ if(ctx.P.streets)return                     // the lane has its own signs now, from the plan
  const {box,beam,group}=ctx
  group('toys40')
  const plate=(mat,x,y,z,w,h,face)=>{const m=new T.Mesh(geoPlane,mat);m.position.copy(V(x,y,z));m.scale.set(w,h,1);if(face<0)m.rotation.y=PI;ctx.groups.toys40.add(m)}
