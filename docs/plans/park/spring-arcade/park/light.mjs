@@ -322,15 +322,19 @@ export function fillField(world){
  // Lamp colour is softened towards white: full lamp orange would turn every violet wall brown.
  for(let c=0;c<N;c++){const i=c*4,y=(.3*L[0][c]+.55*L[1][c]+.15*L[2][c])*(1-TINT);const h=Math.min(1,3*L[3][c]/Math.max(1e-6,L[0][c]+L[1][c]+L[2][c]))
    const cell=c%(NX*NZ),b=Math.floor(c/(NX*NZ)),stay=kept[b][cell]
-   for(let q=0;q<3;q++){const v=(L[q][c]*TINT+y)*GAIN;d[i+q]=dayside[c*3+q]=half(v);nightside[c*3+q]=half(b<3?v:v*((1-h)*LATE[q]+h*Math.min(LATE[q],HOUSE[q]*stay/.3))+spot[c*3+q])}
+   // Where a dozen shelf strips meet, the sum is far more than any one lamp gives, and white cards lose their print. The
+   // top is bent over, all three colours by the same share, so the hue stays.
+   const top=Math.max(L[0][c],L[1][c],L[2][c])*TINT*GAIN+y*GAIN,ease=top>KNEE?(KNEE+(top-KNEE)/(1+(top-KNEE)/ROOM))/top:1
+   for(let q=0;q<3;q++){const v=(L[q][c]*TINT+y)*GAIN*ease,n=b<3?v:v*((1-h)*LATE[q]+h*Math.min(LATE[q],HOUSE[q]*stay/.3))+spot[c*3+q]*ease;d[i+q]=dayside[c*3+q]=half(v);nightside[c*3+q]=half(n)}
    d[i+3]=half(S[c])}
  mixed=0;field.needsUpdate=true
  const late={},full=T.DataUtils.fromHalfFloat
  for(const l of '012B'){let s=0,n=0,hi=0;const y=bands[l][0]+1;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1){const q=(L[0][c]+L[1][c]+L[2][c])/3*GAIN;s+=q;n++;hi=Math.max(hi,q)}}mean[l]=[+(s/n).toFixed(2),+hi.toFixed(2)]
    let t=0;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1)t+=(full(nightside[c*3])+full(nightside[c*3+1])+full(nightside[c*3+2]))/3}late[l]=+(t/n).toFixed(2)}
- return {ms:Math.round(performance.now()-t0),parts,mean,late}
+ const spread={};for(const l of '012B'){const y=bands[l][0]+1,v=[];for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1)v.push((full(dayside[c*3])+full(dayside[c*3+1])+full(dayside[c*3+2]))/3)}v.sort((a,b)=>a-b);spread[l]=[.1,.5,.8,.9,.95,.99].map(k=>+v[Math.floor(k*v.length)].toFixed(2))}
+ return {ms:Math.round(performance.now()-t0),parts,mean,late,spread}
 }
-const GAIN=4.4,TINT=.5
+const GAIN=4.4,TINT=.5,KNEE=1.7,ROOM=1.5        // from 1.7 the light grows ever slower and stays under 3.2
 // ---------------------------------------------------------------- after dark
 // How strong a lamp's own pool is.
 const POOL=2.4

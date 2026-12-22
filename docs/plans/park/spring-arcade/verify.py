@@ -174,9 +174,11 @@ RAIL=dict(bin=12,seat=18,clock=40)                                      # open g
 KINDS=dict(bin=('bin','bin1'),seat=('bench','perch'),water=('water',),map=('map',),safety=('safety','aed'),aed=('aed',),clock=('clock',))  # the defibrillator cabinet holds an extinguisher too
 HALLS={'S3','L1','PARADE','NOOK','REST','DIN'}      # courts and halls: their whole floor counts as street
 BACK={'STAGE','HATCHN','LANE1'}                      # crew only
+STAFF={'1':((-35.6,10.9,-22.2,12.3),(-22.3,0,-17.7,12.3))}        # behind the chilled cases and the counter of the Canopy Market: cooks only
 def street(l):
     """The floor where every limit must hold. A shop with a front and a floor of its own counts from its door."""
     shops=[B(r['b']) for k,r in rooms.items() if r['level']==l and (k in BACK or k not in HALLS and 'floor' not in r.get('off',()))]
+    shops+=[box(*b) for b in STAFF.get(l,())]
     return plate(l).intersection(box(-40,0,40,90)).difference(unary_union(shops).buffer(.05)) if shops else plate(l)
 SEATS=('bench','seats','settee','seat')          # built seats count as well as placed ones
 STEP=.25

@@ -1950,15 +1950,6 @@ export default function build(){
   rollCage(-48.0,38.45,TEAL2,F,.9);rollCage(-47.1,38.45,SUN,F,.5);rollCage(-46.2,38.45,PLUM2,F,1.0);rollCage(-45.3,38.45,SKY2,F,.7)
   sign('Cage bay',-46.65,F+1.78,37.64,1.7,.3,SLATE,PI,HAZ)
   rollCage(-56.3,38.45,'#8a96a8',F,.0);rollCage(-56.15,38.65,'#8a96a8',F,.0)
-  // pallet jack parked with its forks to the aisle, next to the cold block
-  {
-   const x=-54.2
-   for(const s of [-1,1]){bx(x+s*.2-.07,x+s*.2+.07,F+.06,F+.14,37.9,39.0,'#5a6577');discX(x+s*.2,F+.06,38.95,.06,.1,INK)}
-   bx(x-.28,x+.28,F+.12,F+.34,37.75,38.15,FIREQ);beam([x,F+.3,37.95],[x,F+1.15,37.78],.025,STEELD);bx(x-.14,x+.14,F+1.12,F+1.2,37.7,37.82,HAZ)
-  }
-  // a loose tote stack on the cold block's face and a "Cold stock" plate
-  for(let i=0;i<4;i++){bx(-55.65,-55.15,F+i*.2,F+.18+i*.2,37.8,38.4,i%2?WHITE:TEAL2);bx(-55.67,-55.13,F+.16+i*.2,F+.2+i*.2,37.78,38.42,TEAL)}
-  sign('Cold stock',-54.8,F+1.75,37.64,1.6,.3,TEAL,PI,IVORY)
  }
 
  // ---------------------------------------------------------------------------------------------------

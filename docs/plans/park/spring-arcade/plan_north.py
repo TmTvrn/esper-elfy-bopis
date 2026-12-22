@@ -149,7 +149,7 @@ def small_():
     # Bright Street
     P('bin1','dig',L,-4.3,51.98,NORTH)
     P('bench','dig',L,-24,55.55,0);P('bin','dig',L,-21.4,55.6,0)
-    P('map','dig',L,-26.8,55.55,0);P('planter','dig',L,-39.2,52.8,0);P('bench','dig',L,-37.2,52.8,NORTH);P('water','dig',L,-19.6,58.5,EAST)
+    P('map','dig',L,-26.8,55.55,0);P('bench','dig',L,-37.2,52.8,NORTH);P('water','dig',L,-19.6,58.5,EAST)
     P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-35.6,52.7,0);P('bin','dig',L,-34.4,52.7,NORTH)
     for x in (-11.5,-7.5):P('pendant','dig',L,x,54.4,0,y=5.05)
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
@@ -238,7 +238,7 @@ def crew_():
     for n,x,z,a in (('crew_host_wave',27.7,16.25,NORTH),('crew_clerk_serve',31.15,16.75,NORTH),('crew_clerk_stand',33.35,16.75,NORTH),('crew_stocker_kneel',33.2,75.0,NORTH),
             ('crew_picker_push',18.8,73.9,EAST),('crew_cleaner_mop',21.55,60.9,WEST),('crew_technician_reach',11.2,63.7,0),('crew_stocker_lift',5.9,77.2,WEST),('crew_host_stand',-3.1,58.4,SOUTH)):
         put(n,None,L,x,z,a)
-    for n,x,z,a in (('pickcart',18.8,74.7,EAST),('mopset',21.5,58.9,0),('wetsign',21.0,61.7,.4),('restock',34.6,75.0,EAST),('cartonstack',5.3,77.6,0),('stepladder',-17.9,79.3,.5),
+    for n,x,z,a in (('pickcart',18.8,74.7,EAST),('mopset',22.4,61.4,0),('wetsign',21.0,61.7,.4),('restock',34.6,75.0,EAST),('cartonstack',5.3,77.6,0),('stepladder',-17.9,79.3,.5),
             ('totestack',31.2,15.5,0),('cleancart',-12.4,51.9,EAST),('basketstack',26.4,17.6,0),('basketstack',14.5,57.3,0),('restock',24.7,42.3,0)):
         put(n,None,L,x,z,a)
 
@@ -251,7 +251,7 @@ def switches_():
 
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
-    for level,land,x,z,ang in (('0','tide',25,47,pi/2),('0','yard',22.5,67,pi/2),('0','tide',-8.3,47.6,0),('0','tide',36,42,-pi/2),):put('map',land,level,x,z,ang)
+    for level,land,x,z,ang in (('0','tide',25,47,pi/2),('0','yard',22.5,67,pi/2),('0','tide',-8.3,47.6,0),('0','tide',36.8,42,-pi/2),):put('map',land,level,x,z,ang)
 
 def people_():
     G=lambda *a:groups.append([L,*a])
@@ -271,4 +271,4 @@ def play_():
     job('face',L,37.6,32,EAST,'Tumble Yard nests');job('fill',L,25.4,63.6,NORTH,'skiff rack');job('claim',L,28,81.4,NORTH,'check the ride-on, tie its claim tag')
     job('hand',L,28.2,16.3,NORTH,'claim desk, East Gate');job('scan',L,31.1,16.3,NORTH,'East Gate checkout');job('bin',L,7.6,68.2,WEST,'court bins');job('bin',L,-4.3,52.6,SOUTH,'Bright Street bins')
     job('mop',L,20.3,60.55,EAST,'ink on the floor');job('wind',L,10.2,74,NORTH,'tower clock');job('reset',L,13.1,63.7,NORTH,'turn the table for the next engine')
-    job('collect',L,28.4,45.4,EAST,'racers off the track');job('wipe',L,31.4,35.9,NORTH,'soft floor');job('pick',L,20,63.9,NORTH,'print wall');job('pick',L,-9.5,67.8,NORTH,'strata counter')
+    job('collect',L,29.7,45.4,WEST,'racers off the track');job('wipe',L,31.4,35.9,NORTH,'soft floor');job('pick',L,20,63.9,NORTH,'print wall');job('pick',L,-9.5,67.8,NORTH,'strata counter')

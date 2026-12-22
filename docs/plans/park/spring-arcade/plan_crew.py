@@ -51,6 +51,8 @@ def ground():
     part('door','0',-59,84.12,N,land='crew',W=2.76,w=2.1,H=3)
     # Stock control: six columns of racks with three 2.2 m aisles, and working rooms where three sealed blocks stood.
     cluster('opsblocks','0',[-57.6,28.7,13.6,8.2],None)
+    for q in solids:
+        if q['tag']=='Aerial' and q['k']=='cage':q['b']=[-62,66,13,15.2]    # room for a cart between the frame and the floor machines
     cluster('opsracks','0',[-57.6,43.2,13.3,10.5],None)
     lose(lambda q:q['room']=='OPS' and q['k'] in ('bulk','prep'))
     for i,x in enumerate(RACKS):
@@ -174,14 +176,14 @@ def doors():
     line=lambda l,z0,z1,h=5.55:part('partition',l,-40.15,z0,w=.15,d=round(z1-z0,2),h=h)
     door=lambda l,z,land,W=3,w=2,H=5.4,**k:part('door',l,-40.12,z,E_,land=land,W=W,w=w,H=H,**k)
     door('0',10.2,'tide',W=2.4,w=1.7);line('0',0,9);line('0',11.4,16.02);line('0',17.98,52.4)
-    door('0',54,'dig',W=3.2);line('0',55.6,56)
+    door('0',54,'dig',W=3.2)
     door('1',18.2,'market');line('1',0,3.5);line('1',5.5,16.7);line('1',19.7,20.6)
     door('1',4.5,'market',W=2,w=1.3)
     part('door','1',-38.55,38.7,N,land='clock',W=2.9,w=2,H=5.4);line('1',38.6,52.5)
     door('1',54.1,'clock',W=3.2);line('1',55.7,56)
     # Vestibules: the inner door is never in line with the outer one, so nobody sees through.
-    part('door','0',-42.4,11.05,N,land='crew',W=2.8,w=1.9,H=5.4);part('partition','0',-43.9,8.7,w=.12,d=2.3,h=5.5);part('partition','0',-43.78,8.7,w=3.6,d=.12,h=5.5)
-    part('door','0',-43.6,53.6,W_,land='crew',W=2.6,w=1.8,H=5.4);part('partition','0',-43.6,52.2,w=3.4,d=.12,h=5.5);part('partition','0',-43.6,55.8,w=3.4,d=.12,h=5.5)
+    part('door','0',-42.4,11.05,N,land='crew',W=2.8,w=1.9,H=5.4);part('door','0',-43.84,9.85,W_,land='crew',W=2.3,w=1.3,H=5.4);part('partition','0',-43.78,8.7,w=3.6,d=.12,h=5.5)
+    part('door','0',-43.6,53.6,W_,land='crew',W=2.6,w=1.8,H=5.4);part('partition','0',-42.6,52.2,w=2.4,d=.12,h=5.5);part('partition','0',-43.6,55.8,w=2.15,d=.12,h=5.5)
     part('partition','0',-43.73,54.9,w=.12,d=.9,h=5.5)
 
 def hatches():
@@ -263,7 +265,7 @@ def small():
     p('toolwall','1',-41,53.2,W_) if False else p('rollcage','1',-41,51.6,W_)
     # ---- Underway
     u=lambda kind,x,z,ang=0,**k:put(kind,'under','B',x,z,ang,**k)
-    u('bin',-36,39.4,S_);u('water',-47.6,37.2,E_);u('map',-47.55,34.6,E_);u('bench',-47.6,31.6,E_);u('bin',-56.8,23.4,S_);u('safety',-47.7,22.4,E_)
+    u('bin',-36,39.4,S_);u('water',-47.6,37.2,E_);u('map',-47.55,34.6,E_);u('bench',-47.6,29.2,E_);u('bin',-56.8,23.4,S_);u('safety',-47.7,22.4,E_)
     for z in (21.5,38.6):u('bench',39.5,z,W_)
     u('bin1',39.5,24,W_);u('safety',39.6,36,W_);u('map',34.5,40.4,E_);u('water',39.5,34,W_)
     # Work light first: one lamp every six metres over every path, colour only as an accent.
@@ -361,12 +363,12 @@ def reach_groups():
         ('tide','0',-28.5,35.6,W_,('bin1',)),('tide','0',-28.55,34.3,W_,('perch',)),
         # foot of the southwest stairs, Station and Loop, and the pocket behind the Market stalls
         ('tide','0',-39.6,11.6,E_,('safety',)),('tide','0',-39.35,17.5,E_,('perch',)),('tide','0',-34.2,16.42,N,('safety',)),
-        ('market','1',-39.62,10.3,E_,('safety',)),('','1',-34.9,11.5,E_,('totestack',)),('market','1',-33.9,11.5,E_,('perch',)),('market','1',-33.1,11.5,0,('bin1',)),
+        ('market','1',-39.62,10.3,E_,('safety',)),('','1',-34.9,11.5,E_,('totestack',)),
         # inside the Grin, beside the side exit
         ('midway','G',-20.3,67.5,W_,('aed',)),('midway','G',-20.45,66.4,W_,('bin1',)),
         # Station
         ('tide','0',21.4,31.82,N,('safety',)),('dig','0',-2.6,52.42,N,('safety',)),('yard','0',36,86.25,S_,('safety',)),
-        ('yard','0',15.26,75.9,E_,('safety',)),('star','0',19.1,.5,N,('safety',)),('tide','0',-13.64,44.65,E_,('aed',)),('tide','0',-35.09,46.3,E_,('safety',)),('tide','0',-27.8,16.38,N,('aed',)),
+        ('yard','0',15.26,75.9,E_,('safety',)),('star','0',19.1,.5,N,('safety',)),('tide','0',-13.64,44.65,E_,('aed',)),('tide','0',-27.8,16.38,N,('aed',)),('tide','0',-27.66,39.5,E_,('safety',)),('','0',-35.05,44.3,E_,('totestack',)),('','0',-35.05,45.3,E_,('totestack',)),('','0',-35.05,46.3,E_,('totestack',)),
         # Loop
         ('collect','1',.76,62.64,S_,('safety',)),('collect','1',3.82,50.4,E_,('aed',)),('market','1',21.58,3.3,W_,('aed',)),('midway','1',24.8,47.58,S_,('safety',)),
         # Attic
@@ -375,8 +377,10 @@ def reach_groups():
         for k in kinds:put(k,land,l,x,z,ang)
     # found with the walking check: the wall spot that brings the most floor inside its limit
     for land,l,x,z,ang,k in (
-        ('dig','0',-39.41,56.8,W_,'aed'),
-        ('tide','0',-34.97,44.3,E_,'clock'),
+        ('dig','0',-39.41,56.8,W_,'safety'),
+        ('dig','0',-38.75,52.62,N,'aed'),
+        ('dig','0',-4.38,59.8,E_,'safety'),
+        ('dig','0',-4.25,60.7,E_,'clock'),
         ('tide','0',-35.03,6.8,E_,'clock'),
         ('dig','0',5.85,69.3,S_,'bin'),
         ('yard','0',18.6,65.62,S_,'bin1'),
@@ -384,9 +388,8 @@ def reach_groups():
         ('tide','0',-5.6,5.92,S_,'bin1'),
         ('tide','0',-33.2,16.54,N,'bin1'),
         ('yard','0',15.38,76.9,E_,'bin1'),
-        ('tide','0',-34.96,45.3,E_,'bin1'),
         ('yard','0',34.96,49.8,W_,'bin1'),
-        ('yard','0',-2.9,69.52,S_,'perch'),
+        ('dig','0',-4.2,58.85,E_,'perch'),
         ('tide','0',-35.01,11.75,E_,'perch'),
         ('tide','0',-7.6,50.2,E_,'perch'),
         ('clock','1',-39.2,52.41,N,'safety'),
@@ -408,15 +411,11 @@ def reach_groups():
         ('cloud','2',-29.5,12.52,S_,'bin1'),
         ('cloud','2',-32.8,52.48,N,'bin1'),
         ('midway','G',-27.2,59.49,S_,'safety'),
-        ('midway','G',-39.36,61.8,E_,'bin1'),
+        ('midway','G',-39.36,63.2,E_,'bin1'),
         ('midway','G',-26.2,59.36,S_,'bin1'),
         ('midway','G',-20.64,62.3,W_,'bin1'),
-        ('yard','0',15.38,77.9,E_,'bin1'),
-        ('market','1',-30.52,22.8,E_,'bin1'),
-        ('midway','G',-39.36,60.8,E_,'bin1'),
-        ('midway','G',-20.64,61.3,W_,'bin1'),
         # by hand, in the narrow ends
         ('collect','1',7.9,59.6,S_,'bin1'),        ('yard','0',-14.4,70.34,N,'map'),('star','0',20.5,.75,N,'bin1'),('yard','0',39.4,42.4,W_,'bin1'),('yard','0',31.6,70.6,0,'bin1'),('tide','0',-39.35,9.7,E_,'bin1'),('pipe','0',-39.4,40.8,E_,'bin1'),('tide','0',6.2,10.7,S_,'bin1'),
-        ('market','1',-20.2,.62,N,'bin1'),('market','1',-19.4,.62,N,'perch'),('market','1',-18.1,.6,N,'map'),('market','1',-18.75,10.9,W_,'bin1'),('market','1',-24.0,13.95,N,'bin1'),('market','1',-23.2,13.95,N,'perch'),
+        ('market','1',-12.4,.62,N,'bin1'),('market','1',-15.9,.62,N,'perch'),('market','1',-14.0,.6,N,'map'),('market','1',-24.0,13.95,N,'bin1'),('market','1',-23.2,13.95,N,'perch'),
         ('cloud','2',-22.55,.62,N,'bin1'),('collect','1',-19.6,79.5,S_,'bin1'),('midway','G',-32.8,73.6,S_,'bin1'),
         ):put(k,land,l,x,z,ang)

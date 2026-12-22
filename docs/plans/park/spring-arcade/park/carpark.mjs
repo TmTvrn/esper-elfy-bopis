@@ -114,6 +114,6 @@ export function carpark(){
 
  // ---- the road west: kerbs both sides, and trees behind them ----
  for(const z of [-29.15,-20.85])for(let x=-149;x<-61;x+=2.02)box(x,.09,z,1.96,.18,.32,'#a89ac0')   // plain stones: the road is seen in passing
- for(let x=-146,i=0;x<-64;x+=9,i++)for(const [z,d] of [[-31.6,0],[-18.2,4.5]]){const px=x+d,y=Math.max(0,lawn(px,z))
+ for(let x=-146,i=0;x<-64;x+=13,i++)for(const [z,d] of [[-31.6,0],[-18.2,4.5]]){const px=x+d,y=Math.max(0,lawn(px,z))
   place(i%2?'otree_e':'otree_c','out',px,y-.05,z,i*1.7+d,.55+h(px,z)*.25);place('tuft','out',px+.9,y,z+.5,i,1.6)}
 }

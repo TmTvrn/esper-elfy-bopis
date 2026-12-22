@@ -48,6 +48,7 @@ function nightly(mat,{sheen='#b8b0d8',glow=0,inlay=0,patch,key=''}={}){
   patch?.(s)
  }
  mat.customProgramCacheKey=()=>'night'+key
+ mat.userData.rigid=true
  return mat
 }
 
@@ -787,6 +788,7 @@ lidMat.onBeforeCompile=s=>{
   #include <opaque_fragment>`)
 }
 lidMat.customProgramCacheKey=()=>'lid-night'
+lidMat.userData.rigid=true
 const modules={}
 function moduleGeo(k,v){
  const key=k+v;if(modules[key])return modules[key]

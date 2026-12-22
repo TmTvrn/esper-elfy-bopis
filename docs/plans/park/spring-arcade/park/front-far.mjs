@@ -91,6 +91,6 @@ export function frontFar(){
  hero('Pond · family room','props0',family);hero('Care · picture signs','props0',marks)
  ctx.group('props0');const {sign}=ctx
  sign('CLEAN WATER',-22.4,Y+2.72,31.62,.9,.17,'#12302e',PI,'#d8fff0')
- sign('RETURNS',9.28,Y+.6,7.99,.74,.2,'#0d4a54',PI,'#fff2d4');sign('PRAMS AND CHAIRS',10.7,Y+.6,7.99,.98,.17,'#0d4a54',PI,'#fff2d4')
- sign('PRAMS AND CHAIRS TO BORROW',21.74,Y+1.72,1.42,1.8,.2,'#0d4a54',-PI/2,'#ffe39a')
+ sign('RETURNS',9.28,Y+.6,7.99,.74,.2,'#0d4a54',PI,'#fff2d4');sign('STROLLERS AND CHAIRS',10.7,Y+.6,7.99,.98,.17,'#0d4a54',PI,'#fff2d4')
+ sign('STROLLERS AND CHAIRS TO BORROW',21.74,Y+1.72,1.42,1.8,.2,'#0d4a54',-PI/2,'#ffe39a')
 }

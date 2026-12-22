@@ -123,12 +123,16 @@ export function screens({level='1',y=0}){
    // a scarf and a feather thing thrown over the top
    if(i!==1){b.box(.26,.05,.13,-.06,1.99,0,{c:SET[i]});for(const s of[-1,1])b.box(.26,.44-.1*(s>0),.015,-.06,1.78,s*.07,{c:[mix(SET[i],INK,.25),SET[i]]})}else for(let k=0;k<6;k++)b.ball(.07,-.24+k*.095,2.0+.03*(k%2),0,{c:k%2?PINK:'#ffd0dc',gem:1})},'crew',level,x,y,z,i%2?-.5:.5,false)
 }
+// a soap creature: three eyes to the room, two foam feelers
+const bobbler=(b,u,y,z,c)=>{b.ball(.09,u,y+.075,z,{c,detail:0,s:[1.05,.85,1]})
+ for(const k of[-1,0,1]){b.ball(.024,u+k*.045,y+.095+(k?0:.02),z-.075,{c:CREAM,detail:0});b.ball(.011,u+k*.045,y+.095+(k?0:.02),z-.096,{c:INK,detail:0})}
+ for(const k of[-1,1]){b.bar([[u+k*.03,y+.14,z],[u+k*.06,y+.2,z]],.007,{c:INK,n:3});b.ball(.022,u+k*.06,y+.21,z,{c:CREAM,gem:1})}}
 export function washWall({level='1',y=0}){
  const X=-46.1
  fit('wash|wall',b=>{b.box(7.7,.5,.05,0,.3,0,{c:['#1c5b62',TEAL2]});b.box(7.76,.07,.09,0,.58,-.02,{c:CREAM});b.box(7.7,.1,.1,0,2.62,-.03,{c:ORANGE})
-   // towels on pegs, no two alike, a shelf of duck-billed soap things, a hanging fern
+   // towels on pegs, no two alike, a shelf of soap bobblers with three eyes, a hanging fern
    b.box(3.0,.08,.05,-2.2,1.62,-.03,{c:[WOOD2,WOOD]});for(let i=0;i<8;i++){const u=-3.5+i*.37,c=SET[(i*5)%6];b.cyl(.016,.1,u,1.62,-.09,{c:'#e2b45c',rx:PI/2,n:4});b.box(.26,.62+.12*(i%3),.05,u,1.28-.06*(i%3),-.09,{c:[mix(c,INK,.18),c]});b.box(.262,.06,.054,u,1.08-.08*(i%3),-.09,{c:CREAM})}
-   b.box(2.3,.05,.24,2.6,1.02,-.13,{c:[WOOD2,WOOD]});for(let i=0;i<6;i++){const u=1.65+i*.38,c=SET[(i+3)%6];i%2?b.lathe([[.06,0],[.07,.14],[.03,.18],[.03,.23]],u,1.045,-.14,{c,n:7}):(b.ball(.09,u,1.12,-.14,{c,detail:0,s:[1.1,.8,1]}),b.ball(.055,u-.07,1.22,-.14,{c,gem:1}),b.box(.06,.02,.05,u-.13,1.21,-.14,{c:ORANGE}))}
+   b.box(2.3,.05,.24,2.6,1.02,-.13,{c:[WOOD2,WOOD]});for(let i=0;i<6;i++){const u=1.65+i*.38,c=SET[(i+3)%6];i%2?b.lathe([[.06,0],[.07,.14],[.03,.18],[.03,.23]],u,1.045,-.14,{c,n:7}):bobbler(b,u,1.045,-.14,c)}
    for(const u of[-.2,.75]){b.bar([[u,2.6,-.12],[u,2.3,-.14]],.008,{c:INK,n:3});pot(b,u,2.08,-.16,1.1,['#c4633f','#ee8a55'],u>0?2:5)}
  },'crew',level,X,y,19.96,0,false)
  board({key:'washwall',level,x:X,y,z:19.96,ang:0,p:{x:0,y:2.12,w:7.6,h:.88,z:.02},bg:'#2f8f92',px:150,draw:(g,W,H)=>{ // a tide of everyone who ever washed here

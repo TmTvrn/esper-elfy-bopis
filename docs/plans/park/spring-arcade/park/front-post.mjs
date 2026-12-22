@@ -65,6 +65,14 @@ function collect(b){
  b.box(.5,5,5.2,3.95,2.55,8.75,{c:['#0d4a54','#157a80']})
  b.box(4.1,5,.14,6.3,2.55,7.8,{c:DEEP});b.box(.1,5,1.4,12.06,2.55,7.2,{c:[DEEP,TEAL]})
  for(const z of [6.5,7.85])b.box(.2,5,.12,12.06,2.55,z,{c:GOLD})
+ // The pier beside the Keel holds the parcel lift's works. A closed crew door in its south face says so.
+ b.at(-4.42,Y,6.03,0,()=>{
+   for(const s of [-1,1])b.box(.1,2.3,.1,s*.56,1.15,-.04,{c:GOLD,bevel:.02});b.box(1.22,.1,.12,0,2.33,-.04,{c:GOLD,bevel:.02});b.box(1.02,2.24,.04,0,1.14,-.02,{c:[DEEP,TEAL]})
+   b.box(.8,.5,.02,0,.42,-.045,{c:GOLD});b.box(.74,.44,.02,0,.42,-.055,{c:DEEP});for(let i=0;i<4;i++)b.box(.62,.025,.03,0,.29+i*.09,-.065,{c:DIM,rx:.4})
+   b.cyl(.19,.05,0,1.62,-.045,{c:GOLD,n:14,rx:PI/2});b.cyl(.15,.055,0,1.62,-.05,{c:'#ffd98f',n:14,rx:PI/2,glow:true});star(b,.12,0,1.62,-.085,{c:DEEP})
+   b.bar([[.38,.92,-.05],[.38,.92,-.12],[.38,1.22,-.12],[.38,1.22,-.05]],.018,{c:GOLD,n:7});b.box(.1,.15,.03,-.4,1.12,-.05,{c:INK});b.box(.05,.05,.012,-.4,1.14,-.07,{c:MINT,glow:true})
+   b.box(1.1,.02,.3,0,.012,-.2,{c:INK})
+ })
  // Front of the Collect counter and the lit header over it, both facing the door.
  b.at(8.4,Y,3.7,-PI/2,()=>{
    b.box(5,.1,.06,0,.06,-.04,{c:INK});b.box(5.06,.06,.12,0,1.0,-.04,{c:GOLD,bevel:.02});b.box(4.9,.025,.02,0,.93,-.05,{c:WARM,glow:true});b.box(4.9,.03,.03,0,.17,-.03,{c:GOLD})

@@ -1,4 +1,4 @@
-// The Showground's islands: a swing carousel of toy boats, two back-to-back throwing stalls, a sweet cart, a double row of
+// The Midway's islands: a swing carousel of toy boats, two back-to-back throwing stalls, a sweet cart, a double row of
 // games, curved benches before the band and high tables beside them. The cart street round them stays 2.6 m or wider.
 import {every} from './clock.mjs'
 import {setPower,powerAt} from './power.mjs'
@@ -176,7 +176,7 @@ function houseLights(){
  const {x,z}=HOUSE,stage=(a,c)=>Math.hypot(a-x,c-(z+2.8))<4.4||a>26&&a<35.4&&c>43,house=(a,c)=>!stage(a,c);let down=false
  every(()=>{const h=clock(x,z,17),on=h>=0&&h<15.5
   if(on&&!down&&powerAt('1',x,z-7)>.97){down=true;setPower('midway1',.2,{from:[x,z-14],speed:9,only:house})}
-  else if(!on&&down){down=false;if(powerAt('1',x,z-7)>.3)setPower('midway1',1,{from:[x,z],speed:7})}})
+  else if(!on&&down){down=false;if(powerAt('1',x,z-7)>.12)setPower('midway1',1,{from:[x,z],speed:7})}})
 }
 export function loopShow(){metal('midway');
  houseLights()

@@ -71,7 +71,18 @@ function reeds(b){
  })
  wall(-20,42,0,12);wall(-28,40.32,PI/2,3.25)
 }
+// A lit board that stands out from the reeds beside the way in, so the baths and the Lagoon show from the ring.
+function wayBoard(b){
+ b.at(-25.98,Y,41.2,PI/2,()=>{
+   b.chamfer(1.46,.96,.1,0,2.72,0,{c:['#0f4f52',JADE],r:.05});b.box(1.34,.84,.115,0,2.72,0,{c:'#10363c'})
+   for(const y of [2.27,3.17])b.box(1.4,.03,.13,0,y,0,{c:'#9dfff0',glow:true});for(const x of [-.4,.4])b.bar([[x,3.2,0],[x,3.62,0]],.022,{c:CU,n:7})
+   b.bar([[-.72,3.62,0],[.78,3.62,0]],.035,{c:[DK,CU],n:7});for(const s of [-1,1])b.ball(.055,s*.75,3.62,0,{c:'#ffd98f',glow:true,detail:1})
+   for(const f of [-1,1])for(let i=0;i<3;i++)b.bar([[-.52+i*.36,2.4,f*.065],[-.43+i*.36,2.45,f*.065],[-.34+i*.36,2.4,f*.065],[-.25+i*.36,2.44,f*.065]],.014,{c:'#5cf0e4',n:5,glow:true})
+ })
+}
 export function frontPipe(){
+ hero('Lagoon · board at the way in','props0',wayBoard)
+ for(const [x,a,r] of [[-25.91,PI/2,'\u2192'],[-26.05,-PI/2,'\u2190']]){ctx.sign(r==='\u2192'?'Baths '+r:r+' Baths',x,Y+2.93,41.2,1.2,.27,'#10363c',a,'#fff2d4');ctx.sign(r==='\u2192'?'Lagoon '+r:r+' Lagoon',x,Y+2.63,41.2,1.2,.24,'#10363c',a,'#9dfff0')}
  hero('Pipe Row · lamps and dials','props0',lamps);hero('Lagoon · reed lights','props0',reeds)
  // The Sluice: moving goo in the long tank and down from its pipes. The Little Lagoon: water on the shelf, over the lip and in the pool.
  pool({level:'0',y:1.372,outline:[[-39.6,20.2],[-36.44,20.2],[-36.44,35.8],[-39.6,35.8]],tone:'goo',flow:[.05,.3],foam:.35})

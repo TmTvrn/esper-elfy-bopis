@@ -635,9 +635,12 @@ export default function build(){
     gem(p(.224,1.414,.510),.012,.016,.008,'#ffe6f5','#ffffff',4)
   }
 
-  // ---- JELLY MILK COUNTER & ILLUMINATED GLASS PASTRY/PARFAIT SHOWCASE (z 0.9..2.5) ----
+  // ---- JELLY MILK COUNTER & ILLUMINATED GLASS PASTRY/PARFAIT SHOWCASE (z 1.2..2.5) ----
+  // The case is drawn 1.6 m long and pressed to 1.32 m, so the kitchen has a way in between it and the south wall.
   dst=opaque
+  const nz=z=>2.55-(2.55-z)*.82,marks=[opaque.p.length,glaze.p.length]
   {
+    const B=(x0,x1,h0,h1,z0,z1,c,lit)=>box((x0+x1)/2,Y+(h0+h1)/2,(nz(z0)+nz(z1))/2,x1-x0,h1-h0,nz(z1)-nz(z0),c,0,0,0,lit)
     B(-18.54,-17.46,0,.007,.82,2.58,'#36152f')                             // painted floor contact shadow
     B(-18.45,-17.55,0,.12,.9,2.5,'#4a2f6a')
     B(-18.46,-17.54,.007,.036,.89,2.51,INK2)                               // recessed plinth toe-kick
@@ -646,7 +649,7 @@ export default function build(){
     B(-18.45,-17.57,.12,.95,.9,2.5,JPINK)
     B(-18.55,-17.4,.95,1.0,.85,2.55,CREAM)
     B(-17.42,-17.392,.962,.986,.85,2.55,'#dce6eb')                         // chrome counter edge rail
-    const jf=F('e',-17.55,0,0)
+    const jq=F('e',-17.55,0,0),jf={...jq,q:(k,u,v,n,w,...r)=>jq.q(k,nz(u),v,n,w*.82,...r),disc:(u,...r)=>jq.disc(nz(u),...r),text:(q,u,v,n,w,...r)=>jq.text(q,nz(u),v,n,w*.82,...r)}
     jf.q('box',1.7,.5,.014,1.55,.38,.034,'#7a4ec2')                        // beveled outer lavender molding
     jf.q('box',1.7,.5,.024,1.5,.34,.03,JLILAC)
     jf.q('box',1.7,.325,.036,1.52,.016,.014,'#d9c4ff')                     // plaque lower catchlight rail
@@ -695,7 +698,7 @@ export default function build(){
       pipe([[z+.010,1.844,xTop+.013],[z+.024,1.884,xTop+.032]],.0095,CREAM,5)
       // Middle shelf: tilted jewel ruby gummy cubes on crisp cream-gold mini trays with bright specular facets
       spin(z,1.314,xMid,8,[[0,.084,brass],[.008,.080,CREAM]])
-      S('box',xMid,1.405,z,.134,.134,.134,RUBY,false,.38,.72,.28)
+      S('box',xMid,1.405,nz(z),.134,.134,.134,RUBY,false,.38,.72,.28)
       gem([z+.024,1.445,xMid+.074],.020,.026,.012,'#ff7ca0','#ffffff',4)
       gem([z-.022,1.385,xMid+.072],.014,.014,.010,'#ff4a7c','#ffc4d8',4)
       // Bottom shelf: squat golden-caramel puddings (flan) on scalloped cream porcelain plates with glossy ruby caps
@@ -714,6 +717,12 @@ export default function build(){
       gquad([ua+.16,h1+.01,xf-.007],[ub+.16,h1+.01,xf-.007],[ub+.21,h2-.01,xt+.016],[ua+.21,h2-.01,xt+.016],'#ffffff',al*1.1,'#fff9e6',al*.9)
     }
   }
+  ;[opaque,glaze].forEach((q,n)=>{for(let i=marks[n]+2;i<q.p.length;i+=3)q.p[i]=-nz(-q.p[i])})
+  // the half door of the kitchen stands open against the wall; two marks on the floor show where it swings
+  B(-18.05,-17.95,0,1.02,.02,.1,INK2);S('seed',-18,1.06,.06,.06,.06,.06,JPINK)
+  B(-19.02,-18.07,.2,.92,.045,.085,JPINK);B(-19.02,-18.07,.9,.95,.03,.1,CREAM);B(-19.02,-18.07,.18,.22,.035,.095,brass)
+  S('post',-18.55,.6,.095,.15,.02,.15,brass,false,Math.PI/2);S('post',-18.55,.6,.105,.12,.02,.12,CREAM,false,Math.PI/2)
+  for(const x of[-18.44,-17.6])B(x,x+.05,.004,.012,.12,1.1,JPINK)
 
   // Emit the three tight BufferGeometry meshes: opaque Melt House + showcase, people1 scooper, and RGBA glassware.
   const emit=(batch,targetGroup,name,isGlaze=false)=>{
@@ -827,16 +836,16 @@ export default function build(){
  }
  // JELLY MILK ad: alien girl, glossy lettering, ruby gummy, flan with red jam, pudding cup (replaces the web ad, no site elements)
  {
-  const a=F('e',-20.145,0,1.7)
+  const a=F('e',-20.145,0,2.2)                                         // on the wall; the kitchen door is south of it
   a.q('box',0,2.3,-.03,1.72,2.32,.04,INK2)                               // stepped outer shadow backing
   a.q('box',0,2.3,0,1.6,2.2,.04,'#4a1d6b')
   a.q('box',0,3.44,.015,1.66,.10,.07,JPINK)                              // pink top cornice cap
   a.q('seed',-.15,3.1,.02,.75,.55,.03,JPINK);a.q('seed',.5,1.85,.02,.5,.4,.03,YEL)                // colour blobs behind
   a.q('half',-.05,2.0,.05,1.0,.75,.04,CREAM)                                                      // arch window
   a.q('box',-.05,2.0,.05,1.0,.01,.04,CREAM)
-  pip('e',-20.1,2.35,1.65,.34,'portrait')
+  pip('e',-20.1,2.35,2.15,.34,'portrait')
   a.q('flute',.25,1.9,.12,.1,.3,.1,'#ffc2dc');a.q('post',.25,2.07,.12,.11,.04,.11,JLILAC)             // cup in hand
-  beam([-20.1,Y+2.05,1.95],[-20.1,Y+2.3,2.0],.012,PINK)
+  beam([-20.1,Y+2.05,2.45],[-20.1,Y+2.3,2.5],.012,PINK)
   a.q('seed',0,3.35,.04,.7,.2,.05,JPINK);a.text('JELLY MILK',0,3.35,.11,1.05,.24,JPINK,CREAM)                // glossy lettering
   a.text('SOFT SIDE OF JOY',0,3.05,.075,1.2,.2,'#4a1d6b',YEL)
   a.q('box',-.55,1.65,.1,.26,.26,.2,RUBY,false,.4,.7,.3)                                           // ruby gummy

@@ -20,8 +20,8 @@ export class Race extends Shift{
    this.shelves=[this.target,this.decoy];this.by=new Map([...this.by,[this.target.key,this.target],[this.decoy.key,this.decoy]])
    const lane=w.addresses.filter(a=>a.lane).sort((a,b)=>w.routes.cost(F,'0',a.lane.stand)-w.routes.cost(F,'0',b.lane.stand))[0]?.lane
    this.reserve=lane&&{...lane,label:lane.label+' ◆'};this.stop=from;this.bay=w.of('bay')[2]||w.of('bay')[0]
-   const f=n.field([this.target.stand],false),reach=SPEED.run*7.5;let best=null
-   for(let c=0;c<f.length;c+=7)if(f[c]<reach&&f[c]>reach-1.5&&n.clear[c]>.7){const d=Math.abs(n.x(c)-this.target.x)+Math.max(0,n.z(c)-at[1])*3;if(!best||d<best[0])best=[d,c]}
+   const f=n.field([this.target.stand],false),reach=SPEED.run*7.5;let best=null // on the guests' side, east of the crew doors
+   for(let c=0;c<f.length;c+=7)if(f[c]<reach&&f[c]>reach-1.5&&n.clear[c]>.7&&n.x(c)>-39){const d=Math.abs(n.x(c)-this.target.x)+Math.max(0,n.z(c)-at[1])*3;if(!best||d<best[0])best=[d,c]}
    const s=best?[n.x(best[1]),n.z(best[1])]:this.target.stand;Object.assign(this.me,{l:'0',x:s[0],z:s[1],y:w.levels[0],yaw:Math.atan2(this.target.x-s[0],this.target.z-s[1])})
    this.shopperFrom=n.stand(at[0]+13,at[1]-5,6)||[at[0]+8,at[1]-3]
    const o={no:4471,guest:'Order 4471',code:'471',temp:'ambient',lines:[{key:this.target.key,ask:this.target.key,qty:1,got:0,from:'shelf'}],made:0,due:12,state:'waiting',tote:-1,bay:null,parts:[]};this.orders.push(o)

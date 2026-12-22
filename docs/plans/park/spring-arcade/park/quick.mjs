@@ -109,9 +109,12 @@ function movers(scene,view){
  run(0,0,view);scene.updateMatrixWorld(true)
  return moved
 }
-// The park's light (light.mjs) hooks every material but moves and cuts nothing, so those still count as ordinary.
-const ordinary=m=>m.onBeforeCompile===hook||m.customProgramCacheKey()==='park '
-const solid=m=>!m.transparent&&!m.alphaTest&&!m.alphaMap&&!m.alphaHash&&m.opacity===1&&m.depthWrite&&m.depthTest&&m.colorWrite&&ordinary(m)&&!m.isShaderMaterial&&!m.wireframe&&!m.displacementMap&&!m.clippingPlanes
+// The park's light (light.mjs) hooks every material but moves and cuts nothing, so those still count as ordinary. The
+// built pieces share the figures' material, which only moves vertices that carry aPerson. Any other shader that moves and
+// cuts nothing says so with userData.rigid.
+const ordinary=(m,g)=>{if(m.onBeforeCompile===hook||m.userData.rigid)return true
+ const k=m.customProgramCacheKey();return k==='park '||k==='park people-idle'&&!g.attributes.aPerson}
+const solid=(m,g)=>!m.transparent&&!m.alphaTest&&!m.alphaMap&&!m.alphaHash&&m.opacity===1&&m.depthWrite&&m.depthTest&&m.colorWrite&&ordinary(m,g)&&!m.isShaderMaterial&&!m.wireframe&&!m.displacementMap&&!m.clippingPlanes
 
 // A drawn-at-will index over a list of pieces: only the pieces asked for are copied in, and only when the list changes.
 function picker(geometry,count,copy){
@@ -333,7 +336,7 @@ function build(scene,moving,split){
      }
      return
    }
-   if(Array.isArray(m)||!solid(m))return
+   if(Array.isArray(m)||!solid(m,o.geometry))return
    const g=o.geometry,pos=g.attributes.position,ix=g.index,n=(ix?ix.count:pos.count)/3
    // pick the faces that could ever be big enough, in the shape's own space, before visiting every instance
    let largest=0;const faces=[]
@@ -367,7 +370,7 @@ function build(scene,moving,split){
    const g=o.geometry,count=o.isInstancedMesh?o.count:1,m=o.material
    if(!count)return
    if(!g.boundingBox)g.computeBoundingBox()
-   const custom=[].concat(m).some(q=>!ordinary(q)||q.isShaderMaterial),pad=custom?.3:0
+   const custom=[].concat(m).some(q=>!ordinary(q,g)||q.isShaderMaterial),pad=custom?.3:0
    const rec={o,count,at:new Float32Array(6*count),mark:new Uint32Array(count),on:new Uint8Array(count),
      glint:[].concat(m).some(q=>q.isMeshBasicMaterial),inst:o.isInstancedMesh,ids:new Uint32Array(count),n:-1,home:o.matrixWorld.elements.slice(),shape:g,edits:versions(g),dead:false,
      seen:0,shown:false,tris:(g.index?g.index.count:g.attributes.position.count)/3}
@@ -621,7 +624,7 @@ export function quick(scene,view={}){
      local=r.box
    }
    if(local.isEmpty())return false
-   const m=o.material,custom=Array.isArray(m)?m.some(q=>!ordinary(q)||q.isShaderMaterial):!ordinary(m)||m.isShaderMaterial
+   const m=o.material,custom=Array.isArray(m)?m.some(q=>!ordinary(q,g)||q.isShaderMaterial):!ordinary(m,g)||m.isShaderMaterial
    BOX.copy(local).applyMatrix4(o.matrixWorld).expandByScalar(custom?.6:.05)
    const {min:a,max:b}=BOX,q=SPAN
    q[0]=a.x;q[1]=a.y;q[2]=a.z;q[3]=b.x;q[4]=b.y;q[5]=b.z

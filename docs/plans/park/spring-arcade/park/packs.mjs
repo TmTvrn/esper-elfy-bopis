@@ -10,7 +10,9 @@ const INK=fix('#1d1834'), CREAM=fix('#f6ecd2'), METAL=fix('#c9ced8'), BRASS=fix(
 function maker(){
  const pos=[],uv=[],paint=[]
  // front uv is the planar projection of the whole cell, so chamfers and bulges carry the print round the edge
- const tri=(a,b,c,p,map)=>{for(const v of [a,b,c]){pos.push(...v);const m=map?map(v):[v[0]+.5,v[1]];uv.push(...m);paint.push(...p)}}
+ // A print on the far side is turned over, so a bottle or a can reads properly from behind too.
+ const back=(a,b,c)=>{const nx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),nz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);return nz<-.2*Math.hypot(nx,ny,nz)}
+ const tri=(a,b,c,p,map)=>{const over=p[3]===1&&back(a,b,c);for(const v of [a,b,c]){pos.push(...v);const m=map?map(v):[v[0]+.5,v[1]];uv.push(over?1-m[0]:m[0],m[1]);paint.push(...p)}}
  const quad=(a,b,c,d,p,map)=>{tri(a,b,c,p,map);tri(a,c,d,p,map)}
  // plain box; faces: f front, b back, s sides, t top, u under. null leaves a face off.
  function box(x0,x1,y0,y1,z0,z1,f,s=f,t=s,b=s,u=s,map){

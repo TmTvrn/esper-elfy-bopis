@@ -154,11 +154,11 @@ def small_():
     # Collectors' Quarter
     for x in (-12,12):p('bin',Q,x,84.5,N)
     p('map',Q,4.4,83.3,N);p('clock',Q,-13,83,N);p('bench',Q,-10.7,82.6,N);p('bench',Q,1.3,82.6,N);p('bench',Q,9.6,84.6,N);p('planter',Q,-13,86.6,N);p('planter',Q,13,86.6,N)
-    p('safety',Q,3.6,78.95,N);p('bench',Q,1,79.1,N);p('bin1',Q,2.6,79)
+    p('safety',Q,3.6,78.95,N);p('bench',Q,1,79.1,N);p('bin1',Q,2.6,79,N)
     p('tree',Q,-1,56.4);p('perch',Q,.7,56.4,E_);p('perch',Q,-2.7,56.4,W_);p('perch',Q,-1,54.7,S_);p('perch',Q,-1,58.1,N)
     p('bin',Q,-6.1,53.2,E_);p('clock',Q,-4.3,52.5,N);p('map',Q,0,52.65,N)
     p('water',Q,2.6,52.7,N)
-    for z in (62.8,65.4,68):p('bench',Q,14.5,z,E_)
+    p('bench',Q,14.5,62.8,E_);[p('bench',Q,14.6,z,W_) for z in (65.4,68)]    # two face the walk, so a wheelchair can stop beside them
     p('bin',Q,8.2,69.6);p('tree',Q,10.4,67.6);p('perch',Q,10.4,66,S_);p('perch',Q,10.4,69.2,N);p('lamp',Q,12.8,71.6);p('planter',Q,12.5,60.6,E_);p('bin1',Q,17.4,58.4,S_)
     p('lamp',Q,18.2,58.4)
     # Cast Parade: a lamp for every aisle

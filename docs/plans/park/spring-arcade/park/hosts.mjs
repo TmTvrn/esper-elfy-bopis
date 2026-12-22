@@ -16,7 +16,7 @@ export const HOSTS=[
  ['pipe','0',-19.4,24,1,'fitter','Pipe fitter','One more turn and the goo behaves.'],
  ['tide','0',-32.6,44.4,0,'keeper','Lagoon keeper','I skim the lagoon so the lights can see themselves.'],
  ['orchard','0',30,26,3,'steward','Tumble steward','Shoes off, hops on. I will watch the hoop.'],
- ['dig','0',-25,62,1,'usher','Grin usher','This way. I have the lamp, you have the nerve.'],
+ ['dig','0',-18.3,67,1,'usher','Grin usher','This way. I have the lamp, you have the nerve.'],
  ['collect','1',-2,61.8,0,'appraiser','Appraiser','Hmm. A fine one. Turn it to the light.'],
  ['paper','2',-8.8,9.2,0,'folder','Paper folder','Crease twice and it wants to fly.'],
  ['orchard','2',23.8,32.8,3,'gardener','Gardener','Every seed here gets a name before lunch.'],

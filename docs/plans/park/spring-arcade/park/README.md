@@ -119,7 +119,7 @@ The parts every land uses.
 | [north-lean.mjs](north-lean.mjs) | The northern builds, drawn with fewer triangles where nobody can tell from three metres: thin rods get four sides, small blocks lose their cut edges, thin hoops three sides and beads eight faces. |
 | [north-relief.mjs](north-relief.mjs) | The last blank walls of the north: the freight yard by night above the Relay steps, the enamel line map in the lift passage, three lit boxes in the cliff of Crawler Canyon, and the marks that feet leave. |
 | [north-rooms.mjs](north-rooms.mjs) | Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by the freight lift, and the big wheel at the back of Cycles. |
-| [north-tumble.mjs](north-tumble.mjs) | Tumble Grove: padded floor of big stitched cells, low walls, the keystone arch and its keeper. |
+| [north-tumble.mjs](north-tumble.mjs) | Tumble Yard: padded floor of big stitched cells, low walls, the keystone arch and its keeper. |
 | [north-turn.mjs](north-turn.mjs) | What the northern lands do when the wave from the spring passes them: one act each, 8 to 14 seconds, then back to work. |
 | [north-under.mjs](north-under.mjs) | Understone: a giant mech asleep along the back wall. |
 | [north-walls.mjs](north-walls.mjs) | Room sides of the kit walls: the kit dresses only the street face, so each shop here gets its own inner skin. |
@@ -133,7 +133,7 @@ The parts every land uses.
 | [land-loop.mjs](land-loop.mjs) | Level 1, the Loop, and the Grin hall: everything modelled new for the present plan. |
 | [loop-aloft.mjs](loop-aloft.mjs) | One thing to look up at in each land: melon balloons sailing down the Canopy Market, a brass orrery over the wind-up table, a ring of surprise capsules at the gate of the Collectors' Quarter, and a sleepy moon on a swing over the Showground. |
 | [loop-cove.mjs](loop-cove.mjs) | Hushed Cove: a low room by the goo portholes. |
-| [loop-foyer.mjs](loop-foyer.mjs) | The Grin's foyer on Clockwork Row (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails. |
+| [loop-foyer.mjs](loop-foyer.mjs) | The Grin's foyer on the Clockwork Garden walk (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails. |
 | [loop-front.mjs](loop-front.mjs) | The Listening Room's front on the street: a bowed marquee with a sunburst of record grooves, a scalloped border with lamps, tied curtains, padded side walls with framed discs, and footlights sunk flush in the floor. |
 | [loop-gate.mjs](loop-gate.mjs) | Sky Gate: the Loop's front door for everyone who comes by train. |
 | [loop-grin.mjs](loop-grin.mjs) | The Grin hall, level G: lift doors that open into the house, a padded wall round the seats, lamps along the aisles, lit ways out and the lamp that stays burning on the empty stage. |
@@ -146,7 +146,7 @@ The parts every land uses.
 | [loop-parade.mjs](loop-parade.mjs) | Cast Parade: the cast marches behind the long south window, stage by stage, toward a sun that never sets. |
 | [loop-puppets.mjs](loop-puppets.mjs) | The puppet stage by the south-east stair plays The Moon Who Lost Her Hat, a one-minute show for three puppets of our own: Lady Crescent, Bramble (all eyes and tufts) and the Gulp, who has the hat. |
 | [loop-rooms.mjs](loop-rooms.mjs) | The Loop's smaller places: portholes in the Goo Sluice, the wind-up table on Clockwork Row, the Figure Nook, the stage crew's room behind the band, and the closed-up slot behind the Canteen. |
-| [loop-show.mjs](loop-show.mjs) | The Showground's islands: a swing carousel of toy boats, two back-to-back throwing stalls, a sweet cart, a double row of games, curved benches before the band and high tables beside them. |
+| [loop-show.mjs](loop-show.mjs) | The Midway's islands: a swing carousel of toy boats, two back-to-back throwing stalls, a sweet cart, a double row of games, curved benches before the band and high tables beside them. |
 | [loop-tessel.mjs](loop-tessel.mjs) | Tessel Morrow at the way out of the Grin: a lit window at the end of the exit lock. |
 | [loop-tour.mjs](loop-tour.mjs) | The Grin on tour: a painted canvas in relief along the north edge of the Showground, lit from below, with two torn openings where the canyon rock shows. |
 | [minis-src.mjs](minis-src.mjs) | The street-size Drizzle Bead, opened up again so minis-bake.mjs can thin it to shelf size. |

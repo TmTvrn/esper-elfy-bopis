@@ -1,4 +1,4 @@
-// Tumble Grove: padded floor of big stitched cells, low walls, the keystone arch and its keeper.
+// Tumble Yard: padded floor of big stitched cells, low walls, the keystone arch and its keeper.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
 import {hero} from './north-lean.mjs'

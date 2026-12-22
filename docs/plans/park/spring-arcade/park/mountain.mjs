@@ -280,7 +280,7 @@ function dress(cells,xs,zs){
    const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2,y=c.top.reduce((a,b)=>a+b)/4,spread=Math.max(...c.top)-Math.min(...c.top),r=hash(i+5,j+11)
    if(spread<1.1&&y>.3){
      const roof=c.B>9&&y<ROOF+4, big=r<(roof?.035:.05)
-     if(big&&trees<85){trees++;P(['otree_a','otree_e','otree_c','otree_b','otree_d'][(i*3+j)%5],x,y-.15,z,r*90,(roof?.42+r*4:.6+r*7)*(y>30?.5:y>17?.7:1))}
+     if(big&&trees<85){if(++trees%8)P(['otree_a','otree_e','otree_c','otree_b','otree_d'][(i*3+j)%5],x,y-.15,z,r*90,(roof?.42+r*4:.6+r*7)*(y>30?.5:y>17?.7:1))}
      else if(r<.2&&bushes<260){bushes++;P(['shrub_a','shrub_b','tuft','shrub_c','tuft','boulder_c'][(i+j*5)%6],x,y-.08,z,r*40,roof?.8:1.2)}
      else if(r>.985)P('basalt',x,y-.2,z,r*50,.7)
    }

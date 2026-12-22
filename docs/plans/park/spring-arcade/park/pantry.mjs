@@ -62,6 +62,13 @@ function gondola(ctx,out,places){
   }
   east.part(0,1.7,.44,2.3,.34,.05,WOOD);west.part(0,1.7,.44,2.3,.34,.05,WOOD)
   east.sign('Snacks & jars',0,1.7,.4,2.2,.3,'#4a2233','#ffe2a0');west.sign('Express corn & chews',0,1.7,.4,2.2,.3,'#4a2233','#ffe2a0')
+  // the back board behind the packs is painted: a row of filled jars on a striped cloth, in the market's canvas colours
+  const INK='#6b2338',FILL=['#e89a3c','#c4572b','#7f9a3c','#1f7a80']
+  for(const F of [east,west])decks.forEach((y,k)=>{const p=(u,h,a,t,c,v=.424)=>F.part(u,y+h,v,a,t,.006,c)
+    p(0,.185,len-.1,.35,k%2?'#f2c98a':'#f4d7a2',.4275)
+    for(let i=0;i<11;i++){const u=(i-5)*.284,c=FILL[(i+k)%4],h=i%2?.21:.25;p(u,h/2+.02,.19,h,INK);p(u,h/2+.02,.166,h-.024,'#fff0cf',.421);p(u,h*.42,.166,h*.6,c,.418);p(u,h+.035,.15,.036,i%2?RED:TEAL,.421);p(u,h*.45,.1,.06,CREAM,.415)
+      if(i<10)p(u+.142,.31,.05,.05,FILL[(i+k+1)%4],.421)}
+  })
   const E=[[['cookies',4],['ribbons',4],['rings',4],['solar',4],['crisps',4]],
     [['wedges',4],['mints',4],['moons',4],['spoon-bluebellion',4],['night-nutricoven-embercup',4]],
     [['spoon-bluebellion-sugar',4],['night-wildcell-brightseed',4],['spoon-fireroot',4],['spoon-citralore',4],['spoon-sap-soil',4]]]

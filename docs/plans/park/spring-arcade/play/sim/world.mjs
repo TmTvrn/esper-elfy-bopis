@@ -2,7 +2,7 @@
 // Reads layout.json, stock.json, products.json and spots.json as plain data. No coordinate is written here;
 // what the plan does not carry yet is derived (DATA.md lists each fallback).
 import {Grid} from './grid.mjs'
-import {laneCells} from './lanes.mjs'
+import {FACE,banks,laneCells} from './lanes.mjs'
 import {LevelNav,Routes} from './nav.mjs'
 import {mend} from './mend.mjs'
 export const RAMP={rise:.6,run:9.2,flat:.925,r0:11.1,r1:13.9,mid:12.5,arc:11.2,start:-70*Math.PI/180,span:6}
@@ -46,6 +46,7 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
      if(q.solid&&(q.y||0)<1.9)g.rect(q.b,0)
      if(q.k==='table'&&q.p!=='PLAY'){const [x,z,w,d]=q.b;g.rect([x,z-.6,w,d+1.2],0)}
    }
+   if(l==='0')for(const b of banks(items))if((products||[]).some(p=>p.slots?.[0]?.startsWith(`OPS${b.tag}.`)))g.rect([Math.min(b.x,b.x+b.nx*FACE.deep),b.z0,FACE.deep,b.z1-b.z0],0)
    // Wall dressing stands up to .45 m proud on the right-hand side, walking a to b. Rails are thin lines.
    for(const w of D.walls||[])if(w.level===l&&(w.y||0)<1.6)g.line(w.a,w.b,.06,.3)
    for(const r of D.rails||[])if(r.level===l)for(let i=r.closed?0:1;i<r.path.length;i++)g.line(r.path.at(i-1),r.path[i],-.06,.06)

@@ -17,7 +17,7 @@ import {turnOn} from './turn.mjs'
 import {source} from './sound.mjs'
 
 const FIRST=150,EVERY=480,SPEED=1.1,LEVEL='1',FLOOR=6.08
-// ---- the way: out of the lane's north door, along Clockwork Row, onto the top of the ring, once round, and back ----
+// ---- the way: out of the lane's north door, along the Clockwork Garden, onto the top of the ring, once round, and back ----
 const APPROACH=[[-37.9,33],[-37.9,36.6],[-27.9,48.1],[-27.4,49.6],[-17.9,51.6],[-16.4,53.1],[-10.1,52.6],[-1.6,44.1],[0,44.2]]
 const RING=[...Array(73)].map((_,i)=>{const a=PI/2-i*PI*2/72;let x=16.2*cos(a),z=28+16.2*sin(a);if(z<16.2&&Math.abs(x)<11){x*=1.055;z=28+(z-28)*1.055}return [x,z]})
 const PATH=[...APPROACH,...RING.slice(1),...APPROACH.slice(0,-1).reverse()]

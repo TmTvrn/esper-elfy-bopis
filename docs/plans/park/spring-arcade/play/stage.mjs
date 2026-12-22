@@ -274,7 +274,7 @@ export class Stage{
      // Stock control: the first pack of the open bin, at the size it is drawn there.
      const c=a.cell,k=c?c.h/z.y:1;this.unit.scale.setScalar(k);if(c)this.unit.position.copy(V(c.spots[0][0],y0+c.y,c.spots[0][1]))
      this.unit.rotation.y=a.loose?-eye.yaw:u?.turn??Math.atan2(a.nx,-a.nz);this.edge.opacity=.86+.14*Math.sin(t*3.2)*move
-     this.glow.position.copy(this.unit.position);this.glow.position.y+=z.y*k/2;this.glow.quaternion.copy(this.cam.quaternion);this.glow.scale.setScalar(Math.max(z.x,z.y)*2.1+.2);this.glow.material.opacity=.42+.1*Math.sin(t*3.2)*move
+     this.glow.position.copy(this.unit.position);this.glow.position.y+=z.y*k/2;this.glow.quaternion.copy(this.cam.quaternion);this.glow.scale.setScalar(c?Math.max(c.w,c.h)*1.7+.08:Math.max(z.x,z.y)*2.1+.2);this.glow.material.opacity=(.42+.1*Math.sin(t*3.2)*move)*(c?.3:1)
      this.near=this.cam.position.distanceTo(this.glow.position);this.mid=this.glow.position.clone();this.glow.material.depthTest=this.near>3 // up close the light shows even past a rail
      this.pin.position.copy(this.unit.position);this.pin.position.y+=z.y*k+(c?.15:.34)+(c?.015:.04)*Math.sin(t*3)*move
    }

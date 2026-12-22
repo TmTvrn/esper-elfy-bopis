@@ -31,7 +31,7 @@ export function pickFaces(){
   place('pick_face','0',x,floor,mid,ang)
   for(const [z,a] of[[b.z0+.06,0],[b.z1-.06,PI]]){
    place('pick_number','0',x,floor+top+.07,z,a)
-   board({key:'bank'+b.tag,level:'0',x,y:floor+top+.07,z,ang:a,p:{x:0,y:.68,w:.56,h:.52,z:-.036},bg:INK,px:300,draw:(g,w,h,T)=>T(g,b.tag,w/2,h/2,h*.82,w*.86,'#ffe063',INK,INK)})
+   for(const back of[0,PI])board({key:'bank'+b.tag,level:'0',x,y:floor+top+.07,z,ang:a+back,p:{x:0,y:.68,w:.56,h:.52,z:-.036},bg:INK,px:300,draw:(g,w,h,T)=>T(g,b.tag,w/2,h/2,h*.82,w*.86,'#ffe063',INK,INK)})
   }
   for(let t=1;t<=3;t++)for(let i=0;i<N;i++){
    const c=mine.find(c=>c.tier===t&&c.cell===i),z=b.z0+W*(i+.5),y=floor+decks[t-1]

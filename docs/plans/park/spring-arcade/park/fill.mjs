@@ -209,7 +209,7 @@ function material(){
         vPack=vec2((mod(c,${n}.)+f.x)*${cell}, 1.-(floor(c/${n}.)+1.-f.y)*${cell}); }`)
     s.fragmentShader='uniform sampler2D fillAtlas;\nvarying vec4 vPaint;\nvarying vec2 vPack;\n'+s.fragmentShader.replace('#include <color_fragment>',
       `if(vPaint.a<.5) diffuseColor.rgb=vColor.rgb*vPaint.r;
-      else if(vPaint.a<1.5) diffuseColor.rgb=texture2D(fillAtlas,vPack).rgb;
+      else if(vPaint.a<1.5) diffuseColor.rgb=gl_FrontFacing?texture2D(fillAtlas,vPack).rgb:vColor.rgb*.8; // plain card behind a print
       else if(vPaint.a<2.5) diffuseColor.rgb=vPaint.rgb;
       else diffuseColor.rgb=mix(vColor.rgb,vec3(1.),.5);`).replace('#include <emissivemap_fragment>',
       `#include <emissivemap_fragment>

@@ -266,15 +266,15 @@ const HEADS={
  },
  shell(S,C,r,d,R){
    S.blob(C,r,8,2,i=>i<1?d.belly:d.skin)
-   S.blob(V3(C.x,C.y-r[1]*.45,C.z+r[2]*.7),[r[0]*.62,r[1]*.34,r[2]*.38],8,2,d.belly) // a short soft muzzle
+   S.blob(V3(C.x,C.y-r[1]*.45,C.z+r[2]*.66),[r[0]*.68,r[1]*.34,r[2]*.3],8,2,d.belly) // a short soft muzzle
    const k=R.child?.72:1
    for(const s of [-1,1]){const [p,N]=onHead(C,r,s*.56,.2);eye(S,p,N,R.eye,d.iris,d.crest,s,R.child)
      const q=(x,y,f)=>V3(C.x+s*x*r[0],C.y+y*r[1],C.z+f*r[2])
      // short horns that curl out and down to a lit tip
-     S.tube([q(.4,.76,.12),q(.66,1.24,.1),q(1.0,1.36,.02),q(1.1,1.1,-.02)],[.062*k,.05*k,.036*k,.026*k],5,CREAM,false)
-     S.blob(q(1.1,1.06,-.02),[.046*k,.046*k,.046*k],5,1,'#b4ffe2')
+     S.tube([q(.4,.78,.12),q(.64,1.14,.12),q(.9,1.08,.16),q(.86,.86,.2)],[.07*k,.058*k,.044*k,.03*k],5,d.crest,false) // a tight curl
+     S.blob(q(.86,.83,.21),[.046*k,.046*k,.046*k],5,1,'#b4ffe2')
    }
-   smile(S,V3(C.x,C.y-r[1]*.56,C.z+r[2]*1.09),V3(0,-.25,1).normalize(),r[0]*.3)
+   smile(S,V3(C.x,C.y-r[1]*.56,C.z+r[2]*.98),V3(0,-.25,1).normalize(),r[0]*.3)
  },
  peak(S,C,r,d,R){
    // dark face set inside a deep hood with a long tip

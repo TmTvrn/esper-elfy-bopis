@@ -1,4 +1,4 @@
-// The Grin's foyer on Clockwork Row (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails.
+// The Grin's foyer on the Clockwork Garden walk (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero,TOP,BR,BR2,metal} from './loop-one.mjs'
 const PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#d44bb0',WINE='#7a1f3a',RED='#e8304a',CREAM='#fff0d0',WARM='#ffd9a0',TEAL='#5ff0e0'
