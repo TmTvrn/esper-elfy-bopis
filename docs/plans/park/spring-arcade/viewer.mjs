@@ -92,7 +92,8 @@ finishWater()
 await step('Wiring the lights')
 const views={
  'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
- 'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
+ 'bohLaundry':["Crew · laundry","B",[-67.95,-2.78,31.3],[-66.5,-2.95,39],72,"Dirty comes in on the left, clean goes out on the right, eight drums in between."],
+ 'bohWorkshop':["Crew · workshop","B",[-52.9,-2.78,30.3],[-53.7,-2.72,37],72,"A Skyway cabin on the lift, tools on the wall, and a shelf of things that go home today."],
  'artSkyInside':["Night Circuit · inside the carriage","1",[2.63,7.52,89.64],[-1.26,7.48,90.82],71,"A passenger’s view down the aisle at the upper stop."],
  'artCove':["Hushed Cove","1",[-26.79,7.55,26.4],[-28.22,7.68,30.1],72,"A quiet break between the upper galleries, facing the calm suite."],
  'artSwing':["Spring · from the helix","1",[9.9,7.53,24.28],[0.75,9.25,29.39],68,"Look back from the helix to the boat in the lantern canopy."],
@@ -101,13 +102,16 @@ const views={
  'artGuestCare':["Guest care · pickup","0",[8.1,1.56,2.69],[10.68,1.65,5.29],68,"Approach the pickup desk from the lockers."],
  'bohPickPack':["Crew · packing benches","0",[-57.51,1.56,10.86],[-61,1.91,15.11],66,"Walk from the pick cart park towards the packing line and verification desk."],
  'artGameDemo':["Game Night · demo table","0",[0.12,1.61,74.77],[2.54,1.5,71.82],67,"Try the tabletop games opposite Relay Works."],
- 'bohTableTennis':["Crew · game room","1",[-59.4,7.54,42.13],[-60.46,7.7,46.99],65,"The tennis table on the way to the games wall."],
+ 'bohBreakWindow':["Underway · break corner, lagoon window","B",[3.1,-2.88,18.4],[2.95,-3.0,23],72,"A round window under the Agate Lagoon, for ten quiet minutes."],
+ 'bohBreakCards':["Underway · break corner, postcards","B",[-10.4,-2.88,57.4],[-11.2,-3.0,62],72,"Cards the crew sent home from their holidays, over the softest sofa in the park."],
+ 'bohBreakGames':["Underway · break corner, your move","B",[27.6,-2.88,57.5],[26.4,-3.1,62],72,"A table for four, a shelf of games, and somebody else's turn."],
+ 'bohTableTennis':["Crew · game room","1",[-57.3,7.7,43.4],[-65,7.35,46.6],72,"League night: two rally tables, the glide table and the breath organ on its small stage."],
  'artRail':["01 Rail · platform","0",[65.5,1.62,8.2],[67.46,2.25,14.1],66,"At the first stop, beside the Coral entrance."],
  'artFigure':["Figure Nook","0",[-5.24,1.42,52.61],[-4.14,1.37,54.76],59,"A small collection opposite the casting counter."],
- 'artFirstAid':["Guest care · first aid","0",[19.8,1.57,1.28],[19.8,1.56,4.99],72,"The treatment suite east of the parcel hold."],
+ 'artFirstAid':["Guest care · first aid","0",[16.35,1.55,7.1],[15.45,1.2,2.9],74,"A low bed under a slow mobile, and a painted friend with the same patch."],
  'artWet':["Underway · lagoon plant","B",[-35,-2.88,20.5],[-30.36,-2.73,24.99],73,"A maintenance point along the wet services route."],
  'artStarPost':["Star Post · numbered checkouts","0",[-29.6,1.61,10.18],[-25.2,1.71,4.5],67,"The first checkouts seen from the quick shopping route."],
- 'artDriveUp':["Drive up · bay three","0",[-82.2,1.62,13.4],[-74.75,1.55,10],62,"Take a chilled order from the service hatch to the bay."],
+ 'artDriveUp':["Drive up · bay three","0",[-82.2,1.62,13.4],[-74.75,1.55,10],62,"Press the button, open the gate, and the order comes to the car."],
  'artCycles':["Cycles · number fourteen","0",[15.97,1.49,72.05],[19.2,1.5,75.68],69,"The two-wheel demonstration turn, with Skiff Works beyond."],
  'artTumble':["Tumble Yard · soft play","0",[29.38,1.66,24.3],[33.99,2.02,28.65],71,"A low tunnel at the edge of the play floor."],
  'artPaper':["Paper houses · folding street","2",[0.77,13.65,6.05],[5.62,13.45,3.2],67,"Look down the long side of the Attic paper toy aisle."],
@@ -199,7 +203,7 @@ const views={
  'artPlazaTerrace':["Attic plaza · Drifting Terrace",'2',[16.5,13.7,47.4],[10.0,14.2,50.2],62,"Three stone terraces climb to a twisted tree behind the ridge screen."],
  'artApronCart':["Dock apron · Stillgrove field cart",'0',[-85,1.7,55.5],[-88,1.0,58.5],55,"A full-size hover cart with the grove emblem, parked next to a Stack Shift forklift."],
  'artDockSweep':["Dock · SweepVolt station",'0',[-57,1.7,79.5],[-62.5,1.0,83.3],66,"The floor scrubber bay, sink and mop wall in the corner of the receiving hall."],
- 'artCrewTea':["Crew kitchen · tea station",'1',[-47,7.65,15.2],[-52,7.2,15.2],62,"The rock-platform tea dispenser in the crew kitchen annex."],
+ 'artCrewTea':["Crew kitchen · tea corner",'1',[-44.7,7.65,13.5],[-51,7.25,12.6],70,"Kettles, a tree of cups that never match, one long table, and the tea counter at the end."],
  'artVeyr':["Guest lot · VEYR Scouts",'0',[-29.5,1.7,-27.8],[-32.5,1.2,-31.9],62,"Hover cars with big round eyes, parked nose-in along the lane."],
  'artClock':["Clock Garden · marble run",'1',[-27.4, 7.65, 44],[-33, 8.4, 45],78,"A marble climbs the chime post and rolls past the wind-up toy stations to the catch bowl."],
  'artMidwayFront':["Midway · Quintet close up",'1',[31.04,7.58,28.67],[31.6,8.39,33.1],72,"Front row at the bandstand. Look from the piano keys to the conductor’s baton and the five players."],
@@ -292,7 +296,7 @@ const artTour=['artPantryCoolers',
  'artDockSweep',
  'artCrewTea',
  'artVeyr']
-const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohShow','bohTableTennis','bohPickPack','bohLaundry','bohUniform','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohUnderway']
+const bohTour=['bohClockIn','bohCrewLounge','bohCrewKitchen','bohLocker','bohBriefing','bohShow','bohTableTennis','bohPickPack','bohLaundry','bohWorkshop','bohUniform','bohApron','bohTanglefinHover','bohTanglefinWater','bohBasin','bohUnderwayJunction','bohBreakWindow','bohBreakCards','bohBreakGames','bohUnderway']
 const levels={'0':'Station','1':'Loop','2':'Attic','B':'Underway','G':'Grin'}
 for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
@@ -330,9 +334,13 @@ Object.assign(views,{
 })
 // Later work stood in front of these cameras. They are aimed again here, in the present plan's coordinates.
 for(const [id,at,to,name,words] of [
- ['artWet',[-35.5,-2.88,18.5],[-31,-2.7,24]],['roomUnder',[-21.6,-2.85,19.4],[4,-2.85,19.6]],['Sluice',[-32.4,1.6,19.6],[-34.4,3,28]],
- ['roomFossil',[-9.6,1.68,60],[-11,3,66]],['artPrint',[14.6,1.6,58.6],[17.6,1.2,58]],['artGhoul',[-8.2,1.7,81.6],[-4.4,1.4,79.4]],['artVehGear',[31,1.7,58.8],[33,1.4,63.4]],
+ ['artWet',[-35.5,-2.88,18.5],[-31,-2.7,24]],['roomUnder',[-22.6,-2.85,18.9],[4,-2.6,20.6]],['Sluice',[-32.4,1.6,19.6],[-34.4,3,28]],
+ ['artFirstAid',[16.3,1.55,7.0],[15.5,1.15,2.9]],['artDriveUp',[-82.4,1.62,12.9],[-76.5,1.3,9.6]],
+ ['roomFossil',[-9.6,1.68,60],[-11,3,66]],['artPrint',[14.6,1.6,58.6],[17.6,1.2,58]],['artGhoul',[-7.2,1.7,78.2],[-4.4,1.5,79.7]],['artVehGear',[31,1.7,58.8],[33,1.4,63.4]],
  ['roomCrew',[-61.6,7.7,13],[-58.4,7.3,4.85]],['artOrchardTwinmoon',[28,13.7,40],[27.8,14.2,35]],
+ ['bohShow',[-54.3,7.72,34.15],[-59.4,8.15,33.95],'Crew · show control','The whole day on one wall: a sun on a long arm shows the hour, and every land has a window. GO starts the Turn of the Tide.'],
+  ['artOrchardTrail',[31,13.7,47],[34.8,14,42.2],'High Orchard · trail wall','The Ravine Club wall: camping things on the shelves, a blue river down the sign, leaves to step on.'],
+ ['roomCrystal',[-30.5,13.7,40.5],[-30.5,15.2,50]],['roomKits',[-10,1.7,76.4],[-13.6,2.7,82]],['artCastGrins',[-23.4,2.95,64],[-25.3,2.4,61]],['artWorkshop',[-2.6,1.7,59.6],[-3.3,1.2,67]],['artPlazaTerrace',[14.4,13.7,48.4],[9.8,14.2,50.4]],['roomLock',[-44,7.7,24.5],[-62,7.3,26]],
  ['Canyon',[13.7,7.7,71.8],[26,2,73.4],'Crawler Canyon · Overlook','Look down onto the lane, Cycles and the test loop outside.'],
 ]){const v=views[id];v[2]=at;v[3]=to;if(name){v[0]=name;v[5]=words}}
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck

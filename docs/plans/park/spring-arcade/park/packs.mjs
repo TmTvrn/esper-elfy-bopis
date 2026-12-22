@@ -1,4 +1,4 @@
-// Twenty-five pack shapes for the shelf fill, plus the dim carton that stands behind a front pack.
+// Twenty-six pack shapes for the shelf fill, plus the dim carton that stands behind a front pack.
 // Every shape fills a unit cell: x -0.5..0.5, y 0..1, z -0.5..0.5 with the printed front at +z.
 // Attributes: position, normal, front (print uv) and paint (r,g,b,mode).
 //   mode 0 product ground colour x r | 1 printed front | 2 fixed linear colour | 3 ground colour washed pale
@@ -209,6 +209,17 @@ const BUILD={
    o.forEach((a,i)=>{const b=o[(i+1)%o.length];m.quad([...a,-.35],[...b,-.35],[...b,.35],[...a,.35],tint(.82))})
    m.box(-.34,.34,.84,.865,-.15,.15,KRAFT,KRAFT,KRAFT,null,null);m.box(-.018,.018,.865,1,-.1,.1,METAL,METAL,METAL,null,null)
    m.box(-.19,.19,.2,.6,.35,.5,PRINT,CREAM,CREAM,null,null,v=>[(v[0]+.19)/.38,(v[1]-.2)/.4])
+ },
+ // a backpack on its own feet: a soft body, a lid over the top, a pocket with the print on it, straps back and front
+ backpack:m=>{
+   m.loft([[0,.37,.24],[.06,.43,.33],[.48,.42,.36],[.74,.38,.3],[.86,.27,.16]],[tint(.9),tint(1),tint(1),tint(1)],tint(.6))
+   m.loft([[.62,.4,.4],[.66,.43,.42],[.8,.4,.36],[.9,.25,.16]],[tint(.62),tint(.7),tint(.74)],tint(.5))                                      // the lid
+   m.chamfer(-.31,.31,.07,.5,.3,.5,.05,.035,.05,PRINT,tint(.8),tint(1.1),v=>[(v[0]+.31)/.62,(v[1]-.07)/.43])
+   for(const s of [-1,1]){
+     m.box(s*.45-.05,s*.45+.05,.05,.34,-.17,.17,tint(.7),tint(.62),tint(.45))                                                               // side pockets
+     m.box(s*.2-.032,s*.2+.032,.44,.74,.39,.44,CREAM,DARK,DARK,null,null);m.box(s*.2-.055,s*.2+.055,.56,.62,.43,.48,BRASS,BRASS,BRASS,null,null)
+     m.box(s*.22-.06,s*.22+.06,.1,.8,-.5,-.36,DARK,tint(.55),tint(.5),tint(.5));m.box(s*.11-.022,s*.11+.022,.86,.97,-.06,.04,DARK,DARK,DARK,DARK,null)}
+   m.box(-.132,.132,.955,1,-.06,.04,DARK,DARK,DARK,DARK,DARK)
  },
  crate:m=>{
    m.box(-.46,.46,0,.98,-.5,-.4,PRINT,KRAFT)

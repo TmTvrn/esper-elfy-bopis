@@ -90,7 +90,7 @@ export function workShift(view){
    stage=new Stage(scene,cam,world,still,goods,lot);stage.machine((ctx.P?.props||[]).find(p=>p[0]==='timeclock'));lights(true);yaw=shift.me.yaw;pitch=0;from=null;way=null
    // Start facing the way the line goes.
    turnTo=null;const line=shift.clocked&&shift.guide()?.path,ahead=line&&line.find(p=>Math.hypot(p[0]-shift.me.x,p[1]-shift.me.z)>2.2);if(ahead)yaw=shift.me.yaw=Math.atan2(ahead[0]-shift.me.x,ahead[1]-shift.me.z)
-   shift.elsewhere=touching;lens();loop.reset();place(1);frame(1,0,performance.now())
+   ctx.parked?.(false);shift.elsewhere=touching;lens();loop.reset();place(1);frame(1,0,performance.now())
  }
  function begin(){
    if(!shift)return;if(shift.done)prepare()
@@ -100,7 +100,7 @@ export function workShift(view){
  function close(){
    for(const l of '012BG')share('hold')?.(null,null,l)
    running=false;bot=null;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0;daylight()
-   stage?.dispose();stage=null;shift=null;hud.screen('');hud.show(false);release();view.back();button.focus()
+   ctx.parked?.(true);stage?.dispose();stage=null;shift=null;hud.screen('');hud.show(false);release();view.back();button.focus()
  }
  function release(){
    for(const [g,v] of saved.vis)g.visible=v

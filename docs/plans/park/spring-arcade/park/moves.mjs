@@ -11,6 +11,8 @@ import {smallThings} from './moves-small.mjs'
 import {frontActs} from './front-acts.mjs'
 import {lift} from './rig.mjs'
 import {part} from './relocate.mjs'
+import {geometry} from './kit.mjs'
+import {TINTS} from './people.mjs'
 
 export const moves={}
 export function startMoves(){
@@ -170,16 +172,16 @@ function trains(){
        k.tri([x+2*n,1.6,0],p(a),p(b),'#fff2b0','#8afff8','#8afff8')
      }
    }
-   // Two riders across the aisle.
-   for(const [x,z,body,head] of [[1.7,-.86,'#2d6d82','#70ffe4'],[-1.55,.86,'#7a2c5a','#f494de']]){
-     const s=Math.sign(z),ball=(cy,r,col,cx=x,cz=z)=>{
-       const p=(i,j)=>{const a=i*Math.PI/4,b=j*Math.PI/5-Math.PI/2;return [cx+r*Math.cos(b)*Math.cos(a),cy+r*Math.sin(b),cz+r*Math.cos(b)*Math.sin(a)]}
-       for(let i=0;i<8;i++)for(let j=0;j<5;j++)k.quad(p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1),j<2?body:col,j<2?body:col,col)
-     }
-     ball(1.14,.24,body);ball(1.5,.2,head)
-     for(const e of [-1,1]){
-       ball(1.52,.055,'#241432',x+e*.085,z-s*.17)
-       k.tri([x+e*.06,1.66,z],[x+e*.17,1.65,z],[x+e*.2,1.94,z],head,head,'#ffd770')
+   // Riders on the benches: the park's own people. Nothing lights a cabin, so the light from the ceiling is painted on.
+   const sun=new T.Vector3(.2,.86,.3).normalize(),p=[0,1,2].map(()=>new T.Vector3()),n=new T.Vector3(),e=new T.Vector3(),cloth=new T.Color(),paint=new T.Color()
+   for(const [name,x,z,tint] of [['guest_plume_adult_sit',1.55,-.88,1],['guest_plume_child_sit',2.12,-.88,9],['guest_frill_adult_sit',-1.55,.88,2],['guest_pod_adult_sit',1.8,.88,3]]){
+     let g=geometry(name).solid;if(g.index)g=g.toNonIndexed()
+     const at=g.attributes,back=z>0;cloth.set(TINTS[tint])
+     for(let t=0;t<at.position.count;t+=3){
+       p.forEach((v,j)=>{v.fromBufferAttribute(at.position,t+j);if(back)v.set(-v.x,v.y,-v.z);v.x+=x;v.y+=.5;v.z+=z})
+       n.subVectors(p[1],p[0]).cross(e.subVectors(p[2],p[0])).normalize()
+       paint.setRGB(at.color.getX(t),at.color.getY(t),at.color.getZ(t));if(!(at.aPerson.getX(t)>.5))paint.multiply(cloth)
+       paint.multiplyScalar(.5+.5*Math.max(0,n.dot(sun)));k.tri(...p.map(v=>v.toArray()),paint)
      }
    }
    return k.geo()

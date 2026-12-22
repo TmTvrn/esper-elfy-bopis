@@ -38,8 +38,8 @@ function front(b,x0,x1,door,A,B,acc,glow,cloth){
 function rooms(b){
  front(b,13.94,17.9,15.9,DEEP,TEAL,MINT,'#d8fff0','#2f9a8c');front(b,17.9,21.86,19.9,PLUM,LILAC,PEACH,'#ffd9a0','#b06a8c')
  porthole(b,17.32,Y+1.95,.36,'#d8fff0','#2f9a8c');porthole(b,18.48,Y+1.95,.36,'#ffc98a','#a35a86');porthole(b,21.25,Y+1.95,.3,'#ffc98a','#a35a86')
- // first aid cross in a round frame, crescent for the calm room
- b.at(14.52,Y+1.95,Z+.14,PI,()=>{b.cyl(.33,.06,0,0,-.03,{c:CREAM,n:18,rx:PI/2});b.ring(.35,.05,0,0,-.05,{c:GOLD,n:20});b.box(.15,.44,.05,0,0,-.08,{c:'#17935a',glow:true});b.box(.44,.15,.05,0,0,-.081,{c:'#17935a',glow:true})})
+ // first aid drop in a round frame, crescent for the calm room
+ b.at(14.52,Y+1.95,Z+.14,PI,()=>{b.cyl(.33,.06,0,0,-.03,{c:CREAM,n:18,rx:PI/2});b.ring(.35,.05,0,0,-.05,{c:GOLD,n:20});const P=[];for(let i=0;i<=14;i++){const a=-PI*.78+PI*1.56*i/14;P.push([.18*sin(a),-.07-.18*cos(a)])}P.push([.04,.15],[0,.25],[-.04,.15]);b.slab(P.reverse(),.05,0,0,-.08,{c:'#17935a',glow:true});star(b,.09,0,-.065,-.112,{c:CREAM,d:.012})})
  // lamps on brackets beside each door
  for(const [x,c] of [[14.86,MINT],[16.94,MINT],[18.86,PEACH],[20.94,PEACH]]){
    b.bar([[x,Y+2.72,Z+.16],[x,Y+2.86,Z+.36],[x,Y+2.74,Z+.46]],.025,{c:GOLD,n:5});b.lathe([[.03,-.26],[.11,-.14],[.12,.02],[.05,.12]],x,Y+2.55,Z+.46,{c:[mix(c,'#ffffff',.2),'#fff8e6'],n:7,glow:true});b.cyl(.1,.05,x,Y+2.69,Z+.46,{c:GOLD,n:7,r2:.04})}

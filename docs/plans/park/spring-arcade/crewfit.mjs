@@ -1646,7 +1646,7 @@ export default function build(){
  // =====================================================================================================
  // LOOP: CTRL SHOW CONTROL (x -57.5..-54, z 31..37)    indigo and signal cyan
  // =====================================================================================================
- {
+ if(!ctx.P.streets){ // the present plan draws this room in park/crew-show.mjs
   rect([-57.5,31],[-54,37],Y,'#2c3550',.012)
   rect([-57.4,31],[-57.0,37],Y+.012,INK,.006)
   // monitor wall: backing, 3 rows by 5 columns of lit screens, the centre pair joined into one big overview
@@ -1762,7 +1762,7 @@ export default function build(){
  // =====================================================================================================
  group('crewfitB')
  const SB=-4.42, CB=-.52
- {
+ if(!ctx.P.streets){ // the present plan draws this room in park/crew-laundry.mjs
   rect([-70,31],[-63.6,41],SB,AQUA2,.01)
   rect([-69.6,38.45],[-64,38.6],SB+.01,'#3a4a5c',.008)
   bx(-70,-63.6,SB,SB+.15,40.9,41,AQUAD)
@@ -1805,7 +1805,7 @@ export default function build(){
  // LEVEL B: MAINT MAINTENANCE (x -59.4..-48, z 31..41)    hazard yellow and ink
  // Hoist over the machine, shadow boards over the benches, a tugger cart on stands, eyewash by the door.
  // =====================================================================================================
- {
+ if(!ctx.P.streets){ // the present plan draws this room in park/crew-workshop.mjs
   rect([-59.4,31],[-48,41],SB,'#3a3f58',.01)
   for(const [a,b] of [[[-59.4,31],[-59.3,41]],[[-48.1,31],[-48,41]],[[-59.4,31],[-48,31.1]],[[-59.4,40.9],[-48,41]]])rect(a,b,SB+.01,HAZ,.008)
   rect([-51.4,31.6],[-48.2,36.2],SB+.01,'#2c3550',.006)
@@ -2023,7 +2023,7 @@ export default function build(){
  // CTRL SHOW CONTROL (L1): a show clock hung over the monitor wall and flight cases in the corner
  // ---------------------------------------------------------------------------------------------------
  group('crewfit1')
- {
+ if(!ctx.P.streets){
   const Yc=6.08
   bx(-57.5,-57.3,Yc+3.98,Yc+4.72,32.7,35.3,INK);bx(-57.3,-57.28,Yc+4.0,Yc+4.7,32.75,35.25,'#11101f')
   const seg={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'}
@@ -2047,7 +2047,7 @@ export default function build(){
  // LAUN LAUNDRY (B, x -70..-63.6): the costume rail becomes a landmark; a pressing counter, an ironing board and baskets
  // ---------------------------------------------------------------------------------------------------
  group('crewfitB')
- {
+ if(!ctx.P.streets){
   // hat shelf over the rail, hat boxes, and a plate for the rail
   bx(-69.4,-64.0,SB+2.14,SB+2.2,31.15,31.85,'#46506e')
   for(let i=0;i<9;i++){const x=-69.1+.56*i,r=.14+.04*(i%3);put('post',x,SB+2.2+.1,31.5,r,.2,r,[PLUM2,GOLD,ROSE,TEAL2,'#d84178'][i%5]);put('post',x,SB+2.31,31.5,r+.01,.03,r+.01,IVORY)}
@@ -2066,7 +2066,7 @@ export default function build(){
  // MAINT MAINTENANCE (B): a work-order board on the parts locker, tyre stacks in the south-west corner, a rolling parts cart
  // ---------------------------------------------------------------------------------------------------
  group('crewfitB')
- {
+ if(!ctx.P.streets){
   // work-order board on the east face of the parts locker, where the walk from the door ends; header plate over it
   bx(-58.5,-58.44,SB+1.1,SB+2.1,33.0,35.6,SLATE);bx(-58.5,-58.43,SB+2.1,SB+2.15,32.95,35.65,HAZ);bx(-58.5,-58.43,SB+1.05,SB+1.1,32.95,35.65,HAZ)
   sign('Work orders',-58.4,SB+2.3,34.3,1.5,.24,INK,PI/2,HAZ)

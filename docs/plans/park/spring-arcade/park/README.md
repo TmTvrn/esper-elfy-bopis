@@ -20,7 +20,7 @@ The parts every land uses.
 | [kit.mjs](kit.mjs) | Prop kit. A model is built once from primitives with colours in its vertices, then instanced wherever the plan asks for it. |
 | [lands.mjs](lands.mjs) | One style sheet for every street in the park. |
 | [lettering.mjs](lettering.mjs) | Fredoka, Copyright 2016 The Fredoka Project Authors, SIL Open Font License 1.1 (Fredoka-OFL.md beside this file). |
-| [packs.mjs](packs.mjs) | Twenty-five pack shapes for the shelf fill, plus the dim carton that stands behind a front pack. |
+| [packs.mjs](packs.mjs) | Twenty-six pack shapes for the shelf fill, plus the dim carton that stands behind a front pack. |
 | [pantry.mjs](pantry.mjs) | Shelves for the online lines that have no plan run, in present-plan metres. |
 | [people.mjs](people.mjs) | The crowd. Seven small travellers, each as an adult and a child, plus the same folk in crew uniform. |
 | [places.mjs](places.mjs) | One name per place, and one list of the things people look for, for the wall boards and the page's map alike. |
@@ -90,7 +90,9 @@ The parts every land uses.
 | File | |
 |---|---|
 | [front-acts.mjs](front-acts.mjs) | What happens in the front lands when the Turn of the Tide passes: the sorting drum races and parcels rush the tubes, the lockers blink a pattern, the goo face gulps, and the Little Lagoon glows from below. |
+| [front-aid.mjs](front-aid.mjs) | First aid: a small warm room where a frightened child calms down. |
 | [front-care.mjs](front-care.mjs) | The care court: fronts for First aid and the Calm room, and the meeting star that everyone can find. |
+| [front-drive.mjs](front-drive.mjs) | Drive Up, the guest's side: a call post at every bay, three hover cars being loaded, a window over the waiting bench where the parcels go by, and an arch that shows the way out. |
 | [front-far.mjs](front-far.mjs) | What you walk towards in Pipe Row: the great clean-water gauge on the lift housing, tall on the Lagoon side and a second dial over the filter wheel. |
 | [front-figures.mjs](front-figures.mjs) | Name plates on the stands of the figures in the Sluice and the Lagoon, read back from where the plan put them. |
 | [front-glass.mjs](front-glass.mjs) | Road front on level 0: shop windows between the facade columns, toys standing in them, and the pay doors. |
@@ -134,6 +136,7 @@ The parts every land uses.
 | [land-loop.mjs](land-loop.mjs) | Level 1, the Loop, and the Grin hall: everything modelled new for the present plan. |
 | [loop-aloft.mjs](loop-aloft.mjs) | One thing to look up at in each land: melon balloons sailing down the Canopy Market, a brass orrery over the wind-up table, a ring of surprise capsules at the gate of the Collectors' Quarter, and a sleepy moon on a swing over the Showground. |
 | [loop-cove.mjs](loop-cove.mjs) | Hushed Cove: a low room by the goo portholes. |
+| [loop-crew.mjs](loop-crew.mjs) | Where the crew spends a break: the games room, the tea kitchen, and three corners off the Underway streets. |
 | [loop-foyer.mjs](loop-foyer.mjs) | The Grin's foyer on the Clockwork Garden walk (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails. |
 | [loop-front.mjs](loop-front.mjs) | The Listening Room's front on the street: a bowed marquee with a sunburst of record grooves, a scalloped border with lamps, tied curtains, padded side walls with framed discs, and footlights sunk flush in the floor. |
 | [loop-gate.mjs](loop-gate.mjs) | Sky Gate: the Loop's front door for everyone who comes by train. |
@@ -186,17 +189,20 @@ The parts every land uses.
 | [crew-hall.mjs](crew-hall.mjs) | The dock hall as a room. A sorting wheel twelve metres above the clean racks turns all day: one basket for every land. |
 | [crew-hour.mjs](crew-hour.mjs) | On the hour. When the wave of the Turn passes, each crew corner does one thing of its own: the pump whistle blows and the tanks boil up, the dock lamp turns, the mountain on the garden wall yawns, the shift clocks flip. |
 | [crew-lanes.mjs](crew-lanes.mjs) | The pick face of stock control. |
+| [crew-laundry.mjs](crew-laundry.mjs) | The laundry below the crew wing. |
 | [crew-pack.mjs](crew-pack.mjs) | The pack room. Three benches at hand height, each with paper, tape, labels, a scale and a parcel chute; tubes carry the finished parcels over the room to the ready shelves beside the gate, where every order has a numbered place. |
 | [crew-plant.mjs](crew-plant.mjs) | Plant gallery: the works under the Goo Sluice, behind a long shop window on Tide Way. |
 | [crew-power.mjs](crew-power.mjs) | The all-lands board: one lever for every land, laid out under a painted mountain. |
 | [crew-rest.mjs](crew-rest.mjs) | The quiet end of the crew side: a linen closet between the kitchen and the pods, a shut door in the arch, daylight by the crew lift, and the name of the land over every staff door, on the side the crew see. |
 | [crew-rooms.mjs](crew-rooms.mjs) | The rooms and street ends nobody had dressed: backstage of Grin, the fire pump room, the east street downstairs, the shore where the tide runs out, the portholes of the lagoon plant and the backs of the dock lifts. |
+| [crew-show.mjs](crew-show.mjs) | Show control: one wall that shows the whole day, and the desk where somebody gives the go. |
 | [crew-stock.mjs](crew-stock.mjs) | The stock racks hold the real goods: every open case in Stock control and on the dock's clean racks is filled with one product from the shelves upstairs, so a crew member can find by eye what a guest has ordered. |
 | [crew-street.mjs](crew-street.mjs) | Works Street and Seed Spur: one thing to remember every twenty metres, tied to what is upstairs at that point. |
 | [crew-top.mjs](crew-top.mjs) | The freight dock from above. The train runs past it at roof height, so its tops are part of the ride: painted berth numbers on the canopy, a mossy low roof under the rail, a ring-toss court beside the hatch and a hoarding the crew painted for guests. |
 | [crew-under.mjs](crew-under.mjs) | Pictures for the Underway. Every lift down here has a round picture on a post that says where it comes up, big enough to steer by from the far end of the street. |
 | [crew-wardrobe.mjs](crew-wardrobe.mjs) | The costume wall at the end of the rehearsal hall: four bulb-lit alcoves with a whole character waiting in each, a mirror between them, drawers below and hats on top. |
 | [crew-welcome.mjs](crew-welcome.mjs) | The plain faces along a shift: the clock-in porch, the base desk at Drive Up, the receiving counters, the backs of the wardrobe screens and the wash-room wall. |
+| [crew-workshop.mjs](crew-workshop.mjs) | The workshop below the crew wing: where the park gets mended. |
 | [crew-yard.mjs](crew-yard.mjs) | The waste yard behind the dock hall: a walled court with a compactor, a baler and six sorting chutes under one low roof. |
 | [land-crew.mjs](land-crew.mjs) | Crew side, roof garden, Underway, freight dock and Drive Up: what the kit does not already draw. |
 

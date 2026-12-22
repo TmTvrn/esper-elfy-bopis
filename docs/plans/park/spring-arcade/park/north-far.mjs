@@ -20,6 +20,18 @@ const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
 export const eve=()=>light.uPkEve.value
 
 // ---------------------------------------------------------------- the signal bridge over the lane
+// Letters as strokes in a box of one by one: right, up.
+const BOW=[[0,0],[0,1],[.75,1],[1,.86],[1,.6],[.75,.46],[0,.46]],STROKES={H:[[[0,0],[0,1]],[[1,0],[1,1]],[[0,.5],[1,.5]]],E:[[[1,0],[0,0],[0,1],[1,1]],[[0,.5],[.8,.5]]],L:[[[0,1],[0,0],[1,0]]],
+ O:[[[.25,0],[0,.22],[0,.78],[.25,1],[.75,1],[1,.78],[1,.22],[.75,0],[.25,0]]],U:[[[0,1],[0,.22],[.25,0],[.75,0],[1,.22],[1,1]]],P:[BOW],T:[[[0,1],[1,1]],[[.5,1],[.5,0]]],R:[BOW,[[.5,.46],[1,0]]]}
+// The cap of the signal house is flat in the middle and falls to both sides.
+const cap=x=>{const u=Math.abs(x);return u<.3?5.34:u<.86?5.34-(u-.3)*.1/.56:5.24}
+function hello(b){
+ for(const [text,z,w,h,c] of [['HELLO',.16,.25,.4,WARM],['UP THERE',-.24,.15,.29,CREAM]]){
+  const gap=w*.42,full=text.length*(w+gap)-gap,at=(i,[u,v])=>{const x=-full/2+i*(w+gap)+u*w;return [x,cap(x)+.014,z+v*h]}
+  // cut in short pieces, so that the paint follows the fold of the cap
+  ;[...text].forEach((k,i)=>{for(const line of STROKES[k]||[])b.bar(line.flatMap(([u,v],n)=>n?[.34,.67,1].map(t=>at(i,[line[n-1][0]+(u-line[n-1][0])*t,line[n-1][1]+(v-line[n-1][1])*t])):[at(i,[u,v])]),.03,{c,n:4,smooth:false})})
+ }
+}
 const BX=15.6,BZ=72.03,SPAN=2.78,ARMS=[-2.05,-1.35,1.35,2.05]
 function bridge(b){
  b.at(BX,0,BZ,WEST,()=>{
@@ -50,6 +62,8 @@ function bridge(b){
     for(let i=0;i<4;i++)b.bar([[.36+i*.09,4.46,0],[.38+i*.1,4.68,0]],.012,{c:RED,n:4})})}
   for(const u of [-1,1])b.box(.06,.62,.98,u*.8,4.73,0,{c:NAVY})
   b.slab([[-1.12,5.02],[1.12,5.02],[.86,5.24],[.3,5.34],[-.3,5.34],[-.86,5.24]],1.34,0,0,0,{c:[NAVY,'#4b3aa0'],bevel:.03});b.box(2.3,.05,1.4,0,5.03,0,{c:M})
+  // painted on the cap for people who look down from the Loop
+  hello(b)
   // masts
   for(const x of ARMS)for(const v of [-1,1]){b.bar([[x,3.95,v*.3],[x,5.28,v*.3]],.04,{c:[NAVY2,CREAM],n:6});b.ball(.06,x,5.32,v*.3,{c:ORANGE,detail:0});b.chamfer(.3,.62,.1,x,4.36,v*.38,{c:'#12132e',r:.04})}
  })

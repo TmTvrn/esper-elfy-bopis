@@ -561,9 +561,9 @@ export default function build(){
    blk(34.86-j*.01,Y+2.25+j*.33,(z0+z1)/2,.3,.36,z1-z0,['#c0561f','#d9702a','#e88a3c','#c25a22'][j])
    blk(34.84-j*.01,Y+2.23+j*.33,(z0+z1)/2,.31,.026,z1-z0+.02,'#7a3716')
  }
- sign('Ravine Club',34.69,Y+2.95,43.5,3.2,.5,'#7a3716',-Math.PI/2,'#ffd9a0')
- for(const rz of [41.96,45.04])put('post',34.68,Y+2.95,rz,.032,.022,.032,BRASS,0,0,Math.PI/2)
- tube([[34.66,Y+3.5,44.9],[34.66,Y+3.1,44.4],[34.66,Y+2.65,44.9],[34.66,Y+2.2,44.2],[34.62,Y+2.12,43.6]],.045,'#2f7bff',false,true)
+ sign('Ravine Club',34.645,Y+2.95,43.5,3.2,.5,'#7a3716',-Math.PI/2,'#ffd9a0') // before the ledges, which used to cut the letters in half
+ for(const rz of [41.96,45.04])put('post',34.635,Y+2.95,rz,.032,.022,.032,BRASS,0,0,Math.PI/2)
+ tube([[34.63,Y+3.5,45.6],[34.63,Y+3.1,45.3],[34.63,Y+2.65,45.5],[34.63,Y+2.24,45.1],[34.6,Y+2.12,44.4]],.045,'#2f7bff',false,true) // the river passes beside the name
  for(const z of [41.5,42.4,45.6])put('spire',34.7,Y+3.78,z,.08,.34,.08,'#9a6a4a')
  // Ravine Club camp: orange canvas tent and a Canyon Daypack (#134 line) on a plinth, at the south end of the trail wall, beside the threshold.
  // Open the fly toward the aisle. Two canvas slopes frame a seed lantern inside.

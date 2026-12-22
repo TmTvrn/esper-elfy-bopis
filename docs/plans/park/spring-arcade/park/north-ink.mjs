@@ -99,6 +99,21 @@ function counter(b){
   b.cyl(.23,.2,1.35,1.11,-.1,{c:[RED2,RED],n:14});b.ring(.23,.015,1.35,1.2,-.1,{c:BRASS,n:16,rx:PI/2});b.cyl(.24,.05,1.62,1.2,.2,{c:RED,n:14,rx:1.1,rz:-.3});b.lathe([[.17,0],[.19,.1],[.1,.24],[.05,.36],[.001,.44]],1.35,1.2,-.1,{c:['#5a5480','#c9c2e8'],n:7});for(const s of [-1,1])b.box(.06,.03,.02,1.35+s*.06,1.33,-.28,{c:'#ff5fc4',glow:true,rz:s*.4})
  })
 }
+// The drawing table by the press shows its back to the street: a sheet that everybody adds something to, and crayons to do it with.
+function doodles(b){
+ b.at(17.6,.08,59.08,PI,()=>{                                // local x runs west, -z is the street
+  b.chamfer(1.42,.66,.05,0,.33,0,{c:[TEAL2,TEAL],r:.03});b.box(1.28,.5,.012,0,.33,-.032,{c:[PAPER2,PAPER]})
+  const line=(pts,c,r=.012)=>b.bar(pts.map(([u,v])=>[u,.33+v,-.044]),r,{c,n:4,smooth:false})
+  line(Array.from({length:22},(_,i)=>{const a=i*.62,q=.012+i*.0056;return [-.46+q*cos(a),.07+q*sin(a)]}),RED);inkStar(b,-.14,.44,-.044,.1,'#e8a21c',.2)
+  line([[-.58,-.16],[-.5,-.08],[-.42,-.17],[-.34,-.08],[-.26,-.17],[-.18,-.08],[-.1,-.16]],'#7a48d8')
+  // somebody's best friend: three eyes, one hat
+  line(Array.from({length:13},(_,i)=>[.22+.15*cos(i*tau/12),-.02+.17*sin(i*tau/12)]),TEAL2);for(const u of [-.07,0,.07])b.cyl(.02,.012,.22+u,.36+.01*(u?0:3),-.044,{c:INK,n:8,rx:PI/2});line([[.15,-.09],[.19,-.12],[.25,-.12],[.29,-.09]],INK,.009);line([[.12,.15],[.22,.23],[.32,.15]],RED)
+  line([[.44,-.2],[.44,.0],[.5,.12],[.56,.0],[.56,-.2],[.44,-.2]],'#2f7fd0');line([[.5,.12],[.5,.2],[.58,.17],[.5,.15]],RED,.009)
+  // on top: a new sheet, a tin of crayons, three left lying about
+  b.box(1.2,.012,.3,-.04,.675,.2,{c:PAPER,ry:.03});for(const [x,z,a,c] of [[-.42,.16,.5,RED],[-.3,.24,-.3,'#e8a21c'],[.1,.14,1.2,'#7a48d8']])b.cyl(.016,.16,x,.697,z,{c,n:6,rz:PI/2,ry:a})
+  b.cyl(.06,.15,.5,.75,.2,{c:[RED2,RED],n:12});for(let i=0;i<6;i++)b.bar([[.5+.025*cos(i*1.05),.72,.2+.025*sin(i*1.05)],[.5+.06*cos(i*1.05),.92+.02*(i%3),.2+.06*sin(i*1.05)]],.012,{c:[RED,TEAL,'#e8a21c','#7a48d8','#2f7fd0',PAPER][i],n:5})
+ })
+}
 // The paper imp behind the counter: a creased kite for a head, an ink-blot eye, a quiver of brushes.
 function imp(b){
  b.lathe([[.36,0],[.3,.3],[.2,.62],[.1,.74]],0,.1,0,{c:['#a8a0a0','#e6dccb'],n:7});b.ring(.23,.03,0,.45,0,{c:RED,n:10,rx:PI/2})
@@ -150,6 +165,7 @@ function inkwall(b){
  })
 }
 export function ink(){
+ hero('Ink Arcade · drawing table','shell0',doodles)
  hero('Ink Arcade · ink wall','shell0',inkwall)
  hero('Ink Arcade · press','shell0',press);hero('Ink Arcade · ribbon','lid0',ribbon);hero('Ink Arcade · paper mountain','shell0',mountain);hero('Ink Arcade · timber','lid0',frame);hero('Ink Arcade · counter','shell0',counter)
  const A=mover('Ink Arcade · upper drum','shell0',21.92,4.62,59.92,0,drum(1)),B=mover('Ink Arcade · lower drum','shell0',21.92,3.15,59.92,0,drum(-1)),g1=mover('Ink Arcade · gear','shell0',22.35,4.4,62.75,0,gear(.95,16)),g2=mover('Ink Arcade · pinion','shell0',22.35,2.95,63.2,0,gear(.55,9))

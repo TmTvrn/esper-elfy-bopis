@@ -1678,14 +1678,18 @@ function props(){
  }
  // west utilidor: laundry, maintenance and the depot
  const lf=F(-66.8,31,'S')
+ if(!ctx.P.streets){
  for(let i=0;i<4;i++)lf.b(-1.6+i*.8,.3,.9+.4*(i%2),.55,.4,.45,mix(JEWEL[i],'#ffffff',.2))
  lf.cyl(-1.6,.55,.9,.2,.1,'#f4efe0')
  // costume drying line: sleeves and capes pinned out
  for(let i=0;i<6;i++){lf.b(-2.2+i*.75,2.6,.35,.5,.9+.2*(i%3),.04,JEWEL[(i*2)%7]);lf.b(-2.2+i*.75,3.1,.35,.5,.04,.05,STEEL)}
  ctx.beam([-69.6,Y0+3.15,31.3],[-64,Y0+3.15,31.3],.015,'#555')
+ }
  const mf=F(-53.7,31,'S')
+ if(!ctx.P.streets){
  for(let i=0;i<5;i++){mf.k('post',-3+i*.5+.0,.3+(i%2)*.0,.2,.3,.1,.3,INK);mf.wheel(-3+i*.5,.45,.7,.22,.1,'#2a2f3d')}
  mf.b(2.9,1.2,.2,.9,.1,.5,'#f2c230');mf.b(2.9,.6,.2,.08,1.2,.08,STEEL)
+ }
  const df=F(-62.7,24,'N')
  plate(df,'Tugger depot',0,3.3,-.3,4.0,.42,'#232038',WARM,null,true)
  // Each occupied bay has a lead from its post to the socket between the headlights.

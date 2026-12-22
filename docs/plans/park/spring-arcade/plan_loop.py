@@ -115,7 +115,7 @@ def lay():
     dress('clock','1','PL-W','ST-NW','GR');dress('clock','1','FL-NW',door='S')
     dress('collect','1','PL-N','MEP2','ST-N2');dress('collect','1','FL-N',door='S')
     dress('midway','1','PL-E','MEP1','ST-P','ST-SE','ST-NE','MEP3');dress('midway','1','FL-NE',door='S');dress('midway','1','FL-SE',door='N')
-    walls_();rails_();courts_();small_();signs_();wayfinding();people_();jobs_()
+    walls_();rails_();courts_();small_();signs_();wayfinding();people_();jobs_();breaks_()
 def walls_():
     f=lambda land,a,b,h,kind:face(land,'1',a,b,h,kind)
     f('market',(-13.7,12.1),(-15.9,12.1),5.45,'niche')                       # Canteen north side; the open oven (park/loop-kitchen.mjs) fills x -19 to -15.9
@@ -228,6 +228,30 @@ def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
     for level,land,x,z,ang in (('1','clock',-10.5,43.5,pi/2),('1','clock',-17.5,34.5,pi),):put('map',land,level,x,z,ang)
 
+def breaks_():
+    # The crew's own rooms: games, tea kitchen and three break corners under the streets, drawn in park/loop-crew.mjs.
+    part=lambda kind,level:parts.append(dict(kind=kind,level=level,x=0,z=0,ang=0))
+    part('crewgames','1');part('crewtea','1');part('breakcorners','B')
+    for l,b,h,t in (('1',[-61.9,38.54,2.6,1.42],.95,'Glide table'),('1',[-65.3,39.25,.6,1.4],2.05,'Snacks'),('1',[-65.25,42.05,.65,3.5],2.7,'League board'),('1',[-65.3,47.4,2.6,3.6],.3,'Stage'),
+            ('1',[-62,41.2,3,1.6],.85,'Rally table'),('1',[-50.4,11.52,5.1,.88],2.1,'Tea kitchen'),('1',[-50.25,14.2,4.6,1.4],1.05,'Long table')):solid('1','fitting',b,h,t)
+    old=lambda q:q['room'].startswith('NICHE')
+    retire('B','bench',where=old);retire('B','grove',where=old)
+    for k,x,z in (('NICHE1',3,18.2),('NICHE2',-11,57.2),('NICHE3',27,57.2)):strip(k,'back')
+    solid('B','bench',[1.65,19.8,2.7,.75],1.0,'Window settee');solid('B','bench',[-12.7,60.7,2.7,.95],1.0,'Sofa');solid('B','bench',[-13.25,58.4,.95,1.0],1.0,'Armchair');solid('B','fitting',[26.3,58.9,1.2,1.2],.76,'Game table');solid('B','shelf',[24.5,61.3,4.35,.5],2.8,'Bookshelf')
+    q=lambda name,l,x,z,a,y=0:put(name,'',l,x,z,a,y=y)
+    at=lambda x,z,cx,cz:round(atan2(cx-x,-(cz-z)),3)
+    # Games: a glide match, a rally, one at the machines, one on the breath organ, one on the wall
+    q('crew_technician_reach','1',-62.5,39.25,E_);q('crew_picker_reach','1',-62.75,42.0,E_);q('crew_clerk_stand','1',-56.45,41.5,E_)
+    q('crew_host_stand','1',-63.7,49.2,W_,.3);q('crew_picker_reach','1',-62.7,54.55,N,.3)
+    away=[dict(x=-58.7,z=39.25,ang=W_,pose='carry'),dict(x=-58.1,z=42.0,ang=W_,pose='look'),dict(x=-60.5,z=43.65,ang=S_,pose='wave'),dict(x=-61.6,z=53.0,ang=N+.4,pose='look')]
+    away+=[dict(x=x,z=z,ang=a,pose='sit') for x,z,a in ((-61.75,48.25,-1.95),(-61.35,49.3,-1.6),(-62.6,47.35,-2.3))]
+    away+=[dict(x=round(-58.4+cos(a),2),z=round(50.1+sin(a),2),ang=at(cos(a),sin(a),0,0),pose='sit') for a in (.4,.4+pi/2,.4+pi)]
+    crowds.append(dict(level='1',seed=61,spots=away))
+    # Tea kitchen: one at the kettles, two on the bench, two with a tray at the counter
+    q('crew_technician_reach','1',-48.9,12.72,S_);q('crew_stocker_stand','1',-47.9,5.95,N)
+    crowds.append(dict(level='1',seed=62,spots=[dict(x=-49.2,z=15.13,ang=S_,pose='sit'),dict(x=-48.2,z=15.13,ang=S_+.3,pose='sit'),dict(x=-45.3,z=5.95,ang=N,pose='carry')]))
+    q('crew_driver_sit','B',3.9,20.45,N-.36);q('crew_driver_sit','B',27.88,59.5,W_)
+    crowds.append(dict(level='B',seed=63,spots=[dict(x=2.1,z=20.45,ang=N+.36,pose='sit'),dict(x=-11.7,z=61.05,ang=S_,pose='sit'),dict(x=25.92,z=59.5,ang=E_,pose='sit'),dict(x=26.9,z=60.48,ang=S_,pose='sit')]))
 def people_():
     walk=lambda path,n,seed,**k:walks.append(dict(level='1',path=[list(p) for p in path],n=n,seed=seed,**k))
     ringp=[(16.2*cos(a),28+16.2*sin(a)) for a in [tau*i/24 for i in range(24)]]

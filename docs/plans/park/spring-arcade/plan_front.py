@@ -8,7 +8,7 @@ from shapely.geometry import Polygon
 W_=box(-40,0,13,41).union(box(-40,41,-14,52.5))
 
 def lay():
-    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings();grin()
+    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings();grin();lastrooms()
 
 def floors():
     # One floor in one place: the crew's freight rooms and the care court are taken out before the streets are cut.
@@ -201,6 +201,12 @@ def people():
     G(-19.0,40.0,0,'friends',19)
     crowds.append(dict(level='0',seed=21,spots=[dict(x=5.4,z=1.0,ang=NORTH,pose='sit'),dict(x=6.2,z=1.0,ang=NORTH,pose='sit',age='child'),dict(x=5.3,z=7.2,ang=SOUTH,pose='sit'),dict(x=6.15,z=7.2,ang=SOUTH,pose='sit',age='child')]))
 
+def lastrooms():
+    """First aid and the Drive Up bays: the crew at work there. Bays, hand-over spots and the cart path stay as the crew plan has them."""
+    put('crew_stocker_kneel','','0',16.4,4.4,-.75)
+    put('crew_stocker_lift','','0',-75.72,9.0,WEST,y=-.02);put('crew_picker_reach','','0',-75.5,18.35,WEST,y=-.02);put('crew_host_wave','','0',-75.3,31.0,WEST,y=-.02)
+    # The pack room keeps its people where they stood, now in the park's own crew uniforms.
+    for k,x,z,a in (('picker_reach',-60.9,11.6,NORTH),('clerk_stand',-62.5,16.0,WEST),('host_stand',-62.0,22.3,NORTH),('stocker_stand',-52.0,12.0,EAST)):put('crew_'+k,'','0',x,z,a)
 def stamps():
     """The passport's fourteen posts, each where a guest pauses: by a map or a bench. The arm is its own part, so it can move."""
     for land,level,x,z,ang in (('tide','0',12.8,49.01,0),('star','0',38.02,10.1,-pi/2),('pipe','0',-27.0,36.4,pi),('dig','0',-37.2,54.4,pi),

@@ -260,6 +260,7 @@ export default function build(){
   ['crewfitB',-69.83,33.1,'E',Y0B+2.15,.2],['crewfitB',-69.83,38.9,'E',Y0B+2.15,.2],
   // MAINT maintenance (B): north wall inner face z 40.83, mid-bay between pilasters, above the red tool chests
   ['crewfitB',-57,40.83,'S',Y0B+2.15,.2],['crewfitB',-51,40.83,'S',Y0B+2.15,.2]]){
+  if(x===-57.5&&ctx.P.streets)continue // a painted flat stands there now, park/crew-show.mjs
   use(grp);accessPanel(x,z,face,yb,{duct});placed.crewfit.push([x,z,face])
  }
 

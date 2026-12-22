@@ -1498,6 +1498,7 @@ function dug(e){
  // A runner pushes a cart to bay 3; a pod-car waits in bay 5, a guest beside it.
  cart(-75.8,bayZ+.2,Math.PI/2,{cls:CLS.chill,load:1,y:TOP.B1-.02})
  for(const side of [-1,1])sign(ticket,-75.8+side*.28,1.45,bayZ+.2,.62,.18,K.ink,side*Math.PI/2,CLS.chill)
+ if(!ctx.P.streets){ // the present cars and people are in park/front-drive.mjs and plan_front.py
  crew(-75.9,bayZ-1,Math.PI/2,K.coral,{skin:2,tool:2})
  for(const [bz,c,s] of [[10,K.coral,1],[18,K.sky,2],[30,K.lime,3]]){
    const f=frame(-77.7,bz,0)
@@ -1505,6 +1506,7 @@ function dug(e){
    f.B(0,.46,0,1.9,.16,1.1,K.ink)
  }
  crew(-75.9,18.0,Math.PI,K.coral,{skin:3})
+ }
  // ---- Lights and edges: posts on the lane, bollards on the building, rails on the exit.
  for(const [x,z] of [[-88.6,4],[-88.6,25.2],[-82.4,0.2]])lamp(x,z,6.6,{dir:Math.PI,arms:1})
  for(let z=0;z<=32;z+=4)bollard(-74.75,z,K.amber,.9)
@@ -1579,8 +1581,10 @@ function dug(e){
  if(!ctx.P.streets)sign('4 · Hand off  ▶  your bay',-64.88,4.2,11.75,3.8,.55,K.tealX,Math.PI/2,K.cream)
  hazard(-65.2,9.9,.6,3.8,I2,K.amber,K.ink,1)
  // Crew
+ if(!ctx.P.streets){
  crew(-60.9,11.6,0,K.sky,{skin:1,tool:2});crew(-62.5,16.0,Math.PI,K.sky,{skin:0});crew(-62.0,22.3,0,K.frost,{skin:2,tool:2});crew(-52.0,12.0,Math.PI,K.ice,{skin:4})
  crew(-60,5.8,-Math.PI/2,K.teal,{skin:3,tool:1});crew(-64.0,11.9,0,K.coral,{skin:1,tool:1})
+ }
  // Overhead service: chilled air duct, a cable tray, task lights already on the room fascia.
  tube([[-56,4.6,1],[-56,4.6,24]],.16,'#8fdcff');tube([[-56,4.2,4],[-56,4.6,4]],.04,K.steelD)
  for(let z=3;z<24;z+=5)beam([-56,4.6,z],[-56,5.1,z],.02,K.steelD)

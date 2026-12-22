@@ -305,7 +305,7 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Real-world reference**: A drive-in with waiters.
 
 - **Landmark (seen from far)**: The delivery ship moored over the harbor, straight ahead down the lane (-91, 70).
-- **Secondary landmarks**: Two lit canopies with a colored board for each bay (-76, 16) (-90, 16), moss roofs and big bay numbers for riders on the train and the wheel; the glass Window Walk above them (-69.5, 20); the lay-by canopy (-95.5, 15.5).
+- **Secondary landmarks**: Two lit canopies with a colored board for each bay (-76, 16) (-90, 16), moss roofs and big bay numbers for riders on the train and the wheel; the glass Window Walk above them (-69.5, 20); the lay-by canopy (-95.5, 15.5); three hover cars being loaded in the bays.
 - **Entrance squeeze**: One lane between the planters (-95.6, 8.6) and (-95.6, 22.4).
 - **First reveal (what is framed, from where)**: The ship between the two rows of bay boards, from the lane at (-83, 0).
 
@@ -319,7 +319,7 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 
 - **Dominant color (60%)**: Dark asphalt.
 - **Secondary color (30%)**: Navy and teal canopy.
-- **Accent (10%) and what it is reserved for**: One color per bay number, repeated on the screen inside.
+- **Accent (10%) and what it is reserved for**: One color per bay number, repeated on the screen inside. Each bay has a post with one big button: “I'm here”.
 
 - **Basic shape (round / square / pointed)**: Long rectangle, rounded pads.
 - **Ground surface**: Asphalt, a 4.9 m runner walk in pale paving.
@@ -1302,7 +1302,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Real-world reference**: The back corridors of an old theatre.
 
 - **Landmark (seen from far)**: The 22 m mural of a sleeping mountain in a hard hat, roof garden wall (-40.4, 27).
-- **Secondary landmarks**: The south front on the arrival road (-57, 0): a 16 m band of steel windows with orders being packed behind it, under a balcony of blossom trees and a kitchen bay; costume wall (-50.8, 55.7); all-lands power board (-61.9, 26.6); crew notice wall by the time clock (-51.1, 30.3) with who is on today, a slate, the lost glove and the land crests; half-painted giant head backstage (-41, 70.7).
+- **Secondary landmarks**: The south front on the arrival road (-57, 0): a 16 m band of steel windows with orders being packed behind it, under a balcony of blossom trees and a kitchen bay; costume wall (-50.8, 55.7); all-lands power board (-61.9, 26.6); crew notice wall by the time clock (-51.1, 30.3) with who is on today, a slate, the lost glove and the land crests; half-painted giant head backstage (-41, 70.7); show control (-57.5, 34), one wall that carries the whole day: a sun on a long arm shows the hour, and every land has a window of its own; the league board and the glass-bell organ in the games room (-60, 48).
 - **Entrance squeeze**: The staff door in the Dig wall (-40.1, 54), 2 m wide, then a turn so nobody sees through.
 - **First reveal (what is framed, from where)**: The crew street with its lamps, from the turn at (-43.6, 53.6) looking south.
 
@@ -1337,8 +1337,8 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Shelves (runs, heights, what the end caps say)**: Stock control x -57..-44 z 44..52, four aisles of full racks; the caps carry the aisle letter. Ready shelves (-65, 15.7) and (-65, 18.6) by order number.
 - **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-41, 21.2), seat (-41, 23.2), water (-41, 28.4), map (-64, 30.5), clock (-41.2, 33.4), extinguisher in the defibrillator cabinet (-40.9, 31.8). More bins (-41, 37.2), (-41, 50.4), (-45.5, 64.4) and (-62.4, 30.6); extinguisher at the dock (-69.6, 69.3). Floor 1: bins (-69.4, 36.7), (-66, 12.2) and (-43.1, 16.8), seats (-41.2, 24.4), (-68.8, 13.2), (-68.8, 17.2) and (-68.1, 41.7), water (-41.2, 27.4) and (-60.3, 36.6), map (-63.6, 36.5), clocks (-69.4, 31.4) and (-41, 39.6), extinguisher (-41.3, 29.4). Roof: five benches along x -44.9, bins (-44.9, 13.6) and (-44.9, 47.2), water (-41, 17.4), clock (-41.2, 47.6), extinguisher (-40.9, 20.4).
 - **Sheltered seat with a view**: The quiet seat on the roof at (-59, 6), its back to a hedge, the ridge in front. For ten minutes indoors: the supper corner by the games (-68.9, 43.7) and (-68.9, 45.4), and the bench by the crew lift under two roof lights (-66.5, 34) (-61.6, 35.8).
-- **Crowd**: where they walk, where they stop: Pick carts loop street, stock control, pack room; people stop at the clock, the order board, the show control window with its headset rail (-58.8, 37), the drinking wall (-59.6, 36) and the garden tables.
-- **Crew door, cart route, jobs done here**: Doors (-40.1, 10.2) and (-40.1, 54); cart route from stock control to the pack room 1.6 m (cold room door and aisles 1.62 m, dock hall 1.64 m, waste gate 1.88 m, but 0.94 m on the dock way to that gate, which is for people on foot); fire pump door (-43.8, 9.9); every staff door carries the land's name, its crest and one reminder, and the way out to the stage has a countdown post (-40.5, 33); old furniture is cleared from every doorway, aisle mouth and lift on the way. Clock in, take a cart, pick, count, pack, label, stage, hand over, mend, wash, water, wake the lands.
+- **Crowd**: where they walk, where they stop: Pick carts loop street, stock control, pack room; people stop at the clock, the order board, the open front of show control (-55.9, 34) and the headset rail round its corner (-58.8, 37), the glide table (-60.6, 39.3), the long table in the tea kitchen (-48, 14.9), the drinking wall (-59.6, 36) and the garden tables.
+- **Crew door, cart route, jobs done here**: Doors (-40.1, 10.2) and (-40.1, 54); cart route from stock control to the pack room 1.6 m (cold room door and aisles 1.62 m, dock hall 1.64 m, waste gate 1.88 m, but 0.94 m on the dock way to that gate, which is for people on foot); fire pump door (-43.8, 9.9); every staff door carries the land's name, its crest and one reminder, and the way out to the stage has a countdown post (-40.5, 33); old furniture is cleared from every doorway, aisle mouth and lift on the way. Clock in, take a cart, pick, count, pack, label, stage, hand over, mend, wash, water, wake the lands, press GO for the Turn of the Tide.
 - **Always / every minute / every few minutes / on the hour**: Tubes / a picker passes / the board changes / the shift call on the briefing screen; on the hour the flip clocks turn over and the mountain on the garden wall opens its eyes and yawns.
 
 - [x] Recognizable from a thumbnail or silhouette alone
@@ -1357,7 +1357,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Real-world reference**: The service tunnels under a big theme park.
 
 - **Landmark (seen from far)**: The sea over Tide Way, x -33..8 z 9..18.
-- **Secondary landmarks**: Three lit tanks in the plant gallery (-33.4, 22.7) (-23.2, 22.7) (-13.4, 22.7); the sleeping parade float (34.5, 24); the crossroads signpost (-35.4, 34.4), arrows on both faces; the live order board, 9 m, on the corner by the lifts (-38, 23.2). Along Works Street, one mark every 20 m or so: the crew's note tray (-35, 49.2), lost property (-20, 47), the crew's own wall (7, 47), the root corner with a reading chair (12.8, 64.3), the float that sleeps (33, 48.6).
+- **Secondary landmarks**: Three lit tanks in the plant gallery (-33.4, 22.7) (-23.2, 22.7) (-13.4, 22.7); the sleeping parade float (34.5, 24); the crossroads signpost (-35.4, 34.4), arrows on both faces; the live order board, 9 m, on the corner by the lifts (-38, 23.2). Along Works Street, one mark every 20 m or so: the crew's note tray (-35, 49.2), lost property (-20, 47), the crew's own wall (7, 47), the root corner with a reading chair (12.8, 64.3), the float that sleeps (33, 48.6). Two workrooms open onto the street: the laundry (-66.8, 36), with costumes riding a track under the ceiling, and the workshop (-53.7, 36), with a Skyway cabin up on the lift.
 - **Entrance squeeze**: The lift doors, 1.3 m, each with a round picture on a post.
 - **First reveal (what is framed, from where)**: The sea ceiling, from the crossroads (-38, 14) looking east.
 
@@ -1376,7 +1376,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Basic shape (round / square / pointed)**: Round in the west, pointed in the east, square in the north.
 - **Ground surface**: Dark cart lane with dashes, pale footpath, yellow and black curb.
 - **What is worn, and why**: Tyre arcs at the corner (35.2, 16.2) and by the crossroads (-41.6, 38.6), where the tote train turns every few minutes.
-- **Something that says who lives here (three)**: A lunch left on the island bench (-7, 15); boot prints with three toes on every footpath; pennants the paint shop sewed from land cloth (37, 30). One large crew picture on each street: the park cut open like a dollhouse (8.2, 66.6), hall of fame for the oddest order (-38.2, 60.6), the tugger fleet growing up (-42.4, 11.2), days since a wheel fell off (-44.6, 63.8), retired signs (28.9, 56.8), a painted shortcut (39.8, 54.2).
+- **Something that says who lives here (three)**: A lunch left on the island bench (-7, 15); boot prints with three toes on every footpath; pennants the paint shop sewed from land cloth (37, 30). One large crew picture on each street: the park cut open like a dollhouse (8.2, 66.6), hall of fame for the oddest order (-38.2, 60.6), the tugger fleet growing up (-42.4, 11.2), days since a wheel fell off (-44.6, 63.8), retired signs in the prop store (18.7, 59.4), a painted shortcut (39.8, 54.2).
 
 - **Constant motion**: Bubbles in the tanks; a bobbler swims past each porthole.
 - **Occasional event**: The tote train; the float in the garage opens one eye (34.7, 24).
@@ -1391,9 +1391,9 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **What you see one floor up and one floor down**: Nothing for real; the three panels at (39.7, 30) say what stands above.
 - **Shelves (runs, heights, what the end caps say)**: Parts rack (-59.1, 38.4), 2.9 m; parcel rack (9.2, 86.4), 1.4 m. No sales shelves.
 - **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-36, 39.4), seat (-47.6, 29.2), water (-47.6, 37.2), map (-47.5, 34.6), clock on the Clock Lane ceiling (4, 52), extinguisher (-47.7, 22.4). East end: bin (39.5, 24), seats (39.5, 21.5) and (39.5, 38.6), water (39.5, 34), map (34.5, 40.4), extinguisher (39.6, 36). Seed Spur: bin (12.6, 86.6), seat (4.5, 76.4), map (13.6, 72.6), extinguisher (13.8, 85.2). Small bins on the way (5.6, 22), (-8.4, 61.4), (29.6, 61.4), (-56.8, 23.4).
-- **Sheltered seat with a view**: Bench (39.5, 21.5) under the pennants, facing the sleeping float.
+- **Sheltered seat with a view**: Bench (39.5, 21.5) under the pennants, facing the sleeping float. Three break corners off the street: a window into the lagoon (3, 20.6), a sofa under the postcards (-11, 59.6), a game table by the bookshelf (27, 59.6).
 - **Crowd**: where they walk, where they stop: Walkers keep to the pale path; they stop at the float, the tanks and the crossroads.
-- **Crew door, cart route, jobs done here**: Everything here is crew. Swap a battery, open the pump valve, hang jumpsuits, take the tote train to Orchard Row.
+- **Crew door, cart route, jobs done here**: Everything here is crew. Swap a battery, open the pump valve, sort light from bright, mend a cabin, hang jumpsuits, take the tote train to Orchard Row.
 - **Always / every minute / every few minutes / on the hour**: Bubbles / a bobbler passes / the tote train / the pump whistle blows, the three tanks boil up and light runs through the sea overhead; the float opens both eyes.
 
 - [x] Recognizable from a thumbnail or silhouette alone

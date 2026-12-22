@@ -37,7 +37,8 @@ for shape,ids in {
  'hex':'calyx-dawn calyx-tide calyx-dusk riftwick-box',
  'gable':'car-milk-0 car-milk-1 car-milk-2 car-milk-3',
  'clam':'think-drip-makers',
- 'garment':'ravine-club-trail-pack basement-ufo-star-jacket cloudberry-rain-loop-cape odd-orchid-apparel-sorbet odd-orchid-apparel-heart bohemian-blends-hangtag velvet-zip-letter-pockets packier-expedition-pack',
+ 'garment':'basement-ufo-star-jacket cloudberry-rain-loop-cape odd-orchid-apparel-sorbet odd-orchid-apparel-heart bohemian-blends-hangtag velvet-zip-letter-pockets',
+ 'backpack':'ravine-club-trail-pack packier-expedition-pack',
  'crate':'mudberry-garden-club-clay-letters garden-eden hanson-field-cart elk-and-bear-garden-kit',
  'capsule':'geode-gazestone geode-quakebelly geode-corona geode-sulkstone',
 }.items():

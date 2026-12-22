@@ -424,7 +424,8 @@ export function guestSuite([x,z,w,d],y,h,tag){
  box(u,y+.019,z-.5,1.5,.008,.7,aid?'#b4f9da':'#f7c695',0,0,0,true)
  if(!aid)box(u,y+2.17,z+.55,1.3,.03,.9,'#f7c695',0,0,0,true)
  // Offset the rest surface from the door. A curtain stacks on the head side.
- if(aid){
+ if(aid&&ctx.P.streets){}   // the room is in park/front-aid.mjs
+ else if(aid){
    box(x+.75,y+.291,v+.27,.72,.56,1.92,edge)
    box(x+.75,y+.622,v+.27,.89,.135,2.07,pearl)
    put('round',x+.75,y+.739,v+.967,.384,.104,.234,'#89c9c4')

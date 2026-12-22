@@ -1,6 +1,6 @@
 # Guide check
 
-Does the park follow the [design guide](../theme-park-visual-design.md)? State of 22 December 2026, 21:11 UTC, commit 90f01a05, checked by a reviewer who built none of it. Changed since by the builders: the front page link, and eight more trash cans, with the row “Bin within 12 m” measured again.
+Does the park follow the [design guide](../theme-park-visual-design.md)? State of 22 December 2026, 21:11 UTC, commit 90f01a05, checked by a reviewer who built none of it. Changed since by the builders: the front page link, eight more trash cans, with the row “Bin within 12 m” measured again, and ten crew rooms built anew.
 
 |Part|Yes|Partly|No|
 |---|---|---|---|

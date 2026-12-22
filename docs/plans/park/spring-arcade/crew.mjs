@@ -102,6 +102,7 @@ export default function build(){
  }
  // alien crew figure (original anatomy: flared body, round head, stalk eyes)
  function fig(x,z,f,c,sit=0,y=Y){
+    if(ctx.P?.streets)return // the park's own people take these places (plan_loop.py)
     const back=cur;ctx.group('people1')
     const hx=cos(f),hz=sin(f)
     if(sit){
@@ -1172,8 +1173,8 @@ export default function build(){
      box(u,Y+.915,v,.04,.25,d,IVORY);box(u,Y+.82,v,w,.025,.04,IVORY)}
     // paddles and balls, a ladder board and a score flip on both tables
     for(const [x,z] of [[-62.3,45.3],[-58.7,46.3],[-61.8,41.5],[-59.2,42.5]]){put('post',x,Y+.865,z,.1,.015,.1,PINK,Math.PI/2,0,0);put('seed',x+.2,Y+.86,z+.1,.02,.02,.02,IVORY)}
-    box(-64.9,Y+1.3,43.8,.1,1.4,3.4,'#3a2a55');sign('Rally',-64.83,Y+1.9,43.8,1.9,.55,PLUM,-Math.PI/2,MINT)
-    for(let i=0;i<5;i++)box(-64.8,Y+.85+i*.2,42.7+i*.55,.06,.14,.45,[MINT,ORG,PINK,'#ffd27a',MINT][i],0,0,0,true)
+    if(!ctx.P?.streets){box(-64.9,Y+1.3,43.8,.1,1.4,3.4,'#3a2a55');sign('Rally',-64.83,Y+1.9,43.8,1.9,.55,PLUM,-Math.PI/2,MINT)
+    for(let i=0;i<5;i++)box(-64.8,Y+.85+i*.2,42.7+i*.55,.06,.14,.45,[MINT,ORG,PINK,'#ffd27a',MINT][i],0,0,0,true)}
     // hanging lamps and hanging felt baffles over the tables (sound control)
     for(const z of [41.9,45.8]){
        for(const x of [-61.6,-59.4])beam([x,Y+3.4,z],[x,CEIL,z],.012,BARK)
@@ -1226,13 +1227,14 @@ export default function build(){
     for(let j=0;j<3;j++){rect(-54.85,48.1+j*.01,-54.6,51.3,Y+1.0+j*.55,.05,WOOD[1])
        for(let k=0;k<5;k++)box(-54.72,Y+1.2+j*.55,48.5+k*.55,.14,.34,.4,[ORG,PLUM2,MINT,PINK,TEAL][(j+k)%5])}
     // bean seats around a round rug, plus a standing lantern cloud
+    if(!ctx.P?.streets){ // the new plan has a stage here (park/loop-crew.mjs)
     put('post',-63.1,Y+.02,50.2,1.9,.03,1.9,PLUM2)
     for(let i=0;i<7;i++){
        const a=i*TAU/7+.3,x=-63.1+cos(a)*1.55,z=50.2+sin(a)*1.55
        put('seed',x,Y+.32,z,.58,.36,.54,[ORG,MINT,PINK,'#ffd27a',TEAL,'#c8527a',MINT][i],0,a)
        put('seed',x,Y+.64,z,.32,.2,.3,[ORG,MINT,PINK,'#ffd27a',TEAL,'#c8527a',MINT][i],0,a)
     }
-    put('round',-63.1,Y+.28,50.2,.3,.2,.3,IVORY);lantern(-63.1,Y+3.0,50.2,AMBER,.2)
+    put('round',-63.1,Y+.28,50.2,.3,.2,.3,IVORY);lantern(-63.1,Y+3.0,50.2,AMBER,.2)}
     fig(-64.1,50.9,.5,ORG,1);fig(-62.3,51.3,3.6,MINT,1)
     // bouldering: back wall with route-coloured holds, freestanding crag, crash mats
     rect(-65.4,55.55,-60.6,55.95,Y,4.3,'#3f3552')
@@ -1266,7 +1268,7 @@ export default function build(){
     group('night1')
     for(let i=0;i<6;i++)box(-56.4,Y+.06,38.5+i,.9,.03,.9,[MINT,'#ffd27a',PINK,'#7fe6ff',MINT,'#ffb15c'][i],0,0,0,true)
     for(const x of [-64.6,-56.6])box(x,Y+.05,43.85,.07,.02,8.7,MINT,0,0,0,true)
-    put('post',-63.1,Y+.05,50.2,1.9,.02,1.9,'#8a3a8a',0,0,0,true)
+    if(!ctx.P?.streets)put('post',-63.1,Y+.05,50.2,1.9,.02,1.9,'#8a3a8a',0,0,0,true)
  }
 
  // =========================================================================================
@@ -1317,12 +1319,14 @@ export default function build(){
     box(-45.4,Y+3.15,9.7,10,.5,2.8,'#9db2b0');box(-45.4,Y+3.65,9.7,3.2,1.3,1.4,'#8aa09e');box(-45.4,Y+2.88,9.7,9.6,.04,2.5,'#ffe1a8',0,0,0,true)
     for(let k=0;k<4;k++)beam([-48.5+2*k,Y+4.3,9.7],[-48.5+2*k,CEIL,9.7],.05,'#8aa09e')
     // micro-kitchen on the island's north face: fridges, cupboards, sink, snack shelf
+    if(!ctx.P?.streets){ // the new plan's kitchen is in park/loop-crew.mjs
     rect(-50.4,11.55,-45.3,12.35,Y,.92,WOOD[0]);rect(-50.45,11.52,-45.25,12.38,Y+.92,.05,CREAM)
     for(let k=0;k<2;k++)rect(-50.4+k*.85,11.55,-49.6+k*.85,12.35,Y+.92,1.4,['#cfd8d0','#b8cfc9'][k])
     for(let k=0;k<5;k++)box(-50.2+k*1.0,Y+.5,12.36,.9,.8,.03,['#3f8a86','#e8dcc0','#f08a3c','#e8dcc0','#3f8a86'][k])
     box(-47.9,Y+1.02,11.95,.9,.05,.5,'#8aa09e');put('post',-47.9,Y+1.04,11.95,.18,.02,.18,'#233');beam([-47.9,Y+1.0,12.2],[-47.9,Y+1.4,12.2],.025,'#cfd8d0');box(-47.9,Y+1.4,12.05,.04,.04,.3,'#cfd8d0')
     box(-46.6,Y+1.15,11.9,.5,.3,.4,'#3a3a3a');box(-46.6,Y+1.18,12.1,.35,.2,.02,'#7fe6ff',0,0,0,true)
     for(let k=0;k<3;k++){rect(-48.8+k*1.3,11.52,-47.7+k*1.3,11.6,Y+1.9,.05,WOOD[1]);for(let q=0;q<4;q++)put('post',-48.6+k*1.3+q*.26,Y+2.05,11.54,.1,.22,.1,[ORG,TEAL,'#ffd27a',LIME][(q+k)%4])}
+    }
     sign('Micro kitchen',-48,Y+2.72,12.45,2.3,.5,'#2b5c5a',Math.PI,'#fff1c4')
     // coffee bar against the island's north face, with a queue rail and stools
     rect(-44.7,11.55,-40.5,12.45,Y,1.0,WOOD[1]);rect(-44.75,11.5,-40.45,12.52,Y+1.0,.06,'#fff2cd')
@@ -1338,9 +1342,11 @@ export default function build(){
     bush(-51.65,Y+1.22,13.3,.35,1,null,1);sign('Water',-51.65,Y+2.3,13.5,1.3,.4,'#1d5d7a',-Math.PI/2*0,'#bff5ff')
     beam([-51.65,Y+2.1,12.62],[-51.65,CEIL,12.62],.012,BARK)
     // high bar with stools
+    if(!ctx.P?.streets){
     rect(-50.3,14.0,-45.5,14.7,Y+1.0,.07,WOOD[1]);for(const x of [-50.1,-48,-45.7])rect(x-.05,14.2,x+.05,14.5,Y,1.0,'#8aa09e')
     for(let k=0;k<6;k++)for(const z of [13.55,15.15]){put('post',-49.9+k*.85,Y+.38,z,.16,.76,.16,'#8aa09e');put('post',-49.9+k*.85,Y+.78,z,.24,.06,.24,[ORG,TEAL,'#ffd27a'][k%3])}
     for(let k=0;k<3;k++)lantern(-49+k*1.8,Y+2.7,14.35,[AMBER,'#ffd27a',AMBER][k],.15)
+    }
     // tray return and sorting bins by the east exit
     rect(-43.3,14.8,-40.6,15.3,Y,.9,'#8aa09e');rect(-43.3,14.8,-40.6,15.3,Y+.9,.04,CREAM)
     for(let k=0;k<3;k++){
@@ -1383,7 +1389,7 @@ export default function build(){
     group('night1')
     for(let x=-50.3;x<=-40.5;x+=2.45)box(x+1.2,Y+1.07,6.8,2.2,.02,.06,'#ffb15c',0,0,0,true)
     for(let i=1;i<4;i++)for(let j=0;j<2;j++)box(-51.9+2.85*i+.7,Y+.8,.9+j*3.4+.4,.3,.02,.3,'#ffc58a',0,0,0,true)
-    box(-51.65,Y+.88,12.58,.7,.02,.04,'#7fe6ff',0,0,0,true);box(-47.9,Y+.0+1.0,12.7,2.5,.02,.05,'#ffd27a',0,0,0,true)
+    box(-51.65,Y+.88,12.58,.7,.02,.04,'#7fe6ff',0,0,0,true);if(!ctx.P?.streets)box(-47.9,Y+.0+1.0,12.7,2.5,.02,.05,'#ffd27a',0,0,0,true)
  }
 
  hush();play();cafe()

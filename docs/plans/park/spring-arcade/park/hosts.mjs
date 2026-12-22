@@ -30,7 +30,12 @@ function figure(kind,L){
  const body=model(b=>{
    for(const x of[-.14,.14]){b.ball(.11,x,.07,.03,{c:dark,s:[1,.65,1.35],detail:1});b.cyl(.05,.24,x,.22,0,{c:dark,n:6})}
    b.lathe([[.3,.3],[.33,.46],[.27,.72],[.17,.96],[.1,1]],0,0,0,{c:[dark,coat],n:12})
-   b.ring(.29,.03,0,.5,0,{c:trim,rx:PI/2,m:4,n:14});b.chamfer(.3,.34,.05,0,.56,-.28,{c:apron,r:.02})
+   b.ring(.318,.019,0,.5,0,{c:trim,rx:PI/2,m:4,n:24});b.chamfer(.3,.34,.05,0,.56,-.28,{c:apron,r:.02})
+   // from behind: apron strings crossed over the back and tied in a bow, and a bag for the job on a belt
+   for(const q of[-1,1]){b.bar([[q*.12,.965,.08],[q*.1,.9,.18],[0,.74,.275],[-q*.16,.56,.275]],.014,{c:apron,n:4})
+     b.bar([[0,.5,.335],[q*.1,.565,.325],[q*.14,.485,.31],[0,.5,.335]],.016,{c:apron,n:4});b.bar([[0,.5,.335],[q*.075,.35,.34]],.013,{c:apron,n:4})}
+   b.ball(.026,0,.5,.345,{c:trim,detail:0})
+   b.chamfer(.1,.17,.2,-.33,.44,.09,{c:['#7a4526','#a8663a'],r:.03,ry:.2});b.box(.11,.07,.21,-.335,.505,.09,{c:'#8d5a2b',ry:.2,bevel:.01});b.ball(.018,-.395,.47,.08,{c:trim,detail:0})
  })
  const head=model(b=>{
    b.ball(.27,0,.17,0,{c:[mix(skin,INK,.18),skin],detail:2,s:[1.12,.95,1]})
