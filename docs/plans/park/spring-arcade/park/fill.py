@@ -56,6 +56,10 @@ FOOD={'night-nutricoven-embercup':('tin',100,150,100),'night-wildcell-brightseed
 # Guide notes: Stillgrove makes the Field Cart, the water toys are Drop Trio's, and the garden is no longer "Eden".
 MAKER={'hanson-field-cart':'Stillgrove','tide-spray':'Drop Trio','tide-triple':'Drop Trio','garden-eden':'Garden Haven'}
 NAME={'garden-eden':'Garden Haven'}
+# Some lines grew out of logos of real businesses. Their packs carry the invented names from the briefs (display-lab/studies/astra/packaging/prompts), never the business's own.
+MAKER.update({'tom-neff-tile-mist-alcove':'Stillgrove','elk-and-bear-garden-kit':'Stillgrove','yard-solutions-turning-tree':'Stillgrove','noahs-ark-terrace':'Stillgrove',
+ 'fuzion-core':'Veyr','jireh-updraft':'Updraft','lk-link-kit':'Bolt Crew','matts-latch-hideout':'Latch'})
+NAME.update({'jireh-updraft':'Sky Seeds','matts-latch-hideout':'Pocket Hideout'})
 # ---------- hand palettes (ground, ink-accent) and motifs for lines with no usable approved print
 DRAWN={
  'express-corn':('#c9262e','#ffe27a','puffs'),'express-puff':('#4a2f8f','#ffb8e6','puffs'),'express-curl':('#1f7a5c','#d9ff8a','swirl'),

@@ -1754,7 +1754,8 @@ function biscuitInk(a){
  tile(11,()=>{
   a.strokeStyle='#e3a83d';a.lineWidth=3;a.strokeRect(4,4,120,120)
   burst(28,60,25,'#f23828',4);disc(28,60,6,gold)
-  word('Red Mill',81,66,64,80,gold,'#2c1018','serif')
+  // The invented name from the brand notes. The supplier's own name stays off the tin.
+  word('Cinderpip',81,66,64,80,gold,'#2c1018','serif')
  })
  tile(12,()=>{word('Sugar',64,40,63,98,white,'#7c245c','serif');word('Comets',64,86,62,116,gold,'#551170','serif')})
  for(const [i,s] of ['ROOTKIND','SAPSTONE BROTH','MINTKIND'].entries())tile(i+13,()=>{
