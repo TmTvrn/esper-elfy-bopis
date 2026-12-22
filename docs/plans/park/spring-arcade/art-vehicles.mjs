@@ -194,8 +194,8 @@ function ringOf(f,cx,cy,cz,rad,n,col,tiltX=0,tiltZ=0,r=.03,lit=false){
 // Rework: alien girl rider on a hover dirt bike, VEYR-style pads in place of the Earth wheels and skis, the original logo (#15)
 // on a backdrop and on the plinth. The silhouette cues of #13 stay: long low seat, pink fender, number plate 14, checker band,
 // pink and chrome, a clear canopy.
-// Three-quarter hero: nose to screen left and toward the guest, rider tucked into the seat.
-const DIRT_A=-.22, DIRT_S=1.32, DIRT_PR=1.25, DIRT_X=17.55, DIRT_H=.08   // bike yaw, scale, plinth factor, bike centre, hover gap
+// Near side-on hero (nose to screen left, a little toward the guest) so the motorcycle profile reads.
+const DIRT_A=-.66, DIRT_S=1.46, DIRT_PR=1.25, DIRT_X=17.45, DIRT_H=.08   // bike yaw, scale, plinth factor, bike centre, hover gap
 function dirtAngel(g){
  const PINK='#f23d9d', PKHI='#ff86c8', DK='#b81d72', CHECK='#17141d', DARK='#1d1c24', AQUA='#54fce6', TEAL='#1ea89e'
  const f=rig(17.3,0,74.0,0,1)
@@ -205,51 +205,59 @@ function dirtAngel(g){
  angelPit(g)
  const B=rig(DIRT_X,top,74.0,DIRT_A,DIRT_S), {K,M,TU}=B
  const y=v=>v+DIRT_H
- // two thick dark hover discs with a silver bowl and a pink underglow
- for(const lx of [.76,-.76]){
-  K('post',lx,y(.15),0,.45,.21,.45,'#14111d')
-  K('post',lx,y(.27),0,.36,.05,.36,'#bdb6d2')
-  K('post',lx,y(.305),0,.2,.03,.2,'#2b2738')
-  K('band',lx,y(.15),0,.455,.455,.22,'#ff4fa8',true,PI/2)
-  K('post',lx,y(.035),0,.38,.03,.38,'#ff66b8',true)
+ // two thick dark hover discs under nose and tail: black rim, silver deck, pink core and underglow
+ for(const lx of [.80,-.80]){
+  K('post',lx,y(.11),0,.42,.17,.42,'#14111d')
+  K('post',lx,y(.205),0,.35,.035,.35,'#c9c4da')
+  K('post',lx,y(.23),0,.24,.025,.24,'#e62a80')
+  K('post',lx,y(.25),0,.12,.04,.12,'#8f89a6')
+  K('band',lx,y(.11),0,.425,.425,.2,'#ff4fa8',true,PI/2)
+  K('post',lx,y(.01),0,.35,.03,.35,'#ff66b8',true)
  }
- // short, heavy fork and swingarm: the only chrome below the fairing
+ // twin chrome fork legs and a short swingarm, pink pivot caps
  for(const sx of [-1,1]){
-  M([.76,y(.32),sx*.16],[.60,y(.80),sx*.17],.078,STEEL)
-  K('post',.76,y(.34),sx*.17,.10,.07,.10,PINK,false,PI/2)
-  M([-.76,y(.32),sx*.16],[-.30,y(.62),sx*.16],.082,'#aeb6ca')
-  K('post',-.76,y(.34),sx*.17,.10,.07,.10,PINK,false,PI/2)
-  K('post',-.04,y(.56),sx*.22,.155,.06,.155,'#c5ccdc',false,PI/2)
-  K('post',-.04,y(.56),sx*.255,.085,.03,.085,'#4e5467',false,PI/2)
+  const z=sx*.17
+  M([.84,y(.27),z],[.60,y(.70),z],.052,STEEL);M([.68,y(.27),z],[.46,y(.66),z],.052,'#aeb6ca')
+  M([-.80,y(.27),z],[-.32,y(.46),z],.058,STEEL);M([-.72,y(.34),z],[-.36,y(.62),z],.034,'#aeb6ca')
+  for(const [x,h,r] of [[.76,.29,.095],[-.77,.30,.085],[-.32,.46,.06]]){
+   K('post',x,y(h),sx*.205,r,.06,r,'#c9c4da',false,PI/2);K('post',x,y(h),sx*.243,r*.5,.02,r*.5,PINK,false,PI/2)
+  }
+  K('post',-.13,y(.36),sx*.17,.15,.05,.15,'#c5ccdc',false,PI/2)
+  K('post',-.13,y(.36),sx*.20,.08,.03,.08,'#4e5467',false,PI/2)
  }
- TU([[.34,y(.60),.22],[.22,y(.42),.24],[-.22,y(.42),.24],[-.62,y(.56),.24]],.05,'#e28a3c',false,true)
- // handlebars over the tank
- M([.44,y(1.22),0],[.38,y(1.31),0],.05,DARK)
- M([.38,y(1.31),-.38],[.38,y(1.31),.38],.034,STEEL)
- for(const sx of [-1,1])K('post',.38,y(1.31),sx*.35,.05,.14,.05,'#15121c',false,PI/2)
- const visor=new T.Mesh(new T.SphereGeometry(1,12,6,0,2*PI,0,PI*.5),
-  new T.MeshBasicMaterial({color:'#b884ff',transparent:true,opacity:.42,depthWrite:false}))
- visor.position.copy(V(...B.W(.74,y(1.19),0)))
- visor.scale.set(.27,.22,.22).multiplyScalar(DIRT_S);visor.rotation.set(0,DIRT_A,-.35,'YXZ');g.add(visor)
- // rider: seated into the saddle, chest down over the tank, gloves on the grips; deep berry leathers with white piping
- const suit='#96104f', glove='#1c1824', pipe='#fff4fa'
- K('round',-.28,y(1.14),0,.19,.15,.18,suit)
- M([-.28,y(1.14),0],[.02,y(1.40),0],.145,suit)
- K('round',.02,y(1.40),0,.165,.15,.185,suit)
- M([.04,y(1.46),0],[.14,y(1.56),0],.075,glove)
+ TU([[.30,y(.56),.19],[.27,y(.30),.20],[.06,y(.19),.20],[-.28,y(.20),.20]],.045,'#e28a3c',false,true)
+ M([-.28,y(.20),.20],[-.58,y(.30),.20],.062,STEEL)
+ // handlebars standing clear above the fairing
+ M([.28,y(.94),0],[.20,y(1.09),0],.042,STEEL)
+ M([.20,y(1.09),-.38],[.20,y(1.09),.38],.032,'#d9d5e6')
+ for(const sx of [-1,1]){K('post',.20,y(1.09),sx*.35,.052,.16,.052,'#15121c',false,PI/2);K('round',.20,y(1.09),sx*.45,.048,.048,.048,'#fff0f8')}
+ // rider: seat of the saddle dip, chest rising forward, bent leg with its boot in front of the side panel.
+ // A near-black sleeve behind each limb draws the outline against the bodywork.
+ const suit='#ff62b0', deep='#d8267e', ink='#190b1c', boot='#f43d98', pipe='#ffffff'
+ K('round',-.32,y(.91),0,.18,.14,.17,suit)
+ M([-.32,y(.92),0],[-.10,y(1.14),0],.135,suit)
+ K('round',-.09,y(1.15),0,.15,.14,.17,suit)
+ M([-.07,y(1.20),0],[.02,y(1.30),0],.07,ink)
+ M([-.30,y(.91),0],[-.08,y(1.13),0],.03,pipe,true)
  for(const s of [-1,1]){
   const p=(x,h,z)=>[x,y(h),s*z]
-  const sh=p(.02,1.43,.19), el=p(.15,1.23,.36), ha=p(.37,1.31,.32)
-  M(sh,el,.08,suit);M(el,ha,.072,suit);K('round',...sh,.10,.10,.10,suit);K('round',...el,.086,.086,.086,suit);K('round',...ha,.085,.075,.085,glove)
-  M(p(.03,1.46,.268),p(.155,1.255,.44),.011,pipe,true);M(p(.155,1.255,.44),p(.33,1.32,.40),.011,pipe,true)
-  const hip=p(-.28,1.12,.17), knee=p(.12,1.06,.34), ankle=p(-.08,.72,.35)
-  M(hip,knee,.115,suit);M(knee,ankle,.092,suit);K('round',...knee,.12,.12,.12,suit)
-  M(p(-.27,1.17,.29),p(.11,1.135,.45),.013,pipe,true);M(p(.13,1.06,.46),p(-.06,.74,.44),.013,pipe,true)
-  K('round',...p(-.02,.67,.35),.15,.09,.09,glove)
-  M(p(-.11,.77,.36),p(-.07,.72,.36),.10,pipe)
-  M(p(-.02,.60,.20),p(-.02,.60,.40),.03,STEEL)
-  B.PL(g,'num14',256,256,logoNum,.36,y(.75),s*.272,.23,.175,s*PI/2)
+  const limb=(a,b,r)=>{M([a[0],a[1],a[2]-s*.05],[b[0],b[1],b[2]-s*.05],r+.026,ink);M(a,b,r,suit);K('round',...b,r*1.08,r*1.08,r*1.08,suit)}
+  const sh=p(-.08,1.19,.21), el=p(-.02,.99,.33), ha=p(.17,1.095,.34)
+  K('round',...sh,.092,.092,.092,suit);limb(sh,el,.068);limb(el,ha,.058)
+  K('round',...ha,.075,.068,.075,ink)
+  M(p(-.07,1.19,.30),p(-.015,1.01,.395),.012,pipe,true);M(p(-.015,1.01,.40),p(.12,1.085,.40),.012,pipe,true)
+  const hip=p(-.32,.91,.19), knee=p(.02,.84,.30), ankle=p(-.22,.52,.31)
+  limb(hip,knee,.092);limb(knee,ankle,.070)
+  K('round',...p(.02,.84,.37),.072,.072,.04,deep)
+  M(p(-.29,.965,.27),p(.02,.925,.36),.013,pipe,true)
+  // tall boot: cuff, two buckles, flat dark sole on a peg
+  M(p(-.155,.64,.33),p(-.235,.46,.33),.082,boot)
+  K('round',...p(-.19,.43,.33),.135,.07,.075,boot)
+  K('box',...p(-.18,.375,.33),.26,.04,.14,ink)
+  for(const h of [.51,.60]){const x=-.235+.44*(h-.46);K('box',...p(x,h,.415),.13,.026,.02,pipe,true,0,0,-.42)}
+  M(p(-.17,.345,.14),p(-.17,.345,.38),.024,STEEL)
  }
+ B.PL(g,'num14',256,256,logoNum,.22,y(.55),.232,.25,.20,PI/2)
  // plinth lettering and the backdrop with the original logo
  ctx.sign('Dirt Angel',17.3,.16,74.0-1.28*DIRT_PR-.02,1.9,.2,'#2b2236',0,'#ff9ccf')
  const bd=rig(15.55,0,74.0,0,1)
@@ -317,7 +325,7 @@ function angelPit(g){
  // Pearl-chrome rims & glowing turquoise/pink emitters on the two VEYR field generators.
  const ring=(x,y,z,r,n=16)=>Array.from({length:n+1},(_,i)=>[x+r*cos(i*2*PI/n),y,z+r*sin(i*2*PI/n)])
  const chrome=['#82748e','#d298b0','#a998bc','#f6ebff','#ffeedc','#887086','#958499','#eabdcf']
- for(const lx of [.76,-.76]){
+ for(const lx of [.80,-.80]){
   const x=DIRT_X+S*lx*dc, z=74+S*lx*dn
   const sh=ring(x,.361,z,.66),q=ring(x,.364,z,.52),m=ring(x,.367,z,.40),k=ring(x,.370,z,.27)
   strip(sh,q,'#5c1244','#5c1244','#c4307c','#c4307c')
@@ -466,37 +474,60 @@ function angelPit(g){
    }
   }
  }
- const hot=['#ff9ccd','#f5338c','#a3125c']
- body([[-.52,.46],[-.30,.37],[.42,.37],[.60,.66],[.40,.84],[-.42,.82]],.215,'#d5cfe2','#77708a','#2c2737',.06)          // engine block fills the frame
- for(const s of [-1,1])for(let i=0;i<4;i++)beam(B(.16,.46+i*.07,s*.232),B(.44+i*.03,.47+i*.07,s*.232),.018*S,'#e8e4f2',true)   // cylinder fins
- body([[1.20,.88],[1.15,1.08],[.92,1.21],[.66,1.23],[.57,.98],[.70,.76],[1.02,.74]],.27,...hot,.09)        // nose cowl
- body([[.60,1.18],[.40,1.27],[.14,1.19],[.03,1.02],[.20,.84],[.68,.80],[.62,1.00]],.25,...hot,.08)         // tank flank
- body([[.09,1.17],[.38,1.31],[.70,1.25],[.60,1.13],[.22,1.08]],.22,'#ffffff','#e6dff2','#a89fc0',.05)     // chrome tank cap
- body([[.66,.77],[.18,.82],[-.34,.94],[-.40,.74],[.10,.61],[.56,.62]],.235,'#f4f0fb','#bdb5d2','#6f6788',.05)   // chrome side panel splits the pink
- body([[-.62,1.00],[-.52,1.10],[.02,1.09],[.14,1.05],[-.03,.93],[-.58,.91]],.22,'#4a4358','#1b1724','#0e0b14',.04)   // saddle
- body([[-.44,.91],[-.62,1.01],[-.98,1.20],[-1.28,1.29],[-1.17,1.05],[-.82,.83],[-.42,.70]],.23,...hot,.06)   // tail
+ const hot=['#ff86c2','#d81b72','#7c0c46'], silver=['#ffffff','#c4bdd8','#726b8c']
+ body([[.44,.62],[.34,.24],[-.22,.18],[-.40,.36],[-.34,.60],[.06,.70]],.14,'#8b849e','#4b455c','#211d2b',.04)        // engine
+ body([[.46,.72],[.46,.60],[.10,.47],[-.30,.52],[-.34,.68],[-.10,.74],[.28,.70]],.165,...silver,.04)                 // silver frame
+ body([[.42,.80],[.36,.90],[.20,.97],[.03,.98],[-.09,.91],[-.16,.79],[-.02,.68],[.30,.66]],.19,...hot,.07)           // humped tank
+ body([[.34,.91],[.20,.99],[.03,1.00],[-.06,.93],[.12,.915]],.155,...silver,.035)                                    // tank cap
+ body([[1.08,.76],[.90,.91],[.56,.99],[.36,.84],[.44,.68],[.66,.60],[.96,.64]],.175,...hot,.06)                        // low faceted nose fairing
+ body([[-.08,.88],[-.20,.82],[-.42,.80],[-.60,.87],[-.76,.95],[-.72,.83],[-.46,.70],[-.12,.72]],.165,'#4a4358','#19151f','#0b0910',.035)   // dipped saddle
+ body([[-.12,.73],[-.46,.71],[-.70,.86],[-1.02,1.04],[-.94,.86],[-.68,.65],[-.38,.55],[-.14,.60]],.18,...hot,.055)    // upswept tail
+ body([[-.64,.85],[-.78,.97],[-1.02,1.045],[-.88,.93]],.182,...silver,.02)
+ face([B(-1.025,1.04,-.09),B(-1.025,1.04,.09),B(-.95,.90,.09),B(-.95,.90,-.09)],'#ff2d40')
  for(const s of [-1,1]){
-  const line=(pts,z,r,c)=>{for(let i=1;i<pts.length;i++)beam(B(...pts[i-1],s*z),B(...pts[i],s*z),r*S,c,true)}   // z sits on the bevel edge
-  line([[1.19,.88],[1.02,.745],[.71,.765]],.184,.016,'#ffffff')                       // white trim under the nose
-  line([[-.45,.915],[-.62,1.005],[-.97,1.19]],.176,.016,'#ffffff')                     // and along the tail
-  beam(B(-.56,1.02,s*.235),B(-1.22,1.245,s*.235),.02*S,'#ffffff',true)
-  // checker flash on the flank
-  for(let i=0;i<5;i++)for(let j=0;j<2;j++){
-   const u=.36+i*.085,h=.66+j*.07+i*.012
-   quad(B(u-1.30,h+.19+(i*.02),s*.234),B(u-1.215,h+.212+(i*.02),s*.234),B(u-1.215,h+.272+(i*.02),s*.234),B(u-1.30,h+.25+(i*.02),s*.234),(i+j)%2?'#fff0f8':'#1a1220')
+  const flat=(pts,z,...c)=>face(pts.map(([x,h])=>B(x,h,s*z)),...c)
+  const line=(pts,z,r,c)=>{for(let i=1;i<pts.length;i++)beam(B(...pts[i-1],s*z),B(...pts[i],s*z),r*S,c,true)}
+  // checker band along the tail flank
+  for(let i=0;i<6;i++)for(let j=0;j<2;j++){
+   const u=-.18-i*.075,h=i<3?.605+i*.004:.617+(i-3)*.062, v=i<2?.605+(i+1)*.004:.617+(i-2)*.062, k=j*.05
+   flat([[u,h+k],[u-.075,v+k],[u-.075,v+k+.05],[u,h+k+.05]],.186,(i+j)%2?'#fff0f8':'#1a1220')
   }
-  // chrome angel wing on the tail
-  const wing=(u,h,d)=>B(-.56-u,.86+h,s*(.238+d))
+  line([[1.05,.765],[.89,.892],[.56,.968]],.122,.016,'#ffffff')
+  line([[.95,.65],[.66,.615],[.45,.69]],.122,.012,'#ffffff')
+  line([[-.72,.855],[-.46,.715],[-.13,.74]],.174,.012,'#ffffff')
+  // faceting on the fairing: a chrome cheek blade, dark intake slashes and a shadow gap before the tank
+  flat([[1.04,.765],[.80,.80],[.50,.77],[.46,.71],[.70,.72]],.178,'#ffffff','#d9d3ea','#a79fc2','#a79fc2','#e9e5f4')
+  for(const u of [0,.09])flat([[.74-u,.70],[.70-u,.70],[.63-u,.625],[.67-u,.622]],.178,'#220d22')
+  line([[.43,.90],[.37,.82],[.43,.69]],.194,.014,'#2a0c22')
+  // opaque violet windscreen with a bright lip, and the round gauge behind it
+  flat([[.83,.93],[.60,1.15],[.36,1.19],[.31,1.03],[.52,.96]],.10,'#6a2bb0','#c99bff','#e9d2ff','#8a48d0','#6a2bb0')
+  line([[.83,.93],[.60,1.15],[.36,1.19],[.31,1.03]],.102,.014,'#f3e6ff')
+  const dial=(r,z,c)=>flat(Array.from({length:14},(_,i)=>[.335+r*cos(i*PI/7),.955+r*sin(i*PI/7)]),z,c)
+  dial(.074,.196,'#ffcf52');dial(.055,.199,'#22142c')
+  line([[.335,.955],[.365,.99]],.205,.008,'#ff4d6a')
+  // engine fins and the crankcase line
+  for(let i=0;i<5;i++)line([[.06,.27+i*.062],[.25,.275+i*.062]],.155,.011,'#e8e4f2')
+  // layered chrome angel wing under the tail
   for(let i=0;i<4;i++){
-   const h=.11-.058*i,t=.56-.07*i
-   face([wing(-.1,h,0),wing(t,h+.15,.03),wing(t-.06,h+.04,.045),wing(.18,h-.035,.03),wing(-.08,h-.052,0)],'#b88ab4',frost,'#fff6ea','#d9c2dc',frost)
+   const h=.80-.065*i,t=-1.14+.07*i,z=.21+.008*i
+   flat([[-.56,h],[-.82,h+.025],[t,h+.085],[t+.07,h+.01],[-.82,h-.045],[-.58,h-.05]],z,'#b88ab4',frost,'#fff6ea','#d9c2dc',frost,'#c9a8cc')
+  }
+  // headlamp: a small faceted lamp let into the front corner of the fairing
+  if(s>0){
+   const a=.95, L=(u,h,d)=>B(.95+d*cos(a)-u*sin(a), .775+h, .125+d*sin(a)+u*cos(a)), N=8
+   const at=(r,d,j)=>L(r*cos(j*2*PI/N),r*sin(j*2*PI/N)*.9,d)
+   for(let j=0;j<N;j++){
+    quad(at(.12,.04,j),at(.12,.04,j+1),at(.09,.09,j+1),at(.09,.09,j),'#fdfaff','#d7cfe8','#9c93b4','#b9b0cf')
+    quad(at(.12,.04,j),at(.12,.04,j+1),at(.12,-.06,j+1),at(.12,-.06,j),'#d81b72','#d81b72','#7c0c46','#7c0c46')
+    face([L(0,0,.10),at(.09,.09,j),at(.09,.09,j+1)],'#4a1c44','#23102a','#23102a')
+   }
+   crest((u,h,d)=>L(u,h,.108+d*.25),.092,false,'#ffc52e')
   }
  }
- face([B(-1.262,1.25,-.12),B(-1.262,1.25,.12),B(-1.19,1.07,.12),B(-1.19,1.07,-.12)],'#ff2d52')
  // Open helmet and tapered portrait share a tilted local frame facing the aisle.
  const head=(x,y,z)=>{
   const u=z*.987-y*.16
-  return B(.20+.82*x-.572*u,1.63+.987*y+.16*z,.572*x+.82*u)
+  return B(.07+.82*x-.572*u,1.44+.987*y+.16*z,.572*x+.82*u)
  }
  function shell(rows){
   let prev
@@ -545,21 +576,6 @@ function angelPit(g){
   face([lip(0,-.184),lip(s*.041,-.173),lip(s*.064,-.153),lip(0,-.166)],frost)
  }
  put('round',...head(.225,-.131,0),.022*S,.014*S,.018*S,'#53bea1')
- // Big star headlamp on the nose shoulder, turned toward the aisle: chrome ring, dark bezel, lit gold star.
- {
-  const a=.62, L=(u,h,d)=>B(1.11+d*cos(a)-u*sin(a), .965+h, .17+d*sin(a)+u*cos(a)), N=14
-  const at=(r,d,j)=>L(r*cos(j*2*PI/N),r*sin(j*2*PI/N),d)
-  for(let j=0;j<N;j++){
-   quad(at(.235,.02,j),at(.235,.02,j+1),at(.185,.13,j+1),at(.185,.13,j),'#fdfaff','#d7cfe8','#9c93b4','#b9b0cf')
-   quad(at(.235,.02,j),at(.235,.02,j+1),at(.235,-.14,j+1),at(.235,-.14,j),'#d9206f','#d9206f','#8e1050','#8e1050')
-   face([L(0,0,.14),at(.185,.13,j),at(.185,.13,j+1)],'#4a1c44','#23102a','#23102a')
-  }
-  crest((u,h,d)=>L(u,h,.155+d*.3),.175,false,'#ffc52e')
- }
- put('post',...B(.50,1.285,0),.078*S,.045*S,.078*S,plum)
- put('round',...B(.50,1.32,0),.035*S,.02*S,.035*S,'#ffd23a',0,0,0,true)
- // small number plate on the flank
- for(const s of [-1,1])quad(B(.23,.65,s*.268),B(.49,.65,s*.268),B(.49,.85,s*.268),B(.23,.85,s*.268),'#17131f')
  // Original enlarged #15 sits proud of the checker enamel.
  yz(15.669,.14,72.02,3.96,3.62,'#331b36','#160e1d')
  for(const [v,h] of [[.63,.236],[2.95,.18]]){
