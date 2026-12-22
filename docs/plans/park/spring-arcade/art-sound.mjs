@@ -404,23 +404,26 @@ export default function build(){
    turned(...p(.175,.173),8,[[0,-.068,'#132748'],[.066,-.026,'#125882'],[.066,.028,'#2cc4dc'],[0,.069,'#a8ffff']])
   }
   // Fluted stem and two real, continuous coils, interrupted at the diamonds.
-  turned(GX,FL,GZ,24,[[.365,.46,'#0b2834',-.06],[.296,.54,'#377e83',-.065],[.191,.7,'#449698',-.055],[.113,1.08,'#358688',-.025],[.1,1.37,'#153d52',-.022]])
-  turned(GX,FL,GZ,20,[[.094,1.73,'#174051',-.023],[.092,2.22,'#429998',-.026]])
-  for(const [h,n,r,d] of [[.68,3.24,.235,.675],[1.75,3.32,.13,.442]]){
+  turned(GX,FL,GZ,24,[[.43,.46,'#0b2834',-.07],[.37,.56,'#2f8f96',-.08],[.265,.76,'#55c4c2',-.075],[.17,1.08,'#3fb0b4',-.045],[.19,1.37,'#1c5f70',-.04]])
+  turned(GX,FL,GZ,20,[[.19,1.73,'#1c5f70',-.04],[.135,1.96,'#55c4c2',-.035],[.175,2.22,'#3fb0b4',-.04]])
+  for(const [h,n,r,d] of [[.66,3.24,.33,.66],[1.76,3.32,.24,.42]]){
    const pts=Array.from({length:54},(_,i)=>A(r-(r-.12)*i/53,h+d*i/53,-1.7+n*tau*i/53))
    wire(pts,.01,['#23a5ac','#71fff6','#ebffff','#7afef1','#2bc5bd'])
   }
-  for(const [h,w] of [[1.55,.244],[2.38,.222]]){
-   const loop=(r,d,color)=>Array.from({length:4},(_,i)=>pt([GX+r*w*cos(i*PI/2),FL+h+.209*r*sin(i*PI/2),GZ+d],color))
+  for(const [h,w] of [[1.55,.4],[2.38,.35]]){
+   const loop=(r,d,color)=>Array.from({length:4},(_,i)=>pt([GX+r*w*cos(i*PI/2),FL+h+.32*r*sin(i*PI/2),GZ+d],color))
    for(const s of [-1,1]){
-    const rings=[loop(1,0,'#186375'),loop(.936,.048*s,'#a8fff6'),loop(.761,.066*s,'#27a6b0'),loop(.68,.055*s,'#e6ffff'),loop(.656,0,'#322446')]
+    const rings=[loop(1,0,'#186375'),loop(.936,.12*s,'#a8fff6'),loop(.7,.17*s,'#27a6b0'),loop(.56,.15*s,'#e6ffff'),loop(.5,.1*s,'#3a2350')]
     for(let j=1;j<rings.length;j++)join(rings[j-1],rings[j])
-    turned(GX,FL+h+s*.197,GZ,14,[[.112,-.034,'#7c3719'],[.128,-.024,'#ffb830'],[.124,.02,'#ffe474'],[.109,.031,'#a95819'],[0,.031,'#653231']])
+    turned(GX,FL+h+s*.305,GZ,14,[[.112,-.034,'#7c3719'],[.128,-.024,'#ffb830'],[.124,.02,'#ffe474'],[.109,.031,'#a95819'],[0,.031,'#653231']])
    }
-   turned(GX,FL+h,GZ,6,[[0,-.095,'#ff8c20'],[.062,0,'#ffffb4'],[0,.095,'#ff722e']])
+   turned(GX,FL+h,GZ,4,[[0,-.19,'#ff8c20'],[.13,0,'#ffffb4'],[0,.19,'#ff722e']],PI/4)
    for(const s of [-1,1]){
-    pool(GX,FL+h+.015*s,GZ,.135,.135,'#ffbe38',.38,12)
-    face(pt([GX-.14,FL+h,GZ+.02*s],'#ffd45a',1,0),pt([GX,FL+h+.16,GZ+.02*s],'#fff2a8',1,.45),pt([GX+.14,FL+h,GZ+.02*s],'#ffd45a',1,0),pt([GX,FL+h-.16,GZ+.02*s],'#ff9a2e',1,.45))
+    pool(GX,FL+h+.015*s,GZ,.24,.24,'#ffbe38',.38,12)
+    // the lit heart stands proud of the diamond on both faces
+    const Z=GZ+.19*s,core=pt([GX,FL+h,Z+.045*s],'#fffbd0')
+    const tips=[[0,.15],[.11,0],[0,-.15],[-.11,0]].map(([u,v],k)=>pt([GX+u,FL+h+v,Z],k%2?'#ffb02e':'#ff7a24'))
+    for(let k=0;k<4;k++)face(tips[k],tips[(k+1)%4],core)
    }
   }
   // Folded blades; the hot ridge separates the lit and shaded halves.
