@@ -12,6 +12,7 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import gpArt from './logos/prevn46-glideprints-backdrop.jpg?inline'      // N46 Neon study, 2:1 crop
 import moteArt from './logos/prevn47-moteray-wave.jpg?inline'            // N47 Neon study, 3:1 upward-biased crop
+import tuggleRimTex from './materials/m09-skyway-tuggle/m09-tuggle-rim-padded-256x32.webp?inline'
 
 const PI=Math.PI
 const LV=ctx.D.levels
@@ -2569,7 +2570,29 @@ export default function build(){
   for(let i=0;i<3;i++)box(-.344+.013*i,by+.01,.050,.005,.020,.005,i===1?ice:lime)
   // A6 saucer. Deep pressed flutes run from the piston seat to the rolled lip.
   axle([[-.135,0,ink],[-.135,.142,blue],[-.084,.307,navy],[-.018,.322,ink],
-        [-.015,.348,lapis],[-.005,.358,blue],[.019,.358,navy],[.029,.349,ink],
+        [-.015,.348,lapis],[-.005,.358]],32)
+  {
+   const N=32,R=.358,h0=-.005,h1=.019,v0=5/32,v1=27/32
+   const pos=[],nrm=[],uv=[],idx=[]
+   for(let j=0;j<=N;j++){
+    const a=j===N?0:j*tau/N,sa=sin(a),ca=cos(a),u=8*j/N
+    const [x0,y0,z0]=frame([h0,by+R*sa,R*ca]),[x1,y1,z1]=frame([h1,by+R*sa,R*ca])
+    pos.push(x0,y0,-z0, x1,y1,-z1)
+    nrm.push(0,sa,-ca, 0,sa,-ca)
+    uv.push(u,v0, u,v1)
+    if(j<N){const r0=2*j,f0=r0+1,r1=r0+2,f1=r0+3;idx.push(r0,r1,f1, r0,f1,f0)}
+   }
+   const rimGeo=new T.BufferGeometry()
+   rimGeo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+   rimGeo.setAttribute('normal',new T.Float32BufferAttribute(nrm,3))
+   rimGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+   rimGeo.setIndex(idx)
+   const rimTex=imgLoader.load(tuggleRimTex,()=>globalThis.study?.draw?.())
+   rimTex.colorSpace=T.SRGBColorSpace;rimTex.wrapS=T.RepeatWrapping;rimTex.wrapT=T.ClampToEdgeWrapping;rimTex.anisotropy=4
+   const rimMat=new T.MeshStandardMaterial({map:rimTex,roughness:.42,metalness:.05})
+   mesh(rimGeo,rimMat,0,0,0,1,1,1).name='Tuggle • rolled lid navy rim'
+  }
+  axle([[.019,.358,navy],[.029,.349,ink],
         [.029,.319,navy],[.044,.317,blue],[.079,.314,navy],[.099,.298,ink],
         [.105,.287,blue],[.118,.279,ink],[.118,.253,navy],[.097,.245,ink],[.097,0]],32)
   for(let j=0;j<16;j++){

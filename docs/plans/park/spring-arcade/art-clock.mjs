@@ -9,6 +9,12 @@ import * as T from 'three'
 // Approved transparent marks from the shelf-atlas print masters.
 import windwonder from '../../../../art-source/shelf-atlas/display-lab/prints/logos/windwonder.webp?inline'
 import falls from '../../../../art-source/shelf-atlas/display-lab/prints/logos/marble-falls.webp?inline'
+// M07 Clock Garden polished rose terrazzo & antique brushed brass lip wear strip.
+import m07BaseUrl from './materials/m07-clock-garden/m07-rose-terrazzo-base-512.webp?inline'
+import m07RoughUrl from './materials/m07-clock-garden/m07-rose-terrazzo-roughness-256.webp?inline'
+import m07NormUrl from './materials/m07-clock-garden/m07-rose-terrazzo-normal-gl-256.png?inline'
+import m07LipBaseUrl from './materials/m07-clock-garden/m07-brass-lip-base-512x64.webp?inline'
+import m07LipRoughUrl from './materials/m07-clock-garden/m07-brass-lip-roughness-512x64.webp?inline'
 import {V,ctx,cos,sin} from './model.mjs'
 
 const FL=6.08                                   // level-1 floor finish
@@ -255,6 +261,50 @@ function shadow(x,y,z,r,spin,kind){      // kind 'floor' | 'west' | 'north'
 export default function build(){
  const {put,box,beam,sign,group}=ctx
  group('clock1')
+ const texLoader=new T.TextureLoader()
+ const loadTex=(url,colorSpace,wrapS,wrapT)=>{
+  const t=texLoader.load(url,()=>globalThis.study?.draw?.())
+  t.colorSpace=colorSpace;t.wrapS=wrapS;t.wrapT=wrapT;t.anisotropy=4
+  return t
+ }
+ // Merged UV-mapped antique brushed brass lip/rail geometry (+1 draw call, U along length, V across height/width).
+ const brassLip=(()=>{
+  const xyz=[],uv=[]
+  const tri=(a,b,c,ua,ub,uc)=>{xyz.push(...a,...b,...c);uv.push(...ua,...ub,...uc)}
+  const faceQuad=(a,b,c,d,ua,ub,uc,ud)=>{tri(a,b,c,ua,ub,uc);tri(a,c,d,ua,uc,ud)}
+  function rail(cx,ch,cz,w,h,d){
+   const x0=cx-w*.5,x1=cx+w*.5,y0=Y(ch)-h*.5,y1=Y(ch)+h*.5,z0=-cz-d*.5,z1=-cz+d*.5
+   const alongX=w>=d,len=alongX?w:d,thick=alongX?d:w,rep=Math.max(h*8,.4),uL=len/rep,uT=thick/rep
+   const uZ=alongX?uL:uT,uX=alongX?uT:uL
+   // +Y top & -Y bottom
+   if(alongX){
+    faceQuad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,0],[uL,0],[uL,1],[0,1])
+    faceQuad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,0],[uL,0],[uL,1],[0,1])
+   }else{
+    faceQuad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],[0,0],[0,1],[uL,1],[uL,0])
+    faceQuad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[0,0],[0,1],[uL,1],[uL,0])
+   }
+   // +Z south, -Z north, +X east, -X west (V=0 bottom, V=1 top)
+   faceQuad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],[0,0],[uZ,0],[uZ,1],[0,1])
+   faceQuad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[0,0],[uZ,0],[uZ,1],[0,1])
+   faceQuad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[0,0],[uX,0],[uX,1],[0,1])
+   faceQuad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[0,0],[uX,0],[uX,1],[0,1])
+  }
+  function finish(){
+   if(!xyz.length)return
+   const g=new T.BufferGeometry()
+   g.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+   g.computeVertexNormals()
+   const m=new T.Mesh(g,new T.MeshStandardMaterial({
+    map:loadTex(m07LipBaseUrl,T.SRGBColorSpace,T.RepeatWrapping,T.ClampToEdgeWrapping),
+    roughnessMap:loadTex(m07LipRoughUrl,T.NoColorSpace,T.RepeatWrapping,T.ClampToEdgeWrapping),
+    roughness:1,metalness:.2
+   }))
+   m.name='Clock Garden · brassLips';ctx.group('clock1').add(m)
+  }
+  return {rail,finish}
+ })()
 
  // ====================================================================================================================
  // MARBLE WALL: three timber and plum gallery panels (the stair block gives the west face; the north return gives the north
@@ -269,16 +319,16 @@ export default function build(){
  }
  panel('W',43.05,51.78,.05,TOP);panel('N',-35.41,-31.25,.05,TOP);panel('E',42.0,51.78,2.15,TOP)
  // timber wainscot, brass cap rails and vertical ribs
- box(-35.41,Y(.5),47.42,.04,.9,8.7,TIM);box(-35.395,Y(.97),47.42,.06,.05,8.7,BR)
- box(-33.33,Y(.5),51.76,4.16,.9,.04,TIM);box(-33.33,Y(.97),51.74,4.16,.05,.06,BR)
+ box(-35.41,Y(.5),47.42,.04,.9,8.7,TIM);brassLip.rail(-35.395,.97,47.42,.06,.05,8.7)
+ box(-33.33,Y(.5),51.76,4.16,.9,.04,TIM);brassLip.rail(-33.33,.97,51.74,4.16,.05,.06)
  for(const z of [43.1,44.6,46.1,47.6,49.1,50.6,51.75])box(-35.395,Y(2.66),z,.04,3.4,.1,TIM)
  for(const x of [-35.38,-34.0,-32.6,-31.28])box(x,Y(2.66),51.745,.1,3.4,.04,TIM)
- box(-35.39,Y(TOP),47.42,.08,.07,8.75,BR);box(-33.33,Y(TOP),51.77,4.2,.07,.1,BR)
- box(-26.255,Y(TOP),46.9,.09,.07,9.84,BR);box(-26.255,Y(2.15),46.9,.1,.09,9.84,BR2)
+ brassLip.rail(-35.39,TOP,47.42,.08,.07,8.75);brassLip.rail(-33.33,TOP,51.77,4.2,.07,.1)
+ brassLip.rail(-26.255,TOP,46.9,.09,.07,9.84);brassLip.rail(-26.255,2.15,46.9,.1,.09,9.84)
  for(const z of [42.05,44.0,46.0,48.0,50.0,51.7])box(-26.28,Y(3.25),z,.05,2.1,.1,TIM)
  // floor-to-ceiling timber posts behind the east gallery panel and at its ends
  for(const z of [42.0,49.35,51.72])box(-26.1,Y(2.35),z,.14,4.7,.14,TIM)
- box(-26.1,Y(4.55),46.9,.14,.1,9.86,BR2)
+ brassLip.rail(-26.1,4.55,46.9,.14,.1,9.86)
 
  // ====================================================================================================================
 
@@ -658,7 +708,7 @@ export default function build(){
   for(const s of [-1,1])rod([x,h-.05,NZ+s*.19],[x,4.602,NZ+s*.19],.016,hot)
   rod([x,4.602,NZ-.201],[x,4.602,NZ+.201],.029,BR)
  }
- box(-29.0,Y(4.592),NZ,4.8,.044,.14,TIM);box(-29.0,Y(4.596),NZ,4.8,.02,.2,BR2)
+ box(-29.0,Y(4.592),NZ,4.8,.044,.14,TIM);brassLip.rail(-29.0,4.596,NZ,4.8,.02,.2)
  orb([-29,4.26,NZ],.141,'#e1a4ff',ivory)
  run([[-33.55,2.39,40.963],[-32.93,2.822,41.95],[-31.84,3.373,43.55],[-30.89,3.49,45.56],[-30.45,3.64,47.46],[-31.45,3.76,48.86],[-33.15,3.83,49.94],[-34.52,3.74,51.45]],{
     bank:.32,spacing:1.68,hang:true,balls:[[.134,'#1767ff','#7afeff'],[.251,'#13be6b',ivory],[.368,'#8934ff','#ffb422'],[.485,'#ff4931','#fff176'],[.651,'#6b4bff','#9dfcf0'],[.8,'#18ccc8',ivory],[.927,'#ff8a1d','#fff2a8']]
@@ -800,8 +850,8 @@ export default function build(){
   }
   for(const [h,b,d,c] of [[.104,.055,.894,hot],[.156,.049,.916,wine],[.392,.041,.91,gold],[.899,.079,.944,wine],[.952,.03,.953,gold],[.995,.013,.946,hot]]){
    for(const s of [-1,1]){
-    block(x+s*d*.5,h,z,.021,b,2.035,c)
-    block(x,h,z+1.01*s,d,b,.02,c)
+    if(c===wine){block(x+s*d*.5,h,z,.021,b,2.035,c);block(x,h,z+1.01*s,d,b,.02,c)}
+    else{brassLip.rail(x+s*d*.5,h,z,.021,b,2.035);brassLip.rail(x,h,z+1.01*s,d,b,.02)}
    }
   }
   for(const s of [-1,1])for(const t of [-1,1]){
@@ -960,7 +1010,10 @@ export default function build(){
  // Deep marble cubbies under the launch mechanism. The rear and sides are
  // solid so the painted-on interior shadow still works on the return walk.
  block(-35.136,.55,47.406,.487,.879,8.652,'#3d233e')
- for(const h of [.061,.141,.93,1.005])block(-35.113,h,47.41,.546,.054,8.706,h===1.005?hot:h===.141?gold:wine)
+ for(const h of [.061,.141,.93,1.005]){
+  if(h===1.005||h===.141)brassLip.rail(-35.113,h,47.41,.546,.054,8.706)
+  else block(-35.113,h,47.41,.546,.054,8.706,wine)
+ }
  for(let j=0;j<8;j++){
   const z=43.646+j*1.074
   block(-34.887,.521,z,.031,.693,1.014,'#251632')
@@ -1110,6 +1163,7 @@ export default function build(){
  // punched gears, painted contact shadows and the warm kick around the lacquer counter.
  {
   const nx=16,nz=22,sx=9.09/nx,sz=12.602/nz
+  const fx0=-35.293,fz0=39.201,uRep=2.2725,vRep=2.2913
   function light(x,z){
    const pool=(u,v,w,d)=>Math.exp(-((x-u)**2/w+(z-v)**2/d))
    const a=Math.atan2(x+32.88,z-44.432),r=Math.hypot(x+32.88,z-44.432)
@@ -1118,12 +1172,43 @@ export default function build(){
       +.48*pool(-34.16,46.47,.17,4.16)+.38*pool(-31.66,43.37,6,.34)
       +.14*sin(6*a+r*.82)*Math.max(0,1-r*.28)+.08*cos(x*8-z*3)
   }
-  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
-   const x=-35.293+i*sx,z=39.201+j*sz
-   const k=.982+.069*cos(i*671+j*32)
-   quad([x,.005,z],[x+sx-.008,.005,z],[x+sx-.008,.005,z+sz-.008],[x,.005,z+sz-.008],
-     (i+j)%3===1?'#de8773':'#d17969',k*light(x,z),.93*k*light(x+sx,z),k*light(x+sx,z+sz),1.03*k*light(x,z+sz))
+  // M07 rose terrazzo: isolate only the 16x22 floor tile quads with world-scale UVs (1 repeat = 4x4 pitches)
+  // and neutral white/warm vertex modulation so the sRGB base map carries the #d17969 rose pigment without double-tinting.
+  const fxyz=[],frgb=[],fuv=[],fcol=new T.Color()
+  const fpt=([px,h,pz],c,l)=>{
+   fxyz.push(px,Y(h),-pz)
+   fuv.push((px-fx0)/uRep,(pz-fz0)/vRep)
+   fcol.set(c).multiplyScalar(l).toArray(frgb,frgb.length)
   }
+  const fquad=(a,b,c,d,t,i,j,k,l)=>{
+   fpt(a,t,i);fpt(b,t,j);fpt(c,t,k)
+   fpt(a,t,i);fpt(c,t,k);fpt(d,t,l)
+  }
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
+   const x=fx0+i*sx,z=fz0+j*sz
+   const k=.982+.069*cos(i*671+j*32)
+   fquad([x,.005,z],[x+sx-.008,.005,z],[x+sx-.008,.005,z+sz-.008],[x,.005,z+sz-.008],
+     (i+j)%3===1?'#fff8f5':'#ffffff',k*light(x,z),.93*k*light(x+sx,z),k*light(x+sx,z+sz),1.03*k*light(x,z+sz))
+  }
+  const fg=new T.BufferGeometry()
+  fg.setAttribute('position',new T.Float32BufferAttribute(fxyz,3))
+  fg.setAttribute('color',new T.Float32BufferAttribute(frgb,3))
+  fg.setAttribute('uv',new T.Float32BufferAttribute(fuv,2))
+  fg.computeVertexNormals()
+  const fmMat=new T.MeshStandardMaterial({
+   color:'#d2d2d2',
+   map:loadTex(m07BaseUrl,T.SRGBColorSpace,T.RepeatWrapping,T.RepeatWrapping),
+   roughnessMap:loadTex(m07RoughUrl,T.NoColorSpace,T.RepeatWrapping,T.RepeatWrapping),
+   normalMap:loadTex(m07NormUrl,T.NoColorSpace,T.RepeatWrapping,T.RepeatWrapping),
+   normalScale:new T.Vector2(.45,.45),
+   emissive:'#ffffff',emissiveIntensity:.56,
+   roughness:1,metalness:0,vertexColors:true
+  })
+  fmMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+  fmMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+  const fm=new T.Mesh(fg,fmMat)
+  fm.name='Clock Garden · roseTerrazzo'
+  ctx.group('clock1').add(fm)
   block(-30.75,.001,45.5,9.106,.004,12.61,'#823951')
   for(const [x,z,r,t] of [[-32.95,44.4,1.55,12],[-31.2,42.21,1.01,10],[-30.2,44.7,.74,8]]){
    const f=(u,v)=>[x+u,.01,z+v*.76+u*.18]
@@ -1297,6 +1382,7 @@ export default function build(){
  // NIGHT: gear-shadow light across the aisle floor and the west panel, warm cove strips, glowing marbles
  // ====================================================================================================================
  metal.finish()
+ brassLip.finish()
  aura.finish('clock1')
  group('night1')
  shadow(-29.1,FL+.02,45.4,1.55,.2,'floor');shadow(-28.2,FL+.02,47.9,.95,.5,'floor');shadow(-29.9,FL+.02,43.2,1.05,.9,'floor')

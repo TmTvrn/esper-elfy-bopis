@@ -5,6 +5,19 @@ import {twoPlayer,gameNight,tumbleYard} from './floor-demos.mjs'
 import stock from './stock.json'
 import * as THREE from 'three'
 import {ctx,C,plant,tau,sin,cos} from './model.mjs'
+import boneModUrl from './materials/m04-fossil-understone/m04-fossil-bone-mod-512.webp?inline'
+import boneNormUrl from './materials/m04-fossil-understone/m04-fossil-bone-normal-gl-512.png?inline'
+import boneRoughUrl from './materials/m04-fossil-understone/m04-fossil-bone-roughness-512.webp?inline'
+import vaultEnamelUrl from './materials/m08-vault-lining/m08-vault-enamel-base-512x64.webp?inline'
+const texLoader=new THREE.TextureLoader()
+function loadMap(url,colorSpace,wrapS=THREE.RepeatWrapping,wrapT=THREE.RepeatWrapping){
+ const t=texLoader.load(url,()=>globalThis.study?.draw?.())
+ t.colorSpace=colorSpace
+ t.wrapS=wrapS
+ t.wrapT=wrapT
+ t.anisotropy=4
+ return t
+}
 const {D}=ctx
 const ink='#231d40',ivory='#fff2cd'
 const jewel=['#ff8063','#39c6cb','#ad73db','#f9bd44','#d84178','#4da1d9','#95dba3']
@@ -733,6 +746,57 @@ function scenic(){
      }
    }
 
+   // M04a Fossil Dig bone surfaces (spine vertebrae, ribs, skull & cheek fins) go into a
+   // dedicated UV-equipped PBR mesh at 0.64 m/repeat; sockets, pores, eye gems, teeth,
+   // nostrils, mouth cavity & metal stay in the unlit basic mesh.
+   const bPos=[],bRgb=[],bUv=[]
+   const BONE_TILE=0.64
+   const faceOrigin=new THREE.Vector3(-7.77,4.22,62.67)
+   const faceInv=new THREE.Matrix3().set(.962,-.055,.27,-.06,.847,.51,-.232,-.526,.817).invert()
+   const _v0=new THREE.Vector3(),_v1=new THREE.Vector3(),_v2=new THREE.Vector3()
+   const _e1=new THREE.Vector3(),_e2=new THREE.Vector3(),_n=new THREE.Vector3()
+   function toBoneSpace(pt,space,out){
+     out.set(pt[0],pt[1],pt[2])
+     if(space==='skull')out.sub(faceOrigin).applyMatrix3(faceInv)
+     return out
+   }
+   function boneTri(a,b,c,p,q=p,r=p,space='spine'){
+     toBoneSpace(a,space,_v0);toBoneSpace(b,space,_v1);toBoneSpace(c,space,_v2)
+     _e1.subVectors(_v1,_v0);_e2.subVectors(_v2,_v0);_n.crossVectors(_e1,_e2)
+     if(_n.lengthSq()<1e-12)return
+     const ax=Math.abs(_n.x),ay=Math.abs(_n.y),az=Math.abs(_n.z)
+     const pts=[a,b,c],locs=[_v0,_v1,_v2],cols=[p,q,r]
+     for(let i=0;i<3;i++){
+       const [x,y,z]=pts[i],l=locs[i],col=cols[i]
+       if(!colors.has(col))colors.set(col,new THREE.Color(col))
+       bPos.push(x,y,-z)
+       colors.get(col).toArray(bRgb,bRgb.length)
+       let U,V
+       if(az>=ax&&az>=ay){U=l.x;V=l.y}
+       else if(ax>=ay){U=l.z;V=l.y}
+       else{U=l.x;V=l.z}
+       bUv.push(U/BONE_TILE,V/BONE_TILE)
+     }
+   }
+   function boneQuad(a,b,c,d,p,q=p,r=q,s=p,space='spine'){
+     boneTri(a,b,c,p,q,r,space);boneTri(a,c,d,p,r,s,space)
+   }
+   function boneJoin(a,b,col,space='spine'){
+     for(let i=0;i<a.length;i++){
+       const j=(i+1)%a.length
+       boneQuad(a[i],b[i],b[j],a[j],col[i%col.length],col[i%col.length],col[j%col.length],col[j%col.length],space)
+     }
+   }
+   function boneStrut(a,b,r,c,space='spine'){
+     const dir=new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).normalize()
+     const side=new THREE.Vector3(0,Math.abs(dir.y)>.9?0:1,Math.abs(dir.y)>.9?1:0).cross(dir).normalize()
+     const up=dir.clone().cross(side)
+     const ends=p=>R(5,(_,t)=>new THREE.Vector3(...p).addScaledVector(side,r*cos(t)).addScaledVector(up,r*sin(t)).toArray())
+     const lo=ends(a),hi=ends(b)
+     boneJoin(lo,hi,[c,mix(c,cream,.27),c,mix(c,plum,.31),mix(c,plum,.55)],space)
+     for(const e of [lo,hi])for(let i=1;i<4;i++)boneTri(e[0],e[i],e[i+1],c,c,c,space)
+   }
+
    // Open saddle vertebrae with dorsal neural crests, amber cartilage collars and ventral forks.
    const arc=[]
    for(let i=0;i<13;i++){
@@ -740,22 +804,22 @@ function scenic(){
      const bone=(a,b,d)=>[x+r*a,y+r*b+.11*a*cos(i*.31),z+r*d+.28*a*cos(i*.49)]
      arc.push([x,y,z])
      if(i){
-       strut(arc[i-1],arc[i],.067*r,honey)
+       boneStrut(arc[i-1],arc[i],.067*r,honey)
        const mid=arc[i-1].map((v,k)=>(v+arc[i][k])/2)
        put('stone',...mid,.145*r,.135*r,.145*r,i%2?amber:honey,0,i*.4,0)
      }
      const row=(k,d)=>R(8,(j,t)=>bone(.38*k*cos(t),.27*k*sin(t)*(j%2?.78:1),d))
      let prev=row(.61,.2)
      for(const [k,d,co] of [[1,.16,[honey,chalk,peach,umber]],[1,-.15,[peach,cream,chalk,peach]],[.86,-.235,[chalk,cream,chalk,peach]],[.61,-.218,[peach,chalk,honey,peach]],[.61,.2,[umber,plum,umber,honey]]]){
-       const next=row(k,d);join(prev,next,co);prev=next
+       const next=row(k,d);boneJoin(prev,next,co);prev=next
      }
      // Sculpted dorsal neural spine crest rising cleanly from each vertebra.
      const nL=bone(-.18,.22,.05),nR=bone(.22,.20,.05),nB=bone(-.18,.22,-.07),nRB=bone(.22,.20,-.07)
      const nTip=bone(-.09,.57,-.01),nPeak=bone(.14,.46,-.01)
-     quad(nL,nR,nPeak,nTip,peach,chalk,cream,gleam)
-     quad(nB,nRB,nPeak,nTip,umber,honey,peach,chalk)
-     quad(nL,nB,nTip,nTip,honey,umber,gleam,gleam)
-     quad(nR,nRB,nPeak,nPeak,chalk,peach,cream,cream)
+     boneQuad(nL,nR,nPeak,nTip,peach,chalk,cream,gleam)
+     boneQuad(nB,nRB,nPeak,nTip,umber,honey,peach,chalk)
+     boneTri(nL,nB,nTip,honey,umber,gleam)
+     boneTri(nR,nRB,nPeak,chalk,peach,cream)
      if(i%3===1){
        wire(bone(0,.28,0))
        put('stone',...bone(0,.26,0),.095*r,.06*r,.18*r,gold)
@@ -766,14 +830,14 @@ function scenic(){
        let shaft
        for(const [x,y,z,w] of [[.01,-.07,.12,.11],[-.04,-.11,.43,.124],[-.02,-.18,.66,.076],[.12,-.41,.92,.074],[.31,-.69,1.04,.078],[.34,-.72,1.05,.124],[.39,-.79,1.06,.109],[.39,-.79,1.06,0]]){
          const section=R(6,(_,t)=>bone(x+1.16*taper*w*cos(t),taper*(y+w*sin(t)*(1-z)+.46*w*cos(t)),s*taper*(z+w*sin(t)*z)))
-         if(shaft)join(shaft,section,[peach,chalk,cream,peach,honey,umber])
+         if(shaft)boneJoin(shaft,section,[peach,chalk,cream,peach,honey,umber])
          shaft=section
        }
      }
    }
    // Local axes tilt the shovel, sockets and hinged jaw down as a unit.
    const face=(u,v,d)=>[-7.77+.962*u-.055*v+.27*d,4.22+.847*v-.06*u+.51*d,62.67-.232*u-.526*v+.817*d]
-   strut(arc.at(-1),face(0,0,.27),.16,honey)
+   boneStrut(arc.at(-1),face(0,0,.27),.16,honey)
    put('stone',...face(0,.08,.5),.79,.41,.38,peach)
    const bezel=[[1,.15],[1,0,peach],[.9,-.052,cream],[.79,-.057,gold],[.735,-.025,honey],[.67,.075,umber],[0,.079,cut]]
    const hinge=[[1,.063],[1,0,umber],[.8,-.02,gleam],[.52,-.02,plum],[0,-.037,gold]]
@@ -786,7 +850,7 @@ function scenic(){
        const a=.18*Math.PI+j*.64*Math.PI/6
        const cx=u+.47*cos(a)*s,cy=v+(.34+s*.02)*sin(a)+.06
        const bRow=[face(cx,cy,.07),face(cx+.06*s,cy+.09,.01),face(cx-.03*s,cy+.13,-.05),face(cx-.05*s,cy+.04,-.06)]
-       if(bPrev)join(bPrev,bRow,[umber,honey,chalk,peach])
+       if(bPrev)boneJoin(bPrev,bRow,[umber,honey,chalk,peach],'skull')
        bPrev=bRow
      }
      // Faceted emerald-chartreuse crystal diamond eye with bright star gleam.
@@ -813,10 +877,10 @@ function scenic(){
      const skin=points.map(([a,b])=>fan(a,b,-.038))
      const back=points.map(([a,b])=>fan(a,b,.077))
      for(const [i,j,k] of faces){
-       tri(skin[i],skin[j],skin[k],peach,chalk,'#ee9551')
-       tri(back[i],back[j],back[k],honey,umber,peach)
+       boneTri(skin[i],skin[j],skin[k],peach,chalk,'#ee9551','skull')
+       boneTri(back[i],back[j],back[k],honey,umber,peach,'skull')
      }
-     join(skin.slice(0,edge.length),back.slice(0,edge.length),[chalk,cream,peach,honey,umber])
+     boneJoin(skin.slice(0,edge.length),back.slice(0,edge.length),[chalk,cream,peach,honey,umber],'skull')
      holes.forEach((loop,i)=>{
        const [x,y]=pores[i]
        const lip=loop.map(([a,b])=>fan(x+(a-x)*.8,y+(b-y)*.8,-.015))
@@ -831,18 +895,18 @@ function scenic(){
        const tip=face(s*(a+.36+j*.055),.84-.095*j,.19)
        const knee=face(s*(a+.15),.65-j*.05,.045)
        const root=face(s*(a+.28),.34,.22)
-       tri(base,knee,tip,j%2?russet:honey,gleam,peach)
-       tri(base,root,tip,umber,russet,gold)
-       tri(knee,root,tip,gold,honey,gleam)
+       boneTri(base,knee,tip,j%2?russet:honey,gleam,peach,'skull')
+       boneTri(base,root,tip,umber,russet,gold,'skull')
+       boneTri(knee,root,tip,gold,honey,gleam,'skull')
      }
      // Hinged articulated lower mandible with pointed corner spur.
      let prev
      for(const [a,b,d,r] of [[.73,-.06,-.015,.084],[.642,-.31,-.05,.082],[.59,-.371,-.092,.106],[.44,-.516,-.11,.089],[.24,-.634,-.141,.069],[.074,-.69,-.159,.028],[.064,-.69,-.159,0]]){
        const row=R(6,(_,t)=>face(s*a,b+r*cos(t),d+r*sin(t)))
-       if(prev)join(prev,row,[chalk,peach,umber,peach,chalk,cream])
+       if(prev)boneJoin(prev,row,[chalk,peach,umber,peach,chalk,cream],'skull')
        prev=row
      }
-     tri(face(s*.61,-.34,-.04),face(s*.56,-.45,-.09),face(s*.82,-.50,-.08),peach,chalk,cream)
+     boneTri(face(s*.61,-.34,-.04),face(s*.56,-.45,-.09),face(s*.82,-.50,-.08),peach,chalk,cream,'skull')
      for(const [a,b,d] of [[.729,-.066,-.094],[.607,-.351,-.137]])rim(face,s*a,b,d,.089,.089,hinge,8)
    }
    // Broad chisel snout, dark mouth cavity backing and twin curved rows of articulated teeth.
@@ -851,7 +915,14 @@ function scenic(){
    for(let j=0;j<=16;j++){
      const t=j/8-1,u=.688*t,y=smile(t),z=-.214+.168*t*t
      const row=[face(u,y+.04,.235),face(u,.105+.115*Math.exp(-t*t*12),z+.078),face(u,.019+.079*t*t,z-.05),face(u,y,z),face(u,y-.002,z+.024),face(u,y-.143,z+.06),face(u,y-.148,z+.025),face(u,y-.212,z+.025),face(u,y-.17,.185)]
-     if(prev)join(prev,row,[umber,peach,j%3?chalk:'#ffd69d','#e48c51',cut,cut,honey,peach,umber])
+     if(prev){
+       const cols=[umber,peach,j%3?chalk:'#ffd69d','#e48c51',cut,cut,honey,peach,umber]
+       for(let i=0;i<prev.length;i++){
+         const k=(i+1)%prev.length
+         if(i===4)quad(prev[i],row[i],row[k],prev[k],cols[i],cols[i],cols[k],cols[k])
+         else boneQuad(prev[i],row[i],row[k],prev[k],cols[i],cols[i],cols[k],cols[k],'skull')
+       }
+     }
      if(j){
        const tp=t-.125
        quad(face(.67*tp,smile(tp)-.005,-.19+.16*tp*tp),face(.67*t,smile(t)-.005,-.19+.16*t*t),
@@ -1357,6 +1428,28 @@ function scenic(){
      put('seed',sx+.1,.96,sz-.05,.1,.1,.08,'#a8ff5e',0,0,0,true)
    }
    finish('details0','Fossil Dig · sky-sieve and field lab')
+   const bg=new THREE.BufferGeometry()
+   bg.setAttribute('position',new THREE.Float32BufferAttribute(bPos,3))
+   bg.setAttribute('color',new THREE.Float32BufferAttribute(bRgb,3))
+   bg.setAttribute('uv',new THREE.Float32BufferAttribute(bUv,2))
+   bg.computeVertexNormals()
+   const boneMat=new THREE.MeshStandardMaterial({
+     color:'#dadada',
+     vertexColors:true,
+     map:loadMap(boneModUrl,THREE.SRGBColorSpace),
+     normalMap:loadMap(boneNormUrl,THREE.NoColorSpace),
+     normalScale:new THREE.Vector2(0.55,0.55),
+     roughnessMap:loadMap(boneRoughUrl,THREE.NoColorSpace),
+     emissive:'#ffffff',emissiveIntensity:0.42,
+     roughness:1.0,
+     metalness:0.0,
+     side:THREE.DoubleSide,
+   })
+   boneMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+   boneMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+   const boneObj=new THREE.Mesh(bg,boneMat)
+   boneObj.name='Fossil Dig · sky-sieve bone'
+   group('details0').add(boneObj)
  }
 
  // Relay Works. The suspended builder holds an unfinished gear in two clamps.
@@ -2093,17 +2186,54 @@ function scenic(){
    }
    // Three nested ceiling roses. The lateral lobes sit above the swept
    // elbows, with the centre boss proud of both turquoise undercuts.
+   // Isolate the three vertical outer enamel skirts into a UV-mapped mesh (M08a).
+   const skPos=[],skRgb=[],skUv=[],skIdx=[],skSeams=[]
+   function addRoseSkirt(cx,cz,rx,rz,yBot,yTop,n,repeats){
+     const base=skPos.length/3
+     // Start at local -Z (plan +Z, rear seam) and advance clockwise toward +X viewed
+     // from underneath: px = cx + rx*sin(t), pz = cz - rz*cos(t).
+     const pts=[],arc=[0]
+     for(let i=0;i<=n;i++){
+       const t=i*tau/n
+       const px=cx+rx*sin(t),pz=cz-rz*cos(t)
+       pts.push([px,pz,t])
+       if(i)arc.push(arc[i-1]+Math.hypot(px-pts[i-1][0],pz-pts[i-1][1]))
+     }
+     const total=arc[n]
+     for(let i=0;i<=n;i++){
+       const [px,pz,t]=pts[i]
+       const u=(arc[i]/total)*repeats
+       // Lightened/neutralized vertex pigment preserving front-bright/rear-shaded and
+       // top-bright/bottom-shaded gradient without double-darkening teal or brass pinstripes.
+       const f=.86+.14*(-cos(t))
+       const wx=origin[0]+scale*(px*cos(yaw)+pz*sin(yaw))
+       const wz=origin[2]+scale*(pz*cos(yaw)-px*sin(yaw))
+       skPos.push(wx,origin[1]+scale*yBot,wz)
+       skRgb.push(.76*f,.80*f,.82*f)
+       skUv.push(u,0)
+       skPos.push(wx,origin[1]+scale*yTop,wz)
+       skRgb.push(f,f,f)
+       skUv.push(u,1)
+     }
+     for(let i=0;i<n;i++){
+       const b0=base+i*2,t0=b0+1,b1=b0+2,t1=b0+3
+       skIdx.push(b0,t0,t1, b0,t1,b1)
+     }
+     skSeams.push([base,base+n*2])
+   }
    for(const side of sides){
+     addRoseSkirt(side*1.66,-.75,1.25,1.02,10.592,10.69,24,7)
      turn(side*1.66,0,-.75,[
-       [10.69,1.25,1.02,sea],[10.592,1.25,1.02,peacock],
+       [10.592,1.25,1.02,peacock],
        [10.553,1.18,.94,'#48b494'],[10.543,1.08,.88,peacock],
        [10.528,.94,.75,night],[10.526,.91,.72,mint],
        [10.524,.866,.68,mint],[10.522,.84,.65,peacock],
        [10.52,0,0,night]
      ],24)
    }
+   addRoseSkirt(0,0,2.12,1.34,10.58,10.708,32,11)
    turn(0,0,0,[
-     [10.708,2.12,1.34,sea],[10.58,2.12,1.34,peacock],
+     [10.58,2.12,1.34,peacock],
      [10.545,2.04,1.282,'#408e83'],[10.533,1.96,1.23,night],
      [10.489,1.9,1.2,peacock],[10.462,1.68,1.06,night],
      [10.451,1.63,1.02,mint],[10.451,1.55,.964,mint],
@@ -2387,6 +2517,28 @@ function scenic(){
    const vault=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}))
    vault.name='Figure Vault · the seven moulds'
    group('details1').add(vault)
+
+   const skGeo=new THREE.BufferGeometry()
+   skGeo.setAttribute('position',new THREE.Float32BufferAttribute(skPos,3))
+   skGeo.setAttribute('color',new THREE.Float32BufferAttribute(skRgb,3))
+   skGeo.setAttribute('uv',new THREE.Float32BufferAttribute(skUv,2))
+   skGeo.setIndex(skIdx)
+   skGeo.computeVertexNormals()
+   const skN=skGeo.getAttribute('normal')
+   for(const [a,b] of skSeams)for(const o of [0,1]){
+     const nx=skN.getX(a+o)+skN.getX(b+o),ny=skN.getY(a+o)+skN.getY(b+o),nz=skN.getZ(a+o)+skN.getZ(b+o)
+     const len=Math.hypot(nx,ny,nz)||1
+     skN.setXYZ(a+o,nx/len,ny/len,nz/len);skN.setXYZ(b+o,nx/len,ny/len,nz/len)
+   }
+   const vaultSkirts=new THREE.Mesh(skGeo,new THREE.MeshStandardMaterial({
+     vertexColors:true,
+     map:loadMap(vaultEnamelUrl,THREE.SRGBColorSpace,THREE.RepeatWrapping,THREE.ClampToEdgeWrapping),
+     roughness:0.38,
+     metalness:0.12,
+     side:THREE.DoubleSide,
+   }))
+   vaultSkirts.name='Figure Vault · rose enamel skirts'
+   group('details1').add(vaultSkirts)
 
    const shGeo=new THREE.BufferGeometry()
    shGeo.setAttribute('position',new THREE.Float32BufferAttribute(shPos,3))

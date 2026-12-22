@@ -9,6 +9,9 @@
 // Group 'cave0' by day; 'night0' (shared with the other level 0 seats) for the warm lamps shown with the Night button.
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import basaltModUrl from './materials/m04-fossil-understone/m04-understone-basalt-mod-512.webp?inline'
+import basaltNormalUrl from './materials/m04-fossil-understone/m04-understone-basalt-normal-gl-512.png?inline'
+import basaltRoughUrl from './materials/m04-fossil-understone/m04-understone-basalt-roughness-512.webp?inline'
 const PI=Math.PI
 const Y0=.08                                   // level 0 deck surface
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
@@ -17,6 +20,24 @@ const ROCK2=['#221832','#361e3c','#502957','#73385f','#8f476c'] // N10 outer lay
 const SEAM='#15121f', UNDER='#1d1a2b', CLEFT='#110e1b'
 const HOT='#ffe6b0', AMB='#ffb845', EMB='#ff8a3c'
 const LANE=[57.0,60.0]                         // the doorway: do not edit, do not build in it
+
+let understoneBasaltMat
+function understoneBasalt(){
+ if(understoneBasaltMat)return understoneBasaltMat
+ const loader=new T.TextureLoader()
+ const load=(url,colorSpace)=>{
+   const t=loader.load(url,()=>globalThis.study?.draw?.())
+   t.colorSpace=colorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.RepeatWrapping;t.anisotropy=4
+   return t
+ }
+ return understoneBasaltMat=new T.MeshStandardMaterial({
+   map:load(basaltModUrl,T.SRGBColorSpace),
+   normalMap:load(basaltNormalUrl,T.NoColorSpace),
+   normalScale:new T.Vector2(.75,.75),
+   roughnessMap:load(basaltRoughUrl,T.NoColorSpace),
+   roughness:1,metalness:0,vertexColors:true,side:T.DoubleSide
+ })
+}
 
 let poolMat
 function pool(){
@@ -116,6 +137,7 @@ export default function build(){
  // contact shadows (RGBA) and additive lantern/crystal glows (+2 draw calls total).
  // Work in plan coordinates throughout. Local u,v faces the visitor; d points out.
  const positions=[],colors=[],inks=new Map()
+ const bPos=[],bCol=[],bUv=[]
  const shPos=[],shCol=[],glPos=[],glCol=[]
  const ink=c=>{if(!inks.has(c))inks.set(c,new T.Color(c));return inks.get(c)}
  function tri(a,b,c,i,j=i,k=i){
@@ -123,6 +145,15 @@ export default function build(){
      positions.push(p[0],p[1],-p[2])
      const {r,g,b}=ink(col)
      colors.push(r,g,b)
+   }
+ }
+ // M04b stepped basalt fracture faces: world-aligned 1.2 m repeat (U = -worldX/1.2, V = worldY/1.2)
+ function basaltTri(a,b,c,i,j=i,k=i){
+   for(const [p,col] of [[a,i],[b,j],[c,k]]){
+     bPos.push(p[0],p[1],-p[2])
+     bUv.push(-p[0]/1.2,p[1]/1.2)
+     const {r,g,b}=ink(col)
+     bCol.push(r,g,b)
    }
  }
  const quad=(a,b,c,d,i,j=i)=>{tri(a,b,c,i,i,j);tri(a,c,d,i,j,j)}
@@ -183,6 +214,14 @@ export default function build(){
      const j=(i+1)%a.length,c=palette[i%palette.length],e=edge?edge[i%edge.length]:c
      tri(a[i],a[j],b[j],c,c,e)
      tri(a[i],b[i],b[j],c,e,edge?edge[(i+1)%edge.length]:palette[(i+1)%palette.length])
+   }
+ }
+ function basaltJoin(a,b,palette,edge,closed=true){
+   for(let i=0;i<a.length-(closed?0:1);i++){
+     const j=(i+1)%a.length,c=palette[i%palette.length],e=edge?edge[i%edge.length]:c
+     const e2=edge?edge[(i+1)%edge.length]:palette[(i+1)%palette.length]
+     basaltTri(a[i],a[j],b[j],c,c,e)
+     basaltTri(a[i],b[j],b[i],c,e2,e)
    }
  }
  const fan=(p,a,palette,core)=>a.forEach((v,i)=>tri(v,a[(i+1)%a.length],p,palette[i%palette.length],palette[(i+1)%palette.length],core))
@@ -407,8 +446,8 @@ export default function build(){
    const point=(a,r,d)=>breach(r*cos(angle+a),r*sin(angle+a),d)
    const crack=(r,d)=>[point(-.184,r,d),point(-.025,r+.04,d+.013),point(.185,r-.051,d)]
    const back=crack(1.18+.09*rnd(i),-.04),cap=crack(1.065,depth),lip=crack(.963,depth+.017)
-   join(back,cap,iron,slate,false)
-   join(cap,lip,slate,['#62385e','#433366','#357084'],false)
+   basaltJoin(back,cap,iron,slate,false)
+   basaltJoin(cap,lip,slate,['#62385e','#433366','#357084'],false)
    join(lip,crack(.92,.012),teal,['#209b99','#61e0b9','#156777'],false)
    if(i%3===1)shard(breach,.99*cos(angle),.99*sin(angle),1.15*cos(angle+.032),1.15*sin(angle+.032),.036,.166,grape,candy,5)
  }
@@ -552,7 +591,7 @@ export default function build(){
 
  // Chisel planes crossing the courses of masonry. Recesses leave the two mineral
  // cuts, fixture mark and workshop tools clear. Angled end walls read on the return.
- function crag(p,w,h,cols,rows,seed){
+ function crag(p,w,h,cols,rows,seed,emit=join){
    let previous
    for(let j=0;j<=rows;j++){
      const verts=[]
@@ -562,14 +601,14 @@ export default function build(){
        const v=j+(j&&j<rows?.86*(rnd(id+7)-.5):0)
        verts.push(p(w*u/cols,h*v/rows,.013+rnd(id+14)*.049))
      }
-     if(previous)join(previous,verts,slate.slice(j%4),j%2?slate:slate.slice(2),false)
+     if(previous)emit(previous,verts,slate.slice(j%4),j%2?slate:slate.slice(2),false)
      previous=verts
    }
  }
- crag(plane(-5.903,.081,56.914),1.12,2.705,4,6,5)
- crag(plane(-3.87,.081,56.911),.276,2.62,2,7,16)
- crag(plane(-4.129,2.314,56.926),1.78,.398,6,2,69)
- crag(plane(-4.93,.084,56.913),.983,.355,4,2,55)
+ crag(plane(-5.903,.081,56.914),1.12,2.705,4,6,5,basaltJoin)
+ crag(plane(-3.87,.081,56.911),.276,2.62,2,7,16,basaltJoin)
+ crag(plane(-4.129,2.314,56.926),1.78,.398,6,2,69,basaltJoin)
+ crag(plane(-4.93,.084,56.913),.983,.355,4,2,55,basaltJoin)
  crag(west(-4.538,.082,61.32),1.28,2.66,3,6,82)
  crag(west(-4.561,1.64,60.074),.794,1.056,3,4,43)
  crag((u,v,d)=>[-4.7-u,.086+v,61.337-d],2.305,2.615,5,5,5)
@@ -941,6 +980,15 @@ export default function build(){
  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
  groups.cave0.add(new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})))
+ // M04b Understone Basalt: stepped basalt fracture faces around wallShardling() (+1 draw call)
+ if(bPos.length){
+   const bGeo=new T.BufferGeometry()
+   bGeo.setAttribute('position',new T.Float32BufferAttribute(bPos,3))
+   bGeo.setAttribute('color',new T.Float32BufferAttribute(bCol,3))
+   bGeo.setAttribute('uv',new T.Float32BufferAttribute(bUv,2))
+   bGeo.computeVertexNormals()
+   groups.cave0.add(new T.Mesh(bGeo,understoneBasalt()))
+ }
  // Single-draw-call painted contact shadows (RGBA vertex colors)
  if(shPos.length){
    const sGeo=new T.BufferGeometry()

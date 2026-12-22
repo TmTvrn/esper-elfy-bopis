@@ -14,6 +14,8 @@
 // (fittings.mjs) tangled with the lap, so fixpass cut them to three gate hoops on the z 43 straight (x 29.65, 31.5, 33.55, centre y 3.3, radius 0.7).
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import skywayRubberBase from './materials/m09-skyway-tuggle/m09-skyway-rubber-base-256.webp?inline'
+import skywayRubberNormal from './materials/m09-skyway-tuggle/m09-skyway-rubber-normal-gl-256.png?inline'
 
 const PI=Math.PI
 const C={road:'#46406e',roadD:'#2a2548',wall:'#3a3163',wallL:'#8a6fd1',wallM:'#514284',orange:'#ff8a2a',orangeH:'#ff6919',
@@ -700,10 +702,26 @@ function launchDeck(p){
  {
   const mx0=26.62,mx1=29.08,mz0=43.76,mz1=45.62,yM=.084,bw=.055
   face([[mx0-bw,yM,mz0-bw],[mx1+bw,yM,mz0-bw],[mx1+bw,yM,mz1+bw],[mx0-bw,yM,mz1+bw]],'#f5e6c4')
-  face([[mx0,yM+.0015,mz0],[mx1,yM+.0015,mz0],[mx1,yM+.0015,mz1],[mx0,yM+.0015,mz1]],'#1a152a')
-  for(let k=0;k<9;k++){
-   const zr=mz0+.11+k*.20
-   face([[mx0+.06,yM+.0025,zr],[mx1-.06,yM+.0025,zr],[mx1-.06,yM+.0025,zr+.035],[mx0+.06,yM+.0025,zr+.035]],'#251e3a')
+  {
+   const y=yM+.0015,u1=(mx1-mx0)/.62,v1=(mz1-mz0)/.62
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute([
+    mx0,y,-mz0, mx1,y,-mz0, mx1,y,-mz1, mx0,y,-mz1
+   ],3))
+   geo.setAttribute('uv',new T.Float32BufferAttribute([
+    0,0, u1,0, u1,v1, 0,v1
+   ],2))
+   geo.setIndex([0,1,2, 0,2,3])
+   geo.computeVertexNormals()
+   const loader=new T.TextureLoader(),redraw=()=>globalThis.study?.draw?.()
+   const map=loader.load(skywayRubberBase,redraw)
+   map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4
+   const normalMap=loader.load(skywayRubberNormal,redraw)
+   normalMap.colorSpace=T.NoColorSpace;normalMap.wrapS=normalMap.wrapT=T.RepeatWrapping;normalMap.anisotropy=4
+   const mat=new T.MeshStandardMaterial({map,normalMap,normalScale:new T.Vector2(.7,.7),roughness:.86,metalness:0})
+   const rubberMat=new T.Mesh(geo,mat)
+   rubberMat.name='Skyway • launch rubber mat'
+   ctx.groups.skyway0.add(rubberMat)
   }
   // Soft cyan louver-light bounce pools on the front of the launch mat + subtle pale pit-box corner ticks ahead of mat
   for(const lx of [27.275,28.425]){

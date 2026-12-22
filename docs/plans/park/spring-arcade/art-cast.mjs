@@ -14,6 +14,7 @@
 import {placeCast} from './park-cast.mjs'
 import cabinetLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logos/cabinet-13.webp?url&inline'
 import grinLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp?url&inline'
+import liningJacquard from './materials/m08-vault-lining/m08-lining-jacquard-mod-256.webp?inline'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI
@@ -186,6 +187,7 @@ function liningCounter(){
  placeCast(figure,'madam_lining',V(-36.97,G+.244,68.62),[1.14,1.25,.88],.1)
  const pos=[],rgb=[],index=[],colors=new Map(), sides=[-1,1]
  const gPos=[],gRgb=[],gIdx=[]
+ const cPos=[],cRgb=[],cUv=[],cIdx=[]
  const gold=0xffb940,light=0xffec9e,bronze=0x9e4122,ink=0x170b22,berry=0x8f1543,
        wine=0x47112d,red=0xd32f46,plum=0x712050,iris=0xe26fff,night=0x080415,
        crimson=0x9e1c42,velvet=0x5c1031,teal=0x45c2bd,tealHi=0x77ece0,tealLo=0x23757f,
@@ -210,6 +212,16 @@ function liningCounter(){
    const t=Array.isArray(c)?c[i]:c
    gRgb.push(...(t.isColor?t:shade(t,tones?.[i]??1)).toArray())
    if(i>1)gIdx.push(j,j+i-1,j+i)
+  })
+ }
+ function clothFace(points,c,tones){
+  const j=cPos.length/3
+  points.forEach((p,i)=>{
+   cPos.push(...p)
+   cUv.push(p[0]/.55,p[1]/.55)
+   const t=Array.isArray(c)?c[i]:c
+   cRgb.push(...(t.isColor?t:shade(t,tones?.[i]??1)).toArray())
+   if(i>1)cIdx.push(j,j+i-1,j+i)
   })
  }
  const base=(x,y,z)=>[x,y,z]
@@ -530,7 +542,7 @@ function liningCounter(){
    const gradient=[night,0x522045,c,0x3c2c65,0x13102c]
    for(let j=1;j<levels.length;j++){
     const a=levels[j-1],b=levels[j]
-    face([rib(i,a),rib(i+1,a),rib(i+1,b),rib(i,b)],
+    clothFace([rib(i,a),rib(i+1,a),rib(i+1,b),rib(i,b)],
       [gradient[j-1],gradient[j-1],gradient[j],gradient[j]])
    }
    face([rib(i,0,true),rib(i+1,0,true),rib(i+1,1,true),rib(i,1,true)],wine,[.28,.28,.73,.73])
@@ -971,6 +983,22 @@ function liningCounter(){
  shop.name='Cabinet 13 • trinket shop'
  shop.position.copy(V(-37,G,68.5))
  group.add(shop)
+
+ // M08b: scalloped midnight-iris velvet jacquard backing cloth (+1 draw call total).
+ const cGeo=new T.BufferGeometry()
+ cGeo.setAttribute('position',new T.Float32BufferAttribute(cPos,3))
+ cGeo.setAttribute('color',new T.Float32BufferAttribute(cRgb,3))
+ cGeo.setAttribute('uv',new T.Float32BufferAttribute(cUv,2))
+ cGeo.setIndex(cIdx)
+ cGeo.computeVertexNormals()
+ const jacquard=new T.TextureLoader().load(liningJacquard,()=>globalThis.study?.draw?.())
+ jacquard.colorSpace=T.SRGBColorSpace
+ jacquard.wrapS=jacquard.wrapT=T.RepeatWrapping
+ jacquard.anisotropy=4
+ const cloth=new T.Mesh(cGeo,new T.MeshStandardMaterial({map:jacquard,vertexColors:true,roughness:.92,metalness:0,side:T.DoubleSide}))
+ cloth.name='Cabinet 13 • velvet backing'
+ cloth.position.copy(V(-37,G,68.5))
+ group.add(cloth)
 
  // Single batched additive theatrical light & glow pass (+1 draw call total).
  const gGeo=new T.BufferGeometry()

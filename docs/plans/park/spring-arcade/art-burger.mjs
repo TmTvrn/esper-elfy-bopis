@@ -16,6 +16,10 @@ import menuPhoto from './logos/dripburger-menu.png?inline'
 // Preview F3: Melt House 9:16 cone print (Products 23-24, 288 x 512 runtime copy of the F3 proof; see applied/prevF3.md).
 import meltLogo from './logos/melt-house.png?inline'
 import conePrint from './logos/melthouse-cone-print.png?inline'
+// M03 Sky Canteen pendant: molded amber brioche bun enamel strip (512 x 128, 4:1 seamless wrap, mod + roughness + OpenGL normal).
+import bunModArt from './materials/m03-sky-canteen/m03-brioche-strip-mod-512x128.webp?inline'
+import bunRoughArt from './materials/m03-sky-canteen/m03-brioche-roughness-512x128.webp?inline'
+import bunNormalArt from './materials/m03-sky-canteen/m03-brioche-normal-gl-512x128.png?inline'
 const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----
 const INK='#2a1650',INK2='#150b2e',LIME='#c9f23c',PINK='#ff4fa8',CYAN='#3fe0d8',CREAM='#fbf0d4',ORANGE='#ff9a5a',VIOLET='#7a4bd8',LILAC='#c9a8ff'
@@ -103,24 +107,30 @@ export default function build(){
    return a
  }
  // ---------------------------------------------------------------------------------------------------------
- // One vertex-colour batch for the pendant and the four smaller menu and counter models.
+ // One vertex-colour batch for the pendant ingredients and the four smaller menu/counter models, plus an isolated M03 batch for the pendant upper bun.
  const stackPos=[],stackRGB=[],stackIndex=[],stackUV=[]
+ const bunPos=[],bunRGB=[],bunIndex=[],bunUV=[]
+ let bunCols=0,bunRows=0
+ const stackBatch={pos:stackPos,rgb:stackRGB,index:stackIndex,uv:stackUV}
+ const bunBatch={pos:bunPos,rgb:bunRGB,index:bunIndex,uv:bunUV}
  function burger(x,h,z,r,lamp=false){
    const n=lamp?48:16
    // Radial profiles run from the underside to the crown. Duplicate the seam for wrap UVs.
-   function shell(rows,shape=()=>[0,0]){
-     const start=stackPos.length/3
+   function shell(rows,shape=()=>[0,0],target=stackBatch){
+     const {pos,rgb,index,uv}=target,start=pos.length/3,isBun=target===bunBatch
+     if(isBun){bunCols=n+1;bunRows=rows.length}
      for(const [j,[radius,height,ink,flex=0]] of rows.entries()){
        for(let i=0;i<=n;i++){
          const a=i*tau/n,[dr,dy]=shape(a),d=r*(radius+dr*flex)
-         stackPos.push(x+d*cos(a),Y+h+r*(height+dy*flex),-z-d*sin(a))
-         const tint=new T.Color(ink).multiplyScalar(.9+.1*cos(a+.82)+.035*sin(7*a))
-         stackRGB.push(tint.r,tint.g,tint.b)
-         stackUV.push(i/n,j/(rows.length-1))
+         pos.push(x+d*cos(a),Y+h+r*(height+dy*flex),-z-d*sin(a))
+         const shade=isBun&&!radius?.9:.9+.1*cos(a+.82)+.035*sin(7*a)
+         const tint=new T.Color(ink).multiplyScalar(shade)
+         rgb.push(tint.r,tint.g,tint.b)
+         uv.push(i/n,j/(rows.length-1))
          if(i&&j){
            const q=start+j*(n+1)+i,p=q-n-1
-           if(rows[j-1][0])stackIndex.push(p-1,p,q)
-           if(radius)stackIndex.push(p-1,q,q-1)
+           if(rows[j-1][0])index.push(p-1,p,q)
+           if(radius)index.push(p-1,q,q-1)
          }
        }
      }
@@ -148,7 +158,8 @@ export default function build(){
        return [.054*fold,-.212*fold-.018*cos(8*a+.52)]})
    shell([[0,.999,'#78300c'],[.888,1.001,'#893511'],[.975,1.046,'#b8480e'],
      [1,1.155,'#d46114'],[.953,1.29,'#f57a17'],[.842,1.439,'#ff8d21'],
-     [.669,1.561,'#ffa335'],[.443,1.637,'#ffb546'],[.218,1.669,'#ffc258'],[0,1.68,'#ffbe48']])
+     [.669,1.561,'#ffa335'],[.443,1.637,'#ffb546'],[.218,1.669,'#ffc258'],[0,1.68,'#ffbe48']],
+     undefined,lamp?bunBatch:stackBatch)
    if(lamp)for(const [count,d,level,slope] of [[12,.935,1.337,-1.03],[7,.665,1.577,-.51],[4,.254,1.678,-.16]]){
      for(let i=0;i<count;i++){
        const a=i*tau/count+.14
@@ -1244,6 +1255,44 @@ export default function build(){
   const stacks=new T.Mesh(geometry,new T.MeshBasicMaterial({vertexColors:true}))
   stacks.name='Dripburger · pendant and samples'
   ctx.groups.burger1.add(stacks)
+  // M03 Sky Canteen pendant: isolated upper molded amber bun dome (1.81 m across, 0.616 m rise, 5.69 m wrap, 9 profile steps).
+  const bunGeo=new T.BufferGeometry()
+  bunGeo.setAttribute('position',new T.Float32BufferAttribute(bunPos,3))
+  bunGeo.setAttribute('color',new T.Float32BufferAttribute(bunRGB,3))
+  bunGeo.setAttribute('uv',new T.Float32BufferAttribute(bunUV,2))
+  bunGeo.setIndex(bunIndex)
+  bunGeo.computeVertexNormals()
+  // Weld U=0/U=1 seam normals and pin axial pole normals so no vertical lighting crease or polar pinch appears.
+  const bunNrm=bunGeo.attributes.normal
+  for(let i=0;i<bunCols;i++){bunNrm.setXYZ(i,0,-1,0);bunNrm.setXYZ((bunRows-1)*bunCols+i,0,1,0)}
+  for(let j=1;j<bunRows-1;j++){
+    const a=j*bunCols,b=a+bunCols-1
+    const nx=bunNrm.getX(a)+bunNrm.getX(b),ny=bunNrm.getY(a)+bunNrm.getY(b),nz=bunNrm.getZ(a)+bunNrm.getZ(b)
+    const len=Math.hypot(nx,ny,nz)||1
+    bunNrm.setXYZ(a,nx/len,ny/len,nz/len);bunNrm.setXYZ(b,nx/len,ny/len,nz/len)
+  }
+  bunNrm.needsUpdate=true
+  const bunTex=(url,colorSpace)=>{
+    const t=loader.load(url,()=>globalThis.study?.draw?.())
+    t.colorSpace=colorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4
+    return t
+  }
+  const bunMat=new T.MeshStandardMaterial({
+    color:'#dcdcdc',
+    vertexColors:true,
+    map:bunTex(bunModArt,T.SRGBColorSpace),
+    roughnessMap:bunTex(bunRoughArt,T.NoColorSpace),
+    emissive:'#ffffff',emissiveIntensity:.42,
+    roughness:1.0,
+    metalness:0.0,
+    normalMap:bunTex(bunNormalArt,T.NoColorSpace),
+    normalScale:new T.Vector2(.45,.45)
+  })
+  bunMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+  bunMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+  const bun=new T.Mesh(bunGeo,bunMat)
+  bun.name='Dripburger · pendant upper bun (M03)'
+  ctx.groups.burger1.add(bun)
   for(const dz of [-.47,.47]){
     rod(SX,SZ+dz,4.25,4.8,.034,CHEESE)
     S('post',SX,4.402,SZ+dz,.068,.05,.068,'#d98d06')                  // toasted brass bun-top mounting collar

@@ -92,6 +92,23 @@ const logoNum=(g,w,h)=>{
 import puffMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__turbo-slug-pocket-racer/mark.webp?inline'
 import radbugMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__radbug-remote-runner/mark.webp?inline'
 import shiftMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__turbo-fern-identity/mark.webp?inline'
+// Phase 2 PBR materials: M05 Crawler Canyon basalt + tread trim, M06 Dirt Angel pit ceramic + scuff decal.
+import m05BasaltBaseUrl from './materials/m05-crawler-canyon/m05-canyon-basalt-base-512.webp?inline'
+import m05BasaltNormUrl from './materials/m05-crawler-canyon/m05-canyon-basalt-normal-gl-512.png?inline'
+import m05TrimBaseUrl from './materials/m05-crawler-canyon/m05-tread-trim-base-256x64.webp?inline'
+import m05TrimNormUrl from './materials/m05-crawler-canyon/m05-tread-trim-normal-gl-256x64.png?inline'
+import m06CeramicModUrl from './materials/m06-dirt-angel-pit/m06-pit-ceramic-mod-512.webp?inline'
+import m06CeramicRoughUrl from './materials/m06-dirt-angel-pit/m06-pit-ceramic-roughness-256.webp?inline'
+import m06CeramicNormUrl from './materials/m06-dirt-angel-pit/m06-pit-ceramic-normal-gl-256.png?inline'
+import m06ScuffDecalUrl from './materials/m06-dirt-angel-pit/m06-pit-scuff-decal-256.webp?inline'
+
+const matTexLoader=new T.TextureLoader()
+function matTex(url,{srgb=true,wrapS=T.RepeatWrapping,wrapT=T.RepeatWrapping}={}){
+ const t=matTexLoader.load(url,()=>globalThis.study?.draw?.())
+ t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace
+ t.wrapS=wrapS;t.wrapT=wrapT;t.anisotropy=4
+ return t
+}
 
 function canyonMark(group,board,url,y,depth,width,aspect=2){
  const map=new T.TextureLoader().load(url,()=>globalThis.study?.draw?.())
@@ -461,10 +478,69 @@ function angelPit(g){
   return c
  }
  floor(15.2,.082,70.2,7.6,11.6,'#25304c')
- for(let i=0;i<10;i++)for(let j=0;j<14;j++){
-  const x=15.2+i*.76,z=70.2+j*11.6/14,w=.752,d=11.6/14-.008
-  const q=[[x,.085,z],[x+w,.085,z],[x+w,.085,z+d],[x,.085,z+d]]
-  face(q,...q.map(([x,,z])=>tile(x,z)))
+ // M06 Dirt Angel Pit Floor: isolate 10x14 satin tile top quads into a dedicated UV-equipped PBR mesh,
+ // keeping dark subfloor joints, contact shadows, checker arc, and pink hover vertex tints intact.
+ {
+  const tPts=[],tCols=[],tUvs=[],tIdx=[]
+  for(let i=0;i<10;i++)for(let j=0;j<14;j++){
+   const x=15.2+i*.76,z=70.2+j*11.6/14,w=.752,d=11.6/14-.008
+   const q=[[x,.085,z],[x+w,.085,z],[x+w,.085,z+d],[x,.085,z+d]]
+   const uv=[[0,0],[1,0],[1,1],[0,1]],base=tPts.length/3
+   q.forEach(([px,py,pz],k)=>{
+    const c=tile(px,pz)
+    tPts.push(px,py,-pz);tCols.push(c.r,c.g,c.b);tUvs.push(uv[k][0],uv[k][1])
+   })
+   tIdx.push(base,base+1,base+2,base,base+2,base+3)
+  }
+  const tGeo=new T.BufferGeometry()
+  tGeo.setAttribute('position',new T.Float32BufferAttribute(tPts,3))
+  tGeo.setAttribute('color',new T.Float32BufferAttribute(tCols,3))
+  tGeo.setAttribute('uv',new T.Float32BufferAttribute(tUvs,2))
+  tGeo.setIndex(tIdx)
+  tGeo.computeVertexNormals()
+  const tMat=new T.MeshStandardMaterial({
+   color:'#d4d4d4',
+   map:matTex(m06CeramicModUrl,{srgb:true}),
+   roughnessMap:matTex(m06CeramicRoughUrl,{srgb:false}),
+   roughness:1.0,
+   normalMap:matTex(m06CeramicNormUrl,{srgb:false}),
+   normalScale:new T.Vector2(.5,.5),
+   emissive:'#ffffff',emissiveIntensity:.54,
+   metalness:.05,
+   vertexColors:true
+  })
+  tMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+  tMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+  const tMesh=new T.Mesh(tGeo,tMat)
+  tMesh.name='R1 · Dirt Angel pit ceramic tiles'
+  g.add(tMesh)
+  // Batched flush hairline scuff decal quads (+1 draw call) along the open pit cart path.
+  const sPts=[],sUvs=[],sIdx=[]
+  for(const [cx,cz,sz,ang] of [[20.10,74.85,.92,.28],[20.45,73.15,.85,-.42],[19.45,72.10,.80,.64],[17.35,76.85,.88,-.18]]){
+   const ux=cos(ang)*sz*.5,uz=sin(ang)*sz*.5,vx=-uz,vz=ux,base=sPts.length/3
+   for(const [px,pz,u,v] of [[cx-ux-vx,cz-uz-vz,0,0],[cx+ux-vx,cz+uz-vz,1,0],[cx+ux+vx,cz+uz+vz,1,1],[cx-ux+vx,cz-uz+vz,0,1]]){
+    sPts.push(px,.0865,-pz);sUvs.push(u,v)
+   }
+   sIdx.push(base,base+1,base+2,base,base+2,base+3)
+  }
+  const sGeo=new T.BufferGeometry()
+  sGeo.setAttribute('position',new T.Float32BufferAttribute(sPts,3))
+  sGeo.setAttribute('uv',new T.Float32BufferAttribute(sUvs,2))
+  sGeo.setIndex(sIdx)
+  sGeo.computeVertexNormals()
+  const sMesh=new T.Mesh(sGeo,new T.MeshStandardMaterial({
+   map:matTex(m06ScuffDecalUrl,{srgb:true,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping}),
+   roughness:.58,
+   metalness:0,
+   transparent:true,
+   opacity:.75,
+   depthWrite:false,
+   polygonOffset:true,
+   polygonOffsetFactor:-1,
+   polygonOffsetUnits:-1
+  }))
+  sMesh.name='R1 · Dirt Angel pit scuff decals'
+  g.add(sMesh)
  }
  // Sweeping checkered racing arc on the floor
  for(let i=0;i<48;i++){
@@ -1576,39 +1652,152 @@ function radbug(g){
  // Grounded stepped canyon-rock terrace aligned to the crawler footprint (exact top at y = TOP = 0.48),
  // with a recessed 0.52 m child climb-on stair notch carved strictly inside the SW (-lz) flank (zero aisle protrusion!).
  const G=rig(CX,0,CZ,YAW,1)
- // Bottom tier (y = 0..0.28), notched at lx in [-0.26, +0.26], lz in [-0.91, -0.66] for the 0.18 m lower climb-on step
- G.K('box',0,.14,.125,2.30,.28,1.57,'#8e6a68')
- for(const sx of [-1,1])G.K('box',sx*.705,.14,-.785,.89,.28,.25,'#8e6a68')
- // Middle tier (y = 0.27..0.41), notched at lx in [-0.26, +0.26], lz in [-0.86, -0.46] for the 2-riser climb-on landing
- G.K('box',0,.34,.20,2.18,.14,1.32,'#a97b6e')
- for(const sx of [-1,1])G.K('box',sx*.675,.34,-.66,.83,.14,.40,'#a97b6e')
- // Top tier (y = 0.38..0.48, exact top = 0.48), notched cleanly between front & rear tyres so all 4 pods sit dead-flush
- G.K('box',0,.43,.175,2.08,.10,1.27,'#c18d74')
- for(const sx of [-1,1])G.K('box',sx*.65,.43,-.635,.78,.10,.35,'#c18d74')
- // Rugged faceted basalt boulders & stepped canyon rock crags (strictly clear of the SW -lz climb-on stair notch & aisles!).
- const boulders=[
-  [-1.02,.18,.68,.42,.22,.36,'#b0806c'],[1.00,.18,-.64,.40,.22,.34,'#c9957a'],
-  [-1.00,.16,-.68,.38,.20,.34,'#9a6c62'],[1.02,.16,.66,.40,.20,.36,'#a5766a'],
-  [0,.15,.92,.56,.18,.22,'#a97b6e'],                                          // SW mid-side boulder replaced by recessed climb-on step
-  [-.62,.20,.90,.34,.24,.24,'#d09a7e'],[.62,.20,.88,.36,.22,.24,'#b88670'],
-  [1.16,.14,.14,.26,.18,.34,'#c28f76'],[-1.16,.14,.12,.26,.18,.32,'#946560'],
-  [.72,.24,-.84,.24,.18,.18,'#cf9c80'],[-.72,.22,-.84,.24,.17,.18,'#a4746a'],
-  [1.06,.34,.42,.22,.14,.22,'#dca486'],[-1.06,.34,.44,.22,.14,.20,'#b98672']
- ]
- for(const [x,y,z,rx,ry,rz,c] of boulders)G.K('stone',x,y,z,rx,ry,rz,c)
+ // M05 Crawler Canyon: exposed stepped basalt terrace & companion crags in a dedicated UV-equipped BufferGeometry (1.2 m/repeat).
+ {
+  const bPts=[],bCols=[],bUvs=[],bIdx=[],R=1.2
+  const bQuad=(verts,uvs,col)=>{
+   const c=new T.Color(col),base=bPts.length/3
+   for(let i=0;i<4;i++){
+    bPts.push(verts[i][0],verts[i][1],-verts[i][2])
+    bCols.push(c.r,c.g,c.b)
+    bUvs.push(uvs[i][0],uvs[i][1])
+   }
+   bIdx.push(base,base+1,base+2,base,base+2,base+3)
+  }
+  const basaltBox=(cx,cy,cz,w,h,d,col)=>{
+   const x0=cx-w*.5,x1=cx+w*.5,y0=cy-h*.5,y1=cy+h*.5,z0=cz-d*.5,z1=cz+d*.5
+   // Top (+Y): U = localX / 1.2, V = localZ / 1.2
+   bQuad([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],[[x0/R,z0/R],[x1/R,z0/R],[x1/R,z1/R],[x0/R,z1/R]],col)
+   // Bottom (-Y): U = localX / 1.2, V = localZ / 1.2
+   bQuad([[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0]],[[x0/R,z1/R],[x1/R,z1/R],[x1/R,z0/R],[x0/R,z0/R]],col)
+   // Long faces (-lz / +lz): U = localX / 1.2, V = localY / 1.2
+   bQuad([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[[x0/R,y0/R],[x1/R,y0/R],[x1/R,y1/R],[x0/R,y1/R]],col)
+   bQuad([[x1,y0,z1],[x0,y0,z1],[x0,y1,z1],[x1,y1,z1]],[[x1/R,y0/R],[x0/R,y0/R],[x0/R,y1/R],[x1/R,y1/R]],col)
+   // End faces & step cheeks (+lx / -lx): U = localZ / 1.2, V = localY / 1.2
+   bQuad([[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],[[z0/R,y0/R],[z1/R,y0/R],[z1/R,y1/R],[z0/R,y1/R]],col)
+   bQuad([[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1]],[[z1/R,y0/R],[z0/R,y0/R],[z0/R,y1/R],[z1/R,y1/R]],col)
+  }
+  // Bottom tier (y = 0..0.28), notched at lx in [-0.26, +0.26], lz in [-0.91, -0.66] for the 0.18 m lower climb-on step
+  basaltBox(0,.14,.125,2.30,.28,1.57,'#dedae0')
+  for(const sx of [-1,1])basaltBox(sx*.705,.14,-.785,.89,.28,.25,'#dedae0')
+  // Middle tier (y = 0.27..0.41), notched at lx in [-0.26, +0.26], lz in [-0.86, -0.46] for the 2-riser climb-on landing
+  basaltBox(0,.34,.20,2.18,.14,1.32,'#eeebf0')
+  for(const sx of [-1,1])basaltBox(sx*.675,.34,-.66,.83,.14,.40,'#eeebf0')
+  // Top tier (y = 0.38..0.48, exact top = 0.48), notched cleanly between front & rear tyres so all 4 pods sit dead-flush
+  basaltBox(0,.43,.175,2.08,.10,1.27,'#ffffff')
+  for(const sx of [-1,1])basaltBox(sx*.65,.43,-.635,.78,.10,.35,'#ffffff')
+  // Rugged faceted basalt boulders & stepped canyon rock crags (strictly clear of the SW -lz climb-on stair notch & aisles!).
+  const ico=new T.IcosahedronGeometry(1,0),icoPos=ico.getAttribute('position')
+  const va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),fn=new T.Vector3()
+  const basaltStone=(cx,cy,cz,rx,ry,rz,col)=>{
+   const c=new T.Color(col)
+   for(let i=0;i<icoPos.count;i+=3){
+    va.set(cx+icoPos.getX(i)*rx,cy+icoPos.getY(i)*ry,-cz+icoPos.getZ(i)*rz)
+    vb.set(cx+icoPos.getX(i+1)*rx,cy+icoPos.getY(i+1)*ry,-cz+icoPos.getZ(i+1)*rz)
+    vc.set(cx+icoPos.getX(i+2)*rx,cy+icoPos.getY(i+2)*ry,-cz+icoPos.getZ(i+2)*rz)
+    e1.subVectors(vb,va);e2.subVectors(vc,va);fn.crossVectors(e1,e2)
+    const ax=Math.abs(fn.x),ay=Math.abs(fn.y),az=Math.abs(fn.z),base=bPts.length/3
+    for(const v of [va,vb,vc]){
+     bPts.push(v.x,v.y,v.z);bCols.push(c.r,c.g,c.b)
+     if(ay>=ax&&ay>=az)bUvs.push(v.x/R,-v.z/R)
+     else if(az>=ax)bUvs.push(v.x/R,v.y/R)
+     else bUvs.push(-v.z/R,v.y/R)
+    }
+    bIdx.push(base,base+1,base+2)
+   }
+  }
+  const boulders=[
+   [-1.02,.18,.68,.42,.22,.36,'#eae6ec'],[1.00,.18,-.64,.40,.22,.34,'#f5f2f7'],
+   [-1.00,.16,-.68,.38,.20,.34,'#e0dce3'],[1.02,.16,.66,.40,.20,.36,'#e5e1e8'],
+   [0,.15,.92,.56,.18,.22,'#e9e5eb'],                                          // SW mid-side boulder replaced by recessed climb-on step
+   [-.62,.20,.90,.34,.24,.24,'#f8f5fa'],[.62,.20,.88,.36,.22,.24,'#eeeaf0'],
+   [1.16,.14,.14,.26,.18,.34,'#f2eef4'],[-1.16,.14,.12,.26,.18,.32,'#dcd8e0'],
+   [.72,.24,-.84,.24,.18,.18,'#f7f4f9'],[-.72,.22,-.84,.24,.17,.18,'#e5e1e8'],
+   [1.06,.34,.42,.22,.14,.22,'#fbf9fc'],[-1.06,.34,.44,.22,.14,.20,'#efeaf1']
+  ]
+  for(const [x,y,z,rx,ry,rz,c] of boulders)basaltStone(x,y,z,rx,ry,rz,c)
+  // Faceted central basalt rock-crest spine on the top deck (low y <= TOP + 0.11, keeping 0.69 m belly daylight!)
+  for(const [rx,rz,sw,sh,sd] of [[-.32,0,.38,.10,.30],[.02,.06,.44,.11,.34],[.36,-.02,.36,.09,.28]]){
+   basaltStone(rx,TOP+sh*.52,rz,sw*.55,sh*.65,sd*.55,'#e4e0e8')
+  }
+  ico.dispose()
+  const bGeo=new T.BufferGeometry()
+  bGeo.setAttribute('position',new T.Float32BufferAttribute(bPts,3))
+  bGeo.setAttribute('color',new T.Float32BufferAttribute(bCols,3))
+  bGeo.setAttribute('uv',new T.Float32BufferAttribute(bUvs,2))
+  bGeo.setIndex(bIdx)
+  bGeo.computeVertexNormals()
+  const bMesh=new T.Mesh(bGeo,new T.MeshStandardMaterial({
+   map:matTex(m05BasaltBaseUrl,{srgb:true}),
+   normalMap:matTex(m05BasaltNormUrl,{srgb:false}),
+   normalScale:new T.Vector2(.75,.75),
+   roughness:.83,
+   metalness:0,
+   vertexColors:true
+  }))
+  bMesh.position.copy(V(CX,0,CZ))
+  bMesh.rotation.y=YAW
+  bMesh.name='Radbug · M05 canyon basalt terrace'
+  g.add(bMesh)
+ }
  // Recessed 2-riser child climb-on step & grab-rail landing (SW -lz flank, strictly inside lz >= -0.91 terrace edge):
  // Step 1: h = 0.18 m (w = 0.52 m, d = 0.25 m); Step 2: h = 0.34 m (+0.16 m riser, d = 0.24 m) -> +0.14 m onto 0.48 m terrace deck
  G.K('box',0,.09,-.785,.52,.18,.25,'#252332')                                 // step 1 dark basalt-steel riser block
  G.K('box',0,.183,-.785,.50,.012,.23,'#171620')                               // step 1 non-slip rubber tread
  G.K('box',0,.186,-.90,.52,.018,.026,LIME)                                    // step 1 bright lime bullnose front edge
  G.K('box',0,.164,-.906,.48,.014,.012,LIME,true)                              // step 1 lit under-nosing guide strip
- for(let i=0;i<3;i++)G.K('box',0,.190,-.855+i*.065,.44,.008,.022,i===1?OR:LIME) // step 1 high-contrast non-slip grip stripes
+ for(const i of [0,2])G.K('box',0,.190,-.855+i*.065,.44,.008,.022,LIME)       // step 1 outer lime non-slip grip stripes
  G.K('box',0,.17,-.57,.52,.34,.22,'#252332')                                  // step 2 riser block
  G.K('box',0,.343,-.57,.50,.012,.22,'#171620')                                // step 2 non-slip rubber tread
  G.K('box',0,.346,-.67,.52,.018,.026,LIME)                                    // step 2 bright lime bullnose front edge
  G.K('box',0,.324,-.676,.48,.014,.012,LIME,true)                              // step 2 lit under-nosing guide strip
- for(let i=0;i<3;i++)G.K('box',0,.350,-.625+i*.055,.44,.008,.022,i===1?OR:LIME) // step 2 high-contrast non-slip grip stripes
+ for(const i of [0,2])G.K('box',0,.350,-.625+i*.055,.44,.008,.022,LIME)       // step 2 outer lime non-slip grip stripes
  G.K('box',0,.485,-.42,.48,.012,.14,'#171620');G.K('box',0,.488,-.46,.50,.016,.024,LIME) // top deck landing threshold pad
+ // Optional M05 scuffed safety-orange climb-on tread-edge trim strips (0.52 m horizontal repeat, V clamped 0..1, zero logos).
+ {
+  const trPts=[],trUvs=[],trIdx=[],TR=.52
+  const trQuad=(verts,uvs)=>{
+   const base=trPts.length/3
+   for(let i=0;i<4;i++){trPts.push(verts[i][0],verts[i][1],-verts[i][2]);trUvs.push(uvs[i][0],uvs[i][1])}
+   trIdx.push(base,base+1,base+2,base,base+2,base+3)
+  }
+  const trBox=(cx,cy,cz,w,h,d,frontMode=true)=>{
+   const x0=cx-w*.5,x1=cx+w*.5,y0=cy-h*.5,y1=cy+h*.5,z0=cz-d*.5,z1=cz+d*.5
+   const u0=(x0+.26)/TR,u1=(x1+.26)/TR
+   if(frontMode){
+    trQuad([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[[u0,0],[u1,0],[u1,1],[u0,1]])
+    trQuad([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],[[u0,.94],[u1,.94],[u1,1],[u0,1]])
+    trQuad([[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0]],[[u0,0],[u1,0],[u1,.06],[u0,.06]])
+   }else{
+    trQuad([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],[[u0,0],[u1,0],[u1,1],[u0,1]])
+    trQuad([[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[[u0,0],[u1,0],[u1,.08],[u0,.08]])
+    trQuad([[x1,y0,z1],[x0,y0,z1],[x0,y1,z1],[x1,y1,z1]],[[u1,.92],[u0,.92],[u0,1],[u1,1]])
+   }
+   trQuad([[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],[[u1-.01,0],[u1,0],[u1,1],[u1-.01,1]])
+   trQuad([[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1]],[[u0,0],[u0+.01,0],[u0+.01,1],[u0,1]])
+  }
+  trBox(0,.130,-.912,.518,.042,.004,true)                                      // step 1 riser orange edge trim
+  trBox(0,.290,-.682,.518,.042,.004,true)                                      // step 2 riser orange edge trim
+  trBox(0,.445,-.462,.498,.042,.004,true)                                      // top deck landing threshold orange edge trim
+  trBox(0,.190,-.790,.44,.008,.022,false)                                      // step 1 center orange non-slip grip stripe
+  trBox(0,.350,-.570,.44,.008,.022,false)                                      // step 2 center orange non-slip grip stripe
+  const trGeo=new T.BufferGeometry()
+  trGeo.setAttribute('position',new T.Float32BufferAttribute(trPts,3))
+  trGeo.setAttribute('uv',new T.Float32BufferAttribute(trUvs,2))
+  trGeo.setIndex(trIdx)
+  trGeo.computeVertexNormals()
+  const trMesh=new T.Mesh(trGeo,new T.MeshStandardMaterial({
+   map:matTex(m05TrimBaseUrl,{srgb:true,wrapS:T.RepeatWrapping,wrapT:T.ClampToEdgeWrapping}),
+   normalMap:matTex(m05TrimNormUrl,{srgb:false,wrapS:T.RepeatWrapping,wrapT:T.ClampToEdgeWrapping}),
+   normalScale:new T.Vector2(.65,.65),
+   roughness:.62,
+   metalness:.12
+  }))
+  trMesh.position.copy(V(CX,0,CZ))
+  trMesh.rotation.y=YAW
+  trMesh.name='Radbug · M05 climb-on tread trim'
+  g.add(trMesh)
+ }
  // Low child-height twin grab-rail handhold loops flanking the step cheeks (y = 0.76..0.90 m, strictly inside lz >= -0.88)
  for(const sx of [-1,1]){
   G.K('post',sx*.25,.20,-.84,.045,.04,.045,GUN)
@@ -1646,9 +1835,7 @@ function radbug(g){
   K('box',cx,.022,0,.11,.044,1.46,GUN);K('box',cx,.046,0,.07,.012,1.38,'#4f5466')
  }
  K('box',0,.022,.165,.12,.044,1.17,GUN)                                       // center cross-tie stops cleanly behind step landing
- for(const [rx,rz,sw,sh,sd] of [[-.32,0,.38,.10,.30],[.02,.06,.44,.11,.34],[.36,-.02,.36,.09,.28]]){
-  K('stone',rx,sh*.52,rz,sw*.55,sh*.65,sd*.55,'#7a5256')
- }
+ // Central basalt rock-crest spine stones are batched into 'Radbug · M05 canyon basalt terrace' above.
  // 8 angled faceted wedge wheel-chock pockets (fore & aft of every tyre, hugging R = 0.38 tread cleanly without clipping)
  const chock=(lx,lz,dir)=>{
   const cx=lx+dir*.28, ry=dir>0?0:PI

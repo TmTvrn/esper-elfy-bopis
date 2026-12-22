@@ -1,0 +1,595 @@
+{
+  "id": "L00",
+  "name": "4K Basalt Paving, Curb Border & Brass/Teal Rail Material Pack",
+  "attribution": {
+    "diffuse_source": "Local Astra \u2014 origin/astra/local-materials @ 45d8defa78acd9fbb75a758ff04122dc1965a4ae (4096x4096 AI Studio master sheet, padded 32px islands)",
+    "derived_maps_and_runtime_exports": "Cloud Neon \u2014 padded-first height, OpenGL +Y tangent normal, calibrated linear roughness, wrap-aware mip-clean runtime exports"
+  },
+  "sampler_contract": {
+    "flipY": true,
+    "row_0": "north (+V increasing upward in UV space)",
+    "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G north / +V, +B up / +Z); derived on 32px padded islands before gutter strip, re-normalized after downsampling",
+    "color_spaces": {
+      "base": "SRGBColorSpace",
+      "normal": "NoColorSpace (linear)",
+      "roughness": "NoColorSpace (linear)",
+      "height": "NoColorSpace (linear master archive only)"
+    },
+    "padding_stripped_px": 32,
+    "anisotropy_recommended": 4
+  },
+  "islands": {
+    "paving": {
+      "physical_metres": [
+        2.0,
+        2.0
+      ],
+      "uv_formula": [
+        "worldX / 2.0",
+        "-worldZ / 2.0"
+      ],
+      "wrap": [
+        "repeat",
+        "repeat"
+      ],
+      "master_px": [
+        2048,
+        2048
+      ],
+      "runtime_px": [
+        512,
+        512
+      ],
+      "stats": {
+        "roughness_mean": 0.82,
+        "roughness_crown_p10_p50_p90": [
+          0.7758,
+          0.7764,
+          0.7775
+        ],
+        "roughness_mortar_p10_p50_p90": [
+          0.9411,
+          0.9552,
+          0.9563
+        ],
+        "teal_fleck_pct": 1.107,
+        "joint_mortar_pct": 16.42,
+        "normal_nz_min_mean": [
+          0.9156,
+          0.9912
+        ],
+        "mean_srgb": [
+          0.4388,
+          0.4044,
+          0.4679
+        ]
+      },
+      "seam_rms": {
+        "master_2048_base": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "master_2048_height": {
+          "lr_rms": 2.8e-05,
+          "tb_rms": 0.003795
+        },
+        "master_2048_normal": {
+          "lr_rms": 0.0009,
+          "tb_rms": 0.003426
+        },
+        "master_2048_roughness": {
+          "lr_rms": 7e-06,
+          "tb_rms": 0.000828
+        },
+        "runtime_512_base_mips": {
+          "512x512": {
+            "lr_rms": 0.000245,
+            "tb_rms": 0.000262
+          },
+          "256x256": {
+            "lr_rms": 0.000688,
+            "tb_rms": 0.001369
+          },
+          "128x128": {
+            "lr_rms": 0.00202,
+            "tb_rms": 0.00525
+          },
+          "64x64": {
+            "lr_rms": 0.007361,
+            "tb_rms": 0.019768
+          }
+        },
+        "runtime_512_normal_mips": {
+          "512x512": {
+            "lr_rms": 0.003247,
+            "tb_rms": 0.012337
+          },
+          "256x256": {
+            "lr_rms": 0.005795,
+            "tb_rms": 0.016835
+          },
+          "128x128": {
+            "lr_rms": 0.005582,
+            "tb_rms": 0.017822
+          },
+          "64x64": {
+            "lr_rms": 0.006822,
+            "tb_rms": 0.022898
+          }
+        },
+        "runtime_512_roughness_mips": {
+          "512x512": {
+            "lr_rms": 3.4e-05,
+            "tb_rms": 0.003306
+          },
+          "256x256": {
+            "lr_rms": 0.000254,
+            "tb_rms": 0.006679
+          },
+          "128x128": {
+            "lr_rms": 0.001529,
+            "tb_rms": 0.013733
+          },
+          "64x64": {
+            "lr_rms": 0.007232,
+            "tb_rms": 0.027364
+          }
+        }
+      },
+      "files": {
+        "masters": {
+          "height_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-paving-height-2k.png",
+            "px": [
+              2048,
+              2048
+            ],
+            "bytes": 584109
+          },
+          "normal_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-paving-normal-2k.png",
+            "px": [
+              2048,
+              2048
+            ],
+            "bytes": 1501151
+          },
+          "roughness_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-paving-roughness-2k.png",
+            "px": [
+              2048,
+              2048
+            ],
+            "bytes": 305961
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-paving-base-512.webp",
+            "px": [
+              512,
+              512
+            ],
+            "bytes": 29224,
+            "gpu_rgba_mip_kib": 1365.3
+          },
+          "normal_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-paving-normal-512.webp",
+            "px": [
+              512,
+              512
+            ],
+            "bytes": 20492,
+            "gpu_rgba_mip_kib": 1365.3
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-paving-normal-512.png",
+            "px": [
+              512,
+              512
+            ],
+            "bytes": 210779,
+            "gpu_rgba_mip_kib": 1365.3
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-paving-roughness-512.webp",
+            "px": [
+              512,
+              512
+            ],
+            "bytes": 8338,
+            "gpu_rgba_mip_kib": 1365.3
+          }
+        }
+      }
+    },
+    "border": {
+      "physical_metres": [
+        2.0,
+        0.25
+      ],
+      "uv_formula": [
+        "arcMetres / 2.0",
+        "inwardMetres / 0.25"
+      ],
+      "wrap": [
+        "repeat",
+        "clamp"
+      ],
+      "master_px": [
+        2048,
+        256
+      ],
+      "runtime_px": [
+        512,
+        64
+      ],
+      "stats": {
+        "roughness_mean": 0.81,
+        "roughness_crown_p10_p50_p90": [
+          0.7713,
+          0.7719,
+          0.774
+        ],
+        "roughness_joint_p10_p50_p90": [
+          0.9407,
+          0.9418,
+          0.9419
+        ],
+        "teal_fleck_pct": 0.569,
+        "normal_nz_min_mean": [
+          0.9406,
+          0.9913
+        ],
+        "mean_srgb": [
+          0.4322,
+          0.4008,
+          0.4541
+        ]
+      },
+      "seam_rms": {
+        "master_2048x256_base": {
+          "lr_rms": 0.0
+        },
+        "master_2048x256_height": {
+          "lr_rms": 1.7e-05
+        },
+        "master_2048x256_normal": {
+          "lr_rms": 0.00023
+        },
+        "master_2048x256_roughness": {
+          "lr_rms": 4e-06
+        },
+        "runtime_512x64_base_mips": {
+          "512x64": {
+            "lr_rms": 0.000273
+          },
+          "256x32": {
+            "lr_rms": 0.000565
+          },
+          "128x16": {
+            "lr_rms": 0.001126
+          },
+          "64x8": {
+            "lr_rms": 0.005098
+          }
+        },
+        "runtime_512x64_normal_mips": {
+          "512x64": {
+            "lr_rms": 0.000864
+          },
+          "256x32": {
+            "lr_rms": 0.000857
+          },
+          "128x16": {
+            "lr_rms": 0.000308
+          },
+          "64x8": {
+            "lr_rms": 0.000774
+          }
+        },
+        "runtime_512x64_roughness_mips": {
+          "512x64": {
+            "lr_rms": 1.8e-05
+          },
+          "256x32": {
+            "lr_rms": 4.5e-05
+          },
+          "128x16": {
+            "lr_rms": 0.000136
+          },
+          "64x8": {
+            "lr_rms": 0.000548
+          }
+        }
+      },
+      "files": {
+        "masters": {
+          "height_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-border-height-2k.png",
+            "px": [
+              2048,
+              256
+            ],
+            "bytes": 47031
+          },
+          "normal_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-border-normal-2k.png",
+            "px": [
+              2048,
+              256
+            ],
+            "bytes": 122116
+          },
+          "roughness_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-border-roughness-2k.png",
+            "px": [
+              2048,
+              256
+            ],
+            "bytes": 20341
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-border-base-512x64.webp",
+            "px": [
+              512,
+              64
+            ],
+            "bytes": 2420,
+            "gpu_rgba_mip_kib": 170.7
+          },
+          "normal_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-border-normal-512x64.webp",
+            "px": [
+              512,
+              64
+            ],
+            "bytes": 1884,
+            "gpu_rgba_mip_kib": 170.7
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-border-normal-512x64.png",
+            "px": [
+              512,
+              64
+            ],
+            "bytes": 18876,
+            "gpu_rgba_mip_kib": 170.7
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-border-roughness-512x64.webp",
+            "px": [
+              512,
+              64
+            ],
+            "bytes": 662,
+            "gpu_rgba_mip_kib": 170.7
+          }
+        }
+      }
+    },
+    "rail": {
+      "physical_metres": [
+        2.0,
+        0.125
+      ],
+      "uv_formula": [
+        "arcMetres / 2.0",
+        "upMetres / 0.125"
+      ],
+      "wrap": [
+        "repeat",
+        "clamp"
+      ],
+      "master_px": [
+        2048,
+        128
+      ],
+      "runtime_px": [
+        512,
+        32
+      ],
+      "stats": {
+        "roughness_mean": 0.6243,
+        "roughness_brass_p10_p50_p90": [
+          0.4237,
+          0.4417,
+          0.5068
+        ],
+        "roughness_teal_p10_p50_p90": [
+          0.64,
+          0.6455,
+          0.7424
+        ],
+        "roughness_groove_p50": 0.8601,
+        "normal_nz_min_mean": [
+          0.7324,
+          0.9795
+        ],
+        "mean_srgb": [
+          0.3959,
+          0.3934,
+          0.3591
+        ]
+      },
+      "seam_rms": {
+        "master_2048x128_base": {
+          "lr_rms": 0.0
+        },
+        "master_2048x128_height": {
+          "lr_rms": 5e-06
+        },
+        "master_2048x128_normal": {
+          "lr_rms": 1.9e-05
+        },
+        "master_2048x128_roughness": {
+          "lr_rms": 2.1e-05
+        },
+        "runtime_512x32_base_mips": {
+          "512x32": {
+            "lr_rms": 0.000223
+          },
+          "256x16": {
+            "lr_rms": 0.00074
+          },
+          "128x8": {
+            "lr_rms": 0.000853
+          },
+          "64x4": {
+            "lr_rms": 0.001686
+          }
+        },
+        "runtime_512x32_normal_mips": {
+          "512x32": {
+            "lr_rms": 4.8e-05
+          },
+          "256x16": {
+            "lr_rms": 4.3e-05
+          },
+          "128x8": {
+            "lr_rms": 2.6e-05
+          },
+          "64x4": {
+            "lr_rms": 0.000128
+          }
+        },
+        "runtime_512x32_roughness_mips": {
+          "512x32": {
+            "lr_rms": 0.00048
+          },
+          "256x16": {
+            "lr_rms": 0.001466
+          },
+          "128x8": {
+            "lr_rms": 0.001364
+          },
+          "64x4": {
+            "lr_rms": 0.004922
+          }
+        }
+      },
+      "files": {
+        "masters": {
+          "height_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-rail-height-2k.png",
+            "px": [
+              2048,
+              128
+            ],
+            "bytes": 17258
+          },
+          "normal_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-rail-normal-2k.png",
+            "px": [
+              2048,
+              128
+            ],
+            "bytes": 51127
+          },
+          "roughness_2k": {
+            "path": "art-source/materials/neon/l00-paving-4k/l00-rail-roughness-2k.png",
+            "px": [
+              2048,
+              128
+            ],
+            "bytes": 36786
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-rail-base-512x32.webp",
+            "px": [
+              512,
+              32
+            ],
+            "bytes": 1244,
+            "gpu_rgba_mip_kib": 85.3
+          },
+          "normal_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-rail-normal-512x32.webp",
+            "px": [
+              512,
+              32
+            ],
+            "bytes": 626,
+            "gpu_rgba_mip_kib": 85.3
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-rail-normal-512x32.png",
+            "px": [
+              512,
+              32
+            ],
+            "bytes": 8062,
+            "gpu_rgba_mip_kib": 85.3
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/l00-paving-4k/l00-rail-roughness-512x32.webp",
+            "px": [
+              512,
+              32
+            ],
+            "bytes": 872,
+            "gpu_rgba_mip_kib": 85.3
+          }
+        }
+      }
+    }
+  },
+  "proof_boards": {
+    "maps_proof": "art-source/materials/neon/l00-paving-4k/l00_maps_proof.jpg",
+    "webgl_lit_ab": "art-source/materials/neon/l00-paving-4k/l00_webgl_lit_ab.jpg"
+  },
+  "webgl_validation": {
+    "renderer": "Three.js headless Chrome (SwiftShader) matching viewer.mjs Day & Night rigs, anisotropy=4, mipmaps=true",
+    "webgl_errors": 0,
+    "raking_normal_check": {
+      "north_vs_south_rms_diff": 0.0911,
+      "north_vs_south_max_abs": 0.4235,
+      "north_mean_luma": 0.1791,
+      "south_mean_luma": 0.1762
+    },
+    "normal_webp_vs_png_rms": {
+      "paving_webp_vs_png_rms": 0.00799,
+      "border_webp_vs_png_rms": 0.00677,
+      "rail_webp_vs_png_rms": 0.02498
+    },
+    "frame_timing_30f_distant_ms": {
+      "p00_d": {
+        "avg_ms": 38.79,
+        "p50_ms": 37.6,
+        "p95_ms": 57.5,
+        "calls": 11,
+        "triangles": 1712,
+        "textures": 13
+      },
+      "l00_c": {
+        "avg_ms": 39.34,
+        "p50_ms": 37.3,
+        "p95_ms": 52.1,
+        "calls": 11,
+        "triangles": 1712,
+        "textures": 13
+      },
+      "l00_d": {
+        "avg_ms": 57.61,
+        "p50_ms": 59.1,
+        "p95_ms": 81.3,
+        "calls": 11,
+        "triangles": 1712,
+        "textures": 13
+      }
+    },
+    "gpu_vram_rgba8_mip_kib": {
+      "p00_mode_d_3maps_kib": 4096.0,
+      "l00_mode_c_6maps_kib": 3242.7,
+      "l00_mode_d_9maps_kib": 4864.0
+    },
+    "disk_bytes_summary": {
+      "l00_all_webp_total_bytes": 65762,
+      "l00_png_norm_total_bytes": 280477
+    }
+  }
+}

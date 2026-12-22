@@ -1,5 +1,29 @@
 import * as THREE from 'three'
 import {placeCast} from './park-cast.mjs'
+import m01SteelBaseUrl from './materials/m01-goo-sluice/m01-sluice-steel-base-512.webp?inline'
+import m01SteelRoughUrl from './materials/m01-goo-sluice/m01-sluice-steel-roughness-512.webp?inline'
+import m01SteelNormUrl from './materials/m01-goo-sluice/m01-sluice-steel-normal-gl-512.png?inline'
+import m01DecalsUrl from './materials/m01-goo-sluice/m01-sluice-decals-1024.webp?inline'
+import m02VelvetBaseUrl from './materials/m02-grin-theatre/m02-devoura-velvet-base-512.webp?inline'
+import m02VelvetNormUrl from './materials/m02-grin-theatre/m02-devoura-velvet-normal-gl-512.png?inline'
+import m02BraidBaseUrl from './materials/m02-grin-theatre/m02-devoura-braid-base-256x64.webp?inline'
+import m02BraidNormUrl from './materials/m02-grin-theatre/m02-devoura-braid-normal-gl-256x64.png?inline'
+
+// Shared cached texture loader for inlined PBR maps; notifies the viewer to redraw on decode.
+let texLoader
+const texCache = new Map()
+function loadTex(url, {srgb = false, wrapS = THREE.RepeatWrapping, wrapT = THREE.RepeatWrapping, anisotropy = 4} = {}) {
+  const key = `${url}|${+srgb}|${wrapS}|${wrapT}|${anisotropy}`
+  if (texCache.has(key)) return texCache.get(key)
+  if (!texLoader) texLoader = new THREE.TextureLoader()
+  const t = texLoader.load(url, () => globalThis.study?.draw?.())
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace
+  t.wrapS = wrapS
+  t.wrapT = wrapT
+  t.anisotropy = anisotropy
+  texCache.set(key, t)
+  return t
+}
 
 // Local metres. The south wall is z=0. The viewer maps plan north into world space.
 const pi = Math.PI
@@ -69,6 +93,9 @@ export function theatre(group) {
 
   // One indexed skin for the velvet, carved mask, collar and enamel.
   const positions=[], colours=[], indices=[]
+  // Isolated buffers for M02 draped velvet wings (+1 draw) and woven brass braid trim (+1 draw).
+  const velvetPos=[], velvetCol=[], velvetUv=[], velvetIdx=[]
+  const braidPos=[], braidUv=[], braidIdx=[]
   function sculpt(cols,rows,sample){
     const start=positions.length/3
     for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
@@ -401,11 +428,66 @@ export function theatre(group) {
       return [point((1-u)*5.08*Math.sin(a)+u*x,
         (1-u)*(.62+5.19*Math.cos(a))+u*y-sag*bow,z),ridge,fluting]
     }
-    sculpt(20,60,(u,v)=>{
-      const [p,ridge,fluting]=cloth(u,v)
-      const light=Math.max(0,Math.min(1,.41+.41*ridge+.17*fluting+.14*Math.cos(6*pi*u)))
-      return [p,new THREE.Color(0x310819).lerp(new THREE.Color(0xd82849),light**1.7)]
-    })
+    {
+      const cols = 20, rows = 60
+      const start = velvetPos.length / 3
+      const grid = Array.from({length: rows + 1}, (_, j) =>
+        Array.from({length: cols + 1}, (_, i) => cloth(i / cols, j / rows))
+      )
+      // Cumulative physical arc lengths: +U along fold rows from jaw to outer seam (1.0 m repeat),
+      // +V down cloth from wrist/top to hem (1.0 m repeat).
+      const uDist = Array.from({length: rows + 1}, () => new Float32Array(cols + 1))
+      const vDist = Array.from({length: rows + 1}, () => new Float32Array(cols + 1))
+      for (let j = 0; j <= rows; j++) {
+        for (let i = 0; i <= cols; i++) {
+          const p = grid[j][i][0]
+          if (i > 0) {
+            const q = grid[j][i - 1][0]
+            uDist[j][i] = uDist[j][i - 1] + Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])
+          }
+          if (j > 0) {
+            const q = grid[j - 1][i][0]
+            vDist[j][i] = vDist[j - 1][i] + Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])
+          }
+        }
+      }
+      for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
+        const [p, ridge, fluting] = grid[j][i]
+        const u = i / cols
+        const light = Math.max(0, Math.min(1, .41 + .41 * ridge + .17 * fluting + .14 * Math.cos(6 * pi * u)))
+        // Neutral-to-warm fold shading multiplier so black-cherry damask albedo is not double-darkened.
+        const shade = .24 + 1.20 * light ** 1.5
+        velvetPos.push(...p)
+        velvetCol.push(shade * (.98 + .02 * light), shade * (.90 + .08 * light), shade * (.93 + .05 * light))
+        velvetUv.push(uDist[j][i], vDist[j][i])
+        if (i && j) {
+          const n = start + j * (cols + 1) + i
+          velvetIdx.push(n - cols - 2, n - cols - 1, n, n, n - 1, n - cols - 2)
+        }
+      }
+      // Woven antique-brass bullion braid strips hugging the velvet inside the top and bottom rolled borders.
+      const addBraidStrip = (jA, jB, tTop, tBot, dz) => {
+        const bStart = braidPos.length / 3
+        let arc = 0, prevMid = null
+        for (let i = 0; i <= cols; i++) {
+          const a = grid[jA][i][0], b = grid[jB][i][0]
+          const pTop = [a[0] + (b[0] - a[0]) * tTop, a[1] + (b[1] - a[1]) * tTop, a[2] + (b[2] - a[2]) * tTop + dz]
+          const pBot = [a[0] + (b[0] - a[0]) * tBot, a[1] + (b[1] - a[1]) * tBot, a[2] + (b[2] - a[2]) * tBot + dz]
+          const mid = [(pTop[0] + pBot[0]) * .5, (pTop[1] + pBot[1]) * .5, (pTop[2] + pBot[2]) * .5]
+          if (prevMid) arc += Math.hypot(mid[0] - prevMid[0], mid[1] - prevMid[1], mid[2] - prevMid[2])
+          prevMid = mid
+          const uRep = arc / 0.25
+          braidPos.push(...pTop, ...pBot)
+          braidUv.push(uRep, 1, uRep, 0)
+          if (i > 0) {
+            const n = bStart + i * 2
+            braidIdx.push(n - 2, n, n + 1, n + 1, n - 1, n - 2)
+          }
+        }
+      }
+      addBraidStrip(0, 1, .35, .95, -.018)
+      addBraidStrip(rows - 2, rows - 1, .35, .98, -.018)
+    }
     const border=(v,dz)=>Array.from({length:21},(_,i)=>{
       const [x,y,z]=cloth(i/20,v)[0]
       return [x,y,z+dz]
@@ -566,6 +648,43 @@ export function theatre(group) {
   const devoura=new THREE.Mesh(skin,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}))
   devoura.name='Devoura • velvet, enamel and mask'
   group.add(devoura)
+
+  const velvetGeo = new THREE.BufferGeometry()
+  velvetGeo.setAttribute('position', new THREE.Float32BufferAttribute(velvetPos, 3))
+  velvetGeo.setAttribute('color', new THREE.Float32BufferAttribute(velvetCol, 3))
+  velvetGeo.setAttribute('uv', new THREE.Float32BufferAttribute(velvetUv, 2))
+  velvetGeo.setIndex(velvetIdx)
+  velvetGeo.computeVertexNormals()
+  const velvetWings = new THREE.Mesh(velvetGeo, new THREE.MeshStandardMaterial({
+    map: loadTex(m02VelvetBaseUrl, {srgb: true, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+    normalMap: loadTex(m02VelvetNormUrl, {srgb: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+    normalScale: new THREE.Vector2(0.55, 0.55),
+    roughness: 0.90,
+    metalness: 0.0,
+    vertexColors: true,
+    side: THREE.DoubleSide
+  }))
+  velvetWings.name = 'Devoura • velvet damask wings'
+  group.add(velvetWings)
+
+  const braidGeo = new THREE.BufferGeometry()
+  braidGeo.setAttribute('position', new THREE.Float32BufferAttribute(braidPos, 3))
+  braidGeo.setAttribute('uv', new THREE.Float32BufferAttribute(braidUv, 2))
+  braidGeo.setIndex(braidIdx)
+  braidGeo.computeVertexNormals()
+  const brassBraid = new THREE.Mesh(braidGeo, new THREE.MeshStandardMaterial({
+    map: loadTex(m02BraidBaseUrl, {srgb: true, wrapS: THREE.RepeatWrapping, wrapT: THREE.ClampToEdgeWrapping}),
+    normalMap: loadTex(m02BraidNormUrl, {srgb: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.ClampToEdgeWrapping}),
+    normalScale: new THREE.Vector2(0.65, 0.65),
+    roughness: 0.48,
+    metalness: 0.28,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1
+  }))
+  brassBraid.name = 'Devoura • woven brass braid'
+  group.add(brassBraid)
   // Concealed overhead pin-spot canister tucked inside the upper mouth apex, aimed down at Mab's turntable.
   rod(iron, [centre,6.08,16.12], [centre,5.94,16.06], .045)
   rod(steel, [centre,5.96,16.06], [centre,5.74,16.04], .14, .16)
@@ -901,8 +1020,48 @@ export function sluice(group) {
   }
   box(teal,[0,10.68,10],5.9,.21,16)
   box(iron,[0,.012,10],3.55,.024,16)
-  for(let i=0;i<96;i++) box(teal,[0,.029,2.08+i/6],3.5,.011,.092)
-  for(let i=-7;i<=7;i++) box(teal,[i*.24,.035,10],.042,.009,16)
+  // M01 weathered petrol-blue steel PBR grating slats & top ribs (+1 draw call, planar 2 m repeat).
+  {
+    const gPos = [], gNorm = [], gUv = [], gIdx = []
+    const addSteelBox = (cx, cy, cz, sx, sy, sz) => {
+      const g = new THREE.BoxGeometry(sx, sy, sz)
+      g.translate(cx, cy, cz)
+      const pos = g.attributes.position
+      const norm = g.attributes.normal
+      const offset = gPos.length / 3
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i)
+        const nx = norm.getX(i), ny = norm.getY(i)
+        gPos.push(x, y, z)
+        gNorm.push(nx, ny, norm.getZ(i))
+        // Horizontal top/bottom faces: exact planar U = localX / 2.0, V = localZ / 2.0 (2 m repeat).
+        // Vertical rib edges: non-degenerate planar projection along the rib's long axis + height.
+        if (Math.abs(ny) > 0.5) gUv.push(x / 2.0, z / 2.0)
+        else if (Math.abs(nx) > 0.5) gUv.push(z / 2.0, y / 2.0)
+        else gUv.push(x / 2.0, y / 2.0)
+      }
+      for (const idx of g.index.array) gIdx.push(offset + idx)
+      g.dispose()
+    }
+    for (let i = 0; i < 96; i++) addSteelBox(0, .029, 2.08 + i / 6, 3.5, .011, .092)
+    for (let i = -7; i <= 7; i++) addSteelBox(i * .24, .035, 10, .042, .009, 16)
+    const grateGeo = new THREE.BufferGeometry()
+    grateGeo.setAttribute('position', new THREE.Float32BufferAttribute(gPos, 3))
+    grateGeo.setAttribute('normal', new THREE.Float32BufferAttribute(gNorm, 3))
+    grateGeo.setAttribute('uv', new THREE.Float32BufferAttribute(gUv, 2))
+    grateGeo.setIndex(gIdx)
+    const grateMesh = new THREE.Mesh(grateGeo, new THREE.MeshStandardMaterial({
+      map: loadTex(m01SteelBaseUrl, {srgb: true, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+      roughnessMap: loadTex(m01SteelRoughUrl, {srgb: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+      normalMap: loadTex(m01SteelNormUrl, {srgb: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+      normalScale: new THREE.Vector2(0.65, 0.65),
+      roughness: 1.0,
+      metalness: 0.18,
+      side: THREE.DoubleSide
+    }))
+    grateMesh.name = 'Sluice • weathered steel grating'
+    group.add(grateMesh)
+  }
 
   // Pipe ribs tighten from 4.64 m pitch to 1.35 m. Their ends turn into the side mains.
   const ribs = [2.53,7.17,9.9,12.65,14.75,16.25,17.6]
@@ -973,6 +1132,76 @@ export function sluice(group) {
     for (const dz of [.82,.98]) box(iron,[-2.055,.34,z+dz],.047,.37,.033)
     rod(copper,[-2.73,.47,z+.22],[-2.15,.47,z+.22],.43)
     rod(iron,[-2.19,.47,z+.22],[-2.115,.47,z+.22],.31)
+  }
+  // M01 batched tank decals (+1 draw call): exact UV rects from m01-goo-sluice/manifest.json (flipY=true).
+  {
+    const DECAL_UV = {
+      drip:   {u0: 0.048828, v0: 0.655273, u1: 0.451172, v1: 0.844727},
+      gauge:  {u0: 0.550781, v0: 0.621094, u1: 0.948242, v1: 0.879883},
+      flange: {u0: 0.048828, v0: 0.193359, u1: 0.450195, v1: 0.307617},
+      splash: {u0: 0.583008, v0: 0.095703, u1: 0.916016, v1: 0.404297}
+    }
+    const dPos = [], dNorm = [], dUv = [], dIdx = []
+    // East-facing quad (+x normal, optional slight tilt xTop -> xBot) with u0 south (-z) to u1 north (+z).
+    const addEastDecal = (xTop, xBot, yTop, yBot, zMid, width, rect) => {
+      const o = dPos.length / 3
+      const z0 = zMid - width * 0.5, z1 = zMid + width * 0.5
+      const dx = xTop - xBot, dy = yTop - yBot, len = Math.hypot(dx, dy) || 1
+      const nx = dy / len, ny = -dx / len
+      dPos.push(
+        xBot, yBot, z0,
+        xBot, yBot, z1,
+        xTop, yTop, z1,
+        xTop, yTop, z0
+      )
+      for (let k = 0; k < 4; k++) dNorm.push(nx, ny, 0)
+      dUv.push(
+        rect.u0, rect.v0,
+        rect.u1, rect.v0,
+        rect.u1, rect.v1,
+        rect.u0, rect.v1
+      )
+      dIdx.push(o, o + 1, o + 2, o, o + 2, o + 3)
+    }
+    // Hammered copper flange rivet bands centered on all 9 tank hoops (1.94 m centres).
+    for (let i = 0; i <= 8; i++) {
+      const z = 2.25 + 1.94 * i
+      addEastDecal(-2.350, -2.310, 1.59, 1.37, z, 0.78, DECAL_UV.flange)
+    }
+    // Chartreuse acid-goo drip skirts hanging below the rim rail in alternating inter-hoop bays.
+    for (const i of [0, 2, 3, 6]) {
+      const zMid = 2.25 + 1.94 * i + 0.97
+      addEastDecal(-2.155, -2.135, 1.35, 0.83, zMid, 1.12, DECAL_UV.drip)
+    }
+    // Acid-goo splash splatters on alternate tank wall bays (skipping i=5 near Quiver Glop plinth).
+    for (const i of [1, 4, 7]) {
+      const zMid = 2.25 + 1.94 * i + 0.97
+      addEastDecal(-2.135, -2.135, 1.173, 0.747, zMid, 0.46, DECAL_UV.splash)
+    }
+    // Pressure-valve dial & flow-arrow pictograms centered on selected lower iron valve drum faces.
+    for (const i of [0, 2, 4, 6]) {
+      const zVal = 2.25 + 1.94 * i + 0.235
+      addEastDecal(-2.106, -2.106, 0.442, 0.278, zVal, 0.25, DECAL_UV.gauge)
+    }
+    const decalGeo = new THREE.BufferGeometry()
+    decalGeo.setAttribute('position', new THREE.Float32BufferAttribute(dPos, 3))
+    decalGeo.setAttribute('normal', new THREE.Float32BufferAttribute(dNorm, 3))
+    decalGeo.setAttribute('uv', new THREE.Float32BufferAttribute(dUv, 2))
+    decalGeo.setIndex(dIdx)
+    const decalMesh = new THREE.Mesh(decalGeo, new THREE.MeshStandardMaterial({
+      map: loadTex(m01DecalsUrl, {srgb: true, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping}),
+      roughness: 0.62,
+      metalness: 0.05,
+      transparent: true,
+      depthWrite: false,
+      alphaTest: 0.02,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+      side: THREE.DoubleSide
+    }))
+    decalMesh.name = 'Sluice • tank decals'
+    group.add(decalMesh)
   }
 
   // A cut pipe and a sealed high return across the aisle. The spill drains into the west tank.
