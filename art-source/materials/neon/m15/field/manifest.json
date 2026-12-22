@@ -1,0 +1,141 @@
+{
+  "id": "M15F",
+  "brief_id": "#158",
+  "name": "Drifting Terrace Sage Planter Tile Companion Field",
+  "camera": "artPlazaTerrace",
+  "scene_file": "docs/plans/park/spring-arcade/art-landscape.mjs",
+  "verdict": "KEPT",
+  "source_master": {
+    "path": "art-source/environment/nb3/field/03-09.jpg",
+    "dimensions_px": [
+      4096,
+      4096
+    ],
+    "modified": false
+  },
+  "recipe": {
+    "crop_px": {
+      "x0": 1142,
+      "y0": 1029,
+      "w": 1820,
+      "h": 2047
+    },
+    "tile_grid": "8 columns x 2 rows (16 hand-glazed vertical sage finger tiles with honey-streaked edges; power-of-2 column pitch across all mips: 32 -> 16 -> 8 -> 4 px/col)",
+    "native_aspect_wh": 0.88911,
+    "seam_heal": "grout-centerline linear-RGB cosine overlap feather (blend_px=16) + exact boundary closure (0.0000 pre-WebP RMS)",
+    "delight": "periodic wrap-mode Gaussian low-frequency flattening (sigma=160px, strength=0.65)",
+    "resolution_decision": "256px albedo-only selected (32x128 px per finger tile reads crisp with zero mip shimmer; 512px not needed for receding companion field)"
+  },
+  "palette": {
+    "mean_hex": "#a09d76",
+    "mean_srgb": [
+      0.6284,
+      0.6157,
+      0.4629
+    ],
+    "p05_p50_p95_srgb": [
+      0.349,
+      0.5843,
+      0.7216
+    ]
+  },
+  "seam_rms": {
+    "source_crop_pre_heal": {
+      "lr_rms": 0.063207,
+      "tb_rms": 0.059442
+    },
+    "healed_pre_webp_256": {
+      "lr_rms": 0.0,
+      "tb_rms": 0.0
+    },
+    "healed_pre_webp_512": {
+      "lr_rms": 0.0,
+      "tb_rms": 0.0
+    },
+    "runtime_webp_256": {
+      "lr_rms": 0.024871,
+      "tb_rms": 0.027565
+    },
+    "comparison_webp_512": {
+      "lr_rms": 0.021153,
+      "tb_rms": 0.02281
+    },
+    "mip_chain_256": {
+      "mip_256": {
+        "lr_rms": 0.024871,
+        "tb_rms": 0.027565
+      },
+      "mip_128": {
+        "lr_rms": 0.071181,
+        "tb_rms": 0.097373
+      },
+      "mip_64": {
+        "lr_rms": 0.152605,
+        "tb_rms": 0.166668
+      },
+      "mip_32": {
+        "lr_rms": 0.113983,
+        "tb_rms": 0.135829
+      }
+    }
+  },
+  "uv_contract": {
+    "target_mesh": "Drifting Terrace \u00b7 sage planter tile (single BufferGeometry, +1 draw call in landscape2)",
+    "paired_surfaces": [
+      "Tier 1 stepped curved south riser (y=0.50..0.907m, arc=6.0758m, skipping stair gap [12.0, 13.2])",
+      "Tier 2 stepped curved south riser (y=1.00..1.407m, arc=6.0534m, skipping stair gap [8.6, 9.8])",
+      "Recessed 3-fruit east alcove back wall (x=13.662, z=49.19..50.28, y=0.51..0.955m, clear of the 3 fruits at x=13.779)"
+    ],
+    "u_axis": "exact physical cumulative arc length along curved risers & alcove width (RepeatWrapping, TILE_W = 0.36187m -> 1:1 native finger-tile aspect ratio, zero end-stretching)",
+    "v_axis": "exact physical height above tier bed / alcove shelf (RepeatWrapping, TILE_H = 0.407m -> 2.0 exact finger-tile rows per 0.407m riser)",
+    "tile_physical_m": {
+      "tile_w": 0.36187,
+      "tile_h": 0.407,
+      "tier1_arc_m": 6.0758,
+      "tier1_u_range": [0.0, 16.79],
+      "tier2_arc_m": 6.0534,
+      "tier2_u_range": [0.0, 16.7281],
+      "alcove_width_m": 1.09,
+      "alcove_u_range": [0.0, 3.0121],
+      "alcove_v_range": [0.0, 1.0934]
+    },
+    "material": {
+      "type": "MeshStandardMaterial (albedo-only, satin-glazed)",
+      "roughness": 0.42,
+      "metalness": 0.0,
+      "vertexColors": true,
+      "night_bounce": "diffuse-modulated emissive (#ffe6c8, emissiveIntensity=0.34, totalEmissiveRadiance *= diffuseColor.rgb, customProgramCacheKey='diffuse-emissive-v1')"
+    }
+  },
+  "budget": {
+    "runtime_256_bytes": 8332,
+    "comparison_512_bytes": 28048,
+    "vram_256_bytes": 349525,
+    "vram_512_bytes": 1398101,
+    "draw_call_delta_vs_m15": 1,
+    "m15f_tris": 146,
+    "net_tri_delta_vs_m15": 0
+  },
+  "files": {
+    "proof_jpg": {
+      "path": "art-source/materials/neon/m15/field/m15f_field_proof.jpg",
+      "dimensions_px": [
+        2168,
+        1224
+      ],
+      "bytes": 628347
+    },
+    "runtime": {
+      "albedo_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m15/m15-sage-tile-256.webp",
+        "dimensions_px": [
+          256,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 8332,
+        "active": true
+      }
+    }
+  }
+}

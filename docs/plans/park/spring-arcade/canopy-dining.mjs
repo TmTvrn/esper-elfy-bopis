@@ -2,6 +2,7 @@
 import * as T from 'three'
 import m10BaseUrl from './materials/m10/m10-compass-mosaic-base-512.webp?inline'
 import m10RoughUrl from './materials/m10/m10-compass-mosaic-roughness-256.webp?inline'
+import m10FieldUrl from './materials/m10/m10-jade-field-256.webp?inline'
 import {ctx, sin, cos, tau} from './model.mjs'
 import {seats} from './fittings.mjs'
 
@@ -319,24 +320,28 @@ export function canopyDining(){
     gem(add(p,[0,-.356,0]),.196,.192,amber,milk,sun,1,n)
     if(near)halo(add(p,[0,-.36,0]),.46,amber,.21,6)
  }
- // Dark aquamarine terrazzo floor leading continuously over the flush glazed clockwork medallion.
- dst=deck
- for(let i=0;i<54;i++){
-    const x=-13.45+i*.626
-    for(let j=0;j<12;j++){
-       const z=.1+j*.61,f=sin(7*i+2*j)
-       const a=[x,.004,z],b=add(a,[.626,0,0]),d=add(a,[0,0,.61]),c=add(b,[0,0,.61])
-       const col=j<3||j>8?'#354657':'#376569'
-       tri(a,b,c,col,'#3d666e','#344756',.88+.11*f)
-       tri(c,d,a,'#384a5a',col,'#466f76',.91-.1*f)
-       // Spend crisp inlaid terrazzo flecks on the near foreground only; skip distant sub-pixel noise.
-       if(i<16){
-          const p=add(a,[.31+.21*sin(i*12+j*58),.0015,.3+.19*f])
-          quad(p,add(p,[.042,0,.018]),add(p,[.065,0,-.024]),add(p,[.022,0,-.042]),
-               j%3?'#75a9a2':'#e4a66e',j%3?'#9ad4cb':gold,j%3?'#5d8d88':bronze,j%3?'#75a9a2':honey)
+ // Quiet plain jade tesserae companion floor (M10F #158) with existing aisle-vs-bay vertex shading beneath the flush clockwork & compass medallions.
+ const jadeFloor={p:[],c:[],uv:[]}
+ {
+    const fpt=(x,z,c,k)=>{
+       if(!colors.has(c))colors.set(c,new T.Color(c))
+       const v=colors.get(c)
+       jadeFloor.p.push(x,Y+.004,-z)
+       jadeFloor.c.push(v.r*k,v.g*k,v.b*k)
+       jadeFloor.uv.push(x/1.12,z/1.12)
+    }
+    for(let i=0;i<54;i++){
+       const x=-13.45+i*.626, x1=x+.626
+       for(let j=0;j<12;j++){
+          const z=.1+j*.61, z1=z+.61, f=sin(7*i+2*j), bay=j<3||j>8
+          const c0=bay?'#8fa4b4':'#c6d8db', c1=bay?'#9bb0be':'#d0e0e2', c2=bay?'#8296a8':'#bccfd4'
+          const k1=(bay?.90:.92)+.08*f, k2=(bay?.92:.94)-.07*f
+          fpt(x,z,c0,k1);fpt(x1,z,c1,k1);fpt(x1,z1,c2,k1)
+          fpt(x,z,c0,k2);fpt(x1,z1,c2,k2);fpt(x,z1,c1,k2)
        }
     }
  }
+ dst=deck
  // Ornate brass balcony railing, potted blossoms, curved copper aisle borders, and dappled sunlight pools.
  function planter(x,z,s,near=true){
     bevel(x,z,.52,.17,.045,[[.01,.92,bronze,gold],[.24,1,plum,bark],[.29,1.04,bronze,gold],[.31,.94,deep,teal]])
@@ -816,27 +821,43 @@ export function canopyDining(){
     m.name=name
     ctx.group(group).add(m)
  }
- // Single flush inset compass mosaic medallion (M10 #145) centered in open Bay 1 aisle (-7.60, 3.75), clear of all chair legs & clockwork dial.
+ // Paired M10F quiet jade tesserae companion floor (256px RepeatWrapping) + single centered M10 compass mosaic medallion (ClampToEdgeWrapping).
  const texLoader=new T.TextureLoader()
- const loadM10=(url,colorSpace)=>{
+ const loadM10=(url,colorSpace,wrap=T.ClampToEdgeWrapping)=>{
     const t=texLoader.load(url,()=>globalThis.study?.draw?.())
     t.colorSpace=colorSpace
-    t.wrapS=t.wrapT=T.ClampToEdgeWrapping
+    t.wrapS=t.wrapT=wrap
     t.anisotropy=4
     return t
  }
+ const applyBounce=mat=>{
+    mat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+    mat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+    return mat
+ }
+ const floorGeo=new T.BufferGeometry()
+ floorGeo.setAttribute('position',new T.Float32BufferAttribute(jadeFloor.p,3))
+ floorGeo.setAttribute('color',new T.Float32BufferAttribute(jadeFloor.c,3))
+ floorGeo.setAttribute('uv',new T.Float32BufferAttribute(jadeFloor.uv,2))
+ floorGeo.computeVertexNormals()
+ const floorMat=applyBounce(new T.MeshStandardMaterial({
+    map:loadM10(m10FieldUrl,T.SRGBColorSpace,T.RepeatWrapping),
+    vertexColors:true,roughness:.62,metalness:0,
+    emissive:'#ffffff',emissiveIntensity:.45
+ }))
+ const floorMesh=new T.Mesh(floorGeo,floorMat)
+ floorMesh.name='Dining / jade tesserae floor'
+ ctx.group('fit1').add(floorMesh)
  const medGeo=new T.CircleGeometry(.96,64)
  medGeo.rotateX(-Math.PI/2)
- const medMat=new T.MeshStandardMaterial({
+ const medMat=applyBounce(new T.MeshStandardMaterial({
     color:'#cccccc',
     map:loadM10(m10BaseUrl,T.SRGBColorSpace),
     roughnessMap:loadM10(m10RoughUrl,T.NoColorSpace),
     roughness:1,metalness:0,
     emissive:'#ffffff',emissiveIntensity:.45,
     polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
- })
- medMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
- medMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+ }))
  const med=new T.Mesh(medGeo,medMat)
  med.position.set(-7.6,Y+.0065,-3.75)
  med.name='Dining / compass mosaic medallion'

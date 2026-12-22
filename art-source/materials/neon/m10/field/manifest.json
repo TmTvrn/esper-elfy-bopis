@@ -1,0 +1,214 @@
+{
+  "id": "M10F",
+  "issue": "#158",
+  "name": "Canopy Dining Plain Jade Tesserae Companion Field",
+  "verdict": "KEPT",
+  "verdict_rationale": "Replaces the flat procedural terrazzo triangles and foreground fleck noise with a calm, 16x16 grout-aligned deep jade/malachite tesserae field that matches the M10 compass medallion's outer emerald ring 1:1 (7.0 cm tesserae) while preserving the darker shaded side dining bays vs brighter promenade aisle hierarchy.",
+  "scene_file": "docs/plans/park/spring-arcade/canopy-dining.mjs",
+  "paired_centerpiece": "art-source/materials/neon/m10/manifest.json",
+  "attribution": {
+    "source_master": "art-source/environment/nb3/field/06-04.jpg",
+    "source_resolution_px": [
+      4096,
+      4096
+    ],
+    "source_grid_detected": "28x28 tesserae (median pitch 146.0 px)",
+    "derived_by": "Cloud Neon Surface Artist M10F \u2014 linear de-light, exact 16x16 grout-centered crop, periodic seam heal (0.0000 1K RMS), mip-clean 256px WebP albedo"
+  },
+  "derivation_recipe": {
+    "delight": {
+      "method": "2D linear illumination plane fitted across full 4K field, gain clamped [0.95, 1.05]",
+      "plane_coeffs": {
+        "c0": 0.28669,
+        "c1_x": 0.00119,
+        "c2_y": -0.00337
+      },
+      "quadrant_luma_before": {
+        "TL": 0.28737,
+        "TR": 0.28745,
+        "BL": 0.28442,
+        "BR": 0.28439
+      },
+      "quadrant_luma_after": {
+        "TL": 0.28627,
+        "TR": 0.28518,
+        "BL": 0.2867,
+        "BR": 0.28548
+      }
+    },
+    "crop_and_seam_heal": {
+      "crop_box_xyxy": [
+        875,
+        875,
+        3215,
+        3216
+      ],
+      "crop_px": [
+        2340,
+        2341
+      ],
+      "tesserae_grid": [
+        16,
+        16
+      ],
+      "why_16x16": "Exact power-of-two tesserae count gives integer 16 -> 8 -> 4 -> 2 px/tile across mips 256..32, eliminating fractional-pitch grout moire and centering wrap edges on a shared grout joint.",
+      "master_1k_raw_seam_rms": {
+        "lr_rms": 0.02098,
+        "tb_rms": 0.0318
+      },
+      "master_1k_healed_seam_rms": {
+        "lr_rms": 0.0,
+        "tb_rms": 0.0
+      }
+    }
+  },
+  "resolution_decision_256_vs_512": {
+    "chosen": "256x256",
+    "256": {
+      "path": "docs/plans/park/spring-arcade/materials/m10/m10-jade-field-256.webp",
+      "px": [
+        256,
+        256
+      ],
+      "px_per_tessera": 16,
+      "bytes": 12632,
+      "webp_quality": 85,
+      "psnr_db": 33.61,
+      "gpu_rgba_mip_kib": 341.3
+    },
+    "512_benchmark_not_shipped": {
+      "px": [
+        512,
+        512
+      ],
+      "px_per_tessera": 32,
+      "bytes": 37308,
+      "webp_quality": 85,
+      "psnr_db": 36.25,
+      "gpu_rgba_mip_kib": 1365.3,
+      "rms_diff_vs_256_at_256_scale": 0.01851
+    },
+    "rationale": "At 1.12m repeat, 256px delivers 16 px per 7cm tessera (ample for subtle malachite veins and crisp grout in both Standing and Seated views) while saving 1024 KiB GPU VRAM and keeping the quiet companion field subordinate to the 512px M10 compass centerpiece."
+  },
+  "mip_and_edge_audit": {
+    "16x16_at_256_runtime": {
+      "256x256": {
+        "lr_seam_rms": 0.0239,
+        "tb_seam_rms": 0.02395,
+        "seam_to_interior_ratio": 0.632,
+        "mean_luma": 0.2845,
+        "luma_std": 0.063
+      },
+      "128x128": {
+        "lr_seam_rms": 0.03521,
+        "tb_seam_rms": 0.03249,
+        "seam_to_interior_ratio": 0.858,
+        "mean_luma": 0.2845,
+        "luma_std": 0.0572
+      },
+      "64x64": {
+        "lr_seam_rms": 0.0513,
+        "tb_seam_rms": 0.0447,
+        "seam_to_interior_ratio": 1.285,
+        "mean_luma": 0.2845,
+        "luma_std": 0.0483
+      },
+      "32x32": {
+        "lr_seam_rms": 0.05971,
+        "tb_seam_rms": 0.04871,
+        "seam_to_interior_ratio": 1.378,
+        "mean_luma": 0.2845,
+        "luma_std": 0.0394
+      }
+    },
+    "naive_28x28_comparison": {
+      "256x256": {
+        "lr_seam_rms": 0.03255,
+        "tb_seam_rms": 0.03096,
+        "seam_to_interior_ratio": 0.705,
+        "mean_luma": 0.2859,
+        "luma_std": 0.0617
+      },
+      "128x128": {
+        "lr_seam_rms": 0.04577,
+        "tb_seam_rms": 0.05337,
+        "seam_to_interior_ratio": 1.194,
+        "mean_luma": 0.2859,
+        "luma_std": 0.0521
+      },
+      "64x64": {
+        "lr_seam_rms": 0.05015,
+        "tb_seam_rms": 0.0577,
+        "seam_to_interior_ratio": 1.206,
+        "mean_luma": 0.2859,
+        "luma_std": 0.0437
+      },
+      "32x32": {
+        "lr_seam_rms": 0.03594,
+        "tb_seam_rms": 0.04813,
+        "seam_to_interior_ratio": 1.24,
+        "mean_luma": 0.286,
+        "luma_std": 0.0276
+      }
+    }
+  },
+  "scene_integration": {
+    "mesh_name": "Dining / jade tesserae floor",
+    "group": "fit1",
+    "footprint_plan_m": {
+      "x": [
+        -13.45,
+        20.354
+      ],
+      "z": [
+        0.1,
+        7.42
+      ],
+      "y_local": 0.004,
+      "y_world": 6.084
+    },
+    "uv_repeat_m": [
+      1.12,
+      1.12
+    ],
+    "tessera_size_cm": 7.0,
+    "uv_formula": [
+      "x / 1.12",
+      "z / 1.12"
+    ],
+    "wrap": [
+      "RepeatWrapping",
+      "RepeatWrapping"
+    ],
+    "anisotropy": 4,
+    "maps": [
+      "albedo_only_256_srgb"
+    ],
+    "vertex_shading": {
+      "central_promenade_j_3_to_8": "#c6d8db (modulated 0.92 + 0.08*f)",
+      "shaded_dining_bays_j_lt_3_or_gt_8": "#8fa4b4 (modulated 0.90 + 0.08*f)"
+    },
+    "material": {
+      "type": "MeshStandardMaterial",
+      "vertexColors": true,
+      "roughness": 0.62,
+      "metalness": 0.0,
+      "emissive": "#ffffff",
+      "emissiveIntensity": 0.45,
+      "customProgramCacheKey": "diffuse-emissive-v1",
+      "onBeforeCompile": "totalEmissiveRadiance *= diffuseColor.rgb;"
+    },
+    "geometry_delta": {
+      "draw_calls_delta": "+1 (dedicated textured floor mesh replacing untextured deck floor quads)",
+      "triangles_delta": "-384 (same 1296 floor tris, minus 192 procedural foreground fleck quads)"
+    },
+    "preserved_layers": [
+      "M10 compass medallion at y=0.0065 (above floor y=0.004)",
+      "Foreground clockwork medallion dial at y=0.005..0.0175",
+      "Curved copper aisle borders at y=0.006",
+      "Glaze aisle glow (0.007), chair/table shadows (0.008..0.009), sunlit dapples (0.011)",
+      "All 18 tables, 72 chairs, seats array, 17 diners, CANOPY/DINING sign, planters, canopy & lighting"
+    ]
+  },
+  "proof_board": "art-source/materials/neon/m10/field/m10f_field_proof.jpg"
+}

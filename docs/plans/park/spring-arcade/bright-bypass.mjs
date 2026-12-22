@@ -3,6 +3,7 @@
 import * as T from 'three'
 import {ctx, cos, sin, tau} from './model.mjs'
 import m12IvoryWingUrl from './materials/m12/m12-ivory-wing-base-512.webp?inline'
+import m12PlasterFieldUrl from './materials/m12/m12-plaster-field-256.webp?inline'
 
 const plum='#381335',dark='#211632',velvet='#640827',berry='#940d3b',rose='#cd1644',hot='#ff5160'
 const navy='#14354c',sea='#086677',jade='#16b9b4',mint='#92ffdd',iris='#9760cb',lilac='#b99de0'
@@ -472,6 +473,69 @@ export function brightBypass(){
    const wMesh=new T.Mesh(wg,wMat)
    wMesh.name='Bright Bypass · ivory wing wainscot panels'
    shell.add(wMesh)
+ }
+
+ // M12F (#158) — Seamless 256px ivory shell plaster companion field framing M12 wing panels (+1 draw, static shellG only).
+ // World-space continuous 1.6 m RepeatWrapping UV with positive unit scale; strictly off doorsG & Reveal flat.
+ {
+   const pPos=[],pNorm=[],pCol=[],pUv=[],pIdx=[],S=1.6
+   function plasterWall(x0,x1,y0,y1,z,botShade,topShade){
+     const base=pPos.length/3
+     const X0=x0-30,X1=x1-30,Z=-z
+     pPos.push(X0,y0,Z, X1,y0,Z, X1,y1,Z, X0,y1,Z)
+     pNorm.push(0,0,1, 0,0,1, 0,0,1, 0,0,1)
+     pUv.push(X0/S,y0/S, X1/S,y0/S, X1/S,y1/S, X0/S,y1/S)
+     pCol.push(...botShade,...botShade,...topShade,...topShade)
+     pIdx.push(base,base+1,base+2, base,base+2,base+3)
+   }
+   function plasterSoffit(x0,x1,z0,z1,y,frontShade,backShade){
+     const base=pPos.length/3
+     const X0=x0-30,X1=x1-30,Z0=-z0,Z1=-z1
+     pPos.push(X0,y,Z0, X0,y,Z1, X1,y,Z1, X1,y,Z0)
+     pNorm.push(0,-1,0, 0,-1,0, 0,-1,0, 0,-1,0)
+     pUv.push(X0/S,z0/S, X0/S,z1/S, X1/S,z1/S, X1/S,z0/S)
+     pCol.push(...frontShade,...backShade,...backShade,...frontShade)
+     pIdx.push(base,base+1,base+2, base,base+2,base+3)
+   }
+   // Broad upper colonnade plaster surround wall behind M12 wing bays, west/east stiles & upper attic frieze.
+   plasterWall(2.02,9.98,1.52,5.62,59.942,[.92,.90,.88],[.99,.98,.97])
+   // Six blind-arcade architectural pilasters (2.5 mm in front of stone pilaster face, 33 mm behind protruding teal/gold strips).
+   for(let i=0;i<3;i++)for(const s of both){
+     const px=3.576+i*2.48+s*1.108
+     plasterWall(px-.137,px+.137,1.6685,3.0315,59.74,[.91,.89,.87],[.99,.98,.97])
+   }
+   // Foreground Slab G plaster fascia band (3 mm in front of stone fascia, 6 mm behind 16 gold stars).
+   plasterWall(2.005,9.995,1.199,1.458,55.988,[.91,.89,.86],[1,.99,.97])
+   // Slab G underside plaster soffit overhanging the M12 undercroft dado wing bays (normal -Y).
+   plasterSoffit(2.02,9.99,56.01,59.904,1.132,[.90,.88,.85],[.82,.80,.78])
+   // Undercroft dado plaster backing & framing stiles behind the 6 M12 dado wing bays.
+   plasterWall(2.02,9.98,.15,1.135,59.908,[.93,.91,.88],[.85,.83,.81])
+   const pg=new T.BufferGeometry()
+   pg.setAttribute('position',new T.Float32BufferAttribute(pPos,3))
+   pg.setAttribute('normal',new T.Float32BufferAttribute(pNorm,3))
+   pg.setAttribute('color',new T.Float32BufferAttribute(pCol,3))
+   pg.setAttribute('uv',new T.Float32BufferAttribute(pUv,2))
+   pg.setIndex(pIdx)
+   const pMap=new T.TextureLoader().load(m12PlasterFieldUrl,()=>globalThis.study?.draw?.())
+   pMap.colorSpace=T.SRGBColorSpace
+   pMap.wrapS=T.RepeatWrapping
+   pMap.wrapT=T.RepeatWrapping
+   pMap.anisotropy=4
+   const pMat=new T.MeshStandardMaterial({
+     color:'#ebe6e0',
+     map:pMap,
+     vertexColors:true,
+     roughness:.78,
+     metalness:0,
+     emissive:'#ffeedc',
+     emissiveIntensity:.5,
+     side:T.FrontSide,
+   })
+   pMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+   pMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+   const pMesh=new T.Mesh(pg,pMat)
+   pMesh.name='Bright Bypass · ivory shell plaster field'
+   shell.add(pMesh)
  }
 
  // Follow the same ten pad extents as fittings, including the 80 mm datum.

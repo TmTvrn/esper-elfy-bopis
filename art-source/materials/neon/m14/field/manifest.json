@@ -1,0 +1,136 @@
+{
+  "id": "M14F",
+  "issue": "#158",
+  "name": "Star Post Peacock Lacquer Companion Field",
+  "verdict": "KEPT",
+  "source_master": {
+    "path": "art-source/environment/nb3/field/02-07.jpg",
+    "dimensions": [
+      4096,
+      4096
+    ],
+    "mean_hex": "#0b5261",
+    "delight_gain_range": [
+      0.9642,
+      1.06
+    ],
+    "notes": "4K quiet peacock blue postal cabinet lacquer field with subtle brushed grain and sparse tiny gold dust."
+  },
+  "scene_target": {
+    "file": "docs/plans/park/spring-arcade/art-starpost.mjs",
+    "paired_hero": "M14 (#149) Star Post Celestial Counter Enamel (20 N/S till fascia bays)",
+    "surfaces": "Cabinet surround framing M14 enamel across all 10 tills: lower plinth skirt j=2 (all 8 sides, 80 quads), 45-degree chamfered corner returns j=6 k=0,2,4,6 (40 quads), and upper cabinet rail j=7 (all 8 sides, 80 quads), plus matching #0b5261 tint on adjacent E/W cheek trims.",
+    "quad_count": 200,
+    "shared_material": true,
+    "draw_call_delta": 1,
+    "triangle_delta": 0,
+    "uv_contract": {
+      "physical_repeat_m": [
+        0.6,
+        0.6
+      ],
+      "texel_density_per_m": 427,
+      "u_axis": "continuous perimeter arc-length / 0.60 m (WrapS = RepeatWrapping, seamless around 45-deg corners)",
+      "v_axis": "world elevation y / 0.60 m (WrapT = RepeatWrapping, exact 1:1 isotropic texel scale)",
+      "vertex_shading": "Preserved via vertexColors: true with normalized facet AO (0.86..1.08) derived from existing k%2 directional shading",
+      "outward_normals": "FrontSide strictly outward, computed per face via normalized (b - a) x (c - a) across all 8 perimeter segments",
+      "pbr": {
+        "roughness": 0.34,
+        "metalness": 0.08
+      },
+      "night_bounce": "diffuse-emissive-v1 (totalEmissiveRadiance *= diffuseColor.rgb, emissiveIntensity 0.42)"
+    },
+    "preserved": [
+      "20 M14 celestial enamel till fascia panels (1x1 star repeat)",
+      "7-segment lane beacons & masts (y=2.53, z=5.456)",
+      "POS cyan registers, hoods, clerks & sightlines (y>=1.20)",
+      "Independent return aisles & 45-degree chamfered return geometry",
+      "Brass bump strips, amber cornice, cream countertop, dark toe kick & E/W impulse bays"
+    ]
+  },
+  "resolution_evaluation": {
+    "selected": "256x256 WebP (-q 96 -sharp_yuv, color field only, no normal/roughness maps needed)",
+    "256_webp": {
+      "bytes": 2618,
+      "vram_mb_with_mips": 0.33,
+      "luma_std": 0.00926,
+      "codec_rmse": 0.00387
+    },
+    "512_webp_tested": {
+      "bytes": 9174,
+      "vram_mb_with_mips": 1.33,
+      "luma_std": 0.00933
+    },
+    "rationale": "At 0.60 m physical repeat, 256px yields 427 texels/m (1.57x supersampled even at foreground Lane 3). Brushed lacquer grain std is 99% identical to 512px while avoiding single-pixel gold-dust shimmer and saving 4x VRAM."
+  },
+  "seam_rms": {
+    "raw_4k": {
+      "lr": 0.006131,
+      "tb": 0.009261
+    },
+    "healed_master_2048_uint8": {
+      "lr": 0.0,
+      "tb": 0.0
+    },
+    "runtime_256_webp_mip_chain": [
+      {
+        "size": 256,
+        "lr_rms": 0.004635,
+        "tb_rms": 0.004691
+      },
+      {
+        "size": 128,
+        "lr_rms": 0.004389,
+        "tb_rms": 0.004441
+      },
+      {
+        "size": 64,
+        "lr_rms": 0.004046,
+        "tb_rms": 0.004352
+      },
+      {
+        "size": 32,
+        "lr_rms": 0.003798,
+        "tb_rms": 0.004667
+      },
+      {
+        "size": 16,
+        "lr_rms": 0.003824,
+        "tb_rms": 0.005214
+      }
+    ]
+  },
+  "files": {
+    "masters": {
+      "base_2048_png": {
+        "path": "art-source/materials/neon/m14/field/m14f_peacock_lacquer_2048.png",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "bytes": 2769188
+      }
+    },
+    "runtime": {
+      "base_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m14/m14-peacock-lacquer-256.webp",
+        "dimensions": [
+          256,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 2618,
+        "vram_mb": 0.33,
+        "active_in_scene": true
+      }
+    },
+    "proof_sheet": {
+      "path": "art-source/materials/neon/m14/field/m14f_field_proof.jpg",
+      "dimensions": [
+        2160,
+        1480
+      ],
+      "bytes": 1028869
+    }
+  }
+}

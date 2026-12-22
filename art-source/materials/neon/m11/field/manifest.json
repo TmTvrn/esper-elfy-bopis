@@ -1,0 +1,219 @@
+{
+  "id": "M11F",
+  "issue": "#158",
+  "name": "Seed Court Pale Woven Companion Field",
+  "companion_to": "M11 (#146) Seed Court Carved Seed Frieze",
+  "verdict": "KEPT",
+  "branch": "neon/surface-pass-02",
+  "scene_target": {
+    "file": "docs/plans/park/spring-arcade/seed-court.mjs",
+    "camera": "roomSeed ([8, 1.62, 51] -> [4.2, 2.4, 46.2], fov 62)",
+    "wall_return": "Left Purple-and-Gold Feature Wall (layout screen [6.0, 45.0, 6.0, 0.55], north face z = 45.55), West & East flanking upper frieze triptych bays directly beside central M11 carved seed frieze, framed by existing gold transom (y = 3.389), bronze cornice (y = 4.177), and vertical gold structural ribs (u = +/-0.815, +/-1.63)",
+    "bays_plan_m": [
+      {
+        "name": "west_flank_bay",
+        "x": [
+          6.075,
+          6.82
+        ],
+        "y": [
+          3.394,
+          4.172
+        ],
+        "z": 45.56,
+        "width_m": 0.745,
+        "height_m": 0.778,
+        "aspect": 0.958,
+        "roomSeed_visibility": "100% in-frame (NDC x=[-0.47, -0.31], dist ~5.0-5.7m)"
+      },
+      {
+        "name": "east_flank_bay",
+        "x": [
+          8.52,
+          9.265
+        ],
+        "y": [
+          3.394,
+          4.172
+        ],
+        "z": 45.56,
+        "width_m": 0.745,
+        "height_m": 0.778,
+        "aspect": 0.958,
+        "roomSeed_visibility": "left-edge framing (NDC x=[-1.11, -0.88]) + symmetrical orbit view"
+      }
+    ],
+    "recess_behind_rails_m": 0.036,
+    "clearance_proud_of_base_wall_m": 0.006,
+    "recess_behind_m11_frieze_m": 0.002,
+    "facing_normal_threejs": [
+      0,
+      0,
+      -1
+    ],
+    "facing_normal_plan": [
+      0,
+      0,
+      1
+    ],
+    "draw_call_delta": 1,
+    "triangle_delta": 4,
+    "clearances_preserved": [
+      "Seed Court signpost & child-height courtMap (x=4.2, z=46.2): >1.9 m clear",
+      "All 16-way wayfinding arrows & directional blades: >1.9 m clear",
+      "PL-N1 service wall (BINS, WATER bottle-fill, Fire extinguisher at x=3.4, z=48.6..52.0): >4.0 m clear",
+      "Hero 3D golden leaf-prism, tendrils & gems (y<=3.26): cleanly below y=3.34 transom rail",
+      "Seating alcove, bench, Seed Guardian & guests: cleanly below y=1.42 dado rail",
+      "M11 central carved seed frieze (x=[6.89, 8.45]): zero overlap, recessed 2 mm behind M11 plane"
+    ]
+  },
+  "source_master": {
+    "path": "art-source/environment/nb3/field/06-06.jpg",
+    "attribution": "Local Astra 4K study (pale lilac compressed straw paneling with fine woven stalks)",
+    "dimensions_px": [
+      4096,
+      4096
+    ],
+    "modified": false,
+    "full_tile_repeat_check": {
+      "lr_rms": 0.0708,
+      "tb_rms": 0.165,
+      "verdict": "FAIL \u2014 misaligned lilac frames and woven stalks across opposite edges; fitted symmetrical center coffer cell used instead"
+    }
+  },
+  "processing_recipe": {
+    "framing_mode": "fitted_square_coffer_cell_1_repeat",
+    "crop_box_px": [
+      1426,
+      1390,
+      2662,
+      2710
+    ],
+    "crop_dimensions_px": [
+      1236,
+      1320
+    ],
+    "crop_aspect": 0.9364,
+    "working_master_px": [
+      1024,
+      1024
+    ],
+    "delight_and_restraint": {
+      "low_freq_sigma_px": 140.0,
+      "flattening_exponent": 0.65,
+      "gain_clamp": [
+        0.88,
+        1.14
+      ],
+      "anti_alias_blend": "60% Gaussian sigma=1.1px + 40% crisp at 1024px to suppress mip shimmer",
+      "contrast_scale": 0.64,
+      "lilac_wall_harmonization_mul": [
+        0.79,
+        0.74,
+        0.85
+      ],
+      "border_recess_ao_pct": 10.0,
+      "raw_cell_luma": {
+        "TL": 0.5186,
+        "TR": 0.5166,
+        "BL": 0.5181,
+        "BR": 0.5244,
+        "mean": 0.5194,
+        "std": 0.1473
+      },
+      "calibrated_luma": {
+        "TL": 0.3913,
+        "TR": 0.3905,
+        "BL": 0.3917,
+        "BR": 0.3931,
+        "mean": 0.3916,
+        "std": 0.0687
+      },
+      "calibrated_mean_srgb": [
+        0.4803,
+        0.3617,
+        0.4271
+      ],
+      "calibrated_mean_hex": "#7a5c6d"
+    }
+  },
+  "uv_contract": {
+    "u_axis": "left-to-right per flanking bay (x=6.820->6.075 West, x=9.265->8.520 East), U in [0, 1], WrapS = ClampToEdgeWrapping",
+    "v_axis": "bottom-to-top (y=3.394->4.172), V in [0, 1], WrapT = ClampToEdgeWrapping",
+    "repeats": [
+      1,
+      1
+    ],
+    "flipY": true,
+    "anisotropy": 4,
+    "color_space": "SRGBColorSpace",
+    "maps_retained": "albedo ONLY (no normal, no roughness map \u2014 relies on matte roughness=0.90 + existing-style vertical vertexColors shading + diffuse-emissive-v1 Night bounce)",
+    "material_calibration": {
+      "type": "MeshStandardMaterial",
+      "vertexColors": true,
+      "vertex_shading_gradient": "bottom #e0d8e6 (0.88) -> top #ffffff (1.00) matching Seed Court surface() vertical warmth",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "emissive": "#ffffff",
+      "emissiveIntensity": 0.48,
+      "customProgramCacheKey": "diffuse-emissive-v1"
+    }
+  },
+  "resolution_and_mip_evaluation": {
+    "selected_resolution": [
+      256,
+      256
+    ],
+    "screen_scale_at_4p5m_px": [
+      170,
+      170
+    ],
+    "256_vs_512_screen_rms_diff": 0.0102,
+    "512_test_bytes_not_shipped": 22110,
+    "512_test_vram_kib": 1365.3,
+    "justification_256_over_512": "At 4.1-5.7 m map-reading distance each 0.745x0.778 m bay spans ~170x170 screen px (< 256px); 256 vs 512 RMS difference at screen scale is 0.0102 (visually indistinguishable) while 256 saves 1,024 KiB VRAM.",
+    "mip_chain_metrics": {
+      "256x256": {
+        "luma_mean": 0.3921,
+        "luma_std": 0.0672,
+        "edge_lr_sym_rms": 0.0805,
+        "edge_tb_sym_rms": 0.0462
+      },
+      "128x128": {
+        "luma_mean": 0.3921,
+        "luma_std": 0.0631,
+        "edge_lr_sym_rms": 0.0585,
+        "edge_tb_sym_rms": 0.0406
+      },
+      "64x64": {
+        "luma_mean": 0.3923,
+        "luma_std": 0.0534,
+        "edge_lr_sym_rms": 0.0371,
+        "edge_tb_sym_rms": 0.0286
+      },
+      "32x32": {
+        "luma_mean": 0.3929,
+        "luma_std": 0.0412,
+        "edge_lr_sym_rms": 0.0257,
+        "edge_tb_sym_rms": 0.0253
+      }
+    }
+  },
+  "runtime_exports": {
+    "albedo_256_webp": {
+      "path": "docs/plans/park/spring-arcade/materials/m11/m11-straw-field-256.webp",
+      "px": [
+        256,
+        256
+      ],
+      "color_space": "SRGBColorSpace",
+      "bytes": 9058,
+      "gpu_rgba_mip_kib": 341.3,
+      "wired": true
+    }
+  },
+  "proof_sheet": {
+    "path": "art-source/materials/neon/m11/field/m11f_field_proof.jpg",
+    "bytes": 595844
+  }
+}
