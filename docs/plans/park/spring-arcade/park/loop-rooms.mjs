@@ -18,15 +18,15 @@ function portholes(){
   b.box(.16,.3,.12,-1.12,0,-.1,{c:BR2,bevel:.03});b.bar([[1.02,-.16,-.18],[1.2,.05,-.24],[1.02,.22,-.18]],.035,{c:BR,n:5})
   b.at(.92,-1.0,-.08,0,()=>{b.cyl(.17,.08,0,0,0,{c:BR,n:12,rx:PI/2});b.cyl(.135,.02,0,0,-.05,{c:CREAM,glow:true,n:12,rx:PI/2});b.box(.02,.11,.01,.03,.03,-.066,{c:'#c22a5c',rz:-.6})})
   b.bar([[-.95,-.8,-.05],[-1.0,-1.3,-.12],[-.75,-1.55,-.08]],.05,{c:'#9a5634',n:6});b.lathe([[.01,-.12],[.05,-.03],[.0,.06]],-.75,-1.68,-.08,{n:6,c:GOO,glow:true})
-  b.cyl(.86,.015,0,0,-.13,{c:'#eaffd0',glass:true,n:24,rx:PI/2})
+  b.cyl(.86,.012,0,0,-.17,{c:'#9fe86a',glass:true,n:24,rx:PI/2})
  })})
- for(const [x,z,a] of HOLES){const at=(r,t)=>[x+r*cos(t)*cos(a)-(-.075)*sin(a),TOP+Y+r*sin(t),z+r*cos(t)*sin(a)+(-.075)*cos(a)]
+ for(const [x,z,a] of HOLES){const at=(r,t)=>[x+r*cos(t)*cos(a)-(-.115)*sin(a),TOP+Y+r*sin(t),z+r*cos(t)*sin(a)+(-.115)*cos(a)]
   for(let i=0;i<20;i++)for(const [r0,r1,e0,e1] of [[0,.55,0,0],[.55,.88,0,.9]]){const t=i*tau/20,v=t+tau/20
    for(const [r,g,k] of [[r0,t,e0],[r1,t,e1],[r1,v,e1],[r0,t,e0],[r1,v,e1],[r0,v,e0]]){const q=at(r,g);p.push(q[0],q[1],-q[2]);u.push(r*sin(g)+z,r*cos(g)+x);e.push(k);s.push(.16)}}}
  const g=new T.BufferGeometry();for(const [k,v,n] of [['position',p,3],['uv',u,2],['edge',e,1],['speed',s,1]])g.setAttribute(k,new T.Float32BufferAttribute(v,n))
  const m=new T.Mesh(g,liquid('goo'));m.name='Goo Sluice · goo';m.userData.plan=true;ctx.group('props1').add(m)
  // bubbles rising behind the glass
- swarm('Goo Sluice · bubbles','props1',36,b=>b.ball(.075,0,0,0,{c:'#e9ff9a',glow:true,detail:1}),(i,t)=>{const [x,z,a]=HOLES[i%HOLES.length],v=.09+.05*(i%5),f=((t*v+i*.37)%1),h=-.72+1.44*f,w=Math.sqrt(Math.max(0,.62-h*h)),d=w*.85*sin(i*2.7+t*.5),o=-.1;return [x+d*cos(a)-o*sin(a),TOP+Y+h,z+d*sin(a)+o*cos(a),0,0,(.5+.25*(i%4))*Math.min(1,6*f,6*(1-f))]})
+ swarm('Goo Sluice · bubbles','props1',36,b=>b.ball(.075,0,0,0,{c:'#e9ff9a',glow:true,detail:1}),(i,t)=>{const [x,z,a]=HOLES[i%HOLES.length],v=.09+.05*(i%5),f=((t*v+i*.37)%1),h=-.72+1.44*f,w=Math.sqrt(Math.max(0,.62-h*h)),d=w*.85*sin(i*2.7+t*.5),o=-.13;return [x+d*cos(a)-o*sin(a),TOP+Y+h,z+d*sin(a)+o*cos(a),0,0,(.5+.25*(i%4))*Math.min(1,6*f,6*(1-f))]})
 }
 // ---- the wind-up table
 export const TABLE=[-21.2,34.9]
@@ -100,5 +100,7 @@ export function loopRooms(){
  hero('Loop · nook, wind-up table, backstage','props1',b=>{table(b);nook(b);backstage(b);slot(b)})
  const [X,Z]=TABLE,on=(a,y)=>[X+1.24*cos(a),TOP+y,Z+1.24*sin(a),a+PI/2]
  mover('Wind-up train · engine','props1',[X,TOP,Z],engine,(o,t)=>{const [x,y,z,a]=on(-t*.5,.855);o.position.set(x,y,-z);o.rotation.y=a})
+ // once a minute somebody looks out of the clock tower
+ mover('Wind-up town · lookout','props1',[X,TOP+1.72,Z],b=>{b.bar([[0,-.25,0],[0,.12,0]],.03,{c:BR,n:6});b.ball(.1,0,.2,0,{c:'#a46bff',s:[1,1.1,1]});for(const k of [-1,1]){b.ball(.03,k*.04,.23,-.085,{c:CREAM,glow:true,detail:0});b.bar([[k*.05,.29,0],[k*.11,.4,0]],.012,{c:'#a46bff',n:4});b.ball(.022,k*.11,.41,0,{c:ROSE,detail:0})}b.lathe([[.1,.28],[.05,.36],[.0,.46]],0,0,0,{n:8,c:[WINE,'#ff7f8c']})},(o,t)=>{const u=(t+50)%60,k=u<6?Math.min(1,u*2.5,(6-u)*2.5):0;o.position.y=TOP+1.62+.46*k;o.rotation.y=k*2.4*sin(u*1.6);o.visible=k>0})
  swarm('Wind-up train · cars','props1',8,car,(i,t)=>{const a=-t*.5+.31*(i%4+1)+(i>3?PI-.6:0),q=on(a,.855+(i>3?.02*Math.abs(sin(t*5+i)):0));return q})
 }

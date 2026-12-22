@@ -108,7 +108,7 @@ export default function build(){
  // copper trim and a petal ruff, antennae with violet bulbs, a teal crescent mark. Right arm (north) raises the wand and a ribbon of
  // light arcs to the Core Pulse counter; left arm (south) offers a floating pearl-petal flower. Faces west.
  // =====================================================================================================================
- setTF(PI/2,39.55,35.75,34.0,32.35)           // jewelry3: Aster now stands in the court, facing south, behind-left of the Core Pulse counter
+ setTF(0,39.55,35.75,38.65,30.0)           // Aster stands at the west end of the court and faces down the aisle, clear of the stock
  {
   const cx=39.55,cz=35.75,yD=FY+.12
   put('post',cx,FY+.06,cz,.45,.12,.45,PLUM2)

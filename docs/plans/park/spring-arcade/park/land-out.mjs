@@ -2,5 +2,15 @@
 // this file is carried by relocate.mjs. Draw with the kit in park/kit.mjs or with group()/box() from ../model.mjs.
 import {ctx} from '../model.mjs'
 import {mountain} from './mountain.mjs'
+import {shore} from './shore.mjs'
+import {lake} from './lake.mjs'
+import {line} from './line.mjs'
+import {hills} from './hills.mjs'
 import './props-out.mjs'
-export function landOut(){mountain()}
+export function landOut(){
+ mountain()
+ shore()
+ lake()
+ line()
+ hills()
+}

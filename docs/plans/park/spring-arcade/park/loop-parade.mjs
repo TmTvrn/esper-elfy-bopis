@@ -33,7 +33,7 @@ function windowStage(b){
  b.box(L+.3,.36,.42,M,FL+2.88,ZF-.06,{c:[WINE,PLUM],bevel:.03});b.box(L+.4,.08,.52,M,FL+3.08,ZF-.06,{c:BR,bevel:.02});b.box(L,.05,ZF-ZB,M,FL+2.74,(ZB+ZF)/2,{c:'#241238'})
  for(let i=0;i<29;i++)b.ball(.045,W0+L*(i+.5)/29,FL+2.88,ZF+.17,{c:i%3?WARM:ROSE,glow:true,detail:0})
  b.box(.08,H,ZF-ZB,W0-.02,FL+H/2,(ZB+ZF)/2,{c:PLUM});b.box(.08,H,ZF-ZB,W1+.02,FL+H/2,(ZB+ZF)/2,{c:PLUM})
- b.box(L,1.95,.02,M,FL+.98,ZF+.02,{c:'#d8f4ff',glass:true})
+ b.box(L-.3,.06,.12,M,FL+2.02,ZF-.2,{c:'#ffd9a0',glow:true});b.box(L-.3,.03,.08,M,FL+.03,ZF-.12,{c:'#ffd9a0',glow:true});b.box(L,1.95,.02,M,FL+.98,ZF+.02,{c:'#2a3c66',glass:true})
 }
 function niche(b){
  // Shell behind the turntable: nine flutes on the west wall, a lit fan between them, two curled horns.

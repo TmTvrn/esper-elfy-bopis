@@ -24,7 +24,7 @@ def slabs():
     skylights.extend([x-a-.35,z-d-.35,2*a+.7,2*d+.7] for x,z,a,d in ((21.4,65,3.6,3.3),(32.2,63.4,5.2,4),(30.6,78.4,5.8,3.4),(19,79.4,2.6,3.4)))
     exits['0']['Canyon']=[38.6,72.25,3]
 def lay():
-    slabs();shops();clear_();streets_();small_();people_();play_()
+    slabs();shops();clear_();streets_();small_();people_();play_();extras_()
 
 def shops():
     move('G1',-20,74.5);move('GX',-4,74.5);move('R1',15,74.5,2);move('R2',23,74.5)
@@ -73,7 +73,7 @@ def clear_():
     lift('old cart pad',[23.9,23.6,2.2,2.8],None,y=(0,.5))
 
 def streets_():
-    open_=guest(L).difference(unary_union([box(-40,0,13,41),box(-40,41,-14,52.5)]))
+    open_=guest(L).union(box(-7,52,0,56)).difference(unary_union([box(-40,0,13,41),box(-40,41,-14,52.5)]))   # the Figure Nook stood on that bit of street
     def take(name,shape,**k):
         nonlocal open_
         g=open_.intersection(shape);open_=open_.difference(shape);land(name,L,g,**k)
@@ -179,7 +179,7 @@ def small_():
     # East Gate and the Rail door
     P('map','star',L,28.6,23.4,0)
     P('bench','star',L,37.6,23.2,0);P('bin','star',L,33.9,23.2,0);P('bin1','star',L,38.9,14.6,WEST);P('cartbay','star',L,38.4,12.6,WEST)
-    P('clock','star',L,31.4,23.3,0)
+    P('clock','star',L,35.7,23.3,0)
     P('planter','star',L,26.3,23.4,0)
     for x in (27,33.4,38):P('pendant','star',L,x,20.6,0,y=5.05)
     for i in range(3):
@@ -212,6 +212,13 @@ def figures_():
     F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.1,49.6,.5,.4,.913)
     put('fig_sighing_arch','dig',L,-9.4,58.6,.25)
 
+def extras_():
+    # Solids for the things drawn in park/north-extras.mjs, and what fills the last long gaps.
+    solid(L,'photo',[20,14,2.6,2.6],2.9,'Moon photo spot');solid(L,'photo',[19,16.9,.7,.7],1.5,'camera')
+    solid(L,'cart',[29.05,20.1,1.1,1.8],2.4,'Pin cart');solid(L,'cart',[37.1,17.3,1.6,.9],2,'Loot wagon')
+    solid(L,'basin',[38.1,68.2,1.9,1.9],.45,'Canyon spring')
+    put('perch','yard',L,39.4,67.4,WEST);put('safety','tide',L,-7.2,43.4,0);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('clock','yard',L,30.3,70.6,0)
+
 def crew_():
     # Crew at work and the things they use, each beside its own job.
     for n,x,z,a in (('crew_host_wave',27.7,16.25,NORTH),('crew_clerk_serve',31.15,16.75,NORTH),('crew_clerk_stand',33.35,16.75,NORTH),('crew_stocker_kneel',33.2,75.0,NORTH),
@@ -236,7 +243,7 @@ def people_():
     G(2.4,74.9,SOUTH,dict(type='watching',n=4,r=1.6),20);G(31,54.8,EAST,'family',21);G(33,63.8,SOUTH,dict(type='watching',n=6,r=4.2),22)
     G(18.6,72.6,EAST,'family',23);G(34.4,78,SOUTH,dict(type='watching',n=5,r=3),24)
     G(31.2,18.7,SOUTH,dict(type='queue',n=4),25);G(36.4,20.6,EAST,'family',26);G(28.3,18.6,SOUTH,'pair',27)
-    walks.append(dict(level=L,path=[[9.7,54.2],[9.7,72.4],[37.4,72.4],[37.4,54.2]],closed=True,n=16,seed=41))
+    walks.append(dict(level=L,path=[[9.7,54.2],[9.7,72.4],[36.7,72.4],[36.7,54.2]],closed=True,n=16,seed=41))
     walks.append(dict(level=L,path=[[-31,54.6],[5.4,54.4]],closed=False,n=9,seed=42))
     crowds.append(dict(level=L,seed=31,spots=[dict(x=20.1,z=68.9,ang=SOUTH,pose='sit'),dict(x=20.6,z=68.9,ang=SOUTH,pose='sit',age='child'),
         dict(x=28.2,z=36.7,ang=SOUTH,pose='sit'),dict(x=13.4,z=43,ang=SOUTH,pose='sit')]))

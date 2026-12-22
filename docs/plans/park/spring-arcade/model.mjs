@@ -111,23 +111,14 @@ export function site(){
   // Under the Station the ground plates are cut away too (the Station slab covers them), so the Underway is a real room, not a slot in the rock.
  const hole=basinCut.concat(cutRects([[-40,0,80,82],[-70,0,30,84]],D.holes['0']))
  const plate=(x0,x1,z0,z1,y,h,c)=>{for(const [x,z,w,d] of cutRects([[x0,z0,x1-x0,z1-z0]],hole))box(x+w/2,y,z+d/2,w,h,d,c)}
- plate(-260,260,-250,250,-1.8,1,'#276275')
- plate(-166.5,136.5,-85,143,-.75,1.2,'#377573')
- plate(-152,108,-62,98,-.32,.44,'#559386')
+ // Solid ground under everything paved; the meadow, the coast and the sea round it are in park/shore.mjs.
+ plate(-152,45,-41,98,-.32,.44,'#559386')
  for(const [x,z,w,d] of basinCut)pad([x,z,w,d],-2.3,.2,'#1f5566')
  // The near peaks, saddles and roof crest are one strata mesh now (park/mountain.mjs, drawn from park/land-out.mjs).
- for(let i=0;i<76;i++){
-   let t=tau*i/76, h=18+13*sin(7*t)+9*cos(13*t)
-   put('spire',193*cos(t),h/2-4,30+165*sin(t),27,h+3,25,'#536285')
- }
- for(let i=0;i<100;i++){
-    const x=107+9*sin(i*2.1)+5*cos(i*.31),z=115-i*1.15
-    plant(x,0,z,1.7+sin(i),i%3)
-    // A low shore plant at the boarding lookout keeps the two ramps visible.
-    if(i<42&&-137+i*2.3>-112&&!(P.streets&&Math.abs(-137+i*2.3+71)<16))plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:2+.7*cos(i),i%2)
- }
+ // The meadow, its trees and the lake are drawn in park/shore.mjs. This row of low plants stays along the harbour.
+ for(let i=0;i<42;i++)if(-137+i*2.3>-112&&!(P.streets&&Math.abs(-137+i*2.3+71)<16))plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:2+.7*cos(i),i%2)
  for(const [k,[x,X,z,Z]] of Object.entries(D.site)){
-    if(k==='Basin')continue // open water, not paving
+    if(['Basin','Air','Fire'].includes(k))continue // open water, the ferry landing (park/lake.mjs), the grass-paved strip (park/shore.mjs)
     const y=k==='Bridge'?6:k==='Shelf'?-.12:0
     pad([x,z,X-x,Z-z],y-.24,.23,/Coral|Moon|Dock|Bridge|Walk|Veranda/.test(k)?'#dcad8a':k==='Shelf'?'#967c99':'#4c506c')
     if(['Moon','Coral'].includes(k)){
@@ -147,23 +138,8 @@ export function site(){
  for(let i=0;i<9;i++){
     let x=-95+10*i;plant(x,0,i===8?-46.5:-39,1.6+.45*cos(i),i%2)
  }
- for(let i=0;i<34;i++){
-    const t=tau*i/34
-    if(sin(t)>.25&&cos(t)>-.24)continue // arrivalDock lays coping here along the passenger deck
-    put('stone',21+22*cos(t),-.49,-46+10*sin(t),4,1.15,2.5,'#716384')
- }
- put('post',21,-.22,-46,22,.5,11,'#35afb9')
  const water=[[0,.12,28],[-3,.12,19],[-3,.12,12],[-3,.12,1]]
  if(!P.streets)tube(water,.28,'#53efe0',true,true)      // the new stream lies flush in the floor
- for(let n=0;n<2;n++){
-    const [x,z,r]=n?[116,-42,14]:[34,-68,17.5]
-    put('band',x,n?17:10,z,r,r,r,C[n?3:1],n?.2:1.25,.22)
-    for(let a=0;a<(n?12:5);a++){
-        const t=tau*a/(n?12:5)
-        put('round',x+r*cos(t),n?17+r*sin(t):10+r*.315*sin(t),z-r*sin(t)*(n?.2:.95),2,1.3,1.8,C[4+a%4])
-    }
-    beam([x-6,-2,z],[x,11,z],.75,C[1]);beam([x+6,-2,z],[x,11,z],.75,C[1])
- }
  // Tangent stations cut through the ridge. The open middle bay frames the return train.
  for(const [k,[x,X,z,Z]] of Object.entries(D.platforms)){
    let y=D.stops[k][2]
@@ -188,14 +164,8 @@ export function site(){
    }
  }
  box(0,3.95,-22,22,.34,.8,C[1]) // The facade sign carries the name; the rail beam stays clear so the portal lip reads (integrator)
- // Reuse the checked eased centreline; avoid thousands of tiny draw calls.
- const path=D.track.filter((_,i)=>i%5===0).map(([x,z,y])=>[x,y-.58,z])
- path.push(path[0])
- for(let i=1;i<path.length;i++){
-    beam(path[i-1],path[i],.43,C[1])
-    if(i%3===0)put('seed',...path[i],.49,.46,.49,C[5],0,0,0,true)
- }
- for(let [x,z] of [[-74,60],[42,60],[-23,90],[96,12],[-44,90]]){
+ // The beam itself is one swept girder in park/line.mjs. These three fluted columns stand under it.
+ for(let [x,z] of [[-74,60],[42,60],[-44,90]]){
     const rail=D.track.find(([u,v])=>Math.abs(x-u)<.001&&Math.abs(z-v)<.001)
     const y=rail[2]-1.12
     put('flute',x,y/2,z,.93,y,.93,C[1]);put('flute',x,y-.35,z,1.24,.7,1.24,C[2],Math.PI)
@@ -357,6 +327,7 @@ export function structure(){
    if(P.streets&&(!item.room||P.retired?.includes(D.items.indexOf(item))))continue   // street pieces come from the new plan (park/streets.mjs)
    ctx.own=item.room||null
    group('shell'+l)
+   if(P.streets&&/^(Reveal flat|Exit lock)/.test(tag||''))continue   // theatre.mjs hangs its own cloth on these
    if(k==='screen'&&overlook(item)){
       // Overlook edge: keep the full-height guard but glaze it above a kerb so the void can be seen.
       pad(b,y,1.05,c);pad(b,y+1.05,.07,f,true);glass(b,y+1.12,h-1.12,'shell'+l);group('shell'+l)

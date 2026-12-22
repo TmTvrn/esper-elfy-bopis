@@ -123,7 +123,7 @@ function trellis(x0,x1,z,y0,h){
  const fruit=['#ff9a4a','#ff6f8f','#ffd25a','#8fe0a0']
  for(let i=0;i<=n;i++){const x=lerp(x0,x1,i/n);b.cyl(.035,h,x,F+y0+h/2,z,{c:BARK,n:6});b.ball(.06,x,F+y0+h+.03,z,{c:GOLD})}
  for(const s of [-1,1])for(let i=-3;i<n;i++){const a=[lerp(x0,x1,(s>0?i:n-i)/n),y0],e=[a[0]+s*(x1-x0)/n*3,y0+h],t0=Math.max(0,s>0?(x0-a[0])/(e[0]-a[0]):(x1-a[0])/(e[0]-a[0])),t1=Math.min(1,s>0?(x1-a[0])/(e[0]-a[0]):(x0-a[0])/(e[0]-a[0]));if(t1-t0>.05)b.bar([[lerp(a[0],e[0],t0),F+lerp(a[1],e[1],t0),z-.02],[lerp(a[0],e[0],t1),F+lerp(a[1],e[1],t1),z-.02]],.018,{c:'#a5764f',n:4,seg:2})}
- for(let i=0;i<n*26;i++){const x=lerp(x0,x1,hash(i,90)),y=F+y0+h*hash(i,91);leafBlade(b,[x,y,z-.05],-PI/2+(hash(i,92)-.5)*2.4,.34+.2*hash(i,93),.15,GREEN[i%4],-.35+.5*hash(i,94));if(i%9===0)b.ball(.1,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
+ for(let i=0;i<n*58;i++){const x=lerp(x0,x1,hash(i,90)),y=F+y0+h*hash(i,91);leafBlade(b,[x,y,z-.05-.12*hash(i,95)],-PI/2+(hash(i,92)-.5)*2.4,.4+.24*hash(i,93),.2,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],-.75+.45*hash(i,94));if(i%7===0)b.ball(.12,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
  put(b,'bean trellis')
 }
-export function trail(){giant();ridgeGate();lavaPath();camp();trellis(26.6,32.1,34.98,.35,2.6)}
+export function trail(){giant();ridgeGate();lavaPath();camp();trellis(26.6,32.1,34.98,.35,3.0)}

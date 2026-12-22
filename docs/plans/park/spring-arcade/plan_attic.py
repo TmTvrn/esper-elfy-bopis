@@ -4,6 +4,7 @@ from plankit import *
 N,E_,S_,W_=NORTH,EAST,SOUTH,WEST
 tau=2*pi
 def ringpt(deg,r):a=deg*pi/180;return round(r*cos(a),2),round(28+r*sin(a),2)
+ARCHES={'0':[(7,1),(33,-1),(33,1),(67,-1),(67,1),(97,1),(127,-1),(127,1),(162,-1),(162,1),(187,1),(217,-1),(217,1),(337,-1),(337,1)],'1':[(33,-1),(67,1),(127,-1),(162,-1),(217,1),(244,-1),(307,1),(337,-1)]}
 # Root columns stand round the well on every floor. One left the arrival view and two left the ramp landings.
 ROOTS=[7,33,67,97,127,162,187,217,244,307,337]
 def rooms_():
@@ -25,6 +26,7 @@ def rooms_():
     cluster('PEPPER','2',[24.3,35.5,1,.8],('2',32.6,26.9,0))
     cluster('BRAMBLE','2',[15.9,36,1.4,4],('2',24.55,37.6,0))
     cluster('MUDBERRY','2',[14.5,40.35,9.6,7.2],('2',14.5,37.35,0))
+    cluster('A4-TENT','2',[32.1,35.9,2.4,2.0],('2',33.5,35.9,0))
     cluster('SCR-A3S','2',[-.25,.95,.4,4.3],None);cluster('SCR-A4','2',[25.95,34.75,10.1,.3],None);cluster('SCR-A3','2',[-27.05,29.95,.45,7.6],None)
     for q in solids:
         if q['l']=='2' and q['k']=='screen' and q['b'][:2]==[-27,30]:q['b']=[-27,33.4,.35,4.1]
@@ -36,6 +38,14 @@ def rooms_():
     solid('2','giant',[26.6,28.3,4.4,4.6],4.8,'giant');solid('2','peak',[27.9,17.4,5.2,5.4],7,'peak')
     solid('2','cube',[17,32.7,3.1,3],3,'cube');solid('2','camp',[36.6,23.4,1.4,4],4.3,'ridge');solid('2','camp',[33.5,24.1,1.5,1.6],2.3,'packs')
     solid('2','letters',[15,38.4,8.4,2.2],2.6,'berry');solid('2','rock',[14.6,13.2,1,2],4,'gate W');solid('2','rock',[19.4,13.2,1.1,2],4,'gate E')
+    solid('1','falls',[-2.36,12.6,4.72,.98],1.1,'falls table')
+    for a in (-104,-76):solid('1','falls',[round(14.95*cos(a*pi/180)-1.0,2),round(28+14.95*sin(a*pi/180)-.4,2),2,.8],.6,'falls wing')
+    for l,arr in ARCHES.items():
+        for d,q in arr:
+            x,z=ringpt(d+q*3.7,14.75-.09*int(l));r=.33-.11*int(l);solid(l,'arch',[round(x-r,2),round(z-r,2),2*r,2*r],2.5,f'arch{d}')
+    solid('2','table',[-34.6,39.7,2.3,1.9],.95,'conductor');solid('2','weaver',[-22.95,10.85,2,1.9],2.4,'weaver');solid('2','plinths',[-19.3,8.9,8.9,1.5],1.2,'perfume row')
+    solid('2','theatre',[6.6,44.9,6.3,.6],4.2,'root theatre')
+    solid('2','table',[-5.1,4.85,.9,.62],.8,'folding table')
     solid('2','terrace',[4.4,46,9.2,5.6],1.6,'terrace')
     solid('2','dune',[-35.2,1.05,2.4,2.2],1.5,'dune W');solid('2','dune',[-26.4,1,2.6,2.6],1.9,'dune E');solid('2','dune',[-35,8.2,2.2,2],1,'dune N')
     for x,z in ((-30.9,9.9),(-28.9,10.1),(-24.8,5)):solid('2','pod',[x-.8,z-.8,1.6,1.6],2,'pod')
@@ -96,7 +106,7 @@ def small_():
     p('tree',O,24,14.6);p('bin',O,25.8,12.7,N);p('lamp',O,21.7,13);p('bench',O,23.4,17.6,E_);p('lamp',O,25.4,20.6);p('planter',O,25.2,24.4,W_)
     p('cartbay',O,22.1,21.6);p('bin',O,21.2,23.9,S_)
     p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,38.2,13,N);p('map',O,26.6,54.9,S_);p('safety',O,20.35,30.2,W_);p('aed',O,37.2,52.4,N)
-    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,15.6,E_)
+    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bench',O,24.3,21.9,2.356);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,15.6,E_)
     p('perch',O,18.4,30.6);p('lamp',O,21.5,36.7);p('bench',O,24.9,34,E_);p('bin',O,24.7,46.2,W_)
     p('tree',O,20.8,46.3);p('water',O,22.4,47.6,S_);p('safety',O,26.6,52.5,N);p('bench',O,30,54.6,S_);p('bin',O,33,54.6,S_);p('lamp',O,23.6,54.6)
     p('tree',O,-9.8,44.6);p('planter',O,-7.6,46.2,S_);p('bin',O,-13.3,45.4,E_);p('bin',O,14.45,39.3,W_);p('safety',O,-8.4,47.7,S_)
@@ -116,6 +126,7 @@ def figs_():
     stand('plinth','cloud',-28.4,20,E_,('lullabane',.45,1));stand('plinth','cloud',-28.4,27,E_,('lanterngrin',.45,.976))
     stand('case','cloud',-24.9,29.2,E_,('crinkleton',1.05,.3),('nova_twinkle',1.55,.29),('pluvia_grey',.55,.262))
     stand('case','tide',-24.9,38.4,E_,('vitreel',1.55,.262),('puffpet',1.05,.35),('trunkle',.55,.336))
+    stand('case','cloud',-34.6,50.7,E_,('bow_spectra',1.05,.233));stand('podium','cloud',-17.3,18.4,N,('big_compact',.4,.938))
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='2',x=x,y=y,z=z,ang=ang,text=text,**k))
     hang=lambda land,x,z,ang,lines,y=2.95:signs.append(dict(kind='hang',land=land,level='2',x=x,y=y,z=z,ang=ang,drop=1.2,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
@@ -125,6 +136,8 @@ def signs_():
     gates.append({'from':'cloud','to':'paper','level':'2','x':-9.3,'z':10,'ang':-pi/2,'w':3.6,'h':3.6,'depth':1.2})
     s('exit','cloud',-39.6,2.7,10.3,E_);s('exit','orchard',37.75,2.9,42.7,S_)
 def people_():
+    for w in walks: # the Loop's lane steps out behind the Falls table
+        if w['level']=='1' and w.get('closed') and len(w['path'])>12:w['path']=[[round(x*k,2),round(28+(z-28)*k,2)] for x,z in w['path'] for k in [1+.055*(z<16.2 and abs(x)<11)]]
     walk=lambda path,n,seed,**k:walks.append(dict(level='2',path=[list(p) for p in path],n=n,seed=seed,**k))
     walk([(round(16.3*cos(tau*i/28),2),round(28+16.3*sin(tau*i/28),2)) for i in range(28)],18,41,closed=True)
     walk([(-7,10.6),(19,10.6)],8,42,closed=False)
@@ -132,7 +145,7 @@ def people_():
     g=lambda x,z,ang,kind,seed:groups.append(['2',x,z,ang,kind,seed])
     g(30.5,20.1,W_,dict(type='watching',n=8,r=4.2),44);g(28.8,30.6,S_,dict(type='watching',n=6,r=3.9),45);g(18.6,34.2,E_,dict(type='watching',n=4,r=2.7),46)
     g(-30.9,22.4,S_,dict(type='watching',n=5,r=3.2),47);g(-16.4,13.4,S_,dict(type='friends',n=3),48);g(-12,13.2,S_,'pair',49)
-    g(6,2.1,N,'pair',50);g(-1,4.4,N,'family',51);g(0,53.6,N,dict(type='friends',n=4),52);g(-6,53.7,N,'family',53);g(7,53.8,N,'pair',54)
+    g(9.3,2.1,N,'pair',50);g(-1,4.4,N,'family',51);g(0,53.6,N,dict(type='friends',n=4),52);g(-6,53.7,N,'family',53);g(7,53.8,N,'pair',54)
     g(-20.2,36.6,E_,'pair',55);g(34.6,33.2,E_,'family',56);g(24.6,51,W_,'pair',57);g(-29,40.6,N,'pair',58);g(18.8,44.9+1.2,N,'pair',59)
 def jobs_():
     # One light switch for each land, by the staff way in, with the job spot in front of it.
@@ -140,7 +153,7 @@ def jobs_():
         put('switch',land,'2',x,z,ang);job('power','2',x+dx,z+dz,ang,name,land=land)
     j=lambda kind,x,z,ang,note,**k:job(kind,'2',x,z,ang,note,**k)
     j('fill',33.9,43.5,E_,'Fill the trail wall from the freight landing');j('fill',35.3,26.2,E_,'Hang packs at base camp');j('fill',0,1.9,S_,'Fill the paper shelf')
-    j('face',6,2.4,N,'Fold three display boxes');j('face',-29.4,25,W_,'Straighten the plush at the pit');j('mop',-21.4,4,W_,'Polish the jewel glass')
+    j('face',5.2,2.25,N,'Fold three display boxes');j('face',-29.4,25,W_,'Straighten the plush at the pit');j('mop',-21.5,6.5,W_,'Polish the jewel glass')
     j('hand',30.7,37.6,N,'Water the orchard bed');j('mop',6,53.4,N,'Sweep blossom off the platform');j('hand',30.5,24.1,S_,'Top up the ore cart at Ember Peak')
     j('wind',-2.7,46.6,N,'Wind the platform clock');j('bin',3.6,46.3,N,'Empty the sorting bins');j('bin',25.8,13.7,S_,'Empty the sorting bins')
     j('fetch',22.1,20.2,N,'Bring back the stray carts');j('hand',33,43.1,S_,'Reset the lifting toy');j('scan',-31,40,N,'Find a puzzle box for an order');j('pick',34.0,45.5,E_,'Pick a day pack')

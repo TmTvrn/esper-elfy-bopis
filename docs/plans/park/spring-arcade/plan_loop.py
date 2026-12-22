@@ -62,6 +62,8 @@ def rooms_():
         if q['l']=='G' and q['k']=='lift':q['door']='n'
     for x in (-35.1,-25.06):solid('G','rail',[x,63.45,.16,6.1],.75,'house')
     for x in (-34.9,-28.4):solid('G','rail',[x,63.45,3.3,.2],.75,'house')
+    solid('1','bench',[-18.35,37.5,1.5,.85],1,'mender');solid('1','post',[18.95,16.8,.4,.4],1.7,'height');solid('1','easel',[-16.8,12.6,.8,.6],1.3,'pot')
+    solid('1','settee',[-30.75,25.9,.62,8],.75,'cove');solid('1','settee',[-29.65,25.15,3.4,.68],1.1,'cove')
     solid('1','vitrine',[-2.3,63.05,8.25,1.4],3,'parade');solid('1','plinth',[-1.95,72.65,2.5,2.45],.4,'parade')
     solid('1','pantry',[-26.2,12.4,7,.85],2.9,'cold');solid('1','pantry',[-26.1,15.8,9.9,2.85],2.6,'middle')
     solid('1','pantry',[-25.2,21.4,5.7,.6],1.6,'snack');solid('1','pantry',[-26.6,13.25,.6,1.5],2.4,'grown')
@@ -85,7 +87,7 @@ def lay():
     land('crew','1',B(rooms['LANE1']['b']),ceil=11.64,drop=.5);land('crew','1',B(rooms['HATCHN']['b']),ceil=9.98,drop=.4);land('crew','1',B(rooms['STAGE']['b']),ceil=11.64,drop=.6)
     dress('market','1','ST-SW','FL-SW','DW-SW','MEP0','GREASE')
     dress('clock','1','PL-W','ST-NW','GR');dress('clock','1','FL-NW',door='S')
-    dress('collect','1','PL-N','MEP2','FL-N','ST-N2')
+    dress('collect','1','PL-N','MEP2','ST-N2');dress('collect','1','FL-N',door='S')
     dress('midway','1','PL-E','MEP1','ST-P','ST-SE','ST-NE','MEP3');dress('midway','1','FL-NE',door='S');dress('midway','1','FL-SE',door='N')
     walls_();rails_();small_();signs_();people_();jobs_()
 def walls_():
@@ -140,7 +142,7 @@ def small_():
     p('bench',C,-24,41.1);p('bench',C,-20.6,41.1);p('bin',C,-18.3,41.1);p('planter',C,-28.6,38.2,S_)
     p('bin',C,-31.2,37.4,S_)
     p('lamp',C,-24.4,33.2)
-    p('bench',C,-22.6,59.1,S_);p('tree',C,-26.2,37.2);p('safety',C,-35,37.4,S_);p('water',C,-33.2,38.4,S_);p('map',C,-17.9,37.6,S_)
+    p('bench',C,-22.6,59.1,S_);p('tree',C,-26.2,37.2);p('safety',C,-35,37.4,S_);p('water',C,-33.2,38.4,S_);p('map',C,-23.2,31.85,N)
     # Canopy Market
     p('tray',M,-12.6,8.1,N);p('wash',M,-10.7,8.15,N);p('water',M,-9.2,8.15,N);p('bin1',M,-7,8.1);p('bin',M,19.4,8.2,N)
     p('bin',M,-16.6,19.6,E_);p('planter',M,-13.8,14.6,E_);p('perch',M,-16.7,21.3,E_);p('bench',M,-27.6,24.3,S_)
@@ -155,12 +157,16 @@ def small_():
     p('water',G,24.9,40.6,W_);p('bin',G,24.6,43.6,S_)
     p('cartbay',G,37.6,38.6,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35);p('perch',G,16.8,36);p('perch',G,16.8,37.6);p('safety',G,25.4,38.8,W_)
     p('bench',G,38.9,31.2,W_)
+    p('fig_wander_stage',G,38.75,15.3,W_)                      # puppet stage beside the south-east stair
+    # figures with floor of their own
+    for who,kind,land,l,x,z,ang,y,k in (('big_harp','podium','clock',G,-14.2,73.4,S_,.4,.913),('orbitot','dome','clock',C,-28.9,49.6,S_,.93,.35),('hush_behind','plinth','midway','G',-20.75,63.4,W_,.45,.777)):
+        put(kind,land,l,x,z,ang);put('fig_'+who,'',l,x,z,ang,y=y,s=k)
     # Backstage
     q=lambda k,x,z,a=0,**o:put(k,'','1',x,z,a,**o)
     q('costumerail',33.4,43.9,N);q('mirror_crew',28.2,43.7,N);q('sofa_crew',30.6,50.9,S_);[put('pendant','crew','1',x,z,0,y=4.4) for x,z in ((28.4,45.6),(32.4,45.6),(28.4,49.6),(32.4,49.6))]
     p('bin',G,33.4,53)
     p('bench',G,29,55.1,S_);p('bench',G,36,55.1,S_);p('lamp',G,32.4,55.2);p('map',G,37.4,52.9)
-    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-30.3,22.7,E_);p('safety',M,-29.4,24.5,S_);p('water',G,25.1,22.8,W_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,24.4,14.2)
+    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('safety',M,-23.9,24.35,S_);p('water',G,25.1,22.8,W_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,24.4,14.2)
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='1',x=x,y=y,z=z,ang=ang,text=text,**k))
     s('shop','market',-24,4.15,12.2,N,'Sky Canteen')

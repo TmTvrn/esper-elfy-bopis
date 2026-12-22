@@ -9,6 +9,7 @@ import {under} from './north-under.mjs'
 import {ink} from './north-ink.mjs'
 import {games} from './north-games.mjs'
 import {gate} from './north-gate.mjs'
+import {extras} from './north-extras.mjs'
 export function landNorth(){
- linings();canyon();yard();under();ink();games();gate();tumble()
+ linings();canyon();yard();under();ink();games();gate();tumble();extras()
 }

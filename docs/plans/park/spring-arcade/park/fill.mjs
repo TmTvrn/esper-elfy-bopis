@@ -18,6 +18,9 @@ export const gaps=[]
 export const untidy=[]
 export const fillStats={packs:0,clipped:0,byRun:{},levels:{}}
 const meshes={}, queue=[], home=new Map(), deptSpots={}
+// Every pack that stands on a shelf, by id and by product; a facing is one front place with what is behind and on it.
+const byId=new Map(), byProduct=new Map(), facings=new Map()
+let shared
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const roll=s=>(hash(s)%100003)/100003
 const pools={}
@@ -48,7 +51,7 @@ export function facePacks(run,f){
     const u=f.x-f.w/2+(m%f.cols+.5)*W, v0=f.y+(Math.floor(m/f.cols)+.02)*J
     const w=W*.956, h=J*.96, dz=flat?.014:ROUND.has(shape)?Math.min(d*.965,w):d*.965
     const vf=flat?.014:.51*d
-    add(run,key,shape,w,h,dz,u,v0,vf,{sale:true})
+    add(run,key,shape,w,h,dz,u,v0,vf,{sale:true,id:tag+':f'+Math.round(f.x*1000)+'.'+Math.round(f.y*1000)+':'+m})
     if(fam==='peg'||fam==='rail')run.part(u,v0+h+.012,(vf+dz/2+depth-.03)/2,.01,.01,depth-.03-vf-dz/2,'#231d40')
   }
 }
@@ -203,7 +206,7 @@ function build(){
   }
   const live=queue.filter(q=>!q.hit)
   for(const q of queue)if(q.hit&&q.hit!=='empty'&&!q.ghost){fillStats.clipped++;const r=fillStats.byRun[q.run]??={};r[q.hit]=(r[q.hit]||0)+1}
-  const mat=material(), geo=Object.fromEntries(SHAPES.map(s=>[s,packGeometry(s)]))
+  const mat=shared=material(), geo=Object.fromEntries(SHAPES.map(s=>[s,packGeometry(s)]))
   const verts=Object.values(geo).reduce((a,g)=>a+g.attributes.position.count,0)
   const col=new T.Color(), c4=new T.Vector4(), spot=new Map()
   for(const l of [...new Set(live.map(q=>q.level))]){
@@ -224,12 +227,71 @@ function build(){
         if(!g){g={...where,need:0,ids:[]};spot.set(k,g);gaps.push(g)}
         g.need++;g.ids.push(id)
       }else{tris+=geo[q.shape].attributes.position.count/3;fillStats.packs++}
+      record(q,mesh,id,where,q.gap?spot.get(q.run+':'+q.block+(q.mirror?'m':'')):null)
       if(q.messy){untidy.push({...where,id});home.set(l+':'+id,{...q,ang:q.ang-(q.turn-(q.mirror?Math.PI:0))})}
     }
     ctx.group('fit'+l).add(mesh);meshes[l]=mesh
     fillStats.levels[l]={instances:list.length,triangles:tris}
   }
   queue.length=0
+}
+function record(q,mesh,inst,where,gap){
+  let id=q.id||q.run+':'+q.product+':'+inst
+  while(byId.has(id))id+="'"
+  const f=q.block===undefined?id:q.run+':'+q.block+':'+q.slot+(q.mirror?'m':'')
+  const r={id,product:q.product,mesh,inst,where,gap,row:q.ghost?1:0,stack:q.stack||0,facing:f}
+  byId.set(id,r)
+  ;(byProduct.get(q.product)||byProduct.set(q.product,[]).get(q.product)).push(r)
+  ;(facings.get(f)||facings.set(f,[]).get(f)).push(r)
+}
+const bare=product=>product.replace(/^stock\//,'')
+/** The visible packs of a product, front row first and the top of a stack before what carries it. With near {level,x,z},
+ *  each row is sorted by distance from there. Accepts 'stock/<id>' or '<id>'. */
+export function where(product,near){
+  const d=r=>near?(r.where.level===String(near.level)?0:1000)+Math.hypot(r.where.x-near.x,r.where.z-near.z):0
+  return (byProduct.get(bare(product))||[]).filter(r=>r.mesh.getVisibleAt(r.inst))
+    .sort((a,b)=>a.row-b.row||d(a)-d(b)||b.stack-a.stack)
+    .map(({id,where:{level,run,deck,x,y,z,ang}})=>({level,run,deck:deck??y,x,y,z,ang,id}))
+}
+/** Take one pack off the shelf. A facing with nothing left joins `gaps`. False if it is not there. */
+export function take(id){
+  const r=byId.get(id)
+  if(!r||!r.mesh.getVisibleAt(r.inst))return false
+  r.mesh.setVisibleAt(r.inst,false)
+  const all=facings.get(r.facing)
+  if(all.some(o=>o.mesh.getVisibleAt(o.inst)))return true
+  const out=all.filter(o=>!o.gap?.ids.includes(o.inst)), front=all.find(o=>!o.row&&!o.stack)||r
+  if(out.length){
+    const gap={...front.where,need:out.length,ids:out.map(o=>o.inst),taken:true}
+    for(const o of out)o.gap=gap
+    gaps.push(gap)
+  }
+  return true
+}
+/** Set a taken pack back in its place. */
+export function put(id){
+  const r=byId.get(id)
+  if(!r||r.mesh.getVisibleAt(r.inst))return false
+  r.mesh.setVisibleAt(r.inst,true)
+  const gap=r.gap,i=gap?gap.ids.indexOf(r.inst):-1
+  if(i>=0){gap.ids.splice(i,1);gap.need=gap.ids.length;if(!gap.need&&gap.taken)gaps.splice(gaps.indexOf(gap),1)}
+  return true
+}
+/** One pack of a product as its own small mesh, for a hand or a tote: origin at the middle of its base, front +z. */
+export function hold(product){
+  const key=bare(product),p=P[key]
+  if(!p||!shared)return null
+  const r=byProduct.get(key)?.[0],M=new T.Matrix4()
+  let size
+  if(r){const s=new T.Vector3();r.mesh.getMatrixAt(r.inst,M).decompose(new T.Vector3(),new T.Quaternion(),s);size=s}
+  else size=new T.Vector3(p.w/1000,p.h/1000,p.d/1000)
+  const geo=packGeometry(p.shape),mesh=new T.BatchedMesh(1,geo.attributes.position.count,0,shared),i=mesh.addInstance(mesh.addGeometry(geo))
+  geo.dispose()
+  mesh.setMatrixAt(i,M.makeScale(size.x,size.y,size.z))
+  const col=new T.Color(p.col[0]);mesh.setColorAt(i,new T.Vector4(col.r,col.g,col.b,p.cell))
+  mesh.name='held pack';mesh.sortObjects=mesh.frustumCulled=mesh.perObjectFrustumCulled=false;mesh.userData.noClip=true
+  mesh.userData.product=key;mesh.userData.size=[size.x,size.y,size.z]
+  return mesh
 }
 /** Put n packs back into a gap (default: all it needs). Returns how many are still missing. */
 export function restock(gap,n=gap.need){
@@ -245,5 +307,5 @@ export function faceUp(item){
 export function stockShelves(){
   const finish=ctx.finish
   ctx.finish=()=>{ctx.finish=finish;finish();build()}
-  ctx.stock={gaps,untidy,restock,faceUp,stats:fillStats,meshes}
+  ctx.stock={gaps,untidy,restock,faceUp,where,take,put,hold,stats:fillStats,meshes}
 }

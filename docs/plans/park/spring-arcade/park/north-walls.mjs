@@ -20,18 +20,18 @@ export function linings(){
  for(const [ang,list] of [[0,[['↑','Switchyard'],['↑','Understone'],['←','Diggings'],['→','Ink Arcade'],['↓','Tide Court']]],[PI,[['↑','Tide Court'],['↑','Front doors'],['←','Tumble Grove'],['←','East Gate'],['↓','Switchyard']]]]){
   const s=ang?-1:1,z=46.2-s*.155
   ctx.sign(ang?'To the spring':'To the Yard',4.2,3.42,z,2.1,.44,'#2c1848',ang,'#ffd98a')
-  list.forEach(([a,t],i)=>{ctx.sign(a,4.2-s*.76,2.97-i*.3,z,.44,.2,'#2c1848',ang,'#8ff5e0');ctx.sign(t,4.2+s*.24,2.97-i*.3,z,1.5,.22,'#ffe2b0',ang,'#3a1a4a')})
+  list.forEach(([a,t],i)=>{ctx.sign(a+'  '+t,4.2,2.97-i*.3,z,2.0,.23,'#ffe2b0',ang,'#3a1a4a')})
  }
 }
 // Tide Court side of the low seat wall: five carved panels under a long planter.
 function planter(b){
  for(let i=0;i<5;i++){
   const x=6.6+i*1.2,c=[['#b0305e','#ff7a9a'],['#0f7f8c','#5fe0d0'],['#c8641e','#ffc25a']][i%3]
-  b.box(1.0,.96,.05,x,.74,45.33,{c:['#3a1c4e','#5e3478'],bevel:.02});for(const s of [-1,1]){b.box(.05,1.02,.07,x+s*.51,.74,45.32,{c:'#e0a040'});b.box(1.06,.05,.07,x,.74+s*.5,45.32,{c:'#e0a040'})}
-  for(let k=0;k<6;k++){const t=k*PI/3;b.bar([[x,.74,45.3],[x+.34*Math.sin(t),.74+.34*Math.cos(t),45.28]],u=>.075*(1-Math.abs(u-.5)*1.5)+.012,{c,n:4,smooth:false})}
-  b.ball(.085,x,.74,45.26,{c:'#ffe9a8',glow:true,detail:1})
+  b.box(1.0,.96,.05,x,.74,45.21,{c:['#3a1c4e','#5e3478'],bevel:.02});for(const s of [-1,1]){b.box(.05,1.02,.07,x+s*.51,.74,45.2,{c:'#e0a040'});b.box(1.06,.05,.07,x,.74+s*.5,45.2,{c:'#e0a040'})}
+  for(let k=0;k<6;k++){const t=k*PI/3;b.bar([[x,.74,45.18],[x+.34*Math.sin(t),.74+.34*Math.cos(t),45.16]],u=>.075*(1-Math.abs(u-.5)*1.5)+.012,{c,n:4,smooth:false})}
+  b.ball(.085,x,.74,45.14,{c:'#ffe9a8',glow:true,detail:1})
  }
- b.box(6.1,.12,.12,9,.1,45.34,{c:'#2a1440'})
+ b.box(6.1,.12,.12,9,.1,45.28,{c:'#2a1440'})
  for(let i=0;i<26;i++){const r=(i*.618)%1,x=6.15+i*.228,z=45.46+.12*(r-.5),h=.22+.3*r
   for(const s of [-1,0,1])b.bar([[x,1.42,z],[x+s*.1,1.42+h*.7,z-.04*s],[x+s*.24,1.42+h*(s?.8:1.1),z-.08]],t=>.05*(1-t*.8),{c:r>.5?['#1d6a4a','#7fd676']:['#0f5a5e','#4fc7a6'],n:4})
   if(i%3===0)b.ball(.07+.03*r,x,1.5+h,z-.03,{c:i%2?['#d8407a','#ffb0c8']:['#e08a1e','#ffe08a'],detail:1})}

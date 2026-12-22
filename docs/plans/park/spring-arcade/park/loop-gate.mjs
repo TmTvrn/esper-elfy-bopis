@@ -81,7 +81,21 @@ function wing(b,s){
  // one hanging lantern under the middle of the fan
  const m=rib(3)(.6);b.bar([m,[m[0],m[1]-.45,m[2]]],.012,{c:BR2,n:4});b.lathe([[.05,-.42],[.2,-.26],[.24,-.04],[.1,.1]],m[0],m[1]-.5,m[2],{n:8,c:['#ffa94a',CREAM],glow:true});b.cyl(.14,.05,m[0],m[1]-.41,m[2],{c:BR,n:8})
 }
+// Framed travel pictures, 1.7 m wide: layered enamel hills, a small coach on its line, a lamp above.
+function travel(b,x,z,a,k){
+ const sky=[['#3a2a86','#ff9a6a'],['#0f4f7a','#7fe0e0']][k],w=.8,box=(p,c,d)=>b.slab(p,.03,0,0,d,{c})
+ b.at(x,TOP+1.9,z,a,()=>{
+  b.box(1.86,2.26,.08,0,0,0,{c:[BR2,BR],bevel:.03});b.box(1.66,2.06,.03,0,0,-.045,{c:sky})
+  if(k===0){b.cyl(.34,.02,.3,.42,-.065,{c:'#ffe0a0',glow:true,n:22,rx:PI/2});box([[-w,-1],[w,-1],[w,-.15],[.45,.25],[.1,-.1],[-.3,.52],[-w,-.05]],'#5a3a9a',-.07);box([[-w,-1],[w,-1],[w,-.5],[.35,-.05],[-.1,-.45],[-.5,-.12],[-w,-.4]],'#b0457a',-.09);box([[-w,-1],[w,-1],[w,-.72],[.1,-.55],[-w,-.78]],'#1f6a4d',-.11)
+   b.bar([[-w,.0,-.12],[0,-.1,-.13],[w,.12,-.12]],.014,{c:CREAM,n:4});for(let i=0;i<3;i++){b.chamfer(.26,.17,.04,-.36+i*.32,-.2+.02*i,-.13,{c:[TEAL,'#ffc25a',ROSE][i],r:.03});for(const s of [-1,1])b.box(.06,.06,.01,-.36+i*.32+s*.06,-.18+.02*i,-.157,{c:WARM,glow:true})}}
+  else{b.cyl(.56,.03,0,.2,-.07,{c:'#2a2a6e',n:26,rx:PI/2});b.ring(.56,.035,0,.2,-.09,{c:'#ffc25a',n:26,m:5});for(let i=0;i<8;i++){const t=i*PI/4;b.bar([[0,.2,-.09],[.56*cos(t),.2+.56*sin(t),-.09]],.014,{c:BR,n:4});b.ball(.055,.56*cos(t),.2+.56*sin(t),-.11,{c:i%2?ROSE:TEAL,glow:true,detail:0})}b.ball(.1,0,.2,-.11,{c:WARM,glow:true})
+   for(let r=0;r<3;r++)box([[-w,-1],[w,-1],...Array.from({length:9},(_,i)=>[w-w*i/4,-.44-r*.17+.05*(i%2)])],['#1f7f9a','#2fb0b8','#8ff0e0'][r],-.1-.02*r)}
+  for(const [y,r] of [[1.13,.05],[-1.13,.05]])b.bar([[-.95,y,-.03],[.95,y,-.03]],r,{c:BR,n:6})
+  b.bar([[0,1.15,0],[0,1.42,-.12],[0,1.38,-.4]],.025,{c:BR2,n:5});b.lathe([[.2,0],[.12,.1],[.04,.13]],0,1.27,-.42,{n:9,c:[DEEP,GREEN]});b.box(.2,.03,.1,0,1.265,-.42,{c:WARM,glow:true})
+ })
+}
 export function loopGate(){
+ hero('Sky Gate · travel pictures','props1',b=>{travel(b,4.72,79.75,-PI/2,0);travel(b,6.4,81.28,PI,1)})
  hero('Sky Gate · piers and beam','props1',b=>{for(const s of [-1,1]){const x=X+s*2.62;b.bar([[X+s*3.25,TOP+2.42,Z],[x+s*.1,TOP+2.62,Z],[x,TOP+2.5,Z]],.035,{c:BR,n:5,seg:8})};pier(b,-1);pier(b,1);beam(b);ringFrame(b)})
  hero('Sky Gate · glass fans','props1',b=>{wing(b,-1);wing(b,1)})
  mover('Sky Gate · wheel','props1',[X,WY,Z],wheel,(o,t)=>o.rotation.z=t*.11)

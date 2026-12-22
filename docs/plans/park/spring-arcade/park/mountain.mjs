@@ -2,7 +2,7 @@
 // Coordinates are park metres. Heights are absolute, so the rock bands run unbroken from peak to peak and across the roof.
 import * as T from 'three'
 import {ctx} from '../model.mjs'
-import {solid,place,mix,clamp,PI,tau,sin,cos} from './kit.mjs'
+import {solid,place,geometry,mix,clamp,PI,tau,sin,cos} from './kit.mjs'
 import {OUT} from './props-out.mjs'
 
 const ROOF=19.67, GROUND=-.35, DIP=.11
@@ -16,9 +16,10 @@ const ridge=(x0,z0,x1,z1,h0,h1,w0,w1=w0,floor=0)=>F.push({x0,z0,x1,z1,h0,h1,w0,w
 const peak=(x,z,h,rx,rz,floor=0)=>F.push({x0:x,z0:z,x1:x,z1:z,h0:h,h1:h,w0:rx,w1:rx,kz:rx/rz,floor})
 const spurs=(x,z,h,r,n,turn,floor=0)=>{for(let i=0;i<n;i++){const a=turn+i*tau/n+hash(i,x)*.7,d=r*(.75+hash(i,z)*.4);ridge(x,z,x+cos(a)*d,z+sin(a)*d,h*.86,floor+(h-floor)*.22,r*.32,r*.17,floor)}}
 // The Shoulder, over the south-east corner, falling west.
-peak(31,8,41,13.5,11.5,ROOF);peak(36.5,4,34,8,7);peak(39,9,31,6,6);peak(25,10,35,8,8,ROOF)
+// Two horns with a saddle between, so the ringed planet (compass 47) rises out of the summit from the arrival walk.
+peak(31,8,42,13,11,ROOF);peak(36.5,3,28,8,7);peak(39,9,29,6,6);peak(43.6,1.5,37,5.2,5.5);peak(25,10,35,8,8,ROOF)
 ridge(30,8,14,9,36,30,9.5,8,ROOF);ridge(14,9,0,9,30,27,8,7.5,ROOF);ridge(0,9,-22,7,26.5,24,6.5,5.5,ROOF);ridge(-22,7,-38,5,24,22,5.5,4.5,ROOF)
-spurs(31,8,41,13,6,.4,ROOF);spurs(36.5,6,35,9,4,-1.2)
+spurs(31,8,41,13,6,2.2,ROOF)
 // The ridge north along the east parapet, through the cutting, to the north-east peak.
 ridge(35,15,39,24,31,27,7,5,ROOF);ridge(39.5,24,39.5,40,27,28,5,4.6,ROOF);ridge(39.5,40,40,53,28,23,4.8,4.5,ROOF);ridge(42,62,46,70,30,34,6,8)
 peak(50,74,43,14,12);peak(45,79,33,8,7);peak(56,70,29,8,8)
@@ -41,7 +42,7 @@ let rail
 function cap(x,z){
  let c=99
  rail??=ctx.D.track.filter((_,i)=>i%2===0)
- for(const [u,v,t] of rail)if(Math.abs(x-u)<4.4&&Math.abs(z-v)<4.4&&Math.hypot(x-u,z-v)<4.4)c=Math.min(c,t-1.7)
+ for(const [u,v,t] of rail)if(Math.abs(x-u)<5.4&&Math.abs(z-v)<5.4&&Math.hypot(x-u,z-v)<5.4)c=Math.min(c,t-2)
  if(z>54&&z<66&&x<60)c=Math.min(c,11)
  if(x>40.3&&x<70&&z>11.5&&z<52)c=Math.min(c,z<19||x>44.6?GROUND:17.6+Math.max(0,44-x)*3)
  return c
@@ -75,7 +76,8 @@ function base(x,z){
  if(z<0){if(x>40.3||x<-58)return GROUND;if(x<-40.3)return 11.2
    return Math.abs(x)<8.6?16.4:17+noise(x*.3,3)*1.3}
  if(x>40.3&&x<45&&z>11.5&&z<53)return 16.6+noise(z*.3,x*.3)*1.4
- if(x>-40.3&&x<40.3&&z<82.2){
+ if(x>-40.3&&x<40.3&&z<(x>-20.3?86.7:82.2)){   // the Station reaches 4.5 m further north
+
    if(z>55.4)return 10.45
    return ROOF
  }
@@ -84,18 +86,20 @@ function base(x,z){
 const BANDS=[[1.6,OUT.deep],[1.9,'#62408c'],[.6,'#a9647a'],[1.5,'#6e4896'],[.14,OUT.seam],[1.7,OUT.ame],[1.4,'#62408c'],[.75,OUT.sand],[1.3,'#8154a8'],[.3,OUT.sand2],[1.2,OUT.ame]]
 const PERIOD=BANDS.reduce((n,b)=>n+b[0],0)
 const band=y=>{let t=((y%PERIOD)+PERIOD)%PERIOD,lo=y-t;for(const [h,c] of BANDS){if(t<h)return{c,lo,hi:lo+h};t-=h;lo+=h}return{c:OUT.ame,lo,hi:lo+.1}}
-function mesher(){
+/** Collects faceted rock. `wash` may tint every colour, for land that stands farther off. */
+export function mesher(wash=k=>k){
  const pos=[],col=[],C=new T.Color()
- const put=(a,b,c,k)=>{C.set(k);for(const p of [a,b,c]){pos.push(p[0],p[1],-p[2]);col.push(C.r,C.g,C.b)}}
+ const put=(a,b,c,k)=>{C.set(wash(k));for(const p of [a,b,c]){pos.push(p[0],p[1],-p[2]);col.push(C.r,C.g,C.b)}}
  // cut a polygon by the plane y' = level, keeping one side
  const lay=p=>p[1]+DIP*p[0]+(noise(p[0]*.11,p[2]*.11)-.5)*2.4
  const cut=(P,level,above)=>{const out=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],fa=lay(a)-level,fb=lay(b)-level
      const ia=above?fa>=0:fa<=0,ib=above?fb>=0:fb<=0
      if(ia)out.push(a);if(ia!==ib){const t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}return out}
  const fan=(P,k)=>{for(let i=1;i+1<P.length;i++)put(P[0],P[i],P[i+1],k)}
- function strata(P,v){
+ // Each facet's beds slip a little against its neighbour's, as they do either side of a joint; carried straight across, they read as glass.
+ function strata(P,v,slip=0){
    let lo=Math.min(...P.map(lay)),hi=Math.max(...P.map(lay))
-   for(let y=lo,n=0;y<hi-1e-3&&n<40;n++){const b=band(y+1e-3),top=Math.min(hi,b.hi)
+   for(let y=lo,n=0;y<hi-1e-3&&n<40;n++){const b=band(y+slip+1e-3),top=Math.min(hi,b.hi-slip)
      let Q=cut(P,y,true);if(Q.length>2)Q=cut(Q,top,false)
      if(Q.length>2)fan(Q,b.c===OUT.seam?b.c:v>0?mix(b.c,'#efd2ff',v):mix(b.c,'#1a0f2e',-v))
      y=top}
@@ -108,7 +112,7 @@ function mesher(){
      // Ledges: peach where the summits catch the sun, moss everywhere else.
      const peach=y>33+noise(x*.2,z*.2)*5
      put(a,b,c,peach?mix(OUT.sand2,OUT.cream,r*.8):y<.6?'#4d8a6a':mix(OUT.moss,OUT.moss2,noise(x*.35,z*.35)*.85+r*.1))
-   }else strata([a,b,c],(r-.5)*.4+nx/l*.12+.03)
+   }else strata([a,b,c],(r-.5)*.4+nx/l*.12+.03,(hash(seed,11)-.5)*1.1)
  }
  function mesh(name){
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals()
@@ -125,8 +129,8 @@ function lines(a,b,step,fixed){
 }
 export let rockTop
 export function mountain(){
- const xs=lines(-92,98,2.3,[-58,-40.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2])
- const fixedX=new Set([-58,-40.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2])
+ const xs=lines(-92,98,2.3,[-58,-40.3,-20.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2,86.7])
+ const fixedX=new Set([-58,-40.3,-20.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2,86.7])
  const V=xs.map((x,i)=>zs.map((z,j)=>{
    const u=fixedX.has(x)?x:x+(hash(i,j)-.5)*1.5, v=fixedZ.has(z)?z:z+(hash(j,i+31)-.5)*1.5
    const lim=cap(u,v)
@@ -168,7 +172,11 @@ export function mountain(){
 }
 // Kit pieces set on the finished mesh: crags against walls and faces, vines off the lips, life on the ledges.
 function dress(cells,xs,zs){
- const P=(n,x,y,z,a=0,s=1)=>place(n,'out',x,y,z,a,s)
+ // Nothing set on the rock may reach into the train's envelope: its reach is measured from the model itself.
+ const sizes=new Map(),size=n=>{if(!sizes.has(n)){let r=0,lo=0,hi=0;for(const g of Object.values(geometry(n))){const p=g.attributes?.position;if(!p)continue
+       for(let i=0;i<p.count;i++){r=Math.max(r,Math.hypot(p.getX(i),p.getZ(i)));lo=Math.min(lo,p.getY(i));hi=Math.max(hi,p.getY(i))}}sizes.set(n,[r,lo,hi])}return sizes.get(n)}
+ const P=(n,x,y,z,a=0,s=1)=>{const [r,lo,hi]=size(n)
+   if(!ctx.D.track.some(([u,v,t])=>Math.hypot(x-u,z-v)<r*s+2.35&&y+hi*s>t-1.4&&y+lo*s<t+4.6))place(n,'out',x,y,z,a,s)}
  let trees=0,bushes=0
  cells.forEach((col,i)=>col.forEach((c,j)=>{
    if(!c)return
@@ -181,7 +189,7 @@ function dress(cells,xs,zs){
    }
  }))
  // South lip: vines and hung ledges over the facade.
- for(let x=-37;x<=39;x+=4.6){const near=Math.abs(x)<8.6;P('vine',x+hash(x,1),near?16.6:17.4,near?-4.4:-2.7,0,.9+hash(x,2)*.6)}
+ for(let x=-37;x<=39;x+=4.6)if(Math.abs(x)>10)P('vine',x+hash(x,1),17.4,-2.7,0,.9+hash(x,2)*.6)   // none across the sign
  for(const [x,y,z,s] of [[-30,17.4,-2.1,1.3],[-17,17.8,-2,1],[17,17.6,-2.1,1.2],[27,18.6,-2.2,1.5],[36,17.9,-2.1,1.3],[-49,11.8,-2,1]])P('ledge',x,y,z,0,s)
  // East parapet: ledges facing the RAIL side.
  for(let z=20;z<=50;z+=7.5){P('ledge',44.6,17.6+hash(z,3),z,-PI/2,1.3);P('vine',45.1,17.8,z+2.6,-PI/2,1.4)}
@@ -191,6 +199,7 @@ function dress(cells,xs,zs){
  for(const [n,x0,z0,a] of crags){
    const dx=sin(a),dz=-cos(a);let x=x0,z=z0
    for(let i=0;i<40&&height(x,z)>(n.includes('xl')?11:n.includes('_l_')?8:5);i++){x+=dx*.7;z+=dz*.7}
+   if(x>-41&&x<44&&z>0&&z<90)continue                  // never walk into the building
    if(Math.min(height(x,z),cap(x,z))>-1&&cap(x+dx*3,z+dz*3)>12)P(n,x,-.3,z,a)
  }
  for(const [n,x,z,a,s] of [['crag_m_b',-71.9,43,-PI/2,1],['crag_s_a',-71.6,49,-PI/2,1.2],['crag_m_a',-71.9,54,-PI/2,1.05],

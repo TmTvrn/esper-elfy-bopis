@@ -138,15 +138,17 @@ export function page({ctx,cam,views,levels,choose,state}){
  const remember=()=>{try{localStorage.setItem(KEY,'1')}catch{}}
  const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}}
  card.addEventListener('close',remember)
+ // while the card is up, its own buttons and key line are enough
+ new MutationObserver(()=>document.body.classList.toggle('carded',card.open)).observe(card,{attributes:true,attributeFilter:['open']})
  $('walk').onclick=()=>{card.close();if(state().cut)choose('Arrival');$('view').focus();window.study.work?.stroll?.(true)}
  $('go-shift').onclick=()=>{card.close();$('work-start')?.click()}
  $('go-map').onclick=()=>openMap()
 
  // ---- the map ----
  const map=dialog('map','Park map')
- map.innerHTML=`<header><h2>Park map</h2><div role="tablist" aria-label="Floors">${ORDER.filter(l=>l in Y).map(l=>`<button role="tab" data-level="${l}">${esc(levels[l])}</button>`).join('')}</div>
- <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="x" data-close aria-label="Close map">×</button></header>
- <div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><footer class="legend"></footer>`
+ map.innerHTML=`<div class="head"><h2>Park map</h2><div role="tablist" aria-label="Floors">${ORDER.filter(l=>l in Y).map(l=>`<button role="tab" data-level="${l}">${esc(levels[l])}</button>`).join('')}</div>
+ <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="x" data-close aria-label="Close map">×</button></div>
+ <div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="legend"></div>`
  const sheet=map.querySelector('.sheet')
  const ICON={lift:['Lift','<path d="M-3-1 0-5 3-1ZM-3 1 0 5 3 1Z"/>'],stair:['Stairs','<path d="M-5 5V2H-2V-1H1V-4H5V5Z"/>'],care:['Toilets and care','<text y="2.6" font-size="7.4" font-weight="800" text-anchor="middle">WC</text>'],
    water:['Water','<path d="M0-5C3-1 4 1 4 2a4 4 0 0 1-8 0C-4 1-3-1 0-5Z"/>'],aid:['First aid','<path d="M-1.6-5H1.6V-1.6H5V1.6H1.6V5H-1.6V1.6H-5V-1.6H-1.6Z"/>'],till:['Tills','<path d="M-5-1H5L3.6 5H-3.6ZM-2.4-1 0-5 2.4-1 1.2-1 0-3-1.2-1Z"/>'],
@@ -290,7 +292,7 @@ export function page({ctx,cam,views,levels,choose,state}){
 
  // ---- Places: every view, grouped by floor and land ----
  const places=dialog('places','Places')
- places.innerHTML=`<header><h2>Places</h2><button class="x" data-close aria-label="Close places">×</button></header><label class="find">Search places<input type="search" id="find" autocomplete="off" autofocus></label><div class="list"></div>`
+ places.innerHTML=`<div class="head"><h2>Places</h2><button class="x" data-close aria-label="Close places">×</button></div><label class="find">Search places<input type="search" id="find" autocomplete="off" autofocus></label><div class="list"></div>`
  function group(id,[,level,at,tgt]){
    if(id.startsWith('deck'))return ['Cutaways',9]
    if(level==='all')return ['Whole site',8]
@@ -411,15 +413,12 @@ export function page({ctx,cam,views,levels,choose,state}){
  const first=!query.has('still')&&!query.has('shift')&&!location.hash
  if(first)choose('Arrival')
  $('view').addEventListener('webglcontextlost',()=>window.parkFailed?.('The graphics card stopped drawing the park. Reload the page to carry on.'))
- // The park is built by now; what is left are the pictures and characters still being unpacked.
- const veil=$('loading'),bar=veil?.querySelector('i'),say=text=>{if(veil)$('loadtext').textContent=text}
- let waiting=false
- T.DefaultLoadingManager.onProgress=(url,n,total)=>{if(!waiting)return;say(`Hanging the pictures: ${n} of ${total}`);bar.style.animation='none';bar.style.transform=`scaleX(${Math.max(.5,n/total)})`}
+ // The park is built by now; the loading screen stays until the characters are in and the first frame is drawn.
+ const veil=$('loading')
  function open(){
    if(!veil||veil.classList.contains('done'))return
    veil.classList.add('done');setTimeout(()=>{veil.hidden=true},600)
    if(first&&!seen()&&!busy()){card.showModal();$('walk').focus()}
  }
- say('Waking the characters and hanging the pictures…');waiting=true
- Promise.resolve(window.study.ready).then(open,e=>window.parkFailed?.('Some of the park did not arrive. Reload the page to try again.',e?.message||''))
+ Promise.all([window.study.ready,window.study.opened]).then(open,e=>window.parkFailed?.('Some of the park did not arrive. Reload the page to try again.',e?.message||''))
 }

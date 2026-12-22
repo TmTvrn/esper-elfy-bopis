@@ -754,51 +754,7 @@ function verge(art,D){
      tri(shift(p,.6,-.22,t*.28),shift(p,1.4,.04,t*.14),shift(p,6.8,.62,t*.24),cream,u,'#b8eaf4')
    }
  }
- // Iconic twin & clustered faceted lavender-violet alpine spires across the right-center horizon.
- for(const [px,py,pz,rw] of [[-110,27,-65,16],[-102,23,-52,13.5],[-118,19.5,-74,13],[-95,17,-44,11.5],[-108,14,-88,12]]){
-   const N=6, tipPt=[px,py,pz]
-   for(let i=0;i<N;i++){
-     const a=i*tau/N+.35, b=(i+1)*tau/N+.35, m=(a+b)/2
-     const A=[px+cos(a)*rw,-4,pz+sin(a)*rw], B=[px+cos(b)*rw,-4,pz+sin(b)*rw]
-     const lit=cos(m+.4)>0
-     tri(A,B,tipPt,lit?'#5a4a8a':'#2b214d',lit?'#7c65ad':'#3b2e66',lit?'#e8c6d8':'#685496')
-   }
- }
- // Tiered sunlit cliff terraces with sparkling turquoise waterfalls in the left-center valley.
- for(const [wx,wy,wz,ww] of [[-38,22,-92,8.5],[-45,17.5,-96,7.5],[-64,15.5,-98,8]]){
-   turn([wx,0,wz],[[-4,ww*1.4,'#383868'],[wy*.55,ww,'#5b5590'],[wy*.92,ww*.72,'#8272b0'],[wy,0,'#98d664']],6)
-   // Cascading luminous cyan waterfall ribbon + misty white-aqua plunge pool.
-   face([wx-1.1,wy*.92,wz+ww*.52],[wx+1.1,wy*.92,wz+ww*.52],[wx+1.7,0,wz+ww*1.12],[wx-1.7,0,wz+ww*1.12],'#c4fffc','#2ec4e8')
-   face([wx-.5,wy*.92,wz+ww*.56],[wx+.5,wy*.92,wz+ww*.56],[wx+.8,0,wz+ww*1.16],[wx-.8,0,wz+ww*1.16],'#ffffff','#86f8f4')
-   turn([wx,.4,wz+ww*1.15],[[0,3.2,'#bafcf8'],[.8,1.8,'#ffffff'],[1.4,0,'#e2ffff']],7)
- }
- // Slender distant arched stone viaduct spanning the misty alpine valley saddle.
- for(let i=0;i<6;i++){
-   const vx0=-86-i*3.8, vz0=-99+i*1.65, vx1=vx0-3.8, vz1=vz0+1.65, vy=21.2
-   face([vx0,vy,vz0],[vx1,vy,vz1],[vx1,vy+1.1,vz1],[vx0,vy+1.1,vz0],'#8f92c8','#dcd0ee')
-   rod([vx0,14.5,vz0],[vx0,vy+.3,vz0],.36,'#7c80b8',.24,4)
-   tri([vx0,vy,vz0],[(vx0+vx1)/2,vy-1.6,(vz0+vz1)/2],[vx0,vy-2.4,vz0],'#686ca6','#8f92c8','#767ab2')
-   tri([vx1,vy,vz1],[(vx0+vx1)/2,vy-1.6,(vz0+vz1)/2],[vx1,vy-2.4,vz1],'#686ca6','#8f92c8','#767ab2')
- }
- // Faint pale periwinkle ringed moon floating high above the alpine saddle.
- const mp=[-108,36.5,-80]
- turn(mp,[[-2.3,0,'#a6bee8'],[-1.4,2.1,'#bfd6ff'],[0,2.4,'#dbe9ff'],[1.5,2.0,'#edf4ff'],[2.3,0,'#ffffff']],12,1,.06)
- for(let i=0;i<16;i++){
-   const a=i*tau/16, b=(i+1)*tau/16
-   const ringPt=(r,u)=>shift(mp,r*cos(u)*.6,r*sin(u)*.38-r*cos(u)*.22,r*sin(u)*.85)
-   face(ringPt(3.2,a),ringPt(3.2,b),ringPt(4.4,b),ringPt(4.4,a),'#c4d8fa','#eef5ff')
- }
- // Cloud banks and rolling background peaks across the left-to-center valley.
- for(let j=0;j<14;j++){
-   const x=19-13*j,z=-126-9*sin(j),h=14+10*cos(j*2.19)
-   for(let k=0;k<3;k++){
-     const p=[x+k*6,10+h,-112-6*sin(j)]
-     turn(p,[[-1.66,0,'#d993ae'],[-1,9.3,'#ffc0a8',4],[.73,8,'#fff2cc',4],[2+2.56*sin(k+j)**2,0,'#fffbe8']],7)
-   }
-   const q=[x,0,z]
-   turn(q,[[-6,20,'#404973'],[h*.4,12,'#646497'],[h*.767,5,'#7e82c4'],[h,0,'#ffe5bf']],6)
-   if(j%3===1)face(shift(q,-1,0,17),shift(q,1,0,17),shift(q,.44,h*.64,8),shift(q,-.44,h*.64,8),'#4575a3','#bafcf5')
- }
+ // The islands and the ridge beyond the car park are in park/hills.mjs.
 }
 
 // Stall, model, colourway for the eight VEYRs. Bay markings and cars share the colourway.

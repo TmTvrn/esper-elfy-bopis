@@ -1218,9 +1218,9 @@ function tallymark(){
  const {beam,box}=ctx,A=-PI/2,F=frame(20.3,FY,36.5,A)               // polish2: on the plaza beside the Twinmoon panel, facing west
  const covers=[tallymark72,tallymark73,tallymark74]
  const coverGeo=new T.PlaneGeometry(.22,.3)
- box(...F(0,.03,.02),.86,.06,.5,'#222226');for(const u of [-.36,.36])beam(F(u,.04,-.02),F(u,1.42,-.02),.016,'#222226')
+ box(...F(0,.03,.02),.86,.06,.5,'#222226',0,A);box(...F(0,1.52,-.02),.78,.21,.03,'#222226',0,A);box(...F(0,.76,-.03),.76,1.3,.02,'#f0391f',0,A);for(const u of [-.36,.36])beam(F(u,.04,-.02),F(u,1.42,-.02),.016,'#222226')
  for(const [t,v] of [[0,1.0],[1,.7],[2,.4]]){
-   box(...F(0,v-.015,.07),.8,.03,.1,'#222226')
+   box(...F(0,v-.015,.07),.8,.03,.1,'#222226',0,A)
    for(let k=0;k<3;k++){
      const m=new T.Mesh(coverGeo,imgMat(covers[(k+t)%3],T.DoubleSide,0))
      m.position.copy(V(...F(-.25+.25*k,v+.15,.08)));m.rotation.order='YXZ';m.rotation.set(-.18,A,0);ctx.groups[GN].add(m)

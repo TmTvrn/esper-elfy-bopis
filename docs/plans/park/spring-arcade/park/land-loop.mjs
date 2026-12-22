@@ -5,10 +5,12 @@ import {loopParade} from './loop-parade.mjs'
 import {loopShow} from './loop-show.mjs'
 import {loopRooms} from './loop-rooms.mjs'
 import {loopGrin} from './loop-grin.mjs'
+import {loopLived} from './loop-lived.mjs'
+import {loopCove} from './loop-cove.mjs'
 import {hero,frieze,lining} from './loop-kit.mjs'
 export * from './loop-kit.mjs'
 export function landLoop(){
- loopGate();loopParade();loopShow();loopRooms();loopGrin()
+ loopGate();loopParade();loopShow();loopRooms();loopGrin();loopLived();loopCove()
  hero('Loop · wall linings','props1',b=>{
   const Q=['#3b2a58','#7a2340','#d9ad5b'],M=['#2c4560','#5d7f9a','#ff9a52'],h=3.4
   for(const [p,q] of [[[-7,60.2],[-7,69.4]],[[-7,72.6],[-7,80]],[[-7,80],[-19,80]]])lining(b,p,q,h,['#2b3759','#4a3c78','#d9ad5b'])

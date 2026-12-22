@@ -174,4 +174,7 @@ export function loopShow(){
  mover('Carousel · crown','props1',[X,TOP,Z],carouselTurn,(o,t)=>o.rotation.y=w(t))
  swarm('Carousel · boats','props1',10,toyboat,(i,t)=>{const a=w(t)+i*tau/10,k=.2+.025*sin(t*1.3+i);return [X+1.98*cos(a),TOP+3.12,Z+1.98*sin(a),a,k]})
  games()
+ // twice a minute a comet runs the length of the arcade and back
+ const x0=ROW.x0-1,x1=ROW.x0+(ROW.n-1)*ROW.pitch+1
+ mover('Pulse Arcade · comet','props1',[x0,TOP+3.05,ROW.z],b=>{b.slab(star(5,.2,.09),.07,0,0,0,{c:'#fff6c0',glow:true});for(let k=0;k<4;k++)b.ball(.07-.014*k,-.24-.17*k,0,0,{c:[WARM,ORANGE,PINK,'#a46bff'][k],glow:true,detail:0})},(o,t)=>{const u=(t+20)%30,k=u<4?u/4:0,q=k<.5?k*2:2-k*2;o.position.set(x0+(x1-x0)*q,TOP+3.05+.5*sin(q*PI),-ROW.z);o.rotation.y=k<.5?0:PI;o.visible=u<4})
 }

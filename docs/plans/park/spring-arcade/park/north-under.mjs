@@ -86,7 +86,18 @@ function bank(b){
  }
  for(const x of [-5.1,-2.9]){b.bar([[x,3.25,56],[x,3.4,55.5],[x,3.2,55.32]],.035,{c:BRASS2,n:6});b.cyl(.16,.07,x,3.12,55.32,{c:BRASS,n:8});b.ball(.12,x,2.98,55.32,{c:'#ffd58a',glow:true,detail:1});b.cyl(.09,.05,x,2.84,55.32,{c:BRASS,n:8})}
 }
+// Three lit niches in the back wall of the Riftwick stand: one crystal of each colour the mine gave up.
+function niches(b){
+ b.at(.85,.08,56.9,0,()=>{
+  b.chamfer(3.5,2.75,.12,0,1.5,.04,{c:['#24163f','#3d2768'],r:.04});b.box(3.6,.3,.34,0,.15,-.04,{c:['#2a1838','#5d3a94'],bevel:.04});b.box(3.6,.06,.3,0,.33,-.04,{c:BRASS})
+  for(let i=0;i<3;i++){const x=-1.14+i*1.14,c=[['#7b3ff0','#d9b0ff'],['#1aa89c','#a8fff0'],['#e85a9a','#ffd0e6']][i],A=Array.from({length:9},(_,k)=>{const t=PI*k/8;return [x-.44*cos(t),1.85+.6*sin(t)]})
+   b.slab([[x-.44,.75],[x+.44,.75],...A.slice().reverse()],.03,0,0,-.04,{c:['#160b28','#3a1f5c']});b.bar([[x-.44,.75,-.07],...A.map(([p,q])=>[p,q,-.07]),[x+.44,.75,-.07]],.045,{c:[BRASS2,BRASS],n:6,smooth:false});b.box(1.0,.08,.26,x,.72,-.12,{c:BRASS})
+   for(let k=0;k<5;k++){const a=-.44+k*.22,l=.62+.4*cos(a*1.8)-.08*(k%2);b.bar([[x+.08*(k-2),.78,-.1],[x+.08*(k-2)+sin(a)*l,.78+cos(a)*l,-.16]],t=>.1*(1-t*.85),{c,n:5,smooth:false})}
+   b.ball(.05,x,2.28,-.1,{c:'#ffe0a0',glow:true,detail:1});b.cyl(.09,.06,x,2.35,-.1,{c:BRASS,n:8})}
+ })
+}
 export function under(){
+ hero('Understone · crystal niches','shell0',niches)
  hero('Understone · street bank','shell0',bank)
  hero('Understone · sleeping mech','shell0',mech)
  place('north_buildtable','0',1.7,.08,60.3,.3)

@@ -3,4 +3,9 @@
 import {trail} from './attic-trail.mjs'
 import {cloudParts} from './attic-cloud.mjs'
 import {fronts} from './attic-fronts.mjs'
-export function landAttic(){trail();cloudParts();fronts()}
+import {cast} from './attic-cast.mjs'
+import {orchard} from './attic-orchard.mjs'
+import {lived} from './attic-lived.mjs'
+import {tideMotion} from './tide-motion.mjs'
+import {falls} from './falls.mjs'
+export function landAttic(){trail();cloudParts();fronts();cast();orchard();falls();lived();tideMotion()}

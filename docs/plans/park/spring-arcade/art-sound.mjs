@@ -2284,7 +2284,7 @@ export default function build(){
  //   Screen  : a 0.5 m planter hedge along the west edge (x -30.75 to -30.25, z 26 to 34), 1.75 m tall, so a seated guest never sees the Goo void; it is also the edge guard.
  //   Light   : one warm steady lamp, no moving or flashing light. Nothing in here points toward the Sluice or the Midway.
  // =====================================================================================================
- {
+ if(!ctx.P.streets){      // the cove by the portholes is drawn in park/loop-cove.mjs
   group('cove1')
   const F=6.085,PL='#7a5aa0',SG='#5fa58f',BS='#3a2a4f',CR='#e8d9bd',LF=['#245656','#47a67c','#aace60']
   const settee=(x0,len,wall,dir)=>{

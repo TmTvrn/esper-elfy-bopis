@@ -1,0 +1,146 @@
+// Things to stop at in the north-east: the moon photo spot, the pin cart, a loot wagon by the exit, a nest on the canyon
+// ledge, and the painted back of the skiff rack.
+import {mix,PI,tau,sin,cos} from './kit.mjs'
+import {define,place} from './kit.mjs'
+import {hero} from './land-loop.mjs'
+import {mover} from './north-yard.mjs'
+import {every} from './clock.mjs'
+import {pool,fall} from './water.mjs'
+const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',GO='#f0bd55',GO2='#94642a',WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6',CREAM='#fff0d0'
+const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
+const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
+const wheel=(b,x,y,z,r)=>{b.ring(r,r*.14,x,y,z,{c:[GO2,GO],n:16,m:5,ry:0});for(let i=0;i<6;i++){const t=i*tau/6;b.bar([[x,y,z],[x+r*.92*cos(t),y+r*.92*sin(t),z]],r*.06,{c:CREAM,n:5,smooth:false})}b.cyl(r*.2,.12,x,y,z,{c:CORAL,n:10,rx:PI/2})}
+// A crescent moon you sit in, under an arch of stars. Its front faces -z.
+define('north_moonspot',b=>{
+ b.lathe([[1.5,0],[1.48,.06],[1.36,.12],[0,.13]],0,0,0,{c:[TE1,TE],n:16});b.ring(1.42,.03,0,.12,0,{c:WARM,n:24,rx:PI/2,glow:true})
+ const N=18,R=1.12,cx=0,cy=1.42
+ // crescent, built from two arcs with a thick faceted belly
+ const pt=(t,k)=>{const a=-PI*.80+t*PI*1.34,o=[cx+R*cos(a),cy+R*sin(a)],w=.52*Math.sin(PI*Math.min(1,Math.max(0,t)))**.8;return [o[0]-w*k*cos(a),o[1]-w*k*sin(a)]}
+ for(let i=0;i<N;i++){const a=pt(i/N,0),c=pt((i+1)/N,0),d=pt((i+1)/N,1),e=pt(i/N,1),m=pt((i+.5)/N,.5),k=i%2?.0:.14
+  for(const s of [-1,1]){const z=s*.13,q=(p,r)=>{const A=[p[0],p[1],z],B=[r[0],r[1],z],M=[m[0],m[1],s*.27],o={c:[mix('#e79a35',CREAM,k),mix('#ffe08a',CREAM,k)]};s<0?b.tri(A,B,M,o):b.tri(B,A,M,o);s<0?b.tri(B,A,M,o):b.tri(A,B,M,o)};q(a,c);q(c,d);q(d,e);q(e,a)}
+  b.bar([[...a,0],[...c,0]],.05+.1*Math.sin(PI*(i+.5)/N),{c:['#c97a28','#f0b04a'],n:6,smooth:false})
+  b.bar([[...e,0],[...d,0]],.045+.095*Math.sin(PI*(i+.5)/N),{c:['#e79a35','#ffd878'],n:6,smooth:false})}
+ b.chamfer(.95,.1,.5,-.02,.62,-.02,{c:[PLUM,'#8a5cc0'],r:.04});b.bar([[-.3,.6,0],[-.3,.12,0]],.05,{c:GO2,n:6});b.bar([[.3,.6,0],[.3,.12,0]],.05,{c:GO2,n:6})
+ b.ball(.055,.76,1.5,-.26,{c:PLUM,detail:1});b.bar([[.9,1.55,-.24],[.98,1.63,-.2]],.016,{c:PLUM,n:5});b.bar([[.6,1.2,-.24],[.72,1.13,-.27],[.86,1.2,-.26]],.02,{c:PLUM,n:5})
+ // star arch
+ b.bar(Array.from({length:13},(_,i)=>{const a=PI*i/12;return [1.42*cos(a),1.55+1.35*sin(a),.3]}),.045,{c:[GO2,GO],n:6});for(const s of [-1,1]){b.bar([[s*1.42,.1,.3],[s*1.42,1.56,.3]],.045,{c:[GO2,GO],n:6});b.chamfer(.2,.2,.2,s*1.42,.2,.3,{c:PLUM2})}
+ for(let i=0;i<7;i++){const a=PI*(i+.5)/7,r=i===3?.34:.17;b.slab(star(r),.06,1.42*cos(a),1.55+1.35*sin(a),.22,{c:i%2?WARM:AQ,glow:true})}
+ for(const [x,y,l] of [[.62,2.2,.5],[.2,2.42,.34],[.95,1.9,.6]]){b.bar([[x,y+.35,.28],[x,y-l+.35,.2]],.008,{c:GO,n:4});b.slab(star(.09),.03,x,y-l+.3,.2,{c:CREAM})}
+})
+define('north_snapper',b=>{                                   // a camera on three legs with a big painted eye
+ for(let i=0;i<3;i++){const t=i*tau/3+.5;b.bar([[0,1.05,0],[.36*cos(t),0,.36*sin(t)]],.03,{c:[GO2,GO],n:6,smooth:false})}
+ b.chamfer(.5,.36,.3,0,1.26,0,{c:[TE1,TE],r:.05});b.cyl(.15,.18,0,1.26,-.22,{c:[GO2,GO],n:14,rx:PI/2});b.cyl(.115,.02,0,1.26,-.32,{c:'#2a1c44',n:14,rx:PI/2});b.ball(.05,.03,1.29,-.32,{c:AQ,glow:true,detail:1})
+ b.box(.2,.09,.16,-.08,1.49,0,{c:PLUM2});b.box(.1,.08,.04,.15,1.5,-.08,{c:WARM,glow:true});b.chamfer(.36,.05,.03,0,.98,-.12,{c:CORAL});b.bar([[.25,1.2,0],[.38,1.0,.05],[.36,.86,.02]],.014,{c:CORAL,n:5});b.ball(.045,.36,.83,.02,{c:CORAL,detail:1})
+})
+define('north_pincart',b=>{                                   // two boards of enamel pins under a striped sail
+ b.chamfer(1.7,.62,.86,0,.62,0,{c:[TE1,TE],r:.06});b.chamfer(1.86,.07,1.0,0,.96,0,{c:[PLUM,PLUM2]});b.box(1.72,.03,.88,0,.34,0,{c:GO});for(const z of [-.46,.46])wheel(b,.56,.34,z,.34);b.cyl(.09,.3,-.7,.16,0,{c:GO2,n:8})
+ for(let i=0;i<4;i++)b.slab(star(.1),.03,-.6+i*.4,.62,-.44,{c:i%2?CORAL:GO})
+ for(const x of [-.82,.82])b.bar([[x,.98,0],[x,2.3,0]],.035,{c:[GO2,GO],n:6})
+ const cols=['#e0664e','#fff0d0']
+ for(let i=0;i<8;i++){const x0=-1.05+i*.2625,x1=x0+.2625,c=cols[i%2],y=x=>2.32+.16*Math.cos(x*1.4);for(const s of [-1,1]){const p=[x0,y(x0)+.2,0],q=[x1,y(x1)+.2,0],r=[x1,y(x1)-.12,s*.72],t=[x0,y(x0)-.12,s*.72];b.tri(p,q,r,{c});b.tri(p,r,t,{c});b.tri(q,p,r,{c:mix(c,PLUM,.3)});b.tri(r,p,t,{c:mix(c,PLUM,.3)})
+  const m=[(x0+x1)/2,y((x0+x1)/2)-.3,s*.74];b.tri(t,r,m,{c});b.tri(r,t,m,{c})}}
+ for(const s of [-1,1])b.at(0,1.52,s*.17,s>0?PI:0,()=>{b.chamfer(1.5,.92,.05,0,0,0,{c:['#2b1a48','#3f2a66'],r:.02,rx:.12});for(let j=0;j<4;j++)for(let i=0;i<7;i++){const x=-.6+i*.2,y=.32-j*.21,z=-.05-(-y)*.12-.01,c=['#ff7a9a','#ffd24a',TE3,'#b49ae0',CORAL,'#8ee05a',CREAM][(i*3+j*2)%7],k=(i+j*3)%4
+   if(k===0)b.slab(star(.06),.02,x,y,z,{c});else if(k===1)b.cyl(.052,.02,x,y,z,{c,n:10,rx:PI/2});else if(k===2){b.ball(.05,x,y,z,{c,detail:0,s:[1,1.2,.4]})}else b.chamfer(.09,.09,.02,x,y,z,{c,rz:PI/4,r:.01})}})
+ b.box(.34,.02,.24,-.5,1.01,-.3,{c:CREAM});b.ball(.12,.6,1.08,-.28,{c:['#7a5fae','#c9a8ff'],detail:1,s:[1,.8,1]})
+ for(const x of [-.5,.5])b.ball(.05,x,2.0,-.1,{c:WARM,glow:true,detail:1})
+})
+define('north_lootwagon',b=>{                                 // what a good day looks like, packed high
+ b.chamfer(1.5,.34,.8,0,.52,0,{c:['#8a2f3a',CORAL],r:.05});b.box(1.56,.05,.86,0,.7,0,{c:GO});for(const x of [-.5,.5])for(const z of [-.42,.42])wheel(b,x,.27,z,.27);b.bar([[-.75,.45,0],[-1.15,.5,0],[-1.42,.92,0]],.03,{c:GO,n:6});b.bar([[-1.42,.92,-.16],[-1.42,.92,.16]],.035,{c:PLUM,n:6})
+ const P=[[-.45,.72,-.12,.5,.36,.42,'#2f8f94',.1],[.12,.72,.1,.48,.5,.46,'#7a5fae',-.12],[.52,.72,-.18,.34,.28,.36,'#ffd24a',.2],[-.42,1.08,-.05,.38,.26,.36,CORAL,-.2],[.12,1.22,.06,.36,.22,.34,CREAM,.3]]
+ for(const [x,y,z,w,h,d,c,r] of P)b.at(x,y,z,r,()=>{b.chamfer(w,h,d,0,h/2,0,{c:[mix(c,'#2a1838',.3),c],r:.02});b.box(w+.01,h+.005,d*.16,0,h/2,0,{c:GO});b.box(w*.16,h+.007,d+.01,0,h/2,0,{c:GO})
+  for(const s of [-1,1])b.tri([0,h+.01,0],[s*.12,h+.09,-.06],[s*.12,h+.05,.07],{c:GO}),b.tri([0,h+.01,0],[s*.12,h+.05,.07],[s*.12,h+.09,-.06],{c:GO})})
+ // one-eyed plush riding on top, a kite and a rolled poster
+ b.ball(.17,.5,1.18,.05,{c:['#c86aa0','#ffb0d0'],detail:1});b.ball(.13,.5,1.4,.0,{c:['#d87ab0','#ffc4dc'],detail:1});for(const s of [-1,0,1]){b.bar([[.5+s*.06,1.48,0],[.5+s*.14,1.64,.02],[.5+s*.26,1.66+.08*(s===0),0]],.025,{c:'#ffb0d0',n:6});b.ball(.05,.5+s*.26,1.68+.1*(s===0),0,{c:AQ,detail:1})}b.ball(.07,.5,1.42,-.09,{c:CREAM,detail:1});b.ball(.035,.5,1.42,-.145,{c:'#2a1838',detail:1})
+ b.bar([[-.1,.75,.32],[.0,1.85,.36]],.05,{c:CREAM,n:8,smooth:false});b.bar([[-.62,.8,.28],[-.72,1.5,.3],[-.7,2.2,.3]],.01,{c:GO,n:4})
+ b.at(-.7,2.3,.3,.2,()=>{b.slab([[0,.34],[.24,0],[0,-.42],[-.24,0]],.02,0,0,0,{c:[TE,AQ]});b.bar([[0,.32,-.02],[0,-.4,-.02]],.012,{c:GO,n:4});for(let i=0;i<3;i++)b.slab([[0,.07],[.07,0],[0,-.07],[-.07,0]],.015,.05*(i%2),-.55-i*.16,0,{c:[CORAL,GO,CREAM][i]})})
+})
+function nest(b){
+ // Rock ledge out of the east cliff with a woven nest, three warm eggs, and one that opened early.
+ const x=38.75,y=3.0,z=76.4
+ for(const [dx,dy,dz,r,c] of [[.4,-.35,0,1.05,'#b54d33'],[.55,-.7,.7,.8,'#8a3a30'],[.6,-.75,-.7,.75,'#d4683d'],[.75,-1.25,0,.7,'#6e2c2a']])b.ball(r,x+dx,y+dy,z+dz,{c:[mix(c,'#3a1830',.35),c],detail:1,s:[.9,.55,1.1]})
+ for(let i=0;i<26;i++){const t=i*tau/26*2.0+.2*h2(i),r=.5+.09*h2(i,3),y0=y+.12+.22*h2(i,5);b.bar([[x+r*cos(t),y0,z+r*sin(t)*1.15],[x+(r+.05)*cos(t+.35),y0+.06,z+(r+.05)*sin(t+.35)*1.15],[x+r*cos(t+.75),y0-.02,z+r*sin(t+.75)*1.15]],.035,{c:['#8a5a34','#c98a4a','#5e3a2a'][i%3],n:5})}
+ for(const [dx,dz,c] of [[-.12,-.2,TE3],[-.05,.22,'#ffb0c8'],[.2,.0,'#ffd878']]){b.ball(.17,x+dx,y+.33,z+dz,{c:[mix(c,PLUM,.25),c],detail:1,s:[1,1.3,1]});for(let k=0;k<4;k++)b.ball(.028,x+dx-.13+.03*k,y+.3+.06*k,z+dz-.1+.06*k,{c:CREAM,detail:0})}
+ for(let i=0;i<6;i++){const s=i*.22-.6;b.bar([[x+.05,y-.25,z+s*1.4],[x-.25,y-.7-.2*h2(i),z+s*1.5],[x-.2,y-1.2-.4*h2(i,2),z+s*1.55]],t=>.03*(1-t*.6),{c:['#2f8a4a','#8ee05a'],n:5})}
+}
+const chick=b=>{                                              // six-legged roostling: one tall crest, two pairs of eyes
+ b.ball(.26,0,.2,0,{c:['#6d2f8a','#e07ad0'],detail:1,s:[1,.95,1.1]});b.ball(.2,0,.52,-.08,{c:['#8a3fa0','#ff9ae0'],detail:1})
+ for(const s of [-1,1])for(const [y,r] of [[.57,.055],[.47,.036]]){b.ball(r,s*.09,y,-.245,{c:CREAM,detail:1});b.ball(r*.55,s*.09,y,-.285,{c:'#1c1230',detail:1})}
+ b.tri([-.05,.42,-.26],[.05,.42,-.26],[0,.36,-.42],{c:GO});b.tri([.05,.42,-.26],[-.05,.42,-.26],[0,.36,-.42],{c:GO2})
+ for(let i=0;i<4;i++)b.bar([[0,.66,-.06+i*.05],[0,.84+.08*Math.sin(i*1.3),-.04+i*.09]],t=>.03*(1-t*.7),{c:[CORAL,WARM],n:5});for(const s of [-1,1])b.ball(.13,s*.24,.24,.04,{c:'#b04ab0',detail:1,s:[.45,1,1.2]})
+}
+function skiffback(b){
+ // Local frame: u along the wall, seen from the west. A painted dawn with a skiff cut out in relief.
+ b.at(26.95,0,65.08,-PI/2,()=>{
+  b.chamfer(3.62,2.9,.1,0,2.62,0,{c:['#4a1e34','#7c2c3e'],r:.04});b.box(3.36,2.62,.03,0,2.62,-.05,{c:['#ffb05a','#4a2f86']})
+  for(let i=0;i<16;i++){const a=PI*(i+.5)/16;b.tri([.35,2.1,-.07],[.35+1.0*cos(a-.05),2.1+1.0*sin(a-.05),-.07],[.35+1.0*cos(a+.05),2.1+1.0*sin(a+.05),-.07],{c:'#ffd878'}),b.tri([.35,2.1,-.07],[.35+1.0*cos(a+.05),2.1+1.0*sin(a+.05),-.07],[.35+1.0*cos(a-.05),2.1+1.0*sin(a-.05),-.07],{c:'#ffd878'})}
+  b.ball(.48,.35,2.12,-.07,{c:['#ff8a4a','#ffe9a0'],detail:2,s:[1,1,.18]})
+  const ridge=(pts,z,c)=>b.slab([[-1.68,1.33],[1.68,1.33],...pts.slice().reverse()],.05,0,0,z,{c})
+  ridge([[-1.68,2.2],[-1.2,2.35],[-1.0,1.95],[-.3,1.8],[.4,1.95],[.8,2.3],[1.3,2.35],[1.68,2.05]],-.09,['#7c3a5a','#c86a5a']);ridge([[-1.68,1.7],[-1.1,1.6],[-.5,1.75],[.2,1.55],[.9,1.78],[1.68,1.62]],-.13,['#4a1e40','#a04432'])
+  // the skiff
+  b.bar([[-1.15,2.72,-.24],[-.5,2.62,-.3],[.35,2.72,-.3],[.95,2.98,-.24]],t=>.05+.2*Math.sin(PI*Math.min(1,t*1.02)),{c:[TE1,TE3],n:8});b.ball(.2,-.1,2.92,-.33,{c:[AQ,'#ffffff'],detail:1,s:[1.3,.8,.8]})
+  for(const [x,y] of [[-.75,3.32],[.35,3.4]]){b.bar([[x,2.7,-.28],[x,y,-.26]],.02,{c:GO,n:5})}
+  const sail=(p,q,r,c)=>{b.tri(p,q,r,{c});b.tri(p,r,q,{c})};sail([-.72,3.36,-.27],[-1.45,2.95,-.2],[-.72,2.82,-.27],[CORAL,'#ffb08a']);sail([.38,3.46,-.27],[-.62,2.95,-.32],[.38,2.86,-.27],[CREAM,'#ffe0a0']);sail([.42,3.4,-.27],[1.3,3.02,-.2],[.42,2.9,-.27],[CORAL,'#ffb08a'])
+  for(let i=0;i<4;i++)b.bar([[-1.2-.05*i,2.55-.09*i,-.12],[-1.6,2.5-.09*i,-.1]],.014,{c:CREAM,n:4});for(const [x,y,s] of [[-1.3,3.6,.16],[1.2,3.65,.2],[-.2,3.72,.12]]){b.ball(s,x,y,-.1,{c:CREAM,detail:1,s:[1.5,.6,.3]});b.ball(s*.7,x+s*.9,y-.03,-.1,{c:'#ffd0c0',detail:1,s:[1.5,.6,.3]})}
+  for(const x of [-1.72,1.72])for(const y of [1.3,3.94])b.cyl(.07,.06,x,y,-.06,{c:GO,n:8,rx:PI/2});for(const x of [-1.1,0,1.1]){b.bar([[x,4.05,0],[x,4.2,-.2],[x,4.12,-.34]],.02,{c:GO,n:5});b.cyl(.09,.12,x,4.06,-.36,{c:[GO2,GO],n:8,r2:.05});b.ball(.045,x,3.98,-.36,{c:WARM,glow:true,detail:1})}
+ })
+}
+// Shaped murals for the plain steel sides of the freight towers. Front faces -z, 2.5 wide, y 1 to 3.75.
+const MURAL={
+ star(b){                                                      // orbits, a comet train and the eight-point star
+  for(const [r,c] of [[1.02,TE3],[.72,GO],[.44,CREAM]])b.ring(r,.022,0,2.35,-.1,{c,n:28,m:4,s:[1,1,1]})
+  b.slab(star(.4,.36,8),.08,0,2.35,-.1,{c:[GO,WARM],bevel:.02});b.ball(.1,0,2.35,-.17,{c:AQ,glow:true,detail:1})
+  for(const [r,t,q,c] of [[1.02,.6,.14,CORAL],[1.02,3.6,.1,'#b49ae0'],[.72,2.1,.12,AQ],[.72,5.2,.08,CREAM],[.44,.2,.06,CORAL]])b.ball(q,r*cos(t),2.35+r*sin(t),-.12,{c:[mix(c,PLUM,.35),c],detail:1})
+  for(let i=0;i<4;i++){const t=1.0+i*.2;b.chamfer(.16,.11,.08,1.02*cos(t),2.35+1.02*sin(t),-.15,{c:i?TE3:CORAL,rz:t+PI/2,r:.02})}
+  for(let i=0;i<14;i++)b.ball(.018+.014*h2(i),-1+2*h2(i,2),1.15+2.4*h2(i,4),-.08,{c:WARM,glow:true,detail:0})
+ },
+ yard(b){                                                      // three meshed gears over a track that climbs
+  for(const [x,y,r,n,c] of [[-.38,2.7,.55,12,GO],[.5,2.28,.4,9,CORAL],[-.3,1.72,.34,8,TE3]]){b.ring(r*.8,r*.13,x,y,-.12,{c:[mix(c,PLUM,.4),c],n:20,m:4});for(let i=0;i<n;i++){const t=i*tau/n;b.box(r*.2,r*.22,.09,x+r*cos(t),y+r*sin(t),-.12,{c,rz:t})}for(let i=0;i<4;i++){const t=i*PI/4;b.box(r*1.5,r*.1,.05,x,y,-.11,{c:mix(c,PLUM,.25),rz:t})}b.cyl(r*.2,.1,x,y,-.14,{c:CREAM,n:8,rx:PI/2})}
+  for(const o of [0,.14])b.bar([[-1.1,1.2+o,-.1],[-.2,1.24+o,-.1],[.5,1.45+o,-.1],[1.12,1.95+o,-.1]],.02,{c:CREAM,n:5});for(let i=0;i<9;i++){const t=i/8,x=-1.05+2.1*t;b.box(.05,.24,.03,x,1.28+.7*t**2.4,-.09,{c:GO2,rz:-t*.5})}
+  for(const [x,y] of [[.75,3.2],[-.95,3.35],[.95,1.3]])b.slab(star(.12),.04,x,y,-.1,{c:WARM,glow:true})
+ },
+ dig(b){                                                       // a coiled shell lying in bright layers
+  for(let k=0;k<5;k++){const y=1.1+k*.43;b.slab([[-1.12,y+.05*k%.1],[1.12,y-.06],[1.12,y+.36],[.3,y+.42],[-.4,y+.34],[-1.12,y+.4]],.03,0,0,-.07,{c:[['#3a2566','#5d3a94'],['#7a3560','#b0527a'],['#c06a3c','#f0a85c'],['#4a2d7c','#7d4a9e'],['#1f6f78','#4db3b0'],['#3a2566','#6b43a5']][k]})}
+  b.bar(Array.from({length:40},(_,i)=>{const t=i*.42,r=.9*Math.exp(-t*.13);return [r*cos(t),2.4+r*sin(t),-.13]}),t=>.155*Math.exp(-t*1.9)+.015,{c:['#c9a070',CREAM],n:7,seg:80});b.ball(.06,.03,2.42,-.16,{c:AQ,glow:true,detail:1})
+  for(let i=0;i<5;i++){const x=-.95+i*.46;b.bar([[x,1.16,-.1],[x+.1,1.38+.12*(i%2),-.14]],t=>.05*(1-t*.8),{c:[TE3,AQ],n:5,smooth:false})}
+ }
+}
+function murals(b){
+ for(const [k,x,z,a] of [['star',33.4,15,PI],['star',35,13.5,PI/2],['yard',18.1,48,0],['yard',16.5,49.5,-PI/2],['yard',18.1,51,PI],['dig',-12.1,48,0],['dig',-13.7,49.5,-PI/2],['dig',-12.1,51,PI]])
+  b.at(x,0,z,a,()=>{b.at(0,0,-.12,0,()=>{const w=1.24;b.slab([[-w,1.02],[w,1.02],[w,3.3],[.8,3.72],[-.8,3.72],[-w,3.3]],.05,0,0,0,{c:k==='star'?['#0d3a44','#1a5a68']:k==='yard'?['#3a1c34','#6e2f3a']:['#2a1a44','#3a2566']})
+   b.bar([[-w,1.02,-.04],[w,1.02,-.04],[w,3.3,-.04],[.8,3.72,-.04],[-.8,3.72,-.04],[-w,3.3,-.04]],.04,{c:[GO2,GO],n:5,closed:true,smooth:false});MURAL[k](b)})})
+}
+// Spring water finds its way out of the cliff beside the lane arch and drops into a stone basin.
+function basin(b){
+ const cx=38.85,cz=69.15
+ for(let i=0;i<11;i++){const t=i*tau/11,r=.8+.06*h2(i);b.ball(.2+.07*h2(i,2),cx+r*cos(t)*.85,.2,cz+r*sin(t),{c:[['#6e2c2a','#d4683d'],['#8a3a30','#ea8a50'],['#a04432','#f4ab6c']][i%3],detail:1,s:[1,.85,1.1]})}
+ b.cyl(.72,.14,cx,.14,cz,{c:'#5a2630',n:12})
+ for(const [dx,y,dz,r] of [[.75,4.95,0,.5],[.8,4.7,.42,.36],[.8,4.72,-.42,.34],[.7,2.5,.3,.28]])b.ball(r,cx+dx,y,cz+dz,{c:['#8a3a30','#d4683d'],detail:1,s:[1,.5,1]})
+ for(let i=0;i<9;i++){const t=.4+i*.62,x=cx+.8*cos(t)*.85,z=cz+.82*sin(t);for(const k of [-1,0,1])b.bar([[x,.3,z],[x+k*.06,.5+.12*h2(i),z],[x+k*.17,.56+.2*h2(i,1),z-.05*k]],q=>.022*(1-q*.7),{c:['#1d7a5a','#8ee07a'],n:4})}
+}
+// The way out at the end of the lane: two leaves with round windows set in the arch, and a tunnel lamp on each side.
+function wayout(b){
+ b.at(40.12,.08,72.25,PI/2+PI,()=>{
+  const A=Array.from({length:11},(_,k)=>{const t=PI*k/10;return [-2.0*cos(t),2.1+1.5*sin(t)]})
+  b.slab([[-2.0,0],[2.0,0],...A.slice().reverse()],.08,0,0,.02,{c:['#2a1838','#4a2a5c']});b.bar([[-2,0,-.06],...A.map(([p,q])=>[p,q,-.06]),[2,0,-.06]],.09,{c:[GO2,GO],n:6,smooth:false})
+  for(const s of [-1,1]){b.chamfer(1.24,2.5,.09,s*.65,1.27,-.07,{c:[TE1,TE],r:.03});b.cyl(.3,.04,s*.65,1.72,-.13,{c:['#ffd58a','#fff0c0'],n:14,rx:PI/2,glow:true});b.ring(.31,.05,s*.65,1.72,-.14,{c:[GO2,GO],n:16,m:5});b.box(1.0,.3,.03,s*.65,.38,-.13,{c:GO2});b.bar([[s*.2,.95,-.15],[s*1.1,.95,-.15]],.035,{c:GO,n:6})
+   b.bar([[s*1.62,2.3,-.08],[s*1.62,2.42,-.26]],.03,{c:GO,n:5});b.ball(.1,s*1.62,2.26,-.28,{c:WARM,glow:true,detail:1});b.cyl(.13,.06,s*1.62,2.38,-.28,{c:GO2,n:8,r2:.06})}
+  for(let i=0;i<5;i++){const t=PI*(i+.5)/5;b.bar([[.35*cos(t),2.72+.3*sin(t),-.09],[1.5*cos(t),2.72+.72*sin(t),-.09]],.03,{c:GO,n:4,smooth:false})}b.slab(star(.2),.05,0,2.74,-.1,{c:WARM,glow:true})
+ })
+}
+export function extras(){
+ hero('Canyon · way out','shell0',wayout)
+ hero('Canyon · spring basin','shell0',basin)
+ fall({level:'0',from:[39.25,4.95,69.15],to:[38.95,.3,69.15],w:.5,tone:'spring'})
+ pool({level:'0',y:.27,outline:Array.from({length:14},(_,i)=>[38.85+.62*cos(i*tau/14),69.15+.7*sin(i*tau/14)]),tone:'spring',flow:[-.4,0],foam:.12})
+ hero('North · tower murals','shell0',murals)
+ place('north_moonspot','0',21.3,.08,15.3,-PI*.75);place('north_snapper','0',19.35,.08,17.25,PI*.25)
+ place('north_pincart','0',29.6,.08,21,-PI/2);place('north_lootwagon','0',37.9,.08,17.75,PI)
+ hero('Canyon · ledge nest','shell0',nest);hero('Skiff Works · painted rack back','shell0',skiffback)
+ const c=mover('Canyon · roostling','shell0',38.62,3.2,75.75,-PI/2+.4,chick)
+ // Now and then: a puzzle piece finds its place, a fresh print drifts off the drums, the test piece hops under the finger.
+ const piece=mover('Game Night · last piece','shell0',-3.8,2.07,78.96,PI/2,b=>{b.chamfer(.58,.58,.09,0,0,-.045,{c:['#c23a7c','#ff7ab4'],r:.03});b.cyl(.09,.1,.31,0,-.045,{c:'#ff9ac8',n:8,rx:PI/2})})
+ const sheet=mover('Ink Arcade · loose print','shell0',20.1,3,60.6,.4,b=>{b.tri([-.3,0,-.2],[.3,.05,-.2],[.3,0,.2],{c:CREAM});b.tri([.3,0,.2],[.3,.05,-.2],[-.3,0,-.2],{c:CREAM});b.tri([-.3,0,-.2],[.3,0,.2],[-.3,.05,.2],{c:'#f6e5c0'});b.tri([-.3,.05,.2],[.3,0,.2],[-.3,0,-.2],{c:'#f6e5c0'});b.slab(star(.11),.012,0,.03,0,{c:'#d8362c',rx:PI/2})})
+ every(t=>{const p=t%24,k=p<16?0:p<19?(p-16)/3:p<20?1:Math.max(0,1-(p-20)/.5);piece.position.x=-3.8+.55*k;piece.rotation.x=1.6*k
+  const q=(t+3)%13,u=Math.min(1,q/6);sheet.visible=q<9;sheet.position.set(20.1-1.1*u+.35*Math.sin(u*9),4.6-4.5*u,-(60.6+.3*Math.cos(u*7)));sheet.rotation.set(.5*Math.sin(u*9)*(1-u),.4+u*2,.5*Math.cos(u*8)*(1-u))})
+ every(t=>{const k=t%9;c.position.y=3.2+(k<1.2?.12*Math.abs(Math.sin(k*5.2)):0);c.rotation.y=-PI/2+.4+.5*Math.sin(t*.7)})
+}

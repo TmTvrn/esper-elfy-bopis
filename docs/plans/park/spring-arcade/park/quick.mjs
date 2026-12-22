@@ -203,6 +203,7 @@ function join(members){
  return {list,mesh,pick:picker(geometry,order)}
 }
 
+const versions=g=>(g.index?.version||0)*65536+g.attributes.position.version
 function build(scene,moving){
  const recs=[],cells=new Map(),big=[],alike=new Map(),walls=new Map(),va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3()
  const cellOf=(x,y,z)=>Math.floor(x/CELL)+','+Math.floor(y/TALL)+','+Math.floor(z/CELL)
@@ -263,7 +264,7 @@ function build(scene,moving){
    if(!g.boundingBox)g.computeBoundingBox()
    const custom=[].concat(m).some(q=>!ordinary(q)||q.isShaderMaterial),pad=custom?.3:0
    const rec={o,count,at:new Float32Array(6*count),mark:new Uint32Array(count),on:new Uint8Array(count),
-     glint:[].concat(m).some(q=>q.isMeshBasicMaterial),inst:o.isInstancedMesh,ids:new Uint32Array(count),n:-1,home:o.matrixWorld.elements.slice(),shape:g,dead:false,
+     glint:[].concat(m).some(q=>q.isMeshBasicMaterial),inst:o.isInstancedMesh,ids:new Uint32Array(count),n:-1,home:o.matrixWorld.elements.slice(),shape:g,edits:versions(g),dead:false,
      seen:0,shown:false,tris:(g.index?g.index.count:g.attributes.position.count)/3}
    const parts=new Map()
    for(let i=0;i<count;i++){
@@ -434,7 +435,7 @@ export function quick(scene,view={}){
    for(const rec of index.recs){
      if(rec.dead)continue
      const o=rec.o,a=o.matrixWorld.elements,b=rec.home
-     if(a[12]===b[12]&&a[13]===b[13]&&a[14]===b[14]&&a[0]===b[0]&&a[2]===b[2]&&o.geometry===rec.shape)continue
+     if(a[12]===b[12]&&a[13]===b[13]&&a[14]===b[14]&&a[0]===b[0]&&a[2]===b[2]&&o.geometry===rec.shape&&versions(o.geometry)===rec.edits)continue
      rec.dead=true;(lost??=new Set()).add(o)
    }
    if(lost){index.occluders=index.occluders.filter(w=>!lost.has(w.o));last.fill(0)}
@@ -522,6 +523,9 @@ export function quick(scene,view={}){
    const switches=new Set();for(const r of index.recs)for(let o=r.o.parent;o&&o!==scene;o=o.parent)switches.add(o)
    index.switches=[...switches];last.fill(0)
    stats.build=performance.now()-t
+   const bytes=g=>Object.values(g.attributes).reduce((n,a)=>n+a.array.byteLength,g.index?.array.byteLength||0)
+   stats.joinedMB=index.joins.reduce((n,j)=>n+bytes(j.mesh.geometry),0)/1048576
+   stats.cutMB=index.recs.reduce((n,r)=>n+(r.cut?2*r.cut.geometry.index.array.byteLength:0),0)/1048576
    stats.things=index.recs.reduce((n,r)=>n+r.count,0);stats.occluders=index.occluders.reduce((n,w)=>n+w.v.length/10,0)
  }
  function draw(camera,render,height=720){

@@ -98,7 +98,8 @@ void main(){
  if(vK<.5){
   c=band(e);c=mix(c,uHalo,clamp(glow*uHaloK,0.,.85)*smoothstep(-14.,2.,e+8.));
   // Long thin banks of high cloud, lit by the same sun.
-  float hi=wave(vec2(atan(d.x,d.z)*3.+uTime*.0007,e*.16+atan(d.x,d.z)*.7))*.62+wave(vec2(atan(d.x,d.z)*11.,e*.5))*.38;
+  vec2 hq=mat2(.92,.39,-.39,.92)*d.xz/(max(d.y,0.)+.28);
+  float hi=wave(vec2(hq.x*.9+uTime*.0007,hq.y*3.4))*.62+wave(vec2(hq.x*3.3,hq.y*9.))*.38;
   c=mix(c,mix(mix(uCloud,uUnder,uStars*.55),uHalo,(.3+.5*pow(s,4.))*(1.-.7*uStars)),smoothstep(.56,.86,hi)*smoothstep(14.,26.,e)*(1.-smoothstep(40.,66.,e))*.34);
   vec4 w=uPlanet>.01?world(d):vec4(0.);
   if(uStars>.01){
@@ -134,7 +135,7 @@ export function setSky(day,{sun,sky,world}){
  waterSky(day.low);airSky(day.key,.5*day.keyK/1.78+.2*day.amb[2]/1.93);u.uHaloK.value=day.haloK;u.uBeltK.value=day.beltK;u.uHaze.value=day.haze;u.uStars.value=day.stars;u.uPlanet.value=day.planet;u.uRelit.value=day.relit;u.uDisc.value.copy(day.night&&(day.hour<5.6||day.hour>19.9)?day.light:day.disc)
  sun.color.copy(day.key);sun.intensity=day.keyK;sun.position.copy(day.light).multiplyScalar(190)
  sky.color.copy(day.amb[0]);sky.groundColor.copy(day.amb[1]);sky.intensity=day.amb[2]
- const far=day.fog[0];(world.background??=new T.Color()).copy(far);world.fog??=new T.Fog(far,1,2);world.fog.color.copy(far);world.fog.near=day.fog[1];world.fog.far=day.fog[2]
+ const far=day.fog[0];(world.background??=new T.Color()).copy(far);world.fog??=new T.Fog(far,1,2);world.fog.color.copy(far);world.fog.near=day.fog[1]*1.25;world.fog.far=day.fog[2]*1.8
 }
 export const skyTime=t=>{u.uTime.value=t}
 /** Where the ringed neighbour hangs: elevation and azimuth in degrees. */

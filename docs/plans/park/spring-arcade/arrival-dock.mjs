@@ -328,48 +328,7 @@ export function arrivalDock(){
    }
  })
  flush(site,'South landing · pennants and lantern parasols')
- // Brightened jewel-faceted turquoise-to-cerulean harbor water on the twelve-sided lake.
- // Each cell splits into crisp individually toned crystal facets with a tight sapphire hull shadow
- // and radiant sunlit aqua shoals near the quay and foreground rocks.
- function lake(u,v){
-   const x=21+22*u,z=-46+11*v
-   const hullShadow=Math.max(0,1-Math.hypot((x-23.25)/2.4,(z+42.21)/1.35))
-   const shoreGlow=Math.max(0,1-Math.abs(z+40.3)/4.6)
-   const shallow=Math.min(1,Math.max(0,.34+v*.48+shoreGlow*.42+Math.max(0,-u)*.18))
-   let c=mix(rgb(cerulean),rgb(aqua),shallow)
-   if(shoreGlow>.45)c=mix(c,rgb(ice),(shoreGlow-.45)*.38)
-   const lum=(.88+.22*noise(u*19+v*37))*(1-.46*hullShadow)
-   return [[x,.034,z],shade(c,lum)]
- }
- let last
- for(let j=0;j<=24;j++){
-   const v=2*j/24-1
-   let w=1
-   for(let i=0;i<12;i++){
-     const a=tau*(i+.5)/12
-     if(cos(a)>0)w=Math.min(w,(cos(pi/12)-v*sin(a))/cos(a))
-   }
-   const row=Array.from({length:35},(_,i)=>lake(w*(i/17-1),v))
-   if(last)for(let i=0;i<34;i++){
-     const [a,b,c,d]=[last[i],last[i+1],row[i+1],row[i]]
-     const f1=.86+.26*noise(i*13+j*29),f2=.88+.24*noise(i*31+j*17+.7)
-     const glint1=f1>1.095?mix(b[1],rgb(mint),.36):shade(b[1],f1)
-     const glint2=f2>1.095?mix(d[1],rgb(ice),.34):shade(d[1],f2)
-     tri(a[0],b[0],c[0],shade(a[1],f1),glint1,shade(c[1],f1*.96))
-     tri(c[0],d[0],a[0],shade(c[1],f2),glint2,shade(a[1],f2*.95))
-   }
-   last=row
- }
- // Extended sparkling far-bay water flowing east to the distant stone arch and cliff waterfall
- // (kept strictly east of x=40 and north of D.site.Air z=-53.5 for x<73 so no site pads overlap).
- for(let ix=0;ix<14;ix++)for(let iz=0;iz<8;iz++){
-   const x0=40+ix*4.2,x1=x0+4.2,zMin=x0<73?-53.5:-63.5
-   const z0=zMin+iz*((-25-zMin)/8),z1=z0+((-25-zMin)/8)
-   const f1=.85+.25*noise(ix*11+iz*23),f2=.87+.23*noise(ix*29+iz*7)
-   const cBase=mix(rgb('#1d79d2'),rgb('#26dfd8'),.32+.45*(iz/8))
-   tri([x0,.03,z0],[x1,.03,z0],[x1,.03,z1],shade(cBase,f1),shade(cBase,f1*1.08),shade(cBase,f1*.94))
-   tri([x1,.03,z1],[x0,.03,z1],[x0,.03,z0],shade(cBase,f2),shade(cBase,f2*1.12),shade(cBase,f2*.95))
- }
+ // The lake itself, its shore and the beach are drawn in park/shore.mjs.
  function ripple(x,z,w,d,count,c){
    for(let i=0;i<count;i++){
      const a=tau*i/count,r=.91+noise(i*1.5)*.13
@@ -468,77 +427,8 @@ export function arrivalDock(){
      gem([.16,.055,.082*s],.044,.042,.025,ink,white,5)
    }
  })
- // Enriched distant horizon: natural violet stone arch, cascading cliff waterfall with flowering terraces,
- // slender arched viaduct, and sunlit violet alpine peaks — all strictly clear of the overhead monorail track
- // (min clearance > 9m) and positioned behind Wheel 2 [116, 17, -42].
- // 1) Eroded coastal violet stone arch at [92, 0, -45] oriented broadside to the camera so the sunlit sky gap shines through.
- at(92,0,-45,-1.52,1,()=>{
-   for(let i=0;i<10;i++){
-     const a0=pi*i/10,a1=pi*(i+1)/10
-     const rIn=4.2,rOut=6.5+1.1*sin(a0*2),thick=2.2-.45*sin(a0)
-     const p=(a,r,z)=>[r*cos(a),Math.max(-.4,r*sin(a)*1.38+.8),z]
-     const cLo=i<5?'#50387c':'#6a4a96',cHi=i<5?'#9b6ec2':'#ffab94'
-     quad(p(a0,rIn,-thick),p(a1,rIn,-thick),p(a1,rOut,-thick*.8),p(a0,rOut,-thick*.8),cLo,cLo,cHi,cHi)
-     quad(p(a0,rOut,-thick*.8),p(a1,rOut,-thick*.8),p(a1,rOut,thick*.8),p(a0,rOut,thick*.8),cHi,shade(cHi,1.08),'#8364b0','#70519c')
-     quad(p(a0,rIn,-thick),p(a1,rIn,-thick),p(a1,rIn,thick),p(a0,rIn,thick),navy,plum,violet,navy)
-   }
- })
- // 2) Tiered amethyst cliff headland with lush emerald/magenta terraces and cascading cliff waterfall facing the dock.
- at(94,0,-55.5,-1.72,1,()=>{
-   for(const [cx,cz,rw,rd,ch,col] of [[0,0,6.6,5.2,14.5,'#5e438f'],[6.8,1.2,6.0,5.0,16.5,'#6b4d9e'],[-6.2,1.6,5.2,4.4,10.5,'#50397d']]){
-     lathe([cx,-.4,cz],[[0,rw*1.12,rd*1.12,navy],[ch*.38,rw,rd,col],[ch*.74,rw*.78,rd*.78,'#7c5cb0'],[ch*.94,rw*.58,rd*.58,'#b77eb8'],[ch,0,0,'#ffb69a']],7)
-     // Stepped emerald foliage and glowing magenta blossom terraces facing the harbor.
-     for(let k=0;k<6;k++){
-       const a=-2.35+k*.36,ty=ch*(.34+.11*(k%3))
-       gem([cx+rw*.78*cos(a),ty,cz+rd*.78*sin(a)],1.55,.68,1.35,k%2?'#2aa872':'#3cc882','#a8ff78',6)
-       gem([cx+rw*.84*cos(a),ty+.48,cz+rd*.84*sin(a)],.62,.42,.58,k%2?'#ff5ba5':'#ff88ba',cream,5)
-     }
-   }
-   // Luminous faceted turquoise-to-white cascading cliff waterfall plunging down the camera-facing cliff wall.
-   for(let j=0;j<6;j++){
-     const y0=13.5-j*2.25,y1=y0-2.25,w0=.82+j*.16,w1=.82+(j+1)*.16,z0=-4.9-j*.26,z1=-4.9-(j+1)*.26
-     quad([-w0,y0,z0],[w0,y0,z0],[w1,y1,z1],[-w1,y1,z1],j%2?white:mint,j%2?ice:white,aqua,ice)
-   }
-   // Secondary slender waterfall cascade on the right-hand terrace ledge.
-   for(let j=0;j<4;j++){
-     const y0=10.6-j*2.6,y1=y0-2.6,z0=-4.2-j*.22,z1=-4.2-(j+1)*.22
-     quad([5.4,y0,z0],[6.5,y0,z0],[6.9,y1,z1],[5.2,y1,z1],mint,white,ice,aqua)
-   }
-   // Plunge pool foam crown & luminous turquoise splash mist at lake level.
-   glowDisc(0,.05,-6.6,4.5,2.9,white,ice,.58,0,12)
-   for(let k=0;k<9;k++){
-     const a=k*tau/9,r=1.8+noise(k)*1.4
-     tri([r*cos(a),.08,-6.6+r*sin(a)*.7],[r*cos(a+.32),.08,-6.6+r*sin(a+.32)*.7],[r*cos(a+.16)*.7,1.45+noise(k*2)*.9,-6.6+r*sin(a+.16)*.5],white,mint,ice)
-   }
- })
- // 3) Slender distant arched stone viaduct spanning behind Wheel 2 (x >= 133, 40m+ clear of monorail track).
- {
-   const vPts=[[124,16.8,-18],[132,17.6,-32],[136,18.4,-46],[134,19.2,-60],[129,19.8,-74]]
-   for(let i=0;i<vPts.length-1;i++){
-     const p0=vPts[i],p1=vPts[i+1]
-     quad(p0,p1,add(p1,up,-1.25),add(p0,up,-1.25),'#d8c8f5','#ffe3cc','#8f7ec4','#a896d8')
-     for(let s=0;s<3;s++){
-       const t=(s+.5)/3,pm=mix(p0,p1,t)
-       box([pm[0],pm[1]/2-.6,pm[2]],.95,pm[1]-1.2,.95,'#8778bd','#c9b9ee')
-     }
-   }
- }
- // 4) Layered sunlit violet alpine peaks with warm coral-apricot ridge faces well behind Wheel 2 and track.
- for(const [px,pz,rw,rd,ph,ang] of [
-   [124,-12,14,12,28,.3],[144,-30,18,15,38,.5],[149,-54,20,17,45,.2],[138,-74,17,15,38,.7],[162,-42,22,19,52,.4]
- ]){
-   at(px,-.8,pz,ang,1,()=>{
-     const base=around(6,a=>[rw*cos(a),0,rd*sin(a)])
-     const midR=around(6,a=>[rw*.52*cos(a+.12),ph*.54,rd*.52*sin(a+.12)])
-     const tip=[rw*.08,ph,rd*.05]
-     for(let i=0;i<6;i++){
-       const j=(i+1)%6,litSide=i>=1&&i<=3
-       const cBase=litSide?'#9478bc':'#585596',cMid=litSide?'#f59f96':'#6d65ad',cTip=litSide?'#ffe5bd':'#b8a5e0'
-       quad(base[i],base[j],midR[j],midR[i],cBase,shade(cBase,.92),cMid,shade(cMid,1.05))
-       tri(midR[i],midR[j],tip,cMid,shade(cMid,1.08),cTip)
-     }
-   })
- }
+ // The far horizon: the headland with its arch and falls,
+ // and the islands beyond are drawn in park/lake.mjs and park/hills.mjs.
  flush(site,'Glacier shallows and approach beacons')
 
  // At rest the launch sits diagonally, with the only door and bridge facing the dock.

@@ -754,23 +754,6 @@ export function arrival(){
      }
    }
  }
- // Distant slender multi-arch mountain viaduct spanning the upper-right alpine peak gap.
- {
-   const nSpan=8, p0=[114,56,95], p1=[198,72,62]
-   const pt=t=>mid(p0,p1,t)
-   for(let i=0;i<nSpan;i++){
-     const a=pt(i/nSpan), b=pt((i+1)/nSpan), m=pt((i+.5)/nSpan)
-     // Slender bridge deck & bright sunlit top parapet.
-     quad(a,b,plus(b,up,1.8),plus(a,up,1.8),'#9694c9','#8c8bc4','#e4d6f4','#eee2fb')
-     quad(plus(a,up,1.8),plus(b,up,1.8),plus(b,up,2.35),plus(a,up,2.35),'#ffe4d0','#ffebd8','#fff4e4','#ffebd8')
-     // Tapered slender piers dropping down into the lavender mountain mist.
-     const pa=plus(a,up,-14), pb=plus(a,[1.4,-14,-.5])
-     quad(a,plus(a,[1.1,0,-.4]),pb,pa,'#8d8ec4','#7b7cb3','#98a4d2','#a3b2dc')
-     // Subtle arch spandrels beneath each span.
-     tri(a,plus(m,up,-.4),plus(a,up,-4.2),'#898ac0','#9999cf','#a6b1dc')
-     tri(b,plus(b,up,-4.2),plus(m,up,-.4),'#8385ba','#a2aed9','#9999cf')
-   }
- }
  flush(site,'Split seed arch, promenade and terrace springs')
 
  function softShadows(group){

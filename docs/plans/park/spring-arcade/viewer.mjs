@@ -279,9 +279,16 @@ Object.assign(views,{
  northMech:["Understone · Sleeping mech","0",[5.6,1.62,58],[0.6,2.2,67],74,"The shell plates are shelves. One raised finger lights the build table."],
  northInk:["Ink Arcade · The press","0",[14.4,1.62,57.6],[20,3,62.6],76,"Paper comes off the drums, over the room and up to the balcony. The brush spirit paints the mountain."],
  northCanyon:["Crawler Canyon · The lane","0",[15,1.62,72.3],[38,3.2,72],74,"Rock arches frame the ride-ons and the way out to the ridge."],
- northGrove:["Tumble Grove · Keystone arch","0",[30.2,1.62,20.8],[31.6,1.9,32],74,"Big soft shapes, a ball run and Mendmoss with the last stone."],
+ northGrove:["Tumble Grove · Keystone arch","0",[32,1.62,21.9],[31.3,1.9,32],74,"Big soft shapes, a ball run and Mendmoss with the last stone."],
  northGames:["Game Night · Dice door","0",[-.3,1.62,71.4],[0,1.9,79],74,"Stacked dice hold a fan of cards over the door."],
- northGate:["East Gate · Claim and pay","0",[29.6,1.62,23.6],[31,1.7,15],74,"Collect at the hatch, pay beside it, then leave for the Rail."],
+ northGate:["East Gate · Claim and pay","0",[31.6,1.62,22.8],[30.4,1.9,15],74,"Collect at the hatch, pay beside it, then leave for the Rail."],
+ loopGate:["Collectors' Quarter · Sky Gate","1",[-9.5,7.92,87.5],[-4,9.6,80],74,"The Loop's front door. The wheel turns over the way from the Sky Train to the spring."],
+ loopParade:["Collectors' Quarter · Cast Parade","1",[4.4,7.62,70.5],[-1,7.6,64],72,"The cast stands in an eight-metre window at dusk. Snorkmaw turns on the drum by the door."],
+ loopMarket:["Canopy Market","1",[-9,7.62,16],[-24,7.8,18],70,"Striped awnings over the growing stands, with the Goo Sluice glowing at the end of the street."],
+ loopClock:["Clockwork Row · Parade table","1",[-17.5,7.62,39.5],[-27,7.4,30],70,"Children crank a small train round a town, in front of the green portholes."],
+ loopShow:["Showground · Swing boats","1",[18.6,7.62,23.8],[28,7.8,16],70,"Ten toy boats swing out over an enamel star."],
+ loopArcade:["Showground · Pulse Arcade","1",[37.4,7.62,23.8],[29,7.4,27],70,"Twelve cabinets stand back to back under a comet, across from the throwing stalls."],
+ loopGrin:["Grin Theatre · The house","G",[-30,3.12,62.9],[-29.6,3.4,76],70,"Mab waits inside the smile. One lamp stays on when the house is dark."],
 })
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
 // Sculpts arrive after the build. Move them the same way.
