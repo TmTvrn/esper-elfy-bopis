@@ -24,7 +24,7 @@ const WALK=new Set(['KeyW','KeyA','KeyS','KeyD','KeyQ','ArrowUp','ArrowDown','Ar
 // ---- one friendly line from each of the fifty ----
 export const LINES={
  nova_twinkle:'You made it. I saved you a sparkle.',pluvia_grey:'A little rain never spoiled a good walk.',vitreel:'Look through me. The view is lovely from here.',
- puffpet:'Soft landing guaranteed. Mostly.',trunkle:'I keep spare things. Ask me anything small.',bow_spectra:'Every colour is welcome at this stop.',
+ puffpet:'Soft landing guaranteed. Mostly.',trunkle:'I keep spare things. Ask me anything small.',bow_spectra:'Every color is welcome at this stop.',
  lullabane:'Rest a while. The wheel will wait.',lanterngrin:'Mind the step. I will hold the light.',orbitot:'Round again? I never get tired of it.',
  periscout:'I can see your bay from up here.',buzzglow:'Charged up and glad to see you.',crinkleton:'Fold carefully and nothing gets lost.',
  scoreblaze:'New high score for showing up!',tidebauble:'The water is in a good mood today.',isolde_coldfire:'Warm hands, cool head. That is the trick.',
@@ -34,7 +34,7 @@ export const LINES={
  quillbreach:'Write it down before it floats away.',drainspout:'Everything finds its way out eventually.',brine:'Salt and patience, friend.',
  polyp:'I have been waving for ages. Hello!',lagoon:'Calm water, clear thoughts.',geyser:'Any moment now. Any moment...',puddle:'Jump in. I do not mind.',
  wrack:'The tide brought me. I like it here.',plasmo:'Feeling bright? Me too.',shardling:'Small piece, big sparkle.',vug:'The best bits are on the inside.',
- big_compact:'Looking well today, if I say so.',big_windup:'One more turn and I am off again.',big_crayons:'Pick any colour. Stay outside the lines.',
+ big_compact:'Looking well today, if I say so.',big_windup:'One more turn and I am off again.',big_crayons:'Pick any color. Stay outside the lines.',
  big_rail:'All aboard for nowhere in a hurry.',big_harp:'Something dear is safe in here.',big_gloop:'One star for you, freshly pressed.',
  big_drums:'Knock it down and we build it better.',big_tread:'Big steps start the same as little ones.',big_skate:'Roll gently. Wave often.',
  big_oven:'Something warm is nearly ready.',wander_stage:'The next show starts when you do.',sighing_arch:'Walk under me and let a worry go.',
@@ -44,7 +44,7 @@ const figure=n=>n.startsWith('fig_')?SLUGS.find(s=>n===`fig_${s}`||n.startsWith(
 
 // ---- families: [pattern on the prop's name, what it is, its name, what E does, crew only] ----
 const FAMILIES=[
- [/^(bin1?_|bin1?_out)/,'bin','Litter bin','Drop a wrapper'],
+ [/^(bin1?_|bin1?_out)/,'bin','Trash can','Drop a wrapper'],
  [/^water_/,'water','Drinking fountain','Run the water'],
  [/^wash_/,'wash','Wash station','Wash your hands'],
  [/^tray_/,'tray','Tray return','Return a tray'],
@@ -178,6 +178,9 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
      }
      things.push(t)
    }
+   // Things that are not kit props say so themselves: ctx.touchable({name,verb,level,x,y,z,r,h,mesh,act}), act gives {title,text}.
+   for(const q of ctx.touchables||[]){const box=new T.Box3(new T.Vector3(q.x-q.r,q.y,-q.z-q.r),new T.Vector3(q.x+q.r,q.y+q.h,-q.z+q.r)),mid=box.getCenter(new T.Vector3())
+     things.push({kind:'own',name:q.name,verb:q.verb,prop:q.name,level:String(q.level),parts:[[q.mesh]],local:box.clone(),matrix:new T.Matrix4(),box,mid,pos:mid.clone(),act:q.act})}
    for(const t of things){
      if(t.silent)continue
      const b=t.box
@@ -217,7 +220,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
    if(!document.body.classList.contains('working'))return false
    if(document.body.classList.contains('paused')||document.querySelector('#shift .act')?.textContent)return true // its own prompt is up
    const s=work?.shift;if(!s||s.done)return false
-   if(s.choice||s.busy||s.ride)return true
+   if(s.choice||s.busy||s.ride||s.hand)return true
    const me=s.me,g=s.guide(),by=(l,p,r=1.4)=>p&&l===me.l&&Math.hypot(me.x-p[0],me.z-p[1])<r
    return !!(g.at&&by(g.at.l,g.at.stand))||!!(g.link&&by(me.l,g.link.stops[me.l]))||s.world.links.some(k=>by(me.l,k.stops[me.l]))||(!s.cart.held&&!s.hand&&by(s.cart.l,[s.cart.x,s.cart.z],1.6))
  }
@@ -297,6 +300,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
 
  // ---- what each family does ----
  const ACT={
+   own(t){const said=t.act();if(said)card(said.title,said.text,4)},
    bin(t){cue('tap_thud');card(t.name,'In it goes. Thank you.',3)
      run(t,1.6,(stage,body)=>{
        const y=t.local.max.y*.74,ray=new T.Raycaster(),from=new T.Vector3(0,y,t.local.max.z+1).applyMatrix4(t.matrix),dir=new T.Vector3(0,0,-1).transformDirection(t.matrix)

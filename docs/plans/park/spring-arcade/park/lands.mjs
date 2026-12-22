@@ -57,7 +57,7 @@ export const LANDS={
  crew:{name:'Crew campus',level:'01',
   floor:['#6f8796','#889fab','#4b5f70','#ff9a52'],wall:['#2c4560','#5d7f9a','#c9dde0'],ceil:['#3a4f66','#ff9a52','#fff0cc'],
   metal:['#ff9a52','#365876'],seat:['#ff9a52','#c2662c'],glow:'#fff0c8',pop:'#ffd54a',leaf:['#2f7565','#7fc58a','#ffd08a'],
-  word:'rounded blocks, clear numbers, soft felt, rubber corners, bright tool colours'},
+  word:'rounded blocks, clear numbers, soft felt, rubber corners, bright tool colors'},
  under:{name:'Underway',level:'B',
   floor:['#4b5a66','#5d6e7a','#33404c','#ffc93f'],wall:['#2b3558','#60787c','#b9c7bd'],ceil:['#3b4c56','#a9bdb4','#ffe4a6'],
   metal:['#ffb845','#4b4650'],seat:['#4cb6b0','#2a6f70'],glow:'#ffe4a6',pop:'#ff7583',leaf:['#2f7565','#6fbf8f','#b17ad6'],

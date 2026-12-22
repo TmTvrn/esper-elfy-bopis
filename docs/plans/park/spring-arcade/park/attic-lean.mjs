@@ -8,7 +8,7 @@ import {builder as full,solid,lit,glass} from './kit.mjs'
 const V3=([x,y,z])=>new T.Vector3(x,y,z)
 const most=s=>Array.isArray(s)?Math.max(...s.map(Math.abs)):s||1
 // sides of a circle of radius r before its corners show
-const sides=(r,n)=>Math.min(n,r<.02?4:r<.06?5:r<.13?6:r<.3?8:r<.7?12:99)
+const sides=(r,n)=>Math.min(n,r<.02?4:r<.08?5:r<.17?6:r<.27?7:r<.4?9:r<.7?12:99)
 // fewest straight lengths that keep a bent bar within `far` of its true line
 function lengths(pts,n,far,closed){
  if(pts.length<3&&!closed)return 1
@@ -32,7 +32,7 @@ export function builder(){
  b.ring=(R,r,x,y,z,o={})=>k.ring(R,r,x,y,z,{...o,m:Math.min(o.m||6,r*S<.045?3:r*S<.08?4:6),n:o.arc?o.n:Math.min(o.n||18,R*S<.12?7:R*S<.3?10:R*S<.7?16:R*S<1.6?24:99)})
  b.bar=(p,r,o={})=>{const R=(typeof r==='number'?r:Math.max(r(0),r(.5),r(1)))*S,n=Math.min(o.n||6,R<.022?3:R<.055?4:R<.1?5:6)
    if(o.smooth===false)return k.bar(p,r,{...o,n})
-   const far=Math.max(.011,Math.min(.03,R*.4))/S;return k.bar(p,r,{...o,n,seg:lengths(p,o.seg||Math.max(2,(p.length-1)*4),far,!!o.closed)})}
+   const far=Math.max(.014,Math.min(.034,R*.45))/S;return k.bar(p,r,{...o,n,seg:lengths(p,o.seg||Math.max(2,(p.length-1)*4),far,!!o.closed)})}
  return b
 }
 // ---- one mesh per material

@@ -178,21 +178,21 @@ function clock(k){const L=LANDS[k];define('clock_'+k,b=>{
  b.cyl(.09,.06,0,Y+R+.035,0,{c:L.metal[0],n:8,r2:.06})
  crest(b,k,0,2.98,0,.9)})}
 
-export const MAP_PANEL={w:1.44,h:1.0,y:1.46,z:-.041}
+export const MAP_PANEL={w:1.44,h:1.2,y:1.56,z:-.041}
 // Posts, frames and backs of boards are the land's wall colour one step darker, so they never stand pale in a view.
 export const shade=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.72).toString(16).padStart(2,'0')).join('')
 function map(k){const L=LANDS[k],FRAME=shade(L.wall[1]),BACK=shade(L.wall[0]);define('map_'+k,b=>{
  for(const s of[-1,1]){const x=s*.8
-  C(b,.16,.09,.62,x,.045,0,BASE,{r:.025});C(b,.1,1.98,.11,x,1.07,.01,FRAME,{r:.025});C(b,.12,.06,.13,x,2.09,.01,L.metal[0])}
- C(b,1.56,1.14,.07,0,1.46,0,FRAME,{r:.02})
+  C(b,.16,.09,.62,x,.045,0,BASE,{r:.025});C(b,.1,2.18,.11,x,1.17,.01,FRAME,{r:.025});C(b,.12,.06,.13,x,2.29,.01,L.metal[0])}
+ C(b,1.56,1.34,.07,0,1.56,0,FRAME,{r:.02})
  // frame around the empty picture area
  const {w,h,y}=MAP_PANEL
  face(b,w,h,0,y,-.037,'#2b2740')
- rear(b,1.34,.92,0,1.46,.037,BACK)
+ rear(b,1.34,1.12,0,1.56,.037,BACK)
  // the back is seen too: the land's crest, large, in a ring of its metal
  b.ring(.3,.018,0,1.46,.055,{c:L.metal[0],m:4,n:24});crest(b,k,0,1.31,.07,1.15,PI)
  for(const s of[-1,1]){C(b,w+.07,.035,.04,0,y+s*(h/2+.018),-.045,L.metal[0],{r:.008});C(b,.035,h,.04,s*(w/2+.018),y,-.045,L.metal[0],{r:.008})}
- C(b,1.6,.15,.1,0,2.11,0,L.seat[0],{r:.035});face(b,1.3,.025,0,2.11,-.052,L.metal[0])
+ C(b,1.6,.15,.1,0,2.31,0,L.seat[0],{r:.035});face(b,1.3,.025,0,2.31,-.052,L.metal[0])
  // tactile rail: sloped desk with a raised plan on it and a braille strip
  const tilt=.55,at=(u,v,lift)=>[u,.8+v*sin(tilt)+lift*cos(tilt),-.22+v*cos(tilt)-lift*sin(tilt)]
  C(b,1.5,.055,.36,0,.8,-.22,FRAME,{rx:tilt,r:.018})
@@ -257,18 +257,19 @@ function safety(k,aed){const L=LANDS[k];define((aed?'aed_':'safety_')+k,b=>{
  b.ball(.032,.235,.99,-.085,{c:'#ff8a5c',glow:true,gem:true})
  crest(b,k,0,1.93,.02,.75)})}
 
-function cartbay(k){const L=LANDS[k];define('cartbay_'+k,b=>{
+// Indoors a bay is as deep as the plan says, 1.8 m. The long one is for the car park (star).
+function cartbay(k){const L=LANDS[k],D=k==='star'?2.2:.85,ends=k==='star'?[-D,0,D-.02]:[-D,D-.02];define('cartbay_'+k,b=>{
  for(const s of[-1,1]){const x=s*1.14
-  for(const z of[-2.2,0,2.18]){C(b,.14,.05,.18,x,.025,z,BASE,{r:.015});C(b,.075,.93,.075,x,.5,z,BODY,{r:.018});C(b,.095,.05,.095,x,.985,z,L.metal[0],{r:.012})}
-  rod(b,[x,.9,-2.2],[x,.9,2.18],.034,L.metal[0],6);rod(b,[x,.45,-2.2],[x,.45,2.18],.028,STEEL,5)
-  C(b,.09,.07,4.45,s*1.04,.035,-.01,YELLOW,{r:.02})
+  for(const z of ends){C(b,.14,.05,.18,x,.025,z,BASE,{r:.015});C(b,.075,.93,.075,x,.5,z,BODY,{r:.018});C(b,.095,.05,.095,x,.985,z,L.metal[0],{r:.012})}
+  rod(b,[x,.9,-D],[x,.9,D-.02],.034,L.metal[0],6);rod(b,[x,.45,-D],[x,.45,D-.02],.028,STEEL,5)
+  C(b,.09,.07,2*D+.05,s*1.04,.035,-.01,YELLOW,{r:.02})
   // tall rear posts carry the header
-  C(b,.11,2.3,.11,x,1.15,2.24,BODY,{r:.028})}
- C(b,2.45,.3,.1,0,2.17,2.24,L.seat[0],{r:.045});C(b,2.5,.06,.15,0,2.35,2.24,L.metal[0]);face(b,1.9,.028,0,2.07,2.187,L.metal[0])
+  C(b,.11,2.3,.11,x,1.15,D+.04,BODY,{r:.028})}
+ C(b,2.45,.3,.1,0,2.17,D+.04,L.seat[0],{r:.045});C(b,2.5,.06,.15,0,2.35,D+.04,L.metal[0]);face(b,1.9,.028,0,2.07,D-.013,L.metal[0])
  // cart pictogram: no words
- fan(b,[[-.14,.06],[-.09,-.05],[.1,-.05],[.14,.06]],-.02,2.19,2.186,WHITE);for(const x of[-.09,.06])fan(b,ngon(6,.025),x,2.11,2.185,WHITE)
- rod(b,[-1.14,.55,2.2],[1.14,.55,2.2],.05,DARK,6)
- crest(b,k,0,2.38,2.24,1.1)})}
+ fan(b,[[-.14,.06],[-.09,-.05],[.1,-.05],[.14,.06]],-.02,2.19,D-.014,WHITE);for(const x of[-.09,.06])fan(b,ngon(6,.025),x,2.11,D-.015,WHITE)
+ rod(b,[-1.14,.55,D],[1.14,.55,D],.05,DARK,6)
+ crest(b,k,0,2.38,D+.04,1.1)})}
 
 function bell(k){const L=LANDS[k];define('bell_'+k,b=>{
  b.lathe([[.19,0],[.2,.05],[.08,.1],[.055,.2]],0,0,0,{c:BASE,n:8})

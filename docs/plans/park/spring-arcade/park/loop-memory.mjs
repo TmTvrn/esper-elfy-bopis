@@ -1,9 +1,9 @@
 // What the show remembers, on the three bare walls backstage of Grin: a hundred nights of bills pasted over each other at
 // the street end, the cast's height chart opposite the costumes, and the back of the great moon flat at the north end.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero} from './loop-one.mjs'
+import {hero,BR,metal} from './loop-one.mjs'
 import {board} from './signage.mjs'
-const G=1.52,INK='#22103a',WOOD='#c98f56',WOOD2='#7d5232',BR='#e0a040',CREAM='#fff0d0',WARM='#ffdf9c'
+const G=1.52,INK='#22103a',WOOD='#c98f56',WOOD2='#7d5232',CREAM='#fff0d0',WARM='#ffdf9c'
 const rnd=n=>{const s=Math.sin(n*91.7+13.1)*43758.5453;return s-Math.floor(s)}
 // ---- painted bills. Each one is a small poster of its own, then all are pasted at a slant, oldest at the bottom.
 const grin=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x-r,y-r*.25);g.quadraticCurveTo(x,y+r*.35,x+r,y-r*.25);g.quadraticCurveTo(x,y+r*1.35,x-r,y-r*.25);g.fill();g.fillStyle='#fff6e0';for(let i=0;i<7;i++){const t=(i+.5)/7,u=x-r*.86+t*r*1.72,k=1-Math.abs(t-.5)*1.5;g.beginPath();g.moveTo(u-r*.11,y-r*.14+r*.22*k);g.lineTo(u+r*.11,y-r*.14+r*.22*k);g.lineTo(u,y-r*.1+r*.62*k);g.fill()}}
@@ -36,7 +36,7 @@ function person(b,h,c,k){
  if(k===4){b.slab([[-.3,-.12],[-.1,.02],[.1,.02],[.3,-.12],[.26,.12],[.1,.24],[-.1,.24],[-.26,.12]],.04,0,hy+.02,.02,{c:['#e88a3a','#ffd27a']})}
  if(k===5)for(const s of[-1,1])b.slab([[0,0],[.1,0],[.24,.2],[.2,.4],[.12,.2]].map(([x,y])=>[s*x,y]),.04,s*.06,hy+hr*.8,0,{c:['#b3203f',BR]})
 }
-export function loopMemory(){
+export function loopMemory(){metal('midway');
  // the street end
  board({key:'bills',level:'G',x:-41.93,y:G,z:55.93,ang:PI,p:{x:0,y:1.5,w:3.16,h:2.72,z:-.05},bg:'#2b1838',px:230,draw:(g,W,H,L)=>{g.fillStyle='#3a2246';g.fillRect(0,0,W,H);for(let i=0;i<60;i++){g.fillStyle=['#e8d9b8','#c4633f','#8a6fb0'][i%3];g.globalAlpha=.5;g.fillRect(W*rnd(i),H*rnd(i+90),W*.05*rnd(i+30),H*.03)}g.globalAlpha=1;PASTE.forEach(([x,y,w,h,a,k],n)=>bill(g,L,W,H,x,y,w,h,a,k,n))}})
  // the long wall

@@ -1,8 +1,8 @@
 // The puppet stage by the south-east stair plays The Moon Who Lost Her Hat, a one-minute show for three puppets of our own:
 // Lady Crescent, Bramble (all eyes and tufts) and the Gulp, who has the hat. On the hour all three come out and dance.
 import {mix,PI,sin,cos} from './kit.mjs'
-import {hero,mover,flock,act,clock,TOP} from './loop-one.mjs'
-const SX=38.75,SZ=15.3,DECK=TOP+.31,CREAM='#fff0d0',BR='#e4b04f'
+import {hero,mover,flock,act,clock,TOP,BR,metal} from './loop-one.mjs'
+const SX=38.75,SZ=15.3,DECK=TOP+.31,CREAM='#fff0d0'
 const eye=(b,x,y,z,r)=>{b.ball(r,x,y,z,{c:CREAM,detail:1});b.ball(r*.5,x,y,z-r*.75,{c:'#1a1030',detail:0})}
 const strings=(b,p)=>{for(const [x,y] of p)b.bar([[x,y,0],[x*.7,1.32,0]],.004,{c:'#e9e2ff',n:3})}
 const lady=b=>{ // a crescent face in a long blue dress
@@ -29,7 +29,7 @@ const pose=(t,k)=>{
  if(k===1)return [.62-.75*E(18,22,u)+.75*E(44,48,u),hop*.8,-.4+.6*sin(u*.7),.1*sin(t*3),0,-.12]
  return [.55-.45*E(26,29,u)+.45*E(52,56,u),-.62+.62*E(24,27,u)-.62*E(54,58,u),.2*sin(t),.05*sin(t*2),(u>26&&u<54)?.5+.5*sin(t*5):0,.12]
 }
-export function loopPuppets(){
+export function loopPuppets(){metal('midway');
  // across the stage is north-south; the front looks west
  const put=(o,[a,y,r,q,,d=0])=>{o.position.set(SX+.22-d,DECK+y,-(SZ-a));o.rotation.y=-PI/2+r;o.rotation.z=q;o.visible=y>-.6}
  mover('Puppets · Lady Crescent','props1',[SX,DECK,SZ],lady,(o,t)=>put(o,pose(t,0)))

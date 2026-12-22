@@ -16,7 +16,7 @@ export class Bot{
    // Close enough, or as close as the cart allows.
    if(off0<.4||s.cart.held&&!here&&off0<1.8||off0<(g.line&&s.cart.held&&here?1.85:1.34)&&(this.slow=me.vx**2+me.vz**2<.25?(this.slow||0)+1:0)>12){
      const x=here?g.at.x-me.x:g.link.face[me.l][0],z=here?g.at.z-me.z:g.link.face[me.l][1]
-     const yaw=Math.hypot(x,z)>.05?Math.atan2(x,z):me.yaw,pitch=here?Math.atan2(g.at.y-1.6,Math.hypot(x,z)||1):0
+     const yaw=Math.hypot(x,z)>.05?Math.atan2(x,z):me.yaw,pitch=here?Math.atan2(g.at.y-s.options.eye,Math.hypot(x,z)||1):0
      const d=turn(me.yaw,yaw)
      if(Math.abs(d)>.03&&!s.cart.held||Math.abs(d)>.03&&(this.tries=(this.tries||0)+1)<40)return {x:0,z:0,yaw:me.yaw+Math.sign(d)*Math.min(Math.abs(d),6*dt),pitch}
      if((this.wait-=dt)>0)return {x:0,z:0,yaw,pitch}

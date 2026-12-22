@@ -42,7 +42,9 @@ On a touch screen there is a stick, drag to look, and buttons for the job and th
 The shift owns whether a deck group is visible between draws. `park/quick.mjs` may hide parts inside one draw and must put them back.
 Lights go through `study.power`: `set` for the lands, `torch` in the dark, `work(cart,scanner)` for the cart's lamp and the scanner's cone (strengths, 0 for visitors). `study.map({jobs,way,pins,pick,closed})` opens the park's map with the shift's pins. The time of day through `study.hour`. Both return to the visitor's own when a shift is left.
 
-Settings are in `DEFAULTS` at the top of `sim/shift.mjs`. `pickFrom:'shelf'` picks from public shelves with reserve as the backup; `'reserve'` sends every pick to stock control.
+`?eye=1.05` in the address walks and works at seated height; the scan aims from the same height.
+
+Settings are in `DEFAULTS` at the top of `sim/shift.mjs`. `pickFrom:'mixed'` is the default: orders come from stock control, and at least one line of each comes from a public shelf, so every order walks through the park. The shelf line is the one stock control has least of. A line stock control cannot cover also comes from the shelf. The job card names the lane or the land and says why. `'shelf'` picks from public shelves with reserve as the backup; `'reserve'` sends every pick to stock control. Order 4471 ignores the setting.
 
 ## Test
 

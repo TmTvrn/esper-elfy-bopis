@@ -440,11 +440,11 @@ function dockInterior(e){
  // ---- South intake tables. The three prep footprints end at z 64.4.
  // Keep the work at the staffed edge, with the hood supported from the rear.
  const top=1.05
- for(const [x,col,lab,hood,sc] of [[-64,K.mag,'Reject',K.mag,K.magD],[-57.4,K.teal,'Unpack',K.amber,K.tealX],[-50.8,K.sky,'Inspect','#cfeeff',K.skyD]]){
-   const w=4.6, mid=x+w/2
-   box(mid,(I1+.97)/2,62.6,4.35,.97-I1,3.02,K.slateD)
+ for(const [x,col,lab,hood,sc] of [[-64,K.mag,'Reject',K.mag,K.magD],[-57.4,K.teal,'Unpack',K.amber,K.tealX],[-52.5,K.sky,'Inspect','#cfeeff',K.skyD]]){
+   const w=lab==='Inspect'?4:4.6, mid=x+w/2
+   box(mid,(I1+.97)/2,62.6,w-.25,.97-I1,3.02,K.slateD)
    box(mid,top-.04,62.7,w,.08,3.4,K.steel)
-   box(mid,.88,64.13,4.35,.12,.05,col)
+   box(mid,.88,64.13,w-.25,.12,.05,col)
    for(const dx of [.1,w-.1]){
      beam([x+dx,top,61.2],[x+dx,3.24,61.2],.035,K.steelD)
      beam([x+dx,2.46,61.2],[x+dx,3.24,62.7],.035,K.steelD)
@@ -466,13 +466,13 @@ function dockInterior(e){
  box(-54.4,top+.06,63.6,1.04,.12,.72,K.brown)
  tote(-54.4,top+.12,63.6,K.teal)
  tote(-56.2,top,63.7,K.amber)
- box(-48.5,top+.025,63.4,2.7,.05,1.5,K.skyD)
- box(-48.5,top+.065,63.4,2.6,.03,1.4,'#e7f6ff',0,0,0,true)
- box(-48.5,top+.23,63.4,.84,.3,.6,K.card)
- box(-48.5,top+.385,63.4,.32,.01,.22,K.paper)
- beam([-48.5,3.2,63.4],[-48.5,2.6,63.4],.035,K.steelD)
- box(-48.5,2.5,63.4,.3,.2,.3,K.ink2)
- put('round',-48.5,2.38,63.4,.08,.04,.08,K.red,0,0,0,true)
+ box(-50.5,top+.025,63.4,2.7,.05,1.5,K.skyD)
+ box(-50.5,top+.065,63.4,2.6,.03,1.4,'#e7f6ff',0,0,0,true)
+ box(-50.5,top+.23,63.4,.84,.3,.6,K.card)
+ box(-50.5,top+.385,63.4,.32,.01,.22,K.paper)
+ beam([-50.5,3.2,63.4],[-50.5,2.6,63.4],.035,K.steelD)
+ box(-50.5,2.5,63.4,.3,.2,.3,K.ink2)
+ put('round',-50.5,2.38,63.4,.08,.04,.08,K.red,0,0,0,true)
  // Scan gate across the inbound aisle: sized for Stack Shift clearance (3.515 m clear headroom above I1, 2.24 m clear width).
  {const z=70.2
   for(const x of [-59.65,-57.15]){box(x,1.975,z,.26,3.95,.26,K.tealD);slab([x-.28,z-.28,.56,.56],I3,K.amber)}

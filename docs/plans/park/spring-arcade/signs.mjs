@@ -26,7 +26,7 @@ const utilities={
 // the crown from another approach, then use the small map at child eye level.
 const flashes={Spindle:'#ffd07a',Sundial:'#ff9780',Seed:'#81f2cc'}
 const landmarks=[
- [['G1','KITS'],['GX','GAMES'],['R1','CYCLES','R'],['R2','CRAWLERS','T'],['SD','DIG'],['S5','CAVE'],['R3','SKIFFS','T'],['S3','GOO'],['S8','RACE'],['S1','TILLS'],['HELP','HELP']],
+ [['G1','KITS'],['GX','GAMES'],['R1','CYCLES','R'],['R2','CRAWLERS','T'],['SD','DIG'],['S5','CAVE'],['R3','SKIFFS','T'],['S3','GOO'],['S8','RACE'],['S1','CHECKOUT'],['HELP','HELP']],
  [['L2','SOUND'],['L6','VAULT'],['L3','TIME'],['L5','CAST'],['SHOW','SHOW'],['L4','FOOD'],['DIN','CAFE']],
  [['A2','GEMS'],['A4','GROVE'],['A3','CLOUD'],['A1','OPAL'],['A3S','PAPER']]
 ]

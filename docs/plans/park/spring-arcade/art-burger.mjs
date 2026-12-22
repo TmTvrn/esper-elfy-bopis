@@ -12,6 +12,8 @@ import {V,ctx,cos,sin,plant,tau} from './model.mjs'
 import alienArt from './logos/dripburger-alien-wink.png?inline'
 import wordmarkArt from './logos/dripburger-wordmark.png?inline'
 // Art Room #45 N4: the DRIPBURGER #58 menu photograph (Products 58, NB3 4K 4672 x 3504, 4:3, no lettering in it), runtime copy 512 x 384 (see applied/imgN4.md).
+import {allergenRow} from './park/allergens.mjs'
+const DISH={'TWIST FRIES':['gluten'],'LOADED TWISTS':['gluten','milk','soy'],'HOUSE STACK':['gluten','milk','sesame'],'CRUNCH DOUBLE':['gluten','egg','soy','sesame'],'CLOUD FIZZ':['milk'],'BLUE POP':['nuts']}
 import menuPhoto from './logos/dripburger-menu.png?inline'
 // Preview F3: Melt House 9:16 cone print (Products 23-24, 288 x 512 runtime copy of the F3 proof; see applied/prevF3.md).
 import meltLogo from './logos/melt-house.png?inline'
@@ -789,11 +791,13 @@ export default function build(){
     if(hero)a.fillRect(187,138,5,188)
     a.fillStyle=CREAM
     a.font='bold 51px sans-serif'
+    // under every dish the small characters of what is in it (park/allergens.mjs)
     items.forEach((label,i)=>{
       a.textAlign='left'
-      a.fillText(label,left,202+103*i,W-left-84)
+      a.fillText(label,left,178+103*i,W-left-84)
       a.textAlign='right'
-      a.fillText(prices[i],W-18,202+103*i)
+      a.fillText(prices[i],W-18,190+103*i)
+      allergenRow(a,DISH[label],left+4,205+103*i,17)
     })
     a.fillStyle=SOUR
     a.fillRect(0,H-13,W,13)
@@ -891,9 +895,9 @@ export default function build(){
  // 5. QUEUE, ORDER AND PICKUP, SANDWICH BOARDS, THE FLOATING STACK
  // =========================================================================================================
  {
-  // stanchions with pink rope along the east edge of the lane, a gap at the head (z 11.2) and the foot (z 0.5)
+  // stanchions with pink rope along the east edge of the lane, open at the foot (z 0.5) and from z 9 to the oven, so people walk on with their tray to the tables
   const posts=[]
-  for(let z=1.0;z<=10.6;z+=1.6)posts.push(z)
+  for(let z=1.0;z<=9.1;z+=1.6)posts.push(z)
   posts.forEach(z=>{
     S('post',-16.3,.0035,z,.145,.007,.145,'#36152f')                     // painted floor contact shadow
     S('post',-16.3,.024,z,.112,.034,.112,INK2)                           // weighted stanchion base disc

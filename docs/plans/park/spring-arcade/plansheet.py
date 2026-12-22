@@ -1,88 +1,117 @@
-"""Draws the floor plan of each level from layout.json: lands, rooms, towers, walks and every small thing. Writes sheets/plan-*.svg."""
-import json,sys
+"""Draws the floor plan of each level from layout.json: lands, rooms, shelves, towers, walks and every small thing. Writes sheets/plan-*.svg."""
+import json,re,sys
 from html import escape
-from math import cos,sin
+from math import cos,sin,hypot
 from pathlib import Path
+from shapely.geometry import Polygon,LineString,box
+from shapely.ops import unary_union,polylabel
 HERE=Path(__file__).parent
-K=14                                                      # pixels a metre
-LAND=dict(tide=('#3b3566','#57d6c8','Tide'),star=('#174f52','#f2c14e','Post Office'),pipe=('#26443a','#b6e23c','Pipe Row'),dig=('#6b3f35','#f0a35e','Dig'),
-    yard=('#3c6b57','#ffb3a7','Yard'),market=('#7c3f34','#ffcf87','Canopy Market'),clock=('#31423f','#d9a441','Clockwork Row'),collect=('#54305f','#ffe0a3',"Collectors' Quarter"),
-    midway=('#3b2260','#ff6fb5','Showground'),paper=('#7a5147','#ffe9c4','Paper'),cloud=('#4d4a86','#ffd9f2','Cloud'),orchard=('#3f6442','#ffb7d0','Orchard'),
-    crew=('#2f4a63','#7fd6c9','Crew'),under=('#1f3a4d','#ffc14a','Underway'))
-NAVY='#111a2b';PAPER='#f6eedd';BRASS='#ffc76b';GRAY='#8fa3bd'
-STREETS={'0':[('The Keel',-1.7,5.4),('Pipe Row',-23.4,29.5),('Bright Street',-31,54.4),('Seed Court',12.4,47.3),('Switchyard',-2,72.2),('East Gate',31.4,22.6)],
-    '1':[('Canopy Market',-24.6,19.4),('Clockwork Row',-26,54.2),("Collectors' Quarter",10.6,86.2),('Showground',30.4,33.4),('Sky Gate',-2.4,84.2)],
-    '2':[('Paper Lane',6,6.2),('Cloud Garden',-21.6,33),('Orchard Trail',5,49.6),('Ridge Gate',35.4,54),('Ember Peak',30.6,28)],
-    'B':[('Tide Way',2,12.2),('Spine Street',-44,20),('Crew Row',-57,27),('Works Way',-6,52),('Seed Spur',10.2,66),('Orchard Row',35.4,27)]}
-DOT=dict(bin=('#ff8a5c',.42),bin1=('#ff8a5c',.3),bench=('#ffe7b0',.36),perch=('#ffe7b0',.24),lamp=('#fff6c9',.2),planter=('#7bd67f',.5),tree=('#59b868',.85),water=('#5fd4ff',.36),
-    wash=('#5fd4ff',.36),tray=('#ff8a5c',.36),clock=('#ffd24a',.32),map=('#c79bff',.42),post=('#c79bff',.26),safety=('#ff4d5e',.32),aed=('#ff4d5e',.36),cartbay=('#9fb4cc',.8),stall=('#ffb35c',1.1),queue=('#d0a6ff',.2),bell=('#ffd24a',.2))
-def sheet(D,l,title,sub,view,out,crew=True):
-    x0,z0,x1,z1=view;W,H=(x1-x0)*K,(z1-z0)*K;TOP=118;o=[];names=[]
-    X=lambda x:(x-x0)*K
-    Z=lambda z:TOP+(z1-z)*K
-    a=o.append
-    a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H+TOP+70:.0f}" viewBox="0 0 {W:.0f} {H+TOP+70:.0f}" font-family="Inter, DejaVu Sans, sans-serif">')
-    a(f'<rect width="100%" height="100%" fill="{NAVY}"/><text x="34" y="56" fill="{PAPER}" font-size="38" font-weight="800">{escape(title)}</text><text x="34" y="90" fill="{GRAY}" font-size="19">{escape(sub)}</text>')
-    def poly(ps,fill,stroke='none',sw=1,extra=''):
-        d=' '.join('M'+' L'.join(f'{X(x):.1f},{Z(z):.1f}' for x,z in p)+'Z' for p in ps)
-        a(f'<path d="{d}" fill="{fill}" fill-rule="evenodd" stroke="{stroke}" stroke-width="{sw}" {extra}/>')
-    rect=lambda b,*r,**k:poly([[(b[0],b[1]),(b[0]+b[2],b[1]),(b[0]+b[2],b[1]+b[3]),(b[0],b[1]+b[3])]],*r,**k)
-    if l=='0':
-        for k,(u,v,s,t) in D['site'].items():
-            rect([u,s,v-u,t-s],{'Basin':'#1c5a73','Fire':'#3a3d4c','Walk':'#6d5a86','Shelf':'#2e5a48'}.get(k,'#2a3346'))
-        for s in D['stalls']:
-            if isinstance(s,(list,tuple)):rect(s[-1] if isinstance(s[-1],(list,tuple)) else s[:4],'#39435a','#55627d',.6)
-    for b in D['floors'][l]:rect(b,'#25314a')
-    if l=='B':
-        pass
-    for q in D.get('lands',[]):
-        if q['level']==l and q.get('floor',True):poly([q['outline'],*q['holes']],LAND[q['land']][0])
+K=14                                                      # pixels a meter
+NAVY='#120f24';PAPER='#f7efdf';BRASS='#f0bd55';GRAY='#a9a3c8';CREW='#7fd6c9'
+def lands():
+    """Names and colors of the lands, read from park/lands.mjs so the drawing never disagrees with the park."""
+    s=(HERE/'park/lands.mjs').read_text();out={}
+    for k,name,body in re.findall(r"^ (\w+):\{name:'([^']+)'(.*?)(?=^ \w+:\{name:|\Z)",s,re.S|re.M):
+        c={f:re.findall(r"#[0-9a-f]{6}",m.group(1)) for f in('floor','wall','metal') if (m:=re.search(f+r":\[([^\]]*)\]",body))}
+        out[k]=dict(name=name,floor=c['floor'],wall=c['wall'],metal=c['metal'])
+    return out
+L=lands()
+# the crew's own street names, as painted on the walls below (underway.mjs)
+BELOW=[('Tide Way',2,12.4),('Spine Street',-44,17),('Crew Row',-60,20.2),('Works Way',-6,49.4),('Seed Spur',9.5,64),('Orchard Row',36.2,33)]
+rgb=lambda c:[int(c[i:i+2],16) for i in(1,3,5)]
+mix=lambda a,b,t:'#'+''.join(f'{round(u+(v-u)*t):02x}' for u,v in zip(rgb(a),rgb(b)))
+light=lambda c:sum(v*m for v,m in zip(rgb(c),(.3,.59,.11)))
+DOT={'bin':('Bins','#ff9361',.3),'bin1':('Bins','#ff9361',.22),'bench':('Seats','#ffe7b0',.3),'perch':('Seats','#ffe7b0',.2),'water':('Water','#62d6ff',.3),'map':('Maps','#cfa6ff',.32),
+     'clock':('Clocks','#ffd84f',.28),'planter':('Planting','#7fdc82',.42),'tree':('Planting','#7fdc82',.6),'seedling':('Planting','#7fdc82',.2),'safety':('Safety','#ff5868',.28),'aed':('Safety','#ff5868',.34)}
+def sheet(D,l,title,sub,view,out):
+    x0,z0,x1,z1=view;W,H=(x1-x0)*K,(z1-z0)*K;TOP=112;FOOT=74;o=[];names=[]
+    X=lambda x:round((x-x0)*K,1);Z=lambda z:round(TOP+(z1-z)*K,1);a=o.append
+    a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H+TOP+FOOT:.0f}" viewBox="0 0 {W:.0f} {H+TOP+FOOT:.0f}" font-family="Fredoka, Nunito, Verdana, DejaVu Sans, sans-serif">')
+    a(f'<rect width="100%" height="100%" fill="{NAVY}"/><text x="30" y="56" fill="{PAPER}" font-size="42" font-weight="700">{escape(title)}</text><text x="32" y="88" fill="{GRAY}" font-size="19">{escape(sub)}</text>')
+    a(f'<g stroke="{GRAY}" stroke-width="2.5" fill="none"><path d="M{W-40},78V34m-9,12l9,-13l9,13"/><path d="M{W-250},70v8h{10*K}v-8"/></g><text x="{W-40}" y="102" fill="{GRAY}" font-size="17" text-anchor="middle">N</text><text x="{W-250+5*K}" y="102" fill="{GRAY}" font-size="17" text-anchor="middle">10 m</text>')
+    path=lambda ps:' '.join('M'+' '.join(f'{X(x)},{Z(z)}' for x,z in p)+'Z' for p in ps)
+    def poly(ps,fill,stroke='none',sw=1,extra=''):a(f'<path d="{path(ps)}" fill="{fill}" fill-rule="evenodd" stroke="{stroke}" stroke-width="{sw}" {extra}/>')
+    def line(p,c,sw,extra=''):a(f'<polyline points="{" ".join(f"{X(x)},{Z(z)}" for x,z in p)}" fill="none" stroke="{c}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round" {extra}/>')
+    def rect(b,fill,stroke='none',sw=1,r=0,extra=''):a(f'<rect x="{X(b[0])}" y="{Z(b[1]+b[3])}" width="{round(b[2]*K,1)}" height="{round(b[3]*K,1)}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" {extra}/>')
+    def text(t,x,y,fs,fill,halo,w=700,sp=0):names.append(f'<text x="{x:.1f}" y="{y:.1f}" fill="{fill}" stroke="{halo}" stroke-width="{max(3,fs*.26):.1f}" stroke-linejoin="round" paint-order="stroke" font-size="{fs:.1f}" font-weight="{w}" text-anchor="middle"{f" letter-spacing=\"{sp}\"" if sp else ""}>{escape(t)}</text>')
+    levels=[l]+(['G'] if l=='0' else [])                      # the Grin is drawn in the Station, 1.5 m up in its own corner
+    for v in levels:
+        for b in D['floors'][v]:rect(b,'#2a2446' if v!='G' else '#4a1730')
+    plate=unary_union([box(b[0],b[1],b[0]+b[2],b[1]+b[3]) for b in D['floors'][l]]);big={}
+    for q in D['lands']:
+        if q['level']!=l:continue
+        g=Polygon(q['outline'],q['holes']).buffer(0).intersection(plate);big.setdefault(q['land'],[]).append(g)
+        poly([q['outline'],*q['holes']],mix(L[q['land']]['floor'][0],NAVY,.32),L[q['land']]['metal'][0],1.2,'stroke-opacity=".55"')
+    for b in D['holes'][l]:
+        if l!='0':rect(b,'#0b0918','#4b4474',1.4,6,'stroke-dasharray="7 6"')
     for q in D['items']:
-        if q['l']==l and q['k'] in ('lane',):rect(q['b'],'#33506a')
-    for b in D['holes'][l]:rect(b,'#0a101c','#31405c',1.2,'stroke-dasharray="6 5"')
-    for q in D['walks'] if 'walks' in D else []:
-        if q['level']==l:
-            p=q['path']+([q['path'][0]] if q.get('closed',True) else [])
-            a(f'<polyline points="{" ".join(f"{X(x):.1f},{Z(z):.1f}" for x,z in p)}" fill="none" stroke="{"#7fd6c9" if q.get("crew") else "#fff0c2"}" stroke-width="3" stroke-linejoin="round" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>')
+        if q['l']==l and q['k']=='lane':rect(q['b'],mix(L['under']['floor'][0],'#ffffff',.12))
+    for q in D['borders']:
+        if q['level']==l:line(q['path'],L[q['land']]['metal'][0],3)
     if l in '012':
-        a(f'<circle cx="{X(0)}" cy="{Z(28)}" r="{14.2*K}" fill="#0c6d7b"/><circle cx="{X(0)}" cy="{Z(28)}" r="{9*K}" fill="#17a7ad"/><text x="{X(0)}" y="{Z(28)+8}" fill="{PAPER}" font-size="24" font-weight="700" text-anchor="middle">Spring</text>')
+        cx,cz=X(0),Z(28)
+        a(f'<circle cx="{cx}" cy="{cz}" r="{14.2*K}" fill="#0d3a56" stroke="{BRASS}" stroke-width="4"/>'+''.join(f'<circle cx="{cx}" cy="{cz}" r="{r*K:.0f}" fill="none" stroke="{c}" stroke-width="{w}" opacity=".9"/>' for r,c,w in((12.5,'#6f5aa8',26),(9,'#1fb5c9',14),(6,'#38d5e6',10),(3,'#8ff0f5',8))))
+        text('The spring' if l=='0' else 'Tide Court',cx,cz+(9 if l=='0' else 0),26,PAPER,'#0d3a56')
+        if l!='0':text('open to the spring below',cx,cz+22,14,PAPER,'#0d3a56',500)
+    for q in D['streams']:
+        if q['level']==l:line(q['path'],'#38d5e6',6)
     for k,r in D['rooms'].items():
-        if r['level']!=l:continue
-        c=D['palette'].get(r['p'],['#445','#889','#fff']);x,z,w,d=r['b']
-        rect(r['b'],c[0],'#fff0c2' if r['b'][0]>=-40 else '#7fd6c9',1.6)
-        name=r['name'].split(' · ')[0];words=name.split();dark=sum(int(c[0][i:i+2],16)*m for i,m in((1,.3),(3,.59),(5,.11)))>140
-        lines=[name] if len(name)*.62*15<w*K-10 or len(words)==1 else [' '.join(words[:(len(words)+1)//2]),' '.join(words[(len(words)+1)//2:])]
-        fs=min(19,(w*K-8)/max(map(len,lines))/.6,d*K/len(lines)*.75)
-        for i,t in enumerate(lines):names.append(f'<text x="{X(x+w/2):.1f}" y="{Z(z+d/2)+(i-(len(lines)-1)/2)*fs*1.1+fs*.35:.1f}" fill="{"#1b1430" if dark else PAPER}" stroke="{c[0]}" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-size="{fs:.1f}" font-weight="700" text-anchor="middle">{escape(t)}</text>')
+        if r['level'] not in levels:continue
+        x,z,w,d=r['b'];c=D['palette'].get(r['p'],['#445588'])[0];c=mix(c,NAVY,.12);crew=x<-40 or l=='B'
+        rect(r['b'],c,CREW if crew else PAPER,1.8,7,'fill-opacity=".92"')
+        name=r['name'].split(' · ')[0];words=name.split();dark=light(c)>128
+        fit=lambda ls:min(17,(w*K-10)/max(map(len,ls))/.58,(d*K-6)/len(ls)/1.12)
+        ways=[[name]]+[[' '.join(words[:i]),' '.join(words[i:])] for i in range(1,len(words))]+([words] if len(words)>2 else [])
+        ls=max(ways,key=lambda q:(round(fit(q),1),-len(q)));fs=max(8.5,fit(ls))
+        for i,t in enumerate(ls):text(t,X(x+w/2),Z(z+d/2)+(i-(len(ls)-1)/2)*fs*1.12+fs*.35,fs,'#1c1433' if dark else PAPER,c,600)
     for q in D['items']:
-        if q['l']==l and q['k'] in ('lift','stair','riser') or q['l']==l and q.get('new'):
-            rect(q['b'],{'lift':'#0f7d86','stair':'#4c7c58','riser':'#39415a'}.get(q['k'],'#1b1430'),'#0b1020',1)
-    for q in D.get('rails',[]):
-        if q['level']==l:a(f'<polyline points="{" ".join(f"{X(x):.1f},{Z(z):.1f}" for x,z in q["path"])}" fill="none" stroke="{BRASS}" stroke-width="2"/>')
-    for q in D.get('gates',[]):
+        if q['l'] not in levels:continue
+        b=q['b']
+        if q['k'] in('run','pantry','rack','bulk','cold'):rect(b,'#fff6df','#1c1433',.8,1.5,'opacity=".85"')
+        elif q['k'] in('counter','table','kiosk','desk','workbench','cage'):rect(b,'#b98cff' if b[0]>=-40 and l!='B' else CREW,'#1c1433',.8,2,'opacity=".6"')
+    for q in D['cores']:
+        if q['level']!=l:continue
+        b=q['box'];lift=q['kind']=='lift';rect(b,'#118f95' if lift else '#58935f' if q['kind']=='stair' else '#3b3560',NAVY,1.4,3)
+        if q['kind'] in('lift','stair') and min(b[2:])>1.6:
+            u,v=X(b[0]+b[2]/2),Z(b[1]+b[3]/2)
+            a(f'<path d="{"M%s,%sl6,-8l6,8zM%s,%sl6,8l6,-8z"%(u-6,v-3,u-6,v+3) if lift else "M%s,%sh6v-5h6v-5h6v-5"%(u-9,v+8)}" fill="{PAPER if lift else "none"}" stroke="{PAPER}" stroke-width="{0 if lift else 2.6}"/>')
+    for q in D['walls']:
+        if q['level']==l:line([q['a'],q['b']],mix(L[q['land']]['wall'][1],'#ffffff',.25),4)
+    for q in D['rails']:
+        if q['level']==l:line(q['path'],BRASS,1.6)
+    for q in D['routes']:
+        if q['level']==l:line(q['path'],BRASS,4.5)
+    for q in D['walks']:
+        if q['level']==l:line(q['path']+([q['path'][0]] if q.get('closed',True) else []),CREW if q.get('crew') else '#fff0c2',2.6,'stroke-dasharray=".1 8" opacity=".8"')
+    for q in D['gates']:
         if q['level']==l:
-            u,v=cos(q.get('ang',0))*q.get('w',5)/2,sin(q.get('ang',0))*q.get('w',5)/2
-            a(f'<line x1="{X(q["x"]-u):.1f}" y1="{Z(q["z"]-v):.1f}" x2="{X(q["x"]+u):.1f}" y2="{Z(q["z"]+v):.1f}" stroke="{BRASS}" stroke-width="9" stroke-linecap="round"/>')
-    for g in D.get('groups',[]):
-        if g[0]==l:a(f'<circle cx="{X(g[1]):.1f}" cy="{Z(g[2]):.1f}" r="{.55*K}" fill="none" stroke="#ffd9f2" stroke-width="2"/>')
-    for name,lv,x,z,*_ in D.get('props',[]):
-        kind=name.rsplit('_',1)[0]
-        if lv==l and kind in DOT and view[0]<x<view[2] and view[1]<z<view[3]:a(f'<circle cx="{X(x):.1f}" cy="{Z(z):.1f}" r="{DOT[kind][1]*K:.1f}" fill="{DOT[kind][0]}"/>')
-    for q in D.get('jobs',[]):
-        if q['level']==l:a(f'<path d="M{X(q["x"]):.1f},{Z(q["z"])-8:.1f} l6,7 l-6,7 l-6,-7 Z" fill="#fff" stroke="#1b1430" stroke-width="1.6"/>')
-    o.extend(names)
-    if D.get('streets'):
-        for t,x,z in STREETS[l]:a(f'<text x="{X(x):.1f}" y="{Z(z)+7:.1f}" fill="{BRASS}" stroke="#1b1430" stroke-width="6" stroke-linejoin="round" paint-order="stroke" font-size="22" font-weight="800" text-anchor="middle">{escape(t)}</text>')
-    key=[('Bins','#ff8a5c'),('Seats','#ffe7b0'),('Water','#5fd4ff'),('Maps','#c79bff'),('Planting','#7bd67f'),('Safety','#ff4d5e'),('Lifts','#0f7d86'),('Stairs','#4c7c58')];x=34
-    for t,c in key:
-        a(f'<circle cx="{x}" cy="{H+TOP+38}" r="8" fill="{c}"/><text x="{x+16}" y="{H+TOP+44}" fill="{PAPER}" font-size="18">{t}</text>');x+=40+len(t)*11
-    a(f'<text x="{x}" y="{H+TOP+44}" fill="{PAPER}" font-size="18">Dotted: walks. Diamonds: jobs. Rings: groups of people.</text></svg>')
-    out.write_text('\n'.join(o))
+            u,v=cos(q.get('ang',0))*q.get('w',5)/2,sin(q.get('ang',0))*q.get('w',5)/2;line([(q['x']-u,q['z']-v),(q['x']+u,q['z']+v)],PAPER,7)
+    for name,lv,x,z,*_ in D['props']:
+        k=name.rsplit('_',1)[0]
+        if lv in levels and k in DOT and x0<x<x1 and z0<z<z1:a(f'<circle cx="{X(x)}" cy="{Z(z)}" r="{DOT[k][2]*K:.1f}" fill="{DOT[k][1]}" stroke="#1c1433" stroke-width=".8"/>')
+    for q in D['jobs']:
+        if q['level'] in levels and x0<q['x']<x1 and z0<q['z']<z1:a(f'<path d="M{X(q["x"])},{Z(q["z"])-5}l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>')
+    taken=[box(*(r['b'][0],r['b'][1],r['b'][0]+r['b'][2],r['b'][1]+r['b'][3])) for r in D['rooms'].values() if r['level'] in levels]+[box(-14.2,13.8,14.2,42.2)]
+    taken+=[box(c['box'][0],c['box'][1],c['box'][0]+c['box'][2],c['box'][1]+c['box'][3]) for c in D['cores'] if c['level']==l]
+    if l=='B':
+        for t,x,z in BELOW:text(t,X(x),Z(z)+7,20,'#fff3cf','#1c1433')
+    for k,g in big.items():                                  # each land's name where its open floor is widest
+        if k=='tide' and l!='0' or l=='B':continue
+        free=unary_union(g).difference(unary_union(taken));parts=sorted(getattr(free,'geoms',[free]),key=lambda p:-p.buffer(-1.2).area)
+        if not parts or parts[0].is_empty:continue
+        p=polylabel(parts[0],.5);n=L[k]['name'];ls=[n] if len(n)<11 or l=='B' else n.split(' ',1) if ' ' in n else [n]
+        half=max(map(len,ls))*7+6
+        for i,t in enumerate(ls):text(t,min(max(X(p.x),half),W-half),Z(p.y)+(i-(len(ls)-1)/2)*25+8,24,'#fff3cf','#1c1433',700)
+        taken.append(p.buffer(3))
+    o.extend(names);x=30;y=H+TOP+44;seen=set()
+    key=[(t,c,'c') for t,c,_ in DOT.values() if not(t in seen or seen.add(t))]+[('Lifts','#118f95','r'),('Stairs','#58935f','r'),('Shelves','#fff6df','r'),('Jobs','#ffffff','d'),('Way home',BRASS,'l'),('Guests','#fff0c2','s'),('Crew',CREW,'s')]
+    for t,c,s in key:
+        a({'c':f'<circle cx="{x+8}" cy="{y-6}" r="7.5" fill="{c}"/>','r':f'<rect x="{x}" y="{y-14}" width="16" height="16" rx="3" fill="{c}"/>','d':f'<path d="M{x+8},{y-14}l7,8l-7,8l-7,-8z" fill="{c}"/>','l':f'<path d="M{x-2},{y-6}h22" stroke="{c}" stroke-width="5"/>','s':f'<path d="M{x-2},{y-6}h22" stroke="{c}" stroke-width="4" stroke-dasharray=".1 7" stroke-linecap="round"/>'}[s])
+        a(f'<text x="{x+24}" y="{y}" fill="{PAPER}" font-size="17">{t}</text>');x+=44+len(t)*9.6
+    a('</svg>');out.write_text('\n'.join(o));return out
 if __name__=='__main__':
     D=json.loads((HERE/(sys.argv[1] if len(sys.argv)>1 else 'layout.json')).read_text());O=Path(sys.argv[2]) if len(sys.argv)>2 else HERE/'sheets'
-    O.mkdir(exist_ok=True,parents=True)
-    V=(-71,-1,41.5,91)
-    sheet(D,'0','Station','Level 0. Front door at the bottom, crew side at the left',V,O/'plan-0.svg')
-    sheet(D,'1','Loop','Level 1, 6 m up',(-71,-1,41.5,91),O/'plan-1.svg')
-    sheet(D,'2','Attic','Level 2, 12 m up, under the mountain roof',(-71,-1,41.5,60),O/'plan-2.svg')
-    sheet(D,'B','Underway','Level B, 4.5 m down, crew only',(-71,-1,41.5,91),O/'plan-B.svg')
+    O.mkdir(exist_ok=True,parents=True);V=(-71.5,-1.5,41.5,91.5)
+    for l,t,s,f in(('0','Station','Ground floor. The front door is at the bottom, the crew side at the left. The Grin sits 1.5 m up in its own corner.','station'),('1','Loop','One floor up, 6 m. Food, clockwork, collectors and the Midway.','loop'),
+                   ('2','Attic','Two floors up, 12 m, under the mountain roof.','attic'),('B','Underway','4.5 m down. Crew only: carts, stock and waste move here.','underway')):
+        p=sheet(D,l,t,s,V if l!='2' else (-71.5,-1.5,41.5,61.5),O/f'plan-{f}.svg');print(p.name,round(p.stat().st_size/1e3),'kB')

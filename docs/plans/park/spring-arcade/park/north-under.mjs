@@ -1,12 +1,13 @@
 // Understone: a giant mech asleep along the back wall. Its shell plates are the shelf alcoves, its raised hand points a soft
 // green light at the build table. Coordinates are the plan's.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
 import {hero,lean} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 import {strata} from './north-canyon.mjs'
-const RED='#d8472c',RED2='#7c1f2c',BONE='#ecd9c0',BONE2='#a08a8c',BRASS='#d99a3c',BRASS2='#6d4426',JADE='#3df0b4',ROCK='#3d2768',ROCK2='#6b43a5'
+const RED='#d8472c',RED2='#7c1f2c',BONE='#ecd9c0',BONE2='#a08a8c',[BRASS,BRASS2]=LANDS.dig.metal,JADE='#3df0b4',ROCK='#3d2768',ROCK2='#6b43a5'
 const shell=(b,w,h,d,x,y,z,o={})=>b.chamfer(w,h,d,x,y,z,{r:Math.min(w,h,d)*.28,c:[RED2,RED],...o})
 const screw=(b,x,y,z,r=.13)=>{b.cyl(r,.08,x,y,z,{c:BRASS,n:12,rx:PI/2});b.box(r*1.3,.03,.03,x,y,z-.05,{c:BRASS2,rz:.7});b.box(r*1.3,.03,.03,x,y,z-.05,{c:BRASS2,rz:.7+PI/2})}
 // One arched plate of the shell: faceted hood from a to c, open below, h high at the crown.

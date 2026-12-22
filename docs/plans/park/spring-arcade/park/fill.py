@@ -53,6 +53,9 @@ FOOD={'night-nutricoven-embercup':('tin',100,150,100),'night-wildcell-brightseed
  'spoon-citralore':('headerbag',130,200,45),'spoon-sap-soil':('tin',110,150,80),
  'sip-blue':('bottle',110,280,110),'sip-pink':('bottle',110,280,110),'sip-lime':('bottle',110,280,110)}
 
+# Guide notes: Stillgrove makes the Field Cart, the water toys are Drop Trio's, and the garden is no longer "Eden".
+MAKER={'hanson-field-cart':'Stillgrove','tide-spray':'Drop Trio','tide-triple':'Drop Trio','garden-eden':'Garden Haven'}
+NAME={'garden-eden':'Garden Haven'}
 # ---------- hand palettes (ground, ink-accent) and motifs for lines with no usable approved print
 DRAWN={
  'express-corn':('#c9262e','#ffe27a','puffs'),'express-puff':('#4a2f8f','#ffb8e6','puffs'),'express-curl':('#1f7a5c','#d9ff8a','swirl'),
@@ -66,6 +69,8 @@ DRAWN={
  'odd-orchid-apparel-sorbet':('#e2627b','#fff0c2','garment'),'odd-orchid-apparel-heart':('#7c3fa8','#ffc2d8','garment'),
  'packier-expedition-pack':('#2f5d3a','#ffb347','pack'),'sludge-wink':('#4a1d6b','#9dff3f','blob'),
  'night-wildcell-brightseed':('#b8321f','#ffe9a6','puffs'),
+ # their old prints carry the retired names
+ 'garden-eden':('#2f6b3a','#ffd86b','swirl'),'tide-spray':('#1565a8','#ffd34a','cup'),'tide-triple':('#0f7f86','#ffe27a','puffs'),
 }
 # Rejected art: draw these instead of loading the print (stock.md, products.tsv art_flag).
 MOTIF_FALLBACK={'field-office-press-pocket-guide':('#1f4f6b','#f4d27a','keys'),'buck-wild-camp-kitchen':('#7a4a18','#ffd98a','pan'),
@@ -96,7 +101,7 @@ def info(k):
         return dict(name=name[0],maker=name[1],w=300 if 'trail' in k else 420,h=210 if 'trail' in k else 300,d=100 if 'trail' in k else 200,
                     dept='R1' if 'trail' in k else 'R2',src='art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/%s/face-512.webp'%k[7:],flag='')
     p=PROD[k]
-    return dict(name=p['name'],maker=p['maker'].split(' (')[0].split(' / ')[0],w=int(p['w_mm']),h=int(p['h_mm']),d=int(p['d_mm']),dept=p['dept'],
+    return dict(name=NAME.get(k,p['name']),maker=MAKER.get(k) or p['maker'].split(' (')[0].split(' / ')[0],w=int(p['w_mm']),h=int(p['h_mm']),d=int(p['d_mm']),dept=p['dept'],
                 src=p['art_source'],flag=p['art_flag'])
 
 def palette_from(im):
@@ -164,7 +169,7 @@ LINEUP={
  'SD':'geode-gazestone geode-mosswink geode-quakebelly riftwick-box geode-tidepurr geode-corona geode-nightnub geode-sulkstone riftwick-frost geode-peachfuss',
  'A3':'phantom-picnic-pouch peppermoon-crescent-light plushtosh-mint snugbug-nook phantom-picnic-moonlit ember-glass-grove plushtosh-pillow-wrap peppermoon-tide',
  'S6':'foamline fuzzy-theory-plush-and-clip nibbin-letter-board foamline-grape baby-muscles-grip-rattle fuzzy-lime oddbean-learning-goods-slider-panel foamline-surf bramblepop',
- 'L6':'pond-drowned_bather_3d calyx-dawn minnow-gold calyx-dusk pond-dewdrop_minnow calyx-moss bather-coral calyx-tide',
+ 'L6':'pond-drowned_bather_3d pond-drip_harpist minnow-gold pond-dewdrop_minnow bather-coral',
  'S7':'tide-tide tide-racer tide-spray-lime tide-rings tide-coral tide-triple tide-racer-violet tide-spray'}
 
 # Runs with their own displays: stock only where those leave room. run: (deck mm, from mm, to mm, pack height mm, line-up)
@@ -193,6 +198,60 @@ def extra():
                 rows.append(dict(run=run,deck_mm=deck,x_mm=x+span//2,product_key=k,facings=n,depth=3,w_mm=w,h_mm=h,d_mm=d,kind='dup'))
                 x+=span+40;i+=1
     return rows
+
+# Jewelry is sold in the Opal Atelier only.
+ATELIER='calyx-dawn blinkcase-orbit-charm calyx-tide static-bloom-ear-cuffs charmstorm-letter-studio calyx-dusk velvet-comet-orbit-pouch calyx-moss'
+# Runs filled from their faces outward. run: (deck heights mm, line-up, keep the plan's own duplicates)
+REFILL={
+ 'A3/I':((100,450,800,1100),LINEUP['A3'],False),
+ 'S2/I':((100,450,800,1100),'doodlevolt-stroke-kit paintpuddle-studio-roller-pods scribblepop-star-stamps tideform-makers think-drip-makers',False),
+ 'L1/I':((100,450,800,1100),GOREY,False),
+ # the upper part of the jewel island is all display already: only its foot takes cartons
+ 'A1/I':((100,),ATELIER,False),
+ 'A4/W':((100,500,1600),'jireh-updraft earth-love-rootlight mudberry-garden-club-clay-letters clearspace-grove buck-wild-camp-kitchen bunker-boy-trail-beacon hanson-field-cart garden-eden',True),
+ 'S1/I':((100,450,800,1100),'scribblepop-star-stamps tide-stencil field-office-press-pocket-guide doodlevolt-stroke-kit nibbin-letter-board think-drip-makers',False),
+ 'S1/E':((100,450,800,1100),'tide-stencil field-office-press-pocket-guide scribblepop-star-stamps nibbin-letter-board',False)}
+def size(k):
+    p=info(EDITION[k][0] if k in EDITION else k)
+    w,h,d=FOOD[k][1:] if k in FOOD else (p['w'],p['h'],p['d'])
+    return (240,280,200) if (w,h,d)==(500,540,450) else (w,h,d)
+def refill():
+    stock={r['id']:r for l in json.load(open(os.path.join(HERE,'../stock.json'))).values() for r in l}
+    out=[r for r in FILL if not(r['kind']=='dup' and r['run'] in REFILL and not REFILL[r['run']][2])]
+    for run,(decks,line,keep) in REFILL.items():
+        line=line.split();length=int(stock[run]['length']*1000);island=run.endswith('/I')
+        # side 1: the pick face, round the stock that is on sale. side 2: the island's back, all free.
+        for side in ((1,2) if island else (0,)):
+            for di,deck in enumerate(decks):
+                tall=min(300,(decks[di+1]-deck-45) if di+1<len(decks) else 300)
+                taken=[(int(r['x_mm'])-(int(r['facings'])*(int(r['w_mm'])+15)-15)//2,int(r['x_mm'])+(int(r['facings'])*(int(r['w_mm'])+15)-15)//2,0)
+                       for r in out if keep and r['kind']=='dup' and r['run']==run and int(r['deck_mm'])==deck]
+                for f in stock[run]['faces'] if side<2 else []:
+                    if f['key'].split('/')[0] in('atlas','brief'):continue
+                    y,h=f['y']*1000,f['h']*1000
+                    if y<deck+tall and y+h>deck+10:
+                        room=int(y-deck-40) if y-deck>=160 else 0
+                        taken.append((int((f['x']-f['w']/2)*1000),int((f['x']+f['w']/2)*1000),room))
+                cuts=sorted({50,length-50,*[c for a,b,_ in taken for c in(a-20,b+20) if 50<c<length-50]})
+                parts=[]
+                for a,b in zip(cuts,cuts[1:]):
+                    over=[room for p,q,room in taken if p-20<(a+b)/2<q+20]
+                    high=min([tall,*over])
+                    if parts and parts[-1][2]==high:parts[-1][1]=b
+                    else:parts.append([a,b,high])
+                i=di*3
+                for a,b,high in parts:
+                    x=a
+                    while high>=90:
+                        for t in range(len(line)):
+                            k=line[(i+t)%len(line)];w0,h0,d0=size(k);f=min(1,high/h0);w,h,d=int(w0*f),int(h0*f),max(30,int(d0*f))
+                            n=min(3,(b-x+15)//(w+15))
+                            if n>=1:break
+                        else:break
+                        span=n*w+(n-1)*15
+                        out.append(dict(run=run,deck_mm=deck,x_mm=x+span//2,product_key=k,facings=n,depth=2,w_mm=w,h_mm=h,d_mm=d,kind='dup',side=side))
+                        x+=span+20;i+=t+1
+    FILL[:]=out
 
 def turned(rgb,by):
     h,l,s=colorsys.rgb_to_hls(*[v/255 for v in rgb])
@@ -390,6 +449,7 @@ def main():
         for di,deck in enumerate(decks):
             for i,r in enumerate(sorted((r for r in rows if int(r['deck_mm'])==deck),key=lambda r:int(r['x_mm']))):
                 r['product_key']=line[(i+di*3)%len(line)]
+    refill()
     keys=sorted(set(PROD)|{r['product_key'] for r in FILL})
     assert len(keys)<=GRID*GRID
     atlas=Image.new('RGB',(4096,4096),(40,32,70))
@@ -409,7 +469,7 @@ def main():
     blocks={}
     for r in FILL:
         if r['kind']!='dup':continue
-        blocks.setdefault(r['run'],[]).append([int(r['deck_mm']),int(r['x_mm']),r['product_key'],int(r['facings']),int(r['depth']),int(r['w_mm']),int(r['h_mm']),int(r['d_mm'])])
+        blocks.setdefault(r['run'],[]).append([int(r['deck_mm']),int(r['x_mm']),r['product_key'],int(r['facings']),int(r['depth']),int(r['w_mm']),int(r['h_mm']),int(r['d_mm']),*([r['side']] if r.get('side') else [])])
     pantry=[[int(r['deck_mm']),int(r['x_mm']),r['product_key'],int(r['facings']),int(r['depth']),int(r['w_mm']),int(r['h_mm']),int(r['d_mm'])] for r in FILL if r['kind']=='new-unit']
     json.dump(dict(grid=GRID,products=products,depts={k:dict(back=v[0],board=v[1],lip=v[2],rail=v[3]) for k,v in DEPT.items()},blocks=blocks,pantry=pantry),
               open(os.path.join(HERE,'fill.json'),'w'),separators=(',',':'))

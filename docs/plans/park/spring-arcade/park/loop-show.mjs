@@ -1,10 +1,12 @@
 // The Showground's islands: a swing carousel of toy boats, two back-to-back throwing stalls, a sweet cart, a double row of
 // games, curved benches before the band and high tables beside them. The cart street round them stays 2.6 m or wider.
+import {every} from './clock.mjs'
+import {setPower,powerAt} from './power.mjs'
 import * as T from 'three'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,mover,swarm,stats,TOP,flock,act,spin,clock} from './loop-one.mjs'
+import {hero,mover,swarm,stats,TOP,flock,act,spin,clock,BR,BR2,metal} from './loop-one.mjs'
 import {ctx} from '../model.mjs'
-const BR='#e4b04f',BR2='#8a4f22',PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#e8509a',PINK2='#8a2560',TEAL='#5ff0e0',LIME='#c9ff4a',WARM='#ffd9a0',CREAM='#ffeccb',ORANGE='#ff9a3d',SKY='#4aa8ff'
+const PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#e8509a',PINK2='#8a2560',TEAL='#5ff0e0',LIME='#c9ff4a',WARM='#ffd9a0',CREAM='#ffeccb',ORANGE='#ff9a3d',SKY='#4aa8ff'
 const PARTY=[PINK,ORANGE,'#ffd23f','#3fd8a4',SKY,'#a46bff']
 const star=(n,R,r)=>Array.from({length:n*2},(_,i)=>[sin(i*PI/n)*(i%2?r:R),cos(i*PI/n)*(i%2?r:R)])
 export const CAROUSEL=[22.6,18.7]
@@ -168,7 +170,16 @@ function tables(b){
   for(let i=0;i<3;i++){const a=.5+i*tau/3+k,X=x+.86*cos(a),Z=z+.86*sin(a);b.lathe([[.2,0],[.18,.04],[.05,.1],[.05,.6]],X,TOP,Z,{n:8,c:[BR2,BR]});b.cyl(.19,.12,X,TOP+.68,Z,{c:PARTY[(i+k)%6],n:10})}
  }
 }
-export function loopShow(){
+// House lights: they go down from the back of the land towards the stage when a show starts, and come up again after it.
+// Everything within reach of the stage stays lit. If the crew has the land's lights off, nothing here touches them.
+function houseLights(){
+ const {x,z}=HOUSE,stage=(a,c)=>Math.hypot(a-x,c-(z+1.6))<5.6||a>26&&a<35.4&&c>43,house=(a,c)=>!stage(a,c);let down=false
+ every(()=>{const h=clock(x,z,17),on=h>=0&&h<15.5
+  if(on&&!down&&powerAt('1',x,z-7)>.97){down=true;setPower('midway1',.42,{from:[x,z-14],speed:9,only:house})}
+  else if(!on&&down){down=false;if(powerAt('1',x,z-7)>.3)setPower('midway1',1,{from:[x,z],speed:7})}})
+}
+export function loopShow(){metal('midway');
+ houseLights()
  hero('Showground · islands','props1',b=>{carouselStill(b);stalls(b);sweetcart(b);house(b);tables(b)})
  const [X,Z]=CAROUSEL,w=t=>t*.42
  mover('Carousel · crown','props1',[X,TOP,Z],carouselTurn,(o,t)=>o.rotation.y=w(t)+spin(X,Z,1,14))

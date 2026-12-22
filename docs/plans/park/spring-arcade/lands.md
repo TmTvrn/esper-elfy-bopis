@@ -1195,7 +1195,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Something that says who lives here (three)**: A folder's table with a half-made bird, a glue pot and three-lens glasses (-4.7,5.2); scraps on the floor; house display shelves.
 
 - **Constant motion**: Drifting bits of paper; people passing.
-- **Occasional event**: Special event: the flight of the paper birds.
+- **Occasional event**: Special event: the flight of the folded kites, pods and gliders.
 - **Sound / smell**: Rustling and creasing; Warm paper: "Baked paper, folded warm" on the back of the lane map.
 - **Night version**: The lanterns carry it; the roof pleats glow above them.
 
@@ -1210,7 +1210,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Sheltered seat with a view**: Bench (3.4,7.9) under the roof edge, facing the Tidekeeper.
 - **Crowd**: where they walk, where they stop: Walk along z 10.6; stop at the houses and the stall (14.6,4.2).
 - **Crew door, cart route, jobs done here**: Light switch (25.7,9.2); fill the shelf (0,1.9) and square up boxes (5.2,2.2).
-- **Always / every minute / every few minutes / on the hour**: Paper drift / the lanterns sway / eleven paper birds on a thread rise from the folding table, fly the lane and fold flat again, every two minutes / the same flight when the Turn of the Tide passes.
+- **Always / every minute / every few minutes / on the hour**: Paper drift / the lanterns sway / eleven folded kites, seed pods and gliders on a thread rise from the folding table, fly the lane and fold flat again, every two minutes / the same flight when the Turn of the Tide passes.
 
 - [x] Recognizable from a thumbnail or silhouette alone (pleated cream roof, striped house, folded paper dragonet over the rail)
 - [x] Still distinct from its neighbours in grayscale

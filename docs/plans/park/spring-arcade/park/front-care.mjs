@@ -1,9 +1,10 @@
 // The care court: fronts for First aid and the Calm room, and the meeting star that everyone can find.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './land-loop.mjs'
 import {star} from './front-post.mjs'
 import {ctx} from '../model.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', GOLD='#f0bd55', DIM='#94642a', CREAM='#fff2d4', MINT='#8ff5d8', WARM='#ffe39a', PEACH='#ffc08a', PLUM='#4a3a72', LILAC='#7a62a8'
+const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#8ff5d8', WARM='#ffe39a', PEACH='#ffc08a', PLUM='#4a3a72', LILAC='#7a62a8'
 const Z=7.74, H=5.0
 // One front, drawn looking south from the court: x runs west to east, everything stands proud to the north.
 function porthole(b,x,y,r,glow,cloth){
@@ -81,8 +82,8 @@ function pond(b){
    for(let r=0;r<5;r++)for(let i=0;i<8;i++){const x=-.875+i*.25+(r%2?.125:0);if(x>.95)continue;b.cyl(.135,.03,x,.24+r*.17,-.035-.004*(5-r),{c:[JADE,'#2a9d8c','#1b6f86'][(r*3+i)%3],n:9,rx:PI/2})}
    for(let i=0;i<6;i++){const x=-.8+i*.31,h=[.75,.5,.9,.62,.82,.45][i];b.bar([[x,1.0,-.05],[x+.06,1.0+h*.5,-.07],[x-.02,1.0+h,-.06]],.014,{c:'#5cc07a',n:5,seg:8});b.lathe([[.01,-.09],[.04,-.05],[.045,.05],[.015,.1]],x-.02,1.03+h,-.06,{c:i%2?'#ffc08a':'#ff8fb0',n:7,glow:i%2===1})}
    for(let i=0;i<9;i++)b.ball(.022+.014*(i%3),-.75+.19*i,1.35+.09*((i*5)%7),-.06,{c:'#c8fff4',glow:true,gem:true})
-   // a small pond dweller peeping over the tiles
-   b.ball(.17,.42,1.1,-.06,{c:'#ffcf3a',detail:1,s:[1.15,.9,.45]});for(const s of [-1,1]){b.ball(.06,.42+s*.09,1.27,-.08,{c:'#ffcf3a',detail:1});b.cyl(.036,.02,.42+s*.09,1.275,-.135,{c:CREAM,n:9,rx:PI/2});b.cyl(.018,.02,.42+s*.085,1.27,-.145,{c:INK,n:7,rx:PI/2})}b.bar([[.35,1.1,-.135],[.42,1.075,-.14],[.49,1.1,-.135]],.008,{c:INK,n:4})
+   // a budling peeps over the tiles: a closed bud with one eye and a collar of petals
+   b.at(.42,1.06,-.08,0,()=>{for(let i=0;i<7;i++){const a=-1.5+i*.5;b.slab([[0,0],[.06,.1],[0,.23],[-.06,.1]],.02,.05*sin(a),.0,.02,{c:LILY[i%3],rz:-a})}b.lathe([[.05,-.04],[.13,.03],[.15,.12],[.1,.24],[.03,.34],[0,.4]],0,0,0,{c:['#ffb45a','#ffe08a'],n:9,s:[1,1,.7]});b.cyl(.062,.02,0,.13,-.1,{c:CREAM,n:14,rx:PI/2});b.cyl(.03,.02,.008,.13,-.113,{c:INK,n:10,rx:PI/2});b.bar([[0,.38,0],[.05,.47,-.02],[.12,.46,-.03]],.012,{c:'#5cc07a',n:4});b.ball(.03,.13,.455,-.03,{c:'#c8fff4',glow:true,gem:true})})
  })
 }
 export function frontCare(){

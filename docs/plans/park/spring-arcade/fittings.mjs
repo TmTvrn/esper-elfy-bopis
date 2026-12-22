@@ -68,7 +68,10 @@ function shelve(item,y){
  const {box,put,beam}=ctx,{tag,p,b:[x,z,w,d]}=item
  const run=stock[p].find(s=>s.id===tag)
  const [a,edge,accent]=D.palette[p]
- const {length:L,depth:T,height:H,faces,kind}=run
+ const {length:L,depth:T,kind}=run
+ // Free-standing shelves stop at 1.5 m, so a seated guest sees over them.
+ const low=tag.endsWith('/I'), H=low?Math.min(1.5,run.height):run.height
+ const faces=low?run.faces.map(f=>f.y+f.h>1.48?{...f,y:1.48-f.h}:f):run.faces
  const fam=family(kind),wall=tag.endsWith('/W')
  const rotate=Math.abs(w-L)>.001||Math.abs(w-d)<.001&&tag.endsWith('/E')
  const rev=rotate?(p==='L1'||p==='L4'||(p==='S1'&&x<-9)):(['S2','S4','A2','A4','R1','R2','R3','S6','S8','L3','L5'].includes(p)&&tag.endsWith('/E'))
@@ -464,14 +467,18 @@ export function fit(){
     if(k==='stall'||k==='change'){
        pad([x,z,w,.07],y,h,e)
        for(let i of [x,x+w-.06])pad([i,z,.06,d],y,h,e)
-       pad([x+.06,z+d-.08,w-.12,.08],y+.12,h-.19,a)
+       const open=k==='change'&&l==='0'&&ctx.P.streets
+       if(open){pad([x+.06,z+d-.08,1.42,.08],y+.12,h-.19,a);pad([x+2.52,z+d-.08,w-2.58,.08],y+.12,h-.19,a);pad([x+1.48,z+d-.08,1.04,.08],y+2.3,h-2.37,a)}
+       else pad([x+.06,z+d-.08,w-.12,.08],y+.12,h-.19,a)
+       if(!open){
        // The door front faces north. Inset pull, latch and trim stay on the leaf.
        box(u,y+.45,z+d-.022,w-.14,.57,.032,'#287875')
        box(u,y+.74,z+d-.02,w-.14,.034,.04,brass)
        box(x+w-.23,y+1.08,z+d-.011,.084,.31,.044,ink)
        box(x+w-.23,y+1.08,z+d+.016,.043,.22,.022,brass)
+       }
        if(k==='change'){
-          sign('Family change',u,y+1.58,z+d-.003,1.53,.32,'#54305e',Math.PI)
+          if(!open)sign('Family change',u,y+1.58,z+d-.003,1.53,.32,'#54305e',Math.PI)
           box(x+w-.51,y+.7,z+1.35,.84,.22,1.98,ivory)
           for(const dz of [.43,2.29])box(x+w-.51,y+.84,z+dz,.83,.17,.135,'#db92ad')
        }else{

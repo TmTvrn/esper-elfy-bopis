@@ -16,4 +16,5 @@ done={(q['level'],q['tag']) for q in cores}
 for l in '012':
     for k in dict.fromkeys(k[:-1] if k[:-1] in ('PL-W','PL-E','PL-N','GR') else k for (a,k) in shafts if a==l):
         if (l,k) not in done:dress('crew' if any(b[0]<-40.2 for (a,q),b in shafts.items() if a==l and q.startswith(k)) else 'tide',l,k)
+seams()
 if __name__=='__main__':write()

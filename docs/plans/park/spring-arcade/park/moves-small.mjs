@@ -2,7 +2,7 @@
 // attribute (direction of travel times lever, and a phase), so they cost nothing per frame. Steam is a few sprites.
 import * as T from 'three'
 import {ctx,V} from '../model.mjs'
-import {time} from './clock.mjs'
+import {time,every} from './clock.mjs'
 import {blades} from './hub.mjs'
 import {hung} from './signage.mjs'
 
@@ -26,7 +26,7 @@ function swaying(material){
 }
 
 export function smallThings(moves){
- const report=moves.small={leaves:0,signs:0,meshes:0}
+ const report=moves.small={leaves:0,signs:0,flags:0,meshes:0}
  const leaf=new Map(),sign=new Map(),colour=new T.Color()
  blades.forEach((b,i)=>{
    const p=V(...b.p),item={p,l:b.l,rgb:[b.c,b.tint].map(c=>colour.set(c).toArray()),a:i*2.4}
@@ -42,8 +42,8 @@ export function smallThings(moves){
  const meshes=[]
  for(const g of Object.values(ctx.groups))g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!o.userData.moving&&!Array.isArray(o.material))meshes.push(o)})
  for(const mesh of meshes){
-   const signs=mesh.name.startsWith('signs_'),col=mesh.geometry.attributes.color,pos=mesh.geometry.attributes.position
-   if(!signs&&(!col||!mesh.material.vertexColors))continue
+   const string=/pennant|bunting|festoon/i.test(mesh.name),signs=mesh.name.startsWith('signs_'),col=mesh.geometry.attributes.color,pos=mesh.geometry.attributes.position
+   if(!string&&!signs&&(!col||!mesh.material.vertexColors))continue
    const e=mesh.matrixWorld.elements;mesh.updateWorldMatrix(true,false)
    // The offset is applied in the mesh's own frame, so only upright, unscaled meshes take part.
    if(Math.abs(e[0]-1)>.01||Math.abs(e[10]-1)>.01)continue
@@ -52,6 +52,7 @@ export function smallThings(moves){
    for(let i=0;i<pos.count;i++){
      v.fromBufferAttribute(pos,i).applyMatrix4(mesh.matrixWorld)
      const k=key(v.x,v.y,v.z)
+     if(string){set(i,.012,.035,v.x*1.7+v.z*1.3);report.flags++;continue}
      if(signs){
        for(const h of sign.get(k)||[]){
          if(v.y<h.low||v.y>h.top||Math.hypot(v.x-h.c.x,v.z-h.c.z)>h.r)continue
@@ -74,7 +75,60 @@ export function smallThings(moves){
    if(!cloned.has(mesh.material))cloned.set(mesh.material,swaying(mesh.material))
    mesh.material=cloned.get(mesh.material);report.meshes++
  }
+ hanging(report)
+ clouds(report)
  steam(report)
+}
+
+// Hanging lamps turn a little on their chains and flags stir on their poles. The batches are copied out of the culled
+// ones, so each lamp can be turned by itself; only those near the camera are.
+function hanging(report){
+ const batches=[]
+ for(const [name,g] of Object.entries(ctx.groups)){
+   const level=name.slice(-1);if(!/^props/.test(name))continue
+   for(const o of [...g.children]){
+     if(!o.isInstancedMesh||!/^pendant_|lantern|^flag_/.test(o.name))continue
+     const copy=new T.InstancedMesh(o.geometry,o.material,o.count),M=new T.Matrix4(),c=new T.Color(),list=[]
+     for(let i=0;i<o.count;i++){
+       o.getMatrixAt(i,M);copy.setMatrixAt(i,M);if(o.instanceColor){o.getColorAt(i,c);copy.setColorAt(i,c)}
+       const p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();M.decompose(p,q,s);list.push({p,q,s,i})
+       o.setMatrixAt(i,new T.Matrix4().makeScale(0,0,0))
+     }
+     o.instanceMatrix.needsUpdate=true;copy.name=o.name+' swaying';copy.userData={...o.userData,moving:true};copy.frustumCulled=false;g.add(copy)
+     batches.push({copy,list,flag:/^flag_/.test(o.name),cloud:/cloud/.test(o.name),level})
+     report.lamps=(report.lamps||0)+o.count
+   }
+ }
+ const M=new T.Matrix4(),q=new T.Quaternion(),tip=new T.Quaternion(),p=new T.Vector3(),up=new T.Vector3(0,1,0),side=new T.Vector3(1,0,0)
+ every((t,dt,view)=>{
+   const cam=view?.cam?.position
+   for(const b of batches){
+     let moved=false
+     for(const l of b.list){
+       if(cam&&(l.p.distanceToSquared(cam)>900||Math.abs(l.p.y-cam.y)>9))continue
+       const f=l.i*1.7,swing=Math.sin(t*(b.flag?2.1:.8)+f)-Math.sin(f)
+       q.setFromAxisAngle(up,swing*(b.flag?.14:.3)).multiply(l.q)
+       if(!b.flag)q.premultiply(tip.setFromAxisAngle(side,.022*(Math.sin(t*1.25+f)-Math.sin(f))))
+       p.copy(l.p);if(b.cloud)p.y+=.045*(Math.sin(t*.9+f)-Math.sin(f))
+       b.copy.setMatrixAt(l.i,M.compose(p,q,l.s));moved=true
+     }
+     if(moved)b.copy.instanceMatrix.needsUpdate=true
+   }
+ })
+}
+
+// A few small clouds adrift under the Cloud Room's roof, bobbing.
+function clouds(report){
+ const F=ctx.D.levels['2'],spots=[[-34.3,3.35,19.2,.34],[-27.4,3.5,19.6,.28],[-33.9,3.55,27.4,.3],[-27,3.4,28.2,.36],[-31,3.75,31.5,.26]]
+ const mat=new T.MeshStandardMaterial({color:'#f4ecff',emissive:'#6a5a90',roughness:1,flatShading:true}),ball=new T.IcosahedronGeometry(1,1)
+ const list=spots.map(([x,h,z,r],n)=>{
+   const g=new T.Group();g.name='drifting cloud'
+   for(const [dx,dy,s] of [[0,0,1],[-.95,-.12,.68],[1,-.14,.72],[-.35,.34,.66],[.45,.28,.7]]){const m=new T.Mesh(ball,mat);m.position.set(dx*r,dy*r,0);m.scale.set(s*r,s*r*.72,s*r*.9);m.userData.moving=true;g.add(m)}
+   g.position.copy(V(x,F+h,z));g.rotation.y=n*1.3;g.userData.moving=true;ctx.group('moves2').add(g);return {g,y:F+h,x,n}
+ })
+ every((t,dt,view)=>{if(view?.cam&&Math.abs(view.cam.position.y-F-3)>11)return
+   for(const c of list){const f=c.n*2.1;c.g.position.y=c.y+.13*(Math.sin(t*.7+f)-Math.sin(f));c.g.position.x=c.x+.18*(Math.sin(t*.23+f)-Math.sin(f))}})
+ report.clouds=list.length
 }
 
 // Steam off the hot vats and pipes: soft points that rise, grow and fade, all in the shader.

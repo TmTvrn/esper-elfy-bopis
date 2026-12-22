@@ -70,7 +70,7 @@ function ours(level,y){
    who(-4.18,.8,'#ff9a7a',1,.13);who(-3.95,1.35,'#5fb88c',3,.16);who(-3.66,2.0,'#8b6fd6',2,.17)
    // shoe rack over a warm pipe: pairs, one set of six, one pair of fins
    b.at(3.2,0,-.3,0,()=>{for(const h of[.35,.8,1.25]){b.box(2.9,.05,.36,0,h,.0,{c:[WOOD2,WOOD],rx:.16});b.box(2.9,.06,.05,0,h+.0,-.2,{c:WOOD2})}for(const s of[-1,1])b.box(.07,1.5,.4,s*1.46,.75,0,{c:WOOD2});b.bar([[-1.35,.12,-.05],[1.35,.12,-.05]],.05,{c:'#ff8a5c',n:8});for(const s of[-1,1])b.bar([[s*1.35,.12,-.05],[s*1.38,.05,.2]],.05,{c:ORANGE,n:6})
-     const shoe=(u,h,c,s=1)=>{b.chamfer(.11*s,.05,.28*s,u,h+.05,-.02,{c:INK,r:.015});b.ball(.075*s,u,h+.1,-.1*s,{c,detail:1,s:[.85,.75,1.2]});b.lathe([[.05*s,0],[.055*s,.13*s]],u,h+.1,.06*s,{c,n:8})};for(let r=0;r<3;r++){let u=-1.25,k=r*3;while(u<1.2){const s=.85+.35*rnd(k+r),n=(k+r)%5===3?3:1;for(let j=0;j<n*2;j++){shoe(u,.36+r*.45,SKIN[(k*3+r)%8],s);u+=.145*s}u+=.12;k++}}
+     const shoe=(u,h,c,s=1)=>{b.box(.11*s,.05,.28*s,u,h+.05,-.02,{c:INK});b.ball(.075*s,u,h+.1,-.1*s,{c,detail:0,s:[.85,.75,1.2]});b.lathe([[.05*s,0],[.055*s,.13*s]],u,h+.1,.06*s,{c,n:8})};for(let r=0;r<3;r++){let u=-1.25,k=r*3;while(u<1.2){const s=.85+.35*rnd(k+r),n=(k+r)%5===3?3:1;for(let j=0;j<n*2;j++){shoe(u,.36+r*.45,SKIN[(k*3+r)%8],s);u+=.145*s}u+=.12;k++}}
      b.box(1.0,.06,.08,0,2.0,.1,{c:INK})})
    // a birthday cake box, a kettle on a shelf, mugs with ears
    b.box(2.4,.06,.32,.1,1.02,-.18,{c:[WOOD2,WOOD]});for(const s of[-1,1])b.bar([[.1+s*1.0,1.0,-.3],[.1+s*1.0,.72,-.03]],.022,{c:INK,n:4});for(let k=0;k<5;k++){const u=-.9+k*.3;b.lathe([[.06,0],[.07,.14],[.075,.15]],u,1.05,-.18,{c:SKIN[(k*3+1)%8],n:8});b.ring(.04,.012,u+.09,1.12,-.18,{c:SKIN[(k*3+1)%8],n:7,m:3})}b.cyl(.2,.12,.85,1.11,-.18,{c:[PINK,CREAM],n:14});b.cyl(.2,.025,.85,1.18,-.18,{c:'#ffb8d0',n:14});for(let k=0;k<4;k++){b.cyl(.01,.09,.85+.09*cos(k*1.57),1.23,-.18+.09*sin(k*1.57),{c:POP,n:4});b.ball(.02,.85+.09*cos(k*1.57),1.29,-.18+.09*sin(k*1.57),{c:'#ffd9a0',glow:true,gem:1})}
@@ -78,7 +78,7 @@ function ours(level,y){
  board({key:'stours',level,x:X,y,z:Z,ang:PI,p:{x:.1,y:1.93,w:5.2,h:1.3,z:-.06},bg:'#14575a',px:170,draw:(g,W,H)=>{T1(g,'Us',W*.015,H*.12,H*.16,POP);T1(g,'Happy 90th, Oona. Again.',W*.98,H*.1,H*.09,CREAM,'right','700')
    for(let i=0;i<12;i++){const c=i%6,r=i/6|0,x=W*(.095+c*.163),h=H*(.4+r*.4),w=H*(.3+.06*rnd(i)),t=H*.33;g.save();g.translate(x,h);g.rotate((rnd(i*3)-.5)*.14);g.fillStyle=CREAM;g.fillRect(-w/1.6,-t/2,w*1.25,t);g.fillStyle=['#5a3f86','#ffb36b','#2f4a7a','#8d3f5c','#7fc58a','#24102c'][(i*5)%6];g.fillRect(-w/1.6+H*.015,-t/2+H*.015,w*1.25-H*.03,t*.78)
      const n=1+(i*7)%4;for(let k=0;k<n;k++){const u=(k-(n-1)/2)*w*.27,v=t*(.1+.05*(k%2)),q=w*(.12+.03*rnd(i+k)),s=SKIN[(i*3+k*5)%8];g.fillStyle=s;g.beginPath();g.ellipse(u,v,q,q*1.1,0,0,tau);g.fill();for(let e=0;e<1+(k+i)%3;e++){const a=u+(e-((k+i)%3)/2)*q*.6;g.fillStyle=CREAM;g.beginPath();g.arc(a,v-q*.2,q*.26,0,tau);g.fill();g.fillStyle=INK;g.beginPath();g.arc(a,v-q*.2,q*.12,0,tau);g.fill()}g.strokeStyle=INK;g.lineWidth=H*.007;g.beginPath();g.arc(u,v+q*.25,q*.35,.2,PI-.2);g.stroke()}
-     T1(g,['float night','first shift','the flood','cake','new boots','Tuk asleep','team photo','the crab','moving day','Pell wins','snow','last train'][i],0,t*.38,H*.052,INK,'center','700');g.restore()}}})
+     T1(g,['float night','first shift','the flood','cake','new boots','Tuk asleep','team photo','the big box','moving day','Pell wins','snow','last train'][i],0,t*.38,H*.052,INK,'center','700');g.restore()}}})
 }
 
 // ---- A Showground float at rest: chocks under the wheels, a dust sheet somebody has already started to pull off.
@@ -97,7 +97,7 @@ function asleep(level,y){
    // a tag on a string, a step, a tow bar
    b.bar([[-2.15,.5,0],[-2.6,.32,0]],.05,{c:INK,n:6});b.ring(.1,.03,-2.68,.32,0,{c:STEEL,n:10,m:4,rx:PI/2})},'under',level,X,y,Z,PI,false)
  fit('st|fsign',b=>{for(const s of[-1,1])b.box(.05,.9,.05,s*.42,.45,0,{c:WOOD2,rx:.12});b.chamfer(1.15,.62,.05,0,.86,0,{c:[WOOD2,WOOD],r:.03})},'under',level,30.0,y,50.5,PI,false)
- board({key:'stfloat',level,x:30.0,y,z:50.5,ang:PI,p:{x:0,y:.86,w:1.05,h:.52,z:-.03},bg:'#251e40',px:240,draw:(g,W,H)=>{T1(g,'Moon Two',W/2,H*.32,H*.32,POP,'center');T1(g,'Showground, Saturday 21:00',W/2,H*.72,H*.15,CREAM,'center','700')}})
+ board({key:'stfloat',level,x:30.0,y,z:50.5,ang:PI,p:{x:0,y:.86,w:1.05,h:.52,z:-.03},bg:'#251e40',px:240,draw:(g,W,H)=>{T1(g,'Moon Two',W/2,H*.32,H*.32,POP,'center');T1(g,'The Midway, Saturday 21:00',W/2,H*.72,H*.15,CREAM,'center','700')}})
 }
 
 // ---- Seed Spur: the roots of the attic's great tree, and the corner of whoever waters them.

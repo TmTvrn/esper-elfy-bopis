@@ -14,6 +14,8 @@ import {Goods} from './goods.mjs'
 import {fleet} from './fleet.mjs'
 import {Feel} from './feel.mjs'
 import {Stroll,grounds} from './sim/stroll.mjs'
+import {showway} from './showway.mjs'
+import {LEVELS as FLOORS} from '../park/signage.mjs'
 import {lawn,WALK,LAKE} from '../park/shore.mjs'
 import {PIER,LOOKOUT} from '../park/lake.mjs'
 import {Vector3} from 'three'
@@ -30,11 +32,12 @@ import {createScanAudio} from '../../../../../game/src/ui/scan-audio.js'
 const park=Object.values(import.meta.glob(['../park/sound.mjs','../park/motion.mjs'],{eager:true})),share=k=>park.find(m=>m[k])?.[k]
 const KEYS={hold:BINDINGS.hold,press:{scan:['KeyE','Space'],level:['KeyR'],captureMouse:['KeyP'],slowerLook:['Minus'],fasterLook:['Equal'],mute:['KeyM'],toggleView:['Tab'],releaseMouse:['Escape'],cart:['KeyC'],next:['KeyQ'],
  ...Object.fromEntries([1,2,3,4,5,6].map(n=>['n'+n,['Digit'+n,'Numpad'+n]]))}}
-const EYE=1.62,FOV=68
+// ?eye=1.05 walks and works at the height of somebody in a wheelchair or a cart seat.
+const EYE=Math.min(1.9,Math.max(.9,+new URLSearchParams(location.search).get('eye')||1.62)),FOV=68
 const CUE={scan:'correct',good:'complete',bad:'wrong',warn:'empty',order:'arrival',car:'arrival'}
 export function workShift(view){
  const {canvas,renderer,world:scene,cam,ctx}=view,query=new URLSearchParams(location.search)
- let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,goods=null,lot=null,mode='shift',feel=new Feel(),hourAt=0,torch=0,lamp=0,lampSet=-1,turnTo=null,roam=null,resting=false,out=null,cars=null,yaw=0,pitch=0,from=null,near=null,way=null
+ let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,goods=null,lot=null,mode='shift',feel=new Feel(),hourAt=0,torch=0,lamp=0,lampSet=-1,turnTo=null,roam=null,resting=false,out=null,cars=null,yaw=0,pitch=0,from=null,near=null,way=null,guide=null
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches
  const button=document.createElement('button');button.id='work-start';button.textContent='Work a shift';button.onclick=()=>open()
  document.querySelector('header>div').append(button)
@@ -83,7 +86,7 @@ export function workShift(view){
    plan()
    goods??=new Goods(scene,ctx,world);lot??=fleet(scene,layout)
    const o={seed:+query.get('seed')||1+Math.floor(Math.random()*9999),mode,...options};mode=o.mode
-   stage?.dispose();shift=mode==='4471'?new Race(world,o):new Shift(world,o)
+   stage?.dispose();shift=mode==='4471'?new Race(world,{...o,eye:EYE}):new Shift(world,{...o,eye:EYE})
    stage=new Stage(scene,cam,world,still,goods,lot);stage.machine((ctx.P?.props||[]).find(p=>p[0]==='timeclock'));lights(true);yaw=shift.me.yaw;pitch=0;from=null;way=null
    // Start facing the way the line goes.
    turnTo=null;const line=shift.clocked&&shift.guide()?.path,ahead=line&&line.find(p=>Math.hypot(p[0]-shift.me.x,p[1]-shift.me.z)>2.2);if(ahead)yaw=shift.me.yaw=Math.atan2(ahead[0]-shift.me.x,ahead[1]-shift.me.z)
@@ -136,6 +139,7 @@ export function workShift(view){
  function stroll(on=true){
    if(!on){
      if(!roam)return api
+     guide?.clear()
      const m=roam.me,y=yaw,p=pitch,l=m.l;for(const d of '012BG')share('hold')?.(null,null,d)
      const at=cam.position.clone();roam=null;running=false;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0
      hud.stroll(false);hud.show(false);release();view.stay?.(l,at,y,p);return api
@@ -276,7 +280,7 @@ export function workShift(view){
  let cost=0,slow=0
  const spare=dt=>{if(running&&dt){slow+=((dt>.026?1:dt<.018?-.25:0)-slow)*.03;const r=renderer.getPixelRatio();if(slow>.5&&r>.7){renderer.setPixelRatio(Math.max(.7,r-.25));slow=0}}}
  function wander(alpha,dt){
-   place(running?alpha:1);cull();view.deck?.(roam.me.l);share('hold')?.(roam.me.x,roam.me.z,roam.me.l)
+   place(running?alpha:1);cull();view.deck?.(roam.me.l);share('hold')?.(roam.me.x,roam.me.z,roam.me.l);guide?.update(roam,performance.now())
    const p=roam.link(),k=roam.stop(),free=touch||look.active
    hud.wander(roam,{prompt:roam.aboard?(roam.aboard.at?'Get out':''):p?(p.kind==='lift'?'Lift':'Stairs'):k?'Board the train':'',map:!!window.study?.map,free})
    const t=performance.now();view.draw();cost=performance.now()-t;spare(dt)
@@ -296,6 +300,9 @@ export function workShift(view){
  // For tests and the scripted run: play without drawing, then draw one frame.
  const api={get on(){return !!raf&&running},open,begin,close,audit:()=>audit(world),get shift(){return shift},get world(){return world},get cost(){return cost},get goods(){return goods},get stage(){return stage},
    stroll,get strolling(){return !!roam},
+   /** Lay the line on a walk to {l,x,z,name}, starting the walk if nobody is walking. False during a shift. */
+   guide(goal){if(shift||saved&&!roam)return false;if(!goal){guide?.clear();return true}if(!roam)stroll(true);(guide??=showway({scene,levelName:FLOORS})).set(goal);return true},
+   get guiding(){return guide?.goal||null},
    player(){const m=roam?.me||saved&&shift?.me;return m?{l:m.l,x:m.x,y:m.y,z:m.z,yaw}:null},
    /** Put the walker at a spot, or as near as there is room. Starts a walk if there is none. */
    go(l,x,z,y,p){if(shift)return false;if(!roam)stroll(true);const ok=roam.go(l,x,z,y??yaw,6);yaw=roam.me.yaw;pitch=p??pitch;from=null;return ok},

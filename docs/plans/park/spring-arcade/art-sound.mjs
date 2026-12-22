@@ -690,33 +690,30 @@ export default function build(){
    face(a[0],a[i],a[i+1]); face(d[0],d[i],d[i+1])
   }
  }
- // A needle riding a rippled 45, viewed from below. The approved drum
- // artwork remains planar in the centre, free of the bent outer grooves.
+ // A great ribbed shell seen from below, a little bell at its lip. The approved drum
+ // artwork remains planar in the centre, inside the ribs.
  {
   const f=frame(-10,8.705,68.78,-1.95),tilt=1.106,disc=f.plane(0,0,0,tilt),P=disc.P
-  const plum='#301044',ruby='#e51f3e',rose='#ff867d',mint='#26efdb'
+  const plum='#a04a5e',ruby='#ff6f61',rose='#ffb59a',mint='#26efdb'
+  // twelve ribs: the edge scallops out and each rib stands proud
   const vinyl=(r,h,c)=>sequence(48,(i,a)=>{
-   const b=Math.max(0,(r-.46)/.46),flare=b*b*Math.max(0,cos(a-.35))
-   const sheen=Math.pow(Math.max(0,cos(6*a-.7)),5)
-   const col=c||(['#cd47ff','#28cda7','#2958d7'][Math.floor(i/8)%3])
-   return pt(P(r*cos(a),r*sin(a)+flare*.045,h+.085*flare),col,c?.87+.2*sin(3*a):.074+.78*sheen)
+   const b=Math.max(0,(r-.46)/.46),rib=Math.abs(cos(6*a)),R=r*(1+.09*b*rib)
+   const col=c||(['#ffe3c2','#ffb59a','#ff8f7a'][Math.floor(i/4)%3])
+   return pt(P(R*cos(a),R*sin(a),h+.07*b*rib),col,.62+.38*rib)
   })
   let prev=vinyl(.462,.004,brassPulse)
-  for(const [r,h,c] of [[.49,.003,plum],[.529,.01],[.54,.008,plum],[.62,.01],[.628,.012,'#461074'],[.707,.008],[.716,.008,plum],[.816,.009],[.835,.007,'#301347'],[.869,.012],[.88,.018,ruby],[.912,.012,rose],[.919,-.021,ruby],[.91,-.053,'#780f37'],[.816,-.057,plum],[.18,-.063,'#471450'],[.18,-.091,brassPulse],[.017,-.091,'#733453']]){
+  for(const [r,h,c] of [[.49,.003,plum],[.529,.01],[.54,.008,plum],[.62,.01],[.628,.012,'#d9786a'],[.707,.008],[.716,.008,plum],[.816,.009],[.835,.007,'#c96a62'],[.869,.012],[.88,.018,ruby],[.912,.012,rose],[.919,-.021,ruby],[.91,-.053,'#780f37'],[.816,-.057,plum],[.18,-.063,'#8a3a52'],[.18,-.091,brassPulse],[.017,-.091,'#b0586a']]){
    const ring=vinyl(r,h,c)
    join(prev,ring);prev=ring
   }
-  press(P,0,0,40,[[.493,.004,'#854320'],[.476,.023,'#ffd578'],[.451,.021,'#7e391f'],[0,.016,'#471e33']])
+  press(P,0,0,40,[[.493,.004,'#854320'],[.476,.023,'#ffd578'],[.451,.021,'#7e391f'],[0,.016,'#8a3a52']])
   iplate(f,disc,tilt,0,0,.026,.94,.94,echoDrum)
   for(const [x,y,c] of [[-.26,.015,'#ff8326'],[.171,.195,mint],[.095,-.21,'#ff70ed']]){
    press(P,x,y,10,[[.032,.026,c],[.023,.045,ivoryPulse],[0,.054,'#ffffff']])
   }
-  const pivot=P(.69,.43,.11)
-  wire([pivot,P(.83,.38,.15),P(.89,.22,.15),P(.61,-.14,.146),P(.54,-.35,.133),P(.4,-.405,.14)],.046,gold)
-  for(const [x,y] of [[.69,.43],[.4,-.405]])press(P,x,y,8,[[.066,.017,'#844425'],[.069,.144,brassPulse],[.044,.171,ivoryPulse],[0,.183,mint]])
-  wire([P(.4,-.405,.14),P(.36,-.455,.107)],.034,silver)
-  press(P,.36,-.455,6,[[.034,.106,'#ffa5ff'],[0,.015,'#6bfbff']])
-  // The mounts seat on the back of the sloped record.
+  wire([P(.69,.43,.1),P(.86,.52,.12),P(.95,.42,.12)],.03,gold)
+  press(P,.95,.34,10,[[.12,.02,brassPulse],[.1,.08,brassPulse],[.06,.15,ivoryPulse],[0,.17,mint]])
+  // The mounts seat on the back of the sloped shell.
   for(const [u,v] of [[0,0],[-.46,-.27],[.48,-.32]]){
    const [x,y,z]=f.at(u,0,v)
    turned(x,y,z,8,[[.046,.5*v,'#a54724'],[.037,.412,brassPulse],[.11,.431,'#9f4928'],[.105,.47,'#f9c675']])
@@ -1658,7 +1655,8 @@ export default function build(){
   for(const s of [-1,1]){put3('box',s*(w/2-.02),m,.018,.05,h+.03,.034,edge);put3('box',0,s>0?h1:h0,.018,w+.02,.05,.034,edge);for(const q of [0,1])put3('seed',s*(w/2-.02),q?h1:h0,.03,.042,.042,.04,'#c9862f')}
   for(let i=0;i<11;i++){const q=w/11,t=[.04,.1,.05,.14,.08,.03,.09,.15,.06,.11,.04][10-i];put3('box',-w/2+q*(i+.5),h1+.02+t/2,.012,q-.012,t,.02,[felt,edge][i%2])}
   for(let i=1;i<5;i++)put3('box',-w/2+w*i/5,m,.014,.008,h-.06,.006,kind?'#0c4a55':'#5a1450')
-  const disc=(x,y,r,c)=>press(P,x,y,16,[[r,.014,'#1c1030'],[r,.028,'#3b2560'],[r*.86,.031,'#5d3f8c'],[r*.84,.031,'#2a1a48'],[r*.62,.032,'#5d3f8c'],[r*.6,.032,'#2a1a48'],[r*.42,.034,c],[r*.3,.034,'#fff0c0'],[r*.1,.036,c],[0,.036,'#2a1a48']])
+  // small hand drums seen from above: a colored rim, a pale skin, a dab of paint and five pegs
+  const disc=(x,y,r,c)=>{press(P,x,y,16,[[r,.014,c],[r,.04,c],[r*.88,.044,'#fff0c0'],[r*.86,.036,'#ffe9c4'],[r*.5,.037,'#fff6e0'],[r*.3,.038,c],[0,.04,'#fff0c0']]);for(let i=0;i<5;i++)put3('seed',x+r*.97*cos(i*1.257),y+r*.97*sin(i*1.257),.036,.018,.018,.018,'#fff0c0')}
   const coil=(x,y,c)=>{put3('post',x,y+.075,.035,.022,.07,.022,'#e2a23c',PI/2);wire(sequence(22,i=>P(x+(.055+.004*(i%3))*sin(i*.86),y+.02+(.07+.002*i)*cos(i*.86),.024+.0016*i)),.009,c)}
   if(kind){disc(-.19,m+.16,.13,'#ff4f9a');coil(.02,m+.2,['#d6ff38','#ffffc2','#5fae2a']);coil(.22,m+.2,['#ff8a3c','#ffe0a0','#c4501c']);coil(-.24,m-.17,['#29d6ff','#c4ffff','#1548ce'])}
   else{disc(-.33,m+.2,.15,'#28d6c8');disc(0,m+.24,.17,'#ff9a2a');disc(.33,m+.2,.15,'#b06cff');coil(-.38,m-.2,['#29d6ff','#c4ffff','#1548ce']);coil(.38,m-.2,['#d6ff38','#ffffc2','#5fae2a'])}

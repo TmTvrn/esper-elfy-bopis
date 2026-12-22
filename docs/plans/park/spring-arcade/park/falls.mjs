@@ -72,7 +72,7 @@ function piece(b,k,x,y,z){const c=GEMS[(k*5+3)%8],d=mix(c,'#7a2c6a',.35),t=k%6,s
 // One case with a pointed arch, open on both faces: 1.2 m wide, 2.55 m high.
 function arch(b,seed,wd=1.2,H=2.5,k=1){
  const w=wd/2,sp=H-.95,path=[[-w+.1,.38],[-w+.1,sp],[-w*.72,sp+.34],[-w*.34,sp+.56],[0,sp+.7],[w*.34,sp+.56],[w*.72,sp+.34],[w-.1,sp],[w-.1,.38]],D=.21*k
- b.chamfer(wd+.1,.14,.56*k,0,.07,0,{c:[BRONZE,GOLD],r:.025});b.chamfer(wd,.28,.48*k,0,.26,0,{c:[PLUM,VIOLET],r:.03});b.box(wd+.02,.03,.5*k,0,.4,0,{c:GOLD})
+ b.box(wd+.1,.14,.56*k,0,.07,0,{c:[BRONZE,GOLD]});b.chamfer(wd,.28,.48*k,0,.26,0,{c:[PLUM,VIOLET],r:.03});b.box(wd+.02,.03,.5*k,0,.4,0,{c:GOLD})
  b.slab(path,.03,0,0,0,{c:['#7a3d5e','#c07a5a']})                                        // warm back board, lit from above by the lantern
  for(let i=0;i<path.length-1;i++){const [a,c]=path[i],[d,e]=path[i+1],o={c:i%2?'#6a4796':'#5a3b85'};for(const z of [-1,1])Q(b,[a,c,0],[a,c,z*D],[d,e,z*D],[d,e,0],o),Q(b,[d,e,0],[d,e,z*D],[a,c,z*D],[a,c,0],o)}
  // outer body fills from the arch to a stepped gable

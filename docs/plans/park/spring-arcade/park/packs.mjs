@@ -81,24 +81,42 @@ function maker(){
 }
 const oct=(cx,cy,rx,ry,n=8)=>Array.from({length:n},(_,i)=>{const a=(i+.5)/n*Math.PI*2;return [cx+rx*Math.sin(a),cy-ry*Math.cos(a)]})
 
+// The figure a windowed pack shows: eight original shapes, one for each product line. A figure fills the space given by
+// its middle x, foot y, half width r, height h and the depth of its front face z.
+export const FIGS=8
+function figure(m,v,x,y,r,h,z){
+ const c=fix(['#ffb23f','#35c9b4','#ff6f9f','#8fd63f','#9d7bff','#ffd23a','#4fa8ff','#ff7a4d'][v]), c2=fix(['#e0662a','#157f86','#a82a6a','#3f8a2a','#4b37a8','#c77a10','#2450a8','#a82f2a'][v])
+ const part=(pts,d=.1,p=c)=>m.slab(pts.map(([u,w])=>[x+u*r,y+w*h]),z-d,z,p,c2,null)
+ const eye=(u,w,s)=>m.eye(x+u*r,y+w*h,z+.008,s*r)
+ const disc=(u,w,a,b,n=8,p=c,d=.1)=>part(oct(u,w,a,b,n),d,p)
+ if(v===0){disc(0,.34,.66,.34);for(const [a,b,t] of [[-.75,.86,-.2],[0,1,0],[.75,.86,.2]])part([[t-.16,.62],[a,b],[t+.16,.62]],.06,c2);eye(-.24,.36,.15);eye(.24,.36,.15)}
+ else if(v===1){part([[-.72,0],[.72,0],[.3,.6],[-.3,.6]]);for(const p of [[[-.8,.8],[0,.68],[0,.76],[-.66,.82]],[[0,.68],[.8,.8],[.66,.82],[0,.76]],[[-.8,.8],[-.66,.8],[0,.93],[0,1]],[[0,.93],[.66,.8],[.8,.8],[0,1]]])part(p,.06,c2);eye(0,.32,.27)}
+ else if(v===2){part([[-.26,0],[.26,0],[.2,.55],[-.2,.55]],.1,c2);part([[-1,.52],[1,.52],[.68,.84],[0,1],[-.68,.84]]);eye(-.11,.28,.09);eye(.11,.28,.09)}
+ else if(v===3){part([[-.34,0],[.34,0],[.34,.7],[0,1],[-.34,.7]]);part([[-.95,.06],[-.4,0],[-.34,.44],[-.82,.68]],.08,c2);part([[.4,0],[.95,.1],[.78,.52],[.34,.36]],.08,c2);eye(0,.5,.21)}
+ else if(v===4){part([[-.2,0],[.2,0],[.56,.22],[.56,.5],[0,1],[-.56,.5],[-.56,.22]]);for(const s of [-1,1])part([[s*.5,.24],[s*1,.12],[s*.98,.56],[s*.5,.44]],.05,c2);eye(0,.38,.32)}
+ else if(v===5){part([[-.8,0],[.8,0],[.1,.5],[-.1,.5]]);part([[-.1,.5],[.1,.5],[.8,.86],[-.8,.86]]);for(const s of [-1,1])part([[s*.8,.86],[s*.56,.86],[s*.9,1]],.06,c2);eye(0,.7,.24)}
+ else if(v===6){const P=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,q=i%2?.45:1;return [q*Math.sin(a),.5+q*.5*Math.cos(a)]})
+   for(let i=0;i<10;i++)part([[0,.5],P[(i+1)%10],P[i]],.08,i%2?c:c2);disc(0,.5,.36,.18,6,c,.04);eye(-.15,.5,.1);eye(.15,.5,.1)}
+ else{part([[-.6,.36],[.6,.36],[.76,.62],[.4,.92],[-.4,.92],[-.76,.62]]);for(const [a,b] of [[-.66,-.34],[-.12,.12],[.34,.66]])part([[a,0],[a+.16,0],[b,.4],[b-.16,.4]],.07,c2);eye(-.13,.66,.14);eye(.13,.66,.14)}
+}
 const BUILD={
  carton:m=>m.chamfer(-.5,.5,0,1,-.5,.5,.035,.028,.08),
  tall:m=>{m.chamfer(-.5,.5,0,.94,-.5,.5,.05,.02,.08);m.quad([-.4,.94,.42],[.4,.94,.42],[.3,1,.3],[-.3,1,.3],tint(1.1));m.quad([-.3,1,.3],[.3,1,.3],[.4,.94,-.3],[-.4,.94,-.3],tint(.9))},
  gamebox:m=>{m.box(-.47,.47,0,.97,-.5,.12,null,tint(.45));m.chamfer(-.5,.5,.0,1,.05,.5,.025,.022,.1,PRINT,tint(.95),tint(1.15))},
- window:m=>{
+ window:(m,v)=>{
    const [a,b,c,d]=[-.34,.34,.37,.82]
    m.box(-.5,.5,0,1,-.5,.5,null,tint(.82),tint(1.05))
    m.quad([-.5,0,.5],[.5,0,.5],[.5,c,.5],[-.5,c,.5],PRINT);m.quad([-.5,d,.5],[.5,d,.5],[.5,1,.5],[-.5,1,.5],PRINT)
    m.quad([-.5,c,.5],[a,c,.5],[a,d,.5],[-.5,d,.5],PRINT);m.quad([b,c,.5],[.5,c,.5],[.5,d,.5],[b,d,.5],PRINT)
    m.quad([a,c,.08],[b,c,.08],[b,d,.08],[a,d,.08],DARK)
    m.quad([a,c,.08],[a,c,.5],[a,d,.5],[a,d,.08],CREAM);m.quad([b,c,.5],[b,c,.08],[b,d,.08],[b,d,.5],CREAM);m.quad([a,c,.5],[b,c,.5],[b,c,.08],[a,c,.08],METAL)
-   m.gem(0,c+.14,.28,.19,.14,.17,PALE);m.gem(0,c+.31,.3,.13,.1,.13,tint(1.3));m.eye(-.05,c+.32,.445,.032);m.eye(.05,c+.32,.445,.032)
+   figure(m,v,0,c+.015,.24,.42,.4)
  },
- blister:m=>{
+ blister:(m,v)=>{
    m.box(-.5,.5,0,.93,-.5,-.3,PRINT,tint(.8));m.slab([[-.2,.93],[.2,.93],[.13,1],[-.13,1]],-.5,-.3,tint(1),tint(.8),null)
    m.quad([-.06,.945,-.29],[.06,.945,-.29],[.06,.975,-.29],[-.06,.975,-.29],INK)
    const z=.42;for(const [x0,x1,y0,y1] of [[-.4,.4,.34,.37],[-.4,.4,.8,.83],[-.4,-.36,.37,.8],[.36,.4,.37,.8]])m.box(x0,x1,y0,y1,-.3,z,METAL,METAL,METAL,null,null)
-   m.gem(0,.56,.1,.22,.15,.36,PALE);m.eye(-.07,.6,.47,.034);m.eye(.07,.6,.47,.034)
+   figure(m,v,0,.385,.27,.39,.38)
  },
  card:m=>{m.box(-.5,.5,0,.95,-.5,.5,PRINT,tint(.85));m.box(-.14,.14,.95,1,-.5,.3,tint(1),tint(.8),tint(1),null,null)},
  tube:m=>m.lathe([[.5,0],[.5,.07],[.47,.075],[.47,.93],[.5,.93],[.5,1]],8,[METAL,METAL,PRINT,METAL,METAL],{top:METAL}),
@@ -112,12 +130,10 @@ const BUILD={
  tin:m=>{const o=(k,c)=>[[-k+c,.5-k],[k-c,.5-k],[k,.5-k+c],[k,.5+k-c],[k-c,.5+k],[-k+c,.5+k],[-k,.5+k-c],[-k,.5-k+c]]
    m.slab(o(.5,.09),-.5,.38,METAL,tint(.85),tint(.6));m.slab(o(.47,.08),.38,.5,PRINT,METAL,null)},
  book:m=>{m.box(-.5,.5,0,1,.3,.5,PRINT,tint(.9));m.box(-.5,.5,0,1,-.5,-.3,tint(.7),tint(.7));m.box(-.5,-.42,0,1,-.3,.3,tint(.85),tint(.85),tint(.85),null,null);m.box(-.42,.46,.025,.975,-.3,.3,null,CREAM,CREAM,null,CREAM)},
- plush:m=>{
+ plush:(m,v)=>{
    m.quad([-.5,0,-.45],[.5,0,-.45],[.5,1,-.45],[-.5,1,-.45],PRINT)               // back card
    m.box(-.5,.5,0,.3,.38,.5,PRINT,tint(.9),tint(1.2));for(const x of [-.49,.49])m.quad([x,0,-.45],[x,0,.38],[x,.3,.38],[x,.55,-.45],tint(.85))
-   m.lathe([[.18,.06],[.4,.3],[.34,.52],[.12,.66],[0,.68]],6,[PALE,PALE,PALE,PALE],{sz:.9})
-   for(const s of [-1,1])m.gem(s*.22,.68,0,.1,.13,.1,PALE)
-   m.eye(-.12,.45,.335,.05);m.eye(.12,.45,.335,.05)
+   figure(m,v,0,.3,.42,.62,.2)
  },
  bucket:m=>{
    m.lathe([[.38,0],[.47,.72],[.5,.72],[.5,.78]],6,[PRINT,METAL,METAL],{bottom:tint(.6)})
@@ -151,9 +167,11 @@ const BUILD={
  back:m=>m.box(-.5,.5,0,1,-.5,.5,tint(.34),tint(.24),tint(.42),null,null),
 }
 export const SHAPES=Object.keys(BUILD)
+// The shapes that show a figure come in FIGS kinds, asked for as 'window~3'.
+export const FIGURED=new Set(['window','blister','plush'])
 // What a pack is from 16 m: a plain box that keeps its print.
 BUILD.brick=m=>m.box(-.5,.5,0,1,-.5,.5,PRINT,tint(.82),tint(1.04),null,null)
 export const ROUND=new Set(['tube','jar','bottle','can','drum','hex','capsule','bucket'])
 export const STACKS=new Set(['carton','tin','can','gamebox'])
 export const HANGS=new Set(['blister','card','headerbag','clam'])
-export function packGeometry(name){const m=maker();BUILD[name](m);return m.done()}
+export function packGeometry(name){const m=maker(),[base,v]=name.split('~');BUILD[base](m,+v||0);return m.done()}

@@ -46,14 +46,14 @@ test('the spring ramp climbs from Station to Attic and lets you off at each deck
  assert.equal(s.me.l,'2')
 })
 test('a two-line order goes from shelf to bay and stock goes down',()=>{
- const s=new Shift(W,{seed:3}),b=new Bot(s);solo(s);const o=s.orders[0];assert.equal(o.lines.length,2)
+ const s=new Shift(W,{seed:3,pickFrom:'shelf'}),b=new Bot(s);solo(s);const o=s.orders[0];assert.equal(o.lines.length,2)
  const before=o.lines.map(l=>({key:l.key,n:l.qty,shelf:s.ledger.shelf(l.key)}))
  until(s,b,()=>o.state==='staged')
  for(const l of before)assert.equal(s.ledger.shelf(l.key),l.shelf-Math.min(l.n,l.shelf))
  until(s,b,()=>o.state==='done');assert.equal(s.stats.onTime,1);assert.ok(s.ledger.check())
 })
 test('an empty shelf offers reserve, and refilling fills it',()=>{
- const s=new Shift(W,{seed:3,minReserve:12}),b=new Bot(s);solo(s)
+ const s=new Shift(W,{seed:3,minReserve:12,pickFrom:'shelf'}),b=new Bot(s);solo(s)
  const l=s.orders[0].lines[0],r=s.ledger.of(l.key);while(r.front+r.behind)s.ledger.sell(l.key)
  until(s,b,()=>s.choice?.options.some(o=>o.id==='reserve'))
  until(s,b,()=>s.stats.refills===1);assert.equal(r.front+r.behind,r.cap);s.ledger.check()
@@ -72,6 +72,21 @@ test('picking from reserve is one setting',()=>{
  const s=new Shift(W,{seed:3,pickFrom:'reserve'}),b=new Bot(s);solo(s)
  const shelf=s.orders[0].lines.map(l=>s.ledger.shelf(l.key));until(s,b,()=>s.orders[0].state==='staged')
  assert.deepEqual(s.orders[0].lines.map(l=>s.ledger.shelf(l.key)),shelf)
+})
+test('mixed orders: one line from a public shelf, most from stock control',()=>{
+ let shelf=0,stock=0
+ for(const seed of [1,2,3,4,5,6]){
+   const s=new Shift(W,{seed}),seen=new Set(),b=new Bot(s);assert.equal(s.options.pickFrom,'mixed')
+   while(!s.done){s.step(DT,b.input(DT));for(const o of s.orders)if(!seen.has(o)){seen.add(o);const n=o.lines.filter(l=>l.from==='shelf').length;assert.ok(n>=1,o.guest+' has no shelf line');shelf+=n;stock+=o.lines.length-n}s.events.length=0}
+   assert.ok(s.ledger.check())
+ }
+ console.log(`shelf ${shelf}, stock control ${stock}`);assert.ok(stock>shelf*1.5,`${stock} to ${shelf}`)
+})
+test('a mixed order takes each unit from where it says, and says why',()=>{
+ const s=new Shift(W,{seed:3}),b=new Bot(s);solo(s);const o=s.orders[0],was=o.lines.map(l=>({l,from:l.from,n:l.qty,shelf:s.ledger.shelf(l.key),res:s.ledger.of(l.key).reserve})),said=new Set()
+ for(let i=0;i<60*400&&o.state!=='staged';i++){s.step(DT,b.input(DT));const w=s.want();if(/^Pick /.test(w.text))said.add(w.where+'|'+w.why)}
+ for(const q of was){assert.equal(q.shelf-s.ledger.shelf(q.l.key),q.from==='shelf'?q.n:0);assert.equal(q.res-s.ledger.of(q.l.key).reserve,q.from==='reserve'?q.n:0)}
+ assert.ok([...said].some(t=>/^Stock control, lane .*come from stock control/.test(t)));assert.ok([...said].some(t=>/from the shelf/.test(t)))
 })
 test('full shifts finish, repeat exactly and never lose a unit',()=>{
  let on=0,handed=0
@@ -141,4 +156,10 @@ test('every product goes to a pack that stands on a shelf, new ones too, and shu
  assert.equal(a.packs.length,2);assert.ok(Math.hypot(a.stand[0]-a.x,a.stand[1]-a.z)<1.8)
  if(lost)assert.ok(w.addresses.some(q=>q.key===lost.key))
  assert.ok(missed.every(p=>p.key!==a.key&&p.key!==lost?.key))
+})
+
+test('racks behind the staff doors are never the public shelf',()=>{
+ const w=make(data()),a=w.addresses.find(a=>a.l==='0'&&a.zone),bin=w.addresses.find(b=>b.lane)?.lane,front=(x,z,ang,run)=>({level:'0',run,x,y:1,z,ang,id:run})
+ const ang=Math.atan2(bin.nx??0,-(bin.nz??1)),rack=front(bin.x,bin.z,ang,1),open=front(a.x,a.z,Math.atan2(a.nx,-a.nz),2)
+ shelfPlaces(w,data().products.filter(p=>p.key===a.key),()=>[rack,open]);assert.notEqual(w.roomAt('0',a.x,a.z),'OPS');assert.ok(a.packs.every(p=>p.run===2))
 })

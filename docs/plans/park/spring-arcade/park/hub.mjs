@@ -368,7 +368,7 @@ function galleries(){
        const a0=tau*i/seg,a1=tau*(i+1)/seg,am=(a0+a1)/2
        const strip=(r0,h0,r1,h1,c,o={})=>{const A=at(a0,r0,fy+h0),B=at(a1,r0,fy+h0),C=at(a1,r1,fy+h1),D=at(a0,r1,fy+h1);for(const f of [[A,C,B],[A,D,C]])b.tri(...f,{c,...o}),b.tri(f[0],f[2],f[1],{c,...o})}
        strip(14.18,.085,14.18,-.5,i%2?VIOLET:'#5a4490');strip(14.15,.09,14.15,-.02,GOLD);strip(14.15,-.42,14.15,-.5,GOLD);strip(14.18,-.5,14.75,-.36,PLUM);strip(14.17,-.14,14.17,-.18,'#8ff3ee',{glow:true});strip(14.17,.084,14.24,.086,GOLD);strip(14.24,.084,14.6,.086,i%2?'#4a3872':'#584389');strip(14.52,.088,14.6,.088,GOLD)
-       const [x,,z]=at(am,14.12,0);if(!within(am,.03))b.at(x,fy-.5,z,PI/2+am+PI,()=>{b.slab([[-.66,.1],[.66,.1],[.5,-.08],[0,-.24],[-.5,-.08]],.05,0,0,0,{c:i%2?LILAC:'#5a4490'});b.ball(.06,0,-.27,0,{c:'#ffe2a0',glow:true,gem:true})})
+       const [x,,z]=at(am,14.12,0);if(!within(am,.03))b.at(x,fy-.5,z,PI/2+am+PI,()=>{for(const [P,Q,R] of [[[-.66,.1],[.66,.1],[.5,-.08]],[[-.66,.1],[.5,-.08],[-.5,-.08]],[[-.5,-.08],[.5,-.08],[0,-.24]]]){const f=[P,Q,R].map(q=>[...q,0]),c={c:i%2?LILAC:'#5a4490'};b.tri(...f,c);b.tri(f[0],f[2],f[1],c)};b.ball(.06,0,-.27,0,{c:'#ffe2a0',glow:true,gem:true})})
        // balustrade, in lengths that end at the landing posts
        const m=.012;if(within(am,m))continue
        const r=14.34,p=(a,h)=>at(a,r,y+h),c=(u,h)=>p(lerp(a0,a1,u),h)

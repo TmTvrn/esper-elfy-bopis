@@ -1,5 +1,6 @@
 // Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by
 // the freight lift, and the big wheel at the back of Cycles.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {lining} from './land-loop.mjs'
 import {hero} from './north-lean.mjs'
@@ -7,7 +8,7 @@ import {mover} from './north-yard.mjs'
 import {strata} from './north-canyon.mjs'
 import {every} from './clock.mjs'
 import {ctx} from '../model.mjs'
-const TE='#1a9196',TE1='#0d5257',GO='#f0b02e',GO2='#94642a',WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',DARK='#2a2440',WOOD='#8a5434',WOOD2='#54301f'
+const TE='#1a9196',TE1='#0d5257',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',DARK='#2a2440',WOOD='#8a5434',WOOD2='#54301f'
 const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 // A race wheel seen from the front: fat tyre, bright rim, spokes that sweep.
 function wheel(b,x,y,z,r,c,turn=0){

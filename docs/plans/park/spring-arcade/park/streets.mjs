@@ -61,7 +61,7 @@ export function streets(){
  for(const [name,l,x,z,a=0,y=0,s=1] of P.props||[])place(name,l,x,top(l)+y,z,a,s)
  // People stand on the kit's own instancing, so they go in before it closes.
  for(const [l,x,z,a,kind,seed] of P.groups||[])party(l,top(l),x,z,a,kind,seed)
- for(const {level,spots,seed} of P.crowds||[])crowd(level,top(level),spots,seed)
+ for(const {level,spots,seed,y} of P.crowds||[])crowd(level,top(level)+(y||0),spots,seed)
  finishProps()
  for(const l of ['0','1','2','B'])maps(l)
  for(const q of P.signs||[])sign({...q,y:top(q.level)+q.y})

@@ -104,16 +104,16 @@ def tills():
     solid('0','screen',[-18,14,5,1.3],3.3,'Send home desk');face('pipe','0',(-13,15.3),(-18,15.3),3.3,'relief')
     for z in (3.7,5.2,6.7):put('queue','star','0',-14.0,z,EAST)
     for x in (-20.6,-19.1):put('queue','star','0',x,9.4,0)
-    solid('0','screen',[30.05,14.26,1.7,.6],2.9,'Bag pegs')
+    solid('0','screen',[30.35,14.26,1.4,.6],2.9,'Bag pegs')
     # South-east stair hall: relief on the outer wall, a map by the door and one bin.
     face('star','0',(39.9,11.9),(39.9,9.05),5.2,'relief');put('map','star','0',39.62,10.1,WEST);put('bin','star','0',36.1,10.05,EAST)
     face('star','0',(-35.5,.5),(-35.5,12.4),4.0,'relief')
-    job('till','0',-33.75,4.5,EAST,'Tills 1 to 6: scan, bag, wrap')
+    job('till','0',-33.75,4.5,EAST,'Checkout lanes 1 to 6: scan, bag, wrap')
     job('help','0',-20.0,5.6,EAST,'Self pay: help, check a wrong scan')
     job('fetch','0',-13.6,1.0,SOUTH,'Load forgotten items and take them back across the park')
     job('fill','0',-8.9,6,EAST,'Refill the capsule wall');job('fill','0',-12.7,9.5,EAST,'Refill pins and stickers')
     job('wrap','0',-15.5,13.4,NORTH,'Send home desk: wrap, label, drop in the tube')
-    job('open','0',0,1.4,SOUTH,'Open up: doors, ribs, tills, orrery. Last thing at night the other way round')
+    job('open','0',0,1.4,SOUTH,'Open up: doors, ribs, checkouts, orrery. Last thing at night the other way round')
     job('open','0',-17.25,1.4,SOUTH,'Unlock the pay doors')
 
 def plaza():
@@ -127,11 +127,15 @@ def plaza():
     for x in (-27.0,-21.6):solid('0','gate',[x if x<-25 else -21.6,16.3,.8,1.4],4)
     solid('0','wheel',[-24.0,23.75,3.2,.85],3.4,'Filter wheel')
     # Clean water lands in a jade pool at the Lagoon arch.
-    solid('0','pool',[-28,39.1,1.4,2.7],.5,'Jade pool')
+    # The way from the ring to the Reed baths and the Lagoon stays open, 2 m wide: the pool lies along the reed wall instead.
+    solid('0','pool',[-25.65,40.25,2.7,1.55],.5,'Jade pool')
+    cluster('lagoon end shelf','0',[-27.25,43.45,.7,2.1],('0',-27.65,43.45,0),y=(-1,3),runs=('S7/E',))
+    # The Pond: the riser is the wall of the way in, and a short screen beside it. 1.4 m from there to the first cabin.
+    strip('WC0','back');solid('0','screen',[28.62,11.9,1.93,.12],2.56,'Pond screen')
     face('tide','0',(-26,42),(-14,42),4.6,'living');wall([-26,41.9,12,.1],4.6)
     face('tide','0',(-14,42),(-14,51.9),4.6,'relief')
     job('mop','0',-26.3,24,WEST,'Goo splashes at the Settling Run');job('wind','0',-26.4,20.9,WEST,'Turn the inlet valve')
-    job('mop','0',-24,47,0,'Reed baths: soap, rolls, sign the card, three floors');job('fill','0',-30.0,14.6,WEST,'Till rolls and bags off the freight lift')
+    job('mop','0',-24,47,0,'Reed baths: soap, rolls, sign the card, three floors');job('fill','0',-30.0,14.6,WEST,'Receipt rolls and bags off the freight lift')
 
 def little():
     """Bins, seats, water, clocks, maps, lamps, safety points."""
@@ -169,12 +173,12 @@ def little():
     P('tree','pipe',-22.4,35.9);P('perch','pipe',-24.4,35.6);P('perch','pipe',-23.6,37.0);P('perch','pipe',-21.2,36.9)
     P('clock','pipe',-23,39.3) ;P('bin1','pipe',-29.2,16.9,0)
     # Lagoon and baths
-    P('bin','tide',-14.7,41.35,SOUTH);P('bench','tide',-18.2,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('lamp','tide',-25.4,40.6)
+    P('bin','tide',-14.7,41.35,SOUTH);P('bench','tide',-18.2,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('lamp','tide',-25.85,41.68)
     P('lamp','tide',-10.6,13.9);P('bin1','tide',-6.3,11.72,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
 
     # One light switch for each place, where its crew come in.
     put('switch','tide','0',-3.86,11.56,NORTH,wall=True);job('power','0',-3.86,12.2,SOUTH,'The Keel and Lagoon lights',land='tide')
-    put('switch','star','0',13.83,4.75,WEST,wall=True);job('power','0',13.3,4.75,EAST,'Post Office lights',land='star')
+    put('switch','star','0',13.83,4.75,WEST,wall=True);job('power','0',13.3,4.75,EAST,'Star Post lights',land='star')
     put('switch','pipe','0',-29.06,14.5,WEST,wall=True);job('power','0',-29.7,14.5,EAST,'Pipe Row lights',land='pipe')
 
 def people():
@@ -210,31 +214,31 @@ def signage():
     def sign(kind,land,x,y,z,ang,text='',**k):signs.append(dict(kind=kind,land=land,level='0',x=x,y=y,z=z,ang=ang,text=text,**k))
     LEFT,RIGHT,AHEAD=-pi/2,pi/2,0
     # Coming in: the spring ahead, tills left, the pickup counter right. Going out: the door ahead.
-    hang('star',-9.4,14.0,EAST,[('Tills',-pi/4,'cart'),('Pipe Row',AHEAD,None)],drop=2.0)
+    hang('star',-9.4,14.0,EAST,[('Checkout',-pi/4,'cart'),('Pipe Row',AHEAD,None)],drop=2.0)
     hang('star',-13.0,9.0,WEST,[('Way out',3*pi/4,'exit')],y=3.2,drop=1.2)
     hang('star',10.4,9.6,WEST,[('Guest care',RIGHT,'firstaid'),('Lockers',pi,None)],y=2.8,drop=.8)
-    hang('pipe',-19.0,30.2,NORTH,[('Post Office',AHEAD,'cart'),('Way out',AHEAD,'exit')],drop=2.0)
+    hang('pipe',-19.0,30.2,NORTH,[('Star Post',AHEAD,'cart'),('Way out',AHEAD,'exit')],drop=2.0)
     hang('tide',-20.0,39.8,SOUTH,[('Reed baths',AHEAD,'wc'),('Agate Lagoon',LEFT,None)],drop=2.0)
     # Upstairs: the same board at the four corners of each ring and opposite each public lift, and the two bathroom
     # names over their doors in the Attic. Arrows follow the walk (redesign/r5/touch/gen.mjs).
     for level,land,x,z,ang,lines in (
-        ('1','market',-10,14,-3*pi/4,[('Toilets',-pi/4,'wc'),('Lifts',pi,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
-        ('1','midway',10,14,-pi/4,[('Toilets',pi/4,'wc'),('Lifts',0,'lift'),('Tills',-3*pi/4,'cart'),('Way out',0,'exit')]),
-        ('1','clock',-10,42,-pi/4,[('Toilets',-pi/4,'wc'),('Lifts',0,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
-        ('1','collect',10,42,-3*pi/4,[('Toilets',pi,'wc'),('Lifts',pi,'lift'),('Tills',3*pi/4,'cart'),('Way out',0,'exit')]),
-        ('2','paper',-10,14,-3*pi/4,[('Toilets',pi,'wc'),('Lifts',pi,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
-        ('2','orchard',10,14,-pi/4,[('Toilets',0,'wc'),('Lifts',0,'lift'),('Tills',-3*pi/4,'cart'),('Way out',0,'exit')]),
-        ('2','cloud',-10,42,-pi/4,[('Toilets',0,'wc'),('Lifts',0,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
-        ('2','orchard',10,42,-3*pi/4,[('Toilets',pi,'wc'),('Lifts',pi,'lift'),('Tills',3*pi/4,'cart'),('Way out',0,'exit')]),
-        ('1','market',-19.3,28,-pi/2,[('Toilets',-pi/4,'wc'),('Tills',pi/2,'cart'),('Way out',pi/2,'exit')]),
-        ('1','midway',19.3,28,pi/2,[('Toilets',-3*pi/4,'wc'),('Tills',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
-        ('1','collect',0,47.3,pi,[('Toilets',pi/2,'wc'),('Tills',pi/2,'cart'),('Way out',pi/4,'exit')]),
-        ('2','cloud',-19.3,28,-pi/2,[('Toilets',-pi/4,'wc'),('Tills',pi/2,'cart'),('Way out',pi/2,'exit')]),
-        ('2','orchard',19.3,28,pi/2,[('Toilets',-3*pi/4,'wc'),('Tills',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
-        ('2','orchard',0,47.3,pi,[('Toilets',pi/2,'wc'),('Tills',pi/2,'cart'),('Way out',pi/4,'exit')]),):
+        ('1','market',-10,14,-3*pi/4,[('Bathrooms',-pi/4,'wc'),('Lifts',pi,'lift'),('Checkout',pi,'cart'),('Way out',pi,'exit')]),
+        ('1','midway',10,14,-pi/4,[('Bathrooms',pi/4,'wc'),('Lifts',0,'lift'),('Checkout',-3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('1','clock',-10,42,-pi/4,[('Bathrooms',-pi/4,'wc'),('Lifts',0,'lift'),('Checkout',pi,'cart'),('Way out',pi,'exit')]),
+        ('1','collect',10,42,-3*pi/4,[('Bathrooms',pi,'wc'),('Lifts',pi,'lift'),('Checkout',3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('2','paper',-10,14,-3*pi/4,[('Bathrooms',pi,'wc'),('Lifts',pi,'lift'),('Checkout',pi,'cart'),('Way out',pi,'exit')]),
+        ('2','orchard',10,14,-pi/4,[('Bathrooms',0,'wc'),('Lifts',0,'lift'),('Checkout',-3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('2','cloud',-10,42,-pi/4,[('Bathrooms',0,'wc'),('Lifts',0,'lift'),('Checkout',pi,'cart'),('Way out',pi,'exit')]),
+        ('2','orchard',10,42,-3*pi/4,[('Bathrooms',pi,'wc'),('Lifts',pi,'lift'),('Checkout',3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('1','market',-19.3,28,-pi/2,[('Bathrooms',-pi/4,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/2,'exit')]),
+        ('1','midway',19.3,28,pi/2,[('Bathrooms',-3*pi/4,'wc'),('Checkout',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
+        ('1','collect',0,47.3,pi,[('Bathrooms',pi/2,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/4,'exit')]),
+        ('2','cloud',-19.3,28,-pi/2,[('Bathrooms',-pi/4,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/2,'exit')]),
+        ('2','orchard',19.3,28,pi/2,[('Bathrooms',-3*pi/4,'wc'),('Checkout',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
+        ('2','orchard',0,47.3,pi,[('Bathrooms',pi/2,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/4,'exit')]),):
         signs.append(dict(kind='hang',land=land,level=level,x=x,y=2.95,z=z,ang=ang,drop=1.2,lines=[dict(text=t,arrow=a_,icon=i) for t,a_,i in lines]))
         way={t:math.atan2(math.sin(a_-ang),math.cos(a_-ang)) for t,a_,i in lines}      # the same arrows, painted underfoot
-        signs.append(dict(kind='disc',land=land,level=level,x=x,y=.02,z=z,ang=0,shell=way['Toilets'],till=way['Tills'],out=way['Way out']))
+        signs.append(dict(kind='disc',land=land,level=level,x=x,y=.02,z=z,ang=0,shell=way['Bathrooms'],till=way['Checkout'],out=way['Way out']))
     signs.append(dict(kind='shop',land='cloud',level='2',x=-17.5,y=3.66,z=52.1,ang=pi,text='Reed Baths'))
     signs.append(dict(kind='shop',land='orchard',level='2',x=30.4,y=3.9,z=11.6,ang=pi,text='Pond Baths'))
     # Beside every public stair door on every landing: where the flight goes. One name per place, as on the big signs.
@@ -243,7 +247,8 @@ def signage():
             (22,0,1,('Star Post','The Midway','Paper Lane'),('star','midway','paper'))):
         for l in range(3):
             z,ang=(z0+9.2,pi) if door>0 else (z0-.2,0)
-            signs.append(dict(kind='stairs',land=lands_[l],level=str(l),crest=lands_[min(l+1,2)],x=x0+2.25+1.68,y=1.62,z=z,ang=ang,
+            signs.append(dict(kind='stairs',land=lands_[l],level=str(l),crest=lands_[min(l+1,2)],x=x0+2.25+1.68,y=2.45 if (x0,l) in ((22,2),(35.5,0)) else 1.62,z=z,ang=ang,   # over the map board and the switch panel
+                            
                               up=names[l+1] if l<2 else None,down=names[l-1] if l else None))
             if l:signs.append(dict(kind='refuge',land=lands_[l],level=str(l),x=x0+2.25-1.68,y=0,z=z,ang=ang))
     sign('door','tide',-6.3,1.6,11.86,NORTH,'Crew only')
@@ -258,8 +263,9 @@ def creatures():
     """The figures of the Sluice and the Lagoon: a row along the goo tank, three inside the paint shop, three on the reed wall."""
     for slug,land,x,z,a,s in (('geyser','pipe',-35.55,23,EAST,1),('wrack','pipe',-35.55,27.2,EAST,1),('plasmo','pipe',-35.55,31.4,EAST,1),
         ('isolde_coldfire','tide',-33.6,48.05,EAST,1),('tidebauble','tide',-33.6,49.15,EAST,1),
-        ('countess_driftbell','tide',-24.05,41.05,SOUTH,.941),('drainspout','tide',-22.05,41.05,SOUTH,.958),('brine','tide',-16.05,41.1,SOUTH,.925)):
+        ('drainspout','tide',-22.05,41.05,SOUTH,.958),('brine','tide',-16.05,41.1,SOUTH,.925)):
         put('plinth',land,'0',x,z,a);put('fig_'+slug,land,'0',x,z,a,.45,s)
+    put('fig_countess_driftbell','tide','0',-23.95,41.02,SOUTH,.5,.8)   # she dances over the jade pool
     put('podium','pipe','0',-34.8,20.2,EAST);put('fig_big_gloop','pipe','0',-34.8,20.2,EAST,.4,.913)
     put('case','tide','0',-33.7,50.35,EAST)
     for slug,y,s in (('polyp',1.05,.336),('lagoon',1.55,.323),('puddle',.55,.35)):put('fig_'+slug,'tide','0',-33.7,50.35,EAST,y,s)

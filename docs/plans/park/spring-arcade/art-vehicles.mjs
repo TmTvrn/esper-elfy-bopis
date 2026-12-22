@@ -9,6 +9,7 @@
 //
 // All hover vehicles share one pad kit (a squat dark puck, a trim rim, a bowl hub, a lit underside) so the pads read as the same
 // VEYR-inspired family as the guest-lot cars. Dirt Angel carries it forward per Studio #133 (art-parking.mjs documents the kit).
+import {nightCoat,starfield} from './park/north-far.mjs'
 import {thin} from './park/thin.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
@@ -1201,6 +1202,8 @@ function launchPits(g){
  const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
  mesh.name='Crawler Canyon · launch pits'
  g.add(mesh)
+ // Dusk comes to the painted sky too (park/north-far.mjs).
+ nightCoat(mesh,(x,y,z)=>y>4.27&&z>81.6?(y-4.28)/3.95:null,(x,y,z)=>y>4.3&&z>81.0,starfield(23.2,39.8,5.3,8.15,81.6))
 }
 
 // A cabinet inside the existing R2/I table. The ten west-facing cast cards and their shelf stay clear.

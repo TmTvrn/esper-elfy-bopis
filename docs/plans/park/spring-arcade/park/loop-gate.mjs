@@ -2,9 +2,9 @@
 // ring as tall as the roof is high, with a slow wheel of six lanterns turning in it. A fan of coloured glass opens from each
 // pier over the benches, and a bell hangs from each pier and rings when a train is due.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,mover,flock,act,spin,clock,TOP} from './loop-one.mjs'
+import {hero,mover,flock,act,spin,clock,TOP,BR,BR2,metal} from './loop-one.mjs'
 const X=-4.7,Z=82.15,HALF=3.6,BEAM=TOP+2.95,WY=BEAM+3.42,R=2.35
-const BR='#e3a94e',BR2='#9a6430',GREEN='#1f6a4d',DEEP='#0f3b38',NIGHT='#2a2a6e',NIGHT2='#4b3aa0',WARM='#ffd98a',TEAL='#66f0df',ROSE='#ff7fae',CREAM='#fff0c8'
+const GREEN='#1f6a4d',DEEP='#0f3b38',NIGHT='#2a2a6e',NIGHT2='#4b3aa0',WARM='#ffd98a',TEAL='#66f0df',ROSE='#ff7fae',CREAM='#fff0c8'
 const FAN=['#38c9a4','#ffc25a','#ff7f7c','#8f79f0','#5bc6f2']
 function pier(b,s){
  b.at(X+s*HALF,TOP,Z,0,()=>{
@@ -94,7 +94,7 @@ function travel(b,x,z,a,k){
   b.bar([[0,1.15,0],[0,1.42,-.12],[0,1.38,-.4]],.025,{c:BR2,n:5});b.lathe([[.2,0],[.12,.1],[.04,.13]],0,1.27,-.42,{n:9,c:[DEEP,GREEN]});b.box(.2,.03,.1,0,1.265,-.42,{c:WARM,glow:true})
  })
 }
-export function loopGate(){
+export function loopGate(){metal('tide');
  hero('Sky Gate · travel pictures','props1',b=>{travel(b,4.72,79.75,-PI/2,0);travel(b,6.4,81.28,PI,1)})
  hero('Sky Gate · piers and beam','props1',b=>{for(const s of [-1,1]){const x=X+s*2.62;b.bar([[X+s*3.25,TOP+2.42,Z],[x+s*.1,TOP+2.62,Z],[x,TOP+2.5,Z]],.035,{c:BR,n:5,seg:8})};pier(b,-1);pier(b,1);beam(b);ringFrame(b)})
  hero('Sky Gate · glass fans','props1',b=>{wing(b,-1);wing(b,1)})

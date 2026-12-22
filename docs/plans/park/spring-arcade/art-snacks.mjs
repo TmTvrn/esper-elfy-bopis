@@ -234,7 +234,7 @@ function voidSnacks(F,lz0,lz1,B){
   box(-.18,B+.51,z,.035,.09,.38,dark)
   sign(name,-.199,B+.51,z,.36,.075,dark,W,'#fff2cd')
  })
- sign('Crisps · chews · nibbles',-.325,B+1.8,lc,w,.07,'#1f6f60',W,'#fff2cd')
+ sign('Chips · chews · nibbles',-.325,B+1.8,lc,w,.07,'#1f6f60',W,'#fff2cd')
  // header: the logo, with slime drips either side
  plate('snk-void',512,300,voidLogo,.118,B+2.2,lc,.62,.62*300/512)
  for(const s of [-1,1]){col(-.0,B+2.0,lc+s*.5,.03,.25,'#8fe01c',true);ball(-.0,B+1.99,lc+s*.5,.045,.04,.045,'#8fe01c',true);ball(-.0,B+2.4,lc+s*.62,.05,.05,.05,s>0?'#ff8a1f':'#2a8cff',true)}

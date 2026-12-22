@@ -48,7 +48,7 @@ export function dockTops(){
  hero('Dock · moss roof','roof',b=>{
   const Y=9.99,patch=(x,z,rx,rz,c,n,h=.05)=>{const P=[];for(let k=0;k<n;k++){const a=k*tau/n,r=.82+.3*rnd(k+x*3);P.push([x+rx*r*cos(a),Y+.012,z+rz*r*sin(a)])}for(let k=0;k<n;k++)b.tri([x,Y+h,z],P[k],P[(k+1)%n],{c:k%3?c:mix(c,CREAM,.14)})}
   ;[[-67.4,58.6,2.2,1.6],[-63.2,61.6,2.6,1.5],[-58.4,58.2,2.7,1.5],[-54.6,61.7,2.4,1.4],[-49.6,58.4,2.5,1.7],[-46.0,61.6,1.7,1.5]].forEach(([x,z,p,q],i)=>{patch(x,z,p,q,LEAF[i%5],11,.09);patch(x+.7,z+.3,p*.5,q*.5,['#e58ab0','#ffd06a','#a58be8'][i%3],8,.12)})
-  for(let i=0;i<34;i++){const x=-69.2+i*.73,z=59.9+.55*sin(i*.7)+(i%2?.24:-.24);b.cyl(.24+.09*rnd(i),.05,x,Y+.02,z,{n:7,c:i%3?'#c9c2d8':'#e9e2ee',ry:i})}
+  for(let i=0;i<34;i++){const x=-69.2+i*.73,z=59.9+.55*sin(i*.7)+(i%2?.24:-.24);b.cyl(.24+.09*rnd(i),.05,x,Y+.02,z,{n:6,c:i%3?'#c9c2d8':'#e9e2ee',ry:i})}
   for(let i=0;i<18;i++){const x=-69+i*1.42,z=i%2?62.9:57.0;b.ball(.18,x,Y+.12,z+.2*sin(i),{c:LEAF[(i+2)%5],detail:0,s:[1.3,.8,1.1]})}
  })
  // ---- the high roof: a deck with a ring-toss court east of the hatch, planted ends, two benches, washing on a line

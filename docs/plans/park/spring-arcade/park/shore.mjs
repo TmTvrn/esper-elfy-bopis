@@ -117,9 +117,9 @@ function meadow(){
   if(w<2.6)c=mix(c,'#c9b46f',.35*(1-w/2.6))
   const f=near(TROD,x,z)[0];if(f<1.5)c=mix(c,'#cfa777',.72*(1-f/1.5)**.6)
   if(mown(x,z)&&flat>.95&&w>2){const k=Math.floor((x+z*.5+200)/5.2)%2;c=k?mix(c,'#d3ea8c',.3):mix(c,'#2a7565',.22)}
-  // toward the rocks: long olive grass with flower heads in it
+  // toward the rocks: long olive grass
   const far=Math.max(step(-70,-84,z),step(-96,-118,x),step(80,100,x))
-  if(far>0){c=mix(c,'#8a9a4a',far*.45);if(r>1-.2*far)c=mix(c,['#ff8fb0','#ffd257','#c79bff','#fff0d8'][Math.floor(hash(x*7,z*3)*4)],.62)}
+  if(far>0)c=mix(c,'#8a9a4a',far*(.36+.2*noise(x*.2,z*.2)))   // flower colour comes from the flowers alone
   for(const [u,v] of FORKS){const e=Math.hypot(x-u,z-v);if(e<4.6)c=mix(c,'#cfa777',.8*(1-e/4.6)**.5)}
   if(flat<.86)c=mix(c,'#6d8f5a',.4)
   if(d<3)c=mix('#8f9a5e',c,step(.5,3,d))

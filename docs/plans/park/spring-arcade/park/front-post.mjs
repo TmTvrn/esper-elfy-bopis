@@ -1,10 +1,11 @@
 // The Post Office and Collect: the self-pay ring, the helper's post, the send-home desk, the guest care hatch, wall bodies.
+import {LANDS} from './lands.mjs'
 import * as T from 'three'
 import {builder,solid,lit,mix,PI,tau,sin,cos} from './kit.mjs'
 import {every} from './clock.mjs'
 import {hero} from './land-loop.mjs'
 import {ctx} from '../model.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', GOLD='#f0bd55', DIM='#94642a', CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a'
+const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a'
 export const star=(b,r,x,y,z,o={})=>{const P=[];for(let i=0;i<16;i++){const a=i*PI/8,q=i%4===0?r:i%2===0?r*.55:r*.24;P.push([q*sin(a),q*cos(a)])}b.slab(P,o.d||.03,x,y,z,o)}
 
 function payPoint(b,low){

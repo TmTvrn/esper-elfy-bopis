@@ -277,7 +277,8 @@ add('G','screen',[-28,60,8,.3],7.6,'L1')
 add('G','curtain',[-32,60,4,.15],5,'L1','',False)
 for i in (0,1):add('G','lift',[-39+3.4*i,56,3.4,3.6],4.2,'S9','GR'+str(i))
 for x in (-34.7,-28.5):
-    for i in range(4):add('G','seats',[x,64.05+i*1.5,3.2,.9],1.1,'L1')
+    # wheelchair places: three chairs fewer at the front of the east bank, one at the back of the west bank
+    for i in range(4):add('G','seats',[-26.1,68.55,.8,.9] if x>-30 and i==3 else [x,64.05,2.4,.9] if x<-30 and i==0 else [x,64.05+i*1.5,3.2,.9],1.1,'L1')
 add('G','stageMass',[-39.95,74.4,19.9,7.55],.6,'L1')
 add('0','tank',[-39.85,20,3.75,16],4.6,'S3')
 add('0','screen',[-39.85,39.9,6.85,.35],5.4,'S3')

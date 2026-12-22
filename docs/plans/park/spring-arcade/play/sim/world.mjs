@@ -259,6 +259,8 @@ export function shelfWork(world,list){
  * Send every product to the packs that really stand on a shelf. `where(key,near)` lists them, front ones first.
  * A place without cart room is passed over for the next one. Returns the products with no pack anybody can reach.
  */
+// Behind the staff doors: what stands there is stock, not a public shelf.
+const STAFF=/^(OPS|DOCK|CRW0|BACK|BRIEF|MEP|DUG|FIRE)$/
 export function shelfPlaces(world,products,where){
  const b=world.of('bench')[0],missed=[];if(!b)return products
  const r=world.routes.to({l:b.l,x:b.stand[0],z:b.stand[1]},true),flat={}
@@ -266,7 +268,7 @@ export function shelfPlaces(world,products,where){
  for(const p of products){
    const old=world.addresses.find(a=>a.key===p.key),tried=[]
    for(const q of where(p.key,old&&{level:old.l,x:old.x,z:old.z})){
-     const l=String(q.level),nav=world.nav[l];if(!nav||tried.some(t=>t.level===q.level&&t.ang===q.ang&&Math.hypot(t.x-q.x,t.z-q.z)<.8))continue
+     const l=String(q.level),nav=world.nav[l];if(!nav||STAFF.test(world.roomAt(l,q.x,q.z)||'')||tried.some(t=>t.level===q.level&&t.ang===q.ang&&Math.hypot(t.x-q.x,t.z-q.z)<.8))continue
      tried.push(q);if(tried.length>8)break
      const nx=Math.sin(q.ang),nz=-Math.cos(q.ang),stand=nav.easy(q.x+nx*.95,q.z+nz*.95,.8,(X,Z)=>(X-q.x)*nx+(Z-q.z)*nz>.3);if(!stand||!reach(l,stand))continue
      const packs=where(p.key,{level:l,x:q.x,z:q.z}).filter(t=>t.level===q.level&&t.run===q.run&&Math.cos(t.ang-q.ang)>.9&&Math.hypot(t.x-q.x,t.z-q.z)<1.3).slice(0,12)
@@ -277,7 +279,7 @@ export function shelfPlaces(world,products,where){
  }
  return missed
 }
-export const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway',clock:'Clock Garden',collect:'Figure Vault',cloud:'Cloud Garden'}
+export const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway',clock:'Clockwork Garden',collect:'Collectors’ Quarter',cloud:'Cloud Garden'}
 function switches(D,nav,links,sites,{x:hx,z:hz}){
  const home=[hx,hz]
  const said=sites.filter(s=>s.kind==='power'),done=new Set(said.map(s=>s.key||s.land&&s.land+s.l));for(const s of said)s.key??=s.land?s.land+s.l:s.tag

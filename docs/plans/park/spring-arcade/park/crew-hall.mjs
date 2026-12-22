@@ -16,7 +16,7 @@ const HUB=[-46.95,8.05,76],R=3.45
 const arrow=(b,x,z,a,y,s,c)=>b.at(x,y,z,a,()=>{const P=[[0,s],[s*.8,-s*.5],[0,-s*.12],[-s*.8,-s*.5]];b.slab(P,.012,0,0,0,{c,rx:-PI/2})})
 
 define('sortwheel',b=>{
- for(const z of[-.42,.42]){b.ring(R,.13,0,0,z,{c:ORANGE,n:36});b.ring(R-.42,.06,0,0,z,{c:POP,n:36,m:4});b.ring(R-.2,.045,0,0,z*1.05,{c:WARM,glow:true,n:36,m:4});b.ring(1.35,.06,0,0,z*1.1,{c:ORANGE,n:20,m:4});b.ring(1.2,.03,0,0,z*1.2,{c:WARM,glow:true,n:20,m:4})
+ for(const z of[-.42,.42]){b.ring(R,.13,0,0,z,{c:ORANGE,n:32,m:4});b.ring(R-.42,.06,0,0,z,{c:POP,n:32,m:3});b.ring(R-.2,.045,0,0,z*1.05,{c:WARM,glow:true,n:32,m:3});b.ring(1.35,.06,0,0,z*1.1,{c:ORANGE,n:20,m:4});b.ring(1.2,.03,0,0,z*1.2,{c:WARM,glow:true,n:20,m:4})
    for(let i=0;i<12;i++){const a=i*tau/12;b.box(.13,R-.5,.09,sin(a)*(R/2+.05),cos(a)*(R/2+.05),z,{c:[NAVY,'#3f6a86'],rz:-a});b.ball(.075,sin(a)*(R-.21),cos(a)*(R-.21),z*1.16,{c:WARM,glow:true,gem:1})}
    for(let i=0;i<24;i++){const a=(i+.5)*tau/24;b.box(.24,.1,.05,sin(a)*(R+.02),cos(a)*(R+.02),z*1.3,{c:i%2?INK:POP,rz:-a})}}
  for(let i=0;i<12;i++){const a=i*tau/12;b.cyl(.05,.9,sin(a)*R,cos(a)*R,0,{c:STEEL,rx:PI/2,n:6})
@@ -59,7 +59,7 @@ export function dockHallRoom({level='0',y=0}){
    for(const s of[-.28,.28])b.box(.07,6.4,.07,-55.6+s,3.2,82.9,{c:POP});for(let i=0;i<17;i++)b.box(.5,.05,.06,-55.6,.35+i*.33,82.9,{c:STEEL})
    // the high belt from the wheel to the lifts, with totes on it
    b.box(1.0,.3,9.8,-45.6,5.35,66.9,{c:[INK,NAVY]});b.box(.8,.04,9.8,-45.6,5.52,66.9,{c:'#33343c'});for(const s of[-1,1])b.box(.08,.22,9.8,-45.6+s*.5,5.58,66.9,{c:ORANGE});for(let i=0;i<9;i++)b.box(.8,.02,.08,-45.6,5.55,62.6+i*1.08,{c:POP})
-   for(let i=0;i<5;i++){const L=LANDS[ORDER[(i*5+2)%12]],z=63+i*1.85;b.chamfer(.62,.36,.86,-45.6,5.72,z,{c:[mix(L.wall[1],INK,.2),L.wall[2]],r:.05});b.box(.66,.06,.9,-45.6,5.9,z,{c:L.metal[0]})}
+   // the totes on it travel: park/moves-work.mjs
    for(const z of[63,67,71])b.bar([[-44.5,4.6,z],[-46.1,5.2,z]],.07,{c:STEEL2,n:5})
    b.bar([[-45.6,5.5,62.1],[-45.7,4.4,61.4],[-46,3.5,60.9]],.42,{c:['#2f9aa0','#7ef3ff'],n:8});b.ring(.46,.07,-45.6,5.45,62.05,{c:ORANGE,n:12})
    // first in, first out: one amber line from the door to the lifts

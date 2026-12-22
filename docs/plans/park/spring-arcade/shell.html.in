@@ -54,6 +54,8 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 #map[open]{display:flex;flex-direction:column;width:min(1280px,calc(100vw - 20px));height:calc(100dvh - 20px)}
 #map .head,#places .head{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}#map h2{margin-right:6px}
 #map [role=tablist]{display:flex;gap:4px;flex-wrap:wrap}#map .zoom{display:flex;gap:4px;margin-left:auto}#map .zoom button{min-width:40px;font-size:18px}
+#map .choice{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--brass-soft)}#map .choice[hidden]{display:none}#map .choice b{flex:1;min-width:140px}#map .choice .first{background:var(--warm);color:#241242;font-weight:700;padding:11px 20px}#map .choice [data-jump]{font-size:12px;padding:6px 10px}
+#guide{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:6px 6px 6px 16px;font-weight:700;z-index:6;border-color:#ffc44d}#guide[hidden]{display:none}#guide button{min-width:34px;padding:4px 8px}@media(max-width:700px){#guide{top:64px;font-size:12.5px}}
 #map .sheet{flex:1;min-height:0;overflow:auto;background:#1a0f33;border-block:1px solid var(--brass-soft);display:grid;align-items:safe center;justify-items:safe center}
 #map svg{display:block}#map .slab{fill:#2f2152}#map .hole{fill:#1a0f33}
 #map .land{stroke-width:.7;stroke-linejoin:round;stroke-opacity:.85;cursor:pointer}
@@ -64,7 +66,8 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 #map .garden{fill:#3f7a52}#map .spot,#map g[data-level]{cursor:pointer}#map .spot:hover .plate,#map .spot:focus-visible .plate{fill:#ffd98a;stroke:#0b7f94}#map .spot:focus-visible,#map .house:focus-visible{outline:none}#map .house:focus-visible{filter:brightness(1.3)}
 #fast[aria-pressed=true]{color:#241242;background:var(--warm)}#fast{margin-top:6px}
 #fastnote{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;width:max-content;max-width:calc(100vw - 16px);z-index:6}
-#map rect.sector{opacity:.45}
+#map rect.sector{opacity:.45}#map [role=tab].me::after{content:'';display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#ff5d6c;box-shadow:0 0 6px #ff5d6c;vertical-align:middle}
+@media(max-width:700px){#map .legend{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}#map .legend span{flex:none}#map [role=tab].me::after{margin-left:3px;width:6px;height:6px}}
 #passport[open]{display:flex;flex-direction:column;width:min(760px,calc(100vw - 20px));height:min(720px,calc(100dvh - 20px))}
 #passport .cover{display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(135deg,#4a1f52,#2a1650);border-radius:15px 15px 0 0;border-bottom:2px solid var(--brass)}
 #passport .cover>svg{width:44px;height:44px;flex:none}#passport .cover div{flex:1;min-width:0}#passport h2{color:var(--warm)}#passport small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
@@ -125,7 +128,7 @@ body.carded #readout,body.gliding #readout,body.gliding #placename{visibility:hi
 <div id="more" class="glass" role="group" aria-label="More controls" hidden>
 <h3>Sit back</h3><div><button id="tourbtn" title="About three minutes, from dawn on the lake to the fireworks">Watch the tour</button></div>
 <h3>Passport</h3><div><button id="passbtn" aria-haspopup="dialog" title="Stamps, friends and prizes (P)">Park passport</button></div>
-<h3>See it</h3><div><button id="eye">Cart eye</button><button id="gray">Grayscale</button><button id="plain" title="Flat, even light: check original colours without glow, gloss or shadow">Plain light</button><button id="shafts" aria-pressed="true" title="Toggle the shafts of light in spray, dust and steam">Light shafts</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="reset">Reset</button></div>
+<h3>See it</h3><div><button id="eye">Cart eye</button><button id="gray">Grayscale</button><button id="plain" title="Flat, even light: check original colors without glow, gloss or shadow">Plain light</button><button id="shafts" aria-pressed="true" title="Toggle the shafts of light in spray, dust and steam">Light shafts</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="reset">Reset</button></div>
 <h3 id="picture-label">Picture</h3><div id="picture" role="group" aria-labelledby="picture-label"><button data-tune="" aria-pressed="true" title="Lowers itself on slower machines">Auto</button><button data-tune="0" aria-pressed="false">Best</button><button data-tune="4" aria-pressed="false" title="For phones and slower computers">Lighter picture</button></div>
 <button id="fast" aria-pressed="false" hidden title="Lighter lighting for slower computers">Fast picture</button>
 <h3>Cutaway floors</h3><nav id="decks" aria-label="Cutaway floors"></nav>

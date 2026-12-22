@@ -1,10 +1,12 @@
 // The Open Oven: the Canteen bakes behind a big street window on the Canopy Market. The giant oven stands in the middle, a cook
 // on one side and the cooling rack on the other. The fire breathes, steam climbs to the hood, and on the hour the bell rings,
 // the fire roars and the loaves on the sill jump one after another.
+import {board} from './signage.mjs'
+import {allergenCard,allergenRow} from './allergens.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,mover,flock,act,clock,TOP} from './loop-one.mjs'
+import {hero,mover,flock,act,clock,TOP,BR,BR2,metal} from './loop-one.mjs'
 const X=-17.45,Z=12.1,W=3.1,BW=2.8,BX=-.15   // the back wall stops short, so the crew can walk round it
-const BR='#e5a748',BR2='#8c5426',DEEP='#4a1a2c',WINE='#6e2838',RED='#d2573a',PEACH='#f7a35c',CREAM='#fff0d0',TEAL='#1f8f86',MINT='#56d6b4',WARM='#ffd993',PINK='#ff4fa8',LIME='#c9f23c'
+const DEEP='#4a1a2c',WINE='#6e2838',RED='#d2573a',PEACH='#f7a35c',CREAM='#fff0d0',TEAL='#1f8f86',MINT='#56d6b4',WARM='#ffd993',PINK='#ff4fa8',LIME='#c9f23c'
 const loaf=(b,x,y,z,s=1,c='#e8a04a',plain)=>{b.ball(.13*s,x,y+.07*s,z,{c:[mix(c,'#7a3a14',.35),mix(c,'#fff0c0',.25)],s:[1.25,.75,.85],detail:1});if(!plain)for(const k of [-1,0,1])b.bar([[x+k*.07*s-.02,y+.145*s,z-.05*s],[x+k*.07*s+.02,y+.155*s,z+.05*s]],.012*s,{c:CREAM,n:3})}
 function street(b){ // local: front -z is the street, +z the kitchen
  // base with fan tiles, a brass sill to lean on
@@ -53,8 +55,12 @@ function kitchen(b){
  for(const x of [-1.15,1.15]){b.bar([[x,3.0,.5],[x,2.62,.5]],.01,{c:BR2,n:4});b.lathe([[.2,-.02],[.1,.14],[.03,.18]],x,2.45,.5,{n:10,c:[TEAL,MINT]});b.cyl(.17,.02,x,2.44,.5,{c:CREAM,glow:true,n:10})}
 }
 // ---- the dining floor's own signs of use, and its long view out: worn lanes between the tables
-export function loopKitchen(){
- hero('Canteen · open oven','props1',b=>b.at(X,TOP,Z,PI,()=>{street(b);kitchen(b)}))
+const lunch=b=>b.at(1.02,.9,-.26,0,()=>{b.box(.62,.38,.03,0,0,0,{c:[BR2,BR]});b.bar([[0,-.1,.02],[0,-.2,.16]],.012,{c:BR2,n:4})})
+export function loopKitchen(){metal('market');
+ hero('Canteen · open oven','props1',b=>b.at(X,TOP,Z,PI,()=>{street(b);kitchen(b);lunch(b)}))
+ // what is in the loaves, on a small slate on the sill; and the card that introduces all six, at a child's height under "Ask about ingredients"
+ board({key:'loaves',level:'1',x:X-1.02,y:TOP+.9,z:Z+.275,ang:PI,p:{x:0,y:0,w:.56,h:.32,z:-.02},bg:'#2b1f3a',px:460,draw:(g,W,H,L)=>{L(g,'IN OUR LOAVES',W/2,H*.2,H*.2,W*.9,'#fff0d0','#2b1f3a','#2b1f3a');allergenRow(g,['gluten','milk','egg','sesame'],W*.07,H*.64,W*.092)}})
+ for(const s of [-1,1])board({key:'allergens',level:'1',x:-15+s*.335,y:TOP+.42,z:2.0,ang:s*PI/2,p:{x:0,y:0,w:.84,h:.62,z:-.012},bg:'#fff3dc',px:560,draw:allergenCard})
  const w=(lx,y,lz)=>[X-lx,TOP+y,Z-lz],h=()=>clock(X,Z,12),k=()=>act(X,Z,12)
  // fire behind the oven door: nine tongues that lean and breathe
  for(const [c,s,d] of [[['#ff4a1a','#ff9a2a'],1,0],[['#ffa52a','#fff0a0'],.6,.012]])flock('Canteen · fire','props1',9,b=>b.slab([[-.07,0],[.07,0],[.055,.12],[.02,.2],[0,.34],[-.03,.2],[-.06,.1]],.008,0,0,0,{c,glow:true}),(o,t,i)=>{const [x,y,z]=w(.05+(i-4)*.105,.72,.255-d),f=.75+.28*sin(t*1.6)+.22*sin(t*7+i*1.9)+.9*k();o.position.set(x,y,-z);o.rotation.set(0,PI,.18*sin(t*4+i*1.3));o.scale.set(s*1.15,Math.max(.2,f)*s*(1-.05*Math.abs(i-4)),1)})

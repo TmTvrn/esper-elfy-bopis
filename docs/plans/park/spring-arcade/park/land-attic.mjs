@@ -13,4 +13,7 @@ import {acts} from './attic-acts.mjs'
 import {walls} from './attic-walls.mjs'
 import {gather} from './attic-lean.mjs'
 import {evening} from './attic-evening.mjs'
-export function landAttic(){trail();cloudParts();fronts();cast();orchard();falls();eye();lived();walls();acts();evening();gather();tideMotion()}
+import {corners} from './attic-corners.mjs'
+import {runway} from './attic-runway.mjs'
+import {geodeDoor} from './attic-geode.mjs'
+export function landAttic(){trail();cloudParts();fronts();cast();orchard();falls();eye();lived();walls();acts();evening();corners();geodeDoor();runway();gather();tideMotion()}

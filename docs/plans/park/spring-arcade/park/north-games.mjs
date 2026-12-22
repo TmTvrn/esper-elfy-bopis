@@ -1,9 +1,10 @@
 // Game Night: a six-sided table under a lamp crown, a wall of puzzle pieces, and the dice that keep the door.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
 import {hero,lean} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
-const VIO='#6c1f7d',VIO2='#2a0f3d',PINK='#f0469c',AQ='#5ff0e0',GOLD='#ffc23a',LIME='#c9ff4a',BRASS='#e4b04f',CREAM='#fff0d0',COL=[PINK,AQ,GOLD,LIME,'#8a5bff','#ff8a3c']
+const VIO='#6c1f7d',VIO2='#2a0f3d',PINK='#f0469c',AQ='#5ff0e0',GOLD='#ffc23a',LIME='#c9ff4a',BRASS=LANDS.midway.metal[0],CREAM='#fff0d0',COL=[PINK,AQ,GOLD,LIME,'#8a5bff','#ff8a3c']
 const hex=(r,a=0)=>Array.from({length:6},(_,i)=>[r*cos(a+i*tau/6),r*sin(a+i*tau/6)])
 const pawn=(b,x,y,z,s,c)=>b.lathe([[.1,0],[.1,.03],[.05,.07],[.04,.17],[.07,.2],[.05,.24],[.08,.31],[.05,.4],[.001,.42]],x,y,z,{c:[mix(c,'#1a0a2c',.35),c],n:8,s})
 const die=(b,x,y,z,r,c,ry=0,rz=0)=>{b.at(x,y,z,ry,()=>{b.chamfer(r,r,r,0,0,0,{c:[mix(c,'#1a0a2c',.3),c],r:r*.12,rz});const d=r*.505;for(const [u,v] of [[-.25,-.25],[.25,.25],[0,0],[-.25,.25],[.25,-.25]])b.cyl(r*.085,.02,u*r,v*r,-d,{c:CREAM,n:8,rx:PI/2});for(const u of [-.25,0,.25])b.cyl(r*.085,.02,u*r,d,u*r,{c:CREAM,n:8})})}

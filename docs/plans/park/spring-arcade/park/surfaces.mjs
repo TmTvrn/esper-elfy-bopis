@@ -448,16 +448,21 @@ export function border({land,level='0',y=0,path,w=.4,closed=false}){
  })
  B.flush()
 }
-/** A 12 cm guide line with a chevron every 4 m, pointing along the path. */
-export function route({level='0',y=0,path,color='#ffd24a'}){
- const B=flatBatch(level,'route',paintMaterial()),F=frame(path,false),dark='#171024'
- strip(B,F,-.085,y+.011,.085,y+.011,dark);strip(B,F,-.06,y+.015,.06,y+.015,color)
+/** The way home: a thin brass line set in a dark groove, with an arrowhead every 4 m. Corners are rounded. */
+export const HOMEWARD={groove:'#150e22',brass:'#c08428',bead:'#ffdf9c'}
+function rounded(path){                     // short pieces first, then cut the corners three times: straights stay straight
+ let P=[path[0]];for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/1.5));for(let k=1;k<=n;k++)P.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}
+ const turn=(a,b,c)=>Math.abs((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))
+ for(let k=0;k<3;k++){const Q=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1];if(turn(a,b,c)<1e-3)Q.push(b);else Q.push([b[0]+(a[0]-b[0])*.28,b[1]+(a[1]-b[1])*.28],[b[0]+(c[0]-b[0])*.28,b[1]+(c[1]-b[1])*.28])}Q.push(P.at(-1));P=Q}
+ return P
+}
+export function route({level='0',y=0,path}){
+ const B=flatBatch(level,'route',paintMaterial()),closed=Math.hypot(path[0][0]-path.at(-1)[0],path[0][1]-path.at(-1)[1])<.01
+ const P=rounded(path);if(closed)P.pop();const F=frame(P,closed),{groove,brass,bead}=HOMEWARD
+ strip(B,F,-.075,y+.011,.075,y+.011,groove);strip(B,F,-.05,y+.015,.05,y+.015,brass);strip(B,F,.008,y+.017,.03,y+.017,bead)
  every(F,4,(x,z,dx,dz)=>{
-  for(const [s,o] of [[.2,0],[.14,-.21]]){ // two chevrons
-   const tip=[x+dx*(o+s*.9),z+dz*(o+s*.9)],mid=[x+dx*(o+s*.3),z+dz*(o+s*.3)]
-   for(const side of [-1,1]){const wing=[x+dx*(o-s*.5)-dz*side*s*1.1,z+dz*(o-s*.5)+dx*side*s*1.1],inner=[x+dx*(o-s*1.05)-dz*side*s*1.1,z+dz*(o-s*1.05)+dx*side*s*1.1]
-    quad(B,[tip[0],y+.017,tip[1]],[wing[0],y+.017,wing[1]],[inner[0],y+.017,inner[1]],[mid[0],y+.017,mid[1]],color)}
-  }
+  const at=(u,v,h)=>[x+dx*u-dz*v,y+h,z+dz*u+dx*v],head=(k,h,color)=>quad(B,at(.2*k,0,h),at(-.11*k,.13*k,h),at(-.03*k,0,h),at(-.11*k,-.13*k,h),color)
+  head(1.36,.019,groove);head(1,.022,bead)
  })
  B.flush()
 }
@@ -665,14 +670,15 @@ const CEIL={
     for(let i=0;i<5;i++){const x=-1.2+i*.6,t=y(x),c=i%2?'#f0e6d0':'#2a2530';m.quad([x-.17,t,.75],[x,t,.75],[x-.02,t-.15,.75],[x-.13,t-.14,.75],c).quad([x,t,.75],[x+.17,t,.75],[x+.13,t-.14,.75],[x-.02,t-.15,.75],i%2?'#2a2530':'#f0e6d0')
       m.face([x-.13,t-.14,.75],[x+.13,t-.14,.75],[x,t-.34,.75],i%2?L.seat[0]:L.pop)}}},
  // Striped awnings with scalloped valances and a brass bowl lamp.
- market(m,v,L){const [base,red,glow]=L.ceil,cream='#f7c58a'
+ // The two cloths stay close in tone and the lamp is low, so the counters below are the bright thing.
+ market(m,v,L){const [base,red0,glow]=L.ceil,cream0='#f7c58a',red=mix(mix(red0,cream0,.25),base,.3),cream=mix(mix(cream0,red0,.25),base,.3)
   for(const [z0,z1] of [[-h,-.3],[.3,h]]){const back=z0<0?z0:z1,lip=z0<0?z1:z0,n=8
    for(let i=0;i<n;i++){const x0=-h+i*3/n,x1=x0+3/n,xm=(x0+x1)/2,c=(i+v)%2?red:cream,mz=(back+lip)/2
     m.quad([x0,-.04,back],[x1,-.04,back],[x1,-.13,mz],[x0,-.13,mz],c).quad([x0,-.13,mz],[x1,-.13,mz],[x1,-.32,lip],[x0,-.32,lip],c)
     m.face([x0,-.32,lip],[x1,-.32,lip],[x1,-.42,lip],c).face([x0,-.32,lip],[x1,-.42,lip],[xm,-.49,lip],c).face([x0,-.32,lip],[xm,-.49,lip],[x0,-.42,lip],c)}
    m.box(3,.05,.05,0,-.31,lip,L.metal[0])}
   m.box(.1,.1,3,-h,-.05,0,L.wall[0])
-  if(!v){m.rod([0,0,0],[0,-.28,0],.018,L.metal[1],3);m.cyl(.05,.3,.14,10,0,-.33,0,L.metal[0],{open:true});m.cyl(.3,.3,.04,10,0,-.42,0,L.metal[1],{open:true});m.gem(.17,0,-.44,0,glow,.7)}
+  if(!v){m.rod([0,0,0],[0,-.28,0],.018,L.metal[1],3);m.cyl(.05,.3,.14,10,0,-.33,0,L.metal[0],{open:true});m.cyl(.3,.3,.04,10,0,-.42,0,L.metal[1],{open:true});m.gem(.15,0,-.42,0,mix(glow,base,.3),.7)}
   else{for(const [x,c] of [[-.7,'#56d6b4'],[0,'#ff86a8'],[.7,'#ffd27f']]){m.rod([x,0,0],[x,-.2,0],.01,L.metal[1],3);m.geo(new T.IcosahedronGeometry(.12,0),x,-.3,0,c)}}},
  // Curved ribs to a boss, stained glass between, and a brass gear that turns.
  clock(m,v,L){const [base,brass,glow]=L.ceil
@@ -692,13 +698,13 @@ const CEIL={
   if(!v){m.rod([0,-.05,0],[0,-.2,0],.02,brass,3);ring(5,a=>m.geo(new T.OctahedronGeometry(.1),.11*cos(a),-.32,-.11*sin(a),glow,{s:[1,1.5,1],glow:true,all:true}));m.cyl(.11,.19,.06,8,0,-.18,0,brass);m.gem(.07,0,-.5,0,brass,1.2,false)}
   else ring(6,(a,i,b)=>m.face([0,-.1,0],at(.34,a,-.06),at(.14,(a+b)/2,-.08),i%2?lime:'#c94b63').face([0,-.1,0],at(.14,(a+b)/2,-.08),at(.34,b,-.06),i%2?lime:'#c94b63'))},
  // Little tent roofs in stripes, ringed with bulb strings.
- midway(m,v,L){const [base,purple,glow]=L.ceil,a_=v?'#8e2c6c':'#5c2a8c',b_=v?'#c79a94':'#2c1046'
+ midway(m,v,L){const [base,purple,glow]=L.ceil,a0=v?'#8e2c6c':'#5c2a8c',b0=v?'#c79a94':'#2c1046',a_=mix(mix(a0,b0,.25),base,.3),b_=mix(mix(b0,a0,.25),base,.3)
   const rim=[];for(let s=0;s<4;s++)for(let i=0;i<4;i++){const t=-h+i*.75;rim.push([[t,-h],[h,t],[-t,h],[-h,-t]][s])}
   rim.forEach(([x,z],i)=>{const [u,w]=rim[(i+1)%16],y=i=>i%4===0?-.34:-.22;m.face([0,-.02,0],[x,y(i),z],[u,y(i+1),w],i%2?a_:b_)
     const mx=(x+u)/2,mz=(z+w)/2,dip=(y(i)+y(i+1))/2;m.face([x,y(i),z],[u,y(i+1),w],[mx,dip-.13,mz],i%2?a_:b_)})
   for(const [x0,z0,x1,z1] of [[-h,-h,h,-h],[-h,-h,-h,h]]){const P=i=>[x0+(x1-x0)*i/6,-.38-.17*(1-((i-3)/3)**2),z0+(z1-z0)*i/6]
    for(let i=0;i<6;i+=2)m.rod(P(i),P(i+2),.009,'#130a1e',3)
-   for(let i=1;i<6;i++){const p=P(i);m.gem(.048,p[0],p[1]-.045,p[2],[glow,'#5ff0e0',glow,'#ff6ab8',glow][i-1],1.3)}}
+   for(let i=1;i<6;i++){const p=P(i);m.gem(.048,p[0],p[1]-.045,p[2],mix([glow,'#5ff0e0',glow,'#ff6ab8',glow][i-1],base,.45),1.3)}}
   m.cyl(.14,.05,.12,8,0,-.08,0,L.metal[0]);m.gem(.08,0,-.2,0,glow)},
  // Pleated paper with a folded lantern or a hanging star.
  paper(m,v,L){const [base,cream,glow]=L.ceil,ind='#434184',n=10

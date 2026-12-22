@@ -1,10 +1,10 @@
 // Hushed Cove: a low room by the goo portholes. A cloth of night sky overhead, a long padded seat under the round windows,
 // a moon rug, floor cushions, books, and a crescent niche on the end wall. Nothing in here flashes.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,TOP} from './loop-one.mjs'
-const BR='#d9a24a',BR2='#7a4c22',CREAM='#fff0cc',WARM='#ffdc98',WINE='#8f2742',TEAL='#1f5a52',DEEP='#143a3c',PLUM='#4b2f6b',LILAC='#a48bdc'
+import {hero,TOP,BR,BR2,metal} from './loop-one.mjs'
+const CREAM='#fff0cc',WARM='#ffdc98',WINE='#8f2742',TEAL='#1f5a52',DEEP='#143a3c',PLUM='#4b2f6b',LILAC='#a48bdc'
 const rnd=i=>{const s=sin(i*91.7+1.3)*43758.5;return s-Math.floor(s)}
-export function loopCove(){
+export function loopCove(){metal('clock');
  hero('Hushed Cove','props1',b=>{
   const x0=-30.5,x1=-24.9,z0=25.12,z1=34.7,Y=TOP+3.62
   // ceiling: eight sagging strips of cloth between brass battens, with sewn stars

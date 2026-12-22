@@ -76,6 +76,9 @@ def rooms_():
     solid('1','oven',[-19,12.0,3.1,.3],5,'window');solid('1','oven',[-18.65,10.24,2.65,.2],2.5,'back');solid('1','oven',[-16,10.24,.1,1.75],2.5,'end');solid('1','booth',[33.8,45.3,1.3,1.3],2.6,'backstage');solid('1','worklight',[26.5,49.35,.5,.5],2.2,'backstage');solid('1','counter',[28.0,43.1,3.8,.6],1,'backstage');solid('1','desk',[-30.15,58.45,2.7,.75],1.1,'tickets');solid('1','rail',[-25.15,59.1,1.4,.5],1.7,'coats');solid('1','basin',[-25.65,40.9,.85,.85],1,'marble')
     for x,z in ((35.34,14.4),(35.34,13.5),(35.34,12.6)):solid('1','stool',[x-.22,z-.22,.44,.44],.45,'puppets')
     solid('G','stand',[-27.6,60.4,4.75,1.4],2.8,'Split Grins')
+    solid('G','stand',[-22.8,72.3,2.6,1.4],3.4,'Exit window')
+    for z,h in ((64.95,.45),(66.45,.3)): # the steps between the raised rows
+        for x in (-34.9,-28.5):solid('G','rail',[x,z,3.4,.6],h,'house')
     solid('1','vitrine',[-2.3,63.05,8.25,1.4],3,'parade');solid('1','plinth',[-1.95,72.65,2.5,2.45],.4,'parade')
     solid('1','pantry',[-26.2,12.4,7,.85],2.9,'cold');solid('1','pantry',[-26.1,15.8,9.9,2.85],2.6,'middle')
     solid('1','pantry',[-25.2,21.4,5.7,.6],1.6,'snack');solid('1','pantry',[-26.6,13.25,.6,1.5],2.4,'grown')
@@ -137,6 +140,8 @@ def walls_():
 def courts_():
     # In front of the Strike: a place to stop that leaves the street free.
     courts.append(dict(land='clock',level='1',x=-21.6,z=39.9,ang=0,r=3))
+    # In front of the chime post, where people stop to pull and to watch the marbles go.
+    courts.append(dict(land='clock',level='1',x=-32.9,z=40.5,ang=E_,r=1.9,rows=3))
 
 def rails_():
     rail('collect','1',[(14,88),(14,70),(16.1,70),(16.1,58.9),(18.6,58.9),(18.6,56)])
@@ -174,7 +179,7 @@ def small_():
     # Canopy Market
     p('tray',M,-12.6,8.1,N);p('wash',M,-10.7,8.15,N);p('water',M,-9.2,8.15,N);p('bin1',M,-7,8.1);p('bin',M,19.4,8.2,N)
     p('bin',M,-16.6,19.6,E_);p('planter',M,-13.8,14.6,E_);p('perch',M,-16.7,21.3,E_);p('bench',M,-27.6,24.3,S_)
-    p('bin',M,-33.4,16.6,N);p('safety',M,-14.6,12.75,N);p('cartbay',M,-35.4,19.05);p('sconce',M,-39.85,11.2,E_,y=2.2);p('sconce',M,-39.85,14.6,E_,y=2.2);p('perch',M,-33.4,19.55,S_);p('perch',C,-36.6,53);p('clock',M,-17.4,22.6)
+    p('bin',M,-31.9,19.4,S_);p('safety',M,-14.6,12.75,N);p('cartbay',M,-35.4,19.05);p('sconce',M,-39.85,11.2,E_,y=2.2);p('sconce',M,-39.85,14.6,E_,y=2.2);p('perch',M,-33.4,19.55,S_);p('perch',C,-36.6,53);p('clock',M,-17.4,22.6)
     for x in (-8,-1,6,13.2):p('lamp',M,x,8)
     p('bench',M,-4.4,8.1,N);p('bench',M,2.6,8.1,N);p('bin',M,4.6,8.1,N);p('planter',M,.6,8.1,N);p('bench',M,9.4,8.1,N);p('planter',M,11.4,8.1,N)
     p('map',M,15.7,12.4,N);p('tree',M,18.6,13.6)
@@ -205,7 +210,7 @@ def signs_():
     s('shop','collect',-4.7,3.42,82.5,N,'Sky Gate',w=4.6);s('shop','collect',-4.7,3.42,81.8,0,'Sky Train',w=4.6)
     s('shop','midway',22.6,4.75,55.05,0,'The Grin on tour',w=3.6);s('shop','collect',-13,3.36,58.98,0,'Listening Room',w=4);s('shop','collect',9.4,2.95,60.1,N,'Figure Nook')
     s('shop','collect',-2.5,2.95,69.5,-pi/2,'Cast Parade')
-    s('shop','midway',33.3,3.05,19.8,0,'Ring Toss',w=2.6);s('shop','midway',33.3,2.66,22.9,N,'Moon Hoops',w=2.6);s('shop','midway',27.6,2.35,31.5,W_,'Sweets',w=1.6)
+    s('shop','midway',33.3,3.05,19.8,0,'Ring Toss',w=2.6);s('shop','midway',33.3,2.66,22.9,N,'Moon Hoops',w=2.6);s('shop','midway',27.6,2.35,31.5,W_,'Candy',w=1.6)
     s('shop','midway',33,4.3,29.5,N,'Pulse Arcade');s('shop','midway',33,4.3,29.3,0,'Pulse Arcade');s('shop','midway',30.4,3.9,11.6,N,'Pond Baths')
     hang=lambda land,x,z,ang,lines,y=2.85:signs.append(dict(kind='hang',land=land,level='1',x=x,y=y,z=z,ang=ang,drop=.5,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
     # the brass line once round the ring, bulging with the walk in the south
@@ -238,6 +243,9 @@ def people_():
     crowds.append(dict(level='1',seed=51,spots=sit))
     crowds.append(dict(level='1',seed=52,spots=[dict(x=28.75+1.13*i,z=26.65+k*1.36,ang=0 if k>0 else pi,pose='stand',age='child' if i==4 else 'adult') for k,i in ((-1,0),(-1,1),(-1,3),(-1,4),(1,1),(1,2),(1,5))]))
     crowds.append(dict(level='1',seed=53,spots=[dict(x=35.7,z=30.6,ang=pi/2,pose='stand'),dict(x=37.5,z=30.4,ang=-pi/2-.5,pose='stand')]))
+    # A few early guests in the Grin, each row on its own step
+    for z,y,l in ((66.0,.3,((-34.3,0,'adult'),(-31.9,1,'child'),(-26.5,2,'adult'))),(67.5,.15,((-33.5,1,'adult'),(-28.1,0,'adult'),(-27.3,0,'child'))),(69.0,0,((-33.5,2,'adult'),(-25.7,1,'adult')))):
+        crowds.append(dict(level='G',seed=int(z),y=y,spots=[dict(x=x,z=z,ang=N,pose='sit',age=a,species=('finn','shell','pod')[k]) for x,k,a in l]))
     crowds.append(dict(level='1',seed=54,spots=[dict(x=x,z=z,ang=E_+a,pose='sit',age='child') for x,z,a in ((36.85,14.45,-.2),(36.75,15.4,0),(36.9,16.3,.25),(36.05,15.85,.1))]+[dict(x=36,z=17.4,ang=E_+.5,pose='stand')]))
 def jobs_():
     j=lambda kind,x,z,ang,note,level='1',**k:job(kind,level,x,z,ang,note,**k)
@@ -256,7 +264,7 @@ def jobs_():
         note=dict(bin='Change the bags',bin1='Change the bag',water='Clean the fountain',wash='Refill the soap')
         if l=='1' and what in note:job('bin' if what.startswith('bin') else what,'1',x+.95*sin(a),z-.95*cos(a),a+pi,note[what])
     # One light switch for each land, on the crew side's wall, and the spot to stand at.
-    for land,x,z,a,name in (('market',-38.5,20.25,0,'Canopy Market lights'),('clock',-38.5,38.95,N,'Clockwork Row lights'),('collect',-2.75,77.2,W_,"Collectors' Quarter lights"),('midway',25.65,47.35,W_,'Showground lights')):
+    for land,x,z,a,name in (('market',-38.5,20.25,0,'Canopy Market lights'),('clock',-38.5,38.95,N,'Clockwork Garden lights'),('collect',-2.75,77.2,W_,"Collectors' Quarter lights"),('midway',25.65,47.35,W_,'The Midway lights')):
         put('switch',land,'1',x,z,a);job('power','1',x+.7*sin(a),z-.7*cos(a),a+pi,name,land=land)
     j('wind',-21.2,33.05,N,'Wind the parade table');j('fix',-30,69.8,N,'Oil the chattering teeth','G');j('fix',-22.2,70.5,N,'Close the exit drape','G')
 tau=2*pi

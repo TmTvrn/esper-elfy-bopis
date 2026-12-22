@@ -20,7 +20,7 @@ export function powerBoard({level='0',x,z,y=0,ang=0}){
    ROWS.forEach((row,r)=>row.forEach((k,i)=>{const L=LANDS[k],[u,h]=at(r,i)
      b.box(.62,.52,.06,u,h,-.27+.03*r/2,{c:[mix(L.wall[0],INK,.2),L.wall[1]],bevel:.02});b.box(.62,.04,.05,u,h+.24,-.29,{c:L.metal[0]})
      b.box(.13,.34,.03,u-.16,h+.02,-.305,{c:INK});b.box(.05,.28,.02,u-.16,h+.02,-.322,{c:L.glow,glow:true})
-     b.cyl(.05,.06,u-.16,h-.04,-.33,{c:L.metal[0],rx:PI/2,n:8});b.bar([[u-.16,h-.04,-.34],[u-.16,h+.13,-.42]],.018,{c:STEEL,n:5});b.ball(.052,u-.16,h+.15,-.43,{c:L.pop})
+     b.cyl(.05,.06,u-.16,h-.04,-.33,{c:L.metal[0],rx:PI/2,n:8});b.bar([[u-.16,h-.04,-.34],[u-.16,h+.13,-.42]],.018,{c:STEEL,n:5});b.ball(.052,u-.16,h+.15,-.43,{c:L.pop,detail:0})
      b.ball(.022,u+.26,h+.16,-.31,{c:L.glow,glow:true,gem:1});crest(b,k,u+.12,h-.02,-.3,.5)
    }))
    // the master lever, in reach at the right end

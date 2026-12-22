@@ -28,6 +28,7 @@ import {theatre,sluice} from './theatre.mjs'
 import {workShift} from './play/index.mjs'
 import {touch,PRIZE_NAMES} from './park/touch.mjs'
 import {FIGURES} from './park/figures.bin.mjs'
+import {lettering} from './park/lettering.mjs'
 import {streets} from './park/streets.mjs'
 import {landFront} from './park/land-front.mjs'
 import {landNorth} from './park/land-north.mjs'
@@ -60,6 +61,7 @@ import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
 ;(async()=>{ // one function, so the loading bar can paint between the steps; keep new lines inside it
 const step=n=>window.parkStep?.(n)
+await lettering // the park's own letters, before any sign is drawn
 const D=ctx.D, $=id=>document.getElementById(id)
 const canvas=$('view'), renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
 const world=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.045,750)
@@ -104,7 +106,7 @@ const views={
  'artFigure':["Figure Nook","0",[-5.24,1.42,52.61],[-4.14,1.37,54.76],59,"A small collection opposite the casting counter."],
  'artFirstAid':["Guest care · first aid","0",[19.8,1.57,1.28],[19.8,1.56,4.99],72,"The treatment suite east of the parcel hold."],
  'artWet':["Underway · lagoon plant","B",[-35,-2.88,20.5],[-30.36,-2.73,24.99],73,"A maintenance point along the wet services route."],
- 'artStarPost':["Star Post · numbered tills","0",[-29.6,1.61,10.18],[-25.2,1.71,4.5],67,"The first tills seen from the quick shopping route."],
+ 'artStarPost':["Star Post · numbered checkouts","0",[-29.6,1.61,10.18],[-25.2,1.71,4.5],67,"The first checkouts seen from the quick shopping route."],
  'artDriveUp':["Drive up · bay three","0",[-82.2,1.62,13.4],[-74.75,1.55,10],62,"Take a chilled order from the service hatch to the bay."],
  'artCycles':["Cycles · number fourteen","0",[15.97,1.49,72.05],[19.2,1.5,75.68],69,"The two-wheel demonstration turn, with Skiff Works beyond."],
  'artTumble':["Tumble Yard · soft play","0",[29.38,1.66,24.3],[33.99,2.02,28.65],71,"A low tunnel at the edge of the play floor."],
@@ -157,8 +159,8 @@ const views={
  'bohTanglefinWater':['Tanglefin · basin landing','all',[-110.8,2.3,81.5],[-131,4.2,95.5],66,'The same carrier settled on the freight basin. Amber portholes and buoy lanterns are the night landmarks.'],
  'bohApron':['Apron · unloading','all',[-97,7.2,45.5],[-92,3,70],70,'The pallet pad, the dock face and the carrier overhead, seen from the crew yard.'],
  'bohBasin':['Freight basin','all',[-148,4.6,71.6],[-129,1,97],66,'Buoy lights mark the channel from the quay to the berth.'],
- 'bohUnderway':['Underway · Tide Way','B',[-33,-2.9,10.5],[30,-3.2,10.5],64,'Look down the south corridor: sector colour first, sign second.'],
- 'bohUnderwayJunction':['Underway · Spine and the plaza','B',[-44.5,-2.85,22.5],[-34,-3.2,34],72,'Spine Street opens east into the utilidor plaza. Read the colour before the sign.'],
+ 'bohUnderway':['Underway · Tide Way','B',[-33,-2.9,10.5],[30,-3.2,10.5],64,'Look down the south corridor: sector color first, sign second.'],
+ 'bohUnderwayJunction':['Underway · Spine and the plaza','B',[-44.5,-2.85,22.5],[-34,-3.2,34],72,'Spine Street opens east into the utilidor plaza. Read the color before the sign.'],
  'bohCrewLounge':['Crew · lounge','1',[-64.6,9.1,16.6],[-57,6.9,3.4],70,'Sleep pods and a planted quiet lounge, kept away from the games and the kitchen.'],
  'bohCrewKitchen':['Crew · kitchen','1',[-41.2,7.4,2.4],[-49,6.8,6.5],72,'The free kitchen from its south-east corner.'],
  'bohLocker':['Crew · lockers','1',[-57.5,7.7,30.3],[-57.5,7.2,21],66,'Down an aisle of the changing hall: locker rows, benches, showers at the far end.'],
@@ -214,7 +216,7 @@ const views={
  'artGhoul':["Relay Works · Ghoul Patrol",'0',[-8, 1.7, 72.5],[-4.55, 1.5, 75.2],66,"The PATROL eye throws a lime spotlight onto the Ghoul Patrol board beside the console tower."],
  'artCloudDen':["Pellune Den · reading pit",'2',[-31.5, 13.65, 17.6],[-30.9, 13.6, 23.95],70,"Pellune sits on the rim of the reading pit under a layered cloud canopy."],
  'artEmberPeak':["Attic plaza · Ember Peak",'2',[21.5, 13.7, 19.5],[17.2, 14, 22],72,"The Ember Peak volcano glows at the end of the lava-rock path."],
- 'artGyreway':["Crystal Choir · portal toy",'2',[-30.8,13.8,44.2],[-33.6,13.2,47.0],60,"An open-centre portal toy: violet fins spiral away through the bezel, a gold token passing through."],
+ 'artGyreway':["Crystal Choir · portal toy",'2',[-30.8,13.8,44.2],[-33.6,13.2,47.0],60,"An open-center portal toy: violet fins spiral away through the bezel, a gold token passing through."],
  'artTuggle':["High Orchard · telekinesis toy",'2',[34.3,13.5,43.6],[32.9,12.95,42.0],62,"The pull-back telekinesis toy lifts a tiny carton on a lime helix beside the Cloud Stack sample."],
  'artTwinmoon':["Attic plaza · Twinmoon Ridge",'2',[16.6,13.7,38.0],[20.5,14.6,38.0],62,"The Twinmoon Ridge panel and its gold steed face the plaza beside the trail gear."],
  'artLavaCube':["Attic plaza · Sector 13 Lava Cube",'2',[23, 13.7, 35],[18.6, 13.4, 34.2],66,"The cracked-basalt Lava Cube with its glowing top draws guests onto the lava path."]
@@ -304,7 +306,7 @@ for(const v of Object.values(views))if(v[1]!=='all'){
 // New rooms north of the spring, in the present plan's coordinates.
 Object.assign(views,{
  frontKeel:["Tide Court · Under the Keel","0",[0,1.62,8.5],[0,3.4,28],62,"The sixth boat lies over the way in. The spring's channel runs under it to the road."],
- frontPost:["Star Post · Sorting drum and tills","0",[-14,1.62,10.9],[-30,1.8,4],62,"Six lanes, a self-pay ring, and glass tubes that carry the parcels."],
+ frontPost:["Star Post · Sorting drum and checkouts","0",[-14,1.62,10.9],[-30,1.8,4],62,"Six lanes, a self-pay ring, and glass tubes that carry the parcels."],
  frontCollect:["Collect · Your orders","0",[2.6,1.62,3.7],[11,2.1,3.7],62,"Scan, wait on a stool, take the bag. The boards show every order."],
  frontMeet:["Tide Court · Meeting star","0",[14,1.62,14.9],[22,2,4],62,"A ring seat round Ollo, with first aid and the calm room behind."],
  frontPipe:["Pipe Row · Filter wheel","0",[-16.5,1.62,36.2],[-26,2.4,24],62,"All the goo passes the wheel and leaves as clean water."],
@@ -315,15 +317,15 @@ Object.assign(views,{
  northMech:["Understone · Sleeping mech","0",[5.6,1.62,58],[0.6,2.2,67],74,"The shell plates are shelves. One raised finger lights the build table."],
  northInk:["Ink Arcade · The press","0",[14.4,1.62,57.6],[20,3,62.6],76,"Paper comes off the drums, over the room and up to the balcony. The brush spirit paints the mountain."],
  northCanyon:["Crawler Canyon · The lane","0",[15,1.62,72.3],[38,3.2,72],74,"Rock arches frame the ride-ons and the way out to the ridge."],
- northGrove:["Tumble Grove · Keystone arch","0",[32,1.62,21.9],[31.3,1.9,32],74,"Big soft shapes, a ball run and Mendmoss with the last stone."],
+ northGrove:["Tumble Yard · Keystone arch","0",[32,1.62,21.9],[31.3,1.9,32],74,"Big soft shapes, a ball run and Mendmoss with the last stone."],
  northGames:["Game Night · Dice door","0",[-.3,1.62,71.4],[0,1.9,79],74,"Stacked dice hold a fan of cards over the door."],
  northGate:["East Gate · Claim and pay","0",[31.6,1.62,22.8],[30.4,1.9,15],74,"Collect at the hatch, pay beside it, then leave for the Rail."],
  loopGate:["Collectors' Quarter · Sky Gate","1",[-9.5,7.92,87.5],[-4,9.6,80],74,"The Loop's front door. The wheel turns over the way from the Sky Train to the spring."],
- loopParade:["Collectors' Quarter · Cast Parade","1",[4.4,7.62,70.5],[-1,7.6,64],72,"The cast stands in an eight-metre window at dusk. Snorkmaw turns on the drum by the door."],
+ loopParade:["Collectors' Quarter · Cast Parade","1",[4.4,7.62,70.5],[-1,7.6,64],72,"The cast stands in an eight-meter window at dusk. Snorkmaw turns on the drum by the door."],
  loopMarket:["Canopy Market","1",[-9,7.62,16],[-24,7.8,18],70,"Striped awnings over the growing stands, with the Goo Sluice glowing at the end of the street."],
- loopClock:["Clockwork Row · Parade table","1",[-17.5,7.62,39.5],[-27,7.4,30],70,"Children crank a small train round a town, in front of the green portholes."],
- loopShow:["Showground · Swing boats","1",[18.6,7.62,23.8],[28,7.8,16],70,"Ten toy boats swing out over an enamel star."],
- loopArcade:["Showground · Pulse Arcade","1",[37.4,7.62,23.8],[29,7.4,27],70,"Twelve cabinets stand back to back under a comet, across from the throwing stalls."],
+ loopClock:["Clockwork Garden · Parade table","1",[-17.5,7.62,39.5],[-27,7.4,30],70,"Children crank a small train round a town, in front of the green portholes."],
+ loopShow:["The Midway · Swing boats","1",[18.6,7.62,23.8],[28,7.8,16],70,"Ten toy boats swing out over an enamel star."],
+ loopArcade:["The Midway · Pulse Arcade","1",[37.4,7.62,23.8],[29,7.4,27],70,"Twelve cabinets stand back to back under a comet, across from the throwing stalls."],
  loopGrin:["Grin Theatre · The house","G",[-30,3.12,62.9],[-29.6,3.4,76],70,"Mab waits inside the smile. One lamp stays on when the house is dark."],
 })
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
@@ -481,7 +483,7 @@ const listen=t=>{if(t-heard<150)return;heard=t
  coaches??=Object.values(ctx.groups).flatMap(g=>g.children.filter(o=>/^express \d car 2$/.test(o.name)))
  const c=coaches.map(o=>o.position).sort((a,b)=>a.distanceTo(cam.position)-b.distanceTo(cam.position))[0]
  if(c)source('train',c.x,c.y+1.5,-c.z)
- sound({camera:{x:cam.position.x,y:cam.position.y,z:-cam.position.z,yaw},level:deck,cut,focus:origin&&{x:origin.x,z:-origin.z},night,t:clock})}
+ sound({camera:{x:cam.position.x,y:cam.position.y,z:-cam.position.z,yaw},level:deck,cut,focus:origin&&{x:origin.x,z:-origin.z},night,hour,t:clock})}
 let prev=performance.now()
 // Everything that moves runs on one clock. ?still holds it at zero for captures and proofs.
 let motion=!location.search.includes('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0

@@ -363,7 +363,7 @@ function chromabyte(F,B){
  }
  S.finish('Chromabyte · cut root and sampler')
  P.finish('Chromabyte · scaled rind, glass and plum foil')
- print.finish('Chromabyte · tricolor crisps')
+ print.finish('Chromabyte · tricolor chips')
 }
 
 // ---- Snack and jam gondola ---------------------------------------------------------------------------------------
@@ -2364,7 +2364,7 @@ function bay2(F,B){
  G.finish('Pantry Row · glass cloche and shelf dividers',true)
  C.finish('Quantum Cookies · C2-r3 three-window cartons')
  P.finish('Pantry Row · labels, foil and crimped canopy')
- S.finish('Pantry Row · slide tins, amber bottles and pulled sweets')
+ S.finish('Pantry Row · slide tins, amber bottles and pulled candy')
  sweetWall(B)
 }
 

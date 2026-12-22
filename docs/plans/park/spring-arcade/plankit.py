@@ -102,6 +102,37 @@ def land(name,level,shape,ceil=None,drop=.6,lid=None,y=None,floor=True):
             lands.append(dict(land=name,level=level,outline=ring(p),holes=[ring_of(h) for h in p.interiors],floor=False,ceil=dict(y=ceil,drop=drop)))
 def ring_of(line):return [[round(x,3),round(z,3)] for x,z in list(line.coords)[:-1]]
 
+def seams(least=1.2):
+    """A thin metal strip wherever the floors of two lands meet and nothing else marks the join: no wall, room front, tower or
+    strip laid by hand. The spring's ring wins every join it is part of; otherwise the quieter of the two lands gives the metal."""
+    from shapely.geometry import Polygon
+    from shapely.ops import linemerge
+    rank=['tide','star','collect','market','cloud','paper','clock','midway','orchard','dig','pipe','yard','crew','under']
+    made=[]
+    for level in '012':
+        floors={}
+        for q in lands:
+            if q['level']==level and q.get('floor',True):floors.setdefault(q['land'],[]).append(Polygon(q['outline'],q['holes']).buffer(0))
+        floors={k:unary_union(v) for k,v in floors.items()}
+        near=lambda b,m:box(b[0],b[1],b[0]+b[2],b[1]+b[3]).buffer(m)
+        marked=unary_union([LineString([*q['path'],*([q['path'][0]] if q.get('closed') else [])]).buffer(.6) for q in borders if q['level']==level]
+            +[LineString([q['a'],q['b']]).buffer(.45) for q in walls if q['level']==level]
+            +[near(q['box'],.05) for q in cores if q['level']==level]+[near(r['b'],.12) for r in rooms.values() if r['level']==level])
+        for a,b in combinations(sorted(floors,key=rank.index),2):
+            first=floors[a].boundary.intersection(floors[b].buffer(.08))            # the other land's own edge counts too, where one floor lies on the other
+            join=unary_union([first,floors[b].boundary.intersection(floors[a].buffer(.08)).difference(first.buffer(.3))]).difference(marked)
+            lines=[g for g in getattr(join,'geoms',[join]) if g.geom_type=='LineString' and g.length>.01]
+            if not lines:continue
+            join=linemerge(lines) if len(lines)>1 else lines[0]
+            for g in getattr(join,'geoms',[join]):
+                g=g.simplify(.02);path=[[round(x,2),round(z,2)] for x,z in g.coords]
+                if g.length<least:continue
+                q=dict(land=a,level=level,path=path,w=.26 if 'crew' in (a,b) else .34)
+                if path[0]==path[-1]:q['path']=path[:-1];q['closed']=True
+                made.append(q)
+    borders.extend(made)
+    return made
+
 # ---- small things -----------------------------------------------------------------------------------------------------
 # Footprint of each kit part, width along its front and depth, for the clearance checks. Taken from the models.
 SIZE=dict(songstone=(.54,.54),bin=(1.55,.66),bin1=(.62,.62),bench=(2.1,.72),perch=(.62,.62),lamp=(.5,.5),planter=(1.7,.75),tree=(1.5,1.5),stall=(2.9,1.6),

@@ -31,7 +31,7 @@ function piece(name){
  const g=new T.Group(),geo=geometry(name);for(const k of ['solid','glow','glass'])if(geo[k]){const m=new T.Mesh(geo[k],KIT[k]);m.userData.shared=true;g.add(m)}
  g.name=name;return g
 }
-/** One of the park's own travellers. walk(seconds, metres a second) moves the legs; pose names are the crowd's. */
+/** One of the park's own travellers. walk(seconds, meters a second) moves the legs; pose names are the crowd's. */
 const LEGS=['stand','carry','look']
 function person(seed,pose='stand',crew){
  const g=new T.Group(),sp=SPECIES[seed%SPECIES.length].key,tint=new T.Color(crew?'#ffffff':TINTS[(seed*5+3)%TINTS.length])
@@ -92,7 +92,7 @@ export class Stage{
    const g=new T.Group(),m=mat('#2f8f86'),q=new T.Mesh(new T.CylinderGeometry(.27,.23,.92,20,1,true),mat('#2f8f86',{side:T.DoubleSide}));q.position.y=.46;g.add(q)
    const rim=new T.Mesh(new T.TorusGeometry(.275,.03,8,24).rotateX(Math.PI/2),mat(CREAM));rim.position.y=.92;g.add(rim)
    const heap=new T.Mesh(new T.SphereGeometry(.25,14,8,0,6.29,0,1.57),mat('#e8dcc4',{roughness:.95,flatShading:true}));g.add(heap);g.heap=heap
-   const sign=plate('Litter',.3,.12,{bg:INK,fg:CREAM});sign.position.set(0,.62,.262);g.add(sign)
+   const sign=plate('Trash',.3,.12,{bg:INK,fg:CREAM});sign.position.set(0,.62,.262);g.add(sign)
    g.position.copy(V(b.x,this.world.levels[b.l],b.z));this.root.add(g);return g
  }
  /** A few words over someone's head. */
@@ -183,6 +183,7 @@ export class Stage{
    this.aside=move?(this.aside||0)+(side-(this.aside||0))*(1-Math.exp(-7*since)):side
    if(c.held){const yw=eye.yaw+(s.me.swing||0)+this.aside;q.position.set(eye.x+Math.sin(yw)*.82,eye.y,-(eye.z+Math.cos(yw)*.82));q.rotation.y=-yw}
    else{q.position.copy(V(c.x,lv[c.l],c.z));q.rotation.y=-c.yaw}
+   q.scale.setScalar(s.options.eye<1.3?.7:1) // a low cart for a low eye: you look over the handle and into the totes
    q.updateMatrixWorld(true);this.fillTotes(s,t,move)
    this.carry(s,eye,t,move)
    this.bench(s,t,move)

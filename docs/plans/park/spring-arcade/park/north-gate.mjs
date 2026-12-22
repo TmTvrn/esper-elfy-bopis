@@ -1,8 +1,9 @@
 // East Gate: the claim desk and its hatch, two staffed tills, two pay posts and the arch out to the Rail.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
 import {hero,lean} from './north-lean.mjs'
-const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',GO='#f0bd55',GO2='#94642a',WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6'
+const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',[GO,GO2]=LANDS.star.metal,WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6'
 const star=(r,k=.42,n=8)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 const parcel=(b,x,y,z,w,h,d,c,ry=0)=>b.at(x,y,z,ry,()=>{b.chamfer(w,h,d,0,h/2,0,{c:[mix(c,'#3a2038',.25),c],r:.012});b.box(w+.004,.03,d*.22,0,h-.012,0,{c:'#ffe9c0'});b.box(.1,.07,.01,w*.18,h*.55,-d/2-.004,{c:'#fff6e0'});b.box(.05,.02,.012,w*.18,h*.6,-d/2-.006,{c:CORAL})})
 const BOX=['#c98a52','#d9a066','#b5734a','#7a5fae','#2f8f94']
@@ -32,7 +33,7 @@ function claim(b){
   parcel(b,.75,1.035,.02,.46,.3,.34,BOX[0],.15);parcel(b,.72,1.335,.02,.3,.2,.24,BOX[3],-.2);parcel(b,.2,1.035,.18,.26,.16,.22,BOX[4],.4)
   b.lathe([[.1,0],[.1,.02],[.07,.08],[.02,.1],[.02,.13],[.001,.13]],-.4,1.035,-.2,{c:[GO2,GO],n:10})})
  // Wall with the hatch: shelves of ready orders glow behind an open roller.
- b.at(30.9,.08,14.97,PI,()=>{
+ b.at(31.05,.08,14.97,PI,()=>{
   b.box(3.1,1.05,.16,0,.52,0,{c:[TE1,TE]});b.box(3.1,2.5,.16,0,3.75,0,{c:[TE,TE1]});for(const s of [-1,1])b.box(.35,1.5,.16,s*1.375,1.8,0,{c:TE})
   b.chamfer(2.7,.1,.5,0,1.06,-.14,{c:[GO2,GO]});b.box(2.4,.1,.1,0,2.5,-.1,{c:GO});for(let i=0;i<5;i++)b.box(2.38,.05,.05,0,2.42-i*.055,-.06,{c:i%2?PLUM2:PLUM})
   b.box(2.4,.04,.05,0,2.08,.1,{c:WARM,glow:true})
@@ -41,9 +42,9 @@ function claim(b){
   // winged star over the hatch
   b.slab(star(.42),.09,0,3.35,-.13,{c:[GO2,GO],bevel:.02});b.slab(star(.24),.06,0,3.35,-.2,{c:WARM,glow:true});for(const s of [-1,1])for(let i=0;i<4;i++)b.slab([[0,-.05],[s*(.95-.16*i),.12-.0*i],[s*(.88-.16*i),-.02],[0,-.14]],.06,s*.36,3.5-.15*i,-.1,{c:[TE3,i%2?GO:TE3]})
   for(const y of [2.72,4.3])b.box(3.1,.07,.22,0,y,-.02,{c:GO});for(let i=0;i<9;i++)b.cyl(.05,.05,-1.3+i*.325,4.5,-.1,{c:WARM,glow:true,n:8,rx:PI/2})
- },[.55,1,1])
+ },[.453,1,1])
  // Beside it, an open way for the crew between the desk and the lift hall.
- b.at(29.4,.08,14.97,PI,()=>{for(const s of [-1,1])b.box(.1,2.5,.24,s*.6,1.25,0,{c:GO,bevel:.02});b.box(1.3,.12,.26,0,2.54,0,{c:GO,bevel:.02});b.box(1.3,2.4,.16,0,3.8,0,{c:[TE,TE1]});b.box(1.1,.025,.04,0,2.46,-.1,{c:WARM,glow:true});b.box(.95,.02,.5,0,.012,0,{c:'#ff9a3a'})})
+ b.at(29.475,.08,14.97,PI,()=>{for(const s of [-1,1])b.box(.1,2.5,.24,s*.8,1.25,0,{c:GO,bevel:.02});b.box(1.7,.12,.26,0,2.54,0,{c:GO,bevel:.02});b.box(1.75,2.4,.16,0,3.8,0,{c:[TE,TE1]});b.box(1.45,.025,.04,0,2.46,-.1,{c:WARM,glow:true});b.box(1.35,.02,.5,0,.012,0,{c:'#ff9a3a'})})
  // Order board above the queue: number, name initial, ready light
  b.at(28.3,3.05,16.9,PI,()=>{b.chamfer(2.3,.62,.1,0,0,0,{c:[PLUM,PLUM2]});b.box(2.2,.52,.02,0,0,-.055,{c:'#17142c'});for(let i=0;i<4;i++){b.box(.34,.06,.01,-.8+i*.54,.13,-.07,{c:WARM,glow:true});b.box(.26,.05,.01,-.84+i*.54,-.02,-.07,{c:i<2?AQ:'#7d62ad',glow:true});b.ball(.045,-.8+i*.54,-.16,-.07,{c:i<2?'#8ee05a':'#ff8a3c',glow:true,detail:0,s:[1,1,.3]})}for(const s of [-1,1])b.bar([[s*1,.3,0],[s*1,2,0]],.018,{c:GO,n:5,smooth:false})})
 }

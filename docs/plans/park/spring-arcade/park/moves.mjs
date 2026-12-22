@@ -4,6 +4,9 @@ import {ctx} from '../model.mjs'
 import {every} from './clock.mjs'
 import {spring} from './moves-spring.mjs'
 import {machines} from './moves-machines.mjs'
+import {work} from './moves-work.mjs'
+import {hosts} from './hosts.mjs'
+import {dusk} from './dusk.mjs'
 import {smallThings} from './moves-small.mjs'
 import {frontActs} from './front-acts.mjs'
 import {lift} from './rig.mjs'
@@ -14,7 +17,10 @@ export function startMoves(){
  trains()
  spring(moves)
  machines(moves)
+ work(moves)
+ hosts()
  smallThings(moves)
+ dusk()
  frontActs()
  return moves
 }

@@ -892,7 +892,7 @@ function shiftChange(){
  }
 
  // 1) CENTRAL JUNCTION HERO COLUMN: bioluminescent cyan specimen/coolant tank,
- //    sculpted jellyfish/fluid core + folded skiff, brass viewport, dials & red handwheel.
+ //    a floating bobbler + folded skiff, brass viewport, dials & red handwheel.
  {
    const {panel,oct,rect,disc,rod,gRod,flange,gem,tube,front,gFront,cyl,face,join,oval}=local(-37.68,27.23,-.93)
    // Rear structural pier armor with crisp cobalt-blue corner ribs & gold trim collars
@@ -961,7 +961,7 @@ function shiftChange(){
      }
      last=row
    }
-   // Sculpted bioluminescent jellyfish / fluid core floating in upper-left of tank
+   // A bobbler floating in upper-left of tank
    {
      const ju=-.54,jh=2.24,jv=.49
      // Faceted glowing dome bell with scalloped skirt
@@ -972,11 +972,10 @@ function shiftChange(){
      for(let i=0;i<8;i++)face([bellMid[i],bellMid[(i+1)%8],bellTop],['#82ffff','#d4ffff','#ffffff'])
      // Radiant pink-gold glowing nucleus under the bell
      gem(ju,jh+.03,jv,.075,'#ff7ce0',1.15)
-     // 4 undulating luminous tendrils trailing down into the vortex
-     for(let k=0;k<4;k++){
-       const a=k*PI/2+.3,tu=ju+.09*cos(a),tv=jv+.06*sin(a)
-       tube([[tu,jh-.04,tv],[tu+.05*sin(k+1),jh-.22,tv+.02],[tu-.04*cos(k),jh-.39,tv-.01],[tu+.03,jh-.52,tv]],.016,k%2?'#88ffff':'#ff9ce8',5)
-     }
+     // three eyes in a row, two mitten paddles: the same bobblers that swim past the portholes
+     for(let k=0;k<3;k++){gem(ju-.075+k*.075,jh+.055,jv+.135,.028,'#fffaf0',1);gem(ju-.07+k*.075,jh+.052,jv+.16,.014,'#1c1826',1)}
+     for(const s of [-1,1])tube([[ju+s*.18,jh-.02,jv],[ju+s*.27,jh-.1,jv+.03],[ju+s*.24,jh-.19,jv+.04]],.035,'#ff9ce8',5)
+     tube([[ju,jh+.18,jv],[ju-.04,jh+.28,jv],[ju+.05,jh+.33,jv]],.018,'#d4ffff',5)
    }
    // Iconic 3D folded magenta origami sailboat riding the cyan vortex (upper-right of tank)
    {

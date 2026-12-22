@@ -598,8 +598,8 @@ The distances below are checked by `verify.py` on every guest floor, measured fr
 
 ### 19.6 The crew’s park
 
-- **Same care, different voice.** Clear, even work light. Colour only where it helps someone find something. A joke on the wall is welcome, a show is not.
-- **The wall tells you which land is above.** Magic Kingdom’s tunnel walls are [colour-coded so staff can find their location](https://en.wikipedia.org/wiki/Disney_utilidor_system). Add a picture and a word, so nobody depends on colour.
+- **Same care, different voice.** Clear, even work light. Color only where it helps someone find something. A joke on the wall is welcome, a show is not.
+- **The wall tells you which land is above.** Magic Kingdom’s tunnel walls are [color-coded so staff can find their location](https://en.wikipedia.org/wiki/Disney_utilidor_system). Add a picture and a word, so nobody depends on color.
 - **Staff doors vanish on one side and speak on the other.** Flush and painted into the scene for guests. For crew: land name, a window, a light when someone is behind it.
 - **Room for the cart.** 0.85 m clear for one, 1.3 m at a lift door, 2.4 m where two pass. A cart never crosses a queue.
 - **Every job has a place to stand,** a lamp and somewhere to put the thing down.
@@ -624,7 +624,7 @@ Each land needs at least the first three. Everything must still read with motion
 - **Lamps do the lighting.** A dark corner needs a lamp with a reason to be there, not brighter paint.
 - **Polished floors double what stands on them,** so put the best glow where people walk toward it.
 - **Day enters through openings only.** Under a slab it is always evening, and that is why the lamps can be warm.
-- **Keep a plain-light switch** so original artwork can be compared in its own colours.
+- **Keep a plain-light switch** so original artwork can be compared in its own colors.
 
 ### 19.9 Lines to add to the worksheet
 

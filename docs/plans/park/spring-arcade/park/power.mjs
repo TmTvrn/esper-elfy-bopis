@@ -7,6 +7,7 @@
 //   setPower(key,value,{from,speed,now})   key: a land and level ('market1'), a land ('market'), a room ('S1') or 'all'.
 //                                          value 1 on, .25 cases only, 0 off. With from:[x,z] the light runs outward
 //                                          from the switch at `speed` metres a second.
+//                                          only:(x,z)=>bool keeps the change to part of the key, for a stage that stays lit.
 //   tickPower(seconds)                     true while something is still changing
 //   powerAt(level,x,z), powerKeys()
 import * as T from 'three'
@@ -53,9 +54,9 @@ export function buildPower(P){
 export const powerKeys=()=>names.map((key,i)=>({key,land:parent[i]})).slice(1)
 const matches=(key,i)=>i&&names[i]!=='spring'&&(key==='all'||names[i]===key||parent[i]===key||(/[a-z]$/.test(key)&&(names[i].replace(/[012B]$/,'')===key||parent[i].replace(/[012B]$/,'')===key)))
 let clock=0,busy=false
-export function setPower(key,value,{from,speed=14,now=false}={}){
+export function setPower(key,value,{from,speed=14,now=false,only}={}){
  const hit=names.map((_,i)=>!!matches(key,i));let n=0
- for(let li=0;li<LEVELS.length;li++)for(let c=0;c<N;c++)if(hit[region[li][c]]){
+ for(let li=0;li<LEVELS.length;li++)for(let c=0;c<N;c++)if(hit[region[li][c]]&&(!only||only(X0+(c%NX)+.5,Z0+Math.floor(c/NX)+.5))){
   n++;goal[li][c]=value
   if(now)level[li][c]=value
   wait[li][c]=from?clock+Math.hypot(X0+(c%NX)+.5-from[0],Z0+Math.floor(c/NX)+.5-from[1])/speed:clock

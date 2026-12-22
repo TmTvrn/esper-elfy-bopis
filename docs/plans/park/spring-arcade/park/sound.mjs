@@ -1,10 +1,12 @@
 // The park's sound (guide §13): a bed for every land, sounds that come from a place, and the job game's cues.
 // Nothing is recorded. Each sound is built from oscillators, noise and envelopes, rendered once into a buffer in an
 // offline context, and then only played back, so the live graph stays small.
+// The hour changes it: brighter and a little quicker in the morning, lower and slower in the last hour, and in the
+// last half hour every land plays the same tune on its own instrument.
 //
 // wire(button, slider)  the Sound button; nothing is made or heard until it is pressed
 // setup({P, spring, count})  the plan, where the spring stands, and count(level,x,z,r) for people walking nearby
-// sound({camera:{x,y,z,yaw}, level, cut, focus, night})  call a few times a second, park metres
+// sound({camera:{x,y,z,yaw}, level, cut, focus, night, hour})  call a few times a second, park metres
 // cue(name)  the job game's sounds     source(id,x,y,z)  move a sound that travels ('train')
 
 const RATE=24000,FADE=.45,CAP=38,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),hyp=Math.hypot,TAU=Math.PI*2
@@ -56,7 +58,7 @@ function tools(o,seed){
 }
 
 // ---- beds. a: the steady layer, b: things that happen. Loop lengths differ so the pair is slow to repeat. ----
-const Q={tide:0,star:0,pipe:0,dig:0,yard:0,market:0,clock:0,collect:0,midway:0,paper:0,cloud:-9,orchard:0,crew:0,under:0,out:0,quiet:-13,stage:-8}
+const Q={tide:0,star:0,pipe:0,dig:0,yard:0,market:0,clock:0,collect:0,midway:0,paper:0,cloud:-9,orchard:0,crew:0,under:0,out:0,quiet:-13,stage:-8,relay:-2,games:-2,choir:-3,opal:-4}
 const BEDS={
  tide:{a:(k,D)=>{k.bed(D,{f:520,g:.2,swell:.5,wave:3,brown:true});k.bed(D,{type:'bandpass',f:900,q:1.4,g:.06,swell:.8,wave:5,phase:2,pan:-.4});k.bed(D,{type:'bandpass',f:1600,q:2,g:.03,swell:.9,wave:4,pan:.5})},
    b:(k,D)=>{k.every(D,.5,1.6,t=>k.tone({t,f:k.r(260,600),f2:k.r(700,1300),d:k.r(.05,.12),g:.09,pan:k.r(-.8,.8)}))
@@ -114,8 +116,34 @@ const BEDS={
    b:(k,D)=>{k.every(D,8,15,t=>{k.noise({t,type:'lowpass',f:200,f2:520,a:2,hold:1,d:2.5,g:.3,pan:-.6});k.tone({t:t+1,f:180,f2:150,type:'triangle',a:1,d:1.6,g:.035,lp:600,pan:.2})});k.every(D,2,5,t=>k.noise({t,f:k.r(1800,3200),q:2,a:.3,d:.6,g:.03,pan:.6}))}},
  quiet:{a:(k,D)=>{k.bed(D,{f:300,g:.12,swell:.25,wave:2,brown:true})},b:(k,D)=>{k.every(D,6,10,t=>k.bell(t,294,.04,2.5,k.r(-.4,.4),[1,2.41]))}},
  stage:{a:(k,D)=>{k.bed(D,{f:180,g:.2,swell:.5,wave:2,brown:true});k.hum(D,43,.06);k.hum(D,43.9,.05)},b:(k,D)=>{k.every(D,4,9,t=>k.tone({t,f:k.r(60,90),f2:45,type:'sawtooth',lp:260,a:.6,d:1.6,g:.09,pan:k.r(-.6,.6)}))}},
+ // four rooms with a sound of their own
+ relay:{a:(k,D)=>{k.bed(D,{f:420,g:.07,brown:true});k.hum(D,120,.02);k.hum(D,180.2,.008)},
+   b:(k,D)=>{k.every(D,1.6,3.2,t=>{const p=k.r(-.7,.7),n=3+(k.rnd()*4|0),base=k.pick([330,392,440]);for(let i=0;i<n;i++){k.noise({t:t+i*.14,f:2400,q:8,a:.001,d:.02,g:.3,pan:p});k.tone({t:t+i*.14+.02,f:base*[1,1.25,1.5,2,2.5,3,4][i],type:'square',d:.08,g:.05,lp:2600,pan:p})}})
+     k.every(D,4,7,t=>{for(let i=0;i<14;i++)k.noise({t:t+i*.06,f:900+i*90,q:10,a:.002,d:.025,g:.18,pan:-.4})})}},
+ games:{a:(k,D)=>{k.bed(D,{f:520,g:.06,swell:.3,wave:2,brown:true});k.chatter(D,{voices:3,g:.05,low:150,high:320,gap:[.5,2]})},
+   b:(k,D)=>{k.every(D,1.2,2.8,t=>{const p=k.r(-.8,.8);let u=t;for(let i=0;i<8;i++){k.noise({t:u,f:k.r(900,2000),q:6,a:.001,d:.03,g:.3*(1-i/10),pan:p});u+=.04+i*.014}})
+     k.every(D,3,5,t=>{for(let i=0;i<12;i++)k.noise({t:t+i*.035,type:'highpass',f:3200,a:.002,d:.02,g:.09,pan:.3})});k.every(D,5,9,t=>[523,659,784,1046].forEach((f,i)=>k.bell(t+i*.1,f,.09,.5,-.3,[1,2.01])))}},
+ choir:{a:(k,D)=>{k.bed(D,{f:600,g:.035,swell:.4,wave:2,brown:true});const C=[[262,330,392],[220,330,440],[294,349,440],[247,330,392]],len=D/C.length
+     C.forEach((c,j)=>c.forEach((f,i)=>{for(const d of[1,1.004])k.tone({t:j*len,f:f*d,type:i?'sine':'triangle',a:1.6,hold:len-1.6,d:1.8,g:.035,pan:(i-1)*.5,lp:1500,vib:[4.6+i*.4,f*.006]})}))},
+   b:(k,D)=>{k.every(D,1.5,3.5,t=>k.bell(t,k.pick([1046,1318,1568,2093]),.055,2.2,k.r(-.8,.8),[1,2.41,4.3]))}},
+ opal:{a:(k,D)=>{k.bed(D,{f:700,g:.05,swell:.3,wave:2,brown:true});const s=[0,4,7,11,12,7,4,2],beat=D/Math.round(D/.36);for(let i=0;i*beat<D-.05;i++)k.bell(i*beat,587*Math.pow(2,s[i%8]/12),.05,.7,i%2?.4:-.4,[1,2,4.1])},
+   b:(k,D)=>{k.every(D,3,6,t=>{const p=k.r(-.6,.6),n=16+(k.rnd()*18|0);for(let i=0;i<n;i++)k.noise({t:t+i*.055,f:1900,q:4,a:.001,d:.022,g:.22,pan:p})})
+     k.every(D,2,4.5,t=>k.noise({t,f:700,f2:3200,q:.9,a:.18,d:.3,g:.14,pan:k.r(-.8,.8)}))}},
  murmur:{a:(k,D)=>k.chatter(D,{voices:9,g:.12,low:120,high:320,gap:[.15,1.1]}),b:(k,D)=>k.chatter(D,{voices:5,g:.1,breath:true})}
 }
+
+// ---- the last half hour: one tune, played together, each land on its own instrument ----
+const TUNE=[0,4,7,4,9,7,4,2, 0,4,7,12,11,7,9,null, 5,9,12,9,7,4,0,4, 2,5,9,7,4,2,0,null]
+const pluck=(k,t,f,type,a,d,g,o={})=>k.tone({t,f,type,a,d,g,...o})
+const VOICE={
+ tide:(k,t,f)=>pluck(k,t,f,'sine',.08,.7,.2,{vib:[5,f*.008]}),star:(k,t,f)=>k.bell(t,f*2,.14,.9,0,[1,2.01]),pipe:(k,t,f)=>pluck(k,t,f/2,'triangle',.03,.6,.24,{lp:900}),
+ dig:(k,t,f)=>{pluck(k,t,f,'sine',.003,.25,.24);k.noise({t,f:f*4,q:9,a:.001,d:.03,g:.12})},yard:(k,t,f)=>pluck(k,t,f/2,'square',.09,.5,.09,{lp:1100}),
+ market:(k,t,f)=>k.bell(t,f,.16,.6,0,[1,2.76]),clock:(k,t,f)=>{k.bell(t,f*2,.1,.25,0,[1,3]);k.noise({t:t+.25,f:2600,q:9,a:.001,d:.02,g:.2})},collect:(k,t,f)=>pluck(k,t,f,'triangle',.004,1.1,.17,{lp:1800}),
+ midway:(k,t,f)=>{pluck(k,t,f,'square',.02,.42,.07,{lp:2000,vib:[6,f*.006]});pluck(k,t,f*2,'triangle',.02,.3,.05)},paper:(k,t,f)=>{pluck(k,t,f*2,'sine',.07,.4,.13);k.noise({t,f:f*2,q:14,a:.05,d:.2,g:.1})},
+ cloud:(k,t,f)=>pluck(k,t,f,'sine',.3,1.1,.17),orchard:(k,t,f)=>pluck(k,t,f,'triangle',.06,.55,.19,{vib:[6,f*.01]}),relay:(k,t,f)=>pluck(k,t,f,'square',.004,.16,.09,{lp:2600}),
+ games:(k,t,f)=>pluck(k,t,f/2,'triangle',.003,.45,.24),choir:(k,t,f)=>{for(const d of[1,1.005])pluck(k,t,f*d,'triangle',.2,.8,.09,{lp:1400,vib:[4.6,f*.007]})},opal:(k,t,f)=>k.bell(t,f*2,.12,.8,0,[1,2,4.1]),
+}
+const tune=name=>(k,D)=>{const play=VOICE[name]||VOICE.tide,step=D/TUNE.length;TUNE.forEach((n,i)=>{if(n===null)return;play(k,i*step,392*Math.pow(2,n/12));if(i%8===0)k.tone({t:i*step,f:196*Math.pow(2,n/12),a:.3,d:3,g:.07})})}
 
 // ---- short sounds: [seconds, recipe] ----
 const SHOTS={
@@ -171,6 +199,8 @@ const SHOTS={
  march:[4,k=>{for(let i=0;i<8;i++){const t=i*.5;k.tone({t,f:96,f2:58,d:.18,g:i%2?.22:.4});k.noise({t:t+.25,f:1800,q:1.2,d:.07,g:.14});if(i%4===3)k.noise({t:t+.375,f:1800,q:1.2,d:.06,g:.1})}
   ;[523,659,784,659,880,784,659,587,523,659,784,1046,880,784,587,659].forEach((f,i)=>k.tone({t:i*.25,f,type:'triangle',a:.015,hold:.1,d:.12,g:.13,vib:[6,4]}))},true],
  strike:[3.4,k=>{k.bell(0,523,.34,3.2,0,[1,2.76,5.4]);k.noise({type:'highpass',f:3000,d:.04,g:.2})}],
+ // four rising notes, one for each wind-up toy that passes a marble on (chime.mjs)
+ ...Object.fromEntries([587,659,784,1047].map((f,i)=>['step'+(i+1),[1.3,k=>{k.bell(0,f,.22,1.1,0,[1,2.76,5.4]);k.noise({t:.02,f:900+i*150,q:6,d:.05,g:.2})}]])),
  marble:[1.8,k=>{let u=0;for(let i=0;i<30;i++){k.noise({t:u,f:400+i*16,q:9,d:.04,g:.34});u+=.055-i*.0008}}],
  growl:[2.6,k=>{for(const [f,g] of [[52,.3],[55.5,.25]])k.tone({f:f*1.3,f2:f*.8,type:'sawtooth',a:.5,hold:.7,d:1,g,lp:340,vib:[11,7]});k.noise({type:'lowpass',f:500,f2:180,a:.6,hold:.5,d:1.1,g:.3});for(let i=0;i<12;i++)k.noise({t:.5+i*.1,f:300,q:4,d:.05,g:.18})}],
  till:[.3,k=>{k.tone({f:2100,d:.06,g:.16});k.tone({t:.09,f:2100,d:.09,g:.14})}],
@@ -182,10 +212,10 @@ const STEPS={stone:[900,2,.05,.5,2600],wood:[420,5,.07,.6,0],metal:[1500,9,.11,.
 for(const [m,[f,q,d,g,ring]] of Object.entries(STEPS))SHOTS['step_'+m]=[.3,k=>{k.noise({f,q,a:.004,d,g});k.tone({f:110,f2:70,d:.06,g:.22});if(ring)m==='metal'?k.bell(.005,ring*.4,.05,.14,0,[1,2.7]):k.noise({t:.03,type:'highpass',f:ring,a:.01,d:d*.9,g:g*.25})}]
 export const CUES=['scan','wrong','picked','tote','bell','order','late','done','bin','mop','wind','shell','burst','tide','turned','tap_thud','tap_pour','tap_foam','tap_slide','tap_chime','tap_stroke','tap_song','tap_paper','tap_rustle','tap_hop','tap_sit','tap_capsule','tap_click']
 export const BED_NAMES=Object.keys(BEDS).filter(n=>n!=='murmur')
-const FLOOR_OF={tide:'stone',star:'stone',pipe:'metal',dig:'gravel',yard:'metal',market:'stone',clock:'wood',collect:'stone',midway:'wood',paper:'wood',cloud:'soft',orchard:'gravel',crew:'rubber',under:'rubber',out:'gravel',quiet:'soft',stage:'soft'}
+const FLOOR_OF={tide:'stone',star:'stone',pipe:'metal',dig:'gravel',yard:'metal',market:'stone',clock:'wood',collect:'stone',midway:'wood',paper:'wood',relay:'wood',games:'wood',choir:'soft',opal:'soft',cloud:'soft',orchard:'gravel',crew:'rubber',under:'rubber',out:'gravel',quiet:'soft',stage:'soft'}
 // which sound each room has; rooms not listed take their plan colour (CREW, WORK ...), else the street around them
-const ROOM={S1:'star',S1F:'collect',HELP:'star',S3:'pipe',S7:'tide',S2:'paper',S4:'collect',S5:'dig',SD:'dig',G1:'midway',GX:'midway',R1:'yard',R2:'yard',R3:'yard',S6:'orchard',S8:'yard',L1:'stage',
- L4:'market',DIN:'market',L2:'quiet',L3:'clock',L5:'paper',L6:'collect',SHOW:'midway',REST1:'quiet',REST:'quiet',HUSH:'quiet',A3S:'paper',A3:'cloud',A2:'tide',A1:'star',A4:'orchard'}
+const ROOM={S1:'star',S1F:'collect',HELP:'star',S3:'pipe',S7:'tide',S2:'paper',S4:'collect',S5:'dig',SD:'dig',G1:'relay',GX:'games',R1:'yard',R2:'yard',R3:'yard',S6:'orchard',S8:'yard',L1:'stage',
+ L4:'market',DIN:'market',L2:'quiet',L3:'clock',L5:'paper',L6:'collect',SHOW:'midway',REST1:'quiet',REST:'quiet',HUSH:'quiet',A3S:'paper',A3:'cloud',A2:'choir',A1:'opal',A4:'orchard'}
 
 // ---- loudness: K-weighted, gated mean in dB, the measure the lands are matched by ----
 function biquad(type,f,q,gain,fs){const A=Math.pow(10,gain/40),w=TAU*f/fs,c=Math.cos(w),al=Math.sin(w)/(2*q),s=2*Math.sqrt(A)*al
@@ -225,8 +255,8 @@ function level(buf,target,peak){
 const TARGET=-24
 export function bedBuffers(name){
  let p=cache.get('bed:'+name)
- if(!p){const B=BEDS[name],t=TARGET+(Q[name]||0),s=hash(name)
-   p=Promise.all([loop(name==='midway'?11:13,B.a,s,true),loop(name==='midway'?28.8:29,B.b,s+1,false)])
+ if(!p){const last=name.startsWith('last_'),B=BEDS[name],t=TARGET+(Q[last?name.slice(5):name]||0),s=hash(name)
+   p=last?loop(16,tune(name.slice(5)),s,false).then(a=>[level(a,t-1,.45)]):Promise.all([loop(name==='midway'?11:13,B.a,s,true),loop(name==='midway'?28.8:29,B.b,s+1,false)])
      .then(([a,b])=>[level(a,t-2.6,.42),level(b,t-3.4,.42)])
    cache.set('bed:'+name,p)}
  return p
@@ -283,7 +313,8 @@ function headcount(x,z,lv){
 
 // ---- playing ----
 export function engine(ac,dest=ac.destination){
- const master=ac.createGain();master.gain.value=1;master.connect(dest)
+ const master=ac.createGain();master.gain.value=1
+ const tone=ac.createBiquadFilter();tone.type='highshelf';tone.frequency.value=1500;master.connect(tone);tone.connect(dest)
  const beds=new Map(),moving={},pos={},due={},rnd=rand(5)
  let live=1,last=null,walked=0,foot=0,dead=false
  const aim=(p,v,snap)=>{if(snap){p.cancelScheduledValues(0);p.setValueAtTime(v,ac.currentTime)}else p.setTargetAtTime(v,ac.currentTime,FADE)}
@@ -294,7 +325,7 @@ export function engine(ac,dest=ac.destination){
    let b=beds.get(name)
    if(!b){if(!target||live+3>CAP)return
      b={g:gainNode(),src:[],quiet:0};b.g.connect(master);beds.set(name,b)
-     b.ready=bedBuffers(name).then(bufs=>{if(dead||beds.get(name)!==b)return;b.src=bufs.map(x=>start(x,b.g,{loop:true,offset:snap?0:rnd()*x.duration}))})}
+     b.ready=bedBuffers(name).then(bufs=>{if(dead||beds.get(name)!==b)return;b.src=bufs.map(x=>start(x,b.g,{loop:true,offset:snap?0:name.startsWith('last_')?ac.currentTime%x.duration:rnd()*x.duration}))})}
    aim(b.g.gain,target,snap)
    if(!target){if(!b.quiet)b.quiet=ac.currentTime+FADE*7;else if(ac.currentTime>b.quiet){for(const s of b.src){s.stop();s.disconnect();live--}b.g.disconnect();live--;beds.delete(name)}}else b.quiet=0
  }
@@ -314,14 +345,21 @@ export function engine(ac,dest=ac.destination){
    aim(m.g.gain,gain<.004?0:gain,snap);aim(m.p.pan,clamp(pan,-1,1),snap)
    if(gain<.004){if(!m.quiet)m.quiet=ac.currentTime+FADE*7;else if(ac.currentTime>m.quiet){if(m.s){m.s.stop();m.s.disconnect();live--}m.g.disconnect();m.p.disconnect();live-=2;delete moving[id]}}else m.quiet=0
  }
- function update({camera,level:lv='0',cut=false,focus,night=false}={},snap=false){
+ function update({camera,level:lv='0',cut=false,focus,night=false,hour=night?22:14.5}={},snap=false){
    if(dead||!camera)return
    const over=cut||lv==='all',x=over?focus?.x??camera.x:camera.x,z=over?focus?.z??camera.z:camera.z,y=camera.y,now=ac.currentTime
    lv=String(lv)
    // from far above only the mountain is heard, softly
    const w=lv==='all'?{out:1}:mix(x,z,lv),all=over?.4:1
-   for(const name of new Set([...Object.keys(w),...beds.keys()]))if(name!=='murmur'){
-     const b=bed(name,(w[name]||0)*all*(night&&(name==='midway'||name==='market'||name==='collect')?.65:1),snap)
+   // the hour: morning quicker and brighter, the last hour slower and softer, then the tune they all share
+   const when=hour>=21.75||hour<5?'last':hour>=18.8?'late':hour<11.5?'morning':'day',[pace,shine]={morning:[1.09,3.5],day:[1,0],late:[.86,-6],last:[.8,-4]}[when]
+   aim(tone.gain,shine,snap)
+   const want=Object.entries(w);if(when==='last')for(const [k,v] of Object.entries(w))want.push(['last_'+k,v])
+   const share=Object.fromEntries(want)
+   for(const name of new Set([...Object.keys(share),...beds.keys()]))if(name!=='murmur'){
+     const own=!name.startsWith('last_')
+     const b=bed(name,(share[name]||0)*all*(night&&(name==='midway'||name==='market'||name==='collect')?.65:1)*(own&&when==='last'?.3:1),snap)
+     if(own)for(const s of beds.get(name)?.src.slice(1)||[])aim(s.playbackRate,pace,snap)
      if(name==='under')for(const s of beds.get(name)?.src.slice(0,1)||[])aim(s.playbackRate,KEYS[corridor(x,z)],snap)
    }
    const people=over||lv==='all'?0:headcount(x,z,lv)
@@ -338,7 +376,7 @@ export function engine(ac,dest=ac.destination){
    // things that happen now and then, only when near enough to be heard
    const often=(id,p,reach,gap,fn)=>{const [g,pan]=hear(p,reach);if(g<.004){delete due[id];return}
      due[id]??=now+rnd()*gap*.5;if(now>=due[id]){due[id]=now+gap*(.7+rnd()*.6);fn(g,pan)}}
-   often('clock',plan.clock,26,14,(g,p)=>{shot('strike',g*.9,p);shot('marble',g*.7,p,.5)})
+   // the Clock Garden's strike is rung by chime.mjs, together with its marbles
    often('growl',plan.grin,24,11,(g,p)=>shot('growl',g*1.1,p))
    often('till',plan.till,17,2.6,(g,p)=>shot('till',g*.7,p+(rnd()-.5)*.4,0,.92+rnd()*.16))
    for(const [id,[reach,gap,loud]] of Object.entries(SPOTS))often(id,pos[id],reach,gap,(g,p)=>shot(id,g*loud,p,0,.94+rnd()*.12))

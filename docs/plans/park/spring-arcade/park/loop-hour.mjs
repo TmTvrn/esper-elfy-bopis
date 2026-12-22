@@ -3,8 +3,10 @@
 // of records in the Listening Room, and the Grin's stage smile, which grows a lower jaw and opens its six eyes one by one.
 import * as T from 'three'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,mover,flock,act,clock,TOP} from './loop-one.mjs'
-const BR='#e3a94e',BR2='#8f5a2a',DEEP='#173f39',MID='#2f7a68',LEAF='#5fb88c',NIGHT='#1a2358',NIGHT2='#4656b8',WARM='#ffd98a',CREAM='#fff0c8',ROSE='#ff7fa8',TEAL='#66f0df',WINE='#8f2742'
+import {chime,CHIME,chimes,strike as ring} from './chime.mjs'
+import {ctx} from '../model.mjs'
+import {hero,mover,flock,act,clock,TOP,BR,BR2,metal} from './loop-one.mjs'
+const DEEP='#173f39',MID='#2f7a68',LEAF='#5fb88c',NIGHT='#1a2358',NIGHT2='#4656b8',WARM='#ffd98a',CREAM='#fff0c8',ROSE='#ff7fa8',TEAL='#66f0df',WINE='#8f2742'
 const JACK=['#ff8a5c','#62d8c0','#a48bff','#ffd15a','#ff7fa8']
 const ease=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
 // ---- the Strike
@@ -55,28 +57,44 @@ function lamps(b){
  b.bar([[-18.25,TOP,37.95],[-18.25,TOP+1.6,37.95],[-18.0,TOP+1.95,37.9],[-17.6,TOP+1.92,37.9]],.028,{c:BR2,n:6,seg:14});b.bar([[-18.25,TOP+1.45,37.95],[-18.15,TOP+1.75,37.7],[-18.05,TOP+1.72,37.5]],.022,{c:BR2,n:5,seg:9});b.cyl(.13,.04,-18.25,TOP+.02,37.95,{c:BR2,n:10})
  for(const [x,y,z,r] of [[-17.55,1.7,37.9,.24],[-18.05,1.52,37.45,.17]]){b.lathe([[r,0],[r*.55,.14],[.04,.24]],x,TOP+y,z,{n:10,c:[MID,LEAF]});b.cyl(r*.86,.03,x,TOP+y+.01,z,{c:CREAM,glow:true,n:10})}
 }
-// ---- the tree of records
+// ---- the chime tree: shells and bells
 const TX=-13,TZ=66.4
-const disc=(b,c)=>{b.cyl(.66,.035,0,0,0,{c:[mix(c,'#3a1a50',.55),mix(c,'#ffffff',.1)],n:26});for(const r of [.6,.46,.34])b.ring(r,.008,0,0,0,{c:mix(c,'#ffffff',.55),glow:true,rx:PI/2,n:20,m:3,s:[1,1,3]});b.cyl(.2,.05,0,0,0,{c,n:14});b.box(.09,.052,.2,.09,0,0,{c:CREAM})}
+// Five hang one above the other: ribbed shells and wide-mouthed bells by turns.
+const disc=(b,c,i)=>{
+ if(i%2){b.lathe([[.4,-.07],[.33,-.04],[.23,.03],[.17,.07],[.04,.1]],0,0,0,{n:16,c:[mix(c,'#ffffff',.15),c]});b.ring(.4,.018,0,-.07,0,{c:CREAM,glow:true,rx:PI/2,n:20,m:4});b.ball(.07,0,-.09,0,{c:CREAM,glow:true,detail:0});return}
+ b.lathe([[.52,-.03],[.45,.02],[.3,.06],[.12,.09],[0,.1]],0,0,0,{n:11,c:[mix(c,'#ffffff',.35),mix(c,'#3a1a50',.25)]})
+ for(let k=0;k<11;k++){const a=k*tau/11;b.bar([[0,.105,0],[.3*cos(a),.07,.3*sin(a)],[.54*cos(a),-.025,.54*sin(a)]],.022,{c:CREAM,n:4,seg:4})}
+ b.ball(.08,0,.11,0,{c,detail:1})}
 function tree(b){
  b.lathe([[.5,.3],[.42,.2],[.12,.1],[.05,0]],TX,TOP+3.6,TZ,{n:14,c:[BR,BR2]});b.bar([[TX,TOP+2.2,TZ],[TX,TOP+3.8,TZ]],.03,{c:BR,n:7});b.lathe([[.02,-.2],[.12,-.1],[.34,0],[.34,.05],[.05,.06]],TX,TOP+2.24,TZ,{n:14,c:[BR2,BR]});b.ball(.08,TX,TOP+2.03,TZ,{c:TEAL,glow:true})
  b.bar([[TX+.86,TOP+3.75,TZ],[TX+.86,TOP+2.5,TZ],[TX+.7,TOP+2.42,TZ-.1],[TX+.36,TOP+2.4,TZ-.24]],.024,{c:BR,n:5,seg:16});b.box(.12,.07,.1,TX+.36,TOP+2.4,TZ-.24,{c:WINE,bevel:.015})
 }
-export function loopHour(){
+export function loopHour(){metal('clock');
+ chimes()
+ // E at the chime post: a brass handle on a cord shows where to pull, and it swings after a pull
+ const bell=mover('Clock Garden · pull','props1',[CHIME[0]+.42,TOP+1.62,CHIME[1]],b=>{b.bar([[0,0,0],[0,-.42,0]],.012,{c:CREAM,n:4});b.lathe([[.01,-.62],[.05,-.6],[.055,-.52],[.02,-.43],[.03,-.41]],0,0,0,{n:7,c:[WINE,ROSE]});b.ring(.05,.012,0,0,0,{c:BR,n:8,m:4})},(o,t)=>{const u=chime.at<0?9:t-chime.at;o.position.y=TOP+1.62-.12*Math.max(0,1-u*2.2);o.rotation.z=.3*Math.exp(-u*.9)*sin(u*6)})
+ ;(ctx.touchables??=[]).push({name:'Chime post',verb:'Strike the note',level:'1',x:CHIME[0]+.2,y:TOP,z:CHIME[1],r:.45,h:2,mesh:{parent:ctx.group('props1')},act:()=>ring()?{title:'Chime post',text:'One note. Three marbles go to carry it up the shelf.'}:{title:'Chime post',text:'Let the marbles come home first.'}})
  hero('Loop · the Strike and its row','props1',b=>{strike(b);marbles(b);lamps(b);tree(b)})
  const A=()=>act(SX,SZ,14),H=()=>clock(SX,SZ,14)
  // hands: a full turn of the long hand is one hour of the spring, four minutes long
  for(const [w,l,k] of [[.05,.5,1],[.07,.34,12]])mover('The Strike · hands','props1',[SX,TOP+4.7,SZ-.26-.012*k/6],b=>b.slab([[-w,-.08],[w,-.08],[w*.8,l*.6],[0,l],[-w*.8,l*.6]],.02,0,0,0,{c:'#3a1a10'}),(o,t)=>{o.rotation.z=-(t-45)/240/k*tau})
  JACK.forEach((c,i)=>mover('The Strike · jacks','props1',[SX,TOP+3.09,SZ-.42],b=>jack(b,c,i),(o,t)=>{const h=H(),u=(i/5+.1+(h<0?0:ease(1,12.5,h)))%1;o.visible=u<.66;o.position.x=SX-1.6+3.2*Math.min(u/.62,1);const k=A();o.position.y=TOP+3.09+.05*k*Math.abs(sin(t*6+i));o.rotation.y=.25*sin(t*.7+i)*(1-k)+k*.5*sin(t*3+i)}))
  for(const s of [-1,1])mover('The Strike · hammers','props1',[SX+s*1.9,TOP+4.62,SZ-.4],b=>{b.bar([[0,0,0],[0,.36,0]],.016,{c:BR2,n:4});b.cyl(.05,.16,0,.36,0,{c:WINE,n:8,rz:PI/2});b.ball(.03,0,0,0,{c:BR})},(o,t)=>{const h=H(),u=((h<0?0:h)*1.1+(s>0?.5:0))%1;o.rotation.z=s*(h<0||h>11?-.15:-.35+.75*Math.exp(-u*5))})
- flock('Marble run · marbles','props1',9,b=>b.ball(.055,0,0,0,{c:['#ff8f5a',CREAM],detail:1}),(o,t,i)=>{const u=((t*.06+i/9)*(1)+act(SX,SZ,14)*.0)%1,q=u<.22?null:(u-.22)/.78,e=q===null?0:q*140,k=Math.min(139,Math.floor(e)),f=e-k;if(q===null)o.position.set(-15,TOP+.2+3.2*u/.22,-41.5);else{const a=RUNP[k],c=RUNP[k+1];o.position.set(a[0]+(c[0]-a[0])*f,a[1]+(c[1]-a[1])*f+.03,-(a[2]+(c[2]-a[2])*f))}o.rotation.z=t*5})
+ // nine marbles wait in the glass tube; the strike of the chime post lets them go one by one, and the lift brings them back
+ flock('Marble run · marbles','props1',9,b=>b.ball(.055,0,0,0,{c:['#ff8f5a',CREAM],detail:1}),(o,t,i)=>{
+  const s=chime.at<0?-1:t-chime.at-1-i*.55,rest=TOP+3.34-.13*i,run=9.5,q=Math.min(1,s/run),e=q*q*(3-2*q)*.35+q*.65
+  if(s<0||s>=run+10)o.position.set(-15,rest,-41.5)
+  else if(s<run){const k=Math.min(139,Math.floor(e*140)),f=e*140-k,a=RUNP[k],c=RUNP[k+1];o.position.set(a[0]+(c[0]-a[0])*f,a[1]+(c[1]-a[1])*f+.03,-(a[2]+(c[2]-a[2])*f))}
+  else if(s<run+4)o.position.set(-25.2+.2*cos(i*2.4),TOP+.86,-41.35+.2*sin(i*2.4))
+  else{const u=(s-run-4)/6;o.position.set(-15,TOP+.2+(rest-TOP-.2)*u,-41.5)}
+  o.rotation.z=t*5})
  // records: four wait on the spindle, the lowest comes down and plays
- for(let i=0;i<5;i++)mover('Listening Room · records','props1',[TX,TOP+3.4-.15*i,TZ],b=>disc(b,JACK[i]),(o,t)=>{const h=clock(TX,TZ,14),k=h<0?0:ease(.2,1.1,h)*(1-ease(12.2,13.8,h));o.rotation.y=-t*(i===4?.25:.12)-(i===4&&h>0?ease(.8,13,h)*tau*7:0);if(i===4)o.position.y=TOP+2.8-.5*k})
+ for(let i=0;i<5;i++)mover('Listening Room · records','props1',[TX,TOP+3.4-.15*i,TZ],b=>disc(b,JACK[i],i),(o,t)=>{const h=clock(TX,TZ,14),k=h<0?0:ease(.2,1.1,h)*(1-ease(12.2,13.8,h));o.rotation.y=-t*(i===4?.25:.12)-(i===4&&h>0?ease(.8,13,h)*tau*7:0);if(i===4)o.position.y=TOP+2.8-.5*k})
  flock('Listening Room · rings','props1',3,b=>b.ring(.7,.012,0,0,0,{c:TEAL,glow:true,rx:PI/2,n:36,m:3}),(o,t,i)=>{const h=clock(TX,TZ,14),u=(h/2.4+i/3)%1;o.visible=h>1.2&&h<12.4;o.position.set(TX,TOP+2.34+.4*u,-TZ);o.scale.setScalar(.9+2.6*u)})
  grin()
 }
 // ---- the Grin
-function grin(){
+function grin(){metal('midway');
  const CX=-28.55,z=74.86,h=()=>clock(CX,72,15)
  // six eyes light in turn, blink together, and go out in turn
  const E=[[3.92,5.03],[4.96,3.71],[5.65,2.26]].flatMap(([x,y])=>[[CX-x,1.5+y],[CX+x,1.5+y]])

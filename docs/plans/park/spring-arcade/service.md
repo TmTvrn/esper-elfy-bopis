@@ -98,13 +98,14 @@ Run `python3 -B simulation.py` here against [layout.json](layout.json) to regene
 
 ### Prepacked curbside
 
-| Spacing / minimum dwell / crew | Cars | Holding peak | Bay to pull | Arrival to handoff |
+| Spacing / minimum dwell / crew / bays | Cars | Holding peak | Bay to pull | Arrival to handoff |
 | --- | --- | --- | --- | --- |
-| 150 / 300 / 3 | 24 | 0 | 0/0/0 | 123/123/123 |
-| 0 / 300 / 4 | 8 | 0 | 76/153/153 | 200/276/276 |
-| 50 / 300 / 3 | 72 | 0 | 34/66/69 | 158/189/192 |
-| 50 / 300 / 4 | 72 | 0 | 0/0/0 | 123/123/123 |
-| 50 / 480 / 4 | 72 | 12 | 0/0/0 | 443/763/763 |
+| 150 / 300 / 3 / 8 | 24 | 0 | 0/0/0 | 123/123/123 |
+| 0 / 300 / 4 / 8 | 8 | 0 | 76/153/153 | 200/276/276 |
+| 50 / 300 / 3 / 8 | 72 | 0 | 34/66/69 | 158/189/192 |
+| 50 / 300 / 4 / 8 | 72 | 0 | 0/0/0 | 123/123/123 |
+| 50 / 480 / 4 / 8 | 72 | 12 | 0/0/0 | 443/763/763 |
+| 50 / 480 / 4 / 12 | 72 | 0 | 0/0/0 | 123/123/123 |
 
 ### Cargo interlock with late trains
 

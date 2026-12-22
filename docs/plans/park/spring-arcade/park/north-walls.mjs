@@ -1,4 +1,5 @@
 // Room sides of the kit walls: the kit dresses only the street face, so each shop here gets its own inner skin.
+import {LANDS} from './lands.mjs'
 import {mix,PI} from './kit.mjs'
 import {lining} from './land-loop.mjs'
 import {hero} from './north-lean.mjs'
@@ -11,7 +12,7 @@ export function linings(){
   lining(b,[-4,86.3],[4.8,86.3],4.9,['#2a0f3d','#6c1f7d','#5ff0e0'],.08)
   // the back door of Game Night leaves a gap 1.3 m wide to the passage by the freight lift
   lining(b,[4.75,86.3],[4.75,85.78],4.9,['#2a0f3d','#6c1f7d','#5ff0e0'],.08);lining(b,[4.75,84.2],[4.75,78.2],4.9,['#2a0f3d','#6c1f7d','#5ff0e0'],.08)
-  b.box(.3,2.5,1.58,4.8,3.7,84.99,{c:['#2a0f3d','#6c1f7d']});for(const z of [84.2,85.78])b.box(.42,2.5,.12,4.86,1.3,z,{c:['#94642a','#f0bd55'],bevel:.02});b.box(.42,.14,1.72,4.86,2.5,84.99,{c:['#94642a','#f0bd55'],bevel:.02});b.box(.04,.05,1.1,5.09,2.62,84.99,{c:'#ffe39a',glow:true})
+  b.box(.3,2.5,1.58,4.8,3.7,84.99,{c:['#2a0f3d','#6c1f7d']});for(const z of [84.2,85.78])b.box(.42,2.5,.12,4.86,1.3,z,{c:[LANDS.midway.metal[1],LANDS.midway.metal[0]],bevel:.02});b.box(.42,.14,1.72,4.86,2.5,84.99,{c:[LANDS.midway.metal[1],LANDS.midway.metal[0]],bevel:.02});b.box(.04,.05,1.1,5.09,2.62,84.99,{c:'#ffe39a',glow:true})
   lining(b,[-19.95,82],[-19.95,86.3],5.2,['#23326a','#3a55a8','#ff8a2e'],.08)
   lining(b,[-20,86.3],[-4,86.3],5.2,['#23326a','#3a55a8','#ff8a2e'],.08)
   // Ink Arcade east side, shared with Skiff Works
@@ -20,7 +21,7 @@ export function linings(){
  hero('Seed Court · planter wall','shell0',planter)
  // The twin husk boards name today's places, one list for each way you walk.
  ctx.group('signs0')
- for(const [ang,list] of [[0,[['↑','Switchyard'],['↑','Understone'],['↑','Diggings'],['↗','Ink Arcade'],['←','Tide Court']]],[PI,[['↗','Tide Court'],['↑','Front doors'],['←','Tumble Grove'],['←','East Gate'],['↓','Switchyard']]]]){
+ for(const [ang,list] of [[0,[['↑','Switchyard'],['↑','Understone'],['↑','Diggings'],['↗','Ink Arcade'],['←','Tide Court']]],[PI,[['↗','Tide Court'],['↑','Front doors'],['←','Tumble Yard'],['←','East Gate'],['↓','Switchyard']]]]){
   const s=ang?-1:1,z=46.2-s*.155
   ctx.sign(ang?'To the spring':'To the Yard',4.2,3.92,z,2.1,.44,'#2c1848',ang,'#ffd98a')
   list.forEach(([a,t],i)=>{ctx.sign(a+'  '+t,4.2,3.47-i*.3,z,2.0,.23,'#ffe2b0',ang,'#3a1a4a')})

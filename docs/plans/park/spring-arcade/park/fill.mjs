@@ -8,7 +8,7 @@ import {ctx,V} from '../model.mjs'
 import DATA from './fill.json'
 import atlasUrl from './fill-atlas.webp?inline'
 import SKIP from './fill-skip.json'
-import {packGeometry,SHAPES,ROUND,STACKS,HANGS} from './packs.mjs'
+import {packGeometry,SHAPES,ROUND,STACKS,HANGS,FIGURED,FIGS} from './packs.mjs'
 import {assign} from './relocate.mjs'
 import {drawFixtures} from './pantry.mjs'
 import {MINIS} from './minis.bin.mjs'
@@ -30,6 +30,9 @@ const byId=new Map(), byProduct=new Map(), facings=new Map()
 let shared, geo
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const roll=s=>(hash(s)%100003)/100003
+// One figure shape to a product line, dealt round in the order of the makers' names.
+const LINES=[...new Set(Object.values(P).filter(p=>FIGURED.has(p.shape)).map(p=>p.maker))].sort()
+const form=(key,shape)=>FIGURED.has(shape)?shape+'~'+LINES.indexOf(P[key].maker)%FIGS:shape
 const pools={}
 for(const [k,p] of Object.entries(P))if(p.shape!=='card')(pools[p.dept]??=[]).push(k)
 
@@ -104,7 +107,9 @@ export function dress(run){
   })
   if(tag==='L5/I'&&decks.includes(1.15))parade(run,1.15)
   blocks.forEach((bk,bi)=>{
-    const [dm,xm,key,n,deepest,wm,hm,dmm]=bk
+    const [dm,xm,key,n,deepest,wm,hm,dmm,face=0]=bk
+    // an island's rows may be for one side only: 1 the pick face, 2 the back
+    const use=sides.filter(m=>!face||m===(face===2))
     const y=dm/1000,prod=P[key],shape=prod.shape
     const w=wm/1000,h=Math.min(hm/1000,top(y)-y),room=vmax-.022
     let d=Math.min(dmm/1000,room)
@@ -117,7 +122,7 @@ export function dress(run){
     if(n>=3)pick.push({tag,bi,score:roll(tag+':'+bi+':spot')})
     for(let i=0;i<n;i++){
       const u=left+i*(w+.015)+w/2
-      for(const mirror of sides){
+      for(const mirror of use){
         const vf=v=>mirror?depth-v:v, o={block:bi,slot:i,mirror,deck:y,turn:mirror?Math.PI:0}
         for(let s=0;s<stack;s++){
           const id=tag+':'+bi+':'+i+':'+s+(mirror?'m':''), r=roll(id)
@@ -133,7 +138,7 @@ export function dress(run){
       }
       if(fam==='cubby'&&i===0)part(left-.012,(y+top(y))/2,depth/2,.014,top(y)-y,depth-.1,C.board)
     }
-    for(const m of sides)ticket(xm/1000,y,m,hash(key))
+    for(const m of use)ticket(xm/1000,y,m,hash(key))
   })
 }
 // The figures the Pond Pals sets hold, stood out as display copies along the gondola's bare top deck, far side.
@@ -295,7 +300,7 @@ function build(){
   const live=queue.filter(q=>!q.hit)
   alive(live)
   for(const q of queue)if(q.hit&&q.hit!=='empty'&&!q.ghost){fillStats.clipped++;const r=fillStats.byRun[q.run]??={};r[q.hit]=(r[q.hit]||0)+1}
-  shared=material();geo=Object.fromEntries([...[...SHAPES,'brick'].map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
+  shared=material();geo=Object.fromEntries([...[...SHAPES,'brick'].flatMap(s=>FIGURED.has(s)?Array.from({length:FIGS},(_,v)=>s+'~'+v):[s]).map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
   for(const l of [...new Set(live.map(q=>q.level))])meshes[l]=batch(live.filter(q=>q.level===l),l)
   fillStats.light=buildLight(moveQuads)
   queue.length=0
@@ -371,7 +376,7 @@ export function hold(product){
   let size
   if(r){const s=new T.Vector3();r.mesh.getMatrixAt(r.inst,M).decompose(new T.Vector3(),new T.Quaternion(),s);size=s}
   else size=new T.Vector3(p.w/1000,p.h/1000,p.d/1000)
-  const geo=packGeometry(p.shape),mesh=new T.BatchedMesh(1,geo.attributes.position.count,0,shared),i=mesh.addInstance(mesh.addGeometry(geo))
+  const geo=packGeometry(form(key,p.shape)),mesh=new T.BatchedMesh(1,geo.attributes.position.count,0,shared),i=mesh.addInstance(mesh.addGeometry(geo))
   geo.dispose()
   mesh.setMatrixAt(i,M.makeScale(size.x,size.y,size.z))
   const col=new T.Color(p.col[0]);mesh.setColorAt(i,new T.Vector4(col.r,col.g,col.b,p.cell))
@@ -389,9 +394,9 @@ function batch(list,l){
   let tris=0
   const lod=[]
   for(const q of list){
-    const id=mesh.addInstance(ids[q.shape]),p=P[q.product]
+    const shape=form(q.product,q.shape),id=mesh.addInstance(ids[shape]),p=P[q.product]
     mesh.setMatrixAt(id,matrixOf(q))
-    lod.push({id,geo:ids[q.shape],tris:geo[q.shape].attributes.position.count/3,near:true,at:V(q.x,q.y+q.h/2,q.z)})
+    lod.push({id,geo:ids[shape],tris:geo[shape].attributes.position.count/3,near:true,at:V(q.x,q.y+q.h/2,q.z)})
     col.set(p.col[0]);mesh.setColorAt(id,c4.set(col.r,col.g,col.b,p.cell))
     const where={level:l,run:q.run,deck:q.deck,x:+q.x.toFixed(3),y:+q.y.toFixed(3),z:+q.z.toFixed(3),ang:+q.ang.toFixed(3),product:q.product}
     let gap=null
@@ -401,7 +406,7 @@ function batch(list,l){
       gap=spot.get(k)
       if(!gap){gap=Object.defineProperty({...where,need:0,ids:[]},'mesh',{value:mesh});spot.set(k,gap);gaps.push(gap)}
       gap.need++;gap.ids.push(id)
-    }else{tris+=geo[q.shape].attributes.position.count/3;fillStats.packs++}
+    }else{tris+=geo[shape].attributes.position.count/3;fillStats.packs++}
     if(!q.display)record(q,mesh,id,where,gap)
     if(q.messy){untidy.push({...where,id});home.set(l+':'+id,{...q,lie:false,ang:q.ang-(q.turn-(q.mirror?Math.PI:0))})}
   }

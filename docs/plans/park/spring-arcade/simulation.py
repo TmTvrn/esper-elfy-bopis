@@ -195,8 +195,8 @@ def pickup(source, count, walkup):
     return [count - walkup, walkup, stats(packed), pack-HOUR]
 
 
-def curb(interval, dwell, runners):
-    bays, crew = [0]*8, [0]*runners
+def curb(interval, dwell, runners, count=8):
+    bays, crew = [0]*count, [0]*runners
     line, pulls, done = [], [], []
     for t in (range(0, HOUR, interval) if interval else [0]*8):
         j = bays.index(min(bays))
@@ -415,11 +415,11 @@ def report():
         ("Order preparation", ["Source", "Drive-up", "HELP", "Through pack", "Last pack vs hour"],
          [["OPS", *pickup(ops, 32, 8)], ["OPS surge", *pickup(ops, 48, 12)],
           ["Floor sensitivity", *pickup(510, 32, 8)]]),
-        ("Prepacked curbside", ["Spacing / minimum dwell / crew", "Cars", "Holding peak",
+        ("Prepacked curbside", ["Spacing / minimum dwell / crew / bays", "Cars", "Holding peak",
                                 "Bay to pull", "Arrival to handoff"],
-         [[f"{interval} / {dwell} / {crew}", *curb(interval, dwell, crew)]
-          for interval, dwell, crew in ((150, 300, 3), (0, 300, 4), (50, 300, 3),
-                                        (50, 300, 4), (50, 480, 4))]),
+         [[f"{interval} / {dwell} / {crew} / {count}", *curb(interval, dwell, crew, count)]
+          for interval, dwell, crew, count in ((150, 300, 3, 8), (0, 300, 4, 8), (50, 300, 3, 8),
+                                               (50, 300, 4, 8), (50, 480, 4, 8), (50, 480, 4, 12))]),
         ("Cargo interlock with late trains", ["Grant rule / trains", "Requests", "Cycles inside lock",
                                               "Wait"],
          [[f"{policy} / {label}", *cargo(policy, **kw)]

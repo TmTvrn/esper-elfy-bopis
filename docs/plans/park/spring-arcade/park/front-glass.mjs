@@ -1,8 +1,9 @@
 // Road front on level 0: shop windows between the facade columns, toys standing in them, and the pay doors.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './land-loop.mjs'
 import {ctx} from '../model.mjs'
-const Y=.08, GOLD='#f0bd55', DIM='#94642a', TEAL='#157a80', DEEP='#0d4a54', INK='#1b1633', WARM='#ffe39a', CREAM='#fff2d4', HUE=['#ff5c8a','#2fd6c4','#ffcf3a','#7a5cff','#ff8a3a','#4aa8ff']
+const Y=.08, [GOLD,DIM]=LANDS.star.metal, TEAL='#157a80', DEEP='#0d4a54', INK='#1b1633', WARM='#ffe39a', CREAM='#fff2d4', HUE=['#ff5c8a','#2fd6c4','#ffcf3a','#7a5cff','#ff8a3a','#4aa8ff']
 const TOP=3.55
 // Window toys. Each stands on the plinth, about .3 m wide.
 const TOY=[

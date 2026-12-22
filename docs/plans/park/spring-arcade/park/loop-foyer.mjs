@@ -1,7 +1,7 @@
 // The Grin's foyer on Clockwork Row (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,TOP} from './loop-one.mjs'
-const BR='#e4b04f',BR2='#81461f',PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#d44bb0',WINE='#7a1f3a',RED='#e8304a',CREAM='#fff0d0',WARM='#ffd9a0',TEAL='#5ff0e0'
+import {hero,TOP,BR,BR2,metal} from './loop-one.mjs'
+const PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#d44bb0',WINE='#7a1f3a',RED='#e8304a',CREAM='#fff0d0',WARM='#ffd9a0',TEAL='#5ff0e0'
 const cup=(x,r,y0)=>Array.from({length:13},(_,i)=>{const a=PI+PI*i/12;return [x+r*cos(a),y0+r*.62*sin(a)]})
 function desk(b){
  b.at(-28.8,TOP,58.5,0,()=>{
@@ -43,7 +43,7 @@ function coats(b){
  })
 }
 // a telescope that a grown-up or, from its step, a child can reach. front (-z) is where it looks
-function scope(b,x,z,ang,tilt=.18){
+function scope(b,x,z,ang,tilt=.18){metal('tide');
  b.at(x,TOP,z,ang,()=>{
   b.lathe([[.24,0],[.22,.06],[.08,.14],[.06,.7],[.09,.95],[.05,1.05]],0,0,0,{n:9,c:[BR2,BR]});b.box(.4,.16,.3,0,.08,.4,{c:['#1f5a6a','#3fb0b8'],bevel:.02});b.box(.36,.02,.26,0,.17,.4,{c:'#1a1430'})
   for(const s of [-1,1])b.bar([[s*.05,.95,0],[s*.15,1.08,0],[s*.13,1.24,0]],.024,{c:BR,n:5});b.cyl(.03,.32,0,1.24,0,{c:BR2,rz:PI/2,n:7})
@@ -52,7 +52,7 @@ function scope(b,x,z,ang,tilt=.18){
   b.box(.09,.13,.03,.13,.78,-.07,{c:BR,bevel:.01});b.box(.012,.06,.01,.13,.79,-.09,{c:'#1a1430'})
  })
 }
-export function loopFoyer(){
+export function loopFoyer(){metal('midway');
  hero('Loop · foyer and telescopes','props1',b=>{desk(b);bills(b);coats(b)
   // the ring rail looks down on the spring; the two outer rails look at the canyon
   for(const a of [-.72,-2.42,.62])scope(b,14.75*cos(a),28+14.75*sin(a),Math.atan2(cos(a),sin(a)),.3)

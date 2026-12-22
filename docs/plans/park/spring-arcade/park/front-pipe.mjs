@@ -1,12 +1,13 @@
 // Pipe Row and the Lagoon: the settling run, the filter wheel that turns, and the pool of clean water.
+import {LANDS} from './lands.mjs'
 import * as T from 'three'
-import {builder,solid,lit,PI,tau,sin,cos} from './kit.mjs'
+import {builder,solid,lit,mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './land-loop.mjs'
 import {ribbon,pool,fall} from './water.mjs'
 import {every} from './clock.mjs'
 import {since} from './turn.mjs'
 import {ctx,V} from '../model.mjs'
-const Y=.08, CU='#c0713c', DK='#5b3a2a', IRON='#34303f', GOO='#b4f53a', BRASS='#f0a12b', JADE='#3fd6a4'
+const Y=.08, [CU,DK]=LANDS.pipe.metal, IRON='#34303f', GOO='#b4f53a', BRASS=mix(CU,'#ffffff',.18), JADE='#3fd6a4'
 function run(b){
  // Trough along the Sluice wall, z 20.4 to 29: green at the inlet, clear at the far end.
  b.at(-27.54,Y,24.7,0,()=>{
@@ -18,8 +19,8 @@ function run(b){
    b.bar([[-.1,2.6,-4.05],[-.1,1.5,-4.05],[-.05,1.05,-3.9],[0,.8,-3.6]],.13,{c:CU,n:8,seg:12});for(const y of [2.4,1.6])b.cyl(.19,.08,-.1,y,-4.05,{c:BRASS,n:8});b.cyl(.09,.3,0,.66,-3.5,{c:GOO,glow:true,n:7})
    b.cyl(.03,.35,.18,1.9,-4.05,{c:IRON,n:6,rz:PI/2});b.ring(.2,.03,.36,1.9,-4.05,{c:'#e8482f',ry:PI/2,n:14});for(let i=0;i<3;i++)b.box(.03,.36,.03,.36,1.9,-4.05,{c:'#e8482f',rx:i*PI/3})
  })
- // Pool of clean water at the Lagoon arch.
- b.at(-27.3,Y,40.45,0,()=>{
+ // Pool of clean water under the reeds, where Countess Driftbell dances. Clear of the way to the baths.
+ b.at(-24.3,Y,41.02,-PI/2,()=>{
    for(const s of [-1,1]){b.chamfer(.2,.5,2.7,s*.6,.25,0,{c:['#1f7f83',JADE],r:.05});b.chamfer(1.4,.5,.2,0,.25,s*1.25,{c:['#1f7f83',JADE],r:.05});b.box(.26,.06,2.76,s*.6,.52,0,{c:'#e0a34a',bevel:.02});b.box(1.46,.06,.26,0,.52,s*1.25,{c:'#e0a34a',bevel:.02})}
    b.box(1.1,.08,2.4,0,.06,0,{c:'#145c66'})
    b.bar([[-.62,1.9,-.9],[-.35,1.95,-.75],[-.1,1.75,-.55],[-.02,1.45,-.5]],.08,{c:'#e0a34a',n:7,seg:10});b.lathe([[.05,.42],[.06,.9],[.045,1.45]],-.01,0,-.5,{c:'#c8fff4',n:7,glow:true})
@@ -81,6 +82,6 @@ export function frontPipe(){
  hero('Pipe Row · water works','props0',run);wheel()
  // Green goo at the inlet, clear water by the far end; the pool under the Lagoon arch is clean.
  ribbon({level:'0',y:Y+.42,path:[[-27.54,20.6],[-27.54,25]],w:.6,speed:.5,tone:'goo'});ribbon({level:'0',y:Y+.42,path:[[-27.54,25],[-27.54,28.8]],w:.6,speed:.5,tone:'tide'})
- pool({level:'0',y:Y+.42,outline:[[-27.8,39.3],[-26.8,39.3],[-26.8,41.6],[-27.8,41.6]],tone:'lagoon',flow:[0,.12],foam:.08})
+ pool({level:'0',y:Y+.42,outline:[[-25.45,40.5],[-23.15,40.5],[-23.15,41.55],[-25.45,41.55]],tone:'lagoon',flow:[.12,0],foam:.08})
  fall({level:'0',from:[-23.6,Y+3.7,24.2],to:[-23.6,Y+.34,24.2],w:.34,tone:'goo'})
 }

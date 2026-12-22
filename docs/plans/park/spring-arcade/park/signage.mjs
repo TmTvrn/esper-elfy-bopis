@@ -22,7 +22,7 @@ import {crest,MAP_PANEL,shade} from './props-use.mjs'
 
 export const LEVELS={B:'Underway',0:'Station',1:'Loop',2:'Attic'}
 export const signIssues=[]
-const FONT='"Nunito","Baloo 2","Fredoka","Varela Round",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif'
+const FONT='"Fredoka","Nunito","Baloo 2","Fredoka","Varela Round",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif'
 const CAP=.72, CREAM='#fff4da', EXIT='#0b5c33', EXIT2='#eafff0'
 // board: ground, letters, inlay line
 const BOARD={tide:['#1f1740',CREAM,'#e2ac4f'],star:['#0a3138',CREAM,'#f0bd55'],pipe:['#1d1c24','#f2ffd2','#d5813f'],dig:['#2a1640',CREAM,'#f2a648'],
@@ -93,6 +93,10 @@ const bag=(g,x,y,s)=>{rr(g,x-s/2,y,s,s*.85,s*.12);g.lineWidth=s*.11;g.beginPath(
 const drop=(g,x,y,r)=>{g.beginPath();g.moveTo(x,y-r*1.9);g.quadraticCurveTo(x+r*1.3,y-r*.2,x+r*.87,y+r*.5);g.arc(x,y,r,PI/6,PI*5/6);g.quadraticCurveTo(x-r*1.3,y-r*.2,x,y-r*1.9);g.fill()}
 const hand=(g,x,y,f)=>{g.save();g.translate(x,y);g.scale(f,1);rr(g,-4,0,26,13,6);line(g,[[18,4],[34,-1]],6);line(g,[[20,8],[37,8]],6);line(g,[[18,12],[32,18]],6);g.restore()}
 const PICT={
+ meet(g){g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,r=i&1?20:46;g[i?'lineTo':'moveTo'](50+r*Math.sin(a),52-r*Math.cos(a))}g.closePath();g.fill()},
+ seat(g){g.fillRect(12,22,76,12);g.fillRect(12,48,76,14);g.fillRect(18,62,10,26);g.fillRect(72,62,10,26);g.fillRect(18,30,8,20);g.fillRect(74,30,8,20)},
+ pram(g){g.beginPath();g.moveTo(16,44);g.arc(48,44,32,Math.PI,0,true);g.closePath();g.fill();g.fillRect(48,12,8,32);g.lineWidth=8;g.beginPath();g.moveTo(78,44);g.lineTo(92,16);g.stroke();for(const x of[30,66]){g.beginPath();g.arc(x,86,9,0,Math.PI*2);g.fill()}},
+ help(g){g.lineWidth=13;g.lineCap='round';g.beginPath();g.arc(50,32,21,Math.PI,Math.PI*2.35);g.quadraticCurveTo(50,54,50,66);g.stroke();g.beginPath();g.arc(50,86,8,0,Math.PI*2);g.fill()},
  wc(g){being(g,27,12,76);being(g,73,12,76,{slim:true});g.fillRect(48,14,4,74)},
  access(g){being(g,44,6,62,{legs:false});line(g,[[50,52],[72,52],[80,66]],8);oval(g,52,78,34,8);line(g,[[30,90],[40,90]],4);line(g,[[60,90],[74,90]],4)},
  lift(g){line(g,[[12,26],[12,92],[88,92],[88,26],[12,26]],6);being(g,50,32,58);poly(g,[[26,18],[36,4],[46,18]]);poly(g,[[54,6],[74,6],[64,20]])},
@@ -396,6 +400,7 @@ function till({land:k,level,x,y=0,z,ang=0,n=1,open=true,text}){
 function banner({land:k,level,x,y,z,ang=0}){
  const L=LANDS[k],[bg,ink,inlay]=BOARD[k],W0=.9,H0=2.1,H=2.4,PX=240
  const base=L.wall[1]
+ hung.push({x,y,z,ang,bw:1.2,bh:H,drop:.05}) // banners stir in the same breeze
  const name=frame(`sg_banner_${k}`,b=>{
   b.bar([[-.56,H/2+.02,0],[.56,H/2+.02,0]],.022,{c:L.metal[0],n:6,smooth:false})
   for(const s of[-1,1]){b.ball(.05,s*.58,H/2+.02,0,{c:L.metal[0],gem:true});b.bar([[s*.4,H/2+.02,0],[0,H/2+.26,0]],.006,{c:L.metal[1],n:3,smooth:false})}
@@ -502,6 +507,7 @@ export function sign(o){
 }
 
 // ---------- floor plan on the map boards
+import {finds,placeName,WING} from './places.mjs'
 const ROOM_LAND={S1:'star',S1F:'collect',HELP:'star',S3:'pipe',S7:'tide',S2:'paper',S4:'collect',S5:'dig',SD:'dig',G1:'midway',GX:'midway',R1:'yard',R2:'yard',R3:'yard',S6:'orchard',S8:'yard',L1:'collect',
  L4:'market',DIN:'market',L2:'clock',L3:'clock',L5:'paper',L6:'collect',SHOW:'midway',REST1:'clock',REST:'orchard',A3S:'paper',A3:'cloud',A2:'tide',A1:'star',A4:'orchard',DUG:'crew'}
 // where the placed boards are: read back from the instanced meshes, so call after finishProps()
@@ -525,53 +531,65 @@ export function maps(level,{spots,plan}={}){
   const back=(spot.px??spot.x)<-44||level==='B'                                   // crew side boards show crew rooms
   const shown=rooms.filter(([,q])=>on(q)&&(level==='B'||(q.b[0]+q.b[2]/2<-44)===back))
   const corners=q=>{const [X,Z,w,d]=q.b;return[[X,Z],[X+w,Z],[X+w,Z+d],[X,Z+d]]}
-  const all=[...lands.flatMap(l=>l.outline),...shown.flatMap(([,q])=>corners(q))]
+  // a guest board leaves the staff wing off, and so has room for every name
+  const east=o=>o.reduce((s,p)=>s+p[0],0)/o.length>=WING,drawnLands=back||level==='B'?lands:lands.filter(l=>east(l.outline))
+  const all=[...drawnLands.flatMap(l=>l.outline),...shown.flatMap(([,q])=>corners(q))]
   if(!all.length)all.push([spot.x-20,spot.z-15],[spot.x+20,spot.z+15])
   const me=[spot.px??spot.x,spot.pz??spot.z],near=(v,i)=>v>Math.min(...all.map(p=>p[i]))-12&&v<Math.max(...all.map(p=>p[i]))+12
   if(near(me[0],0)&&near(me[1],1))all.push(me)
   const U=p=>p[0]*r[0]+p[1]*r[1],W2=p=>p[0]*f[0]+p[1]*f[1]
   const u0=Math.min(...all.map(U)),u1=Math.max(...all.map(U)),v0=Math.min(...all.map(W2)),v1=Math.max(...all.map(W2))
-  const PX=600,key=`map|${level}|${h.toFixed(2)}|${me.map(v=>v.toFixed(0))}`
+  const PX=500,key=`map|${level}|${h.toFixed(2)}|${me.map(v=>v.toFixed(0))}`
   const e=tex(key,MAP_PANEL.w*PX,MAP_PANEL.h*PX,'#1b1830',(g,W,H)=>{
    ground(g,W,H,'#1b1830')
-   const head=64,pad=22,sc=Math.min((W-pad*2)/(u1-u0||1),(H-head-pad*2)/(v1-v0||1))
+   const head=0,pad=10,sc=Math.min((W-pad*2)/(u1-u0||1),(H-pad*2)/(v1-v0||1))
    const at=p=>[W/2+(U(p)-(u0+u1)/2)*sc,head+(H-head)/2-(W2(p)-(v0+v1)/2)*sc]
    const shape=(pts,fill,stroke)=>{g.beginPath();pts.map(at).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=stroke;g.lineWidth=2.5;g.stroke()}
    const tone=k=>{const L=LANDS[land(k)];return mix(L.floor[1],L.wall[2],.45)}
-   if(lands.length){for(const l of lands)shape(l.outline,tone(l.land),'#fff4da');for(const [,q] of shown)shape(corners(q),'rgba(255,255,255,.12)','rgba(27,24,48,.7)')}
+   if(drawnLands.length){for(const l of drawnLands)shape(l.outline,tone(l.land),'#fff4da');for(const [,q] of shown)shape(corners(q),'rgba(255,255,255,.12)','rgba(27,24,48,.7)')}
    else for(const [id,q] of shown)shape(corners(q),tone(ROOM_LAND[id]),'#fff4da')
    // taken rectangles keep icons and words apart
    const taken=[],free=(x,y,w,h)=>!taken.some(t=>x<t[0]+t[2]&&x+w>t[0]&&y<t[1]+t[3]&&y+h>t[1])&&x>2&&x+w<W-2&&y>head&&y+h<H-2
    const [hx,hy]=at(me),here=[Math.min(W-30,Math.max(30,hx)),Math.min(H-44,Math.max(head+30,hy))]
    const hw=190,hbx=Math.min(W-hw-6,Math.max(6,here[0]-hw/2)),hby=here[1]+22>H-34?here[1]-52:here[1]+20
-   taken.push([here[0]-20,here[1]-22,40,44],[hbx,hby,hw,30])
-   const badge=(name,pt,colour='#1b1830')=>{const [px,py]=at(pt),s=30
-    for(const [dx,dy] of[[0,0],[34,0],[-34,0],[0,34],[0,-34]]){const x=px+dx-s/2,y=py+dy-s/2;if(!free(x,y,s,s))continue
-     g.fillStyle='#fff4da';rr(g,x,y,s,s,7);icon(g,name,x+3,y+3,s-6,colour);taken.push([x,y,s,s]);return}}
+   taken.push([here[0]-20,here[1]-22,40,44],[hbx,hby,hw,30],[0,0,128,46],[W-86,0,86,46]) // you, the floor's name and the north needle
    const mid=b=>[b[0]+b[2]/2,b[1]+b[3]/2]
-   for(const [id,q] of shown){const c=mid(q.b)
-    if(/Pond|Reed|toilet|washroom/i.test(q.name))badge('wc',c)
-    else if(id==='HELP')badge('firstaid',c,'#14683a')
-    else if(id==='S1'||id==='DUG')badge('pickup',c,'#8d1f2c')}
-   for(const i of items)if(level==='B'||(mid(i.b)[0]<-44)===back)badge(i.k==='lift'?'lift':'stairs',mid(i.b))
-   for(const w of waters)badge('water',[w.x,w.z],'#0d5a78')
-   for(const i of P.icons||[])if(String(i.level)===level)badge(i.icon,[i.x,i.z])
-   const label=(text,pt)=>{const [px,py]=at(pt);font(g,19)
-    const words=text.split(' '),one=g.measureText(text).width
-    const linesOf=one>110&&words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[text]
-    const w=Math.max(...linesOf.map(t=>g.measureText(t).width))+14,h=linesOf.length*21+6
-    for(const dy of[0,-h*.75,h*.75,-h*1.4,h*1.4]){const x=px-w/2,y=py-h/2+dy;if(!free(x,y,w,h))continue
-     g.fillStyle='rgba(27,24,48,.92)';rr(g,x,y,w,h,8);g.fillStyle='#fff4da';g.textAlign='center';g.textBaseline='middle';linesOf.forEach((t,i)=>g.fillText(t,px,y+3+21*(i+.5)));taken.push([x,y,w,h]);return}}
-   if(lands.length){const seen=new Set();for(const l of lands){if(seen.has(l.land))continue;seen.add(l.land)
-     const c=l.outline.reduce((s,p)=>[s[0]+p[0]/l.outline.length,s[1]+p[1]/l.outline.length],[0,0]);label(LANDS[land(l.land)].name,c)}}
+   const label=(text,pt)=>{const [px,py]=at(pt),words=text.split(' ')
+    for(const size of [21,19,17,15,13]){font(g,size)
+     const two=words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:null
+     for(const lines of g.measureText(text).width>110&&two?[two,[text]]:two?[[text],two]:[[text]]){
+      const w=Math.max(...lines.map(t=>g.measureText(t).width))+10,h=lines.length*(size+2)+4
+      for(const [dx,dy] of[[0,0],[0,-.8],[0,.8],[-.6,0],[.6,0],[0,-1.5],[0,1.5],[-.6,-1],[.6,1],[.6,-1],[-.6,1],[-1.1,0],[1.1,0],[0,-2.3],[0,2.3]]){const x=px-w/2+dx*w,y=py-h/2+dy*h;if(!free(x,y,w,h))continue
+       g.fillStyle='rgba(27,24,48,.92)';rr(g,x,y,w,h,8);g.fillStyle='#fff4da';g.textAlign='center';g.textBaseline='middle';lines.forEach((t,i)=>g.fillText(t,x+w/2,y+3+(size+2)*(i+.5)));taken.push([x,y,w,h]);return}}}
+    ;(globalThis.mapDrops??=[]).push(`${level} ${me.map(v=>v.toFixed(0))} ${text}`)}
+   if(drawnLands.length){
+    const byName=new Map();for(const l of drawnLands){if(l.land==='crew'&&!back)continue;const name=placeName(l.land,level),c=l.outline.reduce((s,p)=>[s[0]+p[0]/l.outline.length,s[1]+p[1]/l.outline.length],[0,0]),d=Math.hypot(c[0]-me[0],c[1]-me[1])
+     if(!byName.has(name)||d<byName.get(name).d)byName.set(name,{c,d})}
+    for(const [name,{c}] of [...byName].sort((a,b)=>a[1].d-b[1].d))label(name,c)}
    else{const seen=new Set();for(const [,q] of [...shown].sort((p,q)=>q[1].b[2]*q[1].b[3]-p[1].b[2]*p[1].b[3])){if(seen.has(q.name))continue;seen.add(q.name);label(q.name,mid(q.b))}}
+   const badge=(name,pt,colour='#1b1830')=>{const [px,py]=at(pt),s=26
+    for(const [dx,dy] of[[0,0],[16,0],[-16,0],[0,16],[0,-16],[28,0],[-28,0],[0,28],[0,-28]]){const x=px+dx-s/2,y=py+dy-s/2;if(!free(x-2,y-2,s+4,s+4))continue
+     g.fillStyle='#fff4da';rr(g,x,y,s,s,6);icon(g,name,x+2,y+2,s-4,colour);taken.push([x,y,s,s]);return}}
+   const found=back||level==='B'?[]:finds(P,ctx.D,level),pic={exit:['exit','#14683a'],aid:['firstaid','#14683a'],aed:['aed','#14683a'],help:['help'],returns:['returns'],meet:['meet','#9d1029'],till:['tills'],pram:['pram'],quiet:['quiet','#3a2a70'],seat:['seat']}
+   const put=(...kinds)=>{for(const kind of kinds)for(const m of found)if(m.kind===kind)badge(pic[kind][0],[m.x,m.z],pic[kind][1])}
+   // the most wanted first: way out, bathrooms, lifts and stairs, care, safety
+   put('exit')
+   for(const [,q] of shown)if(/Pond|Reed|toilet|washroom|bathroom/i.test(q.name))badge('wc',mid(q.b))
+   for(const c of P.cores||[])if(String(c.level)===level&&c.kind==='lift'&&(c.box[0]<-44)===back)badge('lift',mid(c.box))
+   for(const i of items)if(level==='B'||(mid(i.b)[0]<-44)===back)badge(i.k==='lift'?'lift':'stairs',mid(i.b))
+   put('aid','aed','help')
+   for(const [id,q] of shown)if(id==='S1'||id==='DUG')badge('pickup',mid(q.b),'#8d1f2c')
+   put('meet','till','returns','quiet','pram')
+   for(const w of waters)if((w.x<-44)===back||level==='B')badge('water',[w.x,w.z],'#0d5a78')
+   put('seat')
+   for(const i of P.icons||[])if(String(i.level)===level)badge(i.icon,[i.x,i.z])
    // you are here: a ring and a wedge pointing the way you are facing, which is up
    g.fillStyle='#ffffff';circ(g,...here,19);g.fillStyle='#d2203c';circ(g,...here,14);g.fillStyle='#ffffff';poly(g,[[here[0],here[1]-11],[here[0]+8,here[1]+8],[here[0],here[1]+4],[here[0]-8,here[1]+8]])
    g.fillStyle='#ffffff';rr(g,hbx,hby,hw,30,15);g.fillStyle='#9d1029';font(g,19);g.textAlign='center';g.textBaseline='middle';g.fillText('YOU ARE HERE',hbx+hw/2,hby+16)
    // head line: floor, and a north needle turned with the plan
-   g.fillStyle='#2d2850';g.fillRect(0,0,W,head-8)
-   letters(g,`${level}  ${LEVELS[level]||''}`,20,(head-8)/2,28,W*.6,'#fff4da','#2d2850','#2d2850','left')
-   const na=Math.atan2(U([0,1]),W2([0,1]));arrowAt(g,W-40,(head-8)/2,42,na,'#ffd24a');letters(g,'N',W-84,(head-8)/2,20,30,'#fff4da','#2d2850','#2d2850')})
+   g.fillStyle='#2d2850';rr(g,4,4,124,40,10);rr(g,W-84,4,80,40,10)
+   letters(g,`${LEVELS[level]||level}`,66,24,24,112,'#fff4da','#2d2850','#2d2850')
+   const na=Math.atan2(U([0,1]),W2([0,1]));arrowAt(g,W-28,24,34,na,'#ffd24a');letters(g,'N',W-64,24,18,28,'#fff4da','#2d2850','#2d2850')})
   const s=spot.s||1
   face(level,e,spot.x,spot.y,spot.z,a,0,MAP_PANEL.y*s,MAP_PANEL.z*s,MAP_PANEL.w*s,MAP_PANEL.h*s)
  })
@@ -646,9 +664,9 @@ export function sheet(){
  // blades at x=30, hangs at x=50
  const ic=['water',null,'cafe',null,'show','quiet']
  K6.forEach((k,i)=>{sign({kind:'blade',land:k,level:'0',x:28+i*1.25,z:0,text:['Water','Sluice','Cafe','Clocks','Shows','Rest'][i],icon:ic[i]||undefined,ang:PI/2})
-  sign({kind:'hang',land:k,level:'0',x:48+(i%3)*3.6,y:i<3?3.9:2.2,z:0,lines:[{text:'Toilets',arrow:-PI/2,icon:'wc'},{text:NAMES[k],arrow:0},{text:'Lifts',arrow:PI/2,icon:'lift'}]})})
+  sign({kind:'hang',land:k,level:'0',x:48+(i%3)*3.6,y:i<3?3.9:2.2,z:0,lines:[{text:'Bathrooms',arrow:-PI/2,icon:'wc'},{text:NAMES[k],arrow:0},{text:'Lifts',arrow:PI/2,icon:'lift'}]})})
  // doors at x=70, with exits above
- ICONS.forEach((n,i)=>{const words={wc:'Toilets',lift:'Lift',stairs:'Stairs',firstaid:'First aid',quiet:'Quiet room',lost:'Lost children',water:'Water',crew:'Crew only',noentry:'No entry',extinguisher:'Fire point',aed:'AED',access:'Access',check:'Open',cross:'Closed'}
+ ICONS.forEach((n,i)=>{const words={wc:'Bathrooms',lift:'Lift',stairs:'Stairs',firstaid:'First aid',quiet:'Quiet room',lost:'Lost children',water:'Water',crew:'Crew only',noentry:'No entry',extinguisher:'Fire point',aed:'AED',access:'Access',check:'Open',cross:'Closed'}
   sign({kind:'door',land:Object.keys(LANDS)[i%14],level:'0',x:67.9+(i%6)*.86,y:2.55-Math.floor(i/6)*.34,z:0,icon:n,text:words[n]||n[0].toUpperCase()+n.slice(1)})})
  ;[0,PI/2,-PI/2].forEach((a,i)=>sign({kind:'exit',level:'0',x:68.6+i*1.6,y:3.05,z:0,arrow:a}))
  // lobby numbers at x=90, times boards and tills

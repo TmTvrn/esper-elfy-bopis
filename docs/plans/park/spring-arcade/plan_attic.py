@@ -26,7 +26,7 @@ def rooms_():
     cluster('PEPPER','2',[24.3,35.5,1,.8],('2',33.6,30.3,0))
     cluster('BRAMBLE','2',[15.9,36,1.4,4],('2',24.55,37.6,0))
     cluster('MUDBERRY','2',[14.5,40.35,9.6,7.2],('2',14.5,37.6,0))
-    cluster('A4-TENT','2',[32.1,35.9,2.4,2.0],('2',37.25,28.3,0))
+    cluster('A4-TENT','2',[31.9,35.7,2.6,2.4],('2',37.05,28.1,0))
     cluster('A4-POT','2',[34.1,36.35,1.2,1.25],('2',38.3,37.2,0))
     cluster('SCR-A3S','2',[-.25,.95,.4,4.3],None);cluster('SCR-A4','2',[25.95,34.75,10.1,.3],None);cluster('SCR-A3','2',[-27.05,29.95,.45,7.6],None)
     for q in solids:
@@ -81,7 +81,7 @@ def walls_():
     f=lambda land,a,b,h,kind:face(land,'2',a,b,h,kind)
     f('cloud',(-39.95,17),(-39.95,14.1),5.4,'relief');f('cloud',(-39.95,11.9),(-39.95,9),5.4,'relief')
     f('cloud',(-39.95,43),(-39.95,36),5.4,'niche')
-    f('cloud',(-25.95,18),(-25.95,29.6),5.4,'shop');f('cloud',(-25.95,33.6),(-25.95,42),5.4,'niche')
+    f('cloud',(-25.95,18),(-25.95,29.6),5.4,'shop');f('cloud',(-25.95,33.6),(-25.95,37.45),5.4,'niche');f('cloud',(-25.95,40.05),(-25.95,42),5.4,'relief');f('cloud',(-25.95,48.2),(-25.95,52),5.4,'relief');f('cloud',(-26.05,52),(-26.05,48.2),5.4,'niche');f('cloud',(-26.05,37.45),(-26.05,33.6),5.4,'relief');f('cloud',(-26.05,42),(-26.05,40.05),5.4,'plain')
     f('cloud',(-25.6,42),(-14,42),5.4,'living');f('cloud',(-14,42),(-14,47.9),5.4,'niche')
     f('cloud',(-14,52),(-16.3,52),5.4,'relief');f('cloud',(-18.7,52),(-26,52),5.4,'shop');f('cloud',(-26,52),(-35.5,52),5.4,'niche')
     f('paper',(19.8,.35),(-9.1,.35),5,'living')
@@ -97,10 +97,10 @@ def small_():
     p('bin',T,3.6,47.3,S_);p('aed',T,3.72,48.3,S_);p('map',T,-5,47.7,S_);p('clock',T,-3.4,47.9,S_)
     p('map',T,-19.4,23.4,E_);p('map',T,19.2,23.5,W_);p('clock',T,-19.8,32.4,E_);p('clock',T,19.8,32.2,W_)
     # Cloud Garden
-    p('bin',C,-25.2,18.6,E_);p('water',C,-29.4,16.4,S_);p('safety',C,-24.9,20.4,E_);p('bench',C,-23.1,17.6,N)
+    p('bin',C,-25.2,18.6,E_);p('water',C,-29.4,16.4,S_);p('safety',C,-24.9,21.2,E_);p('bench',C,-21.05,17.6,W_)
     p('tree',C,-19.6,17.6);p('tree',C,-16.6,40.2);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-20.2,40.9);p('planter',C,-13.2,40.8,E_)
-    p('cartbay',C,-22.6,35.8);p('bin',C,-24.9,40.4,E_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-15.4,16.95,S_);p('water',C,-24.9,34.4,E_)
-    p('bench',C,-37.6,36.05,N);p('bin1',C,-36.0,36.05,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-32.6,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('safety',C,-30,52.55,N);p('lamp',C,-21,54.7)
+    p('cartbay',C,-22.25,35.8);p('bin',C,-24.25,41.15,S_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-14.6,17.1,S_);p('water',C,-24.9,34.4,E_)
+    p('bench',C,-37.6,36.05,N);p('bin1',C,-36.0,36.05,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-32.6,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('lamp',C,-21,54.7)
     # Paper Lane
     p('bin',P,-8.6,8.1,N);p('bin',P,-.9,8.1,N);p('lamp',P,-5.6,8.1);p('lamp',P,.4,8.1);p('lamp',P,6.4,8.1);p('lamp',P,12.4,8.1);p('bench',P,3.4,7.95,N);p('bench',P,9.4,7.95,N);p('planter',P,-2.6,7.95,N)
     p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,24.2,9.55,N);p('safety',P,-7.4,.95,N);p('map',P,19.4,8.3,N);p('aed',P,22.6,9.45,N);p('stall',P,14.6,4.2,W_)
@@ -117,17 +117,19 @@ def small_():
     for q,h in (((-21,13.4),4.3),((-27.6,30.6),4.2),((-20,37.6),4.4),((-30,14.6),4.4),((-13,14),4.3)):p('pendant',C,*q,y=h)
     for i,(x,z) in enumerate(((-6,5.6),(-2,5.9),(2,5.5),(6,5.9),(10,5.5),(14,5.9),(18,5.6),(-7.6,3.3),(-3.4,2.6),(12.6,2.6),(16.4,3.1))):p('pendant',P,x,z,y=3.5+.35*(i%3))
     for x,z in ((22.6,15.6),(24.6,26.6),(31.6,35),(37.6,28.6),(22,34.8),(10.4,44.4),(-6.4,46)):p('pendant',O,x,z,y=4.6)
+    # second paving before the way into the Crystal Choir
+    courts.append(dict(land='cloud',level='2',x=-25.4,z=38.75,ang=E_,r=2.2,rows=3))
     figs_()
 def figs_():
     # Finished characters on stands, by land; the small ones share a glass case.
     def stand(kind,land,x,z,ang,*who):
         put(kind,land,'2',x,z,ang)
         for name,y,scale in who:put('fig_'+name,'','2',x,z,ang,y=y,s=scale)
-    put('fig_hushery','','2',-29.4,3.1,N)
+    put('fig_hushery','','2',-29.4,3.1,N,y=.16);solid('2','plinth',[-30.45,2.15,2.1,1.9],3,'figure');solid('2','stage',[-17.36,13.14,4.92,1.92],1.6,'dress runway')
     stand('plinth','paper',13.4,6.3,N,('sporelight_drifter',.45,1));stand('plinth','paper',17.2,5.6,N,('thornwail',.45,.874))
     stand('plinth','cloud',-28.4,20,E_,('lullabane',.45,1));stand('plinth','cloud',-28.4,27,E_,('lanterngrin',.45,.976))
     stand('case','cloud',-23.55,31.9,N,('crinkleton',1.05,.3),('nova_twinkle',1.55,.29),('pluvia_grey',.55,.262))
-    stand('case','tide',-24.9,38.4,E_,('vitreel',1.55,.262),('puffpet',1.05,.35),('trunkle',.55,.336))
+    stand('case','tide',-26.8,49.65,W_,('vitreel',1.55,.262),('puffpet',1.05,.35),('trunkle',.55,.336))
     stand('case','cloud',-34.6,50.7,E_,('bow_spectra',1.05,.233));stand('podium','cloud',-17.3,18.4,N,('big_compact',.4,.938))
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='2',x=x,y=y,z=z,ang=ang,text=text,**k))
@@ -141,7 +143,7 @@ def signs_():
     routes.append(dict(level='2',path=ring))
     hang('orchard',4.6,46.9,S_,[('Sky Train',-pi/2,'train'),('High Orchard',3*pi/4,'info')])
     hang('cloud',-20.4,14.4,E_,[('Quiet Garden',0,'info'),('Cloud Room',pi/4,'info')])
-    s('shop','star',-16.3,4.35,12.2,N,'Opal Atelier');s('shop','cloud',-25.72,4.55,31.6,E_,'Cloud Room');s('shop','orchard',30.7,4.75,34.55,S_,'High Orchard')
+    s('shop','star',-16.3,4.35,12.2,N,'Opal Atelier');s('shop','cloud',-25.72,4.55,31.6,E_,'Cloud Room');s('shop','cloud',-25.42,4.3,38.75,E_,'Crystal Choir');s('shop','tide',-26.3,4.3,38.75,W_,'The Spring',w=2.2);s('shop','orchard',30.7,4.75,34.55,S_,'High Orchard')
     gates.append({'from':'cloud','to':'paper','level':'2','x':-9.3,'z':10,'ang':-pi/2,'w':3.6,'h':3.6,'depth':1.2,'names':['Paper Lane','Cloud Garden']})
     s('exit','cloud',-39.6,2.7,10.3,E_,arrow=0);s('exit','orchard',37.75,2.9,42.7,S_,arrow=0)
 def wayfinding():
@@ -154,10 +156,10 @@ def people_():
     walk=lambda path,n,seed,**k:walks.append(dict(level='2',path=[list(p) for p in path],n=n,seed=seed,**k))
     walk([(round(16.3*cos(tau*i/28),2),round(28+16.3*sin(tau*i/28),2)) for i in range(28)],18,41,closed=True)
     walk([(-7,10.6),(19,10.6)],8,42,closed=False)
-    walk([(-24,15.25),(-11,15.25)],3,43,closed=False)
+    walk([(-25.2,15.25),(-19.2,15.25)],3,43,closed=False)
     g=lambda x,z,ang,kind,seed:groups.append(['2',x,z,ang,kind,seed])
     g(30.5,20.1,W_,dict(type='watching',n=8,r=4.2),44);g(28.3,30.6,S_,dict(type='watching',n=5,r=3.9),45);g(18.6,33.8,E_,dict(type='watching',n=3,r=2.6),46)
-    g(-30.9,22.4,S_,dict(type='watching',n=5,r=3.2),47);g(-16.4,13.4,S_,dict(type='friends',n=3),48);g(-12,13.2,S_,'pair',49)
+    g(-30.9,22.4,S_,dict(type='watching',n=5,r=3.2),47);g(-16.9,16.9,S_,dict(type='friends',n=3),48);g(-18.6,15.6,E_,'pair',49)
     g(9.3,2.1,N,'pair',50);g(18.6,11.9,N,'family',51);g(0,53.6,N,dict(type='friends',n=4),52);g(-6,53.7,N,'family',53);g(7,53.8,N,'pair',54)
     g(-20.2,36.6,E_,'pair',55);g(34.6,33.2,E_,'family',56);g(24.6,51,W_,'pair',57);g(-29,40.6,N,'pair',58);g(10.4,42.9,N,'pair',59)
 def jobs_():

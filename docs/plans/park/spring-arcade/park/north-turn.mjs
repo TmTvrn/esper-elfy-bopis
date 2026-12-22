@@ -1,11 +1,12 @@
 // What the northern lands do when the wave from the spring passes them: one act each, 8 to 14 seconds, then back to work.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 import {since} from './turn.mjs'
 import {ctx} from '../model.mjs'
 import {source,cueAt} from './sound.mjs'
-const GO='#f0bd55',GO2='#94642a',WARM='#ffe39a',TE='#157a80',TE1='#0d4a54',CREAM='#fff0d0',JADE='#3df0b4'
+const [GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',TE='#157a80',TE1='#0d4a54',CREAM='#fff0d0',JADE='#3df0b4'
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
 /** 0 outside the act, 1 in the middle; a and b are the seconds to come and go. */
 const env=(s,len,a=.8,b=1.2)=>s<0||s>len?0:Math.min(ease(s/a),ease((len-s)/b))

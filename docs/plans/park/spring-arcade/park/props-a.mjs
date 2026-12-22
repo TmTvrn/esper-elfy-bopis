@@ -213,6 +213,7 @@ F.star=L=>{
   b.lathe([[.14,-.04],[.05,0]],0,0,0,{n:8,c:gold});rod(b,[0,-.02,0],[0,-.6,0],.02,gold);for(const y of [-.25,-.45])gem(b,.04,.05,0,y,0,{c:bronze})
   star(b,0,-.9,0,.4,.07,gold);star(b,0,-.9,0,.4,.07,gold,{ry:PI/2})
   b.ball(.15,0,-.9,0,{c:glow,glow:true,detail:0})
+  b.lathe([[.31,-.8],[.24,-.7],[.09,-.6]],0,0,0,{n:12,c:[teal,gold]})                       // hood: the bulb is hidden from the walk
   flat(b,.33,.022,0,-.9,0,{c:teal,n:16});flat(b,.2,.015,0,-.66,0,{c:gold})
   for(let i=0;i<4;i++){const a=PI/4+i*PI/2;rod(b,[0,-.58,0],[cos(a)*.33,-.9,sin(a)*.33],.006,gold,3);gem(b,.03,.06,cos(a)*.33,-1,sin(a)*.33,{c:cream})}
  },

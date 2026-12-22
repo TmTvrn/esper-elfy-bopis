@@ -4,7 +4,8 @@ import * as T from 'three'
 import {builder,mix,PI,tau,sin,cos,lit,solid as mat} from './kit.mjs'
 import {hero,stats} from './loop-one.mjs'
 import {ctx} from '../model.mjs'
-const Y=1.52,ST=2.12,BR='#e0a040',BR2='#805018',RED='#b3203f',WINE='#4a0f28',WARM='#ffcf82',CREAM='#fff0cc',OUT='#8dffb0',PLUM='#24102c'
+import {LANDS} from './lands.mjs'
+const Y=1.52,ST=2.12,[BR,BR2]=LANDS.midway.metal,RED='#b3203f',WINE='#4a0f28',WARM='#ffcf82',CREAM='#fff0cc',OUT='#8dffb0',PLUM='#24102c'
 const safe=lit.clone();safe.userData.safe=true
 // Lamps on the safety circuit. The lamp glows on when the house is off.
 function lamps(name,build){
@@ -57,10 +58,29 @@ function house(b){
   if(i===1){for(let k=0;k<5;k++)b.at(0,0,-.05,0,()=>b.bar([[0,0,0],[.5*cos(k*tau/5+.3),.5*sin(k*tau/5+.3),0]],t=>.13*(1-t*.9),{c:k%2?'#ff8fb0':'#ffc85a',n:5}));b.ball(.16,0,0,-.08,{c:CREAM});b.ball(.07,0,0,-.22,{c:PLUM})}
   if(i===2){b.lathe([[.05,-.42],[.3,-.3],[.34,.05],[.2,.3],[.0,.38]],0,0,-.06,{n:10,c:['#ffd15a',CREAM],s:[1,1,.3]});for(const s of [-1,1])b.ball(.06,s*.13,.08,-.17,{c:PLUM,detail:0});b.bar([[-.17,-.13,-.17],[0,-.22,-.19],[.17,-.13,-.17]],.03,{c:RED,n:5})}})}
 }
+// Steps under the three back rows, 15 cm each, so nobody looks at the back of a head. Bank edges in metres from the middle aisle.
+const IN=1.5,EDGE=4.94,TIER=[[63.61,65.28,.45],[65.28,66.78,.3],[66.78,68.28,.15]]
+function steps(b){
+ for(const s of [-1,1])TIER.forEach(([z0,z1,h],k)=>{
+  const a=k===0&&s<0?2.33:IN,g=z1-.44,box=(x0,x1,za,zb,y)=>{b.box(x1-x0,y,zb-za,-30+s*(x0+x1)/2,Y+y/2,(za+zb)/2,{c:k%2?['#3f0d28','#6b1633']:[WINE,'#7c1a3b']})}
+  // chairs stand on the whole step; in the gap before them small steps lead up from the aisle
+  box(a,EDGE,z0,g,h);box(a+.3*Math.round(h/.15-1),EDGE,g,z1,h);for(let i=1;i<h/.15;i++)box(a+.3*(i-1),a+.3*i,g,z1,.15*i)
+  b.box(EDGE-a,.045,.05,-30+s*(a+EDGE)/2,Y+h-.012,z1,{c:[BR2,BR]});b.box(.05,.045,g-z0,-30+s*a,Y+h-.012,(z0+g)/2,{c:[BR2,BR]})
+  // riser: a row of little pointed teeth under the metal nose
+  const n=Math.round((EDGE-a)/.215);for(let i=0;i<n;i++)b.tri([-30+s*(a+(EDGE-a)*i/n),Y+h-.03,z1+.012],[-30+s*(a+(EDGE-a)*(i+.5)/n),Y+h-.125,z1+.012],[-30+s*(a+(EDGE-a)*(i+1)/n),Y+h-.03,z1+.012],{c:'#e2c9a0'})
+ })
+ // rail behind the last row, on turned posts
+ for(const s of [-1,1]){const a=s<0?2.33:1.6;b.bar([[-30+s*a,Y+1.24,63.58],[-30+s*5.0,Y+1.24,63.58]],.035,{c:BR,n:6});for(let i=0;i<4;i++)b.bar([[-30+s*(a+(5-a)*i/3),Y+.74,63.58],[-30+s*(a+(5-a)*i/3),Y+1.24,63.58]],.024,{c:BR2,n:4})}
+ // wheelchair places: a teal mat with a wheel and a small smile, two in front (east bank), one at the back beside the middle aisle
+ for(const [x,z] of [[-28.0,68.95],[-26.85,68.95],[-31.88,64.38]]){b.box(.92,.014,1.24,x,Y+.012,z,{c:'#1f8f86'});b.box(.82,.016,1.14,x,Y+.013,z,{c:'#14605e'})
+  b.ring(.2,.02,x,Y+.024,z-.05,{c:CREAM,rx:PI/2,n:18,m:3});b.bar([[x-.2,Y+.024,z+.27],[x-.13,Y+.024,z+.38],[x+.13,Y+.024,z+.38],[x+.2,Y+.024,z+.27]],.018,{c:CREAM,n:3,seg:8});for(let i=0;i<4;i++)b.at(x,Y+.022,z-.05,i*PI/4,()=>b.box(.36,.006,.016,0,0,0,{c:CREAM}))}
+}
 function dark(b){
+ // a line of light under the nose of every step
+ for(const s of [-1,1])TIER.forEach(([,z1,h],k)=>{const a=k===0&&s<0?2.33:IN;b.box(EDGE-a,.012,.012,-30+s*(a+EDGE)/2,Y+h-.045,z1+.012,{c:WARM,glow:true})})
  // aisle lamps: small brass shells low on the padded wall and on the shelf side, throwing light on the carpet
  const shell=(x,z,a)=>b.at(x,Y,z,a,()=>{b.lathe([[.01,0],[.13,.02],[.09,.1],[.01,.13]],0,.26,-.13,{n:8,c:[BR2,BR]});b.box(.15,.035,.035,0,.225,-.14,{c:WARM,glow:true})})
- for(const z of [64.4,65.9,67.4,68.9]){shell(-35.12,z,-PI/2);shell(-24.88,z,PI/2);shell(-31.62,z,PI/2);shell(-28.38,z,-PI/2)}
+ for(const z of [64.4,65.9,67.4,68.9]){shell(-35.12,z,-PI/2);shell(-24.88,z,PI/2);if(z>65)shell(-31.62,z,PI/2);if(z<68)shell(-28.38,z,-PI/2)}
  // stage edge lights at the ramp and the way round to the side door
  for(const [x,z,a] of [[-23.1,66.4,-PI/2],[-23.1,67.4,-PI/2]])shell(x,z,a)
  // three ways out: the curtain, the side door, the lifts. Green lantern, running figure is left to the door signs.
@@ -71,6 +91,6 @@ function dark(b){
   b.bar([[.28,.03,0],[.7,.03,.2],[1.1,.03,.05],[1.7,.03,.6]],.018,{c:'#1a1018',n:4})})
 }
 export function loopGrin(){
- hero('Grin · house','propsG',b=>{liftFront(b,-37.3,'A');liftFront(b,-33.9,'B');house(b)})
+ hero('Grin · house','propsG',b=>{liftFront(b,-37.3,'A');liftFront(b,-33.9,'B');house(b)});hero('Grin · steps','propsG',steps)
  lamps('Grin · lamps for the dark',dark)
 }

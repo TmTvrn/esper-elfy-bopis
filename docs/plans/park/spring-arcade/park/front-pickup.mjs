@@ -1,11 +1,12 @@
 // The Pickup counter, seen by a guest: a rail and a number to wait by, a bench, a table to try things on, a low ledge for
 // small guests, a bell to call with; on top the card, stickers and ribbon; behind it an alcove for each size of order.
 // Also the seat corner by the door arch, and the picture on the back of the first toy shelf.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './land-loop.mjs'
 import {star} from './front-post.mjs'
 import {ctx} from '../model.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', GOLD='#f0bd55', DIM='#94642a', CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', PLUM='#4a3a72'
+const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', PLUM='#4a3a72'
 const GIFT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a','#5b7cff']
 // A parcel standing on y, with ribbon and bow.
 const parcel=(b,x,y,z,w,h,d,c,r=CREAM)=>{b.box(w,h,d,x,y+h/2,z,{c,bevel:.015});b.box(.035,h+.008,d+.008,x,y+h/2,z,{c:r});b.box(w+.008,h+.008,.035,x,y+h/2,z,{c:r});for(const s of [-1,1])b.ring(.04,.013,x+s*.04,y+h+.025,z,{c:r,n:8,m:4,ry:s*.5})}
@@ -71,7 +72,7 @@ function corner(b){
    b.cyl(.27,.012,.42,2.36,-.095,{c:WARM,glow:true,n:20,rx:PI/2});for(const [x,y,r,c] of [[-.62,2.0,.42,'#5a3a8a'],[.1,1.96,.36,'#4a2f7a'],[.68,1.98,.36,'#5a3a8a']])b.slab([[-r,-.2],[-r*.55,r*.35],[-.02,r*.6],[r*.5,r*.3],[r,-.2]],.015,x,y+.0,-.105,{c});b.box(1.96,.24,.015,0,1.89,-.115,{c:DEEP})
    b.slab([[-.16,-.12],[-.02,.12],[.04,.12],[.3,-.12]],.012,.05,1.89,-.125,{c:'#ffd98a'});for(let i=0;i<9;i++)star(b,.03+.012*(i%3),-.85+i*.21,2.86+.12*sin(i*2.3)+.06,-.09,{c:CREAM,glow:i%2===0,d:.008})
    for(const [x,h,c] of [[-.44,.42,'#2fd6c4'],[-.2,.28,'#ffcf3a']]){b.lathe([[.11*h/.4,0],[.08*h/.4,h*.5],[.03,h*.66]],x,1.82,-.14,{c,n:8,s:[1,1,.4]});b.ball(.075*h/.4,x,1.82+h*.78,-.14,{c:mix(c,'#ffffff',.2),detail:1,s:[1,1,.5]})}b.box(.12,.09,.05,-.32,2.0,-.17,{c:ROSE});b.box(.02,.095,.052,-.32,2.0,-.17,{c:CREAM})},.82)
-   {const s=-1;b.bar([[s*1.2,2.9,0],[s*1.2,3.0,-.2],[s*1.2,2.86,-.26]],.018,{c:GOLD,n:5});b.ball(.1,s*1.2,2.74,-.26,{c:WARM,glow:true,detail:1,s:[1,1.3,1]});b.cyl(.09,.04,s*1.2,2.88,-.26,{c:DIM,n:8})}
+   {const s=-1;b.bar([[s*1.2,2.9,0],[s*1.2,3.0,-.2],[s*1.2,2.86,-.26]],.018,{c:GOLD,n:5});b.ball(.1,s*1.2,2.74,-.26,{c:WARM,glow:true,detail:1,s:[1,1.3,1]});b.lathe([[.15,2.76],[.13,2.85],[.05,2.92]],s*1.2,0,-.26,{c:[DIM,GOLD],n:10})}
  })
  // the inner face of the door arch: brass seams, a run of stars and small lamps, clear of the hull above
  const Z=.985,at=(a,w)=>[(4.45+w)*cos(a),.45+(3.98+w)*sin(a)]
@@ -100,7 +101,7 @@ export function frontPickup(){
  hero('Pickup · lane rail','props0',rail);hero('Pickup · counter things','props0',counter);hero('Pickup · size alcoves','props0',alcoves);hero('Pickup · try it table','props0',tryit);hero('Star Post · seat corner','props0',corner);hero('Keel · wash stand back','props0',washback);hero('Keel · the fleet','props0',fleet)
  ctx.group('props0');const {sign}=ctx
  for(const [x,a] of [[5.435,-PI/2],[5.665,PI/2]]){sign('NOW CALLING',x,Y+2.16,3.45,.78,.14,'#17122e',a,'#8ff5d8');sign('4471',x,Y+1.82,3.45,.7,.3,'#17122e',a,'#ffe39a')}
- ;['S','M','L','XL'].forEach((t,i)=>sign(t,10.965,Y+2.16,1.785+i*1.01,.2,.15,'#fff2d4',-PI/2,'#1b1633'))
+ ;['S','M','L','XL'].forEach((t,i)=>sign(t,10.965,Y+2.16,4.815-i*1.01,.2,.15,'#fff2d4',-PI/2,'#1b1633'))
  sign('SMALL GUESTS',8.375,Y+.52,3.55,.62,.09,'#0d4a54',-PI/2,'#ffe39a');for(const [z,a] of [[5.65,0],[5.75,PI]])sign('TRY IT HERE',4.95,Y+1.62,z,.8,.16,'#1b1633',a,'#ffe39a')
  sign('FIVE WENT OUT. THE SIXTH KEEPS THE LIGHT.',-7.02,Y+2.3,3.92,3.2,.15,'#2c1f5c',PI/2,'#ffe39a')
 }

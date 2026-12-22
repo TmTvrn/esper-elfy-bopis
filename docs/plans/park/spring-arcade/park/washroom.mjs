@@ -84,7 +84,9 @@ function faces(l,room){
    u+=len
   }
   // The family room opens to the north.
-  if(i.k==='change')out.push([[x+w,z+d+.012],[x,z+d+.012],h,0,'door'])
+  if(i.k==='change'){const f=z+d+.012;out.push([[x+w,f],[x,f],h,0,'door'])
+   // On the ground floor the door stands open: wall on both sides of it, and the room behind is tiled too.
+   if(l==='0'){out.push([[x+w,f],[x+2.52,f],h,0,'jamb'],[[x+1.48,f],[x,f],h,2.32,'jamb']);const a=x+.075,c=x+w-.075,s=z+.085,n=z+d-.1;out.push([[c,s],[a,s],2.4,1,'wall'],[[a,s],[a,n],2.4,4.6,'wall'],[[c,n],[c,s],2.4,2.4,'wall'],[[a,n],[x+1.46,n],2.4,.4,'inner'],[[x+2.54,n],[c,n],2.4,3,'inner'])}}
  }
  return out
 }
@@ -94,6 +96,7 @@ function wayIn(l){
  if(r){const [x,z,w]=r.b;out.push([[x,z-.012],[x+w,z-.012],2.46,.4,'end'])}
  if(s){const [x,z,w,d]=s.b;out.push([[x,z-.01],[x+w,z-.01],2.56,1.2,'end'],[[x+w,z+d+.01],[x,z+d+.01],2.56,4.4,'end'])}
  // Both sides of the short wall that screens the room from the walk.
+ if(l==='0')out.push([[28.62,11.895],[30.55,11.895],2.56,2.2,'end'],[[30.55,12.025],[28.62,12.025],2.56,.9,'end'])
  for(const k of ['WC','REED']){const r=P.rooms[k+l],[x,z,w,d]=r.b;if(r.off?.includes('back'))continue;const f=k+l==='WC1'?.37:.45;out.push([[x,z+d-.19],[x+w*f,z+d-.19],2.56,2.2,'end'],[[x+w*f,z+d-.01],[x,z+d-.01],2.56,.9,'end'])}
  return out
 }
@@ -128,11 +131,12 @@ export function washrooms(){
    for(const [a,c,h,u0,kind] of list){
     const dx=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dx,dz),n=[dz/len,-dx/len],U=u=>(u0+u)/LONG
     const q=[[a[0],0,a[1],U(0),0],[c[0],0,c[1],U(len),0],[c[0],h,c[1],U(len),h/TALL],[a[0],h,a[1],U(0),h/TALL]]
-    for(const k of [0,1,2,0,2,3]){const [x,y,z,s,t]=q[k];pos.push(x+n[0]*.004,y0+y,-(z+n[1]*.004));uv.push(s,t);nor.push(n[0],0,-n[1])}
+    const open=l==='0'&&kind==='door';if(!open)for(const k of [0,1,2,0,2,3]){const [x,y,z,s,t]=q[k];pos.push(x+n[0]*.004,y0+y,-(z+n[1]*.004));uv.push(s,t);nor.push(n[0],0,-n[1])}
     b.at((a[0]+c[0])/2,y0,(a[1]+c[1])/2,Math.atan2(n[0],-n[1]),()=>{
      // Model space: the wall looks along -z and x runs to the guest's right.
      if(kind==='sink'){b.box(len,.03,.03,0,h-.02,-.02,{c:L.metal});b.box(len-.12,.016,.018,0,h-.045,-.03,{c:mix(L.sun,'#ffffff',.25),glow:true});return}
      if(kind==='sill'){b.box(len,.05,.16,0,h+.02,-.05,{c:L.trim,bevel:.012});b.box(len,.016,.17,0,h+.05,-.05,{c:L.metal});return}
+     if(!open){
      b.box(len+.05,.13,.05,0,.065,-.02,{c:L.trim});b.box(len+.06,.018,.062,0,.137,-.022,{c:L.metal})
      b.box(len+.05,.05,.04,0,BAND+.01,-.018,{c:L.metal,bevel:.01});b.box(len+.05,.018,.05,0,BAND+.045,-.018,{c:mix(L.metal,'#ffffff',.45)})
      b.box(len+.07,.075,.11,0,h+.02,.01,{c:L.trim,bevel:.015});b.box(len+.08,.02,.125,0,h+.066,.008,{c:L.metal})
@@ -141,16 +145,20 @@ export function washrooms(){
      // Every third pearl stands out of the wall and glows.
      for(let i=0;i<len/.3+1;i++){const u=i*.3-u0%.3,x=u-len/2;if(u<.1||u>len-.1)continue
       const y=trail((u0+u)%LONG);b.ball(.03+.012*sin(i*1.7),x,y,-.014,{c:i%4?'#fff1d2':L.bloom[1],glow:true})}
+     }
      // A lotus lamp on each long wall.
-     const k=Math.floor(len/2.1);for(let i=0;i<k;i++){if(kind==='back'||kind==='door')break;const x=len*((i+.5)/k-.5),y=Math.min(h-.42,2.02)
+     const k=Math.floor(len/2.1);for(let i=0;i<k;i++){if(kind==='back'||kind==='door'||kind==='jamb')break;const x=len*((i+.5)/k-.5),y=Math.min(h-.42,2.02)
       b.box(.09,.2,.05,x,y-.13,-.03,{c:L.metal,bevel:.015});b.slab([[-.16,-.03],[.16,-.03],[.1,-.1],[-.1,-.1]],.09,x,y,-.06,{c:L.metal})
       for(const p of [-2,2,-1,1,0]){const h=.34-.045*Math.abs(p);b.slab([[0,0],[.062,h*.45],[.03,h*.82],[0,h],[-.03,h*.82],[-.062,h*.45]],.018,x+.045*p,y-.035,-.1+.018*Math.abs(p),{c:[L.bloom[2],L.bloom[Math.abs(p)===1?0:1]],glow:true,rz:-.46*p})}
       b.ball(.045,x,y-.005,-.12,{c:'#fff0c4',glow:true})}
      if(kind==='door'){
       // A wide sliding door, a long pull at every height, and who it is for.
-      b.box(1.52,2.3,.05,.1,1.15,-.03,{c:L.metal,bevel:.015});b.box(1.38,2.16,.05,.1,1.1,-.055,{c:['#6fa596','#a8d6c4']});b.box(1.38,.24,.02,.1,.14,-.085,{c:L.trim});b.box(2.5,.07,.07,.5,2.34,-.06,{c:L.trim,bevel:.01});b.box(2.5,.02,.08,.5,2.385,-.06,{c:L.metal})
+      if(open){for(const u of [.42,-.64])b.box(.09,2.28,.16,u,1.14,0,{c:L.metal,bevel:.02});b.box(1.16,.1,.16,-.11,2.27,0,{c:L.metal,bevel:.02});b.box(1.0,.22,.1,-.11,2.42,0,{c:L.trim});b.box(.94,.02,.03,-.11,2.2,-.07,{c:mix(L.sun,'#ffffff',.25),glow:true})}
+      b.at(open?.98:0,0,open?-.03:0,0,()=>{
+      b.box(1.52,2.3,.05,.1,1.15,-.03,{c:L.metal,bevel:.015});b.box(1.38,2.16,.05,.1,1.1,-.055,{c:['#6fa596','#a8d6c4']});b.box(1.38,.24,.02,.1,.14,-.085,{c:L.trim});b.box(2.5,.07,.07,open?-.42:.5,2.34,-.06,{c:L.trim,bevel:.01});b.box(2.5,.02,.08,open?-.42:.5,2.385,-.06,{c:L.metal})
       b.box(.045,1.1,.05,-.44,1.05,-.12,{c:L.metal,bevel:.012});for(const y of [.6,1.5])b.box(.045,.045,.07,-.44,y,-.09,{c:L.metal});b.box(.1,.035,.02,-.44,1.72,-.09,{c:'#8bffb0',glow:true})
       for(const p of [-2,2,-1,1,0]){const k=.44-.055*Math.abs(p);b.slab([[0,0],[.08,k*.45],[.04,k*.82],[0,k],[-.04,k*.82],[-.08,k*.45]],.014,.1+.06*p,1.34,-.1+.01*Math.abs(p),{c:[L.bloom[2],L.bloom[Math.abs(p)===1?0:1]],glow:true,rz:-.46*p})}
+      })
       b.box(1.1,.62,.04,-1.24,1.68,-.03,{c:L.metal,bevel:.012});b.box(1.02,.54,.02,-1.24,1.68,-.055,{c:L.trim})
       for(const [x,k,f] of [[-.32,1,0],[.02,.62,0],[.33,.86,1]]){const X=-1.24+x,q='#fff1d2';b.ball(.085*k**.5,X,1.5+.27*k,-.07,{c:q,glow:true,s:[1,.92,.3]});b.slab([[-.1*k,-.02],[.1*k,-.02],[.055*k,.2*k],[-.055*k,.2*k]],.012,X,1.5,-.07,{c:q,glow:true})
        for(const s of [-1,1]){b.bar([[X+s*.03*k,1.5+.33*k,-.07],[X+s*.075*k,1.5+.42*k,-.07]],.009,{c:q,glow:true,n:4});b.ball(.016,X+s*.08*k,1.5+.43*k,-.07,{c:L.bloom[0],glow:true})}

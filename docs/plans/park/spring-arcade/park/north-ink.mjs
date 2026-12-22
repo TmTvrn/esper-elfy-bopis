@@ -1,10 +1,11 @@
 // Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
 import {hero} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
-const PAPER='#f6e5c0',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',BRASS='#dba445',BRASS2='#7c4f22',WOOD='#2b2456',WOOD2='#4a3f8c',TEAL='#1f8f8c',TEAL2='#11575c',INK='#191426'
+const PAPER='#f6e5c0',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',[BRASS,BRASS2]=LANDS.paper.metal,WOOD='#2b2456',WOOD2='#4a3f8c',TEAL='#1f8f8c',TEAL2='#11575c',INK='#191426'
 const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
 const star=(r,k=.46,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 const two=(b,p,q,r,o)=>{b.tri(p,q,r,o);b.tri(p,r,q,o)}
@@ -48,13 +49,13 @@ function ribbon(b){
 }
 function mountain(b){
  // North wall. Back light, three cut layers, a teal river and clouds with rolled ends.
- b.box(7.6,7.6,.1,19,4,65.94,{c:['#ffcf86','#5a3f86']})
+ b.box(7.6,7.6,.1,19,4,65.94,{c:['#8a4a92','#241f5c']})
  const range=(z,pts,c)=>{for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1],m=(x0+x1)/2,k=i%2?.0:.2
    b.tri([x0,.1,z],[x1,y1,z],[x0,y0,z],{c:[mix(c[0],'#8a5a3c',k*.4),mix(c[1],PAPER2,k)]});b.tri([x0,.1,z],[x1,.1,z],[x1,y1,z],{c:[mix(c[0],'#8a5a3c',k*.4),mix(c[1],PAPER2,k)]})
    if(i%3===1){const j=y1>y0?i+1:i,[px,py]=pts[j],l=pts[j-1]||pts[j],r=pts[j+1]||pts[j],q=(v,k)=>[px+(v[0]-px)*k,py+(v[1]-py)*k,z-.02];two(b,[px,py,z-.02],q(l,.75),[px-.1,py*.62,z-.02],{c:[TEAL2,TEAL]});two(b,[px,py,z-.02],q(r,.75),[px-.1,py*.62,z-.02],{c:[TEAL2,mix(TEAL,'#000000',.2)]})}
    b.bar([[x0,y0,z-.01],[x1,y1,z-.01]],.018,{c:BRASS,n:4,smooth:false})}}
  const r=(n,base,amp,seed,peak)=>Array.from({length:n+1},(_,i)=>{const u=i/n;return [15.25+7.55*u,base+amp*h2(i,seed)*(i%2?1:.35)+3.1*Math.exp(-(((u-peak)*3.6)**2))]})
- range(65.8,r(13,3.2,1.5,3,.45),['#e8b878','#fff0cf']);range(65.62,r(11,2.5,1.2,8,.62),['#d99a5a',PAPER]);range(65.44,r(10,1.4,.9,5,.2),['#b8683f','#f3cf98'])
+ range(65.8,r(13,3.2,1.5,3,.45),['#4a3a8c','#8a78c8']);range(65.62,r(11,2.5,1.2,8,.62),['#5a3f8a','#a88ad0']);range(65.44,r(10,1.4,.9,5,.2),['#7a3f78','#d88aa8'])
  for(let k=0;k<4;k++)b.bar([[19.3+k*.09,5.2,65.52],[19.8+k*.1,4.6,65.5],[18.9+k*.11,4.05,65.47],[19.2+k*.13,3.5,65.4],[17.9+k*.13,3.0,65.36],[16.7+k*.14,2.75,65.34]],.035,{c:TEAL,n:4,seg:22})
  inkStar(b,19.9,5.7,65.55,.55,RED,.1);inkStar(b,17.1,3.5,65.36,.4,RED,-.12);inkStar(b,21.7,4.2,65.4,.34,RED,.2)
  for(const [x,y,s] of [[16.4,6.6,1],[21.6,6.9,.85],[21.9,3.1,.7],[15.9,1.6,.9]]){const puff=[[-.95,0],[-.85,.16],[-.6,.18],[-.5,.4],[-.2,.46],[0,.34],[.12,.6],[.45,.62],[.6,.36],[.8,.3],[.95,.08],[.9,0]].map(([u,v])=>[u*s,v*s]);b.slab(puff,.08,x,y,65.3,{c:['#ffd08a',PAPER]});b.bar(puff.map(([u,v])=>[x+u,y+v,65.25]),.018,{c:BRASS,n:4,closed:true,smooth:false});b.bar(Array.from({length:11},(_,i)=>{const t=2.6-i*.55,q=.2*s*(1-i/13);return [x+.3*s+q*cos(t),y+.36*s+q*sin(t),65.24]}),.022*s,{c:BRASS,n:4,smooth:false})}
@@ -66,7 +67,7 @@ function frame(b){
  for(const y of [5.35,7.85]){b.chamfer(7.7,.3,.26,19,y,56.2,{c:[WOOD,WOOD2],r:.04});b.chamfer(.26,.3,9.6,15.2,y,61,{c:[WOOD,WOOD2],r:.04})}
  for(let i=0;i<9;i++){b.box(.06,2.2,.06,15.9+i*.78,6.6,56.2,{c:WOOD2})};b.box(7.4,.06,.08,19,6.6,56.2,{c:BRASS})
  for(const [x,z,dx,dz] of [[15.2,56.2,1,0],[22.8,56.2,-1,0],[15.2,56.2,0,1],[15.2,65.75,0,-1]])b.bar([[x+dx*.1,4.2,z+dz*.1],[x+dx*.35,4.9,z+dz*.35],[x+dx*1.1,5.25,z+dz*1.1]],.1,{c:[WOOD,WOOD2],n:6})
- for(const [x,y,z,s] of [[16.6,4.1,57.6,1],[18.8,4.7,57.2,.8],[16.4,4.6,61.4,.85],[16.9,4.0,63.9,.7],[20.2,3.9,63.4,.75]]){
+ for(const [x,y,z,s] of [[16.6,4.1,57.6,1],[18.8,4.7,57.2,.8],[16.4,4.6,61.4,.85],[16.3,4.3,58.9,.7],[20.2,3.9,63.4,.75]]){
   b.bar([[x,y+.5*s,z],[x,8.2,z]],.012,{c:BRASS,n:4,smooth:false})
   b.lathe([[.12,-.42],[.42,-.02],[.3,.34],[.1,.44]],x,y,z,{c:['#ffb861','#fff0cf'],n:6,s,glow:true});b.lathe([[.14,-.46],[.13,-.4]],x,y,z,{c:BRASS,n:6,s})
   for(let i=0;i<6;i++){const t=i*tau/6,R=(r,h)=>[x+s*r*sin(t),y+s*h,z-s*r*cos(t)];b.bar([R(.12,-.42),R(.43,-.02),R(.31,.34),R(.1,.44)],.016,{c:BRASS,n:4,smooth:false})}
@@ -117,6 +118,6 @@ function spirit(b){
 export function ink(){
  hero('Ink Arcade · press','shell0',press);hero('Ink Arcade · ribbon','lid0',ribbon);hero('Ink Arcade · paper mountain','shell0',mountain);hero('Ink Arcade · timber','lid0',frame);hero('Ink Arcade · counter','shell0',counter)
  const A=mover('Ink Arcade · upper drum','shell0',21.92,4.62,59.92,0,drum(1)),B=mover('Ink Arcade · lower drum','shell0',21.92,3.15,59.92,0,drum(-1)),g1=mover('Ink Arcade · gear','shell0',22.35,4.4,62.75,0,gear(.95,16)),g2=mover('Ink Arcade · pinion','shell0',22.35,2.95,63.2,0,gear(.55,9))
- const K=mover('Ink Arcade · brush spirit','shell0',17.3,4.35,64.7,0,spirit),I=mover('Ink Arcade · paper imp','shell0',18.9,.5,62.95,0,imp)
- every(t=>{A.rotation.z=t*.16;B.rotation.z=-t*.16;g1.rotation.x=t*.2;g2.rotation.x=.17-t*.2*16/9;K.position.y=4.35+.12*Math.sin(t*.9);K.rotation.z=.05*Math.sin(t*.7);I.rotation.z=.04*Math.sin(t*1.9)})
+ const K=mover('Ink Arcade · brush spirit','shell0',20.9,5.0,63.6,.5,spirit),I=mover('Ink Arcade · paper imp','shell0',18.9,.5,62.95,0,imp)
+ every(t=>{A.rotation.z=t*.16;B.rotation.z=-t*.16;g1.rotation.x=t*.2;g2.rotation.x=.17-t*.2*16/9;K.position.y=5.0+.12*Math.sin(t*.9);K.rotation.z=.05*Math.sin(t*.7);I.rotation.z=.04*Math.sin(t*1.9)})
 }

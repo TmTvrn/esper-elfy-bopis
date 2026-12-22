@@ -57,7 +57,7 @@ For Mab, read `L1/W` at 1,080 mm along and 970 mm up. The first `OPS5.1@2240x1` 
 ## OPS and growth
 
 - **242 units in OPS** and 36 kitchen portions make up the reserve. Use the reserve slots in the current schedule. Check weight and upper-tier reach separately.
-- **152 online IDs** draw from OPS. Stop listing a key when the last reserve is committed. Of the other active IDs, 24 are closed online and 14 need a host. No public shelf picks for web orders.
+- **152 online IDs** draw from OPS. Stop listing a key when the last reserve is committed. Of the other active IDs, 24 are closed online and 14 need a host. No public shelf picks for web orders in this count. The playable shift differs on purpose: one line of each order comes from a public shelf, so the picker walks the park ([settings](play/README.md)).
 - **100 trial fronts** use 20 m on two decks at a 400 mm pitch. Hold 6 m each at A1/W and G1/W and 2 m plus 6 m at L5/I and L6/I. Those give 30 fashion, 30 mecha and 40 collector places. A blank measures 360 × 500 × 240 mm. Larger packages take multiple pitches or a new shelf spacing. No units or replenishment are implied.
 - Receive at DOCK, measure at OPS10, then test the assigned insert. Record a unique source key, rights owner, intended use, master path, width, height, depth, orientation, weight and proposed quantity before release. At that blank size, bank 10 fits 12 lanes per tier × 3 tiers × 3 copies deep, **36 distinct keys and 108 copies**. Batch the 100 trials and rotate overflow. A sellable release requires measured clearance, a unique inventory entry and a new reserve calculation.
 

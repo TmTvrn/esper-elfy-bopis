@@ -2,8 +2,8 @@
 // tied curtains, padded side walls with framed discs, and footlights sunk flush in the floor. Also the trellis on the dining
 // room's south wall.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,flock,act,TOP} from './loop-one.mjs'
-const BR='#e0aa4c',BR2='#805222',NIGHT='#2a1650',VIO='#5c2f94',LILAC='#a06fe0',GREEN='#1f6b50',LEAF='#3b9d6c',WARM='#ffdf9c',CREAM='#fff0cc',TEAL='#4fe3cf',PINK='#ff5fa8',PEACH='#ffa86a'
+import {hero,flock,act,TOP,BR,BR2,metal} from './loop-one.mjs'
+const NIGHT='#2a1650',VIO='#5c2f94',LILAC='#a06fe0',GREEN='#1f6b50',LEAF='#3b9d6c',WARM='#ffdf9c',CREAM='#fff0cc',TEAL='#4fe3cf',PINK='#ff5fa8',PEACH='#ffa86a'
 const CX=-13,W=11.9,Z=59.98
 function front(b){ // local: x east, front -z is the street
  const y0=2.78,y1=5.3,h=y1-y0
@@ -46,7 +46,7 @@ function pictures(b){
   b.box(.5,.05,.2,0,1.2,-.1,{c:BR});b.box(.44,.02,.12,0,1.165,-.12,{c:WARM,glow:true});b.box(.42,.1,.03,0,-1.22,-.02,{c:BR})
  })
 }
-export function loopFront(){
+export function loopFront(){metal('clock');
  hero('Listening Room · front','props1',b=>{b.at(CX,TOP,Z,0,()=>front(b));sides(b);trellis(b);pictures(b)})
  // lamps at the scallop points and flush footlights: a slow chase, faster on the hour
  const n=22,w=W/n,run=t=>t*1.6

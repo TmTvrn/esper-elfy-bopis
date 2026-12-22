@@ -171,7 +171,7 @@ def pinch(width=PASS,near=4.5,far=11):
 
 REACH=dict(bin=12,seat=18,water=36,map=30,safety=22.9,aed=45,clock=40)  # walked, round walls and shelves, through guest doors only
 RAIL=dict(bin=12,seat=18,clock=40)                                      # open ground at the Rail station, straight
-KINDS=dict(bin=('bin','bin1'),seat=('bench','perch'),water=('water',),map=('map',),safety=('safety',),aed=('aed',),clock=('clock',))
+KINDS=dict(bin=('bin','bin1'),seat=('bench','perch'),water=('water',),map=('map',),safety=('safety','aed'),aed=('aed',),clock=('clock',))  # the defibrillator cabinet holds an extinguisher too
 HALLS={'S3','L1','PARADE','NOOK','REST','DIN'}      # courts and halls: their whole floor counts as street
 BACK={'STAGE','HATCHN','LANE1'}                      # crew only
 def street(l):

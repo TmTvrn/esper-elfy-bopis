@@ -4,7 +4,7 @@
 
 const CREAM='#fff4da',INK='#241242',BRASS='#e2ac4f',GEM='#39d8e6'
 // The signs' pictogram for each thing the map marks.
-const PICT={care:'wc',lift:'lift',stair:'stairs',water:'water',aid:'firstaid',till:'tills',maps:'info',stop:'train'}
+const PICT={exit:'exit',help:'help',aed:'aed',meet:'meet',returns:'returns',pram:'pram',quiet:'quiet',seat:'seat',care:'wc',lift:'lift',stair:'stairs',water:'water',aid:'firstaid',till:'tills',maps:'info',stop:'train'}
 
 /** painter = {icon, emblem} from park/signage.mjs. Returns badge(kind) and crest(land) as SVG, or null without one. */
 export function emblems(painter,lands){

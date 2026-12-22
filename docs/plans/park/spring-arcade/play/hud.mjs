@@ -20,7 +20,7 @@ body.working #view{cursor:none}body.working.paused #view{cursor:default}
 #shift .order strong{font-weight:650}#shift .order .due{font-variant-numeric:tabular-nums;font-size:13px}
 #shift .order .soon{background:#ff9f7a;color:#141e36;border-radius:4px;padding:0 5px;font-weight:700}
 #shift .order ul{grid-column:2/4;margin:2px 0 0;padding:0;list-style:none;font-size:13px;color:#e9e4d6}
-#shift .order li.got{color:#a2f8e5}#shift .order li.now{font-weight:700;color:#fff}
+#shift .order li:has(s){display:flex;justify-content:space-between}#shift .order li s{margin-left:8px;text-decoration:none;font:600 12px/18px system-ui;color:#a2f8e5}#shift .order li.got{color:#a2f8e5}#shift .order li.now{font-weight:700;color:#fff}
 #shift .more{font-size:13px;color:#d9d5ca;border-top:1px solid #fff2;padding-top:6px}
 #shift .do{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(560px,calc(100vw - 36px));padding:13px 18px 14px}
 #shift .do .row{display:flex;gap:14px;align-items:center}
@@ -157,7 +157,7 @@ export class Hud{
  frame(s,g,near){
    const by=k=>s.by.get(k).name,now=g.line?.order||s.hand?.order,C=s.choice,B=s.busy
    const live=s.orders.filter(o=>!['done','missed','returned'].includes(o.state)).sort((a,b)=>(b.state==='carted')-(a.state==='carted')||a.due-b.due),show=live.slice(0,3)
-   const line=l=>{const n=l.qty-l.got;return `<li class="${l.got>=l.qty?'got':g.line?.line===l?'now':''}">${l.dropped?'– ':l.got>=l.qty?'✓ ':''}${esc(by(l.key))}${l.qty>1?` × ${l.qty}`:''}${l.dropped?' (refunded)':''}</li>`}
+   const line=l=>{const n=l.qty-l.got;return `<li class="${l.got>=l.qty?'got':g.line?.line===l?'now':''}">${l.dropped?'– ':l.got>=l.qty?'✓ ':''}${esc(by(l.key))}${l.qty>1?` × ${l.qty}`:''}${l.dropped?' (refunded)':l.from==='reserve'&&l.got<l.qty&&s.by.get(l.key).lane?`<s>${s.by.get(l.key).lane.label}</s>`:''}</li>`}
    this.hand.hidden=!s.clocked
    const what={waiting:'New',carted:'Picking',packed:'Packed',staged:'Staged',walking:'Walking out'}
    this.set(this.hand,'hand',`<div class="top"><b>${s.clock()}</b><span class="cap">${s.phase}</span></div>${show.map(o=>{
@@ -176,7 +176,7 @@ export class Hud{
    this.set(act,'act',verb?`<kbd>E</kbd>${esc(verb)}`:'')
    const tip=!near&&g.verb!=='Take the order'?'':lift?'Ride':g.verb,key=C||B?'':g.tip||tip&&TIPS[tip]||'',te=this.box.querySelector('.tip')
    if(tip!==this.tipFor){if(this.tipOn)try{localStorage.setItem('park.shift.tips',JSON.stringify(this.seen))}catch{};this.tipFor=tip;this.tipOn=!!key&&(s.options.mode==='practice'||(this.seen[tip]||0)<2);if(this.tipOn)this.seen[tip]=(this.seen[tip]||0)+1}
-   te.hidden=!!s.toy||!(this.tipOn&&key);if(!te.hidden)this.set(te,'tip',esc(key))
+   const words=this.tipOn&&key||(C||B?'':g.why)||'';te.hidden=!!s.toy||!words;if(words)this.set(te,'tip',esc(words))
    const bar=this.box.querySelector('.bar');bar.hidden=!B;if(B)bar.firstChild.style.width=100*(s.t-B.from)/(B.until-B.from)+'%'
    const ar=this.box.querySelector('.arrow');ar.hidden=!!(C||B||s.toy||g.idle||near||g.bearing==null);if(g.bearing!=null)ar.firstChild.style.transform=`rotate(${Math.round(g.bearing*57.3)}deg)`
    this.dot.classList.toggle('on',!!near);this.dot.hidden=!!C

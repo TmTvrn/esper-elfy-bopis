@@ -29,7 +29,7 @@ function quietGarden(){
  stream({level:'2',y:F+.012,path:[[-35.2,5.6],[-33.2,5.3],[-31.6,6.2],[-30.2,7.4],[-28.2,7.3],[-26.4,6.8],[-24.8,7.4],[-23.6,7.6]],w:.62})
  // dunes with a face asleep in each
  for(const [i,[x,z,r,h,a]] of [[-33.8,2.1,1.35,1.5,.5],[-25.1,2.2,1.3,1.9,-.4],[-33.9,9.2,1.05,.95,1.2]].entries()){
-   mass(g,[x,F+.12,z],[r,h,r*.92],{seed:i*7+2,pal:MOSS,band:.22,step:.03,rough:.05,square:.96,detail:3,dip:.3});mass(g,[x+.5*r,F+.1,z+.62*r],[r*.55,h*.5,r*.5],{seed:i+60,pal:MOSS,band:.2,step:.03,square:.96,lift:.08})
+   mass(g,[x,F+.12,z],[r,h,r*.92],{seed:i*7+2,pal:MOSS,band:.22,step:.03,rough:.05,square:.96,detail:2,dip:.3});mass(g,[x+.5*r,F+.1,z+.62*r],[r*.55,h*.5,r*.5],{seed:i+60,pal:MOSS,band:.2,step:.03,square:.96,lift:.08})
    b.at(x,F,z,a+PI,()=>{for(const s of [-1,1])b.bar([[s*.2-.11,h*.55,-r*.83],[s*.2,h*.5,-r*.9],[s*.2+.11,h*.55,-r*.83]],.022,{c:'#123f4a',n:4,seg:5});b.bar([[-.07,h*.38,-r*.93],[0,h*.35,-r*.95],[.07,h*.38,-r*.93]],.018,{c:'#123f4a',n:4,seg:4});for(const s of [-1,1])b.ball(.07,s*.36,h*.42,-r*.83,{c:'#ff9ac8',s:[1.3,.7,.4]})})
    for(let j=0;j<7;j++){const q=hash(j,i+3)*tau;bloom(b,x+.5*r*cos(q),F+h*.93,z+.5*r*sin(q),1.1,j%2?'#ffd0ec':'#ffffff')}
  }

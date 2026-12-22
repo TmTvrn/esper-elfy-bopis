@@ -2,10 +2,10 @@
 // on the stand in the shell niche. Everything hangs under the same lattice vault as the street outside.
 import * as T from 'three'
 import {geometry,solid,lit,mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,TOP} from './loop-one.mjs'
+import {hero,TOP,BR,BR2,metal} from './loop-one.mjs'
 import {ctx} from '../model.mjs'
 import {every} from './clock.mjs'
-const BR='#e0b05a',BR2='#8a5c2c',PLUM='#5a1a3a',WINE='#8f2742',GREEN='#2c6b4c',WARM='#ffe0a0',ROSE='#ff7f9c',TEAL='#62e6d2'
+const PLUM='#5a1a3a',WINE='#8f2742',GREEN='#2c6b4c',WARM='#ffe0a0',ROSE='#ff7f9c',TEAL='#62e6d2'
 const W0=-2.2,W1=5.86,ZB=63.12,ZF=64.3,FL=TOP+.5     // the window: from, to, back wall, glass; stage floor
 function windowStage(b){
  const L=W1-W0,M=(W0+W1)/2,H=2.72
@@ -72,7 +72,7 @@ function banners(b){
  })
  cloth(6.86,75.15,-PI/2,WINE,true);cloth(-2.28,65.4,PI/2,GREEN,false);cloth(-1.55,76.0,0,'#5b3b9c',true);cloth(6.3,76.0,0,GREEN,false);cloth(2.85,76.0,0,WINE,true)
 }
-export function loopParade(){
+export function loopParade(){metal('collect');
  hero('Cast Parade · window stage','props1',windowStage)
  hero('Cast Parade · room','props1',b=>{niche(b);garlands(b);banners(b)})
  const g=geometry('fig_snorkmaw'),o=new T.Group();o.position.set(-.72,TOP+.34,-73.85);o.userData.plan=true;o.name='Cast Parade · Snorkmaw'

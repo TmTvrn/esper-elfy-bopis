@@ -3,6 +3,7 @@
 // viewer.mjs calls page({ctx,cam,views,levels,choose,state}) once.
 import * as T from 'three'
 import {LANDS,SECTORS} from './lands.mjs'
+import {finds,placeName,WING,KINDS} from './places.mjs'
 import {passport} from './passport.mjs'
 import {emblems,mix,outsideBounds,outsideSheet} from './map-art.mjs'
 
@@ -68,7 +69,9 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  }
 
  // ---- going somewhere ----
+ let aim=null // while set, going somewhere only says where that would be
  function go(name,level,x,z,tx,tz,note=''){
+   if(aim)return aim({name,l:level,x,z})
    // real walking, where there is some: this puts the visitor there, on foot
    const put=window.study.work?.go
    if(put){if(put.call(window.study.work,level,x,z,Math.atan2(tx-x,tz-z))!==false)return;window.study.work.stroll?.(false)} // no floor there: show it instead
@@ -78,7 +81,8 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  }
  // A view by name: walkers are put where it stands, unless it looks down on the whole park or a floor.
  function visit(id,onFoot=!!walker()){
-   const [,level,at,to]=views[id]
+   const [label,level,at,to]=views[id]
+   if(aim)return level in Y&&!id.startsWith('deck')?aim({name:label.split(' · ').at(-1),l:level,x:at[0],z:at[2]}):null
    if(onFoot&&window.study.work?.go&&level in Y&&!id.startsWith('deck')&&window.study.work.go(level,at[0],at[2],Math.atan2(to[0]-at[0],to[2]-at[2]))!==false)return
    if(walker())window.study.work?.stroll?.(false) // a walker's camera would hide the view
    choose(id)
@@ -102,7 +106,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  function goLand(land,level){
    const q=lands.filter(l=>l.land===land&&String(l.level)===level).sort((a,b)=>area(b.outline)-area(a.outline))[0];if(!q)return
    const h=heart(q.outline),dx=spring.x-h.x,dz=spring.z-h.z,l=Math.hypot(dx,dz)||1
-   go(LANDS[land].name,level,h.x,h.z,h.x+dx/l*8,h.z+dz/l*8,STORIES[land])
+   go(placeName(land,level),level,h.x,h.z,h.x+dx/l*8,h.z+dz/l*8,STORIES[land])
  }
  const stopLevel=y=>ORDER.slice(0,3).reduce((a,l)=>Math.abs(Y[l]-y)<Math.abs(Y[a]-y)?l:a,'0')
  function goStop(name){
@@ -218,16 +222,18 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="x" data-close aria-label="Close map">×</button></div>
  <div class="jobs" hidden></div><div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="legend"></div>`
  const sheet=map.querySelector('.sheet'),jobs=map.querySelector('.jobs')
- const ICON={lift:['Lift','<path d="M-3-1 0-5 3-1ZM-3 1 0 5 3 1Z"/>'],stair:['Stairs','<path d="M-5 5V2H-2V-1H1V-4H5V5Z"/>'],care:['Toilets and care','<text y="2.6" font-size="7.4" font-weight="800" text-anchor="middle">WC</text>'],
-   water:['Water','<path d="M0-5C3-1 4 1 4 2a4 4 0 0 1-8 0C-4 1-3-1 0-5Z"/>'],aid:['First aid','<path d="M-1.6-5H1.6V-1.6H5V1.6H1.6V5H-1.6V1.6H-5V-1.6H-1.6Z"/>'],till:['Tills','<path d="M-5-1H5L3.6 5H-3.6ZM-2.4-1 0-5 2.4-1 1.2-1 0-3-1.2-1Z"/>'],
+ const SHAPE={lift:['Lift','<path d="M-3-1 0-5 3-1ZM-3 1 0 5 3 1Z"/>'],stair:['Stairs','<path d="M-5 5V2H-2V-1H1V-4H5V5Z"/>'],care:['Bathrooms and care','<text y="2.6" font-size="7.4" font-weight="800" text-anchor="middle">WC</text>'],
+   water:['Water','<path d="M0-5C3-1 4 1 4 2a4 4 0 0 1-8 0C-4 1-3-1 0-5Z"/>'],aid:['First aid','<path d="M-1.6-5H1.6V-1.6H5V1.6H1.6V5H-1.6V1.6H-5V-1.6H-1.6Z"/>'],till:['Checkout','<path d="M-5-1H5L3.6 5H-3.6ZM-2.4-1 0-5 2.4-1 1.2-1 0-3-1.2-1Z"/>'],
    maps:['Maps','<path d="M-5-4-1.7-5 1.7-3.6 5-4.6V4L1.7 5-1.7 3.6-5 4.6Z"/>'],stop:['Train stop','<path d="M-3.5-5H3.5V3H-3.5ZM-2.3-3.6V-1H2.3V-3.6ZM-3 3.6-4.4 5.4H-2.6L-1.4 3.6ZM3 3.6 4.4 5.4H2.6L1.4 3.6Z" fill-rule="evenodd"/>']}
+ const ICON=Object.fromEntries(Object.entries(KINDS).map(([k,n])=>[k,[n,SHAPE[k]?.[1]||'']]))
  const badge=(kind,x,y,s,label)=>`<g transform="translate(${x} ${y}) scale(${s})" class="badge"><title>${esc(label||ICON[kind][0])}</title>${signs?signs.badge(kind):`<circle r="8.5"/>${ICON[kind][1]}`}</g>`
  let tab='0',zoom=0,drawn=null,crew=null // crew: the shift's own pins while somebody works
  function marks(level){
    const out=[],add=(kind,x,z,label)=>{if(!out.some(m=>m.kind===kind&&Math.hypot(m.x-x,m.z-z)<(kind==='till'?14:3.5)))out.push({kind,x,z,label})}
    for(const c of P.cores||[])if(String(c.level)===level&&ICON[c.kind==='freight'?'lift':c.kind])add(c.kind==='freight'?'lift':c.kind,c.box[0]+c.box[2]/2,c.box[1]+c.box[3]/2,c.tag)
-   for(const r of rooms)if(r.level===level&&r.p==='CARE')add('care',r.b[0]+r.b[2]-1.6,r.b[1]+r.b[3]-1.6,r.name)
-   for(const [n,l,x,z] of P.props||[])if(String(l)===level){const k=n.split('_')[0];if(k==='water')add('water',x,z);else if(k==='aed')add('aid',x,z);else if(k==='map')add('maps',x,z)}
+   for(const r of rooms)if(r.level===level&&/pond|reed|washroom|toilet/i.test(r.name))add('care',r.b[0]+r.b[2]-1.6,r.b[1]+r.b[3]-1.6,r.name)
+   for(const m of finds(P,D,level))if(!out.some(o=>o.kind===m.kind&&Math.hypot(o.x-m.x,o.z-m.z)<3.5))out.push(m)
+   for(const [n,l,x,z] of P.props||[])if(String(l)===level){const k=n.split('_')[0];if(k==='water')add('water',x,z);else if(k==='map')add('maps',x,z)}
    // lifts and stairs drawn as items too: the Underway has no towers
    for(const i of P.items||D.items||[])if(String(i.l)===level){const k=i.k==='counter'?'till':i.k==='stairs'?'stair':i.k==='stair'||i.k==='lift'?i.k:null;if(k)add(k,i.b[0]+i.b[2]/2,i.b[1]+i.b[3]/2,k==='till'?undefined:i.tag)}
    return out
@@ -241,10 +247,12 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    }
    return out
  }
+  const wingHere=()=>{const w=where();return !w.cut&&!w.whole&&w.x<WING}
+ const onSheet=(level,x)=>level==='B'||x>=WING||wingHere()
  function bounds(level){
-   const b=(D.floors?.[level]||[[-40,0,80,80]]).map(([x,z,w,d])=>[x,z,x+w,z+d])
-   for(const r of rooms)if(r.level===level)b.push([r.b[0],r.b[1],r.b[0]+r.b[2],r.b[1]+r.b[3]])
-   for(const [x,z,y] of Object.values(P.stops||{}))if(stopLevel(y)===level)b.push([x-3,z-3,x+3,z+3])
+   const b=(D.floors?.[level]||[[-40,0,80,80]]).filter(([x,,w])=>onSheet(level,x+w/2)).map(([x,z,w,d])=>[x,z,x+w,z+d])
+   for(const r of rooms)if(r.level===level&&onSheet(level,r.b[0]+r.b[2]/2))b.push([r.b[0],r.b[1],r.b[0]+r.b[2],r.b[1]+r.b[3]])
+   for(const [x,z,y] of Object.values(P.stops||{}))if(stopLevel(y)===level&&onSheet(level,x))b.push([x-3,z-3,x+3,z+3])
    const x0=Math.min(...b.map(q=>q[0]))-3,z0=Math.min(...b.map(q=>q[1]))-3,x1=Math.max(...b.map(q=>q[2]))+3,z1=Math.max(...b.map(q=>q[3]))+3
    return {x0,z0,x1,z1,w:x1-x0,h:z1-z0}
  }
@@ -278,8 +286,8 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    const fitted=(str,x,z,w,h,cls)=>{const size=Math.max(10,Math.min(15,Math.round(Math.min(w,h)*ppm/7)));w-=px(8);h-=px(6)
      const flat=text(str,x,z,w,h,cls,size);if(flat||h<=w)return flat;const up=text(str,x,z,h,w,cls,size);return up&&`<g transform="rotate(-90 ${X(x)} ${Z(z)})">${up}</g>`}
    let base='',ground='',named='',labels=''
-   const icons=marks(level),taken=icons.map(m=>[m.x-px(11),m.z-px(11),px(22),px(22)])
-   for(const b of D.floors?.[level]||[])base+=rect(b,'slab')
+   const icons=marks(level).filter(m=>onSheet(level,m.x-2)),taken=icons.map(m=>[m.x-px(11),m.z-px(11),px(22),px(22)])
+   for(const b of D.floors?.[level]||[])if(onSheet(level,b[0]+b[2]/2))base+=rect(b,'slab')
    for(const b of D.holes?.[level]||[])base+=rect(b,'hole')
    const zones=level==='B'?sectors():[]
    for(const s of zones)for(const b of s.rects)base+=rect(b,'sector',`fill="${SECTORS[s.key]}"`)
@@ -287,12 +295,14 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    for(const m of icons)if(!built(m.x,m.z))base+=`<circle class="garden" cx="${X(m.x)}" cy="${Z(m.z)}" r="${Math.max(4,px(20))}"/>`
    for(const [name,[x,z,y]] of Object.entries(P.stops||{}))if(stopLevel(y)===level&&!built(x,z)){const [x0,x1,z0,z1]=P.platforms?.[name]||[x-3,x+3,z-3,z+3];base+=rect([x0-4,z0-4,x1-x0+8,z1-z0+8],'garden','rx="4"')}
    for(const i of P.items||D.items||[])if(String(i.l)===level&&i.k==='lane')base+=rect(i.b,/walk/i.test(i.tag)?'lane walk':'lane')
-   const here=lands.filter(l=>String(l.level)===level).sort((a,b)=>area(b.outline)-area(a.outline))
-   for(const l of here){const c=LANDS[l.land];ground+=`<path class="land" d="${[l.outline,...(l.holes||[])].map(r=>path(r)+'Z').join('')}" fill="${mix(c.floor[1],'#f6ecd4',.62)}" stroke="${c.wall[1]}" fill-rule="evenodd" ${button('land:'+l.land,c.name)}><title>${esc(c.name)}</title></path>`}
-   const shown=rooms.filter(r=>r.level===level)
+   const here=lands.filter(l=>String(l.level)===level&&onSheet(level,l.outline.reduce((s,p)=>s+p[0],0)/l.outline.length)).sort((a,b)=>area(b.outline)-area(a.outline))
+   for(const l of here){const c=LANDS[l.land];ground+=`<path class="land" d="${[l.outline,...(l.holes||[])].map(r=>path(r)+'Z').join('')}" fill="${mix(c.floor[1],'#f6ecd4',.62)}" stroke="${c.wall[1]}" fill-rule="evenodd" ${button('land:'+l.land,placeName(l.land,level))}><title>${esc(placeName(l.land,level))}</title></path>`}
+   // a room's name moves up or down where pictures stand in its middle
+   const clearBand=(x,z,w,d)=>{const hits=v=>icons.filter(m=>m.x>x&&m.x<x+w&&Math.abs(m.z-v)<px(14)).length;return d*ppm<24||!hits(z+d/2)?z+d/2:[.5,.8,.2,.74,.26].map(f=>z+d*f).sort((a,b)=>hits(a)-hits(b))[0]}
+   const shown=rooms.filter(r=>r.level===level&&onSheet(level,r.b[0]+r.b[2]/2))
    for(const r of shown){
      const [x,z,w,d]=r.b,land=landAt(level,x+w/2,z+d/2),c=land&&LANDS[land],[field,edge]=c?[c.wall[1],c.metal[0]]:D.palette?.[r.p]||['#5a4a80','#8d7ab8'],ink=lum(field)>.55?'#1d1230':'#fff4da'
-     named+=`<g class="room" ${button('room:'+r.id,r.name)}><title>${esc(r.name)}</title>${rect([x+.15,z+.15,w-.3,d-.3],'',`rx="1.2" fill="${field}" stroke="${edge}"`)}<g fill="${ink}">${fitted(r.name,x+w/2,z+d/2,w-.6,d-.4,'rname')}</g></g>`
+     named+=`<g class="room" ${button('room:'+r.id,r.name)}><title>${esc(r.name)}</title>${rect([x+.15,z+.15,w-.3,d-.3],'',`rx="1.2" fill="${field}" stroke="${edge}"`)}<g fill="${ink}">${fitted(r.name,x+w/2,clearBand(x,z,w,d),w-.6,Math.max(d-.4-Math.abs(clearBand(x,z,w,d)-z-d/2)*2,Math.min(d-.4,px(28))),'rname')}</g></g>`
    }
    // the spring: a round eye with its spiral
    if(['0','1','2'].includes(level)){
@@ -337,7 +347,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    for(const key of new Set(here.map(l=>l.land))){
      const o=here.find(l=>l.land===key).outline,xs=o.map(p=>p[0]),zs=o.map(p=>p[1]),spots=[]
      for(let x=Math.min(...xs)+1;x<Math.max(...xs);x+=1)for(let z=Math.min(...zs)+1;z<Math.max(...zs);z+=1)if(inside(o,x,z))spots.push([x,z,edgeDist(o,x,z)])
-     const before=taken.length,name=settle(LANDS[key].name,spots,[13,12,11],'lname')
+     const before=taken.length,name=settle(placeName(key,level),spots,[13,12,11,10],'lname')
      labels+=name
      if(name&&signs){ // above the name, or below, wherever it touches nothing
        const [bx,bz,bw,bh]=taken[before],s=px(22),mx=bx+bw/2
@@ -369,7 +379,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    const add=(name,x,z,tx,tz,view)=>out.push({name,x,z,tx,tz,view})
    if(S.Walk)add('Covered walk',...mid(S.Walk),0,10)
    add('Front plaza',-17,-25,-8,-10);add('Front garden',13,-23,13,-14)
-   if(S.Motor)add('Car park',...mid(S.Motor),(S.Motor[0]+S.Motor[1])/2,0)
+   if(S.Motor)add('Parking',...mid(S.Motor),(S.Motor[0]+S.Motor[1])/2,0)
    if(S.Dock)add('Arrival dock',...mid(S.Dock),30,0)
    if(S.Road)add('Crew road',-86,(S.Road[2]+S.Road[3])/2,-150,(S.Road[2]+S.Road[3])/2)
    const rail=P.platforms?.RAIL;if(rail)add('Rail garden',(rail[0]+rail[1])/2-5,(rail[2]+rail[3])/2,rail[1],(rail[2]+rail[3])/2)
@@ -391,7 +401,12 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    for(const b of map.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',String(b.dataset.level==='out'))
    place()
  }
+ function lit(){
+   const w=where(),mine=w.level==='G'?'G':w.level
+   for(const b of map.querySelectorAll('[role=tab]')){const me=!w.cut&&!w.whole&&(outdoors(w)?b.dataset.level==='out':b.dataset.level===mine);b.classList.toggle('me',me);b.setAttribute('aria-description',me?'You are here':'')}
+ }
  function place(){
+   lit()
    const g=sheet.querySelector('[data-you]');if(!g||!drawn)return
    const w=where(),on=drawn.level==='out'?w.level==='0'&&!w.cut&&!w.whole:w.level===drawn.level&&!w.cut&&!w.whole
    g.style.display=on?'':'none'
@@ -414,15 +429,34 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  document.addEventListener('pointerlockchange',()=>{if(map.open&&document.pointerLockElement)document.exitPointerLock()})
  map.addEventListener('close',()=>{clearInterval(ticking);const c=crew;crew=null;c?.closed()})
  window.study.map=openMap // M in a walk and the map boards in the park call this
- function travel(act){
-   const [kind,id]=act.split(':');map.close()
+ function jump(act){
+   const [kind,id]=act.split(':')
    if(kind==='spot'){const s=spots[id];return s.view?visit(s.view):go(s.name,'0',s.x,s.z,s.tx,s.tz)}
    if(kind==='room')goRoom(rooms.find(r=>r.id===id));else if(kind==='land')goLand(id,tab);else goStop(id)
  }
+ // A name on the map offers the way there first, and the jump second.
+ const choice=el('div',{class:'choice',hidden:''},'<b></b><button data-way class="first">Show the way</button><button data-jump>Jump there</button>')
+ sheet.after(choice)
+ let chosen=null
+ function travel(act){
+   if(!window.study.work?.guide){map.close();return jump(act)}
+   let found=null;aim=g=>{found=g};jump(act);aim=null
+   chosen={act,goal:found};choice.hidden=false
+   const name=sheet.querySelector(`[data-go="${act}"]`)?.getAttribute('aria-label')||found?.name||''
+   choice.firstChild.textContent=name;if(found)found.name=name.replace(/^./,c=>c.toUpperCase())
+   choice.querySelector('[data-way]').hidden=!found;choice.querySelector(found?'[data-way]':'[data-jump]').focus()
+ }
+ choice.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return
+   const {act,goal}=chosen;map.close()
+   if(b.hasAttribute('data-way')&&window.study.work.guide(goal))return
+   jump(act)
+ })
+ map.addEventListener('close',()=>{choice.hidden=true})
  map.addEventListener('click',e=>{
    const t=e.target.closest('[data-level],[data-zoom],[data-go],[data-job]');if(!t)return
    if(t.dataset.job){crew?.pick(t.dataset.job);map.close();return}
-   if(t.dataset.level){tab=t.dataset.level;drawMap();centre()}
+   if(t.dataset.level){choice.hidden=true;tab=t.dataset.level;drawMap();centre()}
    else if(t.dataset.zoom){zoom=Math.max(-2,Math.min(4,zoom+ +t.dataset.zoom));drawMap();centre()}
    else travel(t.dataset.go)
  })
@@ -442,7 +476,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    const spot=[tgt,at].map(([x,,z])=>({x,z}))
    const land=spot.map(p=>landAt(level,p.x,p.z)).find(Boolean)
    const room=spot.map(p=>roomAt(level,p.x,p.z)).find(Boolean)
-   const name=land?LANDS[land].name:room&&['CREW','WORK','BRIEF','HUSH','CAFE','PLAY','PERF'].includes(room.p)&&level!=='B'?LANDS.crew.name:null
+   const name=land?placeName(land,level):room&&['CREW','WORK','BRIEF','HUSH','CAFE','PLAY','PERF'].includes(room.p)&&level!=='B'?LANDS.crew.name:null
    return [levels[level]+(name&&name!==levels[level]?' · '+name:''),ORDER.indexOf(level)]
  }
  const list=places.querySelector('.list'),find=places.querySelector('input')

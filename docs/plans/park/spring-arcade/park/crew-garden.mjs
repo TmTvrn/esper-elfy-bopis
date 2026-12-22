@@ -8,7 +8,7 @@ const rnd=n=>{const s=sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
 // a tuft of blades, a leafy mound with blossom, or a tall seed-lantern plant
 function tuft(b,x,y,z,s,k){for(let i=0;i<6;i++){const a=i*1.05+k,l=s*(.7+.4*rnd(i+k));b.tri([x-.05*s*cos(a),y,z+.05*s*sin(a)],[x+.05*s*cos(a),y,z-.05*s*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k)%5]});b.tri([x+.05*s*cos(a),y,z-.05*s*sin(a)],[x-.05*s*cos(a),y,z+.05*s*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k+1)%5]})}}
 function mound(b,x,y,z,s,k){b.ball(.5*s,x,y+.18*s,z,{c:[LEAF[(k+3)%5],LEAF[(k+2)%5]],detail:1,s:[1.1,.8,1]});b.ball(.32*s,x+.36*s,y+.12*s,z-.18*s,{c:LEAF[(k+1)%5],detail:0});for(let i=0;i<5;i++){const a=i*2.4+k,r=.34*s;b.ball(.075*s,x+r*cos(a),y+.42*s+.1*s*sin(i*3),z+r*sin(a),{c:BLOOM[(k+(i>4?1:0))%5],gem:1})}}
-function lantern(b,x,y,z,s,k){b.bar([[x,y,z],[x+.05*s,y+.7*s,z],[x+.22*s,y+1.25*s,z]],.035*s,{c:LEAF[0],n:5});b.bar([[x+.03*s,y+.55*s,z],[x-.2*s,y+1.0*s,z+.05]],.028*s,{c:LEAF[0],n:5});for(const [u,h] of[[.28,1.1],[-.24,.88]]){b.lathe([[.02,.16],[.13,.06],[.11,-.08],[.02,-.17]],x+u*s,y+h*s,z,{c:BLOOM[k%5],n:6,s});b.ball(.055*s,x+u*s,y+(h-.17)*s,z,{c:WARM,glow:true,gem:1})}for(let i=0;i<4;i++){const a=i*PI/2+k;b.ball(.2*s,x+.18*s*cos(a),y+.1*s,z+.18*s*sin(a),{c:LEAF[(i+k)%5],detail:0,s:[1,.45,1]})}}
+function lantern(b,x,y,z,s,k){b.bar([[x,y,z],[x+.05*s,y+.7*s,z],[x+.22*s,y+1.25*s,z]],.035*s,{c:LEAF[0],n:5});b.bar([[x+.03*s,y+.55*s,z],[x-.2*s,y+1.0*s,z+.05]],.028*s,{c:LEAF[0],n:5});for(const [u,h] of[[.28,1.1],[-.24,.88]]){b.lathe([[.02,.16],[.13,.06],[.11,-.08],[.02,-.17]],x+u*s,y+h*s,z,{c:BLOOM[k%5],n:5,s});b.ball(.055*s,x+u*s,y+(h-.17)*s,z,{c:WARM,glow:true,gem:1})}for(let i=0;i<4;i++){const a=i*PI/2+k;b.ball(.2*s,x+.18*s*cos(a),y+.1*s,z+.18*s*sin(a),{c:LEAF[(i+k)%5],detail:0,s:[1,.45,1]})}}
 // What feet, seeds and a mower do to a lawn in a summer: earth worn bare between the gate, the tables and the beds, patches of
 // clover, and drifts of flowers where nobody walks.
 function lawn(b){
@@ -16,14 +16,14 @@ function lawn(b){
  const walk=z=>-49.2+.28*sin(z*.33)
  for(let i=0;i<52;i++){const z=2.6+i*.95;blob(walk(z)+.12*sin(i),z,.95+.2*rnd(i),.75,.0935+.0004*(i%3),EARTH[i%3],i)}
  // short cuts: to every table, to the beds on both sides, to the side paths
- const cut=(x0,z0,x1,z1,k)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(2,Math.round(L/.62));for(let i=0;i<=n;i++){const t=i/n;blob(x0+(x1-x0)*t+.1*sin(i*2+k),z0+(z1-z0)*t,.42+.12*rnd(i+k),.4,.092+.0004*((i+k)%3),EARTH[(i+k)%3],i+k*7,7)}}
+ const cut=(x0,z0,x1,z1,k)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(2,Math.round(L/.8));for(let i=0;i<=n;i++){const t=i/n;blob(x0+(x1-x0)*t+.1*sin(i*2+k),z0+(z1-z0)*t,.42+.12*rnd(i+k),.4,.092+.0004*((i+k)%3),EARTH[(i+k)%3],i+k*7,7)}}
  for(let i=0;i<7;i++){const z=11+i*6;cut(walk(z)-.6,z-.5,-50.6,z,i)}
  for(const [z,k] of[[11.6,1],[20.4,2],[27.7,3],[37.4,4],[45.6,5]])cut(walk(z)+.6,z+.4,-47.3,z,k)
  for(const [z,k] of[[6.6,6],[24.4,7],[41,8],[51.1,9]])cut(walk(z)+.5,z,-44.2,z,k)
  // clover mats, darker and lighter than the grass, away from the walk
  for(let i=0;i<34;i++){const x=-53.7+11*rnd(i*5+1),z=3+49*rnd(i*3+8);if(Math.abs(x-walk(z))<1.5)continue;blob(x,z,.5+.6*rnd(i),.4+.5*rnd(i+9),.0922+.0003*(i%4),i%3?'#5c9d5c':'#97d083',i,8)}
  // drifts: a few dozen heads of one or two colours, thick in the middle, thin at the edge
- for(const [x,z,w,d,c,q] of[[-52.6,14.2,.9,1.5,0,2],[-47.2,15.8,.8,1.9,1,4],[-52.8,26,.9,1.4,3,1],[-46.4,32.6,1.0,2.4,2,0],[-52.7,38.2,.8,1.6,4,1],[-47.0,41.9,.8,.9,0,3],[-52.6,50.0,1.0,1.2,1,2],[-46.6,49.0,1.1,1.6,3,0]])for(let i=0;i<22;i++){const a=i*2.4,r=Math.sqrt((i+.5)/22)*(.85+.3*rnd(i)),u=x+w*r*cos(a),v=z+d*r*sin(a),h=.17+.12*rnd(i+c*9);b.tri([u-.025,.09,v],[u+.025,.09,v],[u,h,v],{c:LEAF[i%5]});b.ball(.055+.014*(i%3),u,h,v,{c:BLOOM[i%4?c:q],gem:1,s:[1,.45,1]})}
+ for(const [x,z,w,d,c,q] of[[-52.6,14.2,.9,1.5,0,2],[-47.2,15.8,.8,1.9,1,4],[-52.8,26,.9,1.4,3,1],[-46.4,32.6,1.0,2.4,2,0],[-52.7,38.2,.8,1.6,4,1],[-47.0,41.9,.8,.9,0,3],[-52.6,50.0,1.0,1.2,1,2],[-46.6,49.0,1.1,1.6,3,0]])for(let i=0;i<16;i++){const a=i*2.4,r=Math.sqrt((i+.5)/16)*(.85+.3*rnd(i)),u=x+w*r*cos(a),v=z+d*r*sin(a),h=.17+.12*rnd(i+c*9);b.tri([u-.025,.09,v],[u+.025,.09,v],[u,h,v],{c:LEAF[i%5]});b.ball(.055+.014*(i%3),u,h,v,{c:BLOOM[i%4?c:q],gem:1,s:[1,.45,1]})}
 }
 // The gardener's corner at the north end: a lean-to with the long tools, a potting shelf, a can, and a barrel under the gutter.
 function toolCorner(b){b.at(-52.6,0,52.2,0,()=>{
@@ -58,9 +58,9 @@ export function roofGarden({level='2',y=0}){
    for(const [z,d,k] of[[11.6,2.6,0],[20.4,2.6,2],[27.7,2.3,1],[37.4,2.4,3],[45.6,2.6,4]])bed(-46.7,z,.95,d,k)
    for(const [z,d,k] of[[11,5,1],[17,5,3],[23,5,0],[29,5,2],[35,5,4],[41,5,1],[47,5,3]])bed(-54.0,z,.9,d-.5,k)
    // pergola: vines up the posts, a leafy edge, bell lamps on long cords
-   for(const z of[8,14,20,26,32,38,44,50])for(const x of[-53.2,-48.2]){for(let i=0;i<5;i++){const a=i*1.75+z;b.ball(.29+.07*rnd(i+z),x+.14*cos(a),.6+i*.6,z+.17*sin(a),{c:LEAF[(i+z)%5|0],detail:0,s:[1,1.05,1]});if(i%4===1)b.ball(.06,x+.33*cos(a),.56+i*.33,z+.33*sin(a),{c:BLOOM[(i+z)%5|0],gem:1})}
+   for(const z of[8,14,20,26,32,38,44,50])for(const x of[-53.2,-48.2]){for(let i=0;i<4;i++){const a=i*1.75+z;b.ball(.32+.07*rnd(i+z),x+.14*cos(a),.6+i*.78,z+.17*sin(a),{c:LEAF[(i+z)%5|0],detail:0,s:[1,1.05,1]});if(i%4===1)b.ball(.06,x+.33*cos(a),.56+i*.33,z+.33*sin(a),{c:BLOOM[(i+z)%5|0],gem:1})}
      b.box(.42,.5,.42,x,.27,z,{c:[INK,NAVY],bevel:.05});b.box(.3,.08,.3,x,3.2,z,{c:ORANGE})}
-   for(const x of[-53.2,-48.2])for(let i=0;i<24;i++){const z=7.6+i*1.85;b.ball(.48+.12*rnd(i+x),x+.24*(rnd(i*2)-.5),3.52-.16*rnd(i),z,{c:LEAF[(i*3)%5],detail:0,s:[1,.72,1.75]});if(i%3===1)b.bar([[x,3.4,z],[x+.08,3.0-.4*rnd(i),z+.05]],.03,{c:LEAF[1],n:4});if(i%4===2)b.ball(.07,x+.05,3.22,z+.1,{c:BLOOM[i%5],gem:1})}
+   for(const x of[-53.2,-48.2])for(let i=0;i<19;i++){const z=7.6+i*2.33;b.ball(.56+.12*rnd(i+x),x+.24*(rnd(i*2)-.5),3.52-.16*rnd(i),z,{c:LEAF[(i*3)%5],detail:0,s:[1,.72,1.75]});if(i%3===1)b.bar([[x,3.4,z],[x+.08,3.0-.4*rnd(i),z+.05]],.03,{c:LEAF[1],n:4});if(i%4===2)b.ball(.07,x+.05,3.22,z+.1,{c:BLOOM[i%5],gem:1})}
    for(let i=0;i<8;i++){const z=9.4+i*5.6,x=-50.7+(i%2?.7:-.7);b.cyl(.012,.9,x,3.0,z,{c:INK,n:4});b.lathe([[.05,.3],[.12,.26],[.28,.02],[.3,0]],x,2.32,z,{c:[ORANGE,POP,'#4cd6c5'][i%3],n:9});b.ball(.12,x,2.35,z,{c:WARM,glow:true,detail:1})}
    // the blank side of the skylights: timber trellis with climbers and seed lamps
    for(const [z0,n] of[[12.9,4],[31.9,4]])for(let i=0;i<n;i++)b.at(-55.92,0,z0+1.75+i*3.55,-PI/2,()=>{for(let k=0;k<5;k++)b.box(.07,2.5,.06,-1.4+k*.7,1.55,0,{c:[WOOD2,WOOD]});for(let k=0;k<4;k++)b.box(3.1,.07,.06,0,.6+k*.65,-.05,{c:WOOD})
@@ -71,11 +71,11 @@ export function roofGarden({level='2',y=0}){
    toolCorner(b)
    bed(-50.9,8.1,1.7,.9,1);bed(-52.0,3.3,.9,2.4,2)
    // under the pergola: round stone tables with a flower bowl, three felt stools each
-   for(let i=0;i<7;i++){const z=11+i*6,x=-51.4+.3*(i%2);b.cyl(1.7,.03,x,.09,z,{c:STONE[(i+1)%4],n:12});b.cyl(1.5,.034,x,.092,z,{c:STONE[(i+2)%4],n:12});b.lathe([[.34,0],[.2,.08],[.12,.4],[.16,.68]],x,.08,z,{c:[INK,NAVY],n:8});b.cyl(.72,.08,x,.8,z,{c:[WOOD2,WOOD],n:12});b.ring(.72,.03,x,.8,z,{c:ORANGE,rx:PI/2,n:16,m:4})
+   for(let i=0;i<7;i++){const z=11+i*6,x=-51.4+.3*(i%2);b.cyl(1.7,.03,x,.09,z,{c:STONE[(i+1)%4],n:12});b.cyl(1.5,.034,x,.092,z,{c:STONE[(i+2)%4],n:12});b.lathe([[.34,0],[.2,.08],[.12,.4],[.16,.68]],x,.08,z,{c:[INK,NAVY],n:8});b.cyl(.72,.08,x,.8,z,{c:[WOOD2,WOOD],n:12});b.ring(.72,.03,x,.8,z,{c:ORANGE,rx:PI/2,n:12,m:3})
      b.lathe([[.08,0],[.2,.1],[.22,.14]],x,.84,z,{c:[ORANGE,POP,'#4cd6c5'][i%3],n:8});mound(b,x,.93,z,.34,i);for(let k=0;k<3;k++){const a=k*tau/3+i,u=x+1.12*cos(a),v=z+1.12*sin(a);b.lathe([[.24,0],[.28,.1],[.26,.38],[.2,.44]],u,.08,v,{c:[['#c2662c',ORANGE],['#1f6a6f','#4cb6b0'],['#c79a1e',POP]][(i+k)%3],n:9})}}
    // lookout at the south end: a round timber deck, an outer bench, two spotting scopes, a compass in the floor
    b.at(-57,0,2.45,0,()=>{b.cyl(1.95,.06,0,.03,.1,{c:[WOOD2,WOOD],n:16});b.ring(1.95,.05,0,.06,.1,{c:ORANGE,rx:PI/2,n:24,m:4});for(let i=0;i<8;i++){const a=i*tau/8,q=(u,v)=>[u*cos(a)-v*sin(a),u*sin(a)+v*cos(a)+0];b.slab([q(-.1,.35),q(.1,.35),q(0,i%2?1.05:1.6)],.02,0,.068,.3,{c:i%2?NAVY:POP,rx:-PI/2})}
-     for(const u of[-1.1,1.1])b.at(u,.05,-1.3,u*.18,()=>{b.lathe([[.26,0],[.2,.08],[.06,.14],[.05,1.0],[.1,1.06]],0,0,0,{c:[INK,NAVY],n:8});b.at(0,1.26,0,0,()=>{b.chamfer(.44,.26,.5,0,0,0,{c:[ORANGE,'#ffb56e'],r:.07});for(const s of[-1,1]){b.cyl(.085,.34,s*.11,.01,-.34,{c:NAVY,rx:PI/2,n:10});b.cyl(.07,.02,s*.11,.01,-.52,{c:'#9eeee4',glow:true,rx:PI/2,n:10});b.cyl(.05,.1,s*.09,.03,.29,{c:INK,rx:PI/2,n:8})}b.ball(.06,.26,0,0,{c:POP})})})})
+     for(const u of[-1.1,1.1])b.at(u,.05,-1.3,u*.18,()=>{b.lathe([[.26,0],[.2,.08],[.06,.14],[.05,1.0],[.1,1.06]],0,0,0,{c:[INK,NAVY],n:8});b.at(0,1.26,0,0,()=>{b.chamfer(.44,.26,.5,0,0,0,{c:[ORANGE,'#ffb56e'],r:.07});for(const s of[-1,1]){b.cyl(.085,.34,s*.11,.01,-.34,{c:NAVY,rx:PI/2,n:10});b.cyl(.07,.02,s*.11,.01,-.52,{c:'#9eeee4',glow:true,rx:PI/2,n:10});b.cyl(.05,.1,s*.09,.03,.29,{c:INK,rx:PI/2,n:8})}b.ball(.06,.26,0,0,{c:POP,detail:0})})})})
    for(const [x,z,k] of[[-61.2,1.35,2],[-52.6,1.35,0],[-46.5,1.35,3]])bed(x,z,2.6,.95,k)
  },'crew',level,0,y,0,0,false)
 }
@@ -136,5 +136,5 @@ export function layby({level='0',x,z,y=0,ang=0}){
 }
 // Window walk: one spotting scope between the seats.
 export function scope({level='1',x,z,y=0,ang=0}){
- fit('scope',b=>{b.lathe([[.3,0],[.24,.08],[.07,.16],[.055,1.02],[.12,1.1]],0,0,0,{c:[INK,NAVY],n:8});b.at(0,1.24,0,0,()=>{b.cyl(.11,.7,0,.03,-.12,{c:[ORANGE,'#ffb56e'],rx:PI/2-.12,n:12});b.cyl(.14,.12,0,.08,-.5,{c:NAVY,rx:PI/2-.12,n:12});b.cyl(.11,.02,0,.09,-.57,{c:'#9eeee4',glow:true,rx:PI/2-.12,n:12});b.cyl(.06,.14,0,-.02,.28,{c:INK,rx:PI/2-.12,n:8});for(const s of[-1,1])b.ball(.055,s*.16,0,0,{c:POP})})},'crew',level,x,y,z,ang,false)
+ fit('scope',b=>{b.lathe([[.3,0],[.24,.08],[.07,.16],[.055,1.02],[.12,1.1]],0,0,0,{c:[INK,NAVY],n:8});b.at(0,1.24,0,0,()=>{b.cyl(.11,.7,0,.03,-.12,{c:[ORANGE,'#ffb56e'],rx:PI/2-.12,n:12});b.cyl(.14,.12,0,.08,-.5,{c:NAVY,rx:PI/2-.12,n:12});b.cyl(.11,.02,0,.09,-.57,{c:'#9eeee4',glow:true,rx:PI/2-.12,n:12});b.cyl(.06,.14,0,-.02,.28,{c:INK,rx:PI/2-.12,n:8});for(const s of[-1,1])b.ball(.055,s*.16,0,0,{c:POP,detail:0})})},'crew',level,x,y,z,ang,false)
 }

@@ -6,10 +6,11 @@ import {put} from './attic-trail.mjs'
 const F=12.08,GOLD='#e8ae48'
 export function lived(){
  const b=builder()
- // the folder's table between the paper houses: half a bird, a glue pot, a stack of sheets, three-lens glasses, scraps on the floor
+ // the folder's table between the paper houses: a kite half made, a finished pod, a glue pot, a stack of sheets, three-lens glasses, scraps on the floor
  b.at(-4.65,F,5.15,PI,()=>{b.chamfer(.86,.05,.6,0,.78,0,{c:['#5a2b2e','#a5583c'],r:.02});for(const x of [-.34,.34])for(const z of [-.22,.22])b.bar([[x,.76,z],[x*1.12,0,z*1.1]],.024,{c:'#4a2430',n:5,seg:2})
   for(let i=0;i<7;i++)b.box(.24,.008,.2,-.26,.81+i*.009,.1,{c:['#f7ead0','#e8583c','#f2c867','#3f74c8'][i%4],ry:.12*sin(i*3)})
   const p=[[0,.82,-.02],[.2,.83,.06],[.06,.96,.05],[-.12,.9,.08]];for(const [i,j,k,c] of [[0,1,2,'#e8583c'],[0,2,3,'#ff8a62'],[0,3,1,'#c8442e']]){b.tri(p[i],p[j],p[k],{c});b.tri(p[i],p[k],p[j],{c})}
+  for(let i=0;i<5;i++){const q=6.2832*i/5,w=6.2832*(i+1)/5,a=[.02+.055*Math.cos(q),.9,.2+.055*Math.sin(q)],c=[.02+.055*Math.cos(w),.9,.2+.055*Math.sin(w)];b.tri([.02,.81,.2],a,c,{c:'#8fd6d0'});b.tri(a,[.02,1.02,.2],c,{c:'#c3efe8'});b.tri([.02+.03*Math.cos(q),.93,.2+.03*Math.sin(q)],[.02+.16*Math.cos(q),1.03,.2+.16*Math.sin(q)],[.02,1.05,.2],{c:'#5fb3ae'})}
   b.lathe([[.05,0],[.06,.07],[.045,.1],[.05,.11]],.3,.805,.12,{n:9,c:['#2f4f9c','#7fa4e6']});b.bar([[.3,.86,.12],[.35,1.0,.16]],.008,{c:'#a5583c',n:4,seg:2});for(let i=0;i<3;i++)b.ring(.032,.006,-.06+i*.07,.83,-.2,{c:GOLD,n:10,rx:1.3});b.bar([[.17,.83,-.2],[.27,.82,-.1]],.005,{c:GOLD,n:4,seg:2})
   for(let i=0;i<14;i++)b.box(.05+.04*hash(i,2),.004,.04,-.7+1.4*hash(i,3),.012,-.5+1*hash(i,4),{c:['#f7ead0','#e8583c','#f2c867','#3f74c8'][i%4],ry:i})})
  // two strips of tape mend the front of a paper house

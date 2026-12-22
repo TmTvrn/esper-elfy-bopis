@@ -1,6 +1,7 @@
 // Shelves for the online lines that have no plan run, in present-plan metres. Pantry Row's stand on the Canopy Market
 // floor: a two-sided gondola, an open chilled case and a small freezer. plan_loop.py holds the same boxes.
 import DATA from './fill.json'
+import STOCK from '../stock.json'
 import {bay,strip,card} from './shelflight.mjs'
 const P=DATA.products
 const WOOD='#8a4a2c', DARK='#3b2230', CREAM='#fbe3b4', BOARD='#efe2c2', RED='#c4572b', TEAL='#1f7a80', LIP='#45c7b8', ICE='#dff6fb'
@@ -115,14 +116,14 @@ const ENDS={'R3/W':[-1,1],'L3/W':[1],'R1/I':[-1,1],'R3/I':[1,-1],'S5/I':[1,-1],'
 const BOXY=new Set(['carton','gamebox','tin','jar','can','headerbag','blister','clam','bag','bottle','pouch','drum','hex','bucket','tube'])
 /** The line an end shows off: one of the run's own that stands three times its size within `wide`, else the room's. */
 function hero(tag,wide){
-  const fits=k=>BOXY.has(P[k].shape)&&P[k].price&&P[k].w*3<=wide*1000&&P[k].h*3<=660&&P[k].h>=110
+  const fits=k=>BOXY.has(P[k].shape)&&P[k].price&&P[k].w*3<=wide*1000&&P[k].h*3<=550&&P[k].h>=110
   const dept=tag.split('/')[0]
   const own=(DATA.blocks[tag]||[]).slice().sort((a,b)=>b[3]-a[3]).map(b=>b[2])
   const room=Object.keys(P).filter(k=>P[k].dept===dept)
   const any=[...own,...room].find(fits)
   if(any)return [any,3]
   const k=[...own,...room].find(k=>BOXY.has(P[k].shape))||own[0]
-  return [k,Math.min(3,wide*1000/P[k].w,660/P[k].h)]
+  return [k,Math.min(3,wide*1000/P[k].w,550/P[k].h)]
 }
 function endcap(ctx,item,side,out){
   const [x,z,w,d]=item.b, along=w<d, T=Math.min(w,d), dp=.16, dept=item.p
@@ -132,15 +133,29 @@ function endcap(ctx,item,side,out){
   ctx.group('fit'+level)
   const F=face(ctx,level,e[0]+o[0]*dp/2,e[1]+o[1]*dp/2,dir,T-.02,dp)
   const q=(y0,y1,v,half=F.len/2-.02)=>[F.at(-half,up+y0,v),F.at(half,up+y0,v),F.at(half,up+y1,v),F.at(-half,up+y1,v)]
-  F.part(0,up+.86,dp-.014,F.len,1.72,.028,C.back);F.part(0,up+.05,dp/2+.01,F.len,.1,dp-.02,DARK)
-  F.part(0,up+.775,dp/2,F.len,.03,dp,C.board);F.part(0,up+.762,.004,F.len,.045,.01,C.lip)
-  bay(level,q(.79,1.5,dp-.031),dept);bay(level,q(.12,.74,dp-.031),dept);strip(level,q(1.485,1.51,dp-.04),dept);strip(level,q(.725,.745,-.002),dept)
+  F.part(0,up+.75,dp-.014,F.len,1.5,.028,C.back);F.part(0,up+.05,dp/2+.01,F.len,.1,dp-.02,DARK)
+  F.part(0,up+.665,dp/2,F.len,.03,dp,C.board);F.part(0,up+.652,.004,F.len,.045,.01,C.lip)
+  bay(level,q(.68,1.27,dp-.031),dept);bay(level,q(.12,.63,dp-.031),dept);strip(level,q(1.255,1.275,dp-.04),dept);strip(level,q(.615,.635,-.002),dept)
   const [key,s]=hero(item.tag,T-.1), p=P[key]
-  const [X,Y,Z]=F.at(0,up+.79,.085)
+  const [X,Y,Z]=F.at(0,up+.68,.085)
   out.push({level,run:item.tag,product:key,id:'hero:'+item.tag+':'+(side>0?'b':'a'),x:X,y:Y,z:Z,ang:F.ang,w:p.w/1000*s,h:p.h/1000*s,d:Math.min(.13,p.d/1000*s),display:true})
   const put=(y,v,wide,high,lines,bg)=>{const [X,Y,Z]=F.at(0,up+y,v);card(level,{x:X,y:Y,z:Z,ang:F.ang,w:wide,h:high},lines,bg)}
-  put(1.62,dp-.034,F.len-.04,.15,[[p.name,.8,'#2a1a3a']],'#ffe2a0')
-  if(p.price)put(.66,-.006,.3,.14,[[String(p.price),.95,'#8a1f4a']],'#fffaf0')
+  put(1.38,dp-.034,F.len-.04,.15,[[p.name,.8,'#2a1a3a']],'#ffe2a0')
+  if(p.price)put(.555,-.006,.3,.14,[[String(p.price),.95,'#8a1f4a']],'#fffaf0')
+}
+// The collector island's cartons are held for editions to come: every one says so, on both sides. Drawn in the old plan,
+// so the cards follow the room like the cartons do.
+function reserved(ctx){
+  const item=ctx.D.items.find(i=>i.tag==='L6/I'), run=STOCK.L6.find(r=>r.id==='L6/I')
+  if(!item||!run)return
+  const [x,z]=item.b, y=ctx.D.levels['1']+.08
+  ctx.group('fit1')
+  for(const f of run.faces){
+    if(!f.key.startsWith('brief/'))continue
+    const lines=[['Reserved for',.5,'#5a1a44'],['a new edition',.5,'#5a1a44']]
+    card('1',{x:x+f.x,y:y+f.y+.045,z:z-.012,ang:0,w:f.w*.86,h:.08},lines,'#fff1c9')
+    card('1',{x:x+f.x,y:y+f.y+.3,z:z+f.d+.006,ang:Math.PI,w:f.w*.86,h:.1},lines,'#fff1c9')
+  }
 }
 export function drawFixtures(ctx,shelfPacks,places){
   const was=[ctx.plan,ctx.own], out=[]
@@ -153,6 +168,7 @@ export function drawFixtures(ctx,shelfPacks,places){
   }
   // the north end of the pantry gondola faces the market
   endcap(ctx,{tag:'PR/W',p:'PR',l:'1',b:[-28.81,19.2,.92,3.2]},1,out)
+  ctx.plan=false;reserved(ctx)
   shelfPacks(out)
   ;[ctx.plan,ctx.own]=was
 }

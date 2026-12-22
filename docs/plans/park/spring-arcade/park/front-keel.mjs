@@ -110,7 +110,7 @@ function cradle(b){
 const LANTERNS=[]
 function lanterns(){
  const b=builder();b.cyl(.008,.22,0,-.1,0,{c:SHADE,n:4});b.lathe([[.03,-.3],[.12,-.18],[.14,0],[.06,.13]],0,-.34,0,{c:['#ffb24a','#ffe9b0'],n:7,glow:true})
- b.cyl(.09,.045,0,-.195,0,{c:BRASS,n:7,r2:.04});b.ball(.03,0,-.66,0,{c:'#ff8fb0',glow:true,gem:true})
+ b.lathe([[.2,-.36],[.185,-.27],[.11,-.19],[.03,-.16]],0,0,0,{c:[SHADE,BRASS],n:10});b.ring(.2,.012,0,-.36,0,{c:BRASS,rx:PI/2,n:14,m:4});b.ball(.03,0,-.66,0,{c:'#ff8fb0',glow:true,gem:true})
  const out=b.done(false),all=[solid,lit].map((m,i)=>{const o=new T.InstancedMesh(out[i?'glow':'solid'],m,LANTERNS.length);o.name='Keel · lanterns';o.userData.plan=o.userData.moving=true;ctx.group('props0').add(o);return o})
  const M=new T.Matrix4(),q=new T.Quaternion(),one=new T.Vector3(1,1,1),axis=new T.Vector3(0,0,1);let still=false
  const pose=t=>{const s=since(0,6);if(s<0&&still)return;still=s<0||s>16

@@ -111,7 +111,8 @@ export function mesher(wash=k=>k){
    let lo=Math.min(...P.map(p=>p[3])),hi=Math.max(...P.map(p=>p[3]))
    for(let y=lo,n=0;y<hi-1e-3&&n<40;n++){const b=band(y+slip+1e-3),top=Math.min(hi,b.hi-slip)
      let Q=cut(P,y,true);if(Q.length>2)Q=cut(Q,top,false)
-     if(Q.length>2)fan(Q,b.c===OUT.seam?b.c:weather(Q,v>0?mix(b.c,'#efd2ff',v):mix(b.c,'#1a0f2e',-v)))
+     const up=Math.max(0,Math.min(3,Math.floor((y-11)/7)))*.1   // paler by a tenth for each step up, so it stands farther off
+     if(Q.length>2)fan(Q,b.c===OUT.seam?b.c:mix(weather(Q,v>0?mix(b.c,'#efd2ff',v):mix(b.c,'#1a0f2e',-v)),'#d9c6ee',up))
      y=top}
  }
  function tri(a,b,c,seed,depth=0){
@@ -236,14 +237,14 @@ function dress(cells,xs,zs){
    const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2,y=c.top.reduce((a,b)=>a+b)/4,spread=Math.max(...c.top)-Math.min(...c.top),r=hash(i+5,j+11)
    if(spread<1.1&&y>.3){
      const roof=c.B>9&&y<ROOF+4, big=r<(roof?.035:.05)
-     if(big&&trees<85){trees++;P(['otree_a','otree_e','otree_c','otree_b','otree_d'][(i*3+j)%5],x,y-.15,z,r*90,roof?.42+r*4:.6+r*7)}
+     if(big&&trees<85){trees++;P(['otree_a','otree_e','otree_c','otree_b','otree_d'][(i*3+j)%5],x,y-.15,z,r*90,(roof?.42+r*4:.6+r*7)*(y>30?.5:y>17?.7:1))}
      else if(r<.2&&bushes<260){bushes++;P(['shrub_a','shrub_b','tuft','shrub_c','tuft','boulder_c'][(i+j*5)%6],x,y-.08,z,r*40,roof?.8:1.2)}
      else if(r>.985)P('basalt',x,y-.2,z,r*50,.7)
    }
  }))
  // South lip: vines and hung ledges over the facade.
- for(let x=-37;x<=39;x+=4.6)if(Math.abs(x)>10)P('vine',x+hash(x,1),17.4,-2.7,0,.9+hash(x,2)*.6)   // none across the sign
- for(const [x,y,z,s] of [[-30,17.4,-2.1,1.3],[-17,17.8,-2,1],[17,17.6,-2.1,1.2],[27,18.6,-2.2,1.5],[36,17.9,-2.1,1.3],[-49,11.8,-2,1]])P('ledge',x,y,z,0,s)
+ for(let x=-37;x<=39;x+=4.6)if(Math.abs(x)>10)P('vine',x+hash(x,1),17.4,-2.7,0,.6+hash(x,2)*.3)   // none across the sign
+ P('ledge',-49,11.8,-2,0,1)
  // West rim: greenery hangs down the tall wall over the crew garden, clear of the crew's mural (z 19..45).
  for(const [z,k] of [[2.4,1.3],[5.2,1],[8.6,1.5],[14.6,1.2],[17.4,1.45],[46.6,1.5],[49.6,1.15],[52.4,1.4]])P('vine',-40.75,19.55+hash(z,2)*.3,z,-PI/2,k)
  for(const [z,k] of [[1.6,1.2],[11.8,1.5],[18.6,1.1],[45.8,1.2],[53.6,1.3]])P('ledge',-40.9,18.4+hash(z,5),z,-PI/2,k)

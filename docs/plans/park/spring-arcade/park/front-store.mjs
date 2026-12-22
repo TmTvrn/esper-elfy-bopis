@@ -1,12 +1,13 @@
 // Corners that people only reach by looking: the lost and found store behind Guest care, the end wall of the Goo Sluice,
 // and the frosted window that closes the Pond's wash hall from the road.
+import {LANDS} from './lands.mjs'
 import * as T from 'three'
 import {every} from './clock.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './land-loop.mjs'
 import {star} from './front-post.mjs'
 import {ctx,V} from '../model.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', GOLD='#f0bd55', DIM='#94642a', CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', PLUM='#4a3a72'
+const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', PLUM='#4a3a72'
 const PAINT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a','#5b7cff']
 const eyes=(b,x,y,z,r=.035,gap=.07)=>{for(const s of [-1,1]){b.cyl(r,.02,x+s*gap,y,z,{c:CREAM,n:9,rx:PI/2});b.cyl(r*.5,.02,x+s*gap*.95,y,z-.012,{c:INK,n:7,rx:PI/2})}}
 // Eight things people leave behind. Each stands on y 0 and is about 30 cm wide.
@@ -51,7 +52,7 @@ function store(b){
 }
 // ---------- the wall beside the Lagoon gate, x -36.8 to -33.1, facing back into the Sluice
 function sluiceEnd(b){
- const CU='#c0713c', IRON='#2c2838', GOO='#b4f53a', BRASS='#f0a12b'
+ const CU=LANDS.pipe.metal[0], IRON='#2c2838', GOO='#b4f53a', BRASS=mix(CU,'#ffffff',.18)
  b.at(-34.95,Y,39.86,0,()=>{
    b.box(3.6,.55,.1,0,.28,-.03,{c:IRON,bevel:.03});b.box(3.6,.07,.16,0,.58,-.05,{c:BRASS,bevel:.02});b.box(3.6,.05,.1,0,3.62,-.04,{c:CU});b.box(3.4,.028,.04,0,3.56,-.08,{c:GOO,glow:true})
    for(const x of [-1.8,0,1.8])b.box(.14,3.0,.12,x,2.1,-.04,{c:CU,bevel:.03})
@@ -70,16 +71,16 @@ function sluiceEnd(b){
 }
 // ---------- the Pond's own front on the plaza, x 26.5 to 35.5: frosted water windows, a door, and lilies over the openings
 const TILE=['#38a398','#46b8aa','#2f938b','#5accba'], WATER=['#2b7f96','#3fa9b4','#7fd6d0','#c9f6ea'], BLOOM=['#ff8fb8','#ffc3d6','#e0588f']
-// The back of the claim desk, x 30.05 to 31.75: guests' bags wait here on numbered pegs.
+// The back of the claim desk, x 30.35 to 31.75: guests' bags wait here on numbered pegs.
 function pegs(b){
- const W=1.66, C=['#5a4596','#6f58b0']
- b.at(30.9,Y,14.87,0,()=>{
-   b.box(W,1.9,.04,0,3.8,0,{c:C});for(const [x,k] of [[-.52,.7],[0,1.1],[.52,.7]]){star(b,.3*k,x,3.95,-.05,{c:x?TEAL:GOLD,d:.04});b.ring(.36*k,.015,x,3.95,-.03,{c:GOLD,n:18,m:4})}
+ const W=1.36, C=['#5a4596','#6f58b0']
+ b.at(31.05,Y,14.87,0,()=>{
+   b.box(W,1.9,.04,0,3.8,0,{c:C});for(const [x,k] of [[-.43,.6],[0,1.0],[.43,.6]]){star(b,.3*k,x,3.95,-.05,{c:x?TEAL:GOLD,d:.04});b.ring(.36*k,.015,x,3.95,-.03,{c:GOLD,n:18,m:4})}
    b.box(W+.1,.09,.66,0,2.86,-.3,{c:GOLD,bevel:.02});for(const s of [-1,1])b.box(.06,2.8,.58,s*(W/2),1.42,-.29,{c:[DEEP,TEAL]})})
- b.at(30.9,Y,14.29,0,()=>{
+ b.at(31.05,Y,14.29,0,()=>{
    b.box(W,2.8,.04,0,1.42,0,{c:C});b.box(W,.14,.07,0,.07,-.02,{c:INK});for(const y of [1.02,1.88,2.66])b.box(W,.07,.08,0,y,-.03,{c:GOLD,bevel:.015});b.box(W-.12,.025,.04,0,2.75,-.06,{c:WARM,glow:true})
-   for(let r=0;r<3;r++)for(let i=0;i<4;i++){const x=-.6+i*.4,y=[1.02,1.88,2.66][r],k=(i*3+r*5)%7;b.bar([[x,y,-.06],[x,y-.05,-.14],[x,y+.03,-.16]],.012,{c:INK,n:4});b.cyl(.045,.015,x+.13,y,-.075,{c:CREAM,n:9,rx:PI/2})
-     if(k<6){const c=PAINT[(i+r*2)%6],h=.3+.05*(k%3);b.bar([[x-.08,y-.2,-.14],[x,y-.02,-.15],[x+.08,y-.2,-.14]],.01,{c:DIM,n:4});b.chamfer(.28,h,.13,x,y-.2-h/2,-.14,{c,r:.03});b.box(.1,.13,.012,x,y-.32,-.215,{c:CREAM})}}
+   for(let r=0;r<3;r++)for(let i=0;i<4;i++){const x=-.49+i*.32,y=[1.02,1.88,2.66][r],k=(i*3+r*5)%7;b.bar([[x,y,-.06],[x,y-.05,-.14],[x,y+.03,-.16]],.012,{c:INK,n:4});b.cyl(.045,.015,x+.13,y,-.075,{c:CREAM,n:9,rx:PI/2})
+     if(k<6){const c=PAINT[(i+r*2)%6],h=.3+.05*(k%3);b.bar([[x-.08,y-.2,-.14],[x,y-.02,-.15],[x+.08,y-.2,-.14]],.01,{c:DIM,n:4});b.chamfer(.24,h,.13,x,y-.2-h/2,-.14,{c,r:.03});b.box(.1,.13,.012,x,y-.32,-.215,{c:CREAM})}}
  })
 }
 function lily(b,x,y,z,r,k){   // an open flower seen from the front
@@ -113,8 +114,8 @@ function door(b){   // x 33.28 to 35.5; a reed curtain of glass beads hangs from
  b.bar([[a,Y+2.62,z-.06],[a+.28,Y+2.86,z-.08],[m,Y+2.96,z-.09],[c-.28,Y+2.86,z-.08],[c,Y+2.62,z-.06]],.05,{c:GOLD,n:7});lily(b,m,Y+3.0,z-.16,.24,1);b.box(c-a,.03,.34,m,Y+.015,z-.04,{c:DIM})
  for(let i=0;i<18;i++){const u=a+.09+i*(c-a-.18)/17,o=(i%2)*.05,e=1.05+.1*Math.abs(sin(i*1.3));for(let y=2.56,k=0;y>e;y-=.12,k++)b.slab([[0,.062],[.045,0],[0,-.062],[-.045,0]],.02,u,Y+y+(i%2)*.06,z+.12+o,{c:[WATER[3],WATER[2],'#ffd3dc',TILE[3]][(i*2+k)%4]})}
  b.box(c-a,.05,.12,m,Y+2.62,z+.14,{c:GOLD})
- // the door itself stands folded back inside, with a frog-like pond dweller for a handle
- b.box(.05,2.4,1.02,c+.1,Y+1.22,z+.66,{c:['#6fa596','#a8d6c4'],bevel:.015});b.box(.02,1.1,.72,c+.07,Y+1.6,z+.66,{c:WATER[3]});b.at(c+.05,Y+1.08,z+1.0,PI/2,()=>{b.ball(.09,0,0,-.03,{c:GOLD,detail:1,s:[1.25,.8,.7]});for(const s of [-1,1])b.ball(.035,s*.06,.075,-.04,{c:GOLD,detail:1});eyes(b,0,.08,-.075,.02,.06)})
+ // the door itself stands folded back inside, with a budling for a handle: one eye, a collar of petals
+ b.box(.05,2.4,1.02,c+.1,Y+1.22,z+.66,{c:['#6fa596','#a8d6c4'],bevel:.015});b.box(.02,1.1,.72,c+.07,Y+1.6,z+.66,{c:WATER[3]});b.at(c+.05,Y+1.08,z+1.0,PI/2,()=>{for(let i=0;i<6;i++)b.slab([[0,.02],[.04,.08],[0,.15],[-.04,.08]],.02,0,0,-.015,{c:DIM,rz:i*PI/3});b.lathe([[.03,-.09],[.08,-.05],[.09,.02],[.05,.1],[0,.17]],0,0,-.05,{c:GOLD,n:9,s:[1,1,.7]});b.cyl(.036,.015,0,.01,-.115,{c:CREAM,n:12,rx:PI/2});b.cyl(.017,.015,.004,.01,-.124,{c:INK,n:8,rx:PI/2})})
  // a lamp on the pier: a bud on a brass stem; under it a stone bowl that drips, for muddy boots
  const u=33.62;b.bar([[u,Y+1.95,z-.08],[u,Y+2.25,z-.2],[u,Y+2.5,z-.34]],.024,{c:GOLD,n:6});for(let k=0;k<6;k++)b.slab([[0,-.02],[.075,-.13],[0,-.27],[-.075,-.13]],.02,u+.06*sin(k*tau/6),Y+2.52,z-.34-.06*cos(k*tau/6),{c:BLOOM[k%3],ry:-k*tau/6,rx:.2});b.ball(.085,u,Y+2.34,z-.34,{c:'#fff0c4',glow:true,detail:1,s:[1,1.3,1]})
  b.at(33.5,Y,-.44,0,()=>{b.lathe([[.24,0],[.17,.1],[.15,.3],[.33,.42],[.36,.54],[.31,.55],[.26,.47],[.01,.45]],0,0,0,{c:['#7d8aa8','#b9c3cf'],n:9});b.cyl(.29,.02,0,.5,0,{c:'#8fe6e0',glow:true,n:12});b.bar([[-.05,.9,.32],[-.05,.98,.2],[-.05,.95,.06],[-.05,.88,.04]],.032,{c:GOLD,n:7});b.ball(.022,-.05,.76,.04,{c:'#c8fff4',glow:true,detail:1,s:[1,1.7,1]})

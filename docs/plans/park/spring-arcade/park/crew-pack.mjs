@@ -45,6 +45,8 @@ define('ready_shelf',b=>{
  for(let r=0;r<3;r++)for(let k=0;k<4;k++){if((r*4+k)%6===4)continue;const c=['#ffb845','#8fdcff','#8b6fd6','#4cb6b0'][(k+r)%4],x=-.99+k*.66,y=.24+r*.64
    b.chamfer(.52,.32,.48,x,y+.17,-.02,{c:[mix(c,INK,.35),c],r:.03});b.box(.55,.04,.51,x,y+.32,-.02,{c:mix(c,'#ffffff',.25)});b.box(.2,.12,.18,x-.08,y+.4,0,{c:KRAFT,ry:.3});if((r+k)%2)b.ball(.08,x+.12,y+.4,-.04,{c:PINK,gem:1});b.box(.16,.05,.02,x,y+.2,-.27,{c:INK})}
 })
+// Paths of the three parcel tubes, park metres [x, height, north]; park/moves-work.mjs sends parcels down them.
+export const TUBES=[[-63.2,10.02,4.72],[-63.2,14.72,4.88],[-58.8,18.23,5.04]].map(([x,z,h])=>[[x,1.95,z],[x,h,z],[-65.05,h,z<17?z:17.1],[-65.05,h,17.1],[-65.05,2.4,17.1]].filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1],p[2]-a[i-1][2])>.05))
 export function packRoom({level='0',y=0}){
  const at=(name,x,z,a)=>place(name,level,x,y,z,a)
  // worker faces south at the first two; the third backs onto the second aisle
@@ -56,10 +58,9 @@ export function packRoom({level='0',y=0}){
  ;[[1,4480],[9,4486],[17,4492]].forEach(([z,n0])=>{for(let i=0;i<6;i++)board({key:'cub'+(n0+i),level,x:-55.8,y,z:z+.55+i*1.1,ang:-PI/2,p:{x:0,y:1.88,w:.5,h:.15,z:-.03},bg:INK,px:300,draw:(g,W,H,L)=>L(g,String(n0+i),W/2,H/2,H*.62,W*.9,'#fff4da',INK,INK)})})
  fit('pack|tubes',b=>{
    // the parcel tubes: up from each chute, along the ceiling, down behind the ready shelves
-   const T=[[-63.2,10.02,4.72],[-63.2,14.72,4.88],[-58.8,18.23,5.04]]
-   for(const [x,z,h] of T){const path=[[x,1.95,z],[x,h,z],[-65.05,h,z<17?z:17.1],[-65.05,h,17.1],[-65.05,2.4,17.1]].filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1],p[2]-a[i-1][2])>.05)
+   for(const path of TUBES){
      b.bar(path,.24,{c:'#2fd0d6',glass:true,smooth:false,n:10})
-     for(let i=1;i<path.length;i++){const a=path[i-1],c=path[i],L=Math.hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2]),n=Math.max(1,Math.round(L/1.5));for(let k=0;k<=n;k++){const t=k/n,p=a.map((v,j)=>v+(c[j]-v)*t),up=Math.abs(c[1]-a[1])>.1,ew=Math.abs(c[0]-a[0])>.1;b.ring(.26,.05,...p,{c:ORANGE,n:10,m:3,rx:up?PI/2:0,ry:!up&&ew?PI/2:0});if(k<n&&(k+i)%2===0)b.box(.26,.2,.26,...a.map((v,j)=>v+(c[j]-v)*(t+.5/n)),{c:[KRAFT,PINK,TEAL][(k+i)%3],ry:.3})}}}
+     for(let i=1;i<path.length;i++){const a=path[i-1],c=path[i],L=Math.hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2]),n=Math.max(1,Math.round(L/2));for(let k=0;k<=n;k++){const t=k/n,p=a.map((v,j)=>v+(c[j]-v)*t),up=Math.abs(c[1]-a[1])>.1,ew=Math.abs(c[0]-a[0])>.1;b.ring(.26,.05,...p,{c:ORANGE,n:8,m:3,rx:up?PI/2:0,ry:!up&&ew?PI/2:0});if(k<n&&(k+i)%2===0)b.box(.26,.2,.26,...a.map((v,j)=>v+(c[j]-v)*(t+.5/n)),{c:[KRAFT,PINK,TEAL][(k+i)%3],ry:.3})}}}
    // the check stand, right beside the gate: read the bay number once more before the order leaves
    b.at(-64.35,0,8.95,PI/2,()=>{b.chamfer(.5,.95,.5,0,.48,0,{c:[NAVY,BLUE],r:.06});b.chamfer(.56,.06,.56,0,.97,0,{c:ORANGE,r:.02});b.box(.42,.3,.06,0,1.25,.12,{c:INK,rx:-.25,bevel:.02});b.box(.35,.22,.02,0,1.25,.08,{c:'#9eeee4',glow:true,rx:-.25})})
  },'crew',level,0,y,0,0,false)

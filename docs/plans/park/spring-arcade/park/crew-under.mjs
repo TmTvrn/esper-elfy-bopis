@@ -21,7 +21,7 @@ export const POSTS=[['suit',-59.2,30.55,PI/2],['box',-40.0,39.9,0],['box',-44.6,
 export function liftPictures({level='B',y=0}){
  for(const [k,x,z,a] of POSTS){const [c,draw]=PICS[k]
    fit('lp|'+k,b=>{b.lathe([[.17,0],[.13,.08],[.055,.14],[.05,2.0]],0,0,0,{c:[INK,NAVY],n:8});b.box(.13,.1,.13,0,.62,0,{c:AMBER});b.box(.13,.1,.13,0,.82,0,{c:INK})
-     b.cyl(.8,.12,0,2.82,0,{c:[INK,NAVY],rx:PI/2,n:20});b.ring(.79,.055,0,2.82,0,{c:AMBER,n:24});b.cyl(.7,.15,0,2.82,0,{c:[mix(c,INK,.35),c],rx:PI/2,n:20});b.ring(.71,.022,0,2.82,-.08,{c:WARM,glow:true,n:24,m:4});b.ring(.71,.022,0,2.82,.08,{c:WARM,glow:true,n:24,m:4})
+     b.cyl(.8,.12,0,2.82,0,{c:[INK,NAVY],rx:PI/2,n:16});b.ring(.79,.055,0,2.82,0,{c:AMBER,n:16,m:3});b.cyl(.7,.15,0,2.82,0,{c:[mix(c,INK,.35),c],rx:PI/2,n:16});b.ring(.71,.022,0,2.82,-.08,{c:WARM,glow:true,n:16,m:3});b.ring(.71,.022,0,2.82,.08,{c:WARM,glow:true,n:16,m:3})
      for(const f of[0,PI])b.at(0,2.8,f?.11:-.11,f,()=>draw(b))},'under',level,x,y,z,a)}
 }
 const rnd=n=>{const s=sin(n*91.7+17.3)*4758.5453;return s-Math.floor(s)}

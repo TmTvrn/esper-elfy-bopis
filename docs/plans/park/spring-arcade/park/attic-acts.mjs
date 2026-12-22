@@ -32,22 +32,30 @@ function choir(){
    tips.setMatrixAt(i,M.compose(V(x,F+4.68-h-.35*k,36.3),Q.identity(),K.set(k+.001,1.7*k+.001,k+.001)));tips.setColorAt(i,C.set(NOTES[i%7]).lerp(D.set('#ffffff'),.4))}
   tips.instanceMatrix.needsUpdate=true;tips.instanceColor.needsUpdate=true})
 }
-// Paper Lane: eleven birds on one thread rise from the folding table, fly the lane and back, and lie down flat again.
-function birds(){
- const n=11,INK=['#e8583c','#f7ead0','#3f74c8','#f2c867','#ffb7c4','#8fd6d0'],half=s=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,0,-.17,0,0,.15,s*.36,.02,.06, 0,0,-.17,s*.36,.02,.06,s*.2,.01,-.1],3));g.computeVertexNormals();return g}
- const body=new T.BufferGeometry();body.setAttribute('position',new T.Float32BufferAttribute([0,.03,-.2,0,.16,-.4,0,.02,.12, 0,.16,-.4,0,.1,-.52,0,.09,-.38, 0,.02,.1,0,.2,.42,0,-.06,.14, 0,.03,-.2,0,.02,.12,0,-.1,0],3));body.computeVertexNormals()
- const mat=()=>new T.MeshStandardMaterial({roughness:.8,side:T.DoubleSide,flatShading:true}),L=many(half(-1),n,'paper birds',mat()),R=many(half(1),n,'paper birds',mat()),B=many(body,n,'paper birds',mat()),S=many(new T.BoxGeometry(.012,.012,1),n-1,'bird thread',new T.MeshBasicMaterial({color:'#ffe3a6'})),all=[L,R,B]
- for(const m of all)for(let i=0;i<n;i++)m.setColorAt(i,C.set(INK[i%6]))
+// Paper Lane: eleven folded things on one thread rise from the folding table, fly the lane and back, and lie down flat again.
+// Kites hold steady, seed pods spin on their fins, and gliders with two eye stalks beat slowly.
+function folded(){
+ const n=11,INK=['#e8583c','#f7ead0','#3f74c8','#f2c867','#ffb7c4','#8fd6d0'],sheet=(...f)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(f.flat(2),3));g.computeVertexNormals();return g}
+ const nose=[0,0,-.4],L0=[-.31,.07,-.08],R0=[.31,.07,-.08],tail=[0,0,.4],keel=[0,-.09,-.08],crown=[0,.03,-.08]
+ const kite=sheet([nose,L0,crown],[nose,crown,R0],[L0,tail,crown],[crown,tail,R0],[nose,keel,tail],...[.5,.66,.82].flatMap((z,i)=>{const w=.1-.02*i,y=.03*(i%2?-1:1);return [[[-w,y,z-.05],[-w,y,z+.05],[0,0,z]],[[w,y,z-.05],[0,0,z],[w,y,z+.05]]]}))
+ const pod=[];for(let i=0;i<5;i++){const at=(k,r,z)=>[r*cos(tau*k/5),r*sin(tau*k/5),z],m=i+.5;pod.push([[0,0,-.3],at(i,.12,-.06),at(i+1,.12,-.06)],[at(i,.12,-.06),[0,0,.2],at(i+1,.12,-.06)],[at(m,.1,-.02),at(m+.35,.36,.2),at(m,.05,.16)],[at(m,.05,.16),at(m+.35,.36,.2),at(m+.2,.2,.38)])}
+ const wing=s=>sheet([[0,.01,-.2],[s*.27,.05,-.12],[0,0,.02]],[[s*.27,.05,-.12],[s*.56,.02,.12],[s*.25,.02,.04]],[[s*.27,.05,-.12],[s*.25,.02,.04],[0,0,.02]],[[0,0,.02],[s*.25,.02,.04],[s*.19,.01,.2]],[[0,0,.02],[s*.19,.01,.2],[0,0,.14]])
+ const hull=sheet([[0,.04,-.3],[0,-.09,-.05],[0,.03,.16]],[[0,.03,.12],[-.07,.06,.44],[0,.01,.3]],[[0,.03,.12],[0,.01,.3],[.07,.06,.44]],...[-1,1].flatMap(s=>[[[s*.02,.03,-.26],[s*.045,.03,-.21],[s*.09,.17,-.3]],[[s*.05,.15,-.3],[s*.13,.15,-.3],[s*.09,.23,-.3]]]))
+ const mat=new T.MeshStandardMaterial({roughness:.8,side:T.DoubleSide,flatShading:true}),ids=k=>Array.from({length:n},(_,i)=>i).filter(i=>i%3===k),[K0,P0,G0]=[0,1,2].map(ids)
+ const kites=many(kite,K0.length,'folded kites',mat),pods=many(sheet(...pod),P0.length,'folded pods',mat),L=many(wing(-1),G0.length,'folded gliders',mat),R=many(wing(1),G0.length,'folded gliders',mat),B=many(hull,G0.length,'folded gliders',mat),S=many(new T.BoxGeometry(.012,.012,1),n-1,'thread',new T.MeshBasicMaterial({color:'#ffe3a6'})),all=[[kites,K0],[pods,P0],[L,G0],[R,G0],[B,G0]]
+ for(const [m,q] of all)q.forEach((i,j)=>m.setColorAt(j,C.set(INK[(i*5+(i>5))%6])))
  const way=new T.CatmullRomCurve3([[-4.7,12.93,5.15],[-4.4,14.1,6.6],[-2.6,14.75,9],[3,14.55,10.6],[10,14.95,9.6],[17.4,14.6,10.4],[19.2,14.9,9.1],[15,15.2,8.3],[7,14.7,8.9],[0,15.05,8],[-4,14.2,6.9],[-4.7,12.93,5.15]].map(p=>V(...p))),LEN=way.getLength()
- const P=Array.from({length:n},()=>new T.Vector3()),N=new T.Vector3(),X=new T.Object3D()
- every(()=>{const s=own(3,10,25,120,14.6),on=s>=0&&s<14.6;for(const m of [...all,S])m.visible=on;if(!on)return
+ const P=Array.from({length:n},()=>new T.Vector3()),N=new T.Vector3(),O=new T.Object3D(),turned=(x,y,z)=>new T.Matrix4().makeRotationFromEuler(E.set(x,y,z))
+ every(()=>{const s=own(3,10,25,120,14.6),on=s>=0&&s<14.6;for(const [m] of all)m.visible=on;S.visible=on;if(!on)return
+  const pose=[]
   for(let i=0;i<n;i++){const u=Math.min(1,Math.max(0,(s*4.25-i*.95)/(LEN+.2))),e=u*u*(3-2*u)*.35+u*.65,open=ease(0,.05,u)*(1-ease(.95,1,u));way.getPointAt(e,P[i]);P[i].y+=.1*sin(s*2.2+i*.8)*open+.012*i*(1-open)
    way.getPointAt(Math.min(1,e+.006),N);if(e>.99){way.getPointAt(.985,N);N.sub(P[i]).negate().add(P[i])}
-   X.position.copy(P[i]);X.lookAt(N);X.rotateY(PI);X.updateMatrix();const k=.55+1.05*open
-   B.setMatrixAt(i,M.copy(X.matrix).scale(K.set(k,k*(.06+.94*open),k)))
-   for(const [m,g] of [[L,-1],[R,1]]){const f=(.15+.62*sin(s*9+i*1.1))*open;m.setMatrixAt(i,M.copy(X.matrix).multiply(new T.Matrix4().makeRotationFromQuaternion(Q.setFromEuler(E.set(0,0,g*f)))).scale(K.set(k,k,k)))}}
-  for(let i=0;i<n-1;i++){X.position.copy(P[i]).lerp(P[i+1],.5);X.lookAt(P[i+1]);X.scale.set(1,1,Math.max(.001,P[i].distanceTo(P[i+1])));X.updateMatrix();S.setMatrixAt(i,X.matrix);X.scale.setScalar(1)}
-  for(const m of [...all,S])m.instanceMatrix.needsUpdate=true})
+   O.position.copy(P[i]);O.lookAt(N);O.rotateY(PI);O.updateMatrix();pose.push([O.matrix.clone(),.55+.95*open,.06+.94*open,open])}
+  K0.forEach((i,j)=>{const [m,k,flat,o]=pose[i];kites.setMatrixAt(j,m.multiply(turned(.25*o,0,.3*o*sin(s*1.7+i))).scale(K.set(k,k*flat,k)))})
+  P0.forEach((i,j)=>{const [m,k,flat,o]=pose[i];pods.setMatrixAt(j,m.multiply(turned(0,0,o*s*3.2)).scale(K.set(k,k*(o>.5?1:flat),k)))})
+  G0.forEach((i,j)=>{const [m,k,flat,o]=pose[i];B.setMatrixAt(j,M.copy(m).scale(K.set(k,k*flat,k)));for(const [w,g] of [[L,-1],[R,1]])w.setMatrixAt(j,M.copy(m).multiply(turned(0,0,g*(.12+.42*sin(s*3.4+i*1.1))*o)).scale(K.set(k,k,k)))})
+  for(let i=0;i<n-1;i++){O.position.copy(P[i]).lerp(P[i+1],.5);O.lookAt(P[i+1]);O.scale.set(1,1,Math.max(.001,P[i].distanceTo(P[i+1])));O.updateMatrix();S.setMatrixAt(i,O.matrix);O.scale.setScalar(1)}
+  for(const [m] of all)m.instanceMatrix.needsUpdate=true;S.instanceMatrix.needsUpdate=true})
 }
 // Opal Atelier: the wheel behind the weaver turns all day; now it stops and its gems light in turn, then the drops along the front.
 function atelier(){
@@ -81,4 +89,4 @@ function lantern(){
  const G=free(b,'raised lantern',boat);G.visible=false
  every(()=>{const s=since(6.35,22.35),on=s>=0&&s<13,k=on?ease(0,2.6,s)*(1-ease(10,12.8,s)):0;lift.arm=k;G.visible=on&&k>.01;if(!G.visible)return;G.position.set(0,.55+1.25*k,0);G.scale.setScalar(.3+1.35*k);G.rotation.y=s*.7})
 }
-export function acts(){choir();birds();atelier();ember();lantern()}
+export function acts(){choir();folded();atelier();ember();lantern()}

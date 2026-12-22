@@ -14,7 +14,7 @@ function leaves(b,c,w,top,z,ajar=0){
      for(const f of[-1,1]){const q=f*.04
        b.box(lw-.12,.62,.02,x,.4,q,{c:c.metal});b.box(lw-.2,.05,.025,x,.98,q,{c:c.bronze})             // kick plate where carts knock
        b.box(lw-.26,.5,.02,x,1.02+.26,q,{c:c.deep})
-       b.cyl(.2,.03,x,1.78,f*.05,{c:c.metal,rx:PI/2,n:10});b.cyl(.145,.035,x,1.78,f*.056,{c:mix(c.glow,'#ffb45a',.3),glow:true,rx:PI/2,n:10})
+       b.cyl(.2,.03,x,1.78,f*.05,{c:c.metal,rx:PI/2,n:7});b.cyl(.145,.035,x,1.78,f*.056,{c:mix(c.glow,'#ffb45a',.3),glow:true,rx:PI/2,n:7})
        b.box(.05,.5,.06,x-s*(lw/2-.13),1.2,f*.07,{c:c.metal})}
    })
  }
@@ -52,7 +52,7 @@ export function staffDoor({land,level,x,z,y,ang=0,w=2,W=3,H=5.4,ajar=0}){
  swing(c,land,level,x,y,z,ang,w,ajar)
 }
 // The leaves go in a group of their own: they swing open for a body or a cart, so the walking check leaves them out.
-function swing(c,land,level,x,y,z,ang,w,ajar){fit(`lv|${land}|${w}|${ajar}`,b=>leaves(b,c,w,2.35,.1,ajar),land,'doors'+level,x,y,z,ang)}
+export function swing(c,land,level,x,y,z,ang,w,ajar){fit(`lv|${land}|${w}|${ajar}`,b=>leaves(b,c,w,2.35,.1,ajar),land,'doors'+level,x,y,z,ang)}
 // kind 'hatch': the room itself. Origin at the middle of the lift face, room reaching D metres south at ang 0.
 export function hatch({land,level,x,z,y,ang=0,W=4.6,D=3.4,H=3.7,w=2.2,skip='',ajar=.9}){
  const c=pal(land)

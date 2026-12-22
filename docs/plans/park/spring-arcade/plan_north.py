@@ -123,9 +123,9 @@ def streets_():
     routes.append(dict(level=L,path=[[8.4,45],[8.4,72.4],[36.8,72.4]]))
     # East Gate: four tills and the claim desk stand along the freight stage.
     solid(L,'counter',[27,17.05,2.6,.8],1.05,'Claim','S1');
-    for x in (30.4,32.6):solid(L,'counter',[x,17.05,1.5,.8],1.05,'East till','S1')
+    for x in (30.4,32.6):solid(L,'counter',[x,17.05,1.5,.8],1.05,'East checkout','S1')
     for x in (34.7,35.9):solid(L,'counter',[x,17.2,.7,.6],1.4,'East self pay','S1')
-    solid(L,'partition',[30.05,14.9,1.7,.14],5,'hatch wall','S1')
+    solid(L,'partition',[30.35,14.9,1.4,.14],5,'hatch wall','S1')
     # Turntable, robot arch legs, build table, play figures
     solid(L,'desk',[16.75,61.5,3.3,1.2],1.05,'Ink counter','S2','S2')
     solid(L,'playtable',[.5,59.1,2.4,2.4],.9,'Build table','S5','S5')
@@ -155,7 +155,7 @@ def small_():
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
     # spur, court and lane
     P('bench','yard',L,14.35,61.5,WEST);P('bin','yard',L,7.8,68.6,EAST);P('map','yard',L,14.5,59.2,WEST)
-    P('bench','yard',L,20.3,69.5,0);P('planter','yard',L,18.45,68.9,0);P('bin','yard',L,16.6,69,0)
+    P('bench','yard',L,19.3,69.5,0);P('bin','yard',L,17.1,69,0)
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
     P('safety','yard',L,20.4,66.8,NORTH)
     P('bin1','midway',L,10.1,85.75,0);P('bin1','yard',L,-19.45,80.7,EAST)
@@ -175,7 +175,7 @@ def small_():
     P('bin1','yard',L,25.4,44.6,WEST)
     P('bin1','midway',L,-3.55,80.9,EAST)
     P('bench','orchard',L,28.6,36.7,0);P('bin1','orchard',L,26.6,29.3,EAST)
-    P('bin1','orchard',L,34.75,31.25,WEST)
+    P('bin1','orchard',L,35.1,33.4,WEST)
     P('water','tide',L,24.6,33,0)
     for x,z in ((29.2,28),(34.8,28.6),(29.2,33.6),(35,33)):P('pendant','orchard',L,x,z,0,y=5.0)
     # East Gate and the Rail door
@@ -210,7 +210,7 @@ def figures_():
     F('big_drums','podium','midway',-8.05,78.2,0,.4);F('buzzglow','plinth','midway',-17.6,82.8,EAST,.45);F('scoreblaze','plinth','midway',-6.3,83.4,WEST,.45,.97)
     F('shardling','plinth','dig',5.7,58.9,-.5,.45);put('fig_the_forgotten','dig',L,-6.8,66.2,WEST)
     put('case','dig',L,6.3,63.4,WEST);put('fig_periscout','dig',L,6.25,63.2,WEST,y=1.05,s=.3);put('fig_vug','dig',L,6.25,63.6,WEST,y=.55,s=.32);put('fig_vug','dig',L,6.25,63.2,WEST,y=1.55,s=.32)
-    put('fig_big_crayons','paper',L,16.8,64.8,0);F('big_tread','podium','orchard',31.2,35.4,0,.4,.913)
+    put('fig_big_crayons','paper',L,16.8,64.8,0);F('big_tread','podium','yard',25.9,77.9,.5,.4,.913)
     F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.1,49.6,.5,.4,.913)
     put('fig_sighing_arch','dig',L,-9.4,58.6,.25)
 
@@ -223,9 +223,15 @@ def extras_():
     solid(L,'rock',[23.02,75.5,.62,10.8],5.2,'Cycles back wall');solid(L,'bench',[23.64,80.6,.85,3.4],1.1,'Wheel bench')
     solid(L,'rack',[35.85,83.5,.85,1.75],1.8,'Pit wall','R2','R2');solid(L,'rack',[-19.95,73.8,.72,5.8],1.9,'Left luggage');solid(L,'rock',[-7.25,56,6.25,.99],4.75,'Street bank')
     solid(L,'deck',[-28,56,8,3.9],1.5,'Bright Bypass')
+    # Drawn in park/north-far.mjs: the signal bridge, the climbing hill with its slide, the low tray in Relay Works, two cart places.
+    for z in (69.25,74.81):solid(L,'post',[15.38,z-.25,.44,.5],3.3,'signal bridge')
+    solid(L,'play',[30.15,29.3,3.2,3.1],1.3,'climbing hill','S6','S6');solid(L,'play',[32.15,32.4,.95,1.6],.9,'slide','S6','S6')
+    solid(L,'rock',[25.96,30.4,.36,6.9],5.1,'climbing wall','S6','S6');solid(L,'rock',[25.96,39.7,.36,.3],5.1,'climbing wall','S6','S6')
+    solid(L,'rack',[-16.66,75.92,.62,1.16],1.2,'low tray','G1','G1');P=put;P('bench','yard',L,-10.0,77.6,WEST)
+    for x,z,a in ((-22.9,54.95,''),(13.35,69.75,'')):add(L,'park',[x-1.15,z-.55,2.3,1.1],.04,'CREW','2',False);plankit.solids[-1].update(room='',new=True)
     P=put;P('bin1','dig',L,-19.6,66.4,EAST);P('bin1','star',L,24.6,26.4,0);P('bench','yard',L,-19.4,83.6,EAST);P('bin1','tide',L,6.75,56.0,0);P('bench','yard',L,8.3,85.55,0);P('clock','yard',L,11.6,85.7,0)
     for x,z in ((6.3,83.4),(11.4,85.2),(13.7,80.4)):P('pendant','yard',L,x,z,0,y=5.05)
-    put('perch','yard',L,39.4,67.4,WEST);put('safety','tide',L,-7.2,43.4,0);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('clock','yard',L,30.3,70.6,0)
+    put('perch','yard',L,39.4,67.4,WEST);put('safety','tide',L,-7.2,43.4,0);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('map','midway',L,-3.6,82.6,EAST);put('clock','yard',L,30.3,70.6,0)
 
 def crew_():
     # Crew at work and the things they use, each beside its own job.
@@ -240,7 +246,7 @@ def switches_():
     # One lever for each land, beside a lift the crew arrive by, and the spot to throw it from.
     for k,name,x,z,a,jx,jz,b in (('yard','Switchyard',21.7,66.72,NORTH,21.7,67.45,SOUTH),('dig','Diggings',-5.55,50.2,WEST,-6.25,50.2,EAST),
             ('star','East Gate',28.8,13.6,EAST,29.5,13.6,WEST),('paper','Ink Arcade',19.1,51.22,NORTH,19.1,51.95,SOUTH),
-            ('midway','Game Night',4.62,79.6,WEST,3.92,79.6,EAST),('orchard','Tumble Grove',24.4,28.2,EAST,25.1,28.2,WEST)):
+            ('midway','Game Night',4.62,79.6,WEST,3.92,79.6,EAST),('orchard','Tumble Yard',24.4,28.2,EAST,25.1,28.2,WEST)):
         put('switch',k,L,x,z,a);job('power',L,jx,jz,b,name+' lights',land=k)
 
 def wayfinding():
@@ -262,7 +268,7 @@ def people_():
 
 def play_():
     job('pick',L,-12,84.4,NORTH,'Relay Works kit wall');job('pick',L,-5.6,82.4,EAST,'last boxed Ghoul Patrol');job('fill',L,6.4,75.6,NORTH,'games from the freight recess')
-    job('face',L,37.6,32,EAST,'Tumble Grove nests');job('fill',L,25.4,63.6,NORTH,'skiff rack');job('claim',L,28,81.4,NORTH,'check the ride-on, tie its claim tag')
-    job('hand',L,28.2,16.3,NORTH,'claim desk, East Gate');job('scan',L,31.1,16.3,NORTH,'East Gate till');job('bin',L,7.6,68.2,WEST,'court bins');job('bin',L,-4.3,52.6,SOUTH,'Bright Street bins')
+    job('face',L,37.6,32,EAST,'Tumble Yard nests');job('fill',L,25.4,63.6,NORTH,'skiff rack');job('claim',L,28,81.4,NORTH,'check the ride-on, tie its claim tag')
+    job('hand',L,28.2,16.3,NORTH,'claim desk, East Gate');job('scan',L,31.1,16.3,NORTH,'East Gate checkout');job('bin',L,7.6,68.2,WEST,'court bins');job('bin',L,-4.3,52.6,SOUTH,'Bright Street bins')
     job('mop',L,20.3,60.55,EAST,'ink on the floor');job('wind',L,10.2,74,NORTH,'tower clock');job('reset',L,13.1,63.7,NORTH,'turn the table for the next engine')
-    job('collect',L,28.4,45.4,EAST,'racers off the track');job('wipe',L,31,31,NORTH,'soft floor');job('pick',L,20,63.9,NORTH,'print wall');job('pick',L,-9.5,67.8,NORTH,'strata counter')
+    job('collect',L,28.4,45.4,EAST,'racers off the track');job('wipe',L,31.4,35.9,NORTH,'soft floor');job('pick',L,20,63.9,NORTH,'print wall');job('pick',L,-9.5,67.8,NORTH,'strata counter')

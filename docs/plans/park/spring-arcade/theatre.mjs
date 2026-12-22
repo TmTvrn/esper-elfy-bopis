@@ -114,17 +114,19 @@ export function theatre(group) {
   // Recess, swept stitch and 32 house seats.
   for (const s of sides) {
     curve(gold, [[1.45*s,.028,.1],[3.15*s,.028,1.4],[3.15*s,.028,3.0],[1.45*s,.028,4.3],[1.45*s,.028,7],[1.55*s,.028,9.5],[3*s,.028,11],[6*s,.028,12],[(s<0?8:6.9)*s,.028,14.4]], .028)
+    // Three back rows stand on steps of 15 cm (drawn in park/loop-grin.mjs). No chair where a wheelchair stands.
     for (const z of [4.5, 6, 7.5, 9]) for (let i = 0; i < 4; i++) {
-      const x = (1.9 + .8*i)*s
-      box(ink, [x,.22,z], .55,.43,.58)
-      box(garnet, [x,.47,z], .73,.17,.7)
-      box(velvetDeep, [x,.39,z-.02], .74,.035,.71)
-      bulb(gold, [x,.7,z-.3], .39,.39,.13)
-      bulb(cherry, [x,.7,z-.31], .355,.355,.14)
-      box(goldWarm, [x,.77,z-.444], .074,.074,.024,pi/4)
-      bulb(gilt, [x,.77,z-.456], .034)
-      box(gold, [x+.35*s,.6,z], .07,.1,.78)
-      box(goldWarm, [x+.35*s,.6,z-.395], .084,.114,.03)
+      if (z === 9 && s > 0 && i < 3 || z === 4.5 && s < 0 && !i) continue
+      const x = (1.9 + .8*i)*s, up = (9 - z)/10
+      box(ink, [x,.22+up,z], .55,.43,.58)
+      box(garnet, [x,.47+up,z], .73,.17,.7)
+      box(velvetDeep, [x,.39+up,z-.02], .74,.035,.71)
+      bulb(gold, [x,.7+up,z-.3], .39,.39,.13)
+      bulb(cherry, [x,.7+up,z-.31], .355,.355,.14)
+      box(goldWarm, [x,.77+up,z-.444], .074,.074,.024,pi/4)
+      bulb(gilt, [x,.77+up,z-.456], .034)
+      box(gold, [x+.35*s,.6+up,z], .07,.1,.78)
+      box(goldWarm, [x+.35*s,.6+up,z-.395], .084,.114,.03)
     }
   }
 

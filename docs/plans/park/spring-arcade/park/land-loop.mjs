@@ -1,10 +1,12 @@
 // Level 1, the Loop, and the Grin hall: everything modelled new for the present plan. Coordinates here are the plan's own (layout.json), so nothing in
 // this file is carried by relocate.mjs. Draw with the kit in park/kit.mjs or with group()/box() from ../model.mjs.
+import {LANDS} from './lands.mjs'
 import {loopGate} from './loop-gate.mjs'
 import {loopParade} from './loop-parade.mjs'
 import {loopShow} from './loop-show.mjs'
 import {loopRooms} from './loop-rooms.mjs'
 import {loopGrin} from './loop-grin.mjs'
+import {loopTessel} from './loop-tessel.mjs'
 import {loopLived} from './loop-lived.mjs'
 import {loopCove} from './loop-cove.mjs'
 import {frieze,lining} from './loop-kit.mjs'
@@ -19,10 +21,10 @@ import {loopFoyer} from './loop-foyer.mjs'
 import {loopPuppets} from './loop-puppets.mjs'
 export * from './loop-kit.mjs'
 export function landLoop(){
- loopGate();loopParade();loopShow();loopRooms();loopGrin();loopLived();loopCove();loopHour();loopKitchen();loopFoyer();loopPuppets()
+ loopGate();loopParade();loopShow();loopRooms();loopGrin();loopTessel();loopLived();loopCove();loopHour();loopKitchen();loopFoyer();loopPuppets()
  hero('Loop · wall linings','props1',b=>{
-  const Q=['#3b2a58','#7a2340','#d9ad5b'],M=['#2c4560','#5d7f9a','#ff9a52'],h=3.4
-  for(const [p,q] of [[[-7,60.2],[-7,69.4]],[[-7,72.6],[-7,80]],[[-7,80],[-19,80]]])lining(b,p,q,h,['#2b3759','#4a3c78','#d9ad5b'])
+  const Q=['#3b2a58','#7a2340',LANDS.collect.metal[0]],M=['#2c4560','#5d7f9a','#ff9a52'],h=3.4
+  for(const [p,q] of [[[-7,60.2],[-7,69.4]],[[-7,72.6],[-7,80]],[[-7,80],[-19,80]]])lining(b,p,q,h,['#2b3759','#4a3c78',LANDS.clock.metal[0]])
   for(const [p,q] of [[[-2.4,76.1],[-2.4,71.5]],[[-2.4,67.5],[-2.4,63]],[[-2.4,63],[7,63]],[[7,63],[7,71.2]],[[7,74.2],[7,76.1]]])lining(b,p,q,h,Q)
   lining(b,[5,60],[5,56],h,Q)
   for(const [p,q] of [[[7,76.2],[2.2,76.2]],[[.6,76.2],[-2.4,76.2]]])lining(b,q,p,h,Q)

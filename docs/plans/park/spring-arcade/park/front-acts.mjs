@@ -1,6 +1,7 @@
 // What happens in the front lands when the Turn of the Tide passes: the sorting drum races and parcels rush the tubes, the
 // lockers blink a pattern, the goo face gulps, and the Little Lagoon glows from below. Also the bell and the ribbons at
 // Collect, which answer every finished order. Everything stands still, unseen, until its moment.
+import {LANDS} from './lands.mjs'
 import * as T from 'three'
 import {builder,solid,lit,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './land-loop.mjs'
@@ -8,7 +9,7 @@ import {every,time} from './clock.mjs'
 import {since} from './turn.mjs'
 import {lift} from './rig.mjs'
 import {ctx,V} from '../model.mjs'
-const Y=.08, GOLD='#f0bd55', DIM='#94642a', TEAL='#157a80', CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', INK='#1b1633'
+const Y=.08, [GOLD,DIM]=LANDS.star.metal, TEAL='#157a80', CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', INK='#1b1633'
 const GIFT=['#ff5c8a','#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a']
 const ease=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
 const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),K=new T.Vector3(),P=new T.Vector3(),none=new T.Matrix4().makeScale(0,0,0)

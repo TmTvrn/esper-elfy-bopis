@@ -1279,20 +1279,20 @@ export default function build(){
     // annex floor: timber boards in two tones
     for(let i=0;i<8;i++)rect(-52.5,11.55+i*.62,-40.2,12.1+i*.62,Y-.005,.03,i%2?'#d9b48a':'#c9a276')
     // seating: table centrepieces tell the meal story
-    for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+    for(let i=1;i<4;i++)for(let j=0;j<2;j++){
        const x=-51.9+2.85*i+.7,z=.9+j*3.4+.4
        put('post',x,Y+.84,z,.1,.14,.1,[TEAL,ORG,'#ffd27a'][(i+j)%3]);bush(x,Y+.9,z,.16,i%3,null,i+j)
        if((i+j)%2===0){put('post',x+.35,Y+.78,z-.1,.1,.03,.1,IVORY);put('post',x-.3,Y+.78,z+.1,.06,.06,.06,ORG)}
     }
     // skylights, tree and hanging gardens over the dining floor
     well(-49,2.9,3.6,2.6,'#e5d6ae');well(-44.5,2.9,3.6,2.6,'#e5d6ae')
-    for(const x of [-50.5,-47.5,-44.5,-41.5]){
+    for(const x of [-47.5,-44.5,-41.5]){
        beam([x,Y+3.9,6.2],[x,CEIL,6.2],.012,BARK);box(x,Y+3.8,6.2,.6,.18,.34,WOOD[2])
        for(let k=0;k<5;k++)cone([x-.2+k*.1,Y+3.75,6.2],[x-.28+k*.14,Y+3.1+.2*rnd(k+x),6.25],.05,LEAF[k%3][1+k%2])
        put('round',x,Y+3.95,6.2,.3,.16,.2,LEAF[0][2])
     }
     // acoustic cloud panels
-    for(const [x,z,r] of [[-49,1.2,1.5],[-45.2,1.4,1.4],[-43,5,1.3],[-50.5,5,1.2]])put('round',x,CEIL-.3,z,r,.2,r*.7,CREAM)
+    for(const [x,z,r] of [[-49,1.2,1.5],[-45.2,1.4,1.4],[-43,5,1.3]])put('round',x,CEIL-.3,z,r,.2,r*.7,CREAM)
     // east wall booths: banquettes, tables, stools
     for(let b=0;b<2;b++){
        const z0=.4+b*1.65,z1=z0+1.5,zc=(z0+z1)/2
@@ -1382,7 +1382,7 @@ export default function build(){
     // night
     group('night1')
     for(let x=-50.3;x<=-40.5;x+=2.45)box(x+1.2,Y+1.07,6.8,2.2,.02,.06,'#ffb15c',0,0,0,true)
-    for(let i=0;i<4;i++)for(let j=0;j<2;j++)box(-51.9+2.85*i+.7,Y+.8,.9+j*3.4+.4,.3,.02,.3,'#ffc58a',0,0,0,true)
+    for(let i=1;i<4;i++)for(let j=0;j<2;j++)box(-51.9+2.85*i+.7,Y+.8,.9+j*3.4+.4,.3,.02,.3,'#ffc58a',0,0,0,true)
     box(-51.65,Y+.88,12.58,.7,.02,.04,'#7fe6ff',0,0,0,true);box(-47.9,Y+.0+1.0,12.7,2.5,.02,.05,'#ffd27a',0,0,0,true)
  }
 

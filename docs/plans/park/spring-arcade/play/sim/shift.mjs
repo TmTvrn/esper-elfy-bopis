@@ -7,9 +7,10 @@ import {RAMP,rampAngle,rampY} from './world.mjs'
 
 export const DEFAULTS={
  seed:1, length:720,
- pickFrom:'shelf',      // 'shelf' uses reserve as the backup. 'reserve' sends every pick to stock control.
+ pickFrom:'mixed',      // 'mixed': one line of every order from a public shelf, the rest from stock control. 'shelf' uses reserve as the backup. 'reserve' sends every pick to stock control.
  minReserve:3,          // smallest reserve per product at opening; the schedule averages 1.6, too thin for a shift
  clockIn:true, side:-1.1, // the day starts at the clock-in machine, this far to its side
+ eye:1.62,             // metres from the floor to the player's eyes
  mode:'shift',         // 'practice' is one order and no clock
  overtime:110,         // seconds the shift may run on for guests who still wait
  patience:240, late:120, // a guest leaves after `patience` seconds; a handoff within `late` of pulling in is on time
@@ -24,7 +25,7 @@ const CLASS={ambient:'Ambient',chilled:'Chilled',frozen:'Frozen'}
 const over=o=>['done','missed','returned'].includes(o.state), ORDER=['frozen','chilled','ambient']
 const near=(a,l,s,r)=>a.l===l&&!a.ramp&&Math.hypot(a.x-s[0],a.z-s[1])<=r
 // verb and seconds for each word a plan job may use; any other word gets a plain two seconds
-const WORK={fill:['Fill it',2.2],face:['Face it up',2],mop:['Mop',2.6],wind:['Wind it',3],tray:['Clear the trays',1.8],hand:['Hand it over',1.2],till:['Count the till',2.4],count:['Count',2.4],escort:['Show the way',1.6],fetch:['Fetch it',1.2],return:['Take it back',1.4],dirty:['Clear it away',2],valve:['Turn the valve',2.4],call:['Answer the call',1.8],scan:['Scan',.8],bench:['Sort the bench',2],pick:['Pick',1]}
+const WORK={fill:['Fill it',2.2],face:['Face it up',2],mop:['Mop',2.6],wind:['Wind it',3],tray:['Clear the trays',1.8],hand:['Hand it over',1.2],till:['Count the drawer',2.4],count:['Count',2.4],escort:['Show the way',1.6],fetch:['Fetch it',1.2],return:['Take it back',1.4],dirty:['Clear it away',2],valve:['Turn the valve',2.4],call:['Answer the call',1.8],scan:['Scan',.8],bench:['Sort the bench',2],pick:['Pick',1]}
 // Jobs with their own small play. Any other word is a short wait.
 const PLAY={mop:'strokes',wipe:'strokes',wind:'ring',valve:'ring',face:'nudge',fill:'nudge',return:'sort',dirty:'sort',tray:'sort',collect:'sort',till:'belt',pack:'pack'}
 export const BINS=['▲ Teal','● Gold','■ Coral']
@@ -56,7 +57,7 @@ export class Shift{
  /** Nothing runs before this: no clock, no orders. */
  clockIn(){
    this.clocked=true;this.say('Good morning','morning')
-   if(this.options.mode==='practice')return void this.order(2,true)
+   if(this.options.mode==='practice')return void this.order(this.options.pickFrom==='mixed'?3:2,true)
    for(const k of this.dusk||[])this.light(k,1,this.site.stand)
  }
  /** The all-lands lever: the park comes up land by land, nearest first. One land stays dark, and somebody has to go. */
@@ -67,7 +68,7 @@ export class Shift{
  say(text,tone='info',extra){this.events.push({text,tone,...extra})}
  // ---------------------------------------------------------------- the day
  schedule(){
-   if(this.options.mode==='practice'){this.agenda=[];this.waves=[];return this.clocked?void this.order(2,true):undefined}
+   if(this.options.mode==='practice'){this.agenda=[];this.waves=[];return this.clocked?void this.order(this.options.pickFrom==='mixed'?3:2,true):undefined}
    const T=this.options.length/720,q=this.agenda=[],at=(t,f)=>q.push([t*T,f])
    // Before the doors open only the crew side has light. The first land is the player's, the rest of the crew do theirs.
    const lands=this.world.of('power'),near=lands.slice().sort((a,b)=>this.far(a)-this.far(b)),mine=near[0],spare=near.slice(1).filter(s=>s.l!=='G').at(this.rng.int(0,1))
@@ -109,7 +110,7 @@ export class Shift{
  lastOrder(s){
    if((this.lap||0)>170||this.orders.filter(o=>o.state==='carted'||o.state==='waiting').length>1){this.flip(s,0);return}
    this.flip(s,0);this.order(1,false,'','G');const o=this.orders.at(-1);if(!o||this.by.get(o.lines[0].key).l!=='G')return
-   o.due=Math.min(this.t+110,this.options.length-40);o.late=true;this.late=o;this.say('The last order is in the Grin Theatre. Your torch is on','warn')
+   o.due=Math.min(this.t+110,this.options.length-40);o.late=true;this.late=o;this.say('The last order is in the Grin Theatre. Your flashlight is on','warn')
  }
  /** Units on the shelf that no open order is counting on. */
  loose(a){let n=this.ledger.shelf(a.key);for(const o of this.orders)if(o.state==='waiting'||o.state==='carted')for(const l of o.lines)if(l.key===a.key&&!l.dropped)n-=l.qty-l.got;return n}
@@ -124,7 +125,7 @@ export class Shift{
    // Never one that this pair of hands cannot finish: the last walks say how quick they are.
    if(!a||this.t+Math.max(95+this.far(a)*.8,(this.lap||0)*(.5+this.far(a)/180)+50)>this.options.length)return
    this.began=this.t
-   this.zone=a.zone;const n=(this.lap||0)>(this.t>this.options.length*.6?135:175)?2:w.n;for(let i=0;i<n;i++)this.order(rng.pick([2,2,3,3]),false,i?'':w.temp,null,a)
+   this.zone=a.zone;const n=(this.lap||0)>(this.t>this.options.length*.6?135:175)?2:w.n;for(let i=0;i<n;i++)this.order(rng.pick(this.options.pickFrom==='mixed'?[3,3,3,4]:[2,2,3,3]),false,i?'':w.temp,null,a)
    // They share the walk, so each may take as long as the whole cart needs. Guests come one after another.
    const mine=this.orders.slice(from),units=mine.reduce((s,o)=>s+o.lines.reduce((s,l)=>s+l.qty,0),0)
    mine.forEach((o,i)=>o.due=Math.min(this.t+Math.max(95+12*units+this.far(a),(this.lap||0)*1.25)+i*5,this.options.length-20+i*5))
@@ -140,7 +141,9 @@ export class Shift{
    const more=(temp?free.filter(a=>!by||this.loose(a)>0):ok).filter(a=>a.l===first.l&&(a.temp===first.temp||temp&&a.temp==='ambient')&&a.key!==first.key&&Math.hypot(a.x-first.x,a.z-first.z)<(by?26:45))
    if(temp&&n>1){const near=more.filter(a=>a.temp!==first.temp).sort((a,b)=>Math.hypot(a.x-first.x,a.z-first.z)-Math.hypot(b.x-first.x,b.z-first.z)).slice(0,8);if(near.length)lines.push({key:rng.pick(near).key,qty:1})}
    while(lines.length<n&&more.length){const [a]=more.splice(rng.int(0,more.length-1),1);if(!lines.some(l=>l.key===a.key))lines.push({key:a.key,qty:1})}
-   for(const l of lines){l.ask=l.key;l.got=0;l.slip=false;l.from=this.options.pickFrom;ledger.commit(l.key,l.qty)}
+   for(const l of lines){l.ask=l.key;l.got=0;l.slip=false;l.from=this.options.pickFrom}
+   if(this.options.pickFrom==='mixed')this.split(lines)
+   for(const l of lines)ledger.commit(l.key,l.qty)
    const units=lines.reduce((s,l)=>s+l.qty,0),lead=125+26*units+this.far(first)*.85
    const used=new Set(this.orders.map(o=>o.code));let code;do code=[0,0,0].map(()=>LETTERS[rng.int(0,LETTERS.length-1)]).join('');while(used.has(code))
    const o={no:this.no++,guest:GUESTS[this.orders.length%GUESTS.length],code,temp:first.temp,lines,made:this.t,due:this.options.mode==='practice'?Infinity:Math.min(this.t+lead,this.options.length-70),state:'waiting',tote:-1,bay:null,parts:[]}
@@ -152,16 +155,23 @@ export class Shift{
    // Join the trip under way only if nobody on it is in a hurry.
    if(this.cart.held&&this.picking()&&!this.trip.some(q=>q.due-this.t<125))this.load()
  }
+ /** Units in stock control that no open order is counting on. */
+ stocked(key){let n=this.by.get(key).lane?this.ledger.of(key).reserve:0;for(const o of this.orders)if(o.state==='waiting'||o.state==='carted')for(const l of o.lines)if(l.key===key&&l.from==='reserve'&&!l.dropped)n-=l.qty-l.got;return n}
+ /** Orders come from stock control. The line it holds least of comes from the public shelf, so every order walks the park. */
+ split(lines){
+   const left=l=>this.stocked(l.key)-l.qty,fits=lines.filter(l=>this.loose(this.by.get(l.key))>=l.qty),shelf=(fits.length?fits:lines).slice().sort((a,b)=>left(a)-left(b))[0]
+   for(const l of lines)l.from=l!==shelf&&left(l)>=0?'reserve':'shelf'
+ }
  /** A guest changes their mind: one more thing, or one thing less. Only while there is time to act on it. */
  change(){
    const {rng,ledger}=this,o=this.orders.find(o=>!o.changed&&o.state==='carted'&&o.lines.some(l=>l.got<l.qty&&l.from!=='reserve'&&this.by.get(l.key).l===this.me.l));if(!o||o.due-this.t<70)return
    o.changed=true
-   const drop=o.lines.length>1&&o.lines.find(l=>!l.got&&!l.dropped&&this.line?.line!==l&&this.hand?.line!==l)
+   const drop=o.lines.length>1&&o.lines.find(l=>!l.got&&!l.dropped&&this.line?.line!==l&&this.hand?.line!==l&&(this.options.pickFrom!=='mixed'||l.from==='reserve'))
    if(drop&&rng.next()<.35){ledger.release(drop.key,drop.qty);o.lines.splice(o.lines.indexOf(drop),1);this.say(`${o.guest} no longer wants ${this.by.get(drop.key).name}`,'order',{order:o})}
    else{
      const f=this.by.get(o.lines[0].key),a=this.world.addresses.filter(a=>a.l===f.l&&a.temp===o.temp&&ledger.free(a.key)>0&&!o.lines.some(l=>l.key===a.key)).sort((a,b)=>Math.hypot(a.x-f.x,a.z-f.z)-Math.hypot(b.x-f.x,b.z-f.z))[0]
      if(!a||o.lines.length>3)return
-     ledger.commit(a.key,1);o.lines.push({key:a.key,ask:a.key,qty:1,got:0,slip:false,from:this.options.pickFrom});o.due=Math.min(o.due+30,this.options.length-70)
+     ledger.commit(a.key,1);o.lines.push({key:a.key,ask:a.key,qty:1,got:0,slip:false,from:this.options.pickFrom==='mixed'?this.stocked(a.key)>0?'reserve':'shelf':this.options.pickFrom});o.due=Math.min(o.due+30,this.options.length-70)
      this.say(`${o.guest} adds ${a.name}`,'order',{order:o})
    }
    this.g=null
@@ -380,7 +390,8 @@ export class Shift{
      const p=this.nextLine()
      if(p){
        const a=this.by.get(p.line.key),s=this.source(p.line),n=p.line.qty-p.line.got,res=s!==a
-       return {text:`${res?`Get ${n>1?n+' × ':''}${a.name} from reserve ${s.label}`:`Pick ${n>1?n+' × ':''}${a.name}`}`,where:res?'Stock control':this.world.rooms[a.zone]?.name||'Pantry Row',verb:'Scan',at:s,line:p,act:()=>this.scan(p,s,res)}
+       const mixed=this.options.pickFrom==='mixed',why=res?mixed?'Online orders come from stock control.':'':mixed?a.lane?'Stock control has the fewest of this. Take it from the shelf.':'Stock control has none. Take it from the shelf.':''
+       return {text:`Pick ${n>1?n+' × ':''}${a.name}`,why,where:res?`Stock control, lane ${s.label}`:this.world.rooms[a.zone]?.name||'Pantry Row',verb:'Scan',at:s,line:p,act:()=>this.scan(p,s,res)}
      }
      const pack=this.trip.find(o=>o.state==='carted')
      if(pack){
@@ -415,7 +426,7 @@ export class Shift{
      ?{text:'Take the bag to the compactor',where:'Waste bay',verb:'Drop the bag in',at,act:()=>this.work(1,'Compacting',()=>{this.hand=null;this.stats.cleaned++;this.finish(k,'Waste bay done')})}
      :{text:k.title,verb:'Change the bag',at,act:()=>this.work(1.5,'Changing the bag',()=>{this.park();k.bin.fill=0;k.bin.task=false;k.step=1;this.hand={type:'bag',task:k}})}
    if(k.type==='spill')return {text:k.title,verb:'Mop',at,act:()=>this.play('mop','Mopping',2.6,()=>{this.stats.cleaned++;this.finish(k,'Floor is dry')})}
-   if(k.type==='chore')return {text:k.title,where:this.world.rooms[at.room]?.name,verb:k.verb,at,act:()=>this.play(/till$/i.test(k.site.note||'')&&k.site.word==='scan'?'till':k.site.word,k.title,k.secs,()=>{this.stats.chores=(this.stats.chores||0)+1;k.site.fix?.();this.finish(k,'Done')})}
+   if(k.type==='chore')return {text:k.title,where:this.world.rooms[at.room]?.name,verb:k.verb,at,act:()=>this.play(/(till|checkout)$/i.test(k.site.note||'')&&k.site.word==='scan'?'till':k.site.word,k.title,k.secs,()=>{this.stats.chores=(this.stats.chores||0)+1;k.site.fix?.();this.finish(k,'Done')})}
    if(k.type==='return')return {text:k.title,where:'Packing bench',verb:'Look it over',at,act:()=>{
      this.choice={title:`${name(k.key)}. ${k.opened?'The seal is torn and a piece is missing':'Still sealed, box is clean'}`,at,right:k.opened?'aside':'back',options:[{id:'back',label:'Back into stock'},{id:'aside',label:'Set aside'}],on:id=>{
        this.choice=null;const good=id==='back';this.ledger.receive(k.key,1,good);if(good===k.opened)this.slip(good?'That one was opened':'That one was fine to sell');if(good)this.inboundAt=this.t+25
@@ -459,7 +470,7 @@ export class Shift{
  /** Angle between the player's gaze and the edge of a product, radians. Zero or less is dead on it. */
  off(a,range=2.7){
    const m=this.me;if(a.l!==m.l)return 9
-   const [sx,sz]=dir(m.yaw),cp=Math.cos(m.pitch),x=a.x-m.x,y=a.y-1.6,z=a.z-m.z,d=Math.hypot(x,y,z)
+   const [sx,sz]=dir(m.yaw),cp=Math.cos(m.pitch),x=a.x-m.x,y=a.y-this.options.eye,z=a.z-m.z,d=Math.hypot(x,y,z)
    return d>range?9:Math.acos(Math.min(1,(x*sx*cp+y*Math.sin(m.pitch)+z*sz*cp)/d))-Math.atan2(Math.max(a.w,a.h)/2,d)
  }
  aimed(){let best=null,ba=.42;for(const a of this.world.addresses){const o=this.off(a);if(o<ba){ba=o;best=a}}return best}
@@ -531,17 +542,18 @@ export class Shift{
      return
    }
    const res=L.of(line.key).reserve>0,opts=[]
+   if(reserve&&this.options.pickFrom==='mixed'&&L.shelf(line.key)>0)opts.push({id:'shelf',label:'Take it from the shelf'})
    if(res&&!reserve)opts.push({id:'reserve',label:`Get it from reserve ${this.by.get(line.key).lane.label}`})
    if(this.offer(line))opts.push({id:'swap',label:`Offer ${this.by.get(this.offer(line)).name}`})
    opts.push({id:'drop',label:'Refund it'})
    this.say(reserve?'Reserve is empty too':'The shelf is empty','warn')
    this.choice={title:`No ${this.by.get(line.key).name} ${reserve?'in reserve':'on the shelf'}`,at:s,options:opts,right:opts[0].id,on:id=>{
      this.choice=null
-     if(id==='reserve'){line.from='reserve';this.line=p}
+     if(id==='reserve'||id==='shelf'){line.from=id;this.line=id==='shelf'?null:p}
      else if(id==='drop')this.drop(line)
      else{
        const sub=this.offer(line)
-       if(this.rng.next()<.8){L.release(line.key,line.qty-line.got);L.commit(sub,line.qty-line.got);line.key=sub;line.from=this.options.pickFrom;line.swapped=true;this.say(`${order.guest} says yes to ${this.by.get(sub).name}`,'good')}
+       if(this.rng.next()<.8){L.release(line.key,line.qty-line.got);L.commit(sub,line.qty-line.got);line.key=sub;line.from=this.options.pickFrom==='mixed'?'shelf':this.options.pickFrom;line.swapped=true;this.say(`${order.guest} says yes to ${this.by.get(sub).name}`,'good')}
        else if(res&&!reserve){line.from='reserve';this.say(`${order.guest} would rather wait. Try reserve`,'warn')}
        else{this.say(`${order.guest} said no thanks`,'warn');this.drop(line)}
      }

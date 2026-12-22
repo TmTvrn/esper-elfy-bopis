@@ -14,6 +14,7 @@ import {run} from './clock.mjs'
 let W=256,H=144                    // the depth picture
 const CELL=6,TALL=3                // metres: things are grouped by where they stand
 const OCCLUDER=.3                  // square metres: smaller faces hide too little to be worth painting
+const BROAD=2.5                    // square metres: walls, floors and lids this big are painted before anything smaller
 let BUDGET=4500,SMALLEST=24        // most faces painted in one frame; smallest worth painting, in texels twice over
 let HIDE=1.5,SHOW=1.9              // pixels across on a 720-line screen, with a margin so nothing flickers
 const GLINT=.6                     // the same for lamps and other unlit colour, which read further off
@@ -315,9 +316,9 @@ function build(scene,moving,split){
  function face(o,a,b,c,side){
    e1.subVectors(b,a);e2.subVectors(c,a);const area=e1.cross(e2).length()/2
    if(area<OCCLUDER)return
-   const key=cellOf((a.x+b.x+c.x)/3,(a.y+b.y+c.y)/3,(a.z+b.z+c.z)/3)
+   const wide=area>BROAD,key=cellOf((a.x+b.x+c.x)/3,(a.y+b.y+c.y)/3,(a.z+b.z+c.z)/3)+(wide?'w':'')
    let mine=walls.get(o);if(!mine)walls.set(o,mine=new Map())
-   let w=mine.get(key);if(!w)mine.set(key,w={o,box:empty(),v:[]})
+   let w=mine.get(key);if(!w)mine.set(key,w={o,box:empty(),v:[],wide})
    w.v.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z,side)
    grow(w.box,Math.min(a.x,b.x,c.x),Math.min(a.y,b.y,c.y),Math.min(a.z,b.z,c.z),Math.max(a.x,b.x,c.x),Math.max(a.y,b.y,c.y),Math.max(a.z,b.z,c.z))
  }
@@ -483,15 +484,18 @@ export function quick(scene,view={}){
  }
  const RING=96,rings=Array.from({length:RING},()=>[])
  function occlusion(){
-   depth.clear();for(const r of rings)r.length=0
+   depth.clear()
+   stats.groups=0;stats.tried=0
+   let left=BUDGET
+   // The big faces first: a room full of faceted rock used to spend the whole budget before the wall behind it was painted.
+   for(const wide of [true,false]){
+   for(const r of rings)r.length=0
    for(const w of index.occluders){
-     if(!isShown(w.o)||outside(w.box))continue
+     if(w.wide!==wide||!isShown(w.o)||outside(w.box))continue
      const b=w.box,dx=Math.max(b[0]-eye.x,0,eye.x-b[3]),dy=Math.max(b[1]-eye.y,0,eye.y-b[4]),dz=Math.max(b[2]-eye.z,0,eye.z-b[5])
      // rings a metre apart near by, wider further out: near to far without sorting
      rings[Math.min(RING-1,Math.sqrt(8*Math.sqrt(dx*dx+dy*dy+dz*dz))*2.4|0)].push(w)
    }
-   stats.groups=0;stats.tried=0
-   let left=BUDGET
    let folds=0
    for(const ring of rings)for(const w of ring){
      if(left<=0)break
@@ -510,7 +514,9 @@ export function quick(scene,view={}){
      // fold what is painted so far into the coarse levels now and then, so far walls behind near ones are skipped
      if(!folds&&left<BUDGET*.6){depth.seal();folds=1}
    }
-   depth.seal();stats.painted=depth.painted
+   depth.seal()
+   }
+   stats.painted=depth.painted
  }
  // mark the members of one group that are in view and large enough to see
  function mark(p){

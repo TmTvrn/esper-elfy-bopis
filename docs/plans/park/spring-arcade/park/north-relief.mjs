@@ -1,12 +1,14 @@
 // The last blank walls of the north: the freight yard by night above the Relay steps, the enamel line map in the lift
 // passage, three lit boxes in the cliff of Crawler Canyon, and the marks that feet leave.
+import {LANDS} from './lands.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 import {fall,pool} from './water.mjs'
 import {ctx} from '../model.mjs'
-const TE='#1a9196',TE1='#0d5257',GO='#f0b02e',GO2='#94642a',WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',INK='#161236'
+import {board,LEVELS} from './signage.mjs'
+const TE='#1a9196',TE1='#0d5257',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',INK='#161236'
 const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
 const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 
@@ -48,7 +50,7 @@ function freight(b){
 
 // ---------- The line map: one line through every land, four floors deep. ----------
 const MAP={x:12.58,z:79.55,y:2.42}
-const ROWS=[['Up top',2,'#b79af0',['Orchard Trail','Paper Lane','Cloud Garden']],['Upstairs',1,'#ff7a5a',['Collectors’ Quarter','The Midway','Clockwork Garden','Canopy Market']],['Street',0,'#3ad0c4',['The Diggings','The Switchyard','Tide Court','Pipe Row','Star Post']],['Below',-1,'#f0b02e',['Underway','Crew campus']]]
+const ROWS=[[LEVELS[2],2,'#b79af0',['Orchard Trail','Paper Lane','Cloud Garden']],[LEVELS[1],1,'#ff7a5a',['Collectors’ Quarter','The Midway','Clockwork Garden','Canopy Market']],[LEVELS[0],0,'#3ad0c4',['The Diggings','The Switchyard','Tide Court','Pipe Row','Star Post']],[LEVELS.B,-1,'#f0b02e',['Underway','Crew campus']]]
 const stopU=(r,i)=>{const n=ROWS[r][3].length;return n===5?-2.45+i*1.3:n===4?-1.95+i*1.42:n===3?-1.4+i*1.6:-.7+i*1.7},stopY=r=>.98-r*.66
 function linemap(b){
  b.at(MAP.x,MAP.y,MAP.z,PI/2,()=>{
@@ -136,7 +138,30 @@ function marks(b){
   const A=[x0+nx*q(i),y,z0+nz*q(i)],B=[x0-nx*q(i),y,z0-nz*q(i)],C=[x1-nx*q(i+1),y,z1-nz*q(i+1)],D=[x1+nx*q(i+1),y,z1+nz*q(i+1)];b.tri(A,B,C,{c:'#8f7fc0',glass:true});b.tri(A,C,D,{c:'#8f7fc0',glass:true})}
 }
 const SCUFF=.099
+// A small copy of the line map beside the door of every guest lift, with the floor you stand on lit.
+function liftMaps(){
+ const P=ctx.P?.cores?ctx.P:ctx.D,W=1.2,H=.66
+ for(const c of P.cores||[]){
+  const level=String(c.level),[x,z,w,d]=c.box,door=c.doors?.[0]
+  if(c.kind!=='lift'||x<-44||!['0','1','2'].includes(level)||!door)continue
+  const [nx,nz]={S:[0,-1],N:[0,1],E:[1,0],W:[-1,0]}[door],ang=Math.atan2(nx,-nz),wide=nx?d:w,side=Math.max(0,wide/2-W/2-.06)-.44 // the plain panel between the door and the corner post
+  const cx=x+w/2+nx*(w/2+.2),cz=z+d/2+nz*(d/2+.2),rx=-nz,rz=nx // to the reader's right
+  board({key:`liftmap|${level}`,level,x:cx+rx*side,y:(P.levels||ctx.D.levels)[level]+1.19,z:cz+rz*side,ang,p:{x:0,y:0,z:0,w:W,h:H},bg:'#141c44',px:520,draw:(g,cw,ch)=>{
+   const X=u=>(u+3.4)/6.8*cw,Y=y=>(1.46-y)/2.84*ch,line=(pts,col)=>{g.strokeStyle=col;g.lineWidth=ch*.022;g.lineCap=g.lineJoin='round';g.beginPath();pts.forEach(([u,y],i)=>i?g.lineTo(X(u),Y(y)):g.moveTo(X(u),Y(y)));g.stroke()}
+   g.fillStyle='#141c44';g.fillRect(0,0,cw,ch);g.strokeStyle='#e2ac4f';g.lineWidth=ch*.02;g.strokeRect(ch*.015,ch*.015,cw-ch*.03,ch-ch*.03);g.textAlign='center';g.textBaseline='middle'
+   ROWS.forEach(([floor,l,col,stops],r)=>{
+    const n=stops.length,y=stopY(r),a=stopU(r,0),e=stopU(r,n-1),mine=String(l)===level
+    line([[a,y],[e,y]],col)
+    if(r<3){const right=r%2===0,u0=right?e:a,u1=stopU(r+1,right?ROWS[r+1][3].length-1:0),k=right?Math.max(u0,u1)+.42:Math.min(u0,u1)-.42;line([[u0,y],[k,y],[k,stopY(r+1)],[u1,stopY(r+1)]],col)}
+    g.font=`700 ${Math.round(ch*.066)}px Fredoka,system-ui,sans-serif`;g.fillStyle=mine?'#ffe39a':col;g.fillText((mine?'● You are here · ':'')+floor,cw/2,Y(y+.25))
+    stops.forEach((s,i)=>{const u=stopU(r,i);g.fillStyle=mine?'#ffe39a':'#fff0d0';g.beginPath();g.arc(X(u),Y(y),ch*(mine?.024:.017),0,Math.PI*2);g.fill()
+     g.font=`600 ${Math.round(ch*.047)}px Fredoka,system-ui,sans-serif`;g.fillText(s,X(u),Y(y-.17),cw/(n+.6))})
+   })
+  }})
+ }
+}
 export function reliefs(){
+ liftMaps()
  hero('Relay Works · night yard','shell0',freight);hero('Yard · line map','shell0',linemap);mapWords()
  hero('Canyon · cliff boxes','shell0',boxes);hero('Floors · scuffs and polish','shell0',marks)
  // water in the third box

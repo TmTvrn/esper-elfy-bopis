@@ -14,13 +14,16 @@ The parts every land uses.
 
 | File | |
 |---|---|
+| [allergens.mjs](allergens.mjs) | Six small characters, one for each thing people need to know about in food. |
 | [figures.mjs](figures.mjs) | Modelled characters as kit props, and the stands and cases they are shown on. |
 | [fill.mjs](fill.mjs) | Shelves full of products. fittings.shelve() hands each run its frame: every face is drawn as a printed pack, and runs named in fill.json get boards, a price rail and display duplicates. |
 | [kit.mjs](kit.mjs) | Prop kit. A model is built once from primitives with colours in its vertices, then instanced wherever the plan asks for it. |
 | [lands.mjs](lands.mjs) | One style sheet for every street in the park. |
+| [lettering.mjs](lettering.mjs) | Fredoka, Copyright 2016 The Fredoka Project Authors, SIL Open Font License 1.1 (Fredoka-OFL.md beside this file). |
 | [packs.mjs](packs.mjs) | Twenty-five pack shapes for the shelf fill, plus the dim carton that stands behind a front pack. |
 | [pantry.mjs](pantry.mjs) | Shelves for the online lines that have no plan run, in present-plan metres. |
 | [people.mjs](people.mjs) | The crowd. Seven small travellers, each as an adult and a child, plus the same folk in crew uniform. |
+| [places.mjs](places.mjs) | One name per place, and one list of the things people look for, for the wall boards and the page's map alike. |
 | [props-a.mjs](props-a.mjs) | Street furniture for tide, star, pipe, dig, yard, crew and under. |
 | [props-b.mjs](props-b.mjs) | Street furniture, set B: market, clock, collect, midway, paper, cloud, orchard. |
 | [props-crew.mjs](props-crew.mjs) | The back of house: warehouse, moving goods, dock, orders and crew life. |
@@ -57,12 +60,15 @@ The parts every land uses.
 | File | |
 |---|---|
 | [clock.mjs](clock.mjs) | One clock for everything that moves. |
+| [dusk.mjs](dusk.mjs) | What comes out after dark: each land keeps one small thing of its own that moves, gathered round its own lamps. |
+| [hosts.mjs](hosts.mjs) | A host in each land that had none, doing that land's own job. |
 | [hour.mjs](hour.mjs) | What RAIL and the car park do when the Turn of the Tide reaches them: moon lamps light in a row, the departure flaps turn over, the row posts nod and their kites jump. |
 | [march.mjs](march.mjs) | The Lantern March: a small parade out of the crew lane, once round the Loop ring above the spring, and home again. |
 | [motion.mjs](motion.mjs) | The crowd on the move. Walkers stroll along street paths in the people.mjs figures: one instanced model per people, with the legs, arms and head driven in the shader, so a planted foot stays put and nothing is swapped between frames. |
 | [moves-machines.mjs](moves-machines.mjs) | The machines people came to see. |
 | [moves-small.mjs](moves-small.mjs) | The many small things: leaves stir and the boards on rods swing a little. |
 | [moves-spring.mjs](moves-spring.mjs) | The Spring's small extras. park/tide-motion.mjs already breathes and rocks the Tidekeeper; this adds its blink, the bob of each boat and, every few minutes, one more boat rising out of the pool. |
+| [moves-work.mjs](moves-work.mjs) | The working park: what goes on behind the show. |
 | [moves.mjs](moves.mjs) | The park's movers. Everything runs off the one clock in clock.mjs, and at t = 0 stands in the pose the still scene had. |
 | [rig.mjs](rig.mjs) | Takes finished, static geometry out of the park and hands it to a mover, so no module has to be edited for it to move. |
 | [sound.mjs](sound.mjs) | The park's sound (guide §13): a bed for every land, sounds that come from a place, and the job game's cues. |
@@ -85,6 +91,7 @@ The parts every land uses.
 |---|---|
 | [front-acts.mjs](front-acts.mjs) | What happens in the front lands when the Turn of the Tide passes: the sorting drum races and parcels rush the tubes, the lockers blink a pattern, the goo face gulps, and the Little Lagoon glows from below. |
 | [front-care.mjs](front-care.mjs) | The care court: fronts for First aid and the Calm room, and the meeting star that everyone can find. |
+| [front-far.mjs](front-far.mjs) | What you walk towards in Pipe Row: the great clean-water gauge on the lift housing, tall on the Lagoon side and a second dial over the filter wheel. |
 | [front-figures.mjs](front-figures.mjs) | Name plates on the stands of the figures in the Sluice and the Lagoon, read back from where the plan put them. |
 | [front-glass.mjs](front-glass.mjs) | Road front on level 0: shop windows between the facade columns, toys standing in them, and the pay doors. |
 | [front-keel.mjs](front-keel.mjs) | The way in. Guests walk under the hull of the sixth boat, lying in its cradle: stern over the door, planks lapping down to the keel overhead, cradle ribs with lanterns on both sides, and the prow leaning out over the spring court. |
@@ -93,6 +100,7 @@ The parts every land uses.
 | [front-pickup.mjs](front-pickup.mjs) | The Pickup counter, seen by a guest: a rail and a number to wait by, a bench, a table to try things on, a low ledge for small guests, a bell to call with; on top the card, stickers and ribbon; behind it an alcove for each size of order. |
 | [front-pipe.mjs](front-pipe.mjs) | Pipe Row and the Lagoon: the settling run, the filter wheel that turns, and the pool of clean water. |
 | [front-post.mjs](front-post.mjs) | The Post Office and Collect: the self-pay ring, the helper's post, the send-home desk, the guest care hatch, wall bodies. |
+| [front-rock.mjs](front-rock.mjs) | Life on the plain rock beside the doors: a thin spring down the cliff at the east end of the front, and a crystal seam in each of the two standing stones of the geode gate. |
 | [front-stairs.mjs](front-stairs.mjs) | South-east stair hall: the lobby between the Rail side, the Pond and the stair (x 35.5 to 39.9, z 9 to 12.4), and the stairwell behind its door (z 0 to 9). |
 | [front-store.mjs](front-store.mjs) | Corners that people only reach by looking: the lost and found store behind Guest care, the end wall of the Goo Sluice, and the frosted window that closes the Pond's wash hall from the road. |
 | [land-front.mjs](land-front.mjs) | Station from the front door to the spring: the Keel, the Post Office, guest care, Pipe Row, the Lagoon: everything modelled new for the present plan. |
@@ -104,6 +112,7 @@ The parts every land uses.
 | [land-north.mjs](land-north.mjs) | Station north of the spring and east of x 13: the north departments, Tumble Yard, Skyway, the Rail door: everything modelled new for the present plan. |
 | [north-canyon.mjs](north-canyon.mjs) | The canyon hall over Skiff Works, Cycles, Crawler Canyon and the east half of the Switchyard: rock vault with open skylights, layered cliff wall to the east, two natural arches across the lane, pennants and rock planting. |
 | [north-extras.mjs](north-extras.mjs) | Things to stop at in the north-east: the moon photo spot, the pin cart, a loot wagon by the exit, a nest on the canyon ledge, and the painted back of the skiff rack. |
+| [north-far.mjs](north-far.mjs) | The big things you see first from a doorway, and what the evening does to them: the signal bridge of the Switchyard, the folded mountain of the Ink Arcade, the hill and the low moon of Tumble Yard, the race loop of Crawler Canyon. |
 | [north-games.mjs](north-games.mjs) | Game Night: a six-sided table under a lamp crown, a wall of puzzle pieces, and the dice that keep the door. |
 | [north-gate.mjs](north-gate.mjs) | East Gate: the claim desk and its hatch, two staffed tills, two pay posts and the arch out to the Rail. |
 | [north-ink.mjs](north-ink.mjs) | Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it. |
@@ -120,6 +129,7 @@ The parts every land uses.
 
 | File | |
 |---|---|
+| [chime.mjs](chime.mjs) | The chime post of the Clock Garden. |
 | [land-loop.mjs](land-loop.mjs) | Level 1, the Loop, and the Grin hall: everything modelled new for the present plan. |
 | [loop-aloft.mjs](loop-aloft.mjs) | One thing to look up at in each land: melon balloons sailing down the Canopy Market, a brass orrery over the wind-up table, a ring of surprise capsules at the gate of the Collectors' Quarter, and a sleepy moon on a swing over the Showground. |
 | [loop-cove.mjs](loop-cove.mjs) | Hushed Cove: a low room by the goo portholes. |
@@ -137,6 +147,7 @@ The parts every land uses.
 | [loop-puppets.mjs](loop-puppets.mjs) | The puppet stage by the south-east stair plays The Moon Who Lost Her Hat, a one-minute show for three puppets of our own: Lady Crescent, Bramble (all eyes and tufts) and the Gulp, who has the hat. |
 | [loop-rooms.mjs](loop-rooms.mjs) | The Loop's smaller places: portholes in the Goo Sluice, the wind-up table on Clockwork Row, the Figure Nook, the stage crew's room behind the band, and the closed-up slot behind the Canteen. |
 | [loop-show.mjs](loop-show.mjs) | The Showground's islands: a swing carousel of toy boats, two back-to-back throwing stalls, a sweet cart, a double row of games, curved benches before the band and high tables beside them. |
+| [loop-tessel.mjs](loop-tessel.mjs) | Tessel Morrow at the way out of the Grin: a lit window at the end of the exit lock. |
 | [loop-tour.mjs](loop-tour.mjs) | The Grin on tour: a painted canvas in relief along the north edge of the Showground, lit from below, with two torn openings where the canyon rock shows. |
 | [minis-src.mjs](minis-src.mjs) | The street-size Drizzle Bead, opened up again so minis-bake.mjs can thin it to shelf size. |
 
@@ -147,12 +158,15 @@ The parts every land uses.
 | [attic-acts.mjs](attic-acts.mjs) | What each Attic land and the Tidekeeper do when the Turn of the Tide passes. |
 | [attic-cast.mjs](attic-cast.mjs) | The keepers of two Attic shops and their floors: the conductor of the Crystal Choir with the floor that answers a step, and the six-armed weaver of the Opal Atelier. |
 | [attic-cloud.mjs](attic-cloud.mjs) | Cloud Garden's own new places: the Quiet garden, the moon arch into the Cloud Room, and the paper lanterns and houses of Paper Lane. |
+| [attic-corners.mjs](attic-corners.mjs) | Walls between the big rooms of the Attic. |
 | [attic-evening.mjs](attic-evening.mjs) | One great lamp for each Attic land, large enough to be read from the other side of the spring: a sleeping moon for the Cloud Garden, a folded lantern dragonet for Paper Lane, an open blossom for the Orchard Trail. |
 | [attic-eye.mjs](attic-eye.mjs) | The ceiling over the spring: twelve painted petals round the glass eye, open to the sky, washed by brass bowls hung below. |
 | [attic-fronts.mjs](attic-fronts.mjs) | The shop fronts of the Attic: each one is a different open portal, so a guest can tell the shops apart by shape alone. |
+| [attic-geode.mjs](attic-geode.mjs) | The front door of the Crystal Choir: one stone the height of two guests, split down the middle. |
 | [attic-lean.mjs](attic-lean.mjs) | Keeps the spring and the top floor light. |
 | [attic-lived.mjs](attic-lived.mjs) | Small signs of who uses the Attic: a folding table on Paper Lane, slippers and a book by a nap pod, a mended quilt, scuffed boards. |
 | [attic-orchard.mjs](attic-orchard.mjs) | The orchard's own walls: bark cladding with nest boxes above the east windows, and the little root theatre on the ring side of the tree station. |
+| [attic-runway.mjs](attic-runway.mjs) | The Atelier runway: eight dresses come out of a curtained gate, ride a slow belt round a folding mirror and go back in. |
 | [attic-trail.mjs](attic-trail.mjs) | Orchard Trail, the outdoor land of the Attic: a rock gate, the stone giant that holds a small mountain, a cooled lava path, the camp under Twinmoon Ridge and the lookout over the train. |
 | [attic-walls.mjs](attic-walls.mjs) | Walls of the Attic that used to be bare: the quilted Cloud Room, the trailhead by the east stairs, the platform's departures wall, the night niche under the crystal pipes, the back of the Paper Lane map, and wear where people lean. |
 | [land-attic.mjs](land-attic.mjs) | Level 2, the Attic: everything modelled new for the present plan. |
@@ -172,6 +186,7 @@ The parts every land uses.
 | [crew-pack.mjs](crew-pack.mjs) | The pack room. Three benches at hand height, each with paper, tape, labels, a scale and a parcel chute; tubes carry the finished parcels over the room to the ready shelves beside the gate, where every order has a numbered place. |
 | [crew-plant.mjs](crew-plant.mjs) | Plant gallery: the works under the Goo Sluice, behind a long shop window on Tide Way. |
 | [crew-power.mjs](crew-power.mjs) | The all-lands board: one lever for every land, laid out under a painted mountain. |
+| [crew-rest.mjs](crew-rest.mjs) | The quiet end of the crew side: a linen closet between the kitchen and the pods, a shut door in the arch, daylight by the crew lift, and the name of the land over every staff door, on the side the crew see. |
 | [crew-rooms.mjs](crew-rooms.mjs) | The rooms and street ends nobody had dressed: backstage of Grin, the fire pump room, the east street downstairs, the shore where the tide runs out, the portholes of the lagoon plant and the backs of the dock lifts. |
 | [crew-stock.mjs](crew-stock.mjs) | The stock racks hold the real goods: every open case in Stock control and on the dock's clean racks is filled with one product from the shelves upstairs, so a crew member can find by eye what a guest has ordered. |
 | [crew-street.mjs](crew-street.mjs) | Works Street and Seed Spur: one thing to remember every twenty metres, tied to what is upstairs at that point. |
@@ -195,6 +210,7 @@ The parts every land uses.
 | [palace.mjs](palace.mjs) | The outside of the building, seen from the road, the Rail and the gardens: the great door with its stone fan and two toy statues, one crest for every land over the shop windows, the station front on t |
 | [paths.mjs](paths.mjs) | The park's own paving, laid where people go: flags in three warm tones between violet kerb stones, with low lamps. |
 | [rail.mjs](rail.mjs) | The Rail station and its two garden terraces, x 40..68, z 0..55. |
+| [shelfwalk.mjs](shelfwalk.mjs) | The front cliff above the top floor. |
 | [shore.mjs](shore.mjs) | The land around the store: rolling meadow, the lake and its shore, the beach, and the stream that falls off the summit. |
 | [spiral.mjs](spiral.mjs) | The Spiral Garden on the front lawn: flower bands that wind like the Tidekeeper's water round a gravel walk, with a small pavilion at the eye. |
 

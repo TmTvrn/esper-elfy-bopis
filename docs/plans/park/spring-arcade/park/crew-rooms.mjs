@@ -117,7 +117,7 @@ export function eastStreet({level='B',y=0,names=TOP}){
    bay(30,4.0,'paint',['#2a3f66','#ff9a7a'],w=>{sill(w,[WOOD2,WOOD]);b.cyl(.42,.04,-1.1,1.95,-.05,{c:'#ffe3a0',rx:PI/2,n:18});b.slab([[-2,0],[-1.6,.5],[-1.1,.25],[-.5,.8],[.1,.35],[.7,.6],[1.2,.2],[2,.5],[2,-.6],[-2,-.6]],.05,0,1.3,-.06,{c:['#4a3f86','#8b5aa8']});b.slab([[-2,.1],[-1,.35],[.2,.05],[1.3,.3],[2,.1],[2,-.5],[-2,-.5]],.05,0,1.1,-.1,{c:['#1f6a6f','#4cb6b0']})
      for(let i=0;i<9;i++){const u=-1.75+i*.43,c=['#ff7583',POP,'#4cb6b0','#8b6fd6',ORANGE,'#86c95d'][i%6],h=.18+.07*(i%3);b.cyl(.14,h,u,.69+h/2,-.38,{c:STEEL,n:10});b.cyl(.145,.04,u,.69+h,-.38,{c,n:10});b.box(.05,.12,.02,u+.05,.62+h,-.53,{c})}for(const [u,a] of[[-.4,.3],[1.1,-.35]]){b.box(.05,1.0,.05,u,1.35,-.42,{c:WOOD,rz:a});b.box(.2,.16,.07,u-sin(a)*.55,1.35+cos(a)*.55,-.42,{c:STEEL2,rz:a});b.box(.2,.18,.06,u-sin(a)*.7,1.35+cos(a)*.7,-.42,{c:u<0?'#ff7583':POP,rz:a})}})
    // seed store
-   bay(36,2.9,'seed',['#3a2a22','#6b4a34'],w=>{sill(w,[WOOD2,WOOD]);for(let r=0;r<5;r++)for(let k=0;k<6;k++){const u=-1.18+k*.47,h=.92+r*.37;b.box(.43,.33,.12,u,h,-.05,{c:[WOOD2,(r+k)%2?WOOD:'#d6a068'],bevel:.02});const c=['#ff9ac0','#86c95d',POP,'#8b6fd6','#7ef3ff'][(r*2+k)%5];b.lathe([[.001,.09],[.05,0],[.03,-.06],[.001,-.08]],u,h+.02,-.13,{c,n:7,s:[1,1,.5]})}for(let k=0;k<4;k++){b.lathe([[.13,0],[.14,.3],[.09,.38]],-.95+k*.62,.69,-.4,{c:'#c9f0e4',n:9});b.ball(.09,-.95+k*.62,.84,-.4,{c:['#ffb845','#a6f58a','#ff9ac0','#7ef3ff'][k],glow:true,detail:0})}})
+   bay(36,2.9,'seed',['#3a2a22','#6b4a34'],w=>{sill(w,[WOOD2,WOOD]);for(let r=0;r<5;r++)for(let k=0;k<6;k++){const u=-1.18+k*.47,h=.92+r*.37;b.box(.43,.33,.12,u,h,-.05,{c:[WOOD2,(r+k)%2?WOOD:'#d6a068']});const c=['#ff9ac0','#86c95d',POP,'#8b6fd6','#7ef3ff'][(r*2+k)%5];b.ball(.085,u,h+.01,-.13,{c,gem:1,s:[.6,1,.4]})}for(let k=0;k<4;k++){b.lathe([[.13,0],[.14,.3],[.09,.38]],-.95+k*.62,.69,-.4,{c:'#c9f0e4',n:9});b.ball(.09,-.95+k*.62,.84,-.4,{c:['#ffb845','#a6f58a','#ff9ac0','#7ef3ff'][k],glow:true,detail:0})}})
  },'under',level,0,y,0,0,false)
  for(const [z,w,t] of[[24,3.6,'Float parking · asleep'],[30,3.2,'Scenery paint'],[36,2.4,'Seed store']])board({key:'bay'+t[0]+t[1],level,x:34.24,y,z,ang:E_,p:{x:z===24?.5:0,y:3.02,w,h:.25,z:-.76},bg:'#26364e',px:200,draw:(g,W,H,L)=>L(g,t,W/2,H/2,H*.72,W*.96,'#fff4da','#26364e','#26364e')})
  // what is upstairs, on the wall by the benches
@@ -155,11 +155,19 @@ export function tideEnd({level='B',y=0}){
 
 // ---- Lagoon plant: portholes. Behind the walls is the lagoon itself, and it is not empty.
 const HOLES=[...[-36.2,-33.2,-30.2,-18.6,-15.6,-12.6,-9.8].map(x=>[x,27.72,0,.56,1.32]),...[19.9,22.4,24.9].map(z=>[-37.82,z,E_,.86,1.75]),...[19.9,22.4,24.9].map(z=>[-8.18,z,W_,.86,1.75])]
-define('swimmer',b=>{b.slab([[-.5,.02],[-.3,.16],[.05,.2],[.36,.1],[.5,0],[.36,-.1],[.05,-.17],[-.3,-.1]],.05,0,0,0,{c:'#ffffff',bevel:.015});b.slab([[-.44,0],[-.72,.2],[-.64,0],[-.72,-.18]],.03,0,0,0,{c:'#d9d9d9'});b.slab([[-.1,.16],[.12,.18],[-.12,.36]],.03,0,0,0,{c:'#cfcfcf'});b.slab([[-.02,-.1],[.14,-.12],[-.08,-.3]],.03,0,0,-.03,{c:'#cfcfcf'});b.ball(.045,.3,.04,-.04,{c:'#1c1826',gem:1});for(let k=0;k<3;k++)b.box(.03,.2-.03*k,.056,.08-k*.14,.01,0,{c:'#bdbdbd'})},{ground:false})
+// Bobblers: a round body with a rolled cap, three eyes in a row, two mitten paddles and one curl of a tail.
+define('swimmer',b=>{
+ b.lathe([[0,-.3],[.17,-.25],[.27,-.08],[.28,.07],[.2,.2],[.09,.27]],0,0,0,{c:['#a8a8a8','#ffffff'],n:10,s:[1,1,.42]})
+ b.ring(.19,.055,0,.17,0,{c:'#cfcfcf',rx:PI/2,n:10,m:4});b.bar([[0,.24,0],[-.06,.38,0],[.05,.46,0],[.13,.4,0]],.035,{c:'#e6e6e6',n:5});b.ball(.055,.14,.38,0,{c:'#fff3b0',gem:1})
+ for(let i=0;i<3;i++){const u=-.02+i*.12;b.ball(.058,u,.03+.02*(i%2),-.115+.01*i,{c:'#fffaf0',detail:0});b.ball(.03,u+.015,.03+.02*(i%2),-.16+.01*i,{c:INK,detail:0})}
+ b.slab([[-.05,-.07],[.09,-.11],[.2,-.07],[.09,-.13]],.02,.04,0,-.13,{c:INK})
+ for(const u of[-.27,.26])b.slab([[0,.07],[u*.75,.02],[u*.95,-.1],[u*.6,-.17],[0,-.06]],.05,u,-.02,-.03,{c:'#d6d6d6',bevel:.015})
+ for(let i=0;i<3;i++)b.box(.4-.07*i,.022,.03,0,-.15-.045*i,-.085+.022*i,{c:'#9a9a9a'})
+},{ground:false})
 export function portholes({level='B',y=0}){
  const p=[],q=[],e=[],s=[]
  fit('pg|ports',b=>HOLES.forEach(([x,z,a,r,h],i)=>b.at(x,h,z,a,()=>{
-   b.cyl(r+.2,.1,0,0,-.02,{c:[INK,'#4a6478'],rx:PI/2,n:20});b.ring(r+.06,.085,0,0,-.09,{c:'#ffb845',n:24});b.ring(r-.05,.02,0,0,-.12,{c:'#a6fff2',glow:true,n:24,m:4});for(let k=0;k<10;k++){const t=k*PI/5;b.ball(.045,(r+.14)*cos(t),(r+.14)*sin(t),-.08,{c:STEEL,gem:true})}
+   b.cyl(r+.2,.1,0,0,-.02,{c:[INK,'#4a6478'],rx:PI/2,n:20});b.ring(r+.06,.085,0,0,-.09,{c:'#ffb845',n:20,m:4});b.ring(r-.05,.02,0,0,-.12,{c:'#a6fff2',glow:true,n:20,m:3});for(let k=0;k<8;k++){const t=k*PI/4;b.ball(.045,(r+.14)*cos(t),(r+.14)*sin(t),-.08,{c:STEEL,gem:true})}
    if(r>.7){b.cyl(.05,1.5,r+.42,-.1,-.12,{c:'#1fd6c4',glow:true,n:8});for(const w of[-.86,.66])b.box(.22,.1,.2,r+.42,w,-.1,{c:'#ffb845'});for(let k=0;k<6;k++)b.box(.1,.02,.02,r+.56,-.7+k*.24,-.12,{c:CREAM})}
  })),'under',level,0,y,0,0,false)
  for(const [x,z,a,r,h] of HOLES){const n=20,c=cos(a),d=sin(a),at=(u,w)=>{ // same turn as the kit: front is local -z

@@ -2,16 +2,16 @@
 import re,pathlib
 here=pathlib.Path(__file__).parent
 GROUPS=[
- ('Whole park',"The parts every land uses.",r'^(kit|people|props-(a|b|crew|out|use)|walls|surfaces|streets|lands|signage|packs|fill|pantry|water|rock|washroom|figures|wayline|seedling)\.'),
+ ('Whole park',"The parts every land uses.",r'^(kit|people|props-(a|b|crew|out|use)|walls|surfaces|streets|lands|signage|packs|fill|pantry|water|rock|washroom|figures|wayline|seedling|places|lettering|allergens)\.'),
  ('Light, sky and picture',"",r'^(light|lens|sky|air|power|finale|turn|worn|tune|hills|shelflight)\.'),
- ('Movement, sound and touch',"",r'^(clock|motion|moves.*|tide-motion|rig|sound|touch|hour|march)\.'),
+ ('Movement, sound and touch',"",r'^(clock|motion|moves.*|tide-motion|rig|sound|touch|hour|march|hosts|dusk)\.'),
  ('Spring and mountain',"",r'^(hub|falls|mountain|roofs|line)\.'),
  ('Station, south and west',"",r'^(land-front|front-.*)\.'),
  ('Station, north and east',"",r'^(land-north|north-.*)\.'),
- ('The Loop',"",r'^(land-loop|loop-.*|minis.*)\.'),
+ ('The Loop',"",r'^(land-loop|loop-.*|minis.*|chime)\.'),
  ('The Attic',"",r'^(land-attic|attic-.*)\.'),
  ('Crew side and Underway',"",r'^(land-crew|crew-.*)\.'),
- ('Outdoors',"",r'^(land-out|geode|palace|rail|carpark|lake|lakelife|shore|spiral|paths|folk)\.'),
+ ('Outdoors',"",r'^(land-out|geode|palace|rail|carpark|lake|lakelife|shore|spiral|paths|folk|shelfwalk)\.'),
  ('How the page works',"",r'^(page|film|map-art|passport|stamps|quick|fast|thin|lean|near|relocate)\.'),
  ('Tools that write other files',"Run by hand; the results are kept.",r'(-bake\.|^fill-skip\.mjs|^fill\.py|^worn\.py|^index\.py)'),
 ]

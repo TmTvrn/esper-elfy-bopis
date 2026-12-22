@@ -2,6 +2,7 @@
 // this file is carried by relocate.mjs. Draw with the kit in park/kit.mjs or with group()/box() from ../model.mjs.
 import {ctx} from '../model.mjs'
 import {mountain} from './mountain.mjs'
+import {shelfwalk} from './shelfwalk.mjs'
 import {shore} from './shore.mjs'
 import {lake} from './lake.mjs'
 import {lakelife} from './lakelife.mjs'
@@ -17,6 +18,7 @@ import './props-out.mjs'
 import './folk.mjs'
 export function landOut(){
  mountain()
+ shelfwalk()
  roofs()
  rail()
  carpark()

@@ -155,7 +155,7 @@ export function stockControl(){
  // Baked architectural contact shadows & deep-background lighting rhythm on the floor
  shadowBand(-56.95,-46.0,.09,43.52,42.94,ink,.62,1)
  shadowBand(-56.7,-44.4,.09,38.28,39.28,ink,.55,1)
- pool(-51.7,.091,38.49,3.9,1.05,ink,.72);pool(-54.2,.091,38.34,.85,1.25,ink,.75)
+ pool(-51.7,.091,38.49,3.9,1.05,ink,.72);
  pool(-46.65,.091,38.55,2.2,.95,ink,.68)
  // Receding alternating truss shadow bands & warm overhead pendant light pools down the lane
  for(const x of [-53.1,-49.3,-45.8])shadowBand(x-.65,x+.65,.089,39.4,43.2,ink,.26)
@@ -642,14 +642,6 @@ export function stockControl(){
    box(-52.27,1.135,38.37,.04,.04,.054,ink)
    for(let k=0;k<3;k++)box(-52.18,1.112+k*.009,38.40,.085,.008,.07,[pink,lemon,ice][k])
  }
- // Red pallet jack (sculpted hydraulic head, chrome piston & forks)
- for(const s of S){
-   box(-54.2+s*.205,.146,38.605,.12,.042,.78,steel)
-   box(-54.2+s*.205,.169,38.605,.09,.008,.72,chrome)
-   rod([-54.2+s*.226,.31,38.115],[-54.2,.65,37.93],.055,copper,'#ff4733')
- }
- box(-54.2,.27,37.96,.52,.22,.36,'#e3362b')
- rod([-54.2,.36,37.96],[-54.2,.58,37.94],.045,steel,chrome)
  // Rejected cracked cup in coral tray & raised glowing dial scale with red needle
  box(-53.233,1.119,38.26,.373,.038,.423,'#e63d55')
  for(const s of S){

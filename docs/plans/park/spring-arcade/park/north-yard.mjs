@@ -1,17 +1,18 @@
 // The Switchyard: the robot arch of Relay Works, the turntable court with its engine, and the tower clock.
+import {LANDS} from './lands.mjs'
 import * as T from 'three'
 import {builder,lit,solid as mat,glass,mix,PI,tau,sin,cos} from './kit.mjs'
 import {hero,lean} from './north-lean.mjs'
 import {every} from './clock.mjs'
 import {ctx} from '../model.mjs'
-const GOLD='#f0b02e',GOLD2='#b06a1c',BLUE='#2f55c4',BLUE2='#1b2f7c',PINK='#f0469c',LIME='#d6f04a',STEEL='#8a83a8',DARK='#2a2440',MAG='#ff5fc4',CREAM='#fff0c8'
+const [GOLD,GOLD2]=LANDS.yard.metal,BOT='#f0b02e',BOT2='#b06a1c',BLUE='#2f55c4',BLUE2='#1b2f7c',PINK='#f0469c',LIME='#d6f04a',STEEL='#8a83a8',DARK='#2a2440',MAG='#ff5fc4',CREAM='#fff0c8'
 /** A model that moves: its own group at a plan position. Returns the group; draw round 0,0,0. */
 export function mover(name,group,x,y,z,ang,build){
  const b=lean(builder());build(b);const out=b.done(false),o=new T.Group();o.name=name;o.position.set(x,y,-z);o.rotation.y=ang
  for(const [k,m] of [['solid',mat],['glow',lit],['glass',glass]])if(out[k]){const q=new T.Mesh(out[k],m);q.name=name+' '+k;q.userData.moving=true;q.userData.plan=true;o.add(q)}
  o.userData.plan=true;ctx.group(group).add(o);return o
 }
-const plate=(b,w,h,d,x,y,z,o={})=>b.chamfer(w,h,d,x,y,z,{r:Math.min(w,h,d)*.22,c:[GOLD2,GOLD],...o})
+const plate=(b,w,h,d,x,y,z,o={})=>b.chamfer(w,h,d,x,y,z,{r:Math.min(w,h,d)*.22,c:[BOT2,BOT],...o})
 function joint(b,x,y,z,r,o={}){b.cyl(r,r*1.1,x,y,z,{c:DARK,n:10,rx:PI/2,...o});b.cyl(r*.72,r*1.25,x,y,z,{c:STEEL,n:10,rx:PI/2,...o});b.cyl(r*.4,r*1.36,x,y,z,{c:PINK,n:8,rx:PI/2,glow:true,...o})}
 // Thick armoured limb from p to q in the arch's plane.
 function limb(b,p,q,w,c,stripe){
@@ -38,7 +39,7 @@ function robot(b){
     b.box(w-.18,h,1.1,x,y+h/2,.1,{c:'#15183c'})
     b.bar([[x-s*-.02-w/2,y,-.62],[x,y+.03,-.72],[x+w/2,y,-.62]],.075,{c:[BLUE2,BLUE],n:6,smooth:false})
     b.box(.13,h+.06,1.3,x-w/2+.04,y+h/2,.05,{c:[BLUE2,BLUE],rz:s*.12*t});b.box(.13,h+.06,1.3,x+w/2-.04,y+h/2,.05,{c:[BLUE2,BLUE],rz:s*.12*t})
-    const n=5;for(let k=0;k<n;k++){const u=x-w/2+.16+(w-.32)*(k+.5)/n,hh=h*(.6+.2*((k*7+i*3)%3)/2),c=[PINK,LIME,GOLD,'#58d6ff','#8a5bff'][(k*2+i*3+(s>0))%5]
+    const n=5;for(let k=0;k<n;k++){const u=x-w/2+.16+(w-.32)*(k+.5)/n,hh=h*(.6+.2*((k*7+i*3)%3)/2),c=[PINK,LIME,BOT,'#58d6ff','#8a5bff'][(k*2+i*3+(s>0))%5]
       b.box((w-.32)/n-.02,hh,.2,u,y+.07+hh/2,-.52,{c:[mix(c,'#1a1030',.4),c]});b.box((w-.32)/n-.08,.05,.02,u,y+.07+hh*.7,-.63,{c:'#fff4d0'})}
    }
    // outer calf armour and the clasps that hold it
@@ -49,9 +50,9 @@ function robot(b){
    plate(b,1.0,.8,1.3,s*3.18,3.42,0,{rz:s*.1});b.box(.6,.1,.03,s*3.18,3.55,-.67,{c:'#7a48d8'})
    joint(b,s*3.86,3.62,-.2,.32)
    // arm: out, then in over the head
-   limb(b,[s*3.86,3.62,-.35],[s*4.05,4.62,-.85],.42,s<0?GOLD:PINK);joint(b,s*4.05,4.6,-.9,.27)
-   limb(b,[s*4.05,4.6,-.9],[s*1.95,4.66,-1.15],.46,GOLD,PINK);joint(b,s*1.85,4.66,-1.15,.2)
-   const hc=s<0?GOLD:PINK
+   limb(b,[s*3.86,3.62,-.35],[s*4.05,4.62,-.85],.42,s<0?BOT:PINK);joint(b,s*4.05,4.6,-.9,.27)
+   limb(b,[s*4.05,4.6,-.9],[s*1.95,4.66,-1.15],.46,BOT,PINK);joint(b,s*1.85,4.66,-1.15,.2)
+   const hc=s<0?BOT:PINK
    b.chamfer(.42,.5,.4,s*1.5,4.66,-1.15,{c:[mix(hc,'#3a1c30',.35),hc],r:.08})
    for(const [y,l] of [[.24,.4],[-.24,.36]]){b.bar([[s*1.4,4.66+y*.8,-1.2],[s*1.12,4.66+y*1.45,-1.3],[s*(1.12-l),4.66+y*1.32,-1.32]],.075,{c:[mix(hc,'#3a1c30',.3),hc],n:6,smooth:false})
     b.ball(.085,s*(1.12-l),4.66+y*1.32,-1.32,{c:hc,detail:0})}
@@ -63,8 +64,8 @@ function robot(b){
   b.cyl(.4,.24,0,3.06,-.78,{c:[BLUE2,BLUE],n:8,rx:PI/2});b.cyl(.27,.3,0,3.06,-.8,{c:DARK,n:8,rx:PI/2});b.ball(.22,0,3.06,-.92,{c:MAG,glow:true,s:[1,1,.5]})
   // head
   b.at(0,3.92,-.35,0,()=>{
-   b.lathe([[.62,-.42],[.95,-.3],[1.04,-.05],[.92,.22],[.55,.42],[.001,.47]],0,0,0,{c:[GOLD2,GOLD],n:14,s:[1,1,.72]})
-   for(const [x,y,r] of [[-.56,.08,.27],[0,.2,.33],[.56,.08,.27]]){b.cyl(r+.07,.26,x,y,-.62,{c:[GOLD2,GOLD],n:12,rx:PI/2});b.cyl(r,.3,x,y,-.64,{c:DARK,n:12,rx:PI/2});b.ball(r*.82,x,y,-.76,{c:['#a01f8c',MAG],glow:true,n:10,s:[1,1,.4]});b.ball(r*.2,x-r*.25,y+r*.3,-.87,{c:CREAM,glow:true,detail:0})}
+   b.lathe([[.62,-.42],[.95,-.3],[1.04,-.05],[.92,.22],[.55,.42],[.001,.47]],0,0,0,{c:[BOT2,BOT],n:14,s:[1,1,.72]})
+   for(const [x,y,r] of [[-.56,.08,.27],[0,.2,.33],[.56,.08,.27]]){b.cyl(r+.07,.26,x,y,-.62,{c:[BOT2,BOT],n:12,rx:PI/2});b.cyl(r,.3,x,y,-.64,{c:DARK,n:12,rx:PI/2});b.ball(r*.82,x,y,-.76,{c:['#a01f8c',MAG],glow:true,n:10,s:[1,1,.4]});b.ball(r*.2,x-r*.25,y+r*.3,-.87,{c:CREAM,glow:true,detail:0})}
    b.bar([[-.34,-.2,-.72],[-.18,-.27,-.76],[.18,-.27,-.76],[.34,-.2,-.72]],.035,{c:'#ffb0dc',n:6,smooth:false,glow:true})
    for(const s of [-1,1])b.slab([[s*.94,-.12],[s*1.5,.32],[s*1.36,.02],[s*1.0,-.26]],.1,0,0,-.2,{c:[mix(PINK,'#3a1030',.3),PINK],bevel:.02})
   })

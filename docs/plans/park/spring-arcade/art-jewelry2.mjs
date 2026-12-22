@@ -1480,8 +1480,9 @@ function scentSalon(floor){
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
  geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
- const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
- mesh.position.copy(V(32.2,floor,25.5))
+ // It takes the room's light like everything else, so every cut stone keeps its shape.
+ const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:.38,metalness:.08}))
+ mesh.position.copy(V(32.2,floor,25.7))
  mesh.name='Bohemian Blends · atomizer, opal spray and scent miniatures'
  ctx.groups.jewelry2.add(mesh)
 }

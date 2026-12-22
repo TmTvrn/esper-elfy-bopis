@@ -41,7 +41,7 @@ export function frieze(b,land,a,c,y0,y1){
  })
 }
 // Plain inner side for the kit walls, which only have a street face. The room is on the left walking a to b.
-export function lining(b,a,c,h,cols=['#3a2a52','#5e4379','#d9ad5b'],y=TOP){
+export function lining(b,a,c,h,cols=['#3a2a52','#5e4379',LANDS.collect.metal[0]],y=TOP){
  const len=Math.hypot(c[0]-a[0],c[1]-a[1]),ang=Math.atan2(c[1]-a[1],c[0]-a[0]),n=Math.max(1,Math.round(len/1.5))
  b.at((a[0]+c[0])/2,y,(a[1]+c[1])/2,ang,()=>{
   b.box(len,h,.08,0,h/2,.05,{c:[mix(cols[0],'#000000',.25),cols[0]]})

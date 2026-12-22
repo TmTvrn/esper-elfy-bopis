@@ -1,8 +1,8 @@
 // The Grin on tour: a painted canvas in relief along the north edge of the Showground, lit from below, with two torn openings
 // where the canyon rock shows. And the dressing of the crew's room behind the band: mirrors, headdresses, ropes, a booth.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,flock,act,TOP} from './loop-one.mjs'
-const BR='#e0aa4c',BR2='#805222',WARM='#ffdf9c',CREAM='#fff0cc',PLUM='#2b1140',VIO='#5a2a9c',WINE='#7a1c46',RED='#d2435a',PINK='#ff6fae',TEAL='#35c9bd',SEA='#176a7a',GOLD='#ffc84a',INK='#1a0c28',LIME='#b9f04a'
+import {hero,flock,act,TOP,BR,BR2,metal} from './loop-one.mjs'
+const WARM='#ffdf9c',CREAM='#fff0cc',PLUM='#2b1140',VIO='#5a2a9c',WINE='#7a1c46',RED='#d2435a',PINK='#ff6fae',TEAL='#35c9bd',SEA='#176a7a',GOLD='#ffc84a',INK='#1a0c28',LIME='#b9f04a'
 const Z=55.44,X0=17.1,X1=39.4,Y0=1.22,Y1=5.05,HOLES=[[23.6,25],[31.6,33]]
 const disc=(r,q=r,n=12,a0=0)=>Array.from({length:n},(_,i)=>[r*cos(a0+tau*i/n),q*sin(a0+tau*i/n)])
 // A smile with teeth, w wide.
@@ -77,7 +77,7 @@ function dressing(b){
  // work light on a stand
  b.at(26.75,TOP,49.6,.6,()=>{for(let k=0;k<3;k++)b.bar([[0,.5,0],[.32*cos(k*tau/3),0,.32*sin(k*tau/3)]],.018,{c:INK,n:3,smooth:false});b.bar([[0,.4,0],[0,1.9,0]],.022,{c:INK,n:4,smooth:false});b.box(.42,.32,.12,0,2.0,0,{c:GOLD,bevel:.02});b.box(.34,.24,.02,0,2.0,-.07,{c:CREAM,glow:true})})
 }
-export function loopTour(){
+export function loopTour(){metal('midway');
  hero('Showground · the Grin on tour','props1',b=>b.at(0,TOP,Z,0,()=>canvas(b)))
  hero('Backstage · dressing','props1',b=>dressing(b))
  // lamps in the trough breathe along the cloth, and run on the hour
