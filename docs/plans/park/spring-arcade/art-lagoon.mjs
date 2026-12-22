@@ -125,9 +125,9 @@ export default function build(){
    prev=row
  }
  // Three warm cream-gold ceiling accent light slats tucked radially into the agate arch underside in front of the skylight.
- for(const [x0,z0,x1,z1] of [[-31.95,44.52,-31.50,45.24],[-30.30,44.50,-30.28,45.26],[-28.65,44.52,-29.06,45.20]]){
-   beam([x0,3.56,z0],[x1,3.06,z1],.032,'#ffeaa0',true)
-   beam([x0,3.54,z0],[x1,3.04,z1],.018,'#fff9d6',true)
+ for(const [x0,x1] of [[-32.45,-32.0],[-30.3,-30.28],[-28.1,-28.55]]){
+   beam([x0,3.46,43.95],[x1,3.06,44.75],.055,'#ffeaa0',true)
+   beam([x0,3.43,43.93],[x1,3.03,44.73],.034,'#fffbe0',true)
  }
  // Hexagonal beveled quartz/amethyst crystal prism with bright specular crest facets & dark shadow facets.
  function crystal(x,y,z,h,tiltX=0,tiltZ=0,pal=['#c36bff','#f8d9ff','#5e2391']){
@@ -156,6 +156,30 @@ export default function build(){
    crystal(x+dirX*.10*scale,y-.02*scale,z+dirZ*.28*scale,.30*scale,.14*dirX*scale,-.14*scale,['#d88cff','#ffffff','#7130a8'])
    crystal(x-dirX*.14*scale,y-.04*scale,z+dirZ*.25*scale,.24*scale,-.16*dirX*scale,-.10*scale,['#b255f0','#f5cfff','#4c1c78'])
  }
+ // Faceted amethyst boulders: the arch lands on a rock jamb at each side instead of stopping in mid-air.
+ const ico=new T.IcosahedronGeometry(1,0).attributes.position
+ function rock(cx,cy,cz,rx,ry,rz,ink,turn=0){
+   for(let i=0;i<ico.count;i+=3){
+     const tri=[0,1,2].map(k=>{
+       const x=ico.getX(i+k),y=ico.getY(i+k),z=ico.getZ(i+k),j=1+.16*sin(x*7.1+y*3.7+z*5.3+turn*9)
+       return [cx+rx*j*(x*cos(turn)-z*sin(turn)),cy+ry*j*y,cz+rz*j*(x*sin(turn)+z*cos(turn))]
+     })
+     const up=(ico.getY(i)+ico.getY(i+1)+ico.getY(i+2))/3, side=(ico.getX(i)+ico.getX(i+1)+ico.getX(i+2))/3
+     face(...tri,ink,.86+.42*up-.14*side+.08*sin(i*1.7+turn*5))
+   }
+ }
+ for(const [x,y,z,rx,ry,rz,c] of [
+   [-34.86,.34,43.30,.52,.40,.40,'#5b2a86'],[-34.98,.90,43.42,.46,.42,.36,'#7b3aa8'],[-34.80,1.45,43.52,.40,.42,.34,'#4a2170'],
+   [-34.88,2.00,43.62,.44,.40,.36,'#6d309c'],[-34.58,2.48,43.80,.48,.38,.38,'#8f43bd'],[-34.02,2.86,44.02,.50,.34,.38,'#5b2a86'],
+   [-34.52,.16,43.02,.30,.22,.26,'#8f43bd'],
+   [-26.56,.36,43.00,.44,.42,.38,'#5b2a86'],[-26.48,.92,43.04,.42,.44,.36,'#7b3aa8'],[-26.66,1.48,43.06,.42,.44,.34,'#4a2170'],
+   [-26.52,2.04,43.04,.46,.42,.38,'#6d309c'],[-26.86,2.50,43.50,.50,.40,.40,'#8f43bd'],[-27.22,2.88,43.98,.54,.34,.40,'#5b2a86'],
+   [-26.84,.18,42.82,.30,.24,.26,'#8f43bd']
+ ])rock(x,y,z,rx,ry,rz,c,x*3+y*5)
+ for(const [x,y,z,h,tx,pal] of [
+   [-34.62,.34,43.02,.66,.20],[-34.44,.18,43.12,.44,.34],[-34.72,1.20,43.18,.50,.28],[-34.52,2.20,43.42,.52,.30],
+   [-26.76,.36,42.80,.70,-.22],[-26.98,.18,42.86,.42,-.30],[-26.72,1.22,42.82,.54,-.28],[-26.88,2.20,42.92,.52,-.30]
+ ])crystal(x,y,z,h,tx,-.22*h,pal)
  function spray(x,y,z,r,drop=false){
    for(let i=0;i<8;i++){
      const a=i*2.4+z, l=r*(.77+.2*sin(i*7)),d=drop?-.95:.55
@@ -173,7 +197,7 @@ export default function build(){
      put('stone',px-r*.045,py+r*.055,z-.04-r*.11,r*.085,r*.085,r*.085,PEARL,0,0,0,true)
    }
  }
- for(const [x,y,z,r] of [[-32.8,3.25,44.76,.41],[-28.2,3.26,44.5,.52],[-26.98,2.93,44.26,.37],[-33.5,3.21,44.56,.28],[-26.35,2.56,43.82,.27]])spray(x,y,z,r,true)
+ for(const [x,y,z,r] of [[-32.8,3.25,44.76,.41],[-28.2,3.26,44.5,.52],[-26.98,2.93,44.26,.37],[-33.5,3.21,44.56,.28],[-26.35,2.56,43.82,.27]])spray(x,y,z,r*1.35,true)
  // Hero crystal clusters framing top-left, top-right, bottom-left & bottom-right foreground corners (clear of S7/E & Villa).
  crystalCluster(-33.67,2.94,43.85,1.08,1,-1)
  crystalCluster(-27.45,2.81,43.95,1.05,-1,-1)
@@ -374,9 +398,9 @@ export default function build(){
  pad([X0+.02,SZ0+.001,W-.04,.014],sy,.024,'#0f4f4c')                        // dark lower lip along the knee side
  pad([X0+.08,SZ0-.004,W-.16,.012],sy+.032,.054,'#1c7c73')                   // recessed apron panel along wheelchair front
  pad([X0+.08,SZ0-.005,W-.16,.014],sy+.082,.014,'#38b5a3')                   // crisp upper highlight reveal under rim
- rim(X0,SZ0,W,.065,F+.814,HI)                                               // near rim (open wheelchair edge, zero tall barriers)
- rim(X0,SZ0,.07,SZ1-SZ0,F+.814,HI)                                          // west rim
- rim(X1-.07,SZ0,.07,SZ1-SZ0,F+.814,HI)                                      // east rim
+ rim(X0-.05,SZ0-.035,W+.10,.13,F+.79,HI,'#ffffff')                          // near rim (open wheelchair edge, zero tall barriers)
+ rim(X0-.05,SZ0,.15,SZ1-SZ0,F+.80,HI,'#ffffff')                              // west rim
+ rim(X1-.10,SZ0,.15,SZ1-SZ0,F+.80,HI,'#ffffff')                              // east rim
  rim(X0,SZ1-.06,1.5,.06,F+.814,HI)                                          // far rim, west part (the spill gap is x -30.25..-29.95)
  rim(X0+1.8,SZ1-.06,W-1.8,.06,F+.814,HI)                                    // far rim, east part
  for(const cx of [X0+.036,X1-.036])for(const cz of [SZ0+.034,SZ1-.032])
@@ -388,9 +412,9 @@ export default function build(){
  bWall(X0+.07,SZ1-.074,1.43,.014,F+.812,HI-.005)
  bWall(X0+1.80,SZ1-.074,W-1.87,.014,F+.812,HI-.005)
  // Stepped shelf bathymetry terraces & underwater caustic shimmer (strictly below surf2 at WHI+.006 and wakes at WHI+.0124)
- pad([X0+.07,SZ0+.065,W-.14,SZ1-SZ0-.125],F+.814,.015,'#89f0d8')            // outer shallow shelf (top WHI-.001)
- pad([X0+.14,SZ0+.12,W-.28,SZ1-SZ0-.23],F+.814,.0175,'#45d6bf')             // mid aqua channel (top WHI+.0015)
- pad([X0+.24,SZ0+.17,W-.48,SZ1-SZ0-.33],F+.814,.0200,'#21b0a4')             // deep shelf trough (top WHI+.004)
+ pad([X0+.07,SZ0+.065,W-.14,SZ1-SZ0-.125],F+.814,.015,'#b4fbf4')            // outer shallow shelf (top WHI-.001)
+ pad([X0+.14,SZ0+.12,W-.28,SZ1-SZ0-.23],F+.814,.0175,'#62f0ea')             // mid aqua channel (top WHI+.0015)
+ pad([X0+.24,SZ0+.17,W-.48,SZ1-SZ0-.33],F+.814,.0200,'#2ad6dc')             // deep shelf trough (top WHI+.004)
  for(const [cx,cz,rx,rz] of [[-31.18,43.84,.18,.08],[-30.35,43.86,.22,.09],[-29.68,43.84,.20,.08],[-29.08,43.85,.13,.07]]){
    const y=WHI+.0048
    quad([cx-rx,y,cz],[cx,y,cz-rz],[cx+rx,y,cz],[cx,y,cz+rz],'#7cf2df',1)
@@ -406,11 +430,12 @@ export default function build(){
  // support wall behind the knee space (the lagoon block's near face), painted pale so the knee space reads as intentional
  pad([X0,SZ1,W,.06],F+.54,.18,'#16615c')
  // pearl nosing on the wheelchair edge: a row of sculpted pearl bumper domes on the near rim
- for(let i=0;i<11;i++){
-   const px=X0+.22+i*(W-.44)/10
-   put('post',px,HI+.002,SZ0+.032,.078,.006,.078,'#d0e7df')
-   put('seed',px,HI+.012,SZ0+.032,.068,.056,.068,PEARL)
+ for(let i=0;i<7;i++){
+   const px=X0+.10+i*(W-.20)/6
+   put('post',px,HI+.008,SZ0+.03,.13,.016,.13,'#bfe2da')
+   put('round',px,HI+.048,SZ0+.03,.115,.098,.115,'#ffffff')
  }
+ for(const px of [X0+.02,X1-.02])put('round',px,HI+.06,SZ1-.03,.14,.12,.14,'#ffffff')
  // wheelchair marker: a small coral inlay plate in the middle of the near rim
  box(CX,F+.778,SZ0-.002,.52,.048,.014,'#d95f6f')
  box(CX,F+.778,SZ0-.006,.48,.038,.012,CORAL)
@@ -658,8 +683,15 @@ export default function build(){
      foamStrip(c20[0],c20[1],c21[0],c21[1],wy2+d,.011,.0018,FOAM3,b)
    }
  }
- boat(-30.85,WHI,43.86,.3,PINK,'#ff5266')                  // shelf: easy reach for the wheelchair side
- boat(-29.45,WHI,43.96,-.4,AMBER,'#ffe278',true,'junk')
+ for(const [x,z,sc,hull] of [[-31.05,43.80,'#ff4a5f','#ffb039'],[-29.34,43.80,'#fff3d2','#ff7a4a']]){
+   put('round',x,WHI+.05,z,.36,.10,.17,hull); put('round',x,WHI+.085,z,.30,.04,.13,'#fff0d8')
+   beam([x,WHI+.06,z],[x,WHI+.52,z],.011,INDIGO)
+   face([x+.012,WHI+.51,z],[x+.012,WHI+.14,z],[x+.22,WHI+.14,z],sc,1.08)
+   face([x-.012,WHI+.43,z],[x-.012,WHI+.14,z],[x-.15,WHI+.14,z],sc,.82)
+   for(const r of [.24,.31])ripple(x,WHI+.012,z,r,.018,'#f2fffc',x)
+ }
+ boat(-30.55,WHI,43.92,.3,PINK,'#ff5266')                  // shelf: easy reach for the wheelchair side
+ boat(-29.68,WHI,43.98,-.4,AMBER,'#ffe278',true,'junk')
  boat(-31.3,WLO,44.9,.7,CORAL,'#fff0d8',true,'shell')
  boat(-29.25,WLO,44.4,-.8,PEACH,PINK,true,'cat')
  boat(-30.7,WLO,44.52,1.9,'#c8b3ff','#fff0d8',true,'schooner')
@@ -692,17 +724,17 @@ export default function build(){
  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
  geo.setAttribute('color',new T.Float32BufferAttribute(colours,3))
  g.add(new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true})))
- const PW=3.3, PD=1.8, PCY=3.6, PCZ=44.3, tilt=-.17               // north edge lower so the face tips toward the Sluice exit
+ const PW=3.7, PD=2.0, PCY=3.36, PCZ=43.95, tilt=-.36               // north edge lower so the face tips toward the Sluice exit
  const ceil=F+4.64
  // Hexagonal skylight bezel (flat-top hexagon, pale mint outer lip + recessed teal step), hung from six hangers.
  const fr=(a,b,r,ink)=>beam(a,b,r,ink)
  const HEX=[[-PW/2,0],[-PW/4,-PD/2],[PW/4,-PD/2],[PW/2,0],[PW/4,PD/2],[-PW/4,PD/2]]
  const wp=(u,v,k=1,dy=0,dz=0)=>[CX+u*k,PCY+v*k*Math.sin(tilt)+dy,PCZ+v*k*Math.cos(tilt)+dz]
  const c=HEX.map(([u,v])=>wp(u,v)), cIn=HEX.map(([u,v])=>wp(u,v,.94,-.025,0))
- const zS=PCZ-PD/2*Math.cos(tilt), yS=PCY-PD/2*Math.sin(tilt)
+ const zS=43.30, yS=3.80                                             // the name plaque keeps its place
  for(let i=0;i<6;i++){
-   fr(c[i],c[(i+1)%6],.052,'#dff5ee')
-   fr(cIn[i],cIn[(i+1)%6],.028,i%2?'#75beb2':'#ffd36b')
+   fr(c[i],c[(i+1)%6],.095,'#eafff8')
+   fr(cIn[i],cIn[(i+1)%6],.042,i%2?'#ffd36b':'#ffe9a8')
  }
  for(const p of c){
    beam(p,[p[0],ceil,p[2]],.012,'#d8f3ea')
@@ -737,11 +769,11 @@ export default function build(){
  const hexGeo=(()=>{const sh=new T.Shape(HEX.map(([u,v])=>new T.Vector2(u,v)));const gg=new T.ShapeGeometry(sh),uv=gg.attributes.uv,ps=gg.attributes.position
    for(let i=0;i<uv.count;i++)uv.setXY(i,ps.getX(i)/PW+.5,ps.getY(i)/PD+.5)
    return gg})()
- const panel=new T.Mesh(hexGeo,new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.74,depthWrite:false,side:T.DoubleSide}))
+ const panel=new T.Mesh(hexGeo,new T.MeshBasicMaterial({map:rip,transparent:true,opacity:.96,depthWrite:false,side:T.DoubleSide}))
  panel.position.copy(V(CX,PCY,PCZ));panel.rotation.x=-PI/2+tilt;panel.name='ripplePanel';g.add(panel)
  // plaque hung under the south edge, readable from the Sluice exit
  sign('Little Lagoon',CX,yS-.34,zS-.01,1.5,.3,'#124f55',0,'#d8fbe9')
- for(const s of [-1,1])beam([CX+s*.6,yS-.17,zS],[CX+s*.6,yS-.02,zS],.008,'#d8f3ea')
+ for(const s of [-1,1])beam([CX+s*.6,yS-.17,zS],[CX+s*.6,yS+.2,zS],.008,'#d8f3ea')
 
  // =====================================================================================================================
  // Jade light thrown by the panel: floor pool, caustics on the water, a faint shaft

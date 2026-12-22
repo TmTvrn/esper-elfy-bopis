@@ -8,3 +8,9 @@ Review only. Check seams, scale, mips and lighting before runtime use. Flatten b
 
 Each subdirectory has its own review.webp and briefs.txt. The field set pairs with the root accents by ID. The worlds set covers twelve additional scenes.
 In crew, 04-03 reads as a forest map. Consider as a mural instead of uniform fabric.
+
+For trim, append this text directly after the brief before the template period.
+
+> . Architectural trim sheet for thresholds and overhead arches. Exactly four equal height horizontal strips stacked flush, each uninterrupted from left to right. Top ornate frieze, second simplified echo, third practical foot rail, bottom narrow repeating beadwork on a plain field. No gutters
+
+The output heights vary. Measure each strip before cropping and add wrap padding before mip generation.

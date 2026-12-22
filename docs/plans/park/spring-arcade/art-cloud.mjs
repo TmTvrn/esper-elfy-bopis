@@ -331,13 +331,16 @@ function canopy(fabric){
     }
     for(const [x,z] of [[-34.78,20.9],[-31.36,20.95],[-27.94,20.85]])sprout(x,4.62+.58,z,n++,.22)
     // Faceted hanging moon gems on twin gold cords, clear of the pit, Pellune and the 2.2 m headroom line.
-    for(const [mx,my,mz,r,yaw,flip] of [[cx-2.35,2.95,cz-1.15,.3,-.3,1],[cx+2.35,3.0,cz-1.1,.28,.3,-1],[cx+.0,2.52,cz+.75,.24,0,1]]){
+    // Three big moon lanterns at eye-catching height (2.2 m headroom kept): left, centre and right of the throne.
+    for(const [mx,my,mz,r,yaw,flip] of [[cx-2.12,2.52,cz-2.1,.31,-.3,1],[cx+1.36,2.52,cz-2.1,.31,.3,-1],[cx-.04,2.53,cz-.95,.32,0,1]]){
        for(const d of [-.05,.05])cord([[mx+d,Math.min(my+r+1.2,4.0),mz],[mx+d*.4,my+r*.95,mz]],.008,GOLD,4)
        bead([mx,my+r*1.02,mz],.028,.04,.028,'#82dcb0',6)
-       orb([mx,my,mz],r,r,r,'#ffe9b8','#d8c2f4',10)
+       orb([mx,my,mz],r,r,r,'#fff3c4','#f59a8e',8)
+       cord(along(12,t=>[mx+r*1.01*cos(t*tau),my,mz+r*1.01*sin(t*tau)]),.012,GOLD,4)
+       bead([mx,my+r*.93,mz],.1,.045,.1,GOLD,8)
        crescent(fabric,(u,v,w)=>{
-          const a=flip*(u-.17)*r*.82,b=(w+.98)*r
-          return [mx+a*cos(yaw)-b*sin(yaw),my+v*r*.79,mz-a*sin(yaw)-b*cos(yaw)]
+          const a=flip*(u-.17)*r*.9,b=(w+1.04)*r
+          return [mx+a*cos(yaw)-b*sin(yaw),my+v*r*.84,mz-a*sin(yaw)-b*cos(yaw)]
        })
        bead([mx,my-r-.04,mz],.03,.04,.03,GOLD,6)
        star([mx,my-r-.15,mz],.06,.02,'#fff2a6',yaw,5)
@@ -369,7 +372,7 @@ function pit(fabric){
     const line=steps(15,i=>{
        const x=-39.75+i*13.5/14,z=17.27+row*1.066
        const fade=1-Math.min(1,i/2,(14-i)/2,row/2,(10-row)/2)
-       const tint=shade('#d9a5d5',.93+.14*rnd(i+row*15)).lerp(new T.Color('#e0bde0'),fade)
+       const tint=shade('#bd7fd0',.9+.18*rnd(i+row*15)).lerp(new T.Color('#c692d8'),fade)
        return pin([x,.003,z],tint)
     })
     if(previous)sew(previous,line,false)
@@ -448,7 +451,7 @@ function pit(fabric){
     const a0=-1.115+i*.366,c=colors[(i+(side>0&&i===0?3:0))%6],pc=patches[(i+(side>0?2:0))%6]
     function Ploop(t,u,r=1){
        const a=a0+.366*t
-       return P(side*(1.91+.315*r*cos(u))*cos(a),.235+.204*r*sin(u),(1.49+.31*r*cos(u))*sin(a))
+       return P(side*(1.91+.33*r*cos(u))*cos(a),.305+.285*r*sin(u),(1.49+.33*r*cos(u))*sin(a))
     }
     const [x,,z]=Ploop(.5,0,0)
     oval(x,.047,z,.44,.42,'#703c67','#ce91ae')
@@ -534,14 +537,14 @@ function pit(fabric){
  cord([P(.54,.55,.685),P(.56,.62,.705)],.008,'#d4834b',4)
  // Warm grounded bedside cloud-cap lanterns at the original Wave 1 rim-lamp anchors.
  for(const [lx,lz] of [[cx-1.92,cz],[cx+1.92,cz]]){
-    put('post',lx,y0(.425),lz,.13,.045,.13,'#e7b472')
-    bead([lx,.448,lz],.12,.024,.12,GOLD,10)
-    orb([lx,.51,lz],.074,.078,.074,'#fff4c2','#ffbe72',10)
+    put('post',lx,y0(.575),lz,.13,.045,.13,'#e7b472')
+    bead([lx,.598,lz],.12,.024,.12,GOLD,10)
+    orb([lx,.66,lz],.074,.078,.074,'#fff4c2','#ffbe72',10)
     // Sculpted billowy cloud cap + golden star finial perched above the glowing globe.
-    for(const [dx,dy,dz,rx,ry,rz,col] of [[0,.572,0,.115,.046,.115,WHITE],[-.075,.565,.02,.072,.04,.072,BLUSH],[.075,.565,-.02,.072,.04,.072,CREAM],[0,.568,-.065,.07,.038,.068,LAV]]){
+    for(const [dx,dy,dz,rx,ry,rz,col] of [[0,.722,0,.115,.046,.115,WHITE],[-.075,.715,.02,.072,.04,.072,BLUSH],[.075,.715,-.02,.072,.04,.072,CREAM],[0,.718,-.065,.07,.038,.068,LAV]]){
        bead([lx+dx,dy,lz+dz],rx,ry,rz,col,8)
     }
-    star([lx,.635,lz],.042,.014,GOLD,0,5)
+    star([lx,.785,lz],.042,.014,GOLD,0,5)
  }
 }
 
@@ -1361,8 +1364,8 @@ function nightPit(){
  glow(cx,y0(1.1),cz,3.2,5.5)
  spot([-29.2,y0(2.3),28.9],[-29.2,y0(.90),31.4],9,.62,6,'#ffd9b0')                  // soft key light on the four felt cubes and front card
  for(const [x,z] of [[cx-1.92,cz],[cx+1.92,cz]]){
-    blob(x,y0(.51),z,.076,.080,.076,'#ffe6a8',true)                                // glowing warm glass inside the grounded bedside cloud-cap lanterns
-    glow(x,y0(.64),z,1.4,2.8)
+    blob(x,y0(.66),z,.076,.080,.076,'#ffe6a8',true)                                // glowing warm glass inside the grounded bedside cloud-cap lanterns
+    glow(x,y0(.79),z,1.4,2.8)
     pool(x,y0(.04),z,1.0,1.0,'255,185,110')
  }
  glow(-39.55,y0(1.38),26.3,1.8,3.0,'#ffd994')                                      // warm glow for far-left star-pillow curtain alcove
