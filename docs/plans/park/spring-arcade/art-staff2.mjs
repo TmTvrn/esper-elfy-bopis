@@ -978,8 +978,10 @@ export default function build(){
  // pickup apron; the day bank gets teal rails around the 0.4-1.2 m rows that a child or wheelchair user can reach.
  {use('shell0')
   const b60=[8.2,.2,6,.55],b12=[15,.2,3,.55],zf=.2+.55   // plan footprints in D.items (HELP room); door faces look north at z .75
-  for(const yy of [.4,1.2])ctx.box(b60[0]+b60[2]/2,yy,zf+.045,b60[2]-.03,.045,.03,'#2fb7b0',0,0,0,true)
-  for(const xx of [b60[0]+.015,b60[0]+b60[2]-.015])ctx.box(xx,.8,zf+.045,.04,.84,.03,'#2fb7b0',0,0,0,true)
+  // In the new plan the bank stands in two halves of thirty, so each half has its own rails.
+  const n60=ctx.P.streets?2:1,w60=b60[2]/n60
+  for(let i=0;i<n60;i++)for(const yy of [.4,1.2])ctx.box(b60[0]+w60*(i+.5),yy,zf+.045,w60-.03,.045,.03,'#2fb7b0',0,0,0,true)
+  for(let i=0;i<n60;i++)for(const xx of [b60[0]+w60*i+.015,b60[0]+w60*(i+1)-.015])ctx.box(xx,.8,zf+.045,.04,.84,.03,'#2fb7b0',0,0,0,true)
   for(let i=0;i<6;i++)for(let j=0;j<2;j++){
    const o=(i+.5)/6,cx=b12[0]+b12[2]*o,cy=(j+.5)*1.4/2,dw=b12[2]/6-.07
    ctx.box(cx,cy,zf+.04,dw,.7-.07,.02,'#f7cf4a')

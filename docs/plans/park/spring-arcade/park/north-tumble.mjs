@@ -1,4 +1,5 @@
 // Tumble Yard: padded floor of big stitched cells, low walls, the keystone arch and its keeper.
+import {ctx} from '../model.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
 import {hero} from './north-lean.mjs'
@@ -9,12 +10,12 @@ const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.fl
 function floor(b){
  // Jittered cells, each a pillow with a cream seam round it.
  const X0=26,Z0=24,nx=8,nz=9,dx=14/nx,dz=16/nz,V=(i,j)=>{const e=i<=0||j<=0||i>=nx||j>=nz;return [X0+i*dx+(e&&(i<=0||i>=nx)?0:(h2(i,j)-.5)*.75),Z0+j*dz+(e&&(j<=0||j>=nz)?0:(h2(j,i+4)-.5)*.75)]}
- b.box(14,.05,16,33,.055,32,{c:'#dfc79a'})
+ b.box(14,.054,16,33,.057,32,{c:'#dfc79a'})   // 4 mm over the old mats and shelf plinths, so no two floors share a height
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
   const q=[V(i,j),V(i+1,j),V(i+1,j+1),V(i,j+1)],cx=q.reduce((s,p)=>s+p[0],0)/4,cz=q.reduce((s,p)=>s+p[1],0)/4
   const k=h2(i*3,j*7),c=k<.62?SAGE[1+(k*10|0)%2]:k<.8?SAGE[3]:k<.92?CORAL[2]:BUTTER[2]
   const ring=(f,y)=>{const o=[];for(let e=0;e<4;e++){const p=q[e],n=q[(e+1)%4],m=q[(e+3)%4],w=t=>[cx+(t[0]-cx)*f,y,cz+(t[1]-cz)*f];o.push(w([p[0]+(m[0]-p[0])*.18,p[1]+(m[1]-p[1])*.18]),w([p[0]+(n[0]-p[0])*.18,p[1]+(n[1]-p[1])*.18]))}return o}
-  const A=ring(.975,.082),B=ring(.9,.125),C=ring(.55,.14)
+  const A=ring(.975,.087),B=ring(.9,.125),C=ring(.55,.14)
   for(let e=0;e<8;e++){const f=(e+1)%8
    b.tri(A[e],A[f],B[f],{c:mix(c,'#3a4a3c',.28)});b.tri(A[e],B[f],B[e],{c:mix(c,'#3a4a3c',.28)})
    b.tri(B[e],B[f],C[f],{c});b.tri(B[e],C[f],C[e],{c});b.tri(C[e],C[f],[cx,.145,cz],{c:mix(c,'#fff2d2',.12)})}
@@ -77,14 +78,14 @@ function ballrun(b){
 }
 function walls(b){
  // Padded east and north walls with hills, round ports and a dark bough: above the nests, under the ceiling.
- const run=(len,h)=>{
+ const run=(len,h,skip=[])=>{
   b.box(len,h,.08,0,h/2,.1,{c:['#c98a8c','#f2c79a']});const hill=(y,a,k,z,c,n=14)=>{const p=[[-len/2,0]];for(let i=0;i<=n;i++)p.push([-len/2+len*i/n,y+a*sin(i*k+y*7)+a*.5*sin(i*k*2.3)]);p.push([len/2,0]);b.slab(p,.06,0,0,z,{c})}
   hill(3.5,.35,.9,.06,[mix(LAV2,CREAM,.4),LAV2]);hill(2.9,.3,1.3,.0,[mix(LAV,CREAM,.35),LAV]);hill(2.35,.22,.8,-.06,[C2,'#f6b79a'])
-  for(let i=0,n=Math.round(len/2.1);i<n;i++){const x=-len/2+len*(i+.5)/n,y=3+.35*sin(i*2.4);b.bar([[x,2.1,-.1],[x+.08,y,-.12]],.07,{c:'#7a4a5c',n:5});for(const [u,v,r] of [[0,.35,.55],[-.42,.1,.38],[.42,.15,.4]])b.slab(Array.from({length:9},(_,j)=>[r*cos(j*tau/9+u),r*.85*sin(j*tau/9+u)]),.12,x+u,y+v,-.12+.05*u,{c:i%3?[mix(LAV,'#4a2a5c',.2),LAV2]:[S1,S3]})}
+  for(let i=0,n=Math.round(len/2.1);i<n;i++){if(skip.includes(i))continue;const x=-len/2+len*(i+.5)/n,y=3+.35*sin(i*2.4);b.bar([[x,2.1,-.1],[x+.08,y,-.12]],.07,{c:'#7a4a5c',n:5});for(const [u,v,r] of [[0,.35,.55],[-.42,.1,.38],[.42,.15,.4]])b.slab(Array.from({length:9},(_,j)=>[r*cos(j*tau/9+u),r*.85*sin(j*tau/9+u)]),.12,x+u,y+v,-.12+.05*u,{c:i%3?[mix(LAV,'#4a2a5c',.2),LAV2]:[S1,S3]})}
   for(let i=0,n=Math.round(len/2.6);i<n;i++)pad(b,len/n-.05,.9,.2,-len/2+len*(i+.5)/n,.45,0,[S1,S2,C2,S1][i%4])
   b.box(len,.22,.3,0,h-.05,-.04,{c:[S0,S1]})
  }
- b.at(39.86,.08,32,-PI/2,()=>run(15.6,4.9));b.at(32.9,.08,39.86,0,()=>run(13.6,4.9))
+ b.at(39.86,.08,32,-PI/2,()=>run(15.6,4.9));b.at(32.9,.08,39.86,0,()=>run(13.6,4.9,[2,3]))
  // Canopy: leaf cushions along the beams, blossom boughs, hanging moss.
  for(let i=0;i<16;i++){const e=i%2,t=(i>>1)/7,x=e?26.9+12.4*t:39.1,z=e?39.1:25.4+13*t;for(let k=0;k<3;k++)b.ball(.42+.2*h2(i,k),x+(e?(k-1)*.5:-.1*k),4.85+.16*h2(k,i),z+(e?-.1*k:(k-1)*.5),{c:[[S1,S3],['#d67a92','#ffb3c0'],[LAV,LAV2]][(i+k)%3],detail:1,s:[1,.7,1]})}
  for(const [x,z,l] of [[27.2,24.8,1],[33.8,24.7,1.2],[38.8,27,1.1],[27,37.5,.8],[36.8,38.6,.9]])for(let i=0;i<5;i++){const u=x+(i-2)*.2,v=z+.12*sin(i*3);b.bar([[u,5.1,v],[u+.05,5.1-l*(.5+.12*i%3),v],[u,5.1-l*(.7+.3*h2(i,x)),v]],t=>.1*(1-t*.6),{c:['#c3cf4a','#6d8f3a'],n:5,seg:4})}
@@ -105,8 +106,85 @@ function keeper(b){
  })
  b.at(0,.98,-1.1,0,()=>{b.slab([[-.8,.1],[.72,.24],[.8,-.05],[.6,-.2],[-.72,-.16]],.5,0,0,0,{c:[B0,B1],bevel:.06});b.slab([[-.2,.18],[.14,.21],[.2,-.2],[-.16,-.19]],.64,0,0,0,{c:C1});b.bar([[-.84,.12,-.3],[.76,.28,-.3],[.86,-.06,-.3],[.62,-.26,-.3],[-.76,-.21,-.3]],.022,{c:CREAM,n:5,closed:true,smooth:false})},.74)
 }
+// The north wall: a star quilt 3.3 m wide over the shelves, sewn from cloth the yard has worn out. One patch is still missing.
+const QUILT={x:32.6,y:1.74,z:39.72,k:.92}
+function quilt(b){
+ const W=3.6,H=2.8,INK='#472a58',TEAL='#3f8f96',CLOTH='#f6e2bf',RING=['#fff3c8',B2,'#ffbe86',C2,LAV2,LAV,TEAL],e8=PI/4
+ // a cushion on any four corners, listed against the clock as the room sees them
+ const puff=(q,z,up,c)=>{const M=[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4,z-up];q.forEach((P,i)=>{const Q=q[(i+1)%4],lie=Math.atan2(Q[1]-P[1],Q[0]-P[0]),k=cos(lie);b.tri([...P,z],[...Q,z],M,{c:k>0?mix(c,INK,.2*k):mix(c,'#fffaf0',-.22*k)})})}
+ const flat=(P,z,c,glow)=>{for(let i=1;i<P.length-1;i++)b.tri([...P[0],z],[...P[i],z],[...P[i+1],z],{c,glow})}
+ const stitch=(P,Q,z,c=CREAM)=>{const L=Math.hypot(Q[0]-P[0],Q[1]-P[1]),k=Math.max(2,Math.round(L/.085));for(let i=0;i<k;i++){const t=(i+.5)/k;b.box(.045,.013,.008,P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t,z,{c,rz:Math.atan2(Q[1]-P[1],Q[0]-P[0])})}}
+ b.at(QUILT.x,QUILT.y,QUILT.z,0,()=>{
+  b.box(W+.1,H+.1,.04,0,H/2,-.02,{c:INK});b.box(W-.4,H-.4,.02,0,H/2,-.05,{c:[mix(CLOTH,INK,.1),CLOTH]})
+  // the border: every square from another worn-out thing
+  const g=.2,nx=Math.round(W/g),ny=Math.round(H/g),CO=[S1,C1,B1,LAV,TEAL,S2,C2,B2,LAV2]
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){if(i&&j&&i<nx-1&&j<ny-1)continue;const x=-W/2+i*g+.008,y=j*g+.008,s=g-.016;puff([[x,y],[x+s,y],[x+s,y+s],[x,y+s]],-.042,.035,CO[(i*2+j*5+(i*j)%2)%9])}
+  // the star: eight arms of sixteen diamonds, one color for every step away from the middle
+  const l=1.15/(8*cos(PI/8)),cy=H/2
+  for(let k=0;k<8;k++){const a=k*e8-PI/8,U=[l*cos(a),l*sin(a)],V=[l*cos(a+e8),l*sin(a+e8)],P=(i,j)=>[i*U[0]+j*V[0],cy+i*U[1]+j*V[1]]
+   for(let i=0;i<4;i++)for(let j=0;j<4;j++){if(k===7&&i===3&&j===3)continue;const c=RING[i+j],q=[P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)],m=[(q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2];puff(q.map(p=>[m[0]+(p[0]-m[0])*.955,m[1]+(p[1]-m[1])*.955]),-.064,.036,c)}
+   // a leaf in every gap, and a line of stitches along the arm
+   const w=a,d=.93,Q=r=>o=>[r*cos(w+o),cy+r*sin(w+o)];puff([Q(d-.17)(0),Q(d)(-.09),Q(d+.17)(0),Q(d)(.09)],-.062,.03,k%2?S1:S2)
+   for(const [r,o] of [[.7,.0]])b.ball(.02,...Q(r)(o),-.07,{c:B1,gem:true})}
+  b.ball(.06,0,cy,-.1,{c:[B1,'#fff3c8'],detail:1,s:[1,1,.5]})
+  // rows of stitches inside the border and round the star
+  {const X=W/2-.27,Y=[.27,H-.27];for(const y of Y)stitch([-X,y],[X,y],-.062,LAV2);for(const q of [-1,1])stitch([q*X,Y[0]],[q*X,Y[1]],-.062,LAV2);for(let k=0;k<8;k++){const O=o=>[1.3*cos(k*e8+o),cy+1.1*sin(k*e8+o)];if(k%4!==2)stitch(O(-.2),O(.2),-.062,C2)}}
+  // the open place: the wadding shows, the needle hangs from its thread
+  {const a=7*e8,T=[1.15*cos(a),cy+1.15*sin(a)];for(let k=0;k<4;k++)b.ball(.05,T[0]-.06-.035*k,T[1]+.05+.04*k,-.062,{c:k%2?'#ffffff':'#efe2f4',detail:0,s:[1,1,.5]})
+   b.bar([[T[0]-.03,T[1]+.1,-.09],[T[0]+.12,T[1]-.02,-.16],[T[0]+.1,T[1]-.3,-.15],[T[0]+.2,T[1]-.46,-.13]],.008,{c:C1,n:4,seg:9});b.bar([[T[0]+.2,T[1]-.46,-.13],[T[0]+.17,T[1]-.8,-.12]],t=>.014*(1-.75*t),{c:'#eef4ff',n:5,seg:2})}
+  // four corners, four sleepers of the yard: a moon, a cloud with eyes shut, a three-eyed pillow, a shooting star
+  const shut=(x,y,w,z)=>b.bar([[x-w,y,z],[x,y-w*.55,z-.006],[x+w,y,z]],.008,{c:INK,n:3,seg:4})
+  {const X=-1.36,Y=H-.44;for(let i=0;i<9;i++){const r=.17,t0=-2.3+i*.45,t1=t0+.45,I=t=>.62*r*cos(t*.68)**2;flat([[X+r*cos(t0),Y+r*sin(t0)],[X+r*cos(t1),Y+r*sin(t1)],[X+(r-I(t1))*cos(t1),Y+(r-I(t1))*sin(t1)],[X+(r-I(t0))*cos(t0),Y+(r-I(t0))*sin(t0)]],-.075,i%2?B2:'#ffe6a6')}}
+  {const X=1.32,Y=H-.44;for(const [u,v,r] of [[-.13,0,.1],[0,.05,.13],[.13,0,.1]])b.ball(r,X+u,Y+v,-.055,{c:['#d9c6ec','#ffffff'],s:[1,.85,.4],detail:1});shut(X-.05,Y+.02,.026,-.112);shut(X+.05,Y+.02,.026,-.112)}
+  {const X=-1.36,Y=.44;b.ball(.19,X,Y,-.05,{c:[TEAL,'#8fd8cf'],s:[1,.78,.42],detail:1});for(const [u,v] of [[-.075,.02],[0,.055],[.075,.02]])shut(X+u,Y+v,.024,-.133);for(const q of [-1,1])b.bar([[X+q*.05,Y+.12,-.08],[X+q*.1,Y+.2,-.09]],.011,{c:TEAL,n:4,seg:2})}
+  {const X=1.36,Y=.62,R=.12;for(let i=0;i<5;i++){const t=PI/2+i*tau/5;flat([[X,Y],[X+R*.45*cos(t-PI/5),Y+R*.45*sin(t-PI/5)],[X+R*cos(t),Y+R*sin(t)],[X+R*.45*cos(t+PI/5),Y+R*.45*sin(t+PI/5)]],-.078-.002*i,i%2?C1:C2)}for(let i=0;i<3;i++)stitch([X-.07-.03*i,Y-.13-.02*i],[X-.18-.03*i,Y-.3-.0*i],-.066,[B1,C1,LAV][i])}
+  // the rail it hangs from
+  b.bar([[-W/2-.16,H+.17,-.1],[W/2+.16,H+.17,-.1]],.035,{c:[B0,'#f3c46a'],n:7,seg:1});for(const q of [-1,1])b.ball(.075,q*(W/2+.18),H+.17,-.1,{c:C1,detail:1})
+  for(let i=0;i<10;i++){const x=-W/2+.12+i*(W-.24)/9;b.box(.09,.2,.09,x,H+.11,-.085,{c:CO[(i*4)%9],bevel:.015})}
+ },QUILT.k)
+ ctx.group('signs0');ctx.sign('One patch to go',QUILT.x+.62*QUILT.k,QUILT.y+.3*QUILT.k,QUILT.z-.08,.52,.095,CREAM,0,INK)
+}
+// The sewing corner, east of the star quilt: the next quilt hangs half rolled over a shelf of thread, patches and pins.
+const SEW={x:38,z:39.7}
+function sewing(b){
+ const INK='#472a58',TEAL='#3f8f96',CLOTH='#f6e2bf',CO=[C1,B1,LAV,TEAL,S2,C2,B2,LAV2,S1],e=.21
+ const puff=(x,y,s,z,c)=>{const q=[[x,y],[x+s,y],[x+s,y+s],[x,y+s]],M=[x+s/2,y+s/2,z-.045];q.forEach((P,i)=>{const Q=q[(i+1)%4],k=[.7,0,-.7,0][i];b.tri([...P,z],[...Q,z],M,{c:k>0?mix(c,INK,.25):k<0?mix(c,'#fffaf0',.22):c})})}
+ const reel=(x,y,z,s,c)=>{b.cyl(.13*s,.045*s,x,y+.022*s,z,{c:[B0,B1],n:12});b.cyl(.13*s,.045*s,x,y+.3*s,z,{c:[B0,B1],n:12});for(let i=0;i<5;i++)b.cyl((i%2?.1:.108)*s,.047*s,x,y+(.068+.048*i)*s,z,{c:i%2?c:mix(c,'#fffaf0',.18),n:12})}
+ const patch=(x,y,z,s,c,rx,ry)=>b.chamfer(s,.025,s,x,y,z,{c:[mix(c,INK,.15),c],r:.01,rx,ry})
+ const basket=(x,y,z,s)=>{b.lathe([[.17,0],[.24,.1],[.27,.24],[.25,.26],[.2,.2],[.001,.18]],x,y,z,{c:['#a8713e','#e2b06a'],n:12,s});for(const [q,h] of [[.215,.06],[.252,.15],[.268,.245]])b.ring(q*s,.018*s,x,y+h*s,z,{c:h>.2?C1:'#c98f4e',n:12,rx:PI/2,m:5})
+  for(let i=0;i<8;i++){const a=i*2.4,q=.13*s*Math.sqrt((i+.5)/8)*1.3;patch(x+q*cos(a),y+(.23+.035*(i%3))*s,z+q*sin(a),.15*s,CO[(i*4)%9],.5*sin(a*1.7),a)}}
+ b.at(SEW.x,0,SEW.z,0,()=>{
+  // cloth roll on two padded hooks
+  const Y=3.2,Z=-.3,L=1.95;b.cyl(.2,L,0,Y,Z,{c:[mix(CLOTH,INK,.12),CLOTH],n:16,rz:PI/2})
+  for(const s of [-1,1]){for(const [q,c] of [[.17,C1],[.125,LAV2],[.08,B1]])b.ring(q,.017,s*(L/2+.005),Y,Z,{c,n:16,ry:PI/2,m:5});b.bar([[s*.8,Y+.34,.05],[s*.8,Y+.36,-.2],[s*.8,Y+.23,-.32]],.045,{c:[B0,B1],n:6});b.bar([[s*.8,Y-.23,.05],[s*.8,Y-.25,-.25],[s*.8,Y-.16,-.42],[s*.8,Y-.02,-.53]],.045,{c:[B0,B1],n:6})}
+  for(let i=0;i<9;i++)for(let k=0;k<2;k++)b.box(e-.02,.012,.13,-L/2+.03+e*(i+.5),Y+.13+.05*k*0,Z-.15-.0*k,{c:CO[(i*2+k)%9],rx:-.72})
+  // the part that is sewn: nine patches wide, five rows, the lowest ones still to come
+  const z0=-.5,top=Y-.02;b.box(L-.02,1.12,.02,0,top-.56,z0+.02,{c:[mix(CLOTH,INK,.1),CLOTH]})
+  for(let j=0;j<5;j++)for(let i=0;i<9;i++){if(j===4&&i>3||j===3&&i>6)continue;puff(-L/2+.035+e*i,top-e*(j+1)-.02,e-.014,z0,CO[(i*2+j*5+(i*j)%2)%9])}
+  for(let i=0;i<14;i++)b.box(.05,.012,.008,-L/2+.1+i*.13,top-1.09,z0-.0,{c:C1})
+  // shelf with everything a quilter needs
+  b.chamfer(2.35,.07,.46,.1,1.79,-.2,{c:[B0,B1],r:.02});for(const s of [-.85,1.05])b.slab([[0,0],[0,-.32],[-.32,0]],.07,s,1.76,0,{c:[S0,S1],ry:PI/2});b.bar([[-1.07,1.83,-.44],[1.27,1.83,-.44]],.018,{c:CREAM,n:5,smooth:false})
+  basket(.98,1.825,-.2,.95);for(const [x,s,c] of [[-.88,.95,C1],[-.6,.75,TEAL],[.42,.7,LAV]])reel(x,1.825,-.24,s,c)
+  // on the floor, in the corner: a reel as big as a stool and the big basket
+  reel(1.28,.14,-.38,1.75,LAV);patch(1.28,.7,-.38,.3,C2,.0,.3);patch(1.27,.725,-.39,.25,B2,0,.75);basket(.72,.14,-.36,1.15)
+  for(let i=0;i<5;i++)pad(b,.34,.94,.34,1.72,.6+i*.96,.02,[S1,C2,S2,C1,S1][i],{seam:false})   // a padded post shuts the slit where the two walls meet
+  patch(.98,.16,-.62,.2,S2,0,.4);patch(1.05,.185,-.6,.17,C1,0,1.1)
+ })
+}
+// Pinnow: a round cushion that walked off its shelf. It keeps the pins in its back and holds the thread for whoever sews next.
+function pinnow(b){
+ const P='#e8648c',P2='#ffabc0',INK='#472a58'
+ b.ball(.15,0,.15,0,{c:[P,P2],detail:2,s:[1.12,.92,1]});for(let i=0;i<6;i++){const a=i*tau/6;b.bar([[.165*sin(a),.15,.15*cos(a)],[.12*sin(a),.255,.11*cos(a)],[0,.29,0]],.007,{c:CREAM,n:4,seg:4})}
+ for(const s of [-1,1]){b.ball(.05,s*.08,.02,-.07,{c:P,detail:1,s:[1,.7,1.4]});b.bar([[s*.15,.15,-.05],[s*.21,.19,-.13],[s*.13,.17,-.19]],.022,{c:P,n:5,seg:4})}
+ for(const [x,y] of [[-.065,.17],[.065,.17],[0,.225]]){b.ball(.032,x,y,-.135+.02*(y>.2),{c:'#fff7e6',detail:1});b.ball(.017,x,y-.003,-.163+.02*(y>.2),{c:INK,detail:1})}
+ b.bar([[-.035,.115,-.147],[0,.1,-.152],[.035,.115,-.147]],.007,{c:INK,n:4,seg:4})
+ for(let i=0;i<8;i++){const a=i*2.4,q=.09*Math.sqrt((i+.4)/8)*1.15,p=[q*cos(a),.27-.3*q,.03+q*sin(a)*.8],o=[p[0]*1.75,p[1]+.13,p[2]*1.7];b.bar([p,o],.005,{c:'#eef4ff',n:4,smooth:false});b.ball(.02,...o,{c:[B1,'#6fd8cf',LAV2][i%3],detail:1,glow:true})}
+ b.bar([[.0,.12,-.2],[.0,.36,-.19]],.007,{c:'#eef4ff',n:4,smooth:false});b.bar([[0,.35,-.19],[-.1,.42,-.2],[-.24,.3,-.19],[-.36,.36,-.17]],.006,{c:C1,n:4,seg:9})
+}
 export function tumble(){
- hero('Tumble Grove · floor','shell0',floor);hero('Tumble Grove · keystone arch','shell0',keystone);hero('Tumble Grove · play mat','shell0',mat);hero('Tumble Grove · ball run','shell0',ballrun);hero('Tumble Grove · walls and canopy','lid0',walls)
+ hero('Tumble Grove · sewing corner','shell0',sewing);const N=mover('Tumble Grove · pin cushion','shell0',SEW.x-.1,1.825,SEW.z-.24,.12,pinnow)
+ every(t=>{const h=Math.max(0,Math.sin(t*2.1))*(Math.sin(t*.35)>.4?1:0);N.position.y=1.825+.05*h;N.rotation.z=.05*Math.sin(t*1.05)})
+ hero('Tumble Grove · floor','shell0',floor);hero('Tumble Grove · keystone arch','shell0',keystone);hero('Tumble Grove · play mat','shell0',mat);hero('Tumble Grove · ball run','shell0',ballrun);hero('Tumble Grove · walls and canopy','lid0',walls);hero('Tumble Grove · star quilt','shell0',quilt)
  const K=mover('Tumble Grove · keeper','shell0',36,.12,31.2,-.8,keeper)
  const ball=mover('Tumble Grove · rolling ball','shell0',0,0,0,0,b=>{b.ball(.13,0,0,0,{c:B2,detail:1})})
  const at=t=>{const s=t*(RUN.length-1),i=Math.min(RUN.length-2,s|0),f=s-i;return RUN[i].map((v,k)=>v+(RUN[i+1][k]-v)*f)}

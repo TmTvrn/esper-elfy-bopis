@@ -7,7 +7,7 @@ import {board} from './signage.mjs'
 import {mix,PI} from './kit.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',WARM='#fff0c8'
 export const ROWS=[['under','crew','star','tide','pipe'],['dig','yard','orchard','market','clock'],['collect','midway','paper','cloud']]
-const NAMES={under:'Underway',crew:'Crew',star:'Star Post',tide:'Lagoon',pipe:'Sluice',dig:'Dig',yard:'Yard',orchard:'Orchard',market:'Market',clock:'Clocks',collect:'Vault',midway:'Midway',paper:'Paper',cloud:'Cloud'}
+const NAMES={under:'Tunnels',crew:'Crew',star:'Star Post',tide:'Lagoon',pipe:'Sluice',dig:'Dig',yard:'Yard',orchard:'Orchard',market:'Market',clock:'Clocks',collect:'Vault',midway:'Midway',paper:'Paper',cloud:'Cloud'}
 const at=(r,i)=>[(i-(ROWS[r].length-1)/2)*.72,.98+r*.66]
 export function powerBoard({level='0',x,z,y=0,ang=0}){
  fit('power|all',b=>{

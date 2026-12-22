@@ -739,7 +739,7 @@ export default function build(){
    const x=X0+.5+rnd(k*9+m)*(X1-X0-1),z=Z0+.5+rnd(k*5+m+7)*(Z1-Z0-1)
    put('round',x,Y+.14,z,.7+.4*rnd(k+m),.05,.55,MOSS[(k+m)%3])
  }
- const rim=(x,z,i,ry=0)=>put('box',x,Y+.22,z,.56,.44,.5,BRICK[i%5],0,ry+.03*rnd(i),0)
+ const rim=(x,z,i,ry=0)=>put('box',x,Y+(ry?.212:.22),z,.56,.44,.5,BRICK[i%5],0,ry+.03*rnd(i),0)
  for(let x=X0+.28,i=0;x<X1;x+=.58,i++){
    rim(x,Z1-.25,i)                                   // north edge
    if(x<15.4||x>17.4)rim(x,Z0+.25,i+3)               // south edge, with a children's gate at x 15.4-17.4
@@ -758,7 +758,7 @@ export default function build(){
  const LW=1.0,LH=2.1,LZ=45.6,LY=Y+.45
  'MUDBERRY'.split('').forEach((ch,i)=>{
    const cx=15.25+i*1.12,col=CLAY[i],pt=(u,v)=>[cx-LW/2+u*LW,LY+.1+v*LH,LZ]
-   blk(cx,Y,LZ,LW+.25,.45,.8,BRICK[(i*2)%5])
+   blk(cx,Y,LZ,LW+.11,.45,.8,BRICK[(i*2)%5])
    for(const [a,b,c,d] of GLY[ch]){
      beam(pt(a,b),pt(c,d),.15,col);put('round',...pt(c,d),.17,.17,.17,col)
    }

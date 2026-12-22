@@ -1,12 +1,12 @@
 # The lands, one worksheet each
 
-The [park design guide](../theme-park-visual-design.md) ends in a worksheet. These are filled in from what stands in the park, not from plans. Coordinates are metres east and north of the front door; see the [plan](layout.json).
+The [park design guide](../theme-park-visual-design.md) ends in a worksheet. These are filled in from what stands in the park, not from plans. Coordinates are meters east and north of the front door; see the [plan](layout.json).
 
 **Outside**
 
 | Area | Story |
 |---|---|
-| [Approach](#approach-car-park-and-road-floor-0-outside-corners-x--150-8-z--66-6-with-the-front-lawn) | Leave your pod, follow the green walk, and the mountain takes you in. |
+| [Approach](#approach-parking-lot-and-road-floor-0-outside-corners-x--150-8-z--66-6-with-the-front-lawn) | Leave your pod, follow the green walk, and the mountain takes you in. |
 | [Beach and ferry landing](#beach-and-ferry-landing-floor-0-outside-corners-x-1858-z--40-22) | A little shore where the store is built in sand. |
 | [Rail station and gardens](#rail-station-and-gardens-floor-0-outside-corners-x-4072-z-055) | You step off the train into two gardens at the foot of the store. |
 | [The mountain](#the-mountain-outside-corners-x--9298-z--6134) | The store grew inside an old banded mountain. |
@@ -16,13 +16,13 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 
 | Area | Story |
 |---|---|
-| [Star Post](#star-post-floor-0-post-office-x--355-7-z-016-collect-and-the-care-court-x-36266-z-015) | The night mail sorts everything the park sells; every parcel finds its owner before the star turns. |
+| [Star Post](#star-post-floor-0-star-post-x--355-7-z-016-collect-and-the-care-court-x-36266-z-015) | The night mail sorts everything the park sells; every parcel finds its owner before the star turns. |
 | [Tide Court](#tide-court-floor-0-the-keel-x--736-z-012-the-ring-round-the-spring-the-lagoon-x--355-14-z-38652) | The sixth boat never sailed; the family who lived aboard propped it up, dug the channel in and let the spring move in with them. |
 | [Pipe Row](#pipe-row-floor-0-x--40-14-z-16342-with-the-goo-sluice) | All the park's goo runs through here and leaves as clean water; the crew are proud of that and let you watch. |
 | [The Diggings](#the-diggings-floor-0-corners--407-5170) | Miners dug for one bone, found a whole sleeping machine, and opened both to visitors. |
-| [The Switchyard](#the-switchyard-floor-0-corners--2040-5786-with-canyon-street-2340-5257) | An old rail yard that toy makers took over, where the last track runs out into a red canyon. |
+| [The Switchyard](#the-switchyard-floor-0-corners--2040-5786-with-relay-works-cycles-skiff-works-crawler-canyon-and-canyon-street-2340-5257) | An old rail yard that toy makers took over, where the last track runs out into a red canyon. |
 | [Ink Arcade](#ink-arcade-floor-0-corners-1523-5666) | A print shop where the ink came alive and now helps with the orders. |
-| [Tumble Grove](#tumble-grove-floor-0-corners-2640-2540) | A gentle giant lets children climb the garden it naps in. |
+| [Tumble Yard](#tumble-yard-floor-0-corners-2640-2540) | A gentle giant lets children climb the garden it naps in. |
 | [Game Night](#game-night-floor-0-corners--45-7486) | The table is set, the dice are stacked, and someone has already lost a wager. |
 
 **Loop**
@@ -30,19 +30,19 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 | Area | Story |
 |---|---|
 | [Canopy Market](#canopy-market-floor-1-x--4022-z-0248-with-the-sky-canteen-and-canopy-dining) | Traders from every berth put up their awnings here on the first day and never took them down. |
-| [Clockwork Row](#clockwork-row-floor-1-x--40-7-z-24860-with-clock-garden-hushed-cove-and-the-goo-sluice-wall) | The menders set up beside the goo drums because the pipes keep their hands warm. |
+| [Clockwork Garden](#clockwork-garden-floor-1-x--40-7-z-24860-with-clock-garden-hushed-cove-and-the-goo-sluice-wall) | The menders set up beside the goo drums because the pipes keep their hands warm. |
 | [Collectors' Quarter](#collectors-quarter-floor-1-x--19186-z-42588-with-sky-gate-cast-parade-figure-nook-figure-vault-and-listening-room) | Everyone who steps off the Sky Train leaves one figure here, and nobody has ever taken one back. |
-| [Grin Theatre](#grin-theatre-half-floor-g-y-15-x--40-20-z-6082-with-its-way-in-from-clockwork-row) | Mab Milktooth rehearses the same smile every night, and the house is always almost ready. |
-| [The Showground](#the-showground-floor-1-x-4340-z-956-with-pulse-arcade-the-band-stage-and-backstage) | The fair was booked for one weekend, and the band refused to pack. |
+| [Grin Theatre](#grin-theatre-half-floor-g-y-15-x--40-20-z-6082-with-its-way-in-from-clockwork-garden) | Mab Milktooth rehearses the same smile every night, and the house is always almost ready. |
+| [The Midway](#the-midway-floor-1-x-4340-z-956-with-pulse-arcade-the-band-stage-and-backstage) | The fair was booked for one weekend, and the band refused to pack. |
 
 **Attic**
 
 | Area | Story |
 |---|---|
-| [Cloud Garden](#cloud-garden-floor-2-x--40-7-z-056-with-quiet-garden-cloud-room-crystal-choir-and-opal-atelier) | The place where the park comes to lie down, and where the notes and colours are made. |
+| [Cloud Garden](#cloud-garden-floor-2-x--40-7-z-056-with-quiet-garden-cloud-room-crystal-choir-and-opal-atelier) | The place where the park comes to lie down, and where the notes and colors are made. |
 | [Orchard Trail](#orchard-trail-floor-2-x-1440-z-956-and-the-tree-station-across-the-north) | A trail camp under an orchard that grew into the roof. |
 | [Paper Lane](#paper-lane-floor-2-x--926-z-012) | Everything on this street was folded from one long sheet. |
-| [The Tidekeeper](#the-tidekeeper-all-floors-centre-028-radius-about-14) | A water keeper holds a small boat up to every floor. |
+| [The Tidekeeper](#the-tidekeeper-all-floors-center-028-radius-about-14) | A water keeper holds a small boat up to every floor. |
 
 **Crew**
 
@@ -54,39 +54,31 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 
 ## Still missing
 
-123 of 132 checks at the foot of the worksheets are met.
+124 of 132 checks at the foot of the worksheets are met.
 
-- **Approach**: Nothing from the list.
 - **Beach and ferry landing**: An extinguisher.
 - **Rail station and gardens**: Seated travellers on the platform and terraces; a member of staff.
 - **The mountain**: Plainer faces on the far side; the freight dock under the north-west curve of the line still shows from the train.
-- **Drive Up**: Nothing known.
-- **The Diggings**: a breath from the mech itself.
-- **The Diggings**: - The mech itself makes no sound.
-- **The Switchyard**: - The long view down the lane has no single landmark at thumbnail size, and in gray it sits close to the Diggings.
-- **Ink Arcade**: - From the yard the map board stands in front of the press, so the thumbnail leans on the sign.
-- **Tumble Grove**: - The giant tread is nearly black from behind and needs its own lamp.
-- **Game Night**: low talk.
-- **Game Night**: - Low talk at the table.
-- **Canopy Market**: a described view of the kitchen for a child; the sill is 0.66 m high, but the pots are not in sight from there.
+- **The Diggings**: A breath from the mech itself.
+- **The Diggings**: The mech itself makes no sound.
+- **The Switchyard**: In gray it sits close to the Diggings.
+- **Ink Arcade**: From the yard the map board stands in front of the press, so the thumbnail leans on the sign.
+- **Tumble Yard**: The two climbers are simple figures and do not climb down.
+- **Game Night**: Low talk.
+- **Canopy Market**: A described view of the kitchen for a child; the sill is 0.66 m high, but the pots are not in sight from there.
 - **Collectors' Quarter**: A straight view from the platform to the Tidekeeper. The lift tower and the Listening Room stand in the way; the gate shows the lit street instead. The Listening Room still has a plain ceiling between its waves; its street front now has a marquee, tied curtains and footlights.
 - **Grin Theatre**: A sunk floor for the audience; a padded wall round the seats does that work now. A sign that names the side door from the seats.
-- **The Showground**: a voice for the puppets.
-- **Cloud Garden**: nothing named on the last walk.
-- **Orchard Trail**: nothing named on the last walk.
-- **Paper Lane**: nothing named on the last walk.
-- **The Tidekeeper**: a sign for the smell of cool water.
-- **Crew wing**: Nothing known.
-- **Underway**: Nothing known.
-- **Dock hall and waste yard**: Nothing known. Yard posts are out and the door boards hang from the canopy edge, so the three doors read from the gate; the hall has a map (-62.6, 83.5), a clock (-57.4, 79.4) and an hourly act.
+- **The Midway**: A voice for the puppets.
+- **The Tidekeeper**: A sign for the smell of cool water.
+- **Crew wing**: The dock way to the waste gate is too narrow for a pick cart (0.94 m).
 
 ## Worksheets
 
-### Approach: car park and road (floor 0, outside, corners x -150..-8 z -66..-6, with the front lawn)
+### Approach: parking lot and road (floor 0, outside, corners x -150..-8 z -66..-6, with the front lawn)
 
 - **One-sentence story**: Leave your pod, follow the green walk, and the mountain takes you in.
 - **Feeling on arrival**: Nearly there.
-- **Real-world reference**: A tidy day-trip car park with a covered walk.
+- **Real-world reference**: A tidy day-trip parking lot with a covered walk.
 
 - **Landmark (seen from far)**: The store and its name under the mountain.
 - **Secondary landmarks**: The Spiral Garden pavilion (-49, -49.5); the comet painted across the lane; six row posts with kites, coral and lagoon; the lane gantry (-58.5, -25); tunnel mouths far west.
@@ -101,14 +93,14 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Meadow trees along the road / hedges behind each row / tufts and flowers.
 - **Hero plant**: The flower bands of the Spiral Garden, teal, coral, violet and yellow.
 
-- **Dominant colour (60%)**: Dark lane and meadow green.
-- **Secondary colour (30%)**: Violet bays.
+- **Dominant color (60%)**: Dark lane and meadow green.
+- **Secondary color (30%)**: Violet bays.
 - **Accent (10%) and what it is reserved for**: Coral for the south row, lagoon blue for the north row; green only for the walk.
 
 - **Basic shape (round / square / pointed)**: Long rows.
 - **Ground surface**: Asphalt, violet bay slabs, green walk, cream zebra.
 - **What is worn, and why**: The green walk, because everyone takes it.
-- **Something that says who lives here (three)**: Parked pods in their own colours; cart shelters; a family unloading at bay G07.
+- **Something that says who lives here (three)**: Parked pods in their own colors; cart shelters; a family unloading at bay G07.
 
 - **Constant motion**: Trains overhead; kite tails still.
 - **Occasional event**: A train crosses above.
@@ -129,11 +121,13 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Always / every minute / every few minutes / on the hour**: Trains / a train / cars / row posts nod and their kites jump.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
 - [x] At least one sheltered spot with a good view
+
+- **Way in without a step**: from the green walk over the zebra, through bay G08, on the 2.4 m paving to the fork (-35.6, -42.6), then to the spiral or the lake walk.
 
 - **Missing**: Nothing from the list.
 
@@ -156,8 +150,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Trees behind / shore plants / reeds and lily pads in the quiet reaches.
 - **Hero plant**: The drift of flowers behind the beach.
 
-- **Dominant colour (60%)**: Sand.
-- **Secondary colour (30%)**: Water blue.
+- **Dominant color (60%)**: Sand.
+- **Secondary color (30%)**: Water blue.
 - **Accent (10%) and what it is reserved for**: Coral, mint and gold on parasols and towels.
 
 - **Basic shape (round / square / pointed)**: Round.
@@ -184,11 +178,13 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Always / every minute / every few minutes / on the hour**: Water / ferry / kites / the Turn of the Tide runs across the lake.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
 - [x] At least one sheltered spot with a good view
+
+- **Way in without a step**: ferry landing east side, 2.4 m boards along the water (38..54.6, -30.7) to the parasols and the pier; the pier now climbs 1 in 22.
 
 - **Missing**: An extinguisher.
 
@@ -211,8 +207,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Trees in raised beds / shrubs and climbers on the trellises / reeds and tufts.
 - **Hero plant**: The pink branching coral (52.6, 26.6).
 
-- **Dominant colour (60%)**: Warm paving.
-- **Secondary colour (30%)**: Orange and cream canopy with teal steel.
+- **Dominant color (60%)**: Warm paving.
+- **Secondary color (30%)**: Orange and cream canopy with teal steel.
 - **Accent (10%) and what it is reserved for**: Glowing yellow: lamps, edge studs, the way to the doors.
 
 - **Basic shape (round / square / pointed)**: Long rectangle, arched roof, square terraces.
@@ -239,7 +235,7 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Always / every minute / every few minutes / on the hour**: Brook / train / train / moon lamps light in a row and the departure flaps turn over.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -266,8 +262,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Pod and coral trees on the ledges / shrubs / tufts and vines.
 - **Hero plant**: The trees on the roof meadow.
 
-- **Dominant colour (60%)**: Plum and amethyst.
-- **Secondary colour (30%)**: Moss green ledges.
+- **Dominant color (60%)**: Plum and amethyst.
+- **Secondary color (30%)**: Moss green ledges.
 - **Accent (10%) and what it is reserved for**: Peach summits and warm lit windows in the crags.
 
 - **Basic shape (round / square / pointed)**: Pointed.
@@ -288,17 +284,17 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **What you see one floor up and one floor down**: Store roof and skylights inside the ridges.
 - **Shelves (runs, heights, what the end caps say)**: None.
 - **Bin / seat / water / map / clock / extinguisher (spot of each)**: None: no guest stands on it.
-- **Sheltered seat with a view**: None.
+- **Sheltered seat with a view**: The roofed bench at the end of the cliff walk (-14.6, height 20), looking over the front walk. Seen, not reached on foot.
 - **Crowd**: where they walk, where they stop: None.
 - **Crew door, cart route, jobs done here**: None.
 - **Always / every minute / every few minutes / on the hour**: Falls / trains pass / trains pass / nothing of its own.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [ ] Nothing visible that contradicts the story
-- [ ] At least one sheltered spot with a good view
+- [x] At least one sheltered spot with a good view
 
 - **Missing**: Plainer faces on the far side; the freight dock under the north-west curve of the line still shows from the train.
 
@@ -308,22 +304,22 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Feeling on arrival**: Expected.
 - **Real-world reference**: A drive-in with waiters.
 
-- **Landmark (seen from far)**: The delivery ship moored over the harbour, straight ahead down the lane (-91, 70).
-- **Secondary landmarks**: Two lit canopies with a coloured board for each bay (-76, 16) (-90, 16), moss roofs and big bay numbers for riders on the train and the wheel; the glass Window Walk above them (-69.5, 20); the lay-by canopy (-95.5, 15.5).
+- **Landmark (seen from far)**: The delivery ship moored over the harbor, straight ahead down the lane (-91, 70).
+- **Secondary landmarks**: Two lit canopies with a colored board for each bay (-76, 16) (-90, 16), moss roofs and big bay numbers for riders on the train and the wheel; the glass Window Walk above them (-69.5, 20); the lay-by canopy (-95.5, 15.5).
 - **Entrance squeeze**: One lane between the planters (-95.6, 8.6) and (-95.6, 22.4).
 - **First reveal (what is framed, from where)**: The ship between the two rows of bay boards, from the lane at (-83, 0).
 
 - **Landform and silhouette**: Flat ground, two long low roofs, the ship and the mountain behind.
 - **Rock type**: Rounded purple boulders in the dry garden (-72.6, -3).
 - **Overhangs or caves**: The canopy.
-- **Water**: The harbour, seen from the Window Walk.
+- **Water**: The harbor, seen from the Window Walk.
 
 - **Canopy / middle / ground plants**: One tree at the lay-by (-97.5, 28.3) / shrubs in the dry garden (-76.4, -3.2) / tubs at the lane.
 - **Hero plant**: The same tree; you turn round it to come in early.
 
-- **Dominant colour (60%)**: Dark asphalt.
-- **Secondary colour (30%)**: Navy and teal canopy.
-- **Accent (10%) and what it is reserved for**: One colour per bay number, repeated on the screen inside.
+- **Dominant color (60%)**: Dark asphalt.
+- **Secondary color (30%)**: Navy and teal canopy.
+- **Accent (10%) and what it is reserved for**: One color per bay number, repeated on the screen inside.
 
 - **Basic shape (round / square / pointed)**: Long rectangle, rounded pads.
 - **Ground surface**: Asphalt, a 4.9 m runner walk in pale paving.
@@ -343,13 +339,13 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **What you see one floor up and one floor down**: Crew on the Window Walk above; nothing below.
 - **Shelves (runs, heights, what the end caps say)**: None outside; staged totes stand inside at x -56.6 by bay number.
 - **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-70.7, 26.4), seat (-70.6, 6.4), water inside (-41, 28.4), map (-64, 30.5), clock (-41.2, 33.4), extinguisher inside (-40.9, 30.4).
-- **Sheltered seat with a view**: Bench (-70.6, 6.4) under the canopy, back to the wall, facing the bays and the harbour.
+- **Sheltered seat with a view**: Bench (-70.6, 6.4) under the canopy, back to the wall, facing the bays and the harbor.
 - **Crowd**: where they walk, where they stop: Runners cross x -72 with the bays in front; walk-up guests stop at the counter (-70.9, 2.6).
 - **Crew door, cart route, jobs done here**: Pack room door (-66, 12.8). Hand over to bays 1 to 8, hand over on foot, walk a late order out to the lay-by.
 - **Always / every minute / every few minutes / on the hour**: Lights / a runner / a car leaves / rings of light roll out over the pads, bay after bay.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -357,57 +353,59 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 
 - **Missing**: Nothing known.
 
-### Star Post (floor 0: Post Office x -35.5..-7 z 0..16, Collect and the care court x 3.6..26.6 z 0..15)
+### Star Post (floor 0: Star Post x -35.5..-7 z 0..16, Collect and the care court x 3.6..26.6 z 0..15)
 
 - **One-sentence story**: The night mail sorts everything the park sells; every parcel finds its owner before the star turns.
 - **Feeling on arrival**: Bright, busy, in order.
 - **Real-world reference**: A 1930s main post office with pneumatic tubes.
 
-- **Landmark (seen from far)**: The sorting drum and its glass tubes over the tills (-19.7,7.6).
+- **Landmark (seen from far)**: The sorting drum and its glass tubes over the checkouts (-19.7,7.6).
 - **Secondary landmarks**: The self-pay ring (-17.3,6.2); the meeting star (16.9,12.5).
 - **Entrance squeeze**: From the Keel you turn out under a low edge at (-7,13).
-- **First reveal (what is framed, from where)**: The drum with six numbered tills under it, from (-14,10.6).
+- **First reveal (what is framed, from where)**: The drum with six numbered checkouts under it, from (-14,10.6).
 
 - **Landform and silhouette**: A flat hall with a hanging drum.
 - **Rock type**: None; enamel, brass and glass.
 - **Overhangs or caves**: The awning over the care hatch.
 - **Water**: Fountain at (26,13.6).
 
-- **Canopy / middle / ground plants**: Leaves hung to dry over the tills / tree at (7.6,11.6) / flower bed in the meeting star.
+- **Canopy / middle / ground plants**: Leaves hung to dry over the checkouts / tree at (7.6,11.6) / flower bed in the meeting star.
 - **Hero plant**: The star tree.
 
-- **Dominant colour (60%)**: Violet floor, peacock walls.
-- **Secondary colour (30%)**: Brass.
+- **Dominant color (60%)**: Violet floor, peacock walls.
+- **Secondary color (30%)**: Brass.
 - **Accent (10%) and what it is reserved for**: Mint, only for paying, first aid and the way out.
 
 - **Basic shape (round / square / pointed)**: Pointed: eight-point stars.
 - **Ground surface**: Polished slabs with star inlays.
-- **What is worn, and why**: Till mats are short because queues really stop there. Soft worn tracks run from the queues to the pay doors and scuffs ring the self-pay post (park/worn.mjs).
-- **Something that says who lives here (three)**: Scarfling on his stand (-20.7,14.7); the postal clerks at tills 2 to 6; a half-wrapped parcel on the send-home desk (-17.2,14.3).
+- **What is worn, and why**: Checkout mats are short because lines really stop there. Soft worn tracks run from the lines to the pay doors and scuffs ring the self-pay post (park/worn.mjs).
+- **Something that says who lives here (three)**: Scarfling on his stand (-20.7,14.7); the postal clerks at checkouts 2 to 6; a half-wrapped parcel on the send-home desk (-17.2,14.3).
 
-- **Constant motion**: Parcels sliding through the glass tubes over the tills.
+- **Constant motion**: Parcels sliding through the glass tubes over the checkouts.
 - **Occasional event**: On the hour the star ring under the sorting drum goes round four times and sixteen parcels rush through the tubes.
 - **Sound / smell**: Stamps, tube whoosh, paper.
 - **Night version**: Drum and star lamps stay on, windows glow to the road.
 
 - **Transition in (dissolve / bridge object / hard cut / buffer)**: Brass line, and the ceiling changes from petals to stars.
 - **Transition out**: Pipe gate (-23.9,17); glass pay doors (-17.3,0).
-- **What must be hidden, and how**: Order storage, behind the Collect counter; till stores, in the freight tower.
+- **What must be hidden, and how**: Order storage, behind the Collect counter; checkout stores, in the freight tower.
 
 - **Ceiling idea and lowest point**: Star coffers; the PAY HERE plates hang at 2.9 m.
 - **What you see one floor up and one floor down**: Nothing; closed floors, on purpose.
 - **Shelves (runs, heights, what the end caps say)**: Capsule wall x -7.5, pins (-11.3,9.6), stamps and cards (-10,3); no food.
 - **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-22.6,1), seat (-10.8,13), water (26,13.6), map (-10.9,11.6), clock (-12.6,1.7), extinguisher (-21.4,0.9).
 - **Sheltered seat with a view**: Ring seat in the meeting star, looking at the spring.
-- **Crowd**: where they walk, where they stop: Tills 1 to 6, the ring, the Collect counter; walk between hatch and tree.
-- **Crew door, cart route, jobs done here**: Staff gate (13.3,7); parcels come from the east freight lift along z 10; tills, self-pay help, refill, wrap, hand over, hatch.
-- **Always / every minute / every few minutes / on the hour**: Queue / order called on the board / parcels from the lift / drum lights.
+- **Crowd**: where they walk, where they stop: Checkouts 1 to 6, the ring, the Collect counter; walk between hatch and tree.
+- **Crew door, cart route, jobs done here**: Staff gate (13.3,7); parcels come from the east freight lift along z 10; checkouts, self-pay help, refill, wrap, hand over, hatch.
+- **Always / every minute / every few minutes / on the hour**: Line / order called on the board / parcels from the lift / drum lights.
+
+- **Also here**: The Pond: screen moved 0.6 m north, family room door stands open with a seat, half screen, lamp and shelf inside. Claim desk way about 1.5 m. Guest care front: picture boards for strollers, chairs and returns. Pickup: leaning rail at (6.2, 1.0). Metals are the silver of the land, no fixed gold. Bare globes have hoods.
 
 ### Tide Court (floor 0: the Keel x -7..3.6 z 0..12, the ring round the spring, the Lagoon x -35.5..-14 z 38.6..52)
 
 - **One-sentence story**: The sixth boat never sailed; the family who lived aboard propped it up, dug the channel in and let the spring move in with them.
 - **Feeling on arrival**: Small, warm and a bit secret under the hull, then suddenly very tall.
-- **Real-world reference**: A wooden boat in its cradle; a harbour arcade at dusk.
+- **Real-world reference**: A wooden boat in its cradle; a harbor arcade at dusk.
 
 - **Landmark (seen from far)**: The Tidekeeper in the spring, (0,28).
 - **Secondary landmarks**: The prow with its lantern over the court (0,13.7); the meeting star with Ollo (16.9,12.5); the painted wall of the Lagoon (-30.7,52).
@@ -422,13 +420,13 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Petal lamps / curled lamp stems / reeds on the Reed baths wall.
 - **Hero plant**: Lagoon reeds, on the wall (-26..-14, 42).
 
-- **Dominant colour (60%)**: Deep violet.
-- **Secondary colour (30%)**: Copper and brass.
+- **Dominant color (60%)**: Deep violet.
+- **Secondary color (30%)**: Copper and brass.
 - **Accent (10%) and what it is reserved for**: Bright cyan, only for water and the seams that lead to it.
 
 - **Basic shape (round / square / pointed)**: Round.
 - **Ground surface**: Large polished violet slabs with ripple lines.
-- **What is worn, and why**: The lane from the door to the spring has lost polish and colour where carts run; scuffs gather in front of the counters (park/worn.mjs).
+- **What is worn, and why**: The lane from the door to the spring has lost polish and color where carts run; scuffs gather in front of the counters (park/worn.mjs).
 - **Something that says who lives here (three)**: Toys in the ship's windows; paint pots and a ladder at the half-finished mural (-27.2,52.8); a flower lantern someone hung on the prow.
 
 - **Constant motion**: Water in the channel, the spring, guests walking.
@@ -437,8 +435,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Night version**: Hull seams and lanterns carry the way in; the Lagoon reeds and their light lines carry the back wall.
 
 - **Transition in (dissolve / bridge object / hard cut / buffer)**: Bridge object: the channel runs from the road through all three arches.
-- **Transition out**: Brass lines in the floor; a ceiling edge at each neighbour.
-- **What must be hidden, and how**: The cash office and till store, inside the west window block.
+- **Transition out**: Brass lines in the floor; a ceiling edge at each neighbor.
+- **What must be hidden, and how**: The cash office and checkout store, inside the west window block.
 
 - **Ceiling idea and lowest point**: You walk under a boat; 2.79 m at the brass shoe of the keel.
 - **What you see one floor up and one floor down**: Up, the Loop railing round the spring; down, nothing.
@@ -448,6 +446,10 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Crowd**: where they walk, where they stop: Walk up the east side of the Keel; stop on the round inlay at (0.4,12.6) and at the three figures on the reed wall (-24,-22,-16; z 41).
 - **Crew door, cart route, jobs done here**: Cash office door (-6.3,11.4); carts nest at (-6,2); open up, wipe baskets, change bags, land lights at (-5.4,11.9), finish the mural.
 - **Always / every minute / every few minutes / on the hour**: Water / a family passes / carts come back / the spring show.
+
+- **Also here**: Way to the Reed Baths and the Lagoon from the ring: jade pool moved along the reed wall, shelf S7/E against the table end, slimmer crystals, lit board at the way in, clock moved to (-19.2, 36.2). Parcel lift pier beside the Keel: closed crew door on its south face.
+
+- **Also here**: Board at the north lifts: when the Seed Court is closed for a show it names the west lifts, the east lifts and the Reed Baths stairs, each a minute away.
 
 ### Pipe Row (floor 0: x -40..-14 z 16.3..42, with the Goo Sluice)
 
@@ -468,8 +470,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Pipes / drip tree (-22.4,35.9) / tub at (-19.2,17.3).
 - **Hero plant**: The drip tree.
 
-- **Dominant colour (60%)**: Near-black iron.
-- **Secondary colour (30%)**: Copper.
+- **Dominant color (60%)**: Near-black iron.
+- **Secondary color (30%)**: Copper.
 - **Accent (10%) and what it is reserved for**: Lime, only for goo.
 
 - **Basic shape (round / square / pointed)**: Round pipe, square grid.
@@ -495,6 +497,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Crew door, cart route, jobs done here**: Freight lift door by (-30,14.6); mop splashes, turn the valve, change bags, land lights at (-29,14.5).
 - **Always / every minute / every few minutes / on the hour**: Wheel / drip / valve hisses / nothing yet.
 
+- **Also here**: Lift housing: clean-water gauge on the north face, second dial over the filter wheel, moving needles and sight glasses. Green copper throughout.
+
 ### The Diggings (floor 0, corners -40..7, 51..70)
 
 - **One-sentence story**: Miners dug for one bone, found a whole sleeping machine, and opened both to visitors.
@@ -514,14 +518,14 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: None / none / crystal clusters in the bank.
 - **Hero plant**: Crystal clusters, pink, teal and lilac.
 
-- **Dominant colour (60%)**: Dark violet.
-- **Secondary colour (30%)**: Copper and lamp orange.
+- **Dominant color (60%)**: Dark violet.
+- **Secondary color (30%)**: Copper and lamp orange.
 - **Accent (10%) and what it is reserved for**: Jade green, only for the machine that is still awake.
 
 - **Basic shape (round / square / pointed)**: Pointed.
-- **Ground surface**: Crazed dark stone with one bright seam; lit panes in Fossil Dig.
+- **Ground surface**: Crazed dark stone with one bright seam; copper slabs in Fossil Dig with two flush ore-cart rails. Each runs from the finds counter past the dig table to a small turntable at (-14.2, 57.8) and (-7.8, 57.8).
 - **What is worn, and why**: Drill holes and a tally the miners scratched in the bank at (-4.5, 55.8). The street stone in front is rubbed bright where people walk.
-- **Something that says who lives here (three)**: Half-built robots on the build table (1.7, 60.3); finds in the show case (6.3, 63.4); a cleaning cart left at (-10, 51.9).
+- **Something that says who lives here (three)**: Half-built robots on the build table (1.7, 60.3); finds in the show case (6.3, 63.4); a cleaning cart left at (-12.4, 51.9).
 
 - **Constant motion**: The green finger beam and the test piece that floats in it.
 - **Occasional event**: At the Turn the crystals along Bright Street light one after the other and the mech opens its eyes. Between turns it lies still.
@@ -529,19 +533,19 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Night version**: Bank lamps, mech lights and the bone garlands carry it.
 
 - **Transition in (dissolve / bridge object / hard cut / buffer)**: Dissolve: violet tide slabs turn to crazed stone at z 57.
-- **Transition out**: Stone kiosk at (6, 66.8) faces the yard.
+- **Transition out**: Stone kiosk at (6, 66.8) faces the yard. Crawler Canyon, the red rock hall for big wheels, is not part of this land: it is in The Switchyard, 35 m further east.
 - **What must be hidden, and how**: Freight lift FL-NW, behind a shell mural at (-12.1, 48).
 - **Ceiling idea and lowest point**: Timber ribs with crystal cups; cloth over Fossil Dig; lowest 3 m at the mine mouth.
 - **What you see one floor up and one floor down**: Up: nothing. Down: nothing.
 - **Shelves (runs, heights, what the end caps say)**: Understone three, Fossil Dig three; 1.2 to 2 m; end caps name the robot crew and the dig.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (-4.3, 52) / bench (-24, 55.6) / water (-19.6, 58.5) / map (-26.8, 55.6) / clock (14.2, 41) / safety post (-19.8, 60.4).
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bins (-4.3, 52), (-21.4, 55.6) and (5.8, 69.3) / bench (-24, 55.6), perch in Understone (6.4, 68.4) / water (-19.6, 58.5) / maps (-26.8, 55.6) and in Understone (-1.4, 63.5) / clock (-4.2, 60.7) / safety posts (-19.8, 60.4) and (-4.4, 59.8), defibrillators (-38.8, 52.6) and in Understone (6.4, 65).
 - **Sheltered seat with a view**: Stools at the build table, under the mech's hand, looking out to the street.
 - **Crowd**: where they walk, where they stop: They walk z 54.5; they stop at the arch, the build table and the show case.
 - **Crew door, cart route, jobs done here**: Freight lift FL-NW east side; restock Understone shelf; light switch (-5.6, 50.2); street bins.
 - **Always / every minute / every few minutes / on the hour**: Beam and test piece / missing / missing / the street crystals light in a row, then the sleeper opens its three eyes and blinks.
 
 - [ ] Recognizable from a thumbnail or silhouette alone
-- [ ] Still distinct from its neighbours in grayscale
+- [ ] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -551,14 +555,16 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - The mech itself makes no sound.
 - At thumbnail size the crystal windows read before the arch does, and in gray it sits close to the Switchyard.
 
-### The Switchyard (floor 0, corners -20..40, 57..86; with Canyon street 23..40, 52..57)
+- **Also here**: The long wall of Understone carries the crew’s chalk survey of the sleeping machine, 12.6 m, with a ruler and dig-crew notes.
+
+### The Switchyard (floor 0, corners -20..40, 57..86; with Relay Works, Cycles, Skiff Works, Crawler Canyon and Canyon street 23..40, 52..57)
 
 - **One-sentence story**: An old rail yard that toy makers took over, where the last track runs out into a red canyon.
 - **Feeling on arrival**: You come through a low brick arch and the engine is turning right in front of you.
 - **Real-world reference**: Turntable sheds and slot canyons.
 
 - **Landmark (seen from far)**: The yard engine on its turntable (12.8, 66.3) and the robot arch of Relay Works (-7.8, 75).
-- **Secondary landmarks**: The tower clock over stair ST-N2 (10.2, 75), the four coloured skiffs over Skiff Works, the giant wind-up (33.4, 58).
+- **Secondary landmarks**: The signal bridge over the lane (15.6, 72) with its eight arms and lit signal house; the tower clock over stair ST-N2 (10.2, 75), the four colored skiffs over Skiff Works, the giant wind-up (33.4, 58), and Crawler Canyon with its ride loop (35.2, 78.9), giant tread (25.9, 77.9) and Turbo Puff stage (27.6, 83.4).
 - **Entrance squeeze**: The arch in the spur at (9, 57), 3 m wide and 3 m high.
 - **First reveal (what is framed, from where)**: The engine and the lit Cycles hall behind it, from the arch.
 
@@ -567,22 +573,22 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Overhangs or caves**: Two rock arches over the lane, at x 23 and x 40; the vault over Skiff Works.
 - **Water**: A spring falls from the cliff into a stone basin at (38.9, 69.2).
 
-- **Canopy / middle / ground plants**: None / agave and fins on the planted rail cart (18, 70.5) / tufts at the basin.
-- **Hero plant**: Orange agave on the rail cart.
+- **Canopy / middle / ground plants**: None / agaves by the rock / tufts at the basin.
+- **Hero plant**: Orange agave.
 
-- **Dominant colour (60%)**: Rust red and clay.
-- **Secondary colour (30%)**: Petrol teal ironwork.
+- **Dominant color (60%)**: Rust red and clay.
+- **Secondary color (30%)**: Petrol teal ironwork.
 - **Accent (10%) and what it is reserved for**: Yellow-green signal lamps and floor arrows, only for the way through.
 
 - **Basic shape (round / square / pointed)**: Square in the yard, pointed in the canyon.
 - **Ground surface**: Dark stone setts with rails let in; warm slabs in the halls.
 - **What is worn, and why**: Black tyre arcs round the turntable (12.8, 66.3), where the carts swing.
-- **Something that says who lives here (three)**: A cleaner's mop and wet-floor sign at the shoe bay (18.3, 60.4); a stepladder left in Relay Works (-17.9, 79.3); a chick and three eggs on the ledge at (38.7, 76.4).
+- **Something that says who lives here (three)**: A cleaner with a mop and a wet-floor sign at (21, 61.7); a stepladder left in Relay Works (-17.9, 79.3); a chick and three eggs on the ledge at (38.7, 76.4).
 
-- **Constant motion**: The turntable, the hanging skiffs, the falling water, the chick.
-- **Occasional event**: The turntable starts a third of a round every 14 seconds. Once an hour, at the Turn, the engine blows steam and rides one whole round, and a new hull goes up to the roof in Skiff Works.
+- **Constant motion**: The turntable, the signal arms, the hanging skiffs, the falling water, the chick.
+- **Occasional event**: The turntable starts a third of a round every 14 seconds. The signal arms drop one after another about every 16 seconds, one way and then the other. Once an hour, at the Turn, all eight fall, the engine blows steam and rides one whole round, and a new hull goes up to the roof in Skiff Works.
 - **Sound / smell**: A rail clank by the turntable now and then; a steam whistle when the Turn arrives.
-- **Night version**: Pit lamps in the canyon, amber yard lamps, signal colours on the wet-looking floor.
+- **Night version**: Pit lamps in the canyon, amber yard lamps, signal colors on the wet-looking floor. The painted sky over the canyon pits turns dark blue with stars.
 
 - **Transition in (dissolve / bridge object / hard cut / buffer)**: Hard cut at the brick arch from violet tide floor to dark setts.
 - **Transition out**: Rock arch at x 40 to the outside; brass strip in the floor at each shop.
@@ -590,21 +596,21 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Ceiling idea and lowest point**: Open roof trusses in the yard at 5.1 m, rock vault with sky in the canyon at 8 to 10 m.
 - **What you see one floor up and one floor down**: Up: the balcony of the Loop at (15, 64) and its rail. Down: nothing.
 - **Shelves (runs, heights, what the end caps say)**: Relay G1, Cycles three, Skiff Works three, Crawler three, Skyway three; 1.4 to 2.1 m; end caps carry the maker's name.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (7.8, 68.6) / bench (14.4, 61.5) / water (15.8, 66.9) / map (14.5, 59.2) / tower clock (10.2, 75), clocks (30.3, 70.6) and (11.6, 85.7) / safety post (20.4, 66.8).
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bins (17.1, 69), (13.6, 74.1) and (31.6, 70.6) / benches (14.4, 61.5) and (19.3, 69.5) / water (15.8, 66.9) / maps (14.5, 59.2) and (22.5, 67) / tower clock (10.2, 75), clocks (30.3, 70.6) and (11.6, 85.7) / safety posts (15.3, 75.9) and (36, 86.2), defibrillator (19.2, 66.8).
 - **Sheltered seat with a view**: The perch by the falls at (39.4, 67.4), looking back into Skiff Works.
-- **Crowd**: where they walk, where they stop: They walk the lane at z 72.4; they stop at the turntable, the robot arch and the rail cart.
+- **Crowd**: where they walk, where they stop: They walk the lane at z 72.4; they stop at the turntable and the robot arch. Hover-carts follow the violet line at z 71.1 and park at (13.35, 69.75).
 - **Crew door, cart route, jobs done here**: Freight lift FL-N door at (6.4, 78); carts run x 5 to 21 along z 74; restock, shoe-bay mop, light switch at (21.7, 66.7).
 - **Always / every minute / every few minutes / on the hour**: Falls and skiffs / turntable, every 14 s / missing / the engine blows steam and turns a full round; in Skiff Works a hull rides the hook up under a turning horn lamp.
 
 - [ ] Recognizable from a thumbnail or silhouette alone
-- [ ] Still distinct from its neighbours in grayscale
+- [ ] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
 - [x] At least one sheltered spot with a good view
 
 - **Missing**: 
-- The long view down the lane has no single landmark at thumbnail size, and in gray it sits close to the Diggings.
+- In gray it sits close to the Diggings.
 
 ### Ink Arcade (floor 0, corners 15..23, 56..66)
 
@@ -613,7 +619,7 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Real-world reference**: Woodblock workshops and old newspaper presses.
 
 - **Landmark (seen from far)**: The press, as tall as the room, at (22, 60).
-- **Secondary landmarks**: The paper mountain with the brush spirit (16.5, 65.4), the big crayons (17.2, 58.5).
+- **Secondary landmarks**: The folded mountain with its red sun (17.8, 64), turned to the yard, and the brush spirit beside it (20.9, 63.6), the big crayons (16.8, 64.8).
 - **Entrance squeeze**: The timber frame at (15, 61), 3 m wide.
 - **First reveal (what is framed, from where)**: The ribbon of printed paper coming off the drums, from (14.4, 57.6).
 
@@ -625,14 +631,14 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Paper lanterns / none / none.
 - **Hero plant**: None. Folded paper clouds take that place.
 
-- **Dominant colour (60%)**: Cream paper.
-- **Secondary colour (30%)**: Indigo timber.
+- **Dominant color (60%)**: Cream paper.
+- **Secondary color (30%)**: Indigo timber.
 - **Accent (10%) and what it is reserved for**: Stamp red, only for what was just printed.
 
 - **Basic shape (round / square / pointed)**: Square, with round wheels.
 - **Ground surface**: Red-brown cobbles with stray cream sheets.
 - **What is worn, and why**: Red ink drops under the drums (21, 60) and on the way to the counter.
-- **Something that says who lives here (three)**: The brush spirit at the mountain (16.5, 65.4); the clerk imp behind the counter; a mop bucket for spilled ink (21.5, 58.9).
+- **Something that says who lives here (three)**: The brush spirit at the mountain (20.9, 63.6); the clerk imp behind the counter; a cleaner with a mop and bucket for spilled ink (21.6, 60.9).
 
 - **Constant motion**: Drums and gears turn slowly; the brush spirit bobs.
 - **Occasional event**: A fresh print drifts down from the drums every 13 seconds. At the Turn the drums race, eight prints fly and the brush spirit dances.
@@ -645,14 +651,14 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Ceiling idea and lowest point**: Open to 8.2 m with a round window to the sky; lowest 4.6 m at the sign.
 - **What you see one floor up and one floor down**: Up: the Loop balcony at (15, 64) looks down on the rollers. Down: nothing.
 - **Shelves (runs, heights, what the end caps say)**: Three runs, 1.2 to 2 m; end caps show today's stamp.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (16.6, 69) / bench (14.4, 61.5) / water (15.8, 66.9) / map (14.5, 59.2) / clock (10.2, 75) / safety post (20.4, 66.8).
-- **Sheltered seat with a view**: The bench at (16, 63.9), by the paper mountain, looking at the press.
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (17.1, 69) / bench (14.4, 61.5) / water (15.8, 66.9) / map (14.5, 59.2) / clock (10.2, 75) / safety cabinet with defibrillator (19.2, 66.8).
+- **Sheltered seat with a view**: The bench at (14.4, 61.5), by the paper mountain, looking at the press.
 - **Crowd**: where they walk, where they stop: They walk past at x 13; they stop at the crayons and the counter.
 - **Crew door, cart route, jobs done here**: Crew come from FL-NE; restock paper stock; light switch at (23.9, 49.6).
 - **Always / every minute / every few minutes / on the hour**: Drums and gears / loose print / missing / the drums race, eight prints flutter down and the brush spirit dances.
 
 - [ ] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -661,16 +667,18 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Missing**: 
 - From the yard the map board stands in front of the press, so the thumbnail leans on the sign.
 
-### Tumble Grove (floor 0, corners 26..40, 25..40)
+- **Also here**: The dark east wall: three wet ink rollers and three glass jars with taps over a flat-file cabinet, the Doodlevolt sign on top, and a long proof hanging in folds under the beam.
+
+### Tumble Yard (floor 0, corners 26..40, 25..40)
 
 - **One-sentence story**: A gentle giant lets children climb the garden it naps in.
 - **Feeling on arrival**: Everything is soft, big and round, and nobody says no.
 - **Real-world reference**: Padded play gardens and stone arches.
 
-- **Landmark (seen from far)**: The keystone arch (30.2, 26).
-- **Secondary landmarks**: The giant tread wheel (31.2, 35.4), the coral arch, Mendmoss the keeper (35.8, 31.2).
+- **Landmark (seen from far)**: The climbing hill (31.8, 30.9) under a sleeping moon that hangs 3.2 m over the floor.
+- **Secondary landmarks**: The keystone arch (30.2, 26), the climbing wall with its round door (26, 35), the coral arch, Mendmoss the keeper (35.8, 31.2).
 - **Entrance squeeze**: Under the keystone, 5 m wide and 3.4 m high.
-- **First reveal (what is framed, from where)**: The wheel framed by the arch, from East Gate at (30.2, 20.8).
+- **First reveal (what is framed, from where)**: The hill and the moon framed by the arch, from East Gate at (30.2, 20.8).
 
 - **Landform and silhouette**: Low domes and arches, one row of padded hills on the back walls.
 - **Rock type**: Soft "stone" in sage and coral with cream seams.
@@ -680,19 +688,19 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Leaf canopy on the trellis / padded trees on the wall / none.
 - **Hero plant**: The hanging vines on the trellis.
 
-- **Dominant colour (60%)**: Sage green.
-- **Secondary colour (30%)**: Coral.
+- **Dominant color (60%)**: Sage green.
+- **Secondary color (30%)**: Coral.
 - **Accent (10%) and what it is reserved for**: Butter yellow, only for things you may climb.
 
 - **Basic shape (round / square / pointed)**: Round.
-- **Ground surface**: Padded flagstones with sand-coloured joints.
+- **Ground surface**: Padded flagstones with sand-colored joints.
 - **What is worn, and why**: The climbing pads are rubbed pale where feet land (30, 30.7).
 - **Something that says who lives here (three)**: Mendmoss himself (35.8, 31.2); a row of small shoes by the bench (28.2, 36); balls waiting at the slide (27.4, 33).
 
-- **Constant motion**: A ball runs down the slide; the keeper breathes.
+- **Constant motion**: A ball runs down its chute; the keeper breathes; the moon sways; two small climbers bounce.
 - **Occasional event**: At the Turn three eggs rock, one opens an eye, and the keeper wakes and stretches.
 - **Sound / smell**: The ball run rattles softly; the keeper gives one low call at the Turn.
-- **Night version**: Cage lanterns and star lamps in the trellis; the wall stays readable.
+- **Night version**: The moon brightens at dusk and lights the hill and the floor round it; cage lanterns and star lamps in the trellis.
 
 - **Transition in (dissolve / bridge object / hard cut / buffer)**: Bridge object: the keystone arch stands half on the gate floor.
 - **Transition out**: Same arch, with the claim desk framed behind it.
@@ -700,21 +708,23 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Ceiling idea and lowest point**: A striped cloth canopy on a trellis, 5.3 m, leaves down to 4.6 m.
 - **What you see one floor up and one floor down**: Up: nothing. Down: nothing.
 - **Shelves (runs, heights, what the end caps say)**: Three low runs at the north and east walls, 1.2 m, so children reach them.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (26.6, 29.3) / bench (28.6, 36.7) / water (24.6, 33) / map (28.6, 23.4) / clock (31.4, 23.3) / safety post (37.4, 15.4).
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (26.6, 29.3) / bench (28.6, 36.7) / water (24.6, 33) / map (28.6, 23.4) / clock (35.7, 23.3) / safety posts (35.4, 12.7) and (21.4, 31.8).
 - **Sheltered seat with a view**: The bench at (28.6, 36.7), under the leaves, with the whole room in view.
-- **Crowd**: where they walk, where they stop: They walk in under the arch; they stop at the ball run and the wheel.
+- **Crowd**: where they walk, where they stop: They walk in under the arch; they stop at the ball run and the hill.
 - **Crew door, cart route, jobs done here**: Crew come from FL-SE; wipe the mats, sort the balls; light switch (24.4, 28.2).
 - **Always / every minute / every few minutes / on the hour**: Breath and ball run / missing / missing / three eggs rock, one opens an eye, and Mendmoss wakes on one side and stretches.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
 - [x] At least one sheltered spot with a good view
 
 - **Missing**: 
-- The giant tread is nearly black from behind and needs its own lamp.
+- The two climbers are simple figures and do not climb down.
+
+- **Also here**: The quilt maker's corner: the star quilt with one patch to go on the padded wall, the next one half rolled beside it, thread reels, a patch basket and Pinnow, a three-eyed pincushion.
 
 ### Game Night (floor 0, corners -4..5, 74..86)
 
@@ -735,8 +745,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: None / none / none.
 - **Hero plant**: None.
 
-- **Dominant colour (60%)**: Deep violet.
-- **Secondary colour (30%)**: Magenta and cream.
+- **Dominant color (60%)**: Deep violet.
+- **Secondary color (30%)**: Magenta and cream.
 - **Accent (10%) and what it is reserved for**: Aqua, only for the edge of play: table rim and door arch.
 
 - **Basic shape (round / square / pointed)**: Square dice, round pips.
@@ -755,14 +765,14 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Ceiling idea and lowest point**: Tent cloth in four peaks, 4.95 m; lowest 3.4 m under the card fan.
 - **What you see one floor up and one floor down**: Up: nothing. Down: nothing.
 - **Shelves (runs, heights, what the end caps say)**: Three runs, 1.2 to 2 m, one table and one bin; end caps show the game of the week.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (-6.2, 71) / bench (-1, 71) and six stools / water (15.8, 66.9) / map (14.5, 59.2) / clock (-3.3, 83.9) / safety post (4.4, 81.3).
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: Bin (-6.2, 71) / bench (-1, 71) and six stools / water (15.8, 66.9) / map (-3.6, 82.6) / clock (-3.3, 83.9) / safety post (4.4, 81.3).
 - **Sheltered seat with a view**: Stool on the north side of the table, back to the wall, door in view.
 - **Crowd**: where they walk, where they stop: They walk past at z 72; they stop between the dice and at the table.
 - **Crew door, cart route, jobs done here**: Freight lift FL-N next door; restock, reset the table; light switch (4.6, 79.6).
 - **Always / every minute / every few minutes / on the hour**: Star ring over the table / puzzle piece / missing / both dice jump off the table, bounce three times and settle.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -790,8 +800,8 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Canopy / middle / ground plants**: Striped cloth / hanging lantern strings / growing beds in the stands.
 - **Hero plant**: The leafy planter at (-13.8,14.6).
 
-- **Dominant colour (60%)**: Terracotta and cherry red.
-- **Secondary colour (30%)**: Brass and cream.
+- **Dominant color (60%)**: Terracotta and cherry red.
+- **Secondary color (30%)**: Brass and cream.
 - **Accent (10%) and what it is reserved for**: Mint green, for cups, seats and things you can take.
 
 - **Basic shape (round / square / pointed)**: Round scallops.
@@ -805,7 +815,7 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Night version**: The awnings go dark and each stand keeps its own shelf lamps; the portholes light the far end.
 
 - **Transition in (dissolve / bridge object / hard cut / buffer)**: Dissolve: violet ring stone breaks into clay tiles under the first awning.
-- **Transition out**: The awnings stop at a green frieze where Clockwork Row begins (z 24.8).
+- **Transition out**: The awnings stop at a green frieze where Clockwork Garden begins (z 24.8).
 - **What must be hidden, and how**: The goods lifts and the kitchen riser, behind the timber tower (-38..-35.5,11..16).
 
 - **Ceiling idea and lowest point**: Rolling striped awnings; lowest 4.75 m over the floor.
@@ -818,7 +828,7 @@ The [park design guide](../theme-park-visual-design.md) ends in a worksheet. The
 - **Always / every minute / every few minutes / on the hour**: Lamps / a cart goes by / the basket comes over / the oven flares, its bell rings and the loaves on the sill jump in turn (12 s).
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [ ] Nothing visible that contradicts the story
@@ -828,7 +838,7 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 
 - **Missing**: a described view of the kitchen for a child; the sill is 0.66 m high, but the pots are not in sight from there.
 
-### Clockwork Row (floor 1, x -40..-7 z 24.8..60, with Clock Garden, Hushed Cove and the Goo Sluice wall)
+### Clockwork Garden (floor 1, x -40..-7 z 24.8..60, with Clock Garden, Hushed Cove and the Goo Sluice wall)
 
 - **One-sentence story**: The menders set up beside the goo drums because the pipes keep their hands warm.
 - **Feeling on arrival**: Dim, ticking and curious.
@@ -847,8 +857,8 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Canopy / middle / ground plants**: Star flowers on the ceiling ribs / the clockwork tree / a planter at (-28.6,38.2).
 - **Hero plant**: The clockwork tree with spring roots (-26.2,37.2).
 
-- **Dominant colour (60%)**: Deep green.
-- **Secondary colour (30%)**: Brass.
+- **Dominant color (60%)**: Deep green.
+- **Secondary color (30%)**: Brass.
 - **Accent (10%) and what it is reserved for**: Goo green, only for goo.
 
 - **Basic shape (round / square / pointed)**: Round: gears, moons and drums.
@@ -875,11 +885,13 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Always / every minute / every few minutes / on the hour**: The train / the lookout / the marble run / the Strike over the benches (-21.6,41.8): five jacks walk round, two hammers ring (14 s).
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
 - [x] At least one sheltered spot with a good view
+
+- **Also here**: Stair corner in the west: an arched glass movement, about 4 m high, with a great wheel over a lit milk-glass moon, two small gears, a glass pendulum and a stained-glass fan.
 
 ### Collectors' Quarter (floor 1, x -19..18.6 z 42.5..88, with Sky Gate, Cast Parade, Figure Nook, Figure Vault and Listening Room)
 
@@ -900,8 +912,8 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Canopy / middle / ground plants**: Lattice vault like branches / hanging lanterns / planters at the platform ends.
 - **Hero plant**: The four-seat tree at (-1,56.4).
 
-- **Dominant colour (60%)**: Bottle green.
-- **Secondary colour (30%)**: Turned brass.
+- **Dominant color (60%)**: Bottle green.
+- **Secondary color (30%)**: Turned brass.
 - **Accent (10%) and what it is reserved for**: Wine red, for plinths, seats and stage cloth.
 
 - **Basic shape (round / square / pointed)**: Pointed arches with round lamps.
@@ -928,7 +940,7 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Always / every minute / every few minutes / on the hour**: The wheel / a family passes / a train / the gate wheel runs round twice with its bells, and in the Listening Room a record comes down and plays (12 to 14 s).
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -936,7 +948,9 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 
 - **Missing**: A straight view from the platform to the Tidekeeper. The lift tower and the Listening Room stand in the way; the gate shows the lit street instead. The Listening Room still has a plain ceiling between its waves; its street front now has a marquee, tied curtains and footlights.
 
-### Grin Theatre (half floor G, y 1.5, x -40..-20 z 60..82, with its way in from Clockwork Row)
+- **Also here**: The cabinet at the north platform (3.6, 79) now holds an extinguisher and a defibrillator, 13 m from the platform end.
+
+### Grin Theatre (half floor G, y 1.5, x -40..-20 z 60..82, with its way in from Clockwork Garden)
 
 - **One-sentence story**: Mab Milktooth rehearses the same smile every night, and the house is always almost ready.
 - **Feeling on arrival**: A held breath: a cloth in front of you, then a mouth full of light.
@@ -955,8 +969,8 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Canopy / middle / ground plants**: Hanging swags / curtains / none on the ground.
 - **Hero plant**: None.
 
-- **Dominant colour (60%)**: Wine and plum.
-- **Secondary colour (30%)**: Dull brass.
+- **Dominant color (60%)**: Wine and plum.
+- **Secondary color (30%)**: Dull brass.
 - **Accent (10%) and what it is reserved for**: Lamp gold on the stage; green only for ways out.
 
 - **Basic shape (round / square / pointed)**: Round, with teeth.
@@ -969,7 +983,7 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Sound / smell**: Slow velvet hush and a distant laugh; dust and corn.
 - **Night version**: With the power off, the aisle lamps, three green signs and one bulb on the stage stay on.
 
-- **Transition in (dissolve / bridge object / hard cut / buffer)**: Buffer: 4 m of steps and a curtain from Clockwork Row.
+- **Transition in (dissolve / bridge object / hard cut / buffer)**: Buffer: 4 m of steps and a curtain from Clockwork Garden.
 - **Transition out**: The side stair (-20,69.7) drops you into Switchyard Lane.
 - **What must be hidden, and how**: The crossover behind the stage, behind the back cloth.
 
@@ -983,7 +997,7 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Always / every minute / every few minutes / on the hour**: Dust / a lamp sways / a scene / the smile grows a lower jaw, six eyes light in turn, the painted smile on the flat opens (15 s).
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [ ] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -991,11 +1005,11 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 
 - **Missing**: A sunk floor for the audience; a padded wall round the seats does that work now. A sign that names the side door from the seats.
 
-### The Showground (floor 1, x 4.3..40 z 9..56, with Pulse Arcade, the band stage and Backstage)
+### The Midway (floor 1, x 4.3..40 z 9..56, with Pulse Arcade, the band stage and Backstage)
 
 - **One-sentence story**: The fair was booked for one weekend, and the band refused to pack.
 - **Feeling on arrival**: Loud, bright and full of choices.
-- **Real-world reference**: A travelling fair at night, under one tent.
+- **Real-world reference**: A traveling fair at night, under one tent.
 
 - **Landmark (seen from far)**: The swing boats (22.6,18.7), 4.5 m high.
 - **Secondary landmarks**: The rainbow lines over the arcade (31.6,26.7); the band stage (31.4,41); a small puppet stage by the glass (38.8,15.3).
@@ -1010,8 +1024,8 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Canopy / middle / ground plants**: Paper parasols / the fair trees / planters by the glass.
 - **Hero plant**: The fair tree at (28.1,21.9).
 
-- **Dominant colour (60%)**: Purple.
-- **Secondary colour (30%)**: Pink and cream stripes.
+- **Dominant color (60%)**: Purple.
+- **Secondary color (30%)**: Pink and cream stripes.
 - **Accent (10%) and what it is reserved for**: Neon lines, only on things you can play.
 
 - **Basic shape (round / square / pointed)**: Round, with stars.
@@ -1038,7 +1052,7 @@ The giant oven stands behind the Open Oven window (-17.4,11.2). The dining floor
 - **Always / every minute / every few minutes / on the hour**: Boats and bulbs / the comet twice / a song / the swing boats fly out while their lamps chase, comets cross the arcade, the puppets dance (15 s).
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -1052,12 +1066,12 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 
 ### Cloud Garden (floor 2, x -40..-7 z 0..56, with Quiet garden, Cloud Room, Crystal Choir and Opal Atelier)
 
-- **One-sentence story**: The place where the park comes to lie down, and where the notes and colours are made.
+- **One-sentence story**: The place where the park comes to lie down, and where the notes and colors are made.
 - **Feeling on arrival**: Soft, dim and slow.
 - **Real-world reference**: A quilted reading room with a small indoor garden.
 
 - **Landmark (seen from far)**: The cloud ceiling with its hanging crescent moons.
-- **Secondary landmarks**: The six-armed weaver (-22,11.8); the Crystal Choir's chimes (-31,44); the big compact (-17.3,18.4).
+- **Secondary landmarks**: The six-armed weaver (-22,11.8); the Crystal Choir's chimes (-31,44); the big compact (-17.3,18.4); the split stone door of the Crystal Choir (-25.5,38.8); the dress runway (-14.9,14.1).
 - **Entrance squeeze**: The paper gate from Paper Lane (-9.3,10), 3.6 m wide.
 - **First reveal (what is framed, from where)**: The weaver's cloth and the nap pods behind it, from the walk at (-20,14.6).
 
@@ -1066,11 +1080,11 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Overhangs or caves**: The nap pods; the chime vault in the Choir.
 - **Water**: A slow stream through the Quiet garden.
 
-- **Canopy / middle / ground plants**: Cloud puffs / two cloud trees (-19.6,17.6) and (-16.6,40.2) / white night flowers by the stream.
+- **Canopy / middle / ground plants**: Cloud puffs / two cloud trees (-19.6,17.6) and (-15.1,38.8) / white night flowers by the stream.
 - **Hero plant**: The pale column plant in the Quiet garden (-30,2).
 
-- **Dominant colour (60%)**: Violet.
-- **Secondary colour (30%)**: Soft pink and pearl.
+- **Dominant color (60%)**: Violet.
+- **Secondary color (30%)**: Soft pink and pearl.
 - **Accent (10%) and what it is reserved for**: Moon yellow, only for lamps and moons.
 
 - **Basic shape (round / square / pointed)**: Round.
@@ -1079,7 +1093,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Something that says who lives here (three)**: Slippers, a cup and a book left by a nap pod (-23.8,6.2); the weaver's cloth still on the loom; the conductor's three boxes open on the table (-33.5,40.7).
 
 - **Constant motion**: Slow motes in the air, the stream, light running along the Choir's seam.
-- **Occasional event**: The seam lights under your step and a ring spreads from it.
+- **Occasional event**: The seam lights under your step and a ring spreads from it; the split stone rolls open when you come near.
 - **Sound / smell**: Soft bells and a low hum; Rain: "First rain. Lift a lid." on the shelf of jars under the crystal pipes.
 - **Night version**: The moons become the lamps and the stream lights the floor.
 
@@ -1090,14 +1104,14 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Ceiling idea and lowest point**: Clouds with moons on chains, lowest about 3.4 m.
 - **What you see one floor up and one floor down**: Up, the roof. Down, the Tidekeeper over the rail.
 - **Shelves (runs, heights, what the end caps say)**: Choir 3, Atelier 3, Cloud Room several; up to 2.1 m; puzzles, jewels and plush.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-25.2,18.6), seat (-21,17.6), water (-29.4,16.4), map (-34.4,52.6), clock (-19.8,32.4) on the ring, extinguisher (-24.9,20.4).
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-25.2,18.6), seat (-21,17.6), water (-24.9,34.4), map (-34.4,52.6), clock (-19.8,32.4) on the ring, extinguisher (-24.9,20.4).
 - **Sheltered seat with a view**: A nap pod (-24.8,5), open toward the stream.
 - **Crowd**: where they walk, where they stop: Walk along z 14.6 and round the ring; stop at the weaver, the pit and the conductor.
-- **Crew door, cart route, jobs done here**: Light switch (-34.2,16.2), cart bay (-22.6,35.8); plush, glass polish and puzzle order jobs.
-- **Always / every minute / every few minutes / on the hour**: Stream and the opal wheel / seam and motes / the choir chimes ring one after another and the pipes answer, every two minutes / at the Turn of the Tide the chimes ring again, the opal wheel stops and its gems light in turn, then the drops along the front.
+- **Crew door, cart route, jobs done here**: Light switch (-34.2,16.2), cart bay (-18.6,40.6); plush, glass polish and puzzle order jobs.
+- **Always / every minute / every few minutes / on the hour**: Stream and the opal wheel / seam, motes and eight dresses riding the belt / the choir chimes ring one after another and the pipes answer, every two minutes / at the Turn of the Tide the stone door opens, the chimes ring again, the runway speeds up, the opal wheel stops and its gems light in turn, then the drops along the front.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale (white clouds and moons over a smooth floor; the Orchard is pale stones under dark leaves)
+- [x] Still distinct from its neighbors in grayscale (white clouds and moons over a smooth floor; the Orchard is pale stones under dark leaves)
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -1124,11 +1138,11 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Overhangs or caves**: The camp canvas (34.2,25) and the lookout's leaf shade (38,33.8).
 - **Water**: Only the kettle and the pools on Drifting Terrace.
 
-- **Canopy / middle / ground plants**: Leaves on the ceiling ribs / trees and the bean trellis (29.4,35) / tufts in the stone joints.
+- **Canopy / middle / ground plants**: Leaves on the ceiling ribs / trees and the bean trellis (29.4,35) / tufts in the stone joints; a fruit tree trained flat on the back of the Lamp Studio (27.4,47.1).
 - **Hero plant**: The twisted tree on Drifting Terrace (10,50).
 
-- **Dominant colour (60%)**: Leaf green and bark brown.
-- **Secondary colour (30%)**: Purple stone.
+- **Dominant color (60%)**: Leaf green and bark brown.
+- **Secondary color (30%)**: Purple stone.
 - **Accent (10%) and what it is reserved for**: Lava orange at the peak; pink only for blossom.
 
 - **Basic shape (round / square / pointed)**: Pointed peak, round fruit.
@@ -1155,7 +1169,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Always / every minute / every few minutes / on the hour**: Air and lava / six nest boxes open their doors in turn, one every ten seconds / the trains / at the Turn of the Tide Ember Peak breathes a slow glow twice and embers climb to the leaves.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -1165,6 +1179,8 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Worth bending down for**: the burrow in the ridge gate (16.1,14.2), "Berry post".
 
 - **Missing**: nothing named on the last walk.
+
+- **Also here**: The Lava Cube shelving bay stands whole again at the south end of the Twinmoon screen (37.9, 22.8).
 
 ### Paper Lane (floor 2, x -9..26 z 0..12)
 
@@ -1185,14 +1201,14 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Canopy / middle / ground plants**: Paper pleats / a folded tree (17,8.1) / planters (-2.6,7.9).
 - **Hero plant**: The folded tree.
 
-- **Dominant colour (60%)**: Dark red.
-- **Secondary colour (30%)**: Cream.
+- **Dominant color (60%)**: Dark red.
+- **Secondary color (30%)**: Cream.
 - **Accent (10%) and what it is reserved for**: Bright red, only for stars and folds.
 
 - **Basic shape (round / square / pointed)**: Pointed folds and five-point stars.
 - **Ground surface**: Red cobbles with a cream zigzag band.
 - **What is worn, and why**: A house front is torn and mended with two strips of tape (-7.4,5.9).
-- **Something that says who lives here (three)**: A folder's table with a half-made bird, a glue pot and three-lens glasses (-4.7,5.2); scraps on the floor; house display shelves.
+- **Something that says who lives here (three)**: A folder's table with a half-made kite, a finished seed pod, a glue pot and three-lens glasses (-4.7,5.2); scraps on the floor; house display shelves.
 
 - **Constant motion**: Drifting bits of paper; people passing.
 - **Occasional event**: Special event: the flight of the folded kites, pods and gliders.
@@ -1213,7 +1229,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Always / every minute / every few minutes / on the hour**: Paper drift / the lanterns sway / eleven folded kites, seed pods and gliders on a thread rise from the folding table, fly the lane and fold flat again, every two minutes / the same flight when the Turn of the Tide passes.
 
 - [x] Recognizable from a thumbnail or silhouette alone (pleated cream roof, striped house, folded paper dragonet over the rail)
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -1224,7 +1240,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 
 - **Missing**: nothing named on the last walk.
 
-### The Tidekeeper (all floors, centre (0,28), radius about 14)
+### The Tidekeeper (all floors, center (0,28), radius about 14)
 
 - **One-sentence story**: A water keeper holds a small boat up to every floor.
 - **Feeling on arrival**: Wonder first, then calm.
@@ -1243,8 +1259,8 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Canopy / middle / ground plants**: Root columns with lamps / flower crowns on the display arches / none on the floor.
 - **Hero plant**: The root columns, eleven round the ring.
 
-- **Dominant colour (60%)**: Deep blue.
-- **Secondary colour (30%)**: Violet stone and gold.
+- **Dominant color (60%)**: Deep blue.
+- **Secondary color (30%)**: Violet stone and gold.
 - **Accent (10%) and what it is reserved for**: Orange, only for the eyes and the boat's lamp.
 
 - **Basic shape (round / square / pointed)**: Round.
@@ -1261,7 +1277,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Transition out**: Dissolve: wave lines in the floor fade into each land.
 - **What must be hidden, and how**: The pump room and lift works, inside the ring columns.
 
-- **Ceiling idea and lowest point**: Star ribs under the ring, about 4.6 m on floor 0. Painted ribs, stars and edge lights under the ramp. Twelve land-coloured petals round an open glass eye at the top, washed by brass bowls.
+- **Ceiling idea and lowest point**: Star ribs under the ring, about 4.6 m on floor 0. Painted ribs, stars and edge lights under the ramp. Twelve land-colored petals round an open glass eye at the top, washed by brass bowls.
 - **What you see one floor up and one floor down**: Each floor sees the other two past the rail.
 - **Shelves (runs, heights, what the end caps say)**: No stock runs. 23 lit display arches: 15 on floor 0, 8 on floor 1.
 - **Bin / seat / water / map / clock / extinguisher (spot of each)**: floor 2: bin (-19.2,30.4), seat (-18.6,33.9), map (-19.4,23.4), clock (-19.8,32.4), first aid (3.7,48.3), extinguisher in the lands beside it.
@@ -1271,7 +1287,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Always / every minute / every few minutes / on the hour**: Water / the eyes and boats / the Turn of the Tide every four minutes / the Tidekeeper lifts the arm with the gift boat and a lantern climbs out and opens.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -1298,14 +1314,14 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Canopy / middle / ground plants**: Pergola vines (-52, 5) and two trees (-46.4, 22.2) (-46.4, 39.2) / three trained fruit trees on the wall / clover between stepping stones.
 - **Hero plant**: The supper terrace at (-60, 48) and the herb steps at (-40.6, 14.1), which feed the crew kitchen one floor down.
 
-- **Dominant colour (60%)**: Navy.
-- **Secondary colour (30%)**: Dusty blue steel; plum in Wardrobe and backstage.
+- **Dominant color (60%)**: Navy.
+- **Secondary color (30%)**: Dusty blue steel; plum in Wardrobe and backstage.
 - **Accent (10%) and what it is reserved for**: Orange, only for things you touch or follow: rails, handles, floor line.
 
 - **Basic shape (round / square / pointed)**: Square with cut corners.
 - **Ground surface**: Studded plates in the street, blue rubber in the pack room, boards backstage, mown grass upstairs, with an earth path worn from the gate to the tables and beds.
 - **What is worn, and why**: The floor in front of the time clock (-49.2, 28.9) and pack bench 1 (-61, 11.4) is rubbed pale, because everybody stands there every day.
-- **Something that says who lives here (three)**: Coat hooks with one coat, one cap and one umbrella (-68, 42); a wall of shift faces beside them; the clock-in porch (-68.6, 36) with today's board, a uniform mirror, a cup rack with names and the wheel made of bottle caps; the photo wall (-64.5, 39.1); notes about yesterday on the back of the briefing screen (-62.2, 44); the curtain keeper's stool and red kettle (-43.7, 79.5).
+- **Something that says who lives here (three)**: Coat hooks with one coat, one cap and one umbrella (-68, 42); a wall of shift faces beside them; the clock-in porch (-68.6, 36) with today's board, a uniform mirror, a cup rack with names and the wheel made of bottle caps; the photo wall (-64.5, 39.1); notes about yesterday on the back of the briefing screen (-62.2, 44); "Shift swap" (-61.9, 36.7) and "Ten minutes? Go here." (-63.6, 36.6) on the backs of the crew lounge stands; the linen closet with blankets and a quilt between the Free Kitchen and the sleep garden (-52.5, 3); tonight's sky, drawn by whoever could not sleep (-65.2, 7); the shelf of three-eyed soap creatures over the wash basins (-43.7, 19.9); the curtain keeper's stool and red kettle (-43.7, 79.5).
 
 - **Constant motion**: Parcels drop through the clear tubes over the pack benches.
 - **Occasional event**: The order board changes; the power board wakes the lands one by one.
@@ -1316,23 +1332,23 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Transition out**: Hard cut through the staff doors into each land's own front.
 - **What must be hidden, and how**: Lift shafts and risers, behind hatch rooms that wear the land's front.
 
-- **Ceiling idea and lowest point**: Open pipes in crew colours with one lamp every 5 m; lowest 3.3 m at the doors.
+- **Ceiling idea and lowest point**: Open pipes in crew colors with one lamp every 5 m; lowest 3.3 m at the doors.
 - **What you see one floor up and one floor down**: From the Window Walk (-69, 21) you look down on the Drive Up; from the garden you look out to the ridge.
 - **Shelves (runs, heights, what the end caps say)**: Stock control x -57..-44 z 44..52, four aisles of full racks; the caps carry the aisle letter. Ready shelves (-65, 15.7) and (-65, 18.6) by order number.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-41, 21.2), seat (-41, 23.2), water (-41, 28.4), map (-64, 30.5), clock (-41.2, 33.4), extinguisher (-40.9, 30.4).
-- **Sheltered seat with a view**: The quiet seat at (-59, 6), its back to a hedge, the ridge in front.
-- **Crowd**: where they walk, where they stop: Pick carts loop street, stock control, pack room; people stop at the clock, the order board and the garden tables.
-- **Crew door, cart route, jobs done here**: Doors (-40.1, 10.2) and (-40.1, 54); cart route from stock control to the pack room 1.6 m; old furniture is cleared from every doorway, aisle mouth and lift on the way. Clock in, take a cart, pick, count, pack, label, stage, hand over, mend, wash, water, wake the lands.
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-41, 21.2), seat (-41, 23.2), water (-41, 28.4), map (-64, 30.5), clock (-41.2, 33.4), extinguisher in the defibrillator cabinet (-40.9, 31.8). More bins (-41, 37.2), (-41, 50.4), (-45.5, 64.4) and (-62.4, 30.6); extinguisher at the dock (-69.6, 69.3). Floor 1: bins (-69.4, 36.7), (-66, 12.2) and (-43.1, 16.8), seats (-41.2, 24.4), (-68.8, 13.2), (-68.8, 17.2) and (-68.1, 41.7), water (-41.2, 27.4) and (-60.3, 36.6), map (-63.6, 36.5), clocks (-69.4, 31.4) and (-41, 39.6), extinguisher (-41.3, 29.4). Roof: five benches along x -44.9, bins (-44.9, 13.6) and (-44.9, 47.2), water (-41, 17.4), clock (-41.2, 47.6), extinguisher (-40.9, 20.4).
+- **Sheltered seat with a view**: The quiet seat on the roof at (-59, 6), its back to a hedge, the ridge in front. For ten minutes indoors: the supper corner by the games (-68.9, 43.7) and (-68.9, 45.4), and the bench by the crew lift under two roof lights (-66.5, 34) (-61.6, 35.8).
+- **Crowd**: where they walk, where they stop: Pick carts loop street, stock control, pack room; people stop at the clock, the order board, the show control window with its headset rail (-58.8, 37), the drinking wall (-59.6, 36) and the garden tables.
+- **Crew door, cart route, jobs done here**: Doors (-40.1, 10.2) and (-40.1, 54); cart route from stock control to the pack room 1.6 m (cold room door and aisles 1.62 m, dock hall 1.64 m, waste gate 1.88 m, but 0.94 m on the dock way to that gate, which is for people on foot); fire pump door (-43.8, 9.9); every staff door carries the land's name, its crest and one reminder, and the way out to the stage has a countdown post (-40.5, 33); old furniture is cleared from every doorway, aisle mouth and lift on the way. Clock in, take a cart, pick, count, pack, label, stage, hand over, mend, wash, water, wake the lands.
 - **Always / every minute / every few minutes / on the hour**: Tubes / a picker passes / the board changes / the shift call on the briefing screen; on the hour the flip clocks turn over and the mountain on the garden wall opens its eyes and yawns.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
 - [x] At least one sheltered spot with a good view
 
-- **Missing**: Nothing known.
+- **Missing**: The dock way to the waste gate is too narrow for a pick cart (0.94 m).
 
 ### Underway (floor B, corners x -70..40 z 9..88)
 
@@ -1353,16 +1369,16 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Canopy / middle / ground plants**: Roots with seed lamps / crystal trees at the crossroads (-31, 34) / tubs on the island (14, 13.7).
 - **Hero plant**: The root knot over (24.6, 13.4), holding a stranded boat; a second one has come through at the corner of Seed Street (12.8, 64.3).
 
-- **Dominant colour (60%)**: Pale plaster.
-- **Secondary colour (30%)**: Navy skirting.
-- **Accent (10%) and what it is reserved for**: One stripe colour per street: orange Tide, blue Spine, pink Works, violet Seed.
+- **Dominant color (60%)**: Pale plaster.
+- **Secondary color (30%)**: Navy skirting.
+- **Accent (10%) and what it is reserved for**: One stripe color per street: orange Tide, blue Spine, pink Works, violet Seed.
 
 - **Basic shape (round / square / pointed)**: Round in the west, pointed in the east, square in the north.
-- **Ground surface**: Dark cart lane with dashes, pale footpath, yellow and black kerb.
+- **Ground surface**: Dark cart lane with dashes, pale footpath, yellow and black curb.
 - **What is worn, and why**: Tyre arcs at the corner (35.2, 16.2) and by the crossroads (-41.6, 38.6), where the tote train turns every few minutes.
 - **Something that says who lives here (three)**: A lunch left on the island bench (-7, 15); boot prints with three toes on every footpath; pennants the paint shop sewed from land cloth (37, 30). One large crew picture on each street: the park cut open like a dollhouse (8.2, 66.6), hall of fame for the oddest order (-38.2, 60.6), the tugger fleet growing up (-42.4, 11.2), days since a wheel fell off (-44.6, 63.8), retired signs (28.9, 56.8), a painted shortcut (39.8, 54.2).
 
-- **Constant motion**: Bubbles in the tanks; something swims past each porthole.
+- **Constant motion**: Bubbles in the tanks; a bobbler swims past each porthole.
 - **Occasional event**: The tote train; the float in the garage opens one eye (34.7, 24).
 - **Sound / smell**: Pumps, tyres on rubber; wet stone and paint.
 - **Night version**: The same, all day long; with the power off the tanks and portholes still glow.
@@ -1374,14 +1390,14 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Ceiling idea and lowest point**: A sea that runs out into wet sand, shells, a net and a boat; lowest 2.2 m, the height plates under the ribbed belly of the catwalk (-20.4, 26.5), which carry a painted clearance.
 - **What you see one floor up and one floor down**: Nothing for real; the three panels at (39.7, 30) say what stands above.
 - **Shelves (runs, heights, what the end caps say)**: Parts rack (-59.1, 38.4), 2.9 m; parcel rack (9.2, 86.4), 1.4 m. No sales shelves.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-36, 39.4), seat (-47.6, 31.6), water (-47.6, 37.2), map (-47.5, 34.6), clock on the Clock Lane ceiling (4, 52), extinguisher (-47.7, 22.4).
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-36, 39.4), seat (-47.6, 29.2), water (-47.6, 37.2), map (-47.5, 34.6), clock on the Clock Lane ceiling (4, 52), extinguisher (-47.7, 22.4). East end: bin (39.5, 24), seats (39.5, 21.5) and (39.5, 38.6), water (39.5, 34), map (34.5, 40.4), extinguisher (39.6, 36). Seed Spur: bin (12.6, 86.6), seat (4.5, 76.4), map (13.6, 72.6), extinguisher (13.8, 85.2). Small bins on the way (5.6, 22), (-8.4, 61.4), (29.6, 61.4), (-56.8, 23.4).
 - **Sheltered seat with a view**: Bench (39.5, 21.5) under the pennants, facing the sleeping float.
 - **Crowd**: where they walk, where they stop: Walkers keep to the pale path; they stop at the float, the tanks and the crossroads.
 - **Crew door, cart route, jobs done here**: Everything here is crew. Swap a battery, open the pump valve, hang jumpsuits, take the tote train to Orchard Row.
-- **Always / every minute / every few minutes / on the hour**: Bubbles / a swimmer passes / the tote train / the pump whistle blows, the three tanks boil up and light runs through the sea overhead; the float opens both eyes.
+- **Always / every minute / every few minutes / on the hour**: Bubbles / a bobbler passes / the tote train / the pump whistle blows, the three tanks boil up and light runs through the sea overhead; the float opens both eyes.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story
@@ -1395,7 +1411,7 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Feeling on arrival**: A big working room that knows exactly what it is doing.
 - **Real-world reference**: A railway parcel hall.
 
-- **Landmark (seen from far)**: The sorting wheel at (-47, 76), hub 8 m up, twelve baskets in land colours.
+- **Landmark (seen from far)**: The sorting wheel at (-47, 76), hub 8 m up, twelve baskets in land colors.
 - **Secondary landmarks**: Door numbers 1, 2 and 3 (-71, 73.5) and on; the round compactor with teeth (-66, 87).
 - **Entrance squeeze**: The dock door, 3.4 m wide.
 - **First reveal (what is framed, from where)**: The wheel at the end of the amber line, from door 1 at (-69, 73.5).
@@ -1408,8 +1424,8 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 - **Canopy / middle / ground plants**: None, on purpose; one planter by the driver bench (-81.4, 58.6).
 - **Hero plant**: None.
 
-- **Dominant colour (60%)**: Dark green and navy.
-- **Secondary colour (30%)**: Teal gates and rails.
+- **Dominant color (60%)**: Dark green and navy.
+- **Secondary color (30%)**: Teal gates and rails.
 - **Accent (10%) and what it is reserved for**: Amber, only for the line an incoming load follows.
 
 - **Basic shape (round / square / pointed)**: Square room, one round wheel.
@@ -1424,19 +1440,19 @@ The north edge carries The Grin on tour, a relief canvas 22 m long with two torn
 
 - **Transition in (dissolve / bridge object / hard cut / buffer)**: Bridge object: the same number on the yard sign, the door and the floor.
 - **Transition out**: Dissolve: the amber line runs up to the lifts at (-49, 61).
-- **What must be hidden, and how**: Rubbish, behind the walls of the waste court with six pipes in six colours.
+- **What must be hidden, and how**: Trash, behind the walls of the waste court with six pipes in six colors.
 
 - **Ceiling idea and lowest point**: Steel trusses with skylights, 9 m; lowest 4.3 m under the yard roof.
 - **What you see one floor up and one floor down**: The catwalk and belt above; the lifts show the floor below through their gates.
 - **Shelves (runs, heights, what the end caps say)**: Three full racks at (-45.1, 73.4..79.4), 2.6 m; the quarantine rack says what is wrong with each box.
-- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-45.5, 64.4), seat (-76, 58.4), water: tap (-83, 58.6), map (-62.6, 83.5), clock (-57.4, 79.4), extinguisher (-69.5, 69.3). Containers in land colours stand stacked at (-86.3, 88), out of the van turning circle.
+- **Bin / seat / water / map / clock / extinguisher (spot of each)**: bin (-45.5, 64.4), seat (-76, 58.4), water: tap (-83, 58.6), map (-62.6, 83.5), clock (-57.4, 79.4), extinguisher (-69.5, 69.3). Containers in land colors stand stacked at (-86.3, 88), out of the van turning circle.
 - **Sheltered seat with a view**: Driver benches (-76, 58.4) and (-79, 58.4) under the yard roof, looking along the berths.
 - **Crowd**: where they walk, where they stop: Teams walk the amber line; they stop at the scan gate, the check bench and the lifts.
 - **Crew door, cart route, jobs done here**: Stage dock door (-44.5, 67.4). Scan the van in, count, set damaged loads aside, press cardboard, sort bags, bring pallets to the lifts.
 - **Always / every minute / every few minutes / on the hour**: Wheel / a pallet moves / a van docks / the horn sounds and its lamp turns over doors 1 and 2, and the sorting wheel runs one fast lap with every basket lit.
 
 - [x] Recognizable from a thumbnail or silhouette alone
-- [x] Still distinct from its neighbours in grayscale
+- [x] Still distinct from its neighbors in grayscale
 - [x] Something worth seeing at long, medium and close range
 - [x] Always clear where to go next
 - [x] Nothing visible that contradicts the story

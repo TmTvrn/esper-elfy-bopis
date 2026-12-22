@@ -6,6 +6,7 @@ import stock from './stock.json'
 import fillData from './park/fill.json'
 import {facePacks,dress,dressed,stockShelves} from './park/fill.mjs'
 import * as THREE from 'three'
+import {LANDS} from './park/lands.mjs'
 import {ctx,C,plant,tau,sin,cos} from './model.mjs'
 import boneModUrl from './materials/m04-fossil-understone/m04-fossil-bone-mod-512.webp?inline'
 import boneNormUrl from './materials/m04-fossil-understone/m04-fossil-bone-normal-gl-512.png?inline'
@@ -399,7 +400,8 @@ export function fit(){
  const {box,pad,put,beam,sign,group}=ctx
  let runs=0,count=0
  for(const item of D.items){
-    const {k,b,l,h,tag,p}=item,[x,z,w,d]=b,[a,e,f]=D.palette[p]||D.palette.CREW
+    const {k,b,l,h,tag,p}=item,[x,z,w,d0]=b,[a,e,f]=D.palette[p]||D.palette.CREW
+    const d=ctx.P.streets&&k==='stall'&&l==='0'&&x===26.8&&z===8.2?2.28:d0   // the Pond's first cabin is 12 cm shorter, so the way in is wide enough
     const y=D.levels[l]+item.y+.08,u=x+w/2,v=z+d/2
     if(ctx.P.streets&&(!item.room||ctx.P.retired?.includes(D.items.indexOf(item))))continue       // street pieces come from the new plan
     ctx.own=item.room||null
@@ -928,14 +930,23 @@ function scenic(){
        quad([rx-.022,.089,rz-.022],[rx+.022,.089,rz-.022],[rx+.022,.089,rz+.022],[rx-.022,.089,rz+.022],gold,gleam,umber,gold)
      }
    }
+   // Ore-cart rails, flush with the floor: two bone-metal strips on timber sleepers. They run from the finds counter past the
+   // dig table to a small turntable, where the tubs are turned round.
+   const [IRON,DULL]=LANDS.dig.metal,[WOOD,WOOD2]=LANDS.dig.seat
    for(const s of [-1,1]){
-     for(const [a,b,c] of [[-.172,.172,gleam],[-.142,.142,'#19a5a3']]){
-       const track=(i,t)=>{
-         const [w,z]=[[3.17,57.25],[3.17,64.53],[5.84,66.61],[5.84,69.8]][i]
-         return [-11+s*(w+t),a<-.15?.092:.096,z]
-       }
-       for(let i=0;i<3;i++)quad(track(i,a),track(i,b),track(i+1,b),track(i+1,a),c)
+     const line=[[3.17,58.36],[3.17,63.9],[3.3,64.5],[3.64,65.02],[5.3,66.2],[5.66,66.64],[5.84,67.2],[5.84,69.8]].map(([w,z])=>[-11+s*w,z])
+     const side=line.map((p,i)=>{const q=line[Math.max(0,i-1)],r=line[Math.min(line.length-1,i+1)],l=Math.hypot(r[0]-q[0],r[1]-q[1]);return [(r[1]-q[1])/l,-(r[0]-q[0])/l]})
+     const at=(i,o,y)=>[line[i][0]+side[i][0]*o,y,line[i][1]+side[i][1]*o]
+     const strip=(p,q,c)=>quad(p[0],p[1],q[1],q[0],c)
+     for(let i=0;i<line.length-1;i++){
+       const [x0,z0]=line[i],[x1,z1]=line[i+1],l=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(l/.48)),a=Math.atan2(x1-x0,z1-z0)
+       for(let k=0;k<n;k++){const f=(k+.5)/n;box(x0+(x1-x0)*f,.092,z0+(z1-z0)*f,.58,.006,.13,k%3?WOOD:WOOD2,a)}
+       for(const o of [-.19,.19])for(const [h,y,c] of [[.045,.0965,DULL],[.026,.0985,IRON]])strip([at(i,o-h,y),at(i,o+h,y)],[at(i+1,o-h,y),at(i+1,o+h,y)],c)
      }
+     const X=-11+s*3.17,Z=57.8,disc=(r,y,c)=>{for(let i=0;i<20;i++){const a=i*Math.PI/10,b=a+Math.PI/10;tri([X,y,Z],[X+r*Math.cos(b),y,Z+r*Math.sin(b)],[X+r*Math.cos(a),y,Z+r*Math.sin(a)],c,c,c)}}
+     disc(.56,.0935,DULL);disc(.52,.0955,IRON);disc(.48,.0975,WOOD2)
+     for(const o of [-.19,.19])box(X+o,.0985,Z,.05,.004,.88,IRON)
+     disc(.07,.1015,DULL)
    }
    // Grounded contact shadows beneath the dig table, its 4 feet, the rear counter and east curb.
    box(-11,.101,63.5,4.52,.007,1.32,'#823f34')

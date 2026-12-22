@@ -1227,13 +1227,6 @@ export default function build(){
    foot([x,.018,z],r,'#733c45',1.16)
    ring([x,.021,z],r*.932,.027,hot,20)
   }
-  for(const [d,w,t] of [[0,.133,jade],[-.009,.014,hot],[.144,.021,gold]]){
-   const f=(a,r)=>[-30.73+r*cos(a),.014,44.322+r*sin(a)]
-   for(let i=0;i<49;i++){
-    const a=-1.13-i*.073,b=a-.073,r=4.16+d
-    quad(f(a,r),f(b,r),f(b,r+w),f(a,r+w),t)
-   }
-  }
  }
  // Gilded leaf & brass horology vault. Keep the roof geometry with lid1 for plan cuts.
  {

@@ -42,7 +42,8 @@ function alcoves(b){
  // Over the hold racks, z 1.3 to 5.3: four lit alcoves, from an envelope to a rocking toy.
  b.at(11.34,Y,3.3,-PI/2,()=>{
    b.box(4.1,1.36,.05,0,2.86,.3,{c:PLUM});b.box(4.16,.08,.68,0,2.16,0,{c:GOLD,bevel:.02});b.box(4.16,.16,.72,0,3.6,0,{c:[DEEP,TEAL],bevel:.04});b.box(4.1,.03,.05,0,3.5,-.3,{c:WARM,glow:true})
-   for(let i=0;i<=4;i++)b.box(.1,1.36,.62,-2.02+i*1.01,2.86,0,{c:i%4?TEAL:GOLD,bevel:.02});for(const s of [-1,1])b.box(.08,2.12,.1,s*2.02,1.06,.28,{c:DIM})
+   for(let i=0;i<=4;i++)b.box(.1,1.36,.62,-2.02+i*1.01,2.86,0,{c:i%4?TEAL:GOLD,bevel:.02});for(const x of [-1.6,2.02])b.box(.08,2.12,.1,x,1.06,.28,{c:DIM})   // the north leg stands in, so the way past the staff door stays wide
+  
    for(let i=0;i<4;i++){const x=-1.515+i*1.01,P=[[-.455,0]];for(let k=0;k<=10;k++){const a=PI*k/10;P.push([-.455*cos(a),.0-.3+.3*sin(a)])}P.push([.455,0]);b.slab(P,.06,x,3.52,-.28,{c:[GOLD,DIM]});b.cyl(.13,.03,x,2.16,-.355,{c:CREAM,n:16,rx:PI/2})}
    // S, M, L, XL
    for(let j=0;j<3;j++)b.box(.4-.03*j,.03,.28,-1.6+.05*j,2.215+.032*j,-.02,{c:GIFT[j]});b.box(.24,.17,.012,-1.34,2.31,-.1,{c:CREAM,rx:-.2});star(b,.04,-1.34,2.32,-.115,{c:ROSE,rx:-.2,d:.01});b.box(.9,.03,.5,-1.515,2.7,.02,{c:DIM});for(let i=0;i<4;i++)parcel(b,-1.83+i*.21,2.715,-.02,.15,.1+.03*(i%2),.15,GIFT[(i+2)%6])

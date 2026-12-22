@@ -1,5 +1,5 @@
 // Coordinates throughout are x, height, north. Only this layer mirrors z into WebGL.
-import {clearWays} from './park/crew-clear.mjs'
+import {clearWays,unstack} from './park/crew-clear.mjs'
 import * as T from 'three'
 import {moveObjects,moveRows} from './park/relocate.mjs'
 import {hub} from './park/hub.mjs'
@@ -80,6 +80,7 @@ export function kit(scene){
  function finish(){
     moveObjects();moveRows(rows)
     if(P.streets)scene.userData.cleared=clearWays(rows,groups) // cart ways through the crew's side
+    if(P.streets)unstack(rows,groups)             // no two floors at one height there
     shorten()
     const batches=new Map()
     for(const r of rows){

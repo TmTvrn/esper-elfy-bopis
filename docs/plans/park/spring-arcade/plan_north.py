@@ -1,6 +1,7 @@
 """Level 0 north of the spring and east of x 13: Seed Court, Bright Street, the Diggings, the Switchyard with its lane and
 turntable court, Ink Arcade, the canyon, Tumble Grove and East Gate. Owner of this file: the North seat."""
 from plankit import *
+from shapely.geometry import Polygon
 import plankit
 L='0'
 MADE={q['tag']:list(q['b']) for q in solids if q['k']=='run'}      # shelves as modelled
@@ -55,6 +56,7 @@ def shops():
     # Ink Arcade: the press, stamps and paper stock of the old Print Shop in a tall bay with two street fronts.
     move('S2',15.4,56.5);rooms['S2'].update(b=[15,56,8,10],h=8.2,name='Ink Arcade')
     lift('print wall',[-14,54.2,4,1.8],(18.9,64.15,0),y=(0,2.95),runs=('S2/W',))
+    lift('doodle case',[-12.75,54.15,1.5,.32],(22.5,62.72,3),y=(.5,1.62))   # onto the cabinet of the ink wall
     lift('ink tray',[-10,54.2,2,1.4],(18.55,58.65,0),runs=('S2/I',))
     lift('stamp bin',[-9.8,52.2,1.6,1.2],(21.1,56.4,2),runs=('S2/E',))
     # Tumble Yard: nest shelves go to the padded north wall, the floor clears for play.
@@ -73,7 +75,8 @@ def clear_():
     lift('old cart pad',[23.9,23.6,2.2,2.8],None,y=(0,.5))
 
 def streets_():
-    open_=guest(L).union(box(-7,52,0,56)).difference(unary_union([box(-40,0,13,41),box(-40,41,-14,52.5)]))   # the Figure Nook stood on that bit of street
+    laid=unary_union([Polygon(q['outline'],q['holes']).buffer(0) for q in lands if q['level']==L and q.get('floor',True)])   # what the front and the crew have laid
+    open_=guest(L).union(box(-7,52,0,56)).difference(unary_union([box(-40,0,13,41),box(-40,41,-14,52.5),laid]))   # the Figure Nook stood on that bit of street
     def take(name,shape,**k):
         nonlocal open_
         g=open_.intersection(shape);open_=open_.difference(shape);land(name,L,g,**k)
@@ -128,6 +131,8 @@ def streets_():
     solid(L,'partition',[30.35,14.9,1.4,.14],5,'hatch wall','S1')
     # Turntable, robot arch legs, build table, play figures
     solid(L,'desk',[16.75,61.5,3.3,1.2],1.05,'Ink counter','S2','S2')
+    solid(L,'cabinet',[22,62.72,.86,1.42],1.3,'Ink wall','S2','S2');solid(L,'cabinet',[22.46,64.16,.4,.64],.8,'Blotting press','S2','S2')
+    solid(L,'basket',[38.45,39.05,1.15,.65],.75,'Sewing corner','S6','S6')
     solid(L,'playtable',[.5,59.1,2.4,2.4],.9,'Build table','S5','S5')
     solid(L,'playtable',[-1,77.4,2.4,2.4],.95,'Hex table','GX','GX')
     for x in (-3.65,1.7):solid(L,'dice',[x,74.55,1.15,1.1],2.8,'dice door','GX','GX')
@@ -149,15 +154,16 @@ def small_():
     # Bright Street
     P('bin1','dig',L,-4.3,51.98,NORTH)
     P('bench','dig',L,-24,55.55,0);P('bin','dig',L,-21.4,55.6,0)
+    solid(L,'kiosk',[6.12,60.12,.6,1.76],.9,'Survey table')
+    P('aed','dig',L,6.45,64.95,WEST);P('map','dig',L,-1.35,63.5,WEST);P('perch','dig',L,6.4,68.4,WEST)   # inside Understone: help and a plan without walking back out
     P('map','dig',L,-26.8,55.55,0);P('bench','dig',L,-37.2,52.8,NORTH);P('water','dig',L,-19.6,58.5,EAST)
     P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-35.6,52.7,0);P('bin','dig',L,-34.4,52.7,NORTH)
     for x in (-11.5,-7.5):P('pendant','dig',L,x,54.4,0,y=5.05)
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
     # spur, court and lane
-    P('bench','yard',L,14.35,61.5,WEST);P('bin','yard',L,7.8,68.6,EAST);P('map','yard',L,14.5,59.2,WEST)
+    P('bench','yard',L,14.35,61.5,WEST);P('map','yard',L,14.5,59.2,WEST)
     P('bench','yard',L,19.3,69.5,0);P('bin','yard',L,17.1,69,0)
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
-    P('safety','yard',L,20.4,66.8,NORTH)
     P('bin1','midway',L,10.1,85.75,0);P('bin1','yard',L,-19.45,80.7,EAST)
     P('bin1','yard',L,-6.2,70.95,NORTH);P('safety','yard',L,-8.6,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
     P('bench','yard',L,-1,71,NORTH);P('planter','yard',L,2,70.9,NORTH);P('bin1','yard',L,39.2,76.6,WEST)
@@ -188,6 +194,8 @@ def small_():
         P('queue','star',L,25.4+i*1.5,18.9,0)
     P('safety','star',L,35.42,12.7,EAST)
     signs.append(dict(kind='hang',land='tide',level=L,x=8.6,y=3.9,z=52.6,ang=0,lines=[dict(text='Switchyard',arrow=0),dict(text='Diggings',arrow=-pi/2),dict(text='Ink Arcade',arrow=pi/4)]))
+    # the north lifts open into the Seed Court, so a guest who finds it closed for a show reads here where to go instead
+    signs.append(dict(kind='times',land='tide',level=L,x=-4.4,y=1.62,z=47.95,ang=0,stand=True,text='Court closed for a show?',rows=[['Lifts','West side','1 min'],['Lifts','East side','1 min'],['Stairs','Reed Baths','1 min']]))
     signs.append(dict(kind='hang',land='yard',level=L,x=8.8,y=3.9,z=69.8,ang=0,lines=[dict(text='Relay Works',arrow=-pi/2),dict(text='Crawler Canyon',arrow=pi/2)]))
     signs.append(dict(kind='hang',land='star',level=L,x=31,y=4,z=21,ang=WEST,lines=[dict(text='Pay and claim',arrow=pi/2),dict(text='Rail',arrow=0,icon='train')]))
     signs.append(dict(kind='hang',land='dig',level=L,x=-26,y=3.9,z=54.6,ang=WEST,lines=[dict(text='Scary show',arrow=-3*pi/4),dict(text='Family route',arrow=0)]))
@@ -231,12 +239,12 @@ def extras_():
     for x,z,a in ((-22.9,54.95,''),(13.35,69.75,'')):add(L,'park',[x-1.15,z-.55,2.3,1.1],.04,'CREW','2',False);plankit.solids[-1].update(room='',new=True)
     P=put;P('bin1','dig',L,-19.6,66.4,EAST);P('bin1','star',L,24.6,26.4,0);P('bench','yard',L,-19.4,83.6,EAST);P('bin1','tide',L,6.75,56.0,0);P('bench','yard',L,8.3,85.55,0);P('clock','yard',L,11.6,85.7,0)
     for x,z in ((6.3,83.4),(11.4,85.2),(13.7,80.4)):P('pendant','yard',L,x,z,0,y=5.05)
-    put('perch','yard',L,39.4,67.4,WEST);put('safety','tide',L,-7.2,43.4,0);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('map','midway',L,-3.6,82.6,EAST);put('clock','yard',L,30.3,70.6,0)
+    put('perch','yard',L,39.4,67.4,WEST);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('map','midway',L,-3.6,82.6,EAST);put('clock','yard',L,30.3,70.6,0)
 
 def crew_():
     # Crew at work and the things they use, each beside its own job.
     for n,x,z,a in (('crew_host_wave',27.7,16.25,NORTH),('crew_clerk_serve',31.15,16.75,NORTH),('crew_clerk_stand',33.35,16.75,NORTH),('crew_stocker_kneel',33.2,75.0,NORTH),
-            ('crew_picker_push',18.8,73.9,EAST),('crew_cleaner_mop',21.55,60.9,WEST),('crew_technician_reach',11.2,63.7,0),('crew_stocker_lift',5.9,77.2,WEST),('crew_host_stand',-3.1,58.4,SOUTH)):
+            ('crew_picker_push',18.8,73.9,EAST),('crew_cleaner_mop',21.55,60.9,WEST),('crew_technician_reach',11.2,63.7,0),('crew_stocker_lift',5.9,77.2,WEST),('crew_host_stand',-4.95,58.68,SOUTH)):
         put(n,None,L,x,z,a)
     for n,x,z,a in (('pickcart',18.8,74.7,EAST),('mopset',22.4,61.4,0),('wetsign',21.0,61.7,.4),('restock',34.6,75.0,EAST),('cartonstack',5.3,77.6,0),('stepladder',-17.9,79.3,.5),
             ('totestack',31.2,15.5,0),('cleancart',-12.4,51.9,EAST),('basketstack',26.4,17.6,0),('basketstack',14.5,57.3,0),('restock',24.7,42.3,0)):

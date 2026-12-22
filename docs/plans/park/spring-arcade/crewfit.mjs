@@ -1671,7 +1671,7 @@ export default function build(){
   for(const [i,c] of [GREEN,AMBER,RED].entries())put('seed',-54.35,Y+1.62+.2*i,31.4,.1,.1,.1,c,0,0,0,true)
   bx(-55.2,-53.9,Y+3.0,Y+3.35,31.05,31.15,INK);sign('Show live',-54.55,Y+3.18,31.04,1.1,.28,'#7a1d2f',0,'#ffe3d0')
   // console desk: centre bank plus two angled wings, fader bank, buttons, two desk screens
-  bx(-56.2,-55.3,Y+.7,Y+.76,32.3,35.7,'#3a4a8c');bx(-56.2,-55.3,Y,Y+.7,32.3,35.7,INK)
+  bx(-56.2,-55.3,Y+.7,Y+.76,32.3,35.7,'#3a4a8c');bx(-56.2,-55.68,Y,Y+.7,32.3,35.7,INK);for(const z of [32.36,35.64])bx(-55.68,-55.34,Y,Y+.7,z-.04,z+.04,INK)
   bx(-56.24,-56.2,Y+.12,Y+.62,32.4,35.6,'#1b1a33');bx(-56.26,-56.2,Y+.62,Y+.7,32.3,35.7,SIG,true)
   for(const s of [-1,1]){
      const cz=s<0?31.9:36.1
@@ -1685,8 +1685,8 @@ export default function build(){
   put('seed',-55.55,Y+.82,35.45,.06,.04,.06,INK);put('seed',-55.55,Y+.82,32.4,.06,.04,.06,INK)
   for(const z of [33.1,34.9]){bx(-56.12,-56.08,Y+.76,Y+1.3,z-.3,z+.3,INK);bx(-56.08,-56.06,Y+.8,Y+1.26,z-.26,z+.26,'#1f3a58',true)}
   for(const z of [32.9,34.0,35.1]){
-     cyl(-54.85,Y,Y+.4,z,.03,STEEL);put('post',-54.85,Y+.42,z,.24,.07,.24,PLUM2);bx(-54.65,-54.57,Y+.5,Y+.95,z-.2,z+.2,PLUM2)
-     for(let k=0;k<5;k++)beam([-54.85,Y+.04,z],[-54.85+.22*cos(k*1.26),Y+.01,z+.22*sin(k*1.26)],.014,STEEL)
+     cyl(-55.36,Y,Y+.4,z,.03,STEEL);put('post',-55.36,Y+.42,z,.24,.07,.24,PLUM2);bx(-55.16,-55.08,Y+.5,Y+.95,z-.2,z+.2,PLUM2)
+     for(let k=0;k<5;k++)beam([-55.36,Y+.04,z],[-55.36+.22*cos(k*1.26),Y+.01,z+.22*sin(k*1.26)],.014,STEEL)
   }
   // glazed gallery wall on the east, with a clear door opening at the south end
   const glassM=new T.MeshBasicMaterial({color:'#9eeee4',transparent:true,opacity:.2,depthWrite:false,side:T.DoubleSide})

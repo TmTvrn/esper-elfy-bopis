@@ -3,7 +3,7 @@
 // Layout notes (see coordination/art-room/applied/burger.md):
 //   - the layout's solid kitchen block (x -35.5..-22.2, h 1.7) carries the Source Garden on its roof
 //   - the L4/W menu wall (x -20.8..-20.2, z 2..10) is the back of the visible kitchen line
-//   - counters face east at x -17.55, queue lane x -17.4..-16.3, pickup is the L4/I table, ordering is counters + L4/E kiosk
+//   - counters face east at x -17.55, queue lane x -17.4..-16.05, pickup is the L4/I table, ordering is counters + L4/E kiosk
 import * as T from 'three'
 import {V,ctx,cos,sin,plant,tau} from './model.mjs'
 // Art Room #45 A1: the winking alien girl die-cut sticker from Local Astra's sticker sheet (Products 58), split off as its own runtime copy
@@ -440,9 +440,9 @@ export default function build(){
     }
   // Foreground Melt House stanchion jewel finials (z 2.6, 4.2, 5.8) + golden hanging ice-cream spoon charm on close post (z 4.2).
   for(const zs of [2.6,4.2,5.8]){
-    sphereFac([zs,.99,-16.3],.093,.093,.093,'#9e0c56','#ff3d9c','#ffbae2',10,5)
-    gem([zs,1.032,-16.222],.024,.024,.014,'#ffd8f0','#ffffff',5)
-    spin(zs,.858,-16.3,10,[[0,.048,'#b56a1d'],[.018,.053,brass],[.036,.048,brassHi],[.046,.044,'#a86018']])
+    sphereFac([zs,.99,-16.05],.093,.093,.093,'#9e0c56','#ff3d9c','#ffbae2',10,5)
+    gem([zs,1.032,-15.972],.024,.024,.014,'#ffd8f0','#ffffff',5)
+    spin(zs,.858,-16.05,10,[[0,.048,'#b56a1d'],[.018,.053,brass],[.036,.048,brassHi],[.046,.044,'#a86018']])
   }
   // Souvenir seals repeat on each demonstration cuff, the take-home packs and the handoff cup.
   const flavour=['#834fdf','#592028','#db0b43','#009aa4','#ff6e06']
@@ -904,20 +904,20 @@ export default function build(){
  // 5. QUEUE, ORDER AND PICKUP, SANDWICH BOARDS, THE FLOATING STACK
  // =========================================================================================================
  {
-  // stanchions with pink rope along the east edge of the lane, open at the foot (z 0.5) and from z 9 to the oven, so people walk on with their tray to the tables
+  // stanchions with pink rope along the east edge of the lane, open from the wall to z 2.6 and from z 7.4 to the oven, so people walk on with their tray to the tables
   const posts=[]
-  for(let z=1.0;z<=9.1;z+=1.6)posts.push(z)
+  for(let z=2.6;z<=7.5;z+=1.6)posts.push(z)
   posts.forEach(z=>{
-    S('post',-16.3,.0035,z,.145,.007,.145,'#36152f')                     // painted floor contact shadow
-    S('post',-16.3,.024,z,.112,.034,.112,INK2)                           // weighted stanchion base disc
-    S('post',-16.3,.048,z,.058,.018,.058,'#c8d6de')                      // chrome base collar
-    rod(-16.3,z,0,.95,.03,INK2)
-    S('post',-16.3,.876,z,.042,.024,.042,'#f2c155')                      // brass rope collar
-    S('post',-16.3,.922,z,.046,.022,.046,'#d8e3e8')                      // chrome finial neck ring
-    S('seed',-16.3,.99,z,.084,.084,.084,PINK)
+    S('post',-16.05,.0035,z,.145,.007,.145,'#36152f')                     // painted floor contact shadow
+    S('post',-16.05,.024,z,.112,.034,.112,INK2)                           // weighted stanchion base disc
+    S('post',-16.05,.048,z,.058,.018,.058,'#c8d6de')                      // chrome base collar
+    rod(-16.05,z,0,.95,.03,INK2)
+    S('post',-16.05,.876,z,.042,.024,.042,'#f2c155')                      // brass rope collar
+    S('post',-16.05,.922,z,.046,.022,.046,'#d8e3e8')                      // chrome finial neck ring
+    S('seed',-16.05,.99,z,.084,.084,.084,PINK)
   })
   for(let i=1;i<posts.length;i++)for(let k=0;k<4;k++){
-    const point=t=>[-16.3,Y+.876-.063*sin(t*Math.PI),posts[i-1]+1.6*t]
+    const point=t=>[-16.05,Y+.876-.063*sin(t*Math.PI),posts[i-1]+1.6*t]
     beam(point(k/4),point((k+1)/4),.022,PINK,true)
   }
   // sandwich boards (A-frames, faces to north and south so the queue reads them head-on)
@@ -942,8 +942,8 @@ export default function build(){
     }
   }
   aframe(-16.9,11.2,INK,'DRIPBURGER','HOUSE STACKS','stack')
-  aframe(-15.75,5.2,JLILAC,'JELLY MILK',['PUDDING','GUMMY  CUP'],'jelly')
-  aframe(-15.75,3.2,RED,'MELT HOUSE',['SCOOPS THAT','HIT HOME'],'melt')
+  aframe(-15.38,5.2,JLILAC,'JELLY MILK',['PUDDING','GUMMY  CUP'],'jelly')
+  aframe(-15.38,3.2,RED,'MELT HOUSE',['SCOOPS THAT','HIT HOME'],'melt')
   // order kiosk header (L4/E at x -15.3..-14.7, z 1.5..2.5, h 1.8)
   B(-15.38,-14.62,0,.007,1.42,2.58,'#36152f')                            // painted floor contact shadow
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)

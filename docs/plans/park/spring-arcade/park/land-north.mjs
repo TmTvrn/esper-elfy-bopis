@@ -14,6 +14,7 @@ import {acts} from './north-turn.mjs'
 import {rooms} from './north-rooms.mjs'
 import {reliefs} from './north-relief.mjs'
 import {far} from './north-far.mjs'
+import {surveyWall} from './north-survey.mjs'
 export function landNorth(){
- linings();canyon();yard();under();ink();games();gate();tumble();extras();rooms();reliefs();far();acts()
+ linings();canyon();yard();under();ink();games();gate();tumble();extras();rooms();reliefs();far();surveyWall();acts()
 }

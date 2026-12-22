@@ -140,6 +140,35 @@ export function washWall({level='1',y=0}){
    for(let i=0;i<15;i++){const u=W*(.03+i*.067),r=i%3,v=H*(.42+r*.17)+H*.07*sin(u*.022+r*2);face(g,u,v,H*.15,i*5+1,'rgba(0,0,0,0)');for(let j=0;j<3;j++)disc(g,u+(j-1)*H*.09,v-H*.13-(j===1?H*.03:0),H*.045,'rgba(255,255,255,.9)')}
    for(let i=0;i<26;i++){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.beginPath();g.arc(W*rnd(i*3),H*(.08+.3*rnd(i+9)),H*(.02+.045*rnd(i*7)),0,tau);g.stroke()}T1(g,'Warm water, all day',W*.985,H*.14,H*.15,CREAM,'right')}})
 }
+// The shower room itself: the screen inside the door, the drawn curtain, and what people leave on the bench.
+export function showers({level='1',y=0}){
+ // a printed cloth: every fold shows its own strip of the picture. top(x) and foot(x) bound the colour.
+ const strip=(b,x0,x1,foot,top,z,c)=>{if(Math.max(top(x0)-foot(x0),top(x1)-foot(x1))<.015)return;const a=[[x0,foot(x0)],[x1,foot(x1)],[x1,Math.max(foot(x1)+.002,top(x1))],[x0,Math.max(foot(x0)+.002,top(x0))]];b.slab(a,.004,0,0,z,{c})}
+ fit('shower|screen',b=>{
+   for(const s of[0,PI])b.at(0,0,0,s,()=>{const C=s?['#5a3f8e','#a96fc0','#ffb0c4']:['#1f6a6f','#3fa6a4','#a4e4d6']
+     for(let r=0;r<3;r++){const n=14,h=[1.02,.74,.44][r],P=[[-.58,.16]];for(let i=0;i<=n;i++){const u=-.58+1.16*i/n;P.push([u,.16+h*.86+.06*sin(u*7+r*2.1+s)])}P.push([.58,.16]);b.slab(P.reverse(),.012,0,0,-.034-.013*r,{c:C[r]})}
+     for(const [u,v,c,k] of[[-.28,.93,s?POP:PINK,0],[.26,.66,s?TEAL2:VIOLET,1],[-.12,.42,ORANGE,2]])bobbler(b,u,v,-.07-.012*k,c)
+     for(let i=0;i<11;i++)b.ball(.014+.026*rnd(i*3+s),-.5+1.0*rnd(i+s*2),1.12+.5*rnd(i*7+1),-.036,{c:i%3?CREAM:C[2],detail:1,s:[1,1,.4]})})
+   // one towel over the top, both ends hanging
+   b.box(.36,.035,.12,.24,1.775,0,{c:'#ffd9a0'});for(const [z,h] of[[-.062,.5],[.062,.36]]){b.box(.36,h,.014,.24,1.775-h/2,z,{c:['#ff9a52','#ffd9a0']});for(const q of[.06,.11])b.box(.362,.022,.017,.24,1.775-h+q,z,{c:'#a8446a'})}
+ },'crew',level,-49.525,y,25.1,PI/2,false)
+ fit('shower|curtain',b=>{const n=11,w=1.55/n,W=u=>.42+.05*sin(u*9),cy=.92
+   for(let i=0;i<n;i++){const x0=-.775+i*w,x1=x0+w,z=-.03-.03*(i%2),flat=k=>()=>k,disc_=R=>x=>cy+Math.sqrt(Math.max(0,R*R-x*x)),low=R=>x=>Math.max(W(x),cy-Math.sqrt(Math.max(0,R*R-x*x)))
+     b.box(w+.012,1.76,.022,x0+w/2,1.1,z,{c:i%2?['#e8704e','#ffa27c']:['#d65f43','#f58d68']})
+     const f=z-.014;strip(b,x0,x1,low(.56),disc_(.56),f,'#ffc75c');strip(b,x0,x1,low(.4),disc_(.4),f-.003,i%2?'#fff0c0':'#ffe39a')
+     strip(b,x0,x1,flat(.24),W,f-.006,i%2?'#3fb0ac':'#2f9793');strip(b,x0,x1,flat(.24),x=>.31+.03*sin(x*9+2),f-.009,i%2?'#1f7a80':'#1a686f')
+     b.box(w+.014,.05,.026,x0+w/2,.25,z,{c:CREAM})}
+   // three sleepy eyes on the sun
+   for(const [u,v] of[[-.17,1.02],[.17,1.02],[0,1.16]])b.bar([[u-.055,v,-.092],[u,v-.035,-.096],[u+.055,v,-.092]],.011,{c:'#8a3a4a',n:4,seg:4})
+   // three slippers for three feet
+   for(const [u,z,a] of[[-.44,-.3,.12],[-.27,-.34,-.05],[-.1,-.29,.2]])b.at(u,.0,z,a,()=>{b.box(.1,.03,.25,0,.02,0,{c:'#5a2a6e'});b.box(.096,.012,.24,0,.04,0,{c:'#ffb0c4'});b.lathe([[.056,0],[.05,.045],[.001,.062]],0,.036,-.055,{c:PINK,n:8})})
+ },'crew',level,-46.775,y,27.5,0,false)
+ fit('shower|bench',b=>{ // folded towels, a basket of soaps, a wet duck of no known planet
+   for(let i=0;i<5;i++)b.box(.44-.02*(i%2),.065,.3,-1.2+.01*(i%3),.49+i*.068,0,{c:[mix(SET[(i*2+1)%6],INK,.12),SET[(i*2+1)%6]],bevel:.02})
+   b.lathe([[.13,0],[.17,.16],[.18,.17],[.155,.17],[.12,.03]],.1,.46,0,{c:[WOOD2,WOOD],n:10});for(let i=0;i<5;i++){const a=i*tau/5;b.lathe([[.035,0],[.04,.13],[.016,.16],[.016,.2]],.1+.08*cos(a),.5,.08*sin(a),{c:SET[i],n:6})}
+   bobbler(b,.75,.455,-.05,POP);b.ball(.05,1.15,.49,.02,{c:TEAL2,detail:1});b.box(.16,.05,.1,1.36,.48,-.03,{c:'#ffd9f0',bevel:.02})
+ },'crew',level,-45.8,y,25.15,0,false)
+}
 export function nookBacks({level='1',y=0,at=[]}){
  at.forEach(([x,z],k)=>fit('nook|back'+k%2,b=>{b.box(1.84,1.46,.03,0,1.34,0,{c:k%2?['#2a5a58','#4c9a8c']:['#5a3a6e','#8a6ab0']});b.box(1.94,.07,.08,0,2.1,-.01,{c:[WOOD2,WOOD]});b.box(1.94,.07,.08,0,.6,-.01,{c:[WOOD2,WOOD]})
    // pressed leaves, a postcard line, and a reading lamp for whoever sits on this side
@@ -197,7 +226,7 @@ const SHOW={
  // the back of the sun by the clock-in desk: what you see on the way home
  night:[3.3,2.2,1.5,'#241a4a',220,ORANGE,(g,W,H)=>{for(let i=0;i<60;i++)disc(g,W*rnd(i*3),H*.7*rnd(i*5+2),1+2.5*rnd(i),'#fff4da');disc(g,W*.85,H*.42,H*.17,'#ffe4a6');disc(g,W*.81,H*.385,H*.145,'#241a4a');for(const s of[0,1])line(g,[[W*(.872+s*.032),H*.46],[W*(.88+s*.032),H*.472],[W*(.888+s*.032),H*.46]],4,INK)
    for(const [c,o,a] of[['#3a2a6e',.72,.12],['#2c4560',.84,.07]]){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let i=0;i<=12;i++)g.lineTo(W*i/12,H*(o-a*(i%2)-.05*rnd(i+o*9)));g.lineTo(W,H);g.fill()}for(let i=0;i<14;i++)rr(g,W*(.03+i*.07),H*(.86+.03*(i%2)),W*.02,H*.04,2,i%3?WARM:PINK)
-   T1(g,'Good night, crew.',W*.05,H*.18,H*.12,CREAM);T1(g,'Leave the kettle full.',W*.05,H*.33,H*.075,'#c9b8ff','left','700');T1(g,'Take one biscuit.',W*.05,H*.43,H*.075,'#c9b8ff','left','700')}],
+   T1(g,'Good night, crew.',W*.05,H*.18,H*.12,CREAM);T1(g,'Leave the kettle full.',W*.05,H*.33,H*.075,'#c9b8ff','left','700');T1(g,'Take one cookie.',W*.05,H*.43,H*.075,'#c9b8ff','left','700')}],
  // the briefing screen's back
  kind:[4.6,1.35,1.72,'#e9dcc0',190,TEAL2,(g,W,H)=>{T1(g,'Best thing that happened yesterday',W*.02,H*.12,H*.13,INK);const N=['Someone cried at the train. Good crying.','Fenn found the moon. It was behind the freezer.','A tiny guest saluted my cart.','Nobody fell in the pond before noon.','Order 4402 was a hat for a hill. Delivered.','We sang. The lift joined in.','Got a drawing. It is me, with nine arms. Correct.','Lost a wheel. Kept the smile.']
    N.forEach((t,i)=>{const w=W*.225,h=H*.33,x=W*(.125+(i%4)*.25),y=H*(.42+(i/4|0)*.37);g.save();g.translate(x,y);g.rotate((rnd(i*7)-.5)*.07);g.fillStyle='rgba(60,30,20,.25)';g.fillRect(-w/2+3,-h/2+5,w,h);g.fillStyle=['#ffe08a','#ffc0cf','#bfeedd','#cfc4ff'][(i*3)%4];g.fillRect(-w/2,-h/2,w,h);disc(g,0,-h*.44,h*.05,['#e8432f','#2d6fd6'][i%2]);const q=t.split(' ');let l='',v=-h*.2;g.font=`700 ${h*.17}px Inter, Arial, sans-serif`;for(const k of q){if(g.measureText(l+k).width>w*.88){T1(g,l.trim(),-w*.44,v,h*.17,INK,'left','700');g.font=`700 ${h*.17}px Inter, Arial, sans-serif`;l='';v+=h*.21}l+=k+' '}T1(g,l.trim(),-w*.44,v,h*.17,INK,'left','700');g.restore()})}],

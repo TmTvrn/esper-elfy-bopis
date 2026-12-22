@@ -21,6 +21,7 @@ try{
  const p=await browser.newPage({viewport:{width:320,height:180}});p.setDefaultTimeout(300000);p.on('pageerror',e=>console.error(e.message))
  await p.goto(`http://127.0.0.1:${srv.httpServer.address().port}/__park?still&fill=clip`,{waitUntil:'commit'})
  await p.waitForFunction(()=>window.study?.ctx.stock?.hits);const hits=await p.evaluate(()=>study.ctx.stock.hits),stats=await p.evaluate(()=>study.ctx.stock.stats)
+ if(process.env.WHY){const why=await p.evaluate(()=>study.ctx.stock.why);for(const id of hits)if(id.startsWith(process.env.WHY))console.log(id,why[id])}
  fs.writeFileSync(path.join(here,'fill-skip.json'),JSON.stringify(hits.sort())+'\n');console.log(hits.length,'left out,',stats.packs,'packs drawn',JSON.stringify(stats.levels))
 }finally{await browser.close();await srv.close();fs.rmSync(cacheDir,{recursive:true,force:true})}
 process.exit(0)

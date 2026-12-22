@@ -119,6 +119,7 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 body.carded #readout,body.gliding #readout,body.gliding #placename{visibility:hidden}
 #gate p{font-size:16px;max-width:30ch;margin:14px auto}#gate button{min-height:46px;padding:10px 20px;font-size:15px}
 @media(prefers-reduced-motion:reduce){#loading .bar i{transition:none}*{transition:none!important;scroll-behavior:auto!important}}
+body.guest .review,body.guest #placesbtn{display:none}
 </style>
 <div id="loading" role="status"><div><small>Wonder Wheel</small><b>The Sixth Berth</b><div class="bar"><i></i></div><p id="loadtext">Fetching the park…</p><button id="reload" hidden>Reload</button><div id="gate" hidden><p>This is a big place. It runs best on a computer.</p><button id="open-anyway" class="primary">Open it anyway</button></div></div></div>
 <canvas id="view" aria-label="Wonder Wheel in three dimensions. Drag to look, W A S D to walk, M for the map."></canvas>
@@ -128,11 +129,11 @@ body.carded #readout,body.gliding #readout,body.gliding #placename{visibility:hi
 <div id="more" class="glass" role="group" aria-label="More controls" hidden>
 <h3>Sit back</h3><div><button id="tourbtn" title="About three minutes, from dawn on the lake to the fireworks">Watch the tour</button></div>
 <h3>Passport</h3><div><button id="passbtn" aria-haspopup="dialog" title="Stamps, friends and prizes (P)">Park passport</button></div>
-<h3>See it</h3><div><button id="eye">Cart eye</button><button id="gray">Grayscale</button><button id="plain" title="Flat, even light: check original colors without glow, gloss or shadow">Plain light</button><button id="shafts" aria-pressed="true" title="Toggle the shafts of light in spray, dust and steam">Light shafts</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="reset">Reset</button></div>
+<h3 class="review">See it</h3><div class="review"><button id="eye">Cart eye</button><button id="gray">Grayscale</button><button id="plain" title="Flat, even light: check original colors without glow, gloss or shadow">Plain light</button><button id="shafts" aria-pressed="true" title="Toggle the shafts of light in spray, dust and steam">Light shafts</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="reset">Reset</button></div>
 <h3 id="picture-label">Picture</h3><div id="picture" role="group" aria-labelledby="picture-label"><button data-tune="" aria-pressed="true" title="Lowers itself on slower machines">Auto</button><button data-tune="0" aria-pressed="false">Best</button><button data-tune="4" aria-pressed="false" title="For phones and slower computers">Lighter picture</button></div>
 <button id="fast" aria-pressed="false" hidden title="Lighter lighting for slower computers">Fast picture</button>
-<h3>Cutaway floors</h3><nav id="decks" aria-label="Cutaway floors"></nav>
-<h3>Tours</h3><nav id="tours" aria-label="Tours"></nav></div>
+<h3 class="review">Cutaway floors</h3><nav id="decks" class="review" aria-label="Cutaway floors"></nav>
+<h3 class="review">Tours</h3><nav id="tours" class="review" aria-label="Tours"></nav></div>
 <div id="times" class="glass" role="group" aria-label="Time of day" hidden><div><button data-hour="dawn" aria-pressed="false">Dawn</button><button data-hour="morning" aria-pressed="false">Morning</button><button data-hour="day" aria-pressed="false">Day</button><button data-hour="golden" aria-pressed="false">Golden</button><button data-hour="dusk" aria-pressed="false">Dusk</button><button data-hour="night" aria-pressed="false">Night</button></div><div class="shows"><button id="closing" title="Fireworks over the spring, 45 seconds">Closing show</button><button id="turntide" title="The spring surges and light runs through the park">Turn of the tide</button></div><p>Every four minutes the spring turns. Watch the light run through every floor.</p><button id="dayrun" aria-pressed="false" title="A whole day in about eight minutes">Let the day run</button></div>
 <div id="fastnote" class="glass" role="status" hidden><span>Switched to the fast picture.</span><button id="fullpicture">Full picture</button></div>
 <div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>

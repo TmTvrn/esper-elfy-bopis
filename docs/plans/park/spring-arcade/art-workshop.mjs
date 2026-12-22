@@ -1435,8 +1435,10 @@ function shopFinish(){
   R.box(1.78,sy-.006,.172,3.62,.026,.022,gold)
  }
  for(let i=0;i<=7;i++){
-  R.box(.03+i*.50,1.44,-.04,.042,1.14,.38,'#42244c')
-  R.box(.03+i*.50,1.44,.154,.018,1.12,.016,gold)
+  // the first two places below are one wide shelf, so a divider does not cut through the packs
+  const h=i===1?.57:1.14,y=i===1?1.725:1.44
+  R.box(.03+i*.50,y,-.04,.042,h,.38,'#42244c')
+  R.box(.03+i*.50,y,.154,.018,h-.02,.016,gold)
  }
  for(let row=0;row<2;row++){
   const y0=row?1.455:.905
@@ -1448,7 +1450,8 @@ function shopFinish(){
    R.box(cx,y0+.465,.02,.41,.022,.05,sun,0,0,0,true)
    R.face([[cx-.21,y0+.45,.04],[cx+.21,y0+.45,.04],[cx+.21,y0+.04,-.08],[cx-.21,y0+.04,-.08]],['#ffd868','#ffd868','#301606','#301606'],'glow')
    // Individually sculpted colorful collectible mini-bot inside every cubby!
-   showcaseBot(R,cx,y0,.01,i+row*3)
+   // The first two places of the lower row are for the Clickle packs alone, so their names can be read.
+   if(row||i>1)showcaseBot(R,cx,y0,.01,i+row*3)
   }
  }
 }

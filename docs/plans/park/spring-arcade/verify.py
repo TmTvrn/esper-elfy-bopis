@@ -101,7 +101,6 @@ def standing(l):
     if l=='G':obstacles += [box(-40,60,-39.88,78),box(-40,81,-39.88,82),box(-40,81.88,-20,82),
                            box(-20.12,60,-20,69.7),box(-20.12,72.3,-20,82)]
     if l=='G':obstacles += [box(-40,60,-32,60.3),box(-28,60,-20,60.3)]
-    if l=='1':obstacles.append(box(-32,56,-28,59.6))
     # Lamps, seats, bins and planters from the plan.
     obstacles+=[g for g in (foot(p) for p in props if p[1]==l) if g]
     return obstacles
@@ -243,6 +242,45 @@ def reach(show=False):
                 faults.append((f'{name}: {need} '+('is missing' if np.isinf(d[k]) else f'{d[k]:.1f} m away on foot')+f', limit {limit}',[round(float(v),1) for v in q[k]],f'{patch.sum()*STEP**2:.0f} m2'))
     return faults if not show else (faults,far_from)
 
+WAY=.9            # metres free on the whole way from the doors to every stop, and past every thing put down later
+CORNER=5          # square metres: a smaller piece of floor with nothing to use on it is a corner, not a way
+def ways(width=WAY,show=False):
+    """Walks a body this wide from the doors, lifts and stairs of each level. Finds guest floor it cannot get to, shelves and
+    things it cannot come up to, and things put down later that close a way through."""
+    from shapely.ops import nearest_points
+    from shapely.prepared import prep
+    level=dict(zip('012G',('Station','Loop','Attic','Grin')));found=[];spot=lambda p:[round(p.x,1),round(p.y,1)]
+    parts=lambda g:[q for q in getattr(g,'geoms',[g]) if q.area>1e-4]
+    for l in '012G':
+        space=plate(l).intersection(box(-40,0,40,90))
+        if l=='0':space=space.difference(spring)
+        fixed=[LineString([w['a'],w['b']]).buffer(.12,cap_style=2) for w in walls if w['level']==l and w.get('y',0)<1.2]
+        fixed+=[B(b) for (a,k),b in shafts.items() if a==l]+[B(q['b']) for q in solids if q['l']==l and q['solid'] and q['h']>1.6]
+        free=space.difference(unary_union(fixed+standing(l)));guests=street(l)
+        doors=[Point(u,v) for u,v,_ in exits[l].values() if u>-40.5]
+        def reached(w):                                                # the floor a body of width w walks on, joined to a door
+            ok=parts(free.buffer(-w/2,quad_segs=4));main=[q for q in ok if any(q.distance(d)<1.5 for d in doors)]
+            return main,[q for q in ok if not any(q is m for m in main)]
+        main,rest=reached(width);all_=unary_union(main)
+        def tight(p):                                                  # how wide the way there really is, and where a wide body has to stop
+            at=nearest_points(p,all_);at=spot(LineString([at[0],at[1]]).centroid if at[0].distance(at[1])>.01 else at[0])
+            for w in np.arange(width-.05,.25,-.05):
+                if any(q.distance(p)<w/2+.3 for q in reached(w)[0]):return f'{w:.2f} m',at
+            return 'less than 0.30 m',at
+        for q in rest:                                                 # floor cut off
+            whole=q.buffer(width/2).intersection(guests)
+            if whole.area<(.5 if show else CORNER):continue
+            w,at=tight(q);found.append((f'{level[l]}: {whole.area:.0f} m2 of guest floor lie behind a gap of {w}, needed {width} m',at)+((spot(q.representative_point()),) if show else ()))
+        for q in solids:                                               # shelves nobody that wide can come up to
+            if q['l']!=l or q['k']!='run' or not B(q['b']).intersects(space):continue
+            if all_.distance(B(q['b']))>width/2+.3:w,at=tight(B(q['b']));found.append((f"{level[l]}: shelf {q['tag']} can only be reached through {w}, needed {width} m",at))
+        for p in props:                                                # placed things a guest uses
+            k=p[0].rsplit('_',1)[0]
+            if p[1]!=l or not any(k in v for v in KINDS.values()) or k=='clock' or not (g:=foot(p) or Point(p[2],p[3]).buffer(.15)).intersects(guests):continue
+            if all_.distance(g)>width/2+.3:w,at=tight(g);found.append((f'{level[l]}: {p[0]} can only be reached through {w}, needed {width} m',at))
+    found+=[(f'leaves less than {width} m to pass',p) for _,p in pinch(width)]
+    return found
+
 def small(strict=False):
     """Every placed thing stands on real floor, clear of walls, shelves and its neighbours, and nothing needed is far away."""
     faults=[]
@@ -273,7 +311,7 @@ def small(strict=False):
         at=np.array([[p[2],p[3]] for p in props if p[1]=='0' and p[0].rsplit('_',1)[0] in KINDS[need]])
         d=np.sqrt(((pts[:,None]-at[None])**2).sum(-1)).min(1)
         if d.max()>limit:faults.append((f'Rail: {need} up to {d.max():.0f} m away, limit {limit}',[float(v) for v in pts[d.argmax()]],f'{(d>limit).mean():.0%} of the ground'))
-    faults+=pinch()
+    faults+=pinch()+ways()
     for f in faults:print('small things:',*f)
     print(len(props),'small things,',len(faults),'faults')
     if strict:assert not faults

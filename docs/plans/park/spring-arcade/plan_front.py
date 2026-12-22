@@ -4,13 +4,16 @@ Four places: the Keel (the way in, under the hull of the sixth boat), the Post O
 Pipe Row (the Sluice and its water works) and the Lagoon (reeds, baths, the clean pool). What is modelled new for them
 is in park/land-front.mjs and park/front-*.mjs."""
 from plankit import *
+from shapely.geometry import Polygon
 W_=box(-40,0,13,41).union(box(-40,41,-14,52.5))
 
 def lay():
     floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings();grin()
 
 def floors():
-    area0=guest('0');area=area0.intersection(W_)
+    # One floor in one place: the crew's freight rooms and the care court are taken out before the streets are cut.
+    crew_=unary_union([Polygon(q['outline'],q['holes']) for q in lands if q['level']=='0' and q['land']=='crew'])
+    area0=guest('0').difference(crew_);area=area0.intersection(W_)
     hub=Point(0,28).buffer(17,quad_segs=24)
     keel=box(-7,0,3.65,12.2)
     core=box(-40,12.5,-26.6,18.8)
@@ -83,7 +86,7 @@ def care():
     for i,z in enumerate((1.5,3.62)):put('stagerack','','0',11.34,z+.2,WEST)
     put('lockers_pick','','0',15.6,.66,NORTH);put('totestack','','0',17.5,.62,NORTH);put('totestack','','0',18.3,.62,NORTH);put('pickcart','','0',20.6,.95,WEST)
     put('chillhold','','0',9.9,.72,NORTH);put('frozenhold','','0',11.2,.72,NORTH);put('radiorack','','0',12.5,.62,NORTH)
-    for b in ([10.98,1.3,.7,4.0],[14.3,.3,4.4,.7],[9.25,.31,3.75,.7]):solid('0','rack',b,2)
+    for b in ([10.98,1.3,.7,3.65],[14.3,.3,4.4,.7],[9.25,.31,3.75,.7]):solid('0','rack',b,2)
     put('scanner','','0',7.55,1.5,WEST);put('ticket','','0',4.15,7.25,0)
     put('bench','star','0',5.75,7.3,SOUTH);solid('0','kiosk',[5.4,3.35,1.9,.2],1,'Lane rail');solid('0','kiosk',[4.5,4.9,.9,.9],.8,'Try it table');solid('0','screen',[3.95,.5,2.6,.16],3.7,'Seat corner');put('perch','star','0',6.2,1.0)
     put('clock','star','0',7.9,7.35,0)
@@ -93,7 +96,7 @@ def tills():
     for t in ('6','7','9','10'):retire('0','counter',t)
     retire('0','queue',where=lambda q:q['room']=='S1' and (q['b'][0]>-22 or q['b'][1]>8))
     retire('0','park','12')
-    cluster('till8','0',[-18.95,2.75,2.9,8.1],('0',-23.75,2.75,0),y=(-1,3.35));shift('0','counter','8',[-23.2,3,.7,3])
+    cluster('till8','0',[-18.95,2.0,2.9,8.85],('0',-23.75,2.0,0),y=(-1,3.35));shift('0','counter','8',[-23.2,3,.7,3])
     # The kiosk that showed sweets is retired with the food; the pins move nearer the way out.
     cluster('sweetkiosk','0',[-18.2,13.4,5.4,2.0],None,y=(-1,3.6))
     cluster('pins','0',[-10.6,8.9,1.2,2.2],('0',-11.85,8.4,0),y=(-1,3),runs=('S1/I',))
@@ -131,6 +134,8 @@ def plaza():
     solid('0','pool',[-25.65,40.25,2.7,1.55],.5,'Jade pool')
     cluster('lagoon end shelf','0',[-27.25,43.45,.7,2.1],('0',-28.6,43.45,2),y=(-1,3),runs=('S7/E',))
     # The Pond: the riser is the wall of the way in, and a short screen beside it. 1.4 m from there to the first cabin.
+    for q in solids:
+        if q['b'][:2]==[26.8,8.2] and q['l']=='0':q['b']=[26.8,8.2,2.2,2.28]      # 1.3 m past the first cabin
     strip('WC0','back');solid('0','screen',[28.62,11.9,1.93,.12],2.56,'Pond screen')
     face('tide','0',(-26,42),(-14,42),4.6,'living');wall([-26,41.9,12,.1],4.6)
     face('tide','0',(-14,42),(-14,51.9),4.6,'relief')
@@ -145,11 +150,11 @@ def little():
     for z in (4.5,5.1,5.7):put('basketstack','','0',-6.5,z,EAST)
     solid('0','carts',[-6.9,.75,1.75,2.7],1);solid('0','baskets',[-6.9,4.2,.8,1.9],1)
     P('wash','tide',-4.4,.66,NORTH)
-    P('map','tide',-4.95,11.72,NORTH);P('bin','tide',5.93,11.9,NORTH);P('safety','tide',4.65,11.75,NORTH)
+    P('map','tide',-4.95,11.72,NORTH);P('safety','tide',4.65,11.75,NORTH)
     # Post Office
     P('bin','star',-22.6,1.0,NORTH);P('bin1','star',-12.6,1.0,NORTH);P('bin1','star',7.95,.95,WEST)
     P('safety','star',-21.35,.86,NORTH)
-    P('map','star',-10.9,11.6,NORTH);P('clock','star',-12.6,1.7,0)
+    solid('0','kiosk',[-11.35,11.5,.9,.24],1.9,'Show board');P('clock','star',-12.6,1.7,0)
     P('bench','star',-10.8,13.0,0);P('planter','star',-13.0,13.0,0)
     P('bin','star',-26.2,14.5,EAST)
     # The care court: somewhere to sit in sight of the counter, round the guest care mascot under his lantern.

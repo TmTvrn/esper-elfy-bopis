@@ -12,6 +12,7 @@ import {loopCove} from './loop-cove.mjs'
 import {frieze,lining} from './loop-kit.mjs'
 import {hero,finishLoop} from './loop-one.mjs'
 import {loopHour} from './loop-hour.mjs'
+import {loopMovement} from './loop-movement.mjs'
 import {loopKitchen} from './loop-kitchen.mjs'
 import {loopTour} from './loop-tour.mjs'
 import {loopFront} from './loop-front.mjs'
@@ -21,7 +22,7 @@ import {loopFoyer} from './loop-foyer.mjs'
 import {loopPuppets} from './loop-puppets.mjs'
 export * from './loop-kit.mjs'
 export function landLoop(){
- loopGate();loopParade();loopShow();loopRooms();loopGrin();loopTessel();loopLived();loopCove();loopHour();loopKitchen();loopFoyer();loopPuppets()
+ loopGate();loopParade();loopShow();loopRooms();loopGrin();loopTessel();loopLived();loopCove();loopHour();loopMovement();loopKitchen();loopFoyer();loopPuppets()
  hero('Loop · wall linings','props1',b=>{
   const Q=['#3b2a58','#7a2340',LANDS.collect.metal[0]],M=['#2c4560','#5d7f9a','#ff9a52'],h=3.4
   for(const [p,q] of [[[-7,60.2],[-7,69.4]],[[-7,72.6],[-7,80]],[[-7,80],[-19,80]]])lining(b,p,q,h,['#2b3759','#4a3c78',LANDS.clock.metal[0]])

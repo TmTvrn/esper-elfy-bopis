@@ -15,7 +15,7 @@ let W=256,H=144                    // the depth picture
 const CELL=6,TALL=3                // metres: things are grouped by where they stand
 const OCCLUDER=.3                  // square metres: smaller faces hide too little to be worth painting
 const BROAD=2.5                    // square metres: walls, floors and lids this big are painted before anything smaller
-let BUDGET=4500,SMALLEST=24        // most faces painted in one frame; smallest worth painting, in texels twice over
+let BUDGET=9000,SMALLEST=12        // most faces painted in one frame; smallest worth painting, in texels twice over
 let HIDE=1.5,SHOW=1.9              // pixels across on a 720-line screen, with a margin so nothing flickers
 const GLINT=.6                     // the same for lamps and other unlit colour, which read further off
 

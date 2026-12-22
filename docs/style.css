@@ -144,6 +144,8 @@ output { margin-left:auto; font-size:.9rem; color:var(--sub) }
   .stage span { display:inline; padding-left:12px }
   output { font-size:.78rem }
 }
+.wide { margin:4px 0 18px }
+.wide img { display:block; width:100%; border-radius:12px }
 .landmarks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:22px 0 14px }
 .landmarks a { display:block; color:var(--ink); font:700 1.14rem/1.22 var(--display); text-decoration:none }
 .landmarks img { display:block; width:100%; aspect-ratio:1; object-fit:contain; border-radius:12px; margin-bottom:10px }

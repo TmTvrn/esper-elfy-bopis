@@ -1047,7 +1047,7 @@ export default function build(){
     // striped pouf with brass band, woven round rug beneath the pair
     {
        const px=-63.25,pz=14.55
-       for(const [r,c] of [[.5,'#2f2552'],[.45,'#6b4f8f'],[.34,'#e89a62'],[.22,'#3d6e78'],[.1,'#ffd08a']])disc(px,.007+r*.01,pz,r*3,r*2.4,c,c,14)
+       for(const [r,c] of [[.5,'#2f2552'],[.45,'#6b4f8f'],[.34,'#e89a62'],[.22,'#3d6e78'],[.1,'#ffd08a']])disc(px,.023-r*.03,pz,r*3,r*2.4,c,c,14)
        put('post',px,Y+.2,pz,.22,.3,.22,'#b97fd0');put('post',px,Y+.22,pz,.225,.05,.225,'#f4ba5e');put('post',px,Y+.12,pz,.225,.07,.225,'#ffb27a')
        put('round',px,Y+.38,pz,.21,.07,.21,'#e7a8e8')
     }
@@ -1111,7 +1111,7 @@ export default function build(){
        halo(x,top-.95,z,.2,.2,'#ffaa56',0,0)
     }
     well(-62.5,4,1.8,1.4,'#b6a98f',false);well(-56.4,3.6,1.8,1.4,'#b6a98f',false)
-    for(let i=0;i<9;i++)disc(-57.5+.25*sin(i*1.3),.009,16.4-i*1.05,.34,.3,'#817396','#61547a',9)
+    for(let i=0;i<9;i++)disc(-57.5+.25*sin(i*1.3),.0125,16.4-i*1.05,.34,.3,'#817396','#61547a',9)
     const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
     for(const [name,b] of batches){
        const geometry=new T.BufferGeometry()
@@ -1375,7 +1375,7 @@ export default function build(){
     planter(-43.4,13.3,-42.6,14.0,.4,WOOD[2])
     tree(-41.2,13.55,.8,0,2.5,Y+.4,4);planter(-41.7,13.2,-40.7,14.2,.4,WOOD[2])
     planter(-52.4,7.1,-51.5,9.4,.45,WOOD[2]);tree(-51.95,8.2,.9,1,2.5,Y+.45,1);for(let i=0;i<3;i++)bush(-51.95,Y+.45,7.4+i*.8,.4,i%3,null,i)
-    planter(-52.4,9.8,-51.2,11.3,.45,WOOD[2]);for(let i=0;i<3;i++)bush(-51.8,Y+.45,10.0+i*.5,.42,(i+1)%3,'#ffd27a',i)
+    planter(-52.4,9.8,-51.55,11.3,.45,WOOD[2]);for(let i=0;i<3;i++)bush(-52.0,Y+.45,10.0+i*.5,.42,(i+1)%3,'#ffd27a',i)
     // aisle runner + crew staff figures
     rect(-51.5,5.9,-41.4,6.45,Y,.012,'#e8a870')
     fig(-47.9,5.95,1.57,ORG);fig(-45.3,5.95,1.57,'#55c4b3');fig(-43.2,13.3,1.57,'#c8527a');fig(-46.6,14.8,-1.57,AMBER,1)

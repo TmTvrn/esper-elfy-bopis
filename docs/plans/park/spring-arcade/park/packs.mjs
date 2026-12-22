@@ -164,7 +164,9 @@ const BUILD={
  gable:m=>{m.chamfer(-.5,.5,0,.76,-.5,.5,.06,.02,.06)
    m.quad([-.5,.76,.5],[.5,.76,.5],[.5,.93,0],[-.5,.93,0],PRINT,v=>[v[0]+.5,v[1]]);m.quad([.5,.76,-.5],[-.5,.76,-.5],[-.5,.93,0],[.5,.93,0],tint(.9))
    for(const s of [-.5,.5])m.tri([s,.76,.5],[s,.76,-.5],[s,.93,0],tint(.75));m.box(-.5,.5,.92,1,-.04,.04,PALE,PALE)},
- clam:m=>{m.chamfer(-.5,.5,0,1,-.5,0,.09,.09,.12,PRINT,METAL,METAL);m.slab(oct(0,.6,.3,.24),0,.5,PALE,METAL,null);m.gem(0,.6,.5,.14,.14,.12,tint(1))},
+ // a flat gift box: a raised rim round the picture and its black pull tab, nothing in front of the art
+ clam:m=>{m.chamfer(-.5,.5,0,1,-.5,.2,.035,.028,.08);for(const [x0,x1,y0,y1] of [[-.235,.23,.372,.392],[-.235,.23,.91,.93],[-.235,-.215,.392,.91],[.21,.23,.392,.91]])m.box(x0,x1,y0,y1,.2,.44,METAL,METAL,METAL,METAL,null)
+  m.box(.135,.21,.65,.693,.2,.5,INK,INK,INK,INK,null)},
  garment:m=>{
    const o=[[-.2,.84],[0,.79],[.2,.84],[.5,.66],[.4,.5],[.31,.57],[.35,.02],[-.35,.02],[-.31,.57],[-.4,.5],[-.5,.66]]
    // outline is concave: front and back are built from a centre fan
@@ -190,5 +192,5 @@ export const FIGURED=new Set(['window','blister','plush'])
 BUILD.brick=m=>m.box(-.5,.5,0,1,-.5,.5,PRINT,tint(.82),tint(1.04),null,null)
 export const ROUND=new Set(['tube','jar','bottle','can','drum','hex','capsule','bucket'])
 export const STACKS=new Set(['carton','tin','can','gamebox'])
-export const HANGS=new Set(['blister','card','headerbag','clam'])
+export const HANGS=new Set(['blister','card','headerbag'])
 export function packGeometry(name){const m=maker(),[base,v]=name.split('~');BUILD[base](m,v===undefined?0:isNaN(+v)?v:+v);return m.done()}

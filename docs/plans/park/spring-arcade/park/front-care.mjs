@@ -77,14 +77,14 @@ function pond(b){
    for(let i=0;i<5;i++){const u=-1.15+i*.57,y=4.72+.1*sin(u*4.2)+.05*sin(u*9);b.cyl(.23,.025,u,y,-.13,{c:i%2?'#3fa86a':'#5cc07a',n:11});if(i%2===0)for(let k=0;k<7;k++){const a=k*tau/7;b.slab([[-.045,0],[0,.19],[.045,0]],.015,u+.05*cos(a),y+.03,-.13+.05*sin(a),{c:LILY[(i/2+k%2)%3],ry:a,rx:-.5})}if(i%2===0)b.ball(.05,u,y+.08,-.13,{c:WARM,glow:true,detail:1})
      const h=[.5,.8,.62,.9,.55][i];b.bar([[u,3.82,-.05],[u+.05,3.82-h*.5,-.05],[u-.02,3.82-h*.6,-.05]],.01,{c:'#3fa86a',n:4,seg:6});if(i!==1&&i!==3)b.ball(.055,u-.02,3.8-h*.66,-.05,{c:LILY[i%3],glow:true,gem:true,s:[1,1.4,1]})}
  })
- b.at(26.72,Y,9.62,-PI/2,()=>{   // the back of the first cubicle, z 8.4 to 10.6
+ b.at(26.72,Y,9.54,-PI/2,()=>{   // the back of the first cubicle, z 8.6 to 10.48
    b.box(2.0,2.16,.05,0,1.12,.0,{c:'#14506a'});b.box(2.06,.07,.1,0,2.2,-.02,{c:GOLD,bevel:.02});b.box(2.06,.12,.09,0,.06,-.02,{c:INK})
    for(let r=0;r<5;r++)for(let i=0;i<8;i++){const x=-.875+i*.25+(r%2?.125:0);if(x>.95)continue;b.cyl(.135,.03,x,.24+r*.17,-.035-.004*(5-r),{c:[JADE,'#2a9d8c','#1b6f86'][(r*3+i)%3],n:9,rx:PI/2})}
    for(let i=0;i<6;i++){const x=-.8+i*.31,h=[.75,.5,.9,.62,.82,.45][i];b.bar([[x,1.0,-.05],[x+.06,1.0+h*.5,-.07],[x-.02,1.0+h,-.06]],.014,{c:'#5cc07a',n:5,seg:8});b.lathe([[.01,-.09],[.04,-.05],[.045,.05],[.015,.1]],x-.02,1.03+h,-.06,{c:i%2?'#ffc08a':'#ff8fb0',n:7,glow:i%2===1})}
    for(let i=0;i<9;i++)b.ball(.022+.014*(i%3),-.75+.19*i,1.35+.09*((i*5)%7),-.06,{c:'#c8fff4',glow:true,gem:true})
    // a budling peeps over the tiles: a closed bud with one eye and a collar of petals
    b.at(.42,1.06,-.08,0,()=>{for(let i=0;i<7;i++){const a=-1.5+i*.5;b.slab([[0,0],[.06,.1],[0,.23],[-.06,.1]],.02,.05*sin(a),.0,.02,{c:LILY[i%3],rz:-a})}b.lathe([[.05,-.04],[.13,.03],[.15,.12],[.1,.24],[.03,.34],[0,.4]],0,0,0,{c:['#ffb45a','#ffe08a'],n:9,s:[1,1,.7]});b.cyl(.062,.02,0,.13,-.1,{c:CREAM,n:14,rx:PI/2});b.cyl(.03,.02,.008,.13,-.113,{c:INK,n:10,rx:PI/2});b.bar([[0,.38,0],[.05,.47,-.02],[.12,.46,-.03]],.012,{c:'#5cc07a',n:4});b.ball(.03,.13,.455,-.03,{c:'#c8fff4',glow:true,gem:true})})
- })
+ },[.91,1,1])
 }
 export function frontCare(){
  hero('Care court · way to the Pond','props0',pond)

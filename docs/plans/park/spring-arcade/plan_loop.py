@@ -91,7 +91,8 @@ def lay():
     open_=guest('1')
     def take(name,shape,**k):
         nonlocal open_
-        g=open_.intersection(shape);open_=open_.difference(shape);land(name,'1',g,**k)
+        g=open_.intersection(shape);open_=open_.difference(shape);k.setdefault('lid',g)
+        land(name,'1',g.difference(box(-31.8,13,-28.6,16)),**k)      # the freight cabin lays its own crew plate
     take('tide',Point(0,28).buffer(16.4,quad_segs=16),ceil=11.64,drop=.7)
     take('collect',box(-15,80,15,90))
     take('collect',box(-19.1,56,19,80),ceil=9.98,drop=.55)
@@ -154,7 +155,7 @@ def small_():
     # Collectors' Quarter
     for x in (-12,12):p('bin',Q,x,84.5,N)
     p('map',Q,4.4,83.3,N);p('clock',Q,-13,83,N);p('bench',Q,-10.7,82.6,N);p('bench',Q,1.3,82.6,N);p('bench',Q,9.6,84.6,N);p('planter',Q,-13,86.6,N);p('planter',Q,13,86.6,N)
-    p('safety',Q,3.6,78.95,N);p('bench',Q,1,79.1,N);p('bin1',Q,2.6,79,N)
+    p('aed',Q,3.6,78.95,N);p('bench',Q,1,79.1,N);p('bin1',Q,2.6,79,N)
     p('tree',Q,-1,56.4);p('perch',Q,.7,56.4,E_);p('perch',Q,-2.7,56.4,W_);p('perch',Q,-1,54.7,S_);p('perch',Q,-1,58.1,N)
     p('bin',Q,-6.1,53.2,E_);p('clock',Q,-4.3,52.5,N);p('map',Q,0,52.65,N)
     p('water',Q,2.6,52.7,N)
@@ -189,7 +190,7 @@ def small_():
     p('bench',G,38.9,12.4,W_);p('bin1',G,38.9,10.6,W_);p('tree',G,28.1,21.9);p('planter',G,38.9,23,W_)
     p('bin',G,25.5,32.4,W_);p('map',G,20.2,32.2,N);p('clock',G,18.6,41.6);p('tree',G,17.4,33.6);p('lamp',G,24.9,34.4);p('bin1',G,17.4,23.6);p('lamp',G,24.9,37)
     p('water',G,24.9,40.6,W_);p('bin',G,24.6,43.6,S_)
-    p('cartbay',G,39.05,38.6,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35.2,W_);p('perch',G,16.8,36);p('perch',G,16.8,37.6);p('safety',G,25.4,38.8,W_)
+    p('cartbay',G,39.05,38.6,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35.2,W_);p('perch',G,16.8,36);p('perch',G,16.8,37.6);
     p('bench',G,38.9,31.2,W_)
     p('fig_wander_stage',G,38.75,15.3,W_)                      # puppet stage beside the south-east stair
     # figures with floor of their own
@@ -200,7 +201,7 @@ def small_():
     q('costumerail',33.4,43.9,N);q('sofa_crew',30.6,50.9,S_);[put('pendant','crew','1',x,z,0,y=4.4) for x,z in ((28.4,45.6),(32.4,45.6),(28.4,49.6),(32.4,49.6))]
     p('bin',G,33.4,53,N)
     p('bench',G,29,55.1,S_);p('bench',G,36,55.1,S_);p('lamp',G,32.4,55.2);p('map',G,37.4,52.9)
-    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('safety',M,-23.9,24.35,S_);p('water',G,24.6,29.6,E_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,25.9,13.2)
+    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('water',G,24.6,29.6,E_);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,25.9,13.2)
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='1',x=x,y=y,z=z,ang=ang,text=text,**k))
     s('shop','market',-24,4.15,12.75,N,'Sky Canteen')

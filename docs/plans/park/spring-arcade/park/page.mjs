@@ -47,6 +47,8 @@ function heart(P){
 export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,prizes}){
  const signs=emblems(painter,LANDS) // the park's own pictograms and crests, for the map
  const P=ctx.P?.rooms?ctx.P:ctx.D,D=ctx.D,query=new URLSearchParams(location.search)
+ // ?guest shows the page as a visitor would have it. Jumps, cutaways and studio looks are for design review (the guide's “Guest trip”).
+ const GUEST=query.has('guest');document.body.classList.toggle('guest',GUEST)
  const lands=(P.lands||[]).filter(l=>LANDS[l.land]&&l.outline?.length>2)
  const rooms=Object.entries(P.rooms||D.rooms).map(([id,r])=>({id,...r,level:String(r.level)}))
  const Y=P.levels||D.levels
@@ -435,7 +437,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    if(kind==='room')goRoom(rooms.find(r=>r.id===id));else if(kind==='land')goLand(id,tab);else goStop(id)
  }
  // A name on the map offers the way there first, and the jump second.
- const choice=el('div',{class:'choice',hidden:''},'<b></b><button data-way class="first">Show the way</button><button data-jump>Jump there</button>')
+ const choice=el('div',{class:'choice',hidden:''},'<b></b><button data-way class="first">Show the way</button>'+(GUEST?'':'<button data-jump>Jump there</button>'))
  sheet.after(choice)
  let chosen=null
  function travel(act){
@@ -444,7 +446,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    chosen={act,goal:found};choice.hidden=false
    const name=sheet.querySelector(`[data-go="${act}"]`)?.getAttribute('aria-label')||found?.name||''
    choice.firstChild.textContent=name;if(found)found.name=name.replace(/^./,c=>c.toUpperCase())
-   choice.querySelector('[data-way]').hidden=!found;choice.querySelector(found?'[data-way]':'[data-jump]').focus()
+   choice.querySelector('[data-way]').hidden=!found;choice.querySelector(found?'[data-way]':'[data-jump]')?.focus()
  }
  choice.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return

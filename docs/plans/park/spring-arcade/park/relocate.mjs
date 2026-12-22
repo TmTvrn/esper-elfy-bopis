@@ -22,12 +22,15 @@ const PAD=.6, CORE=.3
 const inset=([x,z,w,d],u,v)=>Math.min(u-x,x+w-u,v-z,z+d-v)
 export const levelOf=name=>/([012BG])$/.exec(name)?.[1]
 let table=[], byId={}, still=true
-export const report={moved:0,dropped:0,loose:new Map(),split:0}
+export const report={moved:0,dropped:0,loose:new Map(),split:0,left:new Map()}
+// Things inside a cluster's box, but so near its edge that the room round it kept them: [count, x0, z0, x1, z1, y0, y1, sources].
+const left=(r,e)=>{const v=report.left.get(r.id)||[0,1/0,1/0,-1/0,-1/0,1/0,-1/0,{}];v[0]++;v[1]=Math.min(v[1],e.x);v[2]=Math.min(v[2],e.z);v[3]=Math.max(v[3],e.x);v[4]=Math.max(v[4],e.z);v[5]=Math.min(v[5],e.y);v[6]=Math.max(v[6],e.y);const k=e.src||e.o?.name||'mesh part';v[7][k]=(v[7][k]||0)+1;report.left.set(r.id,v)}
 export function setRegions(list){
+ ctx.moved=report
  table=list.map(region);floors.clear(); byId=Object.fromEntries(table.map(r=>[r.id,r])); still=table.every(r=>r.still)
 }
 export const regionById=id=>byId[id]
-// Which regions could own a point: the one it stands well inside, or every one within 0.6 m of it.
+// Which regions could own a point: the cluster or room it stands well inside, or every one within 0.6 m of it.
 // (this is asked for every triangle of a split mesh, so each floor's regions are picked out once)
 const floors=new Map()
 function claims(l,x,y,z){
@@ -38,8 +41,8 @@ function claims(l,x,y,z){
    const t=inset(r.b,x,z)
    if(t<-PAD)continue
    near.push([r,t])
-   // Clusters may lie inside rooms; the smaller box wins.
-   if(t>=CORE&&(!core||r.b[2]*r.b[3]<core.b[2]*core.b[3]))core=r
+   // Clusters may lie inside rooms; the smaller box wins, and a cluster owns everything in its box, right up to the edge.
+   if(t>=(r.cluster?0:CORE)&&(!core||r.b[2]*r.b[3]<core.b[2]*core.b[3]))core=r
  }
  return {core,near}
 }
@@ -54,7 +57,7 @@ export function assign(elements){
      continue
    }
    const {core,near}=claims(e.l,e.x,e.y,e.z)
-   if(core)e.r=core
+   if(core){e.r=core;for(const [r,t] of near)if(r.cluster&&t>=0&&r.key!==core.key&&r.b[2]*r.b[3]<core.b[2]*core.b[3])left(r,e)}
    else if(!near.length)e.r=null
    else if(near.every(([r])=>r.key===near[0][0].key))e.r=near[0][0]
    else{e.near=near;open.push(e)}

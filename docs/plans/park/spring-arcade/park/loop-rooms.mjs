@@ -13,9 +13,9 @@ function portholes(){
  const R=.92,Y=2.05,p=[],u=[],e=[],s=[]
  hero('Goo Sluice · portholes','props1',b=>{for(const [x,z,a] of HOLES)b.at(x,TOP+Y,z,a,()=>{
   b.slab(poly(8,1.24,PI/8),.12,0,0,.0,{c:['#5d463d','#9a5634']});b.ring(1.0,.1,0,0,-.1,{c:BR,n:16,m:4});b.ring(.88,.035,0,0,-.17,{c:BR2,n:16,m:3})
-  for(let i=0;i<8;i++){const t=PI/8+i*PI/4;b.box(.09,.09,.07,1.08*cos(t),1.08*sin(t),-.12,{c:'#ffce7a',rz:t})}
+  for(let i=0;i<8;i++){const t=PI/8+i*PI/4;b.box(.09,.09,.07,1.08*cos(t),1.08*sin(t),-.12,{c:'#ffce7a',rz:t,bevel:0})}
   // hinge, latch and a gauge that shows how full the drum is
-  b.box(.16,.3,.12,-1.12,0,-.1,{c:BR2,bevel:.03});b.bar([[1.02,-.16,-.18],[1.2,.05,-.24],[1.02,.22,-.18]],.035,{c:BR,n:5})
+  b.box(.16,.3,.12,-1.12,0,-.1,{c:BR2,bevel:0});b.bar([[1.02,-.16,-.18],[1.2,.05,-.24],[1.02,.22,-.18]],.035,{c:BR,n:5})
   b.at(.92,-1.0,-.08,0,()=>{b.cyl(.17,.08,0,0,0,{c:BR,n:12,rx:PI/2});b.cyl(.135,.02,0,0,-.05,{c:CREAM,glow:true,n:12,rx:PI/2});b.box(.02,.11,.01,.03,.03,-.066,{c:'#c22a5c',rz:-.6})})
   b.bar([[-.95,-.8,-.05],[-1.0,-1.3,-.12],[-.75,-1.55,-.08]],.05,{c:'#9a5634',n:6});b.lathe([[.01,-.12],[.05,-.03],[.0,.06]],-.75,-1.68,-.08,{n:6,c:GOO,glow:true})
   b.cyl(.86,.012,0,0,-.17,{c:'#9fe86a',glass:true,n:16,rx:PI/2})

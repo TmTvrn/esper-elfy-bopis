@@ -119,6 +119,7 @@ The parts every land uses.
 | [north-lean.mjs](north-lean.mjs) | The northern builds, drawn with fewer triangles where nobody can tell from three metres: thin rods get four sides, small blocks lose their cut edges, thin hoops three sides and beads eight faces. |
 | [north-relief.mjs](north-relief.mjs) | The last blank walls of the north: the freight yard by night above the Relay steps, the enamel line map in the lift passage, three lit boxes in the cliff of Crawler Canyon, and the marks that feet leave. |
 | [north-rooms.mjs](north-rooms.mjs) | Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by the freight lift, and the big wheel at the back of Cycles. |
+| [north-survey.mjs](north-survey.mjs) | The dig crew's survey of the sleeping machine in Understone, drawn life size on six dark boards across from the real one. |
 | [north-tumble.mjs](north-tumble.mjs) | Tumble Yard: padded floor of big stitched cells, low walls, the keystone arch and its keeper. |
 | [north-turn.mjs](north-turn.mjs) | What the northern lands do when the wave from the spring passes them: one act each, 8 to 14 seconds, then back to work. |
 | [north-under.mjs](north-under.mjs) | Understone: a giant mech asleep along the back wall. |
@@ -142,6 +143,7 @@ The parts every land uses.
 | [loop-kitchen.mjs](loop-kitchen.mjs) | The Open Oven: the Canteen bakes behind a big street window on the Canopy Market. |
 | [loop-lived.mjs](loop-lived.mjs) | Signs of use on the Loop: floors worn where people turn and queue, things left behind, a mender's bench, a lost-property rail, drawings pinned up by children, a height post with its marks, and a coat on a theatre seat. |
 | [loop-memory.mjs](loop-memory.mjs) | What the show remembers, on the three bare walls backstage of Grin: a hundred nights of bills pasted over each other at the street end, the cast's height chart opposite the costumes, and the back of the great moon flat at the north end. |
+| [loop-movement.mjs](loop-movement.mjs) | The Glass Movement: the inside of the garden's own clock behind an arched window, on the end wall beside the northwest stairs. |
 | [loop-one.mjs](loop-one.mjs) | The Loop's own way of drawing: everything still is gathered by quarter, everything that moves shares one mesh per material, and the acts on the hour read their time here. |
 | [loop-parade.mjs](loop-parade.mjs) | Cast Parade: the cast marches behind the long south window, stage by stage, toward a sun that never sets. |
 | [loop-puppets.mjs](loop-puppets.mjs) | The puppet stage by the south-east stair plays The Moon Who Lost Her Hat, a one-minute show for three puppets of our own: Lady Crescent, Bramble (all eyes and tufts) and the Gulp, who has the hat. |

@@ -28,3 +28,29 @@ export function clearWays(rows,groups){
  }
  return out
 }
+
+/** Old floor paint and mats often share one height, so they fight and flicker as you walk. The depth picture is too coarse
+ *  for a lift of a few millimetres, so on the crew's side and in the High Orchard the larger piece is cut away under the smaller one instead. */
+const LEVELS=[0,6]
+export function unstack(rows,groups){
+ const a=Math.abs,plates=[]
+ rows.forEach((r,n)=>{if(!r.g||r.kind!=='box'||r.lit)return
+  const e=r.m.elements;if(a(e[1])+a(e[4])+a(e[6])+a(e[9])>1e-4||a(e[8])>1e-4||a(e[2])>1e-4||a(e[5])>.13)return
+  const w=a(e[0]),d=a(e[10]),x=e[12],z=-e[14],top=e[13]+(groups[r.g]?.position.y||0)+a(e[5])/2
+  if(w<.09||d<.09||w*d<.05||!(x<-40&&x>-71&&z>-1&&z<91&&LEVELS.some(l=>top>l+.03&&top<l+.2)||x>14&&x<36&&z>35.5&&z<52&&top>12.03&&top<12.8))return
+  plates.push({r,n,top,b:[x-w/2,x+w/2,z-d/2,z+d/2],s:w*d})})
+ plates.sort((p,q)=>q.s-p.s||p.n-q.n)
+ let cuts=0
+ plates.forEach((p,i)=>{let parts=[p.b],hit=false
+  for(const q of plates.slice(i+1)){if(a(p.top-q.top)>.0035||p.r.c.equals(q.r.c))continue
+   const [u0,u1,v0,v1]=q.b,next=[]
+   for(const o of parts){const [x0,x1,z0,z1]=o,X0=Math.max(x0,u0),X1=Math.min(x1,u1),Z0=Math.max(z0,v0),Z1=Math.min(z1,v1)
+    if(X1-X0<.02||Z1-Z0<.02){next.push(o);continue}
+    hit=true;if(X0-x0>.005)next.push([x0,X0,z0,z1]);if(x1-X1>.005)next.push([X1,x1,z0,z1]);if(Z0-z0>.005)next.push([X0,X1,z0,Z0]);if(z1-Z1>.005)next.push([X0,X1,Z1,z1])}
+   parts=next}
+  if(!hit)return
+  cuts++;const base=p.r.m
+  if(!parts.length){p.r.g=null;return}
+  parts.forEach(([x0,x1,z0,z1],k)=>{const m=base.clone(),e=m.elements;e[0]=Math.sign(e[0])*(x1-x0);e[10]=Math.sign(e[10])*(z1-z0);e[12]=(x0+x1)/2;e[14]=-(z0+z1)/2;if(k)rows.push({...p.r,m});else p.r.m=m})})
+ return cuts
+}

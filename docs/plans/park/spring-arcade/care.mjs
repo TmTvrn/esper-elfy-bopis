@@ -234,7 +234,8 @@ export function pondCeiling(x,y,z,l,reed){
    box(X+.19+(i+.5)*dx,y+.081,Z+.19+(j+.5)*dz,dx-.010,.006,dz-.010,
        ['#a8dbcb','#b8e5d5','#b0ded0','#a4d8c9'][(i+3*j+i*j)%4])
  // Keep the latches proud of the door skin and the threshold clear.
- for(const {k,b:[a,b,w,d],l:level} of D.items){
+ for(const {k,b:[a,b,w,d0],l:level} of D.items){
+   const d=ctx.P.streets&&k==='stall'&&level==='0'&&a===26.8&&b===8.2?2.28:d0   // as in fittings.mjs
    if(level!==l||k!=='stall'||a<X||a>=X+W||b<Z||b>=Z+H)continue
    const u=a+w/2,v=b+d
    // Crisp sage-mint stall door leaf with inset bevel panel & dark-teal bottom rail.

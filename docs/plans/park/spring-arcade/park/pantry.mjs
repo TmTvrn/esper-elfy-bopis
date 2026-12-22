@@ -166,6 +166,25 @@ function reserved(ctx){
     else card('1',{x:x+f.x,y:y+f.y+.3,z:z+f.d+.006,ang:Math.PI,w:f.w*.86,h:.1},lines,'#fff1c9')
   }
 }
+// The Sugar Comets stand (art-candy.mjs, old plan: it follows its room): its comets lie too deep to be seen from above, so
+// display copies of its Pantry Row neighbours stand along the front edge of its three boards.
+function comets(ctx,out){
+  const x=-25.95, z=16.25, y=ctx.D.levels['1']+.08
+  // [board top, tallest, how far in from the unit's middle the front stands, the line]
+  const rows=[[.3,.14,.297,['mints','mints','stars','mints','mints']],[.585,.19,.265,['cookies','wedges','cookies','rings']],[.855,.16,.265,['moons','mints','solar','mints','petals']]]
+  rows.forEach(([deck,tall,front,line],r)=>{
+    let u=-.43
+    line.forEach((key,i)=>{
+      const p=P[key];if(!p)return
+      const s=Math.min(1,tall/(p.h/1000),(r?.19:.14)/(p.w/1000)), w=p.w/1000*s, h=p.h/1000*s, d=Math.min(p.d/1000*s,r?.12:.075)
+      for(let n=0;n<2&&u+w<=.44;n++){
+        out.push({level:'1',run:'PR/comets',product:key,id:`comets:${r}:${i}:${n}`,x:x+u+w/2,y:y+deck,z:z+front-d/2,ang:Math.PI,w,h,d,display:true,plan:false})
+        u+=w+.012
+      }
+      u+=.02
+    })
+  })
+}
 export function drawFixtures(ctx,shelfPacks,places){
   const was=[ctx.plan,ctx.own], out=[]
   ctx.plan=true;ctx.own=null;ctx.group('fit1')
@@ -177,7 +196,7 @@ export function drawFixtures(ctx,shelfPacks,places){
   }
   // the north end of the pantry gondola faces the market
   endcap(ctx,{tag:'PR/W',p:'PR',l:'1',b:[-28.81,19.2,.92,3.2]},1,out)
-  ctx.plan=false;reserved(ctx)
+  ctx.plan=false;reserved(ctx);comets(ctx,out)
   shelfPacks(out)
   ;[ctx.plan,ctx.own]=was
 }

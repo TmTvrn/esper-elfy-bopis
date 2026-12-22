@@ -48,9 +48,9 @@ function freight(b){
  })
 }
 
-// ---------- The line map: one line through every land, four floors deep. ----------
+// ---------- The line map: one line through every land, from the Attic down to the lake. ----------
 const MAP={x:12.58,z:79.55,y:2.42}
-const ROWS=[[LEVELS[2],2,'#b79af0',['Orchard Trail','Paper Lane','Cloud Garden']],[LEVELS[1],1,'#ff7a5a',['Collectors’ Quarter','The Midway','Clockwork Garden','Canopy Market']],[LEVELS[0],0,'#3ad0c4',['The Diggings','The Switchyard','Tide Court','Pipe Row','Star Post']],[LEVELS.B,-1,'#f0b02e',['Underway','Crew campus']]]
+const ROWS=[[LEVELS[2],2,'#b79af0',['Orchard Trail','Paper Lane','Cloud Garden']],[LEVELS[1],1,'#ff7a5a',['Collectors’ Quarter','The Midway','Clockwork Garden','Canopy Market']],[LEVELS[0],0,'#3ad0c4',['The Diggings','The Switchyard','Tide Court','Pipe Row','Star Post']],['Outside',-1,'#f0b02e',['Lake shore','Great Wheel']]] // guests read this map: no crew floors on it
 const stopU=(r,i)=>{const n=ROWS[r][3].length;return n===5?-2.45+i*1.3:n===4?-1.95+i*1.42:n===3?-1.4+i*1.6:-.7+i*1.7},stopY=r=>.98-r*.66
 function linemap(b){
  b.at(MAP.x,MAP.y,MAP.z,PI/2,()=>{

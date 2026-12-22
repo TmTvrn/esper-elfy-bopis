@@ -505,7 +505,7 @@ export function brightBypass(){
      plasterWall(px-.137,px+.137,1.6685,3.0315,59.74,[.91,.89,.87],[.99,.98,.97])
    }
    // Foreground Slab G plaster fascia band (3 mm in front of stone fascia, 6 mm behind 16 gold stars).
-   plasterWall(2.005,9.995,1.199,1.458,55.988,[.91,.89,.86],[1,.99,.97])
+   plasterWall(2.005,9.995,1.199,1.458,55.988,[.36,.15,.3],[.46,.2,.36])
    // Slab G underside plaster soffit overhanging the M12 undercroft dado wing bays (normal -Y).
    plasterSoffit(2.02,9.99,56.01,59.904,1.132,[.90,.88,.85],[.82,.80,.78])
    // Undercroft dado plaster backing & framing stiles behind the 6 M12 dado wing bays.
@@ -643,6 +643,13 @@ export function brightBypass(){
  for(let i=1;i<6;i++){
    const x=2.02+i*1.32-.01
    quad([x,.15,59.898],[x+.02,.15,59.898],[x+.02,1.14,59.898],[x,1.14,59.898],'#bda089','#bda089','#caa98f','#caa98f')
+ }
+ // The landing before the Grin wears the hall's plum star carpet: a dark ground, a brass edge and two sizes of gold stars.
+ {
+  const y=1.53,deep='#35102f',lit='#4c1742',flat=(x,z,r,c)=>{for(let k=0;k<8;k++){const q=n=>{const R=n%2?r*.36:r;return [x+R*cos(n*pi/4),y+.004,z+R*sin(n*pi/4)]};tri([x,y+.004,z],q(k),q(k+1),c,c,c);tri([x,y+.004,z],q(k+1),q(k),c,c,c)}}
+  for(let i=0;i<8;i++)for(let j=0;j<4;j++)paving(2+i,3+i,56+j*.985,56+(j+1)*.985,y,(i+j)%2?deep:lit,(i+j)%2?'#3e1337':'#551b49')
+  for(const [z,w] of [[56.1,.07],[59.62,.07]])paving(2.1,9.9,z,z+w,y+.003,'#a8762c','#c08a36')
+  for(let i=0;i<13;i++)for(let j=0;j<5;j++)flat(2.55+i*.58+(j%2)*.29,56.55+j*.68,(i*3+j*5)%4?.07:.15,(i+j)%3?'#c08a36':'#d9a7bd')
  }
  // Warm underside soffit beneath overhanging Slab G so no raw grey underside shows.
  quad([2.02,1.135,56.01],[10,1.135,56.01],[10,1.135,59.92],[2.02,1.135,59.92],'#cbb095','#cbb095',stone,stone)

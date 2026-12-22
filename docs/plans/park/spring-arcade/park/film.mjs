@@ -38,7 +38,7 @@ const SHOTS=[
  ['crew','Behind the wall','Every pickup order starts here.','0',[-44,1.7,27.8],[-46.6,1.7,28.1],[-62,1.7,30],[-62,1.7,30],74,4.5],
  ['crew','Stock control','Most of an order starts here. Every box has a place.','0',[-54.9,1.8,40.4],[-54.8,1.8,42.6],[-54.4,1.7,56],[-54.4,1.7,56],74,4.5],
  ['under','Under the floor','Tugs carry stock to every land, out of sight.','B',[-33,-2.9,10.5],[-28.4,-2.9,10.5],[30,-3.2,10.5],[30,-3.2,10.5],64,5],
- ['crew','The dock','Lorries on one side, air freight on the other.','all',[-96,8,54],[-91.5,6.6,56.4],[-72,1.5,73],[-72,1.8,73],62,4.5,{hour:17.9}],
+ ['crew','The dock','Trucks on one side, air freight on the other.','all',[-96,8,54],[-91.5,6.6,56.4],[-72,1.5,73],[-72,1.8,73],62,4.5,{hour:17.9}],
  ['crew','Drive up','An order goes out to the car.','all',[-86,2.2,-3],[-84.6,2.1,0],[-79,1.4,20],[-79,1.4,20],70,4.5],
  ['clock','The Lantern March','Once round the ring, every second hour.','1',[15.5,7.65,45.5],[14.4,7.65,45.2],[9,7.1,39.5],[8,7.1,40.4],60,6.5,{hour:19.3,act:p=>p.march(62)}],
  ['tide','The Turn of the Tide','On the hour the spring rises and its light runs through every land.','0',[-1.4,1.7,10.3],[-2.6,1.9,11.7],[0,4.4,28],[0,5.6,28],80,9,{hour:22,act:p=>{p.march(false);p.turn(1.4)}}],

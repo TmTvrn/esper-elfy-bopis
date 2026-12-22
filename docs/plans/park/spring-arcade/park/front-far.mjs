@@ -71,6 +71,18 @@ function family(b){
  b.at(35.2,Y,5.25,-PI/2,()=>{b.box(1.9,.05,.26,0,1.62,-.13,{c:SM,bevel:.012});for(const x of [-.8,.8])b.box(.04,.2,.2,x,1.52,-.1,{c:L.wood});for(let i=0;i<4;i++)b.box(.26,.06,.2,-.7+.02*(i%2),1.68+.062*i,-.13,{c:['#fff6e0','#ffc4d8','#a8e6d8'][i%3],bevel:.015});for(let i=0;i<3;i++)b.lathe([[.06,0],[.065,.16],[.04,.2],[.04,.24]],-.2+i*.17,1.645,-.13,{c:[L.leaf,L.cloth,'#ffcf3a'][i],n:9});b.box(.4,.22,.2,.6,1.755,-.13,{c:'#e6c39a',bevel:.02})})
 }
 // Pictures that need no words: someone in a chair with a little one, and a little one lying on a mat.
+// What happens every hour: the spring stands up in a crown of water, and a clock that shows a full hour.
+function showBoard(b){
+ const [M1,M2]=LANDS.star.metal
+ b.at(-10.9,Y,11.62,PI,()=>{
+   for(const s of [-1,1]){b.box(.06,1.98,.08,s*.43,.99,0,{c:[M2,M1],bevel:.015});b.box(.1,.06,.34,s*.43,.03,0,{c:'#1b1633',bevel:.015})}
+   b.box(.84,1.3,.05,0,1.34,0,{c:['#0d4a54','#157a80'],bevel:.01});b.box(.8,.78,.02,0,1.34,-.035,{c:'#241a4e'})
+   for(const y of [.68,2.0])b.box(.94,.05,.12,0,y,0,{c:M1,bevel:.015})
+   for(let i=0;i<7;i++){const x=-.24+i*.08,h=.2+.16*(1-Math.abs(i-3)/3);b.bar([[x*.7,1.14,-.05],[x,1.14+h*.7,-.055],[x*1.25,1.14+h,-.05]],.017,{c:i%2?'#5cf0e4':'#d8fff8',n:5,glow:true});b.ball(.026,x*1.3,1.16+h,-.055,{c:'#d8fff8',glow:true,detail:0})}
+   for(const [k,c] of [[0,'#157a80'],[1,'#2fb6bf'],[2,'#5cf0e4']])b.bar([[-.36,1.1-k*.055,-.05],[-.18,1.135-k*.055,-.05],[0,1.1-k*.055,-.05],[.18,1.135-k*.055,-.05],[.36,1.1-k*.055,-.05]],.014,{c,n:5})
+   b.cyl(.19,.08,0,2.2,0,{c:M1,n:16,rx:PI/2});b.cyl(.155,.09,0,2.2,0,{c:'#fff2d4',n:16,rx:PI/2});b.box(.02,.12,.012,0,2.25,-.052,{c:'#1b1633'});b.box(.02,.08,.012,.025,2.17,-.054,{c:'#ff5c8a',rz:.6});b.ball(.018,0,2.2,-.056,{c:'#1b1633',detail:0})
+ })
+}
 function pictures(b,kind){
  b.cyl(.2,.03,0,0,-.02,{c:'#54305e',rx:PI/2,n:22});b.ring(.2,.018,0,0,-.035,{c:SM,n:22,m:5});const q={c:CREAM,glow:true}
  if(kind==='sit'){b.ball(.042,-.02,.085,-.045,{...q,detail:1,s:[1,1,.4]});b.slab([[-.07,.035],[.02,.035],[.045,-.05],[-.07,-.05]],.012,0,0,-.045,q);b.box(.13,.03,.012,.035,-.065,-.045,q);b.box(.03,.07,.012,.09,-.1,-.045,q);b.box(.025,.17,.012,-.105,-.02,-.045,{c:'#ff9fc4',glow:true});b.box(.2,.022,.012,-.01,-.1,-.045,{c:'#ff9fc4',glow:true});b.ball(.026,.055,-.005,-.055,{c:'#8ff5d8',glow:true,detail:1,s:[1,1,.4]})}
@@ -90,6 +102,8 @@ export function frontFar(){
  hero('Pipe Row · great gauge','props0',tall);hero('Pipe Row · dial over the wheel','props0',over);needles()
  hero('Pond · family room','props0',family);hero('Care · picture signs','props0',marks)
  ctx.group('props0');const {sign}=ctx
+ hero('Star Post · show board','props0',showBoard)
+ sign('ON THE HOUR',-10.9,Y+.86,11.725,.72,.13,'#1b1633',PI,'#ffe39a');sign('TURN OF THE TIDE',-10.9,Y+1.82,11.725,.76,.13,'#1b1633',PI,'#9dfff0')
  sign('CLEAN WATER',-22.4,Y+2.72,31.62,.9,.17,'#12302e',PI,'#d8fff0')
  sign('RETURNS',9.28,Y+.6,7.99,.74,.2,'#0d4a54',PI,'#fff2d4');sign('STROLLERS AND CHAIRS',10.7,Y+.6,7.99,.98,.17,'#0d4a54',PI,'#fff2d4')
  sign('STROLLERS AND CHAIRS TO BORROW',21.74,Y+1.72,1.42,1.8,.2,'#0d4a54',-PI/2,'#ffe39a')

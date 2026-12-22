@@ -55,8 +55,18 @@ function kitchen(b){
  for(const x of [-1.15,1.15]){b.bar([[x,3.0,.5],[x,2.62,.5]],.01,{c:BR2,n:4});b.lathe([[.2,-.02],[.1,.14],[.03,.18]],x,2.45,.5,{n:10,c:[TEAL,MINT]});b.cyl(.17,.02,x,2.44,.5,{c:CREAM,glow:true,n:10})}
 }
 // ---- the dining floor's own signs of use, and its long view out: worn lanes between the tables
+// The wall by the kitchen half door: a tiled strip, a metal rail with the day's pans on hooks, and a shelf of loaves.
+function pans(b){
+ b.box(3.3,1.12,.04,0,1.2,.03,{c:[DEEP,WINE]});for(const y of [.62,1.78])b.box(3.38,.06,.08,0,y,0,{c:[BR2,BR]})
+ for(let i=0;i<11;i++)for(let j=0;j<3;j++)b.box(.26,.3,.02,-1.45+i*.29,.83+j*.34,.0,{c:(i+j)%3?((i+j)%3===1?TEAL:'#17635f'):MINT,bevel:0})
+ b.bar([[-1.55,1.68,-.12],[1.55,1.68,-.12]],.022,{c:BR,n:6});for(const x of [-1.5,0,1.5])b.bar([[x,1.68,0],[x,1.68,-.12]],.018,{c:BR2,n:4})
+ ;[[-1.2,.17,RED],[-.72,.2,BR],[-.18,.15,PINK],[.32,.21,PEACH],[.84,.16,BR],[1.26,.13,LIME]].forEach(([x,r,c],i)=>{
+  b.bar([[x,1.69,-.125],[x,1.42,-.1]],.018,{c:i%2?CREAM:BR2,n:4});b.cyl(r,.05,x,1.42-r,-.085,{c:[mix(c,'#2a1020',.35),c],n:12,rx:PI/2});b.cyl(r*.8,.01,x,1.42-r,-.116,{c:mix(c,'#fff0c0',.35),n:12,rx:PI/2})})
+ b.box(3.1,.04,.2,0,.72,-.09,{c:[BR2,WARM]});for(let i=0;i<7;i++)b.ball(.105,-1.3+i*.43,.79,-.09,{c:i%3?['#c98336','#f2c27a']:['#9c5526','#d99a58'],s:[1.25,.75,.85],detail:0})
+}
 const lunch=b=>b.at(1.02,.9,-.26,0,()=>{b.box(.62,.38,.03,0,0,0,{c:[BR2,BR]});b.bar([[0,-.1,.02],[0,-.2,.16]],.012,{c:BR2,n:4})})
 export function loopKitchen(){metal('market');
+ hero('Canteen · pans by the kitchen door','props1',b=>b.at(-15.55,TOP,.2,PI,()=>pans(b)))
  hero('Canteen · open oven','props1',b=>b.at(X,TOP,Z,PI,()=>{street(b);kitchen(b);lunch(b)}))
  // what is in the loaves, on a small slate on the sill; and the card that introduces all six, at a child's height under "Ask about ingredients"
  board({key:'loaves',level:'1',x:X-1.02,y:TOP+.9,z:Z+.275,ang:PI,p:{x:0,y:0,w:.56,h:.32,z:-.02},bg:'#2b1f3a',px:460,draw:(g,W,H,L)=>{L(g,'IN OUR LOAVES',W/2,H*.2,H*.2,W*.9,'#fff0d0','#2b1f3a','#2b1f3a');allergenRow(g,['gluten','milk','egg','sesame'],W*.07,H*.64,W*.092)}})

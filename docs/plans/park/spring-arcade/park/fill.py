@@ -177,7 +177,7 @@ GOREY='cryptid-department-evidence hazard-berry-charm-set parasite-picnic-pack-c
 MENU='melt-cloud ring-mint riot-house riot-cloud melt-berry ring-cobalt riot-fries riot-pop melt-vanilla ring-pearl riot-double riot-jelly riot-loaded riot-heart'
 COLLECT=LINEUP['L6']
 EXTRA={
- 'L1/W':[(100,2300,4950,250,GOREY),(1350,2300,4950,250,GOREY)],
+ 'L1/W':[(100,2250,4080,330,'cryptid-department-evidence hazard-berry-charm-set'),(1350,2250,4270,330,'rotten-cherry-arcade-mystery-pack cryptid-department-evidence hazard-berry-charm-set')],
  'L4/W':[(100,100,7900,180,MENU),(500,100,7900,180,MENU)],
  'L4/I':[(250,80,1620,170,MENU)],
  'L6/I':[(150,100,5900,300,COLLECT),(620,100,5900,300,COLLECT)]}
@@ -260,6 +260,82 @@ def jewels():
     for i,r in enumerate(rows[1::2]):
         k=boxes[i%4];w0,h0,d0=size(k);w,h=int(r['w_mm']),int(r['h_mm']);f=min(1,w/w0,h/h0)
         r.update(product_key=k,w_mm=int(w0*f),h_mm=int(h0*f),d_mm=max(30,int(d0*f)))
+
+# One more board of display copies where a wall showed a bare back. run: (deck mm, tallest mm, from mm, to mm, big)
+# big: a few larger pieces well apart, for a board above a guest's reach.
+UPPER={'S7/W':(1000,262,1000,7950,False),'G1/W':(1000,262,1680,3780,False),
+  'L5/W':(880,262,50,5950,False),'L6/W':(1660,330,250,8150,True)}
+def upper():
+    stock={r['id']:r for l in json.load(open(os.path.join(HERE,'../stock.json'))).values() for r in l}
+    for run,(deck,tall,lo,hi,big) in UPPER.items():
+        line=list(dict.fromkeys(r['product_key'] for r in FILL if r['kind']=='dup' and r['run']==run))
+        taken=sorted(((f['x']-f['w']/2)*1000,(f['x']+f['w']/2)*1000) for f in stock[run]['faces']
+                     if f['key'].split('/')[0] not in('atlas','brief') and f['y']*1000<deck+tall+30 and (f['y']+f['h'])*1000>deck+10)
+        free=[];x=lo
+        for a,b in taken:
+            if a-20>x:free.append((x,min(a-20,hi)))
+            x=max(x,b+20)
+        if hi>x:free.append((x,hi))
+        i=0
+        for a,b in free:
+            x=a+(0 if big else 30)
+            while x<b:
+                k=line[i%len(line)];w0,h0,d0=size(k)
+                s=min(1.0 if big else (1,.76,.9)[i%3],(1,.8,.92)[i%3]*tall/h0) if not big else (1,.8,.9)[i%3]*tall/h0
+                w,h,d=int(w0*s),int(h0*s),max(30,int(d0*s))
+                n=1 if big else min((3,2,3,1)[i%4],int((b-x+15)//(w+15)))
+                if n<1 or x+w>b:break
+                span=n*w+(n-1)*15
+                FILL.append(dict(run=run,deck_mm=deck,x_mm=int(x+span/2),product_key=k,facings=n,depth=1 if big else 2,w_mm=w,h_mm=h,d_mm=d,kind='dup'))
+                # honest gaps: a small step between lines, a wider one after every third
+                x+=span+((760,1050,880)[i%3] if big else (35,45,330)[i%3]);i+=1
+
+# The back of the lagoon gondola: its two upper boards, wherever nothing stands yet.
+def lagoon():
+    run='S7/I';length=4000
+    line=list(dict.fromkeys(r['product_key'] for r in FILL if r['kind']=='dup' and r['run']==run))
+    i=0
+    for deck,tall in ((800,290),(1150,300)):
+        x=60
+        taken=sorted((int(r['x_mm'])-(int(r['facings'])*(int(r['w_mm'])+15)-15)/2,int(r['x_mm'])+(int(r['facings'])*(int(r['w_mm'])+15)-15)/2)
+                     for r in FILL if r['kind']=='dup' and r['run']==run and int(r['deck_mm'])==deck)
+        for a,b in taken+[(length-40,length)]:
+            while x<a-30:
+                k=line[i%len(line)];w0,h0,d0=size(k);s=min(1,(1,.82,.9)[i%3]*tall/h0)
+                w,h,d=int(w0*s),int(h0*s),max(30,int(d0*s));n=min((3,2,3,1)[i%4],int((a-20-x+15)//(w+15)))
+                if n<1:break
+                span=n*w+(n-1)*15
+                FILL.append(dict(run=run,deck_mm=deck,x_mm=int(x+span/2),product_key=k,facings=n,depth=2,w_mm=w,h_mm=h,d_mm=d,kind='dup',side=2))
+                x+=span+(35,45,240)[i%3];i+=1
+            x=max(x,b+35)
+
+# The High Orchard island: deep cartons poked into the work round it, so both its sides are laid again with shallow ones.
+def orchard():
+    run='A4/I';length=6000
+    stock={r['id']:r for l in json.load(open(os.path.join(HERE,'../stock.json'))).values() for r in l}
+    line=list(dict.fromkeys(r['product_key'] for r in FILL if r['kind']=='dup' and r['run'] in(run,'A4/W')))
+    FILL[:]=[r for r in FILL if not(r['kind']=='dup' and r['run']==run)]
+    faces=[f for f in stock[run]['faces'] if f['key'].split('/')[0] not in('atlas','brief')]
+    i=0
+    for side in (1,2):
+        for di,deck in enumerate((100,450,800)):
+            # on the pick face the stock on sale stands through some boards and hangs low over others
+            here=[((f['x']-f['w']/2)*1000,(f['x']+f['w']/2)*1000,f['y']*1000) for f in faces] if side==1 else []
+            x=60
+            while x<length-60:
+                hit=next((b for a,b,y in sorted(here) if y<deck+40 and y>deck-260 and a-20<x<b+20),None)
+                if hit:x=hit+30;continue
+                k=line[(i+di*3)%len(line)];w0,h0,d0=size(k)
+                above=[y-deck-45 for a,b,y in here if deck+40<=y<deck+340 and a-240<x<b]
+                tall=min([(300,250,280)[i%3],*above]);s=min(1,tall/h0)
+                w,h,d=int(w0*s),int(h0*s),max(30,min(130,int(d0*s)))
+                stop=min([length-50,*[a-20 for a,b,y in here if y<deck+40 and y>deck-260 and a>x]])
+                n=min((3,2,3,2)[i%4],int((stop-x+15)//(w+15)))
+                if n<1:
+                    x=stop+25 if stop<length-60 else length;i+=1;continue
+                span=n*w+(n-1)*15
+                FILL.append(dict(run=run,deck_mm=deck,x_mm=int(x+span/2),product_key=k,facings=n,depth=2,w_mm=w,h_mm=h,d_mm=d,kind='dup',side=side))
+                x+=span+(30,40,140)[i%3];i+=1
 
 def turned(rgb,by):
     h,l,s=colorsys.rgb_to_hls(*[v/255 for v in rgb])
@@ -459,6 +535,9 @@ def main():
                 r['product_key']=line[(i+di*3)%len(line)]
     refill()
     jewels()
+    upper()
+    lagoon()
+    orchard()
     keys=sorted(set(PROD)|{r['product_key'] for r in FILL})
     assert len(keys)<=GRID*GRID
     atlas=Image.new('RGB',(4096,4096),(40,32,70))

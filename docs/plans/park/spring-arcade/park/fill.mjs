@@ -7,6 +7,7 @@ import * as T from 'three'
 import {ctx,V} from '../model.mjs'
 import DATA from './fill.json'
 import atlasUrl from './fill-atlas.webp?inline'
+import {allergenRow} from './allergens.mjs'
 import SKIP from './fill-skip.json'
 import {packGeometry,SHAPES,ROUND,STACKS,HANGS,FIGURED,FIGS,PALS} from './packs.mjs'
 import {assign} from './relocate.mjs'
@@ -89,7 +90,8 @@ export function dress(run){
   const ticket=(u,y,mirror,h)=>{const v=mirror?depth+.008:-.008
     part(u,y-.033,v,.082,.03,.004,'#fffaf0');part(u-.014,y-.033,v+(mirror?.003:-.003),.036,.012,.002,'#2a2346');part(u+.026,y-.033,v+(mirror?.003:-.003),.014,.014,.002,['#e3394f','#2c9c8c','#e8892b'][h%3])}
   const far=FAR.has(tag), sides=far?[true]:island?[false,true]:[false]
-  decks.forEach(y=>{for(const [a,b] of spans(y))for(const m of sides)plank(y,a,b,m)})
+  // the lagoon gondola's figures stand at the front only, so its back boards run the whole length
+  decks.forEach(y=>{for(const m of sides)for(const [a,b] of m&&tag==='S7/I'?[[.04,L-.04]]:spans(y))plank(y,a,b,m)})
   // faces that do not sit on a deck get their own short shelf
   for(const f of faces){
     if(/^(atlas|brief)\//.test(f.key)||fam==='peg'||fam==='rail')continue
@@ -102,7 +104,7 @@ export function dress(run){
   decks.forEach((y,i)=>{
     const last=i===decks.length-1, hi=last&&!backed?Math.min(top(y),y+.36):top(y)
     if(backed)for(const [a,b] of spans(y))panel(a,b,y-.002,hi,depth-(fam==='ledge'?.073:.043))
-    else if(island)for(const [a,b] of spans(y))for(const m of sides)panel(a,b,y-.002,hi,depth/2+(m?.004:-.004))
+    else if(island)for(const m of sides)for(const [a,b] of m&&tag==='S7/I'?[[.04,L-.04]]:spans(y))panel(a,b,y-.002,hi,depth/2+(m?.004:-.004))
     if(last&&backed)glowStrip(.05,L-.05,hi,.012)
   })
   if(tag==='L5/I'&&decks.includes(1.15))parade(run,1.15)
@@ -196,8 +198,29 @@ function clip(world){
     }
   })
 }
+// What is in the food, in the same small figures the burger board uses (park/allergens.mjs). Only where the product's own
+// name says so: a cookie, a cream, a milk, a mousse, toasted twists, a drizzle made with ghee. The rest carry no mark.
+const CONTAINS={cookies:['gluten','milk','egg'],'car-ghost':['milk','egg'],'night-petalfast-kiosk':['milk','egg'],
+  'car-milk-0':['milk'],'car-milk-1':['milk'],'car-milk-2':['milk'],'car-milk-3':['milk'],'night-moonmilk-night-shakes':['milk'],
+  'express-braid':['gluten'],'express-sun':['milk']}
+/** Print the marks into the label band of each food pack's own picture, so they cost no extra draw. */
+function marked(image){
+  const c=document.createElement('canvas');c.width=image.width;c.height=image.height
+  const g=c.getContext('2d'), size=image.width/DATA.grid;g.drawImage(image,0,0)
+  for(const [key,list] of Object.entries(CONTAINS)){
+    const p=P[key];if(!p)continue
+    // the cell is the front squeezed square, so the marks are squeezed the same way; they sit just above the name
+    const a=Math.max(.5,Math.min(2.2,p.w/p.h)), lines=p.name.split(' ').length<2||(a>1.25&&p.name.length<16)?1:2
+    const r=size*.068, step=2.4*r, wide=step*list.length+r*.4
+    g.save();g.translate(p.cell%DATA.grid*size+size/2,Math.floor(p.cell/DATA.grid)*size+size*(lines<2?.705:.615)-r*1.15)
+    g.scale(Math.min(1,1/a),Math.min(1,a))
+    g.fillStyle='#fffaf0';g.beginPath();g.roundRect(-wide/2,-r*1.3,wide,r*2.6,r*1.2);g.fill()
+    allergenRow(g,list,-step*list.length/2+r*.2,0,r);g.restore()
+  }
+  return c
+}
 function material(){
-  const atlas=new T.TextureLoader().load(atlasUrl,()=>globalThis.study?.draw?.())
+  const atlas=new T.TextureLoader().load(atlasUrl,t=>{t.image=marked(t.image);t.needsUpdate=true;globalThis.study?.draw?.()})
   atlas.colorSpace=T.SRGBColorSpace;atlas.anisotropy=8
   const mat=new T.MeshStandardMaterial({roughness:.82,flatShading:true,side:T.DoubleSide})
   const n=DATA.grid, cell=Math.floor(4096/n)/4096
@@ -283,6 +306,7 @@ function build(){
   if(/[?&]fill=clip\b/.test(globalThis.location?.search||'')){
     let world=Object.values(ctx.groups)[0];while(world.parent)world=world.parent
     clip(world);ctx.stock.hits=queue.filter(q=>q.hit&&q.hit!=='room').map(q=>q.id)
+    ctx.stock.why=Object.fromEntries(queue.filter(q=>q.hit).map(q=>[q.id,q.hit]))
   }else{const skip=new Set(SKIP);for(const q of queue)if(q.id&&skip.has(q.id))q.hit='display'}
   // one or two nearly empty spots per department
   const empty=new Map()
@@ -425,7 +449,7 @@ export function shelfPacks(list){
     const key=bare(o.product),p=P[key]
     if(!p)return null
     const q={level:String(o.level),run:o.run||'shelf',product:key,shape:p.shape,w:o.w??p.w/1000,h:o.h??p.h/1000,d:o.d??p.d/1000,x:o.x,y:o.y,z:o.z,ang:o.ang||0,
-      id:o.id||'shelf:'+(packs++),facing:o.facing,row:o.row||0,plan:true,sale:true,display:o.display}
+      id:o.id||'shelf:'+(packs++),facing:o.facing,row:o.row||0,plan:o.plan??true,sale:true,display:o.display}
     return q
   })
   const good=made.filter(Boolean)

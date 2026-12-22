@@ -21,6 +21,7 @@ def rooms_():
     cluster('OLDPATH','2',[14.2,24.9,11.4,8.8],None)
     cluster('CUBE','2',[16.6,32.3,3.9,3.7],('2',16.6,32.3,0))
     cluster('TWIN','2',[19.05,35.95,2.25,4.2],('2',36.5,23.3,0))
+    cluster('LAVABAY','2',[20.4,35.4,1.05,.65],('2',37.85,22.75,0))      # the lava cube bay stays on the south end of the Twinmoon screen
     cluster('TALLY','2',[19.85,36.05,.95,.9],('2',35.2,27.9,0))
     cluster('PACKS','2',[21.3,36.2,1.7,2.4],('2',33.4,23.8,0))
     cluster('PEPPER','2',[24.3,35.5,1,.8],('2',33.6,30.3,0))
@@ -61,10 +62,11 @@ def lay():
     rooms_()
     open_=guest('2').difference(Point(0,28).buffer(14.2,quad_segs=24))
     sky=box(27,24,36,33)
+    cabins=unary_union([box(-31.8,13,-28.6,16),box(-10.5,48,-7.3,51),box(19.7,48,23,51)])      # the freight cabins lay their own crew plates
     def take(name,shape,ceil=None,drop=.8,**k):
         nonlocal open_
         g=open_.intersection(shape);open_=open_.difference(shape)
-        land(name,'2',g,ceil=ceil,drop=drop,lid=g.difference(sky) if name=='orchard' else None,**k)
+        land(name,'2',g.difference(cabins),ceil=ceil,drop=drop,lid=g.difference(sky) if name=='orchard' else g,**k)
     take('tide',Point(0,28).buffer(17.2,quad_segs=16),ceil=19.6,drop=.9)
     take('paper',box(-9.1,7.5,22,12.6),ceil=17.1,drop=.8)
     take('orchard',unary_union([box(-13.7,18,40,56),box(12,0,40,18),box(7.5,12.6,40,18),box(-20,52,40,56)]),ceil=19.62,drop=.9)
@@ -94,23 +96,23 @@ def small_():
     C,P,O,T='cloud','paper','orchard','tide'
     # Tide ring, facing the spring
     p('bench',T,-18.6,33.9,E_);p('bench',T,8.6,44.2,S_);p('bench',T,19.3,19.6,W_);p('bin',T,-19.2,30.4,E_);p('bench',T,-18.6,21.6,E_)
-    p('bin',T,3.6,47.3,S_);p('aed',T,3.72,48.3,S_);p('map',T,-5,47.7,S_);p('clock',T,-3.4,47.9,S_)
+    p('bin',T,3.62,46.4,S_);p('aed',T,3.72,47.4,S_);p('map',T,-5,47.7,S_);p('clock',T,-3.4,47.9,S_)
     p('map',T,-19.4,23.4,E_);p('map',T,19.2,23.5,W_);p('clock',T,-19.8,32.4,E_);p('clock',T,19.8,32.2,W_)
     # Cloud Garden
-    p('bin',C,-25.2,18.6,E_);p('water',C,-29.4,16.4,S_);p('safety',C,-24.9,21.2,E_);p('bench',C,-21.05,17.6,W_)
+    p('bin',C,-25.2,18.6,E_);p('safety',C,-24.9,21.2,E_);p('bench',C,-21.05,17.6,W_)
     p('tree',C,-19.6,17.6);p('tree',C,-15.1,38.8);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-23.3,35.6);p('planter',C,-13.2,40.8,E_)
-    p('cartbay',C,-18.6,40.55,E_);p('bin',C,-24.25,41.15,S_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-14.6,17.1,S_);p('water',C,-24.9,34.4,E_)
-    p('bench',C,-37.6,36.05,N);p('bin1',C,-36.0,36.05,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-32.6,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('lamp',C,-21,54.7)
+    p('cartbay',C,-18.6,40.55,E_);p('bin',C,-24.25,41.15,S_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-19.6,19.9,E_);p('water',C,-24.9,34.4,E_)
+    p('bench',C,-37.6,36.05,N);p('bin1',C,-36.0,36.05,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-27.9,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('lamp',C,-21,54.7)
     # Paper Lane
     p('bin',P,-8.6,8.1,N);p('bin',P,-.9,8.1,N);p('lamp',P,-5.6,8.1);p('lamp',P,.4,8.1);p('lamp',P,6.4,8.1);p('lamp',P,12.4,8.1);p('bench',P,3.4,7.95,N);p('bench',P,9.4,7.95,N);p('planter',P,-2.6,7.95,N)
-    p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,21.6,9.55,N);p('safety',P,-7.4,.95,N);p('map',P,19.4,8.3,N);p('aed',P,20.7,9.45,N);p('stall',P,14.6,4.2,W_)
+    p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,21.6,9.55,N);p('safety',P,-7.4,.95,N);p('aed',P,20.7,9.45,N);p('stall',P,14.6,4.2,W_)
     # Orchard Trail
     p('tree',O,24,14.6);p('bin',O,25.8,12.7,N);p('lamp',O,21.7,13);p('bench',O,23.4,17.6,E_);p('lamp',O,25.4,20.6);p('planter',O,39,40.4,W_)
     p('cartbay',O,22.1,21.6);p('bin',O,21.2,23.9,S_)
-    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,39.2,13.4,W_);p('map',O,26.6,54.9,S_);p('safety',O,20.35,30.2,W_);p('aed',O,37.2,52.4,N)
+    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,39.2,13.4,W_);p('map',O,26.6,54.9,S_);p('aed',O,37.2,52.4,N)
     p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,15.6,E_)
     p('perch',O,18.4,30.6);p('lamp',O,26.1,36);p('bench',O,24.9,34,E_);p('bin',O,24.7,46.2,W_)
-    p('tree',O,21.4,45.4);p('water',O,22.4,47.6,S_);p('safety',O,26.6,52.5,N);p('bench',O,30,54.6,S_);p('bin',O,33,54.6,S_);p('lamp',O,23.6,54.6)
+    p('tree',O,21.4,45.4);p('water',O,23.75,47.5,S_);p('safety',O,26.6,52.5,N);p('bench',O,30,54.6,S_);p('bin',O,33,54.6,S_);p('lamp',O,23.6,54.6)
     p('tree',O,-9.8,44.6);p('planter',O,-7.6,46.2,S_);p('bin',O,-13.3,45.4,E_);p('bin',O,14.45,39.3,W_);p('safety',O,-11,47.4,S_)
     for x in (-12.6,12.6):p('bin',O,x,53.9,S_)
     p('bench',O,16.4,54.6,S_);p('bench',O,-16.4,54.6,S_)

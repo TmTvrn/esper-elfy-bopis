@@ -1376,7 +1376,7 @@ export default function build(){
    // entrance: ink plate with two chevrons whose points face the till
    box(px,PAD+.004,cz,1.25,.008,.7,INK)
    for(const zz of [cz+.17,cz-.15])for(const s of [-1,1])
-     box(px+s*.24,PAD+.012,zz+.09,.5,.008,.09,GOLD,0,s*.7,0,true)
+     box(px+s*.24,PAD+.015,zz+.09,.5,.008,.09,GOLD,0,s*.7,0,true)
    // overhead tab, hung on two fine wires from the ceiling
    const hx=px
    if(!now)for(const s of [-1,1])beam([hx+s*.4,3.3,10.55],[hx+s*.4,4.5,10.55],.012,PLUM)
@@ -1384,10 +1384,10 @@ export default function build(){
    // service end: mint bar and token ring just past the till, facing the Pay exit
    const sx=x0+1.075
    box(sx,PAD+.004,2.35,1.7,.008,.62,INK)
-   box(sx,PAD+.012,2.12,1.5,.008,.07,'#38efd2',0,0,0,true)
-   box(sx,PAD+.012,2.58,1.5,.008,.07,'#38efd2',0,0,0,true)
-   put('post',sx,PAD+.012,2.35,.17,.008,.17,GOLD,0,0,0,true)
-   put('post',sx,PAD+.016,2.35,.09,.008,.09,INK)
+   box(sx,PAD+.015,2.12,1.5,.008,.07,'#38efd2',0,0,0,true)
+   box(sx,PAD+.015,2.58,1.5,.008,.07,'#38efd2',0,0,0,true)
+   put('post',sx,PAD+.015,2.35,.17,.008,.17,GOLD,0,0,0,true)
+   put('post',sx,PAD+.021,2.35,.09,.008,.09,INK)
  })
 
  // ---------------- Pay exit cue (C18 preserved verbatim, x -20..-14, z 0..3) ----------------

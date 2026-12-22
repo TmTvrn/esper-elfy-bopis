@@ -22,6 +22,13 @@ function press(b){
  }
  for(const y of [2.2,6.2])b.bar([[X+.35,y,Z0],[X+.35,y,Z1]],.09,{c:[BRASS2,BRASS],n:8,smooth:false})
  b.box(.1,5.2,4.1,22.82,3.2,59.92,{c:[INK,WOOD]});for(let i=0;i<5;i++)b.box(.14,5.2,.1,22.8,3.2,58.1+i*.92,{c:WOOD2});for(const y of [1.5,3.9,5.7])b.box(.14,.1,4.1,22.78,y,59.92,{c:WOOD2})
+ // proofs pinned between the slats, as they came off the drums
+ for(const [z,y,h,k] of [[58.56,2.75,1.7,0],[60.4,2.6,1.9,1],[61.32,2.9,1.45,2]])b.at(22.755,y,z,-PI/2,()=>{
+  b.box(.7,h,.02,0,0,0,{c:[mix(PAPER,'#c98a4a',.25),PAPER],rz:(k-1)*.025});for(const s of [-1,1])b.ball(.03,s*.29,h/2-.07,-.02,{c:BRASS,detail:1})
+  if(k===0){inkStar(b,0,.3,-.03,.27,RED,.1);for(let i=0;i<3;i++)b.bar([-.24,-.08,.08,.24].map(x=>[x,-.25-i*.14+.05*sin(x*14),-.025]),.02,{c:TEAL,n:4,smooth:false})}
+  if(k===1){for(const [r,c] of [[.27,RED],[.17,TEAL]])b.ring(r,.022,0,.35,-.025,{c,n:20});b.bar([[-.27,-.35,-.025],[-.08,-.08,-.025],[.06,-.28,-.025],[.18,-.12,-.025],[.28,-.38,-.025]],.026,{c:WOOD,n:4,smooth:false});inkStar(b,.12,-.62,-.03,.13,RED,.3)}
+  if(k===2)for(let i=0;i<4;i++)b.bar([-.24,-.08,.08,.24].map(x=>[x,.4-i*.26+.07*sin(x*12+i),-.025]),t=>.012+.03*sin(t*PI),{c:i%2?RED:WOOD,n:4})
+ })
 }
 const drum=dir=>b=>{                                          // axis along z, 3.6 long
  b.cyl(.62,2.9,0,0,0,{c:PAPER,n:18,rx:PI/2});for(const s of [-1,1]){b.cyl(.645,.34,0,0,s*1.6,{c:[RED2,RED],n:18,rx:PI/2});b.cyl(.66,.06,0,0,s*1.42,{c:BRASS,n:18,rx:PI/2});b.cyl(.2,.14,0,0,s*1.82,{c:BRASS,n:10,rx:PI/2})}
@@ -115,7 +122,35 @@ function spirit(b){
  b.bar([[.95,-.5,-.42],[1.06,-.62,-.42]],.11,{c:BRASS,n:8,smooth:false});b.bar([[1.06,-.62,-.42],[1.3,-.92,-.44],[1.62,-1.12,-.46]],t=>.14*(1-t*.92),{c:'#e9e2da',n:9,seg:5});b.bar([[1.32,-.93,-.45],[1.64,-1.13,-.47]],t=>.13*(1-t*.9),{c:INK,n:8,seg:3})
  for(const [x,y,z] of [[-.6,1.2,-.36],[.56,-.05,-.42]]){b.ball(.085,x,y,z,{c:INK,detail:1})}
 }
+// The east wall behind the gears: a proof drying in folds, ink in glass over a drip tray, and rollers hung to dry above the
+// flat-file cabinet. The Doodlevolt case stands on the cabinet (moved there in plan_north.py).
+function inkwall(b){
+ b.at(22.86,0,63.75,-PI/2,()=>{                              // local x runs south, -z is the room
+  b.box(2.95,6.9,.04,0,3.53,.0,{c:['#4a2f6a','#7a4a92']});for(const y of [1.42,3.9,5.7])b.box(2.95,.1,.09,0,y,-.03,{c:WOOD2});for(const x of [-1.42,-.42,1.42])b.box(.1,6.9,.09,x,3.53,-.03,{c:WOOD2})
+  // cabinet: flat drawers under the case, one not quite shut, and a lower press for blotting paper beside it
+  b.chamfer(1.4,.45,.82,.32,.315,-.42,{c:[WOOD,WOOD2],r:.03});b.chamfer(.62,.56,.36,-.72,.37,-.2,{c:[WOOD,WOOD2],r:.03});b.box(.66,.045,.4,-.72,.67,-.2,{c:['#4a1f36','#8a3a50']})
+  for(let j=0;j<3;j++){const o=j===2?.06:0;b.box(1.28,.12,.03,.32,.17+j*.14,-.84-o,{c:[TEAL2,TEAL]});for(const s of [-.4,.4])b.box(.2,.04,.03,.32+s,.18+j*.14,-.865-o,{c:PAPER});if(o)b.box(1.18,.012,.1,.32,.5,-.83,{c:PAPER})}
+  for(let j=0;j<5;j++)b.box(.5,.05,.03,-.72,.2+j*.09,-.385,{c:j%2?PAPER2:PAPER});b.box(.52,.1,.3,-.72,.74,-.2,{c:PAPER});b.slab(star(.12),.02,-.72,.74,-.36,{c:RED})
+  // rollers, still wet
+  for(const s of [-.36,.98])b.chamfer(.08,.98,.1,s,1.86,-.09,{c:[WOOD,WOOD2],r:.02})
+  ;[[RED2,RED],[TEAL2,TEAL],['#c9822a','#ffc23a']].forEach((c,i)=>{const y=1.55+i*.3;b.cyl(.1,.98,.31,y,-.24,{c,n:12,rz:PI/2});for(const s of [-1,1]){b.cyl(.035,.16,.31+s*.56,y,-.24,{c:PAPER2,n:8,rz:PI/2});b.bar([[.31+s*.62,y,-.24],[.31+s*.67,y+.05,-.14]],.022,{c:BRASS,n:5,smooth:false})}
+   for(let k=0;k<3;k++){const x=.0+k*.27+.09*i;b.bar([[x,y-.09,-.27],[x+.01,y-.13-.03*((k+i)%3),-.28]],t=>.016+.012*t,{c:c[1],n:5,seg:2})}})
+  // three jars, a tap under each, one pipe that feeds them all
+  b.bar([[-1.3,4.05,-.12],[-1.3,3.1,-.12],[-1.2,2.92,-.16],[-.55,2.92,-.16]],.045,{c:[BRASS2,BRASS],n:7})
+  ;[RED,TEAL,'#7a48d8'].forEach((c,i)=>{const x=-1.2+i*.3,y=1.95
+   b.bar([[x,2.92,-.16],[x,2.5,-.2]],.026,{c:BRASS,n:6,smooth:false});b.cyl(.12,.05,x,2.48,-.2,{c:[BRASS2,BRASS],n:12});b.cyl(.115,.38-.09*i,x,2.05+(.38-.09*i)/2,-.2,{c,n:12,glow:true});b.cyl(.118,.09*i+.03,x,2.43-(.09*i)/2,-.2,{c:'#e8dcf0',n:12});b.cyl(.13,.06,x,2.02,-.2,{c:[BRASS2,BRASS],n:12})
+   b.bar([[x,2.0,-.2],[x,1.8,-.2],[x,1.74,-.28]],.024,{c:BRASS,n:6});b.box(.12,.025,.025,x,1.88,-.25,{c:RED});b.ball(.022,x,1.66,-.285,{c,detail:1,s:[1,1.6,1]})})
+  b.chamfer(.98,.08,.3,-.9,1.44,-.24,{c:[BRASS2,BRASS],r:.02});b.box(.88,.02,.22,-.9,1.482,-.24,{c:INK})
+  // the proof: folds of paper under the roof beam, one print to a fold
+  const N=9,W=.42,X=-.88,at=i=>[-.1-(i%2?.3:.04),6.75-i*.4];b.bar([[X-W-.1,6.78,-.14],[X+W+.1,6.78,-.14]],.04,{c:[BRASS2,BRASS],n:7,smooth:false})
+  for(let i=0;i<N;i++){const [z0,y0]=at(i),[z1,y1]=at(i+1),c=i%2?mix(PAPER,'#c98a4a',.3):PAPER,q=(u,v)=>[X+u*W,y0+(y1-y0)*v,z0+(z1-z0)*v-.012]
+   two(b,[X-W,y0,z0],[X+W,y0,z0],[X+W,y1,z1],{c});two(b,[X-W,y0,z0],[X+W,y1,z1],[X-W,y1,z1],{c})
+   if(i%2===0){const S=star(.42).map(([u,v])=>q(u*1.0,.5-v));b.bar(S,.02,{c:RED,closed:true,n:4,smooth:false})}
+   else for(let k=0;k<3;k++)b.bar([-.7,-.3,.15,.6].map(s=>q(s,.28+k*.2+.09*sin(s*6))),.018,{c:TEAL,n:4,smooth:false})}
+ })
+}
 export function ink(){
+ hero('Ink Arcade · ink wall','shell0',inkwall)
  hero('Ink Arcade · press','shell0',press);hero('Ink Arcade · ribbon','lid0',ribbon);hero('Ink Arcade · paper mountain','shell0',mountain);hero('Ink Arcade · timber','lid0',frame);hero('Ink Arcade · counter','shell0',counter)
  const A=mover('Ink Arcade · upper drum','shell0',21.92,4.62,59.92,0,drum(1)),B=mover('Ink Arcade · lower drum','shell0',21.92,3.15,59.92,0,drum(-1)),g1=mover('Ink Arcade · gear','shell0',22.35,4.4,62.75,0,gear(.95,16)),g2=mover('Ink Arcade · pinion','shell0',22.35,2.95,63.2,0,gear(.55,9))
  const K=mover('Ink Arcade · brush spirit','shell0',20.9,5.0,63.6,.5,spirit),I=mover('Ink Arcade · paper imp','shell0',18.9,.5,62.95,0,imp)
