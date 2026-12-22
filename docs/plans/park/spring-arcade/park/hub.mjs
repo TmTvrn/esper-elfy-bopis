@@ -4,7 +4,8 @@
 // The rays of study.eyeTest() run from (x -6..6, y 1.03..1.62, z 13.65) to the two glints at (±1.62+.15, 8.9, 23.58). Keep solid work out of them.
 import * as T from 'three'
 import {ctx,V} from '../model.mjs'
-import {builder,solid,lit,glass,mix,PI,tau,sin,cos,clamp} from './kit.mjs'
+import {solid,lit,glass,mix,PI,tau,sin,cos,clamp} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {time} from './clock.mjs'
 import {pave,stream} from './surfaces.mjs'
 import {ring,fall} from './water.mjs'
@@ -257,6 +258,9 @@ function basin(){
 }
 
 // ---------------------------------------------------------------- the ramp
+// A flat gold strap through points on a rail: it lies in the rail's own plane, seen from both sides.
+function strap(b,P,w){const N=P.length-1,q=(i,s)=>{const A=P[Math.max(0,i-1)],B=P[Math.min(N,i+1)],h=Math.hypot(B[0]-A[0],B[2]-A[2]),l=Math.hypot(h,B[1]-A[1]),k=s*w*(B[1]-A[1])/l/(h||1);return [P[i][0]-(B[0]-A[0])*k,P[i][1]+s*w*h/l,P[i][2]-(B[2]-A[2])*k]}
+ for(let i=0;i<N;i++)for(const f of [[q(i,-1),q(i+1,-1),q(i+1,1)],[q(i,-1),q(i+1,1),q(i,1)]]){b.tri(...f,{c:GOLD});b.tri(f[0],f[2],f[1],{c:GOLD})}}
 // s runs along a radius of 11.2 m; the turn starts at -70 degrees. Every 9.2 m climbs .6 with a flat length at each end.
 export const angleOf=s=>rad(-70)+s/11.2, slope=s=>{s=Math.min(s,184);const n=Math.min(19,Math.floor(s/9.2+1e-9)),u=s-9.2*n;return .6*(n+clamp((u-.925)/7.35))}
 const END=185.1, GAPS=[[91.075,92.925],[183.075,END]]      // the two landings, where the outer rail stands open
@@ -287,9 +291,9 @@ function helix(){
        const [A,D]=P(11.1,-.34),[E,F]=P(13.9,-.34),v=i%2?'#6b58b8':'#7c68c4'
        b.tri(A,D,top,{c:'#9a82d8'});b.tri(F,E,bot,{c:'#9a82d8'});for(const t of [[A,top,l],[D,r,top],[F,bot,r],[E,l,bot]])b.tri(...t,{c:v})
        b.tri(l,top,mid,{c:hue[1]});b.tri(top,r,mid,{c:hue[0]});b.tri(r,bot,mid,{c:hue[1]});b.tri(bot,l,mid,{c:hue[0]})
-       b.bar([U(a0,11.12,y0-.03),U(a0,11.7,y0-.1),U(a0,13.3,y0-.1),U(a0,13.88,y0-.03)],.05,{c:i%2?GOLD:LILAC,n:4,smooth:false})
+       if(i%2)b.bar([U(a0,11.12,y0-.03),U(a0,11.7,y0-.1),U(a0,13.3,y0-.1),U(a0,13.88,y0-.03)],.05,{c:i%2?GOLD:LILAC,n:4,smooth:false})
        b.ball(.12,...U(am,12.5,ym-.09),{c:'#ffd98c',glow:true,gem:true,s:[1,.7,1]})
-       for(const R of [11.28,13.72])for(const t of [.25,.75])b.ball(.042,...U(lerp(a0,a1,t),R,lerp(y0,y1,t)-.03),{c:'#ffe6a8',glow:true,detail:0})}
+       for(const R of [11.28,13.72])b.ball(.05,...U(am,R,ym-.03),{c:'#ffe6a8',glow:true,gem:true})}
    }
    if(y0<1.0&&!clear)for(const [r,o] of [[13.88,true],[11.12,false]]){const A=at(a0,r,y0-.3),D=at(a1,r,y1-.3),E=at(a0,r,.08),F=at(a1,r,.08);o?q(A,D,F,E,{c:VIOLET}):q(A,E,F,D,{c:VIOLET})}
  }
@@ -300,12 +304,12 @@ function helix(){
    if(run.length>1)list.push(run)
    for(const R of list){
      const p=(s,h)=>at(angleOf(s),r,slope(s)+h)
-     b.bar(R.map(s=>p(s,1.06)),.05,{c:'#c98a3c',n:6,smooth:false});b.bar(R.map(s=>p(s,1.1)),.03,{c:'#ffe3a6',n:4,smooth:false});b.bar(R.map(s=>p(s,.14)),.024,{c:BRONZE,n:4,smooth:false})
+     b.bar(R.map(s=>p(s,1.06)),.05,{c:'#c98a3c',n:6,smooth:false});b.bar(R.map(s=>p(s,1.1)),.03,{c:'#ffe3a6',n:4,smooth:false});b.bar(R.map(s=>p(s,.14)),.024,{c:BRONZE,n:3,smooth:false})
      const from=R[0],len=R.at(-1)-R[0],n=Math.max(1,Math.round(len/1.55));
      for(let i=0;i<=n;i++){const s=from+len*i/n,clear=sin(angleOf(s))<-.7&&slope(s)>1.5&&!out,[x,y,z]=p(s,0)
-       b.cyl(.036,1.06,x,y+.53,z,{c:clear?'#9adfe6':GOLD,n:6});b.ball(.062,x,y+1.17,z,{c:'#ffe9b0',glow:i%3===0,detail:0})
+       b.cyl(.036,1.06,x,y+.53,z,{c:clear?'#9adfe6':GOLD,n:6});b.ball(.075,x,y+1.17,z,{c:'#ffe9b0',glow:i%3===0,gem:true})
        if(i<n){const e=from+len*(i+1)/n,sm=u=>lerp(s,e,u),c=(u,h)=>p(sm(u),h)
-         if(!clear){b.bar([c(.05,.16),c(.2,.62),c(.5,.92),c(.8,.62),c(.95,.16)],.017,{c:GOLD,n:4,seg:8});b.bar([c(.22,.16),c(.4,.4),c(.5,.62)],.013,{c:GOLD,n:4,seg:4});b.bar([c(.78,.16),c(.6,.4),c(.5,.62)],.013,{c:GOLD,n:4,seg:4});b.ball(.045,...c(.5,.7),{c:i%2?'#ff8fb0':SEA,gem:true,glow:true})}
+         if(!clear){b.bar([c(.05,.16),c(.2,.62),c(.5,.92),c(.8,.62),c(.95,.16)],.017,{c:GOLD,n:4,seg:8});strap(b,[c(.22,.16),c(.4,.4),c(.5,.62)],.016);strap(b,[c(.78,.16),c(.6,.4),c(.5,.62)],.016);b.ball(.045,...c(.5,.7),{c:i%2?'#ff8fb0':SEA,gem:true,glow:true})}
          const A=c(0,.16),B=c(1,.16),C=c(1,1.02),D=c(0,1.02);g.tri(A,B,C,{c:'#9fe9f0',glass:true});g.tri(A,C,D,{c:'#9fe9f0',glass:true})}
      }
    }
@@ -323,7 +327,7 @@ function helix(){
 // ---------------------------------------------------------------- planting under the low end of the ramp
 export const blades=[] // park/moves-small.mjs rocks these in the air
 export function leafBlade(b,p,dir,l,w,c,bend=.5){blades.push({p,l,c,tint:mix(c,'#eafff0',.14)});const dx=cos(dir),dz=sin(dir),q=(t,s)=>[p[0]+dx*l*t+dz*s*w*sin(PI*Math.min(1,t*.95+.05)),p[1]+l*(bend*sin(t*2.2)+.25*t),p[2]+dz*l*t-dx*s*w*sin(PI*Math.min(1,t*.95+.05))]
- const T3=[0,.35,.7,1];for(let i=0;i<3;i++)for(const s of [-1,1]){const A=q(T3[i],0),B=q(T3[i],s),C=q(T3[i+1],s),D=q(T3[i+1],0),k=s<0?c:mix(c,'#eafff0',.14);for(const f of [[A,B,C],[A,C,D],[A,C,B],[A,D,C]])b.tri(...f,{c:k})}}
+ const T3=l<.6?[0,.5,1]:[0,.35,.7,1];for(let i=0;i<T3.length-1;i++)for(const s of [-1,1]){const A=q(T3[i],0),B=q(T3[i],s),C=q(T3[i+1],s),D=q(T3[i+1],0),k=s<0?c:mix(c,'#eafff0',.14);for(const f of [[A,B,C],[A,C,D],[A,C,B],[A,D,C]])b.tri(...f,{c:k})}}
 export function bell(b,x,y,z,s,c='#ff7fb4'){b.lathe([[0,0],[.1,.05],[.13,.18],[.06,.3],[0,.34]],x,y-.34*s,z,{n:6,c:['#ffd0e2',c],s,glow:true})}
 function bed(){
  const b=builder()
@@ -364,20 +368,20 @@ function galleries(){
        const a0=tau*i/seg,a1=tau*(i+1)/seg,am=(a0+a1)/2
        const strip=(r0,h0,r1,h1,c,o={})=>{const A=at(a0,r0,fy+h0),B=at(a1,r0,fy+h0),C=at(a1,r1,fy+h1),D=at(a0,r1,fy+h1);for(const f of [[A,C,B],[A,D,C]])b.tri(...f,{c,...o}),b.tri(f[0],f[2],f[1],{c,...o})}
        strip(14.18,.085,14.18,-.5,i%2?VIOLET:'#5a4490');strip(14.15,.09,14.15,-.02,GOLD);strip(14.15,-.42,14.15,-.5,GOLD);strip(14.18,-.5,14.75,-.36,PLUM);strip(14.17,-.14,14.17,-.18,'#8ff3ee',{glow:true});strip(14.17,.084,14.24,.086,GOLD);strip(14.24,.084,14.6,.086,i%2?'#4a3872':'#584389');strip(14.52,.088,14.6,.088,GOLD)
-       const [x,,z]=at(am,14.12,0);if(!within(am,.03))b.at(x,fy-.5,z,PI/2+am+PI,()=>{b.slab([[-.66,.1],[.66,.1],[.5,-.08],[0,-.24],[-.5,-.08]],.05,0,0,0,{c:i%2?LILAC:'#5a4490'});b.ball(.055,0,-.27,0,{c:'#ffe2a0',glow:true,detail:0})})
+       const [x,,z]=at(am,14.12,0);if(!within(am,.03))b.at(x,fy-.5,z,PI/2+am+PI,()=>{b.slab([[-.66,.1],[.66,.1],[.5,-.08],[0,-.24],[-.5,-.08]],.05,0,0,0,{c:i%2?LILAC:'#5a4490'});b.ball(.06,0,-.27,0,{c:'#ffe2a0',glow:true,gem:true})})
        // balustrade, in lengths that end at the landing posts
        const m=.012;if(within(am,m))continue
        const r=14.34,p=(a,h)=>at(a,r,y+h),c=(u,h)=>p(lerp(a0,a1,u),h)
        b.bar([p(a0,1.12),p(a1,1.12)],.052,{c:'#c98a3c',n:6,smooth:false});b.bar([p(a0,1.165),p(a1,1.165)],.03,{c:'#ffe3a6',n:4,smooth:false});b.bar([p(a0,.12),p(a1,.12)],.024,{c:BRONZE,n:4,smooth:false})
        b.cyl(.04,1.12,...p(a0,.56),{c:GOLD,n:6});b.ball(.075,...p(a0,1.25),{c:'#ffe9b0',glow:i%2===0,gem:true})
-       b.bar([c(.04,.14),c(.18,.66),c(.5,.98),c(.82,.66),c(.96,.14)],.019,{c:GOLD,n:4,seg:8});b.bar([c(.25,.14),c(.42,.4),c(.5,.66)],.014,{c:GOLD,n:4,seg:4});b.bar([c(.75,.14),c(.58,.4),c(.5,.66)],.014,{c:GOLD,n:4,seg:4});b.ball(.055,...c(.5,.75),{c:i%3?SEA:'#ff8fb0',gem:true,glow:true})
+       b.bar([c(.04,.14),c(.18,.66),c(.5,.98),c(.82,.66),c(.96,.14)],.019,{c:GOLD,n:4,seg:8});strap(b,[c(.25,.14),c(.42,.4),c(.5,.66)],.016);strap(b,[c(.75,.14),c(.58,.4),c(.5,.66)],.016);b.ball(.055,...c(.5,.75),{c:i%3?SEA:'#ff8fb0',gem:true,glow:true})
        const A=c(0,.14),B=c(1,.14),C=c(1,1.08),D=c(0,1.08);gl.tri(A,B,C,{c:'#a9ecf4',glass:true});gl.tri(A,C,D,{c:'#a9ecf4',glass:true})
        // hanging gardens in groups of three, never over the arrival rays or a landing
        const near=d=>Math.abs(((am*180/PI-d+540)%360)-180)
        if(i%6<3&&sin(am)>-.93&&!within(am,.16)){
-         const base=at(am,14.02,fy-.02);b.chamfer(1.1,.2,.26,base[0],base[1],base[2],{c:['#573a82','#7a58ad'],r:.04,ry:PI/2+am})
-         for(let k=0;k<5;k++){const q=lerp(a0,a1,.12+k*.19),pr=at(q,13.98+.1*hash(i,k),fy+.1);b.ball(.13+.06*hash(k,i),pr[0],pr[1]+.02,pr[2],{c:['#2a8f74','#1f7f83','#47a868'][k%3],s:[1.2,.8,1.1],detail:0});b.ball(.075,pr[0],pr[1]+.12,pr[2],{c:['#ff9ac2','#ffd0e6','#ff6f9f'][k%3],detail:0,glow:k%2===0})
-           const L=.5+.9*hash(i,k+30),ro=13.93;for(let v=0;v<Math.ceil(L/.17);v++){const pv=at(q+.004*sin(v*1.7),ro,fy-.05-v*.17);b.ball(.075-.004*v,...pv,{c:v%3===2?'#ff8fbe':v%2?'#2a8f74':'#3fb07c',s:[.9,1.25,.6],detail:0})}}
+         const base=at(am,14.02,fy-.02);b.box(1.1,.2,.26,base[0],base[1],base[2],{c:['#573a82','#7a58ad'],r:.04,ry:PI/2+am})
+         for(let k=0;k<5;k++){const q=lerp(a0,a1,.12+k*.19),pr=at(q,13.98+.1*hash(i,k),fy+.1);b.ball(.13+.06*hash(k,i),pr[0],pr[1]+.02,pr[2],{c:['#2a8f74','#1f7f83','#47a868'][k%3],s:[1.2,.8,1.1],detail:0});b.ball(.075,pr[0],pr[1]+.12,pr[2],{c:['#ff9ac2','#ffd0e6','#ff6f9f'][k%3],gem:true,s:1.2,glow:k%2===0})
+           const L=.5+.9*hash(i,k+30),ro=13.93;for(let v=0;v<Math.ceil(L/.22);v++){const pv=at(q+.004*sin(v*1.7),ro,fy-.05-v*.22);b.ball(.085-.006*v,...pv,{c:v%3===2?'#ff8fbe':v%2?'#2a8f74':'#3fb07c',s:[1.05,1.45,.6],gem:true})}}
        }
      }
      put(G,gl,{name:'gallery-glass',mats:{glass:clear}})

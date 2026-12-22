@@ -187,7 +187,7 @@ def people():
 
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
-    for level,land,x,z,ang in (('0','star',-16,13,-pi/2),('0','tide',16.5,37.5,0),('0','pipe',-36,17,pi/2),('0','pipe',-23.5,22.5,pi),('0','pipe',-27,38,pi),('0','tide',18,28,-pi/2),):put('map',land,level,x,z,ang)
+    for level,land,x,z,ang in (('0','star',-16,13,-pi/2),('0','tide',16.5,37.5,0),('0','pipe',-37.6,18.45,0),('0','pipe',-23.5,22.5,pi),('0','pipe',-27,38,pi),('0','tide',18,28,-pi/2),):put('map',land,level,x,z,ang)
 
 def signage():
     def hang(land,x,z,ang,lines,y=2.95,drop=.6):

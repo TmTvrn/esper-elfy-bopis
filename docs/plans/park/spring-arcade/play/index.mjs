@@ -50,7 +50,7 @@ export function workShift(view){
    // The mouse was let go: a click or a step takes it again. A second Esc ends the walk, unless the map had the first.
    const again=()=>{if(roam&&!touch&&!look.active){resting=false;look.capture()}}
    canvas.addEventListener('pointerdown',again)
-   window.addEventListener('keydown',e=>{if(!roam||look.active||e.defaultPrevented)return;if(e.code==='Escape'){if(!resting)stroll(false)}else if(/^(Key[WASDE]|Arrow)/.test(e.code)){again();if(e.code!=='KeyE')controls.keyboard.down.add(e.code)}})   // the key that wakes the walk is already held, so it must count
+   window.addEventListener('keydown',e=>{if(!roam||look.active||e.defaultPrevented)return;if(e.code==='Escape'){if(!(resting&&document.querySelector('dialog[open]')))stroll(false)}else if(/^(Key[WASDE]|Arrow)/.test(e.code)){again();if(e.code!=='KeyE')controls.keyboard.down.add(e.code)}})   // the key that wakes the walk is already held, so it must count
    if(touch){let id=null,x=0,y=0;canvas.addEventListener('pointerdown',e=>{if(saved&&running){id=e.pointerId;x=e.clientX;y=e.clientY}});canvas.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;bus.emit('look',{dx:(e.clientX-x)*2,dy:(e.clientY-y)*2});x=e.clientX;y=e.clientY});for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,()=>id=null)}
  }
  function enter(){ // take the camera and the keys from the viewer

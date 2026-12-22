@@ -41,7 +41,8 @@ export function loopPuppets(){
  hero('Puppets · house','props1',b=>{
   // painted cloth at the back, footlights, seven floor cushions, and the board with the next show
   b.at(SX,DECK,SZ,-PI/2,()=>{for(let i=0;i<9;i++)b.ball(.035,-.72+i*.18,.03,-.98+.0*i+.16*Math.abs((i-4)/4)**2,{c:i%2?'#ffd9a0':'#5ff0e0',glow:true,detail:0});b.slab([[-.75,0],[-.75,.45],[-.4,.32],[-.1,.55],[.25,.3],[.55,.5],[.75,.35],[.75,0]],.03,0,0,.62,{c:['#2a4a9a','#6f5fd0']});b.cyl(.13,.02,-.42,.78,.66,{c:'#fff0b0',glow:true,rx:PI/2,n:14});b.bar([[-.95,1.05,-.05],[.95,1.05,-.05]],.018,{c:BR,n:5});b.box(1.5,.03,.16,0,1.2,-.12,{c:'#ffe2ae',glow:true})})
-  for(const [x,z,c] of [[36.85,14.45,0],[36.75,15.4,1],[36.9,16.3,2],[36.05,14.95,3],[36.05,15.85,4]]){b.lathe([[.27,0],[.3,.1],[.26,.36],[.2,.44],[.0,.46]],x,TOP,z,{n:10,c:[['#5a1a6a','#d44bb0'],['#1f5a8a','#5bc6f2'],['#8a5a1a','#ffd15a'],['#1f6f5a','#6fe0a0'],['#8a2a3a','#ff8a6a']][c]});b.ring(.29,.02,x,TOP+.12,z,{c:BR,rx:PI/2,n:14,m:4})}
+  for(const [x,z,c] of [[35.34,14.4,0],[35.34,13.5,1],[35.34,12.6,2]])   // along the lift: the way to the stair runs between them and the stage
+  {b.lathe([[.27,0],[.3,.1],[.26,.36],[.2,.44],[.0,.46]],x,TOP,z,{n:10,c:[['#5a1a6a','#d44bb0'],['#1f5a8a','#5bc6f2'],['#8a5a1a','#ffd15a'],['#1f6f5a','#6fe0a0'],['#8a2a3a','#ff8a6a']][c]});b.ring(.29,.02,x,TOP+.12,z,{c:BR,rx:PI/2,n:14,m:4})}
   b.at(37.9,TOP,13.1,-PI/2+.35,()=>{for(const s of [-1,1])b.bar([[s*.24,0,-.1],[s*.2,1.05,.05]],.022,{c:BR,n:5});b.bar([[0,0,.3],[0,1.0,.06]],.02,{c:BR,n:4});b.box(.52,.7,.03,0,.68,-.02,{c:['#241038','#4a1f6a'],bevel:.01,rx:.14});b.slab(Array.from({length:14},(_,i)=>{const a=PI*.25+PI*1.5*(i<7?i/6:(13-i)/6);return i<7?[.14*cos(a),.14*sin(a)]:[.05+.11*cos(a),.11*sin(a)]}),.015,0,.8,-.055,{c:'#ffe08a',glow:true,rx:.14});for(let i=0;i<2;i++)b.box(.34-.1*i,.05,.012,0,.56-.1*i,-.065+.013*i,{c:CREAM,rx:.14})})
  })
 }

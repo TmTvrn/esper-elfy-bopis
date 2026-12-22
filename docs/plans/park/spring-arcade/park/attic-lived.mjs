@@ -1,5 +1,6 @@
 // Small signs of who uses the Attic: a folding table on Paper Lane, slippers and a book by a nap pod, a mended quilt, scuffed boards.
-import {builder,mix,PI,sin,cos} from './kit.mjs'
+import {mix,PI,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {hash} from './hub.mjs'
 import {put} from './attic-trail.mjs'
 const F=12.08,GOLD='#e8ae48'

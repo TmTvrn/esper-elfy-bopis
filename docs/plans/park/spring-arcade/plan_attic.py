@@ -10,7 +10,7 @@ ROOTS=[7,33,67,97,127,162,187,217,244,307,337]
 def rooms_():
     # Opal Atelier turns to face the spring. Quiet garden shrinks and is built new. Paper houses open to the street.
     move('A1',-23.3,0,2)
-    cluster('TIDEFORM','2',[36.55,35.75,1.5,1.2],('2',-12.4,.9,2))
+    cluster('TIDEFORM','2',[36.55,35.75,1.5,1.2],('2',-14.6,10.75,2))
     cluster('STRAY','2',[39.3,37.6,.85,.8],('2',-19.4,4.9,2))
     drop('REST');room('REST','Quiet garden','2',[-35.5,0,12.1,12],4.3,'CARE')
     cluster('PH-W','2',[-16.6,6.2,14.2,1.25],('2',-7.05,.35,2),runs=('A3S/W',))
@@ -23,21 +23,23 @@ def rooms_():
     cluster('TWIN','2',[19.05,35.95,2.25,4.2],('2',36.5,23.3,0))
     cluster('TALLY','2',[19.85,36.05,.95,.9],('2',35.2,27.9,0))
     cluster('PACKS','2',[21.3,36.2,1.7,2.4],('2',33.4,23.8,0))
-    cluster('PEPPER','2',[24.3,35.5,1,.8],('2',32.6,26.9,0))
+    cluster('PEPPER','2',[24.3,35.5,1,.8],('2',33.6,30.3,0))
     cluster('BRAMBLE','2',[15.9,36,1.4,4],('2',24.55,37.6,0))
-    cluster('MUDBERRY','2',[14.5,40.35,9.6,7.2],('2',14.5,37.35,0))
-    cluster('A4-TENT','2',[32.1,35.9,2.4,2.0],('2',33.5,35.9,0))
+    cluster('MUDBERRY','2',[14.5,40.35,9.6,7.2],('2',14.5,37.6,0))
+    cluster('A4-TENT','2',[32.1,35.9,2.4,2.0],('2',37.25,28.3,0))
+    cluster('A4-POT','2',[34.1,36.35,1.2,1.25],('2',38.3,37.2,0))
     cluster('SCR-A3S','2',[-.25,.95,.4,4.3],None);cluster('SCR-A4','2',[25.95,34.75,10.1,.3],None);cluster('SCR-A3','2',[-27.05,29.95,.45,7.6],None)
     for q in solids:
         if q['l']=='2' and q['k']=='screen' and q['b'][:2]==[-27,30]:q['b']=[-27,33.4,.35,4.1]
     for k in ('A1','A2','A3','A3S','A4','WC2','REED2'):strip(k,'fascia','sign','crest')
     strip('A3S','floor','back','lid','strips');strip('REED2','back');strip('WC2','back');strip('A1','lid')
+    retire('2','park','2',where=lambda q:q['room']=='A1') # no carts stand in the gate
     gone=lambda q:q['l']=='2' and q['k']=='screen' and q['room'] in ('A3S','A4','')
     keep=[q for q in solids if not gone(q)];plankit.ITEMS0-=len(solids)-len(keep);solids[:]=keep
     # New solid things.
     solid('2','giant',[26.6,28.3,4.4,4.6],4.8,'giant');solid('2','peak',[27.9,17.4,5.2,5.4],7,'peak')
     solid('2','cube',[17,32.7,3.1,3],3,'cube');solid('2','camp',[36.6,23.4,1.4,4],4.3,'ridge');solid('2','camp',[33.5,24.1,1.5,1.6],2.3,'packs')
-    solid('2','letters',[15,38.4,8.4,2.2],2.6,'berry');solid('2','rock',[14.6,13.2,1,2],4,'gate W');solid('2','rock',[19.4,13.2,1.1,2],4,'gate E')
+    solid('2','letters',[15,38.65,8.4,2.2],2.6,'berry');solid('2','rock',[14.6,13.2,1,2],4,'gate W');solid('2','rock',[19.4,13.2,1.1,2],4,'gate E')
     solid('1','falls',[-2.36,12.6,4.72,.98],1.1,'falls table')
     for a in (-104,-76):solid('1','falls',[round(14.95*cos(a*pi/180)-1.0,2),round(28+14.95*sin(a*pi/180)-.4,2),2,.8],.6,'falls wing')
     for l,arr in ARCHES.items():
@@ -79,7 +81,7 @@ def walls_():
     f=lambda land,a,b,h,kind:face(land,'2',a,b,h,kind)
     f('cloud',(-39.95,17),(-39.95,14.1),5.4,'relief');f('cloud',(-39.95,11.9),(-39.95,9),5.4,'relief')
     f('cloud',(-39.95,43),(-39.95,36),5.4,'niche')
-    f('cloud',(-25.95,17),(-25.95,29.6),5.4,'shop');f('cloud',(-25.95,33.6),(-25.95,42),5.4,'niche')
+    f('cloud',(-25.95,18),(-25.95,29.6),5.4,'shop');f('cloud',(-25.95,33.6),(-25.95,42),5.4,'niche')
     f('cloud',(-25.6,42),(-14,42),5.4,'living');f('cloud',(-14,42),(-14,47.9),5.4,'niche')
     f('cloud',(-14,52),(-16.3,52),5.4,'relief');f('cloud',(-18.7,52),(-26,52),5.4,'shop');f('cloud',(-26,52),(-35.5,52),5.4,'niche')
     f('paper',(19.8,.35),(-9.1,.35),5,'living')
@@ -92,26 +94,26 @@ def small_():
     C,P,O,T='cloud','paper','orchard','tide'
     # Tide ring, facing the spring
     p('bench',T,-18.6,33.9,E_);p('bench',T,8.6,44.2,S_);p('bench',T,19.3,19.6,W_);p('bin',T,-19.2,30.4,E_);p('bench',T,-18.6,21.6,E_)
-    p('bin',T,3.6,47.3,S_);p('aed',T,3.72,48.3,S_);p('map',T,-1.2,47.6,S_);p('clock',T,-2.7,47.7,S_)
+    p('bin',T,3.6,47.3,S_);p('aed',T,3.72,48.3,S_);p('map',T,-5,47.7,S_);p('clock',T,-3.4,47.9,S_)
     p('map',T,-19.4,23.4,E_);p('map',T,19.2,23.5,W_);p('clock',T,-19.8,32.4,E_);p('clock',T,19.8,32.2,W_)
     # Cloud Garden
-    p('bin',C,-25.2,18.6,E_);p('water',C,-29.4,16.4,S_);p('safety',C,-24.9,20.4,E_);p('bench',C,-22.6,17.6,N)
+    p('bin',C,-25.2,18.6,E_);p('water',C,-29.4,16.4,S_);p('safety',C,-24.9,20.4,E_);p('bench',C,-23.1,17.6,N)
     p('tree',C,-19.6,17.6);p('tree',C,-16.6,40.2);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-20.2,40.9);p('planter',C,-13.2,40.8,E_)
     p('cartbay',C,-22.6,35.8);p('bin',C,-24.9,40.4,E_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-15.4,16.95,S_);p('water',C,-24.9,34.4,E_)
-    p('bench',C,-37.8,36.5,N);p('bin1',C,-39.4,36.6,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-32.6,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('safety',C,-30,52.55,N);p('lamp',C,-21,54.7)
+    p('bench',C,-37.6,36.05,N);p('bin1',C,-36.0,36.05,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-32.6,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('safety',C,-30,52.55,N);p('lamp',C,-21,54.7)
     # Paper Lane
     p('bin',P,-8.6,8.1,N);p('bin',P,-.9,8.1,N);p('lamp',P,-5.6,8.1);p('lamp',P,.4,8.1);p('lamp',P,6.4,8.1);p('lamp',P,12.4,8.1);p('bench',P,3.4,7.95,N);p('bench',P,9.4,7.95,N);p('planter',P,-2.6,7.95,N)
-    p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,21.2,9.6,N);p('safety',P,-7.4,.95,N);p('map',P,19.4,8.3,N);p('aed',P,22.6,9.45,N);p('stall',P,14.6,4.2,W_)
+    p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,24.2,9.55,N);p('safety',P,-7.4,.95,N);p('map',P,19.4,8.3,N);p('aed',P,22.6,9.45,N);p('stall',P,14.6,4.2,W_)
     # Orchard Trail
-    p('tree',O,24,14.6);p('bin',O,25.8,12.7,N);p('lamp',O,21.7,13);p('bench',O,23.4,17.6,E_);p('lamp',O,25.4,20.6);p('planter',O,25.2,24.4,W_)
+    p('tree',O,24,14.6);p('bin',O,25.8,12.7,N);p('lamp',O,21.7,13);p('bench',O,23.4,17.6,E_);p('lamp',O,25.4,20.6);p('planter',O,39,40.4,W_)
     p('cartbay',O,22.1,21.6);p('bin',O,21.2,23.9,S_)
-    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,38.2,13,N);p('map',O,26.6,54.9,S_);p('safety',O,20.35,30.2,W_);p('aed',O,37.2,52.4,N)
-    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bench',O,24.3,21.9,2.356);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,15.6,E_)
-    p('perch',O,18.4,30.6);p('lamp',O,21.5,36.7);p('bench',O,24.9,34,E_);p('bin',O,24.7,46.2,W_)
-    p('tree',O,20.8,46.3);p('water',O,22.4,47.6,S_);p('safety',O,26.6,52.5,N);p('bench',O,30,54.6,S_);p('bin',O,33,54.6,S_);p('lamp',O,23.6,54.6)
+    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,39.2,13.4,W_);p('map',O,26.6,54.9,S_);p('safety',O,20.35,30.2,W_);p('aed',O,37.2,52.4,N)
+    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,15.6,E_)
+    p('perch',O,18.4,30.6);p('lamp',O,26.1,36);p('bench',O,24.9,34,E_);p('bin',O,24.7,46.2,W_)
+    p('tree',O,21.4,45.4);p('water',O,22.4,47.6,S_);p('safety',O,26.6,52.5,N);p('bench',O,30,54.6,S_);p('bin',O,33,54.6,S_);p('lamp',O,23.6,54.6)
     p('tree',O,-9.8,44.6);p('planter',O,-7.6,46.2,S_);p('bin',O,-13.3,45.4,E_);p('bin',O,14.45,39.3,W_);p('safety',O,-8.4,47.7,S_)
     for x in (-12.6,12.6):p('bin',O,x,53.9,S_)
-    p('bench',O,16.4,54.6,S_);p('bench',O,-16.4,54.6,S_);p('cartbay',O,16.6,46.3)
+    p('bench',O,16.4,54.6,S_);p('bench',O,-16.4,54.6,S_)
     for q,h in (((-21,13.4),4.3),((-27.6,30.6),4.2),((-20,37.6),4.4),((-30,14.6),4.4),((-13,14),4.3)):p('pendant',C,*q,y=h)
     for i,(x,z) in enumerate(((-6,5.6),(-2,5.9),(2,5.5),(6,5.9),(10,5.5),(14,5.9),(18,5.6),(-7.6,3.3),(-3.4,2.6),(12.6,2.6),(16.4,3.1))):p('pendant',P,x,z,y=3.5+.35*(i%3))
     for x,z in ((22.6,15.6),(24.6,26.6),(31.6,35),(37.6,28.6),(22,34.8),(10.4,44.4),(-6.4,46)):p('pendant',O,x,z,y=4.6)
@@ -124,7 +126,7 @@ def figs_():
     put('fig_hushery','','2',-29.4,3.1,N)
     stand('plinth','paper',13.4,6.3,N,('sporelight_drifter',.45,1));stand('plinth','paper',17.2,5.6,N,('thornwail',.45,.874))
     stand('plinth','cloud',-28.4,20,E_,('lullabane',.45,1));stand('plinth','cloud',-28.4,27,E_,('lanterngrin',.45,.976))
-    stand('case','cloud',-24.9,29.2,E_,('crinkleton',1.05,.3),('nova_twinkle',1.55,.29),('pluvia_grey',.55,.262))
+    stand('case','cloud',-23.55,31.9,N,('crinkleton',1.05,.3),('nova_twinkle',1.55,.29),('pluvia_grey',.55,.262))
     stand('case','tide',-24.9,38.4,E_,('vitreel',1.55,.262),('puffpet',1.05,.35),('trunkle',.55,.336))
     stand('case','cloud',-34.6,50.7,E_,('bow_spectra',1.05,.233));stand('podium','cloud',-17.3,18.4,N,('big_compact',.4,.938))
 def signs_():
@@ -137,7 +139,7 @@ def signs_():
     s('exit','cloud',-39.6,2.7,10.3,E_,arrow=0);s('exit','orchard',37.75,2.9,42.7,S_,arrow=0)
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
-    for level,land,x,z,ang in (('2','paper',-4,8,pi/2),('2','cloud',-14.5,40.5,pi/2),('2','orchard',12.5,41.5,0),('2','orchard',23,37,pi),('2','cloud',-22,32.5,pi/2),('2','orchard',30,26,pi/2),('2','paper',15.5,12.5,pi),):put('map',land,level,x,z,ang)
+    for level,land,x,z,ang in (('2','paper',-4,8,pi/2),('2','cloud',-14.5,40.5,pi/2),('2','orchard',12.5,41.5,0),('2','orchard',23,37,pi),('2','cloud',-21.75,31.62,pi),('2','orchard',30,26,pi/2),('2','paper',15.5,12.5,pi),):put('map',land,level,x,z,ang)
 
 def people_():
     for w in walks: # the Loop's lane steps out behind the Falls table
@@ -147,10 +149,10 @@ def people_():
     walk([(-7,10.6),(19,10.6)],8,42,closed=False)
     walk([(-24,15.25),(-11,15.25)],3,43,closed=False)
     g=lambda x,z,ang,kind,seed:groups.append(['2',x,z,ang,kind,seed])
-    g(30.5,20.1,W_,dict(type='watching',n=8,r=4.2),44);g(28.8,30.6,S_,dict(type='watching',n=6,r=3.9),45);g(18.6,34.2,E_,dict(type='watching',n=4,r=2.7),46)
+    g(30.5,20.1,W_,dict(type='watching',n=8,r=4.2),44);g(28.3,30.6,S_,dict(type='watching',n=5,r=3.9),45);g(18.6,33.8,E_,dict(type='watching',n=3,r=2.6),46)
     g(-30.9,22.4,S_,dict(type='watching',n=5,r=3.2),47);g(-16.4,13.4,S_,dict(type='friends',n=3),48);g(-12,13.2,S_,'pair',49)
-    g(9.3,2.1,N,'pair',50);g(-1,4.4,N,'family',51);g(0,53.6,N,dict(type='friends',n=4),52);g(-6,53.7,N,'family',53);g(7,53.8,N,'pair',54)
-    g(-20.2,36.6,E_,'pair',55);g(34.6,33.2,E_,'family',56);g(24.6,51,W_,'pair',57);g(-29,40.6,N,'pair',58);g(18.8,44.9+1.2,N,'pair',59)
+    g(9.3,2.1,N,'pair',50);g(18.6,11.9,N,'family',51);g(0,53.6,N,dict(type='friends',n=4),52);g(-6,53.7,N,'family',53);g(7,53.8,N,'pair',54)
+    g(-20.2,36.6,E_,'pair',55);g(34.6,33.2,E_,'family',56);g(24.6,51,W_,'pair',57);g(-29,40.6,N,'pair',58);g(10.4,42.9,N,'pair',59)
 def jobs_():
     # One light switch for each land, by the staff way in, with the job spot in front of it.
     for land,x,z,ang,name,dx,dz in (('cloud',-34.2,16.2,N,'Cloud Garden lights',0,.55),('orchard',18.95,47.8,S_,'Orchard Trail lights',0,-.55),('paper',25.7,9.2,N,'Paper Lane lights',0,.55),('tide',-20.4,31,E_,'Upper spring lights',.55,0)):
@@ -159,5 +161,5 @@ def jobs_():
     j('fill',33.9,43.5,E_,'Fill the trail wall from the freight landing');j('fill',35.3,26.2,E_,'Hang packs at base camp');j('fill',0,1.9,S_,'Fill the paper shelf')
     j('face',5.2,2.25,N,'Fold three display boxes');j('face',-29.4,25,W_,'Straighten the plush at the pit');j('mop',-21.5,6.5,W_,'Polish the jewel glass')
     j('hand',30.7,37.6,N,'Water the orchard bed');j('mop',6,53.4,N,'Sweep blossom off the platform');j('hand',30.5,24.1,S_,'Top up the ore cart at Ember Peak')
-    j('wind',-2.7,46.6,N,'Wind the platform clock');j('bin',3.6,46.3,N,'Empty the sorting bins');j('bin',25.8,13.7,S_,'Empty the sorting bins')
-    j('fetch',22.1,20.2,N,'Bring back the stray carts');j('hand',33,43.1,S_,'Reset the lifting toy');j('scan',-31,40,N,'Find a puzzle box for an order');j('pick',34.0,45.5,E_,'Pick a day pack')
+    j('wind',-3.4,46.8,N,'Wind the platform clock');j('bin',3.6,46.3,N,'Empty the sorting bins');j('bin',25.8,13.7,S_,'Empty the sorting bins')
+    j('fetch',22.1,19.3,N,'Bring back the stray carts');j('hand',33,43.1,S_,'Reset the lifting toy');j('scan',-31,40,N,'Find a puzzle box for an order');j('pick',34.0,45.5,E_,'Pick a day pack')

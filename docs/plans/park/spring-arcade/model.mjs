@@ -232,7 +232,7 @@ export function structure(){
        pad([x+.19,z+.19,w-.38,d-.38],finishY+.055,.025,field)}
        if(k!=='S3'&&k!=='L1'){
           // Open frontage, solid end return, and a raised fascia that sets the ceiling datum.
-          const width=w*.45
+          const width=w*(k==='WC1'?.37:.45) // a cart passes between the Pond wall and the lift
           if(k!=='S7'&&k!=='SD'&&k!=='L4'&&k!=='CAFE'&&k!=='DOCK'&&k!=='BACK'&&k!=='DIN'&&!off.includes('back'))
             box(x+width/2,y+r.h*.47,z+d-.1,width,r.h*.94,.16,edge)
           if(!off.includes('fascia')){box(x+w/2,y+r.h-.23,z+.2,w-.2,.42,.38,edge)

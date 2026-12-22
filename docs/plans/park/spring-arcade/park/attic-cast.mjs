@@ -2,7 +2,8 @@
 // six-armed weaver of the Opal Atelier.
 import * as T from 'three'
 import {ctx} from '../model.mjs'
-import {builder,mix,PI,tau,sin,cos} from './kit.mjs'
+import {mix,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {Gem,hash,lerp,smooth,ramp} from './hub.mjs'
 import {time} from './clock.mjs'
 import {put} from './attic-trail.mjs'

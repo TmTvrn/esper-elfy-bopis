@@ -1,5 +1,6 @@
 // The shop fronts of the Attic: each one is a different open portal, so a guest can tell the shops apart by shape alone.
-import {builder,mix,PI,tau,sin,cos} from './kit.mjs'
+import {mix,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {hash,lerp,leafBlade} from './hub.mjs'
 import {put} from './attic-trail.mjs'
 const F=12.08,GOLD='#e8ae48',GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']

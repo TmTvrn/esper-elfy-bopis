@@ -1,7 +1,8 @@
 // What each Attic land and the Tidekeeper do when the Turn of the Tide passes. Every act starts and ends in the still pose.
 import * as T from 'three'
 import {ctx,V} from '../model.mjs'
-import {builder,solid,lit,PI,tau,sin,cos} from './kit.mjs'
+import {solid,lit,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {hash,lerp} from './hub.mjs'
 import {every,time} from './clock.mjs'
 import {since} from './turn.mjs'

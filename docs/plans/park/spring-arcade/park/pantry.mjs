@@ -98,7 +98,7 @@ function rack(ctx,out,places,{fixture,level,x,z,dir,len,dp,back,decks,line,title
 const RACKS=[
   {fixture:'A4/S',level:'2',x:35.35,z:36.75,dir:'e',len:1.2,dp:.36,back:'#1f6b3f',decks:[.45,.92],title:'SipZip bottles',
     line:[[['sip-blue',3],['sip-pink',3],['sip-lime',3]],[['sip-lime',3],['sip-blue',3],['sip-pink',3]]]},
-  {fixture:'A1/J',level:'2',x:-21.25,z:6,dir:'w',len:1.1,dp:.45,back:'#2b2a6b',decks:[.3,.95,1.32],title:'Atelier stock',
+  {fixture:'A1/J',level:'2',x:-9.74,z:9.5,dir:'e',len:1.1,dp:.45,back:'#2b2a6b',decks:[.3,.95,1.32],title:'Atelier stock',
     line:[[['glass-grove-grove',1],['plume-shard',3]],[['calyx-dawn',2],['calyx-tide',2]],[['calyx-dusk',2],['calyx-dawn',1],['calyx-tide',1]]]},
   {fixture:'S3/G',level:'0',x:-28.66,z:30,dir:'w',len:.97,dp:.18,back:'#3f7d34',decks:[1.14],foot:false,line:[[['asphalt-jelly',3]]]},
 ]

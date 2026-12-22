@@ -614,8 +614,8 @@ const DISGUISE={tide:'trunk',star:'clock',pipe:'tank',dig:'tank',yard:'tank',mar
 const SIGNAL={body:'#e9d9b4',ink:'#1d1530',up:'#ffd54a'}
 // One face of a core: local x along the face, wall plane at z=0, dressing out to -.2.
 function face(b,c,L,h,kind,dw,seed){
- // on the guest side of the Loop only a hatch's door face wears crew blue
- const freight=kind==='freight'&&(!!dw||!['market','clock','collect','midway'].includes(c.k)), body=freight?'#2c4560':c.body, frameCol=freight?'#5d7f9a':c.frame
+ // on the guest side only a hatch's door face wears crew blue; the other sides belong to the land they stand in
+ const freight=kind==='freight'&&(!!dw||['crew','under'].includes(c.k)), body=freight?'#2c4560':c.body, frameCol=freight?'#5d7f9a':c.frame
  b.box(L,h,PROUD,0,h/2,-PROUD/2,{c:[body,mix(body,'#000000',.18)]})
  // base and cornice
  b.box(L+.08,.34,.17,0,.17,-.085,{c:freight?'#1d2a3c':c.deep,bevel:.025});b.box(L+.08,.06,.19,0,.37,-.095,{c:freight?'#ff9a52':c.metal})
@@ -631,13 +631,22 @@ function face(b,c,L,h,kind,dw,seed){
  const spans=dw?[[-L/2+.22,-half],[half,L/2-.22]]:[[-L/2+.22,L/2-.22]]
  for(const [x0,x1] of spans){
    const w=x1-x0; if(w<.45)continue
-   const m=Math.max(1,Math.round(w/4.5))
+   const m=Math.max(1,Math.round(w/(freight?4.5:2.6)))
    for(let i=0;i<m;i++){
      const pw=w/m, x=x0+pw*(i+.5), ptop=Math.min(h-.62,3.4)
-     if(freight){b.box(pw-.14,.95,.04,x,.95,-.06,{c:'#5d7f9a',bevel:.012});b.box(pw-.14,ptop-2.0,.04,x,(ptop+2)/2,-.06,{c:'#46668a',bevel:.012});continue}
-     const hw=Math.min(pw/2-.1,.85),{pts}=head(c,hw,Math.min(ptop,3.3),.6)
-     b.at(x,0,0,0,()=>{b.slab([[-hw,.62],[hw,.62],...pts.slice().reverse()],.03,0,0,-.055,{c:mix(c.dark,c.deep,.35)});trim(b,c,pts,.62,-.09,.04,c.metal)
-       if(hw>.3)if(i===0)crest(b,c,0,Math.min(1.85,ptop-.6),-.11,Math.min(.24,hw*.42))})
+     if(freight){ // a ribbed apron, and a riveted plate with the Wheel stencilled on it
+       const ph=ptop-2,py=(ptop+2)/2,r=Math.min(pw*.36,ph*.4),k=Math.max(2,Math.round((pw-.3)/.24))
+       b.box(pw-.14,.95,.04,x,.95,-.06,{c:'#5d7f9a',bevel:.012});for(let j=0;j<k;j++)b.box(.07,.78,.035,x-(pw-.34)/2+(pw-.34)*j/(k-1),.95,-.09,{c:'#6f92ac',bevel:.008})
+       b.box(pw-.14,ph,.04,x,py,-.06,{c:['#3c5876','#4c6f94'],bevel:.012})
+       for(const sx of [-1,1])for(const sy of [-1,1])b.ball(.026,x+sx*(pw/2-.15),py+sy*(ph/2-.08),-.085,{c:'#c9dde0',detail:0})
+       if(r>.16){b.ring(r,.028,x,py,-.085,{c:'#c9dde0',n:20,m:4});b.ring(r*.72,.014,x,py,-.085,{c:'#c9dde0',n:16,m:3});for(let j=0;j<4;j++)b.box(.026,r*1.94,.014,x,py,-.088,{c:'#c9dde0',rz:j*PI/4});for(let j=0;j<8;j++)b.box(r*.26,r*.2,.02,x+r*1.02*cos(j*PI/4),py+r*1.02*sin(j*PI/4),-.1,{c:'#ff9a52',bevel:.006});b.cyl(r*.2,.03,x,py,-.1,{c:'#ff9a52',rx:PI/2,n:8})}
+       continue}
+     const hw=Math.min(pw/2-.1,1.05),top=Math.min(ptop,3.3),{s,pts}=head(c,hw,top,.6),scene=hw>.55&&h>3.2&&(seed+i)%3<2
+     // a blind arch, never an empty one: the land's own picture in most of them, its crest between two bands in the rest
+     b.at(x,0,0,0,()=>{b.slab([[-hw,.62],[hw,.62],...pts.slice().reverse()],.03,0,0,-.055,{c:hw>.55?[mix(c.deep,c.mid,.12),mix(c.deep,c.mid,.5)]:mix(c.dark,c.deep,.35)});trim(b,c,pts,.62,-.09,.04,c.metal)
+       if(scene)picture(b,c,2*hw-.16,.72,s+(top-s)*.4)
+       else if(hw>.3){const y=Math.min(1.85,ptop-.6),r=Math.min(.36,hw*.42);crest(b,c,0,y,-.11,r)
+         if(hw>.55)for(const [y0,k] of [[y-r-.34,1],[y+r+.34,-1]]){b.box(hw*1.5,.03,.03,0,y0,-.085,{c:c.metal});for(const q of [-.5,0,.5])b.box(.09,.09,.03,q*hw*1.1,y0+k*.09,-.085,{c:c.light,rz:PI/4,bevel:.01})}}})
      
    }
  }
@@ -822,10 +831,10 @@ export function core({land,level='0',y=0,h=5.5,box:[x,z,w,d],kind='riser',doors,
    let dw=D[side]; if(dw===true)dw={lift:1.8,stair:2.2,freight:2.4}[kind]||1.2; if(dw)dw=Math.round(Math.min(dw,F.L-(kind==='stair'?.7:1.15))*10)/10
    const how=DISGUISE[c.k]
    const g=kind==='riser'?part(`r|${c.k}|${L}|${H}|${seed%3}`,q=>disguise(q,c,L,H,how,seed%3+2))
-     :part(`f|${c.k}|${kind}|${L}|${H}|${dw||0}`,q=>face(q,c,L,H,kind,dw||0,seed))
+     :part(`f|${c.k}|${kind}|${L}|${H}|${dw||0}|${seed%3}`,q=>face(q,c,L,H,kind,dw||0,seed%3))
    tris+=stamp(g,pile,mx,y,mz,F.ang,F.L/L)
  }
- const post_=kind==='riser'&&DISGUISE[c.k]==='trunk'?'trunk':kind
+ const post_=kind==='riser'&&DISGUISE[c.k]==='trunk'?'trunk':kind==='freight'&&!['crew','under'].includes(c.k)?'lift':kind
  const P=part(`cp|${c.k}|${post_}|${H}`,q=>cornerPost(q,c,H,post_),true,false)
  for(const [px,pz] of [[x,z],[x+w,z],[x+w,z+d],[x,z+d]])tris+=stamp(P,pile,px,y,pz)
  if(crown){

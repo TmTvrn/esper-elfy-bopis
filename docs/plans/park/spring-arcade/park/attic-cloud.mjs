@@ -1,5 +1,6 @@
 // Cloud Garden's own new places: the Quiet garden, the moon arch into the Cloud Room, and the paper lanterns and houses of Paper Lane.
-import {builder,mix,PI,tau,sin,cos} from './kit.mjs'
+import {mix,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {stream} from './surfaces.mjs'
 import {Gem,hash,ramp,lerp} from './hub.mjs'
 import {mass,RIDGE} from './rock.mjs'

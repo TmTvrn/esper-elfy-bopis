@@ -68,7 +68,7 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
  function go(name,level,x,z,tx,tz,note=''){
    // real walking, where there is some: this puts the visitor there, on foot
    const put=window.study.work?.go
-   if(put)return put.call(window.study.work,level,x,z,Math.atan2(tx-x,tz-z))
+   if(put){if(put.call(window.study.work,level,x,z,Math.atan2(tx-x,tz-z))!==false)return;window.study.work.stroll?.(false)} // no floor there: show it instead
    const h=Y[level]
    views.here=[name,level,[x,h+1.62,z],[tx,h+1.7,tz],68,note]
    choose('here');$('tag').textContent=`${levels[level]}    /    Standing`
@@ -76,7 +76,8 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
  // A view by name: walkers are put where it stands, unless it looks down on the whole park or a floor.
  function visit(id,onFoot=!!walker()){
    const [,level,at,to]=views[id]
-   if(onFoot&&window.study.work?.go&&level in Y&&!id.startsWith('deck'))return window.study.work.go?.(level,at[0],at[2],Math.atan2(to[0]-at[0],to[2]-at[2]))
+   if(onFoot&&window.study.work?.go&&level in Y&&!id.startsWith('deck')&&window.study.work.go(level,at[0],at[2],Math.atan2(to[0]-at[0],to[2]-at[2]))!==false)return
+   if(walker())window.study.work?.stroll?.(false) // a walker's camera would hide the view
    choose(id)
  }
  const floorAt=(level,x,z)=>(D.floors?.[level]||[]).some(b=>inBox(b,x,z,-.4))&&!(D.holes?.[level]||[]).some(b=>inBox(b,x,z,.3))

@@ -61,7 +61,7 @@ def rooms_():
     for b in ([19.55,17.1,6.1,3.2],[21,15.65,3.2,1.45],[21,20.3,3.2,1.45]):solid('1','ride',b,4.4,'carousel')
     solid('1','stall',[30.6,20.1,5.4,2.5],3,'toss');solid('1','cart',[27.7,30.4,1.2,2.5],2.4,'sweets')
     solid('1','games',[27.45,25.75,8.0,1.8],2.1,'cabinets')
-    for x,z in ((37.3,36.1),(37.9,33.3),(36.6,31)):solid('1','table',[x-.45,z-.45,.9,.9],1.1,'high')
+    for x,z in ((38.2,33.2),(36.6,31)):solid('1','table',[x-.45,z-.45,.9,.9],1.1,'high')
     for x,z,a in seats():solid('1','bench',[x-.23,z-.23,.46,.46],.9,'house')
     solid('1','table',[-22.7,33.8,3,2.2],.85,'windup');solid('1','table',[-22.1,33.4,1.8,.4],.85,'windup');solid('1','table',[-22.1,36,1.8,.4],.85,'windup')
     solid('1','fill',[-35.5,12.02,9.3,.36],5,'slot');solid('1','seat',[5.1,57.8,1.9,1.9],.5,'nook');solid('1','table',[11.65,58.4,1.5,.6],.85,'paint')
@@ -74,14 +74,14 @@ def rooms_():
     # the orchard trunks on the dining room's south wall are solid to the glass
     for x in (-10.5,-6,6,10.5,15,19.5):solid('1','trunk',[x-1.05,0,min(2.1,20.5-x+1.05),1.25],4,'orchard')
     solid('1','oven',[-19,12.0,3.1,.3],5,'window');solid('1','oven',[-18.65,10.24,2.65,.2],2.5,'back');solid('1','oven',[-16,10.24,.1,1.75],2.5,'end');solid('1','booth',[33.8,45.3,1.3,1.3],2.6,'backstage');solid('1','worklight',[26.5,49.35,.5,.5],2.2,'backstage');solid('1','counter',[28.0,43.1,3.8,.6],1,'backstage');solid('1','desk',[-30.15,58.45,2.7,.75],1.1,'tickets');solid('1','rail',[-25.15,59.1,1.4,.5],1.7,'coats');solid('1','basin',[-25.65,40.9,.85,.85],1,'marble')
-    for x,z in ((36.85,14.45),(36.75,15.4),(36.9,16.3),(36.05,14.95),(36.05,15.85)):solid('1','stool',[x-.22,z-.22,.44,.44],.45,'puppets')
+    for x,z in ((35.34,14.4),(35.34,13.5),(35.34,12.6)):solid('1','stool',[x-.22,z-.22,.44,.44],.45,'puppets')
     solid('G','stand',[-27.6,60.4,4.75,1.4],2.8,'Split Grins')
     solid('1','vitrine',[-2.3,63.05,8.25,1.4],3,'parade');solid('1','plinth',[-1.95,72.65,2.5,2.45],.4,'parade')
     solid('1','pantry',[-26.2,12.4,7,.85],2.9,'cold');solid('1','pantry',[-26.1,15.8,9.9,2.85],2.6,'middle')
     solid('1','pantry',[-25.2,21.4,5.7,.6],1.6,'snack');solid('1','pantry',[-26.6,13.25,.6,1.5],2.4,'grown')
     # Pick shelves for the online pantry lines (park/pantry.mjs): gondola, chilled case, freezer.
     solid('1','pantry',[-28.8,19.2,.9,3.2],1.9,'gondola');solid('1','pantry',[-28.5,16.07,1.7,.66],1.75,'chilled');solid('1','pantry',[-29.4,18.43,1.3,.68],1.1,'frozen')
-    for l,b,h in (('2',[35.17,36.15,.36,1.2],1.6),('2',[-21.25,5.45,.45,1.1],2),('0',[-28.66,29.51,.18,.98],1.6)):solid(l,'pantry',b,h,'rack')
+    for l,b,h in (('2',[35.17,36.15,.36,1.2],1.6),('2',[-10.19,8.95,.45,1.1],2),('0',[-28.66,29.51,.18,.98],1.6)):solid(l,'pantry',b,h,'rack')
     solid('1','stage',[27.6,39.1,7.6,3.75],1,'band');[solid('1','rail',b,1.1,'marble') for b in ([-16.7,39.2,2.4,.2],[-14.5,39.4,.2,2.2])]
 def lay():
     rooms_()
@@ -150,7 +150,7 @@ def small_():
     p('bin',Q,-6.1,53.2,E_);p('clock',Q,-4.3,52.5,N);p('map',Q,0,52.65,N)
     p('water',Q,2.6,52.7,N)
     for z in (62.8,65.4,68):p('bench',Q,14.5,z,E_)
-    p('bin',Q,8.2,69.6);p('tree',Q,10.4,67.6);p('perch',Q,8.8,67.6,W_);p('perch',Q,10.4,69.2,N);p('lamp',Q,12.8,71.6);p('planter',Q,12.9,60.6,E_);p('bin1',Q,17.4,58.4,S_)
+    p('bin',Q,8.2,69.6);p('tree',Q,10.4,67.6);p('perch',Q,10.4,66,S_);p('perch',Q,10.4,69.2,N);p('lamp',Q,12.8,71.6);p('planter',Q,12.5,60.6,E_);p('bin1',Q,17.4,58.4,S_)
     p('lamp',Q,18.2,58.4)
     # Cast Parade: a lamp for every aisle
     # the cast behind the long window, walking toward the painted sun (park/loop-parade.mjs draws the stage)
@@ -166,21 +166,21 @@ def small_():
     p('bin',C,-31.2,37.4,S_)
     p('lamp',C,-24.4,33.2)
     for x,z in ((-24.9,39.9),(-17.6,40),(-28.2,37.4),(-19.2,36.2),(-23.6,36.6),(-15.8,37.6),(-21.4,53.6),(-29,54),(-35,53.4),(-38,45)):p('pendant',C,x,z,y=3.5)
-    p('bench',C,-22.6,59.1,S_);p('tree',C,-26.2,37.2);p('safety',C,-35,37.4,S_);p('water',C,-33.2,38.4,S_);p('map',C,-23.2,31.85,N)
+    p('bench',C,-22.6,59.1,S_);p('tree',C,-30.8,43.2);p('safety',C,-35,37.4,S_);p('water',C,-34.95,45.6,E_);p('map',C,-23.2,31.85,N)
     # Canopy Market
     p('tray',M,-12.6,8.1,N);p('wash',M,-10.7,8.15,N);p('water',M,-9.2,8.15,N);p('bin1',M,-7,8.1);p('bin',M,19.4,8.2,N)
     p('bin',M,-16.6,19.6,E_);p('planter',M,-13.8,14.6,E_);p('perch',M,-16.7,21.3,E_);p('bench',M,-27.6,24.3,S_)
-    p('bin',M,-30.2,16.9,S_);p('safety',M,-14.6,12.75,N);p('cartbay',M,-35.4,18.2);p('sconce',M,-39.85,11.2,E_,y=2.2);p('sconce',M,-39.85,14.6,E_,y=2.2);p('perch',M,-36.6,16.6,S_);p('perch',C,-36.6,53);p('clock',M,-17.4,22.6)
+    p('bin',M,-33.4,16.6,N);p('safety',M,-14.6,12.75,N);p('cartbay',M,-35.4,19.05);p('sconce',M,-39.85,11.2,E_,y=2.2);p('sconce',M,-39.85,14.6,E_,y=2.2);p('perch',M,-33.4,19.55,S_);p('perch',C,-36.6,53);p('clock',M,-17.4,22.6)
     for x in (-8,-1,6,13.2):p('lamp',M,x,8)
     p('bench',M,-4.4,8.1,N);p('bench',M,2.6,8.1,N);p('bin',M,4.6,8.1,N);p('planter',M,.6,8.1,N);p('bench',M,9.4,8.1,N);p('planter',M,11.4,8.1,N)
     p('map',M,15.7,12.4,N);p('tree',M,18.6,13.6)
     put('fig_big_oven','','1',-17.4,11.22,N,s=.85);put('crew_picker_reach','','1',-18.62,11.1,N+.5)
     # Showground
-    p('bin',G,21.2,12.6,N);p('safety',G,29.7,15.5,N);p('bin',G,38.9,20.6,W_)
+    p('bin',G,21.2,12.6,N);p('safety',G,27.6,15.4,N);p('bin',G,38.9,20.6,W_)
     p('bench',G,38.9,12.4,W_);p('bin1',G,38.9,10.6,W_);p('tree',G,28.1,21.9);p('planter',G,38.9,23,W_)
     p('bin',G,25.5,32.4,W_);p('map',G,20.2,32.2,N);p('clock',G,18.6,41.6);p('tree',G,17.4,33.6);p('lamp',G,24.9,34.4);p('bin1',G,17.4,23.6);p('lamp',G,24.9,37)
     p('water',G,24.9,40.6,W_);p('bin',G,24.6,43.6,S_)
-    p('cartbay',G,37.6,38.6,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35);p('perch',G,16.8,36);p('perch',G,16.8,37.6);p('safety',G,25.4,38.8,W_)
+    p('cartbay',G,39.05,38.6,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35.2,W_);p('perch',G,16.8,36);p('perch',G,16.8,37.6);p('safety',G,25.4,38.8,W_)
     p('bench',G,38.9,31.2,W_)
     p('fig_wander_stage',G,38.75,15.3,W_)                      # puppet stage beside the south-east stair
     # figures with floor of their own
@@ -189,9 +189,9 @@ def small_():
     # Backstage
     q=lambda k,x,z,a=0,**o:put(k,'','1',x,z,a,**o)
     q('costumerail',33.4,43.9,N);q('sofa_crew',30.6,50.9,S_);[put('pendant','crew','1',x,z,0,y=4.4) for x,z in ((28.4,45.6),(32.4,45.6),(28.4,49.6),(32.4,49.6))]
-    p('bin',G,33.4,53)
+    p('bin',G,33.4,53,N)
     p('bench',G,29,55.1,S_);p('bench',G,36,55.1,S_);p('lamp',G,32.4,55.2);p('map',G,37.4,52.9)
-    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('safety',M,-23.9,24.35,S_);p('water',G,25.1,22.8,W_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,24.4,14.2)
+    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('safety',M,-23.9,24.35,S_);p('water',G,24.6,29.6,E_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,24.4,14.2)
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='1',x=x,y=y,z=z,ang=ang,text=text,**k))
     s('shop','market',-24,4.15,12.2,N,'Sky Canteen')
@@ -217,17 +217,16 @@ def people_():
     walk([(round(x,2),round(z,2)) for x,z in ringp],22,11,closed=True)
     walk([(-4.7,82),(-4.7,58),(-7.95,53.8),(-7.95,46.4)],14,12,closed=False)
     walk([(-34,54),(-12,54)],8,14,closed=False)
-    walk([(28.6,18.7),(37.2,18.7)],6,15,closed=False)
     g=lambda x,z,ang,kind,seed:groups.append(['1',x,z,ang,kind,seed])
     g(-1,56.4,E_,dict(type='watching',n=5,r=2.6),21);g(9,58.3,S_,'pair',22)
-    g(5,82.4,N,'family',25);g(-9,83,N,'friends',26);g(26.9,31.5,E_,dict(type='queue',n=4),27);g(18.9,20.6,E_,'family',41);g(24.4,14.9,N,'friends',42);g(33.4,19.3,N,'friends',43);g(34.2,23.5,S_,'pair',44)
-    g(21.4,37.8,W_,dict(type='watching',n=5,r=2.9),28);g(-28,54.9,E_,'family',29);g(-15.5,40.4,S_,dict(type='watching',n=5,r=2.4),30)
-    g(-16.9,6.4,E_,dict(type='queue',n=5),31);g(37,27,E_,'pair',32);g(-22,14.5,S_,'pair',33);g(-23,20,N,'family',34);g(16.4,66,E_,'pair',35)
+    g(5,82.4,N,'family',25);g(-9,83,N,'friends',26);g(26.9,31.5,E_,dict(type='queue',n=4),27);g(18.9,20.6,E_,'family',41);g(13,13.2,N,'friends',42);g(7.6,54.9,N,'pair',43);g(20.2,54.6,N,'pair',44)
+    g(21.4,37.8,W_,dict(type='watching',n=5,r=2.9),28);g(-29,56.9,N,'family',29);g(-15.5,40.4,S_,dict(type='watching',n=5,r=2.4),30)
+    g(-16.9,6.4,E_,dict(type='queue',n=5),31);g(37,27,E_,'pair',32);g(-10.4,14,W_,'pair',33);g(-23,20.2,N,'pair',34);g(16.4,66,E_,'pair',35)
     # Guests on the benches, at the games and at the high tables
     sit=[dict(x=round(x,2),z=round(z,2),ang=round(a,3),pose='sit',age='child' if i in (3,12) else 'adult') for i,(x,z,a) in enumerate(seats()) if i not in (1,4,7,10,14,18)]
     crowds.append(dict(level='1',seed=51,spots=sit))
     crowds.append(dict(level='1',seed=52,spots=[dict(x=28.75+1.13*i,z=26.65+k*1.36,ang=0 if k>0 else pi,pose='stand',age='child' if i==4 else 'adult') for k,i in ((-1,0),(-1,1),(-1,3),(-1,4),(1,1),(1,2),(1,5))]))
-    crowds.append(dict(level='1',seed=53,spots=[dict(x=38.3,z=35.7,ang=-pi/2+.4,pose='stand'),dict(x=36.5,z=36.8,ang=1.2+pi/2,pose='stand'),dict(x=38.6,z=34,ang=-pi/2-.6,pose='stand')]))
+    crowds.append(dict(level='1',seed=53,spots=[dict(x=35.7,z=30.6,ang=pi/2,pose='stand'),dict(x=37.5,z=30.4,ang=-pi/2-.5,pose='stand')]))
     crowds.append(dict(level='1',seed=54,spots=[dict(x=x,z=z,ang=E_+a,pose='sit',age='child') for x,z,a in ((36.85,14.45,-.2),(36.75,15.4,0),(36.9,16.3,.25),(36.05,15.85,.1))]+[dict(x=36,z=17.4,ang=E_+.5,pose='stand')]))
 def jobs_():
     j=lambda kind,x,z,ang,note,level='1',**k:job(kind,level,x,z,ang,note,**k)

@@ -1,7 +1,8 @@
 // The orchard's own walls: bark cladding with nest boxes above the east windows, and the little root theatre on the ring side of the
 // tree station. Plan coordinates, floor at 12.08.
 import {ceiling} from './surfaces.mjs'
-import {builder,mix,PI,tau,sin,cos} from './kit.mjs'
+import {mix,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {hash,lerp,leafBlade} from './hub.mjs'
 import {put,vine,tuft} from './attic-trail.mjs'
 const F=12.08,BARK='#6b4126',HONEY='#b67a45',GOLD='#e8ae48',GREEN=['#1f7f83','#3fb7a6','#2a8f74','#5cbf6a']
@@ -15,9 +16,11 @@ function nest(b,x,y,z,s,seed){const c=['#d9663f','#2f9c93','#e0a53a','#8a5cc0'][
   else{const f=['#ff9ec4','#8fe0d8','#ffc46a','#b9a2ff'][(seed*3)%4];b.ball(.17*s,0,-.02*s,-.47*s,{c:f,detail:2,s:[.95,.9,.7]});const n=seed%3===0?1:2;for(let i=0;i<n;i++){const u=n>1?(i-.5)*.14*s:0,r=(n>1?.055:.085)*s;b.ball(r,u,.02*s,-.575*s,{c:'#fffbe8',glow:true,detail:2,s:[1,1.1,.6]});b.ball(r*.5,u+.008,.02*s,-.575*s-r*.45,{c:'#1a1024',detail:1})}
    for(const q of [-1,1])b.bar([[q*.06*s,.12*s,-.5*s],[q*.12*s,.24*s,-.56*s]],.018*s,{c:f,n:4,seg:3})}
  })}
+// a board on the wall: its face and two edges, darker at the foot
+function board(b,x,X,y,t,z,w,c0,c1){for(const [p,q,o] of [[[x,z-w],[x,z+w],1],[[X,z-w],[x,z-w],.8],[[x,z+w],[X,z+w],.8]]){const A=[p[0],y,p[1]],B=[q[0],y,q[1]],C=[q[0],t,q[1]],D=[p[0],t,p[1]],c=mix('#1a1024',mix(c0,c1,.62),o);b.tri(A,B,C,{c});b.tri(A,C,D,{c})}}
 function cladding(X,z0,z1,y0,top,b=builder(),done=true){
  const w=.36,n=Math.round((z1-z0)/w)
- for(let i=0;i<n;i++){const z=lerp(z0,z1,(i+.5)/n),h=hash(i,7),yb=y0-.1-.22*h,t=top(z);let y=yb;for(let k=0;y<t-.05;k++){const e=Math.min(t,y+1.1+.9*hash(i,k)),c=BOARD[Math.floor(hash(i,k+3)*6)];b.box(.05+.035*hash(k,i),e-y-.015,(z1-z0)/n-.02,X-.04,(e+y)/2,z,{c:[mix(c,'#3a1f3c',.28),c]});y=e}
+ for(let i=0;i<n;i++){const z=lerp(z0,z1,(i+.5)/n),h=hash(i,7),yb=y0-.1-.22*h,t=top(z);let y=yb;for(let k=0;y<t-.05;k++){const e=Math.min(t,y+1.1+.9*hash(i,k)),c=BOARD[Math.floor(hash(i,k+3)*6)];board(b,X-.065-.0175*hash(k,i),X,y,e-.015,z,((z1-z0)/n-.02)/2,mix(c,'#3a1f3c',.28),c);y=e}
    b.tri([X-.09,yb,z-w*.45],[X-.09,yb,z+w*.45],[X-.09,yb-.13-.1*h,z],{c:'#6e4636'});b.tri([X-.09,yb,z-w*.45],[X-.09,yb-.13-.1*h,z],[X-.09,yb,z+w*.45],{c:'#6e4636'})}
  for(const [y,r] of [[y0+.02,.1],[y0+1.35,.055]])b.bar(Array.from({length:Math.ceil((z1-z0)/1.2)+1},(_,i)=>[X-.16-.03*sin(i*2.1),y+.05*sin(i*1.7),Math.min(z1,z0+i*1.2)]),r,{c:[BARK,HONEY],n:6,seg:60})
  const m=Math.round((z1-z0)/2.4);for(let i=0;i<=m;i++){const z=lerp(z0+.2,z1-.2,i/m),t=top(z)
@@ -33,7 +36,7 @@ function cladding(X,z0,z1,y0,top,b=builder(),done=true){
      if(k===3)for(let q=0;q<3;q++){const zz=zm-.6+q*.6;b.lathe([[0,0],[.14,.04],[.17,.2],[.12,.24]],X-.28,y0+.22,zz,{n:8,c:['#a8502f','#e08a56']});tuft(b,X-.28,y0+.42,zz,.6,i*7+q,5)}}
  }
  for(let i=0;i<(z1-z0)*1.5;i++){const z=lerp(z0,z1,hash(i,40)),t=top(z);vine(b,X-.28-.18*hash(i,43),t-.12,z,.6+1.5*hash(i,41),i,0,.12)}
- for(let i=0;i<(z1-z0)*7;i++){const z=lerp(z0,z1,hash(i,50)),t=top(z);leafBlade(b,[X-.22,t-.1-.35*hash(i,53),z],PI+(hash(i,51)-.5)*1.7,.4+.3*hash(i,52),.16,GREEN[i%4],-.55)}
+ for(let i=0;i<(z1-z0)*5;i++){const z=lerp(z0,z1,hash(i,50)),t=top(z);leafBlade(b,[X-.22,t-.1-.35*hash(i,53),z],PI+(hash(i,51)-.5)*1.7,.46+.32*hash(i,52),.19,GREEN[i%4],-.55)}
  if(done)put(b,'orchard cladding')
 }
 // ---- the root theatre: a lit scene in a frame of living wood, with drawn curtains on either side ---------------------------
@@ -97,5 +100,7 @@ function story(){
 function overs(){for(const [x0,z0,x1,z1] of [[-5.4,48.6,-3.4,51.6],[-3.4,48.6,3.4,52],[26.6,12,28.6,15],[31.8,12,35,15],[20.6,24.6,24.2,31.4],[16.5,48,19.7,51]])ceiling({land:'orchard',level:'2',y:19.62,drop:.9,outline:[[x0,z0],[x1,z0],[x1,z1],[x0,z1]]})
  ceiling({land:'cloud',level:'2',y:18.2,drop:.9,outline:[[-24.2,24.6],[-20.6,24.6],[-20.6,31.4],[-24.2,31.4]]})}
 // The lift house by the ember log wears the same boards, roots and nests on the side that faces the camp.
-function lifthouse(){const b=builder();b.at(24.24,0,28,PI,()=>cladding(0,-3.3,3.3,F+.95,()=>F+5.2,b,false));put(b,'lift house cladding')}
+function lifthouse(){const b=builder();b.at(24.24,0,28,PI,()=>cladding(0,-3.3,3.3,F+.95,()=>F+5.2,b,false));put(b,'lift house cladding')
+ // the crew shafts wear them too, wherever a guest comes out beside one
+ const c=builder();for(const [x,z,a,h] of [[35.3,13.5,PI,1.55],[-12.15,51.26,-PI/2,1.62],[18.05,51.26,-PI/2,1.62],[16.24,49.6,0,1.6]])c.at(x,0,z,a,()=>cladding(0,-h,h,F+.4,()=>F+5.15,c,false));put(c,'shaft cladding')}
 export function orchard(){lifthouse();overs();story();cladding(39.9,12.3,43,15.3,()=>19.2);theatre()}

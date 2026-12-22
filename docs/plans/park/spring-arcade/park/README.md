@@ -139,8 +139,10 @@ The parts every land uses.
 | [attic-acts.mjs](attic-acts.mjs) | What each Attic land and the Tidekeeper do when the Turn of the Tide passes. |
 | [attic-cast.mjs](attic-cast.mjs) | The keepers of two Attic shops and their floors: the conductor of the Crystal Choir with the floor that answers a step, and the six-armed weaver of the Opal Atelier. |
 | [attic-cloud.mjs](attic-cloud.mjs) | Cloud Garden's own new places: the Quiet garden, the moon arch into the Cloud Room, and the paper lanterns and houses of Paper Lane. |
+| [attic-evening.mjs](attic-evening.mjs) | One great lamp for each Attic land, large enough to be read from the other side of the spring: a sleeping moon for the Cloud Garden, a folded lantern dragonet for Paper Lane, an open blossom for the Orchard Trail. |
 | [attic-eye.mjs](attic-eye.mjs) | The ceiling over the spring: twelve painted petals round the glass eye, open to the sky, washed by brass bowls hung below. |
 | [attic-fronts.mjs](attic-fronts.mjs) | The shop fronts of the Attic: each one is a different open portal, so a guest can tell the shops apart by shape alone. |
+| [attic-lean.mjs](attic-lean.mjs) | Keeps the spring and the top floor light. |
 | [attic-lived.mjs](attic-lived.mjs) | Small signs of who uses the Attic: a folding table on Paper Lane, slippers and a book by a nap pod, a mended quilt, scuffed boards. |
 | [attic-orchard.mjs](attic-orchard.mjs) | The orchard's own walls: bark cladding with nest boxes above the east windows, and the little root theatre on the ring side of the tree station. |
 | [attic-trail.mjs](attic-trail.mjs) | Orchard Trail, the outdoor land of the Attic: a rock gate, the stone giant that holds a small mountain, a cooled lava path, the camp under Twinmoon Ridge and the lookout over the train. |

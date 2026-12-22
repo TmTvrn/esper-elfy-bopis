@@ -144,6 +144,26 @@ def walk(l,crew=False):
 
 # Small things: what every stretch of guest floor needs within reach, in metres. Extinguisher and defibrillator
 # distances follow NFPA 10 (22.9 m) and a three-minute round trip.
+PASS=1.2          # metres left beside every thing for a cart, a pram or a wheelchair
+def pinch(width=PASS,near=4.5,far=11):
+    """Things that close a way through: a body this wide passed here before the thing stood there, and now has no way round within `far` metres."""
+    from shapely.strtree import STRtree
+    parts=lambda g:[q for q in getattr(g,'geoms',[g]) if q.area>.05]
+    found=[]
+    for l in Y:
+        slab=plate(l).difference(spring) if l=='0' else plate(l)
+        fixed=[B(q['b']) for q in solids if q['l']==l and q['solid']]
+        placed=[(p,g) for p,g in ((p,foot(p)) for p in props if p[1]==l and p[5]>=0) if g and g.within(slab.buffer(.3))]
+        every=fixed+[g for _,g in placed];tree=STRtree(every)
+        for i,(p,g) in enumerate(placed):
+            c=Point(p[2],p[3]);big=c.buffer(far)
+            free=slab.intersection(big).difference(unary_union([every[j] for j in tree.query(big) if j!=len(fixed)+i]))
+            rim=c.buffer(near-width/2-.12).exterior.buffer(.1);after=parts(free.difference(g).buffer(-width/2+.001))
+            for a in parts(free.intersection(c.buffer(near)).buffer(-width/2+.001)):
+                sides=[s for s in ({n for n,q in enumerate(after) if q.intersection(w).area>.01} for w in parts(a.intersection(rim))) if s]
+                if len(sides)>1 and not set.intersection(*sides):found.append((f'leaves less than {width} m to pass',p));break
+    return found
+
 REACH=dict(bin=12,seat=18,water=36,map=30,safety=22.9,aed=45,clock=40)
 KINDS=dict(bin=('bin','bin1'),seat=('bench','perch'),water=('water',),map=('map',),safety=('safety',),aed=('aed',),clock=('clock',))
 def small(strict=False):
@@ -182,6 +202,7 @@ def small(strict=False):
         at=np.array([[p[2],p[3]] for p in props if p[1]=='0' and p[0].rsplit('_',1)[0] in KINDS[need]])
         d=np.sqrt(((pts[:,None]-at[None])**2).sum(-1)).min(1)
         if d.max()>REACH[need]:faults.append((f'Rail: {need} up to {d.max():.0f} m away, limit {REACH[need]}',[float(v) for v in pts[d.argmax()]],f'{(d>REACH[need]).mean():.0%} of the ground'))
+    faults+=pinch()
     for f in faults:print('small things:',*f)
     print(len(props),'small things,',len(faults),'faults')
     if strict:assert not faults

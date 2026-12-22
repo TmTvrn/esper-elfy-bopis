@@ -149,8 +149,8 @@ def small_():
     # Bright Street
     P('bin1','dig',L,-4.3,51.98,NORTH)
     P('bench','dig',L,-24,55.55,0);P('bin','dig',L,-21.4,55.6,0)
-    P('map','dig',L,-26.8,55.55,0);P('planter','dig',L,-33.6,55.6,0);P('bench','dig',L,-33.6,52.95,NORTH);P('water','dig',L,-19.6,58.5,EAST)
-    P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-34.9,55.3,0);P('bin','dig',L,-35.7,52.85,NORTH)
+    P('map','dig',L,-26.8,55.55,0);P('planter','dig',L,-39.2,52.8,0);P('bench','dig',L,-37.2,52.8,NORTH);P('water','dig',L,-19.6,58.5,EAST)
+    P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-35.6,52.7,0);P('bin','dig',L,-34.4,52.7,NORTH)
     for x in (-11.5,-7.5):P('pendant','dig',L,x,54.4,0,y=5.05)
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
     # spur, court and lane
@@ -246,7 +246,7 @@ def switches_():
 
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
-    for level,land,x,z,ang in (('0','tide',25,47,pi/2),('0','yard',22.5,67,pi/2),('0','tide',-7,49,pi),('0','tide',36,42,-pi/2),):put('map',land,level,x,z,ang)
+    for level,land,x,z,ang in (('0','tide',25,47,pi/2),('0','yard',22.5,67,pi/2),('0','tide',-8.3,47.6,0),('0','tide',36,42,-pi/2),):put('map',land,level,x,z,ang)
 
 def people_():
     G=lambda *a:groups.append([L,*a])

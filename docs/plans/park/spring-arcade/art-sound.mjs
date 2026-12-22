@@ -61,7 +61,7 @@ export default function build(){
  //   Front   : three ribbed listening shells with headphones (z 61.6 to 62.95), a walnut soffit with a string of warm bulbs over the threshold.
  //   Path    : seven flush bloom pads (the old Noise Parade keys) wind from the front glass up the west side to the Taffy Circuit pod.
  //   Centre  : Pulse Garden room landmark at (-14.0, 66.4), 2.75 m tall, on a round rug under a warm medallion.
- //   Stations: Rift Echo Drums (-10.5, 65.0), Echo Mix (-9.7, 70.0), Taffy Circuit Pixel Pod (-16.4, 77.3), each beside its shelf run.
+ //   Stations: Rift Echo Drums (-10.5, 65.0), Echo Mix (-9.7, 70.0), Taffy Circuit Pixel Pod (-16.4, 76.8), each beside its shelf run.
  //   Walls   : felt fins on the Grin wall, a small Glowcurl wheel echo on the north wall.
  // =====================================================================================================
  const G1=group('sound1')
@@ -204,7 +204,7 @@ export default function build(){
    face(petal(.15,0,.42),petal(.98,.11,.58),petal(.58,.24,.78))
   }
  }
- for(const [x,z,w,d] of [[GX,GZ,2.55,2.45],[-10.5,65,1.62,.98],[-9.7,70,1.22,1.02],[-8.2,70,.96,.78],[-13,70,2.55,1.58],[-16.2,77.3,1.6,1.3],[-11,73.6,1.72,1.72],[-17.0,62.35,1.2,1.1],[-13.4,62.35,1.2,1.1],[-9.8,62.35,1.2,1.1]]){
+ for(const [x,z,w,d] of [[GX,GZ,2.55,2.45],[-10.5,65,1.62,.98],[-9.7,70,1.22,1.02],[-8.2,70,.96,.78],[-13,70,2.55,1.58],[-15.7,76.8,1.6,1.3],[-11,73.6,1.72,1.72],[-17.0,62.35,1.2,1.1],[-13.4,62.35,1.2,1.1],[-9.8,62.35,1.2,1.1]]){
   pool(x,FL+.019,z,w,d,'#220f32',.87)
  }
  // ---- Walnut soffit at the entrance.
@@ -961,10 +961,10 @@ export default function build(){
  // TAFFY CIRCUIT PIXEL POD (Products #77, name still open against Studio #66): the kids' hero. Coral arched shell, iridescent rim round a black pixel
  // screen, lime cross pad, blue dial, one clear bead loop with a fourth bead about to slide on. New: plump candy-tube wordmark on the backdrop,
  // the #79 charging disc on the plinth, an Echo Mix snap socket on the pod's east side with a mini shell docked.
- // Station at (-16.2, 77.3), facing south: backdrop panel 1.39 m south of the north run L2/W (z 79.05), 1.28 m clear of the felt fins (x -18.41).
+ // Station at (-15.7, 76.8), facing south: backdrop panel 1.89 m south of the north run L2/W (z 79.05), 1.8 m clear of the felt fins (x -18.41).
  // =====================================================================================================
  {
-  const f=frame(-16.2,Y1,77.3,-PI/2),ink='#240f31',cream='#ffefc2'
+  const f=frame(-15.7,Y1,76.8,-PI/2),ink='#240f31',cream='#ffefc2'
   const beats=['#ff318e','#ffc711','#17efff','#ca59ff']
   const vertex=(x,h,v,c,k=1,a=1)=>pt(f.at(x,h,v),c,k,a)
   const line=(p,r,c=gold)=>wire(p.map(b=>f.at(...b)),r,c)
@@ -1038,12 +1038,12 @@ export default function build(){
   }
   const jewel=(x,y,v,w,h,d,c,a=0)=>f.part('stone',x,y,v,w,h,d,c,a,0,true)
   const pebble=(x,y,z,w,h,d,c,a=0)=>f.part('round',x,y,z,w,h,d,c,a)
-  const onStand=(u,v,n,profile)=>turned(-16.2+u,6.72,77.3-v,n,profile)
+  const onStand=(u,v,n,profile)=>turned(-15.7+u,6.72,76.8-v,n,profile)
 
   // =========================================================================
   // 1) HERO PIXEL POD PLINTH (1.22 x 0.82 m, preserving PIXEL POD crisp & clear)
   // =========================================================================
-  pool(-16.2,FL+.019,77.3,.92,.72,'#1e0a2c',.92,16)
+  pool(-15.7,FL+.019,76.8,.92,.72,'#1e0a2c',.92,16)
   f.part('box',0,.115,0,1.16,.05,.76,'#240b2d')
   f.part('box',0,.145,0,1.21,.016,.81,'#d48654')
   f.part('box',0,.415,0,1.2,.54,.8,'#411539')
@@ -1067,8 +1067,8 @@ export default function build(){
    tile(x,.606,.406,.208,.009,'#fff6dc')
    glow(x,.594,.408,.215,.092,c,.64)
   })
-  pool(-16.2,6.722,77.3,.59,.36,'#671d43',.91)
-  pool(-16.2,6.723,77.12,.52,.22,'#ff9648',.28,12)
+  pool(-15.7,6.722,76.8,.59,.36,'#671d43',.91)
+  pool(-15.7,6.723,76.62,.52,.22,'#ff9648',.28,12)
   for(const x of [-.24,.24])for(const z of [-.09,.09]){
    pool(...f.at(x,.723,z),.135,.085,'#411036',.95,8)
    onStand(x,z,10,[[.061,0,'#8f2950'],[.066,.016,'#ff9eb8'],[.061,.036,'#ffd4c4'],[.047,.05,'#b43051']])
@@ -1160,7 +1160,7 @@ export default function build(){
   }
   glow(-.385,1.061,.065,.11,.17,AQUA,.44)
   // Clipped Echo Mix coiled spiral shell on right cheek (clear whorl head-on)
-  const echo=frame(-15.815,7.074,77.26,-.74)
+  const echo=frame(-15.315,7.074,76.76,-.74)
   echo.part('post',0,0,.006,.116,.076,.116,'#5b2f64',0,PI/2)
   echo.part('post',0,0,.048,.108,.032,.108,'#ffe3c2',0,PI/2,true)
   echo.part('post',0,0,.066,.094,.012,.094,'#1466d8',0,PI/2,true)
@@ -1501,7 +1501,7 @@ export default function build(){
   petalBloom(1.48,.58,.64,'#ffb448','#ffe898',.62)
   petalBloom(2.12,-.25,.58,'#ffac42','#ffe48e',.56)
   petalBloom(2.88,-.82,.50,'#ffa63c','#ffdf86',.48)
-  pool(-16.2,FL+.017,76.35,.95,.68,'#ffaa4e',.32,14)
+  pool(-15.7,FL+.017,75.85,.95,.68,'#ffaa4e',.32,14)
 
   // =========================================================================
   // 9) LEFT FLUTED TANGERINE ACOUSTIC FIN NOTE-LIGHTS & TUNING-FORK SEEDLINGS
@@ -1633,7 +1633,7 @@ export default function build(){
  // Echo Pulse: an alien drum for the bohemian music corner of the north run L2/W. The rawhide skin, surf wave and kraft tag are gone.
  // imgB45 (Local Astra's B4 master): the head now carries the master's carved copper rim with its ECHO PULSE lettering and rope lashings, flowing glass
  // ribbons with waveform pulses and three touch centres. Shown in its TAP state: rings of light lift off the teal touch centre (static).
- //   Station at (-10.9, 77.3), facing south, mirrored from the Taffy pod. Plinth 1.8 x 1.0 m (x -11.8..-10.0, z 76.8..77.8), top y 6.37.
+ //   Station at (-10.9, 76.8), facing south, mirrored from the Taffy pod. Plinth 1.8 x 1.0 m (x -11.8..-10.0, z 76.3..77.3), top y 6.37.
  //   Head 0.94 m across (about 2.3x), tilted back 29 degrees to face a cart. 1.25 m to the run L2/W (z 79.05); open on the other three sides.
  // Effects dial: #283's slim device (knurled dial, bars, power ring, cable, hanging blister card) kept whole in its own small display beside Echo Mix.
  //   The Fix & Flow wordmark and scene are gone; the card carries the Echo Mix spiral badge and "Effects Dial". Plinth (-8.2, 70.0), 0.53 m east of Echo Mix, 0.55 m from the east wall.
@@ -1666,7 +1666,7 @@ export default function build(){
  // pearl bead in concentric rings. The head is the master's own drum art (384 px disc, logos/echopulse-drum.png); the rim, bead relief, lashing knots,
  // body and legs are modelled round it. The tap state is the same static rings of light, now rising from the teal touch centre.
  {
-  const f=frame(-10.9,Y1,77.3,-PI/2)
+  const f=frame(-10.9,Y1,76.8,-PI/2)
   const TILT=-.5,R=.47,WOOD='#5a3016',COPPER='#b8702a',ROPE='#ead7a6'
   // touch centres in head-plane metres (a right, b up), measured on the master as fractions of the rim radius
   const TOUCH=[[.38*R,.45*R,'#aef8ff',AQUA],[-.59*R,.04*R,'#ffd2a0',TAN],[.21*R,-.46*R,'#ffb6ff',PINK]]
@@ -1709,7 +1709,7 @@ export default function build(){
    m.p('stone',0,.0,-.07,.2,.06,.1,'#6b3b4f')
   }
   // floor ripples: the tap travels into the room
-  for(const [r,c] of [[1.3,'#f3b5d3'],[1.6,'#a9e6ef']])put('band',-10.9,FL+.012,77.3-.2,r,r,.12,c,PI/2)
+  for(const [r,c] of [[1.3,'#f3b5d3'],[1.6,'#a9e6ef']])put('band',-10.9,FL+.012,76.8-.2,r,r,.12,c,PI/2)
  }
 
  {
@@ -2210,10 +2210,10 @@ export default function build(){
   pool(GX,GZ,3.4,'255,120,90');pool(GX,GZ,2.2,'110,230,230')
   for(const [x,rgb] of [[-17.0,'255,95,184'],[-13.4,'182,255,31'],[-9.8,'42,107,255']])pool(x,61.5,1.9,rgb)
   for(const [x,z] of [[-15.2,60.9],[-16.0,63.2],[-16.8,65.5],[-17.1,67.8],[-16.8,70.1],[-16.4,72.4],[-16.3,74.7]])pool(x,z,.8,'255,200,140')
-  pool(-10.5,63.4,1.8,'182,255,31');pool(-9.7,68.6,1.7,'80,140,255');pool(-16.2,75.6,2.0,'255,110,190')
+  pool(-10.5,63.4,1.8,'182,255,31');pool(-9.7,68.6,1.7,'80,140,255');pool(-15.7,75.6,2.0,'255,110,190')
   pool(-10.9,76.4,2.4,'170,120,255');pool(-10.9,76.4,1.4,'60,230,200');pool(-8.2,68.9,1.3,'80,140,255')
   lamp(-10.9,8.3,75.6,'#c8b0ff',8,6)
-  lamp(-13,8.4,63.5,'#ffbd6a',9,8);lamp(-13,8.4,73,'#ffbd6a',9,8);lamp(GX,FL+2.0,GZ,'#ff8a6a',7,6);lamp(-16.2,8.3,75.2,'#ffc0e0',8,6)
+  lamp(-13,8.4,63.5,'#ffbd6a',9,8);lamp(-13,8.4,73,'#ffbd6a',9,8);lamp(GX,FL+2.0,GZ,'#ff8a6a',7,6);lamp(-15.7,8.3,75.2,'#ffc0e0',8,6)
  }
  group('sound1')
 

@@ -160,7 +160,7 @@ function house(b){
 }
 function tables(b){
  // each table is a drum on a brass leg with its own shaded lamp; stools are small drums
- for(const [x,z,k] of [[37.3,36.1,0],[37.9,33.3,1],[36.6,31.0,2]]){
+ for(const [x,z,k] of [[38.2,33.2,1],[36.6,31.0,2]]){
   b.lathe([[.32,0],[.3,.05],[.07,.14],[.06,.86],[.16,.95]],x,TOP,z,{n:9,c:[BR2,BR]});b.cyl(.44,.2,x,TOP+1.0,z,{c:[PINK2,PARTY[k*2]],n:14});b.ring(.445,.03,x,TOP+1.1,z,{c:BR,rx:PI/2,n:18,m:5});b.cyl(.43,.02,x,TOP+1.11,z,{c:CREAM,n:14})
   for(let i=0;i<10;i++){const a=i*tau/10;b.bar([[x+.45*cos(a),TOP+.92,z+.45*sin(a)],[x+.45*cos(a+.31),TOP+1.08,z+.45*sin(a+.31)]],.01,{c:CREAM,n:3})}
   b.cyl(.015,.34,x,TOP+1.28,z,{c:BR,n:5});b.lathe([[.17,0],[.1,.15],[.03,.19]],x,TOP+1.4,z,{n:8,c:[PARTY[k*2+1],CREAM]});b.ball(.07,x,TOP+1.4,z,{c:WARM,glow:true})

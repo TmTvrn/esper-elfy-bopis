@@ -1,7 +1,8 @@
 // Orchard Trail, the outdoor land of the Attic: a rock gate, the stone giant that holds a small mountain, a cooled lava path,
 // the camp under Twinmoon Ridge and the lookout over the train. Plan coordinates, floor at 12.08.
 import {ctx} from '../model.mjs'
-import {builder,solid,lit,glass,mix,PI,tau,sin,cos} from './kit.mjs'
+import {solid,lit,glass,mix,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import * as T from 'three'
 import {Gem,hash,ramp,smooth,lerp,leafBlade,bell} from './hub.mjs'
 import {mass,shard,SAND,RIDGE,BASALT} from './rock.mjs'
@@ -10,8 +11,8 @@ const GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
 export function put(b,name,level='2',ground=false){const g=b.done(ground);for(const [k,m] of [['solid',solid],['glow',lit],['glass',glass]])if(g[k]){const o=new T.Mesh(g[k],m);o.name=name;ctx.group('trail'+level).add(o)}}
 export const rocks=(g,name)=>ctx.group('trail2').add(g.mesh(solid,name))
 export function tuft(b,x,y,z,s,seed,n=6){for(let i=0;i<n;i++)leafBlade(b,[x+(hash(seed,i)-.5)*.2*s,y,z+(hash(seed,i+7)-.5)*.2*s],hash(seed,i+3)*tau,(.38+.3*hash(seed,i+20))*s,.085*s,GREEN[i%4],.7)}
-export function bloom(b,x,y,z,s,c){b.bar([[x,y,z],[x+.03*s,y+.2*s,z]],.012*s,{c:'#3f8f5a',n:4,seg:2});for(let j=0;j<5;j++){const a=tau*j/5;b.ball(.055*s,x+.03*s+.055*s*cos(a),y+.22*s,z+.055*s*sin(a),{c,s:[1,.6,1],detail:0})}b.ball(.035*s,x+.03*s,y+.24*s,z,{c:'#ffe28a',glow:true,detail:0})}
-export function vine(b,x,y,z,l,seed,dx=0,dz=0){const n=Math.ceil(l/.16);for(let i=0;i<n;i++){const u=i/n;b.ball(.085-.045*u,x+.04*sin(i*1.9+seed)+dx*u,y-i*.16,z+.04*cos(i*1.3+seed)+dz*u,{c:i%4===3?'#ff93c0':GREEN[(i+Math.floor(seed))%4],s:[1,1.2,.7],detail:0})}}
+export function bloom(b,x,y,z,s,c){b.bar([[x,y,z],[x+.03*s,y+.2*s,z]],.012*s,{c:'#3f8f5a',n:4,seg:2});for(let j=0;j<5;j++){const a=tau*j/5;b.ball(.055*s,x+.03*s+.055*s*cos(a),y+.22*s,z+.055*s*sin(a),{c,s:[1.15,.6,1.15],gem:true})}b.ball(.035*s,x+.03*s,y+.24*s,z,{c:'#ffe28a',glow:true,detail:0})}
+export function vine(b,x,y,z,l,seed,dx=0,dz=0){const n=Math.ceil(l/.16);for(let i=0;i<n;i++){const u=i/n;b.ball(.085-.045*u,x+.04*sin(i*1.9+seed)+dx*u,y-i*.16,z+.04*cos(i*1.3+seed)+dz*u,{c:i%4===3?'#ff93c0':GREEN[(i+Math.floor(seed))%4],s:[1.15,1.5,.7],gem:true})}}
 
 // ---- the giant --------------------------------------------------------------------------------------------------------
 function giant(){
@@ -123,7 +124,7 @@ function trellis(x0,x1,z,y0,h){
  const fruit=['#ff9a4a','#ff6f8f','#ffd25a','#8fe0a0']
  for(let i=0;i<=n;i++){const x=lerp(x0,x1,i/n);b.cyl(.035,h,x,F+y0+h/2,z,{c:BARK,n:6});b.ball(.06,x,F+y0+h+.03,z,{c:GOLD})}
  for(const s of [-1,1])for(let i=-3;i<n;i++){const a=[lerp(x0,x1,(s>0?i:n-i)/n),y0],e=[a[0]+s*(x1-x0)/n*3,y0+h],t0=Math.max(0,s>0?(x0-a[0])/(e[0]-a[0]):(x1-a[0])/(e[0]-a[0])),t1=Math.min(1,s>0?(x1-a[0])/(e[0]-a[0]):(x0-a[0])/(e[0]-a[0]));if(t1-t0>.05)b.bar([[lerp(a[0],e[0],t0),F+lerp(a[1],e[1],t0),z-.02],[lerp(a[0],e[0],t1),F+lerp(a[1],e[1],t1),z-.02]],.018,{c:'#a5764f',n:4,seg:2})}
- for(let i=0;i<n*58;i++){const x=lerp(x0,x1,hash(i,90)),y=F+y0+h*hash(i,91);leafBlade(b,[x,y,z-.05-.12*hash(i,95)],-PI/2+(hash(i,92)-.5)*2.4,.4+.24*hash(i,93),.2,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],-.75+.45*hash(i,94));if(i%7===0)b.ball(.12,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
+ for(let i=0;i<n*46;i++){const x=lerp(x0,x1,hash(i,90)),y=F+y0+h*hash(i,91);leafBlade(b,[x,y,z-.05-.12*hash(i,95)],-PI/2+(hash(i,92)-.5)*2.4,.44+.26*hash(i,93),.225,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],-.75+.45*hash(i,94));if(i%7===0)b.ball(.12,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
  put(b,'bean trellis')
 }
 export function trail(){giant();ridgeGate();lavaPath();camp();trellis(26.6,32.1,34.98,.35,3.0)}

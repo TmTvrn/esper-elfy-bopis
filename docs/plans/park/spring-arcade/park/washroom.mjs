@@ -94,7 +94,7 @@ function wayIn(l){
  if(r){const [x,z,w]=r.b;out.push([[x,z-.012],[x+w,z-.012],2.46,.4,'end'])}
  if(s){const [x,z,w,d]=s.b;out.push([[x,z-.01],[x+w,z-.01],2.56,1.2,'end'],[[x+w,z+d+.01],[x,z+d+.01],2.56,4.4,'end'])}
  // Both sides of the short wall that screens the room from the walk.
- for(const k of ['WC','REED']){const r=P.rooms[k+l],[x,z,w,d]=r.b;if(r.off?.includes('back'))continue;out.push([[x,z+d-.19],[x+w*.45,z+d-.19],2.56,2.2,'end'],[[x+w*.45,z+d-.01],[x,z+d-.01],2.56,.9,'end'])}
+ for(const k of ['WC','REED']){const r=P.rooms[k+l],[x,z,w,d]=r.b;if(r.off?.includes('back'))continue;const f=k+l==='WC1'?.37:.45;out.push([[x,z+d-.19],[x+w*f,z+d-.19],2.56,2.2,'end'],[[x+w*f,z+d-.01],[x,z+d-.01],2.56,.9,'end'])}
  return out
 }
 

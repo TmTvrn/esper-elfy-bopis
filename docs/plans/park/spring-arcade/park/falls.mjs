@@ -1,7 +1,8 @@
 // What frames the spring: the Falls table on the Loop with its little viaduct, and the lit display arches at the root columns.
 import * as T from 'three'
 import {ctx} from '../model.mjs'
-import {builder,solid,lit,glass,mix,PI,tau,sin,cos} from './kit.mjs'
+import {solid,lit,glass,mix,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {hash,lerp,leafBlade,bell} from './hub.mjs'
 import {fall} from './water.mjs'
 const CZ=28,GOLD='#e8ae48',BRONZE='#8d5a2b',PLUM='#2f2350',VIOLET='#4f3a7d',LILAC='#7d62ad',NIGHT='#171345'
@@ -78,7 +79,7 @@ function arch(b,seed,wd=1.2,H=2.5,k=1){
  const out=[[-w,.38],[-w,sp+.1],[-w,sp+.52],[-w*.45,H-.1],[0,H],[w*.45,H-.1],[w,sp+.52],[w,sp+.1],[w,.38]]
  for(const z of [-D,D])for(let i=0;i<8;i++){const o={c:i%2?VIOLET:'#5a4490'},A=[...path[i],z],B=[...path[i+1],z],C=[...out[i+1],z],E=[...out[i],z];Q(b,A,B,C,E,o);Q(b,A,E,C,B,o)}
  for(let i=0;i<8;i++){const [a,c]=out[i],[d,e]=out[i+1],o={c:PLUM};Q(b,[a,c,-D],[a,c,D],[d,e,D],[d,e,-D],o)}
- for(const z of [-D-.01,D+.01]){b.bar(path.map(([x,y])=>[x,y,z]),.032,{c:GOLD,n:5,seg:16});b.bar(path.map(([x,y])=>[x*.95,y-.012,z*.98]),.012,{c:'#ffe9b0',glow:true,n:4,seg:16});b.bar(out.slice(2,7).map(([x,y])=>[x,y+.02,z]),.022,{c:GOLD,n:4,smooth:false});b.ball(.07,0,H-.17,z,{c:'#39d8e6',gem:true,glow:true,s:[.8,1.4,.5]})}
+ for(const z of [-D-.01,D+.01]){b.bar(path.map(([x,y])=>[x,y,z]),.032,{c:GOLD,n:4,smooth:false});b.bar(path.map(([x,y])=>[x*.95,y-.012,z*.98]),.012,{c:'#ffe9b0',glow:true,n:3,smooth:false});b.bar(out.slice(2,7).map(([x,y])=>[x,y+.02,z]),.022,{c:GOLD,n:4,smooth:false});b.ball(.07,0,H-.17,z,{c:'#39d8e6',gem:true,glow:true,s:[.8,1.4,.5]})}
  for(const f of [-1,1]){
    for(let r=0;r<3;r++){const y=.42+r*.4;if(r){b.box(wd-.22,.022,.17*k,0,y-.012,f*.1*k,{c:'#a86f3a'});b.box(wd-.22,.012,.012,0,y-.006,f*.188*k,{c:'#ffd98c',glow:true})}const m=4;for(let i=0;i<m;i++)piece(b,(seed*7+r*5+i*3+(f>0?11:0))%97,(i-(m-1)/2)*(wd-.34)/m,y,f*.105*k)}
    b.bar([[0,sp+.68,f*.1],[0,sp+.5,f*.1]],.006,{c:GOLD,n:3,seg:2});b.ball(.085,0,sp+.38,f*.1,{c:'#ffd27a',gem:true,glow:true,s:[.8,1.5,.6]})
@@ -86,9 +87,9 @@ function arch(b,seed,wd=1.2,H=2.5,k=1){
  // the narrow sides carry a framed panel with a gem
  for(const s of [-1,1]){const x=s*(w+.012),d=D*.68,hh=(sp-.5)/2,y=.45+hh;b.box(.02,hh*2,d*2,x,y,0,{c:['#4a2f86','#7a58b8']});for(const z of [-d,d])b.box(.035,hh*2,.03,x,y,z,{c:GOLD});for(const v of [-hh,hh])b.box(.035,.03,d*2,x,y+v,0,{c:GOLD});b.ball(.07,x,y,0,{c:'#39d8e6',gem:true,glow:true,s:[.4,1.7,1]});for(const v of [-.36,.36])b.ball(.035,x,y+v,0,{c:'#ffd98c',s:[.4,1,1],detail:0})}
  // a planted crown
- for(let i=0;i<14;i++){const t=hash(seed,i),x=lerp(-w,w,t),y=lerp(H,sp+.5,Math.pow(Math.abs(x)/w,1.4))+.03;leafBlade(b,[x,y,(hash(i,seed)-.5)*.3],hash(seed,i+9)*tau,.24+.16*hash(i,seed+2),.075,['#1f7f83','#3fb7a6','#2a8f74'][i%3],.35)
-  if(i%2)b.ball(.055,x,y+.08,(hash(i,seed+1)-.5)*.34,{c:['#ff7fb4','#ffc9e0'][i>>1&1],detail:0})}
- const s=seed%2?1:-1;for(let i=0;i<7;i++)b.ball(.055-.004*i,s*(w+.02),sp+.5-i*.13,.08*sin(i),{c:i%3===2?'#ff8fbe':'#2a8f74',s:[1,1.3,1],detail:0})
+ for(let i=0;i<10;i++){const t=hash(seed,i),x=lerp(-w,w,t),y=lerp(H,sp+.5,Math.pow(Math.abs(x)/w,1.4))+.03;leafBlade(b,[x,y,(hash(i,seed)-.5)*.3],hash(seed,i+9)*tau,.3+.16*hash(i,seed+2),.095,['#1f7f83','#3fb7a6','#2a8f74'][i%3],.35)
+  if(i%2)b.ball(.055,x,y+.08,(hash(i,seed+1)-.5)*.34,{c:['#ff7fb4','#ffc9e0'][i>>1&1],gem:true,s:1.2})}
+ const s=seed%2?1:-1;for(let i=0;i<7;i++)b.ball(.055-.004*i,s*(w+.02),sp+.5-i*.13,.08*sin(i),{c:i%3===2?'#ff8fbe':'#2a8f74',s:[1.15,1.6,1],gem:true})
 }
 // Angle round the spring and side of the column. The lift doors, the stream, the two landings and the view from the gate stay open.
 export const ARCHES={0:[[7,1],[33,-1],[33,1],[67,-1],[67,1],[97,1],[127,-1],[127,1],[162,-1],[162,1],[187,1],[217,-1],[217,1],[337,-1],[337,1]],1:[[33,-1],[67,1],[127,-1],[162,-1],[217,1],[244,-1],[307,1],[337,-1]]}

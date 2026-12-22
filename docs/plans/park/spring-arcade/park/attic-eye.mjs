@@ -1,7 +1,8 @@
 // The ceiling over the spring: twelve painted petals round the glass eye, open to the sky, washed by brass bowls hung below.
 import * as T from 'three'
 import {ctx} from '../model.mjs'
-import {builder,solid,lit,PI,tau,sin,cos} from './kit.mjs'
+import {solid,lit,PI,tau,sin,cos} from './kit.mjs'
+import {builder} from './attic-lean.mjs'
 import {lerp} from './hub.mjs'
 const GOLD='#e8ae48',PALE='#ffe3a6',CZ=28
 const at=(a,r,y)=>[r*cos(a),y,CZ+r*sin(a)]

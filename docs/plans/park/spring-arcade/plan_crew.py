@@ -150,7 +150,7 @@ def attic():
     for x,z in ((-46.6,8.2),(-46.8,30.2)):p('crewtable',x,z,.4)
     c('clock',-41.2,47.6,W_);p('noticeboard',-41,10.2,W_)
     q=lambda pose,x,z,ang:put(pose,'','2',x,z,ang,y=-.03)
-    q('crew_clerk_stand',-52,2.6,N);q('crew_picker_stand',-51.4,5.2,S_);q('crew_host_stand',-43,24.6,WEST);q('crew_stocker_push',-42.4,46,S_);q('crew_technician_stand',-43.4,30,E_)
+    q('crew_clerk_stand',-52,2.6,N);q('crew_picker_stand',-49.2,4,S_);q('crew_host_stand',-43,24.6,WEST);q('crew_stocker_push',-42.4,46,S_);q('crew_technician_stand',-43.4,30,E_)
 
 def doors():
     dress('crew','0','CREW',door='S');dress('crew','0','ST-CS','ST-CN');dress('crew','0','OPS0','OPS1',door='W');dress('crew','0','WL-W',door='E')
@@ -247,7 +247,7 @@ def small():
     c('planter','1',-68.9,15.2,W_)
     for z in (41.4,):c('bench','1',-68.8,z,W_)
     c('bin1','1',-66,12.2,W_);c('safety','1',-65.9,18.9,W_) if False else None
-    c('bin','1',-41.2,21.4,E_);c('safety','1',-41.25,29.4,E_);c('water','1',-41.2,27.4,E_);c('bench','1',-41.15,24.4,E_);c('clock','1',-40.95,39.6,W_);p('costumerail','1',-41.3,46.6,W_) if False else None
+    c('bin','1',-43.1,16.8,N);c('safety','1',-41.25,29.4,E_);c('water','1',-41.2,27.4,E_);c('bench','1',-41.15,24.4,E_);c('clock','1',-40.95,39.6,W_);p('costumerail','1',-41.3,46.6,W_) if False else None
     p('mirror_crew','1',-41,31.2,0,y=5.1);p('mirror_crew','0',-43,42.2,0,y=5.1)
     for z in (18,22.5,27,31.5,36):c('pendant','1',-39.4,z,0,y=5.1)
     for x,z in ((-66.6,31.8),(-66.6,37),(-68,14),(-68,42)):c('pendant','1',x,z,0,y=5.1)
@@ -267,7 +267,7 @@ def small():
                 if any(hypot(a-e,b-g)<4.6 for e,g in seen) or any(q.intersects(B(s_['b'])) for s_ in solids if s_['l']=='B' and s_['solid']) or (-38<a<-8 and 18<b<28):continue
                 seen.append((a,b));u('pendant',round(a,2),round(b,2),0,y=3.6)
     for x in (.6,-13.4,24.6):u('bin1',x+5,22 if x==.6 else 61.4,S_)
-    u('bench',4.5,76.4,E_);u('bin',13.5,84.4,W_);u('map',13.6,72.6,W_);u('safety',13.6,79,W_)
+    u('bench',4.5,76.4,E_);u('bin',12.6,86.55,S_);u('map',13.6,72.6,W_);u('safety',13.75,85.2,W_)
     for x in (-12,18):p('rollcage','B',x+2.6,50.4,N);p('totestack','B',x-2.5,50.5)
 
 def power():
