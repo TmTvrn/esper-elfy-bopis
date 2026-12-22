@@ -18,6 +18,9 @@
 import * as T from 'three'
 import cookieArt from './logos/quantum-carton.png?inline'
 import atlasURL from './logos/starpost-atlas.webp?inline'
+import m14BaseUrl from './materials/m14/m14-celestial-enamel-base-512.webp?inline'
+import m14RoughUrl from './materials/m14/m14-celestial-enamel-roughness-256.webp?inline'
+import m14NormUrl from './materials/m14/m14-celestial-enamel-normal-gl-256.webp?inline'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI, TAU=PI*2
 const Y=.08                      // floor top, as fittings.mjs (level 0 + 0.08)
@@ -910,7 +913,7 @@ function dispatchClerk(b,x,k,{patch,offset,rings,pebble,cord,stitch,expression})
    patch((u,v)=>[x+.067+u,y,4.966+v],w,d,c)
 }
 
-function lane(b,glass,prints,x0,i){
+function lane(b,glass,prints,x0,i,addFascia){
  const {box,put}=ctx,x=x0+.35,px=x0+1.475
  // Thin carrying handles need four sides, with the ends buried in the rim.
  const beam=(a,d,r,c)=>{
@@ -936,6 +939,9 @@ function lane(b,glass,prints,x0,i){
    for(let k=0;k<8;k++){
      const t=(k+1)%8
      if(j===6&&(k===3||k===7))continue
+     // M14 (#149): North (k=5, z=6.009) & South (k=1, z=2.991) till fascia bays (0.586 m x 0.606 m, 1x1 star repeat).
+     // 45-degree chamfered returns (k=0,2,4,6), impulse bays, lane numbers and registers stay untouched.
+     if(j===6&&(k===1||k===5)){addFascia(a[k],a[t],d[t],d[k],0,0,k===1?1:-1);continue}
      b.quad(a[k],a[t],d[t],d[k],edge[j][3],k%2?.56:.84,.72,k%2?.94:1.28,1)
    }
  }
@@ -1298,8 +1304,16 @@ export default function build(){
  // chevrons pointing south and a hanging JOIN tab; the south end below each till (z 3) takes a mint PAY bar with a token ring.
  const LX=[-35.2,-32.8,-30.4,-28.0,-25.6,-23.2,-20.8,-18.4,-16.0,-13.6]
  const PAD=Y+.035
+ // M14 (#149): single batched BufferGeometry + shared material across all 20 identical N/S till fascia bays (1x1 star repeat).
+ const fasciaPos=[],fasciaUv=[],fasciaNrm=[]
+ const addFascia=(p0,p1,p2,p3,nx,ny,nz)=>{
+   const a=[p0[0],p0[1],-p0[2]],b=[p1[0],p1[1],-p1[2]],c=[p2[0],p2[1],-p2[2]],d=[p3[0],p3[1],-p3[2]]
+   fasciaPos.push(...a,...b,...c,...a,...c,...d)
+   fasciaUv.push(0,0,1,0,1,1,0,0,1,1,0,1)
+   for(let q=0;q<6;q++)fasciaNrm.push(nx,ny,nz)
+ }
  LX.forEach((x0,i)=>{
-   lane(metal,glass,prints,x0,i)
+   lane(metal,glass,prints,x0,i,addFascia)
    const px=x0+1.475                                     // queue pad centre (pad x0+.8 .. x0+2.15)
    // entrance: ink plate with two chevrons whose points face the till
    box(px,PAD+.004,10.45,1.25,.008,.7,INK)
@@ -1492,12 +1506,38 @@ export default function build(){
  }
 
  // ---------------- Night: warm pools on the floor in front of the wall, the island and the bottle spot ----------------
- const atlas=new T.TextureLoader().load(atlasURL,()=>globalThis.study?.draw?.())
+ const loader=new T.TextureLoader()
+ const atlas=loader.load(atlasURL,()=>globalThis.study?.draw?.())
  atlas.colorSpace=T.SRGBColorSpace
  atlas.anisotropy=4
  metal.finish()
  glass.finish({transparent:true,opacity:.23,depthWrite:false,forceSinglePass:true})
  prints.finish({map:atlas})
+ {
+   const loadM14=(url,cs)=>{
+     const t=loader.load(url,()=>globalThis.study?.draw?.())
+     t.colorSpace=cs;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4
+     return t
+   }
+   const fGeo=new T.BufferGeometry()
+   fGeo.setAttribute('position',new T.Float32BufferAttribute(fasciaPos,3))
+   fGeo.setAttribute('normal',new T.Float32BufferAttribute(fasciaNrm,3))
+   fGeo.setAttribute('uv',new T.Float32BufferAttribute(fasciaUv,2))
+   const fMat=new T.MeshStandardMaterial({
+     color:'#e6e6e6',
+     map:loadM14(m14BaseUrl,T.SRGBColorSpace),
+     roughnessMap:loadM14(m14RoughUrl,T.NoColorSpace),
+     normalMap:loadM14(m14NormUrl,T.NoColorSpace),
+     normalScale:new T.Vector2(.42,.42),
+     emissive:'#ffffff',emissiveIntensity:.42,
+     roughness:1,metalness:.06,side:T.FrontSide
+   })
+   fMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+   fMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+   const fMesh=new T.Mesh(fGeo,fMat)
+   fMesh.name='Star Post | celestial counter enamel (M14)'
+   ctx.groups.starpost0.add(fMesh)
+ }
 
  group('night0')
  const cv=document.createElement('canvas');cv.width=cv.height=128

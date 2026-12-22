@@ -1,0 +1,194 @@
+{
+  "id": "M14",
+  "issue": "#149",
+  "name": "Star Post Celestial Counter Enamel",
+  "source_master": {
+    "path": "art-source/environment/nb3/02-07.jpg",
+    "dimensions": [
+      4096,
+      4096
+    ],
+    "lattice_period_px": [
+      2048,
+      2048
+    ],
+    "unit_center_px": [
+      2048,
+      2048
+    ],
+    "delight_gain_range": [
+      0.9319,
+      1.0788
+    ],
+    "notes": "4K Astra study of blue-violet cloisonne enamel counter front with 8-point brass compass stars, emerald orbits, 4-point brass junction stars, and folded ivory envelopes."
+  },
+  "scene_target": {
+    "file": "docs/plans/park/spring-arcade/art-starpost.mjs",
+    "camera": "artStarPost ([-29.6, 1.61, 10.18] -> [-25.2, 1.71, 4.5], fov 67)",
+    "surface": "Counter fascia below the till (lane() j=6, North face k=5 at z=6.009 & South face k=1 at z=2.991)",
+    "bay_dimensions_m": [
+      0.586,
+      0.606
+    ],
+    "bay_aspect_ratio": 0.967,
+    "panel_count": 20,
+    "shared_material": true,
+    "draw_call_delta": 1,
+    "triangle_delta": 0,
+    "repeat_comparison": {
+      "tested": [
+        "1x1 (1 star repeat per bay)",
+        "2x2 (2 star repeats per bay)"
+      ],
+      "winner": "1x1",
+      "rationale": "At 0.586 m x 0.606 m (0.967:1) and artStarPost screen projection (Lane 3 186x163px, Lane 4 83x104px, Lane 5 47x76px), 1x1 centers one bold 8-point brass compass star with emerald orbit and 4 folded ivory envelopes per bay, staying crisp down the queue; 2x2 collapses envelope and orbit detail below 8px by Lane 4 and shimmers down-aisle."
+    },
+    "uv_contract": {
+      "u_axis": "horizontal left-to-right across 0.586 m bay [0..1], WrapS = RepeatWrapping",
+      "v_axis": "vertical bottom-to-top across 0.606 m bay [0..1], WrapT = RepeatWrapping",
+      "outward_normals": "FrontSide strictly outward: North fascia (0, 0, -1), South fascia (0, 0, +1) in Three.js world space",
+      "night_bounce": "MeshStandardMaterial with diffuse-emissive-v1 hook (totalEmissiveRadiance *= diffuseColor.rgb, emissiveIntensity 0.42)"
+    },
+    "preserved": [
+      "7-segment lane beacons & masts (y=2.53, z=5.456)",
+      "POS cyan registers, hoods, clerks & sightlines (y>=1.20)",
+      "45-degree chamfered corner returns (k=0,2,4,6) and independent return aisles",
+      "Recessed East/West impulse display bays, lower teal skirt, brass bump-guards & rivets"
+    ]
+  },
+  "seam_rms": {
+    "raw_2048_crop": {
+      "lr": 0.041966,
+      "tb": 0.05143
+    },
+    "healed_master_2048_float": {
+      "lr": 0.0,
+      "tb": 0.0
+    },
+    "healed_master_2048_uint8": {
+      "lr": 0.0,
+      "tb": 0.0
+    },
+    "runtime_base_512_webp": {
+      "lr": 0.024692,
+      "tb": 0.032205
+    },
+    "runtime_base_256_webp": {
+      "lr": 0.028421,
+      "tb": 0.035166
+    },
+    "runtime_roughness_256_webp": {
+      "lr": 0.010762,
+      "tb": 0.013344
+    },
+    "runtime_normal_gl_256_webp": {
+      "lr": 0.045676,
+      "tb": 0.045672,
+      "codec_rmse": 0.01842
+    }
+  },
+  "resolution_comparison": {
+    "256_albedo_webp": {
+      "bytes": 21282,
+      "vram_mb_with_mips": 0.33
+    },
+    "512_albedo_webp": {
+      "bytes": 49372,
+      "vram_mb_with_mips": 1.33
+    },
+    "runtime_selection": "512 albedo WebP + 256 roughness WebP + 256 OpenGL normal WebP",
+    "total_runtime_bytes": 65478,
+    "total_runtime_vram_mb": 2.0,
+    "justification": "512 albedo preserves sharp emerald orbit beads, brass filigree bevels, and ivory envelope creases at Lane 3 foreground (186x163px); 256 roughness WebP (5 KB) separates glossy enamel/cabochons from satin brass and matte ivory; 256 OpenGL normal WebP (lightweight, low RMSE) catches HemisphereLight vertical sky/ground roll-off on brass ridges even on the shadow-side North fascia."
+  },
+  "files": {
+    "masters": {
+      "base_2048_png": {
+        "path": "art-source/materials/neon/m14/m14_celestial_enamel_base_2048.png",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "bytes": 5365294
+      },
+      "roughness_512_png": {
+        "path": "art-source/materials/neon/m14/m14_celestial_enamel_roughness_512.png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "bytes": 83454
+      },
+      "normal_gl_512_png": {
+        "path": "art-source/materials/neon/m14/m14_celestial_enamel_normal_gl_512.png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "bytes": 232407
+      },
+      "height_512_png": {
+        "path": "art-source/materials/neon/m14/m14_celestial_enamel_height_512.png",
+        "dimensions": [
+          512,
+          512
+        ],
+        "bytes": 78736
+      }
+    },
+    "runtime": {
+      "base_512_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m14/m14-celestial-enamel-base-512.webp",
+        "dimensions": [
+          512,
+          512
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 49372,
+        "vram_mb": 1.33,
+        "active_in_scene": true
+      },
+      "base_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m14/m14-celestial-enamel-base-256.webp",
+        "dimensions": [
+          256,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 21282,
+        "vram_mb": 0.33,
+        "active_in_scene": false
+      },
+      "roughness_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m14/m14-celestial-enamel-roughness-256.webp",
+        "dimensions": [
+          256,
+          256
+        ],
+        "color_space": "NoColorSpace",
+        "bytes": 5518,
+        "vram_mb": 0.33,
+        "active_in_scene": true
+      },
+      "normal_gl_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m14/m14-celestial-enamel-normal-gl-256.webp",
+        "dimensions": [
+          256,
+          256
+        ],
+        "color_space": "NoColorSpace",
+        "bytes": 10588,
+        "vram_mb": 0.33,
+        "active_in_scene": true
+      }
+    },
+    "proof_sheet": {
+      "path": "art-source/materials/neon/m14/m14_kit_proof.jpg",
+      "dimensions": [
+        2160,
+        1500
+      ],
+      "bytes": 1303628
+    }
+  }
+}
