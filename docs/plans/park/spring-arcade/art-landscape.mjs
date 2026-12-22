@@ -8,6 +8,22 @@
 //   152  Yard Solutions         -> tall tree silhouette only, as the focal point of a small seating ring
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
+// M15 (#150) Drifting Terrace terracotta petal brick cladding (512 albedo + restrained OpenGL +Y normal).
+import m15PetalBaseUrl from './materials/m15/m15-petal-brick-base-512.webp?inline'
+import m15PetalNormUrl from './materials/m15/m15-petal-brick-normal-gl-512.webp?inline'
+
+let m15Loader
+const m15TexCache=new Map()
+function loadM15Tex(url,srgb,wrapS=T.RepeatWrapping,wrapT=T.RepeatWrapping){
+ const key=`${url}|${+srgb}|${wrapS}|${wrapT}`
+ if(m15TexCache.has(key))return m15TexCache.get(key)
+ if(!m15Loader)m15Loader=new T.TextureLoader()
+ const t=m15Loader.load(url,()=>globalThis.study?.draw?.())
+ t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace
+ t.wrapS=wrapS;t.wrapT=wrapT;t.anisotropy=4
+ m15TexCache.set(key,t)
+ return t
+}
 
 const PI=Math.PI, QY=new T.Vector3(0,1,0), QZ=new T.Vector3(0,0,1)
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
@@ -699,8 +715,6 @@ export default function build(){
      const [bx,,bz]=p(j?.012:0,0,0)
      block(bx,height-.407+j*.21,bz,w+.006,.205,.39,sand[(i+2*j+k)%6],a)
     }
-    // Recessed horizontal mortar shadow seam + mossy crevice strata between riser courses.
-    quad(p(-w*.49,-.308,.198),p(w*.49,-.308,.198),p(w*.49,-.291,.198),p(-w*.49,-.291,.198),'#522436','#6e3240')
     flag(x,height-.018,z,w-.003,.075,.46,a,caps[(i+2*k)%4])
     if(i%2===0)guide(p(0,-.107,.223))
     if((i+k)%2===1)creviceMoss(p((i%3-1)*.11,-.302,.206),.19,.042,.075,a,i+k)
@@ -734,16 +748,7 @@ export default function build(){
      const n=k===1&&near&&j>=2
      const col=sand[(i+2*j+k)%6],u=x+(near?.201:-.201),y=.247*j
      block(x-(n?.095:0),y+.12,(a+b)/2,n?.21:.4,.239,b-a-.009,n?'#703348':col)
-     if(!n){
-      const tint=j===0?'#854344':'#b75b4e'
-      quad([u,y,a],[u,y,b-.008],[u,y+.235,b-.008],[u,y+.235,a],tint,col,.9+.1*sin(i*9+j))
-      if(near&&j>0)quad([u+.001,y-.006,a],[u+.001,y-.006,b-.008],[u+.001,y+.006,b-.008],[u+.001,y+.006,a],'#4e2135','#6d323e')
-      for(let f=0;f<5;f++){
-       const v=[u+.002,y+.025+.165*rnd(f+j*20+i),a+.04+(b-a-.08)*rnd(f*7+i*11+j)]
-       tri(v,offset(v,0,.019,.018),offset(v,0,.004,.036),f%2?'#a95048':'#ffb985')
-      }
-      if(near&&j<=1&&(i+k)%2===0)creviceMoss([u+.008,y+.012,(a+b)/2],.16,.032,.05,PI/2,i+j+k)
-     }
+     if(!n&&near&&j<=1&&(i+k)%2===0)creviceMoss([u+.008,y+.012,(a+b)/2],.16,.032,.05,PI/2,i+j+k)
      a=b;i++
     }
    }
@@ -761,6 +766,104 @@ export default function build(){
   const x=XW+.3+i*.6
   for(let j=0;j<5;j++)block(x+(j%2?.065:0),j*.285+.14,BACK,.595,.28,.38,sand[(i+j*3)%6])
   flag(x,1.482,BACK,.595,.079,.42,0,caps[i%4])
+ }
+ // M15 (#150) Drifting Terrace terracotta petal brick cladding (+1 draw call in landscape2).
+ // Unwraps the curved/stepped planter base strictly by cumulative physical arc length along U (zero end-stretching)
+ // and physical height along V (TILE_H=0.814m -> 2 exact brick courses per 0.407m riser). The closed outer perimeter
+ // join (U=0 === U=N) sits strictly at the rear Northwest corner (7.348, 52.044), 171.6 deg away from artPlazaTerrace
+ // camera [16.5, 13.7, 47.4]. Preserves all coping rims, stair cuts, fruit alcove, STILLGROVE plaque, flora & train.
+ {
+  const TILE_H=.814
+  const dzc=(k,x)=>.16*cos((x-XW)*.8+k*1.7)
+  const southFront=(k,x,d=.199)=>{
+   const dz=dzc(k,x),l=Math.hypot(1,dz),tx=1/l,tz=dz/l
+   return [x+tz*d,zc(k,x)-tx*d,tz,tx]
+  }
+  const outerSegs=[]
+  const pushFlat=(arr,[x0,z0],[x1,z1],y0,y1,emit=true)=>{
+   const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz)
+   const nx=dz/l,nz=dx/l // Three.js outward normal for CCW plan polyline
+   arr.push([x0,z0,nx,nz,x1,z1,nx,nz,y0,y1,emit])
+  }
+  const pushCurve=(arr,k,x0,x1,n,y0,y1,emit=true)=>{
+   const pts=Array.from({length:n+1},(_,i)=>southFront(k,x0+(x1-x0)*i/n))
+   for(let i=0;i<n;i++){
+    const a=pts[i],b=pts[i+1]
+    arr.push([a[0],a[1],a[2],a[3],b[0],b[1],b[2],b[3],y0,y1,emit])
+   }
+  }
+  // Closed CCW outer perimeter starting & closing at the rear Northwest corner (7.348, 52.044).
+  pushFlat(outerSegs,[7.348,52.044],[7.348,50.290],0,1.410)
+  pushFlat(outerSegs,[7.348,50.290],[7.348,49.180],0,.910)
+  pushFlat(outerSegs,[7.348,49.180],[7.348,47.957],0,.410)
+  const swJoin=southFront(0,7.755)
+  pushFlat(outerSegs,[7.348,47.957],[7.755,47.957],0,.407)
+  pushFlat(outerSegs,[7.755,47.957],[swJoin[0],swJoin[1]],0,.407)
+  pushCurve(outerSegs,0,7.755,8.0,3,0,.407,true)
+  pushCurve(outerSegs,0,8.0,9.2,8,0,.407,false) // advance arc length across Tier 0 stair cut
+  pushCurve(outerSegs,0,9.2,13.6,32,0,.407,true)
+  const seEnd=southFront(0,13.6)
+  pushFlat(outerSegs,[seEnd[0],seEnd[1]],[13.852,47.957],0,.407)
+  pushFlat(outerSegs,[13.852,47.957],[13.852,49.180],0,.410)
+  pushFlat(outerSegs,[13.852,49.180],[13.852,50.290],0,.494) // stops cleanly below 3-fruit alcove (y>=0.51)
+  pushFlat(outerSegs,[13.852,50.290],[13.852,52.044],0,1.410) // 5mm clear behind STILLGROVE plaque (x>=13.857)
+  pushFlat(outerSegs,[13.852,52.044],[7.348,52.044],0,1.403)
+  let L_outer=0
+  for(const s of outerSegs)L_outer+=Math.hypot(s[4]-s[0],s[5]-s[1])
+  const N_outer=Math.round(L_outer/TILE_H),TILE_W=L_outer/N_outer
+  const pPos=[],pNrm=[],pUv=[]
+  const emitRun=(segs,vBase=0)=>{
+   let sAcc=0
+   for(const [x0,z0,nx0,nz0,x1,z1,nx1,nz1,y0,y1,emit] of segs){
+    const ds=Math.hypot(x1-x0,z1-z0)
+    const u0=sAcc/TILE_W,u1=(sAcc+ds)/TILE_W
+    sAcc+=ds
+    if(!emit)continue
+    const v0=(y0-vBase)/TILE_H,v1=(y1-vBase)/TILE_H
+    // Front-facing CCW quads in Three.js (x, FY+y, -z) with analytical outward normals.
+    pPos.push(
+     x0,FY+y0,-z0, x1,FY+y0,-z1, x1,FY+y1,-z1,
+     x0,FY+y0,-z0, x1,FY+y1,-z1, x0,FY+y1,-z0
+    )
+    pNrm.push(
+     nx0,0,nz0, nx1,0,nz1, nx1,0,nz1,
+     nx0,0,nz0, nx1,0,nz1, nx0,0,nz0
+    )
+    pUv.push(
+     u0,v0, u1,v0, u1,v1,
+     u0,v0, u1,v1, u0,v1
+    )
+   }
+  }
+  emitRun(outerSegs,0)
+  // Upper stepped curved South risers (Tier 1 & Tier 2), unwrapped by exact cumulative arc length & skipping stair cuts.
+  const t1Segs=[]
+  pushCurve(t1Segs,1,7.6,12.0,32,.50,.907,true)
+  pushCurve(t1Segs,1,12.0,13.2,8,.50,.907,false)
+  pushCurve(t1Segs,1,13.2,13.6,4,.50,.907,true)
+  emitRun(t1Segs,.50)
+  const t2Segs=[]
+  pushCurve(t2Segs,2,7.6,8.6,8,1.00,1.407,true)
+  pushCurve(t2Segs,2,8.6,9.8,8,1.00,1.407,false)
+  pushCurve(t2Segs,2,9.8,13.6,28,1.00,1.407,true)
+  emitRun(t2Segs,1.00)
+  const pGeo=new T.BufferGeometry()
+  pGeo.setAttribute('position',new T.Float32BufferAttribute(pPos,3))
+  pGeo.setAttribute('normal',new T.Float32BufferAttribute(pNrm,3))
+  pGeo.setAttribute('uv',new T.Float32BufferAttribute(pUv,2))
+  const pMat=new T.MeshStandardMaterial({
+   color:'#e8dcd4',
+   map:loadM15Tex(m15PetalBaseUrl,true),
+   normalMap:loadM15Tex(m15PetalNormUrl,false),
+   normalScale:new T.Vector2(.5,.5),
+   roughness:.88,metalness:0,
+   emissive:'#ffe8d0',emissiveIntensity:.38
+  })
+  pMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+  pMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+  const petalMesh=new T.Mesh(pGeo,pMat)
+  petalMesh.name='Drifting Terrace · terracotta petal brick'
+  add('landscape2',petalMesh)
  }
  for(const [k,a,b,z] of [[0,8.6,12.58,48.9],[1,9.15,12.65,49.98],[2,9.2,10.03,51.02]]){
   const n=Math.round((b-a)/.45)
