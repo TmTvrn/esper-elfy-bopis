@@ -1,0 +1,292 @@
+{
+  "id": "M18F",
+  "issue": "#158",
+  "companion_to": "M18 (#153)",
+  "name": "Listening Room \u2014 Waveform Felt Companion Field",
+  "verdict": "KEPT",
+  "recommended_resolution": "256x256_webp_albedo_only_with_vertex_shading",
+  "resolution_512_evaluation": {
+    "decision": "REJECTED (not earned)",
+    "eval_bytes": 34348,
+    "eval_gpu_rgba_mip_kib": 1365.3,
+    "day_rms_diff_vs_256": {
+      "artSoundRoom": 0.00202,
+      "cart_grazing": 0.00519,
+      "close_standing": 0.00759
+    },
+    "rationale": "At 1.20m repeat scale on Listening Room walls, 256x256 yields 10.67px per perforation dot and 2.0-2.5px continuous copper waveform strands. 512x512 costs 4x GPU VRAM (+1024 KiB) and 2.75x disk (+21.3 KiB) while showing only 0.0020 RMS difference at artSoundRoom, 0.0052 at Cart Grazing, and slightly higher grazing jitter (0.0336 vs 0.0315)."
+  },
+  "integration_owner_note": "Claude owns #143/#157 on art-sound.mjs; M18F delivered strictly isolated with paired UV handoff contract.",
+  "source": {
+    "master_4k_path": "art-source/environment/nb3/field/02-02.jpg",
+    "source_dimensions_px": [
+      4096,
+      4096
+    ],
+    "source_brief": "Flat perforated plum felt with thin embroidered copper waveform stripes, absolutely flat muted values, no raised bands or highlights",
+    "raw_4k_seam_defect": {
+      "lr_rms": 0.06828,
+      "tb_rms": 0.13881,
+      "note": "Raw 4K image had broken top-bottom copper loop continuity (TB RMS 0.1388 = 2.8x interior dy) plus subtle 4% vertical luminance drift."
+    },
+    "extraction_region_px": {
+      "x0": 128,
+      "y0": 1712,
+      "width": 2048,
+      "height": 2048,
+      "measured_2d_period_px": [
+        2048,
+        2048
+      ],
+      "dots_per_tile": [
+        24,
+        24
+      ],
+      "dot_pitch_2k_px": 85.33,
+      "dot_diameter_2k_px": 21.5
+    }
+  },
+  "paired_uv_handoff_contract": {
+    "paired_with": "docs/plans/park/spring-arcade/materials/m18/m18-acoustic-waves-base-512x256.webp",
+    "target_surfaces": [
+      "Listening Room L2 wall field below North Acoustic Gallery fascia (y=6.22..8.24, 11.8m x 2.02m)",
+      "Listening Room L2 adjacent side/return acoustic felt wall segments (e.g. East/West return walls beside M18 fascia)"
+    ],
+    "physical_repeat_m": [
+      1.2,
+      1.2
+    ],
+    "scale_harmony_note": "1.20m / 24 dots = 5.0 cm wall perforation pitch, matching M18 rolling fascia's 4.55 cm perforation pitch (~1:1 architectural scale).",
+    "uv_formula": {
+      "u": "wall_horizontal_m / 1.20",
+      "v": "wall_height_m / 1.20"
+    },
+    "wrapping": {
+      "wrapS": "RepeatWrapping",
+      "wrapT": "RepeatWrapping"
+    },
+    "sampler": {
+      "flipY": true,
+      "anisotropy": 4,
+      "generateMipmaps": true,
+      "minFilter": "LinearMipmapLinearFilter",
+      "magFilter": "LinearFilter",
+      "colorSpace": "SRGBColorSpace"
+    }
+  },
+  "material_params": {
+    "roughness": 0.9,
+    "metalness": 0.0,
+    "vertexColors": true,
+    "normal_map": null,
+    "roughness_map": null,
+    "note": "Flat muted 256px color field multiplies cleanly with existing Listening Room vertex shading (baked cove wash / ambient gradients). Matte felt roughness 0.90 eliminates grazing specular sparkle."
+  },
+  "processing_notes": {
+    "periodic_2d_seam_healing": "Extracted exact 2048x2048 2D period around lowest-diff overlap (x0=128, y0=1712), blended across 96px raised-cosine overlap strips in both U and V, performed all masks/filtering with strict 2D wrap padding, and locked exact endpoints (LR=0.000000, TB=0.000000 at 2048px master).",
+    "flat_field_and_anti_shimmer": "Removed subtle 4% top-to-bottom illumination drift (sigma=160px periodic flat-fielding on open plum felt), neutralized directional bottom-lip bevel glints on perforation holes, lifted crushed-black hole cores toward deep plum felt (#2c1827), and applied mild linear-light pre-filtering (sigma=2.0px @ 2K) strictly on the perforated plum zone while keeping embroidered copper waves crisp."
+  },
+  "palette": {
+    "mean_srgb": [
+      0.371,
+      0.2293,
+      0.2788
+    ],
+    "open_felt_plum_srgb": [
+      0.3373,
+      0.2152,
+      0.2824
+    ],
+    "open_felt_plum_hex": "#563748",
+    "m18_fascia_plum_hex": "#67405b",
+    "value_hierarchy_note": "M18F wall felt (lum 0.246) sits ~15% quieter than M18 rolling fascia plum (lum 0.291), keeping wall field subordinate to rolling amber fascia and foreground Listening Room displays."
+  },
+  "seam_mip_and_shimmer_metrics": {
+    "master_2048_png": {
+      "lr_rms": 0.0,
+      "tb_rms": 0.0,
+      "dx_rms": 0.04622,
+      "dy_rms": 0.04815
+    },
+    "runtime_256_webp_mips": {
+      "256x256": {
+        "dot_pitch_px": 10.67,
+        "nyquist_ratio": 0.188,
+        "lum_std": 0.0829,
+        "lr_seam_rms": 0.03298,
+        "tb_seam_rms": 0.03385,
+        "interior_dx_rms": 0.0528,
+        "interior_dy_rms": 0.05599
+      },
+      "128x128": {
+        "dot_pitch_px": 5.33,
+        "nyquist_ratio": 0.375,
+        "lum_std": 0.077,
+        "lr_seam_rms": 0.04433,
+        "tb_seam_rms": 0.03788,
+        "interior_dx_rms": 0.06827,
+        "interior_dy_rms": 0.07224
+      },
+      "64x64": {
+        "dot_pitch_px": 2.67,
+        "nyquist_ratio": 0.75,
+        "lum_std": 0.0665,
+        "lr_seam_rms": 0.05056,
+        "tb_seam_rms": 0.03849,
+        "interior_dx_rms": 0.0677,
+        "interior_dy_rms": 0.07172
+      },
+      "32x32": {
+        "dot_pitch_px": 1.33,
+        "nyquist_ratio": 1.5,
+        "lum_std": 0.0534,
+        "lr_seam_rms": 0.04143,
+        "tb_seam_rms": 0.03033,
+        "interior_dx_rms": 0.05973,
+        "interior_dy_rms": 0.06235
+      },
+      "16x16": {
+        "dot_pitch_px": 0.67,
+        "nyquist_ratio": 3.0,
+        "lum_std": 0.0379,
+        "lr_seam_rms": 0.02946,
+        "tb_seam_rms": 0.02896,
+        "interior_dx_rms": 0.04306,
+        "interior_dy_rms": 0.04975
+      }
+    },
+    "eval_512_webp_mips": {
+      "512x512": {
+        "dot_pitch_px": 21.33,
+        "nyquist_ratio": 0.094,
+        "lum_std": 0.0896,
+        "lr_seam_rms": 0.02436,
+        "tb_seam_rms": 0.01904,
+        "interior_dx_rms": 0.04282,
+        "interior_dy_rms": 0.04488
+      },
+      "256x256": {
+        "dot_pitch_px": 10.67,
+        "nyquist_ratio": 0.188,
+        "lum_std": 0.0862,
+        "lr_seam_rms": 0.03401,
+        "tb_seam_rms": 0.03505,
+        "interior_dx_rms": 0.06151,
+        "interior_dy_rms": 0.06486
+      },
+      "128x128": {
+        "dot_pitch_px": 5.33,
+        "nyquist_ratio": 0.375,
+        "lum_std": 0.0786,
+        "lr_seam_rms": 0.04586,
+        "tb_seam_rms": 0.04244,
+        "interior_dx_rms": 0.07359,
+        "interior_dy_rms": 0.07786
+      },
+      "64x64": {
+        "dot_pitch_px": 2.67,
+        "nyquist_ratio": 0.75,
+        "lum_std": 0.0671,
+        "lr_seam_rms": 0.05097,
+        "tb_seam_rms": 0.03848,
+        "interior_dx_rms": 0.06979,
+        "interior_dy_rms": 0.07385
+      },
+      "32x32": {
+        "dot_pitch_px": 1.33,
+        "nyquist_ratio": 1.5,
+        "lum_std": 0.0537,
+        "lr_seam_rms": 0.04108,
+        "tb_seam_rms": 0.03058,
+        "interior_dx_rms": 0.0607,
+        "interior_dy_rms": 0.06342
+      }
+    },
+    "webgl_paired_shimmer_audit": {
+      "day_artSoundRoom": {
+        "256": {
+          "hf_laplacian_mean": 0.09624,
+          "hf_laplacian_std": 0.000397,
+          "jitter_diff_rms": 0.0122
+        },
+        "512": {
+          "hf_laplacian_mean": 0.09742,
+          "hf_laplacian_std": 0.000404,
+          "jitter_diff_rms": 0.0124
+        }
+      },
+      "day_cart_grazing": {
+        "256": {
+          "hf_laplacian_mean": 0.09491,
+          "hf_laplacian_std": 0.000368,
+          "jitter_diff_rms": 0.03148
+        },
+        "512": {
+          "hf_laplacian_mean": 0.10066,
+          "hf_laplacian_std": 0.000352,
+          "jitter_diff_rms": 0.0336
+        }
+      },
+      "night_artSoundRoom": {
+        "256": {
+          "hf_laplacian_mean": 0.07782,
+          "hf_laplacian_std": 0.000467,
+          "jitter_diff_rms": 0.01114
+        },
+        "512": {
+          "hf_laplacian_mean": 0.07907,
+          "hf_laplacian_std": 0.000498,
+          "jitter_diff_rms": 0.01136
+        }
+      },
+      "night_cart_grazing": {
+        "256": {
+          "hf_laplacian_mean": 0.08227,
+          "hf_laplacian_std": 0.00022,
+          "jitter_diff_rms": 0.02989
+        },
+        "512": {
+          "hf_laplacian_mean": 0.08843,
+          "hf_laplacian_std": 0.00024,
+          "jitter_diff_rms": 0.03207
+        }
+      }
+    }
+  },
+  "budget_summary": {
+    "m18f_256_disk_bytes": 12522,
+    "m18f_256_disk_kib": 12.23,
+    "m18f_256_gpu_rgba_mip_kib": 341.3,
+    "combined_m18_fascia_512x256_plus_m18f_256_disk_kib": 33.92,
+    "combined_m18_fascia_512x256_plus_m18f_256_gpu_vram_kib": 1024.0
+  },
+  "files": {
+    "master_archive": {
+      "base_2048_png": {
+        "path": "art-source/materials/neon/m18/field/m18_waveform_felt_base_2048.png",
+        "dimensions_px": [
+          2048,
+          2048
+        ],
+        "bytes": 6102170
+      }
+    },
+    "runtime": {
+      "base_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m18/m18-waveform-felt-256.webp",
+        "dimensions_px": [
+          256,
+          256
+        ],
+        "bytes": 12522,
+        "gpu_rgba_mip_kib": 341.3
+      }
+    },
+    "proof_board": {
+      "paired_mockup_ab": {
+        "path": "art-source/materials/neon/m18/field/m18f_paired_mockup_ab.jpg",
+        "bytes": 524837
+      }
+    }
+  }
+}

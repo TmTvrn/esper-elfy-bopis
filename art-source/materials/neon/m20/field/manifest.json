@@ -1,0 +1,360 @@
+{
+  "id": "M20F",
+  "issue": "#158",
+  "companion_to": "M20 (#155) Print Shop Illustrated Paper Wrap",
+  "branch": "neon/surface-pass-02",
+  "name": "Print Shop Vermilion Book Cloth Companion Field",
+  "verdict": "KEPT",
+  "verdict_summary": "KEPT at 256x256 color field only (34,472 B / 33.7 KiB disk, 341.3 KiB VRAM). 512x512 NOT earned: rendered WebGL frame RMS difference vs 256x256 is 0.00085 (Standing), 0.00094 (Cart Day), 0.00083 (Cart Night), and 0.00213 (Close-Up) for 4x VRAM and 3.4x disk bytes.",
+  "scope_note": "Isolated swatch & paired standalone WebGL mock-up only (Claude owns #143/#157 on art-art3.mjs). Zero edits to any .mjs file, viewer.mjs, Sixth-Berth.html, or art-source/environment/nb3/.",
+  "source": {
+    "master_4k_path": "art-source/environment/nb3/field/03-04.jpg",
+    "size_px": [
+      4096,
+      4096
+    ],
+    "description": "Vermilion fine woven linen book cloth (#dc462c) with quiet tone-on-tone blind-debossed ringed planet, orbital arcs, and 4-point stars.",
+    "raw_edge_audit": {
+      "lr_rms": 0.079164,
+      "tb_rms": 0.10716,
+      "tb_mean_diff": 0.03694,
+      "note": "Raw 4K AI sheet had non-matching orbital arcs across both U and V borders plus a 0.031 top-to-bottom illumination gradient."
+    },
+    "seam_healing_pipeline": {
+      "step_1_illumination_flatten": "Low-frequency 4K illumination normalization removed the 0.031 top-to-bottom brightness drift across the vermilion cloth.",
+      "step_2_phase_locked_linen_base": {
+        "method": "Extracted clean un-debossed woven linen cloth from the source planet interior and phase-locked warp/weft thread periods before 64 px raised-cosine overlap quilting.",
+        "phase_lock_px_2k": {
+          "ux_2k": 239,
+          "uy_2k": 240,
+          "ux_rms": 0.1091,
+          "uy_rms": 0.10263
+        }
+      },
+      "step_3_half_drop_periodic_composition": "Retained central hero blind-debossed ringed planet & arcs intact; added a 0.55x half-drop companion ringed planet straddling the corners (0 deg rotation to preserve consistent top-left shadow / bottom-right highlight blind-deboss lighting direction) plus 4 periodic mid-edge debossed stars. Zero sliced grooves, zero grid corridors, zero ghosting.",
+      "step_4_wrap_aware_downsample_and_closure": "Periodic padded Lanczos downsample to 256x256 + 1px periodic boundary closure + VP8L near-lossless 40 RGB WebP encoding (zero 4:2:0 chroma subsampling)."
+    }
+  },
+  "material_policy": {
+    "maps_included": [
+      "albedo_srgb_256_only"
+    ],
+    "no_fake_bump_rule": "STRICTLY NO normalMap, bumpMap, heightMap, or roughnessMap. Quiet color field relies on tone-on-tone blind-debossed albedo + existing Three.js flat/vertex lighting.",
+    "threejs_material_contract": {
+      "type": "MeshStandardMaterial",
+      "map_colorSpace": "SRGBColorSpace",
+      "wrapS": "RepeatWrapping",
+      "wrapT": "RepeatWrapping",
+      "flipY": true,
+      "anisotropy": 4,
+      "generateMipmaps": true,
+      "minFilter": "LinearMipmapLinearFilter",
+      "magFilter": "LinearFilter",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "normalMap": null,
+      "bumpMap": null,
+      "roughnessMap": null
+    }
+  },
+  "paired_placement_handoff": {
+    "paired_with": {
+      "id": "M20",
+      "path": "docs/plans/park/spring-arcade/materials/m20/m20-paper-wrap-base-512.webp",
+      "physical_repeat_m": 0.45,
+      "target_surface": "Press counter blank East End Return (0.860 m W x 0.5235 m H, art-art3.mjs read-only)"
+    },
+    "m20f_recommended_repeat_m": [
+      0.55,
+      0.55
+    ],
+    "m20f_candidate_surfaces": [
+      {
+        "surface": "Press counter plinth fascia return (0.870 m W x 0.118 m H, directly below M20 wrap)",
+        "repeats_uv": [
+          1.582,
+          0.215
+        ],
+        "role": "Quiet vermilion cloth base echoing M20 vermilion halftone ink (#e75536)"
+      },
+      {
+        "surface": "Press counter upper apron return (0.900 m W x 0.074 m H, directly above M20 wrap)",
+        "repeats_uv": [
+          1.636,
+          0.135
+        ],
+        "role": "Quiet bookbinder fascia framing M20 paper wrap beneath cream countertop"
+      },
+      {
+        "surface": "Adjacent Print Shop S2/I cabinet carcass face (e.g. 1.240 m W x 0.688 m H) or blank North rear return (3.220 m W x 0.5235 m H)",
+        "repeats_uv": [
+          2.255,
+          1.251
+        ],
+        "role": "Large-area quiet companion field validating both U and V mapped edges and lower mips"
+      }
+    ],
+    "untouched_props_confirmed": "Ink samples, Paintpuddle/Wavy Stars logos & header signs, teal/coral brayer rollers, working press drums, and Cubbies 1-4 pack fronts/drawers/rolled proofs remain 100% untouched."
+  },
+  "files": {
+    "master": {
+      "albedo_2048_png": {
+        "path": "art-source/materials/neon/m20/field/m20f_book_cloth_albedo_2048.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 7379099,
+        "seam_rms": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        }
+      }
+    },
+    "runtime_kept": {
+      "book_cloth_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m20/m20-book-cloth-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "encoding": "WebP VP8L near-lossless 40 (RGB lossless coding, zero 4:2:0 chroma blur)",
+        "bytes": 34472,
+        "disk_kib": 33.7,
+        "gpu_rgba8_mip_kib": 341.3,
+        "color_space": "SRGBColorSpace",
+        "seam_rms_both_directions": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "mips_linear_light": {
+          "256x256": {
+            "px": [
+              256,
+              256
+            ],
+            "lr_rms": 0.0,
+            "tb_rms": 0.0,
+            "interior_step_lr_tb": [
+              0.02869,
+              0.03436
+            ],
+            "luma_mean": 0.4364,
+            "luma_std": 0.0292,
+            "deboss_laplacian_rms": 0.0834,
+            "mean_srgb": [
+              0.8574,
+              0.2731,
+              0.1743
+            ],
+            "median_hex": "#dc462c"
+          },
+          "128x128": {
+            "px": [
+              128,
+              128
+            ],
+            "lr_rms": 0.008902,
+            "tb_rms": 0.01475,
+            "interior_step_lr_tb": [
+              0.02536,
+              0.02995
+            ],
+            "luma_mean": 0.4372,
+            "luma_std": 0.0214,
+            "deboss_laplacian_rms": 0.0811,
+            "mean_srgb": [
+              0.8574,
+              0.274,
+              0.1751
+            ],
+            "median_hex": "#dc462c"
+          },
+          "64x64": {
+            "px": [
+              64,
+              64
+            ],
+            "lr_rms": 0.009303,
+            "tb_rms": 0.008207,
+            "interior_step_lr_tb": [
+              0.01761,
+              0.01957
+            ],
+            "luma_mean": 0.4377,
+            "luma_std": 0.0128,
+            "deboss_laplacian_rms": 0.0552,
+            "mean_srgb": [
+              0.8577,
+              0.2747,
+              0.1758
+            ],
+            "median_hex": "#db462d"
+          },
+          "32x32": {
+            "px": [
+              32,
+              32
+            ],
+            "lr_rms": 0.007567,
+            "tb_rms": 0.005557,
+            "interior_step_lr_tb": [
+              0.01047,
+              0.01138
+            ],
+            "luma_mean": 0.4379,
+            "luma_std": 0.0072,
+            "deboss_laplacian_rms": 0.0295,
+            "mean_srgb": [
+              0.8579,
+              0.2749,
+              0.176
+            ],
+            "median_hex": "#db462d"
+          }
+        }
+      }
+    },
+    "not_shipped_512_evaluation": {
+      "decision": "REJECTED_NOT_EARNED",
+      "candidate_bytes": 116548,
+      "candidate_disk_kib": 113.8,
+      "candidate_gpu_rgba8_mip_kib": 1365.3,
+      "rendered_webgl_rms_diff_vs_256": {
+        "row0_standing": {
+          "rms_diff": 0.00085,
+          "p99_abs_diff": 0.00392
+        },
+        "row1_cart": {
+          "rms_diff": 0.00094,
+          "p99_abs_diff": 0.00392
+        },
+        "row2_cart": {
+          "rms_diff": 0.00083,
+          "p99_abs_diff": 0.00392
+        },
+        "row3_closeup": {
+          "rms_diff": 0.00213,
+          "p99_abs_diff": 0.00784
+        }
+      },
+      "rationale": "Sub-1/255 perceptual difference across Standing/Cart Day/Night (0.00083-0.00094 RMS) does not justify 4x VRAM (+1024 KiB) or 3.4x disk (+80.1 KiB)."
+    }
+  },
+  "combined_m20_m20f_runtime_budget": {
+    "m20_wrap_512_bytes": 225304,
+    "m20f_cloth_256_bytes": 34472,
+    "total_disk_bytes": 259776,
+    "total_disk_kib": 253.7,
+    "total_gpu_rgba8_mip_kib": 1706.6,
+    "normal_or_roughness_maps": 0
+  },
+  "proof_board": {
+    "path": "art-source/materials/neon/m20/field/m20f_paired_mockup_ab.jpg",
+    "bytes": 831037
+  },
+  "webgl_validation": {
+    "renderer": "Three.js r187 headless Chrome (SwiftShader) matching viewer.mjs Day & Night rigs + Print Shop press task lamps, anisotropy=4, mipmaps=true",
+    "webgl_errors": 0,
+    "init_info": {
+      "maxAniso": 16,
+      "wrap512": [
+        512,
+        512
+      ],
+      "cloth256": [
+        256,
+        256
+      ],
+      "cloth512": [
+        512,
+        512
+      ]
+    },
+    "frame_timing_30f_cart_day_ms": {
+      "baseline": {
+        "avg_ms": 102.81,
+        "p50_ms": 101.3,
+        "p95_ms": 110.3,
+        "calls": 137,
+        "triangles": 3610,
+        "gl_errors": 0
+      },
+      "256": {
+        "avg_ms": 102.77,
+        "p50_ms": 101.7,
+        "p95_ms": 115.6,
+        "calls": 137,
+        "triangles": 3610,
+        "gl_errors": 0
+      },
+      "512": {
+        "avg_ms": 95.67,
+        "p50_ms": 93.9,
+        "p95_ms": 111.5,
+        "calls": 137,
+        "triangles": 3610,
+        "gl_errors": 0
+      }
+    },
+    "rendered_256_vs_512_frame_diff": {
+      "row0_standing": {
+        "rms_diff": 0.00085,
+        "p99_abs_diff": 0.00392
+      },
+      "row1_cart": {
+        "rms_diff": 0.00094,
+        "p99_abs_diff": 0.00392
+      },
+      "row2_cart": {
+        "rms_diff": 0.00083,
+        "p99_abs_diff": 0.00392
+      },
+      "row3_closeup": {
+        "rms_diff": 0.00213,
+        "p99_abs_diff": 0.00784
+      }
+    },
+    "cameras_local_plan_m": {
+      "standing_1_62m": {
+        "pos": [
+          3.22,
+          1.62,
+          -1.18
+        ],
+        "target": [
+          1.66,
+          0.68,
+          0.65
+        ],
+        "fov_deg": 48
+      },
+      "cart_1_03m": {
+        "pos": [
+          3.22,
+          1.03,
+          -1.18
+        ],
+        "target": [
+          1.66,
+          0.6,
+          0.65
+        ],
+        "fov_deg": 48
+      },
+      "closeup_paired": {
+        "pos": [
+          2.75,
+          0.88,
+          -0.05
+        ],
+        "target": [
+          1.98,
+          0.52,
+          0.95
+        ],
+        "fov_deg": 46
+      }
+    }
+  }
+}
