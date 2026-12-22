@@ -103,58 +103,56 @@ export default function build(){
    return a
  }
  // ---------------------------------------------------------------------------------------------------------
- // Stacked pendant, menu relief and sample on the pickup stand share the same silhouette.
+ // One vertex-colour batch for the pendant and the four smaller menu and counter models.
+ const stackPos=[],stackRGB=[],stackIndex=[],stackUV=[]
  function burger(x,h,z,r,lamp=false){
-   const disk=(y,t,d,c,lit=false)=>S('post',x,h+y*r,z,d*r,t*r,d*r,c,lit)
-   disk(.085,.17,1,lamp?'#d8fa1b':BUN,lamp)
-   if(lamp){
-     // Sculpted toasted bottom-bun bevel & recessed neon-rimmed glowing lamp core
-     disk(-.012,.042,.95,'#e59822')
-     disk(-.042,.048,.89,BUN2)
-     disk(-.068,.032,.82,'#fff7b8',true)
-     S('band',x,h-.074*r,z,.84*r,.84*r,r,'#ffec37',true,Math.PI/2)
-     S('band',x,h-.056*r,z,.91*r,.91*r,r,'#d88c14',false,Math.PI/2)
-     disk(.175,.042,.93,'#4a7d18')
-   }
-   disk(.23,.11,.89,'#558a20')
-   for(let i=0;i<16;i++){
-     const a=i*tau/16,w=lamp?.02*(i%2?1:-1):0
-     S('box',x+.92*r*cos(a),h+(.31+w)*r,z+.92*r*sin(a),.31*r,.14*r,.44*r,i%2?'#b8ee16':'#d4fc24',false,0,a,0)
-     S('tri',x+.995*r*cos(a),h+(.368+w)*r,z+.995*r*sin(a),.42*r,.135*r,.16*r,i%2?'#c4ef24':'#dcf936',false,0,a+Math.PI/2)
-   }
-   if(lamp)disk(.45,.04,.94,'#9e0e2d')
-   disk(.535,.175,.955,'#f11440')
-   if(lamp)disk(.625,.032,.93,'#ff476b')
-   if(lamp)disk(.668,.055,.91,'#381510')
-   disk(.785,.255,.935,'#5a241b')
-   if(lamp)disk(.902,.042,.92,'#753124')
-   if(lamp)disk(.932,.036,.985,'#d98d06')
-   disk(.972,.088,1.005,'#ffbd09')
-   for(let i=0;i<4;i++){
-     const a=i*tau/4+.16
-     if(lamp)S('tri',x+.928*r*cos(a),h+.952*r,z+.928*r*sin(a),.90*r,.27*r,.14*r,'#d98d06',false,0,a+Math.PI/2,Math.PI)
-     S('tri',x+.952*r*cos(a),h+.964*r,z+.952*r*sin(a),.88*r,lamp?.255*r:.20*r,.15*r,'#ffce0b',false,0,a+Math.PI/2,Math.PI)
-   }
-   if(lamp){
-     // Secondary molten cheddar drips between the four corner folds
-     for(let i=0;i<4;i++){
-       const a=(i+.5)*tau/4+.16
-       S('tri',x+.948*r*cos(a),h+.962*r,z+.948*r*sin(a),.46*r,.165*r,.13*r,'#ffc714',false,0,a+Math.PI/2,Math.PI)
+   const n=lamp?48:16
+   // Radial profiles run from the underside to the crown. Duplicate the seam for wrap UVs.
+   function shell(rows,shape=()=>[0,0]){
+     const start=stackPos.length/3
+     for(const [j,[radius,height,ink,flex=0]] of rows.entries()){
+       for(let i=0;i<=n;i++){
+         const a=i*tau/n,[dr,dy]=shape(a),d=r*(radius+dr*flex)
+         stackPos.push(x+d*cos(a),Y+h+r*(height+dy*flex),-z-d*sin(a))
+         const tint=new T.Color(ink).multiplyScalar(.9+.1*cos(a+.82)+.035*sin(7*a))
+         stackRGB.push(tint.r,tint.g,tint.b)
+         stackUV.push(i/n,j/(rows.length-1))
+         if(i&&j){
+           const q=start+j*(n+1)+i,p=q-n-1
+           if(rows[j-1][0])stackIndex.push(p-1,p,q)
+           if(radius)stackIndex.push(p-1,q,q-1)
+         }
+       }
      }
    }
-   disk(1.088,.11,.965,'#b34a16')
-   if(lamp)disk(1.158,.062,.99,'#dc6c19')
-   S('dome',x,h+1.17*r,z,r,.5*r,r,'#ff8b24')
-   if(lamp)S('dome',x,h+1.43*r,z,.68*r,.248*r,.68*r,'#ffa338')
-   for(let i=0;i<10;i++){
-     const a=i*tau/10,d=i%2?.73:.88
-     S('box',x+d*r*cos(a),h+(1.17+.5*Math.sqrt(1-d*d))*r,z+d*r*sin(a),.105*r,.036*r,.067*r,'#ffde79',false,0,a,-.72)
-   }
    if(lamp){
-     // Inner toasted sesame seed ring across the upper dome crown
-     for(let i=0;i<6;i++){
-       const a=i*tau/6+.31,d=.44
-       S('box',x+d*r*cos(a),h+(1.17+.5*Math.sqrt(1-d*d))*r,z+d*r*sin(a),.095*r,.032*r,.06*r,'#ffe696',false,0,a,-.42)
+     // Warm opal diffuser recessed above a rolled brass reveal and lime luminous bezel.
+     shell([[0,-.042,'#fffef2'],[.73,-.042,'#fffcc6'],[.816,-.038,'#fff290'],
+       [.828,-.066,'#ffb414'],[.871,-.079,'#fb8e09'],[.954,-.079,'#e0ff17'],
+       [.994,-.046,'#eaff39'],[1,.095,'#d5fa10'],[.968,.138,'#b5db07'],[.81,.175,'#658505'],[0,.175,'#364200']])
+   }else shell([[0,0,BUN2],[.87,0,BUN2],[1,.07,BUN],[.98,.163,'#ffbd54'],[0,.17,BUN2]])
+   // The lettuce edge is a continuous folded ribbon, with a darker return visible from below.
+   shell([[0,.12,'#435808'],[.83,.124,'#618807'],[1.016,.197,'#8cbd00',.68],
+     [1.073,.238,'#b8e408',1],[1.065,.327,'#d9fb25',1],[.89,.389,'#9abf00',.24],[0,.414,'#446100']],
+     a=>[.032*cos(6*a),.064*cos((lamp?12:8)*a)+.014*sin(4*a)])
+   shell([[0,.353,'#8a0c27'],[.902,.356,'#ad0829'],[.973,.393,'#ec1036'],
+     [.973,.55,'#ff2148'],[.932,.577,'#be082b'],[0,.577,'#720725']])
+   shell([[0,.56,'#300e19'],[.87,.566,'#42111a'],[.937,.612,'#57221e',.6],
+     [.952,.749,'#733128',1],[.92,.846,'#46151b',.6],[.82,.898,'#2a1019'],[0,.9,'#32101b']],
+     a=>[.013*sin(7*a)+.008*cos(13*a),.018*cos(5*a)])
+   // Fold the cheddar corners over the patty. Keep the rim thickness through the dips.
+   shell([[0,.856,'#873408'],[.901,.855,'#b44d04'],[.997,.871,'#ec8702',1],
+     [1.035,.89,'#ffae00',1],[1.028,.947,'#ffe04c',1],[.991,.975,'#ffcf06',.96],
+     [.902,1.029,'#ffaf00',.16],[0,1.035,'#ec8502']],
+     a=>{const fold=Math.pow((1+cos(4*(a+1.05)))/2,3)
+       return [.054*fold,-.212*fold-.018*cos(8*a+.52)]})
+   shell([[0,.999,'#78300c'],[.888,1.001,'#893511'],[.975,1.046,'#b8480e'],
+     [1,1.155,'#d46114'],[.953,1.29,'#f57a17'],[.842,1.439,'#ff8d21'],
+     [.669,1.561,'#ffa335'],[.443,1.637,'#ffb546'],[.218,1.669,'#ffc258'],[0,1.68,'#ffbe48']])
+   if(lamp)for(const [count,d,level,slope] of [[12,.935,1.337,-1.03],[7,.665,1.577,-.51],[4,.254,1.678,-.16]]){
+     for(let i=0;i<count;i++){
+       const a=i*tau/count+.14
+       S('box',x+d*r*cos(a),h+level*r,z+d*r*sin(a),.125*r,.038*r,.077*r,'#ffeb98',true,0,a,slope)
      }
    }
  }
@@ -458,15 +456,11 @@ export default function build(){
     tri([ux,.432,xb],[ux,.578,xb],[tip,.505,xb],'#f7d05c','#fff09a','#ffe586')
   }
   f.text('FRESH DAILY',4.87,.505,.061,.52,.128,'#ffe586',BROWN)
-  // Elevated chocolate-and-brass menu rail with 3 real prices preserved intact.
-  f.q('box',4.05,1.135,.143,2.675,.178,.088,cocoa)
-  for(const h of [1.048,1.222])f.q('box',4.05,h,.189,2.68,.022,.030,brass,true)
-  for(const h of [1.056,1.228])f.q('box',4.05,h,.199,2.66,.009,.010,brassHi,true)
-  for(const u of [2.73,3.624,4.476,5.37]){
-    f.q('box',u,1.135,.192,.030,.184,.034,brass,true)
-    for(const h of [1.076,1.196])gem([u,h,-17.338],.010,.010,.008,cocoa,lemon)
-  }
-  ;[['CLOUD CUP 4',3.2],['VANILLA CUP 4',4.05],['BERRY CUP 4',4.9]].forEach(([t,u])=>f.text(t,u,1.135,.18,.8,.144,'#502123',CREAM))
+  // One low shelf ticket leaves all five waffle cuffs visible and quotes the shared price once.
+  f.q('box',4.05,1.047,.143,2.14,.144,.088,cocoa)
+  for(const h of [.975,1.119])f.q('box',4.05,h,.189,2.14,.014,.03,brass,true)
+  f.text('CLOUD  •  VANILLA  •  BERRY',3.782,1.047,.181,1.55,.128,cocoa,CREAM)
+  f.text('CUP 4',4.844,1.047,.182,.492,.128,lemon,BROWN)
   // Foreground Melt House stanchion jewel finials (z 2.6, 4.2, 5.8) + golden hanging ice-cream spoon charm on close post (z 4.2).
   for(const zs of [2.6,4.2,5.8]){
     sphereFac([zs,.99,-16.3],.093,.093,.093,'#9e0c56','#ff3d9c','#ffbae2',10,5)
@@ -1239,19 +1233,25 @@ export default function build(){
   // dining edge to the Dripburger wordmark. Now 3.75..4.3 m, double-sided, on two short ceiling rods; nothing below 3.7 m remains here.
   for(const [f,x] of [['e',-14.1],['w',-14.1]]){const ns=F(f,x,0,9.0);ns.q('box',0,4.02,0,1.5,.56,.05,INK);ns.text('NOW SERVING',0,4.02,.04,1.36,.3,INK,LIME)}
   rod(-14.1,8.35,4.25,4.78,.025,INK2);rod(-14.1,9.65,4.25,4.78,.025,INK2)
-  // the floating Sprout stack: the burger rebuilt in the air above the queue (gallery: look up), exploded, held by lit rods
-  // Moved north from z 7.9 to the queue head (burger2 seat, issue 1): at 7.9 it hung exactly between the dining edge and the Dripburger
-  // wordmark and hid its middle. At z 10.92 it sits over the head of the line, clear of the wordmark (z 6.4..10.0) from the dining side.
-  const SZ=10.92
-  burger(-16.75,2.998,SZ,.944,true)
+  // Set the mount slightly west to frame the whole pendant from the order rail.
+  const SZ=10.92,SX=-17.04
+  burger(SX,2.95,SZ,.905,true)
+  const geometry=new T.BufferGeometry()
+  geometry.setAttribute('position',new T.Float32BufferAttribute(stackPos,3))
+  geometry.setAttribute('color',new T.Float32BufferAttribute(stackRGB,3))
+  geometry.setAttribute('uv',new T.Float32BufferAttribute(stackUV,2))
+  geometry.setIndex(stackIndex)
+  const stacks=new T.Mesh(geometry,new T.MeshBasicMaterial({vertexColors:true}))
+  stacks.name='Dripburger · pendant and samples'
+  ctx.groups.burger1.add(stacks)
   for(const dz of [-.47,.47]){
-    rod(-16.75,SZ+dz,4.32,4.8,.034,CHEESE)
-    S('post',-16.75,4.50,SZ+dz,.068,.05,.068,'#d98d06')                  // toasted brass bun-top mounting collar
-    S('post',-16.75,4.535,SZ+dz,.054,.022,.054,'#ffde79')
-    S('post',-16.75,4.77,SZ+dz,.09,.05,.09,PLUM)                         // ceiling mount escutcheon
+    rod(SX,SZ+dz,4.25,4.8,.034,CHEESE)
+    S('post',SX,4.402,SZ+dz,.068,.05,.068,'#d98d06')                  // toasted brass bun-top mounting collar
+    S('post',SX,4.438,SZ+dz,.054,.022,.054,'#ffde79')
+    S('post',SX,4.77,SZ+dz,.09,.05,.09,PLUM)                         // ceiling mount escutcheon
   }
-  B(-16.86,-16.64,4.72,4.80,SZ-.54,SZ+.54,'#790e2d')                     // pendant ceiling canopy boss
-  B(-16.80,-16.70,4.704,4.722,SZ-.42,SZ+.42,'#61ffd1',true)              // matching mint-cyan canopy strip
+  B(SX-.11,SX+.11,4.72,4.80,SZ-.54,SZ+.54,'#790e2d')                     // pendant ceiling canopy boss
+  B(SX-.05,SX+.05,4.704,4.722,SZ-.42,SZ+.42,'#61ffd1',true)              // matching mint-cyan canopy strip
   // Recessed chrome-trimmed soffit fascia rails above the line, carried on the burgundy beams.
   for(const z of [2.53,4.03,5.53,10.42]){
     const hw=z===10.42?.125:.15

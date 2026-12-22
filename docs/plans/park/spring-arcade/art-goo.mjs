@@ -271,14 +271,7 @@ export default function build(){
     for(const [r,a0,arc] of [[.6,.3,2.6],[.42,2.9,2.4],[.25,5.0,3.0]]){
       const m=M(new T.TorusGeometry(r,.022,6,28,arc),chromeM,X,.452,Z,1,1,1,Math.PI/2,0,a0);m.rotation.order='XYZ'
     }
-    // The rising tongue: a standing wave of black goo with a chrome drop hanging off its crown.
-    const t=[[2.9,.4,16.3],[2.8,.9,16.3],[2.93,1.35,16.3],[3.2,1.6,16.3],[3.4,1.5,16.3]].map(p=>L(...p))
-    ooze(t,.34,.15,gooM,36)
-    const [a,,b]=L(3.38,0,16.3)
-    ooze([[a,1.5,b],[a,1.3,b],[a,1.12,b]],.07,.04,gooM,6)
-    M(sph,chromeM,a,.98,b,.12,.2,.12)                                   // liquid chrome drop
-    glint(a-.04,1.04,b-.1,.025,.08,.02,CHROME)
-    glint(X-.1,1.58,Z-.3,.2,.018,.025,CHROME,0,.4)
+    // The pressure crest and chrome pour share the Mondomold solid batch.
   }
   // Header plate on a short brass post at the head of the trough, facing the entrance.
   {
@@ -1064,12 +1057,12 @@ export default function build(){
   }
 }
 
-// A second skin over the theatre armature. Bake colour by facet so the underside
+// Gloxnor shares the theatre tank and its pipework. Bake colour by facet so the underside
 // of the hand stays legible against the dark vault, even without local lights.
 function gloxnor(group){
   const pos=[],rgb=[]
-  const plum=0x8a438a, bruise=0x542754, shadow=0x331b39, lime=0xd4ff08, acid=0xb5ea08, gold=0xffb541
-  const lav=0xb862be, deep=0x230d29, ivory=0xfff0aa, limeHi=0xf3ff8e, emDeep=0x329e1c
+  const plum=0x47506a, bruise=0x31334a, shadow=0x202136, lime=0xa8ff20, acid=0x75d70e, gold=0xffb541
+  const lav=0x8199b3, deep=0x100f22, ivory=0xfff0aa, limeHi=0xf3ff8e, emDeep=0x329e1c
   // Sections run down, toward the viewer, or across the room. The last
   // two dimensions are radii in the section plane.
   function shell(rows,axis='y',n=8){
@@ -1105,115 +1098,122 @@ function gloxnor(group){
     // Specular translucent-lime catchlight on the terminal hanging bead
     part('seed',x-.018,end+r*.62,z-r*.62,r*.28,r*.42,r*.20,0xfbffbe,0,true)
   }
-  // Arch of the forearm and broad heel of the palm.
-  shell([[-3.6,3.23,8.15,.94,1.2],[-2.65,3.39,8.05,1.27,1.46,bruise],
-    [-2.04,3.9,7.65,1.06,1.24,plum],[-1.33,4.24,7.02,.87,1.1,bruise],
-    [-.75,4.68,6.43,.76,1.05,plum],[.18,4.82,5.96,.6,.71,bruise]],'x')
-  // Dorsal forearm & palm facet highlight ridge (gives angular low-poly bevel catchlight against dark ceiling)
-  shell([[-2.4,4.28,7.65,.22,.28],[-1.65,4.68,7.08,.30,.36,lav],
-    [-.88,5.12,6.45,.28,.34,lav],[.12,5.32,5.75,.55,.22,plum],[.18,5.16,5.12,.68,.16,lav]],'z',6)
-  shell([[.04,4.81,6.55,.4,.4],[.08,4.84,6,1.17,.81,bruise],
-    [.18,4.8,5.45,1.47,.85,shadow],[.17,4.72,5.03,1.25,.68,bruise],
-    [.18,4.7,4.82,.76,.36,shadow]],'z')
-  for(let i=0;i<4;i++){
-    const x=-.93+.81*i,z=4.48+.119*i,y=4.01+.017*(i%2),root=(x-.2)*.7+.18
-    shell([[root,4.8,5.85,.35,.35],[root,4.72,5.39,.44,.48,bruise],
-      [x,4.47,z+.31,.42,.59,shadow],[x,4.32,z-.05,.4,.54,plum],
-      [x,4.25,z-.28,.33,.37,bruise],[x,4.22,z-.37,.16,.17,shadow],
-      [x,4.21,z-.38,0,0,shadow]],'z')
-    // Independent sculpted dorsal knuckle crest caps (bright lavender bevel) & dark cuticle cuff around each claw root
-    shell([[root,5.10,5.55,.18,.12],[x,4.96,z+.24,.24,.15,lav],
-      [x,4.78,z-.04,.22,.14,lav],[x,4.55,z-.27,.15,.10,plum]],'z',5)
-    shell([[x,y+.18,z-.18,.23,.21],[x,y+.07,z-.26,.25,.22,deep],[x,y-.02,z-.29,.18,.16,deep]],'y',6)
-    // Faceted amber-gold claw + sharp cream-ivory front highlight rib (keeps tip >= 3.50m above dry lane)
-    shell([[x,y+.16,z-.16,.11,.105],[x,y+.015,z-.307,.232,.198,gold],
-      [x+.01,y-.21,z-.246,.134,.142,gold],[x-.04,y-.51,z-.066,0,0,0xee9832]],'y',6)
-    shell([[x-.03,y+.03,z-.37,.055,.042],[x-.02,y-.18,z-.31,.045,.036,ivory],
-      [x-.04,y-.48,z-.09,0,0,0xffd66b]],'y',4)
-    if(i===3)continue
-    // Dark inter-knuckle shadow seam between adjacent fingers so each knuckle reads independently
-    shell([[x+.405,4.72,z+.35,.065,.18],[x+.405,4.54,z+.02,.058,.16,deep],[x+.405,4.40,z-.22,.042,.11,deep]],'z',4)
-    // Two stretched membranes meet at a pendant tear over the lane, plus a bright translucent chartreuse specular thread.
-    for(const offset of [0,.15]){
-      const bridge=[]
-      for(let j=0;j<=6;j++){
-        const t=j/6,bow=4*t*(1-t)
-        bridge.push([x+.69*t+.06,4.22+offset-(.25+offset*.55)*bow,z+.03+t*.12+offset,
-          (.099-.057*bow)*(offset?.58:1),.052,offset?lime:acid])
+  // Broken laminated slag. Distort the shared stone template before computing
+  // facet normals, then bake a cool skylight and a green bounce from the vat.
+  const stone=new T.IcosahedronGeometry(1,1).attributes.position
+  const yaw=.47, co=cos(yaw), si=sin(yaw)
+  const skull=(u,y,d)=>[-3.37+co*u+si*d,y,6.56+si*u-co*d]
+  function crust(center,w,h,d,c,roll=0,face=false,rough=.08){
+    const [x,y,z]=center, corners=[], colour=new T.Color(c)
+    for(let j=0;j<stone.count;j++){
+      const a=stone.getX(j), b=stone.getY(j), e=stone.getZ(j)
+      const r=1+rough*sin(7*a+11*b+4*e+x*24+y)
+      const u=(w*a*cos(roll)-h*b*sin(roll))*r,v=(w*a*sin(roll)+h*b*cos(roll))*r
+      corners.push(new T.Vector3(x+(face?co*u-si*d*e*r:u),y+v,z+(face?si*u+co*d*e*r:d*e*r)))
+      if(corners.length!==3)continue
+      const n=T.Triangle.getNormal(...corners,new T.Vector3())
+      const sky=Math.max(0,n.y*.78-n.z*.54-n.x*.3)
+      const lip=Math.max(0,n.x*.72+n.y*.55+n.z*.42)**5
+      const bounce=Math.max(0,-n.y)**3
+      for(const p of corners){
+        const k=.32+sky*.78+.14*(p.y-y)/h
+        pos.push(p.x-34,p.y,-18-p.z)
+        rgb.push(colour.r*k+.065*lip,colour.g*k+.18*lip+.046*bounce,colour.b*k+.26*lip+.008*bounce)
       }
-      shell(bridge,'x',5)
+      corners.length=0
     }
-    const thread=[]
-    for(let j=0;j<=6;j++){
-      const t=j/6,bow=4*t*(1-t)
-      thread.push([x+.69*t+.06,4.20-.23*bow,z-.025+t*.12,.028-.012*bow,.018,limeHi])
-    }
-    shell(thread,'x',4)
-    const dropLen=.41+i*.098
-    leak(x+.405,4.04,z+.09,dropLen,.081)
-    // Translucent-look mid-drip & terminal lime beads (all >= 3.44m, well clear of 3.4m dry-lane limit)
-    beadPip(x+.405,4.04-dropLen*.48,z+.04,.044)
   }
-  // Overhead thumb: knuckle bevel highlight, dark cuticle collar & ivory front claw facet (keeps y >= 3.47m, clear of teeth)
-  shell([[-.75,4.75,6,.36,.41],[-1.22,4.47,5.91,.41,.39,plum],
-    [-1.49,4.12,5.38,.31,.33,bruise],[-1.55,3.77,5.14,.22,.24,shadow]])
-  shell([[-1.12,4.72,5.88,.17,.14],[-1.42,4.35,5.36,.16,.13,lav],[-1.52,3.98,5.10,.12,.10,plum]],'z',5)
-  shell([[-1.55,3.86,5.14,.21,.22],[-1.58,3.75,5.16,.19,.20,deep]],'y',6)
-  shell([[-1.55,3.82,5.14,.19,.22],[-1.62,3.58,5.19,.095,.11,gold],[-1.57,3.47,5.36,0,0,gold]])
-  shell([[-1.57,3.78,5.02,.042,.032],[-1.63,3.57,5.10,.034,.026,ivory],[-1.58,3.48,5.28,0,0,0xffd66b]],'y',4)
-  leak(-1.38,4.3,5.04,.71,.089)
-  beadPip(-1.38,3.88,4.99,.046)
-  // The face tilts toward the aisle. Deep sockets frame a pair of hot slits.
-  lump(-4.25,3.06,7.71,1.57,1.47,1.39,0xa74e9f)
-  lump(-2.915,2.956,5.68,.897,.412,.276,0x290e2a,.07)
-  lump(-2.918,2.691,5.64,.86,.217,.296,0x83407e,.08)
-  // Crisp faceted lower-jaw chin bevel framing the grin cleanly without touching the upper teeth
-  shell([[-3.46,2.66,5.64,.12,.14],[-3.12,2.56,5.48,.16,.14,bruise],
-    [-2.74,2.58,5.46,.16,.14,plum],[-2.36,2.72,5.62,.12,.12,bruise]],'x',5)
+  const carve=(u,y,d,w,h,l,c,a=0,r)=>crust(skull(u,y,d),w,h,l,c,a,true,r)
+  crust([-4.13,2.83,8.14],1.76,1.79,1.98,bruise)
+  crust([-3.88,3.74,7.96],1.47,1.32,1.59,plum)
+  // Mountain of shoulders broken by seams of trapped slime.
+  for(let i=0;i<7;i++){
+    const a=(i-3)*.41
+    crust([-3.87+1.42*sin(a),3.56+1.07*cos(a),7.35+.15*sin(7*a)],.53,.49,.83,i%2?plum:bruise,-a)
+  }
+  // The raised elbow loads onto the shoulder. Keep the underside above
+  // 3.4 m inside the aisle and recess the fingertips to show the wrist.
+  shell([[-3.55,3.42,8.16,1.11,1.28],[-2.76,3.97,8.12,1.24,1.32,bruise],
+    [-2.14,4.51,8.04,1.01,1.26,plum],[-1.41,4.56,7.72,.85,1.08,bruise],
+    [-.75,4.67,7.04,.77,1.04,plum],[.18,4.81,6.46,.62,.74,bruise]],'x')
+  crust([-1.93,4.63,7.86],.92,.91,1.22,plum)
+  crust([-.94,4.73,7.16],.83,.78,1.01,plum)
+  crust([.06,4.64,6.4],1.31,.67,1.06,bruise,-.08)
+  for(let i=0;i<4;i++){
+    const x=-.99+.75*i,z=5.11+.19*i+.14*cos(i*2),y=4.04+.16*sin(i*2.4),root=x*.72
+    shell([[root,4.64,6.62,.38,.44],[root,4.67,6.11,.43,.46,bruise],
+      [x,4.56,z+.33,.39,.44,plum],[x,4.37,z,.33,.42,shadow],
+      [x,y+.12,z-.12,.28,.27,bruise],[x,y,z-.14,.18,.14,deep]],'z')
+    crust([x,4.52,z+.16],.39,.43,.44,plum,-.16)
+    crust([x,y+.17,z-.11],.32,.32,.34,bruise)
+    shell([[x,y+.22,z-.21,.18,.14],[x,y+.08,z-.34,.225,.18,shadow],
+      [x-.01,y-.11,z-.32,.18,.165,deep],[x-.035,y-.27,z-.23,.105,.095,shadow],
+      [x-.05,y-.37,z-.10,.016,.014,deep]],'y',8)
+    shell([[x-.09,y+.13,z-.49,.023,.022],[x-.12,y-.06,z-.455,.033,.025,lav],
+      [x-.10,y-.21,z-.354,0,0,plum]],'y',4)
+    if(i===3)continue
+    // The scalloped lower web thins into a liquid pendant.
+    const web=[]
+    for(let j=0;j<=10;j++){
+      const t=j/10,bow=Math.sin(PI*t)
+      web.push([x+.75*t,4.43-.29*bow,z+.12+.15*t,.26-.20*bow,.16-.091*bow,j<4?emDeep:lime])
+    }
+    shell(web,'x',7)
+    leak(x+.375,4.23,z+.195,[.64,.77,.46][i],.126)
+  }
+  crust([-1.07,4.28,6.34],.54,.43,.56,plum,.36)
+  shell([[-1.08,4.45,6.3,.36,.39],[-1.43,4.14,6.01,.34,.34,bruise],
+    [-1.56,3.86,5.9,.23,.24,shadow],[-1.54,3.62,5.94,.14,.13,deep],[-1.39,3.51,6.04,0,0,shadow]])
+  leak(-1.23,4.23,5.89,.70,.084)
+
+  // Tilt the entire skull toward the arriving cart, including its bite.
+  carve(0,3.68,.08,1.15,1.2,1.11,bruise)
+  carve(0,4.12,.5,.87,.86,.77,plum)
+  carve(0,2.91,1.01,.73,.37,.34,deep)
+  carve(0,2.66,1.04,.75,.32,.41,bruise)
+  carve(0,3.19,1.06,.63,.25,.37,plum)
   for(const s of [-1,1]){
-    const x=-3.3+s*.48
-    // Deep recessed socket + sharp overhanging faceted V-brow armor ridge (bright lavender top bevel + dark overhang shadow)
-    lump(x,3.77,6.24,.52,.307,.24,0x16071a,s*.42)
-    // 3-layer blazing hot eyes (fiery orange-red rim -> bright tangerine iris -> hot golden-white inner slit glint)
-    lump(x,3.76,6.025,.314,.148,.095,0xff5508,s*.41,true)
-    lump(x-.02*s,3.75,5.975,.195,.098,.062,0xff9816,s*.41,true)
-    lump(x-.05*s,3.72,5.944,.082,.072,.034,0xfff38a,0,true)
-    lump(x,4.07,6.11,.664,.274,.37,0xb958b6,s*.46)
-    shell([[-3.3+s*.14,3.96,5.98,.11,.08],[-3.3+s*.50,4.16,5.94,.18,.12,lav],
-      [-3.3+s*.88,4.31,6.12,.16,.11,0xc972c8],[-3.3+s*1.04,4.18,6.32,.10,.08,plum]],'x',5)
-    shell([[-3.3+s*.18,3.88,5.96,.08,.05],[-3.3+s*.52,3.98,5.93,.12,.06,deep],
-      [-3.3+s*.84,4.08,6.08,.09,.05,deep]],'x',4)
-    // Sculpted cheekbone bevels flanking the grin
-    lump(-3.31+s*.88,3.39,6.4,.35,.44,.33,0x944098,-s*.39)
-    part('stone',-3.30+s*.92,3.44,6.14,.24,.30,.20,0xa952ab,-s*.35)
-    // Upper teeth: preserve Astra's exact 6ee37c49 positions + sharp ivory front specular catchlight ridge on each fang
-    for(let i=0;i<4;i++){
-      const t=.096+i*.176,tx=-2.82+t*s,ty=3.037+.355*t*t+.032*s
-      shell([[tx,ty+.082,5.337,.074,.046],[tx,ty,5.266,.103,.076,0xffe08c],
-        [tx-.029,ty-.183-.054*(i%2),5.238,.064,.052,0xffcf6b],
-        [tx-.052,ty-.324-.047*(i%2),5.254,0,0,gold]],'y',5)
-      shell([[tx,ty+.01,5.205,.034,.022],[tx-.024,ty-.16-.048*(i%2),5.188,.026,.018,0xfff6c8],
-        [tx-.048,ty-.30-.042*(i%2),5.224,0,0,ivory]],'y',4)
+    carve(.75*s,3.27,.63,.37,.73,.43,bruise,-s*.23)
+    carve(.68*s,3.43,.96,.42,.21,.36,plum,s*.51)
+    carve(.417*s,3.62,1.07,.42,.29,.29,deep,s*.39)
+    lump(...skull(s*.391,3.616,1.34),.181,.098,.084,0xff7208,s*.4,true)
+    lump(...skull(s*.369,3.617,1.406),.083,.057,.049,0xffdc49,s*.4,true)
+    carve(.455*s,3.89,1.107,.54,.22,.36,plum,s*.43)
+    carve(.33*s,4.27,.98,.39,.59,.34,plum,-s*.34)
+    for(let j=0;j<3;j++){
+      carve((.58+.2*j)*s,4.46-.26*j,.55,.31,.45,.44,j%2?bruise:plum,s*.49,.14)
+      carve((.33+.176*j)*s,2.61+.035*j,1.08-.07*j,.23,.26,.24,plum,-s*.26)
     }
-    // Layered interlocking lower-jaw teeth seated in the gaps between upper fangs (slightly recessed in z so upper teeth stay crisp in front)
-    for(let i=0;i<3;i++){
-      const t=.184+i*.176,tx=-2.82+t*s,by=2.665+.29*t*t+.024*s,th=.20+.045*(i%2)
-      shell([[tx,by-.03,5.395,.058,.044],[tx,by+.02,5.365,.074,.054,0xdba748],
-        [tx+.012,by+th*.62,5.348,.044,.036,0xf2d47c],[tx+.018,by+th,5.352,0,0,ivory]],'y',5)
+    // Two irregular rows of blunt ochre incisors with worn edges.
+    for(let j=0;j<4;j++){
+      const u=s*(.083+j*.159),bite=2.949-.26*u*u+.021*sin(21*u)
+      for(const side of [-1,1]){
+        const x=u+(side<0?.021:0),z=1.45-.59*x*x+(side<0?-.03:0)
+        shell([[...skull(x,bite+.205*side,z-.107),.077,.067],
+          [...skull(x,bite+.145*side,z-.029),.086,.093,0xb58338],
+          [...skull(x,bite+.043*side,z),.083,.088,side>0?0xffda68:0xe8b94b],
+          [...skull(x,bite+.012*side,z),.058,.064,ivory],
+          [...skull(x,bite+.006*side,z),0,0,0xe0ae4b]],'y',7)
+      }
     }
   }
-  // Sculpted nasal bridge ridge & flared dark nostrils
-  lump(-3.3,3.56,6.035,.3,.197,.206,0x622659)
-  part('stone',-3.3,3.68,5.96,.14,.16,.12,0x8c3f8a)
-  for(const s of [-1,1])lump(-3.3+.113*s,3.53,5.857,.058,.071,.047,0x14081f,s*.5)
-  shell([[-3.28,4.86,7.05,.19,.05],[-3.35,4.7,6.51,.35,.092,lime],
-    [-3.31,4.45,6.04,.23,.067,acid],[-3.38,4.04,5.83,.082,.066,lime]],'z')
-  leak(-3.38,4.11,5.83,.28,.066)
-  lump(-2.65,2.592,5.354,.401,.067,.125,acid,.07,true)
-  leak(-2.782,2.637,5.324,1.044,.081)
-  leak(-2.479,2.632,5.342,.594,.076)
-  beadPip(-2.782,2.10,5.28,.044)
-  beadPip(-2.479,2.24,5.30,.040)
+  carve(0,3.52,1.18,.205,.34,.218,bruise)
+  carve(0,3.37,1.36,.279,.154,.183,plum)
+  for(const s of [-1,1])carve(.103*s,3.354,1.52,.057,.073,.035,deep,s*.44)
+  // Scalp seam divides around the sockets. Jaw drool rejoins the reservoir.
+  for(const s of [-1,1]){
+    shell([[...skull(0,4.95,.38),.23,.16],[...skull(.46*s,4.91,.83),.21,.19,lime],
+      [...skull(.82*s,4.54,1),.14,.13,acid],[...skull(.97*s,4.22,.93),.12,.12,emDeep],
+      [...skull(.95*s,3.92,.97),.088,.105,lime]],'y')
+    leak(...skull(.95*s,3.99,.97),s<0?1.18:.71,.089)
+  }
+  shell([[-3.33,5.11,7.12,.21,.17],[-3.25,5.02,6.19,.29,.16,lime],
+    [-2.93,4.68,5.45,.18,.15,acid],[-2.78,4.23,5.27,.08,.086,lime]],'z')
+  leak(-2.78,4.3,5.27,.46,.067)
+  shell([[-3.15,2.63,5.1,.08,.08],[-2.81,2.57,5.19,.102,.155,lime],
+    [-2.45,2.59,5.39,.11,.12,acid]],'x')
+  leak(-2.782,2.637,5.11,1.24,.113)
+  leak(-2.479,2.632,5.342,.754,.083)
   // Weight on the rail, with the flood splitting over individual knuckles (flush bevels stay strictly below grin sightline).
   shell([[-4.61,3.34,7.04,.841,.853],[-4.34,2.77,6.36,.809,.707,plum],
     [-3.92,2.169,5.57,.844,.602,bruise],[-3.541,2.031,4.93,.756,.473,plum],
@@ -1222,7 +1222,7 @@ function gloxnor(group){
     const x=-3.926+.362*i
     shell([[x,2.41,4.99,.14,.19],[x+.03,2.26,4.78,.25,.36,plum],
       [x+.09,2.01,4.61,.236,.302,bruise],[x+.12,1.61,4.56,.19,.21,shadow]])
-    // Flush lavender dorsal knuckle bevel + dark inter-finger shadow crevice for clean 4-knuckle read
+    // Flush blue dorsal knuckle bevel + dark inter-finger shadow crevice for clean 4-knuckle read
     shell([[x+.01,2.39,4.88,.11,.08],[x+.04,2.24,4.66,.13,.09,lav],[x+.08,1.98,4.50,.10,.07,plum]],'z',5)
     if(i<3) shell([[x+.19,2.24,4.76,.042,.12],[x+.23,1.98,4.58,.040,.11,deep],[x+.26,1.66,4.54,.034,.08,deep]],'y',4)
     shell([[x-.924,3.75,6.92,.165,.12],[x-.93,3.422,6.47,.191,.085,lime],
@@ -1230,7 +1230,6 @@ function gloxnor(group){
       [x-.074,2.21,4.49,.075,.085,acid],[x-.032,1.65,4.44,.054,.052,lime]],'z',6)
     part('seed',x-.07,2.18,4.40,.028,.075,.022,0xf6ff9e,0,true)
   }
-  // ---- Pass 3 (Claude): long arm, independent claws, heavy lime sheets, bubbling tubs, bold chevrons ----
   // Flat lime curtain that thins into a bead; width runs across the aisle, thickness along it.
   const sheet=(x,y,z,w,len,th=.07,ax=0)=>{
     const end=y-len
@@ -1244,10 +1243,10 @@ function gloxnor(group){
   shell([[-4.95,3.0,10.75,.5,.55,bruise],[-4.92,3.2,9.7,.68,.72,plum],[-4.82,3.34,8.7,.8,.84,bruise],
     [-4.62,3.36,7.95,.92,.92,plum]],'z',8)
   shell([[-4.93,3.63,10.6,.13,.1,lav],[-4.9,3.9,9.7,.2,.14,lav],[-4.78,4.08,8.7,.22,.15,lav],[-4.6,4.14,8.0,.2,.14,plum]],'z',5)
-  lump(-4.98,3.0,10.9,.58,.54,.54,0x944098)
+  lump(-4.98,3.0,10.9,.58,.54,.54,0x344459)
   for(let i=0;i<4;i++){
     const z=8.3+i*.78
-    part('stone',-4.9+.03*i,3.72+.08*(i%2)+.1*i*.4-.02*i,z,.14,.36,.14,i%2?0xc972c8:lav)
+    part('stone',-4.9+.03*i,3.72+.08*(i%2)+.1*i*.4-.02*i,z,.14,.36,.14,i%2?0x596382:lav)
   }
   // Slime ropes and sheets sliding off the arm onto the tank
   sheet(-4.4,2.6,9.75,.2,1.15,.08)
@@ -1262,14 +1261,19 @@ function gloxnor(group){
   }
   for(const x of [-3.72,-3.36,-3.0]) sheet(x,2.0,4.4,.15,.62,.06)
   splat(-3.5,4.2,.42);splat(-3.0,4.35,.3)
-  // Chin and brow sheets
-  sheet(-3.15,2.6,5.36,.13,1.2,.06)
-  sheet(-2.6,2.6,5.36,.2,.95,.07)
-  splat(-3.1,5.2,.3);splat(-2.62,5.15,.3)
-  // Overhead hand: wet webs between the knuckles (stay above 3.44 m)
-  for(let i=0;i<3;i++){
-    const x=-.93+.81*i+.405
-    sheet(x,4.2,4.66+.119*i,.085,.5+.08*i,.045)
+  // Fold the west falls around the pipe lips, neck them down, then
+  // fan them into the foam. Keep the two falls beside Quiver Glop narrow.
+  for(const [i,z] of [9.9,11.9,13.6,15,16.15,17.1].entries()){
+    const w=i===1||i===2?.158:.32-.023*i
+    const flow=[[4.41,-3.04,.94],[4.23,-2.91,1.08],[3.93,-2.79,.93],
+      [3.54,-2.73,.74],[2.26,-2.72,.57],[1.62,-2.71,.72],[1.42,-2.7,1.12],[1.33,-2.69,1.74]]
+    for(let j=0;j<4;j++){
+      const f=(j-1.5)*.51
+      shell(flow.map(([y,x,r],k)=>[x+.05*sin(i+j*2+k*.71),y,z+w*f*r,
+        w*.47*r,w*.42*r,[emDeep,acid,lime,emDeep][j]]),'y',7)
+    }
+    leak(-2.79,3.98,z-w*.87,.48+.55*sin(i)**2,.06)
+    splat(-2.72,z,w*1.72)
   }
   // Pipes shed wide sheets into the west tank
   sheet(-3.64,2.55,9.2,.3,1.2,.1)
@@ -1283,7 +1287,7 @@ function gloxnor(group){
     part('seed',x-r*.28,1.34+r*.95,z-r*.55,r*.3,r*.34,r*.2,0xf7ffc0,0,true)
   }
   // Pouring return: pipe mouth with a hand valve and a thicker, brighter stream
-  lump(2.54,5.02,5.66,.58,.3,.24,0xd4ff08,0,true)
+  lump(2.54,5.02,5.66,.58,.3,.24,0xa8ff20,0,true)
   sheet(2.54,4.78,4.52,.4,.9,.14)
   part('post',2.54,5.82,7.0,.07,.34,.07,0xffb541)
   part('post',2.54,6.02,7.0,.4,.045,.4,0xd4382a)
@@ -1430,6 +1434,19 @@ function nightsilk(group){
       if(i===1||i===2){palette[18]=film(j+4);palette[19]=film(j+7)}
       if(i===7||i===8)palette[14]=i===7?white:violet
       return stroke.map((t,k)=>pt(fold(i,t,s),palette[k]))
+    },false)
+  }
+  // Two loose satin edges peel off the trough and twist into the wave.
+  // Join their roots to the skin, leaving a sliver of air behind each fold.
+  for(const side of [-1,1]){
+    rows(spine.slice(0,10),(_,i)=>{
+      const q=i/9, bow=sin(PI*q), t=side<0?.12:.83
+      const [x,y,z]=fold(i,t,1)
+      const a=side*(q*PI*1.4-.6)
+      return [ink,film(i+4),white,film(i+2),indigo,ink].map((c,k)=>{
+        const w=(k/5-.5)*.125*bow
+        return pt([x-.097*bow+w*sin(a),y+.056*bow+w*cos(a),z+side*.164*bow+w*sin(a)],c)
+      })
     },false)
   }
   // Oil trapped in a spiral. The eye follows the bank of the near face.

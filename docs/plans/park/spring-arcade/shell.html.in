@@ -2,7 +2,7 @@
 <title>Wonder Wheel · The Sixth Berth</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#0d1a28;color:#fff8e8;overflow:hidden}#view{display:block;width:100%;height:100%;position:absolute;cursor:grab;touch-action:none}#view:active{cursor:grabbing}
-header,footer,#readout,#hint,#error{position:absolute}header,footer{left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 26px;gap:12px;pointer-events:none}
+header,footer,#readout,#hint,#error{position:absolute}header{flex-wrap:wrap}header,footer{left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 26px;gap:12px;pointer-events:none}
 header{top:0;background:linear-gradient(#0e172bce,transparent);padding-bottom:50px}
 footer{bottom:0;background:linear-gradient(transparent,#0b1223d9 78%);padding-top:60px}
 header>*,button,select,input{pointer-events:auto}button,select{border:1px solid #fff4;border-radius:7px;background:#142039e3;color:inherit;padding:10px 12px;font:600 13px system-ui;cursor:pointer}
@@ -19,7 +19,7 @@ h1{font:600 clamp(28px,3vw,45px) Georgia;margin:4px 0 7px;letter-spacing:-1px}#h
 <canvas id="view" aria-label="Three dimensional floor study"></canvas>
 <header><div><small>Wonder Wheel &nbsp; / &nbsp; 03</small><b>The Sixth Berth</b></div>
 <select id="goto" aria-label="Choose a viewpoint"></select>
-<nav><button id="sit" class="active" hidden>Sit</button><button id="eye">Cart eye</button><button id="night">Night</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="gray">Grayscale</button><button id="reset">Reset</button></nav></header>
+<nav><button id="sit" class="active" hidden>Sit</button><button id="eye">Cart eye</button><button id="night">Night</button><button id="shafts" aria-pressed="true" title="Toggle the new shafts of light in spray, dust and steam">Light shafts</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="gray">Grayscale</button><button id="reset">Reset</button></nav></header>
 <div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>
 <div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; H hides controls</div>
 <footer><nav id="tours"></nav><nav id="decks"></nav></footer><div id="error" hidden></div>

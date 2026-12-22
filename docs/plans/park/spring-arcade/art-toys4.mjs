@@ -392,17 +392,18 @@ function relayWorks(){
   cyl(hx,4.91,74.71,.045,.052,ink,8)
  }
  // Expressive builder visor cowl, glowing angled cyan eyes & magenta under-glow.
- casework(-12,4.55,74.38,1.66,.56,.16,navy,.22)
- box(-12,4.55,74.32,1.52,.44,.07,ink)
+ // Project the display beyond the chest so the low approach can see both eyes.
+ casework(-12,4.58,74.17,1.86,.71,.44,red,.3)
+ casework(-12,4.58,73.93,1.74,.625,.14,navy,.35)
+ casework(-12,4.58,73.855,1.55,.484,.05,ink,.42)
  for(const s of [-1,1]){
-  // Riveted visor corner bolts & fiery coral-gold shoulder cheeks
-  cyl(-12+s*.74,4.73,74.29,.036,.03,gold,6)
-  cyl(-12+s*.74,4.37,74.29,.036,.03,gold,6)
-  // Angled glowing cyan eyes with fierce brow cut
-  face([[-12+s*.13,4.45,74.25],[-12+s*.54,4.47,74.25],[-12+s*.51,4.66,74.25],[-12+s*.16,4.59,74.25]],mint,1.2)
-  face([[-12+s*.21,4.49,74.23],[-12+s*.42,4.50,74.23],[-12+s*.40,4.60,74.23],[-12+s*.23,4.56,74.23]],ice,1.25)
-  strut([-12+s*.12,4.61,74.23],[-12+s*.56,4.69,74.23],.065,.04,ink)
-  gBurst(-12+s*.34,4.55,74.18,.34,.22,mint,.55)
+  for(const y of [4.42,4.74])cyl(-12+s*.782,y,73.837,.038,.052,gold,6)
+  // Each stepped cyan lens is recessed under a black brow.
+  const eye=(u,v,z)=>[-12+s*u,v,z]
+  face([eye(.125,4.445,73.82),eye(.58,4.466,73.82),eye(.56,4.71,73.82),eye(.147,4.625,73.82)],mint,1.18)
+  face([eye(.207,4.487,73.81),eye(.444,4.50,73.81),eye(.435,4.634,73.81),eye(.219,4.59,73.81)],ice,1.1)
+  strut(eye(.104,4.646,73.79),eye(.6,4.737,73.79),.063,.055,ink)
+  gBurst(-12+s*.34,4.55,73.77,.34,.22,mint,.39)
   // Layered chest cheek plates with diagonal gold hazard vents
   casework(-12+s*.92,4.16,74.40,.52,.52,.18,snow,.24)
   box(-12+s*.52,3.80,74.66,.52,.055,.18,s<0?mint:pink)
@@ -525,8 +526,8 @@ function relayWorks(){
     for(let n=0;n<4;n++){
      const bx=X(.47+.142*cos(n*PI/2)),by=3.18+.142*sin(n*PI/2)
      cyl(bx,by,z-j*.01,.086,.048,ink,10)
-     cyl(bx,by,z+j*.012,.070,.076,gold,10)
-     cyl(bx,by,z+j*.052,.042,.02,lemon,8)
+     cyl(bx,by,z+j*.012,.070,.076,[gold,rose,mint,azure][n],10)
+     cyl(bx-.012,by+.018,z+j*.052,.022,.02,snow,8)
     }
    }
    // Chunky treaded off-road rover wheels (8 outer tread lugs + gold hub)
@@ -2253,7 +2254,7 @@ export default function build(){
         hot='#ff6a11',peach='#ffb14b',red='#d93613',lime='#bbff13',ice='#78fffc',
         gold='#f69e21',brass='#ffd147',butter='#fff094',teal='#19bfbe',cream='#fff0b9',
         pink='#ff4fa0',rose='#ff92cf',jade='#47b85e',moss='#8fd13b',marigold='#ff9d12'
-  const by=.886, tau=2*PI
+  const by=.918, tau=2*PI
   // Local (east, up, north). Three shared vertex-color batches (+1 draw call):
   //  0: opaque enamel/rubber/foil/courier   1: RGBA haze & contact AO   2: additive emitter & sparkle glow
   const batches=[0,1,2].map(()=>({pos:[],rgb:[],idx:[]})),inks=new Map()
@@ -2546,6 +2547,8 @@ export default function build(){
    K('post',0,.605,.104*s,.032,.034,.032,gold,true,PI/2)
    turn(0,.605,s*.098,[[0,.042,ink],[.008,.038,brass],[.014,.026,butter],[.014,0]],10)
   }
+  // Offset the axle on the saddle so the full pull stroke clears the header.
+  frame=([x,y,z])=>[x+.092,y,z]
   // Spring-loaded pull-back plunger: brass retaining ring, 5 crisp tangerine accordion bellows,
   // chrome piston rod with calibrated cyan/lime travel ticks & fluted orange mushroom cap.
   const axle=(rows,n=14)=>turn(0,by,0,rows,n)
@@ -2564,34 +2567,32 @@ export default function build(){
    axle([[f,.049,red],[f-.007,r-.013,hot],[f-.014,r,peach],[f-.021,r-.002,hot],[f-.032,.050]],12)
   }
   for(let i=0;i<3;i++)box(-.344+.013*i,by+.01,.050,.005,.020,.005,i===1?ice:lime)
-  // Crisp chamfered navy disc core, radial toothed lid, brass rivets & hinged citron clasp.
-  axle([[-.136,0,ink],[-.136,.218,blue],[-.110,.270,navy],[-.006,.272,ink],[.004,.278,lapis],
-        [.020,.284,blue],[.036,.276,ink],[.042,.262,navy],[.108,.262,blue],[.130,.244,ink],[.130,0]],18)
-  for(let j=0;j<14;j++){
-   const a=tau*j/14,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
-   const row=(x,r,w)=>[p(x,r,a-w),p(x,r,a+w)]
-   const A=row(-.124,.252,.149),B=row(-.081,.298,.156),C=row(-.009,.293,.156),D=row(.006,.269,.167)
-   const k=.78+.4*sin(a+.29)
-   face([...A,B[1],B[0]],lapis,k)
-   face([...B,C[1],C[0]],blue,k)
-   face([...C,D[1],D[0]],lapis,k)
-   for(const i of [0,1])face([A[i],B[i],C[i],D[i]],i?navy:ink)
-   // Brass perimeter bezel rivets around the disc collar.
-   const rv=p(.118,.251,a+.11)
-   box(rv[0],rv[1],rv[2],.014,.014,.014,brass)
+  // A6 saucer. Deep pressed flutes run from the piston seat to the rolled lip.
+  axle([[-.135,0,ink],[-.135,.142,blue],[-.084,.307,navy],[-.018,.322,ink],
+        [-.015,.348,lapis],[-.005,.358,blue],[.019,.358,navy],[.029,.349,ink],
+        [.029,.319,navy],[.044,.317,blue],[.079,.314,navy],[.099,.298,ink],
+        [.105,.287,blue],[.118,.279,ink],[.118,.253,navy],[.097,.245,ink],[.097,0]],32)
+  for(let j=0;j<16;j++){
+   const a=tau*j/16
+   const row=(x,r,w)=>[a-w,a+w].map(t=>[x,by+r*sin(t),r*cos(t)])
+   const A=row(-.137,.135,.110),B=row(-.094,.312,.101),C=row(-.078,.338,.098),D=row(-.014,.345,.099)
+   const k=.82+.39*sin(a+.29)
+   face([...A,B[1],B[0]],blue,k)
+   face([...B,C[1],C[0]],lapis,k)
+   face([...C,D[1],D[0]],blue,k)
+   for(const i of [0,1])face([A[i],B[i],C[i],D[i],row(-.014,.312,.099)[i]],i?navy:ink)
   }
-  // 12 o'clock hinged citron-lime catch with brass hinge pin.
-  box(.05,by+.272,0,.147,.061,.122,ink,.018)
-  box(.012,by+.295,0,.022,.020,.136,brass,.006)
-  box(.088,by+.283,0,.111,.049,.096,'#a6d916',.013)
-  box(.135,by+.267,0,.033,.06,.09,lime,.008)
-  box(.154,by+.273,0,.009,.034,.054,'#648511')
-  box(.161,by+.257,0,.013,.011,.048,butter)
+  // Hinged citron clasp straddling the rolled edge.
+  box(.019,by+.349,0,.136,.052,.123,ink,.016)
+  box(.023,by+.372,0,.112,.031,.085,'#98cf11',.009)
+  box(.084,by+.341,0,.033,.089,.085,lime,.008)
+  box(.103,by+.342,0,.009,.039,.051,'#638314')
+  box(.109,by+.322,0,.012,.017,.046,butter)
   // Chunky ribbed orange dual grip-claws with stepped brass shoulder flanges & brass grip-joint collars!
   for(const s of [-1,1]){
    const path=(rows,N=8)=>pipe(rows.map(([z,y,r,c])=>[.048,by+y,s*z,r,c]),N,X3)
    // Upper U-arm + brass shoulder bolt collar + brass upper grip joint!
-   path([[.191,.094,.090,brass],[.216,.098,.092,gold],[.232,.101,.084,navy],[.302,.110,.078,blue],
+   path([[.191,.094,.090,brass],[.216,.098,.092,gold],[.232,.101,.084,navy],[.349,.117,.080,blue],
          [.403,.146,.066,blue],[.47,.15,.062,navy],[.523,.128,.059,blue],[.548,.098,.070,gold],
          [.555,.082,.072,brass],[.555,.070,.064,ink]])
    const grip=[]
@@ -2604,10 +2605,10 @@ export default function build(){
    path(grip,10)
    // Lower U-arm + brass lower grip joint + brass lower disc mount collar!
    path([[.534,-.196,.070,brass],[.526,-.214,.068,gold],[.514,-.236,.064,blue],[.473,-.261,.052,navy],
-         [.412,-.266,.049,navy],[.358,-.245,.047,blue],[.295,-.166,.052,navy],
+         [.412,-.266,.049,navy],[.358,-.245,.047,blue],[.32,-.155,.062,navy],
          [.222,-.096,.072,gold],[.196,-.074,.074,brass],[.188,-.068,.066]])
    // Raised twin switch pods with brass bezel collars, glowing chartreuse lamp eyes & cyan status bars.
-   const z=s*.294
+   const z=s*.361
    turn(0,by+.078,z,[[-.04,0,navy],[-.04,.069,blue],[.05,.088,lapis],[.104,.084,navy],
         [.132,.072,gold],[.138,.065,brass],[.138,0]],10)
    turn(0,by+.094,z,[[.139,.049,ink],[.143,.041,'#8ece10',1],[.151,.034,lime,1],[.162,.023,'#ffffb4',1],[.166,0]],10)
@@ -2617,40 +2618,40 @@ export default function build(){
    gBurst(.160,by+.052,z,.07,.025,ice,.52,'x',8)
    for(let j=0;j<3;j++)box(.144,by+.081+.011*j,z+s*.051,.013,.005,.011,ink)
   }
-  // Luminous concentric lime-cyan prismatic emitter bell with glowing core burst.
-  axle([[.127,.234,lapis],[.139,.222,ink],[.139,.202,brass],[.144,.194,navy],
-        [.154,.178,ice,1],[.156,.160,'#2e6a5e'],[.159,.122,lime,1],[.162,.104,'#fcff51',1],[.194,.074,'#fffed0',1],[.212,0]],20)
-  axle([[.227,.154,ice,1],[.231,.146,'#dcff55',1],[.234,.137,'#fcffaf',1],[.233,.128,lime,1],[.226,.119]],20)
-  for(let j=0;j<20;j++){
-   const a=j*tau/20,p=(x,r,t)=>[x,by+r*sin(t),r*cos(t)]
-   face([p(.153,.176,a),p(.153,.176,a+.313),p(.226,.151,a+.313),p(.226,.151,a)],'#8cf6c8',1,.19)
-   face([p(.155,.170,a),p(.155,.130,a+.19),p(.226,.146,a+.1)],j%4===0?'#fffaa5':j%3===0?ice:j%2?'#71d676':'#485688')
+  // A flush annular emitter with a dark radial well. Leave the rim legible under glow.
+  axle([[.098,.247,'#325664'],[.108,.237,'#67952e'],[.111,.222,lime,1],
+        [.112,.205,'#faff91',1],[.109,.194,'#548820'],[.102,.181,'#1f3a44'],
+        [.102,.117,'#81ba15'],[.111,.101,lime,1],[.112,.09,'#dbff3e',1],
+        [.12,.053,'#fffdb2',1],[.124,0]],32)
+  for(let j=0;j<24;j++){
+   const a=j*tau/24,p=(r,t)=>[.104,by+r*sin(t),r*cos(t)]
+   face([p(.126,a),p(.174,a+.05),p(.174,a+.074),p(.126,a+.02)],j%3?teal:butter,.83)
   }
-  gBurst(.236,by,0,.22,.22,lime,.78,'x',14)
-  gBurst(.240,by,0,.11,.11,'#ffffdc',.92,'x',12)
+  gBurst(.127,by,0,.205,.205,lime,.42,'x',20)
+  frame=identity
 
   // ---- 5. Crisp double-helix glowing lime-and-buttercream telekinetic wave stream ----
   for(const s of [-1,1]){
    const pts=[]
    const edge=s>0?'#c8ff17':'#ffe866',mid=s>0?'#e6ff66':'#fff6a0'
    for(let j=0;j<=48;j++){
-    const t=j/48,a=t*PI*6,r=(.099-.028*t)*(1-.62*t**9)
-    pts.push([.205+.622*t,by-.024*t+s*r*sin(a),s*.34*r*cos(a),.011-.0022*t,['#ffffea',edge,mid,edge],1.08])
+    const t=j/48,a=t*PI*4,r=(.107-.036*t)*(1-.62*t**9)
+    pts.push([.214+.613*t,by-.024*t+s*r*sin(a),s*.34*r*cos(a),.0085-.002*t,['#ffffea',edge,mid,edge],1.08])
    }
    pipe(pts,4,Z3)
-   pipe(pts.map(([x,y,z,r])=>[x,y,z,r*2.45,s>0?lime:butter,.55]),4,Z3,null,true)
+   pipe(pts.map(([x,y,z,r])=>[x,y,z,r*2.15,s>0?lime:butter,.31]),4,Z3,null,true)
   }
   // Three delicate additive cyan-lime pulse rings & orbiting sparkle motes along the wave stream.
   for(const [t,rad,col] of [[.20,.122,ice],[.50,.104,lime],[.78,.084,butter]]){
-   const rx=.205+.622*t,ry=by-.024*t
-   const loop=Array.from({length:17},(_,j)=>{const a=j*tau/16;return [rx,ry+rad*sin(a),rad*.55*cos(a),.0065,col,.62]})
+   const rx=.214+.613*t,ry=by-.024*t
+   const loop=Array.from({length:17},(_,j)=>{const a=j*tau/16;return [rx,ry+rad*sin(a),rad*.55*cos(a),.004,col,.36]})
    pipe(loop,4,X3,null,true)
   }
   for(const [tx,ty,tz,tr,tc] of [
    [.34,by+.09,.06,.024,butter],[.50,by-.08,-.05,.026,lime],[.66,by+.07,.05,.024,ice],
    [.74,by-.06,.04,.022,butter],[.43,by+.02,-.08,.020,lime]
   ])spark4(tx,ty,tz,tr,'#ffffde',tc,.68)
-  g.cone([.231,by,0],[.897,by-.028,0],.148,glow(lime,.075))
+  g.cone([.231,by,0],[.897,by-.028,0],.148,glow(lime,.039))
 
   // ---- 6. Tumbling pink ribbon-wrapped gable parcel + floating packing slip ----
   const parcel=(x,y,z)=>{

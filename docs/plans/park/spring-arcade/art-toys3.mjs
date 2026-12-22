@@ -443,6 +443,13 @@ export default function build(){
     gem((x+.028)*s,y-.146,.375,.024,.025,.02,acid,'#709412',7)
    }
   }
+  // Dark folds behind the luminous fringe separate the lower wings
+  // from the bright belly. Turn each ridge out toward the hem.
+  for(const s of sides)for(let j=0;j<3;j++){
+   const x=.26+.146*j,y=j===1?.819:.854
+   petal(s*.23,1.105,.232,s*x,y,.056,'#130624','#3d1268','#c564f4',.83)
+   pipe([[s*.23,1.105],[s*(x*.66+.078),.953],[s*x,y]],.246,.007,[grape,orchid,uv,grape],5)
+  }
   // Viewer-left forewing: bold faceted glowing acid-lime SKULL rune
   gem(-.362,1.268,.308,.086,.086,.01,'#18052a','#531582',10)
   gem(-.362,1.284,.317,.065,.054,.017,lemon,acid,10)
@@ -468,7 +475,7 @@ export default function build(){
    if(i%2===0)spot(-bx*.7,y+.012,.384,.01,.014,pearl,5)
   }
   drip(0,.815,.302,.028,.098)
-  paint(0,.94,.41,.25,.21,'#7ba204')
+  paint(0,.94,.41,.18,.17,'#486005')
   // Lush 3-tier faceted violet/plum/magenta furry petal ruff + feathery comb antennae + lantern
   for(const s of sides){
    const comb=[[.076,1.536],[.136,1.662],[.232,1.752],[.328,1.788],[.43,1.772]]
@@ -498,10 +505,10 @@ export default function build(){
   for(const [x,y,r] of [[-.118,1.46,.054],[.118,1.46,.054],[0,1.512,.073]]){
    gem(x,y,.414,r*1.29,r*1.36,.038,'#280638','#8b22b8',10)
    gem(x,y,.45,r,r*1.09,.036,lemon,'#8ee000',12)
-   spot(x,y,.488,r*.185,r*.86,ink,8)
+   spot(x,y,.488,r*.32,r*.76,ink,8)
    spot(x-r*.24,y+r*.5,.491,r*.17,r*.22,pearl,5)
    spot(x+r*.22,y-r*.36,.491,r*.09,r*.09,pearl,4)
-   paint(x,y,.494,r*1.9,r*1.9,'#6a8800')
+   paint(x,y,.494,r*1.33,r*1.42,'#2e3900')
   }
 
   // ---- GLOW GOO POTS (left shelves) & WING PACKS (right hanging blisters) ----

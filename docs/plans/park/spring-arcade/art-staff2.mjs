@@ -441,9 +441,15 @@ export default function build(){
    face(a,hull.map(([,h])=>h>.88?'#6d628c':h>.5?graph:obsidian))
    // Chamfered obsidian/violet recessed flank panel & beveled marigold cradle rail
    block(.02,.52,.307*s,.62,.28,.012,obsidian,navy,.038)
-   badge(-.035,.402,.313*s,s,.78)
-   block(-.112,.792,.312*s,.52,.178,.028,obsidian,steel,.028)
-   unit.plane(svPlate(),-.112,.792,.328*s,.497,.154,s)
+   badge(-.018,.395,.321*s,s,.861)
+   block(-.106,.799,.312*s,.594,.205,.028,obsidian,steel,.028)
+   // Three recessed charge windows follow the sloping nose.
+   for(let i=0;i<3;i++){
+    const x=.24+i*.062,y=.773-i*.019
+    block(x,y,.314*s,.052,.082,.018,obsidian,graph,.008)
+    block(x,y,.325*s,.033,.061,.009,i<2?teal:marigold,i<2?mint:lemon,.005)
+   }
+   unit.plane(svPlate(),-.106,.799,.328*s,.573,.178,s)
    // Bold marigold lower cradle & swoosh trim rails framing the flank
    line([[-.42,.645,s*.316],[-.40,.43,s*.316],[-.325,.358,s*.316],[.26,.338,s*.316],[.48,.375,s*.316]],.018,marigold,lemon)
    // Flared obsidian wheel well / fender arch above each chunky drive wheel
@@ -880,6 +886,14 @@ export default function build(){
   for(let i=0;i<20;i++){
    const p=(j,w)=>[.48-j*.068,.007,-.36-.055*sin(j*.26)+w]
    face([p(i,0),p(i+1,0),p(i+1,.11),p(i,.11)],[ice,mint,aqua,lemon],[.72,.34,0,0])
+  }
+  // Broken specular streaks below the task lamps. Stay inside the wet bay
+  // and leave the floor stencil and the threshold markings untouched.
+  for(const [x,c] of [[-3.62,aqua],[-2.51,lemon],[-1.69,lilac],[-.24,gold]]){
+   for(let i=0;i<17;i++){
+    const z=-.74-i*.077,u=x+.15*sin(i*3.12+x)+i*.017,w=.052+.21*cos(i*7.1)**2
+    face([[u-w,-.021,z],[u,-.021,z+.023],[u+w,-.021,z+.006],[u,-.021,z-.027]],[c],[0,.39-i*.019,0,.13])
+   }
   }
   for(const b of [hard,soft,people]){
    const geo=new T.BufferGeometry(),fade=b===soft

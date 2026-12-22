@@ -15,6 +15,7 @@ import {visibleInstances} from './visible-instances.mjs'
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
+import {nearbyLights} from './nearby-lights.mjs'
 import {boh} from './boh.mjs'
 import {backstage} from './backstage.mjs'
 import {castReady} from './park-cast.mjs'
@@ -234,12 +235,14 @@ for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
  views['deck'+k]=[v,k,[b[0]+(k==='G'?7:22),b[1]+(k==='G'?34:k==='2'?96:123),b[2]-(k==='G'?13:49)],b,55,'Cutaway    /    Drag to orbit. Scroll to inspect.']
 }
-let openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
+let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
 const ready=castReady().then(()=>{dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
 const visible=visibleInstances(ctx.instances,world)
-const paint=()=>renderer.render(world,cam)
+const limitLights=nearbyLights(ctx.groups)
+const render=()=>renderer.render(world,cam)
+const paint=()=>night?limitLights(cam,render):render()
 const draw=()=>{cam.updateMatrixWorld();visible(cam,paint,canvas.height);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
@@ -251,8 +254,9 @@ function lighting(){
  sky.color.set(night?'#5470ae':'#f3f7ff');sky.groundColor.set(night?'#1c1530':'#d09599')
  sun.color.set(night?'#9fe6d2':'#ffe6bc')
  if(night)sun.position.set(-90,24,70);else sun.position.set(-45,75,29)
+ $('shafts').setAttribute('aria-pressed',String(shafts))
  canvas.style.filter=gray?'grayscale(1)':''
- for(const [k,b] of Object.entries({night,gray,eye:cart}))$(k).classList.toggle('active',b)
+ for(const [k,b] of Object.entries({night,gray,shafts,eye:cart}))$(k).classList.toggle('active',b)
  show()
  dirty=true
 }
@@ -263,6 +267,7 @@ function show(){
    g.visible=!cut?true:k==='spring'?l==='0'||l==='1'||l==='2':k.endsWith(l)&&!k.startsWith('lid')
    if(k==='doorsG')g.visible=g.visible&&!openDoors
    if(k.startsWith('people'))g.visible=g.visible&&!hidePeople
+   if(k.startsWith('shafts'))g.visible=g.visible&&shafts
    if(k.startsWith('night'))g.visible=g.visible&&night
  }
 }
@@ -343,7 +348,8 @@ $('doors').onclick=()=>{openDoors=!openDoors;$('doors').classList.toggle('active
 $('people').onclick=()=>{hidePeople=!hidePeople;$('people').classList.toggle('active',hidePeople);choose(selected)}
 $('gray').onclick=()=>{gray=!gray;lighting()}
 $('night').onclick=()=>{night=!night;lighting()}
-$('reset').onclick=()=>{night=gray=cart=hidePeople=openDoors=false;$('doors').classList.remove('active');$('people').classList.remove('active');lighting();choose(selected)}
+$('shafts').onclick=()=>{shafts=!shafts;lighting()}
+$('reset').onclick=()=>{shafts=true;night=gray=cart=hidePeople=openDoors=false;$('doors').classList.remove('active');$('people').classList.remove('active');lighting();choose(selected)}
 canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
 canvas.onpointermove=e=>{
  if(canvas.hasPointerCapture(e.pointerId)){

@@ -855,10 +855,18 @@ export default function build(){
  }
  function curl(p,dir,w,h,breadth,beads=false){
   const f=local(p,dir),pairs=[[0,0],[.25,.09],[.61,.14],[.86,.23],[1,.42],[.98,.66],[.84,.85],[.61,.99],[.36,.99],[.14,.86],[.024,.66],[-.028,.42],[0,0]]
-  const at=(i,j)=>f(w*pairs[i][0],h*pairs[i][1]+.014*cos(j*PI),breadth*(j/4-1)*(.47+.53*sin(i*PI/12))+.095*w*sin(i*tau/12))
+  // Twist each fluted strap through the opening, showing its broad face along the guest sightline.
+  const at=(i,j)=>{
+   const [u,v]=pairs[i],a=pairs[(i+11)%12],b=pairs[(i+1)%12]
+   const angle=Math.atan2((b[1]-a[1])*h,(b[0]-a[0])*w)
+   const t=j/4-1,q=breadth*(.46+.54*sin(i*PI/12))
+   const roll=.44+.29*sin(i*tau/12),r=t*q*sin(roll)+(.018+.005*cos(j*PI))*(1-t*t)
+   return f(w*u-r*sin(angle),h*v+r*cos(angle),q*t*cos(roll)+.095*w*sin(i*tau/12))
+  }
   for(let i=1;i<=12;i++)for(let j=0;j<8;j++){
-   const tint=k=>k<4?'#def751':k<8?'#59b872':'#149984'
-   quad(at(i-1,j),at(i-1,j+1),at(i,j+1),at(i,j),j===0?'#fff692':tint(i-1),j===0?'#dafa75':tint(i),j%2?.67:1)
+   const tint=k=>k<4?'#cadb66':k<8?'#69a95e':'#207668'
+   const rim=j===0||j===7
+   quad(at(i-1,j),at(i-1,j+1),at(i,j+1),at(i,j),rim?'#ffd777':tint(i-1),rim?'#ffe492':tint(i),j%2?.72:1)
   }
   if(beads)for(const [i,s] of [[1,.039],[2,.069],[3,.05]]){
    const q=offset(at(i,4),0,s,0)
@@ -987,6 +995,14 @@ export default function build(){
  const hoop=local([11.89,0,47.04],.885)
  const arc=Array.from({length:17},(_,i)=>hoop(.95*cos(i*PI/16),1.72+.98*sin(i*PI/16)))
  line([hoop(.95,.18),...arc,hoop(-.95,.18)],.032,'#ffbc40',7)
+ const inner=Array.from({length:17},(_,i)=>hoop(.895*cos(i*PI/16),1.72+.913*sin(i*PI/16)))
+ line([hoop(.895,.25),...inner,hoop(-.895,.25)],.012,'#d4863b',5)
+ for(const i of [0,4,8,12,16])rod(inner[i],arc[i],.016,gold,.024,5)
+ for(const i of [6,8,10]){
+  const a=i*PI/16,x=.895*cos(a),y=1.72+.913*sin(a),l=i===8?.27:.13
+  rod(inner[i],hoop(x,y-l),.006,gold,.004,4)
+  gem(hoop(x,y-l),.035,.062,.035,'#ff952a',6,sun)
+ }
  for(const i of [2,5,8,11,14])gem(arc[i],.06,.061,.056,'#df8233',6,sun)
  for(const s of [-1,1]){
   shade(hoop(.95*s,.031),.2,.17,'#552330')

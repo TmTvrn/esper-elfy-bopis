@@ -736,17 +736,17 @@ function scenic(){
    // Open saddle vertebrae with dorsal neural crests, amber cartilage collars and ventral forks.
    const arc=[]
    for(let i=0;i<13;i++){
-     const x=-16.28+i*.68,y=4.22+.43*sin(i*.31),z=64+.71*sin(i*.49),r=.64+i*.032
+     const x=-16.28+i*.68,y=4.22+.35*sin(i*.31),z=64+.68*sin(i*.49),r=.64+i*.032
      const bone=(a,b,d)=>[x+r*a,y+r*b+.11*a*cos(i*.31),z+r*d+.28*a*cos(i*.49)]
      arc.push([x,y,z])
      if(i){
-       strut(arc[i-1],arc[i],.098*r,honey)
+       strut(arc[i-1],arc[i],.067*r,honey)
        const mid=arc[i-1].map((v,k)=>(v+arc[i][k])/2)
        put('stone',...mid,.145*r,.135*r,.145*r,i%2?amber:honey,0,i*.4,0)
      }
      const row=(k,d)=>R(8,(j,t)=>bone(.38*k*cos(t),.27*k*sin(t)*(j%2?.78:1),d))
-     let prev=row(.53,.2)
-     for(const [k,d,co] of [[1,.16,[honey,chalk,peach,umber]],[1,-.15,[peach,cream,chalk,peach]],[.86,-.235,[chalk,cream,chalk,peach]],[.56,-.218,[peach,chalk,honey,peach]],[.53,.2,[umber,plum,umber,honey]]]){
+     let prev=row(.61,.2)
+     for(const [k,d,co] of [[1,.16,[honey,chalk,peach,umber]],[1,-.15,[peach,cream,chalk,peach]],[.86,-.235,[chalk,cream,chalk,peach]],[.61,-.218,[peach,chalk,honey,peach]],[.61,.2,[umber,plum,umber,honey]]]){
        const next=row(k,d);join(prev,next,co);prev=next
      }
      // Sculpted dorsal neural spine crest rising cleanly from each vertebra.
@@ -762,13 +762,17 @@ function scenic(){
      }
      if(i<11)for(const s of [-1,1]){
        const taper=i<9?1:i===9?.74:.52
-       const A=bone(.02,-.06,s*.15),B=bone(-.06,-.13,s*.64*taper),C=bone(.26,-.69*taper,s*1.04*taper)
-       strut(A,B,.092*r*taper,peach);strut(B,C,.07*r*taper,chalk)
-       put('stone',...C,.128*r*taper,.105*r*taper,.143*r*taper,peach)
+       // Paired ribs turn down and forward. Flared knuckles at each end.
+       let shaft
+       for(const [x,y,z,w] of [[.01,-.07,.12,.11],[-.04,-.11,.43,.124],[-.02,-.18,.66,.076],[.12,-.41,.92,.074],[.31,-.69,1.04,.078],[.34,-.72,1.05,.124],[.39,-.79,1.06,.109],[.39,-.79,1.06,0]]){
+         const section=R(6,(_,t)=>bone(x+1.16*taper*w*cos(t),taper*(y+w*sin(t)*(1-z)+.46*w*cos(t)),s*taper*(z+w*sin(t)*z)))
+         if(shaft)join(shaft,section,[peach,chalk,cream,peach,honey,umber])
+         shaft=section
+       }
      }
    }
    // Local axes tilt the shovel, sockets and hinged jaw down as a unit.
-   const face=(u,v,d)=>[-7.68+.962*u-.011*v+.27*d,4.28+.847*v-.135*u+.51*d,62.48-.232*u-.526*v+.817*d]
+   const face=(u,v,d)=>[-7.77+.962*u-.055*v+.27*d,4.22+.847*v-.06*u+.51*d,62.67-.232*u-.526*v+.817*d]
    strut(arc.at(-1),face(0,0,.27),.16,honey)
    put('stone',...face(0,.08,.5),.79,.41,.38,peach)
    const bezel=[[1,.15],[1,0,peach],[.9,-.052,cream],[.79,-.057,gold],[.735,-.025,honey],[.67,.075,umber],[0,.079,cut]]
@@ -782,7 +786,7 @@ function scenic(){
        const a=.18*Math.PI+j*.64*Math.PI/6
        const cx=u+.47*cos(a)*s,cy=v+(.34+s*.02)*sin(a)+.06
        const bRow=[face(cx,cy,.07),face(cx+.06*s,cy+.09,.01),face(cx-.03*s,cy+.13,-.05),face(cx-.05*s,cy+.04,-.06)]
-       if(bPrev)join(bPrev,bRow,[russet,honey,gold,umber])
+       if(bPrev)join(bPrev,bRow,[umber,honey,chalk,peach])
        bPrev=bRow
      }
      // Faceted emerald-chartreuse crystal diamond eye with bright star gleam.
@@ -793,25 +797,33 @@ function scenic(){
        tri(gem[j],gem[(j+1)%6],face(u,v,.085),'#4c7f22')
      }
      tri(face(u-.09,v+.09,-.14),face(u-.02,v+.12,-.15),face(u-.05,v+.02,-.165),cream,cream,'#efff9e')
-     // Perforated cheek fans. Each opening is a recessed triangular cell.
-     const fan=(a,b,d=0)=>face(s*a,b,.03+d+.17*(a-.8))
-     const A=[.58,-.08],B=[1.43,.29],C=[1.21,-.27],D=[1.04,-.03],E=[1.24,.085]
-     for(const cell of [[A,B,E],[A,E,D],[B,C,E],[C,D,E],[A,C,D]]){
-       const outline=[],lip=[],hole=[]
-       for(let i=0;i<3;i++){
-         const p=cell[i],q=cell[(i+1)%3],r=cell[(i+2)%3]
-         for(const k of [.1,.9]){
-           const [a,b]=p.map((v,j)=>v*(1-k)+q[j]*k)
-           const center=p.map((v,j)=>(v+q[j]+r[j])/3)
-           outline.push(fan(a,b));lip.push(fan(a*.69+.31*center[0],b*.69+.31*center[1],-.035))
-           hole.push(fan(a*.69+.31*center[0],b*.69+.31*center[1],.09))
-         }
-         tri(fan(...p),fan(...p.map((v,j)=>v*.9+q[j]*.1)),fan(...p.map((v,j)=>v*.9+r[j]*.1)),chalk)
-       }
-       join(outline,lip,[peach,chalk,cream]);join(lip,hole,[umber,plum,honey])
+     // The sieve membrane bows forward between the root and the tip.
+     // Triangulate both skins around the same set of open pores.
+     const fan=(a,b,d=0)=>face(s*a,b,d+.24*(a-.8)-.085*sin((a-.68)*3.9))
+     const edge=[[.65,-.08],[.85,.045],[1.14,.20],[1.51,.31],[1.43,.05],[1.26,-.255],[1.17,-.31],[1.01,-.16],[.85,-.11],[.69,-.15]]
+     const pores=[
+       [.84,-.04,.051,.032],[.973,.017,.061,.049],[1.087,.10,.05,.049],
+       [1.23,.156,.07,.054],[1.382,.212,.052,.042],
+       [1.104,-.045,.066,.071],[1.26,.002,.068,.069],[1.205,-.159,.056,.064]
+     ]
+     const path=pts=>pts.map(([a,b])=>new THREE.Vector2(a,b))
+     const holes=pores.map(([a,b,w,h])=>R(7,(_,t)=>[a+w*cos(t),b+h*sin(t)+w*.32*cos(t)]))
+     const faces=THREE.ShapeUtils.triangulateShape(path(edge),holes.map(path))
+     const points=[...edge,...holes.flat()]
+     const skin=points.map(([a,b])=>fan(a,b,-.038))
+     const back=points.map(([a,b])=>fan(a,b,.077))
+     for(const [i,j,k] of faces){
+       tri(skin[i],skin[j],skin[k],peach,chalk,'#ee9551')
+       tri(back[i],back[j],back[k],honey,umber,peach)
      }
-     for(const [a,b] of [[.66,-.07],[1.06,-.04],[1.32,.21]])put('stone',...fan(a,b,-.03),.032,.032,.028,gleam)
-     wire(fan(1.35,.23))
+     join(skin.slice(0,edge.length),back.slice(0,edge.length),[chalk,cream,peach,honey,umber])
+     holes.forEach((loop,i)=>{
+       const [x,y]=pores[i]
+       const lip=loop.map(([a,b])=>fan(x+(a-x)*.8,y+(b-y)*.8,-.015))
+       join(loop.map(([a,b])=>fan(a,b,-.038)),lip,[honey,umber,honey,peach,chalk,cream,peach])
+       join(lip,loop.map(([a,b])=>fan(a,b,.077)),[umber,plum,cut,plum,umber])
+     })
+     wire(fan(1.465,.272))
      // 5 sweeping russet/ochre/gold layered head-crest blades per side.
      for(let j=0;j<5;j++){
        const a=.07+j*.145
@@ -825,7 +837,7 @@ function scenic(){
      }
      // Hinged articulated lower mandible with pointed corner spur.
      let prev
-     for(const [a,b,d,r] of [[.73,-.06,-.015,.084],[.602,-.365,-.05,.09],[.376,-.54,-.093,.072],[.046,-.62,-.149,.028]]){
+     for(const [a,b,d,r] of [[.73,-.06,-.015,.084],[.642,-.31,-.05,.082],[.59,-.371,-.092,.106],[.44,-.516,-.11,.089],[.24,-.634,-.141,.069],[.074,-.69,-.159,.028],[.064,-.69,-.159,0]]){
        const row=R(6,(_,t)=>face(s*a,b+r*cos(t),d+r*sin(t)))
        if(prev)join(prev,row,[chalk,peach,umber,peach,chalk,cream])
        prev=row
@@ -839,7 +851,7 @@ function scenic(){
    for(let j=0;j<=16;j++){
      const t=j/8-1,u=.688*t,y=smile(t),z=-.214+.168*t*t
      const row=[face(u,y+.04,.235),face(u,.105+.115*Math.exp(-t*t*12),z+.078),face(u,.019+.079*t*t,z-.05),face(u,y,z),face(u,y-.002,z+.024),face(u,y-.143,z+.06),face(u,y-.148,z+.025),face(u,y-.212,z+.025),face(u,y-.17,.185)]
-     if(prev)join(prev,row,[honey,chalk,cream,peach,cut,cut,peach,chalk,umber])
+     if(prev)join(prev,row,[umber,peach,j%3?chalk:'#ffd69d','#e48c51',cut,cut,honey,peach,umber])
      if(j){
        const tp=t-.125
        quad(face(.67*tp,smile(tp)-.005,-.19+.16*tp*tp),face(.67*t,smile(t)-.005,-.19+.16*t*t),
@@ -849,12 +861,16 @@ function scenic(){
            const a=t-.117+e+.011*k
            return face(.68*a,smile(a)-.146*k+h,-.234+.16*a*a+.022*k)
          }
-         quad(tooth(0,0),tooth(.096,0),tooth(.084,k?.062:-.072),tooth(.014,k?.062:-.072),k?chalk:cream,k?gleam:cream)
+         const h=(k?.045:-.061)*(.9+.1*cos(j*4))
+         const enamel=[tooth(0,0),tooth(.096,0),tooth(.084,h),tooth(.014,h)]
+         const inner=enamel.map(([x,y,z])=>[x+.012,y+.022,z+.034])
+         join(enamel,inner,[umber,honey,peach,umber])
+         quad(...enamel,k?honey:peach,gleam,k?peach:chalk,k?honey:peach)
        }
      }
      prev=row
    }
-   for(const j of [-1,0,1])rim(face,j*.133,.057-.025*Math.abs(j),-.27,.049,.068,
+   for(const j of [-1,1])rim(face,j*.108,.042,-.27,.062,.078,
      [[1,.064],[1,.001,peach],[.8,-.008,gleam],[.65,0,umber],[0,.004,cut]],8)
 
    // Burnished copper/oxide floor slabs with warm spotlight pools, corner rivets and flush teal tracks.
@@ -1846,7 +1862,7 @@ function scenic(){
    // The 7 collector lunette arches, deep jewel-box coves, lit brass/velvet pedestal risers,
    // 7 hero collector figures & overhead fan-vault museum spotlights.
    for(let j=0;j<7;j++){
-     const s=j-3,x=10.5+s*1.2,hero=!s,c=halos[j],w=hero?.69:.575,h=hero?.995:.825
+     const s=j-3,x=10.5+s*1.2,hero=!s,c=halos[j],w=hero?.69:.575,h=hero?.995:.895
      const zFwd=hero?.055:0 // Hero centerpiece arch steps proudly proud of flanking bays.
      at(x,8.28,55.51-zFwd)
      const cy=h+.018
@@ -1999,7 +2015,7 @@ function scenic(){
 
      // Brass fan-vault overhead conduit pipes & flared museum spotlight hoods.
      at(10.5,0,52.5)
-     const X=x-10.5,Y=hero?10.304:9.948
+     const X=x-10.5,Y=hero?10.304:10.047
      const path=[[0,10.294,0],[.67*X,10.427,-1.41],[.947*X,10.443,-2.094],[X,10.414,-2.331],[X,Y+.113,-2.407],[X,Y,-2.407]]
      for(let i=1;i<path.length;i++){
        const p=path[i-1],q=path[i]
@@ -2031,7 +2047,7 @@ function scenic(){
      const cBot=ring(10,t=>[X+coneBotR*cos(t),coneBotY,coneBotZ+coneBotR*.55*sin(t)])
      each(cTop,(a,b,i)=>{
        const k=(i+1)%10
-       glQuad(a,b,cBot[k],cBot[i],spotTint,spotTint,'#000000','#000000',hero?.12:.09)
+       glQuad(a,b,cBot[k],cBot[i],spotTint,spotTint,'#000000','#000000',hero?.072:.048)
      })
    }
 
@@ -2041,7 +2057,11 @@ function scenic(){
    for(let i=0;i<4;i++){
      const a=-4+i*3
      box(a+10.5,10.604,52,.216,.067,7.4,wine)
-     box(a+10.5,10.56,52,.071,.024,7.4,gold,0,0,0,true)
+     // Amber inset glass between the mahogany ribs.
+     for(let j=0;j<21;j++){
+       const z=-3.2+j*.352
+       quad([a-.063,10.555,z],[a+.063,10.555,z],[a+.063,10.555,z+.326],[a-.063,10.555,z+.326],gold,glint,'#ff8515',gold)
+     }
      for(const s of sides)box(a+10.5+s*.134,10.62,52,.039,.099,7.4,bronze)
    }
    for(let k=0;k<5;k++){
@@ -2058,45 +2078,98 @@ function scenic(){
            const row=[p(-.174*t,10.674),p(.171*t,10.674)]
            if(last)quad(last[0],last[1],row[1],row[0],sea,'#80cd35','#b6df2a',sea)
            if(i%2===1){
-             const aperture=ring(7,b=>[x+rad*(cos(a)*(t+.098*t*cos(b))-sin(a)*.245*t*sin(b)),10.657,z+1.154*(sin(a)*(t+.098*t*cos(b))+cos(a)*.245*t*sin(b))])
-             each(aperture,(u,v)=>tri(p(0,10.642),u,v,chalk,i%4===1?glint:'#cbfa4e',gold))
+             const aperture=ring(10,b=>[x+rad*(cos(a)*(t+.098*t*cos(b))-sin(a)*.245*t*sin(b)),10.657,z+1.154*(sin(a)*(t+.098*t*cos(b))+cos(a)*.245*t*sin(b))])
+             const inner=aperture.map(([px,,pz])=>[px*.74+p(0,0)[0]*.26,10.649,pz*.74+p(0,0)[2]*.26])
+             each(aperture,(u,v,j)=>{
+               const k=(j+1)%inner.length
+               quad(u,v,inner[k],inner[j],'#aad737','#7cab14',peacock,sea)
+               tri(p(0,10.644),inner[j],inner[k],chalk,i%4===1?glint:'#cbfa4e',gold)
+             })
            }
            last=row
          }
        }
      }
    }
-   turn(0,0,0,[[10.716,1.994,1.27,sea],[10.549,1.99,1.266,peacock],[10.49,1.81,1.169,mint],[10.469,1.66,1.071,sea],[10.471,0,0,night]],24)
-   turn(0,0,0,[[10.59,.637,.637,bronze],[10.406,.65,.65,gold],[10.375,.518,.518,bronze],[10.279,.5,.5,glint],[10.053,.35,.35,'#fd8a05'],[9.971,.158,.158,glint],[9.94,0,0,chalk]],16)
-   for(let i=0;i<16;i++){
-     const a=tau*i/16
-     tri([.5*cos(a),10.278,.5*sin(a)],[.35*cos(a-.121),10.054,.35*sin(a-.121)],[.35*cos(a+.121),10.054,.35*sin(a+.121)],gold,glint,i%3?bronze:glint)
+   // Three nested ceiling roses. The lateral lobes sit above the swept
+   // elbows, with the centre boss proud of both turquoise undercuts.
+   for(const side of sides){
+     turn(side*1.66,0,-.75,[
+       [10.69,1.25,1.02,sea],[10.592,1.25,1.02,peacock],
+       [10.553,1.18,.94,'#48b494'],[10.543,1.08,.88,peacock],
+       [10.528,.94,.75,night],[10.526,.91,.72,mint],
+       [10.524,.866,.68,mint],[10.522,.84,.65,peacock],
+       [10.52,0,0,night]
+     ],24)
    }
+   turn(0,0,0,[
+     [10.708,2.12,1.34,sea],[10.58,2.12,1.34,peacock],
+     [10.545,2.04,1.282,'#408e83'],[10.533,1.96,1.23,night],
+     [10.489,1.9,1.2,peacock],[10.462,1.68,1.06,night],
+     [10.451,1.63,1.02,mint],[10.451,1.55,.964,mint],
+     [10.442,1.5,.93,sea],[10.43,.64,.64,night]
+   ],32)
+   turn(0,0,0,[[10.52,.61,.61,bronze],[10.386,.65,.65,gold],
+     [10.333,.61,.61,bronze],[10.324,.53,.53,night],
+     [10.29,.51,.51,gold],[10.27,.484,.484,bronze]],20)
+   // Staggered rows of triangular amber facets and a pointed glass drop.
+   const tiers=[[10.27,.484],[10.117,.436],[9.98,.298],[9.92,.149]]
+   const facets=tiers.map(([y,r],i)=>ring(12,t=>[r*cos(t+i*tau/24),y,r*sin(t+i*tau/24)]))
+   for(let j=1;j<facets.length;j++)each(facets[j-1],(a,b,i)=>{
+     const p=facets[j][i],q=facets[j][(i+11)%12]
+     tri(a,b,p,bronze,i%3?gold:'#ff7111',glint)
+     tri(a,p,q,gold,j===3?chalk:'#ff9212',i%2?glint:gold)
+   })
+   turn(0,0,0,[[9.925,.158,.158,gold],[9.88,.17,.17,bronze],
+     [9.862,.117,.117,glint],[9.827,.098,.098,chalk],[9.704,0,0,gold]],12)
    // Soft warm chandelier underside glow aura.
    {
      const hubRing=ring(14,t=>[1.15*cos(t),10.05,1.15*sin(t)])
      each(hubRing,(a,b)=>glTri([0,9.92,0],a,b,glint,'#000000','#000000',.26))
    }
    // Angled, gold-edged fascia. Stroke lettering gives the crest room in the centre.
-   at(10.5,10.34,51.228,1,-.245)
-   const edge=(t,h,z)=>[t*1.769,h+.144*(1-t*t),z-.308*t*t+h*.39]
+   at(10.09,10.18,51.15,1,-.332)
+   const edge=(t,h,z)=>[t*1.769,h+.144*(1-t*t),z-.308*t*t+h*.26]
    for(let i=-6;i<6;i++){
      const a=i/6,b=(i+1)/6
      for(const [bottom,top,c,d] of [[-.328,-.25,bronze,glint],[-.25,.208,night,peacock],[.208,.26,gold,glint]])
        quad(edge(a,bottom,0),edge(b,bottom,0),edge(b,top,0),edge(a,top,0),c,c,d,d)
      quad(edge(a,-.328,0),edge(b,-.328,0),edge(b,-.328,-.18),edge(a,-.328,-.18),gold,bronze,peacock,peacock)
      quad(edge(a,.26,-.18),edge(b,.26,-.18),edge(b,-.328,-.18),edge(a,-.328,-.18),peacock,peacock,sea,sea)
+     quad(edge(a,.26,0),edge(a,.26,-.18),edge(b,.26,-.18),edge(b,.26,0),glint,sea,sea,gold)
    }
    const letters={F:['602','34'],I:['02','17','68'],G:['20685','54'],U:['0682'],R:['60253','48'],E:['2068','34'],V:['072'],A:['618','35'],L:['068'],T:['02','17']}
-   for(const [word,start] of [['FIGURE',-1.576],['VAULT',.351]])[...word].forEach((letter,i)=>{
+   for(const [word,start] of [['FIGURE',-1.576],['VAULT',.391]])[...word].forEach((letter,i)=>{
      const point=n=>edge((start+i*(start<0?.238:.27)+(n%3-1)*.079)/1.769,.122-Math.floor(n/3)*.157,.04)
      for(const path of letters[letter])for(let k=1;k<path.length;k++)
        shaft(point(+path[k-1]),point(+path[k]),.03,chalk,.03,5)
    })
-   bulb(0,.116,.054,.215,.245,.106,bronze,glint,9)
-   panel(0,-.078,.122,.118,.24,gold,glint)
-   oval(0,.109,.167,.176,.126,coal,wine,12)
-   eye(0,.113,.18,.104)
+   // Enamel end returns and raised eye-and-keyhole escutcheon.
+   for(const side of sides){
+     quad(edge(side,-.328,0),edge(side,.26,0),edge(side,.26,-.18),edge(side,-.328,-.18),bronze,gold,sea,night)
+     for(const h of [-.259,.219])shaft(edge(side*.937,h,.016),edge(side,0,.016),.026,gold)
+     bulb(...edge(side*.977,0,.035),.043,.043,.035,bronze,glint)
+   }
+   bulb(0,.146,.084,.249,.287,.093,bronze,gold,16)
+   oval(0,.146,.174,.222,.252,night,plum,16)
+   for(let i=-2;i<=2;i++){
+     const a=i*.56
+     tri([.167*sin(a-.22),.146+.127*cos(a-.22),.18],
+       [.167*sin(a+.22),.146+.127*cos(a+.22),.18],
+       [.225*sin(a),.146+.236*cos(a),.18],gold,bronze,glint)
+   }
+   quad([-.119,-.174,.182],[.119,-.174,.182],[.057,.078,.182],[-.057,.078,.182],bronze,gold,glint,gold)
+   quad([-.069,-.137,.19],[.069,-.137,.19],[.027,.079,.19],[-.027,.079,.19],night,night,coal,coal)
+   for(const side of sides){
+     const lid=ring(12,t=>[.212*cos(t),.141+side*.112*sin(t)**2,.2])
+     for(let i=0;i<6;i++){
+       tri([0,.141,.195],lid[i],lid[i+1],glint,gold,bronze)
+       shaft(lid[i],lid[i+1],.014,glint,.014,5,false)
+     }
+   }
+   oval(0,.14,.217,.099,.099,bronze,glint,12)
+   oval(0,.14,.222,.062,.078,coal,night,12)
+   oval(-.031,.175,.225,.022,.022,chalk,chalk,7)
 
    // The island is a second fixture, three metres closer to the low camera.
    // Stock addresses, shelf pitch and pick direction come strictly from the L6/I manifest (30 packs).

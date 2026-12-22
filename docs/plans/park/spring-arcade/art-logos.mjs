@@ -12,9 +12,9 @@
 //                                                                                            (34.563, 14.50, 36.087) faces north-west
 //   #83  Void Snacks  Void Snacks gondola header (keeps the pouch faces as they are)         (-22.40, 8.28, 18.868) faces south
 //   #156 Asphalt Jelly goo-area logo header on the east-wall pocket                          (-28.17, 2.70, 30.00)  faces west
-//   #15  Dirt Angel   R1 Cycles backdrop, two 512 px copies flanking the rider                (15.65, 2.20, 74.00 +/- 1.05) faces east
+//   #15  Dirt Angel   R1 Cycles backdrop, single 512 px mark beside the rider                (15.69, 2.13, 74.65) faces east
 // Fixups seat: SipZip A follows its tower's new facing, Melt House sits on a clean board, Dirt Angel is a 512 px crop of Vehicles #15
-// shown twice beside the rider (see applied/fixups.md).
+// on the enlarged backdrop.
 // Skipped (see applied/logos.md): Mobile Mechanic #45 (the artwork carries real vehicle-maker badges), Black Lagoon #158/#159
 // (its name needs an original alternative), the Void Snacks pouch faces (pack art, not logo plates).
 import * as T from 'three'
@@ -71,12 +71,9 @@ export default function build(){
  logo('details1',voidSnacks,[-22.4,8.28,18.868],[0,-1],[.62,.363],{back:'#0d0618'})
  // #156 Asphalt Jelly: 1.5 x 0.88 plate on the east wall of the goo pocket.
  logo('goo0',asphaltJelly,[-28.17,2.7,30],[-1,0],[1.5,.88],{back:'#141418'})
- // #15 Dirt Angel: backdrop 1.65 m behind the bike. The rider sits on the centre line (z 74: torso, helmet and bars within about +/-0.45 m,
- // plus the hands and antennae), so the centred 3 m logo was half covered. The dark panel grows to 3.7 x 1.9 (the old 3.3 x 1.7 panel
- // plus a margin, still inside the 4.0 m backdrop slab) and the crisper 512 px logo appears twice, 1.5 m wide each, one on each side of
- // the rider (z 72.25..73.75 and 74.25..75.75, clear of the 0.45 m rider zone and the steel post at z 72.2).
+ // #15 Dirt Angel. One oversized mark, offset across the free side of the rider's backdrop.
  logo('vehicles0',dirtAngel,[15.65,2.2,74],[1,0],[3.7,1.9],{back:'#120c12',only:'back'})
- for(const dz of [-1.05,1.05])logo('vehicles0',dirtAngel,[15.65,2.2,74+dz],[1,0],[1.5,1.5*276/512],{})
+ logo('vehicles0',dirtAngel,[15.69,2.13,74.65],[1,0],[2.42,2.42*276/512],{})
  // #213 Chrome Fang: the edgy youth hover line's logo (Steven, Products 212-214: keep #213, retire the #212 atomizer and #214 scene).
  // A free-standing plate on two legs at the front (south) rim of the R3 hover gear demo stage (centre 33.0, 63.4; plinth top y 0.36, rim z 61.06),
  // between the Arc Forge board and the Zoomkin scooter and below them (plate y 0.40..1.18, the gear floats at 0.9 m and above). Free-standing, so

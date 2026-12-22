@@ -142,8 +142,16 @@ function foundry(){
   for(let i=0;i<n;i++){
    const a=phase+i*TAU/n,b=1.4/n
    quad(at(a-b,.98),at(a+b,.98),at(a+b*.81,1.13),at(a-b*.81,1.13),gold,.65,.46,.94,1.35)
+   // Cut brass return on the outer rim and tooth edges catches oblique light.
+   const next=a+TAU/n
+   quad(at(a,1),at(next,1),at(next,1,-.04),at(a,1,-.04),BR2,.85,.8,.28,.32)
+   for(const sign of [-1,1]){
+    const edge=(u,d)=>at(a+sign*b*(1-.19*u),.98+.15*u,d)
+    quad(edge(0,0),edge(1,0),edge(1,-.04),edge(0,-.04),BR,.62,1,.38,.22)
+   }
+   quad(at(a-b*.81,1.13),at(a+b*.81,1.13),at(a+b*.81,1.13,-.04),at(a-b*.81,1.13,-.04),hot,1,.87,.42,.4)
    if(i%2===0){
-    rod(at(a,.09),at(a,.91),r*.05,BR)
+    rod(at(a,.09),at(a,.91),r*.062,BR)
     gem(at(a,.942,.02),r*.041,r*.041,r*.041,hot)
    }
   }
@@ -165,7 +173,7 @@ function foundry(){
   const hw=w*.5,hh=h*.5
   const c=[f(-hw,-hh),f(hw,-hh),f(hw,hh),f(-hw,hh)]
   const mid=f(0,hh*.08,.006)
-  for(let i=0;i<4;i++)tri(mid,c[i],c[(i+1)%4],i%2?core:'#ffbf64',.95,.22,.22)
+  for(let i=0;i<4;i++)tri(mid,c[i],c[(i+1)%4],i%2?core:'#a34261',.19,.042,.042)
   for(let i=0;i<4;i++)rod(c[i],c[(i+1)%4],.014,BR2)
   const iw=hw*.82,ih=hh*.82
   const ic=[f(-iw,-ih,.009),f(iw,-ih,.009),f(iw,ih,.009),f(-iw,ih,.009)]
@@ -498,10 +506,20 @@ export default function build(){
    if(i%2===0)rod(f(.14*cos(a),.83,-.03),tip,.008,gold)
   }
   lathe(f(0,0),[[.33,.072],[.47,.145,TEAL],[.574,.104,'#52f6ed'],[.631,.123,BR],[.831,.155,TEAL],[.898,.165,wine],[.94,.062,hot],[1.09,.056,TEAL]],9)
-  orb(f(0,1.284),.263,'#46c9c6','#ff463f')
+  // A single scalloped cloak, with gold binding on the raised folds.
+  const cape=(i,t)=>{
+   const a=i*PI/12
+   return f((.153+.296*t)*cos(a)-.09*t,.884-t*(.56+.055*cos(i*PI)),
+     -.04-(.122+t*.226)*sin(a)-t*.044*cos(i*PI))
+  }
+  for(let i=0;i<12;i++){
+   quad(cape(i,0),cape(i+1,0),cape(i+1,1),cape(i,1),i%2?'#792b48':'#a54850',.54,.34,.78,1.04)
+   rod(cape(i,1),cape(i+1,1),.012,gold)
+  }
+  orb(f(0,1.284),.301,'#16839b','#ff463f')
   for(const s of [-1,1]){
-   gem(f(.125*s,1.24,.207),.047,.077,.068,'#132841')
-   jewel(f(.126*s,1.265,.246),.019,ivory)
+   gem(f(.125*s,1.24,.263),.054,.079,.068,'#132841')
+   jewel(f(.126*s,1.265,.319),.021,ivory)
    const elbow=s===1?f(.283,.754):f(-.316,.699),hand=s===1?f(.446,1.081):f(-.123,.49,.115)
    line([f(.13*s,.818),elbow,hand],.039,TEAL,5)
    jewel(elbow,.05,hot);jewel(hand,.072,'#633963')
@@ -528,25 +546,76 @@ export default function build(){
  function run(pts,{spacing=.95,balls=[],bank=0,hang=false}={}){
   const cv=new T.CatmullRomCurve3(pts.map(vec)),len=cv.getLength(),n=Math.ceil(len/.24)
   const points=cv.getSpacedPoints(n)
+  // The high return carries oversized glass. Follow the local tangent for
+  // both arches and brackets so each one wraps cleanly around the S bend.
+  const bridge=bank!==0
+  const along=(u,offset,h)=>{
+   const p=cv.getPointAt(u),t=cv.getTangentAt(u)
+   const lateral=new T.Vector3(-t.z,0,t.x).normalize()
+   return p.addScaledVector(lateral,offset).add(new T.Vector3(0,h+bank*offset*sin(PI*u),0)).toArray()
+  }
+  if(bridge){
+   for(const side of [-1,1]){
+    const rail=h=>sample(n,u=>along(u,.212*side,h))
+    line(rail(.013),.037,gold,6)
+    line(rail(.207),.026,hot,6)
+    for(let j=0;j<=n;j+=2){
+     const p=h=>along(j/n,.212*side,h)
+     rod(p(-.063),p(.21),.03,gold,6)
+     jewel(p(.211),.042,hot)
+    }
+   }
+   for(const [u,c] of balls){
+    if(u>.58)break
+    const side=-.214,span=.545/len
+    const crown=t=>along(u+span*cos(PI*t),side,.205+.318*sin(PI*t))
+    line(sample(14,crown),.028,gold,6)
+    const tip=crown(.5)
+    gem(tip,.075,.115,.075,hot)
+    gem(plus(tip,[.042,0,0]),.05,.076,.05,c)
+    for(const t of [0,1])rod(crown(t),plus(crown(t),[0,-.227,0]),.038,gold)
+    // Fit pendant length to headroom on the rising half.
+    const drop=Math.min(.59,along(u,0,0)[1]-2.43)
+    if(drop<.31)continue
+    const branch=(v,h)=>along(u+v/len,0,-h*drop)
+    const bud=branch(0,.69)
+    rod(branch(0,0),bud,.034,gold)
+    for(const d of [-1,1]){
+     line(sample(7,t=>branch(.477*d*t*t,.69-.59*sin(t*PI/2))),.027,hot,5)
+     blade(bud,branch(.205*d,.431),.063,'#ff6961')
+    }
+    jewel(bud,.079,hot)
+    gem(branch(0,.91),.056,.106,.056,c)
+   }
+  }
   let prev
   for(let i=0;i<=n;i++){
    const p=points[i],t=cv.getTangentAt(i/n),lat=new T.Vector3(-t.z,0,t.x).normalize(),k=bank*sin(i*PI/n)
-   const at=(x,h)=>[p.x+x*lat.x,p.y+h+x*k,p.z+x*lat.z]
+   const at=(x,h)=>{
+    const w=bridge?x*1.49:x
+    return [p.x+w*lat.x,p.y+h+w*k,p.z+w*lat.z]
+   }
    if(i){
     quad(prev(-.143,0),prev(.143,0),at(.143,0),at(-.143,0),'#b63336',.55,.91,.94,.61)
+    if(bridge)quad(prev(-.143,-.086),prev(.143,-.086),at(.143,-.086),at(-.143,-.086),wine,.53,.76,.81,.56)
     for(const s of [-1,1]){
-     for(const [x,y,w,c] of [[.14,0,-.055,wine],[.14,.008,-.018,gold],[.115,.1,-.075,gold],[.115,.122,-.024,ivory]]){
+     for(const [x,y,w,c] of bridge?[[.143,0,-.086,wine]]:[[.14,0,-.055,wine],[.14,.008,-.018,gold],[.115,.1,-.075,gold],[.115,.122,-.024,ivory]]){
       quad(prev(x*s,y),prev(x*s,y+w),at(x*s,y+w),at(x*s,y),c,1.14,.64,.76,1.25)
      }
-     quad(prev(.094*s,.122),prev(.134*s,.122),at(.134*s,.122),at(.094*s,.122),hot)
+     if(!bridge)quad(prev(.094*s,.122),prev(.134*s,.122),at(.134*s,.122),at(.094*s,.122),hot)
     }
    }
    if(i%2===0||i===n){
-    rod(at(-.154,-.038),at(.154,-.038),.034,gold)
-    for(const s of [-1,1])rod(at(.116*s,-.05),at(.116*s,.122),.03,hot)
+    rod(at(-.154,-.038),at(.154,-.038),bridge?.049:.034,gold)
+    if(!bridge)for(const s of [-1,1])rod(at(.116*s,-.05),at(.116*s,.122),.03,hot)
    }
    if(i%Math.round(spacing/.24)===1){
-    if(hang){
+    if(bridge){
+     for(const d of [-1,1]){
+      const start=at(.142*d,.21)
+      rod(start,[start[0],4.55,start[2]],.016,BR)
+     }
+    }else if(hang){
      line(sample(8,u=>at(.215*cos(PI*u),.035+.381*sin(PI*u))),.022,hot)
      // Forked stem: one brass trunk off the hoop crown splits into two arms that foot on a ceiling collar plate.
      const top=4.655-p.y,gap=top-.414
@@ -574,7 +643,8 @@ export default function build(){
   }
   for(const [u,c,s] of balls){
    const p=cv.getPointAt(u).toArray()
-   orb(plus(p,[0,.218,0]),.172,c,s)
+   const r=bridge&&u<.58?.224:.159
+   orb(plus(p,[0,r,0]),r,c,s)
   }
  }
  // The co-op track visits both automata. Return chute rises above it,
@@ -590,8 +660,8 @@ export default function build(){
  }
  box(-29.0,Y(4.592),NZ,4.8,.044,.14,TIM);box(-29.0,Y(4.596),NZ,4.8,.02,.2,BR2)
  orb([-29,4.26,NZ],.141,'#e1a4ff',ivory)
- run([[-33.55,2.39,40.963],[-32.93,2.822,41.95],[-31.84,3.373,43.55],[-30.89,3.84,45.56],[-30.45,3.967,47.46],[-31.45,4.022,48.86],[-33.15,3.92,49.94],[-34.52,3.74,51.45]],{
-    bank:.84,spacing:1.2,hang:true,balls:[[.06,'#ff9a1f','#fff176'],[.144,'#1767ff','#7afeff'],[.215,'#2ee8b4',ivory],[.282,'#31e28b',ivory],[.345,'#ff4fa8','#ffe3f0'],[.407,'#9b34ff','#ffb422'],[.48,'#ffb52e','#ff4d2e'],[.533,'#ff4931','#fff176'],[.62,'#6b4bff','#9dfcf0'],[.734,'#18ccc8',ivory],[.83,'#ff8a1d','#fff2a8']]
+ run([[-33.55,2.39,40.963],[-32.93,2.822,41.95],[-31.84,3.373,43.55],[-30.89,3.49,45.56],[-30.45,3.64,47.46],[-31.45,3.76,48.86],[-33.15,3.83,49.94],[-34.52,3.74,51.45]],{
+    bank:.32,spacing:1.68,hang:true,balls:[[.134,'#1767ff','#7afeff'],[.251,'#13be6b',ivory],[.368,'#8934ff','#ffb422'],[.485,'#ff4931','#fff176'],[.651,'#6b4bff','#9dfcf0'],[.8,'#18ccc8',ivory],[.927,'#ff8a1d','#fff2a8']]
  })
  // Maintenance: two ceiling service hatches over the S bend, each with brass hinges, a pull ring and a folded drop ladder.
  for(const [hx,hz] of [[-30.9,45.9],[-31.2,49.6]]){
@@ -1100,14 +1170,16 @@ export default function build(){
     // Rich emerald-teal vaulted coffer panels
     roof.tri(p,q,b,k%2?'#134e57':'#0f313d',1.02,.32,.66)
     // Deepened layered brass horology vault ribs (bronze shadow + gilded brass ridge)
-    roof.rod(p,q,.042,'#5d2c1b')
-    roof.rod(plus(p,[0,-.022,0]),plus(q,[0,-.022,0]),.028,k%2?gold:BR)
+    const rib=[0,.54,.84,1].map(t=>plus(mix(p,q,t),[0,-.21*t**5,0]))
+    roof.line(rib,.057,'#5d2c1b')
+    roof.line(rib.map(v=>plus(v,[0,-.041,0])),.027,k%2?gold:BR)
+    roof.rod(q,rib[3],.04,BR2)
     roof.rod(q,b,.054,'#6d341c')
     roof.rod(plus(q,[0,-.025,0]),plus(b,[0,-.025,0]),.034,gold)
     // Backlit glowing stained-glass petal skylight wedges + dark brass muntins
     const s=(ang,rr,h)=>[x+rr*cos(ang),h,z+rr*sin(ang)]
-    roof.tri([x,4.525,z],s(a,.82,4.505),s(a+PI/4,.82,4.505),k%2?ivory:'#ffd470',1.18,.82,.82)
-    roof.blade(s(a,.021,4.409),s(a,.805,4.505),.173,k%2?'#ffe28a':'#ffaa40',[0,-1,0])
+    roof.tri([x,4.525,z],s(a,.82,4.505),s(a+PI/4,.82,4.505),k%2?'#ffa74c':'#be7138',.89,.49,.49)
+    roof.blade(s(a,.021,4.409),s(a,.805,4.505),.173,k%2?'#eaaa55':'#b6662a',[0,-1,0])
     roof.rod(s(a+.39,.05,4.389),s(a+.39,.786,4.497),.022,BR2)
     roof.gem(s(a,.84,4.47),.045,.045,.045,hot)
    }
@@ -1121,7 +1193,7 @@ export default function build(){
     roof.hoop((u,v)=>[x+1.568*sx+u,4.27,z+1.594*sz+v],.15,.08,gold,10)
    }
    // Soft warm golden skylight halo beneath each petal skylight
-   lidGlow.halo((u,v)=>[x+u,4.36,z+v],1.32,'#ffc762',.24,14)
+   lidGlow.halo((u,v)=>[x+u,4.36,z+v],1.02,'#ffc762',.105,14)
   }
   // Gentle feathered skylight sunbeam curtains angling softly down into the upper hall (clear of tracks)
   for(const [x,z] of [[-33.88,43.85],[-33.88,47.04],[-30.75,43.85]]){

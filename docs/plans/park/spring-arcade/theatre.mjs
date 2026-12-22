@@ -67,6 +67,21 @@ export function theatre(group) {
   const crimsonBright = 0xba1f43, crimsonMid = 0x991637, garnetDeep = 0x5c0e27
   const goldWarm = 0xd69648, goldShade = 0x875021, steel = 0x2b3648, ivory = 0xe9d0a2
 
+  // One indexed skin for the velvet, carved mask, collar and enamel.
+  const positions=[], colours=[], indices=[]
+  function sculpt(cols,rows,sample){
+    const start=positions.length/3
+    for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+      const [p,c]=sample(i/cols,j/rows)
+      positions.push(...p)
+      colours.push(c.r,c.g,c.b)
+      if(i&&j){
+        const n=start+j*(cols+1)+i
+        indices.push(n-cols-2,n-cols-1,n,n,n-1,n-cols-2)
+      }
+    }
+  }
+
   // Recess, swept stitch and 32 house seats.
   for (const s of sides) {
     curve(gold, [[1.45*s,.028,.1],[3.15*s,.028,1.4],[3.15*s,.028,3.0],[1.45*s,.028,4.3],[1.45*s,.028,7],[1.55*s,.028,9.5],[3*s,.028,11],[6*s,.028,12],[(s<0?8:6.9)*s,.028,14.4]], .028)
@@ -366,48 +381,42 @@ export function theatre(group) {
     }
     bulb(0xfffbd9,point(2.94,6.68,16.51),.098,.13,.068)
 
-    // Each band fans out from the arch into scallops under the raised wrist.
-    // Rows run from the toothed edge through two creases to the outer selvage,
-    // with stepped Z pleat ridges and color-graduated crimson/plum/garnet shading.
-    const rows=[
-      [[0,6.25],[2,5.75],[4,5.84],[5.43,6.65]],
-      [[0,5.88],[2,5.48],[4.2,5.55],[5.43,6.65]],
-      [[1.68,5.46],[3,5.17],[4.59,5.26],[5.43,6.65]],
-      [[2.66,5.05],[3.88,4.69],[5,4.81],[5.43,6.65]],
-      [[3.13,4.71],[4.16,4.29],[5.44,4.42],[5.43,6.65]],
-      [[3.36,4.47],[4.33,4.08],[5.78,4.24],[5.43,6.65]],
-      [[3.64,4.12],[4.66,3.77],[5.92,3.91],[6.26,4.36]],
-      [[3.93,3.68],[4.99,3.26],[6.22,3.42],[6.04,4.17]],
-      [[4.16,3.29],[5.19,2.93],[6.41,3.12],[6.22,3.42]],
-      [[4.34,2.94],[5.27,2.64],[6.22,2.86],[6.41,3.12]],
-      [[4.52,2.55],[5.52,2.21],[6.57,2.39],[6.22,2.86]],
-      [[4.76,2.03],[5.58,1.74],[6.42,1.81],[6.57,2.39]],
-      [[4.89,1.62],[5.71,1.36],[6.75,1.44],[6.42,1.81]],
-      [[5,1.18],[5.79,1],[6.59,.99],[6.75,1.44]],
-      [[5.07,.6],[5.98,.6],[6.78,.6],[6.59,.99]]
+    // Cut the veil from the curved gum to the hand and scalloped outer seam.
+    // Gather the top three folds into the fingers. The lower folds fall
+    // progressively straighter, then break into narrow pleats at the hem.
+    const seam=[
+      // angle on gum, outer x/y, sag at centre
+      [0,5.43,6.61,.76],[.32,5.49,6.47,1.02],[.56,5.66,5.47,.74],
+      [.73,6.12,4.62,.56],[.88,5.98,3.86,.53],[1.02,6.46,3.21,.43],
+      [1.17,6.31,2.57,.37],[1.32,6.71,1.90,.29],[1.46,6.58,1.22,.21],
+      [pi/2,6.73,.83,.08]
     ]
-    const velvetCols=[
-      [0x911434,crimsonBright,0x851230],[0x5a0e26,0x73122e,0x520b23],
-      [0x3d091d,0x520d26,0x38081b],[0x7e112d,0x991636,0x6e0f29],
-      [0x991638,crimsonBright,0x8c1332],[0x550d25,0x6e102a,0x4c0b22],
-      [0x3a081b,0x4e0c23,0x36081a],[0x8a1331,0xa8183a,0x7c112d],
-      [0x540c23,0x6c1027,0x490a20],[0x3c091c,0x510d23,0x36081a],
-      [0x630f27,0x7a142f,0x580d23],[0x921434,0xad183b,0x831230],
-      [0x4c0b21,0x620f26,0x450a1f],[0x7c122e,0x951535,0x6d0f29]
-    ]
-    const pleatZ=[-.04,-.26,.08,.16]
-    const fold=(i,j)=>{
-      const [x,y]=rows[i][j]
-      return point(x,y,15.86+[0,.11,-.10,.09][j]+pleatZ[i%4])
+    function cloth(u,v){
+      const k=Math.min(8,Math.floor(v*9)), f=v*9-k
+      const [a,x,y,sag]=seam[k].map((n,i)=>n+(seam[k+1][i]-n)*f)
+      const bow=Math.sin(pi*u), gather=Math.min(1,1.3-u+v*3)
+      const ridge=Math.cos(10*pi*v+.7*bow)
+      const fluting=Math.cos(12*pi*u+4*v)*v**3
+      const z=15.86-gather*(.24*ridge+.11*fluting+.075*bow)-.36*u*(1-v)**12
+      return [point((1-u)*5.08*Math.sin(a)+u*x,
+        (1-u)*(.62+5.19*Math.cos(a))+u*y-sag*bow,z),ridge,fluting]
     }
-    for(let i=0;i<rows.length-1;i++)for(let j=0;j<3;j++){
-      panel(velvetCols[i][j],fold(i,j),fold(i,j+1),fold(i+1,j+1),fold(i+1,j))
-    }
-    // Pinched radial wrist-gather pleats radiating cleanly from each raised gloved hand.
-    const gather = [[4.25,5.96,15.72],[4.64,5.48,15.58],[5.06,5.08,15.72],[5.52,4.88,15.58],[5.92,4.96,15.72]]
-    const pinch = point(5.43, 6.62, 15.54)
-    for (let g = 0; g < gather.length - 1; g++) {
-      panel(g % 2 ? velvetPlum : crimsonMid, pinch, point(...gather[g]), point(...gather[g + 1]))
+    sculpt(20,60,(u,v)=>{
+      const [p,ridge,fluting]=cloth(u,v)
+      const light=Math.max(0,Math.min(1,.41+.41*ridge+.17*fluting+.14*Math.cos(6*pi*u)))
+      return [p,new THREE.Color(0x310819).lerp(new THREE.Color(0xd82849),light**1.7)]
+    })
+    const border=(v,dz)=>Array.from({length:21},(_,i)=>{
+      const [x,y,z]=cloth(i/20,v)[0]
+      return [x,y,z+dz]
+    })
+    curve(gold,border(0,-.035),.036)
+    curve(gilt,border(0,-.07),.012)
+    // Quilted sleeves over the upper arm pivots.
+    bulb(garnetDeep,point(1.34,6.44,15.19),.65,.52,.5)
+    for(let i=0;i<8;i++){
+      const a=i*pi/4
+      bulb(i%2?crimsonMid:red,point(1.36,6.44+.34*Math.cos(a),15.19+.34*Math.sin(a)),.53,.2,.2,-s*.16)
     }
     const joint=point(2.76,6.19,15.37), wrist=point(5.42,6.69,15.39)
     const shoulder=point(.8,6.64,15.35)
@@ -434,21 +443,32 @@ export function theatre(group) {
     bulb(ink,wrist,.28,.151,.16)
     for(let i=0;i<4;i++){
       const x=5.28+i*.108
-      curve(ink,[point(x,6.69,15.34),point(x+.22,6.56+i*.05,15.18),point(x+.24,6.36+i*.047,15.14)],.051)
+      const knuckle=point(x+.12,6.59+i*.027,15.16)
+      curve(0x3c2234,[point(x,6.69,15.34),knuckle,point(x+.14,6.38+i*.045,15.39)],.052)
+      bulb(gold,knuckle,.057)
     }
     // Hidden jaw-arch linkage strut behind the shoulder collar.
     rod(iron, point(.85,5.92,15.92), point(2.15,5.24,15.88), .055)
     bulb(gold, point(2.15,5.24,15.86), .09)
-    // Braided gold bullion hem trim and tapered tassels grounding Devoura's outer skirt onto the stage.
-    curve(gold, [point(5.08,.76,15.58), point(5.82,.70,15.72), point(6.58,.76,15.88)], .058)
-    curve(gilt, [point(5.08,.79,15.52), point(5.82,.73,15.66), point(6.58,.79,15.82)], .018)
-    for (let k = 0; k < 7; k++) {
-      const tx = 5.18 + k * .225, tz = 15.60 + k * .044
-      rod(gold, point(tx, .73, tz), point(tx, .62, tz), .02, .042, 6)
-      rod(goldWarm, point(tx, .62, tz), point(tx, .58, tz), .042, .008, 6)
+    // A rolled binding follows the actual edge of the velvet.
+    curve(gold,border(1,-.02),.065)
+    curve(gilt,border(1,-.079),.016)
+    for(let i=0;i<20;i++){
+      const [x,y,z]=cloth((i+.5)/20,1)[0]
+      rod(i%2?goldWarm:gold,[x,y,z],[x+s*.024,.61,z-.025],.026,.046,5)
     }
     // Six side eyes nested in recessed velvet shadow pockets with carved gold eyelids and amber iris rings.
     for (const [x,y] of [[3.92,5.03],[4.96,3.71],[5.65,2.26]]) {
+      // The cloth rolls into each eyelid. Bury the outer rim in the
+      // wing and pull the corners upward into a shallow cat-eye crease.
+      sculpt(32,6,(u,v)=>{
+        const a=u*2*pi, side=Math.cos(a), rise=Math.sin(a)
+        const ridge=Math.sin(pi*v)
+        const p=point(x+(.71+.32*v)*side,
+          y+(.33+.31*v)*rise*(1-.51*Math.abs(side))+.11*side**2,
+          15.39+.49*v*v-.14*ridge)
+        return [p,new THREE.Color(0x31091d).lerp(new THREE.Color(0xb7173d),ridge**2*(.58+.24*rise))]
+      })
       bulb(velvetDark,point(x,y,15.46),.84,.49,.12)
       bulb(ink,point(x,y,15.39),.74,.41,.13)
       bulb(0xff7817,point(x,y,15.27),.49,.295,.105)
@@ -470,73 +490,82 @@ export function theatre(group) {
     curve(garnet,arch,.32)
     curve(gold,arch.map(([x,y,z])=>[x,y,z-.31]),.086)
     curve(goldWarm,arch.map(([x,y,z])=>[x,y,z-.365]),.028)
-    for(let i=0; i<7; i++) {
-      const t=(i+.5)*pi/14, x=5.08*Math.sin(t), y=.62+5.19*Math.cos(t)
-      const length=[1.04,1.35,1.29,1.23,1.07,.9,.71][i]
-      const tooth=(u,v,z)=>point(x+u*Math.cos(t)-v*.72*Math.sin(t),y-u*Math.sin(t)-v*(Math.cos(t)+.15),z)
-      // Broad cut faces, recessed warm-bisque sides and a bright luminous enamel cutting edge.
-      const slice=(u,v,z)=>[tooth(-u,v,z+.22),tooth(0,v,z+.3),tooth(u,v,z+.22),
-        tooth(u,v,z-.2),tooth(0,v,z-.31),tooth(-u,v,z-.2)]
-      const root=slice(.42,-.045,15.39), bevel=slice(.315,length*.56,15.35)
-      for(let k=0;k<6;k++){
-        const n=(k+1)%6
-        panel([0xa86f55,0xb67a5c,0xd69b75,0xf7cfa4,0xffdfb5,0xc48665][k],root[k],root[n],bevel[n],bevel[k])
-        panel(k===3||k===4?bone:k===2||k===5?ivory:0xd9ba92,bevel[k],bevel[n],tooth(.03,length,15.18))
-      }
-      bulb(velvetDark,tooth(0,-.11,15.56),.40,.28,.20,-s*t)
-      bulb(garnet,tooth(0,-.08,15.50),.34,.23,.20,-s*t)
-      box(gold,tooth(0,-.065,15.35),.88,.14,.64,-s*t)
-      box(goldWarm,tooth(0,-.065,15.03),.84,.065,.04,-s*t)
-      box(gilt,gum((i+1)*pi/14,15.20),.085,.085,.07,pi/4)
+    for(let i=0;i<7;i++){
+      // Leave an opening at the centre for Mab's crown and pin spot.
+      const t=.185+.209*i, dx=Math.sin(t), dy=Math.cos(t)
+      const length=[.92,1.18,1.32,1.08,1.27,1.04,1.01][i]+s*.042*Math.cos(i*3)
+      const width=[.35,.415,.421,.39,.435,.385,.33][i]
+      const tooth=(u,v,z)=>point(5.08*dx+u*dy-v*dx,.62+5.19*dy-u*dx-v*dy,z)
+      bulb(velvetDark,tooth(0,-.025,15.42),width+.13,.31,.37,-s*t)
+      bulb(garnet,tooth(0,-.065,15.35),width+.084,.276,.361,-s*t)
+      // Root swells beneath the socket, then curls down and back to a point.
+      sculpt(12,10,(u,v)=>{
+        const a=2*pi*u, r=width*(.74+.43*Math.sin(pi*Math.min(1,v*1.64)))*(1-v**1.65)
+        const bend=.59*dx*v*v+.078*Math.sin(2*i)*v
+        const p=tooth(bend+r*Math.cos(a),length*v*(1-.31*dx**3*v),15.31-.19*Math.sin(pi*v)+r*.87*Math.sin(a))
+        const c=new THREE.Color(0x995036).lerp(new THREE.Color(0xffe2b6),
+          Math.min(1,.2+.55*Math.sin(v*pi*.84)+.28*v-.13*Math.sin(a)))
+        c.lerp(new THREE.Color(0xfffbee),.74*Math.max(0,Math.cos(a+1.047))**20*Math.sin(pi*v))
+        return [p,c.multiplyScalar(1+.56*v+.22*Math.sin(pi*v))]
+      })
+      const rim=Array.from({length:9},(_,j)=>{
+        const a=j*pi/8
+        return tooth(.99*width*Math.cos(a),.054+.071*Math.sin(a),15.32-width*.93*Math.sin(a))
+      })
+      curve(goldWarm,rim,.041)
+      bulb(gilt,gum(t+.103,15.18),.064)
     }
-    // Knife-pleated golden ruff backed by a dark-velvet shadow collar, then the sculpted three-eyed mask.
-    for (let i = 0; i < 6; i++) {
-      const a0 = i * .33, a1 = (i + 1) * .33
-      panel(velvetDark, point(0, 6.54, 15.54),
-        point(1.22 * Math.sin(a0), 6.58 - .90 * Math.cos(a0), 15.55),
-        point(1.22 * Math.sin(a1), 6.58 - .90 * Math.cos(a1), 15.55))
-    }
-    for(let i=0;i<11;i++){
-      const corner=k=>point(1.16*Math.sin(k*.182),6.6-.84*Math.cos(k*.182),k%2?15.09:15.48)
-      if(i%2) box(gilt,corner(i),.062,.062,.05,pi/4)
-      panel(i%2?0xffcf5c:i%4===0?0xc68230:0x9b5d22,point(0,6.53,15.04),corner(i),corner(i+1))
-    }
-    // Sculpted gold neck clasp medallion sits once on the centreline below.
-    const chin=point(0,6.28,14.92), bridge=point(0,7.12,14.66), peak=point(0,7.74,14.84)
-    const horn=[[0,7.70],[.24,7.45],[.34,7.16],[.65,7.44],[1.05,7.50],[1.39,7.31],[1.49,7.00]]
-    const lower=[[0,7.12],[.15,6.78],[.43,6.58],[.75,6.96],[.93,7.19],[1.20,7.24],[1.49,7.00]]
-    const crest=k=>point(...horn[k],14.84), edge=k=>point(...lower[k],15.02), back=k=>point(...horn[k],15.16)
-    for(let i=0;i<6;i++){
-      panel(i<2?crimsonBright:i<4?crimsonMid:garnetDeep,crest(i),crest(i+1),edge(i+1),edge(i))
-      panel(velvetPlum,crest(i),back(i),back(i+1),crest(i+1))
-    }
-    // Forehead peak bevel & sculpted cheek/jaw planes for crisp mask depth.
-    panel(crimsonBright,bridge,crest(0),crest(1),edge(1))
-    panel(0x7c102e,chin,bridge,crest(2),edge(2))
-    panel(crimsonBright,chin,edge(2),edge(3),crest(2))
-    panel(velvetPlum,chin,edge(2),point(.43,6.58,15.16),point(0,6.28,15.16))
-    // Antique-gold crown piping tracing the temple horns and central jester peak.
-    curve(gold,[peak,crest(1),crest(2),crest(3),crest(4),crest(5),crest(6)],.038)
-    curve(goldWarm,[chin,edge(2),edge(3)],.028)
+    // Fan the ruff out from the chin with two alternating ranks of flutes.
+    sculpt(48,5,(u,v)=>{
+      const a=u*2.03, fold=Math.cos(u*24*pi)
+      const r=.39+v*(.71+.069*fold)
+      return [point(1.09*r*Math.sin(a),6.53-.86*r*Math.cos(a),
+        14.55+.41*v-.19*v*fold),new THREE.Color(0x6d351b).lerp(new THREE.Color(0xffdb77),.46+.36*fold+.17*v)]
+    })
+    // Long heart-shaped face, swept temple horns and a gilded central ridge.
+    // The mask sits downstage of the swag so its silhouette stays intact.
+    const face=[
+      [5.97,.018,14.44,.03],[6.13,.29,14.46,.22],[6.46,.57,14.53,.38],
+      [6.95,.72,14.64,.47],[7.22,.59,14.68,.4],[7.44,.39,14.71,.29],[7.58,.01,14.72,.02]
+    ]
+    sculpt(16,face.length-1,(u,v)=>{
+      const [y,w,z,d]=face[Math.round(v*(face.length-1))]
+      const a=u*pi
+      return [point(w*Math.sin(a),y,z-d*Math.cos(a)),
+        new THREE.Color(0x42091f).lerp(new THREE.Color(0xcf2345),Math.max(0,.67*Math.cos(a)+.26*Math.cos(7*a)))]
+    })
+    const horn=[[.32,6.95,.51,14.56],[.59,7.09,.44,14.58],[.84,7.24,.32,14.59],
+      [1.09,7.31,.25,14.61],[1.34,7.32,.19,14.64],[1.56,7.24,.13,14.65],[1.71,7.11,.063,14.64],[1.74,6.94,.005,14.59]]
+    sculpt(12,horn.length-1,(u,v)=>{
+      const [x,y,r,z]=horn[Math.round(v*(horn.length-1))]
+      const a=u*2*pi
+      return [point(x,y+r*Math.cos(a),z+r*Math.sin(a)),
+        new THREE.Color(garnetDeep).lerp(new THREE.Color(0xe52949),.45+.34*Math.cos(5*a)+.15*Math.cos(a))]
+    })
+    curve(goldWarm,horn.map(([x,y,r,z])=>point(x,y+r,z-.05)),.04)
+    curve(gold,horn.map(([x,y,r,z])=>point(x,y-r*.21,z-r)),.018)
+    curve(goldWarm,[point(0,5.98,14.38),point(.33,6.22,14.36),point(.61,6.59,14.39),point(.76,6.93,14.29),point(1.06,7.14,14.41)],.023)
+    bulb(gilt,point(1.74,6.93,14.59),.065)
   }
-  box(gold, [centre, 6.45, 14.98], .22, .16, .12, pi/4)
-  box(gilt, [centre, 6.45, 14.91], .11, .11, .06, pi/4)
-  box(gilt, [centre, 7.77, 14.81], .09, .12, .07, pi/4)
-  // Three sculpted crown eyes with recessed orbital pockets, almond gold bezels, and warm amber iris rings.
+  curve(gold,[[centre,5.98,14.36],[centre,6.44,14.12],[centre,6.89,14.14],[centre,7.53,14.56]],.032)
+  box(gilt,[centre,6.19,14.14],.106,.106,.08,pi/4)
   for(const s of [-1,0,1]){
-    const x=centre+s*.306,y=s?6.94:7.34,a=-s*.48,h=s?.248:.342
+    const x=centre+s*.347,y=s?6.59:7.079,a=-s*.49,h=s?.238:.33
     for(const [z,c,w,k] of [
-      [14.77,velvetDark,.215,1.12],
-      [14.71,gold,.192,1.03],
-      [14.66,gilt,.166,.95],
-      [14.62,ink,.148,.88],
-      [14.58,0xff7817,.126,.80],
-      [14.55,amber,.102,.73],
-      [14.525,gilt,.074,.65],
-      [14.50,ink,.031,.60]
-    ]) bulb(c,[x,y,z],w,h*k,.056,a)
-    bulb(bone,[x-.04,y+.06,14.48],.028,.028,.02)
+      [14.205,velvetDark,.218,1.2],[14.152,goldWarm,.189,1.08],
+      [14.121,ink,.151,.92],[14.092,0xff7817,.122,.81],
+      [14.063,gilt,.081,.71],[14.026,ink,.026,.59]
+    ]) bulb(c,[x,y,z],w,h*k,.051,a)
+    bulb(bone,[x-.034,y+.054,13.984],.022)
   }
+  const skin=new THREE.BufferGeometry()
+  skin.setAttribute('position',new THREE.Float32BufferAttribute(positions,3))
+  skin.setAttribute('color',new THREE.Float32BufferAttribute(colours,3))
+  skin.setIndex(indices)
+  skin.computeVertexNormals()
+  const devoura=new THREE.Mesh(skin,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}))
+  devoura.name='Devoura • velvet, enamel and mask'
+  group.add(devoura)
   // Concealed overhead pin-spot canister tucked inside the upper mouth apex, aimed down at Mab's turntable.
   rod(iron, [centre,6.08,16.12], [centre,5.94,16.06], .045)
   rod(steel, [centre,5.96,16.06], [centre,5.74,16.04], .14, .16)
@@ -650,21 +679,6 @@ export function theatre(group) {
       box(gilt, [px + .29*Math.cos(a), py + .29*Math.sin(a), gz], .09, .07, .06, a)
     }
     bulb(gilt, [px,py,gz-.04], .08, .08, .05)
-    // Jester horn tips arcing out from the crest, each ending in a gilt bell.
-    const hx = centre + s*1.5, tipx = centre + s*2.5
-    curve(crimsonMid, [[hx,7.0,14.86],[centre+s*1.9,7.28,14.9],[tipx,7.22,14.96]], .075)
-    curve(gold, [[hx,7.04,14.82],[centre+s*1.9,7.32,14.86],[tipx,7.26,14.92]], .02)
-    bulb(gilt, [tipx+s*.05,7.14,14.96], .07)
-    bulb(gold, [tipx+s*.05,7.14,14.9], .035)
-  }
-  // Outer ruff: a second ring of warm gold petals behind the teeth tips widens the collar into the
-  // golden jester ruff of the reference.
-  for (let k = 0; k < 14; k++) {
-    const a0 = (k-7)*.2, a1 = (k-6)*.2, am = (k-6.5)*.2
-    const rim2 = (a, r) => [centre + r*Math.sin(a)*1.2, 6.54 - r*Math.cos(a)*.78, 15.62]
-    const c = k%2 ? 0xffcf5c : 0xc68230
-    panel(c, rim2(a0, .9), rim2(a1, .9), rim2(am, 1.55))
-    panel(k%2 ? 0xc68230 : 0xe0a03e, rim2(a0, .9), rim2(a1, .9), rim2(am, 1.3))
   }
   // Brass palm activator pedestal, centred in its 1.2 m bay.
   rod(velvetDark,[-4.2,0,12.6],[-4.2,.016,12.6],.69,.66,20)
@@ -850,7 +864,7 @@ export function sluice(group) {
   const {add, bulb, box, rod, curve, ring, finish} = workshop(group)
   const sides = [-1, 1]
   const moss = 0x428e32, slime = 0x77dc2e, copper = 0x8d4436, steel = 0x426575
-  const slate = 0x303444, shadow = 0x0e1620, hide = 0x405263
+  const slate = 0x303444, shadow = 0x0e1620
 
   const berry=0xab2659, algae=0x197943, lime=0x8de623
   // Flat facets catch cool light on Gloxnor's crust. Reuse the opaque workshop batch.
@@ -1003,99 +1017,20 @@ export function sluice(group) {
   }
 
 
-  // Gloxnor braces on the brim and reaches forward. The hooked tips stay above the dry lane.
-  bulb(slate,[-4.04,2.58,8.52],1.78,1.77,1.6)
-  bulb(hide,[-4.43,3.12,7.86],1.36,1.32,1.3)
-  bulb(slate,[-3.47,3.51,7.68],1.23,1.26,1.32)
-  bulb(shadow,[-3.34,3.17,6.52],.84,.54,.31)
-  bulb(hide,[-3.34,2.97,6.61],.78,.38,.34)
-  for (const s of sides) {
-    const x=-3.36+.46*s
-    bulb(shadow,[x,3.81,6.64],.456,.315,.28,s*.43)
-    bulb(0xff7817,[x,3.8,6.39],.197,.129,.105,s*.43)
-    bulb(gilt,[x,3.8,6.3],.079)
-    bulb(hide,[x,4.1,6.65],.61,.22,.42,s*.49)
-    for(let i=0;i<5;i++) {
-      const t=(i+.5)*.135
-      rod(0xe3c756,[-3.32+t*s,3.45+.33*t*t,6.35],[-3.32+t*s,3.13+.41*t*t,6.2],.088,.027)
-      rod(0xb9b448,[-3.32+t*s,3.04+.25*t*t,6.27],[-3.32+t*s,3.21+.31*t*t,6.18],.075,.02)
+  // Gloxnor in art-goo shares these corrugated pressure lines. Both dive
+  // into the wet side of the shoulder, leaving the lane free below.
+  for(const path of [
+    [[-5.76,2.01,5.12],[-5.14,2.36,5.05],[-4.59,2.93,5.42],[-4.13,3.24,6.34],[-4.63,3.48,7.15]],
+    [[-2.53,4.04,7.14],[-2.17,4.56,6.67],[-1.92,5.22,6.86],[-1.83,5.63,7.64],[-2,5.48,8.4]]
+  ]){
+    curve(0x722b69,path,.142)
+    const hose=new THREE.CatmullRomCurve3(path.map(vec))
+    for(let j=1;j<19;j++){
+      rod(0x992e82,hose.getPointAt((j-.33)/19).toArray(),hose.getPointAt((j+.33)/19).toArray(),.159,.156,8)
     }
   }
-  bulb(slate,[-3.32,3.61,6.48],.28,.22,.32)
-  for(const s of sides) bulb(iron,[-3.32+s*.107,3.56,6.18],.068,.08,.04)
-  for(let i=0;i<3;i++) {
-    const x=-3.74+.35*i
-    curve(slime,[[x,2.85,6.41],[x+.09,2.6,6.28],[x+.07,2.22-i*.29,6.28]],.058)
-    bulb(acid,[x+.07,2.17-i*.29,6.28],.078,.145,.067)
-  }
-  // Broken basalt brow, cheek ridges and a channel through the crown.
-  for(const s of sides) {
-    rock(hide,[-3.34+s*.52,4.12,6.4],.64,.32,.41,s*.49)
-    rock(slate,[-3.34+s*.86,3.35,6.53],.39,.51,.38,-s*.32)
-    rock(steel,[-3.34+s*.75,3.54,6.32],.27,.11,.22,s*.65)
-    rock(hide,[-3.34+s*.29,2.91,6.33],.48,.27,.26,s*.22)
-    for(let i=0;i<3;i++) {
-      rock(i%2?hide:steel,[-3.37+s*(.14+.29*i),4.46-i*.06,6.86],.34,.43,.45,s*.3)
-    }
-  }
-  curve(slime,[[-3.13,4.77,7.86],[-3.36,4.7,6.94],[-3.26,4.42,6.34],[-3.32,3.98,6.28]],.074)
-  drip(-3.32,4.04,6.27,.31,.064)
-  curve(lime,[[-2.51,4.24,6.61],[-2.48,3.81,6.33],[-2.56,3.42,6.21]],.12)
-  drip(-2.56,3.45,6.21,.97,.121)
-  drip(-3.06,2.9,6.12,.75,.095)
-  curve(berry,[[-5.72,2.03,5.9],[-5.07,2.09,5.26],[-4.14,2.61,5.85],[-4.12,2.8,6.72]],.15)
-  // Planes on the braced forearm break up the smooth cylinders at cart height.
-  for(let i=0;i<4;i++){
-    rock(i%2?slate:hide,[-3.22-.22*i,2.12+i*.26,5.49+i*.33],.51,.46,.55,-.4)
-  }
-  curve(algae,[[-4.22,3.51,6.8],[-3.84,2.99,6.05],[-3.6,2.59,5.5],[-3.64,2.28,4.96]],.14)
-  drip(-3.64,2.36,4.96,.88,.1)
-  // The hand nearest the rail carries the runoff into the tank.
-  rod(slate,[-4.29,3.46,7.48],[-3.48,1.83,5.32],.93,.52)
-  bulb(hide,[-3.43,1.9,5.47],.72,.48,.58)
-  for(let i=0;i<4;i++) {
-    const x=-3.91+i*.313
-    curve(slate,[[x,1.95,5.48],[x+.15,1.98,4.87],[x+.25,1.43,4.61]],.141)
-    curve(i%2?slime:moss,[[x,2.04,5.6],[x+.1,2.12,4.82],[x+.34,1.39,4.53]],.059)
-  }
-  // The reaching arm arcs up over the brim and the hand comes down towards the guest.
-  // A 1.4x palm, splayed knuckles and curled fingers hang 4-6 m ahead of the reveal camera,
-  // in the top third of its frame. Claw tips stop at 3.5 m, above the 3.4 m dry-lane limit.
-  const H = (x,y,z) => [x,y-.1,z+1.45]
-  rod(hide,[-3.07,4.16,8.76],H(-1.35,5.45,8.05),.95,.74)
-  bulb(slate,H(-1.35,5.45,8.05),.82,.8,.82)
-  rod(hide,H(-1.35,5.45,8.05),H(.05,5.0,5.25),.7,.55)
-  bulb(slime,H(-.62,5.62,6.6),.09,.24,.09)
-  bulb(slate,H(.2,4.85,4.75),1.12,.6,.92,-.12)
-  bulb(hide,H(.2,5.2,4.9),.85,.35,.7)
-  for(let i=0;i<4;i++) {
-    const x=-.72+.62*i, spread=(i-1.5)*.16
-    const knuckle=H(x,4.72+.05*Math.abs(i-1.5),3.92), mid=H(x+spread,4.54,3.55+.13*i), tip=H(x+spread*1.4,4.05+.12*(i%2),3.18+.13*i)
-    rod(hide,H(x*.6+.08,4.85,4.6),knuckle,.31,.27)
-    bulb(slate,knuckle,.31)
-    rod(slate,knuckle,mid,.27,.23)
-    bulb(slate,mid,.24)
-    rod(slate,mid,tip,.25,.205,7)
-    rock(hide,mid,.31,.29,.32,spread)
-    rock(slate,tip,.246,.236,.26,spread)
-    const [tx,ty,tz]=tip
-    rock(steel,[tx,ty+.07,tz-.18],.165,.17,.087)
-    curve(i%2?slime:algae,[H(x,4.98,3.98),[mid[0]-.13,mid[1]+.15,mid[2]],[tx-.16,ty+.15,tz-.07],[tx-.13,ty-.09,tz-.18]],.069)
-    curve(lime,[[tx-.13,ty-.09,tz-.18],[tx,ty-.18,tz-.145],[tx+.14,ty-.1,tz-.14]],.05)
-    drip(tx,ty-.16,tz-.145,ty-3.62-i*.032,.096)
-    if(i<3){
-      const next=tx+.844
-      curve(algae,[[tx+.12,ty+.03,tz],[tx+.42,3.92+.07*i,tz+.04],[next-.13,4.07,tz+.12]],.055)
-    }
-  }
-  // Thumb hooks low on the wet side so the hand reads as gripping, not floating.
-  rod(hide,H(-.6,4.7,4.9),H(-1.35,4.2,4.15),.3,.24)
-  rod(slate,H(-1.35,4.2,4.15),H(-1.55,3.85,3.7),.24,.15)
-  rod(0xe3c756,H(-1.55,3.85,3.7),[-1.62,3.52,5.27],.14,.01)
-  for(let i=0;i<4;i++) {
-    const x=-4.55+.37*i, y=4.29+.09*Math.sin(2*i)
-    curve(i%2?slime:moss,[[x,y,7.84],[x-.13,y-.17,6.94],[x+.07,3.42,6.35],[x+.18,2.36+i*.21,6.19]],.093)
-  }
+  curve(slime,[[-4.68,3.93,6.87],[-4.18,3.41,6.34],[-3.76,2.78,5.65],[-3.64,2.46,4.96]],.117)
+  drip(-3.64,2.46,4.96,1.12,.111)
 
   // Receding falls over the wet bank. Spacing tightens like the ribs so the run feels longer.
   for (const [i,z] of [9.9,11.9,13.6,15.0,16.15,17.1].entries()) {

@@ -241,7 +241,16 @@ function table(F,accent,i){
  box(0,-.096,.46,1.04,.058,.078,C.bd)
  box(0,-.126,.469,.861,.018,.028,'#22fee9',0,0,0,true)
  face([[-.44,-.138,.48],[.44,-.138,.48],[.46,-.24,.47],[-.46,-.24,.47]],['#22fee9','#22fee9','#082438','#082438'],'glow')
- box(0,.004,0,.993,.008,.946,'#e4d7e6')
+ box(0,.004,0,.993,.008,.946,'#ac98be')
+ // Front-facing drawer ribs and a brass lip distinguish the seven workstations.
+ for(const d of [-1,1]){
+  box(.49*d,-.372,.46,.053,.62,.077,C.navy)
+  box(.49*d,-.373,.501,.022,.59,.012,accent)
+  box(.49*d,-.68,.46,.074,.046,.085,gold)
+ }
+ box(0,-.542,.433,.94,.042,.05,C.navy)
+ box(0,-.537,.46,.89,.014,.012,gold)
+ face([[-.39,-.565,.44],[.39,-.565,.44],[.43,-.77,.50],[-.43,-.77,.50]],['#ffc056','#ffc056','#21152b','#21152b'],'glow')
  shadow(0,.0086,.04,i===4?.34:.44,.215,'#ae94ab')
  shadow(0,.0088,.04,i===4?.27:.39,.17,'#796987')
  for(const sx of [-1,1])for(const sz of [-1,1]){
@@ -296,6 +305,9 @@ function table(F,accent,i){
   box(sx*.445,.585,-.463,.06,.009,.006,C.cyan,0,0,0,true)
  }
  box(0,.954,-.459,1.04,.091,.04,accent,0,0,0,true)
+ box(0,.997,-.422,1.045,.032,.115,C.navy)
+ box(0,.978,-.364,1.01,.019,.012,sun,0,0,0,true)
+ for(const d of [-1,1])cyl(d*.453,.95,-.434,.021,.014,'z',steel)
  for(const y of [.638,.89])box(0,y,-.459,1.015,.018,.018,gold)
  for(const j of [-1,1]){
   box(j*.49,.32,-.452,.014,.61,.018,'#ed9963')
@@ -940,8 +952,8 @@ function foundry(){
  box(-1,4.995,4.27,5.77,.1,8.87,rock[1])
  for(let j=0;j<13;j++)for(let i=0;i<5;i++){
   const z=.39+j*.643,y=1.87+i*.656,r=(17*i+3*j)%7
-  put('stone',-3.875,y,z,.034,.634,.571,rock[r],.41*r)
-  if(i===4||j>10||j<2)put('stone',-3.76,y+.04,z,.183,.49,.588,rock[(r+3)%7],.72*r)
+  put('stone',-3.875,y,z,i===0?.01:.034,.634,.571,rock[r],.41*r)
+  if(i===4||(i>0&&(j>10||j<2)))put('stone',-3.76,y+.04,z,.183,.49,.588,rock[(r+3)%7],.72*r)
   if(j<10){
    put('stone',-3.406+.542*j,y-.102,-.644,.567,.489,.196,rock[(r+1)%7],0,0,.71*r)
    put('stone',-3.452+.543*j,4.854,1.05+i*1.54,.499,.24,1.33,rock[(r+2)%7],0,.028*(r-3))
@@ -1316,7 +1328,7 @@ function crew(){
  crystal(RC,.06,.72,.05,.15,1)
 
  // ---- 4. LEFT FOREGROUND FACETED AMETHYST CRYSTAL COLUMN & COPPER GAUNTLET SAMPLE RACK ----
- const rack=frame(-3.665,1.491,60.206,-PI/2+.48)
+ const rack=frame(-3.755,1.27,60.206,-PI/2+.48,.65)
  rack.box(0,0,0,.426,1.57,.042,'#371936')
  for(let j=-1;j<=1;j++){
   const y=j*.471
@@ -1329,7 +1341,7 @@ function crew(){
   }
  }
  // Faceted purple-amethyst rock column & glowing crystal clusters flanking the left portal edge
- const LC=frame(-3.68,0,60.12,-PI/2+.48)
+ const LC=frame(-3.74,0,60.12,-PI/2+.48,.81)
  for(const [y,s,c] of [[.30,.32,rock[2]],[.65,.28,rock[0]],[.95,.26,rock[4]],[2.32,.30,rock[2]],[2.72,.34,rock[4]],[3.08,.28,rock[1]]]){
   LC.put('stone',-.08,y,-.06,s*1.3,s*1.2,s,c,.5*y,.2,y*.4)
  }
@@ -1462,7 +1474,15 @@ export default function build(){
   fn(frame(TX+.04+dz,FLOOR+TOP+.009,z))
  })
  // wordmark banner over the run (Vehicles #41, keep)
- const zc=Z0+3*DZ, B=frame(TX,FLOOR+TOP,zc)
+ // Cant the sign toward arriving guests. Both suspension rods land on
+ // the slotted gantry, keeping the rock and labels behind the sign.
+ const zc=Z0+2.23*DZ, B=frame(-2.78,FLOOR+TOP,zc,-.296)
+ for(const d of [-1,1]){
+  const x=d*1.45
+  B.beam([x,2.61,-.48],[x,3.63,-.48+(-.76-x*sin(.296)+.46)/cos(.296)],.042,ink)
+  B.cyl(x,2.661,-.48,.078,.075,'y',gold)
+  B.box(0,2.07+d*.596,-.43,3.37,.026,.035,sun,0,0,0,true)
+ }
  B.plate('bolt-crew',1024,340,boltCrewLogo,0,2.07,-.45,3.3,1.095)
  B.box(0,2.07,-.481,3.36,1.15,.046,C.bd)
  for(const d of [-1,1]){
