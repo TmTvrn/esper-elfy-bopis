@@ -116,7 +116,7 @@ function checkDocsLinks() {
     if (!rawRef || /^(https?:|mailto:|data:|javascript:)/i.test(rawRef)) return
     checked++
     const [pathPart, frag = ''] = rawRef.split('#', 2)
-    const decodedPath = decodeURIComponent(pathPart)
+    const decodedPath = decodeURIComponent(pathPart.split('?')[0]) // a page's options are not part of its file name
     const target = decodedPath ? path.resolve(path.dirname(sourceFile), decodedPath) : sourceFile
     if (!existsSync(target)) {
       fail('docs-links', `${rel(sourceFile)} -> missing target "${rawRef}"`)

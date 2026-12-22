@@ -70,8 +70,8 @@ function maker(){
    const X=[[cx-rx,cy,cz],[cx,cy,cz+rz],[cx+rx,cy,cz],[cx,cy,cz-rz]]
    for(let i=0;i<4;i++){const j=(i+1)%4;tri(X[i],X[j],[cx,cy+ry,cz],p);tri(X[j],X[i],[cx,cy-ry,cz],p)}
  }
- const eye=(x,y,z,r)=>{quad([x-r,y-r,z],[x+r,y-r,z],[x+r,y+r,z],[x-r,y+r,z],CREAM)
-   quad([x-r*.45,y-r*.45,z+.004],[x+r*.45,y-r*.45,z+.004],[x+r*.45,y+r*.45,z+.004],[x-r*.45,y+r*.45,z+.004],INK)}
+ const eye=(x,y,z,r)=>{for(const [k,n,p,dz,u,w] of [[1.08,8,CREAM,0,0,0],[.52,6,INK,.004,0,0],[.18,4,CREAM,.008,-.18,.2]]){
+   const o=oct(x+u*r,y+w*r,k*r,k*r,n);for(let i=1;i<n-1;i++)tri([...o[0],z+dz],[...o[i],z+dz],[...o[i+1],z+dz],p)}}
  const done=()=>{
    const g=new T.BufferGeometry()
    g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
@@ -83,27 +83,53 @@ function maker(){
 }
 const oct=(cx,cy,rx,ry,n=8)=>Array.from({length:n},(_,i)=>{const a=(i+.5)/n*Math.PI*2;return [cx+rx*Math.sin(a),cy-ry*Math.cos(a)]})
 
-// The figure a windowed pack shows: eight original shapes, one for each product line. A figure fills the space given by
-// its middle x, foot y, half width r, height h and the depth of its front face z.
-export const FIGS=8
-function figure(m,v,x,y,r,h,z){
- if(isNaN(v))return pal(m,v,x,y,r,h,z)
- const c=fix(['#ffb23f','#35c9b4','#ff6f9f','#8fd63f','#9d7bff','#ffd23a','#4fa8ff','#ff7a4d'][v]), c2=fix(['#e0662a','#157f86','#a82a6a','#3f8a2a','#4b37a8','#c77a10','#2450a8','#a82f2a'][v])
- const part=(pts,d=.1,p=c)=>m.slab(pts.map(([u,w])=>[x+u*r,y+w*h]),z-d,z,p,c2,null)
- const eye=(u,w,s)=>m.eye(x+u*r,y+w*h,z+.008,s*r)
- const disc=(u,w,a,b,n=8,p=c,d=.1)=>part(oct(u,w,a,b,n),d,p)
- if(v===0){disc(0,.34,.66,.34);for(const [a,b,t] of [[-.75,.86,-.2],[0,1,0],[.75,.86,.2]])part([[t-.16,.62],[a,b],[t+.16,.62]],.06,c2);eye(-.24,.36,.15);eye(.24,.36,.15)}
- else if(v===1){part([[-.72,0],[.72,0],[.3,.6],[-.3,.6]]);for(const p of [[[-.8,.8],[0,.68],[0,.76],[-.66,.82]],[[0,.68],[.8,.8],[.66,.82],[0,.76]],[[-.8,.8],[-.66,.8],[0,.93],[0,1]],[[0,.93],[.66,.8],[.8,.8],[0,1]]])part(p,.06,c2);eye(0,.32,.27)}
- else if(v===2){part([[-.26,0],[.26,0],[.2,.55],[-.2,.55]],.1,c2);part([[-1,.52],[1,.52],[.68,.84],[0,1],[-.68,.84]]);eye(-.11,.28,.09);eye(.11,.28,.09)}
- else if(v===3){part([[-.34,0],[.34,0],[.34,.7],[0,1],[-.34,.7]]);part([[-.95,.06],[-.4,0],[-.34,.44],[-.82,.68]],.08,c2);part([[.4,0],[.95,.1],[.78,.52],[.34,.36]],.08,c2);eye(0,.5,.21)}
- else if(v===4){part([[-.2,0],[.2,0],[.56,.22],[.56,.5],[0,1],[-.56,.5],[-.56,.22]]);for(const s of [-1,1])part([[s*.5,.24],[s*1,.12],[s*.98,.56],[s*.5,.44]],.05,c2);eye(0,.38,.32)}
- else if(v===5){part([[-.8,0],[.8,0],[.1,.5],[-.1,.5]]);part([[-.1,.5],[.1,.5],[.8,.86],[-.8,.86]]);for(const s of [-1,1])part([[s*.8,.86],[s*.56,.86],[s*.9,1]],.06,c2);eye(0,.7,.24)}
- else if(v===6){const P=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,q=i%2?.45:1;return [q*Math.sin(a),.5+q*.5*Math.cos(a)]})
-   for(let i=0;i<10;i++)part([[0,.5],P[(i+1)%10],P[i]],.08,i%2?c:c2);disc(0,.5,.36,.18,6,c,.04);eye(-.15,.5,.1);eye(.15,.5,.1)}
- else{part([[-.6,.36],[.6,.36],[.76,.62],[.4,.92],[-.4,.92],[-.76,.62]]);for(const [a,b] of [[-.66,-.34],[-.12,.12],[.34,.66]])part([[a,0],[a+.16,0],[b,.4],[b-.16,.4]],.07,c2);eye(-.13,.66,.14);eye(.13,.66,.14)}
+// What stands in a pack's window. A product with a real picture on its pack shows that picture, and nothing stands in front
+// of it. The others have the character from their own print in the window, built from the drawing's recipe (motif in fill.py):
+// [body colour, pack colour, kind, variant]. A figure fills the space given by its middle x, foot y, half width r, height h
+// and the depth of its front face z.
+export const FIGURE={'pond-dewdrop_minnow':'minnow','pond-drip_harpist':'harp','pond-drowned_bather_3d':'bather','bather-coral':'coral','minnow-gold':'gold',
+ 'grins-apron_ghoul':'tallowgob','grins-frill_gulper':'mirebelly','grins-mab_milktooth':'milktooth','grins-maw_maiden':'devoura','grins-ribcage_brute':'gorehusk','grins-seam_stalker':'hushlurk',
+ 'fuzzy-theory-plush-and-clip':'fuzzy','fuzzy-lime':'lime','plushtosh-pillow-wrap':'pillow','plushtosh-mint':'mint','parasite-picnic-pack-comparison-blister':'parasite','campoodle-nesting-flask':'cup'}
+const LOOK={tallowgob:['#c8e85a','#43210f','grin',0],mirebelly:['#9dfc5c','#3b1030','grin',1],milktooth:['#fff0a8','#3a1c52','grin',2],devoura:['#ff9ad1','#5a0f22','grin',3],
+ gorehusk:['#ffb63d','#1f1a35','grin',4],hushlurk:['#7ff7d4','#12302f','grin',5],fuzzy:['#ffe0ea','#b8436a','blob',1],lime:['#f0ffe0','#81b842','blob',4],
+ pillow:['#ffd0f0','#6a4bb0','blob',2],mint:['#ddfed0','#b0924a','blob',0],parasite:['#9dfc5c','#5c1630','blob',4],cup:['#ffc56b','#2c5c4a','cup',0]}
+function figure(m,who,x,y,r,h,z){
+ if(!LOOK[who])return pal(m,who,x,y,r,h,z)
+ const [acc,ground,kind,v]=LOOK[who],glow=kind==='blob'?1:1.35,bright=p=>[p[0]*glow,p[1]*glow,p[2]*glow,2]   // brighter inside a box, which is in shade
+ const mix=(a,b,t)=>bright(fix(new T.Color(a).lerp(new T.Color(b),t))),TOOTH=bright(fix('#fff8e2'))
+ const c=bright(fix(acc)),light=mix(acc,'#ffffff',.4),side=mix(acc,ground,.55),foot=mix(acc,ground,.22),dark=mix(ground,'#000000',.45)
+ const area=p=>p.reduce((s,[a,b],i)=>{const [d,e]=p[(i+1)%p.length];return s+a*e-d*b},0)
+ const ccw=p=>area(p)<0?[p[0],...p.slice(1).reverse()]:p, at=([u,w])=>[x+u*r,y+w*h]
+ const part=(pts,p=c,up=0,d=.1)=>m.slab(ccw(pts).map(at),z-d+up,z+up,p,side,null)
+ const flat=(pts,p,up)=>{const q=ccw(pts).map(at);for(let i=1;i<q.length-1;i++)m.tri([...q[0],z+up],[...q[i],z+up],[...q[i+1],z+up],p)}
+ const bar=(a,b,t,p,up)=>{const dx=b[0]-a[0],dy=(b[1]-a[1])*2.1,l=Math.hypot(dx,dy)||1,n=[-dy/l*t,dx/l*t/2.1];flat([[a[0]+n[0],a[1]+n[1]],[a[0]-n[0],a[1]-n[1]],[b[0]-n[0],b[1]-n[1]],[b[0]+n[0],b[1]+n[1]]],p,up)}
+ const eyes=(w,s,n)=>{for(let i=0;i<n;i++){const u=(i-(n-1)/2)*s*2.3;flat(oct(u,w,s,s*.52),TOOTH,.02);flat(oct(u,w-s*.02,s*.5,s*.26,6),INK,.03);flat(oct(u-s*.17,w+s*.12,s*.17,s*.085,4),TOOTH,.04)}}
+ const smile=(w,a=.28,b=.075)=>{for(let i=0;i<4;i++){const p=j=>{const t=Math.PI*(1.08+j*.21);return [a*Math.cos(t),w+b*Math.sin(t)]};bar(p(i),p(i+1),.03,INK,.02)}}
+ if(kind==='grin'){
+   for(const k of [-1,1]){
+     if(v%3===0)part([[k*.35,.748],[k*1.05,.952],[k*.85,.55]],light,-.03,.06)
+     else if(v%3===1)part(oct(k*.78,.762,.3,.143),light,-.03,.06)
+     else part([[k*.7,.548],[k*1.3,.714],[k*1.05,.43],[k*1.3,.262],[k*.7,.286]],light,-.03,.06)
+   }
+   part([oct(0,.405,.95,.405,12),[[-1,.024],[1,.024],[.55,.857],[-.55,.857]],[[-.6,0],[.6,0],[.9,.143],[.9,.643],[.6,.786],[-.6,.786],[-.9,.643],[-.9,.143]],
+     [[0,.929],[.95,.548],[.75,0],[-.75,0],[-.95,.548]],oct(0,.457,.78,.471,12),[[0,.69],[-.3,.833],[-.95,.738],[-.65,0],[.65,0],[.95,.738],[.3,.833]]][v])
+   eyes(.6,[.17,.16,.15,.24,.14,.18][v],[2,3,4,1,5,2][v])
+   flat(oct(0,.276,.7,.167,12),dark,.02)
+   for(let i=0;i<6;i++){const u=-.55+i*.22;flat([[u-.08,.392],[u+.08,.392],[u,.285]],TOOTH,.03);flat([[u-.02,.155],[u+.18,.155],[u+.08,.25]],TOOTH,.03)}
+ }else if(kind==='blob'){
+   for(const u of v%2?[-.4,.4]:[-.62,0,.62])part(oct(u,.126,.28,.112),foot,.01)
+   if(v===0)for(const k of [-1,1]){bar([k*.33,.595],[k*.55,.929],.05,side,-.04);part(oct(k*.55,.929,.14,.067),light,0,.06)}
+   else if(v===1)[-.55,-.18,.2,.56].forEach((u,i)=>part([[u-.16,.595],[u+.18,.595],[u,i%2?.895:.952]],light,-.02,.06))
+   else if(v===2)for(const k of [-1,1])part([[k*.6,.5],[k*1.25,.81],[k*1.15,.286],[k*.7,.262]],light,-.03,.06)
+   else{bar([0,.643],[.3,.905],.05,side,-.04);part(oct(.35,.929,.21,.095),light,0,.06)}
+   part([oct(0,.417,.9,.321,12),[[-.45,.095],[.45,.095],[.8,.262],[.8,.547],[.45,.714],[-.45,.714],[-.8,.547],[-.8,.262]],[[-.9,.095],[.9,.095],[.45,.81],[-.45,.81]],,oct(0,.464,.68,.393,12)][v],c,.02)
+   z+=.02;eyes(.49,v===4?.26:.2,[1,3,2,2,1][v]);smile(.33)
+ }else{
+   bar([.12,.7],[.42,1],.06,TOOTH,-.02);part([[-.5,0],[.5,0],[.72,.68],[-.72,.68]]);part([[-.82,.68],[.82,.68],[.82,.77],[-.82,.77]],light,.02,.14)
+   eyes(.46,.17,2);smile(.29,.24,.07)
+ }
 }
 // The Pond Pals each wear the figure printed on their own pack.
-export const PALS={'pond-dewdrop_minnow':'minnow','pond-drip_harpist':'harp','pond-drowned_bather_3d':'bather','bather-coral':'coral','minnow-gold':'gold'}
 function pal(m,who,x,y,r,h,z){
  const [c,c2]={minnow:['#9bf6e4','#3fb8a8'],harp:['#b9c8ff','#6c7fd0'],bather:['#c6f26b','#86b84a'],coral:['#bf6bf2','#ff7a6a'],gold:['#f6bf9a','#c98d3a']}[who].map(fix)
  const part=(pts,p=c,d=.1,up=0)=>m.slab(pts.map(([u,w])=>[x+u*r,y+w*h]),z-d+up,z+up,p,c2,null)
@@ -116,11 +142,13 @@ function pal(m,who,x,y,r,h,z){
  else if(who==='coral'){disc(0,.32,.66,.3);for(const [a,b] of [[[-.3,.56],[-.62,.86]],[[0,.58],[0,.98]],[[.3,.56],[.62,.86]]]){bar(a,b,c2,.08);disc(b[0],b[1],.15,.065,c2,.06)}bar([-.46,.72],[-.8,.7],c2,.05);bar([.46,.72],[.8,.7],c2,.05);eye(-.2,.36,.15);eye(.2,.36,.15)}
  else{disc(0,.4,.74,.3);for(const s of [-1,1]){bar([s*.28,.64],[s*.55,.94],c2,.05);disc(s*.57,.96,.13,.055,c,.05);disc(s*.34,.08,.22,.08,c2,.12,.01)}eye(-.2,.46,.16);eye(.2,.46,.16);part([[-.22,.3],[.22,.3],[0,.18]],c2,.04,.02)}
 }
+const CARD=v=>[v[0]+.5,v[1]/.93]   // the whole print on a card that ends below its hanging tab
 const BUILD={
  carton:m=>m.chamfer(-.5,.5,0,1,-.5,.5,.035,.028,.08),
  tall:m=>{m.chamfer(-.5,.5,0,.94,-.5,.5,.05,.02,.08);m.quad([-.4,.94,.42],[.4,.94,.42],[.3,1,.3],[-.3,1,.3],tint(1.1));m.quad([-.3,1,.3],[.3,1,.3],[.4,.94,-.3],[-.4,.94,-.3],tint(.9))},
  gamebox:m=>{m.box(-.47,.47,0,.97,-.5,.12,null,tint(.45));m.chamfer(-.5,.5,.0,1,.05,.5,.025,.022,.1,PRINT,tint(.95),tint(1.15))},
  window:(m,v)=>{
+   if(v==='art')return m.chamfer(-.5,.5,0,1,-.5,.5,.035,.028,.08)
    const [a,b,c,d]=[-.34,.34,.37,.82]
    m.box(-.5,.5,0,1,-.5,.5,null,tint(.82),tint(1.05))
    m.quad([-.5,0,.5],[.5,0,.5],[.5,c,.5],[-.5,c,.5],PRINT);m.quad([-.5,d,.5],[.5,d,.5],[.5,1,.5],[-.5,1,.5],PRINT)
@@ -130,7 +158,13 @@ const BUILD={
    figure(m,v,0,c+.015,.24,.42,.4)
  },
  blister:(m,v)=>{
-   m.box(-.5,.5,0,.93,-.5,-.3,PRINT,tint(.8));m.slab([[-.2,.93],[.2,.93],[.13,1],[-.13,1]],-.5,-.3,tint(1),tint(.8),null)
+   if(v==='art'){   // the card stands at the front; the clear cover is only its rim, so the picture stays open
+     m.box(-.5,.5,0,.93,-.02,.2,PRINT,tint(.8),tint(.8),tint(.8),tint(.8),CARD);m.slab([[-.2,.93],[.2,.93],[.13,1],[-.13,1]],-.02,.2,tint(1),tint(.8),null)
+     m.quad([-.06,.945,.21],[.06,.945,.21],[.06,.975,.21],[-.06,.975,.21],INK)
+     for(const [x0,x1,y0,y1] of [[-.475,-.455,.38,.83],[.455,.475,.38,.83],[-.475,.475,.83,.843]])m.box(x0,x1,y0,y1,.2,.5,METAL,METAL,METAL,null,null)
+     return
+   }
+   m.box(-.5,.5,0,.93,-.5,-.3,PRINT,tint(.8),tint(.8),tint(.8),tint(.8),CARD);m.slab([[-.2,.93],[.2,.93],[.13,1],[-.13,1]],-.5,-.3,tint(1),tint(.8),null)
    m.quad([-.06,.945,-.29],[.06,.945,-.29],[.06,.975,-.29],[-.06,.975,-.29],INK)
    const z=.42;for(const [x0,x1,y0,y1] of [[-.4,.4,.34,.37],[-.4,.4,.8,.83],[-.4,-.36,.37,.8],[.36,.4,.37,.8]])m.box(x0,x1,y0,y1,-.3,z,METAL,METAL,METAL,null,null)
    figure(m,v,0,.385,.27,.39,.38)
@@ -148,9 +182,10 @@ const BUILD={
    m.slab(o(.5,.09),-.5,.38,METAL,tint(.85),tint(.6));m.slab(o(.47,.08),.38,.5,PRINT,METAL,null)},
  book:m=>{m.box(-.5,.5,0,1,.3,.5,PRINT,tint(.9));m.box(-.5,.5,0,1,-.5,-.3,tint(.7),tint(.7));m.box(-.5,-.42,0,1,-.3,.3,tint(.85),tint(.85),tint(.85),null,null);m.box(-.42,.46,.025,.975,-.3,.3,null,CREAM,CREAM,null,CREAM)},
  plush:(m,v)=>{
+   if(v==='art')return m.chamfer(-.5,.5,0,1,-.5,.5,.05,.04,.1)
    m.quad([-.5,0,-.45],[.5,0,-.45],[.5,1,-.45],[-.5,1,-.45],PRINT)               // back card
-   m.box(-.5,.5,0,.3,.38,.5,PRINT,tint(.9),tint(1.2));for(const x of [-.49,.49])m.quad([x,0,-.45],[x,0,.38],[x,.3,.38],[x,.55,-.45],tint(.85))
-   figure(m,v,0,.3,.42,.62,.2)
+   m.box(-.5,.5,0,.39,.38,.5,PRINT,tint(.9),tint(1.2));for(const x of [-.49,.49])m.quad([x,0,-.45],[x,0,.38],[x,.39,.38],[x,.6,-.45],tint(.85))
+   figure(m,v,0,.37,LOOK[v]?.3:.4,.6,.2)
  },
  bucket:m=>{
    m.lathe([[.38,0],[.47,.72],[.5,.72],[.5,.78]],6,[PRINT,METAL,METAL],{bottom:tint(.6)})
@@ -186,7 +221,7 @@ const BUILD={
  back:m=>m.box(-.5,.5,0,1,-.5,.5,tint(.34),tint(.24),tint(.42),null,null),
 }
 export const SHAPES=Object.keys(BUILD)
-// The shapes that show a figure come in FIGS kinds, asked for as 'window~3'.
+// The shapes with something to look into, asked for as 'window~devoura', or 'window~art' for a pack with a real picture.
 export const FIGURED=new Set(['window','blister','plush'])
 // What a pack is from 16 m: a plain box that keeps its print.
 BUILD.brick=m=>m.box(-.5,.5,0,1,-.5,.5,PRINT,tint(.82),tint(1.04),null,null)

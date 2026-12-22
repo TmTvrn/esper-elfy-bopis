@@ -24,7 +24,7 @@ const SHOTS=[
  ['yard','The Switchyard','The yard engine waits on its table.','0',[7.4,2.6,60.4],[9.2,2.5,61.6],[14,1.4,67.6],[14.6,1.4,68],70,5],
  ['yard','Crawler Canyon','Rock arches frame the ride-ons and the way to the ridge.','0',[15,1.62,72.3],[18.6,1.62,72.2],[38,3.2,72],[38,3,72],72,4.5],
  ['yard','Ink Arcade','Paper runs off the drums and over the room.','0',[14.4,1.62,57.6],[15.6,1.62,58.4],[20,3,62.6],[20.6,2.8,63],74,4.5],
- ['tide','Tumble Yard','Big soft shapes and a ball run.','0',[32,1.62,21.9],[31.7,1.62,23.4],[31.3,1.9,32],[31.3,1.9,32],74,4.5],
+ ['tide','Tumble Yard','Big soft shapes and a ball run.','0',[30.9,1.85,26],[30.1,1.8,27],[31.4,1.85,33],[31.5,1.8,33],76,4.5],
  ['market','Canopy Market','Striped awnings over the growing stands.','1',[-9,7.62,16],[-11.6,7.62,16.6],[-24,7.8,18],[-25,7.8,18],70,5,{hour:12.5}],
  ['clock','Clockwork Garden','Turn a crank and a small town runs.','1',[-17.5,7.62,39.5],[-19.2,7.62,38],[-27,7.4,30],[-27.6,7.4,29.4],70,5],
  ['collect','Collectors’ Quarter','The Sky Train stops at its own gate.','1',[-9.5,7.92,87.5],[-8.7,7.9,85.6],[-4,9.6,80],[-4,9.4,79],74,5],

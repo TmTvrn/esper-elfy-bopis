@@ -337,6 +337,28 @@ def orchard():
                 FILL.append(dict(run=run,deck_mm=deck,x_mm=int(x+span/2),product_key=k,facings=n,depth=2,w_mm=w,h_mm=h,d_mm=d,kind='dup',side=side))
                 x+=span+(30,40,140)[i%3];i+=1
 
+# Boards that looked bare because a full-height carton cannot stand there: low, shallow copies go in instead.
+# (run, side, deck mm, tallest mm, from, to); side 1 the pick face, 2 the back, 0 a wall; without from and to, the whole board.
+LOW=[('G1/I',1,d,150) for d in(100,450,800)]+[('L2/I',s,100,140) for s in(1,2)]+[('L2/I',1,800,140),
+  ('L3/I',1,100,140),('L3/I',1,800,140),('R3/I',1,1150,150),('SD/W',0,100,140),('R3/I',1,800,150,60,3520),('R3/I',1,100,150,60,1660),('R3/I',1,100,150,2600,3420)]
+def low():
+    stock={r['id']:r for l in json.load(open(os.path.join(HERE,'../stock.json'))).values() for r in l}
+    lines={run:list(dict.fromkeys(r['product_key'] for r in FILL if r['kind']=='dup' and r['run']==run)) for run,*_ in LOW}
+    for n0,(run,side,deck,tall,*part) in enumerate(LOW):
+        line=lines[run];length=int(stock[run]['length']*1000);i=n0
+        taken=sorted(((f['x']-f['w']/2)*1000,(f['x']+f['w']/2)*1000) for f in stock[run]['faces']
+                     if side!=2 and f['key'].split('/')[0] not in('atlas','brief') and f['y']*1000<deck+tall+30 and (f['y']+f['h'])*1000>deck+10)
+        x,end=part or (90,length-60)
+        for a,b in [t for t in taken if t[1]>x and t[0]<end]+[(end,length)]:
+            while x<a-30:
+                k=line[i%len(line)];w0,h0,d0=size(k);s=min(1,(1,.85,.93)[i%3]*tall/h0)
+                w,h,d=int(w0*s),int(h0*s),max(30,min(100,int(d0*s)));n=min((3,2,3,1)[i%4],int((a-20-x+15)//(w+15)))
+                if n<1:break
+                span=n*w+(n-1)*15
+                FILL.append(dict(run=run,deck_mm=deck,x_mm=int(x+span/2),product_key=k,facings=n,depth=1,w_mm=w,h_mm=h,d_mm=d,kind='dup',**({'side':side} if side else {})))
+                x+=span+(40,55,260)[i%3];i+=1
+            x=max(x,b+35)
+
 def turned(rgb,by):
     h,l,s=colorsys.rgb_to_hls(*[v/255 for v in rgb])
     return tuple(int(v*255) for v in colorsys.hls_to_rgb((h+by)%1,l,s))
@@ -538,6 +560,7 @@ def main():
     upper()
     lagoon()
     orchard()
+    low()
     keys=sorted(set(PROD)|{r['product_key'] for r in FILL})
     assert len(keys)<=GRID*GRID
     atlas=Image.new('RGB',(4096,4096),(40,32,70))

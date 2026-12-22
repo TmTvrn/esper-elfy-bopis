@@ -9,7 +9,7 @@ import DATA from './fill.json'
 import atlasUrl from './fill-atlas.webp?inline'
 import {allergenRow} from './allergens.mjs'
 import SKIP from './fill-skip.json'
-import {packGeometry,SHAPES,ROUND,STACKS,HANGS,FIGURED,FIGS,PALS} from './packs.mjs'
+import {packGeometry,SHAPES,ROUND,STACKS,HANGS,FIGURED,FIGURE} from './packs.mjs'
 import {assign} from './relocate.mjs'
 import {drawFixtures} from './pantry.mjs'
 import {MINIS} from './minis.bin.mjs'
@@ -18,6 +18,8 @@ import {bay,strip,card,buildLight} from './shelflight.mjs'
 const P=DATA.products
 // Islands whose front is already a display: stock goes on the far side only.
 const FAR=new Set(['L6/I'])
+// Islands whose back is a panel of its own: no boards there.
+const NEAR=new Set(['G1/I'])
 /** Empty facings the player restocks: {level,run,deck,x,y,z,ang,product,need,ids}. x,y,z are park metres, ang turns the front (three.js y). */
 export const gaps=[]
 /** Packs left turned or pushed back, for facing up: {level,run,deck,x,y,z,ang,product,id}. */
@@ -31,9 +33,8 @@ const byId=new Map(), byProduct=new Map(), facings=new Map()
 let shared, geo
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const roll=s=>(hash(s)%100003)/100003
-// One figure shape to a product line, dealt round in the order of the makers' names.
-const LINES=[...new Set(Object.values(P).filter(p=>FIGURED.has(p.shape)).map(p=>p.maker))].sort()
-const form=(key,shape)=>FIGURED.has(shape)?shape+'~'+(PALS[key]??LINES.indexOf(P[key].maker)%FIGS):shape
+// A windowed pack shows its own character, or its real picture with nothing in front of it.
+const form=(key,shape)=>FIGURED.has(shape)?shape+'~'+(P[key].print?'art':FIGURE[key]??'art'):shape
 const pools={}
 for(const [k,p] of Object.entries(P))if(p.shape!=='card')(pools[p.dept]??=[]).push(k)
 
@@ -89,7 +90,7 @@ export function dress(run){
   const backed=['wall','ledge','cubby','peg','cold'].includes(fam)||(wall&&(fam==='glass'||fam==='rail'))
   const ticket=(u,y,mirror,h)=>{const v=mirror?depth+.008:-.008
     part(u,y-.033,v,.082,.03,.004,'#fffaf0');part(u-.014,y-.033,v+(mirror?.003:-.003),.036,.012,.002,'#2a2346');part(u+.026,y-.033,v+(mirror?.003:-.003),.014,.014,.002,['#e3394f','#2c9c8c','#e8892b'][h%3])}
-  const far=FAR.has(tag), sides=far?[true]:island?[false,true]:[false]
+  const far=FAR.has(tag), sides=far?[true]:island&&!NEAR.has(tag)?[false,true]:[false]
   // the lagoon gondola's figures stand at the front only, so its back boards run the whole length
   decks.forEach(y=>{for(const m of sides)for(const [a,b] of m&&tag==='S7/I'?[[.04,L-.04]]:spans(y))plank(y,a,b,m)})
   // faces that do not sit on a deck get their own short shelf
@@ -121,7 +122,7 @@ export function dress(run){
     const behind=deepest>1&&2*d+.035<=room&&shape!=='card'&&shape!=='garment'
     const stack=STACKS.has(shape)&&2*h+.008<=top(y)-y?2:1
     const hangs=(fam==='peg'||fam==='rail')&&HANGS.has(shape)&&d<.12
-    if(n>=3)pick.push({tag,bi,score:roll(tag+':'+bi+':spot')})
+    if(n>=3&&use.length)pick.push({tag,bi,score:roll(tag+':'+bi+':spot')})
     for(let i=0;i<n;i++){
       const u=left+i*(w+.015)+w/2
       for(const mirror of use){
@@ -324,7 +325,7 @@ function build(){
   const live=queue.filter(q=>!q.hit)
   alive(live)
   for(const q of queue)if(q.hit&&q.hit!=='empty'&&!q.ghost){fillStats.clipped++;const r=fillStats.byRun[q.run]??={};r[q.hit]=(r[q.hit]||0)+1}
-  shared=material();geo=Object.fromEntries([...[...SHAPES,'brick'].flatMap(s=>FIGURED.has(s)?[...Array(FIGS).keys(),...(s==='plush'?Object.values(PALS):[])].map(v=>s+'~'+v):[s]).map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
+  shared=material();geo=Object.fromEntries([...[...new Set([...SHAPES.filter(s=>!FIGURED.has(s)),'brick',...Object.keys(P).map(k=>form(k,P[k].shape)),...queue.filter(q=>FIGURED.has(q.shape)).map(q=>form(q.product,q.shape))])].map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
   for(const l of [...new Set(live.map(q=>q.level))])meshes[l]=batch(live.filter(q=>q.level===l),l)
   fillStats.light=buildLight(moveQuads)
   queue.length=0

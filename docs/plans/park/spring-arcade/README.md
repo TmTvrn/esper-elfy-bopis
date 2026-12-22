@@ -59,7 +59,7 @@ The [design guide](../theme-park-visual-design.md) leads. [Environment art and d
 - **Plan.** `plan.py` with `plan_front`, `plan_north`, `plan_loop`, `plan_attic`, `plan_crew` and `plan_out` write [layout.json](layout.json). [authored.json](authored.json) keeps the old drawing, and `park/relocate.mjs` carries every finished room from the old place to the new one.
 - **Little things.** `plan.py` places bins, seats, water, maps, clocks, lamps, extinguishers and defibrillators. `verify.py` fails when a guest would have to walk farther than the guide allows, or when something leaves less than 0.9 m to pass.
 - **Light.** `park/light.mjs` works out lamps, floors and soft shadow from what stands in the park. **More, Plain light** shows the artwork in its own colors for comparison.
-- **Speed.** `park/quick.mjs` skips what walls and floors hide. Every measured view stays under 2.5 million triangles and 1,200 draws. The front walk took 7.7 million before.
+- **Speed.** `park/quick.mjs` skips what walls and floors hide. The 17 measured views stay under 2.5 million triangles and 1,100 draws; without the skipping the way in would take 11 million. The heaviest pictures left are the tour's view from across the lake with 4.3 million, the spring at the full hour with 3.3 million and one spot on the walk to the Tumble Yard with 3.0 million.
 - **Checks.**
 
 ```sh

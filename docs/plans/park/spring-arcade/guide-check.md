@@ -1,11 +1,11 @@
 # Guide check
 
-Does the park follow the [design guide](../theme-park-visual-design.md)? State of 22 December 2026, 20:32 UTC, the commit after 9bc9a5f6; checked by a reviewer who built none of it.
+Does the park follow the [design guide](../theme-park-visual-design.md)? State of 22 December 2026, 21:11 UTC, commit 90f01a05, with the front page link changed since; checked by a reviewer who built none of it.
 
 |Part|Yes|Partly|No|
 |---|---|---|---|
-|Brief and sections 1 to 18|248|41|0|
-|Section 19, a draft|35|8|0|
+|Brief and sections 1 to 18|250|39|0|
+|Section 19, a draft|36|7|0|
 
 At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 stood at 206, 77 and 6. "Partly" also covers rules that can only be read, not seen. Rules that are met are grouped, with their number. Places are meters east and north of the front door, on the Station or outdoors unless a floor is named.
 
@@ -62,11 +62,11 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Freight: flying carrier, inspection, returns, tunnel and lift, filled shelf, empties out|7 yes|(−91, 70), (−57, 72)|
 |Orders: own base with cold shelves, numbered bays, room for late ones|3 yes|Drive up (−57, 13), bays (−74, 2 to 30)|
 |Hover carts: quicker way, parking at doors|yes|Violet line (9, 58); parking at doors and shows, such as (−23, 55)|
-|Map jumps only in design review|partly|"Jump there" is still the second button on every map|
+|Map jumps only in design review|yes|The front page opens the park with `?guest`, without them; the review link keeps them|
 |Readable maps at landings and forks|yes|55 boards; every place has its own name|
 |Maps show way out, care, seats, quiet rooms|yes|16 kinds of places with pictures|
 |Nursing, changing, cleaning|yes|Family room in the Pond (32, 5): changing bench, armchair, sink|
-|Bins and emergency gear in reach|partly|North end of the Loop (14, 88): 52 m to a defibrillator|
+|Bins and emergency gear in reach|yes|One cabinet for both, such as Loop (4, 79); distances in section 19|
 |Allergens labelled|yes|Burger board, Loop (−14, 8); ten food packs, Loop (−25, 17)|
 |Crew meals, water and games together|yes|Supper tables, table tennis and water, Loop (−69, 44) to (−60, 36)|
 |Noise away from the sleepers|yes|Closet of blankets between kitchen and pods, Loop (−51, 3); games 19 m away|
@@ -97,7 +97,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Eight pickup bays, four freight berths|partly|Eight-minute stops need all twelve places; two cases not played|
 |10 m of shelf per 100 square meters|partly|7.7 m|
 |Walk ten minutes as family, runner and stocker|partly|Calculated, not walked by people; table below|
-|Again with reduced motion and a closed passage|partly|The same; no sign about a closed way|
+|Again with reduced motion and a closed passage|partly|The same; a board at (−4, 48) names other lifts and stairs|
 |Rock sculpted for close looks|partly|Ridge path better; plain faces behind the dock (−77, 90)|
 |Stepped floor in the Grin|yes|(−30, 67)|
 |Backs of shelves and signs|yes|Skiff Works sign (33, 56); shelves have a second side|
@@ -108,7 +108,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |---|---|---|
 |Safe even where it is scary|yes|Grin: lit way out, bright way round|
 |Nothing contradicts the story|yes|No floor flickers; gray packs have their picture|
-|One story at a time, no equal detail everywhere|2 partly|Pantry Row, Loop (−22, 20), is still full from edge to edge|
+|One story at a time, no equal detail everywhere|2 partly|Pantry Row, Loop (−22, 20), stays loud from edge to edge|
 
 ## 2. Layout and controlled views
 
@@ -184,7 +184,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Rule|Met|Where|
 |---|---|---|
 |History, reasoned wear, never neglected, worn edges, rust, moss, odd repairs|7 yes|(−27, 21), (−36, 28)|
-|Detail at every distance|partly|Plain corners: Tumble Yard (38, 40), (23, 65), Loop (−40, 41)|
+|Detail at every distance|partly|Ink Arcade (23, 60): part of the wall behind the press is plain|
 |Dirt in corners|partly|Clear in Pipe Row and the Diggings; elsewhere too faint to see|
 |Sun-faded tops, damp feet|partly|Front of the store only|
 
@@ -254,14 +254,14 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Five rhythms of movement; lamps, mirrors, daylight, plain-light switch; extra worksheet lines|6 yes|All floors|
 |See one floor up and down from each landing|partly|Spring, yes; the outer stairs end in closed towers with signs|
 |Floors shown as a stack|yes|A strip beside every lift, such as (−20, 28)|
-|Shelves nine tenths full|partly|81 percent of the length; empty boards at (−31, 47) and Loop (−26, 18)|
+|Shelves nine tenths full|partly|83 percent of the length; free-standing 91, along the walls 79|
 |Three heights|partly|Free-standing shelves are 1.6 m, not 1.5|
 |Aisles never under 1.2 m|partly|Counter lane, Loop (−14, 1), 0.95 m; Understone (−2, 63) 1.05 m|
 |One thing to try, two heights, a place to wait|partly|Relay Works (−14, 76), Crawler Canyon (34, 82), Loop (−21, 35); not every room|
 |Bin within 12 m|partly|99 percent; a few corners up to 15 m, (−14, 52) 26 m|
 |Seat within 18 m|yes|One narrow end (−14, 52) has 24 m|
 |Extinguisher within 23 m|yes|Everywhere, the cooks included; 23.4 m at one window|
-|Defibrillator within 45 m|partly|North end of the Loop (14, 88): 52 m|
+|Defibrillator within 45 m|yes|Three guest floors and the Grin; farthest 42.5 m|
 |Walkers and lookers apart|partly|Bandstand and five places, such as Tide Court (−11, 17)|
 |A host in each land|yes|Such as Paper Lane, Attic (−9, 9)|
 |Staff doors speak to the crew|yes|Boards such as "You are going on stage in Canopy Market", Loop (−40, 18)|
@@ -269,16 +269,18 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 
 ## The walks
 
-Calculated on the drawn floor, with people in the way and lift waits from the busy hour. No real person has walked them yet.
+Calculated on the drawn floor, with people in the way and lift waits from the busy hour.
 
 |Who|Way and time|Narrowest|What goes wrong|
 |---|---|---|---|
-|Family with a stroller|505 m, 29 min 56 s|0.94 m; short cut at the care court 0.73 m|Detours of 4 to 12 m in five places|
-|Guest on wheels|505 m, 28 min 26 s|0.94 m, such as the food counter lane, Loop (−14, 1)|The same detours|
-|Pickup runner|Station and Loop 382 m, 9 min 23 s; order in the Attic 382 m, 8 min 18 s|0.94 m beside the carts (−45, 34)|The strip behind Stock control takes one cart at a time|
+|Family with a stroller|505 m, 29 min 55 s|0.94 m|Detours of 4 to 12 m in four places, such as (20, 13)|
+|Guest on wheels|505 m, 28 min 25 s|0.94 m, such as the food counter lane, Loop (−14, 1)|The same detours|
+|Pickup runner|Station and Loop 382 m, 9 min 23 s; order in the Attic 308 m, 7 min 12 s|0.94 m beside the carts (−45, 34)|The strip behind Stock control takes one cart at a time|
 |Stocker|155 m, 8 min 52 s|1.15 m|Nothing blocked|
-|Seed Court closed, motion off|Family 618 m, 34 min 14 s; wheels 618 m, 32 min 23 s; runner 435 m, 10 min 11 s|0.94 m|99 m from the west lifts to the Fossil Dig; no sign warns|
+|Seed Court closed, motion off|Family 620 m, 34 min 17 s; wheels 620 m, 32 min 26 s; runner 435 m, 10 min 11 s|0.94 m|100 m from the west lifts to the Fossil Dig|
 
-## Not checked
+## Left as it is, or not checked
 
-Sound is built, but nobody has listened to it yet. Motion was judged from the files and from still pictures. Nobody has compared shelves with their stand-ins from the aisle.
+Pantry Row stays loud. The Switchyard, the Ink Arcade and Game Night look alike in a tiny picture. No real person has walked the routes, and nobody has judged the sound by ear.
+
+Motion was judged from the files and from still pictures. Nobody has compared shelves with their stand-ins from the aisle.

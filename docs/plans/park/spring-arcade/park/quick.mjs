@@ -16,6 +16,9 @@ const CELL=6,TALL=3                // metres: things are grouped by where they s
 const OCCLUDER=.3                  // square metres: smaller faces hide too little to be worth painting
 const BROAD=2.5                    // square metres: walls, floors and lids this big are painted before anything smaller
 let BUDGET=9000,SMALLEST=12        // most faces painted in one frame; smallest worth painting, in texels twice over
+// Seen from well outside, walls are a few texels each and most were never painted, so what stood behind them was drawn.
+// Out there the depth picture is finer and takes many more, smaller faces. FAR is metres from the middle of the park.
+const FAR=100,WIDE_VIEW={W:512,H:288,budget:60000,smallest:2}
 let HIDE=1.5,SHOW=1.9              // pixels across on a 720-line screen, with a margin so nothing flickers
 const GLINT=.6                     // the same for lamps and other unlit colour, which read further off
 
@@ -429,13 +432,23 @@ function build(scene,moving,split){
  lap('pool')
  const under=ground(scene)??(()=>false)
  lap('ground')
- return {recs,blocks:[...blocks.values()],big,occluders,joins,pools,loose,under}
+ // the middle of everything built: half the things lie to either side of it on each axis
+ const middle=new T.Vector3()
+ for(let k=0;k<3;k++){const all=recs.map(r=>r.at[k]).sort((a,b)=>a-b);middle.setComponent(k,all[all.length>>1]??0)}
+ return {middle,recs,blocks:[...blocks.values()],big,occluders,joins,pools,loose,under}
 }
 
 // ---------------------------------------------------------------- per frame
 export function quick(scene,view={}){
  let index=null,stamp=0
- let depth=depthPicture()
+ let depth=depthPicture(),outer=null,away=false
+ const usual={}
+ const stand=far=>{
+   if(far===away)return
+   away=far;last.fill(0)
+   if(far){Object.assign(usual,{W,H,budget:BUDGET,smallest:SMALLEST,depth});({W,H,budget:BUDGET,smallest:SMALLEST}=WIDE_VIEW);depth=outer??=depthPicture()}
+   else({W,H,budget:BUDGET,smallest:SMALLEST,depth}=usual)
+ }
  const planes=new Float64Array(24),E=new Float64Array(16),frustum=new T.Frustum(),vp=new T.Matrix4(),eye=new T.Vector3()
  const holder=new T.Group(),reshaped=[],chosen=[]
  holder.name='quick';holder.userData.quick=true
@@ -627,6 +640,9 @@ export function quick(scene,view={}){
    const m=o.material,custom=Array.isArray(m)?m.some(q=>!ordinary(q,g)||q.isShaderMaterial):!ordinary(m,g)||m.isShaderMaterial
    BOX.copy(local).applyMatrix4(o.matrixWorld).expandByScalar(custom?.6:.05)
    const {min:a,max:b}=BOX,q=SPAN
+   const dx=Math.max(a.x-eye.x,0,eye.x-b.x),dy=Math.max(a.y-eye.y,0,eye.y-b.y),dz=Math.max(a.z-eye.z,0,eye.z-b.z)
+   const wide=(b.x-a.x)**2+(b.y-a.y)**2+(b.z-a.z)**2,px=HIDE*([].concat(m).some(q=>q.isMeshBasicMaterial)?GLINT/HIDE:1)
+   if(wide*focal*focal<px*px*(dx*dx+dy*dy+dz*dz))return true
    q[0]=a.x;q[1]=a.y;q[2]=a.z;q[3]=b.x;q[4]=b.y;q[5]=b.z
    return outside(q)||index.under(eye,a.x,a.y,a.z,b.x,b.y,b.z)||behind(q)
  }
@@ -692,6 +708,7 @@ export function quick(scene,view={}){
    frustum.planes.forEach((p,i)=>{planes[4*i]=p.normal.x;planes[4*i+1]=p.normal.y;planes[4*i+2]=p.normal.z;planes[4*i+3]=p.constant})
    eye.setFromMatrixPosition(camera.matrixWorld);near=camera.near
    focal=.5*720*camera.projectionMatrix.elements[5]
+   stand(eye.distanceTo(index.middle)>(away?FAR-5:FAR))
    seenShown.clear();watch()
    // standing still: the last answer holds as long as nothing was switched on or off
    let same=true
@@ -744,7 +761,7 @@ export function quick(scene,view={}){
  draw.picture=()=>({w:W,h:H,d:depth.levels[0].d})
  // the culling alone, without a render: for timing
  draw.probe=camera=>{if(!index)prepare();scene.updateMatrixWorld();const t=performance.now();try{cull(camera);apply()}finally{restore()};stats.ms=performance.now()-t;return stats}
- draw.tune=o=>{if(o.ground===false&&index){index.under=()=>false;last.fill(0)}W=o.W??W;H=o.H??H;BUDGET=o.budget??BUDGET;SMALLEST=o.smallest??SMALLEST;depth=depthPicture()}
+ draw.tune=o=>{stand(false);if(o.ground===false&&index){index.under=()=>false;last.fill(0)}W=o.W??W;H=o.H??H;BUDGET=o.budget??BUDGET;SMALLEST=o.smallest??SMALLEST;depth=depthPicture();outer=null;last.fill(0)}
  draw.reset=()=>{index=null}
  return draw
 }
