@@ -1,0 +1,13 @@
+coordination/art-room/scene-passes/03/08.png
+coordination/art-room/environment-pass/M06/artVehDirt.jpg
+docs/plans/park/spring-arcade/logos/dirt-angel.png
+
+artVehDirt, baseline 1227babd Station level 0, eye [20.5,1.7,76.5], aim [17.3,1,74], FOV 70. Rider and bike occupy the existing 2.58 m plinth at plan (17.3,74). Fixed two-pad mounts, rider holds bars with both hands and boots on pegs. First three images above were supplied to GPT Image. Other direct references below.
+coordination/art-room/environment-pass/M06/Set-03.jpg
+coordination/art-room/environment-pass/M06/screenshot.jpg
+coordination/art-room/environment-pass/M06/built.jpg
+coordination/art-room/environment-pass/M06/artVeyr.jpg
+coordination/art-room/environment-pass/M06/artPlazaTerrace.jpg
+coordination/art-room/scene-passes/03/09.png
+art-source/shelf-atlas/display-lab/studies/astra/studio/nb3/playsets/01-veyr-scout.png
+art-source/shelf-atlas/display-lab/studies/astra/production/series/toys/night-owl-veyr-scout.png

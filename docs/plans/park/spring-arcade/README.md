@@ -18,6 +18,8 @@ Save the raw HTML and open it locally. Start at Devoura, then visit Sluice and S
 
 [The mountain and arrivals](sheets/01-site.svg) · [Station](sheets/02-station.svg) · [Loop](sheets/03-loop.svg) · [Attic](sheets/04-attic.svg) · [Grin and Underway](sheets/05-service.svg) · [Four sections](sheets/06-cuts.svg)
 
+[Environment pass 01 · nine rebuilt displays and day/night comparisons](../../../../coordination/art-room/environment-pass/README.md)
+
 ## What changed after Claude’s review
 
 [Decision 15](https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7882233031) authorizes a final plan pass and a separate colour study. Three Astra specialists challenged shows, merchandising and operations. This package builds on [Claude’s five reports](../claude-floorplan-review/README.md) at b16ce621 and [Round 2](../astra-floorplan/README.md) at a7f16655. The [visual guide](../theme-park-visual-design.md) controls. Read the [area worksheets](../astra-floorplan/worksheets.md) with the replacements below. These decisions govern the study. Construction, mechanical safety and permanent asset release remain open.

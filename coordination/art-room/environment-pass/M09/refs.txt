@@ -1,0 +1,15 @@
+art-source/shelf-atlas/display-lab/studies/art-room-45/astra/a6-products-400-398-telekinesis-shopping-toy-r1.png
+coordination/art-room/scene-passes/05/08.png
+coordination/art-room/environment-pass/M09/artTuggle.jpg
+coordination/art-room/environment-pass/M09/original.jpg
+
+Context only, baseline 1227babd. artTuggle.jpg and artSkywayTable.jpg copied from the baseline captures, original.jpg from archived comparison set 05/screenshots/08.jpg.
+artTuggle level 2 [34.3,13.5,43.6] to [32.9,12.95,42] 62 deg. Center [33,42.12]. Axle local x +.092, y .918. Grip span about 1.31 m. A6 controls form, 05/08 controls pose. Generated sheet repeats some angles and shows a downward firing pose. Rear depth and fluting inferred, horizontal game pose retained. Confirm rear cap clearance and clasp sightline in viewer.
+artSkywayTable level 0 [29,1.65,41] to [28,1.6,46] 70 deg. Decks 1.15 x 1.60 m, at .60 and .85 m. Confirm hand position, tire contacts and both signals in viewer.
+coordination/art-room/scene-passes/07/09.png
+docs/plans/park/skyway.png
+archived comparison set Set-05.jpg
+archived comparison set Set-07.jpg
+archived comparison set 05/built/08.jpg
+archived comparison set 07/screenshots/09.jpg
+archived comparison set 07/built/09.jpg
