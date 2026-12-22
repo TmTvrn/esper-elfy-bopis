@@ -1,0 +1,642 @@
+{
+  "id": "M17",
+  "issue": "#152",
+  "name": "Amber Forge Hammered Door Scales",
+  "branch": "neon/surface-pass-02",
+  "scene_scope_note": "Isolated swatch kit & standalone Three.js jamb mock-up only. Claude owns #143 scene integration on art-art3.mjs; zero scene .mjs files modified.",
+  "source": {
+    "master_path": "art-source/environment/nb3/05-05.jpg",
+    "brief": "Amber Forge hammered oxblood iron door jamb cladding with overlapping forged scales and burnt copper edges",
+    "native_px": [
+      4096,
+      4096
+    ],
+    "attribution": "Local Astra NB3 4K master (read-only) -> Cloud Neon de-lighting, exact interior-graft seam heal, 16-bolt height exclusion, OpenGL +Y normal & calibrated linear roughness"
+  },
+  "scene_measurements_readonly": {
+    "reference_files": [
+      "docs/plans/park/spring-arcade/art-art3.mjs (understone(), lines 965-1652)",
+      "docs/plans/park/spring-arcade/art-cave.mjs (east exit jambs & soffit, lines 948-1145)",
+      "docs/plans/park/spring-arcade/viewer.mjs (artRiftwick camera & Day/Night lighting rigs)"
+    ],
+    "camera_artRiftwick": {
+      "level": "0",
+      "eye_plan_m": [
+        1.5,
+        1.7,
+        62.0
+      ],
+      "target_plan_m": [
+        0.2,
+        1.0,
+        58.2
+      ],
+      "fov_deg": 66,
+      "typical_viewing_distance_to_jamb_m": [
+        2.5,
+        4.4
+      ]
+    },
+    "understone_transform": {
+      "position_plan_m": [
+        1.35,
+        0.0,
+        57.6
+      ],
+      "rotation_y_rad": 3.141593,
+      "local_to_plan": "worldX = 1.35 - u, worldY = y, planZ = 57.6 + d"
+    },
+    "measured_jamb_and_pier_geometry_m": {
+      "foreground_pier_art3_lines_1562_1617": {
+        "shaft_footprint_m": [
+          0.72,
+          0.48
+        ],
+        "shaft_height_m": 3.26,
+        "lower_collar_band_box_m": [
+          0.76,
+          0.33,
+          0.34
+        ],
+        "upper_trim_band_box_m": [
+          0.7,
+          0.12,
+          0.3
+        ],
+        "rotated_plan_bounds_x": [
+          -0.92,
+          -0.45
+        ],
+        "rotated_plan_bounds_z": [
+          60.12,
+          60.88
+        ]
+      },
+      "east_exit_jambs_art_cave": {
+        "north_buttress_x_m": [
+          -1.22,
+          -0.64
+        ],
+        "north_buttress_z_m": [
+          60.12,
+          60.88
+        ],
+        "north_buttress_width_depth_height_m": [
+          0.58,
+          0.76,
+          2.82
+        ],
+        "south_jamb_x_m": [
+          -1.48,
+          -0.96
+        ],
+        "south_jamb_z_m": [
+          56.1,
+          56.9
+        ],
+        "south_jamb_width_depth_height_m": [
+          0.52,
+          0.8,
+          2.78
+        ],
+        "doorway_clear_width_m": 3.0,
+        "doorway_clear_headroom_m": 2.68
+      },
+      "amber_forge_hearth_art3_lines_1344_1352": {
+        "body_box_m": [
+          0.933,
+          0.573,
+          0.706
+        ],
+        "cap_box_m": [
+          1.027,
+          0.123,
+          0.874
+        ],
+        "right_edge_u_m": 2.913,
+        "right_edge_world_x_m": -1.563
+      },
+      "canonical_clad_jamb_target_m": {
+        "front_cheek_width_m": 0.6,
+        "reveal_return_depth_m": 0.3,
+        "clad_vertical_span_y_m": [
+          0.14,
+          2.68
+        ],
+        "clad_height_m": 2.54
+      }
+    },
+    "art3_vertex_color_palettes": {
+      "plum": [
+        "#251339",
+        "#55316b",
+        "#8750a8",
+        "#472961",
+        "#2e1e4d",
+        "#634591"
+      ],
+      "slate": [
+        "#20213e",
+        "#484b72",
+        "#8399b7",
+        "#495071",
+        "#2b2945",
+        "#242039"
+      ],
+      "copper": [
+        "#692633",
+        "#af4528",
+        "#ff9952",
+        "#ffe28d",
+        "#ce613c",
+        "#84362b"
+      ],
+      "gold": [
+        "#8a391f",
+        "#e7902e",
+        "#fff7ae",
+        "#ffd352",
+        "#cf7022",
+        "#8f3b25"
+      ],
+      "forge_base": [
+        "#27152b",
+        "#18132c",
+        "#8b5c6d",
+        "#7c4d6a",
+        "#4a344b"
+      ],
+      "forge_cap": [
+        "#33172c",
+        "#18132c",
+        "#ec9c68",
+        "#a45f5e",
+        "#785a72"
+      ]
+    },
+    "protected_emissive_edge_strip": {
+      "source_lines": "art-art3.mjs lines 1063-1065",
+      "outer_orange_bar": {
+        "color": "#fb6120",
+        "y_center_m": 0.09,
+        "height_m": 0.034,
+        "y_span_m": [
+          0.073,
+          0.107
+        ],
+        "depth_m": 0.014,
+        "d_center_m": 1.215
+      },
+      "inner_lemon_core": {
+        "color": "#fff2a0",
+        "y_center_m": 0.099,
+        "height_m": 0.014,
+        "y_span_m": [
+          0.092,
+          0.106
+        ],
+        "depth_m": 0.01,
+        "d_center_m": 1.224,
+        "proud_mm": 7.0
+      },
+      "jamb_cladding_clearance_spec": {
+        "min_vertical_clearance_above_strip_mm": 33.0,
+        "cladding_bottom_y_m": 0.14,
+        "min_lateral_clearance_from_reveal_ember_edge_mm": 18.0,
+        "note": "Start fitted scale courses cleanly at y = 0.14 m above the plinth cap (y = 0.125 m) and recess vertical doorway reveal ember strips by 18 mm so iron cladding never occludes or z-fights the emissive edge."
+      }
+    }
+  },
+  "uv_and_sampler_handoff_spec": {
+    "fitted_courses_architecture": {
+      "physical_repeat_m": [
+        0.6,
+        0.635
+      ],
+      "scales_per_tile": "4 half-staggered scale columns x 6 overlapping scale rows (2x2 major riveted bays)",
+      "individual_scale_size_cm": [
+        15.0,
+        10.6
+      ],
+      "front_cheek_uv": "U in [0.0, 1.0] across 0.60 m cheek (vertical riveted spines sit symmetrically at U=0.0, 0.5, 1.0 \u2014 zero clipped scales at corners!)",
+      "reveal_return_uv": "U in [0.0, 0.5] across 0.30 m reveal (terminates cleanly on riveted spines at both edges)",
+      "vertical_courses_uv": "V in [0.0, 4.0] across 2.54 m clad height (y = 0.14..2.68 m) \u2014 4 exact integer tiles = 8 major forged courses = 24 overlapping scale rows"
+    },
+    "sampler_contract": {
+      "flipY": true,
+      "row_0": "top (+V upward in UV space; overlapping forged scales point downward toward -V)",
+      "wrap": [
+        "RepeatWrapping",
+        "RepeatWrapping"
+      ],
+      "anisotropy_recommended": 4,
+      "normal_convention": "OpenGL tangent-space +Y (+R right / +U, +G up / +V, +B out / +Z), derived via periodic Scharr gradient and re-normalized after wrap-aware Lanczos downsampling",
+      "color_spaces": {
+        "base": "SRGBColorSpace",
+        "normal": "NoColorSpace",
+        "roughness": "NoColorSpace",
+        "height": "NoColorSpace (2K master archive only)"
+      },
+      "threejs_material_params": {
+        "type": "MeshStandardMaterial",
+        "normalScale": [
+          1.0,
+          1.0
+        ],
+        "roughness": 1.0,
+        "metalness": 0.24,
+        "note": "metalness=0.24 preserves forged metallic specular roll under Day sun & Amber Forge point lights without crushing diffuse under viewer.mjs HemisphereLight (no IBL envMap)."
+      }
+    }
+  },
+  "processing_recipe": {
+    "seam_healing": {
+      "finding": "Raw 05-05.jpg had an exact 1024 px interior period at 2K scale but clipped ~36 px at top/bottom outer border (raw 2K TB seam RMS = 0.0958).",
+      "method": "Exact dy=1024 / dx=1024 interior graft with cosine crossfade (y=[0..145] grafted from [1024..1169] faded 145..195; y=[2004..2048] from [980..1024] faded 1960..2004; narrow 20 px X cosine wrap).",
+      "raw_2k_seam_rms": {
+        "lr_rms": 0.034034,
+        "tb_rms": 0.095774
+      },
+      "healed_2k_seam_rms": {
+        "lr_rms": 0.023411,
+        "tb_rms": 0.017951
+      },
+      "delit_2k_seam_rms": {
+        "lr_rms": 0.011716,
+        "tb_rms": 0.011001
+      }
+    },
+    "delighting_and_shadow_flattening": {
+      "method": "Linear-light chromaticity separation (chroma = lin / Y) + material-aware normalized-convolution illumination division (separate iron & copper illumination baselines at sigma=140/48/20 px, eliminating copper-edge haloing) + per-material dynamic range flattening (iron k_hi=0.44/k_lo=0.54, copper k_hi=0.50/k_lo=0.60) with narrow physical crevice AO preservation and 1.24x linear calibration gain.",
+      "metrics_before": {
+        "mean_luma": 0.2299,
+        "std_luma": 0.10755,
+        "col_8band_spread": 0.04058,
+        "row_8band_spread": 0.02702,
+        "luma_p05_p50_p95": [
+          0.0845,
+          0.216,
+          0.4232
+        ],
+        "luma_p90_minus_p10": 0.24475,
+        "grad_rms": 0.00981
+      },
+      "metrics_after": {
+        "mean_luma": 0.24526,
+        "std_luma": 0.07056,
+        "col_8band_spread": 0.02299,
+        "row_8band_spread": 0.01342,
+        "luma_p05_p50_p95": [
+          0.1535,
+          0.235,
+          0.4031
+        ],
+        "luma_p90_minus_p10": 0.14051,
+        "grad_rms": 0.00684
+      },
+      "col_8band_spread_reduction_pct": 43.3,
+      "row_8band_spread_reduction_pct": 50.3,
+      "luma_p90_p10_compression_pct": 42.6,
+      "palette_preservation": {
+        "raw_iron_median": "#4e2f30",
+        "delit_iron_median": "#553435",
+        "raw_copper_median": "#b05f3c",
+        "delit_copper_median": "#b1603c",
+        "delit_mean_srgb": [
+          0.3615,
+          0.2155,
+          0.2031
+        ]
+      }
+    },
+    "bolt_head_height_exclusion": {
+      "method": "Peak + normalized cross-correlation template detection locating all 16 bolts (4 gold boss bolts r_core=48/r_outer=64 px + 4 mid-spine steel rivets r=42/56 px + 8 shoulder steel rivets r=36/50 px on 2K grid). Height inside bolt footprints replaced via multi-scale normalized-convolution harmonic plate interpolation strictly from non-bolt surround.",
+      "bolts_masked_count": 16,
+      "bolt_excluded_area_pct": 2.78,
+      "bolt_core_normal_xy_tilt_rms_before": 0.13025,
+      "bolt_core_normal_xy_tilt_rms_after": 0.01099,
+      "bolt_spike_reduction_pct": 91.6,
+      "bolt_core_nz_min_before_after": [
+        0.8427,
+        0.9995
+      ],
+      "scale_field_normal_xy_tilt_rms": 0.14731
+    },
+    "height_normal_roughness_stats": {
+      "segmentation_pct": {
+        "burnt_copper_rims": 9.72,
+        "recessed_overlap_crevices": 4.63,
+        "excluded_bolts": 2.78
+      },
+      "height_p10_p50_p90": [
+        0.4253,
+        0.5042,
+        0.5922
+      ],
+      "normal_gl_nz_min_mean": [
+        0.7698,
+        0.989
+      ],
+      "roughness": {
+        "mean": 0.6282,
+        "iron_p10_p50_p90": [
+          0.6227,
+          0.63,
+          0.672
+        ],
+        "copper_p10_p50_p90": [
+          0.3782,
+          0.4158,
+          0.4712
+        ],
+        "crevice_p50": 0.8547,
+        "bolt_p50": 0.593
+      }
+    }
+  },
+  "files": {
+    "masters_2k": {
+      "albedo_2k": {
+        "path": "art-source/materials/neon/m17/m17-scales-albedo-2k.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 5395463
+      },
+      "height_2k": {
+        "path": "art-source/materials/neon/m17/m17-scales-height-2k.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 715028
+      },
+      "normal_gl_2k": {
+        "path": "art-source/materials/neon/m17/m17-scales-normal-gl-2k.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 2199548
+      },
+      "roughness_2k": {
+        "path": "art-source/materials/neon/m17/m17-scales-roughness-2k.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 763949
+      },
+      "bolt_mask_2k": {
+        "path": "art-source/materials/neon/m17/m17-scales-bolt-mask-2k.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 28617
+      }
+    },
+    "runtime_candidates": {
+      "rt_256": {
+        "px": [
+          256,
+          256
+        ],
+        "total_disk_bytes": 49908,
+        "gpu_rgba8_mip_per_map_kib": 341.33,
+        "gpu_rgba8_mip_3maps_kib": 1023.99,
+        "normal_webp_quant_rms": 0.024171,
+        "files": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m17/m17-scales-base-256.webp",
+            "px": [
+              256,
+              256
+            ],
+            "bytes": 16788,
+            "gpu_rgba_mip_kib": 341.33
+          },
+          "normal_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m17/m17-scales-normal-256.webp",
+            "px": [
+              256,
+              256
+            ],
+            "bytes": 22088,
+            "gpu_rgba_mip_kib": 341.33
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m17/m17-scales-roughness-256.webp",
+            "px": [
+              256,
+              256
+            ],
+            "bytes": 11032,
+            "gpu_rgba_mip_kib": 341.33
+          }
+        },
+        "seam_rms_mips": {
+          "base": {
+            "256x256": {
+              "lr_rms": 0.029575,
+              "tb_rms": 0.027876
+            },
+            "128x128": {
+              "lr_rms": 0.031076,
+              "tb_rms": 0.019993
+            },
+            "64x64": {
+              "lr_rms": 0.029842,
+              "tb_rms": 0.031921
+            }
+          },
+          "normal": {
+            "256x256": {
+              "lr_rms": 0.017353,
+              "tb_rms": 0.009238
+            },
+            "128x128": {
+              "lr_rms": 0.015931,
+              "tb_rms": 0.007271
+            },
+            "64x64": {
+              "lr_rms": 0.012311,
+              "tb_rms": 0.007866
+            }
+          },
+          "roughness": {
+            "256x256": {
+              "lr_rms": 0.022044,
+              "tb_rms": 0.017791
+            },
+            "128x128": {
+              "lr_rms": 0.028078,
+              "tb_rms": 0.01148
+            },
+            "64x64": {
+              "lr_rms": 0.028465,
+              "tb_rms": 0.028359
+            }
+          }
+        }
+      },
+      "rt_512": {
+        "px": [
+          512,
+          512
+        ],
+        "total_disk_bytes": 121318,
+        "gpu_rgba8_mip_per_map_kib": 1365.33,
+        "gpu_rgba8_mip_3maps_kib": 4095.99,
+        "normal_webp_quant_rms": 0.014551,
+        "files": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m17/m17-scales-base-512.webp",
+            "px": [
+              512,
+              512
+            ],
+            "bytes": 44954,
+            "gpu_rgba_mip_kib": 1365.33
+          },
+          "normal_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m17/m17-scales-normal-512.webp",
+            "px": [
+              512,
+              512
+            ],
+            "bytes": 55210,
+            "gpu_rgba_mip_kib": 1365.33
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m17/m17-scales-roughness-512.webp",
+            "px": [
+              512,
+              512
+            ],
+            "bytes": 21154,
+            "gpu_rgba_mip_kib": 1365.33
+          }
+        },
+        "seam_rms_mips": {
+          "base": {
+            "512x512": {
+              "lr_rms": 0.023096,
+              "tb_rms": 0.025681
+            },
+            "256x256": {
+              "lr_rms": 0.025462,
+              "tb_rms": 0.023619
+            },
+            "128x128": {
+              "lr_rms": 0.029903,
+              "tb_rms": 0.018056
+            },
+            "64x64": {
+              "lr_rms": 0.030313,
+              "tb_rms": 0.031083
+            }
+          },
+          "normal": {
+            "512x512": {
+              "lr_rms": 0.017327,
+              "tb_rms": 0.009493
+            },
+            "256x256": {
+              "lr_rms": 0.017173,
+              "tb_rms": 0.008525
+            },
+            "128x128": {
+              "lr_rms": 0.016567,
+              "tb_rms": 0.007381
+            },
+            "64x64": {
+              "lr_rms": 0.012205,
+              "tb_rms": 0.008422
+            }
+          },
+          "roughness": {
+            "512x512": {
+              "lr_rms": 0.013385,
+              "tb_rms": 0.016143
+            },
+            "256x256": {
+              "lr_rms": 0.01913,
+              "tb_rms": 0.015725
+            },
+            "128x128": {
+              "lr_rms": 0.026425,
+              "tb_rms": 0.011428
+            },
+            "64x64": {
+              "lr_rms": 0.028241,
+              "tb_rms": 0.028134
+            }
+          }
+        }
+      }
+    },
+    "proof_boards": {
+      "kit_proof": {
+        "path": "art-source/materials/neon/m17/m17_kit_proof.jpg",
+        "bytes": 402866
+      },
+      "mockup_ab": {
+        "path": "art-source/materials/neon/m17/m17_mockup_ab.jpg",
+        "bytes": 375608
+      }
+    }
+  },
+  "webgl_mockup_validation": {
+    "harness": "Standalone Three.js WebGL headless Chrome (SwiftShader) matching viewer.mjs Day (#ffe6bc 1.78 / #f3f7ff-#d09599 1.93) & Night (#9fe6d2 0.42 / #5470ae-#1c1530 0.36) + warm Amber Forge hearth glow (#ff8424), anisotropy=4, mipmaps=true",
+    "webgl_errors": 0,
+    "raking_normal_gl_check": {
+      "top_vs_bot_rms_diff": 0.07957,
+      "top_vs_bot_max_abs": 0.7294,
+      "top_mean_luma": 0.1595,
+      "bot_mean_luma": 0.16,
+      "positive_y_verified": true
+    },
+    "rms_256_vs_512": {
+      "standing_day": 0.00207,
+      "cart_day": 0.00302,
+      "standing_night": 0.00173,
+      "grazing_closeup": 0.00766
+    },
+    "emissive_edge_peak_red": {
+      "cart_vertex": 1.0,
+      "cart_256": 1.0,
+      "cart_512": 1.0,
+      "night_512": 1.0
+    },
+    "frame_timing_30f_ms": {
+      "std_day_vertex": {
+        "avg_ms": 1.39,
+        "p50_ms": 0.9,
+        "p95_ms": 3.9,
+        "calls": 35,
+        "triangles": 400
+      },
+      "std_day_256": {
+        "avg_ms": 0.53,
+        "p50_ms": 0.2,
+        "p95_ms": 2.7,
+        "calls": 19,
+        "triangles": 208
+      },
+      "std_day_512": {
+        "avg_ms": 0.33,
+        "p50_ms": 0.2,
+        "p95_ms": 0.9,
+        "calls": 19,
+        "triangles": 208
+      }
+    }
+  },
+  "recommendation": {
+    "recommended_option": "256_fitted_courses",
+    "optional_hero_upgrade": "512_fitted_courses",
+    "rationale": "Compared against vertex-only iron, fitted hammered scale courses dramatically elevate Amber Forge doorway craft while preserving clear emissive edge contrast (+33 mm vertical / +18 mm lateral clearance) and zero bolt grazing spikes (bolt normal XY tilt reduced 91.6%, nz_min=0.9995). At real park camera distances (artRiftwick Standing 1.62 m / 3.2 m distance & Cart 1.03 m / 2.5 m distance), 256 vs 512 WebP pixel RMS is only 0.0021 (Day Standing), 0.0030 (Day Cart), and 0.0017 (Night) \u2014 visually identical while cutting disk size 2.43x (49.9 KB vs 121.3 KB) and GPU RGBA8+Mip VRAM 4.0x (1024 KiB vs 4096 KiB). Ship 256 Fitted Courses as the park runtime default, retaining 512 Fitted Courses in docs/plans/park/spring-arcade/materials/m17/ for any future <1.5 m close-up inspection camera."
+  }
+}
