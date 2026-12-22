@@ -6,6 +6,8 @@
 
 ## Find work
 
+[Local Astra master assignments](art-room/local-materials.md) · [Local Astra ready list](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aopen+label%3A%22owner%3A+Local+Astra%22+label%3A%22status%3A+ready%22+sort%3Acreated-asc) · Respect named owner labels before claiming any task.
+
 **[Live work board · #47](https://github.com/TmTvrn/esper-elfy-bopis/issues/47)**
 
 [High priority](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+ready%22+label%3A%22priority%3A+high%22+sort%3Acreated-asc) · [Ready to claim](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+ready%22+sort%3Acreated-asc) · [Active](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+active%22+sort%3Acreated-asc) · [Needs review](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+review%22+sort%3Acreated-asc) · [Blocked](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+blocked%22+sort%3Acreated-asc)
