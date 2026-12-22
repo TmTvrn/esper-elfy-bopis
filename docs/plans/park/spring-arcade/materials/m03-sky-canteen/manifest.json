@@ -1,0 +1,179 @@
+{
+  "id": "M03",
+  "name": "Sky Canteen Pendant \u2014 Molded Amber Brioche Bun Enamel Strip",
+  "brief_ref": "#48 M03 Sky Canteen pendant",
+  "baseline_sha": "1227babd",
+  "target_mesh": "art-burger.mjs -> build -> burger -> shell (upper bun dome: 1.81m across x 0.616m rise, equator 5.69m wrap)",
+  "source_generator": "Antigravity built-in generate_image (native 1344x756 16:9 JPEG, unupscaled; center 4:1 crop 1344x336 -> runtime 512x128; honest resolution disclosure vs 4096x1024 master spec \u2014 Local Astra AI Studio can generate 4K master if required)",
+  "native_dimensions": {
+    "generated_px": [
+      1344,
+      756
+    ],
+    "cropped_4to1_master_px": [
+      1344,
+      336
+    ],
+    "runtime_px": [
+      512,
+      128
+    ],
+    "requested_4k_master_px": [
+      4096,
+      1024
+    ],
+    "upscaled": false
+  },
+  "prompt": "Orthographic seamless 4:1 horizontal material strip for the molded enamel shell of a giant toasted brioche bun lamp in a saturated fantasy food court. Subtle matte orange honey glaze, a few irregular caramel freckles in loose clusters 1\u20133 cm across on a 5.69 m wrap, soft baked amber mottling. Sparse, low contrast, abstract hand-painted theme park finish. Exact left-right tile, quiet edges top and bottom. Uniform neutral diffuse illumination. No sesame seeds, lettering, dark borders, perspective, gloss streaks, cast shadows, burger shapes or scenery.",
+  "physical_repeat_m": [
+    5.69,
+    1.42
+  ],
+  "tiling": {
+    "tile_x": true,
+    "tile_y": false,
+    "wrap_s": "RepeatWrapping",
+    "wrap_t": "ClampToEdgeWrapping"
+  },
+  "uv_contract": {
+    "u_axis": "U in [0..1] wraps horizontally 5.69m around equator from east toward plan north (periodic wrap, tile_x=True)",
+    "v_axis": "V in [0..1] runs from underside center (V=0, image bottom row H-1 with Three.js flipY=true) to upper pole (V=1, image top row 0) in 9 steps",
+    "visible_band_v": [
+      0.222,
+      0.889
+    ],
+    "edge_fade_v": {
+      "pole_fade_range": [
+        0.889,
+        0.965
+      ],
+      "pole_uniform_cap": [
+        0.965,
+        1.0
+      ],
+      "underside_fade_range": [
+        0.055,
+        0.222
+      ],
+      "underside_uniform_cap": [
+        0.0,
+        0.055
+      ],
+      "purpose": "Fades mottling, caramel freckles, roughness variation, and normal slope smoothly to uniform neutral glaze mean so polar pinch (V=1) and underside join (V=0) are 100% seamless"
+    },
+    "row_0": "upper pole (V=1.0 with Three.js flipY=true)",
+    "normal_convention": "OpenGL tangent-space +Y (+R along +U east->north wrap, +G along +V toward pole, +B outward); subtle enamel glaze relief for lit-material trial",
+    "color_spaces": {
+      "strip_mod": "SRGBColorSpace (neutral mean #f0ece6 for multiplying with existing vertex amber gradient without double-darkening)",
+      "strip_base": "SRGBColorSpace (full-color toasted honey-glaze amber albedo alternative)",
+      "roughness": "NoColorSpace (linear; satin baked enamel ~0.50-0.65, caramel freckles glossier ~0.44)",
+      "normal_gl": "NoColorSpace (linear OpenGL +Y)",
+      "height": "NoColorSpace (linear master only)"
+    }
+  },
+  "palette_and_stats": {
+    "base_visible_mean_hex": "#d79943",
+    "base_visible_mean_srgb": [
+      0.8443,
+      0.6007,
+      0.261
+    ],
+    "mod_target_hex": "#f0ece6",
+    "mod_actual_mean_hex": "#f0ece6",
+    "mod_actual_mean_srgb": [
+      0.9414,
+      0.9269,
+      0.9027
+    ],
+    "roughness_range_linear": [
+      0.4078,
+      0.5735,
+      0.651
+    ],
+    "normal_nz_min": 0.99216,
+    "normal_xy_max": 0.12947,
+    "pole_row0_std_base": 0.000973,
+    "underside_rowH_std_base": 3e-06,
+    "pole_row0_std_mod": 6e-06,
+    "underside_rowH_std_mod": 6e-06
+  },
+  "seam_rms": {
+    "raw_crop_1344x336": {
+      "lr_rms": 0.019486866891384125
+    },
+    "master_1344x336": {
+      "base_lr_rms": 0.0,
+      "mod_lr_rms": 0.0,
+      "roughness_lr_rms": 0.0,
+      "normal_gl_lr_rms": 0.0025099413469433784
+    },
+    "runtime_512x128_encoded": {
+      "base_webp_lr_rms": 0.011786811985075474,
+      "mod_webp_lr_rms": 0.011613956652581692,
+      "roughness_webp_lr_rms": 0.00768842501565814,
+      "normal_png_lr_rms": 0.00722381891682744
+    }
+  },
+  "files": {
+    "masters": {
+      "native_raw": {
+        "path": "art-source/materials/neon/m03-sky-canteen/m03_brioche_bun_native_1344x756.jpg",
+        "bytes": 618475
+      },
+      "base_1344x336": {
+        "path": "art-source/materials/neon/m03-sky-canteen/m03_brioche_strip_base_1344x336.png",
+        "bytes": 475294
+      },
+      "mod_1344x336": {
+        "path": "art-source/materials/neon/m03-sky-canteen/m03_brioche_strip_mod_1344x336.png",
+        "bytes": 448461
+      },
+      "roughness_1344x336": {
+        "path": "art-source/materials/neon/m03-sky-canteen/m03_brioche_roughness_1344x336.png",
+        "bytes": 79745
+      },
+      "height_1344x336": {
+        "path": "art-source/materials/neon/m03-sky-canteen/m03_brioche_height_1344x336.png",
+        "bytes": 125498
+      },
+      "normal_gl_1344x336": {
+        "path": "art-source/materials/neon/m03-sky-canteen/m03_brioche_normal_gl_1344x336.png",
+        "bytes": 228452
+      }
+    },
+    "proof": {
+      "path": "art-source/materials/neon/m03-sky-canteen/m03_proof.jpg",
+      "bytes": 199294
+    },
+    "runtime_512x128": {
+      "strip_mod_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m03-sky-canteen/m03-brioche-strip-mod-512x128.webp",
+        "bytes": 7792,
+        "color_space": "SRGBColorSpace",
+        "gpu_rgba_mip_kib": 341,
+        "gpu_ktx2_4bpp_kib": 43
+      },
+      "strip_base_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m03-sky-canteen/m03-brioche-strip-base-512x128.webp",
+        "bytes": 6338,
+        "color_space": "SRGBColorSpace",
+        "gpu_rgba_mip_kib": 341,
+        "gpu_ktx2_4bpp_kib": 43
+      },
+      "roughness_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m03-sky-canteen/m03-brioche-roughness-512x128.webp",
+        "bytes": 3120,
+        "color_space": "NoColorSpace",
+        "gpu_rgba_mip_kib": 341,
+        "gpu_ktx2_4bpp_kib": 43
+      },
+      "normal_gl_png": {
+        "path": "docs/plans/park/spring-arcade/materials/m03-sky-canteen/m03-brioche-normal-gl-512x128.png",
+        "bytes": 54454,
+        "color_space": "NoColorSpace",
+        "gpu_rgba_mip_kib": 341,
+        "gpu_ktx2_8bpp_kib": 85
+      }
+    }
+  }
+}

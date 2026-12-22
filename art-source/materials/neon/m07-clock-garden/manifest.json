@@ -1,0 +1,265 @@
+{
+  "id": "M07",
+  "name": "Clock Garden Rose Terrazzo & Brass Lip Wear Strip",
+  "brief_ref": "#48 M07 \u00b7 Clock Garden \u00b7 polished rose terrazzo \u00b7 artClock",
+  "baseline_sha": "1227babd",
+  "surfaces": {
+    "rose_terrazzo": {
+      "target_mesh": "art-clock.mjs build() floor quads (16x22 grid, sx=9.09/16=0.568125m, sz=12.602/22=0.572818m)",
+      "source_generator": "Antigravity built-in generate_image (native 1024x1024 RGB JPEG, unupscaled; honest resolution disclosure)",
+      "native_dimensions_px": [
+        1024,
+        1024
+      ],
+      "prompt": "Make a seamless orthographic diffuse tile of rose terrazzo flooring for an enchanted offworld clockmaker\u2019s gallery, full bleed. Warm dusty salmon #d17969 with subdued coral clouds, tiny translucent peach and plum chips, sparse faint cream mineral flecks. Quiet polished stone planes, very fine worn patches from cart wheels. Match opposite edges. Flat color only. No reflections, lights, shadows, grout, borders, gears, lettering, logos, props or perspective.",
+      "physical_repeat_m": [
+        2.2725,
+        2.2913
+      ],
+      "tile_pitches_per_repeat": [
+        4,
+        4
+      ],
+      "uv_contract": {
+        "u_axis": "east (+X), U = (planX - (-35.293)) / 2.2725 (or worldX / 2.2725)",
+        "v_axis": "north (plan +Z = Three.js -Z), V = (planZ - 39.201) / 2.2913 (or -threeZ / 2.2913)",
+        "row_0": "north (+V = north with Three.js flipY=true)",
+        "wrap_mode": {
+          "wrapS": "RepeatWrapping",
+          "wrapT": "RepeatWrapping"
+        },
+        "vertex_colors": "Keep baked k * light(x, z) vertex light gradients from art-clock.mjs; replace #d17969 pigment tint with neutral #ffffff (and subtle neutral warm #fff8f5 on (i+j)%3===1 tiles if keeping subtle tile cadence).",
+        "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G north / +V, +B up / +Z), subtle strength 0.7 for sleek honed terrazzo",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "roughness": "NoColorSpace (linear)",
+          "normal": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "palette": {
+        "target_center": "#d17969",
+        "binder_median": "#d17a6a",
+        "overall_mean": "#d07a6a",
+        "overall_median": "#d17a6a",
+        "peach_chip_median": "#e39380",
+        "plum_chip_median": "#b45c52",
+        "cream_fleck_median": "#eca28e",
+        "mean_srgb": [
+          0.8145,
+          0.4789,
+          0.4172
+        ],
+        "calibration_channel_gammas": [
+          0.9115,
+          1.1859,
+          1.1642
+        ]
+      },
+      "roughness_calibration": {
+        "roughness_overall_mean": 0.3946595195044892,
+        "roughness_overall_p05_p50_p95": [
+          0.29770792108603433,
+          0.3924519783025591,
+          0.5167651150071461
+        ],
+        "roughness_binder_median": 0.39954317271665474,
+        "roughness_peach_cream_chip_median": 0.29319100595413844,
+        "roughness_plum_chip_median": 0.31394560029681123,
+        "roughness_worn_patch_median": 0.5836964417511687,
+        "roughness_worn_patch_p90": 0.6312430603483978,
+        "worn_patch_area_frac": 0.08638763427734375,
+        "normal_xy_mean_dev": 0.00852033941433707,
+        "normal_xy_p99_dev": 0.02982197139545252
+      },
+      "seam_rms": {
+        "raw_1024": {
+          "lr_rms": 0.06691662967205048,
+          "tb_rms": 0.06625272333621979
+        },
+        "healed_1024": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "runtime_base_512": {
+          "lr_rms": 0.028941813856363297,
+          "tb_rms": 0.0328323170542717
+        },
+        "runtime_roughness_256": {
+          "lr_rms": 0.02658042684197426,
+          "tb_rms": 0.02356257662177086
+        },
+        "runtime_normal_256": {
+          "lr_rms": 0.006514981854707003,
+          "tb_rms": 0.005780576728284359
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_rose_terrazzo_native_1024.jpg",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 1046991
+          },
+          "base_1024": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_rose_terrazzo_base_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 1997953
+          },
+          "roughness_1024": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_rose_terrazzo_roughness_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 427235
+          },
+          "height_1024": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_rose_terrazzo_height_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 477803
+          },
+          "normal_gl_1024": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_rose_terrazzo_normal_gl_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 505758
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m07-clock-garden/m07-rose-terrazzo-base-512.webp",
+            "dimensions_px": [
+              512,
+              512
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 95820
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m07-clock-garden/m07-rose-terrazzo-roughness-256.webp",
+            "dimensions_px": [
+              256,
+              256
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 16766
+          },
+          "normal_gl_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m07-clock-garden/m07-rose-terrazzo-normal-gl-256.png",
+            "dimensions_px": [
+              256,
+              256
+            ],
+            "color_space": "NoColorSpace",
+            "normal_convention": "OpenGL +Y",
+            "strength": 0.7,
+            "bytes": 64678
+          }
+        }
+      }
+    },
+    "brass_lip_wear_strip": {
+      "target_mesh": "art-clock.mjs optional antique brushed brass trim rails / lips",
+      "source_generator": "Antigravity built-in generate_image (native 1344x756 RGB JPEG, 16:9, unupscaled; clean vertical crop resampled to 8:1 strip)",
+      "native_dimensions_px": [
+        1344,
+        756
+      ],
+      "uv_contract": {
+        "u_axis": "along rail length (seamless periodic horizontal tile)",
+        "v_axis": "upward across rail height (clamped Y edges; tarnished bronze at V=0 and V=1, burnished pale-gold center at V=0.5)",
+        "wrap_mode": {
+          "wrapS": "RepeatWrapping",
+          "wrapT": "ClampToEdgeWrapping"
+        },
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "roughness": "NoColorSpace (linear)"
+        }
+      },
+      "calibration_and_seams": {
+        "native_wh": [
+          1344,
+          756
+        ],
+        "crop_wh": [
+          1344,
+          736
+        ],
+        "raw_lr_rms": 0.02330799028277397,
+        "master_1024x128_lr_rms": 0.0,
+        "runtime_512x64_lr_rms": 0.004474857356399298,
+        "center_burnished_hex": "#e7d3a2",
+        "mid_gold_hex": "#baa16a",
+        "edge_bronze_hex": "#8c7042",
+        "roughness_center_median": 0.239215686917305,
+        "roughness_mid_median": 0.38823530077934265,
+        "roughness_edge_median": 0.5529412031173706
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_brass_lip_native_1344x756.jpg",
+            "dimensions_px": [
+              1344,
+              756
+            ],
+            "bytes": 615296
+          },
+          "base_1024x128": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_brass_lip_base_1024x128.png",
+            "dimensions_px": [
+              1024,
+              128
+            ],
+            "bytes": 135921
+          },
+          "roughness_1024x128": {
+            "path": "art-source/materials/neon/m07-clock-garden/m07_brass_lip_roughness_1024x128.png",
+            "dimensions_px": [
+              1024,
+              128
+            ],
+            "bytes": 52081
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m07-clock-garden/m07-brass-lip-base-512x64.webp",
+            "dimensions_px": [
+              512,
+              64
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 2036
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m07-clock-garden/m07-brass-lip-roughness-512x64.webp",
+            "dimensions_px": [
+              512,
+              64
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 2408
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "master_path": "art-source/materials/neon/m07-clock-garden/m07_proof.jpg",
+    "bytes": 375499
+  }
+}

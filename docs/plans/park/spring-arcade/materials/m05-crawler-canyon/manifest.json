@@ -1,0 +1,307 @@
+{
+  "id": "M05",
+  "issue": "#48",
+  "name": "Crawler Canyon",
+  "set": "Set 02/03",
+  "scene_target": "artVehCanyon / art-vehicles.mjs / radbug(g)",
+  "baseline_sha": "1227babd",
+  "surfaces": {
+    "canyon_basalt": {
+      "priority": "primary",
+      "description": "Carved offworld canyon basalt outcrop for exposed stepped terrace (2.30 x 0.28 x 1.57 m, local yaw -0.95 rad) and companion crags",
+      "source_generator": "Antigravity built-in generate_image (native 1024x1024 JPEG, unupscaled; honest resolution disclosure)",
+      "native_dimensions_px": [
+        1024,
+        1024
+      ],
+      "prompt": "Seamless square orthographic texture of a single carved offworld canyon basalt outcrop 1.2 metres wide, broad mauve plum planes, muted iron rust seams and sparse lavender chips, long quiet near-horizontal striation, stylized hand-painted toy park geology. Match all opposite edges. Neutral diffuse color only, no lighting, cast shadows, perspective, labels, logos, props or pavement joints.",
+      "physical_repeat_m": [
+        1.2,
+        1.2
+      ],
+      "wrapping": {
+        "wrapS": "RepeatWrapping",
+        "wrapT": "RepeatWrapping"
+      },
+      "constant_roughness": 0.83,
+      "metalness": 0.0,
+      "normal_strength": 1.8,
+      "normal_scale_recommended": [
+        0.85,
+        0.85
+      ],
+      "uv_contract": {
+        "target_mesh": "radbug(g) exposed basalt terrace (2.30 x 0.28 x 1.57 m), local yaw -0.95 rad",
+        "repeat_m": [
+          1.2,
+          1.2
+        ],
+        "side_long_faces": "U = localX / 1.2, V = localY / 1.2 (V up, long quiet near-horizontal striation)",
+        "side_end_faces": "U = localZ / 1.2, V = localY / 1.2 (V up)",
+        "top_face": "U = localX / 1.2, V = localZ / 1.2",
+        "row_0": "+V top (Three.js flipY=true)",
+        "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G up / +V, +B out / +Z)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "normal": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "height_notes": {
+        "striation": "Anisotropic periodic horizontal filtering preserves long quiet near-horizontal strata",
+        "recessed_features": "Muted iron rust seams and dark crevices recessed gently; painted edge-rim highlights clamped to prevent double-bevel artifacts",
+        "lavender_chip_protection": "118 compact sparse lavender chips detected (0.35% area), explicitly excluded from crevice recess and kept gently flush/positive (mean height 0.863, min 0.574 vs plane median 0.822, crevice mean 0.373)"
+      },
+      "palette": {
+        "mauve_plane_median": "#6e565b",
+        "mauve_plane_p85": "#755b61",
+        "mauve_plane_p15": "#685056",
+        "iron_rust_seam_median": "#62403a",
+        "crevice_dark_median": "#553d3f",
+        "lavender_chip_median": "#846b76",
+        "mean_srgb": [
+          0.4238,
+          0.3284,
+          0.3509
+        ]
+      },
+      "normal_gl_512_stats": {
+        "mean_rgb": [
+          0.4999,
+          0.4999,
+          0.9999
+        ],
+        "min_nz": 0.9739,
+        "mean_len": 1.0
+      },
+      "seam_rms": {
+        "raw_1024": {
+          "lr_rms": 0.011535675264894962,
+          "tb_rms": 0.014926182106137276
+        },
+        "healed_base_1024": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "height_1024": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "normal_gl_1024": {
+          "lr_rms": 0.00019225625146646053,
+          "tb_rms": 0.0021218648180365562
+        },
+        "runtime_base_512": {
+          "lr_rms": 0.003935585264116526,
+          "tb_rms": 0.007697535213083029
+        },
+        "runtime_normal_gl_512": {
+          "lr_rms": 0.0008888646261766553,
+          "tb_rms": 0.0040745181031525135
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_canyon_basalt_native_1024.jpg",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 497434
+          },
+          "base_1024": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_canyon_basalt_base_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 998518
+          },
+          "height_1024": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_canyon_basalt_height_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 136994
+          },
+          "normal_gl_1024": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_canyon_basalt_normal_gl_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 157083
+          }
+        },
+        "runtime_512": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m05-crawler-canyon/m05-canyon-basalt-base-512.webp",
+            "dimensions_px": [
+              512,
+              512
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 17282,
+            "gpu_rgba_mip_kib": 1365,
+            "gpu_ktx2_4bpp_kib": 171
+          },
+          "normal_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m05-crawler-canyon/m05-canyon-basalt-normal-gl-512.webp",
+            "dimensions_px": [
+              512,
+              512
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 7444
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m05-crawler-canyon/m05-canyon-basalt-normal-gl-512.png",
+            "dimensions_px": [
+              512,
+              512
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 69230,
+            "gpu_rgba_mip_kib": 1365,
+            "gpu_ktx2_8bpp_kib": 341
+          }
+        }
+      }
+    },
+    "tread_trim": {
+      "priority": "optional",
+      "description": "Scuffed safety-orange painted rubber/steel climb-on tread-edge trim with subtle dark-plum canyon dust scuffs and fine non-slip ribs (zero text/logos)",
+      "source_generator": "Antigravity built-in generate_image (native 1344x756 JPEG, unupscaled; clean rail-to-rail band cropped at y=[484:756] -> 1344x272)",
+      "native_dimensions_px": [
+        1344,
+        756
+      ],
+      "crop_box_xyxy": [
+        0,
+        484,
+        1344,
+        756
+      ],
+      "prompt": "Seamless orthographic horizontal trim texture strip of scuffed safety-orange painted rubber and steel climb-on tread edge, fine subtle horizontal non-slip tread ribs and bevel bands across the full width, subtle dark-plum offworld canyon dust scuffs and minor worn metal edge scratches, stylized hand-painted toy park vehicle trim. Match left and right edges seamlessly across X. Neutral flat diffuse albedo color only, no directional lighting, no cast shadows, no perspective, no text, no letters, no numbers, no logos, no decals.",
+      "physical_repeat_m": [
+        0.52,
+        null
+      ],
+      "wrapping": {
+        "wrapS": "RepeatWrapping",
+        "wrapT": "ClampToEdgeWrapping"
+      },
+      "constant_roughness": 0.62,
+      "metalness": 0.12,
+      "normal_strength": 1.25,
+      "normal_scale_recommended": [
+        0.65,
+        0.65
+      ],
+      "uv_contract": {
+        "target_mesh": "radbug(g) 0.52 m climb-on step tread/bullnose edges & skid trim",
+        "u_axis": "U = localX / 0.52 (tiles seamlessly along X every 0.52 m)",
+        "v_axis": "V in [0, 1] clamped top-to-bottom across trim height (no vertical repeat)",
+        "row_0": "+V top rail (Three.js flipY=true)",
+        "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G up / +V, +B out / +Z)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "normal": "NoColorSpace (linear)"
+        }
+      },
+      "palette": {
+        "safety_orange_median": "#d2621c",
+        "bright_rail_p85": "#ef7331",
+        "rib_groove_p15": "#954311",
+        "mean_srgb": [
+          0.7851,
+          0.3736,
+          0.1269
+        ]
+      },
+      "seam_rms": {
+        "raw_crop_x": {
+          "lr_rms": 0.025055816397070885
+        },
+        "healed_master_x": {
+          "lr_rms": 9.780843496232094e-11
+        },
+        "normal_gl_master_x": {
+          "lr_rms": 0.0001256077957805246
+        },
+        "runtime_base_256x64_x": {
+          "lr_rms": 0.01683165319263935
+        },
+        "runtime_normal_gl_256x64_x": {
+          "lr_rms": 0.0016265367157757282
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_tread_trim_native_1344x756.jpg",
+            "dimensions_px": [
+              1344,
+              756
+            ],
+            "bytes": 757232
+          },
+          "base_band": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_tread_trim_base_1344x272.png",
+            "dimensions_px": [
+              1344,
+              272
+            ],
+            "bytes": 496339
+          },
+          "height_band": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_tread_trim_height_1344x272.png",
+            "dimensions_px": [
+              1344,
+              272
+            ],
+            "bytes": 39389
+          },
+          "normal_gl_band": {
+            "path": "art-source/materials/neon/m05-crawler-canyon/m05_tread_trim_normal_gl_1344x272.png",
+            "dimensions_px": [
+              1344,
+              272
+            ],
+            "bytes": 52549
+          }
+        },
+        "runtime_256x64": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m05-crawler-canyon/m05-tread-trim-base-256x64.webp",
+            "dimensions_px": [
+              256,
+              64
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 3012,
+            "gpu_rgba_mip_kib": 85,
+            "gpu_ktx2_4bpp_kib": 11
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m05-crawler-canyon/m05-tread-trim-normal-gl-256x64.png",
+            "dimensions_px": [
+              256,
+              64
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 6279,
+            "gpu_rgba_mip_kib": 85,
+            "gpu_ktx2_8bpp_kib": 21
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "path": "art-source/materials/neon/m05-crawler-canyon/m05_proof.jpg",
+    "bytes": 240173
+  }
+}

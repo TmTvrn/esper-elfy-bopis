@@ -1,0 +1,367 @@
+{
+  "id": "M04",
+  "name": "Fossil Dig & Understone",
+  "issue": "#48",
+  "baseline_sha": "1227babd",
+  "source_generator": "Antigravity built-in generate_image (native 1024x1024 JPEG per surface, unupscaled; honest resolution disclosure)",
+  "surfaces": {
+    "fossil_bone": {
+      "scene_target": "roomFossil \u00b7 fittings.mjs scenic() sky-sieve & vertebrae",
+      "prompt": "Seamless 2048 square orthographic tile of polished fossilized alien bone for a colorful toy museum, warm saddle ivory, biscuit and pale apricot. Thin growth crescents, occasional flecks of amber calcite and sparse pin-sized pores. Gentle tonal variation, clean continuous surface. Flat diffuse color, no lights, shadows, bevels, holes, outlines, lettering or seams.",
+      "native_dimensions": [
+        1024,
+        1024
+      ],
+      "physical_repeat_m": [
+        0.64,
+        0.64
+      ],
+      "uv_contract": {
+        "axes": "local +U right, +V up (vertebrae +X, +Y)",
+        "wrap": [
+          "RepeatWrapping",
+          "RepeatWrapping"
+        ],
+        "row_0": "top (+V with Three.js flipY=true)",
+        "normal_convention": "OpenGL tangent-space +Y (+R right / +U, +G up / +V, +B out / +Z)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "mod": "SRGBColorSpace (neutralized white-balanced for vertexColors multiplication in linear space)",
+          "normal": "NoColorSpace (linear)",
+          "roughness": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "height_roughness_notes": {
+        "growth_crescents": "smooth mid-frequency polished ridges, roughness ~0.45-0.51 (baseline ~0.48)",
+        "pin_pores": "compact isotropic recessed pits (area=0.55%, mean height=0.328 vs bone 0.558), roughness ~0.82",
+        "amber_calcite_flecks": "protected from pitting (area=0.76%, mean height=0.568 flush/slightly proud), glossy roughness ~0.36"
+      },
+      "palette": {
+        "bone_median": "#ebceaa",
+        "bone_mean_srgb": [
+          0.9219,
+          0.8057,
+          0.6649
+        ],
+        "mod_mean_srgb": [
+          0.9192,
+          0.9193,
+          0.9191
+        ],
+        "amber_calcite_median": "#e2be91"
+      },
+      "seam_rms": {
+        "raw_1024": {
+          "lr_rms": 0.0281258225440979,
+          "tb_rms": 0.025834405794739723
+        },
+        "healed_1024": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "runtime_base_512": {
+          "lr_rms": 0.014113901183009148,
+          "tb_rms": 0.011134214699268341
+        },
+        "runtime_mod_512": {
+          "lr_rms": 0.015035786665976048,
+          "tb_rms": 0.011729761026799679
+        },
+        "runtime_normal_512": {
+          "lr_rms": 0.014297637157142162,
+          "tb_rms": 0.009468961507081985
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_fossil_bone_native_1024.jpg",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 710949
+          },
+          "base_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_fossil_bone_base_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 1460993
+          },
+          "mod_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_fossil_bone_mod_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 1372804
+          },
+          "height_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_fossil_bone_height_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 360825
+          },
+          "normal_gl_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_fossil_bone_normal_gl_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 760140
+          },
+          "roughness_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_fossil_bone_roughness_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 216923
+          }
+        },
+        "runtime_512": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-fossil-bone-base-512.webp",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 38924
+          },
+          "mod_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-fossil-bone-mod-512.webp",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 40992
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-fossil-bone-normal-gl-512.png",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 288256
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-fossil-bone-roughness-512.webp",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 23040
+          }
+        }
+      }
+    },
+    "fossil_jaw_trim": {
+      "scene_target": "roomFossil \u00b7 fittings.mjs scenic() sky-sieve jaw rim / growth-ring trim (optional)",
+      "derived_from": "m04_fossil_bone_base_1024 (cleanest horizontally-flowing 1024x256 growth band with periodic-X growth-ring laminations & clamped-Y enamel crest)",
+      "physical_repeat_m": [
+        0.64,
+        0.16
+      ],
+      "uv_contract": {
+        "axes": "U along jaw length, V across jaw edge depth (V=1 pale enamel crest, V=0 warm root)",
+        "wrap": [
+          "RepeatWrapping",
+          "ClampToEdgeWrapping"
+        ],
+        "color_space": "SRGBColorSpace"
+      },
+      "seam_rms": {
+        "master_1024x256": {
+          "lr_rms": 0.0
+        },
+        "runtime_256x64": {
+          "lr_rms": 0.013466271571815014
+        }
+      },
+      "files": {
+        "master": {
+          "path": "art-source/materials/neon/m04-fossil-understone/m04_fossil_jaw_trim_1024x256.png",
+          "dimensions": [
+            1024,
+            256
+          ],
+          "bytes": 334387
+        },
+        "runtime": {
+          "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-fossil-jaw-trim-256x64.webp",
+          "dimensions": [
+            256,
+            64
+          ],
+          "bytes": 2680
+        }
+      }
+    },
+    "understone_basalt": {
+      "scene_target": "artCave \u00b7 art-cave.mjs stepped basalt fracture around wallShardling()",
+      "prompt": "Seamless 2048 square orthographic tile of matte dark plum basalt, broad subtle violet mineral layers sweeping up to the right, occasional thin dusty mauve inclusions, sparse slate chips and angular stress marks. Restrained contrast. Diffuse color only. No lighting, glowing veins, outlines, lettering, crystals, shadows or borders.",
+      "native_dimensions": [
+        1024,
+        1024
+      ],
+      "physical_repeat_m": [
+        1.2,
+        1.2
+      ],
+      "uv_contract": {
+        "axes": "world -X across (+U), +Y up (+V); violet mineral layers sweep up to the right (+U, +V)",
+        "wrap": [
+          "RepeatWrapping",
+          "RepeatWrapping"
+        ],
+        "row_0": "top (+V / +Y up with Three.js flipY=true)",
+        "normal_convention": "OpenGL tangent-space +Y (+R across / -worldX, +G up / +worldY, +B out / +Z)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "mod": "SRGBColorSpace (neutralized high-luminance for dark plum vertexColors multiplication)",
+          "normal": "NoColorSpace (linear)",
+          "roughness": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "height_roughness_notes": {
+        "strata_ledges": "broad sweeping diagonal (~26 deg up-right) stepped basalt strata ledges, matte roughness 0.82-0.92",
+        "stress_fractures": "crisp hairline angular recessed fractures (area=0.55%, mean height=0.255 vs rock 0.536), crevice roughness ~0.94",
+        "dusty_mauve_inclusions": "protected from inverting (area=1.22%, mean height=0.619 flush/inlaid), roughness ~0.78",
+        "slate_chips": "compact cleaved facets (area=0.30%), lower cleaved roughness ~0.68"
+      },
+      "palette": {
+        "basalt_median": "#3f3639",
+        "basalt_mean_srgb": [
+          0.249,
+          0.2156,
+          0.2278
+        ],
+        "mod_mean_srgb": [
+          0.8795,
+          0.8799,
+          0.88
+        ],
+        "mauve_inclusion_median": "#594b4d",
+        "slate_chip_median": "#312d2f"
+      },
+      "seam_rms": {
+        "raw_1024": {
+          "lr_rms": 0.02782393805682659,
+          "tb_rms": 0.03070051036775112
+        },
+        "healed_1024": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "runtime_base_512": {
+          "lr_rms": 0.01324890460819006,
+          "tb_rms": 0.016019117087125778
+        },
+        "runtime_mod_512": {
+          "lr_rms": 0.030318768694996834,
+          "tb_rms": 0.0344143882393837
+        },
+        "runtime_normal_512": {
+          "lr_rms": 0.010385905392467976,
+          "tb_rms": 0.018627168610692024
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_understone_basalt_native_1024.jpg",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 718502
+          },
+          "base_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_understone_basalt_base_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 1511195
+          },
+          "mod_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_understone_basalt_mod_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 2067457
+          },
+          "height_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_understone_basalt_height_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 359190
+          },
+          "normal_gl_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_understone_basalt_normal_gl_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 832926
+          },
+          "roughness_1024": {
+            "path": "art-source/materials/neon/m04-fossil-understone/m04_understone_basalt_roughness_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 167799
+          }
+        },
+        "runtime_512": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-understone-basalt-base-512.webp",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 33586
+          },
+          "mod_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-understone-basalt-mod-512.webp",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 76082
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-understone-basalt-normal-gl-512.png",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 315017
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m04-fossil-understone/m04-understone-basalt-roughness-512.webp",
+            "dimensions": [
+              512,
+              512
+            ],
+            "bytes": 13800
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "art_source": "art-source/materials/neon/m04-fossil-understone/m04_proof.jpg",
+    "bytes": 433025
+  }
+}

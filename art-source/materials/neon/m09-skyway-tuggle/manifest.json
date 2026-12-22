@@ -1,0 +1,251 @@
+{
+  "id": "M09",
+  "name": "Skyway Launch Rubber & Tuggle Fluting",
+  "issue": "#48",
+  "baseline_sha": "1227babd",
+  "branch": "neon/materials",
+  "surfaces": {
+    "skyway_launch_rubber": {
+      "target_scene_ref": "artSkywayTable \u00b7 art-skyway.mjs launchDeck(p) (2.46m x 1.86m flat inset)",
+      "source_generator": "Antigravity built-in generate_image (AspectRatio 1:1; honest native 1024x1024 JPEG, unupscaled)",
+      "prompt": "Seamless 2048 square orthographic diffuse tile of dark plum vulcanized rubber mat for a colorful miniature racing pit. Eight by eight offset rows of broad squat lozenge treads with shallow recesses, muted violet charcoal #201931 to #342944, quiet indigo scuffed crests, matte dry finish. Sparse wear and soft corners. Match opposite edges. No lettering, marks, arrows, light, glare, shadow, perspective, frame or props.",
+      "native_dimensions_px": [
+        1024,
+        1024
+      ],
+      "physical_repeat_m": [
+        0.62,
+        0.62
+      ],
+      "surface_extents_m": [
+        2.46,
+        1.86
+      ],
+      "repeats_across_surface": [
+        3.9677,
+        3.0
+      ],
+      "uv_contract": {
+        "origin": "SW corner of launch mat inset (mx0=26.62, mz1=45.62 in mirrored north or SW corner per scene contract)",
+        "u_axis": "+U east (+worldX), 0.62 m per repeat, RepeatWrapping",
+        "v_axis": "+V north (-worldZ, Row 0 = north with Three.js flipY=true), 0.62 m per repeat, RepeatWrapping",
+        "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G north / +V, +B up / +Z), strength 2.0 on 256x256 periodic height, verified under NW grazing light",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "normal": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "palette": {
+        "recess_median": "#271f3b",
+        "crest_median": "#322749",
+        "scuff_p95": "#372c50",
+        "p15": "#241c38",
+        "p50": "#291f3d",
+        "p85": "#342a4d",
+        "mean_srgb": [
+          0.1669,
+          0.1317,
+          0.2518
+        ]
+      },
+      "height_master_stats": {
+        "recess_base_median": 0.179,
+        "tread_crest_median": 0.8342,
+        "min": 0.1767,
+        "max": 0.8499,
+        "lozenge_count_in_tile": 32
+      },
+      "seam_rms": {
+        "raw_1024": {
+          "lr_rms": 0.010687792673707008,
+          "tb_rms": 0.01064813882112503
+        },
+        "healed_base_1024": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "height_1024": {
+          "lr_rms": 1.3470553891426866e-05,
+          "tb_rms": 3.6012637754157454e-05
+        },
+        "runtime_base_256_webp": {
+          "lr_rms": 0.004976958967745304,
+          "tb_rms": 0.006112728267908096
+        },
+        "runtime_normal_256_png": {
+          "lr_rms": 0.0005294759757816792,
+          "tb_rms": 0.0005294762668199837
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": "art-source/materials/neon/m09-skyway-tuggle/m09_skyway_rubber_native_1024.jpg",
+          "native_bytes": 512600,
+          "base_1024": {
+            "path": "art-source/materials/neon/m09-skyway-tuggle/m09_skyway_rubber_base_1024.png",
+            "bytes": 1070252
+          },
+          "height_1024": {
+            "path": "art-source/materials/neon/m09-skyway-tuggle/m09_skyway_rubber_height_1024.png",
+            "bytes": 66083
+          },
+          "normal_gl_1024": {
+            "path": "art-source/materials/neon/m09-skyway-tuggle/m09_skyway_rubber_normal_gl_1024.png",
+            "bytes": 150640
+          }
+        },
+        "runtime_256": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m09-skyway-tuggle/m09-skyway-rubber-base-256.webp",
+            "bytes": 5290,
+            "dimensions": [
+              256,
+              256
+            ],
+            "color_space": "SRGBColorSpace"
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m09-skyway-tuggle/m09-skyway-rubber-normal-gl-256.png",
+            "bytes": 19151,
+            "dimensions": [
+              256,
+              256
+            ],
+            "color_space": "NoColorSpace"
+          }
+        }
+      }
+    },
+    "tuggle_navy_rim": {
+      "target_scene_ref": "artTuggle \u00b7 art-toys4.mjs axle rolled lid (OD 0.716m, 24mm navy rim)",
+      "source_generator": "Antigravity built-in generate_image (AspectRatio 16:9; honest native 1344x756 JPEG, unupscaled; clean rim strip extracted from rows 271..492 -> 1344x222)",
+      "prompt": "Horizontal seamless navy injection-molded toy rim strip, 2048 \u00d7 176 orthographic, restrained blue-violet #39427c with a few fine lilac rubbed edges and short hairline handling scuffs, quiet center, no words, logos, light or shadows. Tile across X only.",
+      "native_dimensions_px": [
+        1344,
+        756
+      ],
+      "extracted_strip_px": [
+        1344,
+        222
+      ],
+      "extracted_crop_rows": [
+        271,
+        493
+      ],
+      "physical_repeat_m": [
+        0.281,
+        0.024
+      ],
+      "rolled_lid_od_m": 0.716,
+      "circumference_repeats": 8,
+      "uv_contract": {
+        "u_axis": "+U along circumference (1/8 circumference = 0.281 m per repeat, 8 repeats around OD 0.716 m), RepeatWrapping",
+        "v_axis": "+V rear-to-front across 24 mm navy rim, ClampToEdgeWrapping (tile X only)",
+        "unpadded_256x22_uv": {
+          "u": [
+            0.0,
+            1.0
+          ],
+          "v": [
+            0.0,
+            1.0
+          ]
+        },
+        "padded_256x32_uv_crop_rect": {
+          "u_min": 0.0,
+          "u_max": 1.0,
+          "v_min": 0.15625,
+          "v_max": 0.84375,
+          "v_min_exact": "5/32",
+          "v_max_exact": "27/32",
+          "padding_px": {
+            "top": 5,
+            "bottom": 5,
+            "mode": "edge-clamped"
+          },
+          "rationale": "5px top/bottom clamped edge padding prevents vertical mipmap bleed on cylindrical rim strip"
+        },
+        "color_spaces": {
+          "base": "SRGBColorSpace"
+        },
+        "extra_maps": "none (diffuse-only per M09 brief)"
+      },
+      "palette": {
+        "quiet_center_median": "#39427a",
+        "flute_shadow_p10": "#262d5d",
+        "overall_median": "#39427a",
+        "lilac_edge_p92": "#4a5185",
+        "mean_srgb": [
+          0.2171,
+          0.2483,
+          0.4552
+        ]
+      },
+      "seam_rms": {
+        "raw_strip_x": {
+          "lr_rms": 0.009728853590786457
+        },
+        "healed_master_x": {
+          "lr_rms": 0.0
+        },
+        "runtime_256x22_webp_x": {
+          "lr_rms": 0.0071922424249351025
+        },
+        "runtime_padded_256x32_webp_x": {
+          "lr_rms": 0.008414636366069317
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": "art-source/materials/neon/m09-skyway-tuggle/m09_tuggle_rim_native_1344x756.jpg",
+          "native_bytes": 260317,
+          "strip_1344x222": {
+            "path": "art-source/materials/neon/m09-skyway-tuggle/m09_tuggle_rim_strip_1344x222.png",
+            "bytes": 235671
+          }
+        },
+        "runtime": {
+          "rim_256x22_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m09-skyway-tuggle/m09-tuggle-rim-256x22.webp",
+            "bytes": 954,
+            "dimensions": [
+              256,
+              22
+            ],
+            "color_space": "SRGBColorSpace"
+          },
+          "rim_padded_256x32_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m09-skyway-tuggle/m09-tuggle-rim-padded-256x32.webp",
+            "bytes": 1138,
+            "dimensions": [
+              256,
+              32
+            ],
+            "color_space": "SRGBColorSpace",
+            "active_uv_crop_rect": {
+              "u_min": 0.0,
+              "u_max": 1.0,
+              "v_min": 0.15625,
+              "v_max": 0.84375,
+              "v_min_fraction": "5/32",
+              "v_max_fraction": "27/32",
+              "active_pixel_rows": [
+                5,
+                27
+              ],
+              "padding_px_top": 5,
+              "padding_px_bottom": 5,
+              "wrap_u": "RepeatWrapping",
+              "wrap_v": "ClampToEdgeWrapping"
+            }
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "art_source_path": "art-source/materials/neon/m09-skyway-tuggle/m09_proof.jpg",
+    "bytes": 301480
+  }
+}

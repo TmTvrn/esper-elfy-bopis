@@ -1,0 +1,219 @@
+{
+  "id": "M06",
+  "issue": "#48",
+  "name": "Dirt Angel Pit Floor",
+  "scene_target": "artVehDirt (art-vehicles.mjs -> angelPit(g))",
+  "baseline_sha": "1227babd",
+  "source_generator": "Antigravity built-in generate_image (native 1024x1024 JPEG, unupscaled; honest resolution disclosure)",
+  "prompt": "Paint one full bleed seamless slab of satin blue-grey ceramic pit-lane flooring for a futuristic hover-bike boutique. Exact top-down orthographic flat albedo. Muted pale desaturated blue, extremely subtle cloudy mineral mottling, scattered pinprick pale aggregate, faint fine cart scuffs. Restrained smooth porcelain finish. Even diffuse color throughout with no gradients, lighting, reflection, shadow, borders, grout lines, text, symbols, vehicles or props. Tile seamlessly in both axes.",
+  "tile_grid": {
+    "columns_x": 10,
+    "rows_north": 14,
+    "pitch_m": [
+      0.76,
+      0.828571
+    ],
+    "exposed_face_m": [
+      0.752,
+      0.82057
+    ],
+    "grout_joint_m": 0.008,
+    "subfloor_color": "#25304c",
+    "origin_world_xz_plan": [
+      15.2,
+      70.2
+    ],
+    "extent_m": [
+      7.6,
+      11.6
+    ]
+  },
+  "physical_repeat_m": [
+    0.752,
+    0.82057
+  ],
+  "uv_contract": {
+    "u_axis": "+X (0 -> 1 across each 0.752 m exposed tile width)",
+    "v_axis": "plan north / Three.js -Z (0 -> 1 across each 0.82057 m exposed tile depth)",
+    "repeats_per_face": [
+      1,
+      1
+    ],
+    "wrap_ceramic": "RepeatWrapping on both U and V",
+    "wrap_scuff_decal": "ClampToEdgeWrapping on both U and V (18px zero-alpha safety margin at 256^2 + EDT RGB edge extension)",
+    "row_0": "north (+V = plan north / Three.js -Z with Three.js flipY=true)",
+    "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G north / +V, +B up / +Z); strength=0.6 porcelain micro-mottling",
+    "vertex_modulation": "Use m06-pit-ceramic-mod-512.webp (achromatic neutral mean 0.920 sRGB) when multiplying existing angelPit(g) vertex tints (#203046-#5c91a2 cool satin gradient, #f69f73 streak, #ff4492 hover glow ring) so warm pink hover glow stays strictly in vertex colors and out of source maps.",
+    "color_spaces": {
+      "base": "SRGBColorSpace",
+      "mod": "SRGBColorSpace",
+      "scuff_decal": "SRGBColorSpace (RGBA straight alpha, color-extended edges)",
+      "roughness": "NoColorSpace (linear)",
+      "normal": "NoColorSpace (linear)",
+      "height": "NoColorSpace (linear master only)"
+    }
+  },
+  "palette": {
+    "ceramic_mean": "#b0bdbe",
+    "ceramic_dark_p15": "#adb9bb",
+    "ceramic_median_p50": "#b0bcbd",
+    "ceramic_light_p85": "#b4bfc0",
+    "ceramic_aggregate_p99": "#b8c4c5",
+    "mean_srgb": [
+      0.6905,
+      0.7405,
+      0.7447
+    ],
+    "mod_mean_srgb": [
+      0.9189,
+      0.9189,
+      0.9189
+    ],
+    "roughness_256_stats": {
+      "min": 0.3843,
+      "p05": 0.3961,
+      "p50": 0.4196,
+      "p95": 0.4471,
+      "p99": 0.4941,
+      "max": 0.5922
+    }
+  },
+  "seam_rms": {
+    "raw_native_1024": {
+      "lr_rms": 0.014450393617153168,
+      "tb_rms": 0.015596498735249043
+    },
+    "healed_1024": {
+      "lr_rms": 0.0,
+      "tb_rms": 0.0
+    },
+    "runtime_base_512": {
+      "lr_rms": 0.008473328314721584,
+      "tb_rms": 0.007561713922768831
+    },
+    "runtime_mod_512": {
+      "lr_rms": 0.012510808184742928,
+      "tb_rms": 0.011140506714582443
+    },
+    "runtime_roughness_256": {
+      "lr_rms": 0.002363639883697033,
+      "tb_rms": 0.0033065532334148884
+    },
+    "runtime_normal_gl_256": {
+      "lr_rms": 0.00207948568277061,
+      "tb_rms": 0.0029760468751192093
+    }
+  },
+  "files": {
+    "masters": {
+      "native_raw": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_pit_ceramic_native_1024.jpg",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "bytes": 523794
+      },
+      "base_1024": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_pit_ceramic_base_1024.png",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "bytes": 1081254
+      },
+      "mod_1024": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_pit_ceramic_mod_1024.png",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "bytes": 670175
+      },
+      "height_1024": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_pit_ceramic_height_1024.png",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "bytes": 251318
+      },
+      "roughness_1024": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_pit_ceramic_roughness_1024.png",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "bytes": 158340
+      },
+      "normal_gl_1024": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_pit_ceramic_normal_gl_1024.png",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "bytes": 103656
+      },
+      "scuff_decal_1024": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_pit_scuff_decal_1024.png",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "bytes": 132983
+      },
+      "proof_sheet": {
+        "path": "art-source/materials/neon/m06-dirt-angel-pit/m06_proof.jpg",
+        "bytes": 159798
+      }
+    },
+    "runtime": {
+      "base_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m06-dirt-angel-pit/m06-pit-ceramic-base-512.webp",
+        "dimensions": [
+          512,
+          512
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 11984
+      },
+      "mod_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m06-dirt-angel-pit/m06-pit-ceramic-mod-512.webp",
+        "dimensions": [
+          512,
+          512
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 21428
+      },
+      "roughness_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m06-dirt-angel-pit/m06-pit-ceramic-roughness-256.webp",
+        "dimensions": [
+          256,
+          256
+        ],
+        "color_space": "NoColorSpace",
+        "bytes": 4376
+      },
+      "normal_gl_png": {
+        "path": "docs/plans/park/spring-arcade/materials/m06-dirt-angel-pit/m06-pit-ceramic-normal-gl-256.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "color_space": "NoColorSpace",
+        "bytes": 33164
+      },
+      "scuff_decal_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m06-dirt-angel-pit/m06-pit-scuff-decal-256.webp",
+        "dimensions": [
+          256,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "alpha": "straight RGBA, 18px zero-alpha border padding, EDT color-extended RGB",
+        "bytes": 6524
+      }
+    }
+  }
+}
