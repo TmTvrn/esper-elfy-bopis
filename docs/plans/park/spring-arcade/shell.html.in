@@ -13,7 +13,7 @@ button:hover{border-color:var(--warm);background:#3a2468}
 button.active,button[role=tab][aria-selected=true],button.primary,#picture button[aria-pressed=true],#times button[aria-pressed=true]{color:#241242;background:var(--warm);border-color:var(--warm)}
 :focus-visible{outline:3px solid #7ef0ff;outline-offset:2px}
 .glass{background:var(--glass);border:1px solid var(--brass);border-radius:16px;box-shadow:0 14px 44px #0a041899;color:var(--ink)}
-#top,#readout,#hint,#error,#bar,#more,#times{position:absolute}
+#top,#readout,#hint,#bar,#more,#times{position:absolute}
 #top{left:16px;top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
 #top>*{pointer-events:auto}
 #brand{padding:9px 16px 10px;border-radius:14px;background:var(--glass);border:1px solid var(--brass-soft)}
@@ -40,7 +40,8 @@ h1{font:600 clamp(24px,2.6vw,38px) system-ui,sans-serif;margin:2px 0 4px}#key{fo
 #loading>div{padding:22px 30px 10px;border-radius:16px;background:var(--glass);border:1px solid var(--brass)}
 #loading p{max-width:36ch;margin:14px auto;padding:0 16px;color:var(--dim)}#loading.failed .bar{display:none}
 body.clean #loading{display:none}
-#error{top:30%;left:10%;right:10%;background:#290e39;padding:24px;z-index:9}
+body.carded #readout{visibility:hidden}
+#reload{min-height:46px;padding:10px 22px;font-size:15px}
 body.clean #top,body.clean #bar,body.clean #more,body.clean #times,body.clean #readout,body.clean #hint,body.clean #placename,body.working #bar,body.working #more,body.working #times{display:none!important}
 dialog{padding:0;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}dialog::backdrop{background:#0d061fa6}
 dialog h2{margin:0;font:600 22px system-ui,sans-serif}
@@ -86,7 +87,7 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 }
 @media(prefers-reduced-motion:reduce){#loading .bar i{transition:none}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<div id="loading" role="status"><div><small>Wonder Wheel</small><b>The Sixth Berth</b><div class="bar"><i></i></div><p id="loadtext">Fetching the park…</p></div></div>
+<div id="loading" role="status"><div><small>Wonder Wheel</small><b>The Sixth Berth</b><div class="bar"><i></i></div><p id="loadtext">Fetching the park…</p><button id="reload" hidden>Reload</button></div></div>
 <canvas id="view" aria-label="Wonder Wheel in three dimensions. Drag to look, W A S D to walk, M for the map."></canvas>
 <header id="top"><div id="brand"><small>Wonder Wheel</small><b>The Sixth Berth</b></div></header>
 <select id="goto" aria-label="Choose a viewpoint" tabindex="-1" aria-hidden="true"></select>
@@ -99,9 +100,10 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 <div id="times" class="glass" role="group" aria-label="Time of day" hidden><div><button data-hour="dawn" aria-pressed="false">Dawn</button><button data-hour="morning" aria-pressed="false">Morning</button><button data-hour="day" aria-pressed="false">Day</button><button data-hour="golden" aria-pressed="false">Golden</button><button data-hour="dusk" aria-pressed="false">Dusk</button><button data-hour="night" aria-pressed="false">Night</button></div><div class="shows"><button id="closing" title="Fireworks over the spring, 45 seconds">Closing show</button><button id="turntide" title="The spring surges and light runs through the park">Turn of the tide</button></div><p>Every four minutes the spring turns. Watch the light run through every floor.</p><button id="dayrun" aria-pressed="false" title="A whole day in about eight minutes">Let the day run</button></div>
 <div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>
 <div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; M map &nbsp; · &nbsp; H hides controls</div>
-<div id="error" hidden></div>
 <script>(()=>{const $=id=>document.getElementById(id)
-const fail=(text,detail='')=>{const l=$('loading');l.hidden=false;l.className='failed';$('loadtext').textContent=text+(detail?' ('+detail+')':'')}
+// Visitors get a plain sentence; the details go to the console.
+const fail=(text,detail='')=>{const l=$('loading');l.hidden=false;l.className='failed';$('loadtext').textContent=text;$('reload').hidden=false;if(detail)console.error(detail)}
+$('reload').onclick=()=>location.reload()
 window.parkFailed=fail
 // The build calls this before each step and waits long enough for the words and the bar to be drawn.
 let done=0
@@ -111,7 +113,6 @@ const cannot='This computer’s graphics cannot run the park. Try a current vers
 let gl=null;try{gl=document.createElement('canvas').getContext('webgl2')}catch{}
 if(!gl)fail(cannot);else gl.getExtension('WEBGL_lose_context')?.loseContext()
 addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT')fail('A piece of the park did not arrive. Check the connection and reload the page.')},true)
-window.onerror=m=>{const loading=!$('loading').hidden&&!$('loading').classList.contains('done')
- if(loading)return fail(/WebGL/i.test(m)?cannot:'The park could not open.',/WebGL/i.test(m)?'':m)
- $('error').hidden=false;$('error').textContent=m}})()</script>
+window.onerror=m=>{if($('loading').hidden||$('loading').classList.contains('done'))return // the park is running: the console has it
+ fail(/WebGL/i.test(m)?cannot:'Something went wrong while the park was opening.')}})()</script>
 <!-- /*license*/ --><script>/*viewer*/</script></html>

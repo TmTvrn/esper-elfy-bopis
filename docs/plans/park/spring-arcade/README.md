@@ -1,4 +1,61 @@
-# The Sixth Berth · Spring Arcade, Round 3
+# The Sixth Berth
+
+A toy store inside a mountain, on a bay with a lake, a beach and a train that runs through the roof. Four floors turn round a spring: the Station, the Loop, the Attic and, underneath, the Underway, where the crew moves everything. You can walk all of it, watch a day pass, or work a pickup shift.
+
+**Open it.** Save the raw [Sixth-Berth.html](Sixth-Berth.html) and open it in a desktop browser. It is a big scene, so give it up to a minute. To build it from source, install the game's dependencies once and run this here:
+
+```sh
+node build.mjs              # writes Sixth-Berth.html, one file, works offline
+node build.mjs --web out    # writes a folder for a web server, quicker to load
+```
+
+| Key | |
+|---|---|
+| W A S D, mouse | walk, look |
+| Shift, Z | hurry, go slowly |
+| E or click | touch what is in front of you, call a lift, sit down |
+| M, Tab | map; in a shift, map and jobs |
+| Esc | let go of the mouse, then stop walking |
+
+## The park today · Round 4
+
+The [design guide](../theme-park-visual-design.md) leads. The plan was redrawn from it and the finished rooms were moved, not remade.
+
+| Read | For |
+|---|---|
+| [The lands](lands.md) | One filled worksheet per area: story, landmark, light, sound, little things, what is still missing |
+| [Work a shift](play/README.md) | The pickup game in the park: orders, cart, packing, staging, handover, floor jobs |
+| [Service tests](service.md) | Lifts, doors, tills, meals and pickup at the busiest hour |
+| [Merchandise](merchandise.md) | What stands where, and the counting rules |
+| [Files in park/](park/README.md) | Which file draws what |
+
+- **Plan.** `plan.py` with `plan_front`, `plan_north`, `plan_loop`, `plan_attic`, `plan_crew` and `plan_out` write [layout.json](layout.json). [authored.json](authored.json) keeps the old drawing, and `park/relocate.mjs` carries every finished room from the old place to the new one.
+- **Little things.** `plan.py` places bins, seats, water, maps, clocks, lamps, extinguishers and defibrillators. `verify.py` fails when a guest would have to walk farther than the guide allows.
+- **Light.** `park/light.mjs` works out lamps, floors and soft shadow from what stands in the park. **More, Plain light** shows the artwork in its own colours for comparison.
+- **Checks.**
+
+```sh
+python3 -B plan.py && python3 -B verify.py     # plan, reach of every small thing, rooms
+python3 -B merch.py && python3 -B simulation.py
+node --test play/test/*.test.mjs               # whole shifts without a browser
+```
+
+Handy in the address bar: `?still` stops all motion, `?near=x,z,r` draws only what stands near a spot, `?shift=bot&seed=3` plays a shift by itself.
+
+### Open for Steven
+
+Three choices are built so they can be judged, and each is easy to turn back:
+
+1. **Orders are picked from the public shelves first**, with the reserve as backup. The guide says the reserve. `pickFrom` in `play/sim/shift.mjs` switches it.
+2. **Shelves look full.** Display copies of real products fill the faces. What can be sold is unchanged.
+3. **The pickup shift lives in the park.** The gray store and order 4471 still work as before.
+
+---
+
+# Earlier record · Spring Arcade, Round 3
+
+The rest of this page is the Round 3 record. Where it differs from the list above, Round 4 is current.
+
 
 **P0 · [Environment art and day/night lighting](../environment-art.md)** — Read alongside the park brief before the next scene pass.
 

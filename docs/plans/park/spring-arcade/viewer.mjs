@@ -391,7 +391,7 @@ function choose(id){
  // A far view needs a far near plane, or thin floors shimmer through each other.
  cam.near=T.MathUtils.clamp(range*.006,.045,1.2)
  cam.position.copy(pos);cam.fov=fov;cam.updateProjectionMatrix();aim()
- $('title').textContent=name;$('tag').textContent=(cut?'Deck plan':l==='all'?'Whole site':levels[l]+'    /    '+(cart?'Cart':'Standing'))+'    ·    '+id.replace('deck','L')
+ $('title').textContent=name;$('tag').textContent=cut?'Deck plan':l==='all'?'Whole site':levels[l]
  $('key').textContent=desc;$('goto').value=id
  for(const el of document.querySelectorAll('[data-id]'))el.classList.toggle('active',el.dataset.id===id)
 }
@@ -480,7 +480,7 @@ let prev=performance.now()
 let motion=!location.search.includes('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0
 $('motion').classList.toggle('active',motion)
 $('motion').onclick=()=>{motion=!motion;$('motion').classList.toggle('active',motion)}
-const stepClock=t=>{const dt=Math.max(0,t-clock);clock=t;skyTime(t);advance(clock,dt,{cam,deck,night,cut})}
+const stepClock=t=>{t=Math.max(0,t);const dt=Math.max(0,t-clock);clock=t;skyTime(t);advance(clock,dt,{cam,deck,night,cut})}
 function tick(t){
  listen(t)
  if(tickPower(Math.min(.1,(t-prev)/1000)))dirty=true
