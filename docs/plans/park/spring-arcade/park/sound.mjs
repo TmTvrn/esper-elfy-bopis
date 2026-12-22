@@ -134,6 +134,7 @@ const SHOTS={
  tap_foam:[3,k=>{k.noise({type:'lowpass',f:1800,a:.2,hold:2,d:.4,g:.1});for(let t=.1;t<2.6;t+=k.r(.04,.1))k.tone({t,f:k.r(500,1100),f2:k.r(1200,1800),d:.035,g:.06,pan:k.r(-.3,.3)})}],
  tap_slide:[1.3,k=>{k.noise({f:700,f2:1100,q:2,a:.15,hold:.5,d:.2,g:.2});k.tone({t:.95,f:220,f2:120,d:.12,g:.2});k.bell(.97,520,.08,.25,0,[1,2.32])}],
  tap_chime:[1.8,k=>[523,440,494,330].forEach((f,i)=>k.bell(i*.3,f,.16,.8,0,[1,2.01,3.9]))],
+ tap_song:[5,k=>{[262,392,523,659,784].forEach((f,i)=>{k.bell(i*.16,f,.13-.015*i,2.6,(i%2?1:-1)*.4,[1,2.01,3.01]);k.tone({t:.1+i*.16,f,a:.5,d:2.6,g:.035})});for(let i=0;i<14;i++)k.bell(.5+i*.17,k.r(1100,2600),.03,.7,k.r(-.8,.8),[1,2.4])}],
  tap_stroke:[1,k=>k.bell(0,294,.24,.9,0,[1,2.01,3.02])],
  tap_paper:[.4,k=>{k.noise({type:'highpass',f:2400,a:.03,d:.16,g:.09});k.noise({t:.12,f:1400,q:1,d:.1,g:.1})}],
  tap_rustle:[1.6,k=>{for(let i=0;i<26;i++)k.noise({t:i*.035+k.r(0,.02),type:'highpass',f:k.r(2200,4600),a:.004,d:.035,g:.09*Math.sin(Math.PI*(i+1)/28),pan:k.r(-.4,.4)});k.tone({t:.95,f:520,f2:760,a:.03,d:.14,g:.12,lp:1600})}],
@@ -166,7 +167,7 @@ const SHOTS={
 // footsteps by floor
 const STEPS={stone:[900,2,.05,.5,2600],wood:[420,5,.07,.6,0],metal:[1500,9,.11,.4,2900],gravel:[2300,.9,.09,.45,900],soft:[300,.8,.06,.5,0],rubber:[520,1.5,.05,.55,0],wet:[1100,1.4,.13,.5,4200]}
 for(const [m,[f,q,d,g,ring]] of Object.entries(STEPS))SHOTS['step_'+m]=[.3,k=>{k.noise({f,q,a:.004,d,g});k.tone({f:110,f2:70,d:.06,g:.22});if(ring)m==='metal'?k.bell(.005,ring*.4,.05,.14,0,[1,2.7]):k.noise({t:.03,type:'highpass',f:ring,a:.01,d:d*.9,g:g*.25})}]
-export const CUES=['scan','wrong','picked','tote','bell','order','late','done','bin','mop','wind','shell','burst','tide','turned','tap_thud','tap_pour','tap_foam','tap_slide','tap_chime','tap_stroke','tap_paper','tap_rustle','tap_hop','tap_sit','tap_capsule','tap_click']
+export const CUES=['scan','wrong','picked','tote','bell','order','late','done','bin','mop','wind','shell','burst','tide','turned','tap_thud','tap_pour','tap_foam','tap_slide','tap_chime','tap_stroke','tap_song','tap_paper','tap_rustle','tap_hop','tap_sit','tap_capsule','tap_click']
 export const BED_NAMES=Object.keys(BEDS).filter(n=>n!=='murmur')
 const FLOOR_OF={tide:'stone',star:'stone',pipe:'metal',dig:'gravel',yard:'metal',market:'stone',clock:'wood',collect:'stone',midway:'wood',paper:'wood',cloud:'soft',orchard:'gravel',crew:'rubber',under:'rubber',out:'gravel',quiet:'soft',stage:'soft'}
 // which sound each room has; rooms not listed take their plan colour (CREW, WORK ...), else the street around them

@@ -82,7 +82,7 @@ def care():
     put('chillhold','','0',9.9,.72,NORTH);put('frozenhold','','0',11.2,.72,NORTH);put('radiorack','','0',12.5,.62,NORTH)
     for b in ([10.98,1.3,.7,4.0],[14.3,.3,4.4,.7],[9.25,.31,3.75,.7]):solid('0','rack',b,2)
     put('scanner','','0',7.55,1.5,WEST);put('ticket','','0',4.15,7.25,0)
-    put('perch','star','0',4.5,.95);put('perch','star','0',5.4,.95);put('perch','star','0',6.3,.95)
+    put('bench','star','0',5.75,7.3,SOUTH);solid('0','kiosk',[5.4,3.35,1.9,.2],1,'Lane rail');solid('0','kiosk',[4.5,4.9,.9,.9],.8,'Try it table');solid('0','screen',[3.95,.5,2.6,.16],3.7,'Seat corner');put('perch','star','0',6.35,1.0)
     put('clock','star','0',7.9,7.35,0)
 
 def tills():
@@ -143,7 +143,7 @@ def little():
     P('bin','star',-22.6,1.0,NORTH);P('bin1','star',-12.6,1.0,NORTH);P('bin1','star',7.95,.95,WEST)
     P('safety','star',-21.35,.86,NORTH)
     P('map','star',-10.9,11.6,NORTH);P('clock','star',-12.6,1.7,0)
-    P('bench','star',-10.8,13.0,0);P('planter','star',-8.6,12.9,0)
+    P('bench','star',-10.8,13.0,0);P('planter','star',-13.0,13.0,0)
     P('bin','star',-26.2,14.5,EAST)
     # The care court: somewhere to sit in sight of the counter, round the guest care mascot under his lantern.
     P('aed','star',8.22,8.4,NORTH);P('bench','star',6.6,8.95,NORTH);P('planter','star',9.4,11.5,0);P('bench','star',9.4,12.3,NORTH);P('tree','star',7.6,11.6)
@@ -167,7 +167,7 @@ def little():
     P('clock','pipe',-23,39.3) ;P('bin1','pipe',-29.2,16.9,0)
     # Lagoon and baths
     P('bin','tide',-14.7,41.35,SOUTH);P('bench','tide',-18.2,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('lamp','tide',-25.4,40.6)
-    P('lamp','tide',-10.6,13.9);P('bin1','tide',-7.2,13.0,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
+    P('lamp','tide',-10.6,13.9);P('bin1','tide',-6.3,11.72,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
 
     # One light switch for each place, where its crew come in.
     put('switch','tide','0',-3.86,11.56,NORTH,wall=True);job('power','0',-3.86,12.2,SOUTH,'The Keel and Lagoon lights',land='tide')
@@ -183,7 +183,7 @@ def people():
     G(7.5,3.4,EAST,{'type':'queue','n':3},14);G(14.0,12.4,EAST,'family',15);G(20.9,8.9,WEST,'pair',16)
     G(-22.4,23.2,SOUTH,{'type':'watching','n':5,'r':2.6},17)
     G(-19.0,40.0,0,'friends',19)
-    crowds.append(dict(level='0',seed=21,spots=[dict(x=4.5,z=.95,ang=NORTH,pose='sit'),dict(x=6.3,z=.95,ang=NORTH,pose='sit',age='child')]))
+    crowds.append(dict(level='0',seed=21,spots=[dict(x=5.6,z=1.0,ang=NORTH,pose='sit'),dict(x=6.35,z=1.0,ang=NORTH,pose='sit',age='child'),dict(x=5.3,z=7.2,ang=SOUTH,pose='sit'),dict(x=6.15,z=7.2,ang=SOUTH,pose='sit',age='child')]))
 
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
@@ -228,7 +228,7 @@ def outside():
     put('trolleys_out','','0',-20.5,-18.2,0);put('cartrow','','0',-21.1,-17.6,0);put('cartrow','','0',-20.3,-17.6,0);put('bin_out','','0',-20.4,-14.4,EAST,y=-.01)
     for z in (-12,-19.6):put('lamp_out','','0',-15.2,z,0,y=-.01)
     for x in (-19.0,-15.5):put('bollard_out','','0',x,-9.6,0)
-    job('fetch','0',-18.4,-18.2,WEST,'Bring the carts in from the lot, nest them, wipe them')
+    job('fetch','0',-4.55,3.0,WEST,'Nest the carts from the lot, wipe the handles')
     job('face','0',-26,1.3,SOUTH,'Turn the window toys to the road')
 
 def serve():

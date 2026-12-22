@@ -172,8 +172,8 @@ export function site(){
  for(const x of [-10,10]){
    for(let j=0;j<(P.streets?2:5);j++){           // the 9 m fire lane stays open
      const z=-15.8+j*3.85
-     put('stone',x*(1-j*.032),1.8,z,1.9,2.6,2.9,C[1+j%2])
-     plant(x*(1-j*.032),3.4,z,.9,j%2)
+     if(!P.streets)put('stone',x*(1-j*.032),1.8,z,1.9,2.6,2.9,C[1+j%2]) // the new plan has banded rock here (park/geode.mjs)
+     plant(x*(P.streets?1.05:1-j*.032),P.streets?[2.75,4.95][j]:3.4,z,.9,j%2)
    }
  }
  if(!P.streets)box(0,3.95,-22,22,.34,.8,C[1]) // In the new plan two lit boughs frame the first view instead (park/line.mjs)

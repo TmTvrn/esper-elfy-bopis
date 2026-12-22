@@ -2,7 +2,9 @@
 // land as you cross into it. It reads the plan for every place and name; it draws nothing in the park itself.
 // viewer.mjs calls page({ctx,cam,views,levels,choose,state}) once.
 import * as T from 'three'
-import {LANDS} from './lands.mjs'
+import {LANDS,SECTORS} from './lands.mjs'
+import {passport} from './passport.mjs'
+import {emblems,mix,outsideBounds,outsideSheet} from './map-art.mjs'
 
 // One line for each land, shown as you cross into it. Edit here.
 export const STORIES={
@@ -41,7 +43,8 @@ function heart(P){
  return {x:best[0],z:best[1],r:d}
 }
 
-export function page({ctx,cam,views,levels,choose,state,shore}){
+export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,prizes}){
+ const signs=emblems(painter,LANDS) // the park's own pictograms and crests, for the map
  const P=ctx.P?.rooms?ctx.P:ctx.D,D=ctx.D,query=new URLSearchParams(location.search)
  const lands=(P.lands||[]).filter(l=>LANDS[l.land]&&l.outline?.length>2)
  const rooms=Object.entries(P.rooms||D.rooms).map(([id,r])=>({id,...r,level:String(r.level)}))
@@ -215,7 +218,7 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
  const ICON={lift:['Lift','<path d="M-3-1 0-5 3-1ZM-3 1 0 5 3 1Z"/>'],stair:['Stairs','<path d="M-5 5V2H-2V-1H1V-4H5V5Z"/>'],care:['Toilets and care','<text y="2.6" font-size="7.4" font-weight="800" text-anchor="middle">WC</text>'],
    water:['Water','<path d="M0-5C3-1 4 1 4 2a4 4 0 0 1-8 0C-4 1-3-1 0-5Z"/>'],aid:['First aid','<path d="M-1.6-5H1.6V-1.6H5V1.6H1.6V5H-1.6V1.6H-5V-1.6H-1.6Z"/>'],till:['Tills','<path d="M-5-1H5L3.6 5H-3.6ZM-2.4-1 0-5 2.4-1 1.2-1 0-3-1.2-1Z"/>'],
    maps:['Maps','<path d="M-5-4-1.7-5 1.7-3.6 5-4.6V4L1.7 5-1.7 3.6-5 4.6Z"/>'],stop:['Train stop','<path d="M-3.5-5H3.5V3H-3.5ZM-2.3-3.6V-1H2.3V-3.6ZM-3 3.6-4.4 5.4H-2.6L-1.4 3.6ZM3 3.6 4.4 5.4H2.6L1.4 3.6Z" fill-rule="evenodd"/>']}
- const badge=(kind,x,y,s,label)=>`<g transform="translate(${x} ${y}) scale(${s})" class="badge"><title>${esc(label||ICON[kind][0])}</title><circle r="8.5"/>${ICON[kind][1]}</g>`
+ const badge=(kind,x,y,s,label)=>`<g transform="translate(${x} ${y}) scale(${s})" class="badge"><title>${esc(label||ICON[kind][0])}</title>${signs?signs.badge(kind):`<circle r="8.5"/>${ICON[kind][1]}`}</g>`
  let tab='0',zoom=0,drawn=null
  function marks(level){
    const out=[],add=(kind,x,z,label)=>{if(!out.some(m=>m.kind===kind&&Math.hypot(m.x-x,m.z-z)<(kind==='till'?14:3.5)))out.push({kind,x,z,label})}
@@ -245,9 +248,18 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
  // Pixels a metre: enough for names, and the whole floor where there is room for it.
  const scale=B=>Math.max(innerWidth<700?7.5:6,Math.min(sheet.clientWidth/B.w,sheet.clientHeight/B.h))*Math.pow(1.35,zoom)
  const overlap=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]))
+ function sectors(){
+   const floors=D.floors?.B||[],stripe=tag=>(P.items||D.items||[]).find(i=>i.l==='B'&&i.k==='stripe'&&i.tag===tag)?.b
+   const south=stripe('South sector'),north=stripe('North sector');if(!south||!north)return []
+   const band=s=>floors.filter(([,z,w,d])=>w>40&&z<=s[1]&&z+d>=s[1])
+   const narrow=floors.filter(([,z,w])=>w<=8&&z>=north[1]),long=narrow.filter(b=>b[3]>20),meets=(a,b)=>a[0]<=b[0]+b[2]+.5&&b[0]<=a[0]+a[2]+.5&&a[1]<=b[1]+b[3]+.5&&b[1]<=a[1]+a[3]+.5
+   const spur=[...long];for(const b of narrow)if(!spur.includes(b)&&spur.some(a=>meets(a,b)))spur.push(b)
+   return [{key:'south',name:'South sector',rects:band(south)},{key:'north',name:'North sector',rects:band(north)},
+     {key:'spine',name:'Spine Street',rects:floors.filter(([x,,w,d])=>d>30&&d>w*2&&x<south[0])},{key:'spur',name:'Seed Spur',rects:spur}].filter(s=>s.rects.length)
+ }
  function drawMap(){
    if(tab==='out')return drawOutside()
-   const level=tab,B=bounds(level),ppm=scale(B),X=x=>+(x-B.x0).toFixed(2),Z=z=>+(B.z1-z).toFixed(2),px=n=>n/ppm
+   const level=tab,B=bounds(level),drawn0=B,ppm=scale(B),X=x=>+(x-B.x0).toFixed(2),Z=z=>+(B.z1-z).toFixed(2),px=n=>n/ppm
    const rect=([x,z,w,d],cls,extra='')=>`<rect class="${cls}" x="${X(x)}" y="${Z(z+d)}" width="${w}" height="${d}" ${extra}/>`
    const path=pts=>'M'+pts.map(([x,z])=>X(x)+' '+Z(z)).join('L')
    const button=(act,label)=>`role="button" tabindex="0" data-go="${act}" aria-label="${esc(label)}"`
@@ -266,15 +278,17 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
    const icons=marks(level),taken=icons.map(m=>[m.x-px(11),m.z-px(11),px(22),px(22)])
    for(const b of D.floors?.[level]||[])base+=rect(b,'slab')
    for(const b of D.holes?.[level]||[])base+=rect(b,'hole')
+   const zones=level==='B'?sectors():[]
+   for(const s of zones)for(const b of s.rects)base+=rect(b,'sector',`fill="${SECTORS[s.key]}"`)
    const built=(x,z)=>(D.floors?.[level]||[]).some(b=>inBox(b,x,z))||rooms.some(r=>r.level===level&&inBox(r.b,x,z))
    for(const m of icons)if(!built(m.x,m.z))base+=`<circle class="garden" cx="${X(m.x)}" cy="${Z(m.z)}" r="${Math.max(4,px(20))}"/>`
    for(const [name,[x,z,y]] of Object.entries(P.stops||{}))if(stopLevel(y)===level&&!built(x,z)){const [x0,x1,z0,z1]=P.platforms?.[name]||[x-3,x+3,z-3,z+3];base+=rect([x0-4,z0-4,x1-x0+8,z1-z0+8],'garden','rx="4"')}
    for(const i of P.items||D.items||[])if(String(i.l)===level&&i.k==='lane')base+=rect(i.b,/walk/i.test(i.tag)?'lane walk':'lane')
    const here=lands.filter(l=>String(l.level)===level).sort((a,b)=>area(b.outline)-area(a.outline))
-   for(const l of here){const c=LANDS[l.land];ground+=`<path class="land" d="${[l.outline,...(l.holes||[])].map(r=>path(r)+'Z').join('')}" fill="${c.floor[1]}" stroke="${c.wall[2]}" fill-rule="evenodd" ${button('land:'+l.land,c.name)}><title>${esc(c.name)}</title></path>`}
+   for(const l of here){const c=LANDS[l.land];ground+=`<path class="land" d="${[l.outline,...(l.holes||[])].map(r=>path(r)+'Z').join('')}" fill="${mix(c.floor[1],'#f6ecd4',.62)}" stroke="${c.wall[1]}" fill-rule="evenodd" ${button('land:'+l.land,c.name)}><title>${esc(c.name)}</title></path>`}
    const shown=rooms.filter(r=>r.level===level)
    for(const r of shown){
-     const [x,z,w,d]=r.b,[field,edge]=D.palette?.[r.p]||['#5a4a80','#8d7ab8'],ink=lum(field)>.55?'#1d1230':'#fff4da'
+     const [x,z,w,d]=r.b,land=landAt(level,x+w/2,z+d/2),c=land&&LANDS[land],[field,edge]=c?[c.wall[1],c.metal[0]]:D.palette?.[r.p]||['#5a4a80','#8d7ab8'],ink=lum(field)>.55?'#1d1230':'#fff4da'
      named+=`<g class="room" ${button('room:'+r.id,r.name)}><title>${esc(r.name)}</title>${rect([x+.15,z+.15,w-.3,d-.3],'',`rx="1.2" fill="${field}" stroke="${edge}"`)}<g fill="${ink}">${fitted(r.name,x+w/2,z+d/2,w-.6,d-.4,'rname')}</g></g>`
    }
    // the spring: a round eye with its spiral
@@ -299,6 +313,7 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
      for(const size of sizes)for(const per of [99,11]){
        const lines=wrap(str,per),w=px(size)*.6*Math.max(...lines.map(l=>l.length)),h=px(size)*1.15*lines.length
        for(const [x,z,room] of spots){
+         if(x-w/2<drawn0.x0||x+w/2>drawn0.x1)continue // the sheet's own edge would cut it
          const q=[x-w/2,z-h/2,w,h],hit=taken.reduce((s,b)=>s+overlap(q,b),0)/(w*h),score=hit*100-Math.min(room,6)/20-size/40-(per>11?.05:0)
          if(!best||score<best.score)best={score,hit,q,x,z,w,h,size}
        }
@@ -307,6 +322,11 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
      taken.push(best.q)
      return `<g class="${cls}">${text(str,best.x,best.z,best.w*1.02,best.h*1.02,'',best.size)}</g>`
    }
+   for(const s of zones){
+     const [x,z,w,d]=[...s.rects].sort((a,b)=>b[2]*b[3]-a[2]*a[3])[0],tall=d>w,spots=[]
+     for(let i=1;i<8;i++)for(const off of [0,-2.5,2.5])spots.push(tall?[x+w/2+off,z+d*i/8,8-Math.abs(4-i)]:[x+w*i/8,z+d/2+off,8-Math.abs(4-i)])
+     labels+=settle(s.name,spots,[13,12,11],'lname sector')
+   }
    for(const n of names(level)){
      const spots=[];for(let d=0;d<=8;d+=1)for(const k of d?[-d,d]:[0])spots.push(n.along==='z'?[n.x,n.z+k,8-d]:[n.x+k,n.z,8-d])
      labels+=settle(n.name,spots,[11,10],'lname street')
@@ -314,7 +334,12 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
    for(const key of new Set(here.map(l=>l.land))){
      const o=here.find(l=>l.land===key).outline,xs=o.map(p=>p[0]),zs=o.map(p=>p[1]),spots=[]
      for(let x=Math.min(...xs)+1;x<Math.max(...xs);x+=1)for(let z=Math.min(...zs)+1;z<Math.max(...zs);z+=1)if(inside(o,x,z))spots.push([x,z,edgeDist(o,x,z)])
-     labels+=settle(LANDS[key].name,spots,[13,11,10],'lname')
+     const before=taken.length,name=settle(LANDS[key].name,spots,[13,12,11],'lname')
+     labels+=name
+     if(name&&signs){ // above the name, or below, wherever it touches nothing
+       const [bx,bz,bw,bh]=taken[before],s=px(22),mx=bx+bw/2
+       for(const mz of [bz+bh+s*.62,bz-s*.62]){const q=[mx-s*.6,mz-s*.6,s*1.2,s*1.2];if(!taken.some(t=>overlap(q,t)>0)){taken.push(q);labels+=signs.crest(key,X(mx),Z(mz),s);break}}
+     }
    }
    const small=Math.min(px(1.05),.2)
    const you=`<g class="you" data-you><title>You are here</title><circle r="${px(13)}"/><path d="M0 ${-px(12)}L${px(8)} ${px(8)}L0 ${px(4)}L${-px(8)} ${px(8)}Z"/></g>`
@@ -333,7 +358,7 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
    const S=D.site||{},mid=([x0,x1,z0,z1])=>[(x0+x1)/2,(z0+z1)/2],out=[]
    const add=(name,x,z,tx,tz,view)=>out.push({name,x,z,tx,tz,view})
    if(S.Walk)add('Covered walk',...mid(S.Walk),0,10)
-   add('Front plaza',-17,-25,-8,-10);add('Front garden',13,-30,13,-18)
+   add('Front plaza',-17,-25,-8,-10);add('Front garden',13,-23,13,-14)
    if(S.Motor)add('Car park',...mid(S.Motor),(S.Motor[0]+S.Motor[1])/2,0)
    if(S.Dock)add('Arrival dock',...mid(S.Dock),30,0)
    if(S.Road)add('Crew road',-86,(S.Road[2]+S.Road[3])/2,-150,(S.Road[2]+S.Road[3])/2)
@@ -346,38 +371,11 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
    for(const [key,name] of [['Great Wheel','Great Wheel'],['Tide Ring · boats','Tide Ring']]){const at=named(key);if(at)add(name,...at,...at,'bayWhole')}
    return out
  }
- function outsideBounds(){
-   const xs=[-92,84],zs=[-98,8]
-   for(const s of spots){xs.push(s.x-12,s.x+12);zs.push(s.z-7,s.z+7)}
-   const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs)
-   return {x0,z0,x1,z1,w:x1-x0,h:z1-z0}
- }
  function drawOutside(){
    spots=grounds()
-   const B=outsideBounds(),ppm=Math.max(innerWidth<700?5:4,Math.min(sheet.clientWidth/B.w,sheet.clientHeight/B.h))*Math.pow(1.35,zoom),px=n=>n/ppm
-   const X=x=>+(x-B.x0).toFixed(2),Z=z=>+(B.z1-z).toFixed(2),path=pts=>'M'+pts.map(([x,z])=>X(x)+' '+Z(z)).join('L')
-   const rect=([x0,x1,z0,z1],cls,rx=1.5)=>`<rect class="${cls}" x="${X(x0)}" y="${Z(z1)}" width="${x1-x0}" height="${z1-z0}" rx="${rx}"/>`
-   let g=`<rect class="grass" width="${B.w}" height="${B.h}" rx="6"/>`
-   for(const [k,cls] of [['Motor','park'],['Drop','park'],['Road','road'],['Taxi','road'],['Dock','paved'],['Walk','paved']])if(D.site?.[k])g+=rect(D.site[k],cls)
-   g+=rect([-41,41,-14,-2],'paved')
-   const rail=P.platforms?.RAIL;if(rail)g+=rect([rail[0]-7,rail[1]+5,rail[2]-3,rail[3]+3],'garden',5)
-   if(shore){
-     const [bx,bz,rx,rz]=shore.beach,p=shore.pier
-     g+=`<path class="water" d="${path(shore.lake)}Z"/><ellipse class="sand" cx="${X(bx)}" cy="${Z(bz)}" rx="${rx}" ry="${rz*.7}"/>`
-     g+=`<path class="walk" d="${path(shore.walk)}"/><path class="deck" d="${path([p.from,p.to,p.head])}"/><circle class="boards" cx="${X(p.head[0])}" cy="${Z(p.head[1])}" r="8"/><circle class="boards" cx="${X(shore.lookout.at[0])}" cy="${Z(shore.lookout.at[1])}" r="4.7"/>`
-   }
-   const track=(P.track||[]).filter((_,i)=>i%6===0).map(([x,z])=>[x,z]);if(track.length)g+=`<path class="track far" d="${path(track)}"/>`
-   // the store, as far south as the sheet goes; its floors have their own tabs
-   let store='';for(const [x,z,w,d] of D.floors?.['0']||[]){const top=Math.min(z+d,B.z1);if(top>z)store+=rect([x,x+w,z,top],'store',.5)}
-   g+=`<g role="button" tabindex="0" data-level="0" aria-label="Inside the store">${store}<text class="house" x="${X(0)}" y="${Z(4)}" font-size="${px(16)}">Wonder Wheel</text></g>`
-   const taken=[],words=spots.map((s,i)=>{
-     const em=px(11.5),w=s.name.length*em*.62,h=em*1.2
-     let dz=px(15);for(const d of [15,-17,30,-32,45]){const q=[s.x-w/2,s.z-px(d)-h/2,w,h];if(!taken.some(t=>overlap(q,t))){dz=px(d);break}}
-     taken.push([s.x-w/2,s.z-dz-h/2,w,h],[s.x-px(7),s.z-px(7),px(14),px(14)])
-     return `<g class="spot" role="button" tabindex="0" data-go="spot:${i}" aria-label="${esc(s.name)}"><circle class="hit" cx="${X(s.x)}" cy="${Z(s.z)}" r="${px(20)}"/><circle class="dot" cx="${X(s.x)}" cy="${Z(s.z)}" r="${px(5.5)}"/><g class="lname"><text font-size="${em}" x="${X(s.x)}" y="${Z(s.z)+dz+em*.34}">${esc(s.name)}</text></g></g>`
-   }).join('')
+   const B=outsideBounds(spots),ppm=Math.max(innerWidth<700?5:4,Math.min(sheet.clientWidth/B.w,sheet.clientHeight/B.h))*Math.pow(1.35,zoom),px=n=>n/ppm
    const you=`<g class="you" data-you><title>You are here</title><circle r="${px(13)}"/><path d="M0 ${-px(12)}L${px(8)} ${px(8)}L0 ${px(4)}L${-px(8)} ${px(8)}Z"/></g>`
-   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="The grounds outside">${g}${words}${you}</svg>`
+   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="The grounds outside">${outsideSheet({B,ppm,D,P,shore,spots,named,esc})}${you}</svg>`
    map.querySelector('.legend').innerHTML=`<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg>You, and the way you face</span><span>Choose a name to go there</span>`
    drawn={level:'out',B,ppm}
    for(const b of map.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',String(b.dataset.level==='out'))
@@ -401,6 +399,8 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
    show(map);drawMap();centre()
    clearInterval(ticking);ticking=setInterval(place,100)
  }
+ // a walk's mouse capture can land just after the map has opened
+ document.addEventListener('pointerlockchange',()=>{if(map.open&&document.pointerLockElement)document.exitPointerLock()})
  map.addEventListener('close',()=>clearInterval(ticking))
  window.study.map=openMap // M in a walk and the map boards in the park call this
  function travel(act){
@@ -453,6 +453,16 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
    list.querySelector('.none').hidden=any
  })
  list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){places.close();visit(b.dataset.view)}})
+
+ // ---- the passport ----
+ const book=passport({lands:LANDS,friends,prizes,painter,dialog,show,finale:()=>window.study.finale?.()})
+ window.study.passport=book
+ $('passbtn').onclick=()=>book.open()
+ addEventListener('keydown',e=>{ // P is also the walk's mouse capture, which a click does; in a shift it stays the shift's
+   if(e.code!=='KeyP'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||busy()||e.target.matches?.('input,select,textarea'))return
+   if(document.body.classList.contains('working')&&!document.body.classList.contains('strolling'))return
+   e.stopImmediatePropagation();e.preventDefault();book.open()
+ })
 
  // ---- the bar and More ----
  const panel=$('more'),moreButton=$('morebtn')

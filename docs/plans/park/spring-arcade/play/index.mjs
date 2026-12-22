@@ -176,7 +176,7 @@ export function workShift(view){
      setTimeout(()=>{if(off&&m.classList.contains('active'))m.click();if(!shift&&!roam&&h!=null)S().hour?.(h)},off?80e3:47e3);return}
    if(a==='restart'){prepare({mode});return begin()}
    if(!running)return
-   if(roam)return a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?openMap():a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0
+   if(roam)return a==='passport'?window.study?.passport?.open():a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?openMap():a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0
    if(a==='scan')shift.act('use')
    else if(a==='cart')shift.act('cart')
    else if(a==='level')pitch=0

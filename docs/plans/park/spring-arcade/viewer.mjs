@@ -25,7 +25,8 @@ import {setRegions,moveObjects,movePoint} from './park/relocate.mjs'
 import {startMoves} from './park/moves.mjs'
 import {theatre,sluice} from './theatre.mjs'
 import {workShift} from './play/index.mjs'
-import {touch} from './park/touch.mjs'
+import {touch,PRIZE_NAMES} from './park/touch.mjs'
+import {FIGURES} from './park/figures.bin.mjs'
 import {streets} from './park/streets.mjs'
 import {landFront} from './park/land-front.mjs'
 import {landNorth} from './park/land-north.mjs'
@@ -50,6 +51,7 @@ import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound
 import {headcount} from './park/motion.mjs'
 import {page} from './park/page.mjs'
 import {LAKE,WALK} from './park/shore.mjs'
+import {icon,emblem} from './park/signage.mjs'
 import {PIER,LOOKOUT} from './park/lake.mjs'
 import {prune} from './park/near.mjs'
 import * as T from 'three'
@@ -65,25 +67,25 @@ kit(world)
 // Regions: where each finished room and cluster was modelled, and where the plan puts it now.
 setRegions(ctx.P.moves)
 const build=steps=>{for(const [name,step] of Object.entries(steps)){ctx.src=name;const t=performance.now();step();(ctx.times??={})[name]=Math.round(performance.now()-t)}ctx.src=''}
-await step('Shaping the mountain')
+await step('Raising the mountain and the station')
 build({site,structure,spring,arrival,skyCoach,treeStation})
 paintSky(horizon())
-await step('Building the shops')
+await step('Building the theatre')
 for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,0,18],sluice]]){
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
-await step('Filling the shelves')
+await step('Furnishing the rooms')
 build({fit,boh,backstage,sniffle,crewFeast,shiftBriefing,stockControl,canopyDining,arrivalDock,
  ...(ctx.P.streets?{}:{signs}),seedCourt,brightBypass,tideWay,scenicTrim,worldSurfaces,nightRig})
 // New work drawn straight in the present plan. The streets come last: they close the kit's instancing.
-await step('Raising the lands and laying the streets')
+await step('Laying out the lands and streets')
 if(ctx.P.streets){ctx.plan=true;build({landFront,landNorth,landLoop,landAttic,landCrew,landOut,washrooms});ctx.plan=false;build({streets})}
 await step('Setting everything in place')
 ctx.finish()
-await step('Letting the water in')
+await step('Filling the lake')
 finishWater()
-await step('Waking the characters')
+await step('Wiring the lights')
 const views={
  'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
  'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
@@ -503,7 +505,7 @@ window.onhashchange=()=>choose(location.hash.slice(1))
 const still=location.search.includes('still')
 if(still)tune.set(0) // captures always use the best picture
 resize();lighting();choose(location.hash.slice(1))
-await step('Lighting the lamps')
+await step('Lighting the first view')
 // Materials are prepared in the background first, so the page never freezes: day before the first frame, night soon after.
 const opened=(still?Promise.resolve():lens.warm(world,cam).catch(()=>{})).then(()=>{
  draw();prev=performance.now();requestAnimationFrame(tick)
@@ -595,5 +597,5 @@ function setHour(h){
 window.study={reset(){visible.reset();dirty=true},get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,march,marchOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
 // The page round the park: opening card, map, places.
 const shoreline={lake:LAKE,walk:WALK,pier:PIER,lookout:LOOKOUT,beach:[48.8,-28.4,14.5,8.2]}
-page({ctx,cam,views,levels,choose,state:()=>({deck,cut}),shore:shoreline})
+page({ctx,cam,views,levels,choose,state:()=>({deck,cut}),shore:shoreline,painter:{icon,emblem},friends:FIGURES,prizes:PRIZE_NAMES})
 })().catch(e=>setTimeout(()=>{throw e}))

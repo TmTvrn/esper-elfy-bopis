@@ -14,6 +14,7 @@ import './props-b.mjs'
 import './props-use.mjs'
 import './props-out.mjs'
 import './props-crew.mjs'
+import './geode.mjs'
 import './figures.mjs'
 
 // Floor finish stands 8 cm above the slab everywhere, level with the room floors.

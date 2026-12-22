@@ -84,22 +84,8 @@ export default function build(){
  // #23 Melt House: the cloud badge above the menu board (0.7 x 0.34 cream badge, 0.85 x 0.19 name sign, 0.46 x 0.07 ICE CREAM strip
  // at the front). The logo covers all three, so it floats 1.8 cm clear of the name sign's face, which sits at x -20.058.
  logo('burger1',meltHouse,[-20.04,9.72,4.05],[1,0],[.95,.95*211/256],{})
- // C11 main entrance threshold (rotation 2). The lintel over "The sixth berth" (face plan z 8.6, x +/-3, y 2.85..5.5) was a blank
- // mauve slab above a small sign, and the portal opening had no warm edge to find from outside. Finish the lintel with a lit brass
- // frame and a violet spring emblem (a rising drop in ripple rings, the park's way-home symbol), and lay a flush brass sill across the
- // portal at z 0.9. Everything is thin, outside the 6 m walking width, and flat on the floor, so carts, staff and the Tidekeeper
- // reveal (glints stay hidden behind this lintel until z 12) are unchanged.
+ // Main entrance: a flush brass sill across the portal. The old lintel frame is gone, so the way to the Tidekeeper is open.
  ctx.group('shell0')
- const {box,put,tube}=ctx, BR='#ffb845', VI='#8a5cf0', TE='#4cd6c5'
- box(0,5.43,8.5,6.1,.12,.06,BR,0,0,0,true)                      // top frame
- box(0,2.86,8.5,6.1,.07,.06,BR,0,0,0,true)                      // sill under the sign
- for(const s of [-1,1])box(s*3.0,4.17,8.5,.1,2.65,.06,BR,0,0,0,true)
- box(0,4.6,8.52,4.8,1.2,.03,'#2b1d4d')                           // quiet panel behind the emblem
- put('seed',0,4.5,8.48,.27,.27,.03,VI,0,0,0,true)                // drop body
- put('tri',0,4.62,8.47,.5,.58,.03,VI,0,0,0,true)                  // drop tip, base wider than the seed so the join is hidden
- for(const [r,c] of [[.6,TE],[.9,BR]]){
-   const pts=Array.from({length:25},(_,i)=>{const t=i/24*Math.PI*2;return [r*1.6*Math.cos(t),4.5+r*.52*Math.sin(t),8.45]})
-   tube(pts,.02,c,true)
- }
+ const {box}=ctx, BR='#ffb845'
  box(0,.025,.9,7.6,.025,.34,BR,0,0,0,true)                       // brass sill across the portal, 2.5 cm proud
 }

@@ -59,7 +59,7 @@ export function burnScene(scene,ctx,extra=[],why){
    scene.traverse(o=>{
      if(!o.isMesh||!o.geometry?.attributes.position||extra.includes(o))return
      let k='',vis=true;for(let q=o;q;q=q.parent){if(groups.has(q))k=groups.get(q);if(extra.includes(q))vis=false}
-     if(!vis||SKIP.test(k))return
+     if(!vis||SKIP.test(k)||/^walkers/.test(o.name))return // people on the move are not walls
      who=k+'/'+o.name;const mat=Array.isArray(o.material)?o.material[0]:o.material
      if(mat.transparent&&mat.opacity<.95||mat.blending===2)return
      const g=o.geometry;g.boundingBox||g.computeBoundingBox()

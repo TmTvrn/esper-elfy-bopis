@@ -11,8 +11,8 @@ GROUPS=[
  ('The Loop',"",r'^(land-loop|loop-.*|minis.*)\.'),
  ('The Attic',"",r'^(land-attic|attic-.*)\.'),
  ('Crew side and Underway',"",r'^(land-crew|crew-.*)\.'),
- ('Outdoors',"",r'^(land-out|palace|rail|carpark|lake|lakelife|shore|spiral)\.'),
- ('How the page works',"",r'^(page|quick|lean|near|relocate)\.'),
+ ('Outdoors',"",r'^(land-out|geode|palace|rail|carpark|lake|lakelife|shore|spiral)\.'),
+ ('How the page works',"",r'^(page|map-art|passport|quick|lean|near|relocate)\.'),
  ('Tools that write other files',"Run by hand; the results are kept.",r'(-bake\.|^fill-skip\.mjs|^fill\.py|^worn\.py|^index\.py)'),
 ]
 def about(path):

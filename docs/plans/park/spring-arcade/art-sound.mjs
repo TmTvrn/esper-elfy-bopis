@@ -1655,7 +1655,8 @@ export default function build(){
  function cardBack(put3,P,at,w,h0,h1,kind){
   const h=h1-h0,m=(h0+h1)/2,felt=kind?'#12666c':'#7a1f63',edge=kind?'#ff8a3c':'#ffb533'
   put3('box',0,m,.006,w-.03,h-.02,.012,felt)
-  for(const s of [-1,1]){put3('box',s*(w/2-.02),m,.018,.05,h+.03,.034,edge);put3('box',0,s>0?h1:h0,.018,w+.02,.05,.034,edge);for(const q of [0,1])put3('seed',s*(w/2-.02),q?h1:h0,.03,.075,.075,.06,'#fff0c0')}
+  for(const s of [-1,1]){put3('box',s*(w/2-.02),m,.018,.05,h+.03,.034,edge);put3('box',0,s>0?h1:h0,.018,w+.02,.05,.034,edge);for(const q of [0,1])put3('seed',s*(w/2-.02),q?h1:h0,.03,.042,.042,.04,'#c9862f')}
+  for(let i=0;i<11;i++){const q=w/11,t=[.04,.1,.05,.14,.08,.03,.09,.15,.06,.11,.04][10-i];put3('box',-w/2+q*(i+.5),h1+.02+t/2,.012,q-.012,t,.02,[felt,edge][i%2])}
   for(let i=1;i<5;i++)put3('box',-w/2+w*i/5,m,.014,.008,h-.06,.006,kind?'#0c4a55':'#5a1450')
   const disc=(x,y,r,c)=>press(P,x,y,16,[[r,.014,'#1c1030'],[r,.028,'#3b2560'],[r*.86,.031,'#5d3f8c'],[r*.84,.031,'#2a1a48'],[r*.62,.032,'#5d3f8c'],[r*.6,.032,'#2a1a48'],[r*.42,.034,c],[r*.3,.034,'#fff0c0'],[r*.1,.036,c],[0,.036,'#2a1a48']])
   const coil=(x,y,c)=>{put3('post',x,y+.075,.035,.022,.07,.022,'#e2a23c',PI/2);wire(sequence(22,i=>P(x+(.055+.004*(i%3))*sin(i*.86),y+.02+(.07+.002*i)*cos(i*.86),.024+.0016*i)),.009,c)}

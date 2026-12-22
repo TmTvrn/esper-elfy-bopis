@@ -161,7 +161,9 @@ export function arrival(){
  }
 
  // A flush ceramic path running inside the arch (z in [-15, 0]); the outer promenade segment (z in [-36, -15]) uses L00 paving, border, and rail (#106).
- for(let j=14;j<24;j++){
+ // The new plan carries the L00 paving all the way to the doors instead, through the geode of park/geode.mjs.
+ const cut=!!ctx.P.streets
+ if(!cut)for(let j=14;j<24;j++){
    const z=-36+j*1.5
    for(let i=0;i<10;i++){
      const x=-8+1.6*i,p=(u,v)=>[x+u*.8,-.003,z+v*1.5]
@@ -170,7 +172,7 @@ export function arrival(){
    }
  }
  // Subtle warm-plum stone mortar joints framing the inner avenue tiles.
- for(let j=15;j<24;j+=2){
+ if(!cut)for(let j=15;j<24;j+=2){
    const z=-36+j*1.5
    quad([-8,-.001,z-.018],[8,-.001,z-.018],[8,-.001,z+.018],[-8,-.001,z+.018],'#cf8668','#d89274','#d89274','#cf8668')
  }
@@ -193,13 +195,13 @@ export function arrival(){
      m.name=name
      site.add(m)
    }
-   const z0=-36, z1=-15, xIn=7.64, xOut=7.89
+   const z0=-36, zPave=cut?-.15:-15, z1=cut?-9.6:-15, xIn=7.64, xOut=7.89       // border and rail stop where the fire lane begins
    // 1. Basalt paving field (2.0 m x 2.0 m, UV = (worldX/2, -worldZ/2), +G north, flipY=true).
    const pPos=[
-     -xIn,-.003,-z0,   xIn,-.003,-z0,   xIn,-.003,-z1,  -xIn,-.003,-z1
+     -xIn,-.003,-z0,   xIn,-.003,-z0,   xIn,-.003,-zPave,  -xIn,-.003,-zPave
    ]
    const pUv=[
-     -xIn/2,z0/2,      xIn/2,z0/2,      xIn/2,z1/2,     -xIn/2,z1/2
+     -xIn/2,z0/2,      xIn/2,z0/2,      xIn/2,zPave/2,     -xIn/2,zPave/2
    ]
    buildL00(pPos,pUv,[0,1,2, 0,2,3],new T.MeshStandardMaterial({
      map:l00Tex(l00PavingBaseUrl,true,T.RepeatWrapping),
@@ -307,17 +309,18 @@ export function arrival(){
      cutBox([s*(rx+.2),.63,z+depth/2],1.06,.11,depth+.28,honey)
    }
  }
- for(const [i,z] of [-12.85,-10.05,ctx.P.streets?-.2:-1.48].entries()){
-   arch(z,[6.48,6.06,4.45][i],[3.22,3.32,3.98][i],i?1.16:2.8)
-   if(ctx.P.streets&&i===2)continue          // the third arch frames the name on the hull
+ for(const [i,z] of [-12.85,-10.05,cut?-.2:-1.48].entries()){
+   if(cut&&i===1)continue
+   arch(z,[6.48,6.06,4.45][i],[3.22,3.32,3.98][i],i?1.16:cut?.35:2.8)
+   if(cut)continue                           // the geode hangs its own lamp; the third arch frames the name on the hull
    const y=3.39+i*.18
    // Glowing faceted amber ceiling diamond-lozenge chandelier along the receding arch sightline.
    lathe([0,y,z+.3],[[-.56,0,0,pearl],[-.22,.88,.72,'#fff55e'],[-.13,.98,.78,gold],[-.04,1.02,.8,light],[.16,.48,.38,bronze],[.36,0,0,gold]],8)
    for(let j=0;j<8;j++)pipe([[0,y-.56,z+.3],[.88*cos(j*pi/4),y-.22,z+.3+.72*sin(j*pi/4)]],.025,gold)
  }
  // Illuminated toy-shop display bays lining the inner arch walls (strictly outside |x|<4.4 so the walk stays wide open).
- for(const s of seams){
-   for(let k=0;k<(ctx.P.streets?1:3);k++){
+ if(!cut)for(const s of seams){
+   for(let k=0;k<3;k++){
      const z=-10.6+k*2.75, x=s*(4.95-k*.16)
      cutBox([x,1.65,z],.18,2.65,2.28,'#e58644')
      cutBox([x-s*.07,2.92,z],.26,.16,2.38,honey)

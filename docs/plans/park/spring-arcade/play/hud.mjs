@@ -129,7 +129,7 @@ export class Hud{
    const C=s.choice,b=(k,t,a,c='')=>`<button ${a} class="${c}"><kbd>${k}</kbd>${esc(t)}</button>`,said=s.events.length?(this.saidAt=performance.now(),this.said=s.events.splice(0).filter(e=>e.tone==='info').at(-1)?.text||''):performance.now()-(this.saidAt||0)<2600?this.said:''
    const R=s.ride
    this.set(this.line,'line',C?`<b>${esc(C.title)}</b>`+C.options.map((o,i)=>b(i+1,o.label,`data-pick="${i}"`,'go')).join('')
-     :`<b>${esc(said||(s.aboard?'On the train':s.outside?'Outdoors':LEVEL[s.me.l]))}</b>`+(prompt&&!R?b('E',prompt,'data-do="scan"','go'):'')+(map?b('M','Map','data-do="mute"'):'')+b('Esc','Stop walking','data-do="releaseMouse"'))
+     :`<b>${esc(said||(s.aboard?'On the train':s.outside?'Outdoors':LEVEL[s.me.l]))}</b>`+(prompt&&!R?b('E',prompt,'data-do="scan"','go'):'')+(map?b('M','Map','data-do="mute"'):'')+b('P','Passport','data-do="passport"')+b('Esc','Stop walking','data-do="releaseMouse"'))
    this.dot.hidden=!free||!!R;this.dot.classList.toggle('on',!!prompt)
    this.riding(R,s)
  }

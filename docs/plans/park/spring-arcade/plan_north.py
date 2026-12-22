@@ -173,7 +173,7 @@ def small_():
     for x in (17,22,27.5,33,38):P('pendant','yard',L,x,54,0,y=5.05)
     # Skyway, Tumble Grove
     P('bin1','yard',L,25.4,44.6,WEST)
-    P('bench','paper',L,16.05,63.9,EAST)
+    P('bench','paper',L,17.0,63.1,NORTH)
     P('bin1','midway',L,-3.55,82.9,EAST)
     P('bench','orchard',L,28.6,36.7,0);P('bin1','orchard',L,26.6,29.3,EAST)
     P('bin1','orchard',L,34.75,31.25,WEST)
@@ -181,7 +181,7 @@ def small_():
     for x,z in ((29.2,28),(34.8,28.6),(29.2,33.6),(35,33)):P('pendant','orchard',L,x,z,0,y=5.0)
     # East Gate and the Rail door
     P('map','star',L,28.6,23.4,0)
-    P('bench','star',L,37.6,23.2,0);P('bin','star',L,33.9,23.2,0)
+    P('bench','star',L,37.6,23.2,0);P('bin','star',L,34.6,24.45,0)
     P('clock','star',L,35.7,23.3,0)
     P('planter','star',L,26.3,23.4,0)
     for x in (27,33.4,38):P('pendant','star',L,x,20.6,0,y=5.05)
@@ -211,7 +211,7 @@ def figures_():
     F('big_drums','podium','midway',-8.05,78.2,0,.4);F('buzzglow','plinth','midway',-17.6,82.8,EAST,.45);F('scoreblaze','plinth','midway',-6.3,83.4,WEST,.45,.97)
     F('shardling','plinth','dig',5.7,58.9,-.5,.45);put('fig_the_forgotten','dig',L,-2.6,60.4,EAST)
     put('case','dig',L,6.3,63.4,WEST);put('fig_periscout','dig',L,6.25,63.2,WEST,y=1.05,s=.3);put('fig_vug','dig',L,6.25,63.6,WEST,y=.55,s=.32);put('fig_vug','dig',L,6.25,63.2,WEST,y=1.55,s=.32)
-    F('big_crayons','podium','paper',17.2,58.5,-.5,.4);F('big_tread','podium','orchard',31.2,35.4,0,.4,.913)
+    F('big_crayons','podium','paper',18.2,58.3,-.5,.4);F('big_tread','podium','orchard',31.2,35.4,0,.4,.913)
     F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.1,49.6,.5,.4,.913)
     put('fig_sighing_arch','dig',L,-9.4,58.6,.25)
 

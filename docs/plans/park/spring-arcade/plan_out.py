@@ -1,6 +1,11 @@
 """Outdoors, metres on the site plane (y 0 is the plaza). Owner of this file: whoever builds the arrival. Level name for outdoor things is '0'."""
 from plankit import *
 def lay():
+    # The geode at the gate (park/geode.mjs): a stone bench on each side of the walk, and beside each a stone that sings when touched.
+    for s,a in ((-1,EAST),(1,WEST)):put('bench_geode','','0',s*4.98,-10.66,a,y=-.01);put('songstone','','0',s*4.98,-12.3,a,y=-.01)
+    # Today's programme, on the ends of the two kiosks where the walk narrows: seen coming in and going out.
+    for s,a in ((-1,EAST),(1,WEST)):signs.append(dict(kind='times',land='tide',level='0',x=s*6.8,y=2.5,z=-17.98,ang=a,text='Today',
+        rows=[['Hourly','Turn of the Tide','Tide Court'],['2-hourly','Lantern March','The Loop'],['All day','The Grin on tour','Midway'],['All day','Fossil Dig','Diggings'],['Closing','Sky fire','The lake']]))
     # Somewhere to stop and watch the closing show over the roof, clear of the fire lane.
     for x in (-24,-28.5,-33):put('bench_out','','0',x,-11.6,NORTH,y=-.01)
     for x in (-21.3,-35.7):put('bin1_out','','0',x,-11.6,y=-.01)

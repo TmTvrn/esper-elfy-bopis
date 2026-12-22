@@ -9,7 +9,9 @@ import {frontLagoon} from './front-lagoon.mjs'
 import {frontFigures} from './front-figures.mjs'
 import {frontStore} from './front-store.mjs'
 import {frontStairs} from './front-stairs.mjs'
+import {frontPickup} from './front-pickup.mjs'
 import {frontPipe} from './front-pipe.mjs'
+import {geode} from './geode.mjs'
 export function landFront(){
- frontKeel();frontPost();frontPipe();frontGlass();frontCare();frontOut();frontLagoon();frontFigures();frontStore();frontStairs()
+ frontKeel();frontPost();frontPipe();frontGlass();frontCare();frontOut();frontLagoon();frontFigures();frontStore();frontStairs();frontPickup();geode()
 }

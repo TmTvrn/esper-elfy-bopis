@@ -59,9 +59,9 @@ const BUILD={
  wheel(b){pole(b,1.98);b.ring(.31,.034,0,2.31,-.44,{c:'#ff8fb8',glow:true,m:4,n:18});b.ball(.085,0,2.31,-.44,{c:CREAM,glow:true,detail:1})
   for(let i=0;i<6;i++){const a=i*PI/3;b.bar([[0,2.31,-.44],[.31*sin(a),2.31+.31*cos(a),-.44]],.012,{c:BRASS,n:3,smooth:false});b.ball(.058,.31*sin(a),2.31+.31*cos(a),-.44,{c:[POP,'#8ff6ff','#a6f58a'][i%3],glow:true,detail:0})}tassel(b,1.98,'#8ccf5c')}}
 const floatBody=b=>{
- b.chamfer(.86,.2,1.5,0,.3,0,{c:'#2f6f8f',r:.07});b.chamfer(.92,.06,1.56,0,.42,0,{c:BRASS,r:.02})
+ b.chamfer(.86,.2,1.5,0,.3,0,{c:'#2f6f8f',r:.07});b.chamfer(.92,.06,1.56,0,.42,0,{c:WARM,glow:true,r:.02})
  for(const s of[-1,1]){for(const z of[-.5,.5]){b.cyl(.17,.1,s*.4,.17,z,{c:INK,rz:PI/2,n:12});b.cyl(.075,.12,s*.4,.17,z,{c:'#ff8fb8',rz:PI/2,n:8})}
-  for(let i=0;i<6;i++){const z=-.62+i*.25;b.slab([[-.11,0],[.11,0],[0,-.15]],.016,s*.455,.39,z,{c:[POP,'#ff7583','#8ccf5c'][i%3],ry:PI/2});b.ball(.045,s*.475,.45,z,{c:WARM,glow:true,detail:0})}
+  for(let i=0;i<6;i++){const z=-.62+i*.25;b.slab([[-.11,0],[.11,0],[0,-.15]],.016,s*.455,.39,z,{c:[POP,'#ff7583','#8ccf5c'][i%3],glow:true,ry:PI/2});b.ball(.045,s*.475,.45,z,{c:WARM,glow:true,detail:0})}
   b.bar([[s*.36,.42,.66],[s*.36,1.12,.7]],.016,{c:BRASS,n:5,smooth:false});b.ball(.11,s*.36,1.2,.7,{c:'#8ff6ff',glow:true,detail:1})}
  b.ball(.4,0,.55,.22,{c:['#2f8a86','#8fe4d8'],detail:2,s:[.98,.72,1.3]}) // the body it sleeps on
  for(let i=0;i<4;i++)b.slab([[-.09,0],[.09,0],[0,.24-.03*i]],.05,0,.76-.035*i,.2+i*.14,{c:['#ff9a52','#ff7583'][i%2],ry:PI/2})

@@ -137,7 +137,7 @@ function star2(x,y,R,r,n=5){return Array.from({length:n*2},(_,i)=>{const a=-PI/2
 export const ICONS=Object.keys(PICT)
 // pictogram in a square of side s with its top left at x,y. Drawn on a spare canvas so cut-outs show the ground.
 let spare
-function icon(g,name,x,y,s,c){
+export function icon(g,name,x,y,s,c){
  spare??=document.createElement('canvas');const n=Math.ceil(s);spare.width=spare.height=n
  const h=spare.getContext('2d');h.scale(n/100,n/100);h.fillStyle=h.strokeStyle=c;(PICT[name]||PICT.info)(h)
  g.drawImage(spare,x,y,s,s)

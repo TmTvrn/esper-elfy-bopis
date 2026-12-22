@@ -15,6 +15,7 @@ import * as T from 'three'
 import {builder,solid,lit,glass} from './kit.mjs'
 import {FIGURES} from './figures.bin.mjs'
 import {cue} from './sound.mjs'
+import {sing} from './geode.mjs'
 
 const REACH=2.2,AHEAD=Math.cos(1.1),CELL=3,MOST=3,EYE=1.6
 const WALK=new Set(['KeyW','KeyA','KeyS','KeyD','KeyQ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])
@@ -49,6 +50,7 @@ const FAMILIES=[
  [/^clock_/,'clock','Park clock','Hear the time'],
  [/^map_/,'map','Park map','Read the map'],
  [/^bell_/,'bell','Hand bell','Ring it'],
+ [/^songstone/,'song','Singing stone','Set it ringing'],
  [/^(bench_|perch_|sofa|beanbag|picnic_)/,'seat','Bench','Sit'],
  [/^(scope|lookout|spyglass)/,'scope','Lookout scope','Hold to look'],
  [/^(vending|vend_|capsule|gacha)/,'capsule','Capsule machine','Get a capsule'],
@@ -333,6 +335,8 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
    map(t){cue('tap_paper')
      if(window.study?.map)window.study.map()
      else card(t.name,`You are on ${{B:'the Underway',0:'Station level',1:'Loop level',2:'Attic level',G:'the Grin'}[t.level]||'the park floor'}.`,4)},
+   song(t){cue('tap_song');card(t.name,'Listen: the whole vault answers.',4);const p=t.mid;sing(p.x,p.y,-p.z)
+     run(t,2.4,(stage,body)=>k=>{body.scale.setScalar(1+.012*sin(k*60)*(1-k));body.rotation.y=.02*sin(k*44)*(1-k)},true)},
    bell(t){cue('bell');card(t.name,'Ting! Someone will look up and smile.',3)
      run(t,1.8,(stage,body)=>k=>{body.rotation.z=.06*sin(k*34)*(1-k)*(1-k)},true)},
    planter(t){cue('tap_rustle');card(t.name,'Something in the leaves says hello.',3.5)

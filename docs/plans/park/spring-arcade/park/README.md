@@ -87,6 +87,7 @@ The parts every land uses.
 | [front-keel.mjs](front-keel.mjs) | The way in. Guests walk under the hull of the sixth boat, lying in its cradle: stern over the door, planks lapping down to the keel overhead, cradle ribs with lanterns on both sides, and the prow leaning out over the spring court. |
 | [front-lagoon.mjs](front-lagoon.mjs) | North wall of the Agate Lagoon paint shop: a mural of the lagoon at sunrise, drips running down to the skirting, brush marks at the ends, and a last patch that is only drawn, with the ladder still in front of it. |
 | [front-out.mjs](front-out.mjs) | Outside the south front: the paved way from the pay doors to the cars, its crossing over the fire lane, and real water in the channel that runs in through the entrance arches. |
+| [front-pickup.mjs](front-pickup.mjs) | The Pickup counter, seen by a guest: a rail and a number to wait by, a bench, a table to try things on, a low ledge for small guests, a bell to call with; on top the card, stickers and ribbon; behind it an alcove for each size of order. |
 | [front-pipe.mjs](front-pipe.mjs) | Pipe Row and the Lagoon: the settling run, the filter wheel that turns, and the pool of clean water. |
 | [front-post.mjs](front-post.mjs) | The Post Office and Collect: the self-pay ring, the helper's post, the send-home desk, the guest care hatch, wall bodies. |
 | [front-stairs.mjs](front-stairs.mjs) | South-east stair hall: the lobby between the Rail side, the Pond and the stair (x 35.5 to 39.9, z 9 to 12.4), and the stairwell behind its door (z 0 to 9). |
@@ -180,6 +181,7 @@ The parts every land uses.
 | File | |
 |---|---|
 | [carpark.mjs](carpark.mjs) | The car park and the road west of it: kerbs, hedges, the covered walk to the arch, row posts, planting and parked pods. |
+| [geode.mjs](geode.mjs) | The gate between the lake walk and the doors is a geode cut in two. |
 | [lake.mjs](lake.mjs) | On and around the lake: the two rides, the pier and its sky ferry, the beach, the lookout, and places to sit and watch. |
 | [lakelife.mjs](lakelife.mjs) | Who lives on the lake, and the small things people leave along it. |
 | [land-out.mjs](land-out.mjs) | Outdoors: the mountain front, plaza, parking, Drive Up, pond and tram: everything modelled new for the present plan. |
@@ -193,8 +195,10 @@ The parts every land uses.
 | File | |
 |---|---|
 | [lean.mjs](lean.mjs) | Memory, after the park is built. |
+| [map-art.mjs](map-art.mjs) | The park map's drawings: the Outside sheet as a souvenir map, and the pictograms and land crests the signs use. |
 | [near.mjs](near.mjs) | Test pictures only: ?near=x,z,r keeps what stands within r metres of a spot and drops the rest of the park, so one corner opens faster and in far less memory. |
 | [page.mjs](page.mjs) | The page round the park: the opening card, the control bar's panels, the map, the Places list and the name of each land as you cross into it. |
+| [passport.mjs](passport.mjs) | The park passport: a stamp for each land, the friends greeted and the prizes found. |
 | [quick.mjs](quick.mjs) | Draw only what can be seen. Built from the scene at load, with no lists of objects, so it follows whatever is built. |
 | [relocate.mjs](relocate.mjs) | Every finished room was modelled at fixed plan coordinates. |
 
