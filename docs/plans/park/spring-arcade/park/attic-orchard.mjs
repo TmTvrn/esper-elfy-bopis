@@ -1,5 +1,6 @@
 // The orchard's own walls: bark cladding with nest boxes above the east windows, and the little root theatre on the ring side of the
 // tree station. Plan coordinates, floor at 12.08.
+import {ceiling} from './surfaces.mjs'
 import {builder,mix,PI,tau,sin,cos} from './kit.mjs'
 import {hash,lerp,leafBlade} from './hub.mjs'
 import {put,vine,tuft} from './attic-trail.mjs'
@@ -14,8 +15,8 @@ function nest(b,x,y,z,s,seed){const c=['#d9663f','#2f9c93','#e0a53a','#8a5cc0'][
   else{const f=['#ff9ec4','#8fe0d8','#ffc46a','#b9a2ff'][(seed*3)%4];b.ball(.17*s,0,-.02*s,-.47*s,{c:f,detail:2,s:[.95,.9,.7]});const n=seed%3===0?1:2;for(let i=0;i<n;i++){const u=n>1?(i-.5)*.14*s:0,r=(n>1?.055:.085)*s;b.ball(r,u,.02*s,-.575*s,{c:'#fffbe8',glow:true,detail:2,s:[1,1.1,.6]});b.ball(r*.5,u+.008,.02*s,-.575*s-r*.45,{c:'#1a1024',detail:1})}
    for(const q of [-1,1])b.bar([[q*.06*s,.12*s,-.5*s],[q*.12*s,.24*s,-.56*s]],.018*s,{c:f,n:4,seg:3})}
  })}
-function cladding(X,z0,z1,y0,top){
- const b=builder(),w=.36,n=Math.round((z1-z0)/w)
+function cladding(X,z0,z1,y0,top,b=builder(),done=true){
+ const w=.36,n=Math.round((z1-z0)/w)
  for(let i=0;i<n;i++){const z=lerp(z0,z1,(i+.5)/n),h=hash(i,7),yb=y0-.1-.22*h,t=top(z);let y=yb;for(let k=0;y<t-.05;k++){const e=Math.min(t,y+1.1+.9*hash(i,k)),c=BOARD[Math.floor(hash(i,k+3)*6)];b.box(.05+.035*hash(k,i),e-y-.015,(z1-z0)/n-.02,X-.04,(e+y)/2,z,{c:[mix(c,'#3a1f3c',.28),c]});y=e}
    b.tri([X-.09,yb,z-w*.45],[X-.09,yb,z+w*.45],[X-.09,yb-.13-.1*h,z],{c:'#6e4636'});b.tri([X-.09,yb,z-w*.45],[X-.09,yb-.13-.1*h,z],[X-.09,yb,z+w*.45],{c:'#6e4636'})}
  for(const [y,r] of [[y0+.02,.1],[y0+1.35,.055]])b.bar(Array.from({length:Math.ceil((z1-z0)/1.2)+1},(_,i)=>[X-.16-.03*sin(i*2.1),y+.05*sin(i*1.7),Math.min(z1,z0+i*1.2)]),r,{c:[BARK,HONEY],n:6,seg:60})
@@ -33,7 +34,7 @@ function cladding(X,z0,z1,y0,top){
  }
  for(let i=0;i<(z1-z0)*1.5;i++){const z=lerp(z0,z1,hash(i,40)),t=top(z);vine(b,X-.28-.18*hash(i,43),t-.12,z,.6+1.5*hash(i,41),i,0,.12)}
  for(let i=0;i<(z1-z0)*7;i++){const z=lerp(z0,z1,hash(i,50)),t=top(z);leafBlade(b,[X-.22,t-.1-.35*hash(i,53),z],PI+(hash(i,51)-.5)*1.7,.4+.3*hash(i,52),.16,GREEN[i%4],-.55)}
- put(b,'orchard cladding')
+ if(done)put(b,'orchard cladding')
 }
 // ---- the root theatre: a lit scene in a frame of living wood, with drawn curtains on either side ---------------------------
 function theatre(){
@@ -92,4 +93,9 @@ function story(){
  for(let i=0;i<4;i++){const z=z0+.3+i*.45;b.bar([[x-.05,F+.8,z],[x-.12,F+.68,z]],.01,{c:GOLD,n:4,seg:2});b.lathe([[.05,0],[.06,.11],[.05,.115]],x-.13,F+.56,z,{n:9,c:['#d9663f','#2f9c93','#e0a53a','#8a5cc0'][i]})}
  put(b,'story screen')
 }
-export function orchard(){story();cladding(39.9,12.3,43,15.3,()=>19.2);theatre()}
+// The lift houses and shafts are lower than the leaves, so the roof over them gets the same boarded ceiling as the lane.
+function overs(){for(const [x0,z0,x1,z1] of [[-5.4,48.6,-3.4,51.6],[-3.4,48.6,3.4,52],[26.6,12,28.6,15],[31.8,12,35,15],[20.6,24.6,24.2,31.4],[16.5,48,19.7,51]])ceiling({land:'orchard',level:'2',y:19.62,drop:.9,outline:[[x0,z0],[x1,z0],[x1,z1],[x0,z1]]})
+ ceiling({land:'cloud',level:'2',y:18.2,drop:.9,outline:[[-24.2,24.6],[-20.6,24.6],[-20.6,31.4],[-24.2,31.4]]})}
+// The lift house by the ember log wears the same boards, roots and nests on the side that faces the camp.
+function lifthouse(){const b=builder();b.at(24.24,0,28,PI,()=>cladding(0,-3.3,3.3,F+.95,()=>F+5.2,b,false));put(b,'lift house cladding')}
+export function orchard(){lifthouse();overs();story();cladding(39.9,12.3,43,15.3,()=>19.2);theatre()}

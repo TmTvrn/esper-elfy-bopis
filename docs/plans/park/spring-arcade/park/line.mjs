@@ -38,8 +38,25 @@ function piers(){
     b.lathe([[.4,top-.42],[1.12,top-.16],[1.24,top-.05],[1.2,top+.04],[0,top+.04]],0,0,0,{n:10,c:['#4a3276','#8a6bc0'],s:[1,1,.8]});b.ring(1.22,.05,0,top-.04,0,{...flat,n:20,m:4,c:G,s:[1,.8,1]})
     for(let i=0;i<9;i++){const a=i*tau/9+.2,r=1.22;for(const s of [-.35,.35]){const u=a+s*.4;b.tri([cos(a-.12)*r*.9,.58,sin(a-.12)*r*.9],[cos(u)*r*1.35,.98+.2*(i%3),sin(u)*r*1.35],[cos(a+.12)*r*.9,.58,sin(a+.12)*r*.9],{c:['#2f8a86','#9be07a']});b.tri([cos(a+.12)*r*.9,.58,sin(a+.12)*r*.9],[cos(u)*r*1.35,.98+.2*(i%3),sin(u)*r*1.35],[cos(a-.12)*r*.9,.58,sin(a-.12)*r*.9],{c:['#2f8a86','#9be07a']})}
      if(i%2)b.ball(.09,cos(a)*r*1.2,.92,sin(a)*r*1.2,{detail:0,c:i%4===1?'#ff7a92':'#ffd98a',glow:true})}
+    bough(b,x<0?1:-1,top)
    })}
  },true)
+}
+// A lit bough reaches in from each pier and frames the first view of the front; the middle stays open to the sky.
+function bough(b,s,top){
+ const P=[[.5,top-1.5],[1.7,top-.62],[3.2,top-.2],[4.7,top-.16],[6.1,top-.5]],at=t=>{const q=Math.min(3.999,t*4),i=q|0,f=q-i,a=P[i],c=P[i+1];return[s*(a[0]+(c[0]-a[0])*f),a[1]+(c[1]-a[1])*f+.06*sin(f*PI)]}
+ b.bar(P.map(([u,y])=>[s*u,y,0]),t=>.2-.155*t,{c:[PLUM,'#8a6bc0'],n:6,seg:18})
+ b.bar(P.slice(0,4).map(([u,y],i)=>[s*(u+.2),y+(i%2?.2:-.1),i%2?.2:-.2]),t=>.07-.045*t,{c:['#51347f','#a07fd0'],n:5,seg:14})
+ b.bar([[s*2.4,top-.42,0],[s*3.1,top+.12,.25],[s*4,top+.3,.42]],t=>.08-.05*t,{c:['#51347f','#a07fd0'],n:5,seg:7})
+ for(let i=0;i<26;i++){const t=.16+.84*i/25,[u,y]=at(t),a=i*2.4,l=.34+.16*((i*7)%5)/4,dx=cos(a)*l,dy=.16+.3*Math.abs(sin(a*1.3)),dz=sin(a)*l,w=.1,c=i%5===0?['#d65f9c','#ffc3d6']:['#1f7f76',i%2?'#9be07a':'#4fc6a0'],m=[u+dx*.5,y+dy*.75,dz*.5]
+  for(const o of [1,-1])b.tri([u,y,0],[m[0]-dz/l*w*o,m[1],m[2]+dx/l*w*o],[u+dx,y+dy*.8,dz],{c}),b.tri([u,y,0],[u+dx,y+dy*.8,dz],[m[0]+dz/l*w*o,m[1],m[2]-dx/l*w*o],{c})}
+ // Seed lanterns, longest near the pier, so the row rises towards the middle.
+ for(const [t,h,r,c] of [[.3,1.05,.2,'#ffd98a'],[.42,.6,.15,'#ff9bb0'],[.9,.62,.15,'#8ff6fa'],[1,.34,.17,'#ffd98a']]){const [u,y]=at(t);b.bar([[u,y,0],[u,y-h,0]],.013,{c:G,n:4})
+  b.lathe([[0,-r*1.5],[r*.62,-r*1.05],[r,-r*.1],[r*.82,r*.62],[r*.34,r*.98],[0,r*.98]],u,y-h-r,0,{n:8,c:[mix(c,'#ff8a5c',.35),c],glow:true});b.lathe([[r*.42,r*.9],[r*.5,r*1.06],[0,r*1.3]],u,y-h-r,0,{n:8,c:G});b.ball(.03,u,y-h-r*2.62,0,{detail:0,c:G})}
+ // The way back to the car park hangs under the left bough. It speaks to people leaving; arriving guests see its star.
+ if(s>0){const u=4.3,y=3.62;for(const q of [-.95,.95])b.bar([[u+q,y+.26,0],[u+q*.96,at(q<0?.56:.8)[1],0]],.016,{c:G,n:4})
+  b.box(2.72,.56,.09,u,y,0,{c:'#2c1d4a',bevel:.03});b.box(2.8,.045,.12,u,y+.27,0,{c:G,bevel:.01});b.box(2.8,.045,.12,u,y-.27,0,{c:G,bevel:.01})
+  for(let i=0;i<5;i++){const q=(i-2)*.5,r=i===2?.2:.1;b.slab(Array.from({length:10},(_,k)=>{const a=k*PI/5+PI/2,e=k%2?r*.42:r;return[cos(a)*e,sin(a)*e]}),.03,u+q,y,-.055,{c:i===2?'#ffe39a':'#8ff6fa',glow:true})}}
 }
 // Reed columns: a stem out of the ground or the water, two leaves cupping the beam, a collar of light.
 const REEDS=[[-6.5,-44,1],[41.5,-44,1],[51.5,-44,1],[66,-44,1],[79,-43.4,1],[88.6,-38.6,1],[96,-20],[96,-2],[96,18],[96,37],[88.5,54.6],[70,60],[54,89],[36,90],[22,90],[-20,90],[-34,90]]

@@ -787,11 +787,9 @@ function guestWalk(){
  sign('Guest entrance is behind you  ·  green walk east',gx+.2,3.55,(lz[2]+lz[3])/2,7.4,.5,'#145a66',Math.PI/2,'#fff1c4')
  // Winged ENTRANCE arrow blade at the west verge end of the south row, facing back down the bays.
  sign('ENTRANCE  →',gx+.14,4.02,-33.6,2.45,.52,'#144c5e',Math.PI/2,'#ffefbe')
- // Returning guests walk south down the Walk: the raised portal lintel (y 3.78..4.12, z -22.4..-21.6) carries the way back to the lot, facing north.
+ // Returning guests walk south down the Walk: the plate under the left bough (park/line.mjs) carries the way back to the lot, facing north.
  // Facing south, the lot is on the reader's right.
- for(const x of [-6.443,-3.957])box(x,3.822,-21.592,.083,.216,.063,honey)
- box(-5.2,3.53,-21.59,3.2,.5,.066,plum)
- sign('Guest parking  ▶',-5.2,3.53,-21.55,3.2,.5,'#145a66',Math.PI,'#fff1c4')
+ sign('Guest parking  ▶',-5.7,3.62,-21.95,2.5,.44,'#145a66',Math.PI,'#fff1c4')
  // One post at the bend names the way from both directions. The plates are beside the walk, not over it.
  const px=bendA-.6, pz=-24.7
  box(px,1.2,pz,.14,2.4,.14,'#434766')

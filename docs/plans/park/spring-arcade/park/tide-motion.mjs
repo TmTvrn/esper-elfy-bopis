@@ -2,6 +2,8 @@
 import {ctx} from '../model.mjs'
 import {every} from './clock.mjs'
 const Z=-28,sin=Math.sin
+/** How far the arm with the gift boat is raised, 0 to 1. Set by the act in attic-acts.mjs. */
+export const lift={arm:0}
 export function tideMotion(){
  const all={};for(const o of ctx.group('spring').children)if(o.userData.moving)all[o.name]=[o,o.position.clone()]
  // shift from the still place, and turn about the spring's own axis
@@ -9,6 +11,6 @@ export function tideMotion(){
  // the gaze holds, then drifts to the next place: left, right, up to the galleries, back to the gate
  const LOOK=[[0,0],[.18,-.03],[-.18,.02],[.04,.11],[0,0]],gaze=t=>{const u=Math.max(0,t)/6.5%(LOOK.length-1),i=Math.floor(u),k=Math.min(1,Math.max(0,(u-i-.72)/.28)),e=k*k*(3-2*k);return [0,1].map(j=>LOOK[i][j]+(LOOK[i+1][j]-LOOK[i][j])*e)}
  every(t=>{const b=.05*sin(t*.55),[gx,gy]=gaze(t)
-  set('tide-head',0,b);set('tide-pupils',gx,gy+b);set('tide-fin',0,b*.8,.012*sin(t*.4));set('tide-arm',0,.09*sin(t*.5),.022*sin(t*.31))
+  set('tide-head',0,b);set('tide-pupils',gx+(.2-gx)*lift.arm,gy+b+(.1-gy)*lift.arm);set('tide-fin',0,b*.8,.012*sin(t*.4));set('tide-arm',0,.09*sin(t*.5)+.95*lift.arm,.022*sin(t*.31))
   set('tide-boats',0,.022*sin(t*1.1),.1*sin(t*.09));set('village',0,.09*sin(t*.23),.02*sin(t*.13));set('motes',0,.16*sin(t*.2),t*.008)})
 }

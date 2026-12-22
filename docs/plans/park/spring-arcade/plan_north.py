@@ -148,9 +148,9 @@ def small_():
     P('clock','tide',L,14.2,41,0);P('post','tide',L,4.6,52.6,0);P('stall','tide',L,22.4,42.6,0)
     # Bright Street
     P('bin1','dig',L,-4.3,51.98,NORTH)
-    P('bench','dig',L,-24,56.3,0);P('bin','dig',L,-21.4,56.4,0)
-    P('map','dig',L,-26.8,57.6,0);P('planter','dig',L,-33.6,55.6,0);P('bench','dig',L,-36.6,55,0);P('water','dig',L,-20.45,58.5,WEST)
-    P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-22.4,58.4,0);P('lamp','dig',L,-34.9,55.3,0);P('bin','dig',L,-38.8,54.4,EAST)
+    P('bench','dig',L,-24,55.55,0);P('bin','dig',L,-21.4,55.6,0)
+    P('map','dig',L,-26.8,55.55,0);P('planter','dig',L,-33.6,55.6,0);P('bench','dig',L,-36.6,55,0);P('water','dig',L,-19.6,58.5,EAST)
+    P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-34.9,55.3,0);P('bin','dig',L,-38.8,54.4,EAST)
     for x in (-11.5,-7.5):P('pendant','dig',L,x,54.4,0,y=5.05)
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
     # spur, court and lane
@@ -158,7 +158,7 @@ def small_():
     P('bench','yard',L,20.5,68.9,0);P('planter','yard',L,18.45,68.9,0);P('bin','yard',L,16.6,69,0)
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
     P('safety','yard',L,20.4,66.8,NORTH)
-    P('bin1','midway',L,6.2,86.1,0);P('bin1','yard',L,-19.6,74.8,EAST)
+    P('bin1','midway',L,10.1,85.75,0);P('bin1','yard',L,-19.45,80.7,EAST)
     P('bin1','yard',L,-6.2,70.95,NORTH);P('safety','yard',L,-15.2,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
     P('bench','yard',L,-1,71,NORTH);P('planter','yard',L,2,70.9,NORTH);P('bin1','yard',L,39.2,76.6,WEST)
     P('perch','yard',L,5.3,71,NORTH);P('perch','yard',L,6.2,71,NORTH)
@@ -174,6 +174,7 @@ def small_():
     # Skyway, Tumble Grove
     P('bin1','yard',L,25.4,44.6,WEST)
     P('bench','paper',L,16.05,63.9,EAST)
+    P('bin1','midway',L,-3.55,82.9,EAST)
     P('bench','orchard',L,28.6,36.7,0);P('bin1','orchard',L,26.6,29.3,EAST)
     P('bin1','orchard',L,38.4,24.8,WEST)
     P('water','tide',L,24.6,33,0)
@@ -219,6 +220,12 @@ def extras_():
     solid(L,'photo',[20,14,2.6,2.6],2.9,'Moon photo spot');solid(L,'photo',[19,16.9,.7,.7],1.5,'camera')
     solid(L,'cart',[29.05,20.1,1.1,1.8],2.4,'Pin cart');solid(L,'cart',[37.1,17.3,1.6,.9],2,'Loot wagon')
     solid(L,'basin',[38.1,68.2,1.9,1.9],.45,'Canyon spring')
+    # Drawn in park/north-rooms.mjs, and the closed rock between Bright Street and Understone.
+    solid(L,'rock',[23.02,75.5,.62,10.8],5.2,'Cycles back wall');solid(L,'bench',[23.64,80.6,.85,3.4],1.1,'Wheel bench')
+    solid(L,'rack',[-19.95,73.8,.72,5.8],1.9,'Left luggage');solid(L,'rock',[-7.25,56,6.25,.99],4.75,'Street bank')
+    solid(L,'deck',[-28,56,8,3.9],1.5,'Bright Bypass')
+    P=put;P('bin1','dig',L,-19.6,66.4,EAST);P('bin1','star',L,24.6,26.4,0);P('bench','yard',L,-19.4,83.6,EAST);P('bin1','tide',L,6.75,56.0,0);P('bench','yard',L,6.4,85.55,0);P('map','yard',L,8.6,85.6,0);P('clock','yard',L,11.6,85.7,0)
+    for x,z in ((6.3,83.4),(11.4,85.2),(13.7,80.4)):P('pendant','yard',L,x,z,0,y=5.05)
     put('perch','yard',L,39.4,67.4,WEST);put('safety','tide',L,-7.2,43.4,0);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('clock','yard',L,30.3,70.6,0)
 
 def crew_():
@@ -246,7 +253,7 @@ def people_():
     G(18.6,72.6,EAST,'family',23);G(34.4,78,SOUTH,dict(type='watching',n=5,r=3),24)
     G(31.2,18.7,SOUTH,dict(type='queue',n=4),25);G(36.4,20.6,EAST,'family',26);G(28.3,18.6,SOUTH,'pair',27)
     walks.append(dict(level=L,path=[[11.2,54.9],[11.2,60.8],[9.55,63],[9.55,72.4],[36.7,72.4],[36.7,54.9]],closed=True,n=12,seed=41))
-    walks.append(dict(level=L,path=[[-31,54.6],[5.4,54.4]],closed=False,n=9,seed=42))
+    walks.append(dict(level=L,path=[[-31,53.6],[-21.4,53.6],[-19.8,54.3],[-15,54.3],[-9,54.4],[5.4,54.4]],closed=False,n=9,seed=42))
     crowds.append(dict(level=L,seed=31,spots=[dict(x=20.1,z=68.9,ang=SOUTH,pose='sit'),dict(x=20.6,z=68.9,ang=SOUTH,pose='sit',age='child'),
         dict(x=28.2,z=36.7,ang=SOUTH,pose='sit'),dict(x=13.4,z=43,ang=SOUTH,pose='sit')]))
 

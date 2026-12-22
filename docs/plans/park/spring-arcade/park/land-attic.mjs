@@ -9,4 +9,6 @@ import {lived} from './attic-lived.mjs'
 import {tideMotion} from './tide-motion.mjs'
 import {falls} from './falls.mjs'
 import {eye} from './attic-eye.mjs'
-export function landAttic(){trail();cloudParts();fronts();cast();orchard();falls();eye();lived();tideMotion()}
+import {acts} from './attic-acts.mjs'
+import {walls} from './attic-walls.mjs'
+export function landAttic(){trail();cloudParts();fronts();cast();orchard();falls();eye();lived();walls();acts();tideMotion()}

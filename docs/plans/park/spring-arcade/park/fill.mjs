@@ -11,6 +11,7 @@ import SKIP from './fill-skip.json'
 import {packGeometry,SHAPES,ROUND,STACKS,HANGS} from './packs.mjs'
 import {assign} from './relocate.mjs'
 import {drawFixtures} from './pantry.mjs'
+import {MINIS} from './minis.bin.mjs'
 
 const P=DATA.products
 // Islands whose front is already a display: stock goes on the far side only.
@@ -92,6 +93,7 @@ export function dress(run){
   }
   const pick=(deptSpots[p]??=[])
   const top=y=>{const i=decks.indexOf(y);return i<decks.length-1?decks[i+1]-.034:Math.max(y+.3,high-.135)}
+  if(tag==='L5/I'&&decks.includes(1.15))parade(run,1.15)
   blocks.forEach((bk,bi)=>{
     const [dm,xm,key,n,deepest,wm,hm,dmm]=bk
     const y=dm/1000,prod=P[key],shape=prod.shape
@@ -124,6 +126,28 @@ export function dress(run){
     }
     for(const m of sides)ticket(xm/1000,y,m,hash(key))
   })
+}
+// The figures the Pond Pals sets hold, stood out as display copies along the gondola's bare top deck, far side.
+// Not stock: they are not offered by where(). A few front places are empty, one taken here and there.
+function parade(run,y){
+  const {tag,T:depth}=run
+  for(let i=0;i<15;i++)for(let row=0;row<2;row++){
+    if(!row&&[2,7,12].includes(i))continue
+    const m=MINIS[(i>>2)%2], id=tag+':fig:'+i+':'+row
+    add(run,['pond-dewdrop_minnow','pond-drip_harpist'][(i>>2)%2],'fig_'+m.slug,m.w,m.h,m.d,.2+i*.268,y,depth-(.03+m.d/2+row*(m.d+.02)),{turn:Math.PI,id,display:true})
+  }
+}
+/** A baked figure as a pack shape: unit box, its own colours. */
+function figureShape({data,q,nv,nt,w,h,d}){
+  const raw=Uint8Array.from(atob(data),c=>c.charCodeAt(0)),P=new Int16Array(raw.buffer,0,nv*3),I=new Uint16Array(raw.buffer,nv*6,nt*3),C=raw.subarray(nv*6+nt*6)
+  const pos=new Float32Array(nt*9),paint=new Float32Array(nt*12),c=new T.Color()
+  for(let t=0;t<nt;t++){
+    c.setRGB(C[t*3]/255,C[t*3+1]/255,C[t*3+2]/255,T.SRGBColorSpace)
+    for(let k=0;k<3;k++){const v=I[t*3+k]*3;pos.set([P[v]*q/w,P[v+1]*q/h,P[v+2]*q/d],t*9+k*3);paint.set([c.r,c.g,c.b,2],t*12+k*4)}
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('front',new T.BufferAttribute(new Float32Array(nt*6),2))
+  g.setAttribute('paint',new T.BufferAttribute(paint,4));g.computeVertexNormals();return g
 }
 // ---- batching, at ctx.finish() ----------------------------------------------------------------------------------------
 function packBox(q){
@@ -212,7 +236,7 @@ function build(){
   }
   const live=queue.filter(q=>!q.hit)
   for(const q of queue)if(q.hit&&q.hit!=='empty'&&!q.ghost){fillStats.clipped++;const r=fillStats.byRun[q.run]??={};r[q.hit]=(r[q.hit]||0)+1}
-  shared=material();geo=Object.fromEntries(SHAPES.map(s=>[s,packGeometry(s)]))
+  shared=material();geo=Object.fromEntries([...SHAPES.map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
   for(const l of [...new Set(live.map(q=>q.level))])meshes[l]=batch(live.filter(q=>q.level===l),l)
   queue.length=0
 }
@@ -280,7 +304,7 @@ function batch(list,l){
   const verts=Object.values(geo).reduce((a,g)=>a+g.attributes.position.count,0)
   const col=new T.Color(), c4=new T.Vector4(), spot=new Map()
   const mesh=new T.BatchedMesh(list.length,verts,0,shared), ids={}
-  for(const s of SHAPES)ids[s]=mesh.addGeometry(geo[s])
+  for(const s in geo)ids[s]=mesh.addGeometry(geo[s])
   mesh.name='packs';mesh.sortObjects=mesh.frustumCulled=mesh.perObjectFrustumCulled=false;mesh.userData.settled=true;mesh.userData.noClip=true
   let tris=0
   for(const q of list){
@@ -296,7 +320,7 @@ function batch(list,l){
       if(!gap){gap=Object.defineProperty({...where,need:0,ids:[]},'mesh',{value:mesh});spot.set(k,gap);gaps.push(gap)}
       gap.need++;gap.ids.push(id)
     }else{tris+=geo[q.shape].attributes.position.count/3;fillStats.packs++}
-    record(q,mesh,id,where,gap)
+    if(!q.display)record(q,mesh,id,where,gap)
     if(q.messy){untidy.push({...where,id});home.set(l+':'+id,{...q,ang:q.ang-(q.turn-(q.mirror?Math.PI:0))})}
   }
   ctx.group('fit'+l).add(mesh)

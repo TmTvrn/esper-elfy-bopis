@@ -159,7 +159,7 @@ export function site(){
      plant(x*(1-j*.032),3.4,z,.9,j%2)
    }
  }
- box(0,3.95,-22,22,.34,.8,C[1]) // The facade sign carries the name; the rail beam stays clear so the portal lip reads (integrator)
+ if(!P.streets)box(0,3.95,-22,22,.34,.8,C[1]) // In the new plan two lit boughs frame the first view instead (park/line.mjs)
  // The beam itself is one swept girder in park/line.mjs. These three fluted columns stand under it.
  for(let [x,z] of [[-74,60],[42,60],[-44,90]]){
     const rail=D.track.find(([u,v])=>Math.abs(x-u)<.001&&Math.abs(z-v)<.001)

@@ -94,7 +94,8 @@ function cliffs(b){
  // West side: the back of Ink Arcade is rock on this side, and the cliff goes on over the Cycles wall.
  b.at(23.35,0,0,PI/2,()=>strata(b,{u0:56.3,u1:68.6,y0:0,y1:9,depth:.55,seed:9,rough:.4,step:1.4,gaps:[v=>v<2.6?[66.2,70]:null]}))
  b.at(15.2,0,0,-PI/2,()=>strata(b,{u0:-86.2,u1:-74.7,y0:5.3,y1:9.2,depth:.6,seed:6,rough:.45}))
- b.at(0,0,56.35,PI,()=>strata(b,{u0:-39.6,u1:-18.7,y0:5.6,y1:9.6,depth:.7,seed:5}))
+ // Two gaps line up with the torn places in the Showground's canvas, one floor up.
+ b.at(0,0,56.35,PI,()=>strata(b,{u0:-39.6,u1:-18.7,y0:5.6,y1:9.6,depth:.7,seed:5,gaps:[[-25,-23.6],[-33,-31.6]].map(g=>v=>v>7.6&&v<9.55?g:null)}))
 }
 function archway(b,x,w,h,seed){
  b.at(x,0,72.25,PI/2,()=>{

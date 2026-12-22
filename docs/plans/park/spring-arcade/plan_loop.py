@@ -133,6 +133,7 @@ def walls_():
     f('market',(-39.98,9.1),(-39.98,16.5),4.4,'relief')                   # passage from the south-west stair to the market corner
     f('market',(-37,20),(-31,20),5.45,'plain');f('clock',(-31,36),(-37,36),5.45,'plain')
     gates.append({'from':'tide','to':'collect','level':'1','x':-7.95,'z':49.6,'ang':0,'w':3.6,'h':3.3,'depth':1.4})
+    face('crew','G',(-40.36,84.1),(-40.36,82),3.85,'works')              # east side of the scene dock behind the Grin stage; the mountain stands right behind it
 def rails_():
     rail('collect','1',[(14,88),(14,70),(16.1,70),(16.1,58.9),(18.6,58.9),(18.6,56)])
     rail('collect','1',[(-14,80),(-14,88)])

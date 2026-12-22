@@ -171,6 +171,8 @@ function sewing(){
     sew(core,steps(n,i=>pin([x+rx*cos(tau*i/n),y,z+rz*sin(tau*i/n)],edge)))
  }
  function finish(){
+    // Under the park's lamps the pale floor and the cloud ceiling keep their shapes only in a deeper tone.
+    for(let i=0;i<xyz.length;i+=3){const y=xyz[i+1],k=y<12.2?.66:y>16.2?.7:y>14.5?.86:1;if(k<1)for(let j=0;j<3;j++)rgb[i+j]*=k}
     const geo=new T.BufferGeometry()
     geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
     geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
@@ -1057,14 +1059,16 @@ function babyMuscles(cx,cy,cz,s){
 }
 function babyPanel(){
  const xb=-39.92, zc=22.6
- put('box',xb,y0(1.15),zc,.1,2.3,4.2,'#f3e6cf')                            // cream felt panel on the west edge
- put('box',xb+.07,y0(2.34),zc,.06,.1,4.2,'#e7a6b8')                         // rounded pink cap rail
- babyMuscles(-39.84,y0(1.25),21.6,1.0)                                       // the hero pack, 1.34 m tall
- // A rail of six small packs hung on the right of the panel.
- ctx.beam([-39.8,y0(1.78),22.55],[-39.8,y0(1.78),24.55],.012,'#bda88a')
- for(const [i,[dz,dy]] of [[22.85,1.55],[23.55,1.55],[24.25,1.55],[22.85,.95],[23.55,.95],[24.25,.95]].entries())
-    babyMuscles(-39.84,y0(dy),dz,.4+(i===1?.0:0))
- ctx.sign('Baby section',-39.75,y0(2.0),23.55,1.9,.3,'#f6dfe9',PI/2,'#3a2a50')
+ // Quilted backing, a stitched cloud for a sign, seven packs on hooks and a shelf of folded blanket rolls under them.
+ put('box',xb,y0(1.15),zc,.1,2.3,4.2,'#6d4c96');put('box',xb+.07,y0(2.34),zc,.06,.1,4.2,'#e7a6b8')
+ for(let i=0;i<6;i++)for(let j=0;j<3;j++)put('stone',xb+.05,y0(.45+j*.68),zc-1.75+i*.7,.07,.72,.74,(i+j)%2?'#8a65b4':'#7a57a5')
+ babyMuscles(-39.8,y0(1.2),21.45,1.0)
+ ctx.beam([-39.78,y0(1.66),22.3],[-39.78,y0(1.66),24.6],.014,'#e8ae48');ctx.beam([-39.78,y0(.98),22.3],[-39.78,y0(.98),24.6],.014,'#e8ae48')
+ for(const [dz,dy] of [[22.65,1.35],[23.42,1.35],[24.2,1.35],[22.65,.68],[23.42,.68],[24.2,.68]])babyMuscles(-39.78,y0(dy),dz,.47)
+ put('box',-39.72,y0(.28),23.42,.34,.05,2.2,'#e7a6b8');for(let i=0;i<8;i++)put('post',-39.7,y0(.4),22.5+i*.265,.1,.3,.1,['#ffd98c','#8fd6d0','#f2b8d8','#9fb4f0'][i%4],0,0,PI/2)
+ for(const [z,y,r] of [[22.5,2.02,.24],[22.95,2.14,.32],[23.45,2.18,.36],[23.95,2.12,.31],[24.38,2.02,.23]])put('stone',-39.79,y0(y),z,.09,r*1.9,r*2.1,'#efe0f2')
+ for(let i=0;i<13;i++)put('box',-39.71,y0(1.87+.02*(i%2)),22.42+i*.17,.015,.015,.09,'#c07ab0',.2)
+ ctx.sign('Baby section',-39.69,y0(2.04),23.45,1.55,.24,'#efe0f2',PI/2,'#5a2f6a')
  pool(-39.0,y0(.03),22.6,1.6,2.2,'255,200,130')
  pool(-39.8,y0(1.2),22.6,1.8,1.4,'255,220,150',PI/2)
  glow(-38.9,y0(2.0),22.6,5,5.5)

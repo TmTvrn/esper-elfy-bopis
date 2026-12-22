@@ -14,7 +14,7 @@ import {treeStation} from './tree-station.mjs'
 import {arrival} from './arrival.mjs'
 import {skyCoach} from './sky-coach.mjs'
 import {quick} from './park/quick.mjs'
-import {lean} from './park/lean.mjs'   // keeps page memory down: without it the textures are held twice
+import {lean,lostPicture} from './park/lean.mjs'   // keeps page memory down: without it the textures are held twice
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
@@ -321,6 +321,7 @@ Object.assign(views,{
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
 // Sculpts arrive after the build. Move them the same way.
 let leaned   // what park/lean.mjs saved
+lostPicture(renderer.domElement)
 const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();if(!location.search.includes('fat'))leaned=lean(renderer,world);visible.reset();dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
@@ -586,7 +587,7 @@ function setHour(h){
  if(turn)return lighting()
  day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
 }
-window.study={get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={reset(){visible.reset();dirty=true},get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
 // The page round the park: opening card, map, places.
 page({ctx,cam,views,levels,choose,state:()=>({deck,cut})})
 })().catch(e=>setTimeout(()=>{throw e}))

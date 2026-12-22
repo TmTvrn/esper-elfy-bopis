@@ -18,13 +18,14 @@ let BUDGET=4500,SMALLEST=24        // most faces painted in one frame; smallest 
 const HIDE=1.5,SHOW=1.9            // pixels across on a 720-line screen, with a margin so nothing flickers
 const GLINT=.6                     // the same for lamps and other unlit colour, which read further off
 
-const BIG=5000,SMALL=4000          // triangles: cut meshes above the first into pieces, join those below the second
+const BIG=3000,SMALL=4000          // triangles: cut meshes above the first into pieces, join those below the second
 const DETAIL=new Map([             // kit shapes by name: the coarser one to use while every copy is under so many pixels
  ['seed',[[4,new T.SphereGeometry(1,8,6)],[12,new T.SphereGeometry(1,12,8)]]],
  ['band',[[10,new T.TorusGeometry(1,.034,4,16)],[32,new T.TorusGeometry(1,.034,5,28)]]],
  ['post',[[3,new T.CylinderGeometry(1,1,1,6)]]],
  ['round',[[2,new T.IcosahedronGeometry(1,0)]]]
 ])
+const POOLED=600                   // instanced batches up to this many copies are pooled across groups
 const M=new T.Matrix4(),N=new T.Matrix4(),BOX=new T.Box3()
 const hook=T.Material.prototype.onBeforeCompile, before=T.Object3D.prototype.onBeforeRender
 
@@ -127,7 +128,7 @@ function picker(geometry,indices){
 }
 const corners=g=>g.index?g.index.array:Uint32Array.from({length:g.attributes.position.count},(_,i)=>i)
 // cut one large mesh into pieces that stand together
-function pieces(o){
+function pieces(o,pad){
  const g=o.geometry,pos=g.attributes.position,ix=corners(g),bins=new Map(),v=new T.Vector3(),mid=new T.Vector3()
  for(let t=0;t<ix.length;t+=3){
    mid.set(0,0,0);for(let k=0;k<3;k++)mid.add(v.fromBufferAttribute(pos,ix[t+k]))
@@ -140,7 +141,7 @@ function pieces(o){
  for(const ts of bins.values()){
    const start=n,box=new T.Box3()
    for(const t of ts)for(let k=0;k<3;k++){order[n++]=ix[t+k];box.expandByPoint(v.fromBufferAttribute(pos,ix[t+k]).applyMatrix4(o.matrixWorld))}
-   box.expandByScalar(.002)
+   box.expandByScalar(pad+.002)
    list.push({id:list.length,start,n:n-start,box:[box.min.x,box.min.y,box.min.z,box.max.x,box.max.y,box.max.z]})
  }
  const part=new T.BufferGeometry()
@@ -211,8 +212,27 @@ function join(members){
 }
 
 const versions=g=>(g.index?.version||0)*65536+g.attributes.position.version
+// The kit keeps a batch for every shape in every group. Batches that share shape and material are drawn as one, filled
+// each time with just the copies that can be seen.
+const MIRROR=new T.Matrix4().makeScale(-1,1,1),WIDE=new T.Sphere(new T.Vector3(),1e4)
+function pool(recs){
+ const first=recs[0].o,flip=first.matrixWorld.determinant()<0,total=recs.reduce((n,r)=>n+r.count,0)
+ const mesh=new T.InstancedMesh(first.geometry,first.material,total)
+ mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
+ if(first.instanceColor)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(3*total),3).setUsage(T.DynamicDrawUsage)
+ mesh.name='pooled';mesh.frustumCulled=false;mesh.matrixAutoUpdate=false;mesh.raycast=()=>{};mesh.boundingSphere=WIDE
+ mesh.renderOrder=first.renderOrder;mesh.layers.mask=first.layers.mask;mesh.receiveShadow=first.receiveShadow
+ // a mirrored hall keeps its winding only if the object that draws it is mirrored too
+ if(flip)mesh.matrix.copy(MIRROR)
+ for(const r of recs){
+   r.baked=new Float32Array(16*r.count)
+   for(let i=0;i<r.count;i++){r.o.getMatrixAt(i,M);M.premultiply(r.o.matrixWorld);if(flip)M.premultiply(MIRROR);M.toArray(r.baked,16*i)}
+ }
+ return {recs,mesh,plain:first.geometry,sign:''}
+}
+
 function build(scene,moving){
- const recs=[],cells=new Map(),big=[],alike=new Map(),walls=new Map(),va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3()
+ const recs=[],cells=new Map(),big=[],alike=new Map(),kin=new Map(),walls=new Map(),va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3()
  const cellOf=(x,y,z)=>Math.floor(x/CELL)+','+Math.floor(y/TALL)+','+Math.floor(z/CELL)
  const grow=(box,x0,y0,z0,x1,y1,z1)=>{if(x0<box[0])box[0]=x0;if(y0<box[1])box[1]=y0;if(z0<box[2])box[2]=z0;if(x1>box[3])box[3]=x1;if(y1>box[4])box[4]=y1;if(z1>box[5])box[5]=z1}
  const empty=()=>[1e9,1e9,1e9,-1e9,-1e9,-1e9]
@@ -298,9 +318,15 @@ function build(scene,moving){
    recs.push(rec)
    occlude(o,count)
    if(rec.inst&&DETAIL.has(o.name))rec.detail=DETAIL.get(o.name)
+   const fits=!Array.isArray(m)&&!m.transparent&&!m.isShaderMaterial&&!o.userData.slab
+   if(rec.inst&&fits&&!custom&&count<=POOLED){
+     const key=[g.uuid,m.uuid,!!o.instanceColor,o.receiveShadow,o.renderOrder,o.layers.mask,o.matrixWorld.determinant()<0,o.name].join()
+     let list=kin.get(key);if(!list)kin.set(key,list=[]);list.push(rec)
+   }
+   if(!rec.inst&&fits&&custom&&rec.tris>BIG&&g.drawRange.start===0&&g.drawRange.count===Infinity&&!Object.values(g.attributes).some(a=>a.isInterleavedBufferAttribute))rec.cut=pieces(o,.3)
    const one=!rec.inst&&!Array.isArray(m)&&!m.transparent&&!custom&&!o.userData.slab&&g.drawRange.start===0&&g.drawRange.count===Infinity&&!Object.values(g.attributes).some(a=>a.isInterleavedBufferAttribute)
    if(!one)return
-   if(rec.tris>BIG)rec.cut=pieces(o)
+   if(rec.tris>BIG)rec.cut=pieces(o,0)
    else if(rec.tris<=SMALL&&!g.attributes.tangent){
      const key=likeness(m)+'/'+Object.entries(g.attributes).map(([n,a])=>n+a.itemSize).join()+'/'+o.renderOrder+'/'+o.layers.mask+'/'+o.receiveShadow+'/'+!!m.color
      let list=alike.get(key);if(!list)alike.set(key,list=[]);list.push(rec)
@@ -316,7 +342,8 @@ function build(scene,moving){
    b.cells.push(c);grow(b.box,...c.box)
  }
  const joins=[...alike.values()].filter(l=>l.length>1).map(join)
- return {recs,blocks:[...blocks.values()],big,occluders,joins}
+ const pools=[...kin.values()].filter(l=>l.length>1).map(pool)
+ return {recs,blocks:[...blocks.values()],big,occluders,joins,pools}
 }
 
 // ---------------------------------------------------------------- per frame
@@ -447,7 +474,51 @@ export function quick(scene,view={}){
    }
    if(lost){index.occluders=index.occluders.filter(w=>!lost.has(w.o));last.fill(0)}
  }
+ // the copies of one pool that can be seen now, written into its own buffers
+ function fill(q){
+   chosen.length=0
+   let n=0,hash=0,px2=0
+   for(let k=0;k<q.recs.length;k++){
+     const r=q.recs[k],o=r.o
+     if(r.dead||!o.visible||o.instanceMatrix!==r.matrix||o.count!==r.count||!current(r))continue
+     let mine=0
+     for(let i=0;i<r.count;i++)if(r.mark[i]===stamp){mine++;hash=Math.imul(hash^(k*65536+i+1),16777619)}
+     if(mine){chosen.push(r);n+=mine;if(r.detail&&r.px2>px2)px2=r.px2;hash^=r.version}
+   }
+   if(chosen.length<2)return
+   const mesh=q.mesh,sign=n+':'+hash
+   if(sign!==q.sign){
+     q.sign=sign
+     const out=mesh.instanceMatrix.array,col=mesh.instanceColor?.array
+     let j=0
+     for(const r of chosen){const src=r.baked,c=r.color?.array,gone=r.matrix.array
+       for(let i=0;i<r.count;i++)if(r.mark[i]===stamp){
+         // a copy that play has folded away stays folded
+         const folded=gone[16*i]===0&&gone[16*i+1]===0&&gone[16*i+2]===0
+         for(let k=0;k<16;k++)out[16*j+k]=folded?0:src[16*i+k]
+         if(col){col[3*j]=c[3*i];col[3*j+1]=c[3*i+1];col[3*j+2]=c[3*i+2]}
+         j++
+       }
+     }
+     mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.addUpdateRange(0,16*n);mesh.instanceMatrix.needsUpdate=true
+     if(col){mesh.instanceColor.clearUpdateRanges();mesh.instanceColor.addUpdateRange(0,3*n);mesh.instanceColor.needsUpdate=true}
+   }
+   mesh.count=n
+   const coarse=chosen[0].detail?.find(([px])=>px2<=px*px)
+   mesh.geometry=coarse?coarse[1]:q.plain
+   for(const r of chosen){r.o.visible=false;hidden.push(r.o)}
+   holder.add(mesh)
+ }
+ // Has something rewritten the instances? Play folds goods away and says so (userData.rev): the places are unchanged,
+ // so culling goes on. Anything else is left whole.
+ function current(r){
+   if(r.matrix.version===r.version)return true
+   if(r.o.userData.rev===undefined)return false
+   r.version=r.matrix.version;r.n=-1
+   return true
+ }
  function apply(){
+   for(const q of index.pools)fill(q)
    for(const j of index.joins){
      chosen.length=0
      for(const p of j.list){const r=p.rec;if(!r.dead&&r.o.visible&&r.mark[0]===stamp)chosen.push(p)}
@@ -470,7 +541,7 @@ export function quick(scene,view={}){
        continue
      }
      // something rewrote its instances after the index was made: leave it whole
-     if(o.instanceMatrix!==rec.matrix||rec.matrix.version!==rec.version||o.count!==rec.count)continue
+     if(o.instanceMatrix!==rec.matrix||o.count!==rec.count||!current(rec))continue
      const {mark:seen,ids,count}=rec
      let n=0,changed=false
      for(let i=0;i<count;i++)if(seen[i]===stamp){if(ids[n]!==i||n>=rec.n){ids[n]=i;changed=true}n++}

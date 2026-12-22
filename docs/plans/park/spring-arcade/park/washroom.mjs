@@ -98,20 +98,41 @@ function wayIn(l){
  return out
 }
 
+// The room's own walls where they show between the cubicles, and the wall the mirrors hang on. Positions are the faces of the walls behind.
+function lining(l){
+ const out=[],west=(x,z0,z1,h,u)=>out.push([[x,z0],[x,z1],h,u,'wall']),east=(x,z0,z1,h,u)=>out.push([[x,z1],[x,z0],h,u,'wall'])
+ west(26.7,2.7,3.86,2.46,1);west(26.7,6.34,8.16,2.46,3.4);east(35.3,.75,3.86,2.46,2.6);east(35.3,7.44,8.9,2.46,5)
+ out.push([[33.8,.2],[35.28,.2],1.02,.4,'sill'],[[35.4,9.112],[31.52,9.112],2.46,2,'sink'],[[-25.48,47.438],[-21.52,47.438],2.46,2,'sink'])
+ if(l==='1')west(-26.12,44.7,48.96,2.46,1.2);if(l==='2')west(-26.3,44.7,47.4,2.06,1.2)
+ return out
+}
+// A window seat fills the nook at the end of the Pond's first aisle: somewhere to wait, tie a boot or put a bag down.
+function windowSeat(b,L,y0){
+ b.at(34.54,y0,.52,0,()=>{b.box(1.5,.1,.52,0,.05,0,{c:L.trim});b.box(1.52,.3,.56,0,.25,0,{c:[mix(L.trim,L.tile[2],.35),L.tile[0]],bevel:.03});b.box(1.56,.04,.6,0,.415,0,{c:L.metal,bevel:.01})
+  for(const [x,w,c] of [[-.38,.72,L.bloom[0]],[.38,.72,L.tile[3]]]){b.box(w,.12,.54,x,.49,0,{c,bevel:.045});b.ball(.022,x,.555,0,{c:L.metal,s:[1,.5,1]})}
+  b.box(.34,.3,.12,-.5,.7,-.17,{c:L.bloom[1],bevel:.05,rx:-.16,rz:.08});b.box(.3,.26,.11,-.2,.68,-.18,{c:L.tile[1],bevel:.045,rx:-.2,rz:-.1})
+  for(let i=0;i<3;i++)b.box(.3,.05,.2,.5,.58+.052*i,-.04,{c:['#fff6e0',L.bloom[1],L.tile[3]][i],bevel:.02,ry:.1*i})
+  // Two boots waiting for their owner.
+  for(const x of [.05,.21]){b.box(.11,.06,.24,x,.03,.36,{c:'#8a4a3a',bevel:.02});b.box(.1,.16,.11,x,.13,.31,{c:'#b5654a',bevel:.025})}})
+}
+
 export function washrooms(){
  if(!ctx.P.streets||typeof document==='undefined')return
  for(const l of '012'){
-  const L=LOOK[+l],y0=ctx.P.levels[l]+.08,list=[...faces(l,'WC'+l),...faces(l,'REED'+l),...wayIn(l)];if(!list.length)continue
+  const L=LOOK[+l],y0=ctx.P.levels[l]+.08,list=[...faces(l,'WC'+l),...faces(l,'REED'+l),...wayIn(l),...lining(l)];if(!list.length)continue
   const cv=document.createElement('canvas');cv.width=LONG*PX;cv.height=Math.round(TALL*PX);paint(cv.getContext('2d'),L,+l)
   const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.wrapS=T.RepeatWrapping;map.anisotropy=8
   const pos=[],uv=[],nor=[]
   hero('washroom '+l,'wash'+l,b=>{
+   windowSeat(b,L,y0)
    for(const [a,c,h,u0,kind] of list){
     const dx=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dx,dz),n=[dz/len,-dx/len],U=u=>(u0+u)/LONG
     const q=[[a[0],0,a[1],U(0),0],[c[0],0,c[1],U(len),0],[c[0],h,c[1],U(len),h/TALL],[a[0],h,a[1],U(0),h/TALL]]
     for(const k of [0,1,2,0,2,3]){const [x,y,z,s,t]=q[k];pos.push(x+n[0]*.004,y0+y,-(z+n[1]*.004));uv.push(s,t);nor.push(n[0],0,-n[1])}
     b.at((a[0]+c[0])/2,y0,(a[1]+c[1])/2,Math.atan2(n[0],-n[1]),()=>{
      // Model space: the wall looks along -z and x runs to the guest's right.
+     if(kind==='sink'){b.box(len,.03,.03,0,h-.02,-.02,{c:L.metal});b.box(len-.12,.016,.018,0,h-.045,-.03,{c:mix(L.sun,'#ffffff',.25),glow:true});return}
+     if(kind==='sill'){b.box(len,.05,.16,0,h+.02,-.05,{c:L.trim,bevel:.012});b.box(len,.016,.17,0,h+.05,-.05,{c:L.metal});return}
      b.box(len+.05,.13,.05,0,.065,-.02,{c:L.trim});b.box(len+.06,.018,.062,0,.137,-.022,{c:L.metal})
      b.box(len+.05,.05,.04,0,BAND+.01,-.018,{c:L.metal,bevel:.01});b.box(len+.05,.018,.05,0,BAND+.045,-.018,{c:mix(L.metal,'#ffffff',.45)})
      b.box(len+.07,.075,.11,0,h+.02,.01,{c:L.trim,bevel:.015});b.box(len+.08,.02,.125,0,h+.066,.008,{c:L.metal})

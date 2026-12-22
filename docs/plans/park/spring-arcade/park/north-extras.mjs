@@ -157,13 +157,9 @@ function trail(b,pts,w,y,c,seed=0,gap=0){
 function wear(b){
  const arc=(x,z,r,a0,a1,n=18)=>Array.from({length:n+1},(_,i)=>{const t=a0+(a1-a0)*i/n;return [x+r*cos(t),z+r*sin(t)]}),line=(x0,z0,x1,z1,n=16,s=0)=>Array.from({length:n+1},(_,i)=>[x0+(x1-x0)*i/n,z0+(z1-z0)*i/n+s*Math.sin(i*.8)])
  // the turntable: cart tyres swing round it, and the rail heads are rubbed bright
- for(const [r,a0,a1,g] of [[2.35,2.2,5.2,.1],[2.62,2.5,5.6,.2],[2.95,3.4,4.9,.15]])trail(b,arc(12.8,66.3,r,a0,a1),.085,.014,'#141324',r,g)
- // crazed stone polished pale where everybody walks
- for(const [z,s,w] of [[54.3,.18,.5],[54.95,.14,.34]])trail(b,line(-19,z,5,z,40,s),w,.013,'#8f6f96',z,.45)
+ for(const [r,a0,a1,g] of [[2.35,2.2,5.2,.1],[2.62,2.5,5.6,.2],[2.95,3.4,4.9,.15]])trail(b,arc(12.8,66.3,r,a0,a1),.1,.1,'#141324',r,g)
  // ink that got away under the drums, and drops on the way to the counter
- for(let i=0;i<15;i++){const x=20.6+1.5*h2(i,2)-(i>9?1.6*h2(i,8):0),z=58.4+3*h2(i,3),r=.05+.13*h2(i,4)**2;for(let k=0;k<7;k++){const t=k*tau/7,u=(k+1)*tau/7,R=j=>r*(.8+.4*h2(j%7,i));b.tri([x,.094,z],[x+R(k)*cos(t),.094,z+R(k)*sin(t)],[x+R(k+1)*cos(u),.094,z+R(k+1)*sin(u)],{c:i%4?'#d8362c':'#2a2350'})}}
- // chairs pushed back from the game table
- for(let i=0;i<6;i++){const t=i*PI/3+.4;for(const o of [-.1,.1])trail(b,arc(.2,78.6,1.75+o*.4,t+o,t+o+.32,5),.03,.094,'#a884d8',i+o)}
+ for(let i=0;i<15;i++){const x=20.6+1.5*h2(i,2)-(i>9?1.6*h2(i,8):0),z=58.4+3*h2(i,3),r=.05+.13*h2(i,4)**2;for(let k=0;k<7;k++){const t=k*tau/7,u=(k+1)*tau/7,R=j=>r*(.8+.4*h2(j%7,i));b.tri([x,.112,z],[x+R(k)*cos(t),.112,z+R(k)*sin(t)],[x+R(k+1)*cos(u),.112,z+R(k+1)*sin(u)],{c:i%4?'#d8362c':'#2a2350'})}}
  // small shoes, left in a row by the bench; one has tipped over
  ;[['#e0664e','#fff0d0'],['#157a80','#ffe39a'],['#7a4fd0','#8effe6'],['#f0bd55','#e0664e']].forEach(([c,t],i)=>{for(const s of [0,1])b.at(27.55+i*.42+s*.15,.09,35.95+.02*((i+s)%3),(h2(i,s)-.5)*.5,()=>{const k=.8+.1*(i%3);b.chamfer(.11,.05,.24,0,.028,0,{c:t,r:.02});b.chamfer(.1,.08,.13,0,.09,.045,{c:[mix(c,'#1a1230',.25),c],r:.03});b.ball(.055,0,.07,-.06,{c,detail:1,s:[1,.8,1.2]});b.bar([[-.045,.115,0],[.045,.115,0]],.01,{c:t,n:4})})})
 }
