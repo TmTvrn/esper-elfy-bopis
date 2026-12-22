@@ -45,7 +45,7 @@ function addTube(M,pts,rfn,cfn,{seg=8,flat=1,step=.7}={}){
 }
 const ramp=(a,b,p=1.6)=>{const A=new T.Color(a),B=new T.Color(b);return s=>A.clone().lerp(B,Math.pow(s,p))}
 const taper=(r,k=.8)=>s=>r*Math.pow(1-s,k)+.05
-const wormMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide,emissive:'#141127'})
+const wormMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide,emissive:'#10282a'})
 // A tentacle tube with a small lit bulb at the tip: reads as a sucker pad by day and a glow-tip at night.
 function limb(M,pts,rfn,cfn,opt,bulb=.22){
  addTube(M,pts,rfn,cfn,opt)
@@ -58,12 +58,24 @@ function flush(P){
  const m=new T.Mesh(g,wormMat);m.name='tentacles';ctx.group(P.name).add(m)
 }
 
+const rimMat=new T.MeshBasicMaterial({vertexColors:true})
+function nightRim(P,n){
+ const M=mesher(),c=new T.Color('#ffe9ae')
+ // the fin rims plus one painted line along each side of the belly
+ const belly=[-1,1].map(side=>Array.from({length:19},(_,i)=>{const x=-11+i;const q=surf(x,-2.9,side);return q&&[x+q.n[0]*.2,-2.9+q.n[1]*.2,q.z+q.n[2]*.2]}).filter(Boolean))
+ for(const r of P.rims)addTube(M,r.map(P.W),()=>.46,()=>c,{seg:5,step:.9})
+ for(const r of belly)addTube(M,r.map(P.W),()=>.2,()=>c,{seg:5,step:.9})
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(M.pos,3));g.setAttribute('color',new T.Float32BufferAttribute(M.col.map((v,i)=>c.toArray()[i%3]),3)) // flat, no tube shading
+ g.setIndex(M.idx);const m=new T.Mesh(g,rimMat);m.name='finRim';n.add(m)
+}
+
 // ---- a pose: local hull frame -> world ---------------------------------------------------------
 function pose(name,o,yaw,pitch=0,roll=0){
  const q=q_(0,yaw,0).multiply(q_(0,0,pitch)).multiply(q_(roll,0,0)),O=V(...o)
  const W=l=>{const v=new T.Vector3(l[0],l[1],-l[2]).applyQuaternion(q).add(O);return [v.x,v.y,-v.z]}
  const Wd=l=>{const v=new T.Vector3(l[0],l[1],-l[2]).applyQuaternion(q);return [v.x,v.y,-v.z]}
- const P={name,o,yaw,q,W,Wd,M:mesher(),
+ const P={name,o,yaw,q,W,Wd,M:mesher(),rims:[],
   put(kind,l,s,c,rot,lit=false){
     const q2=rot?.isQuaternion?rot:q_(...(rot||[0,0,0])),w=W(l)
     ctx.put(kind,w[0],w[1],w[2],s[0],s[1],s[2],c,q.clone().multiply(q2),0,0,lit)
@@ -197,10 +209,10 @@ function port(P,x,y,side,r,core=true){
 }
 function flipper(P,side,droop){
  const tip=(u,v)=>{
-   const bend=sin(v*Math.PI),w=(4.8+1.7*bend)*(1-v**2.3)
-   return [-2.3-3*v+u*w,-2.24+droop*v*6+.63*bend+.34*(1-u*u)*(1-v)+(droop<0?3.3*v*v:0),side*(4.05+9.2*v)]
+   const bend=sin(v*Math.PI),w=(5.6+2.2*bend)*(1-v**2.3)+.25
+   return [-2.3-3*v+u*w,-2.24+droop*v*6+.63*bend+.34*(1-u*u)*(1-v)+(droop<0?3.3*v*v:0),side*(4.05+10.8*v)]
  }
- const underside=ramp('#792341','#fd8190'),top=ramp('#104950','#48ded0')
+ const underside=ramp('#1a6a55','#5fd68a'),top=ramp('#146052','#7ae89a')
  for(const k of [-1,1])sheet(P,12,10,(t,v)=>{
    const u=t*2-1,p=tip(u,v)
    p[1]+=k*.22*(1-u*u)*(1-v)
@@ -212,7 +224,7 @@ function flipper(P,side,droop){
      p[1]-=.2*(1-(i/4)**2)*(1-j/6)
      return p
    })
-   P.tube(ptsB,s=>(Math.abs(i)===4?.24:.13)*(1-.78*s),Math.abs(i)===4?ramp('#ab5336','#ffd76d'):ramp('#762445','#ff9e91'),{seg:5,step:1.15})
+   P.tube(ptsB,s=>(Math.abs(i)===4?.24:.13)*(1-.78*s),Math.abs(i)===4?ramp('#ab5336','#ffd76d'):ramp('#135043','#2f9d68'),{seg:5,step:1.15})
    if(i%2===0){
      const ptsT=Array.from({length:7},(_,j)=>{
        const p=tip(i/4,j/6)
@@ -222,6 +234,10 @@ function flipper(P,side,droop){
      P.tube(ptsT,s=>(Math.abs(i)===4?.16:.11)*(1-.75*s),Math.abs(i)===4?ramp('#b96034','#ffe680'):ramp('#137678','#9df7c6'),{seg:5,step:1.25})
    }
  }
+ // Narrow painted rim round the whole fin, leading edge to tip to trailing edge.
+ const rim=Array.from({length:25},(_,j)=>{const t=j/12-1;return tip(t<0?-1:1,1-Math.abs(t))})
+ P.tube(rim,()=>.38,()=>new T.Color('#fff3c4'),{seg:6,step:.7})
+ P.rims.push(rim)
  // Armored brass-trimmed shoulder cuff where the flipper sockets into the hull
  const sh=[-2.3,-2.24,side*4.15],sq=q_(side*Math.PI/2,0,0)
  P.put('post',sh,[2.2,.9,1.25],K.hullD,sq)
@@ -346,8 +362,8 @@ function eye(P,c,r,look,iris=K.orange,rim=null){
 function hull(P,o={}){
  const {finDroop=-.3,steam=true,look=[1,-.4,.2]}=o
  // Enamel gradients stay attached to these same hull profiles in all three poses.
- for(const [i,{c,r}] of HE.entries())enamel(P,c,r,'#102838',i?'#16636a':'#137264',i?'#48b4a4':'#64cda2')
- enamel(P,[-2.5,-2.9,0],[9,2.8,5.3],'#11233b','#143c49','#2e7763')
+ for(const [i,{c,r}] of HE.entries())enamel(P,c,r,'#165256',i?'#1d8a78':'#1a9472',i?'#55c8ac':'#74e0a6')
+ enamel(P,[-2.5,-2.9,0],[9,2.8,5.3],'#17414c','#1d6260','#3a9a74')
  P.put('box',[-1,-5,0],[17,.5,1.6],K.keel)
  P.put('box',[1,-5.29,0],[12,.33,1.32],'#223047')
  for(const x of [-8.5,-5.5,-2.5,.5,3.5,6.2]){
@@ -657,8 +673,8 @@ function carry(P,root,h,i){
  const [x,y,z]=h.c,[w,b,d]=h.sz,u=cos(h.yaw),v=sin(h.yaw)
  const at=(dx,dy,dz)=>[x+dx*u-dz*v,y+b/2+dy,z+dx*v+dz*u],knuckle=at(0,.57,0)
  const path=[root,...h.arc,knuckle]
- const berry=ramp('#a5245d','#ff738c',.68)
- const armR=s=>.96-.28*s+.075*sin(6*tau*s+i)
+ const berry=ramp('#c92d74','#ff86a8',.68)
+ const armR=s=>1.34-.42*s+.09*sin(6*tau*s+i)
  addTube(P.M,path,armR,berry,{seg:10,step:.46})
  // Luminous coral-pink knuckle rings spaced along the working lifting arm + sculpted underside suction pads
  const armCurve=new T.CatmullRomCurve3(path.map(p=>V(...p)),false,'centripetal')
@@ -711,7 +727,7 @@ const glowTex=()=>{
  g.addColorStop(0,'rgba(255,200,120,.9)');g.addColorStop(.4,'rgba(255,170,80,.35)');g.addColorStop(1,'rgba(255,150,60,0)')
  a.fillStyle=g;a.fillRect(0,0,64,64);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return t
 }
-const PINKS=[['#b82558','#ff9797'],['#ee407e','#ff9ca2'],['#f5306a','#ffb69a'],['#cb2262','#ff8ebd']]
+const PINKS=[['#d32f6c','#ff9aae'],['#f4468c','#ffa6bc'],['#ff3a78','#ffb9ac'],['#e02a78','#ff9ccc']]
 
 // ---- pose 1: hover-unload over the apron --------------------------------------------------------
 // Plan seat: the viaduct crosses the apron at y 10.6-11.8 (train envelope to y 15.5), so the hull centre rides at y 23 and its
@@ -781,7 +797,7 @@ function hover(){
    [[-103.96,18.27,69.15],[-104.2,15.44,71.18],[-102.58,14.19,71.52],[-102.35,14.7,71.88]],
    [[-104.1,19.22,69.92],[-105.81,17.9,74.48],[-105.9,14.3,76],[-106.58,13.5,75.3]]
  ].entries()){
-   limb(P.M,[mouth(2.8,1.1+i*1.7),...pts],taper(.54,.73),ramp(PINKS[i][0],PINKS[i][1],.85),{seg:7,step:.55})
+   limb(P.M,[mouth(2.8,1.1+i*1.7),...pts],taper(.8,.66),ramp(PINKS[i][0],PINKS[i][1],.85),{seg:7,step:.55})
  }
  // Rose filaments sweep out of the stern knuckle in distinct staggered arcs.
  for(let i=0;i<6;i++){
@@ -801,6 +817,7 @@ function hover(){
  shadow(sg,-106.1,71.1,1.15,.85,.2,.075,.52)
  // night: warm belly lamps and a work-light cone onto the apron
  const n=ctx.group('nightTanglefin')
+ nightRim(P,n)
  const spr=new T.SpriteMaterial({map:glowTex(),blending:T.AdditiveBlending,transparent:true,depthWrite:false})
  for(const [x,y,s] of [[-5,.9,6],[-.6,.9,7],[4,.3,6],[1.5,-4.8,7]])for(const side of (y<-3?[1]:[-1,1])){
    const w=P.W([x,y,side*(surf(x,y)?.z||0)*1.1]),sp=new T.Sprite(spr);sp.position.copy(V(...w));sp.scale.set(s,s,1);n.add(sp)
@@ -923,6 +940,7 @@ function water(){
  crate([-121.6,3.86,77.6],.14,[2.1,1.8,1.8],'#8a5aa8')
  flush(P)
  const n=ctx.group('nightTanglefin')
+ nightRim(P,n)
  const spr=new T.SpriteMaterial({map:glowTex(),blending:T.AdditiveBlending,transparent:true,depthWrite:false})
  for(const [x,y,s] of [[-5,1.6,6],[-.6,.9,7],[4,.3,6]])for(const side of [-1,1]){
    const w=P.W([x,y,side*(surf(x,y)?.z||0)*1.1]),sp=new T.Sprite(spr);sp.position.copy(V(...w));sp.scale.set(s,s,1);n.add(sp)
