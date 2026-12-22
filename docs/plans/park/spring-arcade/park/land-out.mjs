@@ -7,11 +7,13 @@ import {lake} from './lake.mjs'
 import {lakelife} from './lakelife.mjs'
 import {line} from './line.mjs'
 import {hills} from './hills.mjs'
+import {roofs} from './roofs.mjs'
 import {rail} from './rail.mjs'
 import {carpark} from './carpark.mjs'
 import './props-out.mjs'
 export function landOut(){
  mountain()
+ roofs()
  rail()
  carpark()
  shore()

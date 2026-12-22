@@ -2,7 +2,7 @@
 // lit ways out and the lamp that stays burning on the empty stage. What must be found in the dark is on the safety circuit.
 import * as T from 'three'
 import {builder,mix,PI,tau,sin,cos,lit,solid as mat} from './kit.mjs'
-import {hero,stats} from './loop-kit.mjs'
+import {hero,stats} from './loop-one.mjs'
 import {ctx} from '../model.mjs'
 const Y=1.52,ST=2.12,BR='#e0a040',BR2='#805018',RED='#b3203f',WINE='#4a0f28',WARM='#ffcf82',CREAM='#fff0cc',OUT='#8dffb0',PLUM='#24102c'
 const safe=lit.clone();safe.userData.safe=true
@@ -11,7 +11,7 @@ function lamps(name,build){
  const b=builder();build(b);const out=b.done(false);stats[name]=out.tris
  for(const [k,m] of [['solid',mat],['glow',safe]])if(out[k]){const o=new T.Mesh(out[k],m);o.name=name+' · '+k;o.userData.plan=true;ctx.group('propsG').add(o)}
 }
-const drape=(b,x,z,w,h,y,n,c1,c2)=>{for(let i=0;i<n;i++)b.cyl(w/n*.62,h,x-w/2+w*(i+.5)/n,y+h/2,z,{c:i%2?c1:c2,n:7,s:[1,1,.55]})}
+const drape=(b,x,z,w,h,y,n,c1,c2)=>{for(let i=0;i<n;i++)b.cyl(w/n*.62,h,x-w/2+w*(i+.5)/n,y+h/2,z,{c:i%2?c1:c2,n:6,s:[1,1,.55]})}
 function liftFront(b,x,tag){
  b.at(x,Y,60.3,PI,()=>{ // the doors face the house, a grinning hood over them
   b.box(2.5,3.3,.12,0,1.65,-.04,{c:[PLUM,WINE]});for(const s of [-1,1]){b.box(.72,2.36,.07,s*.37,1.2,-.13,{c:[BR2,BR],bevel:.02});b.slab([[0,-.5],[.24,-.1],[.24,.5],[0,.9],[-.24,.5],[-.24,-.1]],.03,s*.37,1.15,-.18,{c:[WINE,RED]});b.box(.03,2.1,.02,s*.05,1.2,-.18,{c:CREAM})
@@ -27,7 +27,7 @@ function house(b){
  // padded wall round the two banks of seats, with a gate at every aisle
  const run=(a,c)=>{const L=Math.hypot(c[0]-a[0],c[1]-a[1]),n=Math.max(1,Math.round(L/.7));b.at((a[0]+c[0])/2,Y,(a[1]+c[1])/2,Math.atan2(c[1]-a[1],c[0]-a[0]),()=>{
   b.box(L,.62,.1,0,.36,0,{c:[PLUM,WINE]});b.box(L,.08,.16,0,.04,0,{c:BR2});b.box(L,.07,.2,0,.72,0,{c:[BR2,BR],bevel:.02})
-  for(let i=0;i<n;i++)for(const s of [-1,1]){const x=-L/2+L*(i+.5)/n;b.chamfer(L/n-.05,.48,.07,x,.38,s*.07,{c:[WINE,RED],r:.03});b.ball(.025,x,.38,s*.115,{c:BR,detail:0})}
+  for(let i=0;i<n;i++)for(const s of [-1,1]){const x=-L/2+L*(i+.5)/n;b.box(L/n-.05,.48,.07,x,.38,s*.07,{c:[WINE,RED]});b.ball(.025,x,.38,s*.115,{c:BR,detail:0})}
  })}
  for(const s of [-1,1]){const X=-30+s*5.02,A=-30+s*1.6;run([X,63.55],[X,69.5]);run([A,63.55],[X,63.55])
   for(const [x,z] of [[X,63.55],[X,69.5],[A,63.55]]){b.lathe([[.13,0],[.11,.12],[.08,.2],[.08,.72],[.13,.8]],x,Y,z,{n:8,c:[BR2,BR]})}}
@@ -46,7 +46,8 @@ function house(b){
   for(const x of [x0,x1])b.bar([q(x,0,.03),q(x,1,.03)],.035,{c:BR,n:5});for(let i=1;i<13;i++)b.bar([q(x0+.1,i/13,.006),q(x1-.1,i/13,.006)],.012,{c:BR2,n:4})}
  // the flat before the entrance shows its painted back to the seats: cloth, brass rails and a closed smile
  drape(b,-30,62.38,5.2,2.86,Y+.08,20,'#3a0d26',WINE);for(const y of [.1,2.98])b.bar([[-32.7,Y+y,62.42],[-27.3,Y+y,62.42]],.06,{c:BR,n:7})
- b.bar([[-31.7,Y+1.95,62.62],[-30.9,Y+1.45,62.7],[-30,Y+1.28,62.72],[-29.1,Y+1.45,62.7],[-28.3,Y+1.95,62.62]],.11,{c:[RED,'#ff6f7d'],n:7,seg:18});for(const s of [-1,1]){b.bar([[-30+s*1.2,Y+2.4,62.6],[-30+s*.85,Y+2.58,62.62],[-30+s*.5,Y+2.4,62.6]],.05,{c:BR,n:6});b.ball(.1,-30+s*1.72,Y+2.03,62.62,{c:BR})}
+ // (its two lips move, see loop-hour.mjs)
+ for(const s of [-1,1]){b.bar([[-30+s*1.2,Y+2.4,62.6],[-30+s*.85,Y+2.58,62.62],[-30+s*.5,Y+2.4,62.6]],.05,{c:BR,n:6});b.ball(.1,-30+s*1.72,Y+2.03,62.62,{c:BR})}
  for(const x of [-39.8,-20.12])b.box(.12,.16,x<-30?13.6:9.2,x,Y+.08,x<-30?67.2:65,{c:BR2})
  // two more playbills on the way to the side door, each under a small lamp
  for(const [z,c] of [[66.6,'#1f6f74'],[68.5,'#c8641e']])b.at(-20.2,Y+1.7,z,-PI/2,()=>{b.box(1.05,1.4,.05,0,0,0,{c:[BR2,BR],bevel:.02});b.box(.92,1.27,.02,0,0,-.035,{c:[PLUM,c]});b.slab(Array.from({length:16},(_,i)=>[(i%2?.16:.36)*sin(i*PI/8),(i%2?.16:.36)*cos(i*PI/8)]),.02,0,.12,-.05,{c:WARM});b.ball(.12,0,.12,-.07,{c:RED,s:[1,1,.5]});for(let i=0;i<2;i++)b.box(.6-.2*i,.07,.015,0,-.38-.13*i,-.05,{c:CREAM});b.bar([[0,.7,0],[0,.88,-.14]],.02,{c:BR,n:5});b.box(.26,.05,.09,0,.86,-.17,{c:WARM,glow:true})})

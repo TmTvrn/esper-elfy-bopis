@@ -15,6 +15,15 @@ def seats():
             for i in range(5):
                 a=-pi/2+s*(a0*.62+(a1-a0*.62)*(i+.5)/5);out.append((31.4+r_*cos(a),39.1+r_*sin(a),atan2(-cos(a),sin(a))))
     return out
+def fans(shape,area):
+    """shape with its edge run along the fans of the market floor (park/surfaces.mjs): each fan belongs wholly to one side."""
+    x0,z0,x1,z1=area;out=shape
+    for r in range(int(-z1/.375)-2,int(-z0/.375)+3):          # rows from north to south; a later row lies on top
+        z=-.375*r
+        for i in range(int(x0/1.5)-2,int(x1/1.5)+3):
+            p=Point(i*1.5+(r&1)*.75,z)
+            if x0-1<p.x<x1+1:c=p.buffer(.75,quad_segs=5);out=out.union(c) if shape.contains(p) else out.difference(c)
+    return out
 def rooms_():
     # The canyon hole gives way to the corner deck and the balcony; the Sky bridge joins the floor.
     holes['1']=[h for h in holes['1'] if h[:2] not in ([14,56],[-13,38])]+[[18.6,56,21.4,2.9],[16.1,58.9,23.9,11.1],[14,70,26,10],[-16.5,39.4,2,2]]
@@ -46,7 +55,7 @@ def rooms_():
     room('HATCHN','Crew hatch','1',[-2.4,76.1,10.4,2.1],3.3,'WORK')
     room('LANE1','Crew lane','1',[-40,20.6,2.9,18],4,'WORK')
     for k in ('L2','L3','L4','L6','SHOW','REST1','WC1','REED1'):strip(k,'fascia','sign','crest')
-    strip('L6','floor');strip('REST1','floor','strips');strip('SHOW','floor','back','lid','strips');strip('REED1','back');strip('L3','back')
+    strip('L6','floor');strip('L4','floor');strip('DIN','floor');strip('REST1','floor','strips');strip('SHOW','floor','back','lid','strips');strip('REED1','back');strip('L3','back')
     for k in ('PARADE','NOOK','STAGE','LANE1','HATCHN'):strip(k,'back')
     # The Showground's islands (park/loop-show.mjs)
     for b in ([19.55,17.1,6.1,3.2],[21,15.65,3.2,1.45],[21,20.3,3.2,1.45]):solid('1','ride',b,4.4,'carousel')
@@ -60,8 +69,12 @@ def rooms_():
         if q['l']=='G' and q['k']=='lift':q['door']='n'
     for x in (-35.1,-25.06):solid('G','rail',[x,63.45,.16,6.1],.75,'house')
     for x in (-34.9,-28.4):solid('G','rail',[x,63.45,3.3,.2],.75,'house')
-    solid('1','bench',[-18.35,37.5,1.5,.85],1,'mender');solid('1','post',[18.95,16.8,.4,.4],1.7,'height');solid('1','easel',[-16.8,12.6,.8,.6],1.3,'pot')
+    solid('1','bench',[-18.35,37.5,1.5,.85],1,'mender');solid('1','post',[18.95,16.8,.4,.4],1.7,'height');solid('1','easel',[-15.85,12.6,.8,.6],1.3,'pot')
     solid('1','settee',[-30.75,25.9,.62,8],.75,'cove');solid('1','settee',[-29.65,25.15,3.4,.68],1.1,'cove')
+    # the orchard trunks on the dining room's south wall are solid to the glass
+    for x in (-10.5,-6,6,10.5,15,19.5):solid('1','trunk',[x-1.05,0,min(2.1,20.5-x+1.05),1.25],4,'orchard')
+    solid('1','oven',[-19,12.0,3.1,.3],5,'window');solid('1','oven',[-18.65,10.24,2.65,.2],2.5,'back');solid('1','oven',[-16,10.24,.1,1.75],2.5,'end');solid('1','booth',[33.8,45.3,1.3,1.3],2.6,'backstage');solid('1','worklight',[26.5,49.35,.5,.5],2.2,'backstage');solid('1','counter',[28.0,43.1,3.8,.6],1,'backstage');solid('1','desk',[-30.15,58.45,2.7,.75],1.1,'tickets');solid('1','rail',[-25.15,59.1,1.4,.5],1.7,'coats');solid('1','basin',[-25.65,40.9,.85,.85],1,'marble')
+    for x,z in ((36.85,14.45),(36.75,15.4),(36.9,16.3),(36.05,14.95),(36.05,15.85)):solid('1','stool',[x-.22,z-.22,.44,.44],.45,'puppets')
     solid('G','stand',[-27.6,60.4,4.75,1.4],2.8,'Split Grins')
     solid('1','vitrine',[-2.3,63.05,8.25,1.4],3,'parade');solid('1','plinth',[-1.95,72.65,2.5,2.45],.4,'parade')
     solid('1','pantry',[-26.2,12.4,7,.85],2.9,'cold');solid('1','pantry',[-26.1,15.8,9.9,2.85],2.6,'middle')
@@ -80,7 +93,14 @@ def lay():
     take('collect',box(-15,80,15,90))
     take('collect',box(-19.1,56,19,80),ceil=9.98,drop=.55)
     take('collect',box(-7,42.5,16.3,56),ceil=11.64,drop=.8)
-    take('market',unary_union([box(-40,0,22,12.2),box(-40,12.2,-13.6,24.8)]),ceil=11.64,drop=.8)
+    # Canteen and Canopy dining share the market's fans in a paler tone; the change follows the fans, so there is no straight seam
+    eat=unary_union([B(rooms['L4']['b']),B(rooms['DIN']['b'])])
+    pale=fans(eat,(-36,0,21,12.4)).intersection(unary_union([eat,open_.intersection(box(-13.6,7,20.6,13))]))
+    n=len(lands);land('market','1',pale)
+    for q in lands[n:]:q['tone']='pale'
+    lid=open_.intersection(unary_union([box(-40,0,22,12.2),box(-40,12.2,-13.6,24.8)]));open_=open_.difference(pale)
+    land('market','1',eat.difference(pale))
+    take('market',unary_union([box(-40,0,22,12.2),box(-40,12.2,-13.6,24.8)]),ceil=11.64,drop=.8,lid=lid)
     take('clock',box(-40,24.8,-7,56),ceil=11.64,drop=.8)
     take('clock',box(-40,56,-19,60),ceil=9.98,drop=.5)
     take('midway',box(-40,0,40,56),ceil=11.64,drop=.8)
@@ -94,7 +114,7 @@ def lay():
     walls_();rails_();small_();signs_();people_();jobs_()
 def walls_():
     f=lambda land,a,b,h,kind:face(land,'1',a,b,h,kind)
-    f('market',(-13.7,12.1),(-19,12.1),5.45,'niche')                         # Canteen north side, east of the cold wall
+    f('market',(-13.7,12.1),(-15.9,12.1),5.45,'niche')                       # Canteen north side; the open oven (park/loop-kitchen.mjs) fills x -19 to -15.9
     f('clock',(-26,39),(-26,42),5.45,'works');f('clock',(-25.6,42),(-14,42),5.45,'works')   # Reed baths behind the marble run
     f('clock',(-14,52),(-16.3,52),5.45,'relief');f('clock',(-18.7,52),(-26,52),5.45,'relief');f('clock',(-28.1,35),(-30.8,35),5.45,'relief');f('clock',(-26,52),(-35.5,52),5.45,'shop')
     f('clock',(-14,42),(-14,47.9),5.45,'living')
@@ -139,11 +159,12 @@ def small_():
     # Hushed Cove: low lanterns in place of ceiling tubes
     for x,z in ((-29.4,26.8),(-26.4,28.2),(-28.6,31),(-26.2,33.6)):p('pendant',C,x,z,y=3.1)
     # Clockwork Row
-    p('bin1',C,-21.1,59.4);p('bin',C,-31.2,59.1,S_);p('map',C,-26,59.2,S_)
+    p('bin1',C,-21.1,59.4);p('bin',C,-31.2,59.3,S_);put('crew_clerk_serve','','1',-28.9,59.35,S_);p('map',C,-26,59.2,S_)
     p('safety',C,-19.9,59.3,S_);p('clock',C,-11,51.6,N);p('water',C,-12.5,51.7,N)
-    p('bench',C,-24,41.1);p('bench',C,-20.6,41.1);p('bin',C,-18.3,41.1);p('planter',C,-28.6,38.2,S_)
+    p('bench',C,-23.55,41.1);p('bench',C,-20.6,41.1);p('bin',C,-18.3,41.1);p('planter',C,-28.6,38.2,S_)
     p('bin',C,-31.2,37.4,S_)
     p('lamp',C,-24.4,33.2)
+    for x,z in ((-24.9,39.9),(-17.6,40),(-28.2,37.4),(-19.2,36.2),(-23.6,36.6),(-15.8,37.6),(-21.4,53.6),(-29,54),(-35,53.4),(-38,45)):p('pendant',C,x,z,y=3.5)
     p('bench',C,-22.6,59.1,S_);p('tree',C,-26.2,37.2);p('safety',C,-35,37.4,S_);p('water',C,-33.2,38.4,S_);p('map',C,-23.2,31.85,N)
     # Canopy Market
     p('tray',M,-12.6,8.1,N);p('wash',M,-10.7,8.15,N);p('water',M,-9.2,8.15,N);p('bin1',M,-7,8.1);p('bin',M,19.4,8.2,N)
@@ -152,6 +173,7 @@ def small_():
     for x in (-8,-1,6,13.2):p('lamp',M,x,8)
     p('bench',M,-4.4,8.1,N);p('bench',M,2.6,8.1,N);p('bin',M,4.6,8.1,N);p('planter',M,.6,8.1,N);p('bench',M,9.4,8.1,N);p('planter',M,11.4,8.1,N)
     p('map',M,15.7,12.4,N);p('tree',M,18.6,13.6)
+    put('fig_big_oven','','1',-17.4,11.22,N,s=.85);put('crew_picker_reach','','1',-18.62,11.1,N+.5)
     # Showground
     p('bin',G,21.2,12.6,N);p('safety',G,29.7,15.5,N);p('bin',G,38.9,20.6,W_)
     p('bench',G,38.9,12.4,W_);p('bin1',G,38.9,10.6,W_);p('tree',G,28.1,21.9);p('planter',G,38.9,23,W_)
@@ -165,17 +187,18 @@ def small_():
         put(kind,land,l,x,z,ang);put('fig_'+who,'',l,x,z,ang,y=y,s=k)
     # Backstage
     q=lambda k,x,z,a=0,**o:put(k,'','1',x,z,a,**o)
-    q('costumerail',33.4,43.9,N);q('mirror_crew',28.2,43.7,N);q('sofa_crew',30.6,50.9,S_);[put('pendant','crew','1',x,z,0,y=4.4) for x,z in ((28.4,45.6),(32.4,45.6),(28.4,49.6),(32.4,49.6))]
+    q('costumerail',33.4,43.9,N);q('sofa_crew',30.6,50.9,S_);[put('pendant','crew','1',x,z,0,y=4.4) for x,z in ((28.4,45.6),(32.4,45.6),(28.4,49.6),(32.4,49.6))]
     p('bin',G,33.4,53)
     p('bench',G,29,55.1,S_);p('bench',G,36,55.1,S_);p('lamp',G,32.4,55.2);p('map',G,37.4,52.9)
     p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('safety',M,-23.9,24.35,S_);p('water',G,25.1,22.8,W_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,24.4,14.2)
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='1',x=x,y=y,z=z,ang=ang,text=text,**k))
     s('shop','market',-24,4.15,12.2,N,'Sky Canteen')
+    s('shop','market',-17.45,4.12,12.36,N,'Open Oven',w=2.2)
     s('shop','clock',-30.7,4.3,38.95,0,'Clock Garden');s('shop','clock',-17.5,3.9,52.1,N,'Reed Baths')
     s('shop','collect',-7.95,4.13,48.46,0,'Vault Cross',w=2.2);s('shop','tide',-7.95,4.13,50.74,N,'The Spring',w=2.2)
     s('shop','collect',-4.7,3.42,82.5,N,'Sky Gate',w=4.6);s('shop','collect',-4.7,3.42,81.8,0,'Sky Train',w=4.6)
-    s('shop','collect',9.4,2.95,60.1,N,'Figure Nook')
+    s('shop','midway',22.6,4.75,55.05,0,'The Grin on tour',w=3.6);s('shop','collect',-13,3.36,58.98,0,'Listening Room',w=4);s('shop','collect',9.4,2.95,60.1,N,'Figure Nook')
     s('shop','collect',-2.5,2.95,69.5,-pi/2,'Cast Parade')
     s('shop','midway',33.3,3.05,19.8,0,'Ring Toss',w=2.6);s('shop','midway',33.3,3.05,22.9,N,'Moon Hoops',w=2.6);s('shop','midway',27.6,2.35,31.5,W_,'Sweets',w=1.6)
     s('shop','midway',33,4.3,29.5,N,'Pulse Arcade');s('shop','midway',33,4.3,29.3,0,'Pulse Arcade');s('shop','midway',30.4,3.9,11.6,N,'Pond Baths')
@@ -200,6 +223,7 @@ def people_():
     crowds.append(dict(level='1',seed=51,spots=sit))
     crowds.append(dict(level='1',seed=52,spots=[dict(x=28.75+1.13*i,z=26.65+k*1.36,ang=0 if k>0 else pi,pose='stand',age='child' if i==4 else 'adult') for k,i in ((-1,0),(-1,1),(-1,3),(-1,4),(1,1),(1,2),(1,5))]))
     crowds.append(dict(level='1',seed=53,spots=[dict(x=38.3,z=35.7,ang=-pi/2+.4,pose='stand'),dict(x=36.5,z=36.8,ang=1.2+pi/2,pose='stand'),dict(x=38.6,z=34,ang=-pi/2-.6,pose='stand')]))
+    crowds.append(dict(level='1',seed=54,spots=[dict(x=x,z=z,ang=E_+a,pose='sit',age='child') for x,z,a in ((36.85,14.45,-.2),(36.75,15.4,0),(36.9,16.3,.25),(36.05,15.85,.1))]+[dict(x=36,z=17.4,ang=E_+.5,pose='stand')]))
 def jobs_():
     j=lambda kind,x,z,ang,note,level='1',**k:job(kind,level,x,z,ang,note,**k)
     j('face',10.5,50.6,N,'Square up the Vault edition case');j('face',-13,78.3,N,'Hang the headphones straight');j('face',-22,14.1,S_,'Turn the drink labels forward')

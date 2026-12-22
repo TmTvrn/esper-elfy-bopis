@@ -5,16 +5,19 @@ import {walk,BODY} from './walk.mjs'
 import {DECK,takes} from './shift.mjs'
 const near=(a,s,r)=>Math.hypot(a.x-s[0],a.z-s[1])<=r
 /** Level 0 with the grounds round it. The inside is the shift's own grid; the outside is read from the drawn scene. */
-export function grounds(D,world,burn){
+export function grounds(D,world,burn,bay){
  const s=D.site,inside=world.grids[0],plates=[]
  for(const k of ['Fire','Drop','Motor','Walk','Veranda','Coral','Moon','Dock','Shelf','DUG','Apron','Crew','Pickup','Return','Freight','Staff'])if(s[k])plates.push(s[k])
  const [bx,,bw]=D.floors[0][0];plates.push([bx-18,bx+bw+24,-44,-6]) // the forecourt
  for(const p of Object.keys(D.stops))if(!D.stops[p][2])plates.push(D.platforms[p])
+ if(bay){const xs=[...bay.walk.map(p=>p[0]),bay.pier.head[0]+9],zs=[...bay.walk.map(p=>p[1]),bay.pier.head[1]-9];plates.push([Math.min(...xs)-3,Math.max(...xs),Math.min(...zs)-3,-33])}
  const X0=Math.min(...plates.map(p=>p[0])),Z0=Math.min(...plates.map(p=>p[2])),snap=(v,o)=>o+Math.floor((v-o)/CELL)*CELL
  const g=new Grid('0',0,snap(X0,inside.x0),snap(Z0,inside.z0),Math.max(...plates.map(p=>p[1])),Math.max(...plates.map(p=>p[3]),inside.z0+inside.h*CELL))
- for(const [a,b,c,d] of plates)g.rect([a,c,b-a,d-c],1)
+ for(const [a,b,c,d] of bay?plates.slice(0,-1):plates)g.rect([a,c,b-a,d-c],1)
  for(const b of D.floors[0])g.rect(b,1)
+ if(bay)shoreline(g,bay)
  burn?.({out:g})
+ if(bay)decks(g,bay)
  const di=Math.round((inside.x0-g.x0)/CELL),dj=Math.round((inside.z0-g.z0)/CELL),built=(x,z)=>D.floors[0].some(b=>x>b[0]+.3&&x<b[0]+b[2]-.3&&z>b[1]+.3&&z<b[1]+b[3]-.3)
  for(let j=0;j<inside.h;j++)for(let i=0;i<inside.w;i++){
    const x=inside.x0+(i+.5)*CELL,z=inside.z0+(j+.5)*CELL,I=i+di,J=j+dj
@@ -32,7 +35,45 @@ export function grounds(D,world,burn){
  }
  if(opened.length)nav=new LevelNav(g)
  const m=D.exits[0]?.Main||[0,0]
- return {grid:g,nav,opened,gate:nav.stand(m[0],m[1]-7,8)||[m[0],m[1]+3],built}
+ return {grid:g,nav,opened,gate:nav.stand(m[0],m[1]-7,8)||[m[0],m[1]+3],built,floor:bay&&floorOf(bay)}
+}
+ // ---- the bay: the shore walk, the lookout, the beach and the pier. The lake is never walkable.
+/** Set every cell near (within the box) for which test(x,z) is true. */
+function paint(g,[x0,z0,x1,z1],value,test){
+ for(let j=Math.max(0,Math.floor((z0-g.z0)/CELL));j<g.h&&g.z0+j*CELL<=z1;j++)for(let i=Math.max(0,Math.floor((x0-g.x0)/CELL));i<g.w&&g.x0+i*CELL<=x1;i++)
+   if(test(g.x0+(i+.5)*CELL,g.z0+(j+.5)*CELL))g.open[j*g.w+i]=value
+}
+const along=([ax,az],[bx,bz],x,z)=>{const dx=bx-ax,dz=bz-az,u=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));return [Math.hypot(x-ax-u*dx,z-az-u*dz),u]}
+const wet=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
+const disc=(g,[x,z],r,value)=>paint(g,[x-r,z-r,x+r,z+r],value,(u,v)=>Math.hypot(u-x,v-z)<r)
+function shoreline(g,{walk,beach:[bx,bz,rx,rz],lookout}){
+ for(let i=1;i<walk.length;i++){const a=walk[i-1],b=walk[i];paint(g,[Math.min(a[0],b[0])-2,Math.min(a[1],b[1])-2,Math.max(a[0],b[0])+2,Math.max(a[1],b[1])+2],1,(x,z)=>along(a,b,x,z)[0]<1.5)}
+ disc(g,lookout.at,4.3,1)
+ paint(g,[bx-rx,bz-rz,bx+rx,bz+rz],1,(x,z)=>((x-bx)/rx)**2+((z-bz)/rz)**2<1)
+}
+// The decks stand above the water at the height the shin test reads, so they are laid after it, inside their rails.
+function decks(g,{lake,pier,lookout,walk,way}){
+ const xs=lake.map(p=>p[0]),zs=lake.map(p=>p[1])
+ paint(g,[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)],0,(x,z)=>wet(lake,x,z))
+ const {from,head}=pier,[hx,hz]=head,end=[pier.to[0]+(hx-pier.to[0])*.5,pier.to[1]+(hz-pier.to[1])*.5]
+ paint(g,[from[0]-2,end[1]-2,end[0]+2,from[1]+1],1,(x,z)=>along(from,end,x,z)[0]<1)
+ disc(g,head,7.3,1)
+ // Kept clear whatever stands by them: the middle of the shore walk, and the way down on to the beach.
+ for(const line of [walk,way])for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i];paint(g,[Math.min(a[0],b[0])-1,Math.min(a[1],b[1])-1,Math.max(a[0],b[0])+1,Math.max(a[1],b[1])+1],1,(x,z)=>along(a,b,x,z)[0]<.75)}
+ // the gangway to the ferry, the benches, the bin and the sign
+ paint(g,[hx-2,hz-3,hx+2,hz+3],0,(x,z)=>((x-hx)/1.9)**2+((z-hz)/2.9)**2<1)
+ for(const [dx,dz,r] of [[-5.6,-2.6,.9],[5.7,1.8,.9],[-3.6,5.9,.4],[3.2,6,.5]])disc(g,[hx+dx,hz+dz],r,0)
+}
+/** Height underfoot outdoors. */
+function floorOf({pier,lookout,height}){
+ const [fx,fz]=pier.from,[hx,hz]=pier.head
+ return (x,z)=>{
+   if(Math.hypot(x-hx,z-hz)<8)return pier.y
+   const [d,u]=along(pier.from,pier.to,x,z)
+   if(d<1.5&&u>0)return Math.min(pier.y,.12+u*Math.hypot(pier.to[0]-fx,pier.to[1]-fz)*.13)
+   if(Math.hypot(x-lookout.at[0],z-lookout.at[1])<4.7)return lookout.y
+   return Math.max(0,Math.min(1.2,height(x,z)))
+ }
 }
 export class Stroll{
  constructor(world,out,D){
@@ -46,6 +87,7 @@ export class Stroll{
    const nav=this.world.nav[l=String(l)];if(!nav)return false
    const at=nav.stand(x,z,reach);if(!at)return false
    Object.assign(this.me,{l,x:at[0],z:at[1],y:this.world.levels[l],vx:0,vz:0,ramp:null});if(yaw!=null)this.me.yaw=yaw
+   this.settle()
    this.ride=this.choice=this.aboard=null;return true
  }
  /** Outdoors, where every floor of the building can be seen. */
@@ -56,8 +98,10 @@ export class Stroll{
    if(input.pitch!=null)me.pitch=input.pitch
    if(this.ride){if(this.t>=this.ride.until)this.arrive();return}
    if(this.aboard)return
-   if(!this.choice||input.x||input.z){walk(this.world,me,input,dt,false);if(this.choice&&!near(me,this.choice.at,2.4))this.choice=null}
+   if(!this.choice||input.x||input.z){walk(this.world,me,input,dt,false);this.settle();if(this.choice&&!near(me,this.choice.at,2.4))this.choice=null}
  }
+ /** Outdoors the ground rises and falls, and the decks stand over the water. */
+ settle(){const me=this.me;if(this.out.floor&&me.l==='0'&&!me.ramp&&!this.out.built(me.x,me.z))me.y=this.out.floor(me.x,me.z)}
  link(){const me=this.me;return me.ramp?null:this.world.links.find(p=>p.stops[me.l]&&near(me,p.stops[me.l],1.35))}
  /** The platform underfoot, if any. */
  stop(){

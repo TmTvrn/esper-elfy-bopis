@@ -336,7 +336,9 @@ function both(P,fn){for(const dx of [-PX,0,PX])for(const dy of [-PX,0,PX]){P.g.s
 
 function texture(canvas,srgb){const t=new T.CanvasTexture(canvas);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;if(srgb)t.colorSpace=T.SRGBColorSpace;return t}
 const floorMats={}
-function floorMaterial(k){
+// tone 'pale' is the same stone, scrubbed lighter, for dining floors.
+function floorMaterial(k,tone){
+ if(tone){const id=k+tone;if(!floorMats[id]){const a=floorMaterial(k),m=floorMats[id]=a.clone();m.onBeforeCompile=s=>{a.onBeforeCompile(s);s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.45,.36),.5);')};m.customProgramCacheKey=()=>a.customProgramCacheKey()+tone}return floorMats[id]}
  if(floorMats[k])return floorMats[k]
  const P=painter(),E=document.createElement('canvas');E.width=E.height=PX;const e=E.getContext('2d');e.fillStyle='#000';e.fillRect(0,0,PX,PX)
  FLOOR[k](P,LANDS[k],e)
@@ -394,8 +396,8 @@ const ccw=t=>area(t)<0?[t[0],t[2],t[1]]:t
 
 /** Polished paving over a polygon [[x,z],...] with optional holes. `seed` is accepted but unused: the pattern is fixed
  *  in world space so that neighbouring polygons of a land always join. */
-export function pave({land,level='0',y=0,outline,holes=[],seed}){
- const k=landOf(land),B=batch(ctx.group('pave'+level),'pave_'+k,floorMaterial(k),{position:3,normal:3,uv:2}),d=B.data
+export function pave({land,level='0',y=0,outline,holes=[],seed,tone}){
+ const k=landOf(land),B=batch(ctx.group('pave'+level),'pave_'+k+(tone||''),floorMaterial(k,tone),{position:3,normal:3,uv:2}),d=B.data
  for(const t of triangulate(outline,holes))for(const [x,z] of ccw(t)){d.position.push(x,y,-z);d.normal.push(0,1,0);d.uv.push(x/TILE,z/TILE)}
  B.flush();return B.mesh
 }

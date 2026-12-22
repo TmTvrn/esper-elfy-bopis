@@ -133,11 +133,26 @@ export function page({ctx,cam,views,levels,choose,state}){
  const touch=matchMedia('(pointer:coarse)').matches
  const card=dialog('welcome','Welcome to Wonder Wheel')
  card.innerHTML=`<button class="x" data-close aria-label="Close">×</button>${wordmark()}<p class="kicker">The Sixth Berth</p><p>${WELCOME}</p>
- <div class="choices"><button id="walk" class="primary" autofocus>Walk the park</button><button id="go-shift">Work a shift</button><button id="go-map">Open the map</button></div>
+ <div class="choices"><button id="walk" class="primary"${window===top?' autofocus':''}>Walk the park</button><button id="go-shift">Work a shift</button><button id="go-map">Open the map</button></div>
  <p class="controls">${touch?'Drag to look &nbsp;·&nbsp; Map and Places to move about':'Drag to look &nbsp;·&nbsp; WASD to walk, Shift to hurry &nbsp;·&nbsp; M for the map &nbsp;·&nbsp; Esc closes'}</p>`
  const remember=()=>{try{localStorage.setItem(KEY,'1')}catch{}}
  const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}}
  card.addEventListener('close',remember)
+ // Behind the card the whole bay turns slowly; leaving the card puts the visitor at the arrival.
+ let turning=0
+ function stopTurn(){if(!turning)return;cancelAnimationFrame(turning);turning=0;choose('Arrival')}
+ function showCard(){
+   show(card)
+   const v=views.bayWhole;if(!v||query.has('still'))return
+   choose('bayWhole')
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+   const to=new T.Vector3(v[3][0],v[3][1],-v[3][2]),from=cam.position.clone().sub(to),up=new T.Vector3(0,1,0),t0=performance.now()
+   const turn=t=>{cam.position.copy(from).applyAxisAngle(up,.3*Math.sin((t-t0)/24000)).add(to);cam.lookAt(to);window.study.draw?.();turning=requestAnimationFrame(turn)}
+   turning=requestAnimationFrame(turn)
+ }
+ const shutCard=card.close.bind(card)
+ card.close=()=>{stopTurn();shutCard()}
+ card.addEventListener('cancel',stopTurn)
  // while the card is up, its own buttons and key line are enough
  new MutationObserver(()=>document.body.classList.toggle('carded',card.open)).observe(card,{attributes:true,attributeFilter:['open']})
  $('walk').onclick=()=>{card.close();if(state().cut)choose('Arrival');$('view').focus();window.study.work?.stroll?.(true)}
@@ -330,7 +345,7 @@ export function page({ctx,cam,views,levels,choose,state}){
  $('view').addEventListener('pointerdown',()=>more(false))
  $('mapbtn').onclick=openMap
  $('placesbtn').onclick=()=>{show(places);find.value='';find.dispatchEvent(new Event('input'));if(!touch)find.focus()}
- $('home').onclick=()=>{choose('Arrival');show(card);$('walk').focus()}
+ $('home').onclick=()=>{window.study.work?.stroll?.(false);choose('Arrival');showCard();$('walk').focus()}
  $('view').tabIndex=0
  addEventListener('keydown',e=>{
    if(document.body.classList.contains('working')||e.ctrlKey||e.metaKey||e.altKey)return
@@ -383,6 +398,7 @@ export function page({ctx,cam,views,levels,choose,state}){
    const b=e.target.closest('button');if(!b)return
    if(b.id==='dayrun')return run(!running)
    if(b.id==='closing')return closingShow()
+   if(b.id==='turntide'){timesOpen(false);return window.study.turn?.()}
    run(false);window.study.hour(b.dataset.hour);marked(b.dataset.hour)
  })
  $('view').addEventListener('pointerdown',()=>timesOpen(false))
@@ -418,7 +434,7 @@ export function page({ctx,cam,views,levels,choose,state}){
  function open(){
    if(!veil||veil.classList.contains('done'))return
    veil.classList.add('done');setTimeout(()=>{veil.hidden=true},600)
-   if(first&&!seen()&&!busy()){card.showModal();$('walk').focus()}
+   if(first&&!seen()&&!busy()){showCard();if(window===top)$('walk').focus()}
  }
  Promise.all([window.study.ready,window.study.opened]).then(open,e=>window.parkFailed?.('Some of the park did not arrive. Reload the page to try again.',e?.message||''))
 }

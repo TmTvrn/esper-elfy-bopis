@@ -31,7 +31,7 @@ export const LANDS={
   metal:['#e5a748','#8c5426'],seat:['#1f8f86','#14605e'],glow:'#ffd993',pop:'#56d6b4',leaf:['#23786a','#86c95d','#ff86a8'],
   word:'scalloped awnings, layered discs, fruit, brass bowls, curved counters'},
  clock:{name:'Clockwork Garden',level:'1',
-  floor:['#573b3c','#73514a','#33242b','#dca445'],wall:['#173f39','#2b6c5e','#6fb39a'],ceil:['#1c3532','#dca445','#ffdf9c'],
+  floor:['#573b3c','#73514a','#33242b','#dca445'],wall:['#327566','#4c9d88','#9ad8bf'],ceil:['#24453f','#dca445','#ffdf9c'],
   metal:['#e0aa4c','#805222'],seat:['#2b6c5e','#184740'],glow:'#ffe0a0',pop:'#f2d6ff',leaf:['#1f6a56','#5fb88c','#ffcf7a'],
   word:'crescents, gears, springs, wind-up keys, stained glass, long curved leaves'},
  collect:{name:'Collectors’ Quarter',level:'1',

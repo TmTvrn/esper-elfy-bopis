@@ -85,7 +85,7 @@ function base(x,z){
    return ROOF
  }
  if(x>-64&&x<=-40.3&&z>0&&z<55.4)return 10.9
- if(x>-70.4&&x<=-40.3&&z>55.4&&z<84.4)return 99          // the freight hall and backstage: no rock indoors
+ if(x>-70.4&&x<=-40.3&&z>55.4&&z<85)return 99          // the freight hall and backstage: no rock indoors
  return GROUND
 }
 const BANDS=[[1.6,OUT.deep],[1.9,'#62408c'],[.6,'#a9647a'],[1.5,'#6e4896'],[.14,OUT.seam],[1.7,OUT.ame],[1.4,'#62408c'],[.75,OUT.sand],[1.3,'#8154a8'],[.3,OUT.sand2],[1.2,OUT.ame]]
@@ -145,8 +145,8 @@ function lines(a,b,step,fixed){
 }
 export let rockTop
 export function mountain(){
- const xs=lines(-92,98,2.3,[-58,-40.3,-20.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2,84.4,86.7])
- const fixedX=new Set([-58,-40.3,-20.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2,84.4,86.7])
+ const xs=lines(-92,98,2.3,[-58,-40.3,-20.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2,85,86.7])
+ const fixedX=new Set([-58,-40.3,-20.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2,85,86.7])
  const V=xs.map((x,i)=>zs.map((z,j)=>{
    const u=fixedX.has(x)?x:x+(hash(i,j)-.5)*1.5, v=fixedZ.has(z)?z:z+(hash(j,i+31)-.5)*1.5
    const lim=cap(u,v)

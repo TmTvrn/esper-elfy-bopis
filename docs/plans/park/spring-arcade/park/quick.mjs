@@ -188,7 +188,14 @@ function join(members){
    at+=count
  }
  const geometry=new T.BufferGeometry()
- for(const [name,a] of Object.entries(data))geometry.setAttribute(name,new T.BufferAttribute(a,sizes[name]))
+ for(const [name,a] of Object.entries(data)){
+   const Type=name==='normal'?Int16Array:name==='color'&&a.every(x=>x>=0&&x<=1.0001)?Uint16Array:null
+   const b=new T.BufferAttribute(a,sizes[name])
+   if(Type){const top=Type===Int16Array?32767:65535,c=new Type(a.length);for(let i=0;i<a.length;i++)c[i]=Math.round(Math.max(-1,Math.min(1,a[i]))*top);b.array=c;b.normalized=true}
+   geometry.setAttribute(name,b)
+ }
+ geometry.computeBoundingSphere()
+ for(const a of Object.values(geometry.attributes))a.onUpload(function(){this.array=null})
  let material=first.material
  if(tint){
    const m=material.clone();m.color.setRGB(1,1,1);m.vertexColors=true

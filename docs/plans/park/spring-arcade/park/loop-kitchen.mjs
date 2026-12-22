@@ -1,0 +1,66 @@
+// The Open Oven: the Canteen bakes behind a big street window on the Canopy Market. The giant oven stands in the middle, a cook
+// on one side and the cooling rack on the other. The fire breathes, steam climbs to the hood, and on the hour the bell rings,
+// the fire roars and the loaves on the sill jump one after another.
+import {mix,PI,tau,sin,cos} from './kit.mjs'
+import {hero,mover,flock,act,clock,TOP} from './loop-one.mjs'
+const X=-17.45,Z=12.1,W=3.1,BW=2.8,BX=-.15   // the back wall stops short, so the crew can walk round it
+const BR='#e5a748',BR2='#8c5426',DEEP='#4a1a2c',WINE='#6e2838',RED='#d2573a',PEACH='#f7a35c',CREAM='#fff0d0',TEAL='#1f8f86',MINT='#56d6b4',WARM='#ffd993',PINK='#ff4fa8',LIME='#c9f23c'
+const loaf=(b,x,y,z,s=1,c='#e8a04a',plain)=>{b.ball(.13*s,x,y+.07*s,z,{c:[mix(c,'#7a3a14',.35),mix(c,'#fff0c0',.25)],s:[1.25,.75,.85],detail:1});if(!plain)for(const k of [-1,0,1])b.bar([[x+k*.07*s-.02,y+.145*s,z-.05*s],[x+k*.07*s+.02,y+.155*s,z+.05*s]],.012*s,{c:CREAM,n:3})}
+function street(b){ // local: front -z is the street, +z the kitchen
+ // base with fan tiles, a brass sill to lean on
+ b.box(W,.62,.24,0,.31,.02,{c:[DEEP,WINE]});b.box(W+.08,.14,.36,0,.07,-.03,{c:'#2c0f1c',bevel:.03})
+ for(let r=0;r<2;r++)for(let i=0;i<11-r;i++){const x=-1.4+.28*(i+r*.5);b.slab(Array.from({length:9},(_,k)=>{const a=PI*k/8;return [.14*cos(a),-.14*sin(a)]}),.03,x,.58-r*.17,-.11-.012*(1-r),{c:[[RED,PEACH],[TEAL,MINT],[BR2,BR]][(i+r)%3]})}
+ b.chamfer(W+.1,.08,.46,0,.66,-.06,{c:[BR2,BR],r:.025})
+ // jambs, head and three lights
+ for(const s of [-1,1]){b.box(.26,2.2,.32,s*(W/2-.13),1.8,0,{c:[WINE,RED],bevel:.03});b.bar([[s*(W/2-.13),.72,-.18],[s*(W/2-.13),2.8,-.18]],.035,{c:BR,n:6});for(const y of [.76,2.84])b.cyl(.09,.07,s*(W/2-.13),y,-.17,{c:BR,n:8})}
+ b.box(W,.34,.32,0,3.02,0,{c:[WINE,RED],bevel:.03});for(const x of [-.52,.52])b.box(.055,2.1,.07,x,1.78,-.02,{c:BR,bevel:.01})
+ for(let i=0;i<3;i++){const x=(i-1)*1.0;b.bar(Array.from({length:9},(_,k)=>[x+.47*cos(PI*k/8),2.5+.34*sin(PI*k/8),-.03]),.028,{c:BR,n:5,seg:16});for(const s of [-1,1]){b.slab([[0,0],[s*.48,0],[s*.48,-.36],[s*.4,-.14],[s*.2,-.02]],.04,x,2.86,-.01,{c:WINE})}}
+ // two slanting glints say glass; a whole pane would only gray the view
+ for(const [x,w] of [[-1.05,.07],[-.92,.03]])b.slab([[-w,0],[w*.4,0],[w*.4+.34,1.5],[-w+.34,1.5]],.004,x-.15,.95,-.05,{c:'#fff6e0',glass:true})
+ // striped awning with a scalloped edge
+ for(let i=0;i<10;i++){const w=(W+.5)/10,x=-(W+.5)/2+w*(i+.5),c=i%2?CREAM:RED;b.box(w,.035,1.0,x,3.42,-.52,{c,rx:-.42});b.slab([[-w/2,.02],[w/2,.02],[w/2,-.12],[w*.25,-.2],[0,-.23],[-w*.25,-.2],[-w/2,-.12]],.03,x,3.2,-.98,{c:mix(c,WINE,.12)})}
+ for(const s of [-1,1])b.bar([[s*(W/2+.1),2.75,-.12],[s*(W/2+.1),2.95,-.5],[s*(W/2+.1),3.2,-.92]],.025,{c:BR,n:5,seg:9})
+ // upper wall: ribs, a round moon loaf between two wheat fans, brass flue
+ b.box(W,1.85,.2,0,4.52,.04,{c:[WINE,mix(WINE,RED,.45)]});for(let i=0;i<5;i++)b.box(.1,1.8,.08,-W/2+.06+(W-.12)*i/4,4.52,-.08,{c:BR2,bevel:.015});b.box(W+.06,.09,.16,0,5.38,-.04,{c:BR})
+ for(const s of [-1,1])b.at(s*1.12,4.9,-.1,0,()=>{for(let k=-2;k<=2;k++)b.bar([[0,-.2,0],[k*.09,.05,-.03],[k*.17,.26-.03*k*k,0]],t=>.035-.02*t,{c:[BR2,WARM],n:5,seg:7})})
+ // lamps under the awning
+ for(let i=0;i<9;i++)b.ball(.05,-1.4+i*.35,3.1,-.62,{c:i%2?WARM:CREAM,glow:true,detail:0})
+ b.bar([[-1.42,2.9,-.12],[-1.42,2.98,-.45]],.022,{c:BR,n:5})
+}
+function kitchen(b){
+ // brick back wall with a cream band; the Canteen sees its other side
+ b.box(BW,2.45,.08,BX,1.22,1.66,{c:[DEEP,'#8e3b34']});for(let r=0;r<8;r++)for(let i=0;i<6;i++)b.box(.4,.13,.03,-1.3+i*.43+(r%2)*.1,1.12+r*.165,1.61,{c:mix(['#b5533c','#c96a48','#a5432f'][(i*3+r)%3],'#ffcf90',.08*(r%3))})
+ b.box(BW+.04,.1,.16,BX,2.48,1.66,{c:BR,bevel:.02});b.box(.08,2.45,1.62,-W/2+.04,1.22,.86,{c:[DEEP,'#8e3b34']});b.box(.12,.1,1.66,-W/2+.04,2.48,.86,{c:BR})
+ b.box(W,.02,1.6,0,.012,.86,{c:'#5b2a30'});for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2)b.box(.38,.012,.39,-1.36+i*.388,.024,.26+j*.4,{c:'#e9b98a'})
+ b.box(W,2.95,.06,0,3.95,.18,{c:[WINE,mix(WINE,RED,.4)]})
+ // Canteen side in the burger bar's colours: checks, a lit row of peepholes, trays on the ledge
+ b.box(BW,.5,.06,BX,.3,1.74,{c:'#2a1650'});for(let i=0;i<14;i++)for(let j=0;j<2;j++)b.box(.18,.18,.03,-1.43+i*.19,.2+j*.18,1.78,{c:(i+j)%2?LIME:'#7a4bd8'});b.box(BW,1.15,.05,BX,1.2,1.73,{c:['#8a1238','#d81f5a']});b.chamfer(BW+.06,.07,.24,BX,.62,1.82,{c:CREAM,r:.02})
+ for(const x of [-1.0,-.15,.7]){b.cyl(.27,.05,x,1.38,1.77,{c:BR,n:18,rx:PI/2});b.cyl(.21,.05,x,1.38,1.785,{c:['#ff7a2a','#ffe0a0'],glow:true,n:18,rx:PI/2})}for(let i=0;i<6;i++)b.box(.3,.03,.18,.95,.68+i*.035,1.84,{c:i%2?PINK:'#3fe0d8'});loaf(b,-.4,.66,1.85);loaf(b,-.75,.66,1.85,.9,'#c9782e')
+ // bench along the window, with the morning's work on it
+ b.box(W-.5,.05,.3,0,.68,.3,{c:'#c98a4a',bevel:.01})
+ b.at(1.12,.71,.3,0,()=>{b.lathe([[.08,0],[.2,.12],[.22,.16],[.19,.16]],0,0,0,{n:12,c:[TEAL,MINT]});b.ball(.15,0,.15,0,{c:CREAM,s:[1,.6,1]});b.bar([[-.24,.05,.05],[.0,.05,-.14]],.03,{c:'#c98a4a',n:6})})
+ // cooling rack
+ b.at(-1.18,0,.95,0,()=>{for(const x of [-.26,.26])for(const z of [-.3,.3])b.bar([[x,0,z],[x,2.05,z]],.018,{c:'#d8d2e6',n:4});for(let r=0;r<5;r++){const y=.35+r*.38;b.box(.54,.02,.62,0,y,0,{c:'#a9a2c0'});for(let k=0;k<2;k++)for(const z of [-.17,.15])loaf(b,-.13+k*.26,y+.01,z,.85,['#e8a04a','#c9782e','#f2c46a','#d98a5a'][(r+k)%4],true)}})
+ // hood and flue over the oven
+ b.lathe([[1.12,0],[1.05,.14],[.4,.55],[.22,.62]],0,2.62,.92,{n:4,c:[BR2,BR],ry:PI/4,s:[1,1,.84]});b.cyl(.2,2.2,0,4.3,.92,{c:[BR2,BR],n:10});for(const y of [3.4,4.2,5])b.ring(.205,.03,0,y,.92,{c:'#fff0c0',rx:PI/2,n:14,m:5});b.box(1.2,.03,.9,0,2.61,.92,{c:'#ffcf80',glow:true})
+ // end wall toward the dining room: checks, a lit porthole with a baker's paddle over it, and pennants along both walls
+ b.at(-W/2-.02,0,.86,-PI/2,()=>{b.box(1.62,.5,.05,0,.3,0,{c:'#2a1650'});for(let i=0;i<8;i++)for(let j=0;j<2;j++)b.box(.18,.18,.03,-.665+i*.19,.2+j*.18,-.035,{c:(i+j)%2?LIME:'#7a4bd8'});b.box(1.62,1.15,.05,0,1.2,0,{c:['#8a1238','#d81f5a']});b.chamfer(1.66,.07,.2,0,.62,-.08,{c:CREAM,r:.02});b.cyl(.36,.05,0,1.28,-.04,{c:BR,n:20,rx:PI/2});b.cyl(.29,.05,0,1.28,-.055,{c:['#ff7a2a','#ffe0a0'],glow:true,n:20,rx:PI/2});for(const s of [-1,1])b.at(0,1.28,-.1,0,()=>{b.box(.055,.95,.03,0,0,-.012*s,{c:'#c98a4a',rz:s*.75,bevel:.008});b.slab([[-.1,0],[.1,0],[.12,.2],[.06,.3],[-.06,.3],[-.12,.2]],.025,-s*.32,.35,-.012*s,{c:['#c98a4a','#ffe0a8'],rz:s*.75})});for(let i=0;i<6;i++)b.slab([[-.13,0],[.13,0],[0,-.3]],.02,-.66+i*.265,2.3,-.03,{c:[LIME,PINK,CREAM][i%3]})})
+ for(let i=0;i<10;i++)b.slab([[-.14,0],[.14,0],[0,-.34]],.02,-1.4+i*.28,2.36,1.73,{c:[LIME,PINK,CREAM][i%3]})
+ // tools on a rail over the bricks, pots on the hob, heat lamps at both ends
+ b.bar([[-1.4,2.28,1.52],[1.2,2.28,1.52]],.016,{c:BR,n:5});for(let i=0;i<4;i++){const x=[-1.35,-1.05,.82,1.1][i];b.bar([[x,2.28,1.5],[x,1.95,1.5]],.012,{c:'#d8d2e6',n:4});i%2?b.lathe([[.1,-.04],[.09,.04],[.0,.05]],x,1.9,1.5,{n:8,c:'#d8d2e6',rx:1.3}):b.box(.13,.18,.02,x,1.86,1.5,{c:BR,bevel:.005})}
+ for(const [x,c,r] of [[-.4,TEAL,.2],[.34,RED,.24]]){b.lathe([[r*.86,0],[r,.05],[r,.26],[r*1.06,.28]],x,1.75,.72,{n:12,c:[mix(c,'#1a1020',.4),c]});b.ring(r,.02,x,2.02,.72,{c:BR,rx:PI/2,n:14,m:4});for(const s of [-1,1])b.ring(.05,.014,x+s*(r+.03),1.94,.72,{c:BR,n:8,m:4})}
+ b.lathe([[.21,0],[.1,.07],[.03,.1]],.34,2.03,.72,{n:10,c:[mix(RED,'#1a1020',.3),PEACH]})
+ for(const x of [-1.15,1.15]){b.bar([[x,3.0,.5],[x,2.62,.5]],.01,{c:BR2,n:4});b.lathe([[.2,-.02],[.1,.14],[.03,.18]],x,2.45,.5,{n:10,c:[TEAL,MINT]});b.cyl(.17,.02,x,2.44,.5,{c:CREAM,glow:true,n:10})}
+}
+// ---- the dining floor's own signs of use, and its long view out: worn lanes between the tables
+export function loopKitchen(){
+ hero('Canteen · open oven','props1',b=>b.at(X,TOP,Z,PI,()=>{street(b);kitchen(b)}))
+ const w=(lx,y,lz)=>[X-lx,TOP+y,Z-lz],h=()=>clock(X,Z,12),k=()=>act(X,Z,12)
+ // fire behind the oven door: nine tongues that lean and breathe
+ for(const [c,s,d] of [[['#ff4a1a','#ff9a2a'],1,0],[['#ffa52a','#fff0a0'],.6,.012]])flock('Canteen · fire','props1',9,b=>b.slab([[-.07,0],[.07,0],[.055,.12],[.02,.2],[0,.34],[-.03,.2],[-.06,.1]],.008,0,0,0,{c,glow:true}),(o,t,i)=>{const [x,y,z]=w(.05+(i-4)*.105,.72,.255-d),f=.75+.28*sin(t*1.6)+.22*sin(t*7+i*1.9)+.9*k();o.position.set(x,y,-z);o.rotation.set(0,PI,.18*sin(t*4+i*1.3));o.scale.set(s*1.15,Math.max(.2,f)*s*(1-.05*Math.abs(i-4)),1)})
+ // steam from the open pot
+ flock('Canteen · steam','props1',9,b=>b.ball(.12,0,0,0,{c:'#fff4e6',glass:true,detail:1}),(o,t,i)=>{const u=(t*.22+i/9)%1,a=i*2.4,[x,y,z]=w(-.4+.09*sin(a+t)*(1+u),2.05+.62*u*(1+.4*k()),.72+.07*cos(a+t));o.position.set(x,y,-z);o.scale.setScalar(.35+1.1*Math.sin(u*PI)*(1+.6*k()));o.rotation.y=a})
+ // loaves on the sill: they jump in turn on the hour
+ flock('Canteen · loaves','props1',6,b=>loaf(b,0,0,0,1.05),(o,t,i)=>{const s=h(),[x,y,z]=w(-.92+i*.3,.71,.27),j=s<0?0:Math.max(0,sin(s*4.2-i*.7))*act(X,Z,12);o.position.set(x,y+.42*j,-z);o.rotation.set(0,.4*sin(i*2),j*1.2)})
+ mover('Canteen · bell','props1',w(-1.42,2.98,-.45),b=>b.lathe([[.02,0],[.06,-.03],[.09,-.15],[.15,-.26],[.14,-.29],[.02,-.26]],0,0,0,{n:10,c:[BR,'#fff0b8']}),(o,t)=>{const s=h();o.rotation.z=s<0?.04*sin(t):.6*k()*sin(s*6)})
+}

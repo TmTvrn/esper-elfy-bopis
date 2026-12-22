@@ -1,0 +1,79 @@
+// The Loop's own way of drawing: everything still is gathered by quarter, everything that moves shares one mesh per material,
+// and the acts on the hour read their time here. loop-kit.mjs stays the kit for parts that other areas use too.
+import {builder,lit,solid as mat,glass,PI} from './kit.mjs'
+import * as T from 'three'
+import {ctx} from '../model.mjs'
+import {every} from './clock.mjs'
+import {since} from './turn.mjs'
+import {stats} from './loop-kit.mjs'
+export {TOP,stats,swarm} from './loop-kit.mjs'
+const tau2=PI*2
+// Still models are gathered by quarter of the plan and closed by finishLoop(), so a whole quarter costs one draw per material.
+const heaps={},rigs={}
+const quarter=g=>{g.computeBoundingBox();const b=g.boundingBox,x=(b.min.x+b.max.x)/2,z=-(b.min.z+b.max.z)/2;return z>58?'north':x>8?'east':z>24.5?'west':'south'}
+// Fewer triangles where nobody can tell: a straight bar needs one step, a curve with five or more points two per point, and
+// a lamp bead of 6 cm eight faces.
+const lean=b=>{const {bar,ball}=b
+ b.bar=(p,r,o={})=>bar(p,r,o.seg||o.smooth===false?o:p.length===2&&typeof r==='number'?{...o,seg:1}:p.length>4?{...o,seg:(p.length-1)*2}:o)
+ b.ball=(r,x,y,z,o={})=>o.detail===0&&r<.062&&!o.gem?ball(r*1.1,x,y,z,{...o,gem:true}):ball(r,x,y,z,o);return b}
+export function hero(name,group,build,ground=false){
+ const b=lean(builder());build(b);const out=b.done(ground)
+ for(const k of ['solid','glow','glass'])if(out[k]){const at=group+'|'+(group==='propsG'?'hall':quarter(out[k]))+'|'+k;(heaps[at]??=[]).push(out[k])}
+ stats[name]=(stats[name]||0)+out.tris
+ return out.tris
+}
+// A model that turns or swings: drawn round its own origin, then moved by step(o,t). t=0 is a good still.
+// All of them share one mesh per material: each frame only the parts that moved are written again.
+export function mover(name,group,at,build,step,ground=false){
+ const b=lean(builder());build(b);const out=b.done(ground);stats[name]=(stats[name]||0)+out.tris;return part(group,at,out,step)
+}
+// The same small model n times: step(o,t,i).
+export function flock(name,group,n,build,step){
+ const b=lean(builder());build(b);const out=b.done(false);stats[name]=(stats[name]||0)+out.tris*n
+ for(let i=0;i<n;i++)part(group,[0,0,0],out,(o,t)=>step(o,t,i))
+}
+function part(group,[x,y,z],out,step){
+ const o=new T.Object3D();o.rotation.order='YXZ';o.position.set(x,y,-z);(rigs[group]??=[]).push({o,out,step});return o
+}
+const MATS={solid:mat,glow:lit,glass}
+function joined(list){
+ const n=list.reduce((a,g)=>a+g.attributes.position.count,0),g=new T.BufferGeometry()
+ for(const k of ['position','color','normal']){const A=new Float32Array(n*3);let i=0;for(const q of list){A.set(q.attributes[k].array,i);i+=q.attributes[k].array.length}g.setAttribute(k,new T.BufferAttribute(A,3))}
+ return g
+}
+// Call once, after everything of the Loop is built.
+export function finishLoop(){
+ for(const [k,list] of Object.entries(heaps)){const [group,where,m]=k.split('|'),o=new T.Mesh(joined(list),MATS[m]);o.name=`Loop · ${where} · ${m}`;o.userData.plan=true;ctx.group(group).add(o)}
+ for(const [group,parts] of Object.entries(rigs)){
+  const meshes={},P=new T.Vector3(),q=new T.Quaternion(),e=new T.Vector3()
+  for(const m of ['solid','glow','glass']){
+   const mine=parts.filter(p=>p.out[m]);if(!mine.length)continue
+   let i=0;for(const p of mine){(p.at??={})[m]=i;i+=p.out[m].attributes.position.array.length}
+   const o=meshes[m]=new T.Mesh(joined(mine.map(p=>p.out[m])),MATS[m]);o.name=`Loop · moving · ${m}`;o.frustumCulled=false;o.userData.moving=o.userData.plan=true
+   o.geometry.attributes.position.setUsage(T.DynamicDrawUsage);ctx.group(group).add(o)
+  }
+  const go=(t,cam)=>{
+   for(const o of Object.values(meshes))o.geometry.attributes.position.clearUpdateRanges()
+   for(const p of parts){
+    p.step(p.o,t)
+    // far from the guest nothing is written; the first call sets every part
+    if(p.last&&cam&&(p.o.position.x-cam.x)**2+(p.o.position.z-cam.z)**2>3600)continue
+    p.o.updateMatrix();const M=p.o.matrix,E=M.elements,L=p.last,on=p.o.visible
+    if(L&&on===p.on&&(!on||L.every((v,i)=>Math.abs(v-E[i])<1e-5)))continue
+    p.last=E.slice();p.on=on
+    for(const m in p.at){
+     const src=p.out[m].attributes.position.array,A=meshes[m].geometry.attributes.position,d=A.array,s=p.at[m]
+     if(!on){d.fill(0,s,s+src.length);for(let i=s;i<s+src.length;i+=3){d[i]=E[12];d[i+1]=-60;d[i+2]=E[14]}}
+     else for(let i=0;i<src.length;i+=3){const x=src[i],y=src[i+1],z=src[i+2];d[s+i]=E[0]*x+E[4]*y+E[8]*z+E[12];d[s+i+1]=E[1]*x+E[5]*y+E[9]*z+E[13];d[s+i+2]=E[2]*x+E[6]*y+E[10]*z+E[14]}
+     A.addUpdateRange(s,src.length);A.needsUpdate=true
+    }
+   }
+  }
+  go(0);every((t,dt,v)=>go(t,v?.cam?.position))
+ }
+}
+const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+// The act on the hour (turn.mjs). since a spot was reached: strength 0..1 over len seconds, extra angle for whole turns, seconds.
+export const act=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?0:smooth(0,1.2,s)*(1-smooth(len-1.8,len,s))}
+export const spin=(x,z,turns,len=12)=>{const s=since(x,z);return s<0||s>len?0:smooth(0,len,s)*turns*tau2}
+export const clock=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?-1:s}

@@ -614,7 +614,8 @@ const DISGUISE={tide:'trunk',star:'clock',pipe:'tank',dig:'tank',yard:'tank',mar
 const SIGNAL={body:'#e9d9b4',ink:'#1d1530',up:'#ffd54a'}
 // One face of a core: local x along the face, wall plane at z=0, dressing out to -.2.
 function face(b,c,L,h,kind,dw,seed){
- const freight=kind==='freight', body=freight?'#2c4560':c.body, frameCol=freight?'#5d7f9a':c.frame
+ // on the guest side of the Loop only a hatch's door face wears crew blue
+ const freight=kind==='freight'&&(!!dw||!['market','clock','collect','midway'].includes(c.k)), body=freight?'#2c4560':c.body, frameCol=freight?'#5d7f9a':c.frame
  b.box(L,h,PROUD,0,h/2,-PROUD/2,{c:[body,mix(body,'#000000',.18)]})
  // base and cornice
  b.box(L+.08,.34,.17,0,.17,-.085,{c:freight?'#1d2a3c':c.deep,bevel:.025});b.box(L+.08,.06,.19,0,.37,-.095,{c:freight?'#ff9a52':c.metal})
@@ -709,7 +710,9 @@ function cornerPost(b,c,h,kind){
  b.box(.24,h-.5,.24,0,.5+(h-.5)/2,0,{c:freight?'#5d7f9a':c.frame,bevel:.05})
  b.box(.31,.2,.31,0,h-.1,0,{c:freight?'#ff9a52':c.metal,bevel:.04})
  if(freight)for(let i=0;i<3;i++)b.box(.27,.12,.27,0,.7+i*.26,0,{c:'#ff9a52'})
- else{b.box(.29,.07,.29,0,1.05,0,{c:c.metal});b.box(.29,.07,.29,0,h-.62,0,{c:c.metal})}
+ else{b.box(.29,.07,.29,0,1.05,0,{c:c.metal});b.box(.29,.07,.29,0,h-.62,0,{c:c.metal})
+   // every side carries a sunk strip and a row of studs, so the post still reads from half a metre
+   b.around(4,()=>{b.box(.14,h-1.95,.02,0,(h+.43)/2,-.118,{c:[c.deep,c.body]});for(const s of [-1,1])b.box(.014,h-1.95,.03,s*.075,(h+.43)/2,-.12,{c:c.metal});for(let y=1.4;y<h-.8;y+=.42)b.box(.055,.055,.02,0,y,-.13,{c:c.metal,rz:PI/4})})}
 }
 // The silhouette over the shops. Footprint w x d (local centre), base at y=0.
 function crownTop(b,c,w,d){

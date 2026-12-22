@@ -682,7 +682,7 @@ function ghost(F,B){
  // Crisp frosted sheen accent along the center glass divider
  C.lid(63,0,.868,0,.042,.82,'#d4ffff')
  // Two shallow iced sliders. The actual shelf and cups show through the glazing.
- const glass=new T.Mesh(new T.PlaneGeometry(.818,1.87),new T.MeshBasicMaterial({color:'#a7fff9',opacity:.2,transparent:true,depthWrite:false}))
+ const glass=new T.Mesh(new T.PlaneGeometry(.818,1.87),new T.MeshBasicMaterial({color:'#a7fff9',opacity:.1,transparent:true,depthWrite:false}))
  glass.rotation.x=-PI/2;F.mesh(glass,0,B+.853,0)
  C.finish('Ghost Cream • freezer stock')
  sign('Ghost Cream',-.485,B+.42,0,1.0,.2,WH,W,'#2b2340')

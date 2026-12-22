@@ -2,7 +2,7 @@
 // games, curved benches before the band and high tables beside them. The cart street round them stays 2.6 m or wider.
 import * as T from 'three'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,mover,swarm,stats,TOP} from './loop-kit.mjs'
+import {hero,mover,swarm,stats,TOP,flock,act,spin,clock} from './loop-one.mjs'
 import {ctx} from '../model.mjs'
 const BR='#e4b04f',BR2='#8a4f22',PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#e8509a',PINK2='#8a2560',TEAL='#5ff0e0',LIME='#c9ff4a',WARM='#ffd9a0',CREAM='#ffeccb',ORANGE='#ff9a3d',SKY='#4aa8ff'
 const PARTY=[PINK,ORANGE,'#ffd23f','#3fd8a4',SKY,'#a46bff']
@@ -26,7 +26,7 @@ function carouselStill(b){
   for(let i=0;i<24;i++){const a=i*tau/24;b.ball(.04,.94*cos(a),.3,.94*sin(a),{c:i%2?WARM:TEAL,glow:true,detail:0})}
   // fence with a gate to the west, hoops between posts
   const N=22;for(let i=1;i<N;i++){const a=PI+i*tau/N,x=3.02*cos(a),z=3.02*sin(a);b.lathe([[.05,0],[.03,.1],[.03,.78],[.06,.86],[.02,.95]],x,0,z,{n:6,c:BR});b.ball(.05,x,.98,z,{c:PARTY[i%6],detail:0})
-   if(i<N-1){const c=a+tau/N,m=a+PI/N;for(const y of [.82,.18])b.bar([[x,y,z],[3.02*cos(c),y,3.02*sin(c)]],.02,{c:BR,n:4});b.ring(.2,.018,3.0*cos(m),.5,3.0*sin(m),{c:i%2?PINK:TEAL,ry:m+PI/2,n:12,m:4})}}
+   if(i<N-1){const c=a+tau/N,m=a+PI/N;for(const y of [.82,.18])b.bar([[x,y,z],[3.02*cos(c),y,3.02*sin(c)]],.02,{c:BR,n:4});b.ring(.2,.018,3.0*cos(m),.5,3.0*sin(m),{c:i%2?PINK:TEAL,ry:m+PI/2,n:10,m:3})}}
   for(const s of [-1,1]){const a=PI+s*tau/N;b.lathe([[.12,0],[.09,.3],[.07,1.7],[.14,1.9],[.1,2.0]],3.02*cos(a),0,3.02*sin(a),{n:7,c:[VIO,PINK]});b.ball(.13,3.02*cos(a),2.1,3.02*sin(a),{c:WARM,glow:true})}
   b.bar([[-2.9,2.0,-.85],[-2.95,2.45,-.4],[-2.95,2.55,0],[-2.95,2.45,.4],[-2.9,2.0,.85]],.05,{c:BR,n:6});for(let i=0;i<9;i++){const u=(i-4)/4;b.ball(.045,-3.02,2.57-.42*u*u,u*.8,{c:PARTY[i%6],glow:true,detail:0})}
  })
@@ -171,10 +171,12 @@ function tables(b){
 export function loopShow(){
  hero('Showground · islands','props1',b=>{carouselStill(b);stalls(b);sweetcart(b);house(b);tables(b)})
  const [X,Z]=CAROUSEL,w=t=>t*.42
- mover('Carousel · crown','props1',[X,TOP,Z],carouselTurn,(o,t)=>o.rotation.y=w(t))
- swarm('Carousel · boats','props1',10,toyboat,(i,t)=>{const a=w(t)+i*tau/10,k=.2+.025*sin(t*1.3+i);return [X+1.98*cos(a),TOP+3.12,Z+1.98*sin(a),a,k]})
+ mover('Carousel · crown','props1',[X,TOP,Z],carouselTurn,(o,t)=>o.rotation.y=w(t)+spin(X,Z,1,14))
+ swarm('Carousel · boats','props1',10,toyboat,(i,t)=>{const a=w(t)+i*tau/10+spin(X,Z,1,14),k=.2+.025*sin(t*1.3+i)+.3*act(X,Z,14);return [X+1.98*cos(a),TOP+3.12,Z+1.98*sin(a),a,k]})
+ // thirty lamps under the tent: steady most of the time, chasing each other on the hour
+ flock('Carousel · lamp chase','props1',30,b=>b.ball(.055,0,0,0,{c:CREAM,glow:true,detail:0}),(o,t,i)=>{const a=i*tau/30,k=act(X,Z,14);o.position.set(X+2.37*cos(a),TOP+3.12,-Z-2.37*sin(a));o.scale.setScalar(1+k*2.2*Math.max(0,sin(t*9-i*tau/5))-k*.4)})
  games()
  // twice a minute a comet runs the length of the arcade and back
  const x0=ROW.x0-1,x1=ROW.x0+(ROW.n-1)*ROW.pitch+1
- mover('Pulse Arcade · comet','props1',[x0,TOP+3.05,ROW.z],b=>{b.slab(star(5,.2,.09),.07,0,0,0,{c:'#fff6c0',glow:true});for(let k=0;k<4;k++)b.ball(.07-.014*k,-.24-.17*k,0,0,{c:[WARM,ORANGE,PINK,'#a46bff'][k],glow:true,detail:0})},(o,t)=>{const u=(t+20)%30,k=u<4?u/4:0,q=k<.5?k*2:2-k*2;o.position.set(x0+(x1-x0)*q,TOP+3.05+.5*sin(q*PI),-ROW.z);o.rotation.y=k<.5?0:PI;o.visible=u<4})
+ mover('Pulse Arcade · comet','props1',[x0,TOP+3.05,ROW.z],b=>{b.slab(star(5,.2,.09),.07,0,0,0,{c:'#fff6c0',glow:true});for(let k=0;k<4;k++)b.ball(.07-.014*k,-.24-.17*k,0,0,{c:[WARM,ORANGE,PINK,'#a46bff'][k],glow:true,detail:0})},(o,t)=>{const h=clock(32,26.6,12),u=h>=0?h%4:(t+20)%30,k=u<4?u/4:0,q=k<.5?k*2:2-k*2;o.position.set(x0+(x1-x0)*q,TOP+3.05+.5*sin(q*PI),-ROW.z);o.rotation.y=k<.5?0:PI;o.visible=u<4})
 }

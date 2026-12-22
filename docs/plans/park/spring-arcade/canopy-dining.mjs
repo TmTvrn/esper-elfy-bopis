@@ -847,7 +847,7 @@ export function canopyDining(){
  }))
  const floorMesh=new T.Mesh(floorGeo,floorMat)
  floorMesh.name='Dining / jade tesserae floor'
- ctx.group('fit1').add(floorMesh)
+ if(!ctx.P.streets)ctx.group('fit1').add(floorMesh)   // the streets lay the market's fans here
  const medGeo=new T.CircleGeometry(.96,64)
  medGeo.rotateX(-Math.PI/2)
  const medMat=applyBounce(new T.MeshStandardMaterial({

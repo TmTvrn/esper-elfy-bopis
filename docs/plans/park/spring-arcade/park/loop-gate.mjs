@@ -2,7 +2,7 @@
 // ring as tall as the roof is high, with a slow wheel of six lanterns turning in it. A fan of coloured glass opens from each
 // pier over the benches, and a bell hangs from each pier and rings when a train is due.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,mover,swarm,TOP} from './loop-kit.mjs'
+import {hero,mover,flock,act,spin,clock,TOP} from './loop-one.mjs'
 const X=-4.7,Z=82.15,HALF=3.6,BEAM=TOP+2.95,WY=BEAM+3.42,R=2.35
 const BR='#e3a94e',BR2='#9a6430',GREEN='#1f6a4d',DEEP='#0f3b38',NIGHT='#2a2a6e',NIGHT2='#4b3aa0',WARM='#ffd98a',TEAL='#66f0df',ROSE='#ff7fae',CREAM='#fff0c8'
 const FAN=['#38c9a4','#ffc25a','#ff7f7c','#8f79f0','#5bc6f2']
@@ -36,7 +36,7 @@ function beam(b){
  for(const s of [-1,1])for(const d of [-.22,.22])b.bar([[X+s*3.2,TOP+2.15,Z+d],[X+s*2.95,TOP+2.6,Z+d],[X+s*2.3,BEAM-.1,Z+d]],.045,{c:BR,n:6,seg:10})
 }
 function ringFrame(b){
- b.ring(R+.12,.17,X,WY,Z,{c:BR,n:36,m:8});b.ring(R+.42,.075,X,WY,Z,{c:GREEN,n:36,m:6});b.ring(R+.55,.045,X,WY,Z,{c:BR,n:36,m:5})
+ b.ring(R+.12,.17,X,WY,Z,{c:BR,n:36,m:6});b.ring(R+.42,.075,X,WY,Z,{c:GREEN,n:36,m:6});b.ring(R+.55,.045,X,WY,Z,{c:BR,n:36,m:5})
  for(let i=0;i<24;i++){const a=i*tau/24;b.ball(.062,X+(R+.29)*cos(a),WY+(R+.29)*sin(a),Z-.02,{c:i%4?WARM:ROSE,glow:true,detail:0,s:[1,1,3.4]})}
  // cradle that carries it, stays to the pier tops
  b.slab([[-1.9,-R-.05],[1.9,-R-.05],[1.35,-R+.32],[.7,-R-.02],[0,-R-.16],[-.7,-R-.02],[-1.35,-R+.32]],.5,X,WY-.3,Z,{c:[NIGHT2,NIGHT],bevel:.03})
@@ -98,9 +98,10 @@ export function loopGate(){
  hero('Sky Gate · travel pictures','props1',b=>{travel(b,4.72,79.75,-PI/2,0);travel(b,6.4,81.28,PI,1)})
  hero('Sky Gate · piers and beam','props1',b=>{for(const s of [-1,1]){const x=X+s*2.62;b.bar([[X+s*3.25,TOP+2.42,Z],[x+s*.1,TOP+2.62,Z],[x,TOP+2.5,Z]],.035,{c:BR,n:5,seg:8})};pier(b,-1);pier(b,1);beam(b);ringFrame(b)})
  hero('Sky Gate · glass fans','props1',b=>{wing(b,-1);wing(b,1)})
- mover('Sky Gate · wheel','props1',[X,WY,Z],wheel,(o,t)=>o.rotation.z=t*.11)
- swarm('Sky Gate · lantern boats','props1',6,b=>boat(b,TEAL),(i,t)=>{const u=i*PI/3+t*.11,r=R-.32;return [X+r*cos(u),WY+r*sin(u),Z,0,.12*sin(t*.9+i)]})
+ mover('Sky Gate · wheel','props1',[X,WY,Z],wheel,(o,t)=>o.rotation.z=t*.11+spin(X,Z,2))
+ // on the hour the wheel runs round twice, the boats swing out and both bells ring
+ flock('Sky Gate · lantern boats','props1',6,b=>boat(b,TEAL),(o,t,i)=>{const u=i*PI/3+t*.11+spin(X,Z,2),r=R-.32;o.position.set(X+r*cos(u),WY+r*sin(u),-Z);o.rotation.z=.12*sin(t*.9+i)+.45*act(X,Z)*sin(t*3+i);o.scale.setScalar(1+.18*act(X,Z)*(1+sin(t*6-i)))})
  for(const s of [-1,1]){
-  mover('Sky Gate · bell','props1',[X+s*2.62,TOP+2.5,Z],b=>{b.lathe([[.03,0],[.09,-.05],[.13,-.2],[.21,-.34],[.2,-.37],[.02,-.34]],0,0,0,{n:10,c:[BR,'#fff0b8']});b.ball(.045,0,-.4,0,{c:BR2,detail:0})},(o,t)=>{const u=(t+6)%36,k=u<6?Math.exp(-u*.6):0;o.rotation.z=s*.55*k*sin(u*5.2)})
+  mover('Sky Gate · bell','props1',[X+s*2.62,TOP+2.5,Z],b=>{b.lathe([[.03,0],[.09,-.05],[.13,-.2],[.21,-.34],[.2,-.37],[.02,-.34]],0,0,0,{n:10,c:[BR,'#fff0b8']});b.ball(.045,0,-.4,0,{c:BR2,detail:0})},(o,t)=>{const u=(t+6)%36,h=clock(X,Z),k=u<6?Math.exp(-u*.6):0;o.rotation.z=h>=0?s*.6*act(X,Z)*sin(h*5.2):s*.55*k*sin(u*5.2)})
  }
 }

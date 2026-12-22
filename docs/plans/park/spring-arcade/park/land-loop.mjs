@@ -7,10 +7,17 @@ import {loopRooms} from './loop-rooms.mjs'
 import {loopGrin} from './loop-grin.mjs'
 import {loopLived} from './loop-lived.mjs'
 import {loopCove} from './loop-cove.mjs'
-import {hero,frieze,lining} from './loop-kit.mjs'
+import {frieze,lining} from './loop-kit.mjs'
+import {hero,finishLoop} from './loop-one.mjs'
+import {loopHour} from './loop-hour.mjs'
+import {loopKitchen} from './loop-kitchen.mjs'
+import {loopTour} from './loop-tour.mjs'
+import {loopFront} from './loop-front.mjs'
+import {loopFoyer} from './loop-foyer.mjs'
+import {loopPuppets} from './loop-puppets.mjs'
 export * from './loop-kit.mjs'
 export function landLoop(){
- loopGate();loopParade();loopShow();loopRooms();loopGrin();loopLived();loopCove()
+ loopGate();loopParade();loopShow();loopRooms();loopGrin();loopLived();loopCove();loopHour();loopKitchen();loopFoyer();loopPuppets()
  hero('Loop · wall linings','props1',b=>{
   const Q=['#3b2a58','#7a2340','#d9ad5b'],M=['#2c4560','#5d7f9a','#ff9a52'],h=3.4
   for(const [p,q] of [[[-7,60.2],[-7,69.4]],[[-7,72.6],[-7,80]],[[-7,80],[-19,80]]])lining(b,p,q,h,['#2b3759','#4a3c78','#d9ad5b'])
@@ -35,4 +42,5 @@ export function landLoop(){
   frieze(b,'clock',[-24.75,25],[-24.75,35],9.8,Z);frieze(b,'clock',[-24.8,35.05],[-28.1,35.05],9.8,Z);frieze(b,'clock',[-30.8,24.95],[-24.8,24.95],9.8,Z)
   frieze(b,'midway',[35.5,11.55],[26.5,11.55],10,Z);frieze(b,'clock',[-16.3,52.05],[-18.7,52.05],10,Z)
  })
+ loopFront();loopTour();finishLoop()
 }

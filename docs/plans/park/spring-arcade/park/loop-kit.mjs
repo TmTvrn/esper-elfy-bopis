@@ -34,8 +34,10 @@ export function frieze(b,land,a,c,y0,y1){
   b.box(len+.08,.13,.3,0,.065,-.05,{c:L.metal[0],bevel:.03});b.box(len+.04,.07,.2,0,.19,-.03,{c:L.wall[2]})
   b.box(len+.08,.1,.26,0,h-.05,-.04,{c:L.metal[1],bevel:.02})
   for(let i=0;i<n;i++){const x=-len/2+len*(i+.5)/n,r=Math.min(.2,h*.24)
-   b.cyl(r,.06,x,h*.55,-.09,{c:i%2?L.metal[0]:L.seat[0],n:8,rx:PI/2});b.ball(r*.5,x,h*.55,-.14,{c:i%2?L.pop:L.glow,glow:!(i%2),detail:0,s:[1,1,.5]})
+   b.cyl(r,.06,x,h*.55,-.09,{c:i%2?L.metal[0]:L.seat[0],n:6,rx:PI/2});b.ball(r*.5,x,h*.55,-.14,{c:i%2?L.pop:L.glow,glow:!(i%2),detail:0,s:[1,1,.5]})
    b.ball(.045,x+len/n/2,-.04,-.12,{c:L.glow,glow:true,detail:0})}
+  // Clockwork Row is dark green, so its friezes carry real lanterns
+  if(land==='clock'){const k=Math.max(1,Math.round(len/2.3));for(let i=0;i<k;i++)b.at(-len/2+len*(i+.5)/k,-.02,-.2,0,()=>{b.bar([[0,.1,.1],[0,.06,0],[0,-.08,0]],.018,{c:L.metal[1],n:4,smooth:false});b.lathe([[.2,-.16],[.06,-.06],[.01,-.02]],0,0,0,{n:6,c:[L.metal[1],L.metal[0]]});b.lathe([[.05,-.5],[.13,-.42],[.15,-.18]],0,0,0,{n:6,c:['#ffb552',L.glow],glow:true});b.ball(.04,0,-.53,0,{c:L.metal[0],detail:0})})}
  })
 }
 // Plain inner side for the kit walls, which only have a street face. The room is on the left walking a to b.

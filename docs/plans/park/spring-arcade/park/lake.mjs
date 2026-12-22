@@ -99,8 +99,10 @@ function greatWheel(){
 
 // ---------- the pier and the Sky Ferry ----------
 const AX=63,AZ=-62,DECK=.62
+// Where the decks are, for people on foot (play/index.mjs).
+export const PIER={from:[54.6,-31.6],to:[60.2,-54.2],head:[AX,AZ],y:DECK},LOOKOUT={at:[9.4,-88.6],y:.18}
 function pier(){
- const from=[54.6,-31.6],to=[60.2,-54.2],dx=to[0]-from[0],dz=to[1]-from[1],L=Math.hypot(dx,dz),ry=Math.atan2(dx,-dz)
+ const {from,to}=PIER,dx=to[0]-from[0],dz=to[1]-from[1],L=Math.hypot(dx,dz),ry=Math.atan2(dx,-dz)
  hero('Pier and ferry landing','Site',b=>{
   b.at(from[0],0,from[1],ry,()=>{                     // runs along -z from the beach
    const n=Math.round(L/.42);for(let i=0;i<n;i++){const z=-L*(i+.5)/n,y=Math.min(DECK,.12+-z*.13);b.box(2.5,.09,L/n-.03,0,y-.045,z,{c:mix(['#c98f6a','#b67d62','#d9a37a','#a8705c'][Math.floor(hash(i)*4)],'#fff',hash(i,2)*.1)})}

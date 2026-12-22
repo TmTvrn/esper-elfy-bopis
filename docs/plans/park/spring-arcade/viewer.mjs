@@ -14,6 +14,7 @@ import {treeStation} from './tree-station.mjs'
 import {arrival} from './arrival.mjs'
 import {skyCoach} from './sky-coach.mjs'
 import {quick} from './park/quick.mjs'
+import {lean} from './park/lean.mjs'   // keeps page memory down: without it the textures are held twice
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
@@ -49,6 +50,8 @@ import {headcount} from './park/motion.mjs'
 import {page} from './park/page.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
+;(async()=>{ // one function, so the loading bar can paint between the steps; keep new lines inside it
+const step=n=>window.parkStep?.(n)
 const D=ctx.D, $=id=>document.getElementById(id)
 const canvas=$('view'), renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
 const world=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.045,750)
@@ -58,18 +61,25 @@ kit(world)
 // Regions: where each finished room and cluster was modelled, and where the plan puts it now.
 setRegions(ctx.P.moves)
 const build=steps=>{for(const [name,step] of Object.entries(steps)){ctx.src=name;step()}ctx.src=''}
+await step('Shaping the mountain')
 build({site,structure,spring,arrival,skyCoach,treeStation})
 paintSky(horizon())
+await step('Building the shops')
 for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,0,18],sluice]]){
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
+await step('Filling the shelves')
 build({fit,boh,backstage,sniffle,crewFeast,shiftBriefing,stockControl,canopyDining,arrivalDock,
  ...(ctx.P.streets?{}:{signs}),seedCourt,brightBypass,tideWay,scenicTrim,worldSurfaces,nightRig})
 // New work drawn straight in the present plan. The streets come last: they close the kit's instancing.
+await step('Raising the lands and laying the streets')
 if(ctx.P.streets){ctx.plan=true;build({landFront,landNorth,landLoop,landAttic,landCrew,landOut,washrooms});ctx.plan=false;build({streets})}
+await step('Setting everything in place')
 ctx.finish()
+await step('Letting the water in')
 finishWater()
+await step('Waking the characters')
 const views={
  'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
  'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
@@ -102,7 +112,15 @@ const views={
  'artCanteenMenu':['Sky Canteen · order rail','1',[-13.48,7.32,5.26],[-18.72,8.09,6.63],69,'Look for the winking cook and the hanging burger.'],
  'artSkywayLaunch':['Skyway · launch gates','0',[30.4,1.22,41.51],[28.7,2.1,47.9],72,'Choose the low or high lane under the circuit.'],
  'Ridge':['The shoulder','all',[92,63,-109],[1,6,29],55,'Follow the rail from the arrival arch to the orchard.'],
- 'Arrival':['Under the viaduct','0',[2,1.65,-34],[6,4,-5],70,'A rock seam leads from the dock into the mountain.'],
+ 'bayLookout':['Lake lookout','all',[9.5,2.1,-93.6],[9.4,5,-60],58,'A golden frame with the whole store inside it.'],
+ 'bayWhole':['The whole bay','all',[130,100,-170],[-10,0,10],50,'The store, the mountain, the lake and its rides.'],
+ 'bayGolden':['Golden hour over the lake','all',[16,26,-104],[10,6,-10],62,'Evening light on the water and the front of the park.'],
+ 'bayBeach':['The beach','all',[39.5,2.2,-24.5],[52,.8,-34],72,'Loungers, parasols and a store built of sand.'],
+ 'bayPier':['Sky Ferry pier','all',[55.2,2.4,-34],[63,7,-62],64,'Out along the boards to the lantern balloon.'],
+ 'bayTunnels':['Tunnel mouths','all',[-110,4,-25],[-150,4,-22],70,'Where the roads run into the hill.'],
+ 'bayFerry':['Ferry landing from the front','all',[2,1.7,-34.5],[63,5,-62],50,'The lantern balloon at the end of its pier.'],
+ 'bayMurmur':['The one under the lake','all',[1,1.7,-34.5],[-2,2.6,-57],62,'It comes up every two and a half minutes to look round the shore.'],
+ 'Arrival':['Under the viaduct','0',[2,1.65,-34],[13,13,-6],74,'A rock seam leads from the dock into the mountain.'],
  'TREE':['Orchard station','2',[-12.3,13.44,52.8],[0,14.44,59.65],66,'The train crosses above the old working roof.'],
  'Canyon':['Skiff overlook','1',[13.2,7.65,77.2],[28,1.5,64],66,'Look down onto the skiff floor.'],
  'roomFossil':['Fossil Dig','0',[-9,1.68,58.2],[-11,3.22,64],71,'See the neck under the Loop soffit.'],
@@ -302,7 +320,8 @@ Object.assign(views,{
 })
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
 // Sculpts arrive after the build. Move them the same way.
-const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();visible.reset();dirty=true})
+let leaned   // what park/lean.mjs saved
+const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();if(!location.search.includes('fat'))leaned=lean(renderer,world);visible.reset();dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
 wireLight(world)
@@ -351,6 +370,7 @@ function aim(){
 const shortcuts={roomDock:'Dock',roomCage:'Freight',roomCrew:'Crew',roomDining:'Dining'}
 let seated=null
 function choose(id){
+ if(id==='bayGolden')setHour('golden')
  seated=null
  $('sit').hidden=!['roomDining','roomKitchen'].includes(id)
  $('sit').textContent='Sit'
@@ -477,6 +497,7 @@ window.onhashchange=()=>choose(location.hash.slice(1))
 const still=location.search.includes('still')
 if(still)tune.set(0) // captures always use the best picture
 resize();lighting();choose(location.hash.slice(1))
+await step('Lighting the lamps')
 // Materials are prepared in the background first, so the page never freezes: day before the first frame, night soon after.
 const opened=(still?Promise.resolve():lens.warm(world,cam).catch(()=>{})).then(()=>{
  draw();prev=performance.now();requestAnimationFrame(tick)
@@ -565,6 +586,7 @@ function setHour(h){
  if(turn)return lighting()
  day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
 }
-window.study={culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
 // The page round the park: opening card, map, places.
 page({ctx,cam,views,levels,choose,state:()=>({deck,cut})})
+})().catch(e=>setTimeout(()=>{throw e}))

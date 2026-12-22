@@ -1,14 +1,15 @@
 // Signs of use on the Loop: floors worn where people turn and queue, things left behind, a mender's bench, a lost-property
 // rail, drawings pinned up by children, a height post with its marks, and a coat on a theatre seat.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,mover,TOP} from './loop-kit.mjs'
+import {hero,mover,TOP} from './loop-one.mjs'
 import {TABLE} from './loop-rooms.mjs'
 const BR='#d9a24a',BR2='#7a4c22',CREAM='#fff0cc',WARM='#ffdc98',WOOD='#a5693a',WOOD2='#5a3420'
 const rnd=i=>{const s=sin(i*127.1+3.7)*43758.5;return s-Math.floor(s)}
 // A worn strip: thin, uneven at both edges, and see-through so the pattern below stays.
-function worn(b,pts,w,c,k=1){
+function worn(b,pts,w,c,k=1,up=.007){
+ if(k>=11&&k<24)up=.016 // over the dining room's own inlays
  const L=[],R=[];pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],q=pts[Math.min(pts.length-1,i+1)],l=Math.hypot(q[0]-a[0],q[1]-a[1])||1,nx=-(q[1]-a[1])/l,nz=(q[0]-a[0])/l,e=(i===0||i===pts.length-1)?.03:1
-  const u=w/2*e*(.8+.4*rnd(i*3+k)),v=w/2*e*(.8+.4*rnd(i*5+k+9));L.push([p[0]+nx*u,TOP+.007,p[1]+nz*u]);R.push([p[0]-nx*v,TOP+.007,p[1]-nz*v])})
+  const u=w/2*e*(.8+.4*rnd(i*3+k)),v=w/2*e*(.8+.4*rnd(i*5+k+9));L.push([p[0]+nx*u,TOP+up,p[1]+nz*u]);R.push([p[0]-nx*v,TOP+up,p[1]-nz*v])})
  for(let i=1;i<pts.length;i++){b.tri(L[i-1],L[i],R[i],{c,glass:true});b.tri(L[i-1],R[i],R[i-1],{c,glass:true})}
 }
 const arc=(x,z,r,a0,a1,n=24)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)*i/n;return [x+r*cos(a),z+r*sin(a)]})
@@ -22,9 +23,12 @@ export function loopLived(){
   worn(b,arc(X,Z,1.95,0,tau,40),.55,'#c79a6a',1);worn(b,line([-28.4,21.6],[-28.9,31]),.9,'#c79a6a',2)
   worn(b,line([-34,17.6],[-14.5,16.6],20),1.1,'#e0a27c',3);worn(b,line([-12.8,9.2],[-9,9.3],6),.8,'#e0a27c',4)
   for(const s of [-1,1])worn(b,line([-5.4+s*.24,86.6],[-5.4+s*.24,61],20),.07,'#1c1230',5+s)
+  // Dining: the long lane between the tables, the gaps where chairs are pulled out, and the way to the counters
+  worn(b,line([-15.6,3.9],[20,3.8],30),.9,'#5a2618',11);for(let i=0;i<9;i++)worn(b,line([-10+3.7*i,.9],[-9.95+3.7*i,6.9],8),.42,'#5a2618',12+i)
+  worn(b,line([-16.8,2.2],[-16.7,10.2],10),.8,'#5a2618',22);worn(b,line([-13.4,9.2],[-16.6,8.4],5),.9,'#5a2618',23);worn(b,line([-18.8,12.75],[-16,12.75],5),.4,'#5a2430',24)
   worn(b,line([31.4,33.4],[31.4,37.2],6),.9,'#9a72b8',7);worn(b,arc(22.6,18.7,3.35,PI*.7,PI*1.3,12),.5,'#9a72b8',8);worn(b,line([31,19.7],[35.8,19.7],8),.55,'#9a72b8',9)
   // Market: today's pot on an easel, and a cup and a scarf on the bench by the portholes
-  b.at(-16.4,TOP,13,PI,()=>{for(const s of [-1,1])b.bar([[s*.36,0,-.14],[s*.26,1.45,.06]],.03,{c:WOOD,n:5});b.bar([[0,0,.42],[0,1.35,.08]],.025,{c:WOOD2,n:5});b.box(.74,.92,.04,0,.92,-.03,{c:['#1c3530','#2b4f48'],rx:-.13});b.box(.82,.05,.08,0,.45,-.1,{c:WOOD})
+  b.at(-15.45,TOP,12.95,PI,()=>{for(const s of [-1,1])b.bar([[s*.36,0,-.14],[s*.26,1.45,.06]],.03,{c:WOOD,n:5});b.bar([[0,0,.42],[0,1.35,.08]],.025,{c:WOOD2,n:5});b.box(.74,.92,.04,0,.92,-.03,{c:['#1c3530','#2b4f48'],rx:-.13});b.box(.82,.05,.08,0,.45,-.1,{c:WOOD})
    b.lathe([[.1,0],[.17,.05],[.18,.14],[.15,.17]],0,.72,-.09,{n:9,c:['#d2573a','#ffa35c'],s:[1,1,.3]});for(let i=0;i<3;i++)b.bar([[-.1+i*.1,.95,-.09],[-.13+i*.1,1.03,-.1],[-.08+i*.1,1.12,-.11]],.009,{c:CREAM,n:4});for(let i=0;i<2;i++)b.box(.4-.12*i,.025,.01,0,.62-.07*i,-.11,{c:CREAM});b.ball(.025,.3,.5,-.13,{c:CREAM,detail:0})})
   cup(b,-28.3,TOP+.5,24.25,'#56d6b4');scarf(b,-27.0,TOP+.96,24.52,'#f7a35c',.5)
   // Clockwork Row: the mender's bench. A toy with its back open, tags on the mended ones, spectacles, tea.

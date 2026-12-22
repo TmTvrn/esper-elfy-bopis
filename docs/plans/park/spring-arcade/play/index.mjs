@@ -14,6 +14,8 @@ import {Goods} from './goods.mjs'
 import {fleet} from './fleet.mjs'
 import {Feel} from './feel.mjs'
 import {Stroll,grounds} from './sim/stroll.mjs'
+import {lawn,WALK,LAKE} from '../park/shore.mjs'
+import {PIER,LOOKOUT} from '../park/lake.mjs'
 import {Vector3} from 'three'
 import {Hud} from './hud.mjs'
 import {FixedLoop} from '../../../../../game/src/core/loop.js'
@@ -130,7 +132,7 @@ export function workShift(view){
    }
    if(shift)close()
    if(roam)return api
-   const c=cam.position.clone(),d=cam.getWorldDirection(new Vector3());enter();plan();out??=grounds(layout,world,burnScene(scene,ctx))
+   const c=cam.position.clone(),d=cam.getWorldDirection(new Vector3());enter();plan();out??=grounds(layout,world,burnScene(scene,ctx),{walk:WALK,lake:LAKE,beach:[48.8,-28.4,13,7],pier:PIER,lookout:LOOKOUT,height:lawn,way:[[37,-24.4],[40,-23.8],[44,-23.5],[48,-24.6],[51,-27.6],[53,-29.8],[54.6,-31.6]]})
    roam=new Stroll(world,out,layout)
    // Start where the camera is, if there is floor under it and room to stand.
    const l=Object.keys(world.levels).sort((a,b)=>Math.abs(c.y-EYE-world.levels[a])-Math.abs(c.y-EYE-world.levels[b])).find((l,i)=>i<2&&Math.abs(c.y-EYE-world.levels[l])<1.4&&roam.world.nav[l].stand(c.x,-c.z,.9))

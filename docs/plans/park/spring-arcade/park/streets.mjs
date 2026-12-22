@@ -40,7 +40,7 @@ export function streets(){
  if(!P.streets)return
  ctx.plan=true
  for(const q of P.lands){
-   if(q.floor!==false)pave({land:q.land,level:q.level,y:P.levels[q.level]+(q.y??FLOOR-.002),outline:q.outline,holes:q.holes})
+   if(q.floor!==false)pave({tone:q.tone,land:q.land,level:q.level,y:P.levels[q.level]+(q.y??FLOOR-.002),outline:q.outline,holes:q.holes})
    if(q.ceil)ceiling({land:q.land,level:q.level,y:q.ceil.y,drop:q.ceil.drop,outline:q.ceil.outline||q.outline,holes:q.ceil.holes||q.holes})
  }
  for(const q of P.borders||[])border({...q,y:top(q.level)})

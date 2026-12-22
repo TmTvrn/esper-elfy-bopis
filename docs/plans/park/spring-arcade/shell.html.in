@@ -27,7 +27,7 @@ button.active,button[role=tab][aria-selected=true],button.primary,#picture butto
 #volume{width:74px;accent-color:var(--warm)}
 #more{right:16px;top:90px;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 200px);overflow:auto;padding:14px;z-index:3}
 #times{right:16px;top:90px;width:min(360px,calc(100vw - 24px));padding:14px;z-index:3;display:flex;flex-direction:column;gap:10px}
-#times div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#times div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#times div.shows{grid-template-columns:1fr 1fr}#times p{margin:0;font-size:12.5px;color:var(--dim)}
 #more h3{margin:12px 0 7px;font:700 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}#more h3:first-child{margin-top:0}
 #more div,#more nav{display:flex;flex-wrap:wrap;gap:6px}
 #readout{bottom:20px;left:20px;max-width:min(560px,60vw);text-shadow:0 1px 4px #170a30,0 0 18px #170a30,0 0 6px #170a30;pointer-events:none}
@@ -96,7 +96,7 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 <h3 id="picture-label">Picture</h3><div id="picture" role="group" aria-labelledby="picture-label"><button data-tune="" aria-pressed="true" title="Lowers itself on slower machines">Auto</button><button data-tune="0" aria-pressed="false">Best</button><button data-tune="4" aria-pressed="false" title="For phones and slower computers">Lighter picture</button></div>
 <h3>Cutaway floors</h3><nav id="decks" aria-label="Cutaway floors"></nav>
 <h3>Tours</h3><nav id="tours" aria-label="Tours"></nav></div>
-<div id="times" class="glass" role="group" aria-label="Time of day" hidden><div><button data-hour="dawn" aria-pressed="false">Dawn</button><button data-hour="morning" aria-pressed="false">Morning</button><button data-hour="day" aria-pressed="false">Day</button><button data-hour="golden" aria-pressed="false">Golden</button><button data-hour="dusk" aria-pressed="false">Dusk</button><button data-hour="night" aria-pressed="false">Night</button></div><button id="closing" title="Fireworks over the spring, 45 seconds">Closing show</button><button id="dayrun" aria-pressed="false" title="A whole day in about eight minutes">Let the day run</button></div>
+<div id="times" class="glass" role="group" aria-label="Time of day" hidden><div><button data-hour="dawn" aria-pressed="false">Dawn</button><button data-hour="morning" aria-pressed="false">Morning</button><button data-hour="day" aria-pressed="false">Day</button><button data-hour="golden" aria-pressed="false">Golden</button><button data-hour="dusk" aria-pressed="false">Dusk</button><button data-hour="night" aria-pressed="false">Night</button></div><div class="shows"><button id="closing" title="Fireworks over the spring, 45 seconds">Closing show</button><button id="turntide" title="The spring surges and light runs through the park">Turn of the tide</button></div><p>Every four minutes the spring turns. Watch the light run through every floor.</p><button id="dayrun" aria-pressed="false" title="A whole day in about eight minutes">Let the day run</button></div>
 <div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>
 <div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; M map &nbsp; · &nbsp; H hides controls</div>
 <div id="error" hidden></div>

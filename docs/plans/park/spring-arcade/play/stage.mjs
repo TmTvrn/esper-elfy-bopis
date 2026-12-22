@@ -166,7 +166,10 @@ export class Stage{
    this.product(s,g,here?a:null,eye,t,move)
    // --- the cart
    const c=s.cart,q=this.cart;q.visible=s.options.mode!=='4471'&&(c.l===s.me.l||c.held);for(const h of this.grips)h.visible=c.held&&!s.hand
-   if(c.held){const yw=eye.yaw+(s.me.swing||0);q.position.set(eye.x+Math.sin(yw)*.82,eye.y,-(eye.z+Math.cos(yw)*.82));q.rotation.y=-yw}
+   // At a shelf the cart stands beside you, so it never hides the product.
+   const side=here&&g.line&&!g.line.label&&Math.hypot(a.stand[0]-s.me.x,a.stand[1]-s.me.z)<1.4?.95:0,since=Math.min(.1,t-(this.cartAt??t));this.cartAt=t
+   this.aside=move?(this.aside||0)+(side-(this.aside||0))*(1-Math.exp(-7*since)):side
+   if(c.held){const yw=eye.yaw+(s.me.swing||0)+this.aside;q.position.set(eye.x+Math.sin(yw)*.82,eye.y,-(eye.z+Math.cos(yw)*.82));q.rotation.y=-yw}
    else{q.position.copy(V(c.x,lv[c.l],c.z));q.rotation.y=-c.yaw}
    q.updateMatrixWorld(true);this.fillTotes(s,t,move)
    this.carry(s,eye,t,move)

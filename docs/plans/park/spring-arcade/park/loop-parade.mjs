@@ -2,7 +2,7 @@
 // on the stand in the shell niche. Everything hangs under the same lattice vault as the street outside.
 import * as T from 'three'
 import {geometry,solid,lit,mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,TOP} from './loop-kit.mjs'
+import {hero,TOP} from './loop-one.mjs'
 import {ctx} from '../model.mjs'
 import {every} from './clock.mjs'
 const BR='#e0b05a',BR2='#8a5c2c',PLUM='#5a1a3a',WINE='#8f2742',GREEN='#2c6b4c',WARM='#ffe0a0',ROSE='#ff7f9c',TEAL='#62e6d2'

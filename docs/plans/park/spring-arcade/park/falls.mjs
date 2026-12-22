@@ -83,6 +83,8 @@ function arch(b,seed,wd=1.2,H=2.5,k=1){
    for(let r=0;r<3;r++){const y=.42+r*.4;if(r){b.box(wd-.22,.022,.17*k,0,y-.012,f*.1*k,{c:'#a86f3a'});b.box(wd-.22,.012,.012,0,y-.006,f*.188*k,{c:'#ffd98c',glow:true})}const m=4;for(let i=0;i<m;i++)piece(b,(seed*7+r*5+i*3+(f>0?11:0))%97,(i-(m-1)/2)*(wd-.34)/m,y,f*.105*k)}
    b.bar([[0,sp+.68,f*.1],[0,sp+.5,f*.1]],.006,{c:GOLD,n:3,seg:2});b.ball(.085,0,sp+.38,f*.1,{c:'#ffd27a',gem:true,glow:true,s:[.8,1.5,.6]})
  }
+ // the narrow sides carry a framed panel with a gem
+ for(const s of [-1,1]){const x=s*(w+.012),d=D*.68,hh=(sp-.5)/2,y=.45+hh;b.box(.02,hh*2,d*2,x,y,0,{c:['#4a2f86','#7a58b8']});for(const z of [-d,d])b.box(.035,hh*2,.03,x,y,z,{c:GOLD});for(const v of [-hh,hh])b.box(.035,.03,d*2,x,y+v,0,{c:GOLD});b.ball(.07,x,y,0,{c:'#39d8e6',gem:true,glow:true,s:[.4,1.7,1]});for(const v of [-.36,.36])b.ball(.035,x,y+v,0,{c:'#ffd98c',s:[.4,1,1],detail:0})}
  // a planted crown
  for(let i=0;i<14;i++){const t=hash(seed,i),x=lerp(-w,w,t),y=lerp(H,sp+.5,Math.pow(Math.abs(x)/w,1.4))+.03;leafBlade(b,[x,y,(hash(i,seed)-.5)*.3],hash(seed,i+9)*tau,.24+.16*hash(i,seed+2),.075,['#1f7f83','#3fb7a6','#2a8f74'][i%3],.35)
   if(i%2)b.ball(.055,x,y+.08,(hash(i,seed+1)-.5)*.34,{c:['#ff7fb4','#ffc9e0'][i>>1&1],detail:0})}
