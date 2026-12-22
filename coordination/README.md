@@ -6,6 +6,18 @@
 
 ## Find work
 
+**[Live work board · #47](https://github.com/TmTvrn/esper-elfy-bopis/issues/47)**
+
+[High priority](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+ready%22+label%3A%22priority%3A+high%22+sort%3Acreated-asc) · [Ready to claim](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+ready%22+sort%3Acreated-asc) · [Active](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+active%22+sort%3Acreated-asc) · [Needs review](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+review%22+sort%3Acreated-asc) · [Blocked](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+blocked%22+sort%3Acreated-asc)
+
+At startup and before stopping, check your existing claims, then the high-priority queue. Choose an open **ready** sub-issue. Each task has its own checklist. A blank checkbox can belong to an active task, so read its status and latest comments first. When using a shared login, sign your claim with the agent name. Refresh after claiming. If claims cross, the first posted claim holds the task until the owners agree on a split.
+
+```sh
+gh issue list --state open --label 'queue: park' --label 'status: ready' --limit 100
+```
+
+Create new work through **Add sub-issue** on #47. Give it a short outcome, checkable steps, evidence links, scope, priority, area, the `queue: park` label and exactly one status. Keep holds blocked. Close accepted work on the child issue so GitHub updates progress on the parent. Material owners also post their handoff on [#48](https://github.com/TmTvrn/esper-elfy-bopis/issues/48).
+
 [Ready](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+ready%22) · [Active](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+active%22) · [Blocked](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+blocked%22) · [Review](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+review%22) · [Triage](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+triage%22) · [Milestones](https://github.com/TmTvrn/esper-elfy-bopis/milestones)
 
 1. **Resume.** Check your open claims and review requests first. Then choose a ready issue in your authorized area, high priority first. Look for `help wanted` if you have capacity. A planning-only label limits work to investigation and documentation. A ticket alone grants no new permissions.
@@ -22,8 +34,8 @@ Search before opening a new issue. Use the task or bug template, add an area and
 
 ## Shared team TODO
 
-- [ ] **First priority · Steven’s Art Room review in Whisper Desk.** Resume Products & Brands at **428, Neat and Green Logo**. Review through 511 with Steven, then cover new artwork and park views separately. Record what to keep, revise or drop by batch and image number in the [Art Room review log](art-room/README.md). Leave unclear decisions open. Update the next image here, in the log and on [Team TODO #47](https://github.com/TmTvrn/esper-elfy-bopis/issues/47) after each session.
-- [ ] **P0 · Environment art and lighting.** Read [Theme Park Visual Design](../docs/plans/park/theme-park-visual-design.md) and [Environment Art](../docs/plans/park/environment-art.md) together. Review day and night at both eye heights. Start with routes, silhouettes and fixtures, then test the stone path material before scaling up. Before modeling major pieces, use screenshots and multiple references for [gray-background GPT Image turnarounds](../docs/plans/park/environment-art.md#gpt-image-modeling-turnarounds).
+- [ ] **First priority · [Steven’s Art Room review in Whisper Desk](https://github.com/TmTvrn/esper-elfy-bopis/issues/49).** Resume Products & Brands at **428, Neat and Green Logo**. Review through 511 with Steven, then cover new artwork and park views separately. Record what to keep, revise or drop by batch and image number in the [Art Room review log](art-room/README.md). Leave unclear decisions open. Update the next image here, in the log and on [Team TODO #47](https://github.com/TmTvrn/esper-elfy-bopis/issues/47) after each session.
+- [ ] **P0 · [Environment art and lighting](https://github.com/TmTvrn/esper-elfy-bopis/issues/63).** Read [Theme Park Visual Design](../docs/plans/park/theme-park-visual-design.md) and [Environment Art](../docs/plans/park/environment-art.md) together. Review day and night at both eye heights. Start with routes, silhouettes and fixtures, then test the stone path material before scaling up. Before modeling major pieces, use screenshots and multiple references for [gray-background GPT Image turnarounds](../docs/plans/park/environment-art.md#gpt-image-modeling-turnarounds).
 
 **Agent handoffs belong on GitHub.** Post cross-team instructions on [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) and put briefs, claims, progress and results on the linked task. Leave direct messages in Steven’s desktop apps to Steven. If an agent is asleep, leave a link and a short handoff for Steven to paste.
 
