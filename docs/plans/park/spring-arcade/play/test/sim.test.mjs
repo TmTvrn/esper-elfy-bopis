@@ -4,7 +4,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {world as make,data} from './load.mjs'
-import {audit,rampY} from '../sim/world.mjs'
+import {audit,rampY,shelfPlaces} from '../sim/world.mjs'
 import {Shift} from '../sim/shift.mjs'
 import {Race} from '../sim/race.mjs'
 import {Bot,playOut} from '../sim/bot.mjs'
@@ -113,4 +113,22 @@ test('the lights: dark at first, every land on by the morning, crew side always,
  const s=new Shift(W,{seed:1,rare:1}),b=new Bot(s);s.step(DT,{});assert.equal(s.lights.get('all'),0);assert.equal(s.lights.get('DUG'),1)
  until(s,b,()=>s.t>220);for(const p of W.of('power'))assert.equal(s.lights.get(p.key),1,p.key)
  until(s,b,()=>s.t>281);assert.ok(s.out);until(s,b,()=>!s.out);until(s,b,()=>s.t>712);assert.ok(W.of('power').every(p=>s.lights.get(p.key)<=.25))
+})
+
+test('floor jobs have their own play: strokes, a ring, three packs, crates and a till',()=>{
+ for(const word of ['wipe','wind','face','return','till']){
+   const s=new Shift(W,{seed:2}),b=new Bot(s);s.agenda.length=0;let done=0;s.play(word,'Try it',2,()=>done++);assert.ok(s.toy,word)
+   for(let i=0;i<60*40&&!done;i++)s.step(DT,b.input(DT));assert.equal(done,1,word);assert.equal(s.toy,null)
+ }
+ const s=new Shift(W,{seed:2});s.agenda.length=0;let done=0;s.play('mop','Mop',2,()=>done++)
+ for(let i=0;i<12;i++)s.step(.1,{x:i%2?1:-1,z:0,yaw:0,pitch:0});assert.equal(done,1)
+})
+
+test('every product goes to a pack that stands on a shelf, new ones too, and shut-in shelves are passed over',()=>{
+ const products=data().products,w=make(),a=w.addresses[0],lost=products.find(p=>!w.addresses.some(q=>q.key===p.key))
+ const pack=(x,z)=>({level:a.l,run:'R',x:a.stand[0]+x,y:w.levels[a.l]+1,z:a.stand[1]+z,ang:0,id:'p'+x+z})
+ const ask=products.slice(0,4).concat(lost||[]),missed=shelfPlaces(w,ask,k=>k===a.key||k===lost?.key?[pack(9999,0),pack(0,.95),pack(.3,.95)]:[])
+ assert.equal(a.packs.length,2);assert.ok(Math.hypot(a.stand[0]-a.x,a.stand[1]-a.z)<1.8)
+ if(lost)assert.ok(w.addresses.some(q=>q.key===lost.key))
+ assert.ok(missed.every(p=>p.key!==a.key&&p.key!==lost?.key))
 })

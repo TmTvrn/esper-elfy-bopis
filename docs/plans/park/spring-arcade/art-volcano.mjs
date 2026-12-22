@@ -1355,15 +1355,7 @@ export default function build(){
  // cutaways. Everything hangs overhead, including the little loading tower.
  {
   const {quad,tri,loop,join,rod,gem,finish}=enamel('Ember Peak · ore tram','roof')
-  for(let i=0;i<9;i++)for(let j=0;j<8;j++){
-   const x=-14+i*4,z=10+j*4
-   const corners=[[x,7.32,z],[x+4,7.32,z],[x+4,7.32,z+4],[x,7.32,z+4]]
-   for(let k=0;k<4;k++){
-    const a=corners[k],b=corners[(k+1)%4],c=[x+2,7.57,z+2]
-    tri(a,b,c,k%2?'#3c2449':'#2a1c42','#331f41','#19122f')
-    if(k<2)rod(a,b,.087,'#352249',4)
-   }
-  }
+  // The ceiling over the spring is drawn by park/attic-eye.mjs.
   const track=(a,up=0,out=0)=>{
    const u=(7.7+out)*sin(a),v=(7.7+out)*cos(a)-3.1
    return [VX+.503*u-.864*v,5.58+up,VZ+.864*u+.503*v]

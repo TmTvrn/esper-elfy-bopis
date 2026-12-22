@@ -4,13 +4,19 @@ import {ctx} from '../model.mjs'
 import {mountain} from './mountain.mjs'
 import {shore} from './shore.mjs'
 import {lake} from './lake.mjs'
+import {lakelife} from './lakelife.mjs'
 import {line} from './line.mjs'
 import {hills} from './hills.mjs'
+import {rail} from './rail.mjs'
+import {carpark} from './carpark.mjs'
 import './props-out.mjs'
 export function landOut(){
  mountain()
+ rail()
+ carpark()
  shore()
  lake()
+ lakelife()
  line()
  hills()
 }

@@ -5,7 +5,7 @@ N,E_,S_,W_=NORTH,EAST,SOUTH,WEST
 RACKS=(-57,-53.8,-52.8,-49.6,-48.6,-45.4)          # west edge of each rack column in stock control
 def lay():
     slabs();ground();loop();under();attic();doors();hatches()
-    small();power();cast();out();signs_();people_();play_()
+    small();rooms_();power();cast();out();signs_();people_();play_()
 
 def lose(where):
     """Take old fixtures out of the walking check once their models went with a cluster."""
@@ -32,7 +32,7 @@ def slabs():
     for k in [k for k in train.STALLS if k.startswith(('Bay','Hold','Berth'))]:train.STALLS.pop(k)
     for i in range(8):train.STALLS[f'Bay{i+1:02}']=(-80.5,-74.5,i*4,i*4+4)
     for i in range(4):train.STALLS[f'Bay{i+9:02}']=(-94,-88,8.5+i*3.5,12+i*3.5)
-    for n,z in ((1,62.5),(3,71),(4,78)):train.STALLS[f'Berth{n}']=(-84,-70,z,z+5)
+    for n,z in ((1,62.5),(2,71),(3,78)):train.STALLS[f'Berth{n}']=(-84,-70,z,z+5)
 
 def ground():
     # The hall slides over the empty strip so its doors meet the berths. A new 5 m bay opens on the east.
@@ -41,6 +41,10 @@ def ground():
     cluster('dockwest','0',[-67.2,62,2.2,10],('0',-72.2,62,0))
     land('crew','0',box(-49.4,60,-44.4,84))
     for z in (73.4,76.4,79.4):solid('0','rack',[-45.75,z-1.45,1.3,2.9],5,'buffer','WORK','DOCK')
+    for x,z in ((-61,8.4),(-61,16.5),(-57.6,9.4),(-57.4,15.6),(-61,21.2),(-57.4,21.6)):put('pendant','crew','0',x,z,0,y=3.7)
+    part('hall','0',0,0);part('packroom','0',0,0)
+    for z in (10.2,14.9,18.05):solid('0','bench',[-63.7,z-.55,5.4,1.1],2.5,'pack','WORK','DUG')
+    for z in (15.7,18.55):solid('0','shelf',[-65.34,z-1.35,.7,2.7],2.3,'ready','WORK','DUG')
     floor['0'].append([-70,84,13,6.4])
     part('waste','0',-70,85);solid('0','waste',[-69.9,85.1,8.1,3.3],3.4,'compactor');solid('0','waste',[-60.6,85.7,3.4,3],3,'baler');solid('0','waste',[-62.3,89.3,5.1,.9],1.2,'sorting')
     part('door','0',-59,84.12,N,land='crew',W=2.76,w=2.1,H=3)
@@ -67,7 +71,11 @@ def ground():
     f((-44.4,71.7),(-44.4,69.6),'niche');f((-44.4,65.3),(-44.4,60.1),'works')      # clean bay in the dock hall
 
 def loop():
-    move('CTRL',-59.5,31)
+    move('CTRL',-59.5,31);part('costumes','1',-50.8,55.7,W=6.4);solid('1','costumes',[-54,54.9,6.4,.95],5)
+    part('wardrobe','1',0,0)
+    for b,h in (([-45.1,36.2,.68,11.4],2.5),([-49.3,50.2,2.55,.98],1.4),([-52.7,51.9,3.4,1.1],1),([-53.55,49.95,.4,2.1],2.4),*(([-53.4,z-.2,7,.4],2.1) for z in (44,45.8,47.6))):solid('1','costumes',b,h)
+    for z in (45,51.6):put('pendant','crew','1',-50,z,0,y=5.1)
+    part('scope','1',-68.8,20.9,W_)
     crewfloor('1',11.62)
     f=lambda a,b,kind,h=5.4:face('crew','1',a,b,h,kind)
     # South of the stage walk the crew street joins the lane along the Sluice, so it is 4.9 m wide with one long wall.
@@ -78,10 +86,27 @@ def loop():
     part('door','1',-66.2,31.1,N,land='crew',W=2.6,w=1.7,H=5.4);part('partition','1',-70,30.85,w=2.5,d=.15,h=5.5);part('partition','1',-64.9,30.85,w=7.5,d=.15,h=5.5)
     f((-67.55,31.05),(-69.8,31.05),'niche');f((-63.1,31.05),(-64.85,31.05),'plain')
 
+def rooms_():
+    """Backstage of Grin, the fire pumps, the east street, the shore, the portholes and the backs of the dock lifts."""
+    for z in (20.4,26.6,34.9,41.2):put('sconce','under','B',39.68,z,W_,y=2.55)
+    part('wear','0',0,0,at=[['stand',-49.2,28.9,.045],['stand',-61,11.4,.045],['stand',-60.1,60.4,.13],['turn',-63.4,81.6,.13,3.4,2.2],['turn',-52,57.6,.13,.2,2.4],['path',-72.2,3,.0]])
+    part('wear','B',0,0,at=[['turn',35.2,16.2,.05,0,2],['turn',-41.6,38.6,.09,3.2,2.2],['stand',37,30,.045]])
+    part('corners','0',0,0);solid('0','board',[-69.85,70.55,.5,.9],1.3);put('otree_d','','0',-97.5,28.3,.6,y=-.07)
+    part('backstage','G',0,0);part('shiftwall','0',0,0);part('partsrack','B',0,0);part('boardback','B',0,0);part('cabsides','1',0,0);part('pumppair','0',0,0)
+    for z in (2.6,6.2):solid('0','pumps',[-46.5,z-1.2,1.2,2.4],2);part('pumproom','0',0,0)
+    for b,h in (([-41.4,60.3,1.2,3.5],3.9),([-41.3,64.3,.8,4.4],2),([-41.65,69.6,1.45,2.2],2.4),([-41.3,72,1.1,2.5],1.6),([-41.3,74.7,1.1,2.7],1.3),([-44,78.8,.65,1.4],2),([-43.8,81,.7,.7],2)):solid('G','stage',b,h)
+    for z in (60,66.5,73,79):put('pendant','crew','G',-42.2,z,0,y=4.4)
+    solid('0','pumps',[-49.5,.1,.6,10.7],4)
+    for x,z in ((-47,3),(-47,8)):put('pendant','crew','0',x,z,0,y=4.4)
+    for k in ('eaststreet','tideend','ports','liftbacks','spurend'):part(k,'B',0,0)
+    for z,w in ((24,5.2),(30,4.4),(36,3.3)):solid('B','window',[34,z-w/2,.95,w],3.2)
+    solid('B','rack',[8.3,86.1,1.9,.8],1.7);solid('B','rack',[-51.75,59.8,3.3,.6],2.5);solid('B','bench',[-47.95,59.8,3.3,.7],2.5)
+    for x,z in ((-48,62.6),(-41.5,57.5)):put('pendant','under','B',x,z,0,y=3.6)
 def under():
     # Plant gallery: three empty rooms become one window on the works under the Goo Sluice.
     for k in ('WET','GOO','PUMP'):strip(k,'floor','back','fascia','sign','crest','lid','strips')
-    part('plant','B',0,0)
+    part('plant','B',0,0);part('lifts','B',0,0);part('roots','B',0,0)
+    for x,z in ((-59.2,30.55),(-40,39.9),(-44.6,45.1),(-44.4,16.1),(-35,12.55),(-31.3,12.55),(35.5,12.4),(-13.95,47.6),(16.2,47.6),(4.35,77.8),(-52.2,55.8),(-44.1,55.8)):solid('B','post',[x-.17,z-.17,.34,.34],3.6,'liftsign')
     for x in (-33.4,-23.2,-13.4):solid('B','tank',[x-2.4,20.3,4.8,4.8],3.4,'','WORK')
     for x in (-28.3,-18.3):solid('B','pump',[x-1.2,21.7,2.4,1.5],1.6)
 
@@ -94,7 +119,10 @@ def attic():
     part('door','2',-40.12,13,E_,land='cloud',W=3,w=2,H=5.4);part('door','2',-40.12,54,E_,land='paper',W=3,w=2,H=5.4)
     for z0,z1 in ((9,11.5),(14.5,52.5),(55.45,55.6)):part('partition','2',-40.15,z0,w=.15,d=round(z1-z0,2),h=7.55)
     for z in (11.5,52.5):part('partition','2',-40.15,z,w=.15,d=3,h=2.15,y=5.4)
-    rail('crew','2',[(-40.3,.5),(-69.6,.5)])
+    rail('crew','2',[(-40.3,.5),(-69.6,.5)]);part('garden','2',0,0,y=-.05);part('gardenwall','2',0,0,y=-.05)
+    for z0,z1 in ((21.6,31.8),(33,43.6)):solid('2','bed',[-40.85,z0,.6,z1-z0],2.8)
+    solid('2','herbs',[-40.95,11.95,.75,4.3],1.7)
+
     c=lambda kind,x,z,ang=0,**k:put(kind,'crew','2',x,z,ang,y=-.03,**k)
     p=lambda kind,x,z,ang=0,**k:put(kind,'','2',x,z,ang,y=-.03,**k)
     for z in (9.5,18,26.5,35,43.5):c('bench',-44.9,z,E_);c('lamp',-44.8,z+2.4)
@@ -102,7 +130,6 @@ def attic():
     c('tree',-46.4,22.2);c('tree',-46.4,39.2);c('water',-41,17.4,W_);c('safety',-40.9,20.4,W_);c('stall',-52,3.4,N)
     for x in (-62,-56):c('lamp',x,7.2)
     for x,z in ((-46.6,8.2),(-46.8,30.2)):p('crewtable',x,z,.4)
-    for z in (24,33,42):c('planter',-40.9,z,W_)
     c('clock',-41.2,47.6,W_);p('noticeboard',-41,10.2,W_)
     q=lambda pose,x,z,ang:put(pose,'','2',x,z,ang,y=-.03)
     q('crew_clerk_stand',-52,2.6,N);q('crew_picker_stand',-51.4,5.2,S_);q('crew_host_stand',-43,24.6,WEST);q('crew_stocker_push',-42.4,46,S_);q('crew_technician_stand',-43.4,30,E_)
@@ -211,7 +238,7 @@ def small():
     u=lambda kind,x,z,ang=0,**k:put(kind,'under','B',x,z,ang,**k)
     u('bin',-36,39.4,S_);u('water',-47.6,37.2,E_);u('map',-47.55,34.6,E_);u('bench',-47.6,31.6,E_);u('bin',-56.8,23.4,S_);u('safety',-47.7,22.4,E_)
     for z in (21.5,38.6):u('bench',39.5,z,W_)
-    u('bin1',39.5,24,W_);u('safety',39.6,36,W_);u('map',34.5,30,E_);u('water',39.5,34,W_)
+    u('bin1',39.5,24,W_);u('safety',39.6,36,W_);u('map',34.5,40.4,E_);u('water',39.5,34,W_)
     # Work light first: one lamp every six metres over every path, colour only as an accent.
     seen=[]
     for x,z,w,d in floor['B']:
@@ -239,6 +266,7 @@ def cast():
     p('fig_puddle','1',-69.2,29.9,E_)
 
 def out():
+    part('layby','0',-95.5,15.5,E_,y=-.12);put('crew_host_stand','','0',-94.95,14.1,E_,y=-.07)
     p=lambda kind,x,z,ang=0,**k:put(kind,'','0',x,z,ang,y=-.07,**k)
     # Lay-by for guests who come early or late, beside the way in.
     for i in range(3):p('bay_out',-111+i*6,31.7,W_) if False else None
@@ -251,7 +279,7 @@ def out():
     p('handoff',-70.9,2.6,W_);p('lockerwall_out',-70.75,24.4,W_) if False else None
     p('bin1_out',-74.2,15.9);p('bin1_out',-95.2,23.6)
     for x,z in ((-95.6,8.6),(-95.6,22.4)):p('planter_out',x,z)
-    # Dock apron: refuge island between berths 1 and 3, driver shelter, bins.
+    # Dock apron: refuge island between berths 1 and 2, driver shelter, bins.
     for z in (68.6,69.9):
         for x in (-82,-80,-76,-74):p('kerb',x,z,0)
     p('bin_out',-73.4,58.4,S_);p('bench_out',-76,58.4,S_);p('bench_out',-79,58.4,S_);p('planter_out',-81.4,58.6)
@@ -294,7 +322,7 @@ def play_():
     j('fix','0',-50.9,35.6,W_,'Mend a toy at the returns bench');j('fetch','0',-46.8,76.4,E_,'Bring a clean pallet to the lifts');j('valve','0',-45,12.2,S_,'Test the fire pump')
     j('dirty','0',-60.9,88.6,N,'Sort the bags by stream');j('scan','0',-68.4,69.8,W_,'Scan the van in at berth 1')
     j('till','1',-59.6,35.2,S_,'Watch the park from the control room');j('call','1',-39.3,37.2,N,'Jumpsuit check, then step on stage');j('host','1',-67.6,31.9,S_,'Point a new starter to the changing hall')
-    j('wipe','1',-46,12.2,S_,'Set out the crew meal');j('fetch','1',-41.2,45.2,W_,'Send costumes down for washing')
+    j('wipe','1',-46,12.2,S_,'Set out the crew meal');j('fetch','1',-45.6,46.6,W_,'Send costumes down for washing')
     j('fix','B',-58,29.6,N,'Swap a tugger battery');j('valve','B',-24,26.6,N,'Open the pump valve before the Sluice drops');j('return','B',-62,29.6,N,'Hang washed jumpsuits')
     j('fetch','B',37,30,N,'Take the tote train to Orchard Row');j('mop','2',-52,5.4,S_,'Water the roof garden')
     for l,x,z,a in (('0',-41.9,21.2,E_),('1',-40.2,21.4,W_),('B',-36,38.4,N),('0',-71.7,26.4,E_)):j('bin',l,x,z,a,'Change the crew bags')

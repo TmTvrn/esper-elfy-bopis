@@ -71,7 +71,7 @@ function row(g,kind,x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0){
  acc.get(key).rows.push([dummy.matrix.clone(),color.isColor?color:new T.Color(color)])
 }
 // Path layer: a soft pool on the floor.
-const pool=(g,x,y,z,r,c,k=.6)=>row(g,'pool',x,y+.07,z,r,r,r,col(c,k),-Math.PI/2)
+const pool=(g,x,y,z,r,c,k=.6)=>ctx.P.streets?null:row(g,'pool',x,y+.07,z,r,r,r,col(c,k),-Math.PI/2)
 // Feature layer: a wash on a wall. face is the plate yaw (0 south-facing, PI/2 east, PI north, -PI/2 west).
 const wash=(g,x,y,z,w,h,face,c,k=.5,down=false)=>row(g,'wash',x,y,z,w,down?-h:h,1,col(c,k),0,face)
 // Glow sprites: three size buckets, one draw call each per group.

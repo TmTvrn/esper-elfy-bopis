@@ -20,5 +20,13 @@ export function lived(){
  b.at(-22.6,F,19.0,.14,()=>{const n=4,w=1.24;for(let i=0;i<n;i++)for(let j=0;j<3;j++)b.box(w/n-.012,.01,.84/3-.012,(i-1.5)*w/n,.014,(j-1)*.28,{c:['#f2b8d8','#9fb4f0','#ffe0a0','#b9e6d8','#c8a8f0'][(i*2+j*3)%5]});for(let i=0;i<14;i++)for(const s of [-1,1]){b.box(.05,.014,.014,(i-6.5)*.092,.018,s*.42,{c:'#fff6dc',ry:.5});if(i<9)b.box(.014,.014,.05,s*.62,.018,(i-4)*.092,{c:'#fff6dc',ry:.5})}})
  // boards worn pale where people stand at the brass scopes
  for(const z of [32.7,35])for(let i=0;i<4;i++)b.box(.2,.006,.62-.13*Math.abs(i-1.5),38.28+i*.245,F+.031,z,{c:mix('#a5764f','#f0d6a8',.62-.1*Math.abs(i-1.5))})
+ // The back boards of the front windows carry a paper-cut night valley, so the garden seat has something to look at under the sky strip.
+ for(const [cx,seed] of [[-30.75,1],[-26.3,2]]){
+  for(let j=0;j<4;j++){const n=9,w=3.7,top=[];for(let i=0;i<=n;i++)top.push([w*(i/n-.5),14.05-j*.42+.3*sin(i*1.35+seed*2.1+j*1.7)+.12*(i%2)])
+   b.slab([[w/2,12.1],...top.reverse(),[-w/2,12.1]],.04,cx,0,-.37+j*.09,{c:[['#5d4aa0','#a48be0'],['#7a4f98','#d98cc0'],['#2f7f86','#6fd0bd'],['#23586a','#3f9f9a']][j]})}
+  if(seed===1)b.ball(.21,cx+.95,14.3,-.36,{c:'#ffe3a6',n:10,s:[1,1,.15],glow:true})
+  for(let i=0;i<9;i++)b.ball(.035,cx-1.6+i*.4,14.05+.42*hash(seed,i),-.36,{c:'#fff0c0',gem:true,glow:true})
+  for(let i=0;i<4;i++){const x=cx-1.3+i*.85,y=12.62+.12*hash(i,seed);b.chamfer(.26,.3,.05,x,y,-.03,{c:'#f0c890',r:.02});b.tri([x+.19,y+.15,0],[x-.19,y+.15,0],[x,y+.42,0],{c:'#c8506e'});b.box(.08,.1,.02,x,y,.005,{c:'#ffd98c',glow:true})}
+ }
  put(b,'lived in')
 }

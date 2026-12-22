@@ -286,10 +286,12 @@ function blade({land:k,level,x,y=2.5,z,ang=0,text,icon:ic}){
  for(const s of[-1,1])face(level,e,x,y,z,ang,s*.049,0,-out,S,S,{turn:s*PI/2})
 }
 
+export const hung=[] // the boards on rods, for park/moves-small.mjs
 function hang({land:k,level,x,y,z,ang=0,lines,text,arrow,w,drop=.6,icon:ic}){
  lines=(lines||[{text,arrow,icon:ic}]).slice(0,3)
  const L=LANDS[k],[bg,ink,inlay]=BOARD[k],n=lines.length,PX=220,row=.34
  const bw=w||Math.min(3.4,Math.max(1.8,Math.max(...lines.map(l=>String(l.text).length))*.17+1.05)),bh=n*row+.08
+ hung.push({x,y,z,ang,bw,bh,drop})
  const name=frame(`sg_hang_${k}_${Math.round(bw*100)}_${n}_${Math.round(drop*100)}`,b=>{
   plate(b,k,bw,bh,.8)
   for(const s of[-1,1]){const X=s*bw*.32,y0=bh/2+.07,y1=bh/2+drop

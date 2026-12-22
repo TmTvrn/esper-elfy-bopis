@@ -13,7 +13,7 @@ const TOY=[
 function pane(b,x0,x1,seed,deep){
  const w=x1-x0,x=(x0+x1)/2,z=.1
  b.box(w,.5,.12,x,Y+.25,z,{c:[DEEP,TEAL],bevel:.02});b.box(w,.06,.2,x,Y+.53,z,{c:GOLD,bevel:.015});b.box(w-.3,.025,.02,x,Y+.4,z-.075,{c:WARM,glow:true})
- b.box(w,2.5,.03,x,Y+1.82,z,{c:'#bfefff',glass:true})
+ b.box(w,2.5,.03,x,Y+1.82,z,{c:'#54789c',glass:true})
  b.box(w,.07,.14,x,Y+2.6,z,{c:GOLD});b.box(w,TOP-3.05,.16,x,Y+(TOP+3.05)/2-.02,z,{c:[TEAL,DEEP]});b.box(w,.08,.24,x,Y+3.07,z-.02,{c:GOLD,bevel:.02})
  const n=Math.max(2,Math.round(w/1.3));for(let i=0;i<=n;i++)b.box(i%n?.05:.14,TOP-.5,i%n?.12:.18,x0+w*i/n+(i===0?.07:i===n?-.07:0),Y+.5+(TOP-.5)/2,z,{c:i%n?GOLD:DIM})
  for(let i=0;i<n;i++){const u=x0+w*(i+.5)/n;b.slab([[-.5,0],[.5,0],[.38,.2],[0,.34],[-.38,.2]].map(([a,c])=>[a*w/n*.8,c]),.02,u,Y+2.64,z,{c:HUE[(i+seed)%6],glow:false});b.ball(.045,u,Y+2.9,z-.12,{c:WARM,glow:true})}
@@ -26,7 +26,7 @@ function doors(b,x0,x1){
  // Pay doors: two sliding leaves parked open behind side lights, 2.6 m clear.
  const x=(x0+x1)/2,w=x1-x0
  for(const s of [-1,1]){
-   const u=x+s*(w/2-.48);b.box(.86,2.5,.03,u,Y+1.3,.1,{c:'#bfefff',glass:true});b.box(.8,2.5,.03,u-s*.03,Y+1.3,.22,{c:'#a5ffe4',glass:true})
+   const u=x+s*(w/2-.48);b.box(.86,2.5,.03,u,Y+1.3,.1,{c:'#54789c',glass:true});b.box(.8,2.5,.03,u-s*.03,Y+1.3,.22,{c:'#4f9a94',glass:true})
    for(const t of [-1,1])b.box(.06,2.6,.1,u+t*.41,Y+1.3,.1,{c:GOLD});b.box(.05,2.6,.08,x+s*(w/2-1.3),Y+1.3,.22,{c:TEAL});b.box(.86,.12,.1,u,Y+.06,.1,{c:DIM});b.box(.03,.5,.05,x+s*(w/2-1.24),Y+1.1,.17,{c:GOLD})
    b.box(.76,.05,.012,u,Y+1.45,.078,{c:'#7bffb0',glow:true})
  }
@@ -39,5 +39,5 @@ export function frontGlass(){
   [[-33,-28.5],[-28.5,-24],[-24,-19.5],[-15,-10.5],[-10.5,-7]].forEach(([a,c],i)=>pane(b,a+G,c-(i===4?0:G),i*2+1,true))
   pane(b,-35.5,-33-G,4,true);pane(b,6+G,10.5-G,3,false);doors(b,-19.5+G,-15-G)
  })
- ctx.group('props0');ctx.sign('PAY AND WAY OUT',-17.25,Y+3.2,0,3.1,.42,'#0b5c33',0,'#eafff0');ctx.sign('WAY OUT',-17.25,Y+2.72,.34,2.4,.26,'#0b5c33',PI,'#eafff0')
+ ctx.group('props0');ctx.sign('PAY AND WAY OUT',-17.25,Y+2.72,-.05,2.9,.26,'#0b5c33',0,'#eafff0');ctx.sign('WAY OUT',-17.25,Y+2.72,.34,2.4,.26,'#0b5c33',PI,'#eafff0')
 }

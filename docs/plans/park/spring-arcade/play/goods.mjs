@@ -12,7 +12,14 @@ export class Goods{
  constructor(scene,ctx,world){
    this.by=new Map();this.made=[];const cells=new Map(),names=new Map(Object.entries(ctx.groups).map(([k,g])=>[g,k]))
    for(const a of world.addresses){
-     const units=[];this.by.set(a.key,{a,units,front:units.length});if(!a.face)continue
+     const units=[];this.by.set(a.key,{a,units,front:units.length})
+     // Packs the shelves know by name: the nearest front one goes last, so a hand takes it first.
+     if(a.packs?.length){
+       const S=this.shelf=ctx.stock,m=S.hold(a.key),[w,h,d]=m.userData.size;m.dispose()
+       for(const q of a.packs.toReversed())units.push({a,w,h,d,x:q.x,y:q.y,z:q.z,turn:q.ang,id:q.id,parts:[],n:9,on:true})
+       a.w=w;a.h=h;a.y=units.at(-1).y-world.levels[a.l]+h/2;continue
+     }
+     if(!a.face)continue
      const f=a.face,w=f.w/f.cols,h=f.h/f.rows,tx=-a.nz,tz=a.nx,y0=world.levels[a.l]+f.y
      for(let m=0;m<Math.max(1,f.n);m++){
        const u=(m%f.cols+.5)*w-f.w/2,b=y0+Math.floor(m/f.cols)*h
@@ -27,9 +34,11 @@ export class Goods{
    }
    this.scan(scene,names,cells)
    for(const p of this.by.values())for(const u of p.units){
+   if(u.id)continue
    // A few triangles of a shelf edge are not a product: what was found has to fill a fair part of the place.
    for(const s of u.sides){const e=[0,1,2].map(i=>s.hi[i]-s.lo[i]),wide=Math.max(e[0],e[2]);if(e[1]<u.h*.42||wide<Math.min(u.w,u.h)*.35||s.n<2){s.parts=[];s.n=0}}
-   const s=u.sides[0].n>=u.sides[1].n?u.sides[0]:u.sides[1];u.parts=s.parts;u.n=s.n;u.x=s.x;u.z=s.z;delete u.sides}
+   const s=u.sides[0].n>=u.sides[1].n?u.sides[0]:u.sides[1];u.parts=s.parts;u.n=s.n;u.x=s.x;u.z=s.z;u.turn=s.parts.find(p=>p.turn!=null)?.turn??Math.atan2(u.a.nx,-u.a.nz);delete u.sides}
+   this.turned=[];for(const p of this.by.values())this.meet(world,p)
  }
  scan(scene,names,cells){
    const inside=(q,x,y,z)=>x>=q[0]&&y>=q[1]&&z>=q[2]&&x<=q[3]&&y<=q[4]&&z<=q[5]
@@ -43,7 +52,7 @@ export class Goods{
      if(!o.isMesh||!o.geometry?.attributes.position||o.isSkinnedMesh)return
      for(let q=o;q;q=q.parent)if(SKIP.test(names.get(q)||q.name||''))return
      const mat=[o.material].flat()[0];if(mat.blending===T.AdditiveBlending||mat.isShaderMaterial)return
-     if(o.isBatchedMesh){for(let i=0;i<o.maxInstanceCount;i++){let ok=false;try{ok=o.getVisibleAt(i)}catch{}if(!ok)continue;const id=o.getGeometryIdAt(i);o.getMatrixAt(i,M);W.multiplyMatrices(o.matrixWorld,M);const b=o.getBoundingBoxAt(id,box);if(b)piece(o,{boundingBox:b.clone()},i,{batch:id})}return}
+     if(o.isBatchedMesh){for(let i=0;i<o.maxInstanceCount;i++){let ok=false;try{ok=o.getVisibleAt(i)}catch{}if(!ok)continue;const id=o.getGeometryIdAt(i);o.getMatrixAt(i,M);W.multiplyMatrices(o.matrixWorld,M);const b=o.getBoundingBoxAt(id,box);if(b)piece(o,{boundingBox:b.clone()},i,{batch:id,turn:Math.atan2(W.elements[8],W.elements[10])})}return}
      if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);W.multiplyMatrices(o.matrixWorld,M);v.setFromMatrixPosition(W);if(home(v.x,v.y,v.z))piece(o,o.geometry,i)}return}
      const pos=o.geometry.attributes.position,ix=o.geometry.index?.array,e=o.matrixWorld,n=pos.count,P=new Float32Array(n*3);let any=false
      for(let i=0;i<n;i++){v.fromBufferAttribute(pos,i).applyMatrix4(e);P[i*3]=v.x;P[i*3+1]=v.y;P[i*3+2]=v.z}
@@ -54,6 +63,24 @@ export class Goods{
      }
      for(const [s,tris] of mine){s.parts.push({o,tris});s.n+=tris.length/12;for(const t of tris)for(let c=0;c<3;c++){const q=(ix?ix[t*3+c]:t*3+c)*3;reach(s,P[q],P[q+1],P[q+2])}}
    })
+ }
+ /** A room may have been turned since the plan was written. Stand where the printed side can be seen. */
+ meet(world,{a,units}){
+   const u=units.find(u=>u.n>=1);if(!u||a.loose||u.id)return
+   const nx=Math.sin(u.turn),nz=-Math.cos(u.turn);if(nx*a.nx+nz*a.nz>.5)return
+   const n=world.nav[a.l],b=world.of('bench')[0],at=n.easy(u.x+nx*.9,u.z+nz*.9,.7),r=at&&world.routes.to({l:b.l,x:b.stand[0],z:b.stand[1]},true),ok=at&&world.routes.cost(world.routes.level(r,a.l,true),a.l,at)<Infinity
+   this.turned.push([a.name,a.fixture,ok]);if(ok)Object.assign(a,{nx,nz,stand:at,x:u.x+nx*u.d/2,z:u.z+nz*u.d/2})
+ }
+ /** For the builders: products that something drawn hides from the place to stand, as [name, shelf, level, x, z, what]. */
+ hidden(scene,ctx,world){
+   const names=new Map(Object.entries(ctx.groups).map(([k,g])=>[g,k])),name=o=>{for(let q=o;q;q=q.parent)if(names.get(q))return names.get(q);return o.name||'?'},all=[],out=[]
+   scene.traverseVisible(o=>{if(!o.isMesh||o.isSkinnedMesh||o.name==='packs'||SKIP.test(name(o)))return;const m=[o.material].flat()[0];if(!m.transparent&&m.side!==T.BackSide)all.push(o)})
+   for(const {a,units} of this.by.values()){
+     const u=units.findLast(u=>u.on);if(!u||a.loose)continue
+     const from=new T.Vector3(a.stand[0],world.levels[a.l]+1.62,-a.stand[1]),hit=[.5,.92].map(k=>{const to=new T.Vector3(u.x,u.y+u.h*k,-u.z),d=from.distanceTo(to),r=new T.Raycaster(from,to.sub(from).normalize(),.05,d-.14).intersectObjects(all,false)[0];return r&&name(r.object)+' at '+r.distance.toFixed(2)+' of '+d.toFixed(2)})
+     if(hit[0]&&hit[1])out.push([a.name,a.fixture,a.l,+u.x.toFixed(1),+u.z.toFixed(1),hit[1]])
+   }
+   return out
  }
  /** Products with nothing drawn at their place, for the builders. */
  get blank(){return [...this.by.values()].filter(p=>!p.units.some(u=>u.n>=1)).map(p=>p.a)}
@@ -66,6 +93,7 @@ export class Goods{
  }
  show(u,on){
    u.on=on;if(u.stand)u.stand.visible=on
+   if(u.id){this.shelf[on?'put':'take'](u.id);return}
    for(const p of u.parts){
      const o=p.o
      if(o.isBatchedMesh){o.setVisibleAt(p.i,on);continue}
@@ -85,7 +113,8 @@ export class Goods{
  /** A copy to hold: feet on 0, front towards +z, real size. `size` is [width,height,depth]. */
  copy(k){
    const p=this.by.get(k),u=p?.units.find(u=>u.n>=1);if(!u)return this.pack(p?.a||{key:k,name:k,size:[150,200,80]})
-   const g=new T.Group(),turn=Math.atan2(u.a.nx,-u.a.nz),into=new T.Matrix4().makeRotationY(-turn).multiply(new T.Matrix4().makeTranslation(-u.x,-u.y,u.z)),kinds=new Map()
+   if(u.id){const m=this.shelf.hold(k),g=new T.Group();m.userData.shared=true;g.add(m);g.size=[u.w,u.h,u.d];return g}
+   const g=new T.Group(),turn=u.turn,into=new T.Matrix4().makeRotationY(-turn).multiply(new T.Matrix4().makeTranslation(-u.x,-u.y,u.z)),kinds=new Map()
    for(const q of u.parts){
      const o=q.o
      if(q.tris){

@@ -6,10 +6,10 @@ from plankit import *
 W_=box(-40,0,13,41).union(box(-40,41,-14,52.5))
 
 def lay():
-    floors();care();tills();plaza();little();people();outside();serve()
+    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve()
 
 def floors():
-    area=guest('0').intersection(W_)
+    area0=guest('0');area=area0.intersection(W_)
     hub=Point(0,28).buffer(17,quad_segs=24)
     keel=box(-7,0,3.65,12.2)
     core=box(-40,12.5,-26.6,18.8)
@@ -22,18 +22,19 @@ def floors():
     land('tide','0',tide,ceil=5.62,drop=.5)
     land('tide','0',calm,ceil=5.62,drop=.5)
     land('pipe','0',pipe,ceil=5.62,drop=.6)
-    land('star','0',star,ceil=5.62,drop=.45)
+    # The care court and Collect share one starry ceiling, from the glass to the ring round the spring.
+    care_=box(3.65,0,22,8).union(area0.intersection(box(13,8,26.6,15.4))).difference(hub)
+    land('star','0',star.union(care_),ceil=5.62,drop=.45)
     for k,parts in dict(S1=('floor','back','fascia','sign','crest','lid','strips'),S1F=('floor','back','fascia','sign','crest','lid','strips'),
             HELP=('floor','back','fascia','sign','crest','lid','strips'),REED0=('sign','fascia','crest')).items():strip(k,*parts)
     land('star','0',box(-35.5,0,-7,12.5),ceil=4.98,drop=.34)
-    land('star','0',box(3.65,0,22,8),ceil=3.98,drop=.34)
     # Brass lines where one place hands over to the next.
     arc=lambda r,a,b,n=14:[[round(r*cos(radians(a+(b-a)*i/n)),3),round(28+r*sin(radians(a+(b-a)*i/n)),3)] for i in range(n+1)]
     borders.append(dict(land='tide',level='0',path=arc(17,222,293),w=.36))
     borders.append(dict(land='pipe',level='0',path=arc(17,143,220),w=.36))
     borders.append(dict(land='pipe',level='0',path=[[-28,38.6],[-14.6,38.6]],w=.36))
     borders.append(dict(land='star',level='0',path=[[-26.4,16.3],[-14.4,16.3]],w=.36))
-    borders.append(dict(land='star',level='0',path=[[13,8.2],[13,14.2]],w=.3))
+    borders.append(dict(land='star',level='0',path=[[26.4,9.2],[26.4,15.2]],w=.3))
     # The water line runs in from the plaza, under the boat, to the spring.
     streams.append(dict(level='0',path=[[-3,.1],[-2.72,2],[-2.72,11],[-2.9,13.6]],w=.44))
     medals.append(dict(land='tide',level='0',x=.4,z=12.6,r=1.0))
@@ -50,6 +51,7 @@ def care():
     """The Keel, Collect and guest care."""
     # The way in: 6.4 m clear. West a cart cove and one long toy window, east the opening to Collect and a second window.
     wall([-6.95,6.4,3.3,5.0],tag='Window block');face('tide','0',(-3.65,6.4),(-3.65,11.4),2.85,'shop');face('tide','0',(-3.65,11.4),(-6.95,11.4),4.9,'plain')
+    face('tide','0',(-6.9,6.4),(-3.7,6.4),2.85,'niche')
     wall([3.65,6.1,.6,5.3],tag='Window wall');face('tide','0',(3.65,11.4),(3.65,6.1),2.85,'shop')
     face('star','0',(4.25,6.3),(4.25,7.7),3.6,'plain')
     for x in (-3.65,3.2):
@@ -62,12 +64,12 @@ def care():
     # Thirty lockers by the court, thirty by the Rail door, the parcel hold in the store behind the counter.
     cluster('lockersA','0',[8.15,.1,3.05,.95],('0',4.27,8.2,3))
     cluster('lockersB','0',[11.2,.1,3.05,.95],('0',39.05,12.0,1))
-    retire('0','locker','60');retire('0','locker','12')
-    solid('0','locker',[4.27,8.2,.62,3.0],2,'Guest lockers','HELP','')
+    shift('0','locker','60',[4.27,8.2,.62,3.0]);retire('0','locker','12')
     solid('0','locker',[39.37,12.0,.6,3.0],2,'Guest lockers','HELP','')
     wall([4.25,7.7,4.15,.2],3.6,'Hall north');wall([12.6,6.0,.12,1.9],3.6,'Staff door jamb')
     solid('0','counter',[8.4,7.2,4.2,.7],1.05,'Guest care hatch','CARE','HELP')
-    face('star','0',(8.4,7.9),(4.3,7.9),3.6,'relief');face('star','0',(4.3,7.7),(8.4,7.7),3.6,'niche')
+    face('star','0',(8.4,7.9),(4.3,7.9),4.9,'relief');face('star','0',(4.3,7.7),(8.4,7.7),3.6,'niche')
+    put('orderboard','','0',6.35,8.5,NORTH);put('orderboard','','0',6.2,7.1,SOUTH)
     job('hand','0',9.55,3.7,WEST,'Collect: scan the code, find the slot, check the bag, hand it over')
     job('fetch','0',11.4,2.4,EAST,'Hold racks: find the order by number')
     job('restock','0',11.4,5.9,EAST,'Shelve parcels from the crew lift by pickup time')
@@ -114,7 +116,7 @@ def plaza():
     retire('0','screen',where=lambda p:p is q)
     cluster('sluicepane','0',[-31.85,18.75,3.75,.35],None,y=(-1,5.7))
     solid('0','trough',[-28.0,20.4,.92,8.6],.5,'Settling run')
-    face('pipe','0',(-28.0,20.4),(-28.0,25.6),5.0,'works')
+    face('pipe','0',(-28.0,18.85),(-28.0,29.2),5.0,'works');face('tide','0',(-28,38.7),(-28,41.95),4.6,'living')
     gates.append(dict(**{'from':'star','to':'pipe'},level='0',x=-23.9,z=17.0,ang=0,w=4.6,h=3.3,depth=1.2))
     for x in (-27.0,-21.6):solid('0','gate',[x if x<-25 else -21.6,16.3,.8,1.4],4)
     solid('0','wheel',[-24.0,23.75,3.2,.85],3.4,'Filter wheel')
@@ -133,18 +135,25 @@ def little():
     for z in (4.5,5.1,5.7):put('basketstack','','0',-6.5,z,EAST)
     solid('0','carts',[-6.9,.75,1.75,2.7],1);solid('0','baskets',[-6.9,4.2,.8,1.9],1)
     P('wash','tide',-4.4,.66,NORTH)
-    P('map','tide',-4.3,12.0,NORTH);P('bench','tide',6.2,12.05,NORTH);P('bin','tide',8.1,12.05,NORTH);P('safety','tide',4.65,11.75,NORTH)
+    P('map','tide',-4.95,11.72,NORTH);P('bin','tide',5.93,11.9,NORTH);P('safety','tide',4.65,11.75,NORTH)
     # Post Office
     P('bin','star',-22.6,1.0,NORTH);P('bin1','star',-12.6,1.0,NORTH);P('bin1','star',7.95,.95,WEST)
     P('safety','star',-21.35,.86,NORTH)
-    P('map','star',-19.4,14.4,SOUTH);P('clock','star',-12.6,1.7,0)
-    P('bench','star',-10.4,13.0,0);P('planter','star',-8.2,12.9,0)
+    P('map','star',-10.9,11.6,NORTH);P('clock','star',-12.6,1.7,0)
+    P('bench','star',-10.8,13.0,0);P('planter','star',-8.6,12.9,0)
     P('bin','star',-24.2,13.1,0)
-    P('aed','star',8.0,8.35,NORTH)
-    P('bench','star',10.0,12.5,0)
-    P('tree','star',7.7,13.6);P('lamp','star',12.2,13.0);P('bin1','star',12.55,11.6,0)
+    # The care court: somewhere to sit in sight of the counter, round the guest care mascot under his lantern.
+    P('aed','star',8.22,8.4,NORTH);P('bench','star',6.6,8.95,NORTH);P('planter','star',9.4,11.5,0);P('bench','star',9.4,12.3,NORTH);P('tree','star',7.6,11.6)
+    
+    for b in ([15.05,10.6,1.3,3.7],[17.45,10.6,1.3,3.7],[16.35,10.6,1.1,1.3],[16.35,13.0,1.1,1.3]):solid('0','kiosk',b,2,'Meeting star')
+    P('plinth','star',16.9,12.45);P('fig_ollo','star',16.9,12.45,SOUTH,y=.45)
+    P('map','star',13.3,13.6,WEST);P('clock','star',13.2,11.0,SOUTH);P('water','star',26.05,13.6,WEST);P('planter','star',21.0,12.2,EAST)
+    P('safety','star',22.4,9.75,NORTH);P('lamp','star',20.6,10.4);P('lamp','star',12.0,14.6);P('perch','star',12.0,11.6);P('perch','star',11.9,12.6);P('perch','star',13.0,12.3)
+    P('bench','star',17.9,8.42,NORTH)
+    for x,z in ((15.9,9.6),(19.9,9.6),(11.2,10.2),(23.4,11.6)):P('pendant','star',x,z,y=5.1)
     for x in (-30.2,-25.4,-15.8,-10.6):P('pendant','star',x,10.6,y=4.5)
-    for x,z in ((6.0,2.6),(6.0,5.2),(11,2.6),(11,5.2)):P('pendant','star',x,z,y=3.5)
+    for x in (-24.0,-19.4,-15.6):P('pendant','tide',x,40.3,y=4.3)
+    for x,z in ((6.0,2.6),(6.0,5.2),(11,2.6),(11,5.2)):P('pendant','star',x,z,y=4.6)
     # Pipe Row
     P('lamp','pipe',-20.75,18.2);P('lamp','pipe',-20.3,34.6);P('lamp','pipe',-14.9,37.4)
     P('bin','pipe',-22.4,31.8,NORTH)
@@ -154,21 +163,21 @@ def little():
     P('tree','pipe',-22.4,35.9);P('perch','pipe',-24.4,35.6);P('perch','pipe',-23.6,37.0);P('perch','pipe',-21.2,36.9)
     P('clock','pipe',-19.9,38.2) ;P('bin1','pipe',-29.2,16.9,0)
     # Lagoon and baths
-    P('bin','tide',-14.95,41.35,SOUTH);P('bench','tide',-17.6,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('planter','tide',-22.6,41.2,SOUTH);P('lamp','tide',-25.4,40.6)
-    for x,z in ((-10.6,14.4),(9.8,15.0)):P('lamp','tide',x,z)
+    P('bin','tide',-14.7,41.35,SOUTH);P('bench','tide',-18.2,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('lamp','tide',-25.4,40.6)
+    P('lamp','tide',-10.6,13.9);P('bin1','tide',-7.2,13.0,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
 
     # One light switch for each place, where its crew come in.
-    put('switch','tide','0',-5.45,11.86,NORTH,wall=True);job('power','0',-5.45,12.5,SOUTH,'The Keel and Lagoon lights',land='tide')
-    put('switch','star','0',13.83,4.7,WEST,wall=True);job('power','0',13.3,4.7,EAST,'Post Office lights',land='star')
+    put('switch','tide','0',-3.86,11.56,NORTH,wall=True);job('power','0',-3.86,12.2,SOUTH,'The Keel and Lagoon lights',land='tide')
+    put('switch','star','0',13.83,4.75,WEST,wall=True);job('power','0',13.3,4.75,EAST,'Post Office lights',land='star')
     put('switch','pipe','0',-29.06,14.5,WEST,wall=True);job('power','0',-29.7,14.5,EAST,'Pipe Row lights',land='pipe')
 
 def people():
     G=lambda x,z,a,k,s:groups.append(['0',x,z,a,k,s])
-    walks.append(dict(level='0',path=[[.9,1.5],[.9,13.0]],closed=False,n=10,seed=5))
+    walks.append(dict(level='0',path=[[1.85,1.5],[1.85,12.6]],closed=False,n=5,seed=5))
     walks.append(dict(level='0',path=[[-17.4,20.2],[-17.4,37.0]],closed=False,n=9,seed=8))
     G(-17.35,8.6,SOUTH,{'type':'queue','n':4},3);G(-33.0,6.5,SOUTH,{'type':'queue','n':3},4);G(-28.15,6.5,SOUTH,{'type':'queue','n':4},6);G(-23.35,6.5,SOUTH,{'type':'queue','n':2},9)
     G(-8.9,5.4,EAST,'family',7);G(-25.7,19.6,0,'family',12)
-    G(7.5,3.4,EAST,{'type':'queue','n':3},14);G(6.0,10.3,0,'pair',15)
+    G(7.5,3.4,EAST,{'type':'queue','n':3},14);G(14.0,12.4,EAST,'family',15);G(20.9,8.9,WEST,'pair',16)
     G(-22.4,23.2,SOUTH,{'type':'watching','n':5,'r':2.6},17)
     G(-19.0,40.0,0,'friends',19)
     crowds.append(dict(level='0',seed=21,spots=[dict(x=4.5,z=.95,ang=NORTH,pose='sit'),dict(x=6.3,z=.95,ang=NORTH,pose='sit',age='child')]))
@@ -181,12 +190,26 @@ def signage():
     # Coming in: the spring ahead, tills left, the pickup counter right. Going out: the door ahead.
     hang('star',-9.4,14.0,EAST,[('Tills',LEFT,'cart'),('Pipe Row',AHEAD,None)],drop=2.0)
     hang('star',-13.0,9.0,WEST,[('Way out',AHEAD,'exit')],y=3.2,drop=1.2)
-    hang('star',9.2,10.6,WEST,[('Guest care',RIGHT,'firstaid'),('Lockers',AHEAD,None)],y=2.8,drop=.8)
+    hang('star',10.4,9.6,WEST,[('Guest care',RIGHT,'firstaid'),('Lockers',AHEAD,None)],y=2.8,drop=.8)
     hang('pipe',-20.8,30.2,NORTH,[('Post Office',AHEAD,'cart'),('Way out',AHEAD,'exit')],drop=2.0)
     hang('tide',-20.0,39.8,SOUTH,[('Reed baths',AHEAD,'wc'),('Agate Lagoon',LEFT,None)],drop=2.0)
-    sign('shop','star',8.25,2.75,3.7,WEST,'Collect your order',w=3.4)
     sign('door','tide',-6.3,1.6,11.86,NORTH,'Crew only')
     for i,x in enumerate((-33.72,-31.32,-28.92,-26.52,-24.12,-21.72)):sign('floor','star',x,0,9.7,0,str(i+1))
+
+def lagoon():
+    """Outside of the paint shop, where people choose between the scary show and the quiet way round: half painted, still wet."""
+    put('stepladder','','0',-27.2,52.75,NORTH);put('mopset','','0',-26.35,52.55,NORTH)
+    job('fix','0',-28.6,53.2,SOUTH,'Finish the mural: match the blue, no drips on the floor')
+
+def creatures():
+    """The figures of the Sluice and the Lagoon: a row along the goo tank, three inside the paint shop, three on the reed wall."""
+    for slug,land,x,z,a,s in (('geyser','pipe',-35.55,23,EAST,1),('wrack','pipe',-35.55,27.2,EAST,1),('plasmo','pipe',-35.55,31.4,EAST,1),
+        ('isolde_coldfire','tide',-33.6,48.05,EAST,1),('tidebauble','tide',-33.6,49.15,EAST,1),
+        ('countess_driftbell','tide',-24.05,41.05,SOUTH,.941),('drainspout','tide',-22.05,41.05,SOUTH,.958),('brine','tide',-16.05,41.1,SOUTH,.925)):
+        put('plinth',land,'0',x,z,a);put('fig_'+slug,land,'0',x,z,a,.45,s)
+    put('podium','pipe','0',-34.8,20.2,EAST);put('fig_big_gloop','pipe','0',-34.8,20.2,EAST,.4,.913)
+    put('case','tide','0',-33.7,50.35,EAST)
+    for slug,y,s in (('polyp',1.05,.336),('lagoon',1.55,.323),('puddle',.55,.35)):put('fig_'+slug,'tide','0',-33.7,50.35,EAST,y,s)
 
 def outside():
     """The road front, the open fire lane and the paved way from the pay doors to the cars."""
@@ -194,7 +217,11 @@ def outside():
     # Glass from the ground to the band over it, toys standing in the windows, and one pair of pay doors.
     for b in ([-35.5,.05,16,.6],[-15,.05,8.1,.6]):solid('0','screen',b,4.4,'Shopfront')
     solid('0','screen',[6.2,.05,4.3,.24],4.4,'Shopfront');solid('0','screen',[10.6,.05,11.3,.2],4.4,'Shopfront')
-    job('fetch','0',-20.5,-18,SOUTH,'Bring the carts in from the lot, nest them, wipe them')
+    # Pay doors to the cars: crossing on the open lane, then a path through stall G17 with the cart shelter in G18.
+    put('trolleys_out','','0',-20.5,-18.2,0);put('cartrow','','0',-21.1,-17.6,0);put('cartrow','','0',-20.3,-17.6,0);put('bin_out','','0',-20.4,-14.4,EAST,y=-.01)
+    for z in (-12,-19.6):put('lamp_out','','0',-15.2,z,0,y=-.01)
+    for x in (-19.0,-15.5):put('bollard_out','','0',x,-9.6,0)
+    job('fetch','0',-18.4,-18.2,WEST,'Bring the carts in from the lot, nest them, wipe them')
     job('face','0',-26,1.3,SOUTH,'Turn the window toys to the road')
 
 def serve():

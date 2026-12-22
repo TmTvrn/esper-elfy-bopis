@@ -56,10 +56,10 @@ export class Stage{
    const r=this.root=new T.Group();r.name='shift';scene.add(r)
    this.hadParent=cam.parent;if(!cam.parent)scene.add(cam)
    // Way: dark ribbon with bright arrows, so it reads on any floor and without colour.
-   this.ribbon=new T.Mesh(new T.BufferGeometry(),onFloor(INK,{transparent:true,opacity:.66,depthWrite:false}))
+   this.ribbon=new T.Mesh(new T.BufferGeometry(),onFloor('#17c4ae',{transparent:true,opacity:.46,depthWrite:false}))
    const s=new T.Shape();s.moveTo(0,.2);s.lineTo(.17,-.06);s.lineTo(.17,-.2);s.lineTo(0,.04);s.lineTo(-.17,-.2);s.lineTo(-.17,-.06);s.closePath()
    const g=new T.ShapeGeometry(s);g.rotateX(-Math.PI/2) // points north, which is -z on screen
-   this.arrows=new T.InstancedMesh(g,onFloor(MINT,{transparent:true,depthWrite:false}),64)
+   this.arrows=new T.InstancedMesh(g,onFloor(CREAM,{transparent:true,depthWrite:false}),64)
    this.ribbon.renderOrder=2;this.arrows.renderOrder=3;this.ribbon.frustumCulled=this.arrows.frustumCulled=false
    // Marker: a ring where to stand, a pin over the thing, a frame on a shelf face.
    this.ring=new T.Mesh(new T.RingGeometry(.42,.56,40).rotateX(-Math.PI/2),onFloor(GOLD,{transparent:true,depthWrite:false}))
@@ -95,21 +95,29 @@ export class Stage{
    const sign=plate('Litter',.3,.12,{bg:INK,fg:CREAM});sign.position.set(0,.62,.262);g.add(sign)
    g.position.copy(V(b.x,this.world.levels[b.l],b.z));this.root.add(g);return g
  }
+ /** A few words over someone's head. */
+ speak(who,text){
+   if(who.said===text)return;who.said=text;if(who.words){who.remove(who.words);who.words.geometry.dispose();who.words.material.map.dispose();who.words.material.dispose();who.words=null}
+   if(!text)return;const w=who.words=plate(text,Math.min(1.7,.32+text.length*.062),.24,{bg:CREAM,fg:INK});w.position.y=2.12;who.add(w)
+ }
  /** The order board between the packing benches: to pick, on the shelves, and who is here. */
  board(){
    const L=this.world.of('bench'),b=L[0];if(!b)return []
-   const m=L.length>1&&L[1].l===b.l?[(L[0].x+L[1].x)/2,(L[0].z+L[1].z)/2]:[b.x,b.z],nx=b.stand[0]-b.x,nz=b.stand[1]-b.z,k=Math.hypot(nx,nz)||1,g=piece('orderboard')
-   g.panels=[-1.22,0,1.22].map(x=>{const c=document.createElement('canvas');c.width=530;c.height=370;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;const f=new T.Mesh(new T.PlaneGeometry(1.06,.74),new T.MeshBasicMaterial({map:t,toneMapped:false}));f.position.set(x,2.95,.128);g.add(f);return {c,t}})
-   g.scale.setScalar(.92);g.position.copy(V(m[0]-nx/k*.6,this.world.levels[b.l]-.25,m[1]-nz/k*.6));g.rotation.y=Math.atan2(nx,-nz);g.level=b.l;this.root.add(g);return [g]
+   // One over the far edge of each bench, at reading height, so it is in view while the hands are packing.
+   const face=[-1.22,0,1.22].map(()=>{const c=document.createElement('canvas');c.width=530;c.height=370;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return {c,t}})
+   return L.map(b=>{
+     const nx=b.stand[0]-b.x,nz=b.stand[1]-b.z,k=Math.hypot(nx,nz)||1,g=piece('orderboard')
+     face.forEach(({t},i)=>{const f=new T.Mesh(new T.PlaneGeometry(1.06,.74),new T.MeshBasicMaterial({map:t,toneMapped:false}));f.position.set((i-1)*1.22,2.95,.128);g.add(f)})
+     g.panels=face;g.scale.setScalar(.92);g.position.copy(V(b.stand[0]-nx/k*2.75,this.world.levels[b.l]-.52,b.stand[1]-nz/k*2.75));g.rotation.y=Math.atan2(nx,-nz);g.level=b.l;this.root.add(g);return g})
  }
  writeBoard(s){
    if(!this.boards.length)return
    const live=s.orders.filter(o=>!['done','missed','returned'].includes(o.state)).sort((a,b)=>a.due-b.due),due=o=>o.due<Infinity?s.clock(o.due):''
    const cols=[['To pick',MINT,live.filter(o=>!o.bay&&o.state!=='staged').map(o=>[o.guest,due(o)])],['On the shelf',GOLD,live.filter(o=>!o.bay&&o.state==='staged').map(o=>[o.guest,o.code])],['Here now',CORAL,live.filter(o=>o.bay).map(o=>[o.guest,o.counter?'Counter':'Bay '+o.bay.tag])]]
    const text=JSON.stringify(cols);if(text===this.boardText)return;this.boardText=text
-   for(const g of this.boards)g.panels.forEach(({c,t},i)=>{
-     const x=c.getContext('2d'),[head,ink,rows]=cols[i];x.fillStyle='#101a30';x.fillRect(0,0,530,370);x.textBaseline='middle';x.textAlign='left';x.fillStyle=ink;x.font='800 38px system-ui';x.fillText(head,26,42)
-     rows.slice(0,4).forEach(([a,b],j)=>{const y=108+j*68;x.fillStyle=j%2?'#1b2947':'#22335a';x.fillRect(16,y-29,498,58);x.fillStyle=CREAM;x.textAlign='left';x.font='700 34px system-ui';x.fillText(a,32,y,270);x.textAlign='right';x.font='600 31px system-ui';x.fillStyle=ink;x.fillText(b,498,y,190)});t.needsUpdate=true
+   for(const g of this.boards.slice(0,1))g.panels.forEach(({c,t},i)=>{
+     const x=c.getContext('2d'),[head,ink,rows]=cols[i];x.fillStyle='#101a30';x.fillRect(0,0,530,370);x.textBaseline='middle';x.textAlign='left';x.fillStyle=ink;x.font='800 50px system-ui';x.fillText(head,24,46)
+     rows.slice(0,3).forEach(([a,b],j)=>{const y=138+j*88;x.fillStyle=j%2?'#1b2947':'#22335a';x.fillRect(12,y-39,506,78);x.fillStyle=CREAM;x.textAlign='left';x.font='800 48px system-ui';x.fillText(a,28,y,250);x.textAlign='right';x.font='700 44px system-ui';x.fillStyle=ink;x.fillText(b,502,y,225)});t.needsUpdate=true
    })
  }
  /** A guest's own vehicle, cut from the fleet in the guest lot, or a hover pod if the lot is empty. */
@@ -174,12 +182,17 @@ export class Stage{
        face=moving?Math.atan2((gate[0]-at[0])*(out?1:-1),-(gate[1]-at[1])*(out?1:-1)):by?Math.atan2(b.stand[0]-at[0],at[1]-b.stand[1]):Math.atan2(b.nx,-b.nz);step=moving?e*D:0;who.visible=here&&(move?e<1:!out)
      }else{
        const dx=b.car[0]-b.stand[0],dz=b.car[1]-b.stand[1],side=Math.abs(dx)>=Math.abs(dz)?[Math.sign(dx),0]:[0,Math.sign(dz)]
-       const p=this.put('car'+o.no,()=>this.vehicle(o.no)),e=out?Math.max(0,gone-1.3)/3:Math.max(0,1-since/2.6),off=move?18*Math.min(1,e)**2:0
+       const p=this.put('car'+o.no,()=>this.vehicle(o.no)),e=out?Math.max(0,gone-2.6)/3:Math.max(0,1-since/2.6),off=move?18*Math.min(1,e)**2:0
        p.visible=here&&!(out&&e>=1);p.position.copy(V(b.car[0]+side[0]*off,lv[b.l]+.02*Math.sin(t*2+c.hue)*move,b.car[1]+side[1]*off));p.rotation.y=Math.atan2(-side[0],side[1])
        // The guest gets out and waits on the kerb side.
-       gx=b.stand[0]+side[0]*.85-side[1]*1.15;gz=b.stand[1]+side[1]*.85-side[0]*1.15;face=Math.atan2(b.stand[0]-gx,-(b.stand[1]-gz));who.visible=here&&(out?gone<1.3:since>2.4);if(since<3&&!out)who.scale.setScalar(Math.max(.01,ease((since-2.4)/.4)))
+       gx=b.stand[0]+side[0]*.85-side[1]*1.15;gz=b.stand[1]+side[1]*.85-side[0]*1.15;face=Math.atan2(b.stand[0]-gx,-(b.stand[1]-gz));who.visible=here&&(out?gone<2.6:since>2.4);if(since<3&&!out)who.scale.setScalar(Math.max(.01,ease((since-2.4)/.4)))
      }
-     who.pose(out?'carry':'stand');who.walk(step,step?1:0);who.position.copy(V(gx,lv[b.l],gz));who.rotation.y=face
+     // They see you coming, wave, tap a foot when it takes long, and thank you by what was in the bag.
+     const near=Math.hypot(eye.x-gx,eye.z-gz),bag=s.hand?.order===o&&near<8,fed=!step&&!out&&since>70;if(bag&&!who.met)who.met=t
+     const hello=who.met!=null&&t-who.met<2.4,item=s.by.get(o.lines.find(l=>l.got)?.key)?.name||'bag',mood=out?(c.left-c.at<=s.options.late?`My ${item}! Thank you`:`At last. My ${item}`):hello?`Hi! ${o.code}?`:fed&&near<9&&!bag?'Is mine nearly here?':''
+     who.pose(out?'carry':hello?'wave':fed?'look':'stand');this.speak(who,mood)
+     const hop=move&&(out&&gone<1.1?.09*Math.abs(Math.sin(gone*8.6)):hello?.03*Math.abs(Math.sin((t-who.met)*7)):fed?.016*Math.max(0,Math.sin(t*9)):0)
+     who.walk(step,step?1:0);who.position.copy(V(gx,lv[b.l]+(hop||0),gz));who.rotation.y=face;if(who.words)who.words.rotation.y=Math.atan2(eye.x-gx,gz-eye.z)-face
    }
    // What is packed waits on its staging shelf with the guest's name on it.
    for(const o of s.orders)if(o.parts)o.parts.forEach((p,i)=>{
@@ -194,6 +207,11 @@ export class Stage{
      const w=this.put('shopper',()=>person(4)),F=s.shopperFrom,at=[s.target.x+.1,s.target.z-.62],k=Math.min(1,s.race.elapsed/12),won=s.race.shopperWon,b=won?Math.min(1,(s.race.elapsed-12.6)/9):0,e=won&&b>0?1-b:k
      w.pose(won?'carry':'stand');const D2=Math.hypot(at[0]-F[0],at[1]-F[1]),lead=s.race.phase!=='shelf'&&!won;if(lead)w.stop??=e;const f=lead?w.stop:e;w.walk(f*D2,move&&!lead&&f>0&&f<1?1:0)
      w.position.copy(V(F[0]+(at[0]-F[0])*f,lv[D.l],F[1]+(at[1]-F[1])*f));w.rotation.y=f>=1?Math.PI:Math.atan2((at[0]-F[0])*(b>0?-1:1),-(at[1]-F[1])*(b>0?-1:1));w.visible=s.me.l===D.l&&b<1
+   }
+   // The queue at a till that waits for you.
+   for(const k of s.tasks)if(k.state==='open'&&k.type==='chore'&&k.site.word==='scan'&&/till$/i.test(k.site.note||'')){
+     const S=k.site,gone=s.toy?.kind==='belt'?Math.floor(s.toy.got/5):0
+     for(let i=gone;i<4;i++){const p=this.put('queue'+i,()=>person(i*3+2,i%2?'carry':'stand')),j=i-gone;p.position.copy(V(S.x-S.nx*1.35-S.nz*.85*j,lv[S.l],S.z-S.nz*1.35+S.nx*.85*j));p.rotation.y=j?Math.atan2(S.nz,S.nx):Math.atan2(S.nx,-S.nz);p.visible=s.me.l===S.l}
    }
    // After closing one cleaner keeps a small pool of light.
    if(s.cleaning){const d=s.cleaning,p=this.put('cleaner',()=>person(3,'mop','cleaner'));p.position.copy(V(d.stand[0],lv[d.l],d.stand[1]));p.rotation.y=.4+.25*Math.sin(t*.5)*move;p.visible=s.me.l===d.l}
@@ -231,9 +249,9 @@ export class Stage{
    if(key){
      const u=!a.label&&!a.race&&this.goods.next(key),y0=this.world.levels[a.l],z=this.unit.size;this.rim.visible=false
      if(u)this.unit.position.copy(V(u.x,u.y,u.z));else this.unit.position.copy(V(a.x+a.nx*.07,a.race?y0+1.03:y0+a.y-z.y/2,a.z+a.nz*.07+(a.race?.1:0)))
-     this.unit.rotation.y=a.loose?-eye.yaw:Math.atan2(a.nx,-a.nz);this.edge.opacity=.86+.14*Math.sin(t*3.2)*move
+     this.unit.rotation.y=a.loose?-eye.yaw:u?.turn??Math.atan2(a.nx,-a.nz);this.edge.opacity=.86+.14*Math.sin(t*3.2)*move
      this.glow.position.copy(this.unit.position);this.glow.position.y+=z.y/2;this.glow.quaternion.copy(this.cam.quaternion);this.glow.scale.setScalar(Math.max(z.x,z.y)*2.1+.2);this.glow.material.opacity=.42+.1*Math.sin(t*3.2)*move
-     this.near=this.cam.position.distanceTo(this.glow.position);this.mid=this.glow.position.clone()
+     this.near=this.cam.position.distanceTo(this.glow.position);this.mid=this.glow.position.clone();this.glow.material.depthTest=this.near>3 // up close the light shows even past a rail
      this.pin.position.copy(this.unit.position);this.pin.position.y+=z.y+.34+.04*Math.sin(t*3)*move
    }
    if(this.pulse){const f=(t-this.pulse.t)/(move?.45:.7),b=this.beam;b.visible=f<1;if(f<1){b.position.copy(this.pulse.at);b.quaternion.copy(this.cam.quaternion);b.scale.setScalar(move?.08+.3*ease(f):.24);b.material.opacity=1-f}else this.pulse=null}
@@ -289,7 +307,7 @@ export class Stage{
    if(!pack){if(this.packing){for(const m of [...G.children])drop(m);this.packing=null}return}
    const b=s.closest('bench'),nx=b.stand[0]-b.x,nz=b.stand[1]-b.z,k=Math.hypot(nx,nz)||1,f=(s.t-B.from)/(B.until-B.from)
    if(this.packing!==pack.no){
-     this.packing=pack.no;G.position.copy(V(b.x-nx/k*.3,this.world.levels[b.l]+(b.top||.97),b.z-nz/k*.3));G.rotation.y=Math.atan2(nx,-nz)
+     this.packing=pack.no;G.position.copy(V(b.x,this.world.levels[b.l]+(b.top||.97),b.z));G.rotation.y=Math.atan2(nx,-nz)
      const open=piece('carton_open'),temp=pack.lines.map(l=>s.by.get(l.key).temp).find(x=>x!=='ambient')||'ambient',shut=this.parcel(temp,pack),items=pack.lines.filter(l=>l.got).slice(0,3).map((l,i)=>{const q=this.goods.copy(l.key);q.scale.setScalar(Math.min(1,.2/Math.max(...q.size)));q.position.set(-.48+i*.02,0,.02);q.i=i;return q})
      shut.label=shut.children.at(-1);G.add(open,shut,...items);G.kit={open,shut,items};wireLight(G)
    }

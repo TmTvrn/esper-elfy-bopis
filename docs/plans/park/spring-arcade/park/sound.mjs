@@ -128,12 +128,28 @@ const SHOTS={
  order:[.9,k=>{k.bell(0,740,.22,.45,0,[1,2.41]);k.bell(.17,988,.2,.6,0,[1,2.41])}],
  late:[1,k=>{for(let i=0;i<4;i++)k.tone({t:i*.21,f:i%2?587:740,type:'triangle',hold:.07,d:.08,g:.24})}],
  done:[1.3,k=>{[1,1.26,1.68,2.12].forEach((r,i)=>k.bell(i*.085,466*r,.16,.8,(i-1.5)*.3,[1,2.01]));k.noise({t:.3,type:'highpass',f:6000,a:.05,d:.5,g:.06})}],
+ // the little things that answer a touch (park/touch.mjs): short, low and soft
+ tap_thud:[.5,k=>{k.tone({f:150,f2:70,d:.16,g:.3});k.noise({t:.01,type:'lowpass',f:500,d:.1,g:.25});k.noise({f:2600,q:2,a:.01,d:.07,g:.05})}],
+ tap_pour:[3,k=>{k.noise({f:1500,q:1.1,a:.15,hold:2.4,d:.3,g:.16});k.noise({type:'lowpass',f:520,a:.2,hold:2.3,d:.35,g:.14});for(let t=.2;t<2.6;t+=k.r(.07,.16))k.tone({t,f:k.r(420,820),f2:k.r(900,1400),d:.05,g:.05,pan:k.r(-.2,.2)})}],
+ tap_foam:[3,k=>{k.noise({type:'lowpass',f:1800,a:.2,hold:2,d:.4,g:.1});for(let t=.1;t<2.6;t+=k.r(.04,.1))k.tone({t,f:k.r(500,1100),f2:k.r(1200,1800),d:.035,g:.06,pan:k.r(-.3,.3)})}],
+ tap_slide:[1.3,k=>{k.noise({f:700,f2:1100,q:2,a:.15,hold:.5,d:.2,g:.2});k.tone({t:.95,f:220,f2:120,d:.12,g:.2});k.bell(.97,520,.08,.25,0,[1,2.32])}],
+ tap_chime:[1.8,k=>[523,440,494,330].forEach((f,i)=>k.bell(i*.3,f,.16,.8,0,[1,2.01,3.9]))],
+ tap_stroke:[1,k=>k.bell(0,294,.24,.9,0,[1,2.01,3.02])],
+ tap_paper:[.4,k=>{k.noise({type:'highpass',f:2400,a:.03,d:.16,g:.09});k.noise({t:.12,f:1400,q:1,d:.1,g:.1})}],
+ tap_rustle:[1.6,k=>{for(let i=0;i<26;i++)k.noise({t:i*.035+k.r(0,.02),type:'highpass',f:k.r(2200,4600),a:.004,d:.035,g:.09*Math.sin(Math.PI*(i+1)/28),pan:k.r(-.4,.4)});k.tone({t:.95,f:520,f2:760,a:.03,d:.14,g:.12,lp:1600})}],
+ tap_hop:[.7,k=>{k.tone({f:260,f2:520,a:.02,d:.16,g:.2,type:'triangle',lp:1400});k.tone({t:.3,f:390,f2:660,a:.02,d:.2,g:.18,type:'triangle',lp:1400})}],
+ tap_sit:[.5,k=>{k.noise({type:'lowpass',f:420,a:.03,d:.18,g:.3});k.tone({t:.05,f:190,f2:160,type:'triangle',a:.05,d:.18,g:.07,lp:700})}],
+ tap_capsule:[2.6,k=>{for(let i=0;i<6;i++)k.noise({t:i*.14+i*i*.006,f:k.r(900,1400),q:6,d:.04,g:.25*(1-i/9)});k.tone({t:1.55,f:300,f2:900,d:.09,g:.25});[660,880,1100].forEach((f,i)=>k.bell(1.8+i*.11,f,.09,.5,0,[1,2.01]))}],
+ tap_click:[.2,k=>{k.noise({f:1700,q:5,a:.002,d:.03,g:.3});k.noise({t:.07,f:1100,q:5,a:.002,d:.04,g:.2})}],
  bin:[.55,k=>{k.noise({f:800,q:1.5,d:.14,g:.45});k.bell(.02,310,.16,.35,0,[1,2.32,3.9]);k.noise({t:.2,type:'lowpass',f:300,d:.12,g:.3})}],
  mop:[1.2,k=>{for(const [t,a,b] of [[0,500,1800],[.52,1900,600]]){k.noise({t,f:a,f2:b,q:1.3,a:.2,d:.3,g:.4});k.noise({t:t+.05,type:'highpass',f:4000,a:.2,d:.25,g:.07})}}],
  wind:[1.65,k=>{let t=0;for(let i=0;i<16;i++){k.noise({t,f:1500+i*60,q:8,a:.002,d:.025,g:.35});t+=.11-i*.0042}k.tone({t,f:300,f2:900,type:'triangle',a:.02,d:.25,g:.12,lp:2000})}],
  // the evening show: a deep thump, a rush of air and a long crackle
  burst:[2.8,k=>{k.tone({f:86,f2:38,d:.5,g:.7});k.noise({type:'lowpass',f:420,f2:120,d:.6,g:.8});k.noise({t:.02,type:'highpass',f:2600,d:.12,g:.12});for(let i=0;i<34;i++)k.noise({t:.35+i*.055+k.r(0,.04),type:'highpass',f:k.r(2600,5200),a:.001,d:.02,g:.16*(1-i/36),pan:k.r(-.8,.8)})}],
  shell:[1.3,k=>{k.noise({f:500,f2:1500,q:4,a:.12,hold:.5,d:.6,g:.2});k.tone({f:900,f2:1700,a:.15,hold:.4,d:.6,g:.035})}],
+ // the hourly turn of the tide: the spring draws breath and surges, then five soft bells as the light reaches you
+ tide:[7,k=>{k.noise({type:'lowpass',f:160,f2:900,a:2.8,hold:.6,d:3.2,g:.75});k.noise({type:'bandpass',f:500,f2:1800,q:.8,a:3,hold:.4,d:3,g:.3});k.tone({f:55,f2:82,a:2.4,hold:.8,d:3,g:.4});for(let i=0;i<26;i++)k.tone({t:2.6+i*.12+k.r(0,.08),f:k.r(500,1100),f2:k.r(1200,2300),d:k.r(.04,.09),g:.07*(1-i/30),pan:k.r(-.6,.6)})}],
+ turned:[4.4,k=>{[1,1.125,1.5,1.875,2.25].forEach((r,i)=>k.bell(i*.19,523*r,.15,2.6,(i-2)*.3,[1,2.01]));k.noise({type:'highpass',f:3200,a:.7,hold:.3,d:1.6,g:.08})}],
  // sounds that belong to a place
  spring:[5,k=>{k.bed(4,{type:'bandpass',f:1300,q:.8,g:.14,swell:.25,wave:7});k.bed(4,{f:380,g:.16,brown:true});k.every(4,.05,.22,t=>k.tone({t,f:k.r(380,900),f2:k.r(900,1900),d:k.r(.03,.09),g:k.r(.03,.11)}))},true],
  train:[5,k=>{k.bed(4,{f:210,g:.55,brown:true});k.bed(4,{type:'bandpass',f:520,q:2,g:.1,swell:.5,wave:9});k.hum(4,92,.09);k.hum(4,138.5,.05);k.hum(4,277,.015)},true],
@@ -147,7 +163,7 @@ const SHOTS={
 // footsteps by floor
 const STEPS={stone:[900,2,.05,.5,2600],wood:[420,5,.07,.6,0],metal:[1500,9,.11,.4,2900],gravel:[2300,.9,.09,.45,900],soft:[300,.8,.06,.5,0],rubber:[520,1.5,.05,.55,0],wet:[1100,1.4,.13,.5,4200]}
 for(const [m,[f,q,d,g,ring]] of Object.entries(STEPS))SHOTS['step_'+m]=[.3,k=>{k.noise({f,q,a:.004,d,g});k.tone({f:110,f2:70,d:.06,g:.22});if(ring)m==='metal'?k.bell(.005,ring*.4,.05,.14,0,[1,2.7]):k.noise({t:.03,type:'highpass',f:ring,a:.01,d:d*.9,g:g*.25})}]
-export const CUES=['scan','wrong','picked','tote','bell','order','late','done','bin','mop','wind','shell','burst']
+export const CUES=['scan','wrong','picked','tote','bell','order','late','done','bin','mop','wind','shell','burst','tide','turned','tap_thud','tap_pour','tap_foam','tap_slide','tap_chime','tap_stroke','tap_paper','tap_rustle','tap_hop','tap_sit','tap_capsule','tap_click']
 export const BED_NAMES=Object.keys(BEDS).filter(n=>n!=='murmur')
 const FLOOR_OF={tide:'stone',star:'stone',pipe:'metal',dig:'gravel',yard:'metal',market:'stone',clock:'wood',collect:'stone',midway:'wood',paper:'wood',cloud:'soft',orchard:'gravel',crew:'rubber',under:'rubber',out:'gravel',quiet:'soft',stage:'soft'}
 // which sound each room has; rooms not listed take their plan colour (CREW, WORK ...), else the street around them
@@ -201,7 +217,7 @@ export function bedBuffers(name){
 export function shotBuffer(name){
  let p=cache.get(name)
  if(!p){const [dur,recipe,looped]=SHOTS[name]
-   p=(looped?loop(4,recipe,hash(name),true):render(dur,recipe,hash(name),1)).then(b=>level(b,looped?-22:name.startsWith('step')?-30:-18,.5))
+   p=(looped?loop(4,recipe,hash(name),true):render(dur,recipe,hash(name),1)).then(b=>level(b,looped?-22:name.startsWith('step')?-30:name.startsWith('tap_')?-24:-18,.5))
    cache.set(name,p)}
  return p
 }

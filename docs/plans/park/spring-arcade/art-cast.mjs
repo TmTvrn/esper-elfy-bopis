@@ -1142,7 +1142,7 @@ function grinLight(child,turn,colour,fill){
 }
 
 function grinCounter(){
- const cx=-37.425,wall=60.4,group=ctx.groups.detailsG,stage=new T.Group()
+ const cx=ctx.P.streets?-25.25:-37.425,wall=60.4,group=ctx.groups.detailsG,stage=new T.Group()
  stage.position.copy(V(cx,G,wall))
  stage.rotation.y=PI // Right and forward from the guest's point of view.
  group.add(stage)

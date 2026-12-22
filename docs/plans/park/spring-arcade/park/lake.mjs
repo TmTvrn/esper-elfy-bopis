@@ -226,4 +226,25 @@ function headland(){
  for(const [n,x,z,a,s] of [['crag_xl_a',98,-60,WEST+.12,1],['crag_l_b',94.5,-71.5,WEST-.35,1],['crag_l_a',99.5,-49.5,WEST+.3,.9],['crag_l_a',101.4,-60,EAST,1.05],['crag_m_b',99,-72.5,EAST-.3,1.2],['arch_rock',91.3,-47.4,WEST+.15,1.15]])place(n,'out',x,-.4,z,a,s)
  fall({level:'0',group:'Site',from:[95.2,15.5,-58.2],to:[91.4,.05,-58.6],w:3.2,tone:'river',bow:.4});fall({level:'0',group:'Site',from:[92.6,9.4,-70.2],to:[89.6,.05,-69.2],w:1.7,tone:'river',bow:.4})
 }
-export function lake(){tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}
+// ---------- the floor of the ferry landing ----------
+function landing(){
+ hero('Ferry landing floor','Site',b=>{
+  const X0=18.2,X1=38,Z0=-40,Z1=-26.9,Y=.05,off=(x,z)=>{const t=Math.min(1,Math.max(0,((x-10)*11-(z+34)*6)/157));return Math.hypot(x-10-11*t,z+34+6*t)}
+  const flat=(p,q,r,s,c)=>{b.tri(p,q,r,{c});b.tri(p,r,s,{c})}
+  flat([X0,Y-.03,Z0],[X1,Y-.03,Z0],[X1,Y-.03,Z1],[X0,Y-.03,Z1],'#8d6072')
+  // Flags in a running bond, larger toward the water, worn pale where people walk from the gate to the promenade.
+  const h=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)},cx=28.6,cz=-33.2,R=2.35
+  let z=Z0;for(let j=0;z<Z1-.1;j++){const d=Math.min(j%3===0?1.35:j%3===1?.95:1.1,Z1-z);let x=X0-(j%2)*.8
+   for(let i=0;x<X1-.05;i++){const w=1.35+.75*h(i,j),a=Math.max(X0,x)+.025,c=Math.min(X1,x+w)-.025;x+=w;if(c-a<.12)continue
+    const mx=(a+c)/2,mz=z+d/2;if(mx<21.6&&off(mx,mz)<1.75)continue;if(Math.hypot(mx-cx,mz-cz)<R+.35)continue
+    const worn=Math.exp(-(off(mx,mz)**2)/10),k=mix(['#e0a184','#c98a83','#eebd98','#b98699'][Math.floor(h(i+9,j)*4)],'#ffe9cf',.14*h(j,i)+.42*worn)
+    flat([a,Y,z+.025],[c,Y,z+.025],[c,Y,z+d-.025],[a,Y,z+d-.025],k)}z+=d}
+  // A compass of coloured stone in the middle: gold points to the four berths, teal between them.
+  for(let i=0;i<24;i++){const a=i*tau/24,c=(i+1)*tau/24;for(const [r0,r1,q] of [[0,R*.98,'#4b3a76'],[R*.98,R*1.1,'#e8ae48'],[R*1.1,R+.62,i%2?'#cf8f84':'#e9b591']])flat([cx+cos(a)*r0,Y,cz+sin(a)*r0],[cx+cos(a)*r1,Y,cz+sin(a)*r1],[cx+cos(c)*r1,Y,cz+sin(c)*r1],[cx+cos(c)*r0,Y,cz+sin(c)*r0],q)}
+  for(let i=0;i<8;i++){const a=i*tau/8+PI/2,r=i%2?R*.62:R*.94,w=.32,p=[cx+cos(a)*r,Y+.012,cz+sin(a)*r];for(const s of [-1,1]){const q=[cx+cos(a+s*PI/8)*w*1.5,Y+.012,cz+sin(a+s*PI/8)*w*1.5],o=[cx,Y+.012,cz];s<0?b.tri(o,q,p,{c:i%2?'#1f8f96':'#f1bf5c'}):b.tri(o,p,q,{c:i%2?'#46c4bd':'#ffe2a0'})}}
+  // Edge stones, open where the paths leave.
+  const edge=(x0,z0,x1,z1)=>{const l=Math.hypot(x1-x0,z1-z0),n=Math.round(l/.95),ry=Math.atan2(x1-x0,-(z1-z0));for(let i=0;i<n;i++){const t=(i+.5)/n;b.box(.26,.22,l/n*.94,x0+(x1-x0)*t,.05,z0+(z1-z0)*t,{c:i%2?'#6a5490':'#856cab',ry,bevel:.035})}}
+  edge(X0-.13,-36.4,X0-.13,Z1);edge(X0,Z1+.13,X1,Z1+.13);edge(X1+.13,Z0,X1+.13,-32.4);edge(X1+.13,-29,X1+.13,Z1)
+ },true)
+}
+export function lake(){landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}

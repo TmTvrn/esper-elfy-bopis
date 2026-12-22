@@ -18,15 +18,21 @@ export function wasteYard({level='0',x=-70,z=85,y=0}){
    for(const s of[0,1])b.box(W+.8,.12,D/2+.5,W/2,H+.24+(s?.02:.02),D*(s?.74:.26),{c:s?GREEN2:NAVY,rx:s?.07:-.07})
    b.box(W+.8,.14,.12,W/2,H+.05,-.1,{c:ORANGE});b.box(W-.6,.04,.16,W/2,H-.02,1.2,{c:'#fff0c8',glow:true});b.box(W-.6,.04,.16,W/2,H-.02,4,{c:'#fff0c8',glow:true})
    for(const u of[.15,4.6,8.7,12.7])b.box(.22,H,.22,u,H/2,.2,{c:NAVY,bevel:.03})
-   // ---- compactor: a long ribbed body, a ram house and a feed mouth with a drop bar
-   b.at(4,0,1.95,0,()=>{
-     b.box(5.2,2.2,2.7,-1.1,1.35,0,{c:['#7a3f22','#c4633f'],bevel:.12});b.box(5.4,.24,2.9,-1.1,.2,0,{c:INK})
-     for(let i=0;i<6;i++)b.box(.16,2.3,2.84,-3.4+i*.92,1.35,0,{c:'#8c3f30',bevel:.03})
-     b.box(2.2,2.7,2.5,2.6,1.4,0,{c:[NAVY,BLUE],bevel:.14});b.box(1.5,1.1,.1,2.6,1.55,-1.28,{c:INK});b.box(1.3,.9,.06,2.6,1.55,-1.32,{c:['#0c0914','#3a2a1c']})
-     b.box(1.8,.1,.5,2.6,.92,-1.45,{c:POP,bevel:.03});for(let i=0;i<5;i++)b.box(.16,.02,.5,1.95+i*.32,.98,-1.45,{c:INK})
-     b.cyl(.14,1.7,.9,2.72,.5,{c:STEEL,rz:PI/2,n:8});b.cyl(.22,.4,1.7,2.72,.5,{c:ORANGE,rz:PI/2,n:8})
-     b.box(.5,.7,.16,3.35,1.6,-1.34,{c:PALE,bevel:.03});b.ball(.06,3.25,1.75,-1.45,{c:GO,glow:true,detail:0});b.ball(.06,3.45,1.75,-1.45,{c:'#ff6a5c',glow:true,detail:0})
-     b.cyl(.1,.2,3.3,2.86,-.6,{c:INK,n:8});b.ball(.13,3.3,3.04,-.6,{c:POP,glow:true,detail:0})
+   // ---- compactor: a fat round-backed eater of cardboard. Its feed mouth has teeth, its work lamps are its eyes.
+   b.at(4,0,2.05,0,()=>{
+     const RED='#c4633f',DRK='#7a3f22';for(let i=0;i<6;i++){const u=-3.2+i*.86,g=i%2;b.cyl(1.22+g*.09,g?.34:.6,u,1.42,0,{c:g?[DRK,'#a8502f']:[RED,'#ee8a55'],rz:PI/2,n:14})}
+     b.lathe([[1.22,0],[1.05,.3],[.6,.52],[.001,.6]],-3.55,1.42,0,{c:[DRK,RED],n:14,rz:PI/2});b.chamfer(5.6,.32,2.2,-1.0,.2,0,{c:INK,r:.06});for(const u of[-3,-1.2,.6])b.chamfer(.5,.5,2.3,u,.42,0,{c:[INK,NAVY],r:.05})
+     for(let i=0;i<9;i++)b.box(.3,.09,.03,-3.3+i*.5,.28,-1.13,{c:i%2?POP:INK})
+     // the round end is what the yard sees: a wheel of three arrows chasing each other
+     b.at(-4.05,1.42,0,-PI/2,()=>{b.cyl(.86,.1,0,0,0,{c:INK,rx:PI/2,n:18});b.ring(.86,.06,0,0,-.03,{c:POP,n:20});for(let k=0;k<3;k++){const a=k*PI*2/3,c=['#86c95d','#7ef3ff','#ff9a52'][k],q=(r,t)=>[r*Math.sin(a+t),r*Math.cos(a+t)];b.slab([q(.38,0),q(.66,0),q(.68,.5),q(.66,1.0),q(.8,1.0),q(.52,1.55),q(.24,1.0),q(.38,1.0),q(.4,.5)],.05,0,0,-.07,{c,glow:true})}})
+     // head
+     b.chamfer(2.3,2.5,2.4,2.5,1.4,0,{c:[NAVY,'#4c7ea0'],r:.28});b.chamfer(1.86,1.16,.16,2.5,1.38,-1.2,{c:ORANGE,r:.1});b.chamfer(1.62,.92,.18,2.5,1.38,-1.22,{c:'#120d1a',r:.08})
+     for(let i=0;i<5;i++){const u=1.86+i*.32;b.tri([u-.15,1.84,-1.33],[u,1.54,-1.33],[u+.15,1.84,-1.33],{c:'#fff4da'});b.tri([u+.15,1.84,-1.33],[u,1.54,-1.33],[u-.15,1.84,-1.33],{c:'#fff4da'})}
+     for(let i=0;i<4;i++){const u=2.02+i*.32;b.tri([u-.15,.92,-1.33],[u+.15,.92,-1.33],[u,1.2,-1.33],{c:'#fff4da'});b.tri([u+.15,.92,-1.33],[u-.15,.92,-1.33],[u,1.2,-1.33],{c:'#fff4da'})}
+     b.chamfer(1.9,.1,.62,2.5,.86,-1.5,{c:POP,r:.03});for(const [u,r,q] of[[2.1,.1,.3],[2.62,.14,-.2],[2.95,.08,.5]])b.box(.42,.32,.36,u,.95+r,-1.45,{c:['#a87c4e','#c79a66'],ry:q,rz:q*.4})
+     for(const s of[-1,1]){b.cyl(.3,.34,2.5+s*.55,2.72,-.95,{c:[INK,NAVY],rx:PI/2,n:12});b.ring(.3,.05,2.5+s*.55,2.72,-1.13,{c:ORANGE,n:14});b.ball(.22,2.5+s*.55,2.72,-1.08,{c:'#ffe9a8',glow:true,detail:1});b.ball(.09,2.5+s*.5,2.68,-1.29,{c:INK,detail:0});b.box(.62,.1,.3,2.5+s*.55,3.02,-1.02,{c:RED,rz:s*-.22})}
+     b.cyl(.13,.75,3.3,2.95,.5,{c:STEEL2,n:8});b.lathe([[.13,0],[.24,.2]],3.3,3.3,.5,{c:ORANGE,n:8})
+     b.chamfer(.44,.62,.14,3.42,1.55,-1.24,{c:PALE,r:.04});b.ball(.07,3.34,1.7,-1.33,{c:GO,glow:true,detail:0});b.ball(.07,3.52,1.7,-1.33,{c:'#ff6a5c',glow:true,detail:0});b.box(.06,.26,.06,3.42,1.44,-1.36,{c:POP,rx:-.5})
    })
    // ---- baler with a bale half out, and strapped bales beside it
    b.at(10.6,0,2,0,()=>{
@@ -37,10 +43,15 @@ export function wasteYard({level='0',x=-70,z=85,y=0}){
    })
    for(const [u,v,h] of[[12.1,1.2,0],[12.1,1.2,.82],[12.1,2.2,0]]){b.box(1.1,.78,.85,u,.46+h,v,{c:['#a87c4e','#c79a66'],bevel:.03});for(const q of[-.3,.3])b.box(.05,.82,.89,u+q,.46+h,v,{c:INK})}
    // ---- six sorting chutes on the back wall
+   // each stream comes down its own fat pipe and has its own colour, picture and bin shape
+   const mark=[b=>{b.box(.26,.2,.04,0,0,0,{c:'#fff4da'});b.box(.05,.2,.05,0,0,0,{c:INK})},b=>{for(const k of[-1,0,1])b.bar([[-.14,k*.08,0],[-.04,k*.08+.04,0],[.05,k*.08-.04,0],[.14,k*.08,0]],.018,{c:'#0f2a34',n:5})},b=>{b.ball(.11,0,-.02,0,{c:'#fff4da',detail:1,s:[1,1,.4]});b.box(.03,.12,.04,.03,.12,0,{c:INK,rz:-.4})},b=>b.lathe([[.08,-.15],[.09,.02],[.035,.08],[.035,.16]],0,0,0,{c:'#eafffb',n:8,s:[1,1,.4]}),b=>b.lathe([[.001,.17],[.09,-.02],[.06,-.1],[.001,-.13]],0,0,0,{c:'#26450f',n:8,s:[1,1,.4]}),b=>{b.ball(.1,0,0,0,{c:'#fff4da',detail:1,s:[1,1,.4]});for(const k of[-1,1])b.ball(.05,k*.09,.09,0,{c:'#fff4da',detail:0,s:[1,1,.5]});b.box(.02,.2,.09,.01,0,0,{c:INK,rz:.5})}]
    STREAMS.forEach(([,c],i)=>b.at(8.15+i*.78,0,D-.75,0,()=>{
-     b.box(.7,1.05,.62,0,.55,0,{c:[mix(c,INK,.45),c],bevel:.06});b.box(.74,.1,.7,0,1.1,0,{c:INK});b.cyl(.21,.06,0,1.17,0,{c:mix(c,'#ffffff',.3),n:10});b.cyl(.16,.07,0,1.18,0,{c:INK,n:10})
-     b.box(.5,.32,.03,0,1.75,.2,{c:PALE,bevel:.01});b.box(.42,.24,.02,0,1.75,.17,{c})
+     const L=mix(c,'#ffffff',.22),Q=mix(c,INK,.45);b.lathe([[.27,0],[.35,.12],[.36,.86],[.3,1.02]],0,.02,0,{c:[Q,c],n:i%2?6:12,s:[1,1,.94]});b.cyl(.36,.07,0,1.02,0,{c:INK,n:i%2?6:12});b.lathe([[.32,0],[.22,.13],[.2,.13]],0,1.05,0,{c:L,n:12});b.cyl(.2,.03,0,1.165,0,{c:'#120d1a',n:12})
+     b.bar([[0,3.3,.3],[0,2.6,.3],[0,2.3,.16]],.17,{c:[Q,c],n:9});b.ring(.19,.045,0,2.72,.3,{c:ORANGE,rx:PI/2,n:12});b.ring(.19,.05,0,2.31,.17,{c:L,rx:PI/2-.5,n:12})
+     b.cyl(.31,.06,0,1.72,.24,{c:INK,rx:PI/2,n:16});b.cyl(.27,.09,0,1.72,.24,{c,rx:PI/2,n:16});b.at(0,1.72,.17,0,()=>mark[i](b))
+     b.box(.5,.04,.05,0,.62,-.35,{c:L})
    }))
+   b.box(4.7,.05,.1,10.1,2.12,D-.5,{c:'#fff0c8',glow:true})
    // hose reel and drain, because somebody has to wash the goo off
    b.cyl(.34,.16,5.6,1.5,D-.42,{c:ORANGE,rx:PI/2,n:12});b.cyl(.2,.2,5.6,1.5,D-.44,{c:INK,rx:PI/2,n:10});b.bar([[5.85,1.35,D-.5],[6.1,.6,D-.55],[6.6,.1,D-.8],[7.1,.09,D-1.1]],.035,{c:ORANGE,n:5})
  },'crew',level,x,y,z,0,false)

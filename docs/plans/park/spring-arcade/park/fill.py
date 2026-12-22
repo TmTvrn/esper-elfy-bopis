@@ -10,7 +10,7 @@ rows=lambda f:list(csv.DictReader(open(os.path.join(HERE,f)),delimiter='\t'))
 PROD={r['id']:r for r in rows('fill-products.tsv')}
 FILL=rows('fill-plan.tsv')
 F=lambda n:'/usr/share/fonts/opentype/inter/Inter-%s.otf'%n
-GRID=14; CELL=4096//GRID
+GRID=16; CELL=4096//GRID
 
 # ---------- pack shape per product (names match park/packs.mjs)
 SHAPE={}
@@ -40,7 +40,16 @@ for shape,ids in {
  'capsule':'geode-gazestone geode-quakebelly geode-corona geode-sulkstone',
 }.items():
     for i in ids.split(): SHAPE[i]=shape
+for shape,ids in {'bucket':'melt-cloud melt-vanilla melt-berry','jar':'ring-mint ring-cobalt ring-pearl riot-jelly riot-heart riot-cloud riot-pop',
+ 'carton':'riot-house riot-double','pouch':'riot-fries riot-loaded'}.items():
+    for i in ids.split(): SHAPE[i]=shape
 CARD=('night-','spoon-','riot-','melt-','ring-')
+# Lines that stand on real shelves of their own get a pack of their own kind (shape, w, h, d in mm).
+FOOD={'night-nutricoven-embercup':('tin',100,150,100),'night-wildcell-brightseed':('pouch',130,185,60),'night-moonmilk-night-shakes':('bottle',85,225,85),
+ 'night-icespore-nectar':('bucket',115,150,115),'night-petalfast-kiosk':('jar',115,120,115),'spoon-bluebellion':('jar',90,135,90),
+ 'spoon-bluebellion-sugar':('pouch',130,185,60),'spoon-rootkind':('jar',130,100,130),'spoon-fireroot':('headerbag',130,200,45),
+ 'spoon-citralore':('headerbag',130,200,45),'spoon-sap-soil':('tin',110,150,80),
+ 'sip-blue':('bottle',110,280,110),'sip-pink':('bottle',110,280,110),'sip-lime':('bottle',110,280,110)}
 
 # ---------- hand palettes (ground, ink-accent) and motifs for lines with no usable approved print
 DRAWN={
@@ -139,6 +148,54 @@ def eyes(d,x,y,r,n,ink):
 
 VARIANT={'pond-dewdrop_minnow':4,'fuzzy-theory-plush-and-clip':1,'plushtosh-pillow-wrap':2,'phantom-picnic-pouch':3,'sludge-wink':0,
          'yard-solutions-turning-tree':1}
+# Sibling editions: shelf dressing that keeps one line from filling a whole deck. new key: (base, name, hue turn).
+EDITION={'geode-mosswink':('geode-gazestone','Geode · Mosswink',.34),'geode-tidepurr':('geode-quakebelly','Geode · Tidepurr',.5),
+ 'geode-nightnub':('geode-corona','Geode · Nightnub',.62),'geode-peachfuss':('geode-sulkstone','Geode · Peachfuss',.42),
+ 'riftwick-frost':('riftwick-box','Riftwick Frost',.52),
+ 'phantom-picnic-moonlit':('phantom-picnic-pouch','Picnic Moonlit',.46),'plushtosh-mint':('plushtosh-pillow-wrap','Plushtosh Mint',.4),
+ 'peppermoon-tide':('peppermoon-crescent-light','Peppermoon Tide',.5),
+ 'foamline-surf':('foamline','Foamline Surf',.34),'foamline-grape':('foamline','Foamline Grape',.7),'fuzzy-lime':('fuzzy-theory-plush-and-clip','Fuzzy Lime',.3),
+ 'bather-coral':('pond-drowned_bather_3d','Bather Coral',.55),'minnow-gold':('pond-dewdrop_minnow','Minnow Gold',.6),'calyx-moss':('calyx-dawn','Moss Prism',.25),
+ 'tide-coral':('tide-tide','Tide Coral',.52),'tide-racer-violet':('tide-racer','Racer Violet',.66),'tide-spray-lime':('tide-spray','Spray Lime',.3)}
+# The line-up each of these departments cycles through, block after block, so neighbours always differ.
+LINEUP={
+ 'SD':'geode-gazestone geode-mosswink geode-quakebelly riftwick-box geode-tidepurr geode-corona geode-nightnub geode-sulkstone riftwick-frost geode-peachfuss',
+ 'A3':'phantom-picnic-pouch peppermoon-crescent-light plushtosh-mint snugbug-nook phantom-picnic-moonlit ember-glass-grove plushtosh-pillow-wrap peppermoon-tide',
+ 'S6':'foamline fuzzy-theory-plush-and-clip nibbin-letter-board foamline-grape baby-muscles-grip-rattle fuzzy-lime oddbean-learning-goods-slider-panel foamline-surf bramblepop',
+ 'L6':'pond-drowned_bather_3d calyx-dawn minnow-gold calyx-dusk pond-dewdrop_minnow calyx-moss bather-coral calyx-tide',
+ 'S7':'tide-tide tide-racer tide-spray-lime tide-rings tide-coral tide-triple tide-racer-violet tide-spray'}
+
+# Runs with their own displays: stock only where those leave room. run: (deck mm, from mm, to mm, pack height mm, line-up)
+GOREY='cryptid-department-evidence hazard-berry-charm-set parasite-picnic-pack-comparison rotten-cherry-arcade-mystery-pack parasite-picnic-pack-comparison-blister'
+MENU='melt-cloud ring-mint riot-house riot-cloud melt-berry ring-cobalt riot-fries riot-pop melt-vanilla ring-pearl riot-double riot-jelly riot-loaded riot-heart'
+COLLECT=LINEUP['L6']
+EXTRA={
+ 'L1/W':[(100,2300,4950,250,GOREY),(1350,2300,4950,250,GOREY)],
+ 'L4/W':[(100,100,7900,180,MENU),(500,100,7900,180,MENU)],
+ 'L4/I':[(250,80,1620,170,MENU)],
+ 'L6/I':[(150,100,5900,300,COLLECT),(620,100,5900,300,COLLECT)]}
+def extra():
+    rows=[]
+    for run,decks in EXTRA.items():
+        for di,(deck,a,b,high,line) in enumerate(decks):
+            line=line.split();x=a;i=di*3
+            while True:
+                k=line[i%len(line)];p=info(EDITION[k][0] if k in EDITION else k)
+                w0,h0,d0=(FOOD[k][1:] if k in FOOD else (p['w'],p['h'],p['d']))
+                if (w0,h0,d0)==(500,540,450):w0,h0,d0=240,280,200
+                if (w0,h0)==(260,330):w0,h0,d0=130,165,90        # a menu card's stock is a small box or cup
+                f=min(1,high/h0);w,h,d=int(w0*f),int(h0*f),max(30,int(d0*f));n=3
+                while n and x+n*w+(n-1)*15>b:n-=1
+                if not n:break
+                span=n*w+(n-1)*15
+                rows.append(dict(run=run,deck_mm=deck,x_mm=x+span//2,product_key=k,facings=n,depth=3,w_mm=w,h_mm=h,d_mm=d,kind='dup'))
+                x+=span+40;i+=1
+    return rows
+
+def turned(rgb,by):
+    h,l,s=colorsys.rgb_to_hls(*[v/255 for v in rgb])
+    return tuple(int(v*255) for v in colorsys.hls_to_rgb((h+by)%1,l,s))
+
 def motif(d,kind,cx,cy,s,acc,ground,rng):
     """One bold original toy picture, radius about s."""
     ink=(30,20,52);light=mix(acc,(255,255,255),.45);dark=mix(ground,(0,0,0),.4);w=max(3,int(s*.06))
@@ -245,21 +302,26 @@ def lines_for(name,wide):
     return [' '.join(words[:best]),' '.join(words[best:])]
 
 def front(k,p,shape):
+    base,by=(EDITION[k][0],EDITION[k][2]) if k in EDITION else (k,0)
     seed=zlib.crc32(k.encode());rng=random.Random(seed);rng.key=k
     grins=sorted(q for q in PROD if q.startswith('grins-'));rng.gv=grins.index(k)%6 if k in grins else seed%6
     a=max(.5,min(2.2,p['w']/p['h']))
     H=512;W=int(H*a)
     src=p['src'];path=os.path.join(ROOT,src)
-    use=src.endswith('.webp') and not p['flag'] and k not in DRAWN and os.path.exists(path)
-    if k in MOTIF_FALLBACK and p['flag']:use=False
+    use=src.endswith('.webp') and not p['flag'] and base not in DRAWN and os.path.exists(path)
+    if base in MOTIF_FALLBACK and p['flag']:use=False
     if use:
         art=Image.open(path).convert('RGB')
         aw,ah=art.size
         art=art.crop((int(aw*.09),int(ah*.01),int(aw*.91),int(ah*.99)))   # derivatives smear their outer edge
+        if by:
+            hsv=art.convert('HSV');h,sat,v=hsv.split()
+            art=Image.merge('HSV',(h.point(lambda x:(x+int(by*256))%256),sat,v)).convert('RGB')
         ground,acc=palette_from(art)
     else:
-        g,c,m=DRAWN.get(k) or MOTIF_FALLBACK.get(k) or (DEPT[p['dept']][0],DEPT[p['dept']][2],'blob')
+        g,c,m=DRAWN.get(base) or MOTIF_FALLBACK.get(base) or (DEPT[p['dept']][0],DEPT[p['dept']][2],'blob')
         ground,acc=hexrgb(g),hexrgb(c)
+        if by:ground,acc=turned(ground,by),turned(acc,by)
     # variants sharing one print get their own ground colour
     if k in('wedges','moons'):
         ground=hexrgb({'wedges':'#c2521f','moons':'#3b2f9e'}[k]);acc=(255,220,90)
@@ -279,7 +341,8 @@ def front(k,p,shape):
             q=rng.randint(16,70);x=rng.randint(0,W);y=rng.randint(0,H);d.ellipse((x-q,y-q,x+q,y+q),fill=soft)
     else:
         for x in range(-H,W,96):d.polygon([(x,H),(x+H,0),(x+H+44,0),(x+44,H)],fill=soft)
-    nl=lines_for(p['name'],a>1.25)
+    narrow={'hex':.62,'capsule':.66}.get(shape,1)
+    nl=lines_for(p['name'],a>1.25 and narrow==1)
     band=int(H*(.25 if len(nl)==1 else .34))
     top=int(H*.1)
     ax,ay,aw_,ah_=int(W*.05),top,int(W*.9),H-band-int(H*.045)-top-8
@@ -292,23 +355,23 @@ def front(k,p,shape):
         d.rounded_rectangle((x-7,y-7,x+q.width+6,y+q.height+6),radius=int(min(q.size)*.1)+6,fill=acc)
         im.paste(q,(x,y),mk)
     else:
-        m=(DRAWN.get(k) or MOTIF_FALLBACK.get(k) or (0,0,'blob'))[2]
+        m=(DRAWN.get(base) or MOTIF_FALLBACK.get(base) or (0,0,'blob'))[2]
         r=min(aw_,ah_)*.45
         burst=[(W/2+r*(1.22 if i%2 else .98)*math.cos(i*math.pi/12),ay+ah_/2+r*(1.22 if i%2 else .98)*math.sin(i*math.pi/12)) for i in range(24)]
         d.polygon(burst,fill=mix(ground,(0,0,0),.28))
         motif(d,m,W/2,ay+ah_/2+r*.02,r*.86,acc,ground,rng)
     # maker tab and mark
-    mf=fit_font(d,p['maker'].upper(),F('ExtraBold'),W*.62,34,16)
+    mf=fit_font(d,p['maker'].upper(),F('ExtraBold'),W*.62*narrow,34,16);tx=int(W*(1-narrow)/2)
     tw=d.textlength(p['maker'].upper(),font=mf)
-    d.rounded_rectangle((10,8,56+tw+14,48),radius=20,fill=ink)
-    mark(d,32,28,17,zlib.crc32(p['maker'].encode()),acc if abs(lum(acc)-lum(ink))>50 else ground,ink)
-    d.text((56,29),p['maker'].upper(),font=mf,fill=mix(ground,(0,0,0),.55) if lum(ink)>150 else (255,247,222),anchor='lm')
+    d.rounded_rectangle((tx+10,8,tx+56+tw+14,48),radius=20,fill=ink)
+    mark(d,tx+32,28,17,zlib.crc32(p['maker'].encode()),acc if abs(lum(acc)-lum(ink))>50 else ground,ink)
+    d.text((tx+56,29),p['maker'].upper(),font=mf,fill=mix(ground,(0,0,0),.55) if lum(ink)>150 else (255,247,222),anchor='lm')
     # name, in heavy type
     pad=int(H*.045);y0=H-band-pad
     d.rectangle((0,y0,W,H),fill=ink);d.rectangle((0,y0,W,y0+9),fill=acc)
     lh=(band-12)/len(nl)
     size=min(int(lh*.95),110)
-    fonts=[fit_font(d,t,F('Black'),W-24,size,22) for t in nl]
+    fonts=[fit_font(d,t,F('Black'),int(W*narrow)-24,size,22) for t in nl]
     fs=min(f.size for f in fonts);f=ImageFont.truetype(F('Black'),fs)
     for i,t in enumerate(nl):
         col=mix(ground,(0,0,0),.6) if lum(ink)>150 else (255,247,222)
@@ -316,13 +379,23 @@ def front(k,p,shape):
     return im.resize((CELL,CELL),Image.LANCZOS),ground,acc,use
 
 def main():
+    FILL.extend(extra())
+    order={}
+    for r in FILL:
+        if r['kind']=='dup' and r['run'].split('/')[0] in LINEUP:order.setdefault(r['run'],[]).append(r)
+    for run,rows in order.items():
+        line=LINEUP[run.split('/')[0]].split();decks=sorted({int(r['deck_mm']) for r in rows})
+        for di,deck in enumerate(decks):
+            for i,r in enumerate(sorted((r for r in rows if int(r['deck_mm'])==deck),key=lambda r:int(r['x_mm']))):
+                r['product_key']=line[(i+di*3)%len(line)]
     keys=sorted(set(PROD)|{r['product_key'] for r in FILL})
     assert len(keys)<=GRID*GRID
     atlas=Image.new('RGB',(4096,4096),(40,32,70))
     products={};printed=0
     for cell,k in enumerate(keys):
-        p=info(k)
-        shape=SHAPE.get(k) or ('card' if k.startswith(CARD) else None)
+        p=dict(info(EDITION[k][0]),name=EDITION[k][1]) if k in EDITION else info(k)
+        if k in FOOD:p=dict(p,w=FOOD[k][1],h=FOOD[k][2],d=FOOD[k][3])
+        shape=(FOOD[k][0] if k in FOOD else None) or SHAPE.get(EDITION[k][0] if k in EDITION else k) or ('card' if k.startswith(CARD) else None)
         assert shape,('no shape',k)
         img,ground,acc,used=front(k,p,shape);printed+=used
         x,y=cell%GRID*CELL,cell//GRID*CELL

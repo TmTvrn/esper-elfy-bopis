@@ -481,7 +481,8 @@ export function fit(){
     }
     if(k==='basins')washstand(b,y,l)
     if(k==='locker'){
-       pad(b,y,h,ink)
+       // the bank of sixty stands in two halves, one by the court and one by the Rail door
+       if(tag==='60'&&ctx.P.streets)for(const i of [0,1])pad([x+i*w/2,z,w/2,d],y,h,ink);else pad(b,y,h,ink)
        let rows=tag==='60'?5:tag==='12'?2:2,n=tag==='60'?12:tag==='12'?6:Math.max(1,Math.round(Math.max(w,d)/.52))
        for(let i=0;i<n;i++)for(let j=0;j<rows;j++){
          const c=[a,e,f][(i+j)%3],o=(i+.5)/n

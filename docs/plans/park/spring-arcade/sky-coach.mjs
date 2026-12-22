@@ -216,29 +216,7 @@ export function skyCoach(){
  function viaduct(){
    // Sculptural tapered 9-sided plum stone pier casings cleanly wrapping the structural piers,
    // with riveted dark-plum feet, burnished gold waist collars and flared saddles cradling the beam.
-   for(const x of [-10,10]){
-      const y=railY(x)
-      const pt=(n,h,rx,rz)=>[x+Math.cos(n*.6981317)*rx,h,-22+Math.sin(n*.6981317)*rz]
-      const tiers=[
-        [0,.44,1.88,1.82,1.42,1.38,ink,'#432559'],
-        [.44,.54,1.86,1.78,1.4,1.34,bronze,sun],
-        [.54,3.02,1.78,1.22,1.34,.94,berry,'#6c3f7c'],
-        [3.02,3.38,1.24,1.3,1.0,1.06,bronze,sun],
-        [3.38,y-.92,1.26,1.62,1.02,1.24,berry,'#7d4b8c'],
-        [y-.92,y-.74,1.66,1.72,1.28,1.32,gilt,lit]
-      ]
-      for(const [a,b,rx0,rx1,rz0,rz1,lo,hi] of tiers){
-        for(let i=0;i<9;i++){
-          quad(pt(i,a,rx0,rz0),pt(i+1,a,rx0,rz0),pt(i+1,b,rx1,rz1),pt(i,b,rx1,rz1),lo,hi,hi)
-        }
-      }
-      // Bright gold hex rivets around the flared pier foot & glowing mint accent plates on the saddle capital.
-      for(let i=0;i<9;i++){
-        const a=(i+.5)*.6981317
-        gem(x+Math.cos(a)*1.86,.24,-22+Math.sin(a)*1.41,.1,gilt,lit)
-        if(Math.sin(a)<-.15)gem(x+Math.cos(a)*1.54,y-1.22,-22+Math.sin(a)*1.22,.16,'#0e9f9d','#84ffea')
-      }
-   }
+   // The two piers under the beam are reed columns with a lit crystal, drawn in park/line.mjs.
    // Extend girder, mint collars and warm amber pin lights continuously across the entire viewport width.
    for(let i=0;i<28;i++){
      const x=-32.5+i*2.5

@@ -119,19 +119,15 @@ export function site(){
  for(let i=0;i<42;i++)if(-137+i*2.3>-112&&!(P.streets&&Math.abs(-137+i*2.3+71)<16))plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:2+.7*cos(i),i%2)
  for(const [k,[x,X,z,Z]] of Object.entries(D.site)){
     if(['Basin','Air','Fire'].includes(k))continue // open water, the ferry landing (park/lake.mjs), the grass-paved strip (park/shore.mjs)
+    if(k==='Coral'||k==='Moon')continue // garden terraces, park/rail.mjs
     const y=k==='Bridge'?6:k==='Shelf'?-.12:0
     pad([x,z,X-x,Z-z],y-.24,.23,/Coral|Moon|Dock|Bridge|Walk|Veranda/.test(k)?'#dcad8a':k==='Shelf'?'#967c99':'#4c506c')
-    if(['Moon','Coral'].includes(k)){
-       for(let a=x+1;a<X;a+=4){
-          beam([a,0,z+3],[a,4,z+3],.19,C[3]);put('spire',a,4.1,z+3,3,1.6,3,k==='Coral'?C[7]:C[1])
-       }
-       sign(k,(x+X)/2,3,z,5,1)
-    }
  }
  for(const [k,[x,X,z,Z]] of Object.entries(D.stalls)){
    if(P.streets&&/^(Bay|Hold|Berth)/.test(k))continue // dock.mjs paints its own bays
    pad([x+.1,z+.1,X-x-.2,Z-z-.2],0,.055,k.startsWith('Bay')?'#b98993':'#8b92a4')
-   if(k[0]==='B'||parseInt(k.slice(1))%3===1||['G06','G08','G09'].includes(k))continue
+   if(k[0]==='B'||k[0]==='G'||parseInt(k.slice(1))%3===1)continue // guest pods: park/carpark.mjs
+   if(P.streets&&(k==='G17'||k==='G18'))continue      // the paved way in and the cart shelter
    let a=(x+X)/2,b=(z+Z)/2
    put('stone',a,.73,b,1.25,.75,2.16,C[k.charCodeAt(2)%8]);put('round',a,1.14,b,.87,.59,1.4,'#233856')
  }
@@ -142,6 +138,7 @@ export function site(){
  if(!P.streets)tube(water,.28,'#53efe0',true,true)      // the new stream lies flush in the floor
  // Tangent stations cut through the ridge. The open middle bay frames the return train.
  for(const [k,[x,X,z,Z]] of Object.entries(D.platforms)){
+   if(k==='RAIL')continue
    let y=D.stops[k][2]
    pad([x,z,X-x,Z-z],y-.4,.4,C[3])
    sign(k,(x+X)/2,y+3.1,z+.1,5,1.1)
@@ -156,7 +153,6 @@ export function site(){
  for(let x of [-17,17])for(let j=0;j<4;j++)
     put('stone',x,17.2+j*.6,60,5-j*.6,1.3,4-j*.48,C[1+j%2])
  for(const x of [-10,10]){
-   put('flute',x,1.96,-22,1.77,3.92,1.3,C[1])
    for(let j=0;j<(P.streets?2:5);j++){           // the 9 m fire lane stays open
      const z=-15.8+j*3.85
      put('stone',x*(1-j*.032),1.8,z,1.9,2.6,2.9,C[1+j%2])
@@ -362,7 +358,8 @@ export function structure(){
    }
    if(k==='grove'){
       pad(b,y,.55,'#79567a')
-      for(let j=0;j<4;j++)plant(x+.65+j*(w-1.3)/3,y+.5,z+d/2,1.1+sin(j+x)*.45,j%2)
+      const low=P.streets&&item.l==='B'?.42:1 // under the vault they stay below eye height
+      for(let j=0;j<4;j++)plant(x+.65+j*(w-1.3)/3,y+.5,z+d/2,(1.1+sin(j+x)*.45)*low,j%2)
    }
    if(!item.solid&&k!=='lintel')pad(b,y+.08,.035,k==='refuge'?'#4ee4d4':k==='stage'?'#f59450':f)
  }
@@ -593,7 +590,7 @@ function crewWing(){
  for(let z=8;z<=50;z+=2){box(-50.7,15.5,z,6.2,.14,.2,MIST);if(z%4===0)box(-50.7,15.6,z,6.2,.1,.3,GAG[3])}
  box(-53.2,15.4,29,.28,.2,43,NAVY);box(-48.2,15.4,29,.28,.2,43,NAVY)
  for(let z=9;z<50;z+=5)put('seed',-50.7,15.2,z,.18,.12,.18,SAFE,0,0,0,true)
- for(let i=0;i<7;i++){const z=10+i*6.4,x=-51+1.4*sin(i);put('post',x,12.38,z,1.6,.7,1.6,'#e3d4c2');put('post',x,12.1,z,.2,.2,.2,NAVY);put('dome',x,12.75,z,2.4,.5,2.4,[ORANGE,SAFE,'#4cd6c5'][i%3])}
+ if(!P.streets)for(let i=0;i<7;i++){const z=10+i*6.4,x=-51+1.4*sin(i);put('post',x,12.38,z,1.6,.7,1.6,'#e3d4c2');put('post',x,12.1,z,.2,.2,.2,NAVY);put('dome',x,12.75,z,2.4,.5,2.4,[ORANGE,SAFE,'#4cd6c5'][i%3])}
  if(!P.streets){
  for(let i=0;i<10;i++){const z=4+i*5,x=-43.5-.7*cos(i);plant(x,12.0,z,.7+.3*sin(i*2),hue(i))}
  for(const x of [-47.6,-45.2])for(let z=10;z<50;z+=10)box(x,12.35,z,2,.4,.7,'#a67c52')   // benches

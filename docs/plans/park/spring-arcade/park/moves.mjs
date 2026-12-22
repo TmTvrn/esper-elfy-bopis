@@ -2,12 +2,18 @@
 import * as T from 'three'
 import {ctx} from '../model.mjs'
 import {every} from './clock.mjs'
+import {spring} from './moves-spring.mjs'
+import {machines} from './moves-machines.mjs'
+import {smallThings} from './moves-small.mjs'
 import {lift} from './rig.mjs'
 import {part} from './relocate.mjs'
 
 export const moves={}
-export function startMoves(view){
+export function startMoves(){
  trains()
+ spring(moves)
+ machines(moves)
+ smallThings(moves)
  return moves
 }
 
@@ -281,3 +287,4 @@ function trains(){
  every(update)
  Object.assign(moves,{trains:{fleet,state,LAP,stops,legs,track}})
 }
+

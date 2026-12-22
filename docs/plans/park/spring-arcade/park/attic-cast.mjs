@@ -70,7 +70,7 @@ function conductor(){
  })
  put(b,'choir conductor');put(gl,'choir light')
 }
-export const WEAVER=[-21.95,11.8,2.45]
+export const WEAVER=[-21.95,12.98,2.45]
 function weaver(){
  const b=builder(),[X,Z,ang]=WEAVER,D='#3d3160',D2='#7564a0'
  b.at(X,F,Z,ang,()=>{

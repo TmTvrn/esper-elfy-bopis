@@ -31,6 +31,9 @@ peak(-65,123,40,24,9);peak(-78,120,28,12,8);peak(-48,120,30,13,8);peak(-55,-3.5,
 ridge(50,74,37,102,16,18,6,6);ridge(37,102,14,107,20,19,6,6);ridge(83,29,82,80,10,11,6,6);ridge(83,29,78,6,12,9,5,5);ridge(50,74,82,80,13,12,5,5)
 ridge(14,107,-20,112,16,12,7,6);ridge(-20,112,-48,120,11,18,5,7)
 for(const [x,z,h,r] of [[37,102,47,21],[14,108,32,17],[-65,123,40,24],[83,28,35,12],[82,80,25,11]])spurs(x,z,h,r,6,x)
+// Rock over the west wing, so the store sits inside the mountain from that side as well.
+ridge(-42,6,-43,30,23,21,5,6,10.9);ridge(-43,30,-41,50,21,25,6,5,10.9);peak(-52,12,21,7,8,10.9);peak(-55,31,26,8,9,10.9);peak(-50,46,22,7,7,10.9)
+spurs(-55,31,25,10,5,1.3,10.9)
 // Cliffs against the back of the building.
 ridge(-43,84.6,-30,84,13,17,3.4,3.6);ridge(-30,84,-16,84.4,17,11,3.6,2.8);ridge(15,84.4,26,84,11,19,2.8,3.8);ridge(26,84,43,83,19,24,3.8,5)
 
@@ -81,6 +84,8 @@ function base(x,z){
    if(z>55.4)return 10.45
    return ROOF
  }
+ if(x>-64&&x<=-40.3&&z>0&&z<55.4)return 10.9
+ if(x>-70.4&&x<=-40.3&&z>55.4&&z<84.4)return 99          // the freight hall and backstage: no rock indoors
  return GROUND
 }
 const BANDS=[[1.6,OUT.deep],[1.9,'#62408c'],[.6,'#a9647a'],[1.5,'#6e4896'],[.14,OUT.seam],[1.7,OUT.ame],[1.4,'#62408c'],[.75,OUT.sand],[1.3,'#8154a8'],[.3,OUT.sand2],[1.2,OUT.ame]]
@@ -91,20 +96,31 @@ export function mesher(wash=k=>k){
  const pos=[],col=[],C=new T.Color()
  const put=(a,b,c,k)=>{C.set(wash(k));for(const p of [a,b,c]){pos.push(p[0],p[1],-p[2]);col.push(C.r,C.g,C.b)}}
  // cut a polygon by the plane y' = level, keeping one side
- const lay=p=>p[1]+DIP*p[0]+(noise(p[0]*.11,p[2]*.11)-.5)*2.4
- const cut=(P,level,above)=>{const out=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],fa=lay(a)-level,fb=lay(b)-level
+ const lay=p=>p[1]+DIP*p[0]+(noise(p[0]*.11,p[2]*.11)-.5)*2.4+(noise(p[0]*.19+p[1]*.21,p[2]*.19-p[1]*.17)-.5)*2.1
+ const cut=(P,level,above)=>{const out=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],fa=a[3]-level,fb=b[3]-level
      const ia=above?fa>=0:fa<=0,ib=above?fb>=0:fb<=0
-     if(ia)out.push(a);if(ia!==ib){const t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}}return out}
+     if(ia)out.push(a);if(ia!==ib){const t=fa/(fa-fb);out.push(a.map((v,k)=>v+(b[k]-v)*t))}}return out}
  const fan=(P,k)=>{for(let i=1;i+1<P.length;i++)put(P[0],P[i],P[i+1],k)}
+ // Water stains and moss keep to their place on the ground plan, so they run down a face through bed after bed.
+ const weather=(P,k)=>{let x=0,z=0;for(const p of P){x+=p[0];z+=p[2]}x/=P.length;z/=P.length
+   if(noise(x*.23+40,z*.23)>.66)return mix(k,OUT.moss,.42)
+   return noise(x*.47+11,z*.47)>.68?mix(k,'#160d28',.3):k}
  // Each facet's beds slip a little against its neighbour's, as they do either side of a joint; carried straight across, they read as glass.
  function strata(P,v,slip=0){
-   let lo=Math.min(...P.map(lay)),hi=Math.max(...P.map(lay))
+   // the bed height is read at the corners only and carried along the edges, so neighbours cut alike
+   P=P.map(p=>[p[0],p[1],p[2],lay(p)])
+   let lo=Math.min(...P.map(p=>p[3])),hi=Math.max(...P.map(p=>p[3]))
    for(let y=lo,n=0;y<hi-1e-3&&n<40;n++){const b=band(y+slip+1e-3),top=Math.min(hi,b.hi-slip)
      let Q=cut(P,y,true);if(Q.length>2)Q=cut(Q,top,false)
-     if(Q.length>2)fan(Q,b.c===OUT.seam?b.c:v>0?mix(b.c,'#efd2ff',v):mix(b.c,'#1a0f2e',-v))
+     if(Q.length>2)fan(Q,b.c===OUT.seam?b.c:weather(Q,v>0?mix(b.c,'#efd2ff',v):mix(b.c,'#1a0f2e',-v)))
      y=top}
  }
- function tri(a,b,c,seed){
+ function tri(a,b,c,seed,depth=0){
+   // Big faces beside the line break into smaller ones, with shelves and cracks between.
+   const cx=(a[0]+b[0]+c[0])/3
+   if(!depth&&cx>72&&cx<110){const mid=(p,q)=>{const m=[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2]
+       if(m[0]>74){m[0]+=(noise(m[0]*1.9+m[1],m[2]*1.9)-.5)*1.5;m[2]+=(noise(m[0]*1.3,m[2]*1.3+m[1]+9)-.5)*1.5;m[1]+=(noise(m[2]*1.1,m[1]*1.7)-.5)*.9}return m}
+     const ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);for(const [i,t] of [[a,ab,ca],[ab,b,bc],[ca,bc,c],[ab,bc,ca]].entries())tri(...t,seed+i*.13,1);return}
    const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2]
    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz);if(l<1e-4)return
    const flat=Math.abs(ny)/l,y=(a[1]+b[1]+c[1])/3,x=(a[0]+b[0]+c[0])/3,z=(a[2]+b[2]+c[2])/3,r=hash(seed,7)
@@ -129,8 +145,8 @@ function lines(a,b,step,fixed){
 }
 export let rockTop
 export function mountain(){
- const xs=lines(-92,98,2.3,[-58,-40.3,-20.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2,86.7])
- const fixedX=new Set([-58,-40.3,-20.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2,86.7])
+ const xs=lines(-92,98,2.3,[-58,-40.3,-20.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2,84.4,86.7])
+ const fixedX=new Set([-58,-40.3,-20.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2,84.4,86.7])
  const V=xs.map((x,i)=>zs.map((z,j)=>{
    const u=fixedX.has(x)?x:x+(hash(i,j)-.5)*1.5, v=fixedZ.has(z)?z:z+(hash(j,i+31)-.5)*1.5
    const lim=cap(u,v)
@@ -161,6 +177,13 @@ export function mountain(){
    // Close the sides wherever the neighbour does not carry on at the same footing.
    for(const [di,dj,a,b] of [[0,-1,0,1],[1,0,1,2],[0,1,2,3],[-1,0,3,0]]){
      const n=cells[i+di]?.[j+dj]
+     if(!n&&(dj<0&&z<0&&Math.abs(x)>10.5||di>0&&x>40.3&&x<45&&z>11.5&&z<53)){
+       const out=(p,d,h=0)=>[p[0]+di*d,p[1]+h,p[2]+dj*d],A=P[a],B=P[b],o=.6,t=-.75
+       const quad=(p,q,r,w,k)=>{m.put(p,q,r,k);m.put(p,r,w,k)}
+       quad(out(A,-.3,.12),out(A,o,.12),out(B,o,.12),out(B,-.3,.12),(i%2)?OUT.sand2:'#d9a878')
+       quad(out(A,o,.12),out(A,o,t),out(B,o,t),out(B,o,.12),'#b97a5c')
+       quad(out(A,o,t),out(A,0,t),out(B,0,t),out(B,o,t),'#3a2760')
+     }
      if(n&&Math.abs(n.B-c.B)<.05)continue
      if(c.top[a]-c.B<.05&&c.top[b]-c.B<.05)continue
      m.tri(P[a],low[a],low[b],s+a);m.tri(P[a],low[b],P[b],s+b)
@@ -202,6 +225,6 @@ function dress(cells,xs,zs){
    if(x>-41&&x<44&&z>0&&z<90)continue                  // never walk into the building
    if(Math.min(height(x,z),cap(x,z))>-1&&cap(x+dx*3,z+dz*3)>12)P(n,x,-.3,z,a)
  }
- for(const [n,x,z,a,s] of [['crag_m_b',-71.9,43,-PI/2,1],['crag_s_a',-71.6,49,-PI/2,1.2],['crag_m_a',-71.9,54,-PI/2,1.05],
+ for(const [n,x,z,a,s] of [['crag_m_b',-72.1,47.3,-PI/2,.8],['crag_s_a',-71.6,49,-PI/2,1.2],['crag_m_a',-71.9,54,-PI/2,1.05],
    ['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9]])P(n,x,-.3,z,a,s)
 }

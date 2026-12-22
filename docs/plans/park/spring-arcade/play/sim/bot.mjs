@@ -5,6 +5,7 @@ export class Bot{
  input(dt){
    const s=this.s,me=s.me,idle={x:0,z:0,yaw:me.yaw,pitch:me.pitch}
    if(s.ride||s.busy){this.wait=this.think;return idle}
+   if(s.toy){if((this.wait-=dt)>0)return idle;if(s.toy.kind==='ring'&&(s.dial<.72||s.dial>.9)||s.toy.kind==='belt'&&(s.dial<.6||s.dial>.85))return idle;this.wait=s.toy.kind==='belt'?.4:this.think;s.act(s.toy.kind==='sort'?'choose':'use',s.toy.right);return idle}
    if(s.choice){
      if((this.wait-=dt)>0)return idle
      this.wait=this.think;s.act('choose',s.choice.right??s.choice.options[0].id);return idle
@@ -13,7 +14,7 @@ export class Bot{
    const here=g.at.l===me.l&&!me.ramp,stop=here?g.at.stand:g.link?.stops[me.l]
    const off0=stop?Math.hypot(stop[0]-me.x,stop[1]-me.z):9
    // Close enough, or as close as the cart allows.
-   if(off0<.4||off0<1.2&&(this.slow=me.vx**2+me.vz**2<.25?(this.slow||0)+1:0)>12){
+   if(off0<.4||s.cart.held&&!here&&off0<1.8||off0<1.2&&(this.slow=me.vx**2+me.vz**2<.25?(this.slow||0)+1:0)>12){
      const x=here?g.at.x-me.x:g.link.face[me.l][0],z=here?g.at.z-me.z:g.link.face[me.l][1]
      const yaw=Math.hypot(x,z)>.05?Math.atan2(x,z):me.yaw,pitch=here?Math.atan2(g.at.y-1.6,Math.hypot(x,z)||1):0
      const d=turn(me.yaw,yaw)

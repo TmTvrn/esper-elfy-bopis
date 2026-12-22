@@ -24,7 +24,12 @@ const over=o=>['done','missed','returned'].includes(o.state), ORDER=['frozen','c
 const near=(a,l,s,r)=>a.l===l&&!a.ramp&&Math.hypot(a.x-s[0],a.z-s[1])<=r
 // verb and seconds for each word a plan job may use; any other word gets a plain two seconds
 const WORK={fill:['Fill it',2.2],face:['Face it up',2],mop:['Mop',2.6],wind:['Wind it',3],tray:['Clear the trays',1.8],hand:['Hand it over',1.2],till:['Count the till',2.4],count:['Count',2.4],escort:['Show the way',1.6],fetch:['Fetch it',1.2],return:['Take it back',1.4],dirty:['Clear it away',2],valve:['Turn the valve',2.4],call:['Answer the call',1.8],scan:['Scan',.8],bench:['Sort the bench',2],pick:['Pick',1]}
+// Jobs with their own small play. Any other word is a short wait.
+const PLAY={mop:'strokes',wipe:'strokes',wind:'ring',valve:'ring',face:'nudge',fill:'nudge',return:'sort',dirty:'sort',tray:'sort',collect:'sort',till:'belt'}
+export const BINS=['▲ Teal','● Gold','■ Coral']
 const HAND=1.35 // metres from the marked place to stand
+/** A cart is long: with one you may call the lift from a little further back. */
+export const CALL=cart=>cart?2.1:HAND
 
 export class Shift{
  constructor(world,options={}){
@@ -157,7 +162,9 @@ export class Shift{
    if(this.tasks.filter(t=>t.type==='chore'&&t.state==='open').length>=2)return
    const done=new Set(this.tasks.filter(t=>t.type==='chore').map(t=>t.site)),me=this.me
    const list=this.world.of('task').filter(s=>!done.has(s)&&(!s.open||s.open())).sort((a,b)=>this.near2(a)-this.near2(b));if(!list.length)return
-   const site=list[this.rng.int(0,Math.min(5,list.length-1))],w=WORK[site.word]||[]
+   // Every second job is a real gap or a crooked pack on a shelf nearby.
+   const shelf=list.filter(s=>s.fix&&s.l===me.l),L=(this.turnabout=!this.turnabout)&&shelf.length?shelf:list
+   const site=L[this.rng.int(0,Math.min(5,L.length-1))],w=WORK[site.word]||[]
    this.task({type:'chore',site,step:0,title:site.note||w[0]||'Lend a hand',verb:w[0]||'Do it',secs:w[1]||2})
  }
  lost(){
@@ -180,6 +187,13 @@ export class Shift{
        const {link,to}=this.ride,s=link.stops[to],f=link.face[to];Object.assign(this.me,{l:to,x:s[0],z:s[1],y:this.world.levels[to],vx:0,vz:0,yaw:Math.atan2(-f[0],-f[1])})
        this.ride=null;this.say(LEVEL[to],'arrive')
      }
+   }else if(this.toy){
+     const q=this.toy;this.me.vx=this.me.vz=0
+     // Side to side, by key, stick or a swing of the view, is one stroke each way.
+     const d=turn(q.yaw,this.me.yaw);q.yaw=this.me.yaw;q.swing=Math.sign(d)===Math.sign(q.swing)?q.swing+d:d
+     const way=Math.abs(input.x||0)>.4?Math.sign(input.x):Math.abs(q.swing)>.16?Math.sign(q.swing):0
+     if(q.kind==='strokes'&&way&&way!==q.way){q.way=way;this.tap()}
+     q.away=(input.z||q.kind!=='strokes'&&input.x)?(q.away||0)+dt:0;if(this.toy&&q.away>.5)this.toy=null
    }else if(this.busy){
      this.me.vx=this.me.vz=0
      if((input.x||input.z)&&this.t-this.busy.from>.35)this.busy=null
@@ -297,7 +311,10 @@ export class Shift{
  /** The one next thing: {text, verb, at:{l,x,y,z,stand}, act}. */
  want(){
    const j=this.job,C=this.cart,name=k=>this.by.get(k).name
-   if(!j)return {text:'All caught up. Walk the floor.',idle:true}
+   if(!j){
+     const o=this.orders.find(o=>o.state==='staged'&&!o.bay)
+     return {text:o?`${o.guest} is on the way. Wait near staging.`:'All caught up. Walk the floor.',idle:true,wait:!!o}
+   }
    if(j.type==='trip'){
      if(!C.held){
        const st=this.world.nav[C.l].stand(C.x-Math.sin(C.yaw)*.8,C.z-Math.cos(C.yaw)*.8,1.8)||C.stand||[C.x,C.z]
@@ -341,8 +358,8 @@ export class Shift{
    if(k.type==='bin')return k.step
      ?{text:'Take the bag to the compactor',where:'Waste bay',verb:'Drop the bag in',at,act:()=>this.work(1,'Compacting',()=>{this.hand=null;this.stats.cleaned++;this.finish(k,'Waste bay done')})}
      :{text:k.title,verb:'Change the bag',at,act:()=>this.work(1.5,'Changing the bag',()=>{this.park();k.bin.fill=0;k.bin.task=false;k.step=1;this.hand={type:'bag',task:k}})}
-   if(k.type==='spill')return {text:k.title,verb:'Mop',at,act:()=>this.work(2.6,'Mopping',()=>{this.stats.cleaned++;this.finish(k,'Floor is dry')})}
-   if(k.type==='chore')return {text:k.title,where:this.world.rooms[at.room]?.name,verb:k.verb,at,act:()=>this.work(k.secs,k.title,()=>{this.stats.chores=(this.stats.chores||0)+1;k.site.fix?.();this.finish(k,'Done')})}
+   if(k.type==='spill')return {text:k.title,verb:'Mop',at,act:()=>this.play('mop','Mopping',2.6,()=>{this.stats.cleaned++;this.finish(k,'Floor is dry')})}
+   if(k.type==='chore')return {text:k.title,where:this.world.rooms[at.room]?.name,verb:k.verb,at,act:()=>this.play(/till$/i.test(k.site.note||'')&&k.site.word==='scan'?'till':k.site.word,k.title,k.secs,()=>{this.stats.chores=(this.stats.chores||0)+1;k.site.fix?.();this.finish(k,'Done')})}
    if(k.type==='return')return {text:k.title,where:'Packing bench',verb:'Look it over',at,act:()=>{
      this.choice={title:`${name(k.key)}. ${k.opened?'The seal is torn and a piece is missing':'Still sealed, box is clean'}`,at,right:k.opened?'aside':'back',options:[{id:'back',label:'Back into stock'},{id:'aside',label:'Set aside'}],on:id=>{
        this.choice=null;const good=id==='back';this.ledger.receive(k.key,1,good);if(good===k.opened)this.slip(good?'That one was opened':'That one was fine to sell');if(good)this.inboundAt=this.t+25
@@ -391,15 +408,16 @@ export class Shift{
  aimed(){let best=null,ba=.42;for(const a of this.world.addresses){const o=this.off(a);if(o<ba){ba=o;best=a}}return best}
  act(what,value){
    if(this.done||this.ride||this.busy)return
+   if(this.toy)return what==='choose'||what==='use'?this.tap(value,what==='use'):undefined
    if(what==='choose')return this.choose(value)
    if(what==='cart')return this.cart.held?this.park(true):this.grab()
    if(what!=='use')return
    if(this.choice){this.say(this.choice.hint||'Choose one first','warn');return}
    const g=this.guide(),me=this.me
    if(g.act&&near(me,g.at.l,g.at.stand,HAND)){g.act();this.g=null;this.think();return}
-   if(g.link&&near(me,me.l,g.link.stops[me.l],HAND)&&!(this.cart.held&&g.link.kind==='stair'))return this.board(g.link,g.link.out)
+   if(g.link&&near(me,me.l,g.link.stops[me.l],CALL(this.cart.held))&&!(this.cart.held&&g.link.kind==='stair'))return this.board(g.link,g.link.out)
    // Off the line: ride any lift, or pick up a cart you walked away from.
-   const p=!me.ramp&&this.world.links.find(p=>p.stops[me.l]&&near(me,me.l,p.stops[me.l],HAND)&&!(this.cart.held&&p.kind==='stair'))
+   const p=!me.ramp&&this.world.links.find(p=>p.stops[me.l]&&near(me,me.l,p.stops[me.l],CALL(this.cart.held))&&!(this.cart.held&&p.kind==='stair'))
    if(p){
      const to=Object.keys(p.stops).filter(l=>l!==me.l)
      if(to.length===1)return this.board(p,to[0])
@@ -410,6 +428,26 @@ export class Shift{
    if(g.at)this.say(g.at.l===me.l?'Follow the line on the floor':`That is on ${LEVEL[g.at.l]}. Follow the line to the lift`,'warn')
  }
  board(link,to){this.ride={link,from:this.me.l,to,at:this.t,until:this.t+takes(this.world,link,this.me.l,to)};this.say(`${link.kind==='lift'?'Lift':'Stairs'} to ${LEVEL[to]}`,'ride')}
+ /** Start the small play of a job, or just take the time it needs. */
+ play(word,label,secs,then){
+   const kind=PLAY[word];if(!kind)return this.work(secs,label,then)
+   this.toy={kind,label,then,got:0,need:kind==='strokes'?5:kind==='belt'?20:3,beat:-1,from:this.t,yaw:this.me.yaw,swing:0,way:0,right:kind==='nudge'?0:kind==='sort'?this.rng.int(0,2):null,set:[false,false,false]};this.me.vx=this.me.vz=0
+ }
+ /** Where the pointer of the ring is, 0 to 1; the lit part is from .68 to .94. */
+ get dial(){return this.toy?((this.t-this.toy.from)*(this.toy.kind==='belt'?1.25:.62))%1:0}
+ tap(v,used){
+   const q=this.toy;v=v==null?null:+v
+   if(q.kind==='belt'){ // four guests, five things each; one scan for each thing that crosses the light
+     const n=Math.floor((this.t-q.from)/.8),d=this.dial;if(n===q.beat)return;q.beat=n
+     if(d<.52||d>.9){this.say('Wait for the light','tap');return}
+     q.got++;this.stats.scans++;this.say('','beep');if(q.got%5===0&&q.got<q.need)this.say(`Guest ${q.got/5} is done. Next, please`,'good')
+   }else if(q.kind==='ring')q.got+=this.dial>=.68&&this.dial<=.94?1:.34
+   else if(q.kind==='nudge'){const i=used||v==null?q.set.indexOf(false):v;if(!(i>=0&&i<3)||q.set[i])return;q.set[i]=true;q.got++;q.right=q.set.indexOf(false)}
+   else if(q.kind==='sort'){if(used||v==null){this.say('Press 1, 2 or 3 for the crate','warn');return}if(v!==q.right){this.slip('Other crate. Look at the shape');return}q.got++;q.right=(q.right+this.rng.int(1,2))%3}
+   else q.got++
+   if(q.kind!=='belt')this.say('','tap')
+   if(q.got>=q.need-.01){this.toy=null;q.then();this.think()}
+ }
  work(s,label,then){this.busy={label,from:this.t,until:this.t+s,then};this.me.vx=this.me.vz=0}
  grab(){
    const c=this.cart;if(this.hand){this.say('Your hands are full','warn');return}

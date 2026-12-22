@@ -309,6 +309,7 @@ export function arrival(){
  }
  for(const [i,z] of [-12.85,-10.05,ctx.P.streets?-.2:-1.48].entries()){
    arch(z,[6.48,6.06,4.45][i],[3.22,3.32,3.98][i],i?1.16:2.8)
+   if(ctx.P.streets&&i===2)continue          // the third arch frames the name on the hull
    const y=3.39+i*.18
    // Glowing faceted amber ceiling diamond-lozenge chandelier along the receding arch sightline.
    lathe([0,y,z+.3],[[-.56,0,0,pearl],[-.22,.88,.72,'#fff55e'],[-.13,.98,.78,gold],[-.04,1.02,.8,light],[.16,.48,.38,bronze],[.36,0,0,gold]],8)
@@ -681,32 +682,10 @@ export function arrival(){
  for(let i=0;i<falls.length;i++){
    const [x,z,y,w]=falls[i]
    oval([x+.65,y/2-.32,z+.52],3.9,y*.74,2.45,'#533e76','#9a88c4',9)
-   oval([x,y-.03,z],w,.21,1.52,teal,mint,10)
+   oval([x,y-.03,z],w,.21,1.52,'#3b2a5e','#9a88c4',10)
    if(i%2===0)crystal([x+2.1,y*.78,z-.45],[-.35,.75,-.55],.24,.95,'#5d1f8a','#d76fff','#fff2ff')
-   const drop=i===0?1.88:1.54
-   const row=(j,u)=>[x+j*.215-2.05*u,y+.1-drop*u*u,z-1.1-.22*j-.82*u]
-   for(let j=-5;j<5;j++){
-     for(let k=0;k<4;k++){
-       const a=k/4,b=(k+1)/4
-       quad(row(j,a),row(j+1,a),row(j+1,b),row(j,b),k===0?pearl:mint,j%3?'#36b2fc':'#efffff','#187ed4',k===3?pearl:'#5ce4ff')
-     }
-     jewel(row(j,1),.12+.1*(j%2===0),j%2?pearl:mint)
-   }
-   // Scalloped flat polygon splash foam fan at each tier's foot.
-   for(let j=-3;j<=3;j++){
-     const sp=row(j*1.4,1)
-     tri(plus(sp,[-.34,.04,0]),plus(sp,[.34,.04,0]),plus(sp,[0,.22,-.42]),pearl,mint,'#e8ffff')
-   }
  }
- // Sparkling stepped turquoise lagoon & stream pools curving toward the right avenue curb.
- for(let i=0;i<9;i++){
-   const x=12.6+sin(i*.9)*.75,z=-18.0-i*1.12
-   oval([x,-.1,z],3.5,.24,2.35,'#0f6fa8','#2fe5dc',11)
-   for(let j=0;j<8;j++){
-     const p=[x+2.65*sin(i*19+j),.145,z+1.18*cos(i-j)]
-     tri(plus(p,[-.34,0,0]),plus(p,[.28,0,.12]),plus(p,[.04,0,-.14]),pearl,mint,'#84f3ff')
-   }
- }
+ // The falls and the fern pool below them are moving water, drawn in park/shore.mjs.
  // Stepping stones & glowing shore crystal buds beside the turquoise pool.
  for(const [x,z,rx,rz] of [[10.6,-24.6,.75,.55],[12.8,-25.4,.92,.64],[14.8,-23.2,.85,.62],[11.5,-21.8,.78,.58]]){
    oval([x,.12,z],rx,.34,rz,'#584172','#a58ec4',7)

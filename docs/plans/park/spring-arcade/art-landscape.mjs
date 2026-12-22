@@ -67,6 +67,7 @@ export default function build(){
  //    0.35 m step between pad and car, least of all at night. A dark safety band runs the whole track-side edge, with warm studs along it
  //    (lit, so the edge still reads in the dark). Pads and cars are untouched; the band sits 0.04 m proud of the pad inside its footprint.
  for(const [k,[x0,x1,z0,z1]] of Object.entries(ctx.D.platforms)){
+  if(k==='RAIL')continue // park/rail.mjs
   const y=ctx.D.stops[k][2], alongX=k!=='RAIL', len=alongX?x1-x0:z1-z0
   const edge=alongX?z1-.17:x1-.17, mid=alongX?(x0+x1)/2:(z0+z1)/2
   put('box',alongX?mid:edge,y+.02,alongX?edge:mid,alongX?len:.34,.04,alongX?.34:len,'#292950')

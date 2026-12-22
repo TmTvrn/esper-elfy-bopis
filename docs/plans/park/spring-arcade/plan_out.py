@@ -4,3 +4,40 @@ def lay():
     # Somewhere to stop and watch the closing show over the roof, clear of the fire lane.
     for x in (-24,-28.5,-33):put('bench_out','','0',x,-11.6,NORTH,y=-.01)
     for x in (-21.3,-35.7):put('bin1_out','','0',x,-11.6,y=-.01)
+    # Rail station, on the platform behind the door ramps.
+    for z in (7,14.5,21.5,29):put('bench_yard','','0',62.6,z,EAST,y=-.01)
+    for z in (11.6,27.4):put('bin_yard','','0',62.3,z,EAST,y=-.01)
+    for z in (6.8,29.2):put('lamp_yard','','0',60.2,z,y=-.01)
+    put('map_yard','','0',62.3,24.4,EAST,y=-.01)
+    put('clock_star','','0',63.4,5,SOUTH,y=-.01)
+    put('cartbay_star','','0',59.3,9.8,WEST,y=-.01)
+    for x,z in ((46,13.4),(54,18.6)):put('bench_yard','','0',x,z,SOUTH if z>15 else NORTH,y=-.01)
+    put('bin1_yard','','0',56.4,13.3,y=-.01)
+    for x,z in ((44,20),(59.6,52.6)):put('lamp_yard','','0',x,z,y=-.01)
+    for x,z in ((45,21.6),(57.6,21.6),(45,31.6),(57.6,31.6),(45,37),(57.6,37),(45,50.6),(57.6,50.6)):put('lamp_yard','','0',x,z,y=-.01,s=.6)
+    for z in (6.75,14.25,21.75,29.25):put('pendant_yard','','0',64.4,z,y=4.4)
+    name=dict(kind='shop',land='yard',level='0',x=64.4,y=3.45,text='01 Rail',w=3.6)
+    signs.extend([dict(name,z=2.12,ang=SOUTH),dict(name,z=2.28,ang=NORTH),dict(name,z=33.72,ang=SOUTH),dict(name,z=33.88,ang=NORTH)])
+    for x,z,t in ((50.25,21.48,'Coral Garden'),(51,36.98,'Moon Garden')):
+        signs.append(dict(kind='shop',land='yard',level='0',x=x,y=2.54,z=z,ang=SOUTH,text=t,w=2.5))
+    signs.append(dict(kind='times',land='yard',level='0',x=62.2,y=1.75,z=16.4,ang=EAST,stand=True,text='Rail trains',rows=[['Next','Sky','2 min'],['Then','Tree','6 min'],['Loop','All stops','11 min']]))
+    signs.append(dict(kind='hang',land='yard',level='0',x=64.4,y=3.15,z=12.2,ang=SOUTH,drop=1.2,lines=[dict(text='Trains',arrow=pi/2,icon='train'),dict(text='Park',arrow=-pi/2)]))
+    # Car park: lamps behind the rows, cart returns at the west ends, shelters on the taxi walk and lamps down the road.
+    for x in (-20,-29,-38,-47,-56):
+        for z in (-13.4,-36.6):put('lamp_out','','0',x,z,y=-.01)
+    for z in (-17.6,-32.4):put('trolleys_out','','0',-61,z,y=-.01)
+    for x in (-76,-102,-128):put('tramstop_out','','0',x,-9.4,y=-.01)
+    for x in (-72,-90,-108,-126,-144):
+        put('lamp_out','','0',x,-30.4,y=-.01);put('lamp_out','','0',x+9,-19.5,y=-.01)
+    for z,a,text,land in ((-35.05,NORTH,'Coral row · G01–15','market'),(-14.95,SOUTH,'Lagoon row · G16–30','tide')):
+        for x in (-57.2,-37.9,-17.6 if a==NORTH else -20.2):
+            # both faces, so the name reads from the lane and from behind
+            signs.append(dict(kind='shop',land=land,level='0',x=x,y=2.75,z=z+(.09 if a==NORTH else -.09),ang=a,text=text,w=2.6))
+            signs.append(dict(kind='shop',land=land,level='0',x=x,y=2.75,z=z-(.09 if a==NORTH else -.09),ang=SOUTH if a==NORTH else NORTH,text=text,w=2.6))
+    for x in (-76,-102,-128):
+        signs.append(dict(kind='shop',land='star',level='0',x=x,y=3.55,z=-9.4,ang=SOUTH,text='Taxi',w=1.6))
+    # and on the two terraces (their floor is 0.3 up) and the walk by the building
+    put('bin1_yard','','0',45.9,13.3,y=-.01)
+    for x,z in ((45.9,38),(45.9,26.6),(56.6,45),(56.6,28)):put('bin1_yard','','0',x,z,y=.3)
+    put('bench_yard','','0',50.8,49.7,SOUTH,y=.3)
+    put('clock_star','','0',59.3,37,WEST,y=-.01)

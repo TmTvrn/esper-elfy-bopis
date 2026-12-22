@@ -23,6 +23,24 @@ function girder(){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(K,3));g.computeVertexNormals()
   const o=new T.Mesh(g,m);o.name=name;o.userData.plan=o.userData.settled=true;ctx.group('Site').add(o)}
 }
+// The two piers beside the front walk: seven reeds gathered at the waist round a lit crystal, open to look through.
+function piers(){
+ hero('Front piers','Site',b=>{
+  for(const x of [-10,10]){let best=ctx.D.track[0],d=1e9;for(const q of ctx.D.track){const e=Math.hypot(q[0]-x,q[1]+22);if(e<d){d=e;best=q}}
+   const top=best[2]-1.0
+   b.at(x,0,-22,0,()=>{
+    b.lathe([[1.62,0],[1.62,.2],[1.5,.28],[1.42,.28],[1.36,.52],[1.2,.6],[0,.6]],0,0,0,{n:8,c:['#2c1d4a','#6a4c9c']});b.ring(1.53,.05,0,.27,0,{...flat,n:8,m:4,c:G})
+    const N=7,at=(i,t)=>{const a=(i+t*.55)*tau/N,r=t<.45?1.08-.72*Math.sin(t/.45*PI/2):.36+.86*(1-Math.cos((t-.45)/.55*PI/2));return[cos(a)*r,.5+t*(top-.62),sin(a)*r*.86]}
+    for(let i=0;i<N;i++){const P=[0,.12,.25,.38,.5,.62,.75,.88,1].map(t=>at(i,t));b.bar(P,t=>.2-.16*Math.sin(t*PI)*.6,{c:[i%2?PLUM:'#51347f',i%2?'#7a55b8':'#a07fd0'],n:6,seg:12})
+     const e=at(i,1),k=at(i,.86);b.ball(.13,e[0]*1.04,e[1]-.02,e[2]*1.04,{detail:0,c:G});b.bar([k,[k[0]*1.45,k[1]+.12,k[2]*1.45],[k[0]*1.55,k[1]+.42,k[2]*1.55]],q=>.07-.05*q,{c:'#3fb7a6',n:4,seg:5})}
+    const w=.5+.45*(top-.62);for(const s of [-1,1])b.ring(.5,.055,0,w+s*.46,0,{...flat,n:14,m:4,c:G,s:[1,.88,1]})
+    b.lathe([[0,-.62],[.26,-.2],[.3,.08],[.16,.46],[0,.66]],0,w,0,{n:6,c:['#26c4d6','#dffcff'],glow:true})
+    b.lathe([[.4,top-.42],[1.12,top-.16],[1.24,top-.05],[1.2,top+.04],[0,top+.04]],0,0,0,{n:10,c:['#4a3276','#8a6bc0'],s:[1,1,.8]});b.ring(1.22,.05,0,top-.04,0,{...flat,n:20,m:4,c:G,s:[1,.8,1]})
+    for(let i=0;i<9;i++){const a=i*tau/9+.2,r=1.22;for(const s of [-.35,.35]){const u=a+s*.4;b.tri([cos(a-.12)*r*.9,.58,sin(a-.12)*r*.9],[cos(u)*r*1.35,.98+.2*(i%3),sin(u)*r*1.35],[cos(a+.12)*r*.9,.58,sin(a+.12)*r*.9],{c:['#2f8a86','#9be07a']});b.tri([cos(a+.12)*r*.9,.58,sin(a+.12)*r*.9],[cos(u)*r*1.35,.98+.2*(i%3),sin(u)*r*1.35],[cos(a-.12)*r*.9,.58,sin(a-.12)*r*.9],{c:['#2f8a86','#9be07a']})}
+     if(i%2)b.ball(.09,cos(a)*r*1.2,.92,sin(a)*r*1.2,{detail:0,c:i%4===1?'#ff7a92':'#ffd98a',glow:true})}
+   })}
+ },true)
+}
 // Reed columns: a stem out of the ground or the water, two leaves cupping the beam, a collar of light.
 const REEDS=[[-6.5,-44,1],[41.5,-44,1],[51.5,-44,1],[66,-44,1],[79,-43.4,1],[88.6,-38.6,1],[96,-20],[96,-2],[96,18],[96,37],[88.5,54.6],[70,60],[54,89],[36,90],[22,90],[-20,90],[-34,90]]
 function reeds(){
@@ -35,4 +53,4 @@ function reeds(){
     if(wet)b.ring(1.05,.05,0,.05,0,{...flat,n:16,m:3,c:'#ffffff'})})}
  },true)
 }
-export function line(){girder();reeds()}
+export function line(){girder();reeds();piers()}

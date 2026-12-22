@@ -78,7 +78,11 @@ define('north_stool',b=>{b.lathe([[.2,0],[.17,.06],[.07,.12],[.07,.4],[.2,.46]],
 // Bright Street sees the back of the Vault Cross mine: a cut bank of violet rock with crystal pockets and lamps on iron arms.
 function bank(b){
  const pal=['#2e1c52','#3a2566','#4a2d7c','#5d3a94','#6b3f8c','#7d4a9e','#44307a']
- b.at(0,0,56.12,0,()=>strata(b,{u0:-7.25,u1:-1,y0:0,y1:4.75,depth:.34,seed:14,rough:.3,step:.9,thin:.62,pal}))
+ b.at(0,0,56.12,0,()=>strata(b,{u0:-7.25,u1:-1,y0:0,y1:4.75,depth:.34,seed:14,rough:.24,step:.52,thin:.4,pal}))
+ // A gold seam wanders along at eye height, with the holes the miners drilled beside it and their tally of finds.
+ for(const [y,f,c] of [[1.55,1.1,'#ffc24a'],[2.15,1.7,'#e8903a'],[.8,1.4,'#3fd6c0']])for(let i=0;i<22;i++){const X=k=>-7.1+k*.275,Y=k=>y+.16*sin(k*f)+.07*sin(k*2.7);if((i*5+(y*10|0))%7)b.bar([[X(i),Y(i),55.86],[X(i+.9),Y(i+.9),55.86]],.028+.02*((i*3)%4)/3,{c:[BRASS2,c],n:5,smooth:false})}
+ for(let i=0;i<11;i++){const x=-6.8+i*.55,y=1.12+.12*sin(i*2);b.cyl(.055,.05,x,y,55.84,{c:'#12091f',n:8,rx:PI/2});b.ring(.06,.012,x,y,55.82,{c:'#a98bd6',n:8,m:4})}
+ for(let i=0;i<9;i++)b.bar([[-4.75+i*.09,1.86,55.8],[-4.73+i*.09+(i%5===4?-.36:0),2.06,55.8]],.011,{c:'#f0dcc0',n:4})
  for(const [x,y,n] of [[-6.2,1.5,5],[-3.9,2.5,6],[-1.9,1.2,5]])for(let i=0;i<n;i++){
   const a=-1.1+2.2*i/(n-1),l=.42+.3*cos(a*1.3)-.06*(i%2),c=[['#7b3ff0','#d9b0ff'],['#1aa89c','#a8fff0'],['#e85a9a','#ffd0e6']][i%3]
   b.tri([x+.1*i-.2,y,55.9],[x+sin(a)*l+.1,y+cos(a)*l,55.42],[x+sin(a)*l*.55-.14,y+cos(a)*l*.5,55.5],{c})

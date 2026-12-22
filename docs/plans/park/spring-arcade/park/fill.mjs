@@ -10,17 +10,22 @@ import atlasUrl from './fill-atlas.webp?inline'
 import SKIP from './fill-skip.json'
 import {packGeometry,SHAPES,ROUND,STACKS,HANGS} from './packs.mjs'
 import {assign} from './relocate.mjs'
+import {drawFixtures} from './pantry.mjs'
 
 const P=DATA.products
+// Islands whose front is already a display: stock goes on the far side only.
+const FAR=new Set(['L6/I'])
 /** Empty facings the player restocks: {level,run,deck,x,y,z,ang,product,need,ids}. x,y,z are park metres, ang turns the front (three.js y). */
 export const gaps=[]
 /** Packs left turned or pushed back, for facing up: {level,run,deck,x,y,z,ang,product,id}. */
 export const untidy=[]
+/** Where the lines without a plan run stand: product -> {fixture,level,x,y,z,ang,w,h,d}, the front pack of one facing. */
+export const places={}
 export const fillStats={packs:0,clipped:0,byRun:{},levels:{}}
 const meshes={}, queue=[], home=new Map(), deptSpots={}
 // Every pack that stands on a shelf, by id and by product; a facing is one front place with what is behind and on it.
 const byId=new Map(), byProduct=new Map(), facings=new Map()
-let shared
+let shared, geo
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const roll=s=>(hash(s)%100003)/100003
 const pools={}
@@ -77,7 +82,8 @@ export function dress(run){
   }
   const ticket=(u,y,mirror,h)=>{const v=mirror?depth+.008:-.008
     part(u,y-.033,v,.082,.03,.004,'#fffaf0');part(u-.014,y-.033,v+(mirror?.003:-.003),.036,.012,.002,'#2a2346');part(u+.026,y-.033,v+(mirror?.003:-.003),.014,.014,.002,['#e3394f','#2c9c8c','#e8892b'][h%3])}
-  decks.forEach(y=>{for(const [a,b] of spans(y)){plank(y,a,b);if(island)plank(y,a,b,true)}})
+  const far=FAR.has(tag), sides=far?[true]:island?[false,true]:[false]
+  decks.forEach(y=>{for(const [a,b] of spans(y))for(const m of sides)plank(y,a,b,m)})
   // faces that do not sit on a deck get their own short shelf
   for(const f of faces){
     if(/^(atlas|brief)\//.test(f.key)||fam==='peg'||fam==='rail')continue
@@ -100,7 +106,7 @@ export function dress(run){
     if(n>=3)pick.push({tag,bi,score:roll(tag+':'+bi+':spot')})
     for(let i=0;i<n;i++){
       const u=left+i*(w+.015)+w/2
-      for(const mirror of island?[false,true]:[false]){
+      for(const mirror of sides){
         const vf=v=>mirror?depth-v:v, o={block:bi,slot:i,mirror,deck:y,turn:mirror?Math.PI:0}
         for(let s=0;s<stack;s++){
           const id=tag+':'+bi+':'+i+':'+s+(mirror?'m':''), r=roll(id)
@@ -116,7 +122,7 @@ export function dress(run){
       }
       if(fam==='cubby'&&i===0)part(left-.012,(y+top(y))/2,depth/2,.014,top(y)-y,depth-.1,C.board)
     }
-    ticket(xm/1000,y,false,hash(key));if(island)ticket(xm/1000,y,true,hash(key))
+    for(const m of sides)ticket(xm/1000,y,m,hash(key))
   })
 }
 // ---- batching, at ctx.finish() ----------------------------------------------------------------------------------------
@@ -156,7 +162,7 @@ function material(){
   const atlas=new T.TextureLoader().load(atlasUrl,()=>globalThis.study?.draw?.())
   atlas.colorSpace=T.SRGBColorSpace;atlas.anisotropy=8
   const mat=new T.MeshStandardMaterial({roughness:.82,flatShading:true,side:T.DoubleSide})
-  const cell=292/4096, n=DATA.grid
+  const n=DATA.grid, cell=Math.floor(4096/n)/4096
   mat.onBeforeCompile=s=>{
     s.uniforms.fillAtlas={value:atlas}
     s.vertexShader='attribute vec4 paint;\nattribute vec2 front;\nvarying vec4 vPaint;\nvarying vec2 vPack;\n'+s.vertexShader.replace('#include <color_vertex>',
@@ -178,7 +184,7 @@ const matrixOf=(q,M=new T.Matrix4())=>M.compose(V(q.x,q.y,q.z),new T.Quaternion(
 // The runs are drawn where the old plan had them. Every pack follows its room, as the shelf under it does.
 function follow(){
   const p=new T.Vector3()
-  for(const {q,r} of assign(queue.map((q,i)=>({q,l:q.level,x:q.x,y:q.y,z:q.z,sec:0,seq:i,fixed:q.own})))){
+  for(const {q,r} of assign(queue.filter(q=>!q.plan).map((q,i)=>({q,l:q.level,x:q.x,y:q.y,z:q.z,sec:0,seq:i,fixed:q.own})))){
     if(!r||r.still)continue
     if(r.drop){q.hit='room';continue}
     const m=r.m.elements;p.set(q.x,q.y,-q.z).applyMatrix4(r.m)
@@ -206,40 +212,15 @@ function build(){
   }
   const live=queue.filter(q=>!q.hit)
   for(const q of queue)if(q.hit&&q.hit!=='empty'&&!q.ghost){fillStats.clipped++;const r=fillStats.byRun[q.run]??={};r[q.hit]=(r[q.hit]||0)+1}
-  const mat=shared=material(), geo=Object.fromEntries(SHAPES.map(s=>[s,packGeometry(s)]))
-  const verts=Object.values(geo).reduce((a,g)=>a+g.attributes.position.count,0)
-  const col=new T.Color(), c4=new T.Vector4(), spot=new Map()
-  for(const l of [...new Set(live.map(q=>q.level))]){
-    const list=live.filter(q=>q.level===l)
-    const mesh=new T.BatchedMesh(list.length,verts,0,mat), ids={}
-    for(const s of SHAPES)ids[s]=mesh.addGeometry(geo[s])
-    mesh.name='packs';mesh.sortObjects=mesh.frustumCulled=mesh.perObjectFrustumCulled=false;mesh.userData.settled=true;mesh.userData.noClip=true
-    let tris=0
-    for(const q of list){
-      const id=mesh.addInstance(ids[q.shape]),p=P[q.product]
-      mesh.setMatrixAt(id,matrixOf(q))
-      col.set(p.col[0]);mesh.setColorAt(id,c4.set(col.r,col.g,col.b,p.cell))
-      const where={level:l,run:q.run,deck:q.deck,x:+q.x.toFixed(3),y:+q.y.toFixed(3),z:+q.z.toFixed(3),ang:+q.ang.toFixed(3),product:q.product}
-      if(q.gap){
-        mesh.setVisibleAt(id,false)
-        const k=q.run+':'+q.block+(q.mirror?'m':'')
-        let g=spot.get(k)
-        if(!g){g={...where,need:0,ids:[]};spot.set(k,g);gaps.push(g)}
-        g.need++;g.ids.push(id)
-      }else{tris+=geo[q.shape].attributes.position.count/3;fillStats.packs++}
-      record(q,mesh,id,where,q.gap?spot.get(q.run+':'+q.block+(q.mirror?'m':'')):null)
-      if(q.messy){untidy.push({...where,id});home.set(l+':'+id,{...q,ang:q.ang-(q.turn-(q.mirror?Math.PI:0))})}
-    }
-    ctx.group('fit'+l).add(mesh);meshes[l]=mesh
-    fillStats.levels[l]={instances:list.length,triangles:tris}
-  }
+  shared=material();geo=Object.fromEntries(SHAPES.map(s=>[s,packGeometry(s)]))
+  for(const l of [...new Set(live.map(q=>q.level))])meshes[l]=batch(live.filter(q=>q.level===l),l)
   queue.length=0
 }
 function record(q,mesh,inst,where,gap){
   let id=q.id||q.run+':'+q.product+':'+inst
   while(byId.has(id))id+="'"
-  const f=q.block===undefined?id:q.run+':'+q.block+':'+q.slot+(q.mirror?'m':'')
-  const r={id,product:q.product,mesh,inst,where,gap,row:q.ghost?1:0,stack:q.stack||0,facing:f}
+  const f=q.facing||(q.block===undefined?id:q.run+':'+q.block+':'+q.slot+(q.mirror?'m':''))
+  const r={id,product:q.product,mesh,inst,where,gap,row:q.ghost?1:q.row||0,stack:q.stack||0,facing:f}
   byId.set(id,r)
   ;(byProduct.get(q.product)||byProduct.set(q.product,[]).get(q.product)).push(r)
   ;(facings.get(f)||facings.set(f,[]).get(f)).push(r)
@@ -262,7 +243,7 @@ export function take(id){
   if(all.some(o=>o.mesh.getVisibleAt(o.inst)))return true
   const out=all.filter(o=>!o.gap?.ids.includes(o.inst)), front=all.find(o=>!o.row&&!o.stack)||r
   if(out.length){
-    const gap={...front.where,need:out.length,ids:out.map(o=>o.inst),taken:true}
+    const gap=Object.defineProperty({...front.where,need:out.length,ids:out.map(o=>o.inst),taken:true},'mesh',{value:r.mesh})
     for(const o of out)o.gap=gap
     gaps.push(gap)
   }
@@ -281,7 +262,8 @@ export function put(id){
 export function hold(product){
   const key=bare(product),p=P[key]
   if(!p||!shared)return null
-  const r=byProduct.get(key)?.[0],M=new T.Matrix4()
+  const list=byProduct.get(key)||[],depth=r=>{const m=new T.Matrix4();r.mesh.getMatrixAt(r.inst,m);return m.elements.slice(8,11).reduce((a,v)=>a+v*v,0)}
+  const r=list.find(r=>depth(r)>.0016)||list[0],M=new T.Matrix4()
   let size
   if(r){const s=new T.Vector3();r.mesh.getMatrixAt(r.inst,M).decompose(new T.Vector3(),new T.Quaternion(),s);size=s}
   else size=new T.Vector3(p.w/1000,p.h/1000,p.d/1000)
@@ -293,9 +275,55 @@ export function hold(product){
   mesh.userData.product=key;mesh.userData.size=[size.x,size.y,size.z]
   return mesh
 }
+/** One BatchedMesh for a list of queued packs on one level. */
+function batch(list,l){
+  const verts=Object.values(geo).reduce((a,g)=>a+g.attributes.position.count,0)
+  const col=new T.Color(), c4=new T.Vector4(), spot=new Map()
+  const mesh=new T.BatchedMesh(list.length,verts,0,shared), ids={}
+  for(const s of SHAPES)ids[s]=mesh.addGeometry(geo[s])
+  mesh.name='packs';mesh.sortObjects=mesh.frustumCulled=mesh.perObjectFrustumCulled=false;mesh.userData.settled=true;mesh.userData.noClip=true
+  let tris=0
+  for(const q of list){
+    const id=mesh.addInstance(ids[q.shape]),p=P[q.product]
+    mesh.setMatrixAt(id,matrixOf(q))
+    col.set(p.col[0]);mesh.setColorAt(id,c4.set(col.r,col.g,col.b,p.cell))
+    const where={level:l,run:q.run,deck:q.deck,x:+q.x.toFixed(3),y:+q.y.toFixed(3),z:+q.z.toFixed(3),ang:+q.ang.toFixed(3),product:q.product}
+    let gap=null
+    if(q.gap){
+      mesh.setVisibleAt(id,false)
+      const k=q.run+':'+q.block+(q.mirror?'m':'')
+      gap=spot.get(k)
+      if(!gap){gap=Object.defineProperty({...where,need:0,ids:[]},'mesh',{value:mesh});spot.set(k,gap);gaps.push(gap)}
+      gap.need++;gap.ids.push(id)
+    }else{tris+=geo[q.shape].attributes.position.count/3;fillStats.packs++}
+    record(q,mesh,id,where,gap)
+    if(q.messy){untidy.push({...where,id});home.set(l+':'+id,{...q,ang:q.ang-(q.turn-(q.mirror?Math.PI:0))})}
+  }
+  ctx.group('fit'+l).add(mesh)
+  const n=fillStats.levels[l]??={instances:0,triangles:0};n.instances+=list.length;n.triangles+=tris
+  return mesh
+}
+let packs=0
+/** Real cartons on somebody else's shelf. Each item {level,x,y,z,ang,w,h,d,product} in present-plan park metres:
+ *  x,z the middle of the pack's base, y its absolute height, ang the three.js turn of its front (0 faces south, PI/2 east),
+ *  w,h,d metres (left out: the product's own size). Optional: run, id, facing (packs that stand one behind another), row.
+ *  Returns the ids, null where the product is unknown. They work with where(), take() and put() like any other. */
+export function shelfPacks(list){
+  const made=list.map(o=>{
+    const key=bare(o.product),p=P[key]
+    if(!p)return null
+    const q={level:String(o.level),run:o.run||'shelf',product:key,shape:p.shape,w:o.w??p.w/1000,h:o.h??p.h/1000,d:o.d??p.d/1000,x:o.x,y:o.y,z:o.z,ang:o.ang||0,
+      id:o.id||'shelf:'+(packs++),facing:o.facing,row:o.row||0,plan:true,sale:true}
+    return q
+  })
+  const good=made.filter(Boolean)
+  if(!shared)queue.push(...good)
+  else for(const l of [...new Set(good.map(q=>q.level))])batch(good.filter(q=>q.level===l),l)
+  return made.map(q=>q?q.id:null)
+}
 /** Put n packs back into a gap (default: all it needs). Returns how many are still missing. */
 export function restock(gap,n=gap.need){
-  for(const id of gap.ids.splice(0,n))meshes[gap.level].setVisibleAt(id,true)
+  for(const id of gap.ids.splice(0,n))gap.mesh.setVisibleAt(id,true)
   gap.need=gap.ids.length;return gap.need
 }
 /** Turn an untidy pack back square. */
@@ -305,7 +333,8 @@ export function faceUp(item){
 }
 /** Called at the end of fit(): batch the packs once every other module has drawn. */
 export function stockShelves(){
+  drawFixtures(ctx,shelfPacks,places)
   const finish=ctx.finish
   ctx.finish=()=>{ctx.finish=finish;finish();build()}
-  ctx.stock={gaps,untidy,restock,faceUp,where,take,put,hold,stats:fillStats,meshes}
+  ctx.stock={gaps,untidy,restock,faceUp,where,take,put,hold,shelfPacks,places,stats:fillStats,meshes}
 }

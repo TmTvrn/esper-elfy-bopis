@@ -37,7 +37,7 @@ function splP(pts,step=.13){const c=new T.CatmullRomCurve3(pts.map(p=>v3(...p)),
 // ---- the circuit centreline --------------------------------------------------------------------------------------------------
 // x0 is the loop's entry lane, LD the lateral drift that separates the strands, Z0 the loop's base-line, R its radius
 const X0=27.55, LD=.65, Z0=47.25, R=.85, YB=.92
-function circuit(){
+export function circuit(){
  const P=[], U=[], seg={}
  const push=(arr,tag)=>{if(tag)seg[tag]=[P.length];for(const p of arr){P.push(p);U.push(null)}if(tag)seg[tag].push(P.length-1)}
  // merge: the kid lane (0.66) and the adult lane (0.91) join at the loop entry. The main path starts at the loop lead-in.

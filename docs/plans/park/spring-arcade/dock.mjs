@@ -163,6 +163,7 @@ export default function build(){
    return pools.get(rgb)
  }
  function pool(g,x,y,z,r,rgb='255,190,110',sx=1,sz=1){
+   if(ctx.P.streets)return // the park's own light does this now
    const m=new T.Mesh(disc,poolMat(rgb));m.rotation.x=-Math.PI/2;m.position.copy(V(x,y+.05,z));m.scale.set(r*sx,r*sz,1);m.name='pool';g.add(m)
  }
  const to=n=>{G=group(n);return G}
@@ -279,9 +280,9 @@ function apron(e){
  sign('Freight',-111.55,4.4,70,2.6,.55,K.ink2,Math.PI/2,K.cream)
  hazard(-112,64.8,.9,10.4,TOP.Z2,K.amber,K.ink,1)
  // ---- Berths: each is a colour of its own, a number, bumpers, door lights and a pylon.
- const berths=[[62.5,67.5,'1','Returns out',K.mag,'#6e1040'],[84.7,89.9,'5','Waste',K.brown,'#5a3d25'],[71,76,'3','Inbound',K.teal,'#16626d'],[78,83,'4','Inbound',K.teal,'#16626d']]
+ const berths=[[62.5,67.5,'1','Returns out',K.mag,'#6e1040'],[84.7,89.9,'4','Waste',K.brown,'#5a3d25'],[71,76,'2','Inbound',K.teal,'#16626d'],[78,83,'3','Inbound',K.teal,'#16626d']]
  for(const [z0,z1,n,role,col,deep] of berths){
-   const zm=(z0+z1)/2, openDoor=n!=='5'
+   const zm=(z0+z1)/2, openDoor=n!=='4'
    slab([-83.85,z0+.15,13.7,z1-z0-.3],TOP.B1,deep)
    for(const z of [z0+.08,z1-.28])slab([-83.9,z,13.8,.2],TOP.B2,K.cream)
    slab([-84,z0,.5,z1-z0],TOP.B2,col)
@@ -324,10 +325,10 @@ function apron(e){
   for(const z of [72.05,74.95]){box(x,2.025,z,.34,4.05,.34,K.tealD);slab([x-.32,z-.32,.64,.64],TOP.Z3,K.amber)}
   box(x,4.05,73.5,.45,.4,3.3,K.tealD);box(x,3.82,73.5,.2,.06,2.9,K.cream,0,0,0,true)
   box(x,4.46,73.5,.44,.54,2.48,K.ink2)
-  sign('2 · Scan',x-.24,4.46,73.5,2.4,.5,K.tealX,-Math.PI/2,K.cream);sign('2 · Scan',x+.24,4.46,73.5,2.4,.5,K.tealX,Math.PI/2,K.cream)
+  sign('Scan',x-.24,4.46,73.5,2.4,.5,K.tealX,-Math.PI/2,K.cream);sign('Scan',x+.24,4.46,73.5,2.4,.5,K.tealX,Math.PI/2,K.cream)
   put('seed',x,3.76,73.5,.14,.06,.14,K.cream,0,0,0,true)}
  // Station signs along the line, one family: 1 Unload at the pad, 2 Scan, then 3 Unpack, 4 Inspect inside.
- {beam([-85.2,0,70.3],[-85.2,3.9,70.3],.05,K.ink);sign('1 · Unload',-85.2,4.2,70.3,2.3,.52,K.tealX,-Math.PI/2,K.cream);sign('1 · Unload',-85.15,4.2,70.3,2.3,.52,K.tealX,Math.PI/2,K.cream)}
+ {beam([-85.2,0,70.3],[-85.2,3.9,70.3],.05,K.ink);sign('Unload',-85.2,4.2,70.3,2.3,.52,K.tealX,-Math.PI/2,K.cream);sign('Unload',-85.15,4.2,70.3,2.3,.52,K.tealX,Math.PI/2,K.cream)}
  // Tuggers waiting at the pad, one hauling a train east on the road.
  tugger(-86.6,68.2,Math.PI/2,{carts:0,body:K.teal});tugger(-81.2,73.5,0,{carts:3,body:K.amber})
  crew(-86.2,75.4,0,K.lime,{skin:0,tool:1})
@@ -395,7 +396,7 @@ function dockInterior(e){
  sign('Freight lifts  ▼  Underway',-48.2,3.6,60.15,3.8,.5,K.tealX,Math.PI,K.cream)
  hazard(-51.8,60.0,7.2,.35,I2,K.amber,K.ink,0)
  // ---- Quarantine cage: the one magenta thing in the building. Set apart, mesh on four sides, beacon, lit sign.
- {const x0=-64.4,z0=65.5,w=4.8,d=4.0,hh=2.6
+ {const x0=-64.4,z0=65.5,w=4.8,d=5.0,hh=2.6
   slab([x0,z0,w,d],I1,K.magX);hazard(x0,z0-.3,w,.3,I2,K.mag,K.ink)
   for(const [ax,az,bx,bz] of [[x0,z0,x0+w,z0],[x0,z0+d,x0+w,z0+d],[x0,z0,x0,z0+d],[x0+w,z0,x0+w,z0+d]]){
     const L=Math.hypot(bx-ax,bz-az),n=Math.round(L/.3)
@@ -422,7 +423,7 @@ function dockInterior(e){
   box(-64.1,1.1,68.9,.04,.6,.8,K.cream);box(-64.05,1.15,68.9,.04,.3,.5,K.red)
  }
  // ---- Receiving at the west doors (berths 3 and 4): levellers, flush lintel headers & plates above y 4.80 m, clear loader throats.
- for(const [z0,z1,n] of [[71.2,75.8,'3'],[78.2,82.8,'4']]){
+ for(const [z0,z1,n] of [[71.2,75.8,'2'],[78.2,82.8,'3']]){
    const zm=(z0+z1)/2
    slab([-64.7,z0,1.9,z1-z0],I2,K.steel);hazard(-64.7,z0,.5,z1-z0,I3,K.amber,K.ink,1)
    box(-64.94,4.92,zm,.12,.24,4.8,K.ink2);box(-64.875,4.83,zm,.02,.06,4.6,K.amber,0,0,0,true)
@@ -437,7 +438,7 @@ function dockInterior(e){
  // ---- South intake tables. The three prep footprints end at z 64.4.
  // Keep the work at the staffed edge, with the hood supported from the rear.
  const top=1.05
- for(const [x,col,lab,hood,sc] of [[-64,K.mag,'Reject',K.mag,K.magD],[-57.4,K.teal,'3 · Unpack',K.amber,K.tealX],[-50.8,K.sky,'4 · Inspect','#cfeeff',K.skyD]]){
+ for(const [x,col,lab,hood,sc] of [[-64,K.mag,'Reject',K.mag,K.magD],[-57.4,K.teal,'Unpack',K.amber,K.tealX],[-50.8,K.sky,'Inspect','#cfeeff',K.skyD]]){
    const w=4.6, mid=x+w/2
    box(mid,(I1+.97)/2,62.6,4.35,.97-I1,3.02,K.slateD)
    box(mid,top-.04,62.7,w,.08,3.4,K.steel)
@@ -475,7 +476,7 @@ function dockInterior(e){
   for(const x of [-59.65,-57.15]){box(x,1.975,z,.26,3.95,.26,K.tealD);slab([x-.28,z-.28,.56,.56],I3,K.amber)}
   box(-58.4,3.95,z,2.86,.34,.4,K.tealD);box(-58.4,3.75,z,2.4,.06,.16,K.cream,0,0,0,true)
   box(-58.4,4.35,z,2.28,.54,.4,K.ink2)
-  sign('2 · Scan',-58.4,4.35,z-.22,2.2,.5,K.tealX,0,K.cream);sign('2 · Scan',-58.4,4.35,z+.22,2.2,.5,K.tealX,Math.PI,K.cream)
+  sign('Scan',-58.4,4.35,z-.22,2.2,.5,K.tealX,0,K.cream);sign('Scan',-58.4,4.35,z+.22,2.2,.5,K.tealX,Math.PI,K.cream)
   for(const x of [-59.0,-57.8])put('round',x,3.68,z,.1,.06,.1,K.cream,0,0,0,true)}
  // Totes that go home: roll cages at the east end beside the lift, cardboard going to the baler chute at the west wall.
  for(let i=0;i<3;i++)rollCage(-45.1,61.6+i*1.05,Math.PI/2,{cls:[K.sky,K.teal,K.lime][i],n:2})
@@ -1510,10 +1511,10 @@ function dug(e){
  const {I1,I2,I3}=TOP
  slab([-65.1,.6,15.4,24.8],TOP.B1,'#586f86')
  slab([-64.8,1.2,8.2,7.0],I1,'#1d6a73')                                        // pick cart park
- slab([-64.8,9.6,7.6,9.2],I1,'#2a4c7c')                                        // packing
+ slab([-64.8,9.6,7.6,9.2],I1,ctx.P.streets?'#5b8cb0':'#2a4c7c')                                        // packing
  slab([-64.8,20.4,6.8,5.0],I1,'#4a3f78')                                       // team base
  for(const [z,c,d] of [[1,CLS.amb,7],[9,CLS.chill,7],[17,CLS.froz,7]]){slab([-57.7,z,2.3,d],I1,c);slab([-57.7,z,2.3,.1],I2,K.ink);flatLabel(c===CLS.amb?'Ambient':c===CLS.chill?'Chilled':'Frozen',-56.5,I2,z+d/2,5.2,.8,K.ink,c,Math.PI/2)}
- slab([-65,12.0,15,1.1],I1,'#33406b')
+ slab([-65,12.0,15,1.1],I1,ctx.P.streets?'#3f6489':'#33406b')
  for(let x=-57;x>-64.5;x-=2.4)chevron(x,I1+.012,12.55,Math.PI,K.cream,.9)
  // Pick carts on the plan's 12 cart slots, colour by temperature class; the last two are loaded.
  for(let r=0;r<2;r++)for(let i=0;i<6;i++){
@@ -1521,6 +1522,7 @@ function dug(e){
    cart(x,z,Math.PI/2,{cls:cl,load:(i*3+r)%4!==0})
  }
  sign('Pick carts',-61.7,2.7,.45,3.0,.48,K.tealX,0,K.cream)
+ if(!ctx.P.streets){ // the new pack room is in park/crew-pack.mjs
  // Packing benches: three runs of bench, bagging rack above, lit task light, tote queue.
  for(const z of [10.2,15.0,17.2]){
    box(-61,.9,z,5.6,.07,1.1,K.steel);box(-61,.45,z,5.4,.86,.9,K.skyD)
@@ -1530,14 +1532,15 @@ function dug(e){
    for(const x of [-63.7,-58.4])beam([x,.9,z-.5],[x,2.3,z-.5],.03,K.steelD)
  }
  sign(ticket,-61.9,1.09,10.405,.48,.135,K.ink,Math.PI,CLS.chill)
+ }
  sign('2 · Pack',-58.1,3.4,12.56,1.9,.55,K.skyD,0,K.cream);sign('3 · Verify bay',-58.1,3.4,12.64,1.9,.55,K.skyD,Math.PI,K.cream)
  // Suspend the two-sided sign clear of the cart route.
  box(-58.1,3.4,12.6,1.96,.59,.06,K.ink)
  for(const x of [-58.8,-57.4])beam([x,3.69,12.6],[x,5.2,12.6],.025,K.ink)
  // Verify: scan stand on the aisle with a lit bay-number screen.
- box(-59.0,1.0,12.55,.5,2.0,.5,K.ink2);box(-59.0,1.5,12.28,.4,.5,.04,'#cfeeff',0,0,0,true);box(-59.0,2.05,12.55,.6,.1,.6,K.amber)
+ if(!ctx.P.streets){box(-59.0,1.0,12.55,.5,2.0,.5,K.ink2);box(-59.0,1.5,12.28,.4,.5,.04,'#cfeeff',0,0,0,true);box(-59.0,2.05,12.55,.6,.1,.6,K.amber)
  sign(ticket,-59,1.57,12.25,.37,.15,K.ink,0,CLS.chill)
- box(-59,1.37,12.245,.26,.025,.018,K.green,0,0,0,true)
+ box(-59,1.37,12.245,.26,.025,.018,K.green,0,0,0,true)}
  // Staging at the temperature blocks: cubby racks on their west faces, class-colour totes, strip curtains and icicles.
  for(const [z,cl,label,deep,t] of [[1,CLS.amb,'Ambient','#6b4a1a',null],[9,CLS.chill,'Chilled','#2d63b8','4°'],[17,CLS.froz,'Frozen','#4a3fb8','-18°']]){
    box(-55.45,1.0,z+3.5,.5,2.0,6.6,'#3a3e5e')

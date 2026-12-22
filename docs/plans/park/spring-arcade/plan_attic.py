@@ -43,7 +43,7 @@ def rooms_():
     for l,arr in ARCHES.items():
         for d,q in arr:
             x,z=ringpt(d+q*3.7,14.75-.09*int(l));r=.33-.11*int(l);solid(l,'arch',[round(x-r,2),round(z-r,2),2*r,2*r],2.5,f'arch{d}')
-    solid('2','table',[-34.6,39.7,2.3,1.9],.95,'conductor');solid('2','weaver',[-22.95,10.85,2,1.9],2.4,'weaver');solid('2','plinths',[-19.3,8.9,8.9,1.5],1.2,'perfume row')
+    solid('2','table',[-34.6,39.7,2.3,1.9],.95,'conductor');solid('2','weaver',[-22.95,12.03,2,1.9],2.4,'weaver');solid('2','plinths',[-19.3,8.9,8.9,1.5],1.2,'perfume row')
     solid('2','theatre',[6.6,44.9,6.3,.6],4.2,'root theatre')
     solid('2','table',[-5.1,4.85,.9,.62],.8,'folding table')
     solid('2','terrace',[4.4,46,9.2,5.6],1.6,'terrace')
@@ -97,7 +97,7 @@ def small_():
     # Cloud Garden
     p('bin',C,-25.2,18.6,E_);p('water',C,-29.4,16.4,S_);p('safety',C,-24.9,20.4,E_);p('bench',C,-22.6,17.6,N)
     p('tree',C,-19.6,17.6);p('tree',C,-16.6,40.2);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-20.2,40.9);p('planter',C,-13.2,40.8,E_)
-    p('cartbay',C,-22.6,35.8);p('bin',C,-24.9,40.4,E_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-16.6,16.5,S_);p('water',C,-24.9,34.4,E_)
+    p('cartbay',C,-22.6,35.8);p('bin',C,-24.9,40.4,E_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-15.4,16.95,S_);p('water',C,-24.9,34.4,E_)
     p('bench',C,-37.8,36.5,N);p('bin1',C,-39.4,36.6,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-32.6,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('safety',C,-30,52.55,N);p('lamp',C,-21,54.7)
     # Paper Lane
     p('bin',P,-8.6,8.1,N);p('bin',P,-.9,8.1,N);p('lamp',P,-5.6,8.1);p('lamp',P,.4,8.1);p('lamp',P,6.4,8.1);p('lamp',P,12.4,8.1);p('bench',P,3.4,7.95,N);p('bench',P,9.4,7.95,N);p('planter',P,-2.6,7.95,N)
@@ -141,7 +141,7 @@ def people_():
     walk=lambda path,n,seed,**k:walks.append(dict(level='2',path=[list(p) for p in path],n=n,seed=seed,**k))
     walk([(round(16.3*cos(tau*i/28),2),round(28+16.3*sin(tau*i/28),2)) for i in range(28)],18,41,closed=True)
     walk([(-7,10.6),(19,10.6)],8,42,closed=False)
-    walk([(-24,14.6),(-11,14.6)],3,43,closed=False)
+    walk([(-24,15.25),(-11,15.25)],3,43,closed=False)
     g=lambda x,z,ang,kind,seed:groups.append(['2',x,z,ang,kind,seed])
     g(30.5,20.1,W_,dict(type='watching',n=8,r=4.2),44);g(28.8,30.6,S_,dict(type='watching',n=6,r=3.9),45);g(18.6,34.2,E_,dict(type='watching',n=4,r=2.7),46)
     g(-30.9,22.4,S_,dict(type='watching',n=5,r=3.2),47);g(-16.4,13.4,S_,dict(type='friends',n=3),48);g(-12,13.2,S_,'pair',49)

@@ -221,7 +221,7 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
    const o=anchor('DUG')||{l:'0',b:D.floors[0][0]},c=centre(o.b),s=nav[o.l].easy(...c,30)
    notes.push(`the shift needs a ${k} spot`);if(s)sites.push({kind:k,l:o.l,x:s[0],z:s[1]+.6,y:1,stand:s,tag:k==='bay'?'1':'',car:[s[0]-3,s[1]],temp:'ambient'})
  }
- const world={levels:D.levels,grids,nav,links,landings,eye,addresses,sites,rooms,notes,openings,
+ const world={lane,levels:D.levels,grids,nav,links,landings,eye,addresses,sites,rooms,notes,openings,
    of(k){return this.sites.filter(s=>s.kind===k)},
    roomAt(l,x,z){for(const [k,r] of Object.entries(rooms))if(r.level===l&&x>=r.b[0]&&x<=r.b[0]+r.b[2]&&z>=r.b[1]&&z<=r.b[1]+r.b[3])return k}}
  world.routes=new Routes(world)
@@ -254,6 +254,28 @@ export function shelfWork(world,list){
    world.sites.push({...q,y:q.y-world.levels[q.l]+.12,kind:'task',tag:'',stand,nx,nz,yaw:Math.atan2(-nx,-nz),room:world.roomAt(q.l,q.x,q.z)});n++
  }
  return n
+}
+/**
+ * Send every product to the packs that really stand on a shelf. `where(key,near)` lists them, front ones first.
+ * A place without cart room is passed over for the next one. Returns the products with no pack anybody can reach.
+ */
+export function shelfPlaces(world,products,where){
+ const b=world.of('bench')[0],missed=[];if(!b)return products
+ const r=world.routes.to({l:b.l,x:b.stand[0],z:b.stand[1]},true),flat={}
+ const reach=(l,s)=>world.routes.cost(flat[l]??=world.routes.level(r,l,true),l,s)<Infinity
+ for(const p of products){
+   const old=world.addresses.find(a=>a.key===p.key),tried=[]
+   for(const q of where(p.key,old&&{level:old.l,x:old.x,z:old.z})){
+     const l=String(q.level),nav=world.nav[l];if(!nav||tried.some(t=>t.level===q.level&&t.ang===q.ang&&Math.hypot(t.x-q.x,t.z-q.z)<.8))continue
+     tried.push(q);if(tried.length>8)break
+     const nx=Math.sin(q.ang),nz=-Math.cos(q.ang),stand=nav.easy(q.x+nx*.95,q.z+nz*.95,.8,(X,Z)=>(X-q.x)*nx+(Z-q.z)*nz>.3);if(!stand||!reach(l,stand))continue
+     const packs=where(p.key,{level:l,x:q.x,z:q.z}).filter(t=>t.level===q.level&&t.run===q.run&&Math.cos(t.ang-q.ang)>.9&&Math.hypot(t.x-q.x,t.z-q.z)<1.3).slice(0,12)
+     const a=old||{...p,lane:null},[w,h]=p.size.map(v=>v/1000);if(!old){for(const s of p.slots||[]){const k=world.lane(s);if(k&&reach(k.l,k.stand)){a.lane=k;break}}world.addresses.push(a)}
+     Object.assign(a,{l,x:q.x,z:q.z,y:q.y-world.levels[l]+h/2,w,h,nx,nz,stand,packs,loose:false,face:null});tried.ok=true;break
+   }
+   if(!tried.ok)missed.push(p)
+ }
+ return missed
 }
 export const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway',clock:'Clock Garden',collect:'Figure Vault',cloud:'Cloud Garden'}
 function switches(D,nav,links,sites,{x:hx,z:hz}){

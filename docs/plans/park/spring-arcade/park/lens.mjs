@@ -9,6 +9,7 @@
 import * as T from 'three'
 import {light,FIELD} from './light.mjs'
 import {power} from './power.mjs'
+import {tide,TIDE} from './turn.mjs'
 
 const VERT='out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}'
 const HEAD='precision highp float;precision highp sampler3D;in vec2 uv;\n'
@@ -42,10 +43,11 @@ export function makeLens(renderer){
  const chain=[0,1,2,3,4].map(()=>new T.WebGLRenderTarget(4,4,half)),up=[0,1,2,3].map(()=>new T.WebGLRenderTarget(4,4,half))
  const tri=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(new Float32Array(9),3)),null),scene=new T.Scene(),cam=new T.OrthographicCamera()
  tri.frustumCulled=false;scene.add(tri)
- const view={tDepth:U(depth),uInv:U(new T.Matrix4()),uProj:U(new T.Matrix4()),uTurn:U(new T.Matrix3()),uEye:U(new T.Vector3()),uPx:U(new T.Vector2()),uField:light.uPkField,uLamp:light.uPkLamp,uMin:U(FIELD.min),uSize:U(FIELD.size),uAir:U(new T.Vector4()),...power}
+ const view={tDepth:U(depth),uInv:U(new T.Matrix4()),uProj:U(new T.Matrix4()),uTurn:U(new T.Matrix3()),uEye:U(new T.Vector3()),uPx:U(new T.Vector2()),uField:light.uPkField,uLamp:light.uPkLamp,uMin:U(FIELD.min),uSize:U(FIELD.size),uAir:U(new T.Vector4()),...power,...tide}
 
- const pCopy=pass(`${DEPTH}${POWER}uniform sampler2D tMap;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;out vec4 o;void main(){o=texture(tMap,uv);if(!(o.r+o.g+o.b<1e4))o=vec4(0.,0.,0.,1.);o.rgb=clamp(o.rgb,0.,12.);
-  if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);o.rgb*=dim(uEye+uTurn*p,-p.z,o.a-1.,uv,uPx.y/uPx.x);}}`,{...view,tMap:U(main.texture)})
+ const pCopy=pass(`${DEPTH}${POWER}${TIDE}uniform sampler2D tMap;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;out vec4 o;void main(){o=texture(tMap,uv);if(!(o.r+o.g+o.b<1e4))o=vec4(0.,0.,0.,1.);o.rgb=clamp(o.rgb,0.,12.);
+  if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);o.rgb*=dim(uEye+uTurn*p,-p.z,o.a-1.,uv,uPx.y/uPx.x);}
+  if(uTide.y>.001&&raw(uv)<1.)o.rgb=turnOfTide(o.rgb,uEye+uTurn*view(uv));}`,{...view,tMap:U(main.texture)})
  const pGather=pass(`${DEPTH}
  ${POWER}uniform sampler2D tCopy;uniform mat4 uProj;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;uniform vec4 uAir;
  layout(location=0) out vec4 oA;layout(location=1) out vec4 oB;
@@ -99,7 +101,7 @@ export function makeLens(renderer){
  const pUp=pass(`uniform sampler2D tMap,tBase;uniform vec2 uPx;uniform float uMix;out vec4 o;void main(){vec2 h=uPx;vec4 s=texture(tMap,uv+vec2(-2.*h.x,0.))+texture(tMap,uv+vec2(2.*h.x,0.))+texture(tMap,uv+vec2(0.,2.*h.y))+texture(tMap,uv+vec2(0.,-2.*h.y));
   s+=(texture(tMap,uv+vec2(-h.x,h.y))+texture(tMap,uv+h)+texture(tMap,uv+vec2(h.x,-h.y))+texture(tMap,uv-h))*2.;o=texture(tBase,uv)+s/12.*uMix;}`,{tMap:U(null),tBase:U(null),uPx:U(new T.Vector2()),uMix:U(1)})
  const pPrint=pass(`${DEPTH}
- ${POWER}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
+ ${POWER}${TIDE}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
  uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uWear;
  // How sharply the surface bends at p, from depth alone. A flat plane is exactly 0 because this depth is linear in 1/distance.
  float bend(vec2 e,float d,float a,float tan_){float l=raw(uv-e),r=raw(uv+e),k=d-a;float jl=abs(l-d)/abs(k),jr=abs(r-d)/abs(k),lim=tan_*7.;return jl>lim||jr>lim?0.:(l+r-2.*d)/(k*tan_);}
@@ -109,6 +111,7 @@ export function makeLens(renderer){
  void main(){
   vec4 m=texture(tMain,uv);vec3 c=m.rgb;if(!(c.r+c.g+c.b<1e4))c=vec3(0.);
   if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);c*=dim(uEye+uTurn*p,-p.z,m.a-1.,uv,float(textureSize(tMain,0).x)/float(textureSize(tMain,0).y));}
+  if(uTide.y>.001&&raw(uv)<1.)c=turnOfTide(c,uEye+uTurn*view(uv));
   if(uFull>.5){
    float z=-view(uv).z;vec2 b=uv/uHalf-.5,f=fract(b);vec2 q0=(floor(b)+.5)*uHalf;vec4 A=vec4(0.),B=vec4(0.);float w=0.;
    for(int i=0;i<4;i++){vec2 d=vec2(i&1,i>>1);vec2 q=q0+d*uHalf;vec4 bb=textureLod(tB,q,0.);float k=mix(1.-f.x,f.x,d.x)*mix(1.-f.y,f.y,d.y)*(1./(1e-3+abs(bb.a-z)/(z*.02+.02)))+1e-5;A+=textureLod(tA,q,0.)*k;B+=bb*k;w+=k;}

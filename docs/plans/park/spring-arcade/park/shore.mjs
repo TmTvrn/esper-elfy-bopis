@@ -49,8 +49,14 @@ const LEVEL=[[-72,41,-1.5,91],[-112,-70,54,93],[-96,-69,-1,33],[-60,-8,-41,-13.5
 const BERMS=[[-140,-17,-100,-17,1.7,3.7],[-146,-1.6,-100,-1.6,1.1,2.8],[-141,15.5,-103,15.5,3.4,6.6],[-146,60.4,-118,60.4,1.7,3.4],[-146,-38,-84,-36,3.2,6.5],[-66,-60,-30,-72,2.6,10],[-34,-52,-24,-56,.9,7],
  [30,-101,74,-97,4.6,10],[-22,-92,-4,-100,3.4,9],[82,-14,84,-4,2,8],[104,-24,112,116,6.5,15],[-10,132,60,134,5,12],[74,72,74,96,2.4,8]]
 // Where nothing may grow: paving, buildings and beds that carry their own planting.
-const PAVED=[[-72,41,-9.4,91],[-112,-70,54,93],[-96,-69,-1,33],[-58.6,-8,-37.6,-14.6],[-82,-20,-42,-37.6],[-64,-39,-13.6,-5.4],[-40,-18,-12.8,-10.6],[-9,9,-37,-8],[9,33,-20.5,-8.6],[9.4,20,-32.8,-21],[19.4,39,-41,-26.2],
+// The pool under the ferns beside the promenade, fed by four falls off the front of the building.
+const FERN=curve([[9.7,-17.5],[9.05,-20],[8.95,-23],[9.1,-26.4],[9.9,-28.6],[12,-29.3],[14.4,-28.7],[16.2,-27],[16.7,-24.4],[16.1,-21.9],[16.3,-19.8],[15.1,-18.1],[13,-17.3],[11.2,-17],[9.7,-17.5]],1).slice(0,-1)
+const TIERS=[[22.9,-13.7,6.25,2.75],[20.67,-15.48,4.53,2.35],[17.99,-16.75,3.07,2.3],[15.31,-18.02,1.61,2.25]] // x, z, height, half width; the rocks are in arrival.mjs
+const PAVED=[[-72,41,-9.4,91],[-112,-70,54,93],[-96,-69,-1,33],[-58.6,-8,-37.6,-14.6],[-82,-20,-42,-37.6],[-64,-39,-13.6,-5.4],[-40,-18,-12.8,-10.6],[-22,-15.6,-21.2,-9],[-9,9,-37,-8],[9,33,-20.5,-8.6],[18,38.5,-41,-26.6],
  [40,73,-3,56],[40,51,-14.5,-2],[-152,-57,-30,-20.5],[-152,-62,-13.6,-5.4],[-152,-93,22.4,30.6],[-152,-93,.4,8.6],[-152,-69,32.4,56.5],[-152,-111,64.4,81],[-153,-86,79,131],[4,15,-94,-83.6]]
+// Where feet leave the paving: from the walk to the picnic lawn, and on to the open grass where kites go up.
+const DIAG=[[7,-32.4],[10,-34],[21,-40]] // the walk from the landing to the promenade
+const TROD=curve([[-17.6,-47.5],[-20.5,-49.6],[-24,-51.6],[-26.6,-55.6],[-24.4,-59.8],[-18.6,-61.6],[-12.4,-60.8]],1)
 const DECKWAY=[[7,-32.4],[21,-40]]
 const gap=([a,c,b,d],x,z)=>Math.hypot(Math.max(a-x,x-c,0),Math.max(b-z,z-d,0))
 let rail
@@ -102,6 +108,7 @@ function meadow(){
   let c=mix(OUT.moss,OUT.moss2,clamp(noise(x*.09,z*.09)*1.15-.08+r*.22))
   c=mix(c,'#b9d86a',step(.52,.86,noise(x*.06+40,z*.06))*.62);c=mix(c,'#2c7f74',step(.55,.9,noise(x*.05,z*.05+60))*.55)
   if(w<2.6)c=mix(c,'#c9b46f',.35*(1-w/2.6))
+  const f=near(TROD,x,z)[0];if(f<1.5)c=mix(c,'#cfa777',.72*(1-f/1.5)**.6)
   if(flat<.86)c=mix(c,'#6d8f5a',.4)
   if(d<3)c=mix('#8f9a5e',c,step(.5,3,d))
   return c
@@ -140,6 +147,10 @@ function water(){
  fall({level:'0',group:'Site',from:[43.7,21.2,-4],to:[44.1,11.7,-5.9],w:2.1,tone:'river',bow:.4})
  fall({level:'0',group:'Site',from:[44.1,11.6,-6.3],to:[44.6,.2,-8.7],w:2.7,tone:'river',bow:.4})
  pool({level:'0',group:'Site',y:.13,outline:POOL,tone:'river',flow:[.12,-.3],foam:.9})
+ pool({level:'0',group:'Site',y:.145,outline:FERN,tone:'lagoon',flow:[-.1,-.35],foam:.55})
+ TIERS.forEach(([x,z,y,w],i)=>{const [u,v,h]=TIERS[i+1]||[12.7,-19.4,.0],l=Math.hypot(u-x,v-z),ex=(u-x)/l,ez=(v-z)/l,o=[];for(let k=0;k<14;k++)o.push([x+cos(k*tau/14)*w*.86,z+sin(k*tau/14)*1.28])
+  pool({level:'0',group:'Site',y:y+.185,outline:o,tone:'lagoon',flow:[ex*.6,ez*.6],foam:.3})
+  fall({level:'0',group:'Site',from:[x+ex*1.35,y+.19,z+ez*1.35],to:[u-ex*(i===3?.4:.85),h+(i===3?.15:.19),v-ez*(i===3?.4:.85)],w:w*.98,tone:'lagoon',bow:.35})})
  ribbon({level:'0',group:'Site',y:STREAM.map((_,i)=>.13-.09*i/(STREAM.length-1)),path:STREAM,w:STREAM_W,speed:1.1,tone:'river',foam:.4})
 }
 // A bank of stones along a line: inner edge in the water, crest, then down into the grass. o: how far out, how high.
@@ -156,6 +167,7 @@ function stones(){
  hero('Shore · banks and paving','Site',b=>{
   bank(b,BANK,{skip:([x,z])=>sandy(x,z)>.2||Math.hypot(x-59.8,z+30)<2.6||x<38.6,seed:3})
   bank(b,POOL,{closed:true,flip:-1,skip:([x,z])=>Math.hypot(x-47.4,z+12.8)<1.3,k:1.15,y:.1,seed:8})
+  bank(b,FERN,{closed:true,flip:-1,skip:([x,z])=>x<9.35||Math.hypot(x-13.6,z+18)<2,k:.72,y:.1,seed:55})
   const L=STREAM.map((p,i)=>{const [nx,nz]=sideways(STREAM,i);return[[p[0]+nx*STREAM_W/2,p[1]+nz*STREAM_W/2],[p[0]-nx*STREAM_W/2,p[1]-nz*STREAM_W/2]]}).slice(0,-3)
   bank(b,L.map(p=>p[0]),{k:.7,y:.05,seed:21});bank(b,L.map(p=>p[1]),{flip:-1,k:.7,y:.05,seed:34})
   // Ledges the falls strike, each with a lip of wet stone.
@@ -196,7 +208,7 @@ const GROVES=[ // x, z, half widths, count, mix of kinds
  [72,-20,7,5,7,'cac'],[84,-12,8,8,9,'abc'],[106,-6,10,14,14,'abdb'],[110,34,11,26,26,'aabdb'],[108,88,12,26,24,'abdcb'],[-118,16,20,3.4,11,'cac'],[-122,-17,18,1.8,8,'cb'],[-114,-37,30,3.4,16,'abda'],[-134,60.4,11,1.6,5,'cb'],
  [26,130,34,6,26,'babd'],[-50,136,24,4,14,'bab'],[88,112,10,14,12,'abd'],[74,84,6,10,8,'bca'],[-30,-55,7,5,4,'ca']]
 function plant(){
- const free=(x,z,m)=>near(LAKE,x,z,true)[0]>m&&!within(LAKE,x,z)&&near(WALK,x,z)[0]>m&&near(STREAM,x,z)[0]>m+1&&near(DECKWAY,x,z)[0]>2.4&&!PAVED.some(r=>gap(r,x,z)<.35)&&sandy(x,z)<.05
+ const free=(x,z,m)=>near(LAKE,x,z,true)[0]>m&&!within(LAKE,x,z)&&near(WALK,x,z)[0]>m&&near(STREAM,x,z)[0]>m+1&&near(DECKWAY,x,z)[0]>2.4&&near(TROD,x,z)[0]>.9&&near(DIAG,x,z)[0]>1.7&&!within(FERN,x,z)&&near(FERN,x,z,true)[0]>m*.6&&!PAVED.some(r=>gap(r,x,z)<.35)&&sandy(x,z)<.05
  const clear=(x,z,y,r,h)=>!ctx.D.track.some(([u,v,t],i)=>i%6===0&&Math.hypot(x-u,z-v)<r+2.6&&y+h>t-1.6)
  let k=0
  for(const [gx,gz,rx,rz,n,kinds] of GROVES)for(let i=0,made=0;made<n&&i<n*8;i++){k++

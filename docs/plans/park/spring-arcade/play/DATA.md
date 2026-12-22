@@ -30,7 +30,7 @@ A land without a `power` job gets its switch on the wall nearest its staff door.
 
 ## Products
 
-The unit on a shelf is found by its box: `x y w h d n cols rows` in `stock.json`. A model that stays inside that box, plus a centimetre, is used as the product. One that sticks out, or stands elsewhere, is not found, and a printed pack stands in.
+`ctx.stock.where(key)` comes first: `shelfPlaces()` sends each product to the nearest packs that stand there and have cart room, and lists the rest in `study.work.world.astray`. Without it, the unit on a shelf is found by its box: `x y w h d n cols rows` in `stock.json`. A model that stays inside that box, plus a centimetre, is used as the product. One that sticks out, or stands elsewhere, is not found, and a printed pack stands in.
 
 ## Room to work
 

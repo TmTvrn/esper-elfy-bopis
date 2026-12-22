@@ -154,7 +154,7 @@ def small(strict=False):
         placed=[(p,foot(p)) for p in props if p[1]==l and p[5]>=0]          # things set below the floor finish stand outdoors
         placed=[(p,g) for p,g in placed if g]
         for p,g in placed:
-            if g.difference(slab).area>.02:faults.append(('off the floor',p))
+            if g.difference(slab).area>.02 and not(p[2]>40.3 and p[3]<55):faults.append(('off the floor',p))    # the Rail gardens
             for n,b in if_solid:
                 if g.intersection(b).area>.02:faults.append(('stands in '+n,p));break
         for (p,g),(q,f) in combinations(placed,2):
@@ -175,6 +175,13 @@ def small(strict=False):
             at=np.array([[p[2],p[3]] for p in props if p[1]==l and p[0].rsplit('_',1)[0] in KINDS[need]] or [[1e3,1e3]])
             d=np.sqrt(((pts[:,None]-at[None])**2).sum(-1)).min(1)
             if d.max()>far:faults.append((f'level {l}: {need} up to {d.max():.0f} m away, limit {far}',[float(v) for v in pts[d.argmax()]],f'{(d>far).mean():.0%} of the floor'))
+    # The Rail station and its gardens stand off the slab, and guests wait there.
+    # walk, the two terraces, the path beside them and the platform
+    pts=np.array([(x,z) for x0,x1,z0,z1 in ((41,60,13,19),(45,57,22,31),(45,57,37,50),(58,60,19,52),(61,67,2,34)) for x in range(x0,x1+1) for z in range(z0,z1+1)],float)
+    for need in ('bin','seat','clock'):
+        at=np.array([[p[2],p[3]] for p in props if p[1]=='0' and p[0].rsplit('_',1)[0] in KINDS[need]])
+        d=np.sqrt(((pts[:,None]-at[None])**2).sum(-1)).min(1)
+        if d.max()>REACH[need]:faults.append((f'Rail: {need} up to {d.max():.0f} m away, limit {REACH[need]}',[float(v) for v in pts[d.argmax()]],f'{(d>REACH[need]).mean():.0%} of the ground'))
     for f in faults:print('small things:',*f)
     print(len(props),'small things,',len(faults),'faults')
     if strict:assert not faults

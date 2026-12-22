@@ -24,6 +24,7 @@ import {setRegions,moveObjects,movePoint} from './park/relocate.mjs'
 import {startMoves} from './park/moves.mjs'
 import {theatre,sluice} from './theatre.mjs'
 import {workShift} from './play/index.mjs'
+import {touch} from './park/touch.mjs'
 import {streets} from './park/streets.mjs'
 import {landFront} from './park/land-front.mjs'
 import {landNorth} from './park/land-north.mjs'
@@ -38,6 +39,8 @@ import {makeLens} from './park/lens.mjs'
 import {tuner} from './park/tune.mjs'
 import {finishWater} from './park/water.mjs'
 import {finale,finaleOn} from './park/finale.mjs'
+import {turn,turnOn} from './park/turn.mjs'
+import {worn} from './park/worn.mjs'
 import {HOURS,isNight,dayAt,setSky,paintSky,skyTime,hang} from './park/sky.mjs'
 import {buildPower,setPower,tickPower,powerAt,regionAt,powerKeys,power} from './park/power.mjs'
 import {night as streetNight} from './park/surfaces.mjs'
@@ -147,7 +150,7 @@ const views={
  'artSoundRoom':["Listening Room · Pulse Garden and Echo stations",'1',[-13.5,7.65,63.5],[-11.5,7.3,72],66,"The Pulse Garden bead lamp stands in front of the Echo Mix and Echo Drums stations."],
  'artSoundPod':["Listening Room · Pixel Pod",'1',[-16.2,7.65,74.2],[-16.4,7.2,77.3],60,"The pocket rhythm pod, built in the Taffy Circuit look as a comparison candidate."],
  'artCurioGrin':["Grin Theatre · Split Grins logo",'1',[-30,7.65,53.5],[-30,8.0,59.7],60,"The Split Grins sign over the theatre entrance, read from the Loop."],
- 'artCastGrins':["Grin Theatre · Split Grins cast",'G',[-37.4,2.5,64.3],[-37.4,2.2,61.0],70,"The six retail character figures on their plum plinth in the south-west corner of the theatre."],
+ 'artCastGrins':["Grin Theatre · Split Grins cast",'G',[-25.25,2.9,65.4],[-25.25,2.4,61.0],70,"The six retail character figures on their plum plinth beside the way in."],
  'artCastLining':["Grin Theatre · Madam Lining",'G',[-36.6,2.5,65.6],[-37,2.0,68.4],62,"Madam Lining and her trinket cupboard in the cabinet 13 nook."],
  'artCastSniffle':["Agate Lagoon · Sniffle",'0',[-31,1.7,48.3],[-35,1.05,48.3],62,"Sniffle floating in her own little cabinet at the end of the Tideworks aisle."],
  'artGooQuiver':["Goo Sluice · Quiver Glop",'0',[-33.2,1.7,30.8],[-38.3,2.8,30.6],66,"The pink Quiver Glop peeks over the green tank between two goo falls."],
@@ -274,6 +277,13 @@ for(const v of Object.values(views))if(v[1]!=='all'){
 }
 // New rooms north of the spring, in the present plan's coordinates.
 Object.assign(views,{
+ frontKeel:["Tide Court · Under the Keel","0",[0,1.62,8.5],[0,3.4,28],62,"The sixth boat lies over the way in. The spring's channel runs under it to the road."],
+ frontPost:["Star Post · Sorting drum and tills","0",[-14,1.62,10.9],[-30,1.8,4],62,"Six lanes, a self-pay ring, and glass tubes that carry the parcels."],
+ frontCollect:["Collect · Your orders","0",[2.6,1.62,3.7],[11,2.1,3.7],62,"Scan, wait on a stool, take the bag. The boards show every order."],
+ frontMeet:["Tide Court · Meeting star","0",[14,1.62,14.9],[22,2,4],62,"A ring seat round Ollo, with first aid and the calm room behind."],
+ frontPipe:["Pipe Row · Filter wheel","0",[-16.5,1.62,36.2],[-26,2.4,24],62,"All the goo passes the wheel and leaves as clean water."],
+ frontSluice:["Goo Sluice · Creature row","0",[-32.6,1.62,20.2],[-35.6,1.3,26],62,"Geyser, Wrack and Plasmo stand along the tank."],
+ frontMural:["Agate Lagoon · Wet paint","0",[-31.5,1.62,55.9],[-30.8,2.1,52],84,"The mural is half done and still dripping."],
  northRelay:["Switchyard · Relay arch","0",[-11.6,1.62,70.9],[-7.8,2.7,75],84,"Two hands join one controller over the way in. The arch is also a wall of games."],
  northCourt:["Switchyard · Turntable court","0",[8.6,1.62,61],[14,1.7,67.6],70,"The yard engine waits on its table. Ink Arcade opens behind it and the canyon runs on to the east."],
  northMech:["Understone · Sleeping mech","0",[5.6,1.62,58],[0.6,2.2,67],74,"The shell plates are shelves. One raised finger lights the build table."],
@@ -547,12 +557,14 @@ function grinTest(solid){
 const work=workShift({canvas,renderer,world,cam,ctx,draw,deck:l=>{deck=l},back:()=>choose(selected),moving:()=>motion,
  whole(){if(cut){cut=false;show()}},                                         // put the roofs back before walking under them
  stay(l,at,y,t){deck=l;cut=false;yaw=y;tilt=t;cam.near=.045;cam.position.copy(at);cam.updateProjectionMatrix();show();aim()}}) // the camera stays where the walk ended
+touch({ctx,cam,world,work,ready,walking:()=>!cut,moving:()=>motion,dirty:()=>{dirty=true},
+ look:()=>({yaw,tilt}),aim:(y,t)=>{yaw=y;tilt=t;aim()}})
 /** The time of day, 0 to 24 or a name from HOURS. Cheap enough to call every second while a shift runs. */
 function setHour(h){
  h=typeof h==='string'?HOURS[h]:h;const turn=isNight(h)!==night;hour=h;night=isNight(h)
  if(turn)return lighting()
  day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
 }
-window.study={culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
 // The page round the park: opening card, map, places.
 page({ctx,cam,views,levels,choose,state:()=>({deck,cut})})

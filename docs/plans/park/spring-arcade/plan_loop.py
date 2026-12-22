@@ -35,8 +35,6 @@ def rooms_():
     # Showground. The bandstand goes 8 m north, its host to the concourse, the cabinets stay in the arcade.
     cluster('BAND','1',[25.7,29.8,14.7,5.8],('1',25.7,37.8,0))
     cluster('BANDTOP','1',[25.7,23.9,14.7,5.9],('1',25.7,31.9,0),y=(8.75,12))
-    # The Split Grins stand leaves the lift doors free and stands on the far side of the curtain.
-    cluster('GRINS','G',[-39.8,60.32,4.8,1.45],('G',-27.6,60.32,0),y=(1.4,4.6))
     cluster('HOST','1',[28,25.4,4.3,3.3],('1',19.2,36.2,0),y=(5.9,8.75))
     for q in solids:
         if q['room']=='SHOW' and q['k']=='screen':q['b'][1]+=8;q['room']='STAGE'
@@ -64,9 +62,13 @@ def rooms_():
     for x in (-34.9,-28.4):solid('G','rail',[x,63.45,3.3,.2],.75,'house')
     solid('1','bench',[-18.35,37.5,1.5,.85],1,'mender');solid('1','post',[18.95,16.8,.4,.4],1.7,'height');solid('1','easel',[-16.8,12.6,.8,.6],1.3,'pot')
     solid('1','settee',[-30.75,25.9,.62,8],.75,'cove');solid('1','settee',[-29.65,25.15,3.4,.68],1.1,'cove')
+    solid('G','stand',[-27.6,60.4,4.75,1.4],2.8,'Split Grins')
     solid('1','vitrine',[-2.3,63.05,8.25,1.4],3,'parade');solid('1','plinth',[-1.95,72.65,2.5,2.45],.4,'parade')
     solid('1','pantry',[-26.2,12.4,7,.85],2.9,'cold');solid('1','pantry',[-26.1,15.8,9.9,2.85],2.6,'middle')
     solid('1','pantry',[-25.2,21.4,5.7,.6],1.6,'snack');solid('1','pantry',[-26.6,13.25,.6,1.5],2.4,'grown')
+    # Pick shelves for the online pantry lines (park/pantry.mjs): gondola, chilled case, freezer.
+    solid('1','pantry',[-28.8,19.2,.9,3.2],1.9,'gondola');solid('1','pantry',[-28.5,16.07,1.7,.66],1.75,'chilled');solid('1','pantry',[-29.4,18.43,1.3,.68],1.1,'frozen')
+    for l,b,h in (('2',[35.17,36.15,.36,1.2],1.6),('2',[-21.25,5.45,.45,1.1],2),('0',[-28.66,29.51,.18,.98],1.6)):solid(l,'pantry',b,h,'rack')
     solid('1','stage',[27.6,39.1,7.6,3.75],1,'band');[solid('1','rail',b,1.1,'marble') for b in ([-16.7,39.2,2.4,.2],[-14.5,39.4,.2,2.2])]
 def lay():
     rooms_()
@@ -159,7 +161,7 @@ def small_():
     p('bench',G,38.9,31.2,W_)
     p('fig_wander_stage',G,38.75,15.3,W_)                      # puppet stage beside the south-east stair
     # figures with floor of their own
-    for who,kind,land,l,x,z,ang,y,k in (('big_harp','podium','clock',G,-14.2,73.4,S_,.4,.913),('orbitot','dome','clock',C,-28.9,49.6,S_,.93,.35),('hush_behind','plinth','midway','G',-20.75,63.4,W_,.45,.777)):
+    for who,kind,land,l,x,z,ang,y,k in (('big_harp','podium','clock','1',-14.2,73.4,S_,.4,.913),('orbitot','dome','clock','1',-28.9,49.6,S_,.93,.35),('hush_behind','plinth','midway','G',-20.75,63.4,W_,.45,.777)):
         put(kind,land,l,x,z,ang);put('fig_'+who,'',l,x,z,ang,y=y,s=k)
     # Backstage
     q=lambda k,x,z,a=0,**o:put(k,'','1',x,z,a,**o)

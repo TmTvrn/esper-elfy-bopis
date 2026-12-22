@@ -227,7 +227,9 @@ function tidekeeper(){
  {const o=builder();for(const q of [-.66,.66])o.bar(Array.from({length:48},(_,i)=>{const a=tau*i/48;return [(R+q)*cos(a),Y(a)+.04,(R+q)*sin(a)]}),.032,{c:GOLD,n:5,seg:96,closed:true})
   for(let i=0;i<48;i++){const a=tau*(i+.5)/48;o.ball(.05,(R+.66)*cos(a),Y(a)-.1,(R+.66)*sin(a),{c:'#fff0b8',glow:true})}
   for(let i=0;i<6;i++){const a=rad(312)-tau*i/6;if(i===0){o.ring(.9,.05,R*cos(a),Y(a)+.2,R*sin(a),{c:'#fff3c4',glow:true,rx:PI/2,n:28,s:[1.35,1,1]});for(let j=0;j<8;j++){const q=tau*j/8;o.ball(.07,R*cos(a)+1.1*cos(q),Y(a)+.2,R*sin(a)+.85*sin(q),{c:'#ffe49a',glow:true,gem:true})}continue}
-   o.at(R*cos(a),Y(a)+.06,R*sin(a),-(a+PI/2)+PI,()=>boat(o,i),.86)}
+   // each boat its own group, hung at its waterline, so park/moves.mjs can bob it
+      const q=builder(),p=V(R*cos(a),Y(a),R*sin(a)),ride=new T.Group(),hull=new T.Group();ride.name='orbit-boat';ride.position.copy(p);hull.position.copy(p).negate();ride.add(hull);O.add(ride)
+      q.at(R*cos(a),Y(a)+.06,R*sin(a),-(a+PI/2)+PI,()=>boat(q,i),.86);put(hull,q,{name:'boats'})}
   put(O,o,{name:'boats'})}
 }
 
@@ -278,9 +280,16 @@ function helix(){
      band(11.1,11.34,.012,GOLD);band(11.34,13.66,0,flat?'#8a6fb8':i%2?'#5b4588':'#64509a');band(13.66,13.9,.012,GOLD)
      if(flat)band(11.5,11.62,.016,'#ffe0a0');if(flat)band(13.38,13.5,.016,'#ffe0a0')
      face(13.9,.012,-.34,VIOLET,true);face(13.92,-.27,-.34,GOLD,true);face(11.1,.012,-.34,VIOLET,false);face(11.08,-.27,-.34,GOLD,false);face(11.085,-.1,-.17,'#7ff2ee',false,b,{glow:true})
-     const [A,D]=P(11.1,-.34),[E,F]=P(13.9,-.34);q(A,D,F,E,{c:'#241a44'})
-     // coffers under the ramp
-     if(y0>1.7&&!flat){const A1=at(am,12.5,(y0+y1)/2-.4);b.at(...A1,-am,()=>{b.lathe([[.5,.04],[.42,-.02],[0,-.03]],0,0,0,{n:8,c:'#6d5096'});b.ring(.42,.03,0,-.02,0,{c:GOLD,rx:PI/2,n:8,m:4});b.ball(.16,0,-.07,0,{c:'#ffd98c',glow:true,s:[1,.7,1]});for(let k=0;k<4;k++)b.ball(.1,.27*cos(k*PI/2),-.03,.27*sin(k*PI/2),{c:'#ffb8d2',s:[1.2,.4,.7],ry:-k*PI/2,detail:0})})}
+     // Painted underside: a harlequin of land colours between brass ribs, a star in each length and small lights down both edges.
+     const U=(a,r,y)=>at(a,r,y-.34),ym=(y0+y1)/2,low=y0<1.7,hue=[['#45b9b0','#86ecd9'],['#d76a96','#ffa9c0'],['#e39350','#ffd596'],['#8a76d2','#c4b2f4']][Math.floor(i/6)%4]
+     const top=U(am,11.62,ym),bot=U(am,13.38,ym),l=U(a0,12.5,y0),r=U(a1,12.5,y1),mid=U(am,12.5,ym-.07)
+     if(low){const [A,D]=P(11.1,-.34),[E,F]=P(13.9,-.34);q(A,D,F,E,{c:'#4a3a86'})}else{
+       const [A,D]=P(11.1,-.34),[E,F]=P(13.9,-.34),v=i%2?'#6b58b8':'#7c68c4'
+       b.tri(A,D,top,{c:'#9a82d8'});b.tri(F,E,bot,{c:'#9a82d8'});for(const t of [[A,top,l],[D,r,top],[F,bot,r],[E,l,bot]])b.tri(...t,{c:v})
+       b.tri(l,top,mid,{c:hue[1]});b.tri(top,r,mid,{c:hue[0]});b.tri(r,bot,mid,{c:hue[1]});b.tri(bot,l,mid,{c:hue[0]})
+       b.bar([U(a0,11.12,y0-.03),U(a0,11.7,y0-.1),U(a0,13.3,y0-.1),U(a0,13.88,y0-.03)],.05,{c:i%2?GOLD:LILAC,n:4,smooth:false})
+       b.ball(.12,...U(am,12.5,ym-.09),{c:'#ffd98c',glow:true,gem:true,s:[1,.7,1]})
+       for(const R of [11.28,13.72])for(const t of [.25,.75])b.ball(.042,...U(lerp(a0,a1,t),R,lerp(y0,y1,t)-.03),{c:'#ffe6a8',glow:true,detail:0})}
    }
    if(y0<1.0&&!clear)for(const [r,o] of [[13.88,true],[11.12,false]]){const A=at(a0,r,y0-.3),D=at(a1,r,y1-.3),E=at(a0,r,.08),F=at(a1,r,.08);o?q(A,D,F,E,{c:VIOLET}):q(A,E,F,D,{c:VIOLET})}
  }
@@ -312,7 +321,8 @@ function helix(){
 }
 
 // ---------------------------------------------------------------- planting under the low end of the ramp
-export function leafBlade(b,p,dir,l,w,c,bend=.5){const dx=cos(dir),dz=sin(dir),q=(t,s)=>[p[0]+dx*l*t+dz*s*w*sin(PI*Math.min(1,t*.95+.05)),p[1]+l*(bend*sin(t*2.2)+.25*t),p[2]+dz*l*t-dx*s*w*sin(PI*Math.min(1,t*.95+.05))]
+export const blades=[] // park/moves-small.mjs rocks these in the air
+export function leafBlade(b,p,dir,l,w,c,bend=.5){blades.push({p,l,c,tint:mix(c,'#eafff0',.14)});const dx=cos(dir),dz=sin(dir),q=(t,s)=>[p[0]+dx*l*t+dz*s*w*sin(PI*Math.min(1,t*.95+.05)),p[1]+l*(bend*sin(t*2.2)+.25*t),p[2]+dz*l*t-dx*s*w*sin(PI*Math.min(1,t*.95+.05))]
  const T3=[0,.35,.7,1];for(let i=0;i<3;i++)for(const s of [-1,1]){const A=q(T3[i],0),B=q(T3[i],s),C=q(T3[i+1],s),D=q(T3[i+1],0),k=s<0?c:mix(c,'#eafff0',.14);for(const f of [[A,B,C],[A,C,D],[A,C,B],[A,D,C]])b.tri(...f,{c:k})}}
 export function bell(b,x,y,z,s,c='#ff7fb4'){b.lathe([[0,0],[.1,.05],[.13,.18],[.06,.3],[0,.34]],x,y-.34*s,z,{n:6,c:['#ffd0e2',c],s,glow:true})}
 function bed(){

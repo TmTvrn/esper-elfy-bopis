@@ -140,10 +140,10 @@ def streets_():
 def small_():
     P=lambda *a,**k:put(*a,**k)
     # Seed Court and the ring
-    P('bench','tide',L,13,43,0);P('bench','tide',L,-11.6,44.4,0);P('bench','tide',L,19.4,35.8,WEST);P('bench','tide',L,16.8,13.4,0)
+    P('bench','tide',L,13,43,0);P('bench','tide',L,-11.6,44.4,0);P('bench','tide',L,19.4,35.8,WEST)
     P('bin','tide',L,16.2,43.4,0);P('bin','tide',L,-8.6,44.4,0);P('bin','tide',L,19.4,38.4,WEST);P('bin','tide',L,19.6,14.2,WEST)
     P('water','tide',L,4.35,50.4,EAST);P('map','tide',L,13.6,50.4,0)
-    P('tree','tide',L,21.8,38.2,0);P('tree','tide',L,17.3,10.4,0);P('planter','tide',L,14.8,46.6,0);P('planter','tide',L,-12.4,46.6,0)
+    P('tree','tide',L,21.8,38.2,0);P('planter','tide',L,14.8,46.6,0);P('planter','tide',L,-12.4,46.6,0)
     for x,z in ((15.6,38.6),(18.6,31.6),(19,22.4),(15.8,16.6),(6.6,52.6),(-5.6,46.6)):P('lamp','tide',L,x,z,0)
     P('clock','tide',L,14.2,41,0);P('post','tide',L,4.6,52.6,0);P('stall','tide',L,22.4,42.6,0)
     # Bright Street
@@ -158,6 +158,7 @@ def small_():
     P('bench','yard',L,20.5,68.9,0);P('planter','yard',L,18.45,68.9,0);P('bin','yard',L,16.6,69,0)
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
     P('safety','yard',L,20.4,66.8,NORTH)
+    P('bin1','midway',L,6.2,86.1,0);P('bin1','yard',L,-19.6,74.8,EAST)
     P('bin1','yard',L,-6.2,70.95,NORTH);P('safety','yard',L,-15.2,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
     P('bench','yard',L,-1,71,NORTH);P('planter','yard',L,2,70.9,NORTH);P('bin1','yard',L,39.2,76.6,WEST)
     P('perch','yard',L,5.3,71,NORTH);P('perch','yard',L,6.2,71,NORTH)
@@ -172,6 +173,7 @@ def small_():
     for x in (17,22,27.5,33,38):P('pendant','yard',L,x,54,0,y=5.05)
     # Skyway, Tumble Grove
     P('bin1','yard',L,25.4,44.6,WEST)
+    P('bench','paper',L,16.05,63.9,EAST)
     P('bench','orchard',L,28.6,36.7,0);P('bin1','orchard',L,26.6,29.3,EAST)
     P('bin1','orchard',L,38.4,24.8,WEST)
     P('water','tide',L,24.6,33,0)
@@ -243,7 +245,7 @@ def people_():
     G(2.4,74.9,SOUTH,dict(type='watching',n=4,r=1.6),20);G(31,54.8,EAST,'family',21);G(33,63.8,SOUTH,dict(type='watching',n=6,r=4.2),22)
     G(18.6,72.6,EAST,'family',23);G(34.4,78,SOUTH,dict(type='watching',n=5,r=3),24)
     G(31.2,18.7,SOUTH,dict(type='queue',n=4),25);G(36.4,20.6,EAST,'family',26);G(28.3,18.6,SOUTH,'pair',27)
-    walks.append(dict(level=L,path=[[9.7,54.2],[9.7,72.4],[36.7,72.4],[36.7,54.2]],closed=True,n=16,seed=41))
+    walks.append(dict(level=L,path=[[11.2,54.9],[11.2,60.8],[9.55,63],[9.55,72.4],[36.7,72.4],[36.7,54.9]],closed=True,n=12,seed=41))
     walks.append(dict(level=L,path=[[-31,54.6],[5.4,54.4]],closed=False,n=9,seed=42))
     crowds.append(dict(level=L,seed=31,spots=[dict(x=20.1,z=68.9,ang=SOUTH,pose='sit'),dict(x=20.6,z=68.9,ang=SOUTH,pose='sit',age='child'),
         dict(x=28.2,z=36.7,ang=SOUTH,pose='sit'),dict(x=13.4,z=43,ang=SOUTH,pose='sit')]))

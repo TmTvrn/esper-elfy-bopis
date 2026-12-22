@@ -1,9 +1,11 @@
 // The Post Office and Collect: the self-pay ring, the helper's post, the send-home desk, the guest care hatch, wall bodies.
-import {mix,PI,tau,sin,cos} from './kit.mjs'
+import * as T from 'three'
+import {builder,solid,lit,mix,PI,tau,sin,cos} from './kit.mjs'
+import {every} from './clock.mjs'
 import {hero} from './land-loop.mjs'
 import {ctx} from '../model.mjs'
 const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', GOLD='#f0bd55', DIM='#94642a', CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a'
-const star=(b,r,x,y,z,o={})=>{const P=[];for(let i=0;i<16;i++){const a=i*PI/8,q=i%4===0?r:i%2===0?r*.55:r*.24;P.push([q*sin(a),q*cos(a)])}b.slab(P,o.d||.03,x,y,z,o)}
+export const star=(b,r,x,y,z,o={})=>{const P=[];for(let i=0;i<16;i++){const a=i*PI/8,q=i%4===0?r:i%2===0?r*.55:r*.24;P.push([q*sin(a),q*cos(a)])}b.slab(P,o.d||.03,x,y,z,o)}
 
 function payPoint(b,low){
  const h=low?.78:.98
@@ -60,22 +62,58 @@ function collect(b){
  // Wall bodies behind the shop windows of the Keel and round Collect.
  b.box(3.2,5,4.9,-5.33,2.55,8.9,{c:['#2f2350','#3d2e66']})
  b.box(.5,5,5.2,3.95,2.55,8.75,{c:['#0d4a54','#157a80']})
- b.box(4.1,3.9,.14,6.3,2,7.8,{c:DEEP});b.box(.1,3.6,1.85,12.66,1.85,6.95,{c:[DEEP,TEAL]})
- for(const z of [6.05,7.85])b.box(.2,3.6,.12,12.66,1.85,z,{c:GOLD})
+ b.box(4.1,5,.14,6.3,2.55,7.8,{c:DEEP});b.box(.1,5,1.85,12.66,2.55,6.95,{c:[DEEP,TEAL]})
+ for(const z of [6.05,7.85])b.box(.2,5,.12,12.66,2.55,z,{c:GOLD})
+ // Front of the Collect counter and the lit header over it, both facing the door.
+ b.at(8.4,Y,3.7,-PI/2,()=>{
+   b.box(5,.1,.06,0,.06,-.04,{c:INK});b.box(5.06,.06,.12,0,1.0,-.04,{c:GOLD,bevel:.02});b.box(4.9,.025,.02,0,.93,-.05,{c:WARM,glow:true});b.box(4.9,.03,.03,0,.17,-.03,{c:GOLD})
+   for(const x of [-2.4,-.62,.62,2.4]){b.box(.07,.86,.05,x,.52,-.03,{c:GOLD});b.ball(.05,x,.98,-.09,{c:CREAM,detail:0})}
+   for(const x of [-2.1,0,2.1])star(b,.2,x,.32,-.03,{c:x?MINT:GOLD})
+   b.box(5,.95,.24,0,3.72,.3,{c:[DEEP,TEAL],bevel:.05});b.box(5.1,.08,.36,0,3.22,.28,{c:GOLD,bevel:.02});b.box(5.1,.08,.36,0,4.2,.28,{c:GOLD,bevel:.02});b.box(4.8,.03,.04,0,3.16,.14,{c:WARM,glow:true})
+   for(const s of [-1,1]){b.bar([[s*2.3,4.24,.3],[s*2.3,5.1,.3]],.03,{c:DIM,n:6});star(b,.3,s*2.05,3.72,.15,{c:GOLD});star(b,.3,s*1.55,3.72,.15,{c:MINT})}
+ })
+ // Late post on the first aid side wall: pigeonholes for late, wrong and cancelled orders, with a label rail and a lamp bar.
+ b.at(13.96,Y,3.52,-PI/2,()=>{
+   b.box(2,2.5,.05,0,1.5,-.03,{c:INK});for(let i=0;i<=4;i++)b.box(.05,2.5,.3,-1+i*.5,1.5,-.16,{c:GOLD,bevel:.015});for(let j=0;j<=5;j++)b.box(2.04,.045,.32,0,.27+j*.49,-.17,{c:j%5?DEEP:GOLD,bevel:.012})
+   for(let i=0;i<4;i++)for(let j=0;j<5;j++){const v=(i*7+j*11+i*j)%9,x=-.75+i*.5,y=.3+j*.49;b.box(.24,.06,.012,x,y+.4,-.33,{c:v%3?CREAM:MINT});if(v<2)continue
+     const w=.2+.03*(v%4),h=.14+.035*(v%5),c=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a','#5b7cff'][v%6];b.box(w,h,.22,x,y+h/2,-.17,{c,bevel:.015});b.box(.035,h+.006,.226,x,y+h/2,-.17,{c:CREAM});b.box(w+.005,.03,.226,x,y+h*.55,-.17,{c:CREAM})}
+   b.box(2.1,.24,.34,0,2.92,-.17,{c:TEAL,bevel:.04});star(b,.17,0,2.92,-.35,{c:GOLD});b.box(1.85,.025,.05,0,2.78,-.3,{c:WARM,glow:true})
+ })
+ b.at(13.96,Y,5.75,-PI/2,()=>{ // coats and a trolley hook board by the switch
+   b.box(1.3,.18,.05,0,1.75,-.03,{c:GOLD,bevel:.02});for(let i=0;i<4;i++)b.bar([[-.45+i*.3,1.75,-.05],[-.45+i*.3,1.7,-.14],[-.45+i*.3,1.77,-.17]],.014,{c:INK,n:5})
+   for(const [x,c] of [[-.45,TEAL],[.15,ROSE]]){b.lathe([[.05,.62],[.13,.5],[.17,.05],[.19,0],[.01,0]],x,1.08,-.16,{c,n:8,s:[1,1,.55]});b.box(.05,.4,.02,x,1.35,-.27,{c:GOLD})}
+ })
  // Guest care hatch: counter, folded shutter, awning light.
  b.at(10.5,Y,7.55,PI,()=>{
    b.chamfer(4.2,.9,.55,0,.47,.02,{c:[DEEP,TEAL],r:.05});b.box(4.2,.09,.6,0,.05,0,{c:INK});b.chamfer(4.3,.07,.76,0,.98,-.02,{c:GOLD,r:.02});b.chamfer(4.2,.04,.68,0,1.03,-.02,{c:'#3b2554',r:.015})
    for(let i=0;i<7;i++)star(b,.13,-1.8+i*.6,.52,-.27,{c:i%2?MINT:GOLD});b.box(4.1,.025,.02,0,.89,-.28,{c:WARM,glow:true})
-   b.box(4.3,1.35,.34,0,2.95,.1,{c:[TEAL,DEEP],bevel:.05});b.box(4.4,.07,.5,0,2.28,.02,{c:GOLD,bevel:.02});b.box(4.1,.03,.05,0,2.23,-.12,{c:WARM,glow:true})
+   b.box(4.3,2.75,.34,0,3.65,.1,{c:[TEAL,DEEP],bevel:.05});b.box(4.4,.09,.44,0,3.62,.06,{c:GOLD,bevel:.02});for(let i=0;i<5;i++)star(b,.32,-1.64+i*.82,4.3,-.09,{c:i%2?MINT:GOLD});b.box(4.4,.07,.5,0,2.28,.02,{c:GOLD,bevel:.02});b.box(4.1,.03,.05,0,2.23,-.12,{c:WARM,glow:true})
    for(let i=0;i<9;i++)b.slab([[-.24,0],[.24,0],[.24,-.18],[.12,-.28],[-.12,-.28],[-.24,-.18]],.04,-1.96+i*.49,2.28,-.3,{c:i%2?CREAM:ROSE,rx:-.25})
-   for(const s of [-1,1])b.chamfer(.16,3.5,.4,s*2.1,1.75,.05,{c:[DIM,GOLD],r:.03})
+   for(const s of [-1,1])b.chamfer(.16,4.9,.4,s*2.1,2.45,.05,{c:[DIM,GOLD],r:.03})
    b.chamfer(.4,.28,.2,-1.3,1.19,0,{c:INK,r:.03});b.box(.33,.2,.01,-1.3,1.2,-.105,{c:'#123a5e',glow:true});b.lathe([[.1,0],[.1,.03],[.07,.08],[.02,.1]],.4,1.05,-.15,{c:GOLD,n:10});b.chamfer(.5,.2,.35,1.35,1.15,0,{c:'#ff8a3a',r:.03})
  })
 }
+// Parcels really travel in two of the glass tubes; the curves are the ones art-starpost.mjs draws the glass along.
+const TUBES=[[[[-19.72,4.12,7.62],[-18.4,4.08,7.75],[-16.6,4,8.5],[-14.6,4.02,8.15],[-12.6,4.08,7.1],[-11.2,4.2,7],[-10.2,4.4,7.3],[-10.1,4.6,7.4]],.13,3,.055],
+ [[[-20.84,4.1,6.78],[-21.55,3.914,6.63],[-22.16,3.81,6.98],[-22.76,4.077,7.19],[-23.38,4.16,7.21]],.1,2,.11]]
+function parcels(){
+ const g=ctx.group('props0')
+ TUBES.forEach(([pts,r,n,speed],k)=>{
+   const curve=new T.CatmullRomCurve3(pts.map(([x,y,z])=>new T.Vector3(x,y,-z))),at=new T.Vector3(),to=new T.Vector3()
+   for(let i=0;i<n;i++){
+     const b=builder(),c=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a'][k*3+i]
+     b.lathe([[.01,-r*1.7],[r,-r*1.3],[r,r*1.3],[.01,r*1.7]],0,0,0,{c,n:8,rx:PI/2});for(const s of [-1,1])b.cyl(r*1.05,r*.3,0,0,s*r*.9,{c:GOLD,n:8,rx:PI/2});b.box(r*.9,r*.1,r*.8,0,r*.98,0,{c:CREAM,glow:true})
+     const out=b.done(false),o=new T.Group();for(const [q,m] of [['solid',solid],['glow',lit]])o.add(new T.Mesh(out[q],m))
+     o.name='Post Office · parcel in the tube';o.userData.plan=true;g.add(o)
+     const pose=t=>{const u=(t*speed+i/n)%1;curve.getPointAt(u,at);curve.getPointAt(Math.min(1,u+.01),to);o.position.copy(at);if(u<.985)o.lookAt(to)};pose(0);every(pose)
+   }
+ })
+}
 export function frontPost(){
- hero('Post Office · self pay','props0',ring);hero('Post Office · send home','props0',sendHome);hero('Collect · walls and hatch','props0',collect)
+ hero('Post Office · self pay','props0',ring);hero('Post Office · send home','props0',sendHome);hero('Collect · walls and hatch','props0',collect);parcels()
  ctx.group('props0');const {sign}=ctx
  sign('SEND IT HOME',-16.3,Y+2.8,14.85,2.9,.28,'#1b1633',0,'#ffe39a')
+ sign('YOUR ORDERS',8.53,Y+3.72,3.7,2.5,.5,'#0a3138',-PI/2,'#ffe39a')
  sign('GUEST CARE',10.5,Y+3.0,7.84,2.9,.5,'#0d4a54',PI,'#ffe39a')
  for(const [x,z,a] of [[-17.3,5.02,0],[-17.3,7.38,PI],[-18.48,6.2,-PI/2],[-16.12,6.2,PI/2]])sign('PAY HERE',x,Y+2.86,z,1.05,.2,'#1b1633',a,'#7bffb0')
  sign('LOCKERS 1 TO 30',4.24,2.75,9.7,2.6,.4,'#1b1633',PI/2,'#ffe39a')

@@ -7,13 +7,14 @@
 import * as T from 'three'
 import {ctx} from '../model.mjs'
 import {land} from './lands.mjs'
+import {worn,WORN} from './worn.mjs'
 
 const X0=-152,Z0=-44,Y0=-4.5,NX=226,NZ=142,NY=17,DY=1.5,N=NX*NZ*NY
 const field=new T.Data3DTexture(new Uint16Array(N*4),NX,NZ,NY)
 Object.assign(field,{format:T.RGBAFormat,type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,wrapR:T.ClampToEdgeWrapping,unpackAlignment:1})
 // Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.
 // shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
-export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()},uPkFlash:{value:new T.Color(0,0,0)}}
+export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()},uPkFlash:{value:new T.Color(0,0,0)},...worn}
 export const FIELD={min:new T.Vector3(X0,Y0,Z0),size:new T.Vector3(NX,NY*DY,NZ)}
 
 // ---------------------------------------------------------------- shader patches, before anything compiles
@@ -30,7 +31,8 @@ uniform float uPkGlow;uniform vec3 uPkPaint,uPkSunC;uniform vec4 uPkSun;varying 
 #if defined(PARK_GLOSS)||defined(PARK_SAFE)
 uniform float uPkLens;
 #endif
-`
+`+WORN.head
+C.metalnessmap_fragment+=WORN.body
 C.lights_fragment_begin=C.lights_fragment_begin
  .replace('#if NUM_LIGHT_PROBE_GRIDS > 0',`#if defined(PARK_FIELD)
 	mat3 pkTurn=mat3(viewMatrix);

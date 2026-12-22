@@ -50,8 +50,8 @@ function house(b){
  for(const x of [-39.8,-20.12])b.box(.12,.16,x<-30?13.6:9.2,x,Y+.08,x<-30?67.2:65,{c:BR2})
  // two more playbills on the way to the side door, each under a small lamp
  for(const [z,c] of [[66.6,'#1f6f74'],[68.5,'#c8641e']])b.at(-20.2,Y+1.7,z,-PI/2,()=>{b.box(1.05,1.4,.05,0,0,0,{c:[BR2,BR],bevel:.02});b.box(.92,1.27,.02,0,0,-.035,{c:[PLUM,c]});b.slab(Array.from({length:16},(_,i)=>[(i%2?.16:.36)*sin(i*PI/8),(i%2?.16:.36)*cos(i*PI/8)]),.02,0,.12,-.05,{c:WARM});b.ball(.12,0,.12,-.07,{c:RED,s:[1,1,.5]});for(let i=0;i<2;i++)b.box(.6-.2*i,.07,.015,0,-.38-.13*i,-.05,{c:CREAM});b.bar([[0,.7,0],[0,.88,-.14]],.02,{c:BR,n:5});b.box(.26,.05,.09,0,.86,-.17,{c:WARM,glow:true})})
- // show boards on that cloth: three round playbills in brass
- for(let i=0;i<3;i++){const x=-26.2+i*2.2;b.at(x,Y+2.5,60.62,PI,()=>{b.cyl(.72,.07,0,0,0,{c:['#1f6f74','#6c1f7d','#c8641e'][i],n:24,rx:PI/2});b.ring(.74,.06,0,0,-.03,{c:BR,n:24,m:6})
+ // show boards high on that cloth, over the Split Grins stand: three round playbills in brass
+ for(let i=0;i<3;i++){const x=-26.2+i*2.2;b.at(x,Y+4.75,60.62,PI,()=>{b.cyl(.72,.07,0,0,0,{c:['#1f6f74','#6c1f7d','#c8641e'][i],n:24,rx:PI/2});b.ring(.74,.06,0,0,-.03,{c:BR,n:24,m:6})
   if(i===0){b.bar([[-.5,.12,-.07],[-.3,-.16,-.1],[0,-.27,-.12],[.3,-.16,-.1],[.5,.12,-.07]],.06,{c:RED,n:6});b.bar([[-.5,.12,-.07],[-.25,.08,-.1],[0,.04,-.12],[.25,.08,-.1],[.5,.12,-.07]],.05,{c:RED,n:6});for(let k=0;k<7;k++){const u=(k-3)/3;b.box(.095,.2-.13*u*u,.03,u*.32,-.07+.09*u*u,-.1,{c:CREAM,bevel:.01})}for(const s of [-1,1])b.ball(.09,s*.22,.32,-.08,{c:'#ffc85a'})}
   if(i===1){for(let k=0;k<5;k++)b.at(0,0,-.05,0,()=>b.bar([[0,0,0],[.5*cos(k*tau/5+.3),.5*sin(k*tau/5+.3),0]],t=>.13*(1-t*.9),{c:k%2?'#ff8fb0':'#ffc85a',n:5}));b.ball(.16,0,0,-.08,{c:CREAM});b.ball(.07,0,0,-.22,{c:PLUM})}
   if(i===2){b.lathe([[.05,-.42],[.3,-.3],[.34,.05],[.2,.3],[.0,.38]],0,0,-.06,{n:10,c:['#ffd15a',CREAM],s:[1,1,.3]});for(const s of [-1,1])b.ball(.06,s*.13,.08,-.17,{c:PLUM,detail:0});b.bar([[-.17,-.13,-.17],[0,-.22,-.19],[.17,-.13,-.17]],.03,{c:RED,n:5})}})}

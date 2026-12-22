@@ -540,7 +540,7 @@ function figure(b,sp,age,pose,uni){
  return {list:S.list,stride:strides}
 }
 
-export const GUEST_POSES={adult:['stand','walk1','walk2','sit','look','carry','push'],child:['stand','walk1','walk2','sit','look','tug']}
+export const GUEST_POSES={adult:['stand','walk1','walk2','sit','look','carry','push','wave'],child:['stand','walk1','walk2','sit','look','tug']}
 for(const {key} of SPECIES)for(const age of ['adult','child'])for(const pose of GUEST_POSES[age])
  person(`guest_${key}_${age}_${pose}`,b=>figure(b,key,age,pose,false))
 const CREW={picker:['finn',['stand','walk1','walk2','push','reach']],clerk:['frill',['serve','stand']],stocker:['shell',['kneel','lift','stand','push']],

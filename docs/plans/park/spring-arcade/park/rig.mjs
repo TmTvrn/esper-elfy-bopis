@@ -30,6 +30,8 @@ export function lift(o){
       meshes.push(m)
     })
   }
+  // whole: a triangle moves only if all of it is in the box, so long trim passing through stays put.
+  const near=o.whole&&boxes.map(b=>b.clone().expandByScalar(.05)),held=p=>near.some(b=>b.containsPoint(p))
   let home=null
   for(const m of meshes){
     const g=m.geometry,take=[],rest=[]
@@ -45,9 +47,9 @@ export function lift(o){
       if(!all.intersectsBox(new T.Box3().copy(g.boundingBox).applyMatrix4(m.matrixWorld)))continue
       const p=g.attributes.position,ix=g.index,n=(ix?ix.count:p.count)/3
       for(let t=0;t<n;t++){
-        c.set(0,0,0)
-        for(let k=0;k<3;k++)c.add(v.fromBufferAttribute(p,ix?ix.getX(3*t+k):3*t+k))
-        ;(inside(c.divideScalar(3).applyMatrix4(m.matrixWorld))?take:rest).push(t)
+        c.set(0,0,0);let all3=true
+        for(let k=0;k<3;k++){v.fromBufferAttribute(p,ix?ix.getX(3*t+k):3*t+k);c.add(v);if(near&&!held(v.applyMatrix4(m.matrixWorld)))all3=false}
+        ;(all3&&inside(c.divideScalar(3).applyMatrix4(m.matrixWorld))?take:rest).push(t)
       }
     }
     if(!take.length)continue

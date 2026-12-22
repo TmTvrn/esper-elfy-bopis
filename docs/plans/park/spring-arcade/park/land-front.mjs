@@ -2,8 +2,12 @@
 // this file is carried by relocate.mjs. Draw with the kit in park/kit.mjs or with group()/box() from ../model.mjs.
 import {frontKeel} from './front-keel.mjs'
 import {frontPost} from './front-post.mjs'
+import {frontCare} from './front-care.mjs'
 import {frontGlass} from './front-glass.mjs'
+import {frontOut} from './front-out.mjs'
+import {frontLagoon} from './front-lagoon.mjs'
+import {frontFigures} from './front-figures.mjs'
 import {frontPipe} from './front-pipe.mjs'
 export function landFront(){
- frontKeel();frontPost();frontPipe();frontGlass()
+ frontKeel();frontPost();frontPipe();frontGlass();frontCare();frontOut();frontLagoon();frontFigures()
 }

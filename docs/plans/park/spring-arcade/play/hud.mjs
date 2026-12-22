@@ -1,5 +1,5 @@
 // The handheld and everything else on glass. Reads the shift, never changes it: taps go back through `on`.
-import {LEVEL} from './sim/shift.mjs'
+import {LEVEL,BINS} from './sim/shift.mjs'
 const CSS=`
 #work-start{display:block;margin-top:9px;background:#ffda85;color:#141e36;border-color:#ffda85}#work-start:hover{background:#ffe7ae}
 body.working header,body.working footer,body.working #readout,body.working #hint{display:none!important}
@@ -31,6 +31,12 @@ body.working #view{cursor:none}body.working.paused #view{cursor:default}
 #shift .arrow svg{width:28px;height:28px}
 #shift .act{flex:none;background:#ffda85;color:#141e36;border:0;border-radius:9px;padding:10px 14px;font:700 15px system-ui;cursor:pointer}
 #shift kbd{font:700 12px system-ui;border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-right:7px}
+#shift .next{border-top:1px solid #fff3;margin-top:7px;padding-top:6px;font:600 14px/1.3 system-ui;color:#fff8e8}#shift .next span{color:#a2f8e5;font:700 11px system-ui;letter-spacing:1px;text-transform:uppercase;margin-right:7px}
+#shift .toy{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:10px;font:600 14px system-ui}#shift .toy[hidden]{display:none}
+#shift .toy button{min-width:74px;min-height:48px;border-radius:9px;border:2px solid #fff5;background:#26385a;color:#fff8e8;font:700 15px system-ui;cursor:pointer;transition:transform .15s}#shift .toy button.off{transform:rotate(-9deg) translateY(5px);border-color:#ffda85}#shift .toy button.ok{border-color:#a2f8e5;background:#1f5a58}
+#shift .toy .dial{width:74px;height:74px;border-radius:50%;background:conic-gradient(#fff3 0 68%,#a2f8e5 68% 94%,#fff3 94%);display:grid;place-items:center;position:relative}#shift .toy .dial:before{content:"";position:absolute;inset:11px;border-radius:50%;background:#142039}#shift .toy .dial i{position:absolute;left:50%;bottom:50%;width:5px;height:34px;margin-left:-2.5px;background:#ffda85;border-radius:3px;transform-origin:50% 100%}
+#shift .toy .belt{position:relative;width:240px;height:52px;background:#0d1526;overflow:hidden;border-color:#fff4}#shift .toy .belt i{position:absolute;top:9px;width:30px;height:30px;margin-left:-15px;border-radius:6px;background:#ffda85}#shift .toy .belt i:nth-child(3){background:#ff9f7a}#shift .toy .belt i:nth-child(4){background:#a2f8e5}#shift .toy .belt u{position:absolute;left:40%;width:19%;top:0;bottom:0;background:#a2f8e566;border:solid #a2f8e5;border-width:0 2px}
+#shift .toy .rub{position:relative;width:210px;height:34px;border-radius:17px;background:#fff2;overflow:hidden}#shift .toy .rub:after{content:"";position:absolute;inset:0;width:var(--p,0%);background:#a2f8e5}#shift .toy .rub b{position:absolute;top:3px;left:var(--x,8px);width:28px;height:28px;border-radius:8px;background:#ffda85;transition:left .14s;z-index:1}
 #shift .bar{height:8px;border-radius:4px;background:#fff3;margin-top:10px;overflow:hidden}#shift .bar div{height:100%;background:#ffda85;width:0}
 #shift .opts{display:grid;gap:7px;margin-top:10px}#shift .opts.four{grid-template-columns:repeat(4,1fr)}
 #shift .opts button{text-align:left;background:#26385a;color:inherit;border:1px solid #fff4;border-radius:8px;padding:10px 12px;font:600 15px system-ui;cursor:pointer;min-height:44px}
@@ -75,7 +81,7 @@ body.working #view{cursor:none}body.working.paused #view{cursor:default}
 body.strolling #view{cursor:grab}
 @media(max-width:900px){#shift .toasts{top:auto;bottom:190px;width:min(440px,calc(100vw - 36px))}#shift .hand{width:236px}}
 @media(max-width:560px){#shift .hand{left:10px;top:10px;width:200px;padding:9px 10px;font-size:13px}#shift .hand .order:not(.now) ul{display:none}#shift .side{right:10px;top:10px;flex-direction:column}#shift .do{bottom:12px;padding:10px 12px}#shift .do h2{font-size:18px}#shift .opts.four{grid-template-columns:1fr 1fr}#shift .arrow{width:38px;height:38px}#shift .toasts{bottom:290px}#shift .panel>div{padding:18px}#shift .keys{grid-template-columns:auto 1fr}}
-@media(max-height:520px){#shift .do{bottom:8px;padding:8px 14px}#shift .do h2{font-size:18px}#shift.touch .stick,#shift.touch .pad .cartb{bottom:20px}#shift.touch .do{width:min(420px,calc(100vw - 330px))}}
+@media(max-height:520px){#shift .next,#shift .hand .more,#shift .hand:has(.now) .order:not(.now),#shift .order~.order{display:none}#shift .hand:has(.now) .order.now{display:grid}#shift .toasts{top:62px;bottom:auto;left:auto;right:18px;transform:none;justify-items:end;width:min(300px,calc(100vw - 290px))}#shift .do{bottom:8px;padding:8px 14px;width:min(430px,calc(100vw - 24px))}#shift .do h2{font-size:18px}#shift.touch .stick,#shift.touch .pad .cartb{bottom:20px}#shift.touch .do{width:min(420px,calc(100vw - 330px))}}
 @media(prefers-reduced-motion:reduce){#shift .ride{transition:none}}
 `
 const el=(tag,cls,html='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e}
@@ -158,25 +164,36 @@ export class Hud{
    const what={waiting:'New',carted:'Picking',packed:'Packed',staged:'Staged',walking:'Walking out'}
    this.set(this.hand,'hand',`<div class="top"><b>${s.clock()}</b><span class="cap">${s.phase}</span></div>${show.map(o=>{
      const wait=o.bay?s.options.late-(s.t-o.car.at):o.due-s.t,free=s.options.mode==='practice',due=o.bay?`${o.counter?'Counter':'Bay '+o.bay.tag}${free?'':' '+(wait>0?mmss(wait):'late')}`:wait<Infinity&&!free?mmss(wait):''
-     return `<div class="order${o===now?' now':''}"><i>${o.tote>=0?o.tote+1:'·'}</i><strong>${esc(o.guest)}</strong><span class="due ${wait<45&&!free?'soon':''}">${due}</span><ul>${o.state==='waiting'||o.state==='carted'?o.lines.map(line).join(''):`<li>${what[o.state]}, ${esc((o.parts.length?o.parts.map(p=>p.temp):[o.temp]).join(' and '))}</li>`}</ul></div>`}).join('')}${live.length>3?`<div class="more">${live.length-3} more waiting</div>`:''}${live.length?'':'<div class="more">No orders waiting</div>'}`)
+     return `<div class="order${o===now?' now':''}"><i>${o.tote>=0?o.tote+1:'·'}</i><strong>${esc(o.guest)}</strong><span class="due ${wait<45&&!free?'soon':''}">${due}</span><ul>${o.state==='waiting'||o.state==='carted'?o.lines.map(line).join(''):`<li>${what[o.state]}, ${esc((o.parts.length?o.parts.map(p=>p.temp):[o.temp]).join(' and '))}</li>`}</ul></div>`}).join('')}${live.length>3?`<div class="more">${live.length-3} more waiting</div>`:''}${live.length?'':'<div class="more">No orders waiting</div>'}<div class="next"><span>Next</span>${esc(g.idle&&!g.wait?'Walk the floor':g.text||'')}</div>`)
    const opts=C?C.options.map((o,i)=>`<button data-pick="${i}" class="${o.off?'off':''}"><kbd>${i+1}</kbd>${esc(o.label)}</button>`).join(''):''
    const [,cap,h2]=[0,this.box.querySelector('.cap'),this.box.querySelector('h2')]
    const lift=g.link&&g.at&&g.link.stops[s.me.l]&&!C
-   const place=C?'Choose':B?'Working':lift?`${g.link.kind==='lift'?'Lift':'Stairs'} to ${LEVEL[g.link.out]}`:g.idle?LEVEL[s.me.l]:(g.where||LEVEL[g.at?.l]||'')
-   const far=!C&&!B&&g.dist>1.5&&g.dist<900?` · ${Math.round(g.dist)} m`:''
-   this.set(cap,'cap',esc(place+far));this.set(h2,'h2',esc(C?C.title:B?B.label:g.text||''))
+   const place=C?'Choose':B||s.toy?'Working':lift?`${g.link.kind==='lift'?'Lift':'Stairs'} to ${LEVEL[g.link.out]}`:g.idle?LEVEL[s.me.l]:(g.where||LEVEL[g.at?.l]||'')
+   const far=!C&&!B&&!s.toy&&g.dist>1.5&&g.dist<900?` · ${Math.round(g.dist)} m`:''
+   this.set(cap,'cap',esc(place+far));this.set(h2,'h2',esc(C?C.title:B?B.label:s.toy?s.toy.label:g.text||''))
    const ob=this.box.querySelector('.opts');if(this.set(ob,'opts',opts))ob.className='opts'+(C?.options.length===4?' four':'')
    const cd=this.box.querySelector('.codes');cd.hidden=!C?.code;if(C?.code)this.set(cd,'codes',`<div><small>Guest shows</small>${C.code[0]}</div><div><small>Your label</small>${C.code[1]}</div>`)
-   const act=this.box.querySelector('.act'),verb=C||B||!near?'':lift&&near==='link'?'Ride':g.verb||''
+   this.toy(s)
+   const act=this.box.querySelector('.act'),verb=s.toy?'':C||B||!near?'':lift&&near==='link'?'Ride':g.verb||''
    this.set(act,'act',verb?`<kbd>E</kbd>${esc(verb)}`:'')
    const tip=lift?'Ride':g.verb,key=C||B?'':g.tip||tip&&TIPS[tip]||'',te=this.box.querySelector('.tip')
    if(tip!==this.tipFor){if(this.tipOn)try{localStorage.setItem('park.shift.tips',JSON.stringify(this.seen))}catch{};this.tipFor=tip;this.tipOn=!!key&&(s.options.mode==='practice'||(this.seen[tip]||0)<2);if(this.tipOn)this.seen[tip]=(this.seen[tip]||0)+1}
-   te.hidden=!(this.tipOn&&key);if(!te.hidden)this.set(te,'tip',esc(key))
+   te.hidden=!!s.toy||!(this.tipOn&&key);if(!te.hidden)this.set(te,'tip',esc(key))
    const bar=this.box.querySelector('.bar');bar.hidden=!B;if(B)bar.firstChild.style.width=100*(s.t-B.from)/(B.until-B.from)+'%'
-   const ar=this.box.querySelector('.arrow');ar.hidden=!!(C||B||g.idle||near||g.bearing==null);if(g.bearing!=null)ar.firstChild.style.transform=`rotate(${Math.round(g.bearing*57.3)}deg)`
+   const ar=this.box.querySelector('.arrow');ar.hidden=!!(C||B||s.toy||g.idle||near||g.bearing==null);if(g.bearing!=null)ar.firstChild.style.transform=`rotate(${Math.round(g.bearing*57.3)}deg)`
    this.dot.classList.toggle('on',!!near);this.dot.hidden=!!C
    this.riding(s.ride,s)
    if(!this.list.hidden)this.map(s,g)
+ }
+ /** The small play of a floor job: strokes, a turning ring, three packs, or three crates. */
+ toy(s){
+   const q=s.toy,E=this.toyBox??=(()=>{const d=el('div','toy');this.box.append(d);return d})();E.hidden=!q;if(!q){this.memo.toy='';return}
+   const how=this.touch?{strokes:'Swipe left and right',ring:'Tap in the bright part',nudge:'Tap each crooked pack',sort:'Tap the crate'}:{strokes:'A and D, or swing the mouse',ring:'E in the bright part',nudge:'1, 2, 3 push each pack straight',sort:'1, 2 or 3 for the crate'}
+   if(q.kind==='strokes'){this.set(E,'toy',`<div class="rub"><b></b></div><span>${how.strokes}</span>`);const r=E.firstChild;r.style.setProperty('--p',100*q.got/q.need+'%');r.style.setProperty('--x',q.way>0?'174px':'8px')}
+   else if(q.kind==='ring'){this.set(E,'toy',`<button data-do="scan" class="dial" style="border:0"><i></i></button><span></span>`);E.querySelector('i').style.transform=`rotate(${s.dial*360}deg)`;E.lastChild.textContent=`${how.ring} · ${Math.floor(q.got+.02)} of ${q.need}`}
+   else if(q.kind==='belt'){this.set(E,'toy',`<button data-do="scan" class="belt"><u></u><i></i><i></i><i></i></button><span></span>`);E.querySelectorAll('i').forEach((e,i)=>{e.style.left=((s.dial+i-1)*50+14)+'%'});E.lastChild.textContent=`${this.touch?'Tap':'E'} in the light · guest ${Math.min(4,1+Math.floor(q.got/5))}/4 · ${q.got%5}/5`}
+   else if(q.kind==='nudge')this.set(E,'toy',q.set.map((ok,i)=>`<button data-pick="${i}" class="${ok?'ok':'off'}">${i+1}</button>`).join('')+`<span>${how.nudge}</span>`)
+   else this.set(E,'toy',`<strong style="font-size:22px">${BINS[q.right]}</strong>`+BINS.map((b,i)=>`<button data-pick="${i}">${i+1} ${b.split(' ')[0]}</button>`).join(''))
  }
  map(s,g){
    if(this.mapAt&&s.t-this.mapAt<.2&&s.t>=this.mapAt)return;this.mapAt=s.t

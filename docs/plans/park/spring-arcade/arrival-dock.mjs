@@ -159,12 +159,7 @@ export function arrivalDock(){
      gem([0,1.02,0],.12,.22,.12,'#ff66b5',cream,6)
    })
  }
- // Paving meets the diagonal inlay that continues back to the viaduct in arrival.mjs.
- for(let i=0;i<12;i++)for(let j=0;j<10;j++){
-   const x=18.2+i*1.65,z=-40+j*1.3,h=.04
-   const c=shade(j%4===0?'#cf806e':'#f3ad83',.86+.15*noise(i*17+j))
-   quad([x,h,z],[x+1.65,h,z],[x+1.65,h,z+1.3],[x,h,z+1.3],c,shade(c,1.03),c,shade(c,.95))
- }
+ // The landing's paving is drawn in park/lake.mjs (landing).
  // Straight quay wall coping starts cleanly at x=21 where the west landing tongue joins the dock,
  // preventing coping blocks from poking up through arrival.mjs's diagonal tongue deck.
  for(let i=0;i<21;i++){

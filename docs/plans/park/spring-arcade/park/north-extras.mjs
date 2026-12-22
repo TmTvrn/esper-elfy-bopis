@@ -127,7 +127,61 @@ function wayout(b){
   for(let i=0;i<5;i++){const t=PI*(i+.5)/5;b.bar([[.35*cos(t),2.72+.3*sin(t),-.09],[1.5*cos(t),2.72+.72*sin(t),-.09]],.03,{c:GO,n:4,smooth:false})}b.slab(star(.2),.05,0,2.74,-.1,{c:WARM,glow:true})
  })
 }
+// Underside of the Loop deck over the court corner: coffers, brackets and lamps instead of a bare slab.
+function deck(b){
+ const y=5.5
+ for(const [x0,z0,x1,z1,nx,nz] of [[14.05,56.05,18.55,58.85,3,2],[14.05,58.9,16.05,69.9,1,6]]){
+  const w=(x1-x0)/nx,d=(z1-z0)/nz
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=x0+w*(i+.5),z=z0+d*(j+.5);b.box(w-.2,.05,d-.2,x,y+.06,z,{c:(i+j)%2?['#1c1a44','#2f2b6a']:['#4a1c3e','#7c3050']});b.at(x,y-.0,z,0,()=>{for(let k=0;k<8;k++){const t=k*PI/4;b.bar([[0,0,0],[w*.32*cos(t),.01,d*.32*sin(t)]],.028,{c:GO,n:4,smooth:false})}b.cyl(.13,.1,0,-.05,0,{c:[GO2,GO],n:8});b.ball(.09,0,-.12,0,{c:WARM,glow:true,detail:1})})}
+  for(let i=0;i<=nx;i++)b.box(.2,.18,z1-z0,x0+w*i,y,(z0+z1)/2,{c:[TE1,TE],bevel:.03});for(let j=0;j<=nz;j++)b.box(x1-x0,.18,.2,(x0+x1)/2,y+.005,z0+d*j,{c:[TE1,TE],bevel:.03})
+ }
+}
+// South wall of Skyway: the lap record, told as four lanes that rise, cross and come home past the flag.
+function laps(b){
+ b.at(30.7,0,40.16,PI,()=>{
+  b.chamfer(8.9,3.1,.1,0,3.35,.02,{c:['#241a52','#4a2f86'],r:.04});b.box(9,.12,.16,0,1.78,-.02,{c:'#e0662e'});b.box(9,.12,.16,0,4.93,-.02,{c:'#e0662e'})
+  for(let i=0;i<9;i++)b.box(.96,1.55,.06,-4+i,.92,.02,{c:i%2?['#2a1d58','#3c2c78']:['#33215f','#4b3688'],bevel:.02});b.box(9,.16,.14,0,.12,-.02,{c:'#1a1238'})
+  const L=[['#ff7a2e',0],['#22c7d6',.3],['#ffd24a',.6],['#ff5a9a',.9]],P=(u,o)=>{const x=-4.2+8.4*u;return [x,2.35+o*.55+1.1*Math.sin(u*PI)*(1-o*.35)+.35*Math.sin(u*9+o*2)*(.4+.6*u*(1-u)*4),-.08-.06*o]}
+  for(const [c,o] of L){b.bar(Array.from({length:17},(_,i)=>P(i/16,o)),.085,{c:[mix(c,'#241a52',.35),c],n:6,seg:40});for(const [u,k] of [[.22+o*.32,1]]){const [x,y]=P(u,o),[x2,y2]=P(u+.03,o),a=Math.atan2(y2-y,x2-x);b.chamfer(.5,.17,.16,x,y+.17,-.2,{c:[mix(c,'#ffffff',.1),mix(c,'#ffffff',.35)],rz:a,r:.05});b.ball(.09,x-.03,y+.29,-.2,{c:AQ,detail:1});for(const s of [-1,1])b.cyl(.075,.2,x+s*.16*cos(a),y+.09+s*.16*Math.sin(a),-.2,{c:'#1a1230',n:10,rx:PI/2})
+    for(let q=0;q<3;q++)b.bar([[x-.4-.2*q,y+.12+.05*q,-.2],[x-.62-.2*q,y+.1+.05*q,-.2]],.012,{c:CREAM,n:4})}}
+  for(let i=0;i<5;i++)for(let j=0;j<4;j++)b.box(.14,.14,.03,3.72+i*.14,4.2+j*.14,-.07,{c:(i+j)%2?'#fff0d0':'#1a1230'});b.bar([[3.6,3.5,-.08],[3.6,4.78,-.08]],.025,{c:GO,n:5})
+  for(const x of [-3,0,3]){b.bar([[x,5,0],[x,5.12,-.42],[x,4.98,-.5]],.025,{c:GO,n:5});b.chamfer(.9,.09,.14,x,4.94,-.52,{c:[GO2,GO],r:.03});b.box(.8,.03,.09,x,4.885,-.52,{c:WARM,glow:true})}
+  for(let i=0;i<16;i++)b.slab(star(.05+.05*h2(i)),.02,-4.2+8.4*h2(i,3),2.0+2.7*h2(i,6),-.05,{c:i%3?CREAM:WARM,glow:i%3===0})
+ })
+}
+// What years of feet and wheels did to the floor: thin strips a few millimetres over the slabs. pts are [x, z].
+function trail(b,pts,w,y,c,seed=0,gap=0){
+ for(let i=0;i+1<pts.length;i++){if(gap&&h2(i,seed)<gap)continue;const [ax,az]=pts[i],[cx,cz]=pts[i+1],dx=cx-ax,dz=cz-az,l=Math.hypot(dx,dz)||1,W=k=>w*(.35+.65*Math.sin(PI*Math.min(1,Math.max(0,k/(pts.length-1)))))*(.8+.4*h2(k,seed+1)),p=W(i)/2,q=W(i+1)/2,nx=-dz/l,nz=dx/l
+  const A=[ax-nx*p,y,az-nz*p],B=[cx-nx*q,y,cz-nz*q],C=[cx+nx*q,y,cz+nz*q],D=[ax+nx*p,y,az+nz*p];b.tri(A,B,C,{c});b.tri(A,C,D,{c})}
+}
+function wear(b){
+ const arc=(x,z,r,a0,a1,n=18)=>Array.from({length:n+1},(_,i)=>{const t=a0+(a1-a0)*i/n;return [x+r*cos(t),z+r*sin(t)]}),line=(x0,z0,x1,z1,n=16,s=0)=>Array.from({length:n+1},(_,i)=>[x0+(x1-x0)*i/n,z0+(z1-z0)*i/n+s*Math.sin(i*.8)])
+ // the turntable: cart tyres swing round it, and the rail heads are rubbed bright
+ for(const [r,a0,a1,g] of [[2.35,2.2,5.2,.1],[2.62,2.5,5.6,.2],[2.95,3.4,4.9,.15]])trail(b,arc(12.8,66.3,r,a0,a1),.085,.014,'#141324',r,g)
+ // crazed stone polished pale where everybody walks
+ for(const [z,s,w] of [[54.3,.18,.5],[54.95,.14,.34]])trail(b,line(-19,z,5,z,40,s),w,.013,'#8f6f96',z,.45)
+ // ink that got away under the drums, and drops on the way to the counter
+ for(let i=0;i<15;i++){const x=20.6+1.5*h2(i,2)-(i>9?1.6*h2(i,8):0),z=58.4+3*h2(i,3),r=.05+.13*h2(i,4)**2;for(let k=0;k<7;k++){const t=k*tau/7,u=(k+1)*tau/7,R=j=>r*(.8+.4*h2(j%7,i));b.tri([x,.094,z],[x+R(k)*cos(t),.094,z+R(k)*sin(t)],[x+R(k+1)*cos(u),.094,z+R(k+1)*sin(u)],{c:i%4?'#d8362c':'#2a2350'})}}
+ // chairs pushed back from the game table
+ for(let i=0;i<6;i++){const t=i*PI/3+.4;for(const o of [-.1,.1])trail(b,arc(.2,78.6,1.75+o*.4,t+o,t+o+.32,5),.03,.094,'#a884d8',i+o)}
+ // small shoes, left in a row by the bench; one has tipped over
+ ;[['#e0664e','#fff0d0'],['#157a80','#ffe39a'],['#7a4fd0','#8effe6'],['#f0bd55','#e0664e']].forEach(([c,t],i)=>{for(const s of [0,1])b.at(27.55+i*.42+s*.15,.09,35.95+.02*((i+s)%3),(h2(i,s)-.5)*.5,()=>{const k=.8+.1*(i%3);b.chamfer(.11,.05,.24,0,.028,0,{c:t,r:.02});b.chamfer(.1,.08,.13,0,.09,.045,{c:[mix(c,'#1a1230',.25),c],r:.03});b.ball(.055,0,.07,-.06,{c,detail:1,s:[1,.8,1.2]});b.bar([[-.045,.115,0],[.045,.115,0]],.01,{c:t,n:4})})})
+}
+// Back wall of Game Night: the pieces of the table game, grown tall, crossing a hill by moonlight.
+function longgame(b){
+ b.at(.5,0,86.3,0,()=>{
+  const pawn=(x,y,s,c,cap)=>{b.slab([[-.34,0],[.34,0],[.26,.12],[.12,.5],[.1,.72],[-.1,.72],[-.12,.5],[-.26,.12]].map(([p,q])=>[p*s,q*s]),.09,x,y,-.12,{c:[mix(c,'#1a1238',.35),c]});b.ball(.2*s,x,y+.86*s,-.13,{c:[mix(c,'#1a1238',.2),mix(c,'#ffffff',.18)],detail:1,s:[1,1,.5]});if(cap)b.slab(star(.13*s),.05,x,y+1.16*s,-.14,{c:WARM,glow:true})}
+  b.slab([[-4.3,2.2],[4.3,2.2],[4.3,3],[3,3.25],[1.6,2.95],[.2,3.3],[-1.4,2.9],[-2.8,3.2],[-4.3,2.85]],.06,0,0,-.05,{c:['#3a1f6e','#6a3cae']})
+  b.slab([[-4.3,2.2],[4.3,2.2],[4.3,2.6],[2.4,2.82],[.6,2.5],[-1.2,2.78],[-3,2.5],[-4.3,2.62]],.06,0,0,-.1,{c:['#7a2468','#c23a8c']})
+  b.cyl(.62,.05,2.6,4.05,-.04,{c:['#ffd58a','#fff0c0'],n:18,rx:PI/2,glow:true});b.cyl(.5,.05,2.86,4.2,-.09,{c:'#2a1450',n:18,rx:PI/2})
+  pawn(-3.3,2.6,1.1,'#22c7d6');pawn(-2.2,2.62,1.35,'#f0bd55',true);pawn(-1.1,2.74,1.0,'#8fd83c');pawn(.2,2.55,1.15,'#ff5a9a');pawn(1.5,2.62,.95,'#ff8a3c')
+  for(let i=0;i<14;i++)b.slab(star(.04+.05*h2(i,2)),.02,-4+8*h2(i,5),3.7+1*h2(i,9),-.03,{c:i%2?CREAM:WARM,glow:true})
+ })
+}
 export function extras(){
+ hero('Game Night · the long game','shell0',longgame)
+ hero('Floors · wear and small shoes','shell0',wear)
+ hero('Switchyard · deck underside','shell0',deck);hero('Skyway · lap mural','shell0',laps)
  hero('Canyon · way out','shell0',wayout)
  hero('Canyon · spring basin','shell0',basin)
  fall({level:'0',from:[39.25,4.95,69.15],to:[38.95,.3,69.15],w:.5,tone:'spring'})

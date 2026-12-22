@@ -681,40 +681,7 @@ function expressTrain(art,D){
 // The verge is south of the motor court, clear of the road and below the curving railway.
 function verge(art,D){
  const f=rig(art,0,0), {rod,jewel,tri,turn,line,face,hull}=f
- const jade='#49dbad',fir='#08546b',leaf='#2a977c',tip='#ffca39'
- for(let j=0;j<13;j++){
-   const x=-27-j*2.5,z=-38.3-.51*cos(j*3)
-   turn([x,0,z],[[-.17,1.6,'#28475c'],[.56,1.5,fir],[.78,0,leaf]],7)
-   for(let k=0;k<9;k++){
-     const u=k*2.398+j,b=[x,.39,z],p=shift(b,cos(u)*.88,.55,.6*sin(u))
-     const end=shift(b,cos(u)*1.4,1.3+.76*sin(j+k*.87),.95*sin(u))
-     const C=k%3===0?'#96d838':k%2?jade:leaf
-     for(const t of sides){
-       const q=shift(p,t*.403*sin(u),.161,-t*.36*cos(u))
-       tri(b,q,p,'#122645',C,fir);tri(q,p,end,C,fir,k%3?jade:'#f0ee4a',t===1?1:.73)
-     }
-   }
-   for(let k=0;k<4;k++){
-     const p=[x+sin(j+k),.74,z+.294*cos(k)],q=shift(p,.235*sin(k*3),.842+.72*sin(j+k)**2,.224)
-     rod(p,q,.028,'#753056',.016,4)
-     jewel(q,.16,.36,.16,k%2?'#f03454':'#ff6c4e','#ffe56e',5)
-   }
-   if(j%2===0){
-     // Arching spiral chartreuse fiddlehead fronds above the coral seed lamps.
-     const h=2.05+.46*cos(j),p=[x,0,z-.294]
-     let a=shift(p,-1.471,.41,0)
-     for(let i=0;i<17;i++){
-       const u=-3.07+.49*i,r=1.52-i*.082,b=shift(p,cos(u)*r,h-sin(u)*r,0)
-       rod(a,b,.172-i*.006,i%3?'#88cc34':'#e2ec46',.178-i*.006,5)
-       if(i>0&&i<11)jewel(a,.19,.21,.15,leaf,'#f8ff94',4)
-       a=b
-     }
-   }
-   if(j%4===3)evergreen(f,x,z-1,4.45+.77*sin(j))
- }
- // Smaller rhythmic origami evergreens continuing down the right bank past G12..G15.
- evergreen(f,-61.5,-39.2,3.85)
- evergreen(f,-68.5,-39.6,3.35)
+ // The planting of the verge is in park/carpark.mjs.
  // Passing jewel-roof alpine express gliding along the upper-left monorail stretch.
  // expressTrain(art,D): the line now carries the moving trains of park/moves.mjs
  // Support shoes, glowing mint rail collars, forked brass piers and distant golden pinnacle lamps.
@@ -747,13 +714,6 @@ function verge(art,D){
  hull([[3.68,sx,.12,1.42,gold,sz],[4.36,sx,.12,1.42,cream,sz]],.35)
  tri([sx,3.72,sz-1.35],[sx,4.34,sz-1.35],[sx,4.16,sz-1.88],gold,cream,'#ff9d26')
  tri([sx,3.72,sz+1.35],[sx,4.34,sz+1.35],[sx,4.16,sz+1.88],gold,cream,'#ff9d26')
- // Distant banking flying runabouts above the right-hand rail with glowing undersides and pastel wakes.
- for(const [p,C,u] of [[[-86,15.5,-40],'#2ecbe0','#ffdf66'],[[-96,18.5,-45],'#ff5c9f','#78ffe8']]){
-   turn(p,[[-.46,0,cream],[-.32,.84,u,.7],[.06,1.58,C,.78],[.24,.94,cream,.6],[.56,.58,'#2c4f8c',.38],[.74,0,'#b8dcff']],8)
-   for(const t of sides){
-     tri(shift(p,.6,-.22,t*.28),shift(p,1.4,.04,t*.14),shift(p,6.8,.62,t*.24),cream,u,'#b8eaf4')
-   }
- }
  // The islands and the ridge beyond the car park are in park/hills.mjs.
 }
 

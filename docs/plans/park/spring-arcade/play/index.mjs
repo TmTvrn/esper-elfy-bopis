@@ -4,7 +4,7 @@ import layout from '../layout.json'
 import stock from '../stock.json'
 import products from './products.json'
 import spots from './spots.json'
-import {buildWorld,shelfWork,audit} from './sim/world.mjs'
+import {buildWorld,shelfWork,shelfPlaces,audit} from './sim/world.mjs'
 import {Shift} from './sim/shift.mjs'
 import {Race} from './sim/race.mjs'
 import {Bot} from './sim/bot.mjs'
@@ -68,6 +68,7 @@ export function workShift(view){
    if(world)return world
    world=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
    // The shelves themselves say what needs filling or turning.
+   if(ctx.stock?.where)world.astray=shelfPlaces(world,products,ctx.stock.where)
    const S=ctx.stock,name=p=>world.addresses.find(a=>a.key==='stock/'+p)?.name,at=(q,word,note,open,fix)=>({l:String(q.level),x:q.x,y:q.y,z:q.z,ang:q.ang,word,note,open,fix})
    if(S)world.shelf=[S.gaps.length,S.untidy.length,shelfWork(world,[
      ...S.gaps.map(g=>at(g,'fill',`Fill the gap${name(g.product)?': '+name(g.product):' on the shelf'}`,()=>g.need>0,()=>S.restock(g))),
@@ -163,7 +164,8 @@ export function workShift(view){
    if(/^start:/.test(a)){mode=a.slice(6);prepare({mode});return begin()}
    if(a==='choose')return hud.intro(true,best())
    if(a==='leave')return close()
-   if(a==='show'){const h=saved?.hour;close();S().choose?.('Ridge');S().hour?.('night');S().finale?.();setTimeout(()=>{if(!shift&&!roam&&h!=null)S().hour?.(h)},47e3);return}
+   if(a==='show'){const h=saved?.hour;close();S().choose?.('Ridge');S().hour?.('night');const m=document.querySelector('#motion'),off=m&&!m.classList.contains('active');if(off)m.click();S().finale?.()
+     setTimeout(()=>{if(off&&m.classList.contains('active'))m.click();if(!shift&&!roam&&h!=null)S().hour?.(h)},off?80e3:47e3);return}
    if(a==='restart'){prepare({mode});return begin()}
    if(!running)return
    if(roam)return a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?(resting=!!window.study?.map,resting&&look.release(),window.study?.map?.()):a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0
@@ -195,7 +197,7 @@ export function workShift(view){
      shift.step(dt,{x:i.x,z:-i.z,run:i.run||Math.hypot(controls.stick.x,controls.stick.z)>.97,slow:i.precise,yaw,pitch});if(m.l!==was&&!m.ramp)yaw=m.yaw
    }
    if(shift.busy!==doing){doing=shift.busy;const k=doing&&(/^Mop/.test(doing.label)?'mop':/bag|Compact/.test(doing.label)?'bin':WORKING[shift.job?.task?.site?.word]);if(k&&!audio.muted)share('cue')?.(k)}
-   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text);if(e.tone==='scan')stage.scanned();if(e.tone==='ride')feel.lift(shift.ride?shift.ride.until-shift.t:2);if(e.tone==='arrive')feel.arrive();if(/^.+ has the order/.test(e.text)||/^Order 4471 is/.test(e.text)){hud.stamp(/late$/.test(e.text)?'Handed over':'Collected',still);feel.stamp()}}
+   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')e.tone==='beep'?sound('scan',''):e.tone==='tap'&&!e.text?feel.tap():hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text);if(e.tone==='scan')stage.scanned();if(e.tone==='ride')feel.lift(shift.ride?shift.ride.until-shift.t:2);if(e.tone==='arrive')feel.arrive();if(/^.+ has the order/.test(e.text)||/^Order 4471 is/.test(e.text)){hud.stamp(/late$/.test(e.text)?'Handed over':'Collected',still);feel.stamp()}}
    lights()
    const pk=stage.packAt;if(shift.busy&&/^Packing/.test(shift.busy.label)){if(pk>.58&&!stage.taped){stage.taped=1;feel.tape()}if(pk>.86&&stage.taped===1){stage.taped=2;feel.label()}}else{stage.taped=0;stage.packAt=0}
    if(shift.done){running=false;look.release();const r=shift.summary();hud.summary(r,keep(r))}
@@ -206,13 +208,16 @@ export function workShift(view){
    if(roam?.aboard){carry();eye.x=m.x;eye.y=m.y;eye.z=m.z;eye.yaw=yaw;cam.position.copy(ride);cam.rotation.set(pitch,-yaw,0,'YXZ');return}
    const f=from&&from.l===m.l&&Math.hypot(from.x-m.x,from.z-m.z)<1?from:m
    eye.x=f.x+(m.x-f.x)*a;eye.y=f.y+(m.y-f.y)*a;eye.z=f.z+(m.z-f.z)*a;eye.yaw=yaw
+   // A guest who sits looks from the seat: scene metres, and the turn of the seat in radians.
+   const seat=roam&&window.study?.touch?.seated
+   if(seat){cam.position.set(seat.x,seat.y,seat.z);cam.rotation.set(pitch,-yaw+(seat.turn||0),0,'YXZ');return}
    cam.position.set(eye.x,eye.y+EYE,-eye.z);cam.rotation.set(pitch,-yaw,0,'YXZ')
  }
  /** Close enough to act: 'at' the job, or at the 'link' that leads there. */
  function reach(g){
    const m=shift.me;if(m.ramp||shift.ride||!g.at)return null
    const d=s=>Math.hypot(m.x-s[0],m.z-s[1]);if(g.at.l===m.l)return d(g.at.stand)<1.35?'at':null
-   return g.link?.stops[m.l]&&d(g.link.stops[m.l])<1.35?'link':null
+   return g.link?.stops[m.l]&&d(g.link.stops[m.l])<(shift.cart.held?2.1:1.35)?'link':null
  }
  // Draw only the decks that can be seen from here. The round court joins Station, Loop and Attic; the grin hall joins Station.
  const deck=k=>/[012BG]$/.test(k)&&k!=='spring'?k.at(-1):null

@@ -1576,7 +1576,7 @@ export default function build(){
   sign('Costume lockers',-50.7,Y+3.45,35.85,2.6,.46,PLUM,0,GOLD)
   for(const x of [-51.6,-49.8])beam([x,11.2,35.85],[x,Y+3.7,35.85],.012,INK)
   // three garment rails (quick-change show A, B, C), brass bars, gowns, coats and bells on hangers
-  for(const [r,z] of [44,45.8,47.6].entries()){
+  if(!ctx.P.streets)for(const [r,z] of [44,45.8,47.6].entries()){ // the present rails are in park/crew-wardrobe.mjs
      const pal=[[ '#2fb59f','#4da1d9','#95dba3','#39c6cb'],[PLUM2,ROSE,GOLD,'#d84178'],['#ff8063','#f9bd44','#ff9ab8','#ad73db']][r]
      for(const x of [-53.2,-49.9,-46.6]){cyl(x,Y,Y+1.88,z,.035,BRASS);bx(x-.3,x+.3,Y,Y+.04,z-.05,z+.05,BRASS)}
      beam([-53.2,Y+1.86,z],[-46.6,Y+1.86,z],.03,BRASS)
@@ -1619,25 +1619,26 @@ export default function build(){
   // costume care, north end: rose floor and a folding table for show linens, spare rail, chute hatch to the Laundry below
   rect([-54,49.4],[-44.2,55.9],Y,mixc(ROSE,'#ffffff',.3),.01);rect([-54,49.35],[-44.2,49.45],Y+.01,GOLD,.01)
   bx(-49.6,-44.2,Y,Y+2.8,55.76,55.9,PLUM2);bx(-49.6,-44.2,Y,Y+.15,55.7,55.9,PLUMD)
+  if(!ctx.P.streets){ // the costume wall stands here now, park/crew-wardrobe.mjs
   bx(-53.8,-45.0,Y+1.65,Y+1.71,55.1,55.8,'#e7c9a0')
-  for(let i=0;i<14;i++)bx(-53.6+.55*i,-53.6+.55*i+.4,Y+1.71,Y+1.74+.1*rnd(i),55.2,55.7,[PLUM2,GOLD,ROSE,'#d84178',WHITE][i%5])
+  for(let i=0;i<14;i++)bx(-53.6+.55*i,-53.6+.55*i+.4,Y+1.71,Y+1.74+.1*rnd(i),55.2,55.7,[PLUM2,GOLD,ROSE,'#d84178',WHITE][i%5])}
   for(const [x,z] of [[-52.6,52.0],[-49.4,52.0],[-52.6,52.9],[-49.4,52.9]])bx(x-.03,x+.03,Y,Y+.88,z-.03,z+.03,'#8a96a8')
   bx(-52.7,-49.3,Y+.88,Y+.94,51.9,53.0,WHITE)
   for(let i=0;i<4;i++)for(let j=0;j<4;j++)bx(-52.55+i*.78,-52.55+i*.78+.5,Y+.94+j*.07,Y+1.0+j*.07,52.2,52.7,[PLUM2,GOLD,ROSE,AQUA,WHITE,'#d84178'][(i+j*2)%6])
   // spare-costume rail along the west edge
-  cyl(-53.7,Y,Y+1.8,53.2,.035,BRASS);cyl(-53.7,Y,Y+1.8,55.4,.035,BRASS);beam([-53.7,Y+1.78,53.2],[-53.7,Y+1.78,55.4],.03,BRASS)
-  for(let i=0;i<5;i++)put('flute',-53.7,Y+1.12,53.45+.4*i,.18,1.2,.16,JEWEL[(i*2)%7])
+  if(!ctx.P.streets){cyl(-53.7,Y,Y+1.8,53.2,.035,BRASS);cyl(-53.7,Y,Y+1.8,55.4,.035,BRASS);beam([-53.7,Y+1.78,53.2],[-53.7,Y+1.78,55.4],.03,BRASS)
+  for(let i=0;i<5;i++)put('flute',-53.7,Y+1.12,53.45+.4*i,.18,1.2,.16,JEWEL[(i*2)%7])}
   // chute hatch: a down-arrow hatch to the Laundry at level B
   bx(-47.4,-45.4,Y+.2,Y+1.4,55.62,55.78,AQUAD);bx(-47.3,-45.5,Y+.3,Y+1.3,55.58,55.62,AQUA)
   put('tri',-46.4,Y+.8,55.56,.5,.5,.02,WHITE,0,0,PI)
   sign('To laundry',-46.4,Y+1.62,55.56,1.4,.3,AQUAD,PI,WHITE)
   // repair desk with sewing machine, spools and a blank dress form
-  bx(-49.0,-46.9,Y+.78,Y+.84,50.0,50.9,'#e7c9a0');for(const [x,z] of [[-48.95,50.05],[-46.95,50.05],[-48.95,50.85],[-46.95,50.85]])bx(x-.03,x+.03,Y,Y+.78,z-.03,z+.03,'#8a96a8')
+  if(!ctx.P.streets){bx(-49.0,-46.9,Y+.78,Y+.84,50.0,50.9,'#e7c9a0');for(const [x,z] of [[-48.95,50.05],[-46.95,50.05],[-48.95,50.85],[-46.95,50.85]])bx(x-.03,x+.03,Y,Y+.78,z-.03,z+.03,'#8a96a8')
   bx(-48.4,-47.8,Y+.84,Y+1.0,50.3,50.6,INK);bx(-48.4,-48.3,Y+1.0,Y+1.3,50.3,50.6,INK);bx(-48.4,-47.8,Y+1.25,Y+1.32,50.3,50.6,INK)
   dot(-48.05,Y+1.1,50.45,.05,SIG,true);for(let i=0;i<5;i++)put('post',-47.3+.12*i,Y+.9,50.7,.04,.12,.04,JEWEL[i])
   put('flute',-47.3,Y+1.13,50.3,.2,.3,.16,GOLD)
   cyl(-46.4,Y,Y+1.1,50.5,.03,STEEL);put('flute',-46.4,Y+1.35,50.5,.2,.5,.15,'#d8c7e6');put('round',-46.4,Y+1.7,50.5,.09,.09,.09,'#d8c7e6')
-  bx(-46.55,-46.25,Y,Y+.03,50.35,50.65,STEEL)
+  bx(-46.55,-46.25,Y,Y+.03,50.35,50.65,STEEL)}
   sign('Costume care',-49.1,Y+3.25,49.5,2.6,.5,PLUM,0,GOLD)
   for(const x of [-50.4,-47.8])beam([x,11.2,49.5],[x,Y+3.5,49.5],.012,INK)
  }
@@ -1838,7 +1839,7 @@ export default function build(){
   for(let i=0;i<4;i++)bx(-59.15,-58.6,SB+2.28,SB+2.5,32.1+i*1.2,32.1+i*1.2+1.0,[HAZ,SUN,TEAL2,'#ff9ab8'][i])
   for(let s=0;s<4;s++)bx(-59.4,-58.8,SB+.4+s*.7,SB+.45+s*.7,36.0,40.8,'#46506e')
   for(const z of [36.0,37.6,39.2,40.77])bx(-59.4,-58.8,SB,SB+2.9,z-.03,z+.03,'#46506e')
-  for(let s=0;s<3;s++)for(let i=0;i<5;i++){const z=36.15+i*.92;bx(-59.35,-58.9,SB+.45+s*.7,SB+.45+s*.7+.3+.1*rnd(i+s*9),z,z+.7,[HAZ,SUN,TEAL2,'#ff9ab8',SKY,'#8a96a8'][(i+s*2)%6])}
+  if(!ctx.P.streets)for(let s=0;s<3;s++)for(let i=0;i<5;i++){const z=36.15+i*.92;bx(-59.35,-58.9,SB+.45+s*.7,SB+.45+s*.7+.3+.1*rnd(i+s*9),z,z+.7,[HAZ,SUN,TEAL2,'#ff9ab8',SKY,'#8a96a8'][(i+s*2)%6])}
   sign('Parts',-59.0,SB+3.1,38.4,1.4,.34,HAZ,PI/2,INK)
   // E-stop and a lit status on the machine, yellow guard posts at its corners
   dot(-55.2,SB+1.3,32.55,.06,RED,true);bx(-55.5,-51.5,SB+1.8,SB+1.88,32.6,34.6,HAZ)

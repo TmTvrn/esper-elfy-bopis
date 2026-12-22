@@ -258,6 +258,7 @@ function shadow(x,y,z,r,spin,kind){      // kind 'floor' | 'west' | 'north'
  add('night1',m)
 }
 
+export const marbleRuns=[]
 export default function build(){
  const {put,box,beam,sign,group}=ctx
  group('clock1')
@@ -600,6 +601,7 @@ export default function build(){
 
  // Continuous brass guard bands with a dark return edge, cherry bed and ties.
  function run(pts,{spacing=.95,balls=[],bank=0,hang=false}={}){
+  marbleRuns.push(pts) // park/moves-machines.mjs rolls marbles along these
   const cv=new T.CatmullRomCurve3(pts.map(vec)),len=cv.getLength(),n=Math.ceil(len/.24)
   const points=cv.getSpacedPoints(n)
   // The high return carries oversized glass. Follow the local tangent for

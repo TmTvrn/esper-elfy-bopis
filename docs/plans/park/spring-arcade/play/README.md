@@ -8,6 +8,8 @@ A pickup shift inside the park viewer. Press **Work a shift** in the header and 
 
 Follow the line on the floor. It always leads to the next job, and the card at the bottom says what to do there. Take a cart, pick each line from the public shelves, put it in the numbered tote, pack and label, stage by temperature, then walk the order to the bay or the pickup counter and compare codes. An order may hold more than one temperature: each part has its own staging shelf, and all are collected before the walk. An order nobody comes for goes back into stock. Guests may add or drop a line, and take a substitute or a refund when stock runs out. In between: switch lands on and off, check returns, refill shelves, scan a delivery, change bins, mop spills, help lost guests, and do the floor jobs written in the plan. Some evenings bring a power cut, others one last order from the dark Grin Theatre.
 
+Floor jobs have a small play of their own: mop and wipe in strokes (A and D, or swing the mouse), wind a clock or turn a valve when the pointer is in the bright part, push three packs straight, sort three returns by crate, and scan twenty things for a queue of four at the East Gate till. Walking away puts the job down.
+
 Personal bests are kept on the device only.
 
 | Keys | |
@@ -30,7 +32,7 @@ On a touch screen there is a stick, drag to look, and buttons for the job and th
 
 - `sim/` is the whole job as plain data: no page, no drawing. Fixed 60 steps a second and seeded, so the same seed and inputs give the same shift. `world.mjs` turns the plan into floors, routes, shelf addresses and job spots; `mend.mjs` opens ways that the drawn building seals and lists them; `shift.mjs` holds the orders, tasks and rules; `ledger.mjs` accounts for every unit; `race.mjs` is order 4471; `stroll.mjs` is the plain walk, with the grounds outside; `bot.mjs` plays with the same inputs a person has.
 - `solids.mjs` reads the drawn scene once when a shift opens, so walls and props you see are the ones you bump into.
-- `goods.mjs` finds every product as the park draws it, by looking inside its place on the shelf. The marked, held, packed and missing unit is that model. A product nobody has drawn gets a printed pack of the right size.
+- `goods.mjs` finds every product as the park draws it, by looking inside its place on the shelf. The marked, held, packed and missing unit is that model. A product nobody has drawn gets a printed pack of the right size. Packs that `ctx.stock` knows are taken, put back and held through its `take`, `put` and `hold`.
 - `props.mjs` has the cart, totes, scanner, hands, parcels, land switch and the FLASHFOLD stand, made with the park's kit. `fleet.mjs` cuts guests' vehicles from the cars in the lot.
 - `stage.mjs` draws the line, marker, cart, hands and visitors. `feel.mjs` holds the few sounds the park's own cues lack. `hud.mjs` is the handheld. `index.mjs` joins them to the viewer and hands everything back on leaving.
 - `products.json` is written by `node data.mjs` from the placement schedule. `node data.mjs --check` fails when it is stale.
