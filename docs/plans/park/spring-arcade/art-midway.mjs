@@ -178,7 +178,7 @@ export default function build(){
   // Small halos use additive vertex gradients, with no sprite textures.
   function halo(p,r,c,axis=Z,k=.27){
    const P=plane(p,...basis(axis)),rim=loop(10,a=>P(cos(a)*r,sin(a)*r))
-   rim.forEach((pt,i)=>face([p,pt,rim[(i+1)%10]],[tint(c,k),inkBlack,inkBlack],glow))
+   rim.forEach((pt,i)=>face([p,pt,rim[(i+1)%10]],[tint(c,k*.45),inkBlack,inkBlack],glow))
   }
   const inkBlack='#000000'
   const lamp=(p,r,c)=>{gem(p,r,c,white);halo(add(p,Z,r*.6),r*2.6,c)}
@@ -265,7 +265,7 @@ export default function build(){
   block([0,-.2,1.89],7.6,.4,3.78,'#331634')
   for(let i=0;i<32;i++){
    const x=i*.2375-3.8,k=i%2?.86:1
-   quad([x*.48,.005,0],[(x+.234)*.48,.005,0],[x+.234,.005,3.76],[x,.005,3.76],tint('#331634',k),tint('#90345c',k))
+   quad([x*.48,.005,0],[(x+.234)*.48,.005,0],[x+.234,.005,3.76],[x,.005,3.76],tint('#1d0c28',k),tint('#531c46',k))
   }
   // Inlaid concentric brass stage arcs & dark border seam framing center stage.
   for(const [R,w,c] of [[1.48,.026,gold],[2.38,.022,bronze]]){
@@ -306,7 +306,7 @@ export default function build(){
    // Hooded footlight: a folded brass visor behind the bulb and a warm upward wash fanning over the players.
    const wc=i%2?'#ffb86a':'#ff8fb0'
    quad(add(p,[-.075,.05,-.07]),add(p,[.075,.05,-.07]),add(p,[.065,.19,-.03]),add(p,[-.065,.19,-.03]),bronze,gold)
-   face([add(p,[-.17,.07,.03]),add(p,[.17,.07,.03]),add(p,[.3,.8,-.45]),add(p,[-.3,.8,-.45])],[tint(wc,.12),tint(wc,.12),inkBlack,inkBlack],glow)
+   face([add(p,[-.17,.07,.03]),add(p,[.17,.07,.03]),add(p,[.3,.8,-.45]),add(p,[-.3,.8,-.45])],[tint(wc,.045),tint(wc,.045),inkBlack,inkBlack],glow)
   }
   // Grounded front brass drive-shaft rail with bolted pillow-block brackets, jeweled cogs & beveled keyhole escutcheon.
   bar([-3.55,.147,3.39],[3.55,.147,3.39],.048,gold,.048,gold,10,true)
@@ -434,8 +434,8 @@ export default function build(){
    bar(lerp3(rise,tip,-.28),tip,.024,white,.011,sun)
    grip(rise,ink,.092)
    star(tip,.198,YEL,lemon,-.18)
-   halo(add(tip,Z,.06),.44,YEL,Z,.72)
-   halo(add(tip,Z,.08),.22,white,Z,.65)
+   halo(add(tip,Z,-.1),.3,TAN,Z,.3)
+   
    const palm=P(-.745,1.635,.405)
    limb(P(-.31,1.407),P(-.538,1.488,.208),palm,rose,gold,.06)
    shell(palm,.13,.065,.095,CREAM,-.36)
@@ -606,18 +606,18 @@ export default function build(){
    strike(a,[1.11,1.70,1.72],LIME,.098)
    strike(b,[1.95,1.82,1.49],PINK,.114)
    shadowDisc([x,0,1.72],.98,.64,.009,14)
-   fS.part('stone',x,.201,1.685,.751,.302,.464,'#dfcfbf')
+   fS.part('stone',x,.201,1.685,.751,.302,.464,'#b98d78')
    for(const s of sides){
-    fS.part('stone',x+s*.458,.188,1.73,.227,.207,.282,'#c5adc5')
-    gem([x+s*.54,.19,1.98],.22,'#b7a6bf','#f4ecdf',.2,.18,5)
+    fS.part('stone',x+s*.458,.188,1.73,.227,.207,.282,'#8d6a86')
+    gem([x+s*.54,.19,1.98],.22,'#86627f','#d9b59a',.2,.18,5)
    }
-   gem([x,.18,2.08],.26,'#c7b8c9','#fff4e4',.22,.16,6)
+   gem([x,.18,2.08],.26,'#9a7480','#e8c6a0',.22,.16,6)
    halo([x,.021,1.775],.96,LIME,Y,.48)
    for(const n of [-1,0,1]){
     const r=n?.244:.378,o=[x+n*.58,n?.565:.73,1.756],ax=unit([n*.106,.591,1])
-    spin(o,ax,[[-.295,r*.72,navy],[-.24,r*.9,AMETH],[-.056,r*.97,violet],[-.038,r,VIO],[0,r,gold],[.024,r*.9,'#83e449'],[.028,r*.81,'#258d64']],14)
-    for(let k=0;k<4;k++)band(add(o,ax,.034),ax,r*(.76-k*.175),.014,k%2?'#8bdb3e':LIME,14)
-    gem(add(o,ax,.046),r*.11,LIME,lemon)
+    spin(o,ax,[[-.34,r*.8,navy],[-.27,r*1.1,violet],[-.07,r*1.17,AMETH],[-.02,r*1.17,gold],[.006,r*1.08,'#7a2fc4'],[.04,r*1.02,'#b25cff'],[.045,r*.84,sun],[.05,r*.78,'#258d64']],14)
+    for(let k=0;k<4;k++)band(add(o,ax,.056),ax,r*(.7-k*.165),.016,k%2?'#8bdb3e':LIME,14)
+    gem(add(o,ax,.066),r*.11,LIME,lemon)
     const P=plane(o,...basis(ax))
     for(let i=0;i<6;i++){
      const ang=i*PI/3
@@ -898,13 +898,37 @@ export default function build(){
      quad(e0,e1,f1,f0,bronze,ink)
     }
     // Two-layer soft volumetric cone (tighter luminous core + wider soft outer feather).
-    for(const [r0,r1,len,op] of [[.10,.39,2.45,.025],[.14,.67,2.85,.011]]){
+    for(const [r0,r1,len,op] of [[.08,.3,2.2,.014],[.12,.52,2.6,.005]]){
      for(let i=0;i<8;i++){
       const a=i*tau/8,b=a+tau/8
       face([P(r0*cos(a),r0*sin(a)),P(r0*cos(b),r0*sin(b)),P(r1*cos(b),r1*sin(b),len),P(r1*cos(a),r1*sin(a),len)],[tint(c,op),tint(c,op),inkBlack,inkBlack],glow)
      }
     }
    }
+  }
+  // Night-park glazed arcade above the through route: everything stays 2.7 m or more over the floor.
+  {
+   const base=2.36,top=3.86
+   for(let n=0;n<3;n++){
+    const u0=3.92+n*1.56,u1=u0+1.56,mid=(u0+u1)/2,N=10
+    const arch=t=>[u0+(u1-u0)*t,base+.34+.88*Math.sqrt(Math.max(0,sin(t*PI))),.1]
+    for(let i=0;i<N;i++){
+     const a=arch(i/N),b=arch((i+1)/N)
+     quad(a,b,[b[0],top,.1],[a[0],top,.1],'#4a1650','#24123c')
+     quad([a[0],base,.04],[b[0],base,.04],[b[0],b[1],.04],[a[0],a[1],.04],'#6a3f86','#141b4e')
+     bar(a,b,.055,bronze,.055,gold,5)
+    }
+    for(const t of [.25,.5,.75])bar([u0+1.56*t,base,.07],arch(t),.018,bronze,.018,gold,4)
+    for(let i=0;i<9;i++)gem([u0+.14+i*.16,base+.16+(i*7%3)*.11,.09],.024,i%2?'#ffd596':'#7fe8ff')
+    lamp([mid,top-.13,.16],.075,[YEL,PINK,AQUA][n])
+    star([u1,base+.98,.17],.14,gold,sun)
+   }
+   for(let n=0;n<4;n++){
+    const u=3.92+n*1.56
+    bar([u,base-.04,.14],[u,top,.14],.065,bronze,.065,gold,6)
+    lamp([u,base-.12,.14],.07,'#ffb86a')
+   }
+   for(const [h,r] of [[base,.05],[top,.075]])bar([3.92,h,.14],[8.6,h,.14],r,gold,r,sun,6)
   }
   // Hanging key and call lamp stay on the outer backstage jamb.
   const hook=[-5.325,1.19,.396]
