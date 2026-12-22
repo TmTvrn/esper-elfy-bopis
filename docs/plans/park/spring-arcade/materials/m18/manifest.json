@@ -1,0 +1,491 @@
+{
+  "id": "M18",
+  "issue": "#153",
+  "name": "Listening Room \u2014 Perforated Plum Acoustic Waves Fascia",
+  "status": "isolated-swatch-ready-for-integration",
+  "integration_owner_note": "Claude owns #143 scene priority on art-sound.mjs; M18 delivered strictly isolated with measured read-only UV handoff contract.",
+  "source": {
+    "master_4k_path": "art-source/environment/nb3/02-02.jpg",
+    "source_dimensions_px": [
+      4096,
+      4096
+    ],
+    "source_brief": "Listening Room perforated plum acoustic fascia with four horizontal rolling amber bands, fine teal and coral waveform inlays and golden trim",
+    "extraction_region_px": {
+      "band": "Band 2 (double diamond-clasp rolling wave, centered between 50px dot-free clean plum gaps)",
+      "x0": 1120,
+      "y0": 1024,
+      "width": 2048,
+      "height": 1024,
+      "natural_aspect": "2:1",
+      "measured_u_period_px": 2048,
+      "raw_64px_overlap_rms": 0.02102
+    }
+  },
+  "target_scene_measurements": {
+    "scene_file": "docs/plans/park/spring-arcade/art-sound.mjs",
+    "shell_file": "docs/plans/park/spring-arcade/model.mjs",
+    "layout_file": "docs/plans/park/spring-arcade/layout.json",
+    "room_id": "L2",
+    "room_name": "Listening Room",
+    "level": "1",
+    "floor_finish_y_m": 6.08,
+    "ceiling_y_m": 9.2,
+    "room_bounds_m": {
+      "x": [
+        -19.0,
+        -7.0
+      ],
+      "z": [
+        60.0,
+        80.0
+      ],
+      "width": 12.0,
+      "depth": 20.0,
+      "height": 3.2
+    },
+    "reference_cameras": {
+      "artSoundRoom": {
+        "pos": [
+          -13.5,
+          7.65,
+          63.5
+        ],
+        "look": [
+          -11.5,
+          7.3,
+          72.0
+        ],
+        "fov": 66
+      },
+      "artEchoPulse": {
+        "pos": [
+          -12.0,
+          7.65,
+          66.0
+        ],
+        "look": [
+          -11.0,
+          7.3,
+          76.0
+        ],
+        "fov": 72
+      },
+      "artSoundPod": {
+        "pos": [
+          -16.2,
+          7.65,
+          74.2
+        ],
+        "look": [
+          -16.4,
+          7.2,
+          77.3
+        ],
+        "fov": 60
+      }
+    },
+    "measured_fascia_surfaces": [
+      {
+        "name": "North Wall Acoustic Gallery Upper Fascia (Primary Target)",
+        "source_ref": "art-sound.mjs L514-551 (above L2/W shelving run x=-18.5..-7.5, h=2.1m)",
+        "dimensions_m": {
+          "width": 11.8,
+          "height": 0.84,
+          "y_range": [
+            8.24,
+            9.08
+          ],
+          "z": 79.76
+        },
+        "recommended_u_repeats": 7.0,
+        "physical_tile_m": [
+          1.6857,
+          0.84
+        ]
+      },
+      {
+        "name": "Front Entrance Overhead Fascia",
+        "source_ref": "model.mjs L314-315",
+        "dimensions_m": {
+          "width": 11.8,
+          "height": 0.42,
+          "y_range": [
+            8.76,
+            9.18
+          ],
+          "z": 60.2
+        },
+        "recommended_u_repeats": 14.0,
+        "physical_tile_m": [
+          0.8429,
+          0.42
+        ]
+      },
+      {
+        "name": "West Grin Acoustic Screen Upper Band",
+        "source_ref": "layout.json L2 screen + art-sound.mjs L236-253",
+        "dimensions_m": {
+          "width": 14.0,
+          "height": 0.84,
+          "z_range": [
+            64.0,
+            78.0
+          ],
+          "x": -19.0
+        },
+        "recommended_u_repeats": 8.0,
+        "physical_tile_m": [
+          1.75,
+          0.84
+        ]
+      }
+    ]
+  },
+  "uv_handoff_contract": {
+    "axes": "+U horizontal along fascia width (periodic repeat), +V vertical bottom-to-top across fascia height (clamped [0, 1])",
+    "uv_formula": {
+      "u": "wall_pos_m / (2.0 * fascia_height_m)",
+      "v": "(y - fascia_y_min) / fascia_height_m"
+    },
+    "wrapping": {
+      "wrapS": "RepeatWrapping",
+      "wrapT": "ClampToEdgeWrapping"
+    },
+    "sampler": {
+      "flipY": true,
+      "anisotropy": 4,
+      "generateMipmaps": true,
+      "minFilter": "LinearMipmapLinearFilter",
+      "magFilter": "LinearFilter",
+      "colorSpace": "SRGBColorSpace"
+    },
+    "clamped_v_trim_note": "Top and bottom 18px (at 2048x1024; 4.5px at 512x256, 2.25px at 256x128) are flat-lit satin golden architectural trim rails placed inside dot-free plum margins, with outermost 4 rows uniform for bleed-free ClampToEdge across all mips."
+  },
+  "material_params": {
+    "recommended_option": "512x256_albedo_only",
+    "budget_fallback_option": "256x128_albedo_only",
+    "roughness": 0.78,
+    "metalness": 0.0,
+    "normal_map": null,
+    "roughness_map": null,
+    "normal_map_evaluation": {
+      "tested_candidates": [
+        "Albedo-Only (roughness=0.78, metalness=0.0)",
+        "512x256 + Macro-Relief Normal (amber wave bevel + trim rails only; perforation holes strictly flat)",
+        "512x256 + Full-Detail Normal (includes recessed perforation dimples)"
+      ],
+      "decision": "REJECTED \u2014 retain Albedo-Only (normalMap = null)",
+      "rationale": "Isolated Three.js WebGL grazing-angle (15.2 deg) & distant (9m) Day/Night renders show negligible visual improvement from either normal map at matte-satin acoustic fascia roughness (0.78), while doubling GPU VRAM (+682.7 KiB) and adding ~180 KiB PNG payload. Full-detail perforation dimple normals also risk micro-specular sparkle under moving raking lights."
+    }
+  },
+  "processing_notes": {
+    "periodic_u_seam_healing": "Extracted exact 2048px horizontal period at lowest-diff trough flank (x0=1120, raw 64px-strip overlap RMS 0.0210), blended across 96px raised-cosine overlap, ran all morphological masks and distance transforms with strict periodic-X padding, and locked exact wrap endpoints (0.000000 LR RMS at 2048x1024 master).",
+    "baked_edge_shadow_removal": {
+      "plum_below_wave_10_20px_lum": {
+        "raw": 0.2075,
+        "cleaned": 0.3022,
+        "neutral_target": 0.2911
+      },
+      "plum_below_wave_20_35px_lum": {
+        "raw": 0.2105,
+        "cleaned": 0.2904,
+        "neutral_target": 0.2911
+      },
+      "plum_below_wave_35_55px_lum": {
+        "raw": 0.2707,
+        "cleaned": 0.299,
+        "neutral_target": 0.2911
+      },
+      "amber_body_p10_p90_lum": {
+        "raw": [
+          0.2665,
+          0.5046
+        ],
+        "cleaned": [
+          0.296,
+          0.4844
+        ]
+      },
+      "summary": "Removed 26% baked drop shadow below the rolling amber wave, neutralized top-lit directional bevel crescent highlights on perforation rims, compressed low-frequency directional shading inside the amber band by 78%, soft-knee compressed extreme specular hot-spots on gold trim (>0.76 lum), and removed top/bottom vertical vignette."
+    },
+    "anti_shimmer_perforation_prefilter": "Measured perforation dot pitch at 55.56px in 2048x1024 (13.89px at 512x256, 6.95px at 256x128, 3.47px at 128x64, crossing Nyquist at mip 64x32 = 1.74px). Applied mild linear-light Gaussian pre-filter (sigma=2.0px at 2048x1024) strictly inside the perforated plum zone (leaving rolling amber wave, clasps, and fine teal/coral waveforms 100% sharp) plus gently lifted crushed-black hole centers toward deep acoustic plum-felt (#371d32)."
+  },
+  "palette": {
+    "mean_srgb": [
+      0.5133,
+      0.346,
+      0.3266
+    ],
+    "neutral_plum_bg": "#67405b",
+    "perforation_hole_core": "#371d32",
+    "amber_wave_mid": "#c4793c",
+    "golden_trim_rail": "#d7a74c",
+    "teal_waveform": "#54b8b4",
+    "coral_waveform": "#e66e76"
+  },
+  "seam_and_mip_metrics": {
+    "raw_band2_2048x1024": {
+      "lr_rms": 0.03986
+    },
+    "master_2048x1024_png": {
+      "lr_rms": 0.0,
+      "interior_1px_dx_rms": 0.02841
+    },
+    "runtime_512x256_webp": {
+      "lr_rms": 0.04065,
+      "interior_1px_dx_rms": 0.04258,
+      "seam_below_interior_noise": true
+    },
+    "runtime_256x128_webp": {
+      "lr_rms": 0.0495,
+      "interior_1px_dx_rms": 0.05177,
+      "seam_below_interior_noise": true
+    },
+    "mip_chain_perforation_audit_raw_512": {
+      "512x256": {
+        "dot_pitch_px": 13.89,
+        "nyquist_ratio": 0.144,
+        "perf_std": 0.0574,
+        "perf_contrast_p5_p95": 0.432,
+        "lr_seam_rms": 0.04138,
+        "interior_dx_rms": 0.0437
+      },
+      "256x128": {
+        "dot_pitch_px": 6.95,
+        "nyquist_ratio": 0.288,
+        "perf_std": 0.0527,
+        "perf_contrast_p5_p95": 0.4,
+        "lr_seam_rms": 0.06071,
+        "interior_dx_rms": 0.06433
+      },
+      "128x64": {
+        "dot_pitch_px": 3.47,
+        "nyquist_ratio": 0.576,
+        "perf_std": 0.0435,
+        "perf_contrast_p5_p95": 0.2933,
+        "lr_seam_rms": 0.07116,
+        "interior_dx_rms": 0.07349
+      },
+      "64x32": {
+        "dot_pitch_px": 1.74,
+        "nyquist_ratio": 1.152,
+        "perf_std": 0.0224,
+        "perf_contrast_p5_p95": 0.1442,
+        "lr_seam_rms": 0.06043,
+        "interior_dx_rms": 0.06837
+      },
+      "32x16": {
+        "dot_pitch_px": 0.87,
+        "nyquist_ratio": 2.304,
+        "perf_std": 0.009,
+        "perf_contrast_p5_p95": 0.0476,
+        "lr_seam_rms": 0.05698,
+        "interior_dx_rms": 0.05911
+      }
+    },
+    "mip_chain_perforation_audit_m18_512": {
+      "512x256": {
+        "dot_pitch_px": 13.89,
+        "nyquist_ratio": 0.144,
+        "perf_std": 0.0549,
+        "perf_contrast_p5_p95": 0.4304,
+        "lr_seam_rms": 0.04065,
+        "interior_dx_rms": 0.04258
+      },
+      "256x128": {
+        "dot_pitch_px": 6.95,
+        "nyquist_ratio": 0.288,
+        "perf_std": 0.0507,
+        "perf_contrast_p5_p95": 0.4033,
+        "lr_seam_rms": 0.05431,
+        "interior_dx_rms": 0.06225
+      },
+      "128x64": {
+        "dot_pitch_px": 3.47,
+        "nyquist_ratio": 0.576,
+        "perf_std": 0.0415,
+        "perf_contrast_p5_p95": 0.287,
+        "lr_seam_rms": 0.06542,
+        "interior_dx_rms": 0.07089
+      },
+      "64x32": {
+        "dot_pitch_px": 1.74,
+        "nyquist_ratio": 1.152,
+        "perf_std": 0.0204,
+        "perf_contrast_p5_p95": 0.1462,
+        "lr_seam_rms": 0.05755,
+        "interior_dx_rms": 0.06613
+      },
+      "32x16": {
+        "dot_pitch_px": 0.87,
+        "nyquist_ratio": 2.304,
+        "perf_std": 0.0079,
+        "perf_contrast_p5_p95": 0.0434,
+        "lr_seam_rms": 0.05623,
+        "interior_dx_rms": 0.05837
+      }
+    },
+    "webgl_grazing_and_distant_shimmer_audit": {
+      "day_cart_grazing": {
+        "256": {
+          "hf_laplacian_mean": 0.06627,
+          "hf_laplacian_std": 0.000215,
+          "jitter_diff_rms": 0.00705
+        },
+        "512": {
+          "hf_laplacian_mean": 0.06815,
+          "hf_laplacian_std": 0.000209,
+          "jitter_diff_rms": 0.00749
+        },
+        "512_nrm_macro": {
+          "hf_laplacian_mean": 0.06635,
+          "hf_laplacian_std": 0.000206,
+          "jitter_diff_rms": 0.00731
+        },
+        "512_nrm_full": {
+          "hf_laplacian_mean": 0.06628,
+          "hf_laplacian_std": 0.000205,
+          "jitter_diff_rms": 0.00731
+        }
+      },
+      "day_distant_9m": {
+        "256": {
+          "hf_laplacian_mean": 0.09643,
+          "hf_laplacian_std": 0.000388,
+          "jitter_diff_rms": 0.0093
+        },
+        "512": {
+          "hf_laplacian_mean": 0.09823,
+          "hf_laplacian_std": 0.000414,
+          "jitter_diff_rms": 0.00953
+        },
+        "512_nrm_macro": {
+          "hf_laplacian_mean": 0.0967,
+          "hf_laplacian_std": 0.000402,
+          "jitter_diff_rms": 0.00935
+        },
+        "512_nrm_full": {
+          "hf_laplacian_mean": 0.09658,
+          "hf_laplacian_std": 0.000401,
+          "jitter_diff_rms": 0.00935
+        }
+      },
+      "night_cart_grazing": {
+        "256": {
+          "hf_laplacian_mean": 0.0628,
+          "hf_laplacian_std": 0.000185,
+          "jitter_diff_rms": 0.0068
+        },
+        "512": {
+          "hf_laplacian_mean": 0.06443,
+          "hf_laplacian_std": 0.000189,
+          "jitter_diff_rms": 0.00722
+        },
+        "512_nrm_macro": {
+          "hf_laplacian_mean": 0.06403,
+          "hf_laplacian_std": 0.000174,
+          "jitter_diff_rms": 0.00718
+        },
+        "512_nrm_full": {
+          "hf_laplacian_mean": 0.06407,
+          "hf_laplacian_std": 0.000179,
+          "jitter_diff_rms": 0.00717
+        }
+      },
+      "night_distant_9m": {
+        "256": {
+          "hf_laplacian_mean": 0.07962,
+          "hf_laplacian_std": 0.000503,
+          "jitter_diff_rms": 0.00789
+        },
+        "512": {
+          "hf_laplacian_mean": 0.0813,
+          "hf_laplacian_std": 0.000495,
+          "jitter_diff_rms": 0.00811
+        },
+        "512_nrm_macro": {
+          "hf_laplacian_mean": 0.0796,
+          "hf_laplacian_std": 0.000481,
+          "jitter_diff_rms": 0.00789
+        },
+        "512_nrm_full": {
+          "hf_laplacian_mean": 0.07992,
+          "hf_laplacian_std": 0.000484,
+          "jitter_diff_rms": 0.0079
+        }
+      }
+    }
+  },
+  "candidates_comparison": {
+    "512x256_webp": {
+      "recommended": true,
+      "path": "docs/plans/park/spring-arcade/materials/m18/m18-acoustic-waves-base-512x256.webp",
+      "dimensions_px": [
+        512,
+        256
+      ],
+      "bytes": 22208,
+      "kib_disk": 21.69,
+      "gpu_rgba_mip_kib": 682.7,
+      "color_space": "SRGBColorSpace",
+      "notes": "Recommended default: razor-sharp coral/teal waveform ticks & diamond clasps at Close Standing (1.62m), zero shimmer at Cart Grazing (1.03m @ 15.2 deg) and Distant (9m), only 21.7 KiB on disk."
+    },
+    "256x128_webp": {
+      "recommended": false,
+      "role": "ultra-lite-vram-fallback",
+      "path": "docs/plans/park/spring-arcade/materials/m18/m18-acoustic-waves-base-256x128.webp",
+      "dimensions_px": [
+        256,
+        128
+      ],
+      "bytes": 8086,
+      "kib_disk": 7.9,
+      "gpu_rgba_mip_kib": 170.7,
+      "color_space": "SRGBColorSpace",
+      "notes": "4x lower GPU VRAM (170.7 KiB) and 7.9 KiB disk; clean silhouette and zero shimmer at grazing/distance, slight softening of finest coral pulse ticks within 2.5m."
+    }
+  },
+  "files": {
+    "master_archive": {
+      "base_2048x1024_png": {
+        "path": "art-source/materials/neon/m18/m18_acoustic_waves_base_2048x1024.png",
+        "dimensions_px": [
+          2048,
+          1024
+        ],
+        "bytes": 2446646
+      }
+    },
+    "runtime": {
+      "base_512x256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m18/m18-acoustic-waves-base-512x256.webp",
+        "dimensions_px": [
+          512,
+          256
+        ],
+        "bytes": 22208,
+        "gpu_rgba_mip_kib": 682.7
+      },
+      "base_256x128_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m18/m18-acoustic-waves-base-256x128.webp",
+        "dimensions_px": [
+          256,
+          128
+        ],
+        "bytes": 8086,
+        "gpu_rgba_mip_kib": 170.7
+      }
+    },
+    "proof_boards": {
+      "kit_proof": {
+        "path": "art-source/materials/neon/m18/m18_kit_proof.jpg",
+        "bytes": 508442
+      },
+      "mockup_ab": {
+        "path": "art-source/materials/neon/m18/m18_mockup_ab.jpg",
+        "bytes": 382075
+      }
+    }
+  }
+}
