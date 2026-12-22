@@ -166,7 +166,7 @@ def small_():
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
     P('bin1','midway',L,10.1,85.75,0);P('bin1','yard',L,-19.45,80.7,EAST)
     P('bin1','yard',L,-6.2,70.95,NORTH);P('safety','yard',L,-8.6,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
-    P('bench','yard',L,-1,71,NORTH);P('planter','yard',L,2,70.9,NORTH);P('bin1','yard',L,39.2,76.6,WEST)
+    P('bench','yard',L,-1,71,NORTH);P('planter','yard',L,2,70.9,NORTH);P('bin1','yard',L,39.2,76.6,WEST);P('bin1','yard',L,24.35,80.28,EAST)
     P('perch','yard',L,5.3,71,NORTH);P('perch','yard',L,6.2,71,NORTH)
     for x in (-15.6,-10,-4.4,1.2,6.8,12.4):P('pendant','yard',L,x,72.3,0,y=5.05)
     for z in (60,64.4):P('pendant','yard',L,8.9,z,0,y=5.05)

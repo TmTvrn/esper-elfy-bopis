@@ -317,7 +317,7 @@ Object.assign(views,{
  northMech:["Understone · Sleeping mech","0",[5.6,1.62,58],[0.6,2.2,67],74,"The shell plates are shelves. One raised finger lights the build table."],
  northInk:["Ink Arcade · The press","0",[14.4,1.62,57.6],[20,3,62.6],76,"Paper comes off the drums, over the room and up to the balcony. The brush spirit paints the mountain."],
  northCanyon:["Crawler Canyon · The lane","0",[15,1.62,72.3],[38,3.2,72],74,"Rock arches frame the ride-ons and the way out to the ridge."],
- northGrove:["Tumble Yard · Keystone arch","0",[32,1.62,21.9],[31.3,1.9,32],74,"Big soft shapes, a ball run and Mendmoss with the last stone."],
+ northGrove:["Tumble Yard · Keystone arch","0",[31,1.85,25.8],[31.4,1.85,33],76,"Big soft shapes, a ball run and Mendmoss with the last stone."],
  northGames:["Game Night · Dice door","0",[-.3,1.62,71.4],[0,1.9,79],74,"Stacked dice hold a fan of cards over the door."],
  northGate:["East Gate · Claim and pay","0",[31.6,1.62,22.8],[30.4,1.9,15],74,"Collect at the hatch, pay beside it, then leave for the Rail."],
  loopGate:["Collectors' Quarter · Sky Gate","1",[-9.5,7.92,87.5],[-4,9.6,80],74,"The Loop's front door. The wheel turns over the way from the Sky Train to the spring."],
@@ -328,6 +328,13 @@ Object.assign(views,{
  loopArcade:["The Midway · Pulse Arcade","1",[37.4,7.62,23.8],[29,7.4,27],70,"Twelve cabinets stand back to back under a comet, across from the throwing stalls."],
  loopGrin:["Grin Theatre · The house","G",[-30,3.12,62.9],[-29.6,3.4,76],70,"Mab waits inside the smile. One lamp stays on when the house is dark."],
 })
+// Later work stood in front of these cameras. They are aimed again here, in the present plan's coordinates.
+for(const [id,at,to,name,words] of [
+ ['artWet',[-35.5,-2.88,18.5],[-31,-2.7,24]],['roomUnder',[-21.6,-2.85,19.4],[4,-2.85,19.6]],['Sluice',[-32.4,1.6,19.6],[-34.4,3,28]],
+ ['roomFossil',[-9.6,1.68,60],[-11,3,66]],['artPrint',[14.6,1.6,58.6],[17.6,1.2,58]],['artGhoul',[-8.2,1.7,81.6],[-4.4,1.4,79.4]],['artVehGear',[31,1.7,58.8],[33,1.4,63.4]],
+ ['roomCrew',[-61.6,7.7,13],[-58.4,7.3,4.85]],['artOrchardTwinmoon',[28,13.7,40],[27.8,14.2,35]],
+ ['Canyon',[13.7,7.7,71.8],[26,2,73.4],'Crawler Canyon · Overlook','Look down onto the lane, Cycles and the test loop outside.'],
+]){const v=views[id];v[2]=at;v[3]=to;if(name){v[0]=name;v[5]=words}}
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
 // Sculpts arrive after the build. Move them the same way.
 let leaned   // what park/lean.mjs saved

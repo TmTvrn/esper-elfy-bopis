@@ -180,6 +180,10 @@ def little():
     # Lagoon and baths
     P('bin','tide',-14.7,41.35,SOUTH);P('bench','tide',-18.2,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('lamp','tide',-25.85,41.68)
     P('lamp','tide',-10.6,13.9);P('bin1','tide',-6.3,11.72,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
+    # Paper towels: a can on the way out of both bathroom blocks, on every floor, and one by the way out of the Cloud Room.
+    for l,reed,pond in (('0','tide','star'),('1','clock','midway'),('2','cloud','orchard')):
+        put('bin1',reed,l,-18.36,47.9,WEST);put('bin1',pond,l,29.36,9.35,EAST)
+    put('bin1','cloud','2',-27.36,34.0,WEST);job('bin','0',30.31,9.35,WEST,'Change the bag')
 
     # One light switch for each place, where its crew come in.
     put('switch','tide','0',-3.86,11.56,NORTH,wall=True);job('power','0',-3.86,12.2,SOUTH,'The Keel and Lagoon lights',land='tide')

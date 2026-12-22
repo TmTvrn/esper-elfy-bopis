@@ -1,6 +1,6 @@
 # Guide check
 
-Does the park follow the [design guide](../theme-park-visual-design.md)? State of 22 December 2026, 21:11 UTC, commit 90f01a05, with the front page link changed since; checked by a reviewer who built none of it.
+Does the park follow the [design guide](../theme-park-visual-design.md)? State of 22 December 2026, 21:11 UTC, commit 90f01a05, checked by a reviewer who built none of it. Changed since by the builders: the front page link, and eight more trash cans, with the row “Bin within 12 m” measured again.
 
 |Part|Yes|Partly|No|
 |---|---|---|---|
@@ -258,7 +258,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Three heights|partly|Free-standing shelves are 1.6 m, not 1.5|
 |Aisles never under 1.2 m|partly|Counter lane, Loop (−14, 1), 0.95 m; Understone (−2, 63) 1.05 m|
 |One thing to try, two heights, a place to wait|partly|Relay Works (−14, 76), Crawler Canyon (34, 82), Loop (−21, 35); not every room|
-|Bin within 12 m|partly|99 percent; a few corners up to 15 m, (−14, 52) 26 m|
+|Bin within 12 m|partly|99 percent, every street and bathroom; a few shop corners up to 16 m, Attic (−31, 51)|
 |Seat within 18 m|yes|One narrow end (−14, 52) has 24 m|
 |Extinguisher within 23 m|yes|Everywhere, the cooks included; 23.4 m at one window|
 |Defibrillator within 45 m|yes|Three guest floors and the Grin; farthest 42.5 m|

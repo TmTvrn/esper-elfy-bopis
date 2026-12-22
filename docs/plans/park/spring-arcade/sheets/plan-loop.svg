@@ -280,6 +280,8 @@
 <circle cx="665.0" cy="1197.7" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="676.2" cy="1197.7" r="2.8" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="747.6" cy="309.4" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
+<circle cx="744.0" cy="722.4" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
+<circle cx="1412.0" cy="1262.1" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1209.6" cy="1264.1" r="2.8" fill="#7fdc82" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="631.3" cy="611.1" r="2.8" fill="#7fdc82" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1038.1" cy="625.7" r="2.8" fill="#7fdc82" stroke="#1c1433" stroke-width=".8"/>
@@ -437,6 +439,8 @@
 <path d="M1116.5,1366.0l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M665.0,1179.4l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M760.9,304.4l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
+<path d="M730.7,717.4l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
+<path d="M1425.3,1257.1l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M833.0,191.7l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M1169.0,191.7l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M1037.4,268.7l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
