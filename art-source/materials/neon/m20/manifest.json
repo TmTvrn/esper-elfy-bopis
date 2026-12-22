@@ -1,0 +1,625 @@
+{
+  "id": "M20",
+  "issue": "#155",
+  "branch": "neon/surface-pass-02",
+  "name": "Print Shop Illustrated Paper Wrap",
+  "status": "isolated_swatch_handoff_ready",
+  "scope_note": "Read-only measurement of art-art3.mjs (Claude owns #143 scene priority). No .mjs scene file, viewer.mjs, Sixth-Berth.html, or art-source/environment/nb3/ was edited.",
+  "source": {
+    "master_4k_path": "art-source/environment/nb3/03-04.jpg",
+    "size_px": [
+      4096,
+      4096
+    ],
+    "description": "Warm matte cream paper wrap with angular cut-paper satellites, ringed planets, comets, and star scraps screen-printed in vermilion and turquoise halftone ink.",
+    "repeat_structure": {
+      "source_repeat_layout": "2x2 sheet inside 4096x4096 master (autocorr 0.9702 @ +2048x, 0.9251 @ +2046y)",
+      "crop_origin_px": [
+        896,
+        1584
+      ],
+      "local_period_px": [
+        2048,
+        2046
+      ],
+      "overlap_blend_band_px": 32,
+      "texel_density_gain_vs_full_4k_downscale": "2x linear (4x area) sharper halftone dots per unit repeat"
+    },
+    "vignette_flattening": {
+      "raw_paper_grid_range": 0.01458,
+      "raw_paper_grid_std": 0.0051,
+      "flat_paper_grid_range": 0.00488,
+      "flat_paper_grid_std": 0.00124,
+      "gain_min_max": [
+        1.0008,
+        1.0352
+      ],
+      "paper_mask_coverage_frac": 0.7188
+    },
+    "raw_4k_seam_rms": {
+      "lr_rms": 0.065445,
+      "tb_rms": 0.081908
+    }
+  },
+  "material_policy": {
+    "maps_included": [
+      "albedo_srgb_only"
+    ],
+    "no_fake_bump_rule": "STRICTLY NO normalMap, bumpMap, heightMap, or roughnessMap on printed ink. Ink sits flush on flat matte paper stock.",
+    "threejs_material_contract": {
+      "type": "MeshStandardMaterial",
+      "map_colorSpace": "SRGBColorSpace",
+      "wrapS": "RepeatWrapping",
+      "wrapT": "RepeatWrapping",
+      "flipY": true,
+      "anisotropy": 4,
+      "generateMipmaps": true,
+      "minFilter": "LinearMipmapLinearFilter",
+      "magFilter": "LinearFilter",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "normalMap": null,
+      "bumpMap": null,
+      "roughnessMap": null
+    }
+  },
+  "art_art3_measurement_handoff": {
+    "reference_scene_read_only": "docs/plans/park/spring-arcade/art-art3.mjs",
+    "reference_camera_read_only": "docs/plans/park/spring-arcade/viewer.mjs :: views.artPrint",
+    "print_shop_room_s2": {
+      "layout_bounds_world_m": {
+        "x": [
+          -14.0,
+          -7.0
+        ],
+        "z": [
+          52.0,
+          56.0
+        ],
+        "ceiling_h": 3.5
+      },
+      "counter_origin_world_m": {
+        "X": -12.35,
+        "Z": 52.3,
+        "L0_floor_y": 0.08
+      },
+      "counter_carcass_local_m": {
+        "x": [
+          -1.61,
+          1.61
+        ],
+        "y_clear_between_trim_and_apron": [
+          0.157,
+          0.6805
+        ],
+        "y_to_upper_rose_trim": [
+          0.157,
+          0.733
+        ],
+        "z": [
+          -0.01,
+          0.85
+        ]
+      }
+    },
+    "blank_returns_measured": {
+      "primary_east_end_return": {
+        "location": "East end of press counter facing +X into open Print Shop east guest aisle (art-art3.mjs line 656 confirms east guest aisle stays 100% open)",
+        "world_plane_x_m": -10.73,
+        "local_x_m": 1.621,
+        "width_z_m": 0.86,
+        "height_y_m": 0.5235,
+        "optional_inset_width_m": 0.8,
+        "optional_full_height_to_upper_trim_m": 0.576,
+        "world_z_span_m": [
+          52.29,
+          53.15
+        ],
+        "world_y_span_m": [
+          0.237,
+          0.7605
+        ],
+        "normal_world": [
+          1,
+          0,
+          0
+        ],
+        "uv_formula_compact_045m": {
+          "repeat_m": 0.45,
+          "U": "(localZ - (-0.010)) / 0.45 + 0.08  -> 1.911 repeats across 0.860 m depth",
+          "V": "(localY - 0.157) / 0.45 + 0.06     -> 1.163 repeats across 0.5235 m height"
+        },
+        "uv_formula_medium_075m": {
+          "repeat_m": 0.75,
+          "U": "(localZ - (-0.010)) / 0.75 + 0.08  -> 1.147 repeats across 0.860 m depth",
+          "V": "(localY - 0.157) / 0.75 + 0.06     -> 0.698 repeats across 0.5235 m height"
+        }
+      },
+      "secondary_north_rear_return": {
+        "location": "North rear face of press counter facing +Z into Print Shop interior toward S2/W peg bay",
+        "world_plane_z_m": 53.152,
+        "local_z_m": 0.852,
+        "width_x_m": 3.22,
+        "height_y_m": 0.5235,
+        "world_x_span_m": [
+          -13.96,
+          -10.74
+        ],
+        "world_y_span_m": [
+          0.237,
+          0.7605
+        ],
+        "normal_world": [
+          0,
+          0,
+          1
+        ],
+        "uv_formula_compact_045m": {
+          "repeat_m": 0.45,
+          "U": "(localX + 1.610) / 0.45 + 0.08  -> 7.156 repeats across 3.220 m width",
+          "V": "(localY - 0.157) / 0.45 + 0.06  -> 1.163 repeats across 0.5235 m height"
+        }
+      },
+      "west_end_occupied_note": "West end (local x=-1.622, world x=-13.972) is already occupied by 3 flat-file drawers (0.797 m x 0.487 m, art-art3.mjs lines 441-451) and MUST remain untouched."
+    },
+    "camera_distances_m": {
+      "artPrint_camera_world": {
+        "default_pos": [
+          -15.25,
+          1.52,
+          51.08
+        ],
+        "standing_1_62m_pos": [
+          -15.25,
+          1.62,
+          51.08
+        ],
+        "cart_1_03m_pos": [
+          -15.25,
+          1.03,
+          51.08
+        ],
+        "target": [
+          -12.38,
+          1.3,
+          52.8
+        ],
+        "fov_deg": 70
+      },
+      "to_west_end_reference_m": {
+        "default_1_52m": 2.32,
+        "standing_1_62m": 2.37,
+        "cart_1_03m": 2.15
+      },
+      "to_south_front_center_m": {
+        "default_1_52m": 3.3,
+        "standing_1_62m": 3.34,
+        "cart_1_03m": 3.19
+      },
+      "to_east_end_from_artPrint_m": {
+        "default_1_52m": 4.92,
+        "standing_1_62m": 4.94,
+        "cart_1_03m": 4.84,
+        "note": "East return faces +X away from SW artPrint camera; guests view it front-facing at 1.8-2.4 m from the open east Print Shop aisle."
+      },
+      "isolated_mockup_mirrored_east_aisle_m": {
+        "standing_1_62m": 2.3,
+        "cart_1_03m": 2.08,
+        "closeup_cart": 1.17
+      }
+    },
+    "untouched_elements_verified": {
+      "ink_samples": [
+        "Paintpuddle 10-strand teal rolled swatch (art-art3.mjs lines 192-199)",
+        "Coral 3-strand rolled swatch (lines 506-507)",
+        "Puddle Pods gel pods & ceramic saucer (lines 146-165, 465-473)",
+        "3 glass ink bottles (lines 474-481) & 3 pear ink reservoirs (lines 601-632)",
+        "Gooey layered Wavy Stars sample (lines 252-255)"
+      ],
+      "existing_logo": [
+        "Paintpuddle wall plaque & ppLogo decal (lines 509-520)",
+        "Wavy Stars lid wsLogo decal (line 234)",
+        "Cubby header signs 'Puddle Pods' and 'Wavy Stars' (lines 373-374)"
+      ],
+      "rollers": [
+        "Paintpuddle teal grooved brayer roller (lines 166-191)",
+        "Coral ribbed accent brayer roller (lines 498-505)",
+        "Ink Parade twin counter-rotating relief print drums, drive wheel & crank (lines 555-600)"
+      ],
+      "pack_fronts": [
+        "Cubby 1 Puddle Pods stock cartons & Doodlevolt sleeves (lines 376-398)",
+        "Cubby 2 Wavy Stars stock cartons & stencil envelopes (lines 376-381, 399-407)",
+        "Cubby 3 & West End flat-file drawers (lines 409-423, 441-451)",
+        "Cubby 4 rolled color proofs (lines 432-440)",
+        "Continuous proof web, overhead fanfold, foreground print rack & sticker rolls (lines 673-703, 868-908)"
+      ]
+    }
+  },
+  "palette": {
+    "cream_paper_hex": "#f7edd7",
+    "vermilion_ink_hex": "#e75536",
+    "turquoise_ink_hex": "#21a3b0",
+    "paper_area_frac": 0.7205,
+    "vermilion_area_frac": 0.1558,
+    "turquoise_area_frac": 0.0986,
+    "mean_srgb": [
+      0.8842,
+      0.8124,
+      0.7148
+    ]
+  },
+  "files": {
+    "master": {
+      "albedo_2048_png": {
+        "path": "art-source/materials/neon/m20/m20_paper_wrap_albedo_2048.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 6136406,
+        "color_space": "SRGBColorSpace",
+        "seam_rms": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        }
+      }
+    },
+    "runtime_variants": {
+      "512_recommended": {
+        "path": "docs/plans/park/spring-arcade/materials/m20/m20-paper-wrap-base-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "encoding": "WebP VP8L near-lossless 60 (RGB lossless coding, zero 4:2:0 chroma subsampling)",
+        "bytes": 225304,
+        "disk_kib": 220.0,
+        "gpu_rgba8_mip_kib": 1365.3,
+        "color_space": "SRGBColorSpace",
+        "seam_rms": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "mips_linear_light": {
+          "512x512": {
+            "px": [
+              512,
+              512
+            ],
+            "lr_rms": 0.0,
+            "tb_rms": 0.0,
+            "paper_frac": 0.714,
+            "vermilion_frac": 0.1566,
+            "turquoise_frac": 0.0992,
+            "ink_edge_laplacian_rms": 0.2034,
+            "mean_srgb": [
+              0.8658,
+              0.7993,
+              0.7225
+            ],
+            "paper_hex": "#f8ecd8",
+            "vermilion_hex": "#e85838",
+            "turquoise_hex": "#20a4b0"
+          },
+          "256x256": {
+            "px": [
+              256,
+              256
+            ],
+            "lr_rms": 0.055051,
+            "tb_rms": 0.059226,
+            "paper_frac": 0.7091,
+            "vermilion_frac": 0.1555,
+            "turquoise_frac": 0.0967,
+            "ink_edge_laplacian_rms": 0.2816,
+            "mean_srgb": [
+              0.8714,
+              0.8035,
+              0.727
+            ],
+            "paper_hex": "#f8edd8",
+            "vermilion_hex": "#e8583a",
+            "turquoise_hex": "#26a6b2"
+          },
+          "128x128": {
+            "px": [
+              128,
+              128
+            ],
+            "lr_rms": 0.099366,
+            "tb_rms": 0.099033,
+            "paper_frac": 0.6932,
+            "vermilion_frac": 0.1541,
+            "turquoise_frac": 0.0923,
+            "ink_edge_laplacian_rms": 0.3188,
+            "mean_srgb": [
+              0.877,
+              0.8072,
+              0.7313
+            ],
+            "paper_hex": "#f8edd7",
+            "vermilion_hex": "#e95d40",
+            "turquoise_hex": "#37a8b3"
+          },
+          "64x64": {
+            "px": [
+              64,
+              64
+            ],
+            "lr_rms": 0.131848,
+            "tb_rms": 0.136054,
+            "paper_frac": 0.6616,
+            "vermilion_frac": 0.1528,
+            "turquoise_frac": 0.0798,
+            "ink_edge_laplacian_rms": 0.4156,
+            "mean_srgb": [
+              0.8844,
+              0.8127,
+              0.7379
+            ],
+            "paper_hex": "#f8edd7",
+            "vermilion_hex": "#e96d54",
+            "turquoise_hex": "#4ba9b4"
+          }
+        }
+      },
+      "256_compact": {
+        "path": "docs/plans/park/spring-arcade/materials/m20/m20-paper-wrap-base-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "encoding": "WebP VP8L near-lossless 60 (RGB lossless coding, zero 4:2:0 chroma subsampling)",
+        "bytes": 62198,
+        "disk_kib": 60.7,
+        "gpu_rgba8_mip_kib": 341.3,
+        "color_space": "SRGBColorSpace",
+        "seam_rms": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "mips_linear_light": {
+          "256x256": {
+            "px": [
+              256,
+              256
+            ],
+            "lr_rms": 0.0,
+            "tb_rms": 0.0,
+            "paper_frac": 0.7021,
+            "vermilion_frac": 0.1597,
+            "turquoise_frac": 0.101,
+            "ink_edge_laplacian_rms": 0.2778,
+            "mean_srgb": [
+              0.868,
+              0.8012,
+              0.7244
+            ],
+            "paper_hex": "#f8ecd8",
+            "vermilion_hex": "#e85838",
+            "turquoise_hex": "#28a8b0"
+          },
+          "128x128": {
+            "px": [
+              128,
+              128
+            ],
+            "lr_rms": 0.080374,
+            "tb_rms": 0.076346,
+            "paper_frac": 0.6919,
+            "vermilion_frac": 0.1564,
+            "turquoise_frac": 0.0961,
+            "ink_edge_laplacian_rms": 0.335,
+            "mean_srgb": [
+              0.874,
+              0.805,
+              0.729
+            ],
+            "paper_hex": "#f8edd8",
+            "vermilion_hex": "#e85c3f",
+            "turquoise_hex": "#32a7b3"
+          },
+          "64x64": {
+            "px": [
+              64,
+              64
+            ],
+            "lr_rms": 0.125509,
+            "tb_rms": 0.127697,
+            "paper_frac": 0.6599,
+            "vermilion_frac": 0.1533,
+            "turquoise_frac": 0.0833,
+            "ink_edge_laplacian_rms": 0.4251,
+            "mean_srgb": [
+              0.882,
+              0.8109,
+              0.7362
+            ],
+            "paper_hex": "#f8edd7",
+            "vermilion_hex": "#e96b50",
+            "turquoise_hex": "#46a9b4"
+          }
+        }
+      }
+    }
+  },
+  "scale_comparison": {
+    "compact_045m_recommended": {
+      "physical_repeat_m": [
+        0.45,
+        0.45
+      ],
+      "east_return_repeats": [
+        1.911,
+        1.163
+      ],
+      "north_return_repeats": [
+        7.156,
+        1.163
+      ],
+      "texel_density_512_px_per_m": 1137.8,
+      "texel_density_256_px_per_m": 568.9,
+      "visual_verdict": "Fits >1 full vertical cycle (1.16x) and ~2 horizontal cycles (1.91x) on the 0.860 x 0.524 m East return so ringed planets, satellites, ribbons, and stars all read uncut at both Standing (1.62 m) and Cart (1.03 m) eye heights."
+    },
+    "medium_075m_alternative": {
+      "physical_repeat_m": [
+        0.75,
+        0.75
+      ],
+      "east_return_repeats": [
+        1.147,
+        0.698
+      ],
+      "north_return_repeats": [
+        4.293,
+        0.698
+      ],
+      "texel_density_512_px_per_m": 682.7,
+      "texel_density_256_px_per_m": 341.3,
+      "visual_verdict": "Bolder single-hero motifs, but only 0.70 vertical cycles fit inside the 0.5235 m return height so upper motifs clip against the plum apron."
+    }
+  },
+  "recommendation": {
+    "resolution": "512x512 WebP (m20-paper-wrap-base-512.webp)",
+    "physical_repeat_m": 0.45,
+    "rationale": "Single-map albedo-only kit (no normal/roughness maps) costs only 1365.3 KiB VRAM (1/3 of a standard 3-map 512 PBR pack) and 220.0 KiB on disk while keeping vermilion/turquoise screenprint halftone dots genuinely legible at Cart Eye (1.03 m) and close inspection, with exact 0.0000/0.0000 seam RMS. Compact 256x256 WebP (60.7 KiB disk / 341.3 KiB VRAM, 0.0000/0.0000 seam RMS) is included as a drop-in budget fallback if VRAM is constrained."
+  },
+  "proof_boards": {
+    "kit_proof": {
+      "path": "art-source/materials/neon/m20/m20_kit_proof.jpg",
+      "bytes": 720358
+    },
+    "mockup_ab": {
+      "path": "art-source/materials/neon/m20/m20_mockup_ab.jpg",
+      "bytes": 772063
+    }
+  },
+  "webgl_validation": {
+    "renderer": "Three.js r187 headless Chrome (SwiftShader) matching viewer.mjs Day & Night rigs + Print Shop press task lamps, anisotropy=4, mipmaps=true",
+    "webgl_errors": 0,
+    "init_info": {
+      "maxAniso": 16,
+      "tex512": [
+        512,
+        512
+      ],
+      "tex256": [
+        256,
+        256
+      ]
+    },
+    "frame_timing_30f_cart_day_ms": {
+      "vertex_only": {
+        "avg_ms": 113.93,
+        "p50_ms": 111.4,
+        "p95_ms": 159.5,
+        "calls": 125,
+        "triangles": 3400,
+        "gl_errors": 0
+      },
+      "m20_256_045m": {
+        "avg_ms": 102.94,
+        "p50_ms": 104.5,
+        "p95_ms": 134.2,
+        "calls": 125,
+        "triangles": 3400,
+        "gl_errors": 0
+      },
+      "m20_512_045m": {
+        "avg_ms": 184.14,
+        "p50_ms": 155.4,
+        "p95_ms": 316.6,
+        "calls": 125,
+        "triangles": 3400,
+        "gl_errors": 0
+      },
+      "m20_256_075m": {
+        "avg_ms": 230.35,
+        "p50_ms": 225.5,
+        "p95_ms": 344.2,
+        "calls": 125,
+        "triangles": 3400,
+        "gl_errors": 0
+      },
+      "m20_512_075m": {
+        "avg_ms": 130.15,
+        "p50_ms": 115.1,
+        "p95_ms": 213.1,
+        "calls": 125,
+        "triangles": 3400,
+        "gl_errors": 0
+      }
+    },
+    "closeup_roi_sharpness": {
+      "vertex_45": {
+        "mean_luma": 0.1472,
+        "std_luma": 0.0184,
+        "edge_laplacian_rms": 0.0212
+      },
+      "256_45": {
+        "mean_luma": 0.5934,
+        "std_luma": 0.1284,
+        "edge_laplacian_rms": 0.108
+      },
+      "512_45": {
+        "mean_luma": 0.5953,
+        "std_luma": 0.1265,
+        "edge_laplacian_rms": 0.103
+      },
+      "256_75": {
+        "mean_luma": 0.5892,
+        "std_luma": 0.1367,
+        "edge_laplacian_rms": 0.1005
+      },
+      "512_75": {
+        "mean_luma": 0.5912,
+        "std_luma": 0.1347,
+        "edge_laplacian_rms": 0.0989
+      }
+    },
+    "cameras_local_plan_m": {
+      "standing_1_62m": {
+        "pos": [
+          3.08,
+          1.62,
+          -0.96
+        ],
+        "target": [
+          1.34,
+          0.72,
+          0.4
+        ],
+        "fov_deg": 46,
+        "dist_to_return_center_m": 2.3
+      },
+      "cart_1_03m": {
+        "pos": [
+          3.08,
+          1.03,
+          -0.96
+        ],
+        "target": [
+          1.34,
+          0.62,
+          0.4
+        ],
+        "fov_deg": 46,
+        "dist_to_return_center_m": 2.08
+      },
+      "closeup_cart_inspection": {
+        "pos": [
+          2.72,
+          0.78,
+          0.14
+        ],
+        "target": [
+          1.62,
+          0.5,
+          0.42
+        ],
+        "fov_deg": 42,
+        "dist_to_return_center_m": 1.17
+      }
+    }
+  }
+}

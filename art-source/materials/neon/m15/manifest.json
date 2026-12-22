@@ -1,0 +1,189 @@
+{
+  "id": "M15",
+  "brief_id": "#150",
+  "name": "Drifting Terrace Terracotta Petal Brick",
+  "camera": "artPlazaTerrace",
+  "scene_file": "docs/plans/park/spring-arcade/art-landscape.mjs",
+  "source_master": {
+    "path": "art-source/environment/nb3/03-09.jpg",
+    "dimensions_px": [
+      4096,
+      4096
+    ],
+    "modified": false
+  },
+  "recipe": {
+    "crop_px": {
+      "x0": 1992,
+      "y0": 616,
+      "w": 2048,
+      "h": 2044
+    },
+    "brick_repeat_layout": "2 columns x 4 staggered courses (8 scalloped petal bricks + 8 square spacers per repeat)",
+    "orientation": "upright (+V points up toward petal tips and growing leaf chevrons)",
+    "seam_heal": "linear-RGB cosine overlap feather (blend_px=36 using real interior continuation pixels)",
+    "delight": "periodic wrap-mode Gaussian low-frequency flattening (sigma=160px at 2048px, strength=0.65)",
+    "course_phase_roll_1024px": {
+      "dy": 80,
+      "dx": 232
+    },
+    "normal_extraction": {
+      "convention": "OpenGL +Y (+R=+U right, +G=+V up, +B=+N outward)",
+      "method": "local brick-plane cavity isolation (grout + incised leaf chevrons only; kiln color differences flattened)",
+      "sobel_strength": 2.15,
+      "runtime_normal_scale": [
+        0.5,
+        0.5
+      ],
+      "normal_xy_mean_dev_512": 0.0577,
+      "normal_xy_p99_dev_512": 0.2506,
+      "normal_xy_mean_dev_256": 0.0516,
+      "normal_xy_p99_dev_256": 0.2166
+    }
+  },
+  "palette": {
+    "mean_hex": "#c18458",
+    "mean_srgb": [
+      0.7562,
+      0.5162,
+      0.3463
+    ],
+    "p05_p50_p95_srgb": [
+      0.2549,
+      0.5294,
+      0.8353
+    ]
+  },
+  "seam_rms": {
+    "source_crop_pre_heal": {
+      "lr_rms": 0.041404,
+      "tb_rms": 0.034941
+    },
+    "master_albedo_1024": {
+      "lr_rms": 0.058803,
+      "tb_rms": 0.045737
+    },
+    "master_normal_1024": {
+      "lr_rms": 0.021612,
+      "tb_rms": 0.010955
+    },
+    "runtime_albedo_512": {
+      "lr_rms": 0.078306,
+      "tb_rms": 0.064418
+    },
+    "runtime_albedo_256": {
+      "lr_rms": 0.08109,
+      "tb_rms": 0.089048
+    },
+    "runtime_normal_512": {
+      "lr_rms": 0.032504,
+      "tb_rms": 0.026104
+    },
+    "runtime_normal_256": {
+      "lr_rms": 0.023645,
+      "tb_rms": 0.027222
+    }
+  },
+  "uv_contract": {
+    "target_mesh": "Drifting Terrace \u00b7 terracotta petal brick (single BufferGeometry, +1 draw call in landscape2)",
+    "u_axis": "exact physical cumulative arc length along outer perimeter & stepped curved risers (RepeatWrapping, zero end-stretching)",
+    "v_axis": "exact physical vertical height above floor/tier bed (RepeatWrapping, 2 exact brick courses = 0.50 V per 0.407m riser)",
+    "tile_physical_m": {
+      "tile_h": 0.814,
+      "tile_w": 0.82178,
+      "closed_outer_arc_length_m": 21.3663,
+      "outer_integer_repeats": 26,
+      "uv_u_range_outer": [0.0, 26.0],
+      "uv_v_range_risers": [0.0, 0.5],
+      "uv_v_range_tall_pier": [0.0, 1.7322]
+    },
+    "rear_seam": "Northwest rear corner (x=7.348, z=52.044), 171.6 deg away from artPlazaTerrace camera [16.5, 13.7, 47.4], exact 26 integer perimeter repeats",
+    "active_runtime_tier": "512 albedo + 512 +Y normal (256 fallback pair retained in kit for comparison)",
+    "night_bounce": "diffuse-modulated emissive (totalEmissiveRadiance *= diffuseColor.rgb, customProgramCacheKey='diffuse-emissive-v1')"
+  },
+  "budget": {
+    "runtime_512_total_bytes": 84706,
+    "runtime_256_total_bytes": 31064,
+    "vram_512_two_maps_bytes": 2796202,
+    "vram_256_two_maps_bytes": 699050,
+    "draw_call_delta": 1,
+    "added_tris": 234,
+    "removed_tris": 565,
+    "net_tri_delta": -331
+  },
+  "files": {
+    "masters": {
+      "albedo_1024": {
+        "path": "art-source/materials/neon/m15/m15_petal_brick_albedo_1024.png",
+        "dimensions_px": [
+          1024,
+          1024
+        ],
+        "bytes": 1755140,
+        "color_space": "SRGBColorSpace"
+      },
+      "normal_gl_1024": {
+        "path": "art-source/materials/neon/m15/m15_petal_brick_normal_gl_1024.png",
+        "dimensions_px": [
+          1024,
+          1024
+        ],
+        "bytes": 798191,
+        "color_space": "NoColorSpace",
+        "normal_convention": "OpenGL +Y"
+      },
+      "proof_jpg": {
+        "path": "art-source/materials/neon/m15/m15_kit_proof.jpg",
+        "dimensions_px": [
+          2168,
+          1224
+        ],
+        "bytes": 900754
+      }
+    },
+    "runtime": {
+      "albedo_512": {
+        "path": "docs/plans/park/spring-arcade/materials/m15/m15-petal-brick-base-512.webp",
+        "dimensions_px": [
+          512,
+          512
+        ],
+        "bytes": 51916,
+        "color_space": "SRGBColorSpace",
+        "active": true
+      },
+      "normal_gl_512": {
+        "path": "docs/plans/park/spring-arcade/materials/m15/m15-petal-brick-normal-gl-512.webp",
+        "dimensions_px": [
+          512,
+          512
+        ],
+        "bytes": 32790,
+        "color_space": "NoColorSpace",
+        "normal_convention": "OpenGL +Y",
+        "active": true
+      },
+      "albedo_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m15/m15-petal-brick-base-256.webp",
+        "dimensions_px": [
+          256,
+          256
+        ],
+        "bytes": 17592,
+        "color_space": "SRGBColorSpace",
+        "active": false
+      },
+      "normal_gl_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m15/m15-petal-brick-normal-gl-256.webp",
+        "dimensions_px": [
+          256,
+          256
+        ],
+        "bytes": 13472,
+        "color_space": "NoColorSpace",
+        "normal_convention": "OpenGL +Y",
+        "active": false
+      }
+    }
+  }
+}

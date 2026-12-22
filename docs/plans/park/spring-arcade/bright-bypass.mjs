@@ -2,6 +2,7 @@
 // The moving fabric belongs to doorsG. The fly, ticket fan and bells stay put.
 import * as T from 'three'
 import {ctx, cos, sin, tau} from './model.mjs'
+import m12IvoryWingUrl from './materials/m12/m12-ivory-wing-base-512.webp?inline'
 
 const plum='#381335',dark='#211632',velvet='#640827',berry='#940d3b',rose='#cd1644',hot='#ff5160'
 const navy='#14354c',sea='#086677',jade='#16b9b4',mint='#92ffdd',iris='#9760cb',lilac='#b99de0'
@@ -421,6 +422,58 @@ export function brightBypass(){
  }
  flush(shell,'Bright Bypass · silk cloud regatta and enamel blade')
 
+ // M12 (#147) — Fitted blush-ivory marble & gilded Art Deco wing wainscot panels (+1 draw, static shellG only).
+ // Built directly in world space (X = x - 30, Y = y, Z = -z) at positive unit scale so CCW winding
+ // produces verified outward normal (0, 0, +1) toward roomBypass. Strictly off doorsG & Reveal flat.
+ {
+   const mPos=[],mNorm=[],mCol=[],mUv=[],mIdx=[]
+   function wingPanel(x0,x1,y0,y1,z,botShade,topShade){
+     const base=mPos.length/3
+     const X0=x0-30,X1=x1-30,Z=-z
+     mPos.push(X0,y0,Z, X1,y0,Z, X1,y1,Z, X0,y1,Z)
+     mNorm.push(0,0,1, 0,0,1, 0,0,1, 0,0,1)
+     mUv.push(0,0, 1,0, 1,1, 0,1)
+     mCol.push(...botShade,...botShade,...topShade,...topShade)
+     mIdx.push(base,base+1,base+2, base,base+2,base+3)
+   }
+   // 3 upper Bright Bypass colonnade surround bays behind the 3D relief arches (z=59.940; 4 mm in front of surround box, 10-30 mm behind sconces/arches).
+   for(let i=0;i<3;i++){
+     const x=3.576+i*2.48
+     wingPanel(x-1.236,x+1.236,1.762,5.037,59.94,[.93,.91,.90],[1,1,1])
+   }
+   // 6 lower Bright Bypass undercroft dado wainscot bays under Slab G (z=59.905; subtle soffit-overhang AO gradient).
+   for(let k=0;k<6;k++){
+     const x0=2.02+k*1.32+.01,x1=2.02+(k+1)*1.32-.01
+     wingPanel(x0,x1,.155,1.13,59.905,[.95,.93,.91],[.87,.85,.84])
+   }
+   const wg=new T.BufferGeometry()
+   wg.setAttribute('position',new T.Float32BufferAttribute(mPos,3))
+   wg.setAttribute('normal',new T.Float32BufferAttribute(mNorm,3))
+   wg.setAttribute('color',new T.Float32BufferAttribute(mCol,3))
+   wg.setAttribute('uv',new T.Float32BufferAttribute(mUv,2))
+   wg.setIndex(mIdx)
+   const wMap=new T.TextureLoader().load(m12IvoryWingUrl,()=>globalThis.study?.draw?.())
+   wMap.colorSpace=T.SRGBColorSpace
+   wMap.wrapS=T.ClampToEdgeWrapping
+   wMap.wrapT=T.ClampToEdgeWrapping
+   wMap.anisotropy=4
+   const wMat=new T.MeshStandardMaterial({
+     color:'#ebe6e0',
+     map:wMap,
+     vertexColors:true,
+     roughness:.46,
+     metalness:.06,
+     emissive:'#ffeedc',
+     emissiveIntensity:.54,
+     side:T.FrontSide,
+   })
+   wMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+   wMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+   const wMesh=new T.Mesh(wg,wMat)
+   wMesh.name='Bright Bypass · ivory wing wainscot panels'
+   shell.add(wMesh)
+ }
+
  // Follow the same ten pad extents as fittings, including the 80 mm datum.
  const stairs=ctx.D.items.find(q=>q.k==='stairs'&&q.l==='0'&&q.tag==='Grin')
  const [,start,width,length]=stairs.b,step=length/10,rise=stairs.h/10
@@ -523,9 +576,9 @@ export function brightBypass(){
  // Warm sunlit cream-sandstone dado wall under Slab G closing any dark undercroft void cleanly.
  quad([2.02,.03,59.91],[10,.03,59.91],[10,1.16,59.91],[2.02,1.16,59.91],stone,stone,cream,cream)
  quad([2.02,.03,59.89],[10,.03,59.89],[10,.15,59.89],[2.02,.15,59.89],copper,brass,lemon,gold)
- for(let i=0;i<6;i++){
-   const x=2.6+i*1.35
-   quad([x,.15,59.9],[x+.02,.15,59.9],[x+.02,1.15,59.9],[x,1.15,59.9],'#bda089','#bda089','#caa98f','#caa98f')
+ for(let i=1;i<6;i++){
+   const x=2.02+i*1.32-.01
+   quad([x,.15,59.898],[x+.02,.15,59.898],[x+.02,1.14,59.898],[x,1.14,59.898],'#bda089','#bda089','#caa98f','#caa98f')
  }
  // Warm underside soffit beneath overhanging Slab G so no raw grey underside shows.
  quad([2.02,1.135,56.01],[10,1.135,56.01],[10,1.135,59.92],[2.02,1.135,59.92],'#cbb095','#cbb095',stone,stone)

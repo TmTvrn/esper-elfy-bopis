@@ -1,0 +1,245 @@
+{
+  "id": "M16",
+  "issue": "#151",
+  "name": "Crew Lounge Embroidered Leaf Upholstery",
+  "target_scene": "docs/plans/park/spring-arcade/crew.mjs",
+  "camera": {
+    "id": "bohCrewLounge",
+    "position": [
+      -64.6,
+      9.1,
+      16.6
+    ],
+    "target": [
+      -57.0,
+      6.9,
+      3.4
+    ],
+    "fov": 70,
+    "sleep_pod_approach_note": "Both twin curved banquettes (start=1.525 N/NW and start=-0.025 E/NE) face inward toward (hx=-59.2, hz=12.2); Banquette B inner backrest faces bohCrewLounge (5.21-8.55 m, dot=+0.43..+0.90) and sleep pods (dot=+0.65..+0.95), while Banquette A inner backrest faces the sleep-pod approach directly (8.56-10.13 m, dot=+0.85..+1.00)."
+  },
+  "source": {
+    "path": "art-source/environment/nb3/04-07.jpg",
+    "attribution": "Local Astra 4K study (read-only master, unmodified)",
+    "native_dimensions_px": [
+      4096,
+      4096
+    ],
+    "raw_luma_p5_p15_p50_p85_p95": [
+      0.1426,
+      0.1785,
+      0.2947,
+      0.4669,
+      0.5783
+    ],
+    "raw_luma_std": 0.1362,
+    "raw_luma_span_p95_minus_p5": 0.4357,
+    "raw_1024_edge_rms": {
+      "lr_rms": 0.08113,
+      "tb_rms": 0.15457,
+      "interior_1px_x_ref": 0.08227,
+      "interior_1px_y_ref": 0.08089
+    }
+  },
+  "recipe": {
+    "step_1_downsample_working_master": "Lanczos downsample 4096x4096 -> 1024x1024 working master.",
+    "step_2_lr_seam_alignment": "Localized vertical edge warp (-3px at x=0, +3px at x=W-1, Gaussian decay sigma=96px) to register native -6px leaf drift, followed by 12px Poisson-like linear seam reconciliation and 4px narrow cross-feather.",
+    "step_3_tb_seam_quilt": "72px vertical overlap DP minimum-error seam cut (periodic-X two-pass DP) with 2-band Laplacian multi-band feather (sigma=2.2px high-freq, sigma=8.0px low-freq), stitched at top/bottom boundary to preserve hero central leaf, then periodic-padded Lanczos vertical resample 952 -> 1024.",
+    "step_4_delight": "Linear-space macro de-lighting via periodic Gaussian blur (sigma=110px at 1024, strength 0.80) to eliminate tiling bands without flattening botanical structure.",
+    "step_5_plush_micro_contrast_restraint": "Linear-space high-frequency detail damping (sigma=1.6px base/detail split, detail gain 0.55) to soften raw embroidery stitch chatter into plush woven matte upholstery.",
+    "step_6_calm_value_and_chroma_restraint": "Perceptual sRGB contrast compression around pivot=0.285 (gain 0.56, highlight knee above 0.40 at 0.55, +0.008 lift, range [0.14, 0.52]), chroma scale 0.88 (0.78 above luma 0.40), plus subtle HUSH dusk-indigo ground nudge (+[0.015, 0.000, 0.028] on indigo mask) to harmonize with #3a2f63..#6b5b9e banquette cushions and #ffd180/#f0a456 brass piping.",
+    "step_7_mip_clean_runtime_export": "3px periodic boundary reconciliation -> 32px periodic-padded linear-light Lanczos downsampling to 512x512 and 256x256 -> WebP (quality=85, method=6)."
+  },
+  "surface": {
+    "name": "Plush Dusk-Indigo Embroidered Leaf Upholstery",
+    "target_geometry": "hush() -> curved banquette inner backrest inset (profile[7]->profile[8], k=8, both twin arcs start=1.525 & start=-0.025 merged into ONE BufferGeometry mesh, +1 draw call, 0 net tri delta)",
+    "geometry_measurements": {
+      "center_plan_xz": [
+        -59.2,
+        12.2
+      ],
+      "floor_y_m": 6.08,
+      "banquette_arcs_rad": {
+        "banquette_a_north_nw": [
+          1.525,
+          2.5566
+        ],
+        "banquette_b_east_ne": [
+          -0.025,
+          1.0066
+        ],
+        "angular_span_each_rad": 1.0316,
+        "channels_per_banquette": 16,
+        "channel_pitch_rad": 0.0645,
+        "channel_drawn_rad": 0.0641,
+        "structural_foot_bays_per_banquette": 4
+      },
+      "inner_backrest_profile": {
+        "top_r_h_m": [
+          3.67,
+          0.845
+        ],
+        "bottom_r_h_m": [
+          3.6,
+          0.492
+        ],
+        "mid_radius_m": 3.635,
+        "sloped_height_m": 0.3599,
+        "channel_arc_width_m": 0.2345,
+        "two_channel_repeat_m": 0.4689,
+        "full_banquette_arc_m": 3.75,
+        "inward_normal_tilt": "Points radially inward (-cos a, +0.1945, -sin a) in plan space -> (-cos a, +0.1945, +sin a) in WebGL space, verified dot(N, inward) > 0.96 across all 64 pleated half-quads.",
+        "two_channel_pleated_repeat_m": 0.4738,
+        "full_banquette_pleated_arc_m": 3.7901,
+        "inward_normal_dot_range": [
+          0.9731,
+          0.9949
+        ]
+      },
+      "preserved_trim_and_context": {
+        "top_brass_piping": "profile[5..6] ([3.77, 0.892] -> [3.73, 0.884]) & inner transition profile[7] retained intact",
+        "bottom_brass_piping": "profile[1..2] & profile[13] retained intact",
+        "stitched_cushion_break_cords": "stem(line, r=0.0085) at every channel j=0..15 retained intact on top of seam breaks",
+        "seat_cushions": "profile[9..10] ([3.60, 0.492] -> [3.16, 0.515] -> [2.99, 0.488]) retained intact",
+        "overlays_preserved": "5 embroidered pillows (r=3.485), woven quilt throw (j=11..15 on Banquette A), stitched book pocket (a=1.97), sleeping usher figure, central tree & planters, all 3 HUSH sleep pods"
+      }
+    },
+    "uv_contract": {
+      "axes": "+U viewer-right (-angle along curved backrest, right-handed basis det(dP/du, dP/dv, N) > 0), +V upward from seat crease (h=0.492) to top piping lip (h=0.845)",
+      "physical_repeat_m": [
+        0.4738,
+        0.4738
+      ],
+      "cushion_break_alignment": "1.0 horizontal repeat = exact 2 pleated channels (0.4738 m pleated arc); 8.0 exact repeats per 16-channel banquette and 2.0 exact repeats per 4-channel structural leg bay. Every integer UV wrap seam (u=0..8) lands directly under a stitched channel seam cord (j=0,2,4,6,8,10,12,14) with 0.0 seam error.",
+      "v_range": [
+        0.12,
+        0.88
+      ],
+      "v_note": "0.760 vertical span = 0.3599 m / 0.4738 m -> exact 1:1 isotropic texel density, framing the oversized embroidered leaf cleanly between seat crease and top brass piping without clipping.",
+      "wrapping": {
+        "wrapS": "RepeatWrapping",
+        "wrapT": "ClampToEdgeWrapping"
+      },
+      "color_space": "SRGBColorSpace",
+      "anisotropy": 4
+    },
+    "material_params": {
+      "type": "MeshStandardMaterial",
+      "color": "#dcdcdc",
+      "vertexColors": true,
+      "vertex_shading_note": "Subtle neutral vertical pleat & top-to-bottom cushion-crease occlusion (white-to-soft-slate, zero double-tinting of indigo/green albedo).",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "normal_map": null,
+      "normal_evaluation": {
+        "decision": "OMITTED (color-only matte roughness 0.90)",
+        "candidate_256_normal_png_bytes": 102329,
+        "candidate_512_normal_png_bytes": 268694,
+        "vram_saved_kib": {
+          "at_256": 341,
+          "at_512": 1365
+        },
+        "rationale": "At 5.2-10.1 m viewing distance (bohCrewLounge & sleep-pod approach) on physically pleated curved geometry with matte roughness 0.90, a normal map costs 5-6x the albedo bundle bytes (100-262 KB PNG vs 17-53 KB WebP) and +100% GPU VRAM while introducing grazing-angle specular embroidery shimmer and heightened edge contrast that works against the calm sleep-pod brief."
+      },
+      "night_bounce": {
+        "emissive": "#ffffff",
+        "emissiveIntensity": 0.45,
+        "customProgramCacheKey": "diffuse-emissive-v1",
+        "shader_hook": "totalEmissiveRadiance *= diffuseColor.rgb;"
+      },
+      "runtime_resolution_selected": "256x256 (m16-crew-upholstery-base-256.webp)",
+      "resolution_rationale": "At bohCrewLounge (5.2-8.5 m) and sleep-pod approach (7.0-10.1 m), one 0.469 m repeat spans ~40-65 screen px, so 256x256 already provides 4-6x oversampling while cutting inline bundle bytes by 68% and GPU VRAM by 75% vs 512x512. The 512x512 WebP export is also shipped alongside for close-up parity."
+    },
+    "calibrated_stats": {
+      "luma_p5_p15_p50_p85_p95": [
+        0.2279,
+        0.2459,
+        0.3062,
+        0.3866,
+        0.4247
+      ],
+      "luma_std": 0.0623,
+      "luma_span_p95_minus_p5": 0.1968,
+      "contrast_reduction_pct": 54.8,
+      "mean_srgb": [
+        0.272,
+        0.3267,
+        0.3003
+      ],
+      "palette_medians": {
+        "dusk_indigo_ground": "#403c5d",
+        "moss_leaf_embroidery": "#3e5e44",
+        "copper_seed_accent": "#776041"
+      }
+    },
+    "seam_rms": {
+      "master_1024_png": {
+        "lr_rms": 0.0,
+        "tb_rms": 0.0,
+        "interior_1px_x_ref": 0.0303,
+        "interior_1px_y_ref": 0.0297
+      },
+      "runtime_512_webp": {
+        "lr_rms": 0.03003,
+        "tb_rms": 0.03979,
+        "interior_1px_x_ref": 0.03124,
+        "interior_1px_y_ref": 0.03046
+      },
+      "runtime_256_webp": {
+        "lr_rms": 0.04468,
+        "tb_rms": 0.05798,
+        "interior_1px_x_ref": 0.04459,
+        "interior_1px_y_ref": 0.03088
+      },
+      "mip_128": {
+        "lr_rms": 0.05027,
+        "tb_rms": 0.06269
+      },
+      "mip_64": {
+        "lr_rms": 0.04675,
+        "tb_rms": 0.05227
+      }
+    },
+    "files": {
+      "master_base_1024": {
+        "path": "art-source/materials/neon/m16/m16_crew_upholstery_base_1024.png",
+        "dimensions_px": [
+          1024,
+          1024
+        ],
+        "bytes": 1795317,
+        "color_space": "SRGBColorSpace"
+      },
+      "kit_proof": {
+        "path": "art-source/materials/neon/m16/m16_kit_proof.jpg",
+        "dimensions_px": [
+          1664,
+          960
+        ],
+        "bytes": 485420
+      },
+      "runtime_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m16/m16-crew-upholstery-base-256.webp",
+        "dimensions_px": [
+          256,
+          256
+        ],
+        "bytes": 16720,
+        "color_space": "SRGBColorSpace",
+        "gpu_rgba_mip_kib": 341,
+        "active_in_scene": true
+      },
+      "runtime_512_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m16/m16-crew-upholstery-base-512.webp",
+        "dimensions_px": [
+          512,
+          512
+        ],
+        "bytes": 52330,
+        "color_space": "SRGBColorSpace",
+        "gpu_rgba_mip_kib": 1365,
+        "active_in_scene": false
+      }
+    }
+  }
+}

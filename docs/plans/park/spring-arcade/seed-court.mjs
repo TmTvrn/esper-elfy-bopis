@@ -2,6 +2,8 @@
 // direction arrows and service fixtures. Distances in plan metres.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from './model.mjs'
+import m11FriezeBaseUrl from './materials/m11/m11-seed-frieze-base-512x256.webp?inline'
+import m11FriezeNormUrl from './materials/m11/m11-seed-frieze-normal-gl-256x128.webp?inline'
 
 export function seedCourt(){
  const sides=[-1,1], gold='#ffa63d', sun='#fff3a4', bronze='#ad5030', ink='#211632', plum='#56265c',
@@ -318,7 +320,38 @@ export function seedCourt(){
  // Recessed dark-aubergine seating alcove so family silhouettes pop crisply
  face(7.67,45.55)
  plate(0,.91,.041,3.34,1.18,.025,'#35153c',.08,plum)
- for(const s of sides)plate(s*1.63,2.38,.045,.07,1.9,.042,gold,.015,sun)
+ for(const s of sides){
+   plate(s*1.63,2.38,.045,.07,1.9,.042,gold,.015,sun)
+   // Upper frieze structural ribs framing the central 1.56m x 0.778m (2:1) M11 bay
+   plate(s*1.63,3.783,.045,.07,.79,.042,gold,.015,sun)
+   plate(s*.815,3.783,.045,.07,.79,.042,gold,.015,sun)
+ }
+ // M11 (#146): Carved purple-opal & gold seed frieze — one fitted 2:1 repeat recessed
+ // 34 mm behind the gold transom/cornice rails & ribs, 8 mm proud of base wall (x∈[6.89,8.45], y∈[3.394,4.172]).
+ {const loader=new T.TextureLoader()
+  const friezeTex=(url,cs)=>{
+    const t=loader.load(url,()=>globalThis.study?.draw?.())
+    t.colorSpace=cs;t.wrapS=T.ClampToEdgeWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4
+    return t
+  }
+  const friezeMat=new T.MeshStandardMaterial({
+    color:'#ffffff',
+    map:friezeTex(m11FriezeBaseUrl,T.SRGBColorSpace),
+    normalMap:friezeTex(m11FriezeNormUrl,T.NoColorSpace),
+    normalScale:new T.Vector2(.55,.55),
+    roughness:.72,
+    metalness:.08,
+    emissive:'#ffffff',
+    emissiveIntensity:.48
+  })
+  friezeMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+  friezeMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+  const frieze=new T.Mesh(new T.PlaneGeometry(1.56,.778),friezeMat)
+  frieze.position.set(7.67,3.783,-45.562)
+  frieze.rotation.y=Math.PI
+  frieze.name='Seed Court · carved seed frieze (M11)'
+  ctx.group('details0').add(frieze)
+ }
  // Embossed golden branching tendrils, sapphire side leaves & glowing wall-gems
  for(const s of sides){
    for(let j=0;j<3;j++){

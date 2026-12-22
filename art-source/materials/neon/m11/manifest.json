@@ -1,0 +1,230 @@
+{
+  "id": "M11",
+  "issue": "#146",
+  "name": "Seed Court Carved Seed Frieze",
+  "branch": "neon/surface-pass-02",
+  "scene_target": {
+    "file": "docs/plans/park/spring-arcade/seed-court.mjs",
+    "camera": "roomSeed ([8, 1.62, 51] -> [4.2, 2.4, 46.2], fov 62)",
+    "wall_return": "Left Purple-and-Gold Feature Wall (layout screen [6.0, 45.0, 6.0, 0.55], north face z = 45.55), central upper frieze bay between gold transom rail (y = 3.389), bronze cornice rail (y = 4.177), and symmetrical gold vertical ribs (x = 6.855, x = 8.485)",
+    "bay_bounds_plan_m": {
+      "x": [
+        6.89,
+        8.45
+      ],
+      "y": [
+        3.394,
+        4.172
+      ],
+      "z": 45.562,
+      "width_m": 1.56,
+      "height_m": 0.778,
+      "aspect": "2:1",
+      "recess_behind_rails_m": 0.034,
+      "clearance_proud_of_base_wall_m": 0.008
+    },
+    "facing_normal_threejs": [
+      0,
+      0,
+      -1
+    ],
+    "facing_normal_plan": [
+      0,
+      0,
+      1
+    ],
+    "draw_call_delta": 1,
+    "triangle_delta_textured_panel": 2,
+    "framing_ribs_draw_call_delta": 0,
+    "framing_ribs_triangle_delta": 192,
+    "total_triangle_delta": 194,
+    "clearances_preserved": [
+      "Seed Court signpost & child-height courtMap (x=4.2, z=46.2): >2.6 m clear",
+      "All 16-way wayfinding arrows & directional blades: >1.9 m clear",
+      "PL-N1 service wall (BINS, WATER bottle-fill, Fire extinguisher at x=3.4, z=48.6..52.0): >4.0 m clear",
+      "Hero 3D golden leaf-prism, tendrils & gems (y<=3.26): cleanly below y=3.34 transom rail",
+      "Seating alcove, bench, leaflet holder, Seed Guardian & guests: cleanly below y=1.42 dado rail",
+      "Overhead pendant lanterns (lowest gem y>=4.20): cleanly above y=4.177 cornice rail"
+    ]
+  },
+  "source_master": {
+    "path": "art-source/environment/nb3/06-06.jpg",
+    "attribution": "Local Astra 4K study (purple opal wall relief of looping carved vines enclosing gold seed capsules)",
+    "dimensions_px": [
+      4096,
+      4096
+    ],
+    "modified": false
+  },
+  "processing_recipe": {
+    "framing_mode": "fitted_panel_1_repeat",
+    "crop_box_px": [
+      0,
+      92,
+      4096,
+      2140
+    ],
+    "crop_dimensions_px": [
+      4096,
+      2048
+    ],
+    "working_master_px": [
+      2048,
+      1024
+    ],
+    "aspect": "2:1",
+    "delight": {
+      "low_freq_sigma_px": [
+        180.0,
+        220.0
+      ],
+      "flattening_exponent": 0.72,
+      "gain_clamp": [
+        0.85,
+        1.18
+      ],
+      "highlight_shoulder_linear_knee": 0.68,
+      "deep_shadow_lift_linear_below": 0.025,
+      "raw_luma_quadrants": {
+        "TL": 0.4247,
+        "TR": 0.4057,
+        "BL": 0.3902,
+        "BR": 0.3911,
+        "mean": 0.4029,
+        "p99": 0.896,
+        "max": 0.9861
+      },
+      "delit_luma_quadrants": {
+        "TL": 0.4124,
+        "TR": 0.4039,
+        "BL": 0.3962,
+        "BR": 0.3989,
+        "mean": 0.4028,
+        "p99": 0.8739,
+        "max": 0.9135
+      },
+      "delit_mean_srgb": [
+        0.5161,
+        0.368,
+        0.4147
+      ],
+      "delit_mean_hex": "#845e6a"
+    },
+    "normal_derivation": {
+      "method": "chroma-separated gold relief mask (warmth = 0.65*(R-B) + 0.55*(G-B) > 0.085) + morphological closing/fill + Euclidean distance-transform dome (26px vine crown + 95px capsule swell) + dark-only opal mortar crevices (positive luminance peaks clamped to 0)",
+      "baked_highlights_excluded": true,
+      "gold_mask_coverage_pct": 33.88,
+      "height_on_gold_highlights_vs_midtones": [
+        0.7678,
+        0.706
+      ],
+      "convention": "OpenGL tangent-space +Y (+R right/+U, +G up/+V, +B out/+Z)",
+      "sobel_strength_at_2k": 14.0,
+      "normal_nz_256x128_min_mean": [
+        0.8439,
+        0.9826
+      ],
+      "normal_nz_512x256_min_mean": [
+        0.8177,
+        0.9817
+      ],
+      "raking_top_vs_bottom_rms_256": 0.1443,
+      "raking_top_vs_bottom_rms_512": 0.157,
+      "webp_q92_vs_float_rms": {
+        "256x128": 0.04186,
+        "512x256": 0.0275
+      }
+    }
+  },
+  "uv_contract": {
+    "u_axis": "left-to-right as read facing wall (plan x = 8.45 -> 6.89), U in [0, 1], WrapS = ClampToEdgeWrapping",
+    "v_axis": "bottom-to-top (y = 3.394 -> 4.172), V in [0, 1], WrapT = ClampToEdgeWrapping",
+    "repeats": [
+      1,
+      1
+    ],
+    "flipY": true,
+    "anisotropy": 4,
+    "color_spaces": {
+      "base": "SRGBColorSpace",
+      "normal": "NoColorSpace"
+    },
+    "material_calibration": {
+      "type": "MeshStandardMaterial",
+      "roughness": 0.72,
+      "metalness": 0.08,
+      "normalScale": [
+        0.55,
+        0.55
+      ],
+      "emissive": "#ffffff",
+      "emissiveIntensity": 0.48,
+      "customProgramCacheKey": "diffuse-emissive-v1",
+      "night_bounce_rationale": "North-facing wall normal (0,0,-1) is backlit by both Day sun (-45,75,29) and Night moon (-90,24,70) and sits 7.85 m from the Seed clearing point light; diffuse-modulated bounce prevents crushing to black at Night while matching surrounding details0 purple-and-gold masonry in Day."
+    }
+  },
+  "edge_continuity_informational": {
+    "lr_rms_512x256": 0.03214,
+    "lr_rms_256x128": 0.04004,
+    "note": "Panel uses ClampToEdgeWrapping (1 fitted repeat framed by gold structural ribs), so opposite edges never abut."
+  },
+  "runtime_exports": {
+    "selected_in_scene": {
+      "base": "docs/plans/park/spring-arcade/materials/m11/m11-seed-frieze-base-512x256.webp",
+      "normal": "docs/plans/park/spring-arcade/materials/m11/m11-seed-frieze-normal-gl-256x128.webp",
+      "total_disk_bytes": 41104,
+      "total_gpu_vram_kib": 853.4,
+      "justification": "512x256 albedo preserves gold seed facet crispness at 4.1-5.2 m map-reading distance (~340x170 screen px), while 256x128 smooth EDT relief normal saves 512 KiB VRAM with crisp convex bevel response."
+    },
+    "candidates": {
+      "base_512x256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m11/m11-seed-frieze-base-512x256.webp",
+        "px": [
+          512,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 33270,
+        "gpu_rgba_mip_kib": 682.7,
+        "wired": true
+      },
+      "base_256x128_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m11/m11-seed-frieze-base-256x128.webp",
+        "px": [
+          256,
+          128
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 11544,
+        "gpu_rgba_mip_kib": 170.7,
+        "wired": false
+      },
+      "normal_gl_256x128_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m11/m11-seed-frieze-normal-gl-256x128.webp",
+        "px": [
+          256,
+          128
+        ],
+        "color_space": "NoColorSpace",
+        "bytes": 7834,
+        "gpu_rgba_mip_kib": 170.7,
+        "wired": true
+      },
+      "normal_gl_512x256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m11/m11-seed-frieze-normal-gl-512x256.webp",
+        "px": [
+          512,
+          256
+        ],
+        "color_space": "NoColorSpace",
+        "bytes": 18976,
+        "gpu_rgba_mip_kib": 682.7,
+        "wired": false
+      }
+    }
+  },
+  "proof_sheet": {
+    "path": "art-source/materials/neon/m11/m11_kit_proof.jpg",
+    "bytes": 578445
+  }
+}

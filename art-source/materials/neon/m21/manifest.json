@@ -1,0 +1,493 @@
+{
+  "id": "M21",
+  "issue": "#156",
+  "name": "Orchard Station Golden Palm Soffit",
+  "scene_target": "TREE \u00b7 docs/plans/park/spring-arcade/tree-station.mjs (READ-ONLY handoff to #143 scene owner)",
+  "source_master": {
+    "path": "art-source/environment/nb3/04-04.jpg",
+    "native_px": [
+      4096,
+      4096
+    ],
+    "layout": "2x2 repeating botanical tile grid (exact 2048x2048 period on X and Y)",
+    "extracted_repeat_px": [
+      1024,
+      2048,
+      3072,
+      4096
+    ],
+    "processing": [
+      "Extracted single symmetric palm-arch repeat C2 ([x=1024..3072, y=2048..4096]) with sweeping gold palm arches springing from left/right rib edges and cradling central berry cluster & pendant lotus blossom",
+      "Removed half-clipped neighboring-bay berry fragments and outside leaf stubs along left/right rib edges; added clean 56px deep-plum rib-pocket margins so ClampToEdgeWrapping never smears berries or gold tips",
+      "Enforced seamless vertical wrap along bay run (V axis) via 18px circular cross-fade (2048 master TB RMS 0.0011; runtime WebP TB RMS 0.0091)",
+      "Gently de-lit (18% large-radius macro leveling + soft-knee specular highlight compression above luma 0.68 + subtle dark-floor lift) so baked shading never clashes with real 3D brass ribs and dynamic lights",
+      "Built paired Full-Sat and Subdued (warm antique-gold fronds + muted mulberry-rose berries on deep burgundy-plum matching tree-station.mjs #4a1732..#391229) runtime WebPs at 256 and 512",
+      "Derived optional restrained Gold-Frond Roughness map (~0.60 satin gilt on fronds/calyxes, ~0.90 velvety matte on plum ground & berries); intentionally ZERO normal/bump map (NO fake berry bump)"
+    ]
+  },
+  "tree_station_measurements": {
+    "source_file": "docs/plans/park/spring-arcade/tree-station.mjs",
+    "camera_tree": {
+      "source_file": "docs/plans/park/spring-arcade/viewer.mjs",
+      "standing_pos": [
+        -12.3,
+        13.44,
+        52.8
+      ],
+      "standing_eye_162m_y": 13.62,
+      "cart_eye_103m_y": 13.03,
+      "target": [
+        0.0,
+        14.44,
+        59.65
+      ],
+      "fov_deg": 66,
+      "attic_deck_y": 12.04
+    },
+    "canopy_soffit_bays": {
+      "column_post_x": [
+        -16.0,
+        -10.5,
+        -3.5,
+        3.5,
+        10.5,
+        16.0
+      ],
+      "main_bay_centers_x": [
+        -7.0,
+        0.0,
+        7.0
+      ],
+      "main_bay_span_x_m": 6.96,
+      "clear_between_primary_ribs_x_m": 6.55,
+      "bay_depth_z_m": 3.7,
+      "z_range": [
+        55.7,
+        59.4
+      ],
+      "y_range": [
+        17.56,
+        17.64
+      ],
+      "height_above_deck_m": [
+        5.52,
+        5.6
+      ],
+      "front_fascia_lip_z": [
+        55.55,
+        55.7
+      ],
+      "existing_vertex_palette": [
+        "#4a1732",
+        "#581b3b",
+        "#391229",
+        "#321024"
+      ]
+    },
+    "attic_eave_soffit_bays": {
+      "x_range": [
+        -14.5,
+        14.5
+      ],
+      "z_range": [
+        51.2,
+        54.96
+      ],
+      "y_range": [
+        19.45,
+        19.8
+      ],
+      "bay_count": 9,
+      "rib_spacing_x_m": 3.3,
+      "bay_depth_z_m": 3.76,
+      "aspect_ratio": 0.88
+    },
+    "hanging_fruits": {
+      "stem_attach_y": 17.645,
+      "body_center_y_range": [
+        16.48,
+        16.82
+      ],
+      "lowest_tip_y_range": [
+        15.44,
+        16.16
+      ],
+      "clearance_above_deck_m": 3.4,
+      "clearance_below_soffit_m": [
+        0.92,
+        1.0
+      ],
+      "hero_split_fruit": {
+        "pos": [
+          -7.99,
+          16.64,
+          56.14
+        ],
+        "radius_scale": 1.2,
+        "palette": [
+          "#802258",
+          "#e12574",
+          "#ff4a82",
+          "#ff667e",
+          "#ffef89",
+          "#ffb018",
+          "#aae933"
+        ]
+      },
+      "catenary_swag_y_range": [
+        15.32,
+        16.1
+      ],
+      "catenary_swag_z": 55.72
+    },
+    "route_sign_03_tree": {
+      "kiosk_anchor": [
+        -5.65,
+        51.567
+      ],
+      "sign_center": [
+        -5.777,
+        15.415,
+        52.015
+      ],
+      "sign_outer_size_m": [
+        2.21,
+        1.136
+      ],
+      "sign_face_size_m": [
+        2.106,
+        1.004
+      ],
+      "facing_direction": "-X (toward TREE camera)",
+      "palette": {
+        "enamel_bg": "#0d293f",
+        "text_cream": "#fff2c8",
+        "brass_border": "#ffae2c",
+        "route_dots": [
+          "#ffcc28",
+          "#ff478c",
+          "#69ffe1"
+        ]
+      }
+    }
+  },
+  "uv_handoff_spec": {
+    "sampler_contract": {
+      "flipY": true,
+      "wrapS": "ClampToEdgeWrapping",
+      "wrapT": "RepeatWrapping",
+      "anisotropy_recommended": 4,
+      "generateMipmaps": true,
+      "diffuse_colorSpace": "SRGBColorSpace",
+      "roughness_colorSpace": "NoColorSpace",
+      "normal_or_bump_map": "NONE (intentionally omitted \u2014 NO fake berry bump on ceiling mural)"
+    },
+    "option_a_recommended_midbay_rib": {
+      "description": "Subdivide each 6.96m main canopy bay with a slender mid-bay brass purlin rib at x in {-7, 0, 7} (radius ~0.085m), matching the opposite Attic eave 3.30m rib rhythm.",
+      "bay_dimensions_m": [
+        3.48,
+        3.7
+      ],
+      "aspect_ratio": 0.94,
+      "uv_mapping": "U = (x - bayX0) / 3.48 in [0..1] (ClampToEdge across X ribs); V = (z - 55.70) / 3.70 in [0..1] (front fascia to crown Z). Fits 1x1 single symmetric palm repeat per bay with ~6% aspect fidelity.",
+      "attic_eave_uv_mapping": "U = (x - eaveBayX0) / 3.30 in [0..1] (ClampToEdge); V = (z - 51.20) / 3.76 in [0..1] (1x1 per 3.30m eave rib bay)."
+    },
+    "option_b_zero_added_ribs": {
+      "description": "Drop directly onto existing 6.96m x 3.70m canopy soffit quads (tree-station.mjs line 521) without adding mid-bay ribs.",
+      "bay_dimensions_m": [
+        6.96,
+        3.7
+      ],
+      "uv_mapping": "U = (z - 55.70) / 3.70 in [0..1] (ClampToEdge across 3.70m fascia-to-crown width); V = 2.0 * (x - bayX0) / 6.96 in [0..2] (RepeatWrapping seamlessly along 6.96m X bay span; TB seam RMS = 0.0091)."
+    },
+    "material_binding": {
+      "diffuse_only": "new THREE.MeshStandardMaterial({ map: diffTex, roughness: 0.86, metalness: 0.0, side: THREE.DoubleSide })",
+      "with_optional_gold_roughness": "new THREE.MeshStandardMaterial({ map: diffTex, roughnessMap: roughTex, roughness: 1.0, metalness: 0.10, side: THREE.DoubleSide })"
+    }
+  },
+  "palette_and_saturation_comparison": {
+    "source_raw_c2": {
+      "overall_mean_srgb": [
+        0.5025,
+        0.2723,
+        0.2372
+      ],
+      "overall_mean_hsv_sat": 0.6584,
+      "overall_mean_hsv_val": 0.5013
+    },
+    "fullsat": {
+      "overall_mean_srgb": [
+        0.46,
+        0.2465,
+        0.2275
+      ],
+      "overall_mean_hsv_sat": 0.6522,
+      "overall_mean_hsv_val": 0.4603,
+      "plum_mean_srgb": [
+        0.2797,
+        0.1044,
+        0.21
+      ],
+      "gold_mean_srgb": [
+        0.6683,
+        0.4694,
+        0.2227
+      ],
+      "berry_mean_srgb": [
+        0.7147,
+        0.1984,
+        0.3661
+      ],
+      "berry_mean_sat": 0.7323,
+      "gold_mean_sat": 0.6726
+    },
+    "subdued": {
+      "overall_mean_srgb": [
+        0.3769,
+        0.2324,
+        0.236
+      ],
+      "overall_mean_hsv_sat": 0.5283,
+      "overall_mean_hsv_val": 0.3755,
+      "plum_mean_srgb": [
+        0.2421,
+        0.1062,
+        0.1884
+      ],
+      "gold_mean_srgb": [
+        0.5458,
+        0.4074,
+        0.2756
+      ],
+      "berry_mean_srgb": [
+        0.5011,
+        0.276,
+        0.3636
+      ],
+      "berry_mean_sat": 0.4594,
+      "gold_mean_sat": 0.4999
+    },
+    "roughness": {
+      "overall_mean": 0.8071,
+      "gold_frond_p10_p50_p90": [
+        0.5998,
+        0.6001,
+        0.691
+      ],
+      "plum_ground_p10_p50_p90": [
+        0.8998,
+        0.9,
+        0.9002
+      ],
+      "berry_p10_p50_p90": [
+        0.8997,
+        0.9,
+        0.9002
+      ]
+    }
+  },
+  "files": {
+    "masters": {
+      "fullsat": {
+        "path": "art-source/materials/neon/m21/m21_palm_soffit_fullsat_1024.png",
+        "px": [
+          1024,
+          1024
+        ],
+        "bytes": 1290224,
+        "tb_seam_rms": 0.0029,
+        "lr_edge_rms": 0.00074
+      },
+      "subdued": {
+        "path": "art-source/materials/neon/m21/m21_palm_soffit_subdued_1024.png",
+        "px": [
+          1024,
+          1024
+        ],
+        "bytes": 1187276,
+        "tb_seam_rms": 0.00257,
+        "lr_edge_rms": 0.00048
+      },
+      "roughness": {
+        "path": "art-source/materials/neon/m21/m21_palm_soffit_roughness_1024.png",
+        "px": [
+          1024,
+          1024
+        ],
+        "bytes": 245008,
+        "tb_seam_rms": 0.00263,
+        "lr_edge_rms": 0.00262
+      }
+    },
+    "runtime": {
+      "fullsat_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-fullsat-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 16570,
+        "gpu_rgba_mip_kib": 341.3,
+        "tb_seam_rms": 0.0117,
+        "lr_edge_rms": 0.00814
+      },
+      "fullsat_512": {
+        "path": "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-fullsat-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 41586,
+        "gpu_rgba_mip_kib": 1365.3,
+        "tb_seam_rms": 0.01025,
+        "lr_edge_rms": 0.00312
+      },
+      "subdued_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-subdued-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 13804,
+        "gpu_rgba_mip_kib": 341.3,
+        "tb_seam_rms": 0.0109,
+        "lr_edge_rms": 0.00841
+      },
+      "subdued_512": {
+        "path": "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-subdued-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 33460,
+        "gpu_rgba_mip_kib": 1365.3,
+        "tb_seam_rms": 0.00912,
+        "lr_edge_rms": 0.00144
+      },
+      "roughness_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-roughness-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 8260,
+        "gpu_rgba_mip_kib": 341.3,
+        "tb_seam_rms": 0.00531,
+        "lr_edge_rms": 0.0038
+      },
+      "roughness_512": {
+        "path": "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-roughness-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 16524,
+        "gpu_rgba_mip_kib": 1365.3,
+        "tb_seam_rms": 0.00554,
+        "lr_edge_rms": 0.00404
+      }
+    },
+    "proof_boards": {
+      "kit_proof": "art-source/materials/neon/m21/m21_kit_proof.jpg",
+      "mockup_ab": "art-source/materials/neon/m21/m21_mockup_ab.jpg"
+    }
+  },
+  "budget_comparison_256_vs_512": {
+    "subdued_256_diffuse_only": {
+      "disk_bytes": 13804,
+      "gpu_rgba8_mip_kib": 341.3
+    },
+    "subdued_256_plus_roughness": {
+      "disk_bytes": 22064,
+      "gpu_rgba8_mip_kib": 682.6
+    },
+    "subdued_512_diffuse_only": {
+      "disk_bytes": 33460,
+      "gpu_rgba8_mip_kib": 1365.3
+    },
+    "subdued_512_plus_roughness": {
+      "disk_bytes": 49984,
+      "gpu_rgba8_mip_kib": 2730.6
+    },
+    "fullsat_256_diffuse_only": {
+      "disk_bytes": 16570,
+      "gpu_rgba8_mip_kib": 341.3
+    },
+    "fullsat_512_diffuse_only": {
+      "disk_bytes": 41586,
+      "gpu_rgba8_mip_kib": 1365.3
+    },
+    "resolution_verdict": "At 5.5m overhead soffit distance, Subdued 256 matches Subdued 512 with screen-space RMS diff 0.00274 (Standing 1.62m) and 0.00283 (Cart 1.03m) while saving 75% GPU VRAM and 59% disk bytes. Subdued 512 preserves slightly crisper frond serrations and lotus pips in steep close-up orbit views (RMS diff 0.00489)."
+  },
+  "webgl_mockup_validation": {
+    "renderer": "Three.js headless Chrome (SwiftShader) matching viewer.mjs Day & Night lighting rigs + Orchard fruit-lantern point lights",
+    "views_tested": [
+      "Day \u2014 Standing Eye (1.62m, y=13.62m)",
+      "Night \u2014 Standing Eye (1.62m, y=13.62m)",
+      "Day \u2014 Cart Upward Sightline (1.03m, y=13.03m)",
+      "Night \u2014 Cart Upward Sightline (1.03m, y=13.03m)",
+      "Day & Night Steep Close-Up (Bay x=-7 hero split hanging fruit + roughness A/B)"
+    ],
+    "console_errors": 0,
+    "webgl_errors": 0,
+    "metrics": {
+      "roughness_effect_day_closeup": {
+        "rms_diff": 0.00715,
+        "max_abs_diff": 0.0314,
+        "mean_luma_with_rough": 0.4263,
+        "mean_luma_diffuse_only": 0.4301
+      },
+      "roughness_effect_night_closeup": {
+        "rms_diff": 0.00898,
+        "max_abs_diff": 0.1412,
+        "mean_luma_with_rough": 0.3603,
+        "mean_luma_diffuse_only": 0.3649
+      },
+      "res_256_vs_512_day_standing": {
+        "rms_diff": 0.00274,
+        "p99_abs_diff": 0.0118
+      },
+      "res_256_vs_512_day_cart": {
+        "rms_diff": 0.00283,
+        "p99_abs_diff": 0.0118
+      },
+      "res_256_vs_512_night_cart": {
+        "rms_diff": 0.00318,
+        "p99_abs_diff": 0.0157
+      },
+      "res_256_vs_512_day_closeup": {
+        "rms_diff": 0.00489,
+        "p99_abs_diff": 0.0196
+      },
+      "soffit_delta_vs_vertex_day_standing": {
+        "fullsat512_rms_vs_vertex": 0.0884,
+        "subdued512_rms_vs_vertex": 0.0631
+      },
+      "soffit_delta_vs_vertex_night_standing": {
+        "fullsat512_rms_vs_vertex": 0.1073,
+        "subdued512_rms_vs_vertex": 0.0792
+      },
+      "soffit_delta_vs_vertex_day_cart": {
+        "fullsat512_rms_vs_vertex": 0.0901,
+        "subdued512_rms_vs_vertex": 0.0647
+      },
+      "soffit_delta_vs_vertex_night_cart": {
+        "fullsat512_rms_vs_vertex": 0.1102,
+        "subdued512_rms_vs_vertex": 0.0812
+      }
+    },
+    "legibility_and_saturation_notes": [
+      "Full-Sat 512 painted magenta berries (sat 0.73) and lotus blossom compete directly with the 3D luminous #ff4a82 hanging lantern fruits in both Day and Night views, creating figure-ground clutter behind the split hero fruit.",
+      "Subdued (berry sat 0.46, antique-gold sat 0.50 on deep burgundy-plum matching tree-station.mjs) recedes cleanly as architectural ceiling mural ornament, letting the 3D hanging lantern fruits and 3D brass ribs read with immediate depth separation.",
+      "The 03 TREE enamel blade sign (#fff2c8 cream on #0d293f navy-teal, gold frame) stays 100% sharp and legible across both Standing (1.62m) and Cart (1.03m) upward sightlines in Day and Night.",
+      "Optional restrained Gold-Frond Roughness (~0.60 gilt / ~0.90 matte plum & berries) earns its keep under Night fruit-lantern raking light (max pixel diff 0.141 on gilded fronds while berries and plum remain velvety matte), with zero fake berry bump."
+    ]
+  },
+  "recommended_option": {
+    "primary_recommended": "Subdued 256 + Optional Gold-Frond Roughness 256 (m21-palm-soffit-subdued-256.webp + m21-palm-soffit-roughness-256.webp)",
+    "primary_budget": "22.1 KB disk total | 682.6 KiB GPU VRAM total (half of a single 512 map!)",
+    "diffuse_only_minimal": "Subdued 256 diffuse-only (13.8 KB disk | 341.3 KiB GPU VRAM, roughness: 0.86)",
+    "hero_closeup_upgrade": "Subdued 512 diffuse-only (33.5 KB disk | 1365.3 KiB VRAM) or Subdued 512 + Roughness 512 (50.0 KB | 2730.6 KiB) if free-orbit steep ceiling close-ups are prioritized",
+    "rejected": "Full-Sat 256/512 \u2014 visually competes with 3D luminous magenta hanging fruits and 3D brass arch trusses."
+  }
+}
