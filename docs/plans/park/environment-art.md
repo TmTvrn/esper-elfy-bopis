@@ -109,11 +109,29 @@ Review these options during blockout and again before approval. Pick the cheapes
 - [ ] **Suggest motion.** Test scrolling UVs, animated masks and modest vertex movement for water, goo and signage. Check seams, distant shimmer and a readable motion-off version.
 - [ ] **Measure the trade.** Repeat the same camera walk on the same hardware at the same resolution. Compare frame time, draw calls, triangles, texture memory and transfer size before and after. Test instancing, distance-based detail and conservative visibility culling where the measurements point to a bottleneck. Check for disappearing silhouettes, missed reflections and sudden detail changes.
 
-### Lighting controls to prototype
+## Lighting as gameplay across a shift
 
-Use a shared rig with time of day separate from operations. Test dawn, day, golden hour and night outdoors and at skylights. Enclosed rooms may share the same lighting across the day. Test after-hours and emergency overrides independently. Start with selectable presets before building a continuous cycle.
+**Design direction for the employee simulation.** The same store should tell an employee what time it is, which departments are open and where work is happening. Model the light switches and the shift schedule separately from the sky. The viewer's day and night presets are the starting point. The following shift behavior and events are planned.
 
-Switch one department off while its neighbor stays open. Check overhead, case, sign and show lighting separately, including the associated glow and indirect spill. Keep the exit route legible. For static rooms, compare shared tintable contribution masks with two blended lightmaps where bounce color changes visibly. Two full bakes alone cannot represent arbitrary switch combinations. Test transitions and texture memory before expanding the system.
+| Shift | What the employee sees and does |
+|---|---|
+| Before opening | Arrive before sunrise. Only the staff paths and receiving areas have regular lighting. Follow the lit route to clock in and unload the first pallets. Watch departments power up in sequence. Cases wake, signs come on and animatronics run their morning calibration before the doors open. |
+| Business hours | Pick orders through distinct ambient palettes. Merchandise spotlights guide the eye to the working display. Scheduled theatrical shows change the environmental colors and sound. Preserve the aisle edges, shelf addresses and bypass while the show runs. |
+| After closing | Departments shut down in sequence. Cases retain a soft glow. Cleaning and stocking crews switch on local maintenance lights. Retrieve a final order from the darkened horror department while the neighboring team is still stocking. |
+| Special events | A power outage brings up emergency lighting. Seasonal celebrations can change the show cues. Meteor showers, alien weather and rare nighttime creatures give employees reasons to look outside. An animatronic may move unexpectedly after its curtain call. |
+
+### First playable lighting test
+
+Give the player a late pick in Grin Theatre. From the still-open neighboring aisle they can see the exit markers, the dry family bypass and a faintly lit case beneath Devoura. The show winds down as they approach. They can bring up a local work light, read the address, scan the item and take the cart back to dispatch. Let a small movement behind the veil reward someone who lingers. Keep a quiet, motion-off version of the cue and an unobstructed return route.
+
+Run the same order before opening, during a performance, after closing and during a power interruption. Interrupt a show halfway through, leave the room, then restore power. The current shift determines what comes back on. A closed department stays closed. Check both sides of the threshold at standing and cart heights, including grayscale. The player must be able to identify the destination, read the pick face and get out without relying on color or a flash.
+
+### One rig, independently controlled rooms
+
+- **Sky and time.** Share the sun, sky and weather across the property. Test dawn, day, golden hour and night as selectable presets before interpolating a clock. Give the roof, grounds, rail, atrium and skylights the largest changes. Let deep interiors like Grin run their own theatrical look. Check windows, reflections and the light on a moving employee as they cross the boundary.
+- **Department power.** Group overhead lights, task lights, display cases, signs and show accents by room. A switch controls the visible source, its glow, projected pattern and indirect spill together. Allow adjacent departments to be in different states. A night shift can have a bright receiving dock while the public floor sleeps.
+- **Priority and recovery.** Emergency power protects wayfinding, steps, exits and safe access to staff routes. Suspend shows during an outage and preserve the emergency circuit during local shutdowns. Give maintenance controls priority over performance cues. Apply scheduled shows only in eligible rooms. Re-evaluate the clock, department and crew settings on recovery. Keep essential directions legible with reduced motion and sound off.
+- **Cost.** Reuse the same geometry, UVs, materials and stable occlusion across shifts. Bake static light from scene geometry. Start with shared neutral shading and tintable masks for independent contributions. Compare two blended daylight bakes only where bounce visibly changes. A permanent bright patch under a switched-off fixture breaks the illusion. Check nearby characters with probes or local fill. Spend real lights and dynamic shadows on nearby interactions and measure shader cost, memory and transition smoothness before extending the rig.
 
 ## Local Astra master sheets
 
@@ -143,7 +161,7 @@ For an atlas, generate clean isolated motifs, extract and inspect alpha, then pa
 
 ## Handoff and approval
 
-Each Astra specialist posts a combined material and graphics request on [group issue 45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) after the geometry pass. Prioritize floors, walls, ceilings, arches and banisters, then large fixtures. The Antigravity director assigns a Neon environment artist per request. Posting alone does not start an agent.
+Each Astra specialist posts a combined material and graphics request on the [materials board](https://github.com/TmTvrn/esper-elfy-bopis/issues/48) linked from [team chat](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) after the geometry pass. Prioritize floors, walls, ceilings, arches and banisters, then large fixtures. The Antigravity director assigns a Neon environment artist per request. Posting alone does not start an agent.
 
 - Include set, camera, screenshot, reference, source SHA, module, function or mesh, dimensions, repeat length, UV direction, exposed edges and adjacent surfaces.
 - Provide the exact prompt, palette, master size, runtime target, maps needed and reuse opportunities. Example prompt for the base color follows.

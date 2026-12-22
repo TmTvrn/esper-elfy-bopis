@@ -392,6 +392,8 @@ People look at the ground constantly, so it carries a lot of the theme.
 
 ## 12. Lighting and the night version
 
+**Light the employee shift.** Follow [Lighting as gameplay across a shift](environment-art.md#lighting-as-gameplay-across-a-shift). Open the park department by department, from a pre-dawn delivery through animatronic calibration to the first show. Close it in stages around the crews still at work. Use a late order in a darkened Grin Theatre to test local switches, emergency power and the route back to dispatch. Outdoor time, room power and show cues operate independently on one shared rig.
+
 Run the [low-cost rendering review](environment-art.md#rendering-review-for-every-area) during blockout and before signing off each area.
 
 A good park is designed twice, once for day and once for night. Review both at standing and cart height from the first geometry pass. Use the [lighting checklist and stone path pilot](environment-art.md) for production.
