@@ -1,0 +1,349 @@
+{
+  "id": "M01",
+  "set": "Set 01/02 \u2014 Goo Sluice",
+  "name": "Goo Sluice Weathered Petrol-Blue Steel Catwalk & Tank Decal Atlas",
+  "baseline_sha": "1227babd",
+  "branch": "neon/materials",
+  "source_generator": "Antigravity built-in generate_image (native 1024x1024 JPEG, unupscaled; honest resolution disclosure)",
+  "materials": {
+    "m01_sluice_steel": {
+      "target_geometry": "theatre.mjs :: sluice(group) dry walkway box(iron,[0,.012,10],3.55,.024,16), z=2..18 (3.55 m x 16.0 m)",
+      "prompt": "Orthographic seamless square 2 m sample of weathered midnight petrol-blue painted steel for an offworld toy factory sluice catwalk. Large calm areas of matte desaturated blue-green paint, sparse elongated cool silver abrasions along traffic direction vertically up image, occasional tiny iron oxide freckles, traces of lime residue near chips, softly painted stylized forms legible at cart height. Neutral albedo only. Match opposite edges. No bars, holes, seams, lettering, signs, chevrons, glare, shadows or perspective.",
+      "physical_repeat_m": [
+        2.0,
+        2.0
+      ],
+      "uv_contract": {
+        "mapping": "Planar U along +x, V along +local z",
+        "formula": "UV = (localX / 2.0, localZ / 2.0) -> 1.775 repeats across width (3.55 m), 8.0 repeats along walkway length (16.0 m)",
+        "traffic_direction": "+V (vertical up image); cool silver abrasions run elongated along V",
+        "row_0": "+V top with Three.js flipY=true",
+        "wrap": "RepeatWrapping on S and T (periodic in both U and V)",
+        "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G north / +V, +B up / +Z)",
+        "orm_packing": "R=Ambient Occlusion, G=Roughness, B=Metalness (all linear NoColorSpace)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "normal": "NoColorSpace (linear)",
+          "roughness": "NoColorSpace (linear)",
+          "orm": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "pbr_targets_verified": {
+        "mask_coverage": {
+          "paint_frac": 0.975,
+          "silver_abrasion_frac": 0.0145,
+          "rust_freckle_frac": 0.0018,
+          "lime_residue_frac": 0.0037
+        },
+        "height_means": {
+          "paint": 0.6203,
+          "silver_abrasion": 0.4834,
+          "rust_freckle": 0.5885,
+          "lime_residue": 0.6519
+        },
+        "roughness_means": {
+          "paint": 0.7193,
+          "silver_abrasion": 0.3749,
+          "rust_freckle": 0.8976,
+          "lime_residue": 0.5589
+        },
+        "metalness_means": {
+          "paint": 0.0502,
+          "silver_abrasion": 0.796,
+          "rust_freckle": 0.0346,
+          "lime_residue": 0.0347
+        },
+        "ao_mean": 0.9776
+      },
+      "palette": {
+        "paint_median": "#3f5056",
+        "silver_median": "#63696b",
+        "rust_median": "#4e514c",
+        "lime_median": "#465756",
+        "mean_srgb": [
+          0.2526,
+          0.3192,
+          0.3374
+        ]
+      },
+      "seam_rms": {
+        "raw": {
+          "lr_rms": 0.01632985845208168,
+          "tb_rms": 0.021452847868204117
+        },
+        "healed_1024": {
+          "lr_rms": 0.0,
+          "tb_rms": 0.0
+        },
+        "runtime_512_base": {
+          "lr_rms": 0.011140509508550167,
+          "tb_rms": 0.01177958957850933
+        },
+        "runtime_512_normal": {
+          "lr_rms": 0.010417875833809376,
+          "tb_rms": 0.008977647870779037
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_steel_native_1024.jpg",
+            "bytes": 569841,
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "base_1024": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_steel_base_1024.png",
+            "bytes": 1185149,
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "height_1024": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_steel_height_1024.png",
+            "bytes": 296326,
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "normal_gl_1024": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_steel_normal_gl_1024.png",
+            "bytes": 755204,
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "roughness_1024": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_steel_roughness_1024.png",
+            "bytes": 256466,
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "orm_1024": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_steel_orm_1024.png",
+            "bytes": 805918,
+            "size": [
+              1024,
+              1024
+            ]
+          }
+        },
+        "runtime_512": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m01-goo-sluice/m01-sluice-steel-base-512.webp",
+            "bytes": 20736,
+            "size": [
+              512,
+              512
+            ],
+            "color_space": "SRGBColorSpace"
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m01-goo-sluice/m01-sluice-steel-normal-gl-512.png",
+            "bytes": 286095,
+            "size": [
+              512,
+              512
+            ],
+            "color_space": "NoColorSpace (linear, OpenGL +Y)"
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m01-goo-sluice/m01-sluice-steel-roughness-512.webp",
+            "bytes": 27902,
+            "size": [
+              512,
+              512
+            ],
+            "color_space": "NoColorSpace (linear)"
+          },
+          "orm_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m01-goo-sluice/m01-sluice-steel-orm-512.webp",
+            "bytes": 45778,
+            "size": [
+              512,
+              512
+            ],
+            "color_space": "NoColorSpace (linear, R=AO, G=Roughness, B=Metalness)"
+          }
+        }
+      }
+    },
+    "m01_sluice_decals": {
+      "target_geometry": "theatre.mjs :: sluice(group) west tank hoops & casing at z = 2.25 + 1.94*i (i=0..8, 1.94 m centres)",
+      "prompt": "Clean 2x2 grid of 4 well-separated stylized hand-painted industrial game decal motifs isolated on a solid pure white #FFFFFF background with generous empty white margin around each motif, zero drop shadows, zero background texture, zero grid lines or borders, orthographic flat neutral lighting. Top-left quadrant: horizontal strip of chartreuse-lime acid goo drips hanging from a clean straight top edge. Top-right quadrant: stylized circular pressure-valve dial gauge and directional flow arrow pictograms in weathered dark petrol-blue, cream, and chartreuse accents. Bottom-left quadrant: horizontal strip of worn hammered copper flange band with subtle rivets and oxidized patina chips. Bottom-right quadrant: organic bubbly chartreuse-lime acid goo splash splatter decal with crisp silhouette edges. Crisp game-ready stylized silhouettes, flat neutral albedo, solid pure white background.",
+      "atlas_size_px": [
+        1024,
+        1024
+      ],
+      "alpha_processing": "Exterior white flood-fill + anti-aliased fringe un-premultiplication + full-quadrant nearest-opaque RGB bleed (WebP exact=True) for halo-free mipmaps",
+      "uv_contract": {
+        "threejs_flipY": true,
+        "coordinate_note": "Use uv_threejs_flipY_true {u0,v0,u1,v1} for Three.js default Texture.flipY=true (v=0 bottom, v=1 top); px_rect_top_left is [x, y, width, height] from top-left pixel origin.",
+        "wrap": "ClampToEdgeWrapping (isolated padded atlas cells, >=48 px margin per quadrant edge)",
+        "tank_hoop_spacing_m": 1.94,
+        "color_space": "SRGBColorSpace (RGBA straight alpha)"
+      },
+      "uv_rects": {
+        "acid_goo_drip_skirt": {
+          "quadrant": "TL",
+          "usage": "Horizontal chartreuse acid-goo drip skirt strip for tank rim & hoop undersides (1.94 m hoop centres)",
+          "px_rect_top_left": [
+            50,
+            159,
+            412,
+            194
+          ],
+          "uv_threejs_flipY_true": {
+            "u0": 0.048828,
+            "v0": 0.655273,
+            "u1": 0.451172,
+            "v1": 0.844727
+          },
+          "uv_top_left_origin": {
+            "u0": 0.048828,
+            "v0": 0.155273,
+            "u1": 0.451172,
+            "v1": 0.344727
+          },
+          "quadrant_padding_px": {
+            "left": 50,
+            "right": 50,
+            "top": 159,
+            "bottom": 159
+          },
+          "aspect_w_over_h": 2.1237
+        },
+        "pressure_valve_dial_arrows": {
+          "quadrant": "TR",
+          "usage": "Stylized pressure-valve dial gauge & directional flow arrow pictograms for tank manifolds",
+          "px_rect_top_left": [
+            564,
+            123,
+            407,
+            265
+          ],
+          "uv_threejs_flipY_true": {
+            "u0": 0.550781,
+            "v0": 0.621094,
+            "u1": 0.948242,
+            "v1": 0.879883
+          },
+          "uv_top_left_origin": {
+            "u0": 0.550781,
+            "v0": 0.120117,
+            "u1": 0.948242,
+            "v1": 0.378906
+          },
+          "quadrant_padding_px": {
+            "left": 52,
+            "right": 53,
+            "top": 123,
+            "bottom": 124
+          },
+          "aspect_w_over_h": 1.5358
+        },
+        "copper_flange_rivet_strip": {
+          "quadrant": "BL",
+          "usage": "Worn hammered copper flange band with rivets & verdigris chips for tank hoops at 1.94 m centres",
+          "px_rect_top_left": [
+            50,
+            709,
+            411,
+            117
+          ],
+          "uv_threejs_flipY_true": {
+            "u0": 0.048828,
+            "v0": 0.193359,
+            "u1": 0.450195,
+            "v1": 0.307617
+          },
+          "uv_top_left_origin": {
+            "u0": 0.048828,
+            "v0": 0.692383,
+            "u1": 0.450195,
+            "v1": 0.806641
+          },
+          "quadrant_padding_px": {
+            "left": 50,
+            "right": 51,
+            "top": 197,
+            "bottom": 198
+          },
+          "aspect_w_over_h": 3.5128
+        },
+        "acid_goo_splash_splatter": {
+          "quadrant": "BR",
+          "usage": "Bubbly chartreuse acid-goo splash splatter decal for catwalk edge & tank wall accents",
+          "px_rect_top_left": [
+            597,
+            610,
+            341,
+            316
+          ],
+          "uv_threejs_flipY_true": {
+            "u0": 0.583008,
+            "v0": 0.095703,
+            "u1": 0.916016,
+            "v1": 0.404297
+          },
+          "uv_top_left_origin": {
+            "u0": 0.583008,
+            "v0": 0.595703,
+            "u1": 0.916016,
+            "v1": 0.904297
+          },
+          "quadrant_padding_px": {
+            "left": 85,
+            "right": 86,
+            "top": 98,
+            "bottom": 98
+          },
+          "aspect_w_over_h": 1.0791
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_decals_native_1024.jpg",
+            "bytes": 323566,
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "atlas_rgba_png": {
+            "path": "art-source/materials/neon/m01-goo-sluice/m01_sluice_decals_1024.png",
+            "bytes": 470362,
+            "size": [
+              1024,
+              1024
+            ]
+          }
+        },
+        "runtime_1024": {
+          "atlas_rgba_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m01-goo-sluice/m01-sluice-decals-1024.webp",
+            "bytes": 141808,
+            "size": [
+              1024,
+              1024
+            ],
+            "color_space": "SRGBColorSpace (straight alpha RGBA, edge-defringed + RGB-bled for mipmaps)"
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "art_source_path": "art-source/materials/neon/m01-goo-sluice/m01_proof.jpg",
+    "bytes": 334564
+  }
+}

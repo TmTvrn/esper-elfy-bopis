@@ -1,0 +1,284 @@
+{
+  "id": "M02",
+  "name": "Grin Theatre \u2014 Devoura Cut Velvet Damask & Brass Braid",
+  "issue": "#48",
+  "set": "01/03",
+  "baseline_sha": "1227babd",
+  "target_scene": "docs/plans/park/spring-arcade/theatre.mjs",
+  "source_generator": "Antigravity built-in generate_image (velvet native 1024x1024 JPEG; braid native 1344x756 JPEG; zero fake upscaling, honest native resolution disclosure)",
+  "surfaces": {
+    "velvet": {
+      "name": "Black-cherry cut velvet with faint pomegranate damask",
+      "target_geometry": "theatre() -> cloth(u,v) draped wings (6.73 m x 6.0 m)",
+      "prompt": "Seamless square orthographic sample of theatrical black-cherry cut velvet with subtly crushed wine-red pile and faint alternating pomegranate damask lozenges, a metre across, soft worn nap with restrained crimson thread highlights, stylized hand-painted offworld puppet theatre. Flat stretched cloth. Match opposite edges in both directions. Neutral diffuse color only, no folds, symbols, text, eyes, teeth, perspective, glare or shadows.",
+      "native_dimensions_px": [
+        1024,
+        1024
+      ],
+      "runtime_dimensions_px": [
+        512,
+        512
+      ],
+      "physical_repeat_m": [
+        1.0,
+        1.0
+      ],
+      "material_params": {
+        "roughness_constant": 0.9,
+        "roughness_range": [
+          0.88,
+          0.92
+        ],
+        "roughness_note": "Constant high roughness (0.88-0.92); no roughness map needed so cut-velvet nap stays matte and shimmer-free at seat distance in day & night.",
+        "metalness": 0.0,
+        "normal_scale_recommended": [
+          1.0,
+          1.0
+        ],
+        "normal_derivation": "Low-pass periodic cut-velvet damask height (sigma=2.2 damask + sigma=14.0 soft crushed nap) -> OpenGL +Y tangent normal at modest strength 1.2 (512 runtime; matching physical slope 2.2 at 1024 master) to prevent seat-distance specular shimmer."
+      },
+      "uv_contract": {
+        "axes": "+U jaw-to-outer seam, +V wrist-to-hem",
+        "physical_scale": "1.0 m square repeat (u = dist_jaw_to_outer_m / 1.0, v = dist_wrist_to_hem_m / 1.0; ~6.73 x 6.0 repeats across each draped wing)",
+        "wrapping": {
+          "wrapS": "RepeatWrapping",
+          "wrapT": "RepeatWrapping"
+        },
+        "row_0": "v = 1 (Three.js flipY=true); symmetric damask lattice aligns periodically on both axes",
+        "normal_convention": "OpenGL tangent-space +Y (+R along +U jaw-to-outer, +G along +V, +B outward normal +Z)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "normal": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "palette": {
+        "pile_dark_p15": "#30060b",
+        "velvet_median_p50": "#430d13",
+        "damask_highlight_p85": "#7b2931",
+        "mean_srgb": [
+          0.313,
+          0.0795,
+          0.1039
+        ]
+      },
+      "seam_rms": {
+        "raw_1024": {
+          "lr_rms": 0.08467327058315277,
+          "tb_rms": 0.07990879565477371
+        },
+        "healed_1024": {
+          "lr_rms": 1.6635073318838067e-09,
+          "tb_rms": 2.22817031492184e-09
+        },
+        "normal_1024": {
+          "lr_rms": 0.009350897961344222,
+          "tb_rms": 0.009425672440955638
+        },
+        "runtime_512_base_webp": {
+          "lr_rms": 0.043694641441106796,
+          "tb_rms": 0.05237676948308945
+        },
+        "runtime_512_base_interior_1px_ref": {
+          "x_rms": 0.04072428122162819,
+          "y_rms": 0.05384771153330803
+        },
+        "runtime_512_normal_png": {
+          "lr_rms": 0.015637079253792763,
+          "tb_rms": 0.016476089134812355
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_velvet_native_1024.jpg",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 1175035
+          },
+          "base_1024": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_velvet_base_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 2165580
+          },
+          "height_1024": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_velvet_height_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 526522
+          },
+          "normal_gl_1024": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_velvet_normal_gl_1024.png",
+            "dimensions_px": [
+              1024,
+              1024
+            ],
+            "bytes": 964812
+          }
+        },
+        "runtime_512": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m02-grin-theatre/m02-devoura-velvet-base-512.webp",
+            "dimensions_px": [
+              512,
+              512
+            ],
+            "bytes": 99944,
+            "color_space": "SRGBColorSpace",
+            "gpu_rgba_mip_kib": 1365
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m02-grin-theatre/m02-devoura-velvet-normal-gl-512.png",
+            "dimensions_px": [
+              512,
+              512
+            ],
+            "bytes": 333118,
+            "color_space": "NoColorSpace",
+            "gpu_rgba_mip_kib": 1365
+          }
+        }
+      }
+    },
+    "brass_braid": {
+      "name": "Woven antique-brass bullion theater trim braid strip",
+      "target_geometry": "Devoura hem / valance braided gold bullion border ribbons",
+      "prompt": "Seamless horizontal orthographic top-down texture sample of an antique-brass bullion woven theatrical trim braid strip running strictly straight left-to-right across the entire frame, featuring tight herringbone chevron weave and narrow twisted cord selvedge borders along top and bottom edges, aged tarnished gold and warm bronze metallic thread, stylized hand-painted offworld puppet theatre. Completely flat stretched trim ribbon, exact left-to-right seamless horizontal tiling. Neutral diffuse color only, even matte lighting, no perspective, no curve, no shadows, no glare, no text.",
+      "native_generated_dimensions_px": [
+        1344,
+        756
+      ],
+      "native_extracted_band_px": [
+        1143,
+        288
+      ],
+      "runtime_dimensions_px": [
+        256,
+        64
+      ],
+      "physical_repeat_m": [
+        0.25,
+        0.05
+      ],
+      "material_params": {
+        "roughness_constant": 0.48,
+        "metalness_recommended": 0.65,
+        "normal_scale_recommended": [
+          0.85,
+          0.85
+        ],
+        "normal_derivation": "Periodic-X, edge-clamped-Y smooth herringbone & selvedge cord height (sigma=2.2) -> OpenGL +Y tangent normal at strength 1.1 (256x64 runtime; 2.2 native band)."
+      },
+      "uv_contract": {
+        "axes": "+U along trim length (25 cm repeat), +V across ribbon width (5 cm clamped top-to-bottom)",
+        "physical_scale": "0.25 m horizontal repeat x 0.05 m strip height (u = arc_length_m / 0.25, v in [0, 1] across width)",
+        "wrapping": {
+          "wrapS": "RepeatWrapping",
+          "wrapT": "ClampToEdgeWrapping"
+        },
+        "y_edge_padding": "Top & bottom selvedge rows cleanly extracted from pure brass (rows 234..521) and clamp-padded on Y edges (zero background/shadow bleed).",
+        "normal_convention": "OpenGL tangent-space +Y (+R along +U strip length, +G across +V ribbon width, +B outward +Z)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "normal": "NoColorSpace (linear)",
+          "height": "NoColorSpace (linear master only)"
+        }
+      },
+      "palette": {
+        "shadow_bronze_p15": "#3a2913",
+        "antique_brass_median_p50": "#614c30",
+        "bullion_highlight_p85": "#9c8661",
+        "mean_srgb": [
+          0.4087,
+          0.3294,
+          0.2165
+        ]
+      },
+      "seam_rms": {
+        "raw_extracted_band_x": {
+          "lr_rms": 0.16532309353351593
+        },
+        "overlap_32px_match_rms": 0.15406391024589539,
+        "healed_native_band_x": {
+          "lr_rms": 4.413103660283468e-09
+        },
+        "runtime_256x64_base_webp_x": {
+          "lr_rms": 0.08929107338190079
+        },
+        "runtime_256x64_base_interior_1px_ref_x": 0.08224637061357498,
+        "runtime_256x64_normal_png_x": {
+          "lr_rms": 0.03640319034457207
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_braid_native_1344x756.jpg",
+            "dimensions_px": [
+              1344,
+              756
+            ],
+            "bytes": 794861
+          },
+          "base_native_band": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_braid_base_1143x288.png",
+            "dimensions_px": [
+              1143,
+              288
+            ],
+            "bytes": 811765
+          },
+          "height_native_band": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_braid_height_1143x288.png",
+            "dimensions_px": [
+              1143,
+              288
+            ],
+            "bytes": 176688
+          },
+          "normal_gl_native_band": {
+            "path": "art-source/materials/neon/m02-grin-theatre/m02_devoura_braid_normal_gl_1143x288.png",
+            "dimensions_px": [
+              1143,
+              288
+            ],
+            "bytes": 349263
+          }
+        },
+        "runtime_256x64": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m02-grin-theatre/m02-devoura-braid-base-256x64.webp",
+            "dimensions_px": [
+              256,
+              64
+            ],
+            "bytes": 9302,
+            "color_space": "SRGBColorSpace",
+            "gpu_rgba_mip_kib": 85
+          },
+          "normal_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m02-grin-theatre/m02-devoura-braid-normal-gl-256x64.png",
+            "dimensions_px": [
+              256,
+              64
+            ],
+            "bytes": 29403,
+            "color_space": "NoColorSpace",
+            "gpu_rgba_mip_kib": 85
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "art_source": "art-source/materials/neon/m02-grin-theatre/m02_proof.jpg",
+    "bytes": 660174
+  }
+}

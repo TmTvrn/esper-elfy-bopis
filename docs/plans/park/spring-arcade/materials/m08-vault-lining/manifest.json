@@ -1,0 +1,246 @@
+{
+  "id": "M08",
+  "name": "Figure Vault & Madam Lining",
+  "baseline_sha": "1227babd",
+  "surfaces": {
+    "vault_enamel_trim": {
+      "id": "M08-A",
+      "name": "Figure Vault rose-skirt enamel trim strip",
+      "scene_target": "roomVault \u00b7 fittings.mjs scenic()",
+      "source_generator": "Antigravity built-in generate_image (native 1344x756 16:9 JPEG, unupscaled; honest resolution disclosure)",
+      "prompt": "Orthographic seamless horizontal enamel trim strip, 4096 \u00d7 512 master, deep peacock teal #08626a with quiet clouded turquoise mineral swirls and restrained dark bottle green mottling. Minute worn brass pinstripes just inside both long rolled edges. Eight to one aspect. Join left to right precisely. Broad painted shapes, neutral diffuse only, no shading, text, reflections, symbols, perspective or hardware.",
+      "native_dimensions": [
+        1344,
+        756
+      ],
+      "master_dimensions": [
+        1344,
+        168
+      ],
+      "runtime_dimensions": [
+        512,
+        64
+      ],
+      "aspect": "8:1",
+      "uv_contract": {
+        "u_axis": "clockwise around perimeter, WrapS = RepeatWrapping (11 repeats main / 7 repeats per lobe)",
+        "v_axis": "bottom-to-top once [0..1], WrapT = ClampToEdgeWrapping (Y edges clamped)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "brass_variant": "SRGBColorSpace",
+          "relief": "NoColorSpace (linear grayscale master/test source)"
+        }
+      },
+      "palette": {
+        "enamel_center_mean": "#11585d",
+        "enamel_mean_srgb": [
+          0.1164,
+          0.356,
+          0.3608
+        ],
+        "brass_variant_mean": "#715529"
+      },
+      "seam_rms": {
+        "native_raw_1344x756": {
+          "lr_rms": 0.011303509585559368
+        },
+        "cropped_8to1_1344x168": {
+          "lr_rms": 0.010059025138616562
+        },
+        "healed_master_1344x168": {
+          "lr_rms": 1.039463715102329e-08
+        },
+        "runtime_enamel_512x64_webp": {
+          "lr_rms": 0.007924416102468967
+        },
+        "runtime_relief_512x64_png": {
+          "lr_rms": 0.0008490444743074477
+        },
+        "runtime_brass_512x64_webp": {
+          "lr_rms": 0.010325194336473942
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m08-vault-lining/m08_vault_enamel_native_1344x756.jpg",
+            "dimensions": [
+              1344,
+              756
+            ],
+            "bytes": 481778
+          },
+          "enamel_base_1344x168": {
+            "path": "art-source/materials/neon/m08-vault-lining/m08_vault_enamel_base_1344x168.png",
+            "dimensions": [
+              1344,
+              168
+            ],
+            "bytes": 225579
+          },
+          "enamel_relief_1344x168": {
+            "path": "art-source/materials/neon/m08-vault-lining/m08_vault_enamel_relief_1344x168.png",
+            "dimensions": [
+              1344,
+              168
+            ],
+            "bytes": 12551
+          },
+          "brass_trim_1344x168": {
+            "path": "art-source/materials/neon/m08-vault-lining/m08_vault_brass_trim_1344x168.png",
+            "dimensions": [
+              1344,
+              168
+            ],
+            "bytes": 158701
+          }
+        },
+        "runtime": {
+          "enamel_base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m08-vault-lining/m08-vault-enamel-base-512x64.webp",
+            "dimensions": [
+              512,
+              64
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 2378
+          },
+          "enamel_relief_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m08-vault-lining/m08-vault-enamel-relief-512x64.png",
+            "dimensions": [
+              512,
+              64
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 3659
+          },
+          "brass_trim_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m08-vault-lining/m08-vault-brass-trim-512x64.webp",
+            "dimensions": [
+              512,
+              64
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 3254
+          }
+        }
+      }
+    },
+    "lining_jacquard": {
+      "id": "M08-B",
+      "name": "Madam Lining Cabinet 13 midnight iris velvet jacquard",
+      "scene_target": "artCastLining \u00b7 art-cast.mjs liningCounter()",
+      "source_generator": "Antigravity built-in generate_image (native 1024x1024 1:1 JPEG, unupscaled; honest resolution disclosure)",
+      "prompt": "Seamless orthographic square swatch of midnight iris velvet, very low contrast heather silk nap, a sparse repeating jacquard of slender near-black plum almond contours in damson thread, four motifs across, subdued against the face of a toy. Flat diffuse albedo, 2048 square master. Match all opposite edges. No folds, borders, glints, shadows, objects, lettering, seams or logos.",
+      "native_dimensions": [
+        1024,
+        1024
+      ],
+      "master_dimensions": [
+        1024,
+        1024
+      ],
+      "runtime_dimensions": [
+        256,
+        256
+      ],
+      "physical_repeat_m": [
+        0.55,
+        0.55
+      ],
+      "uv_contract": {
+        "projection": "planar U = local +X / 0.55, V = local +Y / 0.55",
+        "wrap": "WrapS = RepeatWrapping, WrapT = RepeatWrapping",
+        "maps_allowed": "sRGB diffuse ONLY (no normal, no emission, no decals)",
+        "color_spaces": {
+          "base": "SRGBColorSpace",
+          "mod": "SRGBColorSpace (neutral-mean ~0.92 subtle multiplier for existing vertexColors)"
+        }
+      },
+      "palette": {
+        "base_mean": "#262439",
+        "base_mean_srgb": [
+          0.1504,
+          0.1424,
+          0.2226
+        ],
+        "mod_mean": "#e8e8e8",
+        "mod_mean_srgb": [
+          0.9088,
+          0.9089,
+          0.9081
+        ]
+      },
+      "seam_rms": {
+        "native_raw_1024": {
+          "lr_rms": 0.0325491689145565,
+          "tb_rms": 0.032404813915491104
+        },
+        "healed_master_1024": {
+          "lr_rms": 5.05969874211587e-05,
+          "tb_rms": 8.772700788028942e-09
+        },
+        "runtime_base_256_webp": {
+          "lr_rms": 0.012261435389518738,
+          "tb_rms": 0.011786811985075474
+        },
+        "runtime_mod_256_webp": {
+          "lr_rms": 0.021705133840441704,
+          "tb_rms": 0.021694982424378395
+        }
+      },
+      "files": {
+        "masters": {
+          "native_raw": {
+            "path": "art-source/materials/neon/m08-vault-lining/m08_lining_jacquard_native_1024.jpg",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 799333
+          },
+          "base_1024": {
+            "path": "art-source/materials/neon/m08-vault-lining/m08_lining_jacquard_base_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 1628280
+          },
+          "mod_1024": {
+            "path": "art-source/materials/neon/m08-vault-lining/m08_lining_jacquard_mod_1024.png",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "bytes": 2056319
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m08-vault-lining/m08-lining-jacquard-base-256.webp",
+            "dimensions": [
+              256,
+              256
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 4262
+          },
+          "mod_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m08-vault-lining/m08-lining-jacquard-mod-256.webp",
+            "dimensions": [
+              256,
+              256
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 10848
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "art_source_path": "art-source/materials/neon/m08-vault-lining/m08_proof.jpg",
+    "bytes": 343155
+  }
+}
