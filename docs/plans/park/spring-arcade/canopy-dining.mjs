@@ -1,5 +1,7 @@
 // The orchard mezzanine. Plan space, with local heights measured from the dining carpet.
 import * as T from 'three'
+import m10BaseUrl from './materials/m10/m10-compass-mosaic-base-512.webp?inline'
+import m10RoughUrl from './materials/m10/m10-compass-mosaic-roughness-256.webp?inline'
 import {ctx, sin, cos, tau} from './model.mjs'
 import {seats} from './fittings.mjs'
 
@@ -814,4 +816,29 @@ export function canopyDining(){
     m.name=name
     ctx.group(group).add(m)
  }
+ // Single flush inset compass mosaic medallion (M10 #145) centered in open Bay 1 aisle (-7.60, 3.75), clear of all chair legs & clockwork dial.
+ const texLoader=new T.TextureLoader()
+ const loadM10=(url,colorSpace)=>{
+    const t=texLoader.load(url,()=>globalThis.study?.draw?.())
+    t.colorSpace=colorSpace
+    t.wrapS=t.wrapT=T.ClampToEdgeWrapping
+    t.anisotropy=4
+    return t
+ }
+ const medGeo=new T.CircleGeometry(.96,64)
+ medGeo.rotateX(-Math.PI/2)
+ const medMat=new T.MeshStandardMaterial({
+    color:'#cccccc',
+    map:loadM10(m10BaseUrl,T.SRGBColorSpace),
+    roughnessMap:loadM10(m10RoughUrl,T.NoColorSpace),
+    roughness:1,metalness:0,
+    emissive:'#ffffff',emissiveIntensity:.45,
+    polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+ })
+ medMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+ medMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+ const med=new T.Mesh(medGeo,medMat)
+ med.position.set(-7.6,Y+.0065,-3.75)
+ med.name='Dining / compass mosaic medallion'
+ ctx.group('fit1').add(med)
 }

@@ -1,0 +1,313 @@
+{
+  "id": "M10",
+  "issue": "#145",
+  "name": "Canopy Dining Compass Mosaic Medallion",
+  "scene_file": "docs/plans/park/spring-arcade/canopy-dining.mjs",
+  "camera_anchor": "roomDining",
+  "attribution": {
+    "source_master": "art-source/environment/nb3/06-04.jpg",
+    "source_commit": "b5adfe57",
+    "source_resolution_px": [
+      4096,
+      4096
+    ],
+    "derived_by": "Cloud Neon Surface Artist M10 \u2014 gentle emerald-plane de-light, centered circular bezel framing, semantic roughness derivation, 256 vs 512 WebP benchmark"
+  },
+  "placement": {
+    "plan_center_m": [
+      -7.6,
+      0.0065,
+      3.75
+    ],
+    "world_center_m": [
+      -7.6,
+      6.0865,
+      -3.75
+    ],
+    "geometry": "CircleGeometry(0.96, 64) rotated -PI/2 around X (direct +Y world normal)",
+    "physical_diameter_m": 1.92,
+    "physical_radius_m": 0.96,
+    "compass_rose_radius_m": 0.8,
+    "clearances_m": {
+      "nearest_chair_leg_from_outer_rim": 0.188,
+      "nearest_chair_leg_from_compass_rose": 0.348,
+      "nearest_chair_shadow_from_outer_rim": 0.04,
+      "copper_aisle_border_south": 0.274,
+      "copper_aisle_border_north": 0.312,
+      "foreground_clockwork_medallion_east_edge": 0.907,
+      "terrazzo_floor_vertical_offset": 0.0025,
+      "terrazzo_fleck_vertical_offset": 0.001,
+      "glaze_dapples_above_medallion": 0.0045
+    },
+    "screen_projection_1280x720": {
+      "standing_roomDining": {
+        "dist_m": 5.3,
+        "span_px": [
+          194,
+          59
+        ],
+        "occluded": false
+      },
+      "cart_roomDining": {
+        "dist_m": 5.19,
+        "span_px": [
+          198,
+          38
+        ],
+        "occluded": false
+      },
+      "seated_bay1_north_inner": {
+        "dist_m": 1.56,
+        "span_px": [
+          780,
+          438
+        ],
+        "occluded": false
+      }
+    }
+  },
+  "sampler_contract": {
+    "wrap": [
+      "ClampToEdgeWrapping",
+      "ClampToEdgeWrapping"
+    ],
+    "tiling": "NEVER tile \u2014 single centered inset medallion",
+    "flipY": true,
+    "anisotropy": 4,
+    "color_spaces": {
+      "base": "SRGBColorSpace",
+      "roughness": "NoColorSpace"
+    },
+    "material_shader": {
+      "type": "MeshStandardMaterial",
+      "color": "#cccccc",
+      "roughness": 1.0,
+      "metalness": 0.0,
+      "emissive": "#ffffff",
+      "emissiveIntensity": 0.45,
+      "customProgramCacheKey": "diffuse-emissive-v1",
+      "onBeforeCompile": "totalEmissiveRadiance *= diffuseColor.rgb;",
+      "polygonOffset": {
+        "enabled": true,
+        "factor": -1,
+        "units": -1
+      }
+    }
+  },
+  "derivation_recipe": {
+    "delight": {
+      "method": "2D linear illumination plane fitted exclusively on outer emerald tesserae (r in [0.68, 0.94], G > R + 0.03, lum in [0.12, 0.48]) to flatten studio TL->BR gradient without altering opal/gold local contrast",
+      "plane_coeffs": {
+        "c0": 0.28349,
+        "c1_x": -0.00494,
+        "c2_y": -0.03051
+      },
+      "gain_clamp": [
+        0.9,
+        1.12
+      ],
+      "quadrant_luma_before": {
+        "TL": 0.4352,
+        "TR": 0.4125,
+        "BL": 0.3857,
+        "BR": 0.3867
+      },
+      "quadrant_luma_after": {
+        "TL": 0.4123,
+        "TR": 0.3964,
+        "BL": 0.4022,
+        "BR": 0.4102
+      }
+    },
+    "crop_and_perimeter": {
+      "center_px": [
+        2047,
+        2048
+      ],
+      "crop_box_xyxy": [
+        107,
+        108,
+        3987,
+        3988
+      ],
+      "crop_px": [
+        3880,
+        3880
+      ],
+      "working_master_px": [
+        1024,
+        1024
+      ],
+      "radial_bands": {
+        "mosaic_and_emerald_tesserae": [
+          0.0,
+          0.932
+        ],
+        "inner_mortar_groove": [
+          0.932,
+          0.938
+        ],
+        "antique_brass_inlay_bezel": [
+          0.938,
+          0.96
+        ],
+        "outer_mortar_groove": [
+          0.96,
+          0.967
+        ],
+        "mip_safe_emerald_curb_bleed_to_corners": [
+          0.967,
+          1.414
+        ]
+      }
+    },
+    "roughness_semantics": {
+      "method": "Material-class segmentation (not raw luminance) to prevent baked specular artifacts",
+      "classes": {
+        "opal_petals_and_gem_p50": 0.3562,
+        "antique_brass_filigree_p50": 0.4577,
+        "emerald_tesserae_p50": 0.5,
+        "honed_stone_curb": 0.64,
+        "matte_mortar_grout_p50": 0.6709,
+        "global_mean": 0.5333
+      }
+    },
+    "normal_evaluation": {
+      "tested": true,
+      "included_in_runtime": false,
+      "nz_min": 0.975,
+      "nz_mean": 0.9995,
+      "opal_petal_nz_mean": 0.99949,
+      "rationale": "Excluding baked highlights from painted opal facets and gold bevels leaves only micro-grout valleys (nz_mean=0.9995), which read negligibly on an oblique floor inset and do not justify +341..1365 KiB GPU VRAM."
+    }
+  },
+  "mip_and_fitted_edge_check": {
+    "512x512": {
+      "rim_curb_rgb": [
+        0.1561,
+        0.2748,
+        0.2623
+      ],
+      "corner_rgb": [
+        0.1556,
+        0.275,
+        0.2627
+      ],
+      "rim_vs_corner_rms": 0.00039
+    },
+    "256x256": {
+      "rim_curb_rgb": [
+        0.1573,
+        0.276,
+        0.2633
+      ],
+      "corner_rgb": [
+        0.1557,
+        0.2751,
+        0.2627
+      ],
+      "rim_vs_corner_rms": 0.00111
+    },
+    "128x128": {
+      "rim_curb_rgb": [
+        0.153,
+        0.2742,
+        0.2637
+      ],
+      "corner_rgb": [
+        0.1557,
+        0.2751,
+        0.2627
+      ],
+      "rim_vs_corner_rms": 0.0017
+    },
+    "64x64": {
+      "rim_curb_rgb": [
+        0.1348,
+        0.2596,
+        0.2541
+      ],
+      "corner_rgb": [
+        0.1558,
+        0.2751,
+        0.2627
+      ],
+      "rim_vs_corner_rms": 0.01588
+    },
+    "32x32": {
+      "rim_curb_rgb": [
+        0.1991,
+        0.2831,
+        0.2421
+      ],
+      "corner_rgb": [
+        0.1527,
+        0.274,
+        0.2639
+      ],
+      "rim_vs_corner_rms": 0.03006
+    }
+  },
+  "runtime_candidates_256_vs_512": {
+    "256": {
+      "base": {
+        "path": "docs/plans/park/spring-arcade/materials/m10/m10-compass-mosaic-base-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 23302,
+        "webp_quality": 85,
+        "psnr_db": 28.33,
+        "gpu_rgba_mip_kib": 341.3
+      },
+      "roughness": {
+        "path": "docs/plans/park/spring-arcade/materials/m10/m10-compass-mosaic-roughness-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 11260,
+        "webp_quality": 82,
+        "psnr_db": 38.49,
+        "gpu_rgba_mip_kib": 341.3
+      },
+      "total_disk_bytes": 34562,
+      "total_gpu_rgba_mip_kib": 682.6
+    },
+    "512": {
+      "base": {
+        "path": "docs/plans/park/spring-arcade/materials/m10/m10-compass-mosaic-base-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 72608,
+        "webp_quality": 85,
+        "psnr_db": 31.53,
+        "gpu_rgba_mip_kib": 1365.3
+      },
+      "roughness": {
+        "path": "docs/plans/park/spring-arcade/materials/m10/m10-compass-mosaic-roughness-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 31950,
+        "webp_quality": 82,
+        "psnr_db": 39.23,
+        "gpu_rgba_mip_kib": 1365.3
+      },
+      "total_disk_bytes": 104558,
+      "total_gpu_rgba_mip_kib": 2730.6
+    },
+    "recommended_imported": {
+      "base": "docs/plans/park/spring-arcade/materials/m10/m10-compass-mosaic-base-512.webp",
+      "roughness": "docs/plans/park/spring-arcade/materials/m10/m10-compass-mosaic-roughness-256.webp",
+      "disk_bytes": 83868,
+      "gpu_rgba_mip_kib": 1706.6,
+      "rationale": "512 base preserves crisp opal facets, gold filigree, and emerald tesserae during seated (~780px screen span) and standing (~194px) inspection where 256 visibly pixelates; pairing with 256 semantic roughness delivers authentic opal/brass/grout sheen separation while saving 1024 KiB VRAM over a 512 roughness map."
+    }
+  },
+  "proof_board": "art-source/materials/neon/m10/m10_kit_proof.jpg"
+}
