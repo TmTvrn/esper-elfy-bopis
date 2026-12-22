@@ -1,0 +1,565 @@
+{
+  "id": "M13",
+  "ticket": "#148",
+  "name": "Tide Way Glazed Utility Tile",
+  "branch": "neon/surface-pass-02",
+  "source_master": {
+    "path": "art-source/environment/nb3/06-09.jpg",
+    "dimensions": [
+      4096,
+      4096
+    ],
+    "generator": "Local Astra 4K study (turquoise glazed ceramic tunnel wall with navy/amber safety stripes and rounded tile ends)",
+    "modified": false
+  },
+  "recipe": {
+    "separation": "Source 4096x4096 sheet has 16 horizontal courses of 256 px on a 512x256 px running-bond grid. Extracted the 8 pure plain glazed turquoise courses free of stripes, bronze plaques, and bolted plates (four contiguous 2-course alternating bands: [3,4], [7,8], [11,12], [15,0]) into a 2048x2048 master (4 tiles wide x 8 courses tall, preserving native 2:1 tile proportions). Phase A courses use x=0..2048 (grout-to-grout); Phase B courses concatenate x=0..1792 + x=3840..4096 so every splice lands on a dark grout joint and x=2047->0 preserves the native wrap boundary. Course 2 (y=514..766, full width) was separated independently as an optional U-repeat / V-clamp safety stripe trim and is NOT applied where no real hazard exists.",
+    "delight": "Periodic wrap-aware macro low-pass leveling in linear light (radius=180 px, exponent=0.75, gain clamped [0.86, 1.16]) to eliminate macro gradient/vignetting across tiling boundaries while keeping authentic per-tile turquoise glaze variation and rounded tile bevels intact.",
+    "seam_healing": "Cosine-feathered periodic boundary equalization strictly inside the dark grout troughs (+-10 px across horizontal band joins y=0,512,1024,1536 and +-8 px across vertical grout joins x=0 and Phase B x=1792).",
+    "pbr_derivation": "32 px periodic-padded height from ceramic glaze chroma/luminance grout mask + local micro-undulation; 3x3 Scharr OpenGL +Y tangent normal (+R east/+U, +G north/+V, +B out/+Z) cropped after derivation and re-normalized after wrap-aware Lanczos downsampling; calibrated linear roughness (glazed ceramic crowns ~0.27 vs matte mortar grout ~0.89)."
+  },
+  "sampler_contract": {
+    "flipY": true,
+    "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G north / +V, +B out / +Z)",
+    "color_spaces": {
+      "base": "SRGBColorSpace",
+      "normal_gl": "NoColorSpace",
+      "roughness": "NoColorSpace",
+      "height": "NoColorSpace"
+    },
+    "anisotropy_recommended": 4,
+    "night_bounce_calibration": "emissive='#ffffff', customProgramCacheKey=() => 'diffuse-emissive-v1', totalEmissiveRadiance *= diffuseColor.rgb"
+  },
+  "surfaces": {
+    "plain_glazed_tile": {
+      "id": "M13-A",
+      "name": "Plain turquoise glazed ceramic utility tile field",
+      "scene_target": "tide-way.mjs (bohUnderway & roomUnder static service wall; zero porthole/sign/pipe overlap; zero false hazard stripes)",
+      "master_px": [
+        2048,
+        2048
+      ],
+      "runtime_px": {
+        "base": [
+          512,
+          512
+        ],
+        "roughness": [
+          256,
+          256
+        ],
+        "normal_gl": [
+          256,
+          256
+        ]
+      },
+      "tile_grid_per_repeat": [
+        4,
+        8
+      ],
+      "physical_repeat_m": [
+        1.52,
+        1.52
+      ],
+      "tile_physical_size_m": [
+        0.38,
+        0.19
+      ],
+      "wrap": [
+        "RepeatWrapping",
+        "RepeatWrapping"
+      ],
+      "stats": {
+        "mean_srgb": [
+          0.0853,
+          0.5483,
+          0.6414
+        ],
+        "mean_hex": "#168ca4",
+        "grout_area_pct": 4.77,
+        "roughness_mean": 0.2884,
+        "roughness_crown_p10_p50_p90": [
+          0.2529,
+          0.2695,
+          0.2757
+        ],
+        "roughness_grout_p10_p50_p90": [
+          0.6,
+          0.6207,
+          0.6644
+        ],
+        "normal_nz_min_mean": [
+          0.9696,
+          0.9992
+        ]
+      },
+      "seam_rms": {
+        "raw_2048": {
+          "lr_rms": 0.015776,
+          "tb_rms": 0.08241
+        },
+        "healed_master_2048": {
+          "lr_rms": 0.000152,
+          "tb_rms": 0.000515
+        },
+        "master_2048_normal": {
+          "lr_rms": 0.00303,
+          "tb_rms": 0.00937
+        },
+        "master_2048_roughness": {
+          "lr_rms": 0.00378,
+          "tb_rms": 0.045194
+        }
+      },
+      "candidate_comparison_256_vs_512": {
+        "512": {
+          "resolution": [
+            512,
+            512
+          ],
+          "tile_px_each": [
+            128,
+            64
+          ],
+          "grout_px_approx": 4.0,
+          "bytes": {
+            "base_webp": 20340,
+            "roughness_webp": 7874,
+            "normal_gl_png": 134122,
+            "normal_gl_webp": 6450,
+            "total_png_norm_bytes": 162336,
+            "total_all_webp_bytes": 34664
+          },
+          "gpu_vram_rgba8_mip_kib": {
+            "per_map_kib": 1365.3,
+            "three_maps_total_kib": 4095.9
+          },
+          "normal_webp_vs_png_rms": 0.00751,
+          "mip_chain": {
+            "512x512": {
+              "base_seam": {
+                "lr_rms": 0.019621,
+                "tb_rms": 0.047938
+              },
+              "normal_seam": {
+                "lr_rms": 0.017543,
+                "tb_rms": 0.041736
+              },
+              "roughness_seam": {
+                "lr_rms": 0.020301,
+                "tb_rms": 0.111885
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.3045,
+                "crown_p50_luma": 0.4837,
+                "crown_p90_luma": 0.5416,
+                "grout_contrast_delta": 0.1792
+              }
+            },
+            "256x256": {
+              "base_seam": {
+                "lr_rms": 0.027078,
+                "tb_rms": 0.047721
+              },
+              "normal_seam": {
+                "lr_rms": 0.037986,
+                "tb_rms": 0.062689
+              },
+              "roughness_seam": {
+                "lr_rms": 0.028958,
+                "tb_rms": 0.07649
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.2926,
+                "crown_p50_luma": 0.484,
+                "crown_p90_luma": 0.5409,
+                "grout_contrast_delta": 0.1914
+              }
+            },
+            "128x128": {
+              "base_seam": {
+                "lr_rms": 0.052184,
+                "tb_rms": 0.078874
+              },
+              "normal_seam": {
+                "lr_rms": 0.025264,
+                "tb_rms": 0.037866
+              },
+              "roughness_seam": {
+                "lr_rms": 0.019642,
+                "tb_rms": 0.074005
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.3166,
+                "crown_p50_luma": 0.4837,
+                "crown_p90_luma": 0.5397,
+                "grout_contrast_delta": 0.1671
+              }
+            },
+            "64x64": {
+              "base_seam": {
+                "lr_rms": 0.063363,
+                "tb_rms": 0.087281
+              },
+              "normal_seam": {
+                "lr_rms": 0.010156,
+                "tb_rms": 0.015207
+              },
+              "roughness_seam": {
+                "lr_rms": 0.010559,
+                "tb_rms": 0.055033
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.3435,
+                "crown_p50_luma": 0.4764,
+                "crown_p90_luma": 0.5382,
+                "grout_contrast_delta": 0.1329
+              }
+            },
+            "32x32": {
+              "base_seam": {
+                "lr_rms": 0.06204,
+                "tb_rms": 0.078402
+              },
+              "normal_seam": {
+                "lr_rms": 0.003248,
+                "tb_rms": 0.005097
+              },
+              "roughness_seam": {
+                "lr_rms": 0.004702,
+                "tb_rms": 0.028083
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.3685,
+                "crown_p50_luma": 0.4621,
+                "crown_p90_luma": 0.5266,
+                "grout_contrast_delta": 0.0936
+              }
+            }
+          }
+        },
+        "256": {
+          "resolution": [
+            256,
+            256
+          ],
+          "tile_px_each": [
+            64,
+            32
+          ],
+          "grout_px_approx": 2.0,
+          "bytes": {
+            "base_webp": 8768,
+            "roughness_webp": 3920,
+            "normal_gl_png": 33518,
+            "normal_gl_webp": 2242,
+            "total_png_norm_bytes": 46206,
+            "total_all_webp_bytes": 14930
+          },
+          "gpu_vram_rgba8_mip_kib": {
+            "per_map_kib": 341.3,
+            "three_maps_total_kib": 1023.9
+          },
+          "normal_webp_vs_png_rms": 0.00785,
+          "mip_chain": {
+            "256x256": {
+              "base_seam": {
+                "lr_rms": 0.040691,
+                "tb_rms": 0.060354
+              },
+              "normal_seam": {
+                "lr_rms": 0.037669,
+                "tb_rms": 0.062197
+              },
+              "roughness_seam": {
+                "lr_rms": 0.029806,
+                "tb_rms": 0.075627
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.2989,
+                "crown_p50_luma": 0.4832,
+                "crown_p90_luma": 0.54,
+                "grout_contrast_delta": 0.1843
+              }
+            },
+            "128x128": {
+              "base_seam": {
+                "lr_rms": 0.053658,
+                "tb_rms": 0.078092
+              },
+              "normal_seam": {
+                "lr_rms": 0.024097,
+                "tb_rms": 0.036134
+              },
+              "roughness_seam": {
+                "lr_rms": 0.020008,
+                "tb_rms": 0.073227
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.3194,
+                "crown_p50_luma": 0.4832,
+                "crown_p90_luma": 0.5387,
+                "grout_contrast_delta": 0.1638
+              }
+            },
+            "64x64": {
+              "base_seam": {
+                "lr_rms": 0.063173,
+                "tb_rms": 0.086461
+              },
+              "normal_seam": {
+                "lr_rms": 0.009993,
+                "tb_rms": 0.014317
+              },
+              "roughness_seam": {
+                "lr_rms": 0.009718,
+                "tb_rms": 0.05497
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.3436,
+                "crown_p50_luma": 0.4773,
+                "crown_p90_luma": 0.5376,
+                "grout_contrast_delta": 0.1337
+              }
+            },
+            "32x32": {
+              "base_seam": {
+                "lr_rms": 0.061278,
+                "tb_rms": 0.077845
+              },
+              "normal_seam": {
+                "lr_rms": 0.003148,
+                "tb_rms": 0.004666
+              },
+              "roughness_seam": {
+                "lr_rms": 0.004101,
+                "tb_rms": 0.028194
+              },
+              "grout_mip": {
+                "grout_p08_luma": 0.3685,
+                "crown_p50_luma": 0.4628,
+                "crown_p90_luma": 0.5266,
+                "grout_contrast_delta": 0.0943
+              }
+            }
+          }
+        }
+      },
+      "selected_runtime_summary": {
+        "strategy": "512 base WebP + 256 roughness WebP + 256 normal-gl PNG",
+        "rationale": "512x512 sRGB base preserves rounded tile ends and ~4 px crisp grout lines across close and oblique corridor angles, retaining stronger grout contrast through mip 128 than 256x256. Pairing with 256x256 lossless OpenGL normal PNG + 256x256 linear roughness WebP balances sharp ceramic glaze specular separation against compact inline HTML bytes and GPU VRAM.",
+        "total_runtime_bytes": 57778,
+        "total_gpu_vram_rgba8_mip_kib": 2047.9
+      },
+      "files": {
+        "masters": {
+          "base_2048": {
+            "path": "art-source/materials/neon/m13/m13_glazed_tile_base_2048.png",
+            "px": [
+              2048,
+              2048
+            ],
+            "bytes": 3508410
+          },
+          "height_2048": {
+            "path": "art-source/materials/neon/m13/m13_glazed_tile_height_2048.png",
+            "px": [
+              2048,
+              2048
+            ],
+            "bytes": 469652
+          },
+          "normal_gl_2048": {
+            "path": "art-source/materials/neon/m13/m13_glazed_tile_normal_gl_2048.png",
+            "px": [
+              2048,
+              2048
+            ],
+            "bytes": 1306048
+          },
+          "roughness_2048": {
+            "path": "art-source/materials/neon/m13/m13_glazed_tile_roughness_2048.png",
+            "px": [
+              2048,
+              2048
+            ],
+            "bytes": 681684
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m13/m13-glazed-tile-base-512.webp",
+            "px": [
+              512,
+              512
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 20340,
+            "gpu_rgba_mip_kib": 1365.3
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m13/m13-glazed-tile-roughness-256.webp",
+            "px": [
+              256,
+              256
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 3920,
+            "gpu_rgba_mip_kib": 341.3
+          },
+          "normal_gl_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m13/m13-glazed-tile-normal-gl-256.png",
+            "px": [
+              256,
+              256
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 33518,
+            "gpu_rgba_mip_kib": 341.3
+          }
+        }
+      },
+      "scene_integration": {
+        "file": "docs/plans/park/spring-arcade/tide-way.mjs",
+        "group": "shellB",
+        "mesh_name": "Tide Way \u00b7 glazed utility tile",
+        "wall_bounds_plan_m": {
+          "x": -8.146,
+          "z": [
+            18.0,
+            27.86
+          ],
+          "h_above_B": [
+            1.6,
+            3.12
+          ],
+          "y_world": [
+            -2.9,
+            -1.38
+          ]
+        },
+        "coursing": "8 exact vertical courses (8 x 0.19 m = 1.52 m, V=[0..1], zero clipped half-courses); ~25.95 running-bond tiles along z (9.86 m / 0.38 m, U=[0..6.4868])",
+        "normal_world": [
+          -1,
+          0,
+          0
+        ],
+        "tangent_u_world": [
+          0,
+          0,
+          1
+        ],
+        "bitangent_v_world": [
+          0,
+          1,
+          0
+        ],
+        "cameras_verified": [
+          "bohUnderway",
+          "roomUnder"
+        ],
+        "draw_call_delta": 1,
+        "triangle_delta": 4,
+        "portholes_covered": 0,
+        "false_hazards_applied": 0,
+        "overlap_with_pipes_bollards_signage": false
+      }
+    },
+    "stripe_trim_optional": {
+      "id": "M13-B",
+      "name": "Separated horizontal navy/amber safety stripe trim (kit-only optional)",
+      "scene_applied": false,
+      "reason_unapplied": "No real hazard zone on the Tide Way static service wall; kept strictly separated in kit to prevent false hazard markings.",
+      "master_px": [
+        2048,
+        256
+      ],
+      "runtime_px": [
+        512,
+        64
+      ],
+      "wrap": [
+        "RepeatWrapping",
+        "ClampToEdgeWrapping"
+      ],
+      "seam_rms": {
+        "master_2048x256_base": {
+          "lr_rms": 7.4e-05
+        },
+        "runtime_512x64_base": {
+          "lr_rms": 0.004032
+        },
+        "runtime_512x64_normal": {
+          "lr_rms": 0.001424
+        },
+        "runtime_512x64_roughness": {
+          "lr_rms": 0.006685
+        }
+      },
+      "files": {
+        "masters": {
+          "base_2048x256": {
+            "path": "art-source/materials/neon/m13/m13_stripe_trim_base_2048x256.png",
+            "px": [
+              2048,
+              256
+            ],
+            "bytes": 520159
+          },
+          "normal_gl_2048x256": {
+            "path": "art-source/materials/neon/m13/m13_stripe_trim_normal_gl_2048x256.png",
+            "px": [
+              2048,
+              256
+            ],
+            "bytes": 166974
+          },
+          "roughness_2048x256": {
+            "path": "art-source/materials/neon/m13/m13_stripe_trim_roughness_2048x256.png",
+            "px": [
+              2048,
+              256
+            ],
+            "bytes": 124059
+          }
+        },
+        "runtime": {
+          "base_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m13/m13-stripe-trim-base-512x64.webp",
+            "px": [
+              512,
+              64
+            ],
+            "color_space": "SRGBColorSpace",
+            "bytes": 5766,
+            "gpu_rgba_mip_kib": 170.7
+          },
+          "roughness_webp": {
+            "path": "docs/plans/park/spring-arcade/materials/m13/m13-stripe-trim-roughness-512x64.webp",
+            "px": [
+              512,
+              64
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 3990,
+            "gpu_rgba_mip_kib": 170.7
+          },
+          "normal_gl_png": {
+            "path": "docs/plans/park/spring-arcade/materials/m13/m13-stripe-trim-normal-gl-512x64.png",
+            "px": [
+              512,
+              64
+            ],
+            "color_space": "NoColorSpace",
+            "bytes": 20404,
+            "gpu_rgba_mip_kib": 170.7
+          }
+        }
+      }
+    }
+  },
+  "proof_sheet": {
+    "path": "art-source/materials/neon/m13/m13_kit_proof.jpg",
+    "bytes": 458960
+  }
+}

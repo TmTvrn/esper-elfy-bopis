@@ -6,6 +6,10 @@
 // expressive alien crew members in peopleB.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from './model.mjs'
+// M13 (#148) Tide Way glazed ceramic utility tile (plain field separated from safety stripes; zero false hazards).
+import m13TileBaseUrl from './materials/m13/m13-glazed-tile-base-512.webp?inline'
+import m13TileRoughUrl from './materials/m13/m13-glazed-tile-roughness-256.webp?inline'
+import m13TileNormUrl from './materials/m13/m13-glazed-tile-normal-gl-256.png?inline'
 
 export function tideWay(){
  const y0=ctx.D.levels.B
@@ -763,6 +767,57 @@ export function tideWay(){
    g.setAttribute('position',new T.Float32BufferAttribute(data.p,3))
    g.setAttribute('color',new T.Float32BufferAttribute(data.c,3))
    const o=new T.Mesh(g,glassMat);o.name=name;ctx.group(key).add(o)
+ }
+ // ============================================================================
+ // 11. M13 GLAZED UTILITY TILE — STATIC EAST SERVICE WALL (shellB, +1 draw call)
+ // ============================================================================
+ // Clads the static Tide Pumps east service wall (x=-8.146, z=18.00..27.86, h=1.60..3.12)
+ // directly visible from both roomUnder (hero center) and bohUnderway (left midground).
+ // Uses ONLY the separated plain turquoise glazed ceramic field (ZERO false hazard stripes).
+ // Sits 6 mm proud of underway.mjs's -8.14 wall body, cleanly behind the -8.16 cream reveal,
+ // -8.17 Tide sector stripe/frieze, -8.50 pilasters (z=21, 27), pipe rack (h>=3.38) & cable tray.
+ // Exact coursing: 1.52 m height = 8 full courses (0.19 m/course, 0.38 m/tile, 1:1 isotropic UV).
+ {
+   const wx=-8.146,z0=18.0,z1=27.86,h0=1.60,hm=2.36,h1=3.12,rep=1.52
+   const uSpan=(z1-z0)/rep
+   // Vertices in Three.js world space (X, y0+h, -z); +U runs north->south (+Z_three), +V runs up (+Y_three)
+   // so T x B = (0,0,1) x (0,1,0) = (-1,0,0) inward normal facing west into Tide Pumps & Tide Way.
+   const p=[],u=[],c=[],tc=new T.Color()
+   const v=(z,h,uu,vv,col)=>{
+     p.push(wx,y0+h,-z);u.push(uu,vv)
+     tc.set(col).toArray(c,c.length)
+   }
+   // Two stacked strips (4 tris total, +1 draw call) for gentle top frieze & bottom trim contact AO.
+   const bands=[[h0,hm,0,.5,'#dce6ee','#f6fafc'],[hm,h1,.5,1,'#f6fafc','#bcccd8']]
+   for(const [ha,hb,va,vb,ca,cb] of bands){
+     v(z1,ha,0,va,ca);v(z0,ha,uSpan,va,ca);v(z0,hb,uSpan,vb,cb)
+     v(z1,ha,0,va,ca);v(z0,hb,uSpan,vb,cb);v(z1,hb,0,vb,cb)
+   }
+   const tg=new T.BufferGeometry()
+   tg.setAttribute('position',new T.Float32BufferAttribute(p,3))
+   tg.setAttribute('uv',new T.Float32BufferAttribute(u,2))
+   tg.setAttribute('color',new T.Float32BufferAttribute(c,3))
+   tg.computeVertexNormals()
+   const tLoader=new T.TextureLoader()
+   const loadTile=(url,cs)=>{
+     const t=tLoader.load(url,()=>globalThis.study?.draw?.())
+     t.colorSpace=cs;t.wrapS=T.RepeatWrapping;t.wrapT=T.RepeatWrapping;t.anisotropy=4
+     return t
+   }
+   const tileMat=new T.MeshStandardMaterial({
+     color:'#dcdcdc',
+     map:loadTile(m13TileBaseUrl,T.SRGBColorSpace),
+     roughnessMap:loadTile(m13TileRoughUrl,T.NoColorSpace),
+     normalMap:loadTile(m13TileNormUrl,T.NoColorSpace),
+     normalScale:new T.Vector2(.55,.55),
+     emissive:'#ffffff',emissiveIntensity:.54,
+     roughness:1,metalness:.04,vertexColors:true,side:T.FrontSide
+   })
+   tileMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+   tileMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+   const tileMesh=new T.Mesh(tg,tileMat)
+   tileMesh.name='Tide Way · glazed utility tile'
+   ctx.group('shellB').add(tileMesh)
  }
  ctx.group('shellB')
 }
