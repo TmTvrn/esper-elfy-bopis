@@ -179,15 +179,18 @@
     "colorSpace_roughness_if_used": "NoColorSpace",
     "normal_or_bump_map": "FORBIDDEN (NO fake glass bump)",
     "recommended_threejs_material": {
-      "type": "MeshStandardMaterial",
-      "map": "docs/plans/park/spring-arcade/materials/m19/m19-fan-subdued-256.webp",
-      "roughness": 0.42,
+      "type": "MeshStandardMaterial (with 3-line vertex-colored emissiveMap hook) OR MeshBasicMaterial fallback",
+      "map": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-balanced-512.webp",
+      "luminous_alt_map": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-512.webp",
+      "budget_256_map": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-balanced-256.webp",
+      "vertexColors": true,
+      "roughness": 0.38,
       "metalness": 0.0,
-      "day_emissiveIntensity": 0.0,
-      "night_emissiveMap": "reuse same subdued albedo texture (0 extra VRAM)",
-      "night_emissive": "#d8c8e8",
-      "night_emissiveIntensity": 0.18,
-      "note": "If #143 keeps a single static material without Day/Night uniform swap, diffuse-only MeshStandardMaterial with roughness=0.42 works cleanly in Day and catches chandelier PointLight pools in Night."
+      "day_emissiveIntensity": 0.62,
+      "night_emissiveMap": "reuse same vertex-combo map (0 extra VRAM)",
+      "night_emissive": "#ffffff",
+      "night_emissiveIntensity": 0.38,
+      "note": "See art_direction_update.runtime_shader_recipes for exact 3-line onBeforeCompile hook (totalEmissiveRadiance *= vColor.rgb) and zero-shader MeshBasicMaterial drop-in."
     }
   },
   "delight_and_symmetry": {
@@ -648,6 +651,22 @@
           2048
         ],
         "bytes": 1228222
+      },
+      "vertex_combo_luminous_2048_png": {
+        "path": "art-source/materials/neon/m19/m19_fan_vertex_combo_2048.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 3316837
+      },
+      "vertex_combo_balanced_2048_png": {
+        "path": "art-source/materials/neon/m19/m19_fan_vertex_combo_balanced_2048.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 3445432
       }
     },
     "runtime": {
@@ -690,6 +709,46 @@
         "color_space": "NoColorSpace",
         "bytes": 11960,
         "gpu_vram_rgba8_mip_kib": 341.3
+      },
+      "vertex_combo_luminous_512_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 57022,
+        "gpu_vram_rgba8_mip_kib": 1365.3
+      },
+      "vertex_combo_luminous_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 23986,
+        "gpu_vram_rgba8_mip_kib": 341.3
+      },
+      "vertex_combo_balanced_512_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-balanced-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 54850,
+        "gpu_vram_rgba8_mip_kib": 1365.3
+      },
+      "vertex_combo_balanced_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-balanced-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 22650,
+        "gpu_vram_rgba8_mip_kib": 341.3
       }
     },
     "proof_boards": {
@@ -700,6 +759,10 @@
       "mockup_ab": {
         "path": "art-source/materials/neon/m19/m19_mockup_ab.jpg",
         "bytes": 785238
+      },
+      "combo_ab": {
+        "path": "art-source/materials/neon/m19/m19_combo_ab.jpg",
+        "bytes": 893083
       }
     }
   },
@@ -920,5 +983,499 @@
         "sign_to_ceiling_ratio": 3.2
       }
     }
+  },
+  "art_direction_update": {
+    "status": "RECOMMENDED_PRIMARY",
+    "directive": "Combo of the luminous opalescent vertex-colored faceted opal prism skylight (art-jewelry.mjs baseline) multiplied by the M19 adaptive mip-reinforced antique-bronze Art Deco leaded fan overlay (vertexColors: true + map).",
+    "recommended_shipping_recipe": {
+      "primary_balanced_512": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-balanced-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 54850,
+        "gpu_vram_rgba8_mip_kib": 1365.3,
+        "glass_transmission_srgb_mean": 0.783,
+        "role": "Recommended default \u2014 keeps luminous opalescent rainbow skylight + razor-crisp antique-bronze leading while holding 2.82x Day / 3.06x Night Tiara-to-Ceiling contrast."
+      },
+      "hero_luminous_512": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 57022,
+        "gpu_vram_rgba8_mip_kib": 1365.3,
+        "glass_transmission_srgb_mean": 0.906,
+        "role": "High-brilliance jewel-box crystal option (~92% glass transmission) with 2.21x Day / 2.44x Night Tiara-to-Ceiling contrast."
+      },
+      "budget_balanced_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-balanced-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 22650,
+        "gpu_vram_rgba8_mip_kib": 341.3,
+        "role": "Quarter-VRAM budget alternative (0.0081 RMS diff at standing distance; 0.0239 RMS on tight close-up bay zoom)."
+      },
+      "budget_luminous_256": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-vertex-combo-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 23986,
+        "gpu_vram_rgba8_mip_kib": 341.3,
+        "role": "Quarter-VRAM budget luminous alternative (0.0098 RMS diff at standing distance; 0.0313 RMS on tight close-up bay zoom)."
+      }
+    },
+    "runtime_shader_recipes": {
+      "option_a_pbr_vertex_emissive_recommended": {
+        "material": "MeshStandardMaterial",
+        "params": {
+          "map": "m19-fan-vertex-combo-balanced-512.webp (SRGBColorSpace, ClampToEdgeWrapping, anisotropy: 4)",
+          "vertexColors": true,
+          "roughness": 0.38,
+          "metalness": 0.0,
+          "side": "DoubleSide",
+          "emissive": "#ffffff",
+          "emissiveMap": "reuse same map (0 extra VRAM)",
+          "day_emissiveIntensity": {
+            "balanced": 0.62,
+            "luminous": 0.86
+          },
+          "night_emissiveIntensity": {
+            "balanced": 0.38,
+            "luminous": 0.55
+          }
+        },
+        "onBeforeCompile_hook": "Replace '#include <emissivemap_fragment>' with '#include <emissivemap_fragment>\\n#ifdef USE_COLOR\\n  totalEmissiveRadiance *= vColor.rgb;\\n#endif' so backlit skylight emissive carries the rainbow vertex colors while receiving real chandelier PointLight pools!",
+        "normal_or_bump_map": "NONE (NO fake glass bump)"
+      },
+      "option_b_zero_shader_meshbasic_fallback": {
+        "material": "MeshBasicMaterial (drop-in upgrade for existing art-jewelry.mjs line 1050)",
+        "params": {
+          "map": "m19-fan-vertex-combo-balanced-512.webp (or luminous 512)",
+          "vertexColors": true,
+          "side": "DoubleSide",
+          "day_color_scalar": {
+            "balanced": 0.92,
+            "luminous": 1.0
+          },
+          "night_color_scalar": {
+            "balanced": 0.52,
+            "luminous": 0.68
+          }
+        },
+        "note": "Zero custom shader hooks; drops directly onto art-jewelry.mjs vertex canopy once per-bay UVs [0,1]x[0,1] are added."
+      }
+    },
+    "combo_palette_stats": {
+      "luminous_overall_2048": {
+        "mean_srgb": [
+          0.6957,
+          0.6626,
+          0.6587
+        ],
+        "mean_hex": "#b1a9a8",
+        "luma_mean": 0.6694,
+        "luma_p10_p50_p90_p99": [
+          0.14,
+          0.8667,
+          0.9576,
+          0.975
+        ],
+        "sat_mean": 0.2117
+      },
+      "luminous_glass_2048": {
+        "mean_srgb": [
+          0.9131,
+          0.9026,
+          0.9207
+        ],
+        "mean_hex": "#e9e6eb",
+        "luma_mean": 0.9061,
+        "luma_p10_p50_p90_p99": [
+          0.825,
+          0.925,
+          0.96,
+          0.975
+        ],
+        "sat_mean": 0.0379
+      },
+      "balanced_overall_2048": {
+        "mean_srgb": [
+          0.6124,
+          0.578,
+          0.5763
+        ],
+        "mean_hex": "#9c9393",
+        "luma_mean": 0.5852,
+        "luma_p10_p50_p90_p99": [
+          0.14,
+          0.7396,
+          0.8393,
+          0.8614
+        ],
+        "sat_mean": 0.2211
+      },
+      "balanced_glass_2048": {
+        "mean_srgb": [
+          0.791,
+          0.7786,
+          0.8
+        ],
+        "mean_hex": "#cac7cc",
+        "luma_mean": 0.7828,
+        "luma_p10_p50_p90_p99": [
+          0.6903,
+          0.803,
+          0.845,
+          0.8646
+        ],
+        "sat_mean": 0.0516
+      },
+      "bronze_leading_2048": {
+        "mean_srgb": [
+          0.2278,
+          0.146,
+          0.0947
+        ],
+        "mean_hex": "#3a2518",
+        "luma_mean": 0.1597,
+        "luma_p10_p50_p90_p99": [
+          0.1078,
+          0.1684,
+          0.2244,
+          0.2244
+        ],
+        "sat_mean": 0.5861
+      }
+    },
+    "combo_mip_survival": {
+      "luminous_512": {
+        "512x512": {
+          "bronze_mean_luma": 0.1857,
+          "glass_mean_luma": 0.9147,
+          "delta_luma": 0.729,
+          "weber_contrast": 0.797,
+          "glass_to_bronze_ratio": 4.927
+        },
+        "256x256": {
+          "bronze_mean_luma": 0.2376,
+          "glass_mean_luma": 0.9154,
+          "delta_luma": 0.6778,
+          "weber_contrast": 0.7405,
+          "glass_to_bronze_ratio": 3.853
+        },
+        "128x128": {
+          "bronze_mean_luma": 0.3181,
+          "glass_mean_luma": 0.9154,
+          "delta_luma": 0.5973,
+          "weber_contrast": 0.6525,
+          "glass_to_bronze_ratio": 2.877
+        },
+        "64x64": {
+          "bronze_mean_luma": 0.5032,
+          "glass_mean_luma": 0.9114,
+          "delta_luma": 0.4082,
+          "weber_contrast": 0.4479,
+          "glass_to_bronze_ratio": 1.811
+        },
+        "32x32": {
+          "bronze_mean_luma": 0.6623,
+          "glass_mean_luma": 0.9058,
+          "delta_luma": 0.2435,
+          "weber_contrast": 0.2688,
+          "glass_to_bronze_ratio": 1.368
+        }
+      },
+      "luminous_256": {
+        "256x256": {
+          "bronze_mean_luma": 0.2003,
+          "glass_mean_luma": 0.9169,
+          "delta_luma": 0.7167,
+          "weber_contrast": 0.7816,
+          "glass_to_bronze_ratio": 4.579
+        },
+        "128x128": {
+          "bronze_mean_luma": 0.3104,
+          "glass_mean_luma": 0.9161,
+          "delta_luma": 0.6057,
+          "weber_contrast": 0.6612,
+          "glass_to_bronze_ratio": 2.952
+        },
+        "64x64": {
+          "bronze_mean_luma": 0.5005,
+          "glass_mean_luma": 0.9116,
+          "delta_luma": 0.4112,
+          "weber_contrast": 0.451,
+          "glass_to_bronze_ratio": 1.822
+        },
+        "32x32": {
+          "bronze_mean_luma": 0.6623,
+          "glass_mean_luma": 0.906,
+          "delta_luma": 0.2437,
+          "weber_contrast": 0.269,
+          "glass_to_bronze_ratio": 1.368
+        }
+      },
+      "balanced_512": {
+        "512x512": {
+          "bronze_mean_luma": 0.1787,
+          "glass_mean_luma": 0.7913,
+          "delta_luma": 0.6126,
+          "weber_contrast": 0.7742,
+          "glass_to_bronze_ratio": 4.428
+        },
+        "256x256": {
+          "bronze_mean_luma": 0.2208,
+          "glass_mean_luma": 0.792,
+          "delta_luma": 0.5713,
+          "weber_contrast": 0.7213,
+          "glass_to_bronze_ratio": 3.588
+        },
+        "128x128": {
+          "bronze_mean_luma": 0.2864,
+          "glass_mean_luma": 0.7923,
+          "delta_luma": 0.5059,
+          "weber_contrast": 0.6385,
+          "glass_to_bronze_ratio": 2.766
+        },
+        "64x64": {
+          "bronze_mean_luma": 0.4375,
+          "glass_mean_luma": 0.7888,
+          "delta_luma": 0.3513,
+          "weber_contrast": 0.4454,
+          "glass_to_bronze_ratio": 1.803
+        },
+        "32x32": {
+          "bronze_mean_luma": 0.5721,
+          "glass_mean_luma": 0.7848,
+          "delta_luma": 0.2127,
+          "weber_contrast": 0.271,
+          "glass_to_bronze_ratio": 1.372
+        }
+      },
+      "balanced_256": {
+        "256x256": {
+          "bronze_mean_luma": 0.1897,
+          "glass_mean_luma": 0.7933,
+          "delta_luma": 0.6036,
+          "weber_contrast": 0.7609,
+          "glass_to_bronze_ratio": 4.182
+        },
+        "128x128": {
+          "bronze_mean_luma": 0.2776,
+          "glass_mean_luma": 0.7929,
+          "delta_luma": 0.5153,
+          "weber_contrast": 0.6499,
+          "glass_to_bronze_ratio": 2.856
+        },
+        "64x64": {
+          "bronze_mean_luma": 0.4343,
+          "glass_mean_luma": 0.789,
+          "delta_luma": 0.3548,
+          "weber_contrast": 0.4496,
+          "glass_to_bronze_ratio": 1.817
+        },
+        "32x32": {
+          "bronze_mean_luma": 0.5716,
+          "glass_mean_luma": 0.785,
+          "delta_luma": 0.2134,
+          "weber_contrast": 0.2718,
+          "glass_to_bronze_ratio": 1.373
+        }
+      }
+    },
+    "combo_webgl_validation": {
+      "comparisons": {
+        "webgl_errors": 0,
+        "console_errors": [],
+        "telemetry_combo_bal_512": {
+          "glError": 0,
+          "calls": 128,
+          "triangles": 5934,
+          "textures": 6
+        },
+        "standing_lum_256_vs_512_rms": 0.00982,
+        "standing_bal_256_vs_512_rms": 0.00806,
+        "closeup_lum_256_vs_512_rms": 0.03131,
+        "closeup_bal_256_vs_512_rms": 0.02385
+      },
+      "frame_stats": {
+        "day_standing__vertex_only": {
+          "ceiling_mean_luma": 0.5003,
+          "ceiling_p90_luma": 0.7982,
+          "tiara_p95_luma": 0.8332,
+          "sign_p95_luma": 0.7029,
+          "tiara_to_ceiling_ratio": 1.67,
+          "sign_to_ceiling_ratio": 1.41
+        },
+        "day_standing__subdued_256": {
+          "ceiling_mean_luma": 0.1681,
+          "ceiling_p90_luma": 0.2721,
+          "tiara_p95_luma": 0.8332,
+          "sign_p95_luma": 0.7029,
+          "tiara_to_ceiling_ratio": 4.96,
+          "sign_to_ceiling_ratio": 4.18
+        },
+        "day_standing__combo_bal_512": {
+          "ceiling_mean_luma": 0.2959,
+          "ceiling_p90_luma": 0.542,
+          "tiara_p95_luma": 0.8332,
+          "sign_p95_luma": 0.7029,
+          "tiara_to_ceiling_ratio": 2.82,
+          "sign_to_ceiling_ratio": 2.38
+        },
+        "day_standing__combo_bal_256": {
+          "ceiling_mean_luma": 0.2952,
+          "ceiling_p90_luma": 0.5424,
+          "tiara_p95_luma": 0.8332,
+          "sign_p95_luma": 0.7029,
+          "tiara_to_ceiling_ratio": 2.82,
+          "sign_to_ceiling_ratio": 2.38
+        },
+        "day_standing__combo_lum_512": {
+          "ceiling_mean_luma": 0.3763,
+          "ceiling_p90_luma": 0.6998,
+          "tiara_p95_luma": 0.8332,
+          "sign_p95_luma": 0.7029,
+          "tiara_to_ceiling_ratio": 2.21,
+          "sign_to_ceiling_ratio": 1.87
+        },
+        "day_standing__combo_lum_256": {
+          "ceiling_mean_luma": 0.3757,
+          "ceiling_p90_luma": 0.7005,
+          "tiara_p95_luma": 0.8332,
+          "sign_p95_luma": 0.7029,
+          "tiara_to_ceiling_ratio": 2.22,
+          "sign_to_ceiling_ratio": 1.87
+        },
+        "night_standing__vertex_only": {
+          "ceiling_mean_luma": 0.5003,
+          "ceiling_p90_luma": 0.7992,
+          "tiara_p95_luma": 0.8436,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 1.69,
+          "sign_to_ceiling_ratio": 1.53
+        },
+        "night_standing__subdued_256": {
+          "ceiling_mean_luma": 0.224,
+          "ceiling_p90_luma": 0.4401,
+          "tiara_p95_luma": 0.8436,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 3.77,
+          "sign_to_ceiling_ratio": 3.42
+        },
+        "night_standing__combo_bal_512": {
+          "ceiling_mean_luma": 0.2759,
+          "ceiling_p90_luma": 0.5105,
+          "tiara_p95_luma": 0.8436,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 3.06,
+          "sign_to_ceiling_ratio": 2.77
+        },
+        "night_standing__combo_bal_256": {
+          "ceiling_mean_luma": 0.2753,
+          "ceiling_p90_luma": 0.5111,
+          "tiara_p95_luma": 0.8436,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 3.06,
+          "sign_to_ceiling_ratio": 2.78
+        },
+        "night_standing__combo_lum_512": {
+          "ceiling_mean_luma": 0.3452,
+          "ceiling_p90_luma": 0.6413,
+          "tiara_p95_luma": 0.8436,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 2.44,
+          "sign_to_ceiling_ratio": 2.22
+        },
+        "night_standing__combo_lum_256": {
+          "ceiling_mean_luma": 0.3446,
+          "ceiling_p90_luma": 0.6419,
+          "tiara_p95_luma": 0.8436,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 2.45,
+          "sign_to_ceiling_ratio": 2.22
+        },
+        "cart_upward_day__vertex_only": {
+          "ceiling_mean_luma": 0.5328,
+          "ceiling_p90_luma": 0.8217,
+          "tiara_p95_luma": 0.8036,
+          "sign_p95_luma": 0.6321,
+          "tiara_to_ceiling_ratio": 1.51,
+          "sign_to_ceiling_ratio": 1.19
+        },
+        "cart_upward_day__subdued_256": {
+          "ceiling_mean_luma": 0.1775,
+          "ceiling_p90_luma": 0.281,
+          "tiara_p95_luma": 0.8036,
+          "sign_p95_luma": 0.6321,
+          "tiara_to_ceiling_ratio": 4.53,
+          "sign_to_ceiling_ratio": 3.56
+        },
+        "cart_upward_day__combo_bal_512": {
+          "ceiling_mean_luma": 0.3233,
+          "ceiling_p90_luma": 0.5721,
+          "tiara_p95_luma": 0.8036,
+          "sign_p95_luma": 0.6321,
+          "tiara_to_ceiling_ratio": 2.49,
+          "sign_to_ceiling_ratio": 1.96
+        },
+        "cart_upward_day__combo_lum_512": {
+          "ceiling_mean_luma": 0.4125,
+          "ceiling_p90_luma": 0.7384,
+          "tiara_p95_luma": 0.8036,
+          "sign_p95_luma": 0.6321,
+          "tiara_to_ceiling_ratio": 1.95,
+          "sign_to_ceiling_ratio": 1.53
+        },
+        "cart_upward_night__combo_bal_512": {
+          "ceiling_mean_luma": 0.3022,
+          "ceiling_p90_luma": 0.5445,
+          "tiara_p95_luma": 0.7472,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 2.47,
+          "sign_to_ceiling_ratio": 2.53
+        },
+        "cart_upward_night__combo_lum_512": {
+          "ceiling_mean_luma": 0.3784,
+          "ceiling_p90_luma": 0.6781,
+          "tiara_p95_luma": 0.7472,
+          "sign_p95_luma": 0.7653,
+          "tiara_to_ceiling_ratio": 1.97,
+          "sign_to_ceiling_ratio": 2.02
+        },
+        "closeup_day__combo_lum_256": {
+          "ceiling_mean_luma": 0.4003,
+          "ceiling_p10_luma": 0.0822,
+          "ceiling_p90_luma": 0.7418,
+          "bronze_to_glass_p90_p10": 9.03
+        },
+        "closeup_day__combo_lum_512": {
+          "ceiling_mean_luma": 0.3972,
+          "ceiling_p10_luma": 0.0822,
+          "ceiling_p90_luma": 0.7446,
+          "bronze_to_glass_p90_p10": 9.06
+        },
+        "closeup_day__combo_bal_256": {
+          "ceiling_mean_luma": 0.315,
+          "ceiling_p10_luma": 0.0813,
+          "ceiling_p90_luma": 0.5766,
+          "bronze_to_glass_p90_p10": 7.09
+        },
+        "closeup_day__combo_bal_512": {
+          "ceiling_mean_luma": 0.313,
+          "ceiling_p10_luma": 0.0813,
+          "ceiling_p90_luma": 0.5786,
+          "bronze_to_glass_p90_p10": 7.11
+        }
+      }
+    },
+    "resolution_256_vs_512_verdict": "512 is recommended for the high-contrast glowing Vertex-Prism + Bronze Leading Combo (53.6-55.7 KiB disk, 1,365.3 KiB VRAM): close-up bay zoom shows noticeably sharper diagonal bronze cames and scalloped petals over the bright prism (closeup RMS 0.0239-0.0313 vs 0.0056 on the earlier dark subdued texture). 256 (22.1-23.4 KiB, 341.3 KiB VRAM) remains a strong budget fallback at standing distance (0.0081-0.0098 RMS)."
   }
 }
