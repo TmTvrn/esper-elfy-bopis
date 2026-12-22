@@ -225,7 +225,7 @@ function reedWayIn(y){
 
 export function pondCeiling(x,y,z,l,reed){
  if(reed)reedWayIn(y);else pondWayIn(y)
- const {put,box,D}=ctx,face=facets('details'+l)
+ const {put,box,beam,D}=ctx,face=facets('details'+l)
  const [X,Z,W,H]=D.rooms[(reed?'REED':'WC')+l].b
  const nx=Math.round(W),nz=Math.round(H),dx=(W-.38)/nx,dz=(H-.38)/nz
  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)
@@ -296,8 +296,8 @@ export function pondCeiling(x,y,z,l,reed){
      face(c,pool(i,r,hR),pool(i+1,r,hR),pool(i+1,r+wR,hR),pool(i,r+wR,hR))
  }
  // Warm sunlit glow reflections on the water directly above the boat & lotus lanterns.
- const bx=x-.28,bz=z+.06
- for(const [gx,gz,rx,rz,gc] of [[bx,bz,.72,.38,'#7cf2e2'],[x-1.62,z-.45,.42,.36,'#8cf3e6'],[x+1.62,z+.45,.42,.36,'#8cf3e6']]){
+ const bx=x-.68,bz=z+.75
+ for(const [gx,gz,rx,rz,gc] of [[bx,bz,1.02,.52,'#8ff8e8'],[x-1.95,z+1.55,.55,.46,'#b9fbee'],[x+.45,z+2.05,.55,.36,'#b9fbee']]){
    for(let j=0;j<10;j++){
      const t0=j*tau/10,t1=(j+1)*tau/10
      face(gc,[gx,y+3.786,gz],[gx+rx*cos(t0),y+3.786,gz+rz*sin(t0)],[gx+rx*cos(t1),y+3.786,gz+rz*sin(t1)])
@@ -321,27 +321,44 @@ export function pondCeiling(x,y,z,l,reed){
      }
    }
  }
- // Two tiered glowing lotus pendant lanterns with brass canopy rosettes & gold finials.
- for(const s of [-1,1]){
-   const u=x+s*1.62,v=z+.45*s
-   put('post',u,y+3.775,v,.16,.042,.16,'#d99535')
-   put('flute',u,y+3.625,v,.118,.265,.118,'#f2b850')
-   put('round',u,y+3.42,v,.215,.165,.215,'#fff5d8',0,0,0,true)
-   put('round',u,y+3.31,v,.046,.046,.046,'#ffd97a',0,0,0,true)
-   for(let j=0;j<8;j++){
-     const t=j*tau/8
-     put('stone',u+.20*cos(t),y+3.46,v+.20*sin(t),.132,.232,.146,j%2?'#f778a6':'#ffa3be',0,t,.98,true)
+ // Two big lotus-bell pendants on brass stems, hung low enough to read from the basins.
+ for(const [u,v,h] of [[x-1.95,z+1.55,3.47],[x+.45,z+2.2,3.34]]){
+   const top=y+h+.2
+   put('post',u,y+3.775,v,.17,.05,.17,'#d99535')
+   put('post',u,(y+3.78+top)/2,v,.028,y+3.78-top,.028,'#ffd06c')
+   put('flute',u,top+.02,v,.11,.13,.11,'#e3a23d')
+   put('round',u,top+.10,v,.075,.075,.075,'#ffd97a',0,0,0,true)
+   // two rings of pointed petals opening downward round a warm lamp
+   for(const [n,r0,r1,r2,y0,y1,y2,off,cols] of [
+     [9,.09,.34,.43,.00,-.13,-.34,0,['#ff6fa6','#f4558f']],
+     [9,.07,.27,.29,-.01,-.19,-.40,.5,['#ffb4cc','#ff94b8']]
+   ])for(let j=0;j<n;j++){
+     const at=(k,r,dy)=>{const t=(j+off+k)*tau/n;return [u+r*cos(t),top+dy,v+r*sin(t)]}
+     const a=at(-.34,r0,y0),b=at(.34,r0,y0),c=at(.6,r1,y1),d=at(-.6,r1,y1),tip=at(0,r2,y2)
+     face(cols[0],a,b,c);face(cols[0],a,c,d);face(cols[1],d,c,tip)
    }
-   for(let j=0;j<6;j++){
-     const t=j*tau/6+.26
-     put('stone',u+.13*cos(t),y+3.395,v+.13*sin(t),.095,.168,.105,j%2?'#ffc6d8':'#ffe2c8',0,t,.68,true)
-   }
+   put('round',u,top-.25,v,.19,.16,.19,'#fff3c8',0,0,0,true)
+   put('round',u,top-.42,v,.055,.055,.055,'#ffd97a',0,0,0,true)
  }
  // Floating sculpted petal-keel boat suspended by slim brass wires & anchor collars.
- boat(face,bx,y+3.166,bz,.887,l)
+ const br=1.0,hy=y+3.03
+ boat(face,bx,hy,bz,br,l)
+ // the golden drop pilot, large enough to read from the floor
+ put('flute',bx+.06,hy+.20,bz,.085,.22,.085,'#ffc23e',0,0,0,true)
+ put('round',bx+.06,hy+.36,bz,.095,.095,.095,'#ffd45c',0,0,0,true)
+ put('flute',bx+.06,hy+.47,bz,.032,.09,.032,'#ffd45c',0,0,0,true)
+ // curled stern: a tapering petal scroll that turns the outline into the Pond's boat at a glance
+ {let q=[bx-br*.96,hy+br*.66,bz]
+  for(let i=1;i<=16;i++){
+    const t=i/16,a=2.5-t*5.6,r=.36*(1-t*.72)
+    const n=[bx-br*.96-.18+r*cos(a),hy+br*.66+.13+r*sin(a)*.9,bz]
+    beam(q,n,.085*(1-t*.72),i%2?'#ff8ead':'#f7749c',true);q=n
+  }
+  put('round',q[0],q[1],q[2],.038,.038,.038,'#ffd97c',0,0,0,true)
+ }
  for(const s of [-1,1]){
-   put('post',bx+s*.56,y+3.57,bz,.009,.43,.009,gold)
-   put('round',bx+s*.56,y+3.78,bz,.022,.016,.022,'#ffd87d',0,0,0,true)
+   put('post',bx+s*.7,(hy+.34+y+3.79)/2,bz,.009,y+3.79-hy-.34,.009,gold)
+   put('round',bx+s*.7,y+3.78,bz,.022,.016,.022,'#ffd87d',0,0,0,true)
  }
  // Delicate cascading pearl-trail rising from the low accessible basin upward to the boat,
  // transitioning into a swirling aqua-and-pearl shimmer ribbon orbiting the floating hull.
@@ -361,14 +378,14 @@ export function pondCeiling(x,y,z,l,reed){
  // Swirling pearl-and-aqua shimmer ribbon curving around the boat beneath the pond surface.
  const swirlPt=(k,dr=0)=>{
    const t=k/18,ang=1.50+t*4.50,rad=1.02+.22*sin(t*Math.PI)+dr
-   return [bx+rad*1.28*cos(ang),y+3.745+.024*sin(t*Math.PI),bz+rad*.82*sin(ang)]
+   return [bx+rad*1.32*cos(ang),y+3.74+.02*sin(t*Math.PI),bz+rad*.86*sin(ang)]
  }
  for(let k=0;k<18;k++){
-   const a0=swirlPt(k,0),a1=swirlPt(k+1,0),b1=swirlPt(k+1,.055),b0=swirlPt(k,.055)
-   face(k%2?'#c5fff4':'#8cf6e6',a0,a1,b1,b0)
+   const a0=swirlPt(k,0),a1=swirlPt(k+1,0),b1=swirlPt(k+1,.13),b0=swirlPt(k,.13)
+   face(k%2?'#effffb':'#bafdf0',a0,a1,b1,b0)
    if(k%2===0){
-     const pr=.034-.0012*k
-     const [sx,sy,sz]=swirlPt(k,.026)
+     const pr=.058-.0019*k
+     const [sx,sy,sz]=swirlPt(k,.065)
      put('round',sx,sy-.012,sz,pr,pr,pr,k%4===0?'#fff7e2':'#d4fff6',0,0,0,true)
    }
  }
