@@ -1,0 +1,207 @@
+{
+  "id": "M12",
+  "issue": "#147",
+  "name": "Bright Bypass Ivory Wing Panels",
+  "target_scene": "docs/plans/park/spring-arcade/bright-bypass.mjs",
+  "camera": "roomBypass ([-29.2, 1.62, 52.64] -> [-30, 3.52, 60.8], fov 67)",
+  "source_master": {
+    "path": "art-source/environment/nb3/06-07.jpg",
+    "attribution": "Local Astra 4K study (blush ivory marble wainscot with sweeping gilded Art Deco wing corner ornaments)",
+    "native_dimensions_px": [
+      4096,
+      4096
+    ],
+    "crop_rect_px": [
+      48,
+      48,
+      4048,
+      4048
+    ],
+    "crop_rationale": "Outer gold frame line sits symmetrically at 81 px from all 4 edges; cropping 48 px leaves an exact 33 px (0.825%) blush-ivory guard margin (4 px at 512, 2 px at 256) so ClampToEdgeWrapping never clips or smears the outer gold border."
+  },
+  "processing": {
+    "delighting": "Gentle ultra-low-frequency luminance normalization (reflect-padded Gaussian sigma=288 @ 2048, 50% strength) preserving organic blush-peach marble veining and gilded corner contrast.",
+    "albedo_calibration": "Linear 0.88x soft calibration to prevent Day directional+hemisphere red-channel clipping while keeping warm luminous blush ivory.",
+    "downsampling": "Linear-space Lanczos pyramid from 4000x4000 crop to 512x512 and 256x256 WebP (quality 86, method 6).",
+    "map_pruning": "Albedo-only + subtle per-vertex architectural AO shading. Normal and roughness maps intentionally omitted: at 7.3 m corridor viewing distance on a flat satin-marble wall, extra maps are unearned, risk high-frequency gold filigree specular shimmer, and would add +2730.6 KiB GPU VRAM."
+  },
+  "uv_contract": {
+    "mode": "Fitted panel [0, 1] x [0, 1] per static architectural bay",
+    "wrapping": {
+      "wrapS": "ClampToEdgeWrapping",
+      "wrapT": "ClampToEdgeWrapping"
+    },
+    "flipY": true,
+    "anisotropy": 4,
+    "color_space": "SRGBColorSpace",
+    "outward_normal_world": [
+      0,
+      0,
+      1
+    ],
+    "side": "FrontSide (CCW world-space winding, unit positive scale \u2014 no scale.z=-1 inversion)"
+  },
+  "material_params": {
+    "type": "MeshStandardMaterial",
+    "color": "#ebe6e0",
+    "vertexColors": true,
+    "roughness": 0.46,
+    "metalness": 0.06,
+    "emissive": "#ffeedc",
+    "emissiveIntensity": 0.54,
+    "customProgramCacheKey": "diffuse-emissive-v1",
+    "night_bounce_hook": "totalEmissiveRadiance *= diffuseColor.rgb;"
+  },
+  "scene_placement": {
+    "group": "shellG (100% static, strictly off doorsG)",
+    "mesh_name": "Bright Bypass \u00b7 ivory wing wainscot panels",
+    "draw_call_delta": 1,
+    "triangle_delta": 18,
+    "bays": {
+      "undercroft_dado": {
+        "count": 6,
+        "plan_x_range_m": [
+          -27.98,
+          -20.06
+        ],
+        "local_x_range_m": [
+          2.02,
+          9.94
+        ],
+        "y_range_m": [
+          0.155,
+          1.13
+        ],
+        "plan_z_m": 59.905,
+        "panel_dimensions_m": [
+          1.3,
+          0.975
+        ],
+        "aspect_ratio": 1.333
+      },
+      "colonnade_surround": {
+        "count": 3,
+        "centers_local_x_m": [
+          3.576,
+          6.056,
+          8.536
+        ],
+        "y_range_m": [
+          1.762,
+          5.037
+        ],
+        "plan_z_m": 59.94,
+        "panel_dimensions_m": [
+          2.472,
+          3.275
+        ],
+        "aspect_ratio": 0.755,
+        "clearance_note": "Sits 4 mm in front of surround backing box (z=59.944) and 10-30 mm behind sconce halos (z=59.93), arched sky murals (z=59.91), pilasters, cornice, and BRIGHT BYPASS blade."
+      }
+    },
+    "safety_invariants": {
+      "moving_doors_doorsG": "UNTOUCHED (zero geometry or material changes to Admission curtain)",
+      "illuminated_family_route": "PRESERVED (floor chevrons, brass guidance ribbons, arched cloud regatta murals, sconces, lanterns, and BRIGHT BYPASS blade untouched)",
+      "grin_sightlines_grinTest": "PRESERVED (Reveal flat foil print at z=61.737 and Grin curtain untouched; 0/480 & 0/200 sightline screening preserved in both door states)"
+    }
+  },
+  "metrics": {
+    "decoded_512_mean_srgb": [
+      0.8516,
+      0.749,
+      0.6245
+    ],
+    "decoded_512_edge_inset": {
+      "top": {
+        "first_gold_px": 4,
+        "edge_luma": 0.8439
+      },
+      "bot": {
+        "first_gold_px": 4,
+        "edge_luma": 0.8378
+      },
+      "left": {
+        "first_gold_px": 4,
+        "edge_luma": 0.8279
+      },
+      "right": {
+        "first_gold_px": 4,
+        "edge_luma": 0.8342
+      }
+    },
+    "decoded_256_edge_inset": {
+      "top": {
+        "first_gold_px": 2,
+        "edge_luma": 0.85
+      },
+      "bot": {
+        "first_gold_px": 2,
+        "edge_luma": 0.8406
+      },
+      "left": {
+        "first_gold_px": 2,
+        "edge_luma": 0.8327
+      },
+      "right": {
+        "first_gold_px": 2,
+        "edge_luma": 0.8354
+      }
+    },
+    "decoded_512_symmetry_mad": {
+      "lr": 0.0274,
+      "tb": 0.0325
+    },
+    "fidelity_512_vs_upscaled_256_rms": {
+      "corner_wing": 0.07,
+      "full_panel": 0.0562
+    },
+    "simulated_lit_response_viewer_rig": {
+      "day_mean_srgb": [
+        0.8475,
+        0.6689,
+        0.5155
+      ],
+      "day_p98_srgb": [
+        0.9433,
+        0.7708,
+        0.6462
+      ],
+      "night_mean_srgb": [
+        0.6114,
+        0.5074,
+        0.3817
+      ],
+      "night_p98_srgb": [
+        0.6822,
+        0.5865,
+        0.4818
+      ]
+    }
+  },
+  "files": {
+    "runtime_selected_512": {
+      "path": "docs/plans/park/spring-arcade/materials/m12/m12-ivory-wing-base-512.webp",
+      "dimensions_px": [
+        512,
+        512
+      ],
+      "bytes": 41626,
+      "gpu_rgba8_mip_kib": 1365.3,
+      "color_space": "SRGBColorSpace"
+    },
+    "runtime_alt_256": {
+      "path": "docs/plans/park/spring-arcade/materials/m12/m12-ivory-wing-base-256.webp",
+      "dimensions_px": [
+        256,
+        256
+      ],
+      "bytes": 13306,
+      "gpu_rgba8_mip_kib": 341.3,
+      "color_space": "SRGBColorSpace"
+    },
+    "proof_sheet": {
+      "path": "art-source/materials/neon/m12/m12_kit_proof.jpg",
+      "bytes": 528953
+    }
+  }
+}
