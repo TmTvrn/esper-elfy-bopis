@@ -1,0 +1,217 @@
+// Fitted surfaces from Local Astra's NB3 worlds. Coordinates are metres in plan.
+// Each fabric or mineral is one opaque batch. Keep the stock and signs independent.
+import * as T from 'three'
+import {ctx,cos,sin,V,tau} from './model.mjs'
+import checks from './materials/worlds/02-06-256.webp?inline'
+import clinker from './materials/worlds/02-09-256.webp?inline'
+import paisley from './materials/worlds/03-05-256.webp?inline'
+import chevrons from './materials/worlds/03-07-256.webp?inline'
+
+const surfaces=[]
+// Short square brass strips use the existing instanced boxes. A round post
+// for every fold would spend four times the triangles at this distance.
+const up=new T.Vector3(0,1,0)
+function beam(a,b,r,color){
+ const axis=V(...b).sub(V(...a)),length=axis.length()
+ const rot=new T.Quaternion().setFromUnitVectors(up,axis.normalize())
+ ctx.put('box',...a.map((x,i)=>(x+b[i])*.5),r*2,length,r*2,color,rot)
+}
+const brass='#ec9d36',cream='#fff3a6',plum='#471635',cyan='#66efff',blue='#273590'
+function skin(name,src,repeatU=false){
+ const pos=[],uv=[],rgb=[],idx=[]
+ // Use the same vertex-lit look as the adjacent enamel. RGB gains are linear.
+ function quad(points,u0,v0,u1,v1,gains){
+   const i=pos.length/3
+   for(let j=0;j<4;j++){
+     const [x,y,z]=points[j],g=gains[j]
+     pos.push(x,y,-z)
+     rgb.push(g,g,g)
+   }
+   uv.push(u0,v0,u1,v0,u1,v1,u0,v1)
+   idx.push(i,i+1,i+2,i,i+2,i+3)
+ }
+ function finish(group){
+   const geo=new T.BufferGeometry()
+   for(const [attr,data,size] of [['position',pos,3],['color',rgb,3],['uv',uv,2]])
+     geo.setAttribute(attr,new T.Float32BufferAttribute(data,size))
+   geo.setIndex(idx)
+   const map=new T.TextureLoader().load(src,()=>globalThis.study?.draw())
+   map.colorSpace=T.SRGBColorSpace
+   map.wrapS=repeatU?T.RepeatWrapping:T.ClampToEdgeWrapping
+   map.anisotropy=2
+   const mat=new T.MeshBasicMaterial({map,vertexColors:true,side:T.DoubleSide})
+   const mesh=new T.Mesh(geo,mat)
+   mesh.name=name
+   ctx.groups[group].add(mesh)
+   surfaces.push(mat)
+ }
+ return {quad,finish}
+}
+
+// The generated checker has irregular outer half tiles. Frame each square
+// with a metal mullion and sample a single continuous window within it.
+function pantry(){
+ const {box,put}=ctx
+ ctx.group('details1')
+ const tile=skin('Pantry Row · blossom tile and market hood',checks)
+ const floor=6.08
+ for(const x of [-17.959,-25.441]){
+   const side=x>-20?1:-1
+   for(const [h,b] of [[.345,.808],[.889,1.381],[1.46,1.743]]){
+     const pt=(z,y)=>[x,floor+y,16.25+z]
+     tile.quad([pt(-.243,h),pt(.243,h),pt(.243,b),pt(-.243,b)],.11,.12,.89,.12+(b-h)*1.5,[.48,.78,1,.7])
+     for(const z of [-.25,.25])box(x,floor+(b+h)/2,16.25+z,.017,b-h,.018,brass)
+     for(const y of [b,h])box(x+side*.005,floor+y,16.25,.014,.012,.51,cream)
+   }
+ }
+ // The cookie and drinks cabinets sit side by side. A folded awning
+ // springs from the existing header posts, high enough for both aisles.
+ const x0=-26, pitch=8.3/9
+ const p=(i,t)=>[x0+pitch*i,9.08+.54*cos(t*1.32),15.85+.99*sin(t*1.32)]
+ for(let i=0;i<9;i++){
+   for(let j=0;j<6;j++){
+     const a=j/6,b=(j+1)/6
+     tile.quad([p(i,a),p(i+1,a),p(i+1,b),p(i,b)],.07,.08+.82*a,.93,.08+.82*b,[.77,.96,.9-.46*b,.66-.3*b])
+   }
+   for(let j=0;j<8;j++){
+     const hem=(t,k)=>[x0+pitch*(i+t),p(i,1)[1]-k*(.095+.135*sin(t*Math.PI)),p(i,1)[2]+k*.035]
+     const a=j/8,b=(j+1)/8
+     tile.quad([hem(a,1),hem(b,1),hem(b,0),hem(a,0)],.07+.86*a,.1,.07+.86*b,.31,[.74,.78,1,1])
+     beam(hem(a,1),hem(b,1),.012,brass)
+   }
+   put('stone',...p(i+.5,1),.055,.064,.055,cream,0,0,0,true)
+ }
+ for(let i=0;i<=9;i++)for(let j=0;j<6;j++)beam(p(i,j/6),p(i,(j+1)/6),.018,brass)
+ for(const x of [x0,-22.3,-17.7]){
+   beam([x,9.08,15.85],[x,9.62,15.85],.026,plum)
+   beam([x,9.08,15.85],[x,p(0,1)[1],p(0,1)[2]],.019,brass)
+ }
+ tile.finish('details1')
+}
+
+function scent(){
+ const {put}=ctx
+ ctx.group('blends2')
+ const velvet=skin('Bohemian Blends · paisley theatre fans',paisley)
+ // Bracket the lettering at x=33 +/- 2.05 and keep the testers visible.
+ for(const s of [-1,1]){
+   const anchor=[33+s*2.06,15.86,28.855]
+   const petal=(i,t)=>{
+     const a=-.12+i*1.85
+     return [anchor[0]+s*t*1.16*sin(a),anchor[1]+t*(1.31+.09*sin(i*12))*cos(a),anchor[2]-.094*t*(1+cos(12*i*Math.PI))]
+   }
+   for(let j=0;j<24;j++){
+     const a=j/24,b=(j+1)/24
+     const g=k=>1.03+.61*cos(12*k*Math.PI)
+     velvet.quad([petal(a,.08),petal(b,.08),petal(b,1),petal(a,1)],a,.04,b,.94,[.36,.36,g(b),g(a)])
+     beam(petal(a,1),petal(b,1),.021,brass)
+     if(j%4===0)beam(anchor,petal(a,1),.016,brass)
+   }
+   beam(anchor,petal(1,1),.02,brass)
+   put('stone',...anchor,.175,.17,.12,brass)
+   put('stone',anchor[0],anchor[1],anchor[2]-.086,.115,.123,.08,'#ea4277',0,0,0,true)
+   // Twin hanging tails, angled away from the perfume counter sightlines.
+   for(let j=0;j<2;j++){
+     const edge=(u,t)=>[anchor[0]+s*(u*(.075+.115*t)+t*(.23+j*.48)),anchor[1]-(1.02-j*.23)*t+.095*Math.abs(u)*t,28.83-.15*sin(Math.PI*t)-.043*u]
+     for(const k of [-1,1]){
+       for(let m=0;m<6;m++){
+         const a=m/6,b=(m+1)/6
+         velvet.quad([edge(0,a),edge(k,a),edge(k,b),edge(0,b)],.5,a,.5+k*.23,b,[1.1,.5,.48,1])
+         beam(edge(k,a),edge(k,b),.009,brass)
+       }
+       beam(edge(k,1),edge(0,1),.016,brass)
+     }
+   }
+ }
+ velvet.finish('blends2')
+}
+
+function relay(){
+ const {box,put}=ctx
+ ctx.group('toys40')
+ const race=skin('Relay Works · slotted track and hoist cheeks',chevrons,true)
+ // Wrapped hoist cheeks on the two sides of the visor. Keep all four
+ // suspension bearings in front of the pattern and the display face clear.
+ for(const s of [-1,1]){
+   const station=(d,y)=>[-12+s*d,y,74.727]
+   for(const [u,v] of [[1,2.15],[2.46,3.25],[3.55,4.8]]){
+     race.quad([station(u,5.07),station(v,5.07),station(v,5.24),station(u,5.24)],0,.31,(v-u)/.86,.51,[.62,.78,1,1])
+     for(const h of [5.055,5.25])beam(station(u,h),station(v,h),.014,cyan)
+   }
+   // A pair of suspended magnetic pickup heads flank the suspended rover.
+   // Their short coils hang from the existing bridge, above the display.
+   const hub=-12+s*3.42, z=74.8
+   box(hub,4.96,z,.54,.13,.5,blue)
+   const p=t=>[hub+.172*cos(t*3*tau),4.94-t*.72,z+.172*sin(t*3*tau)]
+   for(let j=0;j<30;j++)beam(p(j/30),p((j+1)/30),.034,j%10<5?brass:cream)
+   box(hub,4.58,z,.105,.74,.11,blue)
+   for(const [y,r,h,c] of [[4.27,.19,.18,blue],[4.16,.28,.16,'#ed445f'],[4.06,.24,.066,cyan]])
+     put('post',hub,y,z,r,h,r,c,0,0,0,c===cyan)
+   for(const k of [-1,1]){
+     const elbow=[hub+k*.364,3.92,z]
+     beam([hub+k*.17,4.16,z],elbow,.065,blue)
+     beam(elbow,[hub+k*.253,3.71,z],.054,brass)
+     put('stone',...elbow,.095,.095,.105,cream)
+   }
+   // Deep folded corner caps on the stock island, with a faceted beacon
+   // over each end. The open centre still gives a view of the model kits.
+   const x=-12+s*2.99
+   const cheek=(u,y)=>[x+s*(.025+.115*sin(Math.PI*u)),y,75.59+.82*u]
+   for(const [a,b] of [[.23,1.15],[1.28,1.58]]){
+     for(let j=0;j<6;j++){
+       const u=j/6,v=(j+1)/6
+       race.quad([cheek(u,a),cheek(v,a),cheek(v,b),cheek(u,b)],u,.04,v,.04+(b-a),[.57,.86,.92,.75])
+       for(const h of [a,b])beam(cheek(u,h),cheek(v,h),.018,blue)
+     }
+   }
+   for(const h of [.23,1.15,1.58])put('stone',x+s*.14,h,76,.042,.052,.054,cyan,0,0,0,true)
+   const end=x-s*.105
+   box(end,1.786,75.99,.236,.16,.734,blue)
+   for(let j=0;j<3;j++)put('box',end,1.91,75.75+.232*j,.169,.114,.175,j===1?cream:cyan,0,0,0,true)
+ }
+ // Inset stripes inside the two controller uprights with recessed bolts.
+ for(const s of [-1,1]){
+   const x=-14+s*1.881
+   const pt=(d,y)=>[x+s*.109,y,72.143+d]
+   race.quad([pt(-.15,1.06),pt(.15,1.06),pt(.15,1.8),pt(-.15,1.8)],.2,.04,.56,.93,[.7,.94,1,.8])
+   for(const y of [1.06,1.8]){
+     beam(pt(-.158,y),pt(.158,y),.02,blue)
+     for(const k of [-1,1])put('stone',...pt(k*.13,y),.031,.029,.029,cream)
+   }
+ }
+ // Wide racing stripe between the light bars on the lower kickplate.
+ const z=75.536
+ race.quad([[-14.9,.118,z],[-9.1,.118,z],[-9.1,.21,z],[-14.9,.21,z]],0,.55,5,.63,[.44,.49,.82,.7])
+ race.finish('toys40')
+}
+
+// Called from Ember Peak's mesh builder so the clinker replaces the original
+// faces exactly. Unwrap each column by angle, with the wrap in a lava seam.
+export function basaltSkin(){
+ const mat=skin('Ember Peak · clinker shoulders',clinker,true)
+ return {
+   course(points,k,count,gain){
+     const u=(k+.18)/count*7
+     const v=p=>p[1]/3.5+.04
+     const toWorld=([x,y,z])=>[x,y+12.08,z]
+     mat.quad(points.map(toWorld),u,v(points[0]),u+7*.59/count,v(points[2]),[gain*.62,gain*.86,gain*1.24,gain])
+   },
+   column(bottom,mid,top,seed){
+     for(let i=0;i<6;i++){
+       const j=(i+1)%6,u=i/6+seed*.23,k=.84+.43*sin(tau*(i+.4)/6)
+       mat.quad([bottom[i],bottom[j],mid[j],mid[i]],u,.01,u+1/6,.63,[.31,.44,k,k])
+       mat.quad([mid[i],mid[j],top[j],top[i]],u,.63,u+1/6,.82,[k,k,k*1.7,k*1.35])
+     }
+   },
+   finish(){mat.finish('volcano2')}
+ }
+}
+
+export function worldSurfaces(){
+ pantry()
+ scent()
+ relay()
+}
+export function surfaceLighting(night){
+ for(const mat of surfaces)mat.color.set(night?'#afa7c9':'#ffffff')
+}

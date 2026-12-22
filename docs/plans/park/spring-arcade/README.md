@@ -2,6 +2,8 @@
 
 **P0 · [Environment art and day/night lighting](../environment-art.md)** — Read alongside the park brief before the next scene pass.
 
+[Environment pass 03 · Local Astra textures in twelve scenes](../../../../coordination/art-room/environment-pass-03/README.md)
+
 [Environment pass 02 · nine scenes, matching cameras and night views](../../../../coordination/art-room/environment-pass-02/README.md)
 
 [Start with the 14-page review](Review.pdf) · [Download the standalone 3D study](Sixth-Berth.html) · [Walk the scenes and inspect the tests](colour-review.md) · [Six drawings in one PDF](Sixth-Berth.pdf) · [Stock ledger](placement-schedule.tsv) · [Service tests](service.md) · [Two show sections](benchmarks.md) · [Colour values](palette.tsv)

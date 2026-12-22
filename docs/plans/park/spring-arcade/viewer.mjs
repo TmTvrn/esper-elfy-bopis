@@ -1,3 +1,4 @@
+import {worldSurfaces,surfaceLighting} from './world-surfaces.mjs'
 import {scenicTrim,trimLighting} from './scenic-trim.mjs'
 import {sniffle} from './sniffle.mjs'
 import {brightBypass} from './bright-bypass.mjs'
@@ -35,7 +36,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
 fit();boh();backstage();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
-signs();seedCourt();brightBypass();tideWay();scenicTrim();nightRig();ctx.finish()
+signs();seedCourt();brightBypass();tideWay();scenicTrim();worldSurfaces();nightRig();ctx.finish()
 const views={
  'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
  'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
@@ -249,6 +250,7 @@ const draw=()=>{cam.updateMatrixWorld();visible(cam,paint,canvas.height);dirty=f
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){
  trimLighting(night)
+ surfaceLighting(night)
  skyPaint.color.set(night?'#233450':'#ffffff')
  world.background=new T.Color(night?'#0a1424':'#aacfe3')
  world.fog=new T.Fog(night?'#0c1828':'#aed7e8',night?60:142,night?260:354)
