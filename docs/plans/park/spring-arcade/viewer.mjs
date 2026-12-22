@@ -41,6 +41,7 @@ import {tuner} from './park/tune.mjs'
 import {finishWater} from './park/water.mjs'
 import {finale,finaleOn} from './park/finale.mjs'
 import {turn,turnOn} from './park/turn.mjs'
+import {march,marchOn} from './park/march.mjs'
 import {worn} from './park/worn.mjs'
 import {HOURS,isNight,dayAt,setSky,paintSky,skyTime,hang} from './park/sky.mjs'
 import {buildPower,setPower,tickPower,powerAt,regionAt,powerKeys,power} from './park/power.mjs'
@@ -128,7 +129,7 @@ const views={
  'Canyon':['Skiff overlook','1',[13.2,7.65,77.2],[28,1.5,64],66,'Look down onto the skiff floor.'],
  'roomFossil':['Fossil Dig','0',[-9,1.68,58.2],[-11,3.22,64],71,'See the neck under the Loop soffit.'],
  'roomFruit':['High Orchard','2',[28.65,13.68,35.7],[29.5,17.46,42.4],78,'Four boughs reach for the skylight.'],
- 'roomBypass':['Bright bypass','0',[-29.2,1.62,52.64],[-30,3.52,60.8],67,'Open Grin to check the view from the family route.'],
+ 'roomBypass':['Family route','0',[-29.2,1.62,52.64],[-30,3.52,60.8],67,'Open Grin to check the view from the family route.'],
  'roomVault':['Figure Vault','1',[9,7.65,48.35],[10,9.1,54],73,'Seven lunettes mark the collector editions.'],
  'roomGrin':['Behind the curtain','G',[-38,3.13,80.1],[-30,3.4,79.2],67,'West crossover behind the stage.'],
  'roomGoo':['Return to the pipe','0',[-33,1.68,36],[-34,3.25,24],73,'Reverse view along the dry grating.'],
@@ -486,7 +487,7 @@ const stepClock=t=>{t=Math.max(0,t);const dt=Math.max(0,t-clock);clock=t;skyTime
 function tick(t){
  listen(t)
  if(tickPower(Math.min(.1,(t-prev)/1000)))dirty=true
- if(motion){stepClock(clock+Math.min(.1,(t-prev)/1000));dirty=true}
+ if(motion){stepClock(clock+Math.max(0,Math.min(.1,(t-prev)/1000))) /* a first frame can be stamped before prev */;dirty=true}
  const speed=Math.min(.08,(t-prev)/1000)*(key.ShiftLeft?9:3)
  prev=t
  let f=(+!!key.KeyW)-(+!!key.KeyS),r=(+!!key.KeyD)-(+!!key.KeyA),h=(+!!key.KeyE)-(+!!key.KeyQ)
@@ -591,7 +592,7 @@ function setHour(h){
  if(turn)return lighting()
  day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
 }
-window.study={reset(){visible.reset();dirty=true},get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={reset(){visible.reset();dirty=true},get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,march,marchOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
 // The page round the park: opening card, map, places.
 const shoreline={lake:LAKE,walk:WALK,pier:PIER,lookout:LOOKOUT,beach:[48.8,-28.4,14.5,8.2]}
 page({ctx,cam,views,levels,choose,state:()=>({deck,cut}),shore:shoreline})

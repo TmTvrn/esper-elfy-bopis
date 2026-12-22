@@ -6,7 +6,7 @@ from plankit import *
 W_=box(-40,0,13,41).union(box(-40,41,-14,52.5))
 
 def lay():
-    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve()
+    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding()
 
 def floors():
     area0=guest('0');area=area0.intersection(W_)
@@ -164,7 +164,7 @@ def little():
     P('bench','pipe',-14.9,34.2,WEST)
     P('planter','pipe',-19.2,17.3,0)
     P('tree','pipe',-22.4,35.9);P('perch','pipe',-24.4,35.6);P('perch','pipe',-23.6,37.0);P('perch','pipe',-21.2,36.9)
-    P('clock','pipe',-19.9,38.2) ;P('bin1','pipe',-29.2,16.9,0)
+    P('clock','pipe',-23,39.3) ;P('bin1','pipe',-29.2,16.9,0)
     # Lagoon and baths
     P('bin','tide',-14.7,41.35,SOUTH);P('bench','tide',-18.2,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('lamp','tide',-25.4,40.6)
     P('lamp','tide',-10.6,13.9);P('bin1','tide',-7.2,13.0,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
@@ -185,15 +185,19 @@ def people():
     G(-19.0,40.0,0,'friends',19)
     crowds.append(dict(level='0',seed=21,spots=[dict(x=4.5,z=.95,ang=NORTH,pose='sit'),dict(x=6.3,z=.95,ang=NORTH,pose='sit',age='child')]))
 
+def wayfinding():
+    """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
+    for level,land,x,z,ang in (('0','star',-16,13,-pi/2),('0','tide',16.5,37.5,0),('0','pipe',-36,17,pi/2),('0','pipe',-23.5,22.5,pi),('0','pipe',-27,38,pi),('0','tide',18,28,-pi/2),):put('map',land,level,x,z,ang)
+
 def signage():
     def hang(land,x,z,ang,lines,y=2.95,drop=.6):
         signs.append(dict(kind='hang',land=land,level='0',x=x,y=y,z=z,ang=ang,drop=drop,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
     def sign(kind,land,x,y,z,ang,text='',**k):signs.append(dict(kind=kind,land=land,level='0',x=x,y=y,z=z,ang=ang,text=text,**k))
     LEFT,RIGHT,AHEAD=-pi/2,pi/2,0
     # Coming in: the spring ahead, tills left, the pickup counter right. Going out: the door ahead.
-    hang('star',-9.4,14.0,EAST,[('Tills',LEFT,'cart'),('Pipe Row',AHEAD,None)],drop=2.0)
-    hang('star',-13.0,9.0,WEST,[('Way out',AHEAD,'exit')],y=3.2,drop=1.2)
-    hang('star',10.4,9.6,WEST,[('Guest care',RIGHT,'firstaid'),('Lockers',AHEAD,None)],y=2.8,drop=.8)
+    hang('star',-9.4,14.0,EAST,[('Tills',-pi/4,'cart'),('Pipe Row',AHEAD,None)],drop=2.0)
+    hang('star',-13.0,9.0,WEST,[('Way out',3*pi/4,'exit')],y=3.2,drop=1.2)
+    hang('star',10.4,9.6,WEST,[('Guest care',RIGHT,'firstaid'),('Lockers',pi,None)],y=2.8,drop=.8)
     hang('pipe',-20.8,30.2,NORTH,[('Post Office',AHEAD,'cart'),('Way out',AHEAD,'exit')],drop=2.0)
     hang('tide',-20.0,39.8,SOUTH,[('Reed baths',AHEAD,'wc'),('Agate Lagoon',LEFT,None)],drop=2.0)
     sign('door','tide',-6.3,1.6,11.86,NORTH,'Crew only')

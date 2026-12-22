@@ -8,6 +8,7 @@ import * as T from 'three'
 import {ctx} from '../model.mjs'
 import {geometry,builder,define,place,solid,PI,tau,sin,cos,clamp} from './kit.mjs'
 import {every} from './clock.mjs'
+import {passing} from './march.mjs'
 import {SPECIES,TINTS,STRIDE,walkerMaterial,rand,dresser,crowd,group} from './people.mjs'
 
 const DT=1/30,STEP=.1,MAXSTEPS=5400
@@ -167,7 +168,7 @@ export function walkers({level='0',y=0,path,closed=true,n=20,seed=1,width=1.2,cr
    }
  }
  for(const m of sim.people){m.phase0=m.phase;if(m.hidden)hideAll(m)}
- sim.groups.forEach((g,i)=>{g.seed=seed*977+i+5003;g.rnd=rand(g.seed);const {s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look}=g;g.start={s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look}})
+ sim.groups.forEach((g,i)=>{g.seed=seed*977+i+5003;g.rnd=rand(g.seed);const {s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look}=g;g.start={s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look,watch:false}})
  sims.push(sim);write(sim,1)
  return sim
 }
@@ -196,15 +197,32 @@ function step(sim){
          if(ahead>-.2){held=true;if(dist<.85)side=right>0?-.32:.32;glance=clamp(Math.atan2(-right,ahead),-.8,.8)}
        }
      }
+     // the Lantern March: move out of its way, turn to watch it go by, then walk on
+     let watch=null
+     if(sim.level==='1'){at(l,g.prev,tmp);const m=passing(tmp[0],tmp[1])
+       if(m){at(l,g.prev+.25,tmp2);const fx=tmp2[0]-tmp[0],fz=tmp2[1]-tmp[1],fl=hyp(fx,fz)||1
+         // how far to the march's side of its own line this group is, and how far it has to be
+         const off=(tmp[0]-m.x)*m.dz-(tmp[1]-m.z)*m.dx,near=Math.abs((tmp[0]-m.x)*m.dx+(tmp[1]-m.z)*m.dz)<6
+         const dot=(m.dz*fz+m.dx*fx)/fl,sgn=off<-.25?-1:1,want_=g.members.length>1?1.55:1.35 // each to its own side, never across
+         // somebody crossing its way and already on it walks on out of it; everybody else stops to watch
+         if(Math.abs(dot)>=.55||Math.abs(off)>=want_){
+           if(near&&Math.abs(off)<want_)side=clamp((sgn*want_-off)*dot,-1.25,1.25)
+           const turnTo=Math.atan2(m.x-tmp[0],-(m.z-tmp[1]))-Math.atan2(fx,-fz)
+           watch=Math.atan2(Math.sin(turnTo),Math.cos(turnTo));held=true;glance=0
+         }
+       }
+     }
+     g.watch=watch!=null
      const want=g.stopped||held?0:g.pref*clamp((gap-.1)/.9)
      g.v+=clamp(want-g.v,-2.6*DT,1.1*DT)
      const ds=Math.max(0,Math.min(g.v*DT,gap-.03));g.s=g.prev+ds
-     const aim=held?0:g.stopped?g.look*.7:0,gaze=held?glance:g.stopped?g.look*.35:0
+     const aim=watch??(held?0:g.stopped?g.look*.7:0),gaze=held?glance:g.stopped?g.look*.35:0
      g.turn+=clamp(aim-g.turn,-1.6*DT,1.6*DT);g.head+=clamp(gaze-g.head,-2.2*DT,2.2*DT)
-     g.side+=clamp(side-g.side,-.7*DT,.7*DT)
-     const amp=ds>1e-4?clamp(ds/DT/g.pref,.4,1):0
+     const pace=watch!=null?1:.7;g.side+=clamp(side-g.side,-pace*DT,pace*DT)
+     const shuffle=g.watch?Math.abs(g.side-g.prevSide):0 // sidling out of the way still moves the feet
+     const amp=ds>1e-4?clamp(ds/DT/g.pref,.4,1):shuffle>1e-4?.45:0
      g.amp+=clamp(amp-g.amp,-3*DT,3*DT)
-     for(const m of g.members){m.prevPhase=m.phase;if(ds>0)m.phase+=ds/(4*m.stride*Math.max(g.amp,.4))}
+     for(const m of g.members){m.prevPhase=m.phase;if(ds+shuffle>0)m.phase+=(ds+shuffle)/(4*m.stride*Math.max(g.amp,.4))}
    }
  }
  sim.steps++
@@ -230,7 +248,7 @@ function write(sim,k){
      const off=m.lat+side,x=tmp[0]+fz/l*off,z=tmp[1]-fx/l*off
      // park heading: 0 faces south; a turn to the walker's left is positive
      const a=Math.atan2(fx,-fz)+(m.mode==='push'?0:turnBy),ph=m.prevPhase+(m.phase-m.prevPhase)*k
-     const look=m.lookPool&&g.stopped&&amp<.05&&(m.child||g.members.length===1)
+     const look=m.lookPool&&(g.stopped||g.watch)&&amp<.05&&(m.child||g.members.length===1)
      const P=look?m.lookPool:m.pool,I=look?m.li:m.i
      matrix(P,I,x,y,z,a,m.s);gait(P,I,ph-Math.floor(ph),amp,m.mode==='push'?head*1.4:head)
      if(m.lookPool)matrix(look?m.pool:m.lookPool,look?m.i:m.li,0,-50,0,0,0)

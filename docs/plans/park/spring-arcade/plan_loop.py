@@ -111,7 +111,7 @@ def lay():
     dress('clock','1','PL-W','ST-NW','GR');dress('clock','1','FL-NW',door='S')
     dress('collect','1','PL-N','MEP2','ST-N2');dress('collect','1','FL-N',door='S')
     dress('midway','1','PL-E','MEP1','ST-P','ST-SE','ST-NE','MEP3');dress('midway','1','FL-NE',door='S');dress('midway','1','FL-SE',door='N')
-    walls_();rails_();small_();signs_();people_();jobs_()
+    walls_();rails_();small_();signs_();wayfinding();people_();jobs_()
 def walls_():
     f=lambda land,a,b,h,kind:face(land,'1',a,b,h,kind)
     f('market',(-13.7,12.1),(-15.9,12.1),5.45,'niche')                       # Canteen north side; the open oven (park/loop-kitchen.mjs) fills x -19 to -15.9
@@ -204,9 +204,13 @@ def signs_():
     s('shop','midway',33.3,3.05,19.8,0,'Ring Toss',w=2.6);s('shop','midway',33.3,3.05,22.9,N,'Moon Hoops',w=2.6);s('shop','midway',27.6,2.35,31.5,W_,'Sweets',w=1.6)
     s('shop','midway',33,4.3,29.5,N,'Pulse Arcade');s('shop','midway',33,4.3,29.3,0,'Pulse Arcade');s('shop','midway',30.4,3.9,11.6,N,'Pond Baths')
     hang=lambda land,x,z,ang,lines,y=2.85:signs.append(dict(kind='hang',land=land,level='1',x=x,y=y,z=z,ang=ang,drop=.5,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
-    hang('collect',-4.7,76.6,N,[('The Spring',0,'info'),('Cast Parade',-pi/2,'show'),('Listening Room',pi/2,'music')])
-    hang('collect',-4.7,60.6,0,[('Sky Train',0,'train'),('Canyon Balcony',pi/2,'info')])
-    s('exit','collect',10.25,2.7,74.95,0)
+    hang('collect',-4.7,76.6,N,[('The Spring',0,'info'),('Cast Parade',-pi/4,'show'),('Listening Room',pi/4,'music')])
+    hang('collect',-4.7,60.6,0,[('Sky Train',0,'train'),('Canyon Balcony',pi,'info')])
+    s('exit','collect',10.25,2.7,74.95,0,arrow=0)
+def wayfinding():
+    """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
+    for level,land,x,z,ang in (('1','clock',-10.5,43.5,pi/2),('1','clock',-17.5,34.5,pi),):put('map',land,level,x,z,ang)
+
 def people_():
     walk=lambda path,n,seed,**k:walks.append(dict(level='1',path=[list(p) for p in path],n=n,seed=seed,**k))
     ringp=[(16.2*cos(a),28+16.2*sin(a)) for a in [tau*i/24 for i in range(24)]]

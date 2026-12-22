@@ -19,6 +19,15 @@ function poolMaterial(){
  pool=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
  return pool
 }
+// The same glow for a lamp seen against the sky: it fades out so slowly that no edge shows.
+function haloMaterial(){
+ const cv=document.createElement('canvas');cv.width=cv.height=256
+ const a=cv.getContext('2d'),g=a.createRadialGradient(128,128,0,128,128,128)
+ for(let i=0;i<=16;i++)g.addColorStop(i/16,`rgba(255,${Math.round(196-50*i/16)},${Math.round(120-50*i/16)},${(.72*(1-i/16)**3).toFixed(4)})`)
+ a.fillStyle=g;a.fillRect(0,0,256,256)
+ const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
+ return new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
+}
 const disc=new T.CircleGeometry(1,24)
 // Path layer: a soft pool on the floor, plus an optional small warm lamp above it.
 function path(g,x,y,z,r=2.2,lamp=0){
@@ -62,8 +71,8 @@ export function nightRig(){
  // dock walk and the arrival road; it shows over the roof from the train, the ridge and the shelf.
  const [px,pz,,,ph]=peaks[0]
  const crown=new T.Mesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:'#fff1c8'}))
- crown.scale.set(2.4,4.2,2.4);crown.position.copy(V(px,ph+3.2,pz));crown.name='landmark';g.add(crown)
- const glow=new T.Mesh(disc,poolMaterial());glow.scale.setScalar(9);glow.position.copy(V(px,ph+3.2,pz));glow.name='halo';g.add(glow)
+ crown.scale.set(2.4,4.2,2.4);crown.position.copy(V(px,ph+3.2,pz));crown.name='landmark';if(!ctx.P?.streets)g.add(crown)   // park/palace.mjs models the lantern
+ const glow=new T.Mesh(disc,haloMaterial());glow.scale.setScalar(13);glow.position.copy(V(px,ph+3.2,pz));glow.name='halo';g.add(glow)
  glow.onBeforeRender=(r,s,cam)=>glow.quaternion.copy(cam.quaternion)
  const halo=new T.PointLight(LAMP,900,70,2);halo.position.copy(V(px,ph+3,pz));g.add(halo)
 

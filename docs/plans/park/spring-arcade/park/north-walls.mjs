@@ -17,7 +17,7 @@ export function linings(){
  hero('Seed Court · planter wall','shell0',planter)
  // The twin husk boards name today's places, one list for each way you walk.
  ctx.group('signs0')
- for(const [ang,list] of [[0,[['↑','Switchyard'],['↑','Understone'],['←','Diggings'],['→','Ink Arcade'],['↓','Tide Court']]],[PI,[['↑','Tide Court'],['↑','Front doors'],['←','Tumble Grove'],['←','East Gate'],['↓','Switchyard']]]]){
+ for(const [ang,list] of [[0,[['↑','Switchyard'],['↑','Understone'],['↑','Diggings'],['↗','Ink Arcade'],['←','Tide Court']]],[PI,[['↗','Tide Court'],['↑','Front doors'],['←','Tumble Grove'],['←','East Gate'],['↓','Switchyard']]]]){
   const s=ang?-1:1,z=46.2-s*.155
   ctx.sign(ang?'To the spring':'To the Yard',4.2,3.42,z,2.1,.44,'#2c1848',ang,'#ffd98a')
   list.forEach(([a,t],i)=>{ctx.sign(a+'  '+t,4.2,2.97-i*.3,z,2.0,.23,'#ffe2b0',ang,'#3a1a4a')})

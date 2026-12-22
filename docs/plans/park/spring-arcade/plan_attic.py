@@ -74,7 +74,7 @@ def lay():
     dress('orchard','2','FL-SE',door='N');dress('paper','2','ST-P')
     # The sun falls on the Trail through the first opening, and on the spring through the second.
     skylights.extend([[27,24,9,9],[-9,19,18,18]])
-    walls_();rails_();small_();signs_();people_();jobs_()
+    walls_();rails_();small_();signs_();wayfinding();people_();jobs_()
 def walls_():
     f=lambda land,a,b,h,kind:face(land,'2',a,b,h,kind)
     f('cloud',(-39.95,17),(-39.95,14.1),5.4,'relief');f('cloud',(-39.95,11.9),(-39.95,9),5.4,'relief')
@@ -130,11 +130,15 @@ def figs_():
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='2',x=x,y=y,z=z,ang=ang,text=text,**k))
     hang=lambda land,x,z,ang,lines,y=2.95:signs.append(dict(kind='hang',land=land,level='2',x=x,y=y,z=z,ang=ang,drop=1.2,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
-    hang('orchard',4.6,46.9,S_,[('Sky Train',0,'train'),('High Orchard',pi/2,'info')])
-    hang('cloud',-20.4,14.4,E_,[('Quiet Garden',0,'info'),('Cloud Room',pi/2,'info')])
+    hang('orchard',4.6,46.9,S_,[('Sky Train',-pi/2,'train'),('High Orchard',3*pi/4,'info')])
+    hang('cloud',-20.4,14.4,E_,[('Quiet Garden',0,'info'),('Cloud Room',pi/4,'info')])
     s('shop','star',-16.3,4.35,12.2,N,'Opal Atelier');s('shop','cloud',-25.72,4.55,31.6,E_,'Cloud Room');s('shop','orchard',30.7,4.75,34.55,S_,'High Orchard')
     gates.append({'from':'cloud','to':'paper','level':'2','x':-9.3,'z':10,'ang':-pi/2,'w':3.6,'h':3.6,'depth':1.2,'names':['Paper Lane','Cloud Garden']})
-    s('exit','cloud',-39.6,2.7,10.3,E_);s('exit','orchard',37.75,2.9,42.7,S_)
+    s('exit','cloud',-39.6,2.7,10.3,E_,arrow=0);s('exit','orchard',37.75,2.9,42.7,S_,arrow=0)
+def wayfinding():
+    """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
+    for level,land,x,z,ang in (('2','paper',-4,8,pi/2),('2','cloud',-14.5,40.5,pi/2),('2','orchard',12.5,41.5,0),('2','orchard',23,37,pi),('2','cloud',-22,32.5,pi/2),('2','orchard',30,26,pi/2),('2','paper',15.5,12.5,pi),):put('map',land,level,x,z,ang)
+
 def people_():
     for w in walks: # the Loop's lane steps out behind the Falls table
         if w['level']=='1' and w.get('closed') and len(w['path'])>12:w['path']=[[round(x*k,2),round(28+(z-28)*k,2)] for x,z in w['path'] for k in [1+.055*(z<16.2 and abs(x)<11)]]

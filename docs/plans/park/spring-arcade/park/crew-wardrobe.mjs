@@ -57,7 +57,7 @@ export function wardrobe({level='1',y=0}){
    b.cyl(.032,6.9,-49.9,1.86,z,{c:'#e2b45c',rz:PI/2,n:8});for(const x of[-53.3,-49.9,-46.5]){b.cyl(.036,1.86,x,.93,z,{c:['#a8742f','#e2b45c'],n:8});b.box(.7,.05,.09,x,.05,z,{c:'#a8742f',ry:PI/2,bevel:.015})}
    b.box(6.6,.05,.4,-49.9,.12,z,{c:[ '#6b3f5c','#8d5577']})
    keys.forEach((k,i)=>{const L=LANDS[k],x0=-53.15+i*1.66
-     for(let j=0;j<3;j++)b.at(x0+.28+j*.5,1.84,z,(j-1)*.2+(r%2?PI:0)+.28,()=>costume(b,L,(j+i+r)%3,i+j))
+     for(let j=0;j<(r===1?2:3);j++)b.at(x0+.28+j*(r===1?.78:.5),1.84,z,(j-1)*.2+(r%2?PI:0)+.28,()=>costume(b,L,(j+i+r)%3,i+j))
      // the land's own sign stands on the rail; shoe boxes or boots below
      b.at(x0+.78,2.16,z,0,()=>{b.box(.05,.3,.04,0,-.16,0,{c:L.metal[1]});for(const f of[0,PI])b.at(0,.08,f?.03:-.03,f,()=>{b.cyl(.25,.05,0,0,0,{c:L.metal[0],rx:PI/2,n:16});b.cyl(.215,.06,0,0,0,{c:L.wall[0],rx:PI/2,n:12});if(!f===!(r%2))b.at(0,0,-.03,0,()=>crest(b,k,0,-.03,0,.72))})})
      for(let j=0;j<3;j++)if((i+j+r)%3){b.box(.36,.17,.28,x0+.3+j*.48,.235,z,{c:j%2?L.wall[1]:L.seat[0],bevel:.02});b.box(.37,.04,.29,x0+.3+j*.48,.32,z,{c:L.metal[0]})}else for(const s of[-1,1]){b.box(.09,.2,.1,x0+.3+j*.48+s*.08,.26,z+.03,{c:L.wall[0],bevel:.02});b.box(.1,.08,.2,x0+.3+j*.48+s*.08,.19,z-.03,{c:L.metal[1],bevel:.02})}

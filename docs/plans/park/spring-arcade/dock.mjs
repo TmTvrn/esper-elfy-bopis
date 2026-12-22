@@ -407,7 +407,7 @@ function dockInterior(e){
       if(az===z0&&bz===z0&&x>-63.4&&x<-61.9)continue // gate opening on the south face
       box(x,hh/2+.04,z,.028,hh-.08,.028,'#f32982')
     }
-    for(const y of [.35,1.3,hh])beam([ax,y,az],[bx,y,bz],.04,K.mag)
+    for(const y of [.35,1.3,hh]){if(ctx.P.streets&&y<2&&az===z0&&bz===z0){beam([ax,y,az],[-63.4,y,az],.04,K.mag);beam([-61.9,y,az],[bx,y,az],.04,K.mag)}else beam([ax,y,az],[bx,y,bz],.04,K.mag)} // the gate stands open
   }
   for(const [x,z] of [[x0,z0],[x0+w,z0],[x0,z0+d],[x0+w,z0+d],[x0+w/2,z0+d]])beam([x,0,z],[x,hh+.15,z],.07,K.mag)
   for(const x of [-63.4,-61.9])beam([x,0,z0],[x,hh+.1,z0],.08,K.mag)
@@ -481,14 +481,15 @@ function dockInterior(e){
   sign('Scan',-58.4,4.35,z-.22,2.2,.5,K.tealX,0,K.cream);sign('Scan',-58.4,4.35,z+.22,2.2,.5,K.tealX,Math.PI,K.cream)
   for(const x of [-59.0,-57.8])put('round',x,3.68,z,.1,.06,.1,K.cream,0,0,0,true)}
  // Totes that go home: roll cages at the east end beside the lift, cardboard going to the baler chute at the west wall.
- for(let i=0;i<3;i++)rollCage(-45.1,61.6+i*1.05,Math.PI/2,{cls:[K.sky,K.teal,K.lime][i],n:2})
+ if(!ctx.P.streets)for(let i=0;i<3;i++)rollCage(-45.1,61.6+i*1.05,Math.PI/2,{cls:[K.sky,K.teal,K.lime][i],n:2})
  {const f=frame(-62.8,70.4,0)
   slab([-64.5,69.85,3.4,1.1],I2,K.brownD);for(let i=0;i<7;i++)f.K('post',-1.5+i*.5,.28,0,.09,1.0,.09,K.steel,false,Math.PI/2,0)
   f.B(0,.18,0,3.4,.1,1.0,K.brownD);f.B(-1.55,.5,0,.5,.7,1.0,K.brown)
   for(let i=0;i<4;i++)f.B(-.5+i*.42,.3+.03*i,0,.9,.06,.7,'#c18a54')
   sign('Cardboard  ▶  baler',-62.8,2.4,70.95,3.4,.4,K.brownD,Math.PI,K.cream)}
  // ---- Tugger rank on the north wall, charging, plus a train on the inbound aisle.
- tugger(-54.8,83.0,Math.PI,{carts:2,body:K.amber});tugger(-47.6,83.0,Math.PI,{carts:1,body:K.teal})
+ if(!ctx.P.streets)tugger(-54.8,83.0,Math.PI,{carts:2,body:K.amber}); // the park plan has the waste yard door there
+ tugger(-47.6,83.0,Math.PI,{carts:1,body:K.teal})
  for(const x of [-56,-52.5,-49,-45.4]){box(x,.55,83.75,.16,1.1,.16,K.ink2);box(x,.9,83.66,.1,.34,.04,K.sky,0,0,0,true)}
  tugger(-58.3,76,-Math.PI/2,{carts:2,body:K.teal})
  crew(-62.6,64.95,-Math.PI/2,K.mag,{skin:1,tool:2})

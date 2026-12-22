@@ -50,7 +50,7 @@ export function workShift(view){
    // The mouse was let go: a click or a step takes it again. A second Esc ends the walk, unless the map had the first.
    const again=()=>{if(roam&&!touch&&!look.active){resting=false;look.capture()}}
    canvas.addEventListener('pointerdown',again)
-   window.addEventListener('keydown',e=>{if(!roam||look.active||e.defaultPrevented)return;if(e.code==='Escape'){if(!resting)stroll(false)}else if(/^(Key[WASDE]|Arrow)/.test(e.code))again()})
+   window.addEventListener('keydown',e=>{if(!roam||look.active||e.defaultPrevented)return;if(e.code==='Escape'){if(!resting)stroll(false)}else if(/^(Key[WASDE]|Arrow)/.test(e.code)){again();if(e.code!=='KeyE')controls.keyboard.down.add(e.code)}})   // the key that wakes the walk is already held, so it must count
    if(touch){let id=null,x=0,y=0;canvas.addEventListener('pointerdown',e=>{if(saved&&running){id=e.pointerId;x=e.clientX;y=e.clientY}});canvas.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;bus.emit('look',{dx:(e.clientX-x)*2,dy:(e.clientY-y)*2});x=e.clientX;y=e.clientY});for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,()=>id=null)}
  }
  function enter(){ // take the camera and the keys from the viewer
@@ -123,6 +123,12 @@ export function workShift(view){
  function keep(r){const b=best(),k=r.mode,v=k==='shift'?r.score:r.seconds,old=b[k],better=old==null||(k==='shift'?v>old:v<old);if(better&&(k!=='4471'||r.onTime)){b[k]=v;try{localStorage.setItem('park.shift.best',JSON.stringify(b))}catch{}}return {old,better}}
  // ---- walking without a shift
  const touching=()=>{const t=window.study?.touch;return typeof t?.act==='function'&&t.act()!==false}
+ // M opens the map over the walk. Its own Esc closes it, and the walk goes on where it stood.
+ function openMap(){
+   resting=!!window.study?.map;if(!resting)return
+   look.release();window.study.map()
+   document.querySelector('dialog[open]')?.addEventListener('close',()=>setTimeout(()=>{if(!roam||document.querySelector('dialog[open]'))return;resting=false;if(!touch)look.capture()},0),{once:true})
+ }
  function stroll(on=true){
    if(!on){
      if(!roam)return api
@@ -170,7 +176,7 @@ export function workShift(view){
      setTimeout(()=>{if(off&&m.classList.contains('active'))m.click();if(!shift&&!roam&&h!=null)S().hour?.(h)},off?80e3:47e3);return}
    if(a==='restart'){prepare({mode});return begin()}
    if(!running)return
-   if(roam)return a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?(resting=!!window.study?.map,resting&&look.release(),window.study?.map?.()):a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0
+   if(roam)return a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?openMap():a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0
    if(a==='scan')shift.act('use')
    else if(a==='cart')shift.act('cart')
    else if(a==='level')pitch=0

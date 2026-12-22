@@ -215,6 +215,7 @@ export default function build(){
  const placed={underway:[],dock:[],crew:[]}
  use('shellB')
  for(const [n,fx,t] of underwayCandidates()){
+  if(ctx.P.streets&&n==='S'&&fx===47&&t>-24&&t<12)continue // the lost property wall and the crew's own wall hang here
   const sg=n==='S'||n==='W'?1:-1,ax=n==='S'||n==='N',inset=.17
   const [x,z]=ax?[t,fx+sg*inset]:[fx+sg*inset,t]
   accessPanel(x,z,FACE[n],Y0B+2.15,{duct:.2})
@@ -227,6 +228,7 @@ export default function build(){
  for(const [x,z,face] of [[-57.7,84.0,'S'],[-51.4,84.0,'S'],[-46.1,84.0,'S'],            // north wall, above the tugger rank
                           [-65.0,68.0,'E'],[-65.0,77.0,'E'],                              // west wall, between the doors and the cage
                           [-44.4,62.2,'W'],[-44.4,66.0,'W'],[-44.4,68.9,'W']]){          // east wall, above the roll cages
+  if(ctx.P.streets&&face!=='S')continue // those two walls are open or full in the park plan
   accessPanel(x,z,face,2.25,{duct:.3});placed.dock.push([x,z,face])
  }
 

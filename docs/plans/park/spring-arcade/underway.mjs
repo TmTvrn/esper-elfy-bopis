@@ -1617,6 +1617,10 @@ function shiftChange(){
  // Flush merged vertex-color meshes: 1 opaque per group (shellB, lidB, peopleB) + 1 translucent glass each for shellB & lidB
  const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
  for(const [group,{p,c}] of buckets){
+   if(ctx.P.streets&&group==='shellB')for(let i=p.length-9;i>=0;i-=9){ // nothing taller than a kerb across Spine Street at the lifts
+     const x=(p[i]+p[i+3]+p[i+6])/3,h=(p[i+1]+p[i+4]+p[i+7])/3-Y0,z=-(p[i+2]+p[i+5]+p[i+8])/3
+     if(x>-48.4&&x<-38.6&&z>39&&z<40.1&&h>.22&&h<2.4){p.splice(i,9);c.splice(i,9)}
+   }
    const geometry=new T.BufferGeometry()
    geometry.setAttribute('position',new T.Float32BufferAttribute(p,3))
    geometry.setAttribute('color',new T.Float32BufferAttribute(c,3))

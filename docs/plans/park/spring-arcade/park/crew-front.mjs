@@ -78,7 +78,7 @@ export function kitchenBay({level='1',y=0}){
 }
 // ---- Drive Up from above: what the train and the Great Wheel see. Moss roofs, vents, edge lamps and a number for every bay.
 const BAY=['#3fd0c0','#ffb845','#ff7f6e','#6fb6ff']
-const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'},BAR={a:[0,.9,1,0],b:[.45,.45,0,1],c:[.45,-.45,0,1],d:[0,-.9,1,0],e:[-.45,-.45,0,1],f:[-.45,.45,0,1],g:[0,0,1,0]}
+export const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'},BAR={a:[0,.9,1,0],b:[.45,.45,0,1],c:[.45,-.45,0,1],d:[0,-.9,1,0],e:[-.45,-.45,0,1],f:[-.45,.45,0,1],g:[0,0,1,0]}
 export function bayTops({level='0',y=0}){
  // digits read from the west and from above: up is east for bays 1 to 8, so a rider on the line reads them the right way
  const digit=(b,t,x,h,z,s,c)=>[...t].forEach((q,i)=>{const o=(i-(t.length-1)/2)*1.5*s;for(const k of SEG[q]){const [u,v,wide]=BAR[k];b.box(wide?.24*s:1.05*s,.1,wide?1.05*s:.24*s,x+v*s,h,z-(o+u*s),{c})}})

@@ -1276,8 +1276,6 @@ export default function build(){
  }
  box(33.0,3.82,51.62,2.68,.62,.054,C.inkL)                             // stepped outer dark architectural rim
  box(33.0,3.82,51.62,2.58,.554,.072,'#ff6815',0,0,0,true)              // glowing orange bevelled neon border
- sign('Skyway circuit',33.0,3.82,51.662,2.4,.44,C.wall,PI,C.yellow)
- sign('Skyway circuit',33.0,3.82,51.578,2.4,.44,C.wall,0,C.yellow)
  box(33.0,3.54,51.62,2.5,.025,.08,C.orange,0,0,0,true)
 
  // -- the floor pit-lane strip: luminous yellow-green dashes by day & brighter at night (flush, walkable) -------------------------------

@@ -4,7 +4,7 @@ import * as T from 'three'
 import {ctx,V} from '../model.mjs'
 import {fit} from './walls.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {board} from './signage.mjs'
+import {board,emblem} from './signage.mjs'
 import {every} from './clock.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',PLUM='#4a2a58',TEAL='#1f6a6f',TEAL2='#4cb6b0'
 const LEAF=['#2f7565','#4f9f6a','#7fc58a','#3b8a78','#9ad07a'],BLOOM=['#ff7f9f','#ffd08a','#8b6fd6','#ff9a52','#7ef3ff'],SKIN=['#5fb88c','#8b6fd6','#ff9a7a','#4cb6b0','#ffb845','#ff7f9f','#7fc58a','#6fa8ff']
@@ -19,7 +19,40 @@ function face(g,x,y,s,k,bg){g.save();g.translate(x,y);g.fillStyle=bg;g.fillRect(
 const T1=(g,t,x,y,s,c,al='left',w='900')=>{g.fillStyle=c;g.font=`${w} ${s}px Inter, Arial, sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
 
 /** Level 0: the power room side of the pack room, and the back of the finished order shelves. */
+// The first thing a shift sees: the crew's notice wall on the back of the returns bench, beside the clock.
+function noticeWall(level,y){
+ const X=-51.1,Z=30.33
+ fit('bk|notice',b=>{b.box(2.62,2.32,.05,0,1.2,0,{c:['#17545a','#2d7f80']});b.box(2.74,.1,.16,0,2.37,-.03,{c:ORANGE});b.box(2.74,.1,.12,0,.1,-.02,{c:INK});for(const s of[-1,1])b.box(.1,2.3,.12,s*1.32,1.2,-.02,{c:[WOOD2,WOOD]})
+   for(const u of[-.75,.75]){b.box(.8,.06,.12,u,2.44,-.3,{c:INK});b.box(.7,.03,.08,u,2.4,-.3,{c:WARM,glow:true});b.bar([[u,2.44,-.28],[u,2.42,-.02]],.018,{c:INK,n:4})}
+   // a peg rail: one glove nobody has claimed, a radio, a whistle on a cord, a cap, a spare badge, a mug
+   b.box(2.5,.13,.05,0,.76,-.04,{c:[WOOD2,WOOD]});for(let k=0;k<7;k++)b.cyl(.02,.14,-1.08+k*.36,.78,-.1,{c:'#e2b45c',rx:PI/2,n:6})
+   b.slab([[-.075,0],[.075,0],[.1,-.2],[.13,-.36],[.07,-.34],[.03,-.44],[-.02,-.35],[-.08,-.41],[-.1,-.2]],.06,-1.08,.75,-.12,{c:['#c43f6a','#ff7f9f']});b.box(.17,.05,.07,-1.08,.73,-.12,{c:CREAM})
+   b.slab([[-.06,-.07],[.06,-.07],[.06,.05],[0,.1],[-.06,.05]],.012,-.95,.62,-.17,{c:POP,rz:.25})
+   b.box(.13,.24,.08,-.72,.6,-.12,{c:[INK,NAVY]});b.box(.09,.05,.02,-.72,.66,-.165,{c:'#7dff9a',glow:true});b.cyl(.012,.16,-.68,.8,-.12,{c:INK,n:4})
+   b.bar([[-.42,.78,-.13],[-.3,.5,-.12],[-.36,.4,-.12],[-.42,.5,-.12],[-.34,.78,-.13]],.01,{c:'#7ef3ff',n:3});b.cyl(.04,.07,-.36,.38,-.13,{c:'#ffb845',rx:PI/2,n:7})
+   b.ball(.17,0,.68,-.14,{c:[ORANGE,POP],detail:1,s:[1,.7,.8]});b.box(.26,.025,.16,0,.6,-.26,{c:ORANGE})
+   for(const [u,c] of[[.36,'#86c95d'],[.72,'#8b6fd6']]){b.bar([[u-.05,.78,-.12],[u,.52,-.11],[u+.05,.78,-.12]],.008,{c,n:3});b.box(.13,.17,.015,u,.44,-.12,{c:CREAM});b.box(.13,.05,.018,u,.5,-.122,{c})}
+   b.lathe([[.05,0],[.055,.13]],1.08,.62,-.13,{c:TEAL2,n:8});b.ring(.04,.012,1.15,.68,-.13,{c:TEAL2,n:8,m:4})
+   // the tray below: lost and found small enough to fit in it, and a pair of boots drying
+   b.box(1.1,.2,.26,-.6,.26,-.17,{c:[INK,NAVY]});b.box(1.14,.04,.3,-.6,.37,-.17,{c:POP});for(const [u,c] of[[-.95,'#ff7f9f'],[-.62,'#7fc58a'],[-.3,'#6fa8ff']])b.ball(.1,u,.4,-.17,{c,detail:0})
+   for(const u of[.62,.84]){b.box(.14,.09,.27,u,.17,-.2,{c:['#a8261c','#e8432f']});b.lathe([[.065,0],[.075,.24]],u,.2,-.12,{c:'#e8432f',n:7});b.lathe([[.08,0],[.08,.04]],u,.42,-.12,{c:CREAM,n:7})}
+ },'crew',level,X,y,Z,0,false)
+ board({key:'bknotice',level,x:X,y,z:Z,ang:0,p:{x:0,y:1.57,w:2.46,h:1.46,z:-.04},bg:'#1c5f63',px:330,draw:(g,W,H)=>{
+   // the twelve lands in crew colours along the top
+   const K=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud'];K.forEach((k,i)=>{const x=W*(.052+i*.0815),h=H*.105,r=H*.075;disc(g,x,h,r*1.12,i%2?'#ffb845':'#ff9a52');disc(g,x,h,r*.94,'#14343f');emblem(g,k,x-r*.66,h-r*.66,r*1.32,CREAM,'#14343f')})
+   // who is on
+   g.fillStyle='#c98f55';g.fillRect(W*.02,H*.215,W*.6,H*.765);g.fillStyle='#d9a468';g.fillRect(W*.03,H*.23,W*.58,H*.735);T1(g,'On today',W*.045,H*.295,H*.09,INK);T1(g,'swap with a friend, not with a cart',W*.6,H*.3,H*.034,INK,'right','700')
+   const J=[['Pell','Picks','#5fb88c'],['Oona','Packs','#8b6fd6'],['Tuk','Dock','#ff9a7a'],['Mib','Cold','#4cb6b0'],['Bo','Bays','#ffb845'],['Fenn','Floats','#ff7f9f'],['Quill','Fixes','#6fa8ff'],['You','Carts','#fff4da']]
+   J.forEach(([n,j,c],i)=>{const x=W*(.105+(i%4)*.145),h=H*(.5+(i/4|0)*.31),w=W*.128,t=H*.275;g.save();g.translate(x,h);g.rotate((rnd(i*5)-.5)*.07);g.fillStyle='rgba(60,30,20,.3)';g.fillRect(-w/2+3,-t/2+5,w,t);g.fillStyle=i===7?POP:CREAM;g.fillRect(-w/2,-t/2,w,t)
+     if(i<7)face(g,0,-t*.17,t*.235,i*3+1,c)
+     else{g.strokeStyle=INK;g.setLineDash([6,5]);g.lineWidth=3;g.beginPath();g.arc(0,-t*.17,t*.2,0,7);g.stroke();g.setLineDash([]);T1(g,'?',0,-t*.15,t*.26,INK,'center')}
+     T1(g,n,0,t*.18,t*.13,INK,'center');T1(g,j,0,t*.36,t*.12,i===7?'#a8261c':'#1f6a6f','center','700');disc(g,0,-t*.47,t*.04,['#e8432f','#6fa8ff','#5fb88c'][i%3]);g.restore()})
+   // the slate
+   g.save();g.translate(W*.81,H*.59);g.rotate(.025);const a=W*.33,q=H*.72;g.fillStyle='#8a5b3a';g.fillRect(-a/2-8,-q/2-8,a+16,q+16);g.fillStyle='#22332f';g.fillRect(-a/2,-q/2,a,q);const D=[['Today',.1,.15,'#ffd54a'],['160 orders. We like orders.',.27,.068,CREAM],['Ice goes last',.41,.085,'#9fe8ff'],['Train at ten past',.55,.085,CREAM],['Cake at four',.69,.085,'#ffb0c4'],['Whose glove is this?',.86,.075,'#ffd54a']];for(const [t,v,s,c] of D)T1(g,t,-a*.44,-q/2+q*v,q*s*1.05,c,'left','700')
+   g.strokeStyle='#ffd54a';g.lineWidth=4;g.beginPath();g.moveTo(-a*.44,-q/2+q*.185);g.quadraticCurveTo(-a*.2,-q/2+q*.21,a*.02,-q/2+q*.18);g.stroke();g.restore()}})
+}
 export function backsGround({level='0',y=0}){
+ noticeWall(level,y)
  // How an order moves, painted by whoever explains it most often: over the breakers
  fit('bk|flow',b=>{b.chamfer(3.5,1.5,.1,0,0,0,{c:[INK,NAVY],r:.04});b.box(3.56,.08,.16,0,.77,-.02,{c:ORANGE});for(const s of[-1,1])b.bar([[s*1.2,.75,-.03],[s*1.2,.98,-.12],[s*1.2,1.0,-.34]],.025,{c:INK,n:5});b.box(2.8,.05,.09,0,.98,-.34,{c:WARM,glow:true})},'crew',level,-62.6,y+3.08,25.34,0,false)
  board({key:'bkflow',level,x:-62.6,y:y+3.06,z:25.34,ang:0,p:{x:0,y:0,w:3.3,h:1.3,z:-.06},bg:'#10353f',px:230,draw:(g,W,H)=>{T1(g,'What happens to an order',W*.03,H*.12,H*.12,CREAM)

@@ -50,8 +50,8 @@ function notes(level,y){
  fit('st|tray',b=>{b.lathe([[.3,0],[.24,.06],[.05,.12],[.045,1.0]],0,0,0,{c:[INK,NAVY],n:10});for(let k=0;k<4;k++)b.ring(.26+.045*k,.012,0,1.02+k*.1,0,{c:BRASS,rx:PI/2,n:18,m:4});for(let k=0;k<12;k++){const a=k*tau/12;b.bar([[.1*cos(a),1.0,.1*sin(a)],[.26*cos(a),1.02,.26*sin(a)],[.4*cos(a),1.34,.4*sin(a)]],.01,{c:BRASS,n:3,smooth:false})}
    for(let k=0;k<7;k++)b.ball(.085,.15*cos(k*2.4)*(k?1:0),1.09+.02*k,.15*sin(k*2.4)*(k?1:0),{c:['#7ef3ff',PINK,POP,'#9dff8a'][k%4],detail:1})
    for(let k=0;k<5;k++)b.ring(.13,.014,.1+.0*k,2.42-k*.22,0,{c:'#ffcf82',rx:PI/2,n:12,m:3});for(const s of[-1,1])b.bar([[.1+s*.13,2.55,0],[.1+s*.13,1.5,0]],.012,{c:BRASS,n:4});b.bar([[0,1.0,.3],[0,1.7,.38],[0,1.75,.2]],.016,{c:INK,n:5});b.lathe([[.1,0],[.09,.08],[.03,.12]],0,1.62,.18,{c:POP,n:10})},'under',level,-33.75,y,50.2,0,false)
- fit('st|holes',b=>{b.box(1.3,1.1,.24,0,1.45,.12,{c:[WOOD2,WOOD]});for(let r=0;r<3;r++)for(let k=0;k<4;k++){b.box(.27,.28,.02,-.45+k*.3,1.1+r*.35,-.005,{c:INK});if((r*3+k*5)%4)b.box(.16,.2,.03,-.45+k*.3,1.08+r*.35,-.03,{c:[CREAM,'#ffd9a0','#bfe9ff'][(r+k)%3],rz:.1*(k%3-1)})}for(const s of[-1,1])b.box(.07,.95,.07,s*.55,.47,.12,{c:WOOD2})},'under',level,-35.2,y,49.9,PI/2,false)
- board({key:'stnote',level,x:-35.2,y,z:49.9,ang:PI/2,p:{x:0,y:2.2,w:1.5,h:.34,z:.0},bg:'#251e40',px:220,draw:(g,W,H,Lb)=>Lb(g,'Notes for packers',W/2,H/2,H*.6,W*.94,POP,'#251e40','#251e40')})
+ fit('st|holes',b=>{b.box(1.3,1.1,.24,0,1.45,.12,{c:[WOOD2,WOOD]});for(let r=0;r<3;r++)for(let k=0;k<4;k++){b.box(.27,.28,.02,-.45+k*.3,1.1+r*.35,-.005,{c:INK});if((r*3+k*5)%4)b.box(.16,.2,.03,-.45+k*.3,1.08+r*.35,-.03,{c:[CREAM,'#ffd9a0','#bfe9ff'][(r+k)%3],rz:.1*(k%3-1)})}for(const s of[-1,1])b.box(.07,.95,.07,s*.55,.47,.12,{c:WOOD2})},'under',level,-35.2,y,49.2,PI/2,false)
+ board({key:'stnote',level,x:-35.2,y,z:49.2,ang:PI/2,p:{x:0,y:2.2,w:1.5,h:.34,z:.0},bg:'#251e40',px:220,draw:(g,W,H,Lb)=>Lb(g,'Notes for packers',W/2,H/2,H*.6,W*.94,POP,'#251e40','#251e40')})
  const n=7,m=new T.InstancedMesh(new T.IcosahedronGeometry(.085,1),new T.MeshBasicMaterial(),n),o=new T.Object3D(),q=new T.Color(),p=new T.Vector3();m.name='note marbles';m.userData.plan=m.userData.moving=true;m.frustumCulled=false;for(let i=0;i<n;i++)m.setColorAt(i,q.set(['#7ef3ff',PINK,POP,'#9dff8a','#c8a4ff'][i%5]));ctx.group('walls'+level).add(m)
  const D=44;every(t=>{for(let i=0;i<n;i++){const s=(t+i*D/n+(i%2)*1.7)%D,u=Math.min(1,s/(D-2.2)),e=.25*u+.75*Math.pow(u,1.25);let h=0;if(u<1)curve.getPointAt(e,p);else{const k=(s-(D-2.2))/2.2;p.set(-33.65+.12*cos(k*22)*(1-k*.3),2.55-1.35*Math.min(1,k*1.25),50.2+.12*sin(k*22));if(k>.8)h=.09*Math.abs(sin((k-.8)*22))}
     o.position.copy(V(p.x,y+p.y+.06+h,p.z));o.rotation.set(0,0,e*L/.085);o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.instanceMatrix.needsUpdate=true})(0)
@@ -62,7 +62,7 @@ function ours(level,y){
  const X=7.0,Z=47.2
  fit('st|ours',b=>{const W=10.6;b.box(W,2.6,.05,0,1.7,.01,{c:['#1f6a6f','#3f9a98']});b.box(W,.09,.12,0,.42,-.02,{c:POP});b.box(W,.09,.12,0,3.0,-.02,{c:POP})
    // bunting that has been up since somebody's birthday
-   const P=[];for(let k=0;k<=24;k++){const t=k/24;P.push([-5.1+10.2*t,2.86-.2*Math.abs(sin(t*PI*4)),-.14])}b.bar(P,.01,{c:INK,n:3,smooth:false});for(let k=0;k<24;k++){const [u,h]=P[k];b.slab([[-.13,0],[.13,0],[0,-.26]],.012,u+.2,h,-.15,{c:[PINK,POP,'#8b6fd6',CREAM,ORANGE][k%5]})}
+   const P=[];for(let k=0;k<=24;k++){const t=k/24;P.push([-5.1+10.2*t,2.95-.16*Math.abs(sin(t*PI*4)),-.14])}b.bar(P,.01,{c:INK,n:3,smooth:false});for(let k=0;k<24;k++){const [u,h]=P[k];b.slab([[-.13,0],[.13,0],[0,-.26]],.012,u+.2,h,-.15,{c:[PINK,POP,'#8b6fd6',CREAM,ORANGE][k%5]})}
    for(const [u,h,c] of[[-4.9,2.5,PINK],[-4.7,2.62,POP],[4.95,2.55,'#7ef3ff']]){b.ball(.15,u,h,-.3,{c,detail:1,s:[1,1.2,1]});b.bar([[u,h-.18,-.3],[u+.05,h-.6,-.25],[u-.03,h-1.0,-.28]],.006,{c:CREAM,n:3})}
    // height chart: a plank as tall as the tallest, a mark for each species, three of them painted life size
    b.box(1.0,2.75,.05,-3.9,1.6,-.05,{c:[CREAM,'#ffe9c0']});for(let k=0;k<=13;k++)b.box(k%5?.16:.34,.022,.012,-3.4-(k%5?.08:.17),.3+k*.2,-.082,{c:INK})
@@ -75,7 +75,7 @@ function ours(level,y){
    // a birthday cake box, a kettle on a shelf, mugs with ears
    b.box(2.4,.06,.32,.1,1.02,-.18,{c:[WOOD2,WOOD]});for(const s of[-1,1])b.bar([[.1+s*1.0,1.0,-.3],[.1+s*1.0,.72,-.03]],.022,{c:INK,n:4});for(let k=0;k<5;k++){const u=-.9+k*.3;b.lathe([[.06,0],[.07,.14],[.075,.15]],u,1.05,-.18,{c:SKIN[(k*3+1)%8],n:8});b.ring(.04,.012,u+.09,1.12,-.18,{c:SKIN[(k*3+1)%8],n:7,m:3})}b.cyl(.2,.12,.85,1.11,-.18,{c:[PINK,CREAM],n:14});b.cyl(.2,.025,.85,1.18,-.18,{c:'#ffb8d0',n:14});for(let k=0;k<4;k++){b.cyl(.01,.09,.85+.09*cos(k*1.57),1.23,-.18+.09*sin(k*1.57),{c:POP,n:4});b.ball(.02,.85+.09*cos(k*1.57),1.29,-.18+.09*sin(k*1.57),{c:'#ffd9a0',glow:true,gem:1})}
  },'under',level,X,y,Z,PI,false)
- board({key:'stours',level,x:X,y,z:Z,ang:PI,p:{x:.1,y:2.02,w:5.2,h:1.3,z:-.06},bg:'#14575a',px:170,draw:(g,W,H)=>{T1(g,'Us',W*.015,H*.12,H*.16,POP);T1(g,'Happy 90th, Oona. Again.',W*.98,H*.1,H*.09,CREAM,'right','700')
+ board({key:'stours',level,x:X,y,z:Z,ang:PI,p:{x:.1,y:1.93,w:5.2,h:1.3,z:-.06},bg:'#14575a',px:170,draw:(g,W,H)=>{T1(g,'Us',W*.015,H*.12,H*.16,POP);T1(g,'Happy 90th, Oona. Again.',W*.98,H*.1,H*.09,CREAM,'right','700')
    for(let i=0;i<12;i++){const c=i%6,r=i/6|0,x=W*(.095+c*.163),h=H*(.4+r*.4),w=H*(.3+.06*rnd(i)),t=H*.33;g.save();g.translate(x,h);g.rotate((rnd(i*3)-.5)*.14);g.fillStyle=CREAM;g.fillRect(-w/1.6,-t/2,w*1.25,t);g.fillStyle=['#5a3f86','#ffb36b','#2f4a7a','#8d3f5c','#7fc58a','#24102c'][(i*5)%6];g.fillRect(-w/1.6+H*.015,-t/2+H*.015,w*1.25-H*.03,t*.78)
      const n=1+(i*7)%4;for(let k=0;k<n;k++){const u=(k-(n-1)/2)*w*.27,v=t*(.1+.05*(k%2)),q=w*(.12+.03*rnd(i+k)),s=SKIN[(i*3+k*5)%8];g.fillStyle=s;g.beginPath();g.ellipse(u,v,q,q*1.1,0,0,tau);g.fill();for(let e=0;e<1+(k+i)%3;e++){const a=u+(e-((k+i)%3)/2)*q*.6;g.fillStyle=CREAM;g.beginPath();g.arc(a,v-q*.2,q*.26,0,tau);g.fill();g.fillStyle=INK;g.beginPath();g.arc(a,v-q*.2,q*.12,0,tau);g.fill()}g.strokeStyle=INK;g.lineWidth=H*.007;g.beginPath();g.arc(u,v+q*.25,q*.35,.2,PI-.2);g.stroke()}
      T1(g,['float night','first shift','the flood','cake','new boots','Tuk asleep','team photo','the crab','moving day','Pell wins','snow','last train'][i],0,t*.38,H*.052,INK,'center','700');g.restore()}}})
@@ -102,11 +102,11 @@ function asleep(level,y){
 
 // ---- Seed Spur: the roots of the attic's great tree, and the corner of whoever waters them.
 export function rootCorner({level='B',y=0}){
- fit('st|roots',b=>b.at(0,0,-2.4,0,()=>{const B=['#6b4a34','#a8784e'],R=(p,r,q=7)=>b.bar(p,t=>r*(1-.72*t),{c:B,n:q,seg:12})
+ fit('st|roots',b=>b.at(0,0,-2.4,0,()=>{const B=['#6b4a34','#a8784e'],R=(p,r,q=7)=>b.bar(p,t=>r*(1-.72*t),{c:B,n:q,sides:q>5?6:3,seg:q>5?14:6})
    // where it broke through: a collar of cracked plaster, then six thick roots along the vault and down the east wall
-   for(let k=0;k<9;k++){const a=k*tau/9;b.slab([[-.3,0],[.28,.05],[.2,.3],[-.12,.36]],.05,12.0+.95*cos(a),3.62-.2*Math.abs(cos(a)),66.2+1.1*sin(a),{c:['#d8c4e0','#b9a4c8'][k%2],rx:-PI/2,rz:a})}
-   R([[12,4.1,66.2],[12.7,3.55,65.6],[13.4,3.0,64.9],[13.62,2.0,64.6],[13.5,.9,64.4],[13.55,.05,64.1]],.34,9);R([[12,4.1,66.2],[12.8,3.5,67.1],[13.5,2.8,67.8],[13.65,1.7,68.4],[13.5,.6,69.0],[13.3,.05,69.6]],.3,9)
-   R([[12,4.1,66.2],[11.2,3.6,65.2],[10.1,3.65,63.6],[9.2,3.3,62.6],[8.6,2.9,61.4]],.28);R([[12,4.1,66.2],[11.3,3.62,67.6],[10.4,3.65,69.4],[9.3,3.3,70.8],[8.5,2.7,71.8]],.27);R([[12,4.1,66.2],[12.3,3.55,68.4],[12.0,3.6,70.8],[12.6,3.3,72.2]],.2);R([[12,4.1,66.2],[12.4,3.5,64],[12.9,3.2,62.8],[13.4,2.9,61.8]],.2)
+   for(let k=0;k<9;k++){const a=k*tau/9;b.slab([[-.3,0],[.28,.05],[.2,.3],[-.12,.36]],.05,12.0+.95*cos(a),3.5-.12*Math.abs(cos(a)),66.2+1.1*sin(a),{c:['#d8c4e0','#b9a4c8'][k%2],rx:-PI/2,rz:a})}
+   R([[12,3.75,66.2],[12.7,3.34,65.6],[13.4,3.0,64.9],[13.62,2.0,64.6],[13.5,.9,64.4],[13.55,.05,64.1]],.34,9);R([[12,3.75,66.2],[12.8,3.34,67.1],[13.5,2.8,67.8],[13.65,1.7,68.4],[13.5,.6,69.0],[13.3,.05,69.6]],.3,9)
+   R([[12,3.75,66.2],[11.2,3.36,65.2],[10.1,3.38,63.6],[9.2,3.3,62.6],[8.6,2.9,61.4]],.28);R([[12,3.75,66.2],[11.3,3.36,67.6],[10.4,3.38,69.4],[9.3,3.3,70.8],[8.5,2.7,71.8]],.27);R([[12,3.75,66.2],[12.3,3.34,68.4],[12.0,3.36,70.8],[12.6,3.3,72.2]],.2);R([[12,3.75,66.2],[12.4,3.34,64],[12.9,3.2,62.8],[13.4,2.9,61.8]],.2)
    // hair roots that hang over the edge of the path, each with a seed lamp; none lower than 2.5 m over the walk
    for(let i=0;i<15;i++){const z=62.4+i*.62,x=i%2?12.7+.5*rnd(i):9.6+1.6*rnd(i),h=2.55+.35*rnd(i+4);R([[x,3.55,z],[x+.1*sin(i*2),3.1,z+.08],[x-.06*sin(i),h,z]],.045,5);if(i%2===0)b.ball(.075,x-.06*sin(i),h-.05,z,{c:[WARM,'#a6fff2','#ffc27a'][i%3],glow:true,detail:1})}
    for(let i=0;i<26;i++){const t=rnd(i*3),z=64.2+4.6*t;b.ball(.14+.09*rnd(i),13.6,.5+2.4*rnd(i+7),z,{c:LEAF[i%5],detail:0,s:[.4,.8,1]})}

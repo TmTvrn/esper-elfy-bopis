@@ -153,6 +153,9 @@ const SHOTS={
  // sounds that belong to a place
  spring:[5,k=>{k.bed(4,{type:'bandpass',f:1300,q:.8,g:.14,swell:.25,wave:7});k.bed(4,{f:380,g:.16,brown:true});k.every(4,.05,.22,t=>k.tone({t,f:k.r(380,900),f2:k.r(900,1900),d:k.r(.03,.09),g:k.r(.03,.11)}))},true],
  train:[5,k=>{k.bed(4,{f:210,g:.55,brown:true});k.bed(4,{type:'bandpass',f:520,q:2,g:.1,swell:.5,wave:9});k.hum(4,92,.09);k.hum(4,138.5,.05);k.hum(4,277,.015)},true],
+ // the Lantern March: two drums walking and a pipe tune over them, eight beats to the loop
+ march:[4,k=>{for(let i=0;i<8;i++){const t=i*.5;k.tone({t,f:96,f2:58,d:.18,g:i%2?.22:.4});k.noise({t:t+.25,f:1800,q:1.2,d:.07,g:.14});if(i%4===3)k.noise({t:t+.375,f:1800,q:1.2,d:.06,g:.1})}
+  ;[523,659,784,659,880,784,659,587,523,659,784,1046,880,784,587,659].forEach((f,i)=>k.tone({t:i*.25,f,type:'triangle',a:.015,hold:.1,d:.12,g:.13,vib:[6,4]}))},true],
  strike:[3.4,k=>{k.bell(0,523,.34,3.2,0,[1,2.76,5.4]);k.noise({type:'highpass',f:3000,d:.04,g:.2})}],
  marble:[1.8,k=>{let u=0;for(let i=0;i<30;i++){k.noise({t:u,f:400+i*16,q:9,d:.04,g:.34});u+=.055-i*.0008}}],
  growl:[2.6,k=>{for(const [f,g] of [[52,.3],[55.5,.25]])k.tone({f:f*1.3,f2:f*.8,type:'sawtooth',a:.5,hold:.7,d:1,g,lp:340,vib:[11,7]});k.noise({type:'lowpass',f:500,f2:180,a:.6,hold:.5,d:1.1,g:.3});for(let i=0;i<12;i++)k.noise({t:.5+i*.1,f:300,q:4,d:.05,g:.18})}],
@@ -315,6 +318,7 @@ export function engine(ac,dest=ac.destination){
    }
    place('spring','spring',...(([g,p])=>[g*.9,p])(hear(plan.spring,34,false)),snap)
    place('train','train',...(([g,p])=>[g*.9,p])(hear(pos.train,45,false)),snap)
+   place('march','march',...(([g,p])=>[g,p])(hear(pos.march,40,false)),snap)
    // things that happen now and then, only when near enough to be heard
    const often=(id,p,reach,gap,fn)=>{const [g,pan]=hear(p,reach);if(g<.004){delete due[id];return}
      due[id]??=now+rnd()*gap*.5;if(now>=due[id]){due[id]=now+gap*(.7+rnd()*.6);fn(g,pan)}}

@@ -39,7 +39,7 @@ function lean(){
  b.lathe=(prof,x,y,z,o={})=>lathe(prof,x,y,z,{...o,n:Math.min(o.n||6,8)})
  b.ball=(r,x,y,z,o={})=>r<.05&&!o.gem?ball(r,x,y,z,{...o,gem:true}):ball(r,x,y,z,{...o,detail:r>.45?o.detail??0:0})
  b.ring=(R,r,x,y,z,o={})=>ring(R,r,x,y,z,{...o,m:3,n:Math.max(8,Math.min(o.n||12,Math.round(8+R*9)))})
- b.bar=(pts,r,o={})=>bar(pts,r,{...o,n:3,seg:o.seg?Math.ceil(o.seg*(o.smooth===false?1:.55)):o.smooth===false?pts.length-1:(pts.length-1)*2})
+ b.bar=(pts,r,o={})=>bar(pts,r,{...o,n:o.sides||3,seg:o.seg?Math.ceil(o.seg*(o.smooth===false?1:.55)):o.smooth===false?pts.length-1:(pts.length-1)*2})
  return b
 }
 // Nobody can see the side of a wall part that faces into the wall, or the underside of what sits on the floor.
@@ -935,7 +935,17 @@ export function edge({land,level='1',y=0,path,closed=false}){
 
 // Other modules may add parts in a land's own shapes. They join the same mesh, so they cost no extra draw.
 export {pal,head,trim,spandrel,crest,cornice}
-export const fit=(key,build,land,level,x,y,z,ang=0,ground=true)=>stamp(part(key,build,ground,false),pal(land).k+'|'+level,x,y,z,ang)
+// Parts that stand on a crew floor lose the faces that look straight down below seat height: no eye gets under them.
+function trimUnder(g){
+ if(g.under)return g;g.under=true
+ for(const k of ['solid','glow'])if(g[k]){const P=g[k].attributes.position.array,C=g[k].attributes.color.array,p=[],c=[]
+  for(let i=0;i<P.length;i+=9){const ax=P[i+3]-P[i],ay=P[i+4]-P[i+1],az=P[i+5]-P[i+2],bx=P[i+6]-P[i],by=P[i+7]-P[i+1],bz=P[i+8]-P[i+2],nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx,a=Math.hypot(nx,ny,nz)
+   if(a<4e-5||(ny/a<-.95&&Math.max(P[i+1],P[i+4],P[i+7])<.75))continue
+   for(let j=0;j<9;j++){p.push(P[i+j]);c.push(C[i+j])}}
+  const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));q.setAttribute('color',new T.Float32BufferAttribute(c,3));q.computeVertexNormals();g[k]=q}
+ g.tris=['solid','glow','glass'].reduce((s,k)=>s+(g[k]?g[k].attributes.position.count/3:0),0);return g
+}
+export const fit=(key,build,land,level,x,y,z,ang=0,ground=true)=>{const g=part(key,build,ground,false);if((land==='crew'||land==='under')&&ctx.P&&Math.abs(y-ctx.P.levels[level])<.3)trimUnder(g);return stamp(g,pal(land).k+'|'+level,x,y,z,ang)}
 
 // ------------------------------------------------------------------ review sheet
 export const SHEET={lands:['tide','star','pipe','dig','yard','market','clock','collect','midway','paper','cloud','orchard','crew','under'],kinds:['niche','shop','works','living','relief','plain']}

@@ -4,7 +4,7 @@ here=pathlib.Path(__file__).parent
 GROUPS=[
  ('Whole park',"The parts every land uses.",r'^(kit|people|props-(a|b|crew|out|use)|walls|surfaces|streets|lands|signage|packs|fill|pantry|water|rock|washroom|figures)\.'),
  ('Light, sky and picture',"",r'^(light|lens|sky|air|power|finale|turn|worn|tune|hills)\.'),
- ('Movement, sound and touch',"",r'^(clock|motion|moves.*|tide-motion|rig|sound|touch|hour)\.'),
+ ('Movement, sound and touch',"",r'^(clock|motion|moves.*|tide-motion|rig|sound|touch|hour|march)\.'),
  ('Spring and mountain',"",r'^(hub|falls|mountain|roofs|line)\.'),
  ('Station, south and west',"",r'^(land-front|front-.*)\.'),
  ('Station, north and east',"",r'^(land-north|north-.*)\.'),

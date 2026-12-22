@@ -204,7 +204,26 @@ function gallery(b){
    b.at(x,3.7,-.1,0,()=>{b.bar([[0,.06,.12],[0,.1,-.1],[0,0,-.24]],.016,{c:GOLD,n:5,seg:6});b.lathe([[.03,.05],[.12,-.03],[.13,-.06],[.001,-.06]],0,0,-.24,{c:GOLD,n:9});b.cyl(.09,.02,0,-.06,-.24,{c:WARM,glow:true,n:9})})})
 }
 
+// ------------------------------------------------------------------ the seed lantern on the summit, 9 m tall: the last light over the bay
+const SUMMIT=[37,46.6,102]
+function seed(b){
+ const [px,py,pz]=SUMMIT
+ b.at(px,py,pz,0,()=>{
+   b.around(6,()=>b.bar([[0,-4.6,-3.2],[0,-2.2,-2.5],[0,-.4,-1.9],[0,.5,-1.2]],t=>.42-.2*t,{c:[GOLD2,GOLD],n:6,seg:9}))        // roots that hold the rock
+   b.lathe([[.001,-1.2],[1.0,-1.0],[1.5,-.1],[2.0,.35],[2.05,.6],[1.5,.7],[.001,.7]],0,0,0,{c:[GOLD2,GOLD],n:12})
+   for(const [n,r,h,w,o,c] of[[7,1.95,3.5,1.15,.35,[ROSE,CORAL]],[7,1.6,4.4,1.0,-.1,['#a83a4a','#f0a070']]])for(let i=0;i<n;i++)b.at(0,0,0,(i+(n===7&&o<0?.5:0))*tau/n,()=>{  // two rings of petals, folded along the middle, edged in gold; the light comes through the inner ring
+     const P=[[0,.5,-r*.55],[0,h*.5,-r-.75-o],[0,h,-r*.95-o*2.2]],L=s=>[[s*.2,.5,-r*.5],[s*w,h*.42,-r-.35-o],[s*w*.72,h*.74,-r-.42-o*1.6]]
+     for(const s of[-1,1]){const [a,m,q]=L(s),lit=o<0,f=(u,v,t,c)=>{b.tri(u,v,t,{c,glow:lit});b.tri(u,t,v,{c,glow:lit})};f(P[0],a,m,c[0]);f(P[0],m,P[1],mix(c[0],c[1],.35));f(P[1],m,q,mix(c[0],c[1],.6));f(P[1],q,P[2],c[1]);bar(b,[a,m,q,P[2]],.06,GOLD,4)}
+     bar(b,P,.045,GOLD,4)})
+   const SEED=[[.001,.7],[1.15,1.2],[1.75,2.7],[1.55,4.5],[.9,6.1],[.001,7.3]];b.lathe(SEED,0,0,0,{c:['#ff9d52','#fff3c8'],n:8,glow:true})
+   for(let i=0;i<8;i++){const a=(i+.5)*tau/8;b.bar(SEED.map(([r,y])=>[(r+.05)*sin(a),y,(r+.05)*cos(a)]),.06,{c:GOLD,n:4,seg:14})}
+   for(const [r,y] of[[1.8,2.7],[1.2,5.35]])b.ring(r,.07,0,y,0,{c:GOLD,rx:PI/2,n:16,m:5})
+   b.lathe([[.3,7.0],[.36,7.2],[.12,7.4],[.08,8.0],[.001,8.1]],0,0,0,{c:GOLD,n:8});for(const ry of[0,PI/2])b.at(0,8.6,0,ry,()=>b.slab(star(4,.8,.2),.12,0,0,0,{c:WARM,glow:true}))
+ })
+}
+
 export function palace(){
+ hero('Summit · seed lantern','Facade',seed)
  hero('Great door · stone fan','Facade',fan)
  for(const s of[-1,1])hero('Great door · pier '+(s<0?'west':'east'),'Facade',b=>b.at(s*6.32,0,0,0,()=>pier(b,s)),true)
  place('fig_countess_driftbell','out',-6.32,1.13,-1.18,0,.98);place('fig_lanterngrin','out',6.32,1.13,-1.18,0,1.04)

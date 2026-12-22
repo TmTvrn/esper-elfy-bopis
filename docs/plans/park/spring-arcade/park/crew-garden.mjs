@@ -12,7 +12,7 @@ function lantern(b,x,y,z,s,k){b.bar([[x,y,z],[x+.05*s,y+.7*s,z],[x+.22*s,y+1.25*
 // What feet, seeds and a mower do to a lawn in a summer: earth worn bare between the gate, the tables and the beds, patches of
 // clover, and drifts of flowers where nobody walks.
 function lawn(b){
- const EARTH=['#b99368','#c7a478','#a98660'],blob=(x,z,w,d,h,c,k,n=9)=>b.slab(Array.from({length:n},(_,j)=>{const a=j*tau/n,q=.78+.4*rnd(j*3+k);return[w*q*cos(a),d*q*sin(a)]}),.006,x,h,z,{c,rx:-PI/2})
+ const EARTH=['#b99368','#c7a478','#a98660'],blob=(x,z,w,d,h,c,k,n=9)=>{n=Math.max(6,n-1);const P=Array.from({length:n},(_,j)=>{const a=j*tau/n,q=.78+.4*rnd(j*3+k);return[x+w*q*cos(a),h+.003,z+d*q*sin(a)]});for(let j=1;j<n-1;j++)b.tri(P[0],P[j],P[j+1],{c})}
  const walk=z=>-49.2+.28*sin(z*.33)
  for(let i=0;i<52;i++){const z=2.6+i*.95;blob(walk(z)+.12*sin(i),z,.95+.2*rnd(i),.75,.0935+.0004*(i%3),EARTH[i%3],i)}
  // short cuts: to every table, to the beds on both sides, to the side paths

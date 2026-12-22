@@ -365,7 +365,7 @@ export function stockControl(){
  }
 
  // Left steel racking banks (i = 0..4) receding to the far bay door
- for(let i=0;i<5;i++){
+ for(let i=0;i<(ctx.P.streets?0:5);i++){ // the park plan has its own racks and open aisles here
    const x=-56.5+2.42*i
    pool(x,.091,43.36,1.12,.56,ink,.82)
    for(const dx of [-.482,.482]){
@@ -483,7 +483,7 @@ export function stockControl(){
 
  // Distant autonomous flatbed parcel tug staged in the deep north bay past Rack 4.
  // Footprint z ∈ [43.03, 43.53] stays strictly clear of the 1.8 m cart lane (z 41.1..42.9).
- {
+ if(!ctx.P.streets){
    const tx=-45.65, tz=43.28, tf=frame(tx,0,tz,0)
    pool(tx,.092,tz,.62,.38,ink,.82)
    pool(tx-.54,.092,tz,.38,.22,ice,.32)
@@ -716,7 +716,7 @@ export function stockControl(){
  // Cute autonomous blueberry/yellow one-wheel sorter-bot & incoming Daily Pour carton.
  // Kept in crew/held so figures toggle cleanly, staying clear of z 41.1..42.9.
  out=crew
- {
+ if(!ctx.P.streets){
    const f=frame(-55.927,.087,43.179,-.37)
    footShadow(-55.927,.091,43.179,.34,.25,ink)
    const axle=(u,h,v)=>f(h,.197+u,v)

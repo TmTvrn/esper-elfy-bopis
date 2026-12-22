@@ -27,7 +27,7 @@ def slabs():
             if q['l']=='B' and q['tag']==tag:q['b']=list(shafts[('B',tag)])
     exits['B']['N2'][1]=73.7
     # The spur follows them, and an east link turns the Underway into a ring.
-    floor['B']+=[[8,82,6,5],[4,74,4,8.5],[34,18,6,24]]
+    floor['B']+=[[8,82,6,5],[4,72,4,10.5],[34,18,6,24]]
     # Drive Up: bays 1 to 8 stand 1.5 m further out, so runners have a 4.6 m walk. Four more bays across the lane.
     for k in [k for k in train.STALLS if k.startswith(('Bay','Hold','Berth'))]:train.STALLS.pop(k)
     for i in range(8):train.STALLS[f'Bay{i+1:02}']=(-80.5,-74.5,i*4,i*4+4)
@@ -105,12 +105,14 @@ def rooms_():
     hour()
 def hour():
     # What happens when the tide turns, the signs that hang in the yard, the lamps over the bays, and the real goods on the racks.
+    part('docktops','0',0,0)
+    part('stacks','0',0,0,at=[[-86.4,86.9,0,[2,0,3]],[-86.2,89.6,.04,[4,1]]])
     part('whistle','B',0,0);part('horn','0',0,0);part('wakes','2',0,0);part('stock','0',0,0);part('yardsigns','0',0,0);part('baylamps','0',0,0);part('hallmap','0',0,0);part('signpost','B',0,0);part('streetlight','B',0,0)
     for i in range(6):put('basket','under','B',37.25,20.6+i*4,0,y=2.72)
     for i in range(7):put('basket','under','B',3+i*5,54.6 if i%2 else 49.6,0,y=2.72)
     for i in range(6):put('basket','under','B',9.2 if i%2 else 12.8,59+i*4.1,0,y=2.72)
     part('worksmarks','B',0,0);part('rootcorner','B',0,0)
-    solid('B','lost',[-22.6,47.1,5.2,.65],2.9,'lost property');solid('B','tray',[-35.4,49.2,1.95,1.35],2.4,'note tray');solid('B','rack',[2.2,47.1,3.2,.6],1.5,'wet shoes')
+    solid('B','lost',[-22.6,47.1,5.2,.65],2.9,'lost property');solid('B','tray',[-35.4,48.5,1.95,2.05],2.4,'note tray');solid('B','rack',[2.2,47.1,3.2,.6],1.5,'wet shoes')
     solid('B','float',[30.7,47.7,4.7,2.1],2.2,'float at rest');solid('B','sign',[29.4,50.3,1.2,.4],1.2,'float card');solid('B','chair',[12.75,62.25,1.2,5.0],1.2,'root corner')
     part('bayrings','0',0,0);part('backs0','0',0,0);part('backs1','1',0,0);part('orders','B',0,0);part('supper','2',0,0,y=-.05)
     part('front','0',0,0);part('kitchenbay','1',0,0);part('baytops','0',0,0);solid('B','post',[-35.7,34.1,.6,.6],3.6,'signpost')
@@ -207,7 +209,7 @@ def small():
     for x,z in ((-47,63),(-47,70),(-47,77),(-57,63),(-63,63),(-67.5,73),(-67.5,80.5)):c('pendant','0',x,z,0,y=6.2)
     p('dockdoor','0',-44.55,67.4,W_)                         # through to the Grin stage dock
     for x,z,k in ((-47.6,66.4,'pallet_a'),(-47.6,68.2,'pallet_c'),(-47.4,70.2,'floatpallet')):p(k,'0',x,z,.05)
-    p('lifttruck','0',-47.6,75,S_);p('pallettruck','0',-49,64.2);p('pallettruck','0',-48.2,64.2)
+    p('lifttruck','0',-47.6,75,S_);p('pallettruck','0',-60.9,60.5,W_)
     p('wrapper','0',-51.6,82.6,S_);p('scale','0',-46.2,61.6,W_)
     c('bin','0',-52.1,60.6,N);p('bale','0',-54.4,60.5);c('safety','0',-69.55,69.3,E_);part('office','0',-48.9,80.6)
     # ---- Stock control
@@ -215,7 +217,7 @@ def small():
         for j,z in enumerate((45.05,48.05,51.05)):p('rack_full_'+'abc'[(i+j)%3],'0',x+.5,z,W_ if i in (1,3,5) else E_,s=[1,1,.86])
     for x,k in ((-56.5,0),(-52.8,1),(-48.6,2),(-44.9,3)):
         for z,a in ((43.45,S_),(52.72,N)):p('rackend','0',x,z,a,s=[.8 if k in (0,3) else 1.5,1.1,1])
-    p('stepladder','0',-55.4,53.4);p('stepladder','0',-50.8,53.4);p('scanner','0',-51.2,42.4)
+    p('stepladder','0',-52.8,53.95);p('stepladder','0',-48.6,53.95);p('scanner','0',-52.8,42.55)
     # cold room: glass panels, a wide door, a wall of shelves inside
     for z in (31,32.2,33.4,34.6,35.8,36.6):
         p('coldpanel','0',-56.85,z,W_);p('coldpanel','0',-52.85,z,E_)
@@ -232,14 +234,14 @@ def small():
     # ---- Crew street and strip
     c('bin','0',-40.95,21.2,W_);c('water','0',-40.95,28.4,W_);c('safety','0',-40.9,30.4,W_);c('aed','0',-40.9,31.8,W_);c('bin','0',-40.95,37.2,W_)
     p('noticeboard','0',-41,25.4,W_);c('bench','0',-41,23.2,W_);c('clock','0',-41.2,33.4,W_);c('map','0',-64,30.5,S_)
-    c('bin','0',-64.5,26.95,N) if False else c('bin','0',-59,26.8,N)
+    c('bin','0',-64.5,26.95,N) if False else c('bin','0',-62.4,30.6,S_)
     for z in (13.5,18.5,23.5,28.5,33.5,38.5):c('pendant','0',-42.6,z,0,y=5.1)
     for x in (-47,-52,-57,-61):c('pendant','0',x,28.1,0,y=5.1)
     p('mopset','0',-43.6,50.6);p('cleancart','0',-42.3,50.4,N);c('bin1','0',-41,50.4,W_)
     p('rollcage','0',-41,53,W_);p('cartonstack','0',-41.4,55.2,W_) if False else None
     # ---- Loop
     c('tree','1',-66.5,34,0,s=1.1)
-    for i in range(6):c('perch','1',-66.5+1.6*cos(i*pi/3),34+1.6*sin(i*pi/3),pi/2+i*pi/3)
+    for i in (0,1,2,4,5):c('perch','1',-66.5+1.6*cos(i*pi/3),34+1.6*sin(i*pi/3),pi/2+i*pi/3)
     c('clock','1',-69.4,31.4,E_);c('bin','1',-69.4,36.7,E_);c('map','1',-63.6,36.5,S_);p('noticeboard','1',-61.9,36.6,S_);c('water','1',-60.3,36.6,S_);p('coffeebar','1',-69.4,39,E_)
     for z in (13.2,17.2):c('bench','1',-68.8,z,W_)
     c('planter','1',-68.9,15.2,W_)
@@ -278,7 +280,7 @@ def power():
 def cast():
     """Retired pieces of the collection live in the crew rooms, each on a stand with its own lamp."""
     p=lambda kind,l,x,z,ang=0,**k:put(kind,'',l,x,z,ang,**k)
-    p('fig_big_windup','0',-64.3,27.4,2.4)
+    p('fig_big_windup','0',-68.6,30.2,2.4)
     p('fig_puddle','1',-69.2,29.9,E_)
 
 def out():
@@ -305,21 +307,21 @@ def signs_():
     hang=lambda level,x,z,ang,*lines,land='crew',y=3.5,drop=1.4:signs.append(dict(kind='hang',land=land,level=level,x=x,y=y,z=z,ang=ang,drop=drop,lines=[dict(text=t,arrow=a,**({'icon':i} if i else {})) for t,a,i in lines]))
     R,L=pi/2,-pi/2
     hang('0',-47.6,28,E_,('Stock control',L,None),('Pack room',R,None),('Clock in',0,'clock'),y=3.45) if False else hang('0',-47.6,28,E_,('Stock control',R,None),('Pack room',L,None),('Clock in',0,None))
-    hang('0',-42.4,14.6,N,('Drive Up',R,None),('Kitchen lift',R,'lift'))
-    hang('0',-61.4,57.8,N,('Stock control',0,None),('Briefing',R,None))
+    hang('0',-42.4,14.6,N,('Drive Up',3*pi/4,None),('Kitchen lift',R,'lift'))
+    hang('0',-61.4,57.8,N,('Stock control',L,None),('Briefing',L,None))
     hang('1',-67.6,29.2+.9,N,('Changing',0,None),('Crew lift',L,'lift')) if False else None
     hang('1',-39.2,21.6,S_,('Stage walk',0,'show'),('Wardrobe',0,None),y=3.4)
-    hang('B',37,43.6,S_,('Workshops',0,None),('Seed spur',L,None),land='under',y=2.9,drop=.6)
-    hang('B',37,16.8,N,('Tide Way',0,None),('Orchard Row',R,None),land='under',y=2.9,drop=.6)
+    hang('B',37,43.6,S_,('Workshops',pi,None),('Seed spur',pi,None),land='under',y=2.9,drop=.6)
+    hang('B',37,16.8,N,('Tide Way',R,None),('Orchard Row',pi,None),land='under',y=2.9,drop=.6)
     for l,x,z,ang,t in (('0',-39.72,11.6+.05,E_,''),):pass
     s('level','B',34.1,2.2,33.4,E_,land='under')
 
 def people_():
     q=lambda pose,l,x,z,ang:put(pose,'',l,x,z,ang)
-    q('crew_picker_push','0',-42.8,20,N);q('crew_picker_reach','0',-54.9,46.4,W_);q('crew_picker_stand','0',-46.6,28.2,N);q('crew_stocker_lift','0',-50.6,50.4,W_)
+    q('crew_picker_push','0',-42.1,20.6,N);q('crew_picker_reach','0',-55.45,46.4,W_);q('crew_picker_stand','0',-46.6,28.2,N);q('crew_stocker_lift','0',-50.15,50.4,E_)
     q('crew_stocker_stand','0',-47.4,72.4,S_);q('crew_technician_reach','0',-51.3,34,W_);q('crew_clerk_stand','0',-59.4,41.2,S_);q('crew_cleaner_mop','0',-42.4,49.8,W_)
     q('crew_picker_walk1','0',-52.2,27.6,W_);q('crew_picker_walk2','0',-57.4,28.6,E_);q('crew_host_stand','0',-42.5,8.9+1.2,E_) if False else None
-    q('crew_picker_stand','1',-65,32.6,-2.4);q('crew_host_wave','1',-68,35.6,2.2);q('crew_cleaner_stand','1',-68,40.2,E_);q('crew_picker_walk1','1',-39,22.4,N);q('crew_host_stand','1',-39.4,35.6,N);q('crew_technician_stand','1',-60.7,35.7,S_)
+    q('crew_picker_stand','1',-65,32.6,-2.4);q('crew_host_wave','1',-66.9,36.9,2.2);q('crew_cleaner_stand','1',-68,40.2,E_);q('crew_picker_walk1','1',-39,22.4,N);q('crew_host_stand','1',-39.4,35.6,N);q('crew_technician_stand','1',-60.7,35.7,S_)
     q('crew_stocker_push','B',36.4,27,N);q('crew_picker_walk2','B',37.9,34,S_);q('crew_stocker_stand','B',5.8,75.6,E_);q('crew_stocker_push','B',-12,52.6,S_)
     walks.append(dict(level='0',path=[[-42.9,13.5],[-42.9,28.45],[-60.8,28.45]],closed=False,n=5,crew=True,seed=71))
 
@@ -332,12 +334,12 @@ def play_():
     j('pack','0',-61,11.3,S_,'pack and label the order');j('pack','0',-61,16.1,S_,'pack and label the order')
     for z,t in ((4.5,'ambient'),(12.5,'chilled'),(20.5,'frozen')):j('stage','0',-56.6,z,E_,f'Stage {t} totes by bay number',temp=t)
     for i in range(8):j('bay','0',-73.7,i*4+2,W_,f'Hand the order to bay {i+1}',tag=str(i+1),car=[-77.5,i*4+2])
-    j('receive','0',-60.1,60.2,N,'Open and count the delivery');j('aside','0',-64.3,68.2,W_,'Set a damaged load aside in quarantine');j('compactor','0',-63.4,84.65,N,'Press the cardboard')
+    j('receive','0',-60.1,60.2,N,'Open and count the delivery');j('aside','0',-64.3,68.2,W_,'Set a damaged load aside in quarantine');j('compactor','0',-62.2,84.95,N,'Press the cardboard')
     j('counter','0',-71.6,2.6,E_,'Hand an order to a guest on foot');j('return','0',-51,32.4,S_,'Return a kept item to stock')
     j('count','0',-55.4,46.4,W_,'Count the reserve lane');j('fill','0',-51.2,49,E_,'Refill the reserve lane');j('tray','0',-55,34.6,W_,'Check the cold room: door shut in 90 seconds')
     j('fix','0',-50.9,35.6,W_,'Mend a toy at the returns bench');j('fetch','0',-46.8,76.4,E_,'Bring a clean pallet to the lifts');j('valve','0',-45,12.2,S_,'Test the fire pump')
-    j('dirty','0',-60.9,88.6,N,'Sort the bags by stream');j('scan','0',-68.4,69.8,W_,'Scan the van in at berth 1')
-    j('till','1',-59.6,35.2,S_,'Watch the park from the control room');j('call','1',-39.3,37.2,N,'Jumpsuit check, then step on stage');j('host','1',-67.6,31.9,S_,'Point a new starter to the changing hall')
+    j('dirty','0',-60.9,88.6,N,'Sort the bags by stream');j('scan','0',-66.8,60.75,N,'Scan the van in at berth 1')
+    j('till','1',-56.6,34.6,W_,'Watch the park from the control room');j('call','1',-39.3,37.2,N,'Jumpsuit check, then step on stage');j('host','1',-67.6,31.9,S_,'Point a new starter to the changing hall')
     j('wipe','1',-46,12.2,S_,'Set out the crew meal');j('fetch','1',-45.6,46.6,W_,'Send costumes down for washing')
     j('fix','B',-58,29.6,N,'Swap a tugger battery');j('valve','B',-24,26.6,N,'Open the pump valve before the Sluice drops');j('return','B',-62,29.6,N,'Hang washed jumpsuits')
     j('fetch','B',37,30,N,'Take the tote train to Orchard Row');j('mop','2',-52,5.4,S_,'Water the roof garden')

@@ -1,4 +1,5 @@
 // Coordinates throughout are x, height, north. Only this layer mirrors z into WebGL.
+import {clearWays} from './park/crew-clear.mjs'
 import * as T from 'three'
 import {moveObjects,moveRows} from './park/relocate.mjs'
 import {hub} from './park/hub.mjs'
@@ -64,6 +65,7 @@ export function kit(scene){
  }
  function finish(){
     moveObjects();moveRows(rows)
+    if(P.streets)scene.userData.cleared=clearWays(rows,groups) // cart ways through the crew's side
     const batches=new Map()
     for(const r of rows){
         if(!r.g)continue
@@ -314,6 +316,7 @@ export function structure(){
      if(x<-20)box(-18.1,7.85,81.85,4,4.3,.2,C[0])
      continue
    }
+   if(P.streets&&x===-64){box(-62.16,5,84.15,3.52,10,.2,C[0]);box(-59.24,6.5,84.15,2.32,7,.2,C[0]);continue}   // the way out to the waste yard
    box(x+3,x<0?5:2.85,x>=-70&&x<-44?84.15:81.85,5.85,x<0?10:5.7,.2,x<0?C[0]:'#286584')
  }
  group('shell0')
@@ -613,7 +616,7 @@ function liftTower(){
  box((x0+x1)/2,top+.18,(z0+z1)/2,x1-x0+1.0,.36,z1-z0+.8,NAVY)             // flat hood, held below 10.1 m
  box((x0+x1)/2,top-.12,z0-.38,x1-x0+1.0,.1,.1,ORANGE,0,0,0,true)
  sign('Freight lift',(x0+x1)/2,5.0,z0-.45,5.6,.8,'#251e40',0,'#ffdf94')
- for(const x of [x0,x1])for(let j=0,y=0;j<3;j++){const th=[1.1,.6,.9][j];box(x+(x<-48?-.4:.4)*(1-j*.2),y+th/2,z0-.35+j*.1,1.2-.2*j,th,1.1-.15*j,STRATA[j+1]);y+=th}
+ for(const x of [x0,x1])if(!P.streets)for(let j=0,y=0;j<3;j++){const th=[1.1,.6,.9][j];box(x+(x<-48?-.4:.4)*(1-j*.2),y+th/2,z0-.35+j*.1,1.2-.2*j,th,1.1-.15*j,STRATA[j+1]);y+=th}
 }
 // DOCK air freight: a hangar hall with ribbed walls and roof, a big roof hatch whose two leaves stand open for the Tanglefin's
 // tentacles, and a gantry that catches the pallet. The hall skin is Go Away Green (§15); only the hatch, the door and the hazard
@@ -642,7 +645,7 @@ function dockHall(){
    if((z>62&&z<68)||(z>71&&z<76)||(z>78&&z<83))continue
    box(-70.7,6.3,z,.7,12.6,.6,GAG[0])
  }
- for(let x=x0+2.6;x<x1-1;x+=4.2)if(Math.abs(x+59)>2)box(x,6.3,z1+.65,.6,12.6,.7,GAG[0])
+ for(let x=x0+2.6;x<x1-1;x+=4.2)if(Math.abs(x+59)>2&&!(P.streets&&x<-56))box(x,6.3,z1+.65,.6,12.6,.7,GAG[0])
  for(const y of [4.2,8.4]){box(-70.55,y,73,.3,.34,21,GAG[3]);box((x0+x1)/2,y,z1+.5,x1-x0+.8,.34,.3,GAG[3])}
  box(-70.45,11.2,73.5,.14,.5,20,'#9eeee4',0,0,0,true);box((x0+x1)/2,11.2,z1+.4,x1-x0,.5,.14,'#9eeee4',0,0,0,true)
  // Rock where the hangar meets the landform, east of the waste yard (§3).
@@ -659,7 +662,7 @@ function dockHall(){
    for(let k=0;k<4;k++)box(-70.67,3.4+k*.3,zc,.05,.06,w-.2,GAG[0])
    put('seed',-71.2,6.35,zc,.35,.35,.35,SAFE,0,0,0,true)
  }
- sign('Air freight',-71.4,8.4,77.5,6.2,1.1,'#251e40',-Math.PI/2,'#ffdf94')
+ sign('Air freight',-71.4,P.streets?9.35:8.4,77.5,6.2,1.1,'#251e40',-Math.PI/2,'#ffdf94')
  // ---- Roof (group roof hides in the plan cutaways)
  group('roof')
  const hx0=-65.5,hx1=-53.5,hz0=67,hz1=81, cz=(hz0+hz1)/2

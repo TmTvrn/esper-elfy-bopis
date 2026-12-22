@@ -24,7 +24,7 @@ def slabs():
     skylights.extend([x-a-.35,z-d-.35,2*a+.7,2*d+.7] for x,z,a,d in ((21.4,65,3.6,3.3),(32.2,63.4,5.2,4),(30.6,78.4,5.8,3.4),(19,79.4,2.6,3.4)))
     exits['0']['Canyon']=[38.6,72.25,3]
 def lay():
-    slabs();shops();clear_();streets_();small_();people_();play_();extras_()
+    slabs();shops();clear_();streets_();small_();wayfinding();people_();play_();extras_()
 
 def shops():
     move('G1',-20,74.5);move('GX',-4,74.5);move('R1',15,74.5,2);move('R2',23,74.5)
@@ -61,7 +61,7 @@ def shops():
     lift('nest table',[32.3,30.4,1.4,7.6],(31.2,38.3,1),runs=('S6/I',))
     lift('plush bin',[31.7,24.4,2.6,1.2],(28.2,38.6,2),runs=('S6/E',))
     lose(lambda q:q['room']=='S6' and q['k']=='play')
-    lift('soft tunnel',[30.8,25.8,4.4,3.9],(34.4,24.6,1));solid(L,'play',[34.6,24.8,3.5,4],1.5,'','S6','S6')
+    lift('soft tunnel',[30.8,25.8,4.4,3.9],(33.75,24.6,1));solid(L,'play',[33.95,24.8,3.5,4],1.5,'','S6','S6')   # 1.6 m of aisle to the wall run, for a cart
     for k in ('GX','R3','S2','S6'):strip(k,'floor','back','fascia','sign','crest','lid','strips')
     strip('S5','floor','back','fascia','sign','crest','lid','strips');strip('G1','fascia','sign','crest','back')
     strip('R1','fascia','sign','crest','back','lid','strips');strip('R2','fascia','sign','crest','back','lid','strips');strip('S8','back','fascia','sign','crest')
@@ -176,7 +176,7 @@ def small_():
     P('bench','paper',L,16.05,63.9,EAST)
     P('bin1','midway',L,-3.55,82.9,EAST)
     P('bench','orchard',L,28.6,36.7,0);P('bin1','orchard',L,26.6,29.3,EAST)
-    P('bin1','orchard',L,38.4,24.8,WEST)
+    P('bin1','orchard',L,34.75,31.25,WEST)
     P('water','tide',L,24.6,33,0)
     for x,z in ((29.2,28),(34.8,28.6),(29.2,33.6),(35,33)):P('pendant','orchard',L,x,z,0,y=5.0)
     # East Gate and the Rail door
@@ -188,10 +188,10 @@ def small_():
     for i in range(3):
         P('queue','star',L,25.4+i*1.5,18.9,0)
     P('safety','star',L,35.42,12.7,EAST)
-    signs.append(dict(kind='hang',land='tide',level=L,x=8.6,y=3.9,z=52.6,ang=0,lines=[dict(text='Switchyard',arrow=0),dict(text='Diggings',arrow=-pi/2),dict(text='Ink Arcade',arrow=pi/2)]))
+    signs.append(dict(kind='hang',land='tide',level=L,x=8.6,y=3.9,z=52.6,ang=0,lines=[dict(text='Switchyard',arrow=0),dict(text='Diggings',arrow=-pi/2),dict(text='Ink Arcade',arrow=pi/4)]))
     signs.append(dict(kind='hang',land='yard',level=L,x=8.8,y=3.9,z=69.8,ang=0,lines=[dict(text='Relay Works',arrow=-pi/2),dict(text='Crawler Canyon',arrow=pi/2)]))
     signs.append(dict(kind='hang',land='star',level=L,x=31,y=4,z=21,ang=WEST,lines=[dict(text='Pay and claim',arrow=pi/2),dict(text='Rail',arrow=0,icon='train')]))
-    signs.append(dict(kind='hang',land='dig',level=L,x=-26,y=3.9,z=54.6,ang=WEST,lines=[dict(text='Scary show',arrow=-pi/2),dict(text='Family route',arrow=0)]))
+    signs.append(dict(kind='hang',land='dig',level=L,x=-26,y=3.9,z=54.6,ang=WEST,lines=[dict(text='Scary show',arrow=-3*pi/4),dict(text='Family route',arrow=0)]))
     signs.append(dict(kind='shop',land='dig',level=L,x=1.5,y=4.75,z=57,ang=0,text='Understone',sub='Robots and build kits'))
     signs.append(dict(kind='shop',land='dig',level=L,x=-11,y=4.95,z=57,ang=0,text='Fossil Dig'))
     signs.append(dict(kind='shop',land='yard',level=L,x=33,y=5.1,z=56,ang=0,text='Skiff Works',sub='Ride-ons'))
@@ -199,7 +199,7 @@ def small_():
     signs.append(dict(kind='shop',land='yard',level=L,x=19,y=5.3,z=74.6,ang=0,text='Cycles',sub='Hover bikes'));signs.append(dict(kind='shop',land='yard',level=L,x=31.5,y=5.3,z=74.6,ang=0,text='Crawler Canyon',sub='Trikes and buggies'))
     signs.append(dict(kind='shop',land='paper',level=L,x=19,y=4.6,z=56,ang=0,text='Ink Arcade',sub='Print, stamp, draw'))
     signs.append(dict(kind='shop',land='paper',level=L,x=15,y=4.6,z=61,ang=WEST,text='Ink Arcade'))
-    signs.append(dict(kind='exit',level=L,x=39.7,y=3.3,z=72.2,ang=WEST));signs.append(dict(kind='exit',level=L,x=10.25,y=3.4,z=74.9,ang=0))
+    signs.append(dict(kind='exit',level=L,x=39.7,y=3.3,z=72.2,ang=WEST,arrow=0));signs.append(dict(kind='exit',level=L,x=10.25,y=3.4,z=74.9,ang=0,arrow=0))
     signs.append(dict(kind='exit',level=L,x=39.44,y=3.04,z=18,ang=WEST))
     for i,x in enumerate((31.2,33.4)):signs.append(dict(kind='till',land='star',level=L,x=x+.55,z=17.45,y=0,ang=NORTH,n=11+i,open=i==0))
     signs.append(dict(kind='floor',land='yard',level=L,x=-6,y=0,z=72.3,ang=0,text='Switchyard'));signs.append(dict(kind='floor',land='star',level=L,x=27.4,y=0,z=20.8,ang=NORTH,text='East Gate'))
@@ -243,6 +243,10 @@ def switches_():
             ('star','East Gate',28.8,13.6,EAST,29.5,13.6,WEST),('paper','Ink Arcade',23.85,49.6,WEST,23.15,49.6,EAST),
             ('midway','Game Night',4.62,79.6,WEST,3.92,79.6,EAST),('orchard','Tumble Grove',24.4,28.2,EAST,25.1,28.2,WEST)):
         put('switch',k,L,x,z,a);job('power',L,jx,jz,b,name+' lights',land=k)
+
+def wayfinding():
+    """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
+    for level,land,x,z,ang in (('0','tide',25,47,pi/2),('0','yard',22.5,67,pi/2),('0','tide',-7,49,pi),('0','tide',36,42,-pi/2),):put('map',land,level,x,z,ang)
 
 def people_():
     G=lambda *a:groups.append([L,*a])

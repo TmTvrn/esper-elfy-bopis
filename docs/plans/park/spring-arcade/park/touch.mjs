@@ -9,9 +9,8 @@
 // With a walk or a shift running, the walker owns the E key:
 //   study.work.player?.()  {l,x,y,z,yaw} of the visitor, y the floor under them (null: use the camera)
 //   study.touch.act()      do what the prompt offers; true if something answered
-//   study.touch.seated     the seated eye {x,y,z} or null
-// A walker places the camera every frame with cam.position.set and cam.rotation.set. While somebody is seated
-// those two are held (place kept, gaze turned to face out from the seat) and released again on standing.
+//   study.touch.seated     the seat, {x,y,z,turn} in scene coordinates and radians, or null
+// On a plain walk play/index.mjs reads it: the camera stays at x,y,z and the walker's mouse still turns the head.
 import * as T from 'three'
 import {builder,solid,lit,glass} from './kit.mjs'
 import {FIGURES} from './figures.bin.mjs'
@@ -58,7 +57,7 @@ const FAMILIES=[
  [/^(plinth_|case_|dome_|podium)/,'label','Display label','Read the card'],
  [/^radio/,'radio','Crew radios','Check a radio',true],
  [/^(cleancart|mopset|cleankit)/,'kit','Cleaning kit','Check the kit',true],
- [/^(aed_|safety_|firstaid)/,'aid','First-aid cabinet','Check the seal',true],
+ [/^(aed_|safety_|firstaid)/,'aid','First-aid cabinet','Check the seal'],
  [/^cart_?wash/,'cartwash','Cart wash','Rinse a wheel',true]]
 const SEATS={perch:['Perch',1.12],sofa:['Sofa',.92],beanbag:['Beanbag',.82],picnic:['Picnic table',1.02],bench:['Bench',.98]}
 
@@ -157,6 +156,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
    for(const t of figs){const s=figure(t.prop);t.slug=s;t.name=NAMES[s]||'Friend'}
    for(const t of all){
      if(t.crewOnly&&!crewArea(t.pos.x,-t.pos.z,t.level))continue
+     if(t.kind==='aid'){t.crew=crewArea(t.pos.x,-t.pos.z,t.level);if(!t.crew)t.verb='Have a look'} // guests may peek
      if(t.kind==='seat'){const k=Object.keys(SEATS).find(k=>t.prop.startsWith(k))||'bench';[t.name,t.eye]=SEATS[k]}
      if(t.kind==='label'){
        // who stands here; a figure on an open stand speaks for itself, so the stand stays silent
@@ -195,7 +195,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
    for(const t of grid.get(Math.floor(eye.x/CELL)+','+Math.floor(eye.z/CELL))||[]){
      const b=t.box
      if(b.max.y<low||b.min.y>high||!shown(t.parts[0][0]))continue
-     if(t.kind==='seat'&&work?.on&&!p)continue // a shift with no walker holds the camera
+     if(t.kind==='seat'&&work?.on&&!work.strolling)continue // a shift places its own camera
      b.clampPoint(eye,q);const d=Math.hypot(q.x-eye.x,q.z-eye.z);if(d>REACH)continue
      // ahead means the nearest point or the middle lies within about 63 degrees of the gaze
      const cos=Math.max(...[q,t.mid].map(v=>{const x=v.x-eye.x,z=v.z-eye.z,n=Math.hypot(x,z);return n<.05?1:(x*gaze.x+z*gaze.z)/(n*flat)}))
@@ -225,7 +225,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
    if(sayUntil&&now>sayUntil){say.hidden=true;sayUntil=0}
    if(sat){ // a new viewpoint or a walker takes the camera away: just forget the seat
      const p=sat.walker&&player()
-     if(cam.position.distanceTo(sat.seat)>.05||sat.walker&&!p)release(),sat=null // a new view, or the walk ended
+     if(cam.position.distanceTo(sat.seat)>.05||sat.walker&&!p)sat=null // a new view, or the walk ended
      else if(p&&Math.hypot(p.x-sat.from.x,p.z-sat.from.z)>.3)return stand() // walked off with a stick
      else return prompt('Stand up')
    }
@@ -354,15 +354,12 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
      const seat=t.local.getCenter(new T.Vector3()).setY(0).applyMatrix4(t.matrix).addScaledVector(front,.12);seat.y=t.pos.y+t.eye
      const from=player(),walker=!!from
      cam.position.copy(seat)
+     let off=0 // what the walker's yaw needs added to face out from the seat
      if(walker){
        cam.lookAt(seat.x+front.x,seat.y-.08,seat.z+front.z)
-       // face out, and still let the walker's mouse turn the head
-       const off=Math.atan2(-front.x,-front.z)+from.yaw
-       cam.position.set=function(){return this}
-       cam.rotation.set=(x,y,z,o)=>T.Euler.prototype.set.call(cam.rotation,x,y+off,z,o)
-       dirty()
+       off=Math.atan2(-front.x,-front.z)+from.yaw;dirty()
      }else aim(Math.atan2(front.x,-front.z),-.08)
-     sat={was,turn,yaw,tilt,walker,from,seat:seat.clone()};say.hidden=true;prompt('Stand up')},
+     sat={was,turn,yaw,tilt,walker,from,off,seat:seat.clone()};say.hidden=true;prompt('Stand up')},
    capsule(t){
      const [name,model]=PRIZES[prize=(prize+7)%24];cue('tap_capsule');card(`You got: ${name}`,`Prize ${prize+1} of 24.`,5.5)
      run(t,5,stage=>{
@@ -380,13 +377,24 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
      cam.fov=zoom.fov*.32;cam.updateProjectionMatrix();dirty();prompt('Looking')},
    radio(t){cue('tap_click');card(t.name,'Channel clear. All stations quiet.',3)},
    kit(t){cue('mop');card(t.name,'Cloths folded, spray full, sign ready.',3)},
-   aid(t){cue('tap_click');card(t.name,'Sealed and checked. Call a marshal in an emergency.',3.5)},
+   aid(t){cue('tap_click');card(t.name,t.crew?'Sealed and checked. Call a marshal in an emergency.':/^aed/.test(t.prop)?'A heart starter and two soft pads, charged and ready. In an emergency, call a marshal.':'Bandages, plasters and a cool pack, all in their places. For anything bigger, call a marshal.',3.5)
+     run(t,3,stage=>{ // the box on the right swings open over its contents, and shuts again; nothing leaves it
+       const aed=t.prop.startsWith('aed_'),tray=part(aed?'aid_heart':'aid_box',b=>{
+         b.chamfer(.31,.31,.008,0,0,0,{c:'#fff1cc',r:.002});b.box(.29,.012,.02,0,-.02,-.012,{c:INK})
+         if(aed){b.chamfer(.17,.11,.03,0,.07,-.018,{c:P[1],r:.012});for(const s of[-1,1]){b.chamfer(.09,.1,.018,s*.066,-.09,-.012,{c:'#ffffff',r:.006});b.bar([[s*.066,-.04,-.016],[s*.03,.015,-.02]],.006,{c:INK,n:4,seg:3})}b.ball(.012,.1,.11,-.014,{c:'#8dffb0',glow:true,detail:0})}
+         else{for(const [x,c] of[[-.09,'#ffffff'],[0,P[2]],[.09,'#ffffff']])b.cyl(.036,.09,x,.07,-.022,{c,n:10});for(const [x,c] of[[-.085,P[0]],[0,P[1]],[.085,P[6]]])b.chamfer(.072,.12,.02,x,-.092,-.014,{c,r:.006})}
+       })
+       const hinge=new T.Group(),lid=part(aed?'aid_heartlid':'aid_lid',b=>{const green='#3f9d6c'
+         b.chamfer(.34,.34,.018,.17,0,0,{c:green,r:.006});b.box(.3,.3,.004,.17,0,.012,{c:'#e9f7ee'})
+         for(const [x,y] of[[0,1],[0,-1],[1,0],[-1,0]])b.chamfer(x?.075:.05,y?.075:.05,.006,.17+x*.055,y*.055,-.012,{c:'#fff8e8',r:.002})})
+       const x=.235,y=1.3;at(tray,x,y,.172);at(hinge,x-.17,y,.208);hinge.add(lid);stage.add(tray,hinge)
+       return (k,s)=>{const o=Math.min(ease((s-.15)/.5),ease((2.8-s)/.45));hinge.rotation.y=-2*o}
+     })},
    cartwash(t){cue('tap_foam');card(t.name,'Wheels rinsed. Mind the wet floor.',3)}}
 
- const release=()=>{delete cam.position.set;delete cam.rotation.set}
  function stand(){
    const s=sat;sat=null;if(!s)return
-   release();cam.position.copy(s.was);if(s.walker){cam.quaternion.copy(s.turn);dirty()}else aim(s.yaw,s.tilt)
+   cam.position.copy(s.was);if(s.walker){cam.quaternion.copy(s.turn);dirty()}else aim(s.yaw,s.tilt)
    check()
  }
  function unzoom(){if(!zoom)return;clearTimeout(zoom.timer);cam.fov=zoom.fov;cam.updateProjectionMatrix();zoom=null;dirty();check()}
@@ -417,6 +425,6 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
 
  ready.then(()=>{
    build();setInterval(check,200)
-   if(window.study)window.study.touch={act,check,things,running,gone,get near(){return near},get seated(){return sat?{x:sat.seat.x,y:sat.seat.y,z:sat.seat.z}:null}}
+   if(window.study)window.study.touch={act,check,things,running,gone,get near(){return near},get seated(){return sat?{x:sat.seat.x,y:sat.seat.y,z:sat.seat.z,turn:sat.off}:null}}
  })
 }

@@ -139,7 +139,7 @@ export function brightBypass(){
  }
  const plate=doors.children.find(o=>o.material?.map&&o.position.x===-30&&o.position.y===5.4)
  title('GRIN THEATRE',0,arch(0),58.808,3.46,.47,true,'#241136',plate)
- title('BRIGHT BYPASS  →',4.82,4.03,59.24,3.4,.47,false,'#083246')
+ title('FAMILY ROUTE  →',4.82,4.03,59.24,3.4,.47,false,'#083246')
 
  // Admission curtain. Deeply pleated velvet pipe folds and warm directional footlight spill.
  // The twelve original opaque folds remain behind this skin, including at the sealed center seam.

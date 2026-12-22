@@ -55,6 +55,7 @@ The parts every land uses.
 |---|---|
 | [clock.mjs](clock.mjs) | One clock for everything that moves. |
 | [hour.mjs](hour.mjs) | What RAIL and the car park do when the Turn of the Tide reaches them: moon lamps light in a row, the departure flaps turn over, the row posts nod and their kites jump. |
+| [march.mjs](march.mjs) | The Lantern March: a small parade out of the crew lane, once round the Loop ring above the spring, and home again. |
 | [motion.mjs](motion.mjs) | The crowd on the move. Walkers stroll along street paths in the people.mjs figures: one instanced model per people, with the legs, arms and head driven in the shader, so a planted foot stays put and nothing is swapped between frames. |
 | [moves-machines.mjs](moves-machines.mjs) | The machines people came to see. |
 | [moves-small.mjs](moves-small.mjs) | The many small things: leaves stir and the boards on rods swing a little. |
@@ -152,6 +153,7 @@ The parts every land uses.
 |---|---|
 | [crew-backs.mjs](crew-backs.mjs) | The backs of things. Walls and cupboard ends that a crew member passes every day and that used to be blank: what gets pinned up, hung up and grown there. |
 | [crew-boards.mjs](crew-boards.mjs) | What the crew boards say. Each prop has a blank panel; this file writes on it: live orders, aisle letters, temperatures. |
+| [crew-clear.mjs](crew-clear.mjs) | Cart ways. The first plan's furniture is drawn from its own files, and some of it stands where the park plan now has a door, an aisle or a lift. |
 | [crew-doors.mjs](crew-doors.mjs) | The line between shop and crew side. |
 | [crew-front.mjs](crew-front.mjs) | The south front of the crew wing, beside the arrival road. |
 | [crew-garden.mjs](crew-garden.mjs) | Roof garden: a winding stone walk, raised beds with real planting, vines and lamps on the pergola, and a round lookout at the south end where the crew can see the whole car park, the harbour and the train line. |
@@ -163,6 +165,7 @@ The parts every land uses.
 | [crew-rooms.mjs](crew-rooms.mjs) | The rooms and street ends nobody had dressed: backstage of Grin, the fire pump room, the east street downstairs, the shore where the tide runs out, the portholes of the lagoon plant and the backs of the dock lifts. |
 | [crew-stock.mjs](crew-stock.mjs) | The stock racks hold the real goods: every open case in Stock control and on the dock's clean racks is filled with one product from the shelves upstairs, so a crew member can find by eye what a guest has ordered. |
 | [crew-street.mjs](crew-street.mjs) | Works Street and Seed Spur: one thing to remember every twenty metres, tied to what is upstairs at that point. |
+| [crew-top.mjs](crew-top.mjs) | The freight dock from above. The train runs past it at roof height, so its tops are part of the ride: painted berth numbers on the canopy, a mossy low roof under the rail, a ring-toss court beside the hatch and a hoarding the crew painted for guests. |
 | [crew-under.mjs](crew-under.mjs) | Pictures for the Underway. Every lift down here has a round picture on a post that says where it comes up, big enough to steer by from the far end of the street. |
 | [crew-wardrobe.mjs](crew-wardrobe.mjs) | The costume wall at the end of the rehearsal hall: four bulb-lit alcoves with a whole character waiting in each, a mirror between them, drawers below and hats on top. |
 | [crew-yard.mjs](crew-yard.mjs) | The waste yard behind the dock hall: a walled court with a compactor, a baler and six sorting chutes under one low roof. |

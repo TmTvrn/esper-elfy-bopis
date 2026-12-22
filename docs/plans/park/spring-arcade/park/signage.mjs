@@ -160,7 +160,7 @@ const EMBLEM={
  crew(g,a,b){rr(g,14,24,72,52,20);g.fillStyle=b;circ(g,50,50,14);rr(g,36,10,28,10,5);rr(g,22,80,56,10,5)},
  under(g,a,b){g.lineWidth=10;for(const r of[42,26]){g.beginPath();g.arc(50,68,r,PI,tau);g.stroke()}rr(g,6,68,88,9,3);g.strokeStyle=b;line(g,[[14,88],[86,88]],8);g.fillStyle=b;circ(g,50,58,8)}
 }
-function emblem(g,k,x,y,s,a,b){g.save();g.translate(x,y);g.scale(s/100,s/100);g.fillStyle=g.strokeStyle=a;EMBLEM[k](g,a,b);g.restore()}
+export function emblem(g,k,x,y,s,a,b){g.save();g.translate(x,y);g.scale(s/100,s/100);g.fillStyle=g.strokeStyle=a;EMBLEM[k](g,a,b);g.restore()}
 
 // ---------- land frames
 // Outline round a w x h board, at least m outside it, in that land's shape. u scales the ornament.
