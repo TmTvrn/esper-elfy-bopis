@@ -245,6 +245,8 @@ for k,runs in stock.items():
             vertical=i!=2
         # Clock Garden: L3/E stood dead centre in the open south frontage. It now stands against the east wall, just south of L3/W.
         if k=='L3' and i==2:u,v,vertical=x+w-.65,z+2.15,True
+        # Crawler Canyon: the pit cabinet and its cast cards stand back in the Pop Ops bay, clear of the Radbug.
+        if k=='R2' and i==1:u,v=31.8,79.3
         if k=='S3':u,v,vertical=-28.7,[23,28,31.5][i],True
         if k=='L1':u,v,vertical=-39.45,[66,71,73][i],True
         if k=='S1':u,v,vertical=[-7.5,-10,-10][i],[6,10,3][i],True
