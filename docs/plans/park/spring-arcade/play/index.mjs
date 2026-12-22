@@ -6,9 +6,13 @@ import products from './products.json'
 import spots from './spots.json'
 import {buildWorld,audit} from './sim/world.mjs'
 import {Shift} from './sim/shift.mjs'
+import {Race} from './sim/race.mjs'
 import {Bot} from './sim/bot.mjs'
 import {burnScene} from './solids.mjs'
 import {Stage} from './stage.mjs'
+import {Goods} from './goods.mjs'
+import {fleet} from './fleet.mjs'
+import {Feel} from './feel.mjs'
 import {Stroll,grounds} from './sim/stroll.mjs'
 import {Vector3} from 'three'
 import {Hud} from './hud.mjs'
@@ -28,7 +32,7 @@ const EYE=1.62,FOV=68
 const CUE={scan:'correct',good:'complete',bad:'wrong',warn:'empty',order:'arrival',car:'arrival'}
 export function workShift(view){
  const {canvas,renderer,world:scene,cam,ctx}=view,query=new URLSearchParams(location.search)
- let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,roam=null,resting=false,out=null,cars=null,yaw=0,pitch=0,from=null,near=null,way=null
+ let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,goods=null,lot=null,mode='shift',feel=new Feel(),hourAt=0,torch=0,roam=null,resting=false,out=null,cars=null,yaw=0,pitch=0,from=null,near=null,way=null
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches
  const button=document.createElement('button');button.id='work-start';button.textContent='Work a shift';button.onclick=()=>open()
  document.querySelector('header>div').append(button)
@@ -57,25 +61,29 @@ export function workShift(view){
  function open(){
    if(roam)stroll(false)
    if(saved)return
-   enter();hud.show(true);hud.intro(!!world)
-   setTimeout(()=>{if(!saved)return;prepare();if(running)return;hud.intro(true)},world?0:60)
+   enter();hud.show(true);hud.intro(!!world,best())
+   setTimeout(()=>{if(!saved||shift)return;prepare();if(running)return;hud.intro(true,best())},world?0:60)
  }
  const plan=()=>world??=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
  function lens(){cam.near=.06;cam.fov=innerWidth<innerHeight?82:FOV;cam.updateProjectionMatrix()}
  function prepare(options={}){
    plan()
-   stage?.dispose();shift=new Shift(world,{seed:+query.get('seed')||1+Math.floor(Math.random()*9999),...options})
-   stage=new Stage(scene,cam,world,still);yaw=shift.me.yaw;pitch=0;from=null;way=null
+   goods??=new Goods(scene,ctx,world);lot??=fleet(scene,layout)
+   const o={seed:+query.get('seed')||1+Math.floor(Math.random()*9999),mode,...options};mode=o.mode
+   stage?.dispose();shift=mode==='4471'?new Race(world,o):new Shift(world,o)
+   stage=new Stage(scene,cam,world,still,goods,lot);lights(true);yaw=shift.me.yaw;pitch=0;from=null;way=null
+   // Start facing the way the line goes.
+   const line=shift.guide()?.path,ahead=line?.find(p=>Math.hypot(p[0]-shift.me.x,p[1]-shift.me.z)>2.2);if(ahead)yaw=shift.me.yaw=Math.atan2(ahead[0]-shift.me.x,ahead[1]-shift.me.z)
    shift.elsewhere=touching;lens();loop.reset();place(1);frame(1,0,performance.now())
  }
  function begin(){
    if(!shift)return;if(shift.done)prepare()
-   look.enabled=true;hud.screen('');running=true;audio.unlock();loop.reset();if(!bot)look.capture()
+   look.enabled=true;feel.unlock();hud.screen('');running=true;audio.unlock();loop.reset();if(!bot)look.capture()
    if(!raf)raf=requestAnimationFrame(tick)
  }
  function close(){
    for(const l of '012BG')share('hold')?.(null,null,l)
-   running=false;bot=null;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0
+   running=false;bot=null;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0;daylight()
    stage?.dispose();stage=null;shift=null;hud.list.hidden=true;hud.screen('');hud.show(false);release();view.back();button.focus()
  }
  function release(){
@@ -85,6 +93,22 @@ export function workShift(view){
    cam.near=saved.near;cam.far=saved.far;cam.fov=saved.fov;cam.updateProjectionMatrix();renderer.setPixelRatio(saved.ratio);saved=null
    window.onresize?.()
  }
+ // ---- the park's lights and its time of day follow the shift, and go back to the visitor's own when it is left
+ const S=()=>window.study||{}
+ function lights(first){
+   const P=S().power;if(!P||!shift)return
+   if(first){saved.hour??=S().hour?.();P.set('all',1,{now:true});S().hour?.(shift.hour);hourAt=performance.now()}
+   let on=0;for(const e of shift.power.splice(0)){P.set(e.key,e.value,{now:e.now||still,...(e.from?{from:e.from,speed:16}:{})});if(!first&&!e.now)on=e.value===1?1:on||-1}
+   if(on>0)feel.wake();else if(on<0)feel.down()
+ }
+ function daylight(){const P=S().power;P?.set('all',1,{now:true});P?.torch(torch=0);if(saved?.hour!=null)S().hour?.(saved.hour)}
+ function hours(now,dt){
+   if(now-hourAt>1000&&shift.options.mode==='shift'){hourAt=now;S().hour?.(shift.hour)}
+   const P=S().power;if(!P)return;const m=shift.me,want=P.at(m.l,m.x,m.z)<.5?1:0;if(Math.abs(want-torch)>.01)P.torch(torch=still?want:torch+(want-torch)*Math.min(1,dt*5));else if(torch!==want)P.torch(torch=want)
+ }
+ // Personal bests stay on this device.
+ const best=()=>{try{return JSON.parse(localStorage.getItem('park.shift.best'))||{}}catch{return {}}}
+ function keep(r){const b=best(),k=r.mode,v=k==='shift'?r.score:r.seconds,old=b[k],better=old==null||(k==='shift'?v>old:v<old);if(better&&(k!=='4471'||r.onTime)){b[k]=v;try{localStorage.setItem('park.shift.best',JSON.stringify(b))}catch{}}return {old,better}}
  // ---- walking without a shift
  const touching=()=>{const t=window.study?.touch;return typeof t?.act==='function'&&t.act()!==false}
  function stroll(on=true){
@@ -127,14 +151,16 @@ export function workShift(view){
  }
  function action(a){
    if(a==='begin')return begin()
+   if(/^start:/.test(a)){mode=a.slice(6);prepare({mode});return begin()}
+   if(a==='choose')return hud.intro(true,best())
    if(a==='leave')return close()
-   if(a==='restart'){prepare();return begin()}
+   if(a==='restart'){prepare({mode});return begin()}
    if(!running)return
    if(roam)return a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?(resting=!!window.study?.map,resting&&look.release(),window.study?.map?.()):a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0
    if(a==='scan')shift.act('use')
    else if(a==='cart')shift.act('cart')
    else if(a==='level')pitch=0
-   else if(a==='mute'){audio.muted=!audio.muted;audio.setMuted(audio.muted);hud.toast(audio.muted?'Sound off':'Sound on')}
+   else if(a==='mute'){audio.muted=!audio.muted;audio.setMuted(audio.muted);feel.muted=audio.muted;hud.toast(audio.muted?'Sound off':'Sound on')}
    else if(a==='toggleView')hud.list.hidden=!hud.list.hidden
    else if(a==='next'){const j=shift.jobs();if(j.length>1)shift.pin(j[(j.findIndex(q=>q.id===shift.job?.id)+1)%j.length].id)}
    else if(a==='releaseMouse'&&bot){running=false;hud.pause()}
@@ -159,8 +185,10 @@ export function workShift(view){
      shift.step(dt,{x:i.x,z:-i.z,run:i.run||Math.hypot(controls.stick.x,controls.stick.z)>.97,slow:i.precise,yaw,pitch});if(m.l!==was&&!m.ramp)yaw=m.yaw
    }
    if(shift.busy!==doing){doing=shift.busy;const k=doing&&(/^Mop/.test(doing.label)?'mop':/bag|Compact/.test(doing.label)?'bin':WORKING[shift.job?.task?.site?.word]);if(k&&!audio.muted)share('cue')?.(k)}
-   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text)}
-   if(shift.done){running=false;look.release();hud.summary(shift.summary())}
+   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text);if(e.tone==='scan')stage.scanned();if(e.tone==='ride')feel.lift(shift.ride?shift.ride.until-shift.t:2);if(e.tone==='arrive')feel.arrive();if(/^.+ has the order/.test(e.text)||/^Order 4471 is/.test(e.text)){hud.stamp(/late$/.test(e.text)?'Handed over':'Collected',still);feel.stamp()}}
+   lights()
+   const pk=stage.packAt;if(shift.busy&&/^Packing/.test(shift.busy.label)){if(pk>.58&&!stage.taped){stage.taped=1;feel.tape()}if(pk>.86&&stage.taped===1){stage.taped=2;feel.label()}}else{stage.taped=0;stage.packAt=0}
+   if(shift.done){running=false;look.release();const r=shift.summary();hud.summary(r,keep(r))}
  }
  const eye={x:0,y:0,z:0,yaw:0}
  function place(a){
@@ -201,14 +229,14 @@ export function workShift(view){
    place(running?alpha:1);cull();view.deck?.(shift.me.l);share('hold')?.(shift.me.x,shift.me.z,shift.me.l)
    const g=shift.guide();near=reach(g)
    if(g.path?.length>1){const w=stage.way&&stage.path===g.path?stage.way:g.path,p=w.find(p=>Math.hypot(p[0]-eye.x,p[1]-eye.z)>1.4)||w.at(-1),b=Math.atan2(p[0]-eye.x,p[1]-eye.z)-yaw;g.bearing=Math.atan2(Math.sin(b),Math.cos(b))}
-   hud.frame(shift,g,near);stage.frame(shift,g,eye,now)
+   hud.frame(shift,g,near);stage.frame(shift,g,eye,now);hours(now,dt||0)
    const t=performance.now();view.draw();cost=performance.now()-t
    // Hold the frame rate by drawing fewer pixels when a machine falls behind.
    spare(dt)
  }
  function tick(now){raf=requestAnimationFrame(tick);if(running)loop.tick(now)}
  // For tests and the scripted run: play without drawing, then draw one frame.
- const api={get on(){return !!raf&&running},open,begin,close,audit:()=>audit(world),get shift(){return shift},get world(){return world},get cost(){return cost},
+ const api={get on(){return !!raf&&running},open,begin,close,audit:()=>audit(world),get shift(){return shift},get world(){return world},get cost(){return cost},get goods(){return goods},get stage(){return stage},
    stroll,get strolling(){return !!roam},
    player(){const m=roam?.me||saved&&shift?.me;return m?{l:m.l,x:m.x,y:m.y,z:m.z,yaw}:null},
    /** Put the walker at a spot, or as near as there is room. Starts a walk if there is none. */
@@ -217,7 +245,7 @@ export function workShift(view){
    /** Advance until test(shift) or for `limit` seconds; returns true if the test passed. */
    run(test,limit=900){for(let i=0;i<limit*60&&!shift.done;i++){fixedUpdate(1/60);if(test?.(shift))return true}return !test},
    look(y,p){shift.me.yaw=yaw=y;shift.me.pitch=pitch=p??pitch},
-   draw(){from=null;frame(1,0,performance.now());return {calls:renderer.info.render.calls,tris:renderer.info.render.triangles}},
+   draw(){from=null;hourAt=-1e6;if(shift){const w=S().power;for(let i=0;i<90&&w?.tick(.1);i++);torch=w&&w.at(shift.me.l,shift.me.x,shift.me.z)<.5?1:0;w?.torch(torch)}frame(1,0,performance.now());return {calls:renderer.info.render.calls,tris:renderer.info.render.triangles}},
    play(){loop.reset();if(!raf)raf=requestAnimationFrame(tick)}}
  if(query.get('shift')==='bot')setTimeout(()=>api.auto().play(),0);else if(query.has('shift'))setTimeout(open,0)
  return api

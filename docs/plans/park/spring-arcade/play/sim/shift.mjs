@@ -9,14 +9,18 @@ export const DEFAULTS={
  seed:1, length:720,
  pickFrom:'shelf',      // 'shelf' uses reserve as the backup. 'reserve' sends every pick to stock control.
  minReserve:3,          // smallest reserve per product at opening; the schedule averages 1.6, too thin for a shift
+ mode:'shift',         // 'practice' is one order and no clock
+ overtime:80,          // seconds the shift may run on for guests who still wait
  patience:240, late:120, // a guest leaves after `patience` seconds; a handoff within `late` of pulling in is on time
 }
+const CREW=['Moss','Tikka','Orrin','Bell'], CREWSIDE=/^(WORK|CREW|BRIEF|HUSH|CAFE|PLAY|PERF)$/
 const GUESTS=['Tavi','Brumm','Quenna','Ozzil','Nuvo','Lirr','Pim','Sorrel','Vekk','Jund','Ambra','Zeph','Orla','Dax','Mirro','Fenn','Uli','Kesh','Wren','Bodo','Issa','Hob','Yarrow','Tock']
 const LETTERS='ACDEFHJKLMNPRTUVWXY'
 export const LEVEL={0:'Station',1:'Loop',2:'Attic',B:'Underway',G:'Grin'}, DECK=LEVEL
 /** Seconds a lift or stair takes. */
 export const takes=(world,link,from,to)=>(link.kind==='lift'?2.4:1.6)+Math.abs(world.levels[to]-world.levels[from])*(link.kind==='lift'?.2:.35)
 const CLASS={ambient:'Ambient',chilled:'Chilled',frozen:'Frozen'}
+const over=o=>['done','missed','returned'].includes(o.state), ORDER=['frozen','chilled','ambient']
 const near=(a,l,s,r)=>a.l===l&&!a.ramp&&Math.hypot(a.x-s[0],a.z-s[1])<=r
 // verb and seconds for each word a plan job may use; any other word gets a plain two seconds
 const WORK={fill:['Fill it',2.2],face:['Face it up',2],mop:['Mop',2.6],wind:['Wind it',3],tray:['Clear the trays',1.8],hand:['Hand it over',1.2],till:['Count the till',2.4],count:['Count',2.4],escort:['Show the way',1.6],fetch:['Fetch it',1.2],return:['Take it back',1.4],dirty:['Clear it away',2],valve:['Turn the valve',2.4],call:['Answer the call',1.8],scan:['Scan',.8],bench:['Sort the bench',2],pick:['Pick',1]}
@@ -33,51 +37,80 @@ export class Shift{
    this.cart={l:c.l,x:c.x,z:c.z,stand:c.stand,yaw:Math.PI,held:false,totes:[null,null,null,null]}
    this.t=0;this.n=0;this.orders=[];this.cars=[];this.tasks=[];this.events=[];this.done=false
    this.hand=null;this.choice=null;this.busy=null;this.ride=null;this.job=null;this.pinned=null;this.line=null
-   this.bins=world.of('bin').map((b,i)=>({...b,fill:.25+.12*i,rate:.0010+.0002*this.rng.next()}))
-   this.lit=new Set();this.mess=0;this.no=4473
-   this.stats={onTime:0,late:0,missed:0,lines:0,right:0,slips:0,scans:0,refills:0,cleaned:0,helped:0,cartons:0,trips:0}
+   this.bins=world.of('bin').map((b,i)=>({...b,fill:.15+.55*this.rng.next(),rate:.0006+.0005*this.rng.next()}))
+   this.power=[];this.lights=new Map();this.mess=0;this.no=4473
+   this.stats={onTime:0,late:0,missed:0,lines:0,right:0,slips:0,scans:0,refills:0,cleaned:0,helped:0,cartons:0,trips:0,power:0}
    this.schedule();this.think()
  }
  say(text,tone='info',extra){this.events.push({text,tone,...extra})}
  // ---------------------------------------------------------------- the day
  schedule(){
+   if(this.options.mode==='practice'){this.agenda=[];return this.order(2,true)}
    const T=this.options.length/720,q=this.agenda=[],at=(t,f)=>q.push([t*T,f])
-   at(0,()=>this.order(2,true));at(62,()=>this.order(1,true));at(150,()=>this.order());at(232,()=>this.order(2,true))
-   for(const t of [285,318,360,410])at(t,()=>this.order(0,false,t===285?'chilled':t===360?'frozen':''))   // the rush, with a cold run in it
-   at(262,()=>this.change());at(385,()=>this.change())
-   for(const t of [340,500])at(t,()=>this.returned())
-   at(525,()=>this.order(2,true))
-   at(1,()=>this.departments('open',2))
-   at(645,()=>this.departments('close',2))
-   for(const t of [100,400])at(t,()=>this.delivery())
+   // Before the doors open only the crew side has light. The first land is the player's, the rest of the crew do theirs.
+   const lands=this.world.of('power'),near=lands.slice().sort((a,b)=>this.far(a)-this.far(b)),mine=near[0],spare=near.slice(1).filter(s=>s.l!=='G').at(this.rng.int(0,1))
+   this.light('all',0,null,true);for(const [k,r] of Object.entries(this.world.rooms))if(CREWSIDE.test(r.p)||r.level==='B')this.light(k,1,null,true);this.light('underB',1,null,true)
+   if(mine)at(1,()=>this.switchOn(mine,'open'))
+   near.filter(s=>s!==mine&&s!==spare).forEach((s,i)=>at(16+i*9,()=>this.flip(s,1,true)))
+   if(spare)at(58,()=>this.switchOn(spare,'open'))
+   at(5,()=>this.order(2,true));at(75,()=>this.order(1,true));at(165,()=>this.order());at(250,()=>this.order(2,true));at(310,()=>this.order(2,true))
+   const odd=this.options.rare??(this.rng.next()*3|0),grin=lands.find(s=>s.l==='G') // two rare evenings, never both
+   for(const t of odd===2&&grin?[372,405,480]:[372,405,440,480])at(t,()=>this.order(0,t===440,t===372?'chilled':t===480?'frozen':''))   // the rush, with a cold run in it
+   at(292,()=>this.change());at(425,()=>this.change())
+   for(const t of [350,510])at(t,()=>this.returned())
+   if(odd===1&&spare)at(280,()=>this.cut(this.rng.pick(near.filter(s=>s.l!=='G'))))
+   if(odd===2&&grin)at(556,()=>this.lastOrder(grin))
+   // Closing. Lands go down to their cases behind the last guests, then out. The player closes one of them.
+   const last=near.slice().reverse().filter(s=>s!==mine)
+   last.forEach((s,i)=>at(636+i*7,()=>s===spare?this.switchOn(s,'close'):this.flip(s,.25,true)));if(mine)at(690,()=>this.flip(mine,.25,true))
+   at(704,()=>{for(const s of near)if(s!==mine)this.flip(s,0);const c=this.world.of('department').find(d=>d.l==='0');if(c){this.light(c.tag,1);this.cleaning=c}})
+   for(const t of [130,385])at(t,()=>this.delivery())
    for(const t of [210,370,540])at(t,()=>this.spill())
    for(const t of [150,320,480])at(t,()=>this.lost())
    for(let t=80;t<600;t+=48)at(t,()=>this.chore())
    for(let t=20;t<700;t+=11)at(t,()=>this.shopper())
    q.sort((a,b)=>a[0]-b[0])
  }
- get phase(){const p=this.t/this.options.length;return p<.16?'Opening':p<.38?'Steady':p<.68?'Rush':p<.88?'Easing off':'Closing'}
- order(want,easy,temp){
-   const {rng,world,ledger}=this,open=this.orders.filter(o=>!['done','missed','staged'].includes(o.state)&&!o.bay)
+ get phase(){if(this.options.mode==='practice')return 'Practice';const p=this.t/this.options.length;return p<.1?'Opening':p<.34?'Morning':p<.57?'Afternoon':p<.78?'Rush':p<.87?'Evening':'Closing'}
+ /** Time of day, 0 to 24. The shift is one working day: in before sunrise, out after dark. */
+ get hour(){return this.options.mode==='practice'?10:5.5+16*Math.min(1,this.t/this.options.length)}
+ // ---------------------------------------------------------------- lights
+ light(key,value,from,now){this.lights.set(key,value);this.power.push({key,value,from,now})}
+ flip(s,v,said){if(this.lights.get(s.key)===v)return;this.light(s.key,v,s.stand);if(said)this.say(`${this.rng.pick(CREW)} ${v===1?'opens':'closes'} ${s.name}`,'crew')}
+ switchOn(s,why){this.task({type:'power',site:s,why,step:0,title:why==='open'?`Open ${s.name}`:why==='close'?`Close ${s.name}`:`Reset the lights in ${s.name}`})}
+ cut(s){this.light(s.key,0,null,true);this.out=s;this.say(`The lights are out in ${s.name}`,'warn');this.switchOn(s,'cut')}
+ /** One last order, from a theatre that has already gone dark. */
+ lastOrder(s){
+   this.flip(s,0);this.order(1,false,'','G');const o=this.orders.at(-1);if(!o||this.by.get(o.lines[0].key).l!=='G')return
+   o.due=Math.min(this.t+110,this.options.length-40);o.late=true;this.late=o;this.say('The last order is in the Grin Theatre. Your torch is on','warn')
+ }
+ order(want,easy,temp,only){
+   const {rng,world,ledger}=this,open=this.orders.filter(o=>!over(o)&&o.state!=='staged'&&!o.bay)
    // The other pickers take what this player has no room for.
-   if(open.length>=4||this.cars.filter(c=>c.state==='in').length>=2&&open.length>=2){this.say(`${rng.pick(['Moss','Tikka','Orrin','Bell'])} takes the next order`,'crew');return}
-   const free=world.addresses.filter(a=>ledger.free(a.key)>0),cold=temp?free.filter(a=>a.temp===temp):[],all=cold.length?cold:free,deck=easy||rng.next()<.62?'0':rng.pick(['1','1','2','G']),some=all.filter(a=>a.l===deck),ok=some.length?some:all
+   if(!only&&(open.length>=3||this.cars.filter(c=>c.state==='in').length>=2&&open.length>=2)){this.say(`${rng.pick(CREW)} takes the next order`,'crew');return}
+   const free=world.addresses.filter(a=>ledger.free(a.key)>0&&(this.options.mode!=='practice'||ledger.shelf(a.key)>1)),cold=temp?free.filter(a=>a.temp===temp):[],all=cold.length?cold:free,deck=only||(easy||rng.next()<.62?'0':rng.pick(['1','1','2','G'])),some=all.filter(a=>a.l===deck),ok=some.length?some:all
    if(!ok.length)return
    const first=easy?ok.slice().sort((a,b)=>this.far(a)-this.far(b))[rng.int(0,Math.min(18,ok.length-1))]:rng.pick(ok)
-   const n=want||rng.pick([1,2,2,2,3,3,4]),lines=[{key:first.key,qty:rng.next()<.18&&ledger.free(first.key)>1?2:1}]
-   const more=ok.filter(a=>a.l===first.l&&a.temp===first.temp&&a.key!==first.key&&Math.hypot(a.x-first.x,a.z-first.z)<45)
-   while(lines.length<n&&more.length){const [a]=more.splice(rng.int(0,more.length-1),1);lines.push({key:a.key,qty:1})}
+   const n=want||rng.pick(temp?[2,3,3]:[1,2,2,2,3,3,4]),lines=[{key:first.key,qty:rng.next()<.18&&ledger.free(first.key)>1?2:1}]
+   const more=(temp?free:ok).filter(a=>a.l===first.l&&(a.temp===first.temp||temp&&a.temp==='ambient')&&a.key!==first.key&&Math.hypot(a.x-first.x,a.z-first.z)<45)
+   if(temp&&n>1){const near=more.filter(a=>a.temp!==first.temp).sort((a,b)=>Math.hypot(a.x-first.x,a.z-first.z)-Math.hypot(b.x-first.x,b.z-first.z)).slice(0,8);if(near.length)lines.push({key:rng.pick(near).key,qty:1})}
+   while(lines.length<n&&more.length){const [a]=more.splice(rng.int(0,more.length-1),1);if(!lines.some(l=>l.key===a.key))lines.push({key:a.key,qty:1})}
    for(const l of lines){l.ask=l.key;l.got=0;l.slip=false;l.from=this.options.pickFrom;ledger.commit(l.key,l.qty)}
    const units=lines.reduce((s,l)=>s+l.qty,0),lead=125+26*units+this.far(first)*.85
    const used=new Set(this.orders.map(o=>o.code));let code;do code=[0,0,0].map(()=>LETTERS[rng.int(0,LETTERS.length-1)]).join('');while(used.has(code))
-   const o={no:this.no++,guest:GUESTS[this.orders.length%GUESTS.length],code,temp:first.temp,lines,made:this.t,due:Math.min(this.t+lead,this.options.length-70),state:'waiting',tote:-1,bay:null}
-   this.orders.push(o);this.say(`New order. ${o.guest}, ${units} item${units>1?'s':''}, due ${this.clock(o.due)}`,'order',{order:o})
+   const o={no:this.no++,guest:GUESTS[this.orders.length%GUESTS.length],code,temp:first.temp,lines,made:this.t,due:this.options.mode==='practice'?Infinity:Math.min(this.t+lead,this.options.length-70),state:'waiting',tote:-1,bay:null,parts:[]}
+   if(this.options.mode==='shift'&&!only){ // most guests drive up, some collect at the counter, and once in a while nobody comes
+     if(world.of('counter').length&&this.orders.length%4===2)o.counter=true
+     else if(!this.ghost&&this.orders.length>=3&&this.t<this.options.length*.5&&rng.next()<.4)this.ghost=o
+   }
+   this.orders.push(o);this.say(`New order. ${o.guest}, ${units} item${units>1?'s':''}${o.due<Infinity?`, due ${this.clock(o.due)}`:''}`,'order',{order:o})
    // Join the trip under way only if nobody on it is in a hurry.
-   if(this.cart.held&&this.picking()&&!this.trip.some(q=>q.due-this.t<95))this.load()
+   if(this.cart.held&&this.picking()&&!this.trip.some(q=>q.due-this.t<125))this.load()
  }
  /** A guest changes their mind: one more thing, or one thing less. Only while there is time to act on it. */
  change(){
-   const {rng,ledger}=this,o=this.orders.find(o=>o.state==='carted'||o.state==='waiting');if(!o||o.due-this.t<70)return
+   const {rng,ledger}=this,o=this.orders.find(o=>!o.changed&&(o.state==='carted'||o.state==='waiting'));if(!o||o.due-this.t<70)return
+   o.changed=true
    const drop=o.lines.length>1&&o.lines.find(l=>!l.got&&!l.dropped&&this.line?.line!==l&&this.hand?.line!==l)
    if(drop&&rng.next()<.35){ledger.release(drop.key,drop.qty);o.lines.splice(o.lines.indexOf(drop),1);this.say(`${o.guest} no longer wants ${this.by.get(drop.key).name}`,'order',{order:o})}
    else{
@@ -103,15 +136,10 @@ export class Shift{
    if(a&&this.ledger.free(a.key)>0){this.ledger.sell(a.key);this.shorts()}
  }
  shorts(){
-   if(this.t<90||this.closing)return
+   if(this.t<90||this.closing||this.options.mode!=='shift')return
    const open=this.tasks.filter(t=>t.type==='refill');if(open.length>=2)return
    const a=this.world.addresses.find(a=>{const r=this.ledger.of(a.key);return a.lane&&r.front+r.behind===0&&r.reserve-Math.max(0,r.committed)>0&&!open.some(t=>t.key===a.key)&&!this.orders.some(o=>o.lines.some(l=>l.key===a.key&&l.got<l.qty))})
    if(a)this.task({type:'refill',key:a.key,step:0,title:`Refill ${a.name}`})
- }
- departments(kind,n){
-   const s=this.world.of('department'),zones=this.orders.filter(o=>o.state==='waiting'||o.state==='carted').flatMap(o=>o.lines.map(l=>this.by.get(l.key).zone))
-   const list=s.slice().sort((a,b)=>(zones.includes(b.tag)-zones.includes(a.tag))||this.far(a)-this.far(b)).slice(0,n)
-   for(const d of list)this.task({type:kind,site:d,step:0,title:`${kind==='open'?'Open':'Close'} ${d.name}`})
  }
  delivery(){
    const s=this.world.of('receive')[0];if(!s)return
@@ -138,7 +166,7 @@ export class Shift{
    this.task({type:'guest',site:{...here,y:1.4,x:here.stand[0],z:here.stand[1]},want,step:0,title:`Help a lost guest by ${here.name}`})
  }
  task(t){t.made=this.t;t.id=(this.tid=(this.tid||0)+1);t.state='open';this.tasks.push(t);this.say(t.title,'task',{task:t})}
- clock(t=this.t){const m=Math.floor(8*60+45+t/this.options.length*12.25*60),h=Math.floor(m/60);return `${(h+11)%12+1}:${String(m%60).padStart(2,'0')}`}
+ clock(t=this.t){if(this.options.mode==='practice')return 'No clock';const m=Math.floor(5.5*60+t/this.options.length*16*60),h=Math.floor(m/60);return `${(h+11)%12+1}:${String(m%60).padStart(2,'0')}`}
  get closing(){return this.t>this.options.length*.89}
  // ---------------------------------------------------------------- time
  step(dt,input={}){
@@ -162,42 +190,54 @@ export class Shift{
    }
    if(this.cart.held){const c=cartAt(this.me);Object.assign(this.cart,{l:this.me.l,x:c.x,z:c.z,yaw:this.me.yaw+(this.me.swing||0),y:this.me.y})}
    // guests pull in when they said they would
-   for(const o of this.orders)if(!o.bay&&this.t>=o.due&&o.state!=='done'&&o.state!=='missed'){
-     const free=this.world.of('bay').filter(b=>!this.cars.some(c=>c.bay===b&&c.state!=='gone'));if(!free.length)continue
+   if(this.options.mode==='practice'){const o=this.orders[0];if(o?.state==='staged'&&o.due===Infinity)o.due=this.t+1}
+   for(const o of this.orders)if(!o.bay&&this.t>=o.due&&!over(o)){
+     if(o===this.ghost){ // held for a while, then it goes back on the shelf
+       if(o.state==='staged'&&this.t-o.due>60&&!o.unclaimed){o.unclaimed=true;this.task({type:'unclaimed',site:this.stage(o.parts[0].temp),order:o,step:0,title:`${o.guest} never came. Put ${o.code} back into stock`})}
+       continue
+     }
+     const free=this.world.of(o.counter?'counter':'bay').filter(b=>!this.cars.some(c=>c.bay===b&&(c.state==='in'||c.state==='out'&&this.t-c.left<3)));if(!free.length)continue
      const c={order:o,bay:this.rng.pick(free),at:this.t,state:'in',hue:this.cars.length};o.bay=c.bay;o.car=c;this.cars.push(c)
-     this.say(`${o.guest} is in bay ${c.bay.tag}`,'car',{order:o})
+     this.say(`${o.guest} is ${o.counter?'at the counter':'in bay '+c.bay.tag}`,'car',{order:o})
    }
    for(const c of this.cars){
-     if(c.state==='in'&&this.t-c.at>this.options.patience){
+     if(c.state==='in'&&this.options.mode==='shift'&&this.t-c.at>this.options.patience){
        c.state='out';c.left=this.t;this.miss(c.order)
      }
      if(c.state==='out'&&this.t-c.left>6)c.state='gone'
    }
    for(const b of this.bins){
      b.fill=Math.min(1.3,b.fill+b.rate*dt)
-     if(b.fill>.8&&!b.task&&!this.closing){b.task=true;this.task({type:'bin',site:b,bin:b,step:0,title:`Empty the bin by ${b.tag||'the court'}`})}
+     if(b.fill>.8&&!b.task&&!this.closing&&this.options.mode==='shift'){
+       if(this.tasks.some(t=>t.type==='bin'&&t.state==='open')){b.fill=0;continue} // the rest of the crew have this one
+       b.task=true;this.task({type:'bin',site:b,bin:b,step:0,title:`Empty the bin ${b.tag&&!/^\d*$/.test(b.tag)?'by '+b.tag:'on '+LEVEL[b.l]}`})}
      if(b.fill>=1)this.mess+=dt
    }
    for(const t of this.tasks)if(t.state==='open'){
      if(t.type==='spill')this.mess+=dt
      // Nobody works alone. What you leave long enough, someone else on the crew does.
-     if(this.t-t.made>(t.type==='delivery'?200:130)&&!t.step&&this.job?.task!==t)this.other(t)
+     if(this.t-t.made>(t.type==='delivery'?200:t.type==='power'?t.why==='open'?t.site===this.world.of('power')[0]?60:70:t.why==='close'?45:80:130)&&!t.step&&this.job?.task!==t)this.other(t)
    }
    if(this.inboundAt&&this.t>this.inboundAt){this.inboundAt=0;const n=this.ledger.putAway();if(n)this.say(`${n} units put away in stock control`,'good')}
    if(this.n%30===0){this.shorts();this.think()}
-   if(this.t>=this.options.length){this.done=true;for(const o of this.orders)if(!['done','missed'].includes(o.state))this.miss(o,true);this.say('Shift over','end')}
+   // Nobody is sent away at the last minute: the shift runs on a little while a guest still waits for a bag.
+   const open=this.orders.some(o=>!over(o)&&o!==this.ghost)
+   if(this.t>=this.options.length&&open&&this.options.mode==='shift'&&!this.extra){this.extra=true;this.say('The doors are closed. See the last guests off','order')}
+   if(this.t>=this.options.length+(open?this.options.overtime:0)){this.done=true;for(const o of this.orders)if(!over(o)){if(o===this.ghost)this.back(o);else this.miss(o,true)};this.say('Shift over','end')}
  }
  miss(o,quiet){
    for(const l of o.lines){
      if(l.got){this.ledger.toReserve(l.key,l.got);l.back=l.got;l.got=0}
-     const open=l.qty-(l.back||0);if(open>0&&!l.dropped)this.ledger.release(l.key,open)
+     const open=l.qty-(l.back||0)-(this.hand?.line===l?this.hand.n:0);if(open>0&&!l.dropped)this.ledger.release(l.key,open)
    }
-   if(this.hand?.order===o){if(this.hand.key&&this.hand.type==='item'){this.ledger.toReserve(this.hand.key,this.hand.n);this.ledger.of(this.hand.key).committed+=0}this.hand=null;this.choice=null}
+   if(this.hand?.order===o){if(this.hand.key&&this.hand.type==='item'){this.ledger.toReserve(this.hand.key,this.hand.n)}this.hand=null;this.choice=null}
    if(o.tote>=0)this.cart.totes[o.tote]=null
    o.state='missed';this.stats.missed++;this.line=null
    if(!quiet)this.say(`${o.guest} could not wait and left`,'bad',{order:o})
    this.think()
  }
+ /** Nobody came for it: every unit goes home to stock control. */
+ back(o){for(const l of o.lines){if(l.got)this.ledger.toReserve(l.key,l.got);const open=l.qty-l.got-(this.hand?.line===l?this.hand.n:0);if(open>0&&!l.dropped)this.ledger.release(l.key,open);l.back=l.got}if(this.hand?.order===o){if(this.hand.type==='item')this.ledger.toReserve(this.hand.key,this.hand.n);this.hand=null;this.choice=null}if(o.tote>=0)this.cart.totes[o.tote]=null;o.state='returned'}
  // ---------------------------------------------------------------- what to do next
  picking(){return !this.cart.totes.some(o=>o&&o.state==='packed')&&!this.packing}
  get trip(){return this.cart.totes.filter(Boolean)}
@@ -216,18 +256,21 @@ export class Shift{
    }
    for(const o of this.orders)if(o.bay&&(o.state==='staged'||o.state==='walking')){
      const w=this.t-o.car.at,busy=t.length&&this.picking()&&this.job?.id==='trip'&&this.line
-     out.push({id:'o'+o.no,type:'handoff',order:o,title:`Walk ${o.guest}’s order to bay ${o.bay.tag}`,score:(busy&&w<40||t.some(o=>o.state==='packed')&&w<60?1.5:0)-w/1000,due:o.car.at+this.options.late})
+     out.push({id:'o'+o.no,type:'handoff',order:o,title:o.counter?`Take ${o.guest}’s order to the counter`:`Walk ${o.guest}’s order to bay ${o.bay.tag}`,score:(busy&&w<40||t.some(o=>o.state==='packed')&&w<60?1.5:0)-w/1000,due:o.car.at+this.options.late})
    }
-   const base={chore:2.5,spill:2.1,guest:2.1,return:2.45,open:2.3,close:2.3,delivery:2.4,refill:2.6,bin:2.7}
+   // With guests' orders pressing, only a job right at hand is worth a stop.
+   const calm=![...t,...wait].some(o=>o.due-this.t<100)
+   const base={chore:2.5,spill:2.1,guest:2.1,return:2.45,unclaimed:2.2,power:2.3,delivery:2.4,refill:2.35,bin:2.7}
    for(const k of this.tasks)if(k.state==='open'){
      const s=this.placeOf(k),d=s.l===me.l?Math.hypot(s.x-me.x,s.z-me.z):99
-     let score=base[k.type];if(k.step)score=-1;else if((d<11||this.job?.id==='t'+k.id)&&['spill','guest','open','close','chore'].includes(k.type)&&!this.hand)score=.5 // on the way; once started, stay with it
+     let score=base[k.type];if(k.step)score=-1;else if(k.type==='power'&&(this.t<30||k.why==='cut'&&d<60))score=.4;else if((d<(calm?11:3.5)||this.job?.id==='t'+k.id)&&['spill','guest','power','chore'].includes(k.type)&&!this.hand)score=.5 // on the way; once started, stay with it
      out.push({id:'t'+k.id,type:k.type,task:k,title:k.title,score:score+Math.min(d,99)/2000})
    }
    return out.sort((a,b)=>a.score-b.score)
  }
  placeOf(k){
    if(k.type==='refill')return k.step?this.by.get(k.key):this.by.get(k.key).lane
+   if(k.type==='unclaimed'){const p=k.order.parts.find(p=>p.at==='shelf');return p?this.stage(p.temp):this.by.get(k.order.lines[0].key).lane||this.closest('bench')}
    if(k.type==='bin')return k.step?this.world.of('compactor')[0]:k.site
    return k.site
  }
@@ -270,15 +313,16 @@ export class Shift{
      const pack=this.trip.find(o=>o.state==='carted')
      if(pack){
        const b=this.closest('bench');this.packing=true
-       return {text:pack.temp==='ambient'?`Pack and label ${pack.guest}’s order`:`Pack ${pack.guest}’s order with ice and label it`,where:'Packing bench',verb:'Pack',at:b,act:()=>this.work(2.2,'Packing',()=>{pack.state='packed';this.say(`Label ${pack.code} printed for ${pack.guest}`,'good')})}
+       return {text:!pack.lines.some(l=>l.got&&this.by.get(l.key).temp!=='ambient')?`Pack and label ${pack.guest}’s order`:`Pack ${pack.guest}’s order with ice and label it`,where:'Packing bench',verb:'Pack',at:b,act:()=>this.work(2.2,'Packing',()=>{pack.state='packed';pack.parts=ORDER.filter(t=>pack.lines.some(l=>l.got&&this.by.get(l.key).temp===t)).map(temp=>({temp,at:'cart'}));if(!pack.parts.length)pack.parts=[{temp:'ambient',at:'cart'}];this.say(`Label ${pack.code} printed for ${pack.guest}`,'good')})}
      }
-     const st=this.trip.find(o=>o.state==='packed'),s=this.stage(st.temp)
-     return {text:`Stage ${st.guest}’s order in ${CLASS[st.temp]}`,where:'Staging',verb:'Put on the shelf',at:s,act:()=>this.shelve(st)}
+     const st=this.trip.find(o=>o.state==='packed'),part=st.parts.find(p=>p.at==='cart'),s=this.stage(part.temp)
+     return {text:`Stage ${st.guest}’s ${st.parts.length>1?part.temp+' part':'order'} in ${CLASS[part.temp]}`,where:'Staging',verb:'Put on the shelf',at:s,act:()=>this.shelve(st,part)}
    }
    if(j.type==='handoff'){
      const o=j.order
-     if(o.state==='staged')return {text:`Take ${o.guest}’s order ${o.code} from ${CLASS[o.temp]}`,where:'Staging',verb:'Take the order',at:this.stage(o.temp),act:()=>{this.park();o.state='walking';this.hand={type:'order',order:o};this.say(`Bay ${o.bay.tag}, ${o.guest}`,'info')}}
-     return {text:`Walk it to ${o.guest} in bay ${o.bay.tag}`,where:'Drive up',verb:'Check the code',at:o.bay,act:()=>this.code(o)}
+     const part=o.parts.find(p=>p.at==='shelf'),to=o.counter?'at the counter':`in bay ${o.bay.tag}`
+     if(part)return {text:`Take ${o.guest}’s ${o.parts.length>1?part.temp+' part':'order'} ${o.code} from ${CLASS[part.temp]}`,where:'Staging',verb:'Take the order',at:this.stage(part.temp),act:()=>this.collect(o,part)}
+     return {text:`Walk it to ${o.guest} ${to}`,where:o.counter?'Guest care':'Drive up',verb:'Check the code',at:o.bay,act:()=>this.code(o)}
    }
    const k=j.task,at=this.placeOf(k)
    if(k.type==='refill')return k.step
@@ -287,6 +331,13 @@ export class Shift{
         const r=this.ledger.of(k.key),n=this.ledger.fromReserve(k.key,Math.min(r.cap-r.front-r.behind,r.reserve))
         if(!n)return this.finish(k,'Nothing left in reserve','warn')
         this.park();this.hand={type:'box',key:k.key,n,task:k};k.step=1})}
+   if(k.type==='unclaimed'){
+     const o=k.order,part=o.parts.find(p=>p.at==='shelf')
+     if(part)return {text:`Take ${o.guest}’s unclaimed order from ${CLASS[part.temp]}`,where:'Staging',verb:'Take the order',at,act:()=>{k.step=1;this.collect(o,part)}}
+     return {text:`Put ${o.guest}’s order back into stock`,where:'Stock control',verb:'Put it back',at,act:()=>this.work(1.8,'Putting it back',()=>{this.back(o);this.hand=null;this.stats.returns=(this.stats.returns||0)+1;this.finish(k,'Back in stock')})}
+   }
+   if(k.type==='power')return {text:k.title,where:k.why==='cut'?'Power':LEVEL[at.l],verb:k.why==='close'?'Lights down':'Lights on',at,act:()=>this.work(.7,k.title,()=>{
+     this.light(at.key,k.why==='close'?.25:1,at.stand);if(k.why==='cut')this.out=null;this.stats.power++;this.finish(k,k.why==='open'?`${at.name} is awake`:k.why==='cut'?`${at.name} has light again`:`${at.name} is closed`)})}
    if(k.type==='bin')return k.step
      ?{text:'Take the bag to the compactor',where:'Waste bay',verb:'Drop the bag in',at,act:()=>this.work(1,'Compacting',()=>{this.hand=null;this.stats.cleaned++;this.finish(k,'Waste bay done')})}
      :{text:k.title,verb:'Change the bag',at,act:()=>this.work(1.5,'Changing the bag',()=>{this.park();k.bin.fill=0;k.bin.task=false;k.step=1;this.hand={type:'bag',task:k}})}
@@ -296,7 +347,6 @@ export class Shift{
      this.choice={title:`${name(k.key)}. ${k.opened?'The seal is torn and a piece is missing':'Still sealed, box is clean'}`,at,right:k.opened?'aside':'back',options:[{id:'back',label:'Back into stock'},{id:'aside',label:'Set aside'}],on:id=>{
        this.choice=null;const good=id==='back';this.ledger.receive(k.key,1,good);if(good===k.opened)this.slip(good?'That one was opened':'That one was fine to sell');if(good)this.inboundAt=this.t+25
        this.stats.returns=(this.stats.returns||0)+1;this.finish(k,good?'It goes back to reserve':'Set aside',good===k.opened?'warn':'good')}}}}
-   if(k.type==='open'||k.type==='close')return {text:k.title,verb:k.type==='open'?'Lights on':'Lights off',at,act:()=>this.work(.7,k.title,()=>{k.type==='open'?this.lit.add(k.site.tag):this.lit.delete(k.site.tag);this.finish(k,`${k.site.name} is ${k.type==='open'?'open':'closed'}`)})}
    if(k.type==='guest')return {text:k.title,verb:'Talk',at,act:()=>this.direct(k)}
    if(k.type==='delivery'){const c=k.cartons[k.step];return {text:`Scan carton ${k.step+1} of ${k.cartons.length}`,where:'Air freight',verb:'Scan the carton',at,act:()=>this.carton(k,c)}}
  }
@@ -323,10 +373,10 @@ export class Shift{
  }
  /** Another crew member does a job the player left. It counts for the park, not for the player. */
  other(t){
-   t.state='other';const who=this.rng.pick(['Moss','Tikka','Orrin','Bell'])
+   t.state='other';const who=this.rng.pick(CREW)
    if(t.type==='bin'){t.bin.fill=0;t.bin.task=false}
-   if(t.type==='open')this.lit.add(t.site.tag)
-   if(t.type==='close')this.lit.delete(t.site.tag)
+   if(t.type==='power'){this.light(t.site.key,t.why==='close'?.25:1,t.site.stand);this.out=null}
+   if(t.type==='unclaimed')this.back(t.order)
    if(t.type==='delivery'){for(const c of t.cartons)this.ledger.receive(c.key,c.n,!c.damaged);this.inboundAt=this.t+25}
    if(t.type==='refill'){const r=this.ledger.of(t.key),n=this.ledger.fromReserve(t.key,Math.min(Math.max(0,r.cap-r.front-r.behind),Math.max(0,r.reserve-r.committed)));if(n)this.ledger.toShelf(t.key,n)}
    this.say(`${who} did it: ${t.title.toLowerCase()}`,'crew')
@@ -410,15 +460,23 @@ export class Shift{
    line.got+=n;this.hand=null;this.choice=null;if(line.got>=line.qty)this.line=null
    this.say(`In tote ${i+1}`,'good')
  }
- shelve(o){
+ /** Each temperature has its own shelf. The order is ready once every part is on one. */
+ shelve(o,part){
+   part.at='shelf'
+   if(o.parts.some(p=>p.at==='cart')){this.say(`${CLASS[part.temp]} part is on its shelf`,'good');return}
    const total=o.lines.filter(l=>l.got).length
    this.cart.totes[o.tote]=null;o.tote=-1
    if(!total){o.state='missed';this.stats.missed++;this.say(`Nothing left to hand over. ${o.guest} was refunded`,'warn')}
-   else{o.state='staged';this.say(`${o.guest} is ready in ${CLASS[o.temp]}`,'good')}
+   else{o.state='staged';this.say(`${o.guest} is ready in ${o.parts.map(p=>CLASS[p.temp]).join(' and ')}`,'good')}
    if(!this.trip.length)this.packing=false
  }
+ collect(o,part){
+   this.park();part.at='hand';const n=o.parts.filter(p=>p.at==='hand').length;this.hand={type:'order',order:o,n}
+   if(n<o.parts.length)this.say(`${n} of ${o.parts.length} parts. The ${o.parts.find(p=>p.at==='shelf').temp} one is next`,'scan')
+   else if(o.bay){o.state='walking';this.say(o.counter?`Counter, ${o.guest}`:`Bay ${o.bay.tag}, ${o.guest}`,'info')}
+ }
  code(o){
-   const wrong=o.tried?false:this.rng.next()<.18,shown=wrong?this.rng.pick(this.orders.filter(q=>q!==o).map(q=>q.code).concat('KVT')):o.code
+   const wrong=o.tried||this.options.mode==='practice'?false:this.rng.next()<.18,shown=wrong?this.rng.pick(this.orders.filter(q=>q!==o).map(q=>q.code).concat('KVT')):o.code
    this.choice={title:`${o.guest} shows ${shown}. Your label says ${o.code}`,at:o.bay,right:wrong?'no':'yes',code:[shown,o.code],
      options:[{id:'yes',label:'They match. Hand it over'},{id:'no',label:'They do not match'}],on:id=>{
        this.choice=null
@@ -427,7 +485,7 @@ export class Shift{
        this.hand=null;o.state='done';o.handed=this.t;const c=o.car;c.state='out';c.left=this.t
        const ok=this.t-c.at<=this.options.late;this.stats[ok?'onTime':'late']++
        for(const l of o.lines)if(l.got)this.ledger.handOver(l.key,l.got)
-       this.say(ok?`${o.guest} has the order, on time`:`${o.guest} has the order. A bit late`,ok?'good':'warn',{order:o});this.job=null
+       this.say(ok?`${o.guest} has the order, on time`:`${o.guest} has the order. A bit late`,ok?'good':'warn',{order:o});this.job=null;if(this.options.mode==='practice')this.done=true
      }}
  }
  direct(k){
@@ -457,14 +515,14 @@ export class Shift{
  }
  // ---------------------------------------------------------------- the end
  summary(){
-   const s=this.stats,due=this.orders.filter(o=>['done','missed'].includes(o.state)),pct=(a,b)=>b?Math.round(100*a/b):100
+   const s=this.stats,due=this.orders.filter(o=>['done','missed'].includes(o.state)&&!(o===this.ghost)),pct=(a,b)=>b?Math.round(100*a/b):100
    const lines=due.flatMap(o=>o.lines),right=due.filter(o=>o.state==='done').flatMap(o=>o.lines).filter(l=>!l.slip&&l.got>=l.qty)
    const shelves=this.world.addresses,full=shelves.filter(a=>this.ledger.shelf(a.key)>0)
    const sources=this.bins.length+1
-   const clean=Math.max(0,Math.round(100*(1-this.mess/(sources*Math.max(1,this.t))))),score=Math.round(.45*pct(s.onTime,due.length)+.25*pct(right.length,lines.length)+.15*clean+.15*Math.min(100,14*(s.refills+s.helped+s.cleaned+(s.chores||0)+(s.returns||0)+s.cartons/4)))
+   const clean=Math.max(0,Math.round(100*(1-this.mess/(sources*Math.max(1,this.t))))),score=Math.round(.45*pct(s.onTime,due.length)+.25*pct(right.length,lines.length)+.15*clean+.15*Math.min(100,14*(s.refills+s.helped+s.cleaned+(s.chores||0)+(s.returns||0)+s.power+s.cartons/4)))
    return {score,orders:due.length,handed:s.onTime+s.late,onTime:pct(s.onTime,due.length),rightItems:pct(right.length,lines.length),
      shelvesFilled:pct(full.length,shelves.length),refills:s.refills,clean:Math.max(0,Math.round(100*(1-this.mess/(sources*Math.max(1,this.t))))),
-     metres:Math.round(this.me.walked),helped:s.helped,cartons:s.cartons,chores:s.chores||0,returns:s.returns||0,slips:s.slips,missed:s.missed}
+     metres:Math.round(this.me.walked),helped:s.helped,cartons:s.cartons,mode:this.options.mode,seconds:Math.round(this.t),power:s.power,chores:s.chores||0,returns:s.returns||0,slips:s.slips,missed:s.missed}
  }
 }
 export {turn}

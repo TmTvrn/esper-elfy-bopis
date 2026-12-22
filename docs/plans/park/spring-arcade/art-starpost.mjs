@@ -730,6 +730,7 @@ function postmaster(b,glass,prints){
    compass(b,(x,z,t)=>coin(.012+t,x,z),.027,.027,.005)
  }
 
+ if(!ctx.P.streets){
  // Double-deck impulse bay on the west face. The concealed stock in fittings
  // reaches x -18.377. All rails, tins and prints stay inside the rolled lip.
  const A=(z,y,d=0)=>[-18.389-d,y,z]
@@ -803,11 +804,12 @@ function postmaster(b,glass,prints){
  }
  for(const z of [3.117,5.883])compass(b,shelf(z,.706,.024),.052,.062,.007)
 
+ }
  // Share the swivel joints, miniatures, facial details and the existing
  // label sheet with the clerks at the west end of this bank.
  const kit={patch,offset,rings,pebble,cord,stitch,expression,print}
  for(let k=0;k<4;k++){
-   const x=-30.05+k*2.4
+   const x=(ctx.P.streets?-32.45:-30.05)+k*2.4
    dispatchClerk(b,x,k,kit)
  }
  labels.finish({map:texture})
@@ -914,8 +916,40 @@ function dispatchClerk(b,x,k,{patch,offset,rings,pebble,cord,stitch,expression})
    patch((u,v)=>[x+.067+u,y,4.966+v],w,d,c)
 }
 
+// Small useful things on a till front, one kind to a bay: batteries, cards, stamps, wrap, pins. No food at the tills.
+function sundry(b,F,kind,seed){
+ const brick=(u,v,w,h,d,c,z=0)=>{
+   const p=(s,t,e)=>F(u+s*w/2,v+t*h/2,z+e*d)
+   b.quad(p(-1,-1,1),p(1,-1,1),p(1,1,1),p(-1,1,1),c,.8,.95,1.2,1.1)
+   b.quad(p(-1,1,1),p(1,1,1),p(1,1,0),p(-1,1,0),c,1.3)
+   for(const s of [-1,1])b.quad(p(s,-1,1),p(s,-1,0),p(s,1,0),p(s,1,1),c,.6)
+ }
+ const gem=(u,v,z,r,c)=>{const p=k=>F(u+r*sin(k*PI/2),v+r*cos(k*PI/2),z);for(let k=0;k<4;k++)b.tri(p(k),p(k+1),F(u,v,z+r*.45),c,.7+.2*k)}
+ const hue=j=>['#ff5c8a','#2fd6c4','#ffcf3a','#7a5cff','#ff8a3a','#4aa8ff'][(j+seed)%6]
+ if(kind===0)for(let j=0;j<6;j++){
+   const u=(j%3-1)*.145,v=j<3?.12:.35
+   brick(u,v,.122,.19,.008,'#1a2140');brick(u,v+.065,.122,.05,.012,hue(j))
+   for(const s of [-1,1]){brick(u+s*.026,v-.028,.034,.11,.03,s<0?'#ffb53a':'#2fd6c4');brick(u+s*.026,v+.032,.018,.012,.024,'#ffe9b0')}
+ }
+ if(kind===1)for(let j=0;j<6;j++){
+   const u=(j%3-1)*.145,v=j<3?.115:.35
+   brick(u,v,.125,.18,.018,j%2?'#fff2d8':hue(j));gem(u,v+.02,.019,.042,j%2?hue(j):'#fff2d8');brick(u,v-.055,.07,.012,.021,'#c78a35')
+ }
+ if(kind===2)for(let j=0;j<12;j++){
+   const u=(j%4-1.5)*.11,v=.09+Math.floor(j/4)*.15
+   brick(u,v,.09,.115,.012,'#fff4dc');brick(u,v,.066,.09,.016,hue(j));gem(u,v,.017,.026,'#fff4dc')
+ }
+ if(kind===3)for(let j=0;j<7;j++){
+   const u=(j-3)*.062
+   brick(u,.235,.05,.43,.05,hue(j));for(let k=0;k<4;k++)brick(u,.08+k*.105,.051,.022,.052,k%2?'#fff2d8':'#ffcf6b')
+ }
+ if(kind===4)for(let j=0;j<6;j++){
+   const u=(j%3-1)*.145,v=j<3?.12:.35
+   brick(u,v,.122,.17,.008,'#f6ecff');gem(u,v-.012,.01,.044,hue(j));gem(u,v+.058,.01,.012,'#ffcf6b')
+ }
+}
 function lane(b,glass,prints,x0,i,addFascia,addLacquer){
- const {box,put}=ctx,x=x0+.35,px=x0+1.475
+ const {box,put}=ctx,x=x0+.35,px=x0+1.475,now=ctx.P.streets
  // Thin carrying handles need four sides, with the ends buried in the rim.
  const beam=(a,d,r,c)=>{
    const v=new T.Vector3(...d).sub(new T.Vector3(...a)).normalize()
@@ -927,10 +961,10 @@ function lane(b,glass,prints,x0,i,addFascia,addLacquer){
  shadow(b,x,4.5,.74,3.04,.08)
  // Inset stripes end short of the existing JOIN arrows.
  for(const s of [-1,1]){
-   for(const [off,w] of [[.57,.023],[.63,.04]])box(px+s*off,.117,8.064,w,.003,4.045,'#dd893a')
-   for(const [z,d] of [[6.101,.025],[6.046,.047],[10.07,.024]])box(px+s*.283,.117,z,.567,.003,d,'#dd893a')
+   for(const [off,w] of [[.57,.023],[.63,.04]])box(px+s*off,.117,now?7.3:8.064,w,.003,now?2.5:4.045,'#dd893a')
+   for(const [z,d] of [[6.101,.025],[6.046,.047],[now?8.55:10.07,.024]])box(px+s*.283,.117,z,.567,.003,d,'#dd893a')
  }
- compass(b,(u,v,d)=>[px+v,.119+d,8.1-u],.259,.143,.003)
+ compass(b,(u,v,d)=>[px+v,.119+d,(now?7.3:8.1)-u],.259,.143,.003)
  // Clipped cornice, brass bump strip, dark toe kick and the lit shelf reveal.
  const body=(y,w,l,k=.064)=>[[-w,-l+k],[-w+k,-l],[w-k,-l],[w,-l+k],[w,l-k],[w-k,l],[-w+k,l],[-w,l-k]].map(([a,c])=>[x+a,y,4.5+c])
  const edge=[[.08,.36,1.513],[.126,.358,1.515,deep],[.297,.358,1.515,teal],[.317,.368,1.519,shine],[.358,.367,1.518,amber],[.371,.357,1.509,bronze],
@@ -968,6 +1002,7 @@ function lane(b,glass,prints,x0,i,addFascia,addLacquer){
      put('stone',x+s*.362,.208,4.5+t*1.303,.018,.027,.027,GOLD,0,0,0,true)
      put('stone',x+s*.362,.208,4.5+t*.58,.015,.022,.022,GOLD,0,0,0,true)
    }
+   if(now){for(let j=0;j<5;j++){const z=4.5+(2-j)*.509;sundry(b,face(fx+s*.017,.453,z,dir),(j+i+(s>0?2:0))%5,i+j);box(fx+s*.01,.955,z,.022,.015,.149,'#fff7a0',0,0,0,true)};continue}
    if(i===7&&s<0)continue // bespoke double-deck display in postmaster
    for(let j=0;j<5;j++){
      const z=4.5+(2-j)*.509,id=[3,0,1,4,5][(j+i+4)%5]
@@ -1098,7 +1133,7 @@ export default function build(){
  group('starpost0')
  const metal=batch('Post office | enamel and brass'),glass=batch('Post office | pneumatic tubes'),prints=batch('Post office | pack labels')
  dispatch(metal,glass)
- spindle(metal,glass,prints)
+ if(!ctx.P.streets)spindle(metal,glass,prints)
  postmaster(metal,glass,prints)
  // Local helpers: f = forward from the wall's back plane (west is forward), z = plan north, y = height above the level origin.
  const P=(k,f,y,z,sx,sy,sz,c,rx=0,ry=0,rz=0,lit=false)=>put(k,XB-f,y,z,sx,sy,sz,c,rx,ry,rz,lit)
@@ -1334,16 +1369,18 @@ export default function build(){
    for(let q=0;q<6;q++)lacqNrm.push(nx,ny,nz)
  }
  LX.forEach((x0,i)=>{
+   const now=ctx.P.streets,cz=now?8.95:10.45
+   if(now&&[5,6,8,9].includes(i))return              // six tills stay; the others made room for the self-pay ring
    lane(metal,glass,prints,x0,i,addFascia,addLacquer)
    const px=x0+1.475                                     // queue pad centre (pad x0+.8 .. x0+2.15)
    // entrance: ink plate with two chevrons whose points face the till
-   box(px,PAD+.004,10.45,1.25,.008,.7,INK)
-   for(const zz of [10.62,10.3])for(const s of [-1,1])
+   box(px,PAD+.004,cz,1.25,.008,.7,INK)
+   for(const zz of [cz+.17,cz-.15])for(const s of [-1,1])
      box(px+s*.24,PAD+.012,zz+.09,.5,.008,.09,GOLD,0,s*.7,0,true)
    // overhead tab, hung on two fine wires from the ceiling
    const hx=px
-   for(const s of [-1,1])beam([hx+s*.4,3.3,10.55],[hx+s*.4,4.5,10.55],.012,PLUM)
-   sign('Join',hx,3.1,10.55,1.0,.34,INK,PI,GOLD)
+   if(!now)for(const s of [-1,1])beam([hx+s*.4,3.3,10.55],[hx+s*.4,4.5,10.55],.012,PLUM)
+   if(!now)sign('Join',hx,3.1,10.55,1.0,.34,INK,PI,GOLD)
    // service end: mint bar and token ring just past the till, facing the Pay exit
    const sx=x0+1.075
    box(sx,PAD+.004,2.35,1.7,.008,.62,INK)
@@ -1454,6 +1491,7 @@ export default function build(){
  // ---------------- Separate SipZip water-bottle spot (reusable bottles, preserving C09 cold-storage separation) ----------------
  // South side beside till 10's exit leg, west of the Site rock (x -10.3..-7.1, z up to 2.07) and clear of the Pay exit (x -20..-14).
  const SX=-11.6, SZ=1.35
+ if(!ctx.P.streets){
  shadow(metal,SX,SZ,.94,.94,.09)
  put('post',SX,Y+.28,SZ,.42,.56,.42,'#2a0f4a')
  put('post',SX,Y+.575,SZ,.44,.03,.44,'#efe6ff')
@@ -1482,6 +1520,7 @@ export default function build(){
  put('stone',SX+.42,Y+1.92,SZ-.2,.038,.038,.038,GOLD,0,0,0,true)
  sign('SipZip',SX+.4,Y+1.7,SZ-.2,.9,.3,'#12061f',-3*PI/4,'#18c8e8')
  sign('Water bottles',SX+.4,Y+1.45,SZ-.2,.8,.14,'#ffffff',-3*PI/4,'#2a0f4a')
+ }
 
  // ---------------- Quick-grab tower (S1/E, C09 preserved): west face dressed for the queue ----------------
  // fittings.mjs faces the tower's stock east, toward the capsule wall, so from the till lanes it read as a bare orange frame.
@@ -1493,13 +1532,14 @@ export default function build(){
    put('box',TX-.02,Y+.95,TZ,.03,1.22,.9,'#3b2554')                            // back panel inside the frame posts
    for(const s of [-1,1])put('box',TX-.032,Y+.95,TZ+s*.45,.022,1.26,.028,amber) // crisp brass side trim
    put('box',TX-.03,Y+1.58,TZ,.016,.05,.92,GOLD,0,0,0,true)                     // lit top edge
-   sign('Quick grabs',TX-.045,Y+1.74,TZ,.86,.2,'#2a1550',W,'#fff0a6')
+   sign(ctx.P.streets?'Stamps and cards':'Quick grabs',TX-.045,Y+1.74,TZ,.86,.2,'#2a1550',W,'#fff0a6')
    compass(metal,face(TX-.05,Y+1.9,TZ,W),.085,.085,.016)
    const ROWS=[['#ff7aa8','#ffe0ee'],['#2fe0c8','#d8fff6'],['#ffb03a','#fff0c8']]
    ROWS.forEach(([c1,c2],r)=>{
      const yl=Y+.52+r*.4
      put('box',TX-.12,yl,TZ,.2,.04,.86,'#241040')                               // ledge
      put('box',TX-.225,yl+.005,TZ,.016,.03,.86,GOLD,0,0,0,true)                 // lit front lip
+     if(ctx.P.streets){for(const s of [-1,1])sundry(metal,face(TX-.12,yl+.02,TZ+s*.2,W),[1,2,4][r],r*3+s);return}
      for(let i=0;i<4;i++){
        const z=TZ+(i-1.5)*.2
        if(r===0&&i%2===1){
@@ -1587,7 +1627,7 @@ export default function build(){
  const mat=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
  const geo=new T.CircleGeometry(1,24)
  const og=ctx.groups.night0
- for(const [x,z,rx,rz] of [[-9.2,6,2.4,5.2],[-10,10,1.5,1.6],[-11.6,1.35,.9,.9]]){
+ if(!ctx.P.streets)for(const [x,z,rx,rz] of [[-9.2,6,2.4,5.2],[-10,10,1.5,1.6],[-11.6,1.35,.9,.9]]){
    const m=new T.Mesh(geo,mat);m.rotation.x=-PI/2;m.position.copy(V(x,Y+.05,z));m.scale.set(rx,rz,1);m.name='pool';og.add(m)
  }
 }

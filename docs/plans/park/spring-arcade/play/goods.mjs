@@ -19,20 +19,24 @@ export class Goods{
        // The pack stands at the front edge of its own side. On an island the drawn side can be the far one.
        const at=[0,f.depth-f.d].map(back=>{const c=back+f.d/2;return {x:a.x+tx*u-a.nx*c,z:a.z+tz*u-a.nz*c}})
        const unit={a,w,h,d:f.d,y:b,sides:at.map(p=>{const ex=Math.abs(tx)*w/2+Math.abs(a.nx)*f.d/2+PAD,ez=Math.abs(tz)*w/2+Math.abs(a.nz)*f.d/2+PAD
-         return {parts:[],n:0,x:p.x,z:p.z,b:[p.x-ex,b-.012,-p.z-ez,p.x+ex,b+h+.03,-p.z+ez]}}),on:true}
+         return {parts:[],n:0,lo:[9,9,9],hi:[-9,-9,-9],x:p.x,z:p.z,b:[p.x-ex,b-.012,-p.z-ez,p.x+ex,b+h+.03,-p.z+ez]}}),on:true}
        units.push(unit)
        for(const s of unit.sides){const q=s.b
          for(let i=Math.floor(q[0]/CELL);i<=Math.floor(q[3]/CELL);i++)for(let j=Math.floor(q[1]/CELL);j<=Math.floor(q[4]/CELL);j++)for(let k=Math.floor(q[2]/CELL);k<=Math.floor(q[5]/CELL);k++){const c=key(i,j,k);(cells.get(c)||cells.set(c,[]).get(c)).push(s)}}
      }
    }
    this.scan(scene,names,cells)
-   for(const p of this.by.values())for(const u of p.units){const s=u.sides[0].n>=u.sides[1].n?u.sides[0]:u.sides[1];u.parts=s.parts;u.n=s.n;u.x=s.x;u.z=s.z;delete u.sides}
+   for(const p of this.by.values())for(const u of p.units){
+   // A few triangles of a shelf edge are not a product: what was found has to fill a fair part of the place.
+   for(const s of u.sides){const e=[0,1,2].map(i=>s.hi[i]-s.lo[i]),wide=Math.max(e[0],e[2]);if(e[1]<u.h*.42||wide<Math.min(u.w,u.h)*.35||s.n<2){s.parts=[];s.n=0}}
+   const s=u.sides[0].n>=u.sides[1].n?u.sides[0]:u.sides[1];u.parts=s.parts;u.n=s.n;u.x=s.x;u.z=s.z;delete u.sides}
  }
  scan(scene,names,cells){
    const inside=(q,x,y,z)=>x>=q[0]&&y>=q[1]&&z>=q[2]&&x<=q[3]&&y<=q[4]&&z<=q[5]
+   const reach=(s,x,y,z)=>{const [a,b]=[s.lo,s.hi],q=s.b;x-=q[0];y-=q[1];z-=q[2];a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.min(a[2],z);b[0]=Math.max(b[0],x);b[1]=Math.max(b[1],y);b[2]=Math.max(b[2],z)}
    const home=(x,y,z)=>cells.get(key(Math.floor(x/CELL),Math.floor(y/CELL),Math.floor(z/CELL)))
    const whole=(s,b)=>inside(s.b,b.min.x,b.min.y,b.min.z)&&inside(s.b,b.max.x,b.max.y,b.max.z)
-   const piece=(o,g,i,extra)=>{box.copy(g.boundingBox||(g.computeBoundingBox(),g.boundingBox)).applyMatrix4(W);const c=box.getCenter(v);for(const s of home(c.x,c.y,c.z)||[])if(whole(s,box)){s.parts.push({o,i,...extra});s.n++}}
+   const piece=(o,g,i,extra)=>{box.copy(g.boundingBox||(g.computeBoundingBox(),g.boundingBox)).applyMatrix4(W);const c=box.getCenter(v);for(const s of home(c.x,c.y,c.z)||[])if(whole(s,box)){s.parts.push({o,i,...extra});s.n++;reach(s,box.min.x,box.min.y,box.min.z);reach(s,box.max.x,box.max.y,box.max.z)}}
    scene.traverseVisible(o=>{
      if(!o.isMesh||!o.geometry?.attributes.position||o.isSkinnedMesh)return
      for(let q=o;q;q=q.parent)if(SKIP.test(names.get(q)||q.name||''))return
@@ -46,7 +50,7 @@ export class Goods{
        const a=(ix?ix[i]:i)*3,b=(ix?ix[i+1]:i+1)*3,c=(ix?ix[i+2]:i+2)*3,L=home(P[a],P[a+1],P[a+2]);if(!L)continue
        for(const s of L)if(inside(s.b,P[a],P[a+1],P[a+2])&&inside(s.b,P[b],P[b+1],P[b+2])&&inside(s.b,P[c],P[c+1],P[c+2]))(mine.get(s)||mine.set(s,[]).get(s)).push(i/3)
      }
-     for(const [s,tris] of mine){s.parts.push({o,tris});s.n+=tris.length/12}
+     for(const [s,tris] of mine){s.parts.push({o,tris});s.n+=tris.length/12;for(const t of tris)for(let c=0;c<3;c++){const q=(ix?ix[t*3+c]:t*3+c)*3;reach(s,P[q],P[q+1],P[q+2])}}
    })
  }
  /** Products with nothing drawn at their place, for the builders. */
@@ -104,23 +108,24 @@ export class Goods{
        m=new T.InstancedMesh(o.geometry,o.material,list.length)
        list.forEach((q,i)=>{if(q.was)M.copy(q.was);else o.getMatrixAt(q.i,M);m.setMatrixAt(i,W.multiplyMatrices(into,o.matrixWorld).multiply(M));if(o.instanceColor){o.getColorAt(q.i,c);m.setColorAt(i,c)}})
      }
-     m.frustumCulled=false;g.add(m)
+     m.frustumCulled=false;m.userData.shared=true;g.add(m)
    }
    g.size=[u.w,u.h,u.d];return g
  }
  /** A printed pack for a product that has no model yet. */
  pack(a){
-   const s=a.size.map(v=>v/1000),k=Math.min(1,.5/Math.max(...s)),[w,h,d]=s.map(v=>Math.max(.03,v*k)),i=sum(a.key),[bg,fg]=PAINT[i%PAINT.length],g=new T.Group()
+   if(/^race\//.test(a.key))a={...a,race:true}
+   const s=a.size.map(v=>v/1000),k=Math.min(1,.5/Math.max(...s)),[w,h,d]=s.map(v=>Math.max(.03,v*k)),i=sum(a.key),[bg,fg]=a.race?[/diamond/.test(a.key)?'#ff5f92':'#2fae9c','#fff3d2']:PAINT[i%PAINT.length],g=new T.Group()
    const c=document.createElement('canvas');c.width=256;c.height=Math.round(Math.min(512,Math.max(96,256*h/w)));const x=c.getContext('2d'),H=c.height
    x.fillStyle=bg;x.fillRect(0,0,256,H);x.fillStyle=fg;x.globalAlpha=.16;for(let r=0;r<12;r++){x.beginPath();x.moveTo(128,H*.4);x.arc(128,H*.4,400,r*.5236,r*.5236+.26);x.fill()}x.globalAlpha=1
-   x.beginPath();x.arc(128,H*.36,Math.min(74,H*.24),0,7);x.fill();x.fillStyle=bg;const n=3+i%4,R=Math.min(48,H*.16);x.beginPath();for(let j=0;j<n*2;j++){const q=j/n*Math.PI,r=j%2?R*.45:R;x.lineTo(128+r*Math.sin(q),H*.36-r*Math.cos(q))}x.fill()
+   x.beginPath();x.arc(128,H*.36,Math.min(74,H*.24),0,7);x.fill();x.fillStyle=bg;const n=3+i%4,R=Math.min(48,H*.16);x.beginPath();if(a.race){if(/circle/.test(a.key))x.arc(128,H*.36,R*.8,0,7);else{x.moveTo(128,H*.36-R);x.lineTo(128+R*.8,H*.36);x.lineTo(128,H*.36+R);x.lineTo(128-R*.8,H*.36)}}else for(let j=0;j<n*2;j++){const q=j/n*Math.PI,r=j%2?R*.45:R;x.lineTo(128+r*Math.sin(q),H*.36-r*Math.cos(q))}x.fill()
    x.fillStyle=fg;x.fillRect(0,H*.66,256,H*.27);x.fillStyle='#231d40';x.textAlign='center';x.textBaseline='middle'
-   const words=a.name.replace(/[·•]/g,'').split(/\s+/),lines=words.length>2||a.name.length>13?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[words.join(' ')]
+   const words=a.name.replace(/[·•◆●]/g,'').split(/\s+/),lines=words.length>2||a.name.length>13?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[words.join(' ')]
    let f=Math.min(H*.2/lines.length*1.1,44);x.font=`800 ${f}px system-ui`;f*=Math.min(1,236/Math.max(...lines.map(l=>x.measureText(l).width)));x.font=`800 ${f}px system-ui`;lines.forEach((l,j)=>x.fillText(l,128,H*.795+(j-(lines.length-1)/2)*f*1.05))
    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8
    const side=new T.MeshStandardMaterial({color:bg,roughness:.6}),face=new T.MeshStandardMaterial({map:t,roughness:.55})
    const m=new T.Mesh(new T.BoxGeometry(w,h,d),[side,side,side,side,face,face]);m.position.y=h/2;m.userData.own=true;g.add(m);g.size=[w,h,d];return g
  }
 }
-/** Free what a copy owns: its cut-out geometry and its own paint, never the park's. */
-export function drop(g){g.removeFromParent();g.traverse(o=>{if(!o.isMesh)return;if(o.userData.own)o.geometry.dispose();else if(o.isInstancedMesh||o.isBatchedMesh)o.dispose?.();if(o.userData.own&&Array.isArray(o.material))for(const m of o.material){m.map?.dispose();m.dispose()}})}
+/** Free what a copy owns: its cut-out shape and its own paint, never the park's. */
+export function drop(g){g.removeFromParent();g.traverse(o=>{if(!o.isMesh)return;const u=o.userData;if(u.shared)return o.dispose?.();o.geometry.dispose();if(!u.own||Array.isArray(o.material))for(const m of [o.material].flat()){m.map?.dispose();m.dispose()}})}

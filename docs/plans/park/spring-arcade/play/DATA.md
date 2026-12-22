@@ -16,7 +16,7 @@ Everything comes from `layout.json`, `stock.json` and `placement-schedule.tsv` a
 
 `x,z` is where the player stands and `ang` the way they look (0 south, pi/2 east, pi north).
 
-Kinds with a full mechanic: `start` or `clockin`, `cart`, `pack` (or `bench` with "pack" or "label" in the note), `stage` (add `temp` of ambient, chilled or frozen), `receive` or `unpack`, `aside`, `compactor`, `bay` (add `tag` and `car:[x,z]`), `bin`.
+Kinds with a full mechanic: `start` or `clockin`, `cart`, `pack` (or `bench` with "pack" or "label" in the note), `stage` (add `temp` of ambient, chilled or frozen), `receive` or `unpack`, `aside`, `compactor`, `bay` (add `tag` and `car:[x,z]`), `counter` (guests who collect on foot), `power` (a land's light switch: add `key`, such as `midway1`, and `name`), `bin`.
 Any other kind is a timed task with the note as its text, so write the note as a short instruction: "Wind the big clock". `fill face mop wind tray hand till count escort fetch return dirty valve call scan` have their own verb and time.
 One job of a kind replaces every fallback of that kind, so write all of them.
 
@@ -25,6 +25,12 @@ One job of a kind replaces every fallback of that kind, so write all of them.
 `spots.json` places a start, two benches and four bins relative to rooms, only while the plan has no job of that kind. Bins in `props` come before those. Pantry Row has no shelf boxes in the plan, so its addresses are spread over its room.
 The spring centre is taken as 0, 28 with a 14.2 m clear eye unless `spring:{x,z,r}` is given.
 An online product without a place on a run is left out of orders and is listed in the audit.
+
+A land without a `power` job gets its switch on the wall nearest its staff door. Without a `counter` job the item tagged `Pickup` is used.
+
+## Products
+
+The unit on a shelf is found by its box: `x y w h d n cols rows` in `stock.json`. A model that stays inside that box, plus a centimetre, is used as the product. One that sticks out, or stands elsewhere, is not found, and a printed pack stands in.
 
 ## Room to work
 

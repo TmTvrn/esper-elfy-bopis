@@ -145,7 +145,7 @@ export function site(){
    put('stone',a,.73,b,1.25,.75,2.16,C[k.charCodeAt(2)%8]);put('round',a,1.14,b,.87,.59,1.4,'#233856')
  }
  for(let i=0;i<9;i++){
-    let x=-95+10*i;plant(x,0,-39,1.6+.45*cos(i),i%2)
+    let x=-95+10*i;plant(x,0,i===8?-46.5:-39,1.6+.45*cos(i),i%2)
  }
  for(let i=0;i<34;i++){
     const t=tau*i/34
@@ -181,7 +181,7 @@ export function site(){
     put('stone',x,17.2+j*.6,60,5-j*.6,1.3,4-j*.48,C[1+j%2])
  for(const x of [-10,10]){
    put('flute',x,1.96,-22,1.77,3.92,1.3,C[1])
-   for(let j=0;j<5;j++){
+   for(let j=0;j<(P.streets?2:5);j++){           // the 9 m fire lane stays open
      const z=-15.8+j*3.85
      put('stone',x*(1-j*.032),1.8,z,1.9,2.6,2.9,C[1+j%2])
      plant(x*(1-j*.032),3.4,z,.9,j%2)
@@ -312,7 +312,7 @@ export function structure(){
  box(-2,10.21,69,84,.41,26,C[2])
  skyline()
  group('shell0')
- for(const x of [-4.25,4.25])for(let j=0;j<4;j++)
+ if(!P.streets)for(const x of [-4.25,4.25])for(let j=0;j<4;j++)
    put('stone',x,.92+j*.58,5+j,1.2+j*.12,1.25,4,C[1+j%2])
  group('Facade')
  // Thick jambs, a glazed clerestory, alternating basalts and gold folds of the front elevation.
@@ -333,7 +333,7 @@ export function structure(){
        if(j%3===1)box(side*40.5,10.6,z,.9,21.2,1.5,C[0])
     }
     // Portal jambs: thick strata at the foot, thinner and paler towards the brow.
-    for(let k=0,y=0;k<7;k++){const th=[2.4,1.1,1.9,.8,1.5,.7,1.2][k];box(side*(5.2+.18*k),y+th/2,.1-.25*(k%3),2.6-.15*k,th,1.6+.5*(k%3),STRATA[k],0,0,DIP*side);y+=th}
+    for(let k=0,y=0;k<7;k++){const th=[2.4,1.1,1.9,.8,1.5,.7,1.2][k];box(side*(5.75+.12*k),y+th/2,.1-.25*(k%3),2.6-.15*k,th,1.6+.5*(k%3),STRATA[k],0,0,DIP*side);y+=th}
  }
  box(0,12.4,-.12,13,15,.5,C[1])
  // The portal rings and dimensional marquee are fitted in sky-coach.mjs.
@@ -344,10 +344,10 @@ export function structure(){
    box(x+3,hi?5:2.85,x>=-70&&x<-44?84.15:81.85,5.85,hi?10:5.7,.2,hi?C[0]:'#286584')
  }
  group('shell0')
- sign('The sixth berth',0,3.36,8.55,5.8,.91)
+ if(!P.streets)sign('The sixth berth',0,3.36,8.55,5.8,.91)
  for(const item of D.items){
    const {k,b,h,l,p,tag}=item,[x,z,w,d]=b,[a,c,f]=D.palette[p]||D.palette.CREW,y=D.levels[l]+item.y
-   if(!item.room&&P.streets)continue            // cores, screens and street pieces come from the new plan (park/streets.mjs)
+   if(P.streets&&(!item.room||P.retired?.includes(D.items.indexOf(item))))continue   // street pieces come from the new plan (park/streets.mjs)
    ctx.own=item.room||null
    group('shell'+l)
    if(k==='screen'&&overlook(item)){
@@ -913,7 +913,9 @@ function skyline(){
  group('roof')
  const R=20.01
  // The atrium's glass eye: a low drum and sixteen panes, with a seed lantern at the pupil.
- put('post',0,R+.8,28,13,1.6,13,C[1])
+ // An open kerb, so the atrium looks up through the glass.
+ {const k=new T.Mesh(new T.CylinderGeometry(13,13,1.6,48,1,true),new T.MeshStandardMaterial({color:C[1],roughness:.8,flatShading:true,side:T.DoubleSide}))
+  k.position.copy(V(0,R+.8,28));group('roof').add(k)}
  {const m=new T.Mesh(new T.SphereGeometry(12,16,5,0,Math.PI*2,0,Math.PI/2),new T.MeshStandardMaterial({color:'#8fe4e8',emissive:'#2a5a78',roughness:.15,metalness:.2,transparent:true,opacity:.55,depthWrite:false,flatShading:true,side:T.DoubleSide}))
   m.scale.y=.4;m.position.copy(V(0,R+1.6,28));m.name='Glass eye';group('roof').add(m)
   for(let i=0;i<16;i++){const a=tau*i/16

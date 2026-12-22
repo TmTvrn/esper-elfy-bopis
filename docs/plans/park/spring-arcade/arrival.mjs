@@ -307,7 +307,7 @@ export function arrival(){
      cutBox([s*(rx+.2),.63,z+depth/2],1.06,.11,depth+.28,honey)
    }
  }
- for(const [i,z] of [-12.85,-10.05,-1.48].entries()){
+ for(const [i,z] of [-12.85,-10.05,ctx.P.streets?-.2:-1.48].entries()){
    arch(z,[6.48,6.06,4.45][i],[3.22,3.32,3.98][i],i?1.16:2.8)
    const y=3.39+i*.18
    // Glowing faceted amber ceiling diamond-lozenge chandelier along the receding arch sightline.
@@ -316,7 +316,7 @@ export function arrival(){
  }
  // Illuminated toy-shop display bays lining the inner arch walls (strictly outside |x|<4.4 so the walk stays wide open).
  for(const s of seams){
-   for(let k=0;k<3;k++){
+   for(let k=0;k<(ctx.P.streets?1:3);k++){
      const z=-10.6+k*2.75, x=s*(4.95-k*.16)
      cutBox([x,1.65,z],.18,2.65,2.28,'#e58644')
      cutBox([x-s*.07,2.92,z],.26,.16,2.38,honey)
@@ -422,7 +422,7 @@ export function arrival(){
    fin(s,8.65,-15.69,2.04,5.63,-1.67)
    fin(s,7.37,-16.86,1.16,3.09,-.4)
    fin(s,8.16,-11.86,1.78,6.47,1.4)
-   for(let [x,z,h] of [[6.22,-17.34,1.31],[5.54,-15.64,1.03],[6.65,-11.71,1.44],[4.87,-2,1.25]])lamp(s*x,z,h)
+   for(let [x,z,h] of [[6.22,-17.34,1.31],[5.54,-15.64,1.03],[6.65,-11.71,1.44],...(ctx.P.streets?[]:[[4.87,-2,1.25]])])lamp(s*x,z,h)
    // Warm lantern garlands draping between each striped kiosk awning and the geode entry shoulders.
    garland([s*7.05,3.34,-18.8],[s*5.95,3.72,-13.45],.52,4,.27)
  }

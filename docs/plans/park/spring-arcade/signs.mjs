@@ -148,7 +148,7 @@ export function signs(){
  }
  // Errand post just inside the entrance. A pickup guest must turn east to Guest care (counter x 7.4..12.4, z 5.1); the counter sign is
  // hidden behind the rock bank from the hall. The north face tells them on the way back that the exit and guest parking are ahead.
- {const court=group('signsErrand'),ex=4.6,ez=2.1,top=3.05
+ if(!ctx.P.streets){const court=group('signsErrand'),ex=4.6,ez=2.1,top=3.05
   box(ex,1.8,ez,.16,3.6,.16,INK)
   put('post',ex,.17,ez,.28,.34,.28,COURT)
   put('post',ex,.34,ez,.265,.045,.265,'#ffd07a',0,0,0,true)

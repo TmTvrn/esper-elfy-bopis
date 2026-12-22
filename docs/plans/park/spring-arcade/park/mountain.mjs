@@ -34,7 +34,8 @@ for(const [x,z,h,r] of [[37,102,47,21],[14,108,32,17],[-65,123,40,24],[83,28,35,
 ridge(-43,84.6,-30,84,13,17,3.4,3.6);ridge(-30,84,-16,84.4,17,11,3.6,2.8);ridge(15,84.4,26,84,11,19,2.8,3.8);ridge(26,84,43,83,19,24,3.8,5)
 
 const inside=(x,z,[a,b,w,d],m=0)=>x>a-m&&x<a+w+m&&z>b-m&&z<b+d+m
-export const SKYLIGHTS=[[26,37,7,10],[27,24,9,9]]
+// Every roof opening in the plan stays clear of rock, and the two agreed ones even before their seats cut them.
+const openings=()=>[[26,37,7,10],[27,24,9,9],...(ctx.P.skylights||[])]
 let rail
 // Highest the rock may stand at a point: clear of the train envelope, platforms, paths and the roof openings.
 function cap(x,z){
@@ -66,7 +67,7 @@ function height(x,z){
 // Moss meadow on the store roof: low rolls, kept off the glass eye, the skylights and the station.
 function meadow(x,z){
  if(x<-40.3||x>40.3||z<.2||z>55.4)return -99
- if(Math.hypot(x,z-28)<13.8||SKYLIGHTS.some(r=>inside(x,z,r,.7))||(Math.abs(x)<21.5&&z>49.5))return -99
+ if(Math.hypot(x,z-28)<13.8||openings().some(r=>inside(x,z,r,.7))||(Math.abs(x)<21.5&&z>49.5))return -99
  return ROOF+.45+Math.pow(noise(x*.14+3,z*.14),2)*2.6
 }
 // What the rock stands on in one cell: the ground, a roof, or (for the lips that overhang a facade) thin air.
@@ -142,7 +143,7 @@ export function mountain(){
      if(lipZ(x,z))h=Math.max(h,Math.abs(p.x)<8.6?18.4:x<-40.3?12.6:19.6+noise(p.x*.33,1)*2.2)
      if(x>40.3&&x<45&&z>11.5&&z<53)h=Math.max(h,18.6+noise(p.z*.3,2)*2.4)
      return Math.max(h,B)})
-   const open=SKYLIGHTS.some(r=>inside(x,z,r,.3))||(B===ROOF&&Math.hypot(x,z-28)<13.4)
+   const open=openings().some(r=>inside(x,z,r,.3))||(B===ROOF&&Math.hypot(x,z-28)<13.4)
    return !open&&Math.max(...top)>B+.3?{B,q,top,hung:B>1&&(z<0||x>40.3)}:null
  }))
  const chunk={south:mesher(),east:mesher(),north:mesher(),far:mesher()}

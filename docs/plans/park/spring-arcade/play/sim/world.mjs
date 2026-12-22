@@ -134,7 +134,7 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
      const [run,f]=hit,q=boxes.get(run.id),[x,z,w,d]=q.b,rot=q.along?q.along==='z':Math.abs(w-run.length)>.001,turn=rooms[q.room]?.turn||0
      const u=turn===2&&!rot||turn===3&&rot||turn===1&&!rot?run.length-f.x:f.x // the run's own west end, wherever it points now
      a=front(q.l,rot?x+w/2:x+u,rot?z+u:z+d/2,w,d,rot,q.face)
-     if(a)Object.assign(a,{l:q.l,y:f.y+f.h/2,w:f.w,h:f.h,face:{n:f.n,cols:f.cols||1,rows:f.rows||1,w:f.w,h:f.h,y:f.y,d:f.d??.04,depth:rot?w:d}})
+     if(a)Object.assign(a,{l:q.l,y:f.y+f.h/2,w:f.w,h:f.h,face:{n:f.n,cols:f.cols||1,rows:f.rows||1,w:f.w,h:f.h,y:f.y,d:f.d??.04,depth:rot?w:d},top:q.h})
    }else{
      const s=(D.addresses||spots.addresses).find(s=>s.fixture===p.fixture)
      if(!s)continue
@@ -171,7 +171,7 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
      const px=c[0]+nx*w/2,pz=c[1]+nz*d/2,s=nav[q.l].easy(px+nx*.7,pz+nz*.7,1.1,(X,Z)=>(X-px)*nx+(Z-pz)*nz>.2)
      if(s){const m=Math.hypot(s[0]-px-nx*.7,s[1]-pz-nz*.7)+(o.prefer?.(nx,nz)||0);if(m<bd){bd=m;best=[px,pz,s,nx,nz]}}
    }
-   if(best)site(kind,q.l,best[0],best[1],{y:Math.min(1.3,q.h*.6),tag:q.tag,...o,stand:best[2],nx:best[3],nz:best[4]})
+   if(best)site(kind,q.l,best[0],best[1],{y:Math.min(1.3,q.h*.6),top:q.h<1.3?q.h:0,tag:q.tag,...o,stand:best[2],nx:best[3],nz:best[4]})
    else notes.push(`${kind} ${q.tag} has no clear side`)
  }
  for(const j of jobs){
@@ -204,6 +204,11 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
    const s=nav[r.level].easy(r.b[0]+r.b[2]/2,r.b[1]+.4,2.4)
    if(s)sites.push({kind:'department',l:r.level,x:r.b[0]+r.b[2]/2,z:r.b[1]+.2,y:1.3,stand:s,tag:k,name:r.name})
  }
+ // The pickup counter by the gate, for guests who collect on foot. Crew stand on the inner side when there is one.
+ if(!given.has('counter')){
+   const q=items.find(q=>/^pick/i.test(q.tag||'')&&/help|counter/.test(q.k));if(q)atBox('counter',q,{tag:'Counter',prefer:(nx,nz)=>nz>0?-.6:0})
+ }
+ switches(D,nav,links,sites,sites.find(s=>s.kind==='stage')||{x:-40,z:28})
  for(const s of spots.jobs){
    if(given.has(s.kind))continue
    const o=anchor(s.near);if(!o){notes.push(`${s.kind} is placed near ${s.near}, which is not in the plan`);continue}
@@ -229,6 +234,25 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
    world.sites=sites.filter(s=>s===b||['start','carts','stage'].includes(s.kind)||keep(s,`${s.word||s.kind} ${s.tag||s.note||''}`.trim()));notes.push(...lost)
  }
  return world
+}
+// Every land has a light switch. The plan names the spot, or it is the wall nearest the land's staff door.
+export const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway',clock:'Clock Garden',collect:'Figure Vault',cloud:'Cloud Garden'}
+function switches(D,nav,links,sites,{x:hx,z:hz}){
+ const home=[hx,hz]
+ const said=sites.filter(s=>s.kind==='power'),done=new Set(said.map(s=>s.key||s.land&&s.land+s.l));for(const s of said)s.key??=s.land?s.land+s.l:s.tag
+ const inside=(ring,x,z)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[u,w]=ring[j];if((b>z)!==(w>z)&&x<(u-a)*(z-b)/(w-b)+a)c=!c}return c}
+ const add=(key,name,l,test)=>{
+   const n=nav[l];if(done.has(key)||!n)return;const doors=links.filter(k=>k.crew&&k.stops[l]).map(k=>k.stops[l]);let best=null,bd=1e9
+   for(let c=0;c<n.part.length;c+=1){
+     if(n.part[c]!==n.main||n.clear[c]<.42||n.clear[c]>.75)continue
+     const x=n.x(c),z=n.z(c),d=(doors.length?Math.min(...doors.map(s=>Math.hypot(s[0]-x,s[1]-z))):0)+.5*Math.hypot(x-home[0],z-home[1])
+     if(d<bd&&test(x,z)){const w=[[0,1],[1,0],[0,-1],[-1,0]].find(([a,b])=>[.5,.7,.9].some(r=>!n.grid.free(x+a*r,z+b*r)));if(w){bd=d;best=[x,z,w]}}
+   }
+   if(best){const [x,z,[a,b]]=best;sites.push({kind:'power',key,name,l,x:x+a*.8,z:z+b*.8,y:1.35,stand:[x,z],nx:-a,nz:-b,tag:key,w:.3,h:.4});done.add(key)}
+ }
+ const by=new Map();for(const q of D.lands||[])if(LANDS[q.land]){const k=q.land+q.level;(by.get(k)||by.set(k,[]).get(k)).push(q)}
+ for(const [k,list] of by)add(k,LANDS[list[0].land],String(list[0].level),(x,z)=>list.some(q=>inside(q.outline,x,z)&&!(q.holes||[]).some(h=>inside(h,x,z))))
+ for(const [k,r] of Object.entries(D.rooms))if(r.level==='G')add(k,r.name,'G',(x,z)=>x>r.b[0]&&x<r.b[0]+r.b[2]&&z>r.b[1]&&z<r.b[1]+r.b[3])
 }
 const burnless=(g,x,z)=>g&&g.cell(x,z)>=0
 

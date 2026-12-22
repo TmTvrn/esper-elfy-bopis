@@ -855,6 +855,6 @@ export default function build(){
    const st=L(-.78,2.1,.04);for(let k=0;k<2;k++)put('box',...st,.2,.06,.04,'#f2559f',0,ry,k*.785+.4);put('round',...L(.82,1.75,.04),.13,.05,.05,'#ff8a2c',0,ry,0)
    // Candidate placard: a clear sign so nobody reads this as the chosen mascot.
    const pl=L(0,.4,1.35);beam([pl[0],.08,pl[2]],[pl[0],.3,pl[2]],.03,'#2b2160')
-   sign('Scarfling · candidate',...pl,1.6,.3,'#2b2160',Math.atan2(fx,-fz),'#ffe9a8')
+   sign(ctx.P.streets?'Scarfling':'Scarfling · candidate',...pl,1.6,.3,'#2b2160',Math.atan2(fx,-fz),'#ffe9a8')
  }
 }

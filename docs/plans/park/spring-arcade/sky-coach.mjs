@@ -100,11 +100,13 @@ export function skyCoach(){
        panel(x,y+.78,-.57,3.66,.07,bronze,gilt)
        if((j+row)%2===0){
          const hx=x+((j*3+row)%3-1)*1.2
-         tri([hx-.3,y-.1,-.6],[hx+.3,y-.1,-.6],[hx,y+.5,-.6],berry,'#5a2a5c',berry)
-         band(hx,y+.62,-.61,.2,.23,.23,ink,'#3a2150',8)
-         tri([hx-.17,y+.78,-.62],[hx-.1,y+1.08,-.62],[hx-.03,y+.8,-.62],ink)
-         tri([hx+.03,y+.8,-.62],[hx+.1,y+1.08,-.62],[hx+.17,y+.78,-.62],ink)
-         band(hx-.08,y+.65,-.63,.04,.05,.05,lit,lit,5);band(hx+.08,y+.65,-.63,.04,.05,.05,lit,lit,5)
+         // Guests at the window, in the same shapes and colours as the crowd inside.
+         const n=((j*5+row*3+(side>0?2:0))%4+4)%4,skin=['#5fe0c4','#ffb45c','#b79bff','#ff8fb0'][n],coat=['#e8485f','#2a7f9a','#f0b53a','#5a3a9a'][n]
+         quad([hx-.36,y-.1,-.6],[hx+.36,y-.1,-.6],[hx+.2,y+.46,-.6],[hx-.2,y+.46,-.6],coat,coat,skin)
+         band(hx,y+.62,-.61,.26,.24,.24,skin,'#fff4d6',10)
+         if(n%2)for(const s of [-1,1]){panel(hx+s*.13,y+.93,-.6,.03,.2,skin,skin);band(hx+s*.13,y+1.05,-.61,.06,.06,.06,sun,lit,6)}
+         else tri([hx-.1,y+.83,-.6],[hx+.1,y+.83,-.6],[hx+.24,y+1.08,-.6],coat,coat,sun)
+         for(const s of n===2?[0]:[-1,1]){const r=n===2?.12:.075;band(hx+s*.1,y+.65,-.63,r,r,r,'#fffbe8','#fffbe8',8);band(hx+s*.1,y+.64,-.65,r*.5,r*.5,r*.5,ink,ink,6)}
        }
        panel(x,y+1.6,-.59,4.22,.28,gilt,sun)
        // Sculpted glowing honey teardrop pendant lantern suspended from each bay arch center!

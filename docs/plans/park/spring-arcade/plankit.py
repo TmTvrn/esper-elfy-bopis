@@ -6,6 +6,8 @@ import authored
 ROOMS0={k:dict(r,b=list(r['b'])) for k,r in rooms.items()}      # as modelled
 ITEMS0=len(solids)
 MOVES={};CLUSTERS=[]
+for i,q in enumerate(solids):q['i']=i          # place in authored.json, so a retired piece is not drawn
+retired=[]
 lands=[];borders=[];routes=[];streams=[];medals=[];walls=[];cores=[];gates=[];edges=[];rails=[];props=[];signs=[];groups=[];crowds=[];walks=[];icons=[];jobs=[];skylights=[[26,37,7,10]]
 parts=[]          # doors, hatch rooms and machines a seat draws itself: dict(kind,level,x,z,ang,...), read by its land file
 SOUTH,EAST,NORTH,WEST=0,pi/2,pi,-pi/2
@@ -66,6 +68,16 @@ def clear(*kinds,where=lambda q:True):
     global ITEMS0
     keep=[q for q in solids if q['room'] or q['k'] not in kinds or not where(q)]
     ITEMS0-=len(solids)-len(keep);solids[:]=keep
+def retire(l,k,tag=None,where=lambda q:True):
+    """Take single pieces out of a room for good (a till, a cart bay). Shelf runs are stock and cannot go."""
+    global ITEMS0
+    out=[q for q in solids[:ITEMS0] if q['l']==l and q['k']==k and (tag is None or q['tag']==tag) and where(q)]
+    assert out and k!='run',(l,k,tag)
+    retired.extend(q['i'] for q in out);ids={id(q) for q in out}
+    solids[:]=[q for q in solids if id(q) not in ids];ITEMS0-=len(out)
+def shift(l,k,tag,to):
+    """New box for one fixture whose drawing a cluster carries."""
+    q,=[q for q in solids[:ITEMS0] if q['l']==l and q['k']==k and q['tag']==tag];q['b']=list(to)
 def back(k):
     """The solid end return each room carries on its back wall, wherever that wall now faces."""
     R=ROOMS0.get(k) or rooms[k];x,z,w,d=R['b'];m=MOVES.get(k)
@@ -152,7 +164,7 @@ def write(streets=True):
         moves.append(dict(id=k,l=r['level'],b=r['b'],to=m))
     D=dict(rooms=rooms,items=solids,palette=palette,floors=floor,holes=holes,levels=Y,exits=exits,clearings=clearings,
         terrain=terrain,boh=BOH,zones=ZONES,site=train.SITE|{'Shelf':shelf},stops=train.STOPS,platforms=train.PLATFORMS,
-        stalls=train.STALLS,track=[[round(v,4) for v in p] for p in train.TRACK],moves=CLUSTERS+moves)
+        stalls=train.STALLS,track=[[round(v,4) for v in p] for p in train.TRACK],moves=CLUSTERS+moves,retired=retired)
     if streets:
         D.update(streets=True,lands=lands,borders=borders,routes=routes,streams=streams,medals=medals,walls=walls,cores=cores,gates=gates,
             edges=edges,rails=rails,props=props,signs=signs,groups=groups,crowds=crowds,walks=walks,icons=icons,jobs=jobs,skylights=skylights,wells=wells)

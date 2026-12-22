@@ -6,10 +6,12 @@ import {readFileSync} from 'node:fs'
 import {world as make,data} from './load.mjs'
 import {audit,rampY} from '../sim/world.mjs'
 import {Shift} from '../sim/shift.mjs'
+import {Race} from '../sim/race.mjs'
 import {Bot,playOut} from '../sim/bot.mjs'
 import {products} from '../data.mjs'
 const W=make(),DT=1/60
 const until=(s,b,f,limit=60*400)=>{for(let i=0;i<limit&&!f();i++)s.step(DT,b.input(DT));assert.ok(f(),'did not get there: '+s.want().text)}
+const solo=s=>{s.agenda.length=0;s.order(2,true);s.step(DT,{})} // one order and nothing else
 
 test('products.json matches the schedule',()=>{
  assert.deepEqual(data().products,products(readFileSync(new URL('../../placement-schedule.tsv',import.meta.url),'utf8')))
@@ -44,21 +46,20 @@ test('the spring ramp climbs from Station to Attic and lets you off at each deck
  assert.equal(s.me.l,'2')
 })
 test('a two-line order goes from shelf to bay and stock goes down',()=>{
- const s=new Shift(W,{seed:3}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0)
- s.step(DT,{});const o=s.orders[0];assert.equal(o.lines.length,2)
+ const s=new Shift(W,{seed:3}),b=new Bot(s);solo(s);const o=s.orders[0];assert.equal(o.lines.length,2)
  const before=o.lines.map(l=>({key:l.key,n:l.qty,shelf:s.ledger.shelf(l.key)}))
  until(s,b,()=>o.state==='staged')
  for(const l of before)assert.equal(s.ledger.shelf(l.key),l.shelf-Math.min(l.n,l.shelf))
  until(s,b,()=>o.state==='done');assert.equal(s.stats.onTime,1);assert.ok(s.ledger.check())
 })
 test('an empty shelf offers reserve, and refilling fills it',()=>{
- const s=new Shift(W,{seed:3,minReserve:12}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0);s.step(DT,{})
+ const s=new Shift(W,{seed:3,minReserve:12}),b=new Bot(s);solo(s)
  const l=s.orders[0].lines[0],r=s.ledger.of(l.key);while(r.front+r.behind)s.ledger.sell(l.key)
  until(s,b,()=>s.choice?.options.some(o=>o.id==='reserve'))
  until(s,b,()=>s.stats.refills===1);assert.equal(r.front+r.behind,r.cap);s.ledger.check()
 })
 test('mistakes are caught: an empty tote is not the right tote',()=>{
- const s=new Shift(W,{seed:3}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0);s.step(DT,{})
+ const s=new Shift(W,{seed:3}),b=new Bot(s);solo(s)
  until(s,b,()=>s.choice?.title==='Which tote?');s.act('choose',3);assert.equal(s.stats.slips,1);assert.ok(s.choice);s.act('choose',0);assert.equal(s.hand,null)
 })
 test('a wrong bay code and a crushed carton cost you if you wave them through',()=>{
@@ -68,7 +69,7 @@ test('a wrong bay code and a crushed carton cost you if you wave them through',(
  assert.equal(s.stats.slips,1);assert.equal(k.state,'done');assert.equal(s.stats.cartons,3);s.ledger.check()
 })
 test('picking from reserve is one setting',()=>{
- const s=new Shift(W,{seed:3,pickFrom:'reserve'}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0);s.step(DT,{})
+ const s=new Shift(W,{seed:3,pickFrom:'reserve'}),b=new Bot(s);solo(s)
  const shelf=s.orders[0].lines.map(l=>s.ledger.shelf(l.key));until(s,b,()=>s.orders[0].state==='staged')
  assert.deepEqual(s.orders[0].lines.map(l=>s.ledger.shelf(l.key)),shelf)
 })
@@ -93,4 +94,23 @@ test('a free walk rides the lifts and the train, and leaves by the gate',()=>{
  const lift=w.links.find(k=>k.kind==='lift'&&!k.crew&&k.stops[0]&&k.stops[2]);s.go('0',...lift.stops[0]);s.use();if(s.choice)s.choose(s.choice.options.findIndex(o=>o.label==='Attic'));run(10);assert.equal(s.me.l,'2')
  for(const [stop,l,next] of [['RAIL','0','SKY'],['SKY','1','TREE'],['TREE','2','RAIL']]){const [a,b,c,d]=D.platforms[stop];s.go(l,(a+b)/2,(c+d)/2);assert.equal(s.stop(),stop);s.use(null);run(6);assert.equal(s.stop(),next)}
  s.go('0',...out.gate);const z=s.me.z;run(6,{z:1,yaw:0});assert.ok(s.me.z>z+5,'walks in from the gate')
+})
+test('practice is one order without a clock',()=>{
+ const s=new Shift(W,{seed:5,mode:'practice'}),b=new Bot(s);for(let i=0;i<60*900&&!s.done;i++)s.step(DT,b.input(DT));assert.ok(s.done);assert.equal(s.stats.onTime,1);assert.equal(s.tasks.length,0);assert.ok(s.ledger.check())
+})
+test('order 4471 keeps the rules of the gray store',()=>{
+ const run=wait=>{const s=new Race(W,{seed:1}),b=new Bot(s,{think:.15});for(let i=0;i<60*240&&!s.done;i++)s.step(DT,s.t<wait?{}:b.input(DT));assert.ok(s.done,s.want().text);return s.summary()}
+ const quick=run(0),slow=run(13);assert.equal(quick.reserve,false);assert.equal(slow.reserve,true);assert.ok(quick.onTime&&slow.onTime);assert.ok(quick.seconds<slow.seconds)
+})
+test('a mixed order is staged by temperature and collected part by part',()=>{
+ const s=new Shift(W,{seed:2}),b=new Bot(s);s.agenda.length=0;s.order(2,false,'chilled');const o=s.orders[0];s.step(DT,{})
+ assert.equal(new Set(o.lines.map(l=>s.by.get(l.key).temp)).size,2);until(s,b,()=>o.state==='staged');assert.equal(o.parts.length,2);until(s,b,()=>o.state==='walking');assert.equal(s.hand.n,2);until(s,b,()=>o.state==='done');s.ledger.check()
+})
+test('an order nobody collects goes back into stock',()=>{
+ const s=new Shift(W,{seed:2}),b=new Bot(s);s.agenda.length=0;s.order(1,true);const o=s.ghost=s.orders[0];until(s,b,()=>o.state==='returned');assert.equal(s.stats.missed,0);s.ledger.check()
+})
+test('the lights: dark at first, every land on by the morning, crew side always, all down at the end',()=>{
+ const s=new Shift(W,{seed:1,rare:1}),b=new Bot(s);s.step(DT,{});assert.equal(s.lights.get('all'),0);assert.equal(s.lights.get('DUG'),1)
+ until(s,b,()=>s.t>220);for(const p of W.of('power'))assert.equal(s.lights.get(p.key),1,p.key)
+ until(s,b,()=>s.t>281);assert.ok(s.out);until(s,b,()=>!s.out);until(s,b,()=>s.t>712);assert.ok(W.of('power').every(p=>s.lights.get(p.key)<=.25))
 })

@@ -3,6 +3,8 @@ import {visitors} from './visitors.mjs'
 import {washstand,pondCeiling,guestSuite} from './care.mjs'
 import {twoPlayer,gameNight,tumbleYard} from './floor-demos.mjs'
 import stock from './stock.json'
+import fillData from './park/fill.json'
+import {facePacks,dress,dressed,stockShelves} from './park/fill.mjs'
 import * as THREE from 'three'
 import {ctx,C,plant,tau,sin,cos} from './model.mjs'
 import boneModUrl from './materials/m04-fossil-understone/m04-fossil-bone-mod-512.webp?inline'
@@ -61,6 +63,7 @@ const family=k=>/glass/.test(k)?'glass':/cold/.test(k)?'cold':/peg|hooks/.test(k
 const mix=(p,q,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(p.slice(i,i+2),16)*(1-t)+parseInt(q.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')
 const brass='#f8cc73',pane='#cdeff2',blank='#efe6d2'
 const QX=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2)
+const stockDecks=tag=>(fillData.blocks[tag]||[]).map(b=>b[0]/1000)
 function shelve(item,y){
  const {box,put,beam}=ctx,{tag,p,b:[x,z,w,d]}=item
  const run=stock[p].find(s=>s.id===tag)
@@ -69,7 +72,8 @@ function shelve(item,y){
  const fam=family(kind),wall=tag.endsWith('/W')
  const rotate=Math.abs(w-L)>.001||Math.abs(w-d)<.001&&tag.endsWith('/E')
  const rev=rotate?(p==='L1'||p==='L4'||(p==='S1'&&x<-9)):(['S2','S4','A2','A4','R1','R2','R3','S6','S8','L3','L5'].includes(p)&&tag.endsWith('/E'))
- const back=mix(a,ink,.55)
+ const C=dressed(tag)                         // runs that park/fill.json stocks: open frame, department back
+ const back=C?C.back:mix(a,ink,.55)
  const where=(u,h,v)=>{const q=rev?T-v:v;return rotate?[x+q,y+h,z+u]:[x+u,y+h,z+q]}
  function part(u,h,v,r,t,s,c,lit=false){
    const [X,Y,Z]=where(u,h,v)
@@ -109,20 +113,21 @@ function shelve(item,y){
    beam([bx,by-.12,bz],[bx,by,bz],.025,edge)
  }
  const minY=Math.min(1,...faces.map(f=>f.y)),topY=Math.max(.6,...faces.map(f=>f.y+f.h))
- const kick=Math.max(.04,Math.min(.12,minY-.03))
+ const kick=C?.064:Math.max(.04,Math.min(.12,minY-.03))
  const tall=/wall|glass|kiosk|tower|peg|stack|cold|cubby|ledge|rail|wardrobe|hooks/.test(kind)
- const high=tall?H:Math.min(H,Math.max(1,topY))
+ const dupTop=C?Math.min(H,Math.max(...[...stockDecks(tag),topY-.335])+.335):0
+ const high=tall?H:Math.max(dupTop,Math.min(H,Math.max(1,topY)))
  // Shared base: a recessed kick in the edge colour so every fixture sits on the same floor datum.
  part(L/2,kick/2,T/2+.03,L-.06,kick,T-.06,mix(edge,ink,.35))
  const bays=Math.ceil(L/(fam==='glass'?1.2:fam==='cubby'?.45:fam==='peg'?2:1.25))
  const rows=[...new Set(faces.map(f=>+(f.y).toFixed(2)))].sort((m,n)=>m-n)
  if(fam==='wall'||fam==='ledge'||fam==='cubby'||fam==='peg'||fam==='cold'||(fam==='glass'&&wall)||(fam==='rail'&&wall)){
    // Wall-backed families: a coloured back, never a black void.
-   part(L/2,(kick+high)/2,T-.02,L,high-kick,.04,fam==='glass'?mix(ink,a,.15):fam==='peg'?mix(a,ivory,.25):back)
+   part(L/2,(kick+high)/2,T-.02,L,high-kick,.04,C?back:fam==='glass'?mix(ink,a,.15):fam==='peg'?mix(a,ivory,.25):back)
    for(const s of [.03,L-.03])part(s,high/2,T/2,.06,high,T,edge)
  }
  if(fam==='wall'){
-   for(let j=1;j<bays;j++)part(j*L/bays,high/2,T-.06,.03,high-kick,.06,mix(back,edge,.5))
+   if(!C)for(let j=1;j<bays;j++)part(j*L/bays,high/2,T-.06,.03,high-kick,.06,mix(back,edge,.5))
    part(L/2,high-.04,T/2,L,.08,T,edge)
    part(L/2,high-.1,.012,L,.04,.024,accent,true)
    // Crown follows the department shape: round arches, square steps or points.
@@ -143,11 +148,11 @@ function shelve(item,y){
    // Strata back and irregular stone shelf ends.
    const bands=[edge,a,mix(edge,accent,.25),back]
    for(let j=0;j<4;j++)part(L/2,kick+(high-kick)*(j+.5)/4,T-.05,L,(high-kick)/4,.04,bands[j])
-   for(const r of rows)for(const s of [.12,L-.12])shape('stone',s,r-.05,T/2,.2,.16,T*.55,j2(r)?edge:a)
+   if(!C)for(const r of rows)for(const s of [.12,L-.12])shape('stone',s,r-.05,T/2,.2,.16,T*.55,j2(r)?edge:a)
    for(let j=0;j<Math.round(L/1.1);j++)shape('stone',.5+j*(L-1)/Math.max(1,Math.round(L/1.1)-1),high+.07,T*.55,.32,.16+.06*sin(j*2.3),T*.45,j%2?edge:back)
  }
  function j2(r){return Math.round(r*10)%2}
- if(fam==='cubby'){
+ if(fam==='cubby'&&!C){
    const n=Math.max(2,Math.round((high-kick)/.42))
    for(let j=0;j<=n;j++)part(L/2,kick+(high-kick)*j/n,T/2,L,.03,T,edge)
    for(let j=1;j<bays;j++)part(j*L/bays,(kick+high)/2,T/2,.03,high-kick,T,edge)
@@ -173,13 +178,13 @@ function shelve(item,y){
  }
  if(fam==='glass'){
    // Collector case: base cabinet, brass frame, glass decks, lit canopy and dark back.
-   const base=Math.max(.12,Math.min(minY-.03,.9))
+   const base=C?.09:Math.max(.12,Math.min(minY-.03,.9))
    part(L/2,base/2,T/2,L,base,T,mix(edge,ink,.25))
    part(L/2,base-.02,.01,L,.03,.02,brass)
-   const top=wall?high:Math.min(H,topY+.12)
+   const top=wall?high:Math.min(H,C?Math.max(dupTop,topY+.04)+.08:topY+.12)
    for(let j=0;j<=bays;j++){
      const u=.02+j*(L-.04)/bays
-     for(const v of [.02,T-.02])if(wall?v<.5:true)part(u,(base+top)/2,v,.035,top-base,.035,brass)
+     for(const v of [.02,T-.02])if(C&&j>0&&j<bays?false:wall?v<.5:true)part(u,(base+top)/2,v,.035,top-base,.035,brass)
    }
    if(!wall)part(L/2,(base+top)/2,T/2,.02,top-base,T-.08,mix(ink,a,.15))
    part(L/2,top+.05,T/2,L,.1,T,mix(edge,ink,.4))
@@ -187,7 +192,7 @@ function shelve(item,y){
    if(p==='L6'&&wall||p==='L1'&&wall)for(let j=0;j<bays;j++)
      // Lunette heads over each window.
      arch((j+.5)*L/bays,top+.1,T-.06,L/bays*.4,.05,j%2?accent:brass)
-   if(/stepped/.test(kind))rows.forEach((r,i)=>part(L/2,(base+r)/2,T*(.55+.1*i),L-.1,Math.max(.02,r-base),T*.4,mix(edge,ink,.2+.1*i)))
+   if(!C&&/stepped/.test(kind))rows.forEach((r,i)=>part(L/2,(base+r)/2,T*(.55+.1*i),L-.1,Math.max(.02,r-base),T*.4,mix(edge,ink,.2+.1*i)))
  }
  if(fam==='rail'){
    const isWard=/wardrobe/.test(kind)
@@ -202,7 +207,7 @@ function shelve(item,y){
    }
    for(const r of rows){
      const hb=Math.max(...faces.filter(f=>+f.y.toFixed(2)===r).map(f=>f.y+f.h))+.04
-     for(const v of wall?[.15]:[.15,T-.15])beam(where(.05,hb,v),where(L-.05,hb,v),.016,brass)
+     for(const v of C?(wall?[T-.09]:[T/2-.05,T/2+.05]):wall?[.15]:[.15,T-.15])beam(where(.05,hb,v),where(L-.05,hb,v),.016,brass)
    }
    if(wall){
      // Mirror panels between bays for the atelier.
@@ -212,7 +217,18 @@ function shelve(item,y){
    }
    void isWard
  }
- if(fam==='table'){
+ const open=C&&['table','bin','tower','kiosk'].includes(fam)
+ if(open){
+   // A stocked stand: thin corner posts, a top rail and, where the run has two sides or a back, a coloured spine.
+   const post=fam==='bin'?accent:edge, hi=high-.02
+   for(const s of [.014,L-.014])for(const v of [.014,T-.014])part(s,hi/2,v,.028,hi,.028,post)
+   for(const s of [.014,L-.014])part(s,hi,T/2,.028,.03,T,post)
+   const spine=tag.endsWith('/I')&&T>=.85?T/2:T-.028
+   part(L/2,(kick+hi)/2,spine,L-.06,hi-kick,.016,back)
+   part(L/2,hi+.012,spine,L-.04,.03,.04,accent)
+   for(const s of [.014,L-.014])part(s,.1,T/2,.03,.12,T-.04,mix(post,ink,.3))
+ }
+ if(fam==='table'&&!open){
    // Display table: top at the main row, a nesting shelf below, risers for upper rows. No back panel.
    const tableTop=rows.find(r=>r>=.6)??.75
    const lower=rows.filter(r=>r<tableTop)
@@ -235,7 +251,7 @@ function shelve(item,y){
      beam(where(.4,tableTop+.55,T/2),where(L-.4,tableTop+.55,T/2),.012,brass)
    }
  }
- if(fam==='bin'){
+ if(fam==='bin'&&!open){
    // Open dump bin up to the lowest row; upper rows sit on a back riser.
    const lip=Math.max(.3,minY-.02)
    for(const v of [.03,T-.03])part(L/2,lip/2,v,L,lip,.06,accent)
@@ -248,7 +264,7 @@ function shelve(item,y){
      part(L/2,(lip+hi)/2,T*.75,L*.92,hi-lip,T*.5,edge)
    }
  }
- if(fam==='tower'){
+ if(fam==='tower'&&!open){
    // Endcap tower: narrow spine, stepped tiers and a finial in the department shape.
    part(L/2,(kick+H)/2,T*.75,Math.min(.18,L*.2),H-kick,T*.5,edge)
    for(const s of [.04,L-.04])part(s,(kick+high)/2,T/2,.08,high-kick,T,mix(edge,a,.3))
@@ -257,13 +273,13 @@ function shelve(item,y){
    if(sh==='pointed')shape('spire',L/2,high+.25,T/2,.18,.4,.18,accent)
    else shape(sh==='round'?'seed':'box',L/2,high+.15,T/2,.18,.18,.18,accent)
  }
- if(fam==='kiosk'){
+ if(fam==='kiosk'&&!open){
    part(L/2,(kick+high)/2,T*.7,L*.6,high-kick,T*.4,edge)
    part(L/2,1.45,.06,L*.5,.34,.03,ink);part(L/2,1.45,.04,L*.44,.27,.01,'#64e9e7',true)
  }
  // Growth bays with no stock carry a tinted panel and a faint plate silhouette, so space kept for
  // future lines reads as deliberate rather than as an empty shelf.
- if(['wall','peg','cubby','ledge'].includes(fam)&&wall){
+ if(['wall','peg','cubby','ledge'].includes(fam)&&wall&&!C){
    const n=Math.max(1,Math.round(L/1.25)),s=L/n,sh=(MARKS[p]||MARKS.S1)[0]
    for(let j=0;j<n;j++){
      const lo=j*s,hi=lo+s
@@ -276,44 +292,16 @@ function shelve(item,y){
    }
  }
  // Faces: one pick side. x is the pitch centre and y is the bottom of the pack.
- const trial=faces.filter(f=>f.key.startsWith('brief/'))
+ const frameAt={tag,p,l:item.l,fam,wall,L,T,H,high,faces,part,where,ang:Math.atan2(nx,nz)}
+ const trial=C?[]:faces.filter(f=>f.key.startsWith('brief/'))
  for(const f of faces){
-    const cat=f.key.split('/')[0],c=cat==='brief'?blank:cat==='atlas'?mix(edge,a,.3):tint(f.key)
-    const W=f.w/f.cols,J=f.h/f.rows
-    const count=Math.max(1,f.n)
-    if(fam!=='peg'&&fam!=='rail')part(f.x,f.y-.014,T/2,f.w,.027,T,fam==='glass'?pane:accent)
-    // The L6 carousel builds the edition packs directly from these same reserved pitches.
-    if(tag==='L6/I'&&cat==='brief')continue
-    for(let m=0;m<count;m++){
-       const u=f.x-f.w/2+(m%f.cols+.5)*W,v=f.y+(Math.floor(m/f.cols)+.5)*J
-       const flat=f.d<=.035,can=/cold|flask|scent|vat|pod/.test(kind)&&W<J*.8&&!flat
-       if(fam==='peg'||fam==='rail'){
-         // Hook from the back to the pack's hang tab.
-         part(u,v+J*.5+.025,(T+f.d)/2,.012,.012,T-f.d*.5,ink)
-       }
-       if(flat){
-         part(u,v,.02,W*.92,J*.92,.012,c)
-         part(u,v+J*.36,.012,W*.6,J*.1,.006,ivory)
-       }else if(can){
-         shape('post',u,v,.51*f.d,W*.44,J*.95,Math.min(W,f.d)*.44,c)
-         shape('post',u,v+J*.1,.51*f.d-.003,W*.45,J*.22,Math.min(W,f.d)*.45,ivory)
-       }else if(W<.12&&J<.12){
-         shape('seed',u,v,.51*f.d,W*.45,J*.45,f.d*.45,c)
-       }else{
-         part(u,v,.51*f.d,W*.956,J*.96,f.d*.965,c)
-         if(cat==='brief'){
-           // Trial carton: blank face with a dashed accent keyline, no art.
-           for(const s of [-1,1])part(u,v+s*J*.4,.004,W*.8,J*.05,.006,accent)
-           for(const s of [-1,1])part(u+s*W*.4,v,.004,W*.05,J*.5,.006,accent)
-         }else part(u,v+.22*J,.016*f.d,W*.82,J*.116,.006,ivory)
-       }
-       if(cat==='cast'&&!flat){
-         for(const s of [-1,1])part(u+s*.18*W,v-.04*J,.01*f.d,W*.12,J*.18,.006,ink)
-       }else if(cat==='stock'&&!flat&&!can){
-         part(u,v-J*.11,.01*f.d,W*.48,J*.37,.006,accent)
-       }
-    }
+    const cat=f.key.split('/')[0]
+    // Stocked runs replace the blank atlas and trial cartons with real lines; the L6 carousel builds its own edition packs.
+    if((C&&(cat==='atlas'||cat==='brief'))||(tag==='L6/I'&&cat==='brief'))continue
+    if(!C&&fam!=='peg'&&fam!=='rail')part(f.x,f.y-.014,T/2,f.w,.027,T,fam==='glass'?pane:accent)
+    facePacks(frameAt,f)
  }
+ if(C)dress(frameAt)
  if(trial.length){
    // Trial rail: a lit accent strip under the reserved fronts and a sprout token where it starts.
    const lo=Math.min(...trial.map(f=>f.x-f.w/2)),hi=Math.max(...trial.map(f=>f.x+f.w/2))
@@ -401,7 +389,7 @@ function checkout([x,z,w,d],y,h,tag,body,trim){
  box(u,y+h+.19,v,.236,.218,.14,ink)
  box(u,y+h+.176,v+.076,.163,.025,.019,ivory)
  beam([u,y+h,v+.956],[u,y+2.58,v+.956],.048,ink)
- laneNumber(u,y+2.45,v+.956,tag,trim)
+ laneNumber(u,y+2.45,v+.956,ctx.P.streets&&tag==='8'?'6':tag,trim)   // till 8 now stands sixth
 }
 
 export function fit(){
@@ -410,7 +398,7 @@ export function fit(){
  for(const item of D.items){
     const {k,b,l,h,tag,p}=item,[x,z,w,d]=b,[a,e,f]=D.palette[p]||D.palette.CREW
     const y=D.levels[l]+item.y+.08,u=x+w/2,v=z+d/2
-    if(!item.room&&ctx.P.streets)continue       // street pieces come from the new plan
+    if(ctx.P.streets&&(!item.room||ctx.P.retired?.includes(D.items.indexOf(item))))continue       // street pieces come from the new plan
     ctx.own=item.room||null
     group('fit'+l)
     if(k==='run'){runs++;count+=shelve(item,y)}
@@ -505,7 +493,7 @@ export function fit(){
            box(latchX,latchY+.026,z+d+.038,.032,.028,.012,j%2?ivory:'#68ece3',0,0,0,true)
          }
        }
-       if(p==='HELP')sign(tag==='60'?'Guest lockers  ·  01–60':'Parcel hold  ·  01–12',u,y+h+.31,z+d-.05,Math.min(3.3,w),.38,ink,Math.PI,ivory)
+       if(p==='HELP'&&!ctx.P.streets)sign(tag==='60'?'Guest lockers  ·  01–60':'Parcel hold  ·  01–12',u,y+h+.31,z+d-.05,Math.min(3.3,w),.38,ink,Math.PI,ivory)
     }
     if(k==='pod'){
        pad(b,y,h,ink);pad([x+.11,z+.04,w-.22,d-.08],y+.2,h-.45,e)
@@ -558,6 +546,7 @@ export function fit(){
  if(runs!==75||count!==1106)throw Error('Stock manifest mismatch')
  ctx.merchandise={runs,count}
  scenic()
+ stockShelves()
 }
 function scenic(){
  const {group,box,sign,put,tube,beam}=ctx

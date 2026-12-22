@@ -42,8 +42,18 @@ body.working #view{cursor:none}body.working.paused #view{cursor:default}
 #shift .toasts .t-bad{border-color:#ff9f7a}#shift .toasts .t-warn{border-color:#ffda85}#shift .toasts .t-crew{border-color:#b7bfd1;font-weight:450}
 #shift .side{position:absolute;right:18px;top:18px;display:flex;gap:6px}
 #shift .side button,#shift .pad button{background:#142039ec;color:inherit;border:1px solid #fff4;border-radius:8px;padding:9px 12px;font:600 13px system-ui;cursor:pointer}
-#shift .ride{position:absolute;inset:0;background:#142039;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .12s}
+#shift .ride{position:absolute;inset:0;background:#142039;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .12s;overflow:hidden}
 #shift .ride.on{opacity:1}#shift .ride b{font:600 40px Georgia,serif}
+#shift .ride.lift{opacity:1;background:none}#shift .ride.lift:before,#shift .ride.lift:after{content:"";position:absolute;top:0;bottom:0;width:50.2%;transition:transform .42s cubic-bezier(.5,.05,.3,1);background:repeating-linear-gradient(90deg,#26375c 0 15%,#1b2947 15% 15.8%,#2f4470 15.8% 16.4%)}
+#shift .ride.lift:before{left:0;transform:translateX(-101%);border-right:3px solid #ffda85}#shift .ride.lift:after{right:0;transform:translateX(101%);border-left:3px solid #ffda85}
+#shift .ride.lift.on:before,#shift .ride.lift.on:after{transform:none}
+#shift .ride>div{position:relative;z-index:1}#shift .ride.lift>div{opacity:0;transition:opacity .15s;background:#0d1526;border:3px solid #ffda85;border-radius:14px;padding:14px 34px 16px;min-width:190px}#shift .ride.lift.on>div{opacity:1;transition-delay:.3s}
+#shift .ride i{display:block;font:800 84px/1 system-ui;color:#ffda85;font-variant-numeric:tabular-nums}#shift .ride.lift b{font-size:24px}#shift .ride:not(.lift) i{display:none}
+#shift .stamp{position:absolute;left:50%;top:38%;border:5px solid #a2f8e5;color:#a2f8e5;border-radius:12px;padding:8px 22px;font:800 38px system-ui;letter-spacing:2px;text-transform:uppercase;background:#142039d9;transform:translate(-50%,-50%) rotate(-7deg);animation:stamp 1.5s both}
+#shift .stamp.calm{animation:none}@keyframes stamp{0%{transform:translate(-50%,-50%) rotate(-7deg) scale(2.3);opacity:0}14%{transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+#shift .ways{display:grid;gap:9px;margin:4px 0 14px}#shift .ways button{display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;background:#26385a;color:inherit;border:1px solid #fff4;border-radius:10px;padding:12px 16px;font:15px/1.35 system-ui;cursor:pointer}#shift .ways button:hover{background:#38507a}
+#shift .ways b{font:700 18px system-ui}#shift .ways span{grid-column:1;color:#e9e4d6}#shift .ways em{grid-column:2;grid-row:1/3;align-self:center;font:600 13px system-ui;color:#a2f8e5}#shift .ways button.first{background:#ffda85;color:#141e36;border-color:#ffda85}#shift .ways button.first span,#shift .ways button.first em{color:#3a4258}
+#shift .score{font:700 44px Georgia,serif;margin:0 12px 0 0}#shift .advice{border-left:4px solid #a2f8e5;padding:4px 0 4px 12px}
 #shift .panel{position:absolute;inset:0;display:grid;place-items:center;background:#0b1223a8;pointer-events:auto;overflow:auto;padding:16px}
 #shift .panel>div{padding:26px 30px;width:min(620px,100%)}#shift .panel h1{margin:2px 0 10px}#shift .panel p{margin:0 0 12px;max-width:56ch}
 #shift .keys{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 12px;margin:12px 0 18px;font-size:14px;align-items:baseline}#shift .keys kbd{margin:0;justify-self:start;white-space:nowrap}
@@ -72,14 +82,14 @@ const el=(tag,cls,html='')=>{const e=document.createElement(tag);if(cls)e.classN
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
 const mmss=t=>{const s=Math.max(0,Math.ceil(t));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
 // Said the first two times a job comes up, then never again on this device.
-const TIPS={'Take the cart':'Each tote holds one order.','Scan':'Face the framed box and scan it.','Pack':'Packing prints the label with the guest’s code.','Put on the shelf':'Cold orders have their own shelves.','Take the order':'The guest is here. The cart can stay.','Check the code':'Compare the two codes before you hand it over.','Take the box':'Reserve stock fills an empty shelf.','Change the bag':'Then take it to the compactor.','Ride':'The line carries on when you get out.','Scan the carton':'Set crushed or wet boxes aside.'}
+const TIPS={'Take the cart':'Each tote holds one order.','Scan':'Face the glowing product and scan it.','Pack':'Packing prints the label with the guest’s code.','Put on the shelf':'Cold orders have their own shelves.','Take the order':'The guest is here. The cart can stay.','Check the code':'Compare the two codes before you hand it over.','Take the box':'Reserve stock fills an empty shelf.','Change the bag':'Then take it to the compactor.','Lights on':'The light runs out from your hand.','Lights down':'The cases keep a soft glow.','Put it back':'Everything goes back to reserve.','Load':'One order for each tote.','Ride':'The line carries on when you get out.','Scan the carton':'Set crushed or wet boxes aside.'}
 export class Hud{
  constructor(on,touch){
    this.on=on;this.touch=touch
    if(!document.getElementById('shift-css')){const s=el('style');s.id='shift-css';s.textContent=CSS;document.head.append(s)}
    const r=this.root=el('div');r.id='shift';r.classList.toggle('touch',touch);r.hidden=true
    const add=(name,cls,html)=>{const e=this[name]=el('div',cls,html);r.append(e);return e}
-   add('rideCard','ride','<div><span class="cap"></span><br><b></b></div>')
+   add('rideCard','ride','<div><span class="cap"></span><i></i><b></b></div>')
    add('dot','dot');add('hand','hand card');add('toasts','toasts');this.toasts.setAttribute('role','status')
    add('side','side','<button data-do="toggleView"><kbd>Tab</kbd>Map and jobs</button><button data-do="releaseMouse"><kbd>Esc</kbd>Pause</button>')
    add('list','list card','<div class="cap"></div><canvas></canvas><div class="opts"></div>');this.list.hidden=true
@@ -101,12 +111,13 @@ export class Hud{
  set(node,key,html){if(this.memo[key]!==html){this.memo[key]=html;node.innerHTML=html;return true}}
  show(v){this.root.hidden=!v;document.body.classList.toggle('working',v)}
  screen(html){this.panel.hidden=!html;document.body.classList.toggle('paused',!!html);this.panel.innerHTML=html?`<div class="card">${html}</div>`:'';if(html)this.panel.querySelector('.first')?.focus({preventScroll:true})}
- intro(ready){
+ intro(ready,best={}){
    const k=this.touch?[['Left stick','walk'],['Drag','look'],['Gold button','do the job'],['Cart','take or leave it']]
      :[['W A S D','walk'],['Mouse','look'],['E','do the job'],['1 – 4','choose'],['Shift','run'],['C','take or leave the cart'],['Tab','map and jobs'],['Esc','pause']]
-   this.screen(`<span class="cap">Wonder Wheel crew</span><h1>Work a shift</h1><p>Guests order ahead and collect at the bays. Pick from the shelves, pack, stage, then walk each order out. Follow the line on the floor. It always leads to the next job.</p><div class="keys">${k.map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div><div class="go"><button class="first" data-do="begin"${ready?'':' disabled'}>${ready?'Start shift':'Setting up…'}</button><button data-do="leave">Back to the tour</button></div>`)
+   const way=(id,name,text,b)=>`<button data-do="start:${id}"${id==='shift'?' class="first"':''}${ready?'':' disabled'}><b>${name}</b><span>${text}</span><em>${b}</em></button>`
+   this.screen(`<span class="cap">Wonder Wheel crew</span><h1>Work a shift</h1><p>Guests order ahead. You pick, pack, stage and hand over. The line on the floor always leads to the next job.</p><div class="ways">${way('shift','Shift','One working day in twelve minutes, lights on to lights off',best.shift!=null?'Best '+best.shift:'12 min')}${way('practice','Practice','One order, no clock, every step explained',best.practice!=null?'Best '+mmss(best.practice):'No clock')}${way('4471','Order 4471','Beat a guest to the last ◆ Flashfold',best['4471']!=null?'Best '+best['4471'].toFixed(1)+' s':'Race')}</div><div class="keys">${k.map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div><div class="go"><button data-do="leave">Back to the tour</button>${ready?'':'<span>Setting up…</span>'}</div>`)
  }
- stroll(on){this.root.classList.toggle('stroll',on);document.body.classList.toggle('strolling',on);this.line.hidden=!on;this.memo={}}
+ stroll(on){this.rideCard.classList.remove('lift');this.root.classList.toggle('stroll',on);document.body.classList.toggle('strolling',on);this.line.hidden=!on;this.memo={}}
  /** The one line of a plain walk. */
  wander(s,{prompt,map,free}){
    const C=s.choice,b=(k,t,a,c='')=>`<button ${a} class="${c}"><kbd>${k}</kbd>${esc(t)}</button>`,said=s.events.length?(this.saidAt=performance.now(),this.said=s.events.splice(0).filter(e=>e.tone==='info').at(-1)?.text||''):performance.now()-(this.saidAt||0)<2600?this.said:''
@@ -114,12 +125,27 @@ export class Hud{
    this.set(this.line,'line',C?`<b>${esc(C.title)}</b>`+C.options.map((o,i)=>b(i+1,o.label,`data-pick="${i}"`,'go')).join('')
      :`<b>${esc(said||(s.aboard?'On the train':s.outside?'Outdoors':LEVEL[s.me.l]))}</b>`+(prompt&&!R?b('E',prompt,'data-do="scan"','go'):'')+(map?b('M','Map','data-do="mute"'):'')+b('Esc','Stop walking','data-do="releaseMouse"'))
    this.dot.hidden=!free||!!R;this.dot.classList.toggle('on',!!prompt)
-   this.rideCard.classList.toggle('on',!!R);if(R){this.set(this.rideCard.querySelector('.cap'),'rc',R.train?'Train':R.link.kind==='lift'?'Lift':'Stairs');this.set(this.rideCard.querySelector('b'),'rb',R.train?'Next stop':`${LEVEL[R.from]} to ${LEVEL[R.to]}`)}
+   this.riding(R,s)
  }
- pause(){this.screen('<span class="cap">Shift</span><h1>Paused</h1><div class="go"><button class="first" data-do="begin">Carry on</button><button data-do="restart">Start again</button><button data-do="leave">Back to the tour</button></div>')}
- summary(s){
-   const rows=[['Orders handed over',`${s.handed} of ${s.orders}`],['On time',s.onTime+'%'],['Right items',s.rightItems+'%'],['Shelves with stock',s.shelvesFilled+'%'],['Clean floor',s.clean+'%'],['Guests helped',s.helped],['Floor jobs done',s.chores+s.refills+s.returns],['Distance walked',(s.metres/1000).toFixed(1)+' km']]
-   this.screen(`<span class="cap">The park is closed</span><h1>${s.score>=90?'A shift to remember':s.score>=75?'A strong shift':s.score>=55?'A good day’s work':'The park got through it'}</h1><p><b style="font-size:34px">${s.score}</b> out of 100</p><table>${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><div class="go"><button class="first" data-do="restart">Work another shift</button><button data-do="leave">Back to the tour</button></div>`)
+ /** Lift doors close, the floor counts, they open. Stairs and trains get a plain card. */
+ riding(R,s){
+   const C=this.rideCard,lift=R?!R.train&&R.link.kind==='lift':C.classList.contains('lift');if(R)C.classList.toggle('lift',lift);C.classList.toggle('on',!!R);if(!R)return
+   this.set(C.querySelector('.cap'),'rc',R.train?'Train':lift?'Lift':'Stairs')
+   if(!lift)return this.set(C.querySelector('b'),'rb',R.train?'Next stop':`${LEVEL[R.from]} to ${LEVEL[R.to]}`)
+   const y=s.world.levels,at=R.at??R.until-2.6,f=Math.min(1,Math.max(0,((s.t??0)-at-.6)/Math.max(.2,R.until-at-1.1))),h=y[R.from]+(y[R.to]-y[R.from])*f,l=['B','0','1','2'].concat(R.from==='G'||R.to==='G'?['G']:[]).sort((a,b)=>Math.abs(y[a]-h)-Math.abs(y[b]-h))[0]
+   this.set(C.querySelector('i'),'ri',l);this.set(C.querySelector('b'),'rb',LEVEL[l])
+ }
+ stamp(text,calm){const d=el('div','stamp'+(calm?' calm':''),esc(text));this.root.append(d);setTimeout(()=>d.remove(),1500)}
+ pause(){this.screen('<span class="cap">Shift</span><h1>Paused</h1><div class="go"><button class="first" data-do="begin">Carry on</button><button data-do="restart">Start again</button><button data-do="choose">Other ways to play</button><button data-do="leave">Back to the tour</button></div>')}
+ summary(s,{old,better}={}){
+   this.root.querySelectorAll('.stamp').forEach(e=>e.remove())
+   const again=(t='Again')=>`<div class="go"><button class="first" data-do="restart">${t}</button><button data-do="choose">Other ways to play</button><button data-do="leave">Back to the tour</button></div>`,rows=r=>`<table>${r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`
+   if(s.mode==='4471'){const pb=better&&s.onTime?(old!=null?`Your best yet, ${(old-s.seconds).toFixed(1)} s quicker. `:'Your first time on the board. '):old!=null?`Your best is ${old.toFixed(1)} s. `:''
+     return this.screen(`<span class="cap">Order 4471</span><h1>${s.reserve?'The guest got there first. The order still made it':'You beat the guest to it'}</h1><p><span class="score">${s.seconds.toFixed(1)} s</span>${pb}</p>${rows([['Last ◆ on the shelf',s.reserve?'Guest took it':'Yours'],['Shelf to bay clock',`${s.pickup.toFixed(1)} s of 30`],['Wrong scans',s.slips]])}<p class="advice">${s.reserve?'Run to the stand in a straight line. The ◆ is on the right.':s.slips?'Check the shape before you scan. ◆ is on the right, ● on the left.':'Turn for the drive up while you scan. The line is already there.'}</p>${again()}`)}
+   if(s.mode==='practice')return this.screen(`<span class="cap">Practice</span><h1>That is the whole job</h1><p>You picked, packed, staged and handed over an order in ${mmss(s.seconds)}${s.slips?`, with ${s.slips} thing${s.slips>1?'s':''} to look at twice`:', without a slip'}.</p><p class="advice">On a shift you carry up to four orders at once. Each has its own tote, and the numbers match your keys.</p><div class="go"><button class="first" data-do="start:shift">Work a shift</button><button data-do="restart">Practise again</button><button data-do="leave">Back to the tour</button></div>`)
+   const tip=s.missed?'Open the job list with Tab when two guests wait. The one who came first goes first.':s.rightItems<92?'If a shelf is empty, reserve usually has one. It beats a refund.':s.onTime<90?'Leave the cart by the staging shelves when a guest pulls in. Your hands are quicker.':s.clean<85?'Small spills sit near the line. Mop as you pass and the floor stays dry.':s.refills<1?'A refill between orders saves you a trip to reserve later.':'Load four orders before you set off. The line finds the shortest round.'
+   const said=s.handed?`${s.handed} guest${s.handed>1?'s':''} went home with the right thing in their hands${s.helped?`, and ${s.helped} more found their way because of you`:''}.`:'It was a hard one. The park is still glad you came.'
+   this.screen(`<span class="cap">The lights are down</span><h1>${s.score>=90?'A shift to remember':s.score>=75?'A strong shift':s.score>=55?'A good day’s work':'The park got through it'}</h1><p><span class="score">${s.score}</span>${better&&old!=null?`Your best yet, up from ${old}. `:old!=null?`Your best is ${old}. `:''}${said}</p>${rows([['Orders handed over',`${s.handed} of ${s.orders}`],['On time',s.onTime+'%'],['Right items',s.rightItems+'%'],['Clean floor',s.clean+'%'],['Jobs on the floor',s.chores+s.refills+s.returns+s.power+s.helped],['Distance walked',(s.metres/1000).toFixed(1)+' km']])}<p class="advice">${tip}</p>${again('Work another shift')}`)
  }
  toast(text,tone){
    const d=el('div','t-'+tone,esc(text));this.toasts.append(d);while(this.toasts.children.length>3)this.toasts.firstChild.remove();setTimeout(()=>d.remove(),tone==='bad'||tone==='warn'?5200:3600)
@@ -127,12 +153,12 @@ export class Hud{
  /** Called every frame; writes to the page only when words change. */
  frame(s,g,near){
    const by=k=>s.by.get(k).name,now=g.line?.order||s.hand?.order,C=s.choice,B=s.busy
-   const live=s.orders.filter(o=>!['done','missed'].includes(o.state)).sort((a,b)=>(b.state==='carted')-(a.state==='carted')||a.due-b.due),show=live.slice(0,3)
+   const live=s.orders.filter(o=>!['done','missed','returned'].includes(o.state)).sort((a,b)=>(b.state==='carted')-(a.state==='carted')||a.due-b.due),show=live.slice(0,3)
    const line=l=>{const n=l.qty-l.got;return `<li class="${l.got>=l.qty?'got':g.line?.line===l?'now':''}">${l.dropped?'– ':l.got>=l.qty?'✓ ':''}${esc(by(l.key))}${l.qty>1?` × ${l.qty}`:''}${l.dropped?' (refunded)':''}</li>`}
    const what={waiting:'New',carted:'Picking',packed:'Packed',staged:'Staged',walking:'Walking out'}
    this.set(this.hand,'hand',`<div class="top"><b>${s.clock()}</b><span class="cap">${s.phase}</span></div>${show.map(o=>{
-     const wait=o.bay?s.options.late-(s.t-o.car.at):o.due-s.t,due=o.bay?`Bay ${o.bay.tag} ${wait>0?mmss(wait):'late'}`:mmss(wait)
-     return `<div class="order${o===now?' now':''}"><i>${o.tote>=0?o.tote+1:'·'}</i><strong>${esc(o.guest)}</strong><span class="due ${wait<45?'soon':''}">${due}</span><ul>${o.state==='waiting'||o.state==='carted'?o.lines.map(line).join(''):`<li>${what[o.state]}, ${esc(o.temp)}</li>`}</ul></div>`}).join('')}${live.length>3?`<div class="more">${live.length-3} more waiting</div>`:''}${live.length?'':'<div class="more">No orders waiting</div>'}`)
+     const wait=o.bay?s.options.late-(s.t-o.car.at):o.due-s.t,free=s.options.mode==='practice',due=o.bay?`${o.counter?'Counter':'Bay '+o.bay.tag}${free?'':' '+(wait>0?mmss(wait):'late')}`:wait<Infinity&&!free?mmss(wait):''
+     return `<div class="order${o===now?' now':''}"><i>${o.tote>=0?o.tote+1:'·'}</i><strong>${esc(o.guest)}</strong><span class="due ${wait<45&&!free?'soon':''}">${due}</span><ul>${o.state==='waiting'||o.state==='carted'?o.lines.map(line).join(''):`<li>${what[o.state]}, ${esc((o.parts.length?o.parts.map(p=>p.temp):[o.temp]).join(' and '))}</li>`}</ul></div>`}).join('')}${live.length>3?`<div class="more">${live.length-3} more waiting</div>`:''}${live.length?'':'<div class="more">No orders waiting</div>'}`)
    const opts=C?C.options.map((o,i)=>`<button data-pick="${i}" class="${o.off?'off':''}"><kbd>${i+1}</kbd>${esc(o.label)}</button>`).join(''):''
    const [,cap,h2]=[0,this.box.querySelector('.cap'),this.box.querySelector('h2')]
    const lift=g.link&&g.at&&g.link.stops[s.me.l]&&!C
@@ -143,13 +169,13 @@ export class Hud{
    const cd=this.box.querySelector('.codes');cd.hidden=!C?.code;if(C?.code)this.set(cd,'codes',`<div><small>Guest shows</small>${C.code[0]}</div><div><small>Your label</small>${C.code[1]}</div>`)
    const act=this.box.querySelector('.act'),verb=C||B||!near?'':lift&&near==='link'?'Ride':g.verb||''
    this.set(act,'act',verb?`<kbd>E</kbd>${esc(verb)}`:'')
-   const tip=lift?'Ride':g.verb,key=C||B?'':tip&&TIPS[tip]||'',te=this.box.querySelector('.tip')
-   if(tip!==this.tipFor){if(this.tipOn)try{localStorage.setItem('park.shift.tips',JSON.stringify(this.seen))}catch{};this.tipFor=tip;this.tipOn=!!key&&(this.seen[tip]||0)<2;if(this.tipOn)this.seen[tip]=(this.seen[tip]||0)+1}
+   const tip=lift?'Ride':g.verb,key=C||B?'':g.tip||tip&&TIPS[tip]||'',te=this.box.querySelector('.tip')
+   if(tip!==this.tipFor){if(this.tipOn)try{localStorage.setItem('park.shift.tips',JSON.stringify(this.seen))}catch{};this.tipFor=tip;this.tipOn=!!key&&(s.options.mode==='practice'||(this.seen[tip]||0)<2);if(this.tipOn)this.seen[tip]=(this.seen[tip]||0)+1}
    te.hidden=!(this.tipOn&&key);if(!te.hidden)this.set(te,'tip',esc(key))
    const bar=this.box.querySelector('.bar');bar.hidden=!B;if(B)bar.firstChild.style.width=100*(s.t-B.from)/(B.until-B.from)+'%'
    const ar=this.box.querySelector('.arrow');ar.hidden=!!(C||B||g.idle||near||g.bearing==null);if(g.bearing!=null)ar.firstChild.style.transform=`rotate(${Math.round(g.bearing*57.3)}deg)`
    this.dot.classList.toggle('on',!!near);this.dot.hidden=!!C
-   const R=s.ride;this.rideCard.classList.toggle('on',!!R);if(R){this.set(this.rideCard.querySelector('.cap'),'rc',R.link.kind==='lift'?'Lift':'Stairs');this.set(this.rideCard.querySelector('b'),'rb',`${LEVEL[R.from]} to ${LEVEL[R.to]}`)}
+   this.riding(s.ride,s)
    if(!this.list.hidden)this.map(s,g)
  }
  map(s,g){
