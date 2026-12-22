@@ -101,7 +101,7 @@ function settle(o,name,l,r){
  if(r.to!==l)ctx.group(swap(name,r.to)).attach(o)
 }
 // Keep only the listed triangles (or instances) of a mesh, sharing its material.
-function part(mesh,keep){
+export function part(mesh,keep){
  if(mesh.isInstancedMesh){
    const im=new T.InstancedMesh(mesh.geometry,mesh.material,keep.length),c=new T.Color()
    keep.forEach((j,i)=>{mesh.getMatrixAt(j,M);im.setMatrixAt(i,M);if(mesh.instanceColor){mesh.getColorAt(j,c);im.setColorAt(i,c)}})

@@ -413,12 +413,15 @@ export function skyCoach(){
    }
  }
  galleries();marquee();viaduct()
- for(let i=0;i<3;i++)coach(9.81+i*6.78,i)
- for(const cx of [13.2,19.98])coupling(cx)
+ // Vertex ranges, so park/moves.mjs can lift these coaches onto the line as the trains.
+ const cars=[],joins=[]
+ for(let i=0;i<3;i++){const a=P.length/3,c=9.81+i*6.78;coach(c,i);cars.push({a,b:P.length/3,c})}
+ for(const c of [13.2,19.98]){const a=P.length/3;coupling(c);joins.push({a,b:P.length/3,c})}
  const geometry=new T.BufferGeometry()
  geometry.setAttribute('position',new T.Float32BufferAttribute(P,3))
  geometry.setAttribute('color',new T.Float32BufferAttribute(C,3))
  const obj=new T.Mesh(geometry,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
  obj.name='Westbound • amber dawn express'
+ obj.userData.train={cars,joins,railY}
  front.add(obj)
 }

@@ -22,6 +22,7 @@ import {boh} from './boh.mjs'
 import {backstage} from './backstage.mjs'
 import {castReady} from './park-cast.mjs'
 import {setRegions,moveObjects,movePoint} from './park/relocate.mjs'
+import {startMoves} from './park/moves.mjs'
 import {theatre,sluice} from './theatre.mjs'
 import {workShift} from './play/index.mjs'
 import {streets} from './park/streets.mjs'
@@ -34,6 +35,8 @@ import {landOut} from './park/land-out.mjs'
 import {run as advance} from './park/clock.mjs'
 import {wireLight,fillField,sunShadow,mood} from './park/light.mjs'
 import {makeLens} from './park/lens.mjs'
+import {tuner} from './park/tune.mjs'
+import {buildPower,setPower,tickPower,powerAt,regionAt,powerKeys,power} from './park/power.mjs'
 import {night as streetNight} from './park/surfaces.mjs'
 import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound.mjs'
 import {headcount} from './park/motion.mjs'
@@ -266,16 +269,18 @@ for(const v of Object.values(views))if(v[1]!=='all'){
 }
 let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
 // Sculpts arrive after the build. Move them the same way.
-const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);wireLight(world);castSun();dirty=true})
+const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();visible=visibleInstances(ctx.instances,world);dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
 wireLight(world)
 const filled=fillField(world),castSun=sunShadow(renderer,sun,world),lens=makeLens(renderer)
-const visible=visibleInstances(ctx.instances,world)
+const tune=tuner({lens,resize:()=>resize()})
+buildPower(ctx.P)
+let visible=visibleInstances(ctx.instances,world)
 const limitLights=nearbyLights(ctx.groups)
 const render=()=>renderer.render(world,cam)
 const paint=()=>night?limitLights(cam,render):render()
-const draw=()=>{cam.updateMatrixWorld();visible(cam,()=>lens.draw(paint,cam),canvas.height);dirty=false}
+const draw=()=>{tune.frame(performance.now());cam.updateMatrixWorld();visible(cam,()=>lens.draw(paint,cam),canvas.height);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){
@@ -403,7 +408,7 @@ onkeydown=e=>{key[e.code]=true;if(e.code==='KeyH')document.body.classList.toggle
 onkeyup=e=>key[e.code]=false
 onblur=()=>{key={}}
 function resize(){
- renderer.setPixelRatio(Math.min(1.5,devicePixelRatio))
+ renderer.setPixelRatio(Math.min(tune.ratio,devicePixelRatio))
  renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();dirty=true
 }
 onresize=resize
@@ -425,6 +430,7 @@ $('motion').onclick=()=>{motion=!motion;$('motion').classList.toggle('active',mo
 const stepClock=t=>{const dt=Math.max(0,t-clock);clock=t;advance(clock,dt,{cam,deck,night,cut})}
 function tick(t){
  listen(t)
+ if(tickPower(Math.min(.1,(t-prev)/1000)))dirty=true
  if(motion){stepClock(clock+Math.min(.1,(t-prev)/1000));dirty=true}
  const speed=Math.min(.08,(t-prev)/1000)*(key.ShiftLeft?9:3)
  prev=t
@@ -438,7 +444,14 @@ function tick(t){
  requestAnimationFrame(tick)
 }
 window.onhashchange=()=>choose(location.hash.slice(1))
-resize();lighting();choose(location.hash.slice(1));draw();requestAnimationFrame(tick)
+const still=location.search.includes('still')
+if(still)tune.set(0) // captures always use the best picture
+resize();lighting();choose(location.hash.slice(1))
+// Materials are prepared in the background first, so the page never freezes: day before the first frame, night soon after.
+const opened=(still?Promise.resolve():lens.warm(world,cam).catch(()=>{})).then(()=>{
+ draw();prev=performance.now();requestAnimationFrame(tick)
+ if(!still)setTimeout(()=>{const was=night;night=!was;lighting();if(night)limitLights(cam,()=>{lens.warm(world,cam).catch(()=>{})});else lens.warm(world,cam).catch(()=>{});night=was;lighting()},2500)
+})
 // Pupil-centre checks include rails, sign planes, show pieces and opaque walls.
 // The renderer masks circular apertures in a shader, so mirror that rule for CPU rays.
 // eyeTest('grin') instead counts clear rays to the six dress eyes and two guardian eyes from
@@ -512,4 +525,4 @@ function grinTest(solid){
 // Texture callbacks call study.draw() in bursts while the offline art decodes.
 // Queue one frame in tick. Proofs use settings(), which still draws synchronously.
 const work=workShift({canvas,renderer,world,cam,ctx,draw,deck:l=>{deck=l},back:()=>choose(selected)})
-window.study={work,lens,filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+window.study={work,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}

@@ -8,6 +8,7 @@
 // quality 2 does all of it, 1 leaves out contact, gloss and air, 0 draws straight to the screen.
 import * as T from 'three'
 import {light,FIELD} from './light.mjs'
+import {power} from './power.mjs'
 
 const VERT='out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}'
 const HEAD='precision highp float;precision highp sampler3D;in vec2 uv;\n'
@@ -17,6 +18,18 @@ const DEPTH=`
 uniform sampler2D tDepth;uniform mat4 uInv;
 float raw(vec2 p){return textureLod(tDepth,p,0.).r;}
 vec3 view(vec2 p){vec4 q=uInv*vec4(vec3(p,raw(p))*2.-1.,1.);return q.xyz/q.w;}
+`
+
+// How much light a spot has when its land's switch is off: the emergency circuit, daylight and the crew's torch.
+const POWER=`
+uniform sampler2D uPower;uniform float uPowerOn,uTorch,uLamp;uniform vec3 uMin,uSize;uniform sampler3D uField;
+float lamps(vec3 w){vec2 q=(vec2(w.x,-w.z)-uMin.xz)/uSize.xz;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;vec4 v=texture(uPower,q);return w.y<-.15?v.a:w.y<5.85?v.r:w.y<11.85?v.g:v.b;}
+float sky(vec3 w){return texture(uField,(vec3(w.x,-w.z,w.y)-uMin.xzy)/uSize.xzy).a;}
+vec3 dim(vec3 w,float z,float keep,vec2 uv,float wide){
+ float p=max(max(lamps(w),clamp(keep,0.,1.)*.85),clamp(sky(w+vec3(0.,.8,0.))*1.1-.05,0.,1.));
+ float t=uTorch*smoothstep(.46,.08,length((uv-vec2(.5,.47))*vec2(wide,1.)))*smoothstep(24.,3.,z);
+ return mix(vec3(.1,.11,.16),vec3(1.),p)+(1.-p)*t*vec3(1.15,1.07,.92);
+}
 `
 
 export function makeLens(renderer){
@@ -29,11 +42,12 @@ export function makeLens(renderer){
  const chain=[0,1,2,3,4].map(()=>new T.WebGLRenderTarget(4,4,half)),up=[0,1,2,3].map(()=>new T.WebGLRenderTarget(4,4,half))
  const tri=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(new Float32Array(9),3)),null),scene=new T.Scene(),cam=new T.OrthographicCamera()
  tri.frustumCulled=false;scene.add(tri)
- const view={tDepth:U(depth),uInv:U(new T.Matrix4()),uProj:U(new T.Matrix4()),uTurn:U(new T.Matrix3()),uEye:U(new T.Vector3()),uPx:U(new T.Vector2()),uField:light.uPkField,uLamp:light.uPkLamp,uMin:U(FIELD.min),uSize:U(FIELD.size),uAir:U(new T.Vector4())}
+ const view={tDepth:U(depth),uInv:U(new T.Matrix4()),uProj:U(new T.Matrix4()),uTurn:U(new T.Matrix3()),uEye:U(new T.Vector3()),uPx:U(new T.Vector2()),uField:light.uPkField,uLamp:light.uPkLamp,uMin:U(FIELD.min),uSize:U(FIELD.size),uAir:U(new T.Vector4()),...power}
 
- const pCopy=pass(`uniform sampler2D tMap;out vec4 o;void main(){o=texture(tMap,uv);if(!(o.r+o.g+o.b<1e4))o=vec4(0.,0.,0.,1.);o.rgb=clamp(o.rgb,0.,12.);}`,{tMap:U(main.texture)})
+ const pCopy=pass(`${DEPTH}${POWER}uniform sampler2D tMap;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;out vec4 o;void main(){o=texture(tMap,uv);if(!(o.r+o.g+o.b<1e4))o=vec4(0.,0.,0.,1.);o.rgb=clamp(o.rgb,0.,12.);
+  if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);o.rgb*=dim(uEye+uTurn*p,-p.z,o.a-1.,uv,uPx.y/uPx.x);}}`,{...view,tMap:U(main.texture)})
  const pGather=pass(`${DEPTH}
- uniform sampler2D tCopy;uniform mat4 uProj;uniform mat3 uTurn;uniform vec3 uEye,uMin,uSize;uniform vec2 uPx;uniform sampler3D uField;uniform float uLamp;uniform vec4 uAir;
+ ${POWER}uniform sampler2D tCopy;uniform mat4 uProj;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;uniform vec4 uAir;
  layout(location=0) out vec4 oA;layout(location=1) out vec4 oB;
  vec4 field(vec3 w){return texture(uField,(vec3(w.x,-w.z,w.y)-uMin.xzy)/uSize.xzy);}
  float noise(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
@@ -43,7 +57,7 @@ export function makeLens(renderer){
   vec3 ray=uTurn*normalize(p);                                  // world direction
   float far=min(length(p),70.);
   // air: a few steps through the light field
-  if(uAir.x>0.){vec3 sum=vec3(0.);float ds=far/7.;for(int i=0;i<7;i++){float s=(float(i)+n0)*ds;vec4 f=field(uEye+ray*s);sum+=(min(f.rgb,vec3(2.5))*vec3(.95,.8,1.2)*uLamp*uAir.x+vec3(.62,.72,.9)*f.a*uAir.y)*ds*exp(-s*uAir.z);}oB.rgb=sum;}
+  if(uAir.x>0.){vec3 sum=vec3(0.);float ds=far/7.;for(int i=0;i<7;i++){float s=(float(i)+n0)*ds;vec3 w=uEye+ray*s;vec4 f=field(w);if(uPowerOn>.5)f.rgb*=lamps(w);sum+=(min(f.rgb,vec3(2.5))*vec3(.95,.8,1.2)*uLamp*uAir.x+vec3(.62,.72,.9)*f.a*uAir.y)*ds*exp(-s*uAir.z);}oB.rgb=sum;}
   if(z>=1.)return;
   // surface direction from the nearer neighbour on each side
   vec3 l=p-view(uv-vec2(uPx.x,0.)),r=view(uv+vec2(uPx.x,0.))-p,d=p-view(uv-vec2(0.,uPx.y)),u=view(uv+vec2(0.,uPx.y))-p;
@@ -69,7 +83,7 @@ export function makeLens(renderer){
    if(gap>0.&&gap<step_*1.3+.25){float a=t-step_,b=t;for(int j=0;j<4;j++){float m=(a+b)*.5;vec3 qm=p+rv*m;vec4 cm=uProj*vec4(qm,1.);vec2 sm=cm.xy/cm.w*.5+.5;if(view(sm).z>qm.z){b=m;huv=sm;}else a=m;}ht=b;got=1.;break;}
    t+=step_;step_*=1.24;
   }
-  vec3 base=field(pw+uTurn*rv*2.6).rgb*uLamp*.16+.03;
+  vec3 bw=pw+uTurn*rv*2.6,base=field(bw).rgb*uLamp*.16*(uPowerOn>.5?lamps(bw):1.)+.03;
   if(got>0.){vec2 e=smoothstep(vec2(0.),vec2(.1),huv)*smoothstep(vec2(0.),vec2(.1),1.-huv);got=e.x*e.y*smoothstep(30.,14.,ht);
    float rough=1.-gloss;hit=textureLod(tCopy,huv,clamp(log2(1.+ht*(1.2+6.*rough)),0.,5.)).rgb;}
   oA.rgb=mix(base,min(hit,vec3(4.)),got)*min(.75,F*2.6)*gloss;
@@ -85,7 +99,7 @@ export function makeLens(renderer){
  const pUp=pass(`uniform sampler2D tMap,tBase;uniform vec2 uPx;uniform float uMix;out vec4 o;void main(){vec2 h=uPx;vec4 s=texture(tMap,uv+vec2(-2.*h.x,0.))+texture(tMap,uv+vec2(2.*h.x,0.))+texture(tMap,uv+vec2(0.,2.*h.y))+texture(tMap,uv+vec2(0.,-2.*h.y));
   s+=(texture(tMap,uv+vec2(-h.x,h.y))+texture(tMap,uv+h)+texture(tMap,uv+vec2(h.x,-h.y))+texture(tMap,uv-h))*2.;o=texture(tBase,uv)+s/12.*uMix;}`,{tMap:U(null),tBase:U(null),uPx:U(new T.Vector2()),uMix:U(1)})
  const pPrint=pass(`${DEPTH}
- uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
+ ${POWER}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
  uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uWear;
  // How sharply the surface bends at p, from depth alone. A flat plane is exactly 0 because this depth is linear in 1/distance.
  float bend(vec2 e,float d,float a,float tan_){float l=raw(uv-e),r=raw(uv+e),k=d-a;float jl=abs(l-d)/abs(k),jr=abs(r-d)/abs(k),lim=tan_*7.;return jl>lim||jr>lim?0.:(l+r-2.*d)/(k*tan_);}
@@ -94,6 +108,7 @@ export function makeLens(renderer){
  vec3 neutral(vec3 c){float x=min(c.r,min(c.g,c.b)),off=x<.08?x-6.25*x*x:.04;c-=off;float p=max(c.r,max(c.g,c.b));const float s=.76;if(p<s)return c;float d=1.-s,np=1.-d*d/(p+d-s);c*=np/p;float g=1.-1./(.15*(p-np)+1.);return mix(c,vec3(np),g);}
  void main(){
   vec4 m=texture(tMain,uv);vec3 c=m.rgb;if(!(c.r+c.g+c.b<1e4))c=vec3(0.);
+  if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);c*=dim(uEye+uTurn*p,-p.z,m.a-1.,uv,float(textureSize(tMain,0).x)/float(textureSize(tMain,0).y));}
   if(uFull>.5){
    float z=-view(uv).z;vec2 b=uv/uHalf-.5,f=fract(b);vec2 q0=(floor(b)+.5)*uHalf;vec4 A=vec4(0.),B=vec4(0.);float w=0.;
    for(int i=0;i<4;i++){vec2 d=vec2(i&1,i>>1);vec2 q=q0+d*uHalf;vec4 bb=textureLod(tB,q,0.);float k=mix(1.-f.x,f.x,d.x)*mix(1.-f.y,f.y,d.y)*(1./(1e-3+abs(bb.a-z)/(z*.02+.02)))+1e-5;A+=textureLod(tA,q,0.)*k;B+=bb*k;w+=k;}
@@ -131,6 +146,9 @@ export function makeLens(renderer){
   view.uPx.value.set(1/w,1/h);pPrint.uniforms.uHalf.value.set(1/w,1/h)
  }
  const run=(m,target)=>{tri.material=m;renderer.setRenderTarget(target);renderer.render(scene,cam)}
+ /** Let the graphics card prepare every material in the background. Resolves when the first frame can be drawn at once. */
+ lens.warm=(world,camera)=>{const was=renderer.getRenderTarget();if(lens.quality){fit();renderer.setRenderTarget(main)}else renderer.setRenderTarget(null);light.uPkLens.value=lens.quality?1:0
+  try{return renderer.compileAsync(world,camera)}finally{renderer.setRenderTarget(was)}}
  /** Draw a frame. paint() must call renderer.render(world,camera) once. */
  lens.draw=(paint,camera)=>{
   light.uPkLens.value=lens.quality?1:0

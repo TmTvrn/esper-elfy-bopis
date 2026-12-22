@@ -135,6 +135,7 @@ Settle these before fixing the footprint or commissioning final art.
 16. [Case studies](#16-case-studies)
 17. [Common mistakes](#17-common-mistakes)
 18. [Design worksheet](#18-design-worksheet)
+19. [Proposed additions](#19-proposed-additions) · draft for Steven’s review
 
 ---
 
@@ -533,6 +534,109 @@ What must be hidden, and how:
 - [ ] Always clear where to go next
 - [ ] Nothing visible that contradicts the story
 - [ ] At least one sheltered spot with a good view
+
+---
+
+## 19. Proposed additions
+
+> **Draft by the Claude director, 22 December 2026. Not part of the guide until Steven says so.** Sections 1 to 18 are unchanged. The guide is strong on what happens outdoors and between lands. Most of our park is indoors, stacked four floors deep, full of shelves and run by a crew, so these are the parts I kept missing while redesigning it. Points marked † are general design knowledge. Points marked ‡ come from a search summary; open the page before relying on it. The new [Sixth Berth](spring-arcade/README.md) follows these rules, so each one can be judged there.
+
+### 19.1 Ceilings †
+
+Outdoors the sky does half the work. Indoors a ceiling fills the top third of every view, so a land with a themed floor and a plain slab still looks like a warehouse.
+
+- **Give each land one ceiling idea** and repeat it on a grid: star lanterns, tent cloth, rope and root, brass gears, paper folds. It should be readable from the next land as a silhouette.
+- **Three layers.** A dark top that disappears, the land’s pattern, then the lamps. Services hide in the dark layer.
+- **Change it exactly where the floor changes.** Ceiling, floor and lamp switching together is the strongest border we have.
+- **Keep it darker than the walk below.** The brightest thing in view stays the feature, not the lamps above it.
+- **Vary the height.** Low at the squeeze, high at the reveal. Two or three places where all four floors open to the sky are worth more than height everywhere.
+- **Let daylight in on purpose.** A skylight over one feature tells people the time of day. Skylights take away room for sound treatment, so put the soft panels [on the ceiling around them](https://www.constructionspecifier.com/sound-bite-enhancing-acoustics-in-indoor-atriums/) ‡.
+
+### 19.2 Stacked floors †
+
+- **From every landing, see one floor up and one floor down.** People choose a floor they can see.
+- **Stairs, lifts and care rooms stand in the same place on each level.** Learn it once.
+- **The landmark goes through the hole.** Each floor gets a different part of it: feet and water, face, crown.
+- **Loud over loud, quiet over quiet.** Keep the reading den away from the space above the midway.
+- **Name floors by what you do there** (Station, Loop, Attic), and show them on the map as a stack.
+
+### 19.3 A full shop †
+
+- **Fill the front.** About nine tenths of every visible face holds product. A gap means something: sold out, being filled, or a held reserve with a card that says so.
+- **Three heights.** Tables at 0.8 to 1.1 m, islands no higher than 1.5 m so eyes pass over them, wall bays to 2.4 m with the sign above.
+- **One story on each end cap.** One hero, one supporting line, one price.
+- **Aisles:** 1.8 m or more on the main run, never under 1.2 m. Shoppers leave a shelf when people [brush past behind them](https://www.nbcnews.com/news/amp/wbna48239838) ‡.
+- **Leave the first 3 to 5 m inside a door calm.** People are still adjusting and see little there.
+- **Give every room one thing to try**, at two heights, with a place for the person waiting.
+
+### 19.4 The little things
+
+The distances below are checked by `verify.py` on every guest floor, measured from any spot a guest can stand.
+
+| Thing | Never farther than | Where first |
+| --- | --- | --- |
+| Bin, with a recycling twin | 12 m | Food, show exits, lifts, checkout |
+| Seat or leaning rail | 18 m | Beside a view, out of the main walk |
+| Fire extinguisher | 22.9 m | Beside a door, with a clear 1 m in front |
+| Map | 30 m | Every landing and fork, facing the arrival |
+| Drinking water, two heights | 36 m | Beside care rooms and play |
+| Clock | 40 m | Where people wait |
+| Defibrillator | 45 m | On the main walk, lit at night |
+
+- **Each land draws its own** from one shared size and height, so they are found by habit and enjoyed by looking.
+- **Group them.** A bin, a lamp, a planter and a perch make a corner. Five things in a row make a corridor.
+- **Keep them out of the walk:** 0.3 m back from the edge of a path at least 3.6 m wide.
+- Disney’s often quoted “a bin every 30 feet” is told in several versions, from [30 steps](https://www.themeparktourist.com/features/20180422/33808/garbage-facts-about-disney-theme-parks?page=2) ‡ to far wider spacing. The lesson holds either way: watch how far people carry a wrapper, then beat it.
+
+### 19.5 Crowds †
+
+- **Design for a busy Saturday, then look at it empty.** Both have to work.
+- **Groups, not dots.** Families of two to five, one looking at the map, one pulling ahead, one sitting down.
+- **Two streams.** Walkers keep right on the main path. Lookers stand on a different floor pattern at the edge.
+- **Space per person:** about 0.8 m² standing in a queue and 1.9 m² walking, from a [station design manual](https://wsdot.wa.gov/publications/manuals/fulltext/M3082/410.pdf) ‡. Show recesses use the first figure, streets the second.
+- **Crew are part of the picture.** A visible, unhurried host in each land does more than a sign.
+
+### 19.6 The crew’s park
+
+- **Same care, different voice.** Clear, even work light. Colour only where it helps someone find something. A joke on the wall is welcome, a show is not.
+- **The wall tells you which land is above.** Magic Kingdom’s tunnel walls are [colour-coded so staff can find their location](https://en.wikipedia.org/wiki/Disney_utilidor_system). Add a picture and a word, so nobody depends on colour.
+- **Staff doors vanish on one side and speak on the other.** Flush and painted into the scene for guests. For crew: land name, a window, a light when someone is behind it.
+- **Room for the cart.** 0.85 m clear for one, 1.3 m at a lift door, 2.4 m where two pass. A cart never crosses a queue.
+- **Every job has a place to stand,** a lamp and somewhere to put the thing down.
+- **Rest is on the way,** not at the far end. Water, a seat and daylight on the walk from lockers to the floor.
+
+### 19.7 A clock for movement †
+
+Section 14 says to mix the rhythms. This is a way to schedule it, so no two big moments fight and every land has something to wait for.
+
+| How often | What | Examples |
+| --- | --- | --- |
+| Always | Small and quiet | Water, leaves, turning gears, lamps that breathe |
+| Every 20 to 90 seconds | One local moment | A creature looks out, a capsule drops, a train passes |
+| Every 5 to 8 minutes | One show in one land | The next land waits its turn |
+| On the hour | The whole park, briefly | Spring, clocks and bells together, under a minute |
+| Once a day | A rare one | Something only the closing crew sees |
+
+Each land needs at least the first three. Everything must still read with motion paused.
+
+### 19.8 Light in the game
+
+- **Lamps do the lighting.** A dark corner needs a lamp with a reason to be there, not brighter paint.
+- **Polished floors double what stands on them,** so put the best glow where people walk toward it.
+- **Day enters through openings only.** Under a slab it is always evening, and that is why the lamps can be warm.
+- **Keep a plain-light switch** so original artwork can be compared in its own colours.
+
+### 19.9 Lines to add to the worksheet
+
+```markdown
+Ceiling idea and lowest point:
+What you see one floor up and one floor down:
+Shelves (runs, heights, what the end caps say):
+Bin / seat / water / map / clock / extinguisher:
+Crowd: where they walk, where they stop:
+Crew door, cart route, jobs done here:
+Always / every minute / every few minutes / on the hour:
+```
 
 ---
 

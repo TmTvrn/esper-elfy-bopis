@@ -27,7 +27,7 @@ vec4 pkField(vec3 p){return texture(uPkField,(vec3(p.x,-p.z,p.y)-vec3(${X0}.,${Z
 #if defined(PARK_GLOW)
 uniform float uPkGlow;
 #endif
-#if defined(PARK_GLOSS)
+#if defined(PARK_GLOSS)||defined(PARK_SAFE)
 uniform float uPkLens;
 #endif
 `
@@ -54,6 +54,9 @@ C.opaque_fragment=`
 {float pkTop=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));float pkSat=1.-min(outgoingLight.r,min(outgoingLight.g,outgoingLight.b))/max(pkTop,1e-3);outgoingLight*=1.+uPkGlow*smoothstep(.35,.95,pkTop)*smoothstep(.1,.5,pkSat);}
 #endif
 `+C.opaque_fragment+`
+#if defined(PARK_SAFE)
+	gl_FragColor.a=mix(gl_FragColor.a,2.,uPkLens);
+#endif
 #if defined(PARK_GLOSS)
 	gl_FragColor.a=mix(1.,1.-clamp(1.2-roughnessFactor,.05,.95),uPkLens);
 #endif
@@ -64,11 +67,11 @@ const seen=new WeakSet()
 function wire(m,o){
  if(!m||m.name==='lid'||seen.has(m))return
  const lit=m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial,glow=m.isMeshBasicMaterial&&!m.map&&!m.transparent&&m.name!=='lid'&&!/^pave/.test(o.parent?.name||'')
- if(!lit&&!glow)return
+ if(!lit&&!glow&&!m.userData.safe)return
  seen.add(m)
  const own=m.onBeforeCompile,key=Object.hasOwn(m,'customProgramCacheKey')?m.customProgramCacheKey():own.toString()
  const plain=own===T.Material.prototype.onBeforeCompile
- m.defines={...m.defines,...(lit?{PARK_FIELD:''}:{PARK_GLOW:''}),...(lit&&/^pave/.test(o.parent?.name||'')?{PARK_GLOSS:''}:{})}
+ m.defines={...m.defines,...(lit?{PARK_FIELD:''}:glow?{PARK_GLOW:''}:{}),...(m.userData.safe?{PARK_SAFE:''}:{}),...(lit&&/^pave/.test(o.parent?.name||'')?{PARK_GLOSS:''}:{})}
  m.onBeforeCompile=plain?bind:(s,r)=>{own.call(m,s,r);bind(s)}
  m.customProgramCacheKey=()=>'park '+(plain?'':key)
  m.needsUpdate=true

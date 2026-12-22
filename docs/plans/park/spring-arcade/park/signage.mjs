@@ -529,7 +529,7 @@ function pack(){
    g.save();g.translate(e.x,e.y);g.beginPath();g.rect(0,0,e.w,e.h);g.clip();e.draw(g,e.w,e.h);g.restore()
   }
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;p.tex=t;p.h=c.height
-  p.mats={lit:new T.MeshBasicMaterial({map:t,alphaTest:.5}),paint:new T.MeshStandardMaterial({map:t,alphaTest:.5,roughness:.6,metalness:.05,polygonOffset:true,polygonOffsetFactor:-2})}
+  p.mats={lit:Object.assign(new T.MeshBasicMaterial({map:t,alphaTest:.5}),{userData:{safe:true}}),paint:new T.MeshStandardMaterial({map:t,alphaTest:.5,roughness:.6,metalness:.05,polygonOffset:true,polygonOffsetFactor:-2})}
  }
  return pages
 }

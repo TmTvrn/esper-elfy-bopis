@@ -716,7 +716,7 @@ function verge(art,D){
  evergreen(f,-61.5,-39.2,3.85)
  evergreen(f,-68.5,-39.6,3.35)
  // Passing jewel-roof alpine express gliding along the upper-left monorail stretch.
- expressTrain(art,D)
+ // expressTrain(art,D): the line now carries the moving trains of park/moves.mjs
  // Support shoes, glowing mint rail collars, forked brass piers and distant golden pinnacle lamps.
  for(let i=2670;i<=2940;i+=15){
    const [x,z,y]=D.track[i], [a,b]=D.track[i-3], [c,d]=D.track[i+3]

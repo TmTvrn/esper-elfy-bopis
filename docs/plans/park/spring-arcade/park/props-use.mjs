@@ -187,6 +187,8 @@ function map(k){const L=LANDS[k];define('map_'+k,b=>{
  const {w,h,y}=MAP_PANEL
  face(b,w,h,0,y,-.037,'#2b2740')
  rear(b,1.34,.92,0,1.46,.037,BODY2);rear(b,1.34,.05,0,1.7,.039,L.seat[0]);rear(b,1.34,.022,0,1.64,.039,L.metal[0])
+ // The back is seen too: a row of land tiles with one large one in the middle.
+ for(let i=-3;i<=3;i++){const r=i?.13:.27;C(b,r+.04,r+.04,.03,i*.2,1.32,.045,L.metal[0],{rz:PI/4,r:.006});C(b,r,r,.05,i*.2,1.32,.046,i?L.seat[i&1]:L.pop||L.seat[1],{rz:PI/4,r:.01})}
  for(const s of[-1,1]){C(b,w+.07,.035,.04,0,y+s*(h/2+.018),-.045,L.metal[0],{r:.008});C(b,.035,h,.04,s*(w/2+.018),y,-.045,L.metal[0],{r:.008})}
  C(b,1.6,.15,.1,0,2.11,0,L.seat[0],{r:.035});face(b,1.3,.025,0,2.11,-.052,L.metal[0])
  // tactile rail: sloped desk with a raised plan on it and a braille strip
@@ -270,8 +272,23 @@ function bell(k){const L=LANDS[k];define('bell_'+k,b=>{
  // little hanging tag with the land's crest
  C(b,.2,.2,.035,0,.8,-.055,BODY,{r:.02});b.at(0,.725,-.085,0,()=>CREST[k](b,L),.42)})}
 
-export const USE_LANDS=['water','wash','tray','clock','map','post','arm','safety','aed','cartbay','bell']
-for(const k of Object.keys(LANDS)){water(k);wash(k);tray(k);clock(k);map(k);post(k);safety(k);safety(k,true);cartbay(k);bell(k)}
+// The land's light switch, on the wall by a staff door: one big lever, a row of lamps that say what is awake.
+function lightSwitch(k){const L=LANDS[k];define('switch_'+k,b=>{
+ for(const x of[-.17,.17]){rod(b,[x,0,-.045],[x,2.55,-.045],.022,STEEL2,6);for(const y of[.35,2.2])C(b,.09,.04,.07,x,y,-.035,DARK,{r:.01})}
+ C(b,.66,1.02,.05,0,1.34,-.03,BASE,{r:.02});C(b,.58,.94,.15,0,1.34,-.115,BODY,{r:.045})
+ C(b,.62,.07,.2,0,1.85,-.11,L.metal[0],{r:.02});C(b,.5,.07,.03,0,1.745,-.195,L.seat[0],{r:.01})
+ for(let i=0;i<5;i++)disc(b,.026,.03,-.18+i*.09,1.745,-.215,L.glow,{n:8,glow:true})
+ // the quadrant the lever runs in, with a sun at the top and a moon at the bottom
+ C(b,.4,.6,.03,0,1.35,-.195,L.wall[0],{r:.012})
+ for(let i=0;i<9;i++){const a=-1.05+i*.2625;quad(b,[.07+.15*cos(a)-.02,1.35+.2*sin(a)-.008,-.212],[.07+.15*cos(a)+.02,1.35+.2*sin(a)-.008,-.212],[.07+.15*cos(a)+.02,1.35+.2*sin(a)+.008,-.212],[.07+.15*cos(a)-.02,1.35+.2*sin(a)+.008,-.212],i>5?L.glow:STEEL,{glow:i>5})}
+ fan(b,star(8,.055,.032),-.1,1.57,-.212,L.glow,{glow:true});fan(b,ngon(10,.045),-.1,1.14,-.212,PALE);fan(b,ngon(10,.038),-.082,1.152,-.2125,L.wall[0])
+ disc(b,.07,.06,-.02,1.35,-.22,L.metal[1],{n:10});disc(b,.035,.08,-.02,1.35,-.235,L.metal[0],{n:8})
+ rod(b,[-.02,1.35,-.25],[.13,1.56,-.31],.02,STEEL,6);b.ball(.05,.15,1.585,-.318,{c:L.pop})
+ for(let i=0;i<5;i++)quad(b,[-.27+i*.115,.905,-.193],[-.22+i*.115,.905,-.193],[-.19+i*.115,.955,-.193],[-.24+i*.115,.955,-.193],YELLOW)
+ crest(b,k,0,1.885,-.09,.62)})}
+
+export const USE_LANDS=['water','wash','tray','clock','map','post','arm','safety','aed','cartbay','bell','switch']
+for(const k of Object.keys(LANDS)){water(k);wash(k);tray(k);clock(k);map(k);post(k);safety(k);safety(k,true);cartbay(k);bell(k);lightSwitch(k)}
 
 // ---------- part 2: crew tools and stock flow
 // guest hover cart: nose south, handle north. lite leaves off the small parts for the nested row.
@@ -537,7 +554,7 @@ for(const [n,f] of Object.entries(TOOLS))define(n,f)
 // ---------- review sheet: part 1 in four lands (rows from z=0), part 2 in rows from x=40
 export function sheet(){
  define('use_person',b=>{b.lathe([[.001,0],[.17,0],[.19,.9],[.23,1.25],[.08,1.45]],0,0,0,{c:'#8a86a0',n:8});b.ball(.14,0,1.57,0,{c:'#a8a4bc'})})
- const row=[['water',-7.4],['wash',-5.4],['tray',-3.2],['clock',-1.4],['map',.4],['post',2.2],['safety',4.3],['aed',5.6],['bell',6.7],['cartbay',8.6]]
+ const row=[['water',-7.4],['wash',-5.4],['tray',-3.2],['clock',-1.4],['map',.4],['post',2.2],['safety',4.3],['aed',5.6],['bell',6.7],['cartbay',8.6],['switch',10.8]]
  ;['tide','pipe','market','cloud'].forEach((k,j)=>{const z=j*7
   for(const [n,x] of row){place(n+'_'+k,'0',x,0,z,0)
    if(n==='post'){place('arm_'+k,'0',x,2.7,z,0);place('arm_'+k,'0',x,2.4,z,PI)}}
