@@ -115,6 +115,7 @@ The parts every land uses.
 | File | |
 |---|---|
 | [land-loop.mjs](land-loop.mjs) | Level 1, the Loop, and the Grin hall: everything modelled new for the present plan. |
+| [loop-aloft.mjs](loop-aloft.mjs) | One thing to look up at in each land: melon balloons sailing down the Canopy Market, a brass orrery over the wind-up table, a ring of surprise capsules at the gate of the Collectors' Quarter, and a sleepy moon on a swing over the Showground. |
 | [loop-cove.mjs](loop-cove.mjs) | Hushed Cove: a low room by the goo portholes. |
 | [loop-foyer.mjs](loop-foyer.mjs) | The Grin's foyer on Clockwork Row (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails. |
 | [loop-front.mjs](loop-front.mjs) | The Listening Room's front on the street: a bowed marquee with a sunburst of record grooves, a scalloped border with lamps, tied curtains, padded side walls with framed discs, and footlights sunk flush in the floor. |
@@ -124,6 +125,7 @@ The parts every land uses.
 | [loop-kit.mjs](loop-kit.mjs) | Helpers shared by the Loop's files: one-draw hero models, moving and repeated models, shopfront friezes and wall linings. |
 | [loop-kitchen.mjs](loop-kitchen.mjs) | The Open Oven: the Canteen bakes behind a big street window on the Canopy Market. |
 | [loop-lived.mjs](loop-lived.mjs) | Signs of use on the Loop: floors worn where people turn and queue, things left behind, a mender's bench, a lost-property rail, drawings pinned up by children, a height post with its marks, and a coat on a theatre seat. |
+| [loop-memory.mjs](loop-memory.mjs) | What the show remembers, on the three bare walls backstage of Grin: a hundred nights of bills pasted over each other at the street end, the cast's height chart opposite the costumes, and the back of the great moon flat at the north end. |
 | [loop-one.mjs](loop-one.mjs) | The Loop's own way of drawing: everything still is gathered by quarter, everything that moves shares one mesh per material, and the acts on the hour read their time here. |
 | [loop-parade.mjs](loop-parade.mjs) | Cast Parade: the cast marches behind the long south window, stage by stage, toward a sun that never sets. |
 | [loop-puppets.mjs](loop-puppets.mjs) | The puppet stage by the south-east stair plays The Moon Who Lost Her Hat, a one-minute show for three puppets of our own: Lady Crescent, Bramble (all eyes and tufts) and the Gulp, who has the hat. |

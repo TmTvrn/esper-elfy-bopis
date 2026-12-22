@@ -558,7 +558,7 @@ export function page({ctx,cam,views,levels,choose,state,shore}){
  const veil=$('loading')
  function open(){
    if(!veil||veil.classList.contains('done'))return
-   veil.classList.add('done');setTimeout(()=>{veil.hidden=true},600)
+   veil.classList.add('done');setTimeout(()=>{veil.hidden=true},1200)
    if(first&&!seen()&&!busy()){showCard();if(window===top)$('walk').focus()}
  }
  Promise.all([window.study.ready,window.study.opened]).then(open,e=>window.parkFailed?.('Some of the park did not arrive. Reload the page to try again.',e?.message||''))

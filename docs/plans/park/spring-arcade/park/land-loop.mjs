@@ -13,6 +13,8 @@ import {loopHour} from './loop-hour.mjs'
 import {loopKitchen} from './loop-kitchen.mjs'
 import {loopTour} from './loop-tour.mjs'
 import {loopFront} from './loop-front.mjs'
+import {loopAloft} from './loop-aloft.mjs'
+import {loopMemory} from './loop-memory.mjs'
 import {loopFoyer} from './loop-foyer.mjs'
 import {loopPuppets} from './loop-puppets.mjs'
 export * from './loop-kit.mjs'
@@ -42,5 +44,5 @@ export function landLoop(){
   frieze(b,'clock',[-24.75,25],[-24.75,35],9.8,Z);frieze(b,'clock',[-24.8,35.05],[-28.1,35.05],9.8,Z);frieze(b,'clock',[-30.8,24.95],[-24.8,24.95],9.8,Z)
   frieze(b,'midway',[35.5,11.55],[26.5,11.55],10,Z);frieze(b,'clock',[-16.3,52.05],[-18.7,52.05],10,Z)
  })
- loopFront();loopTour();finishLoop()
+ loopFront();loopTour();loopAloft();loopMemory();finishLoop()
 }

@@ -1268,16 +1268,6 @@ export default function build(){
   box(35.27,top+.5,50.24,.3,.07,.07,C.yellow,0,0,0,true)
   box(35.2,.085,50.24,.3,.005,.3,C.shadowD)
  }
- // entrance sign hung above the gantry, readable from the corridor and from the room
- for(const x of [32.0,34.0]){
-  beam([x,3.55,51.62],[x,CEIL,51.62],.022,C.silver)
-  put('post',x,4.39,51.62,.048,.04,.048,C.ink)
-  box(x,4.11,51.62,.09,.042,.092,C.silver)                             // upper shackle bracket on sign header
- }
- box(33.0,3.82,51.62,2.68,.62,.054,C.inkL)                             // stepped outer dark architectural rim
- box(33.0,3.82,51.62,2.58,.554,.072,'#ff6815',0,0,0,true)              // glowing orange bevelled neon border
- box(33.0,3.54,51.62,2.5,.025,.08,C.orange,0,0,0,true)
-
  // -- the floor pit-lane strip: luminous yellow-green dashes by day & brighter at night (flush, walkable) -------------------------------
  const STRIP=[[31.75,52.0],[31.75,44.4],[29.4,44.4]]
  const stripBoxes=(lit,g)=>{

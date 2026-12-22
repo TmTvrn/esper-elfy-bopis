@@ -34,8 +34,11 @@ export function builder(){
    }
    return b
  }
- const bevelBox=(w,h,d,r)=>{const s=new T.Shape(),x=w/2,y=h/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.lineTo(x,-y+r);s.lineTo(x,y-r);s.lineTo(x-r,y);s.lineTo(-x+r,y);s.lineTo(-x,y-r);s.lineTo(-x,-y+r);s.closePath()
-   const g=new T.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*r),bevelEnabled:true,bevelThickness:r,bevelSize:0,bevelSegments:1,steps:1});g.translate(0,0,-(d-2*r)/2);return g}
+ // Long, thin things are cut into six-metre lengths: a face thirty metres long and a finger wide breaks up into stray dots when it is seen edge-on.
+ const lengths=(L,thin)=>L>8&&thin<.15||L>12&&thin<.5?Math.ceil(L/6):1
+ const bevelBox=(w,h,d,r)=>{const s=new T.Shape(),x=w/2,y=h/2,n=lengths(w,Math.min(h,d)),along=(y,k)=>{for(let i=1;i<n;i++)s.lineTo(k*(-x+w*i/n),y)}
+   s.moveTo(-x+r,-y);along(-y,1);s.lineTo(x-r,-y);s.lineTo(x,-y+r);s.lineTo(x,y-r);s.lineTo(x-r,y);along(y,-1);s.lineTo(-x+r,y);s.lineTo(-x,y-r);s.lineTo(-x,-y+r);s.closePath()
+   const g=new T.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*r),bevelEnabled:true,bevelThickness:r,bevelSize:0,bevelSegments:1,steps:lengths(d,Math.min(w,h))});g.translate(0,0,-(d-2*r)/2);return g}
  // All twelve edges cut flat: 24 corner points, 44 triangles.
  const chamferBox=(w,h,d,r,tx,tz)=>{const X=w/2,Y=h/2,Z=d/2,P=[]
    const at=(sx,sy,sz,f)=>new T.Vector3(sx*(X-(f===0?0:r))*(sy>0?tx:1),sy*(Y-(f===1?0:r)),sz*(Z-(f===2?0:r))*(sy>0?tz:1))
@@ -53,7 +56,7 @@ export function builder(){
    if(closed&&P.length>2&&P[0].distanceTo(P.at(-1))<1e-5)P.pop()
    const N=P.length,legs=closed?N:N-1,d=[],k=Math.max(1,Math.round((seg||legs)/legs)),out=[]
    for(let i=0;i<legs;i++)d.push(P[(i+1)%N].clone().sub(P[i]).normalize())
-   const rad=t=>typeof r==='number'?r:r(t)
+   const rad=t=>typeof r==='number'?r:r(t),many=P.map((p,i)=>Math.max(k,lengths(p.distanceTo(P[(i+1)%N]),2*rad(0))))
    const across=v=>new T.Vector3(...(Math.abs(v.y)<.9?[0,1,0]:[1,0,0])).cross(v).normalize()
    // ring of unit offsets round the leg's direction
    const ring=(v,u)=>{const w=new T.Vector3().crossVectors(v,u);return Array.from({length:n+1},(_,j)=>u.clone().multiplyScalar(cos(tau*j/n)).addScaledVector(w,sin(tau*j/n)))}
@@ -67,7 +70,7 @@ export function builder(){
      // unit offsets perpendicular to this leg, taken from where the last joint left them
      const flat=off.map(q=>q.clone().addScaledVector(d[i],-q.dot(d[i])))
      const end=m?onto(flat,d[i],new T.Vector3(),m):flat
-     for(let s=0;s<k;s++){
+     for(let s=0,k=many[i];s<k;s++){
        const t0=(i+s/k)/legs,t1=(i+(s+1)/k)/legs,p0=a.clone().lerp(c,s/k),p1=a.clone().lerp(c,(s+1)/k)
        const A=(s?flat:off).map(q=>p0.clone().addScaledVector(q,rad(t0))),B=(s===k-1?end:flat).map(q=>p1.clone().addScaledVector(q,rad(t1)))
        for(let j=0;j<n;j++)for(const v of[A[j],A[j+1],B[j+1],A[j],B[j+1],B[j]])out.push(v.x,v.y,v.z)
@@ -80,11 +83,11 @@ export function builder(){
   // Box with every edge chamfered by r. top:[sx,sz] tapers the upper face.
   chamfer:(w,h,d,x,y,z,o={})=>add(chamferBox(w,h,d,Math.min(o.r??.02,w*.3,h*.3,d*.3),...(o.top||[1,1])),x,y,z,o),
   // Box by size and centre. bevel in metres takes the hard corner off anything a hand or a cart touches.
-  box:(w,h,d,x,y,z,o={})=>add(o.bevel?bevelBox(w,h,d,o.bevel):new T.BoxGeometry(w,h,d),x,y,z,o),
+  box:(w,h,d,x,y,z,o={})=>add(o.bevel?bevelBox(w,h,d,o.bevel):new T.BoxGeometry(w,h,d,lengths(w,Math.min(h,d)),lengths(h,Math.min(w,d)),lengths(d,Math.min(w,h))),x,y,z,o),
   // Turned shape from [radius,height] pairs, foot first. n sides; arc in radians for part turns.
   lathe:(prof,x,y,z,o={})=>add(new T.LatheGeometry(prof.map(([r,h])=>new T.Vector2(Math.max(r,1e-4),h)),o.n||12,0,o.arc||tau),x,y,z,{...o}),
   ball:(r,x,y,z,o={})=>add(o.gem?new T.OctahedronGeometry(r,0):o.n?new T.SphereGeometry(r,o.n,Math.max(4,o.n>>1)):new T.IcosahedronGeometry(r,o.detail??1),x,y,z,o),
-  cyl:(r,h,x,y,z,o={})=>add(new T.CylinderGeometry(o.r2??r,r,h,o.n||10,1,!!o.open),x,y,z,o),
+  cyl:(r,h,x,y,z,o={})=>add(new T.CylinderGeometry(o.r2??r,r,h,o.n||10,lengths(h,r*2),!!o.open),x,y,z,o),
   ring:(R,r,x,y,z,o={})=>add(new T.TorusGeometry(R,r,o.m||6,o.n||18,o.arc||tau),x,y,z,o),
   // Flat outline [[x,y]...] pulled depth metres front to back, centred on z.
   slab:(pts,depth,x,y,z,o={})=>{const s=new T.Shape();pts.forEach(([a,c],i)=>i?s.lineTo(a,c):s.moveTo(a,c));s.closePath()

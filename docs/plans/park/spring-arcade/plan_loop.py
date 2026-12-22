@@ -165,7 +165,7 @@ def small_():
     p('bench',C,-23.55,41.1);p('bench',C,-20.6,41.1);p('bin',C,-18.3,41.1);p('planter',C,-28.6,38.2,S_)
     p('bin',C,-31.2,37.4,S_)
     p('lamp',C,-24.4,33.2)
-    for x,z in ((-24.9,39.9),(-17.6,40),(-28.2,37.4),(-19.2,36.2),(-23.6,36.6),(-15.8,37.6),(-21.4,53.6),(-29,54),(-35,53.4),(-38,45)):p('pendant',C,x,z,y=3.5)
+    for x,z in ((-24.9,39.9),(-17.6,40),(-28.2,37.4),(-18.3,38.2),(-24.6,37.8),(-15.8,37.6),(-21.4,53.6),(-29,54),(-35,53.4),(-38,45)):p('pendant',C,x,z,y=3.5)
     p('bench',C,-22.6,59.1,S_);p('tree',C,-30.8,43.2);p('safety',C,-35,37.4,S_);p('water',C,-34.95,45.6,E_);p('map',C,-23.2,31.85,N)
     # Canopy Market
     p('tray',M,-12.6,8.1,N);p('wash',M,-10.7,8.15,N);p('water',M,-9.2,8.15,N);p('bin1',M,-7,8.1);p('bin',M,19.4,8.2,N)
@@ -205,7 +205,7 @@ def signs_():
     s('shop','midway',33,4.3,29.5,N,'Pulse Arcade');s('shop','midway',33,4.3,29.3,0,'Pulse Arcade');s('shop','midway',30.4,3.9,11.6,N,'Pond Baths')
     hang=lambda land,x,z,ang,lines,y=2.85:signs.append(dict(kind='hang',land=land,level='1',x=x,y=y,z=z,ang=ang,drop=.5,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
     hang('collect',-4.7,76.6,N,[('The Spring',0,'info'),('Cast Parade',-pi/4,'show'),('Listening Room',pi/4,'music')])
-    hang('collect',-4.7,60.6,0,[('Sky Train',0,'train'),('Canyon Balcony',pi,'info')])
+    hang('collect',-4.7,60.6,0,[('Sky Train',0,'train'),('Canyon Balcony',pi/2,'info')])
     s('exit','collect',10.25,2.7,74.95,0,arrow=0)
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""

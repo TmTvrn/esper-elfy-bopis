@@ -63,9 +63,24 @@ export function kit(scene){
     }
     let o=new T.Mesh(new T.PlaneGeometry(w,h),cache.get(key));o.position.copy(V(x,y,z));o.rotation.y=angle;g.add(o)
  }
+ // A strip seventy metres long and a centimetre thick has edges too thin to draw cleanly: they break up into stray dots
+ // that show through whatever stands in front. Cut such strips into pieces of six metres; the joints do not show.
+ function shorten(){
+    const p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3(),u=new T.Vector3()
+    for(let i=0,n=rows.length;i<n;i++){
+        const r=rows[i];if(!r.g||r.kind!=='box'&&r.kind!=='post')continue
+        r.m.decompose(p,q,s)
+        const d=(r.kind==='box'?[s.x,s.y,s.z]:[s.x*2,s.y,s.z*2]).map(Math.abs),L=Math.max(...d)
+        if(!(L>8&&Math.min(...d)<.15||L>12&&Math.min(...d)<.5))continue
+        const k=d.indexOf(L),n=Math.ceil(L/6),step=u.set(0,0,0).setComponent(k,L/n).applyQuaternion(q).clone()
+        s.setComponent(k,s.getComponent(k)/n);p.addScaledVector(step,-(n-1)/2)
+        for(let j=0;j<n;j++){const m=new T.Matrix4().compose(p,q,s);if(j)rows.push({...r,m});else r.m=m;p.add(step)}
+    }
+ }
  function finish(){
     moveObjects();moveRows(rows)
     if(P.streets)scene.userData.cleared=clearWays(rows,groups) // cart ways through the crew's side
+    shorten()
     const batches=new Map()
     for(const r of rows){
         if(!r.g)continue

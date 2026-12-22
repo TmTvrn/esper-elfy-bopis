@@ -198,7 +198,7 @@ def signage():
     hang('star',-9.4,14.0,EAST,[('Tills',-pi/4,'cart'),('Pipe Row',AHEAD,None)],drop=2.0)
     hang('star',-13.0,9.0,WEST,[('Way out',3*pi/4,'exit')],y=3.2,drop=1.2)
     hang('star',10.4,9.6,WEST,[('Guest care',RIGHT,'firstaid'),('Lockers',pi,None)],y=2.8,drop=.8)
-    hang('pipe',-20.8,30.2,NORTH,[('Post Office',AHEAD,'cart'),('Way out',AHEAD,'exit')],drop=2.0)
+    hang('pipe',-19.0,30.2,NORTH,[('Post Office',AHEAD,'cart'),('Way out',AHEAD,'exit')],drop=2.0)
     hang('tide',-20.0,39.8,SOUTH,[('Reed baths',AHEAD,'wc'),('Agate Lagoon',LEFT,None)],drop=2.0)
     sign('door','tide',-6.3,1.6,11.86,NORTH,'Crew only')
     for i,x in enumerate((-33.72,-31.32,-28.92,-26.52,-24.12,-21.72)):sign('floor','star',x,0,9.7,0,str(i+1))

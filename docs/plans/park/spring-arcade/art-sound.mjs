@@ -1651,6 +1651,19 @@ export default function build(){
   const m=new T.Mesh(new T.PlaneGeometry(w,h),mats.get(key));m.position.copy(V(...pl.P(a,b,c)))
   m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
  }
+ // The far side of a display card, seen from Cast Parade: a framed felt board with ringed discs, hooks and coiled leads. P takes across, up, out.
+ function cardBack(put3,P,at,w,h0,h1,kind){
+  const h=h1-h0,m=(h0+h1)/2,felt=kind?'#12666c':'#7a1f63',edge=kind?'#ff8a3c':'#ffb533'
+  put3('box',0,m,.006,w-.03,h-.02,.012,felt)
+  for(const s of [-1,1]){put3('box',s*(w/2-.02),m,.018,.05,h+.03,.034,edge);put3('box',0,s>0?h1:h0,.018,w+.02,.05,.034,edge);for(const q of [0,1])put3('seed',s*(w/2-.02),q?h1:h0,.03,.075,.075,.06,'#fff0c0')}
+  for(let i=1;i<5;i++)put3('box',-w/2+w*i/5,m,.014,.008,h-.06,.006,kind?'#0c4a55':'#5a1450')
+  const disc=(x,y,r,c)=>press(P,x,y,16,[[r,.014,'#1c1030'],[r,.028,'#3b2560'],[r*.86,.031,'#5d3f8c'],[r*.84,.031,'#2a1a48'],[r*.62,.032,'#5d3f8c'],[r*.6,.032,'#2a1a48'],[r*.42,.034,c],[r*.3,.034,'#fff0c0'],[r*.1,.036,c],[0,.036,'#2a1a48']])
+  const coil=(x,y,c)=>{put3('post',x,y+.075,.035,.022,.07,.022,'#e2a23c',PI/2);wire(sequence(22,i=>P(x+(.055+.004*(i%3))*sin(i*.86),y+.02+(.07+.002*i)*cos(i*.86),.024+.0016*i)),.009,c)}
+  if(kind){disc(-.19,m+.16,.13,'#ff4f9a');coil(.02,m+.2,['#d6ff38','#ffffc2','#5fae2a']);coil(.22,m+.2,['#ff8a3c','#ffe0a0','#c4501c']);coil(-.24,m-.17,['#29d6ff','#c4ffff','#1548ce'])}
+  else{disc(-.33,m+.2,.15,'#28d6c8');disc(0,m+.24,.17,'#ff9a2a');disc(.33,m+.2,.15,'#b06cff');coil(-.38,m-.2,['#29d6ff','#c4ffff','#1548ce']);coil(.38,m-.2,['#d6ff38','#ffffc2','#5fae2a'])}
+  put3('post',kind?.12:0,m-.02,.045,.026,.09,.026,'#e2a23c',PI/2);headSet((x,y,z)=>at((kind?.12:0)+x,m-.2+y,.07+z),kind?5:4,.92)
+  for(let i=0;i<(kind?7:10);i++){const n=kind?7:10,x=(i+.5-n/2)*(w-.12)/n,b=.05+.045*(1+sin(i*1.9));put3('box',x,h0+.06+b/2,.022,.034,b,.012,[PINK,YEL,AQUA,LIME][i%4],0,true)}
+ }
  // Translucent ring of light on a frame plane: torus in the plane's XY, lifted by c.
  function lightRing(f,pl,tilt,a,b,c,rad,tube,col,op){
   const m=new T.Mesh(new T.TorusGeometry(rad,tube,6,72),new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}))
@@ -1712,6 +1725,14 @@ export default function build(){
   for(const [r,c] of [[1.3,'#f3b5d3'],[1.6,'#a9e6ef']])put('band',-10.9,FL+.012,76.8-.2,r,r,.12,c,PI/2)
  }
 
+ {
+  const f=frame(-9.7,Y1,70,PI/2),at=(x,y,z)=>f.at(x,y,.35+z)
+  cardBack((k,x,y,z,w,h,d,c,tilt=0,lit=false)=>f.part(k,x,y,.35+z,w,h,d,c,0,tilt,lit),at,at,1.1,.86,1.79,0)
+  f.part('box',0,.44,.405,.96,.56,.02,'#5a1b52');for(const s of [-1,1])f.part('box',s*.3,.44,.42,.05,.5,.02,'#ffb533',s*.5)
+  const g=frame(-8.2,Y1,70,PI/2),pl=g.plane(0,.67,.1575,.12)
+  cardBack((k,x,y,z,w,h,d,c,tilt=0,lit=false)=>pl.p(k,x,y,z,w,h,d,c,0,lit,tilt),pl.P,pl.P,.78,.03,.79,1)
+  g.part('box',0,.33,.285,.68,.42,.02,'#0f4a55');for(const s of [-1,1])g.part('box',s*.2,.33,.3,.045,.38,.02,'#ff8a3c',s*.5)
+ }
  {
   const f=frame(-8.2,Y1,70.0,-PI/2)
   const CH='#1b1d28',GL='#bfe6f2',STEEL='#c9cfd8',PEARL='#f1ecf7',DARK='#2c2e40'
