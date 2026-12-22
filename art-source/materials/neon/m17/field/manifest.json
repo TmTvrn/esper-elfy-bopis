@@ -1,0 +1,212 @@
+{
+  "id": "M17F",
+  "issue": "#158",
+  "name": "Amber Forge Refractory Brick Companion Field",
+  "companion_to": "M17 (#152) Amber Forge Hammered Door Scales",
+  "branch": "neon/surface-pass-02",
+  "verdict": "KEPT",
+  "verdict_resolution": "256px_color_field_only",
+  "resolution_512_verdict": "REJECTED_NOT_EARNED",
+  "scene_scope_note": "Isolated swatch & paired Three.js jamb mock-up only. Claude owns #143/#157 on art-art3.mjs; zero scene .mjs, viewer.mjs, Sixth-Berth.html, or nb3/ files modified.",
+  "source": {
+    "master_path": "art-source/environment/nb3/field/05-05.jpg",
+    "brief": "Amber Forge charcoal refractory brick with quiet pink ash speckle in staggered courses",
+    "native_px": [
+      4096,
+      4096
+    ],
+    "attribution": "Local Astra NB3 field 4K master (read-only) -> Cloud Neon periodic wrap heal, mortar-bed alignment (roll_y=+8 px at 2K), linear-light macro illumination equalization, wrap-aware 256px WebP export"
+  },
+  "uv_and_pairing_contract": {
+    "physical_repeat_m": [
+      1.2,
+      1.27
+    ],
+    "course_grid": "4 bricks wide x 8 staggered running-bond courses per tile",
+    "individual_brick_cm": [
+      30.0,
+      15.9
+    ],
+    "pairing_ratio_with_m17_jambs": "Exact 2:1 architectural cadence against M17 forged door jamb scales (0.60 x 0.635 m tile): 2.00 vertical brick tiles (16 courses) align cleanly with 4.00 vertical M17 jamb tiles across y in [0.14, 2.68 m], starting and ending cleanly on a centered horizontal mortar bed joint.",
+    "protected_emissive_edge_clearance": "Starts at y = 0.140 m (+33 mm above continuous molten-amber floor-edge strip top y = 0.107 m); stays behind M17 forged jamb corners (+18 mm clear of vertical reveal ember strips).",
+    "sampler_contract": {
+      "flipY": true,
+      "wrap": [
+        "RepeatWrapping",
+        "RepeatWrapping"
+      ],
+      "anisotropy_recommended": 4,
+      "color_space": "SRGBColorSpace",
+      "maps_required": "1 map only (color field base WebP; NO normal or roughness map required)",
+      "threejs_material_params": {
+        "type": "MeshStandardMaterial",
+        "map": "docs/plans/park/spring-arcade/materials/m17/m17-refractory-brick-256.webp",
+        "vertexColors": true,
+        "roughness": 0.88,
+        "metalness": 0.04,
+        "note": "Use existing subtle AO/warm-forge-bounce vertex shading (#9688a2 floor AO -> #eee8f2 upper wall, #ffd3a8 warm hearth bounce) over the charcoal brick color field; do NOT multiply raw dark-plum #231434 vertex colors directly on top of dark charcoal albedo or walls will crush to black at night."
+      }
+    }
+  },
+  "processing_and_edge_mip_audit": {
+    "seam_alignment": "Native 0 px phase offset on both LR and TB axes (exact 1024 px half-period on 2K). Narrow 20-24 px cosine interior graft + +8 px Y-roll centering the horizontal mortar bed symmetrically at y=0/2048 cut lower-mip 64x64 TB step 2.46x (0.0950 -> 0.0386, matching interior course boundary 0.0378).",
+    "raw_2k_seam_rms": {
+      "lr_rms": 0.023729,
+      "tb_rms": 0.038604
+    },
+    "processed_2k_seam_rms": {
+      "lr_rms": 0.021302,
+      "tb_rms": 0.016666
+    },
+    "row_col_8band_luma_spread_before": [
+      0.01175,
+      0.00602
+    ],
+    "row_col_8band_luma_spread_after": [
+      0.00474,
+      0.0029
+    ],
+    "luma_stats_2k": {
+      "mean": 0.24442,
+      "std": 0.05703,
+      "p05_p50_p95": [
+        0.1346,
+        0.2551,
+        0.3228
+      ]
+    },
+    "palette": {
+      "mean_srgb": [
+        0.2686,
+        0.2346,
+        0.2685
+      ],
+      "charcoal_brick_median": "#473f48",
+      "charred_mortar_median": "#282128",
+      "pink_ash_speckle_median": "#5a474f",
+      "mortar_area_pct": 10.79,
+      "pink_ash_area_pct": 6.22
+    },
+    "runtime_256_seam_and_lower_mips": {
+      "256x256": {
+        "lr_rms": 0.019517,
+        "tb_rms": 0.032323,
+        "mean_luma": 0.24477,
+        "std_luma": 0.05195
+      },
+      "128x128": {
+        "lr_rms": 0.017525,
+        "tb_rms": 0.037696,
+        "mean_luma": 0.24474,
+        "std_luma": 0.0483
+      },
+      "64x64": {
+        "lr_rms": 0.025603,
+        "tb_rms": 0.042593,
+        "mean_luma": 0.24474,
+        "std_luma": 0.03767
+      },
+      "32x32": {
+        "lr_rms": 0.019628,
+        "tb_rms": 0.037143,
+        "mean_luma": 0.2448,
+        "std_luma": 0.02306
+      }
+    },
+    "eval_512_seam_and_lower_mips": {
+      "512x512": {
+        "lr_rms": 0.015974,
+        "tb_rms": 0.035657,
+        "mean_luma": 0.24486,
+        "std_luma": 0.05541
+      },
+      "256x256": {
+        "lr_rms": 0.015674,
+        "tb_rms": 0.029319,
+        "mean_luma": 0.24485,
+        "std_luma": 0.05232
+      },
+      "128x128": {
+        "lr_rms": 0.015567,
+        "tb_rms": 0.038203,
+        "mean_luma": 0.24485,
+        "std_luma": 0.04825
+      },
+      "64x64": {
+        "lr_rms": 0.025495,
+        "tb_rms": 0.041828,
+        "mean_luma": 0.24485,
+        "std_luma": 0.03768
+      },
+      "32x32": {
+        "lr_rms": 0.019551,
+        "tb_rms": 0.037589,
+        "mean_luma": 0.24492,
+        "std_luma": 0.02311
+      }
+    },
+    "mip_luma_stability": "Mean luma holds 0.24477 (256) -> 0.24474 (128) -> 0.24474 (64) -> 0.24480 (32) \u2014 0.00006 max drift across 4 mip levels (zero darkening or mortar shimmer)."
+  },
+  "budget_and_files": {
+    "shipped_runtime_256": {
+      "path": "docs/plans/park/spring-arcade/materials/m17/m17-refractory-brick-256.webp",
+      "px": [
+        256,
+        256
+      ],
+      "bytes": 8316,
+      "gpu_rgba8_mip_kib": 341.33,
+      "webp_quant_rms": 0.010102
+    },
+    "not_shipped_512_eval": {
+      "status": "NOT SHIPPED (not earned)",
+      "px": [
+        512,
+        512
+      ],
+      "bytes": 21772,
+      "gpu_rgba8_mip_kib": 1365.33,
+      "savings_by_shipping_256_bytes": 13456,
+      "savings_by_shipping_256_vram_kib": 1024.0
+    },
+    "combined_m17_jamb_plus_m17f_field_runtime_budget": {
+      "total_maps": 4,
+      "total_disk_bytes": 58224,
+      "total_gpu_rgba8_mip_kib": 1365.33
+    },
+    "master_2k_archive": {
+      "path": "art-source/materials/neon/m17/field/m17-refractory-brick-2k.png",
+      "px": [
+        2048,
+        2048
+      ],
+      "bytes": 4868106
+    },
+    "proof_board": {
+      "path": "art-source/materials/neon/m17/field/m17f_paired_mockup_ab.jpg",
+      "bytes": 408415
+    }
+  },
+  "paired_webgl_validation": {
+    "harness": "Standalone Three.js WebGL headless Chrome (SwiftShader) pairing M17F refractory brick flanking/spandrel masonry beside M17 256 fitted forged iron jamb scales under viewer.mjs Day, Cart (1.03 m), Night + warm Amber Forge glow, and 1.25 m paired-junction close-up.",
+    "webgl_errors": 0,
+    "rms_256_vs_512": {
+      "standing_day": 0.00224,
+      "cart_day": 0.00177,
+      "standing_night": 0.00142,
+      "closeup_1_25m_day": 0.00672
+    },
+    "hierarchy_check_paired_junction": {
+      "brick_field_mean_luma": 0.1925,
+      "jamb_scales_mean_luma": 0.2184,
+      "brick_field_std_luma": 0.0336,
+      "jamb_scales_std_luma": 0.0566,
+      "brick_field_p95_luma": 0.2498,
+      "jamb_scales_p95_luma": 0.3392,
+      "brick_field_mean_sat": 0.1511,
+      "jamb_scales_mean_sat": 0.2751,
+      "jamb_dominates_contrast_and_chroma": true
+    }
+  },
+  "decision_rationale": "KEPT at 256px color field + existing vertex shading (8,316 B disk, 341.3 KiB VRAM, 1 map). Replaces flat vertex-only flanking walls with tactile, understated charcoal refractory brick and subtle dusty-pink ash speckle (#5a474f, 6.2% area) while preserving a decisive visual hierarchy: hero M17 forged iron & burnt-copper jamb scales dominate contrast (std luma 0.0566 vs 0.0336, 1.68x), specular peak (p95 0.3392 vs 0.2498), and chroma (mean sat 0.2751 vs 0.1511, 1.82x). 512px is NOT earned: 256 vs 512 pixel RMS is only 0.0022 (Standing Day), 0.0018 (Cart Day), 0.0014 (Night), and 0.0067 even at 1.25 m nose-to-junction close-up, so shipping 256px saves 13.5 KB disk and 1.0 MiB GPU VRAM with zero perceptual loss."
+}

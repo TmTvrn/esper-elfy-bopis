@@ -1,0 +1,240 @@
+{
+  "id": "M21F",
+  "issue": "#158",
+  "name": "Orchard Station Plum Timber Cabinet Companion Field",
+  "companion_to": "M21 (#156) \u2014 Orchard Station Golden Palm Soffit",
+  "scene_target": "TREE \u00b7 docs/plans/park/spring-arcade/tree-station.mjs (03 TREE kiosk cabinet fronts L548-658 & platform botanical planter wall L660-671; READ-ONLY handoff to #143/#157 scene owner)",
+  "verdict": "KEPT",
+  "resolution_decision": "256px ONLY (m21-plum-timber-256.webp). 512px explicitly NOT shipped \u2014 tested in WebGL and showed RMS diff 0.0004 (p99=0.0) at TREE Day/Cart/Night and 0.0010 (p99=1/255) even at 2.8m kiosk close-up; 256 saves 75% GPU VRAM and 61% disk bytes.",
+  "source_master": {
+    "path": "art-source/environment/nb3/field/04-04.jpg",
+    "native_px": [
+      4096,
+      4096
+    ],
+    "raw_structure_audit": {
+      "panel_layout": "Alternating narrow purple recessed panels (683px wide) and wide warm-plum recessed panels (1365px wide) framed by 135px 45-degree mitered stiles & rails; 2048px vertical repeat.",
+      "raw_repeat_failure_reasons": [
+        "Raw 4K top-bottom seam RMS = 0.06656 (visible horizontal rail/miter mismatch; 256px TB RMS = 0.05070).",
+        "Uneven wide/narrow panel cadence slices mitered rails mid-panel across arbitrary cabinet widths (0.65m kiosk depth, 1.06m kiosk front, 0.90m planter bays) and double-frames against tree-station.mjs's real 3D brass architectural reveals.",
+        "At lower mips (64px, 32px), thin mitered grooves collapse into muddy dark grid bars."
+      ],
+      "raw_seams": {
+        "raw_4k": {
+          "lr_rms": 0.0115,
+          "tb_rms": 0.06656
+        },
+        "raw_256_mips": {
+          "256x256": {
+            "lr_rms": 0.01069,
+            "tb_rms": 0.0507
+          },
+          "128x128": {
+            "lr_rms": 0.01421,
+            "tb_rms": 0.03836
+          },
+          "64x64": {
+            "lr_rms": 0.01982,
+            "tb_rms": 0.02847
+          },
+          "32x32": {
+            "lr_rms": 0.01944,
+            "tb_rms": 0.01538
+          }
+        }
+      }
+    },
+    "extraction_and_processing": [
+      "Extracted clean interior warm-plum vertical timber grain strictly inside the wide central panel ([x=1522..2582, y=216..1840], 40px+ clear of stile bevels and 30px+ clear of top/bottom rail shadows).",
+      "Applied gentle macro luminance de-lighting (72% large-radius flattening) to remove recessed cabinet lip shading while preserving warm plum-mahogany plank hue variations and hand-painted knots.",
+      "Built seamless horizontal (116px cosine overlap) and vertical (220px cosine overlap) tiling with wrap-aware 3x3 tiled Lanczos downsampling to 1024 master PNG and 256 runtime WebP.",
+      "Zero normal/bump/roughness maps \u2014 lightweight 256px color field paired with existing vertex shading (vertical cabinet grounding AO 0.78..1.00)."
+    ]
+  },
+  "uv_handoff_spec": {
+    "sampler_contract": {
+      "flipY": true,
+      "wrapS": "RepeatWrapping",
+      "wrapT": "RepeatWrapping",
+      "colorSpace": "SRGBColorSpace",
+      "anisotropy_recommended": 4,
+      "generateMipmaps": true,
+      "normal_or_bump_map": "NONE",
+      "roughness_map": "NONE (scalar roughness ~0.74 matte-satin stained wood)"
+    },
+    "physical_tile_metres": [
+      0.85,
+      0.85
+    ],
+    "uv_projection": "Box/world-space metre projection with V strictly vertical (+Y) so timber grain runs vertically on kiosk cabinet fronts (0.85m/tile) and platform planter cabinet bays (0.90m/tile matching the 7 brass ribs at 0.90m spacing).",
+    "material_binding": "new THREE.MeshStandardMaterial({ map: timber256Tex, vertexColors: true, roughness: 0.74, metalness: 0.02 }) (use neutral #ffffff vertex color or subtle 0.78..1.00 vertical grounding AO vertex shading)."
+  },
+  "files": {
+    "master": {
+      "path": "art-source/materials/neon/m21/field/m21_plum_timber_1024.png",
+      "px": [
+        1024,
+        1024
+      ],
+      "bytes": 829995,
+      "lr_rms": 0.0063,
+      "tb_rms": 0.00439,
+      "mean_srgb": [
+        0.3753,
+        0.183,
+        0.2344
+      ],
+      "std_srgb": [
+        0.0269,
+        0.016,
+        0.0182
+      ]
+    },
+    "runtime": {
+      "path": "docs/plans/park/spring-arcade/materials/m21/m21-plum-timber-256.webp",
+      "px": [
+        256,
+        256
+      ],
+      "bytes": 2328,
+      "gpu_rgba_mip_kib": 341.3,
+      "mips": {
+        "256x256": {
+          "lr_rms": 0.01042,
+          "tb_rms": 0.00904
+        },
+        "128x128": {
+          "lr_rms": 0.00975,
+          "tb_rms": 0.00824
+        },
+        "64x64": {
+          "lr_rms": 0.00902,
+          "tb_rms": 0.00711
+        },
+        "32x32": {
+          "lr_rms": 0.01511,
+          "tb_rms": 0.00519
+        }
+      }
+    },
+    "proof_board": "art-source/materials/neon/m21/field/m21f_paired_mockup_ab.jpg"
+  },
+  "seam_and_mip_verification": {
+    "clean_256_mips": {
+      "256x256": {
+        "lr_rms": 0.01042,
+        "tb_rms": 0.00904
+      },
+      "128x128": {
+        "lr_rms": 0.00975,
+        "tb_rms": 0.00824
+      },
+      "64x64": {
+        "lr_rms": 0.00902,
+        "tb_rms": 0.00711
+      },
+      "32x32": {
+        "lr_rms": 0.01511,
+        "tb_rms": 0.00519
+      }
+    },
+    "raw_256_mips_rejected": {
+      "256x256": {
+        "lr_rms": 0.01069,
+        "tb_rms": 0.0507
+      },
+      "128x128": {
+        "lr_rms": 0.01421,
+        "tb_rms": 0.03836
+      },
+      "64x64": {
+        "lr_rms": 0.01982,
+        "tb_rms": 0.02847
+      },
+      "32x32": {
+        "lr_rms": 0.01944,
+        "tb_rms": 0.01538
+      }
+    }
+  },
+  "budget": {
+    "m21f_plum_timber_256": {
+      "disk_bytes": 2328,
+      "gpu_rgba8_mip_kib": 341.3
+    },
+    "m21f_512_test_rejected": {
+      "disk_bytes": 6014,
+      "gpu_rgba8_mip_kib": 1365.3
+    },
+    "paired_orchard_station_total_recommended": {
+      "textures": [
+        "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-subdued-256.webp (13,804 B / 341.3 KiB)",
+        "docs/plans/park/spring-arcade/materials/m21/m21-palm-soffit-roughness-256.webp (8,260 B / 341.3 KiB, optional)",
+        "docs/plans/park/spring-arcade/materials/m21/m21-plum-timber-256.webp (2,328 B / 341.3 KiB)"
+      ],
+      "total_disk_bytes_with_soffit_roughness": 24392,
+      "total_gpu_rgba8_mip_kib_with_soffit_roughness": 1023.9,
+      "total_disk_bytes_diffuse_only": 16132,
+      "total_gpu_rgba8_mip_kib_diffuse_only": 682.6
+    }
+  },
+  "paired_webgl_validation": {
+    "renderer": "Three.js headless Chrome (SwiftShader) matching viewer.mjs Day & Night rigs + Orchard lantern & kiosk lights",
+    "console_errors": 0,
+    "webgl_errors": 0,
+    "views_tested": [
+      "TREE Day \u2014 Standing Eye (1.62m, y=13.62m)",
+      "TREE Day \u2014 Cart Eye (1.03m, y=13.03m)",
+      "TREE Night \u2014 Standing Eye (1.62m, y=13.62m)",
+      "Kiosk & Planter Cabinet Close-Up (2.8m, Day & Night)"
+    ],
+    "metrics": {
+      "256_vs_512_day_tree": {
+        "rms_diff": 0.00041,
+        "p99_abs_diff": 0.0,
+        "max_abs_diff": 0.0118
+      },
+      "raw_vs_clean256_day_tree": {
+        "rms_diff": 0.0029
+      },
+      "256_vs_512_day_cart": {
+        "rms_diff": 0.0004,
+        "p99_abs_diff": 0.0,
+        "max_abs_diff": 0.0157
+      },
+      "raw_vs_clean256_day_cart": {
+        "rms_diff": 0.00288
+      },
+      "256_vs_512_night_tree": {
+        "rms_diff": 0.00039,
+        "p99_abs_diff": 0.0,
+        "max_abs_diff": 0.0157
+      },
+      "raw_vs_clean256_night_tree": {
+        "rms_diff": 0.003
+      },
+      "256_vs_512_day_kiosk": {
+        "rms_diff": 0.001,
+        "p99_abs_diff": 0.0039,
+        "max_abs_diff": 0.0196
+      },
+      "raw_vs_clean256_day_kiosk": {
+        "rms_diff": 0.00726
+      },
+      "256_vs_512_night_kiosk": {
+        "rms_diff": 0.00101,
+        "p99_abs_diff": 0.0039,
+        "max_abs_diff": 0.0235
+      },
+      "raw_vs_clean256_night_kiosk": {
+        "rms_diff": 0.00758
+      }
+    },
+    "visual_findings": [
+      "Paired warm plum-stained vertical timber (mean sRGB [0.375, 0.183, 0.234]) on the kiosk lower/mid cabinet fronts, countertop plum ledge, and low platform planter wall ties seamlessly into the M21 Subdued Golden Palm Soffit overhead.",
+      "Existing 3D brass horizontal kiosk reveals, teal corner pilasters, honey-amber backlit alcove, and 03 TREE enamel blade sign (#fff2c8 on #0d293f) stay crisp and high-contrast against the warm matte-satin plum wood.",
+      "Raw paneled 04-04 control visually confirmed why stiles/rails fail free repeat: sliced horizontal/vertical miter bars clutter the real brass cabinet frames.",
+      "256px vs 512px A/B confirmed zero perceptible gain from 512px at TREE Standing/Cart/Night (RMS diff 0.0004, p99=0.0) and negligible 1/255 delta even at 2.8m close-up."
+    ]
+  }
+}

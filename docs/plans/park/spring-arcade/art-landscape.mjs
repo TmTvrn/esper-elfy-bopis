@@ -11,6 +11,8 @@ import {V,ctx,cos,sin,tau} from './model.mjs'
 // M15 (#150) Drifting Terrace terracotta petal brick cladding (512 albedo + restrained OpenGL +Y normal).
 import m15PetalBaseUrl from './materials/m15/m15-petal-brick-base-512.webp?inline'
 import m15PetalNormUrl from './materials/m15/m15-petal-brick-normal-gl-512.webp?inline'
+// M15F (#158) Drifting Terrace sage planter tile companion field (256 albedo-only satin glaze).
+import m15SageBaseUrl from './materials/m15/m15-sage-tile-256.webp?inline'
 
 let m15Loader
 const m15TexCache=new Map()
@@ -836,17 +838,6 @@ export default function build(){
    }
   }
   emitRun(outerSegs,0)
-  // Upper stepped curved South risers (Tier 1 & Tier 2), unwrapped by exact cumulative arc length & skipping stair cuts.
-  const t1Segs=[]
-  pushCurve(t1Segs,1,7.6,12.0,32,.50,.907,true)
-  pushCurve(t1Segs,1,12.0,13.2,8,.50,.907,false)
-  pushCurve(t1Segs,1,13.2,13.6,4,.50,.907,true)
-  emitRun(t1Segs,.50)
-  const t2Segs=[]
-  pushCurve(t2Segs,2,7.6,8.6,8,1.00,1.407,true)
-  pushCurve(t2Segs,2,8.6,9.8,8,1.00,1.407,false)
-  pushCurve(t2Segs,2,9.8,13.6,28,1.00,1.407,true)
-  emitRun(t2Segs,1.00)
   const pGeo=new T.BufferGeometry()
   pGeo.setAttribute('position',new T.Float32BufferAttribute(pPos,3))
   pGeo.setAttribute('normal',new T.Float32BufferAttribute(pNrm,3))
@@ -864,6 +855,73 @@ export default function build(){
   const petalMesh=new T.Mesh(pGeo,pMat)
   petalMesh.name='Drifting Terrace · terracotta petal brick'
   add('landscape2',petalMesh)
+
+  // M15F (#158) Drifting Terrace sage planter tile companion field (+1 draw call in landscape2).
+  // Pairs receding satin-glazed vertical sage finger tiles (256px albedo-only, 8x2 power-of-2 col lock)
+  // behind the M15 terracotta petal brick foreground: upper Tier 1 & Tier 2 curved risers (exact physical
+  // arc length along U, TILE_W=0.36187m / TILE_H=0.407m -> 2 exact tile rows, zero end-stretching) plus
+  // the backlit 3-fruit east alcove backing (preserving warm amber vertex backlight, fruits & signage).
+  const SAGE_H=.407,SAGE_W=.36187
+  const sPos=[],sNrm=[],sUv=[],sCol=[]
+  const cBot=new T.Color(),cTop=new T.Color()
+  const emitSageRun=(segs,vBase,botHex,topHex)=>{
+   cBot.set(botHex);cTop.set(topHex)
+   let sAcc=0
+   for(const [x0,z0,nx0,nz0,x1,z1,nx1,nz1,y0,y1,emit] of segs){
+    const ds=Math.hypot(x1-x0,z1-z0)
+    const u0=sAcc/SAGE_W,u1=(sAcc+ds)/SAGE_W
+    sAcc+=ds
+    if(!emit)continue
+    const v0=(y0-vBase)/SAGE_H,v1=(y1-vBase)/SAGE_H
+    sPos.push(
+     x0,FY+y0,-z0, x1,FY+y0,-z1, x1,FY+y1,-z1,
+     x0,FY+y0,-z0, x1,FY+y1,-z1, x0,FY+y1,-z0
+    )
+    sNrm.push(
+     nx0,0,nz0, nx1,0,nz1, nx1,0,nz1,
+     nx0,0,nz0, nx1,0,nz1, nx0,0,nz0
+    )
+    sUv.push(
+     u0,v0, u1,v0, u1,v1,
+     u0,v0, u1,v1, u0,v1
+    )
+    sCol.push(
+     cBot.r,cBot.g,cBot.b, cBot.r,cBot.g,cBot.b, cTop.r,cTop.g,cTop.b,
+     cBot.r,cBot.g,cBot.b, cTop.r,cTop.g,cTop.b, cTop.r,cTop.g,cTop.b
+    )
+   }
+  }
+  const t1Segs=[]
+  pushCurve(t1Segs,1,7.6,12.0,32,.50,.907,true)
+  pushCurve(t1Segs,1,12.0,13.2,8,.50,.907,false)
+  pushCurve(t1Segs,1,13.2,13.6,4,.50,.907,true)
+  emitSageRun(t1Segs,.50,'#ffffff','#dbd3ca') // subtle under-coping ambient lip shade
+  const t2Segs=[]
+  pushCurve(t2Segs,2,7.6,8.6,8,1.00,1.407,true)
+  pushCurve(t2Segs,2,8.6,9.8,8,1.00,1.407,false)
+  pushCurve(t2Segs,2,9.8,13.6,28,1.00,1.407,true)
+  emitSageRun(t2Segs,1.00,'#ffffff','#dbd3ca')
+  // Backlit 3-fruit east alcove back wall (x=13.662, strictly behind the 3 fruits at x=13.779).
+  const alcSegs=[]
+  pushFlat(alcSegs,[13.662,49.19],[13.662,50.28],.51,.955,true)
+  emitSageRun(alcSegs,.51,'#8f6a64','#ffe8b8') // preserves overhead amber backlight gradient
+  const sGeo=new T.BufferGeometry()
+  sGeo.setAttribute('position',new T.Float32BufferAttribute(sPos,3))
+  sGeo.setAttribute('normal',new T.Float32BufferAttribute(sNrm,3))
+  sGeo.setAttribute('uv',new T.Float32BufferAttribute(sUv,2))
+  sGeo.setAttribute('color',new T.Float32BufferAttribute(sCol,3))
+  const sMat=new T.MeshStandardMaterial({
+   color:'#f0ece4',
+   map:loadM15Tex(m15SageBaseUrl,true),
+   roughness:.42,metalness:0,
+   vertexColors:true,
+   emissive:'#ffe6c8',emissiveIntensity:.34
+  })
+  sMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+  sMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+  const sageMesh=new T.Mesh(sGeo,sMat)
+  sageMesh.name='Drifting Terrace · sage planter tile'
+  add('landscape2',sageMesh)
  }
  for(const [k,a,b,z] of [[0,8.6,12.58,48.9],[1,9.15,12.65,49.98],[2,9.2,10.03,51.02]]){
   const n=Math.round((b-a)/.45)
@@ -895,7 +953,7 @@ export default function build(){
  glow(11.24,FY+.55,48.82,1.55)
  glow(13.52,FY+.65,48.16,1.15)
  // Three miniature fruit in the recessed east return, warmly backlit inside an amber-glowing carved stone alcove.
- quad([13.662,.51,49.19],[13.662,.51,50.28],[13.662,.955,50.28],[13.662,.955,49.19],'#7d3136','#ffc74d',1)
+ // (Back wall at x=13.662 is clad in M15F sage planter tile above with warm amber vertex backlight.)
  quad([13.662,.955,49.19],[13.662,.955,50.28],[13.86,.955,50.28],[13.86,.955,49.19],'#ffdc7a','#fff5be',1)
  quad([13.662,.51,49.19],[13.86,.51,49.19],[13.86,.955,49.19],[13.662,.955,49.19],'#6d2c3a','#e08a42',.92)
  quad([13.662,.51,50.28],[13.662,.955,50.28],[13.86,.955,50.28],[13.86,.51,50.28],'#6d2c3a','#e08a42',.92)

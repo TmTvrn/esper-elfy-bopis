@@ -1,0 +1,257 @@
+{
+  "id": "M12F",
+  "issue": "#158",
+  "name": "Bright Bypass Ivory Shell Plaster Companion Field",
+  "verdict": "KEPT",
+  "verdict_rationale": "Calm unornamented ivory shell plaster with sparse blush mica flecks unifies the foreground Slab G fascia, underside soffit, 6 colonnade pilasters, and wall surround behind M12's gilded Art Deco wing panels\u2014replacing flat vertex-colored planes while creating crisp figure-ground hierarchy for only 1.7 KiB disk (1,722 B) / 341.3 KiB GPU VRAM (+1 draw).",
+  "target_scene": "docs/plans/park/spring-arcade/bright-bypass.mjs",
+  "companion_hero": "art-source/materials/neon/m12/manifest.json",
+  "source_master": {
+    "path": "art-source/environment/nb3/field/06-07.jpg",
+    "attribution": "Local Astra 4K field study (ivory Venetian shell plaster with sparse blush mica flakes, no ornament)",
+    "native_dimensions_px": [
+      4096,
+      4096
+    ],
+    "raw_mean_srgb": [
+      0.9378,
+      0.871,
+      0.7672
+    ],
+    "raw_seam_rms": {
+      "lr_rms": 0.014741,
+      "tb_rms": 0.019878,
+      "interior_x_rms": 0.009011,
+      "interior_y_rms": 0.009773
+    }
+  },
+  "processing": {
+    "delighting": "Periodic FFT low-frequency luminance normalization (sigma=260 @ 2048, 60% strength) removing residual macro drift with zero edge artifacts.",
+    "seam_healing": "Linear-space periodic ramp removal + 8px periodic cosine seam feathering yielding exact 0.000000 LR and TB seam RMS on the 2048 master before wrap-padded downsampling.",
+    "albedo_calibration": "Linear 0.86x soft calibration (2% calmer than M12 marble's 0.88x) so hero gilded wing bays read slightly brighter and crisper against the plaster field.",
+    "resolution_decision": "256x256 WebP selected (1722 B, 341.3 KiB GPU VRAM). Tested 512x512 in scratch (5918 B, 1365.3 KiB VRAM): RMS diff vs upscaled 256 is only 0.00598 (p99=0.01961) \u2014 512 buys zero visible clarity at corridor distance and is omitted.",
+    "map_pruning": "Albedo-only + existing architectural vertex AO shading. Normal and roughness maps omitted (saves +682.6 KiB VRAM and keeps distant plaster shimmer-free)."
+  },
+  "uv_contract": {
+    "mode": "World-space continuous RepeatWrapping tiled at 1.6 m x 1.6 m",
+    "uv_formula": {
+      "vertical_south_walls": [
+        "worldX / 1.6",
+        "worldY / 1.6"
+      ],
+      "underside_soffit": [
+        "worldX / 1.6",
+        "-worldZ / 1.6"
+      ]
+    },
+    "wrapping": {
+      "wrapS": "RepeatWrapping",
+      "wrapT": "RepeatWrapping"
+    },
+    "flipY": true,
+    "anisotropy": 4,
+    "color_space": "SRGBColorSpace",
+    "outward_normals_world": {
+      "vertical_walls_fascia_pilasters": [
+        0,
+        0,
+        1
+      ],
+      "slab_g_underside_soffit": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "side": "FrontSide (CCW world-space winding at positive unit scale)"
+  },
+  "material_params": {
+    "type": "MeshStandardMaterial",
+    "color": "#ebe6e0",
+    "vertexColors": true,
+    "roughness": 0.78,
+    "metalness": 0.0,
+    "emissive": "#ffeedc",
+    "emissiveIntensity": 0.5,
+    "customProgramCacheKey": "diffuse-emissive-v1",
+    "night_bounce_hook": "totalEmissiveRadiance *= diffuseColor.rgb;"
+  },
+  "scene_placement": {
+    "group": "shellG (100% static, strictly off doorsG)",
+    "mesh_name": "Bright Bypass \u00b7 ivory shell plaster field",
+    "draw_call_delta": 1,
+    "triangle_delta": 20,
+    "surfaces": [
+      {
+        "name": "Upper colonnade plaster surround wall (behind M12 wing bays, west/east stiles & upper frieze)",
+        "local_x": [
+          2.02,
+          9.98
+        ],
+        "y": [
+          1.52,
+          5.62
+        ],
+        "plan_z": 59.942,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "tris": 2
+      },
+      {
+        "name": "Six blind-arcade architectural pilasters (between protruding teal/gold strips)",
+        "count": 6,
+        "width_m": 0.274,
+        "y": [
+          1.6685,
+          3.0315
+        ],
+        "plan_z": 59.74,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "tris": 12
+      },
+      {
+        "name": "Foreground Slab G plaster fascia band (behind 16 gold stars, between copper & gold trim)",
+        "local_x": [
+          2.005,
+          9.995
+        ],
+        "y": [
+          1.199,
+          1.458
+        ],
+        "plan_z": 55.988,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "tris": 2
+      },
+      {
+        "name": "Slab G underside plaster soffit (above M12 dado wing panels)",
+        "local_x": [
+          2.02,
+          9.99
+        ],
+        "y": 1.132,
+        "plan_z": [
+          56.01,
+          59.904
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "tris": 2
+      },
+      {
+        "name": "Undercroft dado plaster backing & end stiles (behind M12 dado wing panels)",
+        "local_x": [
+          2.02,
+          9.98
+        ],
+        "y": [
+          0.15,
+          1.135
+        ],
+        "plan_z": 59.908,
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "tris": 2
+      }
+    ],
+    "safety_invariants": {
+      "moving_doors_doorsG": "UNTOUCHED",
+      "illuminated_family_route": "PRESERVED",
+      "grin_sightlines_grinTest": "PRESERVED (0/480 & 0/200 in both door states; Reveal flat z=61.737 untouched)"
+    }
+  },
+  "metrics": {
+    "decoded_256_mean_srgb": [
+      0.8795,
+      0.8158,
+      0.7167
+    ],
+    "healed_2048_master_seam_rms": {
+      "lr_rms": 0.0,
+      "tb_rms": 0.0,
+      "interior_x_rms": 0.009142,
+      "interior_y_rms": 0.009822
+    },
+    "mip_seam_audit": {
+      "256x256": {
+        "lr_rms": 0.006654,
+        "tb_rms": 0.007924,
+        "interior_x_rms": 0.003935,
+        "interior_y_rms": 0.004594
+      },
+      "128x128": {
+        "lr_rms": 0.005468,
+        "tb_rms": 0.006543,
+        "interior_x_rms": 0.004895,
+        "interior_y_rms": 0.005481
+      },
+      "64x64": {
+        "lr_rms": 0.005577,
+        "tb_rms": 0.00627,
+        "interior_x_rms": 0.005928,
+        "interior_y_rms": 0.006281
+      },
+      "32x32": {
+        "lr_rms": 0.006397,
+        "tb_rms": 0.007757,
+        "interior_x_rms": 0.00721,
+        "interior_y_rms": 0.007178
+      }
+    },
+    "clarity_test_256_vs_512": {
+      "rms": 0.00598,
+      "p99_abs": 0.01961,
+      "scratch_512_bytes": 5918
+    },
+    "simulated_lit_response_viewer_rig": {
+      "day_mean_srgb": [
+        0.8603,
+        0.7166,
+        0.5837
+      ],
+      "day_p98_srgb": [
+        0.8792,
+        0.7308,
+        0.5976
+      ],
+      "night_mean_srgb": [
+        0.6106,
+        0.5368,
+        0.4278
+      ]
+    }
+  },
+  "files": {
+    "runtime_256": {
+      "path": "docs/plans/park/spring-arcade/materials/m12/m12-plaster-field-256.webp",
+      "dimensions_px": [
+        256,
+        256
+      ],
+      "bytes": 1722,
+      "gpu_rgba8_mip_kib": 341.3,
+      "color_space": "SRGBColorSpace"
+    },
+    "proof_sheet": {
+      "path": "art-source/materials/neon/m12/field/m12f_field_proof.jpg",
+      "bytes": 331974
+    }
+  }
+}

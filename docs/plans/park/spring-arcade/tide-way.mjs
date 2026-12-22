@@ -10,6 +10,8 @@ import {ctx,cos,sin,tau} from './model.mjs'
 import m13TileBaseUrl from './materials/m13/m13-glazed-tile-base-512.webp?inline'
 import m13TileRoughUrl from './materials/m13/m13-glazed-tile-roughness-256.webp?inline'
 import m13TileNormUrl from './materials/m13/m13-glazed-tile-normal-gl-256.png?inline'
+// M13F (#158) Tide Way slip-resistant rubber service apron (256px color field + vertex shading; paired with M13 wall).
+import m13RubberApronUrl from './materials/m13/m13-rubber-apron-256.webp?inline'
 
 export function tideWay(){
  const y0=ctx.D.levels.B
@@ -818,6 +820,56 @@ export function tideWay(){
    const tileMesh=new T.Mesh(tg,tileMat)
    tileMesh.name='Tide Way · glazed utility tile'
    ctx.group('shellB').add(tileMesh)
+ }
+ // ============================================================================
+ // 12. M13F RUBBER SERVICE APRON — PUMP BAY FLOOR (shellB, +1 draw call)
+ // ============================================================================
+ // Pairs deep petrol slip-resistant rubber mats directly at the base of the M13
+ // glazed utility tile east wall (x=-8.146), framing the PUMP service bay floor
+ // (x=-19.32..-8.52, z=18.40..27.40, h=0.082 m above B, 2 mm above PUMP pad).
+ // Strictly clear of Tide Way walkway (z<=18.00), orange border stripe (z<=17.96),
+ // bollards (z=12.51/15.84), east/north pilasters (x=-8.50, z=27.50) & Night LEDs.
+ // Isotropic 1.20 m repeat (2x2 mats = 0.60 m/mat, 9.0 x 7.5 repeats, 256px color).
+ {
+   const ax0=-19.32,ax1=-8.52,az0=18.40,az1=27.40,ah=.082,rep=1.20
+   const xs=[ax0,(ax0+ax1)*.5,ax1],zs=[az0,(az0+az1)*.5,az1]
+   // Soft architectural floor shading: brighter near south corridor opening, grounded AO along east/north walls.
+   const shadeAt=(i,j)=>[
+     ['#e8f3f8','#eef6fa','#ccdce4'],
+     ['#d6e4ec','#dceaf0','#bccbd4'],
+     ['#becdd6','#c4d2dc','#aab9c4']
+   ][j][i]
+   const p=[],u=[],c=[],tc=new T.Color()
+   const v=(x,z,col)=>{
+     p.push(x,y0+ah,-z);u.push((x-ax0)/rep,(z-az0)/rep)
+     tc.set(col).toArray(c,c.length)
+   }
+   // 2x2 sub-grid (8 tris total, +1 draw call); CCW in (x, -z) yields exact upward normal (0, +1, 0).
+   for(let j=0;j<2;j++)for(let i=0;i<2;i++){
+     const xA=xs[i],xB=xs[i+1],zA=zs[j],zB=zs[j+1]
+     const c00=shadeAt(i,j),c10=shadeAt(i+1,j),c11=shadeAt(i+1,j+1),c01=shadeAt(i,j+1)
+     v(xA,zA,c00);v(xB,zA,c10);v(xB,zB,c11)
+     v(xA,zA,c00);v(xB,zB,c11);v(xA,zB,c01)
+   }
+   const ag=new T.BufferGeometry()
+   ag.setAttribute('position',new T.Float32BufferAttribute(p,3))
+   ag.setAttribute('uv',new T.Float32BufferAttribute(u,2))
+   ag.setAttribute('color',new T.Float32BufferAttribute(c,3))
+   ag.computeVertexNormals()
+   const aTex=new T.TextureLoader().load(m13RubberApronUrl,()=>globalThis.study?.draw?.())
+   aTex.colorSpace=T.SRGBColorSpace;aTex.wrapS=T.RepeatWrapping;aTex.wrapT=T.RepeatWrapping;aTex.anisotropy=4
+   const apronMat=new T.MeshStandardMaterial({
+     color:'#e4ecf0',map:aTex,
+     roughness:.72,metalness:.04,
+     emissive:'#ffffff',emissiveIntensity:.46,
+     vertexColors:true,side:T.FrontSide,
+     polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1
+   })
+   apronMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+   apronMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+   const apronMesh=new T.Mesh(ag,apronMat)
+   apronMesh.name='Tide Way · rubber service apron'
+   ctx.group('shellB').add(apronMesh)
  }
  ctx.group('shellB')
 }

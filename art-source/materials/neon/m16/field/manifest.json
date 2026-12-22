@@ -1,0 +1,203 @@
+{
+  "id": "M16F",
+  "issue": "#158",
+  "name": "Crew Lounge Moss Boucle Seat Fabric Companion Field",
+  "companion_to": "M16 (#151) Crew Lounge Embroidered Leaf Upholstery",
+  "verdict": "KEPT",
+  "target_scene": "docs/plans/park/spring-arcade/crew.mjs",
+  "camera": {
+    "id": "bohCrewLounge",
+    "position": [
+      -64.6,
+      9.1,
+      16.6
+    ],
+    "target": [
+      -57.0,
+      6.9,
+      3.4
+    ],
+    "fov": 70
+  },
+  "source": {
+    "path": "art-source/environment/nb3/field/04-07.jpg",
+    "attribution": "Local Astra 4K study (read-only master, unmodified)",
+    "native_dimensions_px": [
+      4096,
+      4096
+    ],
+    "raw_luma_p5_p15_p50_p85_p95": [
+      0.1949,
+      0.2282,
+      0.3296,
+      0.4656,
+      0.529
+    ],
+    "raw_luma_std": 0.1059,
+    "raw_luma_span_p95_minus_p5": 0.3341,
+    "raw_1024_edge_rms": {
+      "lr_rms": 0.04478,
+      "tb_rms": 0.09086,
+      "interior_1px_x_ref": 0.0374,
+      "interior_1px_y_ref": 0.04191
+    }
+  },
+  "recipe": {
+    "step_1_downsample_working_master": "Lanczos downsample 4096x4096 -> 1024x1024 working master.",
+    "step_2_isotropic_2d_seam_quilt": "Symmetric 64px overlap DP minimum-error seam cut (periodic two-pass DP) + 2-band Laplacian multi-band feather (sigma=2.2px high-freq, sigma=8.0px low-freq) on BOTH L-R and T-B axes (960x960), then periodic-padded linear-light Lanczos resample back to 1024x1024 (strictly 1:1 isotropic loop ratio).",
+    "step_3_delight_and_anti_stipple": "Linear-space macro de-lighting (periodic Gaussian sigma=100px, strength 0.85) + high-frequency boucle stipple damping (sigma=2.2px base/detail split, detail gain 0.50) to keep lower mips (128/64/32) velvety calm without distance stippling.",
+    "step_4_companion_hierarchy_calibration": "Perceptual sRGB contrast compression around pivot=0.315 (gain 0.44, highlight knee above 0.365 at 0.50, -0.022 anchor, clamped [0.19, 0.44]), chroma scale 0.68 on moss / 0.78 on copper thread slubs, plus cool dusk-moss hue harmony (-0.042 R, +0.004 G, +0.056 B on non-copper pixels) so the seat cushion anchors the M16 embroidered leaf backrest (#3e5e44 moss / #403c5d indigo) at strictly lower contrast.",
+    "step_5_mip_clean_256_export": "3px periodic boundary reconciliation (0.0000 master RMS) -> 32px periodic-padded linear-light Lanczos downsampling to 256x256 -> WebP (quality=85, method=6)."
+  },
+  "surface": {
+    "name": "Calm Dusk-Moss Boucle Seat Cushion Companion Field",
+    "target_geometry": "hush() -> curved banquette horizontal seat cushions (profile[8]->profile[9] seat top k===9 and profile[9]->profile[10] rounded front bullnose k===10 across both twin arcs start=1.525 & start=-0.025, merged into ONE batched BufferGeometry mesh, +1 draw call, 0 net tri delta)",
+    "geometry_measurements": {
+      "seat_top_profile_k9": {
+        "from_r_h_m": [
+          3.6,
+          0.492
+        ],
+        "to_r_h_m": [
+          3.16,
+          0.515
+        ],
+        "sloped_depth_m": 0.4406,
+        "mid_radius_m": 3.38
+      },
+      "seat_bullnose_profile_k10": {
+        "from_r_h_m": [
+          3.16,
+          0.515
+        ],
+        "to_r_h_m": [
+          2.99,
+          0.488
+        ],
+        "sloped_depth_m": 0.1721,
+        "mid_radius_m": 3.075
+      },
+      "total_cushion_depth_m": 0.6127,
+      "two_channel_arc_repeat_m": 0.436,
+      "triangles_moved": 256,
+      "net_triangle_delta": 0,
+      "draw_call_delta": 1,
+      "upward_normal_verified": "All 256 triangles point upward (+Y, Ny >= 0.985 on k=9/10) with right-handed UV winding."
+    },
+    "uv_contract": {
+      "axes": "+U viewer-right (-angle along curved seat, matching M16 backrest channel cadence), +V radially outward from front bullnose lip (v=0.0) across seat crown (v=0.395) to backrest crease (v=1.405)",
+      "physical_repeat_m": [
+        0.436,
+        0.436
+      ],
+      "cushion_break_alignment": "1.0 U repeat = exact 2 pleated channels (8.0 exact repeats per 16-channel banquette); every integer wrap seam (u=0..8) lands directly under stitched channel cords at j=0,2,4,...,14, aligned with M16 backrest above. V wraps continuously across 1.405 repeats from front lip to backrest crease with 1:1 isotropic texel density.",
+      "wrapping": {
+        "wrapS": "RepeatWrapping",
+        "wrapT": "RepeatWrapping"
+      },
+      "color_space": "SRGBColorSpace",
+      "anisotropy": 4
+    },
+    "material_params": {
+      "type": "MeshStandardMaterial",
+      "color": "#bebebe",
+      "color_calibration_note": "Horizontal upward-facing cushions (Ny~0.99) receive stronger overhead sky+sun irradiance than vertical M16 backrest (Ny~0.19); #bebebe (0.51 linear) calibrates Day luminance to sit calmly alongside M16 backrest (#dcdcdc) without blowing out.",
+      "vertexColors": true,
+      "vertex_shading": "Neutral crease-to-crown-to-bullnose AO & alternating pleat modulation (crease 0.72/0.67 -> crown 0.98/0.91 -> bullnose 0.88/0.82).",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "normal_map": null,
+      "night_bounce": {
+        "emissive": "#ffffff",
+        "emissiveIntensity": 0.42,
+        "customProgramCacheKey": "diffuse-emissive-v1",
+        "shader_hook": "totalEmissiveRadiance *= diffuseColor.rgb;"
+      }
+    },
+    "resolution_evaluation": {
+      "selected": "256x256 (m16-boucle-field-256.webp)",
+      "256_bytes": 12578,
+      "256_gpu_rgba_mip_kib": 341,
+      "512_eval_bytes": 32232,
+      "512_eval_gpu_rgba_mip_kib": 1365,
+      "rationale": "Boucle has zero graphic motifs; at bohCrewLounge (5.2-8.5 m) and sleep-pod approach (7.0-10.1 m), 256px already oversamples 4-6x and avoids micro-stippling while saving 70%+ bundle bytes and 75% GPU VRAM vs 512px."
+    },
+    "calibrated_stats": {
+      "luma_p5_p15_p50_p85_p95": [
+        0.2465,
+        0.26,
+        0.2987,
+        0.3472,
+        0.3595
+      ],
+      "luma_std": 0.0372,
+      "luma_span_p95_minus_p5": 0.113,
+      "contrast_reduction_pct": 66.2,
+      "contrast_vs_m16_backrest": "Strictly calmer than M16 backrest (span 0.13-0.14 vs M16 0.197; std 0.04 vs M16 0.062) to reinforce visual hierarchy.",
+      "mean_srgb": [
+        0.2575,
+        0.3226,
+        0.2262
+      ],
+      "palette": {
+        "moss_p15": "#354737",
+        "moss_median": "#3e5239",
+        "moss_p85": "#4d5f3e",
+        "copper_slub": "#63512b"
+      }
+    },
+    "seam_rms": {
+      "master_1024_png": {
+        "lr_rms": 0.0,
+        "tb_rms": 0.0
+      },
+      "runtime_256_webp": {
+        "lr_rms": 0.03025,
+        "tb_rms": 0.02672,
+        "interior_1px_x_ref": 0.01881,
+        "interior_1px_y_ref": 0.02128
+      },
+      "gpu_mip_128": {
+        "lr_rms": 0.03186,
+        "tb_rms": 0.02826
+      },
+      "gpu_mip_64": {
+        "lr_rms": 0.03543,
+        "tb_rms": 0.03107
+      },
+      "gpu_mip_32": {
+        "lr_rms": 0.02667,
+        "tb_rms": 0.01606
+      }
+    },
+    "files": {
+      "master_base_1024": {
+        "path": "art-source/materials/neon/m16/field/m16f_boucle_field_base_1024.png",
+        "dimensions_px": [
+          1024,
+          1024
+        ],
+        "bytes": 1344323,
+        "color_space": "SRGBColorSpace"
+      },
+      "field_proof": {
+        "path": "art-source/materials/neon/m16/field/m16f_field_proof.jpg",
+        "dimensions_px": [
+          1664,
+          960
+        ],
+        "bytes": 396694
+      },
+      "runtime_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m16/m16-boucle-field-256.webp",
+        "dimensions_px": [
+          256,
+          256
+        ],
+        "bytes": 12578,
+        "color_space": "SRGBColorSpace",
+        "gpu_rgba_mip_kib": 341
+      }
+    }
+  }
+}

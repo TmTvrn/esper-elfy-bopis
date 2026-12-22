@@ -21,6 +21,7 @@ import atlasURL from './logos/starpost-atlas.webp?inline'
 import m14BaseUrl from './materials/m14/m14-celestial-enamel-base-512.webp?inline'
 import m14RoughUrl from './materials/m14/m14-celestial-enamel-roughness-256.webp?inline'
 import m14NormUrl from './materials/m14/m14-celestial-enamel-normal-gl-256.webp?inline'
+import m14LacquerUrl from './materials/m14/m14-peacock-lacquer-256.webp?inline'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI, TAU=PI*2
 const Y=.08                      // floor top, as fittings.mjs (level 0 + 0.08)
@@ -913,7 +914,7 @@ function dispatchClerk(b,x,k,{patch,offset,rings,pebble,cord,stitch,expression})
    patch((u,v)=>[x+.067+u,y,4.966+v],w,d,c)
 }
 
-function lane(b,glass,prints,x0,i,addFascia){
+function lane(b,glass,prints,x0,i,addFascia,addLacquer){
  const {box,put}=ctx,x=x0+.35,px=x0+1.475
  // Thin carrying handles need four sides, with the ends buried in the rim.
  const beam=(a,d,r,c)=>{
@@ -936,12 +937,20 @@ function lane(b,glass,prints,x0,i,addFascia){
              [.977,.357,1.509,'#ed6848'],[1.054,.364,1.517,'#fb784e'],[1.08,.371,1.52,amber],[1.178,.367,1.515,'#ffc482'],[1.198,.344,1.488,CREAM]]
  for(let j=1;j<edge.length;j++){
    const a=body(...edge[j-1].slice(0,3)),d=body(...edge[j].slice(0,3))
+   let perim=0
    for(let k=0;k<8;k++){
      const t=(k+1)%8
+     const seg=Math.hypot(a[t][0]-a[k][0],a[t][2]-a[k][2])
+     const u0=perim/.6,u1=(perim+seg)/.6
+     perim+=seg
      if(j===6&&(k===3||k===7))continue
      // M14 (#149): North (k=5, z=6.009) & South (k=1, z=2.991) till fascia bays (0.586 m x 0.606 m, 1x1 star repeat).
-     // 45-degree chamfered returns (k=0,2,4,6), impulse bays, lane numbers and registers stay untouched.
      if(j===6&&(k===1||k===5)){addFascia(a[k],a[t],d[t],d[k],0,0,k===1?1:-1);continue}
+     // M14F (#158): Quiet peacock lacquer cabinet surround — lower plinth skirt (j=2), 45° returns flanking M14 enamel (j=6 k=0,2,4,6), and upper rail (j=7).
+     if(j===2||j===7||(j===6&&k%2===0)){
+       addLacquer(a[k],a[t],d[t],d[k],u0,u1,edge[j-1][0]/.6,edge[j][0]/.6,k%2?.86:.94,.9,k%2?1.02:1.08,1.04)
+       continue
+     }
      b.quad(a[k],a[t],d[t],d[k],edge[j][3],k%2?.56:.84,.72,k%2?.94:1.28,1)
    }
  }
@@ -955,7 +964,7 @@ function lane(b,glass,prints,x0,i,addFascia){
    box(fx,.678,4.5,.01,.596,2.649,'#371932',0,0,0,true)
    box(fx+s*.007,.434,4.5,.024,.036,2.637,'#ecac78')
    for(const t of [-1,1]){
-     box(x+s*.351,.677,4.5+t*1.362,.014,.604,.145,'#fb704e')
+     box(x+s*.351,.677,4.5+t*1.362,.014,.604,.145,'#0b5261')
      put('stone',x+s*.362,.208,4.5+t*1.303,.018,.027,.027,GOLD,0,0,0,true)
      put('stone',x+s*.362,.208,4.5+t*.58,.015,.022,.022,GOLD,0,0,0,true)
    }
@@ -1312,8 +1321,20 @@ export default function build(){
    fasciaUv.push(0,0,1,0,1,1,0,0,1,1,0,1)
    for(let q=0;q<6;q++)fasciaNrm.push(nx,ny,nz)
  }
+ // M14F (#158): single batched BufferGeometry + shared satin-lacquer material across 200 cabinet surround quads (0 net tri delta).
+ const lacqPos=[],lacqUv=[],lacqNrm=[],lacqRgb=[]
+ const addLacquer=(p0,p1,p2,p3,u0,u1,v0,v1,l,m,n,o)=>{
+   const a=[p0[0],p0[1],-p0[2]],b=[p1[0],p1[1],-p1[2]],c=[p2[0],p2[1],-p2[2]],d=[p3[0],p3[1],-p3[2]]
+   const e1x=b[0]-a[0],e1y=b[1]-a[1],e1z=b[2]-a[2],e2x=c[0]-a[0],e2y=c[1]-a[1],e2z=c[2]-a[2]
+   let nx=e1y*e2z-e1z*e2y,ny=e1z*e2x-e1x*e2z,nz=e1x*e2y-e1y*e2x
+   const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl
+   lacqPos.push(...a,...b,...c,...a,...c,...d)
+   lacqUv.push(u0,v0,u1,v0,u1,v1,u0,v0,u1,v1,u0,v1)
+   lacqRgb.push(l,l,l,m,m,m,n,n,n,l,l,l,n,n,n,o,o,o)
+   for(let q=0;q<6;q++)lacqNrm.push(nx,ny,nz)
+ }
  LX.forEach((x0,i)=>{
-   lane(metal,glass,prints,x0,i,addFascia)
+   lane(metal,glass,prints,x0,i,addFascia,addLacquer)
    const px=x0+1.475                                     // queue pad centre (pad x0+.8 .. x0+2.15)
    // entrance: ink plate with two chevrons whose points face the till
    box(px,PAD+.004,10.45,1.25,.008,.7,INK)
@@ -1537,6 +1558,24 @@ export default function build(){
    const fMesh=new T.Mesh(fGeo,fMat)
    fMesh.name='Star Post | celestial counter enamel (M14)'
    ctx.groups.starpost0.add(fMesh)
+   // M14F (#158): shared 256px satin peacock lacquer field framing all 20 M14 enamel bays.
+   const lGeo=new T.BufferGeometry()
+   lGeo.setAttribute('position',new T.Float32BufferAttribute(lacqPos,3))
+   lGeo.setAttribute('normal',new T.Float32BufferAttribute(lacqNrm,3))
+   lGeo.setAttribute('color',new T.Float32BufferAttribute(lacqRgb,3))
+   lGeo.setAttribute('uv',new T.Float32BufferAttribute(lacqUv,2))
+   const lMat=new T.MeshStandardMaterial({
+     color:'#ffffff',
+     vertexColors:true,
+     map:loadM14(m14LacquerUrl,T.SRGBColorSpace),
+     emissive:'#ffffff',emissiveIntensity:.42,
+     roughness:.34,metalness:.08,side:T.FrontSide
+   })
+   lMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+   lMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+   const lMesh=new T.Mesh(lGeo,lMat)
+   lMesh.name='Star Post | peacock lacquer surround (M14F)'
+   ctx.groups.starpost0.add(lMesh)
  }
 
  group('night0')

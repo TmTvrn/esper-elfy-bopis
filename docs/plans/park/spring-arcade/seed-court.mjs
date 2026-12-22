@@ -4,6 +4,7 @@ import * as T from 'three'
 import {ctx,cos,sin,tau} from './model.mjs'
 import m11FriezeBaseUrl from './materials/m11/m11-seed-frieze-base-512x256.webp?inline'
 import m11FriezeNormUrl from './materials/m11/m11-seed-frieze-normal-gl-256x128.webp?inline'
+import m11StrawFieldUrl from './materials/m11/m11-straw-field-256.webp?inline'
 
 export function seedCourt(){
  const sides=[-1,1], gold='#ffa63d', sun='#fff3a4', bronze='#ad5030', ink='#211632', plum='#56265c',
@@ -351,6 +352,36 @@ export function seedCourt(){
   frieze.rotation.y=Math.PI
   frieze.name='Seed Court · carved seed frieze (M11)'
   ctx.group('details0').add(frieze)
+  // M11F (#158): Pale woven Seed Court companion field — two fitted lilac-framed straw coffer cells
+  // flanking the central M11 frieze (1:2:1 triptych: West x∈[6.075,6.820] & East x∈[8.520,9.265],
+  // y∈[3.394,4.172], z=45.560), merged into one albedo-only 256px draw with subtle vertical vertex shading.
+  const fPos=[],fNorm=[],fUv=[],fCol=[]
+  const lo=[.88,.85,.90],hi=[1,1,1],tz=-45.560,y0=3.394,y1=4.172
+  for(const [x0,x1] of [[6.075,6.820],[8.520,9.265]]){
+    const pushV=(x,y,u,v,c)=>{fPos.push(x,y,tz);fNorm.push(0,0,-1);fUv.push(u,v);fCol.push(...c)}
+    // CCW when viewed from z=-51 looking +Z -> outward normal (0,0,-1)
+    pushV(x1,y0,0,0,lo);pushV(x0,y0,1,0,lo);pushV(x0,y1,1,1,hi)
+    pushV(x1,y0,0,0,lo);pushV(x0,y1,1,1,hi);pushV(x1,y1,0,1,hi)
+  }
+  const fGeo=new T.BufferGeometry()
+  fGeo.setAttribute('position',new T.Float32BufferAttribute(fPos,3))
+  fGeo.setAttribute('normal',new T.Float32BufferAttribute(fNorm,3))
+  fGeo.setAttribute('uv',new T.Float32BufferAttribute(fUv,2))
+  fGeo.setAttribute('color',new T.Float32BufferAttribute(fCol,3))
+  const fMat=new T.MeshStandardMaterial({
+    color:'#ffffff',
+    vertexColors:true,
+    map:friezeTex(m11StrawFieldUrl,T.SRGBColorSpace),
+    roughness:.90,
+    metalness:0,
+    emissive:'#ffffff',
+    emissiveIntensity:.48
+  })
+  fMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
+  fMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+  const strawField=new T.Mesh(fGeo,fMat)
+  strawField.name='Seed Court · woven straw companion field (M11F)'
+  ctx.group('details0').add(strawField)
  }
  // Embossed golden branching tendrils, sapphire side leaves & glowing wall-gems
  for(const s of sides){

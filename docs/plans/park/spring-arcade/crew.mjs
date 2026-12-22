@@ -9,17 +9,19 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import m16UpholsteryUrl from './materials/m16/m16-crew-upholstery-base-256.webp?inline'
+import m16BoucleUrl from './materials/m16/m16-boucle-field-256.webp?inline'
 
-let m16Tex
-function getM16Tex(){
- if(m16Tex)return m16Tex
- m16Tex=new T.TextureLoader().load(m16UpholsteryUrl,()=>globalThis.study?.draw?.())
- m16Tex.colorSpace=T.SRGBColorSpace
- m16Tex.wrapS=T.RepeatWrapping
- m16Tex.wrapT=T.ClampToEdgeWrapping
- m16Tex.anisotropy=4
- return m16Tex
+let m16Tex, m16BoucleTex
+function loadCrewTex(url,wrapT){
+ const t=new T.TextureLoader().load(url,()=>globalThis.study?.draw?.())
+ t.colorSpace=T.SRGBColorSpace
+ t.wrapS=T.RepeatWrapping
+ t.wrapT=wrapT
+ t.anisotropy=4
+ return t
 }
+const getM16Tex=()=>m16Tex??=loadCrewTex(m16UpholsteryUrl,T.ClampToEdgeWrapping)
+const getM16BoucleTex=()=>m16BoucleTex??=loadCrewTex(m16BoucleUrl,T.RepeatWrapping)
 
 const Y=6.08, CEIL=Y+5.1, TAU=Math.PI*2
 const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
@@ -636,14 +638,14 @@ export default function build(){
     // Plush pleated plum-and-brass curved banquettes, continuous brass piping, stitched cushions,
     // cozy patterned geometric quilt throw with golden tassels, and tucked side table + lamp + mug.
     const couch=(a,h,r=3.4)=>polar(hx,h,hz,r,a)
-    // M16 (#151): single curved couch-back upholstery inset (inner backrest k===8 across both twin arcs)
-    // with UVs aligned to stitched cushion breaks via physical arc length (2 pleated channels = 1 tile,
-    // 8 exact repeats per 16-channel banquette) and verified inward seating normals.
-    const inset={xyz:[],uv:[],rgb:[]}
-    const m16V=([x,h,z],u,v,s)=>{inset.xyz.push(x,Y+h,-z);inset.uv.push(u,v);inset.rgb.push(s,s,s)}
-    const m16Quad=(p0,u0,v0,s0,p1,u1,v1,s1,p2,u2,v2,s2,p3,u3,v3,s3)=>{
-       m16V(p0,u0,v0,s0);m16V(p1,u1,v1,s1);m16V(p2,u2,v2,s2)
-       m16V(p0,u0,v0,s0);m16V(p2,u2,v2,s2);m16V(p3,u3,v3,s3)
+    // M16 (#151) backrest inset (k===8) & M16F (#158) moss boucle seat cushion field (k===9,10) across both twin arcs:
+    // UVs aligned to stitched cushion breaks via physical arc length (2 pleated channels = 1 tile, 8 exact repeats
+    // per 16-channel banquette) with verified inward backrest / upward seat normals and 0 net tri delta.
+    const inset={xyz:[],uv:[],rgb:[]}, seat={xyz:[],uv:[],rgb:[]}
+    const uvV=(b,[x,h,z],u,v,s)=>{b.xyz.push(x,Y+h,-z);b.uv.push(u,v);b.rgb.push(s,s,s)}
+    const uvQuad=(b,p0,u0,v0,s0,p1,u1,v1,s1,p2,u2,v2,s2,p3,u3,v3,s3)=>{
+       uvV(b,p0,u0,v0,s0);uvV(b,p1,u1,v1,s1);uvV(b,p2,u2,v2,s2)
+       uvV(b,p0,u0,v0,s0);uvV(b,p2,u2,v2,s2);uvV(b,p3,u3,v3,s3)
     }
     for(const start of [1.525,-.025]){
        // Subtle dark plum contact shadow apron directly beneath each banquette
@@ -671,18 +673,22 @@ export default function build(){
           ]
           for(let k=1;k<profile.length;k++){
              const [r,h,c]=profile[k-1],[u,y,d]=profile[k]
-             if(k===8){
-                // Inner backrest panel (r 3.67->3.60, h 0.845->0.492, sloped 0.360 m) -> M16 embroidered inset.
-                // Right-handed +U increases viewer-right (-angle); every 2 channels = 1.0 repeat (0.474 m pleated arc)
-                // so integer tile wraps land cleanly on stitched cushion-break cords at j=0,2,4,...,14.
-                const T0=P(r,h,0), Tm=P(r,h,.5), T1=P(r,h,1)
+             if(k===8||k===9||k===10){
+                // k===8: inner backrest (M16 embroidered leaves); k===9,10: horizontal seat cushion + bullnose (M16F moss boucle).
+                // Right-handed +U increases viewer-right (-angle); 2 channels = 1.0 repeat so integer wraps land on stitched cords.
+                const A0=P(r,h,0), Am=P(r,h,.5), A1=P(r,h,1)
                 const B0=P(u,y,0), Bm=P(u,y,.5), B1=P(u,y,1)
-                const dL=Math.hypot((Tm[0]+Bm[0]-T0[0]-B0[0])*.5,(Tm[2]+Bm[2]-T0[2]-B0[2])*.5)
-                const dR=Math.hypot((T1[0]+B1[0]-Tm[0]-Bm[0])*.5,(T1[2]+B1[2]-Tm[2]-Bm[2])*.5)
+                const dL=Math.hypot((Am[0]+Bm[0]-A0[0]-B0[0])*.5,(Am[2]+Bm[2]-A0[2]-B0[2])*.5)
+                const dR=Math.hypot((A1[0]+B1[0]-Am[0]-Bm[0])*.5,(A1[2]+B1[2]-Am[2]-Bm[2])*.5)
                 const u0=(16-j)*.5, u1=(15-j)*.5, um=u0-.5*(dL/(dL+dR))
-                const vTop=.88, vBot=.12, sTop=j%2===0?1:.94, sBot=j%2===0?.78:.73
-                m16Quad(T0,u0,vTop,sTop,Tm,um,vTop,sTop,Bm,um,vBot,sBot,B0,u0,vBot,sBot)
-                m16Quad(Tm,um,vTop,sTop,T1,u1,vTop,sTop,B1,u1,vBot,sBot,Bm,um,vBot,sBot)
+                const buf=k===8?inset:seat
+                const [v0,v1,s0,s1]=k===8
+                   ?[.88,.12,j%2===0?1:.94,j%2===0?.78:.73]
+                   :k===9
+                      ?[1.4053,.3947,j%2===0?.72:.67,j%2===0?.98:.91]
+                      :[.3947,0,j%2===0?.98:.91,j%2===0?.88:.82]
+                uvQuad(buf,A0,u0,v0,s0,Am,um,v0,s0,Bm,um,v1,s1,B0,u0,v1,s1)
+                uvQuad(buf,Am,um,v0,s0,A1,u1,v0,s0,B1,u1,v1,s1,Bm,um,v1,s1)
              }else{
                 // Split each pleated channel into two half-segments for puffy curved vertical ribs
                 quad(P(r,h,0),P(r,h,.5),P(u,y,.5),P(u,y,0),c,c,d,d)
@@ -1115,28 +1121,23 @@ export default function build(){
        mesh.name=name==='people1'?'Hush · between shifts':'Hush · lantern garden'
        ctx.group(name).add(mesh)
     }
-    // M16 (#151): single merged curved couch-back upholstery inset (+1 draw call, 0 net tri delta)
-    if(inset.xyz.length){
-       const uGeo=new T.BufferGeometry()
-       uGeo.setAttribute('position',new T.Float32BufferAttribute(inset.xyz,3))
-       uGeo.setAttribute('uv',new T.Float32BufferAttribute(inset.uv,2))
-       uGeo.setAttribute('color',new T.Float32BufferAttribute(inset.rgb,3))
-       uGeo.computeVertexNormals()
-       const uMat=new T.MeshStandardMaterial({
-          color:'#dcdcdc',
-          map:getM16Tex(),
-          vertexColors:true,
-          roughness:.9,
-          metalness:0,
-          emissive:'#ffffff',
-          emissiveIntensity:.45
-       })
-       uMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
-       uMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
-       const uMesh=new T.Mesh(uGeo,uMat)
-       uMesh.name='Hush · banquette backrest upholstery (M16)'
-       ctx.group('crew1').add(uMesh)
+    // M16 (#151) curved backrest inset & M16F (#158) moss boucle seat cushion field (+1 draw call each, 0 net tri delta)
+    const addFabric=(buf,map,color,roughness,emissiveIntensity,name)=>{
+       if(!buf.xyz.length)return
+       const geo=new T.BufferGeometry()
+       geo.setAttribute('position',new T.Float32BufferAttribute(buf.xyz,3))
+       geo.setAttribute('uv',new T.Float32BufferAttribute(buf.uv,2))
+       geo.setAttribute('color',new T.Float32BufferAttribute(buf.rgb,3))
+       geo.computeVertexNormals()
+       const m=new T.MeshStandardMaterial({color,map,vertexColors:true,roughness,metalness:0,emissive:'#ffffff',emissiveIntensity})
+       m.customProgramCacheKey=()=>'diffuse-emissive-v1'
+       m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
+       const mesh=new T.Mesh(geo,m)
+       mesh.name=name
+       ctx.group('crew1').add(mesh)
     }
+    addFabric(inset,getM16Tex(),'#dcdcdc',.9,.45,'Hush · banquette backrest upholstery (M16)')
+    addFabric(seat,getM16BoucleTex(),'#bebebe',.92,.42,'Hush · banquette boucle seat cushions (M16F)')
     // Single merged additive glow mesh (+1 draw call total, zero sprites)
     if(glow.xyz.length){
        const gGeo=new T.BufferGeometry()
