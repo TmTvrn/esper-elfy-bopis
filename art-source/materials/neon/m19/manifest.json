@@ -1,0 +1,924 @@
+{
+  "id": "M19",
+  "ticket": "#154",
+  "name": "Opal Atelier Fitted Glass Fan",
+  "branch": "neon/surface-pass-02",
+  "ownership_note": "Isolated swatch kit & WebGL contrast proof only; Claude owns #143 scene integration on art-jewelry.mjs (read-only audit).",
+  "source": {
+    "master_4k_path": "art-source/environment/nb3/02-04.jpg",
+    "master_4k_px": [
+      4096,
+      4096
+    ],
+    "isolated_crop_px": [
+      0,
+      0,
+      2048,
+      2048
+    ],
+    "crop_region": "Top-left iconic diamond-fan quadrant (verified center spine x=1023.5, horizontal bar y=1025.0), inset to 2004x2004 inside a 22px symmetric mitered antique-bronze perimeter frame at 2048x2048.",
+    "processing": [
+      "Planar OLS de-lighting over glass facets (quad linear luma spread reduced 0.0334 -> 0.0148)",
+      "Spatially adaptive bronze leading reinforcement (+3 px near tight lower apex, +5 px on main diamond/fan ribs at 2048) with darkened antique-bronze core (#392617, mean luma 0.16) to survive 64 px and 32 px mips",
+      "Symmetric 22 px mitered bronze perimeter frame at 2048 (5.5 px @ 512, 2.75 px @ 256) for clean ClampToEdgeWrapping bay seating",
+      "Subdued ceiling luminance & chroma calibration on glass pixels only (overall mean sRGB luma 0.376, glass p99 0.586 vs raw 0.929) so ceiling never competes with tiaras, pin cards, or signage",
+      "Linear-light sRGB->linear->Lanczos->sRGB runtime downsampling to 512 and 256 WebP (q=90, method=6)",
+      "NO fake glass bump or normal map"
+    ]
+  },
+  "scene_audit_readonly": {
+    "files_inspected": [
+      "docs/plans/park/spring-arcade/art-jewelry.mjs",
+      "docs/plans/park/spring-arcade/art-jewelry2.mjs",
+      "docs/plans/park/spring-arcade/fittings.mjs",
+      "docs/plans/park/spring-arcade/layout.json",
+      "docs/plans/park/spring-arcade/viewer.mjs"
+    ],
+    "room": {
+      "id": "A1",
+      "name": "Opal Atelier",
+      "level": "2",
+      "floor_world_y_m": 12.08,
+      "ceiling_datum_world_y_m": 17.15,
+      "canopy_top_local_y_m": 5.035,
+      "footprint_world_m": {
+        "x": [
+          26.0,
+          40.0
+        ],
+        "z": [
+          23.0,
+          35.0
+        ],
+        "width_ew_m": 14.0,
+        "depth_ns_m": 12.0
+      },
+      "district_palette": [
+        "#f6aabc",
+        "#96376c",
+        "#82fff0"
+      ]
+    },
+    "ceiling_bay_measurements": {
+      "rib_spacing_ew_m": 3.0,
+      "rib_width_m": 0.18,
+      "clear_bay_ew_m": 2.82,
+      "canopy_run_ns_m": 9.4,
+      "recommended_ns_bays": 3,
+      "bay_pitch_ns_m": 3.13,
+      "clear_bay_ns_m": 2.95,
+      "bay_aspect_ratio": 1.046,
+      "east_edge_counter_bay_x_m": [
+        37.65,
+        39.85
+      ],
+      "existing_vertex_canopy_axes_x_m": [
+        27.64,
+        30.64,
+        33.64,
+        36.64,
+        38.73
+      ],
+      "existing_ceiling_strips_x_m": [
+        27.5,
+        30.5,
+        33.5,
+        36.5
+      ]
+    },
+    "camera_framing_artAtelierPins": {
+      "standing_pos_world": [
+        38.45,
+        13.65,
+        26.68
+      ],
+      "cart_pos_world": [
+        38.45,
+        13.03,
+        26.68
+      ],
+      "target_world": [
+        36.6,
+        13.8,
+        31.6
+      ],
+      "fov_deg": 70,
+      "slant_dist_to_primary_bay_m": {
+        "standing": 6.18,
+        "cart": 6.55
+      },
+      "expected_mip_levels_in_view": "512 samples mip 1-2 (256-128) on near bays, mip 3-4 (64-32) on far bays; 256 samples mip 0-1 near and mip 2-3 (64-32) far."
+    },
+    "focal_product_and_sign_palette": {
+      "calyx_tiaras_dawn_tide_dusk": {
+        "dawn": [
+          "#ff712c",
+          "#ffb326",
+          "#fff58c"
+        ],
+        "tide": [
+          "#139797",
+          "#21e2de",
+          "#afffee"
+        ],
+        "dusk": [
+          "#8738cf",
+          "#d87fff",
+          "#ffc4ef"
+        ],
+        "gold_and_highlights": [
+          "#ffbd50",
+          "#fff4cd",
+          "#fffdf7"
+        ],
+        "peak_srgb_luma": "0.93-0.99"
+      },
+      "jewelry_and_wands_sign": {
+        "center_world_m": [
+          36.1,
+          14.28,
+          30.2
+        ],
+        "size_m": [
+          3.4,
+          0.5
+        ],
+        "bg_hex": "#2a1540",
+        "text_hex": "#ffd98a",
+        "text_srgb_luma": 0.86
+      },
+      "plume_shard_hero_card": {
+        "card_hex": "#1c1b26",
+        "silver_hex": "#d2d9df",
+        "opal_hex": "#f6e6cf",
+        "tip_hex": "#3dc4a8",
+        "jewel_hex": "#e0308f"
+      }
+    }
+  },
+  "uv_handoff_spec": {
+    "mapping_mode": "1 fitted fan panel per ceiling coffer bay",
+    "uv_range": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "wrapS": "ClampToEdgeWrapping",
+    "wrapT": "ClampToEdgeWrapping",
+    "flipY": true,
+    "anisotropy": 4,
+    "generateMipmaps": true,
+    "minFilter": "LinearMipmapLinearFilter",
+    "magFilter": "LinearFilter",
+    "colorSpace_albedo": "SRGBColorSpace",
+    "colorSpace_roughness_if_used": "NoColorSpace",
+    "normal_or_bump_map": "FORBIDDEN (NO fake glass bump)",
+    "recommended_threejs_material": {
+      "type": "MeshStandardMaterial",
+      "map": "docs/plans/park/spring-arcade/materials/m19/m19-fan-subdued-256.webp",
+      "roughness": 0.42,
+      "metalness": 0.0,
+      "day_emissiveIntensity": 0.0,
+      "night_emissiveMap": "reuse same subdued albedo texture (0 extra VRAM)",
+      "night_emissive": "#d8c8e8",
+      "night_emissiveIntensity": 0.18,
+      "note": "If #143 keeps a single static material without Day/Night uniform swap, diffuse-only MeshStandardMaterial with roughness=0.42 works cleanly in Day and catches chandelier PointLight pools in Night."
+    }
+  },
+  "delight_and_symmetry": {
+    "delight_audit": {
+      "plane_slope_x": 0.01271,
+      "plane_slope_y": -0.01455,
+      "quad_linear_luma_before": [
+        0.5276,
+        0.5322,
+        0.4988,
+        0.5227
+      ],
+      "quad_linear_luma_after": [
+        0.527,
+        0.5197,
+        0.5122,
+        0.5233
+      ]
+    },
+    "bronze_area_pct": {
+      "raw_source_fan": 23.15,
+      "reinforced_with_perimeter": 31.72
+    },
+    "perimeter_symmetry_rms_512": {
+      "top_vs_bottom_rms": 0.0077,
+      "left_vs_right_rms": 0.01046
+    }
+  },
+  "palette_stats": {
+    "raw_isolated_2048": {
+      "mean_srgb": [
+        0.6913,
+        0.6245,
+        0.6674
+      ],
+      "mean_hex": "#b09faa",
+      "luma_mean": 0.6418,
+      "luma_p10_p50_p90_p99": [
+        0.2631,
+        0.7245,
+        0.8715,
+        0.9304
+      ],
+      "sat_mean": 0.2572,
+      "sat_p90": 0.4793
+    },
+    "full_chroma_512_webp": {
+      "mean_srgb": [
+        0.6294,
+        0.5654,
+        0.5986
+      ],
+      "mean_hex": "#a19099",
+      "luma_mean": 0.5814,
+      "luma_p10_p50_p90_p99": [
+        0.2208,
+        0.6782,
+        0.8702,
+        0.9285
+      ],
+      "sat_mean": 0.3072,
+      "sat_p90": 0.587
+    },
+    "subdued_512_webp": {
+      "mean_srgb": [
+        0.4105,
+        0.3668,
+        0.3828
+      ],
+      "mean_hex": "#695e62",
+      "luma_mean": 0.3773,
+      "luma_p10_p50_p90_p99": [
+        0.1458,
+        0.4396,
+        0.5511,
+        0.5825
+      ],
+      "sat_mean": 0.2827,
+      "sat_p90": 0.6119
+    },
+    "subdued_256_webp": {
+      "mean_srgb": [
+        0.4136,
+        0.3689,
+        0.3826
+      ],
+      "mean_hex": "#695e62",
+      "luma_mean": 0.3794,
+      "luma_p10_p50_p90_p99": [
+        0.1432,
+        0.4306,
+        0.5513,
+        0.5826
+      ],
+      "sat_mean": 0.268,
+      "sat_p90": 0.6047
+    },
+    "subdued_glass_only_2048": {
+      "mean_srgb": [
+        0.4952,
+        0.4674,
+        0.5158
+      ],
+      "mean_hex": "#7e7784",
+      "luma_mean": 0.4768,
+      "luma_p10_p50_p90_p99": [
+        0.3438,
+        0.5014,
+        0.5588,
+        0.5858
+      ],
+      "sat_mean": 0.1519,
+      "sat_p90": 0.2716
+    },
+    "subdued_bronze_only_2048": {
+      "mean_srgb": [
+        0.2234,
+        0.1479,
+        0.0921
+      ],
+      "mean_hex": "#392617",
+      "luma_mean": 0.1599,
+      "luma_p10_p50_p90_p99": [
+        0.0956,
+        0.1631,
+        0.2351,
+        0.2351
+      ],
+      "sat_mean": 0.5913,
+      "sat_p90": 0.6973
+    }
+  },
+  "roughness_stats_optional": {
+    "overall_mean": 0.41,
+    "glass_p10_p50_p90": [
+      0.3314,
+      0.339,
+      0.3427
+    ],
+    "bronze_p10_p50_p90": [
+      0.5175,
+      0.5648,
+      0.6047
+    ]
+  },
+  "bronze_mip_survival": {
+    "raw_unreinforced_512": {
+      "512x512": {
+        "bronze_mean_luma": 0.4089,
+        "glass_mean_luma": 0.7451,
+        "delta_luma": 0.3362,
+        "weber_contrast": 0.4512,
+        "glass_to_bronze_ratio": 1.822,
+        "interior_p10_p90_luma": [
+          0.3875,
+          0.875
+        ],
+        "bronze_sample_pct": 19.91
+      },
+      "256x256": {
+        "bronze_mean_luma": 0.4543,
+        "glass_mean_luma": 0.7472,
+        "delta_luma": 0.2929,
+        "weber_contrast": 0.392,
+        "glass_to_bronze_ratio": 1.645,
+        "interior_p10_p90_luma": [
+          0.4238,
+          0.8738
+        ],
+        "bronze_sample_pct": 20.08
+      },
+      "128x128": {
+        "bronze_mean_luma": 0.4998,
+        "glass_mean_luma": 0.7527,
+        "delta_luma": 0.2529,
+        "weber_contrast": 0.336,
+        "glass_to_bronze_ratio": 1.506,
+        "interior_p10_p90_luma": [
+          0.4606,
+          0.8721
+        ],
+        "bronze_sample_pct": 20.56
+      },
+      "64x64": {
+        "bronze_mean_luma": 0.5542,
+        "glass_mean_luma": 0.7546,
+        "delta_luma": 0.2003,
+        "weber_contrast": 0.2655,
+        "glass_to_bronze_ratio": 1.361,
+        "interior_p10_p90_luma": [
+          0.4951,
+          0.8683
+        ],
+        "bronze_sample_pct": 26.64
+      },
+      "32x32": {
+        "bronze_mean_luma": 0.612,
+        "glass_mean_luma": 0.7533,
+        "delta_luma": 0.1413,
+        "weber_contrast": 0.1876,
+        "glass_to_bronze_ratio": 1.231,
+        "interior_p10_p90_luma": [
+          0.5071,
+          0.8537
+        ],
+        "bronze_sample_pct": 36.22
+      }
+    },
+    "full_reinforced_512": {
+      "512x512": {
+        "bronze_mean_luma": 0.2422,
+        "glass_mean_luma": 0.7539,
+        "delta_luma": 0.5117,
+        "weber_contrast": 0.6788,
+        "glass_to_bronze_ratio": 3.113,
+        "interior_p10_p90_luma": [
+          0.2396,
+          0.8749
+        ],
+        "bronze_sample_pct": 27.78
+      },
+      "256x256": {
+        "bronze_mean_luma": 0.2794,
+        "glass_mean_luma": 0.7546,
+        "delta_luma": 0.4753,
+        "weber_contrast": 0.6298,
+        "glass_to_bronze_ratio": 2.701,
+        "interior_p10_p90_luma": [
+          0.2525,
+          0.8737
+        ],
+        "bronze_sample_pct": 28.13
+      },
+      "128x128": {
+        "bronze_mean_luma": 0.3301,
+        "glass_mean_luma": 0.7573,
+        "delta_luma": 0.4271,
+        "weber_contrast": 0.5641,
+        "glass_to_bronze_ratio": 2.294,
+        "interior_p10_p90_luma": [
+          0.2763,
+          0.8718
+        ],
+        "bronze_sample_pct": 29.08
+      },
+      "64x64": {
+        "bronze_mean_luma": 0.4405,
+        "glass_mean_luma": 0.7559,
+        "delta_luma": 0.3154,
+        "weber_contrast": 0.4172,
+        "glass_to_bronze_ratio": 1.716,
+        "interior_p10_p90_luma": [
+          0.3481,
+          0.8658
+        ],
+        "bronze_sample_pct": 35.06
+      },
+      "32x32": {
+        "bronze_mean_luma": 0.5493,
+        "glass_mean_luma": 0.7596,
+        "delta_luma": 0.2103,
+        "weber_contrast": 0.2768,
+        "glass_to_bronze_ratio": 1.383,
+        "interior_p10_p90_luma": [
+          0.442,
+          0.8508
+        ],
+        "bronze_sample_pct": 46.78
+      }
+    },
+    "subdued_reinforced_512": {
+      "512x512": {
+        "bronze_mean_luma": 0.1685,
+        "glass_mean_luma": 0.4831,
+        "delta_luma": 0.3147,
+        "weber_contrast": 0.6513,
+        "glass_to_bronze_ratio": 2.868,
+        "interior_p10_p90_luma": [
+          0.1561,
+          0.5534
+        ],
+        "bronze_sample_pct": 27.78
+      },
+      "256x256": {
+        "bronze_mean_luma": 0.1891,
+        "glass_mean_luma": 0.4835,
+        "delta_luma": 0.2945,
+        "weber_contrast": 0.609,
+        "glass_to_bronze_ratio": 2.557,
+        "interior_p10_p90_luma": [
+          0.168,
+          0.5528
+        ],
+        "bronze_sample_pct": 28.13
+      },
+      "128x128": {
+        "bronze_mean_luma": 0.2206,
+        "glass_mean_luma": 0.485,
+        "delta_luma": 0.2645,
+        "weber_contrast": 0.5453,
+        "glass_to_bronze_ratio": 2.199,
+        "interior_p10_p90_luma": [
+          0.1906,
+          0.5517
+        ],
+        "bronze_sample_pct": 29.08
+      },
+      "64x64": {
+        "bronze_mean_luma": 0.2871,
+        "glass_mean_luma": 0.4841,
+        "delta_luma": 0.1969,
+        "weber_contrast": 0.4068,
+        "glass_to_bronze_ratio": 1.686,
+        "interior_p10_p90_luma": [
+          0.2306,
+          0.5482
+        ],
+        "bronze_sample_pct": 35.06
+      },
+      "32x32": {
+        "bronze_mean_luma": 0.354,
+        "glass_mean_luma": 0.4858,
+        "delta_luma": 0.1318,
+        "weber_contrast": 0.2713,
+        "glass_to_bronze_ratio": 1.372,
+        "interior_p10_p90_luma": [
+          0.2884,
+          0.5394
+        ],
+        "bronze_sample_pct": 46.78
+      }
+    },
+    "subdued_reinforced_256": {
+      "256x256": {
+        "bronze_mean_luma": 0.1792,
+        "glass_mean_luma": 0.4842,
+        "delta_luma": 0.305,
+        "weber_contrast": 0.63,
+        "glass_to_bronze_ratio": 2.702,
+        "interior_p10_p90_luma": [
+          0.1564,
+          0.554
+        ],
+        "bronze_sample_pct": 28.13
+      },
+      "128x128": {
+        "bronze_mean_luma": 0.2158,
+        "glass_mean_luma": 0.4853,
+        "delta_luma": 0.2695,
+        "weber_contrast": 0.5553,
+        "glass_to_bronze_ratio": 2.249,
+        "interior_p10_p90_luma": [
+          0.1865,
+          0.5519
+        ],
+        "bronze_sample_pct": 29.08
+      },
+      "64x64": {
+        "bronze_mean_luma": 0.2852,
+        "glass_mean_luma": 0.4841,
+        "delta_luma": 0.199,
+        "weber_contrast": 0.411,
+        "glass_to_bronze_ratio": 1.698,
+        "interior_p10_p90_luma": [
+          0.2278,
+          0.5482
+        ],
+        "bronze_sample_pct": 35.06
+      },
+      "32x32": {
+        "bronze_mean_luma": 0.3534,
+        "glass_mean_luma": 0.4857,
+        "delta_luma": 0.1323,
+        "weber_contrast": 0.2724,
+        "glass_to_bronze_ratio": 1.374,
+        "interior_p10_p90_luma": [
+          0.2873,
+          0.5393
+        ],
+        "bronze_sample_pct": 46.78
+      }
+    }
+  },
+  "candidates_256_vs_512": {
+    "recommended_option": "m19-fan-subdued-256.webp (Diffuse-Only in Day + zero-extra-tex Night emissiveMap @ 0.18; optional m19-fan-subdued-512.webp for hero center bay above chandelier)",
+    "rationale": [
+      "Subdued 256 vs Subdued 512 ceiling ROI RMS diff in WebGL is only 0.0056 (Day Standing) and 0.0059 (Cart Upward) \u2014 visually indistinguishable at Opal Atelier 6.2-6.5 m viewing distance.",
+      "Subdued 256 uses 19,352 bytes on disk and 341.3 KiB GPU VRAM vs 49,086 bytes and 1,365.3 KiB VRAM for Subdued 512 (4.0x VRAM savings, 2.54x disk savings).",
+      "Bronze divider mip survival at 64 px (Weber 0.411, 1.70x) and 32 px (Weber 0.272, 1.37x) is identical between 256 and 512, and +55% stronger than raw un-reinforced source (0.266 @ 64 px, 0.188 @ 32 px).",
+      "Adding roughnessMap (11.7 KiB disk, +341.3 KiB VRAM) changed Day ceiling render by only 0.0014 RMS \u2014 not worth an extra texture slot; scalar roughness=0.42 is optimal.",
+      "Reusing albedo as emissiveMap at Night (emissiveIntensity 0.18, 0 extra VRAM) keeps outer ceiling bays atmospheric at Night while maintaining 3.13x-3.77x Tiara/Ceiling and 3.20x-3.42x Sign/Ceiling contrast."
+    ],
+    "budget_table": {
+      "subdued_256_recommended": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-subdued-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 19352,
+        "gpu_vram_rgba8_mip_kib": 341.3,
+        "texel_density_2_82m_bay_px_per_m": 90.8
+      },
+      "subdued_512_hero_option": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-subdued-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 49086,
+        "gpu_vram_rgba8_mip_kib": 1365.3,
+        "texel_density_2_82m_bay_px_per_m": 181.6
+      },
+      "full_chroma_512_comparison_only": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-full-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 67124,
+        "gpu_vram_rgba8_mip_kib": 1365.3,
+        "status": "comparison_only_not_recommended_competes_with_tiara_and_sign"
+      },
+      "roughness_256_optional_ablation": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-roughness-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 11960,
+        "gpu_vram_rgba8_mip_kib": 341.3,
+        "status": "ablation_tested_scalar_roughness_0.42_preferred_zero_extra_vram"
+      }
+    }
+  },
+  "files": {
+    "masters": {
+      "full_2048_png": {
+        "path": "art-source/materials/neon/m19/m19_fan_full_2048.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 4974599
+      },
+      "subdued_2048_png": {
+        "path": "art-source/materials/neon/m19/m19_fan_subdued_2048.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 4113466
+      },
+      "roughness_2048_png": {
+        "path": "art-source/materials/neon/m19/m19_fan_roughness_2048.png",
+        "px": [
+          2048,
+          2048
+        ],
+        "bytes": 1228222
+      }
+    },
+    "runtime": {
+      "subdued_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-subdued-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 19352,
+        "gpu_vram_rgba8_mip_kib": 341.3
+      },
+      "subdued_512_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-subdued-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 49086,
+        "gpu_vram_rgba8_mip_kib": 1365.3
+      },
+      "full_512_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-full-512.webp",
+        "px": [
+          512,
+          512
+        ],
+        "color_space": "SRGBColorSpace",
+        "bytes": 67124,
+        "gpu_vram_rgba8_mip_kib": 1365.3
+      },
+      "roughness_256_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/m19/m19-fan-roughness-256.webp",
+        "px": [
+          256,
+          256
+        ],
+        "color_space": "NoColorSpace",
+        "bytes": 11960,
+        "gpu_vram_rgba8_mip_kib": 341.3
+      }
+    },
+    "proof_boards": {
+      "kit_proof": {
+        "path": "art-source/materials/neon/m19/m19_kit_proof.jpg",
+        "bytes": 496310
+      },
+      "mockup_ab": {
+        "path": "art-source/materials/neon/m19/m19_mockup_ab.jpg",
+        "bytes": 785238
+      }
+    }
+  },
+  "webgl_validation": {
+    "renderer": "Standalone Three.js WebGL2 headless Chrome (SwiftShader), matching viewer.mjs Day & Night rigs + art-jewelry2.mjs Atelier night pools, ClampToEdgeWrapping, anisotropy=4, mipmaps=true",
+    "comparisons": {
+      "webgl_errors": 0,
+      "console_errors": [],
+      "telemetry_subdued_512": {
+        "glError": 0,
+        "calls": 128,
+        "triangles": 5178,
+        "textures": 7
+      },
+      "subdued_256_vs_512_day_rms": 0.00562,
+      "subdued_256_vs_512_cart_rms": 0.00586,
+      "diffuse_vs_rough_day_rms": 0.00142,
+      "diffuse_vs_rough_night_rms": 0.01287,
+      "diffuse_vs_emissive_night_rms": 0.04972
+    },
+    "frame_stats": {
+      "day_standing__vertex_only": {
+        "ceiling_mean_luma": 0.5417,
+        "ceiling_p90_luma": 0.8184,
+        "ceiling_mean_sat": 0.4287,
+        "tiara_p90_luma": 0.7047,
+        "tiara_p95_luma": 0.8332,
+        "sign_p95_luma": 0.7029,
+        "pin_p90_luma": 0.4504,
+        "tiara_to_ceiling_ratio": 1.54,
+        "sign_to_ceiling_ratio": 1.3
+      },
+      "day_standing__full_512": {
+        "ceiling_mean_luma": 0.344,
+        "ceiling_p90_luma": 0.6008,
+        "ceiling_mean_sat": 0.4065,
+        "tiara_p90_luma": 0.7047,
+        "tiara_p95_luma": 0.8332,
+        "sign_p95_luma": 0.7029,
+        "pin_p90_luma": 0.4504,
+        "tiara_to_ceiling_ratio": 2.42,
+        "sign_to_ceiling_ratio": 2.04
+      },
+      "day_standing__subdued_256": {
+        "ceiling_mean_luma": 0.1681,
+        "ceiling_p90_luma": 0.2721,
+        "ceiling_mean_sat": 0.4982,
+        "tiara_p90_luma": 0.7047,
+        "tiara_p95_luma": 0.8332,
+        "sign_p95_luma": 0.7029,
+        "pin_p90_luma": 0.4504,
+        "tiara_to_ceiling_ratio": 4.96,
+        "sign_to_ceiling_ratio": 4.18
+      },
+      "day_standing__subdued_512": {
+        "ceiling_mean_luma": 0.1685,
+        "ceiling_p90_luma": 0.2721,
+        "ceiling_mean_sat": 0.4945,
+        "tiara_p90_luma": 0.7047,
+        "tiara_p95_luma": 0.8332,
+        "sign_p95_luma": 0.7029,
+        "pin_p90_luma": 0.4504,
+        "tiara_to_ceiling_ratio": 4.94,
+        "sign_to_ceiling_ratio": 4.17
+      },
+      "day_standing__subdued_512_rough": {
+        "ceiling_mean_luma": 0.1685,
+        "ceiling_p90_luma": 0.2718,
+        "ceiling_mean_sat": 0.4935,
+        "tiara_p90_luma": 0.7047,
+        "tiara_p95_luma": 0.8332,
+        "sign_p95_luma": 0.7029,
+        "pin_p90_luma": 0.4504,
+        "tiara_to_ceiling_ratio": 4.94,
+        "sign_to_ceiling_ratio": 4.17
+      },
+      "night_standing__vertex_only": {
+        "ceiling_mean_luma": 0.5413,
+        "ceiling_p90_luma": 0.8192,
+        "ceiling_mean_sat": 0.4213,
+        "tiara_p90_luma": 0.6403,
+        "tiara_p95_luma": 0.8436,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4975,
+        "tiara_to_ceiling_ratio": 1.56,
+        "sign_to_ceiling_ratio": 1.41
+      },
+      "night_standing__full_512": {
+        "ceiling_mean_luma": 0.4266,
+        "ceiling_p90_luma": 0.7942,
+        "ceiling_mean_sat": 0.321,
+        "tiara_p90_luma": 0.6403,
+        "tiara_p95_luma": 0.8436,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4975,
+        "tiara_to_ceiling_ratio": 1.98,
+        "sign_to_ceiling_ratio": 1.79
+      },
+      "night_standing__subdued_256": {
+        "ceiling_mean_luma": 0.1901,
+        "ceiling_p90_luma": 0.4107,
+        "ceiling_mean_sat": 0.3604,
+        "tiara_p90_luma": 0.6403,
+        "tiara_p95_luma": 0.8436,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4975,
+        "tiara_to_ceiling_ratio": 4.44,
+        "sign_to_ceiling_ratio": 4.03
+      },
+      "night_standing__subdued_512": {
+        "ceiling_mean_luma": 0.1905,
+        "ceiling_p90_luma": 0.4108,
+        "ceiling_mean_sat": 0.3598,
+        "tiara_p90_luma": 0.6403,
+        "tiara_p95_luma": 0.8436,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4975,
+        "tiara_to_ceiling_ratio": 4.43,
+        "sign_to_ceiling_ratio": 4.02
+      },
+      "night_standing__subdued_512_rough": {
+        "ceiling_mean_luma": 0.1905,
+        "ceiling_p90_luma": 0.4015,
+        "ceiling_mean_sat": 0.3521,
+        "tiara_p90_luma": 0.6403,
+        "tiara_p95_luma": 0.8436,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4975,
+        "tiara_to_ceiling_ratio": 4.43,
+        "sign_to_ceiling_ratio": 4.02
+      },
+      "night_standing__subdued_256_emissive": {
+        "ceiling_mean_luma": 0.224,
+        "ceiling_p90_luma": 0.4401,
+        "ceiling_mean_sat": 0.3438,
+        "tiara_p90_luma": 0.6403,
+        "tiara_p95_luma": 0.8436,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4975,
+        "tiara_to_ceiling_ratio": 3.77,
+        "sign_to_ceiling_ratio": 3.42
+      },
+      "night_standing__subdued_512_emissive": {
+        "ceiling_mean_luma": 0.2245,
+        "ceiling_p90_luma": 0.4402,
+        "ceiling_mean_sat": 0.3444,
+        "tiara_p90_luma": 0.6403,
+        "tiara_p95_luma": 0.8436,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4975,
+        "tiara_to_ceiling_ratio": 3.76,
+        "sign_to_ceiling_ratio": 3.41
+      },
+      "cart_upward_day__vertex_only": {
+        "ceiling_mean_luma": 0.5512,
+        "ceiling_p90_luma": 0.831,
+        "ceiling_mean_sat": 0.4184,
+        "tiara_p90_luma": 0.6565,
+        "tiara_p95_luma": 0.8036,
+        "sign_p95_luma": 0.6321,
+        "pin_p90_luma": 0.4412,
+        "tiara_to_ceiling_ratio": 1.46,
+        "sign_to_ceiling_ratio": 1.15
+      },
+      "cart_upward_day__full_512": {
+        "ceiling_mean_luma": 0.3662,
+        "ceiling_p90_luma": 0.6101,
+        "ceiling_mean_sat": 0.3899,
+        "tiara_p90_luma": 0.6565,
+        "tiara_p95_luma": 0.8036,
+        "sign_p95_luma": 0.6321,
+        "pin_p90_luma": 0.4412,
+        "tiara_to_ceiling_ratio": 2.19,
+        "sign_to_ceiling_ratio": 1.73
+      },
+      "cart_upward_day__subdued_256": {
+        "ceiling_mean_luma": 0.1775,
+        "ceiling_p90_luma": 0.281,
+        "ceiling_mean_sat": 0.4769,
+        "tiara_p90_luma": 0.6565,
+        "tiara_p95_luma": 0.8036,
+        "sign_p95_luma": 0.6321,
+        "pin_p90_luma": 0.4412,
+        "tiara_to_ceiling_ratio": 4.53,
+        "sign_to_ceiling_ratio": 3.56
+      },
+      "cart_upward_day__subdued_512": {
+        "ceiling_mean_luma": 0.1779,
+        "ceiling_p90_luma": 0.2807,
+        "ceiling_mean_sat": 0.4732,
+        "tiara_p90_luma": 0.6565,
+        "tiara_p95_luma": 0.8036,
+        "sign_p95_luma": 0.6321,
+        "pin_p90_luma": 0.4412,
+        "tiara_to_ceiling_ratio": 4.52,
+        "sign_to_ceiling_ratio": 3.55
+      },
+      "cart_upward_night__subdued_256_emissive": {
+        "ceiling_mean_luma": 0.2388,
+        "ceiling_p90_luma": 0.4514,
+        "ceiling_mean_sat": 0.3183,
+        "tiara_p90_luma": 0.6146,
+        "tiara_p95_luma": 0.7472,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4255,
+        "tiara_to_ceiling_ratio": 3.13,
+        "sign_to_ceiling_ratio": 3.2
+      },
+      "cart_upward_night__subdued_512_emissive": {
+        "ceiling_mean_luma": 0.2393,
+        "ceiling_p90_luma": 0.4517,
+        "ceiling_mean_sat": 0.3193,
+        "tiara_p90_luma": 0.6146,
+        "tiara_p95_luma": 0.7472,
+        "sign_p95_luma": 0.7653,
+        "pin_p90_luma": 0.4255,
+        "tiara_to_ceiling_ratio": 3.12,
+        "sign_to_ceiling_ratio": 3.2
+      }
+    }
+  }
+}
