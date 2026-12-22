@@ -159,11 +159,15 @@ function lightLining({child}){
    const brow=y>.805?Math.min(1,(y-.805)*10):0
    const upBounce=Math.max(0,-v)*(.85+Math.max(0,1-y*1.15)*1.15)
    const silk=x>.11 && y<.79 && z>-.018
-   const fill=silk?1.36:.94
+   // Sharpen the folds in the velvet with a narrow violet grazing light
+   // from the stage rim and warm reflected light along the open seam.
+   const rim=silk?0:Math.max(0,.91*Math.abs(u)+.41*v-.18*w)**4
+   const seam=silk?0:Math.max(0,1-Math.abs(x-.1)*8)*Math.max(0,u)*Math.min(1,y*4)
+   const fill=silk?1.44:.78
    const r=fill+1.45*key+edge*(silk?1.45:1.55)+amber*5.2+brow*.52+upBounce*1.55
    const g=fill+1.04*key+edge*(silk?.95:1.05)+amber*2.85+brow*.34+upBounce*.92
    const b=fill+1.26*key+edge*(silk?.68:4.85)+amber*.45+brow*.48+upBounce*.45+Math.max(0,-v)*.85
-   rgb.set([r,g,b],3*i)
+   rgb.set([r+2.8*rim+3*seam,g+1.1*rim+1.48*seam,b+6.2*rim+.46*seam],3*i)
   }
   geo.setAttribute('color',new T.BufferAttribute(rgb,3))
   o.geometry=geo
@@ -509,6 +513,40 @@ function liningCounter(){
 
  // ---- 3. MADAM LINING COUTURE SCULPT (brow crest, 3x4 jewel brooches, scroll hem & pendant) ----
  const cast=local(base,.03,.244,-.12,.1)
+ // A freestanding scalloped velvet shell behind the open mantle. Its
+ // folded face stays behind z=-.52 (the rotated GLB reaches z=-.497).
+ // Both reverse and front attach to the rear shoe on the plinth.
+ {
+  slab(base,0,.27,-.554,1.146,.054,.112,bronze,.025)
+  slab(base,0,.294,-.554,1.12,.018,.103,gold,.021)
+  const rib=(i,t,back=false)=>{
+   const a=i*PI/32,x=-.55*cos(a)
+   const y=.299+t*(.93+.426*sin(a)+.021*cos(a*16))
+   return [x,y,back?-.601:-.549-.022*cos(a*16)]
+  }
+  const levels=[0,.12,.53,.87,1]
+  for(let i=0;i<32;i++){
+   const c=i%4===0||i%4===3?0x452461:0x241737
+   const gradient=[night,0x522045,c,0x3c2c65,0x13102c]
+   for(let j=1;j<levels.length;j++){
+    const a=levels[j-1],b=levels[j]
+    face([rib(i,a),rib(i+1,a),rib(i+1,b),rib(i,b)],
+      [gradient[j-1],gradient[j-1],gradient[j],gradient[j]])
+   }
+   face([rib(i,0,true),rib(i+1,0,true),rib(i+1,1,true),rib(i,1,true)],wine,[.28,.28,.73,.73])
+   face([rib(i,1),rib(i+1,1),rib(i+1,1,true),rib(i,1,true)],bronze,[1.28,1.6,.8,.65])
+   for(const [t,r,col] of [[1,.013,gold],[.973,.006,iris]]){
+    stroke(base,[i,i+1].map(k=>{
+     const [x,y,z]=rib(k,t)
+     return [x,y,z+.005]
+    }),r,col)
+   }
+  }
+  for(const i of [0,32]){
+   face([rib(i,0),rib(i,1),rib(i,1,true),rib(i,0,true)],wine)
+   stroke(base,[rib(i,0),rib(i,1)],.014,bronze)
+  }
+ }
  // Graduated glossy obsidian pearl-bead crest along her tilted pale lilac brow (GLB-calibrated).
  for(let i=0;i<13;i++){
   const t=i/12, bx=-.345+t*.505, by=1.168+t*.092-.018*(t-.55)**2, bz=.232+t*.024
@@ -529,7 +567,10 @@ function liningCounter(){
  brooch(cast,-.054,.744,.267,.034,0xff9c1e)
  {
   const gp=local(cast,-.054,.744,.285)
-  glowFace([gp(-.095,-.095,0),gp(.095,-.095,0),gp(.095,.095,0),gp(-.095,.095,0)],0xffa82b,[.18,.18,.72,.72])
+  for(let i=0;i<10;i++){
+   const ray=k=>gp(.11*cos(k*PI/5),.13*sin(k*PI/5),0)
+   glowFace([gp(0,0,0),ray(i),ray(i+1)],0xffa82b,[.95,0,0])
+  }
  }
  // Dazzling 3x4 golden-satin interior lining studded with distinct faceted jewel eye brooches
  // (exact colour order: lime/ruby/pearl, cobalt/EMPTY/amber, ruby/lime/cobalt, honey/pearl/ruby).
@@ -917,7 +958,10 @@ function liningCounter(){
   const lx=li*.078, ly=-(.145-.016*li*li), ang=li*.28
   stroke(gobo,[[lx,ly,.001],[lx+.065*sin(ang),ly-.088*cos(ang),.001]],.012,0xefa04b)
  }
- glowFace([gobo(-.42,-.34,.004),gobo(.42,-.34,.004),gobo(.42,.28,.004),gobo(-.42,.28,.004)],0xffa845,[.38,.38,.06,.06])
+ for(let i=0;i<16;i++){
+  const ray=k=>gobo(.51*cos(k*PI/8),.35*sin(k*PI/8),.004)
+  glowFace([gobo(0,0,.004),ray(i),ray(i+1)],0xffa845,[.7,0,0])
+ }
 
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))

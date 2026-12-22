@@ -21,6 +21,10 @@ import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import quantumCarton from './logos/quantum-carton.png?inline'
 
+import chromaPrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__chromabyte-kiosk/face-512.webp?inline'
+import bloomPrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__bloom-tonic-kiosk/face-512.webp?inline'
+import firePrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fireroot-kiosk/face-512.webp?inline'
+
 const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d'
 const Y1=ctx.D.levels['1']+.08
 
@@ -76,11 +80,21 @@ const mats=new Map()
 function canvasMat(key,cw,ch,draw){
  if(!mats.has(key)){
   const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-  draw(cv.getContext('2d'),cw,ch)
   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
   mats.set(key,new T.MeshBasicMaterial({map:t}))
+  draw(cv.getContext('2d'),cw,ch,t)
  }
  return mats.get(key)
+}
+// Decode each supplied pack face straight into its shared shelf atlas.
+function packPrint(a,map,url,x,y,w,h){
+ const image=new Image()
+ image.onload=()=>{
+  a.drawImage(image,x,y,w,h)
+  map.needsUpdate=true
+  globalThis.study?.draw?.()
+ }
+ image.src=url
 }
 // Bubble lettering: each letter its own colour, a soft glow and a pale rim so it reads as gel. Fits the canvas width.
 function bubble(a,str,cols,cw,ch,glow=16,font='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'){
@@ -114,8 +128,8 @@ function prBanner(a,w,h){
 // ---- Chromabyte platform display (Products #7) --------------------------------------------------------------------
 // One small print sheet for the gussets, the fascia and both jam bands. The chips
 // on the foil follow the same three cut surfaces as the counter samples.
-function preserveInk(a){
- const gold='#ffca18',milk='#fff5c6',plum='#360d3b',ruby='#f41155'
+function preserveInk(a,w,h,map){
+ const gold='#ffca18',milk='#fff5c6'
  function poly(c,...pts){
   a.fillStyle=c;a.beginPath()
   for(const [x,y] of pts)a.lineTo(x,y)
@@ -141,36 +155,8 @@ function preserveInk(a){
    poly('#220627',[x,y+14],[x+17*k,y],[x+70*k,y+d])
   }
  }
- a.save();a.translate(193,81);a.transform(1,-.025,-.29,1,0,0)
- for(const [y,c] of [[8,'#220520'],[5,'#ff620e'],[0,milk]])word('CHROMABYTE',0,y,326,62,c)
- word('Tricolor crisps',8,42,232,30,gold);a.restore()
- for(const [ang,c] of [[3.5,'#17f5f1'],[.19,'#ff1357'],[1.69,gold]]){
-  a.strokeStyle=c;a.lineWidth=9;a.beginPath();a.arc(190,314,162,ang,ang+1.09);a.stroke()
-  for(let i=0;i<18;i++)oval(190+174*cos(ang+i*.071),314+174*sin(ang+i*.071),2,2,gold)
- }
- function chip(x,y,r,t,i){
-  const hue=[ruby,'#ace318','#ff9c0a'][i],ink=['#8c063f','#4a780b','#d8490e'][i]
-  a.save();a.translate(x,y);a.rotate(t);a.scale(r,r)
-  a.fillStyle=ink;a.strokeStyle=milk;a.lineWidth=1.8;a.beginPath();a.moveTo(-65,-18)
-  a.quadraticCurveTo(-25,-39,3,-18);a.quadraticCurveTo(39,7,65,-12)
-  a.quadraticCurveTo(53,50,-12,22);a.closePath();a.fill();a.stroke()
-  poly(hue,[-61,-17],[-21,-24],[6,-13],[30,4],[61,-10],[31,22],[-9,18])
-  a.strokeStyle='#ffe481';a.lineWidth=1.5
-  a.beginPath();a.moveTo(-62,-17);a.quadraticCurveTo(-5,4,1,11);a.quadraticCurveTo(24,17,59,-9);a.stroke()
-  for(let j=0;j<7;j++){
-   const x=-35+j*12,y=5+sin(j*.64-1.9)*10
-   a.beginPath();a.moveTo(x,y);a.lineTo(x-6,y-10);a.stroke();oval(x,y-2,2,2,milk)
-  }
-  for(let j=0;j<3;j++)oval(-22+j*15,-7+j*5,5,4,ink)
-  a.restore()
- }
- a.beginPath();a.arc(187,315,133,.092,tau-.42);a.lineTo(311,281);a.lineTo(333,281);a.lineTo(333,327);a.closePath()
- a.fillStyle='#290618';a.fill();a.strokeStyle='#ffc896';a.lineWidth=4;a.stroke();a.save();a.clip()
- for(let i=0;i<29;i++)chip(50+(i*97)%268,194+i*9,.84+.2*sin(i),sin(i*12)*1.5,(i*7)%3)
- a.fillStyle='#28001d55';a.fillRect(0,130,380,360)
- a.strokeStyle='#ffffffaa';a.lineWidth=7;a.beginPath();a.arc(187,315,126,3.54,4.64);a.stroke()
- a.restore()
- chip(240,214,1.45,-.69,0);chip(100,298,1.31,.27,1);chip(215,397,1.42,-.68,2)
+ // The pouch has a longer vertical UV span than the print. Leave the crimp and foot exposed.
+ packPrint(a,map,chromaPrint,2,56,380,345)
  a.fillStyle='#f3efff';a.fillRect(384,0,128,98)
  for(let i=0;i<6;i++){
   const t=i*tau/6
@@ -260,20 +246,23 @@ function chromabyte(F,B){
  pouch(.347,.831,-.118,.575,.845,.55,true)
  // The cut is one continuous trefoil. Alternating points inset the next ring
  // of rind to leave a field of triangular, magenta-edged scales on the reverse.
- const u=-.288,y=1.147,d=.075,n=42
+ const u=-.288,y=1.412,d=.075,n=42
  lathe(u,.831,-.016,[[0,.326,indigo],[.019,.333,violet],[.024,.333,ICE],[.038,.316,'#8874cf'],[.041,0,indigo]],16,.56)
- for(let i=-3;i<=3;i++){
-  const w=.16*Math.sqrt(1-(i/4)**2)
-  quad([u+i*.068,.872,.004-w],[u+i*.068+.003,.872,.004-w],[u+i*.068+.003,.872,.004+w],[u+i*.068,.872,.004+w],'#765bd5','#d4aeff')
+ // Hover projector with concentric light wells and a soft oval directly beneath the root.
+ lathe(u,.873,-.016,[[0,.308,'#8143c6'],[.009,.306,'#77ffff'],[.016,.267,'#463282'],
+  [.017,.212,'#261649'],[.018,.135,'#180f36'],[.019,0,'#130929']],24,.56)
+ for(const [height,radius,c] of [[.922,.205,'#a681ff'],[.973,.153,'#91fff4']]){
+  lathe(u,height,-.016,[[0,radius-.009,indigo],[.003,radius,c],[.011,radius,ICE],
+   [.01,radius-.009,c],[0,radius-.009,indigo]],20,.62)
  }
  const at=(x,v,h=0)=>[u+x*.976-h*.218,y+v,d+x*.218+h*.976]
  const cut=(i,k=1,h=0)=>{
-  const a=i*tau/n,r=k*(.305+.059*cos(3*a))
+  const a=i*tau/n,r=k*(.312+.067*cos(3*a)+.01*cos(6*a))
   return at(r*sin(a),r*cos(a),h)
  }
  for(let i=0;i<n;i++){
   const k=Math.floor((i+7)/14)%3
-  tri(cut(i,.52),cut(i+1,.52),at(0,0),juice[k],'#fff592')
+  tri(cut(i,.52),cut(i+1,.52),at(0,0),juice[k],flesh[k])
   quad(cut(i,.52),cut(i+1,.52),cut(i+1),cut(i),juice[k],shade[k])
   quad(cut(i),cut(i+1),cut(i+1,1.023,-.006),cut(i,1.023,-.006),flesh[k],'#a7124d')
   for(let j=0;j<5;j++){
@@ -306,7 +295,7 @@ function chromabyte(F,B){
  for(const [x,v,h,s] of [[-.42,1.39,-.07,-1],[-.329,1.45,-.1,1],[-.139,1.296,-.023,1],[-.5,1.24,-.056,-1]]){
   const stem=Array.from({length:15},(_,i)=>{
    const a=i*.412,b=.094-.0041*i
-   return [x+s*(.07-b*cos(a)),v+.088+b*sin(a)-.088*cos(a*.47),h+.017*sin(a),.012-i*.0005,i%2?'#ffbf22':'#e42882']
+   return [x+s*(.07-b*cos(a)),v+(y-1.147)+.088+b*sin(a)-.088*cos(a*.47),h+.017*sin(a),.012-i*.0005,i%2?'#ffbf22':'#e42882']
   })
   hose(stem,foil,5)
   const [a,b,c]=stem[14]
@@ -364,7 +353,8 @@ function chromabyte(F,B){
  // Single fascia, original height and three lamp chambers.
  for(const s of [-1,1])bar(.75*s,1.31,-.46,.055,2.62,.065,INK)
  bar(0,2.4,-.46,1.5,.44,.072,indigo)
- print.face([-.748,2.208,-.418],[.748,2.208,-.418],[.748,2.592,-.418],[-.748,2.592,-.418],2,38,380,71)
+ // Crop the approved pack masthead including the flavor line, keeping the artwork at native aspect.
+ print.face([-.743,2.237,-.418],[.743,2.237,-.418],[.743,2.563,-.418],[-.743,2.563,-.418],3,56,378,75)
  for(const h of [2.2,2.602,2.66])plate(0,h,-.411,1.56,.036,COPPER,gold)
  bar(0,2.765,-.46,.064,.225,.063,COPPER)
  for(const [x,v,k] of [[-.14,2.93,1],[.14,2.93,2],[0,3.17,0]]){
@@ -1099,7 +1089,7 @@ function dailyPour(F,B){
 // The cold wall uses one small print sheet. Each mark sits on its own pack or clip.
 // Prices follow coordination/vendor/stock/inventory.tsv (the products table shows units).
 const coldTags=[['Cap Fizz',2],['Moonmilk',6],['Petalwhip',5],['Bloom Tonic',2],['Fireroot',7],['Prismmilk',2],['Bluebellion',8],['Citralore',9]]
-function coldPrint(a){
+function coldPrint(a,w,h,map){
  a.save();a.scale(2,2)
  const oval=(x,y,w,h,c,r=0)=>{a.fillStyle=c;a.beginPath();a.ellipse(x,y,w,h,r,0,tau);a.fill()}
  const line=(c,w,...pts)=>{a.strokeStyle=c;a.lineWidth=w;a.beginPath();pts.forEach(([x,y],i)=>i?a.lineTo(x,y):a.moveTo(x,y));a.stroke()}
@@ -1195,12 +1185,6 @@ function coldPrint(a){
  }
   oval(32,32,5,5,'#ffffff')
  })
- tile(59,()=>{line('#ffae19',12,[39,7],[20,33],[42,29],[26,56]);line('#fff694',6,[39,7],[20,33],[42,29],[26,56])})
- tile(60,()=>{
-  oval(32,32,25,25,'#ff9820');oval(32,32,21,21,'#ffd868')
-  for(let j=0;j<8;j++)line('#fff9dc',2.4,[32,32],[32+cos(j*PI/4)*20,32+sin(j*PI/4)*20])
-  line('#ffea8f',4.5,...Array.from({length:28},(_,i)=>[32+cos(i*.26)*(18+i*.35),32+sin(i*.26)*(18+i*.35)]))
- })
  tile(61,()=>{
   oval(32,32,28,28,'#b58ce6')
   line('#fff7dc',4.4,...Array.from({length:45},(_,i)=>[32+cos(i*.38)*i*.6,32+sin(i*.38)*i*.6]))
@@ -1212,6 +1196,8 @@ function coldPrint(a){
  })
  tile(63,()=>{a.fillStyle='white';a.fillRect(1,1,62,62)})
  a.restore()
+ packPrint(a,map,bloomPrint,384,896,128,128)
+ packPrint(a,map,firePrint,512,896,128,128)
 }
 
 // u runs right when facing a fixture, d towards the guest. Flat returns and printed
@@ -1297,7 +1283,7 @@ function chilledPack(S,C,id,u,y,d,k,rear){
    [[0,.065,'#fb674e'],[.022,.084,'#ffa4c2'],[.066,.08,pink],[.152,.08,'#ffd4b8'],[.21,.079,'#ff678c'],[.25,.035,'#ffd2cf'],
     [.29,.03,'#ffccc9'],[.294,.043,BRASS],[.308,.043,'#ffeba9'],[.339,.047,pink],[.368,0,'#ffe888']],8,1,.18)
   if(!rear){
-   label(55,.081,.12,.128,.154)
+   label(59,.083,.121,.127)
    for(const s of [-1,1])gem(u+s*.036,y+.186+.014*s,d+.075,.022,.012,.005,s>0?'#be4ab8':'#ffb0c4',IVORY,4)
   }
  }else{
@@ -1305,8 +1291,7 @@ function chilledPack(S,C,id,u,y,d,k,rear){
   turn(rear?[[0,.1,'#a02821'],[.196,.12,'#d86e38'],[.216,0,IVORY]]:
    [[0,.104,'#a42b1e'],[.045,.113,'#fa5035'],[.049,.113,'#a96135'],[.134,.118,'#f5c280'],[.136,.118,'#c42416'],[.198,.122,'#ff7c52'],[.201,.128,'#c1e2ee'],[.22,.128,ICE],[.221,0,'#f0ac8e']],8,1,.14)
   if(!rear){
-   label(56,.119,.09,.114,.104)
-   label(56,.125,.169,.08,.06)
+   label(60,.123,.101,.149)
   }
  }
 }
@@ -1405,13 +1390,30 @@ function coldCrown(S,C,len,tonic){
 
 function cooler(F,B,len,kind){
  const [x,z]=F.P(0,0),S=enamelShop(x,B,z),C=coldCase(F,B)
- const {bar,panel,decal,lid}=C,{gem,star,hose}=S,tonic=kind==='tonic'
+ const {bar,panel,decal,lid,quad}=C,{gem,star,hose}=S,tonic=kind==='tonic'
  bar(0,.004,0,len,.008,.82,'#221232')
  bar(0,.091,0,len,.17,.77,'#4b1f3e')
  bar(0,1.94,0,len,.08,.77,'#682842')
  for(const s of [-1,1])bar(s*len/2,1,0,.056,1.894,.758,'#6a3048')
  bar(0,1,-.377,len,1.9,.04,'#331d3a')
  coldCrown(S,C,len,tonic)
+ // A bowed insulated hood turns under into the light cove. Return the sides above
+ // the shelf uprights, leaving the front opening clear for picking.
+ const arch=t=>[t*(len/2-.027),2.295+.291*(1-t*t)]
+ for(let i=0;i<16;i++){
+  const edge=(j,dy,d)=>{const [u,y]=arch(j/8-1);return [u,y+dy,d>0?d-.122:d]}
+  for(const [dy,d,dy2,d2,lo,hi] of [
+    [-.044,.312,.013,.353,'#311838','#6e4878'],
+    [.013,.353,.067,.344,'#0e596e','#51f2ed'],
+    [.067,.344,.093,.298,'#ffe593','#aa4625'],
+    [.093,.298,.093,-.357,'#1ba9bc','#133355']])
+   quad(edge(i,dy,d),edge(i+1,dy,d),edge(i+1,dy2,d2),edge(i,dy2,d2),lo,hi)
+ }
+ for(const s of [-1,1]){
+  const u=s*(len/2-.035)
+  for(const [a,d,b,e,lo,hi] of [[0,.386,.047,.39,'#2d2349','#d4fffd'],[.047,.39,.061,.37,'#31b2cd','#ecffff']])
+   quad([u-s*a,.16,d],[u-s*b,.16,e],[u-s*b,1.937,e],[u-s*a,1.937,d],lo,hi)
+ }
  for(let j=0;j<3;j++){
   const y=1.515-j*.513,id=tonic?(j===2?4:3):j
   // Warm-vs-cool backlit shelf coves: vivid violet/twilight/mint glows behind each brand family
@@ -1628,9 +1630,8 @@ function prismmilk(F,B){
    S.star(p+.028,y+.122,.206,.007,cap[i],4,.35)
    S.gem(p,y+.406,.156,.032,.01,.007,'#ffffff',COL[i],5)
   }
-  // Centered teal PRISMMILK tray nameplate + compact right-side ivory-gold price clip
-  C.decal(40,u-.025,y+.048,.292,.288,.062)
-  C.decal(20,u+.208,y+.034,.295,.186,.062)
+  // One legible price per flight instead of two adjacent names.
+  C.decal(20,u+.059,y+.043,.295,.329,.075)
   // Upgraded 3-winged iridescent prism sprite splitting four bright rainbow beams across the tray
   const su=u-.235, sy=y+.054
   for(let i=0;i<4;i++)C.quad([su,sy-.016,.282],[su+.085,y+.006+i*.014,.282],[su+.085,y+.019+i*.014,.282],[su,sy-.006,.282],COL[i],cap[i])

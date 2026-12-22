@@ -1528,7 +1528,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
  GROUP='curio0';ctx.group(GROUP)
  // ======================================================================================================================
  // The live casting demonstration fits OVER the existing Nightsilk sump and last stretch of trough.
- // Pass 2: sculpted faceted obsidian crest + Fresnel highlights enveloping the Nightsilk standing wave,
+ // Pressure crest and chrome drop above the Nightsilk well,
  // glowing backlit teal-lime collar, beveled steel-violet chassis & bright Mondomold plaque, glowing mold trays,
  // expressive lilac/amber operator with forehead brass goggles & brass ladle live pour, enriched Mutation Station
  // backdrop shelves, overhead dripping lime inspection pipe & warm amber caged lamps, and flush floor sheen.
@@ -1740,8 +1740,8 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    }
   }
 
-  // ---- 3. HERO GLOSSY BLACK CREST (faceted obsidian wave + electric-cyan/violet/cream Fresnel highlights & droplets) --
-  // Cleanly envelopes art-goo.mjs's smooth standing wave (y 0.40..1.79, lz -0.62..+0.42) & chrome drop (0, 0.98, -0.45).
+  // ---- 3. Mondomold pressure crest and chrome pour ----
+  // The crest and mirrored drop sit in the existing circular Nightsilk well.
   {
    // Luminous backlit concentric pool surface & specular ripple crests (separates black wave cleanly from dark pool)
    const poolRing=(r,y,n=28)=>oval(top,r,r,y,n)
@@ -1759,87 +1759,57 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
      if(j>0)tri(at(a,0),tip,at(a,.030*sin(PI*j/10)),ink,rimC,white)
     }
    }
-   // Sculpted 10-sided sharp-faceted obsidian wave sweeping upward and curling right toward the casting bench
-   // Stations: [cx, cy, cz, rx, rz, tiltX (rad in y-z plane)]
-   const crestSt=[
-    [0,  .430,  .020, .480, .500,  .00],
-    [0,  .680,  .090, .435, .455, -.14],
-    [0,  .960,  .115, .388, .412, -.02],
-    [0, 1.240,  .030, .348, .374,  .28],
-    [0, 1.500, -.120, .308, .336,  .56],
-    [0, 1.720, -.290, .268, .302,  .88],
-    [0, 1.860, -.445, .218, .248, 1.28],
-    [0, 1.720, -.565, .188, .206, 1.98],
-    [0, 1.520, -.520, .182, .192, 2.55],
-    [0, 1.390, -.452, .112, .114, 2.86],
+   // Sections follow the rising piston of resin, then turn over toward the
+   // casting desk. Bake the smooth union of pressure bulges into this batch.
+   const profiles=[
+    [.43,.02,.46,0],[.59,.06,.418,-.14],[.84,.11,.392,-.12],
+    [1.08,.08,.362,.13],[1.31,.014,.346,.38],[1.52,-.109,.305,.59],
+    [1.71,-.252,.27,.84],[1.813,-.4,.253,1.24],[1.821,-.517,.21,1.76],
+    [1.73,-.588,.184,2.48],[1.55,-.533,.154,3.42],[1.393,-.452,.076,3.4]
    ]
-   const N=10
-   const crestRings=crestSt.map(([cx,cy,cz,rx,rz,tl],si)=>{
-    const ct=cos(tl),st=sin(tl)
-    return loop(N,(ang,k)=>{
-     // Sharp faceted dorsal & frontal liquid ridge pinch for iconic GameCube angular specular planes
-     const pinch=(k===0||k===5)?1.10:(k===2||k===7)?1.05:0.96
-     const lx=rx*pinch*sin(ang), lz0=rz*pinch*cos(ang)
-     // Rotate local radial vector in (y, z) plane by tilt `tl` so rings stay perpendicular to the sweeping hook
-     const ly=cy+lz0*st, lz=cz+lz0*ct
-     return [cx+lx,ly,lz]
-    })
-   })
-   // Hand-authored obsidian + vivid Fresnel rim (electric cyan on camera-left, violet/magenta on right, hot cream ridge glints)
-   for(let si=0;si<crestRings.length-1;si++){
-    const r0=crestRings[si],r1=crestRings[si+1]
-    for(let k=0;k<N;k++){
-     const j=(k+1)%N
-     let cA=obsidian,cB=black,cC=obsidian,cD=black
-     if(k===0){
-      // Leading camera-left sweeping silhouette edge: blazing electric-cyan to ice-white Fresnel rim!
-      cA=si<2?teal:cyan; cB=0x140d30; cC=0x160f38; cD=si>5?white:ice
-     }else if(k===9){
-      // Back-left Fresnel edge separating silhouette cleanly from dark room behind
-      cA=0x120b2c; cB=si<2?emerald:cyan; cC=si>4?white:mint; cD=0x140c34
-     }else if(k===1){
-      // Front-left faceted obsidian belly with angular prismatic cyan & cream-white reflection wedges
-      if(si===2||si===5){cA=obsidian;cB=cyan;cC=white;cD=0x151034}
-      else if(si===4||si===7){cA=0x100a28;cB=violet;cC=orchid;cD=obsidian}
-      else{cA=obsidian;cB=0x151036;cC=0x1d1444;cD=obsidian}
-     }else if(k===2){
-      // Front-center glossy obsidian ridge with sharp violet-magenta & hot cream specular flashes
-      if(si===1||si===4){cA=0x0d0820;cB=magenta;cC=pink;cD=0x160d34}
-      else if(si===3||si===6){cA=0x120a2c;cB=white;cC=cream;cD=0x1a103e}
-      else{cA=obsidian;cB=0x120d2c;cC=0x161038;cD=black}
-     }else if(k===3){
-      // Front-right faceted obsidian plane catching peacock-teal & electric-violet reflections
-      if(si===2||si===5){cA=obsidian;cB=0x1c1240;cC=cyan;cD=teal}
-      else if(si===4||si===7){cA=0x100826;cB=violet;cC=magenta;cD=0x140b30}
-      else{cA=obsidian;cB=black;cC=0x160e36;cD=obsidian}
-     }else if(k===4||k===5){
-      // Right/outer hooked silhouette rim: vivid violet-to-magenta Fresnel edge + warm cream-white highlight on crown
-      cA=si>4?magenta:violet; cB=obsidian; cC=0x140c32; cD=si>=5?cream:lilac
-     }else if(k===6){
-      // Underside hook shadow with subtle neon-lime/teal pool bounce
-      cA=obsidian; cB=si<3?teal:violet; cC=si>5?cyan:0x140e34; cD=black
-     }else{
-      // Rear facets with cool indigo/cyan rim catch
-      cA=obsidian; cB=0x140d34; cC=si>3?cyan:0x1a1440; cD=black
+   // Each pressure pocket has an angular and longitudinal footprint.
+   const pockets=[[.6,1,.12,.67,1.4],[-1.25,2,.17,.47,1.52],[1.35,3,.164,.53,1.16],
+     [-.34,4,.138,.56,1.13],[-1.68,5,.143,.53,1.43],[1.23,6,.113,.54,1.23],
+     [.33,7,.08,.61,1.1],[-1.14,8,.07,.51,1.13]]
+   const N=28
+   let prior
+   for(let j=0;j<=2*(profiles.length-1);j++){
+    const t=j/2,i=Math.floor(t)
+    const [y,z,r,tilt]=profiles[i].map((a,k)=>j%2?(a+profiles[i+1][k])*.5:a)
+    const ring=loop(N,a=>{
+     let radius=r
+     for(const [u,v,h,w,d] of pockets){
+      const q=2*(1-cos(a-u))/(w*w)+((t-v)/d)**2
+      if(q<4) radius+=h*(1-q*.25)**4
      }
-     quad(r0[k],r0[j],r1[j],r1[k],cA,cB,cC,cD)
+     const front=radius*cos(a)
+     return [radius*sin(a),y+front*sin(tilt),z+front*cos(tilt)]
+    })
+    if(prior)for(let k=0;k<N;k++){
+     const n=(k+1)%N
+     // Long steel reflections separated by broad black planes, amber
+     // reflections from the inspection lamps near the turning crest.
+     const gloss=(p,v)=>{
+      const a=p*tau/N+.21*sin(v*.78+p*.18)
+      if(cos(a-.59)>.992)return v>5?cream:ice
+      if(cos(a-.59)>.94)return v>5?brassLo:petrol
+      if(cos(a+1.03)>.982)return v>6?amber:silver
+      if(cos(a-2.44)>.98)return slate
+      return cos(a*3+.45*v)>.53?0x142032:obsidian
+     }
+     quad(prior[k],prior[n],ring[n],ring[k],gloss(k,t-.5),gloss(n,t-.5),gloss(n,t),gloss(k,t))
     }
+    prior=ring
    }
-   disc([0,1.31,-.452],crestRings.at(-1),obsidian)
-   // Razor-crisp raised Fresnel rim ribbons hugging the sweeping left & crown silhouette (+0.012m proud, zero z-fight)
-   const leftRim=crestRings.slice(0,8).map((r,i)=>[r[0][0]-.008,r[0][1]+.006,r[0][2]+.014])
-   const crownRim=crestRings.slice(2,9).map((r,i)=>[r[1][0]+.012,r[1][1]+.008,r[1][2]+.012])
-   for(let i=0;i<leftRim.length-1;i++){
-    const a=leftRim[i],b=leftRim[i+1]
-    const w=i>4?.028:.038
-    quad(a,b,[b[0]+w,b[1]-.012,b[2]-.018],[a[0]+w,a[1]-.012,a[2]-.018],i<2?mint:cyan,i>4?white:ice,violet,obsidian)
+   disc([0,1.33,-.452],prior,obsidian)
+   // Cast-iron pressure flange keyed to the pool centre, with amber dogs.
+   lathe(top,[[.45,.683,.683,ink],[.54,.683,.683,slate],[.59,.635,.635,black],
+     [.61,.611,.611,silver],[.61,.541,.541,ink]],24,false)
+   for(let j=0;j<12;j++){
+    const a=j*tau/12
+    lathe(table(.591*cos(a),.608,.591*sin(a)),[[0,.041,.041,black],[.027,.036,.036,j%3?slate:orange],[.034,.029,.029,j%3?silver:honey]],6)
    }
-   for(let i=0;i<crownRim.length-1;i++){
-    const a=crownRim[i],b=crownRim[i+1]
-    const w=.024
-    quad(a,b,[b[0]+w,b[1]-.010,b[2]-.010],[a[0]+w,a[1]-.010,a[2]-.010],i%2?white:cream,i%2?ice:magenta,violet,obsidian)
-   }
-   // Mirrored obsidian hanging teardrop enclosing art-goo.mjs chrome drop at (0, 0.98, -0.45)
+   // Mirrored obsidian hanging teardrop.
    sweep([[0,1.40,-.452,.072,obsidian],[0,1.30,-.450,.052,violet],[0,1.21,-.450,.064,cyan],[0,1.16,-.450,.086,obsidian]],8)
    const dropF=table(0,.98,-.45)
    const dropProf=[[-.25,.012,obsidian],[-.20,.088,0x120b2e],[-.11,.146,obsidian],[.00,.156,0x160e38],[.10,.134,obsidian],[.18,.082,violet],[.24,.044,cyan]]
@@ -1858,7 +1828,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    }
    // Hot cream-white specular crescent glint on teardrop belly
    quad([.06,1.06,-.31],[.11,1.08,-.33],[.12,.98,-.32],[.07,.95,-.30],white,ice,cream,cyan)
-   // 14 rising iridescent ooze droplets & splash beads arcing around the black crest
+   // Rising black beads carry the same steel and amber reflections as the crest
    const droplets=[
     [.46,.62,.42,.038,cyan,white],[-.44,.70,.48,.042,lime,white],[.38,.94,.46,.032,magenta,orchid],
     [-.36,1.16,.44,.028,cyan,ice],[.54,.78,-.16,.040,lime,cream],[.44,1.12,-.32,.034,violet,white],
@@ -1866,8 +1836,8 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
     [.58,.58,.12,.044,emerald,lime],[.24,.74,-.56,.036,magenta,pink],[-.18,.86,-.58,.032,cyan,white],
     [.18,1.76,-.24,.024,white,ice],[.32,1.26,-.52,.028,lime,white]
    ]
-   for(const [dx,dy,dz,dr,dc,dh] of droplets){
-    egg([dx,dy,dz],dr,dr*1.45,dr,dc,dh,obsidian,6)
+   for(const [dx,dy,dz,dr,dc] of droplets){
+    egg([dx,dy,dz],dr,dr*1.45,dr,obsidian,dc===lime?amber:ice,black,6)
    }
    // Additive backlit teal-and-lime pool halo & soft vertical rim-aura behind the black crest (makes crest POP off dark wall!)
    batch=glow

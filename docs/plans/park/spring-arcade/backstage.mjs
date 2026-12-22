@@ -10,6 +10,10 @@ export function backstage(){
        brass=0xda8035,gilt=0xffbe54,lemon=0xffec87,ivory=0xfff4cc,peach=0xffb479,
        mint=0x87fff2,lake=0x118a8f,slate=0x214252,teal=0x42cfc7,steel=0x8c99b8
  const batch=()=>({p:[],c:[]}),room=batch(),hand=batch(),cache=new Map()
+ // Depth is measured from the north lining. Recess the cabinet, trolley
+ // and prompt desk together, including trim, contact patches and signage.
+ let depth=1
+ const fit=z=>3.71+(z-3.71)*depth
  let dst=room
  ctx.group(set)
  function pt([x,y,z],c,k){
@@ -17,7 +21,7 @@ export function backstage(){
    const b=cache.get(c)
    // The operator leans in over the tread. Keep the contact points on the fang.
    if(dst===hand)z-=Math.min(.129,Math.max(0,(z-.939)*.48))
-   dst.p.push(x-38,y+1.5,-78-z);dst.c.push(b.r*k,b.g*k,b.b*k)
+   dst.p.push(x-38,y+1.5,-78-fit(z));dst.c.push(b.r*k,b.g*k,b.b*k)
  }
  function tri(a,b,c,A,B=A,C=B,k=1){pt(a,A,k);pt(b,B,k);pt(c,C,k)}
  function q(a,b,c,d,A,B=A,C=B,D=A,k=1){tri(a,b,c,A,B,C,k);tri(c,d,a,C,D,A,k)}
@@ -25,7 +29,7 @@ export function backstage(){
  const plus=(a,b,s=1)=>a.map((v,i)=>v+b[i]*s)
  const wall=(x,y,z,w,h,A,B=A)=>q([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],A,A,B,B)
  const end=(x,y,z,w,h,A,B=A)=>q([x,y-h/2,z-w/2],[x,y-h/2,z+w/2],[x,y+h/2,z+w/2],[x,y+h/2,z-w/2],A,A,B,B)
- const box=(x,y,z,w,h,d,c,lit=false)=>ctx.box(x-38,y+1.5,78+z,w,h,d,c,0,0,0,lit)
+ const box=(x,y,z,w,h,d,c,lit=false)=>ctx.box(x-38,y+1.5,78+fit(z),w,h,d*depth,c,0,0,0,lit)
  function rod(a,b,r,A,B=A,R=r,n=6,caps=false){
    const e=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
    const u=e.clone().cross(Math.abs(e.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0)).normalize(),v=e.clone().cross(u)
@@ -338,6 +342,7 @@ export function backstage(){
  dst=room
  // Dressing cabinet and open ribbon drawer. The shallow brass reveal
  // leaves the spare faces visible from either approach along the corridor.
+ depth=.74
  const walnut=0x732241,mauve=0xa96cdc,lilac=0xe7adff
  shadow(2.22,3.577,1.094,.315)
  box(2.249,1.407,3.656,1.705,2.701,.111,plum)
@@ -454,7 +459,7 @@ export function backstage(){
    const t=i*pi/12,x=6.807+cos(t)*1.024,y=2.446+.704*sin(t)
    fang(x,y,3.424,.097,.241+.086*(i%2),-.05*cos(t))
  }
- ctx.sign('GRIN • WEST',-31.193,3.976,81.265,2.085,.322,'#35122f',-.145,'#ffd789')
+ ctx.sign('GRIN • WEST',-31.193,3.976,78+fit(3.265),2.085,.322,'#35122f',-.145,'#ffd789')
  for(const [i,A,B] of [[0,0xff193f,pink],[1,0xff8619,lemon],[2,0x0ae59f,mint]]){
    const x=6.063+i*.496
    loft(x,2.024,3.264,[[-.102,0,B],[-.048,.109,B],[.079,.094,A],[.151,.058,rust],[.202,.061,brass]])
@@ -474,6 +479,7 @@ export function backstage(){
  }
  loop(7.522,1.698,3.356,.203,.263,.027,black,steel,-.16,pi+.16)
  wire([[7.663,1.683,3.259],[7.697,1.426,3.219],[7.445,1.448,3.209]],.019,black,steel)
+ depth=1
  for(let i=0;i<3;i++){
    const x=8.471+i*.642
    for(const s of pair)rod([x+.071*s,1.311,3.412],[x+.071*s,4.146,3.412],.028,brass,rust)
@@ -481,6 +487,7 @@ export function backstage(){
    wall(x,1.85,3.344,.384,.411,brass,gilt)
    ctx.sign(String(12+i),x-38,3.349,81.332,.356,.304,'#eaa45d',0,'#34162a')
  }
+ depth=.74
  for(const x of [6.422,7.374,9.084,11.445,13.673]){
    box(x,.436,3.421,.824,.718,.528,plum)
    for(const y of [.107,.69,.801])wall(x,y,3.151,.832,.051,rust,brass)

@@ -178,7 +178,7 @@ function lamp(f,z,w,sharp){
    const edge=([x,y,u])=>[x,y,z+t*u]
    const row=(h,c)=>[[[1.946,.695+h,-.39],[1.95,.995+h,0],[1.8,1.185+h,.53]].map(edge),c]
    const lip=(a,b)=>{for(let i=0;i<2;i++)face(a[0][i],a[0][i+1],b[0][i+1],b[0][i],a[1],b[1])}
-   lip(row(0,A),row(.048,'#d6ffff'));lip(row(.048,ink),row(.20,w.body))
+   lip(row(0,gold),row(.048,bronze));lip(row(.048,ink),row(.20,w.body))
    lip(row(.20,w.body),[[[1.46,1.18,-.32],[1.49,1.31,0],[1.25,1.36,.53]].map(edge),w.trim])
  }
 }
@@ -227,21 +227,37 @@ function scout(f,w,sharp,idx=0){
  }
  if(sharp){
    line([[1.77,.58,-.45],[1.815,.535,0],[1.77,.58,.45]],.028,w.glow)
-   // Bold upright luminous lavender-white V-crest and smoked single-seat canopy dome.
-   line([[1.36,1.55,-.47],[1.65,1.18,0],[1.36,1.55,.47]],.082,B)
-   line([[1.40,1.585,-.465],[1.69,1.19,0],[1.40,1.585,.465]],.038,'#f2ebff')
-   turn([-.28,1.22,0],[[0,.62,'#191a36',.52],[.26,.54,'#314275',.45],[.48,.34,'#7a96cc',.29],[.56,0,'#dbe8ff']],8)
- }else{
-   // Deep jaw behind seven separate bumper sections. Rise towards both ivory tusks.
-   hull([[.368,1.548,.18,.333,ink],[.545,1.569,.235,.605,gun],[.756,1.54,.218,.569,ink]])
-   line([[1.81,.52,-.44],[1.845,.44,0],[1.81,.52,.44]],.026,bronze,4)
-   for(let i=-3;i<=3;i++){
-     const y=.439+.022*i*i,x=1.858-.008*i*i
-     hull([[y-.064,x,.052,.07,bronze,.138*i],[y+.046,x,.072,.078,A,.138*i],[y+.074,x,.052,.062,'#fff6c8',.138*i]],.16)
-   }
+   // Scout #11 leaves the single black seat open behind a sculpted central bridge.
    for(const t of sides){
-     // Bold faceted ivory smile corner caps.
-     hull([[.565,1.822,.058,.064,'#c9ab88',t*.498],[.672,1.835,.068,.076,'#fff3db',t*.505],[.745,1.825,.046,.056,'#ffffff',t*.505]],.22)
+     const m=(x,y,z)=>[x,y,t*z]
+     face(m(1.841,.628,0),m(1.899,.661,.158),m(1.962,1.067,.292),m(1.932,1.142,0),gun,'#44506b')
+     face(m(1.932,1.142,0),m(1.962,1.067,.292),m(1.45,1.375,.61),m(1.509,1.403,0),ink,B)
+     line([m(1.932,1.142,0),m(1.962,1.067,.292),m(1.45,1.375,.61)],.014,gold,4)
+   }
+ }else{
+   // Scout #10 has a recessed bug mouth and one continuous chin under both lamps.
+   hull([[.409,1.553,.16,.3,ink],[.525,1.598,.214,.55,gun],[.831,1.58,.213,.56,ink]])
+   for(const t of sides){
+     const m=(x,y,z)=>[x,y,t*z]
+     const rows=[
+       [m(1.924,.508,0),m(1.916,.508,.206),m(1.878,.408,.344),m(1.822,.444,.69)],
+       [m(1.942,.586,0),m(1.938,.586,.208),m(1.907,.464,.35),m(1.864,.498,.71)],
+       [m(1.88,.644,0),m(1.88,.644,.168),m(1.816,.52,.35),m(1.823,.547,.7)]
+     ]
+     for(let i=0;i<2;i++)for(let j=0;j<3;j++)face(rows[i][j],rows[i][j+1],rows[i+1][j+1],rows[i+1][j],i?steel:ink,i?pewter:gun)
+     line(rows[1],.014,pewter,4)
+     face(m(1.83,.61,0),m(1.83,.61,.161),m(1.923,.936,.244),m(1.923,.936,0),gun,ink)
+     for(const y of [.695,.753,.811])line([m(1.9,y,0),m(1.901,y,.166)],.009,gun,3)
+     // Broad split hood flows into the graphite bezels above the amber projectors.
+     const brow=[m(1.947,.945,0),m(1.948,.956,.247),m(1.861,1.136,.605),m(1.692,1.201,.908)]
+     const ridge=[m(1.82,1.06,0),m(1.816,1.076,.255),m(1.716,1.25,.592),m(1.512,1.309,.842)]
+     const hood=[m(1.286,1.34,0),m(1.245,1.353,.291),m(1.135,1.373,.581),m(.78,1.351,.807)]
+     for(let j=0;j<3;j++){
+       face(brow[j],brow[j+1],ridge[j+1],ridge[j],gun,j===1?pewter:B)
+       face(ridge[j],ridge[j+1],hood[j+1],hood[j],j===1?pewter:B,hero?'#9398a1':B)
+     }
+     line(brow,.021,ink,4)
+     line(ridge,.009,pewter,3)
    }
    // Recessed gold-lipped hood scoop with dark louvered air intake.
    hull([[1.241,.961,.38,.288,B],[1.368,.961,.398,.282,gold],[1.426,.919,.322,.222,hero?'#9bc6e6':B]])

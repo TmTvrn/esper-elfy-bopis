@@ -109,6 +109,17 @@ Review these options during blockout and again before approval. Pick the cheapes
 - [ ] **Suggest motion.** Test scrolling UVs, animated masks and modest vertex movement for water, goo and signage. Check seams, distant shimmer and a readable motion-off version.
 - [ ] **Measure the trade.** Repeat the same camera walk on the same hardware at the same resolution. Compare frame time, draw calls, triangles, texture memory and transfer size before and after. Test instancing, distance-based detail and conservative visibility culling where the measurements point to a bottleneck. Check for disappearing silhouettes, missed reflections and sudden detail changes.
 
+### Light shafts as a recurring scenic device
+
+Use inexpensive transparent geometry wherever the light has something to catch. Start with spray between Sluice pipes, dust between the suspended ribs, steam beneath the burger, a fan of footlights on the Grin veil, a slit in the Understone roof and sun between orchard leaves. Carry the idea into skylights, train tunnels, arches and loading bays. Leave some dark gaps. A shaft should point to a form or explain where the light enters.
+
+- Draw a soft taper with vertex alpha, brightest near the opening and fading toward the edges and the ground. Two crossed strips hold up from a side aisle. Use a single strip for a shallow slit. Batch neighboring shafts with one shared material.
+- Depth-test against the room. Keep depth writes off. End the effect at the real obstruction. Walk through it and look back for sharp intersections or a visible cross. Keep the brightest core out of eyes, exit signs, price boards and cart turns. Match nearby highlights and pools to the source.
+- Reuse the room's show or daylight control for the effect when switches arrive. A sleeping projector casts no beam. Test a still version first. Add a slow scrolling breakup mask only where mist or dust needs it.
+- Compare with shafts hidden at the same resolution. Count transparent screen coverage and check GPU time on the target device. A few broad overlapping sheets can cost more than hundreds of small opaque triangles. Trim the volume, reduce overlaps or drop the distant effect before adding more layers.
+
+The [shared shaft mesh](spring-arcade/light-shafts.mjs) supplements existing bespoke stage and cave effects. It contributes no illumination to solid objects. Keep the [night light selection](spring-arcade/nearby-lights.mjs) and the scenic geometry independently testable.
+
 ## Lighting as gameplay across a shift
 
 **Design direction for the employee simulation.** The same store should tell an employee what time it is, which departments are open and where work is happening. Model the light switches and the shift schedule separately from the sky. The viewer's day and night presets are the starting point. The following shift behavior and events are planned.

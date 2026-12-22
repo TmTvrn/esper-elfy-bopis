@@ -1,3 +1,4 @@
+import {lightShafts} from './light-shafts.mjs'
 // Night version, guide §12. Six layers per area: base, path, feature, windows, accent, landmark.
 // Groups are named night<level> so floor cutaways keep them, and nightSite for the outside.
 // Lights stay hidden by day; viewer.mjs turns every night* group on with the Night button.
@@ -37,6 +38,7 @@ function window_(g,x,y,z,w,h,ry,dim){
 }
 
 export function nightRig(){
+ lightShafts()
  const grp=k=>ctx.group('night'+k)
  // ---- Outside ------------------------------------------------------------------------
  let g=grp('Site')
@@ -89,18 +91,26 @@ export function nightRig(){
     const w=new T.PointLight('#e4f2ff',r*r*.22,r*1.6,2);w.position.copy(V(x,y,z));g.add(w)
  }
 
+ // Side light on the raised skull, the climb-in buggy and the rider.
+ rake(g,[-10.2,2.78,61.3],[-7.4,4.43,63.9],23,"#ffca88",.55,7)
+ rake(g,[33.54,4.85,76.1],[35.15,1.1,78.3],42,"#95dfff",.54,8)
+ rake(g,[19.1,4.65,75.7],[17.3,1.27,74],20,"#ffcda9",.45,7)
+
  // ---- Grin theatre ------------------------------------------------------------------------
  g=grp('G')
  // Path: dim aisle pools, so the house reads as seats in the dark.
  for(let z=61;z<=72;z+=3.6)path(g,-21.9,1.5,z,1.1)
  // Feature for the show: a low front-of-house light from the footlight line onto
  // Mab's cheek and feet (colour review note), and a raking side light on Devoura's folds.
- rake(g,[-27.2,2.3,71.5],[-28.4,4.9,75.8],26,'#ffc8a8',.2,10)
+ rake(g,[-27.2,5.96,71.5],[-28.55,4.96,75.8],47,'#ffd2ae',.33,10)
  rake(g,[-29.6,1.9,72.6],[-28.6,2.6,75.9],14,'#ffc8a8',.22,7)
  rake(g,[-38.5,1.9,73.5],[-33.5,3.4,75.6],24,'#ff9a6a',.34,9)
 
  // ---- Loop and Attic --------------------------------------------------------------------
  g=grp('1')
+ rake(g,[-15.78,10.24,7.14],[-17.8,7.08,7.8],25,'#ffc994',.63,6)
+ rake(g,[-15.34,10,9.1],[-16.97,8.8,10.92],12,'#ffde98',.55,5)
+ rake(g,[9,10.72,51.3],[10,8.42,54],23,'#9fffd6',.61,7)
  for(const [l,x,z] of D.clearings)if(l==='1')path(g,x,6,z,2.4,8)
  // Windows: the canteen and dining edge glow toward the spring from across the void.
  for(let x=-12;x<=18;x+=6)path(g,x,6,4.2,1.6)

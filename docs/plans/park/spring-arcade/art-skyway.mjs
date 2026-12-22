@@ -707,8 +707,12 @@ function launchDeck(p){
   }
   // Soft cyan louver-light bounce pools on the front of the launch mat + subtle pale pit-box corner ticks ahead of mat
   for(const lx of [27.275,28.425]){
-   oval(lx,yM+.003,43.92,.28,.09,'#185a7c',8)
-   oval(lx,yM+.0035,43.94,.18,.055,'#269ec2',8)
+   // Fade each reflection into the rubber at the edge of the vent throw.
+   for(let k=0;k<10;k++){
+    const u=(k-5)*.063,l=1-Math.abs((k-4.5)/5)
+    face([[lx+u,.0878,43.77],[lx+u+.063,.0878,43.77],[lx+u+.063,.0878,44.01],[lx+u,.0878,44.01]],
+         '#1a152a','#1a152a',p.tint('#26adcc',l),p.tint('#26adcc',l))
+   }
   }
   for(const [tx,tz,tw,td] of [[26.62,43.58,.24,.032],[28.84,43.58,.24,.032],[29.34,43.82,.032,.26]]){
    face([[tx,yM,tz],[tx+tw,yM,tz],[tx+tw,yM,tz+td],[tx,yM,tz+td]],'#d9f858')
@@ -732,22 +736,33 @@ function launchDeck(p){
   plate(x,h-.064,44.674,1.135,.209,1.55,'#65285f',.048,.02)
   plate(x,y-.048,44.688,1.154,.094,1.6,'#ff6814',.029,.014)
   box(x,y+.002,44.735,1.053,.006,1.523,'#35203e')
-  // Glowing neon-cyan recessed front louvers with dark louver slats
-  const w=s<0?.121:.262,v=.205+w/2
-  plate(x,v,44.018,.554,w,.061,'#160d26')
-  for(let i=0;i<(s<0?2:4);i++){
-   const Y=.229+i*(s<0?.053:.059)
-   rod([x-.205,Y,43.972],[x+.205,Y,43.972],.014,'#18f0ff',.014,'#a8ffff',6,true,0)
-   box(x,Y+.018,43.969,.448,.012,.022,'#452b48')
+  // Finned radiator cassette between the boots, tucked below the enamel nameplate.
+  const lo=s<0,base=lo?.193:.197,step=lo?.046:.067,count=lo?3:4
+  const v=base+step*(count-1)/2,w=step*count
+  plate(x,v,43.983,.677,w+.064,.156,'#512749',.038,.016)
+  plate(x,v,43.901,.599,w+.038,.032,'#9d6671',.034,.011)
+  plate(x,v,43.882,.575,w+.018,.024,'#100e25',.032,.008)
+  for(let i=0;i<count;i++){
+   const Y=base+i*step
+   rod([x-.211,Y,43.866],[x+.211,Y,43.866],.014,'#00bacd',.014,'#99ffff',6,true,0)
+   face([[x-.234,Y+.015,43.856],[x+.234,Y+.015,43.856],[x+.212,Y+.026,43.871],[x-.212,Y+.026,43.871]],
+        '#4ec7e8','#6fd6ff','#383853','#26243a')
+  }
+  for(const side of [-1,1]){
+   const col=x+side*.454
+   // Sloping kick braces and a continuous bronze return into the shoulder.
+   rod([col,.194,43.963],[col-side*.048,h-.08,43.952],.051,'#311631',.066,'#ab5575',6)
+   rod([col+side*.047,.204,43.925],[col+side*.009,h-.083,43.906],.012,'#e84b27',.013,'#ffbe4c',5)
+   plate(col,h-.128,43.91,.191,.186,.123,'#ac3d32',.033,.015)
   }
   // Sculpted glowing round fascia tail-light housing with blazing core
   const X=x+s*.47
-  front(X,h-.134,43.894,.097,C.ink,.4)
-  front(X,h-.134,43.882,.088,C.silver,.25)
-  front(X,h-.134,43.871,.078,'#ff5814',0)
-  front(X,h-.134,43.851,.056,'#ff1a1a',0)
-  front(X,h-.134,43.829,.034,'#fff058',0)
-  check(X,h-.048,43.894,.04)
+  front(X,h-.134,43.85,.097,C.ink,.4)
+  front(X,h-.134,43.837,.088,C.silver,.25)
+  front(X,h-.134,43.822,.078,'#ff5814',0)
+  front(X,h-.134,43.806,.056,'#ff1a1a',0)
+  front(X,h-.134,43.79,.034,'#fff058',0)
+  check(X,h-.037,43.844,.044)
   // Crisp illuminated LOW LANE / HIGH LANE front enamel plates (marks preserved unobstructed)
   const lx=x-s*.068
   plate(lx,y-.157,43.876,.867,.212,.052,'#27142f',.021,.007)
@@ -766,12 +781,19 @@ function launchDeck(p){
   }
   // Big tactile aqua / rose jewel launch buttons with luminous base halo and white launch arrow
   const Xb=x+.417,z=44.035,button=s<0?'#00f0ff':'#ff2d96',halo=s<0?'#9efffe':'#ff9cd4'
+  // Faceted raised palm rest with concentric polished bezel and scalloped grip.
+  oval(Xb,y+.007,z,.15,.14,'#10091f',14)
+  rod([Xb,y+.01,z],[Xb,y+.046,z],.145,'#351530',.131,C.silver,14)
+  for(let j=0;j<7;j++){
+   const a=PI*(j+.2)/7
+   rod([Xb+.13*cos(a),y+.043,z+.13*sin(a)],[Xb+.149*cos(a),y+.015,z+.149*sin(a)],.009,halo,.012,button,5)
+  }
   rod([Xb,y,z],[Xb,y+.042,z],.138,C.ink,.124,'#584257',12)
   rod([Xb,y+.038,z],[Xb,y+.048,z],.124,halo,.118,button,12,false,0)
-  rod([Xb,y+.042,z],[Xb,y+.088,z],.108,button,.094,halo,12,true,0)
-  const arrow=(u,v)=>[Xb+u,y+.091,z+v]
+  rod([Xb,y+.042,z],[Xb,y+.10,z],.112,button,.091,button,12,true,0)
+  const arrow=(u,v)=>[Xb+u,y+.103,z+v]
   face([arrow(-.066,.006),arrow(0,.074),arrow(.066,.006)],C.white)
-  box(Xb,y+.091,z-.02,.048,.005,.069,C.white,0,0,0,true)
+  box(Xb,y+.103,z-.02,.048,.005,.069,C.white,0,0,0,true)
   // Covered spring-loaded starter slider channel + orange-gold T-bar handle
   const xp=x-.462
   box(xp,y+.034,44.243,.106,.062,.636,C.ink)
@@ -786,7 +808,11 @@ function launchDeck(p){
  rod([x,.85,z],[x,.91,z],.068,C.ink,.058,C.steel,8)
  for(const s of [-1,1]){
   rod([x,1.303,z],[x+s*.245,1.517,z],.025,C.steel,.022,C.white)
-  rod([x+s*.36,1.28,z],[x+s*.36,1.517,z],.018,C.inkL,.016,C.silver)
+  // Forked mast stays inside the gap between chutes. Both arms terminate in the clock case.
+  rod([x,1.117,z],[x+s*.387,1.513,z],.042,'#572445',.054,'#fd7427',8)
+  rod([x,1.117,z-.042],[x+s*.387,1.513,z-.042],.012,'#ff6e3d',.014,C.cream,6)
+  plate(x+s*.49,1.712,z+.034,.19,.362,.202,'#692338',.034,.013)
+  for(let j=0;j<5;j++)plate(x+s*.551,1.587+j*.061,z,.096,.039,.174,'#bc8690',.011,.007)
  }
  plate(x,1.714,z,1.084,.462,.146,'#ff8113',.052,.019)
  for(const s of [-1,1]){
@@ -808,14 +834,15 @@ function launchDeck(p){
  }
  // Compact 4-LED race-status light pod on east shoulder of LAP 13 (cleanly above high-lane start tree)
  {
-  const px=28.56,py=1.70,pz=44.45
+  const px=28.65,py=1.718,pz=44.45
   rod([28.41,py,pz],[px-.11,py,pz],.018,C.silver,.018,C.steel)
-  box(px,py,pz,.24,.092,.094,C.ink)
-  box(px,py+.05,pz,.25,.018,.104,C.orangeH,0,0,0,true)
+  plate(px,py,pz,.39,.154,.134,C.ink,.025,.012)
+  box(px,py+.08,pz,.39,.018,.144,C.orangeH,0,0,0,true)
   for(const [k,col] of ['#ff2b2b','#ffb81c','#5cff2b','#22f0ff'].entries()){
-   const lx=px+(k-1.5)*.052
-   front(lx,py,pz-.048,.019,col,0)
-   front(lx,py,pz+.048,.019,col,0)
+   const lx=px+(k-1.5)*.088
+   front(lx,py,pz-.068,.039,C.steel)
+   front(lx,py,pz-.086,.032,col,0)
+   front(lx,py,pz+.084,.032,col,0)
   }
  }
 }
@@ -1094,8 +1121,8 @@ export default function build(){
  const mountXZ=(x,z,lo,hi,fn,s=1,lift=.05)=>mount(nearest(x,z,lo,hi),fn,s,lift)
  mount(at('loop',.5),puff,1.08,.038)                       // Turbo Puff upside down at the loop apex
  // on the table: Dirt Angel takes a half-length lead over Pitlane Puff
- puff(place(v3(27.3,.66,44.568),v3(0,0,1),UP,1.1),paint)
- angel(place(v3(28.45,.91,44.692),v3(0,0,1),UP,1.1),paint)
+ puff(place(v3(27.3,.647,44.568),v3(0,0,1),UP,1.24),paint)
+ angel(place(v3(28.45,.898,44.692),v3(0,0,1),UP,1.19),paint)
  mount(at('climb',.45),angel,1.15,.04)                        // Dirt Angel on the climb
  mountXZ(32.4,51.4,S.gantry[0],S.gantry[1],scooter,1.2,.04)   // Zoomkin on the gantry crown
  mountXZ(33.0,51.4,S.gantry[0],S.gantry[1],jet,1.15,.0)       // Cloud Racers jet over the entrance
