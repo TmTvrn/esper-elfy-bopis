@@ -17,7 +17,6 @@ import {visibleInstances} from './visible-instances.mjs'
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
 import {nightRig} from './lights.mjs'
-import {nearbyLights} from './nearby-lights.mjs'
 import {boh} from './boh.mjs'
 import {backstage} from './backstage.mjs'
 import {castReady} from './park-cast.mjs'
@@ -36,6 +35,8 @@ import {run as advance} from './park/clock.mjs'
 import {wireLight,fillField,sunShadow,mood} from './park/light.mjs'
 import {makeLens} from './park/lens.mjs'
 import {tuner} from './park/tune.mjs'
+import {finishWater} from './park/water.mjs'
+import {HOURS,isNight,dayAt,setSky,paintSky,skyTime,hang} from './park/sky.mjs'
 import {buildPower,setPower,tickPower,powerAt,regionAt,powerKeys,power} from './park/power.mjs'
 import {night as streetNight} from './park/surfaces.mjs'
 import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound.mjs'
@@ -45,14 +46,14 @@ import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
 const D=ctx.D, $=id=>document.getElementById(id)
 const canvas=$('view'), renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
 const world=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.045,750)
-const sun=new T.DirectionalLight('#ffe6bc',1.78), sky=new T.HemisphereLight('#f3f7ff','#d09599',1.93)
-sun.position.set(-45,75,29);world.add(sun,sky)
+const sun=new T.DirectionalLight(), sky=new T.HemisphereLight()
+world.add(sun,sky)
 kit(world)
 // Regions: where each finished room and cluster was modelled, and where the plan puts it now.
 setRegions(ctx.P.moves)
 const build=steps=>{for(const [name,step] of Object.entries(steps)){ctx.src=name;step()}ctx.src=''}
 build({site,structure,spring,arrival,skyCoach,treeStation})
-const skyPaint=horizon()
+paintSky(horizon())
 for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,0,18],sluice]]){
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
@@ -62,6 +63,7 @@ build({fit,boh,backstage,sniffle,crewFeast,shiftBriefing,stockControl,canopyDini
 // New work drawn straight in the present plan. The streets come last: they close the kit's instancing.
 if(ctx.P.streets){ctx.plan=true;build({landFront,landNorth,landLoop,landAttic,landCrew,landOut});ctx.plan=false;build({streets})}
 ctx.finish()
+finishWater()
 const views={
  'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
  'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
@@ -277,23 +279,19 @@ const filled=fillField(world),castSun=sunShadow(renderer,sun,world),lens=makeLen
 const tune=tuner({lens,resize:()=>resize()})
 buildPower(ctx.P)
 let visible=visibleInstances(ctx.instances,world)
-const limitLights=nearbyLights(ctx.groups)
-const render=()=>renderer.render(world,cam)
-const paint=()=>night?limitLights(cam,render):render()
+const paint=()=>renderer.render(world,cam)
 const draw=()=>{tune.frame(performance.now());cam.updateMatrixWorld();visible(cam,()=>lens.draw(paint,cam),canvas.height);dirty=false}
-// Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
-// for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
+// The hour of the day (park/sky.mjs) sets the sky, the sun or moon, the base light and the strength of the lamps.
+// Night is a different mood, not a dimmer (guide §12): a low moon for the base layer, warm pools and raking light from
+// lights.mjs, and the spring as landmark.
+let hour=HOURS.day,day=dayAt(hour)
 function lighting(){
+ if(night!==isNight(hour))hour=night?HOURS.night:HOURS.day
+ day=dayAt(hour);setSky(day,{sun,sky,world})
  trimLighting(night)
  surfaceLighting(night)
- streetNight(night)
- skyPaint.color.set(night?'#233450':'#ffffff')
- world.background=new T.Color(night?'#0a1424':'#aacfe3')
- world.fog=new T.Fog(night?'#0c1828':'#aed7e8',night?60:142,night?260:354)
- sky.intensity=night?.36:1.93;sun.intensity=night?.42:1.78
- sky.color.set(night?'#5470ae':'#f3f7ff');sky.groundColor.set(night?'#1c1530':'#d09599')
- sun.color.set(night?'#9fe6d2':'#ffe6bc')
- if(night)sun.position.set(-90,24,70);else sun.position.set(-45,75,29)
+ streetNight(day.n)
+ castSun(false)
  $('shafts').setAttribute('aria-pressed',String(shafts))
  canvas.style.filter=gray?'grayscale(1)':''
  for(const [k,b] of Object.entries({night,gray,shafts,eye:cart}))$(k).classList.toggle('active',b)
@@ -303,7 +301,7 @@ function lighting(){
 // Group visibility for the current view, doors, figures and time of day.
 function show(){
  const l=deck
- mood({night,cut,plain,sun,sky,lens})
+ mood({day,cut,plain,sun,lens})
  for(let [k,g] of Object.entries(ctx.groups)){
    g.visible=!cut?true:k==='spring'?l==='0'||l==='1'||l==='2':k.endsWith(l)&&!k.startsWith('lid')
    if(k==='doorsG')g.visible=g.visible&&!openDoors
@@ -393,7 +391,7 @@ $('gray').onclick=()=>{gray=!gray;lighting()}
 $('night').onclick=()=>{night=!night;lighting()}
 $('plain').onclick=()=>{plain=!plain;$('plain').classList.toggle('active',plain);show();dirty=true}
 $('shafts').onclick=()=>{shafts=!shafts;lighting()}
-$('reset').onclick=()=>{shafts=true;night=gray=plain=cart=hidePeople=openDoors=false;$('plain').classList.remove('active');$('doors').classList.remove('active');$('people').classList.remove('active');lighting();choose(selected)}
+$('reset').onclick=()=>{hour=HOURS.day;shafts=true;night=gray=plain=cart=hidePeople=openDoors=false;$('plain').classList.remove('active');$('doors').classList.remove('active');$('people').classList.remove('active');lighting();choose(selected)}
 canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
 canvas.onpointermove=e=>{
  if(canvas.hasPointerCapture(e.pointerId)){
@@ -427,7 +425,7 @@ let prev=performance.now()
 let motion=!location.search.includes('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0
 $('motion').classList.toggle('active',motion)
 $('motion').onclick=()=>{motion=!motion;$('motion').classList.toggle('active',motion)}
-const stepClock=t=>{const dt=Math.max(0,t-clock);clock=t;advance(clock,dt,{cam,deck,night,cut})}
+const stepClock=t=>{const dt=Math.max(0,t-clock);clock=t;skyTime(t);advance(clock,dt,{cam,deck,night,cut})}
 function tick(t){
  listen(t)
  if(tickPower(Math.min(.1,(t-prev)/1000)))dirty=true
@@ -450,7 +448,7 @@ resize();lighting();choose(location.hash.slice(1))
 // Materials are prepared in the background first, so the page never freezes: day before the first frame, night soon after.
 const opened=(still?Promise.resolve():lens.warm(world,cam).catch(()=>{})).then(()=>{
  draw();prev=performance.now();requestAnimationFrame(tick)
- if(!still)setTimeout(()=>{const was=night;night=!was;lighting();if(night)limitLights(cam,()=>{lens.warm(world,cam).catch(()=>{})});else lens.warm(world,cam).catch(()=>{});night=was;lighting()},2500)
+ if(!still)setTimeout(()=>{const was=hour;setHour(was===HOURS.night?HOURS.day:HOURS.night);lens.warm(world,cam).catch(()=>{});setHour(was)},2500)
 })
 // Pupil-centre checks include rails, sign planes, show pieces and opaque walls.
 // The renderer masks circular apertures in a shader, so mirror that rule for CPU rays.
@@ -524,5 +522,13 @@ function grinTest(solid){
 }
 // Texture callbacks call study.draw() in bursts while the offline art decodes.
 // Queue one frame in tick. Proofs use settings(), which still draws synchronously.
-const work=workShift({canvas,renderer,world,cam,ctx,draw,deck:l=>{deck=l},back:()=>choose(selected)})
-window.study={work,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+const work=workShift({canvas,renderer,world,cam,ctx,draw,deck:l=>{deck=l},back:()=>choose(selected),moving:()=>motion,
+ whole(){if(cut){cut=false;show()}},                                         // put the roofs back before walking under them
+ stay(l,at,y,t){deck=l;cut=false;yaw=y;tilt=t;cam.near=.045;cam.position.copy(at);cam.updateProjectionMatrix();show();aim()}}) // the camera stays where the walk ended
+/** The time of day, 0 to 24 or a name from HOURS. Cheap enough to call every second while a shift runs. */
+function setHour(h){
+ h=typeof h==='string'?HOURS[h]:h;const turn=isNight(h)!==night;hour=h;night=isNight(h)
+ if(turn)return lighting()
+ day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
+}
+window.study={work,hour:h=>h==null?hour:(setHour(h),hour),lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}

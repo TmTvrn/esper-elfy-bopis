@@ -134,7 +134,7 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
      const [run,f]=hit,q=boxes.get(run.id),[x,z,w,d]=q.b,rot=q.along?q.along==='z':Math.abs(w-run.length)>.001,turn=rooms[q.room]?.turn||0
      const u=turn===2&&!rot||turn===3&&rot||turn===1&&!rot?run.length-f.x:f.x // the run's own west end, wherever it points now
      a=front(q.l,rot?x+w/2:x+u,rot?z+u:z+d/2,w,d,rot,q.face)
-     if(a)Object.assign(a,{l:q.l,y:f.y+f.h/2,w:f.w,h:f.h})
+     if(a)Object.assign(a,{l:q.l,y:f.y+f.h/2,w:f.w,h:f.h,face:{n:f.n,cols:f.cols||1,rows:f.rows||1,w:f.w,h:f.h,y:f.y,d:f.d??.04,depth:rot?w:d}})
    }else{
      const s=(D.addresses||spots.addresses).find(s=>s.fixture===p.fixture)
      if(!s)continue

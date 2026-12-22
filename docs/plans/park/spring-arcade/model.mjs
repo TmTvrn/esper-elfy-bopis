@@ -1,6 +1,7 @@
 // Coordinates throughout are x, height, north. Only this layer mirrors z into WebGL.
 import * as T from 'three'
 import {moveObjects,moveRows} from './park/relocate.mjs'
+import {hub} from './park/hub.mjs'
 // D is the plan the rooms were modelled in and never changes. P is the plan the park is built to now. Room modules draw at D
 // coordinates and park/relocate.mjs carries them to P; anything drawn while ctx.plan is true is already in P coordinates.
 import D from './authored.json'
@@ -187,7 +188,7 @@ export function site(){
  }
  put('post',21,-.22,-46,22,.5,11,'#35afb9')
  const water=[[0,.12,28],[-3,.12,19],[-3,.12,12],[-3,.12,1]]
- tube(water,.28,'#53efe0',true,true)
+ if(!P.streets)tube(water,.28,'#53efe0',true,true)      // the new stream lies flush in the floor
  for(let n=0;n<2;n++){
     const [x,z,r]=n?[116,-42,14]:[34,-68,17.5]
     put('band',x,n?17:10,z,r,r,r,C[n?3:1],n?.2:1.25,.22)
@@ -336,8 +337,8 @@ export function structure(){
  sign('Grin Theatre',-30,5.4,59.79,3.86,.84)
  ctx.own=null
  group('roof')
- // Leave a seven by ten metre orchard skylight directly in the roof.
- for(const b of [[-40,0,66,55.2],[33,0,7,55.2],[26,0,7,37],[26,47,7,8.2]])pad(b,19.67,.34,C[1])
+ // The roof stands open over every skylight in the plan.
+ for(const b of P.streets?cutRects([[-40,0,80,55.2]],P.skylights||[[26,37,7,10]]):[[-40,0,66,55.2],[33,0,7,55.2],[26,0,7,37],[26,47,7,8.2]])pad(b,19.67,.34,C[1])
  for(let i=0;i<4;i++)box(26+i*7/3,19.94,42,.13,.31,10,C[6])
  for(let z of [37,47])box(29.5,19.94,z,7.1,.31,.13,C[1])
  box(-55,11.84,28,30,.32,56,C[2])
@@ -961,7 +962,7 @@ function skyline(){
  put('post',0,R+6.7,28,2,1.6,2,C[3]);put('spire',0,R+8.3,28,2.4,1.7,2.4,C[1])
  for(let i=0;i<6;i++){const a=tau*i/6,lit=i==5;put('seed',3*cos(a),R+6.3,28+3*sin(a),.9,.8,.9,lit?C[6]:C[7],0,0,0,lit)}
  // Orchard side: pointed gables of different heights, finials at every ridge end.
- for(const [x0,x1,z0,z1,h,along] of [[14,26,14,24,3.4,0],[14,26,25,36,4.6,0],[14,25,38,54,2.8,0],[33.5,40,17,36,3.9,1],[33.5,40,47.5,55,2.6,1],[-14,14,44,54,2.2,0]]){
+ for(const [x0,x1,z0,z1,h,along] of [[14,26,14,24,3.4,0],[14,26,25,36,4.6,0],[14,25,38,54,2.8,0],[36.3,40,17,36,2.4,1],[33.5,40,47.5,55,2.6,1],[-14,14,44,54,2.2,0]]){
     const cx=(x0+x1)/2,cz=(z0+z1)/2
     if(along)put('tri',cx,R,cz,x1-x0,h,z1-z0,'#7d5b86')
     else put('tri',cx,R,cz,z1-z0,h,x1-x0,'#7d5b86',0,Math.PI/2)
@@ -999,6 +1000,7 @@ function skyline(){
  for(const [x0,x1] of [[-58,-52],[-54,-50]])for(let y=6.1,j=0;y<11.4;j++){const th=[1.6,.8,1.3,.9][j%4];box((x0+x1)/2+j*.3,y+th/2,-1,x1-x0-j*.5,th,1.8-j*.15,STRATA[j%7]);y+=th}
 }
 export function spring(){
+ if(P.streets)return hub()
  const {put,group,beam,box,tube}=ctx
  group('spring')
  const p=(a,r,y)=>[r*cos(a),y,28+r*sin(a)]

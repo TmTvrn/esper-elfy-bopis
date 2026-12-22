@@ -9,6 +9,8 @@ import {Shift} from './sim/shift.mjs'
 import {Bot} from './sim/bot.mjs'
 import {burnScene} from './solids.mjs'
 import {Stage} from './stage.mjs'
+import {Stroll,grounds} from './sim/stroll.mjs'
+import {Vector3} from 'three'
 import {Hud} from './hud.mjs'
 import {FixedLoop} from '../../../../../game/src/core/loop.js'
 import {EventBus} from '../../../../../game/src/core/events.js'
@@ -26,7 +28,7 @@ const EYE=1.62,FOV=68
 const CUE={scan:'correct',good:'complete',bad:'wrong',warn:'empty',order:'arrival',car:'arrival'}
 export function workShift(view){
  const {canvas,renderer,world:scene,cam,ctx}=view,query=new URLSearchParams(location.search)
- let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,yaw=0,pitch=0,from=null,near=null,way=null
+ let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,roam=null,resting=false,out=null,cars=null,yaw=0,pitch=0,from=null,near=null,way=null
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches
  const button=document.createElement('button');button.id='work-start';button.textContent='Work a shift';button.onclick=()=>open()
  document.querySelector('header>div').append(button)
@@ -34,27 +36,37 @@ export function workShift(view){
  function setup(){ // once
    bus=new EventBus();look=new PointerLook(canvas,bus);look.preferTouch=touch;look.enabled=false
    controls=new Controls(new Keyboard(window,KEYS,bus),look);audio=createScanAudio()
-   hud=new Hud({action,choose:i=>shift?.act('choose',i),pin:id=>{shift.pin(id);hud.list.hidden=true},stick:(x,z)=>{controls.stick.x=x;controls.stick.z=z}},touch)
+   hud=new Hud({action,choose:i=>roam?roam.choose(i):shift?.act('choose',i),pin:id=>{if(!shift)return;shift.pin(id);hud.list.hidden=true},stick:(x,z)=>{controls.stick.x=x;controls.stick.z=z}},touch)
    bus.on('action',action)
    bus.on('look',({dx,dy})=>{yaw+=dx*PLAYER.lookSensitivity;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*PLAYER.lookSensitivity))})
-   bus.on('control:active',on=>{if(!on&&running&&!bot){running=false;hud.pause()}})
+   bus.on('control:active',on=>{if(!on&&running&&!bot&&!roam){running=false;hud.pause()}})
    loop=new FixedLoop().add({fixedUpdate,frame})
+   // The mouse was let go: a click or a step takes it again. A second Esc ends the walk, unless the map had the first.
+   const again=()=>{if(roam&&!touch&&!look.active){resting=false;look.capture()}}
+   canvas.addEventListener('pointerdown',again)
+   window.addEventListener('keydown',e=>{if(!roam||look.active||e.defaultPrevented)return;if(e.code==='Escape'){if(!resting)stroll(false)}else if(/^(Key[WASDE]|Arrow)/.test(e.code))again()})
    if(touch){let id=null,x=0,y=0;canvas.addEventListener('pointerdown',e=>{if(saved&&running){id=e.pointerId;x=e.clientX;y=e.clientY}});canvas.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;bus.emit('look',{dx:(e.clientX-x)*2,dy:(e.clientY-y)*2});x=e.clientX;y=e.clientY});for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,()=>id=null)}
  }
- function open(){
-   if(saved)return
+ function enter(){ // take the camera and the keys from the viewer
    if(!hud)setup()
+   view.whole?.()
    saved={fov:cam.fov,near:cam.near,far:cam.far,pos:cam.position.clone(),quat:cam.quaternion.clone(),vis:Object.entries(ctx.groups).map(([k,g])=>[g,g.visible]),ratio:renderer.getPixelRatio()}
    for(const k of ['onpointerdown','onpointermove','onwheel']){saved[k]=canvas[k];canvas[k]=null}
    for(const k of ['onkeydown','onkeyup','onhashchange']){saved['w'+k]=window[k];window[k]=null}
-   hud.show(true);hud.intro(!!world)
+ }
+ function open(){
+   if(roam)stroll(false)
+   if(saved)return
+   enter();hud.show(true);hud.intro(!!world)
    setTimeout(()=>{if(!saved)return;prepare();if(running)return;hud.intro(true)},world?0:60)
  }
+ const plan=()=>world??=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
+ function lens(){cam.near=.06;cam.fov=innerWidth<innerHeight?82:FOV;cam.updateProjectionMatrix()}
  function prepare(options={}){
-   world??=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
+   plan()
    stage?.dispose();shift=new Shift(world,{seed:+query.get('seed')||1+Math.floor(Math.random()*9999),...options})
    stage=new Stage(scene,cam,world,still);yaw=shift.me.yaw;pitch=0;from=null;way=null
-   cam.near=.06;cam.fov=innerWidth<innerHeight?82:FOV;cam.updateProjectionMatrix();loop.reset();place(1);frame(1,0,performance.now())
+   shift.elsewhere=touching;lens();loop.reset();place(1);frame(1,0,performance.now())
  }
  function begin(){
    if(!shift)return;if(shift.done)prepare()
@@ -64,18 +76,61 @@ export function workShift(view){
  function close(){
    for(const l of '012BG')share('hold')?.(null,null,l)
    running=false;bot=null;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0
-   stage?.dispose();stage=null;shift=null;hud.list.hidden=true;hud.screen('');hud.show(false)
+   stage?.dispose();stage=null;shift=null;hud.list.hidden=true;hud.screen('');hud.show(false);release();view.back();button.focus()
+ }
+ function release(){
    for(const [g,v] of saved.vis)g.visible=v
    for(const k of ['onpointerdown','onpointermove','onwheel'])canvas[k]=saved[k]
    for(const k of ['onkeydown','onkeyup','onhashchange'])window[k]=saved['w'+k]
    cam.near=saved.near;cam.far=saved.far;cam.fov=saved.fov;cam.updateProjectionMatrix();renderer.setPixelRatio(saved.ratio);saved=null
-   window.onresize?.();view.back();button.focus()
+   window.onresize?.()
+ }
+ // ---- walking without a shift
+ const touching=()=>{const t=window.study?.touch;return typeof t?.act==='function'&&t.act()!==false}
+ function stroll(on=true){
+   if(!on){
+     if(!roam)return api
+     const m=roam.me,y=yaw,p=pitch,l=m.l;for(const d of '012BG')share('hold')?.(null,null,d)
+     const at=cam.position.clone();roam=null;running=false;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0
+     hud.stroll(false);hud.show(false);release();view.stay?.(l,at,y,p);return api
+   }
+   if(shift)close()
+   if(roam)return api
+   const c=cam.position.clone(),d=cam.getWorldDirection(new Vector3());enter();plan();out??=grounds(layout,world,burnScene(scene,ctx))
+   roam=new Stroll(world,out,layout)
+   // Start where the camera is, if there is floor under it and room to stand.
+   const l=Object.keys(world.levels).sort((a,b)=>Math.abs(c.y-EYE-world.levels[a])-Math.abs(c.y-EYE-world.levels[b])).find((l,i)=>i<2&&Math.abs(c.y-EYE-world.levels[l])<1.4&&roam.world.nav[l].stand(c.x,-c.z,.9))
+   if(l!=null)roam.go(l,c.x,-c.z,Math.atan2(d.x,-d.z),.9)
+   yaw=roam.me.yaw;pitch=0;from=null;lens();hud.show(true);hud.stroll(true);hud.screen('')
+   look.enabled=true;running=true;audio.unlock();loop.reset();if(document.hasFocus()&&!touch)look.capture();if(!raf)raf=requestAnimationFrame(tick);return api
+ }
+ // The drawn coaches, if the trains are running. A coach counts as standing once it has not moved for a moment.
+ function coach(){
+   cars??=(l=>{scene.traverse(o=>{if(/^express \d+ car \d+$/.test(o.name))l.push({o,p:new Vector3(),was:new Vector3(1e6,0,0),still:0,ry:0})});return l})([])
+   return cars
+ }
+ function trains(dt){
+   for(const c of coach()){c.o.getWorldPosition(c.p);c.still=c.p.distanceTo(c.was)<.004?c.still+dt:0;c.was.copy(c.p)}
+ }
+ const ride=new Vector3()
+ function carry(){ // sitting in a coach: go where it goes, and turn with it
+   const a=roam.aboard,c=a.car,o=c.o,m=roam.me;o.updateWorldMatrix(true,false);ride.set(0,1.86,0).applyMatrix4(o.matrixWorld)
+   const e=o.matrixWorld.elements,h=Math.atan2(e[0],-e[2]);if(a.h!=null)yaw+=Math.atan2(Math.sin(h-a.h),Math.cos(h-a.h));a.h=h
+   Object.assign(m,{x:ride.x,z:-ride.z,y:ride.y-EYE,yaw});m.l=Object.keys(world.levels).filter(l=>'012'.includes(l)).sort((p,q)=>Math.abs(m.y-world.levels[p])-Math.abs(m.y-world.levels[q]))[0]
+   a.at=c.still>.6?Object.keys(layout.stops).find(k=>Math.hypot(layout.stops[k][0]-m.x,layout.stops[k][1]-m.z)<14&&Math.abs(layout.stops[k][2]-m.y)<3)||null:null
+ }
+ function use(){ // E on a walk
+   const k=roam.stop(),m=roam.me;let t=null
+   if(k&&!roam.aboard&&!roam.link()&&coach().length){const c=coach().filter(c=>c.still>.6&&Math.abs(c.p.y-m.y)<3).map(c=>[Math.hypot(c.p.x-m.x,-c.p.z-m.z),c]).sort((a,b)=>a[0]-b[0])[0];t=c&&c[0]<7?c[1]:'wait'}
+   if(t==='wait'&&!view.moving?.())t=null // the park is held still: ride in the blink of an eye
+   if(!roam.use(t))touching()
  }
  function action(a){
    if(a==='begin')return begin()
    if(a==='leave')return close()
    if(a==='restart'){prepare();return begin()}
    if(!running)return
+   if(roam)return a==='scan'?use():a==='level'?void(pitch=0):a==='mute'?(resting=!!window.study?.map,resting&&look.release(),window.study?.map?.()):a==='releaseMouse'?stroll(false):/^n\d$/.test(a)?roam.choose(+a[1]-1):void 0
    if(a==='scan')shift.act('use')
    else if(a==='cart')shift.act('cart')
    else if(a==='level')pitch=0
@@ -90,6 +145,13 @@ export function workShift(view){
  const WORKING={mop:'mop',wind:'wind',bin:'bin'};let doing=null
  function fixedUpdate(dt){
    if(!running)return
+   if(roam){
+     const m=roam.me,i=controls.intent();from={x:m.x,y:m.y,z:m.z,l:m.l};trains(dt)
+     yaw-=i.turn*1.9*dt;pitch=Math.max(-1.35,Math.min(1.35,pitch+i.tilt*1.4*dt));const was=m.l
+     roam.step(dt,{x:i.x,z:-i.z,run:i.run||Math.hypot(controls.stick.x,controls.stick.z)>.97,slow:i.precise,yaw,pitch})
+     if(roam.aboard)from=null;else if(m.l!==was&&!m.ramp||Math.abs(m.yaw-yaw)>1e-6)yaw=m.yaw
+     return
+   }
    const m=shift.me;from={x:m.x,y:m.y,z:m.z,l:m.l}
    if(bot){const i=bot.input(dt);shift.step(dt,i);yaw=m.yaw;pitch=m.pitch}
    else{
@@ -102,7 +164,9 @@ export function workShift(view){
  }
  const eye={x:0,y:0,z:0,yaw:0}
  function place(a){
-   const m=shift.me,f=from&&from.l===m.l&&Math.hypot(from.x-m.x,from.z-m.z)<1?from:m
+   const m=(shift||roam).me
+   if(roam?.aboard){carry();eye.x=m.x;eye.y=m.y;eye.z=m.z;eye.yaw=yaw;cam.position.copy(ride);cam.rotation.set(pitch,-yaw,0,'YXZ');return}
+   const f=from&&from.l===m.l&&Math.hypot(from.x-m.x,from.z-m.z)<1?from:m
    eye.x=f.x+(m.x-f.x)*a;eye.y=f.y+(m.y-f.y)*a;eye.z=f.z+(m.z-f.z)*a;eye.yaw=yaw
    cam.position.set(eye.x,eye.y+EYE,-eye.z);cam.rotation.set(pitch,-yaw,0,'YXZ')
  }
@@ -115,16 +179,24 @@ export function workShift(view){
  // Draw only the decks that can be seen from here. The round court joins Station, Loop and Attic; the grin hall joins Station.
  const deck=k=>/[012BG]$/.test(k)&&k!=='spring'?k.at(-1):null
  function cull(){
-   const m=shift.me,e=world.eye,court=Math.hypot(m.x-e.x,m.z-e.z)<e.r+15,G=world.nav.G?.grid,hall=G&&m.x>G.x0-14&&m.x<G.x0+G.w*.125+14&&m.z>G.z0-14
-   const up=shift.ride?.to||m.l
+   const m=(shift||roam).me,open=roam?.outside,e=world.eye,court=Math.hypot(m.x-e.x,m.z-e.z)<e.r+15,G=world.nav.G?.grid,hall=G&&m.x>G.x0-14&&m.x<G.x0+G.w*.125+14&&m.z>G.z0-14
+   const R=(shift||roam).ride,up=R&&!R.train&&R.to||m.l
    for(const [g,v] of saved.vis){
      const k=g.name||'',l=g.deck??=deck(Object.keys(ctx.groups).find(n=>ctx.groups[n]===g)||k)||'-';let on=true
-     if(l!=='-')on=l===m.l||l===up||(m.l==='B'||l==='B'?false:l==='G'||m.l==='G'?hall&&(l==='0'||l==='G')&&(m.l==='0'||m.l==='G'):court)
+     if(l!=='-')on=open?l!=='B':l===m.l||l===up||(m.l==='B'||l==='B'?false:l==='G'||m.l==='G'?hall&&(l==='0'||l==='G')&&(m.l==='0'||m.l==='G'):court)
      g.visible=v&&on
    }
  }
  let cost=0,slow=0
+ const spare=dt=>{if(running&&dt){slow+=((dt>.026?1:dt<.018?-.25:0)-slow)*.03;const r=renderer.getPixelRatio();if(slow>.5&&r>.7){renderer.setPixelRatio(Math.max(.7,r-.25));slow=0}}}
+ function wander(alpha,dt){
+   place(running?alpha:1);cull();view.deck?.(roam.me.l);share('hold')?.(roam.me.x,roam.me.z,roam.me.l)
+   const p=roam.link(),k=roam.stop(),free=touch||look.active
+   hud.wander(roam,{prompt:roam.aboard?(roam.aboard.at?'Get out':''):p?(p.kind==='lift'?'Lift':'Stairs'):k?'Board the train':'',map:!!window.study?.map,free})
+   const t=performance.now();view.draw();cost=performance.now()-t;spare(dt)
+ }
  function frame(alpha,dt,now){
+   if(roam)return wander(alpha,dt)
    if(!shift)return
    place(running?alpha:1);cull();view.deck?.(shift.me.l);share('hold')?.(shift.me.x,shift.me.z,shift.me.l)
    const g=shift.guide();near=reach(g)
@@ -132,11 +204,15 @@ export function workShift(view){
    hud.frame(shift,g,near);stage.frame(shift,g,eye,now)
    const t=performance.now();view.draw();cost=performance.now()-t
    // Hold the frame rate by drawing fewer pixels when a machine falls behind.
-   if(running&&dt){slow+=((dt>.026?1:dt<.018?-.25:0)-slow)*.03;const r=renderer.getPixelRatio();if(slow>.5&&r>.7){renderer.setPixelRatio(Math.max(.7,r-.25));slow=0}}
+   spare(dt)
  }
  function tick(now){raf=requestAnimationFrame(tick);if(running)loop.tick(now)}
  // For tests and the scripted run: play without drawing, then draw one frame.
  const api={get on(){return !!raf&&running},open,begin,close,audit:()=>audit(world),get shift(){return shift},get world(){return world},get cost(){return cost},
+   stroll,get strolling(){return !!roam},
+   player(){const m=roam?.me||saved&&shift?.me;return m?{l:m.l,x:m.x,y:m.y,z:m.z,yaw}:null},
+   /** Put the walker at a spot, or as near as there is room. Starts a walk if there is none. */
+   go(l,x,z,y){if(shift)return false;if(!roam)stroll(true);const ok=roam.go(l,x,z,y??yaw,6);yaw=roam.me.yaw;from=null;return ok},
    auto(options){if(!saved)open();prepare(options);bot=new Bot(shift);hud.screen('');running=true;return api},
    /** Advance until test(shift) or for `limit` seconds; returns true if the test passed. */
    run(test,limit=900){for(let i=0;i<limit*60&&!shift.done;i++){fixedUpdate(1/60);if(test?.(shift))return true}return !test},

@@ -14,7 +14,8 @@ export class Ledger{
  release(key,n){this.of(key).committed-=n}
  fromShelf(key,n){return this.#take(this.of(key),n,'held')}
  sell(key){return this.#take(this.of(key),1,'sold')}
- #take(r,n,to){n=Math.min(n,r.front+r.behind);const f=Math.min(n,r.front);r.front-=f;r.behind-=n-f;const up=Math.min(r.behind,r.shown-r.front);if(up>0){r.behind-=up;r.front+=up}r[to]+=n;return n}
+ #take(r,n,to){n=Math.min(n,r.front+r.behind);const f=Math.min(n,r.front);r.front-=f;r.behind-=n-f;const up=r.front?0:Math.min(r.behind,r.shown);if(up>0){ // the row behind comes forward when the front is bare
+  r.behind-=up;r.front+=up}r[to]+=n;return n}
  fromReserve(key,n){const r=this.of(key);n=Math.min(n,r.reserve);r.reserve-=n;r.held+=n;return n}
  toShelf(key,n){const r=this.of(key);r.held-=n;const f=Math.min(n,r.shown-r.front);r.front+=f;r.behind+=n-f}
  toReserve(key,n){const r=this.of(key);r.held-=n;r.reserve+=n}

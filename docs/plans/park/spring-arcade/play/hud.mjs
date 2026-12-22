@@ -58,6 +58,11 @@ body.working #view{cursor:none}body.working.paused #view{cursor:default}
 #shift.touch .stick i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fff8e8dd}
 #shift.touch .pad .cartb{position:absolute;right:18px;bottom:150px;min-width:88px;min-height:52px}#shift.touch .act kbd,#shift.touch .side kbd{display:none}
 #shift .act:empty{display:none}
+#shift .line{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:16px;align-items:center;white-space:nowrap;padding:8px 14px;border-radius:9px;background:#142039d9;font-size:14px}#shift .line[hidden]{display:none}
+#shift .line b{font:650 14px system-ui}#shift .line button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px 0}#shift .line button.go{color:#ffda85;font-weight:700}
+#shift.stroll>:not(.line,.pad,.ride,.dot){display:none!important}#shift.stroll .cartb{display:none}
+#shift.touch .line{bottom:22px;left:auto;right:18px;transform:none;flex-wrap:wrap;max-width:calc(100vw - 190px);white-space:normal}#shift.touch .line kbd{display:none}#shift.touch .line button{min-height:44px;padding:4px 8px}
+body.strolling #view{cursor:grab}
 @media(max-width:900px){#shift .toasts{top:auto;bottom:190px;width:min(440px,calc(100vw - 36px))}#shift .hand{width:236px}}
 @media(max-width:560px){#shift .hand{left:10px;top:10px;width:200px;padding:9px 10px;font-size:13px}#shift .hand .order:not(.now) ul{display:none}#shift .side{right:10px;top:10px;flex-direction:column}#shift .do{bottom:12px;padding:10px 12px}#shift .do h2{font-size:18px}#shift .opts.four{grid-template-columns:1fr 1fr}#shift .arrow{width:38px;height:38px}#shift .toasts{bottom:290px}#shift .panel>div{padding:18px}#shift .keys{grid-template-columns:auto 1fr}}
 @media(max-height:520px){#shift .do{bottom:8px;padding:8px 14px}#shift .do h2{font-size:18px}#shift.touch .stick,#shift.touch .pad .cartb{bottom:20px}#shift.touch .do{width:min(420px,calc(100vw - 330px))}}
@@ -80,6 +85,7 @@ export class Hud{
    add('list','list card','<div class="cap"></div><canvas></canvas><div class="opts"></div>');this.list.hidden=true
    add('pad','pad','<div class="stick"><i></i></div><button class="cartb" data-do="cart">Cart</button>')
    add('box','do card','<div class="row"><div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 20 21 12 16.5 4 21Z" fill="#141e36"/></svg></div><div class="main"><div class="cap"></div><h2></h2><p class="tip" hidden></p></div><button class="act" data-do="scan"></button></div><div class="codes" hidden></div><div class="opts"></div><div class="bar" hidden><div></div></div>')
+   add('line','line');this.line.hidden=true
    add('panel','panel');this.panel.hidden=true
    r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();if(b.dataset.do)on.action(b.dataset.do);if(b.dataset.pick!=null)on.choose(+b.dataset.pick);if(b.dataset.job)on.pin(b.dataset.job)})
    this.memo={};try{this.seen=JSON.parse(localStorage.getItem('park.shift.tips'))||{}}catch{this.seen={}}
@@ -99,6 +105,16 @@ export class Hud{
    const k=this.touch?[['Left stick','walk'],['Drag','look'],['Gold button','do the job'],['Cart','take or leave it']]
      :[['W A S D','walk'],['Mouse','look'],['E','do the job'],['1 – 4','choose'],['Shift','run'],['C','take or leave the cart'],['Tab','map and jobs'],['Esc','pause']]
    this.screen(`<span class="cap">Wonder Wheel crew</span><h1>Work a shift</h1><p>Guests order ahead and collect at the bays. Pick from the shelves, pack, stage, then walk each order out. Follow the line on the floor. It always leads to the next job.</p><div class="keys">${k.map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div><div class="go"><button class="first" data-do="begin"${ready?'':' disabled'}>${ready?'Start shift':'Setting up…'}</button><button data-do="leave">Back to the tour</button></div>`)
+ }
+ stroll(on){this.root.classList.toggle('stroll',on);document.body.classList.toggle('strolling',on);this.line.hidden=!on;this.memo={}}
+ /** The one line of a plain walk. */
+ wander(s,{prompt,map,free}){
+   const C=s.choice,b=(k,t,a,c='')=>`<button ${a} class="${c}"><kbd>${k}</kbd>${esc(t)}</button>`,said=s.events.length?(this.saidAt=performance.now(),this.said=s.events.splice(0).filter(e=>e.tone==='info').at(-1)?.text||''):performance.now()-(this.saidAt||0)<2600?this.said:''
+   const R=s.ride
+   this.set(this.line,'line',C?`<b>${esc(C.title)}</b>`+C.options.map((o,i)=>b(i+1,o.label,`data-pick="${i}"`,'go')).join('')
+     :`<b>${esc(said||(s.aboard?'On the train':s.outside?'Outdoors':LEVEL[s.me.l]))}</b>`+(prompt&&!R?b('E',prompt,'data-do="scan"','go'):'')+(map?b('M','Map','data-do="mute"'):'')+b('Esc','Stop walking','data-do="releaseMouse"'))
+   this.dot.hidden=!free||!!R;this.dot.classList.toggle('on',!!prompt)
+   this.rideCard.classList.toggle('on',!!R);if(R){this.set(this.rideCard.querySelector('.cap'),'rc',R.train?'Train':R.link.kind==='lift'?'Lift':'Stairs');this.set(this.rideCard.querySelector('b'),'rb',R.train?'Next stop':`${LEVEL[R.from]} to ${LEVEL[R.to]}`)}
  }
  pause(){this.screen('<span class="cap">Shift</span><h1>Paused</h1><div class="go"><button class="first" data-do="begin">Carry on</button><button data-do="restart">Start again</button><button data-do="leave">Back to the tour</button></div>')}
  summary(s){

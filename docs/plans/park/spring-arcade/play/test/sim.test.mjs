@@ -1,4 +1,5 @@
 // node --test docs/plans/park/spring-arcade/play/test/
+import {Stroll,grounds} from '../sim/stroll.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -85,4 +86,11 @@ test('jobs written in the plan become work, and a bad one is only listed',()=>{
  d.layout.jobs=[...(d.layout.jobs||[]),{kind:'juggle',level:'0',x,z,ang:Math.PI,note:'Juggle the display'},{kind:'fill',level:'0',x:900,z:900,ang:0,note:'Nowhere'}]
  const w=make({...d}),k=w.of('task').find(s=>s.word==='juggle');assert.ok(k);assert.ok(w.notes.some(n=>/900/.test(n)))
  const s=new Shift(w,{seed:4}),b=new Bot(s);s.agenda.length=0;s.step(DT,{});const old=w.of;w.of=q=>q==='task'?[k]:old.call(w,q);s.chore();until(s,b,()=>s.stats.chores===1);w.of=old
+})
+test('a free walk rides the lifts and the train, and leaves by the gate',()=>{
+ const D=data().layout,w=make(),out=grounds(D,w),s=new Stroll(w,out,D),run=(t,i={})=>{for(let k=0;k<t*60;k++)s.step(1/60,i)}
+ assert.ok(out.gate)
+ const lift=w.links.find(k=>k.kind==='lift'&&!k.crew&&k.stops[0]&&k.stops[2]);s.go('0',...lift.stops[0]);s.use();if(s.choice)s.choose(s.choice.options.findIndex(o=>o.label==='Attic'));run(10);assert.equal(s.me.l,'2')
+ for(const [stop,l,next] of [['RAIL','0','SKY'],['SKY','1','TREE'],['TREE','2','RAIL']]){const [a,b,c,d]=D.platforms[stop];s.go(l,(a+b)/2,(c+d)/2);assert.equal(s.stop(),stop);s.use(null);run(6);assert.equal(s.stop(),next)}
+ s.go('0',...out.gate);const z=s.me.z;run(6,{z:1,yaw:0});assert.ok(s.me.z>z+5,'walks in from the gate')
 })

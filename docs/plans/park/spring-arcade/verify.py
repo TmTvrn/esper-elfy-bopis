@@ -94,7 +94,7 @@ def walk(l,crew=False):
     obstacles=[B(s['b']) for s in solids if s['l']==l and s['solid']]
     # Model the same end returns, recessed stage sides and chair backs as the WebGL pass.
     for k,r in rooms.items():
-        if r['level']!=l or 'back' in r.get('off',()) or k in ('S7','SD','L4','CAFE','DOCK','BACK','DIN','S3','L1'):continue
+        if r['level']!=l or k in ('S7','SD','L4','CAFE','DOCK','BACK','DIN','S3','L1') or 'back' in r.get('off',()) or r.get('new'):continue
         obstacles.append(B(back(k)))
     for s in solids:
         if s['l']!=l or s['k']!='table' or s['p']=='PLAY':continue

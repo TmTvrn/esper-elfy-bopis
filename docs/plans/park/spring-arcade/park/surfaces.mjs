@@ -5,6 +5,7 @@
 // night(on) turns every surface dark and saturated, leaving lamps, bulbs, water and inlays glowing (one shared uniform).
 import * as T from 'three'
 import {ctx,V} from '../model.mjs'
+import {ribbon} from './water.mjs'
 import {LANDS,SECTORS} from './lands.mjs'
 import {mix} from './kit.mjs'
 import {light} from './light.mjs'
@@ -20,7 +21,7 @@ const tone=(c,d)=>d>0?mix(c,'#fff2e0',d):mix(c,'#120a1e',-d)
 // ---------------------------------------------------------------- night and sheen, patched into the standard shaders
 const uNight={value:0}
 /** Night view. Call whenever the viewer's Night toggle changes, then redraw. */
-export function night(on){uNight.value=on?1:0}
+export function night(on){uNight.value=+on}
 // The colour of the polish on each land's stone: its own light, not the sun's gold.
 const SHEEN={tide:'#8288e8',star:'#a48cf0',pipe:'#b4a8d0',dig:'#d89488',yard:'#a4c4e0',market:'#ffb098',clock:'#e8c088',collect:'#b894e8',midway:'#9a58f0',paper:'#ffb0a8',cloud:'#d4b0f0',orchard:'#c4dce0',crew:'#c4dcf4',under:'#bcd8e4'}
 const unit=c=>{const q=rgb(c),l=.2126*q.r+.7152*q.g+.0722*q.b;return new T.Vector3(q.r/l,q.g/l,q.b/l)}
@@ -400,7 +401,7 @@ export function pave({land,level='0',y=0,outline,holes=[],seed}){
 }
 
 // ---------------------------------------------------------------- flat inlays: borders, routes, streams, medallions
-let inlayMat,paintMat,haloMat,waterMat,waterTex
+let inlayMat,paintMat,haloMat
 const inlayMaterial=()=>inlayMat??=nightly(new T.MeshStandardMaterial({vertexColors:true,roughness:.26,metalness:.62,envMap:envMap(),envMapIntensity:1.1,emissive:'#3a2410',emissiveIntensity:.35,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-2}))
 const paintMaterial=()=>paintMat??=nightly(new T.MeshStandardMaterial({vertexColors:true,roughness:.4,metalness:.1,envMap:envMap(),envMapIntensity:.6,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-4}),{inlay:1})
 const flatBatch=(level,key,mat)=>batch(ctx.group('pave'+level),key,mat,{position:3,normal:3,color:3})
@@ -453,24 +454,12 @@ export function route({level='0',y=0,path,color='#ffd24a'}){
  })
  B.flush()
 }
-function water(){
- if(waterMat)return waterMat
- const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d')
- const gr=g.createLinearGradient(0,0,0,128);[[0,'#0d4f86'],[.22,'#1aa8d0'],[.5,'#7ef2f6'],[.78,'#1aa8d0'],[1,'#0d4f86']].forEach(s=>gr.addColorStop(...s));g.fillStyle=gr;g.fillRect(0,0,512,128)
- g.lineCap='round'
- for(let i=0;i<90;i++){const x=hash(i,91)*512,y=10+hash(i,92)*108,l=20+70*hash(i,93);g.strokeStyle=i%3?`rgba(220,255,255,${.18+.45*hash(i,94)})`:'rgba(10,60,120,.4)';g.lineWidth=1.5+3*hash(i,95)
-  for(const dx of [-512,0,512]){g.beginPath();g.moveTo(x+dx,y);g.quadraticCurveTo(x+dx+l/2,y+(hash(i,96)-.5)*18,x+dx+l,y);g.stroke()}}
- waterTex=texture(c,true)
- return waterMat=new T.MeshBasicMaterial({map:waterTex,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-2})
-}
 const halo=()=>haloMat??=new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-4})
 /** The glowing water line: water w metres wide between raised warm metal banks, with a soft spill of light on the floor. */
 export function stream({level='0',y=0,path,w=.6}){
  const F=frame(path,false),g=ctx.group('pave'+level),h=w/2;y+=.002
- const Wt=batch(g,'water',water(),{position:3,uv:2}),B=flatBatch(level,'inlay',inlayMaterial()),H=batch(g,'water_halo',halo(),{position:3,color:4})
- let s=0
- for(const [i,j,[,,l]] of F.segs){const a=F.at(i,h),b=F.at(j,h),c=F.at(j,-h),d=F.at(i,-h),u0=s/2.4,u1=(s+l)/2.4;s+=l
-  for(const [p,u,v] of [[d,u0,0],[c,u1,0],[b,u1,1],[d,u0,0],[b,u1,1],[a,u0,1]]){Wt.data.position.push(p[0],y+.01,-p[1]);Wt.data.uv.push(u,v)}}
+ const B=flatBatch(level,'inlay',inlayMaterial()),H=batch(g,'water_halo',halo(),{position:3,color:4})
+ ribbon({level,path:F.P,y:y+.01,w,tone:'tide',foam:.16})
  for(const t of [-1,1]){
   strip(B,F,t*h,y+.006,t*(h+.025),y+.034,'#8d5a2b');strip(B,F,t*(h+.025),y+.034,t*(h+.085),y+.034,'#e0a34a');strip(B,F,t*(h+.085),y+.034,t*(h+.12),y+.002,'#a8692f')
   strip(B,F,t*(h+.15),y+.004,t*(h+.19),y+.004,'#e2ac4f')
@@ -479,7 +468,7 @@ export function stream({level='0',y=0,path,w=.6}){
  }
  // Small bronze bridges of light-catching studs along the banks.
  every(F,1.2,(x,z,dx,dz)=>{for(const t of [-1,1])diamond(B,x-dz*t*(h+.055),z+dx*t*(h+.055),dx,dz,y+.037,.05,.03,'#ffe0a0')})
- Wt.flush();B.flush();H.flush()
+ B.flush();H.flush()
 }
 
 // ---------------------------------------------------------------- medallions
@@ -851,7 +840,6 @@ const O=new T.Object3D()
 const cellMatrix=([x,y,z,sy],turn=0)=>{O.position.copy(V(x,y,z));O.rotation.set(0,turn,0);O.scale.set(1,sy,1);O.updateMatrix();return O.matrix}
 /** Optional: flow the water and turn the clock-land gears. */
 export function tick(t){
- if(waterTex)waterTex.offset.x=-t*.12
  for(const e of gears){e.rows.forEach((r,n)=>e.mesh.setMatrixAt(n,cellMatrix(r,t*(n%2?-.25:.25))));e.mesh.instanceMatrix.needsUpdate=true}
 }
 

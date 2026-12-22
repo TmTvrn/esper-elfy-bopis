@@ -6,7 +6,7 @@ import authored
 ROOMS0={k:dict(r,b=list(r['b'])) for k,r in rooms.items()}      # as modelled
 ITEMS0=len(solids)
 MOVES={};CLUSTERS=[]
-lands=[];borders=[];routes=[];streams=[];medals=[];walls=[];cores=[];gates=[];edges=[];rails=[];props=[];signs=[];groups=[];crowds=[];walks=[];icons=[];jobs=[]
+lands=[];borders=[];routes=[];streams=[];medals=[];walls=[];cores=[];gates=[];edges=[];rails=[];props=[];signs=[];groups=[];crowds=[];walks=[];icons=[];jobs=[];skylights=[[26,37,7,10]]
 SOUTH,EAST,NORTH,WEST=0,pi/2,pi,-pi/2
 
 def carried(b,home,to):
@@ -154,6 +154,6 @@ def write(streets=True):
         stalls=train.STALLS,track=[[round(v,4) for v in p] for p in train.TRACK],moves=CLUSTERS+moves)
     if streets:
         D.update(streets=True,lands=lands,borders=borders,routes=routes,streams=streams,medals=medals,walls=walls,cores=cores,gates=gates,
-            edges=edges,rails=rails,props=props,signs=signs,groups=groups,crowds=crowds,walks=walks,icons=icons,jobs=jobs,wells=wells)
+            edges=edges,rails=rails,props=props,signs=signs,groups=groups,crowds=crowds,walks=walks,icons=icons,jobs=jobs,skylights=skylights,wells=wells)
     (HERE/'layout.json').write_text(json.dumps(D,separators=(',',':'))+'\n')
     return D

@@ -13,7 +13,9 @@ export const DEFAULTS={
 }
 const GUESTS=['Tavi','Brumm','Quenna','Ozzil','Nuvo','Lirr','Pim','Sorrel','Vekk','Jund','Ambra','Zeph','Orla','Dax','Mirro','Fenn','Uli','Kesh','Wren','Bodo','Issa','Hob','Yarrow','Tock']
 const LETTERS='ACDEFHJKLMNPRTUVWXY'
-export const LEVEL={0:'Station',1:'Loop',2:'Attic',B:'Underway',G:'Grin'}
+export const LEVEL={0:'Station',1:'Loop',2:'Attic',B:'Underway',G:'Grin'}, DECK=LEVEL
+/** Seconds a lift or stair takes. */
+export const takes=(world,link,from,to)=>(link.kind==='lift'?2.4:1.6)+Math.abs(world.levels[to]-world.levels[from])*(link.kind==='lift'?.2:.35)
 const CLASS={ambient:'Ambient',chilled:'Chilled',frozen:'Frozen'}
 const near=(a,l,s,r)=>a.l===l&&!a.ramp&&Math.hypot(a.x-s[0],a.z-s[1])<=r
 // verb and seconds for each word a plan job may use; any other word gets a plain two seconds
@@ -354,9 +356,10 @@ export class Shift{
      this.choice={title:p.kind==='lift'?'Which floor?':'Which way?',at:{l:me.l,stand:p.stops[me.l]},options:to.map(l=>({id:l,label:LEVEL[l]})),on:l=>{this.choice=null;this.board(p,l)}};return
    }
    if(!this.cart.held&&!this.hand&&near(me,this.cart.l,[this.cart.x,this.cart.z],1.6))return this.grab()
+   if(this.elsewhere?.())return // a bin, a bench, a fountain
    if(g.at)this.say(g.at.l===me.l?'Follow the line on the floor':`That is on ${LEVEL[g.at.l]}. Follow the line to the lift`,'warn')
  }
- board(link,to){this.ride={link,from:this.me.l,to,at:this.t,until:this.t+(link.kind==='lift'?2.4:1.6)+Math.abs(this.world.levels[to]-this.world.levels[this.me.l])*(link.kind==='lift'?.2:.35)};this.say(`${link.kind==='lift'?'Lift':'Stairs'} to ${LEVEL[to]}`,'ride')}
+ board(link,to){this.ride={link,from:this.me.l,to,at:this.t,until:this.t+takes(this.world,link,this.me.l,to)};this.say(`${link.kind==='lift'?'Lift':'Stairs'} to ${LEVEL[to]}`,'ride')}
  work(s,label,then){this.busy={label,from:this.t,until:this.t+s,then};this.me.vx=this.me.vz=0}
  grab(){
    const c=this.cart;if(this.hand){this.say('Your hands are full','warn');return}

@@ -4,11 +4,11 @@ import * as T from 'three'
 import {ctx} from './model.mjs'
 
 export function horizon(){
- const vertices=[],colors=[],palette=new Map()
+ const vertices=[],colors=[],kinds=[],palette=new Map();let kind=0 // 0 sky, 1 cloud, 2 peak: park/sky.mjs paints each its own way
  function point(u,c){
    if(!palette.has(c))palette.set(c,new T.Color(c))
    const col=palette.get(c)
-   vertices.push(...u);colors.push(col.r,col.g,col.b)
+   vertices.push(...u);colors.push(col.r,col.g,col.b);kinds.push(kind)
  }
  const tri=(a,b,c,x,y=x,z=x)=>{point(a,x);point(b,y);point(c,z)}
  const TAU=2*Math.PI
@@ -24,6 +24,7 @@ export function horizon(){
  }
  // Shallow banks of pink vapour split into paired facets as they approach
  // the backs of the peaks, with blue-violet undersides for the afternoon.
+ kind=1
  for(let k=0;k<23;k++){
    const a=k*.273+.1*Math.sin(k),y=66+44*Math.cos(2.21*k),width=.042+.021*Math.sin(k*1.7)
    for(let j=0;j<5;j++){
@@ -39,6 +40,7 @@ export function horizon(){
      tri(left,polar(u,d,y-h*.3),right,'#ffdeed','#bdbae5','#fed5df')
    }
  }
+ kind=2
  for(let layer=0;layer<2;layer++){
    const n=layer?48:37,r=layer?284:327
    for(let i=0;i<n;i++){
@@ -62,10 +64,11 @@ export function horizon(){
  const geometry=new T.BufferGeometry()
  geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
  geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ geometry.setAttribute('kind',new T.Float32BufferAttribute(kinds,1))
  const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false})
  const sky=new T.Mesh(geometry,material)
  sky.name='The far side of the ridge'
  sky.renderOrder=5
  ctx.group('Site').add(sky)
- return material
+ return sky
 }

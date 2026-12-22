@@ -13,19 +13,19 @@ const field=new T.Data3DTexture(new Uint16Array(N*4),NX,NZ,NY)
 Object.assign(field,{format:T.RGBAFormat,type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,wrapR:T.ClampToEdgeWrapping,unpackAlignment:1})
 // Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.
 // shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
-export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0}}
+export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()}}
 export const FIELD={min:new T.Vector3(X0,Y0,Z0),size:new T.Vector3(NX,NY*DY,NZ)}
 
 // ---------------------------------------------------------------- shader patches, before anything compiles
 const C=T.ShaderChunk
 C.common+=`
-#if defined(PARK_FIELD)
+#if defined(PARK_FIELD)||defined(PARK_GLOW)
 uniform highp sampler3D uPkField;
-uniform float uPkLamp,uPkShine;uniform vec3 uPkIndoor;
+uniform float uPkLamp,uPkShine,uPkOut;uniform vec3 uPkIndoor;
 vec4 pkField(vec3 p){return texture(uPkField,(vec3(p.x,-p.z,p.y)-vec3(${X0}.,${Z0}.,${Y0}))/vec3(${NX}.,${NZ}.,${(NY*DY).toFixed(1)}));}
 #endif
 #if defined(PARK_GLOW)
-uniform float uPkGlow;
+uniform float uPkGlow;uniform vec3 uPkPaint,uPkSunC;uniform vec4 uPkSun;varying vec3 pkW;
 #endif
 #if defined(PARK_GLOSS)||defined(PARK_SAFE)
 uniform float uPkLens;
@@ -36,6 +36,7 @@ C.lights_fragment_begin=C.lights_fragment_begin
 	mat3 pkTurn=mat3(viewMatrix);
 	vec3 pkPos=cameraPosition+geometryPosition*pkTurn,pkNor=geometryNormal*pkTurn;
 	vec4 pk=pkField(pkPos+pkNor*.8);
+	pk.rgb*=mix(1.,uPkOut,pk.a);                                  // a lamp hardly shows in full daylight
 	irradiance=irradiance*mix(uPkIndoor,vec3(1.),pk.a)+pk.rgb*uPkLamp;
 	#endif
 	#if NUM_LIGHT_PROBE_GRIDS > 0`)
@@ -49,8 +50,26 @@ C.lights_fragment_maps+=`
 	radiance*=mix(1.,min(1.8,.3+.45*dot(pk.rgb,vec3(.33))+.6*pk.a),uPkShine);
 #endif
 `
+C.project_vertex+=`
+#if defined(PARK_GLOW)
+	vec4 pkP=vec4(transformed,1.);
+	#ifdef USE_BATCHING
+	pkP=batchingMatrix*pkP;
+	#endif
+	#ifdef USE_INSTANCING
+	pkP=instanceMatrix*pkP;
+	#endif
+	pkW=(modelMatrix*pkP).xyz;
+#endif
+`
+// Painted art carries its own light and shade, so by day it is left alone. In the open it still follows the hour: warm
+// and low in the evening, blue at night, with the nearest lamps on it. Lamp-bright colours keep glowing.
 C.opaque_fragment=`
 #if defined(PARK_GLOW)
+{vec4 pk=pkField(pkW);float pkHot=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
+vec3 pkN=normalize(cross(dFdx(pkW),dFdy(pkW)));
+vec3 pkPaint=uPkPaint*(1.-.3*uPkSun.w)+uPkSunC*(max(dot(pkN,uPkSun.xyz),0.)*uPkSun.w)+pk.rgb*uPkLamp*.2;
+outgoingLight*=mix(vec3(1.),min(pkPaint,vec3(1.35)),pk.a*(1.-.8*smoothstep(.86,1.,pkHot)));}
 {float pkTop=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));float pkSat=1.-min(outgoingLight.r,min(outgoingLight.g,outgoingLight.b))/max(pkTop,1e-3);outgoingLight*=1.+uPkGlow*smoothstep(.35,.95,pkTop)*smoothstep(.1,.5,pkSat);}
 #endif
 `+C.opaque_fragment+`
@@ -108,25 +127,27 @@ function cutDepth(){
 export function sunShadow(renderer,sun,world){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
  sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;sun.shadow.radius=2
- const c=sun.shadow.camera;c.left=-105;c.right=105;c.bottom=-85;c.top=95;c.near=1;c.far=330
+ const c=sun.shadow.camera;c.left=-105;c.right=105;c.bottom=-85;c.top=95;c.near=1;c.far=430
  world.add(sun.target)
  // A camera that looks at nothing: the frame is empty, only the shadow map is drawn.
  const away=new T.PerspectiveCamera(1,1,.1,1),tiny=new T.WebGLRenderTarget(4,4);away.position.set(0,5000,0);away.updateMatrixWorld()
- const cast=()=>{const was=renderer.getRenderTarget(),at=sun.position.clone();sun.position.copy(SUN);sun.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;renderer.setRenderTarget(tiny);renderer.render(world,away);renderer.setRenderTarget(was);sun.position.copy(at)}
- cast();return cast
+ const last=new T.Vector3()
+ /** Draw the shadows again if the sun has moved by more than about a degree, or always with `now`. */
+ return (now=true)=>{const dir=sun.position.clone().normalize();if(!now&&dir.dot(last)>.99985)return false
+  last.copy(dir);sun.updateMatrixWorld();const was=renderer.getRenderTarget();renderer.shadowMap.needsUpdate=true;renderer.setRenderTarget(tiny);renderer.render(world,away);renderer.setRenderTarget(was);return true}
 }
-const SUN=new T.Vector3(-45,75,29)
-/** Set the strength of everything for the view: day or night, an open dollhouse deck, or plain light for checking colours. */
-export function mood({night,cut,plain,sun,sky,lens}){
+/** Set the strength of everything for the view: the hour (sky.mjs), an open dollhouse deck, or plain light for checking colours. */
+export function mood({day,cut,plain,sun,lens}){
+ const night=day.night
  const flat=cut||plain
  // Under a roof the base light leans violet, so the warm lamps stand out against it.
- if(flat)light.uPkIndoor.value.set(1,1,1);else if(night)light.uPkIndoor.value.set(.62,.56,.78);else light.uPkIndoor.value.set(.68,.615,.8)
- light.uPkLamp.value=flat?(night?.5:.12):night?.95:1
- light.uPkShine.value=flat?.25:night?.8:1
- light.uPkGlow.value=plain?0:night?.9:.7
- sun.shadow.intensity=flat||night?0:1
+ if(flat)light.uPkIndoor.value.set(1,1,1);else light.uPkIndoor.value.set(...day.indoor)
+ light.uPkLamp.value=flat?(night?.5:.12):day.lamp;light.uPkOut.value=flat?1:day.out;light.uPkPaint.value.set(...(plain?[1,1,1]:day.paint));light.uPkSun.value.set(...day.light,plain?0:day.side);light.uPkSunC.value.copy(day.key)
+ light.uPkShine.value=flat?.25:day.shine
+ light.uPkGlow.value=plain?0:day.glow
+ sun.shadow.intensity=flat?0:day.shade
  lens.quality=plain?0:lens.best??2
- const a=lens.look.air.value;if(cut)a.set(0,0,.03,0);else if(night)a.set(.011,.0006,.03,.003);else a.set(.0045,.0016,.03,.0016)
+ const a=lens.look.air.value;if(cut)a.set(0,0,.03,0);else a.set(...day.air)
 }
 
 // ---------------------------------------------------------------- the field
@@ -203,12 +224,13 @@ export function fillField(world){
  world.traverse(o=>{
    if(!o.isMesh||Array.isArray(o.material))return
    const mat=o.material
-   if(!mat.isMeshBasicMaterial||mat.blending===T.AdditiveBlending)return
+   const wet=mat.name==='water'
+   if(!wet&&!mat.isMeshBasicMaterial||mat.blending===T.AdditiveBlending)return
    let g=o;while(g.parent&&!g.parent.isScene)g=g.parent
    if(quiet.test(g.name)||/^(Site|Horizon|sky)/i.test(g.name)&&!o.isInstancedMesh||/^doors/.test(g.name))return
    if(!o.geometry.attributes.position)return
    if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere()
-   const k=(mat.map?.22:mat.name==='lid'||/^lid/.test(g.name)?.12:1)*(mat.transparent?mat.opacity*.6:1),mc=mat.color
+   const k=(wet?.3*mat.uniforms.uGlow.value:mat.map?.22:mat.name==='lid'||/^lid/.test(g.name)?.12:1)*(mat.transparent?mat.opacity*.6:1),mc=wet?mat.uniforms.uShallow.value:mat.color
    parts++
    if(o.isInstancedMesh){
      const s=measure(o.geometry)
@@ -232,6 +254,14 @@ export function fillField(world){
  const lamps={lamp:[3.1,2.6],pendant:[0,2.2],sconce:[0,1.5]}
  for(const [name,level,x,z,,y=0] of P.props||[]){const [kind,k]=name.split('_'),q=lamps[kind];if(!q)continue
    const c=col.set(kind==='lamp'&&k==='out'?'#ffd9a0':land(k).glow);drop(x,P.levels[level]+(y||0)+q[0]-.3,-z,c.r,c.g,c.b,q[1])}
+ // The night rig (lights.mjs): street lamps, raking lights and landmarks join the same field, so a night costs no more
+ // to draw than a day. The lights themselves are then switched off.
+ for(const g of Object.values(ctx.groups))if(g.name.startsWith('night'))g.traverse(l=>{
+   if(l.isPointLight){l.getWorldPosition(v);drop(v.x,v.y-.5,v.z,l.color.r,l.color.g,l.color.b,Math.min(7,l.intensity*.17))}
+   else if(l.isSpotLight){l.target.getWorldPosition(v);l.getWorldPosition(pa);const far=Math.max(2,v.distanceTo(pa));for(const [t,w] of [[.35,.3],[.75,.7]]){pb.lerpVectors(pa,v,t);drop(pb.x,pb.y,pb.z,l.color.r,l.color.g,l.color.b,Math.min(5,l.intensity/far*.34)*w)}}
+   else return
+   l.visible=false
+ })
  // One sign or one bright case must not drown a room.
  for(let c=0;c<N;c++){const s=Math.max(E[0][c],E[1][c],E[2][c]);if(s>2){const f=(2+3*(1-Math.exp(-(s-2)/3)))/s;E[0][c]*=f;E[1][c]*=f;E[2][c]*=f}}
 
