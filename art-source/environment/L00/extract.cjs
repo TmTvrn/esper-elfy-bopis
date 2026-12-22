@@ -56,6 +56,19 @@ async function run(){
     if(test)for(let i=0;i<w*h;i++){
       src[3*i]=i%w%251;src[3*i+1]=Math.floor(i/w)%241;src[3*i+2]=index*90
     }
+    // Align paired texels across repeat axes. Retain the original master.
+    if(!test)for(const axis of both?[0,1]:[0]){
+      const span=t.name==='rail'?96:32
+      for(let j=0;j<(axis?w:h);j++)for(let i=0;i<span;i++){
+        const a=3*(axis?i*w+j:j*w+i), b=3*(axis?(h-1-i)*w+j:j*w+w-1-i)
+        const mix=.25*(1+Math.cos(Math.PI*Math.max(i-3,0)/(span-3)))
+        for(let k=0;k<3;k++){
+          const u=src[a+k],v=src[b+k]
+          src[a+k]=Math.round(u+(v-u)*mix)
+          src[b+k]=Math.round(v+(u-v)*mix)
+        }
+      }
+    }
     const pw=w+2*pad,ph=h+2*pad,buf=padded(src,w,h,both)
     if(test)for(let j=0;j<ph;j++)for(let i=0;i<pw;i++){
       const s=((both?wrap:clamp)(j-pad,h)*w+wrap(i-pad,w))*3

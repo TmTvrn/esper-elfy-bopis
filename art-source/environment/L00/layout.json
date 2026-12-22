@@ -1,5 +1,5 @@
 {
-  "status":"layout accepted for P00, artwork pending",
+  "status":"L00 diffuse handoff, P00 d935736b",
   "sheetPx":[4096,4096],
   "rect":"top-left x,y,width,height in source texels, half-open",
   "padEachSidePx":32,
