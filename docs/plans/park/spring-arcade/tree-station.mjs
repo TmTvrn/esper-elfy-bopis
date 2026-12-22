@@ -253,8 +253,10 @@ export function treeStation(){
      // Swept brass petal ribs on the scarlet roof crown.
      line([profiles[7][3],profiles[8][3+k],profiles[9][3+k]],.039,brass)
      // Sculpted 3D double-sided aerodynamic ear-fin crests with thickness and sunlit gold bevels.
-     const root=point(-.36,14.77,k*.48),tip=point(-1.24,15.39,k*.92),lead=point(-.48,15.27,k*.72),trail=point(-.78,14.92,k*.64)
-     const out=point(-.68,15.13,k*.90),inn=point(-.64,15.08,k*.74)
+     // Tall winged-seed ears, the train's silhouette on the 04/04 sheet.
+     const ear=(x,y,z)=>point(-.36+(x+.36)*1.7,14.72+(y-14.77)*1.9,z)
+     const root=ear(-.36,14.77,k*.48),tip=ear(-1.24,15.39,k*.92),lead=ear(-.48,15.27,k*.72),trail=ear(-.78,14.92,k*.64)
+     const out=ear(-.68,15.13,k*1.02),inn=ear(-.64,15.08,k*.66)
      tri(root,tip,out,'#a21f44','#ffa63a','#fa442a');tri(root,lead,out,'#c52542','#ffc43d','#ff8c20');tri(lead,tip,out,'#ffe45e','#fff6a0','#ff7834')
      tri(root,trail,out,'#7b173c','#b8294a','#e84434');tri(trail,tip,out,'#a92145','#ff9438','#f55a2e')
      tri(root,tip,inn,'#6a1536','#d6522e','#a52146');tri(root,lead,inn,'#8a1d42','#f29e32','#c93836');tri(lead,tip,inn,'#f2c444','#ffe982','#d95b2e')
@@ -395,13 +397,14 @@ export function treeStation(){
 
  // ---- HANGING ORCHARD CANOPY: FLUTED COLUMNS, BOTANICAL CAPITALS, LEAF ARCHES & LANTERN FRUITS ----
  // A single split fruit above the first car reveals the packed golden signal seeds.
- function fruit(x,y,z,r,split=false){
+ function fruit(x,y,z,r,split=false,deep=false){
    const stem=[x,y,z]
    line([[x-.34*r,17.645,z+.16],[x-.14*r,y+.27*r,z],[x,y,z]],.036*r)
    // Brass calyx suspension collar clasping the fruit shoulder.
    loft(x,z,[[y+.04*r,.065*r,.065*r,'#9a4326'],[y-.02*r,.115*r,.115*r,'#ffbf3c'],[y-.07*r,.095*r,.095*r,'#d46924']],8)
    const f=(t,d,h)=>[x+d*r*cos(t),y-h*r,z+d*r*sin(t)]
-   const rows=[[0,.044,'#802258'],[.17,.236,'#e12574'],[.42,.312,'#ff4a82'],[.68,.216,'#ff667e'],[.94,.019,'#ffef89']]
+   const rows=deep?[[0,.044,'#4c1040'],[.17,.236,'#8e1060'],[.42,.312,'#d0146e'],[.68,.216,'#f0306f'],[.94,.019,'#ffd07a']]
+     :[[0,.044,'#802258'],[.17,.236,'#e12574'],[.42,.312,'#ff4a82'],[.68,.216,'#ff667e'],[.94,.019,'#ffef89']]
    const count=split?16:10
    for(let i=0;i<count;i++){
      const a=i*tau/count,b=a+tau/count
@@ -409,7 +412,7 @@ export function treeStation(){
      for(let j=0;j<4;j++){
        const [h,w,c]=rows[j],[H,W,C]=rows[j+1]
        const p=f(a,w,h),q=f(b,w,h),u=f(b,W,H),v=f(a,W,H)
-       tri(p,q,u,c,i%2?c:'#ff9fb3',C);tri(p,u,v,c,C,i%2?C:'#bd1c64')
+       tri(p,q,u,c,i%2?c:deep?'#ff5a9e':'#ff9fb3',C);tri(p,u,v,c,C,i%2?C:'#bd1c64')
        if(split&&(i===7||i===12)){
          const t=i===7?b:a
          quad(f(t,w,h),f(t,W,H),f(t,W*.68,H),f(t,w*.68,h),'#ffba40','#ffe86e','#fff7b2','#ff6f1f')
@@ -437,7 +440,7 @@ export function treeStation(){
        gem(...add(p,[-.04*r,.018*r,-.036*r]),.05*r,.054*r,.044*r,'#fffdc2')
      }
      // Soft translucent peach-gold aura radiating from the split seed core.
-     tdisc(f(3.93,.22,.48),seq(10,a=>add(f(3.93,.22,.48),[.34*r*cos(a),.42*r*sin(a),-.14*r*cos(a)])),'#fff6a6','#ff7a8a')
+     if(!deep)tdisc(f(3.93,.22,.48),seq(10,a=>add(f(3.93,.22,.48),[.34*r*cos(a),.42*r*sin(a),-.14*r*cos(a)])),'#fff6a6','#ff7a8a')
    }
    for(let i=0;i<3;i++)leaf(stem,f(i*2.1+.42,.365,.24),.152*r,1,.064*r,split)
    // Tiny brass tip cup and glowing lime-mint status drop light.
@@ -528,6 +531,22 @@ export function treeStation(){
    fruit(x+1.68,16.48,56.47,.8)
    if(x>=0)fruit(x-.48,16.72,56.42,.56)
  }
+ // Oversize seed lanterns under the platform edge of the canopy, the foreground crop of the 04/04 sheet.
+ fruit(-9.45,16.25,55.82,1.05,false,true)
+ fruit(-8.45,15.85,55.76,1.5,true,true)
+ fruit(-7.35,16.2,55.84,1.05,false,true)
+ fruit(-5.9,15.95,55.8,1.2,false,true)
+ fruit(1.75,16.0,55.8,1.25,false,true)
+ // Broad paddle leaves crown the columns. Dark teal backs them off from the small lime fronds; tips stay 3 m over the deck.
+ for(const x of [-10.5,-3.5,3.5,10.5]){
+   const a=[x,16.55,55.9]
+   for(const [dx,y,z,w,k] of [[-2.7,15.75,54.75,.8,0],[2.75,15.6,54.85,.82,0],[-1.45,16.05,54.2,.64,3],[1.5,16.2,54.15,.66,3]]){
+     leaf(a,[x+dx,y,z],w,k,.48,true)
+   }
+ }
+ // Two more broad blades hang between the bays so the leaf roof reads at eye line, not only overhead.
+ leaf([-7,17.3,56.1],[-10.1,15.95,54.9],.86,0,.34,true)
+ leaf([-7,17.3,56.1],[-4.3,15.7,54.9],.8,3,.34,true)
  // Gossamer translucent sunlit shafts slanting from upper-left canopy gaps (matching 04.png upper-left light rays).
  for(const [x0,z0,w] of [[-12.2,57.4,.95],[-11.0,56.8,1.15],[-9.6,56.2,.85]]){
    tquad([x0,17.9,z0],[x0+w,17.9,z0-.3],[x0+w+2.8,14.6,z0-2.6],[x0+2.8,14.6,z0-2.3],'#fff7b8','#ffe794','#ffd878','#ffe998')

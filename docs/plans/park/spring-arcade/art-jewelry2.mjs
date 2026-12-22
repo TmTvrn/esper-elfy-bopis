@@ -643,15 +643,15 @@ export default function build(){
   for(let k=0;k<6;k++){const a=k*PI/3,x=DX+.24*cos(a),z=DZ+.24*sin(a);put('stone',x,CY-.02-(k%2)*.06,z,.04,.1,.04,HUE[k%4],0,a,0,true)}
   // hanging sign over the south side of the court, two faces, on two gold rods with sculpted tapered collars
   // (jewelry3: widened to 3.4 m and centred on x 36.1 so it spans the Core Pulse counter and the Calyx dais)
-  const SX=36.1
-  for(const [ry,dz] of [[0,0],[PI,.02]])sign('Jewelry & Wands',SX,FY+2.2,30.2+dz,3.4,.5,'#2a1540',ry,'#ffd98a')
-  for(const u of [-1.55,1.55]){
+  const SX=37.95
+  for(const [ry,dz] of [[0,0],[PI,.02]])sign('Jewelry & Wands',SX,FY+2.2,30.2+dz,2.44,.5,'#2a1540',ry,'#ffd98a')
+  for(const u of [-1.1,1.1]){
    beam([SX+u,FY+2.45,30.2],[SX+u,CEIL-.05,30.2],.01,GOLD)
    put('flute',SX+u,CEIL-.11,30.2,.032,.12,.032,GOLD2,0,0,PI)                 // tapered ceiling bell collar
    put('flute',SX+u,FY+2.52,30.2,.024,.09,.024,GOLD2)                         // tapered lower rod socket
   }
-  put('box',SX,FY+2.47,30.2,3.5,.04,.06,GOLD)
-  for(const s of [-1,1])put('seed',SX+s*1.76,FY+2.47,30.2,.032,.032,.032,GOLD2)
+  put('box',SX,FY+2.47,30.2,2.52,.04,.06,GOLD)
+  for(const s of [-1,1])put('seed',SX+s*1.27,FY+2.47,30.2,.032,.032,.032,GOLD2)
   // crystal mobile over the wand pair (jewelry3): a smaller sister of the chandelier at (34.65, 31.75), same height, with a lit crown drop,
   // and two garlands of lit beads that swag between the two rings, so Calyx, Core Pulse and Aster read as one lit canopy
   const MX=34.65,MZ=31.75,MR=.62
