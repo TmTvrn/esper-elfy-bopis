@@ -346,16 +346,19 @@ function printCounter(){
  }
 
  // Recessed shelving. Stock stops short of the rim to leave real cast shadow gaps.
- box(0,.39,.57,3.22,.73,.56,plum);box(0,.41,.303,3.21,.64,.045,'#200f37')
- box(0,.063,.43,3.26,.126,.87,'#2b1c4b')
+ box(0,.39,.57,3.22,.73,.56,'#3a1a63');box(0,.41,.303,3.21,.64,.045,'#200f37')
+ box(0,.063,.43,3.26,.126,.87,'#25104a')
  box(0,.025,-.012,3.28,.018,.012,'#199da4',true)                                        // reflected peacock-cyan floor bounce along toe-kick
- box(0,.79,.43,3.3,.06,.9,PP.cream)
- box(0,.723,.43,3.29,.085,.9,'#462656')
+ // Deep violet counter with a broad gilt edge and corner stars, as on the 03/04 sheet.
+ box(0,.79,.43,3.3,.06,.9,'#4c2180')
+ box(0,.806,-.022,3.33,.04,.022,gold,true);for(const x of [-1.658,1.658])box(x,.806,.43,.022,.04,.9,gold,true)
+ for(const x of [-1.64,1.64]){box(x,.41,-.02,.07,.72,.03,'#4a1f7a');for(const y of [.1,.722])flatStar(x,y,-.04,.085,.03,4,gold,lemon,'xy',PI/2)}
+ box(0,.723,.43,3.29,.085,.9,'#391866')
  // Low scalloped plum-and-brass paper guide lip on front & east rim (keeps full sightline to Paintpuddle & Wavy Stars)
  box(0,.828,-.014,3.29,.018,.016,'#522968')
  box(0,.838,-.018,3.29,.008,.009,gold,true)
  for(const y of [.138,.752]){
-  box(0,y,.421,3.28,.038,.886,'#ab5260')
+  box(0,y,.421,3.28,.038,.886,'#6a3398')
   box(0,y+.009,-.023,3.29,.017,.014,lemon,true)
  }
  // Warm recessed apricot under-shelf lighting inside every cubby bay
@@ -364,7 +367,7 @@ function printCounter(){
   flatRect(cx-w/2,cx+w/2,.01,.28,.159,'#1a1030','#2a3f5c')                              // subtle cyan-tinted cubby floor bounce
  }
  for(const x of [-1.587,-.77,-.004,.71,1.584]){
-  box(x,.41,.15,.07,.56,.32,plum)
+  box(x,.41,.15,.07,.56,.32,'#48207a')
   box(x-.022,.41,-.012,.009,.55,.008,'#b85378',true)
   gem(x,.682,-.03,.048,.058,.027,gold,true)
   flatStar(x,.682,-.046,.056,.024,4,gold,lemon,'xy',PI/4)                               // crisp 4-point beveled corner star medallion
@@ -451,16 +454,16 @@ function printCounter(){
  }
 
  // ---- Tabletop painted contact shadows (y = 0.822) so every merchandising prop sits with real weight ----
- flatRect(-1.62,-1.04,.06,.66,.822,'#5e4a58','#dfd2bb')                                 // under Paintpuddle wedge
- flatRect(-1.14,-.74,.05,.46,.822,'#4c5c6c','#dfd2bb')                                  // under teal brayer & paint swatch
- flatRect(-.56,.56,-.01,.49,.822,'#49325c','#dfd2bb')                                   // under Wavy Stars case, lid & paper
- flatRect(.64,1.24,.03,.32,.822,'#593f56','#dfd2bb')                                    // under fresh print sheets & coral brayer
- flatRect(1.24,1.62,.04,.41,.822,'#3c1f40','#dfd2bb')                                   // under Chrome Splat ink tin
- flatRect(-1.60,-1.24,.62,.83,.822,'#4d2e4c','#dfd2bb')                                 // under west ink bottles
+ flatRect(-1.62,-1.04,.06,.66,.822,'#1d0b38','#4c2180')                                 // under Paintpuddle wedge
+ flatRect(-1.14,-.74,.05,.46,.822,'#12283f','#4c2180')                                  // under teal brayer & paint swatch
+ flatRect(-.56,.56,-.01,.49,.822,'#49325c','#4c2180')                                   // under Wavy Stars case, lid & paper
+ flatRect(.64,1.24,.03,.32,.822,'#593f56','#4c2180')                                    // under fresh print sheets & coral brayer
+ flatRect(1.24,1.62,.04,.41,.822,'#3c1f40','#4c2180')                                   // under Chrome Splat ink tin
+ flatRect(-1.60,-1.24,.62,.83,.822,'#4d2e4c','#4c2180')                                 // under west ink bottles
 
  // The original merchandising proofs are on separate risers. Keep the swatch visible at the corner.
- paintpuddle(head(-.35,.82*(1-.8),-.009,0,.8))
- scribblepop(head(.011,.82*(1-.65),-.055,0,.65))
+ paintpuddle(head(-.22,.82*(1-.98),-.012,0,.98))
+ scribblepop(head(.09,.82*(1-.86),-.075,0,.86))
 
  // ---- Individually crafted loose Paintpuddle gel pods on a ceramic swatch saucer (west foreground corner) ----
  jar(-1.49,.828,.11,.105,.014,PP.cream)
@@ -905,6 +908,17 @@ function printCounter(){
     flatStar(sx-.001,sy,sz,.019,.009,5,ivory,ivory,'yz',0)
    }
   }
+ }
+ // Freshly pulled proofs pegged on a sagging line over the press, the 03/04 garland.
+ {
+  const n=9,line=t=>[-1.02+2.5*t,3.13-.13*Math.sin(PI*t),.02]
+  for(let i=0;i<10;i++)seg(line(i/10),line((i+1)/10),.012,gold,true)
+  for(let i=0;i<n;i++){
+   const [x,y,z]=line((i+.5)/n),t=i%2?.07:-.07,d=i%2?.075:-.02
+   print([[x,y-.01,z,.27,i*.31,'#ffffff',t*.3],[x+.012,y-.2,z+d,.27,i*.31+.5,'#f3e6d4',t],[x,y-.4,z-d*.4,.27,i*.31+1,'#ffffff',t*1.5]])
+   box(x,y,z-.012,.045,.07,.024,i%3===0?berry:i%3===1?aqua:gold,true)
+  }
+  for(const t of [0,1])seg(line(t),[line(t)[0],3.56,.02],.008,gold,true)
  }
  const map=canvasMat('ink-parade-block',256,224,proofInk).map
  map.wrapT=T.RepeatWrapping
