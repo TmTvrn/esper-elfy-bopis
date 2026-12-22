@@ -392,6 +392,8 @@ People look at the ground constantly, so it carries a lot of the theme.
 
 ## 12. Lighting and the night version
 
+Run the [low-cost rendering review](environment-art.md#rendering-review-for-every-area) during blockout and before signing off each area.
+
 A good park is designed twice, once for day and once for night. Review both at standing and cart height from the first geometry pass. Use the [lighting checklist and stone path pilot](environment-art.md) for production.
 
 - **Think theater, not floodlights.** Disney's early lighting designers brought over [stage lighting methods](https://www.teaconnect.org/masters/joe-falzetta-2018), and the industry still works that way.

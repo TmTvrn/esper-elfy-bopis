@@ -1,5 +1,7 @@
 # Image direction and production
 
+After the stone path pilot, route shared trim bands, paving variants and decal families to [Local Astra for 4K or 8K master sheets](../../docs/plans/park/environment-art.md#local-astra-master-sheets). Include the approved UV layout and runtime crop sizes.
+
 Gemini Neon artists can create and apply [supporting environment graphics](../../docs/plans/park/environment-art.md#neon-environment-graphics) with Nano Banana as needed, including decal atlases, trims, signage, scenic art and lighting masks.
 
 For major 3D builds, follow the [GPT Image modeling turnaround workflow](../../docs/plans/park/environment-art.md#gpt-image-modeling-turnarounds) before sculpting.

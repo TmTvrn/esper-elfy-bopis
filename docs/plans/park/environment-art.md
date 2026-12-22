@@ -98,6 +98,38 @@ Ask Neon for the highest useful native Nano Banana master available. Keep master
 
 Test KTX2/Basis Universal on supported devices. Compare high-quality normal compression against uncompressed references. A 512² map with mipmaps is about 171 KiB at 4 bits per pixel or 341 KiB at 8. Budget every map, including fallback formats. Pack AO, roughness and metalness into RGB only when sampling the same coordinates and honoring the shader channel conventions. Skip redundant maps. Measure download size, decoded GPU memory and frame time separately.
 
+## Rendering review for every area
+
+Review these options during blockout and again before approval. Pick the cheapest approach that reads well in motion. Record which techniques helped, which were unnecessary and the cost of the chosen combination.
+
+- [ ] **Ground the scene.** Try vertex gradients and baked ambient occlusion for static corners. Use soft contact patches under carts, characters and hovering props. Check for detached or doubled shadows on slopes and stairs.
+- [ ] **Give surfaces depth.** Compare the [stone path recipe](#stone-path-recipe) with plain color. Use actual bevels at silhouettes, shared normal and roughness maps at touching distance, and simpler materials farther away. Test trim sheets and local wear decals before adding geometry.
+- [ ] **Shape the light.** Try projected patterns from leaves or grates, emissive masks with painted spill, small additive glow sprites, selective bloom and sparse translucent shafts. Check overdraw and sign contrast. Reserve dynamic shadows for important moving interactions.
+- [ ] **Connect moving objects to the room.** Compare shared ambient lighting with light probes for characters. Try a prefiltered reflection cubemap for polished surfaces. Check transitions through doorways and avoid a daytime sky reflected indoors at night.
+- [ ] **Suggest motion.** Test scrolling UVs, animated masks and modest vertex movement for water, goo and signage. Check seams, distant shimmer and a readable motion-off version.
+- [ ] **Measure the trade.** Repeat the same camera walk on the same hardware at the same resolution. Compare frame time, draw calls, triangles, texture memory and transfer size before and after. Test instancing, distance-based detail and conservative visibility culling where the measurements point to a bottleneck. Check for disappearing silhouettes, missed reflections and sudden detail changes.
+
+### Lighting controls to prototype
+
+Use a shared rig with time of day separate from operations. Test dawn, day, golden hour and night outdoors and at skylights. Enclosed rooms may share the same lighting across the day. Test after-hours and emergency overrides independently. Start with selectable presets before building a continuous cycle.
+
+Switch one department off while its neighbor stays open. Check overhead, case, sign and show lighting separately, including the associated glow and indirect spill. Keep the exit route legible. For static rooms, compare shared tintable contribution masks with two blended lightmaps where bounce color changes visibly. Two full bakes alone cannot represent arbitrary switch combinations. Test transitions and texture memory before expanding the system.
+
+## Local Astra master sheets
+
+**First production task after the stone path pilot.** Once the repeat scale, palette and UV layout are approved, send Local Astra a shared paving and border study for Google AI Studio in Steven’s Chrome session. Start with a 4K master. Compare a cropped runtime export against the pilot at cart height before ordering more. Keep the original, prompt, measured dimensions, crop layout and consuming mesh names together. Cloud Neon can continue with smaller studies while Local Astra produces the shared masters.
+
+| Use | When to choose it |
+|---|---|
+| 2K study | The design is changing, there is one small motif or the current runtime export already reads clearly. |
+| 4K square | Several related tiles, decal families or variants can share a palette and be separated cleanly. A 2 × 2 grid at 4096² gives each cell 2048² before gutters. |
+| Wide master | Long repeating cornices, rail profiles, shelf lips and arch borders benefit from horizontal space. Specify the repeat direction, band heights and separate end caps. |
+| 8K master | Use when available for a dense reusable sheet or a large close-up where the 4K crop demonstrably loses detail. Verify native dimensions. If unavailable, assemble multiple aligned 4K sources and label the result as assembled. |
+
+**Batch the artwork, then derive aligned maps.** Give each tile a named rectangle, padding and a physical repeat size. Extract and seam-test each crop separately. A seamless outer sheet does not guarantee seamless cells. Finish a common height source and material masks before deriving normals, AO and roughness. Keep identical crops and UV transforms across channels. Validate under moving light. Preserve normal directions during filtering and avoid color-space conversion on data maps.
+
+**Bake lighting from the actual scene.** AI Studio can supply projected patterns and masks. Bake lightmaps from stable geometry, lights and non-overlapping lightmap UVs with padding. Group surfaces by room and switching behavior. Rebuild affected bakes after geometry or UV changes. Preserve large masters offline and compare smaller compressed exports in the viewer. Avoid loading a whole building’s lighting just to show one room.
+
 ## Neon environment graphics
 
 Gemini Neon artists in Antigravity may use Nano Banana for any supporting artwork their assigned scene needs. They can identify and make these assets during a pass without waiting for a separate request for each graphic. Check the library first, coordinate shared files on issue 45 and prioritize assets visible at walking distance.
