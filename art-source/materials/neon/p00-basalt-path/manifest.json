@@ -1,0 +1,95 @@
+{
+  "id": "P00",
+  "name": "Violet Basalt Stone Path Pilot",
+  "baseline_sha": "f08b3a56c34b42eacc5404c40d9f0de10a2813ec",
+  "source_generator": "Antigravity built-in generate_image (native 1024x1024 JPEG, unupscaled; honest resolution disclosure)",
+  "prompt": "Seamless orthographic square tile of broad, irregular violet basalt paving for an offworld toy park. Softly chamfered slab borders, muted teal mineral flecks, fine plum mortar. Two metres across. Calm readable planes, restrained hand-painted color breaks. Match opposite edges on both axes. Neutral diffuse color only. Exclude perspective, sunlight, baked shadows, glare, markings, text and props.",
+  "physical_repeat_m": [
+    2.0,
+    2.0
+  ],
+  "uv_contract_l00_confirmed": {
+    "formula": "UV = (worldX / 2.0, -worldZ / 2.0) matching model.mjs mirrored north",
+    "row_0": "north (+V = north with Three.js flipY=true)",
+    "normal_convention": "OpenGL tangent-space +Y (+R east / +U, +G north / +V, +B up / +Z); verified under moving side light",
+    "color_spaces": {
+      "base": "SRGBColorSpace",
+      "normal": "NoColorSpace (linear)",
+      "roughness": "NoColorSpace (linear)",
+      "height": "NoColorSpace (linear master only)"
+    },
+    "l00_4k_sheet_proposal_status": "CONFIRMED \u2014 Paving [0,0,2048,2048] (2m x 2m -> 512\u00b2), Border [0,2048,2048,256] (2m x 0.25m), Rail [0,2304,2048,128] (2m x 0.125m), 32px periodic/extruded gutter stripped before independent mip chains."
+  },
+  "palette": {
+    "slab_median": "#746d7b",
+    "slab_light_p85": "#7c7381",
+    "slab_dark_p15": "#6d6775",
+    "mortar_median": "#84717b",
+    "groove_median": "#524856",
+    "teal_fleck_median": "#68757e",
+    "mean_srgb": [
+      0.4466,
+      0.4144,
+      0.4673
+    ]
+  },
+  "seam_rms": {
+    "raw": {
+      "lr_rms": 0.016043005511164665,
+      "tb_rms": 0.02165791764855385
+    },
+    "healed_1024": {
+      "lr_rms": 0.0,
+      "tb_rms": 0.0
+    },
+    "runtime_512": {
+      "lr_rms": 0.006211031693965197,
+      "tb_rms": 0.012632262893021107
+    }
+  },
+  "files": {
+    "masters": {
+      "native_raw": "art-source/materials/neon/p00-basalt-path/p00_basalt_paving_native_1024.jpg",
+      "base_1024": {
+        "path": "art-source/materials/neon/p00-basalt-path/p00_basalt_base_1024.png",
+        "bytes": 1318061
+      },
+      "height_1024": {
+        "path": "art-source/materials/neon/p00-basalt-path/p00_basalt_height_1024.png",
+        "bytes": 260671
+      },
+      "normal_gl_1024": {
+        "path": "art-source/materials/neon/p00-basalt-path/p00_basalt_normal_gl_1024.png",
+        "bytes": 444915
+      },
+      "roughness_1024": {
+        "path": "art-source/materials/neon/p00-basalt-path/p00_basalt_roughness_1024.png",
+        "bytes": 144676
+      }
+    },
+    "runtime_512": {
+      "base_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/p00-basalt-path/p00-basalt-base-512.webp",
+        "bytes": 30486,
+        "gpu_rgba_mip_kib": 1365,
+        "gpu_ktx2_4bpp_kib": 171
+      },
+      "normal_png": {
+        "path": "docs/plans/park/spring-arcade/materials/p00-basalt-path/p00-basalt-normal-gl-512.png",
+        "bytes": 179175,
+        "gpu_rgba_mip_kib": 1365,
+        "gpu_ktx2_8bpp_kib": 341
+      },
+      "normal_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/p00-basalt-path/p00-basalt-normal-gl-512.webp",
+        "bytes": 12302
+      },
+      "roughness_webp": {
+        "path": "docs/plans/park/spring-arcade/materials/p00-basalt-path/p00-basalt-roughness-512.webp",
+        "bytes": 8040,
+        "gpu_rgba_mip_kib": 1365,
+        "gpu_ktx2_4bpp_kib": 171
+      }
+    }
+  }
+}
