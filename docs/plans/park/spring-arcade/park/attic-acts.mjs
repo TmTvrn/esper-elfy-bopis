@@ -20,13 +20,13 @@ const free=(b,name,parent)=>{const g=b.done(false),G=new T.Group();G.name=name;G
 
 // Crystal Choir: the hanging crystals strike one after another round the dome, and the organ pipes answer.
 function choir(){
- const tips=many(new T.OctahedronGeometry(.19,0),27,'pipes answer');let bars,home
+ const tips=many(new T.OctahedronGeometry(.19,0),27,'pipes answer'),shape=new T.LatheGeometry([[.001,-.06],[1.22,.28],[1.22,.97]].map(p=>new T.Vector2(...p)),6),bars=many(shape,40,'chimes ring');let home
  const find=()=>{const src=ctx.group('details2').getObjectByName('crystals')??[...ctx.group('details2').children].find(o=>o.name==='crystals');home=[];if(!src?.isInstancedMesh)return
   src.updateWorldMatrix(true,false);for(let i=0;i<src.count;i++){src.getMatrixAt(i,M);M.premultiply(src.matrixWorld);const [x,y,z]=[M.elements[12],M.elements[13],-M.elements[14]];if(y>16&&x>-36&&x<-25&&z>36&&z<52)home.push([Math.atan2(z-44,x+30.6),M.clone(),NOTES[home.length%7]])}
-  home.sort((a,b)=>b[0]-a[0]);if(home.length)bars=many(src.geometry,home.length,'chimes ring')}
- every(()=>{if(!home)find();const s=own(-31,43,90,120,13),on=s>=0&&s<13;tips.visible=on;if(bars)bars.visible=on;if(!on)return
+  home.sort((a,b)=>b[0]-a[0]);home.length=Math.min(40,home.length);bars.count=home.length}
+ every(()=>{if(!home)find();const s=own(-31,43,90,120,13),on=s>=0&&s<13;tips.visible=on;bars.visible=on;if(!on)return
   home.forEach(([,m,c],i)=>{const k=bell(s-i*9/home.length,.9);bars.setMatrixAt(i,M.copy(m).scale(K.setScalar(k>.02?1.03+.16*k:.001)));bars.setColorAt(i,C.set(c).lerp(D.set('#ffffff'),.55*k).multiplyScalar(.5+.7*k))})
-  if(bars){bars.instanceMatrix.needsUpdate=true;if(bars.instanceColor)bars.instanceColor.needsUpdate=true}
+  bars.instanceMatrix.needsUpdate=true;if(bars.instanceColor)bars.instanceColor.needsUpdate=true
   for(let i=0;i<27;i++){const u=i/26,x=lerp(-39.2,-34.1,u),h=1+1.45*Math.pow(Math.abs(2*u-1),1.3)+.14*cos(u*tau*2.5),k=bell(s-1.5-Math.abs(i-13)*.32,.7)+bell(s-8.6,1.2)
    tips.setMatrixAt(i,M.compose(V(x,F+4.68-h-.35*k,36.3),Q.identity(),K.set(k+.001,1.7*k+.001,k+.001)));tips.setColorAt(i,C.set(NOTES[i%7]).lerp(D.set('#ffffff'),.4))}
   tips.instanceMatrix.needsUpdate=true;tips.instanceColor.needsUpdate=true})

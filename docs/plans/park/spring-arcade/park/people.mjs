@@ -41,10 +41,21 @@ const GAIT=`#include <begin_vertex>
  if( aLimb.x == 0. ) transformed.y += 0.011*A*( 1. - cos( aGait.x*12.5664 ) );
  if( aPerson.y > 0.5 ){ float a = aGait.z; ${TURN} }
 }`
+// Nobody stands on your toes: whoever is nearer than uClear.x metres to the eye steps back to that distance. Test pictures
+// (?still) leave out anyone nearer than uClear.y, so a wall can be seen past the crowd.
+const clear={uClear:{value:new T.Vector2(.78,typeof location!=='undefined'&&location.search.includes('still')?1.7:0)}}
+const CLEAR=`
+#ifdef USE_INSTANCING
+if(aPerson.z>.5){vec4 pc=modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.);vec2 pv=pc.xz-cameraPosition.xz;float pd=length(pv);
+ if(abs(pc.y+.9-cameraPosition.y)<1.7){
+  if(pd<uClear.y)transformed*=0.;
+  else if(pd<uClear.x){vec2 pw=(pd>.02?pv/pd:vec2(1.,0.))*(uClear.x-pd);mat3 pm=mat3(instanceMatrix);transformed+=transpose(pm)*vec3(pw.x,0.,pw.y)/dot(pm[0],pm[0]);}}}
+#endif
+`
 function patch(mat,key,decl,body,uniforms){
  const prev=mat.onBeforeCompile
- mat.onBeforeCompile=(s,r)=>{prev?.call(mat,s,r);Object.assign(s.uniforms,uniforms)
-  s.vertexShader='attribute vec3 aPerson;\n'+decl+s.vertexShader.replace('#include <color_vertex>',KEEP).replace('#include <begin_vertex>',body)}
+ mat.onBeforeCompile=(s,r)=>{prev?.call(mat,s,r);Object.assign(s.uniforms,uniforms,clear)
+  s.vertexShader='attribute vec3 aPerson;\nuniform vec2 uClear;\n'+decl+s.vertexShader.replace('#include <color_vertex>',KEEP).replace('#include <begin_vertex>',body+CLEAR)}
  mat.customProgramCacheKey=()=>key
  return mat
 }

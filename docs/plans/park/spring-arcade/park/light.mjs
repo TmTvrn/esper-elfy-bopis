@@ -253,7 +253,7 @@ export function fillField(world){
      drop((pa.x+pb.x+pc.x)/3,(pa.y+pb.y+pc.y)/3,(pa.z+pb.z+pc.z)/3,mc.r*(c?c.getX(a):1),mc.g*(c?c.getY(a):1),mc.b*(c?c.getZ(a):1),Math.min(6,s))}
  })
  // A lamp gives more light than its small bulb would. Heights are above the floor it stands on.
- const lamps={lamp:[3.1,2.6],pendant:[0,2.2],sconce:[0,1.5]}
+ const lamps={lamp:[3.1,2.6],pendant:[0,2.2],sconce:[0,1.5],basket:[0,4.5]}
  for(const [name,level,x,z,,y=0] of P.props||[]){const [kind,k]=name.split('_'),q=lamps[kind];if(!q)continue
    const c=col.set(kind==='lamp'&&k==='out'?'#ffd9a0':land(k).glow);drop(x,P.levels[level]+(y||0)+q[0]-.3,-z,c.r,c.g,c.b,q[1])}
  // The night rig (lights.mjs): street lamps, raking lights and landmarks join the same field, so a night costs no more

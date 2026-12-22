@@ -9,6 +9,7 @@ import {define,geometry,solid,lit,mix,PI,tau,sin,cos} from './kit.mjs'
 import {crest} from './props-use.mjs'
 import {board} from './signage.mjs'
 import {every} from './clock.mjs'
+import {since} from './turn.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8',GREEN='#2f5146',GREEN2='#47705f',WOOD='#c4935c'
 const ORDER=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud']
 const HUB=[-46.95,8.05,76],R=3.45
@@ -16,7 +17,7 @@ const arrow=(b,x,z,a,y,s,c)=>b.at(x,y,z,a,()=>{const P=[[0,s],[s*.8,-s*.5],[0,-s
 
 define('sortwheel',b=>{
  for(const z of[-.42,.42]){b.ring(R,.13,0,0,z,{c:ORANGE,n:36});b.ring(R-.42,.06,0,0,z,{c:POP,n:36,m:4});b.ring(R-.2,.045,0,0,z*1.05,{c:WARM,glow:true,n:36,m:4});b.ring(1.35,.06,0,0,z*1.1,{c:ORANGE,n:20,m:4});b.ring(1.2,.03,0,0,z*1.2,{c:WARM,glow:true,n:20,m:4})
-   for(let i=0;i<12;i++){const a=i*tau/12;b.box(.13,R-.5,.09,sin(a)*(R/2+.05),cos(a)*(R/2+.05),z,{c:[NAVY,'#3f6a86'],rz:-a});b.ball(.075,sin(a)*(R-.21),cos(a)*(R-.21),z*1.16,{c:WARM,glow:true,detail:0})}
+   for(let i=0;i<12;i++){const a=i*tau/12;b.box(.13,R-.5,.09,sin(a)*(R/2+.05),cos(a)*(R/2+.05),z,{c:[NAVY,'#3f6a86'],rz:-a});b.ball(.075,sin(a)*(R-.21),cos(a)*(R-.21),z*1.16,{c:WARM,glow:true,gem:1})}
    for(let i=0;i<24;i++){const a=(i+.5)*tau/24;b.box(.24,.1,.05,sin(a)*(R+.02),cos(a)*(R+.02),z*1.3,{c:i%2?INK:POP,rz:-a})}}
  for(let i=0;i<12;i++){const a=i*tau/12;b.cyl(.05,.9,sin(a)*R,cos(a)*R,0,{c:STEEL,rx:PI/2,n:6})
    const L=LANDS[ORDER[i]];b.slab([[-.34,1.0],[.34,1.0],[.6,2.0],[0,2.36],[-.6,2.0]],.07,0,0,0,{c:[L.wall[0],L.wall[1]],rz:-a});b.slab([[-.2,1.3],[.2,1.3],[.3,1.9],[0,2.1],[-.3,1.9]],.12,0,0,0,{c:L.glow,glow:true,rz:-a})}
@@ -48,6 +49,7 @@ export function dockHallRoom({level='0',y=0}){
    for(let i=0;i<6;i++){const z=65.35+i*3.36;if(i>1&&i<5)continue;b.at(-44.52,0,z,-PI/2,()=>bay(3.36,i))}          // east, either side of the wheel
    for(let i=0;i<7;i++)b.at(-68.0+i*3.6,0,83.86,0,()=>bay(3.6,i+1))                                                     // north
    for(let i=0;i<6;i++)b.at(-69.86,0,65.35+i*3.36,PI/2,()=>bay(3.36,i+2))                                               // west, over the doors
+   for(const [x0,x1] of[[-69.7,-60.45],[-57.55,-44.6]]){b.box(x1-x0,2.35,.05,(x0+x1)/2,1.18,83.93,{c:['#17302e','#24504a']});b.box(x1-x0,.09,.08,(x0+x1)/2,2.38,83.92,{c:ORANGE})} // one dado over the old wall stripes
    // behind the wheel: a sunburst of plates, brightest at its heart
    b.at(-44.5,HUB[1],HUB[2],-PI/2,()=>{b.box(10.2,5.2,.1,0,.1,.06,{c:[INK,NAVY]});for(let i=0;i<20;i++){const a=(i+.5)*tau/20;b.slab([[-.2,1.2],[.2,1.2],[.52,4.6-.9*Math.abs(cos(a))-.8*(i%2)],[-.52,4.6-.9*Math.abs(cos(a))-.8*(i%2)]],.08,0,0,-.02,{c:i%2?['#c2662c','#7a3d3a']:['#ffb25e','#c4633f'],rz:-a})}
      b.cyl(1.35,.12,0,0,-.06,{c:POP,rx:PI/2,n:16})
@@ -75,7 +77,7 @@ export function dockHallRoom({level='0',y=0}){
  },'crew',level,0,y,0,0,false)
  // hanging step plates: number, picture of the step, word
  for(const [n,word,x,h,z,a] of[['1','Berth',-65.6,5.15,73.5,PI/2],['2','Check',-60,5.0,65.5,0],['3','Cage',-54.6,5.35,67.6,0],['4','Lifts',-48.4,5.0,61.6,0]]){
-   fit('hall|step',b=>{b.slab([[-1.1,.62],[1.1,.62],[1.35,0],[1.1,-.62],[-1.1,-.62],[-1.35,0]],.16,0,0,0,{c:[ORANGE,'#ffb56e']});b.slab([[-1.02,.53],[1.02,.53],[1.22,0],[1.02,-.53],[-1.02,-.53],[-1.22,0]],.2,0,0,0,{c:INK});for(const s of[-1,1]){b.cyl(.03,6.6,s*.8,3.9,0,{c:INK,n:5});b.box(.3,.06,.1,s*.8,.66,0,{c:POP});for(const f of[-1,1])b.ball(.07,s*1.14,0,f*.13,{c:WARM,glow:true,detail:0})}},'crew',level,x,y+h,z,a,false)
+   fit('hall|step',b=>{b.slab([[-1.1,.62],[1.1,.62],[1.35,0],[1.1,-.62],[-1.1,-.62],[-1.35,0]],.16,0,0,0,{c:[ORANGE,'#ffb56e']});b.slab([[-1.02,.53],[1.02,.53],[1.22,0],[1.02,-.53],[-1.02,-.53],[-1.22,0]],.2,0,0,0,{c:INK});for(const s of[-1,1]){b.cyl(.03,6.6,s*.8,3.9,0,{c:INK,n:5});b.box(.3,.06,.1,s*.8,.66,0,{c:POP});for(const f of[-1,1])b.ball(.07,s*1.14,0,f*.13,{c:WARM,glow:true,gem:1})}},'crew',level,x,y+h,z,a,false)
    for(const f of[0,PI])board({key:'step'+n,level,x,y:y+h,z,ang:a+f,p:{x:0,y:0,w:1.96,h:.94,z:-.11},px:220,draw:(g,W,H,L)=>{g.fillStyle='#ffb52e';g.beginPath();g.arc(H*.52,H/2,H*.4,0,7);g.fill();L(g,n,H*.52,H/2,H*.46,H*.6,INK,'#ffb52e','#ffb52e');L(g,word,H*1.06,H/2,H*.32,W*.48,'#fff4da','#1c1826','#1c1826','left')}})
  }
  // big numerals on the curtains and beside each door, read from the far side of the yard
@@ -87,5 +89,22 @@ export function dockHallRoom({level='0',y=0}){
  const G=new T.Group(),W=new T.Group(),g=geometry('sortwheel');G.position.copy(V(HUB[0],y+HUB[1],HUB[2]));G.rotation.y=-PI/2;G.name='sorting wheel';W.add(new T.Mesh(g.solid,solid),new T.Mesh(g.glow,lit));G.add(W);ctx.group('walls'+level).add(G)
  const q=geometry('sortbasket').solid,im=new T.InstancedMesh(q,solid,12),o=new T.Object3D(),col=new T.Color();im.frustumCulled=false;G.add(im)
  ORDER.forEach((k,i)=>im.setColorAt(i,col.set(mix(LANDS[k].wall[2],LANDS[k].wall[1],.35))))
- every(t=>{const w=t*.11+.13;W.rotation.z=-w;for(let i=0;i<12;i++){const a=w+i*tau/12;o.position.set(R*sin(a),R*cos(a),0);o.rotation.set(0,0,.07*sin(t*.9+i*1.7));o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.instanceMatrix.needsUpdate=true})(0)
+ // on the hour the wheel runs one fast lap and every basket lamp swells
+const L=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial(),12);L.name='basket lamps';L.frustumCulled=false;G.add(L);ORDER.forEach((k,i)=>L.setColorAt(i,col.set(LANDS[k].glow)))
+every(t=>{const s=since(HUB[0],HUB[2]),u=s<0?1:Math.min(1,s/13),show=s<0||s>14?0:Math.min(1,s*1.5,(14-s)*.7),w=t*.11+.13+tau*u*u*u*(u*(u*6-15)+10);W.rotation.z=-w;for(let i=0;i<12;i++){const a=w+i*tau/12;o.position.set(R*sin(a),R*cos(a),0);o.rotation.set(0,0,.07*sin(t*.9+i*1.7));o.updateMatrix();im.setMatrixAt(i,o.matrix);o.position.set((R+.02)*sin(a),R*cos(a)-.12,.66);o.scale.setScalar(.09+.2*show*(.8+.2*sin(t*9+i*2)));o.updateMatrix();L.setMatrixAt(i,o.matrix);o.scale.setScalar(1)}im.instanceMatrix.needsUpdate=L.instanceMatrix.needsUpdate=true})(0)
+}
+
+// ---- The hall's own map and clock, by the crew door in the north wall: what comes in where, and what happens to it next.
+export function hallMap({level='0',y=0}){
+ const X=-62.6,Z=83.55
+ fit('hall|map',b=>{b.chamfer(3.5,2.3,.12,0,2.0,0,{c:[INK,NAVY],r:.06});b.box(3.6,.12,.2,0,3.18,-.03,{c:ORANGE,bevel:.03});b.box(3.6,.08,.16,0,.84,-.03,{c:ORANGE});b.box(3.1,.04,.1,0,3.08,-.12,{c:WARM,glow:true});for(const s of[-1,1])b.box(.14,3.1,.16,s*1.72,1.6,0,{c:NAVY,bevel:.03})
+   for(let i=0;i<4;i++){b.box(.2,.28,.05,-1.2+i*.26,.66,-.08,{c:['#ff7583',POP,'#4cb6b0','#fff4da'][i],bevel:.01})}},'crew',level,X,y+1.0,Z,0,false) // high enough to read over the floor machines
+ board({key:'hallmap',level,x:X,y:y+1.0,z:Z,ang:0,p:{x:0,y:2.0,w:3.2,h:2.05,z:-.07},bg:'#10202e',px:200,draw:(g,W,H,L)=>{
+   const px=x=>W*.05+(x+75)/33*W*.9,pz=z=>H*.93-(z-59)/27*H*.76,R=(a,c,w,d,f,t,k='#10202e',s=.05)=>{g.fillStyle=f;g.fillRect(px(a),pz(c+d),px(a+w)-px(a),pz(c)-pz(c+d));if(t)L(g,t,px(a+w/2),pz(c+d/2),H*s,(px(a+w)-px(a))*.94,k,f,f)}
+   L(g,'Dock hall · follow the amber line',W/2,H*.07,H*.062,W*.94,'#fff4da','#10202e','#10202e')
+   R(-70,60,26,24,'#24455c');for(const [z,n,c] of[[62.5,'1','#ff5fa8'],[71,'2','#2fc4b2'],[78,'3','#2fc4b2']])R(-74.6,z,4.2,5,c,n,'#10202e',.09)
+   g.strokeStyle='#ffb52e';g.lineWidth=H*.022;g.lineJoin='round';g.beginPath();[[-70.4,73.5],[-63.4,73.5],[-63.4,65.8],[-49,65.8],[-49,61]].forEach(([x,z],i)=>g[i?'lineTo':'moveTo'](px(x),pz(z)));g.stroke()
+   R(-69,66.6,4.6,3.6,'#ff5fa8','hold','#3a0a22');R(-69,60.8,4.4,3,'#8a4a6a','reject','#ffe3ee',.04);R(-62.2,60.8,4.4,3,'#2fc4b2','unpack','#10202e',.042);R(-55.6,60.8,4.4,3,'#6fb6ff','inspect','#10202e',.042);R(-61.8,67.6,12.6,11.6,'#4f9f5c','clean stock');R(-46.6,72,1.9,8.8,'#ff9a52');R(-50.4,60,5.4,1.6,'#ffd54a','lifts','#10202e',.042);R(-48.9,80.8,4.4,3,'#c9dde0','office','#10202e',.042)
+   ;[['1',-67.6,73.5],['2',-60.2,65.8],['3',-55.4,67.6],['4',-48.6,64]].forEach(([n,x,z])=>{g.fillStyle='#ffb52e';g.beginPath();g.arc(px(x),pz(z),H*.04,0,7);g.fill();L(g,n,px(x),pz(z),H*.05,H*.07,'#1c1826','#ffb52e','#ffb52e')})
+   g.fillStyle='#ff3a4a';g.beginPath();g.arc(px(X),pz(82.6),H*.026,0,7);g.fill();L(g,'you',px(X)+H*.045,pz(82.6),H*.045,W*.1,'#fff4da','#24455c','#24455c','left')}})
 }

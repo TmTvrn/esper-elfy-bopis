@@ -739,8 +739,8 @@ function yard(){
  group('shell0')
  const cx=-78.6
  // Columns stand between the berths, never in one.
- for(const z of [61,69.25,77,84])box(cx,3.6,z,.4,7.2,.4,NAVY)
- box(cx,7,72.5,.5,.4,23.6,NAVY)
+ for(const z of P.streets?[61,84]:[61,69.25,77,84])box(cx,3.6,z,.4,7.2,.4,NAVY) // two columns and a deep beam: the doors stay in view
+ P.streets?box(cx,6.75,72.5,.42,.9,23.6,NAVY):box(cx,7,72.5,.5,.4,23.6,NAVY)
  for(let k=0;k<4;k++){
    const za=61+k*5.8, zc=za+2.9
    for(const [xe,ye] of [[-70.6,8.2],[-85.2,7.9]]){
@@ -753,6 +753,7 @@ function yard(){
  }
  // Light masts and bollards in the yard; the old yard goo tanks are on the roof above (§15).
  for(const [x,z] of [[-106,62],[-106,80],[-83.5,57.2],[-83.5,83]]){
+   if(P.streets&&z===83)continue
    beam([x,0,z],[x,9,z],.16,NAVY);box(x,9.1,z,1.6,.2,.5,'#2b3558');put('seed',x,8.8,z,.6,.18,.3,'#ffe4a6',0,0,0,true)
  }
  for(const z of [61.7,68.3,70.2,76.8,77.3,83.8])put('post',-71.3,.5,z,.3,1,.3,SAFE)

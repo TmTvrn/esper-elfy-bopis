@@ -27,13 +27,12 @@ spurs(50,74,43,15,7,.2)
 // The far range: uneven summits joined by low saddles, hiding the service sides from the train.
 peak(37,102,47,22,10);peak(28,100,33,10,8);peak(48,105,35,11,9);peak(14,108,32,19,12);peak(6,104,22,9,7)
 peak(83,28,32,8,17);peak(85,37,27,7,9);peak(79,6,23,6,10);peak(82,80,25,8,12);peak(53,55,14,9,3)
-peak(-65,123,40,24,9);peak(-78,120,28,12,8);peak(-48,120,30,13,8);peak(-55,-3.5,6.5,14,2.8)
+peak(-65,123,40,24,9);peak(-78,120,28,12,8);peak(-48,120,30,13,8)
 ridge(50,74,37,102,16,18,6,6);ridge(37,102,14,107,20,19,6,6);ridge(83,29,82,80,10,11,6,6);ridge(83,29,78,6,12,9,5,5);ridge(50,74,82,80,13,12,5,5)
 ridge(14,107,-20,112,16,12,7,6);ridge(-20,112,-48,120,11,18,5,7)
 for(const [x,z,h,r] of [[37,102,47,21],[14,108,32,17],[-65,123,40,24],[83,28,35,12],[82,80,25,11]])spurs(x,z,h,r,6,x)
-// Rock over the west wing, so the store sits inside the mountain from that side as well.
-ridge(-42,6,-43,30,23,21,5,6,10.9);ridge(-43,30,-41,50,21,25,6,5,10.9);peak(-52,12,21,7,8,10.9);peak(-55,31,26,8,9,10.9);peak(-50,46,22,7,7,10.9)
-spurs(-55,31,25,10,5,1.3,10.9)
+// The west rim of the store roof: a crest that looks down on the crew's roof garden and leaves the garden itself to the crew.
+ridge(-41,4,-40.6,28,25,23.5,4.2,4.8,ROOF);ridge(-40.6,28,-41,53,23.5,26,4.8,4.4,ROOF)
 // Cliffs against the back of the building.
 ridge(-43,84.6,-30,84,13,17,3.4,3.6);ridge(-30,84,-16,84.4,17,11,3.6,2.8);ridge(15,84.4,26,84,11,19,2.8,3.8);ridge(26,84,43,83,19,24,3.8,5)
 
@@ -84,7 +83,7 @@ function base(x,z){
    if(z>55.4)return 10.45
    return ROOF
  }
- if(x>-64&&x<=-40.3&&z>0&&z<55.4)return 10.9
+ if(x>-70.4&&x<=-40.3&&z>0&&z<55.4)return 99           // the crew wing: its roof is a garden (park/crew-garden.mjs) with its own green roofs
  if(x>-70.4&&x<=-40.3&&z>55.4&&z<85)return 99          // the freight hall and backstage: no rock indoors
  return GROUND
 }
@@ -143,6 +142,26 @@ function lines(a,b,step,fixed){
  for(let i=0;i+1<marks.length;i++){const n=Math.max(1,Math.round((marks[i+1]-marks[i])/step));for(let k=0;k<n;k++)out.push(marks[i]+(marks[i+1]-marks[i])*k/n)}
  out.push(b);return out
 }
+// The two long skylight roofs beside the crew garden carry a low meadow: thin at the eaves, knee-deep in the middle.
+const SODS=[[-63.05,11.95,7.5,16.1,15.08],[-63.05,30.95,7.5,14.9,15.08]]
+function sods(){
+ const m=mesher()
+ for(const [x0,z0,w,d,y] of SODS){
+   const nx=Math.round(w/1.15),nz=Math.round(d/1.15),P=[]
+   for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){
+     const rim=!i||!j||i===nx||j===nz,u=rim?0:(hash(i+3,j+z0)-.5)*.6,v=rim?0:(hash(j+9,i+z0)-.5)*.6
+     const e=Math.min(i,nx-i,j,nz-j),x=x0+w*i/nx+u,z=z0+d*j/nz+v
+     P.push([x,y+(rim?.1:.24+Math.min(1,e/2)*(1.7*Math.pow(noise(x*.34+5,z*.34),1.6)+.12)),z])}
+   const at=(i,j)=>P[i*(nz+1)+j],tone=(...q)=>{const x=(q[0][0]+q[1][0]+q[2][0])/3,z=(q[0][2]+q[1][2]+q[2][2])/3,h=(q[0][1]+q[1][1]+q[2][1])/3-y
+     return h>1.15?mix(OUT.ame,OUT.sand,.25+.5*hash(x|0,z|0)):mix(OUT.moss,OUT.moss2,clamp(noise(x*.6,z*.6)*.9+hash(x*3|0,z*3|0)*.2))}
+   for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const A=at(i,j),B=at(i+1,j),C=at(i+1,j+1),D=at(i,j+1)
+     if((i+j)%2){m.put(A,B,C,tone(A,B,C));m.put(A,C,D,tone(A,C,D))}else{m.put(A,B,D,tone(A,B,D));m.put(B,C,D,tone(B,C,D))}}
+   for(let i=2;i<nx-1;i++)for(let j=1;j<nz;j++){const [x,h,z]=at(i,j),r=hash(i*5+z0,j*3)
+     if(r<.42)place(['tuft','shrub_c','tuft','shrub_a','tuft','boulder_c'][(i*3+j*5)%6],'out',x,h-.05,z,r*40,.55+r*.7)
+     else if(r>.955)place(['otree_a','otree_c'][(i+j)%2],'out',x,h-.1,z,r*30,.34)}
+ }
+ m.mesh('Mountain · crew roofs')
+}
 export let rockTop
 export function mountain(){
  const xs=lines(-92,98,2.3,[-58,-40.3,-20.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2,85,86.7])
@@ -189,9 +208,19 @@ export function mountain(){
      m.tri(P[a],low[a],low[b],s+a);m.tri(P[a],low[b],P[b],s+b)
    }
  }))
+ // The backs of the rooms beside the Sky station are faced with rock, so the train passes a cliff and no plain wall.
+ for(const [x0,x1] of [[15,40.3],[-20.3,-15]]){
+   const n=Math.ceil((x1-x0)/1.7),ys=[-.3,2.6,5.4,8,10.6]
+   const at=(i,j)=>{const x=x0+(x1-x0)*i/n,top=j===ys.length-1;return[x+(i%n?(hash(i,j+x0)-.5)*.8:0),ys[j]+(j?(hash(j,i+x0)-.5)*(top?2.4:1.1):0),86.55+(top?.1:hash(i*3+x0,j*5)*1.05)]}
+   for(let i=0;i<n;i++)for(let j=0;j<ys.length-1;j++){
+     const a=at(i,j),b=at(i+1,j),c=at(i+1,j+1),d=at(i,j+1),k=i*31+j+x0
+     chunk.north.tri(a,c,b,k);chunk.north.tri(a,d,c,k+.5)
+     if(j===ys.length-2){const back=p=>[p[0],p[1]-.2,86.2];chunk.north.put(d,back(c),c,OUT.moss);chunk.north.put(d,back(d),back(c),OUT.moss)}
+   }
+ }
  for(const [k,m] of Object.entries(chunk))m.mesh('Mountain · '+k)
  rockTop=(x,z)=>{let i=xs.findIndex(v=>v>x)-1,j=zs.findIndex(v=>v>z)-1;const c=cells[i]?.[j];return c?c.top.reduce((a,b)=>a+b)/4:null}
- dress(cells,xs,zs)
+ dress(cells,xs,zs);sods()
 }
 // Kit pieces set on the finished mesh: crags against walls and faces, vines off the lips, life on the ledges.
 function dress(cells,xs,zs){
@@ -214,6 +243,9 @@ function dress(cells,xs,zs){
  // South lip: vines and hung ledges over the facade.
  for(let x=-37;x<=39;x+=4.6)if(Math.abs(x)>10)P('vine',x+hash(x,1),17.4,-2.7,0,.9+hash(x,2)*.6)   // none across the sign
  for(const [x,y,z,s] of [[-30,17.4,-2.1,1.3],[-17,17.8,-2,1],[17,17.6,-2.1,1.2],[27,18.6,-2.2,1.5],[36,17.9,-2.1,1.3],[-49,11.8,-2,1]])P('ledge',x,y,z,0,s)
+ // West rim: greenery hangs down the tall wall over the crew garden, clear of the crew's mural (z 19..45).
+ for(const [z,k] of [[2.4,1.3],[5.2,1],[8.6,1.5],[14.6,1.2],[17.4,1.45],[46.6,1.5],[49.6,1.15],[52.4,1.4]])P('vine',-40.75,19.55+hash(z,2)*.3,z,-PI/2,k)
+ for(const [z,k] of [[1.6,1.2],[11.8,1.5],[18.6,1.1],[45.8,1.2],[53.6,1.3]])P('ledge',-40.9,18.4+hash(z,5),z,-PI/2,k)
  // East parapet: ledges facing the RAIL side.
  for(let z=20;z<=50;z+=7.5){P('ledge',44.6,17.6+hash(z,3),z,-PI/2,1.3);P('vine',45.1,17.8,z+2.6,-PI/2,1.4)}
  // Crags with their lit windows stand proud of the faces: each walks out from inside the rock to where the face is low.

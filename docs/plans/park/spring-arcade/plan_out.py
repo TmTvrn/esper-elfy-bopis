@@ -41,3 +41,7 @@ def lay():
     for x,z in ((45.9,38),(45.9,26.6),(56.6,45),(56.6,28)):put('bin1_yard','','0',x,z,y=.3)
     put('bench_yard','','0',50.8,49.7,SOUTH,y=.3)
     put('clock_star','','0',59.3,37,WEST,y=-.01)
+    # Rail: drinking water, first aid and a fire point on the platform. Lot: bins, a bench, a fire point and a map by the rows.
+    put('water_yard','','0',62.3,19.6,EAST,y=-.01);put('safety_yard','','0',62.3,31,EAST,y=-.01);put('aed_yard','','0',62.3,33.5,EAST,y=-.01)
+    for x,z in ((-57.2,-13.5),(-57.2,-36.7),(-21.4,-36.7)):put('bin1_out','','0',x,z,y=-.01)
+    put('bench_out','','0',-37.9,-13.2,SOUTH,y=-.01);put('safety_yard','','0',-54,-13.3,SOUTH,y=-.01);put('map_yard','','0',-22.8,-13.2,SOUTH,y=-.01)

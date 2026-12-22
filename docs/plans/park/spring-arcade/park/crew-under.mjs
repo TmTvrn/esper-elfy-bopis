@@ -33,7 +33,7 @@ export function rootsBelow({level='B',y=0}){
    for(let i=0;i<8;i++){const a=i*tau/8+.3*n,L=1.8+1.7*rnd(i*3+n),up=i%3,c=cos(a)*1.35,s=sin(a)*.75,qq=(k,h,w)=>[c*k-s*w,H-h,s*k+c*w],w=.34*(i%2?1:-1),p=[qq(.12,-.1,0),qq(.55,.3+.1*up,w*.5),qq(L*.45,.42,w),qq(L*.68,.18,w*.2),qq(L*.88,.3,-w*.7),qq(L*1.08,.5,-w*.2)]
      b.bar(p,t=>.22*(1-t*.8),{c:i%2?BARK:[BARK[0],'#a5775a'],n:6,seg:22})
      b.bar([p[1],[c*.85,H-.85,s*.95],[c*.78+.1*sin(i),H-1.15-.25*rnd(i),s*1.05]],t=>.07*(1-t*.8),{c:TIP,n:5,seg:6})
-     if(i%2===0){const q=[c*.78+.1*sin(i),H-1.2-.25*rnd(i),s*1.05];b.ball(.1,...q,{c:['#ffd98a','#ff9ac0','#a6f58a'][(i/2+n)%3|0],glow:true,detail:1,s:[1,1.35,1]});b.lathe([[.001,.17],[.1,.08],[.12,.02]],...q,{c:'#23705c',n:6})}}
+     if(i%2===0){const q=[c*.78+.1*sin(i),H-1.2-.25*rnd(i),s*1.05];b.ball(.1,...q,{c:['#ffd98a','#ff9ac0','#a6f58a'][(i/2+n)%3|0],glow:true,detail:0,s:[1,1.35,1]});b.lathe([[.001,.17],[.1,.08],[.12,.02]],...q,{c:'#23705c',n:6})}}
    for(let i=0;i<10;i++){const a=i*2.4,r=.5+.9*rnd(i+n*5);b.ball(.16,r*1.2*cos(a),H-.2,r*.8*sin(a),{c:['#23705c','#74c678','#3b8a78'][i%3],detail:0,s:[1.2,.5,1]})}
  },'under',level,x,y,z,0,false)
 }

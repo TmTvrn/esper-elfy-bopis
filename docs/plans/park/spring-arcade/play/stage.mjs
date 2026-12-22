@@ -108,7 +108,7 @@ export class Stage{
    return L.map(b=>{
      const nx=b.stand[0]-b.x,nz=b.stand[1]-b.z,k=Math.hypot(nx,nz)||1,g=piece('orderboard')
      face.forEach(({t},i)=>{const f=new T.Mesh(new T.PlaneGeometry(1.06,.74),new T.MeshBasicMaterial({map:t,toneMapped:false}));f.position.set((i-1)*1.22,2.95,.128);g.add(f)})
-     g.panels=face;g.scale.setScalar(.92);g.position.copy(V(b.stand[0]-nx/k*2.75,this.world.levels[b.l]-.52,b.stand[1]-nz/k*2.75));g.rotation.y=Math.atan2(nx,-nz);g.level=b.l;this.root.add(g);return g})
+     g.panels=face;g.scale.setScalar(.92);g.position.copy(V(b.stand[0]-nx/k*2.75,this.world.levels[b.l]-.1,b.stand[1]-nz/k*2.75));g.rotation.y=Math.atan2(nx,-nz);g.level=b.l;this.root.add(g);return g})
  }
  writeBoard(s){
    if(!this.boards.length)return

@@ -277,7 +277,7 @@ export default function build(){
    [['Apron','dock',APR],['Clock in','clock',CL]],'dock',4.2)
 
  // --- headers on the buildings: wall plates, flush to the facade lines in the brief ---
- plate(()=>'Air freight',-65.38,6.9,72,4.6,.95,-Math.PI/2,'dock',{only:1})
+ if(!ctx.P.streets)plate(()=>'Air freight',-65.38,6.9,72,4.6,.95,-Math.PI/2,'dock',{only:1})
  plate(()=>'Drive up & go',-65.88,4.2,13,4.0,.84,-Math.PI/2,'tide',{only:1})
  plate(()=>'Waste · returns',-70.38,3.5,67,4.0,.8,-Math.PI/2,'coral',{only:1})
 

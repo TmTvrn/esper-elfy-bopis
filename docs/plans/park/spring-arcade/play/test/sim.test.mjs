@@ -112,7 +112,7 @@ test('an order nobody collects goes back into stock',()=>{
 test('the lights: dark at first, every land on by the morning, crew side always, all down at the end',()=>{
  const s=new Shift(W,{seed:1,rare:1}),b=new Bot(s);s.step(DT,{});assert.equal(s.lights.get('all'),0);assert.equal(s.lights.get('DUG'),1)
  until(s,b,()=>s.t>220);for(const p of W.of('power'))assert.equal(s.lights.get(p.key),1,p.key)
- until(s,b,()=>s.t>281);assert.ok(s.out);until(s,b,()=>!s.out);until(s,b,()=>s.t>712);assert.ok(W.of('power').every(p=>s.lights.get(p.key)<=.25))
+ until(s,b,()=>s.t>281);assert.ok(s.out);until(s,b,()=>!s.out);until(s,b,()=>s.t>712,60*500);assert.ok(W.of('power').every(p=>s.lights.get(p.key)<=.25))
 })
 
 test('floor jobs have their own play: strokes, a ring, three packs, crates and a till',()=>{

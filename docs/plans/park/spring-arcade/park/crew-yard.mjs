@@ -2,6 +2,7 @@
 // Everything the park throws away ends here, so each stream has its own colour from the hatch rooms to the truck.
 import {fit} from './walls.mjs'
 import {mix,PI} from './kit.mjs'
+import {board} from './signage.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',PALE='#c9dde0',ORANGE='#ff9a52',INK='#1c1826',POP='#ffd54a',GO='#7dff9a',STEEL='#b7bfc7',STEEL2='#77818e',GREEN='#34564a',GREEN2='#4a6e5a'
 export const STREAMS=[['Card','#c79a66'],['Film','#7ef3ff'],['Food','#86c95d'],['Glass','#4cb6b0'],['Goo','#b4f53a'],['Broken toys','#ff7583']]
 export function wasteYard({level='0',x=-70,z=85,y=0}){
@@ -32,19 +33,19 @@ export function wasteYard({level='0',x=-70,z=85,y=0}){
      b.chamfer(1.9,.1,.62,2.5,.86,-1.5,{c:POP,r:.03});for(const [u,r,q] of[[2.1,.1,.3],[2.62,.14,-.2],[2.95,.08,.5]])b.box(.42,.32,.36,u,.95+r,-1.45,{c:['#a87c4e','#c79a66'],ry:q,rz:q*.4})
      for(const s of[-1,1]){b.cyl(.3,.34,2.5+s*.55,2.72,-.95,{c:[INK,NAVY],rx:PI/2,n:12});b.ring(.3,.05,2.5+s*.55,2.72,-1.13,{c:ORANGE,n:14});b.ball(.22,2.5+s*.55,2.72,-1.08,{c:'#ffe9a8',glow:true,detail:1});b.ball(.09,2.5+s*.5,2.68,-1.29,{c:INK,detail:0});b.box(.62,.1,.3,2.5+s*.55,3.02,-1.02,{c:RED,rz:s*-.22})}
      b.cyl(.13,.75,3.3,2.95,.5,{c:STEEL2,n:8});b.lathe([[.13,0],[.24,.2]],3.3,3.3,.5,{c:ORANGE,n:8})
-     b.chamfer(.44,.62,.14,3.42,1.55,-1.24,{c:PALE,r:.04});b.ball(.07,3.34,1.7,-1.33,{c:GO,glow:true,detail:0});b.ball(.07,3.52,1.7,-1.33,{c:'#ff6a5c',glow:true,detail:0});b.box(.06,.26,.06,3.42,1.44,-1.36,{c:POP,rx:-.5})
+     b.chamfer(.44,.62,.14,3.42,1.55,-1.24,{c:PALE,r:.04});b.ball(.07,3.34,1.7,-1.33,{c:GO,glow:true,gem:1});b.ball(.07,3.52,1.7,-1.33,{c:'#ff6a5c',glow:true,gem:1});b.box(.06,.26,.06,3.42,1.44,-1.36,{c:POP,rx:-.5})
    })
    // ---- baler with a bale half out, and strapped bales beside it
    b.at(10.6,0,2,0,()=>{
      b.box(2.2,2.5,1.7,0,1.28,.5,{c:['#1f5a56','#14878c'],bevel:.1});b.box(1.5,1.0,.08,0,1.75,-.38,{c:INK});b.box(1.36,.86,.05,0,1.75,-.41,{c:STEEL2})
      for(let i=0;i<4;i++)b.box(1.36,.04,.03,0,1.42+i*.22,-.45,{c:INK})
      b.box(1.36,.8,.9,0,.5,-.5,{c:['#a87c4e','#c79a66'],bevel:.03});for(const q of[-.4,0,.4])b.box(.05,.84,.94,q,.5,-.5,{c:INK})
-     b.cyl(.2,.5,0,2.75,.5,{c:STEEL,n:8});b.box(.3,.5,.1,.95,1.4,-.4,{c:POP});b.ball(.05,.95,1.5,-.48,{c:GO,glow:true,detail:0})
+     b.cyl(.2,.5,0,2.75,.5,{c:STEEL,n:8});b.box(.3,.5,.1,.95,1.4,-.4,{c:POP});b.ball(.05,.95,1.5,-.48,{c:GO,glow:true,gem:1})
    })
    for(const [u,v,h] of[[12.1,1.2,0],[12.1,1.2,.82],[12.1,2.2,0]]){b.box(1.1,.78,.85,u,.46+h,v,{c:['#a87c4e','#c79a66'],bevel:.03});for(const q of[-.3,.3])b.box(.05,.82,.89,u+q,.46+h,v,{c:INK})}
    // ---- six sorting chutes on the back wall
    // each stream comes down its own fat pipe and has its own colour, picture and bin shape
-   const mark=[b=>{b.box(.26,.2,.04,0,0,0,{c:'#fff4da'});b.box(.05,.2,.05,0,0,0,{c:INK})},b=>{for(const k of[-1,0,1])b.bar([[-.14,k*.08,0],[-.04,k*.08+.04,0],[.05,k*.08-.04,0],[.14,k*.08,0]],.018,{c:'#0f2a34',n:5})},b=>{b.ball(.11,0,-.02,0,{c:'#fff4da',detail:1,s:[1,1,.4]});b.box(.03,.12,.04,.03,.12,0,{c:INK,rz:-.4})},b=>b.lathe([[.08,-.15],[.09,.02],[.035,.08],[.035,.16]],0,0,0,{c:'#eafffb',n:8,s:[1,1,.4]}),b=>b.lathe([[.001,.17],[.09,-.02],[.06,-.1],[.001,-.13]],0,0,0,{c:'#26450f',n:8,s:[1,1,.4]}),b=>{b.ball(.1,0,0,0,{c:'#fff4da',detail:1,s:[1,1,.4]});for(const k of[-1,1])b.ball(.05,k*.09,.09,0,{c:'#fff4da',detail:0,s:[1,1,.5]});b.box(.02,.2,.09,.01,0,0,{c:INK,rz:.5})}]
+   const mark=[b=>{b.box(.26,.2,.04,0,0,0,{c:'#fff4da'});b.box(.05,.2,.05,0,0,0,{c:INK})},b=>{for(const k of[-1,0,1])b.bar([[-.14,k*.08,0],[-.04,k*.08+.04,0],[.05,k*.08-.04,0],[.14,k*.08,0]],.018,{c:'#0f2a34',n:5})},b=>{b.ball(.11,0,-.02,0,{c:'#fff4da',detail:1,s:[1,1,.4]});b.box(.03,.12,.04,.03,.12,0,{c:INK,rz:-.4})},b=>b.lathe([[.08,-.15],[.09,.02],[.035,.08],[.035,.16]],0,0,0,{c:'#eafffb',n:8,s:[1,1,.4]}),b=>b.lathe([[.001,.17],[.09,-.02],[.06,-.1],[.001,-.13]],0,0,0,{c:'#26450f',n:8,s:[1,1,.4]}),b=>{b.ball(.1,0,0,0,{c:'#fff4da',detail:0,s:[1,1,.4]});for(const k of[-1,1])b.ball(.05,k*.09,.09,0,{c:'#fff4da',gem:1,s:[1,1,.5]});b.box(.02,.2,.09,.01,0,0,{c:INK,rz:.5})}]
    STREAMS.forEach(([,c],i)=>b.at(8.15+i*.78,0,D-.75,0,()=>{
      const L=mix(c,'#ffffff',.22),Q=mix(c,INK,.45);b.lathe([[.27,0],[.35,.12],[.36,.86],[.3,1.02]],0,.02,0,{c:[Q,c],n:i%2?6:12,s:[1,1,.94]});b.cyl(.36,.07,0,1.02,0,{c:INK,n:i%2?6:12});b.lathe([[.32,0],[.22,.13],[.2,.13]],0,1.05,0,{c:L,n:12});b.cyl(.2,.03,0,1.165,0,{c:'#120d1a',n:12})
      b.bar([[0,3.3,.3],[0,2.6,.3],[0,2.3,.16]],.17,{c:[Q,c],n:9});b.ring(.19,.045,0,2.72,.3,{c:ORANGE,rx:PI/2,n:12});b.ring(.19,.05,0,2.31,.17,{c:L,rx:PI/2-.5,n:12})
@@ -71,4 +72,35 @@ export function dockOffice({level='0',x,z,y=0}){
    b.box(.9,.9,.5,3.7,.45,D-.4,{c:PALE,bevel:.04});b.lathe([[.1,0],[.13,.12],[.07,.24],[.02,.27]],3.55,.9,D-.4,{c:'#d2363c',n:8});for(const k of[0,1,2])b.cyl(.045,.1,3.85+k*.1,.95,D-.45,{c:['#ff7583','#ffd54a','#4cb6b0'][k],n:7})
    b.box(1.2,.7,.05,2.2,1.85,D-.13,{c:'#e9e1d0',bevel:.02});for(let k=0;k<7;k++)b.box(.26,.2,.02,1.78+.29*(k%4),2.0-.28*(k>3),D-.17,{c:['#ffd54a','#7ef3ff','#ff9a52','#7fc58a'][k%4]})
  },'crew',level,x,y,z,0,false)
+}
+
+// ---- Everything that tells a driver where to go hangs from the canopy, so nothing stands between the gate and the doors.
+// Berth boards on the front edge, the two steps of the job between them, and a lamp on each bracket.
+const UP=(b,w,h,c,top)=>{for(const s of[-1,1]){b.box(.1,top-h/2,.1,s*w*.36,(top+h/2)/2,0,{c:NAVY});b.box(.34,.1,.3,s*w*.36,top-.05,0,{c:ORANGE,bevel:.03})}
+ b.chamfer(w+.3,h+.24,.2,0,0,0,{c:[INK,NAVY],r:.05});for(const s of[-1,1])b.box(w+.1,.05,.24,0,s*(h/2+.05),0,{c,glow:true})}
+export function yardSigns({level='0',y=0}){
+ const hang=(key,text,x,z,h,w,t,top,c,deep,{num,px=130}={})=>{fit('ys|'+key,b=>UP(b,w,t,c,top),'crew',level,x,y+h,z,-PI/2,false)
+   for(const a of[-PI/2,PI/2])board({key:'ys'+key,level,x,y:y+h,z,ang:a,p:{x:0,y:0,w,h:t,z:-.11},bg:deep,px,draw:(g,W,H,L)=>{if(num){g.fillStyle=c;g.beginPath();g.arc(H*.55,H/2,H*.42,0,7);g.fill();L(g,num,H*.55,H/2,H*.62,H*.7,INK,c,c);L(g,text,H*1.12,H/2,H*.52,W-H*1.3,'#fff4da',deep,deep,'left')}else L(g,text,W/2,H/2,H*.62,W*.92,'#fff4da',deep,deep)}})}
+ // the canopy's underside runs from 7.75 m at the front edge to 7.0 m over the columns
+ hang('b1','Returns',-84.3,65,6.55,3.7,.86,1.1,'#ff5fa8','#6e1040',{num:'1'});hang('b2','Inbound',-84.3,73.5,6.55,3.7,.86,1.1,'#2fc4b2','#103e47',{num:'2'});hang('b3','Inbound',-84.3,80.5,6.55,3.7,.86,1.1,'#2fc4b2','#103e47',{num:'3'})
+ hang('un','Unload',-84.3,69.25,6.55,2.5,.62,1.1,'#ffc93f','#1d3550');hang('sc','Scan',-77.6,73.5,6.05,2.3,.6,.95,'#7ef3ff','#1d3550');hang('af','Air freight',-73.2,77,6.75,4.6,.8,.85,'#ffc93f','#251e40',{px:110})
+ // berth 4 has its board on the waste yard's own gable
+ fit('ys|b4',b=>{b.chamfer(3.6,1.0,.14,0,0,0,{c:[INK,NAVY],r:.05});for(const s of[-1,1])b.box(3.4,.05,.18,0,s*.45,0,{c:'#c79a66',glow:true});for(const s of[-1,1])b.box(.12,1.1,.4,s*1.5,-.2,.2,{c:ORANGE})},'crew',level,-70.45,y+4.25,87.7,-PI/2,false)
+ board({key:'ysb4',level,x:-70.45,y:y+4.25,z:87.7,ang:-PI/2,p:{x:0,y:0,w:3.3,h:.78,z:-.08},bg:'#4a2f1c',px:130,draw:(g,W,H,L)=>{g.fillStyle='#e0a868';g.beginPath();g.arc(H*.55,H/2,H*.42,0,7);g.fill();L(g,'4',H*.55,H/2,H*.62,H*.7,INK,'#e0a868','#e0a868');L(g,'Waste',H*1.12,H/2,H*.56,W-H*1.3,'#fff4da','#4a2f1c','#4a2f1c','left')}})
+ fit('ys|scan',b=>{ // the scan bar over the pallet road: a lit rib under the canopy and two knee-high eyes beside the road
+   b.at(-77.6,0,73.5,-PI/2,()=>{b.box(2.9,.2,.34,0,5.45,0,{c:[NAVY,'#4c7ea0'],bevel:.05});b.box(2.7,.05,.2,0,5.34,0,{c:'#7ef3ff',glow:true});for(const s of[-1,1]){b.chamfer(.36,.8,.36,s*1.5,.42,0,{c:[NAVY,'#4c7ea0'],r:.06});b.chamfer(.42,.1,.42,s*1.5,.86,0,{c:POP,r:.03});b.ball(.13,s*1.32,.6,0,{c:'#7ef3ff',glow:true,detail:1})}})
+   for(const s of[-1,1])b.box(.46,.07,23,-78.6,6.75+s*.47,72.5,{c:ORANGE});b.box(.05,.05,22,-78.84,6.75,72.5,{c:WARM2,glow:true})
+   for(const z of[61,84])for(const s of[-1,1])b.bar([[-78.6,5.0,z],[-78.6,6.4,z+(z<70?1:-1)*1.7]],.09,{c:ORANGE,n:5})
+   // bell lamps between the boards, where three masts used to stand
+   for(const [x,z] of[[-82.2,62.6],[-82.2,69.25],[-82.2,82.8],[-74.6,67.6],[-74.6,82.4]]){b.cyl(.03,1.0,x,7.0,z,{c:INK,n:5});b.lathe([[.08,.5],[.2,.42],[.5,.06],[.54,0]],x,6.05,z,{c:[NAVY,ORANGE],n:12});b.cyl(.4,.05,x,6.07,z,{c:WARM2,glow:true,n:12})}
+ },'crew',level,0,y,0,0,false)
+}
+const WARM2='#ffe4a6'
+// ---- Drive Up: two bell lamps over every bay, each with a ring in the colour of its number.
+const BAY=['#3fd0c0','#ffb845','#ff7f6e','#6fb6ff']
+export function bayLamps({level='0',y=0}){
+ const lamp=(c,x,h,z,s=1)=>fit('bl|'+c+s,b=>{b.cyl(.025,.5,0,.62,0,{c:INK,n:5});b.cyl(.13,.05,0,.86,0,{c:ORANGE,n:8});b.lathe([[.06,.42],[.17,.36],[.24,.2],[.46*s,.02],[.5*s,0]],0,0,0,{c:[mix(NAVY,INK,.3),'#3f6a86'],n:12});b.ring(.5*s,.055,0,.0,0,{c,glow:true,rx:PI/2,n:16,m:4});b.lathe([[.001,-.1],[.2*s,-.05],[.33*s,.05]],0,0,0,{c:WARM2,glow:true,n:10})},'crew',level,x,y+h,z,0,false)
+ fit('bl|ribs',b=>{for(let k=0;k<4;k++){const y0=3.7-(k%2)*.35-.13,z=k*8+4;for(const x of[-81.6,-76.5,-71.6]){b.box(.22,.12,7.6,x,y0-.06,z,{c:['#3f6a86','#6fa0b4'],bevel:.02});b.box(.07,.03,7.0,x,y0-.13,z,{c:'#ffd9a0',glow:true})}for(const q of[-3.7,0,3.7])b.box(11.6,.09,.16,-76.65,y0-.04,z+q,{c:mix(BAY[k],INK,.35)})}for(let i=0;i<5;i++)b.box(5.2,.1,.18,-92.6,3.4,8.7+i*3.4,{c:mix(BAY[i%4],INK,.35)})},'crew',level,0,y,0,0,false)
+ for(let k=0;k<4;k++){const h=3.7-(k%2)*.35-1.02;for(const j of[0,1])for(const x of[-79.4,-73.6])lamp(BAY[k],x,h,k*8+2+j*4)}
+ for(let i=0;i<4;i++)for(const x of[-91.4])lamp(BAY[(i+1)%4],x,2.44,10.25+i*3.5,1.15)
 }

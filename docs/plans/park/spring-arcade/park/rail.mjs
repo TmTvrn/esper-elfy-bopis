@@ -3,6 +3,7 @@
 import {ctx} from '../model.mjs'
 import {place} from './kit.mjs'
 import {OUT} from './props-out.mjs'
+import {moonRow,flaps} from './hour.mjs'
 import {ribbon,fall} from './water.mjs'
 
 export const DOORS=[-8.8,-5.2,-1.8,1.8,5.2,8.8].map(u=>18+u)
@@ -168,6 +169,12 @@ export function rail(){
  for(let i=0;i<=16;i++){const t=.75+i/16*4.5,r=1.05,w=.12+.34*Math.sin(Math.PI*i/16)
   box(51.2+Math.cos(t)*r,1.75+Math.sin(t)*r,44.4,.34,w,.2,'#ffe9a8',0,0,t+Math.PI/2,true)}
  for(const [x,y] of [[52.1,2.5],[52.35,1.7],[51.6,2.05]])put('stone',x,y,44.4,.12,.18,.12,'#bde8ff',0,0,0,true)
+
+ // ---- on the hour: moon lamps along the Moon terrace, and the departure flaps turn over ----
+ const moons=[];for(let i=0;i<9;i++){const x=46+i*1.35;if(x>49.4&&x<52.6)continue;moons.push([x,.98,37]);beam([x,.7,37],[x,.9,37],.04,gold)}
+ moonRow(moons,[51,37])
+ slab(62.1,62.24,15.55,17.25,2.36,2.66,gold)
+ flaps([0,1,2,3,4,5,6,7].map(i=>[62.28,2.51,15.71+i*.2]),EAST)
 
  // ---- trellises with climbers over the plain stretches of the building's wall ----
  for(const [z0,z1] of [[22.6,27.6],[28.2,32.4],[37.4,42.2],[43,47.8],[48.6,53.4]]){

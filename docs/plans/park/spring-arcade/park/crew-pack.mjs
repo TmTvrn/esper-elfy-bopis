@@ -32,7 +32,7 @@ define('bench_pack',b=>{
  // on the back of the board: sheets of wrapping paper, one for every land, for the bench behind
  for(let i=0;i<9;i++){const c=['#c4633f','#2fb8b0','#8b6fd6','#ffd54a','#d44bb0','#5fb88c','#f3e2bd','#d2563f','#5d7f9a'][i],x=-2.2+i*.55;b.box(.42,.5,.02,x,1.6,.515,{c:[mix(c,INK,.2),c]});b.box(.44,.03,.05,x,1.87,.52,{c:ORANGE});for(let k=0;k<3;k++)b.box(.42,.035,.024,x,1.45+k*.14,.518,{c:mix(c,'#ffffff',.35),rz:.18})}
  // parcel chute: a round mouth with a sprung flap at the right end
- b.chamfer(.86,.94,.62,2.2,1.44,.18,{c:[NAVY,BLUE],r:.08});b.cyl(.33,.08,2.2,1.44,-.14,{c:ORANGE,rx:PI/2,n:14});b.cyl(.27,.1,2.2,1.44,-.145,{c:INK,rx:PI/2,n:14});for(let i=0;i<5;i++)b.box(.09,.44,.02,2.0+i*.1,1.42,-.2,{c:'#2f9aa0',rz:(i-2)*.05});for(let i=0;i<8;i++)b.ball(.022,2.2+.3*cos(i*PI/4),1.44+.3*sin(i*PI/4),-.19,{c:WARM,glow:true,detail:0})
+ b.chamfer(.86,.94,.62,2.2,1.44,.18,{c:[NAVY,BLUE],r:.08});b.cyl(.33,.08,2.2,1.44,-.14,{c:ORANGE,rx:PI/2,n:14});b.cyl(.27,.1,2.2,1.44,-.145,{c:INK,rx:PI/2,n:14});for(let i=0;i<5;i++)b.box(.09,.44,.02,2.0+i*.1,1.42,-.2,{c:'#2f9aa0',rz:(i-2)*.05});for(let i=0;i<8;i++)b.ball(.022,2.2+.3*cos(i*PI/4),1.44+.3*sin(i*PI/4),-.19,{c:WARM,glow:true,gem:1})
  for(let i=0;i<4;i++)b.cyl(.03,.5,2.2,1.02,-.48+i*.09,{c:STEEL,rz:PI/2,n:6})
  // the lamp over the bench: the brightest thing in the crew wing
  b.chamfer(5.0,.13,.5,0,2.52,.05,{c:[NAVY,ORANGE],r:.05,top:[1,.5]});b.box(4.8,.03,.3,0,2.45,.05,{c:'#ffe9b8',glow:true});for(const x of[-2.6,2.6])b.bar([[x,2.4,.46],[x*.95,2.52,.2]],.03,{c:NAVY,n:5})
@@ -43,7 +43,7 @@ define('ready_shelf',b=>{
  b.chamfer(W,.16,.66,0,.08,0,{c:INK,r:.03});for(const x of[-1.32,-.66,0,.66,1.32])b.box(.07,2.1,.62,x,1.1,0,{c:[NAVY,BLUE]});for(const y of[.2,.84,1.48,2.12]){b.box(W,.05,.62,0,y,0,{c:WOOD});b.box(W,.09,.03,0,y-.01,-.32,{c:ORANGE})}
  b.box(W,2.1,.04,0,1.1,.3,{c:'#2a3a4e'});b.chamfer(W+.14,.2,.74,0,2.26,0,{c:ORANGE,r:.06});b.box(W-.3,.03,.08,0,2.15,-.34,{c:'#ffe9b8',glow:true})
  for(let r=0;r<3;r++)for(let k=0;k<4;k++){if((r*4+k)%6===4)continue;const c=['#ffb845','#8fdcff','#8b6fd6','#4cb6b0'][(k+r)%4],x=-.99+k*.66,y=.24+r*.64
-   b.chamfer(.52,.32,.48,x,y+.17,-.02,{c:[mix(c,INK,.35),c],r:.03});b.box(.55,.04,.51,x,y+.32,-.02,{c:mix(c,'#ffffff',.25)});b.box(.2,.12,.18,x-.08,y+.4,0,{c:KRAFT,ry:.3});if((r+k)%2)b.ball(.08,x+.12,y+.4,-.04,{c:PINK,detail:0});b.box(.16,.05,.02,x,y+.2,-.27,{c:INK})}
+   b.chamfer(.52,.32,.48,x,y+.17,-.02,{c:[mix(c,INK,.35),c],r:.03});b.box(.55,.04,.51,x,y+.32,-.02,{c:mix(c,'#ffffff',.25)});b.box(.2,.12,.18,x-.08,y+.4,0,{c:KRAFT,ry:.3});if((r+k)%2)b.ball(.08,x+.12,y+.4,-.04,{c:PINK,gem:1});b.box(.16,.05,.02,x,y+.2,-.27,{c:INK})}
 })
 export function packRoom({level='0',y=0}){
  const at=(name,x,z,a)=>place(name,level,x,y,z,a)
@@ -59,8 +59,26 @@ export function packRoom({level='0',y=0}){
    const T=[[-63.2,10.02,4.72],[-63.2,14.72,4.88],[-58.8,18.23,5.04]]
    for(const [x,z,h] of T){const path=[[x,1.95,z],[x,h,z],[-65.05,h,z<17?z:17.1],[-65.05,h,17.1],[-65.05,2.4,17.1]].filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1],p[2]-a[i-1][2])>.05)
      b.bar(path,.24,{c:'#2fd0d6',glass:true,smooth:false,n:10})
-     for(let i=1;i<path.length;i++){const a=path[i-1],c=path[i],L=Math.hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2]),n=Math.max(1,Math.round(L/1.5));for(let k=0;k<=n;k++){const t=k/n,p=a.map((v,j)=>v+(c[j]-v)*t),up=Math.abs(c[1]-a[1])>.1,ew=Math.abs(c[0]-a[0])>.1;b.ring(.26,.05,...p,{c:ORANGE,n:12,m:5,rx:up?PI/2:0,ry:!up&&ew?PI/2:0});if(k<n&&(k+i)%2===0)b.box(.26,.2,.26,...a.map((v,j)=>v+(c[j]-v)*(t+.5/n)),{c:[KRAFT,PINK,TEAL][(k+i)%3],ry:.3})}}}
-   // verify stand beside the aisle: scan arch at hand height
-   b.at(-58.1,0,12.75,PI/2,()=>{b.chamfer(.5,.95,.5,0,.48,0,{c:[NAVY,BLUE],r:.06});b.chamfer(.56,.06,.56,0,.97,0,{c:ORANGE,r:.02});b.box(.42,.3,.06,0,1.25,.12,{c:INK,rx:-.25,bevel:.02});b.box(.35,.22,.02,0,1.25,.08,{c:'#9eeee4',glow:true,rx:-.25})})
+     for(let i=1;i<path.length;i++){const a=path[i-1],c=path[i],L=Math.hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2]),n=Math.max(1,Math.round(L/1.5));for(let k=0;k<=n;k++){const t=k/n,p=a.map((v,j)=>v+(c[j]-v)*t),up=Math.abs(c[1]-a[1])>.1,ew=Math.abs(c[0]-a[0])>.1;b.ring(.26,.05,...p,{c:ORANGE,n:10,m:3,rx:up?PI/2:0,ry:!up&&ew?PI/2:0});if(k<n&&(k+i)%2===0)b.box(.26,.2,.26,...a.map((v,j)=>v+(c[j]-v)*(t+.5/n)),{c:[KRAFT,PINK,TEAL][(k+i)%3],ry:.3})}}}
+   // the check stand, right beside the gate: read the bay number once more before the order leaves
+   b.at(-64.35,0,8.95,PI/2,()=>{b.chamfer(.5,.95,.5,0,.48,0,{c:[NAVY,BLUE],r:.06});b.chamfer(.56,.06,.56,0,.97,0,{c:ORANGE,r:.02});b.box(.42,.3,.06,0,1.25,.12,{c:INK,rx:-.25,bevel:.02});b.box(.35,.22,.02,0,1.25,.08,{c:'#9eeee4',glow:true,rx:-.25})})
  },'crew',level,0,y,0,0,false)
+ stations({level,y})
 }
+// The four steps, left to right as you come in from the clock: one long beam with a panel each, and the same number, colour
+// and lamp again over the place itself and on its floor.
+export const STEPS=[['1','Stage','#ffb52e',-56.6,-57.2,13],['2','Pack','#ff7f9f',-59.35,-61,12.55],['3','Check','#5fe0ff',-62.1,-64.1,8.6],['4','Hand off','#7dff9a',-64.75,-64.55,11.75]]
+function stations({level,y}){
+ const Z=21.2,H=3.2
+ fit('pack|beam',b=>{b.box(11.3,.16,.2,-60.7,H+.58,Z,{c:[NAVY,BLUE],bevel:.04});for(const x of[-65.7,-61.4,-57.4])b.cyl(.03,.9,x,H+1.1,Z,{c:INK,n:5});STEPS.forEach(([,,c,x],i)=>{const w=i>2?2.05:2.5;b.slab([[-w/2,-.42],[w/2-.18,-.42],[w/2,0],[w/2-.18,.42],[-w/2,.42]].map(([u,v])=>[-u,v]),.12,x,H,Z,{c:[INK,NAVY]});b.box(w-.24,.05,.18,x,H-.47,Z,{c,glow:true});for(const s of[-1,1])b.box(.07,.2,.07,x+s*w*.35,H+.47,Z,{c:ORANGE})})},'crew',level,0,y,0,0,false)
+ STEPS.forEach(([n,t,c,x,sx,sz],i)=>{const w=i>2?1.75:2.15,draw=(g,W,H,L)=>{g.fillStyle=c;g.beginPath();g.arc(H*.5,H/2,H*.45,0,7);g.fill();L(g,n,H*.5,H/2,H*.68,H*.7,INK,c,c);L(g,t,H*1.08,H/2,H*.46,W-H*1.15,'#fff4da','#1c1826','#1c1826','left')}
+   // read from the north door, and from the bays on the way back in
+   for(const a of[PI,0])board({key:'step'+n+(a?'n':'s'),level,x,y:y+H,z:Z,ang:a,p:{x:a?.06:-.06,y:0,w,h:.68,z:-.068},px:200,bg:'#1c1826',draw})
+   fit('pack|lamp'+n,b=>{b.cyl(.022,1.0,0,.8,0,{c:INK,n:5});b.lathe([[.07,.36],[.2,.3],[.4,.05],[.46,0]],0,0,0,{c,n:14});b.lathe([[.07,.36],[.2,.3],[.4,.05],[.46,0]],0,-.012,0,{c:mix(c,INK,.3),n:14});b.cyl(.36,.05,0,.02,0,{c:mix(c,'#ffffff',.35),glow:true,n:12});b.ring(.46,.03,0,0,0,{c,glow:true,rx:PI/2,n:16,m:4})},'crew',level,sx,y+3.15,sz,0,false)
+   const fx=[-57.9,-61,-63.6,-63.1][i],fz=[15.6,12.55,8.0,11.75][i],r=i===2?.5:.72
+   fit('pack|disc'+n,b=>{b.cyl(r,.008,0,.004,0,{c:INK,n:24});b.ring(r*.92,.03,0,.006,0,{c,rx:PI/2,n:24,m:3})},'crew',level,fx,y+.035,fz,0,false)
+   floorDigit(level,fx,y+.052,fz,n,c,r)})
+}
+// a number painted on the floor, its foot towards the north door
+const DIGIT={1:[[0,.62,0,-.62,.2],[-.2,.42,.02,.62,.16]],2:[[-.32,.6,.3,.6,.2],[.3,.6,.3,.02,.2],[-.32,.02,.3,.02,.2],[-.32,.02,-.32,-.6,.2],[-.32,-.6,.34,-.6,.2]],3:[[-.32,.6,.3,.6,.2],[.3,.6,.3,-.6,.2],[-.18,.02,.3,.02,.2],[-.32,-.6,.3,-.6,.2]],4:[[-.32,.62,-.32,-.05,.2],[-.32,-.05,.36,-.05,.2],[.2,.62,.2,-.64,.2]]}
+function floorDigit(level,x,y,z,n,c,r){fit('pack|dig'+n,b=>{for(const [u,v,p,q,w] of DIGIT[n]){const L=Math.hypot(p-u,q-v)+w;b.box(L*r,.008,w*r,(u+p)/2*r,0,(v+q)/2*r,{c,ry:Math.atan2(q-v,p-u)})}},'crew',level,x,y,z,PI,false)}

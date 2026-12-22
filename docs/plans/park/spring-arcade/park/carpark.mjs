@@ -4,6 +4,7 @@ import {ctx} from '../model.mjs'
 import {define,place,mix,PI,sin,cos} from './kit.mjs'
 import {OUT} from './props-out.mjs'
 import {lawn} from './shore.mjs'
+import {totems} from './hour.mjs'
 
 const h=(a,b=0)=>{const t=Math.sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)}
 export const CORAL='#ff7a70',LAGOON='#39d8e6'
@@ -40,12 +41,15 @@ export function carpark(){
   else{place('shrub_a','out',x,0,hz,i,.8);place('tuft','out',x+.7,0,hz,i,1.5)}
  }
  row(-14.8,-14.15,LAGOON,-19.5);row(-35.2,-35.85,CORAL,-18)   // the north row stops short of the paved way in
+ const tops=[],ties=[]
  // row posts at both ends and at the crossing: the name stands on them (plan signs), the colour is seen from afar
  for(const [z,c,xs] of [[-35.05,CORAL,[-57.2,-37.9,-17.6]],[-14.95,LAGOON,[-57.2,-37.9,-20.2]]])for(const x of xs){
   beam([x,0,z],[x,3.5,z],.13,'#343253');box(x,.12,z,.44,.24,.44,c)
   for(const y of [2.02,2.16])box(x,y,z,.3,.07,.3,c)
-  put('stone',x,3.66,z,.34,.46,.34,c,0,0,0,true)
+  tops.push([x,3.68,z]);ties.push(c);beam([x,3.66,z],[x+.45,4.5,z],.012,'#f6ead6')
  }
+
+ totems(tops,ties)
 
  // ---- the covered walk: along the guest walk, past the bend, to the arch ----
  const teal='#1a9196',gold='#f0bd55'

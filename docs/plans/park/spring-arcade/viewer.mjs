@@ -48,6 +48,7 @@ import {night as streetNight} from './park/surfaces.mjs'
 import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound.mjs'
 import {headcount} from './park/motion.mjs'
 import {page} from './park/page.mjs'
+import {prune} from './park/near.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
 ;(async()=>{ // one function, so the loading bar can paint between the steps; keep new lines inside it
@@ -60,7 +61,7 @@ world.add(sun,sky)
 kit(world)
 // Regions: where each finished room and cluster was modelled, and where the plan puts it now.
 setRegions(ctx.P.moves)
-const build=steps=>{for(const [name,step] of Object.entries(steps)){ctx.src=name;step()}ctx.src=''}
+const build=steps=>{for(const [name,step] of Object.entries(steps)){ctx.src=name;const t=performance.now();step();(ctx.times??={})[name]=Math.round(performance.now()-t)}ctx.src=''}
 await step('Shaping the mountain')
 build({site,structure,spring,arrival,skyCoach,treeStation})
 paintSky(horizon())
@@ -322,8 +323,9 @@ let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray
 // Sculpts arrive after the build. Move them the same way.
 let leaned   // what park/lean.mjs saved
 lostPicture(renderer.domElement)
-const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();if(!location.search.includes('fat'))leaned=lean(renderer,world);visible.reset();dirty=true})
+const ready=castReady().then(()=>{moveObjects();prune(world);world.updateMatrixWorld(true);startMoves();wireLight(world);castSun();show();if(!location.search.includes('fat'))leaned=lean(renderer,world);visible.reset();dirty=true})
 // Kit batches and their group transforms are static after construction.
+prune(world)
 world.updateMatrixWorld(true)
 wireLight(world)
 const filled=fillField(world),castSun=sunShadow(renderer,sun,world),lens=makeLens(renderer)

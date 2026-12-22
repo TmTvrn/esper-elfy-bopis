@@ -300,14 +300,16 @@ function apron(e){
    flatLabel(n,-79.5,TOP.B2,zm,2.8,2.8,deep,K.cream)
    flatLabel(role,-76,TOP.B2,zm-1.6,4.2,.8,deep,K.cream)
    // Raised berth head pylon (clear headroom 3.74 m above berth slab, 3.38 m span) with outward & inward plates proud of bezel.
+   if(!ctx.P.streets){ // the hung boards are in park/crew-yard.mjs
    for(const dz of [-1.75,1.75])beam([-84.45,0,zm+dz],[-84.45,4.35,zm+dz],.06,K.ink)
    box(-84.45,4.25,zm,.08,.78,3.6,K.ink2)
    box(-84.45,4.65,zm,.1,.05,3.64,col,0,0,0,true);box(-84.45,3.85,zm,.1,.05,3.64,col,0,0,0,true)
    sign(`Berth ${n}  ·  ${role}`,-84.505,4.25,zm,3.3,.62,deep,-Math.PI/2,K.cream)
    sign(`Berth ${n}  ·  ${role}`,-84.395,4.25,zm,3.3,.62,deep,Math.PI/2,K.cream)
+   }
    // Door light pole placed clear of the z=77 pallet road & Door 4 turning pocket (Berth 4 pole sits north at z1+0.35).
    const lx=-71.2,lz=n==='4'?z1+.35:z0-.32
-   beam([lx,0,lz],[lx,3.65,lz],.055,K.ink);box(lx,3.75,lz,.3,.5,.3,K.ink2);put('seed',lx-.17,3.87,lz,.04,.09,.09,K.green,0,0,0,true);put('seed',lx-.17,3.65,lz,.04,.09,.09,K.red,0,0,0,true)
+   if(!ctx.P.streets)beam([lx,0,lz],[lx,3.65,lz],.055,K.ink);box(lx,3.75,lz,.3,.5,.3,K.ink2);put('seed',lx-.17,3.87,lz,.04,.09,.09,K.green,0,0,0,true);put('seed',lx-.17,3.65,lz,.04,.09,.09,K.red,0,0,0,true)
    box(lx,4.1,lz,.9,.12,.2,K.cream,0,0,0,true)
  }
  // Berth 1: a hover-van, rear to the dock. Berth 2: waste skip on the berth (see waste()).
@@ -321,19 +323,19 @@ function apron(e){
   for(let i=0;i<4;i++)f.B(-2.4+i*1.6,.13,0,.5,.22,2.6,K.teal,true)}
  crew(-72.6,63.6,Math.PI,K.mag,{skin:1,tool:2});pallet(-72.4,66.4,0,{y:TOP.B1,cls:K.mag,h:1.2,seed:7})
  // ---- Scan arch over the pallet road, sized for Stack Shift forklift clearance (3.61 m clear headroom, 2.56 m between posts).
- {const x=-77.2
+ if(!ctx.P.streets){const x=-77.2
   for(const z of [72.05,74.95]){box(x,2.025,z,.34,4.05,.34,K.tealD);slab([x-.32,z-.32,.64,.64],TOP.Z3,K.amber)}
   box(x,4.05,73.5,.45,.4,3.3,K.tealD);box(x,3.82,73.5,.2,.06,2.9,K.cream,0,0,0,true)
   box(x,4.46,73.5,.44,.54,2.48,K.ink2)
   sign('Scan',x-.24,4.46,73.5,2.4,.5,K.tealX,-Math.PI/2,K.cream);sign('Scan',x+.24,4.46,73.5,2.4,.5,K.tealX,Math.PI/2,K.cream)
   put('seed',x,3.76,73.5,.14,.06,.14,K.cream,0,0,0,true)}
  // Station signs along the line, one family: 1 Unload at the pad, 2 Scan, then 3 Unpack, 4 Inspect inside.
- {beam([-85.2,0,70.3],[-85.2,3.9,70.3],.05,K.ink);sign('Unload',-85.2,4.2,70.3,2.3,.52,K.tealX,-Math.PI/2,K.cream);sign('Unload',-85.15,4.2,70.3,2.3,.52,K.tealX,Math.PI/2,K.cream)}
+ if(!ctx.P.streets){beam([-85.2,0,70.3],[-85.2,3.9,70.3],.05,K.ink);sign('Unload',-85.2,4.2,70.3,2.3,.52,K.tealX,-Math.PI/2,K.cream);sign('Unload',-85.15,4.2,70.3,2.3,.52,K.tealX,Math.PI/2,K.cream)}
  // Tuggers waiting at the pad, one hauling a train east on the road.
  tugger(-86.6,68.2,Math.PI/2,{carts:0,body:K.teal});tugger(-81.2,73.5,0,{carts:3,body:K.amber})
  crew(-86.2,75.4,0,K.lime,{skin:0,tool:1})
  // ---- Lights: eight masts, kept under 8 m so the rail envelope stays clear, and floor pools by night.
- for(const [x,z,d] of [[-84.3,61.2,0],[-84.3,69.6,0],[-84.3,77,0],[-97.5,60.4,Math.PI/2],[-98.8,70,Math.PI],[-91,79.2,-Math.PI/2],[-108,79.3,-Math.PI/2],[-104.5,60,Math.PI/2]])lamp(x,z,7,{dir:d,arms:2})
+ for(const [x,z,d] of [[-84.3,61.2,0],[-84.3,69.6,0],[-84.3,77,0],[-97.5,60.4,Math.PI/2],[-98.8,70,Math.PI],[-91,79.2,-Math.PI/2],[-108,79.3,-Math.PI/2],[-104.5,60,Math.PI/2]].filter(q=>!ctx.P.streets||q[0]!==-84.3))lamp(x,z,7,{dir:d,arms:2})
  // Safety rails and bollards at the south edge, dock face and the pad's south margin.
  rail(-111.9,55.9,-86,55.9,{c:K.orange})
  for(let x=-83;x<-70.5;x+=4.2)bollard(x,55.8,K.amber,.9)
@@ -611,7 +613,7 @@ function receiving(e,G){
      const g=new T.BufferGeometry()
      g.setAttribute('position',new T.Float32BufferAttribute(p,3))
      g.setAttribute('color',new T.Float32BufferAttribute(c,fade?4:3))
-     const mesh=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:fade,depthWrite:!fade,forceSinglePass:true}))
+     const mesh=new T.Mesh(g,new T.MeshBasicMaterial({color:ctx.P.streets&&!fade?'#bdbdbd':'#ffffff',vertexColors:true,side:T.DoubleSide,transparent:fade,depthWrite:!fade,forceSinglePass:true}))
      mesh.scale.z=-1;mesh.name=fade?'Receiving · window light and contact':'Receiving · weighbridge and crew';G.add(mesh)
    }
  }
@@ -1455,7 +1457,7 @@ function dug(e){
      sign(`Bay ${k*2+j+1}`,-82.745,sy,zm,2.1,.5,'#1a1533',Math.PI/2,c)
    }
    for(const z of [z0-.1,z0+7.9])for(const x of [-70.9,-74.25,-82.1])beam([x,0,z],[x,y-.12,z],.09,K.steelD)
-   for(let x=-80.9;x<-71;x+=2.6)box(x,y-.14,z0+3.9,.5,.05,7.0,'#ffe9bb',0,0,0,true)
+   if(!ctx.P.streets)for(let x=-80.9;x<-71;x+=2.6)box(x,y-.14,z0+3.9,.5,.05,7.0,'#ffe9bb',0,0,0,true) // now lamps in park/crew-yard.mjs
  }
  // Bays 9 to 12 stand across the lane. Runners cross on two raised tables, so a cart never drops a kerb.
  for(let i=0;i<4;i++){
@@ -1471,7 +1473,7 @@ function dug(e){
  slab([-94,22.34,6,.16],TOP.B2,K.cream)
  for(const [x,z] of [[-94.9,8.5],[-94.9,15.5],[-94.9,22.5]])beam([x,0,z],[x,3.5,z],.08,K.steelD)
  box(-92.6,3.55,15.5,5.4,.2,14.6,K.ink2);put('saw',-92.6,3.65,15.5,5.4,.55,14.6,'#6b7096');box(-89.86,3.55,15.5,.08,.42,14.6,K.teal);box(-89.8,3.55,15.5,.05,.24,14.2,K.teal,0,0,0,true)
- for(const z of [10.2,13.8,17.2,20.7])box(-92.6,3.42,z,3.6,.05,.4,'#ffe9bb',0,0,0,true)
+ if(!ctx.P.streets)for(const z of [10.2,13.8,17.2,20.7])box(-92.6,3.42,z,3.6,.05,.4,'#ffe9bb',0,0,0,true)
  for(const z of [11.75,22.9]){
    slab([-88,z-1.6,7.4,3.2],.1,'#e9d9b4',.09)
    for(let x=-87.6;x<-81;x+=1.2)slab([x,z-1.5,.6,3.0],.112,'#3d4164')
@@ -1533,10 +1535,12 @@ function dug(e){
  }
  sign(ticket,-61.9,1.09,10.405,.48,.135,K.ink,Math.PI,CLS.chill)
  }
+ if(!ctx.P.streets){ // the four station boards are in park/crew-pack.mjs
  sign('2 · Pack',-58.1,3.4,12.56,1.9,.55,K.skyD,0,K.cream);sign('3 · Verify bay',-58.1,3.4,12.64,1.9,.55,K.skyD,Math.PI,K.cream)
  // Suspend the two-sided sign clear of the cart route.
  box(-58.1,3.4,12.6,1.96,.59,.06,K.ink)
  for(const x of [-58.8,-57.4])beam([x,3.69,12.6],[x,5.2,12.6],.025,K.ink)
+ }
  // Verify: scan stand on the aisle with a lit bay-number screen.
  if(!ctx.P.streets){box(-59.0,1.0,12.55,.5,2.0,.5,K.ink2);box(-59.0,1.5,12.28,.4,.5,.04,'#cfeeff',0,0,0,true);box(-59.0,2.05,12.55,.6,.1,.6,K.amber)
  sign(ticket,-59,1.57,12.25,.37,.15,K.ink,0,CLS.chill)
@@ -1558,7 +1562,7 @@ function dug(e){
      for(let i=0;i<9;i++)put('spire',-55.35,2.28-(i%3)*.08,z+.7+i*.7,.07,.28+.1*(i%3),.07,'#dff6ff',Math.PI)
    }
  }
- sign('1 · Stage by temperature',-56.2,3.3,12.6,4.2,.5,K.ink2,-Math.PI/2,K.cream)
+ if(!ctx.P.streets)sign('1 · Stage by temperature',-56.2,3.3,12.6,4.2,.5,K.ink2,-Math.PI/2,K.cream)
  // Team base: briefing board, desk run, radio charging rack, exception shelves (substitutions, cancellations, returns).
  box(-61.5,.45,23.6,5.4,.9,.95,K.frostD);box(-61.5,.93,23.6,5.5,.07,1.0,K.steel)
  for(let i=0;i<3;i++){box(-63.2+i*1.7,1.3,23.8,.7,.45,.05,'#d6efff',0,0,0,true);box(-63.2+i*1.7,1.05,23.7,.8,.04,.4,K.ink)}
@@ -1571,7 +1575,7 @@ function dug(e){
  // Handoff gate to the yard: a lit arch, numbered, with floor hazard edges. Orders leave here and the cart returns under the canopy.
  for(const z of [9.7,13.8]){box(-65.1,1.8,z,.3,3.6,.3,K.tealD);slab([-65.4,z-.4,.8,.8],I3,K.amber)}
  box(-65.1,3.6,11.75,.4,.36,4.4,K.tealD);box(-65.0,3.38,11.75,.16,.06,4.1,K.cream,0,0,0,true)
- sign('4 · Hand off  ▶  your bay',-64.88,4.2,11.75,3.8,.55,K.tealX,Math.PI/2,K.cream)
+ if(!ctx.P.streets)sign('4 · Hand off  ▶  your bay',-64.88,4.2,11.75,3.8,.55,K.tealX,Math.PI/2,K.cream)
  hazard(-65.2,9.9,.6,3.8,I2,K.amber,K.ink,1)
  // Crew
  crew(-60.9,11.6,0,K.sky,{skin:1,tool:2});crew(-62.5,16.0,Math.PI,K.sky,{skin:0});crew(-62.0,22.3,0,K.frost,{skin:2,tool:2});crew(-52.0,12.0,Math.PI,K.ice,{skin:4})

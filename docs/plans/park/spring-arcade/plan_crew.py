@@ -41,7 +41,7 @@ def ground():
     cluster('dockwest','0',[-67.2,62,2.2,10],('0',-72.2,62,0))
     land('crew','0',box(-49.4,60,-44.4,84))
     for z in (73.4,76.4,79.4):solid('0','rack',[-45.75,z-1.45,1.3,2.9],5,'buffer','WORK','DOCK')
-    for x,z in ((-61,8.4),(-61,16.5),(-57.6,9.4),(-57.4,15.6),(-61,21.2),(-57.4,21.6)):put('pendant','crew','0',x,z,0,y=3.7)
+    for x,z in ((-61,8.4),(-61,16.5),(-57.6,9.4),(-57.4,15.6),(-61,24.4),(-57,24.4)):put('pendant','crew','0',x,z,0,y=3.7)
     part('hall','0',0,0);part('packroom','0',0,0)
     for z in (10.2,14.9,18.05):solid('0','bench',[-63.7,z-.55,5.4,1.1],2.5,'pack','WORK','DUG')
     for z in (15.7,18.55):solid('0','shelf',[-65.34,z-1.35,.7,2.7],2.3,'ready','WORK','DUG')
@@ -102,6 +102,22 @@ def rooms_():
     for z,w in ((24,5.2),(30,4.4),(36,3.3)):solid('B','window',[34,z-w/2,.95,w],3.2)
     solid('B','rack',[8.3,86.1,1.9,.8],1.7);solid('B','rack',[-51.75,59.8,3.3,.6],2.5);solid('B','bench',[-47.95,59.8,3.3,.7],2.5)
     for x,z in ((-48,62.6),(-41.5,57.5)):put('pendant','under','B',x,z,0,y=3.6)
+    hour()
+def hour():
+    # What happens when the tide turns, the signs that hang in the yard, the lamps over the bays, and the real goods on the racks.
+    part('whistle','B',0,0);part('horn','0',0,0);part('wakes','2',0,0);part('stock','0',0,0);part('yardsigns','0',0,0);part('baylamps','0',0,0);part('hallmap','0',0,0);part('signpost','B',0,0);part('streetlight','B',0,0)
+    for i in range(6):put('basket','under','B',37.25,20.6+i*4,0,y=2.72)
+    for i in range(7):put('basket','under','B',3+i*5,54.6 if i%2 else 49.6,0,y=2.72)
+    for i in range(6):put('basket','under','B',9.2 if i%2 else 12.8,59+i*4.1,0,y=2.72)
+    part('worksmarks','B',0,0);part('rootcorner','B',0,0)
+    solid('B','lost',[-22.6,47.1,5.2,.65],2.9,'lost property');solid('B','tray',[-35.4,49.2,1.95,1.35],2.4,'note tray');solid('B','rack',[2.2,47.1,3.2,.6],1.5,'wet shoes')
+    solid('B','float',[30.7,47.7,4.7,2.1],2.2,'float at rest');solid('B','sign',[29.4,50.3,1.2,.4],1.2,'float card');solid('B','chair',[12.75,62.25,1.2,5.0],1.2,'root corner')
+    part('bayrings','0',0,0);part('backs0','0',0,0);part('backs1','1',0,0);part('orders','B',0,0);part('supper','2',0,0,y=-.05)
+    part('front','0',0,0);part('kitchenbay','1',0,0);part('baytops','0',0,0);solid('B','post',[-35.7,34.1,.6,.6],3.6,'signpost')
+    for k in ('DUG','FIRE','HUSH','CAFE'):strip(k,'sign')
+    part('flip','0',-57.4,79.4,W_,h=5.0,rod=3);part('flip','0',-62.6,43.6,W_,h=3.55,rod=1.4)
+    solid('0','board',[-64.4,83.4,3.6,.35],3.2,'hall map');solid('0','post',[-64.6,8.7,.55,.5],1.4,'check')
+    solid('2','shed',[-54.1,51.6,2.9,.95],2.3,'garden tools');solid('2','barrel',[-51.15,51.6,1,.95],1.2,'rain')
 def under():
     # Plant gallery: three empty rooms become one window on the works under the Goo Sluice.
     for k in ('WET','GOO','PUMP'):strip(k,'floor','back','fascia','sign','crest','lid','strips')

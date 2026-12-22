@@ -97,6 +97,8 @@ function rackTote(b,x,y,c){const P=(u,v,w)=>[x+u,y+v,w],q=(p,r,s,t,col)=>quad(b,
 function rackSack(b,x,y,z,r,c){toy(b,x,y,z,r*.95,c,x>0?1:0,5)
  b.tri([x-r*.5,y+r*1.42,z-r*.55],[x,y+r*1.15,z-r*.9],[x+r*.5,y+r*1.42,z-r*.55],{c:ORANGE})}
 const SLOT={
+ // an open shipping case on a pallet. The real products stand in it: park/crew-stock.mjs
+ real:(b,x,y)=>{rackPallet(b,x,y);box5(b,1.06,.02,.86,x,y+.14,0,CARD2);for(const s of[-1,1])box5(b,.025,.16,.86,x+s*.53,y+.14,0,CARD);box5(b,1.06,.11,.025,x,y+.14,-.43,CARD);box5(b,1.06,.42,.025,x,y+.14,.43,CARD);face(b,.3,.065,x-.3,y+.195,-.446,WHITE);face(b,.2,.03,x+.3,y+.195,-.446,TEAL)},
  cube:(b,x,y,h)=>{rackPallet(b,x,y);const n=h>.9?2:1;for(let j=0;j<n;j++)for(const s of[-1,1])rackCarton(b,.5,h/n-.02,.82,x+s*.26,y+.14+j*(h/n),(j+(s>0))%2?CARD2:CARD,j===0)},
  wrap:(b,x,y,h)=>{rackPallet(b,x,y);box5(b,1.0,h,.84,x,y+.14,0,'#b9a48c');for(const u of[-.24,.24])face(b,.05,h,x+u,y+.14+h/2,-.424,BLUE);face(b,.2,.14,x,y+.14+h*.62,-.425,YELLOW);face(b,.96,.05,x,y+.14+h*.2,-.423,'#e6f4ff')},
  totes:(b,x,y)=>{for(const s of[-1,1])for(let j=0;j<2;j++)rackTote(b,x+s*.29,y+j*.33,(j+(s>0))%2?TEAL:ORANGE)},
@@ -104,9 +106,10 @@ const SLOT={
  drum:(b,x,y,h)=>{rackPallet(b,x,y);for(const s of[-1,1]){b.cyl(.25,h*.85,x+s*.27,y+.14+h*.42,0,{c:s>0?TEAL:BLUE,n:7});face(b,.26,.09,x+s*.27,y+.14+h*.5,-.252,PALE)}},
  sacks:(b,x,y)=>{for(const [u,v,c,r] of[[-.33,-.06,PINK,.27],[.16,.02,TEAL,.31],[.43,-.22,AMBER,.18]])rackSack(b,x+u,y,v,r,c)}
 }
-const LOADS={a:[['cube','wrap'],['totes','step'],['wrap','cube'],['sacks','cube']],
-             b:[['step','totes'],['wrap','drum'],['cube','sacks'],['totes','wrap']],
-             c:[['wrap','sacks'],['cube','totes'],['drum','step'],['step','wrap']]}
+const LOADS={a:[['real','wrap'],['real','real'],['wrap','cube'],['sacks','cube']],
+             b:[['step','real'],['real','real'],['cube','sacks'],['totes','wrap']],
+             c:[['wrap','sacks'],['real','real'],['real','step'],['step','wrap']]}
+export const REAL=Object.fromEntries(Object.entries(LOADS).map(([k,rows])=>['rack_full_'+k,rows.flatMap((r,j)=>r.flatMap((t,i)=>t==='real'?[[i?.66:-.66,(j?LEVELS[j-1]:0)+.16,j]]:[]))]))
 for(const [k,rows] of Object.entries(LOADS))define('rack_full_'+k,b=>{rackFrame(b)
  rows.forEach((r,j)=>r.forEach((t,i)=>{const y=j?LEVELS[j-1]:0,h=[.92,.94,.96,.66][j];SLOT[t](b,i?.66:-.66,y,h-(i+j)%2*.14)}))})
 

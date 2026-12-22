@@ -176,7 +176,7 @@ function walls(){
      W(a,b,.2,.3,.66,.76,'#1d2230')
      // pilasters every 6 m
      for(let t=Math.ceil(a/6)*6+(ax?0:3);t<b-.3;t+=6){
-       if(t<a+.4)continue
+       if(t<a+.4||(ctx.P.streets&&n==='S'&&fx===47&&(t===-18||t===6)))continue // lost property and the crew's wall hang here
        if(S.shape==='round')for(const [h,r] of [[1.95,.3]])ctx.put('post',...(ax?[t,Y0+h,fx+sg*.2]:[fx+sg*.2,Y0+h,t]),r,3.9,r,mix(body,S.c,.35))
        else W(t-.3,t+.3,0,.3,0,3.9,mix(body,S.c,.3))
        W(t-.42,t+.42,0,.38,3.5,3.9,S.c)
@@ -1654,7 +1654,7 @@ function props(){
  grp('shellB')
  // north lounge row: benches, planters and a water cooler between the lift islands
  for(const x of [-28,-2,6,21,31])bench(x-1.1,x+1.1,47.3,47.9,WORKS,false)
- for(const [x,h] of [[-22,1],[-6,2],[13,0],[27,1]]){bx(x-.6,x+.6,48.2,49.0,0,.55,'#2b4a5c');bx(x-.67,x+.67,48.13,49.07,.48,.59,'#ffb845');bx(x-.52,x+.52,48.28,48.92,.55,.62,'#3a2c33');plant(x,Y0+.55,48.6,.6,h)}
+ for(const [x,h] of ctx.P.streets?[[-6,2],[13.6,0]]:[[-22,1],[-6,2],[13,0],[27,1]]){bx(x-.6,x+.6,48.2,49.0,0,.55,'#2b4a5c');bx(x-.67,x+.67,48.13,49.07,.48,.59,'#ffb845');bx(x-.52,x+.52,48.28,48.92,.55,.62,'#3a2c33');plant(x,Y0+.55,48.6,.6,h)}
  // plaza: sector compass rose and sign tree at the heart of the Underway
  const [cx,cz]=[-31.2,35.3]
  ctx.put('post',cx,Y0+L0+.01,cz,2.2,.02,2.2,'#2a3350');ctx.put('post',cx,Y0+L0+.03,cz,2.05,.02,2.05,CREAM)
@@ -1664,6 +1664,7 @@ function props(){
    ctx.put('post',cx+1.95*cos(a),Y0+L0+.05,cz+1.95*sin(a),.2,.06,.2,s2.c)
  })
  ctx.put('post',cx,Y0+L0+.07,cz,.45,.03,.45,'#ff5a4d')
+ if(!ctx.P.streets){ // the signpost is in park/crew-rooms.mjs
  ctx.beam([cx,Y0,cz],[cx,Y0+3.0,cz],.07,'#2c3446')
  SECS.forEach((s2,i)=>{
    const a=i*PI/3-PI/2+.3,fr=F(cx+.2*cos(a),cz+.2*sin(a),['E','N','W','S','E','N'][i]) // arms point roughly outward
@@ -1671,6 +1672,7 @@ function props(){
    plate(fr,String(s2.n),-.85,2.3+.28*(i%3),.02,.28,.28,NAVY,s2.c,s2.shape,true)
  })
  ctx.put('round',cx,Y0+3.15,cz,.2,.2,.2,'#ffd9a0',0,0,0,true)
+ }
  // west utilidor: laundry, maintenance and the depot
  const lf=F(-66.8,31,'S')
  for(let i=0;i<4;i++)lf.b(-1.6+i*.8,.3,.9+.4*(i%2),.55,.4,.45,mix(JEWEL[i],'#ffffff',.2))
