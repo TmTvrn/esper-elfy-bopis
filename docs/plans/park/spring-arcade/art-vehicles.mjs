@@ -1614,10 +1614,15 @@ function turboPuff(g,face){
 // Ride-in interpretation of the approved #6 buggy on the existing rock terrace.
 function radbug(g){
  const BL='#2349e8', LIME='#b8ff2a', OR='#ff8a1c', RED='#e8212a'
- const CX=34.45, CZ=79.1, YAW=-2.62, TOP=.82, BIG=1.2, WIDE=1.08, TALL=TOP/.48, OUT=.07   // buggy scale, terrace spread, step offset
- // Grounded stepped canyon-rock terrace aligned to the crawler footprint (exact top at y = TOP = 0.48),
- // with a recessed 0.52 m child climb-on stair notch carved strictly inside the SW (-lz) flank (zero aisle protrusion!).
- const G=rig(CX,0,CZ,YAW,1)
+ const CX=34.45, CZ=79.1, YAW=-2.62, BIG=1.2, WIDE=1.08
+ // Keep the larger ride at its authored scale. Three equal rises start
+ // at the Canyon finish floor. The two treads fit inside the rock notch.
+ // Mirror across the buggy’s longitudinal axis. With this yaw the
+ // unmirrored door faces the rear wall. Reflect all four local frames
+ // together, including M05 trim, without reversing the external signage.
+ const boarding={mirror:true}
+ const floorY=.082, rise=.16, deck=rise*3, TOP=floorY+deck
+ const front=-.91*WIDE, lip=-.46*WIDE, going=(lip-front)/2
  // M05 Crawler Canyon: exposed stepped basalt terrace & companion crags in a dedicated UV-equipped BufferGeometry (1.2 m/repeat).
  {
   const bPts=[],bCols=[],bUvs=[],bIdx=[],R=1.2
@@ -1652,7 +1657,7 @@ function radbug(g){
   // Top tier (y = 0.38..0.48, exact top = 0.48), notched cleanly between front & rear tyres so all 4 pods sit dead-flush
   basaltBox(0,.43,.175,2.08,.10,1.27,'#ffffff')
   for(const sx of [-1,1])basaltBox(sx*.65,.43,-.635,.78,.10,.35,'#ffffff')
-  // Rugged faceted basalt boulders & stepped canyon rock crags (strictly clear of the SW -lz climb-on stair notch & aisles!).
+  // Rugged faceted basalt boulders & stepped canyon rock crags (strictly clear of the local -lz climb-on stair notch & aisles!).
   const ico=new T.IcosahedronGeometry(1,0),icoPos=ico.getAttribute('position')
   const va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),fn=new T.Vector3()
   const basaltStone=(cx,cy,cz,rx,ry,rz,col)=>{
@@ -1684,7 +1689,7 @@ function radbug(g){
   for(const [x,y,z,rx,ry,rz,c] of boulders)basaltStone(x,y,z,rx,ry,rz,c)
   // Faceted central basalt rock-crest spine on the top deck (low y <= TOP + 0.11, keeping 0.69 m belly daylight!)
   for(const [rx,rz,sw,sh,sd] of [[-.32,0,.38,.10,.30],[.02,.06,.44,.11,.34],[.36,-.02,.36,.09,.28]]){
-   basaltStone(rx,TOP+sh*.52,rz,sw*.55,sh*.65,sd*.55,'#e4e0e8')
+   basaltStone(rx,deck+sh*.52,rz,sw*.55,sh*.65,sd*.55,'#e4e0e8')
   }
   ico.dispose()
   const bGeo=new T.BufferGeometry()
@@ -1701,27 +1706,23 @@ function radbug(g){
    metalness:0,
    vertexColors:true
   }))
-  bMesh.position.copy(V(CX,0,CZ))
+  bMesh.position.copy(V(CX,floorY,CZ))
   bMesh.rotation.y=YAW
-  bMesh.scale.set(WIDE,TALL,WIDE)
+  bMesh.scale.set(WIDE,1,-WIDE)
   bMesh.name='Radbug · M05 canyon basalt terrace'
   g.add(bMesh)
  }
- const ST0=rig(CX+OUT*sin(YAW),0,CZ-OUT*cos(YAW),YAW,1), lift=p=>[p[0],p[1]*TALL,p[2]]   // stair and rails rise with the rock
- const ST={K:(k,lx,y,lz,w,h,d,...r)=>ST0.K(k,lx,y*TALL,lz,w,h*TALL,d,...r),M:(a,b,...r)=>ST0.M(lift(a),lift(b),...r),TU:(pts,...r)=>ST0.TU(pts.map(lift),...r)}
- // Recessed 2-riser child climb-on step & grab-rail landing (SW -lz flank, strictly inside lz >= -0.91 terrace edge):
- // Step 1: h = 0.18 m (w = 0.52 m, d = 0.25 m); Step 2: h = 0.34 m (+0.16 m riser, d = 0.24 m) -> +0.14 m onto 0.48 m terrace deck
- ST.K('box',0,.09,-.785,.52,.18,.25,'#252332')                                 // step 1 dark basalt-steel riser block
- ST.K('box',0,.183,-.785,.50,.012,.23,'#171620')                               // step 1 non-slip rubber tread
- ST.K('box',0,.186,-.90,.52,.018,.026,LIME)                                    // step 1 bright lime bullnose front edge
- ST.K('box',0,.164,-.906,.48,.014,.012,LIME,true)                              // step 1 lit under-nosing guide strip
- for(const i of [0,2])ST.K('box',0,.190,-.855+i*.065,.44,.008,.022,LIME)       // step 1 outer lime non-slip grip stripes
- ST.K('box',0,.17,-.57,.52,.34,.22,'#252332')                                  // step 2 riser block
- ST.K('box',0,.343,-.57,.50,.012,.22,'#171620')                                // step 2 non-slip rubber tread
- ST.K('box',0,.346,-.67,.52,.018,.026,LIME)                                    // step 2 bright lime bullnose front edge
- ST.K('box',0,.324,-.676,.48,.014,.012,LIME,true)                              // step 2 lit under-nosing guide strip
- for(const i of [0,2])ST.K('box',0,.350,-.625+i*.055,.44,.008,.022,LIME)       // step 2 outer lime non-slip grip stripes
- ST.K('box',0,.485,-.42,.48,.012,.14,'#171620');ST.K('box',0,.488,-.46,.50,.016,.024,LIME) // top deck landing threshold pad
+ const ST=rig(CX,floorY,CZ,YAW,1,boarding)
+ for(let i=0;i<2;i++){
+  const edge=front+i*going,z=edge+going/2,h=rise*(i+1)
+  ST.K('box',0,(h-.012)/2,z,.52,h-.012,going,'#252332')
+  ST.K('box',0,h-.006,z,.51,.012,going,'#171620')
+  ST.K('box',0,h-.003,edge+.012,.52,.01,.026,LIME)
+  ST.K('box',0,h-.023,edge-.002,.48,.014,.012,LIME,true)
+  for(const dz of [-.065,.065])ST.K('box',0,h+.001,z+dz,.44,.003,.022,LIME)
+ }
+ ST.K('box',0,deck+.002,lip+.066,.50,.004,.132,'#171620')
+ ST.K('box',0,deck+.004,lip+.012,.50,.004,.024,LIME)
  // Optional M05 scuffed safety-orange climb-on tread-edge trim strips (0.52 m horizontal repeat, V clamped 0..1, zero logos).
  {
   const trPts=[],trUvs=[],trIdx=[],TR=.52
@@ -1745,17 +1746,16 @@ function radbug(g){
    trQuad([[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],[[u1-.01,0],[u1,0],[u1,1],[u1-.01,1]])
    trQuad([[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1]],[[u0,0],[u0+.01,0],[u0+.01,1],[u0,1]])
   }
-  trBox(0,.130,-.912,.518,.042,.004,true)                                      // step 1 riser orange edge trim
-  trBox(0,.290,-.682,.518,.042,.004,true)                                      // step 2 riser orange edge trim
-  trBox(0,.445,-.462,.498,.042,.004,true)                                      // top deck landing threshold orange edge trim
-  trBox(0,.190,-.790,.44,.008,.022,false)                                      // step 1 center orange non-slip grip stripe
-  trBox(0,.350,-.570,.44,.008,.022,false)                                      // step 2 center orange non-slip grip stripe
+  for(let i=0;i<3;i++){
+   const edge=front+i*going,h=(i+1)*rise
+   trBox(0,h-.063,edge-.0025,.518,.042,.004,true)
+   if(i<2)trBox(0,h+.001,edge+going/2,.44,.003,.022,false)
+  }
   const trGeo=new T.BufferGeometry()
   trGeo.setAttribute('position',new T.Float32BufferAttribute(trPts,3))
   trGeo.setAttribute('uv',new T.Float32BufferAttribute(trUvs,2))
   trGeo.setIndex(trIdx)
   trGeo.computeVertexNormals()
-  trGeo.translate(0,0,OUT);trGeo.scale(1,TALL,1)
   const trMesh=new T.Mesh(trGeo,new T.MeshStandardMaterial({
    map:matTex(m05TrimBaseUrl,{srgb:true,wrapS:T.RepeatWrapping,wrapT:T.ClampToEdgeWrapping}),
    normalMap:matTex(m05TrimNormUrl,{srgb:false,wrapS:T.RepeatWrapping,wrapT:T.ClampToEdgeWrapping}),
@@ -1763,27 +1763,28 @@ function radbug(g){
    roughness:.62,
    metalness:.12
   }))
-  trMesh.position.copy(V(CX,0,CZ))
+  trMesh.position.copy(V(CX,floorY,CZ))
   trMesh.rotation.y=YAW
+  trMesh.scale.z=-1
   trMesh.name='Radbug · M05 climb-on tread trim'
   g.add(trMesh)
  }
- // Low child-height twin grab-rail handhold loops flanking the step cheeks (y = 0.76..0.90 m, strictly inside lz >= -0.88)
+ // Twin handrails seat on the lower tread and the deck. Keep the
+ // handhold pitch independent of any subsequent buggy scale changes.
  for(const sx of [-1,1]){
-  ST.K('post',sx*.25,.20,-.84,.045,.04,.045,GUN)
-  ST.K('post',sx*.25,.49,-.48,.045,.04,.045,GUN)
-  ST.TU([[sx*.25,.18,-.84],[sx*.25,.72,-.84],[sx*.25,.77,-.78],[sx*.25,.89,-.54],[sx*.25,.88,-.48],[sx*.25,.48,-.48]],.022,LIME,false,true)
-  ST.M([sx*.25,.44,-.84],[sx*.25,.58,-.48],.014,GUN)                           // mid-height stiffening rail
-  ST.M([sx*.25,.79,-.74],[sx*.25,.87,-.58],.028,OR)                            // tactile high-vis orange child grip sleeve
+  const x=sx*.25,a=front+.06,b=lip+.045
+  for(const [y,z] of [[rise,a],[deck,b]])ST.K('post',x,y+.012,z,.041,.032,.041,GUN)
+  ST.TU([[x,rise,a],[x,.68,a],[x,.74,a+.055],[x,1.00,b-.055],[x,.995,b],[x,deck,b]],.022,LIME,false,true)
+  ST.M([x,.41,a],[x,.73,b],.014,GUN)
+  ST.M([x,.805,a+.145],[x,.935,b-.145],.028,OR)
  }
- // Crawler rig anchored squarely on top of the rock terrace (y_local = 0 => y_world = 0.48).
- const B=rig(CX,TOP,CZ,YAW,BIG), {K,M}=B
+ const B=rig(CX,TOP,CZ,YAW,BIG,boarding), {K,M}=B
  // Rugged faceted wheel-chock rock cradle & heavy steel skid track locking all 4 tyres onto the basalt terrace
  // Heavy steel longitudinal skid channel rails under left (+lz) & right (-lz) tyre tracks (right outer rail breaks cleanly around step notch)
  for(const sz of [-1,1]){
   // continuous inboard runner rail
   K('box',0,.028,sz*.385,2.06,.056,.052,GUN);K('box',0,.058,sz*.385,2.04,.012,.032,STEEL)
-  // outboard runner rail (full-length on north +lz side; split into fore/aft wheel cradles around the SW climb-on notch on -lz side)
+  // outboard runner rail (full-length on rear +lz side; split into fore/aft wheel cradles around the aisle-side climb-on notch on -lz side)
   if(sz>0){
    K('box',0,.028,.735,2.06,.056,.052,GUN);K('box',0,.058,.735,2.04,.012,.032,STEEL)
   }else{
@@ -1956,10 +1957,10 @@ function radbug(g){
  const crawler=new T.Mesh(shell,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide,roughness:.54}))
  crawler.position.copy(V(CX,TOP,CZ))
  crawler.rotation.y=YAW
- crawler.scale.setScalar(BIG)
+ crawler.scale.set(BIG,BIG,-BIG)
  crawler.name='Radbug · #6 Remote stunt buggy'
  g.add(crawler)
- const GL=rig(CX,0,CZ,YAW,WIDE)
+ const GL=rig(CX,floorY,CZ,YAW,WIDE,boarding)
  for(const sz of [-1,1])GL.K('box',0,.03,sz*.80+.125,2.34,.025,.03,'#3ad0ff',true)
  for(const sx of [-1,1])GL.K('box',sx*1.16,.03,.125,.03,.025,1.60,'#3ad0ff',true)
  // The remote: its own tray in front, seated flush at y = 0 and tilted toward the guest
@@ -1984,10 +1985,10 @@ function radbug(g){
  bd.K('box',0,3.75,0,3.6,1.1,.08,'#171720')
  bd.K('box',0,2.1,0,3.6,4.2,.06,'#3a2760')
  for(const sx of [-1,1])for(let i=0;i<5;i++)bd.K('post',sx*1.75,1.5-i*.4+.4,-.1,.2,.14,.2,'#1b1a20',false,PI/2)
- // grounded front name plate
- const sg=rig(34.25,0,77.35,0,1)
- sg.K('box',0,.196,.04,2.84,.24,.06,'#171720')
- ctx.sign('Radbug  ·  Remote stunt buggy',34.25,.20,77.33,2.75,.2,'#171720',0,'#b8ff2a')
+ // The nameplate ends west of the stair approach.
+ const sg=rig(33.58,0,77.35,0,1)
+ sg.K('box',0,.196,.04,2.12,.24,.06,'#171720')
+ ctx.sign('Radbug  ·  Remote stunt buggy',33.58,.20,77.33,2.04,.2,'#171720',0,'#b8ff2a')
 }
 
 // ===== R2 · Turbo Shift (Vehicles #27-28, rework of Turbo Fern) =========================================================================

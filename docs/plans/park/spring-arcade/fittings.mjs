@@ -341,6 +341,11 @@ function shelve(item,y){
    part(2.67,2.19,.054,.044,1.19,.046,brass)
    plate(2.67,2.78,.054,Rad,true)
  }else if(tag==='SD/I')plate(.22,2.52,.28,.2,false)
+ else if(tag==='L3/I'){
+   // Give the flower the centre of the island. Read the clock from either aisle.
+   part(.215,1.215,.39,.035,.43,.035,brass)
+   plate(.215,1.67,.39,.145,true)
+ }
  else plate(L/2,high+.12+Rad+(fam==='tower'?.35:0)+(fam==='wall'&&(MARKS[p]||MARKS.S1)[0]==='pointed'?.2:0),wall?T-.12:T/2,Rad,!wall)
  if(p==='S7'&&tag==='S7/W'){
    // No accidental view into the open horror show from the sluice.

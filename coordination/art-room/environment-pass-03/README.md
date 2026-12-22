@@ -1,5 +1,9 @@
 # Wonder Wheel · environment pass 03
 
+[Next · nine polished scenes](polish.md)
+
+The material measurements and images below capture the combined viewer at `39217c64`.
+
 [Four comparisons](compare.jpg) · [Cart and night](low-light.jpg) · [Eight more surfaces](neon.jpg) · [Standalone viewer](../../../docs/plans/park/spring-arcade/Sixth-Berth.html) · [Measured draws](draws.tsv)
 
 ![Matched daylight views before and after](compare.jpg)
