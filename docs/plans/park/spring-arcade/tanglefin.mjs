@@ -198,9 +198,9 @@ function port(P,x,y,side,r,core=true){
 function flipper(P,side,droop){
  const tip=(u,v)=>{
    const bend=sin(v*Math.PI),w=(4.8+1.7*bend)*(1-v**2.3)
-   return [-2.3-3*v+u*w,-2.24+droop*v*6+.63*bend+.34*(1-u*u)*(1-v),side*(4.05+9.2*v)]
+   return [-2.3-3*v+u*w,-2.24+droop*v*6+.63*bend+.34*(1-u*u)*(1-v)+(droop<0?3.3*v*v:0),side*(4.05+9.2*v)]
  }
- const underside=ramp('#0d5255','#7ee8ad'),top=ramp('#11695d','#9af5b8')
+ const underside=ramp('#792341','#fd8190'),top=ramp('#104950','#48ded0')
  for(const k of [-1,1])sheet(P,12,10,(t,v)=>{
    const u=t*2-1,p=tip(u,v)
    p[1]+=k*.22*(1-u*u)*(1-v)
@@ -212,14 +212,14 @@ function flipper(P,side,droop){
      p[1]-=.2*(1-(i/4)**2)*(1-j/6)
      return p
    })
-   P.tube(ptsB,s=>(Math.abs(i)===4?.24:.13)*(1-.78*s),ramp('#123242','#117168'),{seg:5,step:1.15})
+   P.tube(ptsB,s=>(Math.abs(i)===4?.24:.13)*(1-.78*s),Math.abs(i)===4?ramp('#ab5336','#ffd76d'):ramp('#762445','#ff9e91'),{seg:5,step:1.15})
    if(i%2===0){
      const ptsT=Array.from({length:7},(_,j)=>{
        const p=tip(i/4,j/6)
        p[1]+=.21*(1-(i/4)**2)*(1-j/6)
        return p
      })
-     P.tube(ptsT,s=>(Math.abs(i)===4?.16:.11)*(1-.75*s),ramp('#14665c','#9df7c6'),{seg:5,step:1.25})
+     P.tube(ptsT,s=>(Math.abs(i)===4?.16:.11)*(1-.75*s),Math.abs(i)===4?ramp('#b96034','#ffe680'):ramp('#137678','#9df7c6'),{seg:5,step:1.25})
    }
  }
  // Armored brass-trimmed shoulder cuff where the flipper sockets into the hull

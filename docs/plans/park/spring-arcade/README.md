@@ -2,6 +2,8 @@
 
 **P0 · [Environment art and day/night lighting](../environment-art.md)** — Read alongside the park brief before the next scene pass.
 
+[Environment pass 02 · nine scenes, matching cameras and night views](../../../../coordination/art-room/environment-pass-02/README.md)
+
 [Start with the 14-page review](Review.pdf) · [Download the standalone 3D study](Sixth-Berth.html) · [Walk the scenes and inspect the tests](colour-review.md) · [Six drawings in one PDF](Sixth-Berth.pdf) · [Stock ledger](placement-schedule.tsv) · [Service tests](service.md) · [Two show sections](benchmarks.md) · [Colour values](palette.tsv)
 
 **Director’s decision** · Keep the spring, spiral and Night Circuit. Cut the floor for two major reveals and make the west aisle a continuous journey from the industrial sluice to a quiet lagoon. Seen from below, the looming hand carries a whole floor on its wrist. Upstairs the same stream of colour becomes the brass ball in Clock Garden. The last passenger in the spring is a seed. Its village now hangs above a standing adult on the top deck.

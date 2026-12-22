@@ -1,3 +1,4 @@
+import {scenicTrim,trimLighting} from './scenic-trim.mjs'
 import {sniffle} from './sniffle.mjs'
 import {brightBypass} from './bright-bypass.mjs'
 import {tideWay} from './tide-way.mjs'
@@ -34,7 +35,7 @@ for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
 fit();boh();backstage();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
-signs();seedCourt();brightBypass();tideWay();nightRig();ctx.finish()
+signs();seedCourt();brightBypass();tideWay();scenicTrim();nightRig();ctx.finish()
 const views={
  'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
  'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
@@ -68,7 +69,7 @@ const views={
  'artSkywayLaunch':['Skyway · launch gates','0',[30.4,1.22,41.51],[28.7,2.1,47.9],72,'Choose the low or high lane under the circuit.'],
  'Ridge':['The shoulder','all',[92,63,-109],[1,6,29],55,'Follow the rail from the arrival arch to the orchard.'],
  'Arrival':['Under the viaduct','0',[2,1.65,-34],[6,4,-5],70,'A rock seam leads from the dock into the mountain.'],
- 'TREE':['Orchard station','2',[-12,13.65,53],[0,14,60],66,'The train crosses above the old working roof.'],
+ 'TREE':['Orchard station','2',[-12.3,13.44,52.8],[0,14.44,59.65],66,'The train crosses above the old working roof.'],
  'Canyon':['Skiff overlook','1',[13.2,7.65,77.2],[28,1.5,64],66,'Look down onto the skiff floor.'],
  'roomFossil':['Fossil Dig','0',[-9,1.68,58.2],[-11,3.22,64],71,'See the neck under the Loop soffit.'],
  'roomFruit':['High Orchard','2',[28.65,13.68,35.7],[29.5,17.46,42.4],78,'Four boughs reach for the skylight.'],
@@ -92,7 +93,7 @@ const views={
  'roomSeed':['Seed court, looking back','0',[8,1.62,51],[4.2,2.4,46.2],62,'Reverse direction: the same post read from the north.'],
  'Clock':['Between the decks','1',[0,7.65,13.3],[0,8.8,28],64,'The spiral passes the sixth boat at floor level.'],
  // Back of house (boh overhaul). Framed on the room coordinates and boh.mjs ANCHOR, not on props, so the shots survive other seats' edits.
- 'bohTanglefinHover':['Tanglefin · hover unload','all',[-52,15,104],[-91,17,68],66,'The freight carrier hangs over the apron and sets pallets down with its front tentacles.'],
+ 'bohTanglefinHover':['Tanglefin · hover unload','all',[-52,15,104],[-91,17,68],51,'The freight carrier hangs over the apron and sets pallets down with its front tentacles.'],
  'bohTanglefinWater':['Tanglefin · basin landing','all',[-110.8,2.3,81.5],[-131,4.2,95.5],66,'The same carrier settled on the freight basin. Amber portholes and buoy lanterns are the night landmarks.'],
  'bohApron':['Apron · unloading','all',[-97,7.2,45.5],[-92,3,70],70,'The pallet pad, the dock face and the carrier overhead, seen from the crew yard.'],
  'bohBasin':['Freight basin','all',[-148,4.6,71.6],[-129,1,97],66,'Buoy lights mark the channel from the quay to the berth.'],
@@ -126,7 +127,7 @@ const views={
  'artVehCanyon':["Crawler Canyon · hover toys",'0',[29,1.7,72],[29,1,78.3],70,"Turbo Shift, Turbo Puff and the Radbug stunt buggy in a row."],
  'artVehGear':["Skiff Works · hover gear stage",'0',[33,1.7,57],[33,1.4,63.4],70,"A round demo stage for the hover gear, with the Cloud Racers behind."],
  'artAtelierCounter':["Opal Atelier · jewelry counter",'2',[37.6,13.7,31.2],[39.6,13.5,31.0],74,"The one jewelry counter: Glass Grove, Virelight and the Calyx crystal prisms."],
- 'artAtelierPins':["Opal Atelier · jewelry court",'2',[38.3,13.7,27.0],[36.2,13.6,31.6],70,"The Calyx dais, the Core Pulse wand counter, Aster, the Eclipse cloak and the Plume Shard pins share one plum and gold rug."],
+ 'artAtelierPins':["Opal Atelier · jewelry court",'2',[38.45,13.65,26.68],[36.6,13.8,31.6],70,"The Calyx dais, the Core Pulse wand counter, Aster, the Eclipse cloak and the Plume Shard pins share one plum and gold rug."],
  'artAtelierCharms':["Opal Atelier · charm row",'2',[27.2,13.7,30.1],[33,14.2,31.3],64,"Charmstorm Studio, Static Bloom and blinkcase along the charm row."],
  'artAtelierScent':["Opal Atelier · fragrance row",'2',[32.2,13.7,21.5],[32.2,13.9,25.5],65,"Bad Apple, Velvet Chainsaw and the other scent displays under the Bohemian Blends sign."],
  'artOrchardAtrium':["High Orchard · Stillgrove atrium",'2',[30.5,13.7,50.8],[31,14,40],66,"Looking down the atrium aisle to the stone wall, the Ravine Club panel and the hanging seed lanterns."],
@@ -143,10 +144,10 @@ const views={
  'artMidway':["Midway · Clockwork Quintet",'1',[37, 7.65, 25.5],[31, 7.5, 32],72,"The Clockwork Quintet bandstand, Jinglebop's meeting ring and the game cabinets under the bunting."],
  'artEchoPulse':["Listening Room · Echo Pulse and Static Bloom",'1',[-12, 7.65, 66],[-11, 7.3, 76],72,"The Echo stations and the Static Bloom earbud plinth line the north wall of the sound garden."],
  'artStaticBloom':["Listening Room · Static Bloom earbuds",'1',[-16.5,7.65,67.5],[-11,7.4,73.6],54,"The alien earbuds and charging case sit on a navy velvet drum under the Static Bloom sign."],
- 'artLagoon':["Agate Lagoon · Little Lagoon",'0',[-30.5, 1.65, 40],[-30.3, 0.7, 45],70,"The Little Lagoon play table with the Tidekeeper island stands in view of the Sluice exit."],
+ 'artLagoon':["Agate Lagoon · Little Lagoon",'0',[-30.5, 1.65, 40],[-30.3, 1.18, 45],70,"The Little Lagoon play table with the Tidekeeper island stands in view of the Sluice exit."],
  'artSkyway':["Skyway · racer circuit",'0',[33, 1.65, 55],[29, 2, 46],70,"A ribbon track for die-cast racers dives and loops over the Skyway room."],
  'artSkywayTable':["Skyway · launch table",'0',[29, 1.65, 41],[28, 1.6, 46],70,"The low and high launch lanes send the racers up the track toward the vertical loop."],
- 'artPrint':["Print Shop · Paintpuddle and Scribblepop",'0',[-15.5, 1.7, 50.5],[-12.3, 1.3, 52.7],66,"The Ink counter holds the Paintpuddle pods and roller beside the Scribblepop stencil kit."],
+ 'artPrint':["Print Shop · Paintpuddle and Scribblepop",'0',[-15.25, 1.52, 51.08],[-12.38, 1.30, 52.8],70,"The Ink counter holds the Paintpuddle pods and roller beside the Scribblepop stencil kit."],
  'artCave':["Understone · Cleft Bench tunnel",'0',[-7.5, 1.7, 58.6],[-1, 1.2, 58.6],70,"A rock tunnel leads east under the lip into the hidden workshop."],
  'artRiftwick':["Understone · Riftwick, Amber Forge and the Bench",'0',[1.5, 1.7, 62],[0.2, 1.0, 58.2],66,"Riftwick waves from his crystal plinth beside the Amber Forge bench and the Bench tools."],
  'artMothgoo':["Goo Sluice · Mothgoo",'0',[-24, 1.7, 34],[-28, 1.3, 34],66,"Mothgoo, the three-eyed Nightcrawler Club goo creature, perches between the Glow Goo Pots and Wing Packs."],
@@ -247,6 +248,7 @@ const draw=()=>{cam.updateMatrixWorld();visible(cam,paint,canvas.height);dirty=f
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){
+ trimLighting(night)
  skyPaint.color.set(night?'#233450':'#ffffff')
  world.background=new T.Color(night?'#0a1424':'#aacfe3')
  world.fog=new T.Fog(night?'#0c1828':'#aed7e8',night?60:142,night?260:354)

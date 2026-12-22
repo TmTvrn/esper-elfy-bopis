@@ -898,7 +898,7 @@ export default function build(){
      quad(e0,e1,f1,f0,bronze,ink)
     }
     // Two-layer soft volumetric cone (tighter luminous core + wider soft outer feather).
-    for(const [r0,r1,len,op] of [[.10,.42,2.45,.07],[.14,.74,2.85,.04]]){
+    for(const [r0,r1,len,op] of [[.10,.39,2.45,.025],[.14,.67,2.85,.011]]){
      for(let i=0;i<8;i++){
       const a=i*tau/8,b=a+tau/8
       face([P(r0*cos(a),r0*sin(a)),P(r0*cos(b),r0*sin(b)),P(r1*cos(b),r1*sin(b),len),P(r1*cos(a),r1*sin(a),len)],[tint(c,op),tint(c,op),inkBlack,inkBlack],glow)
