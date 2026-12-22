@@ -1,0 +1,88 @@
+# Wonder Wheel environment art and lighting
+
+**P0 production companion to [Theme Park Visual Design](theme-park-visual-design.md).** Read both before changing a room. The park brief governs layout, storytelling and access. This document defines the next production pass. These are targets. Verify them in the viewer before reporting them as implemented.
+
+## Design day and night together
+
+At the first geometry review, freeze an approach, a threshold and a reverse view. Record the camera, field of view, viewport, door state and figure settings. Capture each in daylight and at night at standing and cart heights. Keep the original branded artwork and neutral material colors available for comparison.
+
+Use the [six lighting layers](theme-park-visual-design.md#12-lighting-and-the-night-version) in every area. Several can share a single material or baked lighting pass.
+
+| Layer | Day | Night |
+|---|---|---|
+| Base | Skylight, warm reflected color under eaves, shaded recesses | Cool tide-green moon from the west, enough fill for faces and stairs |
+| Path | Value changes at edges, junctions, crossings and ramps | Linked warm pools along dry paths, lift doors, exits and handrails |
+| Feature | Raking light across the main silhouette and relief | Side and rim light separates the hero from its backdrop |
+| Windows | Reveal occupied interiors beyond the nearest wall | Warm glimpses into staffed areas, with quiet dark gaps |
+| Accent | Restrained signs, polished edges, plants and colored bounce | Select emitters, reflected spill and small moving highlights |
+| Landmark | A clear value break at the destination | Reserve the strongest local contrast for the next destination |
+
+Walk between adjacent palettes. Check glare toward the exit and darkness on the return. Test grayscale and motion off. Guests must still find the dry route, family bypass, service desk and accessible facilities. Keep work surfaces readable during night shifts. Never use color alone to communicate danger or a closed route.
+
+Start with shared sun and sky, vertex gradients, contact patches and baked ambient occlusion. Keep directional shadows out of reusable base color. For fixed architecture, test separate day and night lightmaps or shared masks tinted by time of day. Pair emissive panels with inexpensive painted spill on adjacent surfaces. Reserve real lights and shadow maps for focal interactions. Check the actual costs of additional draws, texture reads, overdraw and shader variants.
+
+## Build from the largest forms down
+
+1. Walk the route with a cart. Fix widths, turning space, occlusion, thresholds, overhead spans, ceiling heights and staff access before decoration.
+2. Match the reference silhouette, proportion, negative space and framing. Rebuild the underlying form wherever extra trim cannot resolve a mismatch. Check from both sides.
+3. Shape the fixtures. Design the toe kick, supports, end panels, crown, shelves and reach together. Keep small vendors together on well-stocked shared shelves. Preserve counts and pick faces.
+4. Give each zone its own value range, palette, surface response and pattern of wear. Place scuffs at cart turns, fingers on rails and loading edges. Leave quiet surfaces around important signs.
+5. Locate approved logos, creature models and vehicle references through the [Art Room](../../../coordination/art-room/README.md) before making substitutes. Use printed cards or billboards for temporary packs. Preserve logo proportions. Defer barcode, screw and individual package detailing until the environment passes.
+
+## Nine specialist assignments
+
+Use the [scene studies](../../../coordination/art-room/scene-passes/README.md) alongside the source references. GPT studies guide form and staging. Original approved marks and character identities take precedence.
+
+| Area | First correction | Lighting test |
+|---|---|---|
+| Goo Sluice, Mondomold, Nightsilk, Mothgoo | Match the overhead creature, pipes, falls and dry crossings. Distinguish heavy industrial pressure from silky iridescent ribbons. | Trace the dry turn in both directions through moving reflections. |
+| Grin Theatre and backstage | Sculpt the head, uneven tapered teeth and roots. Layer scalloped veil folds. Give the repair crew more passing space. | Reveal Mab on cue. Shield the family bypass from the show in both door states. |
+| Sky Canteen, Melt House, chilled drinks, Chromabyte | Match the burger silhouette, keep the girl beside the logo, simplify flavor and price signage, use real pack art and sculpt the floating tricolor yam. | Keep the menu legible past glowing cases and separate the three yam colors. |
+| Fossil Dig and Understone | Match the suspended skeleton’s pose and anatomy. Adapt the existing crystal character breaking through stepped rock. | Separate ribs against the ceiling and rake light across the fracture. |
+| Crawler Canyon | Keep the full-size Radbug. Match the vehicle reference and replace both provisional racing marks with the approved graphics. | Read the grille and marks from both approach lanes. |
+| Dirt Angel, VEYR Scouts, Drifting Terrace | Enlarge Dirt Angel, rebuild the rider pose and proportions, match the actual Scout and refine terrace edges and rails. | Rim the rider and preserve the distant horizon beyond the terrace. |
+| Clock Garden, Relay Works, Bolt Crew, SweepVolt | Restore playful mechanisms and an overhead assembly scene. Frame readable demonstration stations and future games. | Let guests identify the demonstration before reading the label. |
+| Figure Vault and Madam Lining | Increase the sense of scale through layered portals, deep cases, a strong ceiling and clear Wheel framing. | Separate the principal figure from reflective glazing and distant attractions. |
+| Tuggle and Skyway launch | Restore the broad lid-like emitter, refine the launch table, supports and racing silhouettes. | Keep hands, controls, lane signals and original racing marks distinct. |
+
+For black goo, test a metaball surface baked to a simplified mesh. Animate a few vertices, scrolling highlights and sparse droplets. Compare with a static faceted crest under the same lighting. Keep expensive live remeshing out of the baseline.
+
+## Surface depth on a budget
+
+**Pilot on one stone path before commissioning a material library.** Compare the plain surface, baked shading and a lit normal map from the same cameras. Include a low grazing angle and a distant view. Choose the least expensive version that retains the authored stone shapes in both lighting states.
+
+| Technique | Best use | Cost or limitation |
+|---|---|---|
+| Vertex color and painted contact shadows | Broad gradients, sheltered corners, cabinet feet and rail sockets | Requires enough vertices for the gradient. Avoid baking a fixed sun direction. |
+| Ambient occlusion (AO) | Dark mortar, undercuts and tight joints | Static indirect shading. Keep it subtle to avoid double-darkening. |
+| Tangent-space normal map | Moving light across stone bevels, carved panels, bark and metal relief | Extra texture sampling and lighting math. Leaves silhouettes and collision unchanged. |
+| Height or bump map | Single-channel relief source, or a simple bump shader | Deriving slopes per pixel can require multiple samples. Bake normals offline for reuse. |
+| Roughness mask | Distinguish polished crests, matte grout, worn rails and damp edges | Share a channel with other data if the shader supports it. Use a constant for uniform surfaces. |
+| Actual low-poly bevels | Curbs, stair noses, crowns, arch edges and anything seen in silhouette | Spend triangles where the outline or a cast shadow matters. Keep the traversable floor smooth. |
+| Trim sheets and decals | Reuse carved borders, moldings and shelf lips. Break repeats with local wear. | Pad atlas islands for mipmaps. Limit transparent layers and extra draws. |
+| Parallax or displacement | Optional close-up experiment on a hero surface | Extra samples or geometry, possible grazing-angle artifacts. Skip for ordinary paths. |
+
+### Stone path recipe
+
+1. Author a seamless square base color with broad stylized slabs, bevels and narrow mortar. Establish a repeat in world metres and check against cart wheels. Keep the lighting neutral.
+2. Make a registered grayscale height master with pale stone tops, rounded shoulders and dark recessed grout. Correct the masks by hand. A dark pigment need not be a hole. Derive a tile-aware normal map from this height master so the joints align exactly. Keep height as a source file unless a runtime feature uses it.
+3. Start with a 512² base and a 512² normal shared across the path. Use modest normal strength and rough, nonmetallic stone. Test a roughness mask only if highlights need more variation. Use vertex tint or a few decal patches to interrupt repetition.
+4. In Three.js use sRGB for color artwork and non-color data for normals, height, roughness and AO. Use a lit material with consistent UVs. Check tangent orientation and green-channel convention under a moving side light. Choose one relief input per surface. A flat unlit billboard gains nothing from a normal map.
+5. Inspect a 3 × 3 repeat, UV seams, rotated sections and mipmaps at cart height. Compare day, night and grayscale. Reject inverted stones, oily glitter, obvious repeats, black seams and apparent trip hazards. Use real geometry at the curb. Drop fine relief on distant surfaces when profiling supports it.
+
+### Texture sizes and delivery
+
+Ask Neon for the highest useful native Nano Banana master available. Keep masters separate from runtime exports. Start at 256² for small repeats, 256–512² for ceilings, 512² for floors and walls, 512–1024² for prominent rock, and up to 1024² for shared trim or decal atlases. Square tiles suit repeating areas. Long trim strips can use rectangular sheets. Validate opposite edges and mip bleed before reuse.
+
+Test KTX2/Basis Universal on supported devices. Compare high-quality normal compression against uncompressed references. A 512² map with mipmaps is about 171 KiB at 4 bits per pixel or 341 KiB at 8. Budget every map, including fallback formats. Pack AO, roughness and metalness into RGB only when sampling the same coordinates and honoring the shader channel conventions. Skip redundant maps. Measure download size, decoded GPU memory and frame time separately.
+
+## Handoff and approval
+
+Each Astra specialist posts one surface request on [group issue 45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45) after the geometry pass. Prioritize floors, walls, ceilings, arches and banisters, then large fixtures. The Antigravity director assigns a Neon texture artist per request. Posting alone does not start an agent.
+
+- Include set, camera, screenshot, reference, source SHA, module, function or mesh, dimensions, repeat length, UV direction, exposed edges and adjacent surfaces.
+- Provide the exact prompt, palette, master size, runtime target, maps needed and reuse opportunities. Example prompt for the base color follows.
+
+> Seamless orthographic square tile of broad, irregular violet basalt paving for an offworld toy park. Softly chamfered slab borders, muted teal mineral flecks, fine plum mortar. Two metres across. Calm readable planes, restrained hand-painted color breaks. Match opposite edges on both axes. Neutral diffuse color only. Exclude perspective, sunlight, baked shadows, glare, markings, text and props.
+
+Neon tests tiling, derives registered maps, applies the material, checks adjacent rooms and posts the commit and proof on [Show & Tell](https://github.com/TmTvrn/esper-elfy-bopis/issues/46). Astra compares the previous build, target study, rebuilt geometry and textured result. Include day and night captures, cart and standing views, route checks, triangles, draw calls, texture memory and frame timing on named hardware. Record unresolved mismatches and the next owner in the [shared TODO](https://github.com/TmTvrn/esper-elfy-bopis/issues/47). Keep the Art Room selection review open independently.

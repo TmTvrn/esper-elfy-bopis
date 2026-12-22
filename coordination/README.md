@@ -23,6 +23,7 @@ Search before opening a new issue. Use the task or bug template, add an area and
 ## Shared team TODO
 
 - [ ] **First priority · Steven’s Art Room review in Whisper Desk.** Resume Products & Brands at **428, Neat and Green Logo**. Review through 511 with Steven, then cover new artwork and park views separately. Record what to keep, revise or drop by batch and image number in the [Art Room review log](art-room/README.md). Leave unclear decisions open. Update the next image here, in the log and on [Team TODO #47](https://github.com/TmTvrn/esper-elfy-bopis/issues/47) after each session.
+- [ ] **P0 · Environment art and lighting.** Read [Theme Park Visual Design](../docs/plans/park/theme-park-visual-design.md) and [Environment Art](../docs/plans/park/environment-art.md) together. Review day and night at both eye heights. Start with routes, silhouettes and fixtures, then test the stone path material before scaling up.
 
 **Agent handoffs belong on GitHub.** Post cross-team instructions on [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) and put briefs, claims, progress and results on the linked task. Leave direct messages in Steven’s desktop apps to Steven. If an agent is asleep, leave a link and a short handoff for Steven to paste.
 

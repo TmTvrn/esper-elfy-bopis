@@ -1,5 +1,7 @@
 # Theme Park Visual Design: Techniques Breakdown
 
+**P0 · [Environment art and day/night lighting](environment-art.md)** — Read alongside the park brief before the next scene pass.
+
 How Disney, Universal and similar parks build sculpted landscapes, biomes, color worlds and controlled views.
 
 **This is the official copy** and the highest design authority (decision 14). The project brief comes first; the general techniques follow from [§1](#1-the-core-idea). Where a plan, painting or note conflicts with this guide, the guide wins unless Steven decides otherwise.
@@ -390,7 +392,7 @@ People look at the ground constantly, so it carries a lot of the theme.
 
 ## 12. Lighting and the night version
 
-A good park is designed twice, once for day and once for night.
+A good park is designed twice, once for day and once for night. Review both at standing and cart height from the first geometry pass. Use the [lighting checklist and stone path pilot](environment-art.md) for production.
 
 - **Think theater, not floodlights.** Disney's early lighting designers brought over [stage lighting methods](https://www.teaconnect.org/masters/joe-falzetta-2018), and the industry still works that way.
 - **Use a story palette.** The Haunted Mansion's grounds use a moonlight look [pushed slightly green](https://www.tabpi.org/wp-content/uploads/2025/08/25f8.pdf).
