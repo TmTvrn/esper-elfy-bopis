@@ -1,0 +1,17 @@
+coordination/art-room/environment-pass/M08/roomVault.jpg
+coordination/art-room/scene-passes/03/06.png
+coordination/art-room/environment-pass/M08/original.jpg
+
+Supplementary reviews, baseline 1227babd
+Set-03.jpg and Set-05.jpg from the comparison archive
+original.jpg and built.jpg from archived comparison set 03/{screenshots,built}/06.jpg
+lining-original.jpg and lining-built.jpg from archived comparison set 05/{screenshots,built}/01.jpg
+roomVault.jpg and artCastLining.jpg from the baseline captures
+coordination/art-room/scene-passes/05/01.png
+coordination/vendor/sculpt-review/astra-cabinet-2/madam-lining-turns.webp
+art-source/shelf-atlas/display-lab/studies/astra/local-sculpts/madam_lining/madam_lining.glb
+docs/plans/park/spring-arcade/viewer.mjs
+roomVault 1 [9,7.65,48.35] toward [10,9.1,54] FOV 73
+artCastLining G [-36.6,2.5,65.6] toward [-37,2.0,68.4] FOV 62
+
+The sheet's lobe faces and fastening depths are inferred, preserving the actual seven L6 axes and 8.76 m deck. The rear stays integrated with the existing stock wall. The shell behind Madam Lining is an inferred velvet display insert inside the 1.26 m plinth. Validate silhouette, floor and night readability in director proofs.

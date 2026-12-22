@@ -1,0 +1,8 @@
+coordination/art-room/environment-pass/M05/artVehCanyon.jpg
+coordination/art-room/applied/s02-03/after-radbug-front.jpg
+art-source/shelf-atlas/display-lab/studies/astra/production/series/gear/radbug-remote-runner.png
+art-source/shelf-atlas/display-lab/studies/astra/packaging/references/radbug/radbug-logo.png
+coordination/art-room/scene-passes/02/03.png
+
+Set 02/03, artVehCanyon, baseline 1227babd. original.jpg and built.jpg from archived comparison set 02, compare.jpg preview of archived comparison set Set-02.jpg. Current artVehCanyon.jpg from the baseline captures.
+Placement (35.15,0.48,78.30), yaw -0.95 rad, axle locations +/-0.66 m, track 1.12 m, terrace 2.30 x 1.82 m, 0.52 m entry notch. Retained steering wheel and raised roof for ride-in use. Lowered entry-side sill for access. Rear deck and vents inferred from turnaround. Runtime marks from art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/{gear__radbug-remote-runner,retail__turbo-slug-pocket-racer,gear__turbo-fern-identity}/mark.webp.

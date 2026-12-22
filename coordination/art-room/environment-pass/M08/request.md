@@ -1,0 +1,13 @@
+### M08 · Figure Vault and Madam Lining
+
+Baseline `1227babd` · Please wait for the director's integration SHA before direct code patches. Prepare masters first. Camera proofs are held by Astra in Macro/M08/roomVault.jpg and artCastLining.jpg.
+
+**SS03 NN06 · roomVault** on level 1 from [9,7.65,48.35] toward [10,9.1,54], FOV 73°. [Approved study](https://github.com/TmTvrn/esper-elfy-bopis/blob/1227babd/coordination/art-room/scene-passes/03/06.png). In `docs/plans/park/spring-arcade/fittings.mjs`, scenic(), Figure Vault · the seven moulds, target the three overhead rose skirts. Main ellipse radii 2.12 × 1.34 m, skirt 128 mm tall. Side lobes 1.25 × 1.02 m radii, skirt 98 mm tall. Keep uncovered brass, turquoise rings, sockets and type. No UVs today. Propose U around perimeter clockwise from +Z toward +X viewed from underneath, rear seam, 11 repeats main and 7 per lobe. V bottom to top once. Preserve vertex gradients. Use sRGB diffuse with an optional registered grayscale relief source only. Runtime 512 × 64. An optional rolled brass trim variant can serve cabinet crowns.
+
+Nano Banana prompt
+> Orthographic seamless horizontal enamel trim strip, 4096 × 512 master, deep peacock teal #08626a with quiet clouded turquoise mineral swirls and restrained dark bottle green mottling. Minute worn brass pinstripes just inside both long rolled edges. Eight to one aspect. Join left to right precisely. Broad painted shapes, neutral diffuse only, no shading, text, reflections, symbols, perspective or hardware.
+
+**SS05 NN01 · artCastLining** on G from [-36.6,2.5,65.6] toward [-37,2.0,68.4], FOV 62°. [Approved study](https://github.com/TmTvrn/esper-elfy-bopis/blob/1227babd/coordination/art-room/scene-passes/05/01.png). In `docs/plans/park/spring-arcade/art-cast.mjs`, liningCounter(), Cabinet 13 • trinket shop, target only the new scalloped backing cloth, 1.10 m across, 0.95 to 1.38 m high, 44 mm pleat depth. Keep gilt edges clean. Leave the GLB and all its maps alone. Propose planar U local +X, V +Y, 0.55 m square repeat both directions. Modulate existing colors lightly with one 256² sRGB diffuse. No normal, emission or decals. Reuse on display velvet. Keep both proposals batched and skip if new draws outweigh the visible improvement.
+
+Nano Banana prompt
+> Seamless orthographic square swatch of midnight iris velvet, very low contrast heather silk nap, a sparse repeating jacquard of slender near-black plum almond contours in damson thread, four motifs across, subdued against the face of a toy. Flat diffuse albedo, 2048 square master. Match all opposite edges. No folds, borders, glints, shadows, objects, lettering, seams or logos.

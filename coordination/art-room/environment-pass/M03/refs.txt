@@ -1,0 +1,10 @@
+coordination/art-room/scene-passes/01/08.png
+coordination/art-room/environment-pass/M03/artCanteenMenu.jpg
+coordination/art-room/applied/burger/after-stack.jpg
+docs/plans/park/spring-arcade/logos/dripburger-menu.png
+art-source/shelf-atlas/display-lab/studies/art-room-45/astra/c1-products-58-dripburger-r2.png
+
+Comparison reviewed archived comparison set Set-01.jpg, coordination/art-room/applied/s01-08/after-{standing,cart}.jpg.
+Midpass camera proof mid-artCanteenMenu.jpg from the intermediate preview (rerender after last lamp frame adjustment), artBurgerDessert.jpg same folder.
+Runtime identity sources under art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__{chromabyte,bloom-tonic,fireroot}-kiosk/face-512.webp.
+Baseline 1227babd. New mount (-17.04,10.92) in plan with two rods at +/-0.47 m to 4.8 m above floor, lowest point 2.879 m, maximum width 2.00 m. Diffuser, hidden return, collar fit inferred from turnaround. Compare standing and cart after integration.

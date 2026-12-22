@@ -1,0 +1,9 @@
+coordination/art-room/environment-pass/M04/roomFossil.jpg
+coordination/art-room/scene-passes/02/01.png
+coordination/art-room/environment-pass/M04/original.jpg
+
+Additional implementation references
+artCave.jpg (sweep45-MacroBefore)
+coordination/art-room/scene-passes/03/03.png
+docs/plans/park/understone.png
+docs/plans/park/spring-arcade/art-cast.mjs Shardling #8

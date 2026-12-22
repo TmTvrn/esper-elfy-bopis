@@ -1,0 +1,14 @@
+coordination/art-room/environment-pass/M01/Sluice.jpg
+docs/plans/park/revision/sluice.png
+art-source/studies/sludge/Gloxnor.jpg
+coordination/art-room/scene-passes/01/02.png
+coordination/art-room/applied/s01-02/after-arm.jpg
+
+Additional visual checks
+archived comparison set Set-01.jpg
+coordination/art-room/applied/s01-02/before-standing.jpg
+coordination/art-room/environment-pass/M01/artGooMondo.jpg
+coordination/art-room/environment-pass/M01/artGooNightsilk.jpg
+coordination/art-room/environment-pass/M01/artMothgoo.jpg
+
+Baseline 1227babd. Camera Sluice level 0, eye [-34,1.45,19], target [-34,3.38,28], vertical FOV 66 degrees. Preserve four existing raised fingers plus thumb. The generated study simplified the hand count. Rear hose routing inferred from fixed west tank mounts. Recheck appearance in director's integrated WebGL capture.

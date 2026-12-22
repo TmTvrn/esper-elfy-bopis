@@ -6,6 +6,8 @@
 
 [First image pass and selected masters](Image-pass-45.md) · [Image production workflow](Image-workflow.md) · Use up to four or five reference images when useful. No minimum applies.
 
+[Environment pass 01 · nine turnarounds, rebuilt scenes, lighting and surface briefs](environment-pass/README.md)
+
 ## What to carry into the next pass
 
 | Area | Decision | Evidence |
