@@ -597,26 +597,36 @@ function atelier(floor){
 
  // Overhead iridescent faceted crystal & silk canopy (y = 3.55..5.04, well above head height & signs).
  // Deepened prismatic ridge highlights + sweeping east crystal shards + left cyan cove lights + cornice valances.
+ // Each sail keeps one slow pearl gradient down its length (pink to lilac to
+ // aqua), lit ridge against shaded valley, so it reads as a broad sheet of
+ // opal from the aisle instead of confetti.
  const silk=['#9d4aa9','#ff79b8','#ffb392','#fff2aa','#84eff9','#68acff','#d8acff','#fd8cdc']
  const shade=['#661e68','#b33b7e','#ed738c','#e39067','#45aecd','#5c65b2','#935bc1','#b05bbb']
+ const pearl=['#ff8fd0','#d9a2ff','#9fd4ff','#9ff6ec','#fff0d8','#ffb6c8']
+ const mix=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString()
+ const sheen=(u,dim)=>{const n=((u%6)+6)%6,k=Math.floor(n),c=mix(pearl[k],pearl[(k+1)%6],n-k);return dim?mix(c,'#7a2c86',dim):c}
  for(let j=0;j<5;j++){
   const axis=j===4?38.73:27.64+3*j
   const width=j===4?1.08:2.18
   function fold(i,k){
-   const t=i/12,spread=.37+.63*sin(.46+2.25*t)
+   const t=i/8,spread=.37+.63*sin(.46+2.25*t)
    const z=24.98+9.4*t+.22*sin(k*1.58)*sin(PI*t)
-   const x=axis+width*(k/6)*spread+.14*sin(2*PI*t+j)
+   const x=axis+width*(k/4)*spread+.14*sin(2*PI*t+j)
    // The three folds that cross the BOHEMIAN BLENDS sign (z 28.9, x 31..35) lift into the vault there so the lettering is unobstructed (s03-05).
    const lift=j>=1&&j<=3?1-.92*Math.exp(-(((t-.42)/.15)**2)):1
-   const y=5.035-(.28+.58*sin(PI*t))*(k%2?.56:1)*sin(PI*t)*lift-.18*sin(PI*k/6)*lift
+   const y=5.035-(.28+.58*sin(PI*t))*(k%2?.5:1)*sin(PI*t)*lift-.18*sin(PI*k/4)*lift
    return [x,y,z]
   }
-  for(let i=0;i<12;i++)for(let k=0;k<6;k++){
+  for(let i=0;i<8;i++)for(let k=0;k<4;k++){
    const a=fold(i,k),b=fold(i+1,k),c=fold(i+1,k+1),d=fold(i,k+1)
-   const n=(i+Math.floor(k*.5)+j*3)%8,m=(n+1)%8,l=(n+7)%8
-   const P=k%2?shade:silk
-   const hi=(i+k+j)%4===0?shine:silk[m]
-   tri(a,b,c,P[n],hi,P[l]);tri(a,c,d,P[m],silk[n],shade[l])
+   const u=j*1.35+i*.42,v=u+.42,dim=k%2?.34:0
+   const A=sheen(u,k%2?.04:dim),B=sheen(v,k%2?.04:dim),C=sheen(v,k%2?dim:.04),D=sheen(u,k%2?dim:.04)
+   tri(a,b,c,A,B,C);tri(a,c,d,A,C,D)
+  }
+  // one gold-white piping along each free edge gives the sail its outline
+  for(const k of [0,4])for(let i=0;i<8;i++){
+   const a=fold(i,k),b=fold(i+1,k)
+   quad(a,b,[b[0],b[1]-.045,b[2]],[a[0],a[1]-.045,a[2]],shine,cream,gold,gold)
   }
  }
  // Sweeping diagonal faceted crystal prism canopy shards across the upper-right east bay & center-back (matching 04.png).
@@ -632,9 +642,9 @@ function atelier(floor){
    const p1=[x0+(x1-x0)*t1,yLow+(yHigh-yLow)*sin(t1*PI*.85),z0+(z1-z0)*t1]
    const ridge=[x0+(x1-x0)*tm-w*.28,yLow-.22+(yHigh-yLow)*sin(tm*PI*.85),z0+(z1-z0)*tm+.12]
    const outer=[x0+(x1-x0)*tm+w*.52,yLow+.36+(yHigh-yLow)*sin(tm*PI*.85),z0+(z1-z0)*tm-.15]
-   const cA=opal[(i+phase)%6],cB=opal[(i+phase+2)%6],cC=silk[(i+phase)%8]
+   const cA=sheen(phase+i*.34),cB=sheen(phase+i*.34+.34),cC=sheen(phase+i*.34,.3)
    tri(p0,p1,ridge,cA,shine,cB)
-   tri(p0,ridge,outer,cC,cA,shade[(i+phase)%8])
+   tri(p0,ridge,outer,cC,cA,cC)
    tri(p1,outer,ridge,cB,shine,cC)
   }
  }
@@ -714,14 +724,15 @@ function atelier(floor){
   star(front(x,y-.13,z-r*.14-.06),big?.13:.09,4,shine)
  }
  // Hanging "JEWELRY & WANDS" double-beveled gold sign frame & end medallions (text 100% unobstructed).
+ // Centred on 37.95 so the whole legend clears the hero brooch from the aisle.
  for(const y of [1.952,2.454]){
-  box(36.1,y,30.214,3.56,.032,.05,gold)
-  box(36.1,y+(y>2?.018:-.018),30.214,3.58,.012,.054,cream)
+  box(37.95,y,30.214,2.56,.032,.05,gold)
+  box(37.95,y+(y>2?.018:-.018),30.214,2.58,.012,.054,cream)
  }
  for(const s of [-1,1]){
-  box(36.1+s*1.75,2.203,30.214,.034,.53,.05,gold)
-  for(const y of [1.952,2.454])drop(36.1+s*1.75,y,30.184,.038,.048,[gold,cream,bronze,gold,cream,gold],.014)
-  star8(front(36.1+s*1.9,2.205,30.2),.132,gold)
+  box(37.95+s*1.25,2.203,30.214,.034,.53,.05,gold)
+  for(const y of [1.952,2.454])drop(37.95+s*1.25,y,30.184,.038,.048,[gold,cream,bronze,gold,cream,gold],.014)
+  star8(front(37.95+s*1.38,2.205,30.2),.118,gold)
  }
 
  // Tiara bands wrap around each of the three Calyx presentation boxes.
