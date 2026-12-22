@@ -2907,6 +2907,73 @@ export default function build(){
    [.83,.61,.012,.026,butter],[.80,.69,-.015,.022,lime],[.85,.74,.020,.020,butter]
   ])spark4(tx,ty,tz,tr,'#ffffde',tc,.68)
 
+  // ---- 9. 08.png's right-hand depth: a seed shelf over the A4/I end, a greenhouse vista and a hanging leaf garland ----
+  // All three stay above the floor and the tallest A4/I stock (local x -2.3 is world 30.7), so routes and reach are unchanged.
+  frame=identity
+  {
+   const deck=1.42
+   box(-2.3,deck,.9,.4,.045,.98,'#e7992f',.015)
+   box(-2.095,deck,.9,.02,.065,1,brass)
+   for(const z of [.82,1.34])rod([-2.55,1,z],[-2.55,deck,z],.018,gold,X3)
+   ;[[.56,lime,'#2f9e3a','#ff8a2a'],[.9,'#a9f4ff','#3f7be0','#3f8cff'],[1.24,'#ff9ad6','#c2267a','#ff4fa0']].forEach(([z,hi,lo,crate],i)=>{
+    const x=-2.27,y=deck+.02
+    box(x,y+.075,z,.29,.15,.29,crate,.02);box(x,y+.155,z,.31,.022,.31,brass)
+    face([[x+.148,y+.03,z-.07],[x+.148,y+.03,z+.07],[x+.148,y+.12,z+.07],[x+.148,y+.12,z-.07]],cream,1.05)
+    const b=y+.165
+    turn(x,b,z,[[0,.14,brass],[.03,.13,'#5a321c'],[.075,.06,'#4f9a34'],[.085,0]],10,true)
+    rod([x,b+.06,z],[x,b+.2,z],.012,lo,X3)
+    if(i===0)for(const d of [-1,1])face([[x,b+.16,z],[x+.03,b+.25,z+d*.09],[x,b+.23,z+d*.12],[x-.01,b+.17,z+d*.055]],hi,1.15)
+    else{octa(x,b+.21,z,.05,.08,.05,hi,lo,.4);for(const d of [-1,1])octa(x,b+.15,z+d*.058,.027,.043,.027,hi,lo,d)}
+    gBurst(x,b+.19,z,.14,.14,hi,.5,'x',10)
+    // Glass cloche: faint shell, one bright glint and a brass knob.
+    const ring=(h,r)=>Array.from({length:12},(_,j)=>[x+r*sin(j*tau/12),b+h,z+r*cos(j*tau/12)])
+    const rows=[ring(.03,.135),ring(.22,.132),ring(.29,.095),ring(.325,.032)]
+    for(let k=1;k<rows.length;k++)for(let j=0;j<12;j++){
+     const n=(j+1)%12,glint=j===1
+     face([rows[k-1][j],rows[k-1][n],rows[k][n],rows[k][j]],glint?'#ffffff':'#bfeaff',1,glint?.55:.16)
+    }
+    turn(x,b+.32,z,[[0,.028,gold],[.026,.033,brass],[.055,0]],8,true)
+   })
+   // Glasshouse window at the atrium's west edge: the violet ranges and blossom terraces behind the Loamlight badge.
+   const vx=-6.8
+   plate('tgvista',1280,512,(a,w,h)=>{
+    a.save();a.beginPath()
+    for(let i=0;i<4;i++){const x0=i*320;a.moveTo(x0+6,h);a.lineTo(x0+6,170);a.arc(x0+160,170,154,PI,0);a.lineTo(x0+314,h);a.closePath()}
+    a.clip()
+    const sky=a.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#6f86ee');sky.addColorStop(.42,'#f7b6e4');sky.addColorStop(.66,'#ffe6a8')
+    a.fillStyle=sky;a.fillRect(0,0,w,h)
+    a.fillStyle='#fff3fb';for(const [x,y,r] of [[90,110,34],[135,95,46],[180,115,32],[520,160,30],[556,148,42],[900,90,38],[945,105,28],[1180,170,36]]){a.beginPath();a.arc(x,y,r,0,2*PI);a.fill()}
+    const range=(c,pts)=>{a.fillStyle=c;a.beginPath();a.moveTo(0,h);pts.forEach(([u,v])=>a.lineTo(u,v));a.lineTo(w,h);a.fill()}
+    range('#a586e0',[[0,290],[150,160],[300,285],[470,195],[640,300],[830,150],[1010,280],[1150,200],[1280,270]])
+    range('#6f52b8',[[0,330],[240,240],[400,350],[600,265],[760,360],[980,250],[1280,350]])
+    range('#2f9a72',[[0,385],[210,345],[470,405],[700,350],[950,400],[1280,355]])
+    for(let j=0;j<170;j++){a.fillStyle=['#ff5fa8','#ffd23f','#ff8ed1','#b9ff5a','#ff7a5c'][j%5];a.beginPath();a.arc(j*193%w,400+(j*71%105),7+j%9,0,2*PI);a.fill()}
+    a.restore()
+    for(let i=0;i<4;i++){
+     const x0=i*320
+     for(const [c,lw] of [['#c9821f',18],['#ffe28a',6]]){
+      a.strokeStyle=c;a.lineWidth=lw;a.beginPath();a.moveTo(x0+9,h);a.lineTo(x0+9,170);a.arc(x0+160,170,151,PI,0);a.lineTo(x0+311,h)
+      a.moveTo(x0+160,19);a.lineTo(x0+160,h);a.moveTo(x0+9,185);a.lineTo(x0+311,185);a.stroke()
+     }
+    }
+   },vx,2.55,-1.02,5.8,2.5,PI/2)
+   for(const z of [-3.9,1.86]){rod([vx-.03,0,z],[vx-.03,2.9,z],.05,gold,X3);box(vx-.03,.03,z,.2,.06,.2,brass)}
+   box(vx-.02,1.28,-1.02,.09,.09,5.84,'#c9821f')
+   // Garland of broad leaves and rose lantern crystals across the top of the view.
+   const gx=-2.2,gy=2.42
+   rod([gx,gy,-2.4],[gx,gy,1.2],.018,'#2f7a3c',X3)
+   for(const z of [-2.4,1.2])rod([gx,gy,z],[gx,6.2,z],.006,gold,X3)
+   for(let i=0;i<20;i++){
+    const z=-2.35+i*.185,d=i%2?1:-1,y=gy+.04*sin(i*2.3)
+    face([[gx,y,z],[gx+.12,y-.06,z+d*.14],[gx+.06,y-.25,z+d*.19],[gx-.02,y-.08,z+d*.02]],i%3?jade:moss,.9+.3*(i%2))
+   }
+   for(const [z,y] of [[-1.85,2.18],[-.75,2.26],[.45,2.14]]){
+    rod([gx,gy,z],[gx,y,z],.005,gold,X3)
+    octa(gx,y-.08,z,.06,.1,.06,rose,'#b01f78')
+    gBurst(gx,y-.08,z,.16,.18,pink,.45,'x',10)
+   }
+  }
+
   batches.forEach(({pos,rgb,idx},i)=>{
    const geo=new T.BufferGeometry()
    geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))

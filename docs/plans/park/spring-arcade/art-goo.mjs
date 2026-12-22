@@ -1061,8 +1061,8 @@ export default function build(){
 // of the hand stays legible against the dark vault, even without local lights.
 function gloxnor(group){
   const pos=[],rgb=[]
-  const plum=0x47506a, bruise=0x31334a, shadow=0x202136, lime=0xa8ff20, acid=0x75d70e, gold=0xffb541
-  const lav=0x8199b3, deep=0x100f22, ivory=0xfff0aa, limeHi=0xf3ff8e, emDeep=0x329e1c
+  const plum=0x8a2fae, bruise=0x61207f, shadow=0x35104c, lime=0xa8ff20, acid=0x75d70e, gold=0xffb541
+  const lav=0xbd62d8, deep=0x1c0628, ivory=0xfff0aa, limeHi=0xf3ff8e, emDeep=0x329e1c
   // Sections run down, toward the viewer, or across the room. The last
   // two dimensions are radii in the section plane.
   function shell(rows,axis='y',n=8){
@@ -1118,7 +1118,7 @@ function gloxnor(group){
       for(const p of corners){
         const k=.32+sky*.78+.14*(p.y-y)/h
         pos.push(p.x-34,p.y,-18-p.z)
-        rgb.push(colour.r*k+.065*lip,colour.g*k+.18*lip+.046*bounce,colour.b*k+.26*lip+.008*bounce)
+        rgb.push(colour.r*k+.16*lip,colour.g*k+.035*lip+.035*bounce,colour.b*k+.22*lip+.008*bounce)
       }
       corners.length=0
     }
@@ -1146,20 +1146,24 @@ function gloxnor(group){
       [x,y+.12,z-.12,.28,.27,bruise],[x,y,z-.14,.18,.14,deep]],'z')
     crust([x,4.52,z+.16],.39,.43,.44,plum,-.16)
     crust([x,y+.17,z-.11],.32,.32,.34,bruise)
-    shell([[x,y+.22,z-.21,.18,.14],[x,y+.08,z-.34,.225,.18,shadow],
-      [x-.01,y-.11,z-.32,.18,.165,deep],[x-.035,y-.27,z-.23,.105,.095,shadow],
-      [x-.05,y-.37,z-.10,.016,.014,deep]],'y',8)
-    shell([[x-.09,y+.13,z-.49,.023,.022],[x-.12,y-.06,z-.455,.033,.025,lav],
-      [x-.10,y-.21,z-.354,0,0,plum]],'y',4)
+    const tip=Math.max(3.36,y-.7)
+    crust([x,y+.4,z-.12],.4,.37,.42,i%2?plum:bruise,0,false,.05)
+    shell([[x,y+.14,z-.36,.17,.14,0xc4621c],[x,y+.02,z-.52,.255,.22,0xffa62c],
+      [x-.02,(y+tip)/2-.1,z-.55,.15,.14,0xffbc48],[x-.05,tip,z-.5,0,0,0xffe08a]],'y',5)
     if(i===3)continue
+    // A taut slime string sags from fang to fang, in front of the webbed palm.
+    shell(Array.from({length:7},(_,j)=>{const t=j/6,bow=Math.sin(PI*t),r=.12-.075*bow
+      return [x+.75*t,y+.1-.36*bow,z-.5+.15*t,r,r*.6,j%3?lime:acid]}),'x',6)
+    leak(x+.3,y-.24,z-.44,.3+.12*(i%2),.085)
     // The scalloped lower web thins into a liquid pendant.
     const web=[]
     for(let j=0;j<=10;j++){
       const t=j/10,bow=Math.sin(PI*t)
-      web.push([x+.75*t,4.43-.29*bow,z+.12+.15*t,.26-.20*bow,.16-.091*bow,j<4?emDeep:lime])
+      web.push([x+.75*t,4.43-.29*bow,z+.12+.15*t,.3-.15*bow,.2-.08*bow,j<3?acid:lime])
     }
     shell(web,'x',7)
-    leak(x+.375,4.23,z+.195,[.64,.77,.46][i],.126)
+    leak(x+.375,4.2,z+.05,[.78,.95,.6][i],.19)
+    leak(x+.13,4.3,z-.14,[.3,.42,.24][i],.1)
   }
   crust([-1.07,4.28,6.34],.54,.43,.56,plum,.36)
   shell([[-1.08,4.45,6.3,.36,.39],[-1.43,4.14,6.01,.34,.34,bruise],
@@ -1176,8 +1180,8 @@ function gloxnor(group){
     carve(.75*s,3.27,.63,.37,.73,.43,bruise,-s*.23)
     carve(.68*s,3.43,.96,.42,.21,.36,plum,s*.51)
     carve(.417*s,3.62,1.07,.42,.29,.29,deep,s*.39)
-    lump(...skull(s*.391,3.616,1.34),.181,.098,.084,0xff7208,s*.4,true)
-    lump(...skull(s*.369,3.617,1.406),.083,.057,.049,0xffdc49,s*.4,true)
+    lump(...skull(s*.391,3.616,1.34),.255,.142,.09,0xff6a00,s*.4,true)
+    lump(...skull(s*.369,3.617,1.406),.112,.076,.052,0xffd23a,s*.4,true)
     carve(.455*s,3.89,1.107,.54,.22,.36,plum,s*.43)
     carve(.33*s,4.27,.98,.39,.59,.34,plum,-s*.34)
     for(let j=0;j<3;j++){
@@ -1200,6 +1204,9 @@ function gloxnor(group){
   carve(0,3.52,1.18,.205,.34,.218,bruise)
   carve(0,3.37,1.36,.279,.154,.183,plum)
   for(const s of [-1,1])carve(.103*s,3.354,1.52,.057,.073,.035,deep,s*.44)
+  // Pointed ears break the skull into a clear cat-fiend silhouette.
+  for(const s of [-1,1]) shell([[...skull(.82*s,4.35,.5),.34,.24,bruise],[...skull(1.12*s,4.78,.55),.24,.17,plum],
+    [...skull(1.42*s,5.3,.6),0,0,lav]],'y',5)
   // Scalp seam divides around the sockets. Jaw drool rejoins the reservoir.
   for(const s of [-1,1]){
     shell([[...skull(0,4.95,.38),.23,.16],[...skull(.46*s,4.91,.83),.21,.19,lime],
@@ -1207,13 +1214,20 @@ function gloxnor(group){
       [...skull(.95*s,3.92,.97),.088,.105,lime]],'y')
     leak(...skull(.95*s,3.99,.97),s<0?1.18:.71,.089)
   }
+  for(const [u,y,d,h,r] of [[-.6,4.55,1.12,.66,.13],[-.24,4.62,1.2,.34,.11],[.36,4.66,1.18,.5,.12],[.72,4.28,1.2,.3,.1]]){
+    shell([[...skull(u*.55,4.98,.55),.2,.12],[...skull(u*.9,4.83,.98),.17,.12,lime],[...skull(u,y,d),.13,.1,acid]],'y',7)
+    leak(...skull(u,y+.04,d+.03),h,r)
+  }
+  shell([[-.55,5.42,6.95,.2,.16],[-.7,5.3,6.25,.34,.14,lime],[-.82,4.95,5.82,.26,.1,acid]],'z',7)
+  leak(-.82,5.02,5.8,.95,.14);leak(-1.5,5.25,6.1,1.1,.15);leak(.45,4.9,5.75,.6,.11)
   shell([[-3.33,5.11,7.12,.21,.17],[-3.25,5.02,6.19,.29,.16,lime],
     [-2.93,4.68,5.45,.18,.15,acid],[-2.78,4.23,5.27,.08,.086,lime]],'z')
   leak(-2.78,4.3,5.27,.46,.067)
   shell([[-3.15,2.63,5.1,.08,.08],[-2.81,2.57,5.19,.102,.155,lime],
     [-2.45,2.59,5.39,.11,.12,acid]],'x')
-  leak(-2.782,2.637,5.11,1.24,.113)
-  leak(-2.479,2.632,5.342,.754,.083)
+  leak(-2.782,2.637,5.11,1.24,.17)
+  leak(-3.25,2.72,4.5,.8,.14);leak(-3.95,2.82,4.6,.62,.12)
+  leak(-2.479,2.632,5.342,.754,.13)
   // Weight on the rail, with the flood splitting over individual knuckles (flush bevels stay strictly below grin sightline).
   shell([[-4.61,3.34,7.04,.841,.853],[-4.34,2.77,6.36,.809,.707,plum],
     [-3.92,2.169,5.57,.844,.602,bruise],[-3.541,2.031,4.93,.756,.473,plum],
@@ -1243,10 +1257,10 @@ function gloxnor(group){
   shell([[-4.95,3.0,10.75,.5,.55,bruise],[-4.92,3.2,9.7,.68,.72,plum],[-4.82,3.34,8.7,.8,.84,bruise],
     [-4.62,3.36,7.95,.92,.92,plum]],'z',8)
   shell([[-4.93,3.63,10.6,.13,.1,lav],[-4.9,3.9,9.7,.2,.14,lav],[-4.78,4.08,8.7,.22,.15,lav],[-4.6,4.14,8.0,.2,.14,plum]],'z',5)
-  lump(-4.98,3.0,10.9,.58,.54,.54,0x344459)
+  lump(-4.98,3.0,10.9,.58,.54,.54,0x55206e)
   for(let i=0;i<4;i++){
     const z=8.3+i*.78
-    part('stone',-4.9+.03*i,3.72+.08*(i%2)+.1*i*.4-.02*i,z,.14,.36,.14,i%2?0x596382:lav)
+    part('stone',-4.9+.03*i,3.72+.08*(i%2)+.1*i*.4-.02*i,z,.14,.36,.14,i%2?0x74309a:lav)
   }
   // Slime ropes and sheets sliding off the arm onto the tank
   sheet(-4.4,2.6,9.75,.2,1.15,.08)
@@ -1256,8 +1270,7 @@ function gloxnor(group){
   // The rail hand digs claws into the goo, each finger its own hook
   for(let i=0;i<4;i++){
     const x=-3.926+.362*i+.1
-    shell([[x,1.72,4.56,.13,.18,deep],[x+.01,1.58,4.5,.15,.18,gold],[x+.01,1.4,4.4,.1,.12,0xee9832],[x,1.26,4.33,0,0,0xffd66b]],'y',6)
-    shell([[x-.04,1.56,4.38,.04,.03,ivory],[x-.04,1.38,4.3,.0,.0,0xffd66b]],'y',4)
+    shell([[x,1.78,4.55,.14,.19,0xc4621c],[x+.01,1.6,4.44,.19,.2,0xffa62c],[x+.01,1.32,4.3,.11,.12,0xffbc48],[x,1.06,4.24,0,0,0xffe08a]],'y',5)
   }
   for(const x of [-3.72,-3.36,-3.0]) sheet(x,2.0,4.4,.15,.62,.06)
   splat(-3.5,4.2,.42);splat(-3.0,4.35,.3)

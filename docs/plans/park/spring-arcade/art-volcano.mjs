@@ -5,6 +5,7 @@
 //   341-342 Bramblepop (grouped with Mudberry): a short stepping-stone trail from the Mudberry kids' gate down to the lava path.
 // Groups follow the Attic convention: 'volcano2' by day, 'night2' for lights shown with the Night button.
 import * as T from 'three'
+import {basaltSkin} from './world-surfaces.mjs'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 
 const FY=12.08
@@ -820,6 +821,7 @@ export default function build(){
  const radial=(a,r,h,t=0)=>[VX+r*cos(a)-t*sin(a),h,VZ+r*sin(a)+t*cos(a)]
  const radius=y=>1.83-.428*y
  const count=30,arc=tau/count,angle=k=>-1.085+arc*k
+ const basalt=basaltSkin()
  const streams=new Map([[0,1],[2,.61],[7,.85],[10,.64],[16,1],[21,.78],[25,.87],[28,.54]])
  const strata=[0,.28,.42,.89,1.04,1.56,1.74,2.22,2.35,2.77,2.9,H]
  const shift=(k,j)=>.035*sin(k*1.6+Math.floor((j+1)/2)*2.7)
@@ -888,7 +890,8 @@ export default function build(){
      const warm=z===0&&hotL||z===2&&hotR
      const col=warm?mix(c,'#ff5418',.38):shade(c,[.46,1.12,.37][z])
      const low=shade(col,j===first+1?.31:.82),high=j===last?mix(col,'#f85c88',l===2?.28:.12):col
-     quad(prev[z],prev[z+1],row[z+1],row[z],low,shade(low,.8),high,shade(high,1.24))
+     if(z===1)basalt.course([prev[z],prev[z+1],row[z+1],row[z]],k,count,1.12+l*.32)
+     else quad(prev[z],prev[z+1],row[z+1],row[z],low,shade(low,.8),high,shade(high,1.24))
     }
     prev=row
    }
@@ -958,8 +961,7 @@ export default function build(){
   const bot=loop(n,u=>radial(a,rr+w*cos(u),-.045,w*sin(u)))
   const mid=loop(n,u=>radial(a,rr-tilt*.4+w*.86*cos(u),h*.78,w*.86*sin(u)))
   const top=loop(n,u=>radial(a,rr-tilt+w*.64*cos(u),h,w*.64*sin(u)))
-  join(bot,mid,'#1d1129','#49274c',true)
-  join(mid,top,'#562b55','#b84770',true)
+  basalt.column(bot,mid,top,a)
   lid(top,radial(a,rr-tilt,h+.04),'#cf5579','#7d335a')
   // Subtle molten crevice sliver at the foot of front-facing buttresses.
   if(a>-2.2&&a<1.0)rod(radial(a,rr+w*.52,.015,-w*.42),radial(a,rr+w*.52,.015,w*.42),.016,'#ff6614',4,.014,'#ffcf48')
@@ -1341,6 +1343,7 @@ export default function build(){
    a=b
   }
  }
+ basalt.finish()
  finish()
  {
   const g=new T.BufferGeometry()

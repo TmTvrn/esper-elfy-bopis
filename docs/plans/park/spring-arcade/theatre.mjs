@@ -32,7 +32,9 @@ const gold = 0xb0743d, gilt = 0xffbc53, bone = 0xffe9b8, ink = 0x1c1020
 const cherry = 0x541635, red = 0xb32144, garnet = 0x801331
 const teal = 0x18404a, rust = 0xbd5738, acid = 0xc1f734, iron = 0x112234
 const exitGreen = 0xc2f7bf, amber = 0xffb845
-const lamps = new Set([bone, gilt, acid, 0xff7817, 0xfffbd9, exitGreen, amber])
+// Flat enamel facets of Devoura's fangs stay unlit so every plane reads as its own tone.
+const fang = {root: 0xc28a62, side: 0xa9704e, face: 0xe0b285, tip: 0xffecc4, tipShade: 0xf2d09c, back: 0x70402f}
+const lamps = new Set([bone, gilt, acid, 0xff7817, 0xfffbd9, exitGreen, amber, ...Object.values(fang)])
 
 // Batch the static study by lighting treatment. Bake individual primitive transforms
 // into vertex positions so the dozens of tiny enamel stitches need no extra draws.
@@ -84,7 +86,7 @@ function workshop(group) {
 
 export function theatre(group) {
   const {add, bulb, box, rod, curve, ring, finish} = workshop(group)
-  const centre = 1.45
+  const centre = 1.45, drop = .34
   const sides = [-1, 1]
   const silk = 0xffc850, jade = 0x70f7c6
   const velvetDark = 0x160712, velvetDeep = 0x280a1c, velvetPlum = 0x3b0a22
@@ -378,8 +380,8 @@ export function theatre(group) {
   for (const s of sides) {
     const point = (x,y,z=15.65) => [centre+s*x,y,z]
     for (let i=0;i<12;i++) {
-      const beam=(k,y)=>point((.23+(5.94-y)*.48)*k/12,y,17.22+(k%2)*.12)
-      panel([0x874125,0x753126,0x692628,0x582025][Math.floor(i/3)],
+      const beam=(k,y)=>point((.23+(5.94-y)*.48)*k/12,y,17.24+(k%2)*.03)
+      panel([0x5a241f,0x4e1d20,0x421820,0x37121e][Math.floor(i/3)],
         beam(i,.6),beam(i+1,.6),beam(i+1,5.94),beam(i,5.94))
     }
     // A pair of fly wheels and faceted worklight lanterns behind the hands.
@@ -495,10 +497,10 @@ export function theatre(group) {
     curve(gold,border(0,-.035),.036)
     curve(gilt,border(0,-.07),.012)
     // Quilted sleeves over the upper arm pivots.
-    bulb(garnetDeep,point(1.34,6.44,15.19),.65,.52,.5)
+    bulb(velvetDark,point(1.34,6.44,15.45),.4,.3,.3)
     for(let i=0;i<8;i++){
       const a=i*pi/4
-      bulb(i%2?crimsonMid:red,point(1.36,6.44+.34*Math.cos(a),15.19+.34*Math.sin(a)),.53,.2,.2,-s*.16)
+      bulb(i%2?velvetPlum:garnetDeep,point(1.36,6.44+.2*Math.cos(a),15.45+.2*Math.sin(a)),.34,.11,.11,-s*.16)
     }
     const joint=point(2.76,6.19,15.37), wrist=point(5.42,6.69,15.39)
     const shoulder=point(.8,6.64,15.35)
@@ -575,24 +577,24 @@ export function theatre(group) {
     for(let i=0;i<7;i++){
       // Leave an opening at the centre for Mab's crown and pin spot.
       const t=.185+.209*i, dx=Math.sin(t), dy=Math.cos(t)
-      const length=[.92,1.18,1.32,1.08,1.27,1.04,1.01][i]+s*.042*Math.cos(i*3)
-      const width=[.35,.415,.421,.39,.435,.385,.33][i]
+      const length=[1.36,1.5,1.58,1.48,1.45,1.28,1.08][i]
+      const width=[.41,.46,.48,.46,.45,.42,.37][i]
       const tooth=(u,v,z)=>point(5.08*dx+u*dy-v*dx,.62+5.19*dy-u*dx-v*dy,z)
       bulb(velvetDark,tooth(0,-.025,15.42),width+.13,.31,.37,-s*t)
       bulb(garnet,tooth(0,-.065,15.35),width+.084,.276,.361,-s*t)
-      // Root swells beneath the socket, then curls down and back to a point.
-      sculpt(12,10,(u,v)=>{
-        const a=2*pi*u, r=width*(.74+.43*Math.sin(pi*Math.min(1,v*1.64)))*(1-v**1.65)
-        const bend=.59*dx*v*v+.078*Math.sin(2*i)*v
-        const p=tooth(bend+r*Math.cos(a),length*v*(1-.31*dx**3*v),15.31-.19*Math.sin(pi*v)+r*.87*Math.sin(a))
-        const c=new THREE.Color(0x995036).lerp(new THREE.Color(0xffe2b6),
-          Math.min(1,.2+.55*Math.sin(v*pi*.84)+.28*v-.13*Math.sin(a)))
-        c.lerp(new THREE.Color(0xfffbee),.74*Math.max(0,Math.cos(a+1.047))**20*Math.sin(pi*v))
-        return [p,c.multiplyScalar(1+.56*v+.22*Math.sin(pi*v))]
-      })
+      // Broad faceted fang: tan shoulders under a brass clasp, cream point, one raised keel.
+      const a0=tooth(-.82*width,0,15.12), d0=tooth(.82*width,0,15.12)
+      const b0=tooth(-width,.47*length,15.08), c0=tooth(width,.47*length,15.08)
+      const r0=tooth(0,0,14.86), r1=tooth(0,.43*length,14.8), tip=tooth(0,length,14.98)
+      quad(s>0?fang.face:fang.side,a0,b0,r1,r0)
+      quad(s>0?fang.side:fang.face,r0,r1,c0,d0)
+      quad(s>0?fang.tip:fang.tipShade,b0,tip,r1)
+      quad(s>0?fang.tipShade:fang.tip,r1,tip,c0)
+      for(const [e,f] of [[a0,b0],[b0,tip],[tip,c0],[c0,d0]])
+        quad(fang.back,e,f,[f[0],f[1],15.5],[e[0],e[1],15.5])
       const rim=Array.from({length:9},(_,j)=>{
         const a=j*pi/8
-        return tooth(.99*width*Math.cos(a),.054+.071*Math.sin(a),15.32-width*.93*Math.sin(a))
+        return tooth(.99*width*Math.cos(a),.054+.071*Math.sin(a),15.0-.26*Math.sin(a))
       })
       curve(goldWarm,rim,.041)
       bulb(gilt,gum(t+.103,15.18),.064)
@@ -601,8 +603,8 @@ export function theatre(group) {
     sculpt(48,5,(u,v)=>{
       const a=u*2.03, fold=Math.cos(u*24*pi)
       const r=.39+v*(.71+.069*fold)
-      return [point(1.09*r*Math.sin(a),6.53-.86*r*Math.cos(a),
-        14.55+.41*v-.19*v*fold),new THREE.Color(0x6d351b).lerp(new THREE.Color(0xffdb77),.46+.36*fold+.17*v)]
+      return [point(1.09*r*Math.sin(a),6.53-drop-.86*r*Math.cos(a),
+        14.55+.41*v-.19*v*fold),new THREE.Color(0x9a5a22).lerp(new THREE.Color(0xfff0a0),.5+.42*fold+.14*v)]
     })
     // Long heart-shaped face, swept temple horns and a gilded central ridge.
     // The mask sits downstage of the swag so its silhouette stays intact.
@@ -613,7 +615,7 @@ export function theatre(group) {
     sculpt(16,face.length-1,(u,v)=>{
       const [y,w,z,d]=face[Math.round(v*(face.length-1))]
       const a=u*pi
-      return [point(w*Math.sin(a),y,z-d*Math.cos(a)),
+      return [point(w*Math.sin(a),y-drop,z-d*Math.cos(a)),
         new THREE.Color(0x42091f).lerp(new THREE.Color(0xcf2345),Math.max(0,.67*Math.cos(a)+.26*Math.cos(7*a)))]
     })
     const horn=[[.32,6.95,.51,14.56],[.59,7.09,.44,14.58],[.84,7.24,.32,14.59],
@@ -621,18 +623,24 @@ export function theatre(group) {
     sculpt(12,horn.length-1,(u,v)=>{
       const [x,y,r,z]=horn[Math.round(v*(horn.length-1))]
       const a=u*2*pi
-      return [point(x,y+r*Math.cos(a),z+r*Math.sin(a)),
+      return [point(x,y-drop+r*Math.cos(a),z+r*Math.sin(a)),
         new THREE.Color(garnetDeep).lerp(new THREE.Color(0xe52949),.45+.34*Math.cos(5*a)+.15*Math.cos(a))]
     })
-    curve(goldWarm,horn.map(([x,y,r,z])=>point(x,y+r,z-.05)),.04)
-    curve(gold,horn.map(([x,y,r,z])=>point(x,y-r*.21,z-r)),.018)
-    curve(goldWarm,[point(0,5.98,14.38),point(.33,6.22,14.36),point(.61,6.59,14.39),point(.76,6.93,14.29),point(1.06,7.14,14.41)],.023)
-    bulb(gilt,point(1.74,6.93,14.59),.065)
+    curve(goldWarm,horn.map(([x,y,r,z])=>point(x,y-drop+r,z-.05)),.04)
+    curve(gold,horn.map(([x,y,r,z])=>point(x,y-drop-r*.21,z-r)),.018)
+    curve(goldWarm,[point(0,5.98-drop,14.38),point(.33,6.22-drop,14.36),point(.61,6.59-drop,14.39),point(.76,6.93-drop,14.29),point(1.06,7.14-drop,14.41)],.023)
+    bulb(gilt,point(1.74,6.93-drop,14.59),.065)
+    // Two upswept crown petals each side: flat crimson facets edged in brass.
+    for(const [base,tipP,low,c] of [[[.42,7.0],[1.25,7.72],[.82,6.72],0xc92246],[[.62,6.55],[1.6,6.7],[.66,6.2],0x8d1432]]){
+      const P=([x,y],z)=>point(x,y-drop,z)
+      panel(c,P(base,14.42),P(tipP,14.5),P(low,14.38))
+      curve(goldWarm,[P(base,14.4),P(tipP,14.48),P(low,14.36)],.03)
+    }
   }
-  curve(gold,[[centre,5.98,14.36],[centre,6.44,14.12],[centre,6.89,14.14],[centre,7.53,14.56]],.032)
-  box(gilt,[centre,6.19,14.14],.106,.106,.08,pi/4)
+  curve(gold,[[centre,5.98-drop,14.36],[centre,6.44-drop,14.12],[centre,6.89-drop,14.14],[centre,7.53-drop,14.56]],.032)
+  box(gilt,[centre,6.19-drop,14.14],.106,.106,.08,pi/4)
   for(const s of [-1,0,1]){
-    const x=centre+s*.347,y=s?6.59:7.079,a=-s*.49,h=s?.238:.33
+    const x=centre+s*.347,y=(s?6.59:7.079)-drop,a=-s*.49,h=s?.238:.33
     for(const [z,c,w,k] of [
       [14.205,velvetDark,.218,1.2],[14.152,goldWarm,.189,1.08],
       [14.121,ink,.151,.92],[14.092,0xff7817,.122,.81],
@@ -848,7 +856,7 @@ export function theatre(group) {
     beamTex.colorSpace = THREE.SRGBColorSpace
     const beamMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(4.2, 4.65),
-      new THREE.MeshBasicMaterial({map: beamTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide})
+      new THREE.MeshBasicMaterial({map: beamTex, opacity: .4, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide})
     )
     beamMesh.position.set(centre, 3.45, 16.58)
     group.add(beamMesh)
@@ -943,12 +951,12 @@ export function theatre(group) {
         centre-top,5.66,zc, centre+top,5.66,zc, centre+bot,1.25,zc, centre-bot,1.25,zc], 3))
       g.setAttribute('uv', new THREE.Float32BufferAttribute([0,1, 1,1, 1,0, 0,0], 2))
       g.setIndex([0,1,2, 0,2,3])
-      const m = new THREE.Mesh(g, addMat(coneTex)); group.add(m)
+      const m = new THREE.Mesh(g, addMat(coneTex)); m.material.opacity = .3; group.add(m)
     }
     cone(16.0, .2, 1.45)
     cone(16.3, .35, 1.85)
     // Wash over the back drape, brightest behind Mab's head, plus a wider low pool on the boards.
-    spot(centre, 3.1, 17.3, 8.6, 6.2, wash)
+    spot(centre, 1.9, 17.3, 5.4, 3.6, wash)
     spot(centre, 1.0, 15.2, 6.4, 1.1, wash)
     // Lantern halos, footlight halos and the pin-spot lens.
     for (const sd of sides) {
@@ -1069,7 +1077,7 @@ export function sluice(group) {
     const r=.365-.018*i, y=9.17-i*.72
     const rib = [[-5.83,3.95,z],[-3.28,4.04,z],[-2.38,4.67,z],[-2.06,Math.max(y-1.67,4.85),z],
       [-1.5,y-.52,z],[0,y,z],[1.5,y-.52,z],[2.06,Math.max(y-1.67,4.85),z],[2.38,4.67,z],[3.28,4.04,z],[5.83,3.95,z]]
-    curve(i%3===1?berry:steel,rib,r)
+    curve(i<4?(i%3===1?berry:steel):(i%3===1?0x5a1836:0x25374a),rib,r)
     for (const s of sides) {
       rod(iron,[3.87*s,4.04,z],[4.08*s,4.03,z],r+.076)
       rod(rust,[2.35*s,4.68,z],[2.25*s,4.85,z],r+.066)
@@ -1297,7 +1305,7 @@ export function sluice(group) {
     rod(iron,[2.65,2.68,18.06],hub,.31,.44,12)
     rod(gold,hub,[2.65,2.68,17.54],.447,.423,14)
     rod(ink,[2.65,2.68,17.54],[2.65,2.68,17.51],.401,.397,14)
-    rod(bone,[2.65,2.68,17.51],[2.65,2.68,17.496],.338,.338,16)
+    rod(steel,[2.65,2.68,17.51],[2.65,2.68,17.496],.338,.338,16)
     for(let j=0;j<13;j++){
       const a=pi*(1.2-j*1.4/12),p=r=>[2.65+r*Math.cos(a),2.68+r*Math.sin(a),17.48]
       rod(j>=10?red:teal,p(j%3?.249:.193),p(.307),.022,.018,4)
@@ -1344,7 +1352,7 @@ export function sluice(group) {
   for(let i=0;i<6;i++) rod(iron,[-2.6,2.4,21.72],[-2.6+1.0*Math.cos(i*pi/3),2.4+1.0*Math.sin(i*pi/3),21.72],.05)
   bulb(rust,[-2.6,2.4,21.68],.2,.2,.12)
   bulb(iron,[-.8,3.4,21.76],.42,.42,.1)
-  bulb(bone,[-.8,3.4,21.69],.34,.34,.05)
+  bulb(steel,[-.8,3.4,21.69],.34,.34,.05)
   rod(acid,[-.8,3.4,21.64],[-.6,3.62,21.64],.025)
   rod(rust,[-4.4,3.8,21.6],[-4.4,3.8,21.1],.12)
   bulb(acid,[-4.4,3.45,21.1],.08,.16,.08)

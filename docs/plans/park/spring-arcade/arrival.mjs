@@ -1,6 +1,15 @@
 // The split seed. Plan coordinates throughout, including the bent brass edging of the walk.
 import * as T from 'three'
 import {ctx, tau, sin, cos} from './model.mjs'
+import l00PavingBaseUrl from './materials/l00-paving-4k/l00-paving-base-512.webp?inline'
+import l00PavingNormUrl from './materials/l00-paving-4k/l00-paving-normal-512.png?inline'
+import l00PavingRoughUrl from './materials/l00-paving-4k/l00-paving-roughness-512.webp?inline'
+import l00BorderBaseUrl from './materials/l00-paving-4k/l00-border-base-512x64.webp?inline'
+import l00BorderNormUrl from './materials/l00-paving-4k/l00-border-normal-512x64.png?inline'
+import l00BorderRoughUrl from './materials/l00-paving-4k/l00-border-roughness-512x64.webp?inline'
+import l00RailBaseUrl from './materials/l00-paving-4k/l00-rail-base-512x32.webp?inline'
+import l00RailNormUrl from './materials/l00-paving-4k/l00-rail-normal-512x32.png?inline'
+import l00RailRoughUrl from './materials/l00-paving-4k/l00-rail-roughness-512x32.webp?inline'
 
 const pi=Math.PI, gold='#ed9236', honey='#ffcb54', light='#fff392', bronze='#994632', ink='#291b42', deep='#182d54', teal='#147982', mint='#4ff7da', pearl='#fffadd'
 const plus=(p,v,s=1)=>p.map((x,i)=>x+v[i]*s)
@@ -151,8 +160,8 @@ export function arrival(){
    jewel([x-w*.18,y+.08*h,z-d*.54],h*.13,teal)
  }
 
- // A flush ceramic path running over the Walk, the fire lane and into the actual door.
- for(let j=0;j<24;j++){
+ // A flush ceramic path running inside the arch (z in [-15, 0]); the outer promenade segment (z in [-36, -15]) uses L00 paving, border, and rail (#106).
+ for(let j=14;j<24;j++){
    const z=-36+j*1.5
    for(let i=0;i<10;i++){
      const x=-8+1.6*i,p=(u,v)=>[x+u*.8,-.003,z+v*1.5]
@@ -160,10 +169,83 @@ export function arrival(){
      quad(p(0,0),p(2,0),p(2,1),p(0,1),c,tone(c,.955),c,tone(c,1.028))
    }
  }
- // Subtle warm-plum stone mortar joints framing the avenue tiles.
- for(let j=1;j<24;j+=2){
+ // Subtle warm-plum stone mortar joints framing the inner avenue tiles.
+ for(let j=15;j<24;j+=2){
    const z=-36+j*1.5
    quad([-8,-.001,z-.018],[8,-.001,z-.018],[8,-.001,z+.018],[-8,-.001,z+.018],'#cf8668','#d89274','#d89274','#cf8668')
+ }
+ {
+   // L01 (#106): Outer arrival promenade segment (planZ in [-36, -15], 21 m long) in direct Three.js world coordinates (worldZ = -planZ, scale = +1).
+   const loader=new T.TextureLoader()
+   const l00Tex=(url,srgb,wrapT)=>{
+     const t=loader.load(url,()=>globalThis.study?.draw?.())
+     t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace
+     t.wrapS=T.RepeatWrapping;t.wrapT=wrapT;t.anisotropy=4
+     return t
+   }
+   const buildL00=(pos,uv,idx,mat,name)=>{
+     const g=new T.BufferGeometry()
+     g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+     g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+     g.setIndex(idx)
+     g.computeVertexNormals()
+     const m=new T.Mesh(g,mat)
+     m.name=name
+     site.add(m)
+   }
+   const z0=-36, z1=-15, xIn=7.64, xOut=7.89
+   // 1. Basalt paving field (2.0 m x 2.0 m, UV = (worldX/2, -worldZ/2), +G north, flipY=true).
+   const pPos=[
+     -xIn,-.003,-z0,   xIn,-.003,-z0,   xIn,-.003,-z1,  -xIn,-.003,-z1
+   ]
+   const pUv=[
+     -xIn/2,z0/2,      xIn/2,z0/2,      xIn/2,z1/2,     -xIn/2,z1/2
+   ]
+   buildL00(pPos,pUv,[0,1,2, 0,2,3],new T.MeshStandardMaterial({
+     map:l00Tex(l00PavingBaseUrl,true,T.RepeatWrapping),
+     normalMap:l00Tex(l00PavingNormUrl,false,T.RepeatWrapping),
+     normalScale:new T.Vector2(.85,.85),
+     roughnessMap:l00Tex(l00PavingRoughUrl,false,T.RepeatWrapping),
+     roughness:1,metalness:0
+   }),'Arrival · L00 basalt paving')
+   // 2. Flush 0.25 m basalt border curb strips (repeat U = arc/2, clamp V = inward/0.25) inside the independent gold curb.
+   const uArc=(z1-z0)/2
+   const bPos=[
+     // West border (planX -7.89 -> -7.64, V=0 outer curb edge -> V=1 inner paving seam)
+     -xOut,-.0025,-z0,  -xIn,-.0025,-z0,  -xIn,-.0025,-z1,  -xOut,-.0025,-z1,
+     // East border (planX +7.64 -> +7.89, V=1 inner paving seam -> V=0 outer curb edge)
+      xIn,-.0025,-z0,    xOut,-.0025,-z0,  xOut,-.0025,-z1,   xIn,-.0025,-z1
+   ]
+   const bUv=[
+     0,0,    0,1,    uArc,1,    uArc,0,
+     0,1,    0,0,    uArc,0,    uArc,1
+   ]
+   buildL00(bPos,bUv,[0,1,2, 0,2,3, 4,5,6, 4,6,7],new T.MeshStandardMaterial({
+     map:l00Tex(l00BorderBaseUrl,true,T.ClampToEdgeWrapping),
+     normalMap:l00Tex(l00BorderNormUrl,false,T.ClampToEdgeWrapping),
+     normalScale:new T.Vector2(.85,.85),
+     roughnessMap:l00Tex(l00BorderRoughUrl,false,T.ClampToEdgeWrapping),
+     roughness:1,metalness:0
+   }),'Arrival · L00 basalt border')
+   // 3. 0.125 m tall oxidized-teal & brass curb rail fascia (repeat U = arc/2, clamp V = up/0.125) on inner riser behind independent gold curb.
+   const rx=8.025, ry0=.005, ry1=.130
+   const rPos=[
+     // West rail facing +X (inward toward promenade)
+     -rx,ry0,-z0,  -rx,ry0,-z1,  -rx,ry1,-z1,  -rx,ry1,-z0,
+     // East rail facing -X (inward toward promenade)
+      rx,ry0,-z1,   rx,ry0,-z0,   rx,ry1,-z0,   rx,ry1,-z1
+   ]
+   const rUv=[
+     0,0,    uArc,0,    uArc,1,    0,1,
+     uArc,0, 0,0,       0,1,       uArc,1
+   ]
+   buildL00(rPos,rUv,[0,1,2, 0,2,3, 4,5,6, 4,6,7],new T.MeshStandardMaterial({
+     map:l00Tex(l00RailBaseUrl,true,T.ClampToEdgeWrapping),
+     normalMap:l00Tex(l00RailNormUrl,false,T.ClampToEdgeWrapping),
+     normalScale:new T.Vector2(.85,.85),
+     roughnessMap:l00Tex(l00RailRoughUrl,false,T.ClampToEdgeWrapping),
+     roughness:1,metalness:.18
+   }),'Arrival · L00 curb rail')
  }
  const route=new T.CatmullRomCurve3([[0,28],[-3,19],[-3,12],[-3,1],[-3,-14],[-2,-26],[10,-34],[21,-40]].map(([x,z])=>new T.Vector3(x,0,z)))
  let last

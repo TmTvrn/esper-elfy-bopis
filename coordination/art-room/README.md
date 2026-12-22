@@ -8,6 +8,8 @@
 
 [Environment pass 01 · nine turnarounds, rebuilt scenes, lighting and surface briefs](environment-pass/README.md)
 
+[Environment pass 03 · Local Astra textures in twelve scenes](environment-pass-03/README.md)
+
 [Environment pass 02 · nine scenes, matching cameras and night views](environment-pass-02/README.md)
 
 ## What to carry into the next pass
