@@ -1,6 +1,6 @@
 """Repeatable geometry and walking checks for the coloured massing model."""
 from plan import *
-import shapely, numpy as np
+import sys, shapely, numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 from shapely.affinity import scale
@@ -19,7 +19,7 @@ def collision():
                 pairs+=1
     for item in solids:
         if item['k']=='run':
-            assert B(rooms[item['p']]['b']).buffer(.001).covers(B(item['b']))
+            assert B(rooms[item['room']]['b']).buffer(.001).covers(B(item['b']))
         if item['tag'].startswith('PL-'):
             assert B(item['b']).distance(Point(0,28))-14.2>=6.0
     for a,b in [('G1','S5'),('S4','L1'),('L1','L6'),('L6','S4'),('S3','S7'),('L5','CARE')]:
@@ -94,9 +94,8 @@ def walk(l,crew=False):
     obstacles=[B(s['b']) for s in solids if s['l']==l and s['solid']]
     # Model the same end returns, recessed stage sides and chair backs as the WebGL pass.
     for k,r in rooms.items():
-        if r['level']!=l or k in ('S7','SD','L4','CAFE','DOCK','BACK','DIN','S3','L1'):continue
-        x,z,w,d=r['b']
-        obstacles.append(box(x,z+d-.18,x+w*.45,z+d-.02))
+        if r['level']!=l or 'back' in r.get('off',()) or k in ('S7','SD','L4','CAFE','DOCK','BACK','DIN','S3','L1'):continue
+        obstacles.append(B(back(k)))
     for s in solids:
         if s['l']!=l or s['k']!='table' or s['p']=='PLAY':continue
         x,z,w,d=s['b']
@@ -106,6 +105,8 @@ def walk(l,crew=False):
                            box(-20.12,60,-20,69.7),box(-20.12,72.3,-20,82)]
     if l=='G':obstacles += [box(-40,60,-32,60.3),box(-28,60,-20,60.3)]
     if l=='1':obstacles.append(box(-32,56,-28,59.6))
+    # Lamps, seats, bins and planters from the plan.
+    obstacles+=[g for g in (foot(p) for p in props if p[1]==l) if g]
     floor=space.difference(unary_union(obstacles))
     # Every 25 cm on a clear floor, including corners, a 1.0 m diameter body.
     x,z,X,Z=floor.bounds
@@ -141,12 +142,51 @@ def walk(l,crew=False):
             round(order[0,worst]+1.3,2),round(order[1,hit].max()+1.3,2)])
     return rows
 
+# Small things: what every stretch of guest floor needs within reach, in metres. Extinguisher and defibrillator
+# distances follow NFPA 10 (22.9 m) and a three-minute round trip.
+REACH=dict(bin=12,seat=18,water=36,map=30,safety=22.9,aed=45,clock=40)
+KINDS=dict(bin=('bin','bin1'),seat=('bench','perch'),water=('water',),map=('map',),safety=('safety',),aed=('aed',),clock=('clock',))
+def small(strict=False):
+    """Every placed thing stands on real floor, clear of walls, shelves and its neighbours, and nothing needed is far away."""
+    faults=[]
+    for l in '012':
+        slab=plate(l).buffer(.02);if_solid=[(q['k']+' '+q['tag'],B(q['b'])) for q in solids if q['l']==l and q['solid']]
+        placed=[(p,foot(p)) for p in props if p[1]==l]
+        placed=[(p,g) for p,g in placed if g]
+        for p,g in placed:
+            if g.difference(slab).area>.02:faults.append(('off the floor',p))
+            for n,b in if_solid:
+                if g.intersection(b).area>.02:faults.append(('stands in '+n,p));break
+        for (p,g),(q,f) in combinations(placed,2):
+            if g.intersection(f).area>.02:faults.append(('stands in '+q[0],p))
+        for w in walks:
+            if w['level']!=l:continue
+            path=LineString(w['path']+([w['path'][0]] if w.get('closed',True) else []))
+            lane=path.buffer(1.3,join_style=2)
+            for n,b in if_solid:
+                if lane.intersection(b).area>.05:faults.append((f'{n} blocks a walk',l,[round(v,1) for v in lane.intersection(b).centroid.coords[0]]))
+            for p,g in placed:
+                if lane.intersection(g).area>.05:faults.append(('blocks a walk',p))
+            if lane.difference(slab).area>.05:faults.append(('walk leaves the floor',l,[round(v,1) for v in lane.difference(slab).centroid.coords[0]]))
+        open_=guest(l) if l!='0' else guest(l)
+        x,z,X,Z=open_.bounds;xs,zs=np.meshgrid(np.arange(x+.5,X,1),np.arange(z+.5,Z,1))
+        ok=shapely.contains_xy(open_,xs,zs);pts=np.stack([xs[ok],zs[ok]],axis=1)
+        for need,far in REACH.items():
+            at=np.array([[p[2],p[3]] for p in props if p[1]==l and p[0].rsplit('_',1)[0] in KINDS[need]] or [[1e3,1e3]])
+            d=np.sqrt(((pts[:,None]-at[None])**2).sum(-1)).min(1)
+            if d.max()>far:faults.append((f'level {l}: {need} up to {d.max():.0f} m away, limit {far}',[float(v) for v in pts[d.argmax()]],f'{(d>far).mean():.0%} of the floor'))
+    for f in faults:print('small things:',*f)
+    print(len(props),'small things,',len(faults),'faults')
+    if strict:assert not faults
+    return faults
+
 if __name__=='__main__':
     assert __debug__
     write()
     count=collision()
     boh()
     train.verify()
+    small('--strict' in sys.argv)
     rows=sum([walk(l) for l in Y]+[walk(l,True) for l in '01'],[])
     with open(HERE/'access.tsv','w') as f:
         print('level','room','samples','disconnected','x','z','nearest','max_m','worst_alternative_m',sep='\t',file=f)

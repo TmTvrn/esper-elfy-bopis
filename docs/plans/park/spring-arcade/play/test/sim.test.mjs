@@ -1,0 +1,88 @@
+// node --test docs/plans/park/spring-arcade/play/test/
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {world as make,data} from './load.mjs'
+import {audit,rampY} from '../sim/world.mjs'
+import {Shift} from '../sim/shift.mjs'
+import {Bot,playOut} from '../sim/bot.mjs'
+import {products} from '../data.mjs'
+const W=make(),DT=1/60
+const until=(s,b,f,limit=60*400)=>{for(let i=0;i<limit&&!f();i++)s.step(DT,b.input(DT));assert.ok(f(),'did not get there: '+s.want().text)}
+
+test('products.json matches the schedule',()=>{
+ assert.deepEqual(data().products,products(readFileSync(new URL('../../placement-schedule.tsv',import.meta.url),'utf8')))
+})
+test('every shelf address and job spot can be reached with a cart',()=>{
+ const a=audit(W);if(a.length)console.log('# plan notes\n# '+a.join('\n# '))
+ assert.ok(!a.some(t=>/shift needs|carts|bench/.test(t)&&!/job at/.test(t)),'the core spots must work')
+ for(const k of ['start','carts','bench','stage','receive','compactor','bay','bin','department'])assert.ok(W.of(k).length,k)
+ assert.equal(W.of('stage').length,3);assert.ok(W.of('bay').length>=4);assert.ok(W.addresses.length>100)
+})
+test('nobody walks through a wall, with or without a cart',()=>{
+ for(const pushing of [false,true]){
+   const s=new Shift(W,{seed:5});s.agenda.length=0;s.cart.held=pushing
+   let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647
+   for(let i=0;i<60*240;i++){
+     if(i%50===0){s.me.yaw=rnd()*6.28}
+     s.step(DT,{x:rnd()<.1?1:0,z:1,run:true})
+     if(!s.me.ramp)assert.ok(W.grids[s.me.l].free(s.me.x,s.me.z),`outside at ${s.me.x},${s.me.z}`)
+   }
+   assert.ok(s.me.walked>100)
+ }
+})
+test('the spring ramp climbs from Station to Attic and lets you off at each deck',()=>{
+ assert.equal(rampY(0),0);assert.ok(Math.abs(rampY(92)-6)<1e-9);assert.ok(Math.abs(rampY(184)-12)<1e-9)
+ const s=new Shift(W,{seed:1});s.agenda.length=0;const p=W.landings[0],e=W.eye
+ Object.assign(s.me,{l:'0',x:p.x+.5*Math.cos(p.a),z:p.z+.5*Math.sin(p.a),yaw:Math.atan2(e.x-p.x,e.z-p.z)})
+ for(let i=0;i<60&&!s.me.ramp;i++)s.step(DT,{x:0,z:1})
+ assert.ok(s.me.ramp,'did not step on')
+ for(let i=0;i<60*120&&s.me.ramp&&s.me.ramp.s<184;i++){const a=Math.atan2(s.me.z-e.z,s.me.x-e.x);s.me.yaw=-a;s.step(DT,{x:0,z:1,run:true})}
+ assert.ok(s.me.y>11.9,'top is '+s.me.y)
+ for(let i=0;i<240&&s.me.ramp;i++){const a=Math.atan2(s.me.z-e.z,s.me.x-e.x);s.me.yaw=Math.PI/2-a;s.step(DT,{x:0,z:1})}
+ assert.equal(s.me.l,'2')
+})
+test('a two-line order goes from shelf to bay and stock goes down',()=>{
+ const s=new Shift(W,{seed:3}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0)
+ s.step(DT,{});const o=s.orders[0];assert.equal(o.lines.length,2)
+ const before=o.lines.map(l=>({key:l.key,n:l.qty,shelf:s.ledger.shelf(l.key)}))
+ until(s,b,()=>o.state==='staged')
+ for(const l of before)assert.equal(s.ledger.shelf(l.key),l.shelf-Math.min(l.n,l.shelf))
+ until(s,b,()=>o.state==='done');assert.equal(s.stats.onTime,1);assert.ok(s.ledger.check())
+})
+test('an empty shelf offers reserve, and refilling fills it',()=>{
+ const s=new Shift(W,{seed:3,minReserve:12}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0);s.step(DT,{})
+ const l=s.orders[0].lines[0],r=s.ledger.of(l.key);while(r.front+r.behind)s.ledger.sell(l.key)
+ until(s,b,()=>s.choice?.options.some(o=>o.id==='reserve'))
+ until(s,b,()=>s.stats.refills===1);assert.equal(r.front+r.behind,r.cap);s.ledger.check()
+})
+test('mistakes are caught: an empty tote is not the right tote',()=>{
+ const s=new Shift(W,{seed:3}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0);s.step(DT,{})
+ until(s,b,()=>s.choice?.title==='Which tote?');s.act('choose',3);assert.equal(s.stats.slips,1);assert.ok(s.choice);s.act('choose',0);assert.equal(s.hand,null)
+})
+test('a wrong bay code and a crushed carton cost you if you wave them through',()=>{
+ const s=new Shift(W,{seed:3});s.agenda.length=0;const site=W.of('receive')[0]
+ s.delivery();const k=s.tasks[0];Object.assign(s.me,{l:site.l,x:site.stand[0],z:site.stand[1]});s.pin('t'+k.id)
+ for(const c of k.cartons){s.act('use');assert.equal(s.choice.damaged,c.damaged);s.act('choose','ok')}
+ assert.equal(s.stats.slips,1);assert.equal(k.state,'done');assert.equal(s.stats.cartons,3);s.ledger.check()
+})
+test('picking from reserve is one setting',()=>{
+ const s=new Shift(W,{seed:3,pickFrom:'reserve'}),b=new Bot(s);s.agenda=s.agenda.filter(a=>a[0]===0);s.step(DT,{})
+ const shelf=s.orders[0].lines.map(l=>s.ledger.shelf(l.key));until(s,b,()=>s.orders[0].state==='staged')
+ assert.deepEqual(s.orders[0].lines.map(l=>s.ledger.shelf(l.key)),shelf)
+})
+test('full shifts finish, repeat exactly and never lose a unit',()=>{
+ let on=0,handed=0
+ for(const seed of [1,2,3,4,5,6]){
+   const s=new Shift(W,{seed}),r=playOut(s,new Bot(s));assert.ok(s.done);assert.ok(s.ledger.check());assert.ok(r.handed>=3,seed+' handed '+r.handed)
+   on+=r.onTime;handed+=r.handed
+   if(seed===1)assert.deepEqual(playOut(new Shift(W,{seed})),r)
+ }
+ assert.ok(on/6>65,'on time '+on/6);assert.ok(handed>=30)
+})
+test('jobs written in the plan become work, and a bad one is only listed',()=>{
+ const d=data(),[x,z]=W.of('department').find(q=>q.l==='0').stand
+ d.layout.jobs=[...(d.layout.jobs||[]),{kind:'juggle',level:'0',x,z,ang:Math.PI,note:'Juggle the display'},{kind:'fill',level:'0',x:900,z:900,ang:0,note:'Nowhere'}]
+ const w=make({...d}),k=w.of('task').find(s=>s.word==='juggle');assert.ok(k);assert.ok(w.notes.some(n=>/900/.test(n)))
+ const s=new Shift(w,{seed:4}),b=new Bot(s);s.agenda.length=0;s.step(DT,{});const old=w.of;w.of=q=>q==='task'?[k]:old.call(w,q);s.chore();until(s,b,()=>s.stats.chores===1);w.of=old
+})

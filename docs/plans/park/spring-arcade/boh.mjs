@@ -1,5 +1,6 @@
 // Back-of-house overhaul (crew campus, dock, freight basin, Underway, Tanglefin).
 // Each seat owns one module. Shared anchors live here so seats agree on placement.
+import {ctx} from './model.mjs'
 import tanglefin from './tanglefin.mjs'
 import dock from './dock.mjs'
 import basin from './basin.mjs'
@@ -49,5 +50,5 @@ export const ANCHOR={
  hull:[26,11,13]                 // Tanglefin hull length (x), height, width
 }
 export function boh(){
- for(const f of [basin,dock,tanglefin,underway,crew,crewfit,artCrew,artParking,artGarden,artProducts,artBurger,artJewelry,artSnacks,artOutdoor,artCast,artGoo,artCurio,artSound,artWorkshop,artVehicles,artGarden2,artStaff2,artLandscape,artJewelry2,artLogos,artWater,artWands,artCloud,artSkyway,artClock,artStarpost,artToys3,artLagoon,artMidway,artVolcano,artArt3,artToys4,artCandy,artCave,bohlook])f()
+ for(const [name,make] of Object.entries({basin,dock,tanglefin,underway,crew,crewfit,artCrew,artParking,artGarden,artProducts,artBurger,artJewelry,artSnacks,artOutdoor,artCast,artGoo,artCurio,artSound,artWorkshop,artVehicles,artGarden2,artStaff2,artLandscape,artJewelry2,artLogos,artWater,artWands,artCloud,artSkyway,artClock,artStarpost,artToys3,artLagoon,artMidway,artVolcano,artArt3,artToys4,artCandy,artCave,bohlook})){ctx.src=name;make()}
 }

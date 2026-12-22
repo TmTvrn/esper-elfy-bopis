@@ -1,0 +1,68 @@
+// One style sheet for every street in the park. Colours are taken from the approved key art (docs/plans/park/*.png).
+// One polished stone runs through the whole mountain, always with warm metal lines; each land changes the stone,
+// the shapes, the lamp and the leaves. Safety and information objects keep one body everywhere so people can find them.
+//
+// floor  field, second tone, joint, inlay line      wall  dark, mid, light
+// ceil   base, rib, glow                            metal bright, dark      seat  cloth or wood, its shade
+// glow   lamp colour      pop  the 10 % accent      leaf  dark, mid, bloom   word  the shapes to draw with
+export const LANDS={
+ tide:{name:'Tide Court',level:'012',
+  floor:['#4b3a72','#5d4a8c','#2f2350','#e2ac4f'],water:'#39d8e6',wall:['#2f2350','#4f3a7d','#7d62ad'],ceil:['#2b2146','#c98a3f','#ffcf7a'],
+  metal:['#e0a34a','#8d5a2b'],seat:['#2a8f97','#1c5f6e'],glow:'#ffd27a',pop:'#ff8fb0',leaf:['#1f7f83','#3fb7a6','#f58bb5'],
+  word:'petals, ripples, drops; curled bronze stems; cut-crystal gems'},
+ star:{name:'Star Post',level:'0',
+  floor:['#574079','#6d5597','#362752','#f1c15d'],wall:['#0d4a54','#157a80','#4db3b0'],ceil:['#2a2050','#e7b24d','#ffe08c'],
+  metal:['#f0bd55','#94642a'],seat:['#157a80','#0c4d56'],glow:'#ffe39a',pop:'#ffd24a',leaf:['#1c6f6a','#57b98c','#ffd98a'],
+  word:'eight-point stars, winged discs, scallops, pillar posts; art-deco steps'},
+ pipe:{name:'Pipe Row',level:'0',
+  floor:['#34343f','#474352','#20202a','#f0a12b'],wall:['#2d2a36','#5d463d','#9a5634'],ceil:['#24242e','#8a5a3c','#d6ff6b'],
+  metal:['#c0713c','#5b3a2a'],seat:['#7a5340','#4a342b'],glow:'#ffc257',pop:'#b4f53a',leaf:['#356f4e','#8fdc4c','#a86be0'],
+  word:'bent pipe, flanges, rivets, valve wheels, caged bulbs; drips'},
+ dig:{name:'The Diggings',level:'0',
+  floor:['#5b4152','#75545a','#38283a','#f2a648'],wall:['#3d2768','#6b43a5','#b078e6'],ceil:['#2c1d47','#a8683a','#ffb65a'],
+  metal:['#d08a43','#6d4426'],seat:['#a3653a','#6d4226'],glow:'#ffb24a',pop:'#55e0d2',leaf:['#6b43a5','#c98bff','#ff9e6b'],
+  word:'timber props, wedges, ore tubs, crystal clusters, banded agate; lanterns on hooks'},
+ yard:{name:'The Switchyard',level:'01',
+  floor:['#42545f','#566c76','#2c3a44','#ff9238'],wall:['#8c3f30','#c4633f','#eb9360'],ceil:['#3a3340','#14878c','#ffd98a'],
+  metal:['#1a9196','#0d5257'],seat:['#e37a3a','#9c4a24'],glow:'#ffcf6e',pop:'#d6f04a',leaf:['#2f8574','#d9a441','#ff7a4d'],
+  word:'canyon arches, rails, round signal lenses, wheels and buffers, chequered pennants'},
+ market:{name:'Canopy Market',level:'1',
+  floor:['#b5593f','#d07a50','#7d3630','#f6c766'],wall:['#6e2838','#d2573a','#f7a35c'],ceil:['#5b2440','#c9543c','#ffd27f'],
+  metal:['#e5a748','#8c5426'],seat:['#1f8f86','#14605e'],glow:'#ffd993',pop:'#56d6b4',leaf:['#23786a','#86c95d','#ff86a8'],
+  word:'scalloped awnings, layered discs, fruit, brass bowls, curved counters'},
+ clock:{name:'Clockwork Garden',level:'1',
+  floor:['#573b3c','#73514a','#33242b','#dca445'],wall:['#173f39','#2b6c5e','#6fb39a'],ceil:['#1c3532','#dca445','#ffdf9c'],
+  metal:['#e0aa4c','#805222'],seat:['#2b6c5e','#184740'],glow:'#ffe0a0',pop:'#f2d6ff',leaf:['#1f6a56','#5fb88c','#ffcf7a'],
+  word:'crescents, gears, springs, wind-up keys, stained glass, long curved leaves'},
+ collect:{name:'Collectors’ Quarter',level:'1',
+  floor:['#43305c','#5e4379','#2a1d3d','#d9c391'],wall:['#1f4a3b','#3b7d57','#9fce62'],ceil:['#203f35','#d2a552','#e6ffa6'],
+  metal:['#d9ad5b','#785028'],seat:['#8f2742','#5a1a31'],glow:'#fff0b8',pop:'#c94b63',leaf:['#2f6b52','#8bc34f','#e8d37a'],
+  word:'lattice vaults, oval vitrines, turned brass, theatre plinths, lobed lanterns'},
+ midway:{name:'The Midway',level:'1',
+  floor:['#3b1f50','#56296f','#241233','#c9ff4a'],wall:['#2a0f3d','#6c1f7d','#d44bb0'],ceil:['#230d34','#8c3fd0','#ffd08a'],
+  metal:['#e4b04f','#81461f'],seat:['#d43f86','#8a2560'],glow:'#ffd9a0',pop:'#5ff0e0',leaf:['#58308a','#c86be0','#ffb84a'],
+  word:'bulb strings, striped tents, drums, fanned music-hall curves, bold neon lines'},
+ paper:{name:'Paper Lane',level:'2',
+  floor:['#8a3140','#ab4a4d','#561d2d','#f3e2bd'],wall:['#28274f','#434184','#f3e2bd'],ceil:['#2a2850','#f3e2bd','#ffdc94'],
+  metal:['#d9a748','#7c4f22'],seat:['#e9d3a6','#b28c5a'],glow:'#ffe2a6',pop:'#e8482f',leaf:['#434184','#e8c57c','#e8482f'],
+  word:'folds, pleats, curled scrolls, ink drops, timber frames, five-point stars'},
+ cloud:{name:'Cloud Garden',level:'2',
+  floor:['#6f5a98','#8772b3','#4b3a70','#f6d58a'],wall:['#4a2f5c','#7a4f86','#c79ad0'],ceil:['#33264f','#b48acb','#ffe1a0'],
+  metal:['#e3b565','#8a5e36'],seat:['#f2dfd0','#c5a4b4'],glow:'#ffe8b5',pop:'#74d4e8',leaf:['#6f5a98','#b7a2e0','#ffc4dc'],
+  word:'scroll arms, quilting, crescent moons on chains, puffs, cut geodes'},
+ orchard:{name:'Orchard Trail',level:'2',
+  floor:['#a5868f','#bfa09c','#73596b','#e9c071'],wall:['#4d3a55','#8a6a57','#d1b08c'],ceil:['#3f5f63','#8a6a45','#fff1c0'],
+  metal:['#c89a5a','#6f4c2e'],seat:['#9a6a48','#62412f'],glow:'#fff0b4',pop:'#ff84b3',leaf:['#23705c','#74c678','#ff9ac0'],
+  word:'greenhouse ribs, roots, seed pods, glass cloches, flat river stones'},
+ crew:{name:'Crew campus',level:'01',
+  floor:['#6f8796','#889fab','#4b5f70','#ff9a52'],wall:['#2c4560','#5d7f9a','#c9dde0'],ceil:['#3a4f66','#ff9a52','#fff0cc'],
+  metal:['#ff9a52','#365876'],seat:['#ff9a52','#c2662c'],glow:'#fff0c8',pop:'#ffd54a',leaf:['#2f7565','#7fc58a','#ffd08a'],
+  word:'rounded blocks, clear numbers, soft felt, rubber corners, bright tool colours'},
+ under:{name:'Underway',level:'B',
+  floor:['#4b5a66','#5d6e7a','#33404c','#ffc93f'],wall:['#2b3558','#60787c','#b9c7bd'],ceil:['#3b4c56','#a9bdb4','#ffe4a6'],
+  metal:['#ffb845','#4b4650'],seat:['#4cb6b0','#2a6f70'],glow:'#ffe4a6',pop:'#ff7583',leaf:['#2f7565','#6fbf8f','#b17ad6'],
+  word:'vault ribs, painted bands, stencilled numbers, pipes on brackets'}
+}
+// Sector colours below ground, so a stocker reads the band before the sign.
+export const SECTORS={spine:'#ff7583',south:'#4cd6c5',north:'#ffb845',spur:'#b17ad6'}
+export const land=k=>LANDS[k]||LANDS.tide

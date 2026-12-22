@@ -21,7 +21,22 @@ import {nearbyLights} from './nearby-lights.mjs'
 import {boh} from './boh.mjs'
 import {backstage} from './backstage.mjs'
 import {castReady} from './park-cast.mjs'
+import {setRegions,moveObjects,movePoint} from './park/relocate.mjs'
 import {theatre,sluice} from './theatre.mjs'
+import {workShift} from './play/index.mjs'
+import {streets} from './park/streets.mjs'
+import {landFront} from './park/land-front.mjs'
+import {landNorth} from './park/land-north.mjs'
+import {landLoop} from './park/land-loop.mjs'
+import {landAttic} from './park/land-attic.mjs'
+import {landCrew} from './park/land-crew.mjs'
+import {landOut} from './park/land-out.mjs'
+import {run as advance} from './park/clock.mjs'
+import {wireLight,fillField,sunShadow,mood} from './park/light.mjs'
+import {makeLens} from './park/lens.mjs'
+import {night as streetNight} from './park/surfaces.mjs'
+import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound.mjs'
+import {headcount} from './park/motion.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
 const D=ctx.D, $=id=>document.getElementById(id)
@@ -29,14 +44,21 @@ const canvas=$('view'), renderer=new T.WebGLRenderer({canvas,antialias:true,pres
 const world=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.045,750)
 const sun=new T.DirectionalLight('#ffe6bc',1.78), sky=new T.HemisphereLight('#f3f7ff','#d09599',1.93)
 sun.position.set(-45,75,29);world.add(sun,sky)
-kit(world);site();structure();spring();arrival();skyCoach();treeStation()
+kit(world)
+// Regions: where each finished room and cluster was modelled, and where the plan puts it now.
+setRegions(ctx.P.moves)
+const build=steps=>{for(const [name,step] of Object.entries(steps)){ctx.src=name;step()}ctx.src=''}
+build({site,structure,spring,arrival,skyCoach,treeStation})
 const skyPaint=horizon()
 for(const [key,pos,make] of [['audienceG',[-30,1.5,60],theatre],['sluice0',[-34,0,18],sluice]]){
  const hall=ctx.group(key)
  hall.position.copy(V(...pos));hall.scale.z=-1;make(hall)
 }
-fit();boh();backstage();sniffle();crewFeast();shiftBriefing();stockControl();canopyDining();arrivalDock()
-signs();seedCourt();brightBypass();tideWay();scenicTrim();worldSurfaces();nightRig();ctx.finish()
+build({fit,boh,backstage,sniffle,crewFeast,shiftBriefing,stockControl,canopyDining,arrivalDock,
+ ...(ctx.P.streets?{}:{signs}),seedCourt,brightBypass,tideWay,scenicTrim,worldSurfaces,nightRig})
+// New work drawn straight in the present plan. The streets come last: they close the kit's instancing.
+if(ctx.P.streets){ctx.plan=true;build({landFront,landNorth,landLoop,landAttic,landCrew,landOut});ctx.plan=false;build({streets})}
+ctx.finish()
 const views={
  'artChimeKeeper':["Crystal Choir · Chime Keeper","2",[-28.34,13.73,45.12],[-30.89,14.63,46.1],77,"Eight little notes and their bell keeper line the table under the cut crystal crown."],
  'bohLaundry':["Crew · laundry","B",[-66.85,-2.86,32.13],[-65.85,-2.84,37.69],69,"From the service corridor past clean linen toward wardrobe returns."],
@@ -237,20 +259,29 @@ for(const [k,v] of Object.entries(levels)){
  const b=k==='G'?[-30,1.5,70]:k==='2'?[0,12,28]:[-14,D.levels[k],40]
  views['deck'+k]=[v,k,[b[0]+(k==='G'?7:22),b[1]+(k==='G'?34:k==='2'?96:123),b[2]-(k==='G'?13:49)],b,55,'Cutaway    /    Drag to orbit. Scroll to inspect.']
 }
-let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,dirty=true,key={},yaw,tilt,origin,range,deck
-const ready=castReady().then(()=>{dirty=true})
+// A camera follows the room it looks at.
+for(const v of Object.values(views))if(v[1]!=='all'){
+ const {l,pts}=movePoint(v[1],v[3],v[2])
+ v[1]=l;v[3]=pts[0];v[2]=pts[1]
+}
+let shafts=true,openDoors=false,hidePeople=false,selected, cut, night=false,gray=false,cart=false,plain=false,dirty=true,key={},yaw,tilt,origin,range,deck
+// Sculpts arrive after the build. Move them the same way.
+const ready=castReady().then(()=>{moveObjects();world.updateMatrixWorld(true);wireLight(world);castSun();dirty=true})
 // Kit batches and their group transforms are static after construction.
 world.updateMatrixWorld(true)
+wireLight(world)
+const filled=fillField(world),castSun=sunShadow(renderer,sun,world),lens=makeLens(renderer)
 const visible=visibleInstances(ctx.instances,world)
 const limitLights=nearbyLights(ctx.groups)
 const render=()=>renderer.render(world,cam)
 const paint=()=>night?limitLights(cam,render):render()
-const draw=()=>{cam.updateMatrixWorld();visible(cam,paint,canvas.height);dirty=false}
+const draw=()=>{cam.updateMatrixWorld();visible(cam,()=>lens.draw(paint,cam),canvas.height);dirty=false}
 // Night is a different mood, not a dimmer (guide §12): a low tide-green moon from the west
 // for the base layer, warm pools and raking light from lights.mjs, and the spring as landmark.
 function lighting(){
  trimLighting(night)
  surfaceLighting(night)
+ streetNight(night)
  skyPaint.color.set(night?'#233450':'#ffffff')
  world.background=new T.Color(night?'#0a1424':'#aacfe3')
  world.fog=new T.Fog(night?'#0c1828':'#aed7e8',night?60:142,night?260:354)
@@ -267,6 +298,7 @@ function lighting(){
 // Group visibility for the current view, doors, figures and time of day.
 function show(){
  const l=deck
+ mood({night,cut,plain,sun,sky,lens})
  for(let [k,g] of Object.entries(ctx.groups)){
    g.visible=!cut?true:k==='spring'?l==='0'||l==='1'||l==='2':k.endsWith(l)&&!k.startsWith('lid')
    if(k==='doorsG')g.visible=g.visible&&!openDoors
@@ -298,6 +330,8 @@ function choose(id){
  const d=origin.clone().sub(pos)
  range=d.length();d.normalize()
  yaw=Math.atan2(d.x,-d.z);tilt=Math.asin(d.y)
+ // A far view needs a far near plane, or thin floors shimmer through each other.
+ cam.near=T.MathUtils.clamp(range*.006,.045,1.2)
  cam.position.copy(pos);cam.fov=fov;cam.updateProjectionMatrix();aim()
  $('title').textContent=name;$('tag').textContent=(cut?'Deck plan':l==='all'?'Whole site':levels[l]+'    /    '+(cart?'Cart':'Standing'))+'    ·    '+id.replace('deck','L')
  $('key').textContent=desc;$('goto').value=id
@@ -352,8 +386,9 @@ $('doors').onclick=()=>{openDoors=!openDoors;$('doors').classList.toggle('active
 $('people').onclick=()=>{hidePeople=!hidePeople;$('people').classList.toggle('active',hidePeople);choose(selected)}
 $('gray').onclick=()=>{gray=!gray;lighting()}
 $('night').onclick=()=>{night=!night;lighting()}
+$('plain').onclick=()=>{plain=!plain;$('plain').classList.toggle('active',plain);show();dirty=true}
 $('shafts').onclick=()=>{shafts=!shafts;lighting()}
-$('reset').onclick=()=>{shafts=true;night=gray=cart=hidePeople=openDoors=false;$('doors').classList.remove('active');$('people').classList.remove('active');lighting();choose(selected)}
+$('reset').onclick=()=>{shafts=true;night=gray=plain=cart=hidePeople=openDoors=false;$('plain').classList.remove('active');$('doors').classList.remove('active');$('people').classList.remove('active');lighting();choose(selected)}
 canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
 canvas.onpointermove=e=>{
  if(canvas.hasPointerCapture(e.pointerId)){
@@ -372,8 +407,25 @@ function resize(){
  renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();dirty=true
 }
 onresize=resize
+// Sound: the plan says where each land and room is; the spring is found by its group.
+{const c=ctx.groups.spring&&new T.Box3().setFromObject(ctx.groups.spring).getCenter(new T.Vector3())
+ soundSetup({P:ctx.P,spring:c&&[c.x,8,-c.z],count:headcount});soundButton($('sound'),$('volume'))}
+let heard=0,coaches
+const listen=t=>{if(t-heard<150)return;heard=t
+ // the train is heard from its nearest middle coach, found by name
+ coaches??=Object.values(ctx.groups).flatMap(g=>g.children.filter(o=>/^express \d car 2$/.test(o.name)))
+ const c=coaches.map(o=>o.position).sort((a,b)=>a.distanceTo(cam.position)-b.distanceTo(cam.position))[0]
+ if(c)source('train',c.x,c.y+1.5,-c.z)
+ sound({camera:{x:cam.position.x,y:cam.position.y,z:-cam.position.z,yaw},level:deck,cut,focus:origin&&{x:origin.x,z:-origin.z},night,t:clock})}
 let prev=performance.now()
+// Everything that moves runs on one clock. ?still holds it at zero for captures and proofs.
+let motion=!location.search.includes('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0
+$('motion').classList.toggle('active',motion)
+$('motion').onclick=()=>{motion=!motion;$('motion').classList.toggle('active',motion)}
+const stepClock=t=>{const dt=Math.max(0,t-clock);clock=t;advance(clock,dt,{cam,deck,night,cut})}
 function tick(t){
+ listen(t)
+ if(motion){stepClock(clock+Math.min(.1,(t-prev)/1000));dirty=true}
  const speed=Math.min(.08,(t-prev)/1000)*(key.ShiftLeft?9:3)
  prev=t
  let f=(+!!key.KeyW)-(+!!key.KeyS),r=(+!!key.KeyD)-(+!!key.KeyA),h=(+!!key.KeyE)-(+!!key.KeyQ)
@@ -382,7 +434,7 @@ function tick(t){
    if(cut){origin.add(v);aim()}else cam.position.add(v)
    dirty=true
  }
- if(dirty)draw()
+ if(dirty&&!work.on)draw() // a shift draws its own frames
  requestAnimationFrame(tick)
 }
 window.onhashchange=()=>choose(location.hash.slice(1))
@@ -459,4 +511,5 @@ function grinTest(solid){
 }
 // Texture callbacks call study.draw() in bursts while the offline art decodes.
 // Queue one frame in tick. Proofs use settings(), which still draws synchronously.
-window.study={ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+const work=workShift({canvas,renderer,world,cam,ctx,draw,deck:l=>{deck=l},back:()=>choose(selected)})
+window.study={work,lens,filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}

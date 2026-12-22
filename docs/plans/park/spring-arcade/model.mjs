@@ -1,29 +1,40 @@
 // Coordinates throughout are x, height, north. Only this layer mirrors z into WebGL.
 import * as T from 'three'
-import D from './layout.json'
+import {moveObjects,moveRows} from './park/relocate.mjs'
+// D is the plan the rooms were modelled in and never changes. P is the plan the park is built to now. Room modules draw at D
+// coordinates and park/relocate.mjs carries them to P; anything drawn while ctx.plan is true is already in P coordinates.
+import D from './authored.json'
+import P from './layout.json'
 export const V=(x,y,z)=>new T.Vector3(x,y,-z)
-export const ctx={D}
+export const ctx={D,P,plan:false,src:'',own:null,halls:{audienceG:'L1',sluice0:'S3'}}
 // Unit prisms for roof and crest silhouettes: a profile in x/y, extruded one metre along z and centred.
 function prism(pts){
  const sh=new T.Shape();pts.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath()
  const g=new T.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g
 }
 export function kit(scene){
- const groups={}, instances=[], batches=new Map(), dummy=new T.Object3D(), cache=new Map()
+ const groups={}, instances=[], rows=[], dummy=new T.Object3D(), cache=new Map()
  const flat=new T.MeshStandardMaterial({roughness:.89,flatShading:true,side:T.DoubleSide})
  const light=new T.MeshBasicMaterial({side:T.DoubleSide})
  const shapes={box:new T.BoxGeometry(),stone:new T.IcosahedronGeometry(1,0),round:new T.IcosahedronGeometry(1,1),seed:new T.SphereGeometry(1,16,12),post:new T.CylinderGeometry(1,1,1,12),spire:new T.ConeGeometry(1,1,8),flute:new T.CylinderGeometry(.62,1,1,9),band:new T.TorusGeometry(1,.034,6,48),
    tri:prism([[-.5,0],[.5,0],[0,1]]),saw:prism([[-.5,0],[.5,0],[.5,1]]),half:prism(Array.from({length:13},(_,i)=>[.5*Math.cos(Math.PI*i/12),Math.sin(Math.PI*i/12)])),
    dome:new T.SphereGeometry(1,18,8,0,Math.PI*2,0,Math.PI/2)}
- let g
- const group=k=>{if(!groups[k]){let o=new T.Group();o.name=k;groups[k]=o;scene.add(o)}g=groups[k];return g}
+ let g, sec=0, seq=0
+ // Each group() call opens a new section. Sections and drawing order tell the mover which things belong together.
+ const mark=o=>{if(o?.isObject3D&&o.userData.seq===undefined)Object.assign(o.userData,{sec,seq:seq++,src:ctx.src,own:ctx.own,plan:ctx.plan});return o}
+ const group=k=>{
+   if(!groups[k]){
+     const o=new T.Group(),add=o.add
+     o.add=(...list)=>{list.forEach(mark);return add.apply(o,list)}
+     o.name=k;groups[k]=o;scene.add(o)
+   }
+   sec++;g=groups[k];return g
+ }
  function put(kind,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false){
-    const key=g.name+'|'+kind+'|'+lit
-    if(!batches.has(key))batches.set(key,{g,kind,lit,rows:[]})
     dummy.position.set(x,y,-z);dummy.scale.set(w,h,d)
     if(rx?.isQuaternion)dummy.quaternion.copy(rx);else dummy.rotation.set(rx,ry,rz)
     dummy.updateMatrix()
-    batches.get(key).rows.push([dummy.matrix.clone(),new T.Color(c)])
+    rows.push({g:g.name,kind,lit,m:dummy.matrix.clone(),c:new T.Color(c),sec,seq:seq++,src:ctx.src,own:ctx.own,plan:ctx.plan})
  }
  const box=(...p)=>put('box',...p)
  const pad=([x,z,w,d],y,h,c,lit=false)=>box(x+w/2,y+h/2,z+d/2,w,h,d,c,0,0,0,lit)
@@ -51,11 +62,20 @@ export function kit(scene){
     let o=new T.Mesh(new T.PlaneGeometry(w,h),cache.get(key));o.position.copy(V(x,y,z));o.rotation.y=angle;g.add(o)
  }
  function finish(){
-    for(let {g,kind,lit,rows} of batches.values()){
-        const im=new T.InstancedMesh(shapes[kind],lit?light:flat,rows.length)
-        rows.forEach(([m,c],i)=>{im.setMatrixAt(i,m);im.setColorAt(i,c)})
-        im.name=kind;g.add(im);instances.push(im)
+    moveObjects();moveRows(rows)
+    const batches=new Map()
+    for(const r of rows){
+        if(!r.g)continue
+        const key=r.g+'|'+r.kind+'|'+r.lit
+        if(!batches.has(key))batches.set(key,[])
+        batches.get(key).push(r)
     }
+    for(const list of batches.values()){
+        const {g:name,kind,lit}=list[0], im=new T.InstancedMesh(shapes[kind],lit?light:flat,list.length)
+        list.forEach(({m,c},i)=>{im.setMatrixAt(i,m);im.setColorAt(i,c)})
+        im.name=kind;im.userData.settled=true;group(name).add(im);instances.push(im)
+    }
+    rows.length=0
  }
  Object.assign(ctx,{put,box,pad,group,groups,sign,tube,beam,finish,instances})
  return ctx
@@ -251,9 +271,9 @@ function deck(l){
  const {pad,group}=ctx
  // Split only at actual orthogonal cuts, then cut the circular eye analytically.
  // Keep stairs in the gross plate take-off, but replace the flat landing with treads here.
- const h=D.levels[l],holes=D.holes[l].slice()
- if(l==='G')holes.push(D.items.find(i=>i.k==='stairs'&&i.tag==='Grin'&&i.l==='0').b)
- D.floors[l].forEach(([x,z,w,d])=>{
+ const h=P.levels[l],holes=[...P.holes[l],...(P.wells?.[l]||[])]
+ if(l==='G')holes.push(P.items.find(i=>i.k==='stairs'&&i.tag==='Grin'&&i.l==='0').b)
+ P.floors[l].forEach(([x,z,w,d])=>{
    let parts=[[x,z,w,d]]
    for(let [a,b,u,v] of holes){
      let res=[]
@@ -297,36 +317,37 @@ function lstar(hex){
 export function structure(){
  const {group,pad,box,sign,put,beam}=ctx
  for(const l of Object.keys(D.floors)){
-    deck(l)
-    group('shell'+l)
+    ctx.plan=true;deck(l);ctx.plan=false
     const y=D.levels[l]
     for(const [k,r] of Object.entries(D.rooms)){
        if(r.level!==l)continue
+       group('shell'+l);ctx.own=k
+       const off=P.rooms[k]?.off||[]          // parts the new plan replaces with something better
        const [x,z,w,d]=r.b, [field,edge,accent]=D.palette[r.p]
        const finishY=y-(['L1','S3'].includes(k)?.076:0)
-       pad(r.b,finishY,.055,edge)
-       pad([x+.19,z+.19,w-.38,d-.38],finishY+.055,.025,field)
+       if(!off.includes('floor')){pad(r.b,finishY,.055,edge)
+       pad([x+.19,z+.19,w-.38,d-.38],finishY+.055,.025,field)}
        if(k!=='S3'&&k!=='L1'){
           // Open frontage, solid end return, and a raised fascia that sets the ceiling datum.
           const width=w*.45
-          if(k!=='S7'&&k!=='SD'&&k!=='L4'&&k!=='CAFE'&&k!=='DOCK'&&k!=='BACK'&&k!=='DIN')
+          if(k!=='S7'&&k!=='SD'&&k!=='L4'&&k!=='CAFE'&&k!=='DOCK'&&k!=='BACK'&&k!=='DIN'&&!off.includes('back'))
             box(x+width/2,y+r.h*.47,z+d-.1,width,r.h*.94,.16,edge)
-          box(x+w/2,y+r.h-.23,z+.2,w-.2,.42,.38,edge)
-          box(x+w/2,y+r.h-.45,z+.02,w-.25,.07,.08,accent,0,0,0,true)
+          if(!off.includes('fascia')){box(x+w/2,y+r.h-.23,z+.2,w-.2,.42,.38,edge)
+          box(x+w/2,y+r.h-.45,z+.02,w-.25,.07,.08,accent,0,0,0,true)}
           // Dark accents fail a 40 L* contrast floor on the dark plate; print those names in warm cream.
-          sign(r.name,x+w/2,y+r.h-.5,z-.04,Math.min(w-.5,6),.94,'#292242',0,lstar(accent)<60?'#ffe7b0':accent)
-          crest(k,r,y,edge,accent)
+          if(!off.includes('sign'))sign(r.name,x+w/2,y+r.h-.5,z-.04,Math.min(w-.5,6),.94,'#292242',0,lstar(accent)<60?'#ffe7b0':accent)
+          if(!off.includes('crest'))crest(k,r,y,edge,accent)
        }
        group('lid'+l)
-       if(k==='S3'){
+       if(off.includes('lid'));else if(k==='S3'){
          for(let b of [[-40,18,3,24],[-31,18,3,24],[-37,18,6,2],[-37,36,6,6]])pad(b,5.4,.18,edge)
        }else if(k==='A4'){
          for(const b of [[26,35,9.5,2],[26,47,9.5,5],[33,37,2.5,10]])pad(b,y+r.h,.19,edge)
        }else if(k==='DOCK')pad([x,z,w,63.5-z],y+r.h,.19,edge)   // the hangar hall carries its own roof (dockHall)
        else pad(r.b,y+r.h,.19,edge)
-       group('shell'+l)
     }
  }
+ ctx.own='L1'
  group('shellG')
  for(const [x,z,w,d] of [[-40,60,.12,18],[-40,81,.12,1],[-40,81.88,20,.12],[-20.12,60,.12,9.7],[-20.12,72.3,.12,9.7]]){
    pad([x,z,w,d],1.5,7.6,'#43112a')
@@ -345,6 +366,7 @@ export function structure(){
  sign('Exit',-20.2,4.37,71,1.8,.41,'#18535a',-Math.PI/2,'#c2f7bf')
  for(let j=0;j<12;j++)put('post',-31.84+j*.334,4.25,60.03,.226,5.47,.17,j%2?'#61143d':'#872248')
  sign('Grin Theatre',-30,5.4,59.79,3.86,.84)
+ ctx.own=null
  group('roof')
  // Leave a seven by ten metre orchard skylight directly in the roof.
  for(const b of [[-40,0,66,55.2],[33,0,7,55.2],[26,0,7,37],[26,47,7,8.2]])pad(b,19.67,.34,C[1])
@@ -382,12 +404,16 @@ export function structure(){
  // The portal rings and dimensional marquee are fitted in sky-coach.mjs.
  for(let x=-70;x<36;x+=6){
    // The dock hall (x -65..-44) runs to z 84, so the rear facade steps back behind it there.
-   box(x+3,x<0?5:2.85,x>=-64&&x<-44?84.15:81.85,5.85,x<0?10:5.7,.2,x<0?C[0]:'#286584')
+   // The Sky Gate opens the upper floor behind the platform; the skin keeps its lower half there.
+   const gate=P.streets&&x>=-16&&x<0, hi=x<0&&!gate
+   box(x+3,hi?5:2.85,x>=-64&&x<-44?84.15:81.85,5.85,hi?10:5.7,.2,hi?C[0]:'#286584')
  }
  group('shell0')
  sign('The sixth berth',0,3.36,8.55,5.8,.91)
  for(const item of D.items){
    const {k,b,h,l,p,tag}=item,[x,z,w,d]=b,[a,c,f]=D.palette[p]||D.palette.CREW,y=D.levels[l]+item.y
+   if(!item.room&&P.streets)continue            // cores, screens and street pieces come from the new plan (park/streets.mjs)
+   ctx.own=item.room||null
    group('shell'+l)
    if(k==='screen'&&overlook(item)){
       // Overlook edge: keep the full-height guard but glaze it above a kerb so the void can be seen.
@@ -427,6 +453,7 @@ export function structure(){
    }
    if(!item.solid&&k!=='lintel')pad(b,y+.08,.035,k==='refuge'?'#4ee4d4':k==='stage'?'#f59450':f)
  }
+ ctx.own=null
  bohShell()
 }
 // ---- Back-of-house shell (shell seat) ----
@@ -938,6 +965,7 @@ function skyline(){
  for(const l of ['0','1','2']){
     const y=D.levels[l], top=D.floors[l][0][3], holes=D.holes[l].slice()
     if(l==='0')holes.push(D.rooms.S3.b)
+    if(P.streets)continue
     group('pave'+l)
     for(const [x0,x1,c] of [[-40,-14.5,'#8f8aa0'],[14.5,40,'#d49a80']])
       for(const [x,z,w,d] of cutRects([[x0,0,x1-x0,top]],holes)){

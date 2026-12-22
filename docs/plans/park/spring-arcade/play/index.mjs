@@ -1,0 +1,148 @@
+// Work a shift in the park. viewer.mjs calls workShift(view) once and knows nothing else about the game.
+// view: {canvas,renderer,world,cam,ctx,draw,back}. Nothing here runs or is built until someone presses the button.
+import layout from '../layout.json'
+import stock from '../stock.json'
+import products from './products.json'
+import spots from './spots.json'
+import {buildWorld,audit} from './sim/world.mjs'
+import {Shift} from './sim/shift.mjs'
+import {Bot} from './sim/bot.mjs'
+import {burnScene} from './solids.mjs'
+import {Stage} from './stage.mjs'
+import {Hud} from './hud.mjs'
+import {FixedLoop} from '../../../../../game/src/core/loop.js'
+import {EventBus} from '../../../../../game/src/core/events.js'
+import {Keyboard} from '../../../../../game/src/input/keyboard.js'
+import {Controls} from '../../../../../game/src/input/controls.js'
+import {PointerLook} from '../../../../../game/src/input/pointer-look.js'
+import {BINDINGS} from '../../../../../game/src/input/bindings.js'
+import {PLAYER} from '../../../../../game/src/game/player-state.js'
+import {createScanAudio} from '../../../../../game/src/ui/scan-audio.js'
+// Written by other seats; the shift runs without them.
+const park=Object.values(import.meta.glob(['../park/sound.mjs','../park/motion.mjs'],{eager:true})),share=k=>park.find(m=>m[k])?.[k]
+const KEYS={hold:BINDINGS.hold,press:{scan:['KeyE','Space'],level:['KeyR'],captureMouse:['KeyP'],slowerLook:['Minus'],fasterLook:['Equal'],mute:['KeyM'],toggleView:['Tab'],releaseMouse:['Escape'],cart:['KeyC'],next:['KeyQ'],
+ ...Object.fromEntries([1,2,3,4,5,6].map(n=>['n'+n,['Digit'+n,'Numpad'+n]]))}}
+const EYE=1.62,FOV=68
+const CUE={scan:'correct',good:'complete',bad:'wrong',warn:'empty',order:'arrival',car:'arrival'}
+export function workShift(view){
+ const {canvas,renderer,world:scene,cam,ctx}=view,query=new URLSearchParams(location.search)
+ let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,yaw=0,pitch=0,from=null,near=null,way=null
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches
+ const button=document.createElement('button');button.id='work-start';button.textContent='Work a shift';button.onclick=()=>open()
+ document.querySelector('header>div').append(button)
+
+ function setup(){ // once
+   bus=new EventBus();look=new PointerLook(canvas,bus);look.preferTouch=touch;look.enabled=false
+   controls=new Controls(new Keyboard(window,KEYS,bus),look);audio=createScanAudio()
+   hud=new Hud({action,choose:i=>shift?.act('choose',i),pin:id=>{shift.pin(id);hud.list.hidden=true},stick:(x,z)=>{controls.stick.x=x;controls.stick.z=z}},touch)
+   bus.on('action',action)
+   bus.on('look',({dx,dy})=>{yaw+=dx*PLAYER.lookSensitivity;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*PLAYER.lookSensitivity))})
+   bus.on('control:active',on=>{if(!on&&running&&!bot){running=false;hud.pause()}})
+   loop=new FixedLoop().add({fixedUpdate,frame})
+   if(touch){let id=null,x=0,y=0;canvas.addEventListener('pointerdown',e=>{if(saved&&running){id=e.pointerId;x=e.clientX;y=e.clientY}});canvas.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;bus.emit('look',{dx:(e.clientX-x)*2,dy:(e.clientY-y)*2});x=e.clientX;y=e.clientY});for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,()=>id=null)}
+ }
+ function open(){
+   if(saved)return
+   if(!hud)setup()
+   saved={fov:cam.fov,near:cam.near,far:cam.far,pos:cam.position.clone(),quat:cam.quaternion.clone(),vis:Object.entries(ctx.groups).map(([k,g])=>[g,g.visible]),ratio:renderer.getPixelRatio()}
+   for(const k of ['onpointerdown','onpointermove','onwheel']){saved[k]=canvas[k];canvas[k]=null}
+   for(const k of ['onkeydown','onkeyup','onhashchange']){saved['w'+k]=window[k];window[k]=null}
+   hud.show(true);hud.intro(!!world)
+   setTimeout(()=>{if(!saved)return;prepare();if(running)return;hud.intro(true)},world?0:60)
+ }
+ function prepare(options={}){
+   world??=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
+   stage?.dispose();shift=new Shift(world,{seed:+query.get('seed')||1+Math.floor(Math.random()*9999),...options})
+   stage=new Stage(scene,cam,world,still);yaw=shift.me.yaw;pitch=0;from=null;way=null
+   cam.near=.06;cam.fov=innerWidth<innerHeight?82:FOV;cam.updateProjectionMatrix();loop.reset();place(1);frame(1,0,performance.now())
+ }
+ function begin(){
+   if(!shift)return;if(shift.done)prepare()
+   look.enabled=true;hud.screen('');running=true;audio.unlock();loop.reset();if(!bot)look.capture()
+   if(!raf)raf=requestAnimationFrame(tick)
+ }
+ function close(){
+   for(const l of '012BG')share('hold')?.(null,null,l)
+   running=false;bot=null;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0
+   stage?.dispose();stage=null;shift=null;hud.list.hidden=true;hud.screen('');hud.show(false)
+   for(const [g,v] of saved.vis)g.visible=v
+   for(const k of ['onpointerdown','onpointermove','onwheel'])canvas[k]=saved[k]
+   for(const k of ['onkeydown','onkeyup','onhashchange'])window[k]=saved['w'+k]
+   cam.near=saved.near;cam.far=saved.far;cam.fov=saved.fov;cam.updateProjectionMatrix();renderer.setPixelRatio(saved.ratio);saved=null
+   window.onresize?.();view.back();button.focus()
+ }
+ function action(a){
+   if(a==='begin')return begin()
+   if(a==='leave')return close()
+   if(a==='restart'){prepare();return begin()}
+   if(!running)return
+   if(a==='scan')shift.act('use')
+   else if(a==='cart')shift.act('cart')
+   else if(a==='level')pitch=0
+   else if(a==='mute'){audio.muted=!audio.muted;audio.setMuted(audio.muted);hud.toast(audio.muted?'Sound off':'Sound on')}
+   else if(a==='toggleView')hud.list.hidden=!hud.list.hidden
+   else if(a==='next'){const j=shift.jobs();if(j.length>1)shift.pin(j[(j.findIndex(q=>q.id===shift.job?.id)+1)%j.length].id)}
+   else if(a==='releaseMouse'&&bot){running=false;hud.pause()}
+   else if(/^n\d$/.test(a)){const i=+a[1]-1;if(shift.choice)shift.act('choose',i);else if(!hud.list.hidden){const j=shift.jobs()[i];if(j){shift.pin(j.id);hud.list.hidden=true}}}
+ }
+ const CUES={scan:'scan',good:'done',bad:'wrong',warn:'wrong',order:'order',car:'bell'}
+ function sound(tone,text){if(audio.muted)return;const name=/^In tote/.test(text)?'tote':/late$/.test(text)?'late':CUES[tone];if(!share('cue')?.(name))audio.play(CUE[tone])}
+ const WORKING={mop:'mop',wind:'wind',bin:'bin'};let doing=null
+ function fixedUpdate(dt){
+   if(!running)return
+   const m=shift.me;from={x:m.x,y:m.y,z:m.z,l:m.l}
+   if(bot){const i=bot.input(dt);shift.step(dt,i);yaw=m.yaw;pitch=m.pitch}
+   else{
+     const i=controls.intent();yaw-=i.turn*1.9*dt;pitch=Math.max(-1.35,Math.min(1.35,pitch+i.tilt*1.4*dt));const was=m.l
+     shift.step(dt,{x:i.x,z:-i.z,run:i.run||Math.hypot(controls.stick.x,controls.stick.z)>.97,slow:i.precise,yaw,pitch});if(m.l!==was&&!m.ramp)yaw=m.yaw
+   }
+   if(shift.busy!==doing){doing=shift.busy;const k=doing&&(/^Mop/.test(doing.label)?'mop':/bag|Compact/.test(doing.label)?'bin':WORKING[shift.job?.task?.site?.word]);if(k&&!audio.muted)share('cue')?.(k)}
+   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text)}
+   if(shift.done){running=false;look.release();hud.summary(shift.summary())}
+ }
+ const eye={x:0,y:0,z:0,yaw:0}
+ function place(a){
+   const m=shift.me,f=from&&from.l===m.l&&Math.hypot(from.x-m.x,from.z-m.z)<1?from:m
+   eye.x=f.x+(m.x-f.x)*a;eye.y=f.y+(m.y-f.y)*a;eye.z=f.z+(m.z-f.z)*a;eye.yaw=yaw
+   cam.position.set(eye.x,eye.y+EYE,-eye.z);cam.rotation.set(pitch,-yaw,0,'YXZ')
+ }
+ /** Close enough to act: 'at' the job, or at the 'link' that leads there. */
+ function reach(g){
+   const m=shift.me;if(m.ramp||shift.ride||!g.at)return null
+   const d=s=>Math.hypot(m.x-s[0],m.z-s[1]);if(g.at.l===m.l)return d(g.at.stand)<1.35?'at':null
+   return g.link?.stops[m.l]&&d(g.link.stops[m.l])<1.35?'link':null
+ }
+ // Draw only the decks that can be seen from here. The round court joins Station, Loop and Attic; the grin hall joins Station.
+ const deck=k=>/[012BG]$/.test(k)&&k!=='spring'?k.at(-1):null
+ function cull(){
+   const m=shift.me,e=world.eye,court=Math.hypot(m.x-e.x,m.z-e.z)<e.r+15,G=world.nav.G?.grid,hall=G&&m.x>G.x0-14&&m.x<G.x0+G.w*.125+14&&m.z>G.z0-14
+   const up=shift.ride?.to||m.l
+   for(const [g,v] of saved.vis){
+     const k=g.name||'',l=g.deck??=deck(Object.keys(ctx.groups).find(n=>ctx.groups[n]===g)||k)||'-';let on=true
+     if(l!=='-')on=l===m.l||l===up||(m.l==='B'||l==='B'?false:l==='G'||m.l==='G'?hall&&(l==='0'||l==='G')&&(m.l==='0'||m.l==='G'):court)
+     g.visible=v&&on
+   }
+ }
+ let cost=0,slow=0
+ function frame(alpha,dt,now){
+   if(!shift)return
+   place(running?alpha:1);cull();view.deck?.(shift.me.l);share('hold')?.(shift.me.x,shift.me.z,shift.me.l)
+   const g=shift.guide();near=reach(g)
+   if(g.path?.length>1){const w=stage.way&&stage.path===g.path?stage.way:g.path,p=w.find(p=>Math.hypot(p[0]-eye.x,p[1]-eye.z)>1.4)||w.at(-1),b=Math.atan2(p[0]-eye.x,p[1]-eye.z)-yaw;g.bearing=Math.atan2(Math.sin(b),Math.cos(b))}
+   hud.frame(shift,g,near);stage.frame(shift,g,eye,now)
+   const t=performance.now();view.draw();cost=performance.now()-t
+   // Hold the frame rate by drawing fewer pixels when a machine falls behind.
+   if(running&&dt){slow+=((dt>.026?1:dt<.018?-.25:0)-slow)*.03;const r=renderer.getPixelRatio();if(slow>.5&&r>.7){renderer.setPixelRatio(Math.max(.7,r-.25));slow=0}}
+ }
+ function tick(now){raf=requestAnimationFrame(tick);if(running)loop.tick(now)}
+ // For tests and the scripted run: play without drawing, then draw one frame.
+ const api={get on(){return !!raf&&running},open,begin,close,audit:()=>audit(world),get shift(){return shift},get world(){return world},get cost(){return cost},
+   auto(options){if(!saved)open();prepare(options);bot=new Bot(shift);hud.screen('');running=true;return api},
+   /** Advance until test(shift) or for `limit` seconds; returns true if the test passed. */
+   run(test,limit=900){for(let i=0;i<limit*60&&!shift.done;i++){fixedUpdate(1/60);if(test?.(shift))return true}return !test},
+   look(y,p){shift.me.yaw=yaw=y;shift.me.pitch=pitch=p??pitch},
+   draw(){from=null;frame(1,0,performance.now());return {calls:renderer.info.render.calls,tris:renderer.info.render.triangles}},
+   play(){loop.reset();if(!raf)raf=requestAnimationFrame(tick)}}
+ if(query.get('shift')==='bot')setTimeout(()=>api.auto().play(),0);else if(query.has('shift'))setTimeout(open,0)
+ return api
+}

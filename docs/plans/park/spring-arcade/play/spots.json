@@ -1,0 +1,17 @@
+{
+ "about": "Fallback job spots, used only until plan.py writes `jobs` into layout.json (DATA.md). `near` is a room id or an item tag; `at` is metres from the south-west corner of its box. When a box moves rigidly its spots follow.",
+ "jobs": [
+  {"kind":"start","near":"DUG","at":[4.6,8.4],"yaw":3.1416},
+  {"kind":"bench","near":"DUG","at":[4.5,10.2],"size":[5.6,1.1],"y":0.94},
+  {"kind":"bench","near":"DUG","at":[4.5,17.2],"size":[5.6,1.1],"y":0.94},
+  {"kind":"bin","near":"PL-N1","at":[3.65,1.7],"size":[0.5,1.2],"y":0.9,"tag":"Seed court"},
+  {"kind":"bin","near":"PL-W1","at":[1.8,3.65],"size":[1.2,0.5],"y":0.9,"tag":"west lifts"},
+  {"kind":"bin","near":"MEP0","at":[2.25,1.5],"size":[0.5,1.2],"y":0.9,"tag":"south-west court"},
+  {"kind":"bin","near":"R3","at":[-0.25,7],"size":[0.5,1.2],"y":0.9,"tag":"Skiff Works"}
+ ],
+ "addresses": [
+  {"fixture":"PR/W","near":"L4","at":[11.2,13.1],"size":[8.5,5.6],"rows":2,"note":"Pantry Row is drawn by art modules and has no box in the plan"}
+ ],
+ "noBackWall": ["S7","SD","L4","CAFE","DOCK","BACK","DIN","S3","L1"],
+ "crewLifts": ["FL-","DW-","OPS","WL-","CREW"]
+}

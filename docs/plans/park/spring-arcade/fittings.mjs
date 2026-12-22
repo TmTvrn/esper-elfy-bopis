@@ -410,6 +410,8 @@ export function fit(){
  for(const item of D.items){
     const {k,b,l,h,tag,p}=item,[x,z,w,d]=b,[a,e,f]=D.palette[p]||D.palette.CREW
     const y=D.levels[l]+item.y+.08,u=x+w/2,v=z+d/2
+    if(!item.room&&ctx.P.streets)continue       // street pieces come from the new plan
+    ctx.own=item.room||null
     group('fit'+l)
     if(k==='run'){runs++;count+=shelve(item,y)}
     if(k==='stairs'&&h){
@@ -552,6 +554,7 @@ export function fit(){
     }
     if(k==='villa')bubbleVilla(u,y,v)
  }
+ ctx.own=null
  if(runs!==75||count!==1106)throw Error('Stock manifest mismatch')
  ctx.merchandise={runs,count}
  scenic()
@@ -562,8 +565,9 @@ function scenic(){
  // Give each district its own ceiling. Keep the main shopping aisles clear below 3.4 m.
  for(let [k,r] of Object.entries(D.rooms)){
     const [x,z,w,d]=r.b,[a,e,f]=D.palette[r.p],y=D.levels[r.level],u=x+w/2,v=z+d/2
+    ctx.own=k
     group('details'+r.level)
-    if(k==='L1'||k==='S3'||k==='A4')continue
+    if(k==='L1'||k==='S3'||k==='A4'||ctx.P.rooms[k]?.off?.includes('strips'))continue
     if(k.startsWith('WC')||k.startsWith('REED')){
        pondCeiling(u,y,v,r.level,k.startsWith('REED'))
        continue
@@ -584,6 +588,7 @@ function scenic(){
        for(let i=0;i<3;i++)beam([x+.65+i,y+r.h-.49,z+.8],[x+.65+i,y+r.h-.49,z+d-.8],.27,i%2?f:e)
     }
  }
+ ctx.own=null
  group('details0')
  // Fossil Dig. The suspended sky-sieve faces the low approach to the lab.
  // One batch of cut planes with painted light, plus a separate removable lid.
@@ -1407,7 +1412,7 @@ function scenic(){
  }
  // Skyway: three gate hoops on the racer lap's z 43 straight (the ribbon runs along x at about 2.8 m). They replace the old 13-hoop oval that tangled with the track.
  for(const [j,x] of [29.65,31.5,33.55].entries())put('band',x,3.3,43,.7,.7,.4,jewel[(j*2)%7],0,Math.PI/2,0,true)
- visitors()
+ if(!ctx.P.streets)visitors()          // the present plan places its own people
  group('people1')
  for(const q of seats){
    if(q.s!==1||![-8,-7.2,3.9,-48.7].some(x=>Math.abs(x-q.x)<.08))continue

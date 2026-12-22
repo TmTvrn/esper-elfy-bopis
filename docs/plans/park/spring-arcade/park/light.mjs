@@ -1,0 +1,268 @@
+// Light for the whole mountain, worked out from what stands in it.
+// 1. The field: a box of one-metre cells. Each cell knows how much lamp light reaches it, in colour, and how much open sky it
+//    sees. It is filled once at load from every glowing part, every lamp in the plan and every opening in the roof.
+// 2. Every lit material reads the field, so a room takes the colour of its own lamps and unlit corners fall back.
+// 3. The sun casts one fixed shadow map: it reaches the floor through skylights and never through a roof.
+// Nothing here has to be told about a new room. Move a lamp or a sign and the light follows at the next load.
+import * as T from 'three'
+import {ctx} from '../model.mjs'
+import {land} from './lands.mjs'
+
+const X0=-152,Z0=-44,Y0=-4.5,NX=226,NZ=142,NY=17,DY=1.5,N=NX*NZ*NY
+const field=new T.Data3DTexture(new Uint16Array(N*4),NX,NZ,NY)
+Object.assign(field,{format:T.RGBAFormat,type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,wrapR:T.ClampToEdgeWrapping,unpackAlignment:1})
+// Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.
+// shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
+export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0}}
+export const FIELD={min:new T.Vector3(X0,Y0,Z0),size:new T.Vector3(NX,NY*DY,NZ)}
+
+// ---------------------------------------------------------------- shader patches, before anything compiles
+const C=T.ShaderChunk
+C.common+=`
+#if defined(PARK_FIELD)
+uniform highp sampler3D uPkField;
+uniform float uPkLamp,uPkShine;uniform vec3 uPkIndoor;
+vec4 pkField(vec3 p){return texture(uPkField,(vec3(p.x,-p.z,p.y)-vec3(${X0}.,${Z0}.,${Y0}))/vec3(${NX}.,${NZ}.,${(NY*DY).toFixed(1)}));}
+#endif
+#if defined(PARK_GLOW)
+uniform float uPkGlow;
+#endif
+#if defined(PARK_GLOSS)
+uniform float uPkLens;
+#endif
+`
+C.lights_fragment_begin=C.lights_fragment_begin
+ .replace('#if NUM_LIGHT_PROBE_GRIDS > 0',`#if defined(PARK_FIELD)
+	mat3 pkTurn=mat3(viewMatrix);
+	vec3 pkPos=cameraPosition+geometryPosition*pkTurn,pkNor=geometryNormal*pkTurn;
+	vec4 pk=pkField(pkPos+pkNor*.8);
+	irradiance=irradiance*mix(uPkIndoor,vec3(1.),pk.a)+pk.rgb*uPkLamp;
+	#endif
+	#if NUM_LIGHT_PROBE_GRIDS > 0`)
+ .replace('vec3 clearcoatRadiance = vec3( 0.0 );',`vec3 clearcoatRadiance = vec3( 0.0 );
+	#if defined(PARK_FIELD)&&!defined(USE_ENVMAP)
+	vec4 pkRef=pkField(pkPos+reflect(-geometryViewDir,geometryNormal)*pkTurn*2.4);
+	radiance+=(pkRef.rgb*uPkLamp+pkRef.a*vec3(.55,.62,.75))*uPkShine;
+	#endif`)
+C.lights_fragment_maps+=`
+#if defined(PARK_FIELD)&&defined(USE_ENVMAP)&&defined(RE_IndirectSpecular)
+	radiance*=mix(1.,min(1.8,.3+.45*dot(pk.rgb,vec3(.33))+.6*pk.a),uPkShine);
+#endif
+`
+C.opaque_fragment=`
+#if defined(PARK_GLOW)
+{float pkTop=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));float pkSat=1.-min(outgoingLight.r,min(outgoingLight.g,outgoingLight.b))/max(pkTop,1e-3);outgoingLight*=1.+uPkGlow*smoothstep(.35,.95,pkTop)*smoothstep(.1,.5,pkSat);}
+#endif
+`+C.opaque_fragment+`
+#if defined(PARK_GLOSS)
+	gl_FragColor.a=mix(1.,1.-clamp(1.2-roughnessFactor,.05,.95),uPkLens);
+#endif
+`
+if(!C.lights_fragment_begin.includes('pkNor')||!C.lights_fragment_begin.includes('pkRef'))console.warn('Park light: three.js changed its light chunks')
+
+const seen=new WeakSet()
+function wire(m,o){
+ if(!m||m.name==='lid'||seen.has(m))return
+ const lit=m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial,glow=m.isMeshBasicMaterial&&!m.map&&!m.transparent&&m.name!=='lid'&&!/^pave/.test(o.parent?.name||'')
+ if(!lit&&!glow)return
+ seen.add(m)
+ const own=m.onBeforeCompile,key=Object.hasOwn(m,'customProgramCacheKey')?m.customProgramCacheKey():own.toString()
+ const plain=own===T.Material.prototype.onBeforeCompile
+ m.defines={...m.defines,...(lit?{PARK_FIELD:''}:{PARK_GLOW:''}),...(lit&&/^pave/.test(o.parent?.name||'')?{PARK_GLOSS:''}:{})}
+ m.onBeforeCompile=plain?bind:(s,r)=>{own.call(m,s,r);bind(s)}
+ m.customProgramCacheKey=()=>'park '+(plain?'':key)
+ m.needsUpdate=true
+}
+const bind=s=>{Object.assign(s.uniforms,light)}
+const quiet=/^(people|walkers|shafts|night)/
+/** Give the park's light to everything under `root`. Safe to call again for things that arrive later. */
+export function wireLight(root){
+ root.traverse(o=>{
+   if(!o.isMesh)return
+   for(const m of [o.material].flat())wire(m,o)
+   const m=[o.material].flat()[0],lit=m.isMeshStandardMaterial||m.isMeshLambertMaterial
+   let g=o;while(g.parent&&g.parent!==root&&!g.parent.isScene)g=g.parent
+   if(lit)o.receiveShadow=true
+   o.castShadow=!m.transparent&&!m.isShaderMaterial&&!quiet.test(g.name)&&!/^(pave|horizon)/.test(g.name)&&!o.userData.moving&&(lit||g.name!=='Site')
+   // The slab is cut round the spring in its shader. Its shadow needs the same hole.
+   if(o.name==='floor'&&/^slab[12]/.test(g.name))o.customDepthMaterial??=cutDepth()
+   // Everything solid shares two depth materials, so the shadow needs no pictures and two small programs.
+   else if(o.castShadow&&!m.alphaMap&&!(m.alphaTest>0)&&!o.isSkinnedMesh)o.customDepthMaterial??=o.isInstancedMesh?SOLIDS:SOLID
+ })
+}
+const SOLID=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}),SOLIDS=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking})
+let cut
+function cutDepth(){
+ if(cut)return cut
+ cut=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide})
+ cut.onBeforeCompile=s=>{
+   s.vertexShader='varying vec2 pkXZ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\npkXZ=position.xy;')
+   s.fragmentShader='varying vec2 pkXZ;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(distance(pkXZ,vec2(0.,28.))<14.2)discard;')
+ }
+ return cut
+}
+/** One shadow map for the whole site, drawn once. */
+export function sunShadow(renderer,sun,world){
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
+ sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;sun.shadow.radius=2
+ const c=sun.shadow.camera;c.left=-105;c.right=105;c.bottom=-85;c.top=95;c.near=1;c.far=330
+ world.add(sun.target)
+ // A camera that looks at nothing: the frame is empty, only the shadow map is drawn.
+ const away=new T.PerspectiveCamera(1,1,.1,1),tiny=new T.WebGLRenderTarget(4,4);away.position.set(0,5000,0);away.updateMatrixWorld()
+ const cast=()=>{const was=renderer.getRenderTarget(),at=sun.position.clone();sun.position.copy(SUN);sun.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;renderer.setRenderTarget(tiny);renderer.render(world,away);renderer.setRenderTarget(was);sun.position.copy(at)}
+ cast();return cast
+}
+const SUN=new T.Vector3(-45,75,29)
+/** Set the strength of everything for the view: day or night, an open dollhouse deck, or plain light for checking colours. */
+export function mood({night,cut,plain,sun,sky,lens}){
+ const flat=cut||plain
+ // Under a roof the base light leans violet, so the warm lamps stand out against it.
+ if(flat)light.uPkIndoor.value.set(1,1,1);else if(night)light.uPkIndoor.value.set(.62,.56,.78);else light.uPkIndoor.value.set(.68,.615,.8)
+ light.uPkLamp.value=flat?(night?.5:.12):night?.95:1
+ light.uPkShine.value=flat?.25:night?.8:1
+ light.uPkGlow.value=plain?0:night?.9:.7
+ sun.shadow.intensity=flat||night?0:1
+ lens.quality=plain?0:lens.best??2
+ const a=lens.look.air.value;if(cut)a.set(0,0,.03,0);else if(night)a.set(.011,.0006,.03,.003);else a.set(.0045,.0016,.03,.0016)
+}
+
+// ---------------------------------------------------------------- the field
+const inRect=(b,x,z)=>x>=b[0]&&x<b[0]+b[2]&&z>=b[1]&&z<b[1]+b[3]
+const any=(list,x,z)=>list.some(b=>inRect(b,x,z))
+const at=(x,z,y)=>x+NX*(z+NZ*y)
+const layer=y=>Math.floor((y-Y0)/DY)
+/** Work out the field from the finished scene. Returns the time it took and the mean light on each guest floor. */
+export function fillField(world){
+ const t0=performance.now(),P=ctx.P,F=P.floors,H=P.holes,spring=(x,z)=>Math.hypot(x,z-28)<14.2
+ const skylights=P.skylights||[[26,37,7,10]]
+ // Rooms: 0 outdoors, 1 street, 2 and up a room. Light passes freely along a street, less through a shop front, little through a wall.
+ const id=new Uint8Array(N),dense=new Uint8Array(N),open=new Uint8Array(N),rooms=Object.entries(P.rooms)
+ const storey=[],bands={B:[0,2],0:[3,6],1:[7,10],2:[11,15]}
+ for(const [l,[a,b]] of Object.entries(bands))for(let y=a;y<=b;y++)storey[y]=l
+ for(let z=0;z<NZ;z++)for(let x=0;x<NX;x++){
+   const px=X0+x+.5,pz=Z0+z+.5,f0=any(F['0'],px,pz),f1=any(F['1'],px,pz),f2=any(F['2'],px,pz),fb=any(F.B,px,pz),hall=any(H['0'],px,pz)
+   for(let y=0;y<NY;y++){
+     const l=storey[y],c=at(x,z,y)
+     let v=0
+     if(l==='B')v=fb?1:255                              // 255: solid ground
+     else if(l==='0')v=f0?1:0
+     else if(l==='1')v=f1||(hall&&y<=9)||(f0&&pz>56&&px>-40&&y<=9)?1:0
+     else if(l==='2')v=f2?1:0
+     id[c]=v
+   }
+   // open[c]: the boundary between this cell and the one above lets light through.
+   for(let y=0;y<NY-1;y++){
+     const c=at(x,z,y),a=id[c],b=id[c+NX*NZ]
+     let o=a!==255&&b!==255&&(a===0)===(b===0)
+     if(o&&a){
+       if(y===2)o=false
+       else if(y===6)o=spring(px,pz)||any(H['1'],px,pz)
+       else if(y===10)o=spring(px,pz)||any(H['2'],px,pz)
+     }
+     if(!o&&a===1&&b===0&&any(skylights,px,pz))o=true
+     open[c]=o?1:0
+   }
+ }
+ rooms.forEach(([k,r],i)=>{
+   const [a,b]=r.level==='G'?[3,9]:bands[r.level],[x,z,w,d]=r.b
+   for(let y=a;y<=b;y++)for(let j=Math.max(0,Math.round(z-Z0));j<Math.min(NZ,Math.round(z+d-Z0));j++)for(let i2=Math.max(0,Math.round(x-X0));i2<Math.min(NX,Math.round(x+w-X0));i2++){const c=at(i2,j,y);if(id[c]===1)id[c]=2+i%250}
+ })
+ for(const q of P.cores||[]){const [x,z,w,d]=q.box,B=bands[q.level];if(!B)continue
+   for(let y=B[0];y<=B[1];y++)for(let j=Math.max(0,Math.round(z-Z0));j<Math.min(NZ,Math.round(z+d-Z0));j++)for(let i=Math.max(0,Math.round(x-X0));i<Math.min(NX,Math.round(x+w-X0));i++)dense[at(i,j,y)]=1}
+ const dark=new Set(rooms.map(([k,r],i)=>k==='L1'?2+i%250:-1))
+ const pass=(a,b)=>a===b?1:a===255||b===255?0:!a||!b?.32:dark.has(a)||dark.has(b)?.12:a===1||b===1?.72:.3
+ const TX=new Float32Array(N),TZ=new Float32Array(N)
+ for(let y=0;y<NY;y++)for(let z=0;z<NZ;z++)for(let x=0;x<NX;x++){const c=at(x,z,y),d=dense[c]?.3:1
+   TX[c]=x<NX-1?pass(id[c],id[c+1])*d*(dense[c+1]?.3:1)**.5:0
+   TZ[c]=z<NZ-1?pass(id[c],id[c+NX])*d*(dense[c+NX]?.3:1)**.5:0}
+
+ // What glows, and how much of it.
+ const E=[new Float32Array(N),new Float32Array(N),new Float32Array(N)],col=new T.Color(),m=new T.Matrix4(),v=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),pa=new T.Vector3(),pb=new T.Vector3(),pc=new T.Vector3()
+ const drop=(x,y,z,r,g,b,a)=>{
+   const top=Math.max(r,g,b);if(top<.1)return
+   const w=a*Math.min(1,Math.max(0,(top-.1)/.5)),i=Math.floor(x-X0),j=Math.floor(-z-Z0),k=layer(y)
+   if(i<0||j<0||k<0||i>=NX||j>=NZ||k>=NY)return
+   const c=at(i,j,k);E[0][c]+=r*w;E[1][c]+=g*w;E[2][c]+=b*w
+ }
+ const shape=new Map()
+ const measure=g=>{                                      // mean colour and the area seen along each axis
+   if(shape.has(g))return shape.get(g)
+   const p=g.attributes.position,c=g.attributes.color,ix=g.index,n=(ix?ix.count:p.count)/3,o={ax:0,ay:0,az:0,r:0,g:0,b:0,x:0,y:0,z:0};let A=0
+   for(let t=0;t<n;t++){const a=ix?ix.getX(3*t):3*t,b=ix?ix.getX(3*t+1):3*t+1,d=ix?ix.getX(3*t+2):3*t+2
+     pa.fromBufferAttribute(p,a);pb.fromBufferAttribute(p,b);pc.fromBufferAttribute(p,d);e1.subVectors(pb,pa);e2.subVectors(pc,pa).cross(e1).multiplyScalar(.5)
+     const s=e2.length();A+=s;o.ax+=Math.abs(e2.x);o.ay+=Math.abs(e2.y);o.az+=Math.abs(e2.z)
+     o.x+=(pa.x+pb.x+pc.x)/3*s;o.y+=(pa.y+pb.y+pc.y)/3*s;o.z+=(pa.z+pb.z+pc.z)/3*s
+     if(c){o.r+=c.getX(a)*s;o.g+=c.getY(a)*s;o.b+=c.getZ(a)*s}else{o.r+=s;o.g+=s;o.b+=s}}
+   A=A||1;for(const k of ['r','g','b','x','y','z'])o[k]/=A
+   shape.set(g,o);return o
+ }
+ let parts=0
+ world.traverse(o=>{
+   if(!o.isMesh||Array.isArray(o.material))return
+   const mat=o.material
+   if(!mat.isMeshBasicMaterial||mat.blending===T.AdditiveBlending)return
+   let g=o;while(g.parent&&!g.parent.isScene)g=g.parent
+   if(quiet.test(g.name)||/^(Site|Horizon|sky)/i.test(g.name)&&!o.isInstancedMesh||/^doors/.test(g.name))return
+   if(!o.geometry.attributes.position)return
+   if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere()
+   const k=(mat.map?.22:mat.name==='lid'||/^lid/.test(g.name)?.12:1)*(mat.transparent?mat.opacity*.6:1),mc=mat.color
+   parts++
+   if(o.isInstancedMesh){
+     const s=measure(o.geometry)
+     for(let i=0;i<o.count;i++){
+       o.getMatrixAt(i,m);m.premultiply(o.matrixWorld)
+       if(o.instanceColor)o.getColorAt(i,col);else col.setRGB(1,1,1)
+       const e=m.elements,sx=Math.hypot(e[0],e[1],e[2]),sy=Math.hypot(e[4],e[5],e[6]),sz=Math.hypot(e[8],e[9],e[10])
+       v.set(s.x,s.y,s.z).applyMatrix4(m)
+       drop(v.x,v.y,v.z,col.r*mc.r*s.r,col.g*mc.g*s.g,col.b*mc.b*s.b,Math.min(6,(s.ax*sy*sz+s.ay*sx*sz+s.az*sx*sy)*.5)*k)
+     }
+     return
+   }
+   if(o.geometry.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()>150)return
+   const p=o.geometry.attributes.position,c=mat.vertexColors&&o.geometry.attributes.color,ix=o.geometry.index,n=(ix?ix.count:p.count)/3,step=Math.max(1,Math.floor(n/60000))
+   for(let t=0;t<n;t+=step){const a=ix?ix.getX(3*t):3*t,b=ix?ix.getX(3*t+1):3*t+1,d=ix?ix.getX(3*t+2):3*t+2
+     pa.fromBufferAttribute(p,a).applyMatrix4(o.matrixWorld);pb.fromBufferAttribute(p,b).applyMatrix4(o.matrixWorld);pc.fromBufferAttribute(p,d).applyMatrix4(o.matrixWorld)
+     const s=e1.subVectors(pb,pa).cross(e2.subVectors(pc,pa)).length()*.25*step*k
+     drop((pa.x+pb.x+pc.x)/3,(pa.y+pb.y+pc.y)/3,(pa.z+pb.z+pc.z)/3,mc.r*(c?c.getX(a):1),mc.g*(c?c.getY(a):1),mc.b*(c?c.getZ(a):1),Math.min(6,s))}
+ })
+ // A lamp gives more light than its small bulb would. Heights are above the floor it stands on.
+ const lamps={lamp:[3.1,2.6],pendant:[0,2.2],sconce:[0,1.5]}
+ for(const [name,level,x,z,,y=0] of P.props||[]){const [kind,k]=name.split('_'),q=lamps[kind];if(!q)continue
+   const c=col.set(kind==='lamp'&&k==='out'?'#ffd9a0':land(k).glow);drop(x,P.levels[level]+(y||0)+q[0]-.3,-z,c.r,c.g,c.b,q[1])}
+ // One sign or one bright case must not drown a room.
+ for(let c=0;c<N;c++){const s=Math.max(E[0][c],E[1][c],E[2][c]);if(s>2){const f=(2+3*(1-Math.exp(-(s-2)/3)))/s;E[0][c]*=f;E[1][c]*=f;E[2][c]*=f}}
+
+ // Spread it: three soft reaches, short, room and hall. A wall, a slab or a tower stops the run.
+ const run=(src,k)=>{                                    // two-way running blur along x, z and y
+   const out=new Float32Array(src),tmp=new Float32Array(N),ky=k**DY
+   const sweep=(n,stride,outer,T_,kk)=>{const norm=(1-kk)/(1+kk)
+     tmp.set(out)
+     for(const o0 of outer){let s=0,c=o0
+       for(let i=0;i<n;i++,c+=stride){s=s*kk+tmp[c];out[c]=s;s*=T_[c]}
+       s=0;c-=stride
+       for(let i=n-1;i>=0;i--,c-=stride){out[c]=(out[c]+s)*norm;s=(s+tmp[c])*kk*(i?T_[c-stride]:0)}}}
+   sweep(NX,1,rowsX,TX,k);sweep(NZ,NX,rowsZ,TZ,k);sweep(NY,NX*NZ,rowsY,open,ky);return out
+ }
+ const rowsX=[],rowsZ=[],rowsY=[]
+ for(let y=0;y<NY;y++){for(let z=0;z<NZ;z++)rowsX.push(at(0,z,y));for(let x=0;x<NX;x++)rowsZ.push(at(x,0,y))}
+ for(let i=0;i<NX*NZ;i++)rowsY.push(i)
+ const L=E.map(src=>{const out=new Float32Array(N)
+   for(const [reach,w] of [[.9,1],[2.2,2.4],[5.2,5]]){const b=run(src,Math.exp(-1/reach));for(let c=0;c<N;c++)out[c]+=w*b[c]}
+   return out})
+ // Sky: full outside, fading in from the glass and straight down from a skylight.
+ const S=new Float32Array(N)
+ for(let c=0;c<N;c++)S[c]=id[c]===0?1:0
+ for(let i=0;i<NX*NZ;i++)for(let y=NY-2;y>=0;y--){const c=i+y*NX*NZ;if(open[c])S[c]=Math.max(S[c],S[c+NX*NZ]*.97)}
+ const far=.84
+ for(let r=0;r<2;r++){
+   for(const o0 of rowsX){let s=0;for(let i=0,c=o0;i<NX;i++,c++){s=Math.max(S[c],s*far);S[c]=s;s*=TX[c]}s=0;for(let i=NX-1,c=o0+NX-1;i>=0;i--,c--){s=Math.max(S[c],s*far);S[c]=s;s*=i?TX[c-1]:0}}
+   for(const o0 of rowsZ){let s=0;for(let i=0,c=o0;i<NZ;i++,c+=NX){s=Math.max(S[c],s*far);S[c]=s;s*=TZ[c]}s=0;for(let i=NZ-1,c=o0+(NZ-1)*NX;i>=0;i--,c-=NX){s=Math.max(S[c],s*far);S[c]=s;s*=i?TZ[c-NX]:0}}
+ }
+ const d=field.image.data,half=T.DataUtils.toHalfFloat,mean={}
+ // Lamp colour is softened towards white: full lamp orange would turn every violet wall brown.
+ for(let c=0;c<N;c++){const i=c*4,y=(.3*L[0][c]+.55*L[1][c]+.15*L[2][c])*(1-TINT);for(let q=0;q<3;q++)d[i+q]=half((L[q][c]*TINT+y)*GAIN);d[i+3]=half(S[c])}
+ field.needsUpdate=true
+ for(const l of '012B'){let s=0,n=0,hi=0;const y=bands[l][0]+1;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1){const q=(L[0][c]+L[1][c]+L[2][c])/3*GAIN;s+=q;n++;hi=Math.max(hi,q)}}mean[l]=[+(s/n).toFixed(2),+hi.toFixed(2)]}
+ return {ms:Math.round(performance.now()-t0),parts,mean}
+}
+const GAIN=4.4,TINT=.5
