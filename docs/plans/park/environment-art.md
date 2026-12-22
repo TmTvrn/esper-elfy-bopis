@@ -29,6 +29,28 @@ Start with shared sun and sky, vertex gradients, contact patches and baked ambie
 4. Give each zone its own value range, palette, surface response and pattern of wear. Place scuffs at cart turns, fingers on rails and loading edges. Leave quiet surfaces around important signs.
 5. Locate approved logos, creature models and vehicle references through the [Art Room](../../../coordination/art-room/README.md) before making substitutes. Use printed cards or billboards for temporary packs. Preserve logo proportions. Defer barcode, screw and individual package detailing until the environment passes.
 
+## GPT Image modeling turnarounds
+
+Before rebuilding a major subject, each Astra artist makes a **model sheet** for the object in isolation. Keep the full scene study beside it for staging and lighting. Start with the most consequential silhouettes, such as the Grin head and veil, the Radbug, the fossil skeleton and the Sky Canteen burger.
+
+1. Capture the existing scene from the guest approach and a second angle that exposes the depth or attachment. Record camera IDs, source commit, footprint, scale, clearance and any fixed pivots. Locate the existing model first.
+2. Supply GPT Image with those screenshots and multiple complementary references. Identify which image governs the target silhouette, which shows approved identity or livery and which clarifies construction. Use the blockout for placement and scale. Call out the proportions that need correction.
+3. Generate one consistent design on a flat neutral gray background. Use a shared baseline and scale across elevations. Separate complex assemblies into companion sheets where needed.
+
+| Subject | Views and checks |
+|---|---|
+| Character or animatronic | Front, profile, back and three-quarter in the same pose. Check limb count, facial landmarks and joints. Add a separate performance pose for Mab or the Dirt Angel rider. |
+| Vehicle or device | Front, side, rear, top and three-quarter. Check axle or hover-pad spacing, rider contacts, controls and logo placement. Show both sides when asymmetric. |
+| Stage, cabinet or arch | Front, side, rear, plan and three-quarter. Show mount points, structural depth and openings. For Grin, isolate the jaw, teeth and veil and compare open and closed states separately. |
+| Overhead showpiece | Include an underside view from the guest path. Check the supports and what overlaps the silhouette from below. |
+
+**Reusable prompt**
+
+> Create a modeling reference turnaround of [subject]. Use [camera images] for fit, [approved design] for identity and [detail references] for construction. Correct [specific discrepancies]. Show [views] of the same object at matching scale, fully visible, evenly spaced with clear margins. Use orthographic elevations and one three-quarter view. Preserve asymmetry, part counts, proportions and attachment points. Use deliberate low-poly facets, broad color blocks and soft neutral lighting. Uniform solid gray background (#808080) everywhere. No horizon, floor, cast shadows, scenery, captions or invented branding.
+
+4. Compare landmarks across views. Mark inferred surfaces and resolve contradictions against approved art and measured geometry. Treat generated views as visual hypotheses. Apply real logo files in the model. Save the sheet, prompt, input paths and unresolved questions with the scene handoff.
+5. Render the modeled object from matching angles, then reinstall it in the original cameras. Check both eye heights, day and night, and the route around it before requesting textures.
+
 ## Nine specialist assignments
 
 Use the [scene studies](../../../coordination/art-room/scene-passes/README.md) alongside the source references. GPT studies guide form and staging. Original approved marks and character identities take precedence.

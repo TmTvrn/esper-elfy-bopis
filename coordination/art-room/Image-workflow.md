@@ -1,5 +1,7 @@
 # Image direction and production
 
+For major 3D builds, follow the [GPT Image modeling turnaround workflow](../../docs/plans/park/environment-art.md#gpt-image-modeling-turnarounds) before sculpting.
+
 Steven’s direction from Products & Brands #25. Tool access and available resolutions can change.
 
 1. Explore and refine the visual style with the current ChatGPT Images model. Start from the original artwork and review notes. Select the design before producing final assets.
