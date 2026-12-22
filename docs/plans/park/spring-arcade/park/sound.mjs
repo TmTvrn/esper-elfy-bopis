@@ -192,6 +192,10 @@ const SHOTS={
  act_ink:[4.6,k=>{for(let i=0;i<13;i++){const t=i*.32;k.noise({t,type:'lowpass',f:480,a:.02,d:.14,g:.3});k.tone({t:t+.1,f:130,f2:85,d:.07,g:.16})}for(let i=0;i<34;i++)k.noise({t:.6+i*.1+k.r(0,.05),type:'highpass',f:k.r(2600,4800),a:.004,d:.05,g:.09,pan:k.r(-.7,.7)})}],
  act_tumble:[4.4,k=>{for(let i=0;i<7;i++)k.noise({t:i*.24,f:k.r(900,1500),q:5,a:.002,d:.05,g:.22,pan:i%2?.3:-.3});k.bell(1.8,1320,.08,.5);for(const [t,f] of [[2.3,440],[2.6,620],[3.2,520]])k.tone({t,f,f2:f*1.4,type:'triangle',a:.03,d:.2,g:.14,lp:1800});k.tone({t:2.2,f:95,f2:70,type:'sawtooth',a:.5,hold:.4,d:.9,g:.08,lp:320})}],
  act_games:[3.4,k=>{for(const s of [0,.35]){let t=s;for(const n of [.75,.6,.4]){k.noise({t,f:1300,q:5,a:.001,d:.05,g:.34,pan:s?.25:-.25});k.tone({t,f:210,f2:150,d:.05,g:.16,pan:s?.25:-.25});t+=n}}[660,880,1320].forEach((f,i)=>k.bell(2.35+i*.09,f,.1,.7,0,[1,2.01]))}],
+ // the puppets' chatter while they play, the sleeping machine's hum and breath
+ near_chat:[2.2,k=>{let t=0;for(const [pitch,n] of[[430,5],[260,4]]){for(let i=0;i<n;i++){k.syllable(t,{pitch:pitch*k.r(.85,1.2),g:.5,dur:k.r(.07,.13),pan:pitch>300?-.2:.2});t+=k.r(.11,.18)}t+=.2}}],
+ sleeper:[5,k=>{k.hum(4,55,.16);k.hum(4,82.5,.07);k.hum(4,110.5,.03);k.bed(4,{f:220,g:.09,swell:.5,wave:1,brown:true})},true],
+ near_breath:[3,k=>{k.noise({type:'lowpass',f:220,f2:700,a:1,d:.8,g:.3});k.noise({t:1.5,type:'lowpass',f:600,f2:180,a:.2,d:1.1,g:.22})}],
  // sounds that belong to a place
  spring:[5,k=>{k.bed(4,{type:'bandpass',f:1300,q:.8,g:.14,swell:.25,wave:7});k.bed(4,{f:380,g:.16,brown:true});k.every(4,.05,.22,t=>k.tone({t,f:k.r(380,900),f2:k.r(900,1900),d:k.r(.03,.09),g:k.r(.03,.11)}))},true],
  train:[5,k=>{k.bed(4,{f:210,g:.55,brown:true});k.bed(4,{type:'bandpass',f:520,q:2,g:.1,swell:.5,wave:9});k.hum(4,92,.09);k.hum(4,138.5,.05);k.hum(4,277,.015)},true],
@@ -379,6 +383,9 @@ export function engine(ac,dest=ac.destination){
    // the Clock Garden's strike is rung by chime.mjs, together with its marbles
    often('growl',plan.grin,24,11,(g,p)=>shot('growl',g*1.1,p))
    often('till',plan.till,17,2.6,(g,p)=>shot('till',g*.7,p+(rnd()-.5)*.4,0,.92+rnd()*.16))
+   often('puppets',[38.75,7.3,15.3,'1'],9,3.4,(g,p)=>shot('near_chat',g*.4,p,0,.9+rnd()*.3))
+   const sleeper=[4.9,2.5,66.5,'0'];place('sleeper','sleeper',...(([g,p])=>[g*.35,p])(hear(sleeper,10)),snap)
+   often('breath',sleeper,10,8,(g,p)=>shot('near_breath',g*.45,p))
    for(const [id,[reach,gap,loud]] of Object.entries(SPOTS))often(id,pos[id],reach,gap,(g,p)=>shot(id,g*loud,p,0,.94+rnd()*.12))
    const lift=plan.lifts.filter(l=>l[3]===lv).sort((a,b)=>hyp(a[0]-x,a[2]-z)-hyp(b[0]-x,b[2]-z))[0]
    often('lift',lift,13,12,(g,p)=>shot('lift',g*.8,p))

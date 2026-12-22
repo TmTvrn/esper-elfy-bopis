@@ -67,7 +67,7 @@ def lay():
         land(name,'2',g,ceil=ceil,drop=drop,lid=g.difference(sky) if name=='orchard' else None,**k)
     take('tide',Point(0,28).buffer(17.2,quad_segs=16),ceil=19.6,drop=.9)
     take('paper',box(-9.1,7.5,22,12.6),ceil=17.1,drop=.8)
-    take('orchard',unary_union([box(-13.7,17,40,56),box(12,0,40,17),box(-20,52,40,56)]),ceil=19.62,drop=.9)
+    take('orchard',unary_union([box(-13.7,18,40,56),box(12,0,40,18),box(7.5,12.6,40,18),box(-20,52,40,56)]),ceil=19.62,drop=.9)
     take('cloud',box(-40,0,40,56),ceil=18.2,drop=.9)
     land('paper','2',B(rooms['A3S']['b']),ceil=17.1,drop=.8)
     land('cloud','2',B(rooms['REST']['b']),floor=True,ceil=18.2,drop=.9)
@@ -98,12 +98,12 @@ def small_():
     p('map',T,-19.4,23.4,E_);p('map',T,19.2,23.5,W_);p('clock',T,-19.8,32.4,E_);p('clock',T,19.8,32.2,W_)
     # Cloud Garden
     p('bin',C,-25.2,18.6,E_);p('water',C,-29.4,16.4,S_);p('safety',C,-24.9,21.2,E_);p('bench',C,-21.05,17.6,W_)
-    p('tree',C,-19.6,17.6);p('tree',C,-16.6,40.2);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-20.2,40.9);p('planter',C,-13.2,40.8,E_)
-    p('cartbay',C,-22.25,35.8);p('bin',C,-24.25,41.15,S_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-14.6,17.1,S_);p('water',C,-24.9,34.4,E_)
+    p('tree',C,-19.6,17.6);p('tree',C,-16.6,40.2);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-23.3,35.6);p('planter',C,-13.2,40.8,E_)
+    p('cartbay',C,-18.6,40.55,E_);p('bin',C,-24.25,41.15,S_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-14.6,17.1,S_);p('water',C,-24.9,34.4,E_)
     p('bench',C,-37.6,36.05,N);p('bin1',C,-36.0,36.05,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-32.6,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('lamp',C,-21,54.7)
     # Paper Lane
     p('bin',P,-8.6,8.1,N);p('bin',P,-.9,8.1,N);p('lamp',P,-5.6,8.1);p('lamp',P,.4,8.1);p('lamp',P,6.4,8.1);p('lamp',P,12.4,8.1);p('bench',P,3.4,7.95,N);p('bench',P,9.4,7.95,N);p('planter',P,-2.6,7.95,N)
-    p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,24.2,9.55,N);p('safety',P,-7.4,.95,N);p('map',P,19.4,8.3,N);p('aed',P,22.6,9.45,N);p('stall',P,14.6,4.2,W_)
+    p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,21.6,9.55,N);p('safety',P,-7.4,.95,N);p('map',P,19.4,8.3,N);p('aed',P,20.7,9.45,N);p('stall',P,14.6,4.2,W_)
     # Orchard Trail
     p('tree',O,24,14.6);p('bin',O,25.8,12.7,N);p('lamp',O,21.7,13);p('bench',O,23.4,17.6,E_);p('lamp',O,25.4,20.6);p('planter',O,39,40.4,W_)
     p('cartbay',O,22.1,21.6);p('bin',O,21.2,23.9,S_)

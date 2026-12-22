@@ -43,7 +43,7 @@ export function showway({scene,lawn,levelName}){
       line.geometry.dispose();line.geometry=new T.BufferGeometry();line.geometry.setAttribute('position',new T.Float32BufferAttribute(pos,3));line.geometry.setIndex(ix);line.visible=!!seen
       spot.visible=m.l===G.l;if(spot.visible)spot.position.set(G.x,floor(roam,G.l,G.x,G.z)+.13,-G.z)
       const via=m.l!==G.l&&g.link?`, by the ${g.link.kind==='lift'?'lift':'stairs'} to ${levelName[g.link.out]||'the next floor'}`:''
-      const metres=m.l===G.l?P.reduce((s,p,i)=>i?s+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0,0):g.dist
+      const meters=m.l===G.l?P.reduce((s,p,i)=>i?s+Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]):0,0):g.dist
       say(`${name} · ${Math.max(1,Math.round(meters))} m${via}`)
     }
   }

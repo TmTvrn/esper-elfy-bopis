@@ -8,7 +8,7 @@ import {ctx,V} from '../model.mjs'
 import DATA from './fill.json'
 import atlasUrl from './fill-atlas.webp?inline'
 import SKIP from './fill-skip.json'
-import {packGeometry,SHAPES,ROUND,STACKS,HANGS,FIGURED,FIGS} from './packs.mjs'
+import {packGeometry,SHAPES,ROUND,STACKS,HANGS,FIGURED,FIGS,PALS} from './packs.mjs'
 import {assign} from './relocate.mjs'
 import {drawFixtures} from './pantry.mjs'
 import {MINIS} from './minis.bin.mjs'
@@ -32,7 +32,7 @@ const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul
 const roll=s=>(hash(s)%100003)/100003
 // One figure shape to a product line, dealt round in the order of the makers' names.
 const LINES=[...new Set(Object.values(P).filter(p=>FIGURED.has(p.shape)).map(p=>p.maker))].sort()
-const form=(key,shape)=>FIGURED.has(shape)?shape+'~'+LINES.indexOf(P[key].maker)%FIGS:shape
+const form=(key,shape)=>FIGURED.has(shape)?shape+'~'+(PALS[key]??LINES.indexOf(P[key].maker)%FIGS):shape
 const pools={}
 for(const [k,p] of Object.entries(P))if(p.shape!=='card')(pools[p.dept]??=[]).push(k)
 
@@ -300,7 +300,7 @@ function build(){
   const live=queue.filter(q=>!q.hit)
   alive(live)
   for(const q of queue)if(q.hit&&q.hit!=='empty'&&!q.ghost){fillStats.clipped++;const r=fillStats.byRun[q.run]??={};r[q.hit]=(r[q.hit]||0)+1}
-  shared=material();geo=Object.fromEntries([...[...SHAPES,'brick'].flatMap(s=>FIGURED.has(s)?Array.from({length:FIGS},(_,v)=>s+'~'+v):[s]).map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
+  shared=material();geo=Object.fromEntries([...[...SHAPES,'brick'].flatMap(s=>FIGURED.has(s)?[...Array(FIGS).keys(),...(s==='plush'?Object.values(PALS):[])].map(v=>s+'~'+v):[s]).map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
   for(const l of [...new Set(live.map(q=>q.level))])meshes[l]=batch(live.filter(q=>q.level===l),l)
   fillStats.light=buildLight(moveQuads)
   queue.length=0

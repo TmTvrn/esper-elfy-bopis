@@ -315,7 +315,7 @@ def signs_():
     s=lambda kind,level,x,y,z,ang,text='',land='crew',**k:signs.append(dict(kind=kind,land=land,level=level,x=x,y=y,z=z,ang=ang,text=text,**k))
     hang=lambda level,x,z,ang,*lines,land='crew',y=3.5,drop=1.4:signs.append(dict(kind='hang',land=land,level=level,x=x,y=y,z=z,ang=ang,drop=drop,lines=[dict(text=t,arrow=a,**({'icon':i} if i else {})) for t,a,i in lines]))
     R,L=pi/2,-pi/2
-    hang('0',-47.6,28,E_,('Stock control',L,None),('Pack room',R,None),('Clock in',0,'clock'),y=3.45) if False else hang('0',-47.6,28,E_,('Stock control',R,None),('Pack room',L,None),('Clock in',0,None))
+    hang('0',-43.2,28,E_,('Stock control',R,None),('Pack room',L,None),('Clock in',0,None))        # over the way in, so it never hangs before the order boards
     hang('0',-42.4,14.6,N,('Drive Up',3*pi/4,None),('Kitchen lift',R,'lift'))
     hang('0',-61.4,57.8,N,('Stock control',L,None),('Briefing',L,None))
     hang('1',-67.6,29.2+.9,N,('Changing',0,None),('Crew lift',L,'lift')) if False else None
@@ -366,7 +366,7 @@ def reach_groups():
         ('midway','G',-20.3,67.5,W_,('aed',)),('midway','G',-20.45,66.4,W_,('bin1',)),
         # Station
         ('tide','0',21.4,31.82,N,('safety',)),('dig','0',-2.6,52.42,N,('safety',)),('yard','0',36,86.25,S_,('safety',)),
-        ('yard','0',15.26,75.9,E_,('safety',)),('star','0',21.58,1.2,W_,('safety',)),('tide','0',-13.64,44.65,E_,('aed',)),('tide','0',-35.09,46.3,E_,('safety',)),('tide','0',-27.8,16.38,N,('aed',)),
+        ('yard','0',15.26,75.9,E_,('safety',)),('star','0',19.1,.5,N,('safety',)),('tide','0',-13.64,44.65,E_,('aed',)),('tide','0',-35.09,46.3,E_,('safety',)),('tide','0',-27.8,16.38,N,('aed',)),
         # Loop
         ('collect','1',.76,62.64,S_,('safety',)),('collect','1',3.82,50.4,E_,('aed',)),('market','1',21.58,3.3,W_,('aed',)),('midway','1',24.8,47.58,S_,('safety',)),
         # Attic

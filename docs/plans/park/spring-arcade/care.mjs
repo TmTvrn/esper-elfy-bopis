@@ -206,9 +206,11 @@ function pondWayIn(y){
  sign('WC \u2193',31.73,y+2.2,13.5,1.7,.4,ink,-Math.PI/2,pearl)
  for(const [px,rot] of [[27.6,0],[33.4,0]])box(px,y+2.3,15.045,1.9,.46,.02,gold,0,rot,0,true)
  // Closed end: a full-height panel in the stall colour, capped and skirted like the stall fronts.
- box(26.42,y+1.15,11.3,.8,2.3,.1,jade)
- box(26.42,y+2.31,11.3,.84,.05,.14,ink)
- box(26.42,y+.06,11.3,.84,.12,.14,ink)
+ if(!ctx.P.streets||y>1){   // on the ground floor the lift housing closes the end
+  box(26.42,y+1.15,11.3,.8,2.3,.1,jade)
+  box(26.42,y+2.31,11.3,.84,.05,.14,ink)
+  box(26.42,y+.06,11.3,.84,.12,.14,ink)
+ }
 }
 
 // Reed is the same plan turned round: the way in is the 3.4 m channel (z 44.6 to 48) between the screen

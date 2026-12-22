@@ -17,16 +17,24 @@ const OF={S1:'star',S2:'ink',S3:'goo',S4:'collect',S5:'dig',SD:'dig',S6:'orchard
   R1:'yard',R2:'yard',R3:'yard',L1:'grin',L2:'collect',L3:'clock',L4:'market',L5:'collect',L6:'collect',A1:'clock',A2:'cloud',
   A3:'cloud',A3S:'paper',A4:'orchard',PR:'market'}
 export const toneOf=dept=>LAND[OF[dept]]||LAND.market
+// The Cloud Room and the Atelier are pale already: their shelves give half as much.
+const soft=dept=>dept==='A3'||dept==='A1'?.5:1
 
 const quads=[], cards=[]
 /** A back panel, brightest at the top. p: bottom left, bottom right, top right, top left. */
-export function bay(level,p,dept){const t=toneOf(dept);quads.push({level,p,own:ctx.own,plan:ctx.plan,rows:[[0,t.lo,.2],[.55,t.lo,.3,t.hi],[1,t.hi,.62]]})}
+export function bay(level,p,dept){const t=toneOf(dept),k=soft(dept);quads.push({level,p,own:ctx.own,plan:ctx.plan,rows:[[0,t.lo,.2*k],[.55,t.lo,.3*k,t.hi],[1,t.hi,.62*k]]})}
 /** The glowing strip itself. */
-export function strip(level,p,dept){const t=toneOf(dept);quads.push({level,p,own:ctx.own,plan:ctx.plan,rows:[[0,t.strip,1.05],[1,t.strip,1.05]]})}
+export function strip(level,p,dept){const t=toneOf(dept),k=soft(dept);quads.push({level,p,own:ctx.own,plan:ctx.plan,rows:[[0,t.strip,1.05*k],[1,t.strip,1.05*k]]})}
 /** A printed card facing `ang` (three.js turn), its middle at x,y,z. lines: [[text,size share,colour]]. */
 export function card(level,{x,y,z,ang,w,h},lines,bg='#fffaf0'){
   const r=[Math.cos(ang)*w/2,Math.sin(ang)*w/2]
   cards.push({level,own:ctx.own,plan:ctx.plan,lines,bg,aspect:w/h,p:[[x-r[0],y-h/2,z-r[1]],[x+r[0],y-h/2,z+r[1]],[x+r[0],y+h/2,z+r[1]],[x-r[0],y+h/2,z-r[1]]]})
+}
+/** The line's mark: an eight-point star in two rings, round a cut stone. */
+function crest(a,x,y,r,colour,back){
+  const ring=(q,fill)=>{a.beginPath();a.arc(x,y,r*q,0,7);a.fillStyle=fill;a.fill()}
+  const poly=(n,outer,inner,turn,fill)=>{a.beginPath();for(let i=0;i<n*2;i++){const t=turn+i*Math.PI/n,q=r*(i%2?inner:outer);a[i?'lineTo':'moveTo'](x+q*Math.sin(t),y-q*Math.cos(t))}a.closePath();a.fillStyle=fill;a.fill()}
+  ring(1,colour);ring(.86,back);ring(.78,colour);ring(.72,back);poly(8,.7,.32,0,colour);ring(.24,back);poly(4,.22,.08,0,colour)
 }
 function lit(map){
   const m=new T.MeshStandardMaterial({roughness:.95,vertexColors:true,side:T.DoubleSide,map})
@@ -67,10 +75,12 @@ export function buildLight(move){
   }
   if(cards.length){
     // one sheet of pictures for every card; cards that read the same share a cell
-    const size=2048, CW=512, CH=160, cells=new Map(), cv=document.createElement('canvas');cv.width=cv.height=size
+    const size=2048, CW=512, CH=160, cells=new Map(), cv=document.createElement('canvas');cv.width=size
+    const keyOf=q=>JSON.stringify([q.lines,q.bg,q.aspect.toFixed(1)])
+    const tall=cv.height=new Set(cards.map(keyOf)).size>size/CW*Math.floor(size/CH)?4096:2048
     const a=cv.getContext('2d')
     for(const q of cards){
-      const key=JSON.stringify([q.lines,q.bg,q.aspect.toFixed(1)])
+      const key=keyOf(q)
       let cell=cells.get(key)
       if(!cell){
         const n=cells.size,x=(n%(size/CW))*CW,y=Math.floor(n/(size/CW))*CH
@@ -78,6 +88,7 @@ export function buildLight(move){
         a.fillStyle=q.bg;a.fillRect(x,y,w,h);a.textAlign='center';a.textBaseline='middle'
         const total=q.lines.reduce((s,l)=>s+l[1],0);let top=y+h*(1-total)/2
         for(const [text,share,colour] of q.lines){
+          if(text==='*'){crest(a,x+w/2,top+h*share/2,Math.min(w,h*share)*.47,colour,q.bg);top+=h*share;continue}
           let px=Math.round(h*share*.86);a.font=`700 ${px}px system-ui,sans-serif`
           const wide=a.measureText(text).width;if(wide>w*.92){px=Math.floor(px*w*.92/wide);a.font=`700 ${px}px system-ui,sans-serif`}
           a.fillStyle=colour;a.fillText(text,x+w/2,top+h*share/2);top+=h*share
@@ -92,7 +103,7 @@ export function buildLight(move){
       for(const q of cards){
         if(q.level!==l||q.gone)continue
         const [x,y,w,h]=q.cell
-        for(const k of [0,1,2,0,2,3]){const s=k===1||k===2?1:0,t=k>1?1:0,three=V(...q.p[k]);pos.push(three.x,three.y,three.z);col.push(1,1,1);glow.push(.3);uv.push((x+s*w)/size,1-(y+(1-t)*h)/size)}
+        for(const k of [0,1,2,0,2,3]){const s=k===1||k===2?1:0,t=k>1?1:0,three=V(...q.p[k]);pos.push(three.x,three.y,three.z);col.push(1,1,1);glow.push(.3);uv.push((x+s*w)/size,1-(y+(1-t)*h)/tall)}
       }
       if(pos.length){out.triangles+=mesh('shelf cards',l,pos,col,glow,uv,printed);out.calls++}
     }

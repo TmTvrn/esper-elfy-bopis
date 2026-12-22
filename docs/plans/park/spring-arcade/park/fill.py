@@ -206,8 +206,8 @@ REFILL={
  'A3/I':((100,450,800,1100),LINEUP['A3'],False),
  'S2/I':((100,450,800,1100),'doodlevolt-stroke-kit paintpuddle-studio-roller-pods scribblepop-star-stamps tideform-makers think-drip-makers',False),
  'L1/I':((100,450,800,1100),GOREY,False),
- # the upper part of the jewel island is all display already: only its foot takes cartons
- 'A1/I':((100,),ATELIER,False),
+ # the jewel island is full of its own displays: it takes no cartons and no boards
+ 'A1/I':((),ATELIER,False),
  'A4/W':((100,500,1600),'jireh-updraft earth-love-rootlight mudberry-garden-club-clay-letters clearspace-grove buck-wild-camp-kitchen bunker-boy-trail-beacon hanson-field-cart garden-eden',True),
  'S1/I':((100,450,800,1100),'scribblepop-star-stamps tide-stencil field-office-press-pocket-guide doodlevolt-stroke-kit nibbin-letter-board think-drip-makers',False),
  'S1/E':((100,450,800,1100),'tide-stencil field-office-press-pocket-guide scribblepop-star-stamps nibbin-letter-board',False)}
@@ -252,6 +252,14 @@ def refill():
                         out.append(dict(run=run,deck_mm=deck,x_mm=x+span//2,product_key=k,facings=n,depth=2,w_mm=w,h_mm=h,d_mm=d,kind='dup',side=side))
                         x+=span+20;i+=t+1
     FILL[:]=out
+
+# The Calyx boxes have no room on the full jewel island: every other copy on the Atelier wall makes way for one.
+def jewels():
+    boxes='calyx-dawn calyx-tide calyx-dusk calyx-moss'.split()
+    rows=[r for r in FILL if r['run']=='A1/W' and r['kind']=='dup' and r['product_key'] in ATELIER.split()]
+    for i,r in enumerate(rows[1::2]):
+        k=boxes[i%4];w0,h0,d0=size(k);w,h=int(r['w_mm']),int(r['h_mm']);f=min(1,w/w0,h/h0)
+        r.update(product_key=k,w_mm=int(w0*f),h_mm=int(h0*f),d_mm=max(30,int(d0*f)))
 
 def turned(rgb,by):
     h,l,s=colorsys.rgb_to_hls(*[v/255 for v in rgb])
@@ -450,6 +458,7 @@ def main():
             for i,r in enumerate(sorted((r for r in rows if int(r['deck_mm'])==deck),key=lambda r:int(r['x_mm']))):
                 r['product_key']=line[(i+di*3)%len(line)]
     refill()
+    jewels()
     keys=sorted(set(PROD)|{r['product_key'] for r in FILL})
     assert len(keys)<=GRID*GRID
     atlas=Image.new('RGB',(4096,4096),(40,32,70))
@@ -470,6 +479,7 @@ def main():
     for r in FILL:
         if r['kind']!='dup':continue
         blocks.setdefault(r['run'],[]).append([int(r['deck_mm']),int(r['x_mm']),r['product_key'],int(r['facings']),int(r['depth']),int(r['w_mm']),int(r['h_mm']),int(r['d_mm']),*([r['side']] if r.get('side') else [])])
+    blocks.setdefault('A1/I',[])
     pantry=[[int(r['deck_mm']),int(r['x_mm']),r['product_key'],int(r['facings']),int(r['depth']),int(r['w_mm']),int(r['h_mm']),int(r['d_mm'])] for r in FILL if r['kind']=='new-unit']
     json.dump(dict(grid=GRID,products=products,depts={k:dict(back=v[0],board=v[1],lip=v[2],rail=v[3]) for k,v in DEPT.items()},blocks=blocks,pantry=pantry),
               open(os.path.join(HERE,'fill.json'),'w'),separators=(',',':'))

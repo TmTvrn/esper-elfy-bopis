@@ -7,7 +7,7 @@ from plankit import *
 W_=box(-40,0,13,41).union(box(-40,41,-14,52.5))
 
 def lay():
-    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings()
+    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings();grin()
 
 def floors():
     area0=guest('0');area=area0.intersection(W_)
@@ -17,7 +17,7 @@ def floors():
     west=box(-40,16.3,-14,38.6).union(core)
     tide=area.intersection(hub).difference(keel)
     pipe=area.intersection(west).difference(hub)
-    star=area.difference(unary_union([hub,keel,west,box(-40,38.6,-14,52.5)]))
+    star=area.difference(unary_union([hub,keel,west,box(-40,38.6,-14,52.5),box(-14,34,40,57)]))
     calm=area.difference(unary_union([hub,keel,west,star]))
     land('tide','0',keel)
     land('tide','0',tide,ceil=5.62,drop=.5)
@@ -129,7 +129,7 @@ def plaza():
     # Clean water lands in a jade pool at the Lagoon arch.
     # The way from the ring to the Reed baths and the Lagoon stays open, 2 m wide: the pool lies along the reed wall instead.
     solid('0','pool',[-25.65,40.25,2.7,1.55],.5,'Jade pool')
-    cluster('lagoon end shelf','0',[-27.25,43.45,.7,2.1],('0',-27.65,43.45,0),y=(-1,3),runs=('S7/E',))
+    cluster('lagoon end shelf','0',[-27.25,43.45,.7,2.1],('0',-28.6,43.45,2),y=(-1,3),runs=('S7/E',))
     # The Pond: the riser is the wall of the way in, and a short screen beside it. 1.4 m from there to the first cabin.
     strip('WC0','back');solid('0','screen',[28.62,11.9,1.93,.12],2.56,'Pond screen')
     face('tide','0',(-26,42),(-14,42),4.6,'living');wall([-26,41.9,12,.1],4.6)
@@ -204,6 +204,9 @@ def seedlings():
             ('clock','1',-26.41,55.85),('collect','1',2.65,54.81),('midway','1',19.4,29.01),('paper','2',13.5,14.3),('cloud','2',-19.53,36.55),('orchard','2',13.66,43.28),
             ('under','B',-50.26,36.26),('crew','0',-41.0,35.3)):
         put('seedling',land,level,x,z)
+def grin():
+    """The theatre's side door, named for someone sitting in the seats. It hangs on the drape that covers the door."""
+    signs.append(dict(kind='door',land='midway',level='G',x=-23.12,y=2.5,z=71.0,ang=-pi/2,icon='exit',text='Side door'))
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
     for level,land,x,z,ang in (('0','star',-16,13,-pi/2),('0','tide',16.5,37.5,0),('0','pipe',-37.6,18.45,0),('0','pipe',-23.5,22.5,pi),('0','pipe',-27,38,pi),('0','tide',18,28,-pi/2),):put('map',land,level,x,z,ang)
@@ -230,12 +233,12 @@ def signage():
         ('2','orchard',10,14,-pi/4,[('Bathrooms',0,'wc'),('Lifts',0,'lift'),('Checkout',-3*pi/4,'cart'),('Way out',0,'exit')]),
         ('2','cloud',-10,42,-pi/4,[('Bathrooms',0,'wc'),('Lifts',0,'lift'),('Checkout',pi,'cart'),('Way out',pi,'exit')]),
         ('2','orchard',10,42,-3*pi/4,[('Bathrooms',pi,'wc'),('Lifts',pi,'lift'),('Checkout',3*pi/4,'cart'),('Way out',0,'exit')]),
-        ('1','market',-19.3,28,-pi/2,[('Bathrooms',-pi/4,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/2,'exit')]),
-        ('1','midway',19.3,28,pi/2,[('Bathrooms',-3*pi/4,'wc'),('Checkout',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
-        ('1','collect',0,47.3,pi,[('Bathrooms',pi/2,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/4,'exit')]),
-        ('2','cloud',-19.3,28,-pi/2,[('Bathrooms',-pi/4,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/2,'exit')]),
-        ('2','orchard',19.3,28,pi/2,[('Bathrooms',-3*pi/4,'wc'),('Checkout',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
-        ('2','orchard',0,47.3,pi,[('Bathrooms',pi/2,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/4,'exit')]),):
+        ('1','market',-18.4,28,-pi/2,[('Bathrooms',-pi/4,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/2,'exit')]),
+        ('1','midway',18.4,28,pi/2,[('Bathrooms',-3*pi/4,'wc'),('Checkout',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
+        ('1','collect',0,46.4,pi,[('Bathrooms',pi/2,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/4,'exit')]),
+        ('2','cloud',-18.4,28,-pi/2,[('Bathrooms',-pi/4,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/2,'exit')]),
+        ('2','orchard',18.4,28,pi/2,[('Bathrooms',-3*pi/4,'wc'),('Checkout',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
+        ('2','orchard',0,46.4,pi,[('Bathrooms',pi/2,'wc'),('Checkout',pi/2,'cart'),('Way out',pi/4,'exit')]),):
         signs.append(dict(kind='hang',land=land,level=level,x=x,y=2.95,z=z,ang=ang,drop=1.2,lines=[dict(text=t,arrow=a_,icon=i) for t,a_,i in lines]))
         way={t:math.atan2(math.sin(a_-ang),math.cos(a_-ang)) for t,a_,i in lines}      # the same arrows, painted underfoot
         signs.append(dict(kind='disc',land=land,level=level,x=x,y=.02,z=z,ang=0,shell=way['Bathrooms'],till=way['Checkout'],out=way['Way out']))
@@ -247,8 +250,7 @@ def signage():
             (22,0,1,('Star Post','The Midway','Paper Lane'),('star','midway','paper'))):
         for l in range(3):
             z,ang=(z0+9.2,pi) if door>0 else (z0-.2,0)
-            signs.append(dict(kind='stairs',land=lands_[l],level=str(l),crest=lands_[min(l+1,2)],x=x0+2.25+1.68,y=2.45 if (x0,l) in ((22,2),(35.5,0)) else 1.62,z=z,ang=ang,   # over the map board and the switch panel
-                            
+            signs.append(dict(kind='stairs',land=lands_[l],level=str(l),crest=lands_[min(l+1,2)],x=x0+2.25+(-1.68 if (x0,l)==(35.5,0) else 1.68),y=2.45 if (x0,l)==(22,2) else 1.62,z=z,ang=ang,   # clear of the map board and the switch panel
                               up=names[l+1] if l<2 else None,down=names[l-1] if l else None))
             if l:signs.append(dict(kind='refuge',land=lands_[l],level=str(l),x=x0+2.25-1.68,y=0,z=z,ang=ang))
     sign('door','tide',-6.3,1.6,11.86,NORTH,'Crew only')

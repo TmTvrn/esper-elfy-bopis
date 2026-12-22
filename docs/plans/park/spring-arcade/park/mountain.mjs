@@ -4,6 +4,7 @@ import * as T from 'three'
 import {ctx} from '../model.mjs'
 import {solid,place,geometry,mix,clamp,PI,tau,sin,cos} from './kit.mjs'
 import {OUT} from './props-out.mjs'
+import {ribbon} from './water.mjs'
 
 const ROOF=19.67, GROUND=-.35, DIP=.11
 const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
@@ -137,6 +138,46 @@ export function mesher(wash=k=>k){
  }
  return {tri,put,mesh}
 }
+// Rock that is met at arm's length (behind the dock, beside the line on the Rail side) gets a third size of crack and
+// damp streaks, moss at their heads.
+const WORN=[[-92,-58,84,134],[52,98,-6,70]]
+function wear(m,a,b,c,seed){
+ const u=b.map((v,k)=>v-a[k]),v=c.map((q,k)=>q-a[k]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)
+ if(l<1.2||Math.abs(n[1])/l>.62)return
+ const N=n.map(q=>q/l),down=[N[0]*N[1],N[1]*N[1]-1,N[2]*N[1]],dl=Math.hypot(...down),D=down.map(q=>q/dl)
+ const T=[D[1]*N[2]-D[2]*N[1],D[2]*N[0]-D[0]*N[2],D[0]*N[1]-D[1]*N[0]]
+ const top=[a,b,c].reduce((p,q)=>q[1]>p[1]?q:p),mid=a.map((q,k)=>(q+b[k]+c[k])/3)
+ const at=(p,d,t,lift=.05)=>p.map((q,k)=>q+D[k]*d+T[k]*t+N[k]*lift)
+ const face=(p,q,r,k)=>{const e=q.map((x,i)=>x-p[i]),f=r.map((x,i)=>x-p[i])
+   const w=(e[1]*f[2]-e[2]*f[1])*N[0]+(e[2]*f[0]-e[0]*f[2])*N[1]+(e[0]*f[1]-e[1]*f[0])*N[2];w>0?m.put(p,q,r,k):m.put(p,r,q,k)}
+ if(hash(seed,31)<.34){const p=mid.map((q,k)=>q+(top[k]-q)*.35),w=.045,s=hash(seed,5)>.5?1:-1
+   const q=at(p,.42,.13*s),r=at(p,.85,-.05*s)
+   face(at(p,0,-w),at(p,0,w),q,'#1c1130');face(at(p,.34,.13*s-w),r,at(p,.46,.13*s+w),'#1c1130')}
+ if(hash(seed,47)<.16){const p=mid.map((q,k)=>q+(top[k]-q)*.55),w=.2+hash(seed,3)*.18,d=.7+hash(seed,9)*.8
+   face(at(p,0,-w,.035),at(p,0,w,.035),at(p,d,0,.035),'#35275a')
+   face(at(p,-.12,-w*1.2,.075),at(p,.06,w*1.2,.075),at(p,.2,-w*.3,.075),OUT.moss)}
+}
+// One thin stream down a face, found by walking downhill over the drawn rock, with moss on both sides.
+function rill(m,cells,xs,zs,from,heading,name){
+ const surf=(x,z)=>{let best=null;const i0=xs.findIndex(v=>v>x)-1,j0=zs.findIndex(v=>v>z)-1
+   for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const c=cells[i]?.[j];if(!c)continue;const P=c.q.map((p,k)=>[p.x,c.top[k],p.z])
+     for(const t of (i+j)%2?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]]){const [A,B,C]=t.map(k=>P[k]),d=(B[2]-C[2])*(A[0]-C[0])+(C[0]-B[0])*(A[2]-C[2])
+       if(Math.abs(d)<1e-6)continue
+       const a=((B[2]-C[2])*(x-C[0])+(C[0]-B[0])*(z-C[2]))/d,b=((C[2]-A[2])*(x-C[0])+(A[0]-C[0])*(z-C[2]))/d
+       if(a>=-.001&&b>=-.001&&a+b<=1.001){const y=a*A[1]+b*B[1]+(1-a-b)*C[1];if(best==null||y>best)best=y}}}
+   return best}
+ let x=from[0],z=from[1],y=-1
+ for(let dx=-6;dx<=6;dx+=1.5)for(let dz=-6;dz<=6;dz+=1.5){const h=surf(from[0]+dx,from[1]+dz);if(h>y){y=h;x=from[0]+dx;z=from[1]+dz}}
+ const path=[[x,z]],ys=[y+.14]
+ for(let i=0;i<60&&y>.6;i++){let best=null
+   for(let k=-4;k<=4;k++){const a=heading+k*.34,u=x+Math.sin(a)*.65,v=z+Math.cos(a)*.65,h=surf(u,v)??0;if(!best||h<best[0])best=[h,u,v]}
+   ;[y,x,z]=best;y=Math.max(0,y);path.push([x,z]);ys.push(y+.14)}
+ for(let i=1;i<path.length;i++){const [u,v]=path[i-1],[p,q]=path[i],l=Math.hypot(p-u,q-v)||1,sx=-(q-v)/l,sz=(p-u)/l
+   for(const s of [-1,1])if(hash(i,s+from[0])<.7){const w=.38+hash(i*3,s+2)*.45,O=(d,f)=>{const X=u+(p-u)*f+sx*s*d,Z=v+(q-v)*f+sz*s*d;return[X,(surf(X,Z)??ys[i])+.07,Z]}
+     const A=O(.25,0),B=O(.25+w,.5),C=O(.25,1),k=hash(i,s+9)>.5?OUT.moss:OUT.moss2;s>0?m.put(A,B,C,k):m.put(A,C,B,k)}}
+ ribbon({level:'0',group:'Site',y:ys,path,w:.55,speed:2.2,tone:'river',foam:.9})
+ return path.length
+}
 // Grid lines with the building's walls among them, so no cell straddles a wall.
 function lines(a,b,step,fixed){
  const marks=[a,...fixed,b].sort((p,q)=>p-q),out=[]
@@ -194,6 +235,7 @@ export function mountain(){
    const m=chunk[z>82?'north':x>45?'far':z<20?'south':'east']
    const P=c.q.map((p,k)=>[p.x,c.top[k],p.z]),low=c.q.map(p=>[p.x,c.B,p.z]),s=i*97+j
    if((i+j)%2){m.tri(P[0],P[1],P[2],s);m.tri(P[0],P[2],P[3],s+.5)}else{m.tri(P[0],P[1],P[3],s);m.tri(P[1],P[2],P[3],s+.5)}
+   if(WORN.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d)){const h=(a,b,c,k)=>wear(m,P[a],P[b],P[c],k);if((i+j)%2){h(0,1,2,s);h(0,2,3,s+.5)}else{h(0,1,3,s);h(1,2,3,s+.5)}}
    if(c.hung){m.put(low[0],low[3],low[2],'#3a2760');m.put(low[0],low[2],low[1],'#432a66')}
    // Close the sides wherever the neighbour does not carry on at the same footing.
    for(const [di,dj,a,b] of [[0,-1,0,1],[1,0,1,2],[0,1,2,3],[-1,0,3,0]]){
@@ -220,6 +262,7 @@ export function mountain(){
      if(j===ys.length-2){const back=p=>[p[0],p[1]-.2,86.2];chunk.north.put(d,back(c),c,OUT.moss);chunk.north.put(d,back(d),back(c),OUT.moss)}
    }
  }
+ rill(chunk.north,cells,xs,zs,[-70,118],Math.PI*.9,'dock');rill(chunk.far,cells,xs,zs,[80,30],-Math.PI/2,'rail')
  for(const [k,m] of Object.entries(chunk))m.mesh('Mountain · '+k)
  rockTop=(x,z)=>{let i=xs.findIndex(v=>v>x)-1,j=zs.findIndex(v=>v>z)-1;const c=cells[i]?.[j];return c?c.top.reduce((a,b)=>a+b)/4:null}
  dress(cells,xs,zs);sods()

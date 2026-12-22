@@ -117,6 +117,7 @@ def seams(least=1.2):
         near=lambda b,m:box(b[0],b[1],b[0]+b[2],b[1]+b[3]).buffer(m)
         marked=unary_union([LineString([*q['path'],*([q['path'][0]] if q.get('closed') else [])]).buffer(.6) for q in borders if q['level']==level]
             +[LineString([q['a'],q['b']]).buffer(.45) for q in walls if q['level']==level]
+            +[LineString(q['path']).buffer(.3) for q in routes if q['level']==level]      # where the way home runs along a join it marks it
             +[near(q['box'],.05) for q in cores if q['level']==level]+[near(r['b'],.12) for r in rooms.values() if r['level']==level])
         for a,b in combinations(sorted(floors,key=rank.index),2):
             first=floors[a].boundary.intersection(floors[b].buffer(.08))            # the other land's own edge counts too, where one floor lies on the other

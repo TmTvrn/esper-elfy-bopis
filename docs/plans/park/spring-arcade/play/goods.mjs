@@ -36,8 +36,10 @@ export class Goods{
    const p=this.by.get(k);if(!p)return;const all=p.units.length,want=n<=0?0:Math.max(1,Math.min(all,all-(full-n)))
    p.units.forEach((u,i)=>{const on=i<want;if(on!==u.on)this.show(u,on)})
  }
+ /** The open bin in stock control shows what the reserve holds; the front place empties last. */
+ lane(c,n){if(!c)return;this.lanes??=new Map();this.lanes.set(c.key,c);c.spots.forEach((s,i)=>this.shelf[i<n?'put':'take'](`lane:${c.key}:${i}`))}
  show(u,on){u.on=on;this.shelf[on?'put':'take'](u.id)}
- restore(){for(const p of this.by.values())for(const u of p.units)if(!u.on)this.show(u,true)}
+ restore(){for(const c of this.lanes?.values()||[])this.lane(c,99);for(const p of this.by.values())for(const u of p.units)if(!u.on)this.show(u,true)}
  /** A copy to hold: feet on 0, front towards +z, real size. `size` is [width,height,depth]. */
  copy(k){
    const p=this.by.get(k),u=p?.units[0];if(!u)return this.pack(p?.a||{key:k,name:k,size:[150,200,80]})

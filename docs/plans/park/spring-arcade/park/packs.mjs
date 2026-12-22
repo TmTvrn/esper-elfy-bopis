@@ -85,6 +85,7 @@ const oct=(cx,cy,rx,ry,n=8)=>Array.from({length:n},(_,i)=>{const a=(i+.5)/n*Math
 // its middle x, foot y, half width r, height h and the depth of its front face z.
 export const FIGS=8
 function figure(m,v,x,y,r,h,z){
+ if(isNaN(v))return pal(m,v,x,y,r,h,z)
  const c=fix(['#ffb23f','#35c9b4','#ff6f9f','#8fd63f','#9d7bff','#ffd23a','#4fa8ff','#ff7a4d'][v]), c2=fix(['#e0662a','#157f86','#a82a6a','#3f8a2a','#4b37a8','#c77a10','#2450a8','#a82f2a'][v])
  const part=(pts,d=.1,p=c)=>m.slab(pts.map(([u,w])=>[x+u*r,y+w*h]),z-d,z,p,c2,null)
  const eye=(u,w,s)=>m.eye(x+u*r,y+w*h,z+.008,s*r)
@@ -98,6 +99,20 @@ function figure(m,v,x,y,r,h,z){
  else if(v===6){const P=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,q=i%2?.45:1;return [q*Math.sin(a),.5+q*.5*Math.cos(a)]})
    for(let i=0;i<10;i++)part([[0,.5],P[(i+1)%10],P[i]],.08,i%2?c:c2);disc(0,.5,.36,.18,6,c,.04);eye(-.15,.5,.1);eye(.15,.5,.1)}
  else{part([[-.6,.36],[.6,.36],[.76,.62],[.4,.92],[-.4,.92],[-.76,.62]]);for(const [a,b] of [[-.66,-.34],[-.12,.12],[.34,.66]])part([[a,0],[a+.16,0],[b,.4],[b-.16,.4]],.07,c2);eye(-.13,.66,.14);eye(.13,.66,.14)}
+}
+// The Pond Pals each wear the figure printed on their own pack.
+export const PALS={'pond-dewdrop_minnow':'minnow','pond-drip_harpist':'harp','pond-drowned_bather_3d':'bather','bather-coral':'coral','minnow-gold':'gold'}
+function pal(m,who,x,y,r,h,z){
+ const [c,c2]={minnow:['#9bf6e4','#3fb8a8'],harp:['#b9c8ff','#6c7fd0'],bather:['#c6f26b','#86b84a'],coral:['#bf6bf2','#ff7a6a'],gold:['#f6bf9a','#c98d3a']}[who].map(fix)
+ const part=(pts,p=c,d=.1,up=0)=>m.slab(pts.map(([u,w])=>[x+u*r,y+w*h]),z-d+up,z+up,p,c2,null)
+ const disc=(u,w,a,b,p=c,d=.1,up=0,n=9)=>part(oct(u,w,a,b,n),p,d,up)
+ const eye=(u,w,s)=>m.eye(x+u*r,y+w*h,z+.02,s*r)
+ const bar=(a,b,p=c,t=.07)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,n=[-dy/l*t,dx/l*t];part([[a[0]+n[0],a[1]+n[1]],[a[0]-n[0],a[1]-n[1]],[b[0]-n[0],b[1]-n[1]],[b[0]+n[0],b[1]+n[1]]],p,.05)}
+ if(who==='minnow'){disc(0,.42,.56,.38);for(const s of [-1,1])disc(s*.5,.07,.28,.08,c2,.12,.01);bar([.12,.76],[.46,.94],c2,.05);disc(.55,.96,.17,.07,c,.05);eye(0,.48,.29)}
+ else if(who==='harp'){bar([-.72,.05],[-.42,.98],c,.1);bar([-.42,.98],[.5,.86],c,.1);bar([.5,.86],[.72,.05],c,.1);for(const u of [-.22,.04,.3])bar([u,.34],[u,.9],c2,.035);disc(0,.2,.46,.2,c,.14,.01);eye(-.16,.22,.11);eye(.16,.22,.11)}
+ else if(who==='bather'){disc(0,.14,.96,.14,c2,.16);part([[-.46,.16],[.46,.16],[.46,.66],[.2,.86],[-.34,.82],[-.46,.62]],c,.1,.01);for(const s of [-1,1])part([[s*.46,.4],[s*.98,.66],[s*.84,.3]],c2,.06);eye(-.18,.6,.15);eye(.18,.6,.15)}
+ else if(who==='coral'){disc(0,.32,.66,.3);for(const [a,b] of [[[-.3,.56],[-.62,.86]],[[0,.58],[0,.98]],[[.3,.56],[.62,.86]]]){bar(a,b,c2,.08);disc(b[0],b[1],.15,.065,c2,.06)}bar([-.46,.72],[-.8,.7],c2,.05);bar([.46,.72],[.8,.7],c2,.05);eye(-.2,.36,.15);eye(.2,.36,.15)}
+ else{disc(0,.4,.74,.3);for(const s of [-1,1]){bar([s*.28,.64],[s*.55,.94],c2,.05);disc(s*.57,.96,.13,.055,c,.05);disc(s*.34,.08,.22,.08,c2,.12,.01)}eye(-.2,.46,.16);eye(.2,.46,.16);part([[-.22,.3],[.22,.3],[0,.18]],c2,.04,.02)}
 }
 const BUILD={
  carton:m=>m.chamfer(-.5,.5,0,1,-.5,.5,.035,.028,.08),
@@ -174,4 +189,4 @@ BUILD.brick=m=>m.box(-.5,.5,0,1,-.5,.5,PRINT,tint(.82),tint(1.04),null,null)
 export const ROUND=new Set(['tube','jar','bottle','can','drum','hex','capsule','bucket'])
 export const STACKS=new Set(['carton','tin','can','gamebox'])
 export const HANGS=new Set(['blister','card','headerbag','clam'])
-export function packGeometry(name){const m=maker(),[base,v]=name.split('~');BUILD[base](m,+v||0);return m.done()}
+export function packGeometry(name){const m=maker(),[base,v]=name.split('~');BUILD[base](m,v===undefined?0:isNaN(+v)?v:+v);return m.done()}

@@ -52,7 +52,7 @@ const ease=t=>t<0?0:t>1?1:t*t*(3-2*t)
 const box=(w,h,d,m,x=0,y=0,z=0)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),m);q.position.set(x,y,z);return q}
 export class Stage{
  constructor(scene,cam,world,still,goods,cars){
-   this.goods=goods;this.models=cars;this.shown=new Map();this.scene=scene;this.cam=cam;this.world=world;this.still=still
+   this.goods=goods;this.models=cars;this.kept=new Map();this.shown=new Map();this.scene=scene;this.cam=cam;this.world=world;this.still=still
    const r=this.root=new T.Group();r.name='shift';scene.add(r)
    this.hadParent=cam.parent;if(!cam.parent)scene.add(cam)
    // Way: dark ribbon with bright arrows, so it reads on any floor and without colour.
@@ -257,7 +257,7 @@ export class Stage{
  }
  /** The product to take now, on its own shelf, at its own place. Stock on every other shelf follows the ledger. */
  product(s,g,a,eye,t,move){
-   for(const [k,r] of s.ledger.rows){const n=r.front;if(this.shown.get(k)!==n){this.shown.set(k,n);this.goods.stock(k,n,r.shown)}}
+   for(const [k,r] of s.ledger.rows){const n=r.front;if(this.shown.get(k)!==n){this.shown.set(k,n);this.goods.stock(k,n,r.shown)}if(this.kept.get(k)!==r.reserve){this.kept.set(k,r.reserve);this.goods.lane(s.by.get(k)?.lane?.cell,r.reserve)}}
    const key=a&&g.line&&(a.label||a.race||s.ledger.shelf(g.line.line.key)>0)?g.line.line.key:'',id=key&&key+(a.label||'')
    if(id!==this.unitId){
      this.unitId=id;this.unitKey=key;for(const m of [...this.unit.children])drop(m)
@@ -271,10 +271,12 @@ export class Stage{
    if(key){
      const u=!a.label&&!a.race&&this.goods.next(key),y0=this.world.levels[a.l],z=this.unit.size;this.rim.visible=false
      if(u)this.unit.position.copy(V(u.x,u.y,u.z));else this.unit.position.copy(V(a.x+a.nx*.07,a.race?y0+1.03:y0+a.y-z.y/2,a.z+a.nz*.07+(a.race?.1:0)))
+     // Stock control: the first pack of the open bin, at the size it is drawn there.
+     const c=a.cell,k=c?c.h/z.y:1;this.unit.scale.setScalar(k);if(c)this.unit.position.copy(V(c.spots[0][0],y0+c.y,c.spots[0][1]))
      this.unit.rotation.y=a.loose?-eye.yaw:u?.turn??Math.atan2(a.nx,-a.nz);this.edge.opacity=.86+.14*Math.sin(t*3.2)*move
-     this.glow.position.copy(this.unit.position);this.glow.position.y+=z.y/2;this.glow.quaternion.copy(this.cam.quaternion);this.glow.scale.setScalar(Math.max(z.x,z.y)*2.1+.2);this.glow.material.opacity=.42+.1*Math.sin(t*3.2)*move
+     this.glow.position.copy(this.unit.position);this.glow.position.y+=z.y*k/2;this.glow.quaternion.copy(this.cam.quaternion);this.glow.scale.setScalar(Math.max(z.x,z.y)*2.1+.2);this.glow.material.opacity=.42+.1*Math.sin(t*3.2)*move
      this.near=this.cam.position.distanceTo(this.glow.position);this.mid=this.glow.position.clone();this.glow.material.depthTest=this.near>3 // up close the light shows even past a rail
-     this.pin.position.copy(this.unit.position);this.pin.position.y+=z.y+.34+.04*Math.sin(t*3)*move
+     this.pin.position.copy(this.unit.position);this.pin.position.y+=z.y*k+(c?.15:.34)+(c?.015:.04)*Math.sin(t*3)*move
    }
    if(this.pulse){const f=(t-this.pulse.t)/(move?.45:.7),b=this.beam;b.visible=f<1;if(f<1){b.position.copy(this.pulse.at);b.quaternion.copy(this.cam.quaternion);b.scale.setScalar(move?.08+.3*ease(f):.24);b.material.opacity=1-f}else this.pulse=null}
  }

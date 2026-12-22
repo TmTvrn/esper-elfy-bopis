@@ -253,6 +253,7 @@ function headland(){
 }
 // ---------- the floor of the ferry landing ----------
 function landing(){
+ place('safety_yard','out',37.4,.05,-28.2,-PI/2)   // fire point, in the same housing as the others outdoors
  hero('Ferry landing floor','Site',b=>{
   const X0=18.2,X1=38,Z0=-40,Z1=-26.9,Y=.05,off=(x,z)=>{const t=Math.min(1,Math.max(0,((x-10)*11-(z+34)*6)/157));return Math.hypot(x-10-11*t,z+34+6*t)}
   const flat=(p,q,r,s,c)=>{b.tri(p,q,r,{c});b.tri(p,r,s,{c})}

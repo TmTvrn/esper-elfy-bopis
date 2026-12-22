@@ -2,6 +2,7 @@
 // Local coordinates below use metres east, up and north. The display is static.
 import * as T from 'three'
 import {ctx} from './model.mjs'
+import {SPECIES} from './park/people.mjs'
 
 export function skyCoach(){
  const {D,group}=ctx,front=group('Facade'),P=[],C=[],colors=new Map()
@@ -27,6 +28,60 @@ export function skyCoach(){
  function gem(x,y,z,r,lo,hi){
    const b=[x,y+r,z],e=[x+r,y,z],s=[x,y-r,z],w=[x-r,y,z],o=[x,y,-.28*r+z]
    tri(b,e,o,hi,hi,lo);tri(e,s,o,lo,lo,hi);tri(s,w,o,lo,hi,lo);tri(w,b,o,hi,lit,hi)
+ }
+ // Busts of our own travellers for the windows: one flat face each, known by crest, hood or cap.
+ // They face south, towards smaller z; `r` is the half width of the head.
+ function poly(pts,z,c){
+   const P=pts.map(([x,y])=>[x,y,z]);let a=0
+   for(let i=0;i<pts.length;i++){const [x,y]=pts[i],[X,Y]=pts[(i+1)%pts.length];a+=x*Y-X*y}
+   if(a<0)P.reverse()
+   for(let i=1;i<P.length-1;i++)tri(P[0],P[i],P[i+1],c)
+ }
+ const oval=(x,y,rx,ry,z,c,n=10,turn=0)=>poly(Array.from({length:n},(_,i)=>{const a=turn+i*Math.PI*2/n;return [x+rx*Math.cos(a),y+ry*Math.sin(a)]}),z,c)
+ function look(x,y,e,z,iris,bar){
+   oval(x,y,e*1.3,e*1.36,z-.02,ink,8);oval(x,y,e,e*1.06,z-.026,iris,8)
+   oval(x,y,bar?e*.86:e*.52,bar?e*.34:e*.68,z-.032,ink,6);oval(x+e*.24,y+e*.34,e*.22,e*.22,z-.038,'#fffdf4',5)
+ }
+ function bust(kind,cx,cy,z,r){
+   const d=SPECIES.find(s=>s.key===kind),q=(x,y)=>[cx+x*r,cy+y*r]
+   const grin=(y,w=.3)=>band(cx,cy+y*r,z-.045,w*r,w*r*.8,w*r*.34,ink,ink,6,Math.PI,2*Math.PI)
+   const head=(w=1,h=.94)=>{oval(cx,cy,r*w,r*h,z,d.skin);oval(cx,cy-r*h*.46,r*w*.68,r*h*.42,z-.006,d.belly)}
+   const pair=(y=.14,x=.42,e=.23)=>{for(const s of [-1,1])look(cx+s*x*r,cy+y*r,e*r,z,d.iris,d.bar)}
+   if(kind==='finn'){
+     const fan=[[-.62,.72],[-.42,1.5],[0,1.86],[.42,1.5],[.62,.72]]
+     for(let i=0;i<4;i++)poly([q(0,.5),q(...fan[i]),q(...fan[i+1])],z+.012,i%2?'#a9ddf7':'#d8f5ff')
+     for(const p of fan)poly([q(-.05,.5),q(...p),q(.05,.5)],z+.006,d.crest)
+     for(const s of [-1,1])for(const [a,b] of [[.3,-.1],[-.1,-.5]])poly([q(s*.8,a-.16),q(s*1.55,a),q(s*.8,b-.02)],z+.008,a>0?'#ff9ec4':'#e4679a')
+     head();pair();grin(-.42)
+   }else if(kind==='frill'){
+     for(const s of [-1,1]){const tips=[[1.0,1.0],[1.9,.95],[1.55,.45],[2.15,.1],[1.5,-.15],[1.7,-.62],[.9,-.4]]
+       for(let i=0;i<tips.length-1;i++)poly([q(s*.7,0),q(s*tips[i][0],tips[i][1]),q(s*tips[i+1][0],tips[i+1][1])],z+.01,i%2?d.crest:d.skin)}
+     head(1.08,.9);pair(.06,.48,.22);look(cx,cy+r*.55,r*.13,z,d.iris);grin(-.42)
+   }else if(kind==='plume'){
+     poly([q(-.3,-1.6),q(.3,-1.6),q(.24,-.5),q(-.24,-.5)],z+.008,d.skin)
+     poly([q(-.06,.7),q(.06,.7),q(.3,1.6),q(.18,1.64)],z+.004,d.crest);poly([q(.18,1.64),q(.3,1.6),q(1.0,1.5),q(.96,1.38)],z+.004,d.crest)
+     oval(...q(1.0,1.3),r*.17,r*.2,z,d.scarf,6)
+     head(.74,.82);pair(.12,.34,.22);oval(...q(0,-.42),r*.3,r*.22,z-.012,d.skin,8);grin(-.46,.2)
+   }else if(kind==='pod'){
+     poly([q(-.05,.8),q(.05,.8),q(.05,1.5),q(-.05,1.5)],z+.004,d.crest)
+     for(const s of [-1,1])poly([q(0,1.4),q(s*.5,1.75),q(s*1.1,1.6),q(s*.55,1.42)],z+.002,s<0?d.crest:'#4fb46a')
+     oval(...q(0,1.6),r*.14,r*.22,z-.004,'#ff86b0',6)
+     head(1.2,.96);pair(.14,.44,.3);grin(-.38,.24)
+   }else if(kind==='trine'){
+     head(.96,.94);for(const s of [-1,0,1])look(cx+s*r*.54,cy+(s?.0:.14)*r,r*(s?.17:.2),z-.004,d.iris);grin(-.46,.24)
+     poly([q(-1.75,.5),q(-.9,.78),q(.9,.78),q(1.75,.5),q(0,.34)],z-.05,'#f2bb4c')
+     poly([q(-.95,.72),q(.95,.72),q(.5,1.2),q(0,1.36),q(-.5,1.2)],z-.052,d.crest);oval(...q(0,1.42),r*.13,r*.14,z-.056,'#f2bb4c',6)
+   }else if(kind==='shell'){
+     for(const [y,w,c] of [[-.7,1.7,'#e58f6c'],[-1.12,1.95,'#b25570'],[-1.54,1.6,'#8d3a58']])poly([q(-w,y),q(-w*.6,y+.62),q(w*.6,y+.62),q(w,y),q(0,y-.3)],z+.02-y*.004,c)
+     for(const s of [-1,1]){
+       poly([q(s*.3,.62),q(s*.62,.6),q(s*.82,1.28),q(s*.58,1.34)],z+.006,'#fff1cc');poly([q(s*.58,1.34),q(s*.82,1.28),q(s*1.2,1.36),q(s*1.14,1.52)],z+.006,'#fff1cc')
+       oval(...q(s*1.22,1.34),r*.14,r*.14,z+.002,'#b4ffe2',7)}
+     head();pair(.16,.46,.22);oval(...q(0,-.44),r*.56,r*.34,z-.014,d.belly);grin(-.46,.26)
+   }else{ // peak: a dark face in a pointed hood
+     poly([q(-1.3,-.6),q(-1.32,.4),q(-.7,1.2),q(.2,1.36),q(1.05,2.05),q(.9,1.0),q(1.32,.3),q(1.25,-.6),q(0,-1.2)],z+.012,'#f2f2f2')
+     oval(cx,cy,r*1.08,r*1.04,z+.006,d.crest);oval(cx,cy-r*.04,r*.9,r*.88,z,d.skin);oval(...q(1.05,2.05),r*.16,r*.16,z,d.crest,7)
+     pair(.08,.38,.22);band(cx,cy-r*.42,z-.045,r*.22,r*.18,r*.08,'#ffd9b0','#ffd9b0',6,Math.PI,2*Math.PI)
+   }
  }
  // Inset shapes share an enamel rim and a shadow step. A painted gradient
  // in the title is the only new texture on this elevation.
@@ -101,12 +156,9 @@ export function skyCoach(){
        if((j+row)%2===0){
          const hx=x+((j*3+row)%3-1)*1.2
          // Guests at the window, in the same shapes and colours as the crowd inside.
-         const n=((j*5+row*3+(side>0?2:0))%4+4)%4,skin=['#5fe0c4','#ffb45c','#b79bff','#ff8fb0'][n],coat=['#e8485f','#2a7f9a','#f0b53a','#5a3a9a'][n]
-         quad([hx-.36,y-.1,-.6],[hx+.36,y-.1,-.6],[hx+.2,y+.46,-.6],[hx-.2,y+.46,-.6],coat,coat,skin)
-         band(hx,y+.62,-.61,.26,.24,.24,skin,'#fff4d6',10)
-         if(n%2)for(const s of [-1,1]){panel(hx+s*.13,y+.93,-.6,.03,.2,skin,skin);band(hx+s*.13,y+1.05,-.61,.06,.06,.06,sun,lit,6)}
-         else tri([hx-.1,y+.83,-.6],[hx+.1,y+.83,-.6],[hx+.24,y+1.08,-.6],coat,coat,sun)
-         for(const s of n===2?[0]:[-1,1]){const r=n===2?.12:.075;band(hx+s*.1,y+.65,-.63,r,r,r,'#fffbe8','#fffbe8',8);band(hx+s*.1,y+.64,-.65,r*.5,r*.5,r*.5,ink,ink,6)}
+         const n=((j*5+row*3+(side>0?2:0))%7+7)%7,coat=['#e8485f','#2a7f9a','#f0b53a','#5a3a9a'][n%4]
+         quad([hx-.36,y-.1,-.6],[hx+.36,y-.1,-.6],[hx+.2,y+.46,-.6],[hx-.2,y+.46,-.6],coat,coat,SPECIES[n].skin)
+         bust(SPECIES[n].key,hx,y+.62,-.61,.25)
        }
        panel(x,y+1.6,-.59,4.22,.28,gilt,sun)
        // Sculpted glowing honey teardrop pendant lantern suspended from each bay arch center!
@@ -315,18 +367,10 @@ export function skyCoach(){
        // Passengers, three distinct silhouettes per car with joyful waving hands.
        const m=Math.round(u/1.64)+1
        const dye=['#70ffe4','#f494de','#ffc66d','#92aaff','#e7f862'][(index*2+m)%5]
-       const r=[.27,.235,.225][m],cy=Y+1.39+(m===1?-.07:0)
+       const cy=Y+1.39
        tri([X-.34,Y+.77,Z],[X+.31,Y+.77,Z],[X,cy+.1,Z],top,coat,lit)
-       for(const s of [-1,1]){
-         const v=m===0?.03:m===1?.2:.13
-         tri([X,cy,Z],[X+s*.19,cy+.08,Z],[X+s*(m===2?.39:.3),cy+.27+v,Z],coat,dye,dye)
-       }
-       band(X,cy,Z-.015,r,r+.04,r+.06,dye,lit,10)
-       for(const s of [-1,1]){
-         band(X+s*.103,cy,Z-.03,.061,.097,.1,ink,ink,7)
-         band(X+s*.103-.014,cy+.034,Z-.04,.023,.029,.03,lit,lit,5)
-       }
-       band(X,cy-.08,Z-.035,.075,.062,.026,berry,ink,6,Math.PI,2*Math.PI)
+       // two travellers to a car, at the outer windows; the middle arch is the door
+       if(m!==1)bust(['frill','finn','trine','shell','pod','peak','plume'][(index*2+m/2)%7],X,cy-.02,Z-.015,.22)
        if(m===0||m===2){
          const dir=m===0?1:-1
          tri([X+dir*.18,cy-.27,Z],[X+dir*.26,cy-.31,Z],[X+dir*.43,cy+.16,Z],top,top,lit)

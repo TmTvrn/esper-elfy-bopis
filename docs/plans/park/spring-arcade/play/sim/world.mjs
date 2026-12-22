@@ -2,6 +2,7 @@
 // Reads layout.json, stock.json, products.json and spots.json as plain data. No coordinate is written here;
 // what the plan does not carry yet is derived (DATA.md lists each fallback).
 import {Grid} from './grid.mjs'
+import {laneCells} from './lanes.mjs'
 import {LevelNav,Routes} from './nav.mjs'
 import {mend} from './mend.mjs'
 export const RAMP={rise:.6,run:9.2,flat:.925,r0:11.1,r1:13.9,mid:12.5,arc:11.2,start:-70*Math.PI/180,span:6}
@@ -148,15 +149,13 @@ export function buildWorld({layout:D,stock,products,spots,burn,sizes={}}){
    if(!a){notes.push(`${p.name} (${p.fixture}) cannot be reached`);continue}
    addresses.push({...p,...a})
  }
- // ---- Reserve lanes: OPS<bank>.<tier>@<mm along the bank>x<units>
- const banks=items.filter(q=>q.k==='bulk')
- const lane=slot=>{
-   const m=slot.match(/^OPS(\d+)\.(\d)@([\d.]+)x/),q=m&&banks.find(b=>b.tag===m[1]);if(!q)return null
-   const [x,z,w,d]=q.b,rot=d>w,u=Math.min(+m[3]/1000+.1,Math.max(w,d)-.2)
-   const a=front(q.l,rot?x+w/2:x+u,rot?z+u:z+d/2,w,d,rot,q.face)
-   return a&&{...a,l:q.l,y:[.45,1.3,2.1][m[2]-1],label:`${m[1]}.${m[2]}`,w:.5,h:.5}
+ // ---- Reserve lanes: OPS<bank>.<tier>@<mm along the bank>x<units>, one open bin each on the bank's aisle side
+ const cells=laneCells(items,products)
+ const lane=p=>{
+   const c=cells.get(p.key),at=c&&nav[c.l]?.easy(c.x+c.nx*.62,c.z,.7,(X,Z)=>(X-c.x)*c.nx>.3)
+   return at?{l:c.l,x:c.x,z:c.z,nx:c.nx,nz:c.nz,stand:at,y:c.y+c.h/2,label:c.label,w:.5,h:.34,cell:c}:null
  }
- for(const a of addresses){a.lane=null;for(const s of a.slots)if((a.lane=lane(s)))break;if(!a.lane)notes.push(`${a.name} has no reserve lane`)}
+ for(const a of addresses){a.lane=lane(a);if(!a.lane)notes.push(`${a.name} has no reserve lane`)}
 
  // ---- Job spots. plan.py `jobs` wins; otherwise the fixtures already in the plan, then spots.json.
  const sites=[]
@@ -272,7 +271,7 @@ export function shelfPlaces(world,products,where){
      tried.push(q);if(tried.length>8)break
      const nx=Math.sin(q.ang),nz=-Math.cos(q.ang),stand=nav.easy(q.x+nx*.95,q.z+nz*.95,.8,(X,Z)=>(X-q.x)*nx+(Z-q.z)*nz>.3);if(!stand||!reach(l,stand))continue
      const packs=where(p.key,{level:l,x:q.x,z:q.z}).filter(t=>t.level===q.level&&t.run===q.run&&Math.cos(t.ang-q.ang)>.9&&Math.hypot(t.x-q.x,t.z-q.z)<1.3).slice(0,12)
-     const a=old||{...p,lane:null},[w,h]=p.size.map(v=>v/1000);if(!old){for(const s of p.slots||[]){const k=world.lane(s);if(k&&reach(k.l,k.stand)){a.lane=k;break}}world.addresses.push(a)}
+     const a=old||{...p,lane:null},[w,h]=p.size.map(v=>v/1000);if(!old){const k=world.lane(p);if(k&&reach(k.l,k.stand))a.lane=k;world.addresses.push(a)}
      Object.assign(a,{l,x:q.x,z:q.z,y:q.y-world.levels[l]+h/2,w,h,nx,nz,stand,packs,loose:false,face:null});tried.ok=true;break
    }
    if(!tried.ok)missed.push(p)

@@ -5,6 +5,7 @@ import {ctx,V} from '../model.mjs'
 import {builder,solid,lit,mix,PI,tau,sin,cos} from './kit.mjs'
 import {LANDS} from './lands.mjs'
 import {machine} from './moves-machines.mjs'
+import {cue} from './sound.mjs'
 
 const INK='#171522'
 const model=fn=>{const b=builder();fn(b);const geo=b.done(false),g=new T.Group();if(geo.solid)g.add(new T.Mesh(geo.solid,solid));if(geo.glow)g.add(new T.Mesh(geo.glow,lit));return g}
@@ -19,8 +20,10 @@ export const HOSTS=[
  ['collect','1',-2,61.8,0,'appraiser','Appraiser','Hmm. A fine one. Turn it to the light.'],
  ['paper','2',-8.8,9.2,0,'folder','Paper folder','Crease twice and it wants to fly.'],
  ['orchard','2',23.8,32.8,3,'gardener','Gardener','Every seed here gets a name before lunch.'],
+ // the one on the rail platform, seeing the trains off
+ ['yard','0',66.6,11,1,'porter','Platform porter','Mind the lit line. The next one is always worth the wait.'],
 ]
-const SKIN={fitter:'#c9f0d0',keeper:'#9fd8ff',steward:'#ffd9a8',usher:'#d8c4ff',appraiser:'#f4b8cf',folder:'#ffe59a',gardener:'#b8e89a'}
+const SKIN={fitter:'#c9f0d0',keeper:'#9fd8ff',steward:'#ffd9a8',usher:'#d8c4ff',appraiser:'#f4b8cf',folder:'#ffe59a',gardener:'#b8e89a',porter:'#a8e4d8'}
 
 function figure(kind,L){
  const skin=SKIN[kind],coat=L.wall[2],dark=mix(coat,INK,.35),trim=L.metal[0],apron=mix(L.wall[0],'#ffffff',.55)
@@ -37,6 +40,7 @@ function figure(kind,L){
    // a cap for the job
    if(kind==='fitter'){b.lathe([[.27,.34],[.22,.44],[0,.48]],0,0,0,{c:trim,n:12})}
    if(kind==='gardener'||kind==='keeper'){b.lathe([[.46,.32],[.24,.38],[.16,.5],[0,.52]],0,0,0,{c:apron,n:14})}
+   if(kind==='porter'){b.cyl(.2,.13,0,.44,0,{c:coat,n:12});b.cyl(.24,.025,0,.38,-.03,{c:trim,n:14})}
    if(kind==='usher'){b.cyl(.15,.14,0,.45,0,{c:coat,n:12});b.ring(.155,.015,0,.4,0,{c:trim,rx:PI/2,m:4,n:14})}
    if(kind==='appraiser'){b.ring(.095,.016,.11,.22,-.27,{c:trim,m:5,n:14});b.bar([[.2,.2,-.26],[.27,.0,-.2]],.008,{c:trim,n:4})}
  })
@@ -52,6 +56,7 @@ function figure(kind,L){
   usher:(b,x,y,z)=>{b.bar([[x,y,z],[x,y-.1,z]],.01,{c:trim,n:4});b.cyl(.08,.035,x,y-.11,z,{c:trim,n:8});b.cyl(.065,.15,x,y-.2,z,{c:'#ffdf8a',glow:true,n:8});b.cyl(.085,.035,x,y-.29,z,{c:trim,n:8})},
   appraiser:(b,x,y,z)=>{b.ball(.1,x,y+.1,z,{c:['#7a5cd6','#c9b2ff'],detail:0});b.ball(.03,x+.05,y+.16,z-.06,{c:'#ffffff',glow:true,detail:0})},
   folder:(b,x,y,z)=>{b.tri([x-.1,y,z-.05],[x+.1,y+.02,z-.1],[x,y+.16,z-.08],{c:'#fff4da'});b.tri([x+.1,y+.02,z-.1],[x-.1,y,z-.05],[x,y+.16,z-.08],{c:'#e9dcc0'})},
+  porter:(b,x,y,z)=>{b.bar([[x,y+.06,z],[x,y-.34,z-.02]],.016,{c:'#8d5a2b',n:5});b.ring(.11,.02,x,y-.44,z-.02,{c:trim,m:5,n:14});b.cyl(.095,.02,x,y-.44,z-.02,{c:'#6dff8c',glow:true,rx:PI/2,n:14})},
   gardener:(b,x,y,z)=>{b.cyl(.11,.18,x,y-.12,z,{c:['#2f8f74','#58b886'],n:10});b.ring(.08,.016,x,y,z,{c:trim,arc:PI,m:4,n:10});b.bar([[x,y-.14,z-.08],[x,y-.05,z-.27]],.022,{c:'#58b886',n:5});b.ball(.035,x,y-.04,z-.29,{c:trim,detail:0})},
  }[kind]
  return {body,head,left:arm(-1),right:arm(1,held)}
@@ -63,6 +68,7 @@ function stall(kind,L){
    for(const [x,c] of[[-.28,'#ff8f6b'],[.02,'#fff4da'],[.28,'#6fd6c4']]){b.tri([x-.09,.76,-.46],[x+.09,.76,-.5],[x,.9,-.54],{c});b.tri([x+.09,.76,-.5],[x-.09,.76,-.46],[x,.9,-.54],{c})}})
  if(kind==='gardener')return model(b=>{for(const [x,s,c] of[[-.55,1,'#ffd0ec'],[.6,.75,'#c9b2ff']]){b.lathe([[.1,0],[.16,.22],[.18,.24]],x,0,-.15,{c:L.metal[0],n:10});b.ball(.17*s,x,.34,-.15,{c:['#1c6660','#58b886'],detail:1});b.ball(.06*s,x,.34+.17*s,-.17,{c,detail:0})}})
  if(kind==='fitter')return model(b=>{b.cyl(.09,.62,.6,.31,-.1,{c:L.metal[1],n:10});b.ring(.17,.03,.6,.68,-.1,{c:'#ff6a5c',rx:PI/2,m:5,n:14});b.box(.3,.03,.03,.6,.68,-.1,{c:'#ff6a5c'});b.box(.03,.03,.3,.6,.68,-.1,{c:'#ff6a5c'})})
+ if(kind==='porter')return model(b=>{b.cyl(.035,1.25,.62,.62,0,{c:'#1a9196',n:8});b.bar([[.62,1.22,0],[.62,1.28,-.2]],.018,{c:'#f0bd55',n:5});b.lathe([[.1,0],[.08,.05],[.05,.13],[.001,.15]],.62,1.1,-.2,{c:'#f0bd55',n:12});b.ball(.025,.62,1.09,-.2,{c:'#8c3f30',detail:0})})
  return null
 }
 
@@ -74,10 +80,12 @@ const JOB={
  usher:(f,s)=>{f.right.rotation.x=1.25+.18*sin(s*1.4);f.left.rotation.x=.35;f.left.rotation.z=-.7*ease(sin(s*.6)*2)},
  appraiser:(f,s)=>{const k=ease(sin(s*.8)*1.6+.5);f.right.rotation.x=.6+1.15*k;f.right.rotation.z=-.35*k;f.head.rotation.x=.12*k},
  folder:(f,s)=>{f.right.rotation.x=1+.3*sin(s*4);f.left.rotation.x=1+.3*sin(s*4+2);f.right.rotation.z=-.3;f.left.rotation.z=.3;f.head.rotation.x=.18},
+ // every forty seconds a train leaves: the flag goes up and they see it off
+ porter:(f,s)=>{const go=s%40,k=ease(go*2)*ease((6-go)*2);f.right.rotation.x=.25+.2*k;f.right.rotation.z=.1+(2.3+.35*sin(s*7))*k;f.left.rotation.x=.3*(1-k);f.head.rotation.y=-.7*k},
  gardener:(f,s)=>{const k=ease(sin(s*.9)*2);f.right.rotation.x=.75+.35*k;f.right.rotation.z=.15;f.left.rotation.x=.2},
 }
 // they walk a few steps to the side and back; the ones at a table stay
-const STEPS={fitter:0,keeper:.7,steward:.5,usher:.6,appraiser:.35,folder:0,gardener:.8}
+const STEPS={fitter:0,keeper:.7,steward:.5,usher:.6,appraiser:.35,folder:0,gardener:.8,porter:0}
 
 export function hosts(){
  const water=new T.InstancedMesh(new T.IcosahedronGeometry(.022,0),new T.MeshBasicMaterial({color:'#9fe4ff'}),8)
@@ -91,6 +99,8 @@ export function hosts(){
    if(kind==='gardener'){drops=water.clone();drops.userData.moving=true;drops.frustumCulled=false;me.add(drops)}
    let hello=-9,now=0
    ;(ctx.touchables??=[]).push({name,verb:'Say hello',level,x,y,z,r:.9,h:1.6,mesh:G,act:()=>{hello=now;return {title:name,text:line}}})
+   // the bell beside them: ring it and they answer
+   if(kind==='porter')ctx.touchables.push({name:'Platform bell',verb:'Ring it',level,x:x-.0,y,z:z-.62,r:.35,h:1.5,mesh:G,act:()=>{hello=now;cue('bell');return {title:'Platform bell',text:'Ting! The porter looks round and waves.'}}})
    const M=new T.Matrix4(),walk=STEPS[kind]
    return (t,view)=>{
      now=t;const s=t+n*3.7,wave=t-hello<2.6&&t>=hello

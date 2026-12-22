@@ -88,6 +88,8 @@ export const SMELLS=[
  ['cinnamon at the oven','1',-17.4,1.75,11.2,'#e08a48'],
  ['wet stone at the sluice','0',-34,1.5,22,'#8fd0e4'],
  ['sawdust in the workshop','0',-3.1,1.25,64.5,'#e8bf74'],
+ // the Tidekeeper's water says it is cool, to whoever walks by
+ ['cool water','0',0,.75,14.6,'#8fe8ff'],['cool water','0',-13.2,.75,28,'#8fe8ff'],['cool water','0',13,.75,28,'#8fe8ff'],
 ]
 function curls(){
  const pts=[];for(let i=0;i<=16;i++){const u=i/16,a=u*tau*1.25;pts.push(new T.Vector3(.09*cos(a)*(.4+u),u*.42,.09*sin(a)*(.4+u)))}
@@ -100,7 +102,21 @@ function curls(){
  }
 }
 
+// The sleeping machine in the Diggings breathes: every eight seconds a soft puff of dust leaves its mouth.
+export const MOUTH=['0',4.92,2.47,66.45]
+function breath(){
+ const [level,x,h,z]=MOUTH,y=ctx.D.levels[level]+.05,mesh=new T.InstancedMesh(new T.IcosahedronGeometry(.16,1),new T.MeshBasicMaterial({color:'#e9d3b8',transparent:true,opacity:.34,depthWrite:false}),9)
+ mesh.name='sleeper breath';mesh.userData.moving=true;mesh.frustumCulled=false;ctx.group('moves'+level).add(mesh)
+ const M=new T.Matrix4(),q=new T.Quaternion(),p=new T.Vector3(),s=new T.Vector3()
+ const pose=t=>{const u=((t+1.6)%8)/3.2
+   for(let i=0;i<9;i++){const v=clamp(u*1.25-i*.035),k=v>0&&v<1?sin(PI*v)*(.55+.9*v)*(.6+.5*hash(i)):0
+     p.copy(V(x+(hash(i+3)-.5)*.9*v-.25*v,y+h-.35*v+(hash(i+7)-.5)*.5*v,z-1.25*v));mesh.setMatrixAt(i,M.compose(p,q,s.setScalar(Math.max(.001,k))))}
+   mesh.instanceMatrix.needsUpdate=true}
+ pose(0);every((t,dt,view)=>{const c=view?.cam?.position;if(c&&(c.y>y+9||Math.hypot(c.x-x,-c.z-z)>30))return;pose(t)})
+}
+
 export function dusk(){
+ try{breath()}catch(e){report.error=e.message;console.warn('breath',e)}
  try{afterDark()}catch(e){report.error=e.message;console.warn('dusk',e)}
  try{curls()}catch(e){report.error=e.message;console.warn('smells',e)}
 }

@@ -37,7 +37,8 @@ function depthPicture(){
  const raw=new Float32Array(W*H),tmp=new Float32Array(W*H),levels=[]
  for(let l=0,w=W,h=H;l<6;l++){levels.push({w,h,d:new Float32Array(w*h)});w=(w+1)>>1;h=(h+1)>>1}
  let painted=0
- function clear(){raw.fill(0);painted=0}
+ // the coarse levels too: until the first fold nothing counts as covered, or last frame's picture would be consulted
+ function clear(){raw.fill(0);for(const l of levels)l.d.fill(0);painted=0}
  // screen-space triangle: x,y in texels, q=1/w
  function tri(ax,ay,aq,bx,by,bq,cx,cy,cq){
    let t
@@ -357,10 +358,12 @@ function build(scene,moving,split){
      }
    }
  }
- const walk=o=>{
-   if(o.userData.moving)return
-   for(const c of o.children)walk(c)
-   if(!o.isMesh||!still(o)||moving.has(o))return
+ const loose=[]   // things that move: tested every frame where they are then
+ const walk=(o,moves)=>{
+   moves=moves||!!o.userData.moving
+   for(const c of o.children)walk(c,moves)
+   if(!o.isMesh||!still(o))return
+   if(moves||moving.has(o)){loose.push(o);return}
    const g=o.geometry,count=o.isInstancedMesh?o.count:1,m=o.material
    if(!count)return
    if(!g.boundingBox)g.computeBoundingBox()
@@ -423,7 +426,7 @@ function build(scene,moving,split){
  lap('pool')
  const under=ground(scene)??(()=>false)
  lap('ground')
- return {recs,blocks:[...blocks.values()],big,occluders,joins,pools,under}
+ return {recs,blocks:[...blocks.values()],big,occluders,joins,pools,loose,under}
 }
 
 // ---------------------------------------------------------------- per frame
@@ -496,7 +499,7 @@ export function quick(scene,view={}){
      // rings a metre apart near by, wider further out: near to far without sorting
      rings[Math.min(RING-1,Math.sqrt(8*Math.sqrt(dx*dx+dy*dy+dz*dz))*2.4|0)].push(w)
    }
-   let folds=0
+   let folds=1
    for(const ring of rings)for(const w of ring){
      if(left<=0)break
      if(behind(w.box))continue
@@ -512,7 +515,7 @@ export function quick(scene,view={}){
        paint(v,k);left--;stats.tried++
      }
      // fold what is painted so far into the coarse levels now and then, so far walls behind near ones are skipped
-     if(!folds&&left<BUDGET*.6){depth.seal();folds=1}
+     if(left<BUDGET*(1-folds*.2)&&folds<5){depth.seal();folds++}
    }
    depth.seal()
    }
@@ -558,7 +561,7 @@ export function quick(scene,view={}){
      if(rec.dead)continue
      const o=rec.o,a=o.matrixWorld.elements,b=rec.home
      if(a[12]===b[12]&&a[13]===b[13]&&a[14]===b[14]&&a[0]===b[0]&&a[2]===b[2]&&o.geometry===rec.shape&&versions(o.geometry)===rec.edits)continue
-     rec.dead=true;(lost??=new Set()).add(o)
+     rec.dead=true;(lost??=new Set()).add(o);index.loose.push(o)
    }
    if(lost){index.occluders=index.occluders.filter(w=>!lost.has(w.o));last.fill(0)}
  }
@@ -605,7 +608,28 @@ export function quick(scene,view={}){
    r.version=r.matrix.version;r.n=-1
    return true
  }
+ // A moving thing's box as it stands now: its shape, or all its copies, carried by its place.
+ const reach=new WeakMap(),shaped=new WeakMap()
+ function astray(o){
+   const g=o.geometry,v=g.attributes.position.version
+   if(!g.boundingBox||v!==(shaped.get(g)??0)){g.computeBoundingBox();shaped.set(g,v)}
+   let local=g.boundingBox
+   if(o.isInstancedMesh){
+     let r=reach.get(o);if(!r)reach.set(o,r={box:new T.Box3(),v:-1,n:-1,g:null})
+     if(r.v!==o.instanceMatrix.version||r.n!==o.count||r.g!==g){r.v=o.instanceMatrix.version;r.n=o.count;r.g=g;r.box.makeEmpty()
+       for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);r.box.union(BOX.copy(g.boundingBox).applyMatrix4(M))}}
+     local=r.box
+   }
+   if(local.isEmpty())return false
+   const m=o.material,custom=Array.isArray(m)?m.some(q=>!ordinary(q)||q.isShaderMaterial):!ordinary(m)||m.isShaderMaterial
+   BOX.copy(local).applyMatrix4(o.matrixWorld).expandByScalar(custom?.6:.05)
+   const {min:a,max:b}=BOX,q=SPAN
+   q[0]=a.x;q[1]=a.y;q[2]=a.z;q[3]=b.x;q[4]=b.y;q[5]=b.z
+   return outside(q)||index.under(eye,a.x,a.y,a.z,b.x,b.y,b.z)||behind(q)
+ }
+ const SPAN=[0,0,0,0,0,0]
  function apply(){
+   for(const o of index.loose)if(o.visible&&isShown(o)&&astray(o)){o.visible=false;hidden.push(o)}
    for(const q of index.pools)fill(q)
    for(const j of index.joins){
      chosen.length=0
@@ -710,6 +734,7 @@ export function quick(scene,view={}){
    }finally{restore()}
  }
  draw.stats=stats
+ draw.look=()=>index   // for measuring
  // pixels across below which things are left out; 0 for the usual
  draw.small=px=>{HIDE=px||1.5;SHOW=px?px*1.15:1.9;last.fill(0)}
  draw.off=false

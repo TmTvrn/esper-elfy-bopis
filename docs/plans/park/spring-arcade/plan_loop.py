@@ -216,7 +216,7 @@ def signs_():
     # the brass line once round the ring, bulging with the walk in the south
     ring=[]
     for k in range(73):
-        a=pi/2-k*pi*2/72;x,z=16.2*cos(a),28+16.2*sin(a)
+        a=pi/2-k*pi*2/72;x,z=16.38*cos(a),28+16.38*sin(a)        # on the join between the court and the lands
         if z<16.2 and abs(x)<11:x,z=x*1.055,28+(z-28)*1.055
         ring.append([round(x,2),round(z,2)])
     routes.append(dict(level='1',path=ring))

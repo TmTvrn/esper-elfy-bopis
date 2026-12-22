@@ -56,7 +56,9 @@ test('an empty shelf offers reserve, and refilling fills it',()=>{
  const s=new Shift(W,{seed:3,minReserve:12,pickFrom:'shelf'}),b=new Bot(s);solo(s)
  const l=s.orders[0].lines[0],r=s.ledger.of(l.key);while(r.front+r.behind)s.ledger.sell(l.key)
  until(s,b,()=>s.choice?.options.some(o=>o.id==='reserve'))
- until(s,b,()=>s.stats.refills===1);assert.equal(r.front+r.behind,r.cap);s.ledger.check()
+ const kept=r.reserve
+ // Another shelf may be nearer and get filled first, so wait for the job that belongs to this product.
+ until(s,b,()=>s.tasks.some(t=>t.type==='refill'&&t.key===l.key&&t.state==='done'));assert.equal(r.front+r.behind,r.cap);assert.ok(r.reserve<kept,'reserve did not go down');assert.ok(s.ledger.check())
 })
 test('mistakes are caught: an empty tote is not the right tote',()=>{
  const s=new Shift(W,{seed:3}),b=new Bot(s);solo(s)

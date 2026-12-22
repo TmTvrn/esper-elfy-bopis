@@ -16,6 +16,7 @@ import {pumpWhistle,dockHorn,mountainWakes,flipClock,bayRings} from './crew-hour
 import {backsGround,backsLoop,ordersWall,supperTerrace} from './crew-backs.mjs'
 import {worksMarks,rootCorner} from './crew-street.mjs'
 import {crewFront,kitchenBay,bayTops} from './crew-front.mjs'
+import {pickFaces} from './crew-lanes.mjs'
 import {stockCases} from './crew-stock.mjs'
 import {porch,photoWall,baseDesk,receivingBacks,screens,washWall,nookBacks,murals,shows} from './crew-welcome.mjs'
 import {linen,wells,overDoors,halls,supper} from './crew-rest.mjs'
@@ -23,5 +24,6 @@ const MAKE={suppertables:supper,halls,linen,wells,overdoors:overDoors,porch,mura
 export function landCrew(){
  const P=ctx.P
  for(const q of P.parts||[])if(MAKE[q.kind])MAKE[q.kind]({...q,y:P.levels[q.level]+.05+(q.y||0)})
+ pickFaces()
  crewBoards(l=>P.levels[l]+.08)
 }

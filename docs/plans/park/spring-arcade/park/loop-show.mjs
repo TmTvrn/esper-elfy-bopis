@@ -173,9 +173,9 @@ function tables(b){
 // House lights: they go down from the back of the land towards the stage when a show starts, and come up again after it.
 // Everything within reach of the stage stays lit. If the crew has the land's lights off, nothing here touches them.
 function houseLights(){
- const {x,z}=HOUSE,stage=(a,c)=>Math.hypot(a-x,c-(z+1.6))<5.6||a>26&&a<35.4&&c>43,house=(a,c)=>!stage(a,c);let down=false
+ const {x,z}=HOUSE,stage=(a,c)=>Math.hypot(a-x,c-(z+2.8))<4.4||a>26&&a<35.4&&c>43,house=(a,c)=>!stage(a,c);let down=false
  every(()=>{const h=clock(x,z,17),on=h>=0&&h<15.5
-  if(on&&!down&&powerAt('1',x,z-7)>.97){down=true;setPower('midway1',.42,{from:[x,z-14],speed:9,only:house})}
+  if(on&&!down&&powerAt('1',x,z-7)>.97){down=true;setPower('midway1',.2,{from:[x,z-14],speed:9,only:house})}
   else if(!on&&down){down=false;if(powerAt('1',x,z-7)>.3)setPower('midway1',1,{from:[x,z],speed:7})}})
 }
 export function loopShow(){metal('midway');

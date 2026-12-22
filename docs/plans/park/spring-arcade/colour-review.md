@@ -29,7 +29,7 @@
 
 ## Reproduce and review
 
-Run the [plan sequence](README.md#measurement-basis), then the commands below from this directory with game dependencies installed and Playwright available to Node. Set `BROWSER_BIN` if using an installed Chromium. The study has no remote texture, font or server dependency.
+Run the [plan sequence](round-3.md#measurement-basis), then the commands below from this directory with game dependencies installed and Playwright available to Node. Set `BROWSER_BIN` if using an installed Chromium. The study has no remote texture, font or server dependency.
 
 ```sh
 python3 -B envelope.py

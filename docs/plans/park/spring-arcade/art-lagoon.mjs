@@ -14,7 +14,7 @@
 // Neighbours (clearances checked against layout.json and the other seats' boxes):
 //   villa (shell model) x -34..-31.9, z 43..43.7      0.15 m gap to the table's west end (a closed pocket, nobody walks it)
 //   S7/I island   x -32.75..-28.75, z 46.55..47.45    1.45 m aisle to the table's far long side
-//   S7/E run      x -27.2..-26.6, z 43.5..45.5        1.6 m aisle to the table's east end
+//   S7/E run      stands against the table's east end (plan_front.py)
 //   Slime Division bench x -27.5..-26.62, z 45.65..47.85 (clear)
 //   Sluice side: z 42..43.5 is 1.5 m of open floor, then the sluice itself, so the exit path never narrows below 1.5 m.
 // Original alien forms only: no Earth animals, no humans, no real marks. The Tidekeeper is the park's own central character,
@@ -172,13 +172,14 @@ export default function build(){
    [-34.86,.34,43.30,.52,.40,.40,'#5b2a86'],[-34.98,.90,43.42,.46,.42,.36,'#7b3aa8'],[-34.80,1.45,43.52,.40,.42,.34,'#4a2170'],
    [-34.88,2.00,43.62,.44,.40,.36,'#6d309c'],[-34.58,2.48,43.80,.48,.38,.38,'#8f43bd'],[-34.02,2.86,44.02,.50,.34,.38,'#5b2a86'],
    [-34.52,.16,43.02,.30,.22,.26,'#8f43bd'],
-   [-26.56,.36,43.00,.44,.42,.38,'#5b2a86'],[-26.48,.92,43.04,.42,.44,.36,'#7b3aa8'],[-26.66,1.48,43.06,.42,.44,.34,'#4a2170'],
-   [-26.52,2.04,43.04,.46,.42,.38,'#6d309c'],[-26.86,2.50,43.50,.50,.40,.40,'#8f43bd'],[-27.22,2.88,43.98,.54,.34,.40,'#5b2a86'],
-   [-26.84,.18,42.82,.30,.24,.26,'#8f43bd']
+   // The east foot stays slim: this is the way to the baths, and 1.2 m has to be free beside it.
+   [-26.32,.36,43.02,.30,.42,.36,'#5b2a86'],[-26.30,.92,43.05,.29,.44,.35,'#7b3aa8'],[-26.34,1.48,43.08,.30,.44,.33,'#4a2170'],
+   [-26.36,2.04,43.04,.34,.42,.38,'#6d309c'],[-26.86,2.50,43.50,.50,.40,.40,'#8f43bd'],[-27.22,2.88,43.98,.54,.34,.40,'#5b2a86'],
+   [-26.42,.18,42.88,.22,.24,.22,'#8f43bd']
  ])rock(x,y,z,rx,ry,rz,c,x*3+y*5)
  for(const [x,y,z,h,tx,pal] of [
    [-34.62,.34,43.02,.66,.20],[-34.44,.18,43.12,.44,.34],[-34.72,1.20,43.18,.50,.28],[-34.52,2.20,43.42,.52,.30],
-   [-26.76,.36,42.80,.70,-.22],[-26.98,.18,42.86,.42,-.30],[-26.72,1.22,42.82,.54,-.28],[-26.88,2.20,42.92,.52,-.30]
+   [-26.46,.36,42.84,.58,-.16],[-26.56,.18,42.88,.34,-.2],[-26.46,1.22,42.86,.48,-.2],[-26.6,2.20,42.92,.52,-.30]
  ])crystal(x,y,z,h,tx,-.22*h,pal)
  function spray(x,y,z,r,drop=false){
    for(let i=0;i<8;i++){

@@ -92,3 +92,7 @@ def lay():
     x,z=ahead(44.0,-30.5,EAST,.1,.3);thing('balloon_out',x,z,y=.62)
     # At the picnic spots, somebody bringing the food across.
     who(909,(-23.0,-49.8,NORTH,'carry','adult'),(-29.0,-48.8,WEST,'stand','child'))
+    # Travellers waiting: on the platform benches and one at the terrace.
+    who(910,(62.62,14.2,EAST,'sit','adult'),(62.62,14.9,EAST,'sit','child'),(62.62,28.7,EAST,'sit','adult'),(50.8,49.68,SOUTH,'sit','adult'))
+    # A fire point by the beach boards, in the usual housing (the ferry landing's is set in park/lake.mjs).
+    put('safety_yard','','0',45.2,-28.8,SOUTH,y=-.01)

@@ -241,7 +241,17 @@ export function workShift(view){
    if(shift.done){running=false;look.release();const r=shift.summary();hud.summary(r,keep(r))}
  }
  // After clocking in the view turns towards the line, unless the player is already looking around.
+ // It also squares up to the bin or shelf when you stop there, once per item, and lets go as soon as you look yourself.
+ let square=null
  function gentle(dt){
+   if(!bot&&!still&&!turnTo){
+     const g=shift.guide(),k=g.line&&g.at&&g.dist<1.3&&g.at.l===shift.me.l&&!shift.hand&&!shift.choice?g.line.line.key+g.at.l+g.at.label:null
+     if(square?.k!==k)square=k?{k}:null
+     if(square&&!square.off&&Math.hypot(shift.me.vx,shift.me.vz)<.2){
+       if(square.yaw!=null&&Math.abs(yaw-square.yaw)+Math.abs(pitch-square.pitch)>.002)square.off=true
+       else{const x=g.at.x-shift.me.x,z=g.at.z-shift.me.z,d=Math.atan2(x,z)-yaw,a=Math.atan2(Math.sin(d),Math.cos(d)),b=Math.max(-.9,Math.min(.9,Math.atan2(g.at.y-EYE,Math.hypot(x,z))))-pitch,f=1-Math.exp(-6*dt);yaw+=a*f;pitch+=b*f;square.yaw=yaw;square.pitch=pitch;if(Math.abs(a)+Math.abs(b)<.02)square.off=true}
+     }else if(square)square.yaw=null
+   }
    if(!turnTo||bot)return
    if(Math.abs(yaw-turnTo.yaw)>.002||still){turnTo=null;return}
    const p=shift.job&&shift.guide().path?.find(p=>Math.hypot(p[0]-shift.me.x,p[1]-shift.me.z)>2.5);if(!p)return

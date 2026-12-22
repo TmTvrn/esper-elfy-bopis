@@ -89,7 +89,7 @@ export const TINTS=['#c22a5c','#3a5fd0','#16767d',
                     '#fff2c8','#ffd650','#a9f3d2','#bcdcff']
 // Heights are in metres to the top of the crest; `k` turns adult proportions into a child's.
 export const SPECIES=[
- {key:'finn', name:'Finback',     skin:'#7f9ff0',belly:'#c4d6ff',crest:'#3f3fa0',scarf:'#b8456e',iris:'#ffd23f'},
+ {key:'finn', name:'Finback',     skin:'#7f9ff0',belly:'#c4d6ff',crest:'#3f3fa0',scarf:'#b8456e',iris:'#ff9a5c',bar:true},
  {key:'frill',name:'Fanfrill',    skin:'#d9a0d8',belly:'#f2d2ec',crest:'#8d3c8c',scarf:'#2f8a8f',iris:'#ffe36a'},
  {key:'plume',name:'Longneck',    skin:'#c49cf0',belly:'#e8d4ff',crest:'#6d3f9e',scarf:'#e2a23c',iris:'#8ff7ff'},
  {key:'pod',  name:'Sproutling',  skin:'#a5dc62',belly:'#e6f6b0',crest:'#2f8f5c',scarf:'#d9632f',iris:'#fff06a'},
@@ -177,11 +177,12 @@ function onHead(C,r,yaw,pitch){
  const N=V3(p.x/r[0]**2,p.y/r[1]**2,p.z/r[2]**2).normalize();return [p.add(C),N]
 }
 // A big bright eye: dark rim, coloured iris filling most of it, tall pupil, one glint. side: -1 left, 1 right, 0 middle.
-function eye(S,p,N,r,iris,brow,side,child){
+function eye(S,p,N,r,iris,brow,side,child,bar){
  const at=(o,dx,dy,out)=>{const u=V3(0,1,0).cross(N).normalize(),v=N.clone().cross(u);return o.clone().addScaledVector(u,dx).addScaledVector(v,dy).addScaledVector(N,out)}
  S.disc(at(p,0,0,.006),N,r*1.22,r*1.3,.006,.022,8,INK,PI/8)
  S.disc(at(p,0,0,.015),N,r,r*1.07,.014,0,8,iris,PI/8)
- S.disc(at(p,-side*r*.12,-r*.04,.032),N,r*.58,r*.72,.004,0,6,INK,PI/2)
+ if(bar)S.disc(at(p,0,-r*.03,.032),N,r*.86,r*.34,.004,0,6,INK,0) // a wide bar
+ else S.disc(at(p,-side*r*.12,-r*.04,.032),N,r*.58,r*.72,.004,0,6,INK,PI/2)
  const g=at(p,r*.22,r*.3,.041)
  S.tri(at(g,-r*.24,0,0),at(g,r*.06,-r*.24,0),at(g,r*.2,r*.2,0),GLINT)
  if(brow){ // raised, open brow: higher in the middle, dipping outwards
@@ -200,21 +201,22 @@ function smile(S,p,N,w,c=INK){
 const HEADS={
  finn(S,C,r,d,R){
    S.blob(C,r,8,3,i=>i<1?d.belly:d.skin)
-   // broad flat muzzle, nostril dots and a wide smile
-   S.blob(V3(C.x,C.y-r[1]*.42,C.z+r[2]*.62),[r[0]*.8,r[1]*.4,r[2]*.44],8,2,d.belly)
-   for(const s of [-1,1]){const [p,N]=onHead(C,r,s*.55,.17);eye(S,p,N,R.eye,d.iris,d.crest,s,R.child)
-     S.disc(V3(C.x+s*r[0]*.16,C.y-r[1]*.24,C.z+r[2]*1.04),V3(0,.3,1).normalize(),.011,.014,.006,.006,4,d.crest)}
-   smile(S,V3(C.x,C.y-r[1]*.52,C.z+r[2]*1.07),V3(0,-.2,1).normalize(),r[0]*.52)
-   // one swept fin down the middle of the head with two points
-   const P=(y,f,x=0)=>V3(C.x+x*r[0],C.y+y*r[1],C.z+f*r[2]),lo=[P(.8,.72),P(.98,.05),P(.72,-.62),P(.25,-.92)]
-   const up=[P(1.95,-.35),P(1.42,-.8),P(1.3,-1.78),P(.25,-.92)],w=.17
-   for(const s of [-1,1]){
-     const side=(v,k=1)=>v.clone().add(V3(s*w*r[0]*k,0,0))
-     const F=(a,b,c,col)=>s>0?S.tri(a,b,c,col):S.tri(a,c,b,col)
-     F(side(lo[0]),side(lo[1]),up[0],d.crest);F(side(lo[1]),up[1],up[0],'#6a5cc8')
-     F(side(lo[1]),side(lo[2]),up[1],d.crest);F(side(lo[2]),up[2],up[1],'#6a5cc8');F(side(lo[2]),side(lo[3]),up[2],d.crest)
+   for(const s of [-1,1]){const [p,N]=onHead(C,r,s*.55,.15);eye(S,p,N,R.eye,d.iris,d.crest,s,R.child,d.bar)}
+   const [m,Mn]=onHead(C,r,0,-.5);smile(S,m,Mn,r[0]*.42)
+   // one clear sail from the brow to the neck: pale panes between dark ribs
+   const P=(y,f)=>V3(C.x,C.y+y*r[1],C.z+f*r[2])
+   const root=[P(.8,.64),P(.99,.12),P(.88,-.47),P(.55,-.83),P(.05,-.99),P(-.56,-.81)]
+   const edge=[P(1.22,.9),P(1.9,.22),P(1.76,-.74),P(1.18,-1.46),P(.36,-1.64),P(-.62,-1.22)]
+   for(const s of [-1,1]){const a=root.map(v=>v.clone().add(V3(s*r[0]*.07,0,0))),b=edge.map(v=>v.clone().add(V3(s*r[0]*.015,0,0)))
+     const F=(x,y,z,c)=>s>0?S.tri(x,y,z,c):S.tri(x,z,y,c)
+     for(let i=0;i<5;i++){const c=i%2?'#a9ddf7':'#d8f5ff';F(a[i],a[i+1],b[i],c);F(a[i+1],b[i+1],b[i],c)}}
+   for(let i=0;i<6;i++)S.tube([root[i],edge[i]],[.012,.006],3,d.crest,false)
+   // a small gill fan on each cheek
+   for(const s of [-1,1]){const [c]=onHead(C,r,s*1.2,-.34)
+     const q=(x,y,f)=>V3(c.x+s*x*r[0],c.y+y*r[1],c.z+f*r[2]),top=q(-.02,.17,.02),low=q(-.02,-.17,.02)
+     for(const [i,tip] of [q(.46,.34,-.2),q(.66,-.04,-.3),q(.44,-.44,-.2)].entries()){
+       const col=i===1?'#e4679a':'#ff9ec4';S.tri(top,tip,low,col);S.tri(top,low,tip,col)}
    }
-   S.tri(P(.8,.72,-w),P(.8,.72,w),up[0],'#6a5cc8')
  },
  frill(S,C,r,d,R){
    S.blob(C,r,10,3,i=>i<1?d.belly:d.skin)
@@ -264,13 +266,15 @@ const HEADS={
  },
  shell(S,C,r,d,R){
    S.blob(C,r,8,2,i=>i<1?d.belly:d.skin)
-   S.tube([V3(C.x,C.y-r[1]*.3,C.z+r[2]*.6),V3(C.x,C.y-r[1]*.38,C.z+r[2]*1.14)],[[r[0]*.72,r[1]*.46],[r[0]*.48,r[1]*.26]],6,d.belly)
+   S.blob(V3(C.x,C.y-r[1]*.45,C.z+r[2]*.7),[r[0]*.62,r[1]*.34,r[2]*.38],8,2,d.belly) // a short soft muzzle
+   const k=R.child?.72:1
    for(const s of [-1,1]){const [p,N]=onHead(C,r,s*.56,.2);eye(S,p,N,R.eye,d.iris,d.crest,s,R.child)
      const q=(x,y,f)=>V3(C.x+s*x*r[0],C.y+y*r[1],C.z+f*r[2])
-     S.tube([q(.45,.72,.1),q(.82,1.3,0),q(1.18,1.42,-.15)],[.055,.04,0],5,CREAM)
-     S.tube([q(.85,-.05,-.15),q(1.45,-.3,-.45)],[[.02,.075],0],4,d.skin)
+     // short horns that curl out and down to a lit tip
+     S.tube([q(.4,.76,.12),q(.66,1.24,.1),q(1.0,1.36,.02),q(1.1,1.1,-.02)],[.062*k,.05*k,.036*k,.026*k],5,CREAM,false)
+     S.blob(q(1.1,1.06,-.02),[.046*k,.046*k,.046*k],5,1,'#b4ffe2')
    }
-   smile(S,V3(C.x,C.y-r[1]*.5,C.z+r[2]*1.17),V3(0,-.25,1).normalize(),r[0]*.34)
+   smile(S,V3(C.x,C.y-r[1]*.56,C.z+r[2]*1.09),V3(0,-.25,1).normalize(),r[0]*.3)
  },
  peak(S,C,r,d,R){
    // dark face set inside a deep hood with a long tip
@@ -292,15 +296,23 @@ const HEADS={
    S.blob(tip,[.05,.055,.05],6,1,d.crest)
  }
 }
-// Shellback's shell, fixed to the torso.
+// Shellback's three shell plates, each overlapping the one below.
 function carapace(S,R){
  const y=(R.hip+R.sh)*.5,s=R.child?.66:1,f=-R.top*.62
  S.within(new T.Matrix4().makeTranslation(0,y,f),()=>{
-   const n=8,ring=(z,a,b)=>Array.from({length:n},(_,j)=>{const t=(j+.5)*tau/n;return V3(a*sin(t)*s,b*cos(t)*s,z*s)})
-   const A=ring(.04,.34,.43),B=ring(-.07,.37,.47),C=ring(-.23,.26,.34),D=ring(-.32,.1,.13),tip=V3(0,0,-.34*s)
-   for(let j=0;j<n;j++){const k=(j+1)%n
-     S.quad(A[j],A[k],B[k],B[j],CREAM);S.quad(B[j],B[k],C[k],C[j],j%2?'#96405c':'#b25570')
-     S.quad(C[j],C[k],D[k],D[j],j%2?'#b25570':'#96405c');S.tri(D[j],D[k],tip,'#e0886a')}
+   // one triangle wound to face the way `out` points
+   const face=(a,b,c,col,out)=>{if(b.clone().sub(a).cross(c.clone().sub(a)).dot(out)>0)[b,c]=[c,b];S.tri(a,b,c,col)}
+   const back=V3(0,0,-1)
+   for(const [top,bot,w,d,col,light] of [[.45,.04,.29,.22,'#e58f6c','#f6ad84'],[.2,-.23,.35,.31,'#b25570','#cc6c88'],[-.05,-.48,.27,.27,'#8d3a58','#a64d6b']]){
+     const p=(x,y,z)=>V3(x*s,y*s,z*s),mid=(top+bot)/2
+     const T_=[p(-w*.6,top,0),p(0,top+.04,-d*.4),p(w*.6,top,0)]
+     const M=[p(-w,mid,-d*.3),p(0,mid,-d),p(w,mid,-d*.3)]
+     const B=[p(-w*.56,bot+.08,-d*.42),p(0,bot,-d*1.06),p(w*.56,bot+.08,-d*.42)]
+     for(const [A,Z] of [[T_,M],[M,B]])for(let k=0;k<2;k++){const c=k?col:light;face(A[k],A[k+1],Z[k+1],c,back);face(A[k],Z[k+1],Z[k],c,back)}
+     const rim=[T_[0],M[0],B[0],B[1],B[2],M[2],T_[2]],root=v=>V3(v.x,v.y,.04*s),centre=p(0,mid,0)
+     for(let i=0;i+1<rim.length;i++){const a=rim[i],b=rim[i+1],out=a.clone().add(b).multiplyScalar(.5).sub(centre).setZ(0)
+       face(a,b,root(b),'#5e2a44',out);face(a,root(b),root(a),'#5e2a44',out)}
+   }
  })
 }
 

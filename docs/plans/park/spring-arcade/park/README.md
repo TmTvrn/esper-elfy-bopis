@@ -183,6 +183,7 @@ The parts every land uses.
 | [crew-garden.mjs](crew-garden.mjs) | Roof garden: a winding stone walk, raised beds with real planting, vines and lamps on the pergola, and a round lookout at the south end where the crew can see the whole car park, the harbour and the train line. |
 | [crew-hall.mjs](crew-hall.mjs) | The dock hall as a room. A sorting wheel twelve metres above the clean racks turns all day: one basket for every land. |
 | [crew-hour.mjs](crew-hour.mjs) | On the hour. When the wave of the Turn passes, each crew corner does one thing of its own: the pump whistle blows and the tanks boil up, the dock lamp turns, the mountain on the garden wall yawns, the shift clocks flip. |
+| [crew-lanes.mjs](crew-lanes.mjs) | The pick face of stock control. |
 | [crew-pack.mjs](crew-pack.mjs) | The pack room. Three benches at hand height, each with paper, tape, labels, a scale and a parcel chute; tubes carry the finished parcels over the room to the ready shelves beside the gate, where every order has a numbered place. |
 | [crew-plant.mjs](crew-plant.mjs) | Plant gallery: the works under the Goo Sluice, behind a long shop window on Tide Way. |
 | [crew-power.mjs](crew-power.mjs) | The all-lands board: one lever for every land, laid out under a painted mountain. |

@@ -48,7 +48,7 @@ export function runway(){
   for(const s of [-1,1])for(let i=0;i<6;i++){b.at(-1.4+i*.56,TOP,s*.87,s<0?PI:0,()=>{b.ball(.035,0,.03,0,{c:'#fff0c0',glow:true,detail:0});b.lathe([[.06,0],[.055,.06],[.0,.075]],0,.0,.025,{n:5,c:M[0]})})}
  })
  put(b,'dress runway')
- ctx.sign?.('Next out: comet silk',X+A+.2,F+.62,Z,1,.12,'#3d1f5e',PI/2,'#ffe8b0')
+ ctx.sign?.('Next out: comet silk',X+A+1.03,F+.2,Z,.9,.11,'#3d1f5e',PI/2,'#ffe8b0')
  // slats and stands ride together
  const G=ctx.group('trail2'),make=(g,n,name,mat)=>{const m=new T.InstancedMesh(g,mat,n);m.name=name;m.frustumCulled=false;m.userData.moving=m.userData.plan=true;G.add(m);return m}
  const NS=46,slats=make(new T.BoxGeometry(.03,.012,.4),NS,'runway belt',new T.MeshStandardMaterial({color:'#7d5aa8',roughness:.6}))

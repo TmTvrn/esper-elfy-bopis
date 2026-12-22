@@ -22,11 +22,11 @@ function cladding(X,z0,z1,y0,top,b=builder(),done=true){
  const w=.36,n=Math.round((z1-z0)/w)
  for(let i=0;i<n;i++){const z=lerp(z0,z1,(i+.5)/n),h=hash(i,7),yb=y0-.1-.22*h,t=top(z);let y=yb;for(let k=0;y<t-.05;k++){const e=Math.min(t,y+1.1+.9*hash(i,k)),c=BOARD[Math.floor(hash(i,k+3)*6)];board(b,X-.065-.0175*hash(k,i),X,y,e-.015,z,((z1-z0)/n-.02)/2,mix(c,'#3a1f3c',.28),c);y=e}
    b.tri([X-.09,yb,z-w*.45],[X-.09,yb,z+w*.45],[X-.09,yb-.13-.1*h,z],{c:'#6e4636'});b.tri([X-.09,yb,z-w*.45],[X-.09,yb-.13-.1*h,z],[X-.09,yb,z+w*.45],{c:'#6e4636'})}
- for(const [y,r] of [[y0+.02,.1],[y0+1.35,.055]])b.bar(Array.from({length:Math.ceil((z1-z0)/1.2)+1},(_,i)=>[X-.16-.03*sin(i*2.1),y+.05*sin(i*1.7),Math.min(z1,z0+i*1.2)]),r,{c:[BARK,HONEY],n:6,seg:60})
+ for(const [y,r] of [[y0+.02,.1],[y0+1.35,.055]])b.bar(Array.from({length:Math.ceil((z1-z0)/1.2)+1},(_,i)=>[X-.16-.03*sin(i*2.1),y+.05*sin(i*1.7),Math.min(z1,z0+i*1.2)]),r,{c:[BARK,HONEY],n:5,seg:Math.ceil((z1-z0)*1.6)})
  const m=Math.round((z1-z0)/2.4);for(let i=0;i<=m;i++){const z=lerp(z0+.2,z1-.2,i/m),t=top(z)
-   b.bar([[X-.14,y0-.55,z],[X-.24,y0+.4,z+.05],[X-.3,y0+1.4,z-.05],[X-.62,t-.35,z],[X-1.3,t-.02,z+.1]],u=>.15-.06*u,{c:[BARK,'#94603a'],n:7,seg:12});b.bar([[X-.26,y0+1,z],[X-.3,y0+1.7,z+.45],[X-.34,t-.15,z+.95]],u=>.07-.035*u,{c:BARK,n:5,seg:8});b.bar([[X-.26,y0+.9,z],[X-.3,y0+1.6,z-.4],[X-.34,t-.15,z-.85]],u=>.07-.035*u,{c:BARK,n:5,seg:8})
+   b.bar([[X-.14,y0-.55,z],[X-.24,y0+.4,z+.05],[X-.3,y0+1.4,z-.05],[X-.62,t-.35,z],[X-1.3,t-.02,z+.1]],u=>.15-.06*u,{c:[BARK,'#94603a'],n:6,seg:8});b.bar([[X-.26,y0+1,z],[X-.3,y0+1.7,z+.45],[X-.34,t-.15,z+.95]],u=>.07-.035*u,{c:BARK,n:4,seg:5});b.bar([[X-.26,y0+.9,z],[X-.3,y0+1.6,z-.4],[X-.34,t-.15,z-.85]],u=>.07-.035*u,{c:BARK,n:4,seg:5})
    // bracket shelf fungus on the ribs
-   for(let k=0;k<3;k++)b.lathe([[0,0],[.16-.03*k,.05],[.13,.08],[0,.1]],X-.3-.05*k,y0+.35+.28*k,z+(k%2?.1:-.08),{n:8,c:['#c9684a','#ffcf8a'],s:[1,1,.8]})
+   for(let k=0;k<3;k++)b.lathe([[0,0],[.16-.03*k,.05],[.13,.08],[0,.1]],X-.3-.05*k,y0+.35+.28*k,z+(k%2?.1:-.08),{n:6,c:['#c9684a','#ffcf8a'],s:[1,1,.8]})
    if(i===m)break
    const zm=z+(z1-z0-.4)/m/2,k=i%4
    if(k===0||k===2)nest(b,X-.1,y0+.98,zm+.1,1+.18*hash(i,2),i)

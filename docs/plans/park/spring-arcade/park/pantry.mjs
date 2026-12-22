@@ -154,7 +154,9 @@ function reserved(ctx){
     if(!f.key.startsWith('brief/'))continue
     const lines=[['Reserved for',.5,'#5a1a44'],['a new edition',.5,'#5a1a44']]
     card('1',{x:x+f.x,y:y+f.y+.045,z:z-.012,ang:0,w:f.w*.86,h:.08},lines,'#fff1c9')
-    card('1',{x:x+f.x,y:y+f.y+.3,z:z+f.d+.006,ang:Math.PI,w:f.w*.86,h:.1},lines,'#fff1c9')
+    // the upper backs show the line's crest large, with the card small below it
+    if(f.y>.6)card('1',{x:x+f.x,y:y+f.y+.25,z:z+f.d+.006,ang:Math.PI,w:f.w*.9,h:.36},[['*',.66,'#ffd766'],['Reserved for',.14,'#fff1c9'],['a new edition',.14,'#fff1c9']],'#3a1a4e')
+    else card('1',{x:x+f.x,y:y+f.y+.3,z:z+f.d+.006,ang:Math.PI,w:f.w*.86,h:.1},lines,'#fff1c9')
   }
 }
 export function drawFixtures(ctx,shelfPacks,places){
