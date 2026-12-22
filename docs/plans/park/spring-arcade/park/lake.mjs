@@ -106,10 +106,10 @@ function pier(){
  const {from,to}=PIER,dx=to[0]-from[0],dz=to[1]-from[1],L=Math.hypot(dx,dz),ry=Math.atan2(dx,-dz)
  hero('Pier and ferry landing','Site',b=>{
   b.at(from[0],0,from[1],ry,()=>{                     // runs along -z from the beach
-   const n=Math.round(L/.42);for(let i=0;i<n;i++){const z=-L*(i+.5)/n,y=Math.min(DECK,.12+-z*.13);b.box(2.5,.09,L/n-.03,0,y-.045,z,{c:mix(['#c98f6a','#b67d62','#d9a37a','#a8705c'][Math.floor(hash(i)*4)],'#fff',hash(i,2)*.1)})}
+   const n=Math.round(L/.42);for(let i=0;i<n;i++){const z=-L*(i+.5)/n,y=Math.min(DECK,.12+-z*.045);b.box(2.5,.09,L/n-.03,0,y-.045,z,{c:mix(['#c98f6a','#b67d62','#d9a37a','#a8705c'][Math.floor(hash(i)*4)],'#fff',hash(i,2)*.1)})}
    for(const s of [-1,1]){b.box(.14,.22,L-1.6,s*1.12,DECK-.2,-L/2-.8,{c:PLUM})
-    const N=7;for(let i=0;i<=N;i++){const z=-.4-(L-.8)*i/N,y=Math.min(DECK,.12+-z*.13);b.cyl(.11,1.9,s*1.32,y-.05,z,{n:7,c:[PLUM,'#8a5a78']});b.ball(.15,s*1.32,y+.96,z,{detail:0,c:G})
-     if(i<N){const e=-.4-(L-.8)*(i+1)/N,ye=Math.min(DECK,.12+-e*.13);for(const h of [.82,.42])b.bar([[s*1.32,y+h,z],[s*1.32,(y+ye)/2+h-.14,(z+e)/2],[s*1.32,ye+h,e]],.028,{c:CREAM,n:4,seg:4})}
+    const N=7;for(let i=0;i<=N;i++){const z=-.4-(L-.8)*i/N,y=Math.min(DECK,.12+-z*.045);b.cyl(.11,1.9,s*1.32,y-.05,z,{n:7,c:[PLUM,'#8a5a78']});b.ball(.15,s*1.32,y+.96,z,{detail:0,c:G})
+     if(i<N){const e=-.4-(L-.8)*(i+1)/N,ye=Math.min(DECK,.12+-e*.045);for(const h of [.82,.42])b.bar([[s*1.32,y+h,z],[s*1.32,(y+ye)/2+h-.14,(z+e)/2],[s*1.32,ye+h,e]],.028,{c:CREAM,n:4,seg:4})}
      if(i%2===(s>0?0:1)&&i){rod(b,[s*1.32,y+.9,z],[s*1.32,y+2.5,z],.05,TEAL,6);b.bar([[s*1.32,y+2.45,z],[s*1.1,y+2.8,z],[s*.8,y+2.72,z]],.035,{c:G,n:4,seg:6});lanternOn(b,s*.86,y+2.42,z,.9)}}}
    // A shell over the way in.
    for(const s of [-1,1]){b.cyl(.13,3.1,s*1.62,1.5,-.2,{n:8,c:[PLUM,TEAL]});b.ball(.2,s*1.62,3.1,-.2,{detail:0,c:G})}
@@ -154,7 +154,7 @@ define('towel_out',b=>{for(let i=0;i<5;i++)b.box(.86,.025,.36,0,.014,-.72+i*.36,
 function beach(){
  hero('Beach · castle, guard and toys','Site',b=>{
   // The store, in sand.
-  b.at(47.3,.06,-29.7,PI,()=>{const s='#e9b27c',d='#c98f62',S=[d,s];b.lathe([[1.75,0],[1.6,.1],[1.2,.14]],0,0,0,{n:12,c:'#eebc88'});b.box(1.9,.62,.8,0,.4,.1,{c:S,bevel:.03})
+  b.at(47.3,.06,-25.4,PI,()=>{const s='#e9b27c',d='#c98f62',S=[d,s];b.lathe([[1.75,0],[1.6,.1],[1.2,.14]],0,0,0,{n:12,c:'#eebc88'});b.box(1.9,.62,.8,0,.4,.1,{c:S,bevel:.03})
    for(let i=0;i<8;i++)b.box(.14,.12,.8,-.84+i*.24,.76,.1,{c:s});b.lathe([[.5,.6],[.34,1.0],[.2,1.35],[0,1.6]],.55,0,.3,{n:7,c:S});b.lathe([[.3,.6],[.2,.95],[0,1.2]],.05,0,.35,{n:6,c:S})
    for(const x of [-.98,.98]){b.lathe([[.24,0],[.21,.75],[.27,.8],[.27,.92]],x,.08,-.25,{n:8,c:S});b.lathe([[.25,0],[0,.36]],x,1.0,-.25,{n:8,c:d})}
    b.ring(.25,.05,0,.5,-.32,{n:14,m:4,c:d});for(let i=0;i<8;i++){const a=i*tau/8;rod(b,[0,.5,-.32],[cos(a)*.25,.5+sin(a)*.25,-.32],.014,d,3)}
@@ -166,15 +166,15 @@ function beach(){
    rod(b,[.7,2.1,.5],[.7,4.6,.5],.03,G,5);two(b,[.7,4.55,.5],[.7,3.95,.5],[1.75,4.25,.62],{c:'#ffb13d'});rider(b,0,2.2,.05,0,CORAL,'#9fe8c8')})
   // A washed-up log, shells, a beach ball.
   b.bar([[40.6,.2,-26.2],[42.2,.28,-25.7],[43.9,.2,-25.9]],t=>.26-.1*t,{c:['#8d6a5c','#d2ab8c'],n:7,seg:6});b.bar([[42.6,.3,-25.7],[43.0,.8,-25.3],[42.8,1.1,-25.0]],.07,{c:'#c39a80',n:5})
-  for(let i=0;i<8;i++){const a=i*tau/8,e=a+tau/8;b.lathe([[0,-.3],[.21,-.21],[.3,0],[.21,.21],[0,.3]],44.6,.36,-30.6,{n:1,arc:tau/8,ry:a,c:[CORAL,CREAM,MINT,CREAM,'#ffb13d',CREAM,VIOLET,CREAM][i]})}
-  for(let i=0;i<9;i++)b.at(41+hash(i,3)*14,.06,-30.6+hash(i,4)*2.2,i*2.1,()=>{b.at(0,0,0,0,()=>scallop(b,.16+hash(i,5)*.1,5,['#ffd9c8','#ffeecf','#e9c4ff'][i%3],'#fff',{bow:.4}))})
+  for(let i=0;i<8;i++){const a=i*tau/8,e=a+tau/8;b.lathe([[0,-.3],[.21,-.21],[.3,0],[.21,.21],[0,.3]],44.6,.36,-26.9,{n:1,arc:tau/8,ry:a,c:[CORAL,CREAM,MINT,CREAM,'#ffb13d',CREAM,VIOLET,CREAM][i]})}
+  for(let i=0;i<9;i++)b.at(41+hash(i,3)*14,.06,-28.4+hash(i,4)*2.2,i*2.1,()=>{b.at(0,0,0,0,()=>scallop(b,.16+hash(i,5)*.1,5,['#ffd9c8','#ffeecf','#e9c4ff'][i%3],'#fff',{bow:.4}))})
  },true)
  const people=[]
  ;[[42.6,-27.6],[46.2,-26.9],[49.7,-27.1]].forEach(([x,z],i)=>{const y=lawn(x,z)-.02,c=['#ff8f86','#57cfc0','#ffb94d'][i];place('parasol_out','out',x,y,z,i*.4,1.12,['#ffffff','#d8fff4','#fff0c8'][i])
   for(const s of [-1,1]){place('lounger_out','out',x+s*1.02,y,z-.5,-s*.07,1,c);if((i+s)%2)people.push({x:x+s*1.02,z:z-1.12,ang:-s*.1,pose:'sit',y})}
-  place('towel_out','out',x+1.9,lawn(x+1.9,z-2.3)-.01,z-2.3,.4-i*.3,1,['#ffd0e0','#cfe0ff','#d6ffe6'][i])})
+  place('towel_out','out',x+1.9,lawn(x+1.9,z+1.6)-.01,z+1.6,.4-i*.3,1,['#ffd0e0','#cfe0ff','#d6ffe6'][i])})
  for(const p of people)crowd('out',p.y-.05,[p],Math.round(p.x*7))
- crowd('out',.07,[{x:45.6,z:-30.1,ang:EAST+.2,pose:'look',age:'child'},{x:49,z:-30.0,ang:WEST-.1,pose:'stand',age:'child'},{x:49.9,z:-29.1,ang:WEST-.3,pose:'look',age:'adult'},{x:54.2,z:-29.3,ang:.4,pose:'walk1',age:'adult'},{x:41.6,z:-30.3,ang:.2,pose:'stand',age:'adult'}],77)
+ crowd('out',.07,[{x:45.6,z:-28.2,ang:EAST+.2,pose:'look',age:'child'},{x:49,z:-28.1,ang:WEST-.1,pose:'stand',age:'child'},{x:49.9,z:-27.4,ang:WEST-.3,pose:'look',age:'adult'},{x:54.2,z:-28.2,ang:.4,pose:'walk1',age:'adult'},{x:41.6,z:-28.4,ang:.2,pose:'stand',age:'adult'}],77)
  place('bin_out','out',39.9,lawn(39.9,-25)-.02,-25,EAST);place('lamp_out','out',39.6,lawn(39.6,-28.6)-.02,-28.6,0);place('lamp_out','out',56.6,lawn(56.6,-32.6)-.05,-24.6,1)
 }
 
@@ -208,7 +208,8 @@ define('blanket_out',b=>{for(let i=0;i<5;i++)for(let j=0;j<5;j++)b.box(.48,.03,.
 function lookout(){
  const y=.1
  hero('Lookout · deck and frame','Site',b=>b.at(LX,y,LZ,0,()=>{
-  b.cyl(4.7,.34,0,-.1,0,{n:20,c:['#6a5490','#e2a987']});b.ring(4.7,.12,0,.07,0,{...flat,n:36,m:5,c:G});b.cyl(3.6,.02,0,.078,0,{n:30,c:'#c98f86'});b.cyl(3.3,.02,0,.086,0,{n:30,c:'#efc09c'})
+  b.cyl(4.7,.34,0,-.1,0,{n:20,c:['#6a5490','#e2a987']});b.ring(4.7,.12,0,.07,0,{...flat,n:36,m:5,c:G});{const R=(a,r,y)=>[Math.sin(a)*r,y,Math.cos(a)*r];for(let i=0;i<24;i++){const a=i*tau/24,c=(i+1)*tau/24,k=i%2?'#d9a58c':'#cf9680';b.tri(R(a,4.6,.075),R(a,6.4,.025),R(c,6.4,.025),{c:k});b.tri(R(a,4.6,.075),R(c,6.4,.025),R(c,4.6,.075),{c:k});b.tri(R(c,6.4,.025),R(a,6.4,.025),R(a,4.6,.075),{c:k});b.tri(R(c,4.6,.075),R(c,6.4,.025),R(a,4.6,.075),{c:k})}}
+  b.cyl(3.6,.02,0,.078,0,{n:30,c:'#c98f86'});b.cyl(3.3,.02,0,.086,0,{n:30,c:'#efc09c'})
   b.slab(Array.from({length:16},(_,i)=>{const a=PI/2+i*PI/8,r=i%2?.7:i%4?1.5:2.7;return[cos(a)*r,sin(a)*r]}),.02,0,.1,0,{rx:-PI/2,c:TEAL});b.ring(.42,.05,0,.11,0,{...flat,n:16,m:4,c:G})
   // The frame: stand in it and the store hangs behind you.
   b.at(0,.08,4.15,0,()=>{const W=2.75,H=3.65,lo=.75
@@ -227,7 +228,7 @@ function lookout(){
  for(const k of [.3,.6,.86]){const [x,y,z]=at(k,-2.4);place('bench_out','out',x,y,z,Math.atan2(20-x,-(-55-z)));const [u,v,w]=at(k+.035,-2.3);place('bin1_out','out',u,v,w,PI/2)}
 }
 function picnic(){
- const B=[[-25,-47.5,.3],[-31,-53.5,1.1],[-21.4,-57,-.5],[-36.5,-47,.8]]
+ const B=[[-24,-47.6,.3],[-30.4,-46.9,1.1],[-19.4,-56.4,-.5],[-33.4,-59.6,.8]]
  B.forEach(([x,z,a],i)=>{const y=lawn(x,z);place('blanket_out','out',x,y+.05,z,a,1.25,['#ffffff','#ffe9c0','#e2f0ff','#ffe0ea'][i]);const n=i===3?2:3
   crowd('out',y-.34,Array.from({length:n},(_,k)=>{const t=a+k*2.1+.6;return{x:x+cos(t)*.95,z:z+sin(t)*.95,ang:Math.atan2(-cos(t),sin(t)),pose:'sit',age:k?(k===1&&i%2?'child':'adult'):'adult'}}),300+i)})
  // Two kites over the meadow, their strings running to the children who hold them.

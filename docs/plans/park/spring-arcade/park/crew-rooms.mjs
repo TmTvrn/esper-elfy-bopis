@@ -38,12 +38,12 @@ export function backstage({level='0',y=0}){
      // cloth samples, brushes and dripping pots
      b.at(1,0,0,0,()=>{b.box(3.9,1.7,.05,1.2,2.4,-.04,{c:'#e9e1d0'});Object.values(LANDS).slice(0,12).forEach((L,i)=>{b.box(.42,.5,.03,-.35+(i%6)*.62,2.82-.68*(i/6|0),-.08,{c:[L.wall[0],L.wall[2]],rz:(i%3-1)*.04});b.box(.3,.09,.034,-.35+(i%6)*.62,2.72-.68*(i/6|0),-.085,{c:L.metal[0]})})
      b.box(3.9,.06,.32,1.2,1.42,-.18,{c:WOOD});for(let i=0;i<10;i++){const u=-.5+i*.38,c=['#ff7583',POP,'#4cb6b0','#8b6fd6',ORANGE,'#86c95d'][i%6];b.lathe([[.1,0],[.11,.2],[.12,.21]],u,1.45,-.18,{c:STEEL,n:9});b.cyl(.105,.03,u,1.65,-.18,{c,n:9});b.box(.04,.1+.05*(i%3),.02,u+.05,1.58,-.29,{c});if(i%2)b.bar([[u,1.62,-.18],[u+.05,1.92,-.14]],.014,{c:WOOD,n:4})}})
-     // Mab's spare jaws, nine pairs, wound down and hung up by size
+     // Mab's spare jaws, six pairs, wound down and hung up by size
      b.at(-14.9,0,0,0,()=>{b.box(4.5,2.3,.05,9.2,2.42,-.03,{c:['#4a0f28','#6e1c38'],bevel:.02});for(const h of[1.3,3.56])b.box(4.6,.08,.1,9.2,h,-.06,{c:'#e0a040'})
-     for(let i=0;i<9;i++){const row=i<4?0:1,u=row?7.4+(i-4)*.9:7.75+i*.98,h=row?1.98:3.02,q=i===2?.34:.17+.022*((i*5)%5);b.at(u,h,-.2,(i%3-1)*.14,()=>jaws(b,q,i===2));b.cyl(.022,.2,u,h+q*1.5,-.12,{c:'#e0a040',rx:PI/2,n:6});b.bar([[u,h+q*1.5,-.2],[u,h+q*1.62,-.24]],.02,{c:'#e0a040',n:5});b.at(u+q*.9,h-q*1.15,-.26,0,()=>{b.box(.17,.1,.012,0,0,0,{c:'#fff0d0',rz:-.2+.1*(i%4)});b.box(.1,.012,.014,0,.015,-.004,{c:'#4a0f28',rz:-.2+.1*(i%4)})})}})
+     for(let i=0;i<6;i++){const row=i<3?0:1,u=(row?7.55:7.75)+(i%3)*1.5,h=row?1.98:3.02,q=i===2?.36:.21+.03*((i*5)%4);b.at(u,h,-.2,(i%3-1)*.14,()=>jaws(b,q,i===2));b.cyl(.022,.2,u,h+q*1.5,-.12,{c:'#e0a040',rx:PI/2,n:6});b.bar([[u,h+q*1.5,-.2],[u,h+q*1.62,-.24]],.02,{c:'#e0a040',n:5});b.at(u+q*.9,h-q*1.15,-.26,0,()=>{b.box(.17,.1,.012,0,0,0,{c:'#fff0d0',rz:-.2+.1*(i%4)});b.box(.1,.012,.014,0,.015,-.004,{c:'#4a0f28',rz:-.2+.1*(i%4)})})}})
    })
    // east wall: dark cloth in deep folds, and in front of it everything waiting for its cue
-   b.at(-40.3,0,69,W_,()=>{b.box(17.9,5.1,.05,0,2.55,.05,{c:['#24102c','#4a0f28']});for(let i=0;i<35;i++){const u=-8.76+i*.515;b.cyl(.13,4.7,u,2.45,.02,{c:[i%2?'#4a0f28':'#5c1430',i%2?'#8f1a36':'#b3203f'],n:6})}b.box(17.9,.16,.24,0,4.85,-.05,{c:'#e0a040'})})
+   b.at(-40.3,0,69,W_,()=>{b.box(17.9,5.1,.05,0,2.55,.05,{c:['#24102c','#4a0f28']});for(let i=0;i<20;i++){const u=-8.65+i*.911;b.cyl(.19,4.7,u,2.45,.02,{c:[i%2?'#4a0f28':'#5c1430',i%2?'#8f1a36':'#b3203f'],n:6})}b.box(17.9,.16,.24,0,4.85,-.05,{c:'#e0a040'})})
    // flats, backs out: pine frames, canvas, a stencil nobody on the other side will ever read
    b.at(-40.75,0,62,W_,()=>{for(let i=0;i<4;i++)b.at(-1.4+i*.75,0,.1-i*.13,.06*(i-1),()=>{const h=[3.7,3.2,3.9,2.9][i],w=1.5;b.box(w-.08,h-.08,.03,0,h/2,.05,{c:['#d9cbb0','#cdbf9f','#e2d6bd','#c9b795'][i],rx:-.09});for(const s of[-1,1])b.box(.1,h,.06,s*(w/2-.05),h/2,0,{c:[WOOD2,WOOD],rx:-.09});for(const q of[.05,.5,.96])b.box(w,.1,.06,0,h*q,.17-h*q*.09,{c:WOOD,rx:-.09});b.box(.08,h*.62,.05,0,h*.28,.09,{c:WOOD2,rx:-.09,rz:.72})})})
    // the way onto the stage: a gold frame, red velvet tied back, a lamp that says wait

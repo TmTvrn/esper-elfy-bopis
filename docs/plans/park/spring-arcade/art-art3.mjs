@@ -7,6 +7,7 @@
 //                             Amber Forge bench, the Bench (hammer, star key, claw ring, compass), Riftwick on a crystal plinth.
 //  GRIN THEATRE L1 (level G)  Rotten Glitch figure on a plinth beside the L1/I curio run, x -37.5..-36.3, z 70.3..71.5.
 // Group names carry the level suffix: art30 (level 0), art3G (Grin Theatre, level G).
+import {thin} from './park/thin.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import ppLogo from './logos/paintpuddle-logo.png?inline'
@@ -1661,7 +1662,7 @@ function understone(){
  mesh.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
  const display=new T.Mesh(mesh,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
  display.position.copy(V(1.35,L0,57.6));display.rotation.y=PI
- display.name='Understone • Riftwick and the Amber Forge'
+ display.name='Understone • Riftwick and the Amber Forge';thin(display)
  group.add(display)
 }
 

@@ -2,7 +2,7 @@
 // layered cliff wall to the east, two natural arches across the lane, pennants and rock planting.
 import * as T from 'three'
 import {builder,mix,PI,tau,sin,cos,clamp} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero,lean} from './north-lean.mjs'
 import {define,place} from './kit.mjs'
 export const CLAY=['#8a3a30','#a04432','#b54d33','#d4683d','#ea8a50','#f4ab6c','#c9563a'], TEAL='#179a9c', TEAL2='#0d5b62', BONE='#f1dfc0'
 const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
@@ -74,9 +74,9 @@ function vault(b){
    const N=26,R=k=>[x+a*cos(k*tau/N),z+d*sin(k*tau/N)]
    for(let k=0;k<N;k++){const [p,q]=R(k),[u,v]=R(k+1),c=['#ffb877','#ffe2b0']
      for(const T of [[[p,9.3,q],[u,9.3,v],[u,10.55,v]],[[p,9.3,q],[u,10.55,v],[p,10.55,q]]]){b.tri(...T,{c});b.tri(...T.reverse(),{c})}}
-   const loop=(f,y,r,c)=>b.bar(Array.from({length:N},(_,k)=>[x+a*f*cos(k*tau/N),y,z+d*f*sin(k*tau/N)]),r,{c,closed:true,n:6,smooth:false})
+   const loop=(f,y,r,c)=>b.bar(Array.from({length:N},(_,k)=>[x+a*f*cos(k*tau/N),y,z+d*f*sin(k*tau/N)]),r,{c,closed:true,n:5,smooth:false})
    loop(1,9.35,.2,TEAL2);loop(.94,9.28,.07,'#ffb14a');loop(.42,10.5,.09,TEAL)
-   for(let k=0;k<10;k++){const t=k*tau/10;b.bar([[x+a*cos(t),9.5,z+d*sin(t)],[x+a*.72*cos(t),10.35,z+d*.72*sin(t)],[x+a*.42*cos(t),10.5,z+d*.42*sin(t)]],.075,{c:k%2?TEAL:BONE,n:5,seg:4})}
+   for(let k=0;k<10;k++){const t=k*tau/10;b.bar([[x+a*cos(t),9.5,z+d*sin(t)],[x+a*.72*cos(t),10.35,z+d*.72*sin(t)],[x+a*.42*cos(t),10.5,z+d*.42*sin(t)]],.075,{c:k%2?TEAL:BONE,n:4,seg:3})}
    for(let k=0;k<8;k++){const t=k*tau/8+.2;b.ball(.11,x+a*1.1*cos(t),9.12,z+d*1.1*sin(t),{c:'#ffd27a',glow:true,detail:0})}
  }
 }
@@ -114,11 +114,11 @@ function pennants(b,p,q,sag,n){
   const top=mid(a,c,.5),l=mid(a,m,.5),r=mid(c,m,.5),A=i%3?BONE:'#d6f04a',B=i%3?'#2a1c2c':TEAL
   for(const [f,g] of [[[a,top,l],A],[[top,c,r],A],[[l,top,r],B],[[l,r,m],A]]){b.tri(...f,{c:g});b.tri(f[0],f[2],f[1],{c:g})}}
 }
-define('north_agave',b=>{for(let r=0;r<2;r++)for(let i=0;i<7;i++){const t=i*tau/7+r*.45,l=r?.34:.52,h=r?.5:.3,u=[cos(t),sin(t)],w=.09,p=[-u[1]*w,u[0]*w]
+define('north_agave',b=>{lean(b);for(let r=0;r<2;r++)for(let i=0;i<7;i++){const t=i*tau/7+r*.45,l=r?.34:.52,h=r?.5:.3,u=[cos(t),sin(t)],w=.09,p=[-u[1]*w,u[0]*w]
   const c=r?['#c8402e','#ff9a5c']:['#8f2f34','#ff6a48'],m=[u[0]*l*.45,h*.55+.05,u[1]*l*.45],e=[u[0]*l,h,u[1]*l]
   for(const s of [-1,1]){b.tri([0,.02,0],[m[0]+s*p[0],m[1],m[2]+s*p[1]],e,{c});b.tri([0,.02,0],e,[m[0]+s*p[0],m[1],m[2]+s*p[1]],{c})}}})
-define('north_boulder',b=>{b.ball(.62,0,.3,0,{c:[CLAY[1],CLAY[4]],detail:1,s:[1.15,.72,.9]});b.ball(.36,.55,.18,-.28,{c:[CLAY[0],CLAY[3]],detail:0});b.ball(.22,-.6,.12,-.3,{c:[CLAY[1],CLAY[5]],detail:0})})
-define('north_fin',b=>{ // painted sail of steel, the canyon's own marker
+define('north_boulder',b=>{lean(b);b.ball(.62,0,.3,0,{c:[CLAY[1],CLAY[4]],detail:1,s:[1.15,.72,.9]});b.ball(.36,.55,.18,-.28,{c:[CLAY[0],CLAY[3]],detail:0});b.ball(.22,-.6,.12,-.3,{c:[CLAY[1],CLAY[5]],detail:0})})
+define('north_fin',b=>{lean(b); // painted sail of steel, the canyon's own marker
  const pts=[[-.55,0],[.5,0],[.62,1.1],[.38,2.3],[-.35,3.5],[-.05,2.2],[-.2,1.1]]
  b.slab(pts,.2,0,0,0,{c:[TEAL2,TEAL],bevel:.03});b.slab([[-.24,1.3],[.6,1.3],[.52,1.75],[-.16,1.75]],.28,0,0,0,{c:BONE});b.slab([[-.1,2],[.46,2],[.36,2.35],[-.1,2.35]],.28,0,0,0,{c:'#ff7a34'})
  b.box(1.3,.22,.6,0,.11,0,{c:CLAY[2],bevel:.05})})

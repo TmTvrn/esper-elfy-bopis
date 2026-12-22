@@ -23,7 +23,7 @@ function lawn(b){
  // clover mats, darker and lighter than the grass, away from the walk
  for(let i=0;i<34;i++){const x=-53.7+11*rnd(i*5+1),z=3+49*rnd(i*3+8);if(Math.abs(x-walk(z))<1.5)continue;blob(x,z,.5+.6*rnd(i),.4+.5*rnd(i+9),.0922+.0003*(i%4),i%3?'#5c9d5c':'#97d083',i,8)}
  // drifts: a few dozen heads of one or two colours, thick in the middle, thin at the edge
- for(const [x,z,w,d,c,q] of[[-52.6,14.2,.9,1.5,0,2],[-47.2,15.8,.8,1.9,1,4],[-52.8,26,.9,1.4,3,1],[-46.4,32.6,1.0,2.4,2,0],[-52.7,38.2,.8,1.6,4,1],[-47.0,41.9,.8,.9,0,3],[-52.6,50.0,1.0,1.2,1,2],[-46.6,49.0,1.1,1.6,3,0]])for(let i=0;i<32;i++){const a=i*2.4,r=Math.sqrt((i+.5)/32)*(.85+.3*rnd(i)),u=x+w*r*cos(a),v=z+d*r*sin(a),h=.17+.12*rnd(i+c*9);b.tri([u-.025,.09,v],[u+.025,.09,v],[u,h,v],{c:LEAF[i%5]});b.ball(.055+.014*(i%3),u,h,v,{c:BLOOM[i%4?c:q],gem:1,s:[1,.45,1]})}
+ for(const [x,z,w,d,c,q] of[[-52.6,14.2,.9,1.5,0,2],[-47.2,15.8,.8,1.9,1,4],[-52.8,26,.9,1.4,3,1],[-46.4,32.6,1.0,2.4,2,0],[-52.7,38.2,.8,1.6,4,1],[-47.0,41.9,.8,.9,0,3],[-52.6,50.0,1.0,1.2,1,2],[-46.6,49.0,1.1,1.6,3,0]])for(let i=0;i<22;i++){const a=i*2.4,r=Math.sqrt((i+.5)/22)*(.85+.3*rnd(i)),u=x+w*r*cos(a),v=z+d*r*sin(a),h=.17+.12*rnd(i+c*9);b.tri([u-.025,.09,v],[u+.025,.09,v],[u,h,v],{c:LEAF[i%5]});b.ball(.055+.014*(i%3),u,h,v,{c:BLOOM[i%4?c:q],gem:1,s:[1,.45,1]})}
 }
 // The gardener's corner at the north end: a lean-to with the long tools, a potting shelf, a can, and a barrel under the gutter.
 function toolCorner(b){b.at(-52.6,0,52.2,0,()=>{
@@ -48,26 +48,26 @@ export function roofGarden({level='2',y=0}){
    for(let i=0;i<26;i++)b.box(11.9,.014,1.98,-48.05,.084,3.0+i*2,{c:i%2?'#7dbd70':'#6dac69'})
    lawn(b)
    // the walk: broad flat stones that wander between the tables
-   for(let i=0;i<46;i++){const z=4+i*1.02,x=-49.2+.28*sin(z*.33),r=.5+.12*rnd(i);b.slab(Array.from({length:7},(_,j)=>{const a=j*tau/7+rnd(i*7+j)*.5;return [r*1.15*cos(a),r*sin(a)*(.8+.2*rnd(j+i))]}),.07,x,.095,z,{c:STONE[i%4],rx:-PI/2,rz:rnd(i+3)*.4})
+   for(let i=0;i<40;i++){const z=4+i*1.17,x=-49.2+.28*sin(z*.33),r=.56+.1*rnd(i);b.slab(Array.from({length:7},(_,j)=>{const a=j*tau/7+rnd(i*7+j)*.5;return [r*1.15*cos(a),r*sin(a)*(.8+.2*rnd(j+i))]}),.07,x,.095,z,{c:STONE[i%4],rx:-PI/2,rz:rnd(i+3)*.4})
      if(i%6===3){b.lathe([[.11,0],[.08,.06],[.06,.34],[.13,.38],[.13,.42]],x+.78,.05,z,{c:NAVY,n:6});b.cyl(.08,.1,x+.78,.42,z,{c:WARM,glow:true,n:6});b.lathe([[.2,0],[.05,.12]],x+.78,.5,z,{c:ORANGE,n:6})}}
    // side paths to the paved promenade
    for(const z of[6.6,24.4,41,51.1])for(let k=0;k<4;k++)b.slab(Array.from({length:6},(_,j)=>[.42*cos(j*tau/6+k),.36*sin(j*tau/6+k)]),.07,-47.9+k*.98,.085,z+.12*sin(k*2),{c:STONE[(k+1)%4],rx:-PI/2})
    // raised beds: timber curb, dark soil, dense planting. East row stands between the seats, west row under the pergola posts.
    const bed=(x,z,w,d,k)=>{b.chamfer(w,.42,d,x,.21,z,{c:[WOOD2,WOOD],r:.05});b.box(w+.08,.06,d+.08,x,.41,z,{c:ORANGE});b.box(w-.14,.04,d-.14,x,.44,z,{c:SOIL})
-     const n=Math.round(Math.max(w,d)/.62),t=d>w;for(let i=0;i<n;i++){const q=(i+.5)/n-.5,px=x+(t?(rnd(i+k)-.5)*(w-.5):q*w),pz=z+(t?q*d:(rnd(i+k)-.5)*(d-.5)),m=(i*2+k)%5;if(m<2)mound(b,px,.45,pz,.62+.25*rnd(i*3+k),i+k);else if(m<4)tuft(b,px,.45,pz,.75+.3*rnd(i),i+k);else lantern(b,px,.45,pz,.75,i+k)}}
+     const n=Math.round(Math.max(w,d)/.84),t=d>w;for(let i=0;i<n;i++){const q=(i+.5)/n-.5,px=x+(t?(rnd(i+k)-.5)*(w-.5):q*w),pz=z+(t?q*d:(rnd(i+k)-.5)*(d-.5)),m=(i*2+k)%5;if(m<2)mound(b,px,.45,pz,.62+.25*rnd(i*3+k),i+k);else if(m<4)tuft(b,px,.45,pz,.75+.3*rnd(i),i+k);else lantern(b,px,.45,pz,.75,i+k)}}
    for(const [z,d,k] of[[11.6,2.6,0],[20.4,2.6,2],[27.7,2.3,1],[37.4,2.4,3],[45.6,2.6,4]])bed(-46.7,z,.95,d,k)
    for(const [z,d,k] of[[11,5,1],[17,5,3],[23,5,0],[29,5,2],[35,5,4],[41,5,1],[47,5,3]])bed(-54.0,z,.9,d-.5,k)
    // pergola: vines up the posts, a leafy edge, bell lamps on long cords
-   for(const z of[8,14,20,26,32,38,44,50])for(const x of[-53.2,-48.2]){for(let i=0;i<9;i++){const a=i*1.45+z;b.ball(.21+.07*rnd(i+z),x+.16*cos(a),.5+i*.33,z+.17*sin(a),{c:LEAF[(i+z)%5|0],detail:0,s:[1,.8,1]});if(i%4===1)b.ball(.06,x+.33*cos(a),.56+i*.33,z+.33*sin(a),{c:BLOOM[(i+z)%5|0],gem:1})}
+   for(const z of[8,14,20,26,32,38,44,50])for(const x of[-53.2,-48.2]){for(let i=0;i<5;i++){const a=i*1.75+z;b.ball(.29+.07*rnd(i+z),x+.14*cos(a),.6+i*.6,z+.17*sin(a),{c:LEAF[(i+z)%5|0],detail:0,s:[1,1.05,1]});if(i%4===1)b.ball(.06,x+.33*cos(a),.56+i*.33,z+.33*sin(a),{c:BLOOM[(i+z)%5|0],gem:1})}
      b.box(.42,.5,.42,x,.27,z,{c:[INK,NAVY],bevel:.05});b.box(.3,.08,.3,x,3.2,z,{c:ORANGE})}
-   for(const x of[-53.2,-48.2])for(let i=0;i<48;i++){const z=7.5+i*.916;b.ball(.35+.12*rnd(i+x),x+.24*(rnd(i*2)-.5),3.52-.16*rnd(i),z,{c:LEAF[(i*3)%5],detail:0,s:[1,.75,1.2]});if(i%3===1)b.bar([[x,3.4,z],[x+.08,3.0-.4*rnd(i),z+.05]],.03,{c:LEAF[1],n:4});if(i%4===2)b.ball(.07,x+.05,3.22,z+.1,{c:BLOOM[i%5],gem:1})}
+   for(const x of[-53.2,-48.2])for(let i=0;i<24;i++){const z=7.6+i*1.85;b.ball(.48+.12*rnd(i+x),x+.24*(rnd(i*2)-.5),3.52-.16*rnd(i),z,{c:LEAF[(i*3)%5],detail:0,s:[1,.72,1.75]});if(i%3===1)b.bar([[x,3.4,z],[x+.08,3.0-.4*rnd(i),z+.05]],.03,{c:LEAF[1],n:4});if(i%4===2)b.ball(.07,x+.05,3.22,z+.1,{c:BLOOM[i%5],gem:1})}
    for(let i=0;i<8;i++){const z=9.4+i*5.6,x=-50.7+(i%2?.7:-.7);b.cyl(.012,.9,x,3.0,z,{c:INK,n:4});b.lathe([[.05,.3],[.12,.26],[.28,.02],[.3,0]],x,2.32,z,{c:[ORANGE,POP,'#4cd6c5'][i%3],n:9});b.ball(.12,x,2.35,z,{c:WARM,glow:true,detail:1})}
    // the blank side of the skylights: timber trellis with climbers and seed lamps
    for(const [z0,n] of[[12.9,4],[31.9,4]])for(let i=0;i<n;i++)b.at(-55.92,0,z0+1.75+i*3.55,-PI/2,()=>{for(let k=0;k<5;k++)b.box(.07,2.5,.06,-1.4+k*.7,1.55,0,{c:[WOOD2,WOOD]});for(let k=0;k<4;k++)b.box(3.1,.07,.06,0,.6+k*.65,-.05,{c:WOOD})
-     b.chamfer(3.1,.4,.5,0,.25,-.2,{c:[INK,NAVY],r:.05});for(let k=0;k<14;k++){const u=-1.4+2.8*rnd(k+i*9),h=.55+2.1*rnd(k*3+i)*(.6+.4*Math.abs(sin(u*2+i)));b.ball(.29+.1*rnd(k),u,h,-.14,{c:LEAF[(k+i)%5],detail:0,s:[1,.85,.6]});if(k%5===0)b.ball(.08,u+.16,h+.1,-.3,{c:BLOOM[(k+i)%5],gem:1})}
+     b.chamfer(3.1,.4,.5,0,.25,-.2,{c:[INK,NAVY],r:.05});for(let k=0;k<8;k++){const u=-1.35+.385*k,h=.55+2.1*rnd(k*3+i)*(.6+.4*Math.abs(sin(u*2+i)));b.ball(.34+.1*rnd(k),u,h,-.14,{c:LEAF[(k+i)%5],detail:0,s:[1,.85,.6]});if(k%5===0)b.ball(.08,u+.16,h+.1,-.3,{c:BLOOM[(k+i)%5],gem:1})}
      b.bar([[-1.4,2.75,-.1],[-.7,2.55,-.2],[0,2.75,-.1],[.7,2.55,-.2],[1.4,2.75,-.1]],.015,{c:INK,n:4});for(const u of[-.7,.7])b.ball(.08,u,2.46,-.2,{c:WARM,glow:true,gem:1})})
    // loose flowers and low hedges on the lawn by the south door
-   for(let i=0;i<46;i++){const x=-53.8+8.4*rnd(i+2),z=2.8+8*rnd(i*5+1);if(Math.abs(x+49.2)<1.1||(x>-48.2&&z>5.6&&z<9.2))continue;if(i%3)tuft(b,x,.05,z,.32,i);else for(let k=0;k<4;k++)b.ball(.07,x+.2*cos(k*1.7),.16+.05*(k%2),z+.2*sin(k*1.7),{c:BLOOM[i%5],gem:1})}
+   for(let i=0;i<24;i++){const x=-53.8+8.4*rnd(i+2),z=2.8+8*rnd(i*5+1);if(Math.abs(x+49.2)<1.1||(x>-48.2&&z>5.6&&z<9.2))continue;if(i%3)tuft(b,x,.05,z,.32,i);else for(let k=0;k<4;k++)b.ball(.07,x+.2*cos(k*1.7),.16+.05*(k%2),z+.2*sin(k*1.7),{c:BLOOM[i%5],gem:1})}
    toolCorner(b)
    bed(-50.9,8.1,1.7,.9,1);bed(-52.0,3.3,.9,2.4,2)
    // under the pergola: round stone tables with a flower bowl, three felt stools each
@@ -83,10 +83,10 @@ export function roofGarden({level='2',y=0}){
 // the ridge as it looks at the end of a double shift, with the night team pushing one last cart up it.
 export function gardenWall({level='2',y=0}){
  fit('roof|wall',b=>{
-   const X=-40.52,bed=(z0,z1)=>{b.chamfer(.66,.56,z1-z0,X,.28,(z0+z1)/2,{c:[WOOD2,WOOD],r:.05});b.box(.72,.06,z1-z0+.06,X,.56,(z0+z1)/2,{c:ORANGE});b.box(.54,.04,z1-z0-.12,X,.6,(z0+z1)/2,{c:SOIL});for(let z=z0+.3;z<z1-.2;z+=.52){const k=Math.round(z*3);rnd(k)<.5?mound(b,X-.04,.6,z,.42+.16*rnd(k+1),k%5):rnd(k)<.85?tuft(b,X,.6,z,.6,k%5):lantern(b,X,.6,z,.62,k%5)}}
+   const X=-40.52,bed=(z0,z1)=>{b.chamfer(.66,.56,z1-z0,X,.28,(z0+z1)/2,{c:[WOOD2,WOOD],r:.05});b.box(.72,.06,z1-z0+.06,X,.56,(z0+z1)/2,{c:ORANGE});b.box(.54,.04,z1-z0-.12,X,.6,(z0+z1)/2,{c:SOIL});for(let z=z0+.3;z<z1-.2;z+=.62){const k=Math.round(z*3);rnd(k)<.5?mound(b,X-.04,.6,z,.42+.16*rnd(k+1),k%5):rnd(k)<.85?tuft(b,X,.6,z,.6,k%5):lantern(b,X,.6,z,.62,k%5)}}
    for(const [a,c] of[[21.6,31.8],[33.0,43.6]]){bed(a,c)
      for(let z=a+.25;z<c;z+=.62)b.cyl(.012,2.35,-40.28,1.75,z,{c:'#aeb8c4',n:4});for(const h of[1.1,2.0,2.85])b.box(.03,.03,c-a,-40.28,h,(a+c)/2,{c:'#aeb8c4'})
-     for(let i=0;i<46;i++){const z=a+(c-a)*rnd(i*5+a),h=.7+2.1*Math.pow(rnd(i*3+c),1.3)*(.55+.45*Math.abs(sin(z*1.1)));b.ball(.21+.1*rnd(i),-40.36,h,z,{c:LEAF[i%5],detail:0,s:[.6,.85,1]});if(i%6===0)b.ball(.06,-40.5,h+.05,z+.1,{c:BLOOM[(i/6)%5|0],gem:1})}}
+     for(let i=0;i<20;i++){const z=a+(c-a)*(i+rnd(i*5+a))/20,h=.7+2.1*Math.pow(rnd(i*3+c),1.3)*(.55+.45*Math.abs(sin(z*1.1)));b.ball(.33+.1*rnd(i),-40.36,h,z,{c:LEAF[i%5],detail:0,s:[.6,.85,1]});if(i%6===0)b.ball(.06,-40.5,h+.05,z+.1,{c:BLOOM[(i/6)%5|0],gem:1})}}
    // trained trees: a straight trunk, three pairs of level arms, fruit like small lamps
    for(const [n,z] of[[0,24.6],[1,29.4],[2,37.2]]){const F=['#ff9a52','#ff7f9f','#ffd54a'][n];b.bar([[-40.55,.5,z],[-40.5,1.6,z+.04],[-40.5,2.75,z]],t=>.085-.04*t,{c:['#5f3d2c','#8f6449'],n:7})
      for(const [k,h] of[1.1,1.75,2.4].entries())for(const s of[-1,1]){const L=1.75-k*.25;b.bar([[-40.5,h-.12,z],[-40.52,h,z+s*.35],[-40.52,h+.04,z+s*L]],t=>.05-.025*t,{c:'#7a5038',n:5});for(let i=0;i<6;i++){const q=z+s*(.35+i*(L-.35)/5);b.ball(.2,-40.55,h+.13+.05*(i%2),q,{c:LEAF[(i+k+n)%5],detail:0,s:[.7,.8,1.1]});if(i%2)b.ball(.095,-40.68,h-.12,q+.08,{c:F,detail:0});if(i===3)b.ball(.05,-40.72,h+.12,q,{c:WARM,glow:true,gem:1})}}}

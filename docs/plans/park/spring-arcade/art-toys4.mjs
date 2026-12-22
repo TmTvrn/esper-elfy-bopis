@@ -8,6 +8,7 @@
 //  G1 Relay Works (level 0)     #380-381 PHASE CORE dial controller, east end of the north wall run          (-6.2, 80.1)
 //  R3 Skiff Works (level 0)     #386 GLIDEPRINTS hoverboard on a print backdrop, north of the hover gear stage (33.0, 68.0)
 //  A4 High Orchard (level 2)    #400 TUGGLE telekinesis toy, east of the Updraft Sky Seeds table (#398)       (33.0, 42.12)
+import {thin} from './park/thin.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import gpArt from './logos/prevn46-glideprints-backdrop.jpg?inline'      // N46 Neon study, 2:1 crop
@@ -1212,17 +1213,10 @@ function relayWorks(){
  label(-14,1.425,71.971,3.435,.772,2,162,1020,252)
  // Front pitches on G1/I (atlas + feature kits), twin paint assortments & 30 boxed walker kits on G1/W.
  // Keep cast tabs clear!
- for(let i=0;i<11;i++){
+ for(let i=4;i<11;i++){ // the west end stays open for the model paints
   const x=-13.52+i*.4
   label(x,.71,75.551,.344,.44,128*(i%8)+2,722+152*Math.floor(i/8),124,148)
   if(i%3===1)path([[x-.077,.927,75.628],[x-.06,.982,75.628],[x+.06,.982,75.628],[x+.077,.927,75.628]],.021,.026,gold)
- }
- // Wide feature boxes on G1/I upper/lower front pitches (BOLT CREW, DUEL PLAYSET, PHASE CORE, ADD-ONS)
- for(let i=0;i<3;i++){
-  const wIdx=i%4
-  label(-14.68+i*.52,1.28,75.551,.492,.381,514+(wIdx%2)*256,434+Math.floor(wIdx/2)*136,252,132)
-  const wIdx2=(i+1)%4
-  label(-13.13+i*.38,1.18,75.551,.363,.193,514+(wIdx2%2)*256,434+Math.floor(wIdx2/2)*136,252,132)
  }
  for(let i=0;i<15;i++)for(let j=0;j<2;j++){
   const k=(Math.floor(i/2)+j*5)%16
@@ -1240,7 +1234,7 @@ function relayWorks(){
  plates.setAttribute('position',new T.Float32BufferAttribute(print,3))
  plates.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
  const enamel=new T.Mesh(mkGeo(pos,rgb,idx),new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
- enamel.name='Relay Works · magnetic assembly and tabletop duel'
+ enamel.name='Relay Works · magnetic assembly and tabletop duel';thin(enamel)
  const designs=new T.Mesh(plates,paper)
  designs.name='Relay Works · enamel sign, pixel duel, blueprint and carton wraps'
  const glowFx=new T.Mesh(mkGeo(gPos,gRgb,gIdx),new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.26,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}))

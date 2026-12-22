@@ -4,6 +4,7 @@ import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 import {since} from './turn.mjs'
 import {ctx} from '../model.mjs'
+import {source,cueAt} from './sound.mjs'
 const GO='#f0bd55',GO2='#94642a',WARM='#ffe39a',TE='#157a80',TE1='#0d4a54',CREAM='#fff0d0',JADE='#3df0b4'
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
 /** 0 outside the act, 1 in the middle; a and b are the seconds to come and go. */
@@ -47,4 +48,9 @@ export function acts(){
  // Game Night: both dice leave the table, spin and come down on six; the lamp star over the room turns all the time.
  const D=['a','b'].map(k=>find('Game Night · die '+k)),star=find('Game Night · lamp star')
  every(t=>{const s=since(0,78.6),e=env(s,9,.1,.1);D.forEach((d,i)=>{if(!d)return;const u=(s-.3-i*.35)/2.6,n=Math.floor(u),f=u-n,on=e&&u>0&&n<3,h=on?[1.15,.7,.3][n]*4*f*(1-f):0;d.position.y=(d.userData.y??=d.position.y)+h;const r=on?ease(u/3):0;d.rotation.x=tau*4*r;d.rotation.z=tau*2*r});if(star){star.rotation.y=t*.35+tau*2*ease(s/9)*(e?1:0)}})
+ // What you hear: one near sound for each land, and once an hour the sound of its act.
+ for(const [id,x,y,z,wait] of [['yard',12.8,1.6,66.3,.4],['skiff',35,4,70.9,1],['dig',4.6,1.4,66,0],['ink',20.6,1.8,60,0],['tumble',35.3,1,30.4,0],['games',.6,1,78.5,.3]]){
+  source('near_'+id,x,y,z);let told=true
+  every(()=>{const s=since(x,z);if(s<0)told=false;else if(!told&&s>=wait){told=true;if(s<wait+2)cueAt('act_'+id,x,y,z)}})
+ }
 }

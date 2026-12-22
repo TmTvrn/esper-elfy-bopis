@@ -43,6 +43,9 @@ export function rail(){
  for(const [x0,x1,z] of [[40.3,57.8,12.75],[45.84,57.8,19.25],[40.3,45.9,21.05]])slab(x0,x1,z-.06,z+.06,0,.016,'#f0bd55')
  slab(45.78,45.9,19.19,21.11,0,.016,'#f0bd55');slab(45.78,45.9,12.75,19.25,0,.014,'#8a6478')
 
+ // and on from it to the Coral gate
+ paving(48.9,51.7,19.25,21.6,.01,['#d9a58c','#e6b89a','#cf9680','#eec4a0'],'#8a6478',1.4,1.17)
+
  // ---- platform ----
  paving(60.8,67.3,1,35,.016,['#f2c58f','#f7d3a0','#eab27f','#f9dcae'],'#a5705c',1.3,1.4)
  slab(60.6,60.8,1,35,-.2,.05,'#c4633f')
@@ -58,12 +61,12 @@ export function rail(){
  for(const x of [69.35,70.65])slab(x-.05,x+.05,0,55,-.02,.07,'#b39cb0')
  // ramps to the doors, and arrows that say where to stand
  for(const d of DOORS){
-  const x0=65.5,x1=68.43,rise=.23,a=Math.atan2(rise,x1-x0)
+  const x0=63.6,x1=68.43,rise=.23,a=Math.atan2(rise,x1-x0)
   box((x0+x1)/2,rise/2+.004,d,Math.hypot(x1-x0,rise),.05,1.4,'#d8876e',0,0,a)
   for(const s of [-1,1])box((x0+x1)/2,rise/2+.036,d+s*.66,Math.hypot(x1-x0,rise),.02,.08,'#8c3f30',0,0,a)
   box(67.9,.205,d,.9,.02,1.2,'#22506a',0,0,a)
   for(const s of [-1,1])box(68.3,.245,d+s*.5,.14,.02,.14,'#69ffe1',0,0,a,true)
-  for(const k of [0,.42])for(const s of [-1,1])box(64.2+k,.025,d+s*.17,.1,.012,.48,'#ff9238',0,s*.75,0)
+  for(const k of [0,.42])for(const s of [-1,1])box(62.6+k,.025,d+s*.17,.1,.012,.48,'#ff9238',0,s*.75,0)
  }
 
  // ---- canopy: five arched bays in the orange livery, posts behind the waiting strip ----
@@ -113,37 +116,29 @@ export function rail(){
 
  // ---- two garden terraces, 0.3 m up, behind low rock walls ----
  const terrace=(x0,x1,z0,z1,tones,joint,rock,cap,gaps)=>{
-  paving(x0,x1,z0,z1,.3,tones,joint,1.15,1.15)
+  paving(x0,x1,z0,z1,.014,tones,joint,1.15,1.15)
   const run=(ax,az,bx,bz,side)=>{const len=Math.hypot(bx-ax,bz-az),P=t=>[ax+(bx-ax)*t/len,az+(bz-az)*t/len];let s=0
    for(const [g0,g1] of [...(gaps[side]||[]),[len,len]]){if(g0-s>.2)stones(...P(s),...P(g0),0,.72,rock,cap);s=g1}}
   run(x0,z0,x1,z0,'s');run(x0,z1,x1,z1,'n');run(x0,z0,x0,z1,'w');run(x1,z0,x1,z1,'e')
  }
  const rocks=['#8b5a8e','#6d4a7a','#a96f86','#5d3b86','#c67a50'],blues=['#6b5b92','#5d4f8a','#8579b0','#4a3f72','#7a86b8']
  // Coral: warm. Steps and a ramp from the walk, a plank bridge north over the brook.
- terrace(45,57.6,21.6,31.6,['#e98f77','#f2a88b','#dd7f72','#f7bb98'],'#8c3f30',rocks,'#e6a56a',{s:[[4,6.5],[7.6,9]],n:[[5,7]]})
+ terrace(45,57.6,21.6,31.6,['#e98f77','#f2a88b','#dd7f72','#f7bb98'],'#8c3f30',rocks,'#e6a56a',{s:[[3.9,6.7]],n:[[4.6,7.4]]})
  // Moon: cool, with its own steps and ramp from the path.
- terrace(45,57.6,37,50.6,['#a6abdc','#bcc2ea','#9196ca','#cdd2f2'],'#4a3f72',blues,'#c9c2e8',{s:[[5,7]],e:[[3,4.4],[7,9.6]]})
- const step=(x0,x1,z0,z1,y,c)=>{slab(x0,x1,z0,z1,0,y,c);slab(x0,x1,z0,z0+.07,y,y+.006,gold)}
- step(49,51.5,20.7,21.6,.15,'#cf9680');step(49,51.5,21.2,21.6,.3,'#e6b89a')
- // ramp up from the east, along the walk, with its landing at the gate
- box(55.9,.14,20.75,3.62,.04,1.25,'#e6b89a',0,0,-Math.atan2(.3,3.6))
- slab(52.6,54.1,20.1,21.6,0,.3,'#d9a58c')
- for(let x=54.2;x<57.8;x+=1.2){const y=.3*(57.7-x)/3.6;beam([x,y,20.12],[x,y+.92,20.12],.05,steel);beam([x,y+.92,20.12],[x+1.2,y+.92-.1,20.12],.06,gold)}
- step(58.5,58.95,44,46.6,.15,'#9196ca');step(57.6,58.5,44,46.6,.3,'#bcc2ea')
- box(59.4,.14,40.7,3.62,.04,1.3,'#a6abdc',0,0,0);slab(57.6,58.1,40,41.4,0,.3,'#a6abdc')
+ terrace(45,57.6,37,50.6,['#a6abdc','#bcc2ea','#9196ca','#cdd2f2'],'#4a3f72',blues,'#c9c2e8',{s:[[4.6,7.4]],e:[[3,5.6],[7,9.6]]})
  // gate posts with a name over each way in
  const gate=(x0,x1,z,c)=>{for(const x of [x0,x1]){box(x,.55,z,.34,1.1,.42,c);beam([x,1.1,z],[x,2.75,z],.09,steel);put('stone',x,2.95,z,.24,.34,.24,'#ffe39a',0,0,0,true)}
   slab(x0,x1,z-.05,z+.05,2.3,2.78,'#2c2348');slab(x0-.1,x1+.1,z-.08,z+.08,2.78,2.86,gold)}
  gate(48.8,51.7,21.55,'#c4633f');gate(49.6,52.4,37.05,'#6b5b92')
- // plank bridge over the brook
- for(let z=31.6,i=0;z<36.95;z+=.3,i++)slab(50.05,51.95,z+.015,z+.285,.22,.31,i%2?'#9a6a48':'#b58258')
- for(const x of [50.05,51.95]){for(let z=31.7;z<37;z+=1.7){beam([x,.2,z],[x,1.2,z],.08,'#62412f');put('stone',x,1.26,z,.14,.14,.14,gold)}beam([x,1.14,31.7],[x,1.14,36.8],.07,gold);beam([x,.75,31.7],[x,.75,36.8],.04,'#62412f')}
+ // a flush plank bridge over the brook, 2.4 m wide
+ for(let z=31.6,i=0;z<36.95;z+=.3,i++){const m=Math.min(37,z+.285),top=Math.min(.062,.016+.05*Math.max(0,Math.min(z+.15-31.6,37-z-.15)));slab(49.8,52.2,z+.015,m,top-.032,top,i%2?'#9a6a48':'#b58258')}
+ for(const x of [49.75,52.25]){for(let z=31.7;z<37;z+=1.7){beam([x,0,z],[x,1.0,z],.08,'#62412f');put('stone',x,1.06,z,.14,.14,.14,gold)}beam([x,.94,31.7],[x,.94,36.8],.07,gold);beam([x,.55,31.7],[x,.55,36.8],.04,'#62412f')}
 
  // ---- the brook ----
  const brook=[[41.3,34.5],[43,34.2],[45.5,34.6],[48,33.9],[51,34.4],[53.5,33.9],[56,34.6],[58.4,34.3],[60.2,34.3]]
  ribbon({level:'0',y:.04,path:brook,w:1.2,speed:.7,tone:'spring',foam:.25})
  for(let i=1;i<brook.length;i++){const [ax,az]=brook[i-1],[bx,bz]=brook[i]
-  for(let t=0;t<1;t+=.19)for(const s of [-1,1]){const x=ax+(bx-ax)*t,z=az+(bz-az)*t+s*(.7+h(x,s)*.16);if(x>57.7&&x<60.8||Math.abs(x-51)<1.1)continue
+  for(let t=0;t<1;t+=.19)for(const s of [-1,1]){const x=ax+(bx-ax)*t,z=az+(bz-az)*t+s*(.7+h(x,s)*.16);if(x>57.7&&x<60.8||Math.abs(x-51)<1.45)continue
    put('stone',x,.05,z,.26+h(x,z)*.32,.12+h(z,x)*.16,.22+h(x,7)*.24,pick([...rocks,'#b39cb0'],x,z),0,h(x,z)*6,0)}}
  // the path crosses on a slab
  slab(57.8,60.8,33.4,35.2,.05,.1,'#dcc4c2');for(const x of [57.9,60.7])slab(x-.08,x+.08,33.3,35.3,.1,.22,'#6d4a7a')
@@ -156,23 +151,23 @@ export function rail(){
  for(const [n,x,z,s] of [['reed',42.6,33.3,1],['reed',43.8,35.5,1.1],['reed',47,35.4,.8],['reed',55,33.1,.9],['reed',57,35.6,1],['tuft',45,33.2,1.6],['tuft',53,35.6,1.5],['tuft',49,33,1.3]])place(n,'out',x,0,z,x,s)
 
  // ---- tables and planting ----
- for(const [x,z] of [[47.6,24.4],[54.4,25.2],[50.6,28.8]])place('picnic_out','out',x,.3,z,h(x,z)*6)
- for(const [x,z] of [[48,40.6],[54.3,41.2],[47.8,46.8],[54.2,47]])place('picnic_out','out',x,.3,z,h(x,z)*6)
+ for(const [x,z] of [[47.6,24.4],[54.4,25.2],[50.6,28.8]])place('picnic_out','out',x,.014,z,h(x,z)*6)
+ for(const [x,z] of [[48,40.6],[54.3,41.2],[47.8,46.8],[54.2,47]])place('picnic_out','out',x,.014,z,h(x,z)*6)
  // raised beds in the terrace corners, one small tree each
  for(const [x,z,n,s] of [[46.2,30.2,'otree_b',.5],[56.3,30.2,'shrub_b',.8],[46.2,23,'shrub_a',.8],[46.3,49.2,'otree_b',.55],[56.2,49.2,'otree_c',.45],[56.3,38.5,'shrub_c',.7]]){
-  slab(x-.8,x+.8,z-.8,z+.8,.3,.62,'#6d4a7a');slab(x-.72,x+.72,z-.72,z+.72,.62,.66,soil)
-  place(n,'out',x,.64,z,h(x,z)*6,s);for(let i=0;i<4;i++)place('tuft','out',x+(i%2?.6:-.6),.64,z+(i<2?.6:-.6),i,1)
+  slab(x-.8,x+.8,z-.8,z+.8,0,.36,'#6d4a7a');slab(x-.72,x+.72,z-.72,z+.72,.36,.4,soil)
+  place(n,'out',x,.38,z,h(x,z)*6,s);for(let i=0;i<4;i++)place('tuft','out',x+(i%2?.6:-.6),.38,z+(i<2?.6:-.6),i,1)
  }
  // coral garden: a branching sculpture in a bed of its own
  const branch=(x,y,z,dx,dz,len,r,c,n)=>{const q=[x+dx*len,y+len,z+dz*len];beam([x,y,z],q,r,c);if(n){for(const s of [-1,1])branch(...q,dx+s*.55,dz+s*.3*(n%2?1:-1),len*.74,r*.68,c,n-1)}else put('stone',...q,r*2.6,r*2.6,r*2.6,'#ffd0c0',0,0,0,true)}
- stones(51.6,25.8,53.6,25.8,.3,.62,rocks,'#e6a56a');stones(51.6,27.4,53.6,27.4,.3,.62,rocks,'#e6a56a')
- slab(51.6,53.6,25.8,27.4,.3,.52,soil2)
- branch(52.2,.5,26.6,-.15,0,.75,.17,'#ff7a70',2);branch(53.1,.5,26.5,.2,.1,.55,.12,'#ff8fc0',2)
+ stones(51.6,25.8,53.6,25.8,0,.36,rocks,'#e6a56a');stones(51.6,27.4,53.6,27.4,0,.36,rocks,'#e6a56a')
+ slab(51.6,53.6,25.8,27.4,0,.26,soil2)
+ branch(52.2,.24,26.6,-.15,0,.75,.17,'#ff7a70',2);branch(53.1,.24,26.5,.2,.1,.55,.12,'#ff8fc0',2)
  // moon garden: a crescent standing in a pool of pale stones
- slab(49.9,52.5,43.2,45.6,.3,.55,'#6b5b92');slab(50.05,52.35,43.35,45.45,.55,.58,'#dfe3fa')
+ slab(49.9,52.5,43.2,45.6,0,.27,'#6b5b92');slab(50.05,52.35,43.35,45.45,.27,.3,'#dfe3fa')
  for(let i=0;i<=16;i++){const t=.75+i/16*4.5,r=1.05,w=.12+.34*Math.sin(Math.PI*i/16)
-  box(51.2+Math.cos(t)*r,1.75+Math.sin(t)*r,44.4,.34,w,.2,'#ffe9a8',0,0,t+Math.PI/2,true)}
- for(const [x,y] of [[52.1,2.5],[52.35,1.7],[51.6,2.05]])put('stone',x,y,44.4,.12,.18,.12,'#bde8ff',0,0,0,true)
+  box(51.2+Math.cos(t)*r,1.47+Math.sin(t)*r,44.4,.34,w,.2,'#ffe9a8',0,0,t+Math.PI/2,true)}
+ for(const [x,y] of [[52.1,2.22],[52.35,1.42],[51.6,1.77]])put('stone',x,y,44.4,.12,.18,.12,'#bde8ff',0,0,0,true)
 
  // ---- on the hour: moon lamps along the Moon terrace, and the departure flaps turn over ----
  const moons=[];for(let i=0;i<9;i++){const x=46+i*1.35;if(x>49.4&&x<52.6)continue;moons.push([x,.98,37]);beam([x,.7,37],[x,.9,37],.04,gold)}

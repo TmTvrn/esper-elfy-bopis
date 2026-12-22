@@ -1,7 +1,7 @@
 // Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 const PAPER='#f6e5c0',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',BRASS='#dba445',BRASS2='#7c4f22',WOOD='#2b2456',WOOD2='#4a3f8c',TEAL='#1f8f8c',TEAL2='#11575c',INK='#191426'

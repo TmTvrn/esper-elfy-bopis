@@ -12,6 +12,7 @@ import {packGeometry,SHAPES,ROUND,STACKS,HANGS} from './packs.mjs'
 import {assign} from './relocate.mjs'
 import {drawFixtures} from './pantry.mjs'
 import {MINIS} from './minis.bin.mjs'
+import {bay,strip,card,buildLight} from './shelflight.mjs'
 
 const P=DATA.products
 // Islands whose front is already a display: stock goes on the far side only.
@@ -67,7 +68,6 @@ export function dress(run){
   const blocks=DATA.blocks[tag], C=DATA.depts[p]
   const island=tag.endsWith('/I')&&depth>=.85
   const decks=[...new Set(blocks.map(b=>b[0]))].sort((a,b)=>a-b).map(v=>v/1000)
-  const dark='#1f1834'
   // planks stop short of any face that stands through them
   const spans=y=>{const cut=faces.filter(f=>!/^(atlas|brief)\//.test(f.key)&&f.y<y-.025&&f.y+f.h>y+.02).map(f=>[f.x-f.w/2-.01,f.x+f.w/2+.01]).sort((a,b)=>a[0]-b[0])
     const out=[];let x=.04;for(const [a,b] of cut){if(a-x>.06)out.push([x,a]);x=Math.max(x,b)}if(L-.04-x>.06)out.push([x,L-.04]);return out}
@@ -78,9 +78,11 @@ export function dress(run){
     part(u,y-.012,V_(.004+dp/2),len,.022,dp,C.board)
     part(u,y-.004,V_(-.004),len,.02,.012,C.lip)
     part(u,y-.033,V_(-.001),len,.034,.008,C.rail)
-    // dark under the board: the depth behind the front pack
-    if(y>.3)part(u,y-.058,V_(Math.min(vmax+.01,depth-.06)),len,.07,.008,dark)
+    if(y>.3)glowStrip(a,b,y-.05,V_(-.003))
   }
+  const glowStrip=(a,b,y,v)=>strip(run.l,[run.where(a,y-.014,v),run.where(b,y-.014,v),run.where(b,y,v),run.where(a,y,v)],p)
+  const panel=(a,b,y0,y1,v)=>bay(run.l,[run.where(a,y0,v),run.where(b,y0,v),run.where(b,y1,v),run.where(a,y1,v)],p)
+  const backed=['wall','ledge','cubby','peg','cold'].includes(fam)||(wall&&(fam==='glass'||fam==='rail'))
   const ticket=(u,y,mirror,h)=>{const v=mirror?depth+.008:-.008
     part(u,y-.033,v,.082,.03,.004,'#fffaf0');part(u-.014,y-.033,v+(mirror?.003:-.003),.036,.012,.002,'#2a2346');part(u+.026,y-.033,v+(mirror?.003:-.003),.014,.014,.002,['#e3394f','#2c9c8c','#e8892b'][h%3])}
   const far=FAR.has(tag), sides=far?[true]:island?[false,true]:[false]
@@ -93,6 +95,13 @@ export function dress(run){
   }
   const pick=(deptSpots[p]??=[])
   const top=y=>{const i=decks.indexOf(y);return i<decks.length-1?decks[i+1]-.034:Math.max(y+.3,high-.135)}
+  // every bay gets a pale back that is brightest under the strip above it; islands get one down their spine
+  decks.forEach((y,i)=>{
+    const last=i===decks.length-1, hi=last&&!backed?Math.min(top(y),y+.36):top(y)
+    if(backed)for(const [a,b] of spans(y))panel(a,b,y-.002,hi,depth-(fam==='ledge'?.073:.043))
+    else if(island)for(const [a,b] of spans(y))for(const m of sides)panel(a,b,y-.002,hi,depth/2+(m?.004:-.004))
+    if(last&&backed)glowStrip(.05,L-.05,hi,.012)
+  })
   if(tag==='L5/I'&&decks.includes(1.15))parade(run,1.15)
   blocks.forEach((bk,bi)=>{
     const [dm,xm,key,n,deepest,wm,hm,dmm]=bk
@@ -174,7 +183,7 @@ function clip(world){
       if(!near(bb).size)continue
       const cand=[...found]
       for(let t=0;t<n;t++){
-        const [a,b,c]=[0,1,2].map(k=>ix?ix.getX(3*t+k):3*t+k)
+        const a=ix?ix.getX(3*t):3*t,b=ix?ix.getX(3*t+1):3*t+1,c=ix?ix.getX(3*t+2):3*t+2
         tri.a.fromBufferAttribute(pos,a).applyMatrix4(W);tri.b.fromBufferAttribute(pos,b).applyMatrix4(W);tri.c.fromBufferAttribute(pos,c).applyMatrix4(W)
         tb.makeEmpty().expandByPoint(tri.a).expandByPoint(tri.b).expandByPoint(tri.c)
         for(const q of cand)if(!q.hit&&q.box.intersectsBox(tb)&&q.box.intersectsTriangle(tri))q.hit=o.parent.name+'/'+o.name
@@ -199,12 +208,61 @@ function material(){
       else if(vPaint.a<2.5) diffuseColor.rgb=vPaint.rgb;
       else diffuseColor.rgb=mix(vColor.rgb,vec3(1.),.5);`).replace('#include <emissivemap_fragment>',
       `#include <emissivemap_fragment>
-      totalEmissiveRadiance+=diffuseColor.rgb*(vPaint.a>.5&&vPaint.a<1.5?.16:.04);`)
+      totalEmissiveRadiance+=diffuseColor.rgb*(vPaint.a>.5&&vPaint.a<1.5?.48:.27);`)
   }
   mat.customProgramCacheKey=()=>'park-fill'
   return mat
 }
-const matrixOf=(q,M=new T.Matrix4())=>M.compose(V(q.x,q.y,q.z),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),q.ang),new T.Vector3(q.w,q.h,q.d))
+const UP=new T.Vector3(0,1,0), FLAT=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-Math.PI/2)
+function matrixOf(q,M=new T.Matrix4()){
+  const turn=new T.Quaternion().setFromAxisAngle(UP,q.ang),at=V(q.x,q.y,q.z)
+  if(q.lie){at.add(new T.Vector3(0,q.d/2,q.h/2).applyQuaternion(turn));turn.multiply(FLAT)}
+  return M.compose(at,turn,new T.Vector3(q.w,q.h,q.d))
+}
+/** The light quads and cards drawn in the old plan follow their rooms too. */
+function moveQuads(list){
+  const p=new T.Vector3()
+  const els=list.map((o,i)=>{const [x,y,z]=o.p.reduce((a,q)=>a.map((v,k)=>v+q[k]/4),[0,0,0]);return {o,l:o.level,x,y,z,sec:0,seq:i,fixed:o.own}})
+  for(const {o,r} of assign(els)){
+    if(!r||r.still)continue
+    if(r.drop){o.gone=true;continue}
+    o.p=o.p.map(([x,y,z])=>{p.set(x,y,-z).applyMatrix4(r.m);return [p.x,p.y,-p.z]});o.level=r.to
+  }
+}
+// A shop in use: about every 12 m of shelf a guest has just been there. One pack turned, one left lying, one brought
+// over from another land with a card asking for it to be taken home. Nothing goes on the floor.
+function alive(live){
+  const shelves=new Map(), slot=q=>q.run+':'+q.block+':'+q.slot+':'+q.mirror, stacked=new Set(live.filter(q=>q.stack===1).map(slot))
+  for(const q of live){
+    if(q.sale||q.ghost||q.display||q.gap||q.messy)continue
+    if(q.stack===0&&stacked.has(slot(q)))continue
+    const k=q.run+':'+q.deck+':'+q.mirror;(shelves.get(k)||shelves.set(k,[]).get(k)).push(q)
+  }
+  let along=0,next=5,n=0
+  const was=ctx.plan;ctx.plan=true
+  for(const k of [...shelves.keys()].sort())for(const q of shelves.get(k)){
+    along+=q.w+.015
+    if(along<next)continue
+    const kind=n%3
+    if(kind===0){q.turn+=1.05;q.ang+=1.05;q.d=Math.min(q.d,q.w);q.messy=true}
+    else if(kind===1){
+      if(q.h>.3||q.d>.3||['jar','bottle','can','drum','tin','capsule','bucket','tube','hex'].includes(q.shape))continue
+      q.lie=true;q.messy=true
+    }else{
+      const land=q.run.split('/')[0]
+      const pool=Object.entries(P).filter(([k,p])=>p.dept!==land&&['carton','gamebox','tin','headerbag','jar'].includes(p.shape)&&p.w/1000<=q.w&&p.h/1000<=q.h&&p.h>90)
+      // never the last but one of its own line: a picker must still find it
+      if(!pool.length||live.filter(o=>o.product===q.product&&!o.gap&&!o.ghost&&!o.display).length<3)continue
+      const [key,p]=pool[hash(q.id)%pool.length]
+      Object.assign(q,{product:key,shape:p.shape,w:p.w/1000,h:p.h/1000,d:Math.min(q.d,p.d/1000),display:true,returned:true})
+      card(q.level,{x:q.x+Math.sin(q.ang)*(q.d/2+.04),y:q.y-.034,z:q.z-Math.cos(q.ang)*(q.d/2+.04),ang:q.ang,w:.19,h:.05},[['please take me home',.8,'#7a1840']],'#fff08a')
+      q.ang+=.3
+    }
+    ;(fillStats.spots??=[]).push([['turned','lying','returned'][kind],q.level,q.run,+q.x.toFixed(2),+q.y.toFixed(2),+q.z.toFixed(2),+q.ang.toFixed(2)])
+    n++;next=along+12
+  }
+  ctx.plan=was;fillStats.shelfMetres=Math.round(along);fillStats.visits=n
+}
 // The runs are drawn where the old plan had them. Every pack follows its room, as the shelf under it does.
 function follow(){
   const p=new T.Vector3()
@@ -235,10 +293,32 @@ function build(){
     if(q.slot!==keep){if(q.ghost)q.hit='empty';else{q.gap=true;q.sparse=true}}
   }
   const live=queue.filter(q=>!q.hit)
+  alive(live)
   for(const q of queue)if(q.hit&&q.hit!=='empty'&&!q.ghost){fillStats.clipped++;const r=fillStats.byRun[q.run]??={};r[q.hit]=(r[q.hit]||0)+1}
-  shared=material();geo=Object.fromEntries([...SHAPES.map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
+  shared=material();geo=Object.fromEntries([...[...SHAPES,'brick'].map(s=>[s,packGeometry(s)]),...MINIS.map(m=>['fig_'+m.slug,figureShape(m)])])
   for(const l of [...new Set(live.map(q=>q.level))])meshes[l]=batch(live.filter(q=>q.level===l),l)
+  fillStats.light=buildLight(moveQuads)
   queue.length=0
+}
+// Packs farther than 16 m from the eye are drawn as plain printed boxes; they change back when it comes near.
+const FARTHER=16
+function thin(mesh,list,brick){
+  const eye=new T.Vector3(),last=new T.Vector3(1e9,0,0),base=mesh.onBeforeRender
+  mesh.userData.drawn={triangles:0,full:0}
+  mesh.onBeforeRender=function(renderer,scene,camera,...rest){
+    if(camera.isPerspectiveCamera&&camera.position.y<500){
+      mesh.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld))
+      if(eye.distanceToSquared(last)>1){
+        last.copy(eye);const d=mesh.userData.drawn;d.triangles=d.full=0
+        for(const o of list){
+          const near=eye.distanceToSquared(o.at)<FARTHER*FARTHER
+          if(near!==o.near){o.near=near;mesh.setGeometryIdAt(o.id,near?o.geo:brick)}
+          if(mesh.getVisibleAt(o.id)){d.triangles+=near?o.tris:12;d.full+=near?1:0}
+        }
+      }
+    }
+    return base.call(this,renderer,scene,camera,...rest)
+  }
 }
 function record(q,mesh,inst,where,gap){
   let id=q.id||q.run+':'+q.product+':'+inst
@@ -307,9 +387,11 @@ function batch(list,l){
   for(const s in geo)ids[s]=mesh.addGeometry(geo[s])
   mesh.name='packs';mesh.sortObjects=mesh.frustumCulled=mesh.perObjectFrustumCulled=false;mesh.userData.settled=true;mesh.userData.noClip=true
   let tris=0
+  const lod=[]
   for(const q of list){
     const id=mesh.addInstance(ids[q.shape]),p=P[q.product]
     mesh.setMatrixAt(id,matrixOf(q))
+    lod.push({id,geo:ids[q.shape],tris:geo[q.shape].attributes.position.count/3,near:true,at:V(q.x,q.y+q.h/2,q.z)})
     col.set(p.col[0]);mesh.setColorAt(id,c4.set(col.r,col.g,col.b,p.cell))
     const where={level:l,run:q.run,deck:q.deck,x:+q.x.toFixed(3),y:+q.y.toFixed(3),z:+q.z.toFixed(3),ang:+q.ang.toFixed(3),product:q.product}
     let gap=null
@@ -321,8 +403,9 @@ function batch(list,l){
       gap.need++;gap.ids.push(id)
     }else{tris+=geo[q.shape].attributes.position.count/3;fillStats.packs++}
     if(!q.display)record(q,mesh,id,where,gap)
-    if(q.messy){untidy.push({...where,id});home.set(l+':'+id,{...q,ang:q.ang-(q.turn-(q.mirror?Math.PI:0))})}
+    if(q.messy){untidy.push({...where,id});home.set(l+':'+id,{...q,lie:false,ang:q.ang-(q.turn-(q.mirror?Math.PI:0))})}
   }
+  thin(mesh,lod,ids.brick)
   ctx.group('fit'+l).add(mesh)
   const n=fillStats.levels[l]??={instances:0,triangles:0};n.instances+=list.length;n.triangles+=tris
   return mesh
@@ -337,7 +420,7 @@ export function shelfPacks(list){
     const key=bare(o.product),p=P[key]
     if(!p)return null
     const q={level:String(o.level),run:o.run||'shelf',product:key,shape:p.shape,w:o.w??p.w/1000,h:o.h??p.h/1000,d:o.d??p.d/1000,x:o.x,y:o.y,z:o.z,ang:o.ang||0,
-      id:o.id||'shelf:'+(packs++),facing:o.facing,row:o.row||0,plan:true,sale:true}
+      id:o.id||'shelf:'+(packs++),facing:o.facing,row:o.row||0,plan:true,sale:true,display:o.display}
     return q
   })
   const good=made.filter(Boolean)

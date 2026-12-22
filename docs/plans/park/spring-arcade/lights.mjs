@@ -81,10 +81,11 @@ export function nightRig(){
  // Feature: the rock seam under the brow, lit from floor level on its outer face.
  for(const x of [-4.25,4.25])rake(g,[x*2.1,.25,3.5],[x,2.2,7],60,WARM,.6,14)
  // Path: courts get a pool and a lamp; the main axis gets pools only.
- for(const [l,x,z] of D.clearings)if(l==='0')path(g,x,0,z,2.6,10)
- for(const z of [3,8.5])path(g,0,0,z,1.8)
+ // The present plan has its own lamps, and park/light.mjs draws the pools under them.
+ const old=!ctx.P?.streets
+ if(old){for(const [l,x,z] of D.clearings)if(l==='0')path(g,x,0,z,2.6,10);for(const z of [3,8.5])path(g,0,0,z,1.8)}
  // Paid exit: a warm pool at the lane mouth and one at the door, so the way out reads at night.
- path(g,-17,0,3.2,2.2,8);path(g,-21,0,8.5,1.6)
+ if(old){path(g,-17,0,3.2,2.2,8);path(g,-21,0,8.5,1.6)}
  // Sluice: keep it the darkest public street. A green-gold side light on the hand,
  // pools along the dry grating every 5 m and nothing else.
  for(let z=20;z<=40;z+=5)path(g,-34,0,z,1.5)
@@ -120,11 +121,11 @@ export function nightRig(){
  rake(g,[-15.78,10.24,7.14],[-17.8,7.08,7.8],25,'#ffc994',.63,6)
  rake(g,[-15.34,10,9.1],[-16.97,8.8,10.92],12,'#ffde98',.55,5)
  rake(g,[9,10.72,51.3],[10,8.42,54],23,'#9fffd6',.61,7)
- for(const [l,x,z] of D.clearings)if(l==='1')path(g,x,6,z,2.4,8)
+ if(old)for(const [l,x,z] of D.clearings)if(l==='1')path(g,x,6,z,2.4,8)
  // Windows: the canteen and dining edge glow toward the spring from across the void.
- for(let x=-12;x<=18;x+=6)path(g,x,6,4.2,1.6)
+ if(old)for(let x=-12;x<=18;x+=6)path(g,x,6,4.2,1.6)
  g=grp('2')
- for(const [l,x,z] of D.clearings)if(l==='2')path(g,x,12,z,2.2,8)
+ if(old)for(const [l,x,z] of D.clearings)if(l==='2')path(g,x,12,z,2.2,8)
  // Landmark: moonlight through the orchard skylight, cool and from above, onto the boughs.
  rake(g,[29.5,26,38],[29.5,12,42],220,TIDE,.36,24)
 }

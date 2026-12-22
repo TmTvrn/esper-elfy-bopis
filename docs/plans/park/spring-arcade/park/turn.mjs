@@ -51,6 +51,8 @@ function build(){
 const M=new T.Matrix4(),q=new T.Quaternion(),P=new T.Vector3(),K=new T.Vector3(),up=new T.Vector3(0,1,0)
 const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
 let start=null,told=0,round=-1
+/** hold: the hours pass without it, for as long as the tour (film.mjs) is running. */
+export const hours={hold:false}
 function pose(now){
  const r=(now-WAIT)*SPEED,k=smooth(WAIT-.6,WAIT+1.4,now)*(1-smooth(LAST-6,LAST-.5,now))
  tide.uTide.value.set(r,k*(calm?.4:1),now*.9)
@@ -71,7 +73,7 @@ export function turn(at=0){
 export const turnOn=()=>start!==null
 export const since=(x,z)=>{if(start===null)return -1;const s=time.value-start-WAIT-Math.hypot(x-CX,z-CZ)/SPEED;return s<0?-1:s}
 every((t,dt,{cam}={})=>{
- const n=Math.floor((t-FIRST)/EVERY);if(t>=FIRST&&n!==round){round=n;if(t-FIRST-n*EVERY<2)turn()}
+ const n=Math.floor((t-FIRST)/EVERY);if(t>=FIRST&&n!==round){round=n;if(!hours.hold&&t-FIRST-n*EVERY<2)turn()}
  if(start===null)return
  const now=t-start;if(now>LAST+20||now<0){turn(false);return}
  if(told<1){told=1;cue('tide',.8)}

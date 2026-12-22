@@ -41,15 +41,22 @@ function survey(world){
 }
 
 const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}
-// 'flat', 'rows' (each row one colour), 'columns', or null for a real picture
+// 'flat', 'rows' (each row one colour), 'columns', or null for a real picture. A band across the middle settles most real
+// pictures without reading the whole of them: what is not uniform inside the band is not uniform at all.
 function plain(image){
- const W=image.width,H=image.height,x=canvas(W,H).getContext('2d',{willReadFrequently:true})
- x.drawImage(image,0,0)
- const d=new Uint32Array(x.getImageData(0,0,W,H).data.buffer)
- let rows=true,cols=true
- for(let y=0;y<H&&(rows||cols);y++)for(let k=0,o=y*W;k<W;k++){const p=d[o+k];if(rows&&p!==d[o])rows=false;if(cols&&p!==d[k])cols=false;if(!rows&&!cols)break}
- x.canvas.width=x.canvas.height=1
- return rows&&cols?'flat':rows?'rows':cols?'columns':null
+ const W=image.width,H=image.height,c=canvas(W,H),x=c.getContext('2d',{willReadFrequently:true})
+ const look=(y0,h)=>{
+   const d=new Uint32Array(x.getImageData(0,y0,W,h).data.buffer)
+   let rows=true,cols=true
+   for(let y=0;y<h&&(rows||cols);y++)for(let k=0,o=y*W;k<W;k++){const p=d[o+k];if(rows&&p!==d[o])rows=false;if(cols&&p!==d[k])cols=false;if(!rows&&!cols)break}
+   return rows&&cols?'flat':rows?'rows':cols?'columns':null
+ }
+ let kind=null
+ const band=Math.min(8,H),top=(H-band)>>1
+ x.drawImage(image,0,top,W,band,0,top,W,band)
+ if(look(top,band)){x.clearRect(0,0,W,H);x.drawImage(image,0,0);kind=look(0,H)}
+ c.width=c.height=1
+ return kind
 }
 function resized(image,w,h){
  const c=canvas(w,h),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(image,0,0,w,h);return c
@@ -84,6 +91,7 @@ function gather(renderer,groups,stats){
        // stretched underneath first, so the gutter carries the picture's own edge colours into the smaller mip levels
        c.drawImage(q.image,q.x-GUTTER,q.y-GUTTER,q.w+2*GUTTER,q.h+2*GUTTER);c.clearRect(q.x,q.y,q.w,q.h);c.drawImage(q.image,q.x,q.y,q.w,q.h)
      }
+     stats.mark?.('compose')
      const like=on[0].texture,tex=new T.CanvasTexture(sheet)
      for(const k of ['colorSpace','anisotropy','magFilter','minFilter','premultiplyAlpha'])tex[k]=like[k]
      tex.name='sheet'
@@ -114,7 +122,9 @@ function gather(renderer,groups,stats){
        q.texture.dispose()
        for(const i of [q.source,q.image])if(i instanceof HTMLCanvasElement)i.width=i.height=1;else if(i instanceof ImageBitmap)i.close()
      }
+     stats.mark?.('repoint')
      send(renderer,[tex],sheet,stats)
+     stats.mark?.('sheetUpload')
      stats.sheets++;stats.onSheets+=on.length
    }
  }
@@ -131,14 +141,20 @@ function send(renderer,textures,data,stats){
 
 function pictures(renderer,world,stats){
  const by=new Map()      // one entry for each picture, with every texture that uses it
- for(const [t,e] of survey(world)){
+ let u=performance.now()
+ const found=survey(world)
+ const lap=k=>{const v=performance.now();stats.split[k]=Math.round((stats.split[k]??0)+v-u);u=v}
+ lap('survey')
+ for(const [t,e] of found){
    if(!usable(t)||!e.metres)continue
    let s=by.get(t.source);if(!s)by.set(t.source,s={image:t.image,textures:[],metres:0,entries:[]})
    s.textures.push(t);s.entries.push(e);s.metres=Math.max(s.metres,e.metres)
  }
  const groups=new Map()
  for(const [source,{image,textures,entries,metres}] of by){
+   lap('other')
    const W=image.width,H=image.height,kind=plain(image)
+   lap('plain')
    let w=W,h=H
    if(kind==='flat'){w=h=4;stats.plain++}
    else if(kind==='rows'){w=4;h=Math.min(H,256);stats.plain++}
@@ -161,14 +177,19 @@ function pictures(renderer,world,stats){
    let data=image
    if(w!==W||h!==H){
      data=resized(image,w,h);stats.shrunk++
+     lap('resize')
      // a bitmap is uploaded as it stands; a canvas would be turned over
      if(image instanceof ImageBitmap)for(const t of textures)t.flipY=false
    }
    send(renderer,textures,data,stats)
+   lap('upload')
    if(data!==image){if(image instanceof HTMLCanvasElement)image.width=image.height=1;else if(image instanceof ImageBitmap)image.close()}
    stats.pictures++
  }
+ lap('other')
+ stats.mark=lap
  gather(renderer,groups,stats)
+ delete stats.mark
 }
 
 // Colours and normals need no more than sixteen bits. Readers go through getX and friends, which undo the packing.
@@ -202,9 +223,10 @@ function vertices(world,stats){
 }
 
 export function lean(renderer,world){
- const stats={pictures:0,shrunk:0,plain:0,sheets:0,onSheets:0,before:0,after:0,packed:0},t=performance.now()
+ const stats={pictures:0,shrunk:0,plain:0,sheets:0,onSheets:0,before:0,after:0,packed:0,split:{}},t=performance.now()
  world.updateMatrixWorld(true)
  vertices(world,stats)
+ stats.split.vertices=Math.round(performance.now()-t)
  pictures(renderer,world,stats)
  stats.ms=performance.now()-t
  return stats

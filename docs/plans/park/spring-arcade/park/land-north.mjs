@@ -12,6 +12,7 @@ import {gate} from './north-gate.mjs'
 import {extras} from './north-extras.mjs'
 import {acts} from './north-turn.mjs'
 import {rooms} from './north-rooms.mjs'
+import {reliefs} from './north-relief.mjs'
 export function landNorth(){
- linings();canyon();yard();under();ink();games();gate();tumble();extras();rooms();acts()
+ linings();canyon();yard();under();ink();games();gate();tumble();extras();rooms();reliefs();acts()
 }

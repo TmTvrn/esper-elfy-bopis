@@ -9,6 +9,7 @@
 //
 // All hover vehicles share one pad kit (a squat dark puck, a trim rim, a bowl hub, a lit underside) so the pads read as the same
 // VEYR-inspired family as the guest-lot cars. Dirt Angel carries it forward per Studio #133 (art-parking.mjs documents the kit).
+import {thin} from './park/thin.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 
@@ -2975,7 +2976,7 @@ function hoverGear(g){
  geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
  geo.setIndex(idx)
  const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
- mesh.name='R3 · Skiff Works · banking school'
+ mesh.name='R3 · Skiff Works · banking school';thin(mesh)
  g.add(mesh)
  {
   const ggeo=new T.BufferGeometry()

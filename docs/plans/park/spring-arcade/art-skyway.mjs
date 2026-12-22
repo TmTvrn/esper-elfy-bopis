@@ -12,6 +12,7 @@
 // The ribbon is 0.5 m wide (the brief says about 0.25 m); at 0.25 m the racers cannot be read from the corridor, so the racers are
 // miniatures scaled to about 0.42 m. Clear heights above every walk route are 2.7 m or more. The old 13-hoop oval and the three orange ceiling rails
 // (fittings.mjs) tangled with the lap, so fixpass cut them to three gate hoops on the z 43 straight (x 29.65, 31.5, 33.55, centre y 3.3, radius 0.7).
+import {thin} from './park/thin.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import skywayRubberBase from './materials/m09-skyway-tuggle/m09-skyway-rubber-base-256.webp?inline'
@@ -178,7 +179,7 @@ function bodywork(g,name='Skyway • painted metal and racing silks'){
   m.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
   m.setIndex(idx)
   const mesh=new T.Mesh(m,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
-  mesh.name=name
+  mesh.name=name;thin(mesh)
   g.add(mesh)
  }
  return {face,band,around,rod,orb,oval,plate,glowRibbon,tint,finish}

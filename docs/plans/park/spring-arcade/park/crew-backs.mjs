@@ -19,6 +19,16 @@ function face(g,x,y,s,k,bg){g.save();g.translate(x,y);g.fillStyle=bg;g.fillRect(
 const T1=(g,t,x,y,s,c,al='left',w='900')=>{g.fillStyle=c;g.font=`${w} ${s}px Inter, Arial, sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
 
 /** Level 0: the power room side of the pack room, and the back of the finished order shelves. */
+// The long cold bench at Drive Up turns its back on stock control: four glass freezer doors, frost low down, and what is inside.
+function freezers(level,y){
+ fit('bk|freezers',b=>{b.box(5.1,2.2,.06,0,1.1,.05,{c:['#1b3f5c','#2d6f93']});b.box(5.24,.12,.3,0,2.2,-.08,{c:ORANGE});b.box(5.2,.2,.14,0,.1,-.04,{c:INK})
+  for(let i=0;i<4;i++)b.at(-1.89+i*1.26,0,0,0,()=>{b.box(1.12,1.84,.05,0,1.16,0,{c:'#0f3247'});b.box(1.0,1.66,.02,0,1.16,-.035,{c:['#4fb3cf','#bfeefa'],glow:true})
+   for(let k=0;k<3;k++){b.box(.98,.035,.05,0,.72+k*.5,-.05,{c:'#dff5fa'});for(let j=0;j<4;j++){const h=.16+.12*rnd(i*13+k*5+j);if(rnd(i+k*7+j*3)>.14)b.box(.17,h,.04,-.36+j*.24,.74+k*.5+h/2,-.06,{c:['#ff7f9f',POP,'#8b6fd6','#7fc58a',ORANGE,CREAM][(i*2+k+j)%6]})}}
+   for(let k=0;k<3;k++)b.ball(.17+.05*rnd(k+i),-.32+k*.32,.36,-.06,{c:'#f2fbff',detail:0,s:[1,.6,.3]})
+   b.box(.05,.6,.06,.46,1.15,-.1,{c:STEEL});b.ball(.045,-.42,1.94,-.07,{c:'#7dff9a',glow:true,gem:1})})
+ },'crew',level,-52.55,y,24.14,PI,false)
+ board({key:'bkfreezers',level,x:-52.55,y,z:24.14,ang:PI,p:{x:0,y:2.52,w:3.0,h:.42,z:-.06},bg:'#123a55',px:200,draw:(g,W,H)=>{T1(g,'Frozen: last in, first out the door',W*.5,H*.54,H*.42,'#dff5fa','center')}})
+}
 // The first thing a shift sees: the crew's notice wall on the back of the returns bench, beside the clock.
 function noticeWall(level,y){
  const X=-51.1,Z=30.33
@@ -41,18 +51,18 @@ function noticeWall(level,y){
    // the twelve lands in crew colours along the top
    const K=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud'];K.forEach((k,i)=>{const x=W*(.052+i*.0815),h=H*.105,r=H*.075;disc(g,x,h,r*1.12,i%2?'#ffb845':'#ff9a52');disc(g,x,h,r*.94,'#14343f');emblem(g,k,x-r*.66,h-r*.66,r*1.32,CREAM,'#14343f')})
    // who is on
-   g.fillStyle='#c98f55';g.fillRect(W*.02,H*.215,W*.6,H*.765);g.fillStyle='#d9a468';g.fillRect(W*.03,H*.23,W*.58,H*.735);T1(g,'On today',W*.045,H*.295,H*.09,INK);T1(g,'swap with a friend, not with a cart',W*.6,H*.3,H*.034,INK,'right','700')
+   g.fillStyle='#c98f55';g.fillRect(W*.02,H*.215,W*.6,H*.765);g.fillStyle='#d9a468';g.fillRect(W*.03,H*.23,W*.58,H*.735);T1(g,'On today',W*.045,H*.295,H*.09,INK);T1(g,'swap with a friend',W*.595,H*.3,H*.036,INK,'right','700')
    const J=[['Pell','Picks','#5fb88c'],['Oona','Packs','#8b6fd6'],['Tuk','Dock','#ff9a7a'],['Mib','Cold','#4cb6b0'],['Bo','Bays','#ffb845'],['Fenn','Floats','#ff7f9f'],['Quill','Fixes','#6fa8ff'],['You','Carts','#fff4da']]
    J.forEach(([n,j,c],i)=>{const x=W*(.105+(i%4)*.145),h=H*(.5+(i/4|0)*.31),w=W*.128,t=H*.275;g.save();g.translate(x,h);g.rotate((rnd(i*5)-.5)*.07);g.fillStyle='rgba(60,30,20,.3)';g.fillRect(-w/2+3,-t/2+5,w,t);g.fillStyle=i===7?POP:CREAM;g.fillRect(-w/2,-t/2,w,t)
      if(i<7)face(g,0,-t*.17,t*.235,i*3+1,c)
      else{g.strokeStyle=INK;g.setLineDash([6,5]);g.lineWidth=3;g.beginPath();g.arc(0,-t*.17,t*.2,0,7);g.stroke();g.setLineDash([]);T1(g,'?',0,-t*.15,t*.26,INK,'center')}
      T1(g,n,0,t*.18,t*.13,INK,'center');T1(g,j,0,t*.36,t*.12,i===7?'#a8261c':'#1f6a6f','center','700');disc(g,0,-t*.47,t*.04,['#e8432f','#6fa8ff','#5fb88c'][i%3]);g.restore()})
    // the slate
-   g.save();g.translate(W*.81,H*.59);g.rotate(.025);const a=W*.33,q=H*.72;g.fillStyle='#8a5b3a';g.fillRect(-a/2-8,-q/2-8,a+16,q+16);g.fillStyle='#22332f';g.fillRect(-a/2,-q/2,a,q);const D=[['Today',.1,.15,'#ffd54a'],['160 orders. We like orders.',.27,.068,CREAM],['Ice goes last',.41,.085,'#9fe8ff'],['Train at ten past',.55,.085,CREAM],['Cake at four',.69,.085,'#ffb0c4'],['Whose glove is this?',.86,.075,'#ffd54a']];for(const [t,v,s,c] of D)T1(g,t,-a*.44,-q/2+q*v,q*s*1.05,c,'left','700')
+   g.save();g.translate(W*.81,H*.59);g.rotate(.025);const a=W*.33,q=H*.72;g.fillStyle='#8a5b3a';g.fillRect(-a/2-8,-q/2-8,a+16,q+16);g.fillStyle='#22332f';g.fillRect(-a/2,-q/2,a,q);const D=[['Today',.1,.15,'#ffd54a'],['160 orders today',.27,.08,CREAM],['Ice goes last',.41,.085,'#9fe8ff'],['Train at ten past',.55,.085,CREAM],['Cake at four',.69,.085,'#ffb0c4'],['Whose glove?',.86,.09,'#ffd54a']];for(const [t,v,s,c] of D)T1(g,t,-a*.44,-q/2+q*v,q*s*1.05,c,'left','700')
    g.strokeStyle='#ffd54a';g.lineWidth=4;g.beginPath();g.moveTo(-a*.44,-q/2+q*.185);g.quadraticCurveTo(-a*.2,-q/2+q*.21,a*.02,-q/2+q*.18);g.stroke();g.restore()}})
 }
 export function backsGround({level='0',y=0}){
- noticeWall(level,y)
+ noticeWall(level,y);freezers(level,y)
  // How an order moves, painted by whoever explains it most often: over the breakers
  fit('bk|flow',b=>{b.chamfer(3.5,1.5,.1,0,0,0,{c:[INK,NAVY],r:.04});b.box(3.56,.08,.16,0,.77,-.02,{c:ORANGE});for(const s of[-1,1])b.bar([[s*1.2,.75,-.03],[s*1.2,.98,-.12],[s*1.2,1.0,-.34]],.025,{c:INK,n:5});b.box(2.8,.05,.09,0,.98,-.34,{c:WARM,glow:true})},'crew',level,-62.6,y+3.08,25.34,0,false)
  board({key:'bkflow',level,x:-62.6,y:y+3.06,z:25.34,ang:0,p:{x:0,y:0,w:3.3,h:1.3,z:-.06},bg:'#10353f',px:230,draw:(g,W,H)=>{T1(g,'What happens to an order',W*.03,H*.12,H*.12,CREAM)
@@ -126,7 +136,7 @@ export function supperTerrace({level='2',y=0}){
      else if(k===1){for(const f of[0,PI/2])b.box(.02,.42*s,.2,x,.72,z,{c:LEAF[2],ry:f});b.ball(.1*s,x,.52,z,{c:'#ff9a52',detail:0,s:[1,.7,1]})}
      else if(k===2){b.bar([[x,.48,z],[x+.05,.95,z],[x-.02,1.4*s,z]],.022,{c:LEAF[0],n:4});for(let i=0;i<4;i++){b.ball(.09,x+.12*cos(i*2.4),.74+i*.17,z+.12*sin(i*2.4),{c:['#ff5f7e','#ffd54a'][i%2],detail:0});b.ball(.1,x-.1*cos(i*2.4),.78+i*.17,z-.1*sin(i*2.4),{c:LEAF[i%5],detail:0,s:[1,.5,1]})}}
      else{for(let i=0;i<4;i++)b.lathe([[.001,.0],[.06,.05],[.05,.2],[.001,.3]],x+.1*cos(i*1.6),.48,z+.1*sin(i*1.6),{c:['#8b6fd6','#d8c4ff'],n:6})}}
-   const bed=(x,z,w,k)=>{b.chamfer(w,.44,.95,x,.24,z,{c:[WOOD2,WOOD],r:.05});b.box(w+.06,.06,1.01,x,.45,z,{c:ORANGE});b.box(w-.14,.04,.81,x,.48,z,{c:'#4b3340'});const n=Math.round(w/.42);for(let i=0;i<n;i++)for(const r of[-1,1])crop(x-w/2+.26+i*(w-.4)/(n-.5),z+r*.2,(k+(i>>1))%4,.9+.2*rnd(i+k));b.box(.03,.4,.03,x-w/2+.12,.66,z-.42,{c:WOOD});b.slab([[-.16,-.09],[.16,-.09],[.2,0],[.16,.09],[-.16,.09]],.03,x-w/2+.16,.86,z-.44,{c:CREAM})}
+   const bed=(x,z,w,k)=>{b.chamfer(w,.44,.95,x,.24,z,{c:[WOOD2,WOOD],r:.05});b.box(w+.06,.06,1.01,x,.45,z,{c:ORANGE});b.box(w-.14,.04,.81,x,.48,z,{c:'#4b3340'});const n=Math.round(w/.56);for(let i=0;i<n;i++)for(const r of[-1,1])crop(x-w/2+.26+i*(w-.4)/(n-.5),z+r*.2,(k+(i>>1))%4,.9+.2*rnd(i+k));b.box(.03,.4,.03,x-w/2+.12,.66,z-.42,{c:WOOD});b.slab([[-.16,-.09],[.16,-.09],[.2,0],[.16,.09],[-.16,.09]],.03,x-w/2+.16,.86,z-.44,{c:CREAM})}
    bed(-62.6,47.7,2.7,0);bed(-59.4,47.7,2.7,2);bed(-56.7,47.7,1.6,1)
    // aprons and tea towels on two lines along the parapet
    for(const x of[-64.0,-59.9,-55.9]){b.lathe([[.22,0],[.18,.1],[.055,.16],[.05,2.3],[.09,2.34],[.001,2.46]],x,.05,54.6,{c:[NAVY,'#3f6a86'],n:8});b.box(.07,.07,.7,x,2.25,54.6,{c:ORANGE})}
@@ -140,3 +150,5 @@ export function supperTerrace({level='2',y=0}){
  fit('bk|tsign',b=>{for(const s of[-1,1])b.box(.06,1.1,.06,s*.6,.55,.03,{c:WOOD2});b.chamfer(1.7,.42,.06,0,1.0,0,{c:[WOOD2,WOOD],r:.04})},'crew',level,-60.95,y,48.5,PI,false)
  board({key:'bksupper',level,x:-60.95,y,z:48.5,ang:PI,p:{x:0,y:1.0,w:1.55,h:.3,z:-.035},bg:'#2f5a4a',px:220,draw:(g,W,H,L)=>L(g,'Supper grows here',W/2,H/2,H*.56,W*.92,CREAM,'#2f5a4a','#2f5a4a')})
 }
+
+export {face as crewFace,T1,disc}

@@ -111,7 +111,7 @@ def lay():
     dress('clock','1','PL-W','ST-NW','GR');dress('clock','1','FL-NW',door='S')
     dress('collect','1','PL-N','MEP2','ST-N2');dress('collect','1','FL-N',door='S')
     dress('midway','1','PL-E','MEP1','ST-P','ST-SE','ST-NE','MEP3');dress('midway','1','FL-NE',door='S');dress('midway','1','FL-SE',door='N')
-    walls_();rails_();small_();signs_();wayfinding();people_();jobs_()
+    walls_();rails_();courts_();small_();signs_();wayfinding();people_();jobs_()
 def walls_():
     f=lambda land,a,b,h,kind:face(land,'1',a,b,h,kind)
     f('market',(-13.7,12.1),(-15.9,12.1),5.45,'niche')                       # Canteen north side; the open oven (park/loop-kitchen.mjs) fills x -19 to -15.9
@@ -134,6 +134,10 @@ def walls_():
     f('market',(-37,20),(-31,20),5.45,'plain');f('clock',(-31,36),(-37,36),5.45,'plain')
     gates.append({'from':'tide','to':'collect','level':'1','x':-7.95,'z':49.6,'ang':0,'w':3.6,'h':3.3,'depth':1.4})
     face('crew','G',(-40.36,84.1),(-40.36,82),3.85,'works')              # east side of the scene dock behind the Grin stage; the mountain stands right behind it
+def courts_():
+    # In front of the Strike: a place to stop that leaves the street free.
+    courts.append(dict(land='clock',level='1',x=-21.6,z=39.9,ang=0,r=3))
+
 def rails_():
     rail('collect','1',[(14,88),(14,70),(16.1,70),(16.1,58.9),(18.6,58.9),(18.6,56)])
     rail('collect','1',[(-14,80),(-14,88)])
@@ -191,7 +195,7 @@ def small_():
     q('costumerail',33.4,43.9,N);q('sofa_crew',30.6,50.9,S_);[put('pendant','crew','1',x,z,0,y=4.4) for x,z in ((28.4,45.6),(32.4,45.6),(28.4,49.6),(32.4,49.6))]
     p('bin',G,33.4,53,N)
     p('bench',G,29,55.1,S_);p('bench',G,36,55.1,S_);p('lamp',G,32.4,55.2);p('map',G,37.4,52.9)
-    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('safety',M,-23.9,24.35,S_);p('water',G,24.6,29.6,E_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,24.4,14.2)
+    p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('safety',M,-23.9,24.35,S_);p('water',G,24.6,29.6,E_);p('safety',Q,4.3,47.6);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,25.9,13.2)
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='1',x=x,y=y,z=z,ang=ang,text=text,**k))
     s('shop','market',-24,4.15,12.75,N,'Sky Canteen')
@@ -204,6 +208,13 @@ def signs_():
     s('shop','midway',33.3,3.05,19.8,0,'Ring Toss',w=2.6);s('shop','midway',33.3,2.66,22.9,N,'Moon Hoops',w=2.6);s('shop','midway',27.6,2.35,31.5,W_,'Sweets',w=1.6)
     s('shop','midway',33,4.3,29.5,N,'Pulse Arcade');s('shop','midway',33,4.3,29.3,0,'Pulse Arcade');s('shop','midway',30.4,3.9,11.6,N,'Pond Baths')
     hang=lambda land,x,z,ang,lines,y=2.85:signs.append(dict(kind='hang',land=land,level='1',x=x,y=y,z=z,ang=ang,drop=.5,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
+    # the brass line once round the ring, bulging with the walk in the south
+    ring=[]
+    for k in range(73):
+        a=pi/2-k*pi*2/72;x,z=16.2*cos(a),28+16.2*sin(a)
+        if z<16.2 and abs(x)<11:x,z=x*1.055,28+(z-28)*1.055
+        ring.append([round(x,2),round(z,2)])
+    routes.append(dict(level='1',path=ring))
     hang('collect',-4.7,76.6,N,[('The Spring',0,'info'),('Cast Parade',-pi/4,'show'),('Listening Room',pi/4,'music')])
     hang('collect',-4.7,60.6,0,[('Sky Train',0,'train'),('Canyon Balcony',pi/2,'info')])
     s('exit','collect',10.25,2.7,74.95,0,arrow=0)

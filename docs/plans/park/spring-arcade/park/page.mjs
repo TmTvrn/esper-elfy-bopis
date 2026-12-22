@@ -137,7 +137,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  const touch=matchMedia('(pointer:coarse)').matches
  const card=dialog('welcome','Welcome to Wonder Wheel')
  card.innerHTML=`<button class="x" data-close aria-label="Close">×</button>${wordmark()}<p class="kicker">The Sixth Berth</p><p>${WELCOME}</p>
- <div class="choices"><button id="walk" class="primary"${window===top?' autofocus':''}>Walk the park</button><button id="go-shift">Work a shift</button><button id="go-map">Open the map</button></div>
+ <div class="choices"><button id="walk" class="primary"${window===top?' autofocus':''}>Walk the park</button><button id="go-shift">Work a shift</button><button id="go-tour">Watch the tour</button><button id="go-map">Open the map</button></div>
  <p class="controls">${touch?'Drag to look &nbsp;·&nbsp; Map and Places to move about':'Drag to look &nbsp;·&nbsp; WASD to walk, Shift to hurry &nbsp;·&nbsp; M for the map &nbsp;·&nbsp; Esc closes'}</p>`
  const remember=()=>{try{localStorage.setItem(KEY,'1')}catch{}}
  const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}}
@@ -208,18 +208,21 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  $('walk').onclick=glide
  $('go-shift').onclick=()=>{card.close();$('work-start')?.click()}
  $('go-map').onclick=()=>openMap()
+ // The park as a film (park/film.mjs), from the card or from More.
+ const watch=()=>{run(false);timesOpen(false);shut();window.study.work?.stroll?.(false);window.study.film?.play()}
+ $('go-tour').onclick=$('tourbtn').onclick=watch
 
  // ---- the map ----
  const map=dialog('map','Park map')
  map.innerHTML=`<div class="head"><h2>Park map</h2><div role="tablist" aria-label="Floors">${ORDER.filter(l=>l in Y).map(l=>`<button role="tab" data-level="${l}">${esc(levels[l])}</button>`).join('')}<button role="tab" data-level="out">Outside</button></div>
  <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="x" data-close aria-label="Close map">×</button></div>
- <div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="legend"></div>`
- const sheet=map.querySelector('.sheet')
+ <div class="jobs" hidden></div><div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="legend"></div>`
+ const sheet=map.querySelector('.sheet'),jobs=map.querySelector('.jobs')
  const ICON={lift:['Lift','<path d="M-3-1 0-5 3-1ZM-3 1 0 5 3 1Z"/>'],stair:['Stairs','<path d="M-5 5V2H-2V-1H1V-4H5V5Z"/>'],care:['Toilets and care','<text y="2.6" font-size="7.4" font-weight="800" text-anchor="middle">WC</text>'],
    water:['Water','<path d="M0-5C3-1 4 1 4 2a4 4 0 0 1-8 0C-4 1-3-1 0-5Z"/>'],aid:['First aid','<path d="M-1.6-5H1.6V-1.6H5V1.6H1.6V5H-1.6V1.6H-5V-1.6H-1.6Z"/>'],till:['Tills','<path d="M-5-1H5L3.6 5H-3.6ZM-2.4-1 0-5 2.4-1 1.2-1 0-3-1.2-1Z"/>'],
    maps:['Maps','<path d="M-5-4-1.7-5 1.7-3.6 5-4.6V4L1.7 5-1.7 3.6-5 4.6Z"/>'],stop:['Train stop','<path d="M-3.5-5H3.5V3H-3.5ZM-2.3-3.6V-1H2.3V-3.6ZM-3 3.6-4.4 5.4H-2.6L-1.4 3.6ZM3 3.6 4.4 5.4H2.6L1.4 3.6Z" fill-rule="evenodd"/>']}
  const badge=(kind,x,y,s,label)=>`<g transform="translate(${x} ${y}) scale(${s})" class="badge"><title>${esc(label||ICON[kind][0])}</title>${signs?signs.badge(kind):`<circle r="8.5"/>${ICON[kind][1]}`}</g>`
- let tab='0',zoom=0,drawn=null
+ let tab='0',zoom=0,drawn=null,crew=null // crew: the shift's own pins while somebody works
  function marks(level){
    const out=[],add=(kind,x,z,label)=>{if(!out.some(m=>m.kind===kind&&Math.hypot(m.x-x,m.z-z)<(kind==='till'?14:3.5)))out.push({kind,x,z,label})}
    for(const c of P.cores||[])if(String(c.level)===level&&ICON[c.kind==='freight'?'lift':c.kind])add(c.kind==='freight'?'lift':c.kind,c.box[0]+c.box[2]/2,c.box[1]+c.box[3]/2,c.tag)
@@ -262,7 +265,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    const level=tab,B=bounds(level),drawn0=B,ppm=scale(B),X=x=>+(x-B.x0).toFixed(2),Z=z=>+(B.z1-z).toFixed(2),px=n=>n/ppm
    const rect=([x,z,w,d],cls,extra='')=>`<rect class="${cls}" x="${X(x)}" y="${Z(z+d)}" width="${w}" height="${d}" ${extra}/>`
    const path=pts=>'M'+pts.map(([x,z])=>X(x)+' '+Z(z)).join('L')
-   const button=(act,label)=>`role="button" tabindex="0" data-go="${act}" aria-label="${esc(label)}"`
+   const button=(act,label)=>crew?`aria-label="${esc(label)}"`:`role="button" tabindex="0" data-go="${act}" aria-label="${esc(label)}"`
    const wrap=(str,per)=>{const lines=[];for(const word of str.split(' '))if(lines.length&&(lines.at(-1)+' '+word).length<=per)lines[lines.length-1]+=' '+word;else lines.push(word);return lines}
    const text=(str,x,z,w,h,cls,size=12)=>{
      for(let s=size;s>=9.5;s-=.5){
@@ -343,10 +346,17 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    }
    const small=Math.min(px(1.05),.2)
    const you=`<g class="you" data-you><title>You are here</title><circle r="${px(13)}"/><path d="M0 ${-px(12)}L${px(8)} ${px(8)}L0 ${px(4)}L${-px(8)} ${px(8)}Z"/></g>`
-   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="${esc(levels[level])} floor">${base}${ground}${line}${named}<g class="marks">${icons.map(m=>badge(m.kind,X(m.x),Z(m.z),Math.max(small,px(1)),m.label)).join('')}</g>${stops}<g class="names">${labels}</g>${you}</svg>`
+   let pins=''
+   if(crew){
+     const way=crew.way();if(way?.l===level&&way.path.length>1)pins+=`<path class="way" d="${path(way.path)}" stroke-width="${px(4)}"/>`
+     for(const p of crew.pins())if(p.l===level)pins+=`<g class="pin ${p.kind}${p.now?' now':''}" ${p.id?`role="button" tabindex="0" data-job="${p.id}" aria-label="${esc(p.label)}"`:''} transform="translate(${X(p.x)} ${Z(p.z)}) scale(${px(1)})"><title>${esc(p.label)}</title>${p.kind==='cart'?'<rect x="-10" y="-8" width="20" height="16" rx="3"/><path d="M-10 0H10M0-8V8"/>':p.kind==='shelf'?'<circle r="5"/>':`<circle r="12"/><text y="5">${p.mark}</text>`}</g>`
+   }
+   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="${esc(levels[level])} floor">${base}${ground}${line}${named}<g class="marks">${icons.map(m=>badge(m.kind,X(m.x),Z(m.z),Math.max(small,px(1)),m.label)).join('')}</g>${stops}<g class="names">${labels}</g>${pins}${you}</svg>`
    const kinds=[...new Set([...icons.map(m=>m.kind),...(stops?['stop']:[])])]
    map.querySelector('.legend').innerHTML=kinds.map(k=>`<span><svg viewBox="-9 -9 18 18" aria-hidden="true">${badge(k,0,0,1)}</svg>${ICON[k][0]}</span>`).join('')+`<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg>You</span>`
    drawn={level,B,ppm}
+   map.classList.toggle('crew',!!crew);jobs.hidden=!crew
+   if(crew){const at=new Set(crew.pins().filter(p=>p.kind!=='cart').map(p=>p.l));for(const b of map.querySelectorAll('[role=tab]'))b.classList.toggle('has',at.has(b.dataset.level));jobs.innerHTML=crew.jobs().map((j,i)=>`<button data-job="${j.id}" aria-pressed="${!!j.now}"><kbd>${i+1}</kbd>${esc(j.title)}</button>`).join('')}
    for(const b of map.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',String(b.dataset.level===level))
    place()
  }
@@ -392,8 +402,9 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    sheet.scrollLeft=(x-B.x0)*ppm-sheet.clientWidth/2;sheet.scrollTop=(B.z1-z)*ppm-sheet.clientHeight/2
  }
  let ticking=0
- function openMap(){
+ function openMap(work){
    if(map.open)return
+   crew=work?.pins?work:null
    if(document.pointerLockElement)document.exitPointerLock()
    const w=where();tab=outdoors(w)?'out':ORDER.includes(w.level)?w.level:'0';zoom=0
    show(map);drawMap();centre()
@@ -401,7 +412,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  }
  // a walk's mouse capture can land just after the map has opened
  document.addEventListener('pointerlockchange',()=>{if(map.open&&document.pointerLockElement)document.exitPointerLock()})
- map.addEventListener('close',()=>clearInterval(ticking))
+ map.addEventListener('close',()=>{clearInterval(ticking);const c=crew;crew=null;c?.closed()})
  window.study.map=openMap // M in a walk and the map boards in the park call this
  function travel(act){
    const [kind,id]=act.split(':');map.close()
@@ -409,10 +420,16 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    if(kind==='room')goRoom(rooms.find(r=>r.id===id));else if(kind==='land')goLand(id,tab);else goStop(id)
  }
  map.addEventListener('click',e=>{
-   const t=e.target.closest('[data-level],[data-zoom],[data-go]');if(!t)return
+   const t=e.target.closest('[data-level],[data-zoom],[data-go],[data-job]');if(!t)return
+   if(t.dataset.job){crew?.pick(t.dataset.job);map.close();return}
    if(t.dataset.level){tab=t.dataset.level;drawMap();centre()}
    else if(t.dataset.zoom){zoom=Math.max(-2,Math.min(4,zoom+ +t.dataset.zoom));drawMap();centre()}
    else travel(t.dataset.go)
+ })
+ map.addEventListener('keydown',e=>{
+   if(!crew)return
+   const n=/^Digit([1-9])$/.exec(e.code),t=e.target.closest?.('g[data-job]'),j=n?crew.jobs()[n[1]-1]?.id:t&&/^(Enter|Space)$/.test(e.code)?t.dataset.job:null
+   if(j){e.preventDefault();crew.pick(j);map.close()}else if(e.code==='Tab'&&!e.shiftKey&&!e.repeat){e.preventDefault();map.close()}
  })
  map.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-go]');if(t&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();travel(t.dataset.go)}})
 
@@ -470,7 +487,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  moreButton.onclick=()=>more()
  panel.addEventListener('click',e=>{if(e.target.closest('#tours button,#decks button'))more(false)})
  $('view').addEventListener('pointerdown',()=>more(false))
- $('mapbtn').onclick=openMap
+ $('mapbtn').onclick=()=>openMap()
  $('placesbtn').onclick=()=>{show(places);find.value='';find.dispatchEvent(new Event('input'));if(!touch)find.focus()}
  $('home').onclick=()=>{window.study.work?.stroll?.(false);choose('Arrival');showCard();$('walk').focus()}
  $('view').tabIndex=0

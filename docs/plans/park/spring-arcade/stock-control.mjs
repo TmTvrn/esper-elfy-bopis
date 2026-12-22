@@ -163,7 +163,7 @@ export function stockControl(){
 
  // Hero tangerine/steel SCAN IN portal arch (gx = -55.2).
  // North post boot stays strictly north of z = 42.9; south post stays south of z = 41.1.
- const gx=-55.2
+ const gx=ctx.P.streets?-53.3:-55.2 // in the park plan it stands before a rack end, clear of the aisle
  for(const s of S){
    const z=s===1?40.155:43.105, mid=z+.027
    pool(gx,.093,z,.82,.64,ink,.82);pool(gx-.34,.094,z,.78,.42,wave,.38)
@@ -272,16 +272,16 @@ export function stockControl(){
  out=veil
  for(const [d,aScale] of [[-.042,.85],[0,1.0],[.042,.85]]){
    for(const [p,a] of [
-     [[gx+d,3.213,42.44],.24*aScale],[[gx+d,3.213,42.84],.52*aScale],[[-55.74+d,.52,43.18],.06*aScale],
-     [[gx+d,3.213,42.44],.24*aScale],[[-55.74+d,.52,43.18],.06*aScale],[[-55.74+d,.52,42.66],.16*aScale],
-     [[gx+d,3.213,42.72],.48*aScale],[[gx+d,3.213,42.84],.56*aScale],[[-55.62+d,.66,43.16],.24*aScale],
-     [[gx+d,3.213,42.72],.48*aScale],[[-55.62+d,.66,43.16],.24*aScale],[[-55.62+d,.66,43.02],.20*aScale]
+     [[gx+d,3.213,42.44],.24*aScale],[[gx+d,3.213,42.84],.52*aScale],[[gx-.54+d,.52,43.18],.06*aScale],
+     [[gx+d,3.213,42.44],.24*aScale],[[gx-.54+d,.52,43.18],.06*aScale],[[gx-.54+d,.52,42.66],.16*aScale],
+     [[gx+d,3.213,42.72],.48*aScale],[[gx+d,3.213,42.84],.56*aScale],[[gx-.42+d,.66,43.16],.24*aScale],
+     [[gx+d,3.213,42.72],.48*aScale],[[gx-.42+d,.66,43.16],.24*aScale],[[gx-.42+d,.66,43.02],.20*aScale]
    ])vertex(p,'#35fff3',a)
  }
  // Subtle inner laser sweep fan from left iris across the carton
  for(const [p,a] of [
-   [[gx-.16,1.65,43.02],.44],[[-55.62,.82,43.14],.22],[[-55.62,.52,43.14],.18],
-   [[gx-.16,1.65,43.02],.44],[[-55.62,.52,43.14],.18],[[-55.44,.58,43.06],.12]
+   [[gx-.16,1.65,43.02],.44],[[gx-.42,.82,43.14],.22],[[gx-.42,.52,43.14],.18],
+   [[gx-.16,1.65,43.02],.44],[[gx-.42,.52,43.14],.18],[[gx-.24,.58,43.06],.12]
  ])vertex(p,'#6cff9c',a)
  out=solid
 
@@ -743,7 +743,7 @@ export function stockControl(){
    gem(f(-.238,1.026),.048,.048,.048,gold,lemon,white)
    barcode(f,.022,.858,.148,.154,.074)
    // Held Daily Pour carton angled into the cyan scan curtain
-   const carton=frame(-55.595,.655,43.123,-.475)
+   if(!ctx.P.streets){const carton=frame(-55.595,.655,43.123,-.475)
    casework(carton,0,0,-.103,.38,.286,.018,.202,copper,'#ffa56d',lemon)
    print((u,v)=>carton(u,v,.101),.363,.267,0)
    stamp((u,v,d)=>carton(.192,v,u),0,0,.002,.082)
@@ -755,7 +755,7 @@ export function stockControl(){
      gem(elbow,.054,.054,.054,ink,steel)
      gem(wrist,.054,.056,.054,copper,orange,lemon)
      line([carton(s*.163,.007,.112),carton(s*.207,-.064,.102),carton(s*.151,-.113,.111)],.02,orange,lemon)
-   }
+   }}
  }
 
  // Two separated, expressive alien clerks at the STOCK CONTROL counter (people group):

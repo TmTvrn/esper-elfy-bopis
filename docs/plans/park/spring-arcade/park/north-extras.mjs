@@ -2,7 +2,7 @@
 // ledge, and the painted back of the skiff rack.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero,lean} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 import {pool,fall} from './water.mjs'
@@ -11,7 +11,7 @@ const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=
 const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
 const wheel=(b,x,y,z,r)=>{b.ring(r,r*.14,x,y,z,{c:[GO2,GO],n:16,m:5,ry:0});for(let i=0;i<6;i++){const t=i*tau/6;b.bar([[x,y,z],[x+r*.92*cos(t),y+r*.92*sin(t),z]],r*.06,{c:CREAM,n:5,smooth:false})}b.cyl(r*.2,.12,x,y,z,{c:CORAL,n:10,rx:PI/2})}
 // A crescent moon you sit in, under an arch of stars. Its front faces -z.
-define('north_moonspot',b=>{
+define('north_moonspot',b=>{lean(b);
  b.lathe([[1.5,0],[1.48,.06],[1.36,.12],[0,.13]],0,0,0,{c:[TE1,TE],n:16});b.ring(1.42,.03,0,.12,0,{c:WARM,n:24,rx:PI/2,glow:true})
  const N=18,R=1.12,cx=0,cy=1.42
  // crescent, built from two arcs with a thick faceted belly
@@ -27,12 +27,12 @@ define('north_moonspot',b=>{
  for(let i=0;i<7;i++){const a=PI*(i+.5)/7,r=i===3?.34:.17;b.slab(star(r),.06,1.42*cos(a),1.55+1.35*sin(a),.22,{c:i%2?WARM:AQ,glow:true})}
  for(const [x,y,l] of [[.62,2.2,.5],[.2,2.42,.34],[.95,1.9,.6]]){b.bar([[x,y+.35,.28],[x,y-l+.35,.2]],.008,{c:GO,n:4});b.slab(star(.09),.03,x,y-l+.3,.2,{c:CREAM})}
 })
-define('north_snapper',b=>{                                   // a camera on three legs with a big painted eye
+define('north_snapper',b=>{lean(b);                                   // a camera on three legs with a big painted eye
  for(let i=0;i<3;i++){const t=i*tau/3+.5;b.bar([[0,1.05,0],[.36*cos(t),0,.36*sin(t)]],.03,{c:[GO2,GO],n:6,smooth:false})}
  b.chamfer(.5,.36,.3,0,1.26,0,{c:[TE1,TE],r:.05});b.cyl(.15,.18,0,1.26,-.22,{c:[GO2,GO],n:14,rx:PI/2});b.cyl(.115,.02,0,1.26,-.32,{c:'#2a1c44',n:14,rx:PI/2});b.ball(.05,.03,1.29,-.32,{c:AQ,glow:true,detail:1})
  b.box(.2,.09,.16,-.08,1.49,0,{c:PLUM2});b.box(.1,.08,.04,.15,1.5,-.08,{c:WARM,glow:true});b.chamfer(.36,.05,.03,0,.98,-.12,{c:CORAL});b.bar([[.25,1.2,0],[.38,1.0,.05],[.36,.86,.02]],.014,{c:CORAL,n:5});b.ball(.045,.36,.83,.02,{c:CORAL,detail:1})
 })
-define('north_pincart',b=>{                                   // two boards of enamel pins under a striped sail
+define('north_pincart',b=>{lean(b);                                   // two boards of enamel pins under a striped sail
  b.chamfer(1.7,.62,.86,0,.62,0,{c:[TE1,TE],r:.06});b.chamfer(1.86,.07,1.0,0,.96,0,{c:[PLUM,PLUM2]});b.box(1.72,.03,.88,0,.34,0,{c:GO});for(const z of [-.46,.46])wheel(b,.56,.34,z,.34);b.cyl(.09,.3,-.7,.16,0,{c:GO2,n:8})
  for(let i=0;i<4;i++)b.slab(star(.1),.03,-.6+i*.4,.62,-.44,{c:i%2?CORAL:GO})
  for(const x of [-.82,.82])b.bar([[x,.98,0],[x,2.3,0]],.035,{c:[GO2,GO],n:6})
@@ -44,7 +44,7 @@ define('north_pincart',b=>{                                   // two boards of e
  b.box(.34,.02,.24,-.5,1.01,-.3,{c:CREAM});b.ball(.12,.6,1.08,-.28,{c:['#7a5fae','#c9a8ff'],detail:1,s:[1,.8,1]})
  for(const x of [-.5,.5])b.ball(.05,x,2.0,-.1,{c:WARM,glow:true,detail:1})
 })
-define('north_lootwagon',b=>{                                 // what a good day looks like, packed high
+define('north_lootwagon',b=>{lean(b);                                 // what a good day looks like, packed high
  b.chamfer(1.5,.34,.8,0,.52,0,{c:['#8a2f3a',CORAL],r:.05});b.box(1.56,.05,.86,0,.7,0,{c:GO});for(const x of [-.5,.5])for(const z of [-.42,.42])wheel(b,x,.27,z,.27);b.bar([[-.75,.45,0],[-1.15,.5,0],[-1.42,.92,0]],.03,{c:GO,n:6});b.bar([[-1.42,.92,-.16],[-1.42,.92,.16]],.035,{c:PLUM,n:6})
  const P=[[-.45,.72,-.12,.5,.36,.42,'#2f8f94',.1],[.12,.72,.1,.48,.5,.46,'#7a5fae',-.12],[.52,.72,-.18,.34,.28,.36,'#ffd24a',.2],[-.42,1.08,-.05,.38,.26,.36,CORAL,-.2],[.12,1.22,.06,.36,.22,.34,CREAM,.3]]
  for(const [x,y,z,w,h,d,c,r] of P)b.at(x,y,z,r,()=>{b.chamfer(w,h,d,0,h/2,0,{c:[mix(c,'#2a1838',.3),c],r:.02});b.box(w+.01,h+.005,d*.16,0,h/2,0,{c:GO});b.box(w*.16,h+.007,d+.01,0,h/2,0,{c:GO})
@@ -68,9 +68,26 @@ const chick=b=>{                                              // six-legged roos
  b.tri([-.05,.42,-.26],[.05,.42,-.26],[0,.36,-.42],{c:GO});b.tri([.05,.42,-.26],[-.05,.42,-.26],[0,.36,-.42],{c:GO2})
  for(let i=0;i<4;i++)b.bar([[0,.66,-.06+i*.05],[0,.84+.08*Math.sin(i*1.3),-.04+i*.09]],t=>.03*(1-t*.7),{c:[CORAL,WARM],n:5});for(const s of [-1,1])b.ball(.13,s*.24,.24,.04,{c:'#b04ab0',detail:1,s:[.45,1,1.2]})
 }
+// A pit wall behind the big buggy: tools on pegs, a tyre stack, a jack and a drawer cart. It faces the aisle, front -z.
+function pit(b){
+ b.at(36.28,.08,84.38,2.094,()=>{
+  b.chamfer(1.9,1.72,.12,0,.86,0,{c:['#1b2350','#34489a'],r:.03});b.box(1.98,.1,.2,0,1.75,0,{c:[GO2,GO],bevel:.02});b.box(1.98,.14,.22,0,.07,0,{c:[TE1,TE],bevel:.02})
+  for(let i=0;i<10;i++)for(let j=0;j<2;j++)b.box(.18,.09,.03,-.81+i*.18,1.55+j*.09,-.07,{c:(i+j)%2?CREAM:PLUM})
+  // spanners by size, a hammer, a coiled air line
+  for(let i=0;i<4;i++){const x=-.78+i*.15,h=.42-i*.06;b.bar([[x,1.36,-.09],[x,1.36-h,-.09]],.02,{c:'#c9cfe0',n:4,smooth:false});b.ring(.04,.016,x,1.4,-.09,{c:'#eef2ff',n:7});b.ring(.032,.014,x,1.33-h,-.09,{c:'#eef2ff',n:7})}
+  b.bar([[-.12,1.36,-.09],[-.12,.92,-.09]],.022,{c:CORAL,n:5,smooth:false});b.chamfer(.24,.1,.09,-.12,1.38,-.1,{c:'#c9cfe0',r:.02})
+  for(const r of [.2,.155,.11])b.ring(r,.022,.32,1.14,-.1,{c:[TE,AQ],n:14});b.bar([[.52,1.1,-.1],[.62,.8,-.14],[.58,.5,-.2]],.02,{c:AQ,n:5});b.box(.3,.2,.03,.74,1.2,-.075,{c:CREAM});for(let i=0;i<3;i++)b.box(.2,.02,.02,.74,1.26-i*.06,-.095,{c:PLUM2})
+  // drawer cart
+  b.chamfer(.72,.62,.3,-.44,.42,-.24,{c:['#a8301f','#e8603c'],r:.03});for(let i=0;i<3;i++){b.box(.62,.15,.03,-.44,.24+i*.18,-.4,{c:i%2?'#ff8a4a':'#e8603c',bevel:.01});b.box(.24,.025,.03,-.44,.27+i*.18,-.43,{c:GO})}
+  b.box(.78,.05,.36,-.44,.76,-.24,{c:PLUM,bevel:.01});b.cyl(.06,.16,-.62,.87,-.24,{c:AQ,n:8});b.chamfer(.2,.09,.14,-.3,.83,-.24,{c:GO,r:.02})
+  // three tyres
+  for(let i=0;i<3;i++){b.cyl(.27,.17,.5,.18+i*.185,-.32,{c:['#1d1a2c','#3a3654'],n:12});b.cyl(.15,.175,.5,.183+i*.185,-.32,{c:['#a8480f','#ff9a3a'],n:8})}
+  b.ball(.07,0,1.9,-.02,{c:WARM,glow:true,detail:1});b.cyl(.09,.05,0,1.82,-.02,{c:[GO2,GO],n:8})
+ })
+}
 function skiffback(b){
  // Local frame: u along the wall, seen from the west. A painted dawn with a skiff cut out in relief.
- b.at(26.95,0,65.08,-PI/2,()=>{
+ b.at(26.95,.52,65.08,-PI/2,()=>{
   b.chamfer(3.62,2.9,.1,0,2.62,0,{c:['#4a1e34','#7c2c3e'],r:.04});b.box(3.36,2.62,.03,0,2.62,-.05,{c:['#ffb05a','#4a2f86']})
   for(let i=0;i<16;i++){const a=PI*(i+.5)/16;b.tri([.35,2.1,-.07],[.35+1.0*cos(a-.05),2.1+1.0*sin(a-.05),-.07],[.35+1.0*cos(a+.05),2.1+1.0*sin(a+.05),-.07],{c:'#ffd878'}),b.tri([.35,2.1,-.07],[.35+1.0*cos(a+.05),2.1+1.0*sin(a+.05),-.07],[.35+1.0*cos(a-.05),2.1+1.0*sin(a-.05),-.07],{c:'#ffd878'})}
   b.ball(.48,.35,2.12,-.07,{c:['#ff8a4a','#ffe9a0'],detail:2,s:[1,1,.18]})
@@ -100,7 +117,7 @@ const MURAL={
  },
  dig(b){                                                       // a coiled shell lying in bright layers
   for(let k=0;k<5;k++){const y=1.1+k*.43;b.slab([[-1.12,y+.05*k%.1],[1.12,y-.06],[1.12,y+.36],[.3,y+.42],[-.4,y+.34],[-1.12,y+.4]],.03,0,0,-.07,{c:[['#3a2566','#5d3a94'],['#7a3560','#b0527a'],['#c06a3c','#f0a85c'],['#4a2d7c','#7d4a9e'],['#1f6f78','#4db3b0'],['#3a2566','#6b43a5']][k]})}
-  b.bar(Array.from({length:40},(_,i)=>{const t=i*.42,r=.9*Math.exp(-t*.13);return [r*cos(t),2.4+r*sin(t),-.13]}),t=>.155*Math.exp(-t*1.9)+.015,{c:['#c9a070',CREAM],n:7,seg:80});b.ball(.06,.03,2.42,-.16,{c:AQ,glow:true,detail:1})
+  b.bar(Array.from({length:40},(_,i)=>{const t=i*.42,r=.9*Math.exp(-t*.13);return [r*cos(t),2.4+r*sin(t),-.13]}),t=>.155*Math.exp(-t*1.9)+.015,{c:['#c9a070',CREAM],n:6,seg:39});b.ball(.06,.03,2.42,-.16,{c:AQ,glow:true,detail:1})
   for(let i=0;i<5;i++){const x=-.95+i*.46;b.bar([[x,1.16,-.1],[x+.1,1.38+.12*(i%2),-.14]],t=>.05*(1-t*.8),{c:[TE3,AQ],n:5,smooth:false})}
  }
 }
@@ -185,7 +202,7 @@ export function extras(){
  hero('North · tower murals','shell0',murals)
  place('north_moonspot','0',21.3,.08,15.3,-PI*.75);place('north_snapper','0',19.35,.08,17.25,PI*.25)
  place('north_pincart','0',31,.08,23.05,0);place('north_lootwagon','0',37.0,.08,14.15,PI)
- hero('Canyon · ledge nest','shell0',nest);hero('Skiff Works · painted rack back','shell0',skiffback)
+ hero('Canyon · ledge nest','shell0',nest);hero('Skiff Works · painted rack back','shell0',skiffback);hero('Canyon · pit wall','shell0',pit)
  const c=mover('Canyon · roostling','shell0',38.62,3.2,75.75,-PI/2+.4,chick)
  // Now and then: a puzzle piece finds its place, a fresh print drifts off the drums, the test piece hops under the finger.
  const piece=mover('Game Night · last piece','shell0',-3.8,2.07,78.96,PI/2,b=>{b.chamfer(.58,.58,.09,0,0,-.045,{c:['#c23a7c','#ff7ab4'],r:.03});b.cyl(.09,.1,.31,0,-.045,{c:'#ff9ac8',n:8,rx:PI/2})})

@@ -31,6 +31,14 @@ vec3 dim(vec3 w,float z,float keep,vec2 uv,float wide){
  float t=uTorch*smoothstep(.46,.08,length((uv-vec2(.5,.47))*vec2(wide,1.)))*smoothstep(24.,3.,z);
  return mix(vec3(.1,.11,.16),vec3(1.),p)+(1.-p)*t*vec3(1.15,1.07,.92);
 }
+// The cart's lamp fills what stands within arm's reach and dies away by five metres; the scanner lays a small cone on what you
+// point at. Both add a fixed amount of light, so they show at dawn and vanish in a bright room.
+uniform vec2 uWork;
+vec3 work(vec3 w,float d,vec2 uv,float wide){
+ vec4 f=texture(uField,(vec3(w.x,-w.z,w.y)-uMin.xzy)/uSize.xzy);
+ float have=.22+(dot(f.rgb,vec3(.3,.55,.15))*uLamp+f.a*.6)*(uPowerOn>.5?mix(.15,1.,lamps(w)):1.),r=length((uv-vec2(.5,.5))*vec2(wide,1.));
+ return (uWork.x*smoothstep(5.,2.3,d)*smoothstep(1.05,.3,r)*vec3(1.1,1.,.84)+uWork.y*smoothstep(3.4,2.2,d)*smoothstep(.2,.07,r)*vec3(.92,1.05,1.))/have;
+}
 `
 
 export function makeLens(renderer){
@@ -111,6 +119,7 @@ export function makeLens(renderer){
  void main(){
   vec4 m=texture(tMain,uv);vec3 c=m.rgb;if(!(c.r+c.g+c.b<1e4))c=vec3(0.);
   if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);c*=dim(uEye+uTurn*p,-p.z,m.a-1.,uv,float(textureSize(tMain,0).x)/float(textureSize(tMain,0).y));}
+  if(uWork.x>0.&&raw(uv)<1.){vec3 p=view(uv);float d=length(p);if(d<5.)c+=clamp(m.rgb,0.,1.)*(1.-smoothstep(.16,.6,max(c.r,max(c.g,c.b))))*work(uEye+uTurn*p,d,uv,float(textureSize(tMain,0).x)/float(textureSize(tMain,0).y));}
   if(uTide.y>.001&&raw(uv)<1.)c=turnOfTide(c,uEye+uTurn*view(uv));
   if(uFull>.5){
    float z=-view(uv).z;vec2 b=uv/uHalf-.5,f=fract(b);vec2 q0=(floor(b)+.5)*uHalf;vec4 A=vec4(0.),B=vec4(0.);float w=0.;

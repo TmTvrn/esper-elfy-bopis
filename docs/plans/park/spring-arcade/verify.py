@@ -86,11 +86,8 @@ def boh():
             assert d<=15,('no quick way down',k,d)
     for need in ('LAUN','MAINT','BRIEF','PLAZ'):assert need in rooms,need
 
-def walk(l,crew=False):
-    # Do not allow through paths across the public / back-of-house boundary.
-    space=plate(l)
-    if l in '01':space=space.intersection(box(-70,0,-40,84) if crew else box(-40,0,40,84))
-    if l=='0':space=space.difference(spring)
+def standing(l):
+    """Everything a body has to go round on a level: shelves, room backs, tucked chairs, the Grin's shell and placed things."""
     obstacles=[B(s['b']) for s in solids if s['l']==l and s['solid']]
     # Model the same end returns, recessed stage sides and chair backs as the WebGL pass.
     for k,r in rooms.items():
@@ -107,6 +104,14 @@ def walk(l,crew=False):
     if l=='1':obstacles.append(box(-32,56,-28,59.6))
     # Lamps, seats, bins and planters from the plan.
     obstacles+=[g for g in (foot(p) for p in props if p[1]==l) if g]
+    return obstacles
+
+def walk(l,crew=False):
+    # Do not allow through paths across the public / back-of-house boundary.
+    space=plate(l)
+    if l in '01':space=space.intersection(box(-70,0,-40,84) if crew else box(-40,0,40,84))
+    if l=='0':space=space.difference(spring)
+    obstacles=standing(l)
     floor=space.difference(unary_union(obstacles))
     # Every 25 cm on a clear floor, including corners, a 1.0 m diameter body.
     x,z,X,Z=floor.bounds
@@ -164,8 +169,78 @@ def pinch(width=PASS,near=4.5,far=11):
                 if len(sides)>1 and not set.intersection(*sides):found.append((f'leaves less than {width} m to pass',p));break
     return found
 
-REACH=dict(bin=12,seat=18,water=36,map=30,safety=22.9,aed=45,clock=40)
+REACH=dict(bin=12,seat=18,water=36,map=30,safety=22.9,aed=45,clock=40)  # walked, round walls and shelves, through guest doors only
+RAIL=dict(bin=12,seat=18,clock=40)                                      # open ground at the Rail station, straight
 KINDS=dict(bin=('bin','bin1'),seat=('bench','perch'),water=('water',),map=('map',),safety=('safety',),aed=('aed',),clock=('clock',))
+HALLS={'S3','L1','PARADE','NOOK','REST','DIN'}      # courts and halls: their whole floor counts as street
+BACK={'STAGE','HATCHN','LANE1'}                      # crew only
+def street(l):
+    """The floor where every limit must hold. A shop with a front and a floor of its own counts from its door."""
+    shops=[B(r['b']) for k,r in rooms.items() if r['level']==l and (k in BACK or k not in HALLS and 'floor' not in r.get('off',()))]
+    return plate(l).intersection(box(-40,0,40,90)).difference(unary_union(shops).buffer(.05)) if shops else plate(l)
+SEATS=('bench','seats','settee','seat')          # built seats count as well as placed ones
+STEP=.25
+def field(l,body=.7):
+    """The guest floor of one level as a net of points a body can stand on, and the walls and shelves between them."""
+    space=plate(l).intersection(box(-40,0,40,90))
+    if l=='0':space=space.difference(spring)
+    # Land fronts and party walls; openings are the gaps between them. A tower is shut to the floor beside it.
+    fixed=[LineString([w['a'],w['b']]).buffer(.12,cap_style=2) for w in walls if w['level']==l and w.get('y',0)<1.2]
+    fixed+=[B(b) for (a,k),b in shafts.items() if a==l]
+    fixed+=[B(q['b']) for q in solids if q['l']==l and q['solid'] and q['h']>1.6]
+    hard=unary_union(fixed+standing(l));fixed=unary_union(fixed);free=space.difference(hard).buffer(-body/2)
+    x,z,X,Z=space.bounds;xs,zs=np.meshgrid(np.arange(x+.125,X,STEP),np.arange(z+.125,Z,STEP));ok=shapely.contains_xy(free,xs,zs)
+    ids=np.full(ok.shape,-1);ids[ok]=np.arange(ok.sum());edges=[]
+    for i,j in ((0,1),(1,0),(1,1),(-1,1),(1,2),(2,1),(-1,2),(-2,1)):
+        to=np.full(ids.shape,-1);h,w=ids.shape
+        to[max(0,-i):h-max(0,i),:w-j]=ids[max(0,i):h-max(0,-i),j:]
+        yes=ok&(to>=0)
+        if abs(i)+j==3:                                                # a knight's step needs the two points it passes between
+            for u,v in (((i>0)-(i<0),1),(i-((i>0)-(i<0)),j-1)):
+                mid=np.zeros_like(ok);mid[max(0,-u):h-max(0,u),:w-v]=ok[max(0,u):h-max(0,-u),v:];yes&=mid
+        edges.append([ids[yes],to[yes],np.full(yes.sum(),hypot(i,j)*STEP)])
+    a,b,c=np.hstack(edges);n=int(ok.sum());pts=np.stack([xs[ok],zs[ok]],axis=1)
+    net=csr_matrix((c,(a.astype(int),b.astype(int))),shape=(n,n))
+    # Only floor that a guest can really get to: joined to a door, a lift or a stair of this level.
+    from scipy.sparse.csgraph import connected_components
+    _,part=connected_components(net,directed=False);real=np.zeros(n,bool)
+    for k,(u,v,_) in exits[l].items():
+        d=np.hypot(*(pts-(u,v)).T)
+        if d.min()<1.5:real|=part==part[d.argmin()]
+    return pts,net,real,fixed
+
+def starts(pts,real,fixed,x,z,own,ang=None,arm=1.6):
+    """Where a guest stands to use a thing at (x, z): the nearest free floor with no wall between, and in front of it if it hangs on a wall."""
+    dx,dz=(pts-(x,z)).T;d=np.hypot(dx,dz);ok=(d<arm+(own.length/8 if own else 0))&real
+    if ang is not None:ok&=dx*np.sin(ang)-dz*np.cos(ang)>.1
+    near=np.flatnonzero(ok);walls_=fixed.difference(own.buffer(.05)) if own is not None and ang is None else fixed
+    for i in near[np.argsort(d[near])][:60]:
+        if LineString([(x,z),pts[i]]).intersection(walls_).length<.06:return [int(i)]
+    return []
+
+def reach(show=False):
+    """How far a guest walks to each needed thing. The floor is flooded from every such thing."""
+    faults=[];far_from={}
+    for l in '012G':
+        pts,net,real,fixed=field(l);count=real&shapely.contains_xy(street(l),*pts.T)
+        if not real.any():faults.append(('no guest floor found on level '+l,));continue
+        for need,limit in REACH.items():
+            at=[(p[2],p[3],foot(p) or Point(p[2],p[3]).buffer(.15),p[4] if need in ('safety','aed') else None) for p in props if p[1]==l and p[0].rsplit('_',1)[0] in KINDS[need]]
+            if need=='seat':at+=[(*B(q['b']).centroid.coords[0],B(q['b']),None) for q in solids if q['l']==l and q['k'] in SEATS]
+            src=sorted({i for x,z,own,ang in at for i in starts(pts,real,fixed,x,z,own,ang)})
+            if l=='G' and need in ('water','map','clock'):              # one short flight down to the Station
+                src+=[int(np.hypot(*(pts-exits['G'][k][:2]).T).argmin()) for k in exits['G']]
+            d=dijkstra(net,directed=False,indices=src,min_only=True)[count] if src else np.full(int(count.sum()),np.inf)
+            far_from[l,need]=(pts[count],d)
+            if show:print(f"{dict(zip('012G',('Station','Loop','Attic','Grin')))[l]:8}{need:7} limit {limit:5} m: {(d<=limit).mean():6.1%} of the floor inside, farthest {d.max():.0f} m, {len(src)} usable")
+            left=d>limit
+            while left.any():                                          # one line for each separate patch outside the limit
+                q=pts[count];k=np.where(left,d,-1).argmax();patch=left&(np.hypot(*(q-q[k]).T)<limit/2);left&=~patch
+                if patch.sum()<8 and np.isfinite(d[k]) and d[k]<limit+1:continue      # half a square metre, less than a step too far
+                name=dict(zip('012G',('Station','Loop','Attic','Grin')))[l]
+                faults.append((f'{name}: {need} '+('is missing' if np.isinf(d[k]) else f'{d[k]:.1f} m away on foot')+f', limit {limit}',[round(float(v),1) for v in q[k]],f'{patch.sum()*STEP**2:.0f} m2'))
+    return faults if not show else (faults,far_from)
+
 def small(strict=False):
     """Every placed thing stands on real floor, clear of walls, shelves and its neighbours, and nothing needed is far away."""
     faults=[]
@@ -188,20 +263,14 @@ def small(strict=False):
             for p,g in placed:
                 if lane.intersection(g).area>.05:faults.append(('blocks a walk',p))
             if lane.difference(slab).area>.05:faults.append(('walk leaves the floor',l,[round(v,1) for v in lane.difference(slab).centroid.coords[0]]))
-        open_=guest(l) if l!='0' else guest(l)
-        x,z,X,Z=open_.bounds;xs,zs=np.meshgrid(np.arange(x+.5,X,1),np.arange(z+.5,Z,1))
-        ok=shapely.contains_xy(open_,xs,zs);pts=np.stack([xs[ok],zs[ok]],axis=1)
-        for need,far in REACH.items():
-            at=np.array([[p[2],p[3]] for p in props if p[1]==l and p[0].rsplit('_',1)[0] in KINDS[need]] or [[1e3,1e3]])
-            d=np.sqrt(((pts[:,None]-at[None])**2).sum(-1)).min(1)
-            if d.max()>far:faults.append((f'level {l}: {need} up to {d.max():.0f} m away, limit {far}',[float(v) for v in pts[d.argmax()]],f'{(d>far).mean():.0%} of the floor'))
+    found,_=reach(True);faults+=found
     # The Rail station and its gardens stand off the slab, and guests wait there.
     # walk, the two terraces, the path beside them and the platform
     pts=np.array([(x,z) for x0,x1,z0,z1 in ((41,60,13,19),(45,57,22,31),(45,57,37,50),(58,60,19,52),(61,67,2,34)) for x in range(x0,x1+1) for z in range(z0,z1+1)],float)
-    for need in ('bin','seat','clock'):
+    for need,limit in RAIL.items():
         at=np.array([[p[2],p[3]] for p in props if p[1]=='0' and p[0].rsplit('_',1)[0] in KINDS[need]])
         d=np.sqrt(((pts[:,None]-at[None])**2).sum(-1)).min(1)
-        if d.max()>REACH[need]:faults.append((f'Rail: {need} up to {d.max():.0f} m away, limit {REACH[need]}',[float(v) for v in pts[d.argmax()]],f'{(d>REACH[need]).mean():.0%} of the ground'))
+        if d.max()>limit:faults.append((f'Rail: {need} up to {d.max():.0f} m away, limit {limit}',[float(v) for v in pts[d.argmax()]],f'{(d>limit).mean():.0%} of the ground'))
     faults+=pinch()
     for f in faults:print('small things:',*f)
     print(len(props),'small things,',len(faults),'faults')

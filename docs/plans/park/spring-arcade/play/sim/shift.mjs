@@ -9,8 +9,9 @@ export const DEFAULTS={
  seed:1, length:720,
  pickFrom:'shelf',      // 'shelf' uses reserve as the backup. 'reserve' sends every pick to stock control.
  minReserve:3,          // smallest reserve per product at opening; the schedule averages 1.6, too thin for a shift
+ clockIn:true, side:-1.1, // the day starts at the clock-in machine, this far to its side
  mode:'shift',         // 'practice' is one order and no clock
- overtime:80,          // seconds the shift may run on for guests who still wait
+ overtime:110,         // seconds the shift may run on for guests who still wait
  patience:240, late:120, // a guest leaves after `patience` seconds; a handoff within `late` of pulling in is on time
 }
 const CREW=['Moss','Tikka','Orrin','Bell'], CREWSIDE=/^(WORK|CREW|BRIEF|HUSH|CAFE|PLAY|PERF)$/
@@ -25,11 +26,13 @@ const near=(a,l,s,r)=>a.l===l&&!a.ramp&&Math.hypot(a.x-s[0],a.z-s[1])<=r
 // verb and seconds for each word a plan job may use; any other word gets a plain two seconds
 const WORK={fill:['Fill it',2.2],face:['Face it up',2],mop:['Mop',2.6],wind:['Wind it',3],tray:['Clear the trays',1.8],hand:['Hand it over',1.2],till:['Count the till',2.4],count:['Count',2.4],escort:['Show the way',1.6],fetch:['Fetch it',1.2],return:['Take it back',1.4],dirty:['Clear it away',2],valve:['Turn the valve',2.4],call:['Answer the call',1.8],scan:['Scan',.8],bench:['Sort the bench',2],pick:['Pick',1]}
 // Jobs with their own small play. Any other word is a short wait.
-const PLAY={mop:'strokes',wipe:'strokes',wind:'ring',valve:'ring',face:'nudge',fill:'nudge',return:'sort',dirty:'sort',tray:'sort',collect:'sort',till:'belt'}
+const PLAY={mop:'strokes',wipe:'strokes',wind:'ring',valve:'ring',face:'nudge',fill:'nudge',return:'sort',dirty:'sort',tray:'sort',collect:'sort',till:'belt',pack:'pack'}
 export const BINS=['▲ Teal','● Gold','■ Coral']
 const HAND=1.35 // metres from the marked place to stand
 /** A cart is long: with one you may call the lift from a little further back. */
 export const CALL=cart=>cart?2.1:HAND
+/** The same at a shelf: with the cart in front you still reach the product. */
+export const ARM=(g,cart)=>g.reach||(g.line&&cart?1.9:HAND)
 
 export class Shift{
  constructor(world,options={}){
@@ -38,6 +41,9 @@ export class Shift{
    this.by=new Map(world.addresses.map(a=>[a.key,a]))
    const s=world.of('start')[0]||world.of('carts')[0]
    this.me={l:s.l,x:s.stand[0],z:s.stand[1],y:world.levels[s.l],yaw:s.yaw||0,pitch:0,vx:0,vz:0,walked:0,ramp:null}
+   // The day starts a few steps from the clock-in machine, to one side of it, with the hall in view.
+   this.site=s;this.clocked=o.mode==='4471'||!world.of('start').length||!o.clockIn
+   if(!this.clocked){const nx=s.stand[0]-s.x,nz=s.stand[1]-s.z,k=Math.hypot(nx,nz)||1,q=world.nav[s.l].easy(s.x+nx/k*3.5-nz/k*o.side,s.z+nz/k*3.5+nx/k*o.side,1);if(q){this.me.x=q[0];this.me.z=q[1]}this.me.yaw=Math.atan2(s.x-this.me.x,s.z-this.me.z)-Math.sign(o.side)*.24}
    const c=world.of('carts').slice().sort((a,b)=>Math.hypot(a.x-s.x,a.z-s.z)-Math.hypot(b.x-s.x,b.z-s.z))[0]
    this.cart={l:c.l,x:c.x,z:c.z,stand:c.stand,yaw:Math.PI,held:false,totes:[null,null,null,null]}
    this.t=0;this.n=0;this.orders=[];this.cars=[];this.tasks=[];this.events=[];this.done=false
@@ -47,20 +53,35 @@ export class Shift{
    this.stats={onTime:0,late:0,missed:0,lines:0,right:0,slips:0,scans:0,refills:0,cleaned:0,helped:0,cartons:0,trips:0,power:0}
    this.schedule();this.think()
  }
+ /** Nothing runs before this: no clock, no orders. */
+ clockIn(){
+   this.clocked=true;this.say('Good morning','morning')
+   if(this.options.mode==='practice')return void this.order(2,true)
+   for(const k of this.dusk||[])this.light(k,1,this.site.stand)
+ }
+ /** The all-lands lever: the park comes up land by land, nearest first. One land stays dark, and somebody has to go. */
+ wake(){
+   const b=this.lever,up=this.world.of('power').filter(p=>p!==this.spare).sort((p,q)=>Math.hypot(p.x-b.x,p.z-b.z)+(p.l===b.l?0:30)-Math.hypot(q.x-b.x,q.z-b.z)-(q.l===b.l?0:30))
+   up.forEach((p,i)=>this.agenda.push([this.t+.5+i*.8,()=>this.flip(p,1)]));this.agenda.sort((a,b)=>a[0]-b[0])
+ }
  say(text,tone='info',extra){this.events.push({text,tone,...extra})}
  // ---------------------------------------------------------------- the day
  schedule(){
-   if(this.options.mode==='practice'){this.agenda=[];return this.order(2,true)}
+   if(this.options.mode==='practice'){this.agenda=[];this.waves=[];return this.clocked?void this.order(2,true):undefined}
    const T=this.options.length/720,q=this.agenda=[],at=(t,f)=>q.push([t*T,f])
    // Before the doors open only the crew side has light. The first land is the player's, the rest of the crew do theirs.
    const lands=this.world.of('power'),near=lands.slice().sort((a,b)=>this.far(a)-this.far(b)),mine=near[0],spare=near.slice(1).filter(s=>s.l!=='G').at(this.rng.int(0,1))
    this.light('all',0,null,true);for(const [k,r] of Object.entries(this.world.rooms))if(CREWSIDE.test(r.p)||r.level==='B')this.light(k,1,null,true);this.light('underB',1,null,true)
-   if(mine)at(1,()=>this.switchOn(mine,'open'))
-   near.filter(s=>s!==mine&&s!==spare).forEach((s,i)=>at(16+i*9,()=>this.flip(s,1,true)))
+   this.spare=spare;const lever=this.lever=this.world.of('task').find(s=>s.word==='power'&&s.land==='all')
+   if(lever){
+     if(!this.clocked){this.dusk=Object.entries(this.world.rooms).filter(([,r])=>r.level==='0'&&CREWSIDE.test(r.p)).map(([k])=>k).concat('crew0');for(const k of this.dusk)this.light(k,.55,null,true)}
+     at(.6,()=>this.task({type:'power',site:lever,why:'all',step:0,title:'Wake the park'}))
+   }else{if(mine)at(1,()=>this.switchOn(mine,'open'));near.filter(s=>s!==mine&&s!==spare).forEach((s,i)=>at(16+i*9,()=>this.flip(s,1,true)))}
    if(spare)at(58,()=>this.switchOn(spare,'open'))
-   at(5,()=>this.order(2,true));at(75,()=>this.order(1,true));at(165,()=>this.order());at(250,()=>this.order(2,true));at(310,()=>this.order(2,true))
+   // Orders come in waves from one part of the park, so one walk fills several totes. The next one waits until the cart is free.
+   const wave=(from,n,temp='')=>({from:from*T,n,temp})
+   this.waves=[wave(8,2),wave(70,3),wave(140,3),wave(210,3),wave(290,3,'chilled'),wave(370,3),wave(440,3,'frozen'),wave(500,3),wave(560,2)]
    const odd=this.options.rare??(this.rng.next()*3|0),grin=lands.find(s=>s.l==='G') // two rare evenings, never both
-   for(const t of odd===2&&grin?[372,405,480]:[372,405,440,480])at(t,()=>this.order(0,t===440,t===372?'chilled':t===480?'frozen':''))   // the rush, with a cold run in it
    at(292,()=>this.change());at(425,()=>this.change())
    for(const t of [350,510])at(t,()=>this.returned())
    if(odd===1&&spare)at(280,()=>this.cut(this.rng.pick(near.filter(s=>s.l!=='G'))))
@@ -86,18 +107,37 @@ export class Shift{
  cut(s){this.light(s.key,0,null,true);this.out=s;this.say(`The lights are out in ${s.name}`,'warn');this.switchOn(s,'cut')}
  /** One last order, from a theatre that has already gone dark. */
  lastOrder(s){
+   if((this.lap||0)>170||this.orders.filter(o=>o.state==='carted'||o.state==='waiting').length>1){this.flip(s,0);return}
    this.flip(s,0);this.order(1,false,'','G');const o=this.orders.at(-1);if(!o||this.by.get(o.lines[0].key).l!=='G')return
    o.due=Math.min(this.t+110,this.options.length-40);o.late=true;this.late=o;this.say('The last order is in the Grin Theatre. Your torch is on','warn')
  }
- order(want,easy,temp,only){
+ /** Units on the shelf that no open order is counting on. */
+ loose(a){let n=this.ledger.shelf(a.key);for(const o of this.orders)if(o.state==='waiting'||o.state==='carted')for(const l of o.lines)if(l.key===a.key&&!l.dropped)n-=l.qty-l.got;return n}
+ /** The next wave, once the cart is free for it. */
+ surge(){
+   const w=this.waves?.[0],busy=this.orders.filter(o=>o.state==='waiting'||o.state==='carted').length
+   if(!w||this.t<w.from||busy)return
+   this.waves.shift();if(this.late&&!over(this.late))return
+   const from=this.orders.length,near=this.waves.length%3!==0
+   // One place to start from. Far lands come up now and then, and then with a full cart.
+   const {rng,ledger}=this,free=this.world.addresses.filter(a=>a.l!=='G'&&ledger.free(a.key)>0&&this.loose(a)>0&&a.zone!==this.zone&&(!w.temp||a.temp===w.temp)),ok=near?free.filter(a=>this.far(a)<101):free,a=rng.pick(ok.length?ok:free)
+   // Never one that this pair of hands cannot finish: the last walks say how quick they are.
+   if(!a||this.t+Math.max(95+this.far(a)*.8,(this.lap||0)*(.5+this.far(a)/180)+50)>this.options.length)return
+   this.began=this.t
+   this.zone=a.zone;const n=(this.lap||0)>(this.t>this.options.length*.6?135:175)?2:w.n;for(let i=0;i<n;i++)this.order(rng.pick([2,2,3,3]),false,i?'':w.temp,null,a)
+   // They share the walk, so each may take as long as the whole cart needs. Guests come one after another.
+   const mine=this.orders.slice(from),units=mine.reduce((s,o)=>s+o.lines.reduce((s,l)=>s+l.qty,0),0)
+   mine.forEach((o,i)=>o.due=Math.min(this.t+Math.max(95+12*units+this.far(a),(this.lap||0)*1.25)+i*5,this.options.length-20+i*5))
+ }
+ order(want,easy,temp,only,by){
    const {rng,world,ledger}=this,open=this.orders.filter(o=>!over(o)&&o.state!=='staged'&&!o.bay)
    // The other pickers take what this player has no room for.
-   if(!only&&(open.length>=3||this.cars.filter(c=>c.state==='in').length>=2&&open.length>=2)){this.say(`${rng.pick(CREW)} takes the next order`,'crew');return}
-   const free=world.addresses.filter(a=>ledger.free(a.key)>0&&(this.options.mode!=='practice'||ledger.shelf(a.key)>1)),cold=temp?free.filter(a=>a.temp===temp):[],all=cold.length?cold:free,deck=only||(easy||rng.next()<.62?'0':rng.pick(['1','1','2','G'])),some=all.filter(a=>a.l===deck),ok=some.length?some:all
+   if(!only&&!by&&(open.length>=3||this.cars.filter(c=>c.state==='in').length>=2&&open.length>=2)){this.say(`${rng.pick(CREW)} takes the next order`,'crew');return}
+   const free=world.addresses.filter(a=>ledger.free(a.key)>0&&(this.options.mode!=='practice'||ledger.shelf(a.key)>1)),cold=temp?free.filter(a=>a.temp===temp):[],all=cold.length?cold:free,deck=only||(easy||rng.next()<.62?'0':rng.pick(['1','1','2','G'])),close=r=>all.filter(a=>a.l===by.l&&Math.hypot(a.x-by.x,a.z-by.z)<r&&this.loose(a)>0),some=by?close(14).length>4?close(14):close(26):all.filter(a=>a.l===deck),ok=some.length?some:all
    if(!ok.length)return
    const first=easy?ok.slice().sort((a,b)=>this.far(a)-this.far(b))[rng.int(0,Math.min(18,ok.length-1))]:rng.pick(ok)
-   const n=want||rng.pick(temp?[2,3,3]:[1,2,2,2,3,3,4]),lines=[{key:first.key,qty:rng.next()<.18&&ledger.free(first.key)>1?2:1}]
-   const more=(temp?free:ok).filter(a=>a.l===first.l&&(a.temp===first.temp||temp&&a.temp==='ambient')&&a.key!==first.key&&Math.hypot(a.x-first.x,a.z-first.z)<45)
+   const n=want||rng.pick(temp?[2,3,3]:[1,2,2,2,3,3,4]),lines=[{key:first.key,qty:rng.next()<.18&&ledger.free(first.key)>1&&(!by||this.loose(first)>1)?2:1}]
+   const more=(temp?free.filter(a=>!by||this.loose(a)>0):ok).filter(a=>a.l===first.l&&(a.temp===first.temp||temp&&a.temp==='ambient')&&a.key!==first.key&&Math.hypot(a.x-first.x,a.z-first.z)<(by?26:45))
    if(temp&&n>1){const near=more.filter(a=>a.temp!==first.temp).sort((a,b)=>Math.hypot(a.x-first.x,a.z-first.z)-Math.hypot(b.x-first.x,b.z-first.z)).slice(0,8);if(near.length)lines.push({key:rng.pick(near).key,qty:1})}
    while(lines.length<n&&more.length){const [a]=more.splice(rng.int(0,more.length-1),1);if(!lines.some(l=>l.key===a.key))lines.push({key:a.key,qty:1})}
    for(const l of lines){l.ask=l.key;l.got=0;l.slip=false;l.from=this.options.pickFrom;ledger.commit(l.key,l.qty)}
@@ -105,7 +145,7 @@ export class Shift{
    const used=new Set(this.orders.map(o=>o.code));let code;do code=[0,0,0].map(()=>LETTERS[rng.int(0,LETTERS.length-1)]).join('');while(used.has(code))
    const o={no:this.no++,guest:GUESTS[this.orders.length%GUESTS.length],code,temp:first.temp,lines,made:this.t,due:this.options.mode==='practice'?Infinity:Math.min(this.t+lead,this.options.length-70),state:'waiting',tote:-1,bay:null,parts:[]}
    if(this.options.mode==='shift'&&!only){ // most guests drive up, some collect at the counter, and once in a while nobody comes
-     if(world.of('counter').length&&this.orders.length%4===2)o.counter=true
+     if(world.of('counter').length&&this.orders.length%9===4)o.counter=true
      else if(!this.ghost&&this.orders.length>=3&&this.t<this.options.length*.5&&rng.next()<.4)this.ghost=o
    }
    this.orders.push(o);this.say(`New order. ${o.guest}, ${units} item${units>1?'s':''}${o.due<Infinity?`, due ${this.clock(o.due)}`:''}`,'order',{order:o})
@@ -114,7 +154,7 @@ export class Shift{
  }
  /** A guest changes their mind: one more thing, or one thing less. Only while there is time to act on it. */
  change(){
-   const {rng,ledger}=this,o=this.orders.find(o=>!o.changed&&(o.state==='carted'||o.state==='waiting'));if(!o||o.due-this.t<70)return
+   const {rng,ledger}=this,o=this.orders.find(o=>!o.changed&&o.state==='carted'&&o.lines.some(l=>l.got<l.qty&&l.from!=='reserve'&&this.by.get(l.key).l===this.me.l));if(!o||o.due-this.t<70)return
    o.changed=true
    const drop=o.lines.length>1&&o.lines.find(l=>!l.got&&!l.dropped&&this.line?.line!==l&&this.hand?.line!==l)
    if(drop&&rng.next()<.35){ledger.release(drop.key,drop.qty);o.lines.splice(o.lines.indexOf(drop),1);this.say(`${o.guest} no longer wants ${this.by.get(drop.key).name}`,'order',{order:o})}
@@ -138,7 +178,7 @@ export class Shift{
  shopper(){
    const rows=this.world.addresses.filter(a=>this.ledger.shelf(a.key)>0),a=rows.length&&this.rng.pick(rows)
    // Never sell the last unit an order is counting on.
-   if(a&&this.ledger.free(a.key)>0){this.ledger.sell(a.key);this.shorts()}
+   if(a&&this.ledger.free(a.key)>0&&this.loose(a)>0){this.ledger.sell(a.key);this.shorts()}
  }
  shorts(){
    if(this.t<90||this.closing||this.options.mode!=='shift')return
@@ -161,7 +201,7 @@ export class Shift{
  chore(){
    if(this.tasks.filter(t=>t.type==='chore'&&t.state==='open').length>=2)return
    const done=new Set(this.tasks.filter(t=>t.type==='chore').map(t=>t.site)),me=this.me
-   const list=this.world.of('task').filter(s=>!done.has(s)&&(!s.open||s.open())).sort((a,b)=>this.near2(a)-this.near2(b));if(!list.length)return
+   const list=this.world.of('task').filter(s=>!done.has(s)&&s!==this.lever&&(!s.open||s.open())).sort((a,b)=>this.near2(a)-this.near2(b));if(!list.length)return
    // Every second job is a real gap or a crooked pack on a shelf nearby.
    const shelf=list.filter(s=>s.fix&&s.l===me.l),L=(this.turnabout=!this.turnabout)&&shelf.length?shelf:list
    const site=L[this.rng.int(0,Math.min(5,L.length-1))],w=WORK[site.word]||[]
@@ -178,7 +218,8 @@ export class Shift{
  // ---------------------------------------------------------------- time
  step(dt,input={}){
    if(this.done)return
-   this.t+=dt;this.n++
+   this.n++;if(!this.clocked){if(input.yaw!=null)this.me.yaw=input.yaw;if(input.pitch!=null)this.me.pitch=input.pitch;walk(this.world,this.me,input,dt,false);return}
+   this.t+=dt
    while(this.agenda.length&&this.agenda[0][0]<=this.t)this.agenda.shift()[1]()
    if(input.yaw!=null)this.me.yaw=input.yaw
    if(input.pitch!=null)this.me.pitch=input.pitch
@@ -210,9 +251,7 @@ export class Shift{
        if(o.state==='staged'&&this.t-o.due>60&&!o.unclaimed){o.unclaimed=true;this.task({type:'unclaimed',site:this.stage(o.parts[0].temp),order:o,step:0,title:`${o.guest} never came. Put ${o.code} back into stock`})}
        continue
      }
-     const free=this.world.of(o.counter?'counter':'bay').filter(b=>!this.cars.some(c=>c.bay===b&&(c.state==='in'||c.state==='out'&&this.t-c.left<3)));if(!free.length)continue
-     const c={order:o,bay:this.rng.pick(free),at:this.t,state:'in',hue:this.cars.length};o.bay=c.bay;o.car=c;this.cars.push(c)
-     this.say(`${o.guest} is ${o.counter?'at the counter':'in bay '+c.bay.tag}`,'car',{order:o})
+     this.arrive(o)
    }
    for(const c of this.cars){
      if(c.state==='in'&&this.options.mode==='shift'&&this.t-c.at>this.options.patience){
@@ -233,18 +272,26 @@ export class Shift{
      if(this.t-t.made>(t.type==='delivery'?200:t.type==='power'?t.why==='open'?t.site===this.world.of('power')[0]?60:70:t.why==='close'?45:80:130)&&!t.step&&this.job?.task!==t)this.other(t)
    }
    if(this.inboundAt&&this.t>this.inboundAt){this.inboundAt=0;const n=this.ledger.putAway();if(n)this.say(`${n} units put away in stock control`,'good')}
-   if(this.n%30===0){this.shorts();this.think()}
+   if(this.n%30===0){this.surge();this.shorts();this.think()}
    // Nobody is sent away at the last minute: the shift runs on a little while a guest still waits for a bag.
    const open=this.orders.some(o=>!over(o)&&o!==this.ghost)
    if(this.t>=this.options.length&&open&&this.options.mode==='shift'&&!this.extra){this.extra=true;this.say('The doors are closed. See the last guests off','order')}
    if(this.t>=this.options.length+(open?this.options.overtime:0)){this.done=true;for(const o of this.orders)if(!over(o)){if(o===this.ghost)this.back(o);else this.miss(o,true)};this.say('Shift over','end')}
+ }
+ arrive(o){
+   const free=this.world.of(o.counter?'counter':'bay').filter(b=>!this.cars.some(c=>c.bay===b&&(c.state==='in'||c.state==='out'&&this.t-c.left<3)));if(!free.length)return
+   // Two who come together get bays side by side.
+   const last=this.cars.at(-1),beside=last?.state==='in'&&this.t-last.at<20?last.bay:null
+   const c={order:o,bay:beside&&!o.counter?free.sort((a,b)=>Math.hypot(a.x-beside.x,a.z-beside.z)-Math.hypot(b.x-beside.x,b.z-beside.z))[0]:this.rng.pick(free),at:this.t,state:'in',hue:this.cars.length};o.bay=c.bay;o.car=c;this.cars.push(c)
+   this.say(`${o.guest} is ${o.counter?'at the counter':'in bay '+c.bay.tag}`,'car',{order:o})
  }
  miss(o,quiet){
    for(const l of o.lines){
      if(l.got){this.ledger.toReserve(l.key,l.got);l.back=l.got;l.got=0}
      const open=l.qty-(l.back||0)-(this.hand?.line===l?this.hand.n:0);if(open>0&&!l.dropped)this.ledger.release(l.key,open)
    }
-   if(this.hand?.order===o){if(this.hand.key&&this.hand.type==='item'){this.ledger.toReserve(this.hand.key,this.hand.n)}this.hand=null;this.choice=null}
+   if(this.hand?.more?.includes(o))this.hand.more=this.hand.more.filter(q=>q!==o)
+   if(this.hand?.order===o){const more=this.hand.more||[];if(this.hand.key&&this.hand.type==='item'){this.ledger.toReserve(this.hand.key,this.hand.n)}this.hand=null;this.choice=null;if(more.length)this.carry(more[0],more.slice(1))}
    if(o.tote>=0)this.cart.totes[o.tote]=null
    o.state='missed';this.stats.missed++;this.line=null
    if(!quiet)this.say(`${o.guest} could not wait and left`,'bad',{order:o})
@@ -263,6 +310,7 @@ export class Shift{
    }
  }
  jobs(){
+   if(!this.clocked)return [{id:'clock',type:'clock',title:'Clock in',score:0}]
    const out=[],me=this.me,t=this.trip,wait=this.orders.filter(o=>o.state==='waiting')
    if(t.length||wait.length){
      const all=t.length?t:wait,due=Math.min(...all.map(o=>o.due))
@@ -277,7 +325,9 @@ export class Shift{
    const base={chore:2.5,spill:2.1,guest:2.1,return:2.45,unclaimed:2.2,power:2.3,delivery:2.4,refill:2.35,bin:2.7}
    for(const k of this.tasks)if(k.state==='open'){
      const s=this.placeOf(k),d=s.l===me.l?Math.hypot(s.x-me.x,s.z-me.z):99
-     let score=base[k.type];if(k.step)score=-1;else if(k.type==='power'&&(this.t<30||k.why==='cut'&&d<60))score=.4;else if((d<(calm?11:3.5)||this.job?.id==='t'+k.id)&&['spill','guest','power','chore'].includes(k.type)&&!this.hand)score=.5 // on the way; once started, stay with it
+     // Straight across a wall is not on the way.
+     const beside=d<11&&(this.job?.id==='t'+k.id||(k.beside=k.beside?.at===this.n-this.n%30?k.beside:{at:this.n-this.n%30,d:this.walkTo(s)}).d<13)
+     let score=base[k.type];if(k.step)score=-1;else if(k.type==='power'&&(this.t<30||k.why==='all'||k.why==='cut'&&d<60))score=.4;else if((beside&&d<(calm?11:3.5)||this.job?.id==='t'+k.id)&&['spill','guest','power','chore'].includes(k.type)&&!this.hand)score=.5 // on the way; once started, stay with it
      out.push({id:'t'+k.id,type:k.type,task:k,title:k.title,score:score+Math.min(d,99)/2000})
    }
    return out.sort((a,b)=>a.score-b.score)
@@ -298,11 +348,14 @@ export class Shift{
    this.job=j||null
  }
  pin(id){if(this.hand||this.busy){this.say('Finish what is in your hands first','warn');return}this.pinned=id;this.choice=null;this.think()}
+ /** Metres on foot, walls and lifts counted. A spot behind the wall beside you is far. */
+ walkTo(s){const w=this.world.routes.from(this.world.routes.to({l:s.l,x:s.stand[0],z:s.stand[1]},this.cart.held),this.me,this.cart.held);const p=w.path?.[0];return w.dist<Infinity&&(!p||Math.hypot(p[0]-this.me.x,p[1]-this.me.z)<1)?w.dist:400}
  nextLine(){
    if(this.line&&this.line.order.state==='carted'&&this.line.line.got<this.line.line.qty&&!this.line.line.dropped)return this.line
    let best=null,bd=1e9
    for(const order of this.trip)if(order.state==='carted')for(const line of order.lines)if(line.got<line.qty&&!line.dropped){
-     const a=this.source(line),d=Math.hypot(a.x-this.me.x,a.z-this.me.z)+(a.l===this.me.l?0:70)
+     // Stock control is on the way back to the bench, so what comes from there waits until the shelves are done.
+     const a=this.source(line),d=this.walkTo(a)+(a.l===this.me.l?0:25)+(line.from==='reserve'?200:0)
      if(d<bd){bd=d;best={order,line}}
    }
    return this.line=best
@@ -313,8 +366,10 @@ export class Shift{
    const j=this.job,C=this.cart,name=k=>this.by.get(k).name
    if(!j){
      const o=this.orders.find(o=>o.state==='staged'&&!o.bay)
-     return {text:o?`${o.guest} is on the way. Wait near staging.`:'All caught up. Walk the floor.',idle:true,wait:!!o}
+     const due=o||this.orders.find(o=>o.state==='staged'||o.state==='walking')
+     return {text:due?`${due.guest} is on the way`:this.t<20&&this.options.mode==='shift'?this.stats.power?'The lights are coming up':'Good morning':'All caught up. Walk the floor.',idle:true,wait:!!o}
    }
+   if(j.type==='clock')return {text:'Clock in',where:'Crew hall',verb:'Clock in',reach:2.9,at:{...this.site,y:1.45},act:()=>{this.job=null;this.clockIn()}}
    if(j.type==='trip'){
      if(!C.held){
        const st=this.world.nav[C.l].stand(C.x-Math.sin(C.yaw)*.8,C.z-Math.cos(C.yaw)*.8,1.8)||C.stand||[C.x,C.z]
@@ -330,7 +385,7 @@ export class Shift{
      const pack=this.trip.find(o=>o.state==='carted')
      if(pack){
        const b=this.closest('bench');this.packing=true
-       return {text:!pack.lines.some(l=>l.got&&this.by.get(l.key).temp!=='ambient')?`Pack and label ${pack.guest}’s order`:`Pack ${pack.guest}’s order with ice and label it`,where:'Packing bench',verb:'Pack',at:b,act:()=>this.work(2.2,'Packing',()=>{pack.state='packed';pack.parts=ORDER.filter(t=>pack.lines.some(l=>l.got&&this.by.get(l.key).temp===t)).map(temp=>({temp,at:'cart'}));if(!pack.parts.length)pack.parts=[{temp:'ambient',at:'cart'}];this.say(`Label ${pack.code} printed for ${pack.guest}`,'good')})}
+       return {text:!pack.lines.some(l=>l.got&&this.by.get(l.key).temp!=='ambient')?`Pack and label ${pack.guest}’s order`:`Pack ${pack.guest}’s order with ice and label it`,where:'Packing bench',verb:'Pack',at:b,act:()=>this.play('pack','Packing',Math.min(4,pack.lines.filter(l=>l.got).length)+2,()=>{pack.state='packed';pack.parts=ORDER.filter(t=>pack.lines.some(l=>l.got&&this.by.get(l.key).temp===t)).map(temp=>({temp,at:'cart'}));if(!pack.parts.length)pack.parts=[{temp:'ambient',at:'cart'}];this.say(`Label ${pack.code} printed for ${pack.guest}`,'good')})}
      }
      const st=this.trip.find(o=>o.state==='packed'),part=st.parts.find(p=>p.at==='cart'),s=this.stage(part.temp)
      return {text:`Stage ${st.guest}’s ${st.parts.length>1?part.temp+' part':'order'} in ${CLASS[part.temp]}`,where:'Staging',verb:'Put on the shelf',at:s,act:()=>this.shelve(st,part)}
@@ -353,6 +408,7 @@ export class Shift{
      if(part)return {text:`Take ${o.guest}’s unclaimed order from ${CLASS[part.temp]}`,where:'Staging',verb:'Take the order',at,act:()=>{k.step=1;this.collect(o,part)}}
      return {text:`Put ${o.guest}’s order back into stock`,where:'Stock control',verb:'Put it back',at,act:()=>this.work(1.8,'Putting it back',()=>{this.back(o);this.hand=null;this.stats.returns=(this.stats.returns||0)+1;this.finish(k,'Back in stock')})}
    }
+   if(k.type==='power'&&k.why==='all')return {text:k.title,where:'Power',verb:'Pull the lever',at,act:()=>this.work(.9,'Pulling the lever',()=>{this.wake();this.stats.power++;this.finish(k,'The park is waking up')})}
    if(k.type==='power')return {text:k.title,where:k.why==='cut'?'Power':LEVEL[at.l],verb:k.why==='close'?'Lights down':'Lights on',at,act:()=>this.work(.7,k.title,()=>{
      this.light(at.key,k.why==='close'?.25:1,at.stand);if(k.why==='cut')this.out=null;this.stats.power++;this.finish(k,k.why==='open'?`${at.name} is awake`:k.why==='cut'?`${at.name} has light again`:`${at.name} is closed`)})}
    if(k.type==='bin')return k.step
@@ -375,7 +431,7 @@ export class Shift{
  guide(){
    const w=this.want(),me=this.me;if(this.choice||w.idle||w.choose)return {...w,choice:this.choice}
    const key=[w.at.l,...w.at.stand,this.cart.held,me.l,!!me.ramp].join()
-   if(this.g&&this.g.key===key&&this.t-this.g.t<.25&&!this.g.stale)return {...w,...this.g.way}
+   if(this.g&&this.g.key===key&&this.clocked&&this.t-this.g.t<.25&&!this.g.stale)return {...w,...this.g.way}
    let way
    if(me.ramp){
      const end=this.world.landings.slice().sort((a,b)=>Math.abs(a.s-me.ramp.s)-Math.abs(b.s-me.ramp.s)).find(l=>l.l===w.at.l)||this.world.landings.slice().sort((a,b)=>Math.abs(a.s-me.ramp.s)-Math.abs(b.s-me.ramp.s))[0]
@@ -392,11 +448,12 @@ export class Shift{
  other(t){
    t.state='other';const who=this.rng.pick(CREW)
    if(t.type==='bin'){t.bin.fill=0;t.bin.task=false}
-   if(t.type==='power'){this.light(t.site.key,t.why==='close'?.25:1,t.site.stand);this.out=null}
+   if(t.type==='power'&&t.why==='all')this.wake()
+   else if(t.type==='power'){this.light(t.site.key,t.why==='close'?.25:1,t.site.stand);this.out=null}
    if(t.type==='unclaimed')this.back(t.order)
    if(t.type==='delivery'){for(const c of t.cartons)this.ledger.receive(c.key,c.n,!c.damaged);this.inboundAt=this.t+25}
    if(t.type==='refill'){const r=this.ledger.of(t.key),n=this.ledger.fromReserve(t.key,Math.min(Math.max(0,r.cap-r.front-r.behind),Math.max(0,r.reserve-r.committed)));if(n)this.ledger.toShelf(t.key,n)}
-   this.say(`${who} did it: ${t.title.toLowerCase()}`,'crew')
+   this.say(`${who}: ${t.title}. Done`,'crew')
  }
  // ---------------------------------------------------------------- hands
  /** Angle between the player's gaze and the edge of a product, radians. Zero or less is dead on it. */
@@ -414,7 +471,7 @@ export class Shift{
    if(what!=='use')return
    if(this.choice){this.say(this.choice.hint||'Choose one first','warn');return}
    const g=this.guide(),me=this.me
-   if(g.act&&near(me,g.at.l,g.at.stand,HAND)){g.act();this.g=null;this.think();return}
+   if(g.act&&near(me,g.at.l,g.at.stand,ARM(g,this.cart.held))){g.act();this.g=null;this.think();return}
    if(g.link&&near(me,me.l,g.link.stops[me.l],CALL(this.cart.held))&&!(this.cart.held&&g.link.kind==='stair'))return this.board(g.link,g.link.out)
    // Off the line: ride any lift, or pick up a cart you walked away from.
    const p=!me.ramp&&this.world.links.find(p=>p.stops[me.l]&&near(me,me.l,p.stops[me.l],CALL(this.cart.held))&&!(this.cart.held&&p.kind==='stair'))
@@ -431,7 +488,7 @@ export class Shift{
  /** Start the small play of a job, or just take the time it needs. */
  play(word,label,secs,then){
    const kind=PLAY[word];if(!kind)return this.work(secs,label,then)
-   this.toy={kind,label,then,got:0,need:kind==='strokes'?5:kind==='belt'?20:3,beat:-1,from:this.t,yaw:this.me.yaw,swing:0,way:0,right:kind==='nudge'?0:kind==='sort'?this.rng.int(0,2):null,set:[false,false,false]};this.me.vx=this.me.vz=0
+   this.toy={kind,label,then,got:0,need:kind==='pack'?secs:kind==='strokes'?5:kind==='belt'?20:3,beat:-1,from:this.t,yaw:this.me.yaw,swing:0,way:0,right:kind==='nudge'?0:kind==='sort'?this.rng.int(0,2):null,set:[false,false,false]};this.me.vx=this.me.vz=0
  }
  /** Where the pointer of the ring is, 0 to 1; the lit part is from .68 to .94. */
  get dial(){return this.toy?((this.t-this.toy.from)*(this.toy.kind==='belt'?1.25:.62))%1:0}
@@ -506,13 +563,30 @@ export class Shift{
    this.cart.totes[o.tote]=null;o.tote=-1
    if(!total){o.state='missed';this.stats.missed++;this.say(`Nothing left to hand over. ${o.guest} was refunded`,'warn')}
    else{o.state='staged';this.say(`${o.guest} is ready in ${o.parts.map(p=>CLASS[p.temp]).join(' and ')}`,'good')}
-   if(!this.trip.length)this.packing=false
+   if(this.trip.length)return
+   this.packing=false;if(this.began)this.lap=Math.max(this.t-this.began,(this.lap||0)*.8)
+   // Ready is ready: the message goes out and those guests pull in while you are still at the shelves.
+   let i=0;for(const q of this.orders)if(q.state==='staged'&&!q.bay&&q!==this.ghost)q.due=Math.min(q.due,this.t+1.5+i++*.4)
  }
  collect(o,part){
    this.park();part.at='hand';const n=o.parts.filter(p=>p.at==='hand').length;this.hand={type:'order',order:o,n}
    if(n<o.parts.length)this.say(`${n} of ${o.parts.length} parts. The ${o.parts.find(p=>p.at==='shelf').temp} one is next`,'scan')
-   else if(o.bay){o.state='walking';this.say(o.counter?`Counter, ${o.guest}`:`Bay ${o.bay.tag}, ${o.guest}`,'info')}
+   else if(o.bay){
+     o.state='walking'
+     // Guests who wait for a bag from the same shelf are served on the same walk, three bags at most.
+     for(const q of this.orders)if(!q.bay&&!q.counter&&q!==this.ghost&&q.state==='staged'&&q.due-this.t<25)this.arrive(q)
+     const more=o.counter?[]:this.orders.filter(q=>q!==o&&q.bay&&!q.counter&&q.state==='staged'&&q.parts.length===1&&q.parts[0].at==='shelf'&&q.parts[0].temp===part.temp).slice(0,3-n)
+     for(const q of more){q.parts[0].at='hand';q.state='walking'}
+     this.hand.more=more;if(more.length)this.next(o.bay)
+     const all=[this.hand.order,...this.hand.more];this.say(o.counter?`Counter, ${o.guest}`:all.map(q=>`Bay ${q.bay.tag}, ${q.guest}`).join(' · '),'info')
+   }
  }
+ /** Of the bags in the arms, the one for the nearest bay comes first. */
+ next(){
+   const all=[this.hand.order,...this.hand.more].sort((a,b)=>this.near2(a.bay)-this.near2(b.bay)),o=all.shift();this.carry(o,all)
+ }
+ carry(o,more){this.hand={type:'order',order:o,n:o.parts.length,more};this.job={id:'o'+o.no,type:'handoff',order:o};this.pinned=null;this.g=null}
+
  code(o){
    const wrong=o.tried||this.options.mode==='practice'?false:this.rng.next()<.18,shown=wrong?this.rng.pick(this.orders.filter(q=>q!==o).map(q=>q.code).concat('KVT')):o.code
    this.choice={title:`${o.guest} shows ${shown}. Your label says ${o.code}`,at:o.bay,right:wrong?'no':'yes',code:[shown,o.code],
@@ -520,10 +594,10 @@ export class Shift{
        this.choice=null
        if(id==='no'){o.tried=true;this.say(wrong?`Good catch. ${o.guest} opens the right order`:'Look again. The codes are the same',wrong?'good':'bad');if(!wrong)this.stats.slips++;return}
        if(wrong){for(const l of o.lines)l.slip=true;this.stats.slips++;this.say('Those codes were different','bad')}
-       this.hand=null;o.state='done';o.handed=this.t;const c=o.car;c.state='out';c.left=this.t
+       const more=this.hand.more||[];this.hand=null;o.state='done';o.handed=this.t;const c=o.car;c.state='out';c.left=this.t
        const ok=this.t-c.at<=this.options.late;this.stats[ok?'onTime':'late']++
        for(const l of o.lines)if(l.got)this.ledger.handOver(l.key,l.got)
-       this.say(ok?`${o.guest} has the order, on time`:`${o.guest} has the order. A bit late`,ok?'good':'warn',{order:o});this.job=null;if(this.options.mode==='practice')this.done=true
+       this.say(ok?`${o.guest} has the order, on time`:`${o.guest} has the order. A bit late`,ok?'good':'warn',{order:o});this.job=null;if(more.length){this.hand={order:more[0],more:more.slice(1)};this.next()}if(this.options.mode==='practice')this.done=true
      }}
  }
  direct(k){

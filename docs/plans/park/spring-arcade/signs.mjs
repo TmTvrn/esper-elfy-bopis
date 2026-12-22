@@ -104,13 +104,14 @@ export function signs(){
       if(px>bx-.4&&px<bx+bw+.4&&pz>bz-.4&&pz<bz+bd+.4)throw Error(`Post ${name}${l} hits ${it.k} ${it.tag||''}`)
     }
     const light=flashes[name]
-    box(px,y+1.8,pz,.16,3.6,.16,INK)
+    const up=name==='Seed'&&l==='0'?.5:0 // the lowest board clears 2.1 m
+    box(px,y+1.8+up/2,pz,.16,3.6+up,.16,INK)
     put('post',px,y+.17,pz,.28,.34,.28,COURT)
     put('post',px,y+.34,pz,.265,.045,.265,light,0,0,0,true)
     box(px,y+1.125,pz,.79,.93,.215,light)
     for(const face of [1,-1])courtMap(court,l,px,y,pz,face)
     // Edge-on, the spindle, sun and open seed still have different profiles.
-    const cy=y+3.99
+    const cy=y+up+3.99
     if(name==='Spindle'){
       for(const s of [-1,1])put('spire',px,cy+s*.18,pz,.22,.4,.22,light,s<0?Math.PI:0,0,0,true)
       put('band',px,cy,pz,.35,.35,.9,COURT,Math.PI/2,0,.32)
@@ -124,10 +125,10 @@ export function signs(){
       for(const s of [-1,1])put('stone',px+s*.16,cy,pz,.14,.39,.22,light,0,0,-s*.53,true)
       put('seed',px,cy+.13,pz,.1,.15,.1,TEXT,0,0,0,true)
     }
-    box(px,y+3.42,pz,2.34,.52,.16,COURT)
+    box(px,y+up+3.42,pz,2.34,.52,.16,COURT)
     // Court plate: glyph, name and level, read from both sides.
     const head=`${glyph[name]||''} ${name} court · ${'SLA'[+l]}${l}`
-    for(const face of [1,-1])sign(head,px,y+3.42,pz-face*.09,2.3,.5,COURT,face>0?0:Math.PI,COURT_TEXT)
+    for(const face of [1,-1])sign(head,px,y+up+3.42,pz-face*.09,2.3,.5,COURT,face>0?0:Math.PI,COURT_TEXT)
     // Three nearest landmarks, then the nearest WC and the nearest lifts, always in that order at the bottom.
     // Utilities are never filtered by distance: a lift 4 m away still needs its finger.
     const dist=(gx,gz)=>Math.hypot(gx-px,gz-pz)
@@ -139,7 +140,7 @@ export function signs(){
     }
     for(const face of [1,-1]){
        list.forEach(([n,dx,dz],i)=>{
-          const h=y+2.97-i*.3
+          const h=y+up+2.97-i*.3
           if(face===1)box(px,h,pz,2,.28,.155,INK)
           arrow(dx,dz,px,h,pz,face)
           sign(n,px+.22*face,h,pz-face*.09,1.54,.28,INK,face>0?0:Math.PI,TEXT)

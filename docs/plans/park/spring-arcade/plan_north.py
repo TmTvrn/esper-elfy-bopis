@@ -36,7 +36,7 @@ def shops():
     rooms['GX']['b']=[-4,74.5,8.8,12]
     lift('games wall',[-2.3,80.7,8.7,1.25],(-3.95,85.2,0),runs=('GX/W',))
     lift('games table',[-.4,75.1,4.8,1.8],(-2.7,80.2,0),runs=('GX/I',))
-    lift('games bin',[6.4,71.7,1.4,2.6],(3.35,82,0),runs=('GX/E',))
+    lift('games bin',[6.4,71.7,1.4,2.6],(3.35,81.3,0),runs=('GX/E',))
     lose(lambda q:q['room']=='GX' and q['k']=='machine')
     lift('sector demo',[.7,70.7,3.8,2.2],(.7,75.4,0))
     solid(L,'machine',[1,75.7,3,1.6],1.6,'','GX','GX')
@@ -55,10 +55,10 @@ def shops():
     # Ink Arcade: the press, stamps and paper stock of the old Print Shop in a tall bay with two street fronts.
     move('S2',15.4,56.5);rooms['S2'].update(b=[15,56,8,10],h=8.2,name='Ink Arcade')
     lift('print wall',[-14,54.2,4,1.8],(18.9,64.15,0),y=(0,2.95),runs=('S2/W',))
-    lift('ink tray',[-10,54.2,2,1.4],(20.6,60.2,0),runs=('S2/I',))
+    lift('ink tray',[-10,54.2,2,1.4],(18.55,58.65,0),runs=('S2/I',))
     lift('stamp bin',[-9.8,52.2,1.6,1.2],(21.1,56.4,2),runs=('S2/E',))
     # Tumble Yard: nest shelves go to the padded north wall, the floor clears for play.
-    lift('nest table',[32.3,30.4,1.4,7.6],(31.2,38.3,1),runs=('S6/I',))
+    lift('nest table',[32.3,30.4,1.4,7.6],(31.2,37.8,1),runs=('S6/I',))
     lift('plush bin',[31.7,24.4,2.6,1.2],(28.2,38.6,2),runs=('S6/E',))
     lose(lambda q:q['room']=='S6' and q['k']=='play')
     lift('soft tunnel',[30.8,25.8,4.4,3.9],(33.75,24.6,1));solid(L,'play',[33.95,24.8,3.5,4],1.5,'','S6','S6')   # 1.6 m of aisle to the wall run, for a cart
@@ -155,11 +155,11 @@ def small_():
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
     # spur, court and lane
     P('bench','yard',L,14.35,61.5,WEST);P('bin','yard',L,7.8,68.6,EAST);P('map','yard',L,14.5,59.2,WEST)
-    P('bench','yard',L,20.5,68.9,0);P('planter','yard',L,18.45,68.9,0);P('bin','yard',L,16.6,69,0)
+    P('bench','yard',L,20.3,69.5,0);P('planter','yard',L,18.45,68.9,0);P('bin','yard',L,16.6,69,0)
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
     P('safety','yard',L,20.4,66.8,NORTH)
     P('bin1','midway',L,10.1,85.75,0);P('bin1','yard',L,-19.45,80.7,EAST)
-    P('bin1','yard',L,-6.2,70.95,NORTH);P('safety','yard',L,-15.2,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
+    P('bin1','yard',L,-6.2,70.95,NORTH);P('safety','yard',L,-8.6,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
     P('bench','yard',L,-1,71,NORTH);P('planter','yard',L,2,70.9,NORTH);P('bin1','yard',L,39.2,76.6,WEST)
     P('perch','yard',L,5.3,71,NORTH);P('perch','yard',L,6.2,71,NORTH)
     for x in (-15.6,-10,-4.4,1.2,6.8,12.4):P('pendant','yard',L,x,72.3,0,y=5.05)
@@ -173,8 +173,7 @@ def small_():
     for x in (17,22,27.5,33,38):P('pendant','yard',L,x,54,0,y=5.05)
     # Skyway, Tumble Grove
     P('bin1','yard',L,25.4,44.6,WEST)
-    P('bench','paper',L,17.0,63.1,NORTH)
-    P('bin1','midway',L,-3.55,82.9,EAST)
+    P('bin1','midway',L,-3.55,80.9,EAST)
     P('bench','orchard',L,28.6,36.7,0);P('bin1','orchard',L,26.6,29.3,EAST)
     P('bin1','orchard',L,34.75,31.25,WEST)
     P('water','tide',L,24.6,33,0)
@@ -209,9 +208,9 @@ def small_():
 def figures_():
     F=lambda slug,stand,k,x,z,ang,y,s=1:(put(stand,k,L,x,z,ang),put('fig_'+slug,k,L,x,z,ang,y=y,s=s))
     F('big_drums','podium','midway',-8.05,78.2,0,.4);F('buzzglow','plinth','midway',-17.6,82.8,EAST,.45);F('scoreblaze','plinth','midway',-6.3,83.4,WEST,.45,.97)
-    F('shardling','plinth','dig',5.7,58.9,-.5,.45);put('fig_the_forgotten','dig',L,-2.6,60.4,EAST)
+    F('shardling','plinth','dig',5.7,58.9,-.5,.45);put('fig_the_forgotten','dig',L,-6.8,66.2,WEST)
     put('case','dig',L,6.3,63.4,WEST);put('fig_periscout','dig',L,6.25,63.2,WEST,y=1.05,s=.3);put('fig_vug','dig',L,6.25,63.6,WEST,y=.55,s=.32);put('fig_vug','dig',L,6.25,63.2,WEST,y=1.55,s=.32)
-    F('big_crayons','podium','paper',18.2,58.3,-.5,.4);F('big_tread','podium','orchard',31.2,35.4,0,.4,.913)
+    put('fig_big_crayons','paper',L,16.8,64.8,0);F('big_tread','podium','orchard',31.2,35.4,0,.4,.913)
     F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.1,49.6,.5,.4,.913)
     put('fig_sighing_arch','dig',L,-9.4,58.6,.25)
 
@@ -222,25 +221,25 @@ def extras_():
     solid(L,'basin',[38.1,68.2,1.9,1.9],.45,'Canyon spring')
     # Drawn in park/north-rooms.mjs, and the closed rock between Bright Street and Understone.
     solid(L,'rock',[23.02,75.5,.62,10.8],5.2,'Cycles back wall');solid(L,'bench',[23.64,80.6,.85,3.4],1.1,'Wheel bench')
-    solid(L,'rack',[-19.95,73.8,.72,5.8],1.9,'Left luggage');solid(L,'rock',[-7.25,56,6.25,.99],4.75,'Street bank')
+    solid(L,'rack',[35.85,83.5,.85,1.75],1.8,'Pit wall','R2','R2');solid(L,'rack',[-19.95,73.8,.72,5.8],1.9,'Left luggage');solid(L,'rock',[-7.25,56,6.25,.99],4.75,'Street bank')
     solid(L,'deck',[-28,56,8,3.9],1.5,'Bright Bypass')
-    P=put;P('bin1','dig',L,-19.6,66.4,EAST);P('bin1','star',L,24.6,26.4,0);P('bench','yard',L,-19.4,83.6,EAST);P('bin1','tide',L,6.75,56.0,0);P('bench','yard',L,6.4,85.55,0);P('map','yard',L,8.6,85.6,0);P('clock','yard',L,11.6,85.7,0)
+    P=put;P('bin1','dig',L,-19.6,66.4,EAST);P('bin1','star',L,24.6,26.4,0);P('bench','yard',L,-19.4,83.6,EAST);P('bin1','tide',L,6.75,56.0,0);P('bench','yard',L,8.3,85.55,0);P('clock','yard',L,11.6,85.7,0)
     for x,z in ((6.3,83.4),(11.4,85.2),(13.7,80.4)):P('pendant','yard',L,x,z,0,y=5.05)
     put('perch','yard',L,39.4,67.4,WEST);put('safety','tide',L,-7.2,43.4,0);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('clock','yard',L,30.3,70.6,0)
 
 def crew_():
     # Crew at work and the things they use, each beside its own job.
     for n,x,z,a in (('crew_host_wave',27.7,16.25,NORTH),('crew_clerk_serve',31.15,16.75,NORTH),('crew_clerk_stand',33.35,16.75,NORTH),('crew_stocker_kneel',33.2,75.0,NORTH),
-            ('crew_picker_push',18.8,73.9,EAST),('crew_cleaner_mop',18.3,60.4,WEST),('crew_technician_reach',11.7,63.6,0),('crew_stocker_lift',5.9,77.2,WEST),('crew_host_stand',-3.1,58.4,SOUTH)):
+            ('crew_picker_push',18.8,73.9,EAST),('crew_cleaner_mop',21.55,60.9,WEST),('crew_technician_reach',11.2,63.7,0),('crew_stocker_lift',5.9,77.2,WEST),('crew_host_stand',-3.1,58.4,SOUTH)):
         put(n,None,L,x,z,a)
-    for n,x,z,a in (('pickcart',18.8,74.7,EAST),('mopset',17.3,60.0,0),('wetsign',19.3,59.4,.4),('restock',34.6,75.0,EAST),('cartonstack',5.3,77.6,0),('stepladder',-17.9,79.3,.5),
+    for n,x,z,a in (('pickcart',18.8,74.7,EAST),('mopset',21.5,58.9,0),('wetsign',21.0,61.7,.4),('restock',34.6,75.0,EAST),('cartonstack',5.3,77.6,0),('stepladder',-17.9,79.3,.5),
             ('totestack',31.2,15.5,0),('cleancart',-12.4,51.9,EAST),('basketstack',26.4,17.6,0),('basketstack',14.5,57.3,0),('restock',24.7,42.3,0)):
         put(n,None,L,x,z,a)
 
 def switches_():
     # One lever for each land, beside a lift the crew arrive by, and the spot to throw it from.
     for k,name,x,z,a,jx,jz,b in (('yard','Switchyard',21.7,66.72,NORTH,21.7,67.45,SOUTH),('dig','Diggings',-5.55,50.2,WEST,-6.25,50.2,EAST),
-            ('star','East Gate',28.8,13.6,EAST,29.5,13.6,WEST),('paper','Ink Arcade',23.85,49.6,WEST,23.15,49.6,EAST),
+            ('star','East Gate',28.8,13.6,EAST,29.5,13.6,WEST),('paper','Ink Arcade',19.1,51.22,NORTH,19.1,51.95,SOUTH),
             ('midway','Game Night',4.62,79.6,WEST,3.92,79.6,EAST),('orchard','Tumble Grove',24.4,28.2,EAST,25.1,28.2,WEST)):
         put('switch',k,L,x,z,a);job('power',L,jx,jz,b,name+' lights',land=k)
 
@@ -252,7 +251,7 @@ def people_():
     G=lambda *a:groups.append([L,*a])
     G(7.2,47.6,NORTH,'family',11);G(-9,49.4,EAST,'pair',12);G(16.8,20,WEST,'friends',13);G(18.8,27.8,WEST,'family',14)
     G(-22.8,54.2,EAST,'pair',15);G(-9.6,54.9,SOUTH,'pair',16);G(-11.2,62,0,dict(type='watching',n=5,r=1.9),17)
-    G(12.8,66.3,SOUTH,dict(type='watching',n=6,r=3),18);G(-11,73.6,SOUTH,dict(type='watching',n=5,r=1.7),19)
+    G(12.8,66.3,NORTH,dict(type='watching',n=5,r=2.9),18);G(-9.5,73.5,SOUTH,dict(type='watching',n=4,r=1.25),19)
     G(2.4,74.9,SOUTH,dict(type='watching',n=4,r=1.6),20);G(31,54.8,EAST,'family',21);G(33,63.8,SOUTH,dict(type='watching',n=6,r=4.2),22)
     G(18.6,72.6,EAST,'family',23);G(34.4,78,SOUTH,dict(type='watching',n=5,r=3),24)
     G(31.2,18.7,SOUTH,dict(type='queue',n=4),25);G(36.4,20.6,EAST,'family',26);G(28.3,18.6,SOUTH,'pair',27)
@@ -265,5 +264,5 @@ def play_():
     job('pick',L,-12,84.4,NORTH,'Relay Works kit wall');job('pick',L,-5.6,82.4,EAST,'last boxed Ghoul Patrol');job('fill',L,6.4,75.6,NORTH,'games from the freight recess')
     job('face',L,37.6,32,EAST,'Tumble Grove nests');job('fill',L,25.4,63.6,NORTH,'skiff rack');job('claim',L,28,81.4,NORTH,'check the ride-on, tie its claim tag')
     job('hand',L,28.2,16.3,NORTH,'claim desk, East Gate');job('scan',L,31.1,16.3,NORTH,'East Gate till');job('bin',L,7.6,68.2,WEST,'court bins');job('bin',L,-4.3,52.6,SOUTH,'Bright Street bins')
-    job('mop',L,18,61.4,NORTH,'ink on the floor');job('wind',L,10.2,74,NORTH,'tower clock');job('reset',L,12.8,63.6,NORTH,'turn the table for the next engine')
+    job('mop',L,20.3,60.55,EAST,'ink on the floor');job('wind',L,10.2,74,NORTH,'tower clock');job('reset',L,13.1,63.7,NORTH,'turn the table for the next engine')
     job('collect',L,28.4,45.4,EAST,'racers off the track');job('wipe',L,31,31,NORTH,'soft floor');job('pick',L,20,63.9,NORTH,'print wall');job('pick',L,-9.5,67.8,NORTH,'strata counter')

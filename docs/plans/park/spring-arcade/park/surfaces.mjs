@@ -190,7 +190,7 @@ const FLOOR={
  },
  // Cracked slate, crossed by two banded agate veins.
  dig(P,L){const [a,b,j,amber]=L.floor;P.wipe(j,'joint')
-  for(const [i,q] of cells(0,30,0,3).map(q=>({...q,pts:ragged(q.pts)})).entries()){const t=hash(i,9),p=poly(q.pts),base=[mix(a,'#3a3450',.3),mix(b,'#4a3a50',.35),mix(a,'#46486a',.55),mix(b,a,.6)][i%4]
+  for(const [i,q] of cells(0,30,0,3).map(q=>({...q,pts:ragged(q.pts)})).entries()){const t=hash(i,9),p=poly(q.pts),base=[mix(a,'#8f6f63',.3),mix(b,'#ecd6b2',.3),mix(a,'#a08a90',.4),mix(b,a,.6)][i%4]
    P.wrap((c,m)=>{slab(P,c,m,p,q.x,q.y,tone(base,(t-.5)*.26),j,{seed:i+4,w:230,jw:9,edge:7})
     if(!m&&t>.2){const d=new Path2D();let x=q.x+(hash(i,2)-.5)*120,y=q.y+(hash(i,3)-.5)*120;d.moveTo(x,y);for(let s=0;s<4;s++){x+=(hash(i,s+20)-.35)*56;y+=(hash(i,s+40)-.4)*56;d.lineTo(x,y)}c.save();c.clip(p);P.line(c,m,d,j,3.5,'joint');c.restore()}})}
   for(const [y0,amp,ph,k] of [[300,90,0,1],[810,70,2.4,.55]]){
@@ -221,12 +221,12 @@ const FLOOR={
     for(let k=1;k<6;k++){const q=PI+k*PI/6;P.line(c,m,open([[x+22*cos(q),y+22*sin(q)],[x+(R-12)*cos(q),y+(R-12)*sin(q)]]),mix(gold,base,.35),3.5)}
     P.line(c,m,p,j,11,'joint');P.line(c,m,circ(x,y,R-9),gold,5);P.fill(c,m,circ(x,y,24),(rr_%4<2)?'#3fa894':gold,(rr_%4<2)?'wet':'metal');P.line(c,m,circ(x,y,30),gold,5)})}
  },
- // Dark walnut baskets with great gear wheels of pale wood, rimmed in brass.
+ // Dark smoked baskets with great gear wheels of warmer wood, rimmed in rose copper.
  clock(P,L){const [a,b,j,brass]=L.floor;P.wipe(j,'joint')
   const blocks=(c,m,x0,y0,x1,y1,color,joint)=>{const s=PX/8
    for(let i=Math.floor(x0/s);i*s<x1;i++)for(let k=Math.floor(y0/s);k*s<y1;k++)for(let n=0;n<3;n++){const v=(i+k)&1,x=i*s+(v?n*s/3:0),y=k*s+(v?0:n*s/3),w=v?s/3:s,h=v?s:s/3
      const p=rr(x,y,w,h,3);P.fill(c,m,p,tone(color,(hash((i+8)%8*8+(k+8)%8,n)-.5)*.09+(v?.025:-.025)),'stone');P.line(c,m,p,joint,3,'joint')}}
-  const dark=mix(a,'#1c0e16',.45),pale='#b98a62'
+  const dark=mix(a,'#0e1514',.3),pale='#6d584a'
   P.wrap((c,m)=>blocks(c,m,0,0,PX,PX,dark,j))
   const gear=(x,y,R,n,turn,color)=>P.wrap((c,m)=>{const pts=[],tooth=R*.13;for(let i=0;i<n;i++){const q=turn+i*tau/n,d=tau/n;for(const [f,r] of [[0,R-tooth],[.16,R],[.46,R],[.62,R-tooth]])pts.push([x+r*cos(q+f*d),y+r*sin(q+f*d)])}
    const p=poly(pts);P.line(c,m,p,j,30,'joint')
@@ -236,12 +236,12 @@ const FLOOR={
    for(let i=0;i<6;i++){const q=turn+i*tau/6+.14,e=q+tau/6-.28,h=new Path2D();h.arc(x,y,R*.66,q,e);h.arc(x,y,R*.3,e-.1,q+.1,true);h.closePath()
      P.fill(c,m,h,dark,'stone');P.line(c,m,h,brass,9)}
    P.fill(c,m,circ(x,y,R*.19),'#2b7a68','wet');P.line(c,m,circ(x,y,R*.19),brass,13);P.fill(c,m,circ(x,y,R*.06),brass,'metal')})
-  gear(300,300,292,16,0,pale);gear(790,720,292,16,.2,pale);gear(810,200,166,11,.1,'#8a5c48');gear(230,800,166,11,.3,'#8a5c48')
+  gear(300,300,292,16,0,pale);gear(790,720,292,16,.2,pale);gear(810,200,166,11,.1,'#4d5f59');gear(230,800,166,11,.3,'#4d5f59')
  },
  // Chequer with pools of light falling through a pierced leaf lattice overhead.
  collect(P,L,E){const [a,b,j,cream]=L.floor;const s=PX/8;P.wipe(a)
   for(let i=0;i<8;i++)for(let k=0;k<8;k++){const t=hash(i,k+21),x=i*s,y=k*s
-   P.wrap((c,m)=>slab(P,c,m,rr(x,y,s,s,3),x+s/2,y+s/2,tone((i+k)%2?mix(b,'#8a6a9c',.2):mix(a,j,.6),(t-.5)*.14),j,{seed:i*8+k+1,w:s,jw:4,edge:4}))}
+   P.wrap((c,m)=>slab(P,c,m,rr(x,y,s,s,3),x+s/2,y+s/2,tone((i+k)%2?b:mix(a,j,.42),(t-.5)*.14),j,{seed:i*8+k+1,w:s,jw:4,edge:4}))}
   P.wrap((c,m)=>{for(const v of [0,512]){P.line(c,m,open([[v,-20],[v,PX+20]]),cream,7);P.line(c,m,open([[-20,v],[PX+20,v]]),cream,7)}
     for(const x of [0,512])for(const y of [0,512]){P.fill(c,m,star(x,y,4,48,16),cream,'metal');P.fill(c,m,circ(x,y,11),'#c94b63','wet')}})
   const leaf=(x,y,q,l,w)=>{const p=new Path2D(),C=cos(q),S=sin(q),at=(u,v)=>[x+C*u-S*v,y+S*u+C*v];p.moveTo(...at(0,0));p.quadraticCurveTo(...at(l*.45,-w),...at(l,0));p.quadraticCurveTo(...at(l*.45,w),...at(0,0));return p}
@@ -382,7 +382,12 @@ function batch(group,key,mat,sizes){
  let B=S.get(key)
  if(!B){const mesh=new T.Mesh(new T.BufferGeometry(),mat);mesh.name=key;group.add(mesh)
   B={mesh,data:Object.fromEntries(Object.keys(sizes).map(k=>[k,[]])),sizes,
-   flush(){const g=new T.BufferGeometry();for(const [k,n] of Object.entries(sizes))g.setAttribute(k,new T.Float32BufferAttribute(B.data[k],n));mesh.geometry.dispose();mesh.geometry=g}}
+   flush(){stale=true}}
+  // the shape is made once, when first asked for, not after every piece that is added
+  let shape=mesh.geometry,stale=false
+  Object.defineProperty(mesh,'geometry',{enumerable:true,configurable:true,set(v){shape=v;stale=false},get(){
+    if(stale){stale=false;const g=new T.BufferGeometry();for(const [k,n] of Object.entries(sizes))g.setAttribute(k,new T.Float32BufferAttribute(B.data[k],n));shape.dispose();shape=g}
+    return shape}})
   S.set(key,B)}
  return B
 }
@@ -455,6 +460,23 @@ export function route({level='0',y=0,path,color='#ffd24a'}){
   }
  })
  B.flush()
+}
+/** A half-round of second paving in front of a show, for the people who stop. Its flat side faces the show: `ang` 0 looks north. */
+export function court({land,level='0',y=0,x,z,ang=0,r=3,rows=4}){
+ const k=landOf(land),L=LANDS[k],B=flatBatch(level,'court',paintMaterial()),C=Math.cos(ang),S=Math.sin(ang)
+ const light=(parseInt(L.floor[0].slice(1,3),16)+parseInt(L.floor[0].slice(3,5),16)+parseInt(L.floor[0].slice(5,7),16))/3>110
+ const base=light?mix(L.floor[2],L.wall[1],.35):mix(L.floor[1],L.wall[2],.5),joint=mix(L.floor[2],'#120a1e',.35)
+ const at=(q,a)=>{const u=q*Math.cos(a),v=-q*Math.sin(a);return [x+u*C-v*S,z+u*S+v*C]}   // a runs from 0 (east) round the south to PI
+ const fan=(q0,q1,a0,a1,h,color)=>{const n=Math.max(1,Math.ceil((a1-a0)*q1/.4));for(let i=0;i<n;i++){const u=a0+(a1-a0)*i/n,v=a0+(a1-a0)*(i+1)/n,[p,q,s_,t]=[at(q0,u),at(q1,u),at(q1,v),at(q0,v)];quad(B,[p[0],y+h,p[1]],[q[0],y+h,q[1]],[s_[0],y+h,s_[1]],[t[0],y+h,t[1]],color)}}
+ fan(0,r,0,PI,.004,joint)
+ const first=.62,step=(r-.16-first)/rows
+ fan(0,first-.03,0,PI,.008,L.metal[0]);fan(0,first-.1,0,PI,.01,mix(base,L.pop,.3))
+ for(let i=0;i<rows;i++){const q0=first+i*step,q1=q0+step,n=Math.max(4,Math.round(PI*(q0+q1)/2/.62)),turn=(i%2)*.5/n
+  for(let j=0;j<=n;j++){const a0=Math.max(0,(j-(i%2?.5:0))/n*PI),a1=Math.min(PI,(j+1-(i%2?.5:0))/n*PI);if(a1-a0<.05)continue
+   const g=.018/q1;fan(q0+.014,q1-.014,a0+g,a1-g,.008,tone(base,(hash(i*13+x,j+z)-.5)*.2+(i%2?.03:-.02)))}}
+ B.flush()
+ border({land,level,y,w:.18,path:Array.from({length:25},(_,i)=>at(r,PI*i/24))})
+ border({land,level,y,w:.12,path:[at(r,0),at(r,PI)]})
 }
 const halo=()=>haloMat??=new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-4})
 /** The glowing water line: water w metres wide between raised warm metal banks, with a soft spill of light on the floor. */
@@ -802,10 +824,12 @@ export function ceiling({land,level='0',y,outline,holes=[],drop=.6}){
   const parts=[[moduleGeo(k,v),cx,cz]];if(k==='clock'&&!v)parts.push([moduleGeo(k,'gear'),cx,cz])
   for(const [g,ox,oz] of parts){const p=g.attributes.position.array,c=g.attributes.color.array,gl=g.attributes.glow.array
    for(let n=0;n<p.length;n+=9){
-    const tv=[0,3,6].map(o=>[p[n+o]+ox,y+p[n+o+1]*sy,p[n+o+2]-oz,c[n+o],c[n+o+1],c[n+o+2],gl[(n+o)/3]])
-    const lx=Math.min(...tv.map(a=>a[0])),hx=Math.max(...tv.map(a=>a[0])),lz=Math.min(...tv.map(a=>-a[2])),hz=Math.max(...tv.map(a=>-a[2]))
+    const ax=p[n]+ox,bx=p[n+3]+ox,cx3=p[n+6]+ox,az=oz-p[n+2],bz=oz-p[n+5],cz3=oz-p[n+8]
+    const lx=Math.min(ax,bx,cx3),hx=Math.max(ax,bx,cx3),lz=Math.min(az,bz,cz3),hz=Math.max(az,bz,cz3)
+    let tv=null
     for(const [t,planes] of near){
      if(Math.min(t[0][0],t[1][0],t[2][0])>hx||Math.max(t[0][0],t[1][0],t[2][0])<lx||Math.min(t[0][1],t[1][1],t[2][1])>hz||Math.max(t[0][1],t[1][1],t[2][1])<lz)continue
+     tv??=[0,3,6].map(o=>[p[n+o]+ox,y+p[n+o+1]*sy,p[n+o+2]-oz,c[n+o],c[n+o+1],c[n+o+2],gl[(n+o)/3]])
      const q=clip(tv,planes)
      for(let m=2;m<q.length;m++)for(const a of [q[0],q[m-1],q[m]]){d.position.push(a[0],a[1],a[2]);d.color.push(a[3],a[4],a[5]);d.glow.push(a[6])}
     }

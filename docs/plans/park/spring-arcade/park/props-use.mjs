@@ -179,21 +179,23 @@ function clock(k){const L=LANDS[k];define('clock_'+k,b=>{
  crest(b,k,0,2.98,0,.9)})}
 
 export const MAP_PANEL={w:1.44,h:1.0,y:1.46,z:-.041}
-function map(k){const L=LANDS[k];define('map_'+k,b=>{
+// Posts, frames and backs of boards are the land's wall colour one step darker, so they never stand pale in a view.
+export const shade=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*.72).toString(16).padStart(2,'0')).join('')
+function map(k){const L=LANDS[k],FRAME=shade(L.wall[1]),BACK=shade(L.wall[0]);define('map_'+k,b=>{
  for(const s of[-1,1]){const x=s*.8
-  C(b,.16,.09,.62,x,.045,0,BASE,{r:.025});C(b,.1,1.98,.11,x,1.07,.01,BODY2,{r:.025});C(b,.12,.06,.13,x,2.09,.01,L.metal[0])}
- C(b,1.56,1.14,.07,0,1.46,0,BODY,{r:.02})
+  C(b,.16,.09,.62,x,.045,0,BASE,{r:.025});C(b,.1,1.98,.11,x,1.07,.01,FRAME,{r:.025});C(b,.12,.06,.13,x,2.09,.01,L.metal[0])}
+ C(b,1.56,1.14,.07,0,1.46,0,FRAME,{r:.02})
  // frame around the empty picture area
  const {w,h,y}=MAP_PANEL
  face(b,w,h,0,y,-.037,'#2b2740')
- rear(b,1.34,.92,0,1.46,.037,BODY2);rear(b,1.34,.05,0,1.7,.039,L.seat[0]);rear(b,1.34,.022,0,1.64,.039,L.metal[0])
- // The back is seen too: a row of land tiles with one large one in the middle.
- for(let i=-3;i<=3;i++){const r=i?.13:.27;C(b,r+.04,r+.04,.03,i*.2,1.32,.045,L.metal[0],{rz:PI/4,r:.006});C(b,r,r,.05,i*.2,1.32,.046,i?L.seat[i&1]:L.pop||L.seat[1],{rz:PI/4,r:.01})}
+ rear(b,1.34,.92,0,1.46,.037,BACK)
+ // the back is seen too: the land's crest, large, in a ring of its metal
+ b.ring(.3,.018,0,1.46,.055,{c:L.metal[0],m:4,n:24});crest(b,k,0,1.31,.07,1.15,PI)
  for(const s of[-1,1]){C(b,w+.07,.035,.04,0,y+s*(h/2+.018),-.045,L.metal[0],{r:.008});C(b,.035,h,.04,s*(w/2+.018),y,-.045,L.metal[0],{r:.008})}
  C(b,1.6,.15,.1,0,2.11,0,L.seat[0],{r:.035});face(b,1.3,.025,0,2.11,-.052,L.metal[0])
  // tactile rail: sloped desk with a raised plan on it and a braille strip
  const tilt=.55,at=(u,v,lift)=>[u,.8+v*sin(tilt)+lift*cos(tilt),-.22+v*cos(tilt)-lift*sin(tilt)]
- C(b,1.5,.055,.36,0,.8,-.22,BODY,{rx:tilt,r:.018})
+ C(b,1.5,.055,.36,0,.8,-.22,FRAME,{rx:tilt,r:.018})
  const pad=(u,v,w2,d2,c,t=.022)=>{const p=at(u,v,.032);C(b,w2,t,d2,...p,c,{rx:tilt,r:.006})}
  pad(0,-.155,1.46,.03,L.metal[0],.035);pad(-.42,.03,.34,.2,L.seat[0]);pad(.02,.06,.3,.13,L.seat[1]);pad(.42,.02,.36,.22,L.seat[0]);pad(0,-.07,1.1,.028,DARK,.018)
  pad(.02,-.11,.07,.05,RED,.03)

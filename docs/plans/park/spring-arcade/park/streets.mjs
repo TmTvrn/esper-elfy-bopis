@@ -3,7 +3,7 @@
 // decided here: to move a bench, move it in plan.py.
 import {ctx} from '../model.mjs'
 import {place,finishProps} from './kit.mjs'
-import {pave,ceiling,border,route,stream,medallion,tick} from './surfaces.mjs'
+import {pave,ceiling,border,route,stream,medallion,court,tick} from './surfaces.mjs'
 import {wall,core,gate,edge,finishWalls} from './walls.mjs'
 import {sign,maps,finishSigns} from './signage.mjs'
 import {crowd,group as party} from './people.mjs'
@@ -12,6 +12,9 @@ import {every} from './clock.mjs'
 import './props-a.mjs'
 import './props-b.mjs'
 import './props-use.mjs'
+import './stamps.mjs'
+import './seedling.mjs'
+import {wayline} from './wayline.mjs'
 import './props-out.mjs'
 import './props-crew.mjs'
 import './geode.mjs'
@@ -46,8 +49,10 @@ export function streets(){
  }
  for(const q of P.borders||[])border({...q,y:top(q.level)})
  for(const q of P.routes||[])route({...q,y:top(q.level)})
+ wayline()
  for(const q of P.streams||[])stream({...q,y:top(q.level)})
  for(const q of P.medals||[])medallion({...q,y:top(q.level)})
+ for(const q of P.courts||[])court({...q,y:top(q.level)+(q.y||0)})
  for(const q of P.walls||[])wall({...q,y:top(q.level)-.03+(q.y||0)})
  for(const q of P.cores||[])core({...q,y:top(q.level)-.03})
  for(const q of P.gates||[])gate({...q,y:top(q.level)-.03})

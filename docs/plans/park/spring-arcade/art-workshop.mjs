@@ -6,6 +6,7 @@
 // bridge with no letter B; Clickle follows Vehicles #58 with the blue card base.
 import * as T from 'three'
 import {ctx,cos,sin} from './model.mjs'
+import {thin} from './park/thin.mjs'
 const PI=Math.PI
 const C={
  bl:'#1f4fb0',bd:'#163a86',yel:'#f4b81f',lime:'#8fd12e',org:'#f27b21',vio:'#8b4fc9',sil:'#c3cad2',sild:'#8c96a1',
@@ -57,6 +58,7 @@ function batch(){
   }))
   o.name=additive?'Sparks and light shafts':opacity<1?'Hood and beam':'Gantry, benches and cast'
   o.material.forceSinglePass=true
+  if(opacity===1&&!additive)thin(o)
   ctx.groups.workshop0.add(o)
  }
  return {solid,face,finish}
@@ -1147,7 +1149,7 @@ function crew(){
 
  // ---- 1. FOREGROUND-RIGHT VIGNETTE: TWO EXCITED ALIEN KIDS + GLOWING CRYSTAL-BASE PEDESTAL + MINI-ROBOT ----
  // Placed cleanly off the wide yellow-dashed aisle (x >= -1.55) and clear of the right rock crag & S5/I (z <= 62.6).
- const V=frame(-1.26,FLOOR,62.30,-PI/2-.16,1)
+ const V=frame(-.76,FLOOR,62.30,-PI/2-.16,1)
  const {ball,put,box,beam,cyl,face,shadow}=V
 
  // Glowing crystal-base display pedestal right in front of the two kids (lx=0.02, lz=0.16)
@@ -1193,7 +1195,7 @@ function crew(){
  cyl(px+.12,ry+.016,pz+.03,.020,.022,'y',berry)
 
  // ---- LEFT ALIEN KID (Turquoise crystal-fin builder in marigold utility smock holding salmon sprue) ----
- const K1=frame(-1.54,FLOOR,62.34,-PI/2+.65,1)
+ const K1=frame(-1.04,FLOOR,62.34,-PI/2+.65,1)
  K1.shadow(0,.005,0,.17,.16,ink)
  for(const k of [-1,1]){
   // chunky boots & trousers
@@ -1235,7 +1237,7 @@ function crew(){
  sprue(K1,0,.62,.295,.092,'#fa704b')
 
  // ---- RIGHT ALIEN KID (Shorter lilac petal-crest builder in mint apron fitting shoulder piece onto mini-bot) ----
- const K2=frame(-1.05,FLOOR,62.46,-PI/2-.72,1)
+ const K2=frame(-.55,FLOOR,62.46,-PI/2-.72,1)
  K2.shadow(0,.005,0,.15,.14,ink)
  for(const k of [-1,1]){
   K2.box(k*.056,.044,.018,.082,.072,.13,ink)

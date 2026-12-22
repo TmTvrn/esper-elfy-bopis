@@ -1,6 +1,7 @@
 // Shelves for the online lines that have no plan run, in present-plan metres. Pantry Row's stand on the Canopy Market
 // floor: a two-sided gondola, an open chilled case and a small freezer. plan_loop.py holds the same boxes.
 import DATA from './fill.json'
+import {bay,strip,card} from './shelflight.mjs'
 const P=DATA.products
 const WOOD='#8a4a2c', DARK='#3b2230', CREAM='#fbe3b4', BOARD='#efe2c2', RED='#c4572b', TEAL='#1f7a80', LIP='#45c7b8', ICE='#dff6fb'
 const NORM={n:[0,1],s:[0,-1],e:[1,0],w:[-1,0]}
@@ -36,6 +37,11 @@ function lay(F,fixture,deck,line,out,places){
     u+=air
   }
 }
+/** The shelf light of one bay: the pale panel `v` deep and the strip under the edge of the board above it. */
+function glow(F,y0,y1,v){
+  const q=(a,b,d)=>[F.at(-F.len/2+.03,a,d),F.at(F.len/2-.03,a,d),F.at(F.len/2-.03,b,d),F.at(-F.len/2+.03,b,d)]
+  bay(F.level,q(y0,y1,v),'PR');strip(F.level,q(y1-.016,y1,-.003),'PR')
+}
 function board(F,y,colour=BOARD,lip=LIP){
   F.part(0,y-.012,F.dp/2,F.len-.04,.024,F.dp-.02,colour)
   F.part(0,y-.026,.004,F.len-.04,.052,.01,lip)
@@ -49,7 +55,7 @@ function gondola(ctx,out,places){
     F.part(0,.05,.25,len,.1,.4,DARK)
     F.part(0,.76,.445,len,1.34,.02,RED)
     for(const u of [-len/2+.02,len/2-.02])F.part(u,.72,.23,.04,1.44,.45,WOOD)
-    for(const y of decks)board(F,y)
+    for(const y of decks){board(F,y);glow(F,y,y+.368,.43)}
     // a striped cap in the market's canvas colours
     for(let i=0;i<8;i++)F.part(-len/2+(i+.5)*len/8,1.47,.2,len/8,.07,.5,i%2?CREAM:RED)
   }
@@ -71,7 +77,7 @@ function chiller(ctx,out,places){
   F.part(0,1.66,.3,len,.2,.66,TEAL);F.part(0,1.55,.1,len-.1,.03,.05,'#f4fdff',true)
   for(let i=0;i<14;i++)F.part(-len/2+(i+.5)*len/14,.2,-.006,len/28,.2,.008,LIP)
   F.sign('Chilled',0,1.67,-.04,1.0,.18,'#0d3a46','#bff6ff')
-  for(const y of [.45,.82,1.19]){board(F,y,ICE,'#f4fdff')}
+  for(const y of [.45,.82,1.19]){board(F,y,ICE,'#f4fdff');glow(F,y,y+.33,.615)}
   const line=[['night-moonmilk-night-shakes',4],['night-petalfast-kiosk',4],['spoon-rootkind',4]]
   lay(F,'PR/C',.45,line,out,places);lay(F,'PR/C',.82,[line[1],line[2],line[0]],out,places);lay(F,'PR/C',1.19,[line[2],line[0],line[1]],out,places)
 }
@@ -92,7 +98,7 @@ function rack(ctx,out,places,{fixture,level,x,z,dir,len,dp,back,decks,line,title
   if(foot){F.part(0,.05,dp/2+.02,len,.1,dp-.04,DARK)}
   F.part(0,(top+(foot?.1:decks[0]-.06))/2,dp-.01,len,top-(foot?.1:decks[0]-.06),.02,back)
   if(foot)for(const u of [-len/2+.015,len/2-.015])F.part(u,top/2,dp/2,.03,top,dp,WOOD)
-  decks.forEach((y,i)=>{board(F,y);lay(F,fixture,y,line[i],out,places)})
+  decks.forEach((y,i)=>{board(F,y);glow(F,y,i<decks.length-1?decks[i+1]-.05:y+.4,dp-.025);lay(F,fixture,y,line[i],out,places)})
   if(title){F.part(0,top+.08,dp-.03,len,.18,.04,WOOD);F.sign(title,0,top+.08,dp-.07,len*.9,.14,'#2a1a3a','#ffe2a0')}
 }
 const RACKS=[
@@ -102,11 +108,51 @@ const RACKS=[
     line:[[['glass-grove-grove',1],['plume-shard',3]],[['calyx-dawn',2],['calyx-tide',2]],[['calyx-dusk',2],['calyx-dawn',1],['calyx-tide',1]]]},
   {fixture:'S3/G',level:'0',x:-28.66,z:30,dir:'w',len:.97,dp:.18,back:'#3f7d34',decks:[1.14],foot:false,line:[[['asphalt-jelly',3]]]},
 ]
+// Aisle ends a guest meets head on (run tag: which ends, -1 low x or z, 1 high). Those nearest the main walks first.
+const ENDS={'R3/W':[-1,1],'L3/W':[1],'R1/I':[-1,1],'R3/I':[1,-1],'S5/I':[1,-1],'L3/I':[1,-1],'R2/W':[-1],'R1/W':[-1],
+  'S8/W':[1],'L2/I':[1,-1],'A1/I':[1],'S7/I':[1,-1],'A3S/I':[-1,1],'S8/I':[1,-1],'L4/I':[-1],'R2/I':[-1],'L5/I':[-1,1],'S2/I':[-1],
+  'L6/I':[-1,1],'SD/I':[1,-1],'S1/I':[1,-1],'GX/I':[1,-1],'S4/I':[-1,1],'S6/I':[1],'A4/I':[-1,1],'A2/I':[-1,1],'G1/I':[1,-1]}
+const BOXY=new Set(['carton','gamebox','tin','jar','can','headerbag','blister','clam','bag','bottle','pouch','drum','hex','bucket','tube'])
+/** The line an end shows off: one of the run's own that stands three times its size within `wide`, else the room's. */
+function hero(tag,wide){
+  const fits=k=>BOXY.has(P[k].shape)&&P[k].price&&P[k].w*3<=wide*1000&&P[k].h*3<=660&&P[k].h>=110
+  const dept=tag.split('/')[0]
+  const own=(DATA.blocks[tag]||[]).slice().sort((a,b)=>b[3]-a[3]).map(b=>b[2])
+  const room=Object.keys(P).filter(k=>P[k].dept===dept)
+  const any=[...own,...room].find(fits)
+  if(any)return [any,3]
+  const k=[...own,...room].find(k=>BOXY.has(P[k].shape))||own[0]
+  return [k,Math.min(3,wide*1000/P[k].w,660/P[k].h)]
+}
+function endcap(ctx,item,side,out){
+  const [x,z,w,d]=item.b, along=w<d, T=Math.min(w,d), dp=.16, dept=item.p
+  const e=along?[x+w/2,z+(side>0?d:0)]:[x+(side>0?w:0),z+d/2], o=along?[0,side]:[side,0]
+  const dir=o[0]?(o[0]>0?'e':'w'):(o[1]>0?'n':'s')
+  const level=item.l, up=item.y||0, C=DATA.depts[dept]
+  ctx.group('fit'+level)
+  const F=face(ctx,level,e[0]+o[0]*dp/2,e[1]+o[1]*dp/2,dir,T-.02,dp)
+  const q=(y0,y1,v,half=F.len/2-.02)=>[F.at(-half,up+y0,v),F.at(half,up+y0,v),F.at(half,up+y1,v),F.at(-half,up+y1,v)]
+  F.part(0,up+.86,dp-.014,F.len,1.72,.028,C.back);F.part(0,up+.05,dp/2+.01,F.len,.1,dp-.02,DARK)
+  F.part(0,up+.775,dp/2,F.len,.03,dp,C.board);F.part(0,up+.762,.004,F.len,.045,.01,C.lip)
+  bay(level,q(.79,1.5,dp-.031),dept);bay(level,q(.12,.74,dp-.031),dept);strip(level,q(1.485,1.51,dp-.04),dept);strip(level,q(.725,.745,-.002),dept)
+  const [key,s]=hero(item.tag,T-.1), p=P[key]
+  const [X,Y,Z]=F.at(0,up+.79,.085)
+  out.push({level,run:item.tag,product:key,id:'hero:'+item.tag+':'+(side>0?'b':'a'),x:X,y:Y,z:Z,ang:F.ang,w:p.w/1000*s,h:p.h/1000*s,d:Math.min(.13,p.d/1000*s),display:true})
+  const put=(y,v,wide,high,lines,bg)=>{const [X,Y,Z]=F.at(0,up+y,v);card(level,{x:X,y:Y,z:Z,ang:F.ang,w:wide,h:high},lines,bg)}
+  put(1.62,dp-.034,F.len-.04,.15,[[p.name,.8,'#2a1a3a']],'#ffe2a0')
+  if(p.price)put(.66,-.006,.3,.14,[[String(p.price),.95,'#8a1f4a']],'#fffaf0')
+}
 export function drawFixtures(ctx,shelfPacks,places){
   const was=[ctx.plan,ctx.own], out=[]
   ctx.plan=true;ctx.own=null;ctx.group('fit1')
   gondola(ctx,out,places);chiller(ctx,out,places);freezer(ctx,out,places)
   for(const r of RACKS){ctx.group('fit'+r.level);rack(ctx,out,places,r)}
+  for(const [tag,sides] of Object.entries(ENDS)){
+    const item=ctx.P.items.find(i=>i.tag===tag)
+    if(item&&DATA.blocks[tag])for(const side of sides)endcap(ctx,item,side,out)
+  }
+  // the north end of the pantry gondola faces the market
+  endcap(ctx,{tag:'PR/W',p:'PR',l:'1',b:[-28.81,19.2,.92,3.2]},1,out)
   shelfPacks(out)
   ;[ctx.plan,ctx.own]=was
 }

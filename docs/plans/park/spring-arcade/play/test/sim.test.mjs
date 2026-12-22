@@ -11,7 +11,7 @@ import {Bot,playOut} from '../sim/bot.mjs'
 import {products} from '../data.mjs'
 const W=make(),DT=1/60
 const until=(s,b,f,limit=60*400)=>{for(let i=0;i<limit&&!f();i++)s.step(DT,b.input(DT));assert.ok(f(),'did not get there: '+s.want().text)}
-const solo=s=>{s.agenda.length=0;s.order(2,true);s.step(DT,{})} // one order and nothing else
+const solo=s=>{s.clockIn();s.agenda.length=s.waves.length=0;s.order(2,true);s.step(DT,{})} // one order and nothing else
 
 test('products.json matches the schedule',()=>{
  assert.deepEqual(data().products,products(readFileSync(new URL('../../placement-schedule.tsv',import.meta.url),'utf8')))
@@ -24,7 +24,7 @@ test('every shelf address and job spot can be reached with a cart',()=>{
 })
 test('nobody walks through a wall, with or without a cart',()=>{
  for(const pushing of [false,true]){
-   const s=new Shift(W,{seed:5});s.agenda.length=0;s.cart.held=pushing
+   const s=new Shift(W,{seed:5});s.clockIn();s.agenda.length=s.waves.length=0;s.cart.held=pushing
    let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647
    for(let i=0;i<60*240;i++){
      if(i%50===0){s.me.yaw=rnd()*6.28}
@@ -36,7 +36,7 @@ test('nobody walks through a wall, with or without a cart',()=>{
 })
 test('the spring ramp climbs from Station to Attic and lets you off at each deck',()=>{
  assert.equal(rampY(0),0);assert.ok(Math.abs(rampY(92)-6)<1e-9);assert.ok(Math.abs(rampY(184)-12)<1e-9)
- const s=new Shift(W,{seed:1});s.agenda.length=0;const p=W.landings[0],e=W.eye
+ const s=new Shift(W,{seed:1});s.clockIn();s.agenda.length=s.waves.length=0;const p=W.landings[0],e=W.eye
  Object.assign(s.me,{l:'0',x:p.x+.5*Math.cos(p.a),z:p.z+.5*Math.sin(p.a),yaw:Math.atan2(e.x-p.x,e.z-p.z)})
  for(let i=0;i<60&&!s.me.ramp;i++)s.step(DT,{x:0,z:1})
  assert.ok(s.me.ramp,'did not step on')
@@ -63,7 +63,7 @@ test('mistakes are caught: an empty tote is not the right tote',()=>{
  until(s,b,()=>s.choice?.title==='Which tote?');s.act('choose',3);assert.equal(s.stats.slips,1);assert.ok(s.choice);s.act('choose',0);assert.equal(s.hand,null)
 })
 test('a wrong bay code and a crushed carton cost you if you wave them through',()=>{
- const s=new Shift(W,{seed:3});s.agenda.length=0;const site=W.of('receive')[0]
+ const s=new Shift(W,{seed:3});s.clockIn();s.agenda.length=s.waves.length=0;const site=W.of('receive')[0]
  s.delivery();const k=s.tasks[0];Object.assign(s.me,{l:site.l,x:site.stand[0],z:site.stand[1]});s.pin('t'+k.id)
  for(const c of k.cartons){s.act('use');assert.equal(s.choice.damaged,c.damaged);s.act('choose','ok')}
  assert.equal(s.stats.slips,1);assert.equal(k.state,'done');assert.equal(s.stats.cartons,3);s.ledger.check()
@@ -86,7 +86,7 @@ test('jobs written in the plan become work, and a bad one is only listed',()=>{
  const d=data(),[x,z]=W.of('department').find(q=>q.l==='0').stand
  d.layout.jobs=[...(d.layout.jobs||[]),{kind:'juggle',level:'0',x,z,ang:Math.PI,note:'Juggle the display'},{kind:'fill',level:'0',x:900,z:900,ang:0,note:'Nowhere'}]
  const w=make({...d}),k=w.of('task').find(s=>s.word==='juggle');assert.ok(k);assert.ok(w.notes.some(n=>/900/.test(n)))
- const s=new Shift(w,{seed:4}),b=new Bot(s);s.agenda.length=0;s.step(DT,{});const old=w.of;w.of=q=>q==='task'?[k]:old.call(w,q);s.chore();until(s,b,()=>s.stats.chores===1);w.of=old
+ const s=new Shift(w,{seed:4}),b=new Bot(s);s.clockIn();s.agenda.length=s.waves.length=0;s.step(DT,{});const old=w.of;w.of=q=>q==='task'?[k]:old.call(w,q);s.chore();until(s,b,()=>s.stats.chores===1);w.of=old
 })
 test('a free walk rides the lifts and the train, and leaves by the gate',()=>{
  const D=data().layout,w=make(),out=grounds(D,w),s=new Stroll(w,out,D),run=(t,i={})=>{for(let k=0;k<t*60;k++)s.step(1/60,i)}
@@ -103,24 +103,34 @@ test('order 4471 keeps the rules of the gray store',()=>{
  const quick=run(0),slow=run(13);assert.equal(quick.reserve,false);assert.equal(slow.reserve,true);assert.ok(quick.onTime&&slow.onTime);assert.ok(quick.seconds<slow.seconds)
 })
 test('a mixed order is staged by temperature and collected part by part',()=>{
- const s=new Shift(W,{seed:2}),b=new Bot(s);s.agenda.length=0;s.order(2,false,'chilled');const o=s.orders[0];s.step(DT,{})
+ const s=new Shift(W,{seed:2}),b=new Bot(s);s.clockIn();s.agenda.length=s.waves.length=0;s.order(2,false,'chilled');const o=s.orders[0];s.step(DT,{})
  assert.equal(new Set(o.lines.map(l=>s.by.get(l.key).temp)).size,2);until(s,b,()=>o.state==='staged');assert.equal(o.parts.length,2);until(s,b,()=>o.state==='walking');assert.equal(s.hand.n,2);until(s,b,()=>o.state==='done');s.ledger.check()
 })
 test('an order nobody collects goes back into stock',()=>{
- const s=new Shift(W,{seed:2}),b=new Bot(s);s.agenda.length=0;s.order(1,true);const o=s.ghost=s.orders[0];until(s,b,()=>o.state==='returned');assert.equal(s.stats.missed,0);s.ledger.check()
+ const s=new Shift(W,{seed:2}),b=new Bot(s);s.clockIn();s.agenda.length=s.waves.length=0;s.order(1,true);const o=s.ghost=s.orders[0];until(s,b,()=>o.state==='returned');assert.equal(s.stats.missed,0);s.ledger.check()
 })
 test('the lights: dark at first, every land on by the morning, crew side always, all down at the end',()=>{
- const s=new Shift(W,{seed:1,rare:1}),b=new Bot(s);s.step(DT,{});assert.equal(s.lights.get('all'),0);assert.equal(s.lights.get('DUG'),1)
+ const s=new Shift(W,{seed:1,rare:1}),b=new Bot(s);s.step(DT,{});assert.equal(s.lights.get('all'),0);assert.equal(s.lights.get('DUG'),.55);s.clockIn();assert.equal(s.lights.get('DUG'),1)
  until(s,b,()=>s.t>220);for(const p of W.of('power'))assert.equal(s.lights.get(p.key),1,p.key)
  until(s,b,()=>s.t>281);assert.ok(s.out);until(s,b,()=>!s.out);until(s,b,()=>s.t>712,60*500);assert.ok(W.of('power').every(p=>s.lights.get(p.key)<=.25))
 })
 
+test('orders come together, from shelves that hold enough, and the bags go out together',()=>{
+ const s=new Shift(W,{seed:1}),b=new Bot(s);let most=0,bags=0,taps=0,seen=0
+ while(!s.done){s.step(DT,b.input(DT));s.events.length=0;most=Math.max(most,s.trip.length);if(s.hand?.type==='order')bags=Math.max(bags,1+(s.hand.more?.length||0));if(s.toy?.kind==='pack')taps=Math.max(taps,s.toy.need)
+   for(;seen<s.orders.length;seen++)for(const l of s.orders[seen].lines)assert.ok(s.ledger.shelf(l.key)>=l.qty,l.key)}
+ assert.ok(most>=2);assert.ok(bags>=2);assert.ok(taps>=3);assert.ok(s.summary().score>=80);s.ledger.check()
+})
+test('someone who stops to think at every step still has a good shift',()=>{
+ for(const seed of [4,5]){const s=new Shift(W,{seed}),b=new Bot(s,{think:1.4});while(!s.done){s.step(DT,b.input(DT));s.events.length=0}assert.ok(s.summary().score>=80,'seed '+seed)}
+})
+
 test('floor jobs have their own play: strokes, a ring, three packs, crates and a till',()=>{
  for(const word of ['wipe','wind','face','return','till']){
-   const s=new Shift(W,{seed:2}),b=new Bot(s);s.agenda.length=0;let done=0;s.play(word,'Try it',2,()=>done++);assert.ok(s.toy,word)
+   const s=new Shift(W,{seed:2}),b=new Bot(s);s.clockIn();s.agenda.length=s.waves.length=0;let done=0;s.play(word,'Try it',2,()=>done++);assert.ok(s.toy,word)
    for(let i=0;i<60*40&&!done;i++)s.step(DT,b.input(DT));assert.equal(done,1,word);assert.equal(s.toy,null)
  }
- const s=new Shift(W,{seed:2});s.agenda.length=0;let done=0;s.play('mop','Mop',2,()=>done++)
+ const s=new Shift(W,{seed:2});s.clockIn();s.agenda.length=s.waves.length=0;let done=0;s.play('mop','Mop',2,()=>done++)
  for(let i=0;i<12;i++)s.step(.1,{x:i%2?1:-1,z:0,yaw:0,pitch:0});assert.equal(done,1)
 })
 

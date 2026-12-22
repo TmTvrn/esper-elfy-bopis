@@ -42,8 +42,9 @@ export function seedCourt(){
  let X=0,Z=0,C=1,S=0
  // u goes right as read, v projects away from the face. Zero angle faces north.
  function face(x,z,a=0){X=x;Z=z;C=cos(a);S=sin(a)}
+ let UP=y=>0 // lifts part of the signpost
  function vertex([u,y,v],c){
-   pts.push(X-C*u+S*v,y,-Z-S*u-C*v);colors.push(...tint(c))
+   pts.push(X-C*u+S*v,y+UP(y),-Z-S*u-C*v);colors.push(...tint(c))
  }
  function tVertex([u,y,v],c){
    tPts.push(X-C*u+S*v,y,-Z-S*u-C*v);tColors.push(...tint(c))
@@ -181,6 +182,8 @@ export function seedCourt(){
    quad(b0,m0,m1,b1,ink,deepPlum,'#7c396f','#9a4c84')
    tri(b1,m1,b2,gold,bronze,sun)
  }
+ const RAISE=()=>.5,BEND=y=>.5*Math.min(1,Math.max(0,(y-1.25)/.45))
+ UP=RAISE
  // Radiant sea-glass mint & emerald botanical leaf crown atop the sign
  for(const s of sides){
    bevelLeaf([s*.06,3.63,0],[s*.86,4.34,0],.26,'#095f66','#1bb599','#7affdd',gold,-s*.08)
@@ -192,7 +195,7 @@ export function seedCourt(){
  gem(0,4.23,0,.175,.31,.175,'#ffbc28',8)
  gem(0,4.27,0,.11,.22,.135,sun,6)
  for(const side of sides){
-   face(4.2,46.2,side===1?0:Math.PI)
+   face(4.2,46.2,side===1?0:Math.PI);UP=RAISE
    star(0,4.23,.178,.135,cream)
    // Crisp brass framing around the header and five direction blades.
    // All original text sits at v=.090 and arrows at v=.093; keep faces clear!
@@ -218,7 +221,7 @@ export function seedCourt(){
    }
    // Sweeping pomegranate-red & amber-gold living seed husk wings flanking both sides
    for(const s of sides){
-     const P=(u,y,v)=>[s*u,y,v]
+     UP=BEND;const P=(u,y,v)=>[s*u,y,v]
      const rail=[P(.42,1.21,.018),P(1.19,1.62,.024),P(1.33,2.16,.045),P(1.44,2.71,.032),P(1.34,3.15,.02),P(1.2,3.62,.01)]
      line(rail,.142,wine,.082)
      line(rail.map(([x,y,z])=>[x,y,z+.126]),.038,gold,.016)
@@ -233,6 +236,7 @@ export function seedCourt(){
        gem(s*x,y,.182,r,r*1.14,r*.94,'#c94cf4',7)
        star(s*x-.025*s,y+.02,.182+r*.96,.042,'#fff4fe')
      }
+     UP=y=>0
      // Almond-shaped golden map cavity bezel framing the real child-height courtMap
      // (strictly keeping u∈[-.382,.382], y∈[.680,1.570] unobstructed!)
      line([P(.18,.505,.027),P(.59,.655,.046),P(.87,1.03,.038),P(.77,1.41,.042),P(.47,1.605,.04),P(0,1.648,.038)],.098,plum,.054)
@@ -263,6 +267,7 @@ export function seedCourt(){
        skiff(s*.605,1.225,.175,.165)
      }
    }
+   UP=y=>0
    // Lower tactile glowing pushbutton console (strictly below courtMap y=.684)
    plate(0,.562,.192,1.18,.224,.175,plum,.088,gold)
    plate(0,.452,.202,1.06,.024,.065,gold,.008,sun)
@@ -295,7 +300,7 @@ export function seedCourt(){
    gem(0,.639,.224,.022,.028,.02,sun,5)
    line([[-.022,.55,.266],[0,.536,.266],[.022,.55,.266]],.007,sun)
  }
- finish('signs0','Seed Court • twin enamel husks and relief map')
+ UP=y=>0;finish('signs0','Seed Court • twin enamel husks and relief map')
 
  // =========================================================================
  // 2. LEFT PURPLE-AND-GOLD FEATURE WALL, SEATING ALCOVE & SEED GUARDIAN

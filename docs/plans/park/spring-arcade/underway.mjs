@@ -176,7 +176,7 @@ function walls(){
      W(a,b,.2,.3,.66,.76,'#1d2230')
      // pilasters every 6 m
      for(let t=Math.ceil(a/6)*6+(ax?0:3);t<b-.3;t+=6){
-       if(t<a+.4||(ctx.P.streets&&n==='S'&&fx===47&&(t===-18||t===6)))continue // lost property and the crew's wall hang here
+       if(t<a+.4||(ctx.P.streets&&(n==='S'&&(fx===47&&(t===-18||t===6)||fx===11&&t===-42)||n==='W'&&fx===8&&(t===63||t===69)||n==='N'&&fx===57&&t===30)))continue // lost property, the crew's wall and their large pictures hang here
        if(S.shape==='round')for(const [h,r] of [[1.95,.3]])ctx.put('post',...(ax?[t,Y0+h,fx+sg*.2]:[fx+sg*.2,Y0+h,t]),r,3.9,r,mix(body,S.c,.35))
        else W(t-.3,t+.3,0,.3,0,3.9,mix(body,S.c,.3))
        W(t-.42,t+.42,0,.38,3.5,3.9,S.c)
@@ -1618,8 +1618,8 @@ function shiftChange(){
  const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
  for(const [group,{p,c}] of buckets){
    if(ctx.P.streets&&group==='shellB')for(let i=p.length-9;i>=0;i-=9){ // nothing taller than a kerb across Spine Street at the lifts
-     const x=(p[i]+p[i+3]+p[i+6])/3,h=(p[i+1]+p[i+4]+p[i+7])/3-Y0,z=-(p[i+2]+p[i+5]+p[i+8])/3
-     if(x>-48.4&&x<-38.6&&z>39&&z<40.1&&h>.22&&h<2.4){p.splice(i,9);c.splice(i,9)}
+     const x=(p[i]+p[i+3]+p[i+6])/3,lo=Math.min(p[i+1],p[i+4],p[i+7])-Y0,hi=Math.max(p[i+1],p[i+4],p[i+7])-Y0,z0=-Math.max(p[i+2],p[i+5],p[i+8]),z1=-Math.min(p[i+2],p[i+5],p[i+8])
+     if(x>-48.4&&x<-38.6&&z0>38.95&&z1<40.15&&hi>.25&&lo<2.5){p.splice(i,9);c.splice(i,9)}
    }
    const geometry=new T.BufferGeometry()
    geometry.setAttribute('position',new T.Float32BufferAttribute(p,3))

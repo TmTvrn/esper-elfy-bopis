@@ -87,7 +87,7 @@ export function bayTops({level='0',y=0}){
      b.box(12.2,.12,7.7,-76.65,y0+.78,z,{c:[mix('#3b7a5a',INK,.2),k%2?'#5fa06a':'#4f8f62']});for(const s of[-1,1])b.box(12.3,.5,.16,-76.65,y0+.6,z+s*3.84,{c:[NAVY,BLUE]});for(const s of[-1,1])b.box(.18,.52,7.8,-76.65+s*6.1,y0+.6,z,{c:s<0?c:NAVY})
      for(let i=0;i<9;i++)b.ball(.09,-82.72,y0+.92,z-3.5+i*.88,{c:WARM,glow:true,detail:0})
      // cushions of moss and a few flowers, away from the numbers
-     for(let i=0;i<22;i++){const x=-82+10.8*rnd(i*3+k*31),v=z-3.5+7*rnd(i*7+k*13);if([-1,1].some(q=>Math.hypot(x+78.9,v-z-q*2)<1.55))continue;b.ball(.3+.35*rnd(i+k),x,y0+.84,v,{c:[LEAF[(i+k)%5],LEAF[(i+k+2)%5]],detail:0,s:[1.3,.42,1]});if(i%4===0)b.ball(.09,x+.2,y0+1.03,v,{c:BLOOM[(i+k)%5],detail:0})}
+     for(let i=0;i<16;i++){const x=-82+10.8*rnd(i*3+k*31),v=z-3.5+7*rnd(i*7+k*13);if([-1,1].some(q=>Math.hypot(x+78.9,v-z-q*2)<1.55))continue;b.ball(.36+.35*rnd(i+k),x,y0+.84,v,{c:[LEAF[(i+k)%5],LEAF[(i+k+2)%5]],detail:0,s:[1.3,.42,1]});if(i%4===0)b.ball(.09,x+.2,y0+1.03,v,{c:BLOOM[(i+k)%5],detail:0})}
      for(const j of[0,1]){const v=z-2+j*4;b.box(2.9,.06,2.6,-78.9,y0+.86,v,{c:mix(c,INK,.72),bevel:.02});digit(b,String(k*2+j+1),-78.9,y0+.93,v,.95,c)}
      b.at(-72.6,y0+.84,z,0,()=>{b.chamfer(1.3,.6,1.1,0,.3,0,{c:[NAVY,BLUE],r:.06});b.cyl(.38,.1,0,.63,0,{c:INK,n:12});for(let q=0;q<3;q++)b.box(.68,.05,.1,0,.68,0,{c:STEEL,ry:q*PI/3});b.lathe([[.16,0],[.16,.5],[.28,.56],[.28,.72],[.001,.8]],-1.4,0,1.5,{c:[TEAL,TEAL2],n:9})})}
    const y0=3.65;b.box(5.5,.12,14.7,-92.6,y0+.6,15.5,{c:['#3b7a5a','#5fa06a']});for(const s of[-1,1])b.box(.18,.5,14.8,-92.6+s*2.75,y0+.44,15.5,{c:NAVY});for(const s of[-1,1])b.box(5.6,.5,.18,-92.6,y0+.44,15.5+s*7.35,{c:NAVY})

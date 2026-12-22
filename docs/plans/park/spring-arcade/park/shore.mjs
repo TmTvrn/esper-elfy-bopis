@@ -7,6 +7,7 @@ import {pool,ribbon,fall,between} from './water.mjs'
 import {hero} from './loop-kit.mjs'
 import {OUT} from './props-out.mjs'
 import {rockTop} from './mountain.mjs'
+import {onWay,WAYS} from './paths.mjs'
 
 const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
 const noise=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,s=u*u*(3-2*u),t=v*v*(3-2*v)
@@ -21,7 +22,10 @@ export function curve(pts,d=1.5){
 function near(L,x,z,closed){
  let best=1e9,bx=0,bz=0
  for(let i=0,n=L.length;i<n-(closed?0:1);i++){
-  const [ax,az]=L[i],[cx,cz]=L[(i+1)%n],dx=cx-ax,dz=cz-az,t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)),u=ax+dx*t,v=az+dz*t,d=(x-u)**2+(z-v)**2
+  // (asked for every point of the ground, so no pairs are taken apart into new arrays)
+  const a=L[i],c=L[i+1===n?0:i+1],ax=a[0],az=a[1],dx=c[0]-ax,dz=c[1]-az
+  let t=((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1);t=t<0?0:t>1?1:t
+  const u=ax+dx*t,v=az+dz*t,d=(x-u)*(x-u)+(z-v)*(z-v)
   if(d<best){best=d;bx=u;bz=v}
  }
  return [Math.sqrt(best),bx,bz]
@@ -43,16 +47,16 @@ const sandy=(x,z)=>1-step(.62,1,Math.hypot((x-BEACH[0])/14.5,(z-BEACH[1])/8.2))
 
 // ---------- the height of the ground ----------
 // Level ground: [x0,x1,z0,z1]. Everything paved, built or planted at floor height, with the land easing up from its edges.
-const LEVEL=[[-63,-37,-61,-39],[-72,41,-1.5,91],[-112,-70,54,93],[-96,-69,-1,33],[-60,-8,-41,-13.5],[-82,-20,-41.5,-37.5],[-66,-8,-14,-5],[-41,41,-14,0],[-9,9,-37,-8],[8,33,-34,-8],[8,39,-42,-26],
+const LEVEL=[[-63,-37,-61,-39],[-37,-15,-47,-40],[-72,41,-1.5,91],[-112,-70,54,93],[-96,-69,-1,33],[-60,-8,-41,-13.5],[-82,-20,-41.5,-37.5],[-66,-8,-14,-5],[-41,41,-14,0],[-9,9,-37,-8],[8,33,-34,-8],[8,39,-42,-26],
  [40,73,-3,56],[40.5,51,-14.5,-2],[-152,-57,-30,-20.5],[-152,-62,-13.6,-5.4],[-152,-93,22.4,30.6],[-152,-93,.4,8.6],[-152,-69,32.4,56.5],[-152,-111,64.4,81],[-153,-86,79,131],[3,16,-93.5,-84.5],[-176,-147,-46,79]]
 // Long low banks between the roads and round the bowl: [x0,z0,x1,z1,height,half width]
 const BERMS=[[-140,-17,-100,-17,1.7,3.7],[-146,-1.6,-100,-1.6,1.1,2.8],[-141,15.5,-103,15.5,3.4,6.6],[-146,60.4,-118,60.4,1.7,3.4],[-146,-38,-84,-36,3.2,6.5],[-66,-60,-30,-72,2.6,10],[-34,-52,-24,-56,.9,7],
- [30,-101,74,-97,4.6,10],[-22,-92,-4,-100,3.4,9],[82,-14,84,-4,2,8],[104,-24,112,116,6.5,15],[-10,132,60,134,5,12],[74,72,74,96,2.4,8]]
+ [30,-101,74,-97,4.6,10],[-22,-92,-4,-100,3.4,9],[82,-14,84,-4,2,8],[104,-24,112,116,6.5,15],[-27,-60.5,-23,-65,.8,4.2],[-72,-49,-66,-54,1.1,5.5],[-45,-70,-37,-73,1,5],[-86,-52,-80,-46,.9,4.5],[-10,132,60,134,5,12],[74,72,74,96,2.4,8]]
 // Where nothing may grow: paving, buildings and beds that carry their own planting.
 // The pool under the ferns beside the promenade, fed by four falls off the front of the building.
 const FERN=curve([[9.7,-17.5],[9.05,-20],[8.95,-23],[9.1,-26.4],[9.9,-28.6],[12,-29.3],[14.4,-28.7],[16.2,-27],[16.7,-24.4],[16.1,-21.9],[16.3,-19.8],[15.1,-18.1],[13,-17.3],[11.2,-17],[9.7,-17.5]],1).slice(0,-1)
 const TIERS=[[22.9,-13.7,6.25,2.75],[20.67,-15.48,4.53,2.35],[17.99,-16.75,3.07,2.3],[15.31,-18.02,1.61,2.25]] // x, z, height, half width; the rocks are in arrival.mjs
-const PAVED=[[-63,-37,-61,-39],[-72,41,-9.4,91],[-112,-70,54,93],[-96,-69,-1,33],[-58.6,-8,-37.6,-14.6],[-82,-20,-42,-37.6],[-64,-39,-13.6,-5.4],[-40,-18,-12.8,-10.6],[-22,-15.6,-21.2,-9],[-9,9,-37,-8],[9,33,-20.5,-8.6],[18,38.5,-41,-26.6],
+const PAVED=[[-63,-37,-62,-38],[-37,-16,-46.8,-40],[-72,41,-9.4,91],[-112,-70,54,93],[-96,-69,-1,33],[-58.6,-8,-37.6,-14.6],[-82,-20,-42,-37.6],[-64,-39,-13.6,-5.4],[-40,-18,-12.8,-10.6],[-22,-15.6,-21.2,-9],[-9,9,-37,-8],[9,33,-20.5,-8.6],[18,38.5,-41,-26.6],
  [40,73,-3,56],[40,51,-14.5,-2],[-152,-57,-30,-20.5],[-152,-62,-13.6,-5.4],[-152,-93,22.4,30.6],[-152,-93,.4,8.6],[-152,-69,32.4,56.5],[-152,-111,64.4,81],[-153,-86,79,131],[4,15,-94,-83.6]]
 // Where feet leave the paving: from the walk to the picnic lawn, and on to the open grass where kites go up.
 const DIAG=[[7,-32.4],[10,-34],[21,-40]] // the walk from the landing to the promenade
@@ -77,6 +81,9 @@ function ground(x,z){
 }
 const mixed=(a,b,t)=>a+(b-a)*t
 
+// Mown in stripes near the store and along the lot; left long and flowery toward the rocks.
+const mown=(x,z)=>x>-96&&x<66&&z>-72&&z<-2
+const FORKS=[[-35.6,-42.6],[-17.2,-45.6],[38,-30.7],[54.6,-31.8],[-8.3,-34],[-50.5,-40.6]]
 // ---------- the meadow mesh ----------
 const lines=(...runs)=>{const out=[];for(const [a,b,s] of runs){const n=Math.max(1,Math.round((b-a)/s));for(let i=0;i<n;i++)out.push(a+(b-a)*i/n)}out.push(runs.at(-1)[1]);return out}
 let net
@@ -85,7 +92,7 @@ function grid(){
  const xs=lines([-170,-96,5.2],[-96,-60,4],[-60,-20,3.2],[-20,76,2],[76,104,2.5],[104,142,5]), zs=lines([-104,-93,3.6],[-93,-24,2],[-24,0,2.4],[0,92,5],[92,146,5])
  const V=xs.map((x,i)=>zs.map((z,j)=>{
   const sx=Math.min(x-(xs[i-1]??x-3),(xs[i+1]??x+3)-x),sz=Math.min(z-(zs[j-1]??z-3),(zs[j+1]??z+3)-z)
-  let u=x+(hash(i,j)-.5)*sx*.5,v=z+(hash(j,i+31)-.5)*sz*.5
+  let u=x+(hash(i,j)-.5)*sx*(mown(x,z)?.06:.5),v=z+(hash(j,i+31)-.5)*sz*.5
   const [d,px,pz]=near(LAKE,u,v,true);let edge=false
   if(d<1.12&&u>-20&&u<104&&v>-94){u=px;v=pz;edge=true}
   return {x:u,z:v,y:edge?-.05+.02*sandy(u,v):ground(u,v),edge,in:!edge&&within(LAKE,u,v)}}))
@@ -109,6 +116,11 @@ function meadow(){
   c=mix(c,'#b9d86a',step(.52,.86,noise(x*.06+40,z*.06))*.62);c=mix(c,'#2c7f74',step(.55,.9,noise(x*.05,z*.05+60))*.55)
   if(w<2.6)c=mix(c,'#c9b46f',.35*(1-w/2.6))
   const f=near(TROD,x,z)[0];if(f<1.5)c=mix(c,'#cfa777',.72*(1-f/1.5)**.6)
+  if(mown(x,z)&&flat>.95&&w>2){const k=Math.floor((x+z*.5+200)/5.2)%2;c=k?mix(c,'#d3ea8c',.3):mix(c,'#2a7565',.22)}
+  // toward the rocks: long olive grass with flower heads in it
+  const far=Math.max(step(-70,-84,z),step(-96,-118,x),step(80,100,x))
+  if(far>0){c=mix(c,'#8a9a4a',far*.45);if(r>1-.2*far)c=mix(c,['#ff8fb0','#ffd257','#c79bff','#fff0d8'][Math.floor(hash(x*7,z*3)*4)],.62)}
+  for(const [u,v] of FORKS){const e=Math.hypot(x-u,z-v);if(e<4.6)c=mix(c,'#cfa777',.8*(1-e/4.6)**.5)}
   if(flat<.86)c=mix(c,'#6d8f5a',.4)
   if(d<3)c=mix('#8f9a5e',c,step(.5,3,d))
   return c
@@ -177,12 +189,12 @@ function stones(){
   // The walk round the shore: flags in three warm tones between violet edge stones.
   let run=0
   for(let i=0;i+1<WALK.length;i++){
-   const [nx,nz]=sideways(WALK,i),[mx,mz]=sideways(WALK,i+1),p=WALK[i],q=WALK[i+1],Y=v=>Math.max(.1,lawn(...v)+.06),ya=Y(p),yb=Y(q)
+   const [nx,nz]=sideways(WALK,i),[mx,mz]=sideways(WALK,i+1),p=WALK[i],q=WALK[i+1],Y=(v,k)=>Math.min(Math.max(.1,lawn(...v)+.06),.005+.045*Math.min(Math.hypot(v[0]-WALK[0][0],v[1]-WALK[0][1]),Math.hypot(v[0]-WALK.at(-1)[0],v[1]-WALK.at(-1)[1])+1.4)),ya=Y(p),yb=Y(q)
    const at=(s,o)=>s?[q[0]+mx*o,yb,q[1]+mz*o]:[p[0]+nx*o,ya,p[1]+nz*o]
-   const cut=[-1.1,-.36+(i%2?.24:-.1),.4+(i%3?.12:-.2),1.1]
+   const cut=[-1.25,-.42+(i%2?.24:-.1),.45+(i%3?.12:-.2),1.25]
    for(let j=0;j<3;j++){const c=mix(['#e2a987','#c98f86','#eec09a','#b98a9a'][Math.floor(hash(i,j)*4)],'#fff1dc',hash(j,i)*.2),e=.035
     b.tri(at(0,cut[j]+e),at(1,cut[j+1]-e),at(0,cut[j+1]-e),{c});b.tri(at(0,cut[j]+e),at(1,cut[j]+e),at(1,cut[j+1]-e),{c})}
-   for(const s of [-1,1]){const u=at(0,s*1.24),v=at(1,s*1.24),l=Math.hypot(v[0]-u[0],v[2]-u[2]);b.box(.24,.2,l*.94,(u[0]+v[0])/2,(ya+yb)/2-.015,(u[2]+v[2])/2,{c:i%2?'#6a5490':'#856cab',ry:Math.atan2(v[0]-u[0],-(v[2]-u[2])),bevel:.03})}
+   for(const s of [-1,1]){const u=at(0,s*1.38),v=at(1,s*1.38),l=Math.hypot(v[0]-u[0],v[2]-u[2]);if(onWay((u[0]+v[0])/2,(u[2]+v[2])/2))continue;b.box(.24,.2,l*.94,(u[0]+v[0])/2,(ya+yb)/2-.015,(u[2]+v[2])/2,{c:i%2?'#6a5490':'#856cab',ry:Math.atan2(v[0]-u[0],-(v[2]-u[2])),bevel:.03})}
    run+=Math.hypot(q[0]-p[0],q[1]-p[1])}
  })
 }

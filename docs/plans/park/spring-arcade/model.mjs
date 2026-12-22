@@ -142,6 +142,7 @@ export function site(){
  }
  for(const [k,[x,X,z,Z]] of Object.entries(D.stalls)){
    if(P.streets&&/^(Bay|Hold|Berth)/.test(k))continue // dock.mjs paints its own bays
+   if(P.streets&&k==='G08')continue                  // park/paths.mjs
    pad([x+.1,z+.1,X-x-.2,Z-z-.2],0,.055,k.startsWith('Bay')?'#b98993':'#8b92a4')
    if(k[0]==='B'||k[0]==='G'||parseInt(k.slice(1))%3===1)continue // guest pods: park/carpark.mjs
    if(P.streets&&(k==='G17'||k==='G18'))continue      // the paved way in and the cart shelter

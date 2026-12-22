@@ -151,6 +151,8 @@ const BUILD={
  back:m=>m.box(-.5,.5,0,1,-.5,.5,tint(.34),tint(.24),tint(.42),null,null),
 }
 export const SHAPES=Object.keys(BUILD)
+// What a pack is from 16 m: a plain box that keeps its print.
+BUILD.brick=m=>m.box(-.5,.5,0,1,-.5,.5,PRINT,tint(.82),tint(1.04),null,null)
 export const ROUND=new Set(['tube','jar','bottle','can','drum','hex','capsule','bucket'])
 export const STACKS=new Set(['carton','tin','can','gamebox'])
 export const HANGS=new Set(['blister','card','headerbag','clam'])

@@ -110,7 +110,19 @@ export class Stage{
      face.forEach(({t},i)=>{const f=new T.Mesh(new T.PlaneGeometry(1.06,.74),new T.MeshBasicMaterial({map:t,toneMapped:false}));f.position.set((i-1)*1.22,2.95,.128);g.add(f)})
      g.panels=face;g.scale.setScalar(.92);g.position.copy(V(b.stand[0]-nx/k*2.75,this.world.levels[b.l]-.1,b.stand[1]-nz/k*2.75));g.rotation.y=Math.atan2(nx,-nz);g.level=b.l;this.root.add(g);return g})
  }
+ /** The clock-in machine says the time and what to do. */
+ machine(p){
+   if(!p)return;const c=document.createElement('canvas');c.width=512;c.height=336;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8
+   const g=new T.Group(),f=new T.Mesh(new T.PlaneGeometry(.3,.197),new T.MeshBasicMaterial({map:t,toneMapped:false}));f.position.set(-.06,1.45,.075);g.add(f)
+   g.position.copy(V(p[2],this.world.levels[p[1]]+.08+(p[5]||0),p[3]));g.rotation.y=p[4]||0;this.root.add(g);this.dial={c,t}
+ }
+ writeClock(s){
+   if(!this.dial)return;const said=!s.clocked?'Clock in':s.t<20?s.t<.6?'You are in':s.want().text:s.closing?'Good night':'On shift',top=!s.clocked?'Good morning, crew 27':s.t<20?'Have a good one':'Crew 27',time=s.options.mode==='practice'?'5:30':s.clock(),text=time+said+top;if(text===this.dial.text)return;this.dial.text=text
+   const {c,t}=this.dial,x=c.getContext('2d');x.fillStyle='#0d2c3a';x.fillRect(0,0,512,336);x.textAlign='center';x.textBaseline='middle';x.fillStyle=MINT;x.font='700 40px system-ui';x.fillText(top,256,40,480);x.fillStyle=CREAM;x.font=`800 ${time.length>5?72:128}px system-ui`;x.fillText(time,256,134,480)
+   x.fillStyle=s.clocked?MINT:GOLD;x.fillRect(24,214,464,94);x.fillStyle=INK;x.font='800 60px system-ui';x.fillText(said,256,263,440);t.needsUpdate=true
+ }
  writeBoard(s){
+   this.writeClock(s)
    if(!this.boards.length)return
    const live=s.orders.filter(o=>!['done','missed','returned'].includes(o.state)).sort((a,b)=>a.due-b.due),due=o=>o.due<Infinity?s.clock(o.due):''
    const cols=[['To pick',MINT,live.filter(o=>!o.bay&&o.state!=='staged').map(o=>[o.guest,due(o)])],['On the shelf',GOLD,live.filter(o=>!o.bay&&o.state==='staged').map(o=>[o.guest,o.code])],['Here now',CORAL,live.filter(o=>o.bay).map(o=>[o.guest,o.counter?'Counter':'Bay '+o.bay.tag])]]
@@ -216,6 +228,12 @@ export class Stage{
      const S=k.site,gone=s.toy?.kind==='belt'?Math.floor(s.toy.got/5):0
      for(let i=gone;i<4;i++){const p=this.put('queue'+i,()=>person(i*3+2,i%2?'carry':'stand')),j=i-gone;p.position.copy(V(S.x-S.nx*1.35-S.nz*.85*j,lv[S.l],S.z-S.nz*1.35+S.nx*.85*j));p.rotation.y=j?Math.atan2(S.nz,S.nx):Math.atan2(S.nx,-S.nz);p.visible=s.me.l===S.l}
    }
+   // The first face of the day: a crew host beyond the clock-in machine, who waves you in.
+   if(!s.race&&(!s.clocked||s.t<60)){
+     const S=s.site,h=this.host??=(()=>{const dx=S.x-s.me.x,dz=S.z-s.me.z,k=Math.hypot(dx,dz)||1,a=dx/k,b=dz/k,q=this.world.nav[S.l].stand(S.x+a*.15+b*1.05,S.z+b*.15-a*1.05,.8);return {at:q}})()
+     if(h.at){const p=this.put('host',()=>person(5,'wave','host')),near=Math.hypot(eye.x-h.at[0],eye.z-h.at[1]),hi=!s.clocked||s.t<4;p.pose(hi?'wave':'stand');this.speak(p,!s.clocked?'Morning!':s.t<4?'Have a good one':'')
+       p.position.copy(V(h.at[0],lv[S.l]+(hi?.02*Math.abs(Math.sin(t*4))*move:0),h.at[1]));p.rotation.y=Math.atan2(eye.x-h.at[0],-(eye.z-h.at[1]));if(p.words)p.words.rotation.y=Math.atan2(eye.x-h.at[0],h.at[1]-eye.z)-p.rotation.y;p.visible=s.me.l===S.l&&near>.7}
+   }
    // After closing one cleaner keeps a small pool of light.
    if(s.cleaning){const d=s.cleaning,p=this.put('cleaner',()=>person(3,'mop','cleaner'));p.position.copy(V(d.stand[0],lv[d.l],d.stand[1]));p.rotation.y=.4+.25*Math.sin(t*.5)*move;p.visible=s.me.l===d.l}
    this.watch(s,eye,t,move)
@@ -284,14 +302,14 @@ export class Stage{
    })
  }
  carry(s,eye,t,move){
-   const h=s.hand,id=h?h.type+(h.key||h.order?.code||'')+(h.n||''):'',H=this.hold
+   const h=s.hand,id=h?h.type+(h.key||h.order?.code||'')+(h.n||'')+(h.more||[]).map(o=>o.code).join(''):'',H=this.hold
    if(this.held&&this.load.children.length&&this.held.startsWith('item'))this.fromHand={t:id===this.held?t:this.fromHand?.t??t,at:this.load.getWorldPosition(new T.Vector3())}
    if(id!==this.held){
      this.held=id;for(const m of [...this.load.children])drop(m);this.grabbed=t
      if(h){
        let q,z
        if(h.type==='item'){q=this.goods.copy(h.key);z=q.size;const k=Math.min(1,.4/Math.max(...z));q.scale.setScalar(k);z=z.map(v=>v*k)}
-       else if(h.type==='order'){q=new T.Group();h.order.parts.filter(p=>p.at==='hand').forEach((p,i)=>{const b=this.parcel(p.temp,h.order);b.position.y=i*.245;b.rotation.y=i*.06;q.add(b)});if(!q.children.length)q.add(this.parcel('ambient',h.order));z=[.34,.24*q.children.length,.26]}
+       else if(h.type==='order'){q=new T.Group();const put=(temp,o)=>{const b=this.parcel(temp,o);b.position.y=q.children.length*.245;b.rotation.y=q.children.length*.06;q.add(b)};for(const o of [...h.more||[]].reverse())put(o.parts[0].temp,o);const mine=h.order.parts.filter(p=>p.at==='hand');for(const p of mine)put(p.temp,h.order);if(!mine.length)put('ambient',h.order);z=[.34,.24*q.children.length,.26]}
        else if(h.type==='box'){q=piece('carton_open');const p=this.goods.copy(h.key),f=Math.min(.75,.24/Math.max(...p.size));p.scale.setScalar(f);p.position.y=.05;q.add(p);z=[.34,.24,.26]}
        else{q=piece('bag_litter');z=[.36,.4,.36]}
        this.load.add(q);this.load.size=z;wireLight(this.load)
@@ -302,13 +320,15 @@ export class Stage{
    this.gun.visible=!both&&!(s.cart.held&&!h);this.palm.visible=h?.type==='item';this.left.visible=this.right.visible=!!both
    const aim=this.pulse?.018:0;this.gun.position.set(.25,-.235+aim*.4,-.5+aim);this.gun.rotation.set(.1,.2,0)
    if(h?.type==='item'){const y=-.12-z[1]*.42,d=-.6-Math.max(0,Math.max(...z)-.2)*1.1;this.load.position.set(-.17,y-.12*(1-up),d);this.load.rotation.set(.08,.32,0);this.palm.position.set(-.17,y-.12*(1-up)-.002,d);this.palm.rotation.set(.1,.1,0)}
-   if(both){const y=-.36-.1*(1-up)-(z[1]>.3?.1:0);this.load.position.set(0,y,-.72);this.load.rotation.set(.2,0,0);for(const [q,x] of [[this.left,-1],[this.right,1]]){q.position.set(x*(z[0]/2+.004),y+.1,-.66);q.rotation.set(.14,0,0)}}
+   if(both){const y=-.36-.1*(1-up)-(z[1]>.3?z[1]-.2:0);this.load.position.set(0,y,-.72);this.load.rotation.set(.2,0,0);for(const [q,x] of [[this.left,-1],[this.right,1]]){q.position.set(x*(z[0]/2+.004),y+.1,-.66);q.rotation.set(.14,0,0)}}
  }
+ /** How far the box is after so many presses: things in, then tape, then the label. */
+ packTo(q){const n=q.need-2;return q.got<=n?.56*q.got/n+.02:q.got===n+1?.76:1}
  /** Packing in plain view: things go in, the lid closes, tape runs across, the label lands. */
  bench(s,t,move){
-   const B=s.busy,pack=B&&/^Packing/.test(B.label)?s.trip.find(o=>o.state==='carted'):null,G=this.table
+   const B=s.toy?.kind==='pack'&&s.toy,pack=B?s.trip.find(o=>o.state==='carted'):null,G=this.table
    if(!pack){if(this.packing){for(const m of [...G.children])drop(m);this.packing=null}return}
-   const b=s.closest('bench'),nx=b.stand[0]-b.x,nz=b.stand[1]-b.z,k=Math.hypot(nx,nz)||1,f=(s.t-B.from)/(B.until-B.from)
+   const b=s.closest('bench'),nx=b.stand[0]-b.x,nz=b.stand[1]-b.z,k=Math.hypot(nx,nz)||1,f=this.packGo=this.packGo==null||this.packing!==pack.no?0:move?this.packGo+Math.max(0,Math.min(.03,(this.packTo(B)-this.packGo)*.16)):this.packTo(B)
    if(this.packing!==pack.no){
      this.packing=pack.no;G.position.copy(V(b.x,this.world.levels[b.l]+(b.top||.97),b.z));G.rotation.y=Math.atan2(nx,-nz)
      const open=piece('carton_open'),temp=pack.lines.map(l=>s.by.get(l.key).temp).find(x=>x!=='ambient')||'ambient',shut=this.parcel(temp,pack),items=pack.lines.filter(l=>l.got).slice(0,3).map((l,i)=>{const q=this.goods.copy(l.key);q.scale.setScalar(Math.min(1,.2/Math.max(...q.size)));q.position.set(-.48+i*.02,0,.02);q.i=i;return q})

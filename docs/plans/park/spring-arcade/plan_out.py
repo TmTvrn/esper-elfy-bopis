@@ -49,16 +49,46 @@ def lay():
         signs.append(dict(kind='shop',land='star',level='0',x=x,y=3.55,z=-9.4,ang=SOUTH,text='Taxi',w=1.6))
     # and on the two terraces (their floor is 0.3 up) and the walk by the building
     put('bin1_yard','','0',47.5,13.3,NORTH,y=-.01)
-    for x,z in ((45.9,38),(45.9,26.6),(56.6,45),(56.6,28)):put('bin1_yard','','0',x,z,y=.3)
-    put('bench_yard','','0',50.8,49.7,SOUTH,y=.3)
+    for x,z in ((45.9,38),(45.9,26.6),(56.6,45),(56.6,28)):put('bin1_yard','','0',x,z,y=.014)
+    put('bench_yard','','0',50.8,49.7,SOUTH,y=.014)
     put('clock_star','','0',59.3,37,WEST,y=-.01)
     # Rail: drinking water, first aid and a fire point on the platform. Lot: bins, a bench, a fire point and a map by the rows.
     put('water_yard','','0',62.3,19.6,EAST,y=-.01);put('safety_yard','','0',62.3,31,EAST,y=-.01);put('aed_yard','','0',62.3,33.5,EAST,y=-.01)
     for x,z in ((-57.2,-13.5),(-57.2,-36.7),(-21.4,-36.7)):put('bin1_out','','0',x,z,y=-.01)
     put('bench_out','','0',-36.2,-13.2,SOUTH,y=-.01);put('safety_yard','','0',-54,-13.3,SOUTH,y=-.01);put('map_yard','','0',-22.8,-13.2,SOUTH,y=-.01)
-    # The Spiral Garden's pavilion (eye at -49, -49.5): clock in the middle, water and map under the roof.
-    put('clock_star','','0',-49,-49.5,SOUTH,y=-.01);put('water_yard','','0',-50.4,-48.2,SOUTH,y=-.01);put('map_yard','','0',-47.7,-50.9,NORTH,y=-.01)
+    # The Spiral Garden's pavilion (eye at -49, -50): clock in the middle, water and map under the roof.
+    put('clock_star','','0',-49,-50,SOUTH,y=-.01);put('water_yard','','0',-50.8,-48.9,SOUTH,y=-.01);put('map_yard','','0',-47.2,-51.1,NORTH,y=-.01)
     # Water and a clock at the covered walk in the lot.
     put('water_yard','','0',-24.7,-20.8,SOUTH,y=-.01);put('clock_star','','0',-27.3,-20.8,SOUTH,y=-.01)
     # Two low lamps to light the way onto the south end of the platform.
     put('lamp_yard','','0',59.6,-1.6,SOUTH,y=-.01,s=.6);put('lamp_yard','','0',59.6,2,SOUTH,y=-.01,s=.6)
+    # ---- small stories out of doors (park/folk.mjs): about thirty figures, none on the fire lane ----
+    from math import pi as PI_,sin as S,cos as C
+    def who(seed,*spots):crowds.append(dict(level='0',seed=seed,spots=[dict(x=x,z=z,ang=a,pose=p,age=g) for x,z,a,p,g in spots]))
+    def thing(kind,x,z,ang=0,y=-.01):put(kind,'','0',x,z,ang,y=y)
+    def ahead(x,z,a,d,side=0):return (x+d*S(a)-side*C(a), z-d*C(a)-side*S(a))     # d in front of a figure facing a
+    # A family at the edge of the lot walk, unloading a cart into their pod.
+    who(901,(-21.5,-23.9,NORTH,'push','adult'),(-23.2,-23.4,SOUTH,'carry','adult'),(-24.1,-24.0,EAST,'stand','child'))
+    x,z=ahead(-21.5,-23.9,NORTH,.86);thing('gcart_out',x,z,NORTH);thing('parcels_out',-23.9,-23.0)
+    # Somebody lost, turning the map about, at the fork on the lawn.
+    who(902,(-33.4,-41.4,WEST+.5,'push','adult'));x,z=ahead(-33.4,-41.4,WEST+.5,.46);thing('handmap_out',x,z,WEST+.5)
+    # Old friends on the spiral pavilion's seat.
+    who(903,(-50.45,-51.45,NORTH+PI_/4,'sit','adult'),(-49.7,-51.95,NORTH+PI_/6,'sit','adult'))
+    # A child with a balloon and a grown-up, walking in by the spiral.
+    who(904,(-40.2,-40.0,WEST,'look','child'),(-39.0,-40.2,WEST,'walk1','adult'))
+    x,z=ahead(-40.2,-40.0,WEST,.27,.34);thing('balloon_out',x,z,WEST,y=.84)
+    # A gardener with a barrow among the bands, and somebody stopping to look.
+    who(905,(-38.6,-55.6,SOUTH,'kneel','adult'),(-42.6,-40.6,EAST,'stand','adult'))
+    thing('barrow_out',-37.4,-56.4,SOUTH+.5)
+    thing('crew_stocker_push',-60.9,-44.0,SOUTH+.3);thing('barrow_out',*ahead(-60.9,-44.0,SOUTH+.3,.92),SOUTH+.3)
+    # A crew member changing the bag in the bin by the lot.
+    thing('crew_stocker_lift',-56.2,-37.2,WEST);thing('binbag_out',-56.4,-38.0)
+    # On the way to the lake: a pushchair's worth of family, and a pair who have stopped to talk.
+    who(906,(-27.4,-43.9,EAST,'walk1','adult'),(-26.6,-43.5,EAST,'walk2','child'),(-20.6,-45.0,NORTH+1,'stand','adult'),(-19.6,-44.4,SOUTH+.9,'carry','adult'))
+    # On the walk round the lake.
+    who(907,(-16.9,-50.4,SOUTH,'walk1','adult'),(-16.2,-51.2,SOUTH,'walk2','child'),(-10.4,-63.6,EAST-.7,'look','adult'))
+    # On the beach and its boards.
+    who(908,(43.0,-30.0,EAST,'walk1','adult'),(44.0,-30.5,EAST,'walk2','child'),(51.4,-27.9,SOUTH,'wave','adult'))
+    x,z=ahead(44.0,-30.5,EAST,.1,.3);thing('balloon_out',x,z,y=.62)
+    # At the picnic spots, somebody bringing the food across.
+    who(909,(-23.0,-49.8,NORTH,'carry','adult'),(-29.0,-48.8,WEST,'stand','child'))

@@ -565,7 +565,7 @@ function bayMarks(f,key,x,X,z,Z,south){
 function parkingCourt(art,D){
  const f=rig(art,0,0),{face,turn,tri,line,hull}=f
  for(const [key,[x,X,z,Z]] of Object.entries(D.stalls)){
-   if(!key.startsWith('G')||key==='G01'||key==='G16')continue
+   if(!key.startsWith('G')||key==='G01'||key==='G16'||key==='G08')continue   // G08 carries the path to the lawn (park/paths.mjs)
    const south=Z<-25,hero=key==='G07'
    const n=hero?6:3
    // Recessed dark indigo seam border beneath each violet-slate bay pad.
@@ -804,7 +804,7 @@ export default function build(){
  // stay empty (shortest walk; they may be accessible bays). The other eight empty stalls take the VEYRs.
  const art=paint()
  parkingCourt(art,D)
- for(const id of [6,8,9]){
+ for(const id of [6,9]){   // G08 is the way through to the lawn
    const [x,X,z,Z]=D.stalls['G0'+id]
    commuter(rig(art,(x+X)/2,(z+Z)/2,Math.PI/2),id)
  }

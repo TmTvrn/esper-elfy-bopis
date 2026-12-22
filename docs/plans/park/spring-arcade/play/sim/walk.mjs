@@ -2,7 +2,7 @@
 import {RAMP,rampY,rampAngle} from './world.mjs'
 import {PLAYER} from '../../../../../../game/src/game/player-state.js'
 export const BODY=.25, CART=.32, REACH=.82
-export const SPEED={walk:PLAYER.walkSpeed,run:PLAYER.runSpeed*.82,slow:PLAYER.precisionSpeed,cart:.86}
+export const SPEED={walk:PLAYER.walkSpeed,run:PLAYER.runSpeed*.82,slow:PLAYER.precisionSpeed,cart:.86,glide:1.35}
 const ACCEL=16
 export const dir=yaw=>[Math.sin(yaw),Math.cos(yaw)]
 export const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a))
@@ -11,7 +11,9 @@ export const cartAt=me=>{const [x,z]=dir(me.yaw+(me.swing||0));return {x:me.x+x*
 
 export function walk(world,me,input,dt,pushing){
  const g=world.grids[me.l],[sx,sz]=dir(me.yaw),n=Math.max(1,Math.hypot(input.x||0,input.z||0))
- const top=(input.slow?SPEED.slow:input.run?SPEED.run:SPEED.walk)*(pushing?SPEED.cart:1)
+ // Hold the run on a straight and the cart starts to roll: one foot on the bar, quicker than on foot.
+ const roll=pushing&&input.run&&!input.slow&&(input.z||0)>.9&&!me.swing;me.glide=Math.max(0,Math.min(1,(me.glide||0)+(roll?dt/1.1:-dt*4)))
+ const top=(input.slow?SPEED.slow:input.run?SPEED.run:SPEED.walk)*(pushing?SPEED.cart+(SPEED.glide-SPEED.cart)*me.glide:1)
  const f=(input.z||0)/n*top,r=(input.x||0)/n*top,k=1-Math.exp(-ACCEL*dt)
  me.vx+=(sx*f+sz*r-me.vx)*k;me.vz+=(sz*f-sx*r-me.vz)*k
  if(!f&&!r&&Math.hypot(me.vx,me.vz)<.02)me.vx=me.vz=0

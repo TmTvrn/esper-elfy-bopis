@@ -1,7 +1,8 @@
 // Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by
 // the freight lift, and the big wheel at the back of Cycles.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero,lining} from './land-loop.mjs'
+import {lining} from './land-loop.mjs'
+import {hero} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {strata} from './north-canyon.mjs'
 import {every} from './clock.mjs'
@@ -10,7 +11,7 @@ const TE='#1a9196',TE1='#0d5257',GO='#f0b02e',GO2='#94642a',WARM='#ffe39a',CREAM
 const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 // A race wheel seen from the front: fat tyre, bright rim, spokes that sweep.
 function wheel(b,x,y,z,r,c,turn=0){
- b.ring(r,r*.24,x,y,z,{c:['#221c36','#4a3f66'],n:18,m:6});for(let i=0;i<14;i++){const t=i*tau/14;b.box(r*.16,r*.2,r*.5,x+r*1.2*cos(t),y+r*1.2*sin(t),z,{c:'#3a3052',rz:t})}
+ b.ring(r,r*.24,x,y,z,{c:['#221c36','#4a3f66'],n:18,m:6});for(let i=0;i<10;i++){const t=i*tau/10;b.box(r*.16,r*.26,r*.5,x+r*1.2*cos(t),y+r*1.2*sin(t),z,{c:'#3a3052',rz:t})}
  b.ring(r*.76,r*.07,x,y,z-r*.12,{c:[mix(c,'#1a1230',.3),c],n:18,m:5});for(let i=0;i<5;i++){const t=turn+i*tau/5;b.bar([[x+r*.12*cos(t),y+r*.12*sin(t),z-r*.18],[x+r*.45*cos(t+.35),y+r*.45*sin(t+.35),z-r*.2],[x+r*.74*cos(t+.2),y+r*.74*sin(t+.2),z-r*.12]],r*.07,{c:[mix(c,'#1a1230',.2),mix(c,'#ffffff',.2)],n:5})}
  b.cyl(r*.2,r*.3,x,y,z-r*.12,{c:[GO2,GO],n:10,rx:PI/2});b.slab(star(r*.13),.03,x,y,z-r*.3,{c:WARM,glow:true})
 }
@@ -21,7 +22,7 @@ function bench(b){
   strata(b,{u0:75.3,u1:86.2,y0:0,y1:5.3,depth:.5,seed:12,rough:.34,step:1.05,thin:.7,edge:.35})
   // the track: up the ledge, once round, and off the end past the flag
   const loop=(o)=>{const P=[[75.9,1.0],[76.6,1.15],[77.5,2.0]];for(let i=0;i<=12;i++){const t=-PI*.62+i*tau/12;P.push([78.9+(1.12+o)*cos(t)+i*.075,3.5+(1.12+o)*sin(t)])}P.push([81.2,2.75],[82.3,3.05],[83.4,3.9],[84.3,4.15],[85.4,3.6]);return P}
-  b.bar(loop(0).map(([u,y],i)=>[u,y,-.62-.012*i]),.1,{c:[OR2,OR],n:7,seg:64});b.bar(loop(.17).map(([u,y],i)=>[u,y+(i<3||i>15?.16:0),-.66-.012*i]),.035,{c:CREAM,n:5,seg:64})
+  b.bar(loop(0).map(([u,y],i)=>[u,y,-.62-.012*i]),.1,{c:[OR2,OR],n:6,seg:34});b.bar(loop(.17).map(([u,y],i)=>[u,y+(i<3||i>15?.16:0),-.66-.012*i]),.035,{c:CREAM,n:4,seg:34})
   for(const [u,y] of [[76.6,1.15],[77.5,2],[81.2,2.75],[82.3,3.05],[83.4,3.9],[85.2,3.65]]){b.bar([[u,y-.05,-.6],[u-.12,y-.5,-.36]],.045,{c:[TE1,TE],n:5});b.bar([[u,y-.05,-.6],[u+.14,y-.42,-.36]],.045,{c:[TE1,TE],n:5})}
   // a small crawler at the top of the loop's way out, all four wheels off the ground
   b.at(84.25,4.55,-.78,0,()=>{b.chamfer(.7,.2,.3,0,.1,0,{c:['#7a2468',PINK],r:.05,rz:.12});b.chamfer(.34,.2,.26,-.04,.29,0,{c:['#0d5257','#8effe6'],r:.05,rz:.12});for(const s of [-1,1])for(const q of [-1,1]){b.cyl(.17,.12,s*.32,-.02+s*.04,q*.17,{c:'#2a2440',n:9,rx:PI/2});b.cyl(.08,.14,s*.32,-.02+s*.04,q*.17,{c:GO,n:7,rx:PI/2})}})
@@ -70,9 +71,11 @@ function lightbox(b,w,h,k){
 }
 function passage(b){
  const boards=(x0,x1,z)=>{for(let i=0,n=Math.round((x1-x0)/.42);i<n;i++)b.box(.4,1.05,.06,x0+(i+.5)*(x1-x0)/n,.62,z,{c:i%2?['#5a2430','#a04a34']:['#64283a','#b8583a'],bevel:.015});b.box(x1-x0,.09,.12,(x0+x1)/2,1.19,z-.02,{c:[TE1,TE]});b.box(x1-x0,.14,.1,(x0+x1)/2,.14,z-.02,{c:TE1})}
- boards(5,15,86.16);b.at(4.95,0,0,PI/2,()=>boards(81.35,86.1,-.02));
- b.at(6.5,2.6,86.12,0,()=>lightbox(b,1.4,2,0));b.at(10.4,2.6,86.12,0,()=>lightbox(b,1.4,2,1));b.at(4.96,2.6,83.7,PI/2,()=>lightbox(b,1.5,2,2))
- for(const x of [8.4,12.6])lantern(b,x,2.75,85.8);for(const z of [82,85.4])b.at(5.0,0,z,PI/2,()=>lantern(b,0,2.75,-.34))
+ boards(5,15,86.16);b.at(4.95,0,0,PI/2,()=>{boards(81.35,84.12,-.02)});
+ b.at(6.5,2.6,86.12,0,()=>lightbox(b,1.4,2,0));b.at(10.4,2.6,86.12,0,()=>lightbox(b,1.4,2,1));b.at(13.85,2.6,86.12,0,()=>lightbox(b,1.4,2,2));b.at(11.95,2.55,86.12,0,()=>lightbox(b,.8,1.3,0));
+ for(const [x0,x1] of [[5.3,14.9]]){b.box(x1-x0,.07,.07,(x0+x1)/2,4.02,86.1,{c:[GO2,GO]});b.box(x1-x0,.07,.07,(x0+x1)/2,4.62,86.1,{c:[GO2,GO]});for(let i=0,n=16;i<n;i++)b.slab(star(i%2?.13:.2),.04,x0+(i+.5)*(x1-x0)/n,4.32,86.08,{c:i%2?TE:CREAM})}
+b.at(4.96,2.6,83.1,PI/2,()=>lightbox(b,1.5,2,2))
+ for(const x of [8.4,12.6])lantern(b,x,2.75,85.8);for(const z of [82])b.at(5.0,0,z,PI/2,()=>lantern(b,0,2.75,-.34))
 }
 // ---------- Cycles, north wall: half a giant wheel rolling along a kerb ----------
 function bigwheel(b){

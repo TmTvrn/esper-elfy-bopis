@@ -174,6 +174,7 @@ export function mountain(){
  const cells=xs.slice(1).map((_,i)=>zs.slice(1).map((_,j)=>{
    const x=(xs[i]+xs[i+1])/2,z=(zs[j]+zs[j+1])/2,B=base(x,z)
    if(z<-2.6&&x>=-58&&x<=40.3&&!(Math.abs(x)<8.6&&z>-5))return null
+   if(ctx.P.streets&&z<0&&Math.abs(x)<12.6)return null        // nothing hangs in front of the big sign and its wheel
    const q=[V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]]
    const top=q.map(p=>{
      let h=p.rock

@@ -1566,13 +1566,13 @@ function dug(e){
  if(!ctx.P.streets)sign('1 · Stage by temperature',-56.2,3.3,12.6,4.2,.5,K.ink2,-Math.PI/2,K.cream)
  // Team base: briefing board, desk run, radio charging rack, exception shelves (substitutions, cancellations, returns).
  box(-61.5,.45,23.6,5.4,.9,.95,K.frostD);box(-61.5,.93,23.6,5.5,.07,1.0,K.steel)
- for(let i=0;i<3;i++){box(-63.2+i*1.7,1.3,23.8,.7,.45,.05,'#d6efff',0,0,0,true);box(-63.2+i*1.7,1.05,23.7,.8,.04,.4,K.ink)}
+ if(!ctx.P.streets)for(let i=0;i<3;i++){box(-63.2+i*1.7,1.3,23.8,.7,.45,.05,'#d6efff',0,0,0,true);box(-63.2+i*1.7,1.05,23.7,.8,.04,.4,K.ink)}
  box(-61.4,3.0,25.5,6.2,1.2,.1,K.ink2);sign('Team base',-61.4,3.25,25.43,5.0,.8,K.frostD,Math.PI,K.cream)
  for(let i=0;i<10;i++){box(-64.3+i*.36,1.9,25.48,.22,.5,.08,K.steelD);put('seed',-64.3+i*.36,2.12,25.42,.04,.04,.03,i%4?K.green:K.amber,0,0,0,true)}
  sign('Radio charge',-62.6,2.45,25.4,1.6,.3,K.ink,Math.PI,K.green)
  slab([-58.6,22.8,7.2,2.6],I1,'#58406e')
  for(let i=0;i<4;i++)for(let j=0;j<2;j++){box(-58+i*1.7,.35+j*.6,25.3,1.5,.5,.5,[K.coral,K.teal,K.amber,K.sky][(i+j)%4]);box(-58+i*1.7,.35+j*.6,25.04,.5,.14,.02,K.cream)}
- sign('Subs · cancels · returns',-56.6,2.4,25.45,3.6,.4,K.coral,Math.PI,K.ink)
+ if(!ctx.P.streets)sign('Subs · cancels · returns',-56.6,2.4,25.45,3.6,.4,K.coral,Math.PI,K.ink)
  // Handoff gate to the yard: a lit arch, numbered, with floor hazard edges. Orders leave here and the cart returns under the canopy.
  for(const z of [9.7,13.8]){box(-65.1,1.8,z,.3,3.6,.3,K.tealD);slab([-65.4,z-.4,.8,.8],I3,K.amber)}
  box(-65.1,3.6,11.75,.4,.36,4.4,K.tealD);box(-65.0,3.38,11.75,.16,.06,4.1,K.cream,0,0,0,true)

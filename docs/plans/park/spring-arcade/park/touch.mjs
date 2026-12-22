@@ -11,6 +11,7 @@
 //   study.touch.act()      do what the prompt offers; true if something answered
 //   study.touch.seated     the seat, {x,y,z,turn} in scene coordinates and radians, or null
 // On a plain walk play/index.mjs reads it: the camera stays at x,y,z and the walker's mouse still turns the head.
+import {LANDS} from './lands.mjs'
 import * as T from 'three'
 import {builder,solid,lit,glass} from './kit.mjs'
 import {FIGURES} from './figures.bin.mjs'
@@ -51,6 +52,8 @@ const FAMILIES=[
  [/^map_/,'map','Park map','Read the map'],
  [/^bell_/,'bell','Hand bell','Ring it'],
  [/^songstone/,'song','Singing stone','Set it ringing'],
+ [/^stamp_/,'stamp','Stamp post','Stamp your passport'],
+ [/^stamparm_/,'stamparm','',''], // silent: the moving half of a stamp post
  [/^(bench_|perch_|sofa|beanbag|picnic_)/,'seat','Bench','Sit'],
  [/^(scope|lookout|spyglass)/,'scope','Lookout scope','Hold to look'],
  [/^(vending|vend_|capsule|gacha)/,'capsule','Capsule machine','Get a capsule'],
@@ -154,6 +157,8 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
    })
    const all=[...seen.values()]
    for(const t of all){t.box=t.local.clone().applyMatrix4(t.matrix);t.mid=t.box.getCenter(new T.Vector3());t.pos=new T.Vector3().setFromMatrixPosition(t.matrix)}
+   const arms=all.filter(t=>t.kind==='stamparm')
+   for(const t of arms){t.silent=true;const post=all.find(q=>q.kind==='stamp'&&q.pos.distanceTo(t.pos)<.1);if(post)post.arm=t}
    const figs=all.filter(t=>t.kind==='fig')
    for(const t of figs){const s=figure(t.prop);t.slug=s;t.name=NAMES[s]||'Friend'}
    for(const t of all){
@@ -348,7 +353,16 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
        return (k,s)=>{const shake=Math.max(0,1-s/1.1);body.rotation.z=.035*sin(s*31)*shake;body.rotation.x=.02*sin(s*23)*shake
          const up=Math.min(ease((s-.6)/.4),ease((2.6-s)/.35));pal.visible=up>0;at(pal,0,soil-.13+up*.25,front);pal.rotation.y=.4*sin(s*4)}
      },true)},
-   fig(t){cue('tap_hop');card(t.name,LINES[t.slug]||'Hello!',4.5)
+   stamp(t){const land=t.prop.split('_')[1];cue('tap_thud');card(t.name,`Stamped: ${LANDS[land].name}.`,3.5)
+     globalThis.study?.passport?.add?.('stamp',land)
+     if(t.arm)run(t.arm,1.3,(stage,body)=>{
+       const rings=Array.from({length:2},()=>part('inkring',b=>b.ring(.09,.008,0,0,0,{c:'#b9a4ff',glow:true,rx:PI/2,m:3,n:20})));stage.add(...rings)
+       const hy=.91,hz=-.11 // the arm's hinge, in the thing's own space
+       return (k,s)=>{const a=.42*(s<.22?ease(s/.22):s<.4?1:1-ease((s-.4)/.35)+(s<1?.07*sin((s-.4)*22)*Math.max(0,1-s):0))
+         body.rotation.x=a;body.position.set(0,hy-(hy*Math.cos(a)-hz*sin(a)),hz-(hy*sin(a)+hz*Math.cos(a)))
+         rings.forEach((r,i)=>{const u=(s-.22-i*.14)/.7;r.visible=u>0&&u<1;at(r,0,.9+Math.max(0,u)*.05,.05);r.scale.setScalar(.6+Math.max(0,u)*1.9)})}
+     },true)},
+   fig(t){globalThis.study?.passport?.add?.('friend',t.slug);cue('tap_hop');card(t.name,LINES[t.slug]||'Hello!',4.5)
      run(t,1.1,(stage,body)=>{const high=Math.min(.16,(t.local.max.y-t.local.min.y)*.12)
        return k=>{const u=(k*2)%1;body.position.y=high*sin(u*PI)*(k<.5?1:.55);const sq=k<1&&(u<.12||u>.88)?.035:0;body.scale.set(1+sq*.5,1-sq,1+sq*.5)}},true)},
    label(t){cue('tap_paper');card(t.name,`${t.title}. ${t.words&&t.words!==t.name?t.words:'On show in the park.'}`,5)},
@@ -366,6 +380,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
      sat={was,turn,yaw,tilt,walker,from,off,seat:seat.clone()};say.hidden=true;prompt('Stand up')},
    capsule(t){
      const [name,model]=PRIZES[prize=(prize+7)%24];cue('tap_capsule');card(`You got: ${name}`,`Prize ${prize+1} of 24.`,5.5)
+     globalThis.study?.passport?.add?.('prize',prize+1)
      run(t,5,stage=>{
        const z=t.local.max.z,shell=(top,c)=>b=>{b.lathe(top?[[.09,0],[.08,.05],[.05,.078],[.001,.09]]:[[.001,-.09],[.05,-.078],[.08,-.05],[.09,0]],0,0,0,{c,n:10});b.ring(.09,.007,0,0,0,{c:P[7],rx:PI/2,m:3,n:10})}
        const ball=new T.Group(),lower=part('capsule_low',shell(false,P[6])),upper=part('capsule_top',shell(true,P[4])),inside=part('prize_'+name,model)

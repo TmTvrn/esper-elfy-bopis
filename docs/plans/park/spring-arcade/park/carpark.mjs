@@ -2,6 +2,7 @@
 // Lamps, shelters, cart returns and the signs' lettering are in plan_out.py.
 import * as T from 'three'
 import {ctx} from '../model.mjs'
+import {onWay} from './paths.mjs'
 import {define,place,mix,PI,sin,cos} from './kit.mjs'
 import {OUT} from './props-out.mjs'
 import {lawn} from './shore.mjs'
@@ -62,8 +63,9 @@ export function carpark(){
 
  // ---- kerbs and hedges behind the two rows, each row with its colour ----
  const row=(z,hz,c,east)=>{
-  for(let x=-57;x<east;x+=2.02){place('kerb','out',x,0,z,0,1);slab(x-.98,x+.98,z-.17,z+.17,.165,.19,c)}
-  for(let x=-56,i=0;x<east-1;x+=2.04,i++)if(i%5!==4)place('hedge','out',x,0,hz,0,1,i%2?'#ffffff':'#e8ffe8')
+  for(let x=-57;x<east;x+=2.02)if(!onWay(x,z,null,2.1)){place('kerb','out',x,0,z,0,1);slab(x-.98,x+.98,z-.17,z+.17,.165,.19,c)}
+  for(let x=-56,i=0;x<east-1;x+=2.04,i++)if(onWay(x,hz,null,2.1))continue
+  else if(i%5!==4)place('hedge','out',x,0,hz,0,1,i%2?'#ffffff':'#e8ffe8')
   else{place('shrub_a','out',x,0,hz,i,.8);place('tuft','out',x+.7,0,hz,i,1.5)}
  }
  row(-14.8,-14.15,LAGOON,-19.5);row(-35.2,-35.85,CORAL,-18)   // the north row stops short of the paved way in
@@ -102,6 +104,7 @@ export function carpark(){
  // ---- the verge south of the lot: the old planter line, in living greens ----
  for(let j=0;j<13;j++){
   const x=-27-j*2.5,z=-38.3-.51*cos(j*3),y=Math.max(0,lawn(x,z))
+  if(onWay(x,z,null,2.7))continue
   place(['shrub_b','shrub_a','shrub_a'][j%3],'out',x,y-.05,z,j*2.1,1.05+h(j)*.35)
   for(let k=0;k<3;k++)place('tuft','out',x+cos(k*2.1+j)*1.05,y,z+sin(k*2.1+j)*.75,j+k,1.3+h(j,k)*.5)
   for(const k of [0,1]){const px=x+(k?.45:-.35),pz=z+(k?-.2:.35),top=y+1.05+h(j,k+5)*.4;beam([px,y,pz],[px,top,pz],.025,OUT.moss);put('stone',px,top+.06,pz,.1,.15,.1,'#ff8f6e',0,0,0,true)}
@@ -110,7 +113,7 @@ export function carpark(){
  for(const [x,z,s,n] of [[-61.5,-39.2,.8,'otree_c'],[-68.5,-39.6,.7,'otree_e']])place(n,'out',x,Math.max(0,lawn(x,z))-.05,z,x,s)
 
  // ---- the road west: kerbs both sides, and trees behind them ----
- for(const z of [-29.15,-20.85])for(let x=-149;x<-61;x+=2.02)place('kerb','out',x,0,z,0,1)
+ for(const z of [-29.15,-20.85])for(let x=-149;x<-61;x+=2.02)box(x,.09,z,1.96,.18,.32,'#a89ac0')   // plain stones: the road is seen in passing
  for(let x=-146,i=0;x<-64;x+=9,i++)for(const [z,d] of [[-31.6,0],[-18.2,4.5]]){const px=x+d,y=Math.max(0,lawn(px,z))
   place(i%2?'otree_e':'otree_c','out',px,y-.05,z,i*1.7+d,.55+h(px,z)*.25);place('tuft','out',px+.9,y,z+.5,i,1.6)}
 }

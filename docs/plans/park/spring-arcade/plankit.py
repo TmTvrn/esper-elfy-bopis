@@ -8,7 +8,7 @@ ITEMS0=len(solids)
 MOVES={};CLUSTERS=[]
 for i,q in enumerate(solids):q['i']=i          # place in authored.json, so a retired piece is not drawn
 retired=[]
-lands=[];borders=[];routes=[];streams=[];medals=[];walls=[];cores=[];gates=[];edges=[];rails=[];props=[];signs=[];groups=[];crowds=[];walks=[];icons=[];jobs=[];skylights=[[26,37,7,10]]
+lands=[];borders=[];routes=[];streams=[];medals=[];courts=[];walls=[];cores=[];gates=[];edges=[];rails=[];props=[];signs=[];groups=[];crowds=[];walks=[];icons=[];jobs=[];skylights=[[26,37,7,10]]
 parts=[]          # doors, hatch rooms and machines a seat draws itself: dict(kind,level,x,z,ang,...), read by its land file
 SOUTH,EAST,NORTH,WEST=0,pi/2,pi,-pi/2
 
@@ -81,7 +81,7 @@ def shift(l,k,tag,to):
 def back(k):
     """The solid end return each room carries on its back wall, wherever that wall now faces."""
     R=ROOMS0.get(k) or rooms[k];x,z,w,d=R['b'];m=MOVES.get(k)
-    b=[x,z+d-.18,w*.45,.16]
+    b=[x,z+d-.18,w*(.37 if k=='WC1' else .45),.16]
     return carried(b,R['b'],m[1:]) if m else b
 
 # ---- shapes -----------------------------------------------------------------------------------------------------------
@@ -107,7 +107,7 @@ def ring_of(line):return [[round(x,3),round(z,3)] for x,z in list(line.coords)[:
 SIZE=dict(songstone=(.54,.54),bin=(1.55,.66),bin1=(.62,.62),bench=(2.1,.72),perch=(.62,.62),lamp=(.5,.5),planter=(1.7,.75),tree=(1.5,1.5),stall=(2.9,1.6),
     water=(1.1,.55),wash=(1.5,.6),tray=(1.6,.7),clock=(.6,.6),map=(1.7,.35),post=(.5,.5),safety=(.9,.35),aed=(.5,.3),cartbay=(2.4,1.8),bell=(.5,.5),switch=(.6,.3),
     pendant=None,basket=None,sconce=None,arm=None,rail=(2,.12),railpost=(.12,.12),queue=(1.5,.35),
-    plinth=(1,1),case=(1.1,.8),dome=(.65,.65),podium=(2.4,2.4))
+    plinth=(1,1),case=(1.1,.8),dome=(.65,.65),podium=(2.4,2.4),stamp=(.55,.5),seedling=(.55,.55))
 def put(kind,land,level,x,z,ang=0,y=0,s=1,wall=False):
     """One kit part. Anything that stands on the floor is checked against routes, doors and its neighbours in verify.py."""
     props.append([f'{kind}_{land}' if land else kind,level,round(x,3),round(z,3),round(ang,4),y,s])
@@ -166,7 +166,7 @@ def write(streets=True):
         terrain=terrain,boh=BOH,zones=ZONES,site=train.SITE|{'Shelf':shelf},stops=train.STOPS,platforms=train.PLATFORMS,
         stalls=train.STALLS,track=[[round(v,4) for v in p] for p in train.TRACK],moves=CLUSTERS+moves,retired=retired)
     if streets:
-        D.update(streets=True,lands=lands,borders=borders,routes=routes,streams=streams,medals=medals,walls=walls,cores=cores,gates=gates,
+        D.update(streets=True,lands=lands,borders=borders,routes=routes,streams=streams,medals=medals,courts=courts,walls=walls,cores=cores,gates=gates,
             edges=edges,rails=rails,props=props,signs=signs,groups=groups,crowds=crowds,walks=walks,icons=icons,jobs=jobs,skylights=skylights,wells=wells)
     D['parts']=parts
     (HERE/'layout.json').write_text(json.dumps(D,separators=(',',':'))+'\n')

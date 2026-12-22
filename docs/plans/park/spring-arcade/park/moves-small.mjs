@@ -7,10 +7,11 @@ import {blades} from './hub.mjs'
 import {hung} from './signage.mjs'
 
 const CELL=.8
-const key=(x,y,z)=>Math.floor(x/CELL)+','+Math.floor(y/CELL)+','+Math.floor(z/CELL)
+const cell=(i,j,k)=>(i+2048)*16777216+(j+2048)*4096+k+2048   // one number a cell: a string for every corner is slow
+const key=(x,y,z)=>cell(Math.floor(x/CELL),Math.floor(y/CELL),Math.floor(z/CELL))
 const spread=(map,item,min,max)=>{
  for(let x=Math.floor(min[0]/CELL);x<=Math.floor(max[0]/CELL);x++)for(let y=Math.floor(min[1]/CELL);y<=Math.floor(max[1]/CELL);y++)
-   for(let z=Math.floor(min[2]/CELL);z<=Math.floor(max[2]/CELL);z++){const k=x+','+y+','+z;(map.get(k)||map.set(k,[]).get(k)).push(item)}
+   for(let z=Math.floor(min[2]/CELL);z<=Math.floor(max[2]/CELL);z++){const k=cell(x,y,z);(map.get(k)||map.set(k,[]).get(k)).push(item)}
 }
 function swaying(material){
  const m=material.clone(),own=material.onBeforeCompile

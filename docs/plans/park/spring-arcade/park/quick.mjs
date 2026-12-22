@@ -15,7 +15,7 @@ let W=256,H=144                    // the depth picture
 const CELL=6,TALL=3                // metres: things are grouped by where they stand
 const OCCLUDER=.3                  // square metres: smaller faces hide too little to be worth painting
 let BUDGET=4500,SMALLEST=24        // most faces painted in one frame; smallest worth painting, in texels twice over
-const HIDE=1.5,SHOW=1.9            // pixels across on a 720-line screen, with a margin so nothing flickers
+let HIDE=1.5,SHOW=1.9              // pixels across on a 720-line screen, with a margin so nothing flickers
 const GLINT=.6                     // the same for lamps and other unlit colour, which read further off
 
 const BIG=3000,SMALL=4000          // triangles: cut meshes above the first into pieces, join those below the second
@@ -112,8 +112,8 @@ const ordinary=m=>m.onBeforeCompile===hook||m.customProgramCacheKey()==='park '
 const solid=m=>!m.transparent&&!m.alphaTest&&!m.alphaMap&&!m.alphaHash&&m.opacity===1&&m.depthWrite&&m.depthTest&&m.colorWrite&&ordinary(m)&&!m.isShaderMaterial&&!m.wireframe&&!m.displacementMap&&!m.clippingPlanes
 
 // A drawn-at-will index over a list of pieces: only the pieces asked for are copied in, and only when the list changes.
-function picker(geometry,indices){
- const index=new T.BufferAttribute(new Uint32Array(indices.length),1).setUsage(T.DynamicDrawUsage)
+function picker(geometry,count,copy){
+ const index=new T.BufferAttribute(new Uint32Array(count),1).setUsage(T.DynamicDrawUsage)
  geometry.setIndex(index)
  let last=''
  return list=>{
@@ -121,33 +121,45 @@ function picker(geometry,indices){
    if(key===last)return
    last=key
    let n=0
-   for(const p of list){index.array.set(indices.subarray(p.start,p.start+p.n),n);n+=p.n}
+   for(const p of list){copy(index.array,n,p);n+=p.n}
    index.clearUpdateRanges();index.addUpdateRange(0,n);index.needsUpdate=true
    geometry.setDrawRange(0,n)
  }
 }
-const corners=g=>g.index?g.index.array:Uint32Array.from({length:g.attributes.position.count},(_,i)=>i)
+const corners=g=>{if(g.index)return g.index.array;const n=g.attributes.position.count,out=new Uint32Array(n);for(let i=0;i<n;i++)out[i]=i;return out}
 // cut one large mesh into pieces that stand together
 function pieces(o,pad){
- const g=o.geometry,pos=g.attributes.position,ix=corners(g),bins=new Map(),v=new T.Vector3(),mid=new T.Vector3()
+ const g=o.geometry,pos=g.attributes.position,ix=corners(g),bins=new Map(),v=new T.Vector3()
+ // every corner in world space, once
+ const at=new Float64Array(3*pos.count)
+ for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld);at[3*i]=v.x;at[3*i+1]=v.y;at[3*i+2]=v.z}
  for(let t=0;t<ix.length;t+=3){
-   mid.set(0,0,0);for(let k=0;k<3;k++)mid.add(v.fromBufferAttribute(pos,ix[t+k]))
-   mid.divideScalar(3).applyMatrix4(o.matrixWorld)
-   const key=Math.floor(mid.x/8)+','+Math.floor(mid.y/4)+','+Math.floor(mid.z/8)
-   let b=bins.get(key);if(!b)bins.set(key,b=[]);b.push(t)
+   const a=3*ix[t],b=3*ix[t+1],c=3*ix[t+2]
+   const key=(Math.floor((at[a]+at[b]+at[c])/24)+512)*1048576+(Math.floor((at[a+1]+at[b+1]+at[c+1])/12)+512)*1024+Math.floor((at[a+2]+at[b+2]+at[c+2])/24)+512
+   let bin=bins.get(key);if(!bin)bins.set(key,bin=[]);bin.push(t)
  }
  if(bins.size<2)return null
- const order=new Uint32Array(ix.length),list=[];let n=0
+// only which triangle comes where is kept: the corners stay in the mesh's own index
+ const order=new Uint32Array(ix.length/3),list=[];let n=0,first=0
  for(const ts of bins.values()){
-   const start=n,box=new T.Box3()
-   for(const t of ts)for(let k=0;k<3;k++){order[n++]=ix[t+k];box.expandByPoint(v.fromBufferAttribute(pos,ix[t+k]).applyMatrix4(o.matrixWorld))}
-   box.expandByScalar(pad+.002)
-   list.push({id:list.length,start,n:n-start,box:[box.min.x,box.min.y,box.min.z,box.max.x,box.max.y,box.max.z]})
+   const start=first
+   let x0=1e9,y0=1e9,z0=1e9,x1=-1e9,y1=-1e9,z1=-1e9
+   for(const t of ts){
+     order[first++]=t/3
+     for(let k=0;k<3;k++){
+       const i=ix[t+k],x=at[3*i],y=at[3*i+1],z=at[3*i+2]
+       if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z
+     }
+   }
+   const e=pad+.002
+   list.push({id:list.length,start,n:3*(first-start),box:[x0-e,y0-e,z0-e,x1+e,y1+e,z1+e]})
  }
  const part=new T.BufferGeometry()
  for(const [name,a] of Object.entries(g.attributes))part.setAttribute(name,a)
  g.computeBoundingSphere();part.boundingBox=g.boundingBox;part.boundingSphere=g.boundingSphere
- return {list,geometry:part,pick:picker(part,order),own:g}
+ const own=g.index?.array
+ const copy=(out,n,p)=>{for(let j=p.start,end=p.start+p.n/3;j<end;j++){const t=3*order[j];if(own){out[n++]=own[t];out[n++]=own[t+1];out[n++]=own[t+2]}else{out[n++]=t;out[n++]=t+1;out[n++]=t+2}}}
+ return {list,geometry:part,pick:picker(part,ix.length,copy),own:g}
 }
 // what two materials must share to be drawn together, colour aside
 const SKIP=new Set(['uuid','id','name','version','userData','_listeners','color'])
@@ -208,7 +220,7 @@ function join(members){
  const mesh=new T.Mesh(geometry,material)
  mesh.name='joined';mesh.frustumCulled=false;mesh.matrixAutoUpdate=false
  mesh.renderOrder=first.renderOrder;mesh.layers.mask=first.layers.mask;mesh.receiveShadow=first.receiveShadow;mesh.raycast=()=>{}
- return {list,mesh,pick:picker(geometry,order)}
+ return {list,mesh,pick:picker(geometry,order.length,(out,n,p)=>out.set(order.subarray(p.start,p.start+p.n),n))}
 }
 
 const versions=g=>(g.index?.version||0)*65536+g.attributes.position.version
@@ -231,7 +243,70 @@ function pool(recs){
  return {recs,mesh,plain:first.geometry,sign:''}
 }
 
-function build(scene,moving){
+// The ground floor as a plan: which quarter-metre squares are solid from above. What lies under the floor can only be
+// seen where the sight line crosses ground level through an open square (a stair, a hatch, glass, or out of doors), so
+// this holds at any angle, where the depth picture loses a floor seen nearly edge-on.
+const STEP=.25
+function ground(scene){
+ const tris=[],a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3()
+ let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9
+ scene.traverse(o=>{
+   const g=o.geometry,m=o.material
+   if(!o.isMesh||!still(o)||o.userData.slab||o.userData.moving||Array.isArray(m)||m.transparent||m.alphaTest||m.alphaMap||m.isShaderMaterial||!m.depthWrite)return
+   if(!g.boundingBox)g.computeBoundingBox()
+   if(!o.isInstancedMesh){BOX.copy(g.boundingBox).applyMatrix4(o.matrixWorld);if(BOX.min.y>.3||BOX.max.y<-.3)return}
+   const pos=g.attributes.position,ix=g.index,n=(ix?ix.count:pos.count)/3,copies=o.isInstancedMesh?o.count:1
+   for(let i=0;i<copies;i++){
+     if(o.isInstancedMesh){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld);const y=M.elements[13],r=M.getMaxScaleOnAxis()*2;if(y-r>.3||y+r<-.3)continue}else M.copy(o.matrixWorld)
+     for(let t=0;t<n;t++){
+       a.fromBufferAttribute(pos,ix?ix.getX(3*t):3*t).applyMatrix4(M)
+       if(a.y<-.25||a.y>.25)continue
+       b.fromBufferAttribute(pos,ix?ix.getX(3*t+1):3*t+1).applyMatrix4(M);c.fromBufferAttribute(pos,ix?ix.getX(3*t+2):3*t+2).applyMatrix4(M)
+       if(b.y<-.25||b.y>.25||c.y<-.25||c.y>.25)continue
+       const up=(b.z-a.z)*(c.x-a.x)-(b.x-a.x)*(c.z-a.z)
+       if(Math.abs(up)<STEP*STEP)continue
+       // counter-clockwise from above, unless both sides are drawn
+       const flip=o.matrixWorld.determinant()<0
+       if(m.side!==T.DoubleSide&&((M.determinant()<0)!==flip?-up:up)*(m.side===T.BackSide?-1:1)<0)continue
+       tris.push(a.x,a.z,b.x,b.z,c.x,c.z)
+       x0=Math.min(x0,a.x,b.x,c.x);x1=Math.max(x1,a.x,b.x,c.x);z0=Math.min(z0,a.z,b.z,c.z);z1=Math.max(z1,a.z,b.z,c.z)
+     }
+   }
+ })
+ if(!tris.length)return null
+ const w=Math.ceil((x1-x0)/STEP)+1,h=Math.ceil((z1-z0)/STEP)+1,full=new Uint8Array(w*h)
+ for(let k=0;k<tris.length;k+=6){
+   const ax=(tris[k]-x0)/STEP,ay=(tris[k+1]-z0)/STEP,bx=(tris[k+2]-x0)/STEP,by=(tris[k+3]-z0)/STEP,cx=(tris[k+4]-x0)/STEP,cy=(tris[k+5]-z0)/STEP
+   const s=Math.sign((bx-ax)*(cy-ay)-(by-ay)*(cx-ax))
+   for(let y=Math.max(0,Math.floor(Math.min(ay,by,cy)));y<Math.min(h,Math.ceil(Math.max(ay,by,cy)));y++)
+     for(let x=Math.max(0,Math.floor(Math.min(ax,bx,cx)));x<Math.min(w,Math.ceil(Math.max(ax,bx,cx)));x++){
+       const u=x+.5,v=y+.5
+       if(s*((bx-ax)*(v-ay)-(by-ay)*(u-ax))>=-1e-6&&s*((cx-bx)*(v-by)-(cy-by)*(u-bx))>=-1e-6&&s*((ax-cx)*(v-cy)-(ay-cy)*(u-cx))>=-1e-6)full[y*w+x]=1
+     }
+ }
+ // open squares, summed, so any rectangle can be asked about at once; a solid square next to an open one counts as open
+ const open=new Int32Array((w+1)*(h+1))
+ for(let y=0;y<h;y++)for(let x=0,row=0;x<w;x++){
+   const solid=x&&y&&x<w-1&&y<h-1&&full[y*w+x]&&full[y*w+x-1]&&full[y*w+x+1]&&full[y*w+x-w]&&full[y*w+x+w]
+   row+=solid?0:1
+   open[(y+1)*(w+1)+x+1]=open[y*(w+1)+x+1]+row
+ }
+ // is everything inside this box, seen from the eye, behind solid floor?
+ return (eye,x0b,y0b,z0b,x1b,y1b,z1b)=>{
+   if(y1b>-.05||eye.y<.3)return false
+   let ax=1e9,az=1e9,bx=-1e9,bz=-1e9
+   for(const y of [y0b,y1b]){const t=eye.y/(eye.y-y)
+     const p=eye.x+(x0b-eye.x)*t,q=eye.x+(x1b-eye.x)*t,r=eye.z+(z0b-eye.z)*t,v=eye.z+(z1b-eye.z)*t
+     if(p<ax)ax=p;if(q>bx)bx=q;if(r<az)az=r;if(v>bz)bz=v}
+   const i=Math.floor((ax-x0)/STEP),j=Math.floor((az-z0)/STEP),I=Math.floor((bx-x0)/STEP)+1,J=Math.floor((bz-z0)/STEP)+1
+   if(i<0||j<0||I>w||J>h)return false
+   return open[J*(w+1)+I]-open[j*(w+1)+I]-open[J*(w+1)+i]+open[j*(w+1)+i]===0
+ }
+}
+
+function build(scene,moving,split){
+ let since=performance.now()
+ const lap=k=>{const v=performance.now();split[k]=Math.round(v-since);since=v}
  const recs=[],cells=new Map(),big=[],alike=new Map(),kin=new Map(),walls=new Map(),va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3()
  const cellOf=(x,y,z)=>Math.floor(x/CELL)+','+Math.floor(y/TALL)+','+Math.floor(z/CELL)
  const grow=(box,x0,y0,z0,x1,y1,z1)=>{if(x0<box[0])box[0]=x0;if(y0<box[1])box[1]=y0;if(z0<box[2])box[2]=z0;if(x1>box[3])box[3]=x1;if(y1>box[4])box[4]=y1;if(z1>box[5])box[5]=z1}
@@ -277,8 +352,7 @@ function build(scene,moving){
      let side=m.side===T.DoubleSide?0:m.side===T.FrontSide?1:-1
      if(mirrored)side=-side
      for(let f=0;f<faces.length;f+=3){
-       const a=new T.Vector3().fromBufferAttribute(pos,faces[f]).applyMatrix4(M),b=new T.Vector3().fromBufferAttribute(pos,faces[f+1]).applyMatrix4(M),c=new T.Vector3().fromBufferAttribute(pos,faces[f+2]).applyMatrix4(M)
-       face(o,a,b,c,side)
+       face(o,va.fromBufferAttribute(pos,faces[f]).applyMatrix4(M),vb.fromBufferAttribute(pos,faces[f+1]).applyMatrix4(M),vc.fromBufferAttribute(pos,faces[f+2]).applyMatrix4(M),side)
      }
    }
  }
@@ -333,6 +407,7 @@ function build(scene,moving){
    }
  }
  walk(scene)
+ lap('walk')
  const occluders=[]
  for(const mine of walls.values())for(const w of mine.values()){w.v=new Float32Array(w.v);occluders.push(w)}
  const blocks=new Map()
@@ -342,8 +417,12 @@ function build(scene,moving){
    b.cells.push(c);grow(b.box,...c.box)
  }
  const joins=[...alike.values()].filter(l=>l.length>1).map(join)
+ lap('join')
  const pools=[...kin.values()].filter(l=>l.length>1).map(pool)
- return {recs,blocks:[...blocks.values()],big,occluders,joins,pools}
+ lap('pool')
+ const under=ground(scene)??(()=>false)
+ lap('ground')
+ return {recs,blocks:[...blocks.values()],big,occluders,joins,pools,under}
 }
 
 // ---------------------------------------------------------------- per frame
@@ -447,6 +526,8 @@ export function quick(scene,view={}){
    const unit=rec.glint?GLINT/HIDE:1
    const nx=Math.max(b[0]-eye.x,0,eye.x-b[3]),ny=Math.max(b[1]-eye.y,0,eye.y-b[4]),nz=Math.max(b[2]-eye.z,0,eye.z-b[5]),dn2=nx*nx+ny*ny+nz*nz,lim=HIDE*unit
    if(4*p.r*p.r*focal*focal<lim*lim*dn2)return
+   const sunk=b[4]>-.05&&b[1]<-.05   // straddles the floor: ask copy by copy
+   if(index.under(eye,b[0],b[1],b[2],b[3],b[4],b[5]))return
    // a handful of light copies costs less to draw than to test again
    if((!rec.inst||p.ids.length*rec.tris>600)&&behind(b))return
    const at=rec.at,test=part&&p.ids.length>1
@@ -457,6 +538,7 @@ export function quick(scene,view={}){
        for(let q=0;q<24;q+=4)if(planes[q]*x+planes[q+1]*y+planes[q+2]*z+planes[q+3]+Math.abs(planes[q])*u+Math.abs(planes[q+1])*v+Math.abs(planes[q+2])*w<0){out=true;break}
        if(out)continue
      }
+     if((sunk||test)&&index.under(eye,x-u,y-v,z-w,x+u,y+v,z+w)){rec.on[i]=0;continue}
      const r2=u*u+v*v+w*w,dx=x-eye.x,dy=y-eye.y,dz=z-eye.z,d2=dx*dx+dy*dy+dz*dz,px=(rec.on[i]?HIDE:SHOW)*unit
      if(4*r2*focal*focal<px*px*d2){rec.on[i]=0;continue}
      rec.on[i]=1;rec.mark[i]=stamp
@@ -534,7 +616,7 @@ export function quick(scene,view={}){
        if(rec.mark[0]!==stamp){o.visible=false;hidden.push(o)}
        else if(rec.cut&&o.geometry===rec.cut.own){
          chosen.length=0
-         for(const p of rec.cut.list)if(!outside(p.box)&&!behind(p.box))chosen.push(p)
+         for(const p of rec.cut.list)if(!outside(p.box)&&!index.under(eye,...p.box)&&!behind(p.box))chosen.push(p)
          if(!chosen.length){o.visible=false;hidden.push(o)}
          else if(chosen.length<rec.cut.list.length){rec.cut.pick(chosen);o.geometry=rec.cut.geometry;reshaped.push(rec)}
        }
@@ -596,14 +678,16 @@ export function quick(scene,view={}){
  }
  function prepare(){
    const t=performance.now()
-   index=build(scene,movers(scene,{cam:view.cam,deck:'0',night:false,cut:false}))
+   const moved=movers(scene,{cam:view.cam,deck:'0',night:false,cut:false})
+   stats.split={movers:Math.round(performance.now()-t)}
+   index=build(scene,moved,stats.split)
    // the groups that views switch on and off
    const switches=new Set();for(const r of index.recs)for(let o=r.o.parent;o&&o!==scene;o=o.parent)switches.add(o)
    index.switches=[...switches];last.fill(0)
    stats.build=performance.now()-t
    const bytes=g=>Object.values(g.attributes).reduce((n,a)=>n+a.array.byteLength,g.index?.array.byteLength||0)
    stats.joinedMB=index.joins.reduce((n,j)=>n+bytes(j.mesh.geometry),0)/1048576
-   stats.cutMB=index.recs.reduce((n,r)=>n+(r.cut?2*r.cut.geometry.index.array.byteLength:0),0)/1048576
+   stats.cutMB=index.recs.reduce((n,r)=>n+(r.cut?r.cut.geometry.index.array.byteLength*4/3:0),0)/1048576
    stats.things=index.recs.reduce((n,r)=>n+r.count,0);stats.occluders=index.occluders.reduce((n,w)=>n+w.v.length/10,0)
  }
  function draw(camera,render,height=720){
@@ -620,11 +704,13 @@ export function quick(scene,view={}){
    }finally{restore()}
  }
  draw.stats=stats
+ // pixels across below which things are left out; 0 for the usual
+ draw.small=px=>{HIDE=px||1.5;SHOW=px?px*1.15:1.9;last.fill(0)}
  draw.off=false
  draw.picture=()=>({w:W,h:H,d:depth.levels[0].d})
  // the culling alone, without a render: for timing
  draw.probe=camera=>{if(!index)prepare();scene.updateMatrixWorld();const t=performance.now();try{cull(camera);apply()}finally{restore()};stats.ms=performance.now()-t;return stats}
- draw.tune=o=>{W=o.W??W;H=o.H??H;BUDGET=o.budget??BUDGET;SMALLEST=o.smallest??SMALLEST;depth=depthPicture()}
+ draw.tune=o=>{if(o.ground===false&&index){index.under=()=>false;last.fill(0)}W=o.W??W;H=o.H??H;BUDGET=o.budget??BUDGET;SMALLEST=o.smallest??SMALLEST;depth=depthPicture()}
  draw.reset=()=>{index=null}
  return draw
 }

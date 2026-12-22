@@ -2,7 +2,7 @@
 // green light at the build table. Coordinates are the plan's.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero,lean} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 import {strata} from './north-canyon.mjs'
@@ -66,7 +66,7 @@ function mech(b){
  for(let k=0;k<4;k++)b.bar([[-3.8+k*.5,4.55,66.6],[-1.5+k*.4,4.15-.12*k,66.8],[1.2,4.5,67.1],[3.9,4.35-.1*k,67.2]],.03,{c:k%2?BRASS:BRASS2,n:5})
 }
 // Round table for trying kits: agate ring, lit windows round the drum, parts trays, two half-built robots.
-define('north_buildtable',b=>{
+define('north_buildtable',b=>{lean(b);
  b.lathe([[1.0,0],[1.12,.06],[1.05,.14],[.98,.62],[1.2,.74],[1.24,.8],[1.2,.84],[.001,.84]],0,0,0,{c:[BRASS2,'#8a5a78'],n:24});b.ring(1.22,.035,0,.8,0,{c:BRASS,n:28,rx:PI/2});b.cyl(1.08,.02,0,.85,0,{c:'#d9b8c4',n:24});b.cyl(.55,.02,0,.865,0,{c:'#a97fc0',n:18})
  b.around(10,()=>{b.slab([[-.2,.2],[.2,.2],[.24,.5],[0,.62],[-.24,.5]],.05,0,0,-1.03,{c:'#ffb24a',glow:true});b.bar([[-.29,.12,-1.06],[-.27,.6,-1.04]],.025,{c:BRASS,n:5,smooth:false})})
  const bot=(x,z,a,k,c)=>b.at(x,.86,z,a,()=>{for(const s of [-1,1]){b.chamfer(.09,.16,.13,s*.07,.08,0,{c:[mix(c,'#3a1826',.4),c]});b.chamfer(.09,.2,.1,s*.19,.29,-.01,{c:BONE,rz:s*.3})};b.chamfer(.24,.2,.17,0,.28,0,{c:[mix(c,'#3a1826',.35),c]});b.box(.07,.07,.02,0,.3,-.095,{c:JADE,glow:true,rz:PI/4});b.chamfer(.15,.12,.13,0,.44,0,{c:BONE});for(const s of [-1,1])b.box(.03,.03,.02,s*.035,.45,-.07,{c:JADE,glow:true})},k)
@@ -74,7 +74,7 @@ define('north_buildtable',b=>{
  for(const [x,z,a,c] of [[-.45,-.62,.2,RED],[.5,-.6,-.25,'#ffb24a'],[-.75,.25,1.2,'#7d62ad']])b.at(x,.87,z,a,()=>{for(const u of [-.17,0,.17]){b.box(.012,.02,.3,u,.01,0,{c})};for(const v of [-.14,.14])b.box(.36,.02,.012,0,.01,v,{c});for(const [u,v] of [[-.09,.06],[.08,-.06],[.09,.08],[-.08,-.07]])b.box(.07,.03,.06,u,.015,v,{c:mix(c,'#ffffff',.2),ry:u*9})})
  for(const [x,z] of [[.1,.75],[-.3,.7]]){b.cyl(.09,.14,x,.93,z,{c:[BRASS2,BRASS],n:8});for(let i=0;i<3;i++)b.bar([[x,1,z],[x+.05*(i-1),1.2,z+.03*i]],.01,{c:['#ff8a5c','#58d6ff',BONE][i],n:4,smooth:false})}
 })
-define('north_stool',b=>{b.lathe([[.2,0],[.17,.06],[.07,.12],[.07,.4],[.2,.46]],0,0,0,{c:[BRASS2,BRASS],n:8});b.lathe([[.21,0],[.23,.05],[.2,.1],[.001,.12]],0,.45,0,{c:['#5a2440','#a3405a'],n:10})})
+define('north_stool',b=>{lean(b);b.lathe([[.2,0],[.17,.06],[.07,.12],[.07,.4],[.2,.46]],0,0,0,{c:[BRASS2,BRASS],n:8});b.lathe([[.21,0],[.23,.05],[.2,.1],[.001,.12]],0,.45,0,{c:['#5a2440','#a3405a'],n:10})})
 // Bright Street sees the back of the Vault Cross mine: a cut bank of violet rock with crystal pockets and lamps on iron arms.
 function bank(b){
  const pal=['#2e1c52','#3a2566','#4a2d7c','#5d3a94','#6b3f8c','#7d4a9e','#44307a']

@@ -1,7 +1,7 @@
 // What is really standing there. The plan knows rooms, shelves and shafts; the art modules add thousands of props the
 // plan never lists. Read the drawn triangles between shin and shoulder height and block the cells they cover, so the
 // walls you see are the walls you hit however the park is rearranged. Runs once, when a shift starts.
-import {Matrix4,Vector3} from 'three'
+import {Box3,Matrix4,Vector3} from 'three'
 import {CELL} from './sim/grid.mjs'
 const LOW=.3, HIGH=1.5, SKIP=/^(lid|slab|roof|spring|shafts|night|doors|horizon|people)/
 const CUBE=[0,1,3,0,3,2,4,6,7,4,7,5,0,4,5,0,5,1,2,3,7,2,7,6,0,2,6,0,6,4,1,5,7,1,7,3]
@@ -43,7 +43,7 @@ export function burnScene(scene,ctx,extra=[],why){
        }
      }
    }
-   const P=new Float64Array(24)
+   const P=new Float64Array(24),reach=new Box3();let W=new Float32Array(3e5) // one buffer for every mesh
    function box(bb,matrix,shrink){
      let lo=Infinity,hi=-Infinity,x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity
      const cx=(bb.min.x+bb.max.x)/2,cy=(bb.min.y+bb.max.y)/2,cz=(bb.min.z+bb.max.z)/2
@@ -69,7 +69,8 @@ export function burnScene(scene,ctx,extra=[],why){
        return
      }
      if(o.isSkinnedMesh){box(g.boundingBox,o.matrixWorld,.8);return}
-     const pos=g.attributes.position,n=pos.count,W=new Float32Array(n*3),e=o.matrixWorld;let lo=Infinity,hi=-Infinity
+     reach.copy(g.boundingBox).applyMatrix4(o.matrixWorld);if(!bands.some(b=>reach.min.y<b.hi&&reach.max.y>b.lo))return
+     const pos=g.attributes.position,n=pos.count,e=o.matrixWorld;let lo=Infinity,hi=-Infinity;if(W.length<n*3)W=new Float32Array(n*3)
      for(let i=0;i<n;i++){v.fromBufferAttribute(pos,i).applyMatrix4(e);W[i*3]=v.x;W[i*3+1]=v.y;W[i*3+2]=-v.z;lo=Math.min(lo,v.y);hi=Math.max(hi,v.y)}
      if(!bands.some(b=>lo<b.hi&&hi>b.lo))return
      const ix=g.index?.array,t=ix?ix.length:n

@@ -1,7 +1,7 @@
 // Tumble Grove: padded floor of big stitched cells, low walls, the keystone arch and its keeper.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 export const SAGE=['#4f7a58','#78a878','#a3c790','#d0e3b2'],CORAL=['#b84f4c','#e87a64','#ffa884'],BUTTER=['#c98a2e','#efb347','#ffd37d'],CREAM='#fbe9c8'
@@ -29,7 +29,7 @@ function pad(b,w,h,d,x,y,z,c,o={}){
 }
 // One wedge of a padded arch, drawn in the arch's plane.
 function wedge(b,t0,t1,r0,r1,d,z,c,seam=true){
- const n=5,p=[];for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n;p.push([r1*cos(t),r1*sin(t)])}for(let i=n;i>=0;i--){const t=t0+(t1-t0)*i/n;p.push([r0*cos(t),r0*sin(t)])}
+ const n=3,p=[];for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n;p.push([r1*cos(t),r1*sin(t)])}for(let i=n;i>=0;i--){const t=t0+(t1-t0)*i/n;p.push([r0*cos(t),r0*sin(t)])}
  b.slab(p,d-.16,0,0,z,{c:[mix(c,'#4a2a3c',.2),mix(c,'#fff0cf',.1)],bevel:.08})
  if(seam)for(const s of [-1,1])b.bar(p.map(([x,y])=>[x*.995,y*.995,z+s*(d/2+.0)]),.025,{c:CREAM,n:5,closed:true,smooth:false})
 }
@@ -37,7 +37,8 @@ function keystone(b){
  b.at(30.25,.08,26,0,()=>{
   b.at(0,1,0,0,()=>{
    const R0=2.55,R1=3.42,K=.24
-   for(const s of [0,1])for(let i=0;i<4;i++){const a=(PI/2-K)*i/4+.012,c=(PI/2-K)*(i+1)/4-.012,t=s?[PI-c,PI-a]:[a,c];wedge(b,t[0],t[1],R0,R1,1.55,0,i===0?C2:[S1,S2,S1,S2][i]);wedge(b,t[0],t[1],R0-.06,R0+.02,1.2,0,S0,false)}
+   for(const s of [0,1])for(let i=0;i<4;i++){const a=(PI/2-K)*i/4+.012,c=(PI/2-K)*(i+1)/4-.012,t=s?[PI-c,PI-a]:[a,c];wedge(b,t[0],t[1],R0,R1,1.55,0,i===0?C2:[S1,S2,S1,S2][i]);wedge(b,t[0],t[1],R0-.06,R0+.02,1.2,0,S2,false)}
+   for(let i=1;i<14;i++)if(i!==7)for(const z of [-.42,.42]){const a=PI*i/14,r=R0-.08;b.ball(.045,r*cos(a),r*sin(a),z,{c:'#ffe9a8',glow:true,detail:1})} // small lamps light the way through
    wedge(b,PI/2-K,PI/2+K,R0-.22,R1+.24,1.75,0,B1);wedge(b,PI/2-K+.02,PI/2+K-.02,2.86,3.12,1.86,0,C1,false)
   })
   for(const s of [-1,1]){
@@ -77,9 +78,9 @@ function ballrun(b){
 function walls(b){
  // Padded east and north walls with hills, round ports and a dark bough: above the nests, under the ceiling.
  const run=(len,h)=>{
-  b.box(len,h,.08,0,h/2,.1,{c:['#c98a8c','#f2c79a']});const hill=(y,a,k,z,c,n=18)=>{const p=[[-len/2,0]];for(let i=0;i<=n;i++)p.push([-len/2+len*i/n,y+a*sin(i*k+y*7)+a*.5*sin(i*k*2.3)]);p.push([len/2,0]);b.slab(p,.06,0,0,z,{c})}
+  b.box(len,h,.08,0,h/2,.1,{c:['#c98a8c','#f2c79a']});const hill=(y,a,k,z,c,n=14)=>{const p=[[-len/2,0]];for(let i=0;i<=n;i++)p.push([-len/2+len*i/n,y+a*sin(i*k+y*7)+a*.5*sin(i*k*2.3)]);p.push([len/2,0]);b.slab(p,.06,0,0,z,{c})}
   hill(3.5,.35,.9,.06,[mix(LAV2,CREAM,.4),LAV2]);hill(2.9,.3,1.3,.0,[mix(LAV,CREAM,.35),LAV]);hill(2.35,.22,.8,-.06,[C2,'#f6b79a'])
-  for(let i=0,n=Math.round(len/2.1);i<n;i++){const x=-len/2+len*(i+.5)/n,y=3+.35*sin(i*2.4);b.bar([[x,2.1,-.1],[x+.08,y,-.12]],.07,{c:'#7a4a5c',n:5});for(const [u,v,r] of [[0,.35,.55],[-.42,.1,.38],[.42,.15,.4]])b.ball(r,x+u,y+v,-.08,{c:i%3?[mix(LAV,'#4a2a5c',.2),LAV2]:[S1,S3],detail:1,s:[1,.85,.28]})}
+  for(let i=0,n=Math.round(len/2.1);i<n;i++){const x=-len/2+len*(i+.5)/n,y=3+.35*sin(i*2.4);b.bar([[x,2.1,-.1],[x+.08,y,-.12]],.07,{c:'#7a4a5c',n:5});for(const [u,v,r] of [[0,.35,.55],[-.42,.1,.38],[.42,.15,.4]])b.slab(Array.from({length:9},(_,j)=>[r*cos(j*tau/9+u),r*.85*sin(j*tau/9+u)]),.12,x+u,y+v,-.12+.05*u,{c:i%3?[mix(LAV,'#4a2a5c',.2),LAV2]:[S1,S3]})}
   for(let i=0,n=Math.round(len/2.6);i<n;i++)pad(b,len/n-.05,.9,.2,-len/2+len*(i+.5)/n,.45,0,[S1,S2,C2,S1][i%4])
   b.box(len,.22,.3,0,h-.05,-.04,{c:[S0,S1]})
  }

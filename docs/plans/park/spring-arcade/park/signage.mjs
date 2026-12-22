@@ -18,7 +18,7 @@ import {ctx,V} from '../model.mjs'
 import * as K from './kit.mjs'
 import {define,geometry,mix,PI,tau,sin,cos} from './kit.mjs'
 import {LANDS} from './lands.mjs'
-import {crest,MAP_PANEL} from './props-use.mjs'
+import {crest,MAP_PANEL,shade} from './props-use.mjs'
 
 export const LEVELS={B:'Underway',0:'Station',1:'Loop',2:'Attic'}
 export const signIssues=[]
@@ -260,6 +260,8 @@ function shop({land:k,level,x,y,z,ang=0,text,sub,w}){
  const L=LANDS[k],[bg,ink,inlay]=BOARD[k],bw=w-.56,bh=.62,PX=200
  const name=frame(`sg_shop_${k}_${Math.round(w*100)}`,b=>{
   b.at(0,0,-.075,0,()=>{plate(b,k,bw,bh,1);DRESS[k](b,L,bw/2,bh)
+   // the back, seen from the other side of the room: the wall's own colour and the land's crest
+   b.slab(outline(k,bw,bh,.05,1),.012,0,0,.05,{c:shade(L.wall[0])});crest(b,k,0,-.17,.075,.95,PI)
    for(const s of[-1,1])lamp(b,k,s*bw*.34,bh/2+(k==='market'?.34:.15))
    crest(b,k,0,bh/2+({midway:.34,orchard:.3,yard:.27,star:.2,under:.3,market:.34,dig:.14}[k]??.17),0,.95)})})
  part(level,name,x,y,z,ang)
@@ -290,7 +292,7 @@ function blade({land:k,level,x,y=2.5,z,ang=0,text,icon:ic}){
 
 export const hung=[] // the boards on rods, for park/moves-small.mjs
 function hang({land:k,level,x,y,z,ang=0,lines,text,arrow,w,drop=.6,icon:ic}){
- lines=(lines||[{text,arrow,icon:ic}]).slice(0,3)
+ lines=(lines||[{text,arrow,icon:ic}]).slice(0,4)
  const L=LANDS[k],[bg,ink,inlay]=BOARD[k],n=lines.length,PX=220,row=.34
  const bw=w||Math.min(3.4,Math.max(1.8,Math.max(...lines.map(l=>String(l.text).length))*.17+1.05)),bh=n*row+.08
  hung.push({x,y,z,ang,bw,bh,drop})
@@ -446,7 +448,54 @@ function gateName({names,to,from,level,x,y=0,z,ang=0,w=5,h=3.6,depth=1.4}){
  const W=Math.min(w*.8,3.4)-.14,out=Math.max(1.2,depth)/2+.418
  for(const [i,k] of[to,from].entries())if(names[i]){const a=ang+i*PI,[X,Z]=world(x,z,a,0,-out);facade({land:land(k),level,x:X,y:y+h+.85,z:Z,ang:a,text:names[i],w:W,h:.34,cap:.6})}
 }
-const KINDS={shop,blade,hang,exit,door,level:levelSign,times,price,till,banner,floor,name,facade,gate:gateName}
+// A framed board beside a stair door: where the flight goes, up and down, under the crest of the land above.
+function stairsSign({land:k,level,x,y,z,ang=0,up,down,crest:ck}){
+ const L=LANDS[k],[bg,ink,inlay]=BOARD[k],rows=[up&&[0,`Up: ${up}`],down&&[PI,`Down: ${down}`]].filter(Boolean),n=rows.length
+ const bw=1.02,bh=n*.23+.1,PX=300
+ const name=frame(`sg_stairs_${k}_${ck||k}_${n}`,b=>{
+  b.at(0,0,-.035,0,()=>{b.chamfer(bw+.09,bh+.09,.05,0,0,.01,{c:shade(L.wall[1]),r:.015});b.chamfer(bw+.03,bh+.03,.02,0,0,-.022,{c:L.metal[0],r:.006})
+   crest(b,ck||k,0,bh/2+.06,0,.7)})})
+ part(level,name,x,y,z,ang)
+ const e=tex(`stairs|${k}|${up||''}|${down||''}`,bw*PX,bh*PX,bg,(g,W,H)=>{ground(g,W,H,bg)
+  rows.forEach(([a,t],i)=>{const rh=.23*PX,cy=(H-n*rh)/2+rh*(i+.5),A=rh*.72,pad=12
+   if(i){g.fillStyle=inlay;g.fillRect(pad,cy-rh/2-1.5,W-pad*2,3)}
+   arrowAt(g,pad+A/2,cy,A,a,ink)
+   need(`stairs "${t}"`,letters(g,t,pad+A+10,cy,.1*PX,W-A-pad*2-14,ink,bg,bg,'left')/PX,3)})})
+ face(level,e,x,y,z,ang,0,0,-.072,bw,bh)
+}
+// A painted disc at a fork of the brass line, for someone who cannot read yet: a shell for the bathrooms, a star for
+// the tills, a door for the way out, each with its own arrow (headings: 0 north, + towards east).
+function disc({level,x,y=.02,z,shell,till,out}){
+ const PX=300,w=1.25,rows=[['shell',shell],['star',till],['door',out]].filter(r=>r[1]!=null),dark='#241a33',brass='#e0a34a'
+ const e=tex('disc|'+rows.map(r=>r[0]+r[1].toFixed(2)).join(),w*PX,w*PX,null,(g,W)=>{const c=W/2
+  g.fillStyle=brass;g.beginPath();g.arc(c,c,c-2,0,PI*2);g.fill();g.fillStyle=dark;g.beginPath();g.arc(c,c,c-14,0,PI*2);g.fill()
+  rows.forEach(([what,h],i)=>{const cy=c+(i-(rows.length-1)/2)*W*.25,ax=W*.33,ix=W*.66,s=W*.11
+   arrowAt(g,ax,cy,W*.19,h,CREAM);g.fillStyle=g.strokeStyle=['#ff9ac0','#ffd24a','#8dffb0'][['shell','star','door'].indexOf(what)];g.lineWidth=9;g.lineJoin='round';g.beginPath()
+   if(what==='shell'){g.moveTo(ix,cy+s);for(let k=0;k<=5;k++){const a=-PI*.92+k*PI*.168;g.quadraticCurveTo(ix+cos(a-.13)*s*2.2,cy+s+sin(a-.13)*s*2.2,ix+cos(a)*s*1.9,cy+s+sin(a)*s*1.9)}g.closePath();g.fill()
+    g.strokeStyle=dark;g.lineWidth=5;for(let k=1;k<5;k++){const a=-PI*.92+k*PI*.168;g.beginPath();g.moveTo(ix,cy+s);g.lineTo(ix+cos(a)*s*1.6,cy+s+sin(a)*s*1.6);g.stroke()}}
+   else if(what==='star'){for(let k=0;k<10;k++){const a=k*PI/5,r=k%2?s*.55:s*1.25;g.lineTo(ix+sin(a)*r,cy-cos(a)*r)}g.closePath();g.fill()}
+   else{g.moveTo(ix-s*.75,cy+s*1.1);g.lineTo(ix-s*.75,cy-s*.35);g.arc(ix,cy-s*.35,s*.75,PI,0);g.lineTo(ix+s*.75,cy+s*1.1);g.closePath();g.fill();g.fillStyle=dark;g.beginPath();g.arc(ix+s*.35,cy+s*.3,s*.13,0,PI*2);g.fill()}
+  })})
+ face(level,e,x,y,z,0,0,0,0,w,w,{mat:'paint',flat:true})
+}
+// A place to wait for help beside a public stair: a marked square of floor, a seat folded against the wall, a call
+// button with its lamp, and the sign that says so. The same colours in every land, because it is safety kit.
+function refuge({level,x,y=0,z,ang=0}){
+ const BG='#14506b'
+ const name=frame('sg_refuge',b=>{
+  b.chamfer(.5,.42,.06,.18,.52,-.05,{c:'#2f9d8f',r:.02});b.chamfer(.5,.05,.09,.18,.29,-.05,{c:'#e9e1d0',r:.012})   // the seat, folded up
+  for(const s of[-1,1])b.box(.04,.04,.1,.18+s*.2,.3,-.02,{c:'#342d44'})
+  b.chamfer(.2,.3,.07,-.28,1.05,-.045,{c:'#e9e1d0',r:.02});b.cyl(.05,.03,-.28,1.02,-.09,{c:'#d2363c',rx:PI/2,n:12});b.ball(.022,-.28,1.14,-.085,{c:'#8dffb0',glow:true})
+  b.chamfer(.82,.34,.03,0,1.56,-.02,{c:'#e9e1d0',r:.012})})
+ part(level,name,x,y,z,ang)
+ const e=tex('refuge',.76*300,.28*300,BG,(g,W,H)=>{ground(g,W,H,BG);icon(g,'access',10,(H-64)/2,64,CREAM)
+  need('refuge',letters(g,'Refuge',82,H*.37,.1*300,W-92,CREAM,BG,BG,'left')/300,3);letters(g,'Wait here. Press to call.',82,H*.74,.045*300,W-92,CREAM,BG,BG,'left')})
+ face(level,e,x,y+1.56,z,ang,0,0,-.04,.76,.28)
+ const f=tex('refuge floor',300,300,null,(g,W)=>{g.fillStyle='#e9e1d0';g.fillRect(0,0,W,W);g.fillStyle=BG;g.fillRect(14,14,W-28,W-28);icon(g,'access',W*.2,W*.2,W*.6,CREAM)})
+ const [fx,fz]=world(x,z,ang,0,-.62)
+ face(level,f,fx,y+.03,fz,ang,0,0,0,1,1,{mat:'paint',flat:true})
+}
+const KINDS={refuge,disc,stairs:stairsSign,shop,blade,hang,exit,door,level:levelSign,times,price,till,banner,floor,name,facade,gate:gateName}
 export function sign(o){
  const f=KINDS[o.kind];if(!f)throw Error('No sign kind '+o.kind)
  f({...o,land:land(o.land),level:o.kind==='level'?String(o.level??'0'):String(o.level??'0')})

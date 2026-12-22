@@ -7,6 +7,8 @@ from PIL import Image,ImageDraw,ImageFont,ImageStat,ImageFilter
 HERE=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.normpath(os.path.join(HERE,'../../../../..'))          # worktree root (art-source lives here)
 rows=lambda f:list(csv.DictReader(open(os.path.join(HERE,f)),delimiter='\t'))
+# prices come from the stock inventory, where the line is in it
+PRICE={r['id']:int(r['price']) for r in csv.DictReader(open(os.path.join(HERE,'../../../../../coordination/vendor/stock/inventory.tsv')),delimiter='\t')}
 PROD={r['id']:r for r in rows('fill-products.tsv')}
 FILL=rows('fill-plan.tsv')
 F=lambda n:'/usr/share/fonts/opentype/inter/Inter-%s.otf'%n
@@ -402,7 +404,7 @@ def main():
         atlas.paste(img,(x,y))
         w,h,dp=p['w'],p['h'],p['d']
         if (w,h,dp)==(500,540,450):w,h,dp=240,280,200           # ledger allowance, shelf-size carton
-        products[k]=dict(cell=cell,shape=shape,name=p['name'],maker=p['maker'],dept=p['dept'],col=[rgbhex(ground),rgbhex(acc)],w=w,h=h,d=dp,print=bool(used))
+        products[k]=dict(cell=cell,shape=shape,name=p['name'],**({'price':PRICE[k]} if k in PRICE else {}),maker=p['maker'],dept=p['dept'],col=[rgbhex(ground),rgbhex(acc)],w=w,h=h,d=dp,print=bool(used))
     atlas.save(os.path.join(HERE,'fill-atlas.webp'),quality=84,method=6)
     blocks={}
     for r in FILL:

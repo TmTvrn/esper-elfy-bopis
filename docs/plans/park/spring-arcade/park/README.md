@@ -27,12 +27,14 @@ The parts every land uses.
 | [props-out.mjs](props-out.mjs) | The outdoors: the mountain's rock, its planting, the grounds furniture and the drive-up bays. |
 | [props-use.mjs](props-use.mjs) | The things people rely on. Part 1 keeps one ivory body in every land so guests know it at once; the crest on top and the trim change with the land. |
 | [rock.mjs](rock.mjs) | Cut rock in tilted layers, for the giant, the gate and the ridge. |
+| [seedling.mjs](seedling.mjs) | One plant grows up through the building (guide: the seedling). |
 | [signage.mjs](signage.mjs) | Every word in the park. Letters live on shared canvas pages, frames are kit parts in each land's own shape, and finishSigns() merges both, so hundreds of signs cost a few draw calls per level. |
 | [streets.mjs](streets.mjs) | Everything between the rooms: floors, ceilings, walls, lift towers, gates, rails, lamps, seats, bins, signs and people. |
 | [surfaces.mjs](surfaces.mjs) | Street surfaces: polished paving, inlays, water lines and a themed ceiling for every land. |
 | [walls.mjs](walls.mjs) | Walls, service cores, land gates and floor edges. |
 | [washroom.mjs](washroom.mjs) | The outer walls of the washroom cubicles, on all three guest floors (atlas/pond.md, detail B: the pearl trail). |
 | [water.mjs](water.mjs) | All moving liquid in the park: guide streams, pools, the spring, waterfalls and goo. |
+| [wayline.mjs](wayline.mjs) | The brass line carries on upstairs: up the spring ramp here, and round the two rings as plan routes (plan_loop, plan_attic). |
 
 ## Light, sky and picture
 
@@ -44,6 +46,7 @@ The parts every land uses.
 | [lens.mjs](lens.mjs) | What the eye adds. The scene is drawn once into a wide-range picture, then: contact soft dark where things meet, from the depth picture (half size) gloss polished floors mirror the room above them, sh |
 | [light.mjs](light.mjs) | Light for the whole mountain, worked out from what stands in it. |
 | [power.mjs](power.mjs) | Department power (environment-art.md, "One rig, independently controlled rooms"). |
+| [shelflight.mjs](shelflight.mjs) | Shelf light without a single lamp: a warm strip under every shelf edge, a pale back panel that is brightest just under it, and the small printed cards on the shelves. |
 | [sky.mjs](sky.mjs) | The sky over the park through one whole day. |
 | [tune.mjs](tune.mjs) | Keeps the picture smooth on slower machines. |
 | [turn.mjs](turn.mjs) | The Turn of the Tide: the park's hourly moment. |
@@ -104,6 +107,8 @@ The parts every land uses.
 | [north-games.mjs](north-games.mjs) | Game Night: a six-sided table under a lamp crown, a wall of puzzle pieces, and the dice that keep the door. |
 | [north-gate.mjs](north-gate.mjs) | East Gate: the claim desk and its hatch, two staffed tills, two pay posts and the arch out to the Rail. |
 | [north-ink.mjs](north-ink.mjs) | Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it. |
+| [north-lean.mjs](north-lean.mjs) | The northern builds, drawn with fewer triangles where nobody can tell from three metres: thin rods get four sides, small blocks lose their cut edges, thin hoops three sides and beads eight faces. |
+| [north-relief.mjs](north-relief.mjs) | The last blank walls of the north: the freight yard by night above the Relay steps, the enamel line map in the lift passage, three lit boxes in the cliff of Crawler Canyon, and the marks that feet leave. |
 | [north-rooms.mjs](north-rooms.mjs) | Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by the freight lift, and the big wheel at the back of Cycles. |
 | [north-tumble.mjs](north-tumble.mjs) | Tumble Grove: padded floor of big stitched cells, low walls, the keystone arch and its keeper. |
 | [north-turn.mjs](north-turn.mjs) | What the northern lands do when the wave from the spring passes them: one act each, 8 to 14 seconds, then back to work. |
@@ -173,6 +178,7 @@ The parts every land uses.
 | [crew-top.mjs](crew-top.mjs) | The freight dock from above. The train runs past it at roof height, so its tops are part of the ride: painted berth numbers on the canopy, a mossy low roof under the rail, a ring-toss court beside the hatch and a hoarding the crew painted for guests. |
 | [crew-under.mjs](crew-under.mjs) | Pictures for the Underway. Every lift down here has a round picture on a post that says where it comes up, big enough to steer by from the far end of the street. |
 | [crew-wardrobe.mjs](crew-wardrobe.mjs) | The costume wall at the end of the rehearsal hall: four bulb-lit alcoves with a whole character waiting in each, a mirror between them, drawers below and hats on top. |
+| [crew-welcome.mjs](crew-welcome.mjs) | The plain faces along a shift: the clock-in porch, the base desk at Drive Up, the receiving counters, the backs of the wardrobe screens and the wash-room wall. |
 | [crew-yard.mjs](crew-yard.mjs) | The waste yard behind the dock hall: a walled court with a compactor, a baler and six sorting chutes under one low roof. |
 | [land-crew.mjs](land-crew.mjs) | Crew side, roof garden, Underway, freight dock and Drive Up: what the kit does not already draw. |
 
@@ -181,11 +187,13 @@ The parts every land uses.
 | File | |
 |---|---|
 | [carpark.mjs](carpark.mjs) | The car park and the road west of it: kerbs, hedges, the covered walk to the arch, row posts, planting and parked pods. |
+| [folk.mjs](folk.mjs) | Small stories out of doors: somebody unloading, somebody lost, a balloon, old friends on a bench, a gardener, a crew member at a bin. |
 | [geode.mjs](geode.mjs) | The gate between the lake walk and the doors is a geode cut in two. |
 | [lake.mjs](lake.mjs) | On and around the lake: the two rides, the pier and its sky ferry, the beach, the lookout, and places to sit and watch. |
 | [lakelife.mjs](lakelife.mjs) | Who lives on the lake, and the small things people leave along it. |
 | [land-out.mjs](land-out.mjs) | Outdoors: the mountain front, plaza, parking, Drive Up, pond and tram: everything modelled new for the present plan. |
 | [palace.mjs](palace.mjs) | The outside of the building, seen from the road, the Rail and the gardens: the great door with its stone fan and two toy statues, one crest for every land over the shop windows, the station front on t |
+| [paths.mjs](paths.mjs) | The park's own paving, laid where people go: flags in three warm tones between violet kerb stones, with low lamps. |
 | [rail.mjs](rail.mjs) | The Rail station and its two garden terraces, x 40..68, z 0..55. |
 | [shore.mjs](shore.mjs) | The land around the store: rolling meadow, the lake and its shore, the beach, and the stream that falls off the summit. |
 | [spiral.mjs](spiral.mjs) | The Spiral Garden on the front lawn: flower bands that wind like the Tidekeeper's water round a gravel walk, with a small pavilion at the eye. |
@@ -194,6 +202,8 @@ The parts every land uses.
 
 | File | |
 |---|---|
+| [fast.mjs](fast.mjs) | "Fast picture": one plain setting for slower machines. |
+| [film.mjs](film.mjs) | The tour: the park as a film of about three minutes, shot live from dawn to the fireworks. |
 | [lean.mjs](lean.mjs) | Memory, after the park is built. |
 | [map-art.mjs](map-art.mjs) | The park map's drawings: the Outside sheet as a souvenir map, and the pictograms and land crests the signs use. |
 | [near.mjs](near.mjs) | Test pictures only: ?near=x,z,r keeps what stands within r metres of a spot and drops the rest of the park, so one corner opens faster and in far less memory. |
@@ -201,6 +211,8 @@ The parts every land uses.
 | [passport.mjs](passport.mjs) | The park passport: a stamp for each land, the friends greeted and the prizes found. |
 | [quick.mjs](quick.mjs) | Draw only what can be seen. Built from the scene at load, with no lists of objects, so it follows whatever is built. |
 | [relocate.mjs](relocate.mjs) | Every finished room was modelled at fixed plan coordinates. |
+| [stamps.mjs](stamps.mjs) | The visitor's passport has a post in every land: a slim pedestal, an ink pad on its slanted top and a brass stamp on a sprung arm whose head carries the land's crest. |
+| [thin.mjs](thin.mjs) | Takes triangles out of a finished painted mesh where nobody can tell from three metres. |
 
 ## Tools that write other files
 

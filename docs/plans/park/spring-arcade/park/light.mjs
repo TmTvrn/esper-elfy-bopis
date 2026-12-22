@@ -2,19 +2,22 @@
 // 1. The field: a box of one-metre cells. Each cell knows how much lamp light reaches it, in colour, and how much open sky it
 //    sees. It is filled once at load from every glowing part, every lamp in the plan and every opening in the roof.
 // 2. Every lit material reads the field, so a room takes the colour of its own lamps and unlit corners fall back.
-// 3. The sun casts one fixed shadow map: it reaches the floor through skylights and never through a roof.
+// 3. The field has two settings. By day the house lights are up. After dark they burn low and cool, and signs, shop windows,
+//    street lamps and whatever a land keeps for the night take over (guide §12).
+// 4. The sun casts one fixed shadow map: it reaches the floor through skylights and never through a roof.
 // Nothing here has to be told about a new room. Move a lamp or a sign and the light follows at the next load.
 import * as T from 'three'
 import {ctx} from '../model.mjs'
 import {land} from './lands.mjs'
 import {worn,WORN} from './worn.mjs'
+import {landAt} from './power.mjs'
 
 const X0=-152,Z0=-44,Y0=-4.5,NX=226,NZ=142,NY=17,DY=1.5,N=NX*NZ*NY
 const field=new T.Data3DTexture(new Uint16Array(N*4),NX,NZ,NY)
 Object.assign(field,{format:T.RGBAFormat,type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,wrapR:T.ClampToEdgeWrapping,unpackAlignment:1})
 // Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.
-// shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
-export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()},uPkFlash:{value:new T.Color(0,0,0)},...worn}
+// eve: 0 by day, 1 after dark. shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
+export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()},uPkFlash:{value:new T.Color(0,0,0)},uPkEve:{value:0},...worn}
 export const FIELD={min:new T.Vector3(X0,Y0,Z0),size:new T.Vector3(NX,NY*DY,NZ)}
 
 // ---------------------------------------------------------------- shader patches, before anything compiles
@@ -26,7 +29,7 @@ uniform float uPkLamp,uPkShine,uPkOut;uniform vec3 uPkIndoor,uPkFlash;
 vec4 pkField(vec3 p){return texture(uPkField,(vec3(p.x,-p.z,p.y)-vec3(${X0}.,${Z0}.,${Y0}))/vec3(${NX}.,${NZ}.,${(NY*DY).toFixed(1)}));}
 #endif
 #if defined(PARK_GLOW)
-uniform float uPkGlow;uniform vec3 uPkPaint,uPkSunC;uniform vec4 uPkSun;varying vec3 pkW;
+uniform float uPkGlow,uPkEve;uniform vec3 uPkPaint,uPkSunC;uniform vec4 uPkSun;varying vec3 pkW;
 #endif
 #if defined(PARK_GLOSS)||defined(PARK_SAFE)
 uniform float uPkLens;
@@ -71,7 +74,14 @@ C.opaque_fragment=`
 {vec4 pk=pkField(pkW);float pkHot=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));
 vec3 pkN=normalize(cross(dFdx(pkW),dFdy(pkW)));
 vec3 pkPaint=uPkPaint*(1.-.3*uPkSun.w)+uPkSunC*(max(dot(pkN,uPkSun.xyz),0.)*uPkSun.w)+pk.rgb*uPkLamp*.2+uPkFlash;
-outgoingLight*=mix(vec3(1.),min(pkPaint,vec3(1.35)),pk.a*(1.-.8*smoothstep(.86,1.,pkHot)));}
+outgoingLight*=mix(vec3(1.),min(pkPaint,vec3(1.35)),pk.a*(1.-.8*smoothstep(.86,1.,pkHot)));
+// After dark under a roof: painted walls keep only the light that reaches them, and the lamps overhead burn low.
+float pkIn=(1.-pk.a)*uPkEve;
+if(pkIn>.01){
+ float pkH=pkW.y<-.2?pkW.y+4.5:mod(pkW.y+.01,6.);if(max(abs(pkW.x+30.)-11.,abs(pkW.z+70.)-14.)<0.&&pkW.y>1.4&&pkW.y<9.)pkH=0.;
+ float pkTop=step(14.4,distance(pkW.xz,vec2(0.,-28.)))*smoothstep(2.7,3.3,pkH);
+ outgoingLight*=mix(vec3(1.),mix(min(vec3(.3,.3,.44)+pk.rgb*uPkLamp*.55,vec3(1.1)),vec3(1.-.45*pkTop),smoothstep(.86,1.,pkHot)),pkIn);
+}}
 {float pkTop=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));float pkSat=1.-min(outgoingLight.r,min(outgoingLight.g,outgoingLight.b))/max(pkTop,1e-3);outgoingLight*=1.+uPkGlow*smoothstep(.35,.95,pkTop)*smoothstep(.1,.5,pkSat);}
 #endif
 `+C.opaque_fragment+`
@@ -144,6 +154,7 @@ export function mood({day,cut,plain,sun,lens}){
  const flat=cut||plain
  // Under a roof the base light leans violet, so the warm lamps stand out against it.
  if(flat)light.uPkIndoor.value.set(1,1,1);else light.uPkIndoor.value.set(...day.indoor)
+ light.uPkEve.value=flat?0:day.eve;evening(flat?0:day.eve)
  light.uPkLamp.value=flat?(night?.5:.12):day.lamp;light.uPkOut.value=flat?1:day.out;light.uPkPaint.value.set(...(plain?[1,1,1]:day.paint));light.uPkSun.value.set(...day.light,plain?0:day.side);light.uPkSunC.value.copy(day.key)
  light.uPkShine.value=flat?.25:day.shine
  light.uPkGlow.value=plain?0:day.glow
@@ -203,12 +214,14 @@ export function fillField(world){
    TZ[c]=z<NZ-1?pass(id[c],id[c+NX])*d*(dense[c+NX]?.3:1)**.5:0}
 
  // What glows, and how much of it.
- const E=[new Float32Array(N),new Float32Array(N),new Float32Array(N)],col=new T.Color(),m=new T.Matrix4(),v=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),pa=new T.Vector3(),pb=new T.Vector3(),pc=new T.Vector3()
- const drop=(x,y,z,r,g,b,a)=>{
+ const E=[new Float32Array(N),new Float32Array(N),new Float32Array(N),new Float32Array(N)],col=new T.Color(),m=new T.Matrix4(),v=new T.Vector3(),e1=new T.Vector3(),e2=new T.Vector3(),pa=new T.Vector3(),pb=new T.Vector3(),pc=new T.Vector3()
+ // The fourth part of E is the share of the house lights: whatever glows more than 2.7 m above its floor, away from the spring.
+ const above=(x,y,z)=>x>-41&&x<-19&&z<-56&&z>-84&&y>1.4&&y<9?0:y<-.2?y+4.5:y>18?0:y%6
+ const drop=(x,y,z,r,g,b,a,house=above(x,y,z)>2.7&&Math.hypot(x,z+28)>14.4)=>{
    const top=Math.max(r,g,b);if(top<.1)return
    const w=a*Math.min(1,Math.max(0,(top-.1)/.5)),i=Math.floor(x-X0),j=Math.floor(-z-Z0),k=layer(y)
    if(i<0||j<0||k<0||i>=NX||j>=NZ||k>=NY)return
-   const c=at(i,j,k);E[0][c]+=r*w;E[1][c]+=g*w;E[2][c]+=b*w
+   const c=at(i,j,k);E[0][c]+=r*w;E[1][c]+=g*w;E[2][c]+=b*w;if(house)E[3][c]+=(r+g+b)/3*w
  }
  const shape=new Map()
  const measure=g=>{                                      // mean colour and the area seen along each axis
@@ -254,18 +267,20 @@ export function fillField(world){
  })
  // A lamp gives more light than its small bulb would. Heights are above the floor it stands on.
  const lamps={lamp:[3.1,2.6],pendant:[0,2.2],sconce:[0,1.5],basket:[0,4.5]}
+ const pools=[]
  for(const [name,level,x,z,,y=0] of P.props||[]){const [kind,k]=name.split('_'),q=lamps[kind];if(!q)continue
-   const c=col.set(kind==='lamp'&&k==='out'?'#ffd9a0':land(k).glow);drop(x,P.levels[level]+(y||0)+q[0]-.3,-z,c.r,c.g,c.b,q[1])}
+   const c=col.set(kind==='lamp'&&k==='out'?'#ffd9a0':land(k).glow);if(level!=='B'&&kind!=='sconce')pools.push([x,z,P.levels[level],c.r,c.g,c.b,kind==='lamp'?1:.72])
+   drop(x,P.levels[level]+(y||0)+q[0]-.3,-z,c.r,c.g,c.b,q[1],kind==='pendant'||kind==='basket')}
  // The night rig (lights.mjs): street lamps, raking lights and landmarks join the same field, so a night costs no more
  // to draw than a day. The lights themselves are then switched off.
  for(const g of Object.values(ctx.groups))if(g.name.startsWith('night'))g.traverse(l=>{
-   if(l.isPointLight){l.getWorldPosition(v);drop(v.x,v.y-.5,v.z,l.color.r,l.color.g,l.color.b,Math.min(7,l.intensity*.17))}
-   else if(l.isSpotLight){l.target.getWorldPosition(v);l.getWorldPosition(pa);const far=Math.max(2,v.distanceTo(pa));for(const [t,w] of [[.35,.3],[.75,.7]]){pb.lerpVectors(pa,v,t);drop(pb.x,pb.y,pb.z,l.color.r,l.color.g,l.color.b,Math.min(5,l.intensity/far*.34)*w)}}
+   if(l.isPointLight){l.getWorldPosition(v);drop(v.x,v.y-.5,v.z,l.color.r,l.color.g,l.color.b,Math.min(7,l.intensity*.17),false)}
+   else if(l.isSpotLight){l.target.getWorldPosition(v);l.getWorldPosition(pa);const far=Math.max(2,v.distanceTo(pa));for(const [t,w] of [[.35,.3],[.75,.7]]){pb.lerpVectors(pa,v,t);drop(pb.x,pb.y,pb.z,l.color.r,l.color.g,l.color.b,Math.min(5,l.intensity/far*.34)*w,false)}}
    else return
    l.visible=false
  })
  // One sign or one bright case must not drown a room.
- for(let c=0;c<N;c++){const s=Math.max(E[0][c],E[1][c],E[2][c]);if(s>2){const f=(2+3*(1-Math.exp(-(s-2)/3)))/s;E[0][c]*=f;E[1][c]*=f;E[2][c]*=f}}
+ for(let c=0;c<N;c++){const s=Math.max(E[0][c],E[1][c],E[2][c]);if(s>2){const f=(2+3*(1-Math.exp(-(s-2)/3)))/s;for(const e of E)e[c]*=f}}
 
  // Spread it: three soft reaches, short, room and hall. A wall, a slab or a tower stops the run.
  const run=(src,k)=>{                                    // two-way running blur along x, z and y
@@ -294,10 +309,43 @@ export function fillField(world){
    for(const o0 of rowsZ){let s=0;for(let i=0,c=o0;i<NZ;i++,c+=NX){s=Math.max(S[c],s*far);S[c]=s;s*=TZ[c]}s=0;for(let i=NZ-1,c=o0+(NZ-1)*NX;i>=0;i--,c-=NX){s=Math.max(S[c],s*far);S[c]=s;s*=i?TZ[c-NX]:0}}
  }
  const d=field.image.data,half=T.DataUtils.toHalfFloat,mean={}
+ // After dark every street lamp and pendant draws a round pool of its own on the floor, and on whoever stands in it.
+ const spot=new Float32Array(N*3)
+ for(const [x,z,f,r,g,b,k] of pools){const cx=x-X0,cz=z-Z0,at0=layer(f+.3),home=id[at(Math.floor(cx),Math.floor(cz),at0)]
+   for(const [dy,w] of [[0,1],[1,.7],[2,.35]])for(let j=Math.max(0,Math.floor(cz)-4);j<=Math.min(NZ-1,Math.floor(cz)+4);j++)for(let i=Math.max(0,Math.floor(cx)-4);i<=Math.min(NX-1,Math.floor(cx)+4);i++){
+     const c=at(i,j,at0+dy);if(at0+dy>=NY||id[c]!==home)continue
+     const e=k*w*POOL*Math.exp(-((i+.5-cx)**2+(j+.5-cz)**2)/1.8);if(e<.004)continue
+     spot[c*3]+=(r*.7+.3)*e;spot[c*3+1]+=(g*.7+.3)*e;spot[c*3+2]+=(b*.7+.3)*e}}
+ // How much of its overhead light each square metre keeps after dark, by layer.
+ const storeys=['B','0','1','2'].map(l=>{const a=new Float32Array(NX*NZ);for(let z=0;z<NZ;z++)for(let x=0;x<NX;x++){const q=landAt(l,X0+x+.5,Z0+z+.5);a[x+z*NX]=Math.max(q.room?.44:.3,STAY[q.land]??.3)}return a})
+ const kept=Array.from({length:NY},(_,y)=>storeys[y<3?0:y<7?1:y<11?2:3])
  // Lamp colour is softened towards white: full lamp orange would turn every violet wall brown.
- for(let c=0;c<N;c++){const i=c*4,y=(.3*L[0][c]+.55*L[1][c]+.15*L[2][c])*(1-TINT);for(let q=0;q<3;q++)d[i+q]=half((L[q][c]*TINT+y)*GAIN);d[i+3]=half(S[c])}
- field.needsUpdate=true
- for(const l of '012B'){let s=0,n=0,hi=0;const y=bands[l][0]+1;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1){const q=(L[0][c]+L[1][c]+L[2][c])/3*GAIN;s+=q;n++;hi=Math.max(hi,q)}}mean[l]=[+(s/n).toFixed(2),+hi.toFixed(2)]}
- return {ms:Math.round(performance.now()-t0),parts,mean}
+ for(let c=0;c<N;c++){const i=c*4,y=(.3*L[0][c]+.55*L[1][c]+.15*L[2][c])*(1-TINT);const h=Math.min(1,3*L[3][c]/Math.max(1e-6,L[0][c]+L[1][c]+L[2][c]))
+   const cell=c%(NX*NZ),b=Math.floor(c/(NX*NZ)),stay=kept[b][cell]
+   for(let q=0;q<3;q++){const v=(L[q][c]*TINT+y)*GAIN;d[i+q]=dayside[c*3+q]=half(v);nightside[c*3+q]=half(b<3?v:v*((1-h)*LATE[q]+h*Math.min(LATE[q],HOUSE[q]*stay/.3))+spot[c*3+q])}
+   d[i+3]=half(S[c])}
+ mixed=0;field.needsUpdate=true
+ const late={},full=T.DataUtils.fromHalfFloat
+ for(const l of '012B'){let s=0,n=0,hi=0;const y=bands[l][0]+1;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1){const q=(L[0][c]+L[1][c]+L[2][c])/3*GAIN;s+=q;n++;hi=Math.max(hi,q)}}mean[l]=[+(s/n).toFixed(2),+hi.toFixed(2)]
+   let t=0;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1)t+=(full(nightside[c*3])+full(nightside[c*3+1])+full(nightside[c*3+2]))/3}late[l]=+(t/n).toFixed(2)}
+ return {ms:Math.round(performance.now()-t0),parts,mean,late}
 }
 const GAIN=4.4,TINT=.5
+// ---------------------------------------------------------------- after dark
+// How strong a lamp's own pool is.
+const POOL=2.4
+// What is left of the house lights, and what the rest gains: red, green, blue.
+const HOUSE=[.3,.34,.52],LATE=[1.3,1.22,1.1]
+// Some lands are lit by what hangs overhead: the Midway's bulbs, the lanterns of Paper Lane, the moons of the Cloud Garden.
+// Those stay on. The number is the share that is left, in place of .3; shops keep a little more than the street.
+const STAY={midway:1.45,paper:.74,cloud:.6,orchard:.46,market:.46,clock:.42,collect:.38,crew:.7,out:.6}
+const dayside=new Uint16Array(N*3),nightside=new Uint16Array(N*3)
+let mixed=-1
+/** Turn the field from its day setting (0) to its evening one (1). Half floats lie close to a logarithmic scale, so mixing
+ *  their bits gives an even fade. Takes a few milliseconds, and nothing when the step is too small to see. */
+export function evening(k){
+ k=Math.round(k*24)/24;if(mixed<0||k===mixed)return
+ mixed=k;const d=field.image.data
+ for(let c=0,i=0,j=0;c<N;c++,i+=4,j+=3){d[i]=dayside[j]+(nightside[j]-dayside[j])*k;d[i+1]=dayside[j+1]+(nightside[j+1]-dayside[j+1])*k;d[i+2]=dayside[j+2]+(nightside[j+2]-dayside[j+2])*k}
+ field.needsUpdate=true
+}

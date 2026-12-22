@@ -5,6 +5,7 @@ import {ctx,V} from '../model.mjs'
 import {fit} from './walls.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {every} from './clock.mjs'
+import {board} from './signage.mjs'
 import {liquid,ring} from './water.mjs'
 const NAVY='#2b3558',INK='#1b1a2a',SLATE='#4b5a66',PALE='#b9c7bd',AMBER='#ffb845',POP='#ff7583',STEEL='#aeb8c4',STEEL2='#6d7a88',WARM='#ffe4a6'
 export const TANKS=[[-33.4,'#1fd6c4','#0b6f78','#a6fff2'],[-23.2,'#ff9f2e','#a34a12','#ffe39a'],[-13.4,'#56b8ff','#1f5aa8','#d4f3ff']]
@@ -61,12 +62,16 @@ export function plantGallery({level='B',y=0}){
    for(const [z,h,c] of[[7.9,3.42,'#1fd6c4'],[8.35,3.42,'#ff9f2e'],[8.8,3.42,'#56b8ff']])b.cyl(.13,29.4,0,h,z,{c,rz:PI/2,n:7})
    TANKS.forEach(([x,c],i)=>pipe(b,[[x+23,3.3,4.7],[x+23,3.42,7.9+i*.45]],.14,c))
    // catwalk with a ladder
-   b.box(26,.08,1.2,0,2.05,8.5,{c:'#ffc93f'});b.box(25.8,.04,1.1,0,2.11,8.5,{c:STEEL2});for(let k=0;k<14;k++){const u=-13+k*2;b.box(.06,1.0,.06,u,2.6,7.92,{c:AMBER});b.box(.1,2.0,.1,u,1.0,9.0,{c:SLATE})}
-   for(const h of[2.6,3.08])b.box(26,.05,.05,0,h,7.92,{c:AMBER})
-   for(const s of[-.26,.26])b.box(.06,2.2,.06,9.6+s,1.1,7.7,{c:AMBER,rx:.12});for(let k=0;k<7;k++)b.box(.5,.04,.05,9.6,.25+k*.28,7.82-k*.034,{c:STEEL})
+   b.box(26,.08,1.2,0,2.5,8.5,{c:'#a85a22'});b.box(25.8,.04,1.1,0,2.56,8.5,{c:STEEL2});for(let k=0;k<14;k++){const u=-13+k*2;b.box(.06,.9,.06,u,3.0,7.92,{c:AMBER});b.box(.1,2.45,.1,u,1.22,9.0,{c:SLATE})}
+   // its belly: a rib and four rivets every metre and a half, a lamp between them, warning blocks along the edge
+   for(let k=0;k<=16;k++){const u=-12.9+k*1.61;b.box(.13,.11,1.2,u,2.41,8.5,{c:['#7a3f18',AMBER]});for(let j=0;j<3;j++)b.box(.05,.04,.05,u,2.345,8.08+j*.42,{c:POP});if(k<16){b.cyl(.13,.05,u+.8,2.44,8.5,{c:'#ffe4a6',glow:true,n:8})}}
+   for(let k=0;k<13;k++)b.box(1,.13,.02,-12+k*2,2.5,7.885,{c:POP})
+   for(const h of[3.0,3.45])b.box(26,.05,.05,0,h,7.92,{c:AMBER})
+   for(const s of[-.26,.26])b.box(.06,2.6,.06,9.6+s,1.3,7.7,{c:AMBER,rx:.1});for(let k=0;k<8;k++)b.box(.5,.04,.05,9.6,.25+k*.29,7.82-k*.028,{c:STEEL})
    // valve wall: the job. Eight wheels, eight dials, one flashing.
    b.box(7,1.5,.1,-1,1.3,9.7,{c:INK,bevel:.03});for(let k=0;k<8;k++){const u=-4+k*.86;valve(b,u,.95,9.5,.26,[POP,'#4cd6c5',AMBER][k%3]);gauge(b,u,1.65,9.58,.2,-.8+k*.23)}
  },'under',level,O,y,18,0,false)
+ for(const u of[-6,6])for(const a of[PI/2,-PI/2])board({key:'pgbelly',level,x:O+u,y,z:26.5,ang:a,p:{x:0,y:2.32,w:1.0,h:.2,z:-.02},bg:'#ffd54a',px:220,draw:(g,W,H)=>{g.fillStyle='#1c1826';g.font=`900 ${H*.62}px Inter, Arial, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('2.2 m · antennae down',W/2,H*.54)}})
  // slow bubbles rising in all three tanks
  const n=42,im=new T.InstancedMesh(new T.OctahedronGeometry(.07,0),new T.MeshBasicMaterial(),n),o=new T.Object3D(),col=new T.Color()
  for(let i=0;i<n;i++)im.setColorAt(i,col.set(TANKS[i%3][3]))

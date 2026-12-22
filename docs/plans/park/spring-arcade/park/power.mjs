@@ -15,7 +15,8 @@ const X0=-152,Z0=-44,NX=226,NZ=142,LEVELS=['0','1','2','B'],N=NX*NZ
 const bytes=new Uint8Array(N*4).fill(255)
 const texture=new T.DataTexture(bytes,NX,NZ,T.RGBAFormat);texture.magFilter=texture.minFilter=T.LinearFilter;texture.needsUpdate=true
 /** Uniforms the lens reads. `on` is 0 while everything is lit, so the check costs nothing then. `torch` lights what the crew member faces. */
-export const power={uPower:{value:texture},uPowerOn:{value:0},uTorch:{value:0}}
+/** `uWork` is the shift's own light: the cart's lamp and the scanner's cone, both 0 for visitors. */
+export const power={uPower:{value:texture},uPowerOn:{value:0},uTorch:{value:0},uWork:{value:new T.Vector2()}}
 
 const region=LEVELS.map(()=>new Uint8Array(N)),level=LEVELS.map(()=>new Float32Array(N).fill(1)),goal=LEVELS.map(()=>new Float32Array(N).fill(1)),wait=LEVELS.map(()=>new Float32Array(N))
 const names=['out'],parent=['out']

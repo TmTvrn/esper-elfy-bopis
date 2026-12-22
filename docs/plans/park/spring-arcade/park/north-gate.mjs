@@ -1,7 +1,7 @@
 // East Gate: the claim desk and its hatch, two staffed tills, two pay posts and the arch out to the Rail.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero,lean} from './north-lean.mjs'
 const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',GO='#f0bd55',GO2='#94642a',WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6'
 const star=(r,k=.42,n=8)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 const parcel=(b,x,y,z,w,h,d,c,ry=0)=>b.at(x,y,z,ry,()=>{b.chamfer(w,h,d,0,h/2,0,{c:[mix(c,'#3a2038',.25),c],r:.012});b.box(w+.004,.03,d*.22,0,h-.012,0,{c:'#ffe9c0'});b.box(.1,.07,.01,w*.18,h*.55,-d/2-.004,{c:'#fff6e0'});b.box(.05,.02,.012,w*.18,h*.6,-d/2-.006,{c:CORAL})})
@@ -13,7 +13,7 @@ function body(b,w,d){
  b.box(w-.1,.03,.02,0,.17,-d/2+.0,{c:WARM,glow:true})
 }
 const screen=(b,x,y,z,a,w=.34,h=.24)=>b.at(x,y,z,a,()=>{b.bar([[0,-.24,.03],[0,0,.03]],.02,{c:GO2,n:6,smooth:false});b.chamfer(w,h,.035,0,0,0,{c:'#1b1830',r:.01});b.box(w-.04,h-.04,.01,0,0,-.02,{c:['#0f5f68','#49d6cf'],glow:true});for(let i=0;i<3;i++)b.box((w-.12)*(1-.25*i),.018,.01,-.03*i,.05-.05*i,-.027,{c:'#fff6da',glow:true})})
-define('north_till',b=>{
+define('north_till',b=>{lean(b);
  body(b,1.5,.8)
  b.box(.62,.02,.5,.25,1.04,-.02,{c:'#1b1830'});for(let i=0;i<6;i++)b.box(.56,.015,.05,.25,1.055,-.22+i*.08,{c:'#5a5478'});b.box(.3,.02,.2,-.18,1.05,-.05,{c:AQ,glow:true})
  screen(b,-.48,1.36,.12,PI);screen(b,-.48,1.34,-.06,0,.24,.18)
@@ -24,7 +24,7 @@ define('north_till',b=>{
  // small things to add at the last minute, on two stepped trays
  for(let j=0;j<2;j++){b.box(.7,.03,.14,-.33,.42+.24*j,-.5+.05*j,{c:GO});for(let i=0;i<5;i++)b.ball(.055,-.6+i*.135,.49+.24*j,-.5+.05*j,{c:[CORAL,'#ffd24a',TE3,'#b49ae0','#ff9ab4'][(i+j*2)%5],detail:0,s:[1,1.25,1]})}
 })
-define('north_selfpay',b=>{b.lathe([[.3,0],[.28,.05],[.1,.12],[.09,.8],[.16,.9]],0,0,0,{c:[TE1,TE],n:8});b.chamfer(.62,.08,.46,0,.93,0,{c:[PLUM,PLUM2]});b.box(.3,.015,.24,-.08,.98,-.04,{c:AQ,glow:true});b.bar([[.0,.95,.17],[.0,1.6,.17]],.035,{c:GO,n:6,smooth:false})
+define('north_selfpay',b=>{lean(b);b.lathe([[.3,0],[.28,.05],[.1,.12],[.09,.8],[.16,.9]],0,0,0,{c:[TE1,TE],n:8});b.chamfer(.62,.08,.46,0,.93,0,{c:[PLUM,PLUM2]});b.box(.3,.015,.24,-.08,.98,-.04,{c:AQ,glow:true});b.bar([[.0,.95,.17],[.0,1.6,.17]],.035,{c:GO,n:6,smooth:false})
  b.at(0,1.42,.1,0,()=>{b.chamfer(.42,.54,.06,0,0,0,{c:'#1b1830',r:.02,rx:.12});b.box(.36,.46,.01,0,0,-.037,{c:['#0f5f68','#49d6cf'],glow:true,rx:.12});b.slab(star(.08),.01,0,.09,-.05,{c:'#fff6da',glow:true});b.box(.22,.05,.01,0,-.12,-.045,{c:'#ffd24a',glow:true,rx:.12})})
  b.chamfer(.1,.16,.06,.24,1.02,-.12,{c:'#2a2440',rx:-.5});b.ball(.07,0,1.78,.17,{c:'#8ee05a',glow:true,detail:1});b.cyl(.075,.03,0,1.7,.17,{c:GO,n:8})})
 function claim(b){

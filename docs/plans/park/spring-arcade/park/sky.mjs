@@ -16,21 +16,21 @@ export const isNight=h=>h>=19.05||h<5.9
 // top, high, low, rim: the sky at 70, 32, 12 and 2 degrees. belt: the horizon opposite a low sun, and how much of it. key: the sun or moon and its strength. amb: light from above,
 // from below, strength. relit: how much the far peaks answer to the real sun. n: how much of the night paint is on.
 const NIGHT={n:1,stars:1,planet:1,top:'#0a0d2e',high:'#161a4c',low:'#2c2a70',rim:'#51428e',belt:'#51428e',beltK:0,halo:'#9fc4ff',haloK:.2,cloud:'#3a3a72',under:'#241f4e',peak:'#2b2b62',mist:'#2f2c6c',haze:.34,relit:.5,
- key:'#a9d4ee',keyK:.62,amb:['#5e70b8','#241a3c',.4],fog:['#1a1a44',70,300],indoor:[1.25,1.1,1.5],lamp:1.05,shine:.85,glow:.9,air:[.0066,.0006,.03,.003],out:1,shade:.85,paint:[.24,.27,.46],side:.34}
+ key:'#a9d4ee',keyK:.62,amb:['#5e70b8','#241a3c',.4],fog:['#1a1a44',70,300],indoor:[.74,.68,1.18],lamp:1.12,eve:1,shine:.85,glow:.9,air:[.0066,.0006,.03,.003],out:1,shade:.85,paint:[.24,.27,.46],side:.34}
 const TABLE=[
  {h:0,...NIGHT},{h:4.7,...NIGHT},
  {h:6.3,n:.3,stars:.12,planet:.5,top:'#4656b0',high:'#9a94e0',low:'#f6aebf',rim:'#ffdcae',belt:'#c3a6e6',beltK:.8,halo:'#ffd3a0',haloK:.9,cloud:'#ffd9cf',under:'#b79fe0',peak:'#b7a0d8',mist:'#f0b4c4',haze:.36,relit:.8,
-  key:'#ffc79c',keyK:1.15,amb:['#cdc6ff','#a07a92',1.2],fog:['#dcb0c6',90,320],indoor:[.64,.58,.79],lamp:1,shine:1,glow:.78,air:[.007,.0014,.03,.0026],out:.75,shade:1,paint:[.86,.72,.8],side:.55},
+  key:'#ffc79c',keyK:1.15,amb:['#cdc6ff','#a07a92',1.2],fog:['#dcb0c6',90,320],indoor:[.7,.63,.88],lamp:1,eve:.45,shine:1,glow:.78,air:[.007,.0014,.03,.0026],out:.75,shade:1,paint:[.86,.72,.8],side:.55},
  {h:9,n:0,stars:0,planet:.28,top:'#4a62c4',high:'#5fa6ee',low:'#a9e0f2',rim:'#fff0c8',belt:'#d8e4f6',beltK:.35,halo:'#fff0c8',haloK:.6,cloud:'#ffffff',under:'#f1ecff',peak:'#f2f0ff',mist:'#bfe3f2',haze:.12,relit:.4,
-  key:'#ffe3b4',keyK:1.75,amb:['#ecf3ff','#cc969a',1.8],fog:['#b9dcea',130,345],indoor:[.67,.61,.8],lamp:1,shine:1,glow:.7,air:[.005,.0016,.03,.0018],out:.35,shade:1,paint:[1,.97,.95],side:.25},
+  key:'#ffe3b4',keyK:1.75,amb:['#ecf3ff','#cc969a',1.8],fog:['#b9dcea',130,345],indoor:[.82,.76,.92],lamp:1,eve:0,shine:1,glow:.7,air:[.005,.0016,.03,.0018],out:.35,shade:1,paint:[1,.97,.95],side:.25},
  {h:12.5,n:0,stars:0,planet:.2,top:'#4848ae',high:'#4d96ec',low:'#82d7f5',rim:'#ffebbd',belt:'#ffebbd',beltK:0,halo:'#fff3d0',haloK:.45,cloud:'#ffffff',under:'#ffffff',peak:'#ffffff',mist:'#aed7e8',haze:0,relit:.15,
-  key:'#ffe6bc',keyK:1.78,amb:['#f3f7ff','#d09599',1.93],fog:['#aed7e8',142,354],indoor:[.68,.615,.8],lamp:1,shine:1,glow:.7,air:[.0045,.0016,.03,.0016],out:.3,shade:1,paint:[1,1,1],side:0},
+  key:'#ffe6bc',keyK:1.78,amb:['#f3f7ff','#d09599',1.93],fog:['#aed7e8',142,354],indoor:[.86,.8,.95],lamp:1,eve:0,shine:1,glow:.7,air:[.0045,.0016,.03,.0016],out:.3,shade:1,paint:[1,1,1],side:0},
  {h:15,n:0,stars:0,planet:.2,top:'#4848ae',high:'#4d96ec',low:'#82d7f5',rim:'#ffebbd',belt:'#ffebbd',beltK:0,halo:'#fff3d0',haloK:.45,cloud:'#ffffff',under:'#ffffff',peak:'#ffffff',mist:'#aed7e8',haze:0,relit:.15,
-  key:'#ffe6bc',keyK:1.78,amb:['#f3f7ff','#d09599',1.93],fog:['#aed7e8',142,354],indoor:[.68,.615,.8],lamp:1,shine:1,glow:.7,air:[.0045,.0016,.03,.0016],out:.3,shade:1,paint:[1,1,1],side:0},
+  key:'#ffe6bc',keyK:1.78,amb:['#f3f7ff','#d09599',1.93],fog:['#aed7e8',142,354],indoor:[.86,.8,.95],lamp:1,eve:0,shine:1,glow:.7,air:[.0045,.0016,.03,.0016],out:.3,shade:1,paint:[1,1,1],side:0},
  {h:17.9,n:.06,stars:0,planet:.42,top:'#4a50b8',high:'#9d8fe0',low:'#ffb896',rim:'#ffdf93',belt:'#e59ac6',beltK:.92,halo:'#ffc46a',haloK:1,cloud:'#ffe0b8',under:'#d79ac8',peak:'#f0b8b8',mist:'#ffbe96',haze:.28,relit:.85,
-  key:'#ffb866',keyK:2.1,amb:['#d6c6ff','#c67c86',1.4],fog:['#e8b4a4',105,330],indoor:[.67,.6,.8],lamp:1,shine:1,glow:.78,air:[.0075,.0022,.03,.0028],out:.6,shade:1,paint:[1,.78,.74],side:.8},
+  key:'#ffb866',keyK:2.1,amb:['#d6c6ff','#c67c86',1.4],fog:['#e8b4a4',105,330],indoor:[.76,.67,.86],lamp:1,eve:.16,shine:1,glow:.78,air:[.0075,.0022,.03,.0028],out:.6,shade:1,paint:[1,.78,.74],side:.8},
  {h:19.25,n:.35,stars:.25,planet:.85,top:'#2a2674',high:'#7a4cc0',low:'#e8729e',rim:'#ffac78',belt:'#9a5fbe',beltK:.85,halo:'#ff9a5c',haloK:1,cloud:'#f59ac0',under:'#7450b0',peak:'#8a64b4',mist:'#a85ca8',haze:.4,relit:.9,
-  key:'#ff9c78',keyK:.85,amb:['#a98ff0','#6e4276',1.02],fog:['#8c5ca4',95,310],indoor:[.82,.73,.98],lamp:1.02,shine:.95,glow:.86,air:[.0074,.0014,.03,.003],out:.95,shade:1,paint:[.6,.45,.7],side:.5},
+  key:'#ff9c78',keyK:.85,amb:['#a98ff0','#6e4276',1.02],fog:['#8c5ca4',95,310],indoor:[.76,.68,1.04],lamp:1.06,eve:.72,shine:.95,glow:.86,air:[.0074,.0014,.03,.003],out:.95,shade:1,paint:[.6,.45,.7],side:.5},
  {h:20.5,...NIGHT},{h:24,...NIGHT}
 ]
 for(const k of TABLE)for(const [n,v] of Object.entries(k)){

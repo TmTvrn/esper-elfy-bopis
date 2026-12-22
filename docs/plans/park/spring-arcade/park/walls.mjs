@@ -56,13 +56,19 @@ function trimHidden(g){
 function part(key,build,ground=true,hide=true){
  let g=cache.get(key); if(!g){const b=lean();build(b);g=b.done(ground);if(hide)trimHidden(g);cache.set(key,g)} return g
 }
+// Piles are typed arrays that double when full, so nothing is collected as a list of numbers first.
+const heap=()=>({P:new Float32Array(3072),C:new Float32Array(3072),n:0})
+const room=(a,n)=>{if(n<=a.P.length)return;const len=Math.max(n,2*a.P.length);for(const k of ['P','C']){const x=new Float32Array(len);x.set(a[k]);a[k]=x}}
 // Copy a built part into the pile for land+level: turned by ang, stretched by sx/sy, origin at park (x,y,z).
 function stamp(g,pile,x,y,z,ang=0,sx=1,sy=1){
- let p=piles.get(pile); if(!p){p={solid:[[],[]],glow:[[],[]],glass:[[],[]]};piles.set(pile,p)}
+ let p=piles.get(pile); if(!p){p={solid:heap(),glow:heap(),glass:heap()};piles.set(pile,p)}
  const c=cos(ang),s=sin(ang),o=V(x,y,z)
  for(const k of ['solid','glow','glass'])if(g[k]){
-   const P=g[k].attributes.position.array,C=g[k].attributes.color.array,[op,oc]=p[k]
-   for(let i=0;i<P.length;i+=3){const X=P[i]*sx,Z=P[i+2];op.push(o.x+X*c+Z*s,o.y+P[i+1]*sy,o.z-X*s+Z*c);oc.push(C[i],C[i+1],C[i+2])}
+   const P=g[k].attributes.position.array,C=g[k].attributes.color.array,a=p[k]
+   room(a,a.n+P.length)
+   const op=a.P,oc=a.C
+   for(let i=0,n=a.n;i<P.length;i+=3,n+=3){const X=P[i]*sx,Z=P[i+2];op[n]=o.x+X*c+Z*s;op[n+1]=o.y+P[i+1]*sy;op[n+2]=o.z-X*s+Z*c;oc[n]=C[i];oc[n+1]=C[i+1];oc[n+2]=C[i+2]}
+   a.n+=P.length
  }
  return g.tris
 }
@@ -70,8 +76,9 @@ export function finishWalls(){
  const mats={solid,glow:lit,glass}; let tris=0, draws=0
  for(const [key,p] of piles){
    const [land,level]=key.split('|'),group=ctx.group((level.startsWith('doors')?'':'walls')+level)
-   for(const k of ['solid','glow','glass']){const [P,C]=p[k];if(!P.length)continue
-     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.computeVertexNormals();g.computeBoundingSphere()
+   for(const k of ['solid','glow','glass']){const {n}=p[k];if(!n)continue
+     const P=p[k].P.slice(0,n),C=p[k].C.slice(0,n)
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('color',new T.BufferAttribute(C,3));g.computeVertexNormals();g.computeBoundingSphere()
      const m=new T.Mesh(g,mats[k]);m.name='walls_'+land+'_'+k;group.add(m);tris+=P.length/9;draws++
    }
  }
@@ -949,12 +956,14 @@ function trimUnder(g){
  if(g.under)return g;g.under=true
  for(const k of ['solid','glow'])if(g[k]){const P=g[k].attributes.position.array,C=g[k].attributes.color.array,p=[],c=[]
   for(let i=0;i<P.length;i+=9){const ax=P[i+3]-P[i],ay=P[i+4]-P[i+1],az=P[i+5]-P[i+2],bx=P[i+6]-P[i],by=P[i+7]-P[i+1],bz=P[i+8]-P[i+2],nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx,a=Math.hypot(nx,ny,nz)
-   if(a<4e-5||(ny/a<-.95&&Math.max(P[i+1],P[i+4],P[i+7])<.75))continue
+   if(a<4e-5||(ny/a<-.95&&Math.max(P[i+1],P[i+4],P[i+7])<.75)||(Math.abs(ny/a)<.2&&Math.max(P[i+1],P[i+4],P[i+7])<.2&&Math.max(P[i+1],P[i+4],P[i+7])-Math.min(P[i+1],P[i+4],P[i+7])<.026))continue // undersides, and the edges of floor paint
    for(let j=0;j<9;j++){p.push(P[i+j]);c.push(C[i+j])}}
   const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));q.setAttribute('color',new T.Float32BufferAttribute(c,3));q.computeVertexNormals();g[k]=q}
  g.tris=['solid','glow','glass'].reduce((s,k)=>s+(g[k]?g[k].attributes.position.count/3:0),0);return g
 }
-export const fit=(key,build,land,level,x,y,z,ang=0,ground=true)=>{const g=part(key,build,ground,false);if((land==='crew'||land==='under')&&ctx.P&&Math.abs(y-ctx.P.levels[level])<.3)trimUnder(g);return stamp(g,pal(land).k+'|'+level,x,y,z,ang)}
+// Crew pieces that hang flat on a wall also lose their backs.
+const HUNG=/^(wel|wash|recv|mural|bk\|(notice|freezers|flow|permit|sleep|sketch|mirror|hooks|orders)|st\|(lost|ours|holes)|tide\|end|shift\|wall|mt\|parts)/
+export const fit=(key,build,land,level,x,y,z,ang=0,ground=true)=>{const g=part(key,build,ground,HUNG.test(key));if((land==='crew'||land==='under')&&ctx.P&&Math.abs(y-ctx.P.levels[level])<.3)trimUnder(g);return stamp(g,pal(land).k+'|'+level,x,y,z,ang)}
 
 // ------------------------------------------------------------------ review sheet
 export const SHEET={lands:['tide','star','pipe','dig','yard','market','clock','collect','midway','paper','cloud','orchard','crew','under'],kinds:['niche','shop','works','living','relief','plain']}

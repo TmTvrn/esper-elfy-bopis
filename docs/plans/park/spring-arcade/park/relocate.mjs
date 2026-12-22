@@ -24,14 +24,17 @@ export const levelOf=name=>/([012BG])$/.exec(name)?.[1]
 let table=[], byId={}, still=true
 export const report={moved:0,dropped:0,loose:new Map(),split:0}
 export function setRegions(list){
- table=list.map(region); byId=Object.fromEntries(table.map(r=>[r.id,r])); still=table.every(r=>r.still)
+ table=list.map(region);floors.clear(); byId=Object.fromEntries(table.map(r=>[r.id,r])); still=table.every(r=>r.still)
 }
 export const regionById=id=>byId[id]
 // Which regions could own a point: the one it stands well inside, or every one within 0.6 m of it.
+// (this is asked for every triangle of a split mesh, so each floor's regions are picked out once)
+const floors=new Map()
 function claims(l,x,y,z){
  let core=null; const near=[]
- for(const r of table){
-   if(r.l!==l||r.y&&(y<r.y[0]||y>r.y[1]))continue
+ let floor=floors.get(l);if(!floor)floors.set(l,floor=table.filter(r=>r.l===l))
+ for(const r of floor){
+   if(r.y&&(y<r.y[0]||y>r.y[1]))continue
    const t=inset(r.b,x,z)
    if(t<-PAD)continue
    near.push([r,t])
@@ -57,9 +60,10 @@ export function assign(elements){
    else{e.near=near;open.push(e)}
  }
  if(!open.length)return elements
- const order=[...elements].sort((a,b)=>a.seq-b.seq), at=new Map(order.map((e,i)=>[e,i]))
+ const order=[...elements].sort((a,b)=>a.seq-b.seq)
+ for(let i=0;i<order.length;i++)order[i].nth=i
  for(const e of open){
-   const i=at.get(e), ok=o=>o&&!o.near&&o.r&&e.near.some(([r])=>r===o.r)
+   const i=e.nth, ok=o=>o&&!o.near&&o.r&&e.near.some(([r])=>r===o.r)
    let pick=null
    for(let k=1;k<400&&!pick;k++){
      const a=order[i-k],b=order[i+k]

@@ -14,6 +14,7 @@ import {treeStation} from './tree-station.mjs'
 import {arrival} from './arrival.mjs'
 import {skyCoach} from './sky-coach.mjs'
 import {quick} from './park/quick.mjs'
+import {fastPicture} from './park/fast.mjs'
 import {lean,lostPicture} from './park/lean.mjs'   // keeps page memory down: without it the textures are held twice
 import {fit,seats} from './fittings.mjs'
 import {signs} from './signs.mjs'
@@ -50,6 +51,7 @@ import {night as streetNight} from './park/surfaces.mjs'
 import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound.mjs'
 import {headcount} from './park/motion.mjs'
 import {page} from './park/page.mjs'
+import {film} from './park/film.mjs'
 import {LAKE,WALK} from './park/shore.mjs'
 import {icon,emblem} from './park/signage.mjs'
 import {PIER,LOOKOUT} from './park/lake.mjs'
@@ -333,9 +335,9 @@ const ready=castReady().then(()=>{moveObjects();prune(world);world.updateMatrixW
 prune(world)
 world.updateMatrixWorld(true)
 wireLight(world)
+buildPower(ctx.P)   // first: the evening light asks which land a lamp hangs in
 const filled=fillField(world),castSun=sunShadow(renderer,sun,world),lens=makeLens(renderer)
 const tune=tuner({lens,resize:()=>resize()})
-buildPower(ctx.P)
 // Draws only what can be seen (park/quick.mjs). ?whole draws everything, for comparisons.
 const visible=location.search.includes('whole')?Object.assign((c,render)=>render(),{reset(){},probe:()=>({ms:0}),stats:{}}):quick(world,{cam})
 const paint=()=>renderer.render(world,cam)
@@ -492,6 +494,7 @@ function tick(t){
  if(motion){stepClock(clock+Math.max(0,Math.min(.1,(t-prev)/1000))) /* a first frame can be stamped before prev */;dirty=true}
  const speed=Math.min(.08,(t-prev)/1000)*(key.ShiftLeft?9:3)
  prev=t
+ tour.step(t)
  let f=(+!!key.KeyW)-(+!!key.KeyS),r=(+!!key.KeyD)-(+!!key.KeyA),h=(+!!key.KeyE)-(+!!key.KeyQ)
  if(!seated&&(f||r||h)){
    const v=V((sin(yaw)*f+cos(yaw)*r)*speed,h*speed,(cos(yaw)*f-sin(yaw)*r)*speed)
@@ -594,7 +597,17 @@ function setHour(h){
  if(turn)return lighting()
  day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);mood({day,cut,plain,sun,lens});dirty=true
 }
-window.study={reset(){visible.reset();dirty=true},get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,march,marchOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
+const fast=fastPicture({tune,lens,sun,castSun,visible,world,changed:()=>{dirty=true}})
+if(!location.search.includes('still'))ready.then(()=>fast.start())
+// The tour (park/film.mjs) moves this camera and sets this hour; the page has its button.
+const tour=film({canvas,draw,hour:setHour,ready:()=>!work.on,home:()=>$('home').click(),props:{turn,march,finale,motion:on=>{if(motion!==on)$('motion').click()}},
+ pose(l,at,to,fov){
+   if(l!==deck||cut||seated){deck=l;cut=false;seated=null;show()}
+   origin=to.clone();const d=to.clone().sub(at);range=d.length();d.normalize();yaw=Math.atan2(d.x,-d.z);tilt=Math.asin(d.y)
+   cam.near=T.MathUtils.clamp(range*.006,.045,1.2);cam.position.copy(at);cam.fov=fov;cam.updateProjectionMatrix();aim()
+ },
+ left(name,words){$('title').textContent=name;$('tag').textContent=deck==='all'?'Whole site':levels[deck];$('key').textContent=words}})
+window.study={film:tour,fast,reset(){visible.reset();dirty=true},get leaned(){return leaned},visible,culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,march,marchOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true},work(cart,scan){power.uWork.value.set(cart,scan);dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
 // The page round the park: opening card, map, places.
 const shoreline={lake:LAKE,walk:WALK,pier:PIER,lookout:LOOKOUT,beach:[48.8,-28.4,14.5,8.2]}
 page({ctx,cam,views,levels,choose,state:()=>({deck,cut}),shore:shoreline,painter:{icon,emblem},friends:FIGURES,prizes:PRIZE_NAMES})

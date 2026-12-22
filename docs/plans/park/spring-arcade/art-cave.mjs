@@ -856,24 +856,6 @@ export default function build(){
  fan(maker(0,0,.018),centerPlate,['#47122d','#95293d'],'#611825')
  label(-5.148,1.737,60.25,1.184,.177,true)
  for(const side of [-1,1])fan(maker(.619*side,0,.044),ring(west(-5.147,1.739,60.25-.619*side),.022,.022,0,6),gold,'#ffe69a')
- // Windowed clip fronts with grippers, pins and a sample geode in each tray.
- for(let k=0;k<2;k++){
-   const z=59.5625+k*.515,c=k?'#404ab1':'#189077'
-   B(-5.208,1.345,z,.028,.517,.49,c,0,0,0,true)
-   B(-4.981,1.608,z,.461,.018,.488,c)
-   B(-4.981,1.351,z-.244,.461,.498,.014,c)
-   B(-5.224,1.282,z,.014,.283,.422,'#201534')
-   B(-5.225,1.514,z,.015,.115,.454,'#261d45')
-   label(-5.242,1.516,z,.448,.101,false)
-   for(const s of [-1,1]){
-     const zz=z+s*.139
-     B(-5.248,1.291,zz,.034,.171,.044,'#ffc737',s*.503,0,0,true)
-     B(-5.242,1.346,zz-s*.067,.027,.124,.044,'#df7b20',-s*1.01,0,0,true)
-     B(-5.264,1.314,zz,.021,.044,.043,'#efe1ac')
-     B(-5.251,1.216,zz-s*.043,.033,.041,.089,'#ff7528')
-   }
-   shard(west(-5.258,1.271,z),0,-.092,.034,.112,.066,0,k?grape:teal,k?candy:mint)
- }
  // Twin Claws. The open knuckles and hex centre read through from the aisle.
  const clawZ=60.598
  for(const s of [-1,1]){

@@ -132,6 +132,13 @@ def figs_():
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='2',x=x,y=y,z=z,ang=ang,text=text,**k))
     hang=lambda land,x,z,ang,lines,y=2.95:signs.append(dict(kind='hang',land=land,level='2',x=x,y=y,z=z,ang=ang,drop=1.2,lines=[dict(text=t,arrow=a,icon=i) for t,a,i in lines]))
+    # the brass line once round the ring, bulging with the walk in the south
+    ring=[]
+    for k in range(73):
+        a=pi/2-k*pi*2/72;x,z=16.2*cos(a),28+16.2*sin(a)
+        if z<16.2 and abs(x)<11:x,z=x*1.055,28+(z-28)*1.055
+        ring.append([round(x,2),round(z,2)])
+    routes.append(dict(level='2',path=ring))
     hang('orchard',4.6,46.9,S_,[('Sky Train',-pi/2,'train'),('High Orchard',3*pi/4,'info')])
     hang('cloud',-20.4,14.4,E_,[('Quiet Garden',0,'info'),('Cloud Room',pi/4,'info')])
     s('shop','star',-16.3,4.35,12.2,N,'Opal Atelier');s('shop','cloud',-25.72,4.55,31.6,E_,'Cloud Room');s('shop','orchard',30.7,4.75,34.55,S_,'High Orchard')

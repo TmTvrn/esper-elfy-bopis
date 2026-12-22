@@ -4,6 +4,7 @@
 // Groups are named by level: toys30 (y 0), toys31 (y 6, unused), toys32 (y 12.08). Rough blockout: flat colours, primitives and
 // canvas plates drawn in code (no source image is copied). Presentation only: no layout.json item, stock row or schedule row is touched.
 // Original names and art only: no humans, no Earth animals, no real marks, the Esper Elfy logo stays out.
+import {thin} from './park/thin.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import mgLogo from './logos/mothgoo-logo.png?inline'
@@ -1680,7 +1681,7 @@ export default function build(){
    else g.setAttribute('color',new T.Float32BufferAttribute(b.c,b===shell?3:4))
    g.setIndex(b.i)
    const obj=new T.Mesh(g,material)
-   obj.name='Night Sweep · '+name
+   obj.name='Night Sweep · '+name;if(b===shell)thin(obj)
    obj.position.copy(V(GHOUL.x,F0,GHOUL.z));obj.rotation.y=W
    G.add(obj)
   }

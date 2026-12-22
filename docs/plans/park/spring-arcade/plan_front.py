@@ -1,3 +1,4 @@
+import math
 """Level 0 from the front door to the spring and the west plaza. Owner of this file: the Front seat.
 Four places: the Keel (the way in, under the hull of the sixth boat), the Post Office (tills, collection, guest care),
 Pipe Row (the Sluice and its water works) and the Lagoon (reeds, baths, the clean pool). What is modelled new for them
@@ -6,7 +7,7 @@ from plankit import *
 W_=box(-40,0,13,41).union(box(-40,41,-14,52.5))
 
 def lay():
-    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding()
+    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings()
 
 def floors():
     area0=guest('0');area=area0.intersection(W_)
@@ -40,6 +41,8 @@ def floors():
     medals.append(dict(land='tide',level='0',x=.4,z=12.6,r=1.0))
     medals.append(dict(land='star',level='0',x=-17.3,z=11.5,r=1.15))
     medals.append(dict(land='pipe',level='0',x=-17.4,z=28,r=1.2))
+    # Half-rounds of other paving beside the way in, for people who stop to watch the spring.
+    for s in (-1,1):courts.append(dict(land='tide',level='0',x=s*10.9,z=17.1,ang=s*.7854,r=2.3,rows=3))
     dress('star','0','ST-SW','ST-P',door='N')
     dress('pipe','0','FL-SW','DW-SW','MEP0','GREASE')
     dress('pipe','0','PL-W')
@@ -185,6 +188,18 @@ def people():
     G(-19.0,40.0,0,'friends',19)
     crowds.append(dict(level='0',seed=21,spots=[dict(x=5.6,z=1.0,ang=NORTH,pose='sit'),dict(x=6.35,z=1.0,ang=NORTH,pose='sit',age='child'),dict(x=5.3,z=7.2,ang=SOUTH,pose='sit'),dict(x=6.15,z=7.2,ang=SOUTH,pose='sit',age='child')]))
 
+def stamps():
+    """The passport's fourteen posts, each where a guest pauses: by a map or a bench. The arm is its own part, so it can move."""
+    for land,level,x,z,ang in (('tide','0',12.8,49.01,0),('star','0',38.02,10.1,-pi/2),('pipe','0',-27.0,36.4,pi),('dig','0',-37.2,54.4,pi),
+            ('yard','0',16.4,53.09,pi),('market','1',14.9,11.01,pi),('clock','1',-26.41,57.65,0),('collect','1',0.8,54.04,pi),('midway','1',19.4,30.81,pi),
+            ('paper','2',13.5,12.5,pi),('cloud','2',-21.75,33.22,pi),('orchard','2',11.7,42.89,0),('crew','0',-41.0,26.0,-pi/2),('under','B',-49.15,34.6,pi/2)):
+        put('stamp',land,level,x,z,ang);put('stamparm',land,level,x,z,ang)
+def seedlings():
+    """One plant in every land: a sprout below, a bush on the Station and the Loop, a young tree in the Attic."""
+    for land,level,x,z in (('tide','0',11.14,50.12),('star','0',38.02,12.1),('pipe','0',-26.61,34.44),('dig','0',-35.24,54.79),('yard','0',14.4,53.09),('market','1',14.9,9.21),
+            ('clock','1',-26.41,55.85),('collect','1',2.65,54.81),('midway','1',19.4,29.01),('paper','2',13.5,14.3),('cloud','2',-19.53,36.55),('orchard','2',13.66,43.28),
+            ('under','B',-50.26,36.26),('crew','0',-41.0,35.3)):
+        put('seedling',land,level,x,z)
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
     for level,land,x,z,ang in (('0','star',-16,13,-pi/2),('0','tide',16.5,37.5,0),('0','pipe',-37.6,18.45,0),('0','pipe',-23.5,22.5,pi),('0','pipe',-27,38,pi),('0','tide',18,28,-pi/2),):put('map',land,level,x,z,ang)
@@ -200,6 +215,37 @@ def signage():
     hang('star',10.4,9.6,WEST,[('Guest care',RIGHT,'firstaid'),('Lockers',pi,None)],y=2.8,drop=.8)
     hang('pipe',-19.0,30.2,NORTH,[('Post Office',AHEAD,'cart'),('Way out',AHEAD,'exit')],drop=2.0)
     hang('tide',-20.0,39.8,SOUTH,[('Reed baths',AHEAD,'wc'),('Agate Lagoon',LEFT,None)],drop=2.0)
+    # Upstairs: the same board at the four corners of each ring and opposite each public lift, and the two bathroom
+    # names over their doors in the Attic. Arrows follow the walk (redesign/r5/touch/gen.mjs).
+    for level,land,x,z,ang,lines in (
+        ('1','market',-10,14,-3*pi/4,[('Toilets',-pi/4,'wc'),('Lifts',pi,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
+        ('1','midway',10,14,-pi/4,[('Toilets',pi/4,'wc'),('Lifts',0,'lift'),('Tills',-3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('1','clock',-10,42,-pi/4,[('Toilets',-pi/4,'wc'),('Lifts',0,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
+        ('1','collect',10,42,-3*pi/4,[('Toilets',pi,'wc'),('Lifts',pi,'lift'),('Tills',3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('2','paper',-10,14,-3*pi/4,[('Toilets',pi,'wc'),('Lifts',pi,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
+        ('2','orchard',10,14,-pi/4,[('Toilets',0,'wc'),('Lifts',0,'lift'),('Tills',-3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('2','cloud',-10,42,-pi/4,[('Toilets',0,'wc'),('Lifts',0,'lift'),('Tills',pi,'cart'),('Way out',pi,'exit')]),
+        ('2','orchard',10,42,-3*pi/4,[('Toilets',pi,'wc'),('Lifts',pi,'lift'),('Tills',3*pi/4,'cart'),('Way out',0,'exit')]),
+        ('1','market',-19.3,28,-pi/2,[('Toilets',-pi/4,'wc'),('Tills',pi/2,'cart'),('Way out',pi/2,'exit')]),
+        ('1','midway',19.3,28,pi/2,[('Toilets',-3*pi/4,'wc'),('Tills',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
+        ('1','collect',0,47.3,pi,[('Toilets',pi/2,'wc'),('Tills',pi/2,'cart'),('Way out',pi/4,'exit')]),
+        ('2','cloud',-19.3,28,-pi/2,[('Toilets',-pi/4,'wc'),('Tills',pi/2,'cart'),('Way out',pi/2,'exit')]),
+        ('2','orchard',19.3,28,pi/2,[('Toilets',-3*pi/4,'wc'),('Tills',-pi/2,'cart'),('Way out',-pi/2,'exit')]),
+        ('2','orchard',0,47.3,pi,[('Toilets',pi/2,'wc'),('Tills',pi/2,'cart'),('Way out',pi/4,'exit')]),):
+        signs.append(dict(kind='hang',land=land,level=level,x=x,y=2.95,z=z,ang=ang,drop=1.2,lines=[dict(text=t,arrow=a_,icon=i) for t,a_,i in lines]))
+        way={t:math.atan2(math.sin(a_-ang),math.cos(a_-ang)) for t,a_,i in lines}      # the same arrows, painted underfoot
+        signs.append(dict(kind='disc',land=land,level=level,x=x,y=.02,z=z,ang=0,shell=way['Toilets'],till=way['Tills'],out=way['Way out']))
+    signs.append(dict(kind='shop',land='cloud',level='2',x=-17.5,y=3.66,z=52.1,ang=pi,text='Reed Baths'))
+    signs.append(dict(kind='shop',land='orchard',level='2',x=30.4,y=3.9,z=11.6,ang=pi,text='Pond Baths'))
+    # Beside every public stair door on every landing: where the flight goes. One name per place, as on the big signs.
+    for x0,z0,door,names,lands_ in ((-40,0,1,('Star Post','Canopy Market','Cloud Room'),('star','market','cloud')),(-40,43,-1,('Tide Court','Clockwork Garden','Cloud Room'),('tide','clock','cloud')),
+            (35.5,0,1,('Star Post','The Midway','High Orchard'),('star','midway','orchard')),(35.5,43,-1,('Tumble Yard','The Midway','High Orchard'),('yard','midway','orchard')),
+            (22,0,1,('Star Post','The Midway','Paper Lane'),('star','midway','paper'))):
+        for l in range(3):
+            z,ang=(z0+9.2,pi) if door>0 else (z0-.2,0)
+            signs.append(dict(kind='stairs',land=lands_[l],level=str(l),crest=lands_[min(l+1,2)],x=x0+2.25+1.68,y=1.62,z=z,ang=ang,
+                              up=names[l+1] if l<2 else None,down=names[l-1] if l else None))
+            if l:signs.append(dict(kind='refuge',land=lands_[l],level=str(l),x=x0+2.25-1.68,y=0,z=z,ang=ang))
     sign('door','tide',-6.3,1.6,11.86,NORTH,'Crew only')
     for i,x in enumerate((-33.72,-31.32,-28.92,-26.52,-24.12,-21.72)):sign('floor','star',x,0,9.7,0,str(i+1))
 

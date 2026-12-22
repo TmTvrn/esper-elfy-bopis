@@ -15,23 +15,28 @@ export const mix=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString
 // The builder. Every call takes an options object: c colour, or [bottom, top] for a vertical fade; glow or glass to pick the
 // material; rx ry rz turn (radians, in that order about the primitive's own centre); s or [sx,sy,sz] scale.
 export function builder(){
- const parts={solid:[[],[]],glow:[[],[]],glass:[[],[]]}, m=new T.Matrix4(), q=new T.Quaternion(), p=new T.Vector3()
+ // positions and colours go straight into typed arrays that double when full
+ const sheet=()=>({P:new Float32Array(1024),C:new Float32Array(1024),n:0})
+ const parts={solid:sheet(),glow:sheet(),glass:sheet()}, m=new T.Matrix4(), q=new T.Quaternion(), p=new T.Vector3(), turn=new T.Euler(), at0=new T.Vector3(), size=new T.Vector3()
+ const room=(a,n)=>{if(n<=a.P.length)return;const len=Math.max(n,2*a.P.length);for(const k of ['P','C']){const x=new Float32Array(len);x.set(a[k]);a[k]=x}}
  let stack=[new T.Matrix4()]
  function add(geo,x,y,z,o={}){
-   geo=geo.index?geo.toNonIndexed():geo
-   const s=Array.isArray(o.s)?o.s:[o.s||1,o.s||1,o.s||1]
+   const s=Array.isArray(o.s)?o.s:null,k=s?1:o.s||1
    // Model space is x right, y up, z back (north). WebGL looks the other way along z, so z is mirrored once, here.
-   q.setFromEuler(new T.Euler(o.rx||0,o.ry||0,o.rz||0,'YXZ'))
-   m.compose(new T.Vector3(x,y,-z),q,new T.Vector3(...s)).premultiply(stack.at(-1))
-   const pos=geo.attributes.position, [P,C]=parts[o.glow?'glow':o.glass?'glass':'solid']
+   q.setFromEuler(turn.set(o.rx||0,o.ry||0,o.rz||0,'YXZ'))
+   m.compose(at0.set(x,y,-z),q,s?size.set(...s):size.set(k,k,k)).premultiply(stack.at(-1))
+   const pos=geo.attributes.position,ix=geo.index?.array,count=ix?ix.length:pos.count,out=parts[o.glow?'glow':o.glass?'glass':'solid']
+   room(out,out.n+3*count)
+   const {P,C}=out,fade=Array.isArray(o.c),a=rgb(fade?o.c[0]:o.c||'#ffffff'),b2=fade?rgb(o.c[1]):a
    let lo=Infinity,hi=-Infinity
-   if(Array.isArray(o.c)){for(let i=0;i<pos.count;i++){const v=pos.getY(i);lo=Math.min(lo,v);hi=Math.max(hi,v)}}
-   for(let i=0;i<pos.count;i++){
-     let c
-     if(Array.isArray(o.c)){const t=(pos.getY(i)-lo)/(hi-lo||1),a=rgb(o.c[0]),b=rgb(o.c[1]);c=[a.r+(b.r-a.r)*t,a.g+(b.g-a.g)*t,a.b+(b.b-a.b)*t]}
-     else{const a=rgb(o.c||'#ffffff');c=[a.r,a.g,a.b]}
-     p.fromBufferAttribute(pos,i).applyMatrix4(m);P.push(p.x,p.y,p.z);C.push(...c)
+   if(fade){for(let i=0;i<count;i++){const v=pos.getY(ix?ix[i]:i);lo=Math.min(lo,v);hi=Math.max(hi,v)}}
+   for(let i=0,n=out.n;i<count;i++,n+=3){
+     const v=ix?ix[i]:i,t=fade?(pos.getY(v)-lo)/(hi-lo||1):0
+     p.fromBufferAttribute(pos,v).applyMatrix4(m)
+     P[n]=p.x;P[n+1]=p.y;P[n+2]=p.z
+     C[n]=a.r+(b2.r-a.r)*t;C[n+1]=a.g+(b2.g-a.g)*t;C[n+2]=a.b+(b2.b-a.b)*t
    }
+   out.n+=3*count
    return b
  }
  // Long, thin things are cut into six-metre lengths: a face thirty metres long and a finger wide breaks up into stray dots when it is seen edge-on.
@@ -105,16 +110,30 @@ export function builder(){
  }
  b.done=(ground=true)=>{
    const out={}
-   for(const [k,[P,C]] of Object.entries(parts)){
-     if(!P.length)continue
+   let tris=0
+   for(const [k,a] of Object.entries(parts)){
+     if(!a.n)continue
+     const P=a.P.slice(0,a.n),C=a.C.slice(0,a.n)
      // Cheap contact shade: anything standing on the floor darkens over its last 35 cm.
      if(k==='solid'&&ground)for(let i=0;i<P.length;i+=3){const f=.66+.34*clamp(P[i+1]/.35);C[i]*=f;C[i+1]*=f;C[i+2]*=f}
-     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.computeVertexNormals();out[k]=g
+     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('color',new T.BufferAttribute(C,3));g.setAttribute('normal',new T.BufferAttribute(faceNormals(P),3));out[k]=g
+     tris+=P.length/9
    }
-   out.tris=Object.values(parts).reduce((n,[P])=>n+P.length/9,0)
+   out.tris=tris
    return out
  }
  return b
+}
+// what computeVertexNormals gives for loose triangles, without its object for every corner
+function faceNormals(P){
+ const N=new Float32Array(P.length)
+ for(let i=0;i<P.length;i+=9){
+   const bx=P[i+3],by=P[i+4],bz=P[i+5],cx=P[i+6]-bx,cy=P[i+7]-by,cz=P[i+8]-bz,ax=P[i]-bx,ay=P[i+1]-by,az=P[i+2]-bz
+   let x=cy*az-cz*ay,y=cz*ax-cx*az,z=cx*ay-cy*ax
+   const l=Math.sqrt(x*x+y*y+z*z)||1;x/=l;y/=l;z/=l
+   for(let k=i;k<i+9;k+=3){N[k]=x;N[k+1]=y;N[k+2]=z}
+ }
+ return N
 }
 // define('bin_tide', b=>{...}) once; place('bin_tide','0',x,y,z,ang) as often as the plan likes.
 export function define(name,build,opt={}){if(models.has(name))console.warn('Prop defined twice:',name);else models.set(name,{build,opt,geo:null})}

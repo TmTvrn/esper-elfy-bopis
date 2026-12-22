@@ -151,6 +151,19 @@ const SHOTS={
  // the hourly turn of the tide: the spring draws breath and surges, then five soft bells as the light reaches you
  tide:[7,k=>{k.noise({type:'lowpass',f:160,f2:900,a:2.8,hold:.6,d:3.2,g:.75});k.noise({type:'bandpass',f:500,f2:1800,q:.8,a:3,hold:.4,d:3,g:.3});k.tone({f:55,f2:82,a:2.4,hold:.8,d:3,g:.4});for(let i=0;i<26;i++)k.tone({t:2.6+i*.12+k.r(0,.08),f:k.r(500,1100),f2:k.r(1200,2300),d:k.r(.04,.09),g:.07*(1-i/30),pan:k.r(-.6,.6)})}],
  turned:[4.4,k=>{[1,1.125,1.5,1.875,2.25].forEach((r,i)=>k.bell(i*.19,523*r,.15,2.6,(i-2)*.3,[1,2.01]));k.noise({type:'highpass',f:3200,a:.7,hold:.3,d:1.6,g:.08})}],
+ // near sounds of the northern lands (near_) and what each does when the tide passes (act_)
+ near_yard:[1.7,k=>{k.noise({f:900,f2:2600,q:.8,a:.04,hold:.12,d:.5,g:.2});k.noise({t:.7,type:'lowpass',f:700,d:.09,g:.3});k.bell(.72,410,.09,.35,.2,[1,2.32,3.9]);k.bell(.95,365,.05,.3,-.2,[1,2.32])}],
+ near_dig:[1.8,k=>{for(let i=0;i<4;i++){const f=k.r(1500,2300);k.noise({t:i*.38,f:f*1.3,q:5,a:.002,d:.05,g:.3});k.bell(i*.38,f,.05,.4,(i%2-.5)*.5,[1,2.41])}k.noise({t:1.5,f:1300,q:2,d:.12,g:.08})}],
+ near_ink:[2,k=>{for(const t of [0,.9]){k.noise({t,type:'lowpass',f:420,a:.1,hold:.25,d:.2,g:.3});k.tone({t:t+.42,f:120,f2:78,d:.12,g:.2});k.noise({t:t+.5,type:'highpass',f:3000,a:.03,d:.16,g:.08})}}],
+ near_tumble:[1.6,k=>{for(const [t,f] of [[0,300],[.32,390],[.8,330]]){k.tone({t,f,f2:f*1.5,type:'triangle',a:.02,d:.14,g:.13,lp:1500});k.noise({t,type:'lowpass',f:380,d:.12,g:.2})}}],
+ near_games:[1.5,k=>{let t=0;for(let i=0;i<9;i++){k.noise({t,f:k.r(1100,1900),q:6,a:.001,d:.03,g:.32*(1-i/11),pan:i%2?.2:-.2});t+=.05+i*.016}k.noise({t:1.2,type:'lowpass',f:600,d:.06,g:.25})}],
+ near_skiff:[2,k=>{k.tone({f:180,f2:250,type:'triangle',a:.3,hold:.4,d:.5,g:.09,lp:900});for(let i=0;i<9;i++)k.noise({t:.2+i*.13,f:1500,q:9,a:.001,d:.02,g:.18});k.noise({t:1.5,type:'lowpass',f:500,d:.1,g:.3})}],
+ act_yard:[5.5,k=>{k.noise({type:'lowpass',f:500,f2:1500,a:.3,hold:.6,d:1.2,g:.3});for(let i=0;i<9;i++){const t=1.1+i*(.62-i*.028);k.noise({t,f:700,f2:1600,q:.9,a:.03,d:.26,g:.26});k.tone({t,f:95,f2:60,d:.13,g:.2})}k.tone({t:.2,f:466,type:'triangle',a:.08,hold:.5,d:.5,g:.08,lp:1500,vib:[5,4]});k.tone({t:.2,f:587,type:'triangle',a:.08,hold:.5,d:.5,g:.06,lp:1500,vib:[5,4]})}],
+ act_skiff:[4,k=>{for(const [t,f] of [[0,196],[1.5,262]])for(const m of [1,1.5])k.tone({t,f:f*m,type:'sawtooth',a:.2,hold:.7,d:.6,g:.08,lp:800,vib:[4,2]});for(let i=0;i<16;i++)k.noise({t:.2+i*.2,f:1700,q:9,a:.001,d:.02,g:.12})}],
+ act_dig:[4.6,k=>{[523,587,784,880,1175].forEach((f,i)=>k.bell(i*.36,f,.13,2.4,(i-2)*.3,[1,2.41,4.2]));k.tone({t:1.9,f:60,f2:84,a:.7,hold:.6,d:1,g:.25});k.noise({t:2.3,f:240,q:4,a:.2,d:1,g:.12})}],
+ act_ink:[4.6,k=>{for(let i=0;i<13;i++){const t=i*.32;k.noise({t,type:'lowpass',f:480,a:.02,d:.14,g:.3});k.tone({t:t+.1,f:130,f2:85,d:.07,g:.16})}for(let i=0;i<34;i++)k.noise({t:.6+i*.1+k.r(0,.05),type:'highpass',f:k.r(2600,4800),a:.004,d:.05,g:.09,pan:k.r(-.7,.7)})}],
+ act_tumble:[4.4,k=>{for(let i=0;i<7;i++)k.noise({t:i*.24,f:k.r(900,1500),q:5,a:.002,d:.05,g:.22,pan:i%2?.3:-.3});k.bell(1.8,1320,.08,.5);for(const [t,f] of [[2.3,440],[2.6,620],[3.2,520]])k.tone({t,f,f2:f*1.4,type:'triangle',a:.03,d:.2,g:.14,lp:1800});k.tone({t:2.2,f:95,f2:70,type:'sawtooth',a:.5,hold:.4,d:.9,g:.08,lp:320})}],
+ act_games:[3.4,k=>{for(const s of [0,.35]){let t=s;for(const n of [.75,.6,.4]){k.noise({t,f:1300,q:5,a:.001,d:.05,g:.34,pan:s?.25:-.25});k.tone({t,f:210,f2:150,d:.05,g:.16,pan:s?.25:-.25});t+=n}}[660,880,1320].forEach((f,i)=>k.bell(2.35+i*.09,f,.1,.7,0,[1,2.01]))}],
  // sounds that belong to a place
  spring:[5,k=>{k.bed(4,{type:'bandpass',f:1300,q:.8,g:.14,swell:.25,wave:7});k.bed(4,{f:380,g:.16,brown:true});k.every(4,.05,.22,t=>k.tone({t,f:k.r(380,900),f2:k.r(900,1900),d:k.r(.03,.09),g:k.r(.03,.11)}))},true],
  train:[5,k=>{k.bed(4,{f:210,g:.55,brown:true});k.bed(4,{type:'bandpass',f:520,q:2,g:.1,swell:.5,wave:9});k.hum(4,92,.09);k.hum(4,138.5,.05);k.hum(4,277,.015)},true],
@@ -221,11 +234,13 @@ export function bedBuffers(name){
 export function shotBuffer(name){
  let p=cache.get(name)
  if(!p){const [dur,recipe,looped]=SHOTS[name]
-   p=(looped?loop(4,recipe,hash(name),true):render(dur,recipe,hash(name),1)).then(b=>level(b,looped?-22:name.startsWith('step')?-30:name.startsWith('tap_')?-24:-18,.5))
+   p=(looped?loop(4,recipe,hash(name),true):render(dur,recipe,hash(name),1)).then(b=>level(b,looped?-22:name.startsWith('step')?-30:/^(tap|near|act)_/.test(name)?-24:-18,.5))
    cache.set(name,p)}
  return p
 }
 
+// near sounds set down with source(): how far they carry in metres, seconds between them, loudness beside them
+const SPOTS={near_yard:[13,6,.5],near_dig:[11,5,.45],near_ink:[11,4,.45],near_tumble:[11,6,.4],near_games:[11,7,.45],near_skiff:[12,8,.4]}
 // ---- the plan: where each sound lives ----
 let plan={P:null,regions:[],lifts:[],wet:[],spring:[0,8,20],count:null}
 const inside=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
@@ -326,6 +341,7 @@ export function engine(ac,dest=ac.destination){
    often('clock',plan.clock,26,14,(g,p)=>{shot('strike',g*.9,p);shot('marble',g*.7,p,.5)})
    often('growl',plan.grin,24,11,(g,p)=>shot('growl',g*1.1,p))
    often('till',plan.till,17,2.6,(g,p)=>shot('till',g*.7,p+(rnd()-.5)*.4,0,.92+rnd()*.16))
+   for(const [id,[reach,gap,loud]] of Object.entries(SPOTS))often(id,pos[id],reach,gap,(g,p)=>shot(id,g*loud,p,0,.94+rnd()*.12))
    const lift=plan.lifts.filter(l=>l[3]===lv).sort((a,b)=>hyp(a[0]-x,a[2]-z)-hyp(b[0]-x,b[2]-z))[0]
    often('lift',lift,13,12,(g,p)=>shot('lift',g*.8,p))
    const wet=plan.wet.filter(l=>l[3]===lv).sort((a,b)=>hyp(a[0]-x,a[2]-z)-hyp(b[0]-x,b[2]-z))[0]
@@ -341,10 +357,12 @@ export function engine(ac,dest=ac.destination){
        if(walked>.72)walked=0
      }else if(d>=1.5)walked=0
    }
-   last={x,y,z,lv,now}
+   last={x,y,z,lv,now,hear}
  }
+ // one sound at a place, once: silent when nobody stands within reach
+ const at=(name,p,reach,loud)=>{if(!last?.hear)return;const [g,pan]=last.hear(p,reach);shot(name,g*loud,pan)}
  const stop=()=>{dead=true;for(const b of beds.values())for(const s of b.src)s.stop();for(const m of Object.values(moving))m.s?.stop();master.disconnect()}
- return {update,shot,stop,master,source:(id,x,y,z)=>{pos[id]=x==null?null:[x,y,z]},live:()=>live,ready:()=>Promise.all([...beds.values()].map(b=>b.ready))}
+ return {update,shot,at,stop,master,source:(id,x,y,z)=>{pos[id]=x==null?null:[x,y,z]},live:()=>live,ready:()=>Promise.all([...beds.values()].map(b=>b.ready))}
 }
 
 // ---- the visitor's side: one button, one slider, remembered ----
@@ -375,3 +393,4 @@ export function wire(btn,range){
 export function sound(state){if(on&&eng)eng.update(state)}
 export function cue(name,loud=.9){const ok=!!(on&&eng&&CUES.includes(name));if(ok)eng.shot(name,loud);return ok} // false when the park is silent
 export function source(id,x,y,z){travel[id]=[x,y,z];eng?.source(id,x,y,z)}
+export function cueAt(name,x,y,z,reach=24,loud=.6){if(on&&eng&&SHOTS[name])eng.at(name,[x,y,z],reach,loud)} // a cue that comes from a place

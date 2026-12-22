@@ -2,13 +2,15 @@
 
 A pickup shift inside the park viewer. Press **Work a shift** in the header and choose one of three:
 
-- **Shift** is one working day in twelve minutes. You come in before sunrise, wake the first land at its switch, pick through the day, meet the rush in golden light and leave after the lights go down.
-- **Practice** is one order with no clock and every step explained.
+- **Shift** is one working day in twelve minutes. You clock in before sunrise, pull the all-lands lever, and the park wakes land by land. Then you pick through the day, meet the rush in golden light and leave after the lights go down.
+- **Practice** is one order with no clock. The steps are the same as in a shift.
 - **Order 4471** is the FLASHFOLD race with the gray store's own rules (`game/src/game/order.js`): twelve seconds to the last ◆, thirty from staging to the bay.
 
 Follow the line on the floor. It always leads to the next job, and the card at the bottom says what to do there. Take a cart, pick each line from the public shelves, put it in the numbered tote, pack and label, stage by temperature, then walk the order to the bay or the pickup counter and compare codes. An order may hold more than one temperature: each part has its own staging shelf, and all are collected before the walk. An order nobody comes for goes back into stock. Guests may add or drop a line, and take a substitute or a refund when stock runs out. In between: switch lands on and off, check returns, refill shelves, scan a delivery, change bins, mop spills, help lost guests, and do the floor jobs written in the plan. Some evenings bring a power cut, others one last order from the dark Grin Theatre.
 
 Floor jobs have a small play of their own: mop and wipe in strokes (A and D, or swing the mouse), wind a clock or turn a valve when the pointer is in the bright part, push three packs straight, sort three returns by crate, and scan twenty things for a queue of four at the East Gate till. Walking away puts the job down.
+
+Orders come two or three at a time from one part of the park, only from shelves that hold enough, so one walk fills several totes. A wave waits until the cart is free and is smaller for slow hands. When the bags are staged the guests pull in, and you carry up to three bags at once. Hold Shift on a straight and the cart rolls.
 
 Personal bests are kept on the device only.
 
@@ -19,7 +21,7 @@ Personal bests are kept on the device only.
 | 1 to 4 | choose |
 | Shift, Z | run, go slowly |
 | C | take or leave the cart |
-| Tab, Q | map and jobs, next job |
+| Tab, Q | the park's map with the jobs and your cart on it, next job |
 | R, M, P, Esc | level the view, sound, catch the mouse, pause |
 
 On a touch screen there is a stick, drag to look, and buttons for the job and the cart.
@@ -32,13 +34,13 @@ On a touch screen there is a stick, drag to look, and buttons for the job and th
 
 - `sim/` is the whole job as plain data: no page, no drawing. Fixed 60 steps a second and seeded, so the same seed and inputs give the same shift. `world.mjs` turns the plan into floors, routes, shelf addresses and job spots; `mend.mjs` opens ways that the drawn building seals and lists them; `shift.mjs` holds the orders, tasks and rules; `ledger.mjs` accounts for every unit; `race.mjs` is order 4471; `stroll.mjs` is the plain walk, with the grounds outside; `bot.mjs` plays with the same inputs a person has.
 - `solids.mjs` reads the drawn scene once when a shift opens, so walls and props you see are the ones you bump into.
-- `goods.mjs` finds every product as the park draws it, by looking inside its place on the shelf. The marked, held, packed and missing unit is that model. A product nobody has drawn gets a printed pack of the right size. Packs that `ctx.stock` knows are taken, put back and held through its `take`, `put` and `hold`.
+- `goods.mjs` asks the shelves (`ctx.stock`) where each pack stands. The marked, held, packed and missing unit is that pack. A product that no shelf holds is never ordered.
 - `props.mjs` has the cart, totes, scanner, hands, parcels, land switch and the FLASHFOLD stand, made with the park's kit. `fleet.mjs` cuts guests' vehicles from the cars in the lot.
 - `stage.mjs` draws the line, marker, cart, hands and visitors. `feel.mjs` holds the few sounds the park's own cues lack. `hud.mjs` is the handheld. `index.mjs` joins them to the viewer and hands everything back on leaving.
 - `products.json` is written by `node data.mjs` from the placement schedule. `node data.mjs --check` fails when it is stale.
 
 The shift owns whether a deck group is visible between draws. `park/quick.mjs` may hide parts inside one draw and must put them back.
-Lights go through `study.power`, the time of day through `study.hour`. Both return to the visitor's own when a shift is left.
+Lights go through `study.power`: `set` for the lands, `torch` in the dark, `work(cart,scanner)` for the cart's lamp and the scanner's cone (strengths, 0 for visitors). `study.map({jobs,way,pins,pick,closed})` opens the park's map with the shift's pins. The time of day through `study.hour`. Both return to the visitor's own when a shift is left.
 
 Settings are in `DEFAULTS` at the top of `sim/shift.mjs`. `pickFrom:'shelf'` picks from public shelves with reserve as the backup; `'reserve'` sends every pick to stock control.
 

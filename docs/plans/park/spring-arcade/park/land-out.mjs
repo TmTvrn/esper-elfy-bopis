@@ -12,7 +12,9 @@ import {rail} from './rail.mjs'
 import {carpark} from './carpark.mjs'
 import {palace} from './palace.mjs'
 import {spiral} from './spiral.mjs'
+import {paths} from './paths.mjs'
 import './props-out.mjs'
+import './folk.mjs'
 export function landOut(){
  mountain()
  roofs()
@@ -20,6 +22,7 @@ export function landOut(){
  carpark()
  palace()
  spiral()
+ paths()
  shore()
  lake()
  lakelife()

@@ -1,13 +1,13 @@
 // The Switchyard: the robot arch of Relay Works, the turntable court with its engine, and the tower clock.
 import * as T from 'three'
 import {builder,lit,solid as mat,glass,mix,PI,tau,sin,cos} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero,lean} from './north-lean.mjs'
 import {every} from './clock.mjs'
 import {ctx} from '../model.mjs'
 const GOLD='#f0b02e',GOLD2='#b06a1c',BLUE='#2f55c4',BLUE2='#1b2f7c',PINK='#f0469c',LIME='#d6f04a',STEEL='#8a83a8',DARK='#2a2440',MAG='#ff5fc4',CREAM='#fff0c8'
 /** A model that moves: its own group at a plan position. Returns the group; draw round 0,0,0. */
 export function mover(name,group,x,y,z,ang,build){
- const b=builder();build(b);const out=b.done(false),o=new T.Group();o.name=name;o.position.set(x,y,-z);o.rotation.y=ang
+ const b=lean(builder());build(b);const out=b.done(false),o=new T.Group();o.name=name;o.position.set(x,y,-z);o.rotation.y=ang
  for(const [k,m] of [['solid',mat],['glow',lit],['glass',glass]])if(out[k]){const q=new T.Mesh(out[k],m);q.name=name+' '+k;q.userData.moving=true;q.userData.plan=true;o.add(q)}
  o.userData.plan=true;ctx.group(group).add(o);return o
 }

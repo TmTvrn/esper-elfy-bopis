@@ -5,7 +5,7 @@ import stock from '../stock.json'
 import products from './products.json'
 import spots from './spots.json'
 import {buildWorld,shelfWork,shelfPlaces,audit} from './sim/world.mjs'
-import {Shift} from './sim/shift.mjs'
+import {Shift,ARM} from './sim/shift.mjs'
 import {Race} from './sim/race.mjs'
 import {Bot} from './sim/bot.mjs'
 import {burnScene} from './solids.mjs'
@@ -34,7 +34,7 @@ const EYE=1.62,FOV=68
 const CUE={scan:'correct',good:'complete',bad:'wrong',warn:'empty',order:'arrival',car:'arrival'}
 export function workShift(view){
  const {canvas,renderer,world:scene,cam,ctx}=view,query=new URLSearchParams(location.search)
- let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,goods=null,lot=null,mode='shift',feel=new Feel(),hourAt=0,torch=0,roam=null,resting=false,out=null,cars=null,yaw=0,pitch=0,from=null,near=null,way=null
+ let world,shift,stage,hud,bus,look,controls,audio,loop,saved,raf=0,running=false,bot=null,goods=null,lot=null,mode='shift',feel=new Feel(),hourAt=0,torch=0,lamp=0,lampSet=-1,turnTo=null,roam=null,resting=false,out=null,cars=null,yaw=0,pitch=0,from=null,near=null,way=null
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches
  const button=document.createElement('button');button.id='work-start';button.textContent='Work a shift';button.onclick=()=>open()
  document.querySelector('header>div').append(button)
@@ -42,7 +42,7 @@ export function workShift(view){
  function setup(){ // once
    bus=new EventBus();look=new PointerLook(canvas,bus);look.preferTouch=touch;look.enabled=false
    controls=new Controls(new Keyboard(window,KEYS,bus),look);audio=createScanAudio()
-   hud=new Hud({action,choose:i=>roam?roam.choose(i):shift?.act('choose',i),pin:id=>{if(!shift)return;shift.pin(id);hud.list.hidden=true},stick:(x,z)=>{controls.stick.x=x;controls.stick.z=z}},touch)
+   hud=new Hud({action,choose:i=>roam?roam.choose(i):shift?.act('choose',i),pin:id=>{if(!shift)return;shift.pin(id)},stick:(x,z)=>{controls.stick.x=x;controls.stick.z=z}},touch)
    bus.on('action',action)
    bus.on('look',({dx,dy})=>{yaw+=dx*PLAYER.lookSensitivity;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*PLAYER.lookSensitivity))})
    bus.on('control:active',on=>{if(!on&&running&&!bot&&!roam){running=false;hud.pause()}})
@@ -70,7 +70,8 @@ export function workShift(view){
    if(world)return world
    world=buildWorld({layout,stock,products,spots,burn:burnScene(scene,ctx,stage?[stage.root]:[])})
    // The shelves themselves say what needs filling or turning.
-   if(ctx.stock?.where)world.astray=shelfPlaces(world,products,ctx.stock.where)
+   // What no shelf holds cannot be ordered.
+   if(ctx.stock?.where){world.astray=shelfPlaces(world,products,ctx.stock.where);world.addresses=world.addresses.filter(a=>a.packs?.length)}
    const S=ctx.stock,name=p=>world.addresses.find(a=>a.key==='stock/'+p)?.name,at=(q,word,note,open,fix)=>({l:String(q.level),x:q.x,y:q.y,z:q.z,ang:q.ang,word,note,open,fix})
    if(S)world.shelf=[S.gaps.length,S.untidy.length,shelfWork(world,[
      ...S.gaps.map(g=>at(g,'fill',`Fill the gap${name(g.product)?': '+name(g.product):' on the shelf'}`,()=>g.need>0,()=>S.restock(g))),
@@ -83,9 +84,9 @@ export function workShift(view){
    goods??=new Goods(scene,ctx,world);lot??=fleet(scene,layout)
    const o={seed:+query.get('seed')||1+Math.floor(Math.random()*9999),mode,...options};mode=o.mode
    stage?.dispose();shift=mode==='4471'?new Race(world,o):new Shift(world,o)
-   stage=new Stage(scene,cam,world,still,goods,lot);lights(true);yaw=shift.me.yaw;pitch=0;from=null;way=null
+   stage=new Stage(scene,cam,world,still,goods,lot);stage.machine((ctx.P?.props||[]).find(p=>p[0]==='timeclock'));lights(true);yaw=shift.me.yaw;pitch=0;from=null;way=null
    // Start facing the way the line goes.
-   const line=shift.guide()?.path,ahead=line?.find(p=>Math.hypot(p[0]-shift.me.x,p[1]-shift.me.z)>2.2);if(ahead)yaw=shift.me.yaw=Math.atan2(ahead[0]-shift.me.x,ahead[1]-shift.me.z)
+   turnTo=null;const line=shift.clocked&&shift.guide()?.path,ahead=line&&line.find(p=>Math.hypot(p[0]-shift.me.x,p[1]-shift.me.z)>2.2);if(ahead)yaw=shift.me.yaw=Math.atan2(ahead[0]-shift.me.x,ahead[1]-shift.me.z)
    shift.elsewhere=touching;lens();loop.reset();place(1);frame(1,0,performance.now())
  }
  function begin(){
@@ -96,7 +97,7 @@ export function workShift(view){
  function close(){
    for(const l of '012BG')share('hold')?.(null,null,l)
    running=false;bot=null;look.enabled=false;look.release();cancelAnimationFrame(raf);raf=0;daylight()
-   stage?.dispose();stage=null;shift=null;hud.list.hidden=true;hud.screen('');hud.show(false);release();view.back();button.focus()
+   stage?.dispose();stage=null;shift=null;hud.screen('');hud.show(false);release();view.back();button.focus()
  }
  function release(){
    for(const [g,v] of saved.vis)g.visible=v
@@ -113,10 +114,13 @@ export function workShift(view){
    let on=0;for(const e of shift.power.splice(0)){P.set(e.key,e.value,{now:e.now||still,...(e.from?{from:e.from,speed:16}:{})});if(!first&&!e.now)on=e.value===1?1:on||-1}
    if(on>0)feel.wake();else if(on<0)feel.down()
  }
- function daylight(){const P=S().power;P?.set('all',1,{now:true});P?.torch(torch=0);if(saved?.hour!=null)S().hour?.(saved.hour)}
+ function daylight(){const P=S().power;P?.set('all',1,{now:true});P?.torch(torch=0);P?.work?.(0,0);lampSet=-1;if(saved?.hour!=null)S().hour?.(saved.hour)}
  function hours(now,dt){
    if(now-hourAt>1000&&shift.options.mode==='shift'){hourAt=now;S().hour?.(shift.hour)}
-   const P=S().power;if(!P)return;const m=shift.me,want=P.at(m.l,m.x,m.z)<.5?1:0;if(Math.abs(want-torch)>.01)P.torch(torch=still?want:torch+(want-torch)*Math.min(1,dt*5));else if(torch!==want)P.torch(torch=want)
+   const P=S().power;if(!P)return;const m=shift.me
+   // The cart's lamp comes along with the cart; the scanner has its own small cone.
+   const c=shift.cart,by=c.held||c.l===m.l&&Math.hypot(c.x-m.x,c.z-m.z)<3?.55:.3;lamp+=(by-lamp)*(still||!dt?1:Math.min(1,dt*3));if(Math.abs(lamp-lampSet)>.004)P.work?.(lampSet=lamp,.3)
+   const want=P.at(m.l,m.x,m.z)<.5?1:0;if(Math.abs(want-torch)>.01)P.torch(torch=still?want:torch+(want-torch)*Math.min(1,dt*5));else if(torch!==want)P.torch(torch=want)
  }
  // Personal bests stay on this device.
  const best=()=>{try{return JSON.parse(localStorage.getItem('park.shift.best'))||{}}catch{return {}}}
@@ -181,10 +185,29 @@ export function workShift(view){
    else if(a==='cart')shift.act('cart')
    else if(a==='level')pitch=0
    else if(a==='mute'){audio.muted=!audio.muted;audio.setMuted(audio.muted);feel.muted=audio.muted;hud.toast(audio.muted?'Sound off':'Sound on')}
-   else if(a==='toggleView')hud.list.hidden=!hud.list.hidden
+   else if(a==='toggleView')chart()
    else if(a==='next'){const j=shift.jobs();if(j.length>1)shift.pin(j[(j.findIndex(q=>q.id===shift.job?.id)+1)%j.length].id)}
    else if(a==='releaseMouse'&&bot){running=false;hud.pause()}
-   else if(/^n\d$/.test(a)){const i=+a[1]-1;if(shift.choice)shift.act('choose',i);else if(!hud.list.hidden){const j=shift.jobs()[i];if(j){shift.pin(j.id);hud.list.hidden=true}}}
+   else if(/^n\d$/.test(a)){const i=+a[1]-1;shift.act('choose',i)}
+ }
+ // The park's own map, with the jobs and the cart on it. The clock waits while it is open.
+ function chart(){
+   if(!S().map||shift.ride)return
+   running=false;look.release()
+   const s=shift,spot=(p,o)=>({l:String(p.l),x:p.x,z:p.z,...o}),list=()=>s.jobs().slice(0,6)
+   S().map({
+     jobs:()=>list().map(j=>({id:j.id,title:j.title,now:j.id===s.job?.id})),
+     way:()=>({l:String(s.me.l),path:s.guide().path||[]}),
+     pins(){
+       const out=[],g=s.guide()
+       for(const o of s.orders)if(o.state==='carted'||o.state==='waiting')for(const l of o.lines)if(l.got<l.qty&&!l.dropped)out.push(spot(s.source(l),{kind:'shelf',label:`${s.by.get(l.key).name}, for ${o.guest}`}))
+       if(!s.cart.held)out.push(spot(s.cart,{kind:'cart',label:'Your cart'}))
+       list().forEach((j,i)=>{const now=j.id===s.job?.id,p=now&&g.at||(j.order?j.order.bay:j.task?s.placeOf(j.task):null);if(p)out.push(spot(p,{kind:'job',id:j.id,mark:i+1,label:j.title,now}))})
+       return out
+     },
+     pick:id=>s.pin(id),
+     closed(){if(shift!==s||s.done)return;running=true;loop.reset();if(!bot)look.capture()}
+   })
  }
  const CUES={scan:'scan',good:'done',bad:'wrong',warn:'wrong',order:'order',car:'bell'}
  function sound(tone,text){if(audio.muted)return;const name=/^In tote/.test(text)?'tote':/late$/.test(text)?'late':CUES[tone];if(!share('cue')?.(name))audio.play(CUE[tone])}
@@ -205,10 +228,22 @@ export function workShift(view){
      shift.step(dt,{x:i.x,z:-i.z,run:i.run||Math.hypot(controls.stick.x,controls.stick.z)>.97,slow:i.precise,yaw,pitch});if(m.l!==was&&!m.ramp)yaw=m.yaw
    }
    if(shift.busy!==doing){doing=shift.busy;const k=doing&&(/^Mop/.test(doing.label)?'mop':/bag|Compact/.test(doing.label)?'bin':WORKING[shift.job?.task?.site?.word]);if(k&&!audio.muted)share('cue')?.(k)}
-   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')e.tone==='beep'?sound('scan',''):e.tone==='tap'&&!e.text?feel.tap():hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text);if(e.tone==='scan')stage.scanned();if(e.tone==='ride')feel.lift(shift.ride?shift.ride.until-shift.t:2);if(e.tone==='arrive')feel.arrive();if(/^.+ has the order/.test(e.text)||/^Order 4471 is/.test(e.text)){hud.stamp(/late$/.test(e.text)?'Handed over':'Collected',still);feel.stamp();dispatchEvent(new CustomEvent('park:handed'))}}
+   gentle(dt)
+   for(const e of shift.events.splice(0)){
+     if(e.tone==='morning'){turnTo={yaw};if(!audio.muted)share('cue')?.('bell')}
+     if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')e.tone==='beep'?sound('scan',''):e.tone==='tap'&&!e.text?feel.tap():e.tone==='task'||e.text==='Done'?0:hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text);if(e.tone==='scan')stage.scanned();if(e.tone==='ride')feel.lift(shift.ride?shift.ride.until-shift.t:2);if(e.tone==='arrive')feel.arrive();if(/^.+ has the order/.test(e.text)||/^Order 4471 is/.test(e.text)){hud.stamp(/late$/.test(e.text)?'Handed over':'Collected',still);feel.stamp();dispatchEvent(new CustomEvent('park:handed'))}}
    lights()
-   const pk=stage.packAt;if(shift.busy&&/^Packing/.test(shift.busy.label)){if(pk>.58&&!stage.taped){stage.taped=1;feel.tape()}if(pk>.86&&stage.taped===1){stage.taped=2;feel.label()}}else{stage.taped=0;stage.packAt=0}
+   const pk=stage.packAt;if(shift.toy?.kind==='pack'){if(pk>.58&&!stage.taped){stage.taped=1;feel.tape()}if(pk>.86&&stage.taped===1){stage.taped=2;feel.label()}}else{stage.taped=0;stage.packAt=0}
    if(shift.done){running=false;look.release();const r=shift.summary();hud.summary(r,keep(r))}
+ }
+ // After clocking in the view turns towards the line, unless the player is already looking around.
+ function gentle(dt){
+   if(!turnTo||bot)return
+   if(Math.abs(yaw-turnTo.yaw)>.002||still){turnTo=null;return}
+   const p=shift.job&&shift.guide().path?.find(p=>Math.hypot(p[0]-shift.me.x,p[1]-shift.me.z)>2.5);if(!p)return
+   const d=Math.atan2(p[0]-shift.me.x,p[1]-shift.me.z)-yaw,a=Math.atan2(Math.sin(d),Math.cos(d));turnTo.v=Math.min(1.5,(turnTo.v||0)+dt*2.5)
+   if(Math.abs(a)<.03){turnTo=null;return}
+   yaw+=Math.sign(a)*Math.min(Math.abs(a)*dt*4,turnTo.v*dt);turnTo.yaw=yaw
  }
  const eye={x:0,y:0,z:0,yaw:0}
  function place(a){
@@ -224,7 +259,7 @@ export function workShift(view){
  /** Close enough to act: 'at' the job, or at the 'link' that leads there. */
  function reach(g){
    const m=shift.me;if(m.ramp||shift.ride||!g.at)return null
-   const d=s=>Math.hypot(m.x-s[0],m.z-s[1]);if(g.at.l===m.l)return d(g.at.stand)<1.35?'at':null
+   const d=s=>Math.hypot(m.x-s[0],m.z-s[1]);if(g.at.l===m.l)return d(g.at.stand)<ARM(g,shift.cart.held)?'at':null
    return g.link?.stops[m.l]&&d(g.link.stops[m.l])<(shift.cart.held?2.1:1.35)?'link':null
  }
  // Draw only the decks that can be seen from here. The round court joins Station, Loop and Attic; the grin hall joins Station.
@@ -264,7 +299,7 @@ export function workShift(view){
    player(){const m=roam?.me||saved&&shift?.me;return m?{l:m.l,x:m.x,y:m.y,z:m.z,yaw}:null},
    /** Put the walker at a spot, or as near as there is room. Starts a walk if there is none. */
    go(l,x,z,y,p){if(shift)return false;if(!roam)stroll(true);const ok=roam.go(l,x,z,y??yaw,6);yaw=roam.me.yaw;pitch=p??pitch;from=null;return ok},
-   auto(options){if(!saved)open();prepare(options);bot=new Bot(shift);hud.screen('');running=true;return api},
+   auto(options){if(!saved)open();prepare(options);bot=new Bot(shift,{think:options?.think});hud.screen('');running=true;return api},
    /** Advance until test(shift) or for `limit` seconds; returns true if the test passed. */
    run(test,limit=900){for(let i=0;i<limit*60&&!shift.done;i++){fixedUpdate(1/60);if(test?.(shift))return true}return !test},
    look(y,p){shift.me.yaw=yaw=y;shift.me.pitch=pitch=p??pitch},

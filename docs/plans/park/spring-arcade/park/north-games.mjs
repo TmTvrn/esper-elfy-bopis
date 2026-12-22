@@ -1,7 +1,7 @@
 // Game Night: a six-sided table under a lamp crown, a wall of puzzle pieces, and the dice that keep the door.
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {define,place} from './kit.mjs'
-import {hero} from './land-loop.mjs'
+import {hero,lean} from './north-lean.mjs'
 import {mover} from './north-yard.mjs'
 const VIO='#6c1f7d',VIO2='#2a0f3d',PINK='#f0469c',AQ='#5ff0e0',GOLD='#ffc23a',LIME='#c9ff4a',BRASS='#e4b04f',CREAM='#fff0d0',COL=[PINK,AQ,GOLD,LIME,'#8a5bff','#ff8a3c']
 const hex=(r,a=0)=>Array.from({length:6},(_,i)=>[r*cos(a+i*tau/6),r*sin(a+i*tau/6)])
@@ -19,7 +19,7 @@ function table(b){
   b.around(6,i=>{b.ball(.07,0,3.18,-1.02,{c:COL[i],glow:true,detail:0});b.slab(hex(.16),.05,0,3.42,-.8,{c:COL[(i+2)%6]})},tau/12)
  })
  }
-define('north_hexstool',b=>{b.lathe([[.22,0],[.2,.07],[.1,.14],[.1,.36],[.24,.44],[.25,.5],[.22,.54],[.001,.54]],0,0,0,{c:[VIO,PINK],n:6});b.lathe([[.255,.45],[.255,.48]],0,0,0,{c:AQ,n:6,glow:true})})
+define('north_hexstool',b=>{lean(b);b.lathe([[.22,0],[.2,.07],[.1,.14],[.1,.36],[.24,.44],[.25,.5],[.22,.54],[.001,.54]],0,0,0,{c:[VIO,PINK],n:6});b.lathe([[.255,.45],[.255,.48]],0,0,0,{c:AQ,n:6,glow:true})})
 function wall(b){
  // Puzzle wall on the west side, pieces of one picture still to be found; faces east.
  b.at(-3.86,.08,80.2,-PI/2+PI,()=>{

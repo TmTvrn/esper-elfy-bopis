@@ -54,13 +54,13 @@ export function costume(b,L,cut,n){
 const hat=(b,x,y,z,k,c,t)=>{if(k===0){b.lathe([[.2,0],[.2,.025],[.11,.04],[.12,.2],[.001,.21]],x,y,z,{c,n:10});b.ring(.115,.02,x,y+.06,z,{c:t,rx:PI/2,n:10,m:4})}else if(k===1){b.lathe([[.17,0],[.15,.05],[.03,.36],[.001,.4]],x,y,z,{c,n:9,rz:.12});b.ball(.045,x-.04,y+.4,z,{c:t,detail:0})}else if(k===2){b.lathe([[.15,0],[.17,.08],[.12,.17],[.001,.2]],x,y,z,{c,n:9});for(let i=0;i<5;i++)b.slab([[-.03,0],[.03,0],[0,.18]],.03,x+(i-2)*.055,y+.15,z,{c:t,rz:(2-i)*.25})}else{b.ball(.15,x,y+.1,z,{c,detail:1,s:[1.15,.9,1.1]});for(const s of[-1,1])b.ball(.09,x+s*.14,y+.05,z,{c:t,detail:0})}}
 export function wardrobe({level='1',y=0}){
  fit('wardrobe|rails',b=>{RAILS.forEach(([z,keys],r)=>{
-   b.cyl(.032,6.9,-49.9,1.86,z,{c:'#e2b45c',rz:PI/2,n:8});for(const x of[-53.3,-49.9,-46.5]){b.cyl(.036,1.86,x,.93,z,{c:['#a8742f','#e2b45c'],n:8});b.box(.7,.05,.09,x,.05,z,{c:'#a8742f',ry:PI/2,bevel:.015})}
+   b.cyl(.032,6.9,-49.9,1.86,z,{c:'#e2b45c',rz:PI/2,n:8});for(const x of[-53.3,-49.9,-46.5]){b.cyl(.036,1.86,x,.93,z,{c:['#a8742f','#e2b45c'],n:8});b.box(.7,.05,.09,x,.05,z,{c:'#a8742f',ry:PI/2})}
    b.box(6.6,.05,.4,-49.9,.12,z,{c:[ '#6b3f5c','#8d5577']})
    keys.forEach((k,i)=>{const L=LANDS[k],x0=-53.15+i*1.66
-     for(let j=0;j<(r===1?2:3);j++)b.at(x0+.28+j*(r===1?.78:.5),1.84,z,(j-1)*.2+(r%2?PI:0)+.28,()=>costume(b,L,(j+i+r)%3,i+j))
+     for(let j=0;j<2;j++)b.at(x0+.3+j*.74,1.84,z,(j-.5)*.24+(r%2?PI:0)+.28,()=>costume(b,L,(j+i+r)%3,i+j))
      // the land's own sign stands on the rail; shoe boxes or boots below
      b.at(x0+.78,2.16,z,0,()=>{b.box(.05,.3,.04,0,-.16,0,{c:L.metal[1]});for(const f of[0,PI])b.at(0,.08,f?.03:-.03,f,()=>{b.cyl(.25,.05,0,0,0,{c:L.metal[0],rx:PI/2,n:16});b.cyl(.215,.06,0,0,0,{c:L.wall[0],rx:PI/2,n:12});if(!f===!(r%2))b.at(0,0,-.03,0,()=>crest(b,k,0,-.03,0,.72))})})
-     for(let j=0;j<3;j++)if((i+j+r)%3){b.box(.36,.17,.28,x0+.3+j*.48,.235,z,{c:j%2?L.wall[1]:L.seat[0],bevel:.02});b.box(.37,.04,.29,x0+.3+j*.48,.32,z,{c:L.metal[0]})}else for(const s of[-1,1]){b.box(.09,.2,.1,x0+.3+j*.48+s*.08,.26,z+.03,{c:L.wall[0],bevel:.02});b.box(.1,.08,.2,x0+.3+j*.48+s*.08,.19,z-.03,{c:L.metal[1],bevel:.02})}
+     for(let j=0;j<2;j++)if((i+j+r)%3){b.box(.36,.17,.28,x0+.3+j*.74,.235,z,{c:j%2?L.wall[1]:L.seat[0]});b.box(.37,.04,.29,x0+.3+j*.74,.32,z,{c:L.metal[0]})}else for(const s of[-1,1]){b.box(.09,.2,.1,x0+.3+j*.74+s*.08,.26,z+.03,{c:L.wall[0]});b.box(.1,.08,.2,x0+.3+j*.74+s*.08,.19,z-.03,{c:L.metal[1]})}
    })})},'crew',level,0,y,0,0)
  fit('wardrobe|table',b=>{
    // hat trees either side of the way in to costume care
