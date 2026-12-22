@@ -184,7 +184,7 @@ export function extras(){
  pool({level:'0',y:.27,outline:Array.from({length:14},(_,i)=>[38.85+.62*cos(i*tau/14),69.15+.7*sin(i*tau/14)]),tone:'spring',flow:[-.4,0],foam:.12})
  hero('North · tower murals','shell0',murals)
  place('north_moonspot','0',21.3,.08,15.3,-PI*.75);place('north_snapper','0',19.35,.08,17.25,PI*.25)
- place('north_pincart','0',29.6,.08,21,-PI/2);place('north_lootwagon','0',37.9,.08,17.75,PI)
+ place('north_pincart','0',31,.08,23.05,0);place('north_lootwagon','0',37.0,.08,14.15,PI)
  hero('Canyon · ledge nest','shell0',nest);hero('Skiff Works · painted rack back','shell0',skiffback)
  const c=mover('Canyon · roostling','shell0',38.62,3.2,75.75,-PI/2+.4,chick)
  // Now and then: a puzzle piece finds its place, a fresh print drifts off the drums, the test piece hops under the finger.

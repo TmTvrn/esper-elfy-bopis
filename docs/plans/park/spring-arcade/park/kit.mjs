@@ -96,7 +96,7 @@ export function builder(){
     if(typeof r!=='number'){const a=g.attributes.position,k=(o.n||6)+1,c=new T.Vector3(),v=new T.Vector3();for(let i=0;i<=n;i++){curve.getPointAt(i/n,c);for(let j=0;j<k;j++){v.fromBufferAttribute(a,i*k+j).sub(c).multiplyScalar(r(i/n)/R).add(c);a.setXYZ(i*k+j,v.x,v.y,v.z)}}}
     return add(g,0,0,0,o)},
   // Everything drawn inside fn is moved, turned (ry) and scaled together.
-  at:(x,y,z,ry,fn,s=1)=>{const M=new T.Matrix4().compose(new T.Vector3(x,y,-z),new T.Quaternion().setFromEuler(new T.Euler(0,ry||0,0)),new T.Vector3(s,s,s));stack.push(stack.at(-1).clone().multiply(M));fn(b);stack.pop();return b},
+  at:(x,y,z,ry,fn,s=1)=>{const M=new T.Matrix4().compose(new T.Vector3(x,y,-z),new T.Quaternion().setFromEuler(new T.Euler(0,ry||0,0)),Array.isArray(s)?new T.Vector3(...s):new T.Vector3(s,s,s));stack.push(stack.at(-1).clone().multiply(M));fn(b);stack.pop();return b},
   around:(n,fn,from=0,arc=tau)=>{for(let i=0;i<n;i++){const a=from+arc*i/n;b.at(0,0,0,a,()=>fn(i,a))}return b},
   tri:(...pts)=>{const g=new T.BufferGeometry(),o=Array.isArray(pts.at(-1))?{}:pts.pop();g.setAttribute('position',new T.Float32BufferAttribute(pts.flatMap(([x,y,z])=>[x,y,-z]),3));return add(g,0,0,0,o)}
  }

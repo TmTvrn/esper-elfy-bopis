@@ -199,7 +199,7 @@ export function workShift(view){
      shift.step(dt,{x:i.x,z:-i.z,run:i.run||Math.hypot(controls.stick.x,controls.stick.z)>.97,slow:i.precise,yaw,pitch});if(m.l!==was&&!m.ramp)yaw=m.yaw
    }
    if(shift.busy!==doing){doing=shift.busy;const k=doing&&(/^Mop/.test(doing.label)?'mop':/bag|Compact/.test(doing.label)?'bin':WORKING[shift.job?.task?.site?.word]);if(k&&!audio.muted)share('cue')?.(k)}
-   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')e.tone==='beep'?sound('scan',''):e.tone==='tap'&&!e.text?feel.tap():hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text);if(e.tone==='scan')stage.scanned();if(e.tone==='ride')feel.lift(shift.ride?shift.ride.until-shift.t:2);if(e.tone==='arrive')feel.arrive();if(/^.+ has the order/.test(e.text)||/^Order 4471 is/.test(e.text)){hud.stamp(/late$/.test(e.text)?'Handed over':'Collected',still);feel.stamp()}}
+   for(const e of shift.events.splice(0)){if(e.tone!=='ride'&&e.tone!=='arrive'&&e.tone!=='end')e.tone==='beep'?sound('scan',''):e.tone==='tap'&&!e.text?feel.tap():hud.toast(e.text,e.tone);if(CUE[e.tone])sound(e.tone,e.text);if(e.tone==='scan')stage.scanned();if(e.tone==='ride')feel.lift(shift.ride?shift.ride.until-shift.t:2);if(e.tone==='arrive')feel.arrive();if(/^.+ has the order/.test(e.text)||/^Order 4471 is/.test(e.text)){hud.stamp(/late$/.test(e.text)?'Handed over':'Collected',still);feel.stamp();dispatchEvent(new CustomEvent('park:handed'))}}
    lights()
    const pk=stage.packAt;if(shift.busy&&/^Packing/.test(shift.busy.label)){if(pk>.58&&!stage.taped){stage.taped=1;feel.tape()}if(pk>.86&&stage.taped===1){stage.taped=2;feel.label()}}else{stage.taped=0;stage.packAt=0}
    if(shift.done){running=false;look.release();const r=shift.summary();hud.summary(r,keep(r))}
@@ -257,7 +257,7 @@ export function workShift(view){
    stroll,get strolling(){return !!roam},
    player(){const m=roam?.me||saved&&shift?.me;return m?{l:m.l,x:m.x,y:m.y,z:m.z,yaw}:null},
    /** Put the walker at a spot, or as near as there is room. Starts a walk if there is none. */
-   go(l,x,z,y){if(shift)return false;if(!roam)stroll(true);const ok=roam.go(l,x,z,y??yaw,6);yaw=roam.me.yaw;from=null;return ok},
+   go(l,x,z,y,p){if(shift)return false;if(!roam)stroll(true);const ok=roam.go(l,x,z,y??yaw,6);yaw=roam.me.yaw;pitch=p??pitch;from=null;return ok},
    auto(options){if(!saved)open();prepare(options);bot=new Bot(shift);hud.screen('');running=true;return api},
    /** Advance until test(shift) or for `limit` seconds; returns true if the test passed. */
    run(test,limit=900){for(let i=0;i<limit*60&&!shift.done;i++){fixedUpdate(1/60);if(test?.(shift))return true}return !test},

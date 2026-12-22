@@ -48,6 +48,8 @@ import {night as streetNight} from './park/surfaces.mjs'
 import {setup as soundSetup,wire as soundButton,sound,source} from './park/sound.mjs'
 import {headcount} from './park/motion.mjs'
 import {page} from './park/page.mjs'
+import {LAKE,WALK} from './park/shore.mjs'
+import {PIER,LOOKOUT} from './park/lake.mjs'
 import {prune} from './park/near.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './model.mjs'
@@ -115,13 +117,13 @@ const views={
  'Ridge':['The shoulder','all',[92,63,-109],[1,6,29],55,'Follow the rail from the arrival arch to the orchard.'],
  'bayLookout':['Lake lookout','all',[9.5,2.1,-93.6],[9.4,5,-60],58,'A golden frame with the whole store inside it.'],
  'bayWhole':['The whole bay','all',[130,100,-170],[-10,0,10],50,'The store, the mountain, the lake and its rides.'],
- 'bayGolden':['Golden hour over the lake','all',[16,26,-104],[10,6,-10],62,'Evening light on the water and the front of the park.'],
+ 'bayGolden':['Golden hour over the lake','all',[4,27,-128],[44,5,-18],62,'Evening light on the water and the front of the park.'],
  'bayBeach':['The beach','all',[39.5,2.2,-24.5],[52,.8,-34],72,'Loungers, parasols and a store built of sand.'],
  'bayPier':['Sky Ferry pier','all',[55.2,2.4,-34],[63,7,-62],64,'Out along the boards to the lantern balloon.'],
  'bayTunnels':['Tunnel mouths','all',[-110,4,-25],[-150,4,-22],70,'Where the roads run into the hill.'],
  'bayFerry':['Ferry landing from the front','all',[2,1.7,-34.5],[63,5,-62],50,'The lantern balloon at the end of its pier.'],
  'bayMurmur':['The one under the lake','all',[1,1.7,-34.5],[-2,2.6,-57],62,'It comes up every two and a half minutes to look round the shore.'],
- 'Arrival':['Under the viaduct','0',[2,1.65,-34],[13,13,-6],74,'A rock seam leads from the dock into the mountain.'],
+ 'Arrival':['Under the viaduct','0',[2,1.7,-36],[0,6,0],60,'A rock seam leads from the dock into the mountain.'],
  'TREE':['Orchard station','2',[-12.3,13.44,52.8],[0,14.44,59.65],66,'The train crosses above the old working roof.'],
  'Canyon':['Skiff overlook','1',[13.2,7.65,77.2],[28,1.5,64],66,'Look down onto the skiff floor.'],
  'roomFossil':['Fossil Dig','0',[-9,1.68,58.2],[-11,3.22,64],71,'See the neck under the Loop soffit.'],
@@ -373,7 +375,7 @@ function aim(){
 const shortcuts={roomDock:'Dock',roomCage:'Freight',roomCrew:'Crew',roomDining:'Dining'}
 let seated=null
 function choose(id){
- if(id==='bayGolden')setHour('golden')
+ if(id==='bayGolden')setHour(19.3)
  seated=null
  $('sit').hidden=!['roomDining','roomKitchen'].includes(id)
  $('sit').textContent='Sit'
@@ -591,5 +593,6 @@ function setHour(h){
 }
 window.study={reset(){visible.reset();dirty=true},get leaned(){return leaned},culled:visible.stats,cull(on){visible.off=!on},probe:()=>visible.probe(cam),work,hour:h=>h==null?hour:(setHour(h),hour),finale,finaleOn,turn,turnOn,worn,lens,tune,opened,power:{set:setPower,at:powerAt,region:regionAt,keys:powerKeys,tick:tickPower,torch(v){power.uTorch.value=v;dirty=true}},filled,mood(p){plain=p;show();draw()},now(){draw()},at(t){stepClock(t);dirty=true},ready,eyeTest,choose,draw(){dirty=true},views,cam,world,renderer,ctx,settings(n,g,c){night=n;gray=g;cart=c;choose(selected);lighting();draw()}}
 // The page round the park: opening card, map, places.
-page({ctx,cam,views,levels,choose,state:()=>({deck,cut})})
+const shoreline={lake:LAKE,walk:WALK,pier:PIER,lookout:LOOKOUT,beach:[48.8,-28.4,14.5,8.2]}
+page({ctx,cam,views,levels,choose,state:()=>({deck,cut}),shore:shoreline})
 })().catch(e=>setTimeout(()=>{throw e}))

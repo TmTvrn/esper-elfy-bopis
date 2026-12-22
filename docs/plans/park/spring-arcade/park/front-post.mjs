@@ -62,8 +62,8 @@ function collect(b){
  // Wall bodies behind the shop windows of the Keel and round Collect.
  b.box(3.2,5,4.9,-5.33,2.55,8.9,{c:['#2f2350','#3d2e66']})
  b.box(.5,5,5.2,3.95,2.55,8.75,{c:['#0d4a54','#157a80']})
- b.box(4.1,5,.14,6.3,2.55,7.8,{c:DEEP});b.box(.1,5,1.85,12.66,2.55,6.95,{c:[DEEP,TEAL]})
- for(const z of [6.05,7.85])b.box(.2,5,.12,12.66,2.55,z,{c:GOLD})
+ b.box(4.1,5,.14,6.3,2.55,7.8,{c:DEEP});b.box(.1,5,1.4,12.06,2.55,7.2,{c:[DEEP,TEAL]})
+ for(const z of [6.5,7.85])b.box(.2,5,.12,12.06,2.55,z,{c:GOLD})
  // Front of the Collect counter and the lit header over it, both facing the door.
  b.at(8.4,Y,3.7,-PI/2,()=>{
    b.box(5,.1,.06,0,.06,-.04,{c:INK});b.box(5.06,.06,.12,0,1.0,-.04,{c:GOLD,bevel:.02});b.box(4.9,.025,.02,0,.93,-.05,{c:WARM,glow:true});b.box(4.9,.03,.03,0,.17,-.03,{c:GOLD})
@@ -83,15 +83,38 @@ function collect(b){
    b.box(1.3,.18,.05,0,1.75,-.03,{c:GOLD,bevel:.02});for(let i=0;i<4;i++)b.bar([[-.45+i*.3,1.75,-.05],[-.45+i*.3,1.7,-.14],[-.45+i*.3,1.77,-.17]],.014,{c:INK,n:5})
    for(const [x,c] of [[-.45,TEAL],[.15,ROSE]]){b.lathe([[.05,.62],[.13,.5],[.17,.05],[.19,0],[.01,0]],x,1.08,-.16,{c,n:8,s:[1,1,.55]});b.box(.05,.4,.02,x,1.35,-.27,{c:GOLD})}
  })
+ // The rest of that wall: a poster over the coats, a chart to measure children against, and the bandage shelf round the corner.
+ b.at(13.985,Y,6.13,-PI/2,()=>{b.box(3.16,2.92,.03,0,1.5,0,{c:[DEEP,TEAL]});b.box(3.16,.07,.05,0,2.96,-.01,{c:GOLD,bevel:.012})})
+ b.at(13.96,Y,5.75,-PI/2,()=>{
+   b.box(1.16,.82,.04,0,2.42,-.02,{c:GOLD,bevel:.015});b.box(1.06,.72,.02,0,2.42,-.05,{c:'#3a1f66'})
+   for(let i=0;i<9;i++){const a=PI*i/8,p=[.3*cos(a),2.2+.3*sin(a)];b.slab([[0,-.05],[.26,0],[0,.05]],.012,p[0]*.9,p[1]-.0,-.065,{c:i%2?'#ffb84a':'#ff7f8f',rz:a})}b.ball(.2,0,2.2,-.06,{c:'#ffe39a',glow:true,detail:1,s:[1,1,.25]});b.box(1.06,.14,.03,0,2.13,-.075,{c:TEAL})
+   b.ball(.15,.0,2.28,-.1,{c:'#7a4fd0',detail:1,s:[1,1.05,.4]});for(const s of [-1,1]){b.cyl(.052,.02,s*.065,2.32,-.165,{c:CREAM,n:10,rx:PI/2});b.cyl(.024,.02,s*.06,2.315,-.175,{c:INK,n:8,rx:PI/2});b.slab([[0,0],[.12,.13],[.14,-.02]],.02,s>0?.1:-.24,2.36,-.09,{c:'#ff8fb0'})}
+   b.box(.13,.045,.02,.08,2.42,-.16,{c:CREAM,rz:.5});for(const s of [-1,1])b.box(.022,.05,.012,.08+s*.02,2.42,-.172,{c:ROSE,rz:.5})
+ })
+ b.at(13.96,Y,6.78,-PI/2,()=>{
+   b.box(.44,1.9,.03,0,1.0,-.015,{c:CREAM,bevel:.012});b.box(.5,.05,.05,0,1.97,-.025,{c:GOLD});b.box(.5,.05,.05,0,.05,-.025,{c:GOLD})
+   for(let i=0;i<=17;i++){const y=.1+i*.1;b.box(i%5?.09:.2,.014,.01,-.2+(i%5?.045:.1),y,-.035,{c:i%5?TEAL:ROSE})}
+   // A reed that grows up the chart, with a face for every half metre.
+   b.bar([[.1,.06,-.04],[.14,.5,-.045],[.06,1,-.045],[.13,1.5,-.045],[.1,1.8,-.045]],.014,{c:'#3fa86a',n:5,seg:14});for(let i=0;i<4;i++){const y=.5+i*.42,x=[.13,.06,.12,.1][i];b.ball(.075,x,y,-.06,{c:['#7ff0e4','#ffcf3a','#ff8fb0','#b88aff'][i],detail:1,s:[1,.95,.45]});for(const s of [-1,1])b.cyl(.014,.012,x+s*.028,y+.015,-.098,{c:INK,n:7,rx:PI/2});b.slab([[0,0],[.1,.05],[.03,-.03]],.012,x,y-.17,-.045,{c:'#5cc07a',rz:i%2?PI-.5:0})}
+ })
+ b.at(15.5,Y,2.5,0,()=>{
+   b.box(2.3,1.5,.04,0,1.65,-.02,{c:DEEP,bevel:.02});for(const y of [1.15,1.6,2.05]){b.box(2.2,.04,.24,0,y,-.13,{c:GOLD,bevel:.012});b.box(2.2,.05,.012,0,y+.04,-.25,{c:DIM})}b.box(2.3,.14,.28,0,2.46,-.13,{c:TEAL,bevel:.03});b.box(2.1,.022,.04,0,2.37,-.2,{c:MINT,glow:true})
+   for(let i=0;i<8;i++)b.cyl(.075+.012*(i%3),.11,-.98+i*.2,1.225,-.13,{c:i%3?CREAM:'#ffd3dc',n:10,...(i%2?{}:{rx:PI/2})});for(let i=0;i<5;i++)b.box(.24,.16+.03*(i%2),.18,-.92+i*.31,1.71,-.13,{c:[CREAM,MINT,ROSE][i%3],bevel:.012});for(let i=0;i<5;i++)b.box(.12,.035,.01,-.92+i*.31,1.71,-.226,{c:i%3===2?CREAM:TEAL})
+   for(let i=0;i<6;i++){b.cyl(.05,.18,-.95+i*.2,2.16,-.13,{c:['#7ff0e4','#ffb45a','#b88aff'][i%3],n:8,glass:false});b.cyl(.035,.05,-.95+i*.2,2.27,-.13,{c:CREAM,n:8})}
+   b.box(.42,.3,.2,.82,1.77,-.13,{c:'#e8482f',bevel:.03});b.box(.2,.05,.012,.82,1.78,-.236,{c:CREAM});b.box(.05,.2,.012,.82,1.78,-.237,{c:CREAM});b.bar([[.7,1.93,-.13],[.82,2.0,-.13],[.94,1.93,-.13]],.012,{c:INK,n:5})
+ })
  // Guest care hatch: counter, folded shutter, awning light.
- b.at(10.5,Y,7.55,PI,()=>{
+ b.at(10.2,Y,7.66,PI,()=>{
    b.chamfer(4.2,.9,.55,0,.47,.02,{c:[DEEP,TEAL],r:.05});b.box(4.2,.09,.6,0,.05,0,{c:INK});b.chamfer(4.3,.07,.76,0,.98,-.02,{c:GOLD,r:.02});b.chamfer(4.2,.04,.68,0,1.03,-.02,{c:'#3b2554',r:.015})
    for(let i=0;i<7;i++)star(b,.13,-1.8+i*.6,.52,-.27,{c:i%2?MINT:GOLD});b.box(4.1,.025,.02,0,.89,-.28,{c:WARM,glow:true})
    b.box(4.3,2.75,.34,0,3.65,.1,{c:[TEAL,DEEP],bevel:.05});b.box(4.4,.09,.44,0,3.62,.06,{c:GOLD,bevel:.02});for(let i=0;i<5;i++)star(b,.32,-1.64+i*.82,4.3,-.09,{c:i%2?MINT:GOLD});b.box(4.4,.07,.5,0,2.28,.02,{c:GOLD,bevel:.02});b.box(4.1,.03,.05,0,2.23,-.12,{c:WARM,glow:true})
    for(let i=0;i<9;i++)b.slab([[-.24,0],[.24,0],[.24,-.18],[.12,-.28],[-.12,-.28],[-.24,-.18]],.04,-1.96+i*.49,2.28,-.3,{c:i%2?CREAM:ROSE,rx:-.25})
    for(const s of [-1,1])b.chamfer(.16,4.9,.4,s*2.1,2.45,.05,{c:[DIM,GOLD],r:.03})
    b.chamfer(.4,.28,.2,-1.3,1.19,0,{c:INK,r:.03});b.box(.33,.2,.01,-1.3,1.2,-.105,{c:'#123a5e',glow:true});b.lathe([[.1,0],[.1,.03],[.07,.08],[.02,.1]],.4,1.05,-.15,{c:GOLD,n:10});b.chamfer(.5,.2,.35,1.35,1.15,0,{c:'#ff8a3a',r:.03})
- })
+ },[.857,1,1])
+ // Half door between the two counters: the crew step through here to serve. It stands folded back along the hatch.
+ b.at(8.8,Y,6.72,-PI/2,()=>{for(const s of [-1,1]){b.box(.1,1.08,.16,s*.58,.54,-.3,{c:GOLD,bevel:.02});b.ball(.08,s*.58,1.15,-.3,{c:CREAM,detail:1})}b.box(1.05,.012,.5,0,.012,-.1,{c:'#ff9a3a'});for(let i=0;i<3;i++)b.slab([[-.12,0],[0,-.1],[.12,0],[0,-.05]],.01,0,.026,.02-.14*i,{c:CREAM,rx:PI/2})})
+ b.at(9.75,Y,7.18,0,()=>{b.box(.96,.82,.05,0,.56,0,{c:[DEEP,TEAL],bevel:.02});b.box(.98,.06,.09,0,.99,0,{c:GOLD,bevel:.015});star(b,.16,0,.6,-.03,{c:GOLD});for(const y of [.3,.85])b.cyl(.03,.09,-.49,y,0,{c:DIM,n:7})})
 }
 // Parcels really travel in two of the glass tubes; the curves are the ones art-starpost.mjs draws the glass along.
 const TUBES=[[[[-19.72,4.12,7.62],[-18.4,4.08,7.75],[-16.6,4,8.5],[-14.6,4.02,8.15],[-12.6,4.08,7.1],[-11.2,4.2,7],[-10.2,4.4,7.3],[-10.1,4.6,7.4]],.13,3,.055],
@@ -114,7 +137,8 @@ export function frontPost(){
  ctx.group('props0');const {sign}=ctx
  sign('SEND IT HOME',-16.3,Y+2.8,14.85,2.9,.28,'#1b1633',0,'#ffe39a')
  sign('YOUR ORDERS',8.53,Y+3.72,3.7,2.5,.5,'#0a3138',-PI/2,'#ffe39a')
- sign('GUEST CARE',10.5,Y+3.0,7.84,2.9,.5,'#0d4a54',PI,'#ffe39a')
+ sign('GUEST CARE',10.2,Y+3.0,7.84,2.9,.5,'#0d4a54',PI,'#ffe39a')
  for(const [x,z,a] of [[-17.3,5.02,0],[-17.3,7.38,PI],[-18.48,6.2,-PI/2],[-16.12,6.2,PI/2]])sign('PAY HERE',x,Y+2.86,z,1.05,.2,'#1b1633',a,'#7bffb0')
+ sign('CREW',9.75,Y+.33,7.15,.5,.11,'#1b1633',0,'#ffe39a')
  sign('LOCKERS 1 TO 30',4.24,2.75,9.7,2.6,.4,'#1b1633',PI/2,'#ffe39a')
 }

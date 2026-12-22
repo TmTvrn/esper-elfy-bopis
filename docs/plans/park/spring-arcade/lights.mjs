@@ -50,11 +50,11 @@ export function nightRig(){
  // Feature: the basalt plinths either side of the arch, raked from the walk edges.
  for(const side of [-1,1])rake(g,[side*14,.4,-7],[side*5.5,2.4,0],90,WARM,.45,18)
  // Windows: irregular warm panes on the south and side elevations; every third bay stays dark.
- for(const side of [-1,1])for(let j=0;j<7;j++)for(let a=0;a<3;a++){
+ if(!ctx.P?.streets)for(const side of [-1,1])for(let j=0;j<7;j++)for(let a=0;a<3;a++){   // the present building has real lamps there (park/palace.mjs)
     const x=side*(6+4.5*j+2.25),k=(j*3+a+(side>0?1:0))%5
-    if(k!==3)window_(g,x,4.4+a*6,-.32,3.6,1.3,0,k===1)
+    if(k!==3&&!(a===0&&x>24))window_(g,x,4.4+a*6,-.32,3.6,1.3,0,k===1)
  }
- for(const side of [-1,1])for(let j=0;j<9;j++)for(let a=0;a<3;a++){
+ if(!ctx.P?.streets)for(const side of [-1,1])for(let j=0;j<9;j++)for(let a=0;a<3;a++){
     const k=(j+a*2+(side>0?2:0))%4
     if(k!==0)window_(g,side*40.55,4.96+a*6,3+j*6,5,1.2,Math.PI/2,k===2)
  }

@@ -287,10 +287,10 @@ export function structure(){
     for(let j=0;j<8;j++){
        let x=side*(6+4.5*j)
        box(x,9.6,0,.58,19.2,.65,C[1])
-       box(x,10.1,-.5,.19,18.3,.38,C[6])
+       if(P.streets&&!j)box(x,14.8,-.5,.19,8.8,.38,C[6]);else box(x,10.1,-.5,.19,18.3,.38,C[6])   // the door piers stand in front of the first one
        // Bands thin with height so the upper storeys read further away (guide §4).
        if(j<7)for(let a=0;a<3;a++)box(x+side*2.25,4.4+a*6-a*.25,-.03,4.56,[2.2,1.65,1.15][a],.32,[C[1],C[2],C[1]][a])
-       plant(x,-.06,-.32,.74+.3*sin(j),j%2)
+       if(!P.streets||j)plant(x,-.06,-.32,.74+.3*sin(j),j%2)
     }
     for(let j=0;j<9;j++){
        let z=3+j*6
@@ -300,7 +300,7 @@ export function structure(){
        if(j%3===1)box(side*40.5,10.6,z,.9,21.2,1.5,C[0])
     }
     // Portal jambs: thick strata at the foot, thinner and paler towards the brow.
-    for(let k=0,y=0;k<7;k++){const th=[2.4,1.1,1.9,.8,1.5,.7,1.2][k];box(side*(5.75+.12*k),y+th/2,.1-.25*(k%3),2.6-.15*k,th,1.6+.5*(k%3),STRATA[k],0,0,DIP*side);y+=th}
+    if(!P.streets)for(let k=0,y=0;k<7;k++){const th=[2.4,1.1,1.9,.8,1.5,.7,1.2][k];box(side*(5.75+.12*k),y+th/2,.1-.25*(k%3),2.6-.15*k,th,1.6+.5*(k%3),STRATA[k],0,0,DIP*side);y+=th}
  }
  box(0,12.4,-.12,13,15,.5,C[1])
  if(P.streets)box(-20.06,2.85,84.2,.16,5.6,4.4,C[0])

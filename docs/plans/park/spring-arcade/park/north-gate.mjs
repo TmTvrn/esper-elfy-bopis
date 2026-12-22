@@ -32,7 +32,7 @@ function claim(b){
   parcel(b,.75,1.035,.02,.46,.3,.34,BOX[0],.15);parcel(b,.72,1.335,.02,.3,.2,.24,BOX[3],-.2);parcel(b,.2,1.035,.18,.26,.16,.22,BOX[4],.4)
   b.lathe([[.1,0],[.1,.02],[.07,.08],[.02,.1],[.02,.13],[.001,.13]],-.4,1.035,-.2,{c:[GO2,GO],n:10})})
  // Wall with the hatch: shelves of ready orders glow behind an open roller.
- b.at(30.2,.08,14.97,PI,()=>{
+ b.at(30.9,.08,14.97,PI,()=>{
   b.box(3.1,1.05,.16,0,.52,0,{c:[TE1,TE]});b.box(3.1,2.5,.16,0,3.75,0,{c:[TE,TE1]});for(const s of [-1,1])b.box(.35,1.5,.16,s*1.375,1.8,0,{c:TE})
   b.chamfer(2.7,.1,.5,0,1.06,-.14,{c:[GO2,GO]});b.box(2.4,.1,.1,0,2.5,-.1,{c:GO});for(let i=0;i<5;i++)b.box(2.38,.05,.05,0,2.42-i*.055,-.06,{c:i%2?PLUM2:PLUM})
   b.box(2.4,.04,.05,0,2.08,.1,{c:WARM,glow:true})
@@ -41,13 +41,15 @@ function claim(b){
   // winged star over the hatch
   b.slab(star(.42),.09,0,3.35,-.13,{c:[GO2,GO],bevel:.02});b.slab(star(.24),.06,0,3.35,-.2,{c:WARM,glow:true});for(const s of [-1,1])for(let i=0;i<4;i++)b.slab([[0,-.05],[s*(.95-.16*i),.12-.0*i],[s*(.88-.16*i),-.02],[0,-.14]],.06,s*.36,3.5-.15*i,-.1,{c:[TE3,i%2?GO:TE3]})
   for(const y of [2.72,4.3])b.box(3.1,.07,.22,0,y,-.02,{c:GO});for(let i=0;i<9;i++)b.cyl(.05,.05,-1.3+i*.325,4.5,-.1,{c:WARM,glow:true,n:8,rx:PI/2})
- })
+ },[.55,1,1])
+ // Beside it, an open way for the crew between the desk and the lift hall.
+ b.at(29.4,.08,14.97,PI,()=>{for(const s of [-1,1])b.box(.1,2.5,.24,s*.6,1.25,0,{c:GO,bevel:.02});b.box(1.3,.12,.26,0,2.54,0,{c:GO,bevel:.02});b.box(1.3,2.4,.16,0,3.8,0,{c:[TE,TE1]});b.box(1.1,.025,.04,0,2.46,-.1,{c:WARM,glow:true});b.box(.95,.02,.5,0,.012,0,{c:'#ff9a3a'})})
  // Order board above the queue: number, name initial, ready light
  b.at(28.3,3.05,16.9,PI,()=>{b.chamfer(2.3,.62,.1,0,0,0,{c:[PLUM,PLUM2]});b.box(2.2,.52,.02,0,0,-.055,{c:'#17142c'});for(let i=0;i<4;i++){b.box(.34,.06,.01,-.8+i*.54,.13,-.07,{c:WARM,glow:true});b.box(.26,.05,.01,-.84+i*.54,-.02,-.07,{c:i<2?AQ:'#7d62ad',glow:true});b.ball(.045,-.8+i*.54,-.16,-.07,{c:i<2?'#8ee05a':'#ff8a3c',glow:true,detail:0,s:[1,1,.3]})}for(const s of [-1,1])b.bar([[s*1,.3,0],[s*1,2,0]],.018,{c:GO,n:5,smooth:false})})
 }
 function arch(b){
  // Way out to the Rail: stepped jambs, a sunrise of blades and a round of platform lamps.
- b.at(39.72,.08,20.7,-PI/2,()=>{
+ b.at(39.72,.08,18,-PI/2,()=>{   // centred on the door in the outer wall, between its pillars at z 15 and 21
   for(const s of [-1,1]){for(const [x,w,h,c] of [[2.65,.5,3.2,TE],[3.05,.4,3.7,TE1],[3.4,.35,4.2,TE]])b.chamfer(w,h,.5,s*x,h/2,0,{c:[TE1,c],r:.04});b.chamfer(1.4,.3,.62,s*3,.15,0,{c:[GO2,GO]});b.box(.05,2.7,.04,s*2.65,1.7,-.27,{c:WARM,glow:true});b.chamfer(.6,.12,.6,s*2.65,3.24,0,{c:GO})}
   b.box(5.6,.35,.45,0,3.45,0,{c:[TE1,TE]});b.box(5.6,.05,.5,0,3.28,0,{c:GO})
   for(let i=0;i<13;i++){const t=PI*(i+.5)/13;b.slab([[.62,-.05],[i%2?1.45:1.75,-.1],[i%2?1.45:1.75,.1],[.62,.05]],.1,0,3.62,-.05,{c:i%2?TE3:GO,rz:t})}

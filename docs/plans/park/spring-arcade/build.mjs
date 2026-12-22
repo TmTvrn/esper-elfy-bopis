@@ -21,7 +21,7 @@ const page=read('shell.html.in').replace('/*license*/',()=>read(resolve(three,'L
 if(web){
  mkdirSync(resolve(web,'art'),{recursive:true});writeFileSync(resolve(web,'viewer.js'),code)
  for(const [name,data] of pictures)writeFileSync(resolve(web,name),data)
- writeFileSync(resolve(web,'index.html'),page.replace('<script>/*viewer*/</script>','<script type="module" src="viewer.js"></script>'))
+ writeFileSync(resolve(web,'index.html'),page.replace('<script>/*viewer*/</script>','<script type="text/x-park" data-src="viewer.js"></script>'))
  console.log(`${pictures.size} pictures ${(([...pictures.values()].reduce((a,d)=>a+d.length,0))/1e6).toFixed(1)} MB, code ${(code.length/1e6).toFixed(1)} MB`)
 }else writeFileSync(resolve(root,'Sixth-Berth.html'),page
- .replace('/*viewer*/',()=>code.replace(/[ \t]+$/gm,'').replace(/^[ \t]+/gm,v=>v.replace(/\t/g,'  ')).replace(/<\/script/gi,'<\\/script')))
+ .replace('<script>/*viewer*/</script>','<script type="text/x-park">/*viewer*/</script>').replace('/*viewer*/',()=>code.replace(/[ \t]+$/gm,'').replace(/^[ \t]+/gm,v=>v.replace(/\t/g,'  ')).replace(/<\/script/gi,'<\\/script')))

@@ -35,9 +35,13 @@ export function rail(){
  // ---- ground ----
  // the meadow runs under everything here; raised beds are planted in its own greens
  const soil=OUT.moss,soil2=OUT.moss2
- paving(40.3,57.8,12.6,19.4,.008,['#d9a58c','#e6b89a','#cf9680','#eec4a0'],'#8a6478',1.5,1.13)
+ // the forecourt in front of the station door, then the way to the platform
+ paving(40.3,45.9,12.6,21.2,.008,['#cf9680','#d9a58c','#c58b7a','#e0ae94'],'#8a6478',1.12,1.075)
+ paving(45.9,57.8,12.6,19.4,.008,['#d9a58c','#e6b89a','#cf9680','#eec4a0'],'#8a6478',1.5,1.13)
  paving(57.8,60.8,12.6,52,.012,['#cdb3bd','#bfa3b6','#dcc4c2'],'#7d678a',1,1.3)
- for(const z of [12.75,19.25])slab(40.3,57.8,z-.06,z+.06,0,.016,'#f0bd55')
+ paving(49.6,52.8,9.9,12.6,.006,['#cf9680','#d9a58c','#c58b7a','#e0ae94'],'#8a6478',1.6,1.35)
+ for(const [x0,x1,z] of [[40.3,57.8,12.75],[45.84,57.8,19.25],[40.3,45.9,21.05]])slab(x0,x1,z-.06,z+.06,0,.016,'#f0bd55')
+ slab(45.78,45.9,19.19,21.11,0,.016,'#f0bd55');slab(45.78,45.9,12.75,19.25,0,.014,'#8a6478')
 
  // ---- platform ----
  paving(60.8,67.3,1,35,.016,['#f2c58f','#f7d3a0','#eab27f','#f9dcae'],'#a5705c',1.3,1.4)
@@ -190,9 +194,9 @@ export function rail(){
  }
 
  // ---- garden strips south of the walk and along the building ----
- for(let x=41.5;x<57;x+=1.7){const z=11.4-h(x)*1.2;place(pick(['shrub_a','shrub_b','shrub_c','boulder_c'],x,1),'out',x,0,z,h(x,3)*6,.6+h(x,4)*.35);place('tuft','out',x+.8,0,z+.7,h(x,5)*6,1.3)}
+ for(let x=41.5;x<57;x+=1.7){if(x>48.6&&x<53.6)continue;const z=(x<46.4?7.6:11.4)-h(x)*1.2;place(pick(['shrub_a','shrub_b','shrub_c','boulder_c'],x,1),'out',x,0,z,h(x,3)*6,.6+h(x,4)*.35);place('tuft','out',x+.8,0,z+.7,h(x,5)*6,1.3)}
  for(const [x,z,s] of [[45,5,.75],[52,3.4,.9],[48,9,.55],[55.5,7.5,.6]])place('otree_b','out',x,0,z,h(x)*6,s)
- for(let z=21;z<53;z+=2.1){if(z>32.5&&z<36.5)continue;place(pick(['shrub_a','shrub_c','boulder_c'],z,8),'out',42.3+h(z)*1.2,0,z,h(z)*6,.6+h(z,9)*.4);place('tuft','out',43.9,0,z+1,z,1.4)}
+ for(let z=23.1;z<53;z+=2.1){if(z>32.5&&z<36.5)continue;place(pick(['shrub_a','shrub_c','boulder_c'],z,8),'out',42.3+h(z)*1.2,0,z,h(z)*6,.6+h(z,9)*.4);place('tuft','out',43.9,0,z+1,z,1.4)}
  for(let x=43;x<60;x+=1.9)place(pick(['shrub_a','shrub_b','boulder_b'],x,11),'out',x,0,52.8+h(x)*1.6,h(x,12)*6,.7+h(x,13)*.5)
  for(const z of [23,27.5,39.5,47.5])place('tuft','out',59.2+h(z)*.4,0,z,z,1.2)
 }

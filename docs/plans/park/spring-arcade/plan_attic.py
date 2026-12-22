@@ -133,7 +133,7 @@ def signs_():
     hang('orchard',4.6,46.9,S_,[('Sky Train',0,'train'),('High Orchard',pi/2,'info')])
     hang('cloud',-20.4,14.4,E_,[('Quiet Garden',0,'info'),('Cloud Room',pi/2,'info')])
     s('shop','star',-16.3,4.35,12.2,N,'Opal Atelier');s('shop','cloud',-25.72,4.55,31.6,E_,'Cloud Room');s('shop','orchard',30.7,4.75,34.55,S_,'High Orchard')
-    gates.append({'from':'cloud','to':'paper','level':'2','x':-9.3,'z':10,'ang':-pi/2,'w':3.6,'h':3.6,'depth':1.2})
+    gates.append({'from':'cloud','to':'paper','level':'2','x':-9.3,'z':10,'ang':-pi/2,'w':3.6,'h':3.6,'depth':1.2,'names':['Paper Lane','Cloud Garden']})
     s('exit','cloud',-39.6,2.7,10.3,E_);s('exit','orchard',37.75,2.9,42.7,S_)
 def people_():
     for w in walks: # the Loop's lane steps out behind the Falls table

@@ -59,6 +59,7 @@ export function streets(){
  finishProps()
  for(const l of ['0','1','2','B'])maps(l)
  for(const q of P.signs||[])sign({...q,y:top(q.level)+q.y})
+ for(const q of P.gates||[])if(q.names)sign({...q,kind:'gate',y:top(q.level)-.03})
  finishSigns();finishWalls()
  for(const q of P.walks||[])walkers({...q,y:top(q.level)})
  every(t=>tick(t))

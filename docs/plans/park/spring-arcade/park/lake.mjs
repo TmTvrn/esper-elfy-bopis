@@ -14,6 +14,7 @@ const hash=(i,j=0)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor
 const rod=(b,p,q,r,c,n=5,o={})=>b.bar([p,q],r,{c,n,smooth:false,seg:1,...o})
 const two=(b,p,q,r,o)=>{b.tri(p,q,r,o);b.tri(r,q,p,o)}
 const flat={rx:PI/2}
+const disc=(b,r,d,x,y,z,c)=>b.cyl(r,d,x,y,z,{n:14,rx:PI/2,c})
 
 // A ribbed scallop standing on its hinge, face to the south.
 function scallop(b,r,n,c,edge,{spread=1.25,bow=.16}={}){
@@ -177,6 +178,27 @@ function beach(){
  place('bin_out','out',39.9,lawn(39.9,-25)-.02,-25,EAST);place('lamp_out','out',39.6,lawn(39.6,-28.6)-.02,-28.6,0);place('lamp_out','out',56.6,lawn(56.6,-32.6)-.05,-24.6,1)
 }
 
+// At the east end of the boards: a place to wash sand off and drink, a map and a clock, in the lake's own shells.
+function comforts(){
+ hero('Beach · wash post, map and clock','Site',b=>{
+  // wash and drink
+  b.at(37.3,.05,-28.3,-PI/2,()=>{b.lathe([[.5,0],[.46,.1],[.14,.18],[.11,.9],[.2,1]],0,0,0,{n:9,c:[PLUM,TEAL]});b.lathe([[.14,.98],[.5,1.08],[.54,1.16],[.44,1.13],[0,1.07]],0,0,0,{n:12,c:[CREAM,CORAL]});b.ring(.52,.03,0,1.16,0,{...flat,n:16,m:4,c:G})
+   rod(b,[0,1.05,.2],[0,2.1,.24],.05,G,6);b.at(0,2.05,.24,0,()=>scallop(b,.55,9,CORAL,CREAM));b.bar([[0,1.55,.2],[0,1.66,-.04],[0,1.5,-.16]],.035,{c:G,n:5,seg:6});b.ball(.05,0,1.42,-.16,{detail:0,c:ICE,glow:true})
+   b.lathe([[.2,.3],[.3,.42],[.27,.44],[0,.4]],.55,0,0,{n:9,c:[TEAL,MINT]});rod(b,[.1,.36,0],[.55,.36,0],.04,G,5)})
+  // map board
+  b.at(37.5,.05,-31.8,-PI/2,()=>{for(const s of [-1,1]){rod(b,[s*.78,0,0],[s*.78,1.9,0],.06,TEAL,7);b.ball(.1,s*.78,1.98,0,{detail:0,c:G})}
+   b.box(1.5,1.0,.1,0,1.3,0,{c:G,bevel:.04});b.box(1.36,.86,.02,0,1.3,-.06,{c:'#bfeef2'})
+   // the lake, the shore, the store and you are here
+   b.box(.86,.5,.015,.12,1.18,-.075,{c:'#35b8d8',bevel:.1});b.box(1.3,.22,.012,0,1.6,-.074,{c:'#7a55b8'});b.box(.34,.14,.015,.3,1.4,-.08,{c:'#efc09c'});b.box(.6,.05,.014,-.3,1.38,-.082,{c:CREAM,rz:.35});b.ball(.055,.42,1.36,-.09,{detail:0,c:CORAL,glow:true})
+   b.at(0,1.82,0,0,()=>scallop(b,.42,7,CORAL,CREAM))})
+  // clock on a shell-topped post
+  b.at(37.3,.05,-35.6,-PI/2,()=>{b.lathe([[.34,0],[.3,.1],[.1,.2],[.07,2.5]],0,0,0,{n:8,c:[PLUM,TEAL]});disc(b,.46,.14,0,2.95,0,G);disc(b,.38,.16,0,2.95,0,CREAM)
+   for(let i=0;i<12;i++){const a=i*tau/12;for(const z of [-.085,.085])b.ball(.022,sin(a)*.3,2.95+cos(a)*.3,z,{detail:0,c:PLUM})}
+   for(const z of [-.095,.095]){rod(b,[0,2.95,z],[-.17,3.05,z],.022,PLUM,4);rod(b,[0,2.95,z],[.04,3.22,z],.016,PLUM,4);b.ball(.04,0,2.95,z,{detail:0,c:CORAL})}
+   b.at(0,3.42,0,0,()=>scallop(b,.34,7,CORAL,CREAM));lanternOn(b,0,2.3,-.24,.6)})
+ },true)
+}
+
 // ---------- the walk round the shore, and the lookout with its golden frame ----------
 const LX=9.4,LZ=-88.6
 define('scope_out',b=>{b.lathe([[.32,0],[.3,.1],[.12,.2],[.1,.95],[.16,1.02]],0,0,0,{n:9,c:[PLUM,TEAL]});b.ring(.29,.03,0,.12,0,{...flat,n:12,m:4,c:G});b.at(0,1.24,0,0,()=>{b.cyl(.15,.52,0,0,-.06,{n:10,rx:PI/2-.06,c:G});b.cyl(.2,.12,0,-.02,-.34,{n:10,rx:PI/2-.06,c:B});b.cyl(.09,.14,0,.03,.25,{n:8,rx:PI/2-.06,c:PLUM});b.cyl(.14,.02,0,-.024,-.405,{n:10,rx:PI/2-.06,c:ICE,glow:true});for(const s of [-1,1])b.ball(.09,s*.19,0,0,{detail:0,c:G})})})
@@ -249,4 +271,4 @@ function landing(){
   edge(X0-.13,-36.4,X0-.13,Z1);edge(X0,Z1+.13,X1,Z1+.13);edge(X1+.13,Z0,X1+.13,-32.4);edge(X1+.13,-29,X1+.13,Z1)
  },true)
 }
-export function lake(){landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}
+export function lake(){comforts();landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}

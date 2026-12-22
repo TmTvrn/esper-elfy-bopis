@@ -53,10 +53,10 @@ function moonArch(){
 }
 function paperLane(){
  const b=builder(),col=['#ffb35c','#ff7f8f','#ffe08a','#8fdcc6','#c9a4ff','#ff9f6b']
- // seven strings cross the lane, four folded lanterns on each, no two alike in a row
+ // seven strings cross the lane, four folded lanterns on each, no two alike in a row; the first leaves the gate's name free
  for(let k=0;k<7;k++){const x=-7.4+k*4.1,p=t=>[x+1.1*t,F+4.7-1.15*sin(PI*t),lerp(.9,12.3,t)]
    b.bar(Array.from({length:9},(_,i)=>p(i/8)),.012,{c:'#6b4632',n:4,seg:16})
-   for(let i=0;i<4;i++){const [u,y,v]=p((i+.8)/4.6),c=col[(k*2+i)%6],n=[6,8,5,7][(i+k)%4],h=.34+.16*hash(k,i),r=.2+.07*hash(i,k),f=(i+k)%3
+   for(let i=0;i<4;i++){const [u,y,v]=p(!k&&i===3?.965:(i+.8)/4.6),c=col[(k*2+i)%6],n=[6,8,5,7][(i+k)%4],h=.34+.16*hash(k,i),r=.2+.07*hash(i,k),f=(i+k)%3
      const pr=f===0?[[.06,-h],[r,-h*.55],[r*.72,-h*.3],[r,0],[r*.72,h*.3],[r,h*.55],[.06,h]]:f===1?[[.05,-h],[r*1.25,-.05],[.05,h]]:[[r*.55,-h*.8],[r*1.05,-h*.35],[r*1.05,h*.35],[r*.55,h*.8]]
      b.lathe(pr,u,y-h-.18,v,{n,c:[mix(c,'#7a2c3a',.25),mix(c,'#fff6da',.35)],glow:true});for(const q of [-1,1])b.lathe([[.085,0],[.085,.05]],u,y-h-.2+q*h,v,{n:6,c:'#5a3426'});b.bar([[u,y,v],[u,y-.2,v]],.008,{c:GOLD,n:4,seg:2});b.bar([[u,y-2*h-.2,v],[u,y-2*h-.45,v]],.014,{c:'#d9483b',n:4,seg:2})}
  }

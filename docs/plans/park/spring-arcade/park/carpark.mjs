@@ -1,5 +1,6 @@
 // The car park and the road west of it: kerbs, hedges, the covered walk to the arch, row posts, planting and parked pods.
 // Lamps, shelters, cart returns and the signs' lettering are in plan_out.py.
+import * as T from 'three'
 import {ctx} from '../model.mjs'
 import {define,place,mix,PI,sin,cos} from './kit.mjs'
 import {OUT} from './props-out.mjs'
@@ -21,6 +22,31 @@ define('pod_out',b=>{
  }
  for(const x of [-.42,.42]){b.ball(.11,x,.6,-1.19,{c:OUT.glow,glow:true,detail:0});b.box(.24,.07,.05,x,.62,1.2,{c:OUT.coral,glow:true})}
 })
+
+// A comet painted across the drive lane, its orbit lines running on towards the arch; the wheel tracks have worn it.
+function comet(){
+ const X0=-57,X1=-13,Z0=-28.95,Z1=-23,K=46,c=document.createElement('canvas');c.width=(X1-X0)*K;c.height=Math.round((Z1-Z0)*K)
+ const g=c.getContext('2d'),P=(x,z)=>[(x-X0)*K,(Z1-z)*K],HX=-21.5,HZ=-26
+ const dot=(x,z,r,f)=>{g.beginPath();g.arc(...P(x,z),r*K,0,7);g.fillStyle=f;g.fill()}
+ // the tail: ribbons widening towards the head
+ for(const [dz,w,f,x0,bend] of [[1.25,.85,'#ff7a70',-52,.5],[0,1.25,'#ffd257',-56,-.4],[-1.3,.8,'#39d8e6',-50,-.5],[.62,.22,'#fff3d6',-46,.3],[-.66,.22,'#fff3d6',-43,-.2]]){
+  g.beginPath();g.moveTo(...P(x0,HZ+dz*1.5));g.bezierCurveTo(...P(x0+12,HZ+dz*1.5+bend),...P(HX-12,HZ+dz+w/2),...P(HX,HZ+dz+w/2))
+  g.lineTo(...P(HX,HZ+dz-w/2));g.bezierCurveTo(...P(HX-12,HZ+dz-w/2),...P(x0+12,HZ+dz*1.5+bend-.1),...P(x0,HZ+dz*1.5));g.fillStyle=f;g.fill()}
+ // orbit lines that sweep round the head and lead the eye on, up and east
+ g.lineCap='round'
+ for(const [rx,rz,tilt,a0,a1,f,w] of [[5.4,2.3,.2,.5,5.9,'#fff3d6',.14],[7.6,2.7,.12,1.1,5.2,'#b48aff',.11],[3.7,1.9,-.25,0,6.29,'#fff3d6',.07]]){
+  g.beginPath();g.ellipse(...P(HX,HZ),rx*K,rz*K,-tilt,a0,a1);g.strokeStyle=f;g.lineWidth=w*K;g.stroke()}
+ for(const [z0,z1,x1] of [[-25,-23.35,-13.2],[-26.9,-25.2,-13.6]]){g.beginPath();g.moveTo(...P(HX+2.4,z0));g.quadraticCurveTo(...P(-16.5,z0),...P(x1,z1));g.strokeStyle='#ffd257';g.lineWidth=.16*K;g.stroke();g.beginPath();const [ex,ey]=P(x1,z1);g.moveTo(ex+.35*K,ey-.3*K);g.lineTo(ex-.4*K,ey-.12*K);g.lineTo(ex-.05*K,ey+.4*K);g.fillStyle='#ffd257';g.fill()}
+ {const [u,v]=P(HX,HZ),[fu,fv]=P(HX+.9,HZ+.3),gl=g.createRadialGradient(fu,fv,0,u,v,2.05*K);gl.addColorStop(0,'#ffffff');gl.addColorStop(.3,'#fff3d6');gl.addColorStop(.62,'#ffd257');gl.addColorStop(1,'#ff7a70');dot(HX,HZ,2.05,gl)}
+ for(let i=0;i<70;i++){const x=X0+1+h(i,1)*42,z=Z0+.3+h(i,2)*5.3,r=.05+h(i,3)*.12,[u,v]=P(x,z);g.fillStyle=i%3?'#fff3d6':'#8ff6fa';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,q=(k%2?.35:1.6)*r*K;g.lineTo(u+cos(a)*q,v+sin(a)*q)}g.fill()}
+ // wear: two wheel tracks and a scatter of grit
+ g.globalCompositeOperation='destination-out'
+ for(const z of [-24.35,-27.45]){const [,v]=P(0,z),gr=g.createLinearGradient(0,v-.55*K,0,v+.55*K);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(0,0,0,.62)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,v-.55*K,c.width,1.1*K)}
+ for(let i=0;i<6000;i++){g.fillStyle=`rgba(0,0,0,${.2+h(i,9)*.6})`;const s=.6+h(i,7)*1.8;g.fillRect(h(i,4)*c.width,h(i,5)*c.height,s*1.6,s)}
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+ const m=new T.Mesh(new T.PlaneGeometry(X1-X0,Z1-Z0).rotateX(-PI/2),new T.MeshStandardMaterial({map,roughness:.8,metalness:0,transparent:true,opacity:.92,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}))
+ m.position.set((X0+X1)/2,.004,-(Z0+Z1)/2);m.name='Comet paint';m.userData.plan=m.userData.settled=true;ctx.group('Site').add(m)
+}
 
 export function carpark(){
  const {box,beam,put,group}=ctx
@@ -50,6 +76,7 @@ export function carpark(){
  }
 
  totems(tops,ties)
+ comet()
 
  // ---- the covered walk: along the guest walk, past the bend, to the arch ----
  const teal='#1a9196',gold='#f0bd55'

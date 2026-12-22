@@ -66,9 +66,30 @@ function meeting(b){
    for(const ry of [0,PI/2])star(b,.62,0,4.05,0,{c:WARM,glow:true,d:.05,ry});star(b,.3,0,4.05,0,{c:'#fffdf0',glow:true,d:.12,ry:PI/4});b.cyl(.03,.5,0,3.62,0,{c:GOLD,n:6});b.ring(.5,.022,0,4.05,0,{c:GOLD,n:24,m:4,ry:PI/4})
  })
 }
+// The way into the Pond baths, between the clock tower and the stair: a water line overhead with lilies hanging down from it,
+// and the pond wall that you see behind the door, from the court.
+function pond(b){
+ const JADE='#1f7f83', LILY=['#ff8fb0','#ffc6d8','#ffe39a']
+ b.at(26.58,Y,10.5,-PI/2,()=>{   // header, z 9 to 12, facing the court; local x runs north to south
+   b.box(3,1.75,.12,0,4.72,.06,{c:[DEEP,TEAL]});b.box(3.02,.09,.24,0,3.82,0,{c:GOLD,bevel:.03});b.box(3.02,.07,.2,0,5.5,0,{c:GOLD,bevel:.02});b.box(2.9,.025,.04,0,3.76,-.08,{c:'#7dffe0',glow:true})
+   const top=[],n=24;for(let i=0;i<=n;i++){const u=-1.46+2.92*i/n;top.push([u,4.62+.1*sin(u*4.2)+.05*sin(u*9)])}b.slab([[1.46,3.88],[-1.46,3.88],...top],.03,0,0,-.03,{c:JADE});b.bar(top.map(([u,y])=>[u,y,-.06]),.022,{c:'#b8fff0',glow:true,n:5,smooth:false})
+   for(let i=0;i<5;i++){const u=-1.15+i*.57,y=4.72+.1*sin(u*4.2)+.05*sin(u*9);b.cyl(.23,.025,u,y,-.13,{c:i%2?'#3fa86a':'#5cc07a',n:11});if(i%2===0)for(let k=0;k<7;k++){const a=k*tau/7;b.slab([[-.045,0],[0,.19],[.045,0]],.015,u+.05*cos(a),y+.03,-.13+.05*sin(a),{c:LILY[(i/2+k%2)%3],ry:a,rx:-.5})}if(i%2===0)b.ball(.05,u,y+.08,-.13,{c:WARM,glow:true,detail:1})
+     const h=[.5,.8,.62,.9,.55][i];b.bar([[u,3.82,-.05],[u+.05,3.82-h*.5,-.05],[u-.02,3.82-h*.6,-.05]],.01,{c:'#3fa86a',n:4,seg:6});if(i!==1&&i!==3)b.ball(.055,u-.02,3.8-h*.66,-.05,{c:LILY[i%3],glow:true,gem:true,s:[1,1.4,1]})}
+ })
+ b.at(26.72,Y,9.62,-PI/2,()=>{   // the back of the first cubicle, z 8.4 to 10.6
+   b.box(2.0,2.16,.05,0,1.12,.0,{c:'#14506a'});b.box(2.06,.07,.1,0,2.2,-.02,{c:GOLD,bevel:.02});b.box(2.06,.12,.09,0,.06,-.02,{c:INK})
+   for(let r=0;r<5;r++)for(let i=0;i<8;i++){const x=-.875+i*.25+(r%2?.125:0);if(x>.95)continue;b.cyl(.135,.03,x,.24+r*.17,-.035-.004*(5-r),{c:[JADE,'#2a9d8c','#1b6f86'][(r*3+i)%3],n:9,rx:PI/2})}
+   for(let i=0;i<6;i++){const x=-.8+i*.31,h=[.75,.5,.9,.62,.82,.45][i];b.bar([[x,1.0,-.05],[x+.06,1.0+h*.5,-.07],[x-.02,1.0+h,-.06]],.014,{c:'#5cc07a',n:5,seg:8});b.lathe([[.01,-.09],[.04,-.05],[.045,.05],[.015,.1]],x-.02,1.03+h,-.06,{c:i%2?'#ffc08a':'#ff8fb0',n:7,glow:i%2===1})}
+   for(let i=0;i<9;i++)b.ball(.022+.014*(i%3),-.75+.19*i,1.35+.09*((i*5)%7),-.06,{c:'#c8fff4',glow:true,gem:true})
+   // a small pond dweller peeping over the tiles
+   b.ball(.17,.42,1.1,-.06,{c:'#ffcf3a',detail:1,s:[1.15,.9,.45]});for(const s of [-1,1]){b.ball(.06,.42+s*.09,1.27,-.08,{c:'#ffcf3a',detail:1});b.cyl(.036,.02,.42+s*.09,1.275,-.135,{c:CREAM,n:9,rx:PI/2});b.cyl(.018,.02,.42+s*.085,1.27,-.145,{c:INK,n:7,rx:PI/2})}b.bar([[.35,1.1,-.135],[.42,1.075,-.14],[.49,1.1,-.135]],.008,{c:INK,n:4})
+ })
+}
 export function frontCare(){
+ hero('Care court · way to the Pond','props0',pond)
  hero('Care court · fronts','props0',rooms);hero('Care court · meeting star','props0',meeting)
  ctx.group('props0');const {sign}=ctx
+ sign('THE POND',26.46,Y+5.08,10.5,1.7,.36,'#0a3138',-PI/2,'#b8fff0')
  sign('FIRST AID',15.9,Y+3.62,Z+.16,1.9,.34,'#0b5c33',PI,'#eafff0');sign('CALM ROOM',19.9,Y+3.62,Z+.16,1.9,.34,'#2a1d4a',PI,'#ffd9b0')
  for(const [a,x,z] of [[0,16.9,11.38],[PI,16.9,13.52],[-PI/2,15.83,12.45],[PI/2,17.97,12.45]])sign('MEET HERE',x,Y+2.95,z,1.15,.2,'#1b1633',a,'#ffe39a')
 }

@@ -7,7 +7,9 @@ import {frontGlass} from './front-glass.mjs'
 import {frontOut} from './front-out.mjs'
 import {frontLagoon} from './front-lagoon.mjs'
 import {frontFigures} from './front-figures.mjs'
+import {frontStore} from './front-store.mjs'
+import {frontStairs} from './front-stairs.mjs'
 import {frontPipe} from './front-pipe.mjs'
 export function landFront(){
- frontKeel();frontPost();frontPipe();frontGlass();frontCare();frontOut();frontLagoon();frontFigures()
+ frontKeel();frontPost();frontPipe();frontGlass();frontCare();frontOut();frontLagoon();frontFigures();frontStore();frontStairs()
 }

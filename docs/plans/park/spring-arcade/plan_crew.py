@@ -183,7 +183,7 @@ def hatches():
         plan_=[x0,z0,w,z1-z0];solid(l,'hatch',[x0+.05,z0+.05 if side=='N' else z1-.2,w-.1,.15],H,tag)
         land('crew',l,B(plan_),ceil={'0':5.62,'1':11.62,'2':16.6}[l],drop=.4)
         back=z0+.55 if side=='N' else z1-.55;a=N if side=='N' else S_
-        put('rollcage','',l,x1-.5,back,a);put('totestack','',l,x1-.5,(z0+z1)/2+.2,W_);put('bin1','crew',l,x1-1.2,back,a);put('mopset','',l,x0+1.1,back,a)
+        put('rollcage','',l,x1-.5,back,a);l=='0' and tag!='FL-SW' or put('totestack','',l,x1-.5,(z0+z1)/2+.2,W_);put('bin1','crew',l,x1-1.2,back,a);put('mopset','',l,x0+1.1,back,a)
     nook('FL-SW','0','tide','N','star',-31.8,-28.6,13,16)
     nook('FL-SW','1','market','N','market',-31.8,-28.6,13,16,'shop');nook('FL-SW','2','cloud','N','cloud',-31.8,-28.6,13,16)
     nook('FL-NW','0','dig','N',None,-10.5,-7.3,48,51,H=4.6);nook('FL-NE','0','tide','S',None,19.7,23,48,51,H=4.6)
@@ -197,7 +197,7 @@ def hatches():
         put('rollcage','',l,34.9,15.8,N);put('totestack','',l,34.9,16.35,W_);put('bin1','crew',l,31.9,15.9,E_)
     part('door','0',6.4,74.5,S_,land='yard',W=3.2,w=2.4,H=4.9)
     # Way through from the crew street to the dumbwaiter and the south-west freight lift, behind the Star Post wall.
-    part('door','0',-40.12,17,E_,land='tide',W=1.96,w=1.35,H=5.4)
+    part('door','0',-40.12,17,E_,land='tide',W=1.96,w=1.6,H=5.4)
 
 def small():
     p=lambda kind,l,x,z,ang=0,**k:put(kind,'',l,x,z,ang,**k)
@@ -287,7 +287,7 @@ def out():
     # Lay-by for guests who come early or late, beside the way in.
     for i in range(3):p('bay_out',-111+i*6,31.7,W_) if False else None
     for x in (-114,-108,-102,-96):p('kerb',x+1,33.15,0)
-    p('lotsign_out',-114.8,32.6,S_);p('lotsign_out',-95,32.4,S_);p('bin1_out',-95.6,33.4);p('charger_out',-104.9,33.4,S_);p('charger_out',-110.9,33.4,S_)
+    p('lotsign_out',-114.8,32.6,S_);p('lotsign_out',-95,32.4,S_);p('bin1_out',-95.6,33.8);p('charger_out',-104.9,33.4,S_);p('charger_out',-110.9,33.4,S_)
     # The dry garden between the way in and the crew wing.
     for x,z,k in ((-72.6,-3,'boulder_a'),(-70.4,-4.4,'boulder_b'),(-74.4,-1.8,'shrub_a'),(-76.4,-3.2,'shrub_c'),(-79,-2.4,'boulder_c'),(-71.4,-1.6,'shrub_b')):p(k,x,z,x*.7)
     # Runner walk: seats, bins, a place to be handed your order on foot.

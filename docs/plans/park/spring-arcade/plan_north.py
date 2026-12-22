@@ -103,15 +103,15 @@ def streets_():
     face('dig',L,(7,57.3),(7,69.9),4.6,'niche')
     face('yard',L,(22.9,66.1),(15.1,66.1),5.4,'works')
     face('yard',L,(14.9,86.2),(14.9,74.9),5.4,'works')
-    face('dig',L,(-7.1,51.05),(-13.7,51.05),4.6,'niche')            # north side of the freight lift; crew come out at the east end
+    face('dig',L,(-10.55,51.05),(-13.7,51.05),4.6,'niche')            # north side of the freight lift; crew come out at the east end
     face('tide',L,(3.4,52.05),(-3.4,52.05),4.6,'relief');face('dig',L,(-14.1,52.55),(-25.9,52.55),4.6,'relief')
-    face('yard',L,(26,51.05),(21.7,51.05),4.6,'works');face('yard',L,(20,51.05),(16.5,51.05),4.6,'works')
-    face('tide',L,(16.5,47.95),(25,47.95),4.6,'living')
+    face('yard',L,(26,51.05),(23.05,51.05),4.6,'works');face('yard',L,(19.7,51.05),(16.5,51.05),4.6,'works')
+    face('tide',L,(16.5,47.95),(19.65,47.95),4.6,'living');face('tide',L,(23.05,47.95),(25,47.95),4.6,'living')
     face('tide',L,(-13.7,47.95),(-5.3,47.95),4.6,'living')
     # thresholds
-    gates.append(dict({'from':'tide'},to='yard',level=L,x=11,z=57.4,ang=0,w=5.4,h=3.5,depth=1.3))
-    gates.append(dict({'from':'dig'},to='dig',level=L,x=-19,z=54.6,ang=WEST,w=3.6,h=3.3,depth=1.2))
-    gates.append(dict({'from':'tide'},to='star',level=L,x=24.4,z=20.8,ang=WEST,w=4.2,h=3.5,depth=1.2))
+    gates.append(dict({'from':'tide'},to='yard',level=L,x=11,z=57.4,ang=0,w=5.4,h=3.5,depth=1.3,names=['The Switchyard','The Spring']))
+    gates.append(dict({'from':'dig'},to='dig',level=L,x=-19,z=54.6,ang=WEST,w=3.6,h=3.3,depth=1.2,names=['The Diggings','Grin Theatre']))
+    gates.append(dict({'from':'tide'},to='star',level=L,x=24.4,z=20.8,ang=WEST,w=4.2,h=3.5,depth=1.2,names=['East Gate','The Spring']))
     solid(L,'gate',[7.3,56.75,.95,1.3],3.5);solid(L,'gate',[13.75,56.75,.95,1.3],3.5)
     solid(L,'gate',[-19.6,52.05,1.2,.75],3.5);solid(L,'gate',[-19.6,56.4,1.2,.75],3.5)
     solid(L,'gate',[23.8,17.95,1.2,.75],3.5);solid(L,'gate',[23.8,22.9,1.2,.75],3.5)
@@ -125,7 +125,7 @@ def streets_():
     solid(L,'counter',[27,17.05,2.6,.8],1.05,'Claim','S1');
     for x in (30.4,32.6):solid(L,'counter',[x,17.05,1.5,.8],1.05,'East till','S1')
     for x in (34.7,35.9):solid(L,'counter',[x,17.2,.7,.6],1.4,'East self pay','S1')
-    solid(L,'partition',[28.65,14.9,3.1,.14],5,'hatch wall','S1')
+    solid(L,'partition',[30.05,14.9,1.7,.14],5,'hatch wall','S1')
     # Turntable, robot arch legs, build table, play figures
     solid(L,'desk',[16.75,61.5,3.3,1.2],1.05,'Ink counter','S2','S2')
     solid(L,'playtable',[.5,59.1,2.4,2.4],.9,'Build table','S5','S5')
@@ -149,8 +149,8 @@ def small_():
     # Bright Street
     P('bin1','dig',L,-4.3,51.98,NORTH)
     P('bench','dig',L,-24,55.55,0);P('bin','dig',L,-21.4,55.6,0)
-    P('map','dig',L,-26.8,55.55,0);P('planter','dig',L,-33.6,55.6,0);P('bench','dig',L,-36.6,55,0);P('water','dig',L,-19.6,58.5,EAST)
-    P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-34.9,55.3,0);P('bin','dig',L,-38.8,54.4,EAST)
+    P('map','dig',L,-26.8,55.55,0);P('planter','dig',L,-33.6,55.6,0);P('bench','dig',L,-33.6,52.95,NORTH);P('water','dig',L,-19.6,58.5,EAST)
+    P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-34.9,55.3,0);P('bin','dig',L,-35.7,52.85,NORTH)
     for x in (-11.5,-7.5):P('pendant','dig',L,x,54.4,0,y=5.05)
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
     # spur, court and lane
@@ -181,13 +181,13 @@ def small_():
     for x,z in ((29.2,28),(34.8,28.6),(29.2,33.6),(35,33)):P('pendant','orchard',L,x,z,0,y=5.0)
     # East Gate and the Rail door
     P('map','star',L,28.6,23.4,0)
-    P('bench','star',L,37.6,23.2,0);P('bin','star',L,33.9,23.2,0);P('bin1','star',L,38.9,14.6,WEST);P('cartbay','star',L,38.4,12.6,WEST)
+    P('bench','star',L,37.6,23.2,0);P('bin','star',L,33.9,23.2,0)
     P('clock','star',L,35.7,23.3,0)
     P('planter','star',L,26.3,23.4,0)
     for x in (27,33.4,38):P('pendant','star',L,x,20.6,0,y=5.05)
     for i in range(3):
         P('queue','star',L,25.4+i*1.5,18.9,0)
-    P('safety','star',L,37.4,15.4,WEST)
+    P('safety','star',L,35.42,12.7,EAST)
     signs.append(dict(kind='hang',land='tide',level=L,x=8.6,y=3.9,z=52.6,ang=0,lines=[dict(text='Switchyard',arrow=0),dict(text='Diggings',arrow=-pi/2),dict(text='Ink Arcade',arrow=pi/2)]))
     signs.append(dict(kind='hang',land='yard',level=L,x=8.8,y=3.9,z=69.8,ang=0,lines=[dict(text='Relay Works',arrow=-pi/2),dict(text='Crawler Canyon',arrow=pi/2)]))
     signs.append(dict(kind='hang',land='star',level=L,x=31,y=4,z=21,ang=WEST,lines=[dict(text='Pay and claim',arrow=pi/2),dict(text='Rail',arrow=0,icon='train')]))
@@ -200,7 +200,7 @@ def small_():
     signs.append(dict(kind='shop',land='paper',level=L,x=19,y=4.6,z=56,ang=0,text='Ink Arcade',sub='Print, stamp, draw'))
     signs.append(dict(kind='shop',land='paper',level=L,x=15,y=4.6,z=61,ang=WEST,text='Ink Arcade'))
     signs.append(dict(kind='exit',level=L,x=39.7,y=3.3,z=72.2,ang=WEST));signs.append(dict(kind='exit',level=L,x=10.25,y=3.4,z=74.9,ang=0))
-    signs.append(dict(kind='exit',level=L,x=39.7,y=3.4,z=20,ang=WEST))
+    signs.append(dict(kind='exit',level=L,x=39.44,y=3.04,z=18,ang=WEST))
     for i,x in enumerate((31.2,33.4)):signs.append(dict(kind='till',land='star',level=L,x=x+.55,z=17.45,y=0,ang=NORTH,n=11+i,open=i==0))
     signs.append(dict(kind='floor',land='yard',level=L,x=-6,y=0,z=72.3,ang=0,text='Switchyard'));signs.append(dict(kind='floor',land='star',level=L,x=27.4,y=0,z=20.8,ang=NORTH,text='East Gate'))
 
@@ -218,7 +218,7 @@ def figures_():
 def extras_():
     # Solids for the things drawn in park/north-extras.mjs, and what fills the last long gaps.
     solid(L,'photo',[20,14,2.6,2.6],2.9,'Moon photo spot');solid(L,'photo',[19,16.9,.7,.7],1.5,'camera')
-    solid(L,'cart',[29.05,20.1,1.1,1.8],2.4,'Pin cart');solid(L,'cart',[37.1,17.3,1.6,.9],2,'Loot wagon')
+    solid(L,'cart',[30.1,22.5,1.8,1.1],2.4,'Pin cart');solid(L,'cart',[36.2,13.7,1.6,.9],2,'Loot wagon')
     solid(L,'basin',[38.1,68.2,1.9,1.9],.45,'Canyon spring')
     # Drawn in park/north-rooms.mjs, and the closed rock between Bright Street and Understone.
     solid(L,'rock',[23.02,75.5,.62,10.8],5.2,'Cycles back wall');solid(L,'bench',[23.64,80.6,.85,3.4],1.1,'Wheel bench')
@@ -234,7 +234,7 @@ def crew_():
             ('crew_picker_push',18.8,73.9,EAST),('crew_cleaner_mop',18.3,60.4,WEST),('crew_technician_reach',11.7,63.6,0),('crew_stocker_lift',5.9,77.2,WEST),('crew_host_stand',-3.1,58.4,SOUTH)):
         put(n,None,L,x,z,a)
     for n,x,z,a in (('pickcart',18.8,74.7,EAST),('mopset',17.3,60.0,0),('wetsign',19.3,59.4,.4),('restock',34.6,75.0,EAST),('cartonstack',5.3,77.6,0),('stepladder',-17.9,79.3,.5),
-            ('totestack',29.5,16.0,0),('cleancart',-10,51.9,EAST),('basketstack',26.4,17.6,0),('basketstack',14.5,57.3,0),('restock',24.7,42.3,0)):
+            ('totestack',31.2,15.5,0),('cleancart',-12.4,51.9,EAST),('basketstack',26.4,17.6,0),('basketstack',14.5,57.3,0),('restock',24.7,42.3,0)):
         put(n,None,L,x,z,a)
 
 def switches_():

@@ -257,6 +257,5 @@ function dress(cells,xs,zs){
    if(x>-41&&x<44&&z>0&&z<90)continue                  // never walk into the building
    if(Math.min(height(x,z),cap(x,z))>-1&&cap(x+dx*3,z+dz*3)>12)P(n,x,-.3,z,a)
  }
- for(const [n,x,z,a,s] of [['crag_m_b',-72.1,47.3,-PI/2,.8],['crag_s_a',-71.6,49,-PI/2,1.2],['crag_m_a',-71.9,54,-PI/2,1.05],
-   ['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9]])P(n,x,-.3,z,a,s)
+ for(const [n,x,z,a,s] of [['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9]])P(n,x,-.3,z,a,s)
 }

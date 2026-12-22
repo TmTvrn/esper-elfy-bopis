@@ -41,7 +41,7 @@ function heart(P){
  return {x:best[0],z:best[1],r:d}
 }
 
-export function page({ctx,cam,views,levels,choose,state}){
+export function page({ctx,cam,views,levels,choose,state,shore}){
  const P=ctx.P?.rooms?ctx.P:ctx.D,D=ctx.D,query=new URLSearchParams(location.search)
  const lands=(P.lands||[]).filter(l=>LANDS[l.land]&&l.outline?.length>2)
  const rooms=Object.entries(P.rooms||D.rooms).map(([id,r])=>({id,...r,level:String(r.level)}))
@@ -138,30 +138,76 @@ export function page({ctx,cam,views,levels,choose,state}){
  const remember=()=>{try{localStorage.setItem(KEY,'1')}catch{}}
  const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch{return false}}
  card.addEventListener('close',remember)
- // Behind the card the whole bay turns slowly; leaving the card puts the visitor at the arrival.
- let turning=0
- function stopTurn(){if(!turning)return;cancelAnimationFrame(turning);turning=0;choose('Arrival')}
+ // Behind the card: the golden hour view of the bay, moved aside so the card covers none of it.
+ // Leaving the card puts the visitor at the front at dusk; "Walk the park" flies there first.
+ const DUSK=20.4,GLIDE=5000,calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+ const point=([x,y,z])=>new T.Vector3(x,y,-z),ease=k=>k*k*(3-2*k)
+ let titled=false,turning=0,gliding=null,titleAim=null
+ function aside(k){
+   if(!k)return cam.clearViewOffset()
+   const r=card.getBoundingClientRect(),W=innerWidth,H=innerHeight,left=r.right<W*.7
+   cam.setViewOffset(W,H,left?-r.right/2*k:0,left?0:(H-r.top)/2*k,W,H)
+ }
  function showCard(){
    show(card)
-   const v=views.bayWhole;if(!v||query.has('still'))return
-   choose('bayWhole')
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
-   const to=new T.Vector3(v[3][0],v[3][1],-v[3][2]),from=cam.position.clone().sub(to),up=new T.Vector3(0,1,0),t0=performance.now()
-   const turn=t=>{cam.position.copy(from).applyAxisAngle(up,.3*Math.sin((t-t0)/24000)).add(to);cam.lookAt(to);window.study.draw?.();turning=requestAnimationFrame(turn)}
+   const v=views.bayGolden;if(!v||query.has('still'))return
+   titled=true;choose('bayGolden')
+   // a tall screen is too narrow for the whole bay: it takes a wider lens, turned to the store
+   const tall=innerWidth<innerHeight;titleAim=point(tall?[24,6,-20]:v[3])
+   if(tall){cam.fov=84;cam.lookAt(titleAim)}
+   aside(1);window.study.reset?.()
+   if(calm())return
+   const to=titleAim,from=cam.position.clone().sub(to),up=new T.Vector3(0,1,0),t0=performance.now()
+   const turn=t=>{cam.position.copy(from).applyAxisAngle(up,.06*Math.sin((t-t0)/14000)).add(to);cam.lookAt(to);window.study.draw?.();turning=requestAnimationFrame(turn)}
    turning=requestAnimationFrame(turn)
  }
+ const stopTurn=()=>{cancelAnimationFrame(turning);turning=0}
+ function arrive(){
+   if(!titled)return
+   titled=false;gliding=null;document.body.classList.remove('gliding');stopTurn();aside(0);choose('Arrival');window.study.hour?.(DUSK);marked(null)
+ }
  const shutCard=card.close.bind(card)
- card.close=()=>{stopTurn();shutCard()}
- card.addEventListener('cancel',stopTurn)
+ card.close=()=>{shutCard();if(!gliding)arrive()}
+ card.addEventListener('cancel',()=>setTimeout(()=>{if(!gliding)arrive()},0))
+ function walkOn(){
+   const s=window.study.work;if(!s?.stroll)return
+   const [,level,at,to,fov]=views.Arrival,dx=to[0]-at[0],dz=to[2]-at[2]
+   const up=Math.atan2(to[1]-at[1],Math.hypot(dx,dz))
+   $('view').focus();s.stroll(true);s.go?.(level,at[0],at[2],Math.atan2(dx,dz),up)
+   // ease from the picture's lens to the walking one
+   const wide=cam.fov,t0=performance.now()
+   const widen=t=>{const k=Math.min(1,(t-t0)/900);cam.fov=fov+(wide-fov)*ease(Math.max(0,k));cam.updateProjectionMatrix();if(k<1)requestAnimationFrame(widen)}
+   if(!calm())widen(t0)
+ }
+ function glide(){
+   if(!titled||calm()){card.close();if(state().cut)choose('Arrival');return walkOn()}
+   const [,,at,to,fov]=views.Arrival,p0=cam.position.clone(),a0=titleAim.clone(),p1=point(at),a1=point(to),f0=cam.fov,h0=window.study.hour?.()??DUSK,off=cam.view?{...cam.view}:null
+   const aim=new T.Vector3(),t0=performance.now();let hour=h0,raf=0
+   const done=()=>{if(!gliding)return;cancelAnimationFrame(raf);removeEventListener('keydown',skip,true);removeEventListener('pointerdown',skip,true);arrive();walkOn()}
+   const skip=e=>{e.preventDefault();e.stopPropagation();done()}
+   gliding=done;stopTurn();card.close();document.body.classList.add('gliding')
+   addEventListener('keydown',skip,true);addEventListener('pointerdown',skip,true)
+   const step=t=>{
+     const u=Math.max(0,Math.min(1,(t-t0)/GLIDE)),k=ease(u)
+     cam.position.lerpVectors(p0,p1,k);aim.lerpVectors(a0,a1,ease(Math.min(1,u*1.25)));cam.fov=f0+(fov-f0)*k
+     if(off)cam.setViewOffset(off.fullWidth,off.fullHeight,off.offsetX*(1-k),off.offsetY*(1-k),off.width,off.height)
+     cam.lookAt(aim);cam.updateProjectionMatrix()
+     const h=h0+(DUSK-h0)*k;if(Math.abs(h-hour)>.12){hour=h;window.study.hour?.(h)}
+     window.study.draw?.()
+     if(u<1)raf=requestAnimationFrame(step);else done()
+   }
+   raf=requestAnimationFrame(step)
+ }
+ addEventListener('resize',()=>{if(titled&&card.open)aside(1)})
  // while the card is up, its own buttons and key line are enough
  new MutationObserver(()=>document.body.classList.toggle('carded',card.open)).observe(card,{attributes:true,attributeFilter:['open']})
- $('walk').onclick=()=>{card.close();if(state().cut)choose('Arrival');$('view').focus();window.study.work?.stroll?.(true)}
+ $('walk').onclick=glide
  $('go-shift').onclick=()=>{card.close();$('work-start')?.click()}
  $('go-map').onclick=()=>openMap()
 
  // ---- the map ----
  const map=dialog('map','Park map')
- map.innerHTML=`<div class="head"><h2>Park map</h2><div role="tablist" aria-label="Floors">${ORDER.filter(l=>l in Y).map(l=>`<button role="tab" data-level="${l}">${esc(levels[l])}</button>`).join('')}</div>
+ map.innerHTML=`<div class="head"><h2>Park map</h2><div role="tablist" aria-label="Floors">${ORDER.filter(l=>l in Y).map(l=>`<button role="tab" data-level="${l}">${esc(levels[l])}</button>`).join('')}<button role="tab" data-level="out">Outside</button></div>
  <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="x" data-close aria-label="Close map">×</button></div>
  <div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="legend"></div>`
  const sheet=map.querySelector('.sheet')
@@ -197,7 +243,9 @@ export function page({ctx,cam,views,levels,choose,state}){
  }
  // Pixels a metre: enough for names, and the whole floor where there is room for it.
  const scale=B=>Math.max(innerWidth<700?7.5:6,Math.min(sheet.clientWidth/B.w,sheet.clientHeight/B.h))*Math.pow(1.35,zoom)
+ const overlap=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]))
  function drawMap(){
+   if(tab==='out')return drawOutside()
    const level=tab,B=bounds(level),ppm=scale(B),X=x=>+(x-B.x0).toFixed(2),Z=z=>+(B.z1-z).toFixed(2),px=n=>n/ppm
    const rect=([x,z,w,d],cls,extra='')=>`<rect class="${cls}" x="${X(x)}" y="${Z(z+d)}" width="${w}" height="${d}" ${extra}/>`
    const path=pts=>'M'+pts.map(([x,z])=>X(x)+' '+Z(z)).join('L')
@@ -205,17 +253,21 @@ export function page({ctx,cam,views,levels,choose,state}){
    const wrap=(str,per)=>{const lines=[];for(const word of str.split(' '))if(lines.length&&(lines.at(-1)+' '+word).length<=per)lines[lines.length-1]+=' '+word;else lines.push(word);return lines}
    const text=(str,x,z,w,h,cls,size=12)=>{
      for(let s=size;s>=9.5;s-=.5){
-       const em=px(s),per=Math.max(1,Math.floor(w/(em*.56))),lines=wrap(str,per)
+       const em=px(s),per=Math.max(1,Math.floor(w/(em*.62))),lines=wrap(str,per)
        if(lines.every(l=>l.length<=per)&&lines.length*em*1.1<=h)
          return `<text class="${cls}" font-size="${em}" x="${X(x)}" y="${Z(z)-(lines.length-1)*em*.55+em*.34}">${lines.map((l,i)=>`<tspan x="${X(x)}" ${i?`dy="${em*1.1}"`:''}>${esc(l)}</tspan>`).join('')}</text>`
      }
      return ''
    }
-   const fitted=(str,x,z,w,h,cls)=>{const flat=text(str,x,z,w,h,cls);if(flat||h<=w)return flat;const up=text(str,x,z,h,w,cls);return up&&`<g transform="rotate(-90 ${X(x)} ${Z(z)})">${up}</g>`}
+   const fitted=(str,x,z,w,h,cls)=>{const size=Math.max(10,Math.min(15,Math.round(Math.min(w,h)*ppm/7)));w-=px(8);h-=px(6)
+     const flat=text(str,x,z,w,h,cls,size);if(flat||h<=w)return flat;const up=text(str,x,z,h,w,cls,size);return up&&`<g transform="rotate(-90 ${X(x)} ${Z(z)})">${up}</g>`}
    let base='',ground='',named='',labels=''
    const icons=marks(level),taken=icons.map(m=>[m.x-px(11),m.z-px(11),px(22),px(22)])
    for(const b of D.floors?.[level]||[])base+=rect(b,'slab')
    for(const b of D.holes?.[level]||[])base+=rect(b,'hole')
+   const built=(x,z)=>(D.floors?.[level]||[]).some(b=>inBox(b,x,z))||rooms.some(r=>r.level===level&&inBox(r.b,x,z))
+   for(const m of icons)if(!built(m.x,m.z))base+=`<circle class="garden" cx="${X(m.x)}" cy="${Z(m.z)}" r="${Math.max(4,px(20))}"/>`
+   for(const [name,[x,z,y]] of Object.entries(P.stops||{}))if(stopLevel(y)===level&&!built(x,z)){const [x0,x1,z0,z1]=P.platforms?.[name]||[x-3,x+3,z-3,z+3];base+=rect([x0-4,z0-4,x1-x0+8,z1-z0+8],'garden','rx="4"')}
    for(const i of P.items||D.items||[])if(String(i.l)===level&&i.k==='lane')base+=rect(i.b,/walk/i.test(i.tag)?'lane walk':'lane')
    const here=lands.filter(l=>String(l.level)===level).sort((a,b)=>area(b.outline)-area(a.outline))
    for(const l of here){const c=LANDS[l.land];ground+=`<path class="land" d="${[l.outline,...(l.holes||[])].map(r=>path(r)+'Z').join('')}" fill="${c.floor[1]}" stroke="${c.wall[2]}" fill-rule="evenodd" ${button('land:'+l.land,c.name)}><title>${esc(c.name)}</title></path>`}
@@ -228,7 +280,7 @@ export function page({ctx,cam,views,levels,choose,state}){
    if(['0','1','2'].includes(level)){
      const {x,z,r}=spring,spiral=Array.from({length:90},(_,i)=>{const a=i/89*Math.PI*6,q=r*.58*i/89;return [x+q*Math.cos(a),z+q*Math.sin(a)]})
      named+=`<g class="spring"><title>${esc(views.Spring?.[0]||'Spring')}</title><circle class="halo" cx="${X(x)}" cy="${Z(z)}" r="${r*1.18}"/><circle class="eye" cx="${X(x)}" cy="${Z(z)}" r="${r}"/><path d="${path(spiral)}"/></g>`
-     if(views.Spring)labels+=`<g class="lname">${text(views.Spring[0],x,z-r*.8,r*1.8,px(30),'',12)}</g>`
+     if(views.Spring)labels+=settle(views.Spring[0],[[x,z-r*.8,4],[x,z+r*.8,3],[x,z-r*1.35,2],[x,z+r*1.35,1]],[12,11,10],'lname')
      taken.push([x-r,z-r,2*r,2*r])
    }
    // the line: solid where it runs on this floor, faint elsewhere
@@ -241,13 +293,12 @@ export function page({ctx,cam,views,levels,choose,state}){
    for(const [name,[x,z,y]] of Object.entries(P.stops||{}))if(stopLevel(y)===level)stops+=`<g class="stop" ${button('stop:'+name,title(name)+' stop')}>${badge('stop',X(x),Z(z),px(1.35),title(name)+' stop')}<g class="lname">${text(title(name),x,z-px(20),px(80),px(24),'',12)}</g></g>`
    // A name goes where it covers no room, icon or other name: across its land first, smaller if it must.
    for(const r of shown)taken.push(r.b)
-   const over=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]))
    function settle(str,spots,sizes,cls){
      let best=null
      for(const size of sizes)for(const per of [99,11]){
        const lines=wrap(str,per),w=px(size)*.6*Math.max(...lines.map(l=>l.length)),h=px(size)*1.15*lines.length
        for(const [x,z,room] of spots){
-         const q=[x-w/2,z-h/2,w,h],hit=taken.reduce((s,b)=>s+over(q,b),0)/(w*h),score=hit*100-Math.min(room,6)/20-size/40-(per>11?.05:0)
+         const q=[x-w/2,z-h/2,w,h],hit=taken.reduce((s,b)=>s+overlap(q,b),0)/(w*h),score=hit*100-Math.min(room,6)/20-size/40-(per>11?.05:0)
          if(!best||score<best.score)best={score,hit,q,x,z,w,h,size}
        }
      }
@@ -273,21 +324,79 @@ export function page({ctx,cam,views,levels,choose,state}){
    for(const b of map.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',String(b.dataset.level===level))
    place()
  }
+ // ---- outside: the grounds round the store, from the site plan and the shore ----
+ const outdoors=w=>w.level==='0'&&!w.cut&&!w.whole&&!(D.floors?.['0']||[]).some(b=>inBox(b,w.x,w.z))
+ const named=name=>{for(const g of Object.values(ctx.groups))for(const o of g.children)if(o.name===name)return [o.position.x,-o.position.z]}
+ let spots=[]
+ function grounds(){
+   const S=D.site||{},mid=([x0,x1,z0,z1])=>[(x0+x1)/2,(z0+z1)/2],out=[]
+   const add=(name,x,z,tx,tz,view)=>out.push({name,x,z,tx,tz,view})
+   if(S.Walk)add('Covered walk',...mid(S.Walk),0,10)
+   add('Front plaza',-17,-25,-8,-10);add('Front garden',13,-30,13,-18)
+   if(S.Motor)add('Car park',...mid(S.Motor),(S.Motor[0]+S.Motor[1])/2,0)
+   if(S.Dock)add('Arrival dock',...mid(S.Dock),30,0)
+   if(S.Road)add('Crew road',-86,(S.Road[2]+S.Road[3])/2,-150,(S.Road[2]+S.Road[3])/2)
+   const rail=P.platforms?.RAIL;if(rail)add('Rail garden',(rail[0]+rail[1])/2-5,(rail[2]+rail[3])/2,rail[1],(rail[2]+rail[3])/2)
+   if(shore){
+     const [bx,bz]=shore.beach,p=shore.pier,l=shore.lookout.at,w=shore.walk[Math.floor(shore.walk.length*.45)]
+     add('Beach',bx-3,bz+1,bx+6,bz-6);add('Pier',(p.from[0]+p.to[0])/2,(p.from[1]+p.to[1])/2,...p.to);add('Ferry landing',p.head[0]-4,p.head[1]-3,...p.head)
+     add('Lake shore walk',w[0],w[1],w[0]+4,w[1]-12);add('Lake lookout',l[0],l[1],l[0],l[1]+20)
+   }
+   for(const [key,name] of [['Great Wheel','Great Wheel'],['Tide Ring · boats','Tide Ring']]){const at=named(key);if(at)add(name,...at,...at,'bayWhole')}
+   return out
+ }
+ function outsideBounds(){
+   const xs=[-92,84],zs=[-98,8]
+   for(const s of spots){xs.push(s.x-12,s.x+12);zs.push(s.z-7,s.z+7)}
+   const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs)
+   return {x0,z0,x1,z1,w:x1-x0,h:z1-z0}
+ }
+ function drawOutside(){
+   spots=grounds()
+   const B=outsideBounds(),ppm=Math.max(innerWidth<700?5:4,Math.min(sheet.clientWidth/B.w,sheet.clientHeight/B.h))*Math.pow(1.35,zoom),px=n=>n/ppm
+   const X=x=>+(x-B.x0).toFixed(2),Z=z=>+(B.z1-z).toFixed(2),path=pts=>'M'+pts.map(([x,z])=>X(x)+' '+Z(z)).join('L')
+   const rect=([x0,x1,z0,z1],cls,rx=1.5)=>`<rect class="${cls}" x="${X(x0)}" y="${Z(z1)}" width="${x1-x0}" height="${z1-z0}" rx="${rx}"/>`
+   let g=`<rect class="grass" width="${B.w}" height="${B.h}" rx="6"/>`
+   for(const [k,cls] of [['Motor','park'],['Drop','park'],['Road','road'],['Taxi','road'],['Dock','paved'],['Walk','paved']])if(D.site?.[k])g+=rect(D.site[k],cls)
+   g+=rect([-41,41,-14,-2],'paved')
+   const rail=P.platforms?.RAIL;if(rail)g+=rect([rail[0]-7,rail[1]+5,rail[2]-3,rail[3]+3],'garden',5)
+   if(shore){
+     const [bx,bz,rx,rz]=shore.beach,p=shore.pier
+     g+=`<path class="water" d="${path(shore.lake)}Z"/><ellipse class="sand" cx="${X(bx)}" cy="${Z(bz)}" rx="${rx}" ry="${rz*.7}"/>`
+     g+=`<path class="walk" d="${path(shore.walk)}"/><path class="deck" d="${path([p.from,p.to,p.head])}"/><circle class="boards" cx="${X(p.head[0])}" cy="${Z(p.head[1])}" r="8"/><circle class="boards" cx="${X(shore.lookout.at[0])}" cy="${Z(shore.lookout.at[1])}" r="4.7"/>`
+   }
+   const track=(P.track||[]).filter((_,i)=>i%6===0).map(([x,z])=>[x,z]);if(track.length)g+=`<path class="track far" d="${path(track)}"/>`
+   // the store, as far south as the sheet goes; its floors have their own tabs
+   let store='';for(const [x,z,w,d] of D.floors?.['0']||[]){const top=Math.min(z+d,B.z1);if(top>z)store+=rect([x,x+w,z,top],'store',.5)}
+   g+=`<g role="button" tabindex="0" data-level="0" aria-label="Inside the store">${store}<text class="house" x="${X(0)}" y="${Z(4)}" font-size="${px(16)}">Wonder Wheel</text></g>`
+   const taken=[],words=spots.map((s,i)=>{
+     const em=px(11.5),w=s.name.length*em*.62,h=em*1.2
+     let dz=px(15);for(const d of [15,-17,30,-32,45]){const q=[s.x-w/2,s.z-px(d)-h/2,w,h];if(!taken.some(t=>overlap(q,t))){dz=px(d);break}}
+     taken.push([s.x-w/2,s.z-dz-h/2,w,h],[s.x-px(7),s.z-px(7),px(14),px(14)])
+     return `<g class="spot" role="button" tabindex="0" data-go="spot:${i}" aria-label="${esc(s.name)}"><circle class="hit" cx="${X(s.x)}" cy="${Z(s.z)}" r="${px(20)}"/><circle class="dot" cx="${X(s.x)}" cy="${Z(s.z)}" r="${px(5.5)}"/><g class="lname"><text font-size="${em}" x="${X(s.x)}" y="${Z(s.z)+dz+em*.34}">${esc(s.name)}</text></g></g>`
+   }).join('')
+   const you=`<g class="you" data-you><title>You are here</title><circle r="${px(13)}"/><path d="M0 ${-px(12)}L${px(8)} ${px(8)}L0 ${px(4)}L${-px(8)} ${px(8)}Z"/></g>`
+   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="The grounds outside">${g}${words}${you}</svg>`
+   map.querySelector('.legend').innerHTML=`<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg>You, and the way you face</span><span>Choose a name to go there</span>`
+   drawn={level:'out',B,ppm}
+   for(const b of map.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',String(b.dataset.level==='out'))
+   place()
+ }
  function place(){
    const g=sheet.querySelector('[data-you]');if(!g||!drawn)return
-   const w=where(),on=w.level===drawn.level&&!w.cut&&!w.whole
+   const w=where(),on=drawn.level==='out'?w.level==='0'&&!w.cut&&!w.whole:w.level===drawn.level&&!w.cut&&!w.whole
    g.style.display=on?'':'none'
    if(on)g.setAttribute('transform',`translate(${(w.x-drawn.B.x0).toFixed(2)} ${(drawn.B.z1-w.z).toFixed(2)}) rotate(${(w.heading*180/Math.PI).toFixed(1)})`)
  }
  function centre(){
-   const w=where(),{B,ppm,level}=drawn,[x,z]=w.level===level&&!w.cut&&!w.whole?[w.x,w.z]:[(B.x0+B.x1)/2,(B.z0+B.z1)/2]
+   const w=where(),{B,ppm,level}=drawn,[x,z]=(level==='out'?w.level==='0':w.level===level)&&!w.cut&&!w.whole?[w.x,w.z]:[(B.x0+B.x1)/2,(B.z0+B.z1)/2]
    sheet.scrollLeft=(x-B.x0)*ppm-sheet.clientWidth/2;sheet.scrollTop=(B.z1-z)*ppm-sheet.clientHeight/2
  }
  let ticking=0
  function openMap(){
    if(map.open)return
    if(document.pointerLockElement)document.exitPointerLock()
-   const w=where();tab=ORDER.includes(w.level)?w.level:'0';zoom=0
+   const w=where();tab=outdoors(w)?'out':ORDER.includes(w.level)?w.level:'0';zoom=0
    show(map);drawMap();centre()
    clearInterval(ticking);ticking=setInterval(place,100)
  }
@@ -295,6 +404,7 @@ export function page({ctx,cam,views,levels,choose,state}){
  window.study.map=openMap // M in a walk and the map boards in the park call this
  function travel(act){
    const [kind,id]=act.split(':');map.close()
+   if(kind==='spot'){const s=spots[id];return s.view?visit(s.view):go(s.name,'0',s.x,s.z,s.tx,s.tz)}
    if(kind==='room')goRoom(rooms.find(r=>r.id===id));else if(kind==='land')goLand(id,tab);else goStop(id)
  }
  map.addEventListener('click',e=>{
@@ -318,6 +428,12 @@ export function page({ctx,cam,views,levels,choose,state}){
    return [levels[level]+(name&&name!==levels[level]?' · '+name:''),ORDER.indexOf(level)]
  }
  const list=places.querySelector('.list'),find=places.querySelector('input')
+ function retag(){
+   const found=Object.entries(views).find(([k,v])=>k!=='here'&&v[0]===$('title').textContent)
+   if(!found||state().cut)return
+   const text=group(...found)[0];if($('tag').textContent!==text)$('tag').textContent=text
+ }
+ new MutationObserver(retag).observe($('title'),{childList:true});retag()
  {
    const groups=new Map()
    for(const [id,v] of Object.entries(views))if(id!=='here'){const [g,rank]=group(id,v);if(!groups.has(g))groups.set(g,{rank,items:[]});groups.get(g).items.push([id,v[0]])}
@@ -364,6 +480,14 @@ export function page({ctx,cam,views,levels,choose,state}){
    try{localStorage.setItem(PICTURE,b.dataset.tune)}catch{}
  })
  if(!query.has('still'))try{const v=localStorage.getItem(PICTURE);if(v)picture(v)}catch{}
+ if(window.parkLight)picture('4') // opened on a small device
+ const fast=$('fast'),note=$('fastnote')
+ const fastShows=()=>{const f=window.study.fast;fast.hidden=!f;if(f)fast.setAttribute('aria-pressed',String(!!f()))}
+ fast.onclick=()=>{window.study.fast?.(!window.study.fast());fastShows();note.hidden=true}
+ moreButton.addEventListener('click',fastShows);fastShows()
+ let noteTime=0
+ addEventListener('park-fast',()=>{fastShows();note.hidden=false;clearTimeout(noteTime);noteTime=setTimeout(()=>{note.hidden=true},12000)})
+ $('fullpicture').onclick=()=>{window.study.fast?.(false);fastShows();note.hidden=true}
  // Time of day, once the sky can be set: the Night button becomes Time.
  const times=$('times'),sky=$('night'),flip=sky.onclick
  let running=0

@@ -57,7 +57,7 @@ def care():
     for x in (-3.65,3.2):
         for z in (.35,6.0):solid('0','post',[x,z,.45,.4],2.9)
     # Collect: straight in from the door, one long counter that faces it.
-    cluster('pickupdesk','0',[7.3,4.9,5.2,1.3],('0',8.15,1.1,3));shift('0','help','Pickup',[8.4,1.2,.8,5])
+    cluster('pickupdesk','0',[7.3,4.9,5.2,1.3],('0',8.15,1.1,3));shift('0','help','Pickup',[8.4,1.2,.8,4.85])
     # The two care rooms turn round and open on the court.
     cluster('carerooms','0',[13.9,1.0,8.0,6.72],('0',13.9,2.5,2))
     shift('0','suite','First aid',[14.0,2.52,3.8,5.2]);shift('0','suite','Calm',[18.0,2.52,3.8,5.2])
@@ -65,9 +65,9 @@ def care():
     cluster('lockersA','0',[8.15,.1,3.05,.95],('0',4.27,8.2,3))
     cluster('lockersB','0',[11.2,.1,3.05,.95],('0',39.05,12.0,1))
     shift('0','locker','60',[4.27,8.2,.62,3.0]);retire('0','locker','12')
-    solid('0','locker',[39.37,12.0,.6,3.0],2,'Guest lockers','HELP','')
-    wall([4.25,7.7,4.15,.2],3.6,'Hall north');wall([12.6,6.0,.12,1.9],3.6,'Staff door jamb')
-    solid('0','counter',[8.4,7.2,4.2,.7],1.05,'Guest care hatch','CARE','HELP')
+    solid('0','locker',[39.37,11.3,.6,3.0],2,'Guest lockers','HELP','')
+    wall([4.25,7.7,4.15,.2],3.6,'Hall north');wall([12.0,6.5,.12,1.4],3.6,'Staff door jamb')
+    solid('0','counter',[8.4,7.32,3.6,.6],1.05,'Guest care hatch','CARE','HELP')
     face('star','0',(8.4,7.9),(4.3,7.9),4.9,'relief');face('star','0',(4.3,7.7),(8.4,7.7),3.6,'niche')
     put('orderboard','','0',6.35,8.5,NORTH);put('orderboard','','0',6.2,7.1,SOUTH)
     job('hand','0',9.55,3.7,WEST,'Collect: scan the code, find the slot, check the bag, hand it over')
@@ -75,7 +75,7 @@ def care():
     job('restock','0',11.4,5.9,EAST,'Shelve parcels from the crew lift by pickup time')
     job('sort','0',13.2,4.0,EAST,'Late, wrong or cancelled orders')
     job('hand','0',10.5,6.7,NORTH,'Guest care hatch: returns, lost guests, chair hire')
-    job('scan','0',30,14.6,SOUTH,'Take parcels off the crew lift')
+    job('scan','0',31.05,13.4,EAST,'Take parcels off the crew lift')
     # Goods waiting for their owners: number bands on the racks match the ticket.
     for i,z in enumerate((1.5,3.62)):put('stagerack','','0',11.34,z+.2,WEST)
     put('lockers_pick','','0',15.6,.66,NORTH);put('totestack','','0',17.5,.62,NORTH);put('totestack','','0',18.3,.62,NORTH);put('pickcart','','0',20.6,.95,WEST)
@@ -101,6 +101,9 @@ def tills():
     solid('0','screen',[-18,14,5,1.3],3.3,'Send home desk');face('pipe','0',(-13,15.3),(-18,15.3),3.3,'relief')
     for z in (3.7,5.2,6.7):put('queue','star','0',-14.0,z,EAST)
     for x in (-20.6,-19.1):put('queue','star','0',x,9.4,0)
+    solid('0','screen',[30.05,14.26,1.7,.6],2.9,'Bag pegs')
+    # South-east stair hall: relief on the outer wall, a map by the door and one bin.
+    face('star','0',(39.9,11.9),(39.9,9.05),5.2,'relief');put('map','star','0',39.62,10.1,WEST);put('bin','star','0',36.1,10.05,EAST)
     face('star','0',(-35.5,.5),(-35.5,12.4),4.0,'relief')
     job('till','0',-33.75,4.5,EAST,'Tills 1 to 6: scan, bag, wrap')
     job('help','0',-20.0,5.6,EAST,'Self pay: help, check a wrong scan')
@@ -117,7 +120,7 @@ def plaza():
     cluster('sluicepane','0',[-31.85,18.75,3.75,.35],None,y=(-1,5.7))
     solid('0','trough',[-28.0,20.4,.92,8.6],.5,'Settling run')
     face('pipe','0',(-28.0,18.85),(-28.0,29.2),5.0,'works');face('tide','0',(-28,38.7),(-28,41.95),4.6,'living')
-    gates.append(dict(**{'from':'star','to':'pipe'},level='0',x=-23.9,z=17.0,ang=0,w=4.6,h=3.3,depth=1.2))
+    gates.append(dict(**{'from':'star','to':'pipe'},level='0',x=-23.9,z=17.0,ang=0,w=4.6,h=3.3,depth=1.2,names=['Pipe Row','Star Post']))
     for x in (-27.0,-21.6):solid('0','gate',[x if x<-25 else -21.6,16.3,.8,1.4],4)
     solid('0','wheel',[-24.0,23.75,3.2,.85],3.4,'Filter wheel')
     # Clean water lands in a jade pool at the Lagoon arch.
@@ -141,7 +144,7 @@ def little():
     P('safety','star',-21.35,.86,NORTH)
     P('map','star',-10.9,11.6,NORTH);P('clock','star',-12.6,1.7,0)
     P('bench','star',-10.8,13.0,0);P('planter','star',-8.6,12.9,0)
-    P('bin','star',-24.2,13.1,0)
+    P('bin','star',-26.2,14.5,EAST)
     # The care court: somewhere to sit in sight of the counter, round the guest care mascot under his lantern.
     P('aed','star',8.22,8.4,NORTH);P('bench','star',6.6,8.95,NORTH);P('planter','star',9.4,11.5,0);P('bench','star',9.4,12.3,NORTH);P('tree','star',7.6,11.6)
     

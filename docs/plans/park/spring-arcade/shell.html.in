@@ -40,17 +40,16 @@ h1{font:600 clamp(24px,2.6vw,38px) system-ui,sans-serif;margin:2px 0 4px}#key{fo
 #loading>div{padding:22px 30px 10px;border-radius:16px;background:var(--glass);border:1px solid var(--brass)}
 #loading p{max-width:36ch;margin:14px auto;padding:0 16px;color:var(--dim)}#loading.failed .bar{display:none}
 body.clean #loading{display:none}
-body.carded #readout{visibility:hidden}
 #reload{min-height:46px;padding:10px 22px;font-size:15px}
 body.clean #top,body.clean #bar,body.clean #more,body.clean #times,body.clean #readout,body.clean #hint,body.clean #placename,body.working #bar,body.working #more,body.working #times{display:none!important}
 dialog{padding:0;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}dialog::backdrop{background:#0d061fa6}
 dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 .x{font-size:22px;line-height:1;min-width:40px;padding:6px}
-#welcome{width:min(560px,calc(100vw - 24px));text-align:center;padding:22px 24px 20px}#welcome::backdrop{background:#0d061f66}
+#welcome{width:min(420px,calc(100vw - 24px));margin:auto auto auto 24px;text-align:center;padding:20px 22px 18px}#welcome::backdrop{background:radial-gradient(130% 110% at 62% 50%,transparent 60%,#0d061f59)}
 #welcome .x{position:absolute;right:10px;top:10px}
-#welcome .mark{display:block;width:min(360px,86%);margin:18px auto 6px}
+#welcome .mark{display:block;width:min(290px,82%);margin:18px auto 6px}
 #welcome p{margin:8px auto;max-width:42ch;font-size:16px}#welcome .kicker{color:var(--warm);font:700 11px system-ui;letter-spacing:4px;text-transform:uppercase;margin:0 auto}
-#welcome .choices{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 12px}#welcome .choices button{min-height:46px;padding:10px 18px;font-size:15px}
+#welcome .choices{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 12px}#welcome .choices button{min-height:46px;padding:10px 14px;font-size:15px}
 #welcome .controls{font-size:12.5px;color:var(--dim);max-width:none}
 #map[open]{display:flex;flex-direction:column;width:min(1280px,calc(100vw - 20px));height:calc(100dvh - 20px)}
 #map .head,#places .head{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}#map h2{margin-right:6px}
@@ -62,6 +61,9 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 #map [data-go]:hover,#map [data-go]:focus-visible{filter:brightness(1.22);outline:none}#map [data-go]:focus-visible rect,#map path[data-go]:focus-visible,#map .stop:focus-visible circle{stroke:#7ef0ff;stroke-width:.9}
 #map .spring .halo{fill:#39d8e6;opacity:.22}#map .spring .eye{fill:#17506a;stroke:#aef6ff;stroke-width:.6}#map .spring path{fill:none;stroke:#aef6ff;stroke-width:.55;stroke-linecap:round}
 #map .track{fill:none;stroke:#ff9ac0;stroke-width:1;stroke-dasharray:2 .8;pointer-events:none}#map .track.far{opacity:.3;stroke-width:.6}
+#map .grass{fill:#2f5a48}#map .garden{fill:#3f7a52}#map .park{fill:#4a4560}#map .road{fill:#5a5070}#map .paved{fill:#7a6488}#map .water{fill:#2a6f94;stroke:#aef6ff;stroke-width:.4}#map .sand{fill:#e8c88a}#map .walk{fill:none;stroke:#d9b98a;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}#map .deck{fill:none;stroke:#c99a6a;stroke-width:2.4}#map .boards{fill:#c99a6a}#map .store{fill:#5d4a8a}#map .house{fill:#ffd98a;font-weight:800;text-anchor:middle}#map g[data-level]{cursor:pointer}#map .spot{cursor:pointer}#map .spot .hit{fill:transparent}#map .spot .dot{fill:#ffd98a;stroke:#241242;stroke-width:.3}#map .spot:focus-visible .dot{stroke:#7ef0ff;stroke-width:1}
+#fast[aria-pressed=true]{color:#241242;background:var(--warm)}#fast{margin-top:6px}
+#fastnote{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;width:max-content;max-width:calc(100vw - 16px);z-index:6}
 .badge circle{fill:#fff4da;stroke:#241242;stroke-width:1.4}.badge path,.badge text{fill:#241242}#map .marks{pointer-events:none}#map .stop{cursor:pointer}
 #map .lane{fill:#4a3a72}#map .lane.walk{fill:#3f6b72}#map .street text{font-weight:700;fill:#ffd98a}
 #map .lname text{text-anchor:middle;font-weight:800;fill:#fff4da;stroke:#1a0f33;stroke-width:.28em;paint-order:stroke;pointer-events:none}
@@ -82,12 +84,20 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
  #volume{position:fixed;right:12px;bottom:80px;width:140px}
  #more{left:8px;right:8px;width:auto;top:auto;bottom:80px;max-height:60dvh}#times{left:8px;right:8px;width:auto;top:auto;bottom:80px}
  #readout{left:12px;bottom:82px;max-width:calc(100vw - 24px)}#key{display:none}#hint{display:none}
- #placename{top:132px}#map .zoom{margin-left:0}#map h2{flex:1}#map .head .x{order:-1;margin-left:auto}#map [role=tablist]{order:2;width:100%;flex-wrap:nowrap;overflow:auto}#map [role=tab]{flex:1;padding:8px 6px}#map .zoom{order:3;position:absolute;right:16px;top:132px}
+ #placename{top:132px}#map .zoom{margin-left:0}#map h2{flex:1}#map .head .x{order:-1;margin-left:auto}#map [role=tablist]{order:2;width:100%;flex-wrap:nowrap;overflow:auto}#map [role=tab]{flex:1 0 auto;padding:8px 4px;font-size:12px}#map .zoom{order:3;position:absolute;right:16px;top:132px}
  .legend{font-size:11.5px;gap:4px 10px}
 }
+@media(max-width:760px),(orientation:portrait){
+ #welcome{width:calc(100vw - 16px);max-width:560px;margin:auto auto max(8px,env(safe-area-inset-bottom));padding:8px 12px 10px}
+ #welcome::backdrop{background:linear-gradient(transparent 60%,#0d061f59)}
+ #welcome .mark{width:min(190px,52%);margin:4px auto 0}#welcome .kicker{font-size:10px}#welcome p{font-size:13.5px;margin:4px auto}#welcome .choices{margin:8px 0 6px;gap:6px;flex-wrap:nowrap}#welcome .choices button{padding:8px 9px;font-size:13.5px;white-space:nowrap}#welcome .controls{font-size:11.5px}
+}
+@media(max-height:520px) and (orientation:landscape){#welcome{width:min(340px,48vw);margin-left:10px;padding:8px 12px}#welcome .mark{width:150px;margin:2px auto}#welcome p{font-size:12.5px;margin:3px auto}#welcome .choices{margin:6px 0}#welcome .controls{display:none}}
+body.carded #readout,body.gliding #readout,body.gliding #placename{visibility:hidden}
+#gate p{font-size:16px;max-width:30ch;margin:14px auto}#gate button{min-height:46px;padding:10px 20px;font-size:15px}
 @media(prefers-reduced-motion:reduce){#loading .bar i{transition:none}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<div id="loading" role="status"><div><small>Wonder Wheel</small><b>The Sixth Berth</b><div class="bar"><i></i></div><p id="loadtext">Fetching the park…</p><button id="reload" hidden>Reload</button></div></div>
+<div id="loading" role="status"><div><small>Wonder Wheel</small><b>The Sixth Berth</b><div class="bar"><i></i></div><p id="loadtext">Fetching the park…</p><button id="reload" hidden>Reload</button><div id="gate" hidden><p>This is a big place. It runs best on a computer.</p><button id="open-anyway" class="primary">Open it anyway</button></div></div></div>
 <canvas id="view" aria-label="Wonder Wheel in three dimensions. Drag to look, W A S D to walk, M for the map."></canvas>
 <header id="top"><div id="brand"><small>Wonder Wheel</small><b>The Sixth Berth</b></div></header>
 <select id="goto" aria-label="Choose a viewpoint" tabindex="-1" aria-hidden="true"></select>
@@ -95,9 +105,11 @@ dialog h2{margin:0;font:600 22px system-ui,sans-serif}
 <div id="more" class="glass" role="group" aria-label="More controls" hidden>
 <h3>See it</h3><div><button id="eye">Cart eye</button><button id="gray">Grayscale</button><button id="plain" title="Flat, even light: check original colours without glow, gloss or shadow">Plain light</button><button id="shafts" aria-pressed="true" title="Toggle the shafts of light in spray, dust and steam">Light shafts</button><button id="doors">Open Grin</button><button id="people">Hide figures</button><button id="reset">Reset</button></div>
 <h3 id="picture-label">Picture</h3><div id="picture" role="group" aria-labelledby="picture-label"><button data-tune="" aria-pressed="true" title="Lowers itself on slower machines">Auto</button><button data-tune="0" aria-pressed="false">Best</button><button data-tune="4" aria-pressed="false" title="For phones and slower computers">Lighter picture</button></div>
+<button id="fast" aria-pressed="false" hidden title="Lighter lighting for slower computers">Fast picture</button>
 <h3>Cutaway floors</h3><nav id="decks" aria-label="Cutaway floors"></nav>
 <h3>Tours</h3><nav id="tours" aria-label="Tours"></nav></div>
 <div id="times" class="glass" role="group" aria-label="Time of day" hidden><div><button data-hour="dawn" aria-pressed="false">Dawn</button><button data-hour="morning" aria-pressed="false">Morning</button><button data-hour="day" aria-pressed="false">Day</button><button data-hour="golden" aria-pressed="false">Golden</button><button data-hour="dusk" aria-pressed="false">Dusk</button><button data-hour="night" aria-pressed="false">Night</button></div><div class="shows"><button id="closing" title="Fireworks over the spring, 45 seconds">Closing show</button><button id="turntide" title="The spring surges and light runs through the park">Turn of the tide</button></div><p>Every four minutes the spring turns. Watch the light run through every floor.</p><button id="dayrun" aria-pressed="false" title="A whole day in about eight minutes">Let the day run</button></div>
+<div id="fastnote" class="glass" role="status" hidden><span>Switched to the fast picture.</span><button id="fullpicture">Full picture</button></div>
 <div id="readout"><small id="tag"></small><h1 id="title"></h1><div id="key"></div></div>
 <div id="hint">Drag to look &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; WASD to walk &nbsp; · &nbsp; M map &nbsp; · &nbsp; H hides controls</div>
 <script>(()=>{const $=id=>document.getElementById(id)
@@ -115,4 +127,16 @@ if(!gl)fail(cannot);else gl.getExtension('WEBGL_lose_context')?.loseContext()
 addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT')fail('A piece of the park did not arrive. Check the connection and reload the page.')},true)
 window.onerror=m=>{if($('loading').hidden||$('loading').classList.contains('done'))return // the park is running: the console has it
  fail(/WebGL/i.test(m)?cannot:'Something went wrong while the park was opening.')}})()</script>
-<!-- /*license*/ --><script>/*viewer*/</script></html>
+<!-- /*license*/ --><script>/*viewer*/</script>
+<script>(()=>{
+// The build leaves the park's code unrun, so a small device can be asked before it loads well over a gigabyte.
+const code=document.querySelector('script[type="text/x-park"]');if(!code)return
+const $=id=>document.getElementById(id),load=$('loading')
+const start=()=>{const s=document.createElement('script');if(code.dataset.src){s.type='module';s.src=code.dataset.src}else s.textContent=code.textContent;document.body.append(s)}
+const small=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=1100,weak=navigator.deviceMemory<=4
+if(!(small||weak)||load.classList.contains('failed')||/[?&]still/.test(location.search))return start()
+const rest=[load.querySelector('.bar'),$('loadtext')]
+for(const e of rest)e.hidden=true
+$('gate').hidden=false
+$('open-anyway').onclick=()=>{window.parkLight=true;$('gate').hidden=true;for(const e of rest)e.hidden=false;start()}
+})()</script></html>

@@ -4,6 +4,7 @@ import {builder,solid,lit,PI,tau,sin,cos} from './kit.mjs'
 import {hero} from './land-loop.mjs'
 import {ribbon,pool,fall} from './water.mjs'
 import {every} from './clock.mjs'
+import {since} from './turn.mjs'
 import {ctx,V} from '../model.mjs'
 const Y=.08, CU='#c0713c', DK='#5b3a2a', IRON='#34303f', GOO='#b4f53a', BRASS='#f0a12b', JADE='#3fd6a4'
 function run(b){
@@ -39,9 +40,44 @@ function wheel(){
  const out=b.done(false),g=ctx.group('props0'),o=new T.Group()
  for(const [k,m] of [['solid',solid],['glow',lit]]){const q=new T.Mesh(out[k],m);q.name='Pipe Row · filter wheel '+k;o.add(q)}
  o.position.copy(V(-22.4,Y+2.02,24.2));o.userData.plan=true;g.add(o)
- every(t=>{o.rotation.z=-t*.35})
+ // When the tide passes the wheel stops, runs one and a half turns the other way, and settles back. The extra turn is whole quarters, so it ends where it would have been.
+ every(t=>{const s=since(-22.4,24.2),u=s<0?0:Math.min(1,s/13);o.rotation.z=-t*.35+tau*1.5*u*u*(3-2*u)})
+}
+// Bulkhead lamps low on the iron, and dials with a light behind them: Pipe Row's own light, at the height of the things to look at.
+function lamps(b){
+ const bulk=(x,y,z,a,s=1)=>b.at(x,Y+y,z,a,()=>{b.cyl(.17,.06,0,0,.0,{c:DK,n:10,rx:PI/2,s:[1.35,1,1]});b.ball(.13,0,0,-.07,{c:['#ffb44f','#fff0c0'],glow:true,detail:1,s:[1.4,.95,.65]})
+   for(const k of [-1,1])b.bar([[k*.07,-.15,-.02],[k*.08,0,-.17],[k*.07,.15,-.02]],.014,{c:BRASS,n:5,seg:6});b.bar([[-.21,0,-.03],[0,0,-.175],[.21,0,-.03]],.014,{c:BRASS,n:5,seg:6});b.box(.5,.03,.16,0,.17,-.07,{c:CU,bevel:.01})},s)
+ const dial=(x,y,z,a,turn,c='#ffe9b0')=>b.at(x,Y+y,z,a,()=>{b.cyl(.25,.08,0,0,-.02,{c:CU,n:16,rx:PI/2});b.ring(.235,.03,0,0,-.07,{c:BRASS,n:18,m:5});b.cyl(.21,.02,0,0,-.065,{c,glow:true,n:16,rx:PI/2})
+   for(let i=0;i<9;i++){const q=-2.2+i*.55;b.box(.014,.05,.01,.16*sin(q),.16*cos(q),-.082,{c:i>6?'#e8482f':'#33254a',rz:-q})}b.box(.022,.17,.012,.055*sin(turn),.055*cos(turn),-.088,{c:'#e8482f',rz:-turn});b.cyl(.03,.02,0,0,-.09,{c:IRON,n:8,rx:PI/2})
+   b.cyl(.035,.34,0,-.38,0,{c:CU,n:7});b.cyl(.06,.05,0,-.27,0,{c:BRASS,n:7})})
+ for(const z of [19.5,22.05,24.65,27.25])bulk(-27.5,1.0,z,PI/2)
+ for(const [z,t] of [[20.9,-.9],[23.4,.5],[25.9,1.2],[28.4,-.3]])dial(-27.5,2.0,z,PI/2,t)
+ for(const z of [25.7,28,30.3])bulk(-24.36,1.15,z,-PI/2);for(const z of [28.0])bulk(-20.44,2.2,z,PI/2);for(const x of [-23.7,-21.1])bulk(x,1.9,31.56,PI)
+ // The filter house wears a line of light under its cornice and one along its foot, and the brass where hands turn the valve is bright.
+ for(const [x,z,a,w] of [[-22.4,31.72,PI,3.5],[-24.5,28,-PI/2,6.7],[-20.3,28,PI/2,6.7]])b.at(x,Y,z,a,()=>{b.box(w,.05,.06,0,3.34,0,{c:CU,bevel:.01});b.box(w-.1,.028,.03,0,3.3,-.035,{c:'#ffc668',glow:true})})
+ // Sight glasses at its corners, full of warm light, and polished copper sheets between them.
+ for(const [x,z] of [[-20.42,31.58],[-24.38,31.58],[-20.42,24.45]]){b.cyl(.075,2.3,x,Y+1.85,z,{c:['#ff9a3a','#ffd98a'],glow:true,n:8});for(const y of [.62,1.4,2.3,3.08])b.cyl(.12,.09,x,Y+y,z,{c:BRASS,n:9})}
+ for(const x of [-23.35,-21.45])b.at(x,Y,31.49,PI,()=>{b.box(1.25,1.0,.03,0,4.45,0,{c:['#a85a32','#d98a4e'],bevel:.015});for(const s of [-1,1])for(const y of [4.03,4.87])b.ball(.03,s*.55,y,-.03,{c:BRASS,detail:0})})
+ for(const z of [25.7,30.3])b.at(-20.52,Y,z,PI/2,()=>{b.box(1.25,1.0,.03,0,4.45,0,{c:['#a85a32','#d98a4e'],bevel:.015});for(const s of [-1,1])for(const y of [4.03,4.87])b.ball(.03,s*.55,y,-.03,{c:BRASS,detail:0})})
+ for(const [y,q] of [[.19,.4],[-.12,2.6]])b.at(-27.18,Y+1.9,20.65,0,()=>{const P=[];for(let i=0;i<=6;i++){const a=q+i*.16;P.push([.012,.2*sin(a),.2*cos(a)])}b.bar(P,.033,{c:'#ffd9a8',n:7})})
+ for(const x of [-27.6,-33.4,-36.6])bulk(x,1.25,16.16,PI);for(const x of [-14.4,-16.8])bulk(x,1.0,15.76,PI)
+}
+// A line of light behind the reeds, one along the rail above them, and glowing reed heads between the figures.
+function reeds(b){
+ const wall=(x,z,a,W)=>b.at(x,Y,z,a,()=>{
+   b.box(W-.3,.035,.04,0,.70,-.13,{c:'#7dffe0',glow:true});b.box(W-.3,.03,.04,0,3.36,-.16,{c:'#7dffe0',glow:true})
+   for(let i=0,n=Math.round(W/1.02);i<n;i++){const u=-W/2+.55+i*(W-1.1)/(n-1),h=[1.5,1.05,1.85,1.25][i%4],d=.12*sin(i*2.7);b.bar([[u,.62,-.3],[u+d*.4,.62+h*.6,-.33],[u+d,.62+h,-.4]],.014,{c:'#3fd6a4',n:5,seg:6});b.lathe([[.012,-.17],[.045,-.13],[.05,.08],[.02,.15]],u+d,.62+h+.1,-.41,{c:['#ffb45a','#fff0c0'],n:7,glow:true})}
+ })
+ wall(-20,42,0,12);wall(-28,40.32,PI/2,3.25)
 }
 export function frontPipe(){
+ hero('Pipe Row · lamps and dials','props0',lamps);hero('Lagoon · reed lights','props0',reeds)
+ // The Sluice: moving goo in the long tank and down from its pipes. The Little Lagoon: water on the shelf, over the lip and in the pool.
+ pool({level:'0',y:1.372,outline:[[-39.6,20.2],[-36.44,20.2],[-36.44,35.8],[-39.6,35.8]],tone:'goo',flow:[.05,.3],foam:.35})
+ for(const [z,w] of [[27.9,.8],[29.9,.42],[31.6,.42],[33,.7],[34.15,.66],[35.1,.6]])fall({level:'0',from:[-36.8,4.2,z],to:[-36.58,1.38,z],w,speed:1.6,tone:'goo'})
+ pool({level:'0',y:.9155,outline:[[-31.62,43.63],[-28.93,43.63],[-28.93,44.03],[-31.62,44.03]],tone:'lagoon',flow:[-.12,.05],foam:.07})
+ pool({level:'0',y:.6605,outline:[[-31.62,44.29],[-28.93,44.29],[-28.93,44.98],[-31.62,44.98]],tone:'lagoon',flow:[.1,.04],foam:.09})
+ fall({level:'0',from:[-30.1,.93,44.14],to:[-30.1,.665,44.34],w:.28,speed:1,tone:'lagoon'})
  hero('Pipe Row · water works','props0',run);wheel()
  // Green goo at the inlet, clear water by the far end; the pool under the Lagoon arch is clean.
  ribbon({level:'0',y:Y+.42,path:[[-27.54,20.6],[-27.54,25]],w:.6,speed:.5,tone:'goo'});ribbon({level:'0',y:Y+.42,path:[[-27.54,25],[-27.54,28.8]],w:.6,speed:.5,tone:'tide'})

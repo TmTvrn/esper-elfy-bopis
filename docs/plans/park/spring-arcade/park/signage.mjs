@@ -9,6 +9,8 @@
 //   till     the floor under the post; n, open
 //   banner   the middle of the cloth
 //   floor    the middle of the lettering, y the floor; ang 0 is read facing north
+//   facade   the middle of the lettering on a board that is already modelled; w, h its size
+//   gate     a gate of the plan with names:[front, back]
 // arrow is radians in the reader's view: 0 ahead, PI/2 right, -PI/2 left.
 // Order: place props, K.finishProps(), maps(level) for each level, finishSigns().
 import * as T from 'three'
@@ -432,7 +434,19 @@ function name({land:k,level,x,y=0,z,ang=0,text,stand='plinth'}){
  face(level,e,x,y,z,ang,0,h,-out,w,.075)
 }
 
-const KINDS={shop,blade,hang,exit,door,level:levelSign,times,price,till,banner,floor,name}
+// lettering for a board that is already modelled on a wall: x,y,z is the middle of the lettering, just proud of the board
+function facade({land:k,level,x,y,z,ang=0,text,w=2,h=.3,cap=.56}){
+ const [bg,ink,inlay]=BOARD[k],PX=Math.min(260,1500/w),t=String(text).toUpperCase()
+ const e=tex(`facade|${k}|${t}|${w}|${h}`,w*PX,h*PX,bg,(g,W,H)=>{ground(g,W,H,bg);g.strokeStyle=inlay;g.lineWidth=Math.max(2,H*.018);g.strokeRect(H*.06,H*.06,W-H*.12,H-H*.12);letters(g,t,W/2,H/2,cap*H,W-H*.5,ink,inlay,bg)})
+ face(level,e,x,y,z,ang,0,0,0,w,h)
+}
+// the name on both faces of a gate between two lands: the front tells you what you are walking into, the back what lies behind you.
+// It fills the blank board that gate() in walls.mjs draws over the arch.
+function gateName({names,to,from,level,x,y=0,z,ang=0,w=5,h=3.6,depth=1.4}){
+ const W=Math.min(w*.8,3.4)-.14,out=Math.max(1.2,depth)/2+.418
+ for(const [i,k] of[to,from].entries())if(names[i]){const a=ang+i*PI,[X,Z]=world(x,z,a,0,-out);facade({land:land(k),level,x:X,y:y+h+.85,z:Z,ang:a,text:names[i],w:W,h:.34,cap:.6})}
+}
+const KINDS={shop,blade,hang,exit,door,level:levelSign,times,price,till,banner,floor,name,facade,gate:gateName}
 export function sign(o){
  const f=KINDS[o.kind];if(!f)throw Error('No sign kind '+o.kind)
  f({...o,land:land(o.land),level:o.kind==='level'?String(o.level??'0'):String(o.level??'0')})

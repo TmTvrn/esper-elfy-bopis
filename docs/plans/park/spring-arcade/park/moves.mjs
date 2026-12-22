@@ -5,6 +5,7 @@ import {every} from './clock.mjs'
 import {spring} from './moves-spring.mjs'
 import {machines} from './moves-machines.mjs'
 import {smallThings} from './moves-small.mjs'
+import {frontActs} from './front-acts.mjs'
 import {lift} from './rig.mjs'
 import {part} from './relocate.mjs'
 
@@ -14,6 +15,7 @@ export function startMoves(){
  spring(moves)
  machines(moves)
  smallThings(moves)
+ frontActs()
  return moves
 }
 

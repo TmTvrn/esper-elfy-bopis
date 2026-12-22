@@ -1,8 +1,11 @@
 // The way in. Guests walk under the hull of the sixth boat, lying in its cradle: stern over the door, planks lapping
 // down to the keel overhead, cradle ribs with lanterns on both sides, and the prow leaning out over the spring court.
-import {mix,PI,tau,sin,cos,clamp} from './kit.mjs'
+import * as T from 'three'
+import {builder,solid,lit,mix,PI,tau,sin,cos,clamp} from './kit.mjs'
+import {every} from './clock.mjs'
+import {since} from './turn.mjs'
 import {hero} from './land-loop.mjs'
-import {ctx} from '../model.mjs'
+import {ctx,V} from '../model.mjs'
 
 const Y=.08, S0=.45, S1=13.7, GUN=5.08, WALL=3.62
 const BRASS='#e7a94a', SHADE='#8a5528', SEAM='#5cf0e4', WARM='#ffd27a'
@@ -89,9 +92,8 @@ function cradle(b){
      b.ball(.11,x-s*.14,3.0,z,{c:BRASS,detail:1});b.cyl(.1,.1,s*.26,keel(z)-.02,z,{c:BRASS,n:8})
      // hanging lantern
      const lx=x-s*.52
-     b.bar([[x-s*.16,3.2,z],[x-s*.4,3.3,z],[lx,3.18,z]],.022,{c:BRASS,n:5});b.cyl(.008,.22,lx,3.08,z,{c:SHADE,n:4})
-     b.lathe([[.03,-.3],[.12,-.18],[.14,0],[.06,.13]],lx,2.84,z,{c:['#ffb24a','#ffe9b0'],n:7,glow:true})
-     b.cyl(.09,.045,lx,2.985,z,{c:BRASS,n:7,r2:.04});b.ball(.03,lx,2.52,z,{c:'#ff8fb0',glow:true,gem:true})
+     b.bar([[x-s*.16,3.2,z],[x-s*.4,3.3,z],[lx,3.18,z]],.022,{c:BRASS,n:5});
+     LANTERNS.push([lx,3.18,z])
    }
  }
  // Four carved posts where the walls open to the carts and to Collect.
@@ -104,7 +106,21 @@ function cradle(b){
    b.box(.4,.16,.36,0,2.7,0,{c:SHADE,bevel:.03})
  })
 }
+// The twelve lanterns hang from hooks, so they can swing when the tide passes: the row starts at the spring and runs to the door.
+const LANTERNS=[]
+function lanterns(){
+ const b=builder();b.cyl(.008,.22,0,-.1,0,{c:SHADE,n:4});b.lathe([[.03,-.3],[.12,-.18],[.14,0],[.06,.13]],0,-.34,0,{c:['#ffb24a','#ffe9b0'],n:7,glow:true})
+ b.cyl(.09,.045,0,-.195,0,{c:BRASS,n:7,r2:.04});b.ball(.03,0,-.66,0,{c:'#ff8fb0',glow:true,gem:true})
+ const out=b.done(false),all=[solid,lit].map((m,i)=>{const o=new T.InstancedMesh(out[i?'glow':'solid'],m,LANTERNS.length);o.name='Keel · lanterns';o.userData.plan=o.userData.moving=true;ctx.group('props0').add(o);return o})
+ const M=new T.Matrix4(),q=new T.Quaternion(),one=new T.Vector3(1,1,1),axis=new T.Vector3(0,0,1);let still=false
+ const pose=t=>{const s=since(0,6);if(s<0&&still)return;still=s<0||s>16
+   LANTERNS.forEach(([x,y,z],i)=>{const u=s<0?-1:s-(14-z)*.14,a=u<0||u>13?.0:.62*Math.min(1,u*1.4)*Math.exp(-u*.2)*sin(u*3.4)*Math.sign(x)
+     M.compose(V(x,y,z),q.setFromAxisAngle(axis,a),one);for(const o of all)o.setMatrixAt(i,M)})
+   for(const o of all)o.instanceMatrix.needsUpdate=true}
+ pose(0);every(pose)
+}
 export function frontKeel(){
- hero('Keel · hull','props0',hull);hero('Keel · stern','props0',stern);hero('Keel · cradle','props0',cradle)
+ LANTERNS.length=0
+ hero('Keel · hull','props0',hull);hero('Keel · stern','props0',stern);hero('Keel · cradle','props0',cradle);lanterns()
  ctx.group('props0');ctx.sign('SIXTH BERTH',0,3.8,S0-.13,3.3,.56,'#2a1550',0,'#ffe3a0')
 }
