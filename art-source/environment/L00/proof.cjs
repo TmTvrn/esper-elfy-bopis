@@ -15,7 +15,7 @@ async function run(){
   maps.push(levels)
  }
  const frames=[]
- for(const [eye,tilt] of [[1.7,.86],[1.03,.36],[3.4,.38]]){
+ for(const [eye,tilt] of [[1.62,.86],[1.03,.36],[3.2,.38]]){
   for(const night of [false,true]){
    const data=Buffer.alloc(W*H*3,22)
    for(let j=0;j<H;j++)for(let i=0;i<W;i++){
