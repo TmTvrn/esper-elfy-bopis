@@ -194,21 +194,23 @@ function ringOf(f,cx,cy,cz,rad,n,col,tiltX=0,tiltZ=0,r=.03,lit=false){
 // Rework: alien girl rider on a hover dirt bike, VEYR-style pads in place of the Earth wheels and skis, the original logo (#15)
 // on a backdrop and on the plinth. The silhouette cues of #13 stay: long low seat, pink fender, number plate 14, checker band,
 // pink and chrome, a clear canopy.
+// The bike turns side-on to the artVehDirt camera (nose to screen left, a touch toward the guest) and grows to hero size.
+const DIRT_A=-.70, DIRT_S=1.24, DIRT_PR=1.2   // bike yaw and scale, plinth radius factor
 function dirtAngel(g){
  const PINK='#f23d9d', PKHI='#ff86c8', DK='#b81d72', CHECK='#17141d', DARK='#1d1c24', AQUA='#54fce6', TEAL='#1ea89e'
  const f=rig(17.3,0,74.0,0,1)
  const top=.34
- f.K('post',0,.15,0,1.25,.3,1.25,'#2b2236')
- f.K('post',0,.31,0,1.29,.03,1.29,PINK)
+ f.K('post',0,.15,0,1.25*DIRT_PR,.3,1.25*DIRT_PR,'#2b2236')
+ f.K('post',0,.31,0,1.29*DIRT_PR,.03,1.29*DIRT_PR,'#8a1a5c')
  angelPit(g)
- const B=rig(17.3,top,74.0,0,1), {K,M,TU}=B
+ const B=rig(17.3,top,74.0,DIRT_A,DIRT_S), {K,M,TU}=B
  const H=.16   // clean hover air gap above plinth (no chunky retail stand underneath)
  const y=v=>v+H
  // two sleek inline VEYR-style hover pads (front & rear): dark saucer housing, chrome collar, glowing hot-pink + turquoise plasma emitters
  const veyrPad=lx=>{
   const py=y(.16), PS=1.04   // broad ~0.9 m anti-gravity pucks like the model sheet
-  K('post',lx,py,0,.404*PS,.11,.404*PS,DARK)                       // thick charcoal bumper
-  K('post',lx,py+.08,0,.36*PS,.05,.36*PS,'#a8a0bc')              // stepped silver bowl
+  K('post',lx,py,0,.44*PS,.17,.44*PS,'#121019')                     // thick charcoal bumper
+  K('post',lx,py+.09,0,.36*PS,.05,.36*PS,'#a8a0bc')              // stepped silver bowl
   K('post',lx,py+.115,0,.30*PS,.03,.30*PS,'#d9d2ea')
   K('band',lx,py-.02,0,.39*PS,.39*PS,.39*PS,'#ff4fa8',true,PI/2) // magenta vent ring
   K('post',lx,py-.095,0,.33*PS,.024,.33*PS,'#ff72c6',true)       // bright pink undersurface
@@ -277,6 +279,15 @@ function dirtAngel(g){
  K('round',-.62,y(.92),0,.44,.135,.22,STEEL)                     // tapered chrome tail cowl
  K('box',-.66,y(.91),0,.56,.042,.248,PINK,false,0,0,-.06)        // pink accent stripe along chrome tail
  K('box',-.96,y(.92),0,.055,.048,.15,'#ff3868',true,0,0,.22)     // glowing tail light strip
+ // solid faired body: fat chrome tank, black belly pan, big pink nose and tail wedges with a chrome top line
+ K('round',.10,y(.84),0,.60,.27,.215,STEEL)
+ K('box',-.12,y(.54),0,.92,.26,.25,'#17141d')
+ K('round',.62,y(.96),0,.40,.22,.215,PINK)
+ K('saw',.90,y(.95),0,.42,.20,.30,PINK,false,0,0,-.14)
+ K('round',-.66,y(.90),0,.50,.17,.215,PINK)
+ K('box',-.66,y(1.04),0,.62,.05,.20,'#f4f1f8',false,0,0,-.06)
+ K('round',-.34,y(1.05),0,.36,.075,.17,'#17141d')
+ K('round',1.13,y(.95),0,.075,.095,.11,'#ffd86a',true)         // nose lamp, reads side-on
  // swept hot-pink front & rear fenders
  K('box',.76,y(.90),0,.38,.045,.26,PINK,false,0,0,-.16)
  K('box',.98,y(.83),0,.28,.04,.24,PINK,false,0,0,-.38)
@@ -301,7 +312,7 @@ function dirtAngel(g){
  const visor=new T.Mesh(new T.SphereGeometry(1,12,6,0,2*PI,0,PI*.5),
   new T.MeshBasicMaterial({color:'#c894fb',transparent:true,opacity:.34,depthWrite:false}))
  visor.position.copy(V(...B.W(.666,y(1.094),0)))
- visor.scale.set(.32,.21,.218);visor.rotation.z=-.21;g.add(visor)
+ visor.scale.set(.32,.21,.218).multiplyScalar(DIRT_S);visor.rotation.set(0,DIRT_A,-.21,'YXZ');g.add(visor)
  // sleek arched dark-chrome windscreen perimeter trim rails
  for(const sx of [-1,1]){
   M([.385,y(1.155),sx*.087],[.711,y(1.123),sx*.185],.016,STEEL)
@@ -359,7 +370,7 @@ function dirtAngel(g){
   K('box',...p(-.155,.564,.244),.229,.028,.132,DARK)
  }
  // plinth lettering and the backdrop with the original logo
- ctx.sign('Dirt Angel',17.3,.16,74.0-1.28,1.9,.2,'#2b2236',0,'#ff9ccf')
+ ctx.sign('Dirt Angel',17.3,.16,74.0-1.28*DIRT_PR-.02,1.9,.2,'#2b2236',0,'#ff9ccf')
  const bd=rig(15.55,0,74.0,0,1)
  bd.K('box',0,1.9,0,.12,3.8,4.0,'#2b2236');bd.K('box',.07,2.2,0,.04,1.75,3.4,'#120c12')
  bd.K('post',.2,1.1,-1.8,.08,2.2,.08,STEEL)
@@ -369,6 +380,8 @@ function dirtAngel(g){
 // plus two lightweight translucent overlays (+2 draws: additive overhead garage light beams & clear cubby glass).
 function angelPit(g){
  const {box,put}=ctx,points=[],colors=[],indices=[],palette=new Map()
+ const S=DIRT_S, dc=cos(DIRT_A), dn=sin(DIRT_A)
+ const wPts=[],wCols=[],wIdx=[]                                 // warm additive light: backdrop halo, floor pool, overhead shafts
  const gPts=[],gCols=[],gIdx=[],lPts=[],lCols=[],lIdx=[]
  function ink(c){
   if(c.isColor)return c
@@ -422,11 +435,12 @@ function angelPit(g){
  // Pearl-chrome rims & glowing turquoise/pink emitters on the two VEYR field generators.
  const ring=(x,y,z,r,n=16)=>Array.from({length:n+1},(_,i)=>[x+r*cos(i*2*PI/n),y,z+r*sin(i*2*PI/n)])
  const chrome=['#82748e','#d298b0','#a998bc','#f6ebff','#ffeedc','#887086','#958499','#eabdcf']
- for(const x of [18.06,16.52]){
+ for(const lx of [.76,-.78]){
+  const x=17.3+S*lx*dc, z=74+S*lx*dn, up=y=>.34+(y-.34)*S, deck=r=>ring(x,0,z,r*S*.72)
   const profile=[[.31,.554],[.408,.590],[.444,.622],[.444,.676],[.406,.714],[.308,.766],[.256,.766],[.214,.751]]
   const shades=['#c8fff4',rose,'#23182c','#483246','#baa7b9','#2c2038',aqua]
   for(let j=0;j<profile.length-1;j++){
-   const [r,y]=profile[j],[R,Y]=profile[j+1],a=ring(x,y,74,r),b=ring(x,Y,74,R)
+   const [r,y]=profile[j],[R,Y]=profile[j+1],a=ring(x,up(y),z,r*S),b=ring(x,up(Y),z,R*S)
    for(let i=0;i<16;i++){
     const c=j===4?chrome[i%8]:(j===2&&i%2===0?'#1f5866':shades[j])
     const t=j===4?frost:j===0?'#ff4fa0':j===5?aqua:j===2?(i%2===0?aqua:'#64425c'):c
@@ -434,15 +448,16 @@ function angelPit(g){
    }
   }
   // Plinth deck reflections: dark outer contact shadow, vibrant pink ring, bright turquoise emitter core
-  const sh=ring(x,.361,74,.52),q=ring(x,.363,74,.432),m=ring(x,.365,74,.34),k=ring(x,.367,74,.29),cIn=ring(x,.369,74,.19)
+  const lift=(a,y)=>a.map(([u,,w])=>[u,y,w])
+  const sh=lift(deck(.52),.361),q=lift(deck(.432),.363),m=lift(deck(.34),.365),k=lift(deck(.29),.367),cIn=lift(deck(.19),.369)
   strip(sh,q,'#4c1842','#4c1842','#9c1c5c','#9c1c5c')
   strip(q,m,'#b52061','#b52061','#ff74b6','#ff74b6')
   strip(m,k,'#ffe3f5','#ffe3f5','#b8fff4','#b8fff4')
   strip(k,cIn,'#8affef','#8affef',aqua,aqua)
-  for(let i=0;i<16;i++)face([[x,.370,74],cIn[i],cIn[i+1]],'#e8fffc',aqua,aqua)
+  for(let i=0;i<16;i++)face([[x,.370,z],cIn[i],cIn[i+1]],'#e8fffc',aqua,aqua)
  }
  // Stepped canyon-berm display plinth: keeps the original south-facing Dirt Angel sign completely clear.
- const radial=(a,r,h)=>[17.3+r*cos(a),h,74+r*sin(a)]
+ const radial=(a,r,h)=>[17.3+r*DIRT_PR*cos(a),h,74+r*DIRT_PR*sin(a)]
  for(let i=0;i<16;i++){
   const a=i*PI/8,b=a+PI/8,t=a+PI/16
   const isSouth=sin(t)<-.72
@@ -456,7 +471,7 @@ function angelPit(g){
   quad(radial(a,1.261,.098),radial(b,1.261,.098),radial(b,1.261,.278),radial(a,1.261,.278),'#21112a','#241934','#6e2853','#622245')
   quad(radial(a,1.308,.292),radial(b,1.308,.292),radial(b,1.248,.349),radial(a,1.248,.349),rose,'#cb2366',i%2?blush:'#ff6cb4',rose)
   // Top pink glossy deck rim ring
-  quad(radial(a,1.248,.349),radial(b,1.248,.349),radial(b,1.08,.350),radial(a,1.08,.350),'#ff78bc','#ff4e9c','#c92472','#d62c7d')
+  quad(radial(a,1.248,.349),radial(b,1.248,.349),radial(b,1.08,.350),radial(a,1.08,.350),'#ff78bc','#ff4e9c','#5c1244','#6a154c')
   if(i!==1&&i!==2&&!isSouth){
    const p=(u,h,r=1.278)=>radial(t+u,r,h)
    quad(p(-.108,.142,1.274),p(.108,.142,1.274),p(.108,.216,1.274),p(-.108,.216,1.274),'#1c1026')
@@ -464,7 +479,7 @@ function angelPit(g){
   }
  }
  // Recessed dark backing shield, brass corner rivets & prominent chrome-winged star emblem facing the camera
- const badge=(u,h,d)=>[17.3+(1.268+d)*.831-u*.556,.208+h,74+(1.268+d)*.556+u*.831]
+ const badge=(u,h,d)=>[17.3+(1.268*DIRT_PR+d)*.831-u*.556,.208+h,74+(1.268*DIRT_PR+d)*.556+u*.831]
  quad(badge(-.46,-.095,.006),badge(.46,-.095,.006),badge(.44,.095,.006),badge(-.44,.095,.006),'#1b0e24','#241330','#351942','#281436')
  for(const s of [-1,1])put('round',...badge(s*.52,-.01,.025),.032,.032,.024,'#e89c4c')
  crest(badge,.146,true)
@@ -558,7 +573,7 @@ function angelPit(g){
  contactShadow(15.44,71.96,.52,4.12,'#283c50','#121222')       // Dirt Angel backdrop base
  contactShadow(18.45,76.62,1.08,2.14,'#2d4c5e','#121828')      // foreground right bench (R1/I)
  // Fairing plates, cheek shrouds, vents, chrome wings & leg armour follow the rider rig.
- const B=(x,y,z)=>[17.3+x,.5+y,74+z]
+ const B=(x,y,z)=>[17.3+S*(x*dc-z*dn),.34+S*(.16+y),74+S*(x*dn+z*dc)]
  for(const s of [-1,1]){
   const side=(x,y,z)=>B(x,y,z*s)
   // 4-blade sculpted metallic chrome angel-wing fairing reliefs behind the #14 plate
@@ -582,10 +597,10 @@ function angelPit(g){
   quad(side(-.14,.92,.188),side(-.68,.95,.162),side(-.74,.84,.155),side(-.16,.79,.194),'#c21b6d',rose,plum,'#6e164a')
   // Front fork clevis gusset bracket connecting fork lower to leading-link hub
   face([side(.76,.29,.152),side(.66,.46,.152),side(.56,.37,.152)],STEEL,frost,'#7e879c')
-  for(let i=0;i<4;i++)yz(17.445,.97+.036*i,74+s*.15,s*.038,.014,'#6f6581',frost)
-  for(let i=0;i<4;i++)xy(17.31,.956+.036*i,74+s*.181,.16,.014,'#8d6988',frost)
-  for(let i=0;i<5;i++)beam(side(.23+i*.018,.51+i*.044,.118),side(.23+i*.018,.51+i*.044,.148),.031,i%2?'#d97a37':'#ffbc7c')
-  beam(side(.42,1.076,.187),side(.4,1.056,.357),.012,STEEL)
+  for(let i=0;i<4;i++){const h=.47+.036*i;quad(side(.145,h,.15),side(.145,h,.188),side(.145,h+.014,.188),side(.145,h+.014,.15),'#6f6581',frost)}
+  for(let i=0;i<4;i++){const h=.456+.036*i;quad(side(.01,h,.181),side(.17,h,.181),side(.17,h+.014,.181),side(.01,h+.014,.181),'#8d6988',frost)}
+  for(let i=0;i<5;i++)beam(side(.23+i*.018,.51+i*.044,.118),side(.23+i*.018,.51+i*.044,.148),.031*S,i%2?'#d97a37':'#ffbc7c')
+  beam(side(.42,1.076,.187),side(.4,1.056,.357),.012*S,STEEL)
  }
  // Open helmet and tapered portrait share a tilted local frame facing the aisle.
  const head=(x,y,z)=>{
@@ -608,7 +623,7 @@ function angelPit(g){
  }
  for(const s of [-1,1]){
   const p=(x,y,z)=>head(x,y,z*s)
-  const gem=(a,r,c)=>put('round',...a,r,r,r,c,0,0,0,true)
+  const gem=(a,r,c)=>put('round',...a,r*S,r*S,r*S,c,0,0,0,true)
   // Swept black lashes and purple irises over the mint cheek.
   const eye=(u,v,d=0)=>p(.215-.055*u+.027*v+d,-.086+.032*u+.056*v,.103+.069*u)
   const shape=[[-1,-.31],[-.61,.57],[.18,.96],[.96,.78],[.85,-.28],[.37,-.91],[-.38,-.9]]
@@ -620,17 +635,17 @@ function angelPit(g){
   gem(eye(-.18,.38,.04),.013,frost)
   gem(eye(.28,-.39,.036),.006,'#ffcff9')
   face([eye(.54,.79),eye(1.26,1.03),eye(.76,.18)],plum)
-  beam(p(.248,-.014,.046),p(.201,.014,.14),.009,plum)
+  beam(p(.248,-.014,.046),p(.201,.014,.14),.009*S,plum)
   for(let j=0;j<3;j++)gem(p(.174-.009*j,-.153+.009*j,.118+.012*j),.007,'#ffce82')
-  beam(p(-.115,.084,.178),p(.01,-.132,.181),.095,rose,false,10)
+  beam(p(-.115,.084,.178),p(.01,-.132,.181),.095*S,rose,false,10)
   gem(p(.067,-.102,.256),.018,frost)
   for(let j=0;j<3;j++){
    const a=p(.026,-.064+.028*j,.246),b=p(-.16,.001+.065*j,.35),c=p(-.102,-.072+.043*j,.314)
    face([a,b,c],'#289c92','#b9ffe4','#4ac2a6')
-   beam(a,b,.009,'#9affdf')
+   beam(a,b,.009*S,'#9affdf')
   }
   const feeler=[[.149,.202,.105],[.17,.288,.126],[.16,.375,.149],[.126,.469,.179]]
-  for(let i=1;i<4;i++)beam(p(...feeler[i-1]),p(...feeler[i]),.021-.003*i,'#70efd7')
+  for(let i=1;i<4;i++)beam(p(...feeler[i-1]),p(...feeler[i]),(.021-.003*i)*S,'#70efd7')
   crest((u,h,d)=>head(.126+d,.469+h,s*.179+u),.065,false,'#ffd342')
  }
  const lip=(z,h)=>head(.207-.26*Math.abs(z),h,z)
@@ -638,19 +653,19 @@ function angelPit(g){
   face([lip(0,-.2),lip(s*.049,-.182),lip(s*.077,-.144),lip(0,-.169)],plum)
   face([lip(0,-.184),lip(s*.041,-.173),lip(s*.064,-.153),lip(0,-.166)],frost)
  }
- put('round',...head(.225,-.131,0),.022,.014,.018,'#53bea1')
+ put('round',...head(.225,-.131,0),.022*S,.014*S,.018*S,'#53bea1')
  // Recessed dark nose bezel & bold glowing 5-point star headlight
  const hb=(u,h,d)=>B(1.116+d,.908+h,u)
  quad(hb(-.105,-.095,.002),hb(.105,-.095,.002),hb(.095,.095,.002),hb(-.095,.095,.002),plum,'#1d1028','#3a1b44',plum)
  crest((u,h,d)=>B(1.128+d,.908+h,u),.102,false,lit)
  // Raked dash, a round boost gauge with tick marks, and the red launch button.
- put('post',...B(.367,1.167,0),.078,.045,.078,plum,0,0,.94)
+ put('post',...B(.367,1.167,0),.078*S,.045*S,.078*S,plum,new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),DIRT_A).multiply(new T.Quaternion().setFromEuler(new T.Euler(0,0,.94))))
  for(let i=0;i<9;i++){
   const t=.55+i*.63
-  put('stone',...B(.344+.032*cos(t),1.184+.044*cos(t),.055*sin(t)),.008,.008,.008,i<4?aqua:i<7?gold:rose,0,0,0,true)
+  put('stone',...B(.344+.032*cos(t),1.184+.044*cos(t),.055*sin(t)),.008*S,.008*S,.008*S,i<4?aqua:i<7?gold:rose,0,0,0,true)
  }
- beam(B(.34,1.182,0),B(.356,1.214,.04),.006,rose,true)
- put('round',...B(.343,1.132,.178),.022,.022,.022,'#ff2d34',0,0,0,true)
+ beam(B(.34,1.182,0),B(.356,1.214,.04),.006*S,rose,true)
+ put('round',...B(.343,1.132,.178),.022*S,.022*S,.022*S,'#ff2d34',0,0,0,true)
  // Original enlarged #15 sits proud of the checker enamel.
  yz(15.669,.14,72.02,3.96,3.62,'#331b36','#160e1d')
  for(const [v,h] of [[.63,.236],[2.95,.18]]){
@@ -720,6 +735,7 @@ function angelPit(g){
   shape('round',0,.319,0,.248,.233,.242,paint)
   shape('round',0,.275,.061,.252,.152,.227,plum)
   shape('box',0,.185,.205,.18,.048,.09,dark)                   // sculpted lower chin-guard bar
+  shape('round',.075,.485,.135,.085,.03,.05,'#ffffff',0,0,-.5,true)   // gloss glint off the key lamp
   for(const s of [-1,1]){
    shape('post',s*.226,.28,.014,.062,.048,.062,STEEL,0,0,PI/2)
    shape('post',s*.252,.28,.014,.032,.012,.032,plum,0,0,PI/2)
@@ -727,8 +743,8 @@ function angelPit(g){
   const wrap=[[-.239,.09],[-.166,.247],[-.076,.29],[0,.297],[.076,.29],[.166,.247],[.239,.09]]
   const arch=(v)=>wrap.map(([a,c],j)=>p(a,.371+v*(j===3?.57:1)-a*a*.75,c))
   strip(arch(.015),arch(-.014),frost,frost,lens,lens)
-  strip(arch(-.014),arch(-.16),lens,lens,'#231934','#322543')
-  strip(arch(-.16),arch(-.178),lens,frost,lens,lens)
+  strip(arch(-.014),arch(-.11),lens,lens,'#231934','#322543')
+  strip(arch(-.11),arch(-.128),lens,frost,lens,lens)
   if(i===0)for(let j=-1;j<=1;j++)shape('box',.087*j,.478,.139,.049,.028,.135,frost,.58)
   if(i===1||i===2)for(const j of i===1?[-1,1]:[-2,-1,0,1,2]){
    const a=j*.079
@@ -808,7 +824,13 @@ function angelPit(g){
   const x=20.63-.808*i
   xy(x-.354,.727,70.358,.7,1.481,'#2a1835','#ba5874')
   xy(x-.342,2.263,71.073,.684,.042,'#ff8c2d',lit)
-  helmet(x,2.34,70.729,i,1.246)
+  const cy=2.82, halo=['#ffd36a','#ff8fc4','#ffe9a8','#ffc14d','#8ffff0'][i]
+  for(let k=0;k<14;k++){
+   const p=(j,r)=>[x+r*cos(j*PI/7),cy+r*1.12*sin(j*PI/7),70.358+r*.004]
+   face([[x,cy,70.362],p(k,.37),p(k+1,.37)],'#140a20','#2a1234','#2a1234')
+   quad(p(k,.37),p(k+1,.37),p(k+1,.43),p(k,.43),'#fff3c4','#fff3c4',halo,halo)
+  }
+  helmet(x,2.34,70.74,i,1.4)
  }
  for(let i=0;i<4;i++){
   const x=[20.797,19.981,18.003,17.203][i],rim=[rose,gold,'#39dfdf',blush][i]
@@ -878,7 +900,7 @@ function angelPit(g){
   beam([18.25,1.177,71.149+s*.133],[18.064,1.059,71.149+s*.129],.031,gold)
   beam([18.064,1.059,71.149+s*.129],[17.921,1.216,71.149+s*.08],.025,STEEL)
  }
- helmet(17.697,.844,71.076,5,1.085)
+ helmet(17.697,.844,71.076,5,1.2)
  // Cropped foreground right bench (R1/I): mini winged hover-bikes, chrome wing fairing kit, turquoise ribbed hose & spare glowing hover-pad.
  for(let j=0;j<4;j++){
   const z=76.92+.45*j
@@ -913,7 +935,7 @@ function angelPit(g){
  // straight banks toward the aisle above the rider's antennae.
  const path=(t,u=0,h=0)=>{
   const a=cos(t),b=sin(t),rise=Math.max(0,(a+b+.72)/2.134)
-  return [18.85+(2.896+u)*a,3.376+.128*b+3.135*rise*rise+u*(.29-.34*b)+h,73.33+(2.491+u)*b]
+  return [18.85+(2.896+u)*a,3.76+.128*b+3.135*rise*rise+u*(.29-.34*b)+h,73.33+(2.491+u)*b]
  }
  const section=[[-.263,.083],[-.26,0],[-.155,-.014],[.142,-.014],[.25,0],[.263,.09],[.286,.072],[.284,-.106],[.23,-.174],[.123,-.174],[-.129,-.174],[-.221,-.174],[-.274,-.093],[-.263,.083]]
  const bands=['#ffbdd6','#fc569d','#b5156d','#ff4386','#ffb694','#ffdcde','#e93278','#cc844f','#312c47','#185062','#2c263e','#ba8056','#dd296d']
@@ -959,6 +981,17 @@ function angelPit(g){
   box(16.21,3.245,lz,.12,.024,.18,plum,0,0,-.22)               // sun-visor hood over each start lamp
   put('post',16.23,3.138,lz,.082,.030,.082,i===-1?'#ffa323':lit,0,0,PI/2,true)
  }
+ const warm=(pts,...shades)=>pushFace(wPts,wCols,wIdx,pts,...shades)
+ // warm pool on the cool floor around the stage
+ for(let k=0;k<32;k++){
+  const q=(j,r)=>[17.3+r*cos(j*PI/16),.093,74+r*sin(j*PI/16)]
+  warm([q(k,1.8),q(k+1,1.8),q(k+1,3.4),q(k,3.4)],'#c26a1e','#c26a1e','#000000','#000000')
+ }
+ // two gold key shafts falling across the bike from the raceway
+ for(const [x,z] of [[16.2,72.4],[16.0,75.3]])for(let k=0;k<10;k++){
+  const p=(j,y,r)=>[(y>1?x:17.3+(x-17.3)*.25)+r*cos(j*PI/5),y,(y>1?z:74+(z-74)*.25)+r*sin(j*PI/5)]
+  warm([p(k,4.3,.14),p(k+1,4.3,.14),p(k+1,.4,.9),p(k,.4,.9)],'#4a3210','#4a3210','#000000','#000000')
+ }
  const makeMesh=(P,C,I,mat,name)=>{
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(P,3))
@@ -968,6 +1001,7 @@ function angelPit(g){
  }
  makeMesh(points,colors,indices,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}),'R1 · Dirt Angel pit and raceway')
  if(gIdx.length)makeMesh(gPts,gCols,gIdx,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,transparent:true,opacity:.22,depthWrite:false}),'R1 · Dirt Angel display glass')
+ makeMesh(wPts,wCols,wIdx,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending}),'R1 · Dirt Angel warm key light')
  if(lIdx.length)makeMesh(lPts,lCols,lIdx,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,transparent:true,opacity:.14,depthWrite:false,blending:T.AdditiveBlending}),'R1 · Dirt Angel overhead light shafts')
 }
 
@@ -1164,10 +1198,10 @@ function launchPits(g){
  pennantRun([23.08,6.22,79.35],[27.15,4.96,79.82],.26,9,1.05)
  pennantRun([36.35,4.96,79.82],[39.88,6.05,79.38],.22,7,1.0)
  // Turquoise duct suspended from two track outriggers. Broken gold lights on its underside.
- const rotor=(a,r,y)=>[28.63+r*cos(a),y,77.45+r*sin(a)]
+ const rotor=(a,r,y)=>[28.63+1.22*r*cos(a),y-.78,77.45+1.22*r*sin(a)]
  for(const s of [-1,1]){
-  beam([28.63+1.05*s,4.73,77.45],[28.63+2.64*s,5.6,79.3],.11,'#19404f')
-  beam([28.63+1.42*s,4.82,77.45],[28.63+2.10*s,5.38,78.55],.055,'#2f92a6')
+  beam([28.63+1.05*s,3.95,77.45],[28.63+2.64*s,5.6,79.3],.11,'#19404f')
+  beam([28.63+1.6*s,4.08,77.45],[28.63+2.10*s,5.38,78.55],.055,'#2f92a6')
  }
  const cross=[[1.53,4.97],[1.61,4.73],[1.5,4.56],[1.26,4.5],[1.23,4.49],[1.06,4.49],[.98,4.56],[.98,4.86]]
  for(let i=0;i<32;i++){
@@ -1177,6 +1211,7 @@ function launchPits(g){
    const p=cross[j],q=cross[j+1],c=bands[j],d=ink(c).clone().multiplyScalar(j===4?1.15:.56+.25*cos(a))
    quad(rotor(a,...p),rotor(b,...p),rotor(b,...q),rotor(a,...q),c,c,d,d)
   }
+  if(i%2===0)quad(rotor(a,1.0,4.485),rotor(a+.2,1.0,4.485),rotor(a+.2,1.24,4.485),rotor(a,1.24,4.485),'#ffd25a','#ffd25a','#fff3c0','#fff3c0')
   if(i%4===0)quad(rotor(a,.21,4.59),rotor(a+.43,.21,4.61),rotor(a+.82,.995,4.81),rotor(a+.4,.995,4.62),'#773f39','#2f2030','#262137','#a96645')
   // Four sculpted outward-swept turquoise aero fairing fins gripping the rotor rim.
   if(i%8===2){
@@ -1184,9 +1219,9 @@ function launchPits(g){
    quad(rotor(a,1.52,4.62),rotor(a+.32,1.52,4.62),rotor(a+.28,1.94,4.74),rotor(a+.04,1.94,4.74),'#123146','#1c4860','#26768c','#183d54')
   }
  }
- put('flute',28.63,4.64,77.45,.33,.26,.33,'#d17437',PI)
- put('post',28.63,4.51,77.45,.172,.04,.172,shade)
- put('band',28.63,4.50,77.45,.25,.25,.18,'#ffbe54',PI/2,0,0,true)
+ put('flute',28.63,3.86,77.45,.42,.3,.42,'#d17437',PI)
+ put('post',28.63,3.70,77.45,.22,.05,.22,shade)
+ put('band',28.63,3.68,77.45,.25,.25,.18,'#ffbe54',PI/2,0,0,true)
  // Fired tile with directional canopy shade, deep painted contact shadows and warm spill from the garage doors.
  const floorColor=(x,z)=>{
   const light=Math.max(0,Math.min(1,.57+.65*sin(x*1.24+z*1.85)+.28*cos(z*3.3)))
@@ -1196,10 +1231,11 @@ function launchPits(g){
   sun.lerp(ink('#ffaa60'),puffGlow*.38)
   const shiftGlow=Math.max(0,1-Math.hypot((x-25.1)/1.55,(z-76.95)/1.05))
   sun.lerp(ink('#63b6bf'),shiftGlow*.22)
+  for(const [u,v] of [[24.6,76.3],[29.6,76.0],[34.2,75.3]])sun.lerp(ink('#ffc474'),Math.max(0,1-Math.hypot((x-u)/1.9,(z-v)/1.7))*.55)
   // Tight grounded contact shadows hugging each hero plinth, pit cabinet, remote tray & rock terrace.
   for(const [u,v,r,dz,str] of [
    [25.1,78.3,1.58,1.38,.92],[28.37,78.3,1.76,1.25,.95],[31.5,76.35,1.02,1.35,.92],
-   [31.5,78.4,1.35,1.55,.90],[34.4,76.0,.82,.72,.78],[35.55,78.3,1.88,1.42,.95]
+   [31.5,78.4,1.35,1.55,.90],[34.4,76.0,.82,.72,.78],[35.1,77.9,2.0,1.6,.95]
   ]){
    const d=Math.hypot((x-u)/r,(z-v)/dz)
    sun.lerp(ink('#261533'),Math.max(0,Math.min(str,1.62-d)))
@@ -1214,7 +1250,7 @@ function launchPits(g){
   ground(x,z,w,.014,.087,floorColor(x,z).multiplyScalar(1.55))
  }
  // Crisp dark contact shadow skirts directly under each display footprint.
- for(const [x,z,w,d] of [[26.86,77.52,3.02,1.58],[30.98,75.60,1.04,4.14],[34.12,77.08,2.85,2.42]]){
+ for(const [x,z,w,d] of [[26.86,77.52,3.02,1.58],[30.98,75.60,1.04,4.14],[33.9,76.6,2.9,2.7]]){
   ground(x,z,w,d,.088,'#1d1028','#2a1738')
  }
  for(const x of [25.73,31.12,35.85]){
@@ -1234,6 +1270,20 @@ function launchPits(g){
  }
  pitStation(face,xy)
  turboPuff(g,face)
+ {
+  // gold shafts from the arch lamps onto the three rides
+  const P=[],C=[],I=[]
+  for(const [x,z,r] of [[25.1,78.3,1.15],[28.5,78.3,1.45],[35.0,77.9,1.5]])for(let k=0;k<12;k++){
+   const p=(j,y,q)=>[x+q*cos(j*PI/6),y,z+q*.7*sin(j*PI/6)]
+   const o=P.length/3
+   for(const [pt,c] of [[p(k,4.2,.16),'#8a5a20'],[p(k+1,4.2,.16),'#8a5a20'],[p(k+1,.35,r),'#000000'],[p(k,.35,r),'#000000']]){const t=ink(c);P.push(pt[0],pt[1],-pt[2]);C.push(t.r,t.g,t.b)}
+   I.push(o,o+1,o+2,o,o+2,o+3)
+  }
+  const geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(P,3));geo.setAttribute('color',new T.Float32BufferAttribute(C,3));geo.setIndex(I)
+  const m=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.3,depthWrite:false,blending:T.AdditiveBlending}))
+  m.name='Crawler Canyon · ride key light';g.add(m)
+ }
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3))
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
@@ -1522,18 +1572,18 @@ function pitStation(face,xy){
 function turboPuff(g,face){
  const OR='#ff8a1c', RED='#d4202a', CREAM='#fff0d0'
  const f=rig(28.8,0,78.3,0,1)
- const top=slab(f,-.43,0,2.9,1.5,.28,'#2d1f2a','#ffd9a0','#ff7a3a')
+ const top=slab(f,-.54,0,3.66,1.68,.28,'#2d1f2a','#ffd9a0','#ff7a3a')
  // Warm honey-wood pit-lane deck planks & dark steel corner bumper blocks (matches 03.png slatted pit deck).
  for(let i=0;i<6;i++){
-  const pz=-.62+i*.248
-  const p0=f.W(-1.82,top+.006,pz), p1=f.W(.96,top+.006,pz), p2=f.W(.96,top+.006,pz+.21), p3=f.W(-1.82,top+.006,pz+.21)
+  const pz=-.71+i*.284
+  const p0=f.W(-2.29,top+.006,pz), p1=f.W(1.21,top+.006,pz), p2=f.W(1.21,top+.006,pz+.244), p3=f.W(-2.29,top+.006,pz+.244)
   face([p0,p1,p2,p3],i%2?'#d6833e':'#e4964c',i%2?'#f2ad62':'#ffbe74',i%2?'#f2ad62':'#ffbe74',i%2?'#c67334':'#d88642')
  }
  for(const sx of [-1,1])for(const sz of [-1,1]){
-  f.K('box',-.43+sx*1.46,.15,sz*.75,.12,.30,.12,'#1b1622')
-  f.K('seed',-.43+sx*1.46,.30,sz*.75,.028,.028,.028,STEEL)
+  f.K('box',-.54+sx*1.84,.15,sz*.84,.12,.30,.12,'#1b1622')
+  f.K('seed',-.54+sx*1.84,.30,sz*.84,.028,.028,.028,STEEL)
  }
- const B=rig(28.8,top,78.3,-.125,1), {K,M,W}=B
+ const B=rig(28.8,top,78.3,-.125,1.3), {K,M,W}=B
  const wheels=[-.557,.519]
  // Tangerine flanks taper under the nose. A three-plane chamfer catches the sunset above the bolt.
  const sections=[[-.872,.286,.748],[-.604,.384,.826],[-.286,.37,.761],[.162,.367,.76],[.49,.398,.857],[.745,.326,.803],[.917,.265,.654]]
@@ -1633,7 +1683,7 @@ function turboPuff(g,face){
  canyonMark(g,bd,puffMark,2.67,-.146,2.91,1)
  for(const s of [-1,1]){
   bd.K('box',s*1.511,2.891,-.089,.021,1.818,.018,'#ff6141',true)
-  f.K('box',-.43+s*1.306,.18,-.76,.059,.146,.018,'#ffad32',true)
+  f.K('box',-.54+s*1.65,.18,-.85,.059,.146,.018,'#ffad32',true)
   // Symmetrical sculpted 3D flame wedges framing both lower corners of the crimson Turbo Puff backdrop.
   for(let i=0;i<5;i++){
    bd.K('tri',s*(-1.32+i*.15),.54+i*.08,-.092,.32,.76-i*.09,.035,i%2?'#ffc23a':'#ff8a1c',false,0,0,s*PI/2.4)
@@ -1641,14 +1691,14 @@ function turboPuff(g,face){
  }
  bd.K('box',0,3.832,-.076,2.929,.025,.035,'#ff8057',true)
  for(const sx of [-1,1])bd.K('post',sx*1.55,.9,-.2,.07,1.8,.07,'#2d1f2a')
- ctx.sign('Turbo Puff  ·  Pitlane',28.37,.184,77.47,2.4,.18,'#2d1f2a',0,'#ffd9a0')
+ ctx.sign('Turbo Puff  ·  Pitlane',28.3,.184,77.40,2.4,.18,'#2d1f2a',0,'#ffd9a0')
 }
 
 // ===== R2 · Radbug articulated rock crawler (Vehicles #6) ===============================================================================
 // Ride-in interpretation of the approved #6 buggy on the existing rock terrace.
 function radbug(g){
  const BL='#2349e8', LIME='#b8ff2a', OR='#ff8a1c', RED='#e8212a'
- const CX=35.15, CZ=78.30, YAW=-.95, TOP=.48
+ const CX=35.0, CZ=77.9, YAW=-2.62, TOP=.48, BIG=1.32, WIDE=1.12, OUT=.11   // buggy scale, terrace spread, step offset
  // Grounded stepped canyon-rock terrace aligned to the crawler footprint (exact top at y = TOP = 0.48),
  // with a recessed 0.52 m child climb-on stair notch carved strictly inside the SW (-lz) flank (zero aisle protrusion!).
  const G=rig(CX,0,CZ,YAW,1)
@@ -1737,22 +1787,24 @@ function radbug(g){
   }))
   bMesh.position.copy(V(CX,0,CZ))
   bMesh.rotation.y=YAW
+  bMesh.scale.set(WIDE,1,WIDE)
   bMesh.name='Radbug · M05 canyon basalt terrace'
   g.add(bMesh)
  }
+ const ST=rig(CX+OUT*sin(YAW),0,CZ-OUT*cos(YAW),YAW,1)
  // Recessed 2-riser child climb-on step & grab-rail landing (SW -lz flank, strictly inside lz >= -0.91 terrace edge):
  // Step 1: h = 0.18 m (w = 0.52 m, d = 0.25 m); Step 2: h = 0.34 m (+0.16 m riser, d = 0.24 m) -> +0.14 m onto 0.48 m terrace deck
- G.K('box',0,.09,-.785,.52,.18,.25,'#252332')                                 // step 1 dark basalt-steel riser block
- G.K('box',0,.183,-.785,.50,.012,.23,'#171620')                               // step 1 non-slip rubber tread
- G.K('box',0,.186,-.90,.52,.018,.026,LIME)                                    // step 1 bright lime bullnose front edge
- G.K('box',0,.164,-.906,.48,.014,.012,LIME,true)                              // step 1 lit under-nosing guide strip
- for(const i of [0,2])G.K('box',0,.190,-.855+i*.065,.44,.008,.022,LIME)       // step 1 outer lime non-slip grip stripes
- G.K('box',0,.17,-.57,.52,.34,.22,'#252332')                                  // step 2 riser block
- G.K('box',0,.343,-.57,.50,.012,.22,'#171620')                                // step 2 non-slip rubber tread
- G.K('box',0,.346,-.67,.52,.018,.026,LIME)                                    // step 2 bright lime bullnose front edge
- G.K('box',0,.324,-.676,.48,.014,.012,LIME,true)                              // step 2 lit under-nosing guide strip
- for(const i of [0,2])G.K('box',0,.350,-.625+i*.055,.44,.008,.022,LIME)       // step 2 outer lime non-slip grip stripes
- G.K('box',0,.485,-.42,.48,.012,.14,'#171620');G.K('box',0,.488,-.46,.50,.016,.024,LIME) // top deck landing threshold pad
+ ST.K('box',0,.09,-.785,.52,.18,.25,'#252332')                                 // step 1 dark basalt-steel riser block
+ ST.K('box',0,.183,-.785,.50,.012,.23,'#171620')                               // step 1 non-slip rubber tread
+ ST.K('box',0,.186,-.90,.52,.018,.026,LIME)                                    // step 1 bright lime bullnose front edge
+ ST.K('box',0,.164,-.906,.48,.014,.012,LIME,true)                              // step 1 lit under-nosing guide strip
+ for(const i of [0,2])ST.K('box',0,.190,-.855+i*.065,.44,.008,.022,LIME)       // step 1 outer lime non-slip grip stripes
+ ST.K('box',0,.17,-.57,.52,.34,.22,'#252332')                                  // step 2 riser block
+ ST.K('box',0,.343,-.57,.50,.012,.22,'#171620')                                // step 2 non-slip rubber tread
+ ST.K('box',0,.346,-.67,.52,.018,.026,LIME)                                    // step 2 bright lime bullnose front edge
+ ST.K('box',0,.324,-.676,.48,.014,.012,LIME,true)                              // step 2 lit under-nosing guide strip
+ for(const i of [0,2])ST.K('box',0,.350,-.625+i*.055,.44,.008,.022,LIME)       // step 2 outer lime non-slip grip stripes
+ ST.K('box',0,.485,-.42,.48,.012,.14,'#171620');ST.K('box',0,.488,-.46,.50,.016,.024,LIME) // top deck landing threshold pad
  // Optional M05 scuffed safety-orange climb-on tread-edge trim strips (0.52 m horizontal repeat, V clamped 0..1, zero logos).
  {
   const trPts=[],trUvs=[],trIdx=[],TR=.52
@@ -1786,6 +1838,7 @@ function radbug(g){
   trGeo.setAttribute('uv',new T.Float32BufferAttribute(trUvs,2))
   trGeo.setIndex(trIdx)
   trGeo.computeVertexNormals()
+  trGeo.translate(0,0,OUT)
   const trMesh=new T.Mesh(trGeo,new T.MeshStandardMaterial({
    map:matTex(m05TrimBaseUrl,{srgb:true,wrapS:T.RepeatWrapping,wrapT:T.ClampToEdgeWrapping}),
    normalMap:matTex(m05TrimNormUrl,{srgb:false,wrapS:T.RepeatWrapping,wrapT:T.ClampToEdgeWrapping}),
@@ -1800,14 +1853,14 @@ function radbug(g){
  }
  // Low child-height twin grab-rail handhold loops flanking the step cheeks (y = 0.76..0.90 m, strictly inside lz >= -0.88)
  for(const sx of [-1,1]){
-  G.K('post',sx*.25,.20,-.84,.045,.04,.045,GUN)
-  G.K('post',sx*.25,.49,-.48,.045,.04,.045,GUN)
-  G.TU([[sx*.25,.18,-.84],[sx*.25,.72,-.84],[sx*.25,.77,-.78],[sx*.25,.89,-.54],[sx*.25,.88,-.48],[sx*.25,.48,-.48]],.022,LIME,false,true)
-  G.M([sx*.25,.44,-.84],[sx*.25,.58,-.48],.014,GUN)                           // mid-height stiffening rail
-  G.M([sx*.25,.79,-.74],[sx*.25,.87,-.58],.028,OR)                            // tactile high-vis orange child grip sleeve
+  ST.K('post',sx*.25,.20,-.84,.045,.04,.045,GUN)
+  ST.K('post',sx*.25,.49,-.48,.045,.04,.045,GUN)
+  ST.TU([[sx*.25,.18,-.84],[sx*.25,.72,-.84],[sx*.25,.77,-.78],[sx*.25,.89,-.54],[sx*.25,.88,-.48],[sx*.25,.48,-.48]],.022,LIME,false,true)
+  ST.M([sx*.25,.44,-.84],[sx*.25,.58,-.48],.014,GUN)                           // mid-height stiffening rail
+  ST.M([sx*.25,.79,-.74],[sx*.25,.87,-.58],.028,OR)                            // tactile high-vis orange child grip sleeve
  }
  // Crawler rig anchored squarely on top of the rock terrace (y_local = 0 => y_world = 0.48).
- const B=rig(CX,TOP,CZ,YAW,1), {K,M}=B
+ const B=rig(CX,TOP,CZ,YAW,BIG), {K,M}=B
  // Rugged faceted wheel-chock rock cradle & heavy steel skid track locking all 4 tyres onto the basalt terrace
  // Heavy steel longitudinal skid channel rails under left (+lz) & right (-lz) tyre tracks (right outer rail breaks cleanly around step notch)
  for(const sz of [-1,1]){
@@ -1974,6 +2027,10 @@ function radbug(g){
  for(const x of [.096,-.39])M([x,1.563,-.244],[x,1.563,.244],.035,GUN)
  panel([[-.427,-.14],[.14,-.14],[.14,.14],[-.427,.14]],(x,z,d)=>[x,1.625+d,z],.062,...neon)
  for(const x of [.09,-.376])for(const s of sides)K('post',x,1.629,s*.095,.019,.015,.019,GUN)
+ for(const s of sides){
+  K('post',.17,1.50,s*.13,.085,.08,.085,'#17151f',false,0,0,PI/2)
+  K('post',.215,1.50,s*.13,.066,.02,.066,'#ffb52e',true,0,0,PI/2)
+ }
  const shell=new T.BufferGeometry()
  shell.setAttribute('position',new T.Float32BufferAttribute(pos,3))
  shell.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
@@ -1982,10 +2039,12 @@ function radbug(g){
  const crawler=new T.Mesh(shell,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide,roughness:.54}))
  crawler.position.copy(V(CX,TOP,CZ))
  crawler.rotation.y=YAW
+ crawler.scale.setScalar(BIG)
  crawler.name='Radbug · #6 Remote stunt buggy'
  g.add(crawler)
- for(const sz of [-1,1])G.K('box',0,.03,sz*.80+.125,2.34,.025,.03,'#3ad0ff',true)
- for(const sx of [-1,1])G.K('box',sx*1.16,.03,.125,.03,.025,1.60,'#3ad0ff',true)
+ const GL=rig(CX,0,CZ,YAW,WIDE)
+ for(const sz of [-1,1])GL.K('box',0,.03,sz*.80+.125,2.34,.025,.03,'#3ad0ff',true)
+ for(const sx of [-1,1])GL.K('box',sx*1.16,.03,.125,.03,.025,1.60,'#3ad0ff',true)
  // The remote: its own tray in front, seated flush at y = 0 and tilted toward the guest
  const R=rig(33.45,0,76.15,-.45,1.35), RK=R.K
  RK('box',0,.058,0,.82,.116,.62,'#17151f')
@@ -2009,9 +2068,9 @@ function radbug(g){
  bd.K('box',0,2.1,0,3.6,4.2,.06,'#3a2760')
  for(const sx of [-1,1])for(let i=0;i<5;i++)bd.K('post',sx*1.75,1.5-i*.4+.4,-.1,.2,.14,.2,'#1b1a20',false,PI/2)
  // grounded front name plate
- const sg=rig(35.15,0,76.62,0,1)
+ const sg=rig(35.0,0,75.95,0,1)
  sg.K('box',0,.196,.04,2.84,.24,.06,'#171720')
- ctx.sign('Radbug  ·  Remote stunt buggy',35.15,.20,76.60,2.75,.2,'#171720',0,'#b8ff2a')
+ ctx.sign('Radbug  ·  Remote stunt buggy',35.0,.20,75.93,2.75,.2,'#171720',0,'#b8ff2a')
 }
 
 // ===== R2 · Turbo Shift (Vehicles #27-28, rework of Turbo Fern) =========================================================================
@@ -2028,28 +2087,30 @@ function turboShift(g){
   f.K('box',cos(rad)*1.195,.14,sin(rad)*1.195,.028,.15,.055,'#ffcf3a',true,0,rad,0)
  }
  // Three-quarter front facing ESE into the aisle so side profile + wide delta stance read clearly
- const B=rig(25.1,top,78.3,-.28,1), {K,M,TU}=B
- // 1 front steering hover pad + 2 wide-set rear stability pads at low kid-safe hover height (pad bottom ~0.07 m above plinth)
- hoverPad(B,.44,0,.16,PK,CY,.62)
- K('band',.44,.175,0,.27,.27,.18,LIME,true,PI/2)
- K('post',.44,.012,0,.28,.012,.28,CY,true);K('band',.44,.014,0,.35,.35,.18,CY,true,PI/2)
- for(const sx of [-1,1]){
-  hoverPad(B,-.36,sx*.46,.16,PK,CY,.68)
-  K('band',-.36,.175,sx*.46,.295,.295,.18,LIME,true,PI/2)
-  K('post',-.36,.012,sx*.46,.31,.012,.31,CY,true);K('band',-.36,.014,sx*.46,.38,.38,.18,CY,true,PI/2)
-  // sturdy suspension links connecting every hover pad solidly into the low delta chassis
-  M([.44,.22,sx*.07],[.34,.42,sx*.07],.028,GUN)
-  M([-.36,.22,sx*.46],[-.20,.28,sx*.16],.034,GUN)
-  M([-.36,.22,sx*.46],[-.44,.28,sx*.18],.028,GUN)
-  // wide rear pod fenders, layered glowing aero fairing cheek facets & low step-in kid floorboards
-  K('round',-.36,.35,sx*.46,.28,.085,.25,LIME)
-  K('box',-.36,.39,sx*.46,.32,.022,.08,CY)
-  K('saw',.36,.40,sx*.22,.36,.11,.06,LIME,false,sx*.22,0,-.12)                // sculpted layered lime fairing cheek
-  K('box',.22,.36,sx*.255,.30,.055,.04,PK,false,0,sx*-.14,-.08)               // hot-pink angled side intake scoop
-  K('box',.34,.36,sx*.265,.06,.042,.045,CY,true,0,sx*-.14,-.08)               // glowing cyan intake gill
-  K('box',.06,.26,sx*.28,.46,.045,.20,'#252134')                              // wide kid footwell
-  for(let i=0;i<3;i++)K('box',-.06+i*.12,.288,sx*.28,.04,.014,.15,LIME)
+ const B=rig(25.1,top+.2,78.3,-.2,1.38), {K,M,TU}=B
+ // Three fat ducted hover pods (nose and two wide rear), a short post to the drum and a big lit ring under it.
+ f.K('post',0,top+.21,0,.19,.42,.19,'#2c2942');f.K('post',0,top+.02,0,.42,.04,.42,'#171522')
+ f.K('post',0,top+.05,0,.3,.02,.3,CY,true)
+ const pod=(lx,lz,r)=>{
+  K('post',lx,.17,lz,r,.19,r,'#2b2740')
+  K('post',lx,.20,lz,r*1.07,.09,r*1.07,LIME)
+  K('post',lx,.13,lz,r*1.04,.05,r*1.04,PK)
+  K('post',lx,.268,lz,r*.82,.02,r*.82,'#181527')
+  K('band',lx,.282,lz,r*.83,r*.83,.3,PK,true,PI/2)
+  K('post',lx,.285,lz,r*.34,.03,r*.34,CY,true)
+  for(let k=0;k<3;k++)K('box',lx,.282,lz,r*1.55,.012,.05,'#cfd5e2',false,0,k*PI/3)
+  K('post',lx,.065,lz,r*.72,.025,r*.72,CY,true)
  }
+ pod(.66,0,.30)
+ for(const sx of [-1,1]){
+  pod(-.30,sx*.60,.34)
+  M([-.26,.30,sx*.14],[-.30,.22,sx*.40],.06,LIME)
+  K('saw',.34,.43,sx*.20,.42,.13,.08,LIME,false,sx*.22,0,-.12)
+  K('box',.20,.38,sx*.245,.36,.07,.04,PK,false,0,sx*-.14,-.08)
+  K('box',.06,.27,sx*.26,.50,.06,.18,'#252134')
+ }
+ M([.40,.30,0],[.62,.22,0],.06,LIME)
+ K('round',.04,.42,0,.58,.21,.30,LIME)
  // Compact stubby delta chassis pan & rounded kid-friendly nose cowl with recessed headlamp bezels
  K('box',-.02,.27,0,.86,.08,.42,'#221e30')
  K('round',.36,.39,0,.34,.14,.28,LIME)
@@ -2060,25 +2121,6 @@ function turboShift(g){
   K('seed',.66,.39,sx*.12,.050,.050,.048,'#fffbd0',true)
   K('box',.04,.32,sx*.22,.64,.06,.03,PK,true)
  }
- // Wide protective padded bumper ring (delta-egg loop) bolted to the chassis by 6 radial struts
- const ring=[]
- for(let i=0;i<=24;i++){
-  const t=i*2*PI/24, cx=cos(t), sz=sin(t)
-  const w=cx<0?.70:.48+(1-cx)*.20
-  ring.push([cx*.74-.02,.22,sz*w])
- }
- TU(ring,.078,PADGR,false,true)
- // Playful metallic & glowing anodized bumper rivets around the padded perimeter ring
- for(let i=0;i<12;i++){
-  const t=(i+.5)*2*PI/12, cx=cos(t), sz=sin(t), w=cx<0?.70:.48+(1-cx)*.20
-  K('seed',cx*.76-.02,.245,sz*(w+.03),.024,.024,.024,i%3===0?LIME:i%3===1?CY:STEEL,i%3!==2)
- }
- for(const [bx,bz,ix,iz] of [[.70,0,.46,0],[-.72,0,-.42,0],[.36,.52,.22,.22],[.36,-.52,.22,-.22],[-.36,.68,-.36,.44],[-.36,-.68,-.36,-.44]]){
-  M([ix,.25,iz],[bx,.22,bz],.026,GUN)
- }
- for(const [bx,bz] of [[.66,.26],[.66,-.26],[-.32,.69],[-.32,-.69],[-.68,.32],[-.68,-.32]]){
-  K('seed',bx,.22,bz,.092,.088,.092,PK)                                       // soft padded corner bumper cushions
- }
  // Low, wide, kid-ergonomic bucket seat (y_local = 0.37 => y_world = 0.65 m) with curved backrest & wrap-around grab bar
  K('round',-.18,.37,0,.26,.08,.26,CY)                                         // wide comfortable bucket cushion
  for(const sx of [-1,1])K('round',-.20,.44,sx*.23,.22,.075,.065,LIME)         // hugging side hip bolsters
@@ -2088,11 +2130,10 @@ function turboShift(g){
  // Wrap-around safety/parent grab bar behind and around the backrest
  TU([[-.28,.46,-.26],[-.45,.76,-.24],[-.51,.84,0],[-.45,.76,.24],[-.28,.46,.26]],.028,PK,false,true)
  for(const sx of [-1,1])M([-.49,.82,sx*.14],[-.50,.32,sx*.18],.022,GUN)
- // Compact signature green infinity ribbon crest mounted neatly above the grab bar (top y_world ~ 1.33 m)
- // Turn the crest halfway toward the aisle so the two lobes separate at cart height.
- const lem=[];for(let i=0;i<=24;i++){const t=i*PI/12;lem.push([-.53+.19*cos(t),.98+sin(2*t)*.104,cos(t)*.153])}
- TU(lem,.028,GR,false,true)
- M([-.51,.84,0],[-.53,.94,0],.022,GUN)
+ // The infinity crest on a tall swept stalk: the trike's signature from across the room.
+ const lem=[];for(let i=0;i<=24;i++){const t=i*PI/12;lem.push([-.56+.19*cos(t),1.17+sin(2*t)*.13,cos(t)*.19])}
+ TU(lem,.048,'#3be06a',true,true)
+ M([-.48,.70,0],[-.56,1.15,0],.032,GUN)
  // Lower swept-back handlebar / steering yoke at child reach (y_local = 0.68 => y_world = 0.96 m!)
  M([.36,.39,0],[.24,.67,0],.036,GUN)
  K('round',.27,.68,0,.085,.048,.13,'#1a1726');K('box',.24,.71,0,.03,.02,.10,LIME,true)
@@ -2101,23 +2142,13 @@ function turboShift(g){
  for(const sx of [-1,1]){
   K('round',.07,.70,sx*.33,.075,.046,.046,PK,false,0,sx*.5,0)                 // chunky soft child grips
   K('seed',.02,.70,sx*.37,.04,.04,.04,LIME)
-  // Layered sculpted speed fins & glowing aero wing blades (staying cleanly inside the r = 1.18 plinth)
-  K('tri',-.68,.46,sx*.22,.36,.18,.032,PK,false,sx*.35,0,PI/2.1)
-  K('tri',-.62,.52,sx*.16,.28,.14,.026,LIME,false,sx*.28,0,PI/2.15)
-  K('box',-.64,.42,sx*.28,.34,.035,.12,sx>0?CY:LIME,false,0,sx*-.32,sx*.10)
-  K('box',-.84,.36,sx*.16,.36,.028,.045,PK,true)
  }
- for(let i=0;i<3;i++)K('box',-.92,.32+i*.08,(i-1)*.20,.30,.026,.04,i%2?CY:PK,true)
- // Pass 3: four glowing rotor rings on slim arms so the trike reads as a hover drone from the aisle (lit rims, blurred blade crosses, hubs).
- const rotor=(lx,lz,col,rad,y)=>{
-  const ring=[];for(let i=0;i<=20;i++){const t=i*PI/10;ring.push([lx+cos(t)*rad,y,lz+sin(t)*rad])}
-  TU(ring,.024,col,true,true)
-  const ph=lx*3+lz
-  for(const k of [0,1])M([lx+cos(ph+k*PI/2)*rad*.92,y,lz+sin(ph+k*PI/2)*rad*.92],[lx-cos(ph+k*PI/2)*rad*.92,y,lz-sin(ph+k*PI/2)*rad*.92],.012,'#e9f6ff')
-  K('post',lx,y,lz,.075,.05,.075,'#17151f');K('seed',lx,y+.03,lz,.03,.03,.03,col,true)
-  M([lx*.28,.40,lz*.28],[lx-Math.sign(lx)*.10,y-.02,lz-Math.sign(lz)*rad*.62],.022,GUN)
+
+ for(const sx of [-1,1]){
+  K('tri',-.72,.50,sx*.24,.62,.24,.04,PK,false,sx*.35,0,PI/2.05)
+  K('tri',-.66,.62,sx*.18,.46,.18,.035,CY,false,sx*.28,0,PI/2.1)
+  K('box',-.98,.38,sx*.22,.52,.03,.05,PK,true)
  }
- rotor(.58,.68,CY,.31,.60);rotor(.58,-.68,PK,.31,.60);rotor(-.62,.82,LIME,.33,.64);rotor(-.62,-.82,'#ffb02e',.33,.64)
  // header: black board with the logo, the speed badge above it
  const bd=rig(25.1,0,80.4,0,1)
  bd.K('box',0,2.2,0,2.9,1.2,.08,'#08070c')
@@ -2142,7 +2173,7 @@ function turboShift(g){
  // Compact child climb-on step & grab-rail landing tucked into the SE drum flank (-38 deg):
  // Strictly inside X <= 26.32 (drum east edge) & Z >= 77.27 (0.25 m north of front sign), zero aisle protrusion!
  // Step height = 0.16 m (w = 0.48 m, d = 0.24 m), splitting the 0.28 m drum into a 0.16 m + 0.12 m climb straight to the kid footwell.
- const ST=rig(25.1,0,78.3,-38*PI/180,1)
+ const ST=rig(25.1,0,78.3,PI,1)          // on the drum's west flank, out of the front silhouette
  ST.K('box',1.24,.08,0,.24,.16,.48,'#251e34')                                 // low 0.16 m step plinth tucked flush into drum rim
  ST.K('box',1.24,.164,0,.22,.010,.46,'#171522')                               // non-slip dark rubber tread pad
  ST.K('box',1.35,.166,0,.026,.018,.48,LIME)                                   // bright lime bullnose front edge
