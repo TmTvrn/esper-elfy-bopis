@@ -1,0 +1,13 @@
+{
+  "status":"layout accepted for P00, artwork pending",
+  "sheetPx":[4096,4096],
+  "rect":"top-left x,y,width,height in source texels, half-open",
+  "padEachSidePx":32,
+  "sourceColor":"sRGB diffuse, no baked light",
+  "sampler":"Extract inner rectangle before mip generation. Never repeat padded UVs. All maps use identical transforms. TextureLoader flipY=true. Normal +Y follows increasing V.",
+  "islands":[
+    {"name":"paving","rect":[0,0,2048,2048],"metres":[2,2],"runtimePx":[512,512],"wrap":["repeat","repeat"],"uv":["worldX/2","-worldZ/2"]},
+    {"name":"border","rect":[0,2048,2048,256],"metres":[2,0.25],"runtimePx":[512,64],"wrap":["repeat","clamp"],"uv":["arcMetres/2","inwardMetres/0.25"]},
+    {"name":"rail","rect":[0,2304,2048,128],"metres":[2,0.125],"runtimePx":[512,32],"wrap":["repeat","clamp"],"uv":["arcMetres/2","upMetres/0.125"]}
+  ]
+}
