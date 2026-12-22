@@ -424,36 +424,35 @@ export default function build(){
  }
  // North clock: splayed blades stand behind the deep geared case.
  {
-  const f=dial([-32.99,2.48,51.42])
+  const base=dial([-32.99,2.42,51.42]),f=(u,v,d=0)=>base(u*1.2,v*1.2,d)
   for(let i=0;i<24;i++){
    const a=i*TAU/24,r=i%2?1.44:1.69
-   blade(f(...polar(a,.8),-.19),f(...polar(a+.08,r),-.095),.255,
-      ['#ff6439','#3abb72','#ff9344','#029f84'][i%4],[0,0,-1])
+   blade(f(...polar(a,.8),-.19),f(...polar(a+.08,r),-.095),.34,
+      ['#e8341f','#1f9e52','#ff8a1e','#0f7d6a'][i%4],[0,0,-1])
   }
-  wheel(f,1.096,24)
+  wheel(base,1.315,24)
   const g=(u,v,d=0)=>f(u,v,.084+d)
   for(let i=0;i<36;i++){
    const a=i*TAU/36,b=a+TAU/36
    tri(g(0,0),g(...polar(a,1.006)),g(...polar(b,1.006)),i%2?'#148790':'#167888',1.25,.32+.28*(1-sin(a)),.74-.27*sin(b))
   }
-  hoop(g,1.014,.035,hot,36)
+  hoop(g,1.04,.09,'#ffc24a',36)
   hoop((u,v)=>g(u,v,.01),.626,.023,gold,24)
   hoop((u,v)=>g(u,v,.012),.34,.018,BR,18)
   for(let i=0;i<12;i++){
    const a=i*TAU/12,pt=(r,d)=>g(...polar(a,r),d)
    rod(pt(.16,.016),pt(.61,.016),.009,BR)
    blade(pt(.62,.028),pt(.986,.028),.115,gold,[0,0,-1])
-   blade(pt(.675,.06),pt(.955,.06),.095,ivory,[0,0,-1])
+   blade(pt(.64,.07),pt(.97,.07),.17,ivory,[0,0,-1])
    jewel(pt(.58,.028),.027,hot);jewel(pt(.34,.022),.019,ivory)
   }
-  for(const [a,r] of [[.89,.84],[3.48,.66]]){
+  for(const [a,r] of [[.62,.86],[2.72,.64]]){
    rod(g(0,0,.09),g(...polar(a,r),.09),.043,gold)
-   blade(g(...polar(a,.15),.105),g(...polar(a,r),.105),.125,'#ffb832',[0,0,-1])
+   blade(g(...polar(a,-.14),.105),g(...polar(a,r),.105),.27,'#ffd23a',[0,0,-1])
    rod(g(...polar(a,.18),.118),g(...polar(a,r*.92),.118),.012,ivory)
   }
   hoop((u,v)=>g(u,v,.132),.154,.095,hot,14)
   jewel(g(0,0,.15),.106,'#ef164e');jewel(g(-.034,.046,.235),.026,ivory)
-  aura.halo((u,v)=>g(u,v,.06),.55,'#ffbc58',.18,14)
   // Waxing crescent pendulum, actually open between the cusps, with escapement crown & warm glow.
   escWheel(dial([-31.53,3.98,51.50]),.19,10,.2,hot)
   rod([-31.53,3.98,51.48],[-31.59,2.96,51.21],.027)
@@ -465,7 +464,14 @@ export default function build(){
   }
   line(sample(14,t=>[-31.59+.255*cos(t*PI),2.98-.068*sin(t*PI),51.19]),.012,ivory,4)
   jewel([-31.56,3.42,51.34],.083,TEAL)
-  aura.halo(dial([-31.59,2.96,51.40]),.78,'#ffd070',.34,16)
+  aura.halo(dial([-31.59,2.96,51.40]),.3,'#ffd070',.14,16)
+ }
+ for(const [x,z,k] of [[-34.95,43.15,1],[-34.95,49.55,1.12],[-34.1,51.25,.9]]){
+  lathe([x,0,z],[[0,.3,wine],[.42,.4,wine],[.47,.43,gold],[.5,.34,'#2a1530']],8)
+  for(let i=0;i<13;i++){
+   const a=i*2.4,d=(i%3===0?.18:.5)*k,top=(i%3===0?1.75:1.05+.1*(i%4))*k
+   blade([x,.46,z],[x+d*cos(a)*.7,top,z+d*sin(a)],.15*k,i%5===4?'#c2378f':['#2fb95c','#7ddc4a','#14845f'][i%3],[cos(a),.25,sin(a)])
+  }
  }
  // Silica tips in the arched trunnion stand at the corner.
  {
@@ -624,18 +630,6 @@ export default function build(){
     gem(tip,.075,.115,.075,hot)
     gem(plus(tip,[.042,0,0]),.05,.076,.05,c)
     for(const t of [0,1])rod(crown(t),plus(crown(t),[0,-.227,0]),.038,gold)
-    // Fit pendant length to headroom on the rising half.
-    const drop=Math.min(.59,along(u,0,0)[1]-2.43)
-    if(drop<.31)continue
-    const branch=(v,h)=>along(u+v/len,0,-h*drop)
-    const bud=branch(0,.69)
-    rod(branch(0,0),bud,.034,gold)
-    for(const d of [-1,1]){
-     line(sample(7,t=>branch(.477*d*t*t,.69-.59*sin(t*PI/2))),.027,hot,5)
-     blade(bud,branch(.205*d,.431),.063,'#ff6961')
-    }
-    jewel(bud,.079,hot)
-    gem(branch(0,.91),.056,.106,.056,c)
    }
   }
   let prev
@@ -693,7 +687,7 @@ export default function build(){
   }
   for(const [u,c,s] of balls){
    const p=cv.getPointAt(u).toArray()
-   const r=bridge&&u<.58?.224:.159
+   const r=bridge&&u<.58?.29:.17
    orb(plus(p,[0,r,0]),r,c,s)
   }
  }
@@ -1257,20 +1251,18 @@ export default function build(){
     // Deepened layered brass horology vault ribs (bronze shadow + gilded brass ridge)
     const rib=[0,.54,.84,1].map(t=>plus(mix(p,q,t),[0,-.21*t**5,0]))
     roof.line(rib,.057,'#5d2c1b')
-    roof.line(rib.map(v=>plus(v,[0,-.041,0])),.027,k%2?gold:BR)
+    roof.line(rib.map(v=>plus(v,[0,-.041,0])),.02,BR2)
     roof.rod(q,rib[3],.04,BR2)
     roof.rod(q,b,.054,'#6d341c')
-    roof.rod(plus(q,[0,-.025,0]),plus(b,[0,-.025,0]),.034,gold)
+    roof.rod(plus(q,[0,-.025,0]),plus(b,[0,-.025,0]),.022,BR2)
     // Backlit glowing stained-glass petal skylight wedges + dark brass muntins
     const s=(ang,rr,h)=>[x+rr*cos(ang),h,z+rr*sin(ang)]
-    roof.tri([x,4.525,z],s(a,.82,4.505),s(a+PI/4,.82,4.505),k%2?'#ffa74c':'#be7138',.89,.49,.49)
-    roof.blade(s(a,.021,4.409),s(a,.805,4.505),.173,k%2?'#eaaa55':'#b6662a',[0,-1,0])
-    roof.rod(s(a+.39,.05,4.389),s(a+.39,.786,4.497),.022,BR2)
-    roof.gem(s(a,.84,4.47),.045,.045,.045,hot)
+    roof.tri([x,4.525,z],s(a,.52,4.505),s(a+PI/4,.52,4.505),k%2?'#d9822e':'#8a4a28',.85,.5,.5)
+    roof.rod(s(a,.05,4.48),s(a,.52,4.497),.018,BR2)
    }
    // Ornate double brass skylight bezel & central ceiling rosette boss
-   roof.hoop((u,v)=>[x+u,4.494,z+v],.88,.045,BR2,16)
-   roof.hoop((u,v)=>[x+u,4.482,z+v],.839,.054,hot,16)
+   roof.hoop((u,v)=>[x+u,4.494,z+v],.58,.05,BR2,16)
+   roof.hoop((u,v)=>[x+u,4.482,z+v],.54,.02,BR,16)
    roof.hoop((u,v)=>[x+u,4.385,z+v],.16,.12,gold,10)
    roof.gem([x,4.365,z],.095,.07,.095,ivory)
    // Corner gear-rosette bosses where vault ribs meet
@@ -1278,11 +1270,7 @@ export default function build(){
     roof.hoop((u,v)=>[x+1.568*sx+u,4.27,z+1.594*sz+v],.15,.08,gold,10)
    }
    // Soft warm golden skylight halo beneath each petal skylight
-   lidGlow.halo((u,v)=>[x+u,4.36,z+v],1.02,'#ffc762',.105,14)
-  }
-  // Gentle feathered skylight sunbeam curtains angling softly down into the upper hall (clear of tracks)
-  for(const [x,z] of [[-33.88,43.85],[-33.88,47.04],[-30.75,43.85]]){
-   lidGlow.shaft([x-.55,4.38,z-.45],[x+.55,4.38,z+.45],[x-.95,2.75,z-.75],[x+.35,2.75,z+.35],'#ffd278',.11)
+   lidGlow.halo((u,v)=>[x+u,4.45,z+v],.55,'#ff9e3c',.05,14)
   }
   // Coiled emerald-and-brass clockspring volute scroll tucked under the upper-left ceiling vault (well above tracks)
   {
@@ -1305,7 +1293,7 @@ export default function build(){
   roof.finish('lid1')
   lidGlow.finish('lid1')
   group('clock1')
-  for(const [x,z] of [[-32.757,42.52],[-34.287,49.12],[-29.43,48.995],[-33.927,45.871]]){
+  for(const [x,z] of [[-32.757,42.52],[-29.43,48.995]]){
    for(const s of [-1,0,1]){
     const p=[x+.112*s,3.949+.245*Math.abs(s),z+.246*s]
     rod([x,4.551,z],p,.013,gold)
@@ -1313,7 +1301,7 @@ export default function build(){
     ring(plus(p,[0,.01,0]),.152,.018,hot,10);ring(plus(p,[0,.145,0]),.074,.02,gold,8)
     jewel(plus(p,[0,-.189,0]),.047,hot)
     jewel(plus(p,[.12,.01,0]),.026,ivory)
-    aura.halo(face(plus(p,[.08,.01,0])),.38,'#ff6ab8',.22,12)
+    aura.halo(face(plus(p,[.08,.01,0])),.24,'#ff6ab8',.12,12)
    }
   }
  }
