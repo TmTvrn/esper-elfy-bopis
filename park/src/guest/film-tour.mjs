@@ -410,22 +410,21 @@ const SHOTS = [
 const ends = []
 SHOTS.reduce((s, q, i) => (ends[i] = s + q[9]), 0)
 const LENGTH = ends.at(-1)
-const CSS = `#film{position:fixed;inset:0;z-index:8;pointer-events:none;color:#fff8e6;font-family:system-ui,sans-serif}#film[hidden]{display:none}
-#film>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}#film>canvas.out{transition:opacity 1s linear}
-#film .shade{position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0d061fb8)}
-#film .card{position:absolute;left:clamp(18px,4.5vw,72px);right:18px;bottom:clamp(84px,12vh,120px);max-width:760px;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .8s}
+const CSS = `#film{position:fixed;inset:0;z-index:8;pointer-events:none;color:var(--pg-ink)}#film[hidden]{display:none}
+#film>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}#film>canvas.out{transition:opacity 1s linear} /* own: one picture melts into the next */
+#film .shade{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,var(--pg-shade))}
+#film .card{position:absolute;left:clamp(16px,4.5vw,72px);right:16px;bottom:clamp(88px,13vh,124px);max-width:720px;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .8s} /* own: titles come and go with the camera */
 #film .card.on{opacity:1;transform:none}
-#film .card small{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--pop)}
-#film .card b{display:block;font-weight:800;font-size:clamp(30px,4.4vw,60px);line-height:1.04;margin:4px 0 10px;text-shadow:0 2px 18px #0d061f99}
-#film .card i{display:block;width:72px;height:4px;border-radius:2px;background:var(--pop);margin:0 0 10px}
-#film .card p{margin:0;font-weight:500;font-size:clamp(15px,1.5vw,21px);line-height:1.35;text-shadow:0 1px 8px #0d061f}
-#film .line{position:absolute;left:clamp(18px,4.5vw,72px);right:clamp(18px,4.5vw,72px);bottom:26px;display:flex;align-items:center;gap:14px}
-#film .bits{flex:1;display:flex;gap:3px}#film .bits i{flex:1;height:4px;border-radius:2px;background:#fff3}#film .bits i.done{background:#ffe39a}#film .bits i.now{background:linear-gradient(90deg,#ffe39a var(--k,0%),#fff3 var(--k,0%))}
-#film button{pointer-events:auto;background:#1b0e38d9;color:#fff8e6;border:1px solid #e2ac4f88;border-radius:9px;font:600 14px system-ui,sans-serif;min-height:38px;min-width:40px;padding:6px 12px;cursor:pointer}
-#film button:hover{background:#3a2368}#film button:focus-visible{outline:3px solid #ffda85;outline-offset:2px}
+#film .card small{font:var(--pg-label);color:var(--pg-ink);text-shadow:0 1px 6px var(--pg-line)}#film .card small:before{content:"";display:inline-block;width:11px;height:11px;margin-right:var(--pg-8);border-radius:var(--pg-bead);background:var(--pop);box-shadow:0 0 0 1.5px var(--pg-line)}
+#film .card b{display:block;font:var(--pg-sign);margin:var(--pg-4) 0 var(--pg-12);text-shadow:0 2px 18px var(--pg-line);text-wrap:balance}
+#film .card i{display:none}
+#film .card p{margin:0;max-width:52ch;font:500 19px/1.4 var(--pg-text);text-shadow:0 1px 8px var(--pg-line),0 0 2px var(--pg-line)} /* own: read from the sofa, over a moving picture */
+#film .line{position:absolute;left:clamp(16px,4.5vw,72px);right:clamp(16px,4.5vw,72px);bottom:24px;display:flex;align-items:center;gap:var(--pg-12)}
+#film .bits{flex:1;display:flex;gap:var(--pg-4);padding:var(--pg-4) var(--pg-6);border-radius:9px 7px 10px 7px;background:var(--pg-shade)}#film .bits i{flex:1;height:6px;border-radius:3px;background:var(--pg-a)}#film .bits i.done{background:var(--pg-gleam)}#film .bits i.now{background:linear-gradient(90deg,var(--pg-aqua) var(--k,0%),var(--pg-a) var(--k,0%))}
+#film button{pointer-events:auto;min-height:44px;min-width:48px}
 body.film #touch,body.film #hint{display:none}
-@media(max-width:700px){#film .bits{display:none}#film .line{justify-content:flex-end}#film button{min-height:44px;min-width:44px}}
-@media(prefers-reduced-motion:reduce){#film>canvas.out,#film .card{transition:none}}`
+@media(max-width:700px),(max-height:520px){#film .card b{font:var(--pg-hero)}#film .card p{font:var(--pg-body)}}
+@media(max-width:700px){#film .bits{display:none}#film .line{justify-content:flex-end}}`
 
 /** pose(level,position,target,lens) moves the camera, draw() paints it, hour(h) sets the time of day, home() goes back to the
  *  opening view, left(name,line) names the place where somebody stopped. ready() is false while a shift owns the camera.
@@ -515,7 +514,7 @@ export function film({canvas, pose, draw, hour, home, ready, left, props}) {
     dissolve()
     const sheet = still.cloneNode()
     sheet.getContext('2d').drawImage(still, 0, 0)
-    sheet.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;transition:opacity 1.2s linear'
+    sheet.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;transition:opacity 1.2s linear' // own: a slow melt
     document.body.append(sheet)
     stop()
     home()

@@ -6,6 +6,7 @@ import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {resolve, extname} from 'node:path'
 import {createHash} from 'node:crypto'
 import {MODULES, PARK, threeAlias} from './lib/paths.mjs'
+import {pageShell} from './lib/page-shell.mjs'
 import {enginePack} from './lib/engine-pack.mjs'
 const at = process.argv.indexOf('--web'),
   web = at > 0 && resolve(process.argv[at + 1] || 'web')
@@ -43,7 +44,7 @@ if (rest.length) throw Error('Expected a single offline bundle')
 // A page comment may not hold two hyphens in a row.
 const licenses = ['three/LICENSE', '@dimforge/rapier3d-compat/LICENSE'].map(f => read(resolve(MODULES, f)).replace(/--+/g, '-')),
   names = ['three.js', 'Rapier physics engine, Copyright Dimforge (https://rapier.rs), Apache License 2.0']
-const page = read('index.html').replace('/*license*/', () => licenses.map((text, i) => `${names[i]}\n\n${text}`).join('\n\n'))
+const page = pageShell().replace('/*license*/', () => licenses.map((text, i) => `${names[i]}\n\n${text}`).join('\n\n'))
 if (web) {
   mkdirSync(resolve(web, 'art'), {recursive: true})
   writeFileSync(resolve(web, 'viewer.js'), code)

@@ -1,15 +1,14 @@
 // One Vite server for the park, shared by the dev page and every tool that needs a browser.
-import {readFileSync} from 'node:fs'
-import {resolve} from 'node:path'
 import {createServer} from '../../../game/node_modules/vite/dist/node/index.js'
 import {PARK, threeAlias} from './paths.mjs'
+import {pageShell} from './page-shell.mjs'
 import {enginePack} from './engine-pack.mjs'
 
 /** The page shell with the viewer loaded as a module, for a server that knows Vite. */
-export const page = () =>
-  readFileSync(resolve(PARK, 'index.html'), 'utf8').replace(
+export const page = (code = 'src/main.mjs') =>
+  pageShell().replace(
     '<script>/*viewer*/</script>',
-    '<script type="module" src="/src/main.mjs"></script>',
+    `<script type="module" src="/${code}"></script>`,
   )
 const BLANK = '<!doctype html><title>bake</title>'
 /** /lab/drive opens src/shift/drive/lab.mjs on an empty page: a small room to try one part of the game without the park. */
@@ -38,6 +37,8 @@ export async function servePark({port = 0, watch = false, cacheDir} = {}) {
               html =
                 path === '/blank'
                   ? BLANK
+                  : path === '/page-lab'
+                    ? await s.transformIndexHtml(request.url, page('src/guest/lab.mjs'))
                   : /^\/lab\/[\w-]+$/.test(path)
                     ? await s.transformIndexHtml(request.url, lab(path.slice(5)))
                     : path === '/' || path === '/index.html'
