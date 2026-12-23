@@ -1,21 +1,30 @@
 // What is said out loud: a bubble over whoever says it, the banner for the loudspeakers, and a note for small things.
 import {Vector3} from 'three'
-import {el, style, HORN} from './ui.mjs'
-import {place} from '../wrist/kit.mjs'
+import {addCss, bubble, createSurface, make, place, pod, skinOf, whoFace} from '../wrist/kit.mjs'
+import {portraits} from './portraits.mjs'
 
-const AT = new Vector3()
+const AT = new Vector3(),
+  BELOW = {r: [0.5, 0.5, 0.5, 0.08], bow: 2} // the drop's sharp corner: whoever speaks stands under it
+const CSS = `
+.cl-talk>.dw-bubble{position:fixed;z-index:var(--l-glance);left:0;top:0;max-width:calc(270*var(--u));pointer-events:none;transform-origin:12% 100%;animation:dwin var(--pop) both}
+.cl-pa,.cl-note{max-width:calc(440*var(--u));pointer-events:none;animation:dwin var(--pop) both}
+.cl-pa{display:flex;gap:var(--s-12);align-items:center;padding:var(--s-8) var(--s-20) var(--s-8) var(--s-12)}
+.cl-pa b{display:block;font:var(--f-small);color:var(--dim)}
+.cl-note{padding:var(--s-12) var(--s-20);text-align:center;text-wrap:balance}
+.cl-gone{transition:opacity var(--slow),translate var(--slow);opacity:0;translate:0 calc(-8*var(--u))}
+`
 
 /** createTalk(cam, sound) returns {say, announce, note, frame, clear}. sound(name, opts) may return how long it lasts. */
 export function createTalk(cam, sound) {
-  style()
-  const layer = el('div.cl')
-  document.body.append(layer)
+  addCss('cl-talk-css', CSS)
+  const layer = createSurface({cls: 'cl-talk'})
   const bubbles = []
   let pa = null,
-    note = null
+    note = null,
+    since = 0
   const lasts = text => 1.4 + text.length * 0.055
   const gone = (e, leave = () => e.remove(), after = 300) => {
-    e.classList.add('out')
+    e.classList.add('cl-gone')
     setTimeout(leave, after)
   }
   return {
@@ -23,7 +32,8 @@ export function createTalk(cam, sound) {
     say(who, text, mood = 'happy') {
       const old = bubbles.find(b => b.who.id === who.id)
       if (old) old.left = 0
-      const e = el('div.cl-bubble.cl-glass', {vars: {'--who': who.color}}, el('b', null, who.name), text)
+      const e = bubble({from: who.name, text})
+      skinOf(e).shape(BELOW)
       layer.append(e)
       const {x, z, y} = who.figure.at,
         secs = sound?.('speak', {who: who.id, text, mood, x, z}) || lasts(text) * 0.6
@@ -33,7 +43,11 @@ export function createTalk(cam, sound) {
     },
     announce(text, who = 'brightly') {
       pa?.leave()
-      const e = el('div.cl-pa.cl-glass', null, el('i', {html: HORN}), el('div', null, el('b', null, 'Mr. Brightly, all speakers'), text))
+      const e = pod([whoFace('Mr. Brightly', portraits().brightly), make('div', '', [make('b', '', 'Mr. Brightly, all speakers'), make('p', '', text)])], {
+        shape: 'slab',
+        cls: 'cl-pa',
+        lift: 2,
+      })
       // the cuff's kit gives it the spot under the clock, clear of everything else
       const leave = place('banner', e),
         secs = sound?.('speak', {who, text, speaker: true, mood: 'happy'}) || lasts(text) * 0.6
@@ -42,11 +56,16 @@ export function createTalk(cam, sound) {
     },
     note(text) {
       note?.leave()
-      const e = el('div.cl-note.cl-glass', null, text)
+      const e = pod(text, {shape: 'slab', cls: 'cl-note', lift: 2})
       note = {e, leave: place('banner', e), left: lasts(text) + 0.6}
     },
     /** Follows the heads. Bubbles for somebody out of sight wait at nothing. */
     frame(dt, level) {
+      // the glass keeps the park's hour
+      if ((since += dt) > 2) {
+        since = 0
+        layer.dw.light()
+      }
       for (let i = bubbles.length - 1; i >= 0; i--) {
         const b = bubbles[i],
           f = b.who.figure
@@ -79,7 +98,7 @@ export function createTalk(cam, sound) {
       pa?.leave()
       note?.leave()
       pa = note = null
-      layer.remove()
+      layer.dw.end()
       bubbles.length = 0
     },
   }

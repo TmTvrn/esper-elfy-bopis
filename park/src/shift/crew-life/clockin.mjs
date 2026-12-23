@@ -1,33 +1,32 @@
 // Seven thirty in the crew hall: who is in and who is not, Ottaline's two lines, the cuff on its stand, a cart to choose.
 import * as T from 'three'
-import {openScreen, pane, make, button, addCss} from '../wrist/kit.mjs'
+import {openScreen, pane, pod, make, button, badge, dress, voice, showMore, addCss} from '../wrist/kit.mjs'
 import {PEOPLE, IDS} from './people.mjs'
 import {BRIEF} from './lines-manager.mjs'
 import {AWAY, CARTS, ROSTER} from './lines-clockin.mjs'
 import {portraits} from './portraits.mjs'
-import {hold, fit} from './scene.mjs'
+import {hold} from './scene.mjs'
 
 const CSS = `
-.dew .cl-roster{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:min(max(440px,450*var(--u)),48vw);padding:calc(18*var(--u)) calc(22*var(--u))}
-.cl-roster h2{margin:0}
-.cl-people{display:grid;grid-template-columns:1fr 1fr;gap:calc(6*var(--u)) calc(10*var(--u));margin:calc(8*var(--u)) 0}
-.cl-who{display:flex;gap:calc(8*var(--u));align-items:center;position:relative;min-width:0;text-align:left}
-.cl-who img{width:calc(50*var(--u));height:calc(50*var(--u));border-radius:40% 46% 42% 48%;background:radial-gradient(circle at 40% 30%,#fff,var(--face,#d9ccff));flex:none}
-.cl-who b{display:block;white-space:nowrap}
-.cl-who small{display:block;font-size:calc(13*var(--t));line-height:1.2;opacity:.8}
-.cl-who.out img{filter:grayscale(1);opacity:.55}
-.cl-who.out::after{content:'${ROSTER.out}';position:absolute;left:calc(4*var(--u));top:calc(15*var(--u));font:900 calc(13*var(--t)) system-ui;letter-spacing:.1em;color:#d0245c;
-  border:2.5px solid #d0245c;border-radius:6px;padding:0 calc(5*var(--u));rotate:-14deg;background:rgba(255,255,255,.88)}
-.cl-brief{margin:calc(4*var(--u)) 0 calc(10*var(--u));padding:calc(9*var(--u)) calc(14*var(--u));border-radius:18px 18px 18px 6px;background:rgba(124,92,201,.18);text-align:left}
-.cl-brief p{margin:0}
-.cl-carts{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(6*var(--u));margin:calc(4*var(--u)) 0}
-.cl-carts .dw-button{padding:calc(6*var(--u)) calc(4*var(--u));min-width:0;font-size:calc(13*var(--t));justify-content:center}
-.cl-carts .dw-button[aria-pressed=true]{border-radius:999px;box-shadow:0 0 0 3px #ffb02e,0 0 14px #ffb02e99}
-.dew .cl-roster .cl-cartnote{font-size:calc(13*var(--t));line-height:calc(18*var(--t));height:calc(18*var(--t));margin:calc(6*var(--u)) 0 calc(16*var(--u));opacity:.8;text-align:center;white-space:nowrap;overflow:hidden}
-.cl-roster .dw-button.action{width:100%;justify-content:center}
-@media(max-width:700px){.dew .cl-roster{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none}}
-@media(max-height:520px) and (min-width:701px){.dew .cl-roster{width:min(600px,72vw);padding:12px 20px}.cl-people{grid-template-columns:repeat(3,1fr);margin:6px 0}
-  .cl-who img{width:42px;height:42px}.cl-brief{margin:4px 0 6px;padding:6px 14px}.dew .cl-roster .cl-cartnote{margin:3px 0 8px}}
+.cl-roster{position:absolute;right:max(var(--s-16),3vw);inset-block:var(--s-16);margin-block:auto;height:fit-content;max-height:calc(100dvh - 2*var(--s-16));width:min(max(440px,calc(470*var(--u))),48vw);display:flex;flex-direction:column;animation:dwin var(--open) both}
+.cl-roster .cl-page{min-height:0;display:grid;gap:var(--s-24);margin:0 calc(-1*var(--s-6))}
+.cl-roster .dw-actions{flex-direction:column}
+.cl-people{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-12);margin-top:var(--s-16)}
+.cl-who{display:flex;gap:var(--s-8);align-items:center;position:relative;min-width:0}
+.cl-who img{width:calc(48*var(--u));height:calc(48*var(--u));border-radius:40% 46% 42% 48%;background:radial-gradient(circle at 40% 30%,#fff,var(--face));flex:none}
+.cl-who b,.cl-cart b{display:block;font:var(--f-label)}
+.cl-who.out img{filter:grayscale(1);opacity:.55}.cl-who.out b{color:var(--dim)}
+.cl-who .dw-badge{position:absolute;left:calc(1*var(--u));top:calc(14*var(--u));rotate:-9deg;padding:var(--s-2) var(--s-12)}
+.cl-brief{padding:var(--s-12) var(--s-20)}
+.cl-carts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8);margin-top:var(--s-8)}
+.cl-pick{font:var(--f-label)}
+.cl-cart{padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));min-height:var(--touch)}
+.cl-cart b,.cl-cart small{display:block}.cl-cart b{font:var(--f-small)}
+@media(pointer:coarse){.cl-roster .dw-key{display:none}}
+@media(max-height:520px){.cl-roster{width:min(calc(620px + 60px*(var(--size) - 1)),76vw);padding:var(--s-20) var(--s-40)}.cl-roster .cl-page{gap:var(--s-16)}.cl-roster .dw-actions{margin-top:var(--s-12)}
+.cl-people{grid-template-columns:repeat(3,auto);justify-content:space-between;margin-top:var(--s-8);gap:var(--s-8) var(--s-12)}.cl-who img{width:40px;height:40px}.cl-who .dw-badge{top:8px;left:-6px}
+.cl-brief{padding-block:var(--s-8)}.cl-pick{display:none}.cl-carts{grid-template-columns:repeat(4,auto);margin:0}.cl-cart{padding-inline:var(--s-16)}}
+@media(max-width:700px){.cl-roster{inset:auto var(--s-8) var(--s-8);width:auto;max-height:66dvh}.cl-people{grid-template-columns:1fr 1fr}.cl-carts{grid-template-columns:1fr 1fr}}
 `
 const EYE = {x: -50.2, y: 1.85, z: 25.4},
   LOOK = {x: -49.2, y: 1.15, z: 31.6}
@@ -114,43 +113,49 @@ export function createClockIn({kit, crew}) {
         staff.filter(s => !s.here).map(s => s.id),
       )
     let cart = 0
-    const note = make('p', 'cl-cartnote', CARTS[0].note),
-      carts = CARTS.map((c, i) =>
-        button({
-          label: c.name,
-          sound: 'toggle',
-          press: () => {
-            cart = i
-            note.textContent = c.note
-            carts.forEach((b, j) => b.setAttribute('aria-pressed', i === j))
-          },
-        }),
-      )
-    carts.forEach((b, j) => b.setAttribute('aria-pressed', !j))
+    // each cart says what it is like, so nobody has to try them all
+    const carts = CARTS.map((c, i) => {
+        const b = make('button', 'cl-cart', [make('b', '', c.name), make('small', '', c.note)])
+        b.type = 'button'
+        dress(b, {shape: 'slab'})
+        b.addEventListener('click', () => {
+          voice('toggle')
+          choose(i)
+        })
+        return b
+      }),
+      choose = i => {
+        cart = i
+        carts.forEach((b, j) => {
+          b.setAttribute('aria-pressed', i === j)
+          b.classList.toggle('dw-chosen', i === j)
+        })
+      }
+    choose(0)
     const person = s => {
       const img = make('img')
       img.src = faces[s.id]
       img.alt = ''
       const why = s.here ? s.role : (AWAY[s.id]?.[view.week.day % AWAY[s.id].length] ?? s.role)
-      const e = make('div', 'cl-who' + (s.here ? '' : ' out'), [img, make('div', '', [make('b', '', s.name), make('small', '', why)])])
+      const e = make('div', 'cl-who' + (s.here ? '' : ' out'), [img, make('div', '', [make('b', '', s.name), make('small', '', why)]), !s.here && badge(ROSTER.out, 'alarm')])
       e.style.setProperty('--face', s.color)
       return e
     }
     const go = button({label: ROSTER.go, key: 'Enter', tone: 'action', big: true, press: () => done(day, cart)})
     const panel = pane(
       [
-        make('h2', '', `${view.week.name}. ${ROSTER.title}`),
-        make('div', 'cl-people', staff.map(person)),
-        make('div', 'cl-brief', [make('p', '', two[0]), make('p', '', two[1])]),
-        make('b', '', ROSTER.cart),
-        make('div', 'cl-carts', carts),
-        note,
-        go,
+        showMore(
+          make('div', 'cl-page', [
+            make('div', '', [make('h2', '', `${view.week.name}. ${ROSTER.title}`), make('div', 'cl-people', staff.map(person))]),
+            pod(two.map(t => make('p', '', t)), {shape: 'drop', cls: 'cl-brief', flat: true}),
+            make('div', '', [make('div', 'cl-pick', ROSTER.cart), make('div', 'cl-carts', carts)]),
+          ]),
+        ),
+        make('div', 'dw-actions', go),
       ],
       'cl-roster',
     )
     const screen = openScreen({inside: panel, first: go, back: () => (done(day, cart), true)})
-    fit(panel)
     const prop = stand(),
       at = new T.Vector3()
     kit.parts.wrist?.hide?.(true)

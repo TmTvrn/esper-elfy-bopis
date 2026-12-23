@@ -45,7 +45,7 @@ const css = `
 const COUNT = 1.1 // seconds the number takes to roll up
 const say = s =>
   s.letGo
-    ? 'You have been let\u00a0go. See\u00a0you\u00a0Monday.'
+    ? 'You\u00a0have\u00a0been\u00a0let\u00a0go. See\u00a0you\u00a0Monday.'
     : s.score >= 90
       ? 'They will talk about today'
       : s.score >= 80

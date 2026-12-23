@@ -1,12 +1,16 @@
 // The office, after closing: the talk, a form for each ambulance, the bill, the write-up and, at worst, the door.
-import {openScreen, pane, make, button, addCss} from '../../wrist/kit.mjs'
+import {openScreen, createSurface, pane, make, button, bubble, numeral, showMore, voice, addCss} from '../../wrist/kit.mjs'
 import {TALK, WRITE_UP, WHY_EXTRA, INCIDENT_FORM, BILL_NOTES, BILL_TITLES, LET_GO, REHIRE} from '../lines-office.mjs'
 import {threeExcuses, reactionTo} from '../excuses.mjs'
 import {createOffice} from './set.mjs'
 import {portraits} from '../portraits.mjs'
-import {hold, fit} from '../scene.mjs'
+import {hold} from '../scene.mjs'
 import {makeRng} from '../../../../../game/src/core/rng.js'
 import {CSS} from './style.mjs'
+
+const HOUR = 19.3, // the day is over, whatever the park's clock says; the result that follows has the same light
+  TICK = '<svg class="cl-box" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.500 9.500 17.500C11.500 11 16 4 23 -1"/></svg>',
+  STAR = '<svg class="cl-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.200 14.900 8.600 21.900 9.400 16.700 14.100 18.100 21 12 17.500 5.900 21 7.300 14.100 2.100 9.400 9.100 8.600Z"/></svg>'
 
 export function createOfficeScreen({kit}) {
   let live = null
@@ -17,28 +21,31 @@ export function createOfficeScreen({kit}) {
     live = null
     s.screen?.close()
     s.room.dispose()
-    s.wall.remove()
+    s.wall.dw.end()
     kit.parts.wrist?.hide?.(false)
     s.release()
   }
 
-  /** One card of the talk: what is on it, and the button that goes on. */
-  function card(children, first) {
+  /** One card of the talk, glass or paper, and under it the button that goes on. */
+  function card(e, first) {
     const s = live
     s.screen?.close()
-    const panel = pane(children, 'cl-office')
-    s.screen = openScreen({inside: panel, first, back: () => true})
-    fit(panel, innerWidth < 700 ? 90 : 16)
+    s.screen = openScreen({inside: e, first, back: () => true, hour: HOUR})
   }
+  /** Printed matter: the head stays, the middle scrolls if it must, and what stands under it stays too. */
+  const printed = (kind, {top, middle, foot, actions, cls = ''}) =>
+    make('div', 'cl-office printed ' + cls, [
+      make('div', 'cl-lift', make('div', 'cl-paper ' + kind, [top, middle && showMore(middle), foot])),
+      actions && make('div', 'dw-actions', actions),
+    ])
   /** punch: the music drops for a beat first. */
   function say(text, mood = 'calm', act = 'idle', punch = false) {
     const s = live
     s.mood = mood
     s.act = act
-    s.said.textContent = text
-    s.said.classList.remove('in')
-    void s.said.offsetWidth
-    s.said.classList.add('in')
+    s.said?.remove()
+    s.said = bubble({text, right: true})
+    s.wall.append(s.said)
     if (punch) kit.parts.sound?.play('hush', {seconds: 1.4})
     const secs = kit.parts.sound?.play('speak', {
       who: 'brightly',
@@ -59,14 +66,36 @@ export function createOfficeScreen({kit}) {
     const stat = (n, words) => make('div', 'cl-stat', [make('b', '', String(n)), make('span', '', words)])
     const go = next('Carry on')
     card(
-      [
-        make('h2', '', `${r.name}, filed`),
-        make('div', 'cl-score', [make('b', '', String(r.score)), make('span', '', 'Smile Score')]),
-        make('div', 'cl-stats', [stat(r.onTime, 'on time'), stat(r.late, 'late'), stat(r.lost, 'lost'), stat(r.wrong, 'wrong')]),
-        go,
-      ],
+      pane(
+        [
+          showMore(
+            make('div', 'cl-middle cl-filed', [
+              make('h2', '', `${r.name}, filed`),
+              make('div', '', [make('div', 'cl-count', numeral(r.score)), make('div', 'cl-what', 'Smile Score')]),
+              make('div', 'cl-stats', [stat(r.onTime, 'on time'), stat(r.late, 'late'), stat(r.lost, 'lost'), stat(r.wrong, 'wrong')]),
+            ]),
+          ),
+          make('div', 'dw-actions', go),
+        ],
+        'cl-office',
+      ),
       go,
     )
+  }
+
+  /** The head of form 7-B: its name, its number set as large as numbers of forms are, and what is known already. */
+  function formHead(incident, charge) {
+    const words = INCIDENT_FORM.title.split(' '),
+      code = words.pop(),
+      field = (name, value) => make('div', 'cl-field', [make('small', '', name), make('b', '', value)])
+    return [
+      make('div', 'cl-top', [make('div', '', [make('h2', '', words.join(' ')), make('small', '', INCIDENT_FORM.sub)]), make('div', 'cl-code', code)]),
+      make('div', 'cl-fields', [
+        field(INCIDENT_FORM.day, live.summary.name),
+        field(INCIDENT_FORM.guest, incident.name || INCIDENT_FORM.unknown),
+        field(INCIDENT_FORM.charge, charge),
+      ]),
+    ]
   }
 
   function form(incident) {
@@ -75,43 +104,56 @@ export function createOfficeScreen({kit}) {
       say(`About ${incident.name || 'the guest'}. In your own words, or ours.`, 'flat', 'point')
       let rerolled = false
       const list = make('div', 'cl-excuses')
-      const offer = () =>
-        list.replaceChildren(
-          ...threeExcuses(s.rng).map(e => button({label: e.text, sound: 'toggle', press: () => answer(e), cls: 'cl-excuse'})),
-        )
-      const other = button({
-        label: INCIDENT_FORM.other,
-        tone: 'quiet',
-        press: () => {
-          if (rerolled) return
-          rerolled = true
-          other.remove()
-          offer()
-          s.screen.focus.first?.()
-        },
+      const line = e => {
+        const b = make('button', 'cl-row cl-excuse', [{html: TICK}, make('span', '', e.text)])
+        b.type = 'button'
+        b.dwShape = 'slab' // the ring's
+        b.addEventListener('click', () => {
+          voice('toggle')
+          answer(e)
+        })
+        return b
+      }
+      const offer = () => list.replaceChildren(...threeExcuses(s.rng).map(line))
+      const other = make('button', 'cl-other dw-reach', INCIDENT_FORM.other)
+      other.type = 'button'
+      other.addEventListener('click', () => {
+        if (rerolled) return
+        rerolled = true
+        voice('confirm')
+        other.remove()
+        offer()
+        s.screen.focus.to(list.firstChild)
       })
       offer()
+      const bill = () => s.summary.incidents.find(i => i.id === incident.id)?.bill ?? incident.bill
       card(
-        [make('h2', '', INCIDENT_FORM.title), make('p', 'cl-sub', INCIDENT_FORM.sub), make('b', '', INCIDENT_FORM.pick), list, other],
+        printed('punched', {
+          top: formHead(incident, String(bill())),
+          middle: make('div', 'cl-middle', [make('div', 'cl-choose', [make('b', '', INCIDENT_FORM.pick), other]), list]),
+        }),
         list.firstChild,
       )
       function answer(e) {
-        const before = s.summary.incidents.find(i => i.id === incident.id)?.bill ?? incident.bill
+        const before = bill()
         s.day.act('excuse', {id: incident.id, delta: e.delta})
         s.summary = s.day.summary?.() ?? s.summary
-        const after = s.summary.incidents.find(i => i.id === incident.id)?.bill ?? before
+        const after = bill()
         const r = reactionTo(e.delta, s.rng)
         say(r.line, r.mood, r.mood === 'glad' ? 'cheer' : 'idle', true)
         kit.parts.sound?.play('stamp')
         const go = next('Next')
+        // the old charge is struck out by hand and the new one written beside it
+        const charge = after === before ? String(before) : [make('s', '', String(before)), ' ', make('span', after > before ? 'up' : 'down', String(after))]
         card(
-          [
-            make('h2', '', INCIDENT_FORM.title),
-            make('p', 'cl-quote', e.text),
-            make('div', 'cl-stamp', INCIDENT_FORM.stamp),
-            make('p', 'cl-change', [`Charge: ${before} `, make('b', after > before ? 'up' : 'down', `→ ${after}`)]),
-            go,
-          ],
+          printed('punched', {
+            top: formHead(incident, charge),
+            middle: make('div', 'cl-middle', [
+              make('div', 'cl-excuses', make('div', 'cl-row cl-answer', [{html: TICK}, make('span', '', e.text)])),
+              make('div', 'cl-stamp', INCIDENT_FORM.stamp),
+            ]),
+            actions: go,
+          }),
           go,
         )
       }
@@ -137,22 +179,48 @@ export function createOfficeScreen({kit}) {
       const e = make('div', 'cl-line', [
         make('div', '', [
           make('b', '', `${row.n > 1 ? row.n + ' × ' : ''}${row.name || row.what}`),
-          make('small', '', notes[i % notes.length]),
+          make('span', '', String(Math.round(row.cost))),
         ]),
-        make('span', '', String(Math.round(row.cost))),
+        make('small', '', notes[i % notes.length]),
       ])
-      e.style.animationDelay = `${0.15 + i * 0.18}s`
+      e.style.setProperty('--i', Math.min(i, 8))
       return e
     })
     const go = next('Fine')
     card(
-      [
-        make('h2', '', 'The bill'),
-        make('div', 'cl-bill', lines),
-        make('div', 'cl-total', [make('span', '', BILL_TITLES.total), make('b', '', String(r.bill))]),
-        make('p', 'cl-sub', BILL_TITLES.take),
-        go,
-      ],
+      printed('roll', {
+        cls: 'receipt',
+        top: make('div', 'cl-roll-top', [make('h2', '', 'The bill'), make('small', '', r.name)]),
+        middle: make('div', 'cl-bill', lines),
+        foot: [
+          make('div', 'cl-total', [make('span', '', BILL_TITLES.total), make('b', '', String(r.bill))]),
+          make('p', 'cl-take', BILL_TITLES.take),
+          make('div', 'cl-bars'),
+        ],
+        actions: go,
+      }),
+      go,
+    )
+  }
+
+  /** The letter: what it is, what it says, why, and the card with its four stamps. The written one has its little star. */
+  function letter(t, step, why, go) {
+    const steps = Array.from({length: 4}, (_, i) => {
+      const e = make('i', i < step ? (i === step - 1 ? 'on new' : 'on') : '', String(i + 1))
+      e.style.setProperty('--turn', `${(i * 47) % 30}deg`)
+      return e
+    })
+    card(
+      printed('', {
+        top: make('div', 'cl-top', [make('h2', '', t.title), step === 2 && {html: STAR}]),
+        middle: make('div', 'cl-middle cl-letter', [
+          make('p', '', t.body),
+          why && make('div', 'cl-field', [make('small', '', WHY_EXTRA), make('b', '', why + '.')]),
+          make('div', 'cl-steps', steps),
+        ]),
+        foot: step < 4 && make('div', 'cl-sign', 'x'),
+        actions: go,
+      }),
       go,
     )
   }
@@ -169,23 +237,7 @@ export function createOfficeScreen({kit}) {
       'idle',
       true,
     )
-    const go = next(t.sign)
-    card(
-      [
-        make('div', 'cl-paper', [
-          make(
-            'div',
-            'cl-step',
-            Array.from({length: 4}, (_, i) => make('i', i < w.step ? 'on' : '')),
-          ),
-          make('h2', '', t.title),
-          make('p', '', t.body),
-          make('p', 'cl-sub', `${WHY_EXTRA} ${w.why}.`),
-        ]),
-        go,
-      ],
-      go,
-    )
+    letter(t, w.step, w.why, next(t.sign))
   }
 
   function letGo() {
@@ -203,17 +255,17 @@ export function createOfficeScreen({kit}) {
     }
     s.steps.unshift(() => {})
     const go = button({label: 'Hand back the cuff', key: 'Enter', tone: 'action', big: true, press: gone})
-    card([make('h2', '', WRITE_UP[4].title), make('p', '', WRITE_UP[4].body), go], go)
+    letter(WRITE_UP[4], 4, '', go)
     function story(lines, label, then) {
       s.screen.close()
-      s.said.textContent = ''
+      s.said?.remove()
       const ps = lines.map((t, i) => {
         const p = make('p', '', t)
-        p.style.animationDelay = `${0.2 + i * 1.1}s`
+        p.style.setProperty('--i', i)
         return p
       })
       const btn = button({label, key: 'Enter', tone: 'action', big: true, press: then})
-      s.screen = openScreen({inside: make('div', 'cl-story', [...ps, btn]), first: btn, back: () => true})
+      s.screen = openScreen({inside: make('div', 'cl-story', [...ps, btn]), first: btn, back: () => true, hour: HOUR})
     }
   }
 
@@ -221,11 +273,9 @@ export function createOfficeScreen({kit}) {
     close()
     addCss('cl-office-css', CSS)
     const room = createOffice({still: kit.still, portrait: portraits().brightly, score: summary.score}),
-      said = make('div', 'cl-said'),
-      wall = make('div', 'dew cl-wall', [said])
-    document.body.append(wall)
+      wall = createSurface({cls: 'cl-wall', hour: HOUR})
     kit.parts.wrist?.hide?.(true)
-    live = {day, summary, room, wall, said, mood: 'glad', act: 'wave', rng: makeRng((day.options.seed || 1) * 31 + 5), steps: []}
+    live = {day, summary, room, wall, said: null, mood: 'glad', act: 'wave', rng: makeRng((day.options.seed || 1) * 31 + 5), steps: []}
     live.release = hold(kit, dt => {
       if (!live) return
       const narrow = innerWidth < innerHeight

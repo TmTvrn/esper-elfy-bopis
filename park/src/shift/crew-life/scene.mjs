@@ -19,17 +19,3 @@ export function hold(kit, step) {
     resume?.()
   }
 }
-
-/** A short screen: the whole card shrinks to fit. It must not scroll, or what it says leaves its glass. */
-const fitted = new Map() // panel -> the space it was told to keep free
-let turning = false
-export function fit(panel, spare = 16) {
-  fitted.set(panel, spare)
-  panel.style.zoom = 1
-  const k = Math.min(1, (innerHeight - spare) / panel.offsetHeight)
-  panel.style.zoom = k.toFixed(3)
-  // one listener for all of them: a turned phone or a resized window
-  if (!turning) addEventListener('resize', () => fitted.forEach((free, p) => p.isConnected && fit(p, free)))
-  turning = true
-  for (const p of fitted.keys()) if (p !== panel && !p.isConnected) fitted.delete(p)
-}
