@@ -1,98 +1,134 @@
 // The settings, built from the training part's own table: groups on a stem, and one control for each line.
 import {SETTINGS, fit, loadSettings, saveSettings} from '../training/settings.mjs'
-import {openScreen, make, pane, tabs, toggle, slider, button, pod, suit, voice, addCss} from './kit.mjs'
+import {askForTips} from '../training/learned.mjs'
+import {openKeys} from '../training/keys-page.mjs'
+import {addPageCss} from './page-style.mjs'
+import {openScreen, make, pane, tabs, toggle, slider, pick, button, showMore, slideIn, suit, voice, addCss, calm} from './kit.mjs'
 
 const css = `
-.dw-settings{display:grid;place-items:center;padding:calc(20*var(--u))}
-.dw-settings .box{width:min(calc(860*var(--u)),100%);height:min(calc(600*var(--u)),100dvh - 24px);display:flex;flex-direction:column;animation:dwin var(--open) both}
-.dw-settings .dw-pane{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(12*var(--u));margin-top:calc(-2*var(--u))}
-.dw-settings .dw-scroll{flex:1;min-height:0;display:grid;gap:calc(10*var(--u));align-content:start}
-.dw-settings .dw-tabs{padding-left:calc(30*var(--u));z-index:1}
-.dw-pick{padding:calc(9*var(--u)) calc(15*var(--u)) calc(11*var(--u))}.dw-pick .set{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(7*var(--u))}
-.dw-pick .dw-button{font-size:calc(15*var(--t));padding:calc(7*var(--u)) calc(15*var(--u));min-height:calc(max(38px,38*var(--u)))}
-.dew .dw-pick .dw-button[aria-checked=true]{--a:#e4fff1;--b:#9ff0ca;--c:#4fd6a0;--rim-b:#1c8f62;--deep:#00341f;--body:1;color:#00341f}`
-
-/** One thing to choose from a few. choices: [[value, words]]. */
-export function pick({label, text, value, choices, change}) {
-  const set = choices.map(([v, words]) => {
-      const b = button({
-        label: words,
-        sound: 'toggle',
-        press: () => {
-          show(v)
-          change?.(v)
-        },
-      })
-      b.setAttribute('role', 'radio')
-      return b
-    }),
-    show = v => set.forEach((b, i) => b.setAttribute('aria-checked', choices[i][0] === v))
-  show(value)
-  const e = pod([make('b', '', label), text && make('div', 'dw-dim', text), make('div', 'set', set)], {
-    shape: 'slab',
-    cls: 'dw-pick',
-    flat: true,
-  })
-  e.setAttribute('role', 'radiogroup')
-  e.setAttribute('aria-label', label)
-  return e
-}
+.dw-settings .dw-tabs{padding:0 var(--edge) var(--s-4);z-index:1;flex-wrap:wrap}
+.dw-settings .dw-pane{margin-top:calc(-1*var(--s-4))}
+.dw-settings h2{margin-bottom:var(--s-8)}
+@media(max-height:520px){.dw-settings h2{font:var(--f-title);margin-bottom:0}}`
 /** The control for one line of SETTINGS. */
 export function control(id, settings, changed) {
   const s = SETTINGS[id],
     put = v => {
       settings[id] = fit(id, v)
       changed(id)
-    }
-  if (s.choices) return pick({label: s.name, text: s.note, value: settings[id], choices: s.choices, change: put})
+    },
+    its = {label: s.name, text: s.note, value: settings[id], change: put}
+  if (s.choices) return pick({...its, choices: s.choices})
   if (s.range) {
     const [min, max, step] = s.range
     return slider({
-      label: s.name,
-      value: settings[id],
+      ...its,
       min,
       max,
       step,
-      show: v => (s.percent ? Math.round(v * 100) + '%' : String(+v.toFixed(2))),
-      change: put,
+      ends: s.ends,
+      usual: s.first,
+      show: v => (s.percent ? Math.round(v * 100) + '%' : +v.toFixed(2) + (s.unit || '')),
     })
   }
-  return toggle({label: s.name, text: s.note, value: settings[id], change: put})
+  return toggle(its)
 }
-/** settings: the live ones; without them, the saved ones. changed(id) after each change; saving is done here. more: buttons beside Back. */
-export function openSettings({settings = loadSettings(), changed, back, more = [], hour} = {}) {
+/** A line whose control is a button. */
+const doing = (title, text, act) =>
+  make('div', 'dw-row', [make('div', 'grow', [make('b', '', title), make('div', 'dw-dim', text)]), act])
+
+/** The whole window for the game, where the browser can give it. It is no setting to keep: the browser forgets it with the page. */
+function fullScreen() {
+  const root = document.documentElement
+  if (!document.fullscreenEnabled || !root.requestFullscreen) return null
+  const line = toggle({
+      label: 'Full screen',
+      text: 'The park and nothing around it.',
+      value: !!document.fullscreenElement,
+      change: on => (on ? root.requestFullscreen() : document.exitFullscreen()).catch(look),
+    }),
+    look = () => {
+      if (!line.isConnected) return document.removeEventListener('fullscreenchange', look)
+      line.dw.set(!!document.fullscreenElement)
+    }
+  document.addEventListener('fullscreenchange', look)
+  return line
+}
+
+let last = null // the group that was open; it is still open next time
+/** settings: the live ones; without them, the saved ones. changed(id) after each change; saving is done here. tips(): give the lessons again. more: buttons beside Back. */
+export function openSettings({settings = loadSettings(), changed, back, more = [], tips = askForTips, hour} = {}) {
+  addPageCss()
   addCss('dw-settings-css', css)
   const groups = [...new Set(Object.values(SETTINGS).map(s => s.group))],
-    list = make('div', 'dw-scroll'),
+    list = showMore(make('div', 'dw-lines')),
     tell = id => {
       saveSettings(settings)
-      if (id === 'textSize' || id === 'contrast') suit(settings)
+      if (id === 'textSize' || id === 'contrast' || id === 'motion') suit(settings)
       changed?.(id)
+    }
+  const EXTRA = {
+    'Your day': () => {
+      const again = button({
+        label: 'Show again',
+        small: true,
+        press() {
+          tips()
+          again.querySelector('span').textContent = 'They are back'
+        },
+      })
+      return doing('Tips', 'Ottaline and the others explain everything once more.', again)
     },
-    show = g =>
-      list.replaceChildren(
+    Controls: () =>
+      doing(
+        'Keys',
+        'Give an action another key, or look up the gamepad.',
+        button({
+          label: 'Change keys',
+          small: true,
+          press() {
+            screen.el.style.visibility = 'hidden'
+            openKeys({settings, changed: tell, hour, back: () => (screen.el.style.visibility = '')})
+          },
+        }),
+      ),
+    Seeing: fullScreen,
+  }
+  function show(g, way = 0) {
+    const was = glass.isConnected && glass.offsetHeight
+    last = g
+    list.replaceChildren(
+      ...[
         ...Object.keys(SETTINGS)
           .filter(id => SETTINGS[id].group === g)
           .map(id => control(id, settings, tell)),
-      ),
-    close = () => {
-      screen.close()
-      back?.()
-    },
-    bar = tabs(
+        EXTRA[g]?.(),
+      ].filter(Boolean),
+    )
+    list.scrollTop = 0
+    if (!was) return
+    // The glass flows to the height of the new page, and what is on it comes from the side it lies on.
+    if (!calm())
+      glass.animate([{height: was + 'px'}, {height: glass.offsetHeight + 'px'}], {duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)'})
+    for (const line of list.children) slideIn(line, way)
+  }
+  const close = () => {
+    screen.close()
+    back?.()
+  }
+  if (!groups.includes(last)) last = groups[0]
+  const bar = tabs(
       groups.map(g => ({id: g, label: g})),
-      {change: show},
+      {value: last, change: show, shoulders: true},
     ),
-    screen = openScreen({
-      cls: 'dw-settings',
-      hour,
-      first: bar.children[1],
-      back: () => (voice('back'), close(), true),
-      inside: make('div', 'box', [
-        bar,
-        pane([list, make('div', 'dw-actions', [button({label: 'Back', icon: 'back', sound: 'back', press: close}), ...more])]),
-      ]),
-    })
-  show(groups[0])
+    glass = pane([make('h2', '', 'Settings'), list, make('div', 'dw-actions', [button({label: 'Back', icon: 'back', sound: 'back', press: close}), ...more])])
+  show(last)
+  const screen = openScreen({
+    cls: 'dw-page dw-settings',
+    hour,
+    first: bar.querySelector('[aria-selected=true]'),
+    back: () => (voice('back'), close(), true),
+    inside: make('div', 'box', [bar, glass]),
+  })
   return screen
 }

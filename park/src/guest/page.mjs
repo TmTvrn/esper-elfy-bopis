@@ -58,6 +58,7 @@ export function page({ctx, cam, views, levels, choose, state, shore, painter, fr
     painter,
     dialog,
     show,
+    openMap: () => openMap(),
     finale: () => park.finale?.(),
     faces: () =>
       picture('friends').then(im => (c, slug) => {

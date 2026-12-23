@@ -1,10 +1,12 @@
 // Small pictures of the toys, taken once each from the park's own packs and kept. The shelf is far; the picture is what you look for.
 import * as T from 'three'
 
-const SIZE = 192
+const SIZE = 192,
+  LARGE = 480 // for the page of one toy
 const kept = new Map(), // key -> url, or '' when there is nothing to show
   wanted = new Map() // key -> [callbacks]
 let maker = null,
+  first = '', // the key somebody is waiting for
   busy = false
 
 /** hold(key): a mesh of a pack with its feet on 0, or null (ctx.stock.hold). The pictures are taken one at a time, between frames. */
@@ -13,18 +15,21 @@ export function picturesFrom({renderer, hold}) {
   maker = maker?.renderer === renderer ? {...maker, hold} : {renderer, hold, ...studio()}
   work()
 }
-/** Calls done(url) now or later; url is '' if no picture can be made. */
-export function toyPicture(key, done) {
+/** Calls done(url) now or later; url is '' if no picture can be made. large: a picture to look at closely; it goes before the small ones. */
+export function toyPicture(name, done, {large} = {}) {
+  const key = large ? name + '@' : name
   if (kept.has(key)) return done(kept.get(key))
   if (!wanted.has(key)) wanted.set(key, [])
   wanted.get(key).push(done)
+  if (large) first = key
   work()
 }
 function work() {
   if (busy || !maker || !wanted.size) return
   busy = true
   setTimeout(() => {
-    const [key, calls] = wanted.entries().next().value
+    const key = wanted.has(first) ? first : wanted.keys().next().value,
+      calls = wanted.get(key)
     wanted.delete(key)
     let url = ''
     try {
@@ -38,7 +43,7 @@ function work() {
     work()
   }, 30)
 }
-function studio() {
+function studio(size = SIZE) {
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(22, 1, 0.01, 40),
     sun = new T.DirectionalLight('#fff4dc', 3.4),
@@ -46,18 +51,21 @@ function studio() {
   sun.position.set(-2, 4, 5)
   cool.position.set(4, 1, -2)
   scene.add(sun, cool, new T.HemisphereLight('#ffffff', '#b9d4ee', 1.7))
-  const target = new T.WebGLRenderTarget(SIZE, SIZE, {type: T.HalfFloatType, samples: 4}),
+  const target = new T.WebGLRenderTarget(size, size, {type: T.HalfFloatType, samples: 4}),
     page = document.createElement('canvas')
-  page.width = page.height = SIZE
-  return {scene, cam, target, page, pixels: new Uint16Array(SIZE * SIZE * 4)}
+  page.width = page.height = size
+  return {size, scene, cam, target, page, pixels: new Uint16Array(size * size * 4)}
 }
 // from the renderer's light to the page's colors
 const print = v => {
   const c = Math.min(1, Math.max(0, v))
   return 255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055)
 }
-function take(key) {
-  const {renderer, hold, scene, cam, target, page, pixels} = maker,
+function take(name) {
+  const large = name.endsWith('@'),
+    key = large ? name.slice(0, -1) : name,
+    {renderer, hold} = maker,
+    {size, scene, cam, target, page, pixels} = large ? (maker.large ??= studio(LARGE)) : maker,
     m = hold(key)
   if (!m) return ''
   const turn = new T.Group()
@@ -81,7 +89,7 @@ function take(key) {
     renderer.setClearColor(0, 0)
     renderer.clear()
     renderer.render(scene, cam)
-    renderer.readRenderTargetPixels(target, 0, 0, SIZE, SIZE, pixels)
+    renderer.readRenderTargetPixels(target, 0, 0, size, size, pixels)
   } finally {
     renderer.setRenderTarget(was.target)
     renderer.setClearColor(was.clear, was.alpha)
@@ -90,13 +98,13 @@ function take(key) {
     m.dispose?.()
   }
   const g = page.getContext('2d'),
-    out = g.createImageData(SIZE, SIZE),
+    out = g.createImageData(size, size),
     half = T.DataUtils.fromHalfFloat
   let some = false
-  for (let y = 0; y < SIZE; y++)
-    for (let x = 0; x < SIZE; x++) {
-      const i = ((SIZE - 1 - y) * SIZE + x) * 4,
-        o = (y * SIZE + x) * 4,
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const i = ((size - 1 - y) * size + x) * 4,
+        o = (y * size + x) * 4,
         a = Math.min(1, half(pixels[i + 3]))
       if (a > 0.004) {
         some = true

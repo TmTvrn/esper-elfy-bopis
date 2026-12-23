@@ -2,16 +2,8 @@
 import {addPlayStyle} from './play-style.mjs'
 import {createEndCard} from './end-card.mjs'
 import {createRunPlate} from './run-plate.mjs'
-import {place} from '../../wrist/kit.mjs'
+import {calm, createSurface, icon, list as rowsOf, make, meter, numeral, place, pod, row} from '../../wrist/kit.mjs'
 
-const el = (cls, html = '') => {
-  const e = document.createElement('div')
-  e.className = 'pl ' + cls
-  e.innerHTML = html
-  e.hidden = true
-  document.body.append(e)
-  return e
-}
 /** 75.4 -> '1:15.4', 9.2 -> '9.2' */
 export const seconds = t => (t < 60 ? t.toFixed(1) : `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`)
 const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
@@ -19,83 +11,93 @@ export const shown = (spot, v) => (v == null ? '' : spot.unit === 's' ? seconds(
 
 /** on(word): a button was pressed: 'spot:board', 'back', 'again', 'done'. */
 export function createPlayCard(on) {
+  const over = createSurface({cls: 'pl-layer over'}) // what stands free over the park
   addPlayStyle()
-  const list = el('pl-card pl-break'),
-    say = el('pl-card pl-say'),
-    lights = el('pl-lights', '<i></i><i></i><i></i>'),
+  const time = numeral('0:00'),
+    watch = pod(time, {cls: 'clock', tag: 'span', flat: true}),
+    bar = meter({tone: 'good', label: 'How much of the break is left'}),
+    games = rowsOf([]),
+    list = pod([make('div', 'head', [make('h3', '', 'Lunch break'), watch]), bar, games], {shape: 'pane', cls: 'pl-slip', lift: 2}),
+    words = make('span'),
+    say = pod(words, {cls: 'dw-pod pl-say', lift: 2}),
+    lights = pod([make('i'), make('i'), make('i')], {cls: 'pl-lights', lift: 2}),
     end = createEndCard(on),
     plate = createRunPlate()
-  let flash = null,
-    sayTimer = 0
+  over.append(lights)
+  for (const e of [list, say, lights]) e.hidden = true
   // The slip and the line under the clock take a place among the cuff's glass, so nothing lies on anything else.
   const leaves = [[list, 'task'], [say, 'banner']].map(([node, at]) => place(at, node))
-  const written = new Map()
-  const write = (node, html) => {
-    if (written.get(node) === html) return
-    written.set(node, html)
-    node.innerHTML = html
+  let flash = null,
+    sayTimer = 0,
+    built = '',
+    said = ''
+  list.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-do]')
+    if (!b) return
+    e.preventDefault()
+    e.stopPropagation()
+    on(b.dataset.do)
+  })
+  const line = (word, key, rest) => {
+    const e = row({art: make('span', 'dw-key', key), press: () => {}, ...rest})
+    e.dataset.do = word
+    e.tabIndex = -1 // the break hears the keys itself
+    return e
   }
-  for (const node of [list])
-    node.addEventListener('pointerdown', e => {
-      const b = e.target.closest('[data-do]')
-      if (!b) return
-      e.preventDefault()
-      e.stopPropagation()
-      on(b.dataset.do)
-    })
   return {
     /** v: null to put it away, or {left, length, rows:[{spot, best, stamp, key}], back: key}. */
     list(v) {
       list.hidden = !v
       if (!v) return
-      const rows = v.rows
-        .map(
-          ({spot, best, stamp, key}) =>
-            `<button class="pl-row" data-do="spot:${spot.id}"><kbd>${key}</kbd><span>${spot.name}<small>${spot.where}</small></span><em>${
-              best == null ? '' : 'Best ' + shown(spot, best)
-            }</em>${stamp ? '<b class="pl-stamp">&#10040;</b>' : ''}</button>`,
-        )
-        .join('')
-      write(
-        list,
-        `<h3>Lunch break <b class="${v.left <= 20 ? 'soon' : ''}">${clock(v.left)}</b></h3><div class="pl-bar"><i style="width:${Math.round(
-          (100 * v.left) / v.length,
-        )}%"></i></div>${rows}<button class="pl-row pl-back" data-do="back"><kbd>${v.back}</kbd><span>Clock back in</span></button>`,
+      const late = v.left <= 20
+      time.dw.set(clock(v.left))
+      for (const c of ['t-sap', 'bold']) watch.classList.toggle(c, late)
+      bar.dw.set(Math.round((100 * v.left) / v.length) / 100, late ? 'sap' : 'good')
+      const now = JSON.stringify([v.back, v.rows.map(r => [r.spot.id, r.best, r.stamp, r.key])])
+      if (now === built) return
+      built = now
+      games.replaceChildren(
+        ...v.rows.map(({spot, best, stamp, key}) =>
+          line('spot:' + spot.id, key, {
+            title: spot.name,
+            text: spot.where,
+            end: best != null && [stamp && {html: icon('star')}, make('b', '', shown(spot, best)), make('small', '', 'best')],
+          }),
+        ),
+        line('back', v.back, {title: 'Clock back in', quiet: true}),
       )
     },
     say(text, seconds = 0) {
       clearTimeout(sayTimer)
       say.hidden = !text
       if (!text) return
-      write(say, text)
+      if (text !== said) words.innerHTML = (said = text).replace(/<kbd>(.*?)<\/kbd>/g, '<span class="dw-key">$1</span>')
       if (seconds) sayTimer = setTimeout(() => (say.hidden = true), seconds * 1000)
     },
     run: plate.set,
     lights(n) {
       lights.hidden = !n
-      for (const [i, l] of [...lights.children].entries()) l.classList.toggle('on', i < n)
+      lights.querySelectorAll('i').forEach((l, i) => l.classList.toggle('on', i < n))
     },
     flash(text) {
       flash?.remove()
-      flash = el('pl-flash')
-      flash.textContent = text
-      flash.hidden = false
+      over.append((flash = make('div', 'pl-flash', text)))
       setTimeout(flash.remove.bind(flash), 950)
     },
-    /** A white blink while you are taken somewhere. */
+    /** A pale blink while you are taken somewhere; without motion there is none. */
     blink() {
-      const f = el('pl-fade')
-      f.hidden = false
+      if (calm()) return
+      const f = make('div', 'pl-fade')
+      over.append(f)
       setTimeout(() => f.remove(), 500)
     },
     end: end.set,
     remove() {
       clearTimeout(sayTimer)
-      lights.remove()
       end.remove()
       for (const leave of leaves) leave()
       plate.remove()
-      flash?.remove()
+      over.dw.end()
     },
   }
 }

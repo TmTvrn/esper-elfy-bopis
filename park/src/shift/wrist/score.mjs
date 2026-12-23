@@ -1,14 +1,54 @@
 // Smile Score: the creature and its number. It looks where things happen, winces when you crash and beams when a guest leaves happy.
-import {make, numeral, createFace} from './kit.mjs'
+// A change starts where your hands are, says why, and swims up to the number.
+import {make, numeral, createFace, dress, calm} from './kit.mjs'
 
+const STAY = 4, // seconds the reason is up
+  FAST = 2.2 // at this speed the middle of the picture belongs to the road
 export function createScore() {
   const face = createFace(70),
     num = numeral('70'),
-    note = make('span', 'why'),
+    note = make('div', 'why'),
     el = make('div', 'score', [face.el, make('div', 'n', num), note])
+  dress(note, {shape: 'pod', lift: 2})
   let was = null,
+    why = '',
     gaze = 0,
     hide = 0
+  const words = (d, why) => [make('b', '', (d > 0 ? '+' : '\u2212') + Math.abs(d)), ...(why ? [make('span', '', why)] : [])]
+  const tone = (e, d) => {
+    e.classList.toggle('t-good', d > 0)
+    e.classList.toggle('t-alarm', d < 0)
+  }
+  function tell(d, why) {
+    note.replaceChildren(note.querySelector('.dw-skin'), ...words(d, why))
+    tone(note, d)
+    note.classList.add('on')
+    hide = STAY
+  }
+  /** The drop that carries the news from the middle of the picture to the number. */
+  function swim(d, why) {
+    const root = el.closest('.dw-glance'),
+      drop = make('div', 'news', words(d, why))
+    if (!root) return tell(d, why)
+    dress(drop, {shape: 'pod', lift: 2})
+    tone(drop, d)
+    root.append(drop)
+    const a = drop.getBoundingClientRect(),
+      b = num.getBoundingClientRect(),
+      up = `translate(${b.right + 20 - a.left}px,${b.top + b.height / 2 - a.top - a.height / 2}px)`
+    drop.animate(
+      [
+        {transform: 'translate(-50%,40%) scale(.7)', opacity: 0},
+        {transform: 'translate(-50%,0) scale(1.04)', opacity: 1, offset: 0.12, easing: 'ease-out'},
+        {transform: 'translate(-50%,0)', opacity: 1, offset: 0.55, easing: 'cubic-bezier(.5,0,.2,1)'},
+        {transform: up, opacity: 1},
+      ],
+      {duration: 1300, fill: 'forwards'},
+    ).onfinish = () => {
+      drop.remove()
+      tell(d, why)
+    }
+  }
   return {
     el,
     read(v) {
@@ -16,18 +56,18 @@ export function createScore() {
       if (s === was) return
       if (was == null) face.set(s, true)
       else {
-        face.set(s)
         const d = s - was
+        face.set(s)
         face.start(d < 0 ? 'hurt' : 'joy')
-        note.textContent = (d > 0 ? '+' : '−') + Math.abs(d)
-        note.className = 'why on ' + (d > 0 ? 'up' : 'down')
-        hide = 2.2
+        v.drive.speed > FAST || calm() || document.hidden ? tell(d, why) : swim(d, why)
       }
       was = s
+      why = ''
       num.dw.set(s)
       el.classList.toggle('low', s < 50)
     },
     event(e) {
+      if (e.kind === 'smile') why = e.why || ''
       if (e.kind === 'hit' && e.force !== 'brush') face.start('hurt')
       if (e.kind === 'nearby' || e.kind === 'arrived') {
         face.look(1, 0)

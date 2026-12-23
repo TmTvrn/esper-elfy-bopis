@@ -22,6 +22,8 @@ const KEYS = {
   KeyE: 'ok',
   Escape: 'back',
   Backspace: 'back',
+  PageUp: 'prev',
+  PageDown: 'next',
 }
 const WAY = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}
 
@@ -32,7 +34,7 @@ const seen = e => {
 /**
  * root: the .dew element whose buttons can be reached. back(): what Escape or B does; false lets the key go on.
  * keys: false when somebody else sends the keys through act(). first: what is lit at the start.
- * Returns {act('up'|'down'|'left'|'right'|'ok'|'back'), to(element), quiet(on), end(), at}
+ * Returns {act('up'|'down'|'left'|'right'|'ok'|'back'|'prev'|'next'), to(element), quiet(on), end(), at}
  */
 export function createFocus(root, {back, first, keys = true, shape} = {}) {
   let at = null,
@@ -91,8 +93,19 @@ export function createFocus(root, {back, first, keys = true, shape} = {}) {
     }
     best ? to(best) : ringOf.nudge(ux, uy)
   }
+  /** The page before or after, where there are tabs: the shoulders of a pad. */
+  function turn(d) {
+    const bar = [...root.querySelectorAll('.dw-tabs')].find(e => e.dw?.step && seen(e))
+    if (!bar) return false
+    bar.dw.step(d)
+    // What was lit went with its page, or was the tab of it: the new tab is lit.
+    if (!at?.isConnected || !seen(at) || bar.contains(at)) to(bar.querySelector('[aria-selected=true]'), {silent: true})
+    return true
+  }
   function act(a) {
+    if (waiting) return (waiting(null), true) // a pad cannot be the new key
     if (off) return false
+    if (a === 'prev' || a === 'next') return turn(a === 'prev' ? -1 : 1)
     if (WAY[a]) {
       byHand = true
       ringOf.show(true)
@@ -163,10 +176,30 @@ export function createFocus(root, {back, first, keys = true, shape} = {}) {
 }
 export const topFocus = () => stack.findLast(f => f.hears())
 
+let waiting = null
+/** The next key pressed goes to fn(code) and nowhere else; fn(null) when Escape, a pad or a click called it off. */
+export function nextKey(fn) {
+  waiting?.(null)
+  const mine = code => {
+    waiting = null
+    removeEventListener('pointerdown', drop, true)
+    fn(code)
+  }
+  const drop = () => mine(null)
+  waiting = mine
+  addEventListener('pointerdown', drop, true)
+}
+
 if (typeof window !== 'undefined')
   addEventListener(
     'keydown',
     e => {
+      if (waiting) {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        if (!e.repeat) waiting(e.code === 'Escape' ? null : e.code)
+        return
+      }
       const f = topFocus(),
         a = KEYS[e.code]
       if (e.defaultPrevented || !f?.keys || !a || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
@@ -251,6 +284,8 @@ function drawRing(root) {
           x.c = y.c = 25 + 15 * front
         }
       }
+      // One glint runs round it and rests at the upper left, where the light comes from.
+      if (!calm() && shown) lines[4].animate?.([{strokeDashoffset: 0}, {strokeDashoffset: -100}], {duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)'})
       placed = true
       paint()
       s.style.opacity = shown ? 1 : 0
