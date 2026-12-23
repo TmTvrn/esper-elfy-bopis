@@ -49,8 +49,8 @@ export function createControls({canvas, head, touch, dragging}) {
   })
   /** The keys that turn the head, for one step; returns what the feet should do. */
   function steer(dt) {
+    if (day.active) return day.steer(dt)
     const i = controls.intent()
-    if (day.active) return day.steer(dt, i)
     head.yaw -= i.turn * 1.9 * dt
     head.pitch = clampPitch(head.pitch + i.tilt * 1.4 * dt)
     return {
