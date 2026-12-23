@@ -5,7 +5,7 @@ import {filter, gain} from './synth.mjs'
 const BUSES = {
   ui: {level: 1.15, by: 'effects'},
   fx: {level: 1.1, by: 'effects'},
-  ride: {level: 0.75, by: 'effects'},
+  ride: {level: 0.6, by: 'effects'},
   voice: {level: 1.35, by: 'voices'},
   music: {level: 0.48, by: 'music'},
 }
