@@ -4,6 +4,20 @@ import {LevelNav} from './nav.mjs'
 import {walk,BODY} from './walk.mjs'
 import {DECK,takes} from './shift.mjs'
 const near=(a,s,r)=>Math.hypot(a.x-s[0],a.z-s[1])<=r
+/** The cliff walk, up the west stair tower: a deck of its own with the open steps to it (drawn in park/shelfwalk.mjs).
+ *  Walk only. The rects are [x,z,w,d]; the lookout is a half round, so its back is shut again. */
+function cliff(world){
+ const g=new Grid('R',20.15,-42.5,-5.5,-11,9)
+ for(const r of [[-41.65,-3.3,1.5,9.8],[-41.65,6.4,1.65,1.5],[-41.65,-4.4,3.9,1.75],[-38,-3.85,23.4,1.3]])g.rect(r,1)
+ g.disc(-14.6,-2.7,2,1);g.rect([-17,-2.55,6,3],0);g.rect([-15.45,-3.15,1.7,.7],0) // the wall, the bench
+ for(const x of [-39,-37.4])g.rect([x-.17,-3.03,.34,.6],0)                      // the arch posts
+ for(const x of [-34.5,-30.2,-25.6,-20.4,-19.5])g.disc(x,-3.74,.22,0)
+ const stair=p=>p.tag==='ST-SW'&&p.kind==='stair'?{...p,stops:{...p.stops,R:[-40.9,7.1]},face:{...p.face,R:[0,1]}}:p
+ return {...world,levels:{...world.levels,R:20.15},grids:{...world.grids,R:g},nav:{...world.nav,R:new LevelNav(g)},links:world.links.map(stair)}
+}
+/** The steps climb 5 m from the tower door to the deck. */
+const rise=(x,z)=>x>-39.9?20.15:15.1+5.05*Math.max(0,Math.min(1,(6.4-z)/9.6))
+const NAMES={...DECK,R:'Cliff walk (steps only)'}
 /** Level 0 with the grounds round it. The inside is the shift's own grid; the outside is read from the drawn scene. */
 export function grounds(D,world,burn,bay){
  const s=D.site,inside=world.grids[0],plates=[]
@@ -77,7 +91,7 @@ function floorOf({pier,lookout,height}){
 }
 export class Stroll{
  constructor(world,out,D){
-   this.D=D;this.out=out;this.world={...world,grids:{...world.grids,0:out.grid},nav:{...world.nav,0:out.nav}}
+   this.D=D;this.out=out;this.world=cliff({...world,grids:{...world.grids,0:out.grid},nav:{...world.nav,0:out.nav}})
    this.t=0;this.events=[];this.ride=null;this.choice=null;this.aboard=null
    const [x,z]=out.gate;this.me={l:'0',x,z,y:0,yaw:0,pitch:0,vx:0,vz:0,walked:0,ramp:null}
  }
@@ -91,7 +105,7 @@ export class Stroll{
    this.ride=this.choice=this.aboard=null;return true
  }
  /** Outdoors, where every floor of the building can be seen. */
- get outside(){return !!this.aboard||this.me.l==='0'&&!this.out.built(this.me.x,this.me.z)}
+ get outside(){return !!this.aboard||this.me.l==='R'||this.me.l==='0'&&!this.out.built(this.me.x,this.me.z)}
  step(dt,input){
    this.t+=dt;const me=this.me
    if(input.yaw!=null)me.yaw=input.yaw
@@ -101,7 +115,7 @@ export class Stroll{
    if(!this.choice||input.x||input.z){walk(this.world,me,input,dt,false);this.settle();if(this.choice&&!near(me,this.choice.at,2.4))this.choice=null}
  }
  /** Outdoors the ground rises and falls, and the decks stand over the water. */
- settle(){const me=this.me;if(this.out.floor&&me.l==='0'&&!me.ramp&&!this.out.built(me.x,me.z))me.y=this.out.floor(me.x,me.z)}
+ settle(){const me=this.me;if(me.l==='R')me.y=rise(me.x,me.z);if(this.out.floor&&me.l==='0'&&!me.ramp&&!this.out.built(me.x,me.z))me.y=this.out.floor(me.x,me.z)}
  link(){const me=this.me;return me.ramp?null:this.world.links.find(p=>p.stops[me.l]&&near(me,p.stops[me.l],1.35))}
  /** The platform underfoot, if any. */
  stop(){
@@ -122,7 +136,7 @@ export class Stroll{
    if(p){
      const to=Object.keys(p.stops).filter(l=>l!==me.l)
      if(to.length===1)this.board(p,to[0])
-     else this.choice={title:p.kind==='lift'?'Which floor?':'Which way?',at:p.stops[me.l],options:to.sort((a,b)=>this.world.levels[a]-this.world.levels[b]).map(l=>({id:l,label:DECK[l]}))}
+     else this.choice={title:p.kind==='lift'?'Which floor?':'Which way?',at:p.stops[me.l],options:to.sort((a,b)=>this.world.levels[a]-this.world.levels[b]).map(l=>({id:l,label:NAMES[l]}))}
      return true
    }
    const k=this.stop();if(!k)return false
@@ -136,7 +150,7 @@ export class Stroll{
  arrive(){
    const {link,to,train}=this.ride;this.ride=null
    if(train)return this.alight(to)
-   const s=link.stops[to],f=link.face[to];Object.assign(this.me,{l:to,x:s[0],z:s[1],y:this.world.levels[to],vx:0,vz:0,yaw:Math.atan2(-f[0],-f[1])});this.say(DECK[to],'arrive')
+   const s=link.stops[to],f=link.face[to];Object.assign(this.me,{l:to,x:s[0],z:s[1],y:this.world.levels[to],vx:0,vz:0,yaw:Math.atan2(-f[0],-f[1])});this.say(NAMES[to],'arrive')
  }
  alight(k){
    const [a,b,c,d]=this.D.platforms[k],[x,z,y]=this.D.stops[k],l=Object.keys(this.world.levels).find(l=>Math.abs(this.world.levels[l]-y)<.6)

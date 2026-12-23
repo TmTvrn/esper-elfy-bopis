@@ -10,6 +10,7 @@
 //     a PILLOW FORT of nap cushions with the soft blocks beside it, in the den near the plush and the reading nooks. 332 and 334 (logos) retired.
 // Plus the Opus brief (seat A, Pellune Den): a layered cloud canopy over a reading pit with cushion steps, three child-height nooks on the west
 // edge, nest rims along the stock runs and warm low lamps for night.
+import {cloudQuilts} from './park/skin-loop.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import bmLetters from './logos/babymuscles-lettering.jpg?inline'   // N52, 7:4 cream field with navy BABY / MUSCLES
@@ -449,12 +450,14 @@ function pit(fabric){
  // seam bands, cross-stitches and paired handles use the same local cross-section.
  const colors=['#f587ab','#a3cd99','#ffce74','#bd83c1','#85c5ae','#ed8a9a']
  const patches=['#ffd6a5','#e4c6f5','#ff9eb8','#a9e0c6','#ffe794','#c5b3ee']
+ const roll=(side,i,t,u,r)=>{
+    const a=-1.115+(i+t)*.366
+    return P(side*(1.91+.33*r*cos(u))*cos(a),.305+.285*r*sin(u),(1.49+.33*r*cos(u))*sin(a))
+ }
+ cloudQuilts({y:FY,roll})
  for(const side of [-1,1])for(let i=0;i<6;i++){
-    const a0=-1.115+i*.366,c=colors[(i+(side>0&&i===0?3:0))%6],pc=patches[(i+(side>0?2:0))%6]
-    function Ploop(t,u,r=1){
-       const a=a0+.366*t
-       return P(side*(1.91+.33*r*cos(u))*cos(a),.305+.285*r*sin(u),(1.49+.33*r*cos(u))*sin(a))
-    }
+    const c=colors[(i+(side>0&&i===0?3:0))%6],pc=patches[(i+(side>0?2:0))%6]
+    const Ploop=(t,u,r=1)=>roll(side,i,t,u,r)
     const [x,,z]=Ploop(.5,0,0)
     oval(x,.047,z,.44,.42,'#703c67','#ce91ae')
     let prev

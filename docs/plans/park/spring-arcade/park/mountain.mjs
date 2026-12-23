@@ -5,6 +5,7 @@ import {ctx} from '../model.mjs'
 import {solid,place,geometry,mix,clamp,PI,tau,sin,cos} from './kit.mjs'
 import {OUT} from './props-out.mjs'
 import {ribbon} from './water.mjs'
+import {ledges,BEHIND_DOCK} from './yardrock.mjs'
 
 const ROOF=19.67, GROUND=-.35, DIP=.11
 const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
@@ -236,6 +237,7 @@ export function mountain(){
    const P=c.q.map((p,k)=>[p.x,c.top[k],p.z]),low=c.q.map(p=>[p.x,c.B,p.z]),s=i*97+j
    if((i+j)%2){m.tri(P[0],P[1],P[2],s);m.tri(P[0],P[2],P[3],s+.5)}else{m.tri(P[0],P[1],P[3],s);m.tri(P[1],P[2],P[3],s+.5)}
    if(WORN.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d)){const h=(a,b,c,k)=>wear(m,P[a],P[b],P[c],k);if((i+j)%2){h(0,1,2,s);h(0,2,3,s+.5)}else{h(0,1,3,s);h(1,2,3,s+.5)}}
+   if(BEHIND_DOCK(x,z)){const t=(i+j)%2?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];for(const [a,b,c] of t)ledges(m,P[a],P[b],P[c])}
    if(c.hung){m.put(low[0],low[3],low[2],'#3a2760');m.put(low[0],low[2],low[1],'#432a66')}
    // Close the sides wherever the neighbour does not carry on at the same footing.
    for(const [di,dj,a,b] of [[0,-1,0,1],[1,0,1,2],[0,1,2,3],[-1,0,3,0]]){
@@ -289,8 +291,8 @@ function dress(cells,xs,zs){
  for(let x=-37;x<=39;x+=4.6)if(Math.abs(x)>10)P('vine',x+hash(x,1),17.4,-2.7,0,.6+hash(x,2)*.3)   // none across the sign
  P('ledge',-49,11.8,-2,0,1)
  // West rim: greenery hangs down the tall wall over the crew garden, clear of the crew's mural (z 19..45).
- for(const [z,k] of [[2.4,1.3],[5.2,1],[8.6,1.5],[14.6,1.2],[17.4,1.45],[46.6,1.5],[49.6,1.15],[52.4,1.4]])P('vine',-40.75,19.55+hash(z,2)*.3,z,-PI/2,k)
- for(const [z,k] of [[1.6,1.2],[11.8,1.5],[18.6,1.1],[45.8,1.2],[53.6,1.3]])P('ledge',-40.9,18.4+hash(z,5),z,-PI/2,k)
+ for(const [z,k] of [[14.6,1.2],[17.4,1.45],[46.6,1.5],[49.6,1.15],[52.4,1.4]])P('vine',-40.75,19.55+hash(z,2)*.3,z,-PI/2,k)
+ for(const [z,k] of [[11.8,1.5],[18.6,1.1],[45.8,1.2],[53.6,1.3]])P('ledge',-40.9,18.4+hash(z,5),z,-PI/2,k)
  // East parapet: ledges facing the RAIL side.
  for(let z=20;z<=50;z+=7.5){P('ledge',44.6,17.6+hash(z,3),z,-PI/2,1.3);P('vine',45.1,17.8,z+2.6,-PI/2,1.4)}
  // Crags with their lit windows stand proud of the faces: each walks out from inside the rock to where the face is low.

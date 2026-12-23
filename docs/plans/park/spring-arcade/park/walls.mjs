@@ -7,8 +7,10 @@
 //   edge({land,level,y,path,closed})                   y is the upper floor's top; closed paths face inwards, open ones to the right
 import * as T from 'three'
 import {ctx,V} from '../model.mjs'
-import {builder,mix,solid,lit,glass,PI,tau,sin,cos,clamp} from './kit.mjs'
+import {builder,mix,shade as hood,solid,lit,glass,PI,tau,sin,cos,clamp} from './kit.mjs'
 import {LANDS} from './lands.mjs'
+import {STORIES,scene} from './windows.mjs'
+import {mover} from './loop-kit.mjs'
 
 // ------------------------------------------------------------------ stamping
 const cache=new Map(), piles=new Map()
@@ -139,6 +141,9 @@ const ARCH={
 // How much of the opening's height the head takes.
 const RISE={tide:.95,star:.62,pipe:.34,dig:.55,yard:.8,market:.5,clock:1,collect:.62,midway:.75,paper:.85,cloud:.75,orchard:1,crew:.34,under:.9}
 
+// A small shade on a wall or a post: the light falls down, nobody looks into it.
+const cup=(b,c,x,y,z,R=.12,col=c.metal,n=6)=>hood(b,x,y,z,[[R,-R*.8],[R*.8,R*.3],[R*.25,R*.8]],col,c.glow,{n,up:R*.45,r:R*.35})
+
 // ------------------------------------------------------------------ posts (centred on x=0, against the wall, 0..h)
 function post(b,c,h,D=.36){
  const z=-D/2, cyl=(r,hh,y,col,o={})=>b.cyl(r,hh,0,y,z,{c:col,n:o.n||6,...o})
@@ -152,14 +157,14 @@ function post(b,c,h,D=.36){
    b.slab(star8(.17,.07),.06,0,h-.55,z-D/2+.04,{c:c.pop});break
  case 'pipe': foot(.3,c.deep);cyl(.09,h-.3,.3+(h-.3)/2,[c.bronze,c.metal],{n:8})
    for(const y of [.36,h*.5,h-.42]){cyl(.14,.09,y,c.bronze,{n:8});b.box(.3,.05,.12,0,y,-.06,{c:c.deep})}
-   b.ball(.1,0,h-.14,z-.02,{c:c.glow,glow:true,detail:0});b.ring(.12,.014,0,h-.14,z-.02,{c:c.deep,n:8,m:3});break
+   b.bar([[0,h-.24,z],[0,h-.1,z-.06],[0,h-.12,z-.2]],.035,{c:c.metal,n:5});cup(b,c,0,h-.24,z-.2,.14,[c.metal,c.deep]);break
  case 'dig': b.box(.34,.14,D,0,.07,z,{c:c.deep});b.box(.22,h-.34,.24,0,.14+(h-.34)/2,z+.02,{c:[c.seatsh||'#6d4226','#a3653a'],bevel:.035})
    b.box(.42,.2,D,0,h-.1,z,{c:'#a3653a',bevel:.04});for(const s of [-1,1])b.slab([[0,0],[s*.19,0],[s*.19,.06],[0,.26]].map(p=>p),.2,s*.02,h-.46,z,{c:'#6d4226'})
    for(const y of [.6,h-.75])b.box(.26,.07,.27,0,y,z+.02,{c:c.bronze})
-   b.bar([[0,2.5,z-.1],[0,2.62,z-.2],[0,2.52,z-.26]],.012,{c:c.deep,n:4});b.cyl(.075,.13,0,2.4,z-.26,{c:c.glow,glow:true,n:6});b.cyl(.1,.04,0,2.49,z-.26,{c:c.bronze,n:6,r2:.03});break
+   b.bar([[0,2.5,z-.1],[0,2.62,z-.2],[0,2.52,z-.26]],.012,{c:c.deep,n:4});cup(b,c,0,2.42,z-.26,.14,['#6d4226',c.bronze]);break
  case 'yard': foot(.34,c.dark);b.box(.1,h-.3,.14,0,.3+(h-.3)/2,z+.04,{c:c.metal});for(const s of [-1,1])b.box(.05,h-.3,.2,s*.085,.3+(h-.3)/2,z+.04,{c:c.bronze})
    for(const s of [-1,1])b.cyl(.09,.14,s*.06,.62,z-D/2+.09,{c:c.deep,rx:PI/2,n:8})
-   b.box(.26,.5,.16,0,h-.4,z-.06,{c:c.deep,bevel:.04});for(const [y,col] of [[h-.29,c.glow],[h-.51,c.pop]]){b.cyl(.075,.05,0,y,z-.15,{c:col,glow:true,rx:PI/2,n:8});b.box(.19,.03,.1,0,y+.09,z-.17,{c:c.dark})}break
+   b.box(.26,.5,.16,0,h-.4,z-.06,{c:c.deep,bevel:.04});for(const [y,col] of [[h-.29,c.glow],[h-.51,c.pop]]){b.cyl(.075,.05,0,y,z-.15,{c:mix(col,c.deep,.6),glow:true,rx:PI/2,n:8});b.box(.19,.03,.1,0,y+.09,z-.17,{c:c.dark})}break
  case 'market': foot(.32,c.deep);b.lathe([[.14,0],[.09,.12],[.07,h*.5],[.09,h-.7],[.14,h-.62]],0,.3,z,{c:[c.bronze,c.metal],n:8})
    for(const [r,y] of [[.17,h-.3],[.13,h-.2],[.09,h-.11]])cyl(r,.07,y,r===.13?c.seat:c.metal,{n:10})
    b.ball(.09,0,h-.03,z,{c:c.pop,detail:0});for(const y of [1,h*.55])cyl(.11,.08,y,c.seat,{n:8});break
@@ -167,23 +172,22 @@ function post(b,c,h,D=.36){
    b.bar(Array.from({length:31},(_,i)=>{const a=i*tau/5;return [.1*cos(a),.45+(h-1.1)*i/30,z+.1*sin(a)]}),.024,{c:c.metal,smooth:false})
    gear(b,0,h-.36,z-.04,.2,8,.08,c.metal,c.deep);break
  case 'collect': foot(.3,c.deep);b.lathe([[.13,0],[.07,.1],[.11,.42],[.06,.55],[.07,h*.55],[.11,h*.55+.08],[.06,h*.55+.16],[.07,h-.95],[.12,h-.8],[.07,h-.68]],0,.3,z,{c:[c.bronze,c.metal],n:8})
-   b.lathe([[.04,0],[.13,.1],[.15,.22],[.09,.34],[.02,.38]],0,h-.4,z,{c:c.glow,glow:true,n:8});cyl(.11,.05,h-.02,c.bronze);cyl(.12,.05,h-.4,c.bronze);break
+   b.lathe([[.04,0],[.13,.1],[.15,.22],[.09,.34],[.02,.38]],0,h-.4,z,{c:[c.seatd,c.seat],n:8});cup(b,c,0,h-.62,z-.17,.11,c.metal);cyl(.11,.05,h-.02,c.bronze);cyl(.12,.05,h-.4,c.bronze);break
  case 'midway': foot(.32,c.deep);for(let i=0,n=Math.round((h-.6)/.3);i<n;i++)cyl(.1,(h-.6)/n,.3+(h-.6)/n*(i+.5),i%2?c.seat:'#e9d3a6',{n:8})
    b.cyl(.15,.16,0,h-.22,z,{c:c.metal,n:8,r2:.11});b.ball(.11,0,h-.04,z,{c:c.glow,glow:true,detail:0});break
  case 'paper': foot(.28,c.deep);b.box(.16,h-.3,.2,0,.3+(h-.3)/2,z+.06,{c:c.bronze,bevel:.02})
    for(const y of [1.1,h-.55])b.box(.3,.09,D-.06,0,y,z+.02,{c:c.metal,bevel:.015})
-   b.lathe([[.03,0],[.13,.06],[.1,.12],[.15,.2],[.1,.28],[.13,.34],[.03,.4]],0,h-1.1,z-.08,{c:c.glow,glow:true,n:6})
-   for(const y of [h-1.13,h-.7])b.cyl(.07,.05,0,y,z-.08,{c:'#e8482f',n:6});b.box(.04,.04,.14,0,h-.66,z-.02,{c:c.deep});break
+   hood(b,0,h-1,z-.1,[[.21,-.14],[.13,.02],[.16,.05],[.05,.26]],[c.seatd,c.light],c.glow,{n:8,up:.08,r:.06});b.lathe([[.215,-.15],[.215,-.11]],0,h-1,z-.1,{c:'#e8482f',n:8});b.box(.04,.04,.18,0,h-.72,z-.03,{c:c.deep});break
  case 'cloud': foot(.3,c.deep);for(let i=0,n=Math.round((h-.7)/.5);i<n;i++)b.ball(.13,0,.3+(h-.7)/n*(i+.5),z+.02,{c:i%2?c.frame:c.light,detail:1,s:[1,(h-.7)/n/.22,1]})
    for(let i=1,n=Math.round((h-.7)/.5);i<n;i++)cyl(.1,.05,.3+(h-.7)/n*i,c.metal,{n:8})
-   b.slab(moon(.19),.09,0,h-.2,z-.06,{c:c.glow,glow:true,rz:.3});cyl(.09,.14,h-.42,c.metal);break
+   b.slab(moon(.19),.09,0,h-.2,z-.06,{c:c.metal,rz:.3});cup(b,c,.06,h-.27,z-.08,.09,c.light);cyl(.09,.14,h-.42,c.metal);break
  case 'orchard': foot(.38,'#41505a')
    b.bar([[0,.25,z],[.04,h*.3,z-.03],[-.04,h*.6,z],[.02,h-.05,z+.02]],t=>.13-.07*t,{c:['#62412f','#9a6a48'],n:6,seg:10})
    for(const s of [-1,1])b.bar([[s*.04,.7,z],[s*.14,.25,z-.04],[s*.2,.02,z-.08]],t=>.07-.04*t,{c:'#62412f',n:5,seg:6})
-   for(const [x,y,col] of [[.13,h-.5,c.bloom],[-.13,h-.95,c.glow]]){b.bar([[0,y+.24,z-.05],[x,y+.18,z-.1],[x,y+.08,z-.1]],.012,{c:c.leaf2,n:4});b.ball(.09,x,y-.02,z-.1,{c:col,detail:0,s:[1,1.4,1],glow:col===c.glow})}
+   for(const [x,y,col] of [[.13,h-.5,c.bloom],[-.13,h-.95,c.glow]]){b.bar([[0,y+.24,z-.05],[x,y+.18,z-.1],[x,y+.08,z-.1]],.012,{c:c.leaf2,n:4});if(col===c.glow)cup(b,c,x,y,z-.1,.13,[c.bloom,c.leaf2]);else b.ball(.09,x,y-.02,z-.1,{c:col,detail:0,s:[1,1.4,1]})}
    for(const s of [-1,1])leaf(b,s*.03,h-.25,z-.08,.3,s*1.1,c.leaf2,.1);break
  case 'crew': b.box(.32,h,D-.1,0,h/2,z+.05,{c:c.body,bevel:.06});b.box(.36,.9,D,0,.45,z,{c:c.deep,bevel:.08})
-   for(const y of [.95,1.12])b.box(.34,.08,D-.06,0,y,z+.02,{c:c.metal});b.box(.2,.2,.04,0,h-.6,z-D/2+.1,{c:c.glow,glow:true,bevel:.012});break
+   for(const y of [.95,1.12])b.box(.34,.08,D-.06,0,y,z+.02,{c:c.metal});b.box(.24,.09,.12,0,h-.5,z-D/2+.06,{c:c.metal});cup(b,c,0,h-.62,z-D/2+.02,.14,c.metal);break
  default: b.box(.36,.5,D,0,.25,z,{c:c.deep,bevel:.03});b.box(.28,h-.5,D-.08,0,.5+(h-.5)/2,z+.04,{c:c.frame,bevel:.03})
    for(const [y,col] of [[1.25,'#ffb845'],[1.42,c.deep]])b.box(.3,.15,D-.06,0,y,z+.02,{c:col});b.box(.34,.2,D,0,h-.3,z,{c:c.body,bevel:.04})
  }
@@ -338,27 +342,29 @@ function niche(b,c,W,h,v){
    shelfRow(b,R,-hw+.05,hw-.05,y+(i?.022:.03),-.17,i===1?2:3,clamp(gap/.48,.95,1.45))
  }
  const ly=top-.3
- b.box(.014,top-ly,.014,0,(top+ly)/2,-.15,{c:c.bronze});b.ball(.075,0,ly,-.15,{c:c.glow,glow:true,gem:true,s:[1,1.35,1]});b.cyl(.075,.035,0,ly+.11,-.15,{c:c.metal,n:8,r2:.02})
+ b.box(.014,top-ly,.014,0,(top+ly)/2,-.15,{c:c.bronze});cup(b,c,0,ly,-.15,.1)
  if(v===1)crest(b,c,0,Math.min(h-.5,top+.07),-.32,.13)
  upper(b,c,W,h,top+.26)
 }
-function shop(b,c,W,h,v){
+function shop(b,c,W,h,v,story=false){
  const R=rng(v*17+seedOf(c)+(W*10|0)), hw=W/2-.24, sill=.78, top=Math.min(h-1.05,2.85), {s,pts}=head(c,hw,top,sill+.6)
  base(b,c,W,h,c.deep)
- b.box(2*hw,top-sill,.012,0,(sill+top)/2,-.036,{c:[mix(c.dark,c.glow,.08),mix(c.dark,c.glow,.5)],glow:true})
+ if(!story)b.box(2*hw,top-sill,.012,0,(sill+top)/2,-.036,{c:[mix(c.dark,c.glow,.08),mix(c.dark,c.glow,.5)],glow:true})
  spandrel(b,pts,W/2-.06,sill,top+.14,.26,-.19,[c.body,c.frame])
  trim(b,c,pts,sill,-.335,.045,c.metal)
  // deep sill on two brackets
  b.box(2*hw+.3,.11,.42,0,sill,-.21,{c:c.frame,bevel:.03});b.box(2*hw+.22,.03,.02,0,sill-.075,-.4,{c:c.metal})
  for(const k of [-1,1])b.slab([[0,0],[0,-.26],[-.09,0]],.08,k*(hw-.12),sill-.05,-.27,{c:c.bronze,ry:PI/2})
  b.box(2*hw-.36,.3,.03,0,.57,-.31,{c:c.mid,bevel:.008});crest(b,c,0,.57,-.34,.085)
- // the stage: a stepped plinth holding one hero toy between two smaller sets
+ // the stage: a story from windows.mjs, or a stepped plinth holding one hero toy between two smaller sets
+ if(!story){
  b.cyl(.34,.1,0,sill+.1,-.17,{c:c.seat,n:10,s:[1,1,.55]});b.cyl(.23,.11,0,sill+.2,-.17,{c:c.metal,n:10,s:[1,1,.65]})
  toy(b,[0,5,4][v%3],0,sill+.26,-.17,2.2,TOYS[(v*2)%9],TOYS[(v*2+4)%9])
  for(const k of [-1,1]){b.box(hw*.5,.12+(k>0?.12:0),.2,k*hw*.66,sill+.11+(k>0?.06:0),-.15,{c:c.seatd,bevel:.02});shelfRow(b,R,k*hw*.66-hw*.28,k*hw*.66+hw*.28,sill+.17+(k>0?.12:0),-.15,2,1.35)}
+ }
  // glazing: two thin glints, so the stage stays clear
  for(const [x,w] of [[-hw*.72,.11],[-hw*.5,.045]]){const q=[[x,sill+.1,-.29],[x+w,sill+.1,-.29],[x+w+.3,s-.04,-.29],[x+.3,s-.04,-.29]];b.tri(q[0],q[1],q[2],{c:'#e6f6ff',glass:true});b.tri(q[0],q[2],q[3],{c:'#e6f6ff',glass:true})}
- b.box(2*hw,.035,.035,0,s,-.29,{c:c.metal});for(const k of [-1,1])b.box(.035,s-sill,.035,k*hw*.36,(s+sill)/2,-.29,{c:c.metal})
+ if(!story)b.box(2*hw,.035,.035,0,s,-.29,{c:c.metal});if(!story)for(const k of [-1,1])b.box(.035,s-sill,.035,k*hw*.36,(s+sill)/2,-.29,{c:c.metal})
  // header board, blank for the sign system
  const hy=(top+.2+h-.55)/2, hh=Math.min(.55,h-.6-top-.16)
  if(hh>.2){b.box(W-.5,hh,.1,0,hy,-.09,{c:c.metal,bevel:.02});b.box(W-.62,hh-.1,.04,0,hy,-.165,{c:c.deep});for(const k of [-1,1])b.ball(.055,k*(W/2-.19),hy,-.17,{c:c.pop,gem:true})}
@@ -411,7 +417,7 @@ const along=(p,q)=>{const e=new T.Euler().setFromQuaternion(new T.Quaternion().s
 const pipeRun=(b,pts,r,col,flange)=>{for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],m=p.map((v,k)=>(v+q[k])/2),turn=along(p,q),len=Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2])
    b.cyl(r,len,...m,{c:col,n:8,open:true,...turn});b.cyl(r*1.4,r*.8,...m,{c:flange,n:8,...turn})}
  for(let i=1;i<pts.length-1;i++)b.ball(r*1.18,...pts[i],{c:col,detail:0})}
-function lantern(b,c,x,y,z,r=.1){b.cyl(r,r*1.6,x,y,z,{c:c.glow,glow:true,n:6});b.cyl(r*1.3,r*.6,x,y+r*1.1,z,{c:c.bronze,n:6,r2:r*.3});b.cyl(r*1.1,r*.35,x,y-r*.95,z,{c:c.bronze,n:6})}
+const lantern=(b,c,x,y,z,r=.1)=>cup(b,c,x,y,z,r*1.5,[c.bronze,c.metal])
 function works(b,c,W,h,v){
  const top=Math.min(h-.62,3.3), x=W/2-.3
  base(b,c,W,h,c.body)
@@ -573,15 +579,19 @@ function relief(b,c,W,h,v){
  for(const k of [-1,1]){const x=k*hw*.55;b.bar([[x,y0,-.3],[x,y0+.02,-.42],[x,y0+.1,-.42]],.014,{c:c.bronze,n:4,smooth:false});b.cyl(.05,.07,x,y0+.12,-.4,{c:c.bronze,r2:.03,n:6,rx:.6});b.ball(.03,x,y0+.16,-.385,{c:c.glow,glow:true,detail:0})}
  upper(b,c,W,h,top+.22)
 }
+// The lamp stands behind its shield and washes the wall: a warm round of paint light, never the bulb.
 function sconce(b,c,y){
- const z=-.26
- b.cyl(.13,.04,0,y,-.11,{c:c.metal,rx:PI/2,n:8});b.bar([[0,y,-.12],[0,y-.05,-.22],[0,y+.06,z]],.022,{c:c.bronze,n:5})
+ const z=-.25,Y=y+.2,on=PI/2,lamp=(r0,r,k)=>b.lathe([[r0,0],[r,0]],0,Y,-.144,{c:mix(c.mid,c.glow,k),glow:true,rx:-on,n:8})
+ lamp(.2,.32,.1);lamp(0,.2,.3)
+ b.bar([[0,y-.02,-.12],[0,y-.05,-.2],[0,y+.06,z]],.022,{c:c.bronze,n:5})
  switch(c.k){
- case 'tide': case 'orchard': for(let k=-2;k<=2;k++)leaf(b,0,y+.08,z-.04+Math.abs(k)*.025,.26,k*.45,c.k==='tide'?c.metal:c.leaf2,.16);b.ball(.075,0,y+.24,z,{c:c.glow,glow:true,gem:true,s:[1,1.4,1]});break
- case 'star': case 'paper': b.ball(.14,0,y+.2,z,{c:c.glow,glow:true,gem:true,s:[1,1.3,.8]});for(const q of [.06,.34])b.cyl(.07,.04,0,y+q,z,{c:c.metal,n:8});break
- case 'clock': case 'cloud': b.slab(moon(.19),.06,0,y+.23,z-.04,{c:c.metal,rz:.2});b.ball(.08,.05,y+.23,z,{c:c.glow,glow:true,detail:0});break
- case 'dig': case 'pipe': case 'yard': lantern(b,c,0,y+.2,z,.085);for(let i=0;i<4;i++){const a=i*PI/2+PI/4;b.box(.014,.2,.014,.1*cos(a),y+.2,z+.1*sin(a),{c:c.deep})}break
- default: b.lathe([[.04,0],[.12,.08],[.14,.2],[.09,.3],[.03,.33]],0,y+.06,z,{c:c.glow,glow:true,n:8});b.cyl(.06,.04,0,y+.4,z,{c:c.metal,n:8});b.cyl(.09,.04,0,y+.06,z,{c:c.metal,n:8})
+ case 'tide': case 'orchard': for(let k=-2;k<=2;k++)leaf(b,0,y+.02,z-.04+Math.abs(k)*.025,.34,k*.42,c.k==='tide'?c.metal:c.leaf2,.2);b.ball(.05,0,y+.02,z-.05,{c:c.k==='tide'?c.pop:c.bloom,gem:true});break
+ case 'star': b.slab(star8(.26,.15),.03,0,Y,z,{c:c.metal});b.slab(star8(.14,.07),.03,0,Y,z-.03,{c:c.seat});break
+ case 'paper': b.slab([[0,-.16],[.24,.06],[.2,.15],[.1,.11],[0,.2],[-.1,.11],[-.2,.15],[-.24,.06]],.02,0,Y,z,{c:c.light});for(const k of [-.6,0,.6])b.box(.012,.3,.02,.11*k,Y,z-.02,{c:'#e8482f',rz:-k*.6});break
+ case 'clock': gear(b,0,Y,z,.21,9,.05,c.metal,c.deep,.04);break
+ case 'cloud': b.ball(.17,0,Y,z,{c:[c.frame,c.light],s:[1,.85,.4]});for(const k of [-1,1])b.ball(.11,k*.16,Y-.06,z,{c:[c.frame,c.light],s:[1,.85,.5]});break
+ case 'dig': case 'pipe': case 'yard': b.lathe([[.15,-.13],[.1,.12],[.06,.15]],0,Y,z+.02,{c:[c.bronze,c.metal],n:6});b.box(.26,.03,.05,0,Y+.02,z-.1,{c:c.k==='dig'?'#6d4226':c.seat});break // an upturned bucket
+ default: b.lathe([[.03,-.17],[.13,-.08],[.16,.05],[.13,.14]],0,Y,z+.02,{c:[c.seatd,c.seat],n:8});b.lathe([[.17,.03],[.17,.07]],0,Y,z+.02,{c:c.metal,n:8});b.ball(.04,0,Y-.19,z+.02,{c:c.metal,gem:true})
  }
 }
 function plain(b,c,W,h,v){
@@ -598,16 +608,30 @@ function plain(b,c,W,h,v){
  else crest(b,c,0,(1.1+y1)/2,-.16,.17)
  upper(b,c,W,h,y1+.06)
 }
-const KINDS={niche,shop,works,living,relief,plain}
+// Only the plinth, the wall and the cornice: gallery.mjs hangs the rest.
+const gallery=(b,c,W,h)=>base(b,c,W,h,c.deep)
+const KINDS={niche,shop,works,living,relief,plain,gallery}
 
+// No story here: the hall between Sky Gate and the Spring gets the portrait gallery, and a kitchen wall hides the wall of the freight cabin on the Loop.
+const BARE=(land,a,b)=>a[1]===72.6&&b[1]===80||a[1]===76.1&&b[1]===71.5||land==='market'&&a[0]===-31.8&&a[1]===13
+const seen={}
+// One window of the shops: its story is built to the real width, so nothing in it is stretched. One story of a land has a moving piece, the first time it is told.
+export const windows={tris:0,most:0,list:[]}
+function story(c,pile,level,F,u,bw,nom,y,H){
+ const n=seen[c.k]=(seen[c.k]??-1)+1,hw=(nom/2-.24)*bw/nom,top=Math.min(H-1.05,2.85),[x,z]=F.at(u),b=builder()
+ const move=(X,Y,Z,build,step)=>{const [px,pz]=F.at(u+X,-Z);windows.tris+=mover('window of '+c.k,'walls'+level,[px,y+Y,pz],build,(o,t)=>{o.rotation.set(0,F.ang,0,'YXZ');o.position.y=y+Y;step(o,t)}).children.reduce((s,q)=>s+q.geometry.attributes.position.count/3,0)}
+ scene(b,c.k,n,{hw,y0:.835,top,move});const g=trimHidden(b.done(false)),k=stamp(g,pile,x,y,z,F.ang)
+ windows.tris+=k;windows.most=Math.max(windows.most,k);windows.list.push([c.k,n,k]);return k
+}
 export function wall({land,level='0',y=0,h=4.2,a,b,kind='plain'}){
  const c=pal(land),F=frame(a,b),pile=c.k+'|'+level,H=Math.round(h*10)/10,fn=KINDS[kind]||plain
  if(F.L<.4)return 0
  const n=Math.max(1,clamp(Math.round(F.L/2.7),Math.ceil(F.L/3.2-1e-6),Math.max(1,Math.floor(F.L/2.2+1e-6))))
  const bw=F.L/n, nom=bw<2.7?2.45:2.95; let tris=0
  for(let i=0;i<n;i++){
-   const v=kind==='plain'?i%2:i%3,[x,z]=F.at(bw*(i+.5))
-   tris+=stamp(part(`w|${c.k}|${kind}|${H}|${nom}|${v}`,g=>fn(g,c,nom,H,v)),pile,x,y,z,F.ang,bw/nom)
+   const v=kind==='plain'?i%2:i%3,[x,z]=F.at(bw*(i+.5)),told=kind==='shop'&&STORIES[c.k]&&!BARE(land,a,b)
+   if(told)tris+=story(c,pile,level,F,bw*(i+.5),bw,nom,y,H)
+   tris+=stamp(part(`w|${c.k}|${kind}|${H}|${nom}|${told?'story':v}`,g=>fn(g,c,nom,H,v,told)),pile,x,y,z,F.ang,bw/nom)
  }
  const P=part(`p|${c.k}|${H}`,g=>post(g,c,H))
  for(let i=0;i<=n;i++){const u=i===0?.17:i===n?F.L-.17:bw*i,[x,z]=F.at(u);tris+=stamp(P,pile,x,y,z,F.ang)}
@@ -871,7 +895,7 @@ function freightCrown(b,w,d){ // a quiet winch head, no lamp to draw a queue
 
 // ------------------------------------------------------------------ gate between two lands
 // One face of the gate, front at z=0 reaching to -.3; opening w x h; total width W.
-function gateFace(b,c,w,h,LW){
+function gateFace(b,c,w,h,LW,named){
  const hw=w/2, W=w+2*LW, top=h, {s,pts}=head(c,hw,top,0), yl=h+.55
  // spandrel over the legs, proud frame and lit order line
  spandrel(b,pts,W/2,0,yl,.16,-.08,[c.body,c.frame])
@@ -882,18 +906,18 @@ function gateFace(b,c,w,h,LW){
    b.box(LW*.95,.3,.34,x-k*LW*.02,.15,-.17,{c:c.deep,bevel:.05})}
  // entablature with the land's cornice, a blank sign board and a crown
  b.box(W+.06,.6,.3,0,yl+.3,-.15,{c:c.mid,bevel:.04})
- b.box(Math.min(w*.8,3.4),.46,.08,0,yl+.3,-.34,{c:c.metal,bevel:.02});b.box(Math.min(w*.8,3.4)-.14,.34,.04,0,yl+.3,-.39,{c:c.deep})
+ if(!named){b.box(Math.min(w*.8,3.4),.46,.08,0,yl+.3,-.34,{c:c.metal,bevel:.02});b.box(Math.min(w*.8,3.4)-.14,.34,.04,0,yl+.3,-.39,{c:c.deep})}
  cornice(b,c,W+.2,yl+.98,2.6)
  crest(b,c,0,yl+1.33,-.24,.36)
  for(const k of [-1,1])crest(b,c,k*(W/2-.22),yl+1.17,-.22,.19)
 }
-export function gate({from,to,level='0',y=0,x,z,ang=0,w=5,h=3.6,depth=1.4}){
+export function gate({from,to,level='0',y=0,x,z,ang=0,w=5,h=3.6,depth=1.4,names}){
  const A=pal(to),B=pal(from),LW=clamp(w*.16,.7,1.1),W=w+2*LW,D=Math.max(1.2,depth),hw=w/2
  const nx=sin(ang),nz=-cos(ang), put=(g,pal_,off,turn=0)=>stamp(g,pal_.k+'|'+level,x+nx*off,y,z+nz*off,ang+turn)
  let tris=0
  // the front (towards `from`, seen while walking into `to`) and the back
- tris+=put(part(`g|${A.k}|${w}|${h}`,q=>gateFace(q,A,w,h,LW),true,false),A,D/2)
- tris+=put(part(`g|${B.k}|${w}|${h}`,q=>gateFace(q,B,w,h,LW),true,false),B,-D/2,PI)
+ tris+=put(part(`g|${A.k}|${w}|${h}|${!!names}`,q=>gateFace(q,A,w,h,LW,!!names),true,false),A,D/2)
+ tris+=put(part(`g|${B.k}|${w}|${h}|${!!names}`,q=>gateFace(q,B,w,h,LW,!!names),true,false),B,-D/2,PI)
  // the passage: darker than both streets, ceiling lower than the arch's crown
  const shade=(k)=>mix(k,'#06030c',.62)
  tris+=put(part(`gp|${A.k}|${B.k}|${w}|${h}|${D}`,q=>{
@@ -934,7 +958,7 @@ function fascia(b,c,W){
    default: b.box(p*.55,.3,.03,x,y,-.06,{c:i%2?'#ffb845':c.deep,rz:-.55})
    }
  }
- for(const x of [-W/4,W/4]){b.box(.05,.04,.05,x,-.565,-.06,{c:c.bronze});b.ball(.042,x,-.615,-.06,{c:c.glow,glow:true,detail:0})}
+ for(const x of [-W/4,W/4]){b.box(.11,.09,.09,x,-.59,-.06,{c:c.bronze});b.box(.07,.006,.05,x,-.633,-.06,{c:c.glow,glow:true})}
 }
 export function edge({land,level='1',y=0,path,closed=false}){
  const c=pal(land),pile=c.k+'|'+level,pts=closed?[...path,path[0]]:path; let tris=0

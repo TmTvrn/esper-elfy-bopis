@@ -309,7 +309,7 @@ export function workShift(view){
  function tick(now){raf=requestAnimationFrame(tick);if(running)loop.tick(now)}
  // For tests and the scripted run: play without drawing, then draw one frame.
  const api={get on(){return !!raf&&running},open,begin,close,audit:()=>audit(world),get shift(){return shift},get world(){return world},get cost(){return cost},get goods(){return goods},get stage(){return stage},
-   stroll,get strolling(){return !!roam},
+   stroll,get strolling(){return !!roam},get walker(){return roam},
    /** Lay the line on a walk to {l,x,z,name}, starting the walk if nobody is walking. False during a shift. */
    guide(goal){if(shift||saved&&!roam)return false;if(!goal){guide?.clear();return true}if(!roam)stroll(true);(guide??=showway({scene,levelName:FLOORS})).set(goal);return true},
    get guiding(){return guide?.goal||null},

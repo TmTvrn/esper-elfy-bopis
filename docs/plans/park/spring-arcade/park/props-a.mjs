@@ -1,6 +1,6 @@
 // Street furniture for tide, star, pipe, dig, yard, crew and under. Each land has its own silhouettes; only the
 // three sorting openings (round, slot, flap) and their marker colours are the same everywhere, so people can find them.
-import {define,place,mix,PI,tau,sin,cos} from './kit.mjs'
+import {define,place,mix,shade,PI,tau,sin,cos} from './kit.mjs'
 import {LANDS} from './lands.mjs'
 
 export const LAND_KEYS_A=['tide','star','pipe','dig','yard','crew','under']
@@ -79,24 +79,21 @@ F.tide=L=>{
   b.lathe([[.22,0],[.22,.06],[.14,.12],[.1,.3],[.05,.42]],0,0,0,{n:8,c:[bronze,gold]})
   curl(b,[[0,.35,0],[.05,1.3,0],[-.04,2.3,0],[-.02,3.0,0],[.13,3.27,0],[.34,3.22,0],[.4,3.08,0]],t=>.052-.028*t,gold,24,6)
   curl(b,[[-.02,2.55,0],[-.2,2.75,0],[-.22,2.95,0],[-.12,2.93,0]],.018,bronze,9)
-  b.lathe([[.19,-.02],[.12,.09],[.03,.12]],.4,2.96,0,{n:8,c:bronze})
-  drop(b,.4,2.92,0,.14,{c:glow,glow:true,n:8})
-  for(let i=0;i<5;i++){const a=tau*i/5;leaf(b,[.4+cos(a)*.14,2.97,sin(a)*.14],[.4+cos(a)*.2,2.74,sin(a)*.2],.055,pink,0)}
+  shade(b,.4,2.96,0,[[.2,-.26],[.17,-.08],[.03,.12]],[pink,teal],glow,{up:.0,r:.07})                 // a bell flower: the light sits deep in the cup
+  for(let i=0;i<5;i++){const a=tau*i/5;leaf(b,[.4+cos(a)*.17,2.84,sin(a)*.17],[.4+cos(a)*.27,2.64,sin(a)*.27],.085,pink,0)}
   leaf(b,[.02,1.2,0],[.34,1.55,-.05],.09,lf2);leaf(b,[0,1.75,0],[-.3,2.05,.05],.08,lf)
  },
  pendant(b){
   disc(b,.01,.01,0,0,0,{c:bronze,n:3});b.lathe([[.1,-.05],[.03,0]],0,0,0,{n:8,c:gold})
   rod(b,[0,-.03,0],[0,-.55,0],.016,gold)
-  b.lathe([[.36,-.72],[.26,-.6],[.08,-.54],[0,-.53]],0,0,0,{n:8,c:[gold,bronze]});flat(b,.36,.018,0,-.72,0,{c:gold,n:8})
-  drop(b,0,-.9,0,.17,{c:glow,glow:true,n:8})
-  for(let i=0;i<6;i++){const a=tau*i/6;leaf(b,[cos(a)*.3,-.7,sin(a)*.3],[cos(a)*.4,-1.02,sin(a)*.4],.08,i%2?pink:teal,0)
-   if(i%2){rod(b,[cos(a)*.22,-.7,sin(a)*.22],[cos(a)*.22,-1.1,sin(a)*.22],.005,gold,3);gem(b,.028,.05,cos(a)*.22,-1.14,sin(a)*.22,{c:'#8fe8f0'})}}
-  gem(b,.045,.1,0,-1.2,0,{c:pink})
+  shade(b,0,0,0,[[.34,-1],[.3,-.76],[.08,-.54]],[pink,teal],glow,{up:-.62,r:.13});flat(b,.34,.018,0,-1,0,{c:gold,n:8})
+  for(let i=0;i<6;i++){const a=tau*i/6;leaf(b,[cos(a)*.31,-.9,sin(a)*.31],[cos(a)*.42,-1.14,sin(a)*.42],.1,i%2?pink:teal,0)
+   if(i%2)gem(b,.03,.055,cos(a)*.34,-1.07,sin(a)*.34,{c:'#8fe8f0'})}
  },
  sconce(b){
   b.slab([[-.07,-.22],[.07,-.22],[.19,0],[.16,.16],[0,.24],[-.16,.16],[-.19,0]],.04,0,0,-.02,{c:bronze,bevel:.008})
   curl(b,[[0,-.18,-.04],[0,-.2,-.18],[0,-.1,-.23]],.022,gold,8)
-  b.lathe([[0,-.1],[.11,-.02],[.12,0]],0,0,-.22,{n:8,c:gold});drop(b,0,.11,-.22,.085,{c:glow,glow:true,rz:PI,n:8})
+  shade(b,0,.05,-.22,[[.13,-.12],[.11,0],[.02,.1]],[pink,gold],glow,{up:.04,r:.05})
   for(const s of [-1,1])leaf(b,[0,-.08,-.05],[s*.25,.06,-.08],.045,teal,0)
  },
  planter(b){
@@ -212,16 +209,15 @@ F.star=L=>{
  pendant(b){
   b.lathe([[.14,-.04],[.05,0]],0,0,0,{n:8,c:gold});rod(b,[0,-.02,0],[0,-.6,0],.02,gold);for(const y of [-.25,-.45])gem(b,.04,.05,0,y,0,{c:bronze})
   star(b,0,-.9,0,.4,.07,gold);star(b,0,-.9,0,.4,.07,gold,{ry:PI/2})
-  b.ball(.15,0,-.9,0,{c:glow,glow:true,detail:0})
-  b.lathe([[.31,-.8],[.24,-.7],[.09,-.6]],0,0,0,{n:12,c:[teal,gold]})                       // hood: the bulb is hidden from the walk
-  flat(b,.33,.022,0,-.9,0,{c:teal,n:16});flat(b,.2,.015,0,-.66,0,{c:gold})
-  for(let i=0;i<4;i++){const a=PI/4+i*PI/2;rod(b,[0,-.58,0],[cos(a)*.33,-.9,sin(a)*.33],.006,gold,3);gem(b,.03,.06,cos(a)*.33,-1,sin(a)*.33,{c:cream})}
+  shade(b,0,0,0,[[.31,-1.02],[.27,-.8],[.09,-.58]],[teal,gold],glow,{up:-.63,r:.11,n:10})     // the light sits high up in the hood
+  flat(b,.31,.022,0,-1.02,0,{c:gold,n:10})
+  for(let i=0;i<4;i++){const a=PI/4+i*PI/2;gem(b,.03,.06,cos(a)*.31,-1.08,sin(a)*.31,{c:cream})}
  },
  sconce(b){
   b.box(.14,.42,.035,0,-.04,-.018,{c:teal,bevel:.012});star(b,0,-.14,-.05,.09,.02,gold)
   b.lathe([[0,-.04],[.08,0],[.14,.08],[.16,.14]],0,0,-.17,{n:8,c:[bronze,gold],arc:tau})
   rod(b,[0,0,-.02],[0,-.01,-.17],.025,gold)
-  b.lathe([[.14,.13],[.1,.2],[0,.23]],0,0,-.17,{n:8,c:glow,glow:true})
+  b.lathe([[0,.05],[.1,.05]],0,0,-.17,{n:8,c:glow,glow:true,rx:PI})
   for(const d of [-.9,-.45,0,.45,.9])b.slab([[-.012,0],[.012,0],[.03,.2],[0,.25],[-.03,.2]],.012,d*.08,.06,-.03,{c:gold,rz:-d})
  },
  planter(b){
@@ -278,8 +274,8 @@ F.pipe=L=>{
  const [cop,dk2]=L.metal,[wood,wood2]=L.seat.map(c=>mix(c,'#f0c79a',.38)),[dk,brown,rust]=L.wall,glow=L.glow,goo=L.pop,[lf,lf2,bloom]=L.leaf,steel='#6a6c7c',red='#d9542f'
  const flange=(b,x,y,z,r,o={})=>{b.cyl(r,.06,x,y,z,{c:dk2,n:8,...o})}
  const wheel=(b,x,y,z,R,c=red,o={})=>{b.ring(R,R*.14,x,y,z,{c,n:8,m:3,...o});const lv=o.rx?[[R,0,0],[0,0,R]]:[[R,0,0],[0,R,0]];for(const [a,h,d] of lv)rod(b,[x-a,y-h,z-d],[x+a,y+h,z+d],R*.09,c,3);b.ball(R*.2,x,y,z,{c:cop,detail:0})}
- const cage=(b,x,y,z,r,h)=>{b.lathe([[r*.55,-h/2],[r*.75,0],[r*.55,h/2]],x,y,z,{n:6,c:glow,glow:true});b.cyl(r,.035,x,y+h/2+.01,z,{c:dk2,n:6});b.cyl(r*.7,.03,x,y-h/2-.01,z,{c:dk2,n:6})
-  for(let i=0;i<3;i++){const a=PI/2+i*tau/3;curl(b,[[x+cos(a)*r*.6,y+h/2,z+sin(a)*r*.6],[x+cos(a)*r*.92,y,z+sin(a)*r*.92],[x+cos(a)*r*.55,y-h/2,z+sin(a)*r*.55]],.008,cop,2,3)}}
+ const cage=(b,x,y,z,r,h)=>{const H=Math.max(h,r*1.9);shade(b,x,y,z,[[r*1.25,h/2-H],[r*.85,h/2]],[steel,dk2],glow,{n:8,up:h/2-.02,r:r*.5})   // an upturned bucket
+  flat(b,r*1.25,.014,x,y+h/2-H,z,{c:cop,n:8})}
  const drip=(b,x,y,z,l,c=goo)=>{rod(b,[x,y,z],[x,y-l,z],.015,c,3);gem(b,.033,.05,x,y-l,z,{c})}
  return{
  bin(b){
@@ -389,7 +385,9 @@ F.dig=L=>{
  const [bz,bzd]=L.metal,[wood,wood2]=L.seat,[dk,pur,lilac]=L.wall,glow=L.glow,teal=L.pop,[lf,bloom,peach]=L.leaf,iron='#4a3a48',agate=['#6b43a5','#c98bff','#f0d4c8','#ff9e6b','#8a4fb8']
  const rock=(b,x,y,z,r,s,c,ry=0)=>b.ball(r,x,y,z,{c,detail:0,s,ry})
  // Lantern hanging from the point (x,y,z).
- const lantern=(b,x,y,z,s=1)=>{rod(b,[x,y,z],[x,y-.07*s,z],.015*s,bz,3);b.lathe([[.14*s,-.14*s],[.04*s,-.07*s],[0,-.06*s]],x,y,z,{n:6,c:bz})
+ const lantern=(b,x,y,z,s=1,hat=true)=>{rod(b,[x,y,z],[x,y-.07*s,z],.015*s,bz,3)
+  if(hat){const w=Math.min(1.35,.36/s/.2);shade(b,x,y,z,[[.2*w*s,-.38*s],[.16*w*s,-.2*s],[.05*s,-.06*s]],[wood,bz],glow,{n:8,up:-.12*s,r:.06*s});flat(b,.2*w*s,.014*s,x,y-.38*s,z,{c:bz,n:8});b.box(.05*s,.12*s,.05*s,x,y-.13*s,z-.13*s,{c:iron});return}
+  b.lathe([[.14*s,-.14*s],[.04*s,-.07*s],[0,-.06*s]],x,y,z,{n:6,c:bz})
   b.lathe([[.075*s,-.34*s],[.11*s,-.23*s],[.085*s,-.13*s]],x,y,z,{n:6,c:glow,glow:true});b.lathe([[0,-.41*s],[.09*s,-.37*s],[.09*s,-.34*s],[0,-.34*s]],x,y,z,{n:6,c:bzd})
   for(let i=0;i<3;i++){const a=PI/6+i*tau/3+PI/3;rod(b,[x+cos(a)*.09*s,y-.34*s,z+sin(a)*.09*s],[x+cos(a)*.1*s,y-.13*s,z+sin(a)*.1*s],.009*s,bz,3)}}
  const cluster=(b,x,y,z,s,c,c2=lilac)=>{crystal(b,x,y,z,.09*s,.4*s,c);crystal(b,x-.1*s,y,z+.02,.065*s,.27*s,c2,{rz:.45});crystal(b,x+.1*s,y,z-.02,.06*s,.24*s,c2,{rz:-.5})}
@@ -432,7 +430,7 @@ F.dig=L=>{
   for(const y of [.4,2.72])b.box(.17,.07,.17,-.02,y,0,{c:iron,bevel:.012})
   b.tri([-.02,3.24,-.06],[-.11,3.24,.06],[.07,3.24,.06],{c:wood2});b.box(.17,.06,.17,-.02,3.26,0,{c:bz,bevel:.012})
   curl(b,[[.47,3.13,0],[.47,3.04,0],[.52,3.02,0],[.5,3.09,0]],.012,iron,6,3)
-  lantern(b,.47,3.06,0,1.15)
+  lantern(b,.47,3.06,0,1.15,false)
   cluster(b,-.13,.05,-.1,.6,teal,'#a8fff0')
  },
  pendant(b){
@@ -440,7 +438,6 @@ F.dig=L=>{
   for(let i=0;i<4;i++)b.ring(.04,.01,0,-.14-i*.065,0,{c:bz,n:6,m:3,ry:i%2*PI/2})
   lantern(b,0,-.38,0,1.9)
   for(const [x,l] of [[-.2,.34],[.2,.46]]){rod(b,[x,-.1,0],[x,-l,0],.006,iron,3);crystal(b,x,-l,0,.045,.2,x<0?teal:lilac,{rz:PI})}
-  crystal(b,0,-1.17,0,.04,.12,glow,{rz:PI})
  },
  sconce(b){
   b.box(.14,.46,.05,0,-.02,-.025,{c:wood,bevel:.012});for(const y of [-.19,.16])b.box(.16,.04,.03,0,y,-.052,{c:iron})
@@ -537,16 +534,17 @@ F.yard=L=>{
   // Canyon-arch head over a round lens.
   b.slab([[-.34,-.26],[-.24,-.26],[-.24,.05],[-.12,.2],[.12,.2],[.24,.05],[.24,-.26],[.34,-.26],[.34,.1],[.17,.33],[-.17,.33],[-.34,.1]],.15,0,3.0,0,{c:clay,bevel:.012})
   b.box(.7,.08,.17,0,2.72,0,{c:teald})
-  for(const s of [1,-1]){disc(b,.2,.05,0,2.96,-s*.04,{c:teal,n:10});disc(b,.165,.03,0,2.96,-s*.075,{c:glow,n:10,glow:true})}
+  for(const s of [1,-1]){disc(b,.2,.05,0,2.96,-s*.04,{c:teal,n:10});disc(b,.165,.03,0,2.96,-s*.075,{c:mix(glow,'#5a2a14',.62),n:10,glow:true})}
+   for(const s of [-1,1])b.box(.2,.014,.13,s*.12,2.674,0,{c:glow,glow:true});for(const z of [-.085,.085])b.box(.7,.13,.02,0,2.66,z,{c:teald})
   b.box(.05,.06,.05,0,3.34,0,{c:teald})
   lens(b,0,2.35,-.07,.065,lime,false)
   rod(b,[0,2.1,0],[.4,2.1,0],.015,teald,4);flags(b,.07,.42,2.09,0,3)
  },
  pendant(b){
   b.cyl(.09,.05,0,-.025,0,{c:teald,n:8});rod(b,[0,-.03,0],[0,-.62,0],.022,iron,5)
-  b.ring(.38,.05,0,-.9,0,{c:teal,n:14,m:5,rx:PI/2});flat(b,.38,.018,0,-.95,0,{c:glow,n:14,m:3,glow:true})
-  for(let i=0;i<4;i++){const a=i*PI/2;rod(b,[0,-.62,0],[cos(a)*.37,-.87,sin(a)*.37],.012,iron,4);rod(b,[0,-.9,0],[cos(a)*.34,-.9,sin(a)*.34],.018,mustard,4)}
-  b.lathe([[0,-.12],[.1,-.08],[.14,0],[.08,.09],[0,.1]],0,-.93,0,{n:10,c:glow,glow:true});b.cyl(.1,.07,0,-.82,0,{c:red,n:10})
+  b.ring(.38,.05,0,-.9,0,{c:teal,n:14,m:5,rx:PI/2});shade(b,0,0,0,[[.37,-1.14],[.35,-.92],[.12,-.66]],[clay,mustard],glow,{up:-.72,r:.13,n:8})
+  for(let i=0;i<4;i++){const a=i*PI/2;rod(b,[0,-.62,0],[cos(a)*.37,-.87,sin(a)*.37],.012,iron,4)}
+  b.cyl(.13,.07,0,-.66,0,{c:red,n:8})
   b.around(6,()=>{b.tri([-.06,-.95,-.39],[.06,-.95,-.39],[0,-1.13,-.39],{c:cream});b.tri([.06,-.95,-.39],[-.06,-.95,-.39],[0,-1.13,-.39],{c:tyre})},PI/6)
  },
  sconce(b){
@@ -642,16 +640,13 @@ F.crew=L=>{
   soft(b,.42,.18,.42,0,.09,0,rub);soft(b,.26,.14,.26,0,.23,0,org)
   b.cyl(.07,2.5,0,1.52,0,{c:blue,n:10});for(const [y,c] of [[.9,yel],[1.05,cream],[2.6,yel]])b.cyl(.095,.1,0,y,0,{c,n:10})
   soft(b,.3,.1,.3,0,2.78,0,blue)
-  b.lathe([[.13,2.82],[.2,2.9],[.2,3.1],[.14,3.18]],0,0,0,{n:10,c:glow,glow:true})
-  b.lathe([[.14,3.16],[.25,3.18],[.23,3.25],[.1,3.3],[0,3.3]],0,0,0,{n:10,c:org})
-  for(let i=0;i<4;i++){const a=PI/4+i*PI/2;rod(b,[cos(a)*.21,2.82,sin(a)*.21],[cos(a)*.21,3.18,sin(a)*.21],.018,blue,4)}
+  shade(b,0,0,0,[[.31,2.9],[.27,3.1],[.14,3.24],[0,3.27]],org,glow,{n:10,up:3.17,r:.12});flat(b,.31,.022,0,2.9,0,{c:cream,n:10})
+  for(let i=0;i<4;i++){const a=PI/4+i*PI/2;rod(b,[cos(a)*.13,2.8,sin(a)*.13],[cos(a)*.24,3.08,sin(a)*.24],.018,blue,4)}
   soft(b,.24,.3,.06,0,2.3,-.09,org);num(b,2,0,2.3,-.13,.09)
  },
  pendant(b){
   b.cyl(.12,.06,0,-.03,0,{c:blue,n:10});rod(b,[0,-.05,0],[0,-.7,0],.03,blue,6);b.cyl(.055,.09,0,-.35,0,{c:yel,n:8})
-  b.lathe([[.43,-.92],[.4,-.82],[.22,-.72],[.06,-.69],[0,-.69]],0,0,0,{n:12,c:org})
-  flat(b,.42,.035,0,-.93,0,{c:rub,n:12});b.lathe([[0,-1.09],[.2,-1.06],[.33,-.99],[.36,-.93]],0,0,0,{n:12,c:glow,glow:true})
-  b.ball(.04,0,-1.11,0,{c:org,detail:0})
+  shade(b,0,0,0,[[.4,-1.12],[.38,-.9],[.22,-.72],[.06,-.66]],org,glow,{n:12,up:-.72,r:.17});flat(b,.4,.03,0,-1.12,0,{c:rub,n:12})
  },
  sconce(b){
   soft(b,.34,.42,.06,0,0,-.03,blue)
@@ -753,15 +748,13 @@ F.under=L=>{
   for(const x of [-.3,.3]){bracket(b,x,-.03,0);rod(b,[x,-.03,0],[x,-.78,0],.018,iron,5)}
   rod(b,[-.4,-.4,0],[.4,-.4,0],.035,pink,6);for(const x of [-.3,.3])b.cyl(.05,.07,x,-.4,0,{c:iron,rz:PI/2,n:8})
   b.box(.82,.1,.3,0,-.82,0,{c:steel,bevel:.03});b.box(.7,.06,.16,0,-.75,0,{c:amb,bevel:.015})
-  b.box(.68,.15,.19,0,-.945,0,{c:glow,glow:true,bevel:.05})
+  b.box(.6,.03,.14,0,-.875,0,{c:glow,glow:true});for(const z of [-.15,.15])b.box(.78,.24,.025,0,-.95,z,{c:steel})
+  for(const x of [-.17,0,.17])b.box(.02,.15,.28,x,-.985,0,{c:amb})
   for(const x of [-.37,.37])b.box(.08,.24,.26,x,-.95,0,{c:iron,bevel:.025})
-  for(const z of [-.12,.12])rod(b,[-.36,-1.01,z],[.36,-1.01,z],.011,amb,4)
-  for(const x of [-.13,.13])curl(b,[[x,-.86,-.12],[x,-1.06,-.07],[x,-1.06,.07],[x,-.86,.12]],.009,amb,6,3)
  },
  sconce(b){
   b.slab(Array.from({length:8},(_,i)=>[cos(PI/8+i*PI/4)*.2,sin(PI/8+i*PI/4)*.2]),.04,0,0,-.02,{c:amb,bevel:.006})
-  disc(b,.14,.1,0,0,-.08,{c:iron,n:12});b.lathe([[.11,0],[.09,.06],[0,.09]],0,0,-.12,{n:12,c:glow,glow:true,rx:PI/2})
-  for(const a of [0,PI/2])curl(b,[[-cos(a)*.12,-sin(a)*.12,-.13],[0,0,-.23-a*.008],[cos(a)*.12,sin(a)*.12,-.13]],.012,iron,8,4)
+  disc(b,.14,.1,0,0,-.08,{c:iron,n:12});shade(b,0,.04,-.19,[[.15,-.16],[.13,.02],[.05,.1]],[amb,iron],glow,{n:10,up:.05,r:.06})
   rod(b,[0,.18,-.03],[0,.32,-.03],.022,pink,5)
  },
  planter(b){

@@ -13,6 +13,7 @@
 // miniatures scaled to about 0.42 m. Clear heights above every walk route are 2.7 m or more. The old 13-hoop oval and the three orange ceiling rails
 // (fittings.mjs) tangled with the lap, so fixpass cut them to three gate hoops on the z 43 straight (x 29.65, 31.5, 33.55, centre y 3.3, radius 0.7).
 import {thin} from './park/thin.mjs'
+import {loopField} from './park/skin-north.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 import skywayRubberBase from './materials/m09-skyway-tuggle/m09-skyway-rubber-base-256.webp?inline'
@@ -1063,6 +1064,7 @@ export default function build(){
  // Keep the low lane above the leading edge of the solid loop pad.
  box((TX0+TX1)/2,.4,(TZ1+PZ1)/2,TX1-TX0,.8,PZ1-TZ1,C.wall)
  box((TX0+TX1)/2,.835,(TZ1+PZ1)/2,TX1-TX0+.04,.06,PZ1-TZ1+.04,C.wallL)
+ loopField(TX0-.02,TX1+.02,TZ1-.02,PZ1+.02,.865)                                 // the painted field on this top
  box((TX0+TX1)/2,.8,PZ1+.02,TX1-TX0,.018,.02,C.orange,0,0,0,true)
  box(TX1+.02,.8,(TZ1+PZ1)/2,.02,.018,PZ1-TZ1,C.orange,0,0,0,true)
  // kid lane ramps up onto the pad; the adult lane runs straight in. Both are short ribbons laid in the same road kit.

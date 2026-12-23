@@ -1,6 +1,6 @@
 // The outdoors: the mountain's rock, its planting, the grounds furniture and the drive-up bays.
 // Rock strata sit at fixed heights above each module's own floor, so crags standing side by side share their bands.
-import {define,place,mix,PI,tau,sin,cos,clamp} from './kit.mjs'
+import {define,place,mix,shade as hood,PI,tau,sin,cos,clamp} from './kit.mjs'
 import {LANDS} from './lands.mjs'
 
 const S=LANDS.star, Td=LANDS.tide, O=LANDS.orchard
@@ -263,9 +263,9 @@ define('lilypad',b=>{for(const [x,z,r,a] of [[0,0,.5,0],[.72,.3,.3,2],[-.55,-.45
 
 // ---------- grounds furniture ----------
 const G=OUT.gold,B=OUT.bronze
-const lantern=(b,x,y,z,s=1,c=OUT.glow)=>{ // hangs below (x,y,z)
- b.lathe([[.19*s,-.16*s],[.11*s,-.07*s],[0,-.01*s]],x,y,z,{n:8,c:G});b.lathe([[0,-.55*s],[.1*s,-.42*s],[.16*s,-.25*s],[.13*s,-.16*s]],x,y,z,{n:8,c,glow:true});gem(b,.045*s,.08*s,x,y-.6*s,z,{c:G})
- for(let i=0;i<4;i++){const a=PI/4+i*PI/2;curl(b,[[x+cos(a)*.14*s,y-.16*s,z+sin(a)*.14*s],[x+cos(a)*.175*s,y-.3*s,z+sin(a)*.175*s],[x+cos(a)*.06*s,y-.52*s,z+sin(a)*.06*s]],.012*s,B,3,3)}}
+const lantern=(b,x,y,z,s=1,c=OUT.glow)=>{ // hangs below (x,y,z): a closed flower, the light deep inside
+ hood(b,x,y,z,[[.23*s,-.5*s],[.19*s,-.24*s],[.03*s,-.02*s]],[OUT.pink,OUT.plum],c,{n:8,up:-.18*s,r:.08*s});hring(b,.23*s,.016*s,x,y-.5*s,z,{c:G,n:8})
+ for(let i=0;i<4;i++){const a=PI/4+i*PI/2;leaf(b,[x+cos(a)*.18*s,y-.36*s,z+sin(a)*.18*s],[x+cos(a)*.33*s,y-.66*s,z+sin(a)*.33*s],.1*s,OUT.pink,0)}}
 define('lamp_out',b=>{b.lathe([[.3,0],[.3,.12],[.2,.18],[.17,.5],[.09,.62]],0,0,0,{n:8,c:[OUT.dark,OUT.plum]});hring(b,.29,.03,0,.13,0,{c:G,n:8});hring(b,.17,.03,0,.5,0,{c:G,n:8})
  b.cyl(.085,3.9,0,2.5,0,{r2:.06,n:8,c:OUT.teal});for(const y of [1.2,3.3,4.45])hring(b,.09,.026,0,y,0,{c:G,n:8})
  for(const s of [-1,1]){curl(b,[[0,3.9,0],[s*.28,4.45,0],[s*.62,4.55,0],[s*.72,4.34,0]],.035,G,10,5);curl(b,[[0,3.45,0],[s*.24,3.75,0],[s*.45,3.85,0],[s*.38,3.66,0]],.022,B,8,4);lantern(b,s*.72,4.34,0,1)}

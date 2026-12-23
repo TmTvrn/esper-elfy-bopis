@@ -1,4 +1,5 @@
 // Where the crew spends a break: the games room, the tea kitchen, and three corners off the Underway streets.
+import {teaTiles} from './skin-staff.mjs'
 import * as T from 'three'
 import {ctx,V} from '../model.mjs'
 import {fit} from './walls.mjs'
@@ -32,7 +33,7 @@ const water=(b,x,z,ry)=>b.at(x,0,z,ry,()=>{b.slab(round(.86,1.5,.28),.06,0,1.35,
 const pot=(b,x,z,s,k)=>b.at(x,0,z,k,()=>{b.lathe([[.17,0],[.25,.12],[.27,.34],[.22,.42]],0,0,0,{c:[mix(SET[k%8],INK,.35),SET[k%8]],n:10});b.cyl(.2,.02,0,.39,0,{c:'#3a2c2c',n:10});for(let i=0;i<9;i++){const a=i*2.4,h=.75+.55*rnd(i+k*3),o=.16+.3*rnd(i+k),q=.055+.03*rnd(i);const u=cos(a),w=sin(a);b.slab([[0,0],[q,.35*h],[q*.9,.62*h],[0,h],[-q*.9,.62*h],[-q,.35*h]],.02,u*.09,.38,w*.09,{c:[['#1f6a56','#2f7565','#5b3f8f'][k%3],['#7cd08a','#b4e86a','#c98bff'][(i+k)%3]],ry:-a+PI/2,rx:-o})}},s)
 // Daylight that is none: a deep oval in the ceiling with a pale sky and a rim of leaves of metal.
 const sky=(b,x,h,z,r)=>{b.cyl(r,.05,x,h+.1,z,{c:['#fff6d8','#d8f4ff'],glow:true,n:24});b.ring(r+.05,.08,x,h+.05,z,{c:[WOOD2,ORG],rx:PI/2,n:24,m:6});for(let i=0;i<8;i++){const a=i*tau/8;b.bar([[x+r*cos(a),h+.06,z+r*sin(a)],[x+r*.2*cos(a+.5),h+.05,z+r*.2*sin(a+.5)]],.018,{c:WOOD2,n:4,seg:1})}b.ring(r*.2,.02,x,h+.05,z,{c:WOOD2,rx:PI/2,n:10,m:4})}
-const pendant=(b,x,h,z,c,top,s=1)=>{b.cyl(.012,top-h-.3,x,(top+h+.3)/2,z,{c:INK,n:4});b.lathe([[.34,0],[.31,.1],[.2,.24],[.05,.34]],x,h,z,{c:[c,mix(c,INK,.35)],n:12,s:[s,s,s]});b.ball(.14*s,x,h+.03,z,{c:['#fff0c0',WARM],glow:true,detail:1});b.ring(.34*s,.015,x,h,z,{c:POP,rx:PI/2,n:16,m:4})}
+const pendant=(b,x,h,z,c,top,s=1)=>{b.cyl(.012,top-h-.3,x,(top+h+.3)/2,z,{c:INK,n:4});b.lathe([[.34,0],[.31,.1],[.2,.24],[.05,.34]],x,h,z,{c:[c,mix(c,INK,.35)],n:12,s:[s,s,s]});b.lathe([[.1*s,.24*s],[.32*s,.01*s]],x,h,z,{c:['#6a3a20',WARM],glow:true,n:12});b.lathe([[0,.235*s],[.11*s,.235*s]],x,h,z,{c:'#fff0c0',glow:true,n:12});b.ring(.34*s,.015,x,h,z,{c:POP,rx:PI/2,n:16,m:4})}
 
 // ---- the games room ---------------------------------------------------------------------------------------------------
 const NAMES=[['Pikka',31],['Oomlo',28],['Vrill',27],['Tazzle',22],['Big Nob',19],['Sissel',14],['Wen & Wen',9],['The new one',1]]
@@ -103,10 +104,10 @@ export const BEANS=[[-61.75,48.25,-1.95],[-61.35,49.3,-1.6],[-61.75,50.4,-1.2],[
 
 // ---- the tea kitchen --------------------------------------------------------------------------------------------------
 export function crewTea({level='1',y=0}){
+ teaTiles({level,y})
  fit('tea|kitchen',b=>{
   b.at(-47.85,0,11.95,PI,()=>{ // front looks north; u runs west
-   // back: tiles, two shelves
-   for(let i=0;i<15;i++)for(let j=0;j<3;j++)b.box(.262,.2,.03,-2.4+i*.277,1.1+j*.215,.38,{c:['#2f8f92','#3fb0ac','#f7e7bf','#287d88',PEACH][(i*2+j*3)%5]})
+   // back: painted tiles (teaTiles in skin-staff.mjs), two shelves
    for(const [h,n] of[[1.76,13],[2.2,12]]){b.box(4.1,.05,.26,-.5,h,.27,{c:[WOOD2,WOOD]});b.box(4.0,.02,.03,-.5,h-.035,.16,{c:WARM,glow:true});for(let i=0;i<n;i++){const u=-2.36+i*3.75/n+.1,c=SET[(i*3+(h>2?2:0))%8],s=(i*5)%4;if(s===3){b.lathe([[.08,0],[.12,.08],[.11,.18],[.03,.24]],u,h+.03,.27,{c:[mix(c,INK,.3),c],n:9});b.ball(.025,u,h+.28,.27,{c:POP,gem:1});b.bar([[u-.1,h+.12,.27],[u-.17,h+.2,.27]],.016,{c,n:4})}else{const t=.16+.05*s;b.cyl(.075,t,u,h+.03+t/2,.27,{c:[mix(c,CREAM,.35),c],n:9});b.cyl(.08,.035,u,h+.045+t,.27,{c:[WOOD,INK,ORG][s],n:9})}}}
    for(const u of[-2.5,1.5])b.box(.06,1.3,.28,u,1.65,.27,{c:WOOD2})
    // cupboards with round doors

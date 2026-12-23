@@ -9,6 +9,7 @@
 // Group 'cave0' by day; 'night0' (shared with the other level 0 seats) for the warm lamps shown with the Night button.
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
+import {slateWall} from './park/skin-north.mjs'
 import basaltModUrl from './materials/m04-fossil-understone/m04-understone-basalt-mod-512.webp?inline'
 import basaltNormalUrl from './materials/m04-fossil-understone/m04-understone-basalt-normal-gl-512.png?inline'
 import basaltRoughUrl from './materials/m04-fossil-understone/m04-understone-basalt-roughness-512.webp?inline'
@@ -612,6 +613,7 @@ export default function build(){
  crag(west(-4.538,.082,61.32),1.28,2.66,3,6,82)
  crag(west(-4.561,1.64,60.074),.794,1.056,3,4,43)
  crag((u,v,d)=>[-4.7-u,.086+v,61.337-d],2.305,2.615,5,5,5)
+ slateWall(-7.2,-5.36,.1,2.5,61.28)                                              // painted slate in the plain recess behind the counter
  // Bespoke cantilevered mineral specimen ledges & 5-spike multi-hue crystal clusters
  // Strictly outside z in [57.0, 60.0] and well clear of the Fossil Dig skull.
  const specimenLedges=[

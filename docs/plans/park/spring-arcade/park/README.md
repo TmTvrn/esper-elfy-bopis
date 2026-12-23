@@ -119,6 +119,7 @@ The parts every land uses.
 | [north-gate.mjs](north-gate.mjs) | East Gate: the claim desk and its hatch, two staffed tills, two pay posts and the arch out to the Rail. |
 | [north-ink.mjs](north-ink.mjs) | Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it. |
 | [north-lean.mjs](north-lean.mjs) | The northern builds, drawn with fewer triangles where nobody can tell from three metres: thin rods get four sides, small blocks lose their cut edges, thin hoops three sides and beads eight faces. |
+| [north-marks.mjs](north-marks.mjs) | Three lands you know from a postage stamp, by one large shape each: a drop of ink caught on a paper moon (Ink Arcade), a game piece as tall as the room that leans over the table to throw (Game Night), |
 | [north-relief.mjs](north-relief.mjs) | The last blank walls of the north: the freight yard by night above the Relay steps, the enamel line map in the lift passage, three lit boxes in the cliff of Crawler Canyon, and the marks that feet leave. |
 | [north-rooms.mjs](north-rooms.mjs) | Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by the freight lift, and the big wheel at the back of Cycles. |
 | [north-survey.mjs](north-survey.mjs) | The dig crew's survey of the sleeping machine in Understone, drawn life size on six dark boards across from the real one. |
@@ -233,7 +234,7 @@ The parts every land uses.
 | [map-art.mjs](map-art.mjs) | The park map's drawings: the Outside sheet as a souvenir map, and the pictograms and land crests the signs use. |
 | [near.mjs](near.mjs) | Test pictures only: ?near=x,z,r keeps what stands within r metres of a spot and drops the rest of the park, so one corner opens faster and in far less memory. |
 | [page.mjs](page.mjs) | The page round the park: the opening card, the control bar's panels, the map, the Places list and the name of each land as you cross into it. |
-| [passport.mjs](passport.mjs) | The park passport: a stamp for each land, the friends greeted and the prizes found. |
+| [passport.mjs](passport.mjs) | The park passport: a stamp for each land, the friends greeted, the prizes found and the buttons pressed. |
 | [quick.mjs](quick.mjs) | Draw only what can be seen. Built from the scene at load, with no lists of objects, so it follows whatever is built. |
 | [relocate.mjs](relocate.mjs) | Every finished room was modelled at fixed plan coordinates. |
 | [stamps.mjs](stamps.mjs) | The visitor's passport has a post in every land: a slim pedestal, an ink pad on its slanted top and a brass stamp on a sprung arm whose head carries the land's crest. |
@@ -252,3 +253,26 @@ Run by hand; the results are kept.
 | [index.py](index.py) | Writes README.md in this folder: which file draws what, taken from the first comment of every file. |
 | [minis-bake.mjs](minis-bake.mjs) | Shelf-size copies of the Pond Pals sculpts for the Cast Parade gondola, a few hundred triangles each. |
 | [worn.py](worn.py) | Where the floor is worn. Guests and crew walk from every way in to every counter, shelf, seat and doorway by the easiest path, each with small whims of their own; the paths are counted and saved as one small picture that the floor shader reads (park/worn.mjs). |
+
+## Also here
+
+| File | |
+|---|---|
+| [clearance.mjs](clearance.mjs) | Freight and trains share one piece of sky: the Night Circuit bends round the dock. |
+| [friends.mjs](friends.mjs) | Where each friend of the park stands on skins/friends.webp: [x, y, size] in pixels. |
+| [friends.py](friends.py) | Bakes the album of the park's friends: park/skins/friends.webp and park/friends.mjs. |
+| [gallery.mjs](gallery.mjs) | The Hall of Friends, between Sky Gate and the Spring: thirty-five square portraits of Steven's Save Sparky cast. |
+| [green.mjs](green.mjs) | Green that found its own way. Three parts: 1 spill(): every planter and potted tree in the plan gets growth that hangs over its rim. |
+| [letters-land.mjs](letters-land.mjs) | Each land writes its names in letters of its own: pipes that drip, crates stencilled for the railway, runes cut in stone. |
+| [mended.mjs](mended.mjs) | Old damage, mended by hand. One place per land: something broke long ago and somebody who lives there put it right with what they had. |
+| [railscreen.mjs](railscreen.mjs) | The screen between the line and the freight yard: modules of planted scaffold, containers painted as scenery and a painted cloth, on the yard side of the viaduct where the train swings round the apron. |
+| [skin-crew.mjs](skin-crew.mjs) | Painted surfaces on the crew's side: six of Local Astra's originals, each on the one thing it was made for. |
+| [skin-loop.mjs](skin-loop.mjs) | Four paintings on the Loop and in the Attic: an inlaid panel in the apron of the Midway bandstand, the sundial round the chime post of the Clock Garden, the lining of the seven bays in the Figure Vault, and the quilts round the reading pit. |
+| [skin-north.mjs](skin-north.mjs) | Five paintings fitted to real things in the north: the canyon awning, the planked stage, the ring field under the loop, the sand of the dig tray and the slate at the back of Understone. |
+| [skin-out.mjs](skin-out.mjs) | Four of Local Astra's paintings outdoors: embossed copper round the Tanglefin's hull, quay timber on the freight wharf, the wake terrazzo on the ferry landing and forest canvas with the VEYR Scout family. |
+| [skin-staff.mjs](skin-staff.mjs) | The painted tiles of the crew's tea kitchen, and the sample for every other painting: look at the place, choose the real size, let something real cover each free edge, darken what lies in shade. |
+| [skins.mjs](skins.mjs) | Painted surfaces: tiles, cloth, inlay and planks from Local Astra's twenty originals (art-source/environment/nb3/worlds and crew). |
+| [stair-chain.mjs](stair-chain.mjs) | The two openings beside the south-east stair, one above the other: from the Attic the eye falls through the Loop to the Station. |
+| [tryit.mjs](tryit.mjs) | Something to try in every room (guide 19.3). |
+| [windows.mjs](windows.mjs) | What stands in the shop windows of park/walls.mjs. |
+| [yardrock.mjs](yardrock.mjs) | Close work on the rock that stands behind the freight dock: ledges that follow the dipping beds, a spring line under the lowest one, and tufts where soil has lodged. |

@@ -3,6 +3,7 @@
 import {ctx} from '../model.mjs'
 import {mountain} from './mountain.mjs'
 import {shelfwalk} from './shelfwalk.mjs'
+import {railscreen} from './railscreen.mjs'
 import {shore} from './shore.mjs'
 import {lake} from './lake.mjs'
 import {lakelife} from './lakelife.mjs'
@@ -19,6 +20,7 @@ import './folk.mjs'
 export function landOut(){
  mountain()
  shelfwalk()
+ railscreen()
  roofs()
  rail()
  carpark()

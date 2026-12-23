@@ -69,12 +69,19 @@ def rooms_():
         if q['l']=='G' and q['k']=='lift':q['door']='n'
     for x in (-35.1,-25.06):solid('G','rail',[x,63.45,.16,6.1],.75,'house')
     for x in (-34.9,-28.4):solid('G','rail',[x,63.45,3.3,.2],.75,'house')
+    solid('0','rock',[-5.75,63.3,1.65,5.74],1.5,'dig');solid('0','rock',[-4.59,69.04,.49,.58],2,'dig')   # fallen rock: the slot behind the Fossil Dig outcrop
+    solid('0','rail',[-36.51,36.35,.12,.49],1.05,'goo')   # a rail shuts the slot between the sluice and the Mondomold stand
+    # The Reed baths washroom row stands off the fern shelves: 1.4 m between them (fittings.mjs and care.mjs draw it the same way).
+    for q in solids:
+        x,z,w,d=q['b']
+        if q['k']=='stall' and q['l'] in '12' and z==42.25 and x<-13:
+            q['b']=[round(-24.95+round((x+25.7)/1.38)*1.3,2),z,1.27,d] if x<-18.9 else [-18.45 if x<-17 else -16.22,z,w,d]
     solid('1','bench',[-18.35,37.5,1.5,.85],1,'mender');solid('1','post',[18.95,16.8,.4,.4],1.7,'height');solid('1','easel',[-15.85,12.6,.8,.6],1.3,'pot')
     solid('1','settee',[-30.75,25.9,.62,8],.75,'cove');solid('1','settee',[-29.65,25.15,3.4,.68],1.1,'cove')
     # the orchard trunks on the dining room's south wall are solid to the glass
     for x in (-10.5,-6,6,10.5,15,19.5):solid('1','trunk',[x-1.05,0,min(2.1,20.5-x+1.05),1.25],4,'orchard')
     solid('1','oven',[-19,12.0,3.1,.3],5,'window');solid('1','oven',[-18.65,10.24,2.65,.2],2.5,'back');solid('1','oven',[-16,10.24,.1,1.75],2.5,'end');solid('1','booth',[33.8,45.3,1.3,1.3],2.6,'backstage');solid('1','worklight',[26.5,49.35,.5,.5],2.2,'backstage');solid('1','counter',[28.0,43.1,3.8,.6],1,'backstage');solid('1','desk',[-30.15,58.45,2.7,.75],1.1,'tickets');solid('1','rail',[-25.15,59.1,1.4,.5],1.7,'coats');solid('1','basin',[-25.65,40.9,.85,.85],1,'marble')
-    for x,z in ((35.34,14.4),(35.34,13.5),(35.34,12.6)):solid('1','stool',[x-.22,z-.22,.44,.44],.45,'puppets')
+    for x,z in ((35.34,14.4),):solid('1','stool',[x-.22,z-.22,.44,.44],.45,'puppets')
     solid('G','stand',[-27.6,60.4,4.75,1.4],2.8,'Split Grins')
     solid('G','stand',[-22.8,72.3,2.6,1.4],3.4,'Exit window')
     for z,h in ((64.95,.45),(66.45,.3)): # the steps between the raised rows
@@ -124,8 +131,8 @@ def walls_():
     f('clock',(-14,42),(-14,47.9),5.45,'living')
     f('midway',(-32,60),(-19,60),3.3,'relief')                            # Grin side of the foyer, until the playbill arcade stands
     f('collect',(5,56),(5,48),5.45,'relief');f('collect',(5,60),(5,56.05),3.3,'niche');f('collect',(16,51.3),(16,56),5.45,'niche')
-    f('collect',(-7,60.2),(-7,69.4),3.3,'shop');f('collect',(-7,72.6),(-7,80),3.3,'shop')
-    f('collect',(-2.4,76.1),(-2.4,71.5),3.3,'shop');f('collect',(-2.4,67.5),(-2.4,63),3.3,'shop')
+    f('collect',(-7,60.2),(-7,69.4),3.3,'shop');f('collect',(-7,72.6),(-7,80),3.3,'gallery')
+    f('collect',(-2.4,76.1),(-2.4,71.5),3.3,'gallery');f('collect',(-2.4,67.5),(-2.4,63),3.3,'shop')
     f('collect',(-2.4,63),(7,63),3.3,'niche');f('collect',(7,63),(7,71.2),3.3,'shop');f('collect',(7,74.2),(7,76.1),3.3,'plain')
     f('collect',(-2.4,78.25),(-2.4,76.1),3.3,'plain');f('collect',(4.75,78.25),(-2.4,78.25),3.3,'relief')
     f('collect',(13.8,56),(5,56),3.3,'plain');f('collect',(-7,80),(-19,80),3.3,'relief')
@@ -157,7 +164,7 @@ def small_():
     p('map',Q,4.4,83.3,N);p('clock',Q,-13,83,N);p('bench',Q,-10.7,82.6,N);p('bench',Q,1.3,82.6,N);p('bench',Q,9.6,84.6,N);p('planter',Q,-13,86.6,N);p('planter',Q,13,86.6,N)
     p('aed',Q,3.6,78.95,N);p('bench',Q,1,79.1,N);p('bin1',Q,2.6,79,N)
     p('tree',Q,-1,56.4);p('perch',Q,.7,56.4,E_);p('perch',Q,-2.7,56.4,W_);p('perch',Q,-1,54.7,S_);p('perch',Q,-1,58.1,N)
-    p('bin',Q,-6.1,53.2,E_);p('clock',Q,-4.3,52.5,N);p('map',Q,0,52.65,N)
+    p('bin',Q,-6.1,53.2,E_);p('clock',Q,-1.2,52.5,N);p('map',Q,0,52.65,N)
     p('water',Q,2.6,52.7,N)
     p('bench',Q,14.5,62.8,E_);[p('bench',Q,14.6,z,W_) for z in (65.4,68)]    # two face the walk, so a wheelchair can stop beside them
     p('bin',Q,8.2,69.6);p('tree',Q,10.4,67.6);p('perch',Q,10.4,66,S_);p('perch',Q,10.4,69.2,N);p('lamp',Q,12.8,71.6);p('planter',Q,12.5,60.6,E_);p('bin1',Q,17.4,58.4,S_)
@@ -168,26 +175,26 @@ def small_():
         p('fig_'+who,Q,-1.35+1.58*i,63.93,N-.5,y=.64+(.14 if i>1 else 0)+(.14 if i>3 else 0),s=k)
     for x,z in ((-.2,65.6),(-.2,69.5),(.4,73),(4.9,65.4),(4.9,69),(4.6,72.6)):p('pendant',Q,x,z,y=3.55)
     # Hushed Cove: low lanterns in place of ceiling tubes
-    for x,z in ((-29.4,26.8),(-26.4,28.2),(-28.6,31),(-26.2,33.6)):p('pendant',C,x,z,y=3.1)
+    for x,z in ((-29.4,26.8),(-26.4,28.2),(-28.6,31),(-28.2,33.4)):p('pendant',C,x,z,y=3.1)
     # Clockwork Row
     p('bin1',C,-21.1,59.4);p('bin',C,-31.2,59.3,S_);put('crew_clerk_serve','','1',-28.9,59.35,S_);p('map',C,-26,59.2,S_)
     p('safety',C,-19.9,59.3,S_);p('clock',C,-11,51.6,N);p('water',C,-12.5,51.7,N)
     p('bench',C,-23.55,41.1);p('bench',C,-20.6,41.1);p('bin',C,-18.3,41.1);p('planter',C,-28.6,38.2,S_)
     p('bin',C,-31.2,37.4,S_)
     p('lamp',C,-24.4,33.2)
-    for x,z in ((-24.9,39.9),(-17.6,40),(-28.2,37.4),(-18.3,38.2),(-24.6,37.8),(-15.8,37.6),(-21.4,53.6),(-29,54),(-35,53.4),(-38,45)):p('pendant',C,x,z,y=3.5)
+    for x,z in ((-24.9,39.9),(-17.6,40),(-26.6,36.6),(-18.3,38.2),(-24.6,37.8),(-15.8,37.6),(-21.4,53.6),(-29,54),(-35,53.4),(-38,45)):p('pendant',C,x,z,y=3.5)
     p('bench',C,-22.6,59.1,S_);p('tree',C,-30.8,43.2);p('safety',C,-35,37.4,S_);p('water',C,-34.95,45.6,E_);p('map',C,-23.2,31.85,N)
     # Canopy Market
     p('tray',M,-12.6,8.1,N);p('wash',M,-10.7,8.15,N);p('water',M,-9.2,8.15,N);p('bin1',M,-7,8.1);p('bin',M,19.4,8.2,N)
     p('bin',M,-16.6,19.6,E_);p('planter',M,-13.8,14.6,E_);p('perch',M,-16.7,21.3,E_);p('bench',M,-27.6,24.3,S_)
-    p('bin',M,-31.9,19.4,S_);p('safety',M,-14.6,12.75,N);p('cartbay',M,-35.4,19.05);p('sconce',M,-39.85,11.2,E_,y=2.2);p('sconce',M,-39.85,14.6,E_,y=2.2);p('perch',M,-33.4,19.55,S_);p('perch',C,-36.6,53);p('clock',M,-17.4,22.6)
+    p('bin',M,-31.9,19.4,S_);p('safety',M,-14.6,12.75,N);p('cartbay',M,-35.4,19.05);p('sconce',M,-39.85,11.57,E_,y=2.2);p('sconce',M,-39.85,14.03,E_,y=2.2);p('perch',M,-33.4,19.55,S_);p('perch',C,-36.6,53);p('clock',M,-19.2,22.8)
     for x in (-8,-1,6,13.2):p('lamp',M,x,8)
     p('bench',M,-4.4,8.1,N);p('bench',M,2.6,8.1,N);p('bin',M,4.6,8.1,N);p('planter',M,.6,8.1,N);p('bench',M,9.4,8.1,N);p('planter',M,11.4,8.1,N)
     p('map',M,15.7,12.4,N);p('tree',M,18.6,13.6)
     put('fig_big_oven','','1',-17.4,11.22,N,s=.85);put('crew_picker_reach','','1',-18.62,11.1,N+.5)
     # Showground
     p('bin',G,21.2,12.6,N);p('safety',G,27.6,15.4,N);p('bin',G,38.9,20.6,W_)
-    p('bench',G,38.9,12.4,W_);p('bin1',G,38.9,10.6,W_);p('tree',G,28.1,21.9);p('planter',G,38.9,23,W_)
+    p('bench',G,38.9,18.75,W_);p('bin1',G,38.9,10.6,W_);p('tree',G,28.1,21.9);p('planter',G,38.9,23,W_)
     p('bin',G,25.5,32.4,W_);p('map',G,20.2,32.2,N);p('clock',G,18.6,41.6);p('tree',G,17.4,33.6);p('lamp',G,24.9,34.4);p('bin1',G,17.4,23.6);p('lamp',G,24.9,37)
     p('water',G,24.9,40.6,W_);p('bin',G,24.6,43.6,S_)
     p('cartbay',G,39.05,38.6,W_);p('bin',G,17.8,43.4);p('bin1',G,38.9,35.2,W_);p('perch',G,16.8,36);p('perch',G,16.8,37.6);
@@ -204,8 +211,8 @@ def small_():
     p('aed',Q,-6.3,47.7);p('aed',G,25.1,42.2,W_);p('aed',M,-25.2,24.4,S_);p('water',Q,8.6,86.4,N);p('bin1',Q,-1.9,68);p('map',M,-22.2,24.15,S_);p('water',G,24.6,29.6,E_);p('bin',Q,4.6,46.7);p('bin1',C,-18.2,72);p('clock',G,25.9,13.2)
 def signs_():
     s=lambda kind,land,x,y,z,ang,text='',**k:signs.append(dict(kind=kind,land=land,level='1',x=x,y=y,z=z,ang=ang,text=text,**k))
-    s('shop','market',-24,4.15,12.75,N,'Sky Canteen')
-    s('shop','market',-17.45,4.12,12.36,N,'Open Oven',w=2.2)
+    s('shop','market',-24,4.5,12.75,N,'Sky Canteen')
+    s('shop','market',-17.45,4.5,12.36,N,'Open Oven',w=2.2)
     s('shop','clock',-30.7,4.3,38.95,0,'Clock Garden');s('shop','clock',-17.5,3.66,52.1,N,'Reed Baths')
     s('shop','collect',-7.95,4.13,48.46,0,'Vault Cross',w=2.2);s('shop','tide',-7.95,4.13,50.74,N,'The Spring',w=2.2)
     s('shop','collect',-4.7,3.42,82.5,N,'Sky Gate',w=4.6);s('shop','collect',-4.7,3.42,81.8,0,'Sky Train',w=4.6)
@@ -293,3 +300,22 @@ def jobs_():
         put('switch',land,'1',x,z,a);job('power','1',x+.7*sin(a),z-.7*cos(a),a+pi,name,land=land)
     j('wind',-21.2,33.05,N,'Wind the parade table');j('fix',-30,69.8,N,'Oil the chattering teeth','G');j('fix',-22.2,70.5,N,'Close the exit drape','G')
 tau=2*pi
+def openings():
+    """Beside the south-east stair one can look a floor up and a floor down: the same opening in the Loop's floor and the Attic's. Runs after every
+    area is laid, because it also cuts the Station's ceiling and must leave the Attic's roof whole."""
+    from shapely.geometry import Polygon
+    b=[37.9,11.55,1.8,1.8];x,z,w,d=b;cut=[[x,z],[x+w,z],[x+w,z+d],[x,z+d]];mid=Point(x+w/2,z+d/2)
+    parts.append(dict(kind='opening',level='2',x=x+w/2,z=z+d/2,ang=0,b=b))
+    for q in lands:
+        if not Polygon(q['outline'],q['holes']).buffer(0).contains(mid):continue
+        floor,lid=q.get('floor',True),q.get('ceil')
+        if floor and q['level'] in '12':
+            old=list(q['holes']);q['holes'].append(cut)
+            if lid and q['level']=='2':lid['holes']=old
+        elif lid and q['level'] in '01':lid['holes']=q['holes']+[cut]
+    # The acrobats hang before the east side of the stair front, so both signs stand on the west side, the way up and down above the refuge.
+    for q in signs:
+        if q['kind']=='stairs' and q['level'] in '12' and q['x']==39.43 and q['z']==9.2:q['x'],q['y']=36.07,2.36
+    for l in '12':
+        holes[l].append(b)
+        for r in ([x-.1,z-.1,w+.2,.1],[x-.1,z+d,w+.2,.1],[x-.1,z,.1,d]):solid(l,'rail',[round(v,2) for v in r],1.1,'opening')

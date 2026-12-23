@@ -3,6 +3,7 @@
 import {place,define,mix,PI,tau,sin,cos,NORTH,SOUTH,EAST,WEST} from './kit.mjs'
 import {fall,ring as swirl} from './water.mjs'
 import {hero,mover} from './loop-kit.mjs'
+import {wakeInlay} from './skin-out.mjs'
 import {OUT} from './props-out.mjs'
 import {crowd} from './people.mjs'
 import {sign} from './signage.mjs'
@@ -268,6 +269,7 @@ function landing(){
   // A compass of coloured stone in the middle: gold points to the four berths, teal between them.
   for(let i=0;i<24;i++){const a=i*tau/24,c=(i+1)*tau/24;for(const [r0,r1,q] of [[0,R*.98,'#4b3a76'],[R*.98,R*1.1,'#e8ae48'],[R*1.1,R+.62,i%2?'#cf8f84':'#e9b591']])flat([cx+cos(a)*r0,Y,cz+sin(a)*r0],[cx+cos(a)*r1,Y,cz+sin(a)*r1],[cx+cos(c)*r1,Y,cz+sin(c)*r1],[cx+cos(c)*r0,Y,cz+sin(c)*r0],q)}
   for(let i=0;i<8;i++){const a=i*tau/8+PI/2,r=i%2?R*.62:R*.94,w=.32,p=[cx+cos(a)*r,Y+.012,cz+sin(a)*r];for(const s of [-1,1]){const q=[cx+cos(a+s*PI/8)*w*1.5,Y+.012,cz+sin(a+s*PI/8)*w*1.5],o=[cx,Y+.012,cz];s<0?b.tri(o,q,p,{c:i%2?'#1f8f96':'#f1bf5c'}):b.tri(o,p,q,{c:i%2?'#46c4bd':'#ffe2a0'})}}
+  wakeInlay(cx,Y,cz,R+.62)   // the wake round the compass (park/skin-out.mjs)
   // Edge stones, open where the paths leave.
   const edge=(x0,z0,x1,z1)=>{const l=Math.hypot(x1-x0,z1-z0),n=Math.round(l/.95),ry=Math.atan2(x1-x0,-(z1-z0));for(let i=0;i<n;i++){const t=(i+.5)/n;b.box(.26,.22,l/n*.94,x0+(x1-x0)*t,.05,z0+(z1-z0)*t,{c:i%2?'#6a5490':'#856cab',ry,bevel:.035})}}
   edge(X0-.13,-36.4,X0-.13,Z1);edge(X0,Z1+.13,X1,Z1+.13);edge(X1+.13,Z0,X1+.13,-32.4);edge(X1+.13,-29,X1+.13,Z1)

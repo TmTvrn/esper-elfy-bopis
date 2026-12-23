@@ -5,6 +5,7 @@
 //   Pendulum Moon, Gear Bloom), crosses the north opening on a hung bridge and drops down a glass chute into a child-height catch bowl.
 //   Loopworks gearing (schedule row set-loop, "gearing into marble wall") fills the east gallery panel above the L3/W run.
 // Groups: 'clock1' by day, 'night1' for lights shown with the Night button (the level cut keeps both).
+import {sunDial} from './park/skin-loop.mjs'
 import * as T from 'three'
 // Approved transparent marks from the shelf-atlas print masters.
 import windwonder from '../../../../art-source/shelf-atlas/display-lab/prints/logos/windwonder.webp?inline'
@@ -1223,6 +1224,7 @@ export default function build(){
   block(-30.75,.019,46.27,.86,.006,.16,'#ffb051')
   aura.halo((u,v)=>[-30.16+u*.55,.024,47.32+v*1.15],1.0,'#ffae42',.22,14)
   aura.halo((u,v)=>[-30.75+u*.62,.024,46.18+v*.42],1.0,'#ffae42',.18,12)
+  sunDial({x:CX,y:FL,z:CZ,foot:.56,ring:(r,w,c,h)=>hoop((u,v)=>[CX+u,h,CZ+v],r,w,c,48)})
   for(const [x,z,r] of [[CX,CZ,.577],[-27.25,50.7,.454]]){
    foot([x,.018,z],r,'#733c45',1.16)
    ring([x,.021,z],r*.932,.027,hot,20)

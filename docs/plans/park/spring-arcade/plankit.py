@@ -139,7 +139,7 @@ def seams(least=1.2):
 SIZE=dict(songstone=(.54,.54),bin=(1.55,.66),bin1=(.62,.62),bench=(2.1,.72),perch=(.62,.62),lamp=(.5,.5),planter=(1.7,.75),tree=(1.5,1.5),stall=(2.9,1.6),
     water=(1.1,.55),wash=(1.5,.6),tray=(1.6,.7),clock=(.6,.6),map=(1.7,.35),post=(.5,.5),safety=(.9,.35),aed=(.5,.3),cartbay=(2.4,1.8),bell=(.5,.5),switch=(.6,.3),
     pendant=None,basket=None,sconce=None,arm=None,rail=(2,.12),railpost=(.12,.12),queue=(1.5,.35),
-    plinth=(1,1),case=(1.1,.8),dome=(.65,.65),podium=(2.4,2.4),stamp=(.55,.5),seedling=(.55,.55))
+    plinth=(1,1),case=(1.1,.8),dome=(.65,.65),podium=(2.4,2.4),stamp=(.55,.5),seedling=(.55,.55),brushbloom=(.8,.8),dicebush=(.8,.8),pompalm=(.8,.8),**{'try':(1.2,.6)})
 def put(kind,land,level,x,z,ang=0,y=0,s=1,wall=False):
     """One kit part. Anything that stands on the floor is checked against routes, doors and its neighbours in verify.py."""
     props.append([f'{kind}_{land}' if land else kind,level,round(x,3),round(z,3),round(ang,4),y,s])

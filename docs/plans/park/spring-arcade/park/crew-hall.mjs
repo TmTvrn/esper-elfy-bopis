@@ -77,7 +77,8 @@ export function dockHallRoom({level='0',y=0}){
  },'crew',level,0,y,0,0,false)
  // hanging step plates: number, picture of the step, word
  for(const [n,word,x,h,z,a] of[['1','Berth',-65.6,5.15,73.5,PI/2],['2','Check',-60,5.0,65.5,0],['3','Cage',-54.6,5.35,67.6,0],['4','Lifts',-48.4,5.0,61.6,0]]){
-   fit('hall|step',b=>{b.slab([[-1.1,.62],[1.1,.62],[1.35,0],[1.1,-.62],[-1.1,-.62],[-1.35,0]],.16,0,0,0,{c:[ORANGE,'#ffb56e']});b.slab([[-1.02,.53],[1.02,.53],[1.22,0],[1.02,-.53],[-1.02,-.53],[-1.22,0]],.2,0,0,0,{c:INK});for(const s of[-1,1]){b.cyl(.03,6.6,s*.8,3.9,0,{c:INK,n:5});b.box(.3,.06,.1,s*.8,.66,0,{c:POP});for(const f of[-1,1])b.ball(.07,s*1.14,0,f*.13,{c:WARM,glow:true,gem:1})}},'crew',level,x,y+h,z,a,false)
+   const up=n==='4'?4.4:6.6   // the last plate hangs from the low roof under the train line
+   fit('hall|step'+up,b=>{b.slab([[-1.1,.62],[1.1,.62],[1.35,0],[1.1,-.62],[-1.1,-.62],[-1.35,0]],.16,0,0,0,{c:[ORANGE,'#ffb56e']});b.slab([[-1.02,.53],[1.02,.53],[1.22,0],[1.02,-.53],[-1.02,-.53],[-1.22,0]],.2,0,0,0,{c:INK});for(const s of[-1,1]){b.cyl(.03,up,s*.8,.6+up/2,0,{c:INK,n:5});b.box(.3,.06,.1,s*.8,.66,0,{c:POP});for(const f of[-1,1])b.ball(.07,s*1.14,0,f*.13,{c:WARM,glow:true,gem:1})}},'crew',level,x,y+h,z,a,false)
    for(const f of[0,PI])board({key:'step'+n,level,x,y:y+h,z,ang:a+f,p:{x:0,y:0,w:1.96,h:.94,z:-.11},px:220,draw:(g,W,H,L)=>{g.fillStyle='#ffb52e';g.beginPath();g.arc(H*.52,H/2,H*.4,0,7);g.fill();L(g,n,H*.52,H/2,H*.46,H*.6,INK,'#ffb52e','#ffb52e');L(g,word,H*1.06,H/2,H*.32,W*.48,'#fff4da','#1c1826','#1c1826','left')}})
  }
  // big numerals on the curtains and beside each door, read from the far side of the yard

@@ -135,6 +135,14 @@ function faceNormals(P){
  }
  return N
 }
+// A lamp you never look into: prof is the shade's outside from the rim up ([radius,height] pairs), inside it a painted lining
+// that darkens towards the rim, and the light itself as a small disc at height up, facing down.
+export function shade(b,x,y,z,prof,c,glow,o={}){
+ const [R,h]=prof[0],top=prof.at(-1),up=o.up??(h+(top[1]-h)*.8),n=o.n||8,t={n,rx:o.rx,ry:o.ry,rz:o.rz,s:o.s},r=o.r||R*.4
+ b.lathe(prof,x,y,z,{...t,c})
+ b.lathe([[r,up],[R*.96,h]],x,y,z,{...t,glow:true,c:[mix(glow,o.lining||'#4a1f1c',.86),mix(glow,'#a8562a',.55)]})
+ b.lathe([[0,up],[r,up]],x,y,z,{...t,glow:true,c:glow})
+}
 // define('bin_tide', b=>{...}) once; place('bin_tide','0',x,y,z,ang) as often as the plan likes.
 export function define(name,build,opt={}){if(models.has(name))console.warn('Prop defined twice:',name);else models.set(name,{build,opt,geo:null})}
 export const defined=()=>[...models.keys()]

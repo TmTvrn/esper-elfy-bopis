@@ -3,6 +3,7 @@
 // Reading order from the freight road: working stone-and-timber quay (the 30%), soft planted banks and the breakwater
 // ridge (the 60%), one coral and amber accent in lamps, buoys and the lighthouse (the 10%).
 // Coordinates are plan metres: x east, height, north. ANCHOR.basin is [x,z,w,d] with the origin at the south-west corner.
+import {quayTimber} from './park/skin-out.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 
@@ -606,6 +607,7 @@ function quay(){
  pad([X1,Z0+4,1.8,BD-4],QY-.2,.2,TIM[2])
  slab('x',X1+1.8,X1+4.4,Z0+4+(BD-4)/2,BD-4,QY,.02,.24,'#8c7ea5')
  for(let z=Z0+4;z<Z1;z+=2.4)box(X1+.55,QY+.012,z+1.2,.2,.012,1.3,CORAL)
+ quayTimber({X0,X1,Z0,Z1,QY})
  // the quay link at x -114..-112: flush ramp to the apron (y 0.04) + SE corner fill, with water-edge guardrail
  pad([X1,Z0-4.8,2,4.8],-.22,.24,'#8c7ea5')
  slab('x',X1,X1+2,Z0+2,4,QY,.04,.24,'#8c7ea5')

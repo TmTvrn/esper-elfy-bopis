@@ -57,12 +57,12 @@ function paperLane(){
  // seven strings cross the lane, four folded lanterns on each, no two alike in a row; the first leaves the gate's name free
  for(let k=0;k<7;k++){const x=-7.4+k*4.1,p=t=>[x+1.1*t,F+4.7-1.15*sin(PI*t),lerp(.9,12.3,t)]
    b.bar(Array.from({length:9},(_,i)=>p(i/8)),.012,{c:'#6b4632',n:4,seg:16})
-   for(let i=0;i<4;i++){const [u,y,v]=p(!k&&i===3?.965:(i+.8)/4.6),c=col[(k*2+i)%6],n=[6,8,5,7][(i+k)%4],h=.34+.16*hash(k,i),r=.2+.07*hash(i,k),f=(i+k)%3
+   for(let i=0;i<4;i++){const [u,y,v]=p(k?(i+.8)/4.6:[.1,.25,.4,.965][i]),c=col[(k*2+i)%6],n=[6,8,5,7][(i+k)%4],h=.34+.16*hash(k,i),r=.2+.07*hash(i,k),f=(i+k)%3
      const pr=f===0?[[.06,-h],[r,-h*.55],[r*.72,-h*.3],[r,0],[r*.72,h*.3],[r,h*.55],[.06,h]]:f===1?[[.05,-h],[r*1.25,-.05],[.05,h]]:[[r*.55,-h*.8],[r*1.05,-h*.35],[r*1.05,h*.35],[r*.55,h*.8]]
      b.lathe(pr,u,y-h-.18,v,{n,c:[mix(c,'#7a2c3a',.25),mix(c,'#fff6da',.35)],glow:true});for(const q of [-1,1])b.lathe([[.085,0],[.085,.05]],u,y-h-.2+q*h,v,{n:6,c:'#5a3426'});b.bar([[u,y,v],[u,y-.2,v]],.008,{c:GOLD,n:4,seg:2});b.bar([[u,y-2*h-.2,v],[u,y-2*h-.45,v]],.014,{c:'#d9483b',n:4,seg:2})}
  }
  // two folded houses a child can walk through; walls are creased card, roofs are pleated
- for(const [x,z,k] of [[-6.4,4.9,0],[-2.9,4.9,1]])b.at(x,F,z,PI,()=>{
+ for(const [x,z,k] of [[-6.4,4.9,0],[-2.9,3.9,1]])b.at(x,F,z,PI,()=>{
    const W=1.15,D=.95,H=1.75,c=k?'#8fd0d6':'#ffb7a6',rf=k?'#e0665a':'#3f8f9a'
    for(const s of [-1,1])for(let i=0;i<4;i++){const z0=lerp(-D,D,i/4),z1=lerp(-D,D,(i+1)/4),m=(z0+z1)/2,q=(z,o)=>[[s*(W+o),0,z],[s*(W+o),H,z]],[a,d]=q(z0,0),[e,f]=q(m,.09),[g,h]=q(z1,0),c2=mix(c,'#ffffff',.25);both(b,a,e,f,{c});both(b,a,f,d,{c});both(b,e,g,h,{c:c2});both(b,e,h,f,{c:c2})}
    for(const f of [-1,1]){const Z=f*D,arch=[];for(let i=0;i<=10;i++){const a=PI*i/10;arch.push([.62*cos(a),1.02+.45*sin(a)])}

@@ -227,7 +227,7 @@ const FLOOR={
   const blocks=(c,m,x0,y0,x1,y1,color,joint)=>{const s=PX/8
    for(let i=Math.floor(x0/s);i*s<x1;i++)for(let k=Math.floor(y0/s);k*s<y1;k++)for(let n=0;n<3;n++){const v=(i+k)&1,x=i*s+(v?n*s/3:0),y=k*s+(v?0:n*s/3),w=v?s/3:s,h=v?s:s/3
      const p=rr(x,y,w,h,3);P.fill(c,m,p,tone(color,(hash((i+8)%8*8+(k+8)%8,n)-.5)*.09+(v?.025:-.025)),'stone');P.line(c,m,p,joint,3,'joint')}}
-  const dark=mix(a,'#0e1514',.3),pale='#6d584a'
+  const dark=mix(a,'#0e1514',.25),pale='#3f7466'
   P.wrap((c,m)=>blocks(c,m,0,0,PX,PX,dark,j))
   const gear=(x,y,R,n,turn,color)=>P.wrap((c,m)=>{const pts=[],tooth=R*.13;for(let i=0;i<n;i++){const q=turn+i*tau/n,d=tau/n;for(const [f,r] of [[0,R-tooth],[.16,R],[.46,R],[.62,R-tooth]])pts.push([x+r*cos(q+f*d),y+r*sin(q+f*d)])}
    const p=poly(pts);P.line(c,m,p,j,30,'joint')
@@ -237,7 +237,7 @@ const FLOOR={
    for(let i=0;i<6;i++){const q=turn+i*tau/6+.14,e=q+tau/6-.28,h=new Path2D();h.arc(x,y,R*.66,q,e);h.arc(x,y,R*.3,e-.1,q+.1,true);h.closePath()
      P.fill(c,m,h,dark,'stone');P.line(c,m,h,brass,9)}
    P.fill(c,m,circ(x,y,R*.19),'#2b7a68','wet');P.line(c,m,circ(x,y,R*.19),brass,13);P.fill(c,m,circ(x,y,R*.06),brass,'metal')})
-  gear(300,300,292,16,0,pale);gear(790,720,292,16,.2,pale);gear(810,200,166,11,.1,'#4d5f59');gear(230,800,166,11,.3,'#4d5f59')
+  gear(300,300,292,16,0,pale);gear(790,720,292,16,.2,pale);gear(810,200,166,11,.1,'#2f6157');gear(230,800,166,11,.3,'#2f6157')
  },
  // Chequer with pools of light falling through a pierced leaf lattice overhead.
  collect(P,L,E){const [a,b,j,cream]=L.floor;const s=PX/8;P.wipe(a)
@@ -783,11 +783,11 @@ lidMat.onBeforeCompile=s=>{
    float l=dot(outgoingLight,vec3(0.2126,0.7152,0.0722)),lamps=min(1.,dot(f.rgb,vec3(.4))*uPkLamp);
    vec3 deep=max(vec3(0.0),mix(vec3(l),outgoingLight,1.3));
    vec3 day=deep*mix(1.,.72+.6*max(lamps,f.a*.7),uPkShine),dark=deep*(.07+.34*lamps);
-   outgoingLight=mix(mix(day,dark,uNight),outgoingLight*(1.+uPkGlow),vGlow);
+   outgoingLight=mix(pkKeyed(mix(day,dark,uNight),vSpot-vec3(0.,1.1,0.)),outgoingLight*(1.+uPkGlow),vGlow);   // a land keeps its own level of light up here too
   }
   #include <opaque_fragment>`)
 }
-lidMat.customProgramCacheKey=()=>'lid-night'
+lidMat.customProgramCacheKey=()=>'lid-keyed'
 lidMat.userData.rigid=true
 const modules={}
 function moduleGeo(k,v){

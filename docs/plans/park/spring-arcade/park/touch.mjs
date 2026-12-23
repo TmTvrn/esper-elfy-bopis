@@ -180,7 +180,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
    }
    // Things that are not kit props say so themselves: ctx.touchable({name,verb,level,x,y,z,r,h,mesh,act}), act gives {title,text}.
    for(const q of ctx.touchables||[]){const box=new T.Box3(new T.Vector3(q.x-q.r,q.y,-q.z-q.r),new T.Vector3(q.x+q.r,q.y+q.h,-q.z+q.r)),mid=box.getCenter(new T.Vector3())
-     things.push({kind:'own',name:q.name,verb:q.verb,prop:q.name,level:String(q.level),parts:[[q.mesh]],local:box.clone(),matrix:new T.Matrix4(),box,mid,pos:mid.clone(),act:q.act})}
+     things.push({kind:'own',name:q.name,verb:q.verb,prop:q.name,level:String(q.level),parts:[[q.mesh]],local:box.clone(),matrix:new T.Matrix4(),box,mid,pos:mid.clone(),act:q.act,aim:q.aim})}
    for(const t of things){
      if(t.silent)continue
      const b=t.box
@@ -191,7 +191,7 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
  }
 
  // ---- where the visitor is, and what is in reach ----
- const eye=new T.Vector3(),gaze=new T.Vector3(),q=new T.Vector3()
+ const eye=new T.Vector3(),gaze=new T.Vector3(),line=new T.Vector3(),q=new T.Vector3()
  const player=()=>work?.player?.()||null
  const walked=()=>!!player()||document.body.classList.contains('working') // then E belongs to the walker
  const shown=o=>{for(o=o.parent;o;o=o.parent)if(!o.visible)return false;return true}
@@ -210,7 +210,8 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
      // ahead means the nearest point or the middle lies within about 63 degrees of the gaze
      const cos=Math.max(...[q,t.mid].map(v=>{const x=v.x-eye.x,z=v.z-eye.z,n=Math.hypot(x,z);return n<.05?1:(x*gaze.x+z*gaze.z)/(n*flat)}))
      if(cos<AHEAD)continue
-     const s=d+(1-cos)*1.5+Math.hypot(t.mid.x-eye.x,t.mid.z-eye.z)*.1
+     let s=d+(1-cos)*1.5+Math.hypot(t.mid.x-eye.x,t.mid.z-eye.z)*.1
+     if(t.aim){cam.getWorldDirection(line);const v=q.copy(t.mid).sub(cam.position).normalize();s=.6+(1-v.dot(line))*20} // several within reach, one over the other: the one you look at
      if(s<score){score=s;best=t}
    }
    return best

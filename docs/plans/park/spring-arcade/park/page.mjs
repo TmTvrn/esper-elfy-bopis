@@ -4,7 +4,11 @@
 import * as T from 'three'
 import {LANDS,SECTORS} from './lands.mjs'
 import {finds,placeName,WING,KINDS} from './places.mjs'
+import {picture as painting} from './skins.mjs'
+import {FACE} from './friends.mjs'
+import {voice} from './letters-land.mjs' // each land's name in its own letters
 import {passport} from './passport.mjs'
+import {BUTTONS} from './mended.mjs'
 import {emblems,mix,outsideBounds,outsideSheet} from './map-art.mjs'
 
 // One line for each land, shown as you cross into it. Edit here.
@@ -277,9 +281,9 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    const path=pts=>'M'+pts.map(([x,z])=>X(x)+' '+Z(z)).join('L')
    const button=(act,label)=>crew?`aria-label="${esc(label)}"`:`role="button" tabindex="0" data-go="${act}" aria-label="${esc(label)}"`
    const wrap=(str,per)=>{const lines=[];for(const word of str.split(' '))if(lines.length&&(lines.at(-1)+' '+word).length<=per)lines[lines.length-1]+=' '+word;else lines.push(word);return lines}
-   const text=(str,x,z,w,h,cls,size=12)=>{
+   const text=(str,x,z,w,h,cls,size=12,wide=.62)=>{ // wide: how wide a letter of the face is, in ems
      for(let s=size;s>=9.5;s-=.5){
-       const em=px(s),per=Math.max(1,Math.floor(w/(em*.62))),lines=wrap(str,per)
+       const em=px(s),per=Math.max(1,Math.floor(w/(em*wide))),lines=wrap(str,per)
        if(lines.every(l=>l.length<=per)&&lines.length*em*1.1<=h)
          return `<text class="${cls}" font-size="${em}" x="${X(x)}" y="${Z(z)-(lines.length-1)*em*.55+em*.34}">${lines.map((l,i)=>`<tspan x="${X(x)}" ${i?`dy="${em*1.1}"`:''}>${esc(l)}</tspan>`).join('')}</text>`
      }
@@ -323,10 +327,10 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    for(const [name,[x,z,y]] of Object.entries(P.stops||{}))if(stopLevel(y)===level)stops+=`<g class="stop" ${button('stop:'+name,title(name)+' stop')}>${badge('stop',X(x),Z(z),px(1.35),title(name)+' stop')}<g class="lname">${text(title(name),x,z-px(20),px(80),px(24),'',12)}</g></g>`
    // A name goes where it covers no room, icon or other name: across its land first, smaller if it must.
    for(const r of shown)taken.push(r.b)
-   function settle(str,spots,sizes,cls){
-     let best=null
+   function settle(str,spots,sizes,cls,v){
+     const wide=v?v.wide*1.1:.6;let best=null;if(v)sizes=sizes.map(n=>n*.74/v.cap+1)
      for(const size of sizes)for(const per of [99,11]){
-       const lines=wrap(str,per),w=px(size)*.6*Math.max(...lines.map(l=>l.length)),h=px(size)*1.15*lines.length
+       const lines=wrap(str,per),w=px(size)*wide*Math.max(...lines.map(l=>l.length)),h=px(size)*1.15*lines.length
        for(const [x,z,room] of spots){
          if(x-w/2<drawn0.x0||x+w/2>drawn0.x1)continue // the sheet's own edge would cut it
          const q=[x-w/2,z-h/2,w,h],hit=taken.reduce((s,b)=>s+overlap(q,b),0)/(w*h),score=hit*100-Math.min(room,6)/20-size/40-(per>11?.05:0)
@@ -335,7 +339,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
      }
      if(!best||best.hit>.2)return ''
      taken.push(best.q)
-     return `<g class="${cls}">${text(str,best.x,best.z,best.w*1.02,best.h*1.02,'',best.size)}</g>`
+     return `<g class="${cls}${v?' own':''}"${v?` style="${v.css}"`:''}>${text(v?.up?str.toUpperCase():str,best.x,best.z,best.w*1.02,best.h*1.02,'',best.size,v?wide:.62)}</g>`
    }
    for(const s of zones){
      const [x,z,w,d]=[...s.rects].sort((a,b)=>b[2]*b[3]-a[2]*a[3])[0],tall=d>w,spots=[]
@@ -349,7 +353,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    for(const key of new Set(here.map(l=>l.land))){
      const o=here.find(l=>l.land===key).outline,xs=o.map(p=>p[0]),zs=o.map(p=>p[1]),spots=[]
      for(let x=Math.min(...xs)+1;x<Math.max(...xs);x+=1)for(let z=Math.min(...zs)+1;z<Math.max(...zs);z+=1)if(inside(o,x,z))spots.push([x,z,edgeDist(o,x,z)])
-     const before=taken.length,name=settle(placeName(key,level),spots,[13,12,11,10],'lname')
+     const before=taken.length,name=settle(placeName(key,level),spots,[13,12,11,10],'lname',voice(key,placeName(key,level)))
      labels+=name
      if(name&&signs){ // above the name, or below, wherever it touches nothing
        const [bx,bz,bw,bh]=taken[before],s=px(22),mx=bx+bw/2
@@ -508,8 +512,9 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){places.close();visit(b.dataset.view)}})
 
  // ---- the passport ----
- const book=passport({lands:LANDS,friends,prizes,painter,dialog,show,finale:()=>window.study.finale?.()})
- window.study.passport=book
+ const book=passport({lands:LANDS,friends,prizes,buttons:BUTTONS,painter,dialog,show,finale:()=>window.study.finale?.(),
+  faces:()=>painting('friends').then(im=>(c,slug)=>{const f=FACE[slug];if(f)c.getContext('2d').drawImage(im,f[0]+3,f[1]+3,f[2]-6,f[2]-6,0,0,c.width,c.height)})})
+ window.study.passport=book;dispatchEvent(new Event('passport'))
  $('passbtn').onclick=()=>book.open()
  addEventListener('keydown',e=>{ // P is also the walk's mouse capture, which a click does; in a shift it stays the shift's
    if(e.code!=='KeyP'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||busy()||e.target.matches?.('input,select,textarea'))return
@@ -605,7 +610,8 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    if(busy()||(document.body.classList.contains('working')&&!document.body.classList.contains('strolling'))){last=undefined;banner.classList.remove('on');return}
    if(last!==undefined&&land&&land!==last){
      const c=LANDS[land]
-     banner.style.setProperty('--accent',c.glow);banner.innerHTML=`<b>${esc(c.name)}</b><span>${esc(STORIES[land]||'')}</span>`
+     const name=placeName(land,w.level),v=voice(land,name)
+     banner.style.setProperty('--accent',c.glow);banner.innerHTML=`<b${v?` style="${v.css};font-size:${Math.round(24*.7/v.cap+4)}px"`:''}>${esc(name)}</b><span>${esc(STORIES[land]||'')}</span>`
      banner.classList.add('on');clearTimeout(fade);fade=setTimeout(()=>banner.classList.remove('on'),2000)
    }
    if(land||last===undefined)last=land

@@ -97,14 +97,20 @@ const BEDS={
        for(const [i,len] of shape.entries()){if(i===0)at=c+k.pick([0,2,4,7])+(at>8?0:0);else at+=k.pick([-2,-1,-1,1,1,2]);at=Math.max(0,Math.min(11,at))
          organ(u,note(at),len*beat*.92,.075,.1);u+=len*beat}
        k.noise({t,type:'lowpass',f:180,d:.16,g:.28});for(const j of [1,2])k.noise({t:t+j*beat,type:'highpass',f:5000,d:.05,g:.05,pan:.4})}}},
- paper:{a:(k,D)=>{k.bed(D,{f:650,g:.07,swell:.35,wave:2,brown:true});k.bed(D,{type:'highpass',f:5200,g:.006,swell:.9,wave:5})},
-   b:(k,D)=>{k.every(D,.8,2.1,t=>{const p=k.r(-.8,.8),n=8+(k.rnd()*16|0);let u=t;for(let i=0;i<n;i++){k.noise({t:u,type:'highpass',f:k.r(2600,5200),a:.002,d:k.r(.01,.035),g:k.r(.06,.2),pan:p});u+=k.r(.008,.04)}})
+ // dry and close: hardly any air, folded sheets, and a row of hollow wooden clappers that answer each other down the lane
+ paper:{a:(k,D)=>{k.bed(D,{f:900,g:.024,swell:.35,wave:2,brown:true});k.bed(D,{type:'highpass',f:5200,g:.0044,swell:.9,wave:5})},
+   b:(k,D)=>{k.every(D,2.2,4.4,t=>{const f=k.pick([740,880,990]),p=k.r(-.8,.8),n=2+(k.rnd()*3|0);for(let i=0;i<n;i++)for(const [h,d,g] of [[1,.11,.2],[2.62,.05,.09]])k.tone({t:t+i*.19,f:f*h,f2:f*h*.94,type:'triangle',a:.002,d,g:g*(1-i*.16),pan:i%2?-p:p})
+       k.tone({t:t+n*.19+.3,f:f*.75,f2:f*.71,type:'triangle',a:.002,d:.14,g:.1,pan:-p})})
+     k.every(D,.8,2.1,t=>{const p=k.r(-.8,.8),n=8+(k.rnd()*16|0);let u=t;for(let i=0;i<n;i++){k.noise({t:u,type:'highpass',f:k.r(2600,5200),a:.002,d:k.r(.01,.035),g:k.r(.06,.2),pan:p});u+=k.r(.008,.04)}})
      k.every(D,1.8,3.6,t=>{const p=k.r(-.6,.6),d=k.r(.25,.6);k.noise({t,f:k.r(900,1500),f2:k.r(2400,3800),q:1.2,a:d*.5,d:d*.6,g:.18,pan:p})})}},
  cloud:{a:(k,D)=>{k.bed(D,{f:420,g:.13,swell:.45,wave:2,brown:true});k.hum(D,220.2,.006,-.5);k.hum(D,330.7,.004,.5)},
    b:(k,D)=>{k.every(D,3.5,6,t=>k.bell(t,k.pick([392,466,554,622]),.1,3.2,k.r(-.7,.7),[1,2.41,4.3]))}},
  orchard:{a:(k,D)=>{k.bed(D,{f:300,g:.2,swell:.7,wave:2,brown:true});k.bed(D,{type:'bandpass',f:4200,q:.9,g:.03,swell:.8,wave:3,pan:-.5});k.bed(D,{type:'bandpass',f:5600,q:.9,g:.024,swell:.85,wave:5,phase:2,pan:.5});k.bed(D,{type:'bandpass',f:640,q:7,g:.035,swell:.9,wave:2,phase:1})},
    b:(k,D)=>{k.every(D,1.6,3.8,t=>{const p=k.r(-.9,.9);for(let i=0;i<22;i++)k.noise({t:t+i*.03+k.r(0,.02),type:'highpass',f:k.r(2800,5500),a:.003,d:.03,g:.09*Math.sin(Math.PI*(i+1)/24),pan:p})})
-     k.every(D,4,8,t=>{for(let i=0;i<6;i++)k.tone({t:t+i*.06,f:k.r(380,520),d:.04,g:.07,pan:.3})})}},
+     k.every(D,4,8,t=>{for(let i=0;i<6;i++)k.tone({t:t+i*.06,f:k.r(380,520),d:.04,g:.07,pan:.3})})
+     // something round and shy calls from one tree, two notes up; another answers lower from across the path
+     k.every(D,3.4,6.5,t=>{const f=k.pick([262,294,330]),p=k.r(.3,.9)*(k.rnd()<.5?-1:1);k.tone({t,f:f*.98,f2:f,a:.07,hold:.1,d:.28,g:.12,pan:p,vib:[5.5,f*.012]});k.tone({t:t+.34,f:f*1.26,f2:f*1.33,a:.06,hold:.14,d:.5,g:.13,pan:p,vib:[6.5,f*.02]})
+       if(k.rnd()<.7)k.tone({t:t+1.35,f:f*.84,f2:f*.75,a:.09,hold:.16,d:.6,g:.07,pan:-p,vib:[5,f*.015]})})}},
  crew:{a:(k,D)=>{const step=D/Math.round(D/.42);for(let i=0;i*step<D-.1;i++){k.noise({t:i*step,f:i%3?520:760,q:6,a:.004,d:.07,g:.2,pan:-.45});k.noise({t:i*step+step*.5,type:'lowpass',f:300,d:.06,g:.12,pan:-.45})}
      k.hum(D,100,.03,-.4);k.bed(D,{type:'bandpass',f:300,q:1,g:.06,swell:.15,wave:4,pan:-.4});k.bed(D,{f:700,g:.05,brown:true})},
    b:(k,D)=>{k.every(D,4,8,t=>{const p=k.r(.2,.8),pitch=k.r(130,220),n=5+(k.rnd()*9|0);k.noise({t,f:2000,q:2,d:.05,g:.18,pan:p});let u=t+.09
@@ -367,14 +373,15 @@ export function engine(ac,dest=ac.destination){
      if(name==='under')for(const s of beds.get(name)?.src.slice(0,1)||[])aim(s.playbackRate,KEYS[corridor(x,z)],snap)
    }
    const people=over||lv==='all'?0:headcount(x,z,lv)
-   bed('murmur',people?clamp(Math.sqrt(people/30))*(night?.55:.8):0,snap)
    // places: nearer is louder, and to the side you turn from it
    const yaw=camera.yaw||0,hear=(p,reach,floor=true)=>{
      if(!p||over||(floor&&p[3]!==undefined&&p[3]!==lv))return [0,0]
      const dx=p[0]-x,dz=p[2]-z,d=hyp(dx,dz,(p[1]-y)*1.5),g=clamp(1-d/reach)
      return [g*g,d<.5?0:(dx*Math.cos(yaw)-dz*Math.sin(yaw))/hyp(dx,dz||1e-3)*clamp(d/4)*.9]
    }
-   place('spring','spring',...(([g,p])=>[g*.9,p])(hear(plan.spring,34,false)),snap)
+   // The falls cover the crowd (guide, section 11): by the ring and along both railings the water is the louder of the two.
+   const [fall,side]=hear(plan.spring,34,false);place('spring','spring',fall*1.7,side,snap)
+   bed('murmur',people?clamp(Math.sqrt(people/30))*(night?.55:.8)*(1-Math.min(.45,fall*1.3)):0,snap)
    place('train','train',...(([g,p])=>[g*.9,p])(hear(pos.train,45,false)),snap)
    place('march','march',...(([g,p])=>[g,p])(hear(pos.march,40,false)),snap)
    // things that happen now and then, only when near enough to be heard

@@ -53,8 +53,8 @@ def rooms_():
     solid('2','dune',[-35.2,1.05,2.4,2.2],1.5,'dune W');solid('2','dune',[-26.4,1,2.6,2.6],1.9,'dune E');solid('2','dune',[-35,8.2,2.2,2],1,'dune N')
     for x,z in ((-30.9,9.9),(-28.9,10.1),(-24.8,5)):solid('2','pod',[x-.8,z-.8,1.6,1.6],2,'pod')
     solid('2','bench',[-32.7,.27,3.3,.7],.5,'window seat')
-    for x in (-6.4,-2.9):
-        for q in (-1.2,.75):solid('2','house',[x+q,3.95,.45,1.9],2.8,'paper house')
+    for x,z in ((-6.4,3.95),(-2.9,2.95)):
+        for q in (-1.2,.75):solid('2','house',[x+q,z,.45,1.9],2.8,'paper house')
     for l in '012':
         for d in ROOTS:
             x,z=ringpt(d,14.62);solid(l,'root',[round(x-.17,2),round(z-.17,2),.34,.34],6,f'root{d}')
@@ -97,20 +97,20 @@ def small_():
     # Tide ring, facing the spring
     p('bench',T,-18.6,33.9,E_);p('bench',T,8.6,44.2,S_);p('bench',T,19.3,19.6,W_);p('bin',T,-19.2,30.4,E_);p('bench',T,-18.6,21.6,E_)
     p('bin',T,3.62,46.4,S_);p('aed',T,3.72,47.4,S_);p('map',T,-5,47.7,S_);p('clock',T,-3.4,47.9,S_)
-    p('map',T,-19.4,23.4,E_);p('map',T,19.2,23.5,W_);p('clock',T,-19.8,32.4,E_);p('clock',T,19.8,32.2,W_)
+    p('map',T,-19.4,23.4,E_);p('map',T,19.2,23.5,W_);p('clock',T,-18.4,30.4,E_);p('clock',T,19.8,32.2,W_)
     # Cloud Garden
     p('bin',C,-25.2,18.6,E_);p('safety',C,-24.9,21.2,E_);p('bench',C,-21.05,17.6,W_)
-    p('tree',C,-19.6,17.6);p('tree',C,-15.1,38.8);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-23.3,35.6);p('planter',C,-13.2,40.8,E_)
+    p('tree',C,-19.6,17.6);p('tree',C,-16.6,37.0);p('lamp',C,-18.6,12.9);p('lamp',C,-23.6,33.8);p('lamp',C,-23.3,35.6);p('planter',C,-13.2,40.8,E_)
     p('cartbay',C,-18.6,40.55,E_);p('bin',C,-24.25,41.15,S_);p('bench',C,-22.2,41.1,S_);p('bin',C,-36.6,16.4,S_);p('bin',C,-19.6,19.9,E_);p('water',C,-24.9,34.4,E_)
     p('bench',C,-37.6,36.05,N);p('bin1',C,-36.0,36.05,N);p('aed',C,-39.5,40.6,E_);p('bin1',C,-39.3,11.4,E_);p('perch',C,-38.4,16.2,S_);p('map',C,-34.4,52.6,N);p('planter',C,-27.9,16.6,S_);p('bin',C,-28,54.6,S_);p('bench',C,-32,54.6,S_);p('bench',C,-24,54.6,S_);p('lamp',C,-21,54.7)
     # Paper Lane
-    p('bin',P,-8.6,8.1,N);p('bin',P,-.9,8.1,N);p('lamp',P,-5.6,8.1);p('lamp',P,.4,8.1);p('lamp',P,6.4,8.1);p('lamp',P,12.4,8.1);p('bench',P,3.4,7.95,N);p('bench',P,9.4,7.95,N);p('planter',P,-2.6,7.95,N)
+    p('bin',P,-8.6,8.1,N);p('bin',P,-.9,8.1,N);p('lamp',P,-4.4,8.1);p('lamp',P,.4,8.1);p('lamp',P,6.4,8.1);p('lamp',P,12.4,8.1);p('bench',P,3.4,7.95,N);p('bench',P,9.4,7.95,N);p('planter',P,-2.6,7.95,N)
     p('bin',P,14.9,8.2,N);p('tree',P,17,8.1);p('water',P,21.6,9.55,N);p('safety',P,-7.4,.95,N);p('aed',P,20.7,9.45,N);p('stall',P,14.6,4.2,W_)
     # Orchard Trail
     p('tree',O,24,14.6);p('bin',O,25.8,12.7,N);p('lamp',O,21.7,13);p('bench',O,23.4,17.6,E_);p('lamp',O,25.4,20.6);p('planter',O,39,40.4,W_)
     p('cartbay',O,22.1,21.6);p('bin',O,21.2,23.9,S_)
-    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,39.2,13.4,W_);p('map',O,26.6,54.9,S_);p('aed',O,37.2,52.4,N)
-    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,15.6,E_)
+    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,39.2,14.7,W_);p('map',O,26.6,54.9,S_);p('aed',O,37.2,52.4,N)
+    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,16.7,E_)
     p('perch',O,18.4,30.6);p('lamp',O,26.1,36);p('bench',O,24.9,34,E_);p('bin',O,24.7,46.2,W_)
     p('tree',O,21.4,45.4);p('water',O,23.75,47.5,S_);p('safety',O,26.6,52.5,N);p('bench',O,30,54.6,S_);p('bin',O,33,54.6,S_);p('lamp',O,23.6,54.6)
     p('tree',O,-9.8,44.6);p('planter',O,-7.6,46.2,S_);p('bin',O,-13.3,45.4,E_);p('bin',O,14.45,39.3,W_);p('safety',O,-11,47.4,S_)
@@ -150,7 +150,7 @@ def signs_():
     s('exit','cloud',-39.6,2.7,10.3,E_,arrow=0);s('exit','orchard',37.75,2.9,42.7,S_,arrow=0)
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
-    for level,land,x,z,ang in (('2','paper',-4,8,pi/2),('2','cloud',-14.5,40.5,pi/2),('2','orchard',12.5,41.5,0),('2','orchard',23,37,pi),('2','cloud',-21.75,31.62,pi),('2','orchard',30,26,pi/2),('2','paper',15.5,12.5,pi),):put('map',land,level,x,z,ang)
+    for level,land,x,z,ang in (('2','paper',-4,8,pi/2),('2','cloud',-14.5,40.5,pi/2),('2','orchard',12.5,41.5,0),('2','orchard',23,37,pi),('2','cloud',-20.3,32.55,pi),('2','orchard',30,26,pi/2),('2','paper',15.5,12.5,pi),):put('map',land,level,x,z,ang)
 
 def people_():
     for w in walks: # the Loop's lane steps out behind the Falls table

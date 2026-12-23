@@ -12,8 +12,12 @@ const POTS={
  market:[2,[[.001,0],[.12,0],[.22,.16],[.18,.3],[.2,.33]],14], clock:[2,[[.001,0],[.16,0],[.11,.08],[.2,.2],[.2,.32]],9],
  collect:[2,[[.001,0],[.09,0],[.09,.06],[.21,.14],[.19,.34]],12], midway:[2,[[.001,0],[.13,0],[.23,.34],[.19,.34]],7],
  crew:[1,[[.001,0],[.16,0],[.18,.28],[.15,.28]],8], paper:[3,[[.001,0],[.19,0],[.19,.3],[.21,.34],[.17,.34]],4],
- cloud:[3,[[.001,0],[.1,0],[.23,.14],[.23,.24],[.16,.36]],16], orchard:[3,[[.001,0],[.17,0],[.23,.36],[.2,.36]],11]}
-for(const [k,[stage,profile,n]] of Object.entries(POTS)){const L=LANDS[k]
+ cloud:[3,[[.001,0],[.1,0],[.23,.14],[.23,.24],[.16,.36]],16], orchard:[3,[[.001,0],[.17,0],[.23,.36],[.2,.36]],11],
+ // three rooms with a pot of their own: an ink bottle, a throwing cup, a stacking ring
+ ink:[1,[[.001,0],[.19,0],[.2,.2],[.1,.26],[.1,.33],[.14,.35]],8,'paper'],games:[1,[[.001,0],[.13,0],[.18,.28],[.21,.3],[.17,.33]],6,'midway'],tumble:[1,[[.001,0],[.17,0],[.22,.07],[.17,.14],[.2,.21],[.16,.29]],14,'orchard'],
+ // and one in the theatre: a little drum by the side door
+ grin:[1,[[.001,0],[.17,0],[.17,.04],[.13,.1],[.21,.3],[.17,.3]],6,'midway']}
+for(const [k,[stage,profile,n,land=k]] of Object.entries(POTS)){const L=LANDS[land]
  define('seedling_'+k,b=>{
   const top=profile.at(-1)[1]
   b.lathe(profile,0,0,0,{c:L.wall[1],n});b.ring(profile.at(-1)[0],.018,0,top,0,{c:L.metal[0],rx:PI/2,m:4,n:Math.max(8,n)});b.cyl(profile.at(-1)[0]*.93,.02,0,top-.03,0,{c:SOIL,n})

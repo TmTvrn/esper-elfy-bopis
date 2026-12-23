@@ -4,6 +4,7 @@ import {ctx} from '../model.mjs'
 import {fit} from './walls.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 import {board,emblem} from './signage.mjs'
+import {curtains} from './skin-crew.mjs'
 import {crewFace as face,T1,disc} from './crew-backs.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',TEAL='#1f6a6f',TEAL2='#4cb6b0',PINK='#ff7f9f',VIOLET='#8b6fd6',GREEN='#7fc58a',SKY='#6fa8ff'
 const LEAF=['#2f7565','#4f9f6a','#7fc58a','#3b8a78','#9ad07a'],SET=[PINK,POP,TEAL2,VIOLET,ORANGE,GREEN]
@@ -142,6 +143,7 @@ export function washWall({level='1',y=0}){
 }
 // The shower room itself: the screen inside the door, the drawn curtain, and what people leave on the bench.
 export function showers({level='1',y=0}){
+ curtains({level,y})
  // a printed cloth: every fold shows its own strip of the picture. top(x) and foot(x) bound the colour.
  const strip=(b,x0,x1,foot,top,z,c)=>{if(Math.max(top(x0)-foot(x0),top(x1)-foot(x1))<.015)return;const a=[[x0,foot(x0)],[x1,foot(x1)],[x1,Math.max(foot(x1)+.002,top(x1))],[x0,Math.max(foot(x0)+.002,top(x0))]];b.slab(a,.004,0,0,z,{c})}
  fit('shower|screen',b=>{

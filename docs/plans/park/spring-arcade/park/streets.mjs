@@ -6,6 +6,8 @@ import {place,finishProps} from './kit.mjs'
 import {pave,ceiling,border,route,stream,medallion,court,tick} from './surfaces.mjs'
 import {wall,core,gate,edge,finishWalls} from './walls.mjs'
 import {sign,maps,finishSigns} from './signage.mjs'
+import {gallery} from './gallery.mjs'
+import {dropLamps} from './clearance.mjs'
 import {crowd,group as party} from './people.mjs'
 import {walkers} from './motion.mjs'
 import {every} from './clock.mjs'
@@ -14,8 +16,10 @@ import './props-b.mjs'
 import './props-use.mjs'
 import './stamps.mjs'
 import './seedling.mjs'
+import {tryIt} from './tryit.mjs'
 import {wayline} from './wayline.mjs'
 import './props-out.mjs'
+import {spill} from './green.mjs'
 import './props-crew.mjs'
 import './geode.mjs'
 import './figures.mjs'
@@ -49,16 +53,18 @@ export function streets(){
  }
  for(const q of P.borders||[])border({...q,y:top(q.level)})
  for(const q of P.routes||[])route({...q,y:top(q.level)})
- wayline()
+ wayline();tryIt()
  for(const q of P.streams||[])stream({...q,y:top(q.level)})
  for(const q of P.medals||[])medallion({...q,y:top(q.level)})
  for(const q of P.courts||[])court({...q,y:top(q.level)+(q.y||0)})
  for(const q of P.walls||[])wall({...q,y:top(q.level)-.03+(q.y||0)})
+ gallery();dropLamps()
  for(const q of P.cores||[])core({...q,y:top(q.level)-.03})
  for(const q of P.gates||[])gate({...q,y:top(q.level)-.03})
  for(const q of P.edges||[])edge({...q,y:top(q.level)})
  for(const q of P.rails||[])rail(q)
  for(const [name,l,x,z,a=0,y=0,s=1] of P.props||[])place(name,l,x,top(l)+y,z,a,s)
+ spill(P.props||[],top)
  // People stand on the kit's own instancing, so they go in before it closes.
  for(const [l,x,z,a,kind,seed] of P.groups||[])party(l,top(l),x,z,a,kind,seed)
  for(const {level,spots,seed,y} of P.crowds||[])crowd(level,top(level)+(y||0),spots,seed)

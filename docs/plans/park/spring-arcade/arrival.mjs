@@ -461,7 +461,7 @@ export function arrival(){
          jewel([u,y-.2,z-.08],.1+.03*(k%2),bloom[(i+k+30)%5])
          pipe([[u,y-.38,z],[u,y-.15,z-.05]],.02,leaf[k%3],3)
        }
-       tuft(x,y-.37,z-.05,.42,i%3===0?1:0)
+       tuft(x,y-.52,z-.08,.42,i%3===0?1:0)   // the leaf tips stay under the rail: the coaches pass right above
        for(let k=0;k<4;k++){
          const u=x-.6+k*.4,len=.9+.55*((i+k*3+30)%4)
          const vine=Array.from({length:6},(_,m)=>[u+.07*sin(m*1.7+k+i),y-.88-len*m/5,z-.1+.03*m%1])

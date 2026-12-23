@@ -234,7 +234,8 @@ export function pondCeiling(x,y,z,l,reed){
    box(X+.19+(i+.5)*dx,y+.081,Z+.19+(j+.5)*dz,dx-.010,.006,dz-.010,
        ['#a8dbcb','#b8e5d5','#b0ded0','#a4d8c9'][(i+3*j+i*j)%4])
  // Keep the latches proud of the door skin and the threshold clear.
- for(const {k,b:[a,b,w,d0],l:level} of D.items){
+ for(let {k,b:[a,b,w,d0],l:level} of D.items){
+   if(k==='stall'&&level!=='0'&&b===42.25&&a<-13){w=a<-18.9?1.27:w;a=a<-18.9?-24.95+Math.round((a+25.7)/1.38)*1.3:a<-17?-18.45:-16.22}   // as in fittings.mjs
    const d=ctx.P.streets&&k==='stall'&&level==='0'&&a===26.8&&b===8.2?2.28:d0   // as in fittings.mjs
    if(level!==l||k!=='stall'||a<X||a>=X+W||b<Z||b>=Z+H)continue
    const u=a+w/2,v=b+d

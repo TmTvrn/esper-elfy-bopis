@@ -1,5 +1,6 @@
 import {visitors} from './visitors.mjs'
 // Fit-out is intentionally abstract. Never sample research images or infer art clearance.
+import {vaultLining} from './park/skin-loop.mjs'
 import {washstand,pondCeiling,guestSuite} from './care.mjs'
 import {twoPlayer,gameNight,tumbleYard} from './floor-demos.mjs'
 import stock from './stock.json'
@@ -7,6 +8,7 @@ import fillData from './park/fill.json'
 import {facePacks,dress,dressed,stockShelves} from './park/fill.mjs'
 import * as THREE from 'three'
 import {LANDS} from './park/lands.mjs'
+import {digSand} from './park/skin-north.mjs'
 import {ctx,C,plant,tau,sin,cos} from './model.mjs'
 import boneModUrl from './materials/m04-fossil-understone/m04-fossil-bone-mod-512.webp?inline'
 import boneNormUrl from './materials/m04-fossil-understone/m04-fossil-bone-normal-gl-512.png?inline'
@@ -400,7 +402,8 @@ export function fit(){
  const {box,pad,put,beam,sign,group}=ctx
  let runs=0,count=0
  for(const item of D.items){
-    const {k,b,l,h,tag,p}=item,[x,z,w,d0]=b,[a,e,f]=D.palette[p]||D.palette.CREW
+    const {k,b,l,h,tag,p}=item;let [x,z,w,d0]=b;const [a,e,f]=D.palette[p]||D.palette.CREW
+    if(k==='stall'&&p==='CARE'&&l!=='0'&&z===42.25){w=x<-18.9?1.27:w;x=x<-18.9?-24.95+Math.round((x+25.7)/1.38)*1.3:x<-17?-18.45:-16.22}   // plan_loop.py moves the Reed baths row the same way
     const d=ctx.P.streets&&k==='stall'&&l==='0'&&x===26.8&&z===8.2?2.28:d0   // the Pond's first cabin is 12 cm shorter, so the way in is wide enough
     const y=D.levels[l]+item.y+.08,u=x+w/2,v=z+d/2
     if(ctx.P.streets&&(!item.room||ctx.P.retired?.includes(D.items.indexOf(item))))continue       // street pieces come from the new plan
@@ -1068,6 +1071,18 @@ function scenic(){
      quad(eLedge(j,k),eLedge(j,k+1),eLedge(j+1,k+1),eLedge(j+1,k),
        mix(eStrata[j],'#2a0c46',.1),mix(eStrata[j],gleam,warm),mix(eStrata[j+1],peach,warm),mix(eStrata[j+1],'#2a0c46',.4))
    }
+   // The slot behind the outcrop is too narrow to walk, so it is filled with fallen rock up to the wall and the shelf.
+   for(let k=0;k<9;k++)for(let i=0;i<3;i++){
+     const x=-5.33+i*.5,z=63.65+k*.63,h=.62+.5*Math.abs(sin(k*2.3+i*1.7))
+     put('stone',x,h*.42,z,.72,h,.82,eStrata[(k+i*3)%8],.14*sin(k+i),k*1.9+i,.1*sin(k*3+i))
+   }
+   box(-4.83,.44,66.16,1.48,.84,5.76,mix(eStrata[5],'#2a0c46',.5))
+   for(let j=0;j<4;j++){
+     put('stone',-5.62,.3+j*.46,68.84,.44,.62,.52,eStrata[(j*2+1)%8],0,j*1.3,0)
+     put('stone',-4.36,.3+j*.52,69.28,.62,.7,.62,eStrata[(j*2+4)%8],0,j*2.1,0)
+   }
+   box(-4.36,.9,69.3,.5,1.8,.55,mix(eStrata[0],eStrata[1],.3))
+   box(-5.62,.8,68.86,.3,1.6,.46,mix(eStrata[7],eStrata[1],.3))
    // Two dramatic glowing amethyst/pink/cyan crystal clusters on the east outcrop.
    for(const [xc,yc,zc,sc] of [[-5.69,.62,64.38,.92],[-5.48,2.04,65.92,.72]]){
      for(let k=-2;k<=2;k++){
@@ -1243,10 +1258,7 @@ function scenic(){
      }
      const W=(x1-x0)/K
      quad(T(0,0),T(W,0),T(W,D),T(0,D),'#b8662f','#c97838','#9a4f2c','#a4582e')
-     for(let i=0;i<46;i++){
-       const u=.08+((i*.618)%1)*(W-.16),v=.07+((i*.414)%1)*(D-.14),r=.018+.012*(i%3)
-       face([[u-r,v],[u,v-r*.7],[u+r,v],[u,v+r*.7]],.004,i%3?'#d38a45':'#8d4628')
-     }
+     digSand(T,W,D)
      for(const [u0,u1,v0,v1] of [[-.07,W+.07,-.07,0],[-.07,W+.07,D,D+.07],[-.07,0,0,D],[W,W+.07,0,D]])
        prism(u0,u1,v0,v1,.085,gold,'#8a4a22')
      for(const u of [-.035,W+.035])for(const v of [-.035,D+.035])face([[u-.05,v],[u,v-.05],[u+.05,v],[u,v+.05]],.09,gleam,cream)
@@ -1255,7 +1267,7 @@ function scenic(){
      quad(T(0,D),T(W,D),[x1,1.55,63.06+D*K*ca],[x0,1.55,63.06+D*K*ca],plum)
      // Each bone is a dark offset shadow under a raised ivory face.
      const bone=(pts,c=cream,hi='#ffffff',w=.04)=>{
-       face(pts.map(([u,v])=>[u+.022,v-.03]),.012,'#4c2116')
+       face(pts.map(([u,v])=>[u+.022,v-.03]),.02,'#4c2116')
        face(pts,w,c,hi)
      }
      const limb=(a0,b0,r0,r1,c,w)=>{
@@ -1266,17 +1278,19 @@ function scenic(){
      // tail
      let prev=[.09,.26]
      for(const q of [[.11,.37],[.19,.47],[.33,spineV(.33)]]){limb(prev,q,.02,.032,chalk);prev=q}
-     for(let i=0;i<8;i++){
-       const u=.34+i*.155,v=spineV(u)
-       if(i<7)limb([u,v],[u+.155,spineV(u+.155)],.026,.026,'#ffdca0')
+     // seven joints of ribcage, then four of a raised neck, so the coiled shell painted in the middle of the tray lies clear
+     const joint=[...Array.from({length:7},(_,i)=>[.34+i*.108,spineV(.34+i*.108)]),[1.09,.62],[1.2,.69],[1.33,.66],[1.45,.55]]
+     joint.forEach(([u,v],i)=>{
+       if(i<10)limb([u,v],joint[i+1],.026,.026,'#ffdca0')
        if(i>0&&i<7)for(const d of [-1,1]){
          const len=.33-.02*Math.abs(i-3.6)**1.4
          const m=[u-.045,v+d*len*.62],e=[u-.13,v+d*len]
-         limb([u,v+d*.03],m,.031,.025,cream,.036)
-         limb(m,e,.025,.009,cream,.036)
+         limb([u,v+d*.03],m,.027,.022,cream,.036)
+         limb(m,e,.022,.009,cream,.036)
        }
-       bone([[u-.072,v],[u,v-.085],[u+.072,v],[u,v+.085]],cream,'#ffffff',.052)
-     }
+       const h=i<7?.075:.055,w=i<7?.056:.05
+       bone([[u-w,v],[u,v-h],[u+w,v],[u,v+h]],cream,'#ffffff',.052)
+     })
      // hind limbs
      for(const d of [-1,1]){
        limb([.52,spineV(.52)],[.42,.5+d*.34],.04,.028,chalk,.044)
@@ -1888,6 +1902,7 @@ function scenic(){
      for(let i=-6;i<=6;i++)oval(i*.68,-.102,.012,.026,.026,bronze,glint,6)
    }
 
+   vaultLining(bayX.map((b,j)=>j===3?{x:10.5+b,y:8.02+1.288,z:55.375,w:.96,h:1.27}:{x:10.5+b,y:8.28+.928,z:55.485,w:.53,h:.91,lift:j?1:1.5}))   // the sizes of the loop below
    // The 7 collector lunette arches, deep jewel-box coves, lit brass/velvet pedestal risers,
    // 7 hero collector figures & overhead fan-vault museum spotlights.
    for(let j=0;j<7;j++){

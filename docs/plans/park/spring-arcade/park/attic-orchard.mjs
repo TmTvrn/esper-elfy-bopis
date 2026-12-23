@@ -24,12 +24,13 @@ function cladding(X,z0,z1,y0,top,b=builder(),done=true){
    b.tri([X-.09,yb,z-w*.45],[X-.09,yb,z+w*.45],[X-.09,yb-.13-.1*h,z],{c:'#6e4636'});b.tri([X-.09,yb,z-w*.45],[X-.09,yb-.13-.1*h,z],[X-.09,yb,z+w*.45],{c:'#6e4636'})}
  for(const [y,r] of [[y0+.02,.1],[y0+1.35,.055]])b.bar(Array.from({length:Math.ceil((z1-z0)/1.2)+1},(_,i)=>[X-.16-.03*sin(i*2.1),y+.05*sin(i*1.7),Math.min(z1,z0+i*1.2)]),r,{c:[BARK,HONEY],n:5,seg:Math.ceil((z1-z0)*1.6)})
  const m=Math.round((z1-z0)/2.4);for(let i=0;i<=m;i++){const z=lerp(z0+.2,z1-.2,i/m),t=top(z)
-   b.bar([[X-.14,y0-.55,z],[X-.24,y0+.4,z+.05],[X-.3,y0+1.4,z-.05],[X-.62,t-.35,z],[X-1.3,t-.02,z+.1]],u=>.15-.06*u,{c:[BARK,'#94603a'],n:6,seg:8});b.bar([[X-.26,y0+1,z],[X-.3,y0+1.7,z+.45],[X-.34,t-.15,z+.95]],u=>.07-.035*u,{c:BARK,n:4,seg:5});b.bar([[X-.26,y0+.9,z],[X-.3,y0+1.6,z-.4],[X-.34,t-.15,z-.85]],u=>.07-.035*u,{c:BARK,n:4,seg:5})
+   const e=done?0:.12;b.bar([[X-.14,y0-.55,z],[X-.24+e,y0+.4,z+.05],[X-.3+e,y0+1.4,z-.05],   // on a lift house, where people pass, ribs stay flat and nests hang overhead
+    [X-.62,t-.35,z],[X-1.3,t-.02,z+.1]],u=>.15-.06*u,{c:[BARK,'#94603a'],n:6,seg:8});b.bar([[X-.26,y0+1,z],[X-.3,y0+1.7,z+.45],[X-.34,t-.15,z+.95]],u=>.07-.035*u,{c:BARK,n:4,seg:5});b.bar([[X-.26,y0+.9,z],[X-.3,y0+1.6,z-.4],[X-.34,t-.15,z-.85]],u=>.07-.035*u,{c:BARK,n:4,seg:5})
    // bracket shelf fungus on the ribs
-   for(let k=0;k<3;k++)b.lathe([[0,0],[.16-.03*k,.05],[.13,.08],[0,.1]],X-.3-.05*k,y0+.35+.28*k,z+(k%2?.1:-.08),{n:6,c:['#c9684a','#ffcf8a'],s:[1,1,.8]})
+   if(done)for(let k=0;k<3;k++)b.lathe([[0,0],[.16-.03*k,.05],[.13,.08],[0,.1]],X-.3-.05*k,y0+.35+.28*k,z+(k%2?.1:-.08),{n:6,c:['#c9684a','#ffcf8a'],s:[1,1,.8]})
    if(i===m)break
    const zm=z+(z1-z0-.4)/m/2,k=i%4
-   if(k===0||k===2)nest(b,X-.1,y0+.98,zm+.1,1+.18*hash(i,2),i)
+   if(k===0||k===2)nest(b,X-.1,y0+.98+(done?0:.95),zm+.1,1+.18*hash(i,2),i)
    if(k===2)nest(b,X-.1,y0+.55,zm-.62,.66,i+5)
    if(k===1||k===3){ // lantern on a bent twig between two leaves
      b.bar([[X-.12,y0+1.75,zm],[X-.55,y0+1.85,zm],[X-.7,y0+1.6,zm]],.03,{c:BARK,n:5,seg:7});b.lathe([[0,-.2],[.16,-.08],[.19,.1],[.09,.24],[0,.28]],X-.7,y0+1.25,zm,{n:8,c:['#ff9a4a','#ffe39a'],glow:true});b.cyl(.11,.05,X-.7,y0+1.54,zm,{c:GOLD,n:8});for(const s of [-1,1])leafBlade(b,[X-.6,y0+1.8,zm],PI+s*.9,.7,.2,GREEN[(i+(s>0))%4],-.2)

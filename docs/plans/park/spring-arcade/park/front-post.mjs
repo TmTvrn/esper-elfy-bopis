@@ -65,6 +65,28 @@ function collect(b){
  b.box(.5,5,5.2,3.95,2.55,8.75,{c:['#0d4a54','#157a80']})
  b.box(4.1,5,.14,6.3,2.55,7.8,{c:DEEP});b.box(.1,5,1.4,12.06,2.55,7.2,{c:[DEEP,TEAL]})
  for(const z of [6.5,7.85])b.box(.2,5,.12,12.06,2.55,z,{c:GOLD})
+ // Behind Comet Capsules: the comet itself flies over the shelf and points the way in. The shelf gets a finished end.
+ b.at(-6.93,Y,8.9,-PI/2,()=>{
+   const W=4.84,NIGHT=['#1c1d50','#43338f']
+   b.box(W,.32,.07,0,.16,-.02,{c:INK});b.box(W,.05,.1,0,.345,-.03,{c:GOLD,bevel:.012});b.box(W,2.3,.03,0,3.54,-.01,{c:NIGHT})
+   for(const y of [2.4,4.68])b.box(W,.07,.1,0,y,-.03,{c:GOLD,bevel:.016});for(const s of [-1,1])b.box(.07,2.3,.1,s*(W/2-.035),3.54,-.03,{c:GOLD,bevel:.016})
+   const tail=(len,amp,turn,w,dy,c,z,glow)=>{const top=[],low=[];for(let i=0;i<=14;i++){const t=i/14,x=-1.4+len*t,y=3.72+dy*t+amp*sin(turn+t*4.2)*t,h=w*(1-t)*(.55+.45*sin(PI*Math.min(1,.35+t)));top.push([x,y+h]);low.unshift([x,y-h])}b.slab(top.concat(low),.03,0,0,z,{c,glow})}
+   tail(3.55,.3,.4,.36,.42,ROSE,-.03);tail(3.62,.26,2.2,.3,-.5,'#1fb3ad',-.045);tail(3.3,.2,1.2,.25,.05,GOLD,-.06);tail(2.7,.16,1.2,.1,.05,CREAM,-.078,true)
+   star(b,.66,-1.42,3.72,-.09,{c:GOLD,d:.05});b.at(-1.42,3.72,-.1,0,()=>star(b,.46,0,0,0,{c:MINT,d:.05,rz:PI/8}));b.ball(.25,-1.42,3.72,-.13,{c:CREAM,glow:true,detail:1,s:[1,1,.5]})
+   for(const [x,y,r] of [[-2.1,4.38,.09],[-.75,4.42,.13],[.1,4.3,.06],[.75,4.44,.09],[1.95,2.72,.08],[-2.12,2.95,.12],[-.55,2.78,.07],[.35,2.7,.11],[-1.35,2.66,.06],[2.18,3.75,.07]])star(b,r,x,y,-.045,{c:r>.1?GOLD:CREAM,glow:r<.08})
+   b.ball(.2,1.62,4.3,-.05,{c:['#7a5cff','#ff8fb0'],detail:1,s:[1,1,.4]});b.ring(.32,.022,1.62,4.3,-.07,{c:GOLD,rx:1.15,rz:.3,n:20,m:4})
+   b.box(.62,1.56,.04,-1.99,1.32,-.015,{c:GOLD,bevel:.012});b.box(.54,1.48,.03,-1.99,1.32,-.035,{c:NIGHT});[.12,.17,.24].forEach((r,i)=>star(b,r,-1.99,.88+i*.44,-.06,{c:[MINT,ROSE,GOLD][i]}))
+ })
+ b.at(-7.41,Y,10.52,PI,()=>{
+   b.box(.9,2.14,.05,0,1.07,0,{c:[DEEP,TEAL]});b.box(.9,.14,.07,0,.07,-.005,{c:INK});for(const y of [.17,2.12])b.box(.92,.05,.08,0,y,-.01,{c:GOLD,bevel:.012});for(const s of [-1,1])b.box(.05,1.95,.07,s*.435,1.14,-.01,{c:GOLD,bevel:.012})
+   b.ring(.3,.02,0,1.35,-.035,{c:GOLD,n:20,m:4});star(b,.27,0,1.35,-.04,{c:MINT});b.ball(.075,0,1.35,-.06,{c:CREAM,glow:true,s:[1,1,.5]});for(const [x,y] of [[-.24,1.86],[.24,1.86],[-.24,.7],[.24,.7]])star(b,.06,x,y,-.03,{c:GOLD})
+ })
+ // Over that door, two of the Keel's portholes look out to the front hall.
+ b.at(-5.33,Y,6.45,0,()=>{
+   b.box(3.2,.1,.14,0,2.98,-.04,{c:GOLD,bevel:.02});b.box(3.2,.1,.14,0,4.82,-.04,{c:GOLD,bevel:.02});b.box(3.1,.02,.03,0,4.74,-.09,{c:WARM,glow:true})
+   for(const [x,c] of [[-.85,MINT],[.85,WARM]]){b.cyl(.52,.05,x,3.9,-.02,{c:GOLD,n:18,rx:PI/2});b.cyl(.43,.06,x,3.9,-.03,{c,n:18,rx:PI/2,glow:true});b.ring(.47,.05,x,3.9,-.05,{c:GOLD,n:20,m:5});for(const r of [0,PI/2])b.box(.86,.045,.04,x,3.9,-.07,{c:GOLD,rz:r});for(let i=0;i<6;i++)b.ball(.035,x+.47*cos(i*PI/3+.5),3.9+.47*sin(i*PI/3+.5),-.1,{c:CREAM,detail:0})}
+   b.slab([[0,.42],[.17,.05],[.14,-.16],[0,-.26],[-.14,-.16],[-.17,.05]],.05,0,3.88,-.04,{c:['#1fb3ad','#8ff5ea']});for(const s of [-1,1])b.slab([[0,-.12],[s*.34,.2],[s*.2,-.16],[0,-.3]],.04,0,3.72,-.03,{c:ROSE})
+ })
  // The pier beside the Keel holds the parcel lift's works. A closed crew door in its south face says so.
  b.at(-4.42,Y,6.03,0,()=>{
    for(const s of [-1,1])b.box(.1,2.3,.1,s*.56,1.15,-.04,{c:GOLD,bevel:.02});b.box(1.22,.1,.12,0,2.33,-.04,{c:GOLD,bevel:.02});b.box(1.02,2.24,.04,0,1.14,-.02,{c:[DEEP,TEAL]})

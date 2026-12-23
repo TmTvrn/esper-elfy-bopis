@@ -2,6 +2,7 @@
 // Steven's review, Vehicles 10-12: VEYR Scout #10 (round eyes, friendly bug-like mouth) and #11 (slanted eyelids, more mature)
 // are two models from one maker. Both park in the guest lot (layout.json site.Motor, stalls G01-G30) as customer vehicles.
 // Both ride on four hover pads (the "hovering wheel forms" of Studio #128). Same pad kit is the carry-over for Dirt Angel #133.
+import {veyrCanvas} from './park/skin-out.mjs'
 import * as T from 'three'
 import {ctx,cos,sin} from './model.mjs'
 const ink='#14121c',gun='#2c2b36',steel='#9aa3b8'
@@ -820,6 +821,7 @@ export default function build(){
    scout(f,w,model===11,i)
    if(f.hero){
      family(f)
+     veyrCanvas(f.P,1.05)
      art.finish('VEYR · G07 and G04')
    }
    // VEYR plate on the tail, facing straight back

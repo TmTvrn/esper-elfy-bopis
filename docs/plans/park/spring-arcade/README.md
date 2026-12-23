@@ -81,4 +81,4 @@ Four choices are built so they can be judged, and each is easy to turn back:
 
 ## Third party
 
-The signs are lettered in Fredoka, Copyright 2016 The Fredoka Project Authors, under the SIL Open Font License 1.1. The font (inlined) is in `park/lettering.mjs`, its license in `park/Fredoka-OFL.md`. It is not covered by the park's own terms.
+The signs are lettered in Fredoka, Copyright 2016 The Fredoka Project Authors, under the SIL Open Font License 1.1. The font (inlined) is in `park/lettering.mjs`, its license in `park/Fredoka-OFL.md`. Each land also has a display letter of its own, sixteen fonts from Google Fonts under the same license: `park/letters-land.mjs` holds the letters in use, `park/letters-OFL.md` names every author and carries the license. None of them is covered by the park's own terms.

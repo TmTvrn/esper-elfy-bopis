@@ -233,7 +233,7 @@ export default function build(){
  turned(GX,0,GZ,24,[[0,8.818,'#fff6bc'],[.13,8.828,'#ffad38'],[.21,8.856,'#96381c'],[.24,8.882,'#5f2030']])
  pool(GX,8.812,GZ,2.15,2.15,'#ffbc3b',.34,24)
  // Pleated absorbers fold out to the former batten line, with amber footlights and rising warm cove wash.
- for(let i=0;i<21;i++){
+ for(let i=0;i<20;i++){
   const z=64.1+i*.7,h=8.58+.38*rnd(i)
   const peak=pt([-18.40,h,z-.06],'#ff9d58'),foot=pt([-18.40,6.24,z+.04],'#ffc24e')
   for(const s of [-1,1]){
@@ -250,7 +250,7 @@ export default function build(){
   put('box',-18.54,6.22,z,.14,.055,.16,'#5a2a3e')
   put('stone',-18.48,6.27,z,.082,.038,.11,'#ffe272',0,0,0,true)
  }
- put('box',-18.61,6.15,71.1,.39,.16,14.7,'#622845')
+ put('box',-18.61,6.15,70.775,.39,.16,14.05,'#622845')
  // Layered strips of punched felt follow the rails north. Each cell has a
  // tapered octagonal aperture with 3D cutout depth and a glowing coral-gold hem.
  for(const [idx,X] of [-18.19,-16.84,-15.87,-13.24,-12.36,-10.71,-9.84,-8.98,-7.69].entries()){

@@ -41,6 +41,7 @@ def ground():
     cluster('dockwest','0',[-67.2,62,2.2,10],('0',-72.2,62,0))
     land('crew','0',box(-49.4,60,-44.4,84))
     for z in (73.4,76.4,79.4):solid('0','rack',[-45.75,z-1.45,1.3,2.9],5,'buffer','WORK','DOCK')
+    solid('0','post',[-62.47,77.09,.42,.42],3.3,'drop lamp','WORK','DOCK')      # park/clearance.mjs LAMPS; the second one stands on the open apron
     for x,z in ((-61,8.4),(-61,16.5),(-57.6,9.4),(-57.4,15.6),(-61,24.4),(-57,24.4)):put('pendant','crew','0',x,z,0,y=3.7)
     part('hall','0',0,0);part('packroom','0',0,0)
     for z in (10.2,14.9,18.05):solid('0','bench',[-63.7,z-.55,5.4,1.1],2.5,'pack','WORK','DUG')
@@ -197,7 +198,7 @@ def doors():
     door('1',54.1,'clock',W=3.2);line('1',55.7,56)
     # Vestibules: the inner door is never in line with the outer one, so nobody sees through.
     part('door','0',-42.4,11.05,N,land='crew',W=2.8,w=1.9,H=5.4);part('door','0',-43.84,9.85,W_,land='crew',W=2.3,w=1.3,H=5.4);part('partition','0',-43.78,8.7,w=3.6,d=.12,h=5.5)
-    part('door','0',-43.6,53.6,W_,land='crew',W=2.6,w=1.8,H=5.4);part('partition','0',-42.6,52.2,w=2.4,d=.12,h=5.5);part('partition','0',-43.6,55.8,w=2.15,d=.12,h=5.5)
+    part('door','0',-43.6,53.6,W_,land='crew',W=2.6,w=1.8,H=5.4);part('partition','0',-42.25,52.2,w=2.05,d=.12,h=5.5);part('partition','0',-43.6,55.8,w=2.15,d=.12,h=5.5)
     part('partition','0',-43.73,54.9,w=.12,d=.9,h=5.5)
 
 def hatches():
@@ -262,7 +263,8 @@ def small():
     c('bin','0',-64.5,26.95,N) if False else c('bin','0',-62.4,30.6,S_)
     for z in (13.5,18.5,23.5,28.5,33.5,38.5):c('pendant','0',-42.6,z,0,y=5.1)
     for x in (-47,-52,-57,-61):c('pendant','0',x,28.1,0,y=5.1)
-    p('mopset','0',-42.2,51.8);p('cleancart','0',-41.25,51.75);c('bin1','0',-40.8,49.6,W_)
+    solid('1','table',[4.2,54.04,.5,1.26],.92,'mended')  # the console on books (park/mended.mjs)
+    p('mopset','0',-40.75,49.4,W_);p('cleancart','0',-41.25,51.75);c('bin1','0',-40.8,50.45,W_)
     p('rollcage','0',-41,53,W_);p('cartonstack','0',-41.4,55.2,W_) if False else None
     # ---- Loop
     c('tree','1',-66.5,34,0,s=1.1)
@@ -291,7 +293,8 @@ def small():
                 a,b=x+w*(i+.5)/nx,z+d*(k+.5)/nz;q=Point(a,b).buffer(.7)
                 if any(hypot(a-e,b-g)<4.6 for e,g in seen) or any(q.intersects(B(s_['b'])) for s_ in solids if s_['l']=='B' and s_['solid']) or (-38<a<-8 and 18<b<28):continue
                 seen.append((a,b));u('pendant',round(a,2),round(b,2),0,y=3.6)
-    for x in (.6,-13.4,24.6):u('bin1',x+5,22 if x==.6 else 61.4,S_)
+    u('bin1',5.45,18.2,W_)   # outside the break niche, whose way in is narrow
+    for x in (-13.4,24.6):u('bin1',x+5,61.4,S_)
     u('bench',4.5,76.4,E_);u('bin',12.6,86.55,S_);u('map',13.6,72.6,W_);u('safety',13.75,85.2,W_)
     for x in (-12,18):p('rollcage','B',x+2.6,50.4,N);p('totestack','B',x-2.5,50.5)
 
@@ -377,7 +380,7 @@ def reach_groups():
         ('tide','0',-28.5,35.6,W_,('bin1',)),('tide','0',-28.55,34.3,W_,('perch',)),
         # foot of the southwest stairs, Station and Loop, and the pocket behind the Market stalls
         ('tide','0',-39.6,11.6,E_,('safety',)),('tide','0',-39.35,17.5,E_,('perch',)),
-        ('market','1',-39.62,10.3,E_,('safety',)),('','1',-34.9,11.5,E_,('totestack',)),
+        ('market','1',-39.62,11.57,E_,('safety',)),('','1',-34.9,11.5,E_,('totestack',)),
         # inside the Grin, beside the side exit
         ('midway','G',-20.3,67.5,W_,('aed',)),('midway','G',-20.45,66.4,W_,('bin1',)),
         # Station

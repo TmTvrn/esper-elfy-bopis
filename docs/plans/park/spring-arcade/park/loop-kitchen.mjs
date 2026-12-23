@@ -66,7 +66,7 @@ function pans(b){
 }
 const lunch=b=>b.at(1.02,.9,-.26,0,()=>{b.box(.62,.38,.03,0,0,0,{c:[BR2,BR]});b.bar([[0,-.1,.02],[0,-.2,.16]],.012,{c:BR2,n:4})})
 export function loopKitchen(){metal('market');
- hero('Canteen · pans by the kitchen door','props1',b=>b.at(-15.55,TOP,.2,PI,()=>pans(b)))
+ hero('Canteen · pans by the kitchen door','props1',b=>b.at(-14.9,TOP,.17,PI,()=>pans(b)))
  hero('Canteen · open oven','props1',b=>b.at(X,TOP,Z,PI,()=>{street(b);kitchen(b);lunch(b)}))
  // what is in the loaves, on a small slate on the sill; and the card that introduces all six, at a child's height under "Ask about ingredients"
  board({key:'loaves',level:'1',x:X-1.02,y:TOP+.9,z:Z+.275,ang:PI,p:{x:0,y:0,w:.56,h:.32,z:-.02},bg:'#2b1f3a',px:460,draw:(g,W,H,L)=>{L(g,'IN OUR LOAVES',W/2,H*.2,H*.2,W*.9,'#fff0d0','#2b1f3a','#2b1f3a');allergenRow(g,['gluten','milk','egg','sesame'],W*.07,H*.64,W*.092)}})

@@ -10,14 +10,17 @@ import * as T from 'three'
 import {ctx} from '../model.mjs'
 import {land} from './lands.mjs'
 import {worn,WORN} from './worn.mjs'
-import {landAt} from './power.mjs'
+import {landAt,regionAt} from './power.mjs'
 
 const X0=-152,Z0=-44,Y0=-4.5,NX=226,NZ=142,NY=17,DY=1.5,N=NX*NZ*NY
 const field=new T.Data3DTexture(new Uint16Array(N*4),NX,NZ,NY)
 Object.assign(field,{format:T.RGBAFormat,type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,wrapR:T.ClampToEdgeWrapping,unpackAlignment:1})
+// The key of each land: one number per square metre and storey (red Underway, green Station, blue Loop, alpha Attic), 100 for "as painted".
+const keys=new T.DataTexture(new Uint8Array(NX*NZ*4).fill(100),NX,NZ)
+Object.assign(keys,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,unpackAlignment:1,needsUpdate:true})
 // Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.
 // eve: 0 by day, 1 after dark. shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
-export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()},uPkFlash:{value:new T.Color(0,0,0)},uPkEve:{value:0},...worn}
+export const light={uPkField:{value:field},uPkLamp:{value:1},uPkIndoor:{value:new T.Vector3(.5,.5,.5)},uPkShine:{value:1},uPkGlow:{value:0},uPkLens:{value:0},uPkOut:{value:.3},uPkHush:{value:1},uPkTone:{value:keys},uPkToned:{value:1},uPkPaint:{value:new T.Vector3(1,1,1)},uPkSun:{value:new T.Vector4()},uPkSunC:{value:new T.Color()},uPkFlash:{value:new T.Color(0,0,0)},uPkEve:{value:0},...worn}
 export const FIELD={min:new T.Vector3(X0,Y0,Z0),size:new T.Vector3(NX,NY*DY,NZ)}
 
 // ---------------------------------------------------------------- shader patches, before anything compiles
@@ -28,8 +31,21 @@ uniform highp sampler3D uPkField;
 uniform float uPkLamp,uPkShine,uPkOut;uniform vec3 uPkIndoor,uPkFlash;
 vec4 pkField(vec3 p){return texture(uPkField,(vec3(p.x,-p.z,p.y)-vec3(${X0}.,${Z0}.,${Y0}))/vec3(${NX}.,${NZ}.,${(NY*DY).toFixed(1)}));}
 #endif
+#if defined(PARK_FIELD)||defined(PARK_GLOW)||defined(PARK_STILL)
+uniform float uPkHush,uPkToned;uniform sampler2D uPkTone;
+// How light this land is kept, on everything but printed goods, signs and hung pictures.
+float pkKey(vec3 p){vec4 t=texture(uPkTone,(vec2(p.x,-p.z)-vec2(${X0}.,${Z0}.))/vec2(${NX}.,${NZ}.));return mix(1.,(p.y<-.3?t.r:p.y<5.85?t.g:p.y<11.85?t.b:t.a)*2.55,uPkToned);}
+// A lighter land lifts its shadows and middle tones and leaves its whites; a deeper one keeps more of its highlights.
+vec3 pkKeyed(vec3 c,vec3 p){float k=pkKey(p);return c*k/(1.+(k-1.)*min(1.,max(c.r,max(c.g,c.b)))*(k>1.?.9:.5));}
+// Pantry Row tells one story at a time: whatever stands on top of its shelves steps back, so the goods and the tower lead.
+float pkQuiet(vec3 p){vec2 q=vec2(p.x,-p.z),d=smoothstep(vec2(-28.,11.6),vec2(-26.6,13.),q)*(1.-smoothstep(vec2(-19.4,22.4),vec2(-18.,23.8),q));
+	return uPkHush*d.x*d.y*smoothstep(8.5,8.75,p.y)*(1.-smoothstep(11.8,11.95,p.y));}
+#endif
 #if defined(PARK_GLOW)
-uniform float uPkGlow,uPkEve;uniform vec3 uPkPaint,uPkSunC;uniform vec4 uPkSun;varying vec3 pkW;
+uniform float uPkGlow,uPkEve;uniform vec3 uPkPaint,uPkSunC;uniform vec4 uPkSun;
+#endif
+#if defined(PARK_GLOW)||defined(PARK_STILL)
+varying vec3 pkW;
 #endif
 #if defined(PARK_GLOSS)||defined(PARK_SAFE)
 uniform float uPkLens;
@@ -37,11 +53,16 @@ uniform float uPkLens;
 `+WORN.head
 C.metalnessmap_fragment+=WORN.body
 C.lights_fragment_begin=C.lights_fragment_begin
- .replace('#if NUM_LIGHT_PROBE_GRIDS > 0',`#if defined(PARK_FIELD)
+ .replace('IncidentLight directLight;',`IncidentLight directLight;
+	#if defined(PARK_FIELD)
+	#define PK_POS
 	mat3 pkTurn=mat3(viewMatrix);
 	vec3 pkPos=cameraPosition+geometryPosition*pkTurn,pkNor=geometryNormal*pkTurn;
 	vec4 pk=pkField(pkPos+pkNor*.8);
 	pk.rgb*=mix(1.,uPkOut,pk.a);                                  // a lamp hardly shows in full daylight
+	#endif
+	`+WORN.stand)
+ .replace('#if NUM_LIGHT_PROBE_GRIDS > 0',`#if defined(PARK_FIELD)
 	irradiance=irradiance*mix(uPkIndoor,vec3(1.),pk.a)+pk.rgb*uPkLamp+uPkFlash*(pk.a*2.4);
 	#endif
 	#if NUM_LIGHT_PROBE_GRIDS > 0`)
@@ -56,7 +77,7 @@ C.lights_fragment_maps+=`
 #endif
 `
 C.project_vertex+=`
-#if defined(PARK_GLOW)
+#if defined(PARK_GLOW)||defined(PARK_STILL)
 	vec4 pkP=vec4(transformed,1.);
 	#ifdef USE_BATCHING
 	pkP=batchingMatrix*pkP;
@@ -84,6 +105,24 @@ if(pkIn>.01){
 }}
 {float pkTop=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));float pkSat=1.-min(outgoingLight.r,min(outgoingLight.g,outgoingLight.b))/max(pkTop,1e-3);outgoingLight*=1.+uPkGlow*smoothstep(.35,.95,pkTop)*smoothstep(.1,.5,pkSat);}
 #endif
+#if defined(PK_POS)||defined(PARK_GLOW)||defined(PARK_STILL)
+{
+#if defined(PK_POS)
+ vec3 pkAt=pkPos;
+#else
+ vec3 pkAt=pkW;
+#endif
+#if !defined(USE_MAP)||defined(PARK_GLOSS)
+ #if defined(PARK_GLOW)
+ outgoingLight=mix(pkKeyed(outgoingLight,pkAt),outgoingLight,.8*smoothstep(.86,1.,max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b))));   // bulbs keep burning
+ #else
+ outgoingLight=pkKeyed(outgoingLight,pkAt);
+ #endif
+#endif
+ float pkQ=pkQuiet(pkAt);
+ if(pkQ>.01)outgoingLight=mix(outgoingLight,mix(vec3(dot(outgoingLight,vec3(.3,.59,.11))),outgoingLight,.55)*.4,pkQ);
+}
+#endif
 `+C.opaque_fragment+`
 #if defined(PARK_SAFE)
 	gl_FragColor.a=mix(gl_FragColor.a,2.,uPkLens);
@@ -97,12 +136,12 @@ if(!C.lights_fragment_begin.includes('pkNor')||!C.lights_fragment_begin.includes
 const seen=new WeakSet()
 function wire(m,o){
  if(!m||m.name==='lid'||seen.has(m))return
- const lit=m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial,glow=m.isMeshBasicMaterial&&!m.map&&!m.transparent&&m.name!=='lid'&&!/^pave/.test(o.parent?.name||'')
- if(!lit&&!glow&&!m.userData.safe)return
+ const lit=m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial,glow=m.isMeshBasicMaterial&&!m.map&&!m.transparent&&m.name!=='lid'&&!/^pave/.test(o.parent?.name||''),still=m.isMeshBasicMaterial&&m.map&&/^Pantry Row/.test(o.name)   // the row's printed dressing
+ if(!lit&&!glow&&!still&&!m.userData.safe)return
  seen.add(m)
  const own=m.onBeforeCompile,key=Object.hasOwn(m,'customProgramCacheKey')?m.customProgramCacheKey():own.toString()
  const plain=own===T.Material.prototype.onBeforeCompile
- m.defines={...m.defines,...(lit?{PARK_FIELD:''}:glow?{PARK_GLOW:''}:{}),...(m.userData.safe?{PARK_SAFE:''}:{}),...(lit&&/^pave/.test(o.parent?.name||'')?{PARK_GLOSS:''}:{})}
+ m.defines={...m.defines,...(lit?{PARK_FIELD:''}:glow?{PARK_GLOW:''}:still?{PARK_STILL:''}:{}),...(m.userData.safe?{PARK_SAFE:''}:{}),...(lit&&/^pave/.test(o.parent?.name||'')?{PARK_GLOSS:''}:{})}
  m.onBeforeCompile=plain?bind:(s,r)=>{own.call(m,s,r);bind(s)}
  m.customProgramCacheKey=()=>'park '+(plain?'':key)
  m.needsUpdate=true
@@ -155,6 +194,7 @@ export function mood({day,cut,plain,sun,lens}){
  // Under a roof the base light leans violet, so the warm lamps stand out against it.
  if(flat)light.uPkIndoor.value.set(1,1,1);else light.uPkIndoor.value.set(...day.indoor)
  light.uPkEve.value=flat?0:day.eve;evening(flat?0:day.eve)
+ light.uPkHush.value=flat?0:1;light.uPkToned.value=flat?0:1-.4*day.eve
  light.uPkLamp.value=flat?(night?.5:.12):day.lamp;light.uPkOut.value=flat?1:day.out;light.uPkPaint.value.set(...(plain?[1,1,1]:day.paint));light.uPkSun.value.set(...day.light,plain?0:day.side);light.uPkSunC.value.copy(day.key)
  light.uPkShine.value=flat?.25:day.shine
  light.uPkGlow.value=plain?0:day.glow
@@ -325,9 +365,9 @@ export function fillField(world){
    // Where a dozen shelf strips meet, the sum is far more than any one lamp gives, and white cards lose their print. The
    // top is bent over, all three colours by the same share, so the hue stays.
    const top=Math.max(L[0][c],L[1][c],L[2][c])*TINT*GAIN+y*GAIN,ease=top>KNEE?(KNEE+(top-KNEE)/(1+(top-KNEE)/ROOM))/top:1
-   for(let q=0;q<3;q++){const v=(L[q][c]*TINT+y)*GAIN*ease,n=b<3?v:v*((1-h)*LATE[q]+h*Math.min(LATE[q],HOUSE[q]*stay/.3))+spot[c*3+q]*ease;d[i+q]=dayside[c*3+q]=half(v);nightside[c*3+q]=half(n)}
+   for(let q=0;q<3;q++){const w=(L[q][c]*TINT+y)*GAIN*ease,v=w,n=b<3?w:w*((1-h)*LATE[q]+h*Math.min(LATE[q],HOUSE[q]*stay/.3))+spot[c*3+q]*ease;d[i+q]=dayside[c*3+q]=half(v);nightside[c*3+q]=half(n)}
    d[i+3]=half(S[c])}
- mixed=0;field.needsUpdate=true
+ mixed=0;field.needsUpdate=true;keyed()
  const late={},full=T.DataUtils.fromHalfFloat
  for(const l of '012B'){let s=0,n=0,hi=0;const y=bands[l][0]+1;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1){const q=(L[0][c]+L[1][c]+L[2][c])/3*GAIN;s+=q;n++;hi=Math.max(hi,q)}}mean[l]=[+(s/n).toFixed(2),+hi.toFixed(2)]
    let t=0;for(let j=0;j<NX*NZ;j++){const c=j+y*NX*NZ;if(id[c]===1)t+=(full(nightside[c*3])+full(nightside[c*3+1])+full(nightside[c*3+2]))/3}late[l]=+(t/n).toFixed(2)}
@@ -343,6 +383,24 @@ const HOUSE=[.3,.34,.52],LATE=[1.3,1.22,1.1]
 // Some lands are lit by what hangs overhead: the Midway's bulbs, the lanterns of Paper Lane, the moons of the Cloud Garden.
 // Those stay on. The number is the share that is left, in place of .3; shops keep a little more than the street.
 const STAY={midway:1.45,paper:.74,cloud:.6,orchard:.46,market:.46,clock:.42,collect:.38,crew:.7,out:.6}
+// Known in gray (guide, sections 3 and 4): lands that touch differ in how light they are, not only in color. Star Post, Tumble Yard
+// and the Diggings are bright, Tide Court lies between, Pipe Row and the Switchyard are deep. On the Loop the Collectors' Quarter is
+// the bright gallery between two darker streets; upstairs the Cloud Garden is light and Orchard Trail lies in leaf shade.
+// 1 is "as painted". A room can have a key of its own. Printed goods, signs and hung pictures are left alone, so they stand out.
+export const KEY={'0':{tide:1.6,star:1.6,dig:2.5,pipe:.3,yard:.3,midway:2.1,paper:1.2,orchard:2.2,L1:.9},'1':{market:1.2,clock:.76,collect:1.6,midway:.82,L1:.9},'2':{paper:.42,cloud:2.3,orchard:.62}}
+/** Fill the keys, softened over about four metres where two lands meet. `more` changes some of them for a trial: {'0':{pipe:.6}} */
+const KEYED=100   // 2.55 is the most a byte can hold
+export function keyed(more={}){
+ const d=keys.image.data
+ ;['B','0','1','2'].forEach((l,q)=>{const K={...KEY[l],...more[l]};let a=new Float32Array(NX*NZ)
+   for(let z=0;z<NZ;z++)for(let x=0;x<NX;x++){const X=X0+x+.5,Z=Z0+z+.5;a[x+z*NX]=K[regionAt(l,X,Z)]??K[landAt(l,X,Z).land]??1}
+   for(let r=0;r<2;r++){const b=new Float32Array(a),e=new Float32Array(a)
+     for(let z=0;z<NZ;z++)for(let x=2;x<NX-2;x++){const i=x+z*NX;b[i]=(a[i-2]+a[i-1]+a[i]+a[i+1]+a[i+2])/5}
+     for(let z=2;z<NZ-2;z++)for(let x=0;x<NX;x++){const i=x+z*NX;e[i]=(b[i-2*NX]+b[i-NX]+b[i]+b[i+NX]+b[i+2*NX])/5}
+     a=e}
+   for(let i=0;i<NX*NZ;i++)d[i*4+q]=Math.min(255,Math.round(a[i]*KEYED))})
+ keys.needsUpdate=true;return Object.keys(KEY).length
+}
 const dayside=new Uint16Array(N*3),nightside=new Uint16Array(N*3)
 let mixed=-1
 /** Turn the field from its day setting (0) to its evening one (1). Half floats lie close to a logarithmic scale, so mixing

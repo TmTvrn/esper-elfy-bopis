@@ -134,7 +134,7 @@ export function site(){
  for(const [x,z,w,d] of basinCut)pad([x,z,w,d],-2.3,.2,'#1f5566')
  // The near peaks, saddles and roof crest are one strata mesh now (park/mountain.mjs, drawn from park/land-out.mjs).
  // The meadow, its trees and the lake are drawn in park/shore.mjs. This row of low plants stays along the harbour.
- for(let i=0;i<42;i++)if(-137+i*2.3>-112&&!(P.streets&&Math.abs(-137+i*2.3+71)<16))plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:2+.7*cos(i),i%2)
+ for(let i=0;i<42;i++)if(-137+i*2.3>-112&&!(P.streets&&Math.abs(-137+i*2.3+71)<16))plant(-137+i*2.3,0,88+sin(i)*2,i===11?.57:P.streets&&(i===38||i===39)?1.5:2+.7*cos(i),i%2)   // two of them stand under the line by the freight yard and stay low
  for(const [k,[x,X,z,Z]] of Object.entries(D.site)){
     if(['Basin','Air','Fire'].includes(k))continue // open water, the ferry landing (park/lake.mjs), the grass-paved strip (park/shore.mjs)
     if(k==='Coral'||k==='Moon')continue // garden terraces, park/rail.mjs

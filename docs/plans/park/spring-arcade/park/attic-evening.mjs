@@ -10,7 +10,7 @@ const both=(b,P,Q,R,o)=>{b.tri(P,Q,R,o);b.tri(P,R,Q,o)}
 const thread=(b,x,y,z,top)=>b.bar([[x,y,z],[x,top,z]],.014,{c:GOLD,n:4,smooth:false})
 // ---- the moon asleep: twelve sewn wedges, a face that dreams towards the spring, three clouds for a pillow
 function moon(b){
- b.at(-19.9,F+3.95,34.7,PI/2,()=>{
+ b.at(-18.3,F+4.08,34.7,PI/2,()=>{
   const R=1.42,n=14,a0=rad=>-2.5+rad*(5.0),out=i=>{const a=a0(i/n)+PI;return [R*cos(a),R*sin(a)]},inn=i=>{const u=i/n,a=a0(u)+PI,k=sin(PI*u),q=R*(1-.02-.62*Math.pow(k,.75));return [q*cos(a)+.0,q*sin(a)]}
   const INK=['#fff0b8','#ffdf8e','#ffd070','#f7bd5c']
   for(let i=0;i<n;i++)for(const s of [-1,1]){const [ax,ay]=out(i),[bx,by]=out(i+1),[cx,cy]=inn(i+1),[dx,dy]=inn(i),k=j=>.3*sin(PI*j/n),m=j=>{const [p,q]=out(j),[r,t]=inn(j);return [p*.45+r*.55,q*.45+t*.55,s*k(j)]}

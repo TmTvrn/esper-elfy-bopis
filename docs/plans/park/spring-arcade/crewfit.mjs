@@ -1441,7 +1441,7 @@ export default function build(){
         // curtain closed, half drawn, open and gathered
         const cw=[x1-x0-.1,(x1-x0)*.5,.3][Math.min(i-1,2)]
         const cxp=i===1?xc:i===2?x0+.05+cw/2:x1-.2
-        bx(cxp-cw/2,cxp+cw/2,Y+.28,Y+2.05,27.5,27.54,[ '#ff9a73','#7bd2e8','#ffd35a'][i-1])
+        if(i===1||!ctx.P.streets)bx(cxp-cw/2,cxp+cw/2,Y+.28,Y+2.05,27.5,27.54,[ '#ff9a73','#7bd2e8','#ffd35a'][i-1])
         bx(x0,x1,Y+2.05,Y+2.1,27.48,27.56,AQUAD)
         for(let k=0;k<5;k++)bx(x0+.1+k*(x1-x0-.2)/4,x0+.14+k*(x1-x0-.2)/4,Y+2.0,Y+2.06,27.5,27.53,STEEL)
      }
@@ -1453,8 +1453,9 @@ export default function build(){
   beam([-48.9,Y+.9,29.9],[-48.9,Y+1.8,29.9],.018,STEEL);box(-48.9,Y+1.2,29.84,.06,.15,.07,INK)
   // Privacy curtain half drawn on its rail: pleated panel from the seat side, 1.15 m clear to roll in, rings and a weighted leading edge.
   bx(-49.9,-47.7,Y+2.05,Y+2.1,27.44,27.52,AQUAD)
-  for(let k=0;k<7;k++){const xa=-49.88+k*.14;bx(xa,xa+.13,Y+.18,Y+2.05,27.46+(k%2)*.04,27.5+(k%2)*.04,k%2?'#f3dba0':IVORY)}
-  bx(-48.9,-48.86,Y+.18,Y+2.05,27.45,27.55,AQUAD)
+  if(!ctx.P.streets)for(let k=0;k<7;k++){const xa=-49.88+k*.14; // now woven cloth, park/skin-crew.mjs
+   bx(xa,xa+.13,Y+.18,Y+2.05,27.46+(k%2)*.04,27.5+(k%2)*.04,k%2?'#f3dba0':IVORY)}
+  if(!ctx.P.streets)bx(-48.9,-48.86,Y+.18,Y+2.05,27.45,27.55,AQUAD)
   for(let k=0;k<7;k++)bx(-49.86+k*.14,-49.82+k*.14,Y+2.0,Y+2.06,27.5,27.53,STEEL)
   // pull cord at the seat's front corner, hanging to 0.12 m with a red ring
   beam([-49.3,Y+2.05,28.0],[-49.3,Y+.14,28.0],.008,RED);discZ(-49.3,Y+.14,28.0,.05,.015,RED,true);dot(-49.3,Y+1.0,28.0,.035,RED,true)

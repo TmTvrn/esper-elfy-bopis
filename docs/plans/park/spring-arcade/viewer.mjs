@@ -326,6 +326,7 @@ Object.assign(views,{
  northGate:["East Gate · Claim and pay","0",[31.6,1.62,22.8],[30.4,1.9,15],74,"Collect at the hatch, pay beside it, then leave for the Rail."],
  loopGate:["Collectors' Quarter · Sky Gate","1",[-9.5,7.92,87.5],[-4,9.6,80],74,"The Loop's front door. The wheel turns over the way from the Sky Train to the spring."],
  loopParade:["Collectors' Quarter · Cast Parade","1",[4.4,7.62,70.5],[-1,7.6,64],72,"The cast stands in an eight-meter window at dusk. Snorkmaw turns on the drum by the door."],
+ loopFriends:["Collectors' Quarter · Hall of Friends","1",[-3.1,7.62,79.6],[-6.6,7.5,73],74,"Thirty-five portraits hang by the land where each friend lives. A star lights over everyone you have met."],
  loopMarket:["Canopy Market","1",[-9,7.62,16],[-24,7.8,18],70,"Striped awnings over the growing stands, with the Goo Sluice glowing at the end of the street."],
  loopClock:["Clockwork Garden · Parade table","1",[-17.5,7.62,39.5],[-27,7.4,30],70,"Children crank a small train round a town, in front of the green portholes."],
  loopShow:["The Midway · Swing boats","1",[18.6,7.62,23.8],[28,7.8,16],70,"Ten toy boats swing out over an enamel star."],

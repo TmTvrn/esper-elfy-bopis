@@ -53,19 +53,19 @@ export function rail(){
  slab(67.3,67.75,1,35,-.2,.024,'#f4e3c0')
  for(let z=1.3;z<35;z+=.36)for(const x of [67.42,67.62])slab(x-.05,x+.05,z-.09,z+.09,.02,.034,'#c99a6a')
  slab(67.75,67.83,1,35,-.2,.03,'#69ffe1',true)
- slab(67.83,68.43,1,35,-.4,.02,'#2c2348')
+ slab(67.83,68.36,1,35,-.4,.02,'#2c2348')              // 7 cm short of the coaches' side
  for(let z=1.7;z<34.6;z+=1.4)if(!DOORS.some(d=>Math.abs(z-d)<.9))slab(68.05,68.21,z-.08,z+.08,.02,.045,'#ffb735',true)
  // the line beside it: ballast, sleepers and two rails
- slab(68.43,71.6,0,55,-1.35,-.02,'#5a4668')
+ slab(68.36,71.6,0,55,-1.35,-.02,'#5a4668')
  for(let z=.4;z<55;z+=.85)slab(68.8,71.2,z,z+.28,-.04,0,'#62412f')
  for(const x of [69.35,70.65])slab(x-.05,x+.05,0,55,-.02,.07,'#b39cb0')
  // ramps to the doors, and arrows that say where to stand
  for(const d of DOORS){
-  const x0=63.6,x1=68.43,rise=.23,a=Math.atan2(rise,x1-x0)
+  const x0=63.6,x1=68.36,rise=.23,a=Math.atan2(rise,x1-x0)
   box((x0+x1)/2,rise/2+.004,d,Math.hypot(x1-x0,rise),.05,1.4,'#d8876e',0,0,a)
   for(const s of [-1,1])box((x0+x1)/2,rise/2+.036,d+s*.66,Math.hypot(x1-x0,rise),.02,.08,'#8c3f30',0,0,a)
   box(67.9,.205,d,.9,.02,1.2,'#22506a',0,0,a)
-  for(const s of [-1,1])box(68.3,.245,d+s*.5,.14,.02,.14,'#69ffe1',0,0,a,true)
+  for(const s of [-1,1])box(68.27,.245,d+s*.5,.14,.02,.14,'#69ffe1',0,0,a,true)
   for(const k of [0,.42])for(const s of [-1,1])box(62.6+k,.025,d+s*.17,.1,.012,.48,'#ff9238',0,s*.75,0)
  }
 

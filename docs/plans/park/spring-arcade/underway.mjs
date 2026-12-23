@@ -1740,7 +1740,9 @@ function night(){
      ax?bx(a,b,Math.min(p0,p1),Math.max(p0,p1),.02,.07,S.c,true):bx(Math.min(p0,p1),Math.max(p0,p1),a,b,.02,.07,S.c,true)
    }
  }
- for(const [kind,x,z,face,w] of PORTALS){const fr=F(x,z,face);fr.b(0,L0+.03,.75,w+.5,.02,.9,'#fff1c0',true)}
+ for(const [kind,x,z,face,w] of PORTALS){const fr=F(x,z,face);
+   // on the present plan a pale painted landing with one thin line of light; the old lit plate outshone the whole street at night
+   if(ctx.P.streets){fr.b(0,L0+.03,.75,w+.5,.02,.9,'#cdb98a');fr.b(0,L0+.032,1.17,w+.4,.02,.05,'#ffe2a6',true)}else fr.b(0,L0+.03,.75,w+.5,.02,.9,'#fff1c0',true)}
  for(const [cx,cz] of [[-31.2,35.3]])ctx.put('post',cx,Y0+L0+.09,cz,.9,.02,.9,'#ffe2a6',0,0,0,true)
  ctx.put('post',-38.05,Y0+.10,26.68,1.35,.018,1.35,'#48fff6',0,0,0,true)
  ctx.put('post',-38.54,Y0+.10,35.28,1.15,.018,1.15,'#ffcf86',0,0,0,true)

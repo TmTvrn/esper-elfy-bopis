@@ -20,9 +20,10 @@ import {loopAloft} from './loop-aloft.mjs'
 import {loopMemory} from './loop-memory.mjs'
 import {loopFoyer} from './loop-foyer.mjs'
 import {loopPuppets} from './loop-puppets.mjs'
+import {stairChain} from './stair-chain.mjs'
 export * from './loop-kit.mjs'
 export function landLoop(){
- loopGate();loopParade();loopShow();loopRooms();loopGrin();loopTessel();loopLived();loopCove();loopHour();loopMovement();loopKitchen();loopFoyer();loopPuppets()
+ loopGate();loopParade();loopShow();loopRooms();loopGrin();loopTessel();loopLived();loopCove();loopHour();loopMovement();loopKitchen();loopFoyer();loopPuppets();stairChain()
  hero('Loop · wall linings','props1',b=>{
   const Q=['#3b2a58','#7a2340',LANDS.collect.metal[0]],M=['#2c4560','#5d7f9a','#ff9a52'],h=3.4
   for(const [p,q] of [[[-7,60.2],[-7,69.4]],[[-7,72.6],[-7,80]],[[-7,80],[-19,80]]])lining(b,p,q,h,['#2b3759','#4a3c78',LANDS.clock.metal[0]])
@@ -36,7 +37,8 @@ export function landLoop(){
  // The Attic floor ends at z 55.5 and the lower north roof starts at 56: one beam closes the slot, a frieze faces it on the street.
  hero('Loop · step in the ceiling','props1',b=>{
   b.box(80,2.4,1,0,10.98,56.05,{c:'#241d38'})
-  frieze(b,'clock',[-40,55.5],[-7,55.5],9.42,11.62);frieze(b,'collect',[-7,55.5],[16.3,55.5],9.42,11.62)
+  frieze(b,'clock',[-40,55.5],[-7,55.5],9.42,11.62);
+  for(const [p,q] of [[-7,6.2],[14.8,16.3]])frieze(b,'collect',[p,55.5],[q,55.5],9.42,11.62)   // open between: the seven bays of the Figure Vault stand here, the beam closes the slot above them
  })
  hero('Loop · shopfront friezes','props1',b=>{
   const Z=11.62
@@ -45,7 +47,7 @@ export function landLoop(){
   frieze(b,'market',[20.55,0],[20.55,7.5],10,Z)
   frieze(b,'collect',[5,48],[16,48],10.8,Z)
   frieze(b,'clock',[-24.75,25],[-24.75,35],9.8,Z);frieze(b,'clock',[-24.8,35.05],[-28.1,35.05],9.8,Z);frieze(b,'clock',[-30.8,24.95],[-24.8,24.95],9.8,Z)
-  frieze(b,'midway',[35.5,11.55],[26.5,11.55],10,Z);frieze(b,'clock',[-16.3,52.05],[-18.7,52.05],10,Z)
+  frieze(b,'midway',[35.5,11.55],[26.5,11.55],10,Z);frieze(b,'clock',[-16.3,52.05],[-18.7,52.05],10,Z,false)   // Reed Baths stands here: nothing hangs before its name
  })
  loopFront();loopTour();loopAloft();loopMemory();finishLoop()
 }

@@ -11,6 +11,7 @@
 // VEYR-inspired family as the guest-lot cars. Dirt Angel carries it forward per Studio #133 (art-parking.mjs documents the kit).
 import {nightCoat,starfield} from './park/north-far.mjs'
 import {thin} from './park/thin.mjs'
+import {canyonAwning,skiffDeck} from './park/skin-north.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 
@@ -1202,6 +1203,8 @@ function launchPits(g){
  const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
  mesh.name='Crawler Canyon · launch pits'
  g.add(mesh)
+ // The woven awning hangs between the two teal pilasters of the arched bay, clear of both name boards.
+ canyonAwning(30.38,32.74,84.36,3.6)
  // Dusk comes to the painted sky too (park/north-far.mjs).
  nightCoat(mesh,(x,y,z)=>y>4.27&&z>81.6?(y-4.28)/3.95:null,(x,y,z)=>y>4.3&&z>81.0,starfield(23.2,39.8,5.3,8.15,81.6))
 }
@@ -2213,6 +2216,7 @@ function hoverGear(g){
  rim(f.W,[[2.44,.086],[2.38,.094,'#9242e8','#ff5ce6'],[2.32,.116,'#3a2268',ink],[2.29,.122,ink],[2.31,.163,'#433963','#9d80bb'],[2.31,.286,'#201d46','#514a86'],
     [2.35,.312,'#192348',blue],[2.33,.346,'#52b8ff',ice],[2.28,.364,GL,ice],[2.04,.364,GL,ice],[1.98,.352,blue,'#2d4a96'],[1.42,.352,'#362f64',CHINE]],32)
  face(ring(1.42,.352),CHINE)
+ skiffDeck(CX,CZ,1.5,.3625)                                                   // painted planks inside the raised ring
  // Inner stepped glowing showroom deck tier, radial wing-rib grooves & neon magenta/cyan deck rim reflections.
  rim(f.W,[[1.96,.353],[1.91,.366,'#8d46e8','#ff66ea'],[1.84,.366,'#2b2554',CHINE],[1.52,.366,CHINE,'#1e2748']],32)
  for(let i=0;i<12;i++){

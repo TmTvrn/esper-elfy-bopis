@@ -16,9 +16,10 @@
 import * as T from 'three'
 import {ctx,V} from '../model.mjs'
 import * as K from './kit.mjs'
-import {define,geometry,mix,PI,tau,sin,cos} from './kit.mjs'
+import {define,geometry,mix,shade as hood,PI,tau,sin,cos} from './kit.mjs'
 import {LANDS} from './lands.mjs'
 import {crest,MAP_PANEL,shade} from './props-use.mjs'
+import {voice} from './letters-land.mjs'
 
 export const LEVELS={B:'Underway',0:'Station',1:'Loop',2:'Attic'}
 export const signIssues=[]
@@ -51,18 +52,19 @@ const part=(level,name,x,y,z,a)=>parts.push({level:String(level),name,x,y,z,a})
 function frame(name,build){define(name,build,{ground:false});geometry(name);return name}
 
 // ---------- letters
-const font=(g,s)=>{g.font=`800 ${s}px ${FONT}`}
-// Draws one line, cap pixels high unless it must shrink to fit maxW. Returns the cap height used.
-function letters(g,text,x,y,cap,maxW,ink,inlay,bg,align='center'){
- let s=cap/CAP;font(g,s);let w=g.measureText(text).width+s*.16
- if(w>maxW){s*=maxW/w;font(g,s)}
+const font=(g,s,v)=>{g.font=v?`${s}px "${v.family}",${FONT}`:`800 ${s}px ${FONT}`}
+// Draws one line, cap pixels high unless it must shrink to fit maxW. Returns the cap height used. v is the voice of a land
+// (letters-land.mjs): its names have lower-case letters too, so a word with a tail sits a little higher.
+function letters(g,text,x,y,cap,maxW,ink,inlay,bg,align='center',v=null){
+ const C=v?.cap??CAP;let s=cap/C;font(g,s,v);let w=g.measureText(text).width+s*.16
+ if(w>maxW){s*=maxW/w;font(g,s,v)}
  g.textAlign=align;g.textBaseline='alphabetic';g.lineJoin='round';g.lineCap='round'
- const by=y+s*CAP/2
+ const by=y+s*C/2-(v&&!v.up&&/[gjpqy]/.test(text)?s*v.desc*.42:0)
  g.strokeStyle=inlay;g.lineWidth=s*.17;g.strokeText(text,x,by)
  g.strokeStyle=bg;g.lineWidth=s*.095;g.strokeText(text,x,by)
  g.fillStyle=ink;g.fillText(text,x,by)
- g.strokeStyle=ink;g.lineWidth=s*.03;g.strokeText(text,x,by)
- return s*CAP
+ g.strokeStyle=ink;g.lineWidth=s*.03;if(!v)g.strokeText(text,x,by)
+ return s*C
 }
 const need=(what,capM,dist)=>{if(capM<dist/40*.92)signIssues.push(`small letters ${what}: ${(capM*100).toFixed(0)} cm for ${dist} m`)}
 const ground=(g,w,h,c)=>{g.fillStyle=c;g.fillRect(0,0,w,h)}
@@ -199,24 +201,16 @@ function plate(b,k,w,h,u,z=0){
 
 // ---------- what makes each shop sign its land's
 const gem=(b,r,x,y,z,c,glow=true)=>b.ball(r,x,y,z,{c,gem:true,glow})
+// Rim-up profile and sides of the little shade over each board; it turns its back to the reader and its light to the name.
+const HOOD={tide:[[[.13,-.1],[.1,.03],[.02,.1]],6],star:[[[.11,-.1],[.09,-.06],[.04,.02],[.015,.12]],8],pipe:[[[.1,-.11],[.08,.08],[.03,.1]],8],dig:[[[.13,-.08],[.1,.02],[.03,.12]],4],
+ yard:[[[.11,-.1],[.11,.04],[.05,.1]],8],market:[[[.14,-.07],[.09,.02],[.02,.09]],10],clock:[[[.12,-.1],[.075,-.03],[.065,.06],[.01,.1]],8],collect:[[[.12,-.08],[.11,.02],[.04,.09]],6],
+ midway:[[[.13,-.1],[.03,.1]],8],paper:[[[.13,-.09],[.07,.01],[.09,.02],[.02,.1]],8],cloud:[[[.12,-.08],[.13,0],[.08,.08],[.01,.1]],7],orchard:[[[.13,-.11],[.085,-.03],[.08,.04],[.015,.12]],6]}
 function lamp(b,k,x,y){
- const L=LANDS[k],m=L.metal[0],z=-.3
+ const L=LANDS[k],m=L.metal[0],z=-.3,H=HOOD[k]
  b.bar([[x,y-.1,.02],[x,y+.12,-.04],[x,y+.16,-.2],[x,y+.08,z]],.016,{c:L.metal[1],n:4,seg:6})
- const G=(prof,n=8,c=L.glow)=>b.lathe(prof,x,y-.06,z,{c,n,glow:true}),C=(prof,n=8)=>b.lathe(prof,x,y-.06,z,{c:m,n})
- if(k==='tide'){C([[.1,.03],[.07,.1],[.02,.14]],6);G([[.001,-.02],[.055,.03],[.07,.06]],6)}
- else if(k==='star'){gem(b,.075,x,y+.02,z,L.glow);C([[.05,.08],[.012,.13]],8)}
- else if(k==='pipe'){C([[.02,.14],[.07,.09],[.07,.07]]);G([[.001,-.05],[.05,-.01],[.05,.07]]);for(const a of[0,PI/2])b.ring(.056,.007,x,y-.03,z,{c:L.metal[1],ry:a,m:3,n:10})}
- else if(k==='dig'){C([[.075,.08],[.02,.13]],4);G([[.045,-.07],[.06,.08]],4);C([[.001,-.1],[.06,-.07],[.04,-.06]],4)}
- else if(k==='yard'){b.cyl(.075,.07,x,y+.03,z,{c:m,rx:PI/2,n:10});b.cyl(.05,.08,x,y+.03,z,{c:L.glow,rx:PI/2,n:10,glow:true})}
- else if(k==='market'){C([[.11,.02],[.085,.08],[.02,.11]],10);G([[.001,-.015],[.07,.02]],10)}
- else if(k==='clock'){b.ring(.07,.016,x,y+.02,z,{c:m,m:4,n:12});b.cyl(.055,.03,x,y+.02,z,{c:L.glow,rx:PI/2,n:12,glow:true})}
- else if(k==='collect'){G([[.02,-.07],[.075,-.02],[.075,.05],[.03,.09]],6);C([[.04,.09],[.012,.13]],6);C([[.001,-.1],[.03,-.07]],6)}
- else if(k==='midway'){C([[.04,.07],[.025,.12]]);b.ball(.065,x,y,z,{c:L.glow,glow:true,detail:0})}
- else if(k==='paper'){G([[.03,-.08],[.08,-.04],[.065,0],[.08,.04],[.03,.09]],8);C([[.04,.085],[.015,.11]])}
- else if(k==='cloud'){b.ball(.07,x,y,z,{c:L.glow,glow:true,detail:1});C([[.06,.05],[.02,.1]])}
- else if(k==='orchard'){C([[.085,-.05],[.085,-.02]]);G([[.06,-.02],[.06,.05],[.035,.1],[.001,.12]])}
- else if(k==='crew'){b.chamfer(.18,.09,.12,x,y+.03,z,{c:m,r:.03});b.box(.13,.03,.08,x,y-.025,z,{c:L.glow,glow:true})}
- else{b.chamfer(.34,.05,.09,x,y+.03,z,{c:m,r:.016});b.box(.3,.025,.06,x,y-.005,z,{c:L.glow,glow:true})}
+ if(H){const c={tide:[L.pop,m],pipe:L.metal,dig:L.seat,yard:[L.seat[0],L.seat[0]],market:[L.seat[0],m],collect:L.seat,midway:[L.seat[0],L.wall[2]],paper:[L.metal[0],L.wall[2]],cloud:[L.wall[2],L.seat[0]],orchard:[L.leaf[2],L.leaf[0]]}[k]||m
+  hood(b,x,y,z,H[0],c,L.glow,{n:H[1],rx:.6,up:.0,r:.05})}
+ else{b.chamfer(k==='crew'?.2:.34,.05,.12,x,y+.03,z,{c:m,r:.016});b.box(k==='crew'?.2:.34,.09,.016,x,y-.015,z-.052,{c:m});b.box(k==='crew'?.14:.3,.012,.05,x,y,z+.01,{c:L.glow,glow:true})}
 }
 const DRESS={
  tide(b,L,x,h){for(const s of[-1,1]){const P=[];for(let i=0;i<=14;i++){const t=i/14,a=-PI/2+t*PI*2.6,r=.21*(1-t*.72);P.push([s*(x-.06+r*cos(a)),-h*.42+r*sin(a)*.9,-.1])}b.bar(P,t=>.028*(1-t*.6),{c:L.metal[0],n:5,seg:18});gem(b,.075,s*(x+.19),0,-.09,L.pop);gem(b,.05,s*(x+.1),h*.36,-.09,'#39d8e6')}},
@@ -271,7 +265,7 @@ function shop({land:k,level,x,y,z,ang=0,text,sub,w}){
  part(level,name,x,y,z,ang)
  const e=tex(`shop|${k}|${w}|${text}|${sub||''}`,bw*PX,bh*PX,bg,(g,W,H)=>{ground(g,W,H,bg)
   g.strokeStyle=inlay;g.lineWidth=3;g.strokeRect(8,8,W-16,H-16)
-  const cap=letters(g,String(text).toUpperCase(),W/2,sub?H*.38:H/2,(sub?.29:.34)*PX,W-44,ink,inlay,bg)
+  const v=voice(k,text),cap=letters(g,v?v.say(text):String(text).toUpperCase(),W/2,sub?H*.38:H/2,(sub?.29:v&&!v.up?.37:.34)*PX,W-44,ink,inlay,bg,'center',v)
   if(sub)letters(g,sub,W/2,H*.78,.12*PX,W-60,ink,bg,bg)
   need(`shop "${text}" (widen it)`,cap/PX,12)})
  face(level,e,x,y,z,ang,0,0,-.075-.049,bw,bh)
@@ -443,15 +437,15 @@ function name({land:k,level,x,y=0,z,ang=0,text,stand='plinth'}){
 
 // lettering for a board that is already modelled on a wall: x,y,z is the middle of the lettering, just proud of the board
 function facade({land:k,level,x,y,z,ang=0,text,w=2,h=.3,cap=.56}){
- const [bg,ink,inlay]=BOARD[k],PX=Math.min(260,1500/w),t=String(text).toUpperCase()
- const e=tex(`facade|${k}|${t}|${w}|${h}`,w*PX,h*PX,bg,(g,W,H)=>{ground(g,W,H,bg);g.strokeStyle=inlay;g.lineWidth=Math.max(2,H*.018);g.strokeRect(H*.06,H*.06,W-H*.12,H-H*.12);letters(g,t,W/2,H/2,cap*H,W-H*.5,ink,inlay,bg)})
+ const [bg,ink,inlay]=BOARD[k],PX=Math.min(260,1500/w),v=voice(k,text),t=v?v.say(text):String(text).toUpperCase()
+ const e=tex(`facade|${k}|${t}|${w}|${h}`,w*PX,h*PX,bg,(g,W,H)=>{ground(g,W,H,bg);g.strokeStyle=inlay;g.lineWidth=Math.max(2,H*.018);g.strokeRect(H*.06,H*.06,W-H*.12,H-H*.12);letters(g,t,W/2,H/2,cap*(v&&!v.up?1.08:1)*H,W-H*.5,ink,inlay,bg,'center',v)})
  face(level,e,x,y,z,ang,0,0,0,w,h)
 }
-// the name on both faces of a gate between two lands: the front tells you what you are walking into, the back what lies behind you.
-// It fills the blank board that gate() in walls.mjs draws over the arch.
+// The name on both faces of a gate between two lands, in the framed board and the letters of the land you are walking into:
+// the front tells you what lies ahead, the back what lies behind you. gate() in walls.mjs leaves the place over the arch free.
 function gateName({names,to,from,level,x,y=0,z,ang=0,w=5,h=3.6,depth=1.4}){
- const W=Math.min(w*.8,3.4)-.14,out=Math.max(1.2,depth)/2+.418
- for(const [i,k] of[to,from].entries())if(names[i]){const a=ang+i*PI,[X,Z]=world(x,z,a,0,-out);facade({land:land(k),level,x:X,y:y+h+.85,z:Z,ang:a,text:names[i],w:W,h:.34,cap:.6})}
+ const out=Math.max(1.2,depth)/2+.33
+ for(const [i,k] of[to,from].entries())if(names[i]){const a=ang+i*PI,[X,Z]=world(x,z,a,0,-out);shop({land:land(k),level,x:X,y:y+h+.72,z:Z,ang:a,text:names[i],w:Math.min(w+.7,Math.max(3,.42*names[i].length+1.1))})}
 }
 // A framed board beside a stair door: where the flight goes, up and down, under the crest of the land above.
 function stairsSign({land:k,level,x,y,z,ang=0,up,down,crest:ck}){

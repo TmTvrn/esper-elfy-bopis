@@ -11,6 +11,7 @@
 // Aisles: lift lobby x 26..27.6 (1.6 m), the bandstand is x 27.6..35.2 / z 31.1..34.9, the host cordon x 29.05..31.75 / z 25.55..28.25,
 // the cabinets stand x 38.7..39.95 / z 25.2..28.8. The through route to Cast Parade and ST-NE (x 35.5..40, z 29..35) is never built on; the east lane is 3.5 m wide.
 // Details: coordination/art-room/applied/midway.md.
+import {bandApron} from './park/skin-loop.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from './model.mjs'
 const PI=Math.PI, tau=PI*2
@@ -294,6 +295,7 @@ export default function build(){
    gem([x-.19,-.355,3.824],.024,gold,sun)
   }
   gem([3.8,-.355,3.824],.024,gold,sun)
+  bandApron({x:31.4,y:FL+ST,z:34.88-3.78,block})
   block([0,.004,3.78],7.6,.048,.075,gold)
   block([0,-.018,3.816],7.6,.014,.026,sun)
   block([0,-.046,3.802],7.6,.026,.044,bronze)
@@ -1227,7 +1229,7 @@ export default function build(){
    else put('seed',p[0],p[1]-.06,p[2],.06,.07,.06,k%2?'#ffe3a0':'#ffbd5c',0,0,0,true)
   }
  }
- bunt([26.6,9.15,26.0],[38.2,9.1,26.0],.55,30)
+ bunt([26.6,9.5,26.0],[38.2,9.45,26.0],.4,30)
  bunt([27.4,9.2,24.5],[38.2,9.1,31.6],.5,28,false)
 
  // =====================================================================================================

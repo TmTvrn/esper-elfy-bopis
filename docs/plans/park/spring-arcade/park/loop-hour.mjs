@@ -2,7 +2,7 @@
 // five jacks that walk round when the wave arrives), the marble run along the same wall, lamps for the dark green walls, a tree
 // of records in the Listening Room, and the Grin's stage smile, which grows a lower jaw and opens its six eyes one by one.
 import * as T from 'three'
-import {mix,PI,tau,sin,cos} from './kit.mjs'
+import {shade,mix,PI,tau,sin,cos} from './kit.mjs'
 import {chime,CHIME,chimes,strike as ring} from './chime.mjs'
 import {ctx} from '../model.mjs'
 import {hero,mover,flock,act,clock,TOP,BR,BR2,metal} from './loop-one.mjs'
@@ -51,7 +51,7 @@ function marbles(b){
 }
 // ---- lamps for the walls
 function lamps(b){
- const lamp=(x,z,ang,y=2.7)=>b.at(x,TOP+y,z,ang,()=>{b.slab([[-.1,-.3],[.1,-.3],[.14,.1],[0,.34],[-.14,.1]],.05,0,0,-.03,{c:[BR2,BR],bevel:.01});b.bar([[0,-.1,-.05],[0,.16,-.3],[0,.3,-.36],[0,.22,-.42]],.022,{c:BR,n:5,seg:9});b.lathe([[.21,.08],[.07,.19],[.02,.24]],0,0,-.42,{n:8,c:[BR2,BR]});b.lathe([[.04,-.34],[.14,-.24],[.17,.06]],0,0,-.42,{n:8,c:['#ffae4a',CREAM],glow:true});b.ball(.04,0,-.37,-.42,{c:BR,detail:0})})
+ const lamp=(x,z,ang,y=2.7)=>b.at(x,TOP+y,z,ang,()=>{b.slab([[-.1,-.3],[.1,-.3],[.14,.1],[0,.34],[-.14,.1]],.05,0,0,-.03,{c:[BR2,BR],bevel:.01});b.bar([[0,-.1,-.05],[0,.16,-.3],[0,.3,-.36],[0,.22,-.42]],.022,{c:BR,n:5,seg:9});shade(b,0,0,-.42,[[.2,-.16],[.16,.06],[.02,.24]],[BR2,BR],CREAM,{n:8,up:.11,r:.07})})
  for(const x of [-18.9,-24.5])lamp(x,41.92,0,x<-20?3.1:3.5);lamp(-25.92,40.6,PI/2);for(const x of [-20.4,-24.2,-28.4,-33])lamp(x,52.1,PI);lamp(-13.92,44.9,PI/2);lamp(-13.92,46.9,PI/2);lamp(-29.4,34.9,0)
  // the mender's bench: two shaded lamps on one bent brass post
  b.bar([[-18.25,TOP,37.95],[-18.25,TOP+1.6,37.95],[-18.0,TOP+1.95,37.9],[-17.6,TOP+1.92,37.9]],.028,{c:BR2,n:6,seg:14});b.bar([[-18.25,TOP+1.45,37.95],[-18.15,TOP+1.75,37.7],[-18.05,TOP+1.72,37.5]],.022,{c:BR2,n:5,seg:9});b.cyl(.13,.04,-18.25,TOP+.02,37.95,{c:BR2,n:10})

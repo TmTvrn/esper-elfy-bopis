@@ -11,6 +11,7 @@ for k in [k for k in shafts if k[1]=='GREASE']:shafts[k]=[-38,10.95,2.45,2.05]
 for q in solids:
     if q['tag']=='GREASE':q['b']=[-38,10.95,2.45,2.05]
 for area in (plan_crew,plan_front,plan_north,plan_loop,plan_attic,plan_out):area.lay()
+plan_loop.openings()
 # Any tower no area has dressed yet gets a plain one, so nothing is ever missing.
 done={(q['level'],q['tag']) for q in cores}
 for l in '012':

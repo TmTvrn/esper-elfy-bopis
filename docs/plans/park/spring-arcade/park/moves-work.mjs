@@ -7,6 +7,7 @@ import {LANDS} from './lands.mjs'
 import {machine} from './moves-machines.mjs'
 import {TUBES} from './crew-pack.mjs'
 import {REAL} from './props-crew.mjs'
+import {clearance,LAMPS,LAMP_Y,HOLD,CLEAR} from './clearance.mjs'
 
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)}
 const hash=n=>{const s=Math.sin(n*91.7+17.3)*4758.5453;return s-Math.floor(s)}
@@ -110,6 +111,14 @@ function tuggers(){
 // ---------------------------------------------------------------- 2. freight through the dock roof
 export const BED={x0:-60,x1:-46.4,z:77.3,y:.5}
 function freight(){
+ const track=moves.freight=clearance(moves.trains)
+ // The two lamps: one bar each, seen from both sides, lying for hold and standing for lower.
+ machine('drop lamps','0',()=>{
+   if(!track)return null
+   const paint=new T.MeshBasicMaterial({color:HOLD}),hold=new T.Color(HOLD),clear=new T.Color(CLEAR),geo=new T.BoxGeometry(.5,.095,.236)
+   const bars=LAMPS.map(([x,lz,ang])=>{const g=new T.Group(),bar=new T.Mesh(geo,paint);g.rotation.y=ang;g.add(bar);at(add('0',g,'drop lamp'),x,ctx.P.levels['0']+.03+LAMP_Y,lz);return bar})
+   return t=>{const k=track.at(t).lamp;paint.color.lerpColors(hold,clear,k);for(const b of bars)b.rotation.z=k*PI/2}
+ },[-72,74,75])
  machine('freight hatch','0',()=>{
    const {x0,x1,z,y}=BED,TOP=13.4,PERIOD=90
    // The roller bed the pallet lands on, running east to the racks.
@@ -133,8 +142,10 @@ function freight(){
    const cable=add('0',new T.Mesh(new T.CylinderGeometry(.035,.05,1,6).translate(0,.5,0),new T.MeshStandardMaterial({color:'#d86a9e',roughness:.5})),'tanglefin line')
    const HANG=1.2 // hook above the pallet's foot when the straps are tight
    return t=>{
-     const u=(t+7)%PERIOD
+     // The drop starts when the track has been clear for three seconds, and never while a coach is near (clearance.mjs).
+     const now=track?.at(t),u=now?now.u:(t+7)%PERIOD,wait=u>=60&&!!now
      // 0-14 down, 14-17 let go, 17-32 the empty line goes up; 18-44 the rollers take the pallet to the racks.
+     // From 60 on the next pallet hangs in the hatch and waits for the lamp.
      let hy=y+HANG,py=y,px=x0,scale=1
      if(u<14){const k=ease(u/14);hy=TOP+(y+HANG-TOP)*k;py=hy-HANG}
      else if(u<17){hy=y+HANG}
@@ -142,9 +153,10 @@ function freight(){
      else hy=TOP
      if(u>=18){px=x0+(x1-x0)*ease((u-18)/26)}
      if(u>=46){const k=ease((u-46)/5);px=x1+1.3*k;py=y+.9*k;scale=1-.94*ease((u-49)/3)}
-     const sway=u<14?.09*sin(u*1.4)*(1-u/14):0
-     load.visible=u<52;load.position.set(px+sway,py,-z);load.scale.setScalar(scale)
-     hook.position.set(x0+sway,hy,-z);hook.visible=cable.visible=u<33
+     if(wait){hy=TOP+2.6*(1-ease((u-60)/6));py=hy-HANG;px=x0;scale=1}
+     const sway=u<14?.09*sin(u*1.4)*(1-u/14):wait?.05*sin(t*.9)*ease(now.next/3):0
+     load.visible=u<52||wait;load.position.set(px+sway,py,-z);load.scale.setScalar(scale)
+     hook.position.set(x0+sway,hy,-z);hook.visible=cable.visible=u<33||wait
      cable.position.set(x0+sway,hy,-z);cable.scale.y=Math.max(.01,TOP-hy)
    }
  },[-54,75,45])

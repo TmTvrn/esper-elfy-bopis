@@ -25,7 +25,7 @@ def slabs():
     skylights.extend([x-a-.35,z-d-.35,2*a+.7,2*d+.7] for x,z,a,d in ((21.4,65,3.6,3.3),(32.2,63.4,5.2,4),(30.6,78.4,5.8,3.4),(19,79.4,2.6,3.4)))
     exits['0']['Canyon']=[38.6,72.25,3]
 def lay():
-    slabs();shops();clear_();streets_();small_();wayfinding();people_();play_();extras_()
+    slabs();shops();clear_();streets_();small_();wayfinding();people_();play_();extras_();marks_()
 
 def shops():
     move('G1',-20,74.5);move('GX',-4,74.5);move('R1',15,74.5,2);move('R2',23,74.5)
@@ -60,8 +60,8 @@ def shops():
     lift('ink tray',[-10,54.2,2,1.4],(18.55,58.65,0),runs=('S2/I',))
     lift('stamp bin',[-9.8,52.2,1.6,1.2],(21.1,56.4,2),runs=('S2/E',))
     # Tumble Yard: nest shelves go to the padded north wall, the floor clears for play.
-    lift('nest table',[32.3,30.4,1.4,7.6],(31.2,37.8,1),runs=('S6/I',))
-    lift('plush bin',[31.7,24.4,2.6,1.2],(28.2,38.6,2),runs=('S6/E',))
+    lift('nest table',[32.3,30.4,1.4,7.6],(31.2,37.2,1),runs=('S6/I',))
+    lift('plush bin',[31.7,24.4,2.6,1.2],(28.0,38.6,2),runs=('S6/E',))
     lose(lambda q:q['room']=='S6' and q['k']=='play')
     lift('soft tunnel',[30.8,25.8,4.4,3.9],(33.75,24.6,1));solid(L,'play',[33.95,24.8,3.5,4],1.5,'','S6','S6')   # 1.6 m of aisle to the wall run, for a cart
     for k in ('GX','R3','S2','S6'):strip(k,'floor','back','fascia','sign','crest','lid','strips')
@@ -155,7 +155,7 @@ def small_():
     P('bin1','dig',L,-4.3,51.98,NORTH)
     P('bench','dig',L,-24,55.55,0);P('bin','dig',L,-21.4,55.6,0)
     solid(L,'kiosk',[6.12,60.12,.6,1.76],.9,'Survey table')
-    P('aed','dig',L,6.45,64.95,WEST);P('map','dig',L,-1.35,63.5,WEST);P('perch','dig',L,6.4,68.4,WEST)   # inside Understone: help and a plan without walking back out
+    P('aed','dig',L,6.45,64.95,WEST);P('map','dig',L,-1.21,63.5,WEST);P('perch','dig',L,6.4,68.4,WEST)   # inside Understone: help and a plan without walking back out
     P('map','dig',L,-26.8,55.55,0);P('bench','dig',L,-37.2,52.8,NORTH);P('water','dig',L,-19.6,58.5,EAST)
     P('safety','dig',L,-19.75,60.4,EAST);P('lamp','dig',L,-28.8,55.4,0);P('lamp','dig',L,-35.6,52.7,0);P('bin','dig',L,-34.4,52.7,NORTH)
     for x in (-11.5,-7.5):P('pendant','dig',L,x,54.4,0,y=5.05)
@@ -165,7 +165,7 @@ def small_():
     P('bench','yard',L,19.3,69.5,0);P('bin','yard',L,17.1,69,0)
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
     P('bin1','midway',L,10.1,85.75,0);P('bin1','yard',L,-19.45,80.7,EAST)
-    P('bin1','yard',L,-6.2,70.95,NORTH);P('safety','yard',L,-8.6,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
+    P('bin1','yard',L,-6.88,70.95,NORTH);P('safety','yard',L,-9.66,70.7,NORTH);P('bin1','yard',L,13.6,74.1,0)
     P('bench','yard',L,-1,71,NORTH);P('planter','yard',L,2,70.9,NORTH);P('bin1','yard',L,39.2,76.6,WEST);P('bin1','yard',L,24.35,80.28,EAST)
     P('perch','yard',L,5.3,71,NORTH);P('perch','yard',L,6.2,71,NORTH)
     for x in (-15.6,-10,-4.4,1.2,6.8,12.4):P('pendant','yard',L,x,72.3,0,y=5.05)
@@ -176,7 +176,7 @@ def small_():
     P('bin','yard',L,25.1,51.85,NORTH)
     P('bench','yard',L,29.6,52.5,NORTH);P('bench','yard',L,33.2,52.5,NORTH);P('bin','yard',L,39.4,54.6,WEST)
     P('map','yard',L,17.2,51.7,NORTH);P('safety','yard',L,23.7,51.75,NORTH);P('water','yard',L,22.45,51.8,NORTH)
-    for x in (17,22,27.5,33,38):P('pendant','yard',L,x,54,0,y=5.05)
+    for x in (14.8,19.2,23.8,28.4,37.4):P('pendant','yard',L,x,54,0,y=5.05)
     # Skyway, Tumble Grove
     P('bin1','yard',L,25.4,44.6,WEST)
     P('bin1','midway',L,-3.55,80.9,EAST)
@@ -218,8 +218,8 @@ def figures_():
     F('big_drums','podium','midway',-8.05,78.2,0,.4);F('buzzglow','plinth','midway',-17.6,82.8,EAST,.45);F('scoreblaze','plinth','midway',-6.3,83.4,WEST,.45,.97)
     F('shardling','plinth','dig',5.7,58.9,-.5,.45);put('fig_the_forgotten','dig',L,-6.8,66.2,WEST)
     put('case','dig',L,6.3,63.4,WEST);put('fig_periscout','dig',L,6.25,63.2,WEST,y=1.05,s=.3);put('fig_vug','dig',L,6.25,63.6,WEST,y=.55,s=.32);put('fig_vug','dig',L,6.25,63.2,WEST,y=1.55,s=.32)
-    put('fig_big_crayons','paper',L,16.8,64.8,0);F('big_tread','podium','yard',25.9,77.9,.5,.4,.913)
-    F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.1,49.6,.5,.4,.913)
+    put('fig_big_crayons','paper',L,16.8,64.8,0);F('big_tread','podium','yard',26.2,77.7,.35,.4,.913)
+    F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.0,49.75,1.3,.4,.913)
     put('fig_sighing_arch','dig',L,-9.4,58.6,.25)
 
 def extras_():
@@ -240,6 +240,15 @@ def extras_():
     P=put;P('bin1','dig',L,-19.6,66.4,EAST);P('bin1','star',L,24.6,26.4,0);P('bench','yard',L,-19.4,83.6,EAST);P('bin1','tide',L,6.75,56.0,0);P('bench','yard',L,8.3,85.55,0);P('clock','yard',L,11.6,85.7,0)
     for x,z in ((6.3,83.4),(11.4,85.2),(13.7,80.4)):P('pendant','yard',L,x,z,0,y=5.05)
     put('perch','yard',L,39.4,67.4,WEST);put('safety','midway',L,4.4,81.3,WEST);put('clock','midway',L,-3.3,83.9,0);put('map','midway',L,-3.6,82.6,EAST);put('clock','yard',L,30.3,70.6,0)
+
+def marks_():
+    # Drawn in park/north-marks.mjs: the big piece, the type cabinet behind the press, a plant to remember and a seedling in three rooms.
+    solid(L,'play',[2.15,77.95,.94,1.6],2,'big piece','GX','GX');solid(L,'rack',[22.33,58.1,.42,3.0],1.8,'type cabinet','S2','S2')
+    for kind,k,x,z in (('brushbloom','ink',15.55,61.9),('seedling','ink',15.55,61.05),('dicebush','games',.52,76.95),('seedling','games',.62,76.2),
+            ('pompalm','tumble',36.5,33.9),('seedling','tumble',26.0,27.6)):
+        put(kind,k,L,x,z)
+    # Collectors' Quarter, one floor up: the collectible that has outgrown its box, and its twin at the Sky Gate.
+    solid('1','play',[-5.2,53.2,2,1.9],3.6,'too big for the box');solid('1','play',[-2.4,79.2,1.8,1.4],3.1,'too big for the box, Sky Gate')
 
 def crew_():
     # Crew at work and the things they use, each beside its own job.

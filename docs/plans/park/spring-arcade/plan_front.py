@@ -8,7 +8,7 @@ from shapely.geometry import Polygon
 W_=box(-40,0,13,41).union(box(-40,41,-14,52.5))
 
 def lay():
-    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings();grin();lastrooms()
+    floors();care();tills();plaza();little();people();outside();lagoon();creatures();serve();signage();wayfinding();stamps();seedlings();grin();tryits();lastrooms()
 
 def floors():
     # One floor in one place: the crew's freight rooms and the care court are taken out before the streets are cut.
@@ -179,7 +179,7 @@ def little():
     P('clock','pipe',-19.2,36.2) ;P('bin1','pipe',-29.2,16.9,0)
     # Lagoon and baths
     P('bin','tide',-14.7,41.35,SOUTH);P('bench','tide',-18.2,41.2,SOUTH);P('water','tide',-20.2,41.3,SOUTH);P('lamp','tide',-25.85,41.68)
-    P('lamp','tide',-10.6,13.9);P('bin1','tide',-6.3,11.72,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
+    P('lamp','tide',-9.4,16.4);P('bin1','tide',-6.3,11.72,NORTH);P('bin1','tide',4.0,49.1,EAST);P('bin1','tide',13.75,24,1.287);P('bin1','tide',-14,24.5,-1.326)
     # Paper towels: a can on the way out of both bathroom blocks, on every floor, and one by the way out of the Cloud Room.
     for l,reed,pond in (('0','tide','star'),('1','clock','midway'),('2','cloud','orchard')):
         put('bin1',reed,l,-18.36,47.9,WEST);put('bin1',pond,l,29.36,9.35,EAST)
@@ -219,9 +219,16 @@ def seedlings():
             ('clock','1',-26.41,55.85),('collect','1',2.65,54.81),('midway','1',19.4,29.01),('paper','2',13.5,14.3),('cloud','2',-19.53,36.55),('orchard','2',13.66,43.28),
             ('under','B',-50.26,36.26),('crew','0',-41.0,35.3)):
         put('seedling',land,level,x,z)
+    put('seedling','grin','G',-20.5,65.3)
 def grin():
     """The theatre's side door, named for someone sitting in the seats. It hangs on the drape that covers the door."""
+    solid('G','plant',[-39.62,73.58,.66,.8],2.4,'Understudy')
     signs.append(dict(kind='hang',land='midway',level='G',x=-23.45,y=2.45,z=71.0,ang=-pi/2,drop=.3,lines=[dict(text='Side door',arrow=0,icon='exit')]))
+def tryits():
+    """Something to try in every room that had nothing (park/tryit.mjs): a stand with a rail to lean on beside it."""
+    for key,level,x,z,ang in (('post','0',-16.1,11.8,0),('collect','0',3.6,2.6,pi/2),('ink','0',17.4,60.8,-pi/2),('game','0',-2.97,78.9,pi),('cycle','0',17.6,74.9,pi),('canyon','0',27.6,74.9,pi),('skiff','0',27.4,56.6,pi),('skyway','0',32.8,50.6,0),('grin','G',-21.4,62.2,-pi/2),('canteen','1',-13.9,6.0,-pi/2),('dining','1',-13.1,3.8,pi/2),('listen','1',-8.4,60.4,pi),('vault','1',6.2,48.8,pi/2),('midway','1',38,28.6,0),('cove','1',-26.2,34.6,0),('opal','2',-9.7,4.2,-pi/2),('orchard','2',33,35.4,pi),('stage','1',26.8,45.05,pi),('quiet','2',-24.7,11.6,0),('nook','1',13.6,58.8,pi/2)):
+        put('try',key,level,x,z,ang)
+    put('trytop','help','0',4.95,5.35,pi/2)
 def wayfinding():
     """Map boards at the forks that had neither a sign nor a map in sight (redesign/signs/cover.mjs)."""
     for level,land,x,z,ang in (('0','star',-16,13,-pi/2),('0','tide',16.5,37.5,0),('0','pipe',-37.6,18.45,0),('0','pipe',-23.5,22.5,pi),('0','pipe',-27,38,pi),('0','tide',18,28,-pi/2),):put('map',land,level,x,z,ang)
@@ -268,7 +275,7 @@ def signage():
             signs.append(dict(kind='stairs',land=lands_[l],level=str(l),crest=lands_[min(l+1,2)],x=x0+2.25+(-1.68 if (x0,l)==(35.5,0) else 1.68),y=2.45 if (x0,l)==(22,2) else 1.62,z=z,ang=ang,   # clear of the map board and the switch panel
                               up=names[l+1] if l<2 else None,down=names[l-1] if l else None))
             if l:signs.append(dict(kind='refuge',land=lands_[l],level=str(l),x=x0+2.25-1.68,y=0,z=z,ang=ang))
-    sign('door','tide',-6.3,1.6,11.86,NORTH,'Crew only')
+    sign('door','tide',-4.42,2.05,5.94,SOUTH,'Crew only')
     for i,x in enumerate((-33.72,-31.32,-28.92,-26.52,-24.12,-21.72)):sign('floor','star',x,0,9.7,0,str(i+1))
 
 def lagoon():
@@ -279,13 +286,13 @@ def lagoon():
 def creatures():
     """The figures of the Sluice and the Lagoon: a row along the goo tank, three inside the paint shop, three on the reed wall."""
     for slug,land,x,z,a,s in (('geyser','pipe',-35.55,23,EAST,1),('wrack','pipe',-35.55,27.2,EAST,1),('plasmo','pipe',-35.55,31.4,EAST,1),
-        ('isolde_coldfire','tide',-33.6,48.05,EAST,1),('tidebauble','tide',-33.6,49.15,EAST,1),
+        ('isolde_coldfire','tide',-33.05,48.05,EAST,1),('tidebauble','tide',-33.05,49.15,EAST,1),
         ('drainspout','tide',-22.05,41.05,SOUTH,.958),('brine','tide',-16.05,41.1,SOUTH,.925)):
         put('plinth',land,'0',x,z,a);put('fig_'+slug,land,'0',x,z,a,.45,s)
     put('fig_countess_driftbell','tide','0',-23.95,41.02,SOUTH,.5,.8)   # she dances over the jade pool
     put('podium','pipe','0',-34.8,20.2,EAST);put('fig_big_gloop','pipe','0',-34.8,20.2,EAST,.4,.913)
-    put('case','tide','0',-33.7,50.35,EAST)
-    for slug,y,s in (('polyp',1.05,.336),('lagoon',1.55,.323),('puddle',.55,.35)):put('fig_'+slug,'tide','0',-33.7,50.35,EAST,y,s)
+    put('case','tide','0',-33.25,50.35,EAST)
+    for slug,y,s in (('polyp',1.05,.336),('lagoon',1.55,.323),('puddle',.55,.35)):put('fig_'+slug,'tide','0',-33.25,50.35,EAST,y,s)
 
 def outside():
     """The road front, the open fire lane and the paved way from the pay doors to the cars."""

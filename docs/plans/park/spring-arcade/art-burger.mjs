@@ -636,9 +636,9 @@ export default function build(){
   }
 
   // ---- JELLY MILK COUNTER & ILLUMINATED GLASS PASTRY/PARFAIT SHOWCASE (z 1.2..2.5) ----
-  // The case is drawn 1.6 m long and pressed to 1.32 m, so the kitchen has a way in between it and the south wall.
+  // The case is drawn 1.6 m long and pressed to 1.22 m, so the lane past the pans stays 1.2 m wide.
   dst=opaque
-  const nz=z=>2.55-(2.55-z)*.82,marks=[opaque.p.length,glaze.p.length]
+  const nz=z=>2.55-(2.55-z)*.76,marks=[opaque.p.length,glaze.p.length]
   {
     const B=(x0,x1,h0,h1,z0,z1,c,lit)=>box((x0+x1)/2,Y+(h0+h1)/2,(nz(z0)+nz(z1))/2,x1-x0,h1-h0,nz(z1)-nz(z0),c,0,0,0,lit)
     B(-18.54,-17.46,0,.007,.82,2.58,'#36152f')                             // painted floor contact shadow
@@ -948,7 +948,7 @@ export default function build(){
   B(-15.38,-14.62,0,.007,1.42,2.58,'#36152f')                            // painted floor contact shadow
   B(-15.32,-14.68,1.8,2.05,1.45,2.55,INK)
   for(const [f,x] of [['w',-15.33],['e',-14.67]]){const k=F(f,x,0,2.0);k.text('ORDER HERE',0,1.93,.01,.95,.2,PINK,CREAM)}
-  B(-15.3,-14.7,1.2,1.5,1.5,2.5,INK2);B(-15.31,-15.27,1.25,1.45,1.55,2.45,CYAN,true)    // tablet face toward the lane
+  B(-15.3,-14.7,1.2,1.5,1.53,2.5,INK2);B(-15.31,-15.27,1.25,1.45,1.55,2.45,CYAN,true)    // tablet face toward the lane
   // c35: allergen / ingredients cue at the order point, on both faces of the kiosk pedestal (lane side and dining side), below the tablet, in the
   // cream-on-ink sign style the counters use. Plain wording only: guests ask staff, no dietary claims.
   for(const [f,x] of [['w',-15.33],['e',-14.67]]){const k=F(f,x,0,2.0);k.q('box',0,.98,0,.84,.36,.02,LIME);k.text('ASK ABOUT',0,1.06,.012,.76,.14,CREAM,INK);k.text('INGREDIENTS',0,.9,.012,.76,.14,CREAM,INK)}

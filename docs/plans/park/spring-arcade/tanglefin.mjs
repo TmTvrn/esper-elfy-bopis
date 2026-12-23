@@ -7,6 +7,7 @@
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from './model.mjs'
 import {ANCHOR} from './boh.mjs'
+import {tanglefinBand} from './park/skin-out.mjs'
 
 // 60 / 30 / 10: green and teal hull, pink tentacles and sacs, amber light and orange eyes.
 const K={hull:'#137061',hullD:'#103e48',hullL:'#48a882',keel:'#132b3a',brass:'#ffc046',brassL:'#ffe07a',brassD:'#bb6925',copper:'#c96832',iron:'#2a2c3d',
@@ -522,6 +523,7 @@ function hull(P,o={}){
    P.put('round',[x-1.08,y+.12,z-.34],[.42,.48,.46],K.glow,0,true)
    P.put('round',[x-1.26,y+.28,z-.4],[.18,.2,.2],'#fffbe4',0,true)
  }
+ tanglefinBand(P,surf)
  paddle(P)
  bridge(P,X,lv[2]+.14)
  lookout(P)

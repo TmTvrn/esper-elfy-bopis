@@ -212,12 +212,13 @@ function lapboard(b){
 function backs(b){
  const back=(x,y,z,a,w,text,c,ink,trim)=>{const s=-Math.sin(a),k=Math.cos(a),off=d=>[x+s*d,z+k*d],[u,v]=off(.075),[p,q]=off(.108)
   b.at(u,y,v,a+PI,()=>{b.box(w,.62,.05,0,0,0,{c});b.box(w+.06,.05,.07,0,.32,0,{c:trim});b.box(w+.06,.05,.07,0,-.32,0,{c:trim})})
-  ctx.sign(text,p,y,q,Math.min(w-.2,3.4),.5,c,a+PI,ink)}
+  if(text)ctx.sign(text,p,y,q,Math.min(w-.2,3.4),.5,c,a+PI,ink)}
  back(33,5.1,56,0,4.96,'To the spring',Y.metal[1],CREAM,ORANGE)
  back(31.5,5.3,74.6,0,5.44,'To the Switchyard',NAVY,WARM,ORANGE)
  back(19,5.3,74.6,0,2.86,'To the Switchyard',NAVY,WARM,ORANGE)
  back(19,4.6,56,0,4.54,'To the spring','#1c2a78',CREAM,RED)
- back(15,4.6,61,WEST,4.54,'To the Switchyard','#1c2a78',CREAM,RED)
+ back(15,4.6,61,WEST,4.54,'','#1c2a78',CREAM,RED)                               // the words hang under the paper moon, which stands before this board (park/north-marks.mjs)
+ for(let i=0;i<7;i++)b.at(15.11,4.6,59.2+i*.6,EAST,()=>b.slab(star(i%2?.1:.17),.02,0,0,0,{c:i%2?CREAM:RED}))
 }
 
 // ---------------------------------------------------------------- Relay Works: a place at the table for someone sitting down

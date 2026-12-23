@@ -2,7 +2,7 @@
 // Each land: bin_ bin1_ bench_ perch_ lamp_ pendant_ sconce_ planter_ tree_ rail_ railpost_ queue_ stall_.
 // Rails run from x=-1 to x=1 with their post at the west end; railpost_ closes a run at x=+1. A queue post stands at its
 // origin and its rope runs 1.5 m east. Stalls sell from the south side; the vendor stands to the north.
-import {define as defineProp,place,mix,PI,tau,sin,cos} from './kit.mjs'
+import {define as defineProp,place,mix,shade,PI,tau,sin,cos} from './kit.mjs'
 import {LANDS} from './lands.mjs'
 
 export const LAND_KEYS_B=['market','clock','collect','midway','paper','cloud','orchard']
@@ -113,10 +113,9 @@ define('lamp_market',b=>{
  b.cyl(.052,2.3,0,1.6,0,{c:br,r2:.038,n:8})
  for(const [y,r] of[[1.1,.09],[2.3,.085]])b.lathe([[.045,0],[r,.04],[.045,.08]],0,y,0,{c:w2,n:8})
  b.lathe([[.04,2.68],[.2,2.8],[.2,2.84]],0,0,0,{c:br,n:14})
- b.lathe([[0,2.83],[.27,2.87],[.31,3.02],[.29,3.04]],0,0,0,{c:L.glow,glow:true,n:14})
- b.ring(.31,.022,0,3.04,0,{c:br,rx:PI/2,m:4,n:14})
- b.lathe([[.42,3.03],[.43,3.07],[.3,3.16],[.1,3.22],[0,3.23]],0,0,0,{c:[w1,w2],n:14})
- b.around(14,(i,a)=>b.ball(.035,0,3.035,.41,{c:br,gem:true}))
+ shade(b,0,0,0,[[.42,2.9],[.36,3.07],[.18,3.2],[0,3.23]],[w1,w2],L.glow,{n:10,up:3.13,r:.13})
+ b.ring(.42,.022,0,2.9,0,{c:br,rx:PI/2,m:3,n:10});for(const s of[-1,1])b.bar([[s*.12,2.82,0],[s*.3,3.0,0]],.014,{c:br,n:3,smooth:false})
+ b.around(10,(i,a)=>b.ball(.04,0,2.87,.4,{c:i%2?br:pink,gem:true}))
  b.ball(.055,0,3.28,0,{c:br,detail:0})
 })
 define('pendant_market',b=>{
@@ -124,14 +123,13 @@ define('pendant_market',b=>{
  b.lathe([[.43,-.93],[.42,-.89],[.28,-.8],[.12,-.72],[.03,-.69]],0,0,0,{c:[br,mix(br,'#fff4cc',.3)],n:16})
  b.ring(.425,.018,0,-.925,0,{c:brd,rx:PI/2,m:4,n:16})
  b.lathe([[.03,-.91],[.42,-.925]],0,0,0,{c:w1,n:16})
- b.lathe([[0,-1.16],[.13,-1.12],[.23,-1.02],[.25,-.92]],0,0,0,{c:L.glow,glow:true,n:14})
- b.lathe([[0,-1.3],[.045,-1.21],[.02,-1.17],[.06,-1.145],[0,-1.13]],0,0,0,{c:br,n:8})
+ shade(b,0,0,0,[[.31,-1.16],[.3,-.9]],[w1,w2],L.glow,{n:14,up:-.94,r:.14})
 },{ground:false})
 define('sconce_market',b=>{
  disc(b,.11,.04,0,0,-.02,{c:brd},10)
  b.slab(fan(.21,5),.035,0,.02,-.06,{c:br,bevel:.008});b.slab(fan(.13,4),.05,0,.02,-.09,{c:w2});
- b.lathe([[0,-.14],[.09,-.11],[.15,-.02],[.16,.03]],0,0,-.14,{c:L.glow,glow:true,n:10})
- b.lathe([[.165,.02],[.175,.05],[.05,.075],[0,.08]],0,0,-.14,{c:br,n:10});b.ball(.028,0,-.17,-.14,{c:br,gem:true})
+ b.lathe([[0,-.14],[.09,-.11],[.15,-.02],[.16,.03]],0,0,-.14,{c:[w1,w2],n:10});b.lathe([[0,.0],[.12,.0]],0,.055,-.14,{c:L.glow,glow:true,n:10,rx:PI})
+ b.ring(.165,.014,0,.03,-.14,{c:br,rx:PI/2,m:3,n:10});b.ball(.028,0,-.17,-.14,{c:br,gem:true})
 },{ground:false})
 define('planter_market',b=>{
  ch(b,1.74,.09,.66,0,.045,0,.025,{c:brd});ch(b,1.68,.4,.6,0,.28,0,.05,{c:w0});flutes(b,13,-.75,.75,.29,.34,-.3,w1)
@@ -226,9 +224,8 @@ define('lamp_clock',b=>{
  for(const [y,s] of[[1.05,1],[1.45,-1]])leaf(b,[0,y,0],[s*.24,y+.42,0],.07,lf2,.02)
  gear(b,.1,8,.07,0,1.75,0,brd)
  b.slab(moon(.33,.14,10),.07,.06,2.99,0,{c:br,bevel:.012})
- b.ball(.17,.11,2.97,0,{c:L.glow,glow:true,n:10})
- for(const r of[0,PI/2])b.ring(.175,.012,.11,2.97,0,{c:brd,ry:r,m:3,n:14})
- b.cyl(.012,.12,.11,3.2,0,{c:br,n:4});b.ball(.03,.11,2.78,0,{c:br,gem:true})
+ shade(b,.13,2.97,0,[[.19,-.17],[.15,.02],[.05,.17]],[g1,br],L.glow,{n:10,up:.06,r:.07});b.ring(.19,.014,.13,2.8,0,{c:br,rx:PI/2,m:3,n:10})
+ b.cyl(.012,.12,.13,3.2,0,{c:br,n:4});b.ball(.035,.13,2.79,0,{c:br,gem:true})
  b.ball(.04,.06,3.34,0,{c:br,gem:true})
 })
 define('pendant_clock',b=>{
@@ -243,7 +240,7 @@ define('pendant_clock',b=>{
 define('sconce_clock',b=>{
  gear(b,.13,7,.04,0,0,-.02,brd);b.cyl(.022,.18,0,-.02,-.12,{c:br,rx:PI/2,n:6})
  b.slab(moon(.19,.09,8),.04,0,0,-.2,{c:br,rz:PI/2,bevel:.006})
- b.ball(.1,0,0,-.22,{c:L.glow,glow:true,n:10});b.ball(.028,0,.12,-.22,{c:br,gem:true})
+ shade(b,0,0,-.22,[[.13,-.14],[.1,.02],[.03,.11]],[g1,br],L.glow,{up:.03,r:.05});b.ball(.028,0,.13,-.22,{c:br,gem:true})
 },{ground:false})
 define('planter_clock',b=>{
  for(const x of[-.72,.72]){gear(b,.1,6,.09,x,.09,-.24,brd);b.box(.1,.16,.09,x,.08,.24,{c:brd})}
@@ -342,8 +339,9 @@ define('perch_collect',b=>{
 define('lamp_collect',b=>{
  b.lathe([[.22,0],[.225,.07],[.16,.1],[.18,.16],[.09,.26],[.12,.38],[.055,.48]],0,0,0,{c:brd,n:10})
  b.lathe([[.05,.46],[.035,1],[.07,1.08],[.035,1.16],[.045,1.3],[.028,2.3],[.065,2.38],[.028,2.46],[.04,2.7],[.11,2.74],[.05,2.78]],0,0,0,{c:br,n:8})
- lantern(b,0,3.02,0,1.15)
- for(const s of[-1,1]){b.bar([[0,2.3,0],[s*.17,2.42,0],[s*.3,2.64,0],[s*.26,2.78,0]],.018,{c:br,seg:10,n:5});lantern(b,s*.26,2.66,0,.42,true)}
+ b.cyl(.03,.3,0,2.9,0,{c:br,n:6});shade(b,0,0,0,[[.33,2.9],[.29,3.1],[.12,3.24],[.04,3.28]],[gr1,gr2],L.glow,{n:10,up:3.13,r:.12});b.ring(.33,.016,0,2.9,0,{c:br,rx:PI/2,m:3,n:10});b.lathe([[.05,0],[.07,.05],[.0,.15]],0,3.27,0,{c:br,n:6})
+ b.around(10,i=>b.ball(.026,0,2.86,.325,{c:i%2?br:L.pop,gem:true,s:[1,1.6,1]}))
+ for(const s of[-1,1]){b.bar([[0,2.3,0],[s*.2,2.42,0],[s*.36,2.6,0],[s*.3,2.72,0]],.018,{c:br,seg:10,n:5});shade(b,s*.3,2.6,0,[[.1,-.12],[.085,.02],[.02,.1]],[gr1,gr2],L.glow,{n:6,up:.02,r:.035})}
 })
 define('pendant_collect',b=>{
  b.lathe([[0,-.035],[.1,-.03],[.12,0]],0,0,0,{c:brd,n:8});b.cyl(.012,.55,0,-.3,0,{c:br,n:4});for(const y of[-.2,-.42])b.ball(.032,0,y,0,{c:br,gem:true})
@@ -354,7 +352,7 @@ define('pendant_collect',b=>{
 define('sconce_collect',b=>{
  b.slab(poly(10,.14,.2),.035,0,0,-.018,{c:br,bevel:.006});b.slab(poly(10,.105,.163),.03,0,0,-.04,{c:red})
  b.bar([[0,-.1,-.04],[0,-.2,-.14],[0,-.13,-.24]],.016,{c:br,seg:6,n:5})
- lantern(b,0,.02,-.24,.5,true)
+ shade(b,0,.02,-.24,[[.13,-.13],[.11,.02],[.03,.1]],[gr1,gr2],L.glow,{up:.03,r:.05})
 },{ground:false})
 define('planter_collect',b=>{
  ch(b,1.8,.09,.7,0,.045,0,.025,{c:brd});ch(b,1.7,.38,.6,0,.28,0,.04,{c:gr0});ch(b,1.8,.07,.7,0,.51,0,.025,{c:br});b.box(1.64,.02,.56,0,.55,0,{c:'#1c1208'})
@@ -449,9 +447,8 @@ define('lamp_midway',b=>{
  b.lathe([[.05,2.55],[.11,2.62],[.06,2.68]],0,0,0,{c:br,n:8})
  // lyre loop holding a glowing drum
  for(const s of[-1,1]){b.bar([[s*.03,2.64,0],[s*.29,2.76,0],[s*.33,3.03,0],[s*.24,3.25,0],[s*.08,3.27,0]],.035,{c:m2,seg:14,n:6});b.ball(.055,s*.08,3.27,0,{c:br,detail:0})}
- disc(b,.19,.1,0,2.99,0,{c:br},14);disc(b,.155,.13,0,2.99,0,{c:L.glow,glow:true},14)
- for(const z of[-.072,.072]){b.ring(.085,.012,0,2.99,z,{c:pk,m:3,n:12});b.slab(star(5,.05,.022),.01,0,2.99,z,{c:pk})}
- b.cyl(.012,.2,0,2.75,0,{c:br,n:4})
+ shade(b,0,0,0,[[.235,2.82],[.2,2.94],[.03,3.16]],pk,L.glow,{n:10,up:2.97,r:.08});for(let i=0;i<5;i++)b.lathe([[.21,2.945],[.035,3.17]],0,0,0,{c:cream,n:1,arc:tau/10,ry:tau*i/5})
+ b.ring(.235,.014,0,2.82,0,{c:br,rx:PI/2,m:3,n:10});b.around(10,i=>b.ball(.026,0,2.79,.23,{c:i%2?L.glow:L.pop,glow:true,gem:true}));b.cyl(.012,.14,0,3.2,0,{c:br,n:4})
 })
 define('pendant_midway',b=>{
  b.lathe([[0,-.03],[.09,-.025],[.1,0]],0,0,0,{c:brd,n:8});b.cyl(.012,.5,0,-.27,0,{c:br,n:4})
@@ -460,13 +457,12 @@ define('pendant_midway',b=>{
  b.around(10,i=>b.at(0,0,0,PI/10,()=>{b.slab([[-.13,0],[.13,0],[0,-.11]],.02,0,-.87,.4,{c:i%2?pk:cream});b.ball(.032,0,-1.0,.39,{c:L.glow,glow:true,gem:true})}))
  b.ring(.415,.016,0,-.87,0,{c:br,rx:PI/2,m:4,n:20})
  b.lathe([[.01,-.87],[.4,-.86]],0,0,0,{c:pkd,n:10})
- b.lathe([[0,-1.14],[.13,-1.09],[.19,-.98],[.15,-.87]],0,0,0,{c:L.glow,glow:true,n:10});b.ring(.19,.012,0,-.975,0,{c:br,rx:PI/2,m:3,n:14})
- b.ball(.04,0,-1.2,0,{c:br,gem:true,s:[1,2,1]})
+ shade(b,0,0,0,[[.24,-1.1],[.22,-.87]],[pk,pkd],L.glow,{n:10,up:-.9,r:.1});b.ring(.24,.012,0,-1.1,0,{c:br,rx:PI/2,m:3,n:10})
 },{ground:false})
 define('sconce_midway',b=>{
  b.slab(fan(.2,5,.14),.04,0,-.06,-.03,{c:pk,bevel:.008});b.slab(fan(.12,4,.12),.03,0,-.06,-.065,{c:br})
  for(let i=0;i<5;i++){const a=PI*(i+.5)/5;b.ball(.028,cos(a)*.175,-.06+sin(a)*.175,-.07,{c:L.glow,glow:true,gem:true})}
- b.lathe([[0,-.14],[.085,-.1],[.1,-.05],[.09,-.03]],0,0,-.13,{c:L.glow,glow:true,n:8});b.lathe([[.11,-.05],[.11,-.02],[0,0]],0,0,-.13,{c:br,n:8});b.ball(.025,0,-.165,-.13,{c:br,gem:true})
+ shade(b,0,0,-.14,[[.12,-.17],[.1,-.03],[.0,.03]],[pk,br],L.glow,{up:-.05,r:.045})
 },{ground:false})
 define('planter_midway',b=>{
  // three drums lashed into one trough
@@ -581,8 +577,8 @@ define('lamp_paper',b=>{
  b.box(.1,2.75,.1,0,1.72,0,{c:timber});for(const y of[.45,2.55])b.box(.14,.07,.14,0,y,0,{c:br})
  // bracket arm and hanging lantern, one side only, like a shop sign
  b.box(.55,.08,.07,.15,3.14,0,{c:timber});b.bar([[0,2.72,0],[.12,2.95,0],[.3,3.1,0]],.022,{c:timber,n:4,seg:5})
- b.cyl(.009,.14,.29,3.06,0,{c:br,n:4,open:true});lantern(b,2.79,.9)
- b.cyl(.008,.14,.29,2.47,0,{c:br,n:3,open:true});b.lathe([[.045,-.16],[.02,0],[0,.02]],.29,2.43,0,{c:cord,n:6})
+ b.cyl(.009,.14,.29,3.06,0,{c:br,n:4,open:true});shade(b,.29,0,0,[[.29,2.66],[.17,2.82],[.2,2.84],[.06,3.0]],[pa,cr],L.glow,{n:8,up:2.86,r:.08})
+ b.at(.29,0,0,0,()=>b.around(8,()=>b.bar([[0,2.67,.288],[0,2.83,.17]],.01,{c:red,n:3,smooth:false})))
  b.lathe([[.09,3.09],[.02,3.24],[0,3.26]],0,0,0,{c:red,n:4,ry:PI/4});sta(b,.07,.03,0,3.3,0,br)
 })
 define('pendant_paper',b=>{
@@ -701,7 +697,7 @@ define('lamp_cloud',b=>{
  b.lathe([[.21,0],[.22,.06],[.12,.11]],0,0,0,{c:brd,n:10});b.lathe([[.12,.1],[.19,.15],[.17,.21],[.08,.23],[.12,.27],[.05,.32]],0,0,0,{c:cr,n:10})
  b.bar([[0,.1,0],[0,1.4,0],[-.02,2.55,0],[.02,3,0],[.16,3.23,0],[.36,3.22,0],[.45,3.08,0]],t=>.055-.028*t,{c:br,n:6,seg:22})
  spiral(b,-.07,2.83,0,.11,.016,br,-1,1.4)
- chain(b,.45,3.09,2.93,0,br);crescent(b,.4,2.74,0,.2,{bevel:.012});tassel(b,.4,2.5,0)
+ chain(b,.45,3.09,2.98,0,br);shade(b,.45,0,0,[[.25,2.66],[.24,2.82],[.1,2.99]],[cr,pl2],L.glow,{n:9,up:2.88,r:.08});for(let i=0;i<6;i++)puff(b,.45+.235*sin(i*tau/6),2.68,.235*cos(i*tau/6),.095,cr,0,.8);b.slab(moon(.09,.05,6),.02,.45,2.55,0,{c:br,rz:.45})
  b.ring(.05,.018,0,1.1,0,{c:br,rx:PI/2,m:4,n:8})
 })
 define('pendant_cloud',b=>{
@@ -713,7 +709,7 @@ define('pendant_cloud',b=>{
 define('sconce_cloud',b=>{
  for(const [x,y,r] of[[0,-.1,.09],[-.11,-.12,.065],[.11,-.12,.065],[.04,-.04,.06]])b.ball(r,x,y,-.05,{c:cr,detail:0,s:[1,.85,.55]})
  b.bar([[0,-.05,-.03],[.01,.2,-.1],[.05,.19,-.19],[.06,.13,-.2]],.014,{c:br,n:4,seg:9})
- chain(b,.06,.13,.08,-.2,br);crescent(b,.02,-.04,-.2,.13,{bevel:.008})
+ shade(b,.06,0,-.2,[[.13,-.12],[.11,.02],[.03,.1]],[cr,pl2],L.glow,{up:.03,r:.05})
 },{ground:false})
 define('planter_cloud',b=>{
  for(const x of[-.76,.76])for(const z of[-.24,.24])puff(b,x,.07,z,.085,br,0)
@@ -809,7 +805,7 @@ define('perch_orchard',b=>{
 define('lamp_orchard',b=>{
  for(let i=0;i<3;i++){const a=tau*i/3+.4;rock(b,sin(a)*.1,.05,cos(a)*.1,.11,i?stone:stoneD,.6,a);root(b,[[sin(a)*.19,.02,cos(a)*.19],[sin(a)*.07,.3,cos(a)*.07],[sin(a+2)*.04,1,cos(a+2)*.04],[sin(a+4)*.04,1.8,cos(a+4)*.04],[sin(a+6)*.02,2.6,cos(a+6)*.02]],.04,.022,i?wd:wdd,5,12)}
  root(b,[[0,2.55,0],[0,3.05,0],[.14,3.27,0],[.34,3.24,0],[.4,3.1,0]],.035,.018,wdd,5,10)
- pod(b,.36,2.87,0,1.05)
+ shade(b,.4,0,0,[[.25,2.72],[.2,2.88],[.13,2.98],[.03,3.08]],[bl,lf2],L.glow,{n:8,up:2.96,r:.08});for(let i=0;i<8;i++){const a=i*tau/8,c=cos(a),d=sin(a),q=.42;b.tri([.4+cos(a-q)*.24,2.725,sin(a-q)*.24],[.4+cos(a+q)*.24,2.725,sin(a+q)*.24],[.4+c*.34,2.63,d*.34],{c:bl});b.tri([.4+cos(a+q)*.24,2.725,sin(a+q)*.24],[.4+cos(a-q)*.24,2.725,sin(a-q)*.24],[.4+c*.34,2.63,d*.34],{c:mix(bl,'#ffffff',.3)})}
  leaf(b,[0,2.7,0],[-.4,2.95,.05],.11,lf,.12);leaf(b,[.05,3.18,0],[-.16,3.3,0],.08,lf2,.06);leaf(b,[0,1.9,0],[.26,2.15,0],.08,lf2,.05)
  b.ring(.06,.016,0,2.5,0,{c:br,rx:PI/2,m:4,n:8});b.ring(.06,.016,0,.95,0,{c:br,rx:PI/2,m:4,n:8})
 })
@@ -826,7 +822,7 @@ define('pendant_orchard',b=>{
 define('sconce_orchard',b=>{
  b.slab(poly(9,.09,.14),.04,0,0,-.02,{c:wdd,bevel:.008})
  root(b,[[0,-.1,-.04],[.02,.14,-.1],[0,.2,-.19],[0,.13,-.22]],.022,.012,br,4,8)
- pod(b,0,-.02,-.22,.55,3);leaf(b,[0,-.08,-.04],[-.2,.02,-.08],.06,lf2,.04,.01)
+ shade(b,0,0,-.22,[[.13,-.14],[.1,.0],[.03,.1]],[bl,lf2],L.glow,{up:.02,r:.05});leaf(b,[0,-.08,-.04],[-.2,.02,-.08],.06,lf2,.04,.01)
 },{ground:false})
 define('planter_orchard',b=>{
  b.box(1.6,.44,.52,0,.23,0,{c:stoneD})

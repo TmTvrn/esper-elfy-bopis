@@ -15,7 +15,8 @@ import {frontPickup} from './front-pickup.mjs'
 import {frontPipe} from './front-pipe.mjs'
 import {frontAid} from './front-aid.mjs'
 import {frontDrive} from './front-drive.mjs'
+import {green} from './green.mjs'
 import {geode} from './geode.mjs'
 export function landFront(){
- frontKeel();frontPost();frontPipe();frontGlass();frontCare();frontOut();frontLagoon();frontFigures();frontStore();frontStairs();frontPickup();frontFar();frontRock();geode();frontAid();frontDrive()
+ frontKeel();frontPost();frontPipe();frontGlass();frontCare();frontOut();frontLagoon();frontFigures();frontStore();frontStairs();frontPickup();frontFar();frontRock();geode();frontAid();frontDrive();green()
 }
