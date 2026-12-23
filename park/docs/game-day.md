@@ -153,6 +153,7 @@ Everything is in `src/shift/`. A day is one more kind of shift: plain rules that
 - **Pictures ask the rules, never the other way round.** A part changes the day only through `day.act(name, value)`, `day.hit(contact)` and the methods the day documents.
 - **The device reads `day.view()`**, a plain picture of the day described in `day/view.mjs`. The rules own its shape. Need a field? Ask the day's owner.
 - **Contacts.** The driving model reports what it touched: `{what: 'person'|'shelf'|'display'|'prop'|'wall'|'cart', id, l, x, z, nx, nz, speed, at}`. `Day.hit` decides what it costs. `crash/` decides what it looks like.
+- **What falls.** `crash/breakables.mjs` lists everything that can fall, read from the park's own data, so a new shelf or display falls without code of its own. How a kind goes over is one word in `crash/how-things-fall.mjs`. Other parts may ask `kit.parts.crash`: `shake(0 to 1)`, `tumble(figure, push, {home, done})`, `bodies(l, x, z, r)` for walkers to hit, `mess()` and `tidy(id, share)` for the crew. Everything stands again, to the last number, when a day ends.
 - **Plan and scene coordinates.** Rules use park meters: x east, z north, yaw 0 looks north. Three.js uses z south: `scene z = -z`.
 - **What a hand can do** is one list: the top of `day/day.mjs`. The bot in `day/bot.mjs` plays through it with a person's inputs and a set skill, which is how the numbers are balanced.
 - **Same seed, same day.** Rules use `this.rng`, never `Math.random`. Physics is picture only: a day played without it ends the same.

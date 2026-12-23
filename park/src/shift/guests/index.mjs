@@ -29,8 +29,20 @@ export function createGuestsPart(kit) {
   const sound = (name, options) => kit.parts.sound?.play?.(name, options)
   const visitOf = order => [...visits.values()].find(v => v.order === order || v.order.no === (order?.no ?? order))
 
-  function begin() {
+  /** The cars near a spot, for the driving model: nobody walks or rides through them. */
+  function solids(l, x, z, r) {
+    if (l !== '0') return []
+    const near = []
+    for (const v of visits.values()) {
+      const b = v.solid()
+      if (b && Math.hypot(b.x - x, b.z - z) < r + Math.hypot(b.hx, b.hz)) near.push(b)
+    }
+    return near
+  }
+
+  function begin(day) {
     end()
+    if (day) day.solids = solids
     root = new T.Group()
     root.name = 'guests'
     kit.scene.add(root)
@@ -41,7 +53,8 @@ export function createGuestsPart(kit) {
     runners = createRunners({parent: root, world: kit.world, still: kit.still, say: (who, text) => who.say(text)})
     made = 0
   }
-  function end() {
+  function end(day) {
+    if (day?.solids === solids) day.solids = null
     if (!root) return
     for (const v of visits.values()) v.free()
     visits.clear()

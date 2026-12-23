@@ -49,9 +49,22 @@ const screen = openScreen({
 
 Sizes in your CSS: `calc(12*var(--u))` for space, `calc(16*var(--t))` for words (it honors the player's text size). Players can ask for solid glass (`contrast`); `--body` does it for you.
 
+## A place on the screen
+
+While you work, one module owns the screen. Ask it for a place and nothing of yours can meet anything else:
+
+```js
+import {place} from '../wrist/kit.mjs'
+const leave = place('banner', el) // leave() takes it out again
+```
+
+Left: `score lesson offer shelf`. Middle: `sun banner`, then `prompt choice charge` under the crosshair. Right: `task arrivals talk ping`.
+Leave `position`, `top` and `left` out of your own styles; width comes from the column. `lab.full()` fills the screen and `lab.meets()` lists what touches: it should be empty.
+
 ## The files
 
 - `index.mjs` is the part of a day. `kit.parts.wrist` gives `up`, `raise(page)`, `lower()` and `hide(on)`, which clears the glass for a scene of your own.
+- `places.mjs` owns the screen in play.
 - `glance.mjs` is what is on glass in play, with one file for each instrument: `sun-arc score tote-pods curb charge-tube palm notes sonar`. At speed the middle stays empty.
 - `cuff.mjs` is the device raised, `cuff-body.mjs` its skin (lobes, stem and lean are a table at the top), and `cuff-orders`, `cuff-map` and `cuff-people` its pages.
 - `home.mjs` is the cuff outside a day: `front.mjs` with `home/` is the menu, `result.mjs` the end of a day. `settings-screen.mjs` and `catalog.mjs` open above the menu.

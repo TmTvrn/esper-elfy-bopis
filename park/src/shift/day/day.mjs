@@ -52,6 +52,7 @@ export class Day extends DayNext {
     this.driver = createDriver(world)
     this.driver.reset(this.me, this.riding)
     this.bodies = null // (l, x, z, r) => [{id, x, z, r, vx, vz, down}], the people who walk about near there
+    this.solids = null // (l, x, z, r) => [{id, what: 'car', x, z, hx, hz, yaw, vx, vz, touched(speed)}], boxes that move, near there
   }
   /** Called by the shift before anything else exists: the day is set out here. */
   schedule() {
@@ -317,7 +318,7 @@ export class Day extends DayNext {
         ...(this.bodies?.(l, x, z, r) || []),
         ...this.standing.filter(b => b.l === l && Math.hypot(b.x - x, b.z - z) < r + b.r),
       ]
-    const contacts = this.driver.step(this.me, input, dt, {vehicle, load, damage, bodies, lines: this.world.lines})
+    const contacts = this.driver.step(this.me, input, dt, {vehicle, load, damage, bodies, solids: this.solids, lines: this.world.lines})
     for (const [kind, data] of this.driver.news()) this.tell(kind, data)
     for (const c of contacts) this.hit(c)
   }

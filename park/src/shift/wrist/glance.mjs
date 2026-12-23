@@ -1,10 +1,12 @@
 // In play: the little that is always on glass, and the rest that comes only when it matters. It reads the day ten times a second
 // and writes to the page only what is different from last time.
-import {createSurface, make, dress, addCss} from './kit.mjs'
+import {make, dress, addCss} from './kit.mjs'
+import {place, placesRoot, touchPlaces} from './places.mjs'
 import {glanceCss} from './glance-style.mjs'
 import {createSunArc} from './sun-arc.mjs'
 import {createScore} from './score.mjs'
 import {createTotePods} from './tote-pods.mjs'
+import {createOffers} from './offers.mjs'
 import {createCurb} from './curb.mjs'
 import {createChargeTube} from './charge-tube.mjs'
 import {createNotes} from './notes.mjs'
@@ -13,27 +15,31 @@ import {createSonar} from './sonar.mjs'
 import {icon} from './icons.mjs'
 
 const READ_EVERY = 0.1 // seconds between two looks at the day
-/** keyFor(action): what to press, for the device last used. act(name, value): to the day. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
-export function createGlance({keyFor, still, sonar, hour, act = () => {}}) {
+/** keyFor(action): what to press, for the device last used. face(id): a picture of a colleague. touch(): are thumbs on the glass. act(name, value): to the day. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
+export function createGlance({keyFor, still, sonar, hour, face, touch = () => false, act = () => {}}) {
   addCss('dw-glance-css', glanceCss)
-  const root = createSurface({cls: 'dw-glance', hour}),
-    pieces = [
-      createSunArc(),
-      createScore(),
-      createTotePods({still}),
-      createCurb({still}),
-      createNotes({keyFor}),
-      createPalm({act, keyFor}),
-    ],
+  const inPlace = {
+      sun: createSunArc(),
+      score: createScore(),
+      offer: createOffers({keyFor}),
+      shelf: createTotePods({still}),
+      arrivals: createCurb({still}),
+      talk: createNotes({keyFor, face}),
+      choice: createPalm({act, keyFor}),
+    },
+    pieces = Object.values(inPlace),
     tube = createChargeTube({still}),
-    ping = createSonar({...sonar, root, still}),
     prompt = make('div', 'prompt', [make('span', 'dw-key'), make('b')]),
     pinger = make('div', 'pinger', {
       html: `<svg viewBox="0 0 60 60"><circle class="groove" cx="30" cy="30" r="25"/><circle class="level" cx="30" cy="30" r="25" pathLength="100" stroke-dasharray="100 200" transform="rotate(-90 30 30)"/></svg>${icon('ping')}<span class="dw-key"></span>`,
     })
   dress(prompt, {shape: 'pod'})
   dress(pinger, {shape: 'bead'})
-  root.append(...pieces.map(p => p.el), tube.el, pinger, prompt)
+  const spots = {...Object.fromEntries(Object.entries(inPlace).map(([k, p]) => [k, p.el])), charge: tube.el, ping: pinger, prompt},
+    away = Object.entries(spots).map(([name, el]) => place(name, el, {hour})),
+    root = placesRoot(),
+    ping = createSonar({...sonar, root, still})
+  touchPlaces(!!touch())
   const level = pinger.querySelector('.level'),
     pingKey = pinger.querySelector('.dw-key'),
     [capKey, words] = [prompt.querySelector('.dw-key'), prompt.querySelector('b')]
@@ -44,6 +50,7 @@ export function createGlance({keyFor, still, sonar, hour, act = () => {}}) {
   const read = day => {
     view = day.view()
     root.dw.light()
+    touchPlaces(!!touch())
     for (const p of pieces) p.read?.(view)
     // At speed the middle of the picture belongs to the road.
     const p = view.drive.speed > 2.2 ? null : view.prompt,
@@ -95,7 +102,9 @@ export function createGlance({keyFor, still, sonar, hour, act = () => {}}) {
     },
     end() {
       ping.end()
-      root.dw.end()
+      root.classList.remove('behind')
+      root.hidden = false
+      for (const go of away) go()
     },
   }
   return me

@@ -28,7 +28,7 @@ export function createDriver(world) {
     return me.ride
   }
 
-  /** ctx: {vehicle, load 0..1, damage, lines, bodies(l, x, z, r)}. */
+  /** ctx: {vehicle, load 0..1, damage, lines, bodies(l, x, z, r), solids(l, x, z, r)}. */
   function step(me, input, dt, ctx = {}) {
     const vehicle = ctx.vehicle || 'foot',
       contacts = []
@@ -57,7 +57,9 @@ export function createDriver(world) {
       afoot(me, ride)
     }
     touch.people(me, ctx.bodies, grids[me.l], contacts, dt)
+    touch.solids(me, ctx.solids, grids[me.l], contacts)
     follow(world, me, dt)
+    if (ride.debris) ride.bumpy = Math.max(ride.bumpy, ride.debris * Math.min(1, Math.abs(ride.speed) / 5))
     ride.from = [me.x, me.z, me.l]
     return contacts
   }
@@ -109,7 +111,7 @@ export function createDriver(world) {
     const seen = {
       line: me.ramp ? null : underTheFront(me, ride, n),
       whisker: me.ramp ? alongRamp(world, me) : corner(grids[me.l], me, ride, n),
-      surface: world.surfaceAt?.(me.l, me.x, me.z) || null,
+      surface: floorHere(me),
       pull: damage && damage.left > damage.right ? -1 : 1,
     }
     roll(ride, input, me.yaw, dt, seen, tell)
@@ -122,6 +124,14 @@ export function createDriver(world) {
     else travel(me, ride, n, dt, contacts)
     me.walked += Math.hypot(me.x - x, me.z - z)
     me.swing = turn(me.yaw, ride.heading)
+  }
+
+  /** What a game on the floor says it is made of, and what has fallen on it. */
+  function floorHere(me) {
+    const {drag = 0, grip = 1} = world.surfaceAt?.(me.l, me.x, me.z) || {},
+      deep = me.ramp ? 0 : world.breakables?.debrisAt?.(me.l, me.x, me.z) || 0
+    me.ride.debris = deep
+    return {drag: Math.min(1, drag + deep * 0.55), grip: grip * (1 - deep * 0.3)}
   }
 
   function underTheFront(me, ride, n) {

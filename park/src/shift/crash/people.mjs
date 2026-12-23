@@ -2,7 +2,7 @@
 // crowd and lets a doll in the same colors fly; those near it jump and stare. The rules' own crew belong to crew/.
 import * as T from 'three'
 import {strolling, letStroll} from '../../people/walking-crowds.mjs'
-import {geometry} from '../../core/prop-kit.mjs'
+import {geometry, solid} from '../../core/prop-kit.mjs'
 import {createFigure, shapesOf, forgetFigures} from './figure.mjs'
 import {tumble} from './tumble.mjs'
 
@@ -91,6 +91,7 @@ export function createPeople({scene, ctx, levels, folding, pile, stars, sound, s
           m.pool.mesh.getColorAt(m.i, C)
           const figure = createFigure(shapes(m.name.replace(/_(push|carry)$/, '_stand')), C.clone(), m.s),
             back = () => ({x: m.x, z: -m.z, yaw: m.a})
+          const cart = m.cartPool && loose(m, y, push)
           fly({
             figure,
             l,
@@ -101,6 +102,7 @@ export function createPeople({scene, ctx, levels, folding, pile, stars, sound, s
             done() {
               m.away = false
               g.away--
+              cart?.()
             },
           })
           return true
@@ -230,8 +232,39 @@ export function createPeople({scene, ctx, levels, folding, pile, stars, sound, s
       forgetFigures()
     },
   }
+  /** What somebody was pushing goes its own way. Returns what takes it out again. */
+  function loose(m, y, push) {
+    const mesh = new T.Mesh(m.cartPool.geo, solid),
+      yaw = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), m.a)
+    mesh.userData.shared = mesh.userData.moving = true
+    mesh.matrixAutoUpdate = mesh.frustumCulled = false
+    mesh.matrix.compose(new T.Vector3(m.x, y, -m.z), yaw, new T.Vector3(1, 1, 1))
+    scene.add(mesh)
+    const body =
+      !still &&
+      pile.add({
+        shapes: [{box: [0.56, 0.5, 0.6], at: [0, 0.62, 0.77]}, {box: [0.6, 0.12, 0.62], at: [0, 0.07, 0.77]}],
+        at: new T.Vector3(m.x, y + 0.02, -m.z),
+        turn: yaw,
+        v: [push.x * 0.75, 1.6, -push.z * 0.75],
+        spin: [Math.random() * 3 - 1.5, Math.random() * 8 - 4, Math.random() * 3 - 1.5],
+        mass: 12,
+        bounce: 0.35,
+        grip: 0.25,
+        wear(matrix) {
+          mesh.matrix.copy(matrix)
+          mesh.matrixWorldNeedsUpdate = true
+        },
+        tag: {size: 'M', what: 'cart'},
+      })
+    return () => {
+      if (body) pile.drop(body)
+      scene.remove(mesh)
+    }
+  }
   function fly({figure, l, name, from, push, home, done}) {
     scene.add(figure.root)
+    pile.around(l, from.x, -from.z, 9) // the floor and walls it will meet
     const doll = tumble({
       pile,
       figure,

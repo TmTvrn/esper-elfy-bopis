@@ -32,6 +32,7 @@ export function knock(list, contact) {
       falls.push(q)
     }
   down(b, 1, 0)
+  for (const q of b.with || []) if (!q.down) down(q, 0.9, 0)
   if (b.of > 1) {
     const extra = Math.min(KNOCK.reach, Math.floor((speed / b.tips - 1) / (KNOCK.along - 1)))
     for (const way of [-1, 1])
