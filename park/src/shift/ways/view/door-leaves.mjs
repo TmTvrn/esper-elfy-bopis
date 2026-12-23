@@ -10,11 +10,11 @@ export function takeLeaves(ctx, door, floor) {
     inside = (x, y, z) => Math.abs(x - door.x) < 0.35 && Math.abs(-z - door.z) < door.w / 2 + 0.06 && y > floor - 0.1 && y < floor + 2.6
   group?.updateMatrixWorld(true)
   group?.traverse(mesh => {
-    if (!mesh.isMesh) return
+    if (!mesh.isMesh || mesh.isInstancedMesh) return
     const P = mesh.geometry.attributes.position,
-      C = mesh.geometry.attributes.color,
-      N = mesh.geometry.attributes.normal,
-      taken = [[[], [], []], [[], [], []]],
+      // the park's merged walls carry what their paint needs and no more: copy whatever is there
+      names = Object.keys(mesh.geometry.attributes).filter(n => n !== 'position'),
+      taken = [0, 1].map(() => Object.fromEntries(['position', ...names].map(n => [n, []]))),
       was = []
     if (P.isInterleavedBufferAttribute || mesh.geometry.index) return
     const v = [new T.Vector3(), new T.Vector3(), new T.Vector3()]
@@ -23,11 +23,13 @@ export function takeLeaves(ctx, door, floor) {
       if (!v.every(p => inside(p.x, p.y, p.z))) continue
       // south of the middle is one leaf, north the other
       const s = -(v[0].z + v[1].z + v[2].z) / 3 < door.z ? 0 : 1,
-        [p, c, n] = taken[s]
+        leaf = taken[s]
       for (let j = 0; j < 3; j++) {
-        p.push(v[j].x - door.x, v[j].y - floor, v[j].z + door.z + (s ? door.w / 2 : -door.w / 2))
-        c.push(C.getX(i + j), C.getY(i + j), C.getZ(i + j))
-        n.push(N.getX(i + j), N.getY(i + j), N.getZ(i + j))
+        leaf.position.push(v[j].x - door.x, v[j].y - floor, v[j].z + door.z + (s ? door.w / 2 : -door.w / 2))
+        for (const name of names) {
+          const a = mesh.geometry.attributes[name]
+          for (let k = 0; k < a.itemSize; k++) leaf[name].push(a.getComponent(i + j, k))
+        }
         was.push([i + j, P.getX(i + j), P.getY(i + j), P.getZ(i + j)])
       }
       for (let j = 1; j < 3; j++) P.setXYZ(i + j, P.getX(i), P.getY(i), P.getZ(i)) // folded away to nothing
@@ -39,12 +41,11 @@ export function takeLeaves(ctx, door, floor) {
       P.needsUpdate = true
     })
     for (const s of [0, 1]) {
-      const [p, c, n] = taken[s]
-      if (!p.length) continue
+      const leaf = taken[s]
+      if (!leaf.position.length) continue
       const g = new T.BufferGeometry()
-      g.setAttribute('position', new T.Float32BufferAttribute(p, 3))
-      g.setAttribute('color', new T.Float32BufferAttribute(c, 3))
-      g.setAttribute('normal', new T.Float32BufferAttribute(n, 3))
+      g.setAttribute('position', new T.Float32BufferAttribute(leaf.position, 3))
+      for (const name of names) g.setAttribute(name, new T.Float32BufferAttribute(leaf[name], mesh.geometry.attributes[name].itemSize))
       sides[s].push({geometry: g, material: mesh.material})
     }
   })
