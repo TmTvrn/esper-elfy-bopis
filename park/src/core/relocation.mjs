@@ -100,7 +100,7 @@ export function moveRows(rows){
  }
 }
 // ---- Meshes, lights and sprites -------------------------------------------------------------------------------------
-const box=new T.Box3(), at=new T.Vector3(), rot=new T.Quaternion(), siz=new T.Vector3(), M=new T.Matrix4()
+const box=new T.Box3(), at=new T.Vector3(), M=new T.Matrix4()
 function shift(o,m){o.updateMatrix();M.multiplyMatrices(m,o.matrix);M.decompose(o.position,o.quaternion,o.scale);if(!o.matrixAutoUpdate)o.matrix.copy(M)}
 function settle(o,name,l,r){
  if(r.drop){o.removeFromParent();report.dropped++;return}

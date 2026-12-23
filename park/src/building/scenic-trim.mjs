@@ -1,5 +1,6 @@
 // Secondary silhouettes, in plan metres. Each pocket is its own culling unit.
 // Facet colours and highlights are baked into one opaque draw per pocket.
+import {facetBatch} from '../core/facet-batch.mjs'
 import * as T from 'three'
 import {ctx,cos,sin,tau} from '../core/scene-context.mjs'
 
@@ -10,17 +11,8 @@ const samples=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i))
 const offset=([x,y,z],a,b,c)=>[x+a,y+b,z+c]
 const facing=(x,y,z,angle=0)=>(a,b,d=0)=>[x+a*cos(angle)+d*sin(angle),y+b,z+a*sin(angle)-d*cos(angle)]
 const material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
-const palette=new Map()
 function pocket(level,name,build){
- const pos=[],rgb=[]
- function vertex([x,y,z],color){
-   if(!palette.has(color))palette.set(color,new T.Color(color))
-   const c=palette.get(color)
-   pos.push(x,y,-z)
-   rgb.push(c.r,c.g,c.b)
- }
- function tri(a,b,c,u,v=u,w=u){vertex(a,u);vertex(b,v);vertex(c,w)}
- function quad(a,b,c,d,u,v=u,w=u,t=v){tri(a,b,c,u,v,w);tri(a,c,d,u,w,t)}
+ const {tri,quadAcross:quad,finish}=facetBatch()
  function gem([x,y,z],rx,ry,rz,hi,lo,n=6){
    const rim=i=>[x+rx*cos(tau*i/n),y,z+rz*sin(tau*i/n)]
    for(let i=0;i<n;i++){
@@ -67,10 +59,7 @@ function pocket(level,name,build){
    }
  }
  build({tri,quad,wire,gem,facet,star})
- const geo=new T.BufferGeometry()
- geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
- geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
- const mesh=new T.Mesh(geo,material)
+ const mesh=new T.Mesh(finish(),material)
  mesh.name=name
  ctx.group('trim'+level).add(mesh)
 }

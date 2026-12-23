@@ -4,7 +4,7 @@
 // 3 finds: places where a plant moved in by itself, plus one plant to remember in the Grin and one in the freight yard.
 // On a walking line nothing here stands higher than 2 cm. Signs, lamps, sprinklers and shelf edges stay clear.
 import {ctx} from '../core/scene-context.mjs'
-import {LANDS} from '../style/lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 import {define,defined,place,mix,PI,tau,sin,cos,clamp} from '../core/prop-kit.mjs'
 import {hero,swarm} from '../core/hero-models.mjs'
 
@@ -80,8 +80,6 @@ function tuft(b,k,x,y,z,s=1,seed=1,n=6){const c=col(k)
 }
 
 // ---------------------------------------------------------------- 1 over the rim
-// Rims: planters are 1.8 x .7 m with the rim at .55, tree pots .75 m round with the rim at .47.
-const round={tree:true}
 for(const k of Object.keys(KIND)){
  define('spill_planter_'+k,b=>{
   const lift=k==='tide'?.0:.02,S=[]

@@ -1,0 +1,383 @@
+// The Goo Sluice: the steel tank hall, drawn from its own corner and seen in a mirror.
+import {workshop,acid,iron,teal,rust,gilt,loadTex,gold,pi,vec,ink,red,amber,bone} from '../../props/hall-workshop.mjs'
+import * as THREE from 'three'
+import m01SteelBaseUrl from '../../../assets/materials/goo-sluice/m01-sluice-steel-base-512.webp?inline'
+import m01SteelRoughUrl from '../../../assets/materials/goo-sluice/m01-sluice-steel-roughness-512.webp?inline'
+import m01SteelNormUrl from '../../../assets/materials/goo-sluice/m01-sluice-steel-normal-gl-512.png?inline'
+import m01DecalsUrl from '../../../assets/materials/goo-sluice/m01-sluice-decals-1024.webp?inline'
+
+export function sluice(group) {
+  const {add, bulb, box, rod, curve, ring, finish} = workshop(group)
+  const sides = [-1, 1]
+  const moss = 0x428e32, slime = 0x77dc2e, copper = 0x8d4436, steel = 0x426575
+  const slate = 0x303444, shadow = 0x0e1620
+
+  const berry=0xab2659, algae=0x197943, lime=0x8de623
+  // Flat facets catch cool light on Gloxnor's crust. Reuse the opaque workshop batch.
+  const rock=(c,p,w,h,d,angle=0)=>add(new THREE.IcosahedronGeometry(1,0)
+    .scale(w,h,d),c,p,angle)
+  // Taper a thick root into a hanging strand with a luminous meniscus.
+  function drip(x,y,z,length,r) {
+    const end=y-length+r*.65
+    rod(lime,[x,y,z],[x,y-length*.32,z],r,r*.34,7)
+    rod(slime,[x,y-length*.32,z],[x,end,z],r*.34,r*.18,6)
+    rod(acid,[x,end+r*.65,z],[x,end,z],r*.2,r*.48,7)
+    rod(acid,[x,end,z],[x,end-r*.56,z],r*.48,.004,7)
+  }
+
+  // The 6 m slot sits above the walk. The shoulders are low enough for the Loop plate.
+  for (const s of sides) {
+    box(iron,[s*4.5,5.26,10],3,.24,16)
+    box(iron,[s*2.91,7.91,10],.16,5.68,16)
+    for (let i=0;i<3;i++) {
+      const x=(3.45+.98*i)*s
+      rod(i===1?copper:teal,[x,4.68,2],[x,4.68,18],.39)
+      for (const z of [2.5,6.1,10.1,13.5,16.6]) rod(iron,[x,4.68,z],[x,4.68,z+.14],.455)
+    }
+    rod(copper,[s*2.55,7.5,2],[s*2.55,7.5,18],.22)
+    // Amber aisle guides and the dry side of the grating are true size throughout.
+    box(rust,[s*2.018,.017,10],.115,.034,16)
+    box(iron,[s*1.84,.018,10],.19,.035,16)
+    for(let i=0;i<20;i++) box(gilt,[s*1.84,.04,2.45+i*.79],.103,.02,.39)
+    for(let z=s<0?8:3;z<18;z+=2.5) {
+      rod(iron,[s*3.86,4.69,z],[s*3.86,3.53,z],.054)
+      rod(copper,[s*3.86,3.64,z],[s*3.86,3.53,z],.15,.42)
+      bulb(gilt,[s*3.86,3.53,z],.34,.1,.34)
+    }
+  }
+  box(teal,[0,10.68,10],5.9,.21,16)
+  box(iron,[0,.012,10],3.55,.024,16)
+  // M01 weathered petrol-blue steel PBR grating slats & top ribs (+1 draw call, planar 2 m repeat).
+  {
+    const gPos = [], gNorm = [], gUv = [], gIdx = []
+    const addSteelBox = (cx, cy, cz, sx, sy, sz) => {
+      const g = new THREE.BoxGeometry(sx, sy, sz)
+      g.translate(cx, cy, cz)
+      const pos = g.attributes.position
+      const norm = g.attributes.normal
+      const offset = gPos.length / 3
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i)
+        const nx = norm.getX(i), ny = norm.getY(i)
+        gPos.push(x, y, z)
+        gNorm.push(nx, ny, norm.getZ(i))
+        // Horizontal top/bottom faces: exact planar U = localX / 2.0, V = localZ / 2.0 (2 m repeat).
+        // Vertical rib edges: non-degenerate planar projection along the rib's long axis + height.
+        if (Math.abs(ny) > 0.5) gUv.push(x / 2.0, z / 2.0)
+        else if (Math.abs(nx) > 0.5) gUv.push(z / 2.0, y / 2.0)
+        else gUv.push(x / 2.0, y / 2.0)
+      }
+      for (const idx of g.index.array) gIdx.push(offset + idx)
+      g.dispose()
+    }
+    for (let i = 0; i < 96; i++) addSteelBox(0, .029, 2.08 + i / 6, 3.5, .011, .092)
+    for (let i = -7; i <= 7; i++) addSteelBox(i * .24, .035, 10, .042, .009, 16)
+    const grateGeo = new THREE.BufferGeometry()
+    grateGeo.setAttribute('position', new THREE.Float32BufferAttribute(gPos, 3))
+    grateGeo.setAttribute('normal', new THREE.Float32BufferAttribute(gNorm, 3))
+    grateGeo.setAttribute('uv', new THREE.Float32BufferAttribute(gUv, 2))
+    grateGeo.setIndex(gIdx)
+    const grateMesh = new THREE.Mesh(grateGeo, new THREE.MeshStandardMaterial({
+      map: loadTex(m01SteelBaseUrl, {srgb: true, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+      roughnessMap: loadTex(m01SteelRoughUrl, {srgb: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+      normalMap: loadTex(m01SteelNormUrl, {srgb: false, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping}),
+      normalScale: new THREE.Vector2(0.65, 0.65),
+      roughness: 1.0,
+      metalness: 0.18,
+      side: THREE.DoubleSide
+    }))
+    grateMesh.name = 'Sluice • weathered steel grating'
+    group.add(grateMesh)
+  }
+
+  // Pipe ribs tighten from 4.64 m pitch to 1.35 m. Their ends turn into the side mains.
+  const ribs = [2.53,7.17,9.9,12.65,14.75,16.25,17.6]
+  ribs.forEach((z,i) => {
+    const r=.365-.018*i, y=9.17-i*.72
+    const rib = [[-5.83,3.95,z],[-3.28,4.04,z],[-2.38,4.67,z],[-2.06,Math.max(y-1.67,4.85),z],
+      [-1.5,y-.52,z],[0,y,z],[1.5,y-.52,z],[2.06,Math.max(y-1.67,4.85),z],[2.38,4.67,z],[3.28,4.04,z],[5.83,3.95,z]]
+    curve(i<4?(i%3===1?berry:steel):(i%3===1?0x5a1836:0x25374a),rib,r)
+    for (const s of sides) {
+      rod(iron,[3.87*s,4.04,z],[4.08*s,4.03,z],r+.076)
+      rod(rust,[2.35*s,4.68,z],[2.25*s,4.85,z],r+.066)
+      rod(iron,[1.38*s,y-.45,z],[1.16*s,y-.31,z],r+.075)
+      rod(copper,[1.27*s,y-.39,z],[1.21*s,y-.35,z],r+.09)
+    }
+    // Riveted sleeve and a sagging sheet of green on the far tunnel arches.
+    if(i>=2) {
+      for(const side of sides) {
+        rod(berry,[side*2.75,4.3,z],[side*2.58,4.49,z],r+.061)
+        bulb(gold,[side*2.62,4.37,z-r-.04],.06)
+      }
+      const h=Math.max(4.26,y-.83)
+      curve(moss,[[-1.92,h-.43,z],[ -1.33,h-.59,z],[ -.85,h-.48,z],[-.36,h+.33,z]],.068)
+      drip(-1.08,h-.51,z,.21+.08*(6-i),.105)
+    }
+    rod(shadow,[0,y,z],[0,y-.62,z],.052)
+    rod(iron,[0,y-.55,z],[0,y-.72,z],.14,.4-i*.023)
+    bulb(gilt,[0,y-.711,z],.3-i*.02,.09,.29-i*.02)
+    for(const side of sides) {
+      const x=side*(.22-i*.012)
+      rod(iron,[x,y-.68,z],[x*.78,y-.83,z],.018)
+      rod(iron,[x*.78,y-.83,z],[0,y-.85,z],.018)
+    }
+    if(i>=2 && i<=5) {
+      const side=i%2?1:-1
+      curve(algae,[[side*2.14,y-1.33,z],[side*1.35,y-1.21,z-.14],[side*.58,y-.35,z]],.085)
+      drip(side*1.36,y-1.19,z-.14,.37+.14*(5-i),.114)
+      drip(side*1.04,y-.96,z-.13,.28,.068)
+    }
+  })
+
+  // West tank. A faceted green core is enclosed by slanted hoops, low guide lamps and valves.
+  box(iron,[-3.97,.32,10],3.74,.64,16)
+  box(moss,[-4,.87,10],3.53,.82,15.84)
+  box(slime,[-4,1.22,10],3.49,.23,15.79)
+  for(let i=0;i<64;i++) {
+    const z=2.28+i*.244, r=.085+.13*Math.sin(i*5.21)**2
+    bulb(i%4?slime:acid,[-2.68-.32*Math.sin(i*1.87),1.25,z],r,r*1.67,r)
+    bulb(i%5?slime:acid,[-2.24,.9+.13*Math.sin(i*4.37),z],.07,r,r)
+  }
+  for (const [x,y,r,c] of [[-2.23,.61,.115,copper],[-2.47,1.48,.11,iron],[-2.51,1.6,.057,rust]]) {
+    rod(c,[x,y,2],[x,y,18],r)
+  }
+  for(let i=0;i<=8;i++) {
+    const z=2.25+1.94*i
+    rod(rust,[-2.21,.54,z],[-2.46,1.53,z],.105)
+    rod(iron,[-2.46,1.53,z],[-5.84,1.53,z],.097)
+    for(let j=0;j<3;j++) rod(gold,[-2.21-.1*j,.68+.35*j,z],[-2.106-.1*j,.68+.35*j,z],.046,.043,6)
+    if (i===8) continue
+    // Green foam curls behind the rim. Cage lamps face out of the tank skin.
+    curve(slime,[[-2.195,.78,z],[-2.19,1.12,z+.55],[-2.2,.91,z+1.42],[-2.19,1.03,z+1.94]],.046)
+    for(let j=0;j<3;j++) {
+      const t=z+.56+j*.51
+      rod(gold,[-2.17,.61,t],[-2.093,.61,t],.046,.041,6)
+      box(j===1?berry:rust,[-2.093,.33,t],.02,.42,.39)
+    }
+    bulb(copper,[-2.24,.34,z+.9],.129,.26,.44)
+    bulb(gilt,[-2.09,.34,z+.9],.042,.151,.321)
+    for (const dz of [.82,.98]) box(iron,[-2.055,.34,z+dz],.047,.37,.033)
+    rod(copper,[-2.73,.47,z+.22],[-2.15,.47,z+.22],.43)
+    rod(iron,[-2.19,.47,z+.22],[-2.115,.47,z+.22],.31)
+  }
+  // M01 batched tank decals (+1 draw call): exact UV rects from m01-goo-sluice/manifest.json (flipY=true).
+  {
+    const DECAL_UV = {
+      drip:   {u0: 0.048828, v0: 0.655273, u1: 0.451172, v1: 0.844727},
+      gauge:  {u0: 0.550781, v0: 0.621094, u1: 0.948242, v1: 0.879883},
+      flange: {u0: 0.048828, v0: 0.193359, u1: 0.450195, v1: 0.307617},
+      splash: {u0: 0.583008, v0: 0.095703, u1: 0.916016, v1: 0.404297}
+    }
+    const dPos = [], dNorm = [], dUv = [], dIdx = []
+    // East-facing quad (+x normal, optional slight tilt xTop -> xBot) with u0 south (-z) to u1 north (+z).
+    const addEastDecal = (xTop, xBot, yTop, yBot, zMid, width, rect) => {
+      const o = dPos.length / 3
+      const z0 = zMid - width * 0.5, z1 = zMid + width * 0.5
+      const dx = xTop - xBot, dy = yTop - yBot, len = Math.hypot(dx, dy) || 1
+      const nx = dy / len, ny = -dx / len
+      dPos.push(
+        xBot, yBot, z0,
+        xBot, yBot, z1,
+        xTop, yTop, z1,
+        xTop, yTop, z0
+      )
+      for (let k = 0; k < 4; k++) dNorm.push(nx, ny, 0)
+      dUv.push(
+        rect.u0, rect.v0,
+        rect.u1, rect.v0,
+        rect.u1, rect.v1,
+        rect.u0, rect.v1
+      )
+      dIdx.push(o, o + 1, o + 2, o, o + 2, o + 3)
+    }
+    // Hammered copper flange rivet bands centered on all 9 tank hoops (1.94 m centres).
+    for (let i = 0; i <= 8; i++) {
+      const z = 2.25 + 1.94 * i
+      addEastDecal(-2.350, -2.310, 1.59, 1.37, z, 0.78, DECAL_UV.flange)
+    }
+    // Chartreuse acid-goo drip skirts hanging below the rim rail in alternating inter-hoop bays.
+    for (const i of [0, 2, 3, 6]) {
+      const zMid = 2.25 + 1.94 * i + 0.97
+      addEastDecal(-2.155, -2.135, 1.35, 0.83, zMid, 1.12, DECAL_UV.drip)
+    }
+    // Acid-goo splash splatters on alternate tank wall bays (skipping i=5 near Quiver Glop plinth).
+    for (const i of [1, 4, 7]) {
+      const zMid = 2.25 + 1.94 * i + 0.97
+      addEastDecal(-2.135, -2.135, 1.173, 0.747, zMid, 0.46, DECAL_UV.splash)
+    }
+    // Pressure-valve dial & flow-arrow pictograms centered on selected lower iron valve drum faces.
+    for (const i of [0, 2, 4, 6]) {
+      const zVal = 2.25 + 1.94 * i + 0.235
+      addEastDecal(-2.106, -2.106, 0.442, 0.278, zVal, 0.25, DECAL_UV.gauge)
+    }
+    const decalGeo = new THREE.BufferGeometry()
+    decalGeo.setAttribute('position', new THREE.Float32BufferAttribute(dPos, 3))
+    decalGeo.setAttribute('normal', new THREE.Float32BufferAttribute(dNorm, 3))
+    decalGeo.setAttribute('uv', new THREE.Float32BufferAttribute(dUv, 2))
+    decalGeo.setIndex(dIdx)
+    const decalMesh = new THREE.Mesh(decalGeo, new THREE.MeshStandardMaterial({
+      map: loadTex(m01DecalsUrl, {srgb: true, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping}),
+      roughness: 0.62,
+      metalness: 0.05,
+      transparent: true,
+      depthWrite: false,
+      alphaTest: 0.02,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+      side: THREE.DoubleSide
+    }))
+    decalMesh.name = 'Sluice • tank decals'
+    group.add(decalMesh)
+  }
+
+  // A cut pipe and a sealed high return across the aisle. The spill drains into the west tank.
+  function flange(x,y,z,r) {
+    ring(iron,[x,y,z],r,.139)
+    ring(rust,[x,y,z-.075],r,.098)
+    bulb(shadow,[x,y,z],r,.99*r,.05)
+    for(let i=0;i<10;i++) bulb(gold,[x+r*Math.cos(i*pi/5),y+r*Math.sin(i*pi/5),z-.17],.049)
+  }
+  // The mouth clears the silhouette of the hand from the entrance. A raised
+  // funnel keeps all runoff above the carts and away from the black-water trough.
+  curve(berry,[[-2.1,8,10],[.8,7,10],[2.16,6.26,9.2],[2.54,5.12,7.4],[2.54,5.12,5.8]],.61)
+  for(const z of [6.15,6.94]) rod(iron,[2.54,5.12,z],[2.54,5.12,z+.12],.695)
+  flange(2.54,5.12,5.79,.62)
+  ring(copper,[2.54,5.12,5.68],.47,.045)
+  for(let i=-2;i<=2;i++) {
+    const x=2.54+i*.133, edge=Math.abs(i)
+    const fall=[[x,4.96,5.71],[x,4.9,5.15],[x,4.66,4.76],[x-i*.044,4.21,4.56],[x-i*.066,3.78,4.56]]
+    curve([algae,lime,slime,acid,moss][i+2],fall,.117)
+    if(edge===1) curve(acid,fall.map(([a,b,c])=>[a-.045,b+.01,c-.11]),.023)
+  }
+  // A short splash guard and ribbed underside read from below the catch basin.
+  for(const s of sides) {
+    rod(gold,[2.54,3.52,4.78],[2.54+s*.56,3.73,4.78],.04)
+    rod(gold,[2.54,3.52,4.78],[2.54,3.73,4.78+s*.56],.04)
+  }
+  rod(iron,[2.54,3.57,4.78],[2.54,3.76,4.78],.29,.64)
+  rod(rust,[2.54,3.73,4.78],[2.54,3.8,4.78],.67)
+  rod(slime,[2.54,3.8,4.78],[2.54,3.84,4.78],.6)
+  for(let i=0;i<7;i++){
+    const x=2.54+.34*Math.cos(i*1.9), z=4.78+.31*Math.sin(i*1.9)
+    bulb(i%2?acid:lime,[x,3.86,z],.073,.095,.073)
+  }
+  curve(copper,[[2.54,3.65,4.78],[2.3,3.79,7.8],[1.91,3.76,8.91],[-1.31,3.76,9.42],[-3.34,3.76,9.42],[-3.64,2.62,9.42]],.18)
+  rod(slime,[-3.64,2.66,9.42],[-3.64,1.29,9.42],.164)
+  for(let i=0;i<3;i++) {
+    const z=11.5+i*2.4
+    rod(rust,[-5.74,3.13,z],[-3.47,3.13,z],.52)
+    rod(iron,[-3.66,3.13,z],[-3.43,3.13,z],.58)
+    curve(slime,[[-3.52,3.13,z],[-3,2.79,z],[-2.88,1.22,z]],.187)
+    rod(acid,[-3.37,2.85,z-.15],[-3.28,1.29,z-.15],.052)
+  }
+
+  // Gloxnor in art-goo shares these corrugated pressure lines. Both dive
+  // into the wet side of the shoulder, leaving the lane free below.
+  for(const path of [
+    [[-5.76,2.01,5.12],[-5.14,2.36,5.05],[-4.59,2.93,5.42],[-4.13,3.24,6.34],[-4.63,3.48,7.15]],
+    [[-2.53,4.04,7.14],[-2.17,4.56,6.67],[-1.92,5.22,6.86],[-1.83,5.63,7.64],[-2,5.48,8.4]]
+  ]){
+    curve(0x722b69,path,.142)
+    const hose=new THREE.CatmullRomCurve3(path.map(vec))
+    for(let j=1;j<19;j++){
+      rod(0x992e82,hose.getPointAt((j-.33)/19).toArray(),hose.getPointAt((j+.33)/19).toArray(),.159,.156,8)
+    }
+  }
+  curve(slime,[[-4.68,3.93,6.87],[-4.18,3.41,6.34],[-3.76,2.78,5.65],[-3.64,2.46,4.96]],.117)
+  drip(-3.64,2.46,4.96,1.12,.111)
+
+  // Receding falls over the wet bank. Spacing tightens like the ribs so the run feels longer.
+  for (const [i,z] of [9.9,11.9,13.6,15.0,16.15,17.1].entries()) {
+    const r=.13-.012*i
+    rod(acid,[-2.95,4.3,z],[-2.95,1.32,z],r)
+    bulb(slime,[-2.95,1.3,z],r*3.2,.07,r*3.2)
+    rod(rust,[-3.2,4.42,z],[-2.85,4.42,z],r+.12)
+  }
+  ribs.forEach((z,i) => {
+    curve(slime,[[-2.45,4.62,z],[-2.55,4.0,z+.05],[-2.6,3.1+.1*i,z+.08]],.06)
+    bulb(acid,[-2.6,3.05+.1*i,z+.08],.08,.15,.08)
+  })
+
+  // The last 6 m. A bulkhead closes the vault end, so no upper-floor sign breaks the story.
+  // A riveted pipe mouth then squeezes the guest to 5.1 m before the quieter outfall room,
+  // where the leak runs right along the ceiling and the floor chevrons turn to the exit.
+  box(teal,[0,8.05,18.12],6.0,5.5,.2)
+  ring(rust,[0,8.0,18.0],1.7,.24)
+  bulb(shadow,[0,8.0,18.02],1.6,1.6,.06)
+  for(let i=0;i<12;i++) bulb(gold,[1.7*Math.cos(i*pi/6),8+1.7*Math.sin(i*pi/6),17.86],.07)
+  // Straight jambs keep the barrel clear of the four-metre cart envelope.
+  const arch=[[-2.65,.05,18.05],[-2.65,2.5,18.05]]
+  for(let i=0;i<=8;i++){
+    const a=i*pi/8
+    arch.push([-2.65*Math.cos(a),3.55+1.4*Math.sin(a),18.05])
+  }
+  arch.push([2.65,2.5,18.05],[2.65,.05,18.05])
+  curve(iron,arch,.3)
+  curve(rust,arch.map(([x,y,z])=>[x*.93,y*.95,z-.2]),.12)
+  // Casting bay. A return line carries glowing green resin from the pipe
+  // bank to the outfall arch. All this trim joins the two workshop batches.
+  // The fittings stay east of the dry lane or above the grating headroom.
+  {
+    const hub=[2.65,2.68,17.61]
+    rod(iron,[2.65,2.68,18.06],hub,.31,.44,12)
+    rod(gold,hub,[2.65,2.68,17.54],.447,.423,14)
+    rod(ink,[2.65,2.68,17.54],[2.65,2.68,17.51],.401,.397,14)
+    rod(steel,[2.65,2.68,17.51],[2.65,2.68,17.496],.338,.338,16)
+    for(let j=0;j<13;j++){
+      const a=pi*(1.2-j*1.4/12),p=r=>[2.65+r*Math.cos(a),2.68+r*Math.sin(a),17.48]
+      rod(j>=10?red:teal,p(j%3?.249:.193),p(.307),.022,.018,4)
+    }
+    rod(red,[2.65,2.68,17.466],[2.836,2.798,17.466],.039,.014,5)
+    rock(ink,[2.65,2.68,17.46],.079,.079,.045)
+    for(const h of [.26,.83,1.4,2.04,3.19]){
+      rod(slate,[2.65,h,18.05],[2.65,h+.13,18.05],.35,.35,10)
+      rod(h<1?gilt:acid,[2.65,h+.048,18.05],[2.65,h+.076,18.05],.363,.363,10)
+    }
+    curve(algae,[[2.66,3.43,17.96],[2.82,3.82,17.68],[3.73,3.94,17.5],[5.07,3.85,17.28],[5.38,4.64,17.22]],.141)
+    curve(acid,[[2.69,3.44,17.828],[2.85,3.755,17.55],[3.73,3.865,17.38],[5.02,3.78,17.171]],.027)
+    for(const [x,y,z,l] of [[2.88,3.76,17.68,.42],[3.48,3.85,17.53,.19],[4.58,3.82,17.36,.38],[4.81,3.8,17.33,.62]]){
+      rock(lime,[x,y,z],.2,.12,.132)
+      drip(x,y,z,l,.134)
+    }
+    for(let i=0;i<9;i++){
+      const z=13.5+.82*i
+      box(steel,[5.84,3.05,z],.15,.14,.772)
+      box(i%3===0?acid:amber,[5.745,3.04,z],.047,.046,.6)
+      box(copper,[5.79,2.93,z-.39],.24,.18,.15)
+      rock(gold,[5.652,2.925,z-.39],.041,.049,.047)
+    }
+    for(let j=0;j<3;j++){
+      const z=14.95+j*.79
+      rod(copper,[3.48,4.61,z],[3.48,3.46,z],.05,.055,6)
+      rod(iron,[3.48,3.64,z],[3.48,3.412,z],.126,.29,8)
+      rod(gilt,[3.48,3.411,z],[3.48,3.381,z],.255,.235,8)
+      rock(bone,[3.48,3.377,z],.169,.063,.169)
+    }
+  }
+  for(let i=1;i<12;i++) bulb(gold,[arch[i][0]*.97,arch[i][1]*.97,17.78],.075)
+  // Copper main carries the leak over the outfall room and bends towards the lagoon door.
+  curve(copper,[[-2.2,4.7,18.4],[.2,4.75,19.2],[2.6,4.7,20.6],[3.4,4.75,21.6]],.42)
+  flange(3.4,4.75,21.68,.42)
+  for(let i=0;i<3;i++) bulb(gilt,[-1.2+i*1.7,4.12,18.9+i*.8],.28,.08,.28)
+  // Chevrons bend from the dry centreline towards the lagoon door.
+  for(let i=0;i<4;i++){
+    const t=i/3, x=.3+t*3.0, z=18.7+t*2.5, a=.25+t*.7, dx=Math.sin(a), dz=Math.cos(a)
+    for(const s of sides) rod(0xe2903c,[x-dx*.45+s*dz*.61,.067,z-dz*.45-s*dx*.61],[x,.067,z],.063,.065,6)
+  }
+  // Dressing on the blank north screen: valve wheel, gauge and one slow drip into a drain.
+  ring(iron,[-2.6,2.4,21.72],1.05,.09)
+  for(let i=0;i<6;i++) rod(iron,[-2.6,2.4,21.72],[-2.6+1.0*Math.cos(i*pi/3),2.4+1.0*Math.sin(i*pi/3),21.72],.05)
+  bulb(rust,[-2.6,2.4,21.68],.2,.2,.12)
+  bulb(iron,[-.8,3.4,21.76],.42,.42,.1)
+  bulb(steel,[-.8,3.4,21.69],.34,.34,.05)
+  rod(acid,[-.8,3.4,21.64],[-.6,3.62,21.64],.025)
+  rod(rust,[-4.4,3.8,21.6],[-4.4,3.8,21.1],.12)
+  bulb(acid,[-4.4,3.45,21.1],.08,.16,.08)
+  box(iron,[-4.4,.03,21.1],.9,.03,.9)
+  // Pipe-collar frame around the exit, the foreground edge of the next reveal.
+  for(const x of [.82,5.95]) rod(steel,[x,0,21.75],[x,4.3,21.75],.16)
+  rod(steel,[.82,4.3,21.75],[5.95,4.3,21.75],.19)
+  bulb(amber,[3.38,4.05,21.7],.32,.1,.24)
+  finish()
+}

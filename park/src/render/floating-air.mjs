@@ -66,14 +66,13 @@ void main(){
  #include <colorspace_fragment>
 }`}))
 cloud.name='air';cloud.frustumCulled=false;cloud.renderOrder=20;cloud.userData.moving=true
-let kind='none',strength=0,added=false,fixed
+let kind='none',strength=0,added=false
 /** Hold one land's air for a review sheet. */
-export const force=k=>{fixed=k}
 const level=y=>y<-.2?'B':y<5.8?'0':y<11.8?'1':'2'
 every((t,dt,{cam,night,cut})=>{
  if(!added){added=true;ctx.group('air').add(cloud);cloud.userData.plan=true}
  const p=cam.position,want=cut?{land:'none'}:landAt(level(p.y-1),p.x,-p.z)
- let next=fixed||want.land;if(next==='out'&&night)next='fly';if(!AIR[next])next='none'
+ let next=want.land;if(next==='out'&&night)next='fly';if(!AIR[next])next='none'
  if(next!==kind){strength=Math.max(0,strength-dt*1.6);if(strength<=0||AIR[kind].share===0)kind=next}
  else strength=Math.min(1,strength+dt*.9)
  const A=AIR[kind];cloud.visible=A.share>0
