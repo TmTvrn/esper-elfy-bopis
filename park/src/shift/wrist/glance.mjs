@@ -1,0 +1,101 @@
+// In play: the little that is always on glass, and the rest that comes only when it matters. It reads the day ten times a second
+// and writes to the page only what is different from last time.
+import {createSurface, make, dress, addCss} from './kit.mjs'
+import {glanceCss} from './glance-style.mjs'
+import {createSunArc} from './sun-arc.mjs'
+import {createScore} from './score.mjs'
+import {createTotePods} from './tote-pods.mjs'
+import {createCurb} from './curb.mjs'
+import {createChargeTube} from './charge-tube.mjs'
+import {createNotes} from './notes.mjs'
+import {createPalm} from './palm.mjs'
+import {createSonar} from './sonar.mjs'
+import {icon} from './icons.mjs'
+
+const READ_EVERY = 0.1 // seconds between two looks at the day
+/** keyFor(action): what to press, for the device last used. act(name, value): to the day. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
+export function createGlance({keyFor, still, sonar, hour, act = () => {}}) {
+  addCss('dw-glance-css', glanceCss)
+  const root = createSurface({cls: 'dw-glance', hour}),
+    pieces = [
+      createSunArc(),
+      createScore(),
+      createTotePods({still}),
+      createCurb({still}),
+      createNotes({keyFor}),
+      createPalm({act, keyFor}),
+    ],
+    tube = createChargeTube({still}),
+    ping = createSonar({...sonar, root, still}),
+    prompt = make('div', 'prompt', [make('span', 'dw-key'), make('b')]),
+    pinger = make('div', 'pinger', {
+      html: `<svg viewBox="0 0 60 60"><circle class="groove" cx="30" cy="30" r="25"/><circle class="level" cx="30" cy="30" r="25" pathLength="100" stroke-dasharray="100 200" transform="rotate(-90 30 30)"/></svg>${icon('ping')}<span class="dw-key"></span>`,
+    })
+  dress(prompt, {shape: 'pod'})
+  dress(pinger, {shape: 'bead'})
+  root.append(...pieces.map(p => p.el), tube.el, pinger, prompt)
+  const level = pinger.querySelector('.level'),
+    pingKey = pinger.querySelector('.dw-key'),
+    [capKey, words] = [prompt.querySelector('.dw-key'), prompt.querySelector('b')]
+  let wait = 0,
+    view = null,
+    said = '',
+    ready = null
+  const read = day => {
+    view = day.view()
+    root.dw.light()
+    for (const p of pieces) p.read?.(view)
+    const p = view.prompt,
+      now = p ? p.verb + '|' + p.text : ''
+    if (now !== said) {
+      said = now
+      prompt.classList.toggle('on', !!p)
+      if (p) {
+        capKey.textContent = keyFor('use')
+        words.textContent = p.text && !p.text.startsWith(p.verb) ? `${p.verb} ${p.text}` : p.text || p.verb
+      }
+    }
+    const r = Math.round(view.ping.ready * 50) / 50
+    if (r !== ready) {
+      level.style.strokeDashoffset = 100 * (1 - r)
+      pinger.classList.toggle('full', r >= 1)
+      if (r >= 1 && ready != null) {
+        pinger.classList.remove('again')
+        void pinger.offsetWidth
+        pinger.classList.add('again')
+      }
+      ready = r
+      pingKey.textContent = keyFor('ping')
+    }
+  }
+  const me = {
+    root,
+    get view() {
+      return view
+    },
+    frame(day, dt, now) {
+      if ((wait -= dt) <= 0) {
+        wait = READ_EVERY
+        read(day)
+      }
+      for (const p of pieces) p.frame?.(dt, view)
+      tube.frame(dt, day.live?.() || view.drive)
+      ping.frame(day, dt, now)
+    },
+    event(e, day) {
+      for (const p of pieces) p.event?.(e, day)
+      tube.event(e)
+      ping.event(e, day)
+      wait = 0
+    },
+    /** While the cuff is up the rest steps back. */
+    dim(on) {
+      root.classList.toggle('behind', on)
+    },
+    end() {
+      ping.end()
+      root.dw.end()
+    },
+  }
+  return me
+}

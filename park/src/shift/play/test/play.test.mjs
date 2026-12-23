@@ -94,7 +94,8 @@ test('the line can be ridden with the plain walker: floor, ramp and floor again'
   }
   assert.equal(run.state, 'done', `stuck before gate ${run.next} at ${me.l} ${me.x.toFixed(1)},${me.z.toFixed(1)}`)
   console.log(`# walked in ${run.time.toFixed(1)} s, ${run.penalty} s of penalties`)
-  assert.ok(boardGround('0', BOARD.rails[0].a[0], BOARD.rails[0].a[1] + 1) > 0)
+  const k = BOARD.kickers[0]
+  assert.ok(boardGround(k.l, k.x + Math.sin(k.yaw) * k.long, k.z + Math.cos(k.yaw) * k.long) > 0.4)
 })
 
 test('marbles: five drops end in cups, the same seed the same way', () => {
