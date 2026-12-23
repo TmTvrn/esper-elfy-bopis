@@ -1,33 +1,17 @@
 // The first morning, and the choices a player makes about how to play.
 import {saveSettings} from './settings.mjs'
-import {LESSONS, createLessons} from './lessons.mjs'
+import {createLessons} from './lessons.mjs'
+import {askForTips, keepLearned, learnedToday} from './learned.mjs'
 import {createObserver} from './observe.mjs'
 import {createLessonCard} from './lesson-card.mjs'
 import {createPauseScreen} from './pause-screen.mjs'
 import {createThumbs} from './thumbs.mjs'
 import {addStyle} from './style.mjs'
-import {place} from '../wrist/kit.mjs'
+import {place, pod} from '../wrist/kit.mjs'
 
-const LEARNED = 'park.day.lessons'
 // Actions the shift's own handler does not know; the day takes them directly.
 const TO_DAY = new Set(['scan', 'bell', 'ping', 'sorry'])
 const STANDING = 1.62
-
-const readLearned = () => {
-  try {
-    const ids = JSON.parse(localStorage.getItem(LEARNED))
-    return Array.isArray(ids) ? ids : []
-  } catch {
-    return []
-  }
-}
-const keepLearned = ids => {
-  try {
-    localStorage.setItem(LEARNED, JSON.stringify(ids))
-  } catch {
-    // Storage is optional: the lessons are then given again next time.
-  }
-}
 
 export function createTrainingPart(kit) {
   const input = kit.controls.input,
@@ -48,11 +32,12 @@ export function createTrainingPart(kit) {
     leaveNote = null,
     noteTimer = 0,
     look = 0,
-    waiting = false
+    waiting = false,
+    ran = -1e9 // when the day last ran a frame
 
   /** A few words at the top that go away by themselves. */
   function say(text, seconds = 4) {
-    note.textContent = text
+    note.lastChild.textContent = text
     note.hidden = false
     clearTimeout(noteTimer)
     noteTimer = setTimeout(() => (note.hidden = true), seconds * 1000)
@@ -68,7 +53,6 @@ export function createTrainingPart(kit) {
     if (id === 'fov') lens()
     if (id === 'seated') kit.eyeHeight = settings.seated ? Math.min(1.05, standing) : standing
     if (id === 'relaxed' || id === 'pace' || id === 'assist') tellRules()
-    thumbs?.wear()
     card?.refresh()
   }
   function action(a) {
@@ -82,6 +66,13 @@ export function createTrainingPart(kit) {
     input.fire('pause') // stops the clock, and the shift puts up the pause card
     pause.show('The gamepad came unplugged. Nothing moved without you.')
   }
+  /** Nobody looks: a covered window, another app, a locked phone. The day waits, whatever it is played with. */
+  function away() {
+    if (!document.hidden || pause.open || performance.now() - ran > 400) return
+    input.fire('pause')
+    pause.show('Welcome back. Nothing moved without you.')
+  }
+  const startLessons = learned => (lessons = createLessons({learned, keep: keepLearned, show: card.show}))
   const turned = () => {
     lens()
     if (kit.touch && innerWidth < innerHeight) say('Sideways works best, if you can.')
@@ -92,9 +83,9 @@ export function createTrainingPart(kit) {
     begin(d) {
       day = d
       addStyle()
-      note = document.createElement('div')
-      note.className = 'tr tr-note'
+      note = pod('', {cls: 'tr-note', lift: 2})
       note.setAttribute('role', 'status')
+      note.append(document.createElement('span'))
       note.hidden = true
       leaveNote = place('banner', note)
       input.day(true)
@@ -102,7 +93,7 @@ export function createTrainingPart(kit) {
       input.watch(device)
       const monday = (day.view().week?.day ?? 1) === 1
       card = createLessonCard({label: a => input.label(a), face: id => kit.parts.crew?.portrait?.(id)})
-      lessons = createLessons({learned: monday ? readLearned() : LESSONS.map(l => l.id), keep: keepLearned, show: card.show})
+      startLessons(learnedToday(monday))
       observer = createObserver()
       pause = createPauseScreen({
         input,
@@ -110,9 +101,12 @@ export function createTrainingPart(kit) {
         action: kit.action,
         changed,
         lessons: () => (lessons.finished ? null : lessons),
+        tips() {
+          askForTips()
+          startLessons([])
+        },
       })
-      thumbs = createThumbs({input, settings, still: kit.still})
-      thumbs.wear()
+      thumbs = createThumbs({input})
       kit.hud.root.classList.add('tr-day')
       hudPause = kit.hud.pause
       kit.hud.pause = text => {
@@ -121,10 +115,12 @@ export function createTrainingPart(kit) {
         pause.show(text)
       }
       addEventListener('resize', turned)
+      document.addEventListener('visibilitychange', away)
       turned()
       tellRules()
     },
     frame(d, eye, dt) {
+      ran = performance.now()
       pause.close() // frames only come while the day runs
       if (kit.eyeHeight < standing) kit.cam.position.y -= standing - kit.eyeHeight
       thumbs.frame(!!day.me.ride?.on, !kit.parts.wrist?.up, waiting)
@@ -148,6 +144,7 @@ export function createTrainingPart(kit) {
     },
     end() {
       removeEventListener('resize', turned)
+      document.removeEventListener('visibilitychange', away)
       clearTimeout(noteTimer)
       pause?.close()
       if (hudPause) kit.hud.pause = hudPause

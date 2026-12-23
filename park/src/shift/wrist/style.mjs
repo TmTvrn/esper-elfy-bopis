@@ -24,6 +24,8 @@ ${scaleVars()}
 --sink:calc(1*var(--u)); /* light pools at the bottom of the glass, so words look centered when they sit this much higher */
 --inset:var(--s-20); /* where the words of every row begin and end, so that a list has one edge */
 --touch:44px;
+--between:max(8px,var(--s-8)); /* two things a finger must tell apart */
+--off:max(12px,var(--s-12));--off-side:max(16px,var(--s-16)); /* a page of glass and the edge of the window */
 --sap-a:${ACCENT.sap[0]};--sap:${ACCENT.sap[1]};--focus-a:${ACCENT.focus[0]};--focus:${ACCENT.focus[1]};--good:${ACCENT.good[1]};--alarm:${ACCENT.alarm[1]};--frost:${ACCENT.frost[1]};
 --line:${ACCENT.focus[2]}; /* the dark edge of whatever must be seen on pale glass: ring, switch, groove */
 --body:.94;
@@ -57,8 +59,8 @@ color:var(--ink);font:var(--f-body);-webkit-user-select:none;user-select:none;te
 .dw-night .dw-dressed .dw-dressed:not([class*=t-],.action,.danger,.dw-badge)>.dw-skin .ga{stop-color:color-mix(in srgb,var(--a) 92%,#fff)}
 .dw-strong .dw-skin .caustic,.dw-strong .dw-skin .depth{display:none}.dw-strong .dw-skin .rim{stroke-width:2.4;stroke-opacity:1}
 /* Chosen, or open: brighter glass with an aqua edge. Amber is only for what to do next, the ring only for where you are. */
-.dw-chosen>.dw-skin .ga{stop-color:color-mix(in srgb,var(--a) 88%,#fff)}.dw-chosen>.dw-skin .gb{stop-color:color-mix(in srgb,var(--b) 88%,var(--focus-a))}
-.dw-chosen>.dw-skin .rim{stroke:color-mix(in srgb,var(--line) 70%,var(--focus));stroke-width:2.4;stroke-opacity:1}.dw-chosen{font-weight:600}
+:is(.dw-chosen,.dw-tab[aria-selected=true])>.dw-skin .ga{stop-color:color-mix(in srgb,var(--a) 88%,#fff)}:is(.dw-chosen,.dw-tab[aria-selected=true])>.dw-skin .gb{stop-color:color-mix(in srgb,var(--b) 88%,var(--focus-a))}
+:is(.dw-chosen,.dw-tab[aria-selected=true])>.dw-skin .rim{stroke:color-mix(in srgb,var(--line) 70%,var(--focus));stroke-width:2.4;stroke-opacity:1}.dw-chosen{font-weight:600}
 ${tones}
 
 .dw-icon{width:1.5em;height:1.5em;flex:none;overflow:visible;vertical-align:-.36em}
@@ -73,7 +75,7 @@ ${tones}
 .dew.dw-plainfocus :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:14px;box-shadow:0 0 0 7.5px var(--line)}
 /* What answers a finger is never less than 44 px high, however slim the glass is drawn. */
 .dw-button:after,.dw-tab:after,.dw-reach:after{content:"";position:absolute;left:0;right:0;top:min(0px,calc((100% - var(--touch))/2));bottom:min(0px,calc((100% - var(--touch))/2))}
-.dw-button{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-8);padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));min-height:calc(max(40px,44*var(--u)));font:var(--f-label);line-height:1.1;transition:transform var(--press);isolation:isolate}
+.dw-button{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:var(--s-8);padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));min-height:calc(max(40px,44*var(--u)));font:var(--f-label);line-height:1.1;transition:transform var(--press);isolation:isolate}
 .dw-button:active,.dw-squeeze{transform:scale(.98,.95)}
 .dew .dw-button.action,.dew .dw-button.danger{--spark:#fff}
 .dw-button.quiet .dw-skin{opacity:.55}
@@ -84,7 +86,8 @@ ${tones}
 
 .dw-pane{padding:var(--s-24) var(--s-32)}
 .dw-pod{padding:var(--s-8) var(--s-16)}
-.dw-list{display:grid;gap:var(--s-8)}
+.dw-list{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:var(--s-8)}
+button.dw-row{min-height:calc(max(44px,50*var(--u)))}
 .dw-row{display:flex;align-items:center;gap:var(--s-12);padding:var(--s-8) var(--inset);min-height:calc(50*var(--u));width:100%;font:inherit}
 .dw-row b,.dw-toggle b,.dw-slider b{font:var(--f-label)}
 .dw-row>.grow{flex:1;min-width:0}.dw-row.quiet .dw-skin .body{fill-opacity:.42}
@@ -105,6 +108,20 @@ ${tones}
 .dw-slider .track{height:calc(max(28px,30*var(--u)));--bead:calc(max(28px,30*var(--u)));position:relative}
 .dw-slider .ends{grid-column:1/3;display:flex;justify-content:space-between;color:var(--dim);font:var(--f-note)}
 .dw-slider .usual{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;border-radius:2px;background:var(--line);opacity:.7;left:calc(var(--bead)/2 + (100% - var(--bead))*var(--usual,0));height:22%}
+.dw-pick{padding:var(--s-8) var(--inset)}.dw-pick b{font:var(--f-label)}
+.dw-pick .set{display:flex;flex-wrap:wrap;gap:var(--between);margin-top:var(--s-8)}
+.dw-pick .choice{gap:var(--s-6);padding-left:var(--s-12)}
+.dw-drop{width:.95em;height:.95em;flex:none;overflow:visible}.dw-drop .cup{fill:var(--well);stroke:color-mix(in srgb,var(--line) 78%,var(--dim));stroke-width:1.5}
+.dw-drop .fill{fill:var(--focus);stroke:var(--line);stroke-width:1.5;transform-origin:8px 13px;transform:scale(0);transition:transform var(--jelly)}[aria-checked=true]>.dw-drop .fill{transform:none}
+/* Settings: lines instead of a rim around each. The glass comes when a line is lit, a thread of water parts it from the next. */
+.dw-lines{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:var(--s-4);container-type:inline-size;font:var(--f-body)}
+.dw-lines>*{position:relative}.dw-lines>.dw-dressed>.dw-skin{opacity:0;transition:opacity var(--fade)}.dw-lines>[data-lit]>.dw-skin{opacity:1}
+.dw-lines>*+*:before{content:"";position:absolute;left:var(--inset);right:var(--inset);top:calc(-2.5*var(--u));height:1px;background:color-mix(in srgb,var(--rim-b) 62%,transparent)}
+@container (min-width:34em){ /* side by side: words at the left, what the hand moves at the right */
+.dw-lines .dw-pick{display:flex;align-items:center;gap:var(--s-16);min-height:calc(max(44px,56*var(--u)))}.dw-lines .dw-pick .grow{flex:1;min-width:0}.dw-lines .dw-pick .set{margin:0;justify-content:flex-end}
+.dw-lines .dw-slider{grid-template-columns:minmax(0,1fr) calc(max(200px,260*var(--u))) 3.4em;align-items:center;min-height:calc(max(44px,56*var(--u)));padding-bottom:var(--s-8)}
+.dw-lines .dw-slider>b{grid-area:1/1}.dw-lines .dw-slider:has(>.dw-dim)>b{align-self:end}.dw-lines .dw-slider>.dw-dim{grid-area:2/1;align-self:start}.dw-lines .dw-slider>.track{grid-area:1/2}.dw-lines .dw-slider>.value{grid-area:1/3}.dw-lines .dw-slider>.ends{grid-area:2/2;align-self:start}
+}
 .dw-tube{position:absolute;inset:30% 0;border-radius:99px;background:var(--well);box-shadow:inset 0 calc(2*var(--u)) calc(4*var(--u)) color-mix(in srgb,var(--deep) 38%,transparent),inset 0 0 0 1.5px color-mix(in srgb,var(--line) 60%,transparent),0 1px 0 #ffffff66;overflow:hidden}
 .dw-tube>i{position:absolute;inset:0;border-radius:99px;transform-origin:0 50%;background:linear-gradient(#fff9 0 22%,transparent 46%),linear-gradient(90deg,var(--fill-a,#8fefff),var(--fill,var(--focus)));transform:translateX(calc((var(--p,0) - 1)*100%));will-change:transform}
 .dw-tube>i:after{content:"";position:absolute;right:0;top:0;bottom:0;width:calc(10*var(--u));border-radius:0 99px 99px 0;background:#ffffffb0;filter:blur(1px)}
@@ -130,7 +147,7 @@ ${tones}
 .dw-bubble{max-width:calc(440*var(--u));padding:var(--s-12) var(--s-20);transform-origin:0 0}
 .dw-bubble b{display:block;font:var(--f-small);color:var(--dim)}
 .dw-bubble p{font:var(--f-body)}
-.dw-replies{display:flex;flex-wrap:wrap;gap:max(8px,var(--s-8));margin-top:var(--s-12)}
+.dw-replies{display:flex;flex-wrap:wrap;gap:var(--between);margin-top:var(--s-12)}
 
 .dw-tabs{display:flex;position:relative;gap:max(4px,var(--s-8));align-items:flex-end}
 .dw-tabs>svg.vine{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
@@ -138,10 +155,11 @@ ${tones}
 .dw-tabs .vine .bulb{fill:var(--b);stroke:var(--rim-b);stroke-width:1.4}
 .dw-tab{display:flex;align-items:center;gap:var(--s-8);padding:var(--s-8) var(--s-16) calc(var(--s-8) + var(--sink));min-height:calc(max(40px,42*var(--u)));font:var(--f-small);line-height:1;white-space:nowrap;transition:transform var(--pop)}
 .dew .dw-tab{color:var(--dim)}.dew .dw-tab[aria-selected=true]{color:var(--ink)}
-.dw-tab .dw-skin{opacity:.62;transition:opacity var(--fade)}.dw-tab[aria-selected=true]{transform:translateY(calc(-4*var(--u))) scale(1.06)}.dw-tab[aria-selected=true] .dw-skin{opacity:1}
+.dw-tab .dw-skin{opacity:.84;transition:opacity var(--fade)}.dw-tab[aria-selected=true]{transform:translateY(calc(-4*var(--u))) scale(1.06)}.dw-tab[aria-selected=true] .dw-skin{opacity:1}
 .dw-tab[aria-selected=true] .dw-icon .b{fill-opacity:.85}
-.dw-tab .count{min-width:1.6em;padding:.2em .4em;border-radius:1em;background:var(--alarm);color:#2d0503;font:var(--f-key);text-align:center}
+.dw-tab .count{min-width:1.6em;padding:.22em .4em .26em;border-radius:1em;background:${TONE.frost.bold.b};color:${TONE.frost.bold.ink};box-shadow:0 0 0 1.5px ${TONE.frost.bold.rimB};font:var(--f-key);text-align:center}
 .dw-tab .count:empty{display:none}
+.dw-tabs .turn{align-self:center;display:none}.dw-by-pad .dw-tabs .turn{display:block}
 .dw-who{flex:none;width:calc(46*var(--u));height:calc(46*var(--u));border-radius:55% 45% 52% 48%/58% 52% 48% 42%;overflow:hidden;display:grid;place-items:center;font:700 calc(22*var(--u)) Fredoka,system-ui;color:#1c1430;background:linear-gradient(#ffffffd0,#fff0 46%),#ffd069;box-shadow:inset 0 0 0 2px #ffffffb8,0 0 0 1px var(--rim-b)}.dw-who img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 
 .dw-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:var(--s-20)}
@@ -153,7 +171,7 @@ ${tones}
 .dw-tile .mark{position:absolute;right:-3%;top:-5%}
 
 .dw-modal{position:fixed;inset:0;display:grid;place-items:center;z-index:var(--l-modal);pointer-events:auto;padding:16px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--deep) 40%,transparent),color-mix(in srgb,var(--deep) 70%,transparent))}
-.dw-modal>.dw-pane{display:flex;flex-direction:column;width:min(calc(620*var(--u)),100%);max-height:calc(100dvh - 32px);overflow:visible}
+.dw-modal>.dw-pane{display:flex;flex-direction:column;width:min(max(440px,calc(620*var(--u))),100%);max-height:calc(100dvh - 32px);overflow:visible}
 .dw-modal h2+*{margin-top:var(--s-8)}.dw-modal .dw-toggle{margin-top:var(--s-12)}
 .dw-modal .dw-middle{min-height:0;margin-inline:calc(-1*var(--s-8));padding-inline:var(--s-8)}
 .dw-actions{display:flex;flex-wrap:wrap;gap:var(--s-16);margin-top:var(--s-24);flex:none}
@@ -169,9 +187,8 @@ ${tones}
 .dw-ring .halo{fill:none;stroke:var(--focus);stroke-opacity:.34;stroke-width:calc(10*var(--u));stroke-linejoin:round}
 .dw-ring .line{fill:none;stroke:${ACCENT.focus[2]};stroke-width:max(5px,calc(6.4*var(--u)));stroke-linejoin:round}
 .dw-ring .edge{fill:none;stroke:var(--focus);stroke-width:max(2.8px,calc(4*var(--u)));stroke-linejoin:round}.dw-ring .core{fill:none;stroke:#fff;stroke-width:calc(1.4*var(--u));stroke-linejoin:round}
-.dw-ring .run{fill:none;stroke:#fff;stroke-width:calc(4.4*var(--u));stroke-linecap:round;stroke-dasharray:5 95;animation:dwrun 3.6s linear infinite}
+.dw-ring .run{fill:none;stroke:#fff;stroke-width:calc(4.4*var(--u));stroke-linecap:round;stroke-dasharray:5 95;stroke-dashoffset:-104}
 .dw-ring .drip{fill:var(--focus);fill-opacity:.5}
-@keyframes dwrun{to{stroke-dashoffset:-100}}
 @keyframes dwin{0%{opacity:0;transform:translateY(calc(12*var(--u))) scale(.92)}30%{opacity:1}100%{opacity:1;transform:none}}
 .dw-arrive>*{animation:dwin var(--pop) both;animation-delay:calc(min(var(--i,0),8)*35ms)}
 @keyframes dwshake{0%,100%{transform:none}25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}

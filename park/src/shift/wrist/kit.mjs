@@ -8,17 +8,20 @@ import {parkHour} from '../../core/park-hour.mjs'
 import {glassAt} from './tokens.mjs'
 import {kitCss} from './style.mjs'
 import {dress, skinOf, svg} from './skin.mjs'
-import {hush} from './motion.mjs'
+import {hush, calm} from './motion.mjs'
 import {shapePath} from './shapes.mjs'
 import {createFocus} from './focus.mjs'
 import {voice} from './voice.mjs'
 import {icon, toteMark} from './icons.mjs'
 import {toyPicture} from './toy-pictures.mjs'
+import {padInHand} from './pad-hand.mjs'
+import {padMark} from '../training/bindings.mjs'
+import './pad-marks.mjs'
 
 export {dress, skinOf} from './skin.mjs'
 export {icon, iconNames, toteMark} from './icons.mjs'
 export {voice, giveVoice} from './voice.mjs'
-export {createFocus, topFocus} from './focus.mjs'
+export {createFocus, topFocus, nextKey} from './focus.mjs'
 export {createFace} from './face.mjs'
 export {TOTE, ACCENT, MOTION, STAGGER} from './tokens.mjs'
 export {Spring, everyFrame, calm} from './motion.mjs'
@@ -171,11 +174,13 @@ export function row({icon: i, art, title, text, end, press, quiet, cls = ''}) {
     ],
     {shape: 'slab', cls: `dw-row ${quiet ? 'quiet' : ''} ${cls}`, tag: press ? 'button' : 'div', flat: true},
   )
-  if (press)
+  if (press) {
+    pressable(e)
     e.addEventListener('click', ev => {
       voice('confirm')
       press(ev)
     })
+  }
   return e
 }
 export const list = (rows, cls = '') =>
@@ -195,6 +200,7 @@ export function toggle({label, text, value = false, change}) {
   e.type = 'button'
   e.setAttribute('role', 'switch')
   dress(e, {shape: 'slab', flat: true})
+  pressable(e)
   e.lastChild.innerHTML = `<svg viewBox="0 0 58 30" width="100%" height="100%" overflow="visible"><path class="bed" d="${shapePath(58, 30, 'bean')}"/><g class="bead"><circle class="ball" cx="15" cy="15" r="11"/><path d="M8 13a7.5 7.5 0 0 1 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle class="heart" cx="15" cy="15" r="4.5"/><path class="tick" d="M10.5 15.5l3.2 3.2 6-7"/></g></svg>`
   const said = e.querySelector('.said')
   const show = () => {
@@ -271,6 +277,48 @@ export function slider({
     set,
   }
   set(value)
+  return e
+}
+const DROP = 'M8 1.6C10.4 5 13 7.6 13 10.4a5 5 0 0 1-10 0C3 7.6 5.6 5 8 1.6Z'
+/** One to choose from a few, each with a drop that fills when it is chosen. choices: [[value, words]]; change(value). */
+export function pick({label, text, value, choices, change}) {
+  const set = choices.map(([v, words]) => {
+      const b = button({
+        label: words,
+        small: true,
+        sound: 'toggle',
+        cls: 'choice',
+        press: () => {
+          if (v === value) return
+          show(v)
+          change?.(v)
+        },
+      })
+      b.querySelector('span').insertAdjacentHTML('beforebegin', `<svg class="dw-drop" viewBox="0 0 16 16" aria-hidden="true"><path class="cup" d="${DROP}"/><path class="fill" d="${DROP}"/></svg>`)
+      b.setAttribute('role', 'radio')
+      return b
+    }),
+    show = v => {
+      value = v
+      set.forEach((b, i) => {
+        const on = choices[i][0] === v
+        b.setAttribute('aria-checked', on)
+        b.classList.toggle('dw-chosen', on)
+      })
+    }
+  show(value)
+  const e = make('div', 'dw-pick', [
+    make('div', 'grow', [make('b', '', label), text && make('div', 'dw-dim', text)]),
+    make('div', 'set', set),
+  ])
+  e.setAttribute('role', 'radiogroup')
+  e.setAttribute('aria-label', label)
+  e.dw = {
+    get value() {
+      return value
+    },
+    set: show,
+  }
   return e
 }
 /** A tube that fills. tone: '', 'good', 'sap', 'alarm' or 'frost'. */
@@ -410,8 +458,8 @@ export function bubble({from, text, replies, answer, right}) {
     )
   return e
 }
-/** Buds on a stem. items: [{id, label, icon, count}]; change(id). */
-export function tabs(items, {value = items[0].id, change} = {}) {
+/** Buds on a stem. items: [{id, label, icon, count}]; change(id, way): way is 1 to the right, -1 to the left, for slideIn(). shoulders: show the pad's marks at both ends. */
+export function tabs(items, {value = items[0].id, change, shoulders} = {}) {
   const e = make('div', 'dw-tabs')
   e.setAttribute('role', 'tablist')
   const vine = svg('svg', {class: 'vine', 'aria-hidden': 'true'})
@@ -421,15 +469,29 @@ export function tabs(items, {value = items[0].id, change} = {}) {
     b.type = 'button'
     b.setAttribute('role', 'tab')
     dress(b, {shape: 'bud'})
+    pressable(b)
     b.addEventListener('click', () => {
       if (it.id === value) return
+      const way = Math.sign(items.indexOf(it) - items.findIndex(t => t.id === value))
       voice('tick', {at: items.indexOf(it) / items.length})
       e.dw.set(it.id)
-      change?.(it.id)
+      change?.(it.id, way)
     })
     return b
   })
   e.append(vine, ...buds)
+  if (shoulders) {
+    const caps = [4, 5].map(() => make('span', 'dw-key turn')),
+      name = () => {
+        if (!e.isConnected && e.dw.shown) return removeEventListener('dw:hand', name)
+        e.dw.shown = e.isConnected
+        caps.forEach((c, i) => (c.textContent = padMark(4 + i, padInHand() || '')))
+      }
+    vine.after(caps[0])
+    e.append(caps[1])
+    addEventListener('dw:hand', name)
+    requestAnimationFrame(name)
+  }
   const draw = () => {
     const h = e.offsetHeight,
       w = e.offsetWidth
@@ -472,6 +534,11 @@ export function tabs(items, {value = items[0].id, change} = {}) {
   e.dw.set(value)
   return e
 }
+/** What has just been put on a page comes from the side it lies on: way 1 from the right, -1 from the left. */
+export function slideIn(e, way = 0) {
+  const from = {opacity: 0, transform: calm() || !way ? 'none' : `translateX(${way * 20}px)`}
+  e.animate?.([from, {opacity: 1, transform: 'none'}], {duration: 200, easing: 'cubic-bezier(.2,.7,.2,1)'})
+}
 /** A tile: art under glass, its name shown while it is lit. art: any element; it is cut to the tile's shape. */
 export function tile({art, name, mark, press, shape = 'pod', cls = '', ratio, sound = 'confirm'}) {
   const e = make('button', 'dw-tile ' + cls, [make('div', 'art', art), mark && make('div', 'mark', mark)])
@@ -480,12 +547,9 @@ export function tile({art, name, mark, press, shape = 'pod', cls = '', ratio, so
   if (ratio) e.style.setProperty('--ratio', ratio)
   const skin = dress(e, {shape}),
     cut = () => e.style.setProperty('--clip', `path("${skin.path}")`)
-  if (typeof ResizeObserver !== 'undefined')
-    new ResizeObserver(() => {
-      skin.fit()
-      cut()
-    }).observe(e)
+  skin.painted = cut
   cut()
+  pressable(e)
   e.addEventListener('click', ev => {
     voice(sound)
     press?.(ev)
@@ -523,7 +587,8 @@ export function grid(tiles, {cols = 4, named, cls = ''} = {}) {
   if (named) e.addEventListener('dw:lit', ev => named(ev.target.getAttribute('aria-label'), ev.target))
   return e
 }
-/** A question over everything. choices: [{label, tone, press}], the harmless one first: it is lit. Returns {close()}. Escape takes the last choice, but never the dangerous one. */
+/** A question over everything. choices: [{label, tone, press}], the harmless one first: it is lit. Returns {close()}.
+ * Escape takes the last choice, or the first when the last has the tone 'danger': going back never loses anything. */
 export function modal({title, text, inside, choices = [{label: 'Carry on', tone: 'action'}], hour}) {
   const el = createSurface({cls: 'dw-modal', hour})
   let screen
