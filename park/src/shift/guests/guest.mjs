@@ -4,6 +4,8 @@ import {createPuppet} from './puppet.mjs'
 import {POSES} from './poses.mjs'
 import {balloon, moodBadge, drop} from './balloons.mjs'
 
+const NEAR = 9, // meters within which words are worth reading
+  FACE_ENOUGH = 3.2 // and nearer than this the face says it all
 const angle = a => Math.atan2(Math.sin(a), Math.cos(a))
 const hand = new T.Vector3()
 
@@ -25,6 +27,8 @@ export function createGuest({species, tint, still = false}) {
     stride = 0,
     blinkIn = 1 + (phase % 4),
     lean = 0,
+    frozen = 0,
+    moody = false,
     pitch = 0,
     yaw = 0,
     hop = 0,
@@ -58,16 +62,26 @@ export function createGuest({species, tint, still = false}) {
       group.add(words)
       words.born = 0
     },
+    /** Hold perfectly still: no breath, no blink, no sway. The beat before a face changes. */
+    freeze(seconds) {
+      frozen = seconds
+    },
     get saying() {
       return !!words
     },
     /** mood 0..3 and the ring of patience left, or null to hide the badge. */
     mood(mood, left) {
-      badge.visible = mood != null
-      if (mood != null) badge.set(mood, left)
+      moody = mood != null
+      if (moody) badge.set(mood, left)
     },
     /** gaze: a point in the scene to look at, or null to look about. walked: meters covered this frame. */
     frame(dt, gaze, walked = 0, eye) {
+      const hushed = frozen > 0
+      if (hushed) {
+        frozen -= dt
+        puppet.face.step(dt, 0)
+        return
+      }
       t += dt
       since += dt
       pop = Math.min(1, pop + dt * 3.5)
@@ -115,27 +129,31 @@ export function createGuest({species, tint, still = false}) {
       puppet.legs.forEach((leg, i) => {
         const swing = Math.sin(step + i * Math.PI) * 0.55 * stride
         leg.rotation.x = swing - (i === 1 && p.tap ? p.tap * 0.16 : 0)
-        leg.position.y = B.hip * 0.82 + hop + (i === 1 && p.tap ? p.tap * 0.012 : 0) + Math.max(0, Math.cos(step + i * Math.PI)) * 0.05 * stride
+        leg.position.y =
+          B.hip * 0.82 + hop + (i === 1 && p.tap ? p.tap * 0.012 : 0) + Math.max(0, Math.cos(step + i * Math.PI)) * 0.05 * stride
       })
 
       blinkIn -= dt
       if (blinkIn < -0.13) blinkIn = 1.6 + ((t * 7.3) % 3.4)
       puppet.face.step(dt, blinkIn < 0 && !still ? 1 : 0)
 
+      // one thing over a head at a time: the badge for reading from far off, words for reading up close
+      const far = eye ? Math.hypot(eye.x - group.position.x, eye.z - group.position.z) : 99,
+        size = Math.min(1.5, Math.max(0.62, far / 6))
       if (words) {
         wordsFor -= dt
         words.born += dt
         const g = words.born,
           s = still ? 1 : g < 0.22 ? 1 + 0.25 * Math.sin((g / 0.22) * Math.PI) - (1 - g / 0.22) ** 2 : 1
-        const away = eye ? Math.min(1.5, Math.max(0.62, Math.hypot(eye.x - group.position.x, eye.z - group.position.z) / 6)) : 1
-        words.scale.set(512 * 0.0031 * s * away, words.tall * s * away, 1)
-        words.position.y = puppet.top + (badge.visible ? 0.47 : 0.14)
+        words.visible = !moody || far < NEAR
+        words.scale.set(512 * 0.0031 * s * size, words.tall * s * size, 1)
+        words.position.y = puppet.top + 0.14
         if (wordsFor <= 0) guest.say(null)
       }
+      badge.visible = moody && !words?.visible && far > FACE_ENOUGH
       if (badge.visible) {
         badge.position.y = puppet.top + 0.2 + (still ? 0 : 0.02 * Math.sin(t * 3))
-        const far = eye ? Math.min(1.7, Math.max(1, Math.hypot(eye.x - group.position.x, eye.z - group.position.z) / 7)) : 1
-        badge.scale.setScalar(0.42 * far)
+        badge.scale.setScalar(0.42 * Math.min(1.7, Math.max(1, far / 7)))
       }
     },
     free() {

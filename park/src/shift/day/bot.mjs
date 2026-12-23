@@ -23,8 +23,13 @@ export class DayBot {
   chance(p) {
     return this.rng.next() < p
   }
-  /** One step: {x, z, yaw, pitch, run} */
+  /** One step: {x, z, yaw, pitch, run}. Standing on a rolling cart with nothing to do, it brakes. */
   input(dt) {
+    const {ride} = this.day.me,
+      way = this.next(dt)
+    return ride.on && !way.x && !way.z ? {...way, z: -1} : way
+  }
+  next(dt) {
     const d = this.day,
       {me} = d,
       idle = {x: 0, z: 0, yaw: me.yaw, pitch: me.pitch}
@@ -187,6 +192,7 @@ export class DayBot {
         return null
       }
     }
+    if (me.ride.on) return this.steer(here ? close : this.link ? Math.hypot(this.link.stops[me.l][0] - me.x, this.link.stops[me.l][1] - me.z) : 9)
     const p = this.path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > (cart ? 1.1 : 0.8)) || this.path.at(-1)
     if (!p) return null
     const yaw = Math.atan2(p[0] - me.x, p[1] - me.z),
@@ -195,6 +201,16 @@ export class DayBot {
       off = turn(y, yaw),
       push = close < 1.2 ? 0.45 : 1
     return {x: Math.sin(off) * push, z: Math.cos(off) * push, yaw: y, pitch: 0, run: close > 3 && Math.abs(by) < 0.6}
+  }
+  /** On the rolling cart: look further ahead the faster it goes, and brake for bends and for the end. */
+  steer(left) {
+    const {me} = this.day,
+      v = me.ride.speed,
+      p = this.path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > 1 + v * 0.22) || this.path.at(-1)
+    if (!p) return {x: 0, z: -1, yaw: me.yaw, pitch: 0}
+    const by = turn(me.ride.way, Math.atan2(p[0] - me.x, p[1] - me.z)),
+      most = Math.min(Math.sqrt(Math.max(0, left - 0.9) * 15), 9 - 6.4 * Math.min(1, Math.abs(by) * 1.1))
+    return {x: Math.max(-1, Math.min(1, by * 3)), z: v > most ? -1 : 1, yaw: me.yaw, pitch: 0, run: most > 5}
   }
   /** At the spot: look at the thing, then E. */
   reach(goal, dt) {

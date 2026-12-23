@@ -125,8 +125,7 @@ export function buildFace(headGeo, look, own) {
       add(g, half(w * 0.4, w * 0.22, 0), lip).position.set(0, -w * 0.43, 0.003)
     }),
     wavy: shape(g => {
-      for (let i = -1; i <= 1; i++)
-        add(g, stroke(w * 0.27, w * 0.1, Math.PI).rotateZ(i ? 0 : Math.PI), ink).position.x = i * w * 0.54
+      for (let i = -1; i <= 1; i++) add(g, stroke(w * 0.27, w * 0.1, Math.PI).rotateZ(i ? 0 : Math.PI), ink).position.x = i * w * 0.54
     }),
     flat: shape(g => add(g, new T.BoxGeometry(w * 1.3, w * 0.2, 0.006), ink)),
   }

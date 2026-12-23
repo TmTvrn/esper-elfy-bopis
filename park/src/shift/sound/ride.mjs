@@ -57,7 +57,8 @@ export function createRide(ac, out) {
   const hover = layer(),
     hoverTone = filter(ac, hover, 'lowpass', 900, 1.5),
     hoverA = osc('triangle', 130, hoverTone),
-    hoverB = osc('triangle', 131.5, hoverTone),
+    // quieter than its twin, so the two beat gently and never cancel
+    hoverB = osc('triangle', 131.5, gain(ac, hoverTone, 0.4)),
     hoverAir = filter(ac, gain(ac, hover, 0.5), 'bandpass', 2200, 1.2)
   noise(hoverAir)
   // the Radbug putters: a low saw chopped by its own slow square
@@ -163,7 +164,7 @@ export function createRide(ac, out) {
     // on foot, and walking the cart: steps
     train('step', !riding && speed > 0.5, STRIDE / Math.max(0.6, speed), now, t => {
       side = -side
-      WORLD.step(ac, bus, t, {soft: Math.min(1.25, 0.55 + speed / 9), side})
+      WORLD.step(ac, bus, t, {soft: 3 * Math.min(1.25, 0.55 + speed / 9), side})
     })
     // coming down again
     const land = s.land || 0
