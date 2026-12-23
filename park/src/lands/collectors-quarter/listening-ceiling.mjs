@@ -1,13 +1,13 @@
 // The Listening Room's ceiling listens: ripples run out from the lamp over the Pulse Garden, felt shells ride on them and grow on
 // the way, and at the north end a great ear trumpet hangs with its mouth towards the harp.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,metal,BR,BR2} from '../../motion/merged-models.mjs'
+import {gatherStillModel,setLandMetal,BR,BR2} from '../../motion/merged-models.mjs'
 const CX=-14,CZ=66.4,Y=9.19,ROOM=[-18.75,-7.25,60.4,78.9]
 const INK='#2a1650',INKS=['#5b2f86','#7a3f96','#2f7f8c','#4a2a78','#a8527e','#2f8f8a','#6a3a92','#b86a6a']
 const inside=(x,z)=>x>ROOM[0]&&x<ROOM[1]&&z>ROOM[2]&&z<ROOM[3]
 const down=(b,p,c)=>{const [A,B,C]=p,up=(B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2]);up>0?b.tri(A,B,C,{c}):b.tri(A,C,B,{c})}   // a flat piece that is seen from below
-export function loopEar(){metal('collect')
- hero('Listening Room · ripples','props1',b=>{
+export function buildListeningCeiling(){setLandMetal('collect')
+ gatherStillModel('Listening Room · ripples','props1',b=>{
   for(let k=0;k<9;k++){
    const r=3.25+k*1.02+k*k*.05,n=Math.round(tau*r/.95),w=.17+.03*k,c=INKS[k%8],at=(q,i)=>[CX+q*sin(i*tau/n),Y,CZ+q*cos(i*tau/n)],run=[];let row=[]
    for(let i=0;i<=n;i++){const p=at(r,i),e=at(r,i+1),ok=inside(p[0],p[2])&&inside(e[0],e[2])
@@ -21,11 +21,11 @@ export function loopEar(){metal('collect')
    for(let i=0;i<7;i++){const p=P(i),m=P(i+.5),e=P(i+1);down(b,[H,p,m],mix(c,d,.25));down(b,[H,m,e],mix(c,d,.6))
     b.tri(p,m,[m[0],-.0,m[2]*.8],{c:mix(d,'#ffffff',.25)});b.tri(m,e,[m[0],-.0,m[2]*.8],{c:mix(d,'#ffffff',.25)})}
    b.ball(.07,0,-.07,-.18,{c:BR,gem:true})},s)}
- hero('Listening Room · felt shells','props1',b=>{
+ gatherStillModel('Listening Room · felt shells','props1',b=>{
   const S=[[-17.5,70.6],[-14.6,70.3],[-11.5,70.7],[-9.4,69.2],[-17.5,73.6],[-11.5,73.2],[-8.3,72.4],[-17.5,76.7],[-11.5,76.2],[-9.4,75.4],[-8.3,77.9],[-12.8,78.1],[-9.4,62.6],[-8.3,65.6],[-17.6,62.2]]
   S.forEach(([x,z],i)=>shell(b,x,z,.62+.045*Math.hypot(x-CX,z-CZ),i))})
  // the ear trumpet
- hero('Listening Room · ear trumpet','props1',b=>{
+ gatherStillModel('Listening Room · ear trumpet','props1',b=>{
   const X=-14.55,H=8.68,Z=75.15,R=t=>.43*Math.pow(1-t,2.6)+.075                    // from the mouth at Z back to the north
   const lobe=(a,r)=>r*(1+.09*cos(3*a+.6)+.05*cos(5*a)),n=14,rows=[0,.06,.14,.25,.4,.6,.8,1],pt=(t,i,q=1)=>{const a=i*tau/n,r=lobe(a,R(t))*q;return [X+r*cos(a)*1.12,H+r*sin(a)*.98,Z+1.9*t]}
   for(let j=0;j<rows.length-1;j++)for(let i=0;i<n;i++){const s=rows[j],t=rows[j+1],A=pt(s,i),B=pt(s,i+1),C=pt(t,i+1),D=pt(t,i),c=i%2?['#ffc67a','#d88a3a']:['#e8a04a','#a85c2c'],o=mix(c[0],c[1],t)

@@ -2,15 +2,14 @@
 // lit ways out and the lamp that stays burning on the empty stage. What must be found in the dark is on the safety circuit.
 import * as T from 'three'
 import {builder,PI,tau,sin,cos,lit,solid as mat} from '../../core/prop-kit.mjs'
-import {hero} from '../../motion/merged-models.mjs'
+import {gatherStillModel} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {LANDS} from '../../style/lands.mjs'
-import {stats} from '../../core/hero-models.mjs'
 const Y=1.52,ST=2.12,[BR,BR2]=LANDS.midway.metal,RED='#b3203f',WINE='#4a0f28',WARM='#ffcf82',CREAM='#fff0cc',OUT='#8dffb0',PLUM='#24102c'
 const safe=lit.clone();safe.userData.safe=true
 // Lamps on the safety circuit. The lamp glows on when the house is off.
 function lamps(name,build){
- const b=builder();build(b);const out=b.done(false);stats[name]=out.tris
+ const b=builder();build(b);const out=b.done(false)
  for(const [k,m] of [['solid',mat],['glow',safe]])if(out[k]){const o=new T.Mesh(out[k],m);o.name=name+' · '+k;o.userData.plan=true;ctx.group('propsG').add(o)}
 }
 const drape=(b,x,z,w,h,y,n,c1,c2)=>{for(let i=0;i<n;i++)b.cyl(w/n*.62,h,x-w/2+w*(i+.5)/n,y+h/2,z,{c:i%2?c1:c2,n:6,s:[1,1,.55]})}
@@ -91,7 +90,7 @@ function dark(b){
  b.at(-27.7,ST,74.95,0,()=>{b.lathe([[.3,0],[.28,.05],[.08,.1],[.035,.2],[.03,1.55],[.07,1.6],[.05,1.66]],0,0,0,{n:10,c:[BR2,BR]});b.ball(.17,0,1.84,0,{c:'#fff3cf',glow:true,s:[1,1.2,1]});for(let k=0;k<6;k++){const a=k*tau/6;b.bar([[.06*cos(a),1.64,.06*sin(a)],[.2*cos(a),1.8,.2*sin(a)],[.17*cos(a),2.0,.17*sin(a)],[0,2.12,0]],.009,{c:BR,n:4,seg:7})}b.ring(.2,.01,0,1.82,0,{c:BR,rx:PI/2,n:14,m:4});b.ball(.03,0,2.14,0,{c:BR,detail:0})
   b.bar([[.28,.03,0],[.7,.03,.2],[1.1,.03,.05],[1.7,.03,.6]],.018,{c:'#1a1018',n:4})})
 }
-export function loopGrin(){
- hero('Grin · house','propsG',b=>{liftFront(b,-37.3,'A');liftFront(b,-33.9,'B');house(b)});hero('Grin · steps','propsG',steps)
+export function buildGrinHouse(){
+ gatherStillModel('Grin · house','propsG',b=>{liftFront(b,-37.3,'A');liftFront(b,-33.9,'B');house(b)});gatherStillModel('Grin · steps','propsG',steps)
  lamps('Grin · lamps for the dark',dark)
 }

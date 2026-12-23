@@ -1,7 +1,7 @@
 // Tessel Morrow at the way out of the Grin: a lit window at the end of the exit lock. Tessel stands with the back to you.
 // Look away and back again, and Tessel has turned round. Nothing moves while you watch, and nothing makes a sound.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover} from '../../motion/merged-models.mjs'
+import {gatherStillModel,gatherMovingModel} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {every} from '../../core/clock.mjs'
 import {LANDS} from '../../style/lands.mjs'
@@ -81,11 +81,11 @@ const watch=(()=>{let seen=0,away=0;return (dt,cam)=>{
  if(open&&inFront>cone){away=0;if(d<9)seen+=dt}
  else{away+=dt;if(!tessel.turned&&seen>.7&&away>.25){tessel.turned=true;seen=0}else if(tessel.turned&&away>(seen>.7?9:40)){tessel.turned=false;seen=0}}
 }})()
-export function loopTessel(){
- hero('Grin · exit window','propsG',window)
+export function buildTesselMorrow(){
+ gatherStillModel('Grin · exit window','propsG',window)
  // back to the guest: the front of a figure is south, where the guest comes from
- mover('Tessel Morrow · body','propsG',[X,FL,Z+.02],body,o=>{o.rotation.y=tessel.turned?.12:PI+.22;o.position.z=-(Z+(tessel.turned?-.16:.02))})
- mover('Tessel Morrow · head','propsG',[X,FL+1.6,Z+.02],head,(o,t)=>{const k=tessel.turned;o.rotation.y=k?-.1:PI-.62;o.rotation.z=k?.16:-.06;o.position.z=-(Z+(k?-.18:.02))})
+ gatherMovingModel('Tessel Morrow · body','propsG',[X,FL,Z+.02],body,o=>{o.rotation.y=tessel.turned?.12:PI+.22;o.position.z=-(Z+(tessel.turned?-.16:.02))})
+ gatherMovingModel('Tessel Morrow · head','propsG',[X,FL+1.6,Z+.02],head,(o,t)=>{const k=tessel.turned;o.rotation.y=k?-.1:PI-.62;o.rotation.z=k?.16:-.06;o.position.z=-(Z+(k?-.18:.02))})
  board({key:'Tessel window',level:'G',x:X,y:Y+.17,z:Z-.735,ang:0,p:{x:0,y:0,w:1.5,h:.17,z:0},bg:INK,px:300,draw:(g,W,H,L)=>{L(g,'TESSEL MORROW',W*.32,H*.54,H*.62,W*.58,'#ffeccb',INK,INK);L(g,'leaves when you do',W*.81,H*.54,H*.44,W*.34,'#ff9f9a',INK,INK)}})
  every((t,dt,v)=>watch(dt||0,v?.cam))
 }

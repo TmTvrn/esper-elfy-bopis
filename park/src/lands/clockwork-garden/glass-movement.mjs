@@ -2,8 +2,8 @@
 // One great wheel turns, two pinions run against it, a glass pendulum swings below, and all of it runs on by a full turn when the hour strikes.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {LANDS} from '../../style/lands.mjs'
-import {hero,mover,spin,BR,BR2,metal} from '../../motion/merged-models.mjs'
-import {TOP} from '../../core/hero-models.mjs'
+import {gatherStillModel,gatherMovingModel,hourActTurn,BR,BR2,setLandMetal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/place-model.mjs'
 const X=-39.96,Z=41.22,L=LANDS.clock,DARK='#0b2a30',DEEP='#123f42',CREAM='#fff0d0',WARM='#ffd58a',GEMS=['#ff8a5c','#ffd24a','#5ff0c8','#59b8ff','#c79bff']
 // place(b,fn): local x runs along the wall, -z comes out of it
 const wall=(b,y,fn)=>b.at(X,TOP+y,Z,PI/2,fn)
@@ -14,9 +14,9 @@ const wheel=(b,R,n,c,c2,spokes)=>{ // a toothed wheel round its own middle, flat
  for(let i=0;i<spokes;i++){const a=i*tau/spokes,u=sin(a),v=cos(a);b.bar([[u*R*.12,v*R*.12,0],[u*R*.45+v*R*.1,v*R*.45-u*R*.1,-.01],[u*R*.84,v*R*.84,0]],t=>R*(.06-.025*Math.abs(t-.5)),{c:[c2,c],n:4,seg:4})}
  b.cyl(R*.2,.09,0,0,-.02,{c:[c2,c],n:10,rx:PI/2});b.ball(R*.12,0,0,-.08,{c:WARM,glow:true,s:[1,1,.5],detail:1})
 }
-export function loopMovement(){metal('clock')
+export function buildGlassMovement(){setLandMetal('clock')
  const W=1.5,SP=2.55,arch=(r,n=18)=>Array.from({length:n+1},(_,i)=>[r*cos(PI*i/n),SP+r*sin(PI*i/n)])
- hero('Clock Garden · glass movement','props1',b=>wall(b,0,()=>{
+ gatherStillModel('Clock Garden · glass movement','props1',b=>wall(b,0,()=>{
   // the case: dark back, stepped foot, two pilasters and a double arch of the land's metal
   b.slab([[W,.1],...arch(W),[-W,.1]],.05,0,0,-.03,{c:[DARK,DEEP]})
   b.box(3.42,.34,.24,0,.17,-.13,{c:[L.wall[2]||DEEP,L.wall[1]||DEEP],bevel:.02});b.box(3.5,.07,.3,0,.37,-.15,{c:[BR2,BR],bevel:.02})
@@ -31,9 +31,9 @@ export function loopMovement(){metal('clock')
   // keystone: a small sun over the arch
   b.lathe([[.0,-.05],[.2,-.03],[.22,.02],[.1,.08]],0,SP+W+.12,-.16,{n:12,c:[BR2,BR],s:[1,1,1]});for(let i=0;i<7;i++){const a=PI*(i+.5)/7;b.slab([[-.03,0],[0,.2],[.03,0]].map(([u,v])=>[u*sin(a)+(v+.2)*cos(a),(v+.2)*sin(a)-u*cos(a)]),.03,0,SP+W+.1,-.15,{c:[BR2,BR],bevel:0})}
  }))
- const part=(name,x,y,z,build,step)=>mover('Clock Garden · glass movement','props1',[X-z,TOP+y,Z+x],build,(o,t)=>{o.rotation.y=PI/2;o.rotation.z=step(t)})
+ const part=(name,x,y,z,build,step)=>gatherMovingModel('Clock Garden · glass movement','props1',[X-z,TOP+y,Z+x],build,(o,t)=>{o.rotation.y=PI/2;o.rotation.z=step(t)})
  // the great wheel has 24 teeth and the pinions 12, so they turn twice as fast the other way; on the hour all run on by a full turn
- const angle=t=>t*.11+spin(X,Z,1,14),HY=2.37
+ const angle=t=>t*.11+hourActTurn(X,Z,1,14),HY=2.37
  part('wheel',0,HY,-.15,b=>wheel(b,.95,24,BR,BR2,6),t=>angle(t))
  for(const s of[-1,1])part('pinion',s*.965,HY-.965,-.15,b=>wheel(b,.46,12,s<0?'#7fe0c4':'#ffc67a',s<0?'#1f7a6c':'#a8602c',4),t=>-2*angle(t))
  // the pendulum hangs from the hub: a thin rod and a drop of glass in a metal ring

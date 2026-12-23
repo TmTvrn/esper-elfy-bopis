@@ -1,9 +1,9 @@
 // Signs of use on the Loop: floors worn where people turn and queue, things left behind, a mender's bench, a lost-property
 // rail, drawings pinned up by children, a height post with its marks, and a coat on a theatre seat.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {gatherStillModel,gatherMovingModel,BR,BR2,setLandMetal} from '../../motion/merged-models.mjs'
 import {TABLE} from './small-rooms.mjs'
-import {TOP} from '../../core/hero-models.mjs'
+import {TOP} from '../../core/place-model.mjs'
 const CREAM='#fff0cc',WARM='#ffdc98',WOOD='#a5693a',WOOD2='#5a3420'
 const rnd=i=>{const s=sin(i*127.1+3.7)*43758.5;return s-Math.floor(s)}
 // A worn strip: thin, uneven at both edges, and see-through so the pattern below stays.
@@ -17,8 +17,8 @@ const arc=(x,z,r,a0,a1,n=24)=>Array.from({length:n+1},(_,i)=>{const a=a0+(a1-a0)
 const line=(a,c,n=12)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return [a[0]+(c[0]-a[0])*t+.12*sin(t*9),a[1]+(c[1]-a[1])*t+.1*sin(t*7+1)]})
 const cup=(b,x,y,z,c)=>{b.lathe([[.035,0],[.045,.02],[.05,.1],[.042,.1]],x,y,z,{n:8,c});b.ring(.028,.008,x+.055,y+.055,z,{c,n:8,m:4})}
 const scarf=(b,x,y,z,c,l=.7)=>{b.bar([[x-.14,y,z],[x,y+.05,z-.05],[x+.14,y,z]],.045,{c,n:6});for(const s of [-1,1])b.slab([[-.06,0],[.06,0],[.07,-l*(s>0?1:.7)],[-.07,-l*(s>0?1:.7)]],.03,x+s*.1,y,z-.02,{c:[mix(c,'#1a1030',.35),c]})}
-export function loopLived(){metal('clock');
- hero('Loop · signs of use','props1',b=>{
+export function buildSignsOfUse(){setLandMetal('clock');
+ gatherStillModel('Loop · signs of use','props1',b=>{
   const [X,Z]=TABLE
   // floors
   worn(b,arc(X,Z,1.95,0,tau,40),.55,'#c79a6a',1);worn(b,line([-28.4,21.6],[-28.9,31]),.9,'#c79a6a',2)
@@ -48,18 +48,18 @@ export function loopLived(){metal('clock');
   b.at(5.2,TOP,58.1,PI/2,()=>{for(let i=0;i<9;i++){const x=-1.1+(i%5)*.52+(i>4?.24:0),y=1.35+(i>4?.5:0)+.05*sin(i*3),c=['#62d8c0','#ff9a5c','#a48bff','#ffd15a','#ff7fa8'][i%5],t=.09*sin(i*5.3);b.box(.4,.42,.008,x,y,-.02,{c:i%3?CREAM:'#ffe2ea',rz:t});b.ball(.022,x,y+.18,-.035,{c:'#d2573a',detail:0})
    b.cyl(.075,.008,x-.02,y-.02,-.03,{c,n:9,rx:PI/2,s:[1,1.25,1]});for(const s of [-1,1]){b.bar([[x-.02+s*.03,y+.07,-.033],[x-.02+s*.07,y+.14,-.033]],.006,{c,n:3});b.ball(.012,x-.02+s*.028,y+.01,-.04,{c:'#1a1030',detail:0})}b.bar([[x-.1,y-.13,-.03],[x-.02,y-.165,-.03],[x+.07,y-.13,-.03]],.008,{c:mix(c,'#1a1030',.3),n:3})}})
   // Showground: height post with old marks, sweets on the floor, a ring that missed, a balloon that got away
-  metal('midway');b.at(19.15,TOP,17.0,-PI/2,()=>{b.lathe([[.2,0],[.17,.06],[.05,.1]],0,0,0,{n:9,c:BR2});b.box(.2,1.5,.05,0,.82,0,{c:['#1c6a8e','#5ff0e0']});for(let i=0;i<13;i++)b.box(i%4?.07:.14,.012,.012,-.04,.2+i*.1,-.032,{c:CREAM});b.slab([[-.3,0],[.3,0],[.4,.17],[.12,.12],[-.12,.12],[-.4,.17]],.07,0,1.12,-.02,{c:'#ff9a3d'});b.ball(.12,0,1.68,0,{c:'#7fe08a'});for(const s of [-1,1]){b.ball(.033,s*.05,1.71,-.1,{c:CREAM,detail:0});b.bar([[s*.05,1.78,0],[s*.1,1.9,0]],.012,{c:'#7fe08a',n:4})}
+  setLandMetal('midway');b.at(19.15,TOP,17.0,-PI/2,()=>{b.lathe([[.2,0],[.17,.06],[.05,.1]],0,0,0,{n:9,c:BR2});b.box(.2,1.5,.05,0,.82,0,{c:['#1c6a8e','#5ff0e0']});for(let i=0;i<13;i++)b.box(i%4?.07:.14,.012,.012,-.04,.2+i*.1,-.032,{c:CREAM});b.slab([[-.3,0],[.3,0],[.4,.17],[.12,.12],[-.12,.12],[-.4,.17]],.07,0,1.12,-.02,{c:'#ff9a3d'});b.ball(.12,0,1.68,0,{c:'#7fe08a'});for(const s of [-1,1]){b.ball(.033,s*.05,1.71,-.1,{c:CREAM,detail:0});b.bar([[s*.05,1.78,0],[s*.1,1.9,0]],.012,{c:'#7fe08a',n:4})}
    for(let i=0;i<9;i++)b.box(.05,.008,.01,.06,.35+.075*i+.03*rnd(i),-.03,{c:['#ff5fa0','#ffd23f','#c9ff4a'][i%3],rz:.1*(rnd(i+4)-.5)})})
   for(let i=0;i<9;i++)b.ball(.032,27.1+.5*rnd(i),TOP+.03,30.2+.7*rnd(i+20),{c:['#ff5fa0','#ffd23f','#5ff0e0','#ff9a3d'][i%4],detail:0})
   b.ring(.1,.014,32.1,TOP+.015,19.3,{c:'#3fd8a4',rx:PI/2,n:12,m:4});b.ball(.21,29.7,11.35,34.2,{c:'#ff5fa0',s:[1,1.15,1]});b.bar([[29.7,11.1,34.2],[29.74,10.6,34.23],[29.68,10.1,34.18],[29.73,9.7,34.2]],.006,{c:CREAM,n:3})
  })
  // Market: a basket of fruit rides a rope from the ring to the kitchen corner, waits, and comes back
  const [x0,x1,zb,yb]=[-10.5,-32.5,15.3,TOP+4.1]
- metal('market')
- hero('Canopy Market · basket line','props1',b=>{b.bar([[x0,yb,zb],[(x0+x1)/2,yb-.16,zb],[x1,yb,zb]],.018,{c:WOOD2,n:5,seg:16});for(const x of [x0,x1]){b.cyl(.16,.07,x,yb,zb,{c:[BR2,BR],n:12,rx:PI/2});b.ring(.16,.025,x,yb,zb,{c:BR,n:14,m:4});b.bar([[x,yb,zb],[x,yb+1.3,zb]],.03,{c:BR2,n:5})}})
- mover('Canopy Market · basket','props1',[x0,yb,zb],b=>{b.ring(.06,.016,0,0,0,{c:BR,n:10,m:4});b.bar([[-.22,-.62,0],[0,-.05,0],[.22,-.62,0]],.012,{c:WOOD2,n:4,smooth:false});b.lathe([[.17,-.92],[.25,-.62],[.23,-.62],[.14,-.86]],0,0,0,{n:10,c:[WOOD2,'#d99a52']});for(let i=0;i<9;i++)b.ball(.075,.14*cos(i*2.4)*(i%3)/2,-.6+.05*(i%2),.14*sin(i*2.4)*(i%3)/2,{c:['#ff6f4a','#ffd15a','#56d6b4'][i%3],detail:1});b.bar([[.02,-.55,.05],[.08,-.4,.08]],.02,{c:'#86c95d',n:4})},(o,t)=>{const u=((t+9)%50)/50,k=u<.4?u/.4:u<.5?1:u<.9?(.9-u)/.4:0,e=k*k*(3-2*k);o.position.set(x0+(x1-x0)*e,yb-.17*sin(e*PI)-.02,-zb);o.rotation.z=.07*sin(t*2.1)*(k>0&&k<1?1:.2)})
- metal('midway')
- hero('Grin · left behind','propsG',b=>{const y=1.52
+ setLandMetal('market')
+ gatherStillModel('Canopy Market · basket line','props1',b=>{b.bar([[x0,yb,zb],[(x0+x1)/2,yb-.16,zb],[x1,yb,zb]],.018,{c:WOOD2,n:5,seg:16});for(const x of [x0,x1]){b.cyl(.16,.07,x,yb,zb,{c:[BR2,BR],n:12,rx:PI/2});b.ring(.16,.025,x,yb,zb,{c:BR,n:14,m:4});b.bar([[x,yb,zb],[x,yb+1.3,zb]],.03,{c:BR2,n:5})}})
+ gatherMovingModel('Canopy Market · basket','props1',[x0,yb,zb],b=>{b.ring(.06,.016,0,0,0,{c:BR,n:10,m:4});b.bar([[-.22,-.62,0],[0,-.05,0],[.22,-.62,0]],.012,{c:WOOD2,n:4,smooth:false});b.lathe([[.17,-.92],[.25,-.62],[.23,-.62],[.14,-.86]],0,0,0,{n:10,c:[WOOD2,'#d99a52']});for(let i=0;i<9;i++)b.ball(.075,.14*cos(i*2.4)*(i%3)/2,-.6+.05*(i%2),.14*sin(i*2.4)*(i%3)/2,{c:['#ff6f4a','#ffd15a','#56d6b4'][i%3],detail:1});b.bar([[.02,-.55,.05],[.08,-.4,.08]],.02,{c:'#86c95d',n:4})},(o,t)=>{const u=((t+9)%50)/50,k=u<.4?u/.4:u<.5?1:u<.9?(.9-u)/.4:0,e=k*k*(3-2*k);o.position.set(x0+(x1-x0)*e,yb-.17*sin(e*PI)-.02,-zb);o.rotation.z=.07*sin(t*2.1)*(k>0&&k<1?1:.2)})
+ setLandMetal('midway')
+ gatherStillModel('Grin · left behind','propsG',b=>{const y=1.52
   // a coat over a seat, a programme on the floor, a tub of corn under the last row
   {const C='#2f9aa6',D='#125260',L='#f2b65a',cx=-32.7,zb=67.05,yb=y+1.085
    // the shoulders hang over the chair's back, the body falls behind it in four folds, open at the front with an orange lining

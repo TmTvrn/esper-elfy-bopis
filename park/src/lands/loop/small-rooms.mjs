@@ -2,17 +2,17 @@
 // crew's room behind the band, and the closed-up slot behind the Canteen.
 import * as T from 'three'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,flock,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {gatherStillModel,gatherMovingModel,gatherMovingCopies,hourActSeconds,BR,BR2,setLandMetal} from '../../motion/merged-models.mjs'
 import {liquid} from '../../render/water.mjs'
 import {ctx} from '../../core/scene-context.mjs'
-import {swarm,TOP} from '../../core/hero-models.mjs'
+import {addInstancedModel,TOP} from '../../core/place-model.mjs'
 const WARM='#ffdf9c',CREAM='#fff0cc',GOO='#b4f53a',DEEP='#173f39',MID='#2b6c5e',LEAF='#6fb39a',ROSE='#ff8fb0',WINE='#8f2742'
 const poly=(n,r,a0=0)=>Array.from({length:n},(_,i)=>[r*cos(a0+i*tau/n),r*sin(a0+i*tau/n)])
 // ---- Sluice portholes: [x, z, way it faces]
 const HOLES=[...[21.33,24,26.67,29.33,32,34.67].map(z=>[-30.72,z,PI/2]),[-35.5,19.72,0],[-32.5,19.72,0],[-35.5,36.28,PI],[-32.5,36.28,PI],[-37.3,34.67,-PI/2],[-37.3,24,-PI/2]]
 function portholes(){
  const R=.92,Y=2.05,p=[],u=[],e=[],s=[]
- hero('Goo Sluice · portholes','props1',b=>{for(const [x,z,a] of HOLES)b.at(x,TOP+Y,z,a,()=>{
+ gatherStillModel('Goo Sluice · portholes','props1',b=>{for(const [x,z,a] of HOLES)b.at(x,TOP+Y,z,a,()=>{
   b.slab(poly(8,1.24,PI/8),.12,0,0,.0,{c:['#5d463d','#9a5634']});b.ring(1.0,.1,0,0,-.1,{c:BR,n:16,m:4});b.ring(.88,.035,0,0,-.17,{c:BR2,n:16,m:3})
   for(let i=0;i<8;i++){const t=PI/8+i*PI/4;b.box(.09,.09,.07,1.08*cos(t),1.08*sin(t),-.12,{c:'#ffce7a',rz:t,bevel:0})}
   // hinge, latch and a gauge that shows how full the drum is
@@ -27,11 +27,11 @@ function portholes(){
  const g=new T.BufferGeometry();for(const [k,v,n] of [['position',p,3],['uv',u,2],['edge',e,1],['speed',s,1]])g.setAttribute(k,new T.Float32BufferAttribute(v,n))
  const m=new T.Mesh(g,liquid('goo'));m.name='Goo Sluice · goo';m.userData.plan=true;ctx.group('props1').add(m)
  // bubbles rising behind the glass
- swarm('Goo Sluice · bubbles','props1',36,b=>b.ball(.075,0,0,0,{c:'#e9ff9a',glow:true,detail:0}),(i,t)=>{const [x,z,a]=HOLES[i%HOLES.length],v=.09+.05*(i%5),f=((t*v+i*.37)%1),h=-.72+1.44*f,w=Math.sqrt(Math.max(0,.62-h*h)),d=w*.85*sin(i*2.7+t*.5),o=-.13;return [x+d*cos(a)-o*sin(a),TOP+Y+h,z+d*sin(a)+o*cos(a),0,0,(.5+.25*(i%4))*Math.min(1,6*f,6*(1-f))]})
+ addInstancedModel('Goo Sluice · bubbles','props1',36,b=>b.ball(.075,0,0,0,{c:'#e9ff9a',glow:true,detail:0}),(i,t)=>{const [x,z,a]=HOLES[i%HOLES.length],v=.09+.05*(i%5),f=((t*v+i*.37)%1),h=-.72+1.44*f,w=Math.sqrt(Math.max(0,.62-h*h)),d=w*.85*sin(i*2.7+t*.5),o=-.13;return [x+d*cos(a)-o*sin(a),TOP+Y+h,z+d*sin(a)+o*cos(a),0,0,(.5+.25*(i%4))*Math.min(1,6*f,6*(1-f))]})
 }
 // ---- the wind-up table
 export const TABLE=[-21.2,34.9]
-function table(b){metal('clock');
+function table(b){setLandMetal('clock');
  const [X,Z]=TABLE
  b.at(X,TOP,Z,0,()=>{
   const L=(p,o)=>b.lathe(p,0,0,0,{n:24,...o})
@@ -53,7 +53,7 @@ function table(b){metal('clock');
 const car=b=>{b.chamfer(.26,.12,.15,0,.09,0,{c:['#c22a5c','#ff7f8c'],r:.02});b.box(.27,.02,.16,0,.035,0,{c:BR});for(const s of [-1,1])for(const x of [-.08,.08])b.cyl(.04,.02,x,.04,s*.08,{c:'#2a2038',n:8,rx:PI/2});b.ball(.055,0,.2,0,{c:'#7fe08a'});for(const s of [-1,1]){b.ball(.016,s*.02,.22,-.045,{c:CREAM,glow:true,detail:0});b.bar([[s*.02,.25,0],[s*.045,.31,0]],.007,{c:'#7fe08a',n:3})}}
 const engine=b=>{b.cyl(.075,.24,-.03,.15,0,{c:[MID,LEAF],n:10,rz:PI/2});b.box(.14,.2,.17,.12,.17,0,{c:[DEEP,MID]});b.box(.18,.025,.2,.12,.28,0,{c:BR});b.lathe([[.025,0],[.02,.07],[.04,.11]],-.1,.21,0,{n:7,c:BR});b.box(.36,.03,.16,0,.05,0,{c:BR2});for(const s of [-1,1])for(const x of [-.1,.0,.11])b.cyl(.045,.02,x,.045,s*.085,{c:BR,n:8,rx:PI/2});b.ball(.028,-.16,.16,0,{c:CREAM,glow:true});b.ring(.05,.012,.24,.2,0,{c:BR,n:8,m:4,ry:PI/2})}
 // ---- Figure Nook
-function nook(b){metal('collect');
+function nook(b){setLandMetal('collect');
  const G=['#1f4a3b','#3b7d57']
  // roof boards of a small house, hung under the street vault, with a lantern in the gable
  b.at(9.4,TOP,58,0,()=>{
@@ -75,7 +75,7 @@ function nook(b){metal('collect');
  })
 }
 // ---- backstage
-function backstage(b){metal('midway');
+function backstage(b){setLandMetal('midway');
  // call board on the back wall, seen through the stage door from the street
  b.at(29.4,TOP,51.72,0,()=>{
   b.box(2.6,1.5,.08,0,1.85,0,{c:'#241238'});b.box(2.74,.09,.14,0,2.63,-.02,{c:BR});b.box(2.74,.09,.14,0,1.07,-.02,{c:BR});for(const s of [-1,1])b.box(.09,1.5,.14,s*1.32,1.85,-.02,{c:BR})
@@ -93,15 +93,15 @@ function backstage(b){metal('midway');
  b.at(25.72,TOP,45.65,-PI/2,()=>{b.slab(Array.from({length:10},(_,i)=>[sin(i*PI/5)*(i%2?.2:.46),cos(i*PI/5)*(i%2?.2:.46)]),.08,0,3.0,0,{c:[BR2,'#ffd23f'],bevel:.02});b.ball(.13,0,3.0,-.1,{c:CREAM,glow:true})
   for(const s of [-1,1]){b.bar([[s*1.12,0,0],[s*1.12,2.55,0]],.075,{c:BR,n:7});b.ball(.12,s*1.12,2.66,0,{c:'#ff8a5c',glow:true})}b.box(2.4,.22,.16,0,2.5,0,{c:[ '#6c1f7d','#a03078'],bevel:.03});for(let i=0;i<7;i++)b.ball(.04,-.9+i*.3,2.5,-.1,{c:WARM,glow:true,detail:0})})
 }
-function slot(b){metal('market'); // the leftover strip between the Canteen and the lift row is filled from floor to ceiling
+function slot(b){setLandMetal('market'); // the leftover strip between the Canteen and the lift row is filled from floor to ceiling
  b.box(9.3,5.5,.92,-30.85,TOP+2.75,12.5,{c:['#3c1a2a','#6e2838']});b.box(.1,5.5,.4,-26.15,TOP+2.75,12.2,{c:'#6e2838'})
 }
-export function loopRooms(){metal('clock');
+export function buildSmallRooms(){setLandMetal('clock');
  portholes()
- hero('Loop · nook, wind-up table, backstage','props1',b=>{table(b);nook(b);backstage(b);slot(b)})
+ gatherStillModel('Loop · nook, wind-up table, backstage','props1',b=>{table(b);nook(b);backstage(b);slot(b)})
  const [X,Z]=TABLE,on=(a,y)=>[X+1.24*cos(a),TOP+y,Z+1.24*sin(a),a+PI/2]
- mover('Wind-up train · engine','props1',[X,TOP,Z],engine,(o,t)=>{const [x,y,z,a]=on(-t*.5,.855);o.position.set(x,y,-z);o.rotation.y=a})
+ gatherMovingModel('Wind-up train · engine','props1',[X,TOP,Z],engine,(o,t)=>{const [x,y,z,a]=on(-t*.5,.855);o.position.set(x,y,-z);o.rotation.y=a})
  // once a minute somebody looks out of the clock tower
- mover('Wind-up town · lookout','props1',[X,TOP+1.72,Z],b=>{b.bar([[0,-.25,0],[0,.12,0]],.03,{c:BR,n:6});b.ball(.1,0,.2,0,{c:'#a46bff',s:[1,1.1,1]});for(const k of [-1,1]){b.ball(.03,k*.04,.23,-.085,{c:CREAM,glow:true,detail:0});b.bar([[k*.05,.29,0],[k*.11,.4,0]],.012,{c:'#a46bff',n:4});b.ball(.022,k*.11,.41,0,{c:ROSE,detail:0})}b.lathe([[.1,.28],[.05,.36],[.0,.46]],0,0,0,{n:8,c:[WINE,'#ff7f8c']})},(o,t)=>{const h=clock(X,Z,12),u=h>=0?h%6:(t+50)%60,k=u<6?Math.min(1,u*2.5,(6-u)*2.5):0;o.position.y=TOP+1.62+.46*k;o.rotation.y=k*2.4*sin(u*1.6);o.visible=k>0})
- flock('Wind-up train · cars','props1',8,car,(o,t,i)=>{const a=-t*.5+.31*(i%4+1)+(i>3?PI-.6:0),[x,y,z,r]=on(a,.855+(i>3?.02*Math.abs(sin(t*5+i)):0));o.position.set(x,y,-z);o.rotation.y=r})
+ gatherMovingModel('Wind-up town · lookout','props1',[X,TOP+1.72,Z],b=>{b.bar([[0,-.25,0],[0,.12,0]],.03,{c:BR,n:6});b.ball(.1,0,.2,0,{c:'#a46bff',s:[1,1.1,1]});for(const k of [-1,1]){b.ball(.03,k*.04,.23,-.085,{c:CREAM,glow:true,detail:0});b.bar([[k*.05,.29,0],[k*.11,.4,0]],.012,{c:'#a46bff',n:4});b.ball(.022,k*.11,.41,0,{c:ROSE,detail:0})}b.lathe([[.1,.28],[.05,.36],[.0,.46]],0,0,0,{n:8,c:[WINE,'#ff7f8c']})},(o,t)=>{const h=hourActSeconds(X,Z,12),u=h>=0?h%6:(t+50)%60,k=u<6?Math.min(1,u*2.5,(6-u)*2.5):0;o.position.y=TOP+1.62+.46*k;o.rotation.y=k*2.4*sin(u*1.6);o.visible=k>0})
+ gatherMovingCopies('Wind-up train · cars','props1',8,car,(o,t,i)=>{const a=-t*.5+.31*(i%4+1)+(i>3?PI-.6:0),[x,y,z,r]=on(a,.855+(i>3?.02*Math.abs(sin(t*5+i)):0));o.position.set(x,y,-z);o.rotation.y=r})
 }

@@ -1,19 +1,7 @@
-// Art Room (#45) seat: art-snacks. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Presentation only: nothing here touches the 3,629-row schedule, stock.json or the 204 IDs / 690 units.
-//
-// Products 80-87 (Steven's Snacks review): Thrum honey, Void Snacks puffs and Zoomchews, one 5.1 m gondola called
-// "Pantry Row · Snacks". Steven wants all packaged food in one court, so it sits on the north side of Pantry Row's through
-// lane, across from the cookie and drinks bays, with its back against the grove planter and the same look: plum body,
-// teal hood, dark header board, ivory plates and a teal / ivory / orange pennant rail.
-//
-//   x -25.15..-20.1, z 18.5..19.0, faces south into the lane (level 1, floor y 6.08). West to east:
-//     Zoomchews  x -25.15..-23.2  jaw-rail hero: a lime mouth whose lower jaw is the rail, ten foil candies hang from it
-//     Void Snacks x -23.2..-21.6  three puff pouches (Cosmic Onion, Nebula Beet, Solar Cheeze) and sample tubs
-//     Thrum      x -21.6..-20.1   teardrop honey bottle with the bow lid, vials, jars and the honey-making creature on top
-//   Clearances: the lane stays 1.9 m wide (z 16.6..18.5; the jaw rail nose reaches z 18.35), the grove planter (z >= 19,
-//   x -22.6..-19) is behind the unit, the lintel over x -28..-22 starts 3.15 m above the floor and the rail sits at 2.75 m.
-//   Every piece is more than 21 m from the spring centre (0, 28): the nearest point (-20.1, 18.5) is 22.1 m away. That
-//   rules out the east end of the row, beside the Spindle screen, which is inside 21 m.
+// The snack gondola of Pantry Row (Products 80-87): Thrum honey, Void Snacks puffs and Zoomchews under a teal hood with a
+// pennant rail, facing south into the through lane. Coordinates: x, height, north in plan metres. Presentation only.
+// Clearances: the lane stays 1.9 m wide, the lintel over it starts 3.15 m above the floor, and every piece is more than
+// 21 m from the spring.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import curlLabelArt from '../../../assets/logos/curlcrop-label.png?inline'
@@ -168,7 +156,7 @@ function thrum(F,lz0,lz1,B){
  box(.235,B+.75,lc,.01,.9,w,'#fbe9bd',0,0,0,true)                                  // warm lit back
  // middle shelf: hero bottle in the centre, honey vials on both sides
  thrumBottle(F,lc,B+.716)
- // c23: shelf-edge name tags, readable at 0.6 m and from the lane (the bottle's own 10 cm label is a hero detail only)
+ // Shelf-edge name tags, readable at 0.6 m and from the lane (the bottle's own 10 cm label is a hero detail only)
  for(const [y,str,tw] of [[.7,'Thrum honey',.46],[.35,'Vials · jars',.4]]){
   box(-.226,B+y,lc,.012,.052,tw+.04,GOLD); sign(str,-.2325,B+y,lc,tw,.04,CREAM,W,MAROON)
  }
@@ -415,7 +403,7 @@ function sparkTwist(F,B){
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-export default function build(){
+export default function buildPantrySnacks(){
  const {group,beam,sign,put,box}=ctx
  group('details1')
  const NX=-22.65, NZ=18.75, L=5.1, D=.5, B=Y1
