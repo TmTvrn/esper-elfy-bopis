@@ -4,8 +4,9 @@ import {every} from '../../core/clock.mjs'
 import {setPower,powerAt} from '../../render/power.mjs'
 import * as T from 'three'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,swarm,stats,TOP,flock,act,spin,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {hero,mover,flock,act,spin,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
+import {swarm,stats,TOP} from '../../core/hero-models.mjs'
 const PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#e8509a',PINK2='#8a2560',TEAL='#5ff0e0',LIME='#c9ff4a',WARM='#ffd9a0',CREAM='#ffeccb',ORANGE='#ff9a3d',SKY='#4aa8ff'
 const PARTY=[PINK,ORANGE,'#ffd23f','#3fd8a4',SKY,'#a46bff']
 const star=(n,R,r)=>Array.from({length:n*2},(_,i)=>[sin(i*PI/n)*(i%2?r:R),cos(i*PI/n)*(i%2?r:R)])

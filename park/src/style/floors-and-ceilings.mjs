@@ -9,11 +9,12 @@ import {ribbon} from '../render/water.mjs'
 import {LANDS,SECTORS} from './lands.mjs'
 import {mix} from '../core/prop-kit.mjs'
 import {light} from '../render/light.mjs'
+import {randomAt2Offset} from '../core/random.mjs'
 export const ownFloor=true
 
 const PI=Math.PI, tau=PI*2, sin=Math.sin, cos=Math.cos
 const TILE=6, PX=1024, SPRING=[0,28]
-const hash=(a,b=0)=>{const v=Math.sin(a*127.1+b*311.7+74.7)*43758.5453;return v-Math.floor(v)}
+
 const landOf=k=>LANDS[k]?k:'tide'
 const col=new Map(), rgb=c=>{if(!col.has(c))col.set(c,new T.Color(c));return col.get(c)}
 const tone=(c,d)=>d>0?mix(c,'#fff2e0',d):mix(c,'#120a1e',-d)
@@ -58,7 +59,7 @@ function envMap(){
  if(env)return env
  const W=256,H=128,data=new Uint16Array(W*H*4),lamps=[]
  for(let i=0;i<46;i++){
-  const az=hash(i,1)*tau, el=.07+hash(i,2)**1.7*1.05, c=rgb(['#ffd27a','#ffb24a','#ffe8b5','#ffd9a0','#ff9ec4','#8fe4f0'][i%11===0?5:i%7===0?4:i%4])
+  const az=randomAt2Offset(i,1)*tau, el=.07+randomAt2Offset(i,2)**1.7*1.05, c=rgb(['#ffd27a','#ffb24a','#ffe8b5','#ffd9a0','#ff9ec4','#8fe4f0'][i%11===0?5:i%7===0?4:i%4])
   lamps.push([cos(el)*cos(az),sin(el),cos(el)*sin(az),c,i<18?.085:.045,i<18?16:11])
  }
  const zen=rgb('#1b1033'),hor=rgb('#3e2860'),low=rgb('#24153a')
@@ -101,7 +102,7 @@ function painter(size=PX){
     c.save();c.clip(path)
     if(fig){ // soft clouding and fine flecks, the polish that makes a slab read as stone
      const [x0,y0]=P.at(seed)
-     for(let i=0;i<fig;i++){const x=x0+(hash(seed,i)-.5)*w,y=y0+(hash(seed,i+31)-.5)*w,r=w*(.12+.3*hash(seed,i+7)),gr=c.createRadialGradient(x,y,0,x,y,r),l=i%2?'255,230,235':'20,8,35';gr.addColorStop(0,`rgba(${l},.13)`);gr.addColorStop(1,`rgba(${l},0)`);c.fillStyle=gr;c.fillRect(x-r,y-r,r*2,r*2)}
+     for(let i=0;i<fig;i++){const x=x0+(randomAt2Offset(seed,i)-.5)*w,y=y0+(randomAt2Offset(seed,i+31)-.5)*w,r=w*(.12+.3*randomAt2Offset(seed,i+7)),gr=c.createRadialGradient(x,y,0,x,y,r),l=i%2?'255,230,235':'20,8,35';gr.addColorStop(0,`rgba(${l},.13)`);gr.addColorStop(1,`rgba(${l},0)`);c.fillStyle=gr;c.fillRect(x-r,y-r,r*2,r*2)}
     }
     c.lineJoin='miter'
     c.translate(edge,edge);c.strokeStyle='rgba(255,236,220,.30)';c.lineWidth=edge*2;c.stroke(path)
@@ -111,8 +112,8 @@ function painter(size=PX){
    P.line(c,isM,path,joint,jw,'joint')
   },
   pos:[0,0], at(){return P.pos},
-  speck(n,colors,r0,r1,seed=1,kind){for(let i=0;i<n;i++){const x=hash(i,seed)*size,y=hash(i,seed+1)*size,r=r0+(r1-r0)*hash(i,seed+2)**2
-    P.wrap((c,isM)=>{if(isM&&!kind)return;const p=new Path2D();p.ellipse(x,y,r,r*(.5+.5*hash(i,seed+3)),hash(i,seed+4)*PI,0,tau);P.fill(c,isM,p,colors[i%colors.length],kind)})}}
+  speck(n,colors,r0,r1,seed=1,kind){for(let i=0;i<n;i++){const x=randomAt2Offset(i,seed)*size,y=randomAt2Offset(i,seed+1)*size,r=r0+(r1-r0)*randomAt2Offset(i,seed+2)**2
+    P.wrap((c,isM)=>{if(isM&&!kind)return;const p=new Path2D();p.ellipse(x,y,r,r*(.5+.5*randomAt2Offset(i,seed+3)),randomAt2Offset(i,seed+4)*PI,0,tau);P.fill(c,isM,p,colors[i%colors.length],kind)})}}
  }
  return P
 }
@@ -126,8 +127,8 @@ const slab=(P,c,isM,path,cx,cy,color,joint,o={})=>{P.pos=[cx,cy];P.stone(c,isM,p
 // Voronoi cells on a torus, for slate and river stones.
 // nx = 0 scatters ny seeds at random (kept apart), which breaks up the honeycomb look for cracked slate.
 function cells(nx,ny,jitter,seed){
- const S=[];if(nx){for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)S.push([(i+.5+(hash(i+seed,j)-.5)*jitter+(j%2)*.5)*PX/nx,(j+.5+(hash(i,j+seed)-.5)*jitter)*PX/ny])}
- else for(let n=0;S.length<ny&&n<4000;n++){const x=hash(n,seed)*PX,y=hash(seed,n)*PX,wrap=d=>Math.min(Math.abs(d),PX-Math.abs(d));if(S.every(([u,v])=>Math.hypot(wrap(u-x),wrap(v-y))>84))S.push([x,y])}
+ const S=[];if(nx){for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)S.push([(i+.5+(randomAt2Offset(i+seed,j)-.5)*jitter+(j%2)*.5)*PX/nx,(j+.5+(randomAt2Offset(i,j+seed)-.5)*jitter)*PX/ny])}
+ else for(let n=0;S.length<ny&&n<4000;n++){const x=randomAt2Offset(n,seed)*PX,y=randomAt2Offset(seed,n)*PX,wrap=d=>Math.min(Math.abs(d),PX-Math.abs(d));if(S.every(([u,v])=>Math.hypot(wrap(u-x),wrap(v-y))>84))S.push([x,y])}
  return S.map(([x,y],k)=>{
   let P=[[x-300,y-300],[x+300,y-300],[x+300,y+300],[x-300,y+300]]
   for(let m=0;m<S.length;m++)for(const dx of [-PX,0,PX])for(const dy of [-PX,0,PX]){
@@ -142,7 +143,7 @@ function cells(nx,ny,jitter,seed){
 
 // Kinks every long edge. The kink depends only on where the edge is (modulo the tile), so neighbours still fit.
 const ragged=pts=>pts.flatMap((a,i)=>{const b=pts[(i+1)%pts.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<60)return [a]
- const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,u=Math.round(((mx%PX)+PX)%PX),v=Math.round(((my%PX)+PX)%PX);return [a,[mx+(hash(u,v)-.5)*38,my+(hash(v,u+5)-.5)*38]]})
+ const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,u=Math.round(((mx%PX)+PX)%PX),v=Math.round(((my%PX)+PX)%PX);return [a,[mx+(randomAt2Offset(u,v)-.5)*38,my+(randomAt2Offset(v,u+5)-.5)*38]]})
 
 // ---------------------------------------------------------------- one paving pattern per land (1024 px = 6 m)
 const FLOOR={
@@ -150,9 +151,9 @@ const FLOOR={
  tide(P,L){const [a,b,j,brass]=L.floor;P.wipe(a,'stone')
   const wave=(v,x,amp)=>v+amp*sin(x*tau*6/PX)
   const rows=[0,176,344,512,688,856,1024],amp=y=>y%512?22:0
-  for(let r=0;r<6;r++){const n=6,o=hash(r,3)*PX
+  for(let r=0;r<6;r++){const n=6,o=randomAt2Offset(r,3)*PX
    for(let i=0;i<n;i++){const x0=o+i*PX/n,x1=x0+PX/n,top=[],bot=[];for(let s=0;s<=10;s++){const x=x0+(x1-x0)*s/10;top.push([x,wave(rows[r],x,amp(rows[r]))]);bot.push([x,wave(rows[r+1],x,amp(rows[r+1]))])}
-    const t=hash(r,i),base=r%3===1?b:a,shape=[...top,...bot.reverse()]
+    const t=randomAt2Offset(r,i),base=r%3===1?b:a,shape=[...top,...bot.reverse()]
     P.wrap((c,m)=>slab(P,c,m,poly(shape),(x0+x1)/2,(rows[r]+rows[r+1])/2,tone(base,(t-.5)*.24),j,{seed:r*17+i+1}))}}
   for(const y of [0,512]){P.wrap((c,m)=>{P.fill(c,m,poly([[-20,y-17],[PX+20,y-17],[PX+20,y+17],[-20,y+17]]),j,'joint')
     for(const [d,w] of [[-13,9],[13,5]])P.line(c,m,open([[-20,y+d],[PX+20,y+d]]),brass,w)
@@ -165,7 +166,7 @@ const FLOOR={
  star(P,L){const [a,b,j,gold]=L.floor;P.wipe(a)
   const s=PX/4
   for(let i=-1;i<9;i++)for(let k=-1;k<9;k++){if((i+k)&1)continue;const x=i*s/1,y=k*s/1
-   const t=hash((i+8)%8,(k+8)%8);P.wrap((c,m)=>slab(P,c,m,poly([[x,y-s],[x+s,y],[x,y+s],[x-s,y]]),x,y,tone(((i+8)%8+(k+8)%8)%4?a:b,(t-.5)*.2),j,{seed:(i+8)%8*9+(k+8)%8,w:s*1.4}))}
+   const t=randomAt2Offset((i+8)%8,(k+8)%8);P.wrap((c,m)=>slab(P,c,m,poly([[x,y-s],[x+s,y],[x,y+s],[x-s,y]]),x,y,tone(((i+8)%8+(k+8)%8)%4?a:b,(t-.5)*.2),j,{seed:(i+8)%8*9+(k+8)%8,w:s*1.4}))}
   const stars=[[256,256,74],[768,640,92],[180,830,44],[720,130,40],[480,520,34]]
   const route=[[0,1,-90],[0,3,40],[1,3,70],[0,4,-30],[4,1,40],[2,0,60],[2,4,-50]]
   for(const [p,q,bend] of route){const [x0,y0]=stars[p],[x1,y1]=stars[q],mx=(x0+x1)/2-(y1-y0)*bend/300,my=(y0+y1)/2+(x1-x0)*bend/300
@@ -177,7 +178,7 @@ const FLOOR={
  // Riveted deck plate with diamond tread, and a grating channel every 3 m.
  pipe(P,L){const [a,b,j,hot]=L.floor,steel='#6b6878',copper=L.metal[0];P.wipe(a)
   for(let r=0;r<2;r++){const y0=r*512+128,h=384
-   for(let i=0;i<3;i++){const x0=i*PX/3+r*170,w=PX/3,t=hash(r,i+4)
+   for(let i=0;i<3;i++){const x0=i*PX/3+r*170,w=PX/3,t=randomAt2Offset(r,i+4)
     P.wrap((c,m)=>{const p=rr(x0+2,y0+2,w-4,h-4,10);slab(P,c,m,p,x0+w/2,y0+h/2,tone(t>.66?mix(a,L.metal[1],.55):t>.33?b:a,(t-.5)*.2),j,{seed:r*5+i+2,w:w,kind:'stone',jw:8})
      if((i+r)%2===0)for(let u=0;u<6;u++)for(let v=0;v<6;v++){const x=x0+44+u*(w-88)/5,y=y0+44+v*(h-88)/5,d=(u+v)%2?1:-1
        P.line(c,m,open([[x-13,y-13*d+3],[x+13,y+13*d+3]]),'#1a1822',11,'joint');P.line(c,m,open([[x-13,y-13*d],[x+13,y+13*d]]),steel,9,'metal')}
@@ -191,9 +192,9 @@ const FLOOR={
  },
  // Cracked slate, crossed by two banded agate veins.
  dig(P,L){const [a,b,j,amber]=L.floor;P.wipe(j,'joint')
-  for(const [i,q] of cells(0,30,0,3).map(q=>({...q,pts:ragged(q.pts)})).entries()){const t=hash(i,9),p=poly(q.pts),base=[mix(a,'#8f6f63',.3),mix(b,'#ecd6b2',.3),mix(a,'#a08a90',.4),mix(b,a,.6)][i%4]
+  for(const [i,q] of cells(0,30,0,3).map(q=>({...q,pts:ragged(q.pts)})).entries()){const t=randomAt2Offset(i,9),p=poly(q.pts),base=[mix(a,'#8f6f63',.3),mix(b,'#ecd6b2',.3),mix(a,'#a08a90',.4),mix(b,a,.6)][i%4]
    P.wrap((c,m)=>{slab(P,c,m,p,q.x,q.y,tone(base,(t-.5)*.26),j,{seed:i+4,w:230,jw:9,edge:7})
-    if(!m&&t>.2){const d=new Path2D();let x=q.x+(hash(i,2)-.5)*120,y=q.y+(hash(i,3)-.5)*120;d.moveTo(x,y);for(let s=0;s<4;s++){x+=(hash(i,s+20)-.35)*56;y+=(hash(i,s+40)-.4)*56;d.lineTo(x,y)}c.save();c.clip(p);P.line(c,m,d,j,3.5,'joint');c.restore()}})}
+    if(!m&&t>.2){const d=new Path2D();let x=q.x+(randomAt2Offset(i,2)-.5)*120,y=q.y+(randomAt2Offset(i,3)-.5)*120;d.moveTo(x,y);for(let s=0;s<4;s++){x+=(randomAt2Offset(i,s+20)-.35)*56;y+=(randomAt2Offset(i,s+40)-.4)*56;d.lineTo(x,y)}c.save();c.clip(p);P.line(c,m,d,j,3.5,'joint');c.restore()}})}
   for(const [y0,amp,ph,k] of [[300,90,0,1],[810,70,2.4,.55]]){
    const pts=[];for(let x=-60;x<=PX+60;x+=16)pts.push([x,y0+amp*sin(x*tau/PX+ph)+22*sin(x*tau*4/PX+ph*3)+9*sin(x*tau*11/PX)])
    for(const [w,c_,kind] of [[62,j,'joint'],[50,'#70406c','wet'],[38,'#b9704f','wet'],[27,'#d8ab84','wet'],[20,'#553484','wet'],[11,'#3aa8a4','wet'],[3,'#bfeee6','wet']])P.wrap((c,m)=>P.line(c,m,open(pts),c_,w*k,kind))}
@@ -201,10 +202,10 @@ const FLOOR={
  },
  // Large pavers, a pair of inlaid rails on timber ties, lane paint.
  yard(P,L){const [a,b,j,orange]=L.floor;P.wipe(a)
-  for(let r=0;r<6;r++)for(let i=0;i<4;i++){const h=PX/6,w=PX/4,x=i*w+(r%2)*w/2,y=r*h,t=hash(r,i+11)
+  for(let r=0;r<6;r++)for(let i=0;i<4;i++){const h=PX/6,w=PX/4,x=i*w+(r%2)*w/2,y=r*h,t=randomAt2Offset(r,i+11)
    P.wrap((c,m)=>slab(P,c,m,rr(x,y,w,h,4),x+w/2,y+h/2,tone(t>.7?b:a,(t-.5)*.2),j,{seed:r*7+i+3,w}))}
   P.wrap((c,m)=>{P.fill(c,m,rr(-20,352,PX+40,320,0),'#2a2f38','matte')
-   for(let x=14;x<PX;x+=PX/10){slab(P,c,m,rr(x,372,56,280,6),x+28,512,tone('#7a4a38',(hash(x,1)-.5)*.3),'#1a151c',{kind:'matte',seed:x|0,w:120,jw:5})}
+   for(let x=14;x<PX;x+=PX/10){slab(P,c,m,rr(x,372,56,280,6),x+28,512,tone('#7a4a38',(randomAt2Offset(x,1)-.5)*.3),'#1a151c',{kind:'matte',seed:x|0,w:120,jw:5})}
    for(const y of [424,600]){P.fill(c,m,rr(-20,y-20,PX+40,40,0),'#1b1a22','joint');P.fill(c,m,rr(-20,y-13,PX+40,22,0),'#a9b6c2','metal');P.fill(c,m,rr(-20,y-12,PX+40,6,0),'#eef4f8','metal')}
    for(const y of [350,674])P.line(c,m,open([[-20,y],[PX+20,y]]),'#1a9196',13)
    for(const y of [296,728]){P.line(c,m,open([[-20,y],[PX+20,y]]),orange,24,'paint')}
@@ -215,10 +216,10 @@ const FLOOR={
  // Overlapping terrazzo fans with brass ribs.
  market(P,L){const [a,b,j,gold]=L.floor;const R=PX/8,H=PX/16;P.wipe(a)
   for(let r=-2;r<18;r++)for(let i=-1;i<5;i++){
-   const x=i*R*2+(r&1)*R,y=r*H,rr_=((r%16)+16)%16,ii=((i%4)+4)%4,t=hash(rr_,ii)
+   const x=i*R*2+(r&1)*R,y=r*H,rr_=((r%16)+16)%16,ii=((i%4)+4)%4,t=randomAt2Offset(rr_,ii)
    const base=(rr_%4<2)?((ii+rr_)%2?a:b):((ii*3+rr_)%3?a:mix(b,'#e9b98a',.55))
    both(P,(c,m)=>{const p=circ(x,y,R);P.fill(c,m,p,tone(base,(t-.5)*.2),'stone')
-    if(!m){c.save();c.clip(p);for(let k=0;k<70;k++){c.fillStyle=[mix(base,'#f7dcb4',.55),mix(base,'#4a1a2c',.6),mix(base,'#1f8f86',.6),mix(base,'#ffb090',.5)][k%4];c.beginPath();c.ellipse(x+(hash(k,rr_*5+ii)-.5)*R*2,y+(hash(k,rr_*9+ii+1)-.5)*R*2,2.5+4*hash(k,3),2+2*hash(k,5),k,0,tau);c.fill()}c.restore()}
+    if(!m){c.save();c.clip(p);for(let k=0;k<70;k++){c.fillStyle=[mix(base,'#f7dcb4',.55),mix(base,'#4a1a2c',.6),mix(base,'#1f8f86',.6),mix(base,'#ffb090',.5)][k%4];c.beginPath();c.ellipse(x+(randomAt2Offset(k,rr_*5+ii)-.5)*R*2,y+(randomAt2Offset(k,rr_*9+ii+1)-.5)*R*2,2.5+4*randomAt2Offset(k,3),2+2*randomAt2Offset(k,5),k,0,tau);c.fill()}c.restore()}
     for(let k=1;k<6;k++){const q=PI+k*PI/6;P.line(c,m,open([[x+22*cos(q),y+22*sin(q)],[x+(R-12)*cos(q),y+(R-12)*sin(q)]]),mix(gold,base,.35),3.5)}
     P.line(c,m,p,j,11,'joint');P.line(c,m,circ(x,y,R-9),gold,5);P.fill(c,m,circ(x,y,24),(rr_%4<2)?'#3fa894':gold,(rr_%4<2)?'wet':'metal');P.line(c,m,circ(x,y,30),gold,5)})}
  },
@@ -226,7 +227,7 @@ const FLOOR={
  clock(P,L){const [a,b,j,brass]=L.floor;P.wipe(j,'joint')
   const blocks=(c,m,x0,y0,x1,y1,color,joint)=>{const s=PX/8
    for(let i=Math.floor(x0/s);i*s<x1;i++)for(let k=Math.floor(y0/s);k*s<y1;k++)for(let n=0;n<3;n++){const v=(i+k)&1,x=i*s+(v?n*s/3:0),y=k*s+(v?0:n*s/3),w=v?s/3:s,h=v?s:s/3
-     const p=rr(x,y,w,h,3);P.fill(c,m,p,tone(color,(hash((i+8)%8*8+(k+8)%8,n)-.5)*.09+(v?.025:-.025)),'stone');P.line(c,m,p,joint,3,'joint')}}
+     const p=rr(x,y,w,h,3);P.fill(c,m,p,tone(color,(randomAt2Offset((i+8)%8*8+(k+8)%8,n)-.5)*.09+(v?.025:-.025)),'stone');P.line(c,m,p,joint,3,'joint')}}
   const dark=mix(a,'#0e1514',.25),pale='#3f7466'
   P.wrap((c,m)=>blocks(c,m,0,0,PX,PX,dark,j))
   const gear=(x,y,R,n,turn,color)=>P.wrap((c,m)=>{const pts=[],tooth=R*.13;for(let i=0;i<n;i++){const q=turn+i*tau/n,d=tau/n;for(const [f,r] of [[0,R-tooth],[.16,R],[.46,R],[.62,R-tooth]])pts.push([x+r*cos(q+f*d),y+r*sin(q+f*d)])}
@@ -241,7 +242,7 @@ const FLOOR={
  },
  // Chequer with pools of light falling through a pierced leaf lattice overhead.
  collect(P,L,E){const [a,b,j,cream]=L.floor;const s=PX/8;P.wipe(a)
-  for(let i=0;i<8;i++)for(let k=0;k<8;k++){const t=hash(i,k+21),x=i*s,y=k*s
+  for(let i=0;i<8;i++)for(let k=0;k<8;k++){const t=randomAt2Offset(i,k+21),x=i*s,y=k*s
    P.wrap((c,m)=>slab(P,c,m,rr(x,y,s,s,3),x+s/2,y+s/2,tone((i+k)%2?b:mix(a,j,.42),(t-.5)*.14),j,{seed:i*8+k+1,w:s,jw:4,edge:4}))}
   P.wrap((c,m)=>{for(const v of [0,512]){P.line(c,m,open([[v,-20],[v,PX+20]]),cream,7);P.line(c,m,open([[-20,v],[PX+20,v]]),cream,7)}
     for(const x of [0,512])for(const y of [0,512]){P.fill(c,m,star(x,y,4,48,16),cream,'metal');P.fill(c,m,circ(x,y,11),'#c94b63','wet')}})
@@ -258,26 +259,26 @@ const FLOOR={
  // Violet-black glass: framed tiles, short neon arcs, stars and confetti.
  midway(P,L,E){const lime=L.floor[3],a='#271240',b='#35185a',j='#0f0719',inks=[lime,'#ff4fb8','#5ff0e0','#ffb84a','#b46cff'];const s=PX/6;P.wipe(a)
   const glow=(path,color,w,fill)=>{for(const dx of [-PX,0,PX])for(const dy of [-PX,0,PX]){E.save();E.translate(dx,dy);if(fill){E.fillStyle=color;E.fill(path)}else{E.strokeStyle=color;E.lineWidth=w;E.lineCap='round';E.stroke(path)}E.restore()}}
-  for(let i=0;i<6;i++)for(let k=0;k<6;k++){const t=hash(i,k+2),x=i*s,y=k*s,base=tone((i+k)%2?a:b,(t-.5)*.12)
+  for(let i=0;i<6;i++)for(let k=0;k<6;k++){const t=randomAt2Offset(i,k+2),x=i*s,y=k*s,base=tone((i+k)%2?a:b,(t-.5)*.12)
    P.wrap((c,m)=>{slab(P,c,m,rr(x,y,s,s,6),x+s/2,y+s/2,base,j,{seed:i*6+k+1,w:s,jw:6,edge:4})
     // second scale: an inset frame or a small diamond; third: glitter in the glass
     if((i+k)%2)P.line(c,m,rr(x+22,y+22,s-44,s-44,14),'#5a2f86',4,'metal')
     else{const d=poly([[x+s/2,y+26],[x+s-26,y+s/2],[x+s/2,y+s-26],[x+26,y+s/2]]);P.fill(c,m,d,tone(base,.06),'stone');P.line(c,m,d,'#6d3796',4,'metal')}})}
   P.speck(1500,['#8d5cc0','#b98ae0','#4f2878','#ffd9a0'],1,2.6,61)
   // Arcs: short, thick and scattered, each with a thin partner.
-  for(let n=0;n<26;n++){const x=((n%5)+.15+.7*hash(n,71))*PX/5,y=(Math.floor(n/5)+.15+.7*hash(n,72))*PX/5.2,R=34+62*hash(n,73),q=hash(n,74)*tau,len=1.1+1.2*hash(n,75),color=inks[n%5],w=9+5*hash(n,76)
+  for(let n=0;n<26;n++){const x=((n%5)+.15+.7*randomAt2Offset(n,71))*PX/5,y=(Math.floor(n/5)+.15+.7*randomAt2Offset(n,72))*PX/5.2,R=34+62*randomAt2Offset(n,73),q=randomAt2Offset(n,74)*tau,len=1.1+1.2*randomAt2Offset(n,75),color=inks[n%5],w=9+5*randomAt2Offset(n,76)
    const d=new Path2D();d.arc(x,y,R,q,q+len);const e=new Path2D();e.arc(x,y,R+w+8,q+.2,q+len-.2)
    P.wrap((c,m)=>{P.line(c,m,d,'#0b0414',w+9,'joint');P.line(c,m,d,color,w,'paint');if(n%2)P.line(c,m,e,inks[(n+2)%5],4,'paint')});glow(d,color,w*.6)}
-  for(let n=0;n<34;n++){const x=hash(n,81)*PX,y=hash(n,82)*PX,R=n<5?34:9+10*hash(n,83),color=inks[n%4],p=star(x,y,n%3?5:4,R,R*(n%3?.45:.28),hash(n,84)*tau)
+  for(let n=0;n<34;n++){const x=randomAt2Offset(n,81)*PX,y=randomAt2Offset(n,82)*PX,R=n<5?34:9+10*randomAt2Offset(n,83),color=inks[n%4],p=star(x,y,n%3?5:4,R,R*(n%3?.45:.28),randomAt2Offset(n,84)*tau)
    P.wrap((c,m)=>{P.fill(c,m,p,color,'metal');if(n<5){P.line(c,m,p,'#fff0d0',3);P.fill(c,m,circ(x,y,8),'#fff0d0','paint')}});if(n%2===0||n<5)glow(p,color,0,true)}
-  for(let n=0;n<230;n++){const x=hash(n,91)*PX,y=hash(n,92)*PX,q=hash(n,93)*PI,color=inks[n%5],p=new Path2D()
-   if(n%4===0)p.arc(x,y,4+3*hash(n,94),0,tau);else{const c_=cos(q),d_=sin(q),l=8+7*hash(n,95),w=3.4;p.moveTo(x+c_*l-d_*w,y+d_*l+c_*w);p.lineTo(x-c_*l-d_*w,y-d_*l+c_*w);p.lineTo(x-c_*l+d_*w,y-d_*l-c_*w);p.lineTo(x+c_*l+d_*w,y+d_*l-c_*w);p.closePath()}
+  for(let n=0;n<230;n++){const x=randomAt2Offset(n,91)*PX,y=randomAt2Offset(n,92)*PX,q=randomAt2Offset(n,93)*PI,color=inks[n%5],p=new Path2D()
+   if(n%4===0)p.arc(x,y,4+3*randomAt2Offset(n,94),0,tau);else{const c_=cos(q),d_=sin(q),l=8+7*randomAt2Offset(n,95),w=3.4;p.moveTo(x+c_*l-d_*w,y+d_*l+c_*w);p.lineTo(x-c_*l-d_*w,y-d_*l+c_*w);p.lineTo(x-c_*l+d_*w,y-d_*l-c_*w);p.lineTo(x+c_*l+d_*w,y+d_*l-c_*w);p.closePath()}
    P.wrap((c,m)=>P.fill(c,m,p,color,'paint'))}
  },
  // Small red cobbles in fans of courses, crossed by folded cream bands.
  paper(P,L){const [a,b,j,cream]=L.floor;P.wipe(j,'joint')
   const w=PX/22,h=PX/26
-  for(let r=0;r<26;r++)for(let i=0;i<22;i++){const x=i*w+(r%2)*w/2+(hash(r,i)-.5)*5,y=r*h+(hash(i,r)-.5)*4,t=hash(r*3,i*7)
+  for(let r=0;r<26;r++)for(let i=0;i<22;i++){const x=i*w+(r%2)*w/2+(randomAt2Offset(r,i)-.5)*5,y=r*h+(randomAt2Offset(i,r)-.5)*4,t=randomAt2Offset(r*3,i*7)
    P.wrap((c,m)=>slab(P,c,m,rr(x+2,y+2,w-4,h-4,11),x+w/2,y+h/2,tone(t>.7?b:a,(t-.45)*.34),j,{seed:r*22+i,w:w,fig:0,jw:3,edge:4}))}
   for(const y0 of [160,672]){const n=8,s=PX/n,h_=92
    P.wrap((c,m)=>{P.fill(c,m,rr(-40,y0-64,PX+80,h_+128,0),j,'joint')})
@@ -289,7 +290,7 @@ const FLOOR={
  },
  // Quilted slabs with stitching and a gold button at every meeting.
  cloud(P,L){const [a,b,j,gold]=L.floor;const s=PX/8;P.wipe(j,'joint')
-  for(let i=0;i<8;i++)for(let k=0;k<8;k++){if((i+k)&1)continue;const x=i*s,y=k*s,t=hash(i,k+33)
+  for(let i=0;i<8;i++)for(let k=0;k<8;k++){if((i+k)&1)continue;const x=i*s,y=k*s,t=randomAt2Offset(i,k+33)
    const p=new Path2D();p.moveTo(x,y-s);p.quadraticCurveTo(x+s*.66,y-s*.66,x+s,y);p.quadraticCurveTo(x+s*.66,y+s*.66,x,y+s);p.quadraticCurveTo(x-s*.66,y+s*.66,x-s,y);p.quadraticCurveTo(x-s*.66,y-s*.66,x,y-s)
    const base=tone((i%4===0&&k%4===0)||(i%4===2&&k%4===2)?b:(i%2?a:mix(a,'#b48acb',.35)),(t-.5)*.14)
    P.wrap((c,m)=>{P.fill(c,m,p,base,'soft')
@@ -305,15 +306,15 @@ const FLOOR={
   for(const [i,q] of cells(8,8,.95,11).entries()){
    const pts=q.pts.map(([x,y])=>[q.x+(x-q.x)*.89,q.y+(y-q.y)*.89]),p=new Path2D(),n=pts.length
    const mid=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2];p.moveTo(...mid(pts[n-1],pts[0]));for(let k=0;k<n;k++)p.quadraticCurveTo(...pts[k],...mid(pts[k],pts[(k+1)%n]));p.closePath()
-   const t=hash(i,44),base=[a,b,'#8d7e98','#c9b0a0',mix(a,'#6f8a88',.5)][i%5]
+   const t=randomAt2Offset(i,44),base=[a,b,'#8d7e98','#c9b0a0',mix(a,'#6f8a88',.5)][i%5]
    P.wrap((c,m)=>slab(P,c,m,p,q.x,q.y,tone(base,(t-.55)*.3),'#4c3a50',{seed:i+7,w:130,jw:5,edge:8}))}
-  for(let i=0;i<20;i++){const x=hash(i,71)*PX,y=hash(i,72)*PX
-   for(let k=0;k<38;k++){const u=x+(hash(i,k)-.5)*110*hash(k,i),v=y+(hash(k,i+5)-.5)*90;P.wrap((c,m)=>P.fill(c,m,circ(u,v,4+9*hash(k,7)),['#23705c','#3f9468','#74c678'][k%3],'matte'))}
+  for(let i=0;i<20;i++){const x=randomAt2Offset(i,71)*PX,y=randomAt2Offset(i,72)*PX
+   for(let k=0;k<38;k++){const u=x+(randomAt2Offset(i,k)-.5)*110*randomAt2Offset(k,i),v=y+(randomAt2Offset(k,i+5)-.5)*90;P.wrap((c,m)=>P.fill(c,m,circ(u,v,4+9*randomAt2Offset(k,7)),['#23705c','#3f9468','#74c678'][k%3],'matte'))}
    if(i%3===0)P.wrap((c,m)=>{P.fill(c,m,star(x,y,5,14,6),'#ff9ac0','paint');P.fill(c,m,circ(x,y,4),straw,'metal')})}
  },
  // Rounded rubber tiles, fine studs, two clean walking lines.
  crew(P,L){const [a,b,j,orange]=L.floor;const s=PX/6;P.wipe(j,'joint')
-  for(let i=0;i<6;i++)for(let k=0;k<6;k++){const t=hash(i,k+51),x=i*s,y=k*s,base=tone((i*5+k*3)%7<2?b:a,(t-.5)*.12)
+  for(let i=0;i<6;i++)for(let k=0;k<6;k++){const t=randomAt2Offset(i,k+51),x=i*s,y=k*s,base=tone((i*5+k*3)%7<2?b:a,(t-.5)*.12)
    P.wrap((c,m)=>{slab(P,c,m,rr(x+4,y+4,s-8,s-8,22),x+s/2,y+s/2,base,j,{kind:'soft',seed:i*6+k+2,fig:2,w:s,jw:5,edge:5})
     if((i+k)%3===0&&!m)for(let u=0;u<4;u++)for(let v=0;v<4;v++){const X=x+34+u*(s-68)/3,Y=y+34+v*(s-68)/3;c.fillStyle='rgba(20,30,45,.3)';c.beginPath();c.arc(X+2,Y+3,9,0,tau);c.fill();c.fillStyle='rgba(225,240,255,.22)';c.beginPath();c.arc(X,Y,8,0,tau);c.fill()}})}
   P.wrap((c,m)=>{for(const [y,color,w] of [[s,orange,34],[s+34,'#fff0c8',9],[PX-s,'#ffd54a',16]])P.line(c,m,open([[-20,y],[PX+20,y]]),color,w,'paint')
@@ -322,7 +323,7 @@ const FLOOR={
  },
  // Sealed concrete poured in 3 m bays, painted lanes.
  under(P,L){const [a,b,j,yellow]=L.floor;P.wipe(a)
-  for(let i=0;i<2;i++)for(let k=0;k<2;k++){const t=hash(i,k+81),s=512;P.wrap((c,m)=>slab(P,c,m,rr(i*s,k*s,s,s,2),i*s+256,k*s+256,tone(a,(t-.5)*.14),j,{seed:i*2+k+9,fig:26,w:460,jw:7,edge:3}))}
+  for(let i=0;i<2;i++)for(let k=0;k<2;k++){const t=randomAt2Offset(i,k+81),s=512;P.wrap((c,m)=>slab(P,c,m,rr(i*s,k*s,s,s,2),i*s+256,k*s+256,tone(a,(t-.5)*.14),j,{seed:i*2+k+9,fig:26,w:460,jw:7,edge:3}))}
   P.speck(2400,['rgba(20,30,40,.35)','rgba(220,235,240,.22)'],1,3.5,82)
   P.wrap((c,m)=>{for(const y of [170,854]){P.line(c,m,open([[-20,y],[PX+20,y]]),'#22262e',34,'joint');P.line(c,m,open([[-20,y],[PX+20,y]]),yellow,24,'paint')}
     P.line(c,m,open([[-20,512],[PX+20,512]]),'#e8ecee',10,'paint',[110,90,110,90])
@@ -479,7 +480,7 @@ export function court({land,level='0',y=0,x,z,ang=0,r=3,rows=4}){
  fan(0,first-.03,0,PI,.008,L.metal[0]);fan(0,first-.1,0,PI,.01,mix(base,L.pop,.3))
  for(let i=0;i<rows;i++){const q0=first+i*step,q1=q0+step,n=Math.max(4,Math.round(PI*(q0+q1)/2/.62)),turn=(i%2)*.5/n
   for(let j=0;j<=n;j++){const a0=Math.max(0,(j-(i%2?.5:0))/n*PI),a1=Math.min(PI,(j+1-(i%2?.5:0))/n*PI);if(a1-a0<.05)continue
-   const g=.018/q1;fan(q0+.014,q1-.014,a0+g,a1-g,.008,tone(base,(hash(i*13+x,j+z)-.5)*.2+(i%2?.03:-.02)))}}
+   const g=.018/q1;fan(q0+.014,q1-.014,a0+g,a1-g,.008,tone(base,(randomAt2Offset(i*13+x,j+z)-.5)*.2+(i%2?.03:-.02)))}}
  B.flush()
  border({land,level,y,w:.18,path:Array.from({length:25},(_,i)=>at(r,PI*i/24))})
  border({land,level,y,w:.12,path:[at(r,0),at(r,PI)]})
@@ -645,10 +646,10 @@ const CEIL={
  // Stepped strata round a lantern pocket, pale bone ribs, hanging roots and one timber set.
  dig(m,v,L){const [base,wood,glow]=L.ceil,bone='#d9c3a8',root='#8a5a44'
   const N=8, square=a=>{const c=cos(a),q=sin(a),k=h/Math.max(Math.abs(c),Math.abs(q));return [c*k,q*k]}
-  const loop=(r,y,j)=>Array.from({length:N},(_,i)=>{const a=i*tau/N,p=r?[cos(a+v*.3)*r,sin(a+v*.3)*r]:square(a),w=r?(hash(i+v*9,j)-.5)*.3:0;return [p[0]+w*cos(a),y+(r?(hash(j,i+v*5)-.5)*.05:0),p[1]+w*sin(a)]})
+  const loop=(r,y,j)=>Array.from({length:N},(_,i)=>{const a=i*tau/N,p=r?[cos(a+v*.3)*r,sin(a+v*.3)*r]:square(a),w=r?(randomAt2Offset(i+v*9,j)-.5)*.3:0;return [p[0]+w*cos(a),y+(r?(randomAt2Offset(j,i+v*5)-.5)*.05:0),p[1]+w*sin(a)]})
   const rings=[loop(0,-.34,0),loop(1.28,-.36,1),loop(1.22,-.22,2),loop(.93,-.23,3),loop(.88,-.11,4),loop(.6,-.12,5),loop(.54,-.015,6)]
   const inks=['#5a3a86','#a8603c','#4a2f70','#c99a72','#3a2560','#241640'] // ledge, cut face, ledge, pale seam, ledge, shadow
-  for(let r=1;r<rings.length;r++)for(let i=0;i<N;i++){const k=(i+1)%N,c=tone(inks[r-1],(hash(i,r+v)-.5)*.14);m.quad(rings[r-1][i],rings[r-1][k],rings[r][k],rings[r][i],c)}
+  for(let r=1;r<rings.length;r++)for(let i=0;i<N;i++){const k=(i+1)%N,c=tone(inks[r-1],(randomAt2Offset(i,r+v)-.5)*.14);m.quad(rings[r-1][i],rings[r-1][k],rings[r][k],rings[r][i],c)}
   for(let i=0;i<N;i++)m.face(rings[6][i],rings[6][(i+1)%N],[0,-.005,0],'#1c1030')
   // A rib like a great jaw bone along the west edge, knuckled at both ends.
   const rib=[[-h,-.55,-1.32],[-h+.02,-.4,-.75],[-h+.06,-.34,0],[-h+.02,-.4,.75],[-h,-.55,1.32]]
@@ -657,7 +658,7 @@ const CEIL={
   for(const [z,dx] of [[-.55,.34],[.45,.42]])m.rod([-h+.04,-.37,z],[-h+dx,-.6,z+.1],.038,tone(bone,.1),3)
   m.box(3,.13,.18,0,-.42,-h,wood)
   // Roots find their way down from the ledges.
-  for(const [x,z,j] of v?[[.75,.8,1],[-.55,-.95,2]]:[[-.9,.65,3],[1.0,-.45,4]]){const P=[[x,-.2,z]];for(let i=1;i<4;i++)P.push([x+(hash(j,i)-.5)*.34,-.2-i*.14,z+(hash(i,j)-.5)*.34])
+  for(const [x,z,j] of v?[[.75,.8,1],[-.55,-.95,2]]:[[-.9,.65,3],[1.0,-.45,4]]){const P=[[x,-.2,z]];for(let i=1;i<4;i++)P.push([x+(randomAt2Offset(j,i)-.5)*.34,-.2-i*.14,z+(randomAt2Offset(i,j)-.5)*.34])
     m.path(P,.022,root,3);m.rod(P[1],[P[1][0]+.2,P[1][1]-.17,P[1][2]-.08],.013,root,3)}
   if(v){for(const [x,z,r,l,c] of [[0,0,.15,2.2,'#c98bff'],[.22,-.1,.09,1.9,'#55e0d2'],[-.16,.18,.08,1.7,'#9d6ae0']])m.gem(r,x,-.16,z,c,l)}
   else{m.rod([0,-.01,0],[0,-.22,0],.016,'#2a2030',3);m.cyl(.15,.11,.2,6,0,-.4,0,glow,{glow:true});m.cyl(.17,.06,.06,6,0,-.53,0,wood)}},
@@ -741,7 +742,7 @@ const CEIL={
   for(const x of [-h,0])m.rod([x,y(x)-.05,-h],[x,y(x)-.05,h],x?0.07:.03,wood,4)
   const leafAt=(x,yy,z,a,s,c)=>{const P=(u,w,d=0)=>[x+cos(a)*u-sin(a)*w,yy-d,z+sin(a)*u+cos(a)*w];m.face(P(0,0),P(s*.5,s*.3,s*.12),P(s,0,s*.3),c).face(P(0,0),P(s,0,s*.3),P(s*.5,-s*.3,s*.12),tone(c,.12))}
   const vine=v?[[-1.3,-.5,9],[.9,.95,6]]:[[-1.3,.8,7],[1.2,-.9,5]]
-  for(const [x,z,n] of vine)for(let i=0;i<n;i++)leafAt(x+(hash(i,x*9)-.5)*.3,y(x)-.05-i*.035,z+(hash(i,z*7)-.5)*.3,i*2.4,.56-i*.015,i%3?leaf:dark)
+  for(const [x,z,n] of vine)for(let i=0;i<n;i++)leafAt(x+(randomAt2Offset(i,x*9)-.5)*.3,y(x)-.05-i*.035,z+(randomAt2Offset(i,z*7)-.5)*.3,i*2.4,.56-i*.015,i%3?leaf:dark)
   if(v){m.rod([.5,0,-.3],[.5,-.3,-.3],.01,dark,3);m.geo(new T.IcosahedronGeometry(.13,0),.5,-.44,-.3,glow,{s:[1,1.35,1],glow:true,all:true});ring(5,a=>leafAt(.5,-.29,-.3,a,.24,L.leaf[2]))}},
  // Tidy trays, three coloured pipes and square light panels.
  crew(m,v,L){const [base,orange,glow]=L.ceil

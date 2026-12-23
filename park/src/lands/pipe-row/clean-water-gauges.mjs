@@ -2,7 +2,7 @@
 // dial over the filter wheel. Also the quiet corner of the Pond's family room, and what guest care can do for you, in pictures.
 import * as T from 'three'
 import {LANDS} from '../../style/lands.mjs'
-import {builder,solid,lit,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {builder,solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
 import {star} from '../star-post/post-office.mjs'
 import {every} from '../../core/clock.mjs'

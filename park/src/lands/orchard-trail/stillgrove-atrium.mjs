@@ -9,9 +9,10 @@
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import {daypack} from './trail-camp.mjs'
+import {randomAt} from '../../core/random.mjs'
 
 const FY=12.08                       // Attic floor finish
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const STONE=['#e6d8bb','#d6c39f','#c8b189','#ddcba8'], BRASS='#d9a93c', DKGREEN='#1f4d3b', LEAF='#2f7d57', LEAF2='#4e9a4f', COPPER='#bb6a3b', AMBER='#ffb845'
 const MOSS=['#8fb23a','#6f9a2f','#a5c443'], BEAD=['#f5c92e','#ea6fa0','#6ec6ea','#ffffff','#ff8a3c']
 const CLAY=['#8fb035','#e0566a','#3d5fd0','#f0962a','#8a56c0','#35b8b0','#a8c940','#f06a5a']   // Mudberry lettering, left to right
@@ -154,7 +155,7 @@ function orchard(){
      beam([x,17.32,z],[u,h,v],.074,DKGREEN)
      for(let k=0;k<5;k++){
        const m=100*j+10*n+k+side
-       leaf(u,h,v,k*tau/5+j*.71+n,1.3+rnd(m)*.75,.30+.82*rnd(m+32),[0,2,3,1,2][(k+j+n)%5])
+       leaf(u,h,v,k*tau/5+j*.71+n,1.3+randomAt(m)*.75,.30+.82*randomAt(m+32),[0,2,3,1,2][(k+j+n)%5])
      }
    }
    // Upper skylight-framing leaf sprays arching cleanly along the skylight flanks while leaving
@@ -163,8 +164,8 @@ function orchard(){
    beam([x,17.42,z],[hx,hy,z],.055,'#255442')
    for(let k=0;k<4;k++){
      const m=300*j+17*k+(side>0?5:1)
-     const ang=(side>0?Math.PI:0)+(k-1.5)*.62+rnd(m)*.22
-     leaf(hx,hy,z+(k-1.5)*.34,ang,.98+rnd(m+7)*.54,.22+.36*rnd(m+19),[1,2,0,2][(k+j)%4])
+     const ang=(side>0?Math.PI:0)+(k-1.5)*.62+randomAt(m)*.22
+     leaf(hx,hy,z+(k-1.5)*.34,ang,.98+randomAt(m+7)*.54,.22+.36*randomAt(m+19),[1,2,0,2][(k+j)%4])
    }
  }
 
@@ -285,7 +286,7 @@ function orchard(){
      if(Math.abs(z-39.9)<.3||Math.abs(z-47.8)<.3)continue
      const yy=FY+3.0
      box(34.84,yy+.075,z,.26,.15,.26,potC[n%4]);box(34.84,yy+.155,z,.30,.03,.30,'#6a3a24')
-     sprout(34.84,yy+.17,z,.30+.06*rnd(n+4),stalk[n%6],n%3!==2)
+     sprout(34.84,yy+.17,z,.30+.06*randomAt(n+4),stalk[n%6],n%3!==2)
    }
  }
 
@@ -550,14 +551,14 @@ export default function build(){
    }
    if(t===0)for(let z=z0+.25;z<z1-.1;z+=.42){   // the upper shelf carries potted sprout toys instead (orchard())
      const j=Math.floor(z*3)
-     blk(34.85,Y+yy+.1,z,.3,.26+.08*rnd(j),.3,j%3?LEAF:DKGREEN)
+     blk(34.85,Y+yy+.1,z,.3,.26+.08*randomAt(j),.3,j%3?LEAF:DKGREEN)
      put('tri',34.7,Y+yy+.24,z,.14,.12,.3,COPPER,0,0,0)
    }
  }
  // Ravine Club panel: stepped sandstone layers (burnt orange) with recessed shadow fillets, a cobalt river falling down
  // the wall into the pack run, and pierced spires.
  for(let j=0;j<4;j++){
-   const z0=41.0+rnd(j+3)*.5,z1=46.0-rnd(j+9)*.5
+   const z0=41.0+randomAt(j+3)*.5,z1=46.0-randomAt(j+9)*.5
    blk(34.86-j*.01,Y+2.25+j*.33,(z0+z1)/2,.3,.36,z1-z0,['#c0561f','#d9702a','#e88a3c','#c25a22'][j])
    blk(34.84-j*.01,Y+2.23+j*.33,(z0+z1)/2,.31,.026,z1-z0+.02,'#7a3716')
  }
@@ -707,7 +708,7 @@ export default function build(){
      [34.48,39.5,.28,1.2],[34.48,41.5,.28,1.2],[34.48,43.5,.28,1.2],[34.48,45.5,.28,1.2],[34.48,47.5,.28,1.2]
    ]
    for(let k=0;k<16;k++){
-     const mx=33.75+rnd(k)*.5,mz=38.2+k*.7,rx=.22+.12*rnd(k+2),rz=.19+.06*rnd(k+5)
+     const mx=33.75+randomAt(k)*.5,mz=38.2+k*.7,rx=.22+.12*randomAt(k+2),rz=.19+.06*randomAt(k+5)
      put('post',mx,Y+.018,mz,rx,.024,rz,'#506f27')
      put('post',mx,Y+.036,mz,rx*.88,.020,rz*.88,MOSS[k%3])
      put('post',mx,Y+.048,mz,rx*.68,.008,rz*.68,'#b3d650')
@@ -726,7 +727,7 @@ export default function build(){
  // Brass-green hanging planter loops (canopy) tied to the lantern edge, plus the right-hand arrangement's potted looped plants on the wall ledges.
  scrollPlant(34.85,Y+3.05,39.9,.5,LEAF2,LEAF,true,2.4);scrollPlant(34.85,Y+3.05,47.8,.5,LEAF2,LEAF,true,.6)
  // Air layer (§5 layer 7): pollen-like motes drifting in the shafts.
- for(let k=0;k<26;k++)put('seed',26.5+rnd(k+50)*8,Y+1.2+rnd(k+80)*5.2,37.5+rnd(k+30)*13,.035,.035,.035,'#fff2b8',0,0,0,true)
+ for(let k=0;k<26;k++)put('seed',26.5+randomAt(k+50)*8,Y+1.2+randomAt(k+80)*5.2,37.5+randomAt(k+30)*13,.035,.035,.035,'#fff2b8',0,0,0,true)
 
  // =====================================================================================
  // 2. MUDBERRY GARDEN CLUB  (Studio 061, tactile climb-through play)  x 14.4–23.8, z 40.4–47.2 on the Attic plaza,
@@ -736,10 +737,10 @@ export default function build(){
  // Landform: a gently raised mud bed (two plates) with a mud-brick rim; bricks colour-cycle in the reference sandstone tones.
  pad([X0,Z0,X1-X0,Z1-Z0],Y,.07,'#5b4a32');pad([X0+.3,Z0+.3,X1-X0-.6,Z1-Z0-.6],Y+.07,.05,'#6d5a3b')
  for(let k=0;k<4;k++)for(let m=0;m<4;m++){
-   const x=X0+.5+rnd(k*9+m)*(X1-X0-1),z=Z0+.5+rnd(k*5+m+7)*(Z1-Z0-1)
-   put('round',x,Y+.14,z,.7+.4*rnd(k+m),.05,.55,MOSS[(k+m)%3])
+   const x=X0+.5+randomAt(k*9+m)*(X1-X0-1),z=Z0+.5+randomAt(k*5+m+7)*(Z1-Z0-1)
+   put('round',x,Y+.14,z,.7+.4*randomAt(k+m),.05,.55,MOSS[(k+m)%3])
  }
- const rim=(x,z,i,ry=0)=>put('box',x,Y+(ry?.212:.22),z,.56,.44,.5,BRICK[i%5],0,ry+.03*rnd(i),0)
+ const rim=(x,z,i,ry=0)=>put('box',x,Y+(ry?.212:.22),z,.56,.44,.5,BRICK[i%5],0,ry+.03*randomAt(i),0)
  for(let x=X0+.28,i=0;x<X1;x+=.58,i++){
    rim(x,Z1-.25,i)                                   // north edge
    if(x<15.4||x>17.4)rim(x,Z0+.25,i+3)               // south edge, with a children's gate at x 15.4-17.4
@@ -786,7 +787,7 @@ export default function build(){
    const bx=16.6,bz=43.0
    for(let k=0;k<12;k++){const a=k*tau/12;put('round',bx+cos(a)*1.4,Y+.35,bz+sin(a)*1.4,.55,.5,.55,CLAY[(k+4)%8])}
    put('post',bx,Y+.13,bz,1.35,.05,1.35,'#4a3a8a')
-   for(let k=0;k<44;k++){const a=rnd(k)*tau,r=Math.sqrt(rnd(k+60))*1.1;put('seed',bx+cos(a)*r,Y+.3+rnd(k+90)*.12,bz+sin(a)*r,.13,.13,.13,CLAY[k%8])}
+   for(let k=0;k<44;k++){const a=randomAt(k)*tau,r=Math.sqrt(randomAt(k+60))*1.1;put('seed',bx+cos(a)*r,Y+.3+randomAt(k+90)*.12,bz+sin(a)*r,.13,.13,.13,CLAY[k%8])}
  }
  {
    // tunnel path: a gentle S from (18.7,41.5) to (22.3,43.2); coloured half-arch rings with a dark mouth at each end
@@ -819,12 +820,12 @@ export default function build(){
  // Canopy (layer 2): berry pods on cords anchored into the Attic roof soffit (y 19.67) over the play yard,
  // lifted and held south of the Mudberry Garden Club banner (z 46.15, y 16.55–17.51) for clear cart and standing sightlines.
  for(let i=0;i<8;i++){
-   const x=15.2+i*1.15,z=41.4+2.8*rnd(i+11),y=17.6+rnd(i+3)*.75,s=.26+.1*rnd(i+8)
+   const x=15.2+i*1.15,z=41.4+2.8*randomAt(i+11),y=17.6+randomAt(i+3)*.75,s=.26+.1*randomAt(i+8)
    beam([x,19.70,z],[x,y+s,z],.012,'#5a4a2a');put('seed',x,y,z,s,s*1.1,s,CLAY[(i+3)%8])
    for(let k=0;k<3;k++)put('seed',x+cos(k*2.1)*s*.8,y+s*.4,z+sin(k*2.1)*s*.8,.07,.07,.07,BEAD[(i+k)%5])
  }
  // Air: pollen beads. Night: a warm base pool for the yard and a feature light on the letters.
- for(let k=0;k<18;k++)put('seed',14.6+rnd(k+130)*9,Y+.9+rnd(k+150)*3.5,40.6+rnd(k+170)*6.4,.04,.04,.04,BEAD[k%5],0,0,0,true)
+ for(let k=0;k<18;k++)put('seed',14.6+randomAt(k+130)*9,Y+.9+randomAt(k+150)*3.5,40.6+randomAt(k+170)*6.4,.04,.04,.04,BEAD[k%5],0,0,0,true)
  glow(19.1,Y+.1,43.6,4.6,false)
  spot([19,Y+5.2,38.6],[19.05,Y+1.3,45.6],70,.65,14,'#ffd9a8')
 

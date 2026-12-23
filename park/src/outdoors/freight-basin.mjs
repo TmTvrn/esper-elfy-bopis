@@ -6,6 +6,7 @@
 import {quayTimber} from './painted-finishes.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from '../core/scene-context.mjs'
+import {randomAt} from '../core/random.mjs'
 
 // Mirrors ANCHOR in boh.mjs (not imported: boh.mjs imports this module). Keep the two in step.
 const [X0,Z0,BW,BD]=[-150,80,36,32], X1=X0+BW, Z1=Z0+BD
@@ -18,8 +19,8 @@ const TIM=['#7a4d3e','#9a6446','#be8565','#e3bd8a'], CORAL='#ff7583', MINT='#4cd
 const LEAF=[['#245656','#2f8f86','#75d9b4'],['#3a3f7a','#5a58a8','#b79ae0'],['#8a3f66','#d05f84','#ffb0a8']]
 let put,box,pad,beam,tube,sign,k=0
 const H=(v,n=3)=>((Math.floor(v)%n)+n)%n
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
-const R=()=>rnd(++k+907)
+
+const R=()=>randomAt(++k+907)
 const OFX=-106.4,OFZ=97.5, LHX=-125.7, LHZ=Z1+2
 const pick=a=>a[Math.floor(R()*a.length)]
 const lean=(m,a)=>[-m*sin(a),-m*cos(a)]
@@ -159,12 +160,12 @@ function water(){
    const base=new T.Color('#2ef0db').lerp(new T.Color('#047da8'),depth).lerp(new T.Color('#073254'),under)
    base.lerp(new T.Color('#5efce5'),shallow*.22)
    base.lerp(new T.Color('#163464'),bridge?.66:edge<.7?.46:0)
-   const facet=(checker?.93:1.07)*(.68+.58*rnd(id))
+   const facet=(checker?.93:1.07)*(.68+.58*randomAt(id))
    return {p:[x,WY,z],c:base.multiplyScalar(facet)}
  }
  const grid=Array.from({length:41},(_,j)=>Array.from({length:34},(_,i)=>{
    const id=i+41*j
-   return cell(X0+BW*i/33+(i&&i<33?(rnd(id+11)-.5)*.54:0),Z0+BD*j/40+(j&&j<40?(rnd(id+255)-.5)*.34:0),id,(i+j)%2)
+   return cell(X0+BW*i/33+(i&&i<33?(randomAt(id+11)-.5)*.54:0),Z0+BD*j/40+(j&&j<40?(randomAt(id+255)-.5)*.34:0),id,(i+j)%2)
  }))
  for(let j=1;j<grid.length;j++)for(let i=1;i<grid[j].length;i++){
    const v=[grid[j-1][i-1],grid[j-1][i],grid[j][i],grid[j][i-1]]
@@ -183,24 +184,24 @@ function water(){
    draw([pt(-w,0),pt(-.11*w,d),pt(.6*w,.33*d),pt(w,-.24*d),pt(-.25*w,-d)],col)
  }
  for(let i=0;i<580;i++){
-   const x=X0+1+rnd(521+i)*34,z=Z0+1+rnd(1960+i)*30
+   const x=X0+1+randomAt(521+i)*34,z=Z0+1+randomAt(1960+i)*30
    if(Math.hypot((x-HX)/5.1,(z-HZ-1.5)/10)<1)continue
    const c=['#12a6b8','#29e6dc','#126a8f','#38ccd9','#2386ad','#0d527d','#66f2df'][i%7]
-   flash(x,z,.16+rnd(i)*.62,.032+rnd(i+90)*.14,c,.006+.006*rnd(i))
-   if(i%5===0)flash(x+.09,z-.15,.09+rnd(i)*.3,.03,i%10?'#94f8eb':'#eeffff',.022,fire)
+   flash(x,z,.16+randomAt(i)*.62,.032+randomAt(i+90)*.14,c,.006+.006*randomAt(i))
+   if(i%5===0)flash(x+.09,z-.15,.09+randomAt(i)*.3,.03,i%10?'#94f8eb':'#eeffff',.022,fire)
  }
  // Graphic sunlit aqua diamond tiles in the near foreground lagoon (between Quib's launch and the near gangway).
  for(let i=0;i<36;i++){
-   const x=-121.5+rnd(i+701)*7.0,z=82.0+rnd(i+809)*8.5
+   const x=-121.5+randomAt(i+701)*7.0,z=82.0+randomAt(i+809)*8.5
    if(Math.hypot(x+119.2,z-83.6)<1.6)continue
-   flash(x,z,.32+rnd(i+911)*.46,.14+rnd(i+947)*.18,i%3?'#1fd6cb':i%2?'#0a8aaa':'#59f2df',.011)
+   flash(x,z,.32+randomAt(i+911)*.46,.14+randomAt(i+947)*.18,i%3?'#1fd6cb':i%2?'#0a8aaa':'#59f2df',.011)
  }
- for(let i=0;i<38;i++)flash(-120.5+rnd(i)*2.4-1.2,113+i*.68,.38+rnd(i),.065,i%3?'#60e4d6':'#d8fcd4',.018,i%4?tint:fire)
+ for(let i=0;i<38;i++)flash(-120.5+randomAt(i)*2.4-1.2,113+i*.68,.38+randomAt(i),.065,i%3?'#60e4d6':'#d8fcd4',.018,i%4?tint:fire)
  // Warm segmented honey-amber reflections from Tanglefin's three portholes dancing toward the east quay.
  for(const [x,z] of [[-127,92],[-126,96.6],[-126,101]]){
    for(let i=0;i<30;i++){
      const t=.042+i*.0195, u=x+(-110.8-x)*t, v=z+(81.5-z)*t
-     const w=(.22+.46*rnd(i+z))*(1-.28*t), a=(rnd(i+x)-.5)*.48
+     const w=(.22+.46*randomAt(i+z))*(1-.28*t), a=(randomAt(i+x)-.5)*.48
      flash(u+a,v+a,w*1.48,.16,i%3?'#c97b38':'#e8923f',.025)
      if(i%5!==0)flash(u+a,v+a,w*1.08,.105,i%4?'#ffc938':'#fffab8',.032+.001*i,fire)
      if(i%3===0)flash(u+a*.4,v+a*.4,w*.56,.055,'#fffee0',.038+.001*i,fire)
@@ -209,13 +210,13 @@ function water(){
  // Soft coral-rose bounce reflections beneath both pink gangways & lavender glint beneath Quib's tender.
  for(const [z0,z1] of [[86.2,89.0],[98.0,97.5]]){
    for(let i=0;i<16;i++){
-     const t=.08+i*.054, u=-114.6+(-126.5+114.6)*t, v=z0+(z1-z0)*t+(rnd(i+z0)-.5)*.65
-     flash(u,v,.26+.28*rnd(i+41),.085,i%2?'#cf5e85':'#f28da4',.019)
+     const t=.08+i*.054, u=-114.6+(-126.5+114.6)*t, v=z0+(z1-z0)*t+(randomAt(i+z0)-.5)*.65
+     flash(u,v,.26+.28*randomAt(i+41),.085,i%2?'#cf5e85':'#f28da4',.019)
    }
  }
  for(let i=0;i<12;i++){
-   const u=-119.2+(rnd(i+301)-.5)*2.2, v=83.6+(rnd(i+331)-.5)*3.4
-   flash(u,v,.24+.22*rnd(i+351),.075,i%3?'#7a57b2':'#ffcf54',.02,i%4===0?fire:tint)
+   const u=-119.2+(randomAt(i+301)-.5)*2.2, v=83.6+(randomAt(i+331)-.5)*3.4
+   flash(u,v,.24+.22*randomAt(i+351),.075,i%3?'#7a57b2':'#ffcf54',.02,i%4===0?fire:tint)
  }
  // Scalloped waterline foam edging along the Berth 6 pontoon & east quay pilings.
  for(let i=0;i<26;i++){
@@ -229,7 +230,7 @@ function water(){
 }
 function wake(x,z,r,d,angle=0,bow=false){
  for(let k=0;k<2;k++)for(let i=0;i<32;i++){
-   if(rnd(i+k*45+x)<.2+k*.28)continue
+   if(randomAt(i+k*45+x)<.2+k*.28)continue
    const p=(n,m)=>{
      const a=n*tau/32,u=(r+m)*cos(a),v=(d+m)*sin(a)
      return [x+cos(angle)*u-sin(angle)*v,WY+.048+k*.006,z+sin(angle)*u+cos(angle)*v]
@@ -1214,11 +1215,11 @@ function sister(x,y,z){ // a small airborne sister carrier far off, trailing pin
 function life(){
  // sharp four-point glints scattered over the open water, clear of the gangway spans and the hull shadow
  for(let i=0;i<70;i++){
-   const x=X0+2+rnd(i+4001)*33,z=Z0+2+rnd(i+4101)*28
+   const x=X0+2+randomAt(i+4001)*33,z=Z0+2+randomAt(i+4101)*28
    if(Math.hypot((x-HX)/6.5,(z-HZ-1.5)/11.5)<1)continue
    if(Math.abs(z-86.5+(x+114.6)*.2)<1.4&&x<-114&&x>-128)continue
    if(Math.abs(z-98)<1.4&&x<-114&&x>-128)continue
-   star(x,z,.34+rnd(i+4201)*.5,i%3?'#e6fffb':i%2?'#fff3b0':'#9ff6ff',WY+.045+.001*(i%5))
+   star(x,z,.34+randomAt(i+4201)*.5,i%3?'#e6fffb':i%2?'#fff3b0':'#9ff6ff',WY+.045+.001*(i%5))
  }
  // spare buoys in the calm pocket between the two spans, and tiny round floats near the pontoon
  for(const [x,z,c] of [[-118.4,92.6,MINT],[-122.4,93.8,CORAL],[-117.2,95.4,AMB]])buoy(x,z,c)

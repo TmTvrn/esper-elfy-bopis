@@ -1,9 +1,10 @@
 // The park's own paving, laid where people go: flags in three warm tones between violet kerb stones, with low lamps.
 // Every path is 2.4 m clear and flush; where one meets another its kerb stops, so a chair or a pushchair rolls through.
-import {mix,sin} from '../core/prop-kit.mjs'
+import {mix} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
+import {randomAt2} from '../core/random.mjs'
 
-const h=(a,b=0)=>{const t=sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)}
+
 export const HALF=1.2
 // [x, y, z] along each way. Heights ramp no steeper than 1 in 20.
 export const WAYS={
@@ -28,7 +29,7 @@ function lay(b,name,pts,{lamps=true}={}){
  for(let i=0;i+1<L.length;i++){
   const p=L[i],q=L[i+1],[nx,nz]=N[i],[mx,mz]=N[i+1],at=(s,o,up=0)=>s?[q[0]+mx*o,q[1]+up,q[2]+mz*o]:[p[0]+nx*o,p[1]+up,p[2]+nz*o]
   const cut=[-HALF,-.4+(i%2?.24:-.1),.42+(i%3?.12:-.2),HALF]
-  for(let j=0;j<3;j++){const c=mix(['#e2a987','#c98f86','#eec09a','#b98a9a'][Math.floor(h(i,j)*4)],'#fff1dc',h(j,i)*.2),e=.03
+  for(let j=0;j<3;j++){const c=mix(['#e2a987','#c98f86','#eec09a','#b98a9a'][Math.floor(randomAt2(i,j)*4)],'#fff1dc',randomAt2(j,i)*.2),e=.03
    b.tri(at(0,cut[j]+e),at(1,cut[j+1]-e),at(0,cut[j+1]-e),{c});b.tri(at(0,cut[j]+e),at(1,cut[j]+e),at(1,cut[j+1]-e),{c})}
   b.tri(at(0,-HALF,-.008),at(1,HALF,-.008),at(0,HALF,-.008),{c:'#8d6072'});b.tri(at(0,-HALF,-.008),at(1,-HALF,-.008),at(1,HALF,-.008),{c:'#8d6072'})
   for(const s of [-1,1]){const u=at(0,s*(HALF+.11)),v=at(1,s*(HALF+.11)),x=(u[0]+v[0])/2,z=(u[2]+v[2])/2,l=Math.hypot(v[0]-u[0],v[2]-u[2])

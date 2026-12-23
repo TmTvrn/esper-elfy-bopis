@@ -2,7 +2,8 @@
 // One great wheel turns, two pinions run against it, a glass pendulum swings below, and all of it runs on by a full turn when the hour strikes.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {LANDS} from '../../style/lands.mjs'
-import {hero,mover,spin,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {hero,mover,spin,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const X=-39.96,Z=41.22,L=LANDS.clock,DARK='#0b2a30',DEEP='#123f42',CREAM='#fff0d0',WARM='#ffd58a',GEMS=['#ff8a5c','#ffd24a','#5ff0c8','#59b8ff','#c79bff']
 // place(b,fn): local x runs along the wall, -z comes out of it
 const wall=(b,y,fn)=>b.at(X,TOP+y,Z,PI/2,fn)

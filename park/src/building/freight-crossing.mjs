@@ -6,6 +6,7 @@ import {ctx} from '../core/scene-context.mjs'
 import {PI} from '../core/prop-kit.mjs'
 import {fit} from '../style/walls.mjs'
 import {board} from '../style/signage.mjs'
+import {ease01} from '../core/math.mjs'
 
 /** Where the lamps stand: x, z and the way the front looks. Both sides show the same. */
 export const LAMPS=[[-62.26,77.3,PI/4],[-83.7,70.55,-PI/2]],LAMP_Y=2.78
@@ -44,9 +45,9 @@ export function clearance(trains){
  const n=Math.round(LAP/STEP),free=Array.from({length:n},(_,i)=>!busy(i*LAP/n)),starts=[]
  for(let i=0;i<n;i++)if(free[i]&&!free[(i+n-1)%n]){let k=1;while(k<n&&free[(i+k)%n])k++;if(k*LAP/n>=SURE+DROP+2)starts.push((i*LAP/n+SURE)%LAP)}
  if(!starts.length)return null
- const mod=v=>((v%LAP)+LAP)%LAP,ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+ const mod=v=>((v%LAP)+LAP)%LAP
  return {starts,busy,LAP,at(t){
    let u=1e9,next=1e9;for(const s of starts){u=Math.min(u,mod(t-s));next=Math.min(next,mod(s-t))}
-   return {u,next,lamp:next<1?ease((1-next)/.5):u<DROP?1:1-ease((u-DROP)/.5)}
+   return {u,next,lamp:next<1?ease01((1-next)/.5):u<DROP?1:1-ease01((u-DROP)/.5)}
  }}
 }

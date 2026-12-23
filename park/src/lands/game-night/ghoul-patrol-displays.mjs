@@ -11,7 +11,9 @@ import mgLogo from '../../../assets/logos/mothgoo-logo.png?inline'
 import mgWord from '../../../assets/logos/mothgoo-word.png?inline'
 import gpHead from '../../../assets/logos/ghoulpatrol-header.jpg?inline'      // N42, Neon study, O ring recentred to 65%/72%
 import dvLid from '../../../assets/logos/doodlevolt-lid.jpg?inline'           // N43, 2.44:1
-import pmHead from '../../../assets/logos/peppermoon-header.jpg?inline'       // N51, 2:1
+import pmHead from '../../../assets/logos/peppermoon-header.jpg?inline'
+import {roundedRectPath} from '../../core/canvas.mjs'       // N51, 2:1
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const PI=Math.PI
 const LV=ctx.D.levels
@@ -32,13 +34,13 @@ function canvasMat(key,cw,ch,draw,alpha=true){
 // Runtime copies of two crops of the B1 Mothgoo master (logos/mothgoo-logo.png 512 px, mothgoo-word.png 256 px), inlined by Vite.
 const loader=new T.TextureLoader(), texes=new Map()
 function texture(url){
- if(!texes.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texes.set(url,t)}
+ if(!texes.has(url)){const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texes.set(url,t)}
  return texes.get(url)
 }
 const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
 const BLACK='"Arial Black","Trebuchet MS",Verdana,sans-serif'
 const SERIF='Georgia,"Times New Roman",serif'
-const rr=(a,x,y,w,h,r)=>{a.beginPath();a.moveTo(x+r,y);a.arcTo(x+w,y,x+w,y+h,r);a.arcTo(x+w,y+h,x,y+h,r);a.arcTo(x,y+h,x,y,r);a.arcTo(x,y,x+w,y,r);a.closePath()}
+
 function star(a,cx,cy,r,r2,pts=5,rot=-PI/2){a.beginPath();for(let i=0;i<pts*2;i++){const rad=i%2?r2:r,an=rot+i*PI/pts;a.lineTo(cx+rad*cos(an),cy+rad*sin(an))};a.closePath()}
 function bolt(a,x,y,s,c,o='#14101e'){a.beginPath();a.moveTo(x+.1*s,y-.5*s);a.lineTo(x-.28*s,y+.06*s);a.lineTo(x-.02*s,y+.06*s);a.lineTo(x-.14*s,y+.52*s);a.lineTo(x+.3*s,y-.1*s);a.lineTo(x+.04*s,y-.1*s);a.closePath();a.fillStyle=c;a.fill();if(o){a.lineWidth=s*.07;a.strokeStyle=o;a.lineJoin='round';a.stroke()}}
 
@@ -70,14 +72,14 @@ function ncFace(a,W,H){
 function ncCard(a,W,H){      // the master's blister card: plum card, lime keyline, crescent, stars, dripping title, clear moth blister, lime MOTHGOO
  const g=a.createLinearGradient(0,0,0,H)
  g.addColorStop(0,'#210844');g.addColorStop(.5,'#371066');g.addColorStop(1,'#1c0638')
- a.fillStyle=g;rr(a,0,0,W,H,H*.045);a.fill()
- a.strokeStyle='#c2ff2e';a.lineWidth=H*.015;rr(a,H*.02,H*.02,W-H*.04,H-H*.04,H*.035);a.stroke()
- a.strokeStyle='rgba(232,140,255,.45)';a.lineWidth=H*.006;rr(a,H*.042,H*.042,W-H*.084,H-H*.084,H*.024);a.stroke()
+ a.fillStyle=g;roundedRectPath(a,0,0,W,H,H*.045);a.fill()
+ a.strokeStyle='#c2ff2e';a.lineWidth=H*.015;roundedRectPath(a,H*.02,H*.02,W-H*.04,H-H*.04,H*.035);a.stroke()
+ a.strokeStyle='rgba(232,140,255,.45)';a.lineWidth=H*.006;roundedRectPath(a,H*.042,H*.042,W-H*.084,H-H*.084,H*.024);a.stroke()
  a.fillStyle='#e6ff66';for(const [x,y,r] of [[.14,.2,.02],[.86,.18,.018],[.82,.34,.016],[.17,.35,.015],[.14,.83,.014],[.86,.83,.014]])star(a,W*x,H*y,H*r,H*r*.32,4),a.fill()
  // subtle skull dot & lightning micro-emblems at top corners
  a.fillStyle='#c8ff28';a.beginPath();a.arc(W*.13,H*.095,H*.018,0,tau);a.fill()
  bolt(a,W*.87,H*.095,H*.046,'#e8ff42',null)
- a.fillStyle='rgba(20,6,38,.78)';rr(a,W*.1,H*.84,W*.8,H*.11,H*.02);a.fill()
+ a.fillStyle='rgba(20,6,38,.78)';roundedRectPath(a,W*.1,H*.84,W*.8,H*.11,H*.02);a.fill()
  a.strokeStyle='rgba(235,215,255,.82)';a.lineWidth=H*.01;a.beginPath();a.moveTo(W*.3,H*.3);a.bezierCurveTo(W*.1,H*.3,W*.02,H*.5,W*.06,H*.68);a.bezierCurveTo(W*.1,H*.8,W*.3,H*.82,W*.5,H*.78);a.bezierCurveTo(W*.7,H*.82,W*.9,H*.8,W*.94,H*.68);a.bezierCurveTo(W*.98,H*.5,W*.9,H*.3,W*.7,H*.3);a.bezierCurveTo(W*.6,H*.34,W*.4,H*.34,W*.3,H*.3);a.stroke()
 }
 // Footprints for the floor trail: crisp paired glowing lime slime rings.
@@ -93,7 +95,7 @@ function prints(a,W,H){
 // ---- Peppermoon (#292 logo: cream script on plum, navy moon disc, crimson poppy, stars) -------------------------------
 function pmLogo(a,W,H){
  a.clearRect(0,0,W,H)
- a.fillStyle='#4a1f4a';rr(a,W*.03,H*.2,W*.94,H*.62,H*.1);a.fill()
+ a.fillStyle='#4a1f4a';roundedRectPath(a,W*.03,H*.2,W*.94,H*.62,H*.1);a.fill()
  a.fillStyle='#16224f';a.beginPath();a.arc(W*.5,H*.3,H*.28,0,tau);a.fill()
  a.fillStyle='#f4ead2';a.beginPath();a.arc(W*.58,H*.27,H*.2,0,tau);a.fill();a.fillStyle='#16224f';a.beginPath();a.arc(W*.65,H*.24,H*.19,0,tau);a.fill()
  a.fillStyle='#f4ead2';star(a,W*.46,H*.22,H*.08,H*.015,4);a.fill()
@@ -110,12 +112,12 @@ function starTag(a,W,H){
 
 // ---- Archways (#294): chunky lime lettering, stone outline ----------------------------------------------------------
 function awWord(a,W,H){
- a.fillStyle='#2b2f38';rr(a,0,0,W,H,H*.2);a.fill()
+ a.fillStyle='#2b2f38';roundedRectPath(a,0,0,W,H,H*.2);a.fill()
  a.textAlign='center';a.textBaseline='middle';a.lineJoin='round';a.font=`900 ${H*.66}px ${BLACK}`
  a.strokeStyle='#14161c';a.lineWidth=H*.16;a.strokeText('ARCHWAYS',W/2,H*.52,W*.92);a.fillStyle='#a8dd2a';a.fillText('ARCHWAYS',W/2,H*.52,W*.92)
  a.fillStyle='rgba(255,255,255,.28)';a.fillRect(W*.06,H*.26,W*.88,H*.04)
 }
-function awTag(a,W,H){a.fillStyle='#e8e4d8';rr(a,0,0,W,H,H*.2);a.fill();a.fillStyle='#2b2f38';a.font=`900 ${H*.3}px ${FONT}`;a.textAlign='center';a.textBaseline='middle';a.fillText('ROLLER BOT',W/2,H*.35,W*.9);a.font=`700 ${H*.2}px ${FONT}`;a.fillStyle='#e8751a';a.fillText('follows the path',W/2,H*.7,W*.9)}
+function awTag(a,W,H){a.fillStyle='#e8e4d8';roundedRectPath(a,0,0,W,H,H*.2);a.fill();a.fillStyle='#2b2f38';a.font=`900 ${H*.3}px ${FONT}`;a.textAlign='center';a.textBaseline='middle';a.fillText('ROLLER BOT',W/2,H*.35,W*.9);a.font=`700 ${H*.2}px ${FONT}`;a.fillStyle='#e8751a';a.fillText('follows the path',W/2,H*.7,W*.9)}
 
 // ---- Doodlevolt (#298/#299: black case, graffiti letters in every colour, lightning O, crown doodle) ------------------
 function dvLogo(a,W,H){
@@ -153,7 +155,7 @@ function poLogo(a,W,H,sub,ops,oplate='#16224a'){
  // crack lines and the star in the first O of OPS
  a.strokeStyle='rgba(60,40,20,.55)';a.lineWidth=2.5;a.beginPath();a.moveTo(W*.1,H*.2);a.lineTo(W*.16,H*.34);a.lineTo(W*.13,H*.46);a.moveTo(W*.3,H*.15);a.lineTo(W*.33,H*.3);a.stroke()
  a.fillStyle='#14101e';star(a,W*.545,H*.34,H*.09,H*.035,5);a.fill()
- a.fillStyle='#16224a';rr(a,W*.2,H*.66,W*.6,H*.24,H*.05);a.fill();a.strokeStyle='#8f98ab';a.lineWidth=H*.025;a.stroke()
+ a.fillStyle='#16224a';roundedRectPath(a,W*.2,H*.66,W*.6,H*.24,H*.05);a.fill();a.strokeStyle='#8f98ab';a.lineWidth=H*.025;a.stroke()
  a.fillStyle='#efe4cc';a.font=`900 ${H*.15}px ${BLACK}`;a.fillText(sub,W*.5,H*.78,W*.54)
 }
 function poStarTop(a,W,H){a.clearRect(0,0,W,H);a.fillStyle='#8a1010';a.beginPath();a.arc(W/2,H/2,W*.48,0,tau);a.fill();a.fillStyle='#e03030';a.beginPath();a.arc(W/2,H/2,W*.42,0,tau);a.fill();a.fillStyle='#ffd23a';star(a,W/2,H/2,W*.3,W*.12,5);a.fill()}
@@ -165,7 +167,7 @@ function poSmileStar(a,W,H){
  a.beginPath();a.arc(W*.5,H*.58,W*.1,.1,PI-.1);a.closePath();a.fillStyle='#1c2a0c';a.fill()
 }
 function poPlacard(a,W,H){
- a.fillStyle='#16224a';rr(a,0,0,W,H,H*.12);a.fill();a.strokeStyle='#e03030';a.lineWidth=H*.05;a.stroke()
+ a.fillStyle='#16224a';roundedRectPath(a,0,0,W,H,H*.12);a.fill();a.strokeStyle='#e03030';a.lineWidth=H*.05;a.stroke()
  a.fillStyle='#efe4cc';a.textAlign='center';a.textBaseline='middle';a.font=`900 ${H*.28}px ${BLACK}`;a.fillText('WORKING SAMPLE',W/2,H*.3,W*.9)
  a.font=`700 ${H*.17}px ${FONT}`;a.fillStyle='#ffd23a';a.fillText('1 CRANK THE STACK DOWN   2 PRESS THE STAR',W/2,H*.6,W*.94)
  a.fillStyle='#8f98ab';a.fillText('STAND CLEAR, IT POPS UP',W/2,H*.83,W*.9)
@@ -173,14 +175,14 @@ function poPlacard(a,W,H){
 
 // ---- Oddbean Learning Goods (#315): cream tray, each letter a different tactile slider ------------------------------
 function obPanel(a,W,H){
- a.fillStyle='#efe6d0';rr(a,0,0,W,H,H*.05);a.fill();a.strokeStyle='#d8cdb0';a.lineWidth=H*.02;a.stroke()
- a.fillStyle='#f6efdc';rr(a,W*.04,H*.2,W*.92,H*.44,H*.04);a.fill()
+ a.fillStyle='#efe6d0';roundedRectPath(a,0,0,W,H,H*.05);a.fill();a.strokeStyle='#d8cdb0';a.lineWidth=H*.02;a.stroke()
+ a.fillStyle='#f6efdc';roundedRectPath(a,W*.04,H*.2,W*.92,H*.44,H*.04);a.fill()
  const L=[['O','#7a2f84'],['d','#1a9c8c'],['d','#f26a1f'],['b','#2a5ad6'],['e','#f5c21a'],['a','#d83a62'],['n','#1a9c8c']]
  a.textAlign='center';a.textBaseline='alphabetic';a.lineJoin='round';a.font=`900 ${H*.4}px ${FONT}`
  L.forEach(([c,col],i)=>{const x=W*(.13+i*.123);a.strokeStyle='rgba(0,0,0,.25)';a.lineWidth=H*.04;a.strokeText(c,x+3,H*.6+3);a.fillStyle=col;a.fillText(c,x,H*.6);a.strokeStyle='rgba(255,255,255,.4)';a.lineWidth=H*.01;a.strokeText(c,x-2,H*.585)})
  // slider slots and beads
- for(const [x,c] of [[.1,'#f5c21a'],[.23,'#f26a1f'],[.36,'#d83a62'],[.49,'#2a5ad6'],[.62,'#d83a62'],[.75,'#f26a1f'],[.88,'#f5c21a']]){a.fillStyle='rgba(0,0,0,.18)';rr(a,W*x-4,H*.26,8,H*.3,4);a.fill();a.fillStyle=c;a.beginPath();a.arc(W*x,H*(.32+((x*13)%.1)*2),H*.04,0,tau);a.fill()}
- a.fillStyle='#f6efdc';rr(a,W*.05,H*.72,W*.9,H*.2,H*.1);a.fill();a.strokeStyle='#d8cdb0';a.stroke()
+ for(const [x,c] of [[.1,'#f5c21a'],[.23,'#f26a1f'],[.36,'#d83a62'],[.49,'#2a5ad6'],[.62,'#d83a62'],[.75,'#f26a1f'],[.88,'#f5c21a']]){a.fillStyle='rgba(0,0,0,.18)';roundedRectPath(a,W*x-4,H*.26,8,H*.3,4);a.fill();a.fillStyle=c;a.beginPath();a.arc(W*x,H*(.32+((x*13)%.1)*2),H*.04,0,tau);a.fill()}
+ a.fillStyle='#f6efdc';roundedRectPath(a,W*.05,H*.72,W*.9,H*.2,H*.1);a.fill();a.strokeStyle='#d8cdb0';a.stroke()
  const cols=['#7a2f84','#1a9c8c','#f26a1f','#2a5ad6','#f5c21a','#d83a62']
  a.font=`900 ${H*.11}px ${FONT}`;a.textBaseline='middle';a.textAlign='left'
  const str='LEARNING GOODS';let tw=0;const ws=[...str].map(c=>a.measureText(c).width+H*.012);tw=ws.reduce((u,v)=>u+v,0);let x=W*.5-tw/2+W*.03;[...str].forEach((c,k)=>{a.fillStyle=cols[k%6];a.fillText(c,x,H*.82);x+=ws[k]})
@@ -190,7 +192,7 @@ function obPanel(a,W,H){
 
 // ---- small plates and headers -----------------------------------------------------------------------------------------
 function header(a,W,H,txt,fg,bg,rim,sub){
- a.fillStyle=bg;rr(a,0,0,W,H,H*.18);a.fill();a.lineWidth=H*.07;a.strokeStyle=rim;a.stroke()
+ a.fillStyle=bg;roundedRectPath(a,0,0,W,H,H*.18);a.fill();a.lineWidth=H*.07;a.strokeStyle=rim;a.stroke()
  a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font=`900 ${H*(sub?.5:.62)}px ${BLACK}`
  a.fillText(txt,W*.5,H*(sub?.38:.52),W*.9)
  if(sub){a.font=`700 ${H*.22}px ${FONT}`;a.fillStyle=rim;a.fillText(sub,W*.5,H*.76,W*.9)}

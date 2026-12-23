@@ -3,11 +3,12 @@
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
 import {OUT} from './landscape-kit.mjs'
+import {randomAt2} from '../core/random.mjs'
 
 export const EYE=[-49,-50]
 // The walk is 2.4 m wide from its mouth on the north side to the pavilion, so a chair goes all the way in.
 const KX=1.1,PITCH=3.4,R0=4,TURNS=1.4,END=TURNS*tau,TAIL=.7,LAST=END+TAIL,MOUTH=1.72
-const h=(a,b=0)=>{const t=sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)}
+
 const TIDES=[['#35c9c2','#a8f4e6'],['#a46be0','#dcbcff'],['#ff6f7f','#ffc2b4'],['#ffc832','#fff0a0']]
 
 export function spiral(){
@@ -33,7 +34,7 @@ export function spiral(){
     for(const [w,open_,flip] of [[t,open(t-.11)||t===0,true],[u,open(u)||u>=LAST,false]])if(open_)for(let j=1;j<SHAPE.length-1;j++){const P=q=>at(w,MID+SHAPE[q][0]*.85,SHAPE[q][1]*tall(w));flip?face(P(0),P(j+1),P(j),{c:green}):face(P(0),P(j),P(j+1),{c:green})}
     // flower heads
     const n=Math.round(d*(R0+PITCH*t/tau+MID)*1.05*11)
-    for(let i=0;i<n;i++){const s=h(t,i),o=(h(i,t)-.5)*.68,w=t+s*d,[x,,z]=at(w,MID+o,0),y=tall(w)*(1-Math.abs(o)*.6)+.03+h(s,i)*.13,r=.06+h(i,s)*.05
+    for(let i=0;i<n;i++){const s=randomAt2(t,i),o=(randomAt2(i,t)-.5)*.68,w=t+s*d,[x,,z]=at(w,MID+o,0),y=tall(w)*(1-Math.abs(o)*.6)+.03+randomAt2(s,i)*.13,r=.06+randomAt2(i,s)*.05
      const col=i%7===0?'#ffffff':i%3===0?l:c,top=[x,y+r*.75,z],P=m=>[x+cos(m*PI/2+s*6)*r,y,z+sin(m*PI/2+s*6)*r]
      for(let m=0;m<4;m++){face(top,P(m),P(m+1),{c:col});face(top,P(m+1),P(m),{c:col})}}
    }

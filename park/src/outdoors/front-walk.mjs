@@ -10,15 +10,18 @@ import l00BorderRoughUrl from '../../assets/materials/entrance-paving/l00-border
 import l00RailBaseUrl from '../../assets/materials/entrance-paving/l00-rail-base-512x32.webp?inline'
 import l00RailNormUrl from '../../assets/materials/entrance-paving/l00-rail-normal-512x32.png?inline'
 import l00RailRoughUrl from '../../assets/materials/entrance-paving/l00-rail-roughness-512x32.webp?inline'
+import {addScaled,cross} from '../core/points.mjs'
+import {aroundCircle} from '../core/lists.mjs'
+import {requestRedraw} from '../core/redraw.mjs'
 
 const pi=Math.PI, gold='#ed9236', honey='#ffcb54', light='#fff392', bronze='#994632', ink='#291b42', deep='#182d54', teal='#147982', mint='#4ff7da', pearl='#fffadd'
-const plus=(p,v,s=1)=>p.map((x,i)=>x+v[i]*s)
-const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+
+
 const unit=v=>{const r=Math.hypot(...v)||1;return v.map(x=>x/r)}
-const diff=(a,b)=>plus(a,b,-1)
-const mid=(a,b,u=.5)=>plus(a,diff(b,a),u)
+const diff=(a,b)=>addScaled(a,b,-1)
+const mid=(a,b,u=.5)=>addScaled(a,diff(b,a),u)
 const up=[0,1,0], seams=[-1,1]
-const seq=(n,f)=>Array.from({length:n},(_,i)=>f(tau*i/n,i))
+
 
 export function arrival(){
  const site=ctx.group('Site')
@@ -44,7 +47,7 @@ export function arrival(){
  }
  // Grounded, softly feathered apricot penumbra and tighter violet contact.
  function shade(x,z,w,d,y=.014,opacity=.48,col='#341847'){
-   const ring=seq(12,a=>[x+w*cos(a),y,z+d*sin(a)])
+   const ring=aroundCircle(12,a=>[x+w*cos(a),y,z+d*sin(a)])
    for(let i=0;i<12;i++){
      shadowPos.push(x,y,z,...ring[i],...ring[(i+1)%12])
      shadowColor.push(...rgb(col),opacity,...rgb(col),0,...rgb(col),0)
@@ -61,7 +64,7 @@ export function arrival(){
  function lathe([x,y,z],table,n=9){
    let prev,last,col
    for(let [h,w,d,c,u=0,v=0] of table){
-     const p=[x+u,y+h,z+v],ring=seq(n,a=>plus(p,[cos(a)*w,0,sin(a)*d]))
+     const p=[x+u,y+h,z+v],ring=aroundCircle(n,a=>addScaled(p,[cos(a)*w,0,sin(a)*d]))
      if(prev){
        if(!w)prev.forEach((q,i)=>tri(q,prev[(i+1)%n],p,col,tone(col,.72+.24*cos(i*tau/n)),c))
        else if(!last)ring.forEach((q,i)=>tri(q,ring[(i+1)%n],prev[0],c,tone(c,.78),col))
@@ -79,13 +82,13 @@ export function arrival(){
      const p=path[i],t=unit(diff(path[Math.min(i+1,path.length-1)],path[Math.max(0,i-1)]))
      const u=unit(cross(t,normal||(Math.abs(t[1])>.93?[1,0,0]:up))),v=cross(u,t)
      normal=v
-     const ring=seq(n,a=>plus(plus(p,u,cos(a)*r),v,sin(a)*r))
+     const ring=aroundCircle(n,a=>addScaled(addScaled(p,u,cos(a)*r),v,sin(a)*r))
      if(prev)skin(prev,ring,c)
      prev=ring
    }
  }
  function blade(root,tip,span,c,edge=light,bulge=[0,0,-.08]){
-   const m=plus(mid(root,tip,.42),bulge), l=plus(m,span),r=plus(m,span,-1),vein=plus(m,bulge)
+   const m=addScaled(mid(root,tip,.42),bulge), l=addScaled(m,span),r=addScaled(m,span,-1),vein=addScaled(m,bulge)
    for(const [j,b] of [l,r].entries()){
      const side=tone(c,j?.52:.95)
      tri(root,b,vein,tone(c,.36),side,edge)
@@ -95,22 +98,22 @@ export function arrival(){
  }
  function cutBox([x,y,z],w,h,d,c){
    const v=([a,b,e])=>[x+a*w*.5,y+b*h*.5,z+e*d*.5]
-   const a=[[1,-1,1],[1,-1,-1],[-1,-1,-1],[-1,-1,1]].map(v),b=a.map(p=>plus(p,up,h))
+   const a=[[1,-1,1],[1,-1,-1],[-1,-1,-1],[-1,-1,1]].map(v),b=a.map(p=>addScaled(p,up,h))
    skin(a,b,tone(c,.72),c)
    quad(...a,tone(c,.55));quad(...b,tone(c,1.25))
  }
  function jewel(p,s,c=pearl){oval(p,s,s*1.14,s,c,pearl,5)}
  function eye(p,w,dx=0){
    oval(p,w,1.26*w,w*.82,'#140e28','#382941',10)
-   oval(plus(p,[-w*.23+dx,w*.54,-w*.68]),w*.32,w*.36,w*.24,pearl,'#ffffff',6)
-   oval(plus(p,[w*.23+dx,-w*.31,-w*.75]),w*.14,w*.14,w*.14,mint,pearl,5)
+   oval(addScaled(p,[-w*.23+dx,w*.54,-w*.68]),w*.32,w*.36,w*.24,pearl,'#ffffff',6)
+   oval(addScaled(p,[w*.23+dx,-w*.31,-w*.75]),w*.14,w*.14,w*.14,mint,pearl,5)
  }
  // Five-sided pointed quartz crystal prism for split geode cavities and cliff mineral blooms.
  function crystal(root,dir,r,len,lo='#46186e',midC='#b457f5',tipC='#fff2fd'){
    const d=unit(dir),u=unit(cross(d,Math.abs(d[1])>.9?[1,0,0]:up)),v=cross(u,d)
-   const base=seq(5,a=>plus(plus(root,u,cos(a)*r),v,sin(a)*r))
-   const shoulder=seq(5,a=>plus(plus(plus(root,d,len*.72),u,cos(a)*r*.84),v,sin(a)*r*.84))
-   const tip=plus(root,d,len)
+   const base=aroundCircle(5,a=>addScaled(addScaled(root,u,cos(a)*r),v,sin(a)*r))
+   const shoulder=aroundCircle(5,a=>addScaled(addScaled(addScaled(root,d,len*.72),u,cos(a)*r*.84),v,sin(a)*r*.84))
+   const tip=addScaled(root,d,len)
    for(let i=0;i<5;i++){
      const k=(i+1)%5, f=.72+.34*cos(tau*(i+.4)/5+1.1)
      quad(base[i],base[k],shoulder[k],shoulder[i],tone(lo,f),tone(lo,f*.9),tone(midC,f*1.05),tone(midC,f))
@@ -136,8 +139,8 @@ export function arrival(){
    for(let i=1;i<pts.length-1;i++){
      if(i%2===1){
        const q=pts[i]
-       pipe([q,plus(q,up,-.12*s)],.014,gold,3)
-       lantern(plus(q,up,-.44*s),s)
+       pipe([q,addScaled(q,up,-.12*s)],.014,gold,3)
+       lantern(addScaled(q,up,-.44*s),s)
      }else jewel(pts[i],.052,i%4===0?mint:honey)
    }
  }
@@ -180,7 +183,7 @@ export function arrival(){
    // L01 (#106): Outer arrival promenade segment (planZ in [-36, -15], 21 m long) in direct Three.js world coordinates (worldZ = -planZ, scale = +1).
    const loader=new T.TextureLoader()
    const l00Tex=(url,srgb,wrapT)=>{
-     const t=loader.load(url,()=>globalThis.study?.draw?.())
+     const t=loader.load(url,requestRedraw)
      t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace
      t.wrapS=T.RepeatWrapping;t.wrapT=wrapT;t.anisotropy=4
      return t
@@ -258,9 +261,9 @@ export function arrival(){
    const row=[-.585,-.525,-.435,0,.435,.525,.585].map(u=>p(u))
    if(last&&x>7.5){
      // Keep the continuation over the dock water supported, with a warm outer rim.
-     const q=p(-1.36),b=p(1.36),m=plus(last[0],diff(last[0],last[3]),1.407),e=plus(last[6],diff(last[6],last[3]),1.407)
-     quad(...[q,b,e,m].map(a=>plus(a,up,-.009)), '#e9a07b')
-     for(const [a,f] of [[q,m],[b,e]])quad(a,f,plus(f,up,-.22),plus(a,up,-.22),gold,honey,bronze,bronze)
+     const q=p(-1.36),b=p(1.36),m=addScaled(last[0],diff(last[0],last[3]),1.407),e=addScaled(last[6],diff(last[6],last[3]),1.407)
+     quad(...[q,b,e,m].map(a=>addScaled(a,up,-.009)), '#e9a07b')
+     for(const [a,f] of [[q,m],[b,e]])quad(a,f,addScaled(f,up,-.22),addScaled(a,up,-.22),gold,honey,bronze,bronze)
    }
    if(last)for(let j=0;j<6;j++){
      const c=[honey,deep,'#1ed9d7','#28efdf',deep,gold][j]
@@ -363,7 +366,7 @@ export function arrival(){
      return [s*(4.1+2.5*cos(a)),2.1+2.25*sin(a),-13.18-.18*sin(i*.5)]
    })
    pipe(scroll,.11,gold,6)
-   pipe(scroll.map(p=>plus(p,[0,.14,-.08])),.055,light,5)
+   pipe(scroll.map(p=>addScaled(p,[0,.14,-.08])),.055,light,5)
    jewel(scroll[8],.14,honey)
  }
  petal(0,3.87,-12.9,0,1.68,.95)
@@ -385,9 +388,9 @@ export function arrival(){
    const outline=[[-.85,0],[-1,.26],[-.64,.42],[-.97,.68],[-.72,.93],[-.28,1],[.5,.91],[1,.64],[.85,.33],[1,0]]
    const center=point(-.24,.59,.32)
    const ring=outline.map(([a,b],i)=>point(a,b,.16*cos(i*48)))
-   const lip=ring.map((q,i)=>plus(mid(q,center,.19),[0,0,-.26-.15*cos(17*i)]))
-   const mouth=lip.map(q=>mid(q,center,.34)),pit=mouth.map(q=>plus(mid(q,center,.31),[0,0,.55]))
-   const rear=ring.map(q=>plus(q,[0,-.14,2.25]))
+   const lip=ring.map((q,i)=>addScaled(mid(q,center,.19),[0,0,-.26-.15*cos(17*i)]))
+   const mouth=lip.map(q=>mid(q,center,.34)),pit=mouth.map(q=>addScaled(mid(q,center,.31),[0,0,.55]))
+   const rear=ring.map(q=>addScaled(q,[0,-.14,2.25]))
    for(let i=0;i<ring.length;i++){
      const k=(i+1)%ring.length
      const a=['#77547c','#483954','#835d96','#9683bd','#b698c2','#ffb184','#8d71ab','#504265','#69568b','#503654'][i]
@@ -397,20 +400,20 @@ export function arrival(){
      quad(lip[i],lip[k],mouth[k],mouth[i],a,tone(a,.62),'#ffd1e2','#c799cf')
      quad(mouth[i],mouth[k],pit[k],pit[i],'#b677df','#6c4399','#351359','#682178')
      tri(pit[i],pit[k],center,'#441c6b','#8627b2','#241145')
-     tri(rear[i],rear[k],plus(center,[0,0,2]),'#433957')
+     tri(rear[i],rear[k],addScaled(center,[0,0,2]),'#433957')
      if(i<5||i>6){
        const root=mid(pit[i],mouth[i],.45)
-       const aim=plus(diff(center,root),[0,.24,-1.05])
+       const aim=addScaled(diff(center,root),[0,.24,-1.05])
        crystal(root,aim,.16*w,.68+.28*(i%3),i%2?'#4f1a7c':'#62259a',i%3?'#c762ff':'#8a45e8',i%2?'#fff2ff':'#d4f8ff')
        if(i%2===0){
          const subRoot=mid(mouth[i],mouth[k],.5)
-         crystal(subRoot,plus(aim,[s*.22,.35,-.3]),.11*w,.46,'#5b1e8a','#e078ff','#fff6ff')
+         crystal(subRoot,addScaled(aim,[s*.22,.35,-.3]),.11*w,.46,'#5b1e8a','#e078ff','#fff6ff')
        }
      }
    }
    // Central hero amethyst cluster gleaming deep inside the split geode cavity.
    for(let m=0;m<3;m++){
-     const cRoot=plus(center,[s*(m-1)*.22*w,(m-1)*.28,-.05])
+     const cRoot=addScaled(center,[s*(m-1)*.22*w,(m-1)*.28,-.05])
      crystal(cRoot,[-s*.32,.18+.16*m,-1],.18*w,.88+.18*m,'#42146c','#c054ff','#ffefff')
    }
  }
@@ -468,7 +471,7 @@ export function arrival(){
          pipe(vine,.022,leaf[(k+i+30)%3],3)
          for(let m=1;m<6;m++){
            const q=vine[m],sd=(m+k)%2?1:-1
-           tri(q,plus(q,[.2*sd,.05,-.02]),plus(q,[.07*sd,-.26,-.02]),leaf[(m+k)%3],'#d8ff5a',leaf[(m+1)%3])
+           tri(q,addScaled(q,[.2*sd,.05,-.02]),addScaled(q,[.07*sd,-.26,-.02]),leaf[(m+k)%3],'#d8ff5a',leaf[(m+1)%3])
          }
          jewel(vine[5],.06+.02*(k%2),bloom[(k+i+31)%5])
        }
@@ -534,9 +537,9 @@ export function arrival(){
      const corners=[at(u-.27,4.01,1),at(u+.27,4.01,1),at(u+.27,3.38,-1.08),at(u-.27,3.38,-1.08)]
      quad(...corners,c,c,tone(c,1.18),tone(c,1.18))
      const [,,a,b]=corners, m=at(u,3.1,-1.08)
-     quad(a,b,plus(b,up,-.18),plus(a,up,-.18),c)
-     tri(plus(a,up,-.18),plus(b,up,-.18),m,c,c,honey)
-     pipe([plus(b,up,-.18),m,plus(a,up,-.18)],.024,honey,4)
+     quad(a,b,addScaled(b,up,-.18),addScaled(a,up,-.18),c)
+     tri(addScaled(a,up,-.18),addScaled(b,up,-.18),m,c,c,honey)
+     pipe([addScaled(b,up,-.18),m,addScaled(a,up,-.18)],.024,honey,4)
    }
    pipe([at(-3.02,3.4,-1.08),at(3.02,3.4,-1.08)],.052,honey)
    cutBox(at(0,.52,.18),5.68,1.04,1.24,bronze)
@@ -583,8 +586,8 @@ export function arrival(){
      }
      oval(head,.95,.6,.62,'#11a8ac',mint,12)
      for(const j of [-1,0,1]){
-       const p=plus(head,[j*.46,.1-j*j*.07,-.55+.11*j*j])
-       oval(p,.228,.246,.115,light,pearl);eye(plus(p,[.023,0,-.088]),.128)
+       const p=addScaled(head,[j*.46,.1-j*j*.07,-.55+.11*j*j])
+       oval(p,.228,.246,.115,light,pearl);eye(addScaled(p,[.023,0,-.088]),.128)
      }
      // Wide cheerful grinning mouth with bright cream tooth strip.
      pipe([at(-1.68,2.01,-.69),at(-1.39,1.88,-.75),at(-1.08,1.86,-.76),at(-.74,2.03,-.69)],.058,ink)
@@ -648,11 +651,11 @@ export function arrival(){
    pipe([[x,y,z],[x+.12*r,y+.74*r,z],p],.05*r,'#78b822',4)
    lathe(p,[[-.15*r,0,0,'#9c1e48'],[.19*r,.35*r,.35*r,'#fa406c'],[.37*r,.48*r,.48*r,'#ff9b5c'],[.22*r,0,0,'#8d1f52']],7)
    for(let i=0;i<6;i++){
-     const a=i*tau/6+.3, rimPt=plus(p,[cos(a)*.52,.36,sin(a)*.52],r)
-     blade(plus(p,[cos(a)*.14,.14,sin(a)*.14],r),rimPt,[-sin(a)*.16*r,.06*r,cos(a)*.16*r],'#f94572','#ffbe7d',[0,.12*r,0])
+     const a=i*tau/6+.3, rimPt=addScaled(p,[cos(a)*.52,.36,sin(a)*.52],r)
+     blade(addScaled(p,[cos(a)*.14,.14,sin(a)*.14],r),rimPt,[-sin(a)*.16*r,.06*r,cos(a)*.16*r],'#f94572','#ffbe7d',[0,.12*r,0])
    }
    for(let i=0;i<5;i++){
-     const a=i*tau/5,top=plus(p,[cos(a)*.24,.49+.11*sin(i),sin(a)*.24],r)
+     const a=i*tau/5,top=addScaled(p,[cos(a)*.24,.49+.11*sin(i),sin(a)*.24],r)
      pipe([p,top],.022*r,honey,3)
      jewel(top,.065*r,light)
    }
@@ -666,7 +669,7 @@ export function arrival(){
    pipe(curl,.076*r,'#c5e82a')
    for(let i=1;i<curl.length-1;i++){
      const m=mid(curl[i-1],curl[i]),v=unit(diff(curl[i],curl[i-1]))
-     blade(m,plus(curl[i],[-v[1],v[0],0],r*(.29-.011*i)),[0,0,r*.23],'#5d9c1b','#f8ff52',[.03,.05,-.04])
+     blade(m,addScaled(curl[i],[-v[1],v[0],0],r*(.29-.011*i)),[0,0,r*.23],'#5d9c1b','#f8ff52',[.03,.05,-.04])
    }
  }
  // Layered dark-jade folded trees with candle-yellow bud crowns stepping up the right mountain cove.
@@ -731,8 +734,8 @@ export function arrival(){
      const sp=[px+ox,oy,pz+oz]
      oval(sp,.27*sr,.24*sr,.23*sr,'#6db322','#d0ff58')
      for(let s of seams){
-       eye(plus(sp,[(.095*s+.065)*sr,.038*sr,-.193*sr]),.054*sr)
-       blade(plus(sp,[0,.12*sr,0]),plus(sp,[.38*s*sr,.47*sr,0]),[0,.098*sr,.04*sr],teal,mint)
+       eye(addScaled(sp,[(.095*s+.065)*sr,.038*sr,-.193*sr]),.054*sr)
+       blade(addScaled(sp,[0,.12*sr,0]),addScaled(sp,[.38*s*sr,.47*sr,0]),[0,.098*sr,.04*sr],teal,mint)
      }
    }
  }
@@ -768,7 +771,7 @@ export function arrival(){
      const root=p(.108*u,.86,.114*v),end=p(.615*u,.29+.15*cos(a*2)-.075*(i%2),.46*v)
      const w=[-.147*r*v,0,.15*r*u],bend=[u*.079*r,.057*r,v*.093*r]
      blade(root,end,w,c,l,bend)
-     pipe([plus(mid(root,end,.42),plus(bend,w)),end,plus(mid(root,end,.42),plus(bend,w,-1))],.0088*r,l,3)
+     pipe([addScaled(mid(root,end,.42),addScaled(bend,w)),end,addScaled(mid(root,end,.42),addScaled(bend,w,-1))],.0088*r,l,3)
    }
  }
  // Violet companion with a long split crest, gold-dipped saffron capelet, magenta notched cloak and ticket satchel.
@@ -839,7 +842,7 @@ export function arrival(){
      const a=-1.05+i*.52,u=-cos(a),v=sin(a)
      const hemPt=p(.52*u,.36,.38*v)
      jewel(hemPt,.042,honey)
-     pipe([plus(hemPt,[-.06,-.03,0]),plus(hemPt,[0,.05,0]),plus(hemPt,[.06,-.03,0])],.012,light,3)
+     pipe([addScaled(hemPt,[-.06,-.03,0]),addScaled(hemPt,[0,.05,0]),addScaled(hemPt,[.06,-.03,0])],.012,light,3)
    }
    oval(p(.054,1),.297,.283,.271,'#ff6967','#ffc085',10)
    for(let j=0;j<3;j++)
@@ -858,13 +861,13 @@ export function arrival(){
    shade(q[0],q[2],.4,.22,.02,.65,mint)
    lathe(q,[[.05,0,0,pearl],[.085,.19,.14,mint],[.125,.24,.17,teal],[.172,.29,.185,bronze],[.307,.37,.24,gold],[.372,.375,.238,honey],[.385,0,0,ink]],11)
    // Lower turquoise chevron-wrapped parcel & upper lavender star-emblem parcel.
-   parcel(plus(q,up,.49),.445,teal)
-   const topBox=plus(q,up,.765)
+   parcel(addScaled(q,up,.49),.445,teal)
+   const topBox=addScaled(q,up,.765)
    parcel(topBox,.31,'#ab56bf')
    // Crisp 4-point golden star emblem on the upper lavender parcel face.
    for(const [dx,dy] of [[0,.09],[0,-.09],[.09,0],[-.09,0]])
-     tri(plus(topBox,[0,0,-.125]),plus(topBox,[dx,dy,-.128]),plus(topBox,[dy*.35,-dx*.35,-.128]),light,honey,pearl)
-   for(let i=0;i<5;i++)jewel(plus(q,[.352*cos(pi*i/4),.302,-.225*sin(pi*i/4)]),.026,honey)
+     tri(addScaled(topBox,[0,0,-.125]),addScaled(topBox,[dx,dy,-.128]),addScaled(topBox,[dy*.35,-dx*.35,-.128]),light,honey,pearl)
+   for(let i=0;i<5;i++)jewel(addScaled(q,[.352*cos(pi*i/4),.302,-.225*sin(pi*i/4)]),.026,honey)
  }
  // Right pickup kiosk shopper (plum cloak + conical saffron hat) & small companion receiving a parcel.
  {

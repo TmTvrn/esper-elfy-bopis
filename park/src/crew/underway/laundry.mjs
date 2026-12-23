@@ -8,10 +8,11 @@ import {builder,solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
 import {costume} from '../costume-wardrobe.mjs'
+import {drawText} from '../../core/canvas.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#ffe4a6',CREAM='#fff4da',WOOD='#e0a868',WOOD2='#a8703f',TEAL='#4cb6b0',TEAL2='#1f6a6f',PINK='#ff7583',LILAC='#8b6fd6',BRASS='#e2b45c',MINT='#7dffc0',ROSE='#a8446a'
 const SET=[TEAL,PINK,POP,LILAC,ORANGE,'#86c95d',CREAM,'#5a7af0'],W_=-PI/2,E_=PI/2
 const rnd=n=>{const s=sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)}
-const T1=(g,t,x,y,s,c,al='left',w='900')=>{g.fillStyle=c;g.font=`${w} ${s}px Inter, Arial, sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+
 const F=.075                                     // floor paint starts here, everything stands on it
 const MX=-66.72,MZ=39.62,COL=1.52,ROW=[.86,2.12]  // the machine wall: middle, front face, pitch, heights of the round doors
 const doors=[];for(let r=0;r<2;r++)for(let k=0;k<4;k++)doors.push({x:MX+(k-1.5)*COL,h:ROW[r],wet:k<2,k,r})
@@ -45,7 +46,7 @@ export function laundry({level='B',y=0}){
    // supply pipes, a lint door, the rolling step for the upper row
    for(let i=0;i<4;i++)b.bar([[-2.9+i*.12,3.1,.2],[-2.9+i*.12,3.5,.2]],.04,{c:i%2?'#4f8fd0':PINK,n:6});b.bar([[2.3,3.1,.2],[2.3,3.36,.2],[2.9,3.4,.2]],.13,{c:STEEL,n:8})
  }),'under',level,0,y,0,0,false)
- board({key:'laundrums',level,x:MX,y:y+F,z:MZ,ang:0,p:{x:0,y:3.02,w:6.2,h:.22,z:-.15},bg:NAVY,px:200,draw:(g,W,H)=>{T1(g,'WASH  ·  cool',W*.25,H*.54,H*.74,'#9ff3f0','center');T1(g,'DRY  ·  warm',W*.75,H*.54,H*.74,'#ffd08a','center')}})
+ board({key:'laundrums',level,x:MX,y:y+F,z:MZ,ang:0,p:{x:0,y:3.02,w:6.2,h:.22,z:-.15},bg:NAVY,px:200,draw:(g,W,H)=>{drawText(g,'WASH  ·  cool',W*.25,H*.54,H*.74,'#9ff3f0','center');drawText(g,'DRY  ·  warm',W*.75,H*.54,H*.74,'#ffd08a','center')}})
  // ---- west: the chute, the heap, three nets, the odd sock board, soap
  fit('laun|west',b=>{
    b.at(-69.4,F,32.3,E_,()=>{b.cyl(.34,1.75,0,2.95,.02,{c:[STEEL2,STEEL],n:14});b.box(1.25,.38,.06,0,2.62,-.51,{c:INK,bevel:.02});for(const s of[-1,1])b.box(.05,.05,.5,s*.4,2.7,-.28,{c:STEEL2});for(const h of[2.3,2.95,3.6])b.ring(.37,.04,0,h,.02,{c:ORANGE,rx:PI/2,n:16,m:5});b.cyl(.33,.5,0,1.96,-.06,{c:[STEEL2,STEEL],n:14,rx:.3});b.at(0,1.72,-.2,0,()=>{b.lathe([[.33,.12],[.5,-.16],[.52,-.2],[.47,-.2],[.3,.06]],0,0,0,{c:['#c9602a',ORANGE],n:18,rx:.45});b.lathe([[.3,.05],[.001,.05]],0,0,0,{c:INK,n:14,rx:.45})})
@@ -68,9 +69,9 @@ export function laundry({level='B',y=0}){
    // a stool with a cushion somebody sewed from odd socks
    b.at(-67.75,F,37.75,0,()=>{for(let k=0;k<3;k++){const a=k*tau/3;b.bar([[.2*cos(a),0,.2*sin(a)],[.12*cos(a),.48,.12*sin(a)]],.025,{c:WOOD2,n:5})}b.lathe([[.2,.46],[.23,.5],[.22,.57],[.001,.6]],0,0,0,{c:[ROSE,PINK],n:12});b.ball(.03,0,.6,0,{c:POP})})
  },'under',level,0,y,0,0,false)
- board({key:'laundirty',level,x:-69.4,y:y+F,z:32.3,ang:E_,p:{x:0,y:2.62,w:1.15,h:.3,z:-.56},bg:ORANGE,px:260,draw:(g,W,H)=>T1(g,'From Wardrobe ↓',W/2,H*.54,H*.42,INK,'center')})
- ;[[34.0,'Light',CREAM,INK],[35.2,'Bright','#ff8a4a',INK],[36.4,'Dark',LILAC,CREAM]].forEach(([z,t,c,f])=>board({key:'laun'+t,level,x:-69.38,y:y+F,z,ang:E_,p:{x:0,y:.86,w:.5,h:.17,z:-.53},bg:c,px:300,draw:(g,W,H)=>T1(g,t,W/2,H*.54,H*.7,f,'center')}))
- board({key:'launsock',level,x:-69.86,y,z:35.3,ang:E_,p:{x:0,y:2.64,w:2.3,h:.17,z:-.04},bg:ORANGE,px:220,draw:(g,W,H)=>T1(g,'Single socks. Some of us have three feet.',W/2,H*.54,H*.62,INK,'center')})
+ board({key:'laundirty',level,x:-69.4,y:y+F,z:32.3,ang:E_,p:{x:0,y:2.62,w:1.15,h:.3,z:-.56},bg:ORANGE,px:260,draw:(g,W,H)=>drawText(g,'From Wardrobe ↓',W/2,H*.54,H*.42,INK,'center')})
+ ;[[34.0,'Light',CREAM,INK],[35.2,'Bright','#ff8a4a',INK],[36.4,'Dark',LILAC,CREAM]].forEach(([z,t,c,f])=>board({key:'laun'+t,level,x:-69.38,y:y+F,z,ang:E_,p:{x:0,y:.86,w:.5,h:.17,z:-.53},bg:c,px:300,draw:(g,W,H)=>drawText(g,t,W/2,H*.54,H*.7,f,'center')}))
+ board({key:'launsock',level,x:-69.86,y,z:35.3,ang:E_,p:{x:0,y:2.64,w:2.3,h:.17,z:-.04},bg:ORANGE,px:220,draw:(g,W,H)=>drawText(g,'Single socks. Some of us have three feet.',W/2,H*.54,H*.62,INK,'center')})
  // ---- the island: press in the south, folding table behind it
  fit('laun|island',b=>{b.at(-66.4,F,32.6,PI,()=>{
      b.chamfer(1.2,.78,.76,0,.4,0,{c:[INK,NAVY],r:.05});b.box(1.0,.05,.03,0,.62,.385,{c:ORANGE});for(let k=0;k<3;k++)b.cyl(.055,.04,-.34+k*.17,.42,.39,{c:[POP,TEAL,PINK][k],rx:PI/2,n:10});b.cyl(.11,.03,.36,.42,.39,{c:CREAM,rx:PI/2,n:14});b.box(.012,.08,.02,.38,.44,.41,{c:PINK,rz:-.5})
@@ -91,8 +92,8 @@ export function laundry({level='B',y=0}){
    b.at(-63.5,F,32.85,W_,()=>{b.box(1.8,.05,.5,0,.14,0,{c:STEEL2});for(const s of[-1,1]){b.bar([[s*.86,.14,0],[s*.86,1.86,0]],.03,{c:BRASS,n:7});for(const t of[-1,1])b.ball(.07,s*.78,.08,t*.19,{c:INK,detail:1})}b.bar([[-.86,1.86,0],[.86,1.86,0]],.03,{c:BRASS,n:7})
      for(let i=0;i<6;i++)b.at(-.64+i*.255,1.83,0,E_+.12*sin(i*3),()=>costume(b,LANDS[['tide','orchard','dig','collect','cloud','pipe'][i]],i%3,i))})
  },'under',level,0,y,0,0,false)
- N.forEach((row,r)=>{for(const [s,a] of[[1,W_],[-1,E_]])board({key:'launname'+r+s,level,x:-63.55,y:y+F,z:36.75,ang:a,p:{x:0,y:.12+(2-r)*.6,w:2.7,h:.09,z:-.275},bg:NAVY,px:300,draw:(g,W,H)=>(s>0?row:[...row].reverse()).forEach((t,k)=>{g.fillStyle=CREAM;g.fillRect(W*(k+.5)/4-W*.075,H*.1,W*.15,H*.8);T1(g,t,W*(k+.5)/4,H*.55,H*.7,INK,'center')})})})
- for(const [a,z] of[[0,31.05],[PI,31.05]])board({key:'launsign'+(a?1:0),level,x:-66.4,y,z,ang:a,p:{x:0,y:3.05,w:2.6,h:.42,z:-.04},bg:TEAL2,px:200,draw:(g,W,H)=>{T1(g,a?'Clean goes up':'Laundry',W*.56,H*.54,H*.62,CREAM,'center');for(let i=0;i<3;i++){g.strokeStyle=['#9ff3f0','#ffd54a','#ff9ab0'][i];g.lineWidth=H*.07;g.beginPath();g.arc(W*(.07+i*.055),H*(.62-.2*(i%2)),H*.16,0,tau);g.stroke()}}})
+ N.forEach((row,r)=>{for(const [s,a] of[[1,W_],[-1,E_]])board({key:'launname'+r+s,level,x:-63.55,y:y+F,z:36.75,ang:a,p:{x:0,y:.12+(2-r)*.6,w:2.7,h:.09,z:-.275},bg:NAVY,px:300,draw:(g,W,H)=>(s>0?row:[...row].reverse()).forEach((t,k)=>{g.fillStyle=CREAM;g.fillRect(W*(k+.5)/4-W*.075,H*.1,W*.15,H*.8);drawText(g,t,W*(k+.5)/4,H*.55,H*.7,INK,'center')})})})
+ for(const [a,z] of[[0,31.05],[PI,31.05]])board({key:'launsign'+(a?1:0),level,x:-66.4,y,z,ang:a,p:{x:0,y:3.05,w:2.6,h:.42,z:-.04},bg:TEAL2,px:200,draw:(g,W,H)=>{drawText(g,a?'Clean goes up':'Laundry',W*.56,H*.54,H*.62,CREAM,'center');for(let i=0;i<3;i++){g.strokeStyle=['#9ff3f0','#ffd54a','#ff9ab0'][i];g.lineWidth=H*.07;g.beginPath();g.arc(W*(.07+i*.055),H*(.62-.2*(i%2)),H*.16,0,tau);g.stroke()}}})
  // ---- the costume track under the ceiling: rail, hangers from the beams, a motor
  const TX=-66.4,TZ=35.35,HL=1.55,R=1.45,TY=3.17,P2=4*HL+tau*R
  const on=s=>{s=((s%P2)+P2)%P2;if(s<2*HL)return[TX+R,TZ-HL+s,0];s-=2*HL;if(s<PI*R){const a=s/R;return[TX+R*cos(a),TZ+HL+R*sin(a),a]}s-=PI*R;if(s<2*HL)return[TX-R,TZ+HL-s,PI];s-=2*HL;const a=PI+s/R;return[TX+R*cos(a),TZ-HL+R*sin(a),a]}

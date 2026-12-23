@@ -6,10 +6,10 @@
 // 1/30 s and drawn in between, so the result does not depend on the frame rate.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {geometry,builder,define,place,solid,PI,tau,sin,cos,clamp} from '../core/prop-kit.mjs'
+import {geometry,define,place,PI,sin,cos,clamp} from '../core/prop-kit.mjs'
 import {every} from '../core/clock.mjs'
 import {passing} from '../motion/lantern-march.mjs'
-import {SPECIES,TINTS,STRIDE,walkerMaterial,rand,dresser,crowd,group} from './travellers.mjs'
+import {TINTS,STRIDE,walkerMaterial,rand,dresser,crowd,group} from './travellers.mjs'
 
 const DT=1/30,STEP=.1,MAXSTEPS=5400
 const sims=[],pools=new Map(),holds=new Map()

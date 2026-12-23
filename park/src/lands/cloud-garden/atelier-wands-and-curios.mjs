@@ -15,6 +15,8 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import charmstormPromo from '../../../assets/logos/charmstorm-promo.png?inline'
 import deadbatteryLogo from '../../../assets/logos/deadbattery-logo.png?inline'
+import {turnY} from '../../core/quaternions.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI
 const FY=12.08
 const PLUM='#3b1f55',PLUM2='#2a1540',PLUM3='#5b2a6e',COPPER='#c8764a',COPPER2='#e3a173',CREAM='#f3e9d2',PEARL='#f6ead8',GOLD='#d9a63a',MINT='#cdeee0'
@@ -22,7 +24,7 @@ const AMETH='#7a45c8',AMETHL='#b690ff',WARM='#ffe9a8'
 const WEST=3*PI/2
 const up=new T.Vector3(0,1,0)
 const qd=(a,b)=>new T.Quaternion().setFromUnitVectors(up,new T.Vector3(b[0]-a[0],b[1]-a[1],-(b[2]-a[2])).normalize())
-const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
+
 
 export default function build(){
  const {put:rawPut,beam:rawBeam,tube:rawTube,group,groups}=ctx
@@ -36,7 +38,7 @@ export default function build(){
  const put=(k,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false)=>{
   if(!TF)return rawPut(k,x,y,z,w,h,d,c,rx,ry,rz,lit)
   const q=rx&&rx.isQuaternion?rx.clone():new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz))
-  rawPut(k,...tp(x,y,z),w,h,d,c,qy(TF.th).multiply(q),0,0,lit)
+  rawPut(k,...tp(x,y,z),w,h,d,c,turnY(TF.th).multiply(q),0,0,lit)
  }
  const beam=(a,b,r,c,lit=false)=>rawBeam(tp(...a),tp(...b),r,c,lit)
  const tube=(pts,r,c,lit=false,smooth=false)=>rawTube(pts.map(q=>tp(...q)),r,c,lit,smooth)
@@ -64,7 +66,7 @@ export default function build(){
  },x,y,z,w,h,ry)
  // textured plane from an inlined PNG (same method as art-logos.mjs): natural aspect, sRGB, MeshBasicMaterial, transparent where the PNG is
  const loader=new T.TextureLoader(),texs=new Map()
- const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
+ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
  function imgPlate(url,aspect,x,y,z,w,h,ry=WEST){
   if(Math.abs(w/h-aspect)>.01)throw Error('imgPlate would stretch '+url.slice(0,20))
   const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex(url),transparent:true,alphaTest:.02}))
@@ -246,8 +248,8 @@ export default function build(){
     put('seed',...P(.22).map((v,j)=>j===0?v-.026:v),.012,.012,.012,'#38e6ff',0,0,0,true)
     const c=P(.58)
     put('band',c[0]-.0,c[1],c[2],.088,.15,.03,COPPER,0,WEST,-t)
-    put('seed',c[0]-.004,c[1],c[2],.07,.128,.012,'#6d3a9c',qy(WEST).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-t)),0,0,false)
-    put('seed',c[0]-.012,c[1]+.02,c[2]+.01,.03,.05,.006,AMETHL,qy(WEST).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-t)),0,0,true)
+    put('seed',c[0]-.004,c[1],c[2],.07,.128,.012,'#6d3a9c',turnY(WEST).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-t)),0,0,false)
+    put('seed',c[0]-.012,c[1]+.02,c[2]+.01,.03,.05,.006,AMETHL,turnY(WEST).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-t)),0,0,true)
    }else if(kind==='spindle'){               // diamond spindle in plum lacquer with copper spiral rings
     seg('spire',P(.04),P(.32),.075,'#5a1d62');seg('spire',P(.6),P(.32),.075,'#5a1d62')
     for(const [s,r] of [[.14,.056],[.22,.07],[.32,.078],[.42,.07],[.5,.056]])ring(s,r*1.04,COPPER)

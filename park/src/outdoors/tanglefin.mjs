@@ -8,14 +8,16 @@ import * as T from 'three'
 import {V,ctx,cos,sin,tau} from '../core/scene-context.mjs'
 import {ANCHOR} from '../build-steps.mjs'
 import {tanglefinBand} from './painted-finishes.mjs'
+import {randomAt} from '../core/random.mjs'
+import {smoothstep} from '../core/math.mjs'
 
 // 60 / 30 / 10: green and teal hull, pink tentacles and sacs, amber light and orange eyes.
 const K={hull:'#137061',hullD:'#103e48',hullL:'#48a882',keel:'#132b3a',brass:'#ffc046',brassL:'#ffe07a',brassD:'#bb6925',copper:'#c96832',iron:'#2a2c3d',
  pink:'#ff8fa8',pink2:'#f2708f',pink3:'#ffb4a6',coral:'#ff6b7d',lilac:'#cf8fd0',lilac2:'#a77fd6',orange:'#ff8a3a',orangeD:'#d9622b',
  cream:'#fbe6d3',amber:'#ffb845',glow:'#ffe3a1',dark:'#2a1426',maw:'#40142a',sac:'#f6d3b6',fin:'#5db596',finD:'#2f7a68',tealB:'#66e0bf',
  steam:'#efe5ea',wood:'#b8905c',woodD:'#8a6a42'}
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
-const sstep=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+
+
 const q_=(rx=0,ry=0,rz=0)=>new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'XYZ'))
 const faceQ=n=>new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(n[0],n[1],-n[2]).normalize())
 
@@ -841,13 +843,13 @@ function water(){
  hull(P,{finDroop:.10,steam:true,look:[1,-.5,-.3]})
  // Ground/water envelope for crawling tentacles: south quay (z <= 80, y 0.02), working pontoon (x -141.5..-120.5, z 82.2..84.8, y 0.10), water (-0.48)
  const g=(x,z)=>{
-   const q=1-sstep(79.6,80.6,z)
-   const p=sstep(-142.2,-141.2,x)*(1-sstep(-120.8,-119.8,x))*sstep(81.7,82.4,z)*(1-sstep(84.5,85.2,z))
+   const q=1-smoothstep(79.6,80.6,z)
+   const p=smoothstep(-142.2,-141.2,x)*(1-smoothstep(-120.8,-119.8,x))*smoothstep(81.7,82.4,z)*(1-smoothstep(84.5,85.2,z))
    return -.48+q*(.02-(-.48))+(1-q)*p*(.10-(-.48))
  }
  // Waterline displacement collar + low-poly contact ripple rings hugging the exact hull cross-section at surfTop (-0.475).
  {const yw=surfTop-hullY,ells=[...HE,{c:[-2.5,-2.9,0],r:[9,2.8,5.3]}],N=44
-  const ringY=(x,z)=>{const u=Math.hypot((x-wx)/16.12,(z-wz)/10.4);const t=sstep(.99,1.08,u);return (surfTop+.01)*(1-t)+(wy+.03)*t}
+  const ringY=(x,z)=>{const u=Math.hypot((x-wx)/16.12,(z-wz)/10.4);const t=smoothstep(.99,1.08,u);return (surfTop+.01)*(1-t)+(wy+.03)*t}
   const basePts=[]
   for(let i=0;i<N;i++){
     const a=i/N*tau,dx=cos(a),dz=sin(a)
@@ -915,13 +917,13 @@ function water(){
  // front mass spilling over the pontoon & quay edge, curled on the water
  const mouth=(rr,ang)=>P.W([11.4+rr*sin(.3)*cos(ang),-1.3+rr*cos(.3)*cos(ang),rr*sin(ang)])
  for(let i=0;i<17;i++){
-   const r=mouth(.4+rnd(i+9)*2.8,i*2.4)
-   limb(P.M,crawl(r,{az:yaw+(rnd(i)-.5)*1.5,L:11+rnd(i+3)*10,th0:.15+rnd(i+5)*.3,th1:.8,curl:2,wob:.45,ph:i*1.7,rad:.46-.1*rnd(i+2),g,lay:true,planCurl:(rnd(i+8)>.5?1:-1)*(4.2+rnd(i)*1.6),turn:(rnd(i+11)-.5)*.5,n:46,u0:.6}),taper(.46-.1*rnd(i+2),.9),ramp(PINKS[i%4][0],PINKS[i%4][1],1.3))
+   const r=mouth(.4+randomAt(i+9)*2.8,i*2.4)
+   limb(P.M,crawl(r,{az:yaw+(randomAt(i)-.5)*1.5,L:11+randomAt(i+3)*10,th0:.15+randomAt(i+5)*.3,th1:.8,curl:2,wob:.45,ph:i*1.7,rad:.46-.1*randomAt(i+2),g,lay:true,planCurl:(randomAt(i+8)>.5?1:-1)*(4.2+randomAt(i)*1.6),turn:(randomAt(i+11)-.5)*.5,n:46,u0:.6}),taper(.46-.1*randomAt(i+2),.9),ramp(PINKS[i%4][0],PINKS[i%4][1],1.3))
  }
  // aft tentacles floating, a little lilac
  for(let i=0;i<6;i++){
-   const r=P.W([-13.3,-1+rnd(i)*1.2,(rnd(i+4)-.5)*3.2])
-   limb(P.M,crawl(r,{az:yaw+Math.PI+(rnd(i+1)-.5)*1.1,L:7+rnd(i+6)*6,th0:.2,th1:.7,curl:2,wob:.4,ph:i,rad:.3,g,lay:true,planCurl:(i%2?1:-1)*5,n:28}),taper(.3,.9),ramp(i%2?K.lilac:K.pink2,i%2?'#f0c0ee':K.pink3,1.3))
+   const r=P.W([-13.3,-1+randomAt(i)*1.2,(randomAt(i+4)-.5)*3.2])
+   limb(P.M,crawl(r,{az:yaw+Math.PI+(randomAt(i+1)-.5)*1.1,L:7+randomAt(i+6)*6,th0:.2,th1:.7,curl:2,wob:.4,ph:i,rad:.3,g,lay:true,planCurl:(i%2?1:-1)*5,n:28}),taper(.3,.9),ramp(i%2?K.lilac:K.pink2,i%2?'#f0c0ee':K.pink3,1.3))
  }
  // two gangway tentacles from the port hatches to clear slots on the east quay (avoiding piles at 84.5/87.5/96.5/99.5 & bollards at 89/95/101)
  for(const [k,[lx,qx,qz]] of [[7,-114.6,86.2],[-1.5,-114.6,98.0]].entries()){
@@ -999,7 +1001,7 @@ function skiff(P){
  // eight rose streamers trail from the stern and belly
  for(let i=0;i<8;i++){
    const u=i/7-.5,root=[-4.5+i*1.2,gy-1,u*2.4]
-   P.tube([root,[root[0]-.8,root[1]-2.2,root[2]*1.2],[root[0]-2.4,root[1]-4.4-rnd(i)*1.6,root[2]*1.6+sin(i)],[root[0]-3.9,root[1]-6.2-rnd(i+3)*2,root[2]*2+sin(i*2)*.7]],
+   P.tube([root,[root[0]-.8,root[1]-2.2,root[2]*1.2],[root[0]-2.4,root[1]-4.4-randomAt(i)*1.6,root[2]*1.6+sin(i)],[root[0]-3.9,root[1]-6.2-randomAt(i+3)*2,root[2]*2+sin(i*2)*.7]],
      s=>.34*(1-s)+.05,ramp(PINKS[i%4][0],PINKS[i%4][1],1.1),{seg:6,step:.8})
  }
 }

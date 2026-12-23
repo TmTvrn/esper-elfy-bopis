@@ -1,13 +1,14 @@
 // The Big Tick: the pendulum of the Clockwork Garden. It hangs from a wheel under the Loop's ceiling, goes down through the opening
 // beside the marble run and swings over the Station's hall, east to west along the reed wall. The bob is wide awake and looks where
 // it is going. Somebody fell asleep on top of it and is never woken. Below, Brine follows it with his eyes.
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {LANDS} from '../../style/lands.mjs'
-import {hero,mover,TOP} from '../../motion/merged-models.mjs'
+import {hero,mover} from '../../motion/merged-models.mjs'
 import {rim} from '../../building/stair-openings.mjs'
 import {every} from '../../core/clock.mjs'
 import {cueAt} from '../../sound/index.mjs'
 import {ctx} from '../../core/scene-context.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const INK='#1a1030',CREAM='#fff0c8',DARK='#0b2a30',DEEP='#123f42',WARM='#ffe3a0',L=LANDS.clock,[BR,BR2]=L.metal
 const PY=11.28,LEN=8,T=5.7,A=.139                                  // axle height, rod to the middle of the bob, seconds for a full swing, 8 degrees
 const phase=t=>t/T+.09,angle=t=>A*sin(tau*phase(t))

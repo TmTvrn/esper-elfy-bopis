@@ -1,11 +1,11 @@
 // The canyon hall over Skiff Works, Cycles, Crawler Canyon and the east half of the Switchyard: rock vault with open skylights,
 // layered cliff wall to the east, two natural arches across the lane, pennants and rock planting.
-import * as T from 'three'
-import {builder,mix,PI,tau,sin,cos,clamp} from '../../core/prop-kit.mjs'
+import {mix,PI,tau,sin,cos,clamp} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
 import {define,place} from '../../core/prop-kit.mjs'
+import {randomAt2} from '../../core/random.mjs'
 export const CLAY=['#8a3a30','#a04432','#b54d33','#d4683d','#ea8a50','#f4ab6c','#c9563a'], TEAL='#179a9c', TEAL2='#0d5b62', BONE='#f1dfc0'
-const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
+
 // Oval openings in the roof: [x, z, half width, half depth]
 export const SKY=[[21.4,65,3.6,3.3],[32.2,63.4,5.2,4],[30.6,78.4,5.8,3.4],[19,79.4,2.6,3.4]]
 export const roofHoles=()=>SKY.map(([x,z,a,d])=>[x-a-.35,z-d-.35,2*a+.7,2*d+.7])
@@ -15,9 +15,9 @@ export function strata(b,{u0,u1,y0,y1,depth=1,gaps=[],seed=1,pal=CLAY,step=2.1,t
  let y=y0,k=0
  const lay=[.95,.42,1.2,.55,.8,.34,1.05]
  while(y<y1-.02){
-   const th=Math.min(lay[(k+seed)%7]*thin*(.85+.3*h2(k,seed)),y1-y),a=y,c=y+th,proj=(k%2?.05:-.12)+(h2(k*3,seed)-.5)*rough
+   const th=Math.min(lay[(k+seed)%7]*thin*(.85+.3*randomAt2(k,seed)),y1-y),a=y,c=y+th,proj=(k%2?.05:-.12)+(randomAt2(k*3,seed)-.5)*rough
    // what is left of this band once the openings are cut
-   const J=(s,h)=>edge*(h2(h*3.1,seed+s)*.9-.45+.35*Math.max(0,(h-y0)/(y1-y0)-.55)*2.2);let runs=[[u0-J(1,a),u0-J(1,c),u1+J(2,a),u1+J(2,c)]]
+   const J=(s,h)=>edge*(randomAt2(h*3.1,seed+s)*.9-.45+.35*Math.max(0,(h-y0)/(y1-y0)-.55)*2.2);let runs=[[u0-J(1,a),u0-J(1,c),u1+J(2,a),u1+J(2,c)]]
    for(const g of gaps){const p=g(a+.001),q=g(c-.001);if(!p&&!q)continue
      const m=p||q,mid=(m[0]+m[1])/2,P=p||[mid,mid],Q=q||[mid,mid],next=[]
      for(const [l0,l1,r0,r1] of runs){if(Math.max(P[1],Q[1])<=Math.min(l0,l1)||Math.min(P[0],Q[0])>=Math.max(r0,r1)){next.push([l0,l1,r0,r1]);continue}
@@ -28,8 +28,8 @@ export function strata(b,{u0,u1,y0,y1,depth=1,gaps=[],seed=1,pal=CLAY,step=2.1,t
    for(const [l0,l1,r0,r1] of runs){
      const n=Math.max(1,Math.round((Math.max(r0,r1)-Math.min(l0,l1))/step))
      for(let i=0;i<n;i++){
-       const f=i/n,g=(i+1)/n,A=l0+(r0-l0)*f,B=l0+(r0-l0)*g,C=l1+(r1-l1)*g,D=l1+(r1-l1)*f,j=(s,t)=>-depth/2+proj+(h2(i*7+s,k*5+t+seed)-.5)*rough*1.3
-       const q=[[A,a,j(0,0)],[B,a,j(1,0)],[C,c,j(1,1)],[D,c,j(0,1)]],z=depth/2,tone=mix(col,pal[(k*3+seed+1+(i*5+k)%3)%pal.length],.5*h2(i+seed,k*3)),lift=mix(tone,'#ffd9a0',.16*h2(i,k)),low=mix(tone,'#5a2030',.12)
+       const f=i/n,g=(i+1)/n,A=l0+(r0-l0)*f,B=l0+(r0-l0)*g,C=l1+(r1-l1)*g,D=l1+(r1-l1)*f,j=(s,t)=>-depth/2+proj+(randomAt2(i*7+s,k*5+t+seed)-.5)*rough*1.3
+       const q=[[A,a,j(0,0)],[B,a,j(1,0)],[C,c,j(1,1)],[D,c,j(0,1)]],z=depth/2,tone=mix(col,pal[(k*3+seed+1+(i*5+k)%3)%pal.length],.5*randomAt2(i+seed,k*3)),lift=mix(tone,'#ffd9a0',.16*randomAt2(i,k)),low=mix(tone,'#5a2030',.12)
        b.tri(q[0],q[1],q[2],{c:[low,lift]});b.tri(q[0],q[2],q[3],{c:[low,lift]})
        const ledge=(p,r,t)=>{b.tri(p,r,[r[0],r[1],z],{c:t});b.tri(p,[r[0],r[1],z],[p[0],p[1],z],{c:t})}
        ledge(q[3],q[2],mix(col,'#ffcf92',.35));ledge(q[1],q[0],mix(col,'#2a1020',.5))
@@ -51,10 +51,10 @@ function vault(b){
  const P=[],inside=(x,z)=>Math.min(...SKY.map(([u,v,a,d])=>Math.hypot((x-u)/a,(z-v)/d)))
  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
    let x=X0+i*dx,z=Z0+j*dz
-   if(i&&j&&i<nx&&j<nz){x+=(h2(i,j)-.5)*dx*.5;z+=(h2(j,i+9)-.5)*dz*.5}
+   if(i&&j&&i<nx&&j<nz){x+=(randomAt2(i,j)-.5)*dx*.5;z+=(randomAt2(j,i+9)-.5)*dz*.5}
    for(const [u,v,a,d] of SKY){const r=Math.hypot((x-u)/a,(z-v)/d);if(r>.86&&r<1.16){x=u+(x-u)/r;z=v+(z-v)/r}}
    const edge=Math.min(x-X0,X1-x,Z1-z,(z-Z0)+1.2),r=inside(x,z)
-   const y=9.75-1.25*Math.exp(-edge/1.5)*(z>84?.2:1)-.85*h2(i*3+1,j*5+2)*clamp(r-1,0,.5)*2-.22
+   const y=9.75-1.25*Math.exp(-edge/1.5)*(z>84?.2:1)-.85*randomAt2(i*3+1,j*5+2)*clamp(r-1,0,.5)*2-.22
    P.push([x,Math.max(8.35,y),z,r])
  }
  const at=(i,j)=>P[j*(nx+1)+i]
@@ -64,7 +64,7 @@ function vault(b){
    if(cz>74.4&&cx<15.2)continue
    for(const t of [[0,1,2],[0,2,3]]){
      const f=t.map(k=>q[k]);if(f.reduce((s,v)=>s+v[3],0)/3<1-.001)continue
-     const r=Math.min(...f.map(v=>v[3])),light=clamp(1.75-r),s=h2(i*5+t[1],j*3)
+     const r=Math.min(...f.map(v=>v[3])),light=clamp(1.75-r),s=randomAt2(i*5+t[1],j*3)
      const c=mix(mix(CLAY[1+(s*4|0)],CLAY[3],.4),'#ffc27e',light*.55)
      b.tri(...f.map(v=>[v[0],v[1],v[2]]).reverse(),{c})
    }

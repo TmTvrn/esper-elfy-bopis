@@ -2,12 +2,13 @@
 // Park metres: x east, y up, z north. `lawn(x,z)` is the height of the ground at a point; plant and place on it.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {solid,place,define,builder,mix,clamp,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {solid,place,define,mix,clamp,tau,sin,cos} from '../core/prop-kit.mjs'
 import {pool,ribbon,fall,between} from '../render/water.mjs'
 import {hero} from '../core/hero-models.mjs'
 import {OUT} from './landscape-kit.mjs'
 import {rockTop} from '../building/mountain.mjs'
-import {onWay,WAYS} from './garden-paths.mjs'
+import {onWay} from './garden-paths.mjs'
+import {insidePolygon} from '../core/polygon.mjs'
 
 const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
 const noise=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,s=u*u*(3-2*u),t=v*v*(3-2*v)
@@ -30,7 +31,7 @@ function near(L,x,z,closed){
  }
  return [Math.sqrt(best),bx,bz]
 }
-const within=(L,x,z)=>{let on=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const [a,b]=L[i],[c,d]=L[j];if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)on=!on}return on}
+
 
 // ---------- the lines everything follows ----------
 // Walls first, west to east: the end of the promenade, the landing's slanted walk, the dock. Then the natural shore, round to the start.
@@ -71,7 +72,7 @@ function ground(x,z){
  for(const [ax,az,bx,bz,H,w] of BERMS){const d=near([[ax,az],[bx,bz]],x,z)[0]/w;if(d<1)h+=H*(1-d*d)**1.5*a*(.75+.5*noise(x*.09,z*.09))}
  const [w]=near(WALK,x,z);h=mixed(.12,h,step(1.5,5.5,w))
  const [s]=near(STREAM,x,z);h=Math.min(h,s<STREAM_W?-.05:-.05+(s-STREAM_W)*.32)
- let d=near(LAKE,x,z,true)[0];if(within(LAKE,x,z))d=-d
+ let d=near(LAKE,x,z,true)[0];if(insidePolygon(LAKE,x,z))d=-d
  const b=sandy(x,z);h=Math.min(h,d<0?d*.35:mixed(d<1.6?d*.09:.14+(d-1.6)*.3,d*.085,b))
  for(const [u,v,t] of rail){const e=Math.hypot(x-u,z-v);if(e<6)h=Math.min(h,Math.max(-1.25,t-1.55)+Math.max(0,e-1.5)*.52)}
  // The coast: past an uneven rim the land drops into the far water.
@@ -95,7 +96,7 @@ function grid(){
   let u=x+(hash(i,j)-.5)*sx*(mown(x,z)?.06:.5),v=z+(hash(j,i+31)-.5)*sz*.5
   const [d,px,pz]=near(LAKE,u,v,true);let edge=false
   if(d<1.12&&u>-20&&u<104&&v>-94){u=px;v=pz;edge=true}
-  return {x:u,z:v,y:edge?-.05+.02*sandy(u,v):ground(u,v),edge,in:!edge&&within(LAKE,u,v)}}))
+  return {x:u,z:v,y:edge?-.05+.02*sandy(u,v):ground(u,v),edge,in:!edge&&insidePolygon(LAKE,u,v)}}))
  return net={xs,zs,V}
 }
 /** Height of the ground at a point, read off the drawn mesh. */
@@ -135,7 +136,7 @@ function meadow(){
   const q=[V[i][j],V[i+1][j],V[i+1][j+1],V[i][j+1]]
   if(q.some(p=>p.in)&&q.every(p=>p.in||p.edge))continue
   const cx=(q[0].x+q[2].x)/2,cz=(q[0].z+q[2].z)/2
-  if(q.every(p=>p.edge)&&within(LAKE,cx,cz))continue
+  if(q.every(p=>p.edge)&&insidePolygon(LAKE,cx,cz))continue
   if(hidden(q)||q.every(p=>covered(p.x,p.z,p.y))||q.every(p=>p.y<-2.9))continue
   const k=i*131+j
   if((i+j)%2){tri(q[0],q[1],q[2],k);tri(q[0],q[2],q[3],k+.5)}else{tri(q[0],q[1],q[3],k);tri(q[1],q[2],q[3],k+.5)}
@@ -220,7 +221,7 @@ const GROVES=[ // x, z, half widths, count, mix of kinds
  [72,-20,7,5,7,'cac'],[84,-12,8,8,9,'abc'],[106,-6,10,14,14,'abdb'],[110,34,11,26,26,'aabdb'],[108,88,12,26,24,'abdcb'],[-118,16,20,3.4,11,'cac'],[-122,-17,18,1.8,8,'cb'],[-114,-37,30,3.4,16,'abda'],[-134,60.4,11,1.6,5,'cb'],
  [26,130,34,6,26,'babd'],[-50,136,24,4,14,'bab'],[88,112,10,14,12,'abd'],[74,84,6,10,8,'bca'],[-30,-55,7,5,4,'ca']]
 function plant(){
- const free=(x,z,m)=>near(LAKE,x,z,true)[0]>m&&!within(LAKE,x,z)&&near(WALK,x,z)[0]>m&&near(STREAM,x,z)[0]>m+1&&near(DECKWAY,x,z)[0]>2.4&&near(TROD,x,z)[0]>.9&&near(DIAG,x,z)[0]>1.7&&!within(FERN,x,z)&&near(FERN,x,z,true)[0]>m*.6&&!PAVED.some(r=>gap(r,x,z)<.35)&&sandy(x,z)<.05
+ const free=(x,z,m)=>near(LAKE,x,z,true)[0]>m&&!insidePolygon(LAKE,x,z)&&near(WALK,x,z)[0]>m&&near(STREAM,x,z)[0]>m+1&&near(DECKWAY,x,z)[0]>2.4&&near(TROD,x,z)[0]>.9&&near(DIAG,x,z)[0]>1.7&&!insidePolygon(FERN,x,z)&&near(FERN,x,z,true)[0]>m*.6&&!PAVED.some(r=>gap(r,x,z)<.35)&&sandy(x,z)<.05
  const clear=(x,z,y,r,h)=>!ctx.D.track.some(([u,v,t],i)=>i%6===0&&Math.hypot(x-u,z-v)<r+2.6&&y+h>t-1.6)
  let k=0
  for(const [gx,gz,rx,rz,n,kinds] of GROVES)for(let i=0,made=0;made<n&&i<n*8;i++){k++

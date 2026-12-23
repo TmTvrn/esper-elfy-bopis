@@ -1,7 +1,7 @@
 // The Post Office and Collect: the self-pay ring, the helper's post, the send-home desk, the guest care hatch, wall bodies.
 import {LANDS} from '../../style/lands.mjs'
 import * as T from 'three'
-import {builder,solid,lit,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {builder,solid,lit,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {every} from '../../core/clock.mjs'
 import {hero} from '../loop.mjs'
 import {ctx} from '../../core/scene-context.mjs'

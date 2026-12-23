@@ -5,7 +5,9 @@
 // Plume Shard language, read from #38: a black card, a fine silver triangle, an overlapping fan of iridescent
 // teal vanes, one tall pale opal vane, silver rivets and a single contrasting jewel. Every pin below reuses those parts.
 import * as T from 'three'
-import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
+import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
+import {aroundCircle,eachPairAround} from '../../core/lists.mjs'
 const PI=Math.PI
 const ink='#14131b',card='#1c1b26',silver='#d2d9df',steel='#8a95a1',opal='#f6e6cf',shadow='#0c0b12'
 // Four colourways. Each keeps the teal-to-green family of the card and takes one contrasting jewel.
@@ -20,9 +22,9 @@ export default function build(){
  group('jewelry2')   // spinner now stands in the Opal Atelier, level 2
  const Y0=12.08                              // level 2 floor finish
  atelier(Y0)
- const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
- const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
- const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+ 
+ 
+ 
  // A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 = east, anticlockwise to north).
  // Local u runs left-to-right as seen from outside, h is height above fy, v is out of the face.
  function frame(cx,fy,cz,th){
@@ -34,7 +36,7 @@ export default function build(){
    // Use the shared low-poly kit for the tiny enamel parts on the four-sided spinner.
    if(k==='seed'&&Math.max(w,hh,d)<.09)k=Math.max(w,hh,d)<.014?'stone':'round'
    if(!roll&&!tilt&&!yaw)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
-   else put(k,X,Y,Z,w,hh,d,c,qy(ry+yaw).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+   else put(k,X,Y,Z,w,hh,d,c,turnY(ry+yaw).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
   }
   return {at,part,ry}
  }
@@ -276,15 +278,15 @@ function atelier(floor){
  const box=(x,y,z,w,h,d,col)=>ctx.box(x,floor+y,z,w,h,d,col)
  const bead=(x,y,z,r,h,d,col)=>ctx.put('stone',x,floor+y,z,r,h,d,col,0,0,0,true)
  const rod=(a,b,r,c)=>ctx.beam([a[0],floor+a[1],a[2]],[b[0],floor+b[1],b[2]],r,c)
- const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(tau*i/n,i))
- const around=(pts,fn)=>pts.forEach((a,i)=>fn(a,pts[(i+1)%pts.length],i))
+ 
+ 
  function fan(o,pts,col,rim=col){
-  around(pts,(a,b)=>tri(o,a,b,col,rim,rim))
+  eachPairAround(pts,(a,b)=>tri(o,a,b,col,rim,rim))
  }
  function strip(a,b,c,d=c){
-  around(a,(p,q,i)=>quad(p,q,b[(i+1)%a.length],b[i],c,c,d,d))
+  eachPairAround(a,(p,q,i)=>quad(p,q,b[(i+1)%a.length],b[i],c,c,d,d))
  }
- const circle=(x,y,z,r,d,n=16)=>ring(n,a=>[x+r*cos(a),y,z+d*sin(a)])
+ const circle=(x,y,z,r,d,n=16)=>aroundCircle(n,a=>[x+r*cos(a),y,z+d*sin(a)])
  function base(x,y,z,r,d,h,col,rim=cream){
   const bottom=circle(x,y,z,r,d),top=circle(x,y+h,z,r*.96,d*.96)
   strip(bottom,top,col,rim);fan([x,y+h,z],top,col,rim)
@@ -292,19 +294,19 @@ function atelier(floor){
  // Cut bicone with off-axis pavilion highlights. Also used as the faceted
  // enamel in the small blister packs and as the crown's central prism.
  function drop(x,y,z,r,h,c=opal,d=r){
-  around(ring(6,a=>[x+r*cos(a),y,z+d*sin(a)]),(a,b,k)=>{
+  eachPairAround(aroundCircle(6,a=>[x+r*cos(a),y,z+d*sin(a)]),(a,b,k)=>{
    tri(a,b,[x,y+h,z],c[k],c[(k+1)%6],shine)
    tri(a,b,[x,y-h,z],c[(k+3)%6],c[k],k%2?cream:opal[1])
   })
  }
  function star(p,r,n=4,col=gold){
-  const rim=ring(2*n,(a,k)=>p(sin(a)*r*(k%2?.36:1),cos(a)*r*(k%2?.36:1),0))
-  around(rim,(a,b,i)=>tri(p(0,0,.008),a,b,i%2?col:cream,col,i%2?bronze:shine))
+  const rim=aroundCircle(2*n,(a,k)=>p(sin(a)*r*(k%2?.36:1),cos(a)*r*(k%2?.36:1),0))
+  eachPairAround(rim,(a,b,i)=>tri(p(0,0,.008),a,b,i%2?col:cream,col,i%2?bronze:shine))
  }
  // 8-point celestial starburst for court rug focal orbits and hero sign medallions.
  function star8(p,r,col=gold){
-  const rim=ring(16,(a,k)=>p(sin(a)*r*(k%2?.26:k%4===0?1:.62),cos(a)*r*(k%2?.26:k%4===0?1:.62),0))
-  around(rim,(a,b,i)=>tri(p(0,0,.006),a,b,i%2?col:shine,cream,i%2?bronze:col))
+  const rim=aroundCircle(16,(a,k)=>p(sin(a)*r*(k%2?.26:k%4===0?1:.62),cos(a)*r*(k%2?.26:k%4===0?1:.62),0))
+  eachPairAround(rim,(a,b,i)=>tri(p(0,0,.006),a,b,i%2?col:shine,cream,i%2?bronze:col))
  }
  // Sculpted tapered brass display stanchion reusing existing instanced pools (0 extra draw calls).
  function stanchion(x,y0,y1,z,r=.014){
@@ -337,7 +339,7 @@ function atelier(floor){
    quad(...o,deepPlum,body,gold,bronze);quad(...n,cream,'#ffe8cf',shine,cream)
    // miniature gold ring band + faceted gem perched inside velvet slit
    const rp=(a,b,v=0)=>at(a,s*.82+b,v)
-   const ro=ring(10,a=>rp(s*.36*cos(a),s*.36*sin(a),0)),ri=ring(10,a=>rp(s*.24*cos(a),s*.24*sin(a),0))
+   const ro=aroundCircle(10,a=>rp(s*.36*cos(a),s*.36*sin(a),0)),ri=aroundCircle(10,a=>rp(s*.24*cos(a),s*.24*sin(a),0))
    strip(ro,ri,gold,cream)
    drop(...at(0,s*1.18,0),s*.26,s*.24,[gemCol,shine,gemCol,cream,opal[0],gemCol])
   }else{
@@ -350,15 +352,15 @@ function atelier(floor){
  const wall=(x,y,z)=>(a,b,v=0)=>[x-v,y+b,z-a]
  function hoop(p,r,b,w,angle=0,n=18){
   const loop=(a,k)=>p(r*cos(a)*k*cos(angle)-b*sin(a)*k*sin(angle),r*cos(a)*k*sin(angle)+b*sin(a)*k*cos(angle),-.051*sin(a))
-  const outer=ring(n,a=>loop(a,1)),inner=ring(n,a=>loop(a,1-w/r))
+  const outer=aroundCircle(n,a=>loop(a,1)),inner=aroundCircle(n,a=>loop(a,1-w/r))
   strip(outer,inner,gold,cream)
  }
  // Ten individual planets: each card gets its own ring tilt, surface pattern and companions (cheap flat beads, stars, one extra hoop).
  const RING_TILT=[.46,-.5,.9,.18,-.95,.62,-.22,1.25,-.72,.05]
  function planet(x,y,z,r,col,k=0){
   const p=front(x,y,z)
-  const rim=ring(12,a=>p(r*cos(a),r*sin(a)))
-  around(rim,(a,b,i)=>tri(a,b,p(-.24*r,.34*r,.044),i<6?col:plum,i%2?col:shine,i===3?shine:col))
+  const rim=aroundCircle(12,a=>p(r*cos(a),r*sin(a)))
+  eachPairAround(rim,(a,b,i)=>tri(a,b,p(-.24*r,.34*r,.044),i<6?col:plum,i%2?col:shine,i===3?shine:col))
   star(front(x-.34*r,y+.38*r,z-.046),r*.22,4,shine)
   const zf=z-.05,band=(dy,c,w=.012)=>bead(x,y+dy*r,zf,r*Math.sqrt(Math.max(.04,1-dy*dy))*.9,w,.006,c)
   const dot=(a,b,rr,c)=>bead(x+a*r,y+b*r,zf-.004,rr,rr,.006,c)
@@ -438,7 +440,7 @@ function atelier(floor){
    rod([x,Y,28.591],[x-.026,Y+.057,28.571],.017,gold)
    for(const a of [-1,1])star(front(x+.152*a,y+.118*a,28.637),.034,4,cream)
    const pin=paints[(i+2)%10],h=y-.04
-   fan([x,h-.03,28.639],ring(8,a=>[x+.132*cos(a),h-.03+.122*sin(a),28.639]),plum,'#772554')
+   fan([x,h-.03,28.639],aroundCircle(8,a=>[x+.132*cos(a),h-.03+.122*sin(a),28.639]),plum,'#772554')
    if(!row)planet(x,h,28.618,.125,pin,i)
    else if(i<5){
     // Cute 3-eyed axolotl/alien mascot enamel pins with layered frill gills, rosy cheeks, eye catchlights & gold crown spark
@@ -470,7 +472,7 @@ function atelier(floor){
     for(let k=-nS;k<=nS;k++)drop(x+k*sw,h-.008,28.597,i===7?.03:.042,(i===6?.2-.05*Math.abs(k):.168)-(i===5?.035:i===7?.02:.0)*Math.abs(k),i===6?opal.slice().reverse():opal,.025)
     if(i===6)for(const k of [-1,0,1])bead(x+k*.1,h+.19-.05*Math.abs(k),28.575,.017,.017,.012,paints[(k+4)%10])
     star(front(x,h+.145,28.572),.034,4,shine)
-    const band=ring(9,a=>{const t=a/tau-.5;return [x+t*.31,h-.092+.024*cos(t*PI),28.576]})
+    const band=aroundCircle(9,a=>{const t=a/tau-.5;return [x+t*.31,h-.092+.024*cos(t*PI),28.576]})
     for(let k=0;k<8;k++){
      const a=band[k],b=band[k+1]
      quad(a,b,[b[0],b[1]+.042,b[2]-.008],[a[0],a[1]+.042,a[2]-.008],bronze,gold,cream,gold)
@@ -493,11 +495,11 @@ function atelier(floor){
  // Calyx Orbit hero brooch sample. Quilted ruby-plum medallion, pearl filigree blades,
  // 6 golden crown claws cradling the faceted opal heart, and 4 hanging crystal teardrops.
  const brooch=(a,b,d=0)=>[36.72+.88*a+.47*d,2.037+b,28.86+.47*a-.88*d+.16*b]
- const oval=(r,d)=>ring(24,a=>brooch(.585*r*cos(a),.466*r*sin(a)-.074*r*cos(a),d))
+ const oval=(r,d)=>aroundCircle(24,a=>brooch(.585*r*cos(a),.466*r*sin(a)-.074*r*cos(a),d))
  strip(oval(1,-.035),oval(1,.064),plum,bronze)
  strip(oval(1,.064),oval(.945,.074),gold,cream)
  strip(oval(.945,.074),oval(.89,.066),bronze,gold)
- around(oval(.89,.066),(a,b,i)=>tri(brooch(0,0,.038),a,b,i%2?'#441133':'#691844',i%2?'#a22b5b':'#84204a','#c73e73'))
+ eachPairAround(oval(.89,.066),(a,b,i)=>tri(brooch(0,0,.038),a,b,i%2?'#441133':'#691844',i%2?'#a22b5b':'#84204a','#c73e73'))
  for(const angle of [0,1.8,-1.8]){
   const petal=(w,l,h)=>brooch(w*cos(angle)+l*sin(angle),l*cos(angle)-w*sin(angle),h)
   const shape=[[0,.025,.148],[.155,.145,.184],[.196,.314,.164],[.124,.485,.188],[0,.64,.234]]
@@ -542,7 +544,7 @@ function atelier(floor){
  // gold teardrop clasp on the front rim + rear hinge beads
  drop(35.9,1.662,28.61,.026,.038,[gold,cream,bronze,gold,cream,gold],.014)
  for(const s of [-1,1])bead(35.9+s*.09,1.68,28.95,.014,.014,.014,gold)
- const lid=(r,d)=>ring(16,a=>[35.9+.276*r*cos(a),1.812+.182*r*sin(a),28.927+.04*sin(a)-d])
+ const lid=(r,d)=>aroundCircle(16,a=>[35.9+.276*r*cos(a),1.812+.182*r*sin(a),28.927+.04*sin(a)-d])
  strip(lid(1,0),lid(.925,.016),gold,cream)
  fan([35.9,1.812,28.917],lid(.925,.016),berry,deepPlum)
  star(front(35.9,1.812,28.882),.094,4,gold)
@@ -584,7 +586,7 @@ function atelier(floor){
   const tilt=(j%2?.52:-.48),yaw=(j-2)*.26
   const ct=cos(tilt),st=sin(tilt),cyw=cos(yaw),syw=sin(yaw)
   const lp=(u,v,w)=>[cx+u*cyw-w*syw,cy+v*ct-w*st,cz+u*syw+v*st+w*cyw*ct]
-  const lk=(r,w)=>ring(12,a=>lp(.076*r*cos(a),.054*r*sin(a),w))
+  const lk=(r,w)=>aroundCircle(12,a=>lp(.076*r*cos(a),.054*r*sin(a),w))
   const [lc,lh]=linkCols[j]
   strip(lk(1,.014),lk(.62,.014),lc,lh)
   strip(lk(1,-.014),lk(1,.014),lc,shine)
@@ -776,9 +778,9 @@ function atelier(floor){
   const z=29.265+i*.751,x=39.685,p=wall(39.874,1.641,z)
   const [deep,c,light]=tones[i%3]
   const corners=[p(-.36,-.39),p(.36,-.39),p(.36,.37),p(-.36,.37)]
-  around(corners,(a,b)=>tri(a,b,p(0,.22),deepPlum,'#602255','#f0a4b8'))
+  eachPairAround(corners,(a,b)=>tri(a,b,p(0,.22),deepPlum,'#602255','#f0a4b8'))
   // arched gold niche molding framing the top of each velvet bay
-  const arch=ring(9,a=>{const t=a/tau-.5;return p(t*.66,.26+.095*cos(t*PI),.012)})
+  const arch=aroundCircle(9,a=>{const t=a/tau-.5;return p(t*.66,.26+.095*cos(t*PI),.012)})
   for(let k=0;k<8;k++){
    const a=arch[k],b=arch[k+1]
    quad(a,b,[b[0],b[1]+.018,b[2]],[a[0],a[1]+.018,a[2]],bronze,gold,cream,gold)
@@ -796,7 +798,7 @@ function atelier(floor){
   const rings=[[.128,1.389],[.165,1.572],[.23,1.732],[.13,1.831],[.113,1.902]]
   for(let j=1;j<rings.length;j++){
    const A=contour(...rings[j-1]),B=contour(...rings[j])
-   around(A,(a,b,n)=>quad(a,b,B[(n+1)%8],B[n],plum,'#461735',n===4?'#ad5288':'#66284f','#883566'))
+   eachPairAround(A,(a,b,n)=>quad(a,b,B[(n+1)%8],B[n],plum,'#461735',n===4?'#ad5288':'#66284f','#883566'))
   }
   fan([x,1.902,z],contour(.113,1.902),'#62214e','#d989af')
   // Beaded pearl & gold necklace + second delicate chain on alternate busts + faceted pendant
@@ -823,9 +825,9 @@ function atelier(floor){
   base(39.63,1.338,mz,.058,.075,.024,bronze,gold)
   rod([39.63,1.36,mz],[39.63,1.43,mz],.01,gold)
   const mp=(a,b,v=0)=>[39.62-v,1.56+b,mz+a]
-  const mo=ring(16,a=>mp(.086*cos(a),.122*sin(a),0)),mi=ring(16,a=>mp(.068*cos(a),.104*sin(a),.006))
+  const mo=aroundCircle(16,a=>mp(.086*cos(a),.122*sin(a),0)),mi=aroundCircle(16,a=>mp(.068*cos(a),.104*sin(a),.006))
   strip(mo,mi,gold,cream)
-  around(mi,(a,b,k)=>tri(mp(0,0,.008),a,b,k%3===0?shine:k%2?opal[0]:opal[2],k%2?'#d6f8ff':'#e8d4ff',shine))
+  eachPairAround(mi,(a,b,k)=>tri(mp(0,0,.008),a,b,k%3===0?shine:k%2?opal[0]:opal[2],k%2?'#d6f8ff':'#e8d4ff',shine))
   star((u,v,d=0)=>mp(.02+u,.045+v,.012+d),.032,4,shine)
  }
  // Upper JEWELRY sign gold bevel trim rails & flanking stars (clear of JEWELRY lettering).
@@ -840,7 +842,7 @@ function atelier(floor){
   const outline=[[-.465,.16],[-.465,2.172],[-.324,2.406],[0,2.66],[.324,2.406],[.465,2.172],[.465,.16]]
   const P=(a,b,v=0)=>[x+a,b,34.026-v]
   const points=outline.map(([a,b])=>P(a,b))
-  around(points,(a,b)=>{tri(a,b,P(0,1.608,.002),deepPlum,'#5c2452','#c4769e');rod(a,b,.022,gold)})
+  eachPairAround(points,(a,b)=>{tri(a,b,P(0,1.608,.002),deepPlum,'#5c2452','#c4769e');rod(a,b,.022,gold)})
   // Inner gold gothic arch border & finial spire crowning the pointed apex
   const innerArch=[[-.395,2.14],[-.268,2.35],[0,2.565],[.268,2.35],[.395,2.14]].map(([a,b])=>P(a,b,.018))
   for(let k=0;k<4;k++)rod(innerArch[k],innerArch[k+1],.011,cream)
@@ -1010,7 +1012,7 @@ function atelier(floor){
   const n=(k*13+i*5)%6,o=at(.5+.14*sin(k+i),.5+.13*cos(i*3-k))
   const dark=z===28&&x<37.5||x>=38.8&&z>=29
   const glint=(k+i*7)%11===0
-  around(corners,(a,b,j)=>tri(a,b,o,tile[n],tile[(j+n)%6],dark?'#b2557d':glint?'#fff0d4':(k+i*7+j)%9?'#f799b0':'#ffdfac'))
+  eachPairAround(corners,(a,b,j)=>tri(a,b,o,tile[n],tile[(j+n)%6],dark?'#b2557d':glint?'#fff0d4':(k+i*7+j)%9?'#f799b0':'#ffdfac'))
  }
  // Painted contact-shadow aprons under the foreground knit-rail counter, east jewelry counter & Plume Shard pad.
  quad([left,.005,28.556],[right,.005,28.556],[right,.005,28.34],[left,.005,28.34],'#68284f','#782a46','#d880a3','#d985a2')
@@ -1027,8 +1029,8 @@ function atelier(floor){
  quad([33.76,.025,30.09],[38.89,.025,30.09],[38.89,.025,33.41],[33.76,.025,33.41],'#431c68','#4e2276','#3a175c','#491e6e')
  fan([37,.026,31.7],circle(37,.026,31.7,1.42,1.42,24),'#7a3a9c','#4c2072')
  // Scalloped golden sunburst ring framing the Calyx dais runway lights (R = 0.96..1.18)
- const daisOuter=ring(32,(a,k)=>{const rr=k%2?1.18:1.10;return [37+rr*cos(a),.027,31.7+rr*sin(a)]})
- const daisInner=ring(32,a=>[37+.95*cos(a),.027,31.7+.95*sin(a)])
+ const daisOuter=aroundCircle(32,(a,k)=>{const rr=k%2?1.18:1.10;return [37+rr*cos(a),.027,31.7+rr*sin(a)]})
+ const daisInner=aroundCircle(32,a=>[37+.95*cos(a),.027,31.7+.95*sin(a)])
  strip(daisInner,daisOuter,'#c8729e',gold)
  // Double ornate gold filigree rug border + 4 corner diamond star medallions
  for(const z of [30.086,33.414]){
@@ -1043,7 +1045,7 @@ function atelier(floor){
  // Sweeping double-line celestial gold orbit ellipses + grand 8-point compass starbursts
  for(const [x,z,r] of [[38.084,30.619,.66],[35.516,32.981,.68]]){
   const P=rug(x,z)
-  const loop=s=>ring(42,a=>P(r*s*cos(a),r*s*(.489*sin(a)+.22*cos(a))))
+  const loop=s=>aroundCircle(42,a=>P(r*s*cos(a),r*s*(.489*sin(a)+.22*cos(a))))
   strip(loop(1),loop(.974),gold,'#c9839e')
   strip(loop(.84),loop(.825),'#e6a66c','#9b5c98')
   star8(rug(x+.29,z+.055,.0005),.22,gold)

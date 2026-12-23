@@ -18,6 +18,7 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import skywayRubberBase from '../../../assets/materials/skyway/m09-skyway-rubber-base-256.webp?inline'
 import skywayRubberNormal from '../../../assets/materials/skyway/m09-skyway-rubber-normal-gl-256.png?inline'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const PI=Math.PI
 const C={road:'#46406e',roadD:'#2a2548',wall:'#3a3163',wallL:'#8a6fd1',wallM:'#514284',orange:'#ff8a2a',orangeH:'#ff6919',
@@ -715,7 +716,7 @@ function launchDeck(p){
    ],2))
    geo.setIndex([0,1,2, 0,2,3])
    geo.computeVertexNormals()
-   const loader=new T.TextureLoader(),redraw=()=>globalThis.study?.draw?.()
+   const loader=new T.TextureLoader(),redraw=requestRedraw
    const map=loader.load(skywayRubberBase,redraw)
    map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=4
    const normalMap=loader.load(skywayRubberNormal,redraw)

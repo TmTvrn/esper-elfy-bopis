@@ -13,6 +13,8 @@ import m15PetalBaseUrl from '../../../assets/materials/drifting-terrace/m15-peta
 import m15PetalNormUrl from '../../../assets/materials/drifting-terrace/m15-petal-brick-normal-gl-512.webp?inline'
 // M15F (#158) Drifting Terrace sage planter tile companion field (256 albedo-only satin glaze).
 import m15SageBaseUrl from '../../../assets/materials/drifting-terrace/m15-sage-tile-256.webp?inline'
+import {randomAt} from '../../core/random.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 let m15Loader
 const m15TexCache=new Map()
@@ -20,7 +22,7 @@ function loadM15Tex(url,srgb,wrapS=T.RepeatWrapping,wrapT=T.RepeatWrapping){
  const key=`${url}|${+srgb}|${wrapS}|${wrapT}`
  if(m15TexCache.has(key))return m15TexCache.get(key)
  if(!m15Loader)m15Loader=new T.TextureLoader()
- const t=m15Loader.load(url,()=>globalThis.study?.draw?.())
+ const t=m15Loader.load(url,requestRedraw)
  t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace
  t.wrapS=wrapS;t.wrapT=wrapT;t.anisotropy=4
  m15TexCache.set(key,t)
@@ -28,7 +30,7 @@ function loadM15Tex(url,srgb,wrapS=T.RepeatWrapping,wrapT=T.RepeatWrapping){
 }
 
 const PI=Math.PI, QY=new T.Vector3(0,1,0), QZ=new T.Vector3(0,0,1)
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const FY=12.08                                   // Attic floor finish
 const BRASS='#d9a93c', AMBER='#ffb845', CLAY='#b8663a'
 const STONE=['#e6d8bb','#d6c39f','#c8b189','#ddcba8','#cdbb94'], MOSS=['#8fb23a','#6f9a2f','#a5c443']
@@ -355,7 +357,7 @@ export default function build(){
     const y=1.251+i*.092
     slab(-.75,y,s*.844,2.34,.086,.064,i===1?'#a75529':'#ad6034',i===1?'#dd8c46':'#efa750')
     if(hero)for(let j=0;j<8;j++){
-     const x=-1.89+j*.266,h=y+.045*rnd(i*8+j)-.025
+     const x=-1.89+j*.266,h=y+.045*randomAt(i*8+j)-.025
      tri([x,h,s*.878],[x+.14,h+.013,s*.878],[x+.24,h+.005,s*.878],'#753524',j%2?'#d98132':'#ffb55c','#773925')
     }
    }
@@ -381,7 +383,7 @@ export default function build(){
     [.027,.08,.08,'#95bf18'],[.181,.092,.092,leaf],[.191,0,0,'#70971a']],7,'x')
    if(hero)for(let j=0;j<12;j++){
     const x=-1.721+j*.027
-    tri(p(x,1.01,1.018),p(x+.019,1.084+rnd(j)*.077,1.043),p(x+.032,1.022,1.023),'#668308',j%2?leaf:lemon,'#9fca1d')
+    tri(p(x,1.01,1.018),p(x+.019,1.084+randomAt(j)*.077,1.043),p(x+.032,1.022,1.023),'#668308',j%2?leaf:lemon,'#9fca1d')
    }
    for(const k of [-1,1]){
     const point=(x,h)=>p(x,1.056+h*k)
@@ -647,8 +649,8 @@ export default function build(){
   const bx0=x0+rim*.5,bx1=x1-rim*.5,bz0=z0+rim*.5,bz1=z1-rim*.5
   quad([bx0,y-.032,bz0],[bx1,y-.032,bz0],[bx1,y-.032,bz1],[bx0,y-.032,bz1],'#0d3b4d','#196678')
   for(let i=0;i<5;i++){
-   const px=bx0+(bx1-bx0)*(.18+.64*rnd(i*13+x0*7)),pz=bz0+(bz1-bz0)*(.18+.64*rnd(i*19+z0*5))
-   gem([px,y-.024,pz],.045+.025*rnd(i),.016,.038,i%2?'#d69462':'#388c8c',5,'#ffe2a6')
+   const px=bx0+(bx1-bx0)*(.18+.64*randomAt(i*13+x0*7)),pz=bz0+(bz1-bz0)*(.18+.64*randomAt(i*19+z0*5))
+   gem([px,y-.024,pz],.045+.025*randomAt(i),.016,.038,i%2?'#d69462':'#388c8c',5,'#ffe2a6')
   }
   // Multi-faceted water surface: turquoise shade to luminous aqua with diagonal golden sun shimmer.
   const nx=4,nz=3,wy=y-.006
@@ -1081,7 +1083,7 @@ export default function build(){
   rod(p2,a,.076,'#d16f48',.044,5)
   for(let j=0;j<8;j++){
    const angle=j*tau/8+i*1.95
-   blade(offset(a,0,.068*(j%3),0),angle,r*(.86+.3*rnd(i*6+j)),r*(.14-.38*rnd(i*7+j)),.405*r,...leaves[(j+i*4)%5],r*.34)
+   blade(offset(a,0,.068*(j%3),0),angle,r*(.86+.3*randomAt(i*6+j)),r*(.14-.38*randomAt(i*7+j)),.405*r,...leaves[(j+i*4)%5],r*.34)
   }
  })
  // Four iconic ribbed spiral curl loops framing the outer wind-swept canopy silhouette.
@@ -1141,7 +1143,7 @@ export default function build(){
  for(let i=0;i<20;i++){
   const p=(j,e)=>pot(.545*cos(j*tau/20),.306+.07*(j%2)+e,.545*sin(j*tau/20))
   quad(p(i,0),p(i+1,0),p(i+1,.038),p(i,.038),'#ffb163','#fff3cd')
-  const a=i*2.4,r=.12+.282*rnd(i)
+  const a=i*2.4,r=.12+.282*randomAt(i)
   chip(pot(cos(a)*r,.512,sin(a)*r),.073,.045,.068,sand[i%6],a)
  }
  for(const [u,h,d,phi,w,v,b,beads] of [[-.08,.974,.005,4.59,.5,.59,.168,true],[.033,1.41,-.052,1.34,.54,.765,.198,true],[.15,.89,.18,1.47,.492,.509,.16,true]]){
@@ -1312,7 +1314,7 @@ export default function build(){
     gem(f(r*s*.456,r*1.445),.034,.042,.034,'#ff8376',5,sun)
    }
   }else for(let i=0;i<(k===0?7:5);i++){
-   const a=i*2.4+k,r1=r*(.62+.38*rnd(i+37*x))
+   const a=i*2.4+k,r1=r*(.62+.38*randomAt(i+37*x))
    if(k===0)blade(p,a,r1*.8,r1*(.68+.131*i),r*.243,i%2?'#85266e':'#b94398',i%2?'#ff7fca':'#f88a9b',r*.121)
    else chip(offset(p,r*.51*cos(a),r1*.38,r*.42*sin(a)),r1*.548,r1*.692,r1*.417,k===1?['#d8f136','#a5d615','#eeeb47'][i%3]:['#279dbc','#47dacc','#59c0e6'][i%3],a,.43)
   }
@@ -1500,14 +1502,14 @@ export default function build(){
  // Local clusters replace the long straight rows: each patch has one big, one mid and one small plant, a painted moss pad and a
  // different mix, so the terraces read as planted by hand.
  function patch(x,y,z,sd,mix){
-  const o=(i,d)=>[x+(rnd(sd*5+i)-.5)*d*1.6,y,z+(rnd(sd*7+i+3)-.5)*d]
+  const o=(i,d)=>[x+(randomAt(sd*5+i)-.5)*d*1.6,y,z+(randomAt(sd*7+i+3)-.5)*d]
   shade([x,y+.006,z],.34,.22,'#4a2a3c')
   for(let i=0;i<9;i++){
-   const a=rnd(sd+i)*tau,r=.05+.11*rnd(sd*3+i)
+   const a=randomAt(sd+i)*tau,r=.05+.11*randomAt(sd*3+i)
    tri([x,y+.012,z],[x+cos(a)*(.2+r),y+.012,z+sin(a)*(.14+r)],[x+cos(a+.9)*(.2+r),y+.012,z+sin(a+.9)*(.14+r)],i%2?'#3f8a3a':'#8fc23c','#2d7a55','#c6e04a',.9)
   }
   ;[...mix].forEach((k,i)=>{
-   const [px,,pz]=o(i,.28),r=[.17,.12,.09,.07][i%4]*(1+.25*rnd(sd+i*9))
+   const [px,,pz]=o(i,.28),r=[.17,.12,.09,.07][i%4]*(1+.25*randomAt(sd+i*9))
    if(k==='c')cushion(px,y,pz,r)
    else if(k==='s')starBloom(px,y,pz,r*1.15)
    else if(k==='f'){ // coral tuning-fork stalks of unequal height

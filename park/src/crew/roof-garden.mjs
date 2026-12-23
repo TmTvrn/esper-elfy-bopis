@@ -2,28 +2,29 @@
 // at the south end where the crew can see the whole car park, the harbour and the train line.
 import {fit} from '../style/walls.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {randomAt} from '../core/random.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#e3d4c2',WARM='#ffe4a6',STONE=['#c9b8a8','#b7a6a0','#d8c9b4','#a99a9c'],SOIL='#4b3340',WOOD='#c08a5a',WOOD2='#8a5b3a'
 const LEAF=['#2f7565','#4f9f6a','#7fc58a','#3b8a78','#9ad07a'],BLOOM=['#ff7f9f','#ffd08a','#8b6fd6','#ff9a52','#7ef3ff']
-const rnd=n=>{const s=sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+
 // a tuft of blades, a leafy mound with blossom, or a tall seed-lantern plant
-function tuft(b,x,y,z,s,k){for(let i=0;i<6;i++){const a=i*1.05+k,l=s*(.7+.4*rnd(i+k));b.tri([x-.05*s*cos(a),y,z+.05*s*sin(a)],[x+.05*s*cos(a),y,z-.05*s*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k)%5]});b.tri([x+.05*s*cos(a),y,z-.05*s*sin(a)],[x-.05*s*cos(a),y,z+.05*s*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k+1)%5]})}}
+function tuft(b,x,y,z,s,k){for(let i=0;i<6;i++){const a=i*1.05+k,l=s*(.7+.4*randomAt(i+k));b.tri([x-.05*s*cos(a),y,z+.05*s*sin(a)],[x+.05*s*cos(a),y,z-.05*s*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k)%5]});b.tri([x+.05*s*cos(a),y,z-.05*s*sin(a)],[x-.05*s*cos(a),y,z+.05*s*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k+1)%5]})}}
 function mound(b,x,y,z,s,k){b.ball(.5*s,x,y+.18*s,z,{c:[LEAF[(k+3)%5],LEAF[(k+2)%5]],detail:1,s:[1.1,.8,1]});b.ball(.32*s,x+.36*s,y+.12*s,z-.18*s,{c:LEAF[(k+1)%5],detail:0});for(let i=0;i<5;i++){const a=i*2.4+k,r=.34*s;b.ball(.075*s,x+r*cos(a),y+.42*s+.1*s*sin(i*3),z+r*sin(a),{c:BLOOM[(k+(i>4?1:0))%5],gem:1})}}
 function lantern(b,x,y,z,s,k){b.bar([[x,y,z],[x+.05*s,y+.7*s,z],[x+.22*s,y+1.25*s,z]],.035*s,{c:LEAF[0],n:5});b.bar([[x+.03*s,y+.55*s,z],[x-.2*s,y+1.0*s,z+.05]],.028*s,{c:LEAF[0],n:5});for(const [u,h] of[[.28,1.1],[-.24,.88]]){b.lathe([[.02,.16],[.13,.06],[.11,-.08],[.02,-.17]],x+u*s,y+h*s,z,{c:BLOOM[k%5],n:5,s});b.ball(.055*s,x+u*s,y+(h-.17)*s,z,{c:WARM,glow:true,gem:1})}for(let i=0;i<4;i++){const a=i*PI/2+k;b.ball(.2*s,x+.18*s*cos(a),y+.1*s,z+.18*s*sin(a),{c:LEAF[(i+k)%5],detail:0,s:[1,.45,1]})}}
 // What feet, seeds and a mower do to a lawn in a summer: earth worn bare between the gate, the tables and the beds, patches of
 // clover, and drifts of flowers where nobody walks.
 function lawn(b){
- const EARTH=['#b99368','#c7a478','#a98660'],blob=(x,z,w,d,h,c,k,n=9)=>{n=Math.max(6,n-1);const P=Array.from({length:n},(_,j)=>{const a=j*tau/n,q=.78+.4*rnd(j*3+k);return[x+w*q*cos(a),h+.003,z+d*q*sin(a)]});for(let j=1;j<n-1;j++)b.tri(P[0],P[j],P[j+1],{c})}
+ const EARTH=['#b99368','#c7a478','#a98660'],blob=(x,z,w,d,h,c,k,n=9)=>{n=Math.max(6,n-1);const P=Array.from({length:n},(_,j)=>{const a=j*tau/n,q=.78+.4*randomAt(j*3+k);return[x+w*q*cos(a),h+.003,z+d*q*sin(a)]});for(let j=1;j<n-1;j++)b.tri(P[0],P[j],P[j+1],{c})}
  const walk=z=>-49.2+.28*sin(z*.33)
- for(let i=0;i<52;i++){const z=2.6+i*.95;blob(walk(z)+.12*sin(i),z,.95+.2*rnd(i),.75,.0935+.0004*(i%3),EARTH[i%3],i)}
+ for(let i=0;i<52;i++){const z=2.6+i*.95;blob(walk(z)+.12*sin(i),z,.95+.2*randomAt(i),.75,.0935+.0004*(i%3),EARTH[i%3],i)}
  // short cuts: to every table, to the beds on both sides, to the side paths
- const cut=(x0,z0,x1,z1,k)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(2,Math.round(L/.8));for(let i=0;i<=n;i++){const t=i/n;blob(x0+(x1-x0)*t+.1*sin(i*2+k),z0+(z1-z0)*t,.42+.12*rnd(i+k),.4,.092+.0004*((i+k)%3),EARTH[(i+k)%3],i+k*7,7)}}
+ const cut=(x0,z0,x1,z1,k)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(2,Math.round(L/.8));for(let i=0;i<=n;i++){const t=i/n;blob(x0+(x1-x0)*t+.1*sin(i*2+k),z0+(z1-z0)*t,.42+.12*randomAt(i+k),.4,.092+.0004*((i+k)%3),EARTH[(i+k)%3],i+k*7,7)}}
  for(let i=0;i<7;i++){const z=11+i*6;cut(walk(z)-.6,z-.5,-50.6,z,i)}
  for(const [z,k] of[[11.6,1],[20.4,2],[27.7,3],[37.4,4],[45.6,5]])cut(walk(z)+.6,z+.4,-47.3,z,k)
  for(const [z,k] of[[6.6,6],[24.4,7],[41,8],[51.1,9]])cut(walk(z)+.5,z,-44.2,z,k)
  // clover mats, darker and lighter than the grass, away from the walk
- for(let i=0;i<34;i++){const x=-53.7+11*rnd(i*5+1),z=3+49*rnd(i*3+8);if(Math.abs(x-walk(z))<1.5)continue;blob(x,z,.5+.6*rnd(i),.4+.5*rnd(i+9),.0922+.0003*(i%4),i%3?'#5c9d5c':'#97d083',i,8)}
+ for(let i=0;i<34;i++){const x=-53.7+11*randomAt(i*5+1),z=3+49*randomAt(i*3+8);if(Math.abs(x-walk(z))<1.5)continue;blob(x,z,.5+.6*randomAt(i),.4+.5*randomAt(i+9),.0922+.0003*(i%4),i%3?'#5c9d5c':'#97d083',i,8)}
  // drifts: a few dozen heads of one or two colours, thick in the middle, thin at the edge
- for(const [x,z,w,d,c,q] of[[-52.6,14.2,.9,1.5,0,2],[-47.2,15.8,.8,1.9,1,4],[-52.8,26,.9,1.4,3,1],[-46.4,32.6,1.0,2.4,2,0],[-52.7,38.2,.8,1.6,4,1],[-47.0,41.9,.8,.9,0,3],[-52.6,50.0,1.0,1.2,1,2],[-46.6,49.0,1.1,1.6,3,0]])for(let i=0;i<16;i++){const a=i*2.4,r=Math.sqrt((i+.5)/16)*(.85+.3*rnd(i)),u=x+w*r*cos(a),v=z+d*r*sin(a),h=.17+.12*rnd(i+c*9);b.tri([u-.025,.09,v],[u+.025,.09,v],[u,h,v],{c:LEAF[i%5]});b.ball(.055+.014*(i%3),u,h,v,{c:BLOOM[i%4?c:q],gem:1,s:[1,.45,1]})}
+ for(const [x,z,w,d,c,q] of[[-52.6,14.2,.9,1.5,0,2],[-47.2,15.8,.8,1.9,1,4],[-52.8,26,.9,1.4,3,1],[-46.4,32.6,1.0,2.4,2,0],[-52.7,38.2,.8,1.6,4,1],[-47.0,41.9,.8,.9,0,3],[-52.6,50.0,1.0,1.2,1,2],[-46.6,49.0,1.1,1.6,3,0]])for(let i=0;i<16;i++){const a=i*2.4,r=Math.sqrt((i+.5)/16)*(.85+.3*randomAt(i)),u=x+w*r*cos(a),v=z+d*r*sin(a),h=.17+.12*randomAt(i+c*9);b.tri([u-.025,.09,v],[u+.025,.09,v],[u,h,v],{c:LEAF[i%5]});b.ball(.055+.014*(i%3),u,h,v,{c:BLOOM[i%4?c:q],gem:1,s:[1,.45,1]})}
 }
 // The gardener's corner at the north end: a lean-to with the long tools, a potting shelf, a can, and a barrel under the gutter.
 function toolCorner(b){b.at(-52.6,0,52.2,0,()=>{
@@ -48,26 +49,26 @@ export function roofGarden({level='2',y=0}){
    for(let i=0;i<26;i++)b.box(11.9,.014,1.98,-48.05,.084,3.0+i*2,{c:i%2?'#7dbd70':'#6dac69'})
    lawn(b)
    // the walk: broad flat stones that wander between the tables
-   for(let i=0;i<40;i++){const z=4+i*1.17,x=-49.2+.28*sin(z*.33),r=.56+.1*rnd(i);b.slab(Array.from({length:7},(_,j)=>{const a=j*tau/7+rnd(i*7+j)*.5;return [r*1.15*cos(a),r*sin(a)*(.8+.2*rnd(j+i))]}),.07,x,.095,z,{c:STONE[i%4],rx:-PI/2,rz:rnd(i+3)*.4})
+   for(let i=0;i<40;i++){const z=4+i*1.17,x=-49.2+.28*sin(z*.33),r=.56+.1*randomAt(i);b.slab(Array.from({length:7},(_,j)=>{const a=j*tau/7+randomAt(i*7+j)*.5;return [r*1.15*cos(a),r*sin(a)*(.8+.2*randomAt(j+i))]}),.07,x,.095,z,{c:STONE[i%4],rx:-PI/2,rz:randomAt(i+3)*.4})
      if(i%6===3){b.lathe([[.11,0],[.08,.06],[.06,.34],[.13,.38],[.13,.42]],x+.78,.05,z,{c:NAVY,n:6});b.cyl(.08,.1,x+.78,.42,z,{c:WARM,glow:true,n:6});b.lathe([[.2,0],[.05,.12]],x+.78,.5,z,{c:ORANGE,n:6})}}
    // side paths to the paved promenade
    for(const z of[6.6,24.4,41,51.1])for(let k=0;k<4;k++)b.slab(Array.from({length:6},(_,j)=>[.42*cos(j*tau/6+k),.36*sin(j*tau/6+k)]),.07,-47.9+k*.98,.085,z+.12*sin(k*2),{c:STONE[(k+1)%4],rx:-PI/2})
    // raised beds: timber curb, dark soil, dense planting. East row stands between the seats, west row under the pergola posts.
    const bed=(x,z,w,d,k)=>{b.chamfer(w,.42,d,x,.21,z,{c:[WOOD2,WOOD],r:.05});b.box(w+.08,.06,d+.08,x,.41,z,{c:ORANGE});b.box(w-.14,.04,d-.14,x,.44,z,{c:SOIL})
-     const n=Math.round(Math.max(w,d)/.84),t=d>w;for(let i=0;i<n;i++){const q=(i+.5)/n-.5,px=x+(t?(rnd(i+k)-.5)*(w-.5):q*w),pz=z+(t?q*d:(rnd(i+k)-.5)*(d-.5)),m=(i*2+k)%5;if(m<2)mound(b,px,.45,pz,.62+.25*rnd(i*3+k),i+k);else if(m<4)tuft(b,px,.45,pz,.75+.3*rnd(i),i+k);else lantern(b,px,.45,pz,.75,i+k)}}
+     const n=Math.round(Math.max(w,d)/.84),t=d>w;for(let i=0;i<n;i++){const q=(i+.5)/n-.5,px=x+(t?(randomAt(i+k)-.5)*(w-.5):q*w),pz=z+(t?q*d:(randomAt(i+k)-.5)*(d-.5)),m=(i*2+k)%5;if(m<2)mound(b,px,.45,pz,.62+.25*randomAt(i*3+k),i+k);else if(m<4)tuft(b,px,.45,pz,.75+.3*randomAt(i),i+k);else lantern(b,px,.45,pz,.75,i+k)}}
    for(const [z,d,k] of[[11.6,2.6,0],[20.4,2.6,2],[27.7,2.3,1],[37.4,2.4,3],[45.6,2.6,4]])bed(-46.7,z,.95,d,k)
    for(const [z,d,k] of[[11,5,1],[17,5,3],[23,5,0],[29,5,2],[35,5,4],[41,5,1],[47,5,3]])bed(-54.0,z,.9,d-.5,k)
    // pergola: vines up the posts, a leafy edge, bell lamps on long cords
-   for(const z of[8,14,20,26,32,38,44,50])for(const x of[-53.2,-48.2]){for(let i=0;i<4;i++){const a=i*1.75+z;b.ball(.32+.07*rnd(i+z),x+.14*cos(a),.6+i*.78,z+.17*sin(a),{c:LEAF[(i+z)%5|0],detail:0,s:[1,1.05,1]});if(i%4===1)b.ball(.06,x+.33*cos(a),.56+i*.33,z+.33*sin(a),{c:BLOOM[(i+z)%5|0],gem:1})}
+   for(const z of[8,14,20,26,32,38,44,50])for(const x of[-53.2,-48.2]){for(let i=0;i<4;i++){const a=i*1.75+z;b.ball(.32+.07*randomAt(i+z),x+.14*cos(a),.6+i*.78,z+.17*sin(a),{c:LEAF[(i+z)%5|0],detail:0,s:[1,1.05,1]});if(i%4===1)b.ball(.06,x+.33*cos(a),.56+i*.33,z+.33*sin(a),{c:BLOOM[(i+z)%5|0],gem:1})}
      b.box(.42,.5,.42,x,.27,z,{c:[INK,NAVY],bevel:.05});b.box(.3,.08,.3,x,3.2,z,{c:ORANGE})}
-   for(const x of[-53.2,-48.2])for(let i=0;i<19;i++){const z=7.6+i*2.33;b.ball(.56+.12*rnd(i+x),x+.24*(rnd(i*2)-.5),3.52-.16*rnd(i),z,{c:LEAF[(i*3)%5],detail:0,s:[1,.72,1.75]});if(i%3===1)b.bar([[x,3.4,z],[x+.08,3.0-.4*rnd(i),z+.05]],.03,{c:LEAF[1],n:4});if(i%4===2)b.ball(.07,x+.05,3.22,z+.1,{c:BLOOM[i%5],gem:1})}
+   for(const x of[-53.2,-48.2])for(let i=0;i<19;i++){const z=7.6+i*2.33;b.ball(.56+.12*randomAt(i+x),x+.24*(randomAt(i*2)-.5),3.52-.16*randomAt(i),z,{c:LEAF[(i*3)%5],detail:0,s:[1,.72,1.75]});if(i%3===1)b.bar([[x,3.4,z],[x+.08,3.0-.4*randomAt(i),z+.05]],.03,{c:LEAF[1],n:4});if(i%4===2)b.ball(.07,x+.05,3.22,z+.1,{c:BLOOM[i%5],gem:1})}
    for(let i=0;i<8;i++){const z=9.4+i*5.6,x=-50.7+(i%2?.7:-.7);b.cyl(.012,.9,x,3.0,z,{c:INK,n:4});b.lathe([[.05,.3],[.12,.26],[.28,.02],[.3,0]],x,2.32,z,{c:[ORANGE,POP,'#4cd6c5'][i%3],n:9});b.ball(.12,x,2.35,z,{c:WARM,glow:true,detail:1})}
    // the blank side of the skylights: timber trellis with climbers and seed lamps
    for(const [z0,n] of[[12.9,4],[31.9,4]])for(let i=0;i<n;i++)b.at(-55.92,0,z0+1.75+i*3.55,-PI/2,()=>{for(let k=0;k<5;k++)b.box(.07,2.5,.06,-1.4+k*.7,1.55,0,{c:[WOOD2,WOOD]});for(let k=0;k<4;k++)b.box(3.1,.07,.06,0,.6+k*.65,-.05,{c:WOOD})
-     b.chamfer(3.1,.4,.5,0,.25,-.2,{c:[INK,NAVY],r:.05});for(let k=0;k<8;k++){const u=-1.35+.385*k,h=.55+2.1*rnd(k*3+i)*(.6+.4*Math.abs(sin(u*2+i)));b.ball(.34+.1*rnd(k),u,h,-.14,{c:LEAF[(k+i)%5],detail:0,s:[1,.85,.6]});if(k%5===0)b.ball(.08,u+.16,h+.1,-.3,{c:BLOOM[(k+i)%5],gem:1})}
+     b.chamfer(3.1,.4,.5,0,.25,-.2,{c:[INK,NAVY],r:.05});for(let k=0;k<8;k++){const u=-1.35+.385*k,h=.55+2.1*randomAt(k*3+i)*(.6+.4*Math.abs(sin(u*2+i)));b.ball(.34+.1*randomAt(k),u,h,-.14,{c:LEAF[(k+i)%5],detail:0,s:[1,.85,.6]});if(k%5===0)b.ball(.08,u+.16,h+.1,-.3,{c:BLOOM[(k+i)%5],gem:1})}
      b.bar([[-1.4,2.75,-.1],[-.7,2.55,-.2],[0,2.75,-.1],[.7,2.55,-.2],[1.4,2.75,-.1]],.015,{c:INK,n:4});for(const u of[-.7,.7])b.ball(.08,u,2.46,-.2,{c:WARM,glow:true,gem:1})})
    // loose flowers and low hedges on the lawn by the south door
-   for(let i=0;i<24;i++){const x=-53.8+8.4*rnd(i+2),z=2.8+8*rnd(i*5+1);if(Math.abs(x+49.2)<1.1||(x>-48.2&&z>5.6&&z<9.2))continue;if(i%3)tuft(b,x,.05,z,.32,i);else for(let k=0;k<4;k++)b.ball(.07,x+.2*cos(k*1.7),.16+.05*(k%2),z+.2*sin(k*1.7),{c:BLOOM[i%5],gem:1})}
+   for(let i=0;i<24;i++){const x=-53.8+8.4*randomAt(i+2),z=2.8+8*randomAt(i*5+1);if(Math.abs(x+49.2)<1.1||(x>-48.2&&z>5.6&&z<9.2))continue;if(i%3)tuft(b,x,.05,z,.32,i);else for(let k=0;k<4;k++)b.ball(.07,x+.2*cos(k*1.7),.16+.05*(k%2),z+.2*sin(k*1.7),{c:BLOOM[i%5],gem:1})}
    toolCorner(b)
    bed(-50.9,8.1,1.7,.9,1);bed(-52.0,3.3,.9,2.4,2)
    // under the pergola: round stone tables with a flower bowl, three felt stools each
@@ -83,10 +84,10 @@ export function roofGarden({level='2',y=0}){
 // the ridge as it looks at the end of a double shift, with the night team pushing one last cart up it.
 export function gardenWall({level='2',y=0}){
  fit('roof|wall',b=>{
-   const X=-40.52,bed=(z0,z1)=>{b.chamfer(.66,.56,z1-z0,X,.28,(z0+z1)/2,{c:[WOOD2,WOOD],r:.05});b.box(.72,.06,z1-z0+.06,X,.56,(z0+z1)/2,{c:ORANGE});b.box(.54,.04,z1-z0-.12,X,.6,(z0+z1)/2,{c:SOIL});for(let z=z0+.3;z<z1-.2;z+=.62){const k=Math.round(z*3);rnd(k)<.5?mound(b,X-.04,.6,z,.42+.16*rnd(k+1),k%5):rnd(k)<.85?tuft(b,X,.6,z,.6,k%5):lantern(b,X,.6,z,.62,k%5)}}
+   const X=-40.52,bed=(z0,z1)=>{b.chamfer(.66,.56,z1-z0,X,.28,(z0+z1)/2,{c:[WOOD2,WOOD],r:.05});b.box(.72,.06,z1-z0+.06,X,.56,(z0+z1)/2,{c:ORANGE});b.box(.54,.04,z1-z0-.12,X,.6,(z0+z1)/2,{c:SOIL});for(let z=z0+.3;z<z1-.2;z+=.62){const k=Math.round(z*3);randomAt(k)<.5?mound(b,X-.04,.6,z,.42+.16*randomAt(k+1),k%5):randomAt(k)<.85?tuft(b,X,.6,z,.6,k%5):lantern(b,X,.6,z,.62,k%5)}}
    for(const [a,c] of[[21.6,31.8],[33.0,43.6]]){bed(a,c)
      for(let z=a+.25;z<c;z+=.62)b.cyl(.012,2.35,-40.28,1.75,z,{c:'#aeb8c4',n:4});for(const h of[1.1,2.0,2.85])b.box(.03,.03,c-a,-40.28,h,(a+c)/2,{c:'#aeb8c4'})
-     for(let i=0;i<20;i++){const z=a+(c-a)*(i+rnd(i*5+a))/20,h=.7+2.1*Math.pow(rnd(i*3+c),1.3)*(.55+.45*Math.abs(sin(z*1.1)));b.ball(.33+.1*rnd(i),-40.36,h,z,{c:LEAF[i%5],detail:0,s:[.6,.85,1]});if(i%6===0)b.ball(.06,-40.5,h+.05,z+.1,{c:BLOOM[(i/6)%5|0],gem:1})}}
+     for(let i=0;i<20;i++){const z=a+(c-a)*(i+randomAt(i*5+a))/20,h=.7+2.1*Math.pow(randomAt(i*3+c),1.3)*(.55+.45*Math.abs(sin(z*1.1)));b.ball(.33+.1*randomAt(i),-40.36,h,z,{c:LEAF[i%5],detail:0,s:[.6,.85,1]});if(i%6===0)b.ball(.06,-40.5,h+.05,z+.1,{c:BLOOM[(i/6)%5|0],gem:1})}}
    // trained trees: a straight trunk, three pairs of level arms, fruit like small lamps
    for(const [n,z] of[[0,24.6],[1,29.4],[2,37.2]]){const F=['#ff9a52','#ff7f9f','#ffd54a'][n];b.bar([[-40.55,.5,z],[-40.5,1.6,z+.04],[-40.5,2.75,z]],t=>.085-.04*t,{c:['#5f3d2c','#8f6449'],n:7})
      for(const [k,h] of[1.1,1.75,2.4].entries())for(const s of[-1,1]){const L=1.75-k*.25;b.bar([[-40.5,h-.12,z],[-40.52,h,z+s*.35],[-40.52,h+.04,z+s*L]],t=>.05-.025*t,{c:'#7a5038',n:5});for(let i=0;i<6;i++){const q=z+s*(.35+i*(L-.35)/5);b.ball(.2,-40.55,h+.13+.05*(i%2),q,{c:LEAF[(i+k+n)%5],detail:0,s:[.7,.8,1.1]});if(i%2)b.ball(.095,-40.68,h-.12,q+.08,{c:F,detail:0});if(i===3)b.ball(.05,-40.72,h+.12,q,{c:WARM,glow:true,gem:1})}}}
@@ -97,7 +98,7 @@ export function gardenWall({level='2',y=0}){
    b.at(-40.98,0,32.6,-PI/2,()=>{const W=22,hw=W/2,ridge=(f,n)=>{const p=[[-hw,0]];for(let i=0;i<=n;i++)p.push([-hw+W*i/n,f(i)]);p.push([hw,0]);return p}
      b.box(W+.3,3.75,.06,0,5.0,.12,{c:['#7a4a86','#ff9a7a']});b.box(W+.5,.14,.2,0,3.1,.03,{c:ORANGE});b.box(W+.5,.14,.2,0,6.92,.03,{c:ORANGE});for(const s of[-1,1])b.box(.16,3.9,.2,s*(hw+.17),5.0,.03,{c:ORANGE})
      b.cyl(1.0,.05,-6.6,5.6,.07,{c:'#ffe3a0',rx:PI/2,n:20});b.ring(1.25,.03,-6.6,5.6,.07,{c:'#ffc27a',n:22,m:4})
-     b.slab(ridge(i=>1.5+.8*rnd(i*3+1)+(i%2?.7:0),22),.04,0,3.14,.06,{c:['#8b5aa8','#d98aa8']});b.slab(ridge(i=>.9+.6*rnd(i*5+4)+(i%3===1?.75:0),17),.05,0,3.14,.02,{c:['#4a3f86','#7a63b8']})
+     b.slab(ridge(i=>1.5+.8*randomAt(i*3+1)+(i%2?.7:0),22),.04,0,3.14,.06,{c:['#8b5aa8','#d98aa8']});b.slab(ridge(i=>.9+.6*randomAt(i*5+4)+(i%3===1?.75:0),17),.05,0,3.14,.02,{c:['#4a3f86','#7a63b8']})
      // the sleeping mountain: closed eyes, a hard hat, and a snore
      b.slab([[-3.2,0],[-2.2,1.3],[-1.2,2.45],[.2,2.7],[1.4,2.1],[2.5,1.0],[3.4,0]],.07,1.2,3.14,-.02,{c:['#2c4560','#4c86a0']});for(const s of[-1,1]){b.bar([[1.1+s*.62-.3,4.75,-.08],[1.1+s*.62,4.62,-.08],[1.1+s*.62+.3,4.75,-.08]],.035,{c:'#fff4da',n:5});b.ball(.2,1.1+s*1.15,4.42,-.04,{c:'#ff9a9a',detail:1,s:[1,.7,.2]})}b.bar([[.75,4.2,-.08],[1.1,4.08,-.08],[1.5,4.22,-.08]],.04,{c:'#fff4da',n:5})
      b.slab([[-1.35,0],[1.35,0],[1.1,.34],[.9,.8],[.3,1.05],[-.3,1.05],[-.9,.8],[-1.1,.34]],.09,1.1,5.5,-.05,{c:[ORANGE,POP]});b.box(3.0,.14,.12,1.1,5.5,-.07,{c:ORANGE});b.ball(.17,1.1,5.95,-.12,{c:WARM,glow:true,detail:1})
@@ -115,7 +116,7 @@ export function gardenWall({level='2',y=0}){
    for(const x of[-53.2,-48.2])for(let i=0;i<7;i++){const z=8+i*6,P=[];for(let k=0;k<=8;k++)P.push([x+(x<-50?.35:-.35),3.3-.4*4*(k/8)*(1-k/8),z+k*.75]);b.bar(P,.01,{c:INK,n:3,smooth:false});for(let k=1;k<8;k++)b.ball(.05,P[k][0],P[k][1]-.06,P[k][2],{c:WARM,glow:true,gem:1})}
  },'crew',level,0,y,0,0,false)
  // the quiet seat: hedge on three sides, nothing in front but the ridge
- fit('roof|quiet',b=>{for(let i=0;i<30;i++){const t=i/29*2-1,x=t*2.3,z=.72-(Math.abs(t)>.72?(Math.abs(t)-.72)*3.4:0);for(let h=0;h<2;h++)b.ball(.42,x+.08*rnd(i+h),.36+h*.6,z+.08*rnd(i*2+h),{c:LEAF[(i+h*2)%4],detail:0,s:[1,.95,1]});if(i%4===1)b.ball(.07,x,1.0,z-.3,{c:'#fff0f6',gem:1})}
+ fit('roof|quiet',b=>{for(let i=0;i<30;i++){const t=i/29*2-1,x=t*2.3,z=.72-(Math.abs(t)>.72?(Math.abs(t)-.72)*3.4:0);for(let h=0;h<2;h++)b.ball(.42,x+.08*randomAt(i+h),.36+h*.6,z+.08*randomAt(i*2+h),{c:LEAF[(i+h*2)%4],detail:0,s:[1,.95,1]});if(i%4===1)b.ball(.07,x,1.0,z-.3,{c:'#fff0f6',gem:1})}
    b.chamfer(2.1,.12,.6,0,.46,.05,{c:[WOOD2,WOOD],r:.04});b.chamfer(2.0,.1,.52,0,.56,.04,{c:['#1f6a6f','#4cb6b0'],r:.045});b.chamfer(2.1,.5,.1,0,.9,.34,{c:[WOOD2,WOOD],r:.04});for(const s of[-1,1]){b.box(.12,.42,.5,s*.85,.21,.05,{c:NAVY,bevel:.03});b.box(.1,.08,.6,s*1.02,.78,.05,{c:WOOD,bevel:.03})}
    b.chamfer(.42,.36,.14,-.6,.78,.22,{c:ORANGE,r:.05,rx:.25});b.box(.24,.035,.32,.2,.63,-.02,{c:'#a8446a',ry:.3});b.box(.22,.02,.3,.2,.655,-.02,{c:'#fff4da',ry:.3});b.cyl(.05,.1,.8,.67,-.05,{c:POP,n:8})
    b.lathe([[.14,0],[.05,.05],[.04,1.7]],1.5,0,.1,{c:NAVY,n:7});b.bar([[1.5,1.68,.1],[1.4,1.86,.05],[1.15,1.84,0]],.03,{c:NAVY,n:5});b.lathe([[.17,0],[.06,.13]],1.12,1.68,0,{c:ORANGE,n:8});b.ball(.08,1.12,1.69,0,{c:WARM,glow:true,detail:0})

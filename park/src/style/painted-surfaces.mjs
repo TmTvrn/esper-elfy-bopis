@@ -16,7 +16,8 @@
 // the cut never shows.
 import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
-import {PI,sin,cos,tau} from '../core/prop-kit.mjs'
+import {sin,cos,tau} from '../core/prop-kit.mjs'
+import {requestRedraw} from '../core/redraw.mjs'
 const ART=import.meta.glob('../../assets/paintings/*.webp',{eager:true,query:'?inline',import:'default'})
 // how each surface takes the light: [roughness, metalness, brightness]
 const FEEL={friends:[.5,0,1],'02-03':[.95,0,1],'02-05':[.95,0,1],'02-08':[.42,.35,1.15],'03-01':[.5,.04,1.1],'03-02':[.62,.02,1],'03-03':[.8,.05,1.2],'03-06':[.85,.12,1.25],'04-05':[.4,.02,1],
@@ -28,7 +29,7 @@ const paints=new Map()
 function paint(id){
  if(paints.has(id))return paints.get(id)
  const url=ART[`../../assets/paintings/${id}.webp`];if(!url)throw Error('painted-surfaces.mjs: no painting '+id)
- const [rough,metal]=FEEL[id]??[.7,.02],map=new T.TextureLoader().load(url,()=>globalThis.study?.draw?.())
+ const [rough,metal]=FEEL[id]??[.7,.02],map=new T.TextureLoader().load(url,requestRedraw)
  Object.assign(map,{colorSpace:T.SRGBColorSpace,wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,anisotropy:4})
  const m=new T.MeshStandardMaterial({map,vertexColors:true,roughness:rough,metalness:metal,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})
  paints.set(id,m);return m

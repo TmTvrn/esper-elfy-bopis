@@ -14,10 +14,14 @@
 import {bandApron} from '../../style/land-paintings.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
+import {randomAt} from '../../core/random.mjs'
+import {mixPoints,addScaled,cross} from '../../core/points.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
 const PI=Math.PI, tau=PI*2
-const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
-const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
-const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+
+
+
 export default function build(){
  const {put,group,tube,beam}=ctx
  // A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 = east, anticlockwise to north).
@@ -28,7 +32,7 @@ export default function build(){
   const part=(k,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
    const [X,Y,Z]=at(u,h,v)
    if(!roll&&!tilt)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
-   else put(k,X,Y,Z,w,hh,d,c,qy(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+   else put(k,X,Y,Z,w,hh,d,c,turnY(ry).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
   }
   // A plane tilted about the u axis at (u0,h0,v0). Plane coords: a along u, b up the slope, c out of the surface. tilt < 0 leans the top away.
   function plane(u0,h0,v0,tilt){
@@ -36,8 +40,8 @@ export default function build(){
    const P=(a,b,c)=>at(u0+a,h0+b*cs-c*sn,v0+b*sn+c*cs)
    const p=(k,a,b,c,w,hh,d,col,roll=0,lit=false,pre=0)=>{
     const [X,Y,Z]=P(a,b,c)
-    const q=qy(ry).multiply(qx(tilt)).multiply(qz(roll))
-    if(pre)q.multiply(qx(pre))
+    const q=turnY(ry).multiply(turnX(tilt)).multiply(turnZ(roll))
+    if(pre)q.multiply(turnX(pre))
     put(k,X,Y,Z,w,hh,d,col,q,0,0,lit)
    }
    return {P,p}
@@ -47,7 +51,7 @@ export default function build(){
 
  const G=group('midway1')
  const FL=6.085
- const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+ 
  const LIME='#b6ff1f',AMETH='#b050ff',COB='#2a6bff',TAN='#ff8a1f',PINK='#ff5fb8',YEL='#ffd43a',AQUA='#47e4ff',VIO='#b88aff',CORAL='#ff6a52',TURQ='#2fd8c8'
  const BRASS='#d4a444',BRASS2='#9c6a2a',COPPER='#c9703c',PLUM='#2e1747',PLUM2='#512a78',TEAL='#16a79a',CREAM='#f6ead0'
 
@@ -64,7 +68,7 @@ export default function build(){
   const m=new T.Mesh(new T.PlaneGeometry(w,h),mats.get(key));m.position.copy(V(X,Y,Z));m.quaternion.copy(q);G.add(m)
  }
  // A plate on a frame face: (u,h,v) centre, tilt as in plane().
- const facePlate=(f,u,h,v,w,hh,key,paint,tilt=0)=>plateQ(...f.at(u,h,v),w,hh,qy(f.ry).multiply(qx(tilt)),key,paint)
+ const facePlate=(f,u,h,v,w,hh,key,paint,tilt=0)=>plateQ(...f.at(u,h,v),w,hh,turnY(f.ry).multiply(turnX(tilt)),key,paint)
  // Lit marquee lettering on a dark ground with a gold rule.
  const marquee=(str,bg,ink,rule,font=900)=>(a,cw,ch)=>{
   a.fillStyle=bg;a.fillRect(0,0,cw,ch)
@@ -80,8 +84,8 @@ export default function build(){
  // =====================================================================================================
  put('box',38.0,FL+.006,27.0,3.9,.012,4.4,'#2b1c55')
  for(let i=0;i<46;i++){
-  const x=36.15+rnd(i)*3.6,z=24.9+rnd(i+90)*4.2,c=[CORAL,YEL,AQUA,PINK,LIME,VIO][i%6]
-  put('box',x,FL+.014,z,.1+.08*rnd(i+3),.006,.1+.08*rnd(i+7),c,0,rnd(i+5)*3,0)
+  const x=36.15+randomAt(i)*3.6,z=24.9+randomAt(i+90)*4.2,c=[CORAL,YEL,AQUA,PINK,LIME,VIO][i%6]
+  put('box',x,FL+.014,z,.1+.08*randomAt(i+3),.006,.1+.08*randomAt(i+7),c,0,randomAt(i+5)*3,0)
  }
  put('box',38.0,FL+.016,24.92,3.9,.012,.06,YEL,0,0,0,true)
  put('box',38.0,FL+.016,29.08,3.9,.012,.06,YEL,0,0,0,true)
@@ -92,18 +96,18 @@ export default function build(){
  // =====================================================================================================
  const ST=.4
  const fS=frame(31.4,FL+ST,34.88,-PI/2)
- const lerp3=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t)
- const ppl=(f,pl,tilt,a,b,c,w,h,key,paint)=>plateQ(...pl.P(a,b,c),w,h,qy(f.ry).multiply(qx(tilt)),key,paint)
+ 
+ const ppl=(f,pl,tilt,a,b,c,w,h,key,paint)=>plateQ(...pl.P(a,b,c),w,h,turnY(f.ry).multiply(turnX(tilt)),key,paint)
  {
   // The music box uses two batches. Facets are coloured at the corners, including
   // amber reflections from below, cool rims, and the dark side of the brass.
   const gold='#ffb037',sun='#ffed99',ink='#21142f',bronze='#9a4426',ox='#54233a',rose='#fb294f',white='#fff5dc'
   const berry='#a81449',jade='#167a82',mint='#8bfff0',navy='#212053',violet='#7b35cd',lemon='#fffc57'
   const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],sides=[-1,1]
-  const add=(p,a,k=1)=>p.map((v,i)=>v+k*a[i])
+  
   const unit=a=>a.map(x=>x/Math.hypot(...a))
-  const cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u]
-  const loop=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
+  
+  
   const colours=new Map()
   const color=c=>{
    if(typeof c!=='string')return c
@@ -124,7 +128,7 @@ export default function build(){
   }
   const quad=(a,b,c,d,l,h=l)=>face([a,b,c,d],[l,l,h,h])
   const tri=(a,b,c,l,h=l)=>face([a,b,c],[l,l,h])
-  const plane=(p,u=X,v=Y,w=Z)=>(x,y,z=0)=>add(add(add(p,u,x),v,y),w,z)
+  const plane=(p,u=X,v=Y,w=Z)=>(x,y,z=0)=>addScaled(addScaled(addScaled(p,u,x),v,y),w,z)
   const basis=dir=>{
    const w=unit(dir),u=unit(cross(Math.abs(w[1])>.95?Z:Y,w)),v=cross(w,u)
    return [u,v,w]
@@ -135,7 +139,7 @@ export default function build(){
    const [u,v,w]=basis(dir),P=plane(p,u,v,w)
    let last,prev
    for(const [z,r,c] of profile){
-    const ring=loop(n,a=>P(r*cos(a),r*sin(a),z))
+    const ring=aroundCircle(n,a=>P(r*cos(a),r*sin(a),z))
     if(last)ring.forEach((pt,i)=>{
      const j=(i+1)%n,a=tau*(i+.5)/n,k=.74+.27*cos(a*2+.7)+.12*sin(a*3)
      const shade=C=>C===gold?mix(tint(C,k),sun,Math.max(0,cos(a*3+.5))**8*.69):tint(C,k)
@@ -147,7 +151,7 @@ export default function build(){
    if(caps)face(last,[prev])
   }
   function bar(a,b,r,c=gold,R=r,h=c,n=6,caps=false){
-   const d=add(b,a,-1)
+   const d=addScaled(b,a,-1)
    spin(a,d,[[0,r,c],[Math.hypot(...d),R,h]],n,caps)
   }
   const path=(pts,r,c,n=5)=>pts.slice(1).forEach((q,i)=>bar(pts[i],q,r,c,r,c,n))
@@ -161,47 +165,47 @@ export default function build(){
    }
   }
   function gem(p,r,lo,hi=white,h=r,d=r,n=6){
-   const rim=loop(n,a=>add(p,[r*cos(a),0,d*sin(a)]))
+   const rim=aroundCircle(n,a=>addScaled(p,[r*cos(a),0,d*sin(a)]))
    rim.forEach((q,i)=>{
     const m=rim[(i+1)%n],c=mix(lo,hi,.2+.15*sin(i*2))
-    tri(q,m,add(p,Y,h),c,hi)
-    tri(q,m,add(p,Y,-h),c,tint(lo,.5))
+    tri(q,m,addScaled(p,Y,h),c,hi)
+    tri(q,m,addScaled(p,Y,-h),c,tint(lo,.5))
    })
   }
   function star(p,r,c=gold,tip=sun,roll=0){
-   const rim=loop(10,(a,i)=>add(p,[-sin(a+roll),cos(a+roll),0],i%2?r*.44:r))
+   const rim=aroundCircle(10,(a,i)=>addScaled(p,[-sin(a+roll),cos(a+roll),0],i%2?r*.44:r))
    rim.forEach((q,i)=>{
     const m=rim[(i+1)%10]
-    tri(q,m,add(p,Z,r*.31),i%2?c:tip,white)
-    tri(q,m,add(p,Z,-r*.24),bronze,c)
+    tri(q,m,addScaled(p,Z,r*.31),i%2?c:tip,white)
+    tri(q,m,addScaled(p,Z,-r*.24),bronze,c)
    })
   }
   // Small halos use additive vertex gradients, with no sprite textures.
   function halo(p,r,c,axis=Z,k=.27){
-   const P=plane(p,...basis(axis)),rim=loop(10,a=>P(cos(a)*r,sin(a)*r))
+   const P=plane(p,...basis(axis)),rim=aroundCircle(10,a=>P(cos(a)*r,sin(a)*r))
    rim.forEach((pt,i)=>face([p,pt,rim[(i+1)%10]],[tint(c,k*.45),inkBlack,inkBlack],glow))
   }
   const inkBlack='#000000'
-  const lamp=(p,r,c)=>{gem(p,r,c,white);halo(add(p,Z,r*.6),r*2.6,c)}
+  const lamp=(p,r,c)=>{gem(p,r,c,white);halo(addScaled(p,Z,r*.6),r*2.6,c)}
   const block=(p,w,h,d,c,roll=0)=>fS.part('box',...p,w,h,d,c,roll,0,true)
   const shell=(p,w,h,d,c,roll=0)=>fS.part('round',...p,w,h,d,c,roll)
   function jewel(p,r,c){
    spin(p,Z,[[-r*.23,r,ink],[0,r,gold],[r*.13,r*.84,sun],[r*.14,r*.71,bronze]],10)
-   gem(add(p,Z,r*.18),r*.72,c,white,r*.72,r*.44,8)
-   gem(add(p,[.21,.38,.5],r),r*.14,white)
+   gem(addScaled(p,Z,r*.18),r*.72,c,white,r*.72,r*.44,8)
+   gem(addScaled(p,[.21,.38,.5],r),r*.14,white)
   }
   function key(p,sign=1,r=.095){
-   const q=add(p,X,sign*r*3.6)
+   const q=addScaled(p,X,sign*r*3.6)
    bar(p,q,.032,bronze,.047,gold)
    for(const s of sides){
-    const o=add(q,Y,s*r*.92)
+    const o=addScaled(q,Y,s*r*.92)
     spin(o,Z,[[-.041,r,bronze],[.02,r,gold],[.042,r*.87,sun],[.042,r*.55,gold],[-.041,r*.55,bronze],[-.041,r,bronze]],9,false)
    }
   }
   // Cogs have a solid toothed edge, dark aperture and spokes. Turntables
   // reuse the same profile laid flat, with an inlaid shadow on the deck.
   function cog(p,R,n,axis,depth,c=gold,hub=null){
-   const [u,v,w]=basis(axis),P=plane(p,u,v,w),top=add(p,w,depth)
+   const [u,v,w]=basis(axis),P=plane(p,u,v,w),top=addScaled(p,w,depth)
    const rim=[]
    for(let i=0;i<n*4;i++){
     const a=tau*i/(4*n),r=R*(i%4<2?1:.87)
@@ -215,7 +219,7 @@ export default function build(){
    spin(p,w,[[0,R*.79,bronze],[depth*.78,R*.79,axis===Y?'#582939':'#41213d']],n)
    if(axis===Y){
     band(top,Y,R*.78,R*.095,sun,2*n)
-    halo(add(p,Y,.017),R*1.3,c,Y,.18)
+    halo(addScaled(p,Y,.017),R*1.3,c,Y,.18)
    }else{
     for(let i=0;i<6;i++){
      const a=tau*i/6+.22
@@ -226,8 +230,8 @@ export default function build(){
   }
   function shadowDisc(p,rx,rz=rx,y=.009,n=14){
    const c=[p[0],y,p[2]],inC='#12071b',midC='#220d29',outC='#4b1d3d'
-   const r1=loop(n,a=>[p[0]+rx*.62*cos(a),y+.002,p[2]+rz*.62*sin(a)])
-   const r2=loop(n,a=>[p[0]+rx*cos(a),y,p[2]+rz*sin(a)])
+   const r1=aroundCircle(n,a=>[p[0]+rx*.62*cos(a),y+.002,p[2]+rz*.62*sin(a)])
+   const r2=aroundCircle(n,a=>[p[0]+rx*cos(a),y,p[2]+rz*sin(a)])
    r1.forEach((q,i)=>{
     const j=(i+1)%n
     tri(c,q,r1[j],inC,midC)
@@ -236,7 +240,7 @@ export default function build(){
   }
   function grin(p,w,h,roll=0,cLip=gold,teeth=4){
    const cs=cos(roll),sn=sin(roll)
-   const pt=(u,v,z=0)=>add(p,[u*cs-v*sn,u*sn+v*cs,z])
+   const pt=(u,v,z=0)=>addScaled(p,[u*cs-v*sn,u*sn+v*cs,z])
    const segs=8,top=[],bot=[]
    for(let i=0;i<=segs;i++){
     const t=i/segs*2-1,u=t*w,z=-.022*t*t
@@ -249,12 +253,12 @@ export default function build(){
     const a=pt(u,h*.18*(t*t-.35),z),b=pt(u,-h*.74*(1-.72*t*t),z)
     bar(a,b,w*.065,CREAM,w*.055,white,4)
    }
-   path(top.map(q=>add(q,Z,.009)),h*.15,cLip,4)
-   path(bot.map(q=>add(q,Z,.011)),h*.18,mix(cLip,sun,.35),4)
+   path(top.map(q=>addScaled(q,Z,.009)),h*.15,cLip,4)
+   path(bot.map(q=>addScaled(q,Z,.011)),h*.18,mix(cLip,sun,.35),4)
   }
   function brow(p,w,tilt=0,c=gold){
    const cs=cos(tilt),sn=sin(tilt)
-   bar(add(p,[-w*cs,-w*sn,0]),add(p,[w*cs,w*sn,0]),.017,bronze,.019,mix(c,sun,.35),5,true)
+   bar(addScaled(p,[-w*cs,-w*sn,0]),addScaled(p,[w*cs,w*sn,0]),.017,bronze,.019,mix(c,sun,.35),5,true)
   }
   function dais(x,z,r,h=.125){
    shadowDisc([x,0,z],r*1.26,r*1.22,.009,16)
@@ -275,7 +279,7 @@ export default function build(){
     const a=-PI*.88+i*PI*.88/12,px=.1+R*cos(a),pz=2.85+R*sin(a)
     if(pz>=.22&&pz<=3.52&&Math.abs(px)<=3.65)pts.push([px,.009,pz])
    }
-   for(let i=1;i<pts.length;i++)quad(add(pts[i-1],Z,-w),add(pts[i],Z,-w),add(pts[i],Z,w),add(pts[i-1],Z,w),c,sun)
+   for(let i=1;i<pts.length;i++)quad(addScaled(pts[i-1],Z,-w),addScaled(pts[i],Z,-w),addScaled(pts[i],Z,w),addScaled(pts[i-1],Z,w),c,sun)
   }
   quad([-3.78,.008,3.49],[3.78,.008,3.49],[3.78,.008,3.75],[-3.78,.008,3.75],'#230e2a','#3c1638')
   for(const s of sides){
@@ -303,12 +307,12 @@ export default function build(){
    const p=[-3.5+i*.466,.015,3.675]
    shadowDisc(p,.13,.11,.01,10)
    spin(p,Y,[[0,.084,ink],[.01,.08,bronze],[.044,.072,gold],[.056,.056,sun]],10)
-   lamp(add(p,Y,.072),.062,i%2?'#ffe68a':'#ffad4d')
-   halo(add(p,Y,.012),.28,TAN,Y,.38)
+   lamp(addScaled(p,Y,.072),.062,i%2?'#ffe68a':'#ffad4d')
+   halo(addScaled(p,Y,.012),.28,TAN,Y,.38)
    // Hooded footlight: a folded brass visor behind the bulb and a warm upward wash fanning over the players.
    const wc=i%2?'#ffb86a':'#ff8fb0'
-   quad(add(p,[-.075,.05,-.07]),add(p,[.075,.05,-.07]),add(p,[.065,.19,-.03]),add(p,[-.065,.19,-.03]),bronze,gold)
-   face([add(p,[-.17,.07,.03]),add(p,[.17,.07,.03]),add(p,[.3,.8,-.45]),add(p,[-.3,.8,-.45])],[tint(wc,.045),tint(wc,.045),inkBlack,inkBlack],glow)
+   quad(addScaled(p,[-.075,.05,-.07]),addScaled(p,[.075,.05,-.07]),addScaled(p,[.065,.19,-.03]),addScaled(p,[-.065,.19,-.03]),bronze,gold)
+   face([addScaled(p,[-.17,.07,.03]),addScaled(p,[.17,.07,.03]),addScaled(p,[.3,.8,-.45]),addScaled(p,[-.3,.8,-.45])],[tint(wc,.045),tint(wc,.045),inkBlack,inkBlack],glow)
   }
   // Grounded front brass drive-shaft rail with bolted pillow-block brackets, jeweled cogs & beveled keyhole escutcheon.
   bar([-3.55,.147,3.39],[3.55,.147,3.39],.048,gold,.048,gold,10,true)
@@ -337,31 +341,31 @@ export default function build(){
    }
    bar(a,b,r*1.19,c,r*.72,bronze,7)
    bar(b,d,r*.65,gold,r*.7,sun)
-   bar(lerp3(b,d,.17),lerp3(b,d,.69),r*.84,c,r*1.06,c,7,true)
-   bar(lerp3(b,d,.62),lerp3(b,d,.83),r*1.22,bronze,r*1.34,cuff,8,true)
-   bar(lerp3(b,d,.79),lerp3(b,d,.84),r*1.39,gold,r*1.39,sun)
+   bar(mixPoints(b,d,.17),mixPoints(b,d,.69),r*.84,c,r*1.06,c,7,true)
+   bar(mixPoints(b,d,.62),mixPoints(b,d,.83),r*1.22,bronze,r*1.34,cuff,8,true)
+   bar(mixPoints(b,d,.79),mixPoints(b,d,.84),r*1.39,gold,r*1.39,sun)
   }
   function grip(p,c=ink,r=.079){
    shell(p,r,r*.91,r,c)
    for(let i=-1;i<=1;i++){
-    const a=add(p,[i*.6,.53,.4],r),b=add(p,[i*.63,.05,1.04],r)
+    const a=addScaled(p,[i*.6,.53,.4],r),b=addScaled(p,[i*.63,.05,1.04],r)
     bar(a,b,r*.24,c,r*.25,white,5)
-    bar(b,add(b,[.13,-.47,-.06],r),r*.25,white,r*.19,gold,5,true)
+    bar(b,addScaled(b,[.13,-.47,-.06],r),r*.25,white,r*.19,gold,5,true)
    }
   }
   function strike(p,m,c,r=.084){
-   bar(lerp3(p,m,-.28),m,.018,bronze,.014,sun,6,true)
+   bar(mixPoints(p,m,-.28),m,.018,bronze,.014,sun,6,true)
    gem(m,r,c,white,r*1.12,r,8)
    halo(m,r*2,c)
    grip(p)
   }
   function optic(p,r,iris=YEL,dx=0){
    spin(p,Z,[[-r*.55,r*.8,ink],[0,r*1.14,bronze],[.11*r,r*1.14,sun],[.18*r,r,gold],[.19*r,r*.82,ink]],12)
-   const q=add(p,[dx,.05,.22],r)
+   const q=addScaled(p,[dx,.05,.22],r)
    gem(q,r*.74,iris,lemon,r*.75,.22*r,8)
-   gem(add(q,Z,.17*r),r*.33,ink,navy,r*.44,r*.16)
-   gem(add(q,[.18,.27,.34],r),r*.14,white)
-   gem(add(q,[-.16,-.18,.31],r),r*.08,sun)
+   gem(addScaled(q,Z,.17*r),r*.33,ink,navy,r*.44,r*.16)
+   gem(addScaled(q,[.18,.27,.34],r),r*.14,white)
+   gem(addScaled(q,[-.16,-.18,.31],r),r*.08,sun)
   }
   // Separate boots and bent legs on all four instrumentalists. Each waist
   // terminates in a different layered enamel shell and a real winding arbor.
@@ -371,20 +375,20 @@ export default function build(){
    halo([x,.034,z+.12],r*1.9,mix(accent,white,.4),Y,.2)
    for(const side of sides){
     const shoe=[x+.18*side,.19,z-.074*side]
-    const knee=lerp3(shoe,hip,.53)
+    const knee=mixPoints(shoe,hip,.53)
     knee[0]+=.088*side;knee[2]+=.123
-    limb(add(hip,X,.11*side),knee,add(shoe,Y,.048),accent,gold,.045)
-    shell(add(shoe,Z,.04),.113,.09,.166,c)
-    bar(add(shoe,Y,-.056),add(shoe,Y,-.034),.117,bronze,.112,gold,8,true)
+    limb(addScaled(hip,X,.11*side),knee,addScaled(shoe,Y,.048),accent,gold,.045)
+    shell(addScaled(shoe,Z,.04),.113,.09,.166,c)
+    bar(addScaled(shoe,Y,-.056),addScaled(shoe,Y,-.034),.117,bronze,.112,gold,8,true)
    }
-   const mid=lerp3(hip,shoulder,.48)
+   const mid=mixPoints(hip,shoulder,.48)
    bar(hip,shoulder,.118,ink,.143,bronze,8)
    spin(hip,Y,[[-.07,flare,gold],[-.047,flare,c],[.106,.158,accent],[.139,.172,gold]],10)
    shell(mid,.188,.224,.165,c)
    bar(mid,shoulder,.142,accent,.218,c,9,true)
-   bar(add(shoulder,Y,-.024),shoulder,.225,bronze,.215,gold,9)
-   key(add(mid,Z,-.108),s)
-   star(add(mid,Z,.178),.074)
+   bar(addScaled(shoulder,Y,-.024),shoulder,.225,bronze,.215,gold,9)
+   key(addScaled(mid,Z,-.108),s)
+   star(addScaled(mid,Z,.178),.074)
   }
   // Maestro. A pleated cape fans away from a ribbed concertina waist.
   {
@@ -433,23 +437,23 @@ export default function build(){
    const rise=P(.788,1.825,.24)
    limb(P(.32,1.41),P(.595,1.54,.117),rise,rose,gold,.059)
    const tip=P(1.205,2.305,.395)
-   bar(lerp3(rise,tip,-.28),tip,.024,white,.011,sun)
+   bar(mixPoints(rise,tip,-.28),tip,.024,white,.011,sun)
    grip(rise,ink,.092)
    star(tip,.198,YEL,lemon,-.18)
-   halo(add(tip,Z,-.1),.3,TAN,Z,.3)
+   halo(addScaled(tip,Z,-.1),.3,TAN,Z,.3)
 
    const palm=P(-.745,1.635,.405)
    limb(P(-.31,1.407),P(-.538,1.488,.208),palm,rose,gold,.06)
    shell(palm,.13,.065,.095,CREAM,-.36)
    for(let i=0;i<4;i++){
-    const a=add(palm,[-.072+.048*i,.018,.038*i-.055])
-    const b=add(a,[-.11+i*.024,.052+i*.018,.04])
-    const d=add(b,[.008+i*.022,.072,-.024])
+    const a=addScaled(palm,[-.072+.048*i,.018,.038*i-.055])
+    const b=addScaled(a,[-.11+i*.024,.052+i*.018,.04])
+    const d=addScaled(b,[.008+i*.022,.072,-.024])
     bar(a,b,.031,gold,.029,white)
     bar(b,d,.029,white,.022,CREAM,5,true)
     gem(b,.032,bronze,sun)
    }
-   bar(add(palm,[.07,.01,.05]),add(palm,[.15,.08,.09]),.028,gold,.022,CREAM,5,true)
+   bar(addScaled(palm,[.07,.01,.05]),addScaled(palm,[.15,.08,.09]),.028,gold,.022,CREAM,5,true)
    // Expressive glowing magenta cyclops head with brass collar, brow visor & ringmaster hat.
    shell(P(0,1.702,.015),.294,.225,.252,ink)
    spin(P(0,1.56,.03),Y,[[0,.19,bronze],[.03,.22,gold],[.055,.205,sun]],12)
@@ -461,22 +465,22 @@ export default function build(){
    for(const s of sides)jewel(P(s*.236,1.676,.118),.064,TAN)
    const brim=P(0,1.842,.038),tilt=[-.244,1,-.08]
    spin(brim,tilt,[[-.028,.352,bronze],[0,.372,sun],[.032,.36,gold],[.046,.304,berry],[.375,.058,rose],[.408,.042,gold]],14)
-   for(const i of [-1,0,1])bar(P(i*.21,1.88+i*.05,.286-.082*Math.abs(i)),add(brim,unit(tilt),.398),.017,gold,.008,sun,4)
+   for(const i of [-1,0,1])bar(P(i*.21,1.88+i*.05,.286-.082*Math.abs(i)),addScaled(brim,unit(tilt),.398),.017,gold,.008,sun,4)
    star(P(-.025,2.008,.216),.122,gold,sun,.22)
-   lamp(add(brim,unit(tilt),.424),.088,PINK)
+   lamp(addScaled(brim,unit(tilt),.424),.088,PINK)
   }
   // Pulse Garden. Faceted cyan crystal core wrapped in a true 3D helical spring, ten wired arcs, and a smiling jade keeper.
   {
    const p=[-2.92,0,1.84],P=plane(p)
    shadowDisc(p,.98,.94,.009,16)
-   halo(add(p,Y,.015),1.15,TURQ,Y,.26)
+   halo(addScaled(p,Y,.015),1.15,TURQ,Y,.26)
    spin(p,Y,[[.012,.81,ink],[.043,.818,gold],[.057,.735,navy],[.065,.435,jade],[.204,.312,TEAL],[.245,.176,jade],[.284,.156,gold],[.3,.096,mint],[1.816,.074,TURQ],[1.858,.108,mint]],14)
    for(let i=0;i<8;i++){
     const a=tau*i/8-.08,q=P(.699*cos(a),.035,.699*sin(a))
     shadowDisc(q,.2,.19,.01,10)
-    bar(P(.36*cos(a),.05,.36*sin(a)),add(q,Y,.025),.016,bronze,.016,gold,4)
+    bar(P(.36*cos(a),.05,.36*sin(a)),addScaled(q,Y,.025),.016,bronze,.016,gold,4)
     spin(q,Y,[[0,.166,ink],[.041,.165,gold],[.061,.146,sun],[.065,.13,berry],[.089,.116,i?CORAL:white]],10)
-    halo(add(q,Y,.099),.23,i?CORAL:PINK,Y,.6)
+    halo(addScaled(q,Y,.099),.23,i?CORAL:PINK,Y,.6)
    }
    for(const h of [.753,1.386]){
     gem(P(0,h),.184,TEAL,mint,.262,.184,8)
@@ -500,25 +504,25 @@ export default function build(){
    // Keeper raised cleanly (+10cm head) so face clears both Pulse tree (artMidwayFront) and Taffy pod (artMidway).
    const shoulder=[-2.24,1.06,1.14],head=[-2.12,1.46,1.26]
    player(-2.36,1.012,.459,[-2.365,.71,1.07],shoulder,jade,TURQ,-1,.195)
-   for(const s of sides)bar(add(shoulder,[s*.05,-.05,.15]),add(shoulder,[s*.16,-.22,.14]),.022,CREAM,.018,gold,5)
+   for(const s of sides)bar(addScaled(shoulder,[s*.05,-.05,.15]),addScaled(shoulder,[s*.16,-.22,.14]),.022,CREAM,.018,gold,5)
    bar(shoulder,head,.068,ink,.074,gold)
    shell(head,.224,.266,.212,TEAL,-.28)
    for(const s of sides){
-    const ep=add(head,[s*.094,.045-.026*s,.166])
+    const ep=addScaled(head,[s*.094,.045-.026*s,.166])
     optic(ep,.098,YEL,.065)
-    brow(add(ep,[0,.108,.03]),.082,-s*.22,gold)
-    gem(add(head,[s*.205,-.01,.05]),.038,bronze,gold)
-    const a=add(head,[s*.06+.045,.185,0]),b=add(a,[s*.065+.055,.14,0])
+    brow(addScaled(ep,[0,.108,.03]),.082,-s*.22,gold)
+    gem(addScaled(head,[s*.205,-.01,.05]),.038,bronze,gold)
+    const a=addScaled(head,[s*.06+.045,.185,0]),b=addScaled(a,[s*.065+.055,.14,0])
     bar(a,b,.012,gold)
     if(s<0)star(b,.078)
     else lamp(b,.04,AQUA)
    }
-   grin(add(head,[.012,-.082,.186]),.118,.062,-.24,gold,4)
-   for(const s of sides)gem(add(head,[.01+s*.132,-.064,.168]),.024,CORAL,PINK)
+   grin(addScaled(head,[.012,-.082,.186]),.118,.062,-.24,gold,4)
+   for(const s of sides)gem(addScaled(head,[.01+s*.132,-.064,.168]),.024,CORAL,PINK)
    const hand=[-2.02,.53,1.56]
-   limb(add(shoulder,X,.18),[-2.0,.86,1.34],hand,jade,CREAM,.038)
+   limb(addScaled(shoulder,X,.18),[-2.0,.86,1.34],hand,jade,CREAM,.038)
    strike(hand,P(.699*cos(.08),.196,-.699*sin(.08)),PINK,.072)
-   limb(add(shoulder,X,-.18),[-2.62,.87,1.32],[-2.52,.73,1.38],TEAL,gold,.04)
+   limb(addScaled(shoulder,X,-.18),[-2.62,.87,1.32],[-2.52,.73,1.38],TEAL,gold,.04)
    grip([-2.52,.73,1.38])
   }
   // Taffy Circuit. The player leans cheerfully out to the left of the tilted pod,
@@ -536,22 +540,22 @@ export default function build(){
    bar(shoulder,head,.074,bronze,.066,sun)
    shell(head,.278,.235,.22,rose,.15)
    for(const s of sides){
-    bar(add(head,X,s*.214),add(head,X,s*.308),.092,bronze,.074,gold,9,true)
-    gem(add(head,X,s*.315),.038,TURQ,AQUA)
-    const ep=add(head,[.025+s*.104,.054+s*.02,.176])
+    bar(addScaled(head,X,s*.214),addScaled(head,X,s*.308),.092,bronze,.074,gold,9,true)
+    gem(addScaled(head,X,s*.315),.038,TURQ,AQUA)
+    const ep=addScaled(head,[.025+s*.104,.054+s*.02,.176])
     optic(ep,.104+s*.01,YEL,.11)
-    brow(add(ep,[0,.114,.03]),.082,s*.18,gold)
+    brow(addScaled(ep,[0,.114,.03]),.082,s*.18,gold)
    }
-   grin(add(head,[.018,-.072,.198]),.112,.056,.14,gold,4)
-   for(const s of sides)gem(add(head,[.018+s*.132,-.056,.174]),.024,PINK,white)
-   path([add(head,Y,.185),add(head,[-.048,.31,0]),add(head,[.026,.368,0])],.018,gold)
-   star(add(head,[.034,.386,0]),.076)
+   grin(addScaled(head,[.018,-.072,.198]),.112,.056,.14,gold,4)
+   for(const s of sides)gem(addScaled(head,[.018+s*.132,-.056,.174]),.024,PINK,white)
+   path([addScaled(head,Y,.185),addScaled(head,[-.048,.31,0]),addScaled(head,[.026,.368,0])],.018,gold)
+   star(addScaled(head,[.034,.386,0]),.076)
    shadowDisc([-1.06,0,1.85],.62,.52,.009,12)
    for(const [x,z] of [[-.362,.24],[.356,.24],[0,-.327]]){
     const foot=[-1.059+x,.03,1.853+z]
     shadowDisc(foot,.13,.13,.01,8)
     bar(foot,P(x*.33,-.25,-.02),.036,bronze,.023,sun)
-    bar(foot,add(foot,Y,.07),.057,ink,.046,gold,6,true)
+    bar(foot,addScaled(foot,Y,.07),.057,ink,.046,gold,6,true)
    }
    halo([-1.06,.017,1.86],.78,PINK,Y,.45)
    const pl=fS.plane(-1.059,.929,1.853,-.4)
@@ -567,14 +571,14 @@ export default function build(){
    for(const s of sides)plate(-.201,-.232,.182,s<0?.234:.091,s>0?.234:.091,.082,LIME)
    const dial=P(.193,-.222,.228)
    bar(P(.193,-.222,.148),dial,.125,gold,.116,COB,10,true)
-   gem(add(dial,Z,.02),.072,COB,AQUA,.042)
+   gem(addScaled(dial,Z,.02),.072,COB,AQUA,.042)
    const knob=P(-.184,.255,.24)
    bar(P(-.184,.255,.191),knob,.065,navy,.061,COB,8,true)
-   const hand=add(knob,Y,.057)
-   limb(add(shoulder,X,-.171),[-1.74,1.26,1.50],hand,rose,gold,.043)
+   const hand=addScaled(knob,Y,.057)
+   limb(addScaled(shoulder,X,-.171),[-1.74,1.26,1.50],hand,rose,gold,.043)
    grip(hand)
    const hand2=P(.227,-.208,.289)
-   limb(add(shoulder,X,.168),[-.50,1.19,1.98],hand2,CORAL,gold,.042)
+   limb(addScaled(shoulder,X,.168),[-.50,1.19,1.98],hand2,CORAL,gold,.042)
    grip(hand2)
    const bead=t=>P(.435+.46*t,-.159-.276*sin(t*PI),.047)
    path(Array.from({length:9},(_,i)=>bead(i/8)),.015,sun)
@@ -585,26 +589,26 @@ export default function build(){
    const x=1.533,head=[x,1.52,1.19],sh=[x,1.17,1.09]
    player(x,1.012,.512,[x,.70,1.056],sh,violet,VIO,1,.228)
    bar(sh,head,.099,ink,.096,ink)
-   for(let i=0;i<4;i++)band(add(sh,Y,.038+i*.049),Y,.138,.055,gold)
+   for(let i=0;i<4;i++)band(addScaled(sh,Y,.038+i*.049),Y,.138,.055,gold)
    block(head,.586,.356,.408,violet,-.075)
    // Beveled brass head trim & wide mechanical synth grille-grin below the lime visor.
    for(const s of sides){
-    bar(add(head,[s*.285,-.17,.208]),add(head,[s*.285,.17,.208]),.018,bronze,.018,gold,5)
-    bar(add(head,[-.285,s*.174,.208]),add(head,[.285,s*.174,.208]),.018,gold,.018,sun,5)
+    bar(addScaled(head,[s*.285,-.17,.208]),addScaled(head,[s*.285,.17,.208]),.018,bronze,.018,gold,5)
+    bar(addScaled(head,[-.285,s*.174,.208]),addScaled(head,[.285,s*.174,.208]),.018,gold,.018,sun,5)
    }
-   block(add(head,[0,.058,.22]),.618,.154,.064,ink,-.075)
+   block(addScaled(head,[0,.058,.22]),.618,.154,.064,ink,-.075)
    for(const s of sides){
-    block(add(head,[.138*s,.06-s*.01,.262]),.212,.06,.042,LIME,.15*s)
-    block(add(head,[.134*s,.114-.01*s,.276]),.282,.038,.07,gold,.185*s)
-    jewel(add(head,[.268*s,-.074,.218]),.04,VIO)
+    block(addScaled(head,[.138*s,.06-s*.01,.262]),.212,.06,.042,LIME,.15*s)
+    block(addScaled(head,[.134*s,.114-.01*s,.276]),.282,.038,.07,gold,.185*s)
+    jewel(addScaled(head,[.268*s,-.074,.218]),.04,VIO)
    }
-   grin(add(head,[0,-.072,.22]),.185,.052,-.075,gold,5)
-   spin(add(head,Y,.175),Y,[[0,.15,violet],[.045,.12,gold]],8)
-   path(Array.from({length:13},(_,i)=>add(head,[.044*cos(i*1.45),.205+.011*i,.044*sin(i*1.45)])),.012,sun,4)
-   star(add(head,Y,.388),.112,gold,sun)
+   grin(addScaled(head,[0,-.072,.22]),.185,.052,-.075,gold,5)
+   spin(addScaled(head,Y,.175),Y,[[0,.15,violet],[.045,.12,gold]],8)
+   path(Array.from({length:13},(_,i)=>addScaled(head,[.044*cos(i*1.45),.205+.011*i,.044*sin(i*1.45)])),.012,sun,4)
+   star(addScaled(head,Y,.388),.112,gold,sun)
    const a=[1.02,1.27,1.61],b=[2.09,1.42,1.44]
-   limb(add(sh,X,-.21),[.93,1.43,1.31],a,violet,gold,.056)
-   limb(add(sh,X,.21),[1.95,1.09,1.27],b,violet,gold,.059)
+   limb(addScaled(sh,X,-.21),[.93,1.43,1.31],a,violet,gold,.056)
+   limb(addScaled(sh,X,.21),[1.95,1.09,1.27],b,violet,gold,.059)
    strike(a,[1.11,1.70,1.72],LIME,.098)
    strike(b,[1.95,1.82,1.49],PINK,.114)
    shadowDisc([x,0,1.72],.98,.64,.009,14)
@@ -618,8 +622,8 @@ export default function build(){
    for(const n of [-1,0,1]){
     const r=n?.244:.378,o=[x+n*.58,n?.565:.73,1.756],ax=unit([n*.106,.591,1])
     spin(o,ax,[[-.34,r*.8,navy],[-.27,r*1.1,violet],[-.07,r*1.17,AMETH],[-.02,r*1.17,gold],[.006,r*1.08,'#7a2fc4'],[.04,r*1.02,'#b25cff'],[.045,r*.84,sun],[.05,r*.78,'#258d64']],14)
-    for(let k=0;k<4;k++)band(add(o,ax,.056),ax,r*(.7-k*.165),.016,k%2?'#8bdb3e':LIME,14)
-    gem(add(o,ax,.066),r*.11,LIME,lemon)
+    for(let k=0;k<4;k++)band(addScaled(o,ax,.056),ax,r*(.7-k*.165),.016,k%2?'#8bdb3e':LIME,14)
+    gem(addScaled(o,ax,.066),r*.11,LIME,lemon)
     const P=plane(o,...basis(ax))
     for(let i=0;i<6;i++){
      const ang=i*PI/3
@@ -634,23 +638,23 @@ export default function build(){
    player(2.52,1.32,.51,[2.53,.76,1.32],sh,navy,COB,1,.235)
    // Uniform brass shoulder pauldrons & double-breasted buttons.
    for(const s of sides){
-    shell(add(sh,[s*.22,.02,.01]),.11,.06,.11,gold,s*.22)
-    gem(add(sh,[s*.075,-.16,.18]),.022,gold,sun)
-    gem(add(sh,[s*.075,-.27,.18]),.022,gold,sun)
+    shell(addScaled(sh,[s*.22,.02,.01]),.11,.06,.11,gold,s*.22)
+    gem(addScaled(sh,[s*.075,-.16,.18]),.022,gold,sun)
+    gem(addScaled(sh,[s*.075,-.27,.18]),.022,gold,sun)
    }
    bar(sh,head,.095,bronze,.082,gold)
    shell(head,.228,.295,.218,navy,-.14)
-   band(add(head,[0,.145,.02]),Y,.21,.028,gold,12)
+   band(addScaled(head,[0,.145,.02]),Y,.21,.028,gold,12)
    for(const s of sides){
-    const ep=add(head,[s*.086,.032+.014*s,.186])
+    const ep=addScaled(head,[s*.086,.032+.014*s,.186])
     optic(ep,.088,YEL,.09)
-    brow(add(ep,[0,.098,.028]),.074,-s*.16,gold)
-    gem(add(head,[s*.218,-.01,.02]),.042,bronze,gold)
+    brow(addScaled(ep,[0,.098,.028]),.074,-s*.16,gold)
+    gem(addScaled(head,[s*.218,-.01,.02]),.042,bronze,gold)
    }
-   grin(add(head,[.01,-.074,.202]),.115,.058,-.12,gold,4)
-   gem(add(head,[-.175,.212,-.02]),.082,COB,AQUA,.152)
-   bar(add(head,Y,.232),add(head,[-.068,.372,0]),.014,gold)
-   star(add(head,[-.076,.395,0]),.09,gold,sun)
+   grin(addScaled(head,[.01,-.074,.202]),.115,.058,-.12,gold,4)
+   gem(addScaled(head,[-.175,.212,-.02]),.082,COB,AQUA,.152)
+   bar(addScaled(head,Y,.232),addScaled(head,[-.068,.372,0]),.014,gold)
+   star(addScaled(head,[-.076,.395,0]),.09,gold,sun)
    const o=[3.12,.95,1.98],P=plane(o)
    shadowDisc([3.12,0,1.98],.44,.42,.009,12)
    cog([3.12,.022,1.98],.32,12,Y,.055)
@@ -659,19 +663,19 @@ export default function build(){
    path(Array.from({length:15},(_,i)=>arc((i-7)*.243)),.048,gold,7)
    for(const s of sides){
     const p=arc(1.68*s)
-    bar(add(p,X,-.175*s),add(p,X,.064*s),.08,bronze,.07,gold,8,true)
-    jewel(add(p,Z,.056),.07,AQUA)
+    bar(addScaled(p,X,-.175*s),addScaled(p,X,.064*s),.08,bronze,.07,gold,8,true)
+    jewel(addScaled(p,Z,.056),.07,AQUA)
    }
    const hL=arc(-1.18),hR=arc(.98)
-   limb(add(sh,X,-.2),[2.48,1.02,1.68],hL,navy,CREAM,.064)
+   limb(addScaled(sh,X,-.2),[2.48,1.02,1.68],hL,navy,CREAM,.064)
    grip(hL,CREAM,.096)
-   limb(add(sh,X,.2),[2.96,.94,1.72],hR,navy,CREAM,.064)
+   limb(addScaled(sh,X,.2),[2.96,.94,1.72],hR,navy,CREAM,.064)
    grip(hR,CREAM,.096)
    const whorl=t=>{const r=.445*Math.exp(-.176*t);return P(.997*r*cos(t+.367),r*sin(t+.367),.012)}
    for(let i=0;i<19;i++){
     const a=i*.439,b=a+.461,r=.15*Math.exp(-.127*a)+.025
     bar(whorl(a),whorl(b),r,i%2?'#dfa7bd':'#ffce95',r*.938,white,9,true)
-    const p=add(whorl(a),Z,r),q=add(whorl(b),Z,r*.94)
+    const p=addScaled(whorl(a),Z,r),q=addScaled(whorl(b),Z,r*.94)
     bar(p,q,.036,i<10?COB:TAN,.035,i<10?AQUA:sun,6)
    }
    halo(P(0,0,.22),.34,AQUA,Z,.24)
@@ -694,7 +698,7 @@ export default function build(){
   block([0,2.354,.092],7.6,4.706,.044,'#191631')
   quad([-3.78,.04,.118],[3.78,.04,.118],[3.78,4.68,.118],[-3.78,4.68,.118],'#26153c','#100c26')
   for(let i=0;i<96;i++){
-   const p=[rnd(i)*7.1-3.55,.45+rnd(123+i)*3.75,.134]
+   const p=[randomAt(i)*7.1-3.55,.45+randomAt(123+i)*3.75,.134]
    if(i%5)gem(p,.012,i%3?'#d88cb6':'#ffd596')
    else star(p,.046,gold,sun)
   }
@@ -766,7 +770,7 @@ export default function build(){
   for(const s of sides){
    for(let i=0;i<37;i++){
     const p=marqueeP(i*.199-3.582,s*.389,.044)
-    spin(add(p,Z,-.018),Z,[[0,.056,bronze],[.018,.048,gold]],6)
+    spin(addScaled(p,Z,-.018),Z,[[0,.056,bronze],[.018,.048,gold]],6)
     lamp(p,.05,[YEL,PINK,AQUA,YEL][i%4])
    }
    for(let k=0;k<2;k++){
@@ -807,9 +811,9 @@ export default function build(){
   }
   const blade=[-3.78,2.85,1.744]
   block(blade,.119,.912,2.776,PLUM)
-  plateQ(27.55,FL+ST+2.85,33.136,2.55,.7,qy(-PI/2),'blade',marquee('MIDWAY','#2e1747','#ffd43a','#ffb845'))
+  plateQ(27.55,FL+ST+2.85,33.136,2.55,.7,turnY(-PI/2),'blade',marquee('MIDWAY','#2e1747','#ffd43a','#ffb845'))
   for(const s of sides){
-   block(add(blade,Y,s*.417),.149,.054,2.784,gold)
+   block(addScaled(blade,Y,s*.417),.149,.054,2.784,gold)
    for(let i=0;i<13;i++)lamp([-3.851,2.851+s*.36,.494+i*.211],.035,[PINK,YEL,AQUA][i%3])
   }
   for(let i=-1;i<=1;i++){
@@ -830,7 +834,7 @@ export default function build(){
     const p1=[.25+r1*sa,4.48,5.369-r1*ca]
     const p2=[.25+rMax*sa,4.12,5.369-rMax*ca]
     path([p0,p1,p2],.052,bronze,5)
-    path([add(p0,Y,-.032),add(p1,Y,-.032),add(p2,Y,-.032)],.022,gold,4)
+    path([addScaled(p0,Y,-.032),addScaled(p1,Y,-.032),addScaled(p2,Y,-.032)],.022,gold,4)
     gem(p2,.055,gold,sun)
    }
   }
@@ -885,11 +889,11 @@ export default function build(){
   for(const s of sides){
    for(let j=0;j<2;j++){
     const p=[s*(3.482-j*.894),4.19,2.354+j*.677],dir=unit([-s*.499,-1,-.308]),c=j?AQUA:'#ff9658'
-    bar(add(p,Y,.54),add(p,Y,.14),.046,bronze,.038,gold,6)
-    bar(add(p,[-s*.18,.16,0]),add(p,[s*.18,.16,0]),.026,gold,undefined,undefined,5)
-    for(const sy of sides)bar(add(p,[sy*.18,.16,0]),add(p,[sy*.18,0,0]),.022,bronze,.022,gold,5)
+    bar(addScaled(p,Y,.54),addScaled(p,Y,.14),.046,bronze,.038,gold,6)
+    bar(addScaled(p,[-s*.18,.16,0]),addScaled(p,[s*.18,.16,0]),.026,gold,undefined,undefined,5)
+    for(const sy of sides)bar(addScaled(p,[sy*.18,.16,0]),addScaled(p,[sy*.18,0,0]),.022,bronze,.022,gold,5)
     spin(p,dir,[[0,.14,ink],[.081,.198,bronze],[.104,.208,gold],[.29,.204,navy],[.325,.208,gold],[.369,.175,ink],[.37,.14,c]],10)
-    const q=add(p,dir,.375)
+    const q=addScaled(p,dir,.375)
     halo(q,.34,c,dir,.26)
     const [su,sv,sw]=basis(dir),P=plane(q,su,sv,sw)
     // Four angled brass barn-door flaps around each theater spotlight lens.
@@ -935,8 +939,8 @@ export default function build(){
   // Hanging key and call lamp stay on the outer backstage jamb.
   const hook=[-5.325,1.19,.396]
   bar([-5.325,1.19,.25],hook,.029,bronze,.037,gold)
-  bar(hook,add(hook,Y,-.267),.021,gold)
-  for(const h of [-.241,-.133])spin(add(hook,Y,h),Z,[[-.023,.067,bronze],[.023,.067,gold],[.031,.044,sun],[-.023,.044,bronze]],8,false)
+  bar(hook,addScaled(hook,Y,-.267),.021,gold)
+  for(const h of [-.241,-.133])spin(addScaled(hook,Y,h),Z,[[-.023,.067,bronze],[.023,.067,gold],[.031,.044,sun],[-.023,.044,bronze]],8,false)
   spin([-5.325,1.464,.286],Z,[[0,.114,bronze],[.093,.11,gold]],8)
   lamp([-5.325,1.464,.399],.081,TAN)
   for(const b of [solid,glow]){
@@ -1092,8 +1096,8 @@ export default function build(){
   function jArm(sh,el,hd,spread,thumbDir){
    beam(sh,el,.095,TEAL2);beam(el,hd,.088,TEAL2)
    put('seed',...sh,.13,.13,.13,TEAL2);put('seed',...el,.105,.105,.105,TEAL2)
-   beam(lerp3(el,hd,.7),lerp3(el,hd,.86),.098,'#3a2850')                           // forearm-aligned wrist cuff
-   beam(lerp3(el,hd,.75),lerp3(el,hd,.82),.106,YEL)                                // yellow wrist strap
+   beam(mixPoints(el,hd,.7),mixPoints(el,hd,.86),.098,'#3a2850')                           // forearm-aligned wrist cuff
+   beam(mixPoints(el,hd,.75),mixPoints(el,hd,.82),.106,YEL)                                // yellow wrist strap
    put('seed',...hd,.105,.105,.09,CORAL)
    const d=unit3(v3(el,hd))
    for(const k of [-1,0,1])put('seed',...add3(add3(hd,d,.105+(k?0:.022)),spread,k*.052),.044,.048,.044,CORAL)

@@ -8,6 +8,7 @@ import m02VelvetBaseUrl from '../../../assets/materials/grin-theatre/m02-devoura
 import m02VelvetNormUrl from '../../../assets/materials/grin-theatre/m02-devoura-velvet-normal-gl-512.png?inline'
 import m02BraidBaseUrl from '../../../assets/materials/grin-theatre/m02-devoura-braid-base-256x64.webp?inline'
 import m02BraidNormUrl from '../../../assets/materials/grin-theatre/m02-devoura-braid-normal-gl-256x64.png?inline'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 // Shared cached texture loader for inlined PBR maps; notifies the viewer to redraw on decode.
 let texLoader
@@ -16,7 +17,7 @@ function loadTex(url, {srgb = false, wrapS = THREE.RepeatWrapping, wrapT = THREE
   const key = `${url}|${+srgb}|${wrapS}|${wrapT}|${anisotropy}`
   if (texCache.has(key)) return texCache.get(key)
   if (!texLoader) texLoader = new THREE.TextureLoader()
-  const t = texLoader.load(url, () => globalThis.study?.draw?.())
+  const t = texLoader.load(url, () => requestRedraw())
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace
   t.wrapS = wrapS
   t.wrapT = wrapT

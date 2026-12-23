@@ -1,7 +1,7 @@
 // South-east stair hall: the lobby between the Rail side, the Pond and the stair (x 35.5 to 39.9, z 9 to 12.4), and the
 // stairwell behind its door (z 0 to 9). Lines in the floor split at the compass: left to the stair, right to the Pond.
 import {LANDS} from '../style/lands.mjs'
-import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../lands/loop.mjs'
 import {star} from '../lands/star-post/post-office.mjs'
 import {ctx} from '../core/scene-context.mjs'

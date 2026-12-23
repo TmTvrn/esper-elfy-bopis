@@ -8,9 +8,11 @@ import {every} from '../../core/clock.mjs'
 import {fall,pool} from '../../render/water.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {board,LEVELS} from '../../style/signage.mjs'
+import {randomAt2} from '../../core/random.mjs'
+import {starOutline} from '../../core/outlines.mjs'
 const TE='#1a9196',TE1='#0d5257',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',INK='#161236'
-const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
-const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
+
+
 
 // ---------- Freight yard by night. u runs north from the steps' south edge, y up, front is -z. ----------
 const YARD={x:-19.93,z:69.75,w:2.55,y0:1.56,y1:5.2}
@@ -30,7 +32,7 @@ function freight(b){
    for(let i=0;i<8;i++){const t=i*PI/4;b.box(.02,.05,.02,.21*sin(t),2.62+.21*cos(t),-.135,{c:INK,rz:-t})}b.bar([[0,2.62,-.14],[.1,2.76,-.14]],.016,{c:INK,n:4});b.bar([[0,2.62,-.14],[-.04,2.43,-.14]],.013,{c:INK,n:4})
    b.slab([[-.46,0],[.46,0],[.1,.42],[0,.62],[-.1,.42]],.14,0,2.95,0,{c:[TE1,TE],bevel:.015});b.ball(.05,0,3.56,-.02,{c:GO,detail:1})})
   // signal lamps for stars, hung on one long wire
-  b.bar([[.04,3.42,-.1],[.7,3.02,-.12],[1.25,3.2,-.12]],.012,{c:GO2,n:4});for(const [u,v,r,c] of [[.22,3.27,.1,WARM],[.66,3.0,.13,'#ff7a5a'],[1.08,3.13,.09,'#8effe6'],[.34,2.72,.06,CREAM],[1.2,2.62,.07,WARM],[.86,2.42,.05,CREAM],[.14,2.3,.06,'#8effe6'],[2.42,3.3,.07,CREAM],[2.38,2.5,.05,WARM],[1.35,3.5,.05,CREAM]]){b.slab(star(r),.03,u,v,-.12,{c,glow:true});if(r>.08)b.ring(r*1.18,.014,u,v,-.12,{c:GO,n:14,m:4})}
+  b.bar([[.04,3.42,-.1],[.7,3.02,-.12],[1.25,3.2,-.12]],.012,{c:GO2,n:4});for(const [u,v,r,c] of [[.22,3.27,.1,WARM],[.66,3.0,.13,'#ff7a5a'],[1.08,3.13,.09,'#8effe6'],[.34,2.72,.06,CREAM],[1.2,2.62,.07,WARM],[.86,2.42,.05,CREAM],[.14,2.3,.06,'#8effe6'],[2.42,3.3,.07,CREAM],[2.38,2.5,.05,WARM],[1.35,3.5,.05,CREAM]]){b.slab(starOutline(r),.03,u,v,-.12,{c,glow:true});if(r>.08)b.ring(r*1.18,.014,u,v,-.12,{c:GO,n:14,m:4})}
   // ground and two tracks that cross
   b.slab([[0,0],[w,0],[w,.98],[1.4,1.06],[0,1.0]],.05,0,0,-.13,{c:['#241640','#46296a']})
   for(const s of [-1,1])b.bar([[.62+s*.34,0,-.17],[.92+s*.07,1.04,-.17]],t=>.03-.016*t,{c:'#d8c8f0',n:4,smooth:false});for(let i=0;i<7;i++){const t=(i/7)**.8;b.box(.86*(1-t*.78),.05*(1-t*.6),.03,.62+.3*t,.05+.95*t,-.155,{c:['#5a2c30','#8a4a38']})}
@@ -60,7 +62,7 @@ function linemap(b){
   for(let r=0;r<4;r++){const n=ROWS[r][3].length,y=stopY(r),a=stopU(r,0),e=stopU(r,n-1),c=ROWS[r][2]
    b.bar([[a,y,-.12],[e,y,-.12]],.05,{c,n:6});if(r<3){const right=r%2===0,u0=right?e:a,m=ROWS[r+1][3].length,u1=stopU(r+1,right?m-1:0),k=right?Math.max(u0,u1)+.42:Math.min(u0,u1)-.42
     b.bar([[u0,y,-.12],[k-(right?.2:-.2),y,-.12],[k,y-.2,-.12],[k,stopY(r+1)+.2,-.12],[k-(right?.2:-.2),stopY(r+1),-.12],[u1,stopY(r+1),-.12]],.05,{c:mix(c,ROWS[r+1][2],.5),n:6,smooth:false})}
-   for(let i=0;i<n;i++){const u=stopU(r,i),here=ROWS[r][3][i]==='The Switchyard';b.cyl(.13,.05,u,y,-.15,{c:CREAM,n:14,rx:PI/2});b.cyl(.075,.05,u,y,-.17,{c:here?PINK:mix(c,'#141c44',.45),n:12,rx:PI/2,glow:here});if(here){b.ring(.21,.03,u,y,-.15,{c:WARM,n:18,m:5,glow:true});b.slab(star(.1),.03,u,y+.34,-.12,{c:WARM,glow:true})}}}
+   for(let i=0;i<n;i++){const u=stopU(r,i),here=ROWS[r][3][i]==='The Switchyard';b.cyl(.13,.05,u,y,-.15,{c:CREAM,n:14,rx:PI/2});b.cyl(.075,.05,u,y,-.17,{c:here?PINK:mix(c,'#141c44',.45),n:12,rx:PI/2,glow:here});if(here){b.ring(.21,.03,u,y,-.15,{c:WARM,n:18,m:5,glow:true});b.slab(starOutline(.1),.03,u,y+.34,-.12,{c:WARM,glow:true})}}}
   // a train on the line, and lamps over the board
   b.at(stopU(2,2)-.62,stopY(2)+.0,-.2,0,()=>{for(let i=0;i<3;i++)b.chamfer(.18,.13,.08,i*.2,0,0,{c:i?[TE1,TE]:['#7a1c3c',PINK],r:.02})})
   b.box(6.2,.1,.16,0,1.62,-.3,{c:[TE1,TE],bevel:.02});b.box(6.0,.03,.1,0,1.56,-.3,{c:WARM,glow:true});for(const u of [-2.7,0,2.7])b.bar([[u,1.42,-.05],[u,1.62,-.3]],.025,{c:GO,n:5})
@@ -86,10 +88,10 @@ function shell(b,a,h,side,back){
 }
 function nestbox(b,a,h){
  shell(b,a,h,['#4a1c4e','#2a1c5c'],['#e0663e','#3a2478'])
- b.cyl(.5,.04,.95,.45,BACK-.06,{c:'#ffe9b0',n:20,rx:PI/2,glow:true});for(const [u,v,r] of [[-1.5,.75,.09],[-.7,1.15,.07],[.1,.95,.06],[1.7,.75,.07],[-1.05,.35,.05]])b.slab(star(r),.02,u,v,BACK-.05,{c:WARM,glow:true})
+ b.cyl(.5,.04,.95,.45,BACK-.06,{c:'#ffe9b0',n:20,rx:PI/2,glow:true});for(const [u,v,r] of [[-1.5,.75,.09],[-.7,1.15,.07],[.1,.95,.06],[1.7,.75,.07],[-1.05,.35,.05]])b.slab(starOutline(r),.02,u,v,BACK-.05,{c:WARM,glow:true})
  // floor of rock, then the nest: three rings of crossed sticks
  b.slab([[-2.2,-1.3],[2.2,-1.3],[2.25,-.62],[1.3,-.5],[-.4,-.68],[-1.6,-.5],[-2.25,-.7]],.7,0,0,-.32,{c:['#6e2c2a','#d4683d']})
- for(let i=0;i<38;i++){const t=i*2.4,l=i%3,r=1.12+.12*l,x=-.35+r*cos(t),z=-.42+.42*sin(t),y=-.48+.17*l;b.bar([[x+.34*sin(t),y-.05+.09*h2(i),z-.1*cos(t)],[x-.34*sin(t),y+.07+.09*h2(i,2),z+.1*cos(t)]],.032+.012*(i%2),{c:[['#5a2c30','#a0643c'],['#7a4030','#c88a4a'],['#4a2440','#8a4a58']][i%3],n:4})}
+ for(let i=0;i<38;i++){const t=i*2.4,l=i%3,r=1.12+.12*l,x=-.35+r*cos(t),z=-.42+.42*sin(t),y=-.48+.17*l;b.bar([[x+.34*sin(t),y-.05+.09*randomAt2(i),z-.1*cos(t)],[x-.34*sin(t),y+.07+.09*randomAt2(i,2),z+.1*cos(t)]],.032+.012*(i%2),{c:[['#5a2c30','#a0643c'],['#7a4030','#c88a4a'],['#4a2440','#8a4a58']][i%3],n:4})}
  for(let i=0;i<6;i++)b.bar([[-1.5+i*.46,-.2,-.78],[-1.55+i*.47,.02+.1*(i%2),-.86]],t=>.05*(1-t*.8),{c:i%2?[TE1,'#8effe6']:['#7a1c5c','#ff9ad0'],n:4,smooth:false})
  // three round sleepers, the smallest tucked in front; crests, no beaks
  for(const [u,v,r,c] of SLEEP){b.ball(r,u,v,-.42,{c,detail:2,s:[1.1,1,.7]});for(let k=-1;k<=1;k++)b.bar([[u+k*.09,v+r*.85,-.42],[u+k*.2,v+r*(1.3+.2*(k===0)),-.5]],t=>.05*(1-t*.85),{c:[c[1],WARM],n:5,smooth:false})
@@ -112,12 +114,12 @@ function garage(b,a,h){
 }
 function moss(b,a,h){
  shell(b,a,h,['#0d3a4c','#1a6a78'],['#0f5a62','#7ae0c0'])
- const ledge=(u,y,w,d,s,c)=>{const p=[];for(let i=0;i<9;i++){const t=i*tau/9;p.push([w*cos(t)*(.85+.3*h2(i,s)),d*sin(t)*(.8+.35*h2(i,s+4))])}b.slab(p,.22,u,y,-.32,{c,s:[1,1,1],rx:PI/2})}
+ const ledge=(u,y,w,d,s,c)=>{const p=[];for(let i=0;i<9;i++){const t=i*tau/9;p.push([w*cos(t)*(.85+.3*randomAt2(i,s)),d*sin(t)*(.8+.35*randomAt2(i,s+4))])}b.slab(p,.22,u,y,-.32,{c,s:[1,1,1],rx:PI/2})}
  // stepped rock with a dark cleft where the water comes out
  ledge(0,1.62,1.35,.42,1,['#2a5a6a','#3f8a8a']);ledge(-1.25,.55,.8,.42,2,['#2a4a6a','#3a7a86']);ledge(1.3,.15,.85,.42,3,['#24506a','#3a8090']);ledge(-.95,-.75,1.0,.42,5,['#22466a','#35708a']);ledge(1.05,-1.05,1.05,.42,6,['#22466a','#35708a'])
  b.slab([[-2,-2.2],[2,-2.2],[2.1,-1.62],[-2.1,-1.62]],.95,0,0,-.38,{c:['#1c3a5c','#2a5a74']})
  // cushions of moss that light the hollow
- for(let i=0;i<30;i++){const g=i%5,[u,y,w]=[[0,1.74,1.15],[-1.25,.67,.68],[1.3,.27,.72],[-.95,-.63,.85],[1.05,-.93,.9]][g],t=h2(i,3)*2-1;if(g===0&&Math.abs(t)<.3)continue;const lit=i%3===0;b.ball(.1+.09*h2(i,7),u+t*w,y,-.55-.18*h2(i,5)+.3*(i%2),{c:lit?['#6af0a0','#d8ffb0'][i%2]:['#1d7a5a','#7ae07a'],glow:lit,detail:1,s:[1.4,.62,1]})}
+ for(let i=0;i<30;i++){const g=i%5,[u,y,w]=[[0,1.74,1.15],[-1.25,.67,.68],[1.3,.27,.72],[-.95,-.63,.85],[1.05,-.93,.9]][g],t=randomAt2(i,3)*2-1;if(g===0&&Math.abs(t)<.3)continue;const lit=i%3===0;b.ball(.1+.09*randomAt2(i,7),u+t*w,y,-.55-.18*randomAt2(i,5)+.3*(i%2),{c:lit?['#6af0a0','#d8ffb0'][i%2]:['#1d7a5a','#7ae07a'],glow:lit,detail:1,s:[1.4,.62,1]})}
  for(const [u,y,l] of [[-1.6,1.55,.5],[-1.05,1.6,.32],[1.2,1.6,.45],[1.6,1.4,.3]])b.bar([[u,y,-.45],[u+.05,y-l,-.5]],t=>.035*(1-t*.7),{c:['#2ab07a','#c8ff9a'],n:4,smooth:false})
  // glass caps on thin stems by the pool
  for(const [u,y,s] of [[-1.35,-.62,1],[-1.05,-.62,.7],[1.45,-.92,1.1],[1.75,.3,.7]]){b.bar([[u,y,-.68],[u+.04,y+.3*s,-.7]],.025*s,{c:CREAM,n:5});b.lathe([[.15*s,0],[.11*s,.08*s],[.001,.13*s]],u+.04,y+.28*s,-.7,{c:['#c88aff','#ffd0f4'],glow:true,n:9})}
@@ -125,16 +127,16 @@ function moss(b,a,h){
 function boxes(b){b.at(40.1,0,0,-PI/2,()=>BOXES.forEach(([u,y,a,h],i)=>b.at(u,y,0,0,()=>[nestbox,garage,moss][i](b,a,h))))}
 
 // ---------- Marks that feet and chairs leave ----------
-const blob=(b,x,y,z,r,c,s=0,o={})=>{const n=9,P=i=>{const t=i*tau/n,q=r*(.72+.5*h2(i%n,s));return [x+q*cos(t),y,z+q*sin(t)]};for(let i=0;i<n;i++)b.tri([x,y,z],P(i),P(i+1),{c,...o})}
+const blob=(b,x,y,z,r,c,s=0,o={})=>{const n=9,P=i=>{const t=i*tau/n,q=r*(.72+.5*randomAt2(i%n,s));return [x+q*cos(t),y,z+q*sin(t)]};for(let i=0;i<n;i++)b.tri([x,y,z],P(i),P(i+1),{c,...o})}
 function marks(b){
  // Game Night: each stool has been pushed back a hundred times
- for(let i=0;i<6;i++){const t=i*tau/6+.5;for(let k=0;k<3;k++){const d=.12*(k-1)+.05*h2(i,k),r0=1.86+.1*k,n=5;for(let j=0;j<n;j++){const q0=t+d+.05*j/n*(k-1),q1=t+d+.05*(j+1)/n*(k-1),a=r0+.42*j/n,c=r0+.42*(j+1)/n,w=j===0||j===n-1?.012:.024
+ for(let i=0;i<6;i++){const t=i*tau/6+.5;for(let k=0;k<3;k++){const d=.12*(k-1)+.05*randomAt2(i,k),r0=1.86+.1*k,n=5;for(let j=0;j<n;j++){const q0=t+d+.05*j/n*(k-1),q1=t+d+.05*(j+1)/n*(k-1),a=r0+.42*j/n,c=r0+.42*(j+1)/n,w=j===0||j===n-1?.012:.024
    const P=(r,q,s)=>[.2+r*cos(q)-s*sin(q),SCUFF,78.6+r*sin(q)+s*cos(q)];b.tri(P(a,q0,-w),P(c,q1,-w),P(c,q1,w),{c:'#9a78c8'});b.tri(P(a,q0,-w),P(c,q1,w),P(a,q0,w),{c:'#9a78c8'})}}}
  // Tumble Grove: the tops everyone climbs are rubbed pale
  for(const [x,y,z,r,c,s] of [[30.25,.249,30.05,.38,'#f0a890',1],[30.0,.254,31.75,.3,'#7fbcae',2],[31.95,.262,32.15,.22,'#ffdf98',3],[32.35,.22,30.65,.3,'#fbe6bc',4],[27.65,.447,27.15,.2,'#c8e8c8',5],[32.85,.447,27.15,.2,'#ffd0b0',6]])blob(b,x,y,z,r,c,s)
  // Bright Street: the line people take between the lift and the Diggings, polished smooth
  const L=[[7.6,54.5],[5.4,54.35],[3.2,54.6],[1,54.3],[-1.2,54.55],[-3.4,54.25],[-5.6,54.45],[-7.8,54.2]]
- for(const [k,w] of [[0,.62],[1,.4],[2,.2]])for(let i=0;i+1<L.length;i++){const [x0,z0]=L[i],[x1,z1]=L[i+1],l=Math.hypot(x1-x0,z1-z0),nx=-(z1-z0)/l,nz=(x1-x0)/l,q=j=>w*(j===0||j===L.length-1?.25:.8+.4*h2(j,k)),y=.0985+k*.001
+ for(const [k,w] of [[0,.62],[1,.4],[2,.2]])for(let i=0;i+1<L.length;i++){const [x0,z0]=L[i],[x1,z1]=L[i+1],l=Math.hypot(x1-x0,z1-z0),nx=-(z1-z0)/l,nz=(x1-x0)/l,q=j=>w*(j===0||j===L.length-1?.25:.8+.4*randomAt2(j,k)),y=.0985+k*.001
   const A=[x0+nx*q(i),y,z0+nz*q(i)],B=[x0-nx*q(i),y,z0-nz*q(i)],C=[x1-nx*q(i+1),y,z1-nz*q(i+1)],D=[x1+nx*q(i+1),y,z1+nz*q(i+1)];b.tri(A,B,C,{c:'#8f7fc0',glass:true});b.tri(A,C,D,{c:'#8f7fc0',glass:true})}
 }
 const SCUFF=.099

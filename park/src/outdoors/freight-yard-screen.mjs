@@ -1,12 +1,13 @@
 // The screen between the line and the freight yard: modules of planted scaffold, containers painted as scenery and a
 // painted cloth, on the yard side of the viaduct where the train swings round the apron. It reaches a little under a
 // seated rider's eye: the yard is out of sight, and the sky, the mountain and the dock's greeting stay. Nothing stands in the yard.
-import {PI,sin,cos,mix} from '../core/prop-kit.mjs'
+import {PI,mix} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {randomAt2} from '../core/random.mjs'
 
 const OFF=3.0, DOWN=-2.3, UP=1.3, STEEL='#3c3358', HUB=[-75,78]   // HUB: a point inside the curve, over the apron
-const rnd=(i,j=0)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
+
 
 /** Points every `step` metres along the stretch of track beside the yard. */
 function run(step=3.3){
@@ -39,11 +40,11 @@ function scaffold(b,w,i){
  const G=['#3f9c5c','#2c7f74','#57b06a','#23655c']
  for(const [k,y] of [-1.75,-.8,.1,.8].entries()){
   b.box(w,.09,.2,0,y-.22,-.08,{c:'#8a5a44'})
-  for(let j=0;j<7;j++){const q=rnd(i+k*5,j),x=-w/2+w*(j+.5)/7+(rnd(j,i+k)-.5)*.35,r=.14+q*q*.34
-   b.ball(r,x,y-.14+r*.8,-.1,{c:G[(i+j*3+k)%4],detail:0,s:[.8+rnd(k,j)*.7,.7+rnd(j,k+i)*.7,.55]})
+  for(let j=0;j<7;j++){const q=randomAt2(i+k*5,j),x=-w/2+w*(j+.5)/7+(randomAt2(j,i+k)-.5)*.35,r=.14+q*q*.34
+   b.ball(r,x,y-.14+r*.8,-.1,{c:G[(i+j*3+k)%4],detail:0,s:[.8+randomAt2(k,j)*.7,.7+randomAt2(j,k+i)*.7,.55]})
    // trails hang over the board, a flower here and there
-   if(rnd(i*3+j,k)>.62)b.bar([[x,y-.2,-.2],[x+.08,y-.45,-.24],[x+.02,y-.55-q*.4,-.22]],.035,{c:G[j%4],n:3,seg:3,smooth:false})
-   if(rnd(j+k,i*7)>.72)b.ball(.07,x+.1,y+r*.9,-.28,{c:['#ff8fb0','#ffd257','#c79bff'][(i+j+k)%3],detail:0})}}
+   if(randomAt2(i*3+j,k)>.62)b.bar([[x,y-.2,-.2],[x+.08,y-.45,-.24],[x+.02,y-.55-q*.4,-.22]],.035,{c:G[j%4],n:3,seg:3,smooth:false})
+   if(randomAt2(j+k,i*7)>.72)b.ball(.07,x+.1,y+r*.9,-.28,{c:['#ff8fb0','#ffd257','#c79bff'][(i+j+k)%3],detail:0})}}
 }
 function boxes(b,w,i){
  const C=['#c9486a','#1f8f86','#e0a14a','#6d5aa6','#4a7fb5'],h=(UP-DOWN-.1)/3
@@ -62,6 +63,6 @@ function cloth(b,w,i){
  const tri=(a,c,d,col,dz)=>{const p=q=>[q[0],q[1],z-dz];b.tri(p(a),p(d),p(c),{c:col});b.tri(p(a),p(c),p(d),{c:col})}
  const hw=w/2-.07
  for(const [col,top,dz,shift] of [['#d9a3c0',.82,.012,0],['#8a62ae',.6,.022,.37],['#4f8f6a',.3,.032,.71]])
-  for(let k=0;k<4;k++){const a=-hw+2*hw*k/4,c=-hw+2*hw*(k+1)/4,m=a+(c-a)*(.3+.4*rnd(i+shift*9,k));tri([a,y0],[c,y0],[m,y0+H*top*(.75+.45*rnd(k,i+dz*100))],col,dz)}
- b.cyl(.22,.02,hw*(rnd(i)-.5),y0+H*.82,z-.008,{c:'#ffe3a1',rx:PI/2,n:10})
+  for(let k=0;k<4;k++){const a=-hw+2*hw*k/4,c=-hw+2*hw*(k+1)/4,m=a+(c-a)*(.3+.4*randomAt2(i+shift*9,k));tri([a,y0],[c,y0],[m,y0+H*top*(.75+.45*randomAt2(k,i+dz*100))],col,dz)}
+ b.cyl(.22,.02,hw*(randomAt2(i)-.5),y0+H*.82,z-.008,{c:'#ffe3a1',rx:PI/2,n:10})
 }

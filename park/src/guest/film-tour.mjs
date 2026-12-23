@@ -7,7 +7,6 @@
 //   study.film.at(s)     poses second s for a picture or a recording     .secs  the whole length     .shots
 // Space pauses, the arrow keys step, Esc stops. Reduced motion gets the same shots standing still.
 import * as T from 'three'
-import {V} from '../core/scene-context.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {hours} from '../motion/turn-of-the-tide.mjs'
 

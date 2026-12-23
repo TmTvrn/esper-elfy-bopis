@@ -14,11 +14,14 @@ import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import gpArt from '../../../assets/logos/prevn46-glideprints-backdrop.jpg?inline'      // N46 Neon study, 2:1 crop
 import moteArt from '../../../assets/logos/prevn47-moteray-wave.jpg?inline'            // N47 Neon study, 3:1 upward-biased crop
 import tuggleRimTex from '../../../assets/materials/skyway/m09-tuggle-rim-padded-256x32.webp?inline'
+import {randomAt} from '../../core/random.mjs'
+import {addScaled} from '../../core/points.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const PI=Math.PI
 const LV=ctx.D.levels
 const F0=LV['0']+.08, F2=LV['2']+.08
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const X3=new T.Vector3(1,0,0), Y3=new T.Vector3(0,1,0), Z3=new T.Vector3(0,0,1)
 
 // ---- canvas plates --------------------------------------------------------------------------------------------------
@@ -26,7 +29,7 @@ const mats=new Map()
 const imgLoader=new T.TextureLoader()
 function canvasMat(key,cw,ch,draw){
  if(typeof draw==='string'&&!mats.has(key)){                 // preview: a flat image print instead of the drawn plate
-  const t=imgLoader.load(draw,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  const t=imgLoader.load(draw,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
   mats.set(key,new T.MeshBasicMaterial({map:t,transparent:true,alphaTest:.04,side:T.DoubleSide}))
  }
  if(!mats.has(key)){
@@ -135,7 +138,7 @@ const moterayBack=(a,W,H)=>{
  for(let i=0;i<9;i++){a.strokeStyle=['#ff4fa0','#ffb547','#ff4fa0','#fff2d6'][i%4];a.globalAlpha=.55;a.lineWidth=H*.012*(1+i*.2)
   a.beginPath();a.arc(W*.18,H*.55,H*(.18+i*.075),-.75,.75);a.stroke()}
  a.globalAlpha=1
- for(let i=0;i<120;i++){const x=W*(.2+.78*rnd(i+3)),y=H*(.1+.8*rnd(i+91)),s=H*(.006+.012*rnd(i+17))*(0.4+x/W)
+ for(let i=0;i<120;i++){const x=W*(.2+.78*randomAt(i+3)),y=H*(.1+.8*randomAt(i+91)),s=H*(.006+.012*randomAt(i+17))*(0.4+x/W)
   a.fillStyle=['#fff2d6','#ffb547','#ff4fa0','#9bd2ff'][i%4];a.fillRect(x,y,s,s)}
 }
 const glidePlate=(a,W,H)=>{
@@ -147,12 +150,12 @@ const glidePlate=(a,W,H)=>{
 // #386 print backdrop: a pale road ring swooping round a dark gap of stars, with an orange streak. Drawn fresh, not copied.
 const glidePrint=(a,W,H)=>{
  const g=a.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b1740');g.addColorStop(1,'#1d3a86');a.fillStyle=g;a.fillRect(0,0,W,H)
- for(let i=0;i<150;i++){a.fillStyle='rgba(255,255,255,'+(.3+.6*rnd(i))+')';a.fillRect(W*rnd(i+7),H*rnd(i+33),1+2*rnd(i+5),1+2*rnd(i+5))}
+ for(let i=0;i<150;i++){a.fillStyle='rgba(255,255,255,'+(.3+.6*randomAt(i))+')';a.fillRect(W*randomAt(i+7),H*randomAt(i+33),1+2*randomAt(i+5),1+2*randomAt(i+5))}
  a.lineCap='round'
  for(let i=0;i<5;i++){a.strokeStyle=['#d8f1dd','#b8dfc8','#9ccfb6','#d8f1dd','#7fb9d6'][i];a.lineWidth=H*(.13-i*.018)
   a.beginPath();a.ellipse(W*.62,H*.58,W*(.46-i*.045),H*(.34-i*.04),-.22,PI*(.15+i*.04),PI*(1.8-i*.03));a.stroke()}
  a.fillStyle='#0a1238';a.beginPath();a.ellipse(W*.66,H*.55,W*.17,H*.13,-.22,0,PI*2);a.fill()
- for(let i=0;i<22;i++){a.fillStyle='#fff';a.fillRect(W*(.55+.2*rnd(i+201)),H*(.47+.15*rnd(i+55)),2,2)}
+ for(let i=0;i<22;i++){a.fillStyle='#fff';a.fillRect(W*(.55+.2*randomAt(i+201)),H*(.47+.15*randomAt(i+55)),2,2)}
  a.strokeStyle='#ff8a2a';a.lineWidth=H*.025
  a.beginPath();a.moveTo(W*.08,H*.9);a.bezierCurveTo(W*.3,H*.2,W*.6,H*.12,W*.95,H*.3);a.stroke()
  a.fillStyle='#ff6a3a'
@@ -319,11 +322,11 @@ function relayWorks(){
    face([bot[i],bot[j],top[j],top[i]],c,q)
   }
  }
- const add=(p,q,k=1)=>p.map((v,i)=>v+k*q[i])
+ 
  function strut(a,b,w,d,c,caps=true){
-  const axis=new T.Vector3(...add(b,a,-1)).normalize()
+  const axis=new T.Vector3(...addScaled(b,a,-1)).normalize()
   const u=axis.clone().cross(Math.abs(axis.z)>.97?Y3:Z3).normalize(),v=u.clone().cross(axis)
-  const end=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>add(add(p,u.toArray(),i*w/2),v.toArray(),j*d/2))
+  const end=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>addScaled(addScaled(p,u.toArray(),i*w/2),v.toArray(),j*d/2))
   const f=end(a),g=end(b)
   if(caps){face(f,c,.71);face(g,c,.86)}
   for(let i=0;i<4;i++){
@@ -474,15 +477,15 @@ function relayWorks(){
   // Hydraulic bicep + side actuator piston (ink barrel + chrome rod)
   const elbow=[px+.38*s,3.72,74.66],wrist=[-12.72+1.94*s,3.40,75.76]
   strut([px,3.90,74.46],elbow,.37,.32,cobalt)
-  const pA=[px+.08*s,4.16,74.38],pMid=add(pA,add(elbow,pA,-1),.58),pB=[elbow[0]-.04*s,elbow[1]+.24,elbow[2]-.12]
+  const pA=[px+.08*s,4.16,74.38],pMid=addScaled(pA,addScaled(elbow,pA,-1),.58),pB=[elbow[0]-.04*s,elbow[1]+.24,elbow[2]-.12]
   strut(pA,pMid,.085,.085,ink);strut(pMid,pB,.048,.048,ice)
   // Triangulated yellow lifting truss forearm with X-bracing & forearm hydraulic ram
-  const A=add(elbow,[-.11*s,.195,-.185]),B=add(elbow,[.11*s,-.195,.185])
-  const C=add(wrist,[-.095*s,.145,-.155]),D=add(wrist,[.095*s,-.145,.155])
+  const A=addScaled(elbow,[-.11*s,.195,-.185]),B=addScaled(elbow,[.11*s,-.195,.185])
+  const C=addScaled(wrist,[-.095*s,.145,-.155]),D=addScaled(wrist,[.095*s,-.145,.155])
   for(const [a,b] of [[A,B],[A,C],[B,D],[C,D],[A,D],[B,C]])strut(a,b,.108,.112,gold)
-  for(const [a,b] of [[A,C],[B,D]])strut(add(a,[0,.028,-.062]),add(b,[0,.028,-.062]),.032,.016,lemon)
+  for(const [a,b] of [[A,C],[B,D]])strut(addScaled(a,[0,.028,-.062]),addScaled(b,[0,.028,-.062]),.032,.016,lemon)
   // Forearm hydraulic piston cylinder flanking the truss
-  const rA=add(A,[.14*s,.08,-.04]),rB=add(C,[.10*s,.06,-.04]),rM=add(rA,add(rB,rA,-1),.55)
+  const rA=addScaled(A,[.14*s,.08,-.04]),rB=addScaled(C,[.10*s,.06,-.04]),rM=addScaled(rA,addScaled(rB,rA,-1),.55)
   strut(rA,rM,.082,.082,navy);strut(rM,rB,.046,.046,snow)
   // Stepped hydraulic joint collars at elbow and wrist
   collar(...elbow,.215,gold,s<0?azure:pink)
@@ -494,7 +497,7 @@ function relayWorks(){
    hose.push([px+s*(.22+.72*w)+t*(wrist[0]-px-.22*s),4.10-.70*t-.22*w,74.46+1.30*t])
   }
   path(hose,.062,.060,pink)
-  for(let i=1;i<hose.length;i+=2)strut(hose[i],add(hose[i],add(hose[i-1],hose[i],-1),.42),.088,.088,i%4===1?gold:ink)
+  for(let i=1;i<hose.length;i+=2)strut(hose[i],addScaled(hose[i],addScaled(hose[i-1],hose[i],-1),.42),.088,.088,i%4===1?gold:ink)
   // Stage-sized open U-clamp magnetic grippers with glowing tool tips
   const k=s<0?blue:pink,X=a=>-12.72+a*s,rz=75.86
   strut(wrist,[X(1.74),3.18,rz],.26,.28,plum)
@@ -1068,7 +1071,7 @@ function relayWorks(){
   const sky=a.createLinearGradient(0,160,0,416)
   sky.addColorStop(0,'#17215e');sky.addColorStop(.55,'#6b329e');sky.addColorStop(1,'#e65cb0')
   fill(0,160,1024,256,sky)
-  for(let i=0;i<90;i++)fill(Math.floor(rnd(i)*1024),164+Math.floor(rnd(i+63)*150),4,4,i%3?snow:ice)
+  for(let i=0;i<90;i++)fill(Math.floor(randomAt(i)*1024),164+Math.floor(randomAt(i+63)*150),4,4,i%3?snow:ice)
   for(let i=0;i<128;i++){
    const y=336+8*Math.round(3*sin(i*.092)+2*cos(i*.28))
    fill(i*8,y,8,416-y,plum);fill(i*8,y,8,6,lilac)
@@ -1549,9 +1552,9 @@ export default function build(){
    const edge=(a,f,u)=>[x+w*f*cos(a),y+u*flip*h,z+d*f*sin(a)]
    for(let j=0;j<9;j++){
     const a=tau*j/9,b=a+tau/9,p=edge(a,1,0),q=edge(b,1,0)
-    const v=i=>edge(tau*i/9,.77,-.28-.21*rnd(i%9))
+    const v=i=>edge(tau*i/9,.77,-.28-.21*randomAt(i%9))
     face([[x,y+h*.12*flip,z],p,q],['#ffc6dc','#fff0ff','#c4c8ff'],[1.06,.82,1.28])
-    quad(p,q,v(j+1),v(j),['#fff9f2','#d4b0ff','#7b4ec0','#4d4fb0'],.62+.72*rnd(j))
+    quad(p,q,v(j+1),v(j),['#fff9f2','#d4b0ff','#7b4ec0','#4d4fb0'],.62+.72*randomAt(j))
     face([v(j),v(j+1),edge(0,.18,-1)],['#6545bc','#fe9399',navy],[.78,.87,.4])
    }
   }
@@ -1656,7 +1659,7 @@ export default function build(){
     gBurst(4.71,y,z,r*1.8,r*1.8,'#ffe6bd',.32,'x',10)
    }
    for(let j=0;j<11;j++){
-    const z=-1.126+j*.281,h=.21+.74*rnd(j+8)*sin(.5+j*.22)
+    const z=-1.126+j*.281,h=.21+.74*randomAt(j+8)*sin(.5+j*.22)
     form([[4.68,2.18,z,.156,.2,plum],[4.68,2.18+h,z,.073,.082,'#a94886'],[4.68,2.29+h,z,.015,.017,cream]],6)
     for(const f of [.5,.88])form([[4.66,2.1+h*f,z,.089,.091,violet],[4.66,2.17+h*f,z,.27,.285,gold],
       [4.66,2.19+h*f,z,.264,.28,'#ffad7a']],5)
@@ -1681,7 +1684,7 @@ export default function build(){
    const chimeCols=[ice,violet,rose,gold,blue,orchid,aqua]
    for(let j=0;j<=18;j++){
     const a=j*PI/18,x=.92-2.78*cos(a),z=-1.38+1.94*sin(a),y=3.64+.22*sin(a)
-    const low=2.84+.30*sin(2.5*a)+.16*rnd(j+22)
+    const low=2.84+.30*sin(2.5*a)+.16*randomAt(j+22)
     const c=chimeCols[j%chimeCols.length],p=[x,y,z]
     if(last){
      line(last,p,.056,bronze,.056,6)
@@ -1722,7 +1725,7 @@ export default function build(){
   for(let i=0;i<11;i++)for(let j=0;j<7;j++){
    const x=-3.4+i*.748,z=-1.40+j*.604
    quad([x-.372,.003,z-.30],[x+.372,.003,z-.30],[x+.372,.003,z+.30],[x-.372,.003,z+.30],
-    [navy,'#483775',i>7?'#823754':'#332958','#4d407f'],.74+.42*rnd(i+j*127))
+    [navy,'#483775',i>7?'#823754':'#332958','#4d407f'],.74+.42*randomAt(i+j*127))
   }
   // Inset curved brass orbit arcs sweeping around the hero console.
   for(const r of [1.59,2.13])for(let j=0;j<26;j++){
@@ -1731,7 +1734,7 @@ export default function build(){
   }
   // Prismatic refracted light lozenges + radiating lavender/cyan rim light pools spilling across the floor!
   for(let i=0;i<26;i++){
-   const x=-1.75+rnd(i+72)*4.1,z=.56+rnd(i+106)*1.48,c=[orchid,aqua,rose,'#b894ff',gold][i%5]
+   const x=-1.75+randomAt(i+72)*4.1,z=.56+randomAt(i+106)*1.48,c=[orchid,aqua,rose,'#b894ff',gold][i%5]
    quad([x-.16,.008,z],[x,.008,z-.115],[x+.16,.008,z],[x,.008,z+.115],c,1,[.18,.44,.66,.22])
   }
   // Radiating lavender, violet & electric-cyan floor rim pools spilling out from the Gyreway portal bore!
@@ -2137,9 +2140,9 @@ export default function build(){
   ring(.62,fr,by,0,'#ffffff',.02,true,32)
   // motes: hundreds would be too many to read, so ~120 cubes in the cone, fewer and bigger further down the beam
   for(let i=0;i<120;i++){
-   const f=-.3+2.1*rnd(i+1), cr=.07+.5*(f-fm)/2.27, rad=cr*Math.sqrt(rnd(i+2)), an=rnd(i+3)*2*PI
-   const sz=(.02+.035*rnd(i+4))*(.7+.5*(f-fm)/2.3)
-   K('box',f,by+rad*sin(an),rad*cos(an),sz,sz,sz,['#fff2d6','#ffb547','#ff4fa0','#9bd2ff'][i%4],true,rnd(i)*3,rnd(i+8)*3,0)
+   const f=-.3+2.1*randomAt(i+1), cr=.07+.5*(f-fm)/2.27, rad=cr*Math.sqrt(randomAt(i+2)), an=randomAt(i+3)*2*PI
+   const sz=(.02+.035*randomAt(i+4))*(.7+.5*(f-fm)/2.3)
+   K('box',f,by+rad*sin(an),rad*cos(an),sz,sz,sz,['#fff2d6','#ffb547','#ff4fa0','#9bd2ff'][i%4],true,randomAt(i)*3,randomAt(i+8)*3,0)
   }
   // the target: a voxel boulder 0.74 m across centred at f 1.78. Voxels before the front are shrunk, hot and blown outward;
   // voxels past it are still solid stone. A hint of the plinth stays under it.
@@ -2152,8 +2155,8 @@ export default function build(){
    if(f>=fr+.04){K('box',f,u,l,vs*.96,vs*.96,vs*.96,(a+b+c)%2?'#7d6e9c':'#a897c4',false,0,.2*(b&1),0)}
    else{
     const k=(fr-f)/(fr-(cx0-3*vs)+.001)              // 0 at the front, 1 at the near edge
-    const out=.02+.18*k*rnd(seed), sz=vs*(.8-.55*k)
-    K('box',f-out*.8,u+(rnd(seed+1)-.5)*.2*k,l+(rnd(seed+2)-.5)*.2*k,sz,sz,sz,k<.5?'#ffb547':rnd(seed+3)<.5?'#ff4fa0':'#fff2d6',true,rnd(seed)*3,rnd(seed+5)*3,rnd(seed+9)*3)
+    const out=.02+.18*k*randomAt(seed), sz=vs*(.8-.55*k)
+    K('box',f-out*.8,u+(randomAt(seed+1)-.5)*.2*k,l+(randomAt(seed+2)-.5)*.2*k,sz,sz,sz,k<.5?'#ffb547':randomAt(seed+3)<.5?'#ff4fa0':'#fff2d6',true,randomAt(seed)*3,randomAt(seed+5)*3,randomAt(seed+9)*3)
    }
   }
   lamp('night2',-29.5,F2+1.5,50.6,'#ff4fa0',3,6);pool('night2',-28.6,F2+.02,50.2,1.5,'#ff4fa0',.22)
@@ -2377,7 +2380,7 @@ export default function build(){
   // Crown the 6 nearby east-aisle stepping pads from art-garden.mjs (k=2..7) with crisp mossy-jade
   // faceted leaf inlays, golden chamfered rim highlights & leaf veins (flush at y = 0.022..0.056).
   for(let k=2;k<=7;k++){
-   const px=33.75+rnd(k)*.5-33,pz=38.2+k*.7-42.12,rx=.22+.12*rnd(k+2),rz=.19+.06*rnd(k+5)
+   const px=33.75+randomAt(k)*.5-33,pz=38.2+k*.7-42.12,rx=.22+.12*randomAt(k+2),rz=.19+.06*randomAt(k+5)
    const N=12,outer=[],inner=[],topIn=[]
    for(let j=0;j<N;j++){
     const a=j*tau/N,ca=cos(a),sa=sin(a)
@@ -2582,7 +2585,7 @@ export default function build(){
    rimGeo.setAttribute('normal',new T.Float32BufferAttribute(nrm,3))
    rimGeo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
    rimGeo.setIndex(idx)
-   const rimTex=imgLoader.load(tuggleRimTex,()=>globalThis.study?.draw?.())
+   const rimTex=imgLoader.load(tuggleRimTex,requestRedraw)
    rimTex.colorSpace=T.SRGBColorSpace;rimTex.wrapS=T.RepeatWrapping;rimTex.wrapT=T.ClampToEdgeWrapping;rimTex.anisotropy=4
    const rimMat=new T.MeshStandardMaterial({map:rimTex,roughness:.42,metalness:.05})
    mesh(rimGeo,rimMat,0,0,0,1,1,1).name='Tuggle • rolled lid navy rim'

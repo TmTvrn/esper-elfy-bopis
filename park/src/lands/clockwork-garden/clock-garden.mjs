@@ -17,6 +17,8 @@ import m07NormUrl from '../../../assets/materials/clock-garden/m07-rose-terrazzo
 import m07LipBaseUrl from '../../../assets/materials/clock-garden/m07-brass-lip-base-512x64.webp?inline'
 import m07LipRoughUrl from '../../../assets/materials/clock-garden/m07-brass-lip-roughness-512x64.webp?inline'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {mixPoints} from '../../core/points.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const FL=6.08                                   // level-1 floor finish
 const PI=Math.PI
@@ -42,7 +44,7 @@ function disc(x,y,z,r,t,n,c,lit=false,kind='post'){
 // All curves are strips with counted sides, including little clock keys and coils.
 const TAU=2*PI, ink='#251831',gold='#ffa53c',hot='#ffe08c',ivory='#fff7cf',wine='#8b2647',jade='#0d7879'
 const plus=([x,y,z],[i,j,k])=>[x+i,y+j,z+k]
-const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+
 const polar=(a,r)=>[r*cos(a),r*sin(a)]
 const sample=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n,i))
 function foundry(){
@@ -89,7 +91,7 @@ function foundry(){
  // Two sides of each blade fold around a raised central rib.
  function blade(p,q,w,t,normal=[1,0,0],curl=.15){
   const d=vec(q).sub(vec(p)).normalize(),s=vec(normal).cross(d).normalize(),f=d.cross(s)
-  const at=(u,v,h)=>vec(mix(p,q,u)).addScaledVector(s,v*w).addScaledVector(f,h*w).toArray()
+  const at=(u,v,h)=>vec(mixPoints(p,q,u)).addScaledVector(s,v*w).addScaledVector(f,h*w).toArray()
   for(const dir of [-1,1]){
    let a=at(.38,dir,.05),b=at(.71,.76*dir,curl),m=at(.54,0,.64)
    const k=dir>0?.75:1.26
@@ -221,7 +223,7 @@ function glow(){
   }
  }
  function shaft(topA,topB,botA,botB,c,intensity=.16){
-  const tMid=mix(topA,topB,.5),bMid=mix(botA,botB,.5)
+  const tMid=mixPoints(topA,topB,.5),bMid=mixPoints(botA,botB,.5)
   tri(tMid,topA,botA,c,intensity,0,0);tri(tMid,botA,bMid,c,intensity,0,0)
   tri(tMid,bMid,botB,c,intensity,0,0);tri(tMid,botB,topB,c,intensity,0,0)
  }
@@ -265,7 +267,7 @@ export default function build(){
  group('clock1')
  const texLoader=new T.TextureLoader()
  const loadTex=(url,colorSpace,wrapS,wrapT)=>{
-  const t=texLoader.load(url,()=>globalThis.study?.draw?.())
+  const t=texLoader.load(url,requestRedraw)
   t.colorSpace=colorSpace;t.wrapS=wrapS;t.wrapT=wrapT;t.anisotropy=4
   return t
  }
@@ -458,7 +460,7 @@ export default function build(){
   // Waxing crescent pendulum, actually open between the cusps, with escapement crown & warm glow.
   escWheel(dial([-31.53,3.98,51.50]),.19,10,.2,hot)
   rod([-31.53,3.98,51.48],[-31.59,2.96,51.21],.027)
-  for(let k=1;k<=5;k++)jewel(mix([-31.53,3.98,51.48],[-31.59,2.96,51.21],k/6),.036,k%2?hot:gold)
+  for(let k=1;k<=5;k++)jewel(mixPoints([-31.53,3.98,51.48],[-31.59,2.96,51.21],k/6),.036,k%2?hot:gold)
   const cres=(i,r)=>[-31.59+.26*cos(i*PI/14),2.98-r*sin(i*PI/14),51.21]
   for(let i=0;i<14;i++){
    if(i<13)tri(cres(i,.26),cres(i+1,.26),cres(i+1,.065),hot,.65,.63,1.4)
@@ -787,7 +789,7 @@ export default function build(){
    shadowPatch([q[0],1.418,q[2]],.15,.15,'#3b2218')
    lathe(q,[[-.04,.135],[.031,.133,gold],[.074,.082,hot]],8)
    rod(q,k,.065);rod(k,hip,.065,'#7a4174')
-   for(let i=0;i<5;i++)rod(mix(k,hip,.12+i*.17),mix(k,hip,.204+i*.17),.089,'#e99ad4')
+   for(let i=0;i<5;i++)rod(mixPoints(k,hip,.12+i*.17),mixPoints(k,hip,.204+i*.17),.089,'#e99ad4')
    jewel(k,.086,BR)
   }
   lathe(f(0,0),[[.559,.144],[.63,.255,hot],[.73,.32,'#a766df'],[.964,.312,'#cd8df5'],[1.057,.224,'#bc84ea'],[1.104,.099,hot],[1.11,0,wine]],9)
@@ -826,7 +828,7 @@ export default function build(){
   m.position.copy(V(x,Y(y),z));m.rotation.y=PI/2;m.name=name
   add('clock1',m)
  }
- const logo=url=>new T.TextureLoader().load(url,()=>globalThis.study?.draw?.())
+ const logo=url=>new T.TextureLoader().load(url,requestRedraw)
  // L3/I. Fittings owns the stock, central clock standard and 400 mm shelf.
  {
   const z=47.32,x=-30.75
@@ -1246,7 +1248,7 @@ export default function build(){
     // Rich emerald-teal vaulted coffer panels
     roof.tri(p,q,b,k%2?'#134e57':'#0f313d',1.02,.32,.66)
     // Deepened layered brass horology vault ribs (bronze shadow + gilded brass ridge)
-    const rib=[0,.54,.84,1].map(t=>plus(mix(p,q,t),[0,-.21*t**5,0]))
+    const rib=[0,.54,.84,1].map(t=>plus(mixPoints(p,q,t),[0,-.21*t**5,0]))
     roof.line(rib,.057,'#5d2c1b')
     roof.line(rib.map(v=>plus(v,[0,-.041,0])),.02,BR2)
     roof.rod(q,rib[3],.04,BR2)

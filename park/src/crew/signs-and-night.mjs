@@ -12,7 +12,7 @@
 // Night groups follow lights.mjs: nightSite, night0, night1, nightB (viewer.mjs shows every night* group at night).
 // Real lights are budgeted (about 14); everything else is additive pools, washes and glow sprites, which cost a few draw calls.
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../core/scene-context.mjs'
 import {ANCHOR} from '../build-steps.mjs'
 import {SECS,sec as uwSec} from './underway/streets.mjs'
 

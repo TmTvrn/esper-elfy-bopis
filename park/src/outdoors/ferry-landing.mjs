@@ -1,14 +1,16 @@
 // The lantern launch. Plan coordinates throughout, +z towards the hotel.
 import * as T from 'three'
 import {ctx, tau, cos, sin} from '../core/scene-context.mjs'
+import {addScaled,cross} from '../core/points.mjs'
+import {aroundCircle} from '../core/lists.mjs'
 
 const pi=Math.PI, sides=[-1,1], up=[0,1,0]
 const navy='#26183f',ink='#17112e',plum='#55284e',violet='#583687',mulberry='#7f1e5a',crimson='#c82055',rose='#df245e',peach='#ff9575'
 const brass='#ac5027',gold='#ffac35',amber='#ffc94d',sun='#fff685',cream='#fff4bc',white='#ffffff'
 const petrol='#144363',teal='#009298',aqua='#1de4dc',cerulean='#1b7fd4',ice='#4bf9ed',mint='#acffe4'
-const add=(p,v,r=1)=>p.map((x,i)=>x+r*v[i]),sub=(p,q)=>add(p,q,-1),mix=(p,q,s)=>add(p,sub(q,p),s)
-const unit=p=>p.map(x=>x/(Math.hypot(...p)||1)),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
-const around=(n,f)=>Array.from({length:n},(_,i)=>f(tau*i/n,i))
+const sub=(p,q)=>addScaled(p,q,-1),mix=(p,q,s)=>addScaled(p,sub(q,p),s)
+const unit=p=>p.map(x=>x/(Math.hypot(...p)||1))
+
 const noise=i=>.5+.5*sin(17.61*i+cos(4.53*i))
 
 export function arrivalDock(){
@@ -50,12 +52,12 @@ export function arrivalDock(){
    }
  }
  function shadow(x,y,z,w,d,o=.6,c=navy){
-   const ring=around(12,a=>[x+cos(a)*w,y,z+sin(a)*d])
+   const ring=aroundCircle(12,a=>[x+cos(a)*w,y,z+sin(a)*d])
    ring.forEach((p,i)=>filter([x,y,z],p,ring[(i+1)%12],[...rgb(c),o],[...rgb(c),0],[...rgb(c),0]))
  }
  // Soft radial translucent pool for cyan hover-drive reflections and warm lantern spill.
  function glowDisc(x,y,z,w,d,cIn,cOut,aIn,aOut=0,n=12){
-   const ring=around(n,a=>[x+cos(a)*w,y,z+sin(a)*d])
+   const ring=aroundCircle(n,a=>[x+cos(a)*w,y,z+sin(a)*d])
    const ci=[...rgb(cIn),aIn],co=[...rgb(cOut),aOut]
    ring.forEach((p,i)=>filter([x,y,z],p,ring[(i+1)%n],ci,co,co))
  }
@@ -68,7 +70,7 @@ export function arrivalDock(){
  function lathe([x,y,z],tbl,n=8){
    let prev,base,lo
    for(const [h,w,d,c,u=0,v=0] of tbl){
-     const pt=[x+u,y+h,z+v],row=w?around(n,a=>add(pt,[w*cos(a),0,d*sin(a)])):null
+     const pt=[x+u,y+h,z+v],row=w?aroundCircle(n,a=>addScaled(pt,[w*cos(a),0,d*sin(a)])):null
      if(lo){
        if(prev&&row)belt(prev,row,lo,c)
        else (prev||row).forEach((p,i,list)=>tri(p,list[(i+1)%n],prev?pt:base,prev?lo:c,shade(prev?lo:c,.83),prev?c:lo))
@@ -84,7 +86,7 @@ export function arrivalDock(){
    lathe(p,[[-h,0,0,shade(c,.4)],[-.48*h,.85*w,.85*d,shade(c,.7)],[.22*h,w,d,c],[.73*h,.73*w,.73*d,t],[h,0,0,t]],n)
  }
  function box([x,y,z],w,h,d,c,t=shade(c,1.1)){
-   const a=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>[x+i*w/2,y-h/2,z+j*d/2]),b=a.map(p=>add(p,up,h))
+   const a=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>[x+i*w/2,y-h/2,z+j*d/2]),b=a.map(p=>addScaled(p,up,h))
    belt(a,b,shade(c,.63),c);quad(...a,shade(c,.48));quad(...b,t)
  }
  function wire(pts,r,c,n=4){
@@ -93,15 +95,15 @@ export function arrivalDock(){
      const t=unit(sub(pts[Math.min(i+1,pts.length-1)],pts[Math.max(i-1,0)]))
      const u=unit(cross(t,v||(Math.abs(t[1])>.9?[1,0,0]:up)))
      v=cross(u,t)
-     const ring=around(n,a=>add(add(p,u,r*cos(a)),v,r*sin(a)))
+     const ring=aroundCircle(n,a=>addScaled(addScaled(p,u,r*cos(a)),v,r*sin(a)))
      if(prev)belt(prev,ring,c,shade(c,1.25))
      prev=ring
    })
  }
  function blade(a,b,v,c,t=cream,offset=[0,.07,-.04]){
-   const center=add(mix(a,b,.42),offset),m=add(center,offset)
+   const center=addScaled(mix(a,b,.42),offset),m=addScaled(center,offset)
    for(const s of sides){
-     const q=add(center,v,s),f=shade(c,s===1?.73:1.14)
+     const q=addScaled(center,v,s),f=shade(c,s===1?.73:1.14)
      tri(a,q,m,shade(c,.45),f,t);tri(m,q,b,c,f,t);tri(a,q,b,c,f,t)
    }
  }
@@ -118,7 +120,7 @@ export function arrivalDock(){
      }
      gem([0,-.59,0],.085,.135,.085,gold,white,5)
      if(halo){
-       const ring=around(6,a=>[cos(a)*.86,.04,sin(a)*.86])
+       const ring=aroundCircle(6,a=>[cos(a)*.86,.04,sin(a)*.86])
        const hi=[...rgb(sun),.24],lo=[...rgb(gold),0]
        ring.forEach((pt,i)=>{
          const nx=ring[(i+1)%6]
@@ -176,7 +178,7 @@ export function arrivalDock(){
  // Flush west landing tongue junction: seamlessly joins arrival.mjs's diagonal approach (y=0.041..0.050)
  // to the quay edge at [21,-40] with solid waterside stonework only (zero vertical blade slicing across the walk).
  const end=[21,.054,-40],axis=[-.879,0,.476],right=[.476,0,.879]
- const edge=(u,k,h)=>add(add(add(end,axis,u),right,k),up,h)
+ const edge=(u,k,h)=>addScaled(addScaled(addScaled(end,axis,u),right,k),up,h)
  // Smooth flush top cap over the junction zone (u=0..2.5) at y=0.052..0.055 (above arrival.mjs 0.041/0.050).
  quad(edge(0,-1.36,-.002),edge(2.5,-1.36,-.002),edge(2.5,1.36,-.002),edge(0,1.36,-.002),'#eea47e','#f3ad83','#e99f7b','#f2aa80')
  for(const [k0,k1,c] of [[-.585,-.52,gold],[-.52,-.435,navy],[-.435,.435,'#19dfd8'],[.435,.52,navy],[.52,.585,gold]]){
@@ -186,16 +188,16 @@ export function arrivalDock(){
  for(let i=0;i<5;i++){
    const a=edge(i,-1.36,0),b=edge(i+1,-1.36,0)
    const ai=edge(i,-1.22,0),bi=edge(i+1,-1.22,0)
-   quad(a,b,add(b,up,-.032),add(a,up,-.032),sun,gold,gold,amber)
+   quad(a,b,addScaled(b,up,-.032),addScaled(a,up,-.032),sun,gold,gold,amber)
    quad(a,b,bi,ai,sun,gold,amber,gold)
-   quad(add(a,up,-.032),add(b,up,-.032),add(b,up,-.31),add(a,up,-.31),i%2?violet:plum,plum,navy,navy)
+   quad(addScaled(a,up,-.032),addScaled(b,up,-.032),addScaled(b,up,-.31),addScaled(a,up,-.31),i%2?violet:plum,plum,navy,navy)
    gem(edge(i+.48,-1.29,.028),.105,.058,.102,gold,sun,4)
  }
  // Waterside end-return wall from outer corner (k=-1.36, z=-41.19) to quay line (k=0, z=-40.0) only.
  const wa=edge(0,-1.36,0),wb=edge(0,0,0),wai=edge(.14,-1.36,0),wbi=edge(.14,0,0)
- quad(wa,wb,add(wb,up,-.032),add(wa,up,-.032),sun,gold,gold,amber)
+ quad(wa,wb,addScaled(wb,up,-.032),addScaled(wa,up,-.032),sun,gold,gold,amber)
  quad(wa,wb,wbi,wai,sun,gold,amber,gold)
- quad(add(wa,up,-.032),add(wb,up,-.032),add(wb,up,-.31),add(wa,up,-.31),violet,plum,navy,navy)
+ quad(addScaled(wa,up,-.032),addScaled(wb,up,-.032),addScaled(wb,up,-.31),addScaled(wa,up,-.31),violet,plum,navy,navy)
  // Flush quay-side passenger landing apron aligned cleanly between the open brass fan-gate posts (x=23.91..25.643)
  // with its waterside docking lip exactly parallel to the moored hover-gondola doorway (angle -36.87 deg).
  {
@@ -213,8 +215,8 @@ export function arrivalDock(){
    quad(qBR,qWC,[25.56,baseY,-40.01],[25.56,baseY,-39.41],gold,sun,amber,gold)
    // Solid waterside apron stone foundation + gold docking lip + twin protective bumper pads.
    for(const [p0,p1] of [[qWL,qWR],[qWR,qWC]]){
-     quad(p0,p1,add(p1,up,-.038),add(p0,up,-.038),sun,gold,amber,gold)
-     quad(add(p0,up,-.038),add(p1,up,-.038),[p1[0],footY,p1[2]],[p0[0],footY,p0[2]],violet,plum,navy,ink)
+     quad(p0,p1,addScaled(p1,up,-.038),addScaled(p0,up,-.038),sun,gold,amber,gold)
+     quad(addScaled(p0,up,-.038),addScaled(p1,up,-.038),[p1[0],footY,p1[2]],[p0[0],footY,p0[2]],violet,plum,navy,ink)
    }
    // Paired dark-navy and gold docking bumpers on the angled waterside lip.
    for(const f of [.24,.76]){
@@ -251,7 +253,7 @@ export function arrivalDock(){
      const pt=(r,y)=>[x+u*r*(2.02+.09*corner*r),y,z+v*(1.22+(1.50+.09*corner*r)*r)]
      const rim=pt(1,3.80+.41*corner*corner+scallop*.32)
      const roof=[pt(.005,5.04+.35*Math.abs(v)),pt(.19,4.62+.23*Math.abs(v)),pt(.49,4.23+.15*corner),pt(.76,3.96+.21*corner),rim]
-     const underside=[[x+.33*cos(a),3.46,z+.33*sin(a)],[x+.64*cos(a),3.69,z+.70*sin(a)],pt(.54,3.86+.07*corner),add(rim,up,-.085),rim]
+     const underside=[[x+.33*cos(a),3.46,z+.33*sin(a)],[x+.64*cos(a),3.69,z+.70*sin(a)],pt(.54,3.86+.07*corner),addScaled(rim,up,-.085),rim]
      if(j){
        const prev=ribs[j-1]
        for(let t=0;t<4;t++){
@@ -278,11 +280,11 @@ export function arrivalDock(){
        gem(curl[8],.068,.078,.068,sun,white,5)
      }
      // Ornamental gilded lotus eave pendants on the waterside arch edge.
-     if(j<16&&v<-.5&&j%2===1)gem(add(rim,up,-.14),.048,.092,.048,gold,sun,4)
+     if(j<16&&v<-.5&&j%2===1)gem(addScaled(rim,up,-.14),.048,.092,.048,gold,sun,4)
      ribs.push({roof,underside});eaves.push(rim)
    }
    wire(eaves,.052,gold,5)
-   wire(eaves.map(p=>add(p,up,-.088)),.035,brass)
+   wire(eaves.map(p=>addScaled(p,up,-.088)),.035,brass)
    wire([[x,5.39,z-1.22],[x,5.17,z-.58],[x,5.10,z],[x,5.17,z+.58],[x,5.39,z+1.22]],.072,gold)
    for(const s of sides){
      const curl=[]
@@ -502,7 +504,7 @@ export function arrivalDock(){
          quad(last[j],pts[j],pts[j+1],last[j+1],shade(a,.84),a,shade(cB,.82+.34*noise(i)),cB)
        }
        last=pts;edge.push(pts[4])
-       if(i>=5&&i<=11)rail.push(add(pts[4],up,.095))
+       if(i>=5&&i<=11)rail.push(addScaled(pts[4],up,.095))
      }
      wire(edge,.038,gold,6)
      if(s===-1)wire(rail,.022,cream)
@@ -512,7 +514,7 @@ export function arrivalDock(){
      const stripe=[[-2.66,.688,.591],[-2.14,.52,.801],[-1.45,.501,.922],[-1.008,.687,.987],[-.69,.681,1.002]]
      for(let j=1;j<stripe.length;j++){
        const p=([x,y,z])=>[x,y,s*z],a=p(stripe[j-1]),b=p(stripe[j])
-       quad(a,b,add(b,up,.074),add(a,up,j===1?.02:.095),gold,sun,cream,gold)
+       quad(a,b,addScaled(b,up,.074),addScaled(a,up,j===1?.02:.095),gold,sun,cream,gold)
      }
      wire([[1.313,.54,s*.682],[1.385,.458,s*1.003],[1.652,.404,s*1.163]],.085,brass,6)
      drive(1.59,s*1.158,.772,.448,s)
@@ -574,7 +576,7 @@ export function arrivalDock(){
      const i0=-.63,i1=.49,kDoor=.99,kStep=1.30,kQuay=2.28,yStep=.465,yQuay=.064,th=.065
      // 1) Horizontal retractable boat boarding step flush with the open doorway sill.
      const s0=[i0,yStep,kDoor],s1=[i1,yStep,kDoor],s2=[i1,yStep,kStep],s3=[i0,yStep,kStep]
-     const sb0=add(s0,up,-th),sb1=add(s1,up,-th),sb2=add(s2,up,-th),sb3=add(s3,up,-th)
+     const sb0=addScaled(s0,up,-th),sb1=addScaled(s1,up,-th),sb2=addScaled(s2,up,-th),sb3=addScaled(s3,up,-th)
      quad(s0,s1,s2,s3,plum,violet,'#d68d76','#e29a7f')
      quad(sb0,sb3,sb2,sb1,ink,navy,navy,ink)
      quad(s0,s3,sb3,sb0,gold,amber,plum,navy)
@@ -582,7 +584,7 @@ export function arrivalDock(){
      wire([mix(s0,s3,.55),mix(s1,s2,.55)],.016,cream,4)
      // 2) 100%-planar solid beveled gangway plate (edges k=1.30 and k=2.28 are strictly parallel).
      const g0=[i0,yStep,kStep],g1=[i1,yStep,kStep],g2=[i1,yQuay,kQuay],g3=[i0,yQuay,kQuay]
-     const gb0=add(g0,up,-th),gb1=add(g1,up,-th),gb2=[i1,yQuay-.025,kQuay],gb3=[i0,yQuay-.025,kQuay]
+     const gb0=addScaled(g0,up,-th),gb1=addScaled(g1,up,-th),gb2=[i1,yQuay-.025,kQuay],gb3=[i0,yQuay-.025,kQuay]
      quad(g0,g1,g2,g3,'#cb7f6d','#be7367','#f2b088','#f4b58d')
      quad(gb0,gb3,gb2,gb1,ink,navy,plum,navy)
      quad(g0,g3,gb3,gb0,gold,amber,plum,navy)
@@ -591,14 +593,14 @@ export function arrivalDock(){
      quad(g3,g2,[i1,yQuay-.002,kQuay+.09],[i0,yQuay-.002,kQuay+.09],sun,gold,amber,gold)
      // Raised beveled gold side curbs + underside petrol girders anchored cleanly above the quay edge.
      for(const [p,q,pb,qb] of [[g0,g3,gb0,gb3],[g1,g2,gb1,gb2]]){
-       wire([add(p,up,.016),add(q,up,.016)],.038,gold,5)
-       wire([[p[0],.34,kDoor+.05],add(pb,up,-.01),add(qb,up,.01)],.036,petrol,5)
-       gem(add(p,up,.018),.044,.044,.044,gold,sun,5)
+       wire([addScaled(p,up,.016),addScaled(q,up,.016)],.038,gold,5)
+       wire([[p[0],.34,kDoor+.05],addScaled(pb,up,-.01),addScaled(qb,up,.01)],.036,petrol,5)
+       gem(addScaled(p,up,.018),.044,.044,.044,gold,sun,5)
      }
      // Six flush cream non-slip tread ribs sitting strictly +0.01m above the planar gangway deck.
      for(let r=1;r<=5;r++){
        const f=r/6
-       wire([add(mix(g0,g3,f),up,.01),add(mix(g1,g2,f),up,.01)],.014,cream,4)
+       wire([addScaled(mix(g0,g3,f),up,.01),addScaled(mix(g1,g2,f),up,.01)],.014,cream,4)
      }
    }
  })
@@ -619,9 +621,9 @@ export function arrivalDock(){
      const pts=[[-.319,.911,.088],[-.396,.915,-.096],[-.448,.887,-.236],[-.471,.794,-.304],[-.462,.713,-.311],[-.481,.631,-.316],[-.515,.564,-.337]]
      for(let j=1;j<pts.length;j++){
        const a=pts[j-1],b=pts[j],sc=j%2?crimson:cream
-       quad(a,b,add(b,[.122,.014,-.008]),add(a,[.122,.014,-.008]),sc,sc,shade(sc,.76),sc)
+       quad(a,b,addScaled(b,[.122,.014,-.008]),addScaled(a,[.122,.014,-.008]),sc,sc,shade(sc,.76),sc)
      }
-     for(let i=0;i<3;i++)tri(add(pts[6],[.04*i,0,0]),add(pts[6],[.04*i+.03,0,0]),add(pts[6],[.04*i+.015,-.075,0]),cream,sun,gold)
+     for(let i=0;i<3;i++)tri(addScaled(pts[6],[.04*i,0,0]),addScaled(pts[6],[.04*i+.03,0,0]),addScaled(pts[6],[.04*i+.015,-.075,0]),cream,sun,gold)
      for(let i=0;i<8;i++){
        const p=a=>[.13*cos(a),.565+.13*sin(a),-.284]
        wire([[0,.565,-.284],p(i*tau/8),p((i+1)*tau/8)],.01,sun,3)
@@ -704,7 +706,7 @@ export function arrivalDock(){
    wire(points,r,c,6)
    const p=points.at(-1)
    gem(p,r*1.26,r*1.36,r,skin,shade(skin,1.38))
-   if(wave)for(let i=-1;i<=1;i++)wire([add(p,[i*.023,.036,0]),add(p,[i*.068,.145-.019*i*i,-.016])],.02,skin,5)
+   if(wave)for(let i=-1;i<=1;i++)wire([addScaled(p,[i*.023,.036,0]),addScaled(p,[i*.068,.145-.019*i*i,-.016])],.02,skin,5)
  }
  function guest(x,z,r,angle,c,t,skin,tip,type,guide=false){
    at(x,.052,z,angle,r,()=>{
@@ -712,8 +714,8 @@ export function arrivalDock(){
      for(const s of sides){
        const foot=[.167*s,.115,-.069*s]
        wire([foot,[.157*s,.314,.033*s],[.105*s,.518,0]],.074,navy,6)
-       gem(add(foot,[.025,-.045,-.066]),.111,.075,.151,ink,plum)
-       wire([foot,add(foot,[0,.08,0])],.078,brass,6)
+       gem(addScaled(foot,[.025,-.045,-.066]),.111,.075,.151,ink,plum)
+       wire([foot,addScaled(foot,[0,.08,0])],.078,brass,6)
      }
      lathe([0,0,0],[[.313,.261,.214,navy],[.37,.275,.22,gold],[.402,.261,.209,c],[.664,.155,.136,c],[.722,.173,.143,gold],[.76,.154,.147,navy],[1.009,.228,.192,c,.036],[1.115,.113,.116,t,.074]],9)
      for(let j=0;j<6;j++){

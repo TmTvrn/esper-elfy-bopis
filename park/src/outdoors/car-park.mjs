@@ -3,12 +3,13 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {onWay} from './garden-paths.mjs'
-import {define,place,mix,PI,sin,cos} from '../core/prop-kit.mjs'
+import {define,place,PI,sin,cos} from '../core/prop-kit.mjs'
 import {OUT} from './landscape-kit.mjs'
 import {lawn} from './shore.mjs'
 import {totems} from './hour-show.mjs'
+import {randomAt2} from '../core/random.mjs'
 
-const h=(a,b=0)=>{const t=Math.sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)}
+
 export const CORAL='#ff7a70',LAGOON='#39d8e6'
 
 // a small hover pod for the bays the showpiece cars leave free; white body so each takes its own tint
@@ -39,11 +40,11 @@ function comet(){
   g.beginPath();g.ellipse(...P(HX,HZ),rx*K,rz*K,-tilt,a0,a1);g.strokeStyle=f;g.lineWidth=w*K;g.stroke()}
  for(const [z0,z1,x1] of [[-25,-23.35,-13.2],[-26.9,-25.2,-13.6]]){g.beginPath();g.moveTo(...P(HX+2.4,z0));g.quadraticCurveTo(...P(-16.5,z0),...P(x1,z1));g.strokeStyle='#ffd257';g.lineWidth=.16*K;g.stroke();g.beginPath();const [ex,ey]=P(x1,z1);g.moveTo(ex+.35*K,ey-.3*K);g.lineTo(ex-.4*K,ey-.12*K);g.lineTo(ex-.05*K,ey+.4*K);g.fillStyle='#ffd257';g.fill()}
  {const [u,v]=P(HX,HZ),[fu,fv]=P(HX+.9,HZ+.3),gl=g.createRadialGradient(fu,fv,0,u,v,2.05*K);gl.addColorStop(0,'#ffffff');gl.addColorStop(.3,'#fff3d6');gl.addColorStop(.62,'#ffd257');gl.addColorStop(1,'#ff7a70');dot(HX,HZ,2.05,gl)}
- for(let i=0;i<70;i++){const x=X0+1+h(i,1)*42,z=Z0+.3+h(i,2)*5.3,r=.05+h(i,3)*.12,[u,v]=P(x,z);g.fillStyle=i%3?'#fff3d6':'#8ff6fa';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,q=(k%2?.35:1.6)*r*K;g.lineTo(u+cos(a)*q,v+sin(a)*q)}g.fill()}
+ for(let i=0;i<70;i++){const x=X0+1+randomAt2(i,1)*42,z=Z0+.3+randomAt2(i,2)*5.3,r=.05+randomAt2(i,3)*.12,[u,v]=P(x,z);g.fillStyle=i%3?'#fff3d6':'#8ff6fa';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,q=(k%2?.35:1.6)*r*K;g.lineTo(u+cos(a)*q,v+sin(a)*q)}g.fill()}
  // wear: two wheel tracks and a scatter of grit
  g.globalCompositeOperation='destination-out'
  for(const z of [-24.35,-27.45]){const [,v]=P(0,z),gr=g.createLinearGradient(0,v-.55*K,0,v+.55*K);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(0,0,0,.62)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,v-.55*K,c.width,1.1*K)}
- for(let i=0;i<6000;i++){g.fillStyle=`rgba(0,0,0,${.2+h(i,9)*.6})`;const s=.6+h(i,7)*1.8;g.fillRect(h(i,4)*c.width,h(i,5)*c.height,s*1.6,s)}
+ for(let i=0;i<6000;i++){g.fillStyle=`rgba(0,0,0,${.2+randomAt2(i,9)*.6})`;const s=.6+randomAt2(i,7)*1.8;g.fillRect(randomAt2(i,4)*c.width,randomAt2(i,5)*c.height,s*1.6,s)}
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
  const m=new T.Mesh(new T.PlaneGeometry(X1-X0,Z1-Z0).rotateX(-PI/2),new T.MeshStandardMaterial({map,roughness:.8,metalness:0,transparent:true,opacity:.92,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}))
  m.position.set((X0+X1)/2,.004,-(Z0+Z1)/2);m.name='Comet paint';m.userData.plan=m.userData.settled=true;ctx.group('Site').add(m)
@@ -58,7 +59,7 @@ export function carpark(){
  const paints=['#ff8f7a','#7fd8d0','#ffd27a','#b9a0f0','#f6ead6','#8fc4ff','#ff9ac4','#a8dc7a']
  for(const n of [2,3,5,11,12,14,15,20,21,23,24,26,27,29,30]){
   const [x,X,z,Z]=ctx.D.stalls['G'+String(n).padStart(2,'0')]
-  place('pod_out','out',(x+X)/2+(h(n)-.5)*.2,0,(z+Z)/2+(h(n,2)-.5)*.3,h(n,3)>.5?0:PI,1,paints[Math.floor(h(n,4)*paints.length)])
+  place('pod_out','out',(x+X)/2+(randomAt2(n)-.5)*.2,0,(z+Z)/2+(randomAt2(n,2)-.5)*.3,randomAt2(n,3)>.5?0:PI,1,paints[Math.floor(randomAt2(n,4)*paints.length)])
  }
 
  // ---- kerbs and hedges behind the two rows, each row with its colour ----
@@ -105,15 +106,15 @@ export function carpark(){
  for(let j=0;j<13;j++){
   const x=-27-j*2.5,z=-38.3-.51*cos(j*3),y=Math.max(0,lawn(x,z))
   if(onWay(x,z,null,2.7))continue
-  place(['shrub_b','shrub_a','shrub_a'][j%3],'out',x,y-.05,z,j*2.1,1.05+h(j)*.35)
-  for(let k=0;k<3;k++)place('tuft','out',x+cos(k*2.1+j)*1.05,y,z+sin(k*2.1+j)*.75,j+k,1.3+h(j,k)*.5)
-  for(const k of [0,1]){const px=x+(k?.45:-.35),pz=z+(k?-.2:.35),top=y+1.05+h(j,k+5)*.4;beam([px,y,pz],[px,top,pz],.025,OUT.moss);put('stone',px,top+.06,pz,.1,.15,.1,'#ff8f6e',0,0,0,true)}
-  if(j%4===3)place('otree_e','out',x,y-.05,z-1.3,j,.8+h(j,7)*.15)
+  place(['shrub_b','shrub_a','shrub_a'][j%3],'out',x,y-.05,z,j*2.1,1.05+randomAt2(j)*.35)
+  for(let k=0;k<3;k++)place('tuft','out',x+cos(k*2.1+j)*1.05,y,z+sin(k*2.1+j)*.75,j+k,1.3+randomAt2(j,k)*.5)
+  for(const k of [0,1]){const px=x+(k?.45:-.35),pz=z+(k?-.2:.35),top=y+1.05+randomAt2(j,k+5)*.4;beam([px,y,pz],[px,top,pz],.025,OUT.moss);put('stone',px,top+.06,pz,.1,.15,.1,'#ff8f6e',0,0,0,true)}
+  if(j%4===3)place('otree_e','out',x,y-.05,z-1.3,j,.8+randomAt2(j,7)*.15)
  }
  for(const [x,z,s,n] of [[-61.5,-39.2,.8,'otree_c'],[-68.5,-39.6,.7,'otree_e']])place(n,'out',x,Math.max(0,lawn(x,z))-.05,z,x,s)
 
  // ---- the road west: kerbs both sides, and trees behind them ----
  for(const z of [-29.15,-20.85])for(let x=-149;x<-61;x+=2.02)box(x,.09,z,1.96,.18,.32,'#a89ac0')   // plain stones: the road is seen in passing
  for(let x=-146,i=0;x<-64;x+=13,i++)for(const [z,d] of [[-31.6,0],[-18.2,4.5]]){const px=x+d,y=Math.max(0,lawn(px,z))
-  place(i%2?'otree_e':'otree_c','out',px,y-.05,z,i*1.7+d,.55+h(px,z)*.25);place('tuft','out',px+.9,y,z+.5,i,1.6)}
+  place(i%2?'otree_e':'otree_c','out',px,y-.05,z,i*1.7+d,.55+randomAt2(px,z)*.25);place('tuft','out',px+.9,y,z+.5,i,1.6)}
 }

@@ -22,6 +22,9 @@ import conePrint from '../../../assets/logos/melthouse-cone-print.png?inline'
 import bunModArt from '../../../assets/materials/sky-canteen/m03-brioche-strip-mod-512x128.webp?inline'
 import bunRoughArt from '../../../assets/materials/sky-canteen/m03-brioche-roughness-512x128.webp?inline'
 import bunNormalArt from '../../../assets/materials/sky-canteen/m03-brioche-normal-gl-512x128.png?inline'
+import {randomAt} from '../../core/random.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----
 const INK='#2a1650',INK2='#150b2e',LIME='#c9f23c',PINK='#ff4fa8',CYAN='#3fe0d8',CREAM='#fbf0d4',ORANGE='#ff9a5a',VIOLET='#7a4bd8',LILAC='#c9a8ff'
@@ -29,7 +32,7 @@ const BUN='#f0a23e',BUN2='#d98a2c',PATTY='#4a2f2a',CHEESE='#ffc933',LEAF='#7bdc5
 const BLUE='#2265a5',BROWN='#622d22'
 const RED='#c8312a',YEL='#f4b43a',TEAL='#2f8f86',WAFFLE='#d9a55a'
 const JPINK='#ff7fb6',JLILAC='#b48ae6',RUBY='#d6203f',FLAN='#e8a03a',JAM='#c8102e',SKIN='#9fb4ff',MINT='#9ff0d8'
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const ANG={e:Math.PI/2,w:-Math.PI/2,n:Math.PI,s:0}
 const NRM={e:[1,0],w:[-1,0],n:[0,1],s:[0,-1]}
 const RGT={e:[0,1],w:[0,-1],n:[-1,0],s:[1,0]}
@@ -65,7 +68,7 @@ export default function build(){
  const loader=new T.TextureLoader(),texCache=new Map()
  function decal(url,aw,ah,f,x,h,z,hh,n,name){
    if(!texCache.has(url)){
-     const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texCache.set(url,t)
+     const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texCache.set(url,t)
    }
    const [X,Yy,Z]=F(f,x,h,z).W(0,0,n)
    const o=new T.Mesh(new T.PlaneGeometry(hh*aw/ah,hh),new T.MeshBasicMaterial({map:texCache.get(url),transparent:true,alphaTest:.02,side:T.FrontSide}))
@@ -331,7 +334,7 @@ export default function build(){
     gtri(a,b,c,lo,alo,lo,alo,hi,ahi)
     gtri(a,c,d,lo,alo,hi,ahi,hi,ahi)
   }
-  const loop=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
+  
   function join(a,b,lo,hi=lo,shade=true,lift=0){
     for(let i=0,n=a.length;i<n;i++){
       const j=(i+1)%n,k=shade?.78+.26*cos(i*tau/n+.55)+lift:1
@@ -345,19 +348,19 @@ export default function build(){
   function spin(u,h,x,n,rows,closed=false,shade=true){
     let prev
     rows.forEach(([dy,r,c,du=0,dx=0,depth=r],i)=>{
-      const ring=loop(n,a=>[u+du+r*sin(a),h+dy,x+dx+depth*cos(a)])
+      const ring=aroundCircle(n,a=>[u+du+r*sin(a),h+dy,x+dx+depth*cos(a)])
       if(i)join(prev,ring,rows[i-1][2],c,shade)
       if(i===rows.length-1||(!i&&closed))cap(ring,[u+du,h+dy,x+dx],c)
       prev=ring
     })
   }
   function gem([u,h,x],w,t,d,c,shine=c,n=6){
-    const ring=loop(n,a=>[u+w*sin(a),h,x+d*cos(a)])
+    const ring=aroundCircle(n,a=>[u+w*sin(a),h,x+d*cos(a)])
     cap(ring,[u,h-t,x],c,.88)
     ring.forEach((v,i)=>tri(v,ring[(i+1)%n],[u,h+t,x],c,c,shine,.82+.24*cos(i*tau/n)))
   }
   function star3d([u,h,x],ro,ri,d,c,shine,rot=0){
-    const ring=loop(10,(a,i)=>{const r=i%2?ri:ro;return [u+r*sin(a+rot),h+r*cos(a+rot),x]})
+    const ring=aroundCircle(10,(a,i)=>{const r=i%2?ri:ro;return [u+r*sin(a+rot),h+r*cos(a+rot),x]})
     const front=[u,h,x+d],back=[u,h,x-d]
     ring.forEach((v,i)=>{
       const nxt=ring[(i+1)%10]
@@ -377,7 +380,7 @@ export default function build(){
       const col=r<=1?cHi:r>=rings-1?cLo:cMid
       if(r===0){prev=pt(0,rh,0);continue}
       if(r===rings){cap(prev,pt(0,-rh,0),cLo,.9);break}
-      const ring=loop(segs,a=>pt(ru*sp*sin(a),rh*cp,rx*sp*cos(a)))
+      const ring=aroundCircle(segs,a=>pt(ru*sp*sin(a),rh*cp,rx*sp*cos(a)))
       if(r===1)ring.forEach((v,i)=>tri(prev,v,ring[(i+1)%segs],cHi,col,col,.92+.14*cos(i*tau/segs)))
       else join(prev,ring,r===2?cHi:cMid,col)
       prev=ring
@@ -392,7 +395,7 @@ export default function build(){
       side??=Math.abs(t.z)<.93?new T.Vector3(0,0,1):new T.Vector3(1,0,0)
       side.addScaledVector(t,-side.dot(t)).normalize()
       const up=new T.Vector3().crossVectors(side,t),s=Array.isArray(r)?r[i]:r
-      const ring=loop(n,a=>v.clone().addScaledVector(side,s*cos(a)).addScaledVector(up,s*sin(a)).toArray())
+      const ring=aroundCircle(n,a=>v.clone().addScaledVector(side,s*cos(a)).addScaledVector(up,s*sin(a)).toArray())
       if(i)join(previous,ring,c)
       if(!i||i===pts.length-1)cap(ring,v.toArray(),c)
       previous=ring
@@ -401,7 +404,7 @@ export default function build(){
   const brass='#ffb442',brassHi='#ffe896',lemon='#fff49a',rose='#ff4062',wine='#620e36',cocoa='#49182a',aqua='#69efe0',silver='#dce5f3'
   const f=F('e',-17.55,0,0)
   // Closed bullnose counter with stepped brass plinth moldings and crisp faceted crimson body panels.
-  const outline=(h,r,x=-18)=>loop(16,(a,i)=>{
+  const outline=(h,r,x=-18)=>aroundCircle(16,(a,i)=>{
     const t=(i%8)*Math.PI/7+(i<8?0:Math.PI)
     return [(i<8?5.02:3.09)+r*sin(t),h,x+r*cos(t)]
   })
@@ -450,8 +453,8 @@ export default function build(){
   const sleeve=['#c198ff','#ffda91','#ff76b1','#5debcc','#ffce30']
   function seal(u,h,x,r,i){
     const p=(a,b,d=0)=>[u+a*r,h+b*r,x+d*r]
-    cap(loop(10,t=>p(1.12*sin(t),1.12*cos(t),-.02)),p(0,0,.02),brass)
-    cap(loop(9,t=>p(sin(t),cos(t))),p(0,0,.08),'#fff7d6')
+    cap(aroundCircle(10,t=>p(1.12*sin(t),1.12*cos(t),-.02)),p(0,0,.02),brass)
+    cap(aroundCircle(9,t=>p(sin(t),cos(t))),p(0,0,.08),'#fff7d6')
     const c=flavour[i]
     if(i===0||i===3)pipe([[.77,-.1],[.58,.13],[.39,.04],[.28,.46],[-.16,.59],[-.54,.34],[-.61,-.13],[-.34,-.48],[.04,-.4],[.2,-.16],[.03,.11],[-.21,0]].map(([a,b])=>p(a,b,.14)),.125*r,c,3)
     else if(i===1){
@@ -474,7 +477,7 @@ export default function build(){
       let ring,colour
       ;[[.34,.17,low],[.38,.25,base],[.44,.235,high],[.47,.16,low],[.51,.205,base],[.56,.175,high],
         [.59,.105,low],[.63,.14,base],[.68,.09,high],[.76,.004,high]].forEach(([y,r,c],j)=>{
-        const next=loop(12,(a,k)=>{const rad=r*(k%2?.93:1.05),b=a+j*.17;return [u+sin(b)*rad,h+y+(j>8?.0:.012*sin(a*2+i)),x+cos(b)*rad]})
+        const next=aroundCircle(12,(a,k)=>{const rad=r*(k%2?.93:1.05),b=a+j*.17;return [u+sin(b)*rad,h+y+(j>8?.0:.012*sin(a*2+i)),x+cos(b)*rad]})
         if(j)join(ring,next,colour,c)
         ring=next;colour=c
       })
@@ -518,8 +521,8 @@ export default function build(){
         if(row===2){
           // Nested pleated scalloped souvenir cups stacked 3-high on the top shelf
           for(let m=0;m<2;m++){
-            const ring=loop(12,(a,i)=>[z+.118*sin(a),h+.230+.058*m+(i%2?.018:0),x+.118*cos(a)])
-            join(loop(12,a=>[z+.094*sin(a),h+.178+.058*m,x+.094*cos(a)]),ring,k,m?c:lemon)
+            const ring=aroundCircle(12,(a,i)=>[z+.118*sin(a),h+.230+.058*m+(i%2?.018:0),x+.118*cos(a)])
+            join(aroundCircle(12,a=>[z+.094*sin(a),h+.178+.058*m,x+.094*cos(a)]),ring,k,m?c:lemon)
             cap(ring,[z,h+.200+.058*m,x],wine)
           }
         }
@@ -864,7 +867,7 @@ export default function build(){
     B(x-.12,x+.12,top,H,z-.12,z+.12,'#d7f7a8',true)            // lit grow column
     for(let s=0;s<4;s++){const hh=top+.55+s*(H-top-.7)/3
       S('post',x,hh,z,.62,.05,.62,TEAL);S('post',x,hh+.04,z,.55,.03,.55,'#5a3b2f')
-      for(let q=0;q<5;q++){const t=q*tau/5+s+k;S('stone',x+cos(t)*.38,hh+.18,z+sin(t)*.38,.2,.18+.06*rnd(k+s+q),.2,[LEAF,'#a6ec6a','#47a67c'][(q+s)%3])}}
+      for(let q=0;q<5;q++){const t=q*tau/5+s+k;S('stone',x+cos(t)*.38,hh+.18,z+sin(t)*.38,.2,.18+.06*randomAt(k+s+q),.2,[LEAF,'#a6ec6a','#47a67c'][(q+s)%3])}}
     S('seed',x,H+.12,z,.15,.15,.15,PINK,true)
   })
   // canopy frame tying the towers, with a lit lime strip
@@ -872,9 +875,9 @@ export default function build(){
   for(const x of [-33.2,-29.6,-26.0])beam([x,Y+3.8-(x+33.2)*.09,3.6],[x,Y+3.8-(x+33.2)*.09,8.2],.045,'#3b2a5e')
   // front planter beds along the north edge (facing the Loop) and a low bed on the east edge
   B(-35,-23,top,top+.5,10.2,10.9,'#5a3b2f');B(-35,-23,top+.5,top+.55,10.2,10.9,TEAL)
-  for(let i=0;i<9;i++)plant(-34.4+i*1.3,top+.5,10.55,.55+.12*rnd(i),i%3)
+  for(let i=0;i<9;i++)plant(-34.4+i*1.3,top+.5,10.55,.55+.12*randomAt(i),i%3)
   B(-23.3,-22.5,top,top+.45,1.4,10.0,'#5a3b2f')
-  for(let i=0;i<7;i++)plant(-22.9,top+.45,1.8+i*1.2,.4+.1*rnd(i+4),(i+1)%3)
+  for(let i=0;i<7;i++)plant(-22.9,top+.45,1.8+i*1.2,.4+.1*randomAt(i+4),(i+1)%3)
   // the ingredient chute: lit green glass tube from the east tower into the kitchen hood, with rising bubbles
   tube([[-26.0,Y+3.0,8.2],[-24.0,Y+3.5,8.0],[-22.0,Y+3.4,8.0],[-20.7,Y+3.0,8.0],[-19.9,Y+2.9,8.0]],.07,'#aef27a',true,true)
   for(const [x,h] of [[-23.4,3.5],[-21.3,3.3],[-20.4,3.1]])S('seed',x,h,8.0,.13,.13,.13,'#e8ffc8',true)
@@ -899,7 +902,7 @@ export default function build(){
   // green fascia strip on the block face with colour tiles below (no slogan copy: the ethos stays visual, the grow towers above say it)
   const nf=F('n',-28.6,0,11.03)
   nf.q('box',0,.95,0,6.8,.14,.04,'#2f6b4f')
-  for(let i=0;i<8;i++)nf.q('box',-3.0+i*.86,.5,.02,.5,.28,.03,i%2?LIME:CYAN,false,rnd(i)*.2-.1)
+  for(let i=0;i<8;i++)nf.q('box',-3.0+i*.86,.5,.02,.5,.28,.03,i%2?LIME:CYAN,false,randomAt(i)*.2-.1)
  }
  // =========================================================================================================
  // 5. QUEUE, ORDER AND PICKUP, SANDWICH BOARDS, THE FLOATING STACK
@@ -1001,7 +1004,7 @@ export default function build(){
   }
   bunNrm.needsUpdate=true
   const bunTex=(url,colorSpace)=>{
-    const t=loader.load(url,()=>globalThis.study?.draw?.())
+    const t=loader.load(url,requestRedraw)
     t.colorSpace=colorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4
     return t
   }
@@ -1060,7 +1063,7 @@ export default function build(){
   // stacked trays lying flat on each shelf: ink, violet, cyan rims, slightly offset so the stack reads as handled
   const tc=[VIOLET,CYAN,PINK,LIME]
   for(const [i,h] of [.28,.6,.92].entries())for(let k=0;k<3;k++){
-    const z=Z0+.12+k*.34+rnd(i*3+k)*.05,x=xm-.2+rnd(i*5+k+1)*.1
+    const z=Z0+.12+k*.34+randomAt(i*3+k)*.05,x=xm-.2+randomAt(i*5+k+1)*.1
     B(x,x+.36,h+.035,h+.075,z,z+.28,INK);B(x+.02,x+.34,h+.075,h+.09,z+.02,z+.26,tc[(i+k)%4])
   }
   for(const [f,x] of [['e',X1+.02],['w',X0-.02]]){

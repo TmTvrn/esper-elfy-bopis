@@ -1,5 +1,5 @@
 // Small signs of who uses the Attic: a folding table on Paper Lane, slippers and a book by a nap pod, a mended quilt, scuffed boards.
-import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
+import {mix,PI,sin} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash} from '../../building/spring.mjs'
 import {put} from '../orchard-trail/trail-giant-and-camp.mjs'

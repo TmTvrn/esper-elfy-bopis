@@ -2,9 +2,10 @@
 // on the stand in the shell niche. Everything hangs under the same lattice vault as the street outside.
 import * as T from 'three'
 import {geometry,solid,lit,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {hero,BR,BR2,metal} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {every} from '../../core/clock.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const PLUM='#5a1a3a',WINE='#8f2742',GREEN='#2c6b4c',WARM='#ffe0a0',ROSE='#ff7f9c',TEAL='#62e6d2'
 const W0=-2.2,W1=5.86,ZB=63.12,ZF=64.3,FL=TOP+.5     // the window: from, to, back wall, glass; stage floor
 function windowStage(b){

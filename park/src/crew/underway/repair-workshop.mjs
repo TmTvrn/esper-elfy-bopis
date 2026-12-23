@@ -6,10 +6,11 @@ import {fit} from '../../style/walls.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
+import {drawText} from '../../core/canvas.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#ffe4a6',CREAM='#fff4da',WOOD='#e0a868',WOOD2='#a8703f',TEAL='#4cb6b0',TEAL2='#1f6a6f',PINK='#ff7583',LILAC='#8b6fd6',BRASS='#e2b45c',MINT='#7dffc0',ROSE='#a8446a',RED='#e2453f',COPPER='#c9763f'
 const SET=[TEAL,PINK,POP,LILAC,ORANGE,'#86c95d',CREAM,'#5a7af0'],W_=-PI/2,E_=PI/2
 const rnd=n=>{const s=sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)}
-const T1=(g,t,x,y,s,c,al='left',w='900')=>{g.fillStyle=c;g.font=`${w} ${s}px Inter, Arial, sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
+
 const F=.075,CX=-53.5,CZ=33.95,NZ=40.84
 const circle=(r,n=12,sx=1)=>Array.from({length:n},(_,i)=>[r*sx*cos(i*tau/n),r*sin(i*tau/n)])
 // Tools as flat shapes, hung head up. The outline is the same shape, a finger wider, in yellow.
@@ -111,17 +112,17 @@ export function workshop({level='B',y=0}){
      // a tag on each
      for(const [u,h,k] of[[-.75,1.68,0],[.0,1.68,1],[.85,1.66,2],[-.62,.98,3],[.14,1.0,4],[1.0,.96,5],[-.42,.3,6],[1.08,.3,7]]){b.slab([[-.05,0],[.05,0],[.05,.11],[0,.15],[-.05,.11]],.008,u,h,-.29,{c:CREAM,rz:.1*(k%3-1)});b.box(.06,.012,.01,u,h+.05,-.296,{c:SET[k]});b.ball(.01,u,h+.12,-.296,{c:RED,gem:1})}})
  },'under',level,0,y,0,0,false)
- board({key:'shopmended',level,x:-59.2,y:y+F,z:32.95,ang:E_,p:{x:0,y:2.48,w:2.5,h:.24,z:-.32},bg:TEAL2,px:220,draw:(g,W,H)=>T1(g,'Mended this week · 8 go home',W/2,H*.54,H*.66,CREAM,'center')})
- board({key:'shoptools1',level,x:-56.55,y,z:NZ,ang:0,p:{x:0,y:3.16,w:2.6,h:.22,z:-.05},bg:ORANGE,px:220,draw:(g,W,H)=>T1(g,'Take it. Bring it back.',W/2,H*.54,H*.7,INK,'center')})
- board({key:'shoptools2',level,x:-51.55,y,z:NZ,ang:0,p:{x:0,y:3.16,w:2.6,h:.22,z:-.05},bg:ORANGE,px:220,draw:(g,W,H)=>T1(g,'Yellow shape? Someone has it.',W/2,H*.54,H*.64,INK,'center')})
+ board({key:'shopmended',level,x:-59.2,y:y+F,z:32.95,ang:E_,p:{x:0,y:2.48,w:2.5,h:.24,z:-.32},bg:TEAL2,px:220,draw:(g,W,H)=>drawText(g,'Mended this week · 8 go home',W/2,H*.54,H*.66,CREAM,'center')})
+ board({key:'shoptools1',level,x:-56.55,y,z:NZ,ang:0,p:{x:0,y:3.16,w:2.6,h:.22,z:-.05},bg:ORANGE,px:220,draw:(g,W,H)=>drawText(g,'Take it. Bring it back.',W/2,H*.54,H*.7,INK,'center')})
+ board({key:'shoptools2',level,x:-51.55,y,z:NZ,ang:0,p:{x:0,y:3.16,w:2.6,h:.22,z:-.05},bg:ORANGE,px:220,draw:(g,W,H)=>drawText(g,'Yellow shape? Someone has it.',W/2,H*.54,H*.64,INK,'center')})
  // ---- east edge: safety things on one stand, back to back with the drinking water outside
  fit('shop|safety',b=>b.at(-48.3,F,37.75,W_,()=>{b.chamfer(1.8,2.2,.12,0,1.15,.08,{c:['#1f5a48','#3f9a78'],r:.04});b.box(1.9,.1,.4,0,.05,0,{c:INK});b.chamfer(1.9,.3,.2,0,2.32,.06,{c:[NAVY,BLUE],r:.04})
    for(let i=0;i<4;i++)b.at(-.66+(i%2)*.42,1.86-(i>>1)*.36,-.05,0,()=>{b.ball(.02,0,.1,0,{c:POP});b.bar([[-.14,.02,.02],[0,.1,.0],[.14,.02,.02]],.012,{c:INK,n:4});for(let k=0;k<(i%3===1?3:2);k++){const n=i%3===1?3:2,u=(k-(n-1)/2)*(n===3?.1:.14);b.ring(n===3?.045:.062,.016,u,-.02,-.02,{c:SET[i],n:12,m:4});b.cyl(n===3?.04:.056,.01,u,-.02,-.02,{c:'#bff5ff',rx:PI/2,n:10})}})
    b.lathe([[.05,0],[.24,.1],[.27,.16],[.24,.16],[.06,.06]],-.42,.92,-.2,{c:[STEEL,CREAM],n:14});b.bar([[-.42,.92,-.2],[-.42,.5,-.1],[-.42,.3,.02]],.035,{c:STEEL2,n:6});for(const s of[-1,1]){b.bar([[-.42+s*.12,1.04,-.12],[-.42+s*.12,1.2,-.14],[-.42+s*.07,1.22,-.2]],.02,{c:MINT,n:5});b.ball(.035,-.42+s*.06,1.22,-.21,{c:MINT})}b.chamfer(.3,.05,.12,-.42,.86,-.42,{c:MINT,r:.01})
    b.lathe([[.1,0],[.11,.03],[.11,.5],[.05,.6],[.04,.66]],.5,.62,-.1,{c:['#a82f3a',RED],n:12});b.box(.12,.05,.06,.5,1.3,-.1,{c:INK});b.bar([[.52,1.27,-.1],[.68,1.2,-.12],[.68,.8,-.12]],.022,{c:INK,n:5});b.cyl(.112,.12,.5,.92,-.1,{c:CREAM,n:12});b.box(.4,.05,.24,.5,.58,-.08,{c:INK})
    for(const u of[.28,.72])b.slab([[-.07,0],[.07,0],[.1,.2],[.05,.32],[-.05,.32],[-.1,.2]],.05,u,1.55,-.03,{c:[ORANGE,POP]})}),'under',level,0,y,0,0,false)
- board({key:'shopsafe',level,x:-48.3,y:y+F,z:37.75,ang:W_,p:{x:0,y:2.32,w:1.75,h:.2,z:-.06},bg:NAVY,px:240,draw:(g,W,H)=>T1(g,'All your eyes. Then start.',W/2,H*.54,H*.68,POP,'center')})
- for(const [a,x,z] of[[0,-56.9,31.05],[PI,-56.9,31.05]])board({key:'shopsign'+(a?1:0),level,x,y,z,ang:a,p:{x:0,y:3.05,w:2.6,h:.42,z:-.04},bg:'#a8502a',px:200,draw:(g,W,H)=>T1(g,a?'Test it twice':'Workshop',W/2,H*.54,H*.64,CREAM,'center')})
+ board({key:'shopsafe',level,x:-48.3,y:y+F,z:37.75,ang:W_,p:{x:0,y:2.32,w:1.75,h:.2,z:-.06},bg:NAVY,px:240,draw:(g,W,H)=>drawText(g,'All your eyes. Then start.',W/2,H*.54,H*.68,POP,'center')})
+ for(const [a,x,z] of[[0,-56.9,31.05],[PI,-56.9,31.05]])board({key:'shopsign'+(a?1:0),level,x,y,z,ang:a,p:{x:0,y:3.05,w:2.6,h:.42,z:-.04},bg:'#a8502a',px:200,draw:(g,W,H)=>drawText(g,a?'Test it twice':'Workshop',W/2,H*.54,H*.64,CREAM,'center')})
  fit('shop|sign',b=>{for(const x of[-58.1,-55.7])b.bar([[x,3.25,31.05],[x,3.85,31.05]],.015,{c:INK,n:4});for(const h of[2.81,3.29])b.box(2.7,.06,.08,-56.9,h,31.05,{c:POP});for(const x of[-56.55,-51.55]){for(const s of[-1,1]){b.bar([[x+s*.9,3.85,39.4],[x+s*.9,2.75,39.4]],.012,{c:INK,n:4});b.lathe([[.26,0],[.22,.1],[.08,.2],[.04,.26]],x+s*.9,2.52,39.4,{c:['#a8502a',ORANGE],n:12});b.lathe([[.001,-.05],[.15,-.02],[.21,.03]],x+s*.9,2.54,39.4,{c:WARM,n:10,glow:true})}}},'under',level,0,y,0,0,false)
  // ---- sparks from the loose wire, now and then
  const o=new T.Object3D(),sp=new T.InstancedMesh(new T.OctahedronGeometry(1,0),new T.MeshBasicMaterial({color:'#ffe27a'}),12);sp.name='loose wire';sp.userData.moving=sp.userData.plan=true;sp.frustumCulled=false;ctx.group('movesB').add(sp)

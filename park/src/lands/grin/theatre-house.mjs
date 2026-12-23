@@ -1,10 +1,11 @@
 // The Grin hall, level G: lift doors that open into the house, a padded wall round the seats, lamps along the aisles,
 // lit ways out and the lamp that stays burning on the empty stage. What must be found in the dark is on the safety circuit.
 import * as T from 'three'
-import {builder,mix,PI,tau,sin,cos,lit,solid as mat} from '../../core/prop-kit.mjs'
-import {hero,stats} from '../../motion/merged-models.mjs'
+import {builder,PI,tau,sin,cos,lit,solid as mat} from '../../core/prop-kit.mjs'
+import {hero} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {LANDS} from '../../style/lands.mjs'
+import {stats} from '../../core/hero-models.mjs'
 const Y=1.52,ST=2.12,[BR,BR2]=LANDS.midway.metal,RED='#b3203f',WINE='#4a0f28',WARM='#ffcf82',CREAM='#fff0cc',OUT='#8dffb0',PLUM='#24102c'
 const safe=lit.clone();safe.userData.safe=true
 // Lamps on the safety circuit. The lamp glows on when the house is off.

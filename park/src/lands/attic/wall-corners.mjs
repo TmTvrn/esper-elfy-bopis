@@ -2,7 +2,6 @@
 // use from five metres, and something small that rewards a guest who stops in front of it.
 import {ctx} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp} from '../../building/spring.mjs'
 import {put,vine,bloom} from '../orchard-trail/trail-giant-and-camp.mjs'

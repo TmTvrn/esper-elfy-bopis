@@ -4,16 +4,19 @@ import * as T from 'three'
 import {ctx, cos, sin, tau} from '../../core/scene-context.mjs'
 import m12IvoryWingUrl from '../../../assets/materials/bright-bypass/m12-ivory-wing-base-512.webp?inline'
 import m12PlasterFieldUrl from '../../../assets/materials/bright-bypass/m12-plaster-field-256.webp?inline'
+import {addScaled,cross} from '../../core/points.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const plum='#381335',dark='#211632',velvet='#640827',berry='#940d3b',rose='#cd1644',hot='#ff5160'
 const navy='#14354c',sea='#086677',jade='#16b9b4',mint='#92ffdd',iris='#9760cb',lilac='#b99de0'
 const copper='#8d371f',brass='#ee8a29',gold='#ffbf47',lemon='#fff290',ivory='#fff4cb',silk='#ffd2aa'
 const cream='#fae0bc',stone='#dfc2a2'
 const both=[-1,1],pi=Math.PI
-const plus=(p,q,s=1)=>p.map((v,i)=>v+s*q[i]), mix=(p,q,t)=>plus(p,plus(q,p,-1),t)
-const around=(n,f)=>Array.from({length:n},(_,i)=>f(i*tau/n,i))
+const mix=(p,q,t)=>addScaled(p,addScaled(q,p,-1),t)
+
 const unit=p=>p.map(v=>v/(Math.hypot(...p)||1))
-const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+
 const offset=(p,z)=>[p[0],p[1],p[2]+z]
 
 export function brightBypass(){
@@ -30,7 +33,7 @@ export function brightBypass(){
  let transform=p=>p
  function local(origin,angle,scale,draw){
    const outer=transform
-   transform=([x,y,z])=>outer(plus(origin,[x*cos(angle)-z*sin(angle),y,x*sin(angle)+z*cos(angle)],scale))
+   transform=([x,y,z])=>outer(addScaled(origin,[x*cos(angle)-z*sin(angle),y,x*sin(angle)+z*cos(angle)],scale))
    draw()
    transform=outer
  }
@@ -55,26 +58,26 @@ export function brightBypass(){
    }
  }
  function box([x,y,z],w,h,d,c,top=c){
-   const a=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([u,v])=>[x+w*u/2,y-h/2,z+d*v/2]),b=a.map(p=>plus(p,[0,h,0]))
+   const a=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([u,v])=>[x+w*u/2,y-h/2,z+d*v/2]),b=a.map(p=>addScaled(p,[0,h,0]))
    edge(a,b,shade(c,.54),top);quad(...a,shade(c,.42));quad(...b,top)
  }
  function wire(pts,r,c,n=4){
    let last,v
    pts.forEach((p,i)=>{
-     const t=unit(plus(pts[Math.min(i+1,pts.length-1)],pts[Math.max(i-1,0)],-1))
+     const t=unit(addScaled(pts[Math.min(i+1,pts.length-1)],pts[Math.max(i-1,0)],-1))
      const u=unit(cross(t,v||(Math.abs(t[1])<.9?[0,1,0]:[1,0,0])))
      v=cross(u,t)
-     const row=around(n,a=>plus(plus(p,u,r*cos(a)),v,r*sin(a)))
+     const row=aroundCircle(n,a=>addScaled(addScaled(p,u,r*cos(a)),v,r*sin(a)))
      if(last)edge(last,row,c,c,.8)
      last=row
    })
  }
  // Rings given as [station, radius, finish], lathed along y, z or x.
  function turned(p,rows,n=8,axis=1){
-   const at=(x,y,z)=>plus(p,axis===1?[x,y,z]:axis===2?[x,z,y]:[y,x,z])
+   const at=(x,y,z)=>addScaled(p,axis===1?[x,y,z]:axis===2?[x,z,y]:[y,x,z])
    let last,prev,base
    for(const [h,r,c] of rows){
-     const row=r?around(n,t=>at(r*cos(t),h,r*sin(t))):null
+     const row=r?aroundCircle(n,t=>at(r*cos(t),h,r*sin(t))):null
      const centre=at(0,h,0)
      if(prev){
        if(last&&row)edge(last,row,prev,c,.95)
@@ -87,7 +90,7 @@ export function brightBypass(){
    turned(p,[[-h,0,shade(c,.5)],[0,r,c],[h,0,t]],n)
  }
  function star([x,y,z],w,h,c=gold,t=ivory){
-   const a=around(8,(u,i)=>[x+w*cos(u)*(i%2?.33:1),y+h*sin(u)*(i%2?.33:1),z])
+   const a=aroundCircle(8,(u,i)=>[x+w*cos(u)*(i%2?.33:1),y+h*sin(u)*(i%2?.33:1),z])
    a.forEach((p,i)=>tri(p,a[(i+1)%8],[x,y,z-w*.33],i%2?c:shade(c,.66),c,t))
  }
  // Faceted relief bell emblem for marquee fan panels, bunting pennants and tickets.
@@ -186,7 +189,7 @@ export function brightBypass(){
      // Lush faceted golden bullion fringe tabs along the curved valance hem.
      for(let k=0;k<4;k++){
        const p=swag(a+k/64,0),q=swag(a+(k+1)/64,0),drop=.125+.018*(k%2)
-       quad(p,q,plus(q,[0,-drop,.012]),plus(p,[0,-drop,.012]),gold,brass,k%2?lemon:gold,k%2?copper:brass)
+       quad(p,q,addScaled(q,[0,-drop,.012]),addScaled(p,[0,-drop,.012]),gold,brass,k%2?lemon:gold,k%2?copper:brass)
      }
    }
    wire(Array.from({length:17},(_,i)=>swag(i/16,0)),.031,gold,5)
@@ -347,7 +350,7 @@ export function brightBypass(){
        }
      }
      // Sculpted Saturn-like golden planetary halo ring & stern fin.
-     wire(Array.from({length:17},(_,j)=>plus(line(j*tau/16),[.24*cos(j*tau/16),0,0])),.044,gold,5)
+     wire(Array.from({length:17},(_,j)=>addScaled(line(j*tau/16),[.24*cos(j*tau/16),0,0])),.044,gold,5)
      tri([-.92,.02,0],[-1.32,.36,.03],[-1.18,-.18,.03],gold,lemon,copper)
      for(const s of both)wire([[.49*s,-.22,.01],[.22*s,-.585,.01]],.024,copper)
      box([0,-.61,.013],.66,.138,.195,copper,gold)
@@ -453,7 +456,7 @@ export function brightBypass(){
    wg.setAttribute('color',new T.Float32BufferAttribute(mCol,3))
    wg.setAttribute('uv',new T.Float32BufferAttribute(mUv,2))
    wg.setIndex(mIdx)
-   const wMap=new T.TextureLoader().load(m12IvoryWingUrl,()=>globalThis.study?.draw?.())
+   const wMap=new T.TextureLoader().load(m12IvoryWingUrl,requestRedraw)
    wMap.colorSpace=T.SRGBColorSpace
    wMap.wrapS=T.ClampToEdgeWrapping
    wMap.wrapT=T.ClampToEdgeWrapping
@@ -516,7 +519,7 @@ export function brightBypass(){
    pg.setAttribute('color',new T.Float32BufferAttribute(pCol,3))
    pg.setAttribute('uv',new T.Float32BufferAttribute(pUv,2))
    pg.setIndex(pIdx)
-   const pMap=new T.TextureLoader().load(m12PlasterFieldUrl,()=>globalThis.study?.draw?.())
+   const pMap=new T.TextureLoader().load(m12PlasterFieldUrl,requestRedraw)
    pMap.colorSpace=T.SRGBColorSpace
    pMap.wrapS=T.RepeatWrapping
    pMap.wrapT=T.RepeatWrapping
@@ -575,34 +578,34 @@ export function brightBypass(){
  // Strictly stays at or below handrail height (y=1.03..2.47) so left ticket press & usher stay 100% clear!
  for(const s of both){
    const x=s*1.965,p=t=>[x,1.03+t*rise,start+.083+t*step]
-   const top0=p(0),top1=p(9.65),bot0=plus(top0,[0,-.58,0]),bot1=plus(top1,[0,-.58,0])
+   const top0=p(0),top1=p(9.65),bot0=addScaled(top0,[0,-.58,0]),bot1=addScaled(top1,[0,-.58,0])
    // Recessed peacock-teal sloped balustrade panel visible on both sides, framed in gold.
    for(const f of both){
      const o=f*.032
-     quad(plus(bot0,[o,0,0]),plus(bot1,[o,0,0]),plus(top1,[o,-.05,0]),plus(top0,[o,-.05,0]),
+     quad(addScaled(bot0,[o,0,0]),addScaled(bot1,[o,0,0]),addScaled(top1,[o,-.05,0]),addScaled(top0,[o,-.05,0]),
        navy,sea,jade,sea)
-     wire([plus(bot0,[o*1.15,.06,0]),plus(bot1,[o*1.15,.06,0])],.015,gold,4)
-     wire([plus(top0,[o*1.15,-.1,0]),plus(top1,[o*1.15,-.1,0])],.015,gold,4)
+     wire([addScaled(bot0,[o*1.15,.06,0]),addScaled(bot1,[o*1.15,.06,0])],.015,gold,4)
+     wire([addScaled(top0,[o*1.15,-.1,0]),addScaled(top1,[o*1.15,-.1,0])],.015,gold,4)
    }
    // Chunky beveled golden handrail & bottom brass stringer molding.
    wire([top0,top1],.052,gold,8)
-   wire([plus(top0,[0,.028,0]),plus(top1,[0,.028,0])],.024,lemon,5)
+   wire([addScaled(top0,[0,.028,0]),addScaled(top1,[0,.028,0])],.024,lemon,5)
    wire([bot0,bot1],.042,brass,6)
    // Four sculpted 4-point golden stars inlaid cleanly along the teal sloped balustrade panel.
    for(let i=0;i<4;i++){
-     const q=plus(p(i*2.35+1.25),[0,-.295,0])
+     const q=addScaled(p(i*2.35+1.25),[0,-.295,0])
      for(const f of both)local([q[0]+f*.042,q[1],q[2]],f*pi/2,1,()=>star([0,0,0],.062,.108,gold,ivory))
    }
    // Stout fluted brass newel posts (bottom & top) + intermediate vertical gold pilasters.
    for(const j of [0,3.2,6.4,9.65]){
-     const q=p(j),foot=plus(q,[0,j===0?-.96:-.82,0])
+     const q=p(j),foot=addScaled(q,[0,j===0?-.96:-.82,0])
      const big=j===0||j===9.65
      wire([q,foot],big?.055:.034,big?gold:brass,8)
      turned(foot,[[0,big?.115:.072,copper],[.11,big?.102:.064,gold],[.18,big?.068:.038,lemon]],8)
      jewel(q,big?.092:.068,big?.11:.085,gold,ivory,6)
    }
    // Hero faceted golden diamond-ball finial crowning the foreground bottom newel post.
-   turned(plus(top0,[0,.095,0]),[[-.09,0,copper],[-.06,.085,brass],[0,.132,gold],[.065,.118,lemon],[.155,0,ivory]],8)
+   turned(addScaled(top0,[0,.095,0]),[[-.09,0,copper],[-.06,.085,brass],[0,.132,gold],[.065,.118,lemon],[.155,0,ivory]],8)
  }
  // Flush sunlit lavender & seafoam paving under the bypass. Zero curb, zero obstacles.
  function paving(x0,x1,z0,z1,y,c,d){
@@ -691,7 +694,7 @@ export function brightBypass(){
      }
    }
    // Shallow elliptical brass ticket catch tray beneath the lower roller, flush within x=-2.20..-2.01.
-   const tray=(r,y,zScale)=>around(10,a=>[r*cos(a),y,-.088+r*zScale*sin(a)])
+   const tray=(r,y,zScale)=>aroundCircle(10,a=>[r*cos(a),y,-.088+r*zScale*sin(a)])
    edge(tray(.2,.094,.32),tray(.22,.135,.33),brass,gold,.9)
    edge(tray(.22,.135,.33),tray(.19,.135,.28),lemon,copper,.9)
    const tBot=tray(.19,.104,.28)
@@ -707,7 +710,7 @@ export function brightBypass(){
    for(let j=-3;j<=3;j++)box([j*.042,.308,-.144],.022,.009,.006,sea)
    bellEmblem([0,.406,-.147],.068,brass,gold)
    // Gleaming spoked golden flywheel with beveled rim & copper axle boss.
-   const centre=[-.166,1.06,-.062],wheel=(a,r)=>plus(centre,[r*cos(a),r*sin(a),0])
+   const centre=[-.166,1.06,-.062],wheel=(a,r)=>addScaled(centre,[r*cos(a),r*sin(a),0])
    wire(Array.from({length:17},(_,i)=>wheel(i*pi/8,.23)),.031,gold,6)
    wire(Array.from({length:17},(_,i)=>wheel(i*pi/8,.195)),.016,lemon,4)
    for(let j=0;j<6;j++)wire([centre,wheel(j*pi/3,.222)],.021,brass,5)
@@ -747,12 +750,12 @@ export function brightBypass(){
      wire([[0,.705,0],[s*.118,.49,0],ankle],.054,silk,6)
      // Curled coral-red theatrical slipper & tiny gold ankle cuff.
      jewel(ankle,.044,.032,gold,lemon,5)
-     wire([ankle,plus(ankle,[.022*s,-.072,0]),plus(ankle,[.118*s,-.084,0]),plus(ankle,[.142*s,-.042,0])],.038,hot,5)
+     wire([ankle,addScaled(ankle,[.022*s,-.072,0]),addScaled(ankle,[.118*s,-.084,0]),addScaled(ankle,[.142*s,-.042,0])],.038,hot,5)
      const elbow=[s*.285,.905,0],hand=[s*.485,1.12,-.028]
      wire([[0,.942,0],elbow,[s*.405,1.035,-.01]],.05,jade,6)
      jewel([s*.415,1.045,-.014],.052,.034,gold,lemon,5)
      jewel(hand,.062,.068,ivory,'#ffffff',6)
-     wire([hand,plus(hand,[s*.098,.072,0])],.026,ivory,4)
+     wire([hand,addScaled(hand,[s*.098,.072,0])],.026,ivory,4)
    }
    // Flared pleated peacock-teal paper coat skirt & radiant 12-pleat golden concertina ruff collar.
    for(let j=0;j<12;j++){
@@ -766,7 +769,7 @@ export function brightBypass(){
    star([0,.73,-.048],.03,.046,gold,ivory)
    // Featureless 3D faceted prismatic opal star-crystal head (front & back peaks, zero facial features).
    const hub=[-.044,1.225,-.022]
-   const opal=around(10,(a,i)=>plus(hub,[(i%2?.098:.196)*cos(a+.19),(i%2?.098:.196)*sin(a+.19),.02]))
+   const opal=aroundCircle(10,(a,i)=>addScaled(hub,[(i%2?.098:.196)*cos(a+.19),(i%2?.098:.196)*sin(a+.19),.02]))
    opal.forEach((p,i)=>{
      const next=opal[(i+1)%10],c1=[mint,hot,iris,silk,ivory][i%5],c2=i%2?iris:mint
      tri(p,next,offset(hub,-.068),c1,ivory,c2)
@@ -819,18 +822,18 @@ export function brightBypass(){
  }
  const flags=[rose,iris,'#ff7536',sea]
  function garland(start,end,n,sag,width){
-   const at=t=>plus(mix(start,end,t),[0,-sag*4*t*(1-t),0])
+   const at=t=>addScaled(mix(start,end,t),[0,-sag*4*t*(1-t),0])
    wire(Array.from({length:n+1},(_,j)=>at(j/n)),.015,gold,4)
    for(let i=0;i<n;i++){
-     const p=at((i+.5)/n),q=plus(at((i+.94)/n),p,-1)
+     const p=at((i+.5)/n),q=addScaled(at((i+.94)/n),p,-1)
      const c=flags[i%4],h=width*(1+.113*cos(13*i))
-     const pt=(u,v)=>plus(plus(p,q,u),[.099*v*sin(3*i),-h*v,.068*sin(u*3+v+i)])
+     const pt=(u,v)=>addScaled(addScaled(p,q,u),[.099*v*sin(3*i),-h*v,.068*sin(u*3+v+i)])
      quad(pt(-1,0),pt(0,0),pt(0,.73),pt(-1,1),shade(c,.6),c,shade(c,1.25),c)
      quad(pt(0,0),pt(1,0),pt(1,1),pt(0,.73),c,shade(c,.6),c,shade(c,1.36))
      wire([pt(-1,0),pt(-1,1),pt(0,.73),pt(1,1),pt(1,0)],.009,gold,3)
      if(i%4===3)bellEmblem(offset(pt(0,.37),-.075),width*.18,gold,ivory)
      else star(offset(pt(0,.365),-.075),width*.112,width*.18,gold,ivory)
-     if(i%2===0)bell(plus(pt(-1,1),[0,-.074,0]),.059,5)
+     if(i%2===0)bell(addScaled(pt(-1,1),[0,-.074,0]),.059,5)
    }
  }
  garland([-3.15,5.527,56.27],[1.48,5.496,55.738],9,.64,.48)

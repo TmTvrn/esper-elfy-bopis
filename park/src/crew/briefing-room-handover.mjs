@@ -2,6 +2,7 @@
 // Base room shell, benches, lockers, strip lights, radio docks and lectern live in model/crewfit/fittings.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from '../core/scene-context.mjs'
+import {addScaled} from '../core/points.mjs'
 
 export function shiftBriefing(){
  const ink='#19132f',navy='#292554',indigo='#37326e',violet='#554b98',periwinkle='#8e85c4',
@@ -10,7 +11,7 @@ export function shiftBriefing(){
        petrol='#1a4355',petrolHi='#275d6e',plum='#64264e',orchid='#f55e9d',sides=[-1,1]
  const batch=()=>({p:[],c:[]}),room=batch(),crew=batch(),cache=new Map()
  let out=room
- const add=(a,b,t=1)=>a.map((v,i)=>v+t*b[i]),lerp=(a,b,t)=>a.map((v,i)=>v+t*(b[i]-v))
+ const lerp=(a,b,t)=>a.map((v,i)=>v+t*(b[i]-v))
  function point([x,y,z],c,k){
    if(!cache.has(c))cache.set(c,new T.Color(c))
    const C=cache.get(c)
@@ -57,14 +58,14 @@ export function shiftBriefing(){
    let p=axis(0)
    for(let i=1;i<=n;i++){
      const q=axis(i)
-     quad(add(a,p,r),add(a,q,r),add(b,q,R),add(b,p,R),A,A,B,B,.79+.17*p[0]+.2*p[1]-.14*p[2])
+     quad(addScaled(a,p,r),addScaled(a,q,r),addScaled(b,q,R),addScaled(b,p,R),A,A,B,B,.79+.17*p[0]+.2*p[1]-.14*p[2])
      p=q
    }
  }
  function line(pts,r,A,B=A,n=4){for(let j=1;j<pts.length;j++)rod(pts[j-1],pts[j],r,A,B,r,n)}
  // Folded blade, pinched at the ends, with a light-catching ridge.
  function leaf(a,b,w,bulge,A,B,C){
-   const p=add(lerp(a,b,.48),bulge,.46),l=add(p,w),r=add(p,w,-1),m=add(p,bulge)
+   const p=addScaled(lerp(a,b,.48),bulge,.46),l=addScaled(p,w),r=addScaled(p,w,-1),m=addScaled(p,bulge)
    tri(a,l,m,A,B,C);tri(a,m,r,A,C,A);tri(b,l,m,C,B,C);tri(b,m,r,C,C,B)
    tri(a,l,r,A,B,A);tri(l,r,b,B,A,C)
  }
@@ -516,22 +517,22 @@ export function shiftBriefing(){
    // Veteran's presenting palms cradling the Calyx Orbit pin.
    const hand=[-58.059+j*.062,1.035+j*.017,47.29-.041*j]
    arm([veteran+.165*j,1.17,47.602],[veteran+.117*j,.937,47.37-.08*j],hand,pink,.076)
-   for(let k=0;k<3;k++)rod(add(hand,[0,.007,.024*k]),add(hand,[-.104,.022+k*.009,.024*k]),.017,pink[1],pink[2],.011,4)
-   rod(add(hand,[-.022,.018,.04]),add(hand,[-.047,.070,.080]),.021,pink[1],pink[2],.013,4)
+   for(let k=0;k<3;k++)rod(addScaled(hand,[0,.007,.024*k]),addScaled(hand,[-.104,.022+k*.009,.024*k]),.017,pink[1],pink[2],.011,4)
+   rod(addScaled(hand,[-.022,.018,.04]),addScaled(hand,[-.047,.070,.080]),.021,pink[1],pink[2],.013,4)
  }
 
  // Gleaming Calyx Orbit pin: 3 sculpted white-cream lotus petals with rolled copper-gold rims,
  // 2 lower golden flare sepals, luminous cyan-opal teardrop gem & subtle radiant sparkle.
  const pin=[-58.121,1.073,47.278]
  for(const j of [-1,0,1]){
-   const end=add(pin,[.142*j,j?.044:.168,.021])
+   const end=addScaled(pin,[.142*j,j?.044:.168,.021])
    const w=j?[.012,-.041*j,0]:[.044,0,0]
    leaf(pin,end,w,[0,.008,-.038],copper,gold,honey)
-   leaf(add(pin,[0,.003,-.010]),add(lerp(pin,end,.93),[0,0,-.010]),w.map(v=>v*.86),[0,.010,-.042],'#ffd0c4',white,'#ffffff')
+   leaf(addScaled(pin,[0,.003,-.010]),addScaled(lerp(pin,end,.93),[0,0,-.010]),w.map(v=>v*.86),[0,.010,-.042],'#ffd0c4',white,'#ffffff')
  }
  // Two golden-copper calyx flare sepals framing the lower rim of the flower pin.
  for(const s of sides){
-   leaf(add(pin,[0,-.006,.004]),add(pin,[.092*s,-.018,.014]),[.008,.022*s,0],[0,.006,-.026],copper,gold,honey)
+   leaf(addScaled(pin,[0,-.006,.004]),addScaled(pin,[.092*s,-.018,.014]),[.008,.022*s,0],[0,.006,-.026],copper,gold,honey)
  }
  // Brass calyx cup, glowing cyan-opal center gem & crisp bright specular star glint.
  gem(pin[0],pin[1]+.052,pin[2]-.044,.046,.048,.024,copper,gold,honey,8)

@@ -1,12 +1,12 @@
 // Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it.
 import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {define,place} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../switchyard/turntable-court.mjs'
 import {every} from '../../core/clock.mjs'
+import {randomAt2} from '../../core/random.mjs'
 const PAPER='#f6e5c0',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',[BRASS,BRASS2]=LANDS.paper.metal,WOOD='#2b2456',WOOD2='#4a3f8c',TEAL='#1f8f8c',TEAL2='#11575c',INK='#191426'
-const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
+
 const star=(r,k=.46,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 const two=(b,p,q,r,o)=>{b.tri(p,q,r,o);b.tri(p,r,q,o)}
 // Outline star of brushed strokes, flat on a plane at depth z.
@@ -61,7 +61,7 @@ function mountain(b){
    b.tri([x0,.1,z],[x1,y1,z],[x0,y0,z],{c:[mix(c[0],'#8a5a3c',k*.4),mix(c[1],PAPER2,k)]});b.tri([x0,.1,z],[x1,.1,z],[x1,y1,z],{c:[mix(c[0],'#8a5a3c',k*.4),mix(c[1],PAPER2,k)]})
    if(i%3===1){const j=y1>y0?i+1:i,[px,py]=pts[j],l=pts[j-1]||pts[j],r=pts[j+1]||pts[j],q=(v,k)=>[px+(v[0]-px)*k,py+(v[1]-py)*k,z-.02];two(b,[px,py,z-.02],q(l,.75),[px-.1,py*.62,z-.02],{c:[TEAL2,TEAL]});two(b,[px,py,z-.02],q(r,.75),[px-.1,py*.62,z-.02],{c:[TEAL2,mix(TEAL,'#000000',.2)]})}
    b.bar([[x0,y0,z-.01],[x1,y1,z-.01]],.018,{c:BRASS,n:4,smooth:false})}}
- const r=(n,base,amp,seed,peak)=>Array.from({length:n+1},(_,i)=>{const u=i/n;return [15.25+7.55*u,base+amp*h2(i,seed)*(i%2?1:.35)+3.1*Math.exp(-(((u-peak)*3.6)**2))]})
+ const r=(n,base,amp,seed,peak)=>Array.from({length:n+1},(_,i)=>{const u=i/n;return [15.25+7.55*u,base+amp*randomAt2(i,seed)*(i%2?1:.35)+3.1*Math.exp(-(((u-peak)*3.6)**2))]})
  range(65.8,r(13,3.2,1.5,3,.45),['#4a3a8c','#8a78c8']);range(65.62,r(11,2.5,1.2,8,.62),['#5a3f8a','#a88ad0']);range(65.44,r(10,1.4,.9,5,.2),['#7a3f78','#d88aa8'])
  for(let k=0;k<4;k++)b.bar([[19.3+k*.09,5.2,65.52],[19.8+k*.1,4.6,65.5],[18.9+k*.11,4.05,65.47],[19.2+k*.13,3.5,65.4],[17.9+k*.13,3.0,65.36],[16.7+k*.14,2.75,65.34]],.035,{c:TEAL,n:4,seg:22})
  inkStar(b,19.9,5.7,65.55,.55,RED,.1);inkStar(b,17.1,3.5,65.36,.4,RED,-.12);inkStar(b,21.7,4.2,65.4,.34,RED,.2)

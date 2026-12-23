@@ -1,7 +1,7 @@
 // The costume wall at the end of the rehearsal hall: four bulb-lit alcoves with a whole character waiting in each, a mirror
 // between them, drawers below and hats on top.
 import {fit} from '../style/walls.mjs'
-import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {mix,PI,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {crest} from '../props/guest-amenities.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',WARM='#ffe4a6',PLUM='#4a2347',ROSE='#a8446a'

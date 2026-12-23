@@ -24,6 +24,7 @@ import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
 import chromaPrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__chromabyte-kiosk/face-512.webp?inline'
 import bloomPrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__bloom-tonic-kiosk/face-512.webp?inline'
 import firePrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fireroot-kiosk/face-512.webp?inline'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d'
 const Y1=ctx.D.levels['1']+.08
@@ -69,7 +70,7 @@ const W=-PI/2   // sign angle that faces the authored front (west)
 const loader=new T.TextureLoader(), textures=new Map()
 function texture(url){
  if(!textures.has(url)){
-  const t=loader.load(url,()=>globalThis.study?.draw?.())
+  const t=loader.load(url,requestRedraw)
   t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)
  }
  return textures.get(url)
@@ -92,7 +93,7 @@ function packPrint(a,map,url,x,y,w,h){
  image.onload=()=>{
   a.drawImage(image,x,y,w,h)
   map.needsUpdate=true
-  globalThis.study?.draw?.()
+  requestRedraw()
  }
  image.src=url
 }

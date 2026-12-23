@@ -1,5 +1,5 @@
 // Helpers shared by the Loop's files: one-draw hero models, moving and repeated models, shopfront friezes and wall linings.
-import {builder,shade,lit,solid as mat,glass,mix,PI,tau,sin,cos} from './prop-kit.mjs'
+import {builder,shade,lit,solid as mat,glass,mix,PI} from './prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 import * as T from 'three'
 import {ctx} from './scene-context.mjs'

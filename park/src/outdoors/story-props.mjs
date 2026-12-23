@@ -1,6 +1,6 @@
 // Small stories out of doors: somebody unloading, somebody lost, a balloon, old friends on a bench, a gardener,
 // a crew member at a bin. The figures are the park's own; only the things they hold are made here.
-import {define,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {define,PI} from '../core/prop-kit.mjs'
 const G='#f0bd55',TEAL='#1a7f86',PLUM='#432a66'
 // An open map held in both hands, seen from either side.
 define('handmap_out',b=>{for(const [x,y,ry] of [[-.19,1.06,.25],[0,1.05,-.2],[.19,1.06,.25]]){b.box(.2,.3,.012,x,y,0,{c:'#fff1d6',ry});for(const z of [-.012,.012]){b.box(.12,.03,.004,x,y+.05,z,{c:'#35b8d8',ry});b.box(.03,.14,.004,x+.04,y-.03,z,{c:'#ff7a70',ry})}}},{ground:false})

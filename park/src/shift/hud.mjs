@@ -1,5 +1,6 @@
 // The handheld and everything else on glass. Reads the shift, never changes it: taps go back through `on`.
 import {LEVEL,BINS} from './sim/shift.mjs'
+import {escapeHtml} from '../guest/html.mjs'
 const CSS=`
 #work-start{display:block;margin-top:9px;background:#ffda85;color:#141e36;border-color:#ffda85}#work-start:hover{background:#ffe7ae}
 body.working header,body.working footer,body.working #readout,body.working #hint{display:none!important}
@@ -83,7 +84,7 @@ body.strolling #view{cursor:grab}
 @media(prefers-reduced-motion:reduce){#shift .ride{transition:none}}
 `
 const el=(tag,cls,html='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
+
 const mmss=t=>{const s=Math.max(0,Math.ceil(t));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
 // Said the first two times a job comes up, then never again on this device. Only what the screen does not already show.
 const TIPS={'Take the order':'The cart can stay.','Check the code':'Do the two codes match?','Scan the carton':'Set crushed or wet boxes aside.','Change the bag':'Then take it to the compactor.'}
@@ -123,10 +124,10 @@ export class Hud{
  stroll(on){this.rideCard.classList.remove('lift');this.root.classList.toggle('stroll',on);document.body.classList.toggle('strolling',on);this.line.hidden=!on;this.memo={}}
  /** The one line of a plain walk. */
  wander(s,{prompt,map,free}){
-   const C=s.choice,b=(k,t,a,c='')=>`<button ${a} class="${c}"><kbd>${k}</kbd>${esc(t)}</button>`,said=s.events.length?(this.saidAt=performance.now(),this.said=s.events.splice(0).filter(e=>e.tone==='info').at(-1)?.text||''):performance.now()-(this.saidAt||0)<2600?this.said:''
+   const C=s.choice,b=(k,t,a,c='')=>`<button ${a} class="${c}"><kbd>${k}</kbd>${escapeHtml(t)}</button>`,said=s.events.length?(this.saidAt=performance.now(),this.said=s.events.splice(0).filter(e=>e.tone==='info').at(-1)?.text||''):performance.now()-(this.saidAt||0)<2600?this.said:''
    const R=s.ride
-   this.set(this.line,'line',C?`<b>${esc(C.title)}</b>`+C.options.map((o,i)=>b(i+1,o.label,`data-pick="${i}"`,'go')).join('')
-     :`<b>${esc(said||(s.aboard?'On the train':s.outside?'Outdoors':LEVEL[s.me.l]))}</b>`+(prompt&&!R?b('E',prompt,'data-do="scan"','go'):'')+(map?b('M','Map','data-do="mute"'):'')+b('P','Passport','data-do="passport"')+b('Esc','Stop walking','data-do="releaseMouse"'))
+   this.set(this.line,'line',C?`<b>${escapeHtml(C.title)}</b>`+C.options.map((o,i)=>b(i+1,o.label,`data-pick="${i}"`,'go')).join('')
+     :`<b>${escapeHtml(said||(s.aboard?'On the train':s.outside?'Outdoors':LEVEL[s.me.l]))}</b>`+(prompt&&!R?b('E',prompt,'data-do="scan"','go'):'')+(map?b('M','Map','data-do="mute"'):'')+b('P','Passport','data-do="passport"')+b('Esc','Stop walking','data-do="releaseMouse"'))
    this.dot.hidden=!free||!!R;this.dot.classList.toggle('on',!!prompt)
    this.riding(R,s)
  }
@@ -138,7 +139,7 @@ export class Hud{
    const y=s.world.levels,at=R.at??R.until-2.6,f=Math.min(1,Math.max(0,((s.t??0)-at-.6)/Math.max(.2,R.until-at-1.1))),h=y[R.from]+(y[R.to]-y[R.from])*f,l=['B','0','1','2'].concat(R.from==='G'||R.to==='G'?['G']:[]).sort((a,b)=>Math.abs(y[a]-h)-Math.abs(y[b]-h))[0]
    this.set(C.querySelector('i'),'ri',l);this.set(C.querySelector('b'),'rb',LEVEL[l])
  }
- stamp(text,calm){const d=el('div','stamp'+(calm?' calm':''),esc(text));this.root.append(d);setTimeout(()=>d.remove(),1500)}
+ stamp(text,calm){const d=el('div','stamp'+(calm?' calm':''),escapeHtml(text));this.root.append(d);setTimeout(()=>d.remove(),1500)}
  pause(){this.screen('<span class="cap">Shift</span><h1>Paused</h1><div class="go"><button class="first" data-do="begin">Carry on</button><button data-do="restart">Start again</button><button data-do="choose">Other ways to play</button><button data-do="leave">Back to the tour</button></div>')}
  summary(s,{old,better}={}){
    this.root.querySelectorAll('.stamp').forEach(e=>e.remove())
@@ -151,32 +152,32 @@ export class Hud{
    this.screen(`<span class="cap">The lights are down</span><h1>${s.score>=90?'A shift to remember':s.score>=75?'A strong shift':s.score>=55?'A good day’s work':'The park got through it'}</h1><p><span class="score">${s.score}</span>${better&&old!=null?`Your best yet, up from ${old}. `:old!=null?`Your best is ${old}. `:''}${said}</p>${rows([['Orders handed over',`${s.handed} of ${s.orders}`],['On time',s.onTime+'%'],['Right items',s.rightItems+'%'],['Clean floor',s.clean+'%'],['Jobs on the floor',s.chores+s.refills+s.returns+s.power+s.helped],['Distance walked',(s.metres/1000).toFixed(1)+' km']])}<p class="advice">${tip}</p>${again('Work another shift').replace('<button data-do="leave">','<button data-do="show">Watch the fireworks</button><button data-do="leave">')}`)
  }
  toast(text,tone){
-   const d=el('div','t-'+tone,esc(text));this.toasts.append(d);while(this.toasts.children.length>3)this.toasts.firstChild.remove();setTimeout(()=>d.remove(),tone==='bad'||tone==='warn'?5200:3600)
+   const d=el('div','t-'+tone,escapeHtml(text));this.toasts.append(d);while(this.toasts.children.length>3)this.toasts.firstChild.remove();setTimeout(()=>d.remove(),tone==='bad'||tone==='warn'?5200:3600)
  }
  /** Called every frame; writes to the page only when words change. */
  frame(s,g,near){
    const by=k=>s.by.get(k).name,now=g.line?.order||s.hand?.order,C=s.choice,B=s.busy
    const live=s.orders.filter(o=>!['done','missed','returned'].includes(o.state)).sort((a,b)=>(b.state==='carted')-(a.state==='carted')||a.due-b.due),show=live.slice(0,3)
-   const line=l=>{const n=l.qty-l.got;return `<li class="${l.got>=l.qty?'got':g.line?.line===l?'now':''}">${l.dropped?'– ':l.got>=l.qty?'✓ ':''}${esc(by(l.key))}${l.qty>1?` × ${l.qty}`:''}${l.dropped?' (refunded)':l.from==='reserve'&&l.got<l.qty&&s.by.get(l.key).lane?`<s>${s.by.get(l.key).lane.label}</s>`:''}</li>`}
+   const line=l=>{const n=l.qty-l.got;return `<li class="${l.got>=l.qty?'got':g.line?.line===l?'now':''}">${l.dropped?'– ':l.got>=l.qty?'✓ ':''}${escapeHtml(by(l.key))}${l.qty>1?` × ${l.qty}`:''}${l.dropped?' (refunded)':l.from==='reserve'&&l.got<l.qty&&s.by.get(l.key).lane?`<s>${s.by.get(l.key).lane.label}</s>`:''}</li>`}
    this.hand.hidden=!s.clocked
    const what={waiting:'New',carted:'Picking',packed:'Packed',staged:'Staged',walking:'Walking out'}
    this.set(this.hand,'hand',`<div class="top"><b>${s.clock()}</b><span class="cap">${s.phase}</span></div>${show.map(o=>{
      const wait=o.bay?s.options.late-(s.t-o.car.at):o.due-s.t,free=s.options.mode==='practice',due=o.bay?`${o.counter?'Counter':'Bay '+o.bay.tag}${free?'':' '+(wait>0?mmss(wait):'late')}`:wait<Infinity&&!free?mmss(wait):''
-     return `<div class="order${o===now?' now':''}"><i>${o.tote>=0?o.tote+1:'·'}</i><strong>${esc(o.guest)}</strong><span class="due ${wait<45&&!free?'soon':''}">${due}</span><ul>${o.state==='waiting'||o.state==='carted'?o.lines.map(line).join(''):`<li>${what[o.state]}, ${esc((o.parts.length?o.parts.map(p=>p.temp):[o.temp]).join(' and '))}</li>`}</ul></div>`}).join('')}${live.length>3?`<div class="more">${live.length-3} more waiting</div>`:''}${live.length?'':'<div class="more">No orders waiting</div>'}`)
-   const opts=C?C.options.map((o,i)=>`<button data-pick="${i}" class="${o.off?'off':''}"><kbd>${i+1}</kbd>${esc(o.label)}</button>`).join(''):''
+     return `<div class="order${o===now?' now':''}"><i>${o.tote>=0?o.tote+1:'·'}</i><strong>${escapeHtml(o.guest)}</strong><span class="due ${wait<45&&!free?'soon':''}">${due}</span><ul>${o.state==='waiting'||o.state==='carted'?o.lines.map(line).join(''):`<li>${what[o.state]}, ${escapeHtml((o.parts.length?o.parts.map(p=>p.temp):[o.temp]).join(' and '))}</li>`}</ul></div>`}).join('')}${live.length>3?`<div class="more">${live.length-3} more waiting</div>`:''}${live.length?'':'<div class="more">No orders waiting</div>'}`)
+   const opts=C?C.options.map((o,i)=>`<button data-pick="${i}" class="${o.off?'off':''}"><kbd>${i+1}</kbd>${escapeHtml(o.label)}</button>`).join(''):''
    const [,cap,h2]=[0,this.box.querySelector('.cap'),this.box.querySelector('h2')]
    const lift=g.link&&g.at&&g.link.stops[s.me.l]&&!C
    const place=C?'Choose':B||s.toy?'Working':lift?`${g.link.kind==='lift'?'Lift':'Stairs'} to ${LEVEL[g.link.out]}`:g.idle?LEVEL[s.me.l]:(g.where||LEVEL[g.at?.l]||'')
    const far=!C&&!B&&!s.toy&&g.dist>1.5&&g.dist<900?` · ${Math.round(g.dist)} m`:''
-   this.set(cap,'cap',esc(place+far));this.set(h2,'h2',esc(C?C.title:B?B.label:s.toy?s.toy.label:g.text||''))
+   this.set(cap,'cap',escapeHtml(place+far));this.set(h2,'h2',escapeHtml(C?C.title:B?B.label:s.toy?s.toy.label:g.text||''))
    const ob=this.box.querySelector('.opts');if(this.set(ob,'opts',opts))ob.className='opts'+(C?.options.length===4?' four':'')
    const cd=this.box.querySelector('.codes');cd.hidden=!C?.code;if(C?.code)this.set(cd,'codes',`<div><small>Guest shows</small>${C.code[0]}</div><div><small>Your label</small>${C.code[1]}</div>`)
    this.toy(s)
    const act=this.box.querySelector('.act'),verb=s.toy?'':C||B||!near?'':lift&&near==='link'?'Ride':g.verb||''
-   this.set(act,'act',verb?`<kbd>E</kbd>${esc(verb)}`:'')
+   this.set(act,'act',verb?`<kbd>E</kbd>${escapeHtml(verb)}`:'')
    const tip=!near&&g.verb!=='Take the order'?'':lift?'Ride':g.verb,key=C||B?'':g.tip||tip&&TIPS[tip]||'',te=this.box.querySelector('.tip')
    if(tip!==this.tipFor){if(this.tipOn)try{localStorage.setItem('park.shift.tips',JSON.stringify(this.seen))}catch{};this.tipFor=tip;this.tipOn=!!key&&(s.options.mode==='practice'||(this.seen[tip]||0)<2);if(this.tipOn)this.seen[tip]=(this.seen[tip]||0)+1}
-   const words=this.tipOn&&key||(C||B?'':g.why)||'';te.hidden=!!s.toy||!words;if(words)this.set(te,'tip',esc(words))
+   const words=this.tipOn&&key||(C||B?'':g.why)||'';te.hidden=!!s.toy||!words;if(words)this.set(te,'tip',escapeHtml(words))
    const bar=this.box.querySelector('.bar');bar.hidden=!B;if(B)bar.firstChild.style.width=100*(s.t-B.from)/(B.until-B.from)+'%'
    const ar=this.box.querySelector('.arrow');ar.hidden=!!(C||B||s.toy||g.idle||near||g.bearing==null);if(g.bearing!=null)ar.firstChild.style.transform=`rotate(${Math.round(g.bearing*57.3)}deg)`
    this.dot.classList.toggle('on',!!near);this.dot.hidden=!!C

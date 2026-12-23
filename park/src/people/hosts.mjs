@@ -6,10 +6,11 @@ import {builder,solid,lit,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {machine} from '../motion/land-machines.mjs'
 import {cue} from '../sound/index.mjs'
+import {ease01} from '../core/math.mjs'
 
 const INK='#171522'
 const model=fn=>{const b=builder();fn(b);const geo=b.done(false),g=new T.Group();if(geo.solid)g.add(new T.Mesh(geo.solid,solid));if(geo.glow)g.add(new T.Mesh(geo.glow,lit));return g}
-const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+
 
 // [land, level, x, north, way they look (0 south), kind, name, line]
 export const HOSTS=[
@@ -82,12 +83,12 @@ const JOB={
  fitter:(f,s)=>{f.right.rotation.x=.9+.35*sin(s*3)*Math.max(0,sin(s*.5));f.left.rotation.x=.5},
  keeper:(f,s)=>{f.right.rotation.x=.45+.22*sin(s*1.1);f.right.rotation.y=.45*sin(s*.55);f.left.rotation.x=.3+.15*sin(s*1.1)},
  steward:(f,s)=>{f.right.rotation.x=.5;f.right.rotation.z=.25+.1*sin(s*1.3);f.right.scale.setScalar(1);f.left.rotation.z=-.5-.25*Math.max(0,sin(s*1.7))},
- usher:(f,s)=>{f.right.rotation.x=1.25+.18*sin(s*1.4);f.left.rotation.x=.35;f.left.rotation.z=-.7*ease(sin(s*.6)*2)},
- appraiser:(f,s)=>{const k=ease(sin(s*.8)*1.6+.5);f.right.rotation.x=.6+1.15*k;f.right.rotation.z=-.35*k;f.head.rotation.x=.12*k},
+ usher:(f,s)=>{f.right.rotation.x=1.25+.18*sin(s*1.4);f.left.rotation.x=.35;f.left.rotation.z=-.7*ease01(sin(s*.6)*2)},
+ appraiser:(f,s)=>{const k=ease01(sin(s*.8)*1.6+.5);f.right.rotation.x=.6+1.15*k;f.right.rotation.z=-.35*k;f.head.rotation.x=.12*k},
  folder:(f,s)=>{f.right.rotation.x=1+.3*sin(s*4);f.left.rotation.x=1+.3*sin(s*4+2);f.right.rotation.z=-.3;f.left.rotation.z=.3;f.head.rotation.x=.18},
  // every forty seconds a train leaves: the flag goes up and they see it off
- porter:(f,s)=>{const go=s%40,k=ease(go*2)*ease((6-go)*2);f.right.rotation.x=.25+.2*k;f.right.rotation.z=.1+(2.3+.35*sin(s*7))*k;f.left.rotation.x=.3*(1-k);f.head.rotation.y=-.7*k},
- gardener:(f,s)=>{const k=ease(sin(s*.9)*2);f.right.rotation.x=.75+.35*k;f.right.rotation.z=.15;f.left.rotation.x=.2},
+ porter:(f,s)=>{const go=s%40,k=ease01(go*2)*ease01((6-go)*2);f.right.rotation.x=.25+.2*k;f.right.rotation.z=.1+(2.3+.35*sin(s*7))*k;f.left.rotation.x=.3*(1-k);f.head.rotation.y=-.7*k},
+ gardener:(f,s)=>{const k=ease01(sin(s*.9)*2);f.right.rotation.x=.75+.35*k;f.right.rotation.z=.15;f.left.rotation.x=.2},
 }
 // they walk a few steps to the side and back; the ones at a table stay
 const STEPS={fitter:0,keeper:.7,steward:.5,usher:.6,appraiser:.35,folder:0,gardener:.8,porter:0}
@@ -110,14 +111,14 @@ export function hosts(){
    return (t,view)=>{
      now=t;const s=t+n*3.7,wave=t-hello<2.6&&t>=hello
      // out, stop, back, stop
-     const c=(s/14)%1,at=c<.2?ease(c/.2):c<.5?1:c<.7?1-ease((c-.5)/.2):0,moving=walk&&((c<.2)||(c>.5&&c<.7))
+     const c=(s/14)%1,at=c<.2?ease01(c/.2):c<.5?1:c<.7?1-ease01((c-.5)/.2):0,moving=walk&&((c<.2)||(c>.5&&c<.7))
      me.position.x=walk*at;me.position.y=moving?.035*Math.abs(sin(s*7)):0
      me.rotation.y=moving?(c<.5?PI/2:-PI/2):0
      f.head.rotation.set(0,.3*sin(s*.43)*sin(s*.17),0);f.left.rotation.set(0,0,-.1);f.right.rotation.set(0,0,.1)
      f.body.position.y=.008*sin(s*1.9)
      if(moving){f.left.rotation.x=.4*sin(s*7);f.right.rotation.x=kind==='usher'?1.2:-.4*sin(s*7)}else JOB[kind](f,s)
      if(wave){
-       const k=ease((t-hello)*4)*ease((2.6-(t-hello))*4);me.rotation.y=0
+       const k=ease01((t-hello)*4)*ease01((2.6-(t-hello))*4);me.rotation.y=0
        f.left.rotation.set(0,0,-.1-(2.45+.4*sin(t*11))*k);f.head.rotation.set(-.08*k,0,.1*sin(t*5.5)*k)
      }
      if(drops){drops.visible=!moving&&!wave&&sin(s*.9)>.45

@@ -1,14 +1,15 @@
 // The freight dock from above. The train runs past it at roof height, so its tops are part of the ride: painted berth numbers
 // on the canopy, a mossy low roof under the rail, a ring-toss court beside the hatch and a hoarding the crew painted for guests.
 import {fit} from '../../style/walls.mjs'
-import {mix,place,PI,tau,sin,cos,SOUTH,WEST,EAST} from '../../core/prop-kit.mjs'
+import {mix,place,PI,tau,sin,cos,WEST} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {hero,mover,swarm} from '../../core/hero-models.mjs'
 import {crowd} from '../../people/travellers.mjs'
 import {SEG,BAR} from '../south-front.mjs'
+import {randomAt} from '../../core/random.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',PINK='#ff7f9f',TEAL='#1f6a6f',TEAL2='#4cb6b0',GREEN='#34564a',GREEN2='#4a6e5a',VIOLET='#8b6fd6'
 const LEAF=['#4f9f6a','#7fc58a','#3b8a78','#9ad07a','#c9d86a']
-const rnd=n=>{const s=sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+
 // Land colours of the containers, front to back.
 const BOX=[['#a8344f','#ff7f9f'],['#a55f14','#ffb845'],['#1f6a6f','#4cb6b0'],['#4f3a8f','#9d84ea'],['#2f6b45','#7fc58a'],['#23508a','#6fa8ff'],['#a84a1c','#ff9a52']]
 const digit=(b,q,x,h,z,s,c)=>{for(const k of SEG[q]){const [u,v,wide]=BAR[k];b.box(wide?.26*s:1.05*s,.04,wide?1.05*s:.26*s,x+v*s,h,z-u*s,{c})}}
@@ -24,7 +25,7 @@ function crate(b,i,L=5.9){
 }
 /** Stacks in the yard. list: [x,z,turn,[bottom,…,top]] */
 export function crateStacks({level='0',y=0,at=[]}){
- at.forEach(([x,z,a,list],n)=>fit('top|stack'+n,b=>list.forEach((c,k)=>b.at((rnd(n*5+k)-.5)*.18,.05+k*2.45,(rnd(n*3+k)-.5)*.1,(rnd(n+k*7)-.5)*.03,()=>crate(b,c))),'crew',level,x,y,z,a,false))
+ at.forEach(([x,z,a,list],n)=>fit('top|stack'+n,b=>list.forEach((c,k)=>b.at((randomAt(n*5+k)-.5)*.18,.05+k*2.45,(randomAt(n*3+k)-.5)*.1,(randomAt(n+k*7)-.5)*.03,()=>crate(b,c))),'crew',level,x,y,z,a,false))
 }
 export function dockTops(){
  // ---- the canopy: one colour, one number for each berth, read from the west like the boards that hang below it
@@ -42,13 +43,13 @@ export function dockTops(){
    else for(let j=0;j<3;j++){const u=-84.2+j*1.75,p=at(u,m-1.5,.2),q=at(u+1.5,m,.2),r=at(u,m+1.5,.2),s=at(u+.65,m,.2);b.tri(p,q,s,{c:INK});b.tri(s,q,r,{c:INK})}
   })
   // moss and small flowers along the gutter, where the wind puts them
-  for(let i=0;i<22;i++){const z=61.6+i*1.03+(rnd(i)-.5)*.5;b.ball(.16+.16*rnd(i+3),RX+(rnd(i+9)-.5)*.5,7.3,z,{c:LEAF[i%5],detail:0,s:[1.2,.6,1.4]});if(i%4===1)b.ball(.07,RX+.1,7.55,z,{c:[PINK,POP,CREAM][i%3],detail:0})}
+  for(let i=0;i<22;i++){const z=61.6+i*1.03+(randomAt(i)-.5)*.5;b.ball(.16+.16*randomAt(i+3),RX+(randomAt(i+9)-.5)*.5,7.3,z,{c:LEAF[i%5],detail:0,s:[1.2,.6,1.4]});if(i%4===1)b.ball(.07,RX+.1,7.55,z,{c:[PINK,POP,CREAM][i%3],detail:0})}
  })
  // ---- the low roof under the rail: nothing on it is taller than a boot
  hero('Dock · moss roof','roof',b=>{
-  const Y=9.99,patch=(x,z,rx,rz,c,n,h=.05)=>{const P=[];for(let k=0;k<n;k++){const a=k*tau/n,r=.82+.3*rnd(k+x*3);P.push([x+rx*r*cos(a),Y+.012,z+rz*r*sin(a)])}for(let k=0;k<n;k++)b.tri([x,Y+h,z],P[k],P[(k+1)%n],{c:k%3?c:mix(c,CREAM,.14)})}
+  const Y=9.99,patch=(x,z,rx,rz,c,n,h=.05)=>{const P=[];for(let k=0;k<n;k++){const a=k*tau/n,r=.82+.3*randomAt(k+x*3);P.push([x+rx*r*cos(a),Y+.012,z+rz*r*sin(a)])}for(let k=0;k<n;k++)b.tri([x,Y+h,z],P[k],P[(k+1)%n],{c:k%3?c:mix(c,CREAM,.14)})}
   ;[[-67.4,58.6,2.2,1.6],[-63.2,61.6,2.6,1.5],[-58.4,58.2,2.7,1.5],[-54.6,61.7,2.4,1.4],[-49.6,58.4,2.5,1.7],[-46.0,61.6,1.7,1.5]].forEach(([x,z,p,q],i)=>{patch(x,z,p,q,LEAF[i%5],11,.09);patch(x+.7,z+.3,p*.5,q*.5,['#e58ab0','#ffd06a','#a58be8'][i%3],8,.12)})
-  for(let i=0;i<34;i++){const x=-69.2+i*.73,z=59.9+.55*sin(i*.7)+(i%2?.24:-.24);b.cyl(.24+.09*rnd(i),.05,x,Y+.02,z,{n:6,c:i%3?'#c9c2d8':'#e9e2ee',ry:i})}
+  for(let i=0;i<34;i++){const x=-69.2+i*.73,z=59.9+.55*sin(i*.7)+(i%2?.24:-.24);b.cyl(.24+.09*randomAt(i),.05,x,Y+.02,z,{n:6,c:i%3?'#c9c2d8':'#e9e2ee',ry:i})}
   for(let i=0;i<18;i++){const x=-69+i*1.42,z=i%2?62.9:57.0;b.ball(.18,x,Y+.12,z+.2*sin(i),{c:LEAF[(i+2)%5],detail:0,s:[1.3,.8,1.1]})}
  })
  // ---- the high roof: a deck with a ring-toss court east of the hatch, planted ends, two benches, washing on a line
@@ -61,7 +62,7 @@ export function dockTops(){
   for(const z of[66.9,74.6]){b.box(3.2,.1,.5,-49,Y+.6,z,{c:[WOOD2,WOOD],bevel:.03});for(const s of[-1,1])b.box(.12,.5,.42,-49+s*1.3,Y+.3,z,{c:NAVY})}
   // planters with trees keep the rest from being a lid
   for(const [x,z,w,d] of[[-49.0,77.7,7.6,3.4],[-50.6,64.9,4.6,1.7],[-67.8,70.6,2.6,4.6],[-67.8,78.4,2.6,3.0]]){b.box(w,.55,d,x,Y+.27,z,{c:[NAVY,'#4c7ea0'],bevel:.05});b.box(w+.12,.1,d+.12,x,Y+.56,z,{c:ORANGE});b.box(w-.2,.05,d-.2,x,Y+.61,z,{c:'#5a3f2c'})
-   const n=Math.round(w*d*.8);for(let i=0;i<n;i++){const u=x+(rnd(i+x)-.5)*(w-.7),v=z+(rnd(i*3+z)-.5)*(d-.7),r=.3+.22*rnd(i*7);b.ball(r,u,Y+.62+r*.4,v,{c:[mix(LEAF[i%5],INK,.25),LEAF[i%5]],detail:0,s:[1.15,.8,1.15]});if(i%3===0)b.ball(.09,u+.1,Y+.72+r,v,{c:[PINK,POP,CREAM,'#a58be8'][i%4],detail:0})}}
+   const n=Math.round(w*d*.8);for(let i=0;i<n;i++){const u=x+(randomAt(i+x)-.5)*(w-.7),v=z+(randomAt(i*3+z)-.5)*(d-.7),r=.3+.22*randomAt(i*7);b.ball(r,u,Y+.62+r*.4,v,{c:[mix(LEAF[i%5],INK,.25),LEAF[i%5]],detail:0,s:[1.15,.8,1.15]});if(i%3===0)b.ball(.09,u+.1,Y+.72+r,v,{c:[PINK,POP,CREAM,'#a58be8'][i%4],detail:0})}}
   // rings and bright collars on the six vents
   for(const z of[66,75,82])for(const x of[-68.2,-45.8]){b.cyl(1.34,.34,x,Y+2.6,z,{c:ORANGE,n:10});b.cyl(1.34,.16,x,Y+1.4,z,{c:TEAL2,n:10});b.cyl(1.34,.16,x,Y+1.0,z,{c:CREAM,n:10});b.cyl(1.76,.1,x,Y+3.6,z,{c:[PINK,TEAL2,POP][z%3],n:10})}
   // the hoarding: planks on struts, seen from the rail to the west
@@ -69,8 +70,8 @@ export function dockTops(){
   for(let k=0;k<4;k++)b.box(.09,.5,14.6-(k%2)*.3,-69.86,Y+1.17+k*.53,73.5+(k%2?.12:-.05),{c:[WOOD2,k%2?'#d5a873':WOOD]})
  })
  board({key:'dockhello',level:'2',x:-69.92,y:Y,z:73.5,ang:-PI/2,p:{x:0,y:1.97,w:13.9,h:1.9,z:0},bg:'#d5a873',px:74,draw:(g,W,H)=>{
-  for(let k=0;k<4;k++){g.fillStyle=k%2?'#c99760':'#deb482';g.fillRect(0,k*H/4,W,H/4-3);g.fillStyle='rgba(80,45,20,.25)';for(let i=0;i<9;i++)g.fillRect(rnd(i+k*9)*W,(k+.2+.5*rnd(i*3+k))*H/4,W*.05,2)}
-  const s='Hello, train!',C=['#c43f6a','#1f6a6f','#5b3f9c','#c4571c'];g.font=`900 ${H*.74}px Inter, Arial, sans-serif`;g.textBaseline='middle';g.textAlign='left';let x=H*.35;[...s].forEach((q,i)=>{const w=g.measureText(q).width;g.save();g.translate(x+w/2,H*(.52+.04*sin(i*2.3)));g.rotate((rnd(i)-.5)*.1);g.textAlign='center';g.fillStyle='rgba(60,30,20,.35)';g.fillText(q,4,5);g.fillStyle=C[i%4];g.fillText(q,0,0);g.restore();g.textAlign='left';x+=w+H*.02})
+  for(let k=0;k<4;k++){g.fillStyle=k%2?'#c99760':'#deb482';g.fillRect(0,k*H/4,W,H/4-3);g.fillStyle='rgba(80,45,20,.25)';for(let i=0;i<9;i++)g.fillRect(randomAt(i+k*9)*W,(k+.2+.5*randomAt(i*3+k))*H/4,W*.05,2)}
+  const s='Hello, train!',C=['#c43f6a','#1f6a6f','#5b3f9c','#c4571c'];g.font=`900 ${H*.74}px Inter, Arial, sans-serif`;g.textBaseline='middle';g.textAlign='left';let x=H*.35;[...s].forEach((q,i)=>{const w=g.measureText(q).width;g.save();g.translate(x+w/2,H*(.52+.04*sin(i*2.3)));g.rotate((randomAt(i)-.5)*.1);g.textAlign='center';g.fillStyle='rgba(60,30,20,.35)';g.fillText(q,4,5);g.fillStyle=C[i%4];g.fillText(q,0,0);g.restore();g.textAlign='left';x+=w+H*.02})
   const r=H*.38,u=Math.min(W-r*1.3,x+r*1.6),v=H*.5;g.fillStyle='#ffb845';g.beginPath();g.arc(u,v,r,0,tau);g.fill();g.fillStyle=INK;for(const q of[-1,0,1]){g.beginPath();g.arc(u+q*r*.42,v-r*.2,r*.12,0,tau);g.fill()}g.strokeStyle=INK;g.lineWidth=r*.12;g.lineCap='round';g.beginPath();g.arc(u,v+r*.02,r*.5,.3,PI-.3);g.stroke()}})
  // one of the crew always hears it coming, and the foam hand is bigger than they are
  crowd('roof',Y,[{x:-66.7,z:64.5,ang:WEST+.6,pose:'wave',species:'plume'}],77)

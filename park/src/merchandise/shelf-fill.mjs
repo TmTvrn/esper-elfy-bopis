@@ -14,6 +14,7 @@ import {assign} from '../core/relocation.mjs'
 import {drawFixtures} from './pantry-shelves.mjs'
 import {MINIS} from '../../assets/shelf-figures.bin.mjs'
 import {bay,strip,card,buildLight} from './shelf-light.mjs'
+import {requestRedraw} from '../core/redraw.mjs'
 
 const P=DATA.products
 // Islands whose front is already a display: stock goes on the far side only.
@@ -221,7 +222,7 @@ function marked(image){
   return c
 }
 function material(){
-  const atlas=new T.TextureLoader().load(atlasUrl,t=>{t.image=marked(t.image);t.needsUpdate=true;globalThis.study?.draw?.()})
+  const atlas=new T.TextureLoader().load(atlasUrl,t=>{t.image=marked(t.image);t.needsUpdate=true;requestRedraw()})
   atlas.colorSpace=T.SRGBColorSpace;atlas.anisotropy=8
   const mat=new T.MeshStandardMaterial({roughness:.82,flatShading:true,side:T.DoubleSide})
   const n=DATA.grid, cell=Math.floor(4096/n)/4096

@@ -13,11 +13,15 @@
 import {cloudQuilts} from '../../style/land-paintings.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
-import bmLetters from '../../../assets/logos/babymuscles-lettering.jpg?inline'   // N52, 7:4 cream field with navy BABY / MUSCLES
+import bmLetters from '../../../assets/logos/babymuscles-lettering.jpg?inline'
+import {randomAt} from '../../core/random.mjs'
+import {times} from '../../core/lists.mjs'
+import {mixPoints,addScaled} from '../../core/points.mjs'   // N52, 7:4 cream field with navy BABY / MUSCLES
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const FY=12.08
 const PI=Math.PI
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const add=(name,m)=>ctx.groups[name].add(m)
 // Soft palette: every colour here sits between L* 65 and 98 so the room stays lighter and softer than Crystal Choir.
 const CREAM='#fff0d6', BLUSH='#f4c7d8', LAV='#cdbdf0', BUTTER='#fae3a0', MINT='#c6ead9', WHITE='#fffaf0'
@@ -59,8 +63,8 @@ function puff(cx,cy,cz,r,col,seed,flat=.62,under=null){
  if(under)blob(cx,cy-r*flat*.4,cz,r*1.06,r*flat*.65,r*1.0,under,true)      // lit underbelly: the shaded underside of a cloud stays pale
  const n=5
  for(let i=0;i<n;i++){
-    const a=rnd(seed*7+i)*tau, d=i?r*(.38+.22*rnd(seed*3+i)):0, s=i?r*(.55+.2*rnd(seed*5+i)):r
-    blob(cx+cos(a)*d,cy+(i?r*flat*.12*rnd(seed+i*2):0),cz+sin(a)*d,s,s*flat,s*.94,col)
+    const a=randomAt(seed*7+i)*tau, d=i?r*(.38+.22*randomAt(seed*3+i)):0, s=i?r*(.55+.2*randomAt(seed*5+i)):r
+    blob(cx+cos(a)*d,cy+(i?r*flat*.12*randomAt(seed+i*2):0),cz+sin(a)*d,s,s*flat,s*.94,col)
  }
 }
 // Tube loop through points given as [x,y,z]; used for the ear hoops and the pack ring handle.
@@ -72,9 +76,9 @@ const PIT={x:-30.9,z:22.6,rx:2.2,rz:1.8}     // footprint of the reading pit: x 
 // Tailored fabric, piping and baked illumination share one indexed mesh. Heights
 // are above the finished floor. Keep the plan's north convention until upload.
 const GOLD='#ffbf59', PEACH='#ff9777', PLUM='#663459', THREAD='#ffda91'
-const steps=(n,f)=>Array.from({length:n},(_,i)=>f(i))
-const along=(n,f)=>steps(n+1,i=>f(i/n))
-const mixPoint=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+
+const along=(n,f)=>times(n+1,i=>f(i/n))
+
 const shade=(c,k)=>new T.Color(c).multiplyScalar(k)
 function sewing(){
  const xyz=[],rgb=[],indices=[]
@@ -101,7 +105,7 @@ function sewing(){
        axis??=Math.abs(t.z)<.85?new T.Vector3(0,0,1):new T.Vector3(0,1,0)
        axis.addScaledVector(t,-axis.dot(t)).normalize()
        const b=new T.Vector3().crossVectors(t,axis)
-       const row=steps(n,j=>{
+       const row=times(n,j=>{
           const a=j*tau/n,d=axis.clone().multiplyScalar(cos(a)).addScaledVector(b,sin(a))
           return pin(d.clone().multiplyScalar(r).add(new T.Vector3(...path[i])).toArray(),c,.75+.33*d.y-.14*d.x-.07*d.z)
        })
@@ -113,20 +117,20 @@ function sewing(){
  function hem(path,offset,c=THREAD){
     const shift=p=>p.map((x,i)=>x+offset[i])
     for(let i=1;i<path.length;i++){
-       const a=path[i-1],b=mixPoint(a,path[i],.68)
+       const a=path[i-1],b=mixPoints(a,path[i],.68)
        panel([a,b,shift(b),shift(a)],c,.83,1.15)
     }
  }
  // Cross-stitches along a seam path: crisp hand-sewn 'X' marks in the merged fabric mesh.
  function xstitch(path,sideVec,c=THREAD,thick=.012){
-    const addV=(p,q,s=1)=>p.map((v,i)=>v+q[i]*s)
+    
     for(let i=1;i<path.length;i++){
-       const a=path[i-1],b=mixPoint(a,path[i],.56)
+       const a=path[i-1],b=mixPoints(a,path[i],.56)
        const seg=b.map((v,j)=>v-a[j]), len=Math.hypot(...seg)||1
        const t=seg.map(v=>v/len*thick)
        for(const sg of [-1,1]){
-          const p0=addV(a,sideVec,sg),p1=addV(b,sideVec,-sg)
-          panel([p0,p1,addV(p1,t,1),addV(p0,t,1)],c,.86,1.16)
+          const p0=addScaled(a,sideVec,sg),p1=addScaled(b,sideVec,-sg)
+          panel([p0,p1,addScaled(p1,t,1),addScaled(p0,t,1)],c,.86,1.16)
        }
     }
  }
@@ -136,7 +140,7 @@ function sewing(){
     let prev
     for(const [dy,r,t,k] of [[-1,0,0,1.08],[-.62,.8,.18,1.05],[0,1,.48,.96],[.62,.8,.82,.84],[1,0,1,.74]]){
        const col=lo.clone().lerp(hi,t)
-       const row=r?steps(n,i=>{
+       const row=r?times(n,i=>{
           const a=tau*i/n
           return pin([x+rx*cos(a)*r,y+ry*dy,z+rz*sin(a)*r],col,k+.09*sin(a*3+dy*4)-.08*cos(a))
        }):Array(n).fill(pin([x,y+ry*dy,z],col,k))
@@ -148,7 +152,7 @@ function sewing(){
  function star([x,y,z],r,thick,c,yaw=0,pts=5){
     const cy=cos(yaw),sy=sin(yaw),m=pts*2
     const pt=(u,v,w)=>[x+u*cy-w*sy,y+v,z-u*sy-w*cy]
-    const rim=steps(m,i=>{
+    const rim=times(m,i=>{
        const a=PI/2+i*tau/m, rad=i%2?r*.46:r
        return pin(pt(cos(a)*rad,sin(a)*rad,0),c,i%2?.76:.98)
     })
@@ -159,7 +163,7 @@ function sewing(){
  function bead([x,y,z],rx,ry,rz,c,n=8){
     let prev
     for(const [dy,r,k] of [[-1,0,.25],[-.61,.8,.45],[0,1,.76],[.64,.79,1],[1,0,1.3]]){
-       const row=r?steps(n,i=>{
+       const row=r?times(n,i=>{
           const a=tau*i/n
           return pin([x+rx*cos(a)*r,y+ry*dy,z+rz*sin(a)*r],c,k-.13*cos(a)+.11*sin(3*a))
        }):Array(n).fill(pin([x,y+ry*dy,z],c,k))
@@ -169,7 +173,7 @@ function sewing(){
  }
  function oval(x,y,z,rx,rz,c,edge,n=16){
     const core=Array(n).fill(pin([x,y,z],c))
-    sew(core,steps(n,i=>pin([x+rx*cos(tau*i/n),y,z+rz*sin(tau*i/n)],edge)))
+    sew(core,times(n,i=>pin([x+rx*cos(tau*i/n),y,z+rz*sin(tau*i/n)],edge)))
  }
  function finish(){
     // Under the park's lamps the pale floor and the cloud ceiling keep their shapes only in a deeper tone.
@@ -213,13 +217,13 @@ function canopy(fabric){
        detail?['#ffe2b4','#f7beae','#eab0c6','#bd86be','#ecabc2','#c580ae']:['#e6c8f0','#c9a0d4','#9e6196']
     const radii=detail?[.24,.51,.74,.89,.97,1]:[.43,.82,1]
     for(const [j,r] of radii.entries()){
-       const row=steps(m,i=>{
+       const row=times(m,i=>{
           const a=i*tau/m+turn
           return pin(point(a,r),colors[j],.95-.12*cos(n*a-n*turn)+.14*sin(i*73+j*51))
        })
        sew(prev,row);prev=row
     }
-    const top=steps(m,i=>pin(point(i*tau/m+turn,.93,h*.33),'#995485'))
+    const top=times(m,i=>pin(point(i*tau/m+turn,.93,h*.33),'#995485'))
     sew(prev,top);sew(top,Array(m).fill(pin([x,y+1.15*h,z],'#793861')))
     if(!detail)return
     const edge=along(m,t=>point(t*tau+turn,1))
@@ -241,7 +245,7 @@ function canopy(fabric){
     }
  }
  for(let i=0;i<4;i++)for(let j=0;j<5;j++){
-    quilt(-38.2+3.42*i,4.66+.21*rnd(17*i+j),18.95+3.74*j,1.8,1.97,.48,5,i+j,0)
+    quilt(-38.2+3.42*i,4.66+.21*randomAt(17*i+j),18.95+3.74*j,1.8,1.97,.48,5,i+j,0)
  }
  for(const [radius,count,y,w,h] of [[3.49,8,3.99,1.32,.86],[2.41,7,3.36,1.15,.79]]){
     const track=t=>[cx+radius*cos(t),y+h+.13,cz+radius*sin(t)]
@@ -274,7 +278,7 @@ function canopy(fabric){
  {
     const rCols=['#ff9cb2','#ffe08a','#8ce0be','#cbb4f2','#ffab84','#6dc9c7','#f7c5dc']
     for(let i=0;i<15;i++){
-       const rx=cx-1.35+i*.193, rz=25.52+.08*sin(i*1.7), len=.46+.28*rnd(i*11+3)
+       const rx=cx-1.35+i*.193, rz=25.52+.08*sin(i*1.7), len=.46+.28*randomAt(i*11+3)
        const yTop=2.92, yBot=yTop-len, col=rCols[i%rCols.length]
        const w=.036
        panel([[rx-w,yBot,rz],[rx+w,yBot,rz],[rx+w,yTop,rz+.03],[rx-w,yTop,rz+.03]],col,.84,1.12)
@@ -329,7 +333,7 @@ function canopy(fabric){
           const th=-PI/2+(i%2?.42:-.38)
           const qx=cx+radius*cos(a),qy=y+.11*sin(3*a),qz=cz+radius*sin(a)
           if(sin(a)>.45)continue                      // keep them on the south and flanks where the eye looks up at the rim
-          sprout(qx+w*.9*cos(th),qy+h*.9+.1,qz+w*.94*.9*sin(th),n++,.2+.05*rnd(n*5))
+          sprout(qx+w*.9*cos(th),qy+h*.9+.1,qz+w*.94*.9*sin(th),n++,.2+.05*randomAt(n*5))
        }
     }
     for(const [x,z] of [[-34.78,20.9],[-31.36,20.95],[-27.94,20.85]])sprout(x,4.62+.58,z,n++,.22)
@@ -372,10 +376,10 @@ function pit(fabric){
  // Quiet facets in the lilac carpet fade out at the edges of the room.
  let previous
  for(let row=0;row<=10;row++){
-    const line=steps(15,i=>{
+    const line=times(15,i=>{
        const x=-39.75+i*13.5/14,z=17.27+row*1.066
        const fade=1-Math.min(1,i/2,(14-i)/2,row/2,(10-row)/2)
-       const tint=shade('#bd7fd0',.9+.18*rnd(i+row*15)).lerp(new T.Color('#c692d8'),fade)
+       const tint=shade('#bd7fd0',.9+.18*randomAt(i+row*15)).lerp(new T.Color('#c692d8'),fade)
        return pin([x,.003,z],tint)
     })
     if(previous)sew(previous,line,false)
@@ -395,14 +399,14 @@ function pit(fabric){
     const stitchLoop=oct.map(([x,z])=>[xm+(x-xm)*.91,.081,zm+(z-zm)*.88])
     stitchLoop.push(stitchLoop[0])
     cord(stitchLoop,.009,'#d48938',4)
-    for(let i=1;i<stitchLoop.length;i++)hem(along(i%2?8:14,t=>mixPoint(stitchLoop[i-1],stitchLoop[i],t)),[0,.012,.008],'#fff1b8')
+    for(let i=1;i<stitchLoop.length;i++)hem(along(i%2?8:14,t=>mixPoints(stitchLoop[i-1],stitchLoop[i],t)),[0,.012,.008],'#fff1b8')
  }
  // Low oval mat, with a piped outer selvage and concentrically stitched game board.
  put('post',cx,y0(.02),cz,3.1,.04,2.6,'#c295bd')
  oval(cx,.043,cz,3.1,2.6,'#aa709f','#f4c5d8',12)
  const rim=orbit(2.995,2.513,.049,12)
  cord(rim,.012,'#c58d84')
- for(let i=1;i<rim.length;i++)hem(along(12,t=>mixPoint(rim[i-1],rim[i],t)),[.006,.019,.003])
+ for(let i=1;i<rim.length;i++)hem(along(12,t=>mixPoints(rim[i-1],rim[i],t)),[.006,.019,.003])
  put('post',cx,y0(.075),cz,1.85,.11,1.45,'#a66f99')
  oval(cx,.132,cz,1.85,1.45,'#ffdac4','#bd88ab',12)
  for(const r of [.7,1.25]){
@@ -463,7 +467,7 @@ function pit(fabric){
     let prev
     for(const [t,r,k] of [[0,.46,.31],[.057,.84,.71],[.15,.97,.94],[.5,1.02,1],[.83,.98,.94],[.93,.88,.79],[1,.46,.35]]){
        const segCol=(i%2===1&&(t<=.15||t>=.83))?pc:c
-       const row=steps(10,j=>{
+       const row=times(10,j=>{
           const a=tau*(j-.5)/10
           return pin(Ploop(t,a,r),segCol,k*(.76+.34*sin(a)+.045*cos(j*17+i)))
        })
@@ -504,7 +508,7 @@ function pit(fabric){
  cushion(.87,-1.65,-.93,.133,.119,'#d4b2e6',.135)
  // Fluted peach headboard. Its rim follows the original cloud-scallop silhouette.
  const arch=t=>P(1.205*cos(t*PI),.65+1.345*sin(t*PI),1.58)
- const cloth=steps(15,i=>arch(i/14))
+ const cloth=times(15,i=>arch(i/14))
  for(let i=0;i<14;i++){
     const [x,y,z]=cloth[i], [u,v]=cloth[i+1]
     const mid=(x+u)/2
@@ -649,7 +653,7 @@ function moonCases(fabric){
     cord(outline(.133),.127,'#93446d',8)
     cord(outline(.254),.016,'#b25c75')
     const path=outline(.273)
-    for(let i=1;i<path.length;i++)hem(along(i===1||i===path.length-1?19:3,t=>mixPoint(path[i-1],path[i],t)),[.005,.014,.008])
+    for(let i=1;i<path.length;i++)hem(along(i===1||i===path.length-1?19:3,t=>mixPoints(path[i-1],path[i],t)),[.005,.014,.008])
     for(const j of [-1,1])bead(E(z+j*r,h,.265),.054,.087,.087,GOLD)
     for(const t of [.25,.5,.75])bead(curve(t,.26),.036,.048,.048,GOLD,6)
     // Enamel cloud cameo at the crown of each deep bay, flanked by twin twinkling gold stars.
@@ -841,7 +845,7 @@ function islandTrim(fabric){
     const border=rect.map(([u,v])=>front(.944*u,.875*v,.014))
     border.push(border[0])
     cord(border,.016,'#845146')
-    for(let i=1;i<5;i++)hem(along(i%2?16:5,t=>mixPoint(border[i-1],border[i],t)),[.009,.012,-.009])
+    for(let i=1;i<5;i++)hem(along(i%2?16:5,t=>mixPoints(border[i-1],border[i],t)),[.009,.012,-.009])
     for(const [u,v] of [[-.44,-.4],[.44,-.4],[-.44,.4],[.44,.4]])bead(front(u,v,.018),.026,.026,.018,GOLD,5)
     cord([front(-.125,.06),front(-.105,-.064,.072),front(-.06,-.105,.084),front(.06,-.105,.084),front(.105,-.064,.072),front(.125,.06)],.028,GOLD,5)
     for(const i of [-1,1])bead(front(.125*i,.06,.012),.052,.053,.038,GOLD)
@@ -934,7 +938,7 @@ function islandTrim(fabric){
  // The same warm thread and quilted drum fluting run round the lilac Fuzzy Theory plinth.
  const ring=along(12,t=>[-37.1+.779*cos(t*tau),.325,24.1+.779*sin(t*tau)])
  cord(ring,.012,GOLD)
- for(let i=1;i<ring.length;i++)hem(along(6,t=>mixPoint(ring[i-1],ring[i],t)),[.005,.022,0])
+ for(let i=1;i<ring.length;i++)hem(along(6,t=>mixPoints(ring[i-1],ring[i],t)),[.005,.022,0])
  for(let i=0;i<12;i++){
     const a=i*tau/12
     cord([[-37.1+.825*cos(a),.02,24.1+.825*sin(a)],[-37.1+.825*cos(a),.32,24.1+.825*sin(a)]],.008,'#a387cf',4)
@@ -1057,7 +1061,7 @@ function babyMuscles(cx,cy,cz,s){
  loop(arc,.05*s,BG)
  B('box',-.3,-.22,.18,.03,.03,.14,'#fff8e8',false);B('box',.28,-.22,.18,.03,.03,.14,'#fff8e8',false)
  // Title. The sign plane faces +z (south) at angle 0, so turn it to face east.
- {const t=new T.TextureLoader().load(bmLetters,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+ {const t=new T.TextureLoader().load(bmLetters,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
   const o=new T.Mesh(new T.PlaneGeometry(.54*s,.54*s*4/7),new T.MeshBasicMaterial({map:t}));o.position.copy(V(...X(.2,.425,.03)));o.rotation.y=PI/2;add('cloud2',o)}
 }
 function babyPanel(){
@@ -1246,7 +1250,7 @@ function pillowFort(fabric){
     cord(swag,.009,GOLD,4)
     const pCols=[CORAL,MINT,GING,LAV,BLUSH,SKY]
     for(let i=0;i<6;i++){
-       const a=swag[i*2],b=swag[i*2+2],mid=mixPoint(a,b,.5)
+       const a=swag[i*2],b=swag[i*2+2],mid=mixPoints(a,b,.5)
        const tip=[mid[0],mid[1]-.13,mid[2]]
        sew([pin(a,pCols[i],.95),pin(b,pCols[i],.95)],[pin(tip,pCols[i],1.1),pin(tip,pCols[i],1.1)],false)
     }
@@ -1336,7 +1340,7 @@ function letterBlock(cx,y,cz,s,ch,k){
  const corners=[[-1,1],[1,1],[-1,-1],[1,-1]]
  corners.forEach(([sx,sy],i)=>{
     if((k===1&&i===3)||(k===3&&i===0))return
-    const ht=(.15+.09*rnd(k*7+i+1))*s, rad=(.052+.026*rnd(k*3+i+9))*s, lean=(rnd(k*5+i+2)-.5)*.45, up=.25+.32*rnd(k*11+i+4)
+    const ht=(.15+.09*randomAt(k*7+i+1))*s, rad=(.052+.026*randomAt(k*3+i+9))*s, lean=(randomAt(k*5+i+2)-.5)*.45, up=.25+.32*randomAt(k*11+i+4)
     const q=.385, shade=['#8f8f9e','#9a9aa8','#85859a','#a2a2b0'][(k+i)%4]
     put('spire',cx+sx*q*s,y+sy*q*s,fz-ht/2+.035,rad,ht,rad,shade,Math.PI/2-sy*up,0,-sx*(.25+lean))
  })

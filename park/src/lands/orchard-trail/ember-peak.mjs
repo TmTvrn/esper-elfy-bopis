@@ -7,9 +7,11 @@
 import * as T from 'three'
 import {basaltSkin} from '../../style/fitted-fabrics.mjs'
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {randomAt} from '../../core/random.mjs'
+import {mixPoints} from '../../core/points.mjs'
 
 const FY=12.08
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const ROCK=['#36213a','#472b4b','#51304b','#2b1d37'], ROCKHI=['#67516f','#623c61','#73435e']
 const LAVA='#ff7a1f', HOT='#ffb52e', CORE='#ffe27a', SEAM='#e8421b', MISTC=['#ffd9ae','#ffc9a0','#ffe3c8']
 const add=(n,m)=>ctx.groups[n].add(m)
@@ -89,7 +91,7 @@ function enamel(name,layer='volcano2'){
  function gem(p,w,h,d,lo,hi,lean=0){
   const point=i=>[p[0]+w*ico.getX(i)+lean*ico.getY(i),p[1]+h*ico.getY(i),p[2]+d*ico.getZ(i)]
   for(let i=0;i<ico.count;i+=3){
-   const f=.76+.45*rnd(i+12),tone=k=>shade(mix(lo,hi,(ico.getY(k)+1)*.5),f)
+   const f=.76+.45*randomAt(i+12),tone=k=>shade(mix(lo,hi,(ico.getY(k)+1)*.5),f)
    tri(point(i),point(i+1),point(i+2),tone(i),tone(i+1),tone(i+2))
   }
  }
@@ -107,7 +109,7 @@ function enamel(name,layer='volcano2'){
 export default function build(){
  const {put,group,sign}=ctx
  group('volcano2')
- const pick=(a,i)=>a[Math.floor(rnd(i)*a.length)%a.length]
+ const pick=(a,i)=>a[Math.floor(randomAt(i)*a.length)%a.length]
  // stone: dimensions are full widths; sits on the floor (or on y0 above it).
  const stone=(x,z,w,h,d,c,ry=0,y0=0,lit=false)=>put('stone',x,FY+y0+h*.4,z,w/2,h/2,d/2,c,0,ry,0,lit)
  const slab=(x,y,z,w,h,d,c,ry=0,lit=false)=>put('box',x,FY+y+h/2,z,w,h,d,c,0,ry,0,lit)
@@ -159,7 +161,7 @@ export default function build(){
    let prev
    pts.forEach(([x,y,z],i)=>{
     const l=pts[Math.max(0,i-1)],h=pts[Math.min(pts.length-1,i+1)],a=Math.atan2(h[1]-l[1],h[0]-l[0])
-    const r=w*(i===0||i===pts.length-1?.32:.84+.46*rnd(i+3))
+    const r=w*(i===0||i===pts.length-1?.32:.84+.46*randomAt(i+3))
     const ks=lip?[-2.25,-1.55,-.72,0,.72,1.55,2.25]:[-1.6,-.72,0,.72,1.6]
     const row=ks.map((k,j)=>{
      const mid=lip?3:2,edge=lip&&(j===1||j===5)
@@ -184,8 +186,8 @@ export default function build(){
   // Craggy chiseled volcanic rock cheek facets hugging the four vertical chamfered corners and crown shoulders.
   for(const sx of [-1,1])for(const sz of [-1,1]){
    for(let k=0;k<3;k++){
-    const yy=.17+k*.33+(rnd(sx*7+sz*11+k)-.5)*.05
-    const s=.058+.026*rnd(k*5+sx+sz*3)
+    const yy=.17+k*.33+(randomAt(sx*7+sz*11+k)-.5)*.05
+    const s=.058+.026*randomAt(k*5+sx+sz*3)
     gem(F(sx*.592,yy,sz*.492),s*1.1,s*1.55,s*1.05,k===0?'#2a142d':'#3c204a',k===2?lav:'#78457c',sx*.016)
    }
    gem(F(sx*.48,.968,sz*.39),.115,.046,.105,'#4d2652','#b36ea0',sx*.012)
@@ -337,7 +339,7 @@ export default function build(){
   lid(ring(.235,1.076),F(0,1.116,0),sun,'#ffffe4')
   // Glossy bubbling molten lava domes & droplets around the caldera pool.
   for(let i=0;i<10;i++){
-   const a=i*tau/10+.25,rr=.15+.18*rnd(i+21),sz=.026+.024*rnd(i+37)
+   const a=i*tau/10+.25,rr=.15+.18*randomAt(i+21),sz=.026+.024*randomAt(i+37)
    const bp=F(rr*cos(a),1.052+(1-rr)*.045,rr*.82*sin(a))
    gem(bp,sz*1.15,sz*.82,sz*1.15,fire,'#fffac4')
   }
@@ -347,7 +349,7 @@ export default function build(){
    crystal(F,ox,1.055,oz,rr,hh,fire,sun,'#fff9c2')
   }
   for(let i=0;i<24;i++){
-   const r=.18+rnd(57+i)*.26,t=i*2.4,h=1.08+rnd(i+88)*.86,s=.013+rnd(i+66)*.014
+   const r=.18+randomAt(57+i)*.26,t=i*2.4,h=1.08+randomAt(i+88)*.86,s=.013+randomAt(i+66)*.014
    gem(F(r*cos(t),h,r*sin(t)),s,s*1.6,s,fire,'#fffab5',.009)
   }
   // Crisp double-rimmed hovering mint-aqua refraction ring above the caldera.
@@ -404,7 +406,7 @@ export default function build(){
   join(ground(.803,FL-.002),ground(.84,.501),'#24132a','#58203a',true)
   lid(ground(.84,.501),P(0,.501,0),dark)
   for(let i=0;i<18;i++){
-   const t=tau*i/18,x=.84*cos(t),z=.84*sin(t),h=z>.54?.172+.07*rnd(i):.297+.193*rnd(i+5)
+   const t=tau*i/18,x=.84*cos(t),z=.84*sin(t),h=z>.54?.172+.07*randomAt(i):.297+.193*randomAt(i+5)
    const lip=(s,v)=>loop(6,a=>P(x+s*cos(a+t),v,z+s*sin(a+t)))
    join(lip(.224,FL),lip(.182,h-.053),'#22122c','#6b3464',true)
    join(lip(.182,h-.053),lip(.144,h),'#71315e','#b97196',true)
@@ -437,7 +439,7 @@ export default function build(){
    return shade(c,.93+.13*v)
   }
   for(let i=0;i<9;i++)for(let j=0;j<8;j++){
-   const x=14.995+i*.93,z=29.8+j*.94,u=x+.916,v=z+.926,vv=rnd(i*17+j*29)
+   const x=14.995+i*.93,z=29.8+j*.94,u=x+.916,v=z+.926,vv=randomAt(i*17+j*29)
    const c=[tone(x,z,vv),tone(u,z,vv),tone(u,v,vv),tone(x,v,vv)]
    const mx=(x+u)/2,mz=(z+v)/2,mc=tone(mx,mz,vv+.15)
    tri(tile(x,z),tile(u,z),tile(mx,mz,.002),c[0],c[1],mc)
@@ -496,15 +498,15 @@ export default function build(){
     girth[j][1]+=.029*sin(j*4.1)*(tech?1.14:1)
     const k=(j+1)%9
     if(j===8)girth[0][1]=f(0,h,0)[1]
-    const a=girth[j],b=girth[k],to=(x,y,t)=>x.map((v,i)=>v+(y[i]-v)*t)
-    const p=to(a,jaw[j],.105),q=to(b,jaw[k],.105)
+    const a=girth[j],b=girth[k]
+    const p=mixPoints(a,jaw[j],.105),q=mixPoints(b,jaw[k],.105)
     quad(jaw[j],jaw[k],q,p,'#31152b','#432038','#8e405c','#54223f')
     quad(p,q,b,a,fire,sun,'#fff6a0',fire)
     quad(a,b,brow[k],brow[j],j%2?'#4d213c':'#401a3a','#52263f','#98536a','#753754')
     quad(brow[j],brow[k],scalp[k],scalp[j],'#7d3755','#a85263','#e89284','#8e4764')
     // Bright fiery vertical plate-seam cracks bisecting selected stone facets.
     if(j===1||j===3||j===6||j===7){
-     const m0=to(a,b,.46),m1=to(a,b,.54),u0=to(brow[j],brow[k],.47),u1=to(brow[j],brow[k],.53)
+     const m0=mixPoints(a,b,.46),m1=mixPoints(a,b,.54),u0=mixPoints(brow[j],brow[k],.47),u1=mixPoints(brow[j],brow[k],.53)
      quad(m0,m1,u1,u0,fire,sun,'#fff6a0',fire)
     }
    }
@@ -761,10 +763,10 @@ export default function build(){
   const nx=-dz/l,nz=dx/l
   for(let k=-1;k<=1;k++){                                     // three lanes of column tops
    if(i<2&&k)continue
-   const j=i*3+k+1,off=k*.52+(rnd(j)-.5)*.07,sz=(.43+.1*rnd(j+50))*taper,h=flush(mx,mz)?.008:.05+.05*rnd(j+9),fy=flush(mx,mz)?FY+.02:FY    // flat inlay tile near the lift
-   put('flute',mx+nx*off+(rnd(j+3)-.5)*.06,fy+h/2,mz+nz*off+(rnd(j+4)-.5)*.06,sz*.5,h,sz*.5,pick(rnd(j+1)>.8?ROCKHI:ROCK,j),0,rnd(j+8)*3,0)
+   const j=i*3+k+1,off=k*.52+(randomAt(j)-.5)*.07,sz=(.43+.1*randomAt(j+50))*taper,h=flush(mx,mz)?.008:.05+.05*randomAt(j+9),fy=flush(mx,mz)?FY+.02:FY    // flat inlay tile near the lift
+   put('flute',mx+nx*off+(randomAt(j+3)-.5)*.06,fy+h/2,mz+nz*off+(randomAt(j+4)-.5)*.06,sz*.5,h,sz*.5,pick(randomAt(j+1)>.8?ROCKHI:ROCK,j),0,randomAt(j+8)*3,0)
   }
-  if(i%3===1)put('seed',mx+nx*(rnd(i)-.5)*.9,FY+.02,mz+nz*(rnd(i)-.5)*.9,.035,.02,.035,CORE,0,0,0,true)   // cinders in the gaps
+  if(i%3===1)put('seed',mx+nx*(randomAt(i)-.5)*.9,FY+.02,mz+nz*(randomAt(i)-.5)*.9,.035,.02,.035,CORE,0,0,0,true)   // cinders in the gaps
   for(const s of [-1,1]){                                      // edging rocks + volcanic curb trim & contact shadows
    const j=i*2+(s>0?1:0)
    const cx=mx+nx*s*.96,cz=mz+nz*s*.96
@@ -775,12 +777,12 @@ export default function build(){
      put('box',cx,FY+.016,cz,l*.74,.018,.155,i%4?SEAM:LAVA,0,th,0,true)                        // warm ember seam beneath curb
     }
    }
-   if(i%1===0&&rnd(j+70)>.28){
-    const ex=mx+nx*s*(.98+.1*rnd(j)),ez=mz+nz*s*(.98+.1*rnd(j))
+   if(i%1===0&&randomAt(j+70)>.28){
+    const ex=mx+nx*s*(.98+.1*randomAt(j)),ez=mz+nz*s*(.98+.1*randomAt(j))
     if(!clear(ex,ez)||flush(ex,ez))continue
-    const w=.26+.24*rnd(j+11),h=.16+.24*rnd(j+12)
-    stone(ex,ez,w,h,w*(.7+.4*rnd(j+13)),pick(rnd(j+14)>.75?ROCKHI:ROCK,j),th+rnd(j)*2)
-    if(rnd(j+15)>.72)put('box',ex,FY+h*.78,ez,w*.5,.025,.035,HOT,0,th+rnd(j),0,true)    // a glowing seam on the top
+    const w=.26+.24*randomAt(j+11),h=.16+.24*randomAt(j+12)
+    stone(ex,ez,w,h,w*(.7+.4*randomAt(j+13)),pick(randomAt(j+14)>.75?ROCKHI:ROCK,j),th+randomAt(j)*2)
+    if(randomAt(j+15)>.72)put('box',ex,FY+h*.78,ez,w*.5,.025,.035,HOT,0,th+randomAt(j),0,true)    // a glowing seam on the top
    }
   }
  }
@@ -792,8 +794,8 @@ export default function build(){
   if(!clear(ex,ez)||flush(ex,ez))continue
   puffs.push([ex,ez])
   for(let c=0;c<3;c++){
-   const r=.13+.1*rnd(i*3+c)
-   put('round',ex+(rnd(i+c)-.5)*.4,FY+.14+c*.1+rnd(i+c+7)*.1,ez+(rnd(i+c+20)-.5)*.4,r,r*.62,r,pick(MISTC,i+c),0,0,0,true)
+   const r=.13+.1*randomAt(i*3+c)
+   put('round',ex+(randomAt(i+c)-.5)*.4,FY+.14+c*.1+randomAt(i+c+7)*.1,ez+(randomAt(i+c+20)-.5)*.4,r,r*.62,r,pick(MISTC,i+c),0,0,0,true)
   }
  }
  // Vent chimneys: three low stone cones with a puff of steam and a lit mouth.
@@ -826,7 +828,7 @@ export default function build(){
  const strata=[0,.28,.42,.89,1.04,1.56,1.74,2.22,2.35,2.77,2.9,H]
  const shift=(k,j)=>.035*sin(k*1.6+Math.floor((j+1)/2)*2.7)
  const lip=(k,j)=>angle(k)+shift(k,j)
- const height=(k,j)=>strata[j]+(j&&j!==strata.length-1?.08*(rnd(17*k+j)-.5):0)
+ const height=(k,j)=>strata[j]+(j&&j!==strata.length-1?.08*(randomAt(17*k+j)-.5):0)
  const melt=(k,j)=>(streams.get(k)||0)*(.098+.014*cos(k+j*2))   // pass 3: wider incandescent rivers
  // Local tangent-up-outward frame and compact faceted prism/crystal helpers (zero extra draw calls).
  const frame=(ox,oy,oz,a)=>(u,v,w)=>[ox+w*cos(a)-u*sin(a),oy+v,oz+w*sin(a)+u*cos(a)]
@@ -862,10 +864,10 @@ export default function build(){
   const next=(k+1)%count,stoneInk=pick(['#341d3d','#492446','#2d1c3c','#542b56','#432144','#271936'],k+52)
   const bands=[0,3+(k%3),7+(k%2),11]
   for(let l=0;l<3;l++){
-   const first=bands[l],last=bands[l+1],lift=.045+rnd(21*k+l)*.115
+   const first=bands[l],last=bands[l+1],lift=.045+randomAt(21*k+l)*.115
    const hotL=streams.has(k),hotR=streams.has(next)
    const shoulder=(j,t)=>{
-    const y=height(k,j)*(1-t)+height(next,j)*t+(j===11?.2*(rnd(k+7)-.42)+t*.048:0)
+    const y=height(k,j)*(1-t)+height(next,j)*t+(j===11?.2*(randomAt(k+7)-.42)+t*.048:0)
     const a=lip(k,j)+melt(k,j),b=angle(k+1)+shift(next,j)-melt(next,j)
     const e=t===0||t===1?-.045:lift*(t===.18?.85:1)+(j===last?.036:0)
     return radial(a+(b-a)*t,radius(y)+e,y)
@@ -885,7 +887,7 @@ export default function build(){
     }
    }
    for(let j=first+1;j<=last;j++){
-    const row=face(j),c=shade(stoneInk,.72+l*.28+rnd(k*20+j)*.18)
+    const row=face(j),c=shade(stoneInk,.72+l*.28+randomAt(k*20+j)*.18)
     for(let z=0;z<3;z++){
      const warm=z===0&&hotL||z===2&&hotR
      const col=warm?mix(c,'#ff5418',.38):shade(c,[.46,1.12,.37][z])
@@ -896,7 +898,7 @@ export default function build(){
     prev=row
    }
    const peak=radial(angle(k+.5),radius(strata[last])-.15,strata[last]-.028)
-   for(let j=0;j<3;j++)tri(prev[j],prev[j+1],peak,shade('#c85478',.48+.4*rnd(k+j)),l===2?'#ff6368':'#8e426c',wine)
+   for(let j=0;j<3;j++)tri(prev[j],prev[j+1],peak,shade('#c85478',.48+.4*randomAt(k+j)),l===2?'#ff6368':'#8e426c',wine)
   }
   // A dark core closes little gaps at the ledges and the broken crown.
   const base=radial(angle(k),1.75,-.058),rim=radial(angle(k),.44,H)
@@ -916,7 +918,7 @@ export default function build(){
   }
   halo.prev=null
   const a=lip(k,0),w=.32*streams.get(k)+.035
-  const puddle=(r,y)=>loop(9,(t,i)=>radial(a,2.014+cos(t)*r*(.33+.09*rnd(k+i)),y,r*w*sin(t)*(.89+.16*rnd(k+i))))
+  const puddle=(r,y)=>loop(9,(t,i)=>radial(a,2.014+cos(t)*r*(.33+.09*randomAt(k+i)),y,r*w*sin(t)*(.89+.16*randomAt(k+i))))
   join(puddle(1.18,-.052),puddle(.99,.028),'#1e1026','#7c211a',true)   // cooled obsidian splash-crust collar
   join(puddle(1,-.048),puddle(.8,.078),'#c02d19','#ff7809',true)
   join(puddle(.8,.078),puddle(.47,.104),'#ff7e0d','#ffdd31')
@@ -938,7 +940,7 @@ export default function build(){
     const d=Math.atan2(sin(a-lip(k,11)),cos(a-lip(k,11)))
     if(Math.abs(d)<.14)nearStream=true
    }
-   const cragH=nearStream?.07:.16+.12*rnd(i+31),r0=.51+.04*rnd(i+9)
+   const cragH=nearStream?.07:.16+.12*randomAt(i+31),r0=.51+.04*randomAt(i+9)
    const baseR=loop(5,u=>radial(a+u*.001,r0+.095*cos(u),H-.06,.105*sin(u)))
    const topR=loop(5,u=>radial(a,r0-.02+.058*cos(u),H+cragH,.062*sin(u)))
    join(baseR,topR,nearStream?'#82232c':'#2c1836',nearStream?'#ff6e1c':'#a83c63',true)
@@ -1289,19 +1291,19 @@ export default function build(){
  // bi-pyramidal ember crystals read sharply against the purple coffered ceiling.
  for(let j=0;j<3;j++)put('post',VX,FY+H+.012+j*.035,VZ,.48-j*.114,.054,.48-j*.114,[LAVA,HOT,CORE][j],0,0,0,true)
  for(let j=0;j<12;j++){
-  const a=-1.05+j*tau/12+.14*sin(j*3),r0=.34+.10*rnd(j+17),r1=.82+.44*rnd(j+29)
-  const y0=H+.16+.12*rnd(j+3),y1=H+.56+.46*rnd(j+7)
-  gemShard(radial(a,r0,y0),radial(a,r1,y1),.078+.036*rnd(j+5),'#e0330a','#ff9a14','#fff7a0',5)
+  const a=-1.05+j*tau/12+.14*sin(j*3),r0=.34+.10*randomAt(j+17),r1=.82+.44*randomAt(j+29)
+  const y0=H+.16+.12*randomAt(j+3),y1=H+.56+.46*randomAt(j+7)
+  gemShard(radial(a,r0,y0),radial(a,r1,y1),.078+.036*randomAt(j+5),'#e0330a','#ff9a14','#fff7a0',5)
  }
  for(let j=0;j<19;j++){
-  const a=j*2.4,r=.25+rnd(j+44)*.92,y=H+.2+.62*rnd(91+j),s=.047+.061*rnd(8+j)
+  const a=j*2.4,r=.25+randomAt(j+44)*.92,y=H+.2+.62*randomAt(91+j),s=.047+.061*randomAt(8+j)
   const tip=radial(a,r,y),tail=radial(a,r*.64,y-.22)
   rod(tail,tip,.008,'#ffef54',5,s,'#ff9914')
   gem(tip,s*1.2,s,s*1.2,'#ff5204','#fff649',.042*cos(a))
  }
  for(let j=0;j<33;j++){
-  const r=.012+.016*rnd(48+j)
-  gem(radial(j*2.1,.51+.89*rnd(j+8),H+.12+1.28*rnd(j+39)),r,r*1.7,r,'#ff7405','#fff49b')
+  const r=.012+.016*randomAt(48+j)
+  gem(radial(j*2.1,.51+.89*randomAt(j+8),H+.12+1.28*randomAt(j+39)),r,r*1.7,r,'#ff7405','#fff49b')
  }
  for(let j=0;j<11;j++){
   const y=H+.27+j*.33,r=.21+.054*j,a=1.51*j
@@ -1380,7 +1382,7 @@ export default function build(){
    const corners=(w,v,d)=>[cart(-w,v,d),cart(w,v,d),cart(w,v,-d),cart(-w,v,-d)]
    join(corners(.346,-.208,.192),corners(.48,.196,.247),'#0c505c','#37c3af',true)
    join(corners(.5,.187,.263),corners(.5,.241,.263),'#387c86','#a2f8d3',true)
-   for(let i=0;i<6;i++)gem(cart((i%3-1)*.235,.249+rnd(i)*.08,(i>2?1:-1)*.075),.17,.161,.156,'#ff3a00','#ffdb38')
+   for(let i=0;i<6;i++)gem(cart((i%3-1)*.235,.249+randomAt(i)*.08,(i>2?1:-1)*.075),.17,.161,.156,'#ff3a00','#ffdb38')
    for(const s of [-1,1]){
     rod(cart(s*.264,-.195,-.17),cart(s*.264,-.195,-.226),.072,ink,7,.05,brass)
     tri(cart(.038*s,.115,-.251),cart(-.132*s,-.084,-.251),cart(.113*s,-.084,-.251),glint,brass,'#ffbb34')
@@ -1445,7 +1447,7 @@ export default function build(){
  const tint=(c,f)=>{const col=new T.Color(c);col.offsetHSL(0,0,f);return '#'+col.getHexString()}
  const trail=[[16.35,39.75,BLUE],[16.9,38.95,ORG],[16.3,38.1,YEL],[16.85,37.25,PUR],[16.35,36.4,BLUE],[16.8,35.55,ORG],[16.2,34.7,YEL],[16.7,33.8,PUR],[16.35,32.9,BLUE],[16.9,32.05,ORG]]
  trail.forEach(([x,z,col],i)=>{
-  const r=.3+.04*rnd(i+40),h=.17+.02*rnd(i+41),ry=rnd(i+42)*tau
+  const r=.3+.04*randomAt(i+40),h=.17+.02*randomAt(i+41),ry=randomAt(i+42)*tau
   put('dome',x,FY,z,r,h,r,col,0,ry,0)
   const ring=(f,c2,sy=1)=>put('band',x,FY+h*Math.sqrt(1-f*f)+.01,z,r*f,r*f,1.6,c2,Math.PI/2,0,0)
   if(col===BLUE){for(const f of [.28,.52,.76])ring(f,tint(col,.07))}
@@ -1454,7 +1456,7 @@ export default function build(){
    for(const s of [.55,.32]){const y=FY+h*(1-s*s*.8)+.012;for(let e=0;e<3;e++){const a=e*tau/3+ry,m=s*r*.55
      put('box',x+cos(a+Math.PI/3)*m*.5*1.0+cos(a)*0,y,z+sin(a+Math.PI/3)*m*.5,s*r*1.0,.025,.035,tint(col,.08),0,-(a+Math.PI/3)+Math.PI/2,0)}}
   }else{for(let e=0;e<4;e++){const a=e*tau/4+ry;put('seed',x+cos(a)*r*.3,FY+h*.9,z+sin(a)*r*.3,r*.2,r*.16,r*.2,tint(col,.07))}put('seed',x,FY+h*.97,z,r*.18,r*.1,r*.18,tint(col,.1))}
-  for(let p=0;p<7;p++){const a=rnd(i*9+p)*tau,rr=r*(.35+.55*rnd(i*9+p+3));put('seed',x+cos(a)*rr,FY+h*Math.sqrt(Math.max(0,1-(rr/r)**2))*.97,z+sin(a)*rr,.016,.008,.016,tint(col,-.22))}   // pores
+  for(let p=0;p<7;p++){const a=randomAt(i*9+p)*tau,rr=r*(.35+.55*randomAt(i*9+p+3));put('seed',x+cos(a)*rr,FY+h*Math.sqrt(Math.max(0,1-(rr/r)**2))*.97,z+sin(a)*rr,.016,.008,.016,tint(col,-.22))}   // pores
  })
  group('volcano2')
 

@@ -5,6 +5,7 @@ import {Grid} from './floor-grid.mjs'
 import {FACE,banks,laneCells} from '../../merchandise/stock-control-bins.mjs'
 import {LevelNav,Routes} from './routes.mjs'
 import {mend} from './missing-doors.mjs'
+import {insidePolygon} from '../../core/polygon.mjs'
 export const RAMP={rise:.6,run:9.2,flat:.925,r0:11.1,r1:13.9,mid:12.5,arc:11.2,start:-70*Math.PI/180,span:6}
 export const SIDES={n:[0,1],s:[0,-1],e:[1,0],w:[-1,0]}
 /** Height on the spring ramp after s metres, matching the helix drawn in model.mjs spring(). */
@@ -283,7 +284,7 @@ export const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway'
 function switches(D,nav,links,sites,{x:hx,z:hz}){
  const home=[hx,hz]
  const said=sites.filter(s=>s.kind==='power'),done=new Set(said.map(s=>s.key||s.land&&s.land+s.l));for(const s of said)s.key??=s.land?s.land+s.l:s.tag
- const inside=(ring,x,z)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[u,w]=ring[j];if((b>z)!==(w>z)&&x<(u-a)*(z-b)/(w-b)+a)c=!c}return c}
+ 
  const add=(key,name,l,test)=>{
    const n=nav[l];if(done.has(key)||!n)return;const doors=links.filter(k=>k.crew&&k.stops[l]).map(k=>k.stops[l]);let best=null,bd=1e9
    for(let c=0;c<n.part.length;c+=1){
@@ -294,7 +295,7 @@ function switches(D,nav,links,sites,{x:hx,z:hz}){
    if(best){const [x,z,[a,b]]=best;sites.push({kind:'power',key,name,l,x:x+a*.8,z:z+b*.8,y:1.35,stand:[x,z],nx:-a,nz:-b,tag:key,w:.3,h:.4});done.add(key)}
  }
  const by=new Map();for(const q of D.lands||[])if(LANDS[q.land]){const k=q.land+q.level;(by.get(k)||by.set(k,[]).get(k)).push(q)}
- for(const [k,list] of by)add(k,LANDS[list[0].land],String(list[0].level),(x,z)=>list.some(q=>inside(q.outline,x,z)&&!(q.holes||[]).some(h=>inside(h,x,z))))
+ for(const [k,list] of by)add(k,LANDS[list[0].land],String(list[0].level),(x,z)=>list.some(q=>insidePolygon(q.outline,x,z)&&!(q.holes||[]).some(h=>insidePolygon(h,x,z))))
  for(const [k,r] of Object.entries(D.rooms))if(r.level==='G')add(k,r.name,'G',(x,z)=>x>r.b[0]&&x<r.b[0]+r.b[2]&&z>r.b[1]&&z<r.b[1]+r.b[3])
 }
 const burnless=(g,x,z)=>g&&g.cell(x,z)>=0

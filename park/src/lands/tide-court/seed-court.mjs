@@ -5,6 +5,7 @@ import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import m11FriezeBaseUrl from '../../../assets/materials/seed-court/m11-seed-frieze-base-512x256.webp?inline'
 import m11FriezeNormUrl from '../../../assets/materials/seed-court/m11-seed-frieze-normal-gl-256x128.webp?inline'
 import m11StrawFieldUrl from '../../../assets/materials/seed-court/m11-straw-field-256.webp?inline'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 export function seedCourt(){
  const sides=[-1,1], gold='#ffa63d', sun='#fff3a4', bronze='#ad5030', ink='#211632', plum='#56265c',
@@ -340,7 +341,7 @@ export function seedCourt(){
  // 34 mm behind the gold transom/cornice rails & ribs, 8 mm proud of base wall (x∈[6.89,8.45], y∈[3.394,4.172]).
  if(!low){const loader=new T.TextureLoader()
   const friezeTex=(url,cs)=>{
-    const t=loader.load(url,()=>globalThis.study?.draw?.())
+    const t=loader.load(url,requestRedraw)
     t.colorSpace=cs;t.wrapS=T.ClampToEdgeWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4
     return t
   }

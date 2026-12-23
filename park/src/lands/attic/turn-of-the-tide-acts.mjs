@@ -9,10 +9,11 @@ import {since} from '../../motion/turn-of-the-tide.mjs'
 import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
 import {WEAVER} from '../cloud-garden/choir-conductor-and-weaver.mjs'
 import {lift} from '../../motion/tidekeeper.mjs'
+import {smoothstep} from '../../core/math.mjs'
 const F=12.08,GOLD='#e8ae48',GEM=['#ff9ad8','#8fe9ff','#ffe08a','#b79bff','#9ff5cf']
 const NOTES=['#4fe3f2','#7a8cff','#c07bff','#ff7fc4','#ff8f5c','#ffd25a','#7ff0a8']
 const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),K=new T.Vector3(),C=new T.Color(),D=new T.Color()
-const ease=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+
 const bell=(x,w)=>x<0?0:Math.min(1,x*6)*Math.exp(-Math.max(0,x-.17)/w)      // struck, then rings out
 const many=(g,n,name,mat=new T.MeshBasicMaterial())=>{const m=new T.InstancedMesh(g,mat,n);m.name=name;m.frustumCulled=false;m.userData.moving=m.userData.plan=true;m.visible=false;ctx.group('trail2').add(m);return m}
 // Between the big turns the small acts also come round by themselves: first after `from` seconds, then every `gap`.
@@ -48,7 +49,7 @@ function folded(){
  const P=Array.from({length:n},()=>new T.Vector3()),N=new T.Vector3(),O=new T.Object3D(),turned=(x,y,z)=>new T.Matrix4().makeRotationFromEuler(E.set(x,y,z))
  every(()=>{const s=own(3,10,25,120,14.6),on=s>=0&&s<14.6;for(const [m] of all)m.visible=on;S.visible=on;if(!on)return
   const pose=[]
-  for(let i=0;i<n;i++){const u=Math.min(1,Math.max(0,(s*4.25-i*.95)/(LEN+.2))),e=u*u*(3-2*u)*.35+u*.65,open=ease(0,.05,u)*(1-ease(.95,1,u));way.getPointAt(e,P[i]);P[i].y+=.1*sin(s*2.2+i*.8)*open+.012*i*(1-open)
+  for(let i=0;i<n;i++){const u=Math.min(1,Math.max(0,(s*4.25-i*.95)/(LEN+.2))),e=u*u*(3-2*u)*.35+u*.65,open=smoothstep(0,.05,u)*(1-smoothstep(.95,1,u));way.getPointAt(e,P[i]);P[i].y+=.1*sin(s*2.2+i*.8)*open+.012*i*(1-open)
    way.getPointAt(Math.min(1,e+.006),N);if(e>.99){way.getPointAt(.985,N);N.sub(P[i]).negate().add(P[i])}
    O.position.copy(P[i]);O.lookAt(N);O.rotateY(PI);O.updateMatrix();pose.push([O.matrix.clone(),.55+.95*open,.06+.94*open,open])}
   K0.forEach((i,j)=>{const [m,k,flat,o]=pose[i];kites.setMatrixAt(j,m.multiply(turned(.25*o,0,.3*o*sin(s*1.7+i))).scale(K.set(k,k*flat,k)))})
@@ -68,9 +69,9 @@ function atelier(){
  const gems=new T.InstancedMesh(new T.OctahedronGeometry(.1,0),new T.MeshBasicMaterial(),n);gems.name='wheel gems';gems.userData.moving=true;W.add(gems)
  const x0=-23,x1=-9.6,fan=[];for(let i=1;i<40;i++){const t=i/40,big=1-Math.abs(((i%8)-4)/4),l=.12+.5*big;fan.push([lerp(x0,x1,t),F+4+.75*sin(PI*t)-l,12.05,.06+.09*big,GEM[i%5]])}
  const drops=many(new T.OctahedronGeometry(1,0),fan.length,'front drops light')
- const dress=s=>{for(let i=0;i<n;i++){const q=tau*i/n,k=s<0?0:bell(s-2-i*.42,3.2)*(1-ease(10.5,12,s));gems.setMatrixAt(i,M.compose(K.set(r*cos(q),r*sin(q),.02),Q.identity(),new T.Vector3(1+.35*k,1+.35*k,.8+.4*k)));gems.setColorAt(i,C.set(GEM[i%5]).multiplyScalar(.5+.6*k).lerp(D.set('#ffffff'),.45*k))}gems.instanceMatrix.needsUpdate=gems.instanceColor.needsUpdate=true}
+ const dress=s=>{for(let i=0;i<n;i++){const q=tau*i/n,k=s<0?0:bell(s-2-i*.42,3.2)*(1-smoothstep(10.5,12,s));gems.setMatrixAt(i,M.compose(K.set(r*cos(q),r*sin(q),.02),Q.identity(),new T.Vector3(1+.35*k,1+.35*k,.8+.4*k)));gems.setColorAt(i,C.set(GEM[i%5]).multiplyScalar(.5+.6*k).lerp(D.set('#ffffff'),.45*k))}gems.instanceMatrix.needsUpdate=gems.instanceColor.needsUpdate=true}
  dress(-1);let turn=0,was=false
- every((t,dt=0)=>{const s=since(X,Z),on=s>=0&&s<13;turn+=Math.min(dt||0,.1)*.5*(on?1-ease(0,1.6,s)+ease(11.4,13,s):1);if(t===0)turn=0;W.rotation.z=-turn
+ every((t,dt=0)=>{const s=since(X,Z),on=s>=0&&s<13;turn+=Math.min(dt||0,.1)*.5*(on?1-smoothstep(0,1.6,s)+smoothstep(11.4,13,s):1);if(t===0)turn=0;W.rotation.z=-turn
   drops.visible=on&&s>5;if(on||was)dress(on?s:-1);was=on;if(!drops.visible)return
   fan.forEach(([x,y,z,r0,c],i)=>{const k=bell(s-6-Math.abs(i-19)*.2,.8);drops.setMatrixAt(i,M.compose(V(x,y,z),Q.identity(),K.set(r0*(.8+.7*k),r0*(1.5+.9*k),r0*(.6+.7*k)).multiplyScalar(k>.02?1:.001)));drops.setColorAt(i,C.set(c).lerp(D.set('#ffffff'),.6*k))});drops.instanceMatrix.needsUpdate=drops.instanceColor.needsUpdate=true})
 }
@@ -87,6 +88,6 @@ function lantern(){
  const b=builder();b.lathe([[.05,-.42],[.2,-.3],[.24,-.24]],0,0,0,{n:8,c:['#8d5a2b',GOLD]});b.lathe([[.25,.24],[.2,.32],[.06,.44],[.02,.56]],0,0,0,{n:8,c:[GOLD,'#ffe3a6']});for(let i=0;i<4;i++){const a=tau*i/4;b.bar([[.23*cos(a),-.26,.23*sin(a)],[.33*cos(a),0,.33*sin(a)],[.23*cos(a),.26,.23*sin(a)]],.016,{c:GOLD,n:4,seg:4})}b.ball(.21,0,0,0,{c:'#fff1b8',glow:true,gem:true,s:[1,1.25,1]})
  for(let i=0;i<8;i++){const a=tau*i/8;b.ball(.05,.52*cos(a),.12*sin(a*2),.52*sin(a),{c:i%2?'#8ff3ee':'#ffd98c',gem:true,glow:true})}
  const G=free(b,'raised lantern',boat);G.visible=false
- every(()=>{const s=since(6.35,22.35),on=s>=0&&s<13,k=on?ease(0,2.6,s)*(1-ease(10,12.8,s)):0;lift.arm=k;G.visible=on&&k>.01;if(!G.visible)return;G.position.set(0,.55+1.25*k,0);G.scale.setScalar(.3+1.35*k);G.rotation.y=s*.7})
+ every(()=>{const s=since(6.35,22.35),on=s>=0&&s<13,k=on?smoothstep(0,2.6,s)*(1-smoothstep(10,12.8,s)):0;lift.arm=k;G.visible=on&&k>.01;if(!G.visible)return;G.position.set(0,.55+1.25*k,0);G.scale.setScalar(.3+1.35*k);G.rotation.y=s*.7})
 }
 export function acts(){choir();folded();atelier();ember();lantern()}

@@ -4,9 +4,10 @@
 // Kept in the browser when it allows; otherwise for this visit only. The page draws everything here.
 import {mix} from './map/map-drawings.mjs'
 import {voice} from '../style/land-letters.mjs'
+import {escapeHtml} from './html.mjs'
 
 const KEY='wonder-wheel-passport',KINDS=['stamp','friend','prize','button'],GOLD='#e2ac4f',INK='#241242'
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+
 const hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)
 
 export function passport({lands,friends=[],prizes=[],buttons=[],painter,dialog,show,finale,faces}){
@@ -68,7 +69,7 @@ export function passport({lands,friends=[],prizes=[],buttons=[],painter,dialog,s
   <div class="leaf" tabindex="0"></div>`
   // a strip of cloth with a hole for every button; a found one is sewn on in its own colors
   const hole=q=>{const on=got.button.has(q.key),land=lands[q.land]?.name||''
-    return `<li class="${on?'got':''}"><svg viewBox="-30 -30 60 60" aria-hidden="true">${on?`<circle r="24" fill="${q.c}" stroke="#241242" stroke-opacity=".35" stroke-width="1.5"/><circle r="18.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><path d="M-9-9L9 9M9-9L-9 9" stroke="${q.thread}" stroke-width="4.5" stroke-linecap="round"/>`:'<path d="M0-15V15" stroke="#241242" stroke-width="3.5" stroke-linecap="round"/><path d="M-6-19H6M-6-13H6M-6-7H6M-6-1H6M-6 5H6M-6 11H6M-6 17H6" stroke="#9a86a8" stroke-width="2.5" stroke-linecap="round"/>'}</svg><b${q.crew?'':own(q.land)}>${esc(q.crew?'Crew side':land)}</b><small>${on?esc(q.name):'<span aria-hidden="true">?</span>'}</small><em>${on?', found':', not yet found'}</em></li>`}
+    return `<li class="${on?'got':''}"><svg viewBox="-30 -30 60 60" aria-hidden="true">${on?`<circle r="24" fill="${q.c}" stroke="#241242" stroke-opacity=".35" stroke-width="1.5"/><circle r="18.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><path d="M-9-9L9 9M9-9L-9 9" stroke="${q.thread}" stroke-width="4.5" stroke-linecap="round"/>`:'<path d="M0-15V15" stroke="#241242" stroke-width="3.5" stroke-linecap="round"/><path d="M-6-19H6M-6-13H6M-6-7H6M-6-1H6M-6 5H6M-6 11H6M-6 17H6" stroke="#9a86a8" stroke-width="2.5" stroke-linecap="round"/>'}</svg><b${q.crew?'':own(q.land)}>${escapeHtml(q.crew?'Crew side':land)}</b><small>${on?escapeHtml(q.name):'<span aria-hidden="true">?</span>'}</small><em>${on?', found':', not yet found'}</em></li>`}
   const mending=()=>{const done=sewn()===ours.length
     return `<h3>Mended with love</h3><p class="${done?'done':''}">${done?'All twelve. The last patch of the star quilt in Tumble Grove is sewn on with them.':'Nobody here throws a thing away. Find the repair in each land and press its button.'}</p><ul class="buttons">${ours.map(hole).join('')}</ul><p class="extra">Two more hold things together on the crew side. They are a bonus.</p><ul class="buttons crew">${buttons.filter(q=>q.crew).map(hole).join('')}</ul>`}
   const leaf=book.querySelector('.leaf')
@@ -77,18 +78,18 @@ export function passport({lands,friends=[],prizes=[],buttons=[],painter,dialog,s
     book.querySelector('.sealed').innerHTML=seal();book.classList.toggle('complete',complete())
     for(const t of book.querySelectorAll('[role=tab]')){const k=t.dataset.page;t.setAttribute('aria-selected',String(k===page));t.querySelector('span').textContent=tab(k)}
     const has=(k,key)=>got[k].has(key)
-    if(page==='stamp')leaf.innerHTML=`<p>Find the stamp post in each land.</p><ul class="stamps">${all.stamp.map(k=>`<li class="${has('stamp',k)?'got':''}">${has('stamp',k)?`<img src="${press(k)}" alt="Stamped:">`:'<i aria-hidden="true"></i>'}<b${own(k)}>${esc(lands[k].name)}</b></li>`).join('')}</ul>`
+    if(page==='stamp')leaf.innerHTML=`<p>Find the stamp post in each land.</p><ul class="stamps">${all.stamp.map(k=>`<li class="${has('stamp',k)?'got':''}">${has('stamp',k)?`<img src="${press(k)}" alt="Stamped:">`:'<i aria-hidden="true"></i>'}<b${own(k)}>${escapeHtml(lands[k].name)}</b></li>`).join('')}</ul>`
     else if(page==='button')leaf.innerHTML=mending()
     else{
       const rows=page==='friend'?friends.map(f=>[f.slug,f.name]):prizes.map((n,i)=>[String(i),n])
       if(page==='friend'&&faces){ // an album: everyone's portrait, in color once you have met
         leaf.innerHTML=`<p>Say hello to the characters round the park. Thirty-five of them hang in the Hall of Friends by the Sky Gate, each with a line that leads the way.</p><ul class="album">${rows.map(([key,name])=>{const on=has(page,key)
-          return `<li class="${on?'got':''}"><canvas width="192" height="192" data-face="${key}" aria-hidden="true"></canvas><span>${esc(name)}</span><em>${on?', met':', not yet met'}</em></li>`}).join('')}</ul>`
+          return `<li class="${on?'got':''}"><canvas width="192" height="192" data-face="${key}" aria-hidden="true"></canvas><span>${escapeHtml(name)}</span><em>${on?', met':', not yet met'}</em></li>`}).join('')}</ul>`
         faces().then(paint=>{for(const c of leaf.querySelectorAll('[data-face]'))paint(c,c.dataset.face)}).catch(()=>{})
         return
       }
       leaf.innerHTML=`<p>${page==='friend'?'Say hello to the characters round the park.':'The small things the park gives away.'}</p><ul class="names ${page}">${rows.map(([key,name])=>{const on=has(page,key)
-        return `<li class="${on?'got':''}"><i aria-hidden="true" style="${on?`--hue:${hash(key)%360}`:''}">${on?esc(name[0]):''}</i><span>${esc(name)}</span><em>${on?', found':', not yet'}</em></li>`}).join('')}</ul>`
+        return `<li class="${on?'got':''}"><i aria-hidden="true" style="${on?`--hue:${hash(key)%360}`:''}">${on?escapeHtml(name[0]):''}</i><span>${escapeHtml(name)}</span><em>${on?', found':', not yet'}</em></li>`}).join('')}</ul>`
     }
     if(page==='prize')leaf.innerHTML+=asking?`<div class="again"><span>Clear every stamp, friend, prize and button?</span><button data-yes>Yes, clear them</button><button data-no>Keep them</button></div>`:`<div class="again"><button data-again>Start again</button></div>`
   }

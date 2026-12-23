@@ -5,7 +5,6 @@ import {mix,PI} from '../core/prop-kit.mjs'
 import {hero} from '../lands/loop.mjs'
 import {star} from '../lands/star-post/post-office.mjs'
 import {ribbon} from '../render/water.mjs'
-import {ctx} from '../core/scene-context.mjs'
 const X=-17.25, W=3
 function way(b){
  // Crossing, z -9 to -.4: cream steps between brass lines, a star in every third.

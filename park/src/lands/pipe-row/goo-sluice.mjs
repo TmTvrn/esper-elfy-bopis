@@ -8,12 +8,15 @@ import asphaltInsertUrl from '../../../assets/logos/asphalt-jelly-insert.png?inl
 import blueBasinBackUrl from '../../../assets/logos/blue-basin-backplate.png?inline'
 import gunkPortholeUrl from '../../../assets/logos/gunkworks-porthole.png?inline'
 import blackLagoonUrl from '../../../assets/logos/black-lagoon-goo.png?inline'
+import {turnY} from '../../core/quaternions.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const L=(x,y,z)=>[x-34,y,z+18]
 
 const imgLoader=new T.TextureLoader(), imgTexs=new Map(), imgMats=new Map()
 function imgTex(url){
-  if(!imgTexs.has(url)){const t=imgLoader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
+  if(!imgTexs.has(url)){const t=imgLoader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
   return imgTexs.get(url)
 }
 function imgMat(url,side=T.DoubleSide,alphaTest=0){
@@ -796,7 +799,7 @@ export default function build(){
   // ======================================================================================================
   {
     group('goo0')
-    const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
+    
     const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
     const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
     // frame(cx,fy,cz,th): local u runs along (-sin th, cos th), local v runs out of the front along (cos th, sin th), h is up.
@@ -806,7 +809,7 @@ export default function build(){
       const part=(kd,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
         const [X,Y,Z]=at(u,h,v)
         if(!roll&&!tilt)put(kd,X,Y,Z,w*k,hh*k,d*k,c,0,ry,0,lit)
-        else put(kd,X,Y,Z,w*k,hh*k,d*k,c,qy(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+        else put(kd,X,Y,Z,w*k,hh*k,d*k,c,turnY(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
       }
       const box=(u,h,v,w,hh,d,c,roll=0,lit=false)=>part('box',u,h,v,w,hh,d,c,roll,0,lit)
       const ball=(u,h,v,w,hh,d,c,lit=false,kind='seed',roll=0)=>part(kind,u,h,v,w,hh,d,c,roll,0,lit)
@@ -821,7 +824,7 @@ export default function build(){
       // a glossy mesh in frame coordinates; ql is an optional local rotation
       const mesh=(geo,mat,u,h,v,sx,sy,sz,ql)=>{
         const [X,Y,Z]=at(u,h,v),m=new T.Mesh(geo,mat);m.position.copy(V(X,Y,Z));m.scale.set(sx*k,sy*k,sz*k)
-        m.quaternion.copy(qy(ry));if(ql)m.quaternion.multiply(ql);G.add(m);return m
+        m.quaternion.copy(turnY(ry));if(ql)m.quaternion.multiply(ql);G.add(m);return m
       }
       return {at,part,box,ball,disc,col,tube,plate,mesh,ry,k}
     }
@@ -1369,7 +1372,7 @@ function nightsilk(group){
     const i=pt(a,A),j=pt(b,B),k=pt(c,C),l=pt(d,D)
     idx.push(i,j,k,i,k,l)
   }
-  const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
+  
   const join=(a,b,wrap=true)=>{
     for(let i=0;i<a.length-(wrap?0:1);i++){
       const j=(i+1)%a.length
@@ -1390,7 +1393,7 @@ function nightsilk(group){
   // Local face of a display. Right is south for a west-facing fitting.
   const front=(x,y,z,a=0)=>(u,h,d=0)=>[x+sin(a)*u-cos(a)*d,y+h,z-cos(a)*u-sin(a)*d]
   function oval(f,w,h,d,c,n=9,b=c){
-    const mid=pt(f(0,0,d),c),rim=seq(n,t=>pt(f(w*cos(t),h*sin(t),d),sin(t)>.1?b:c))
+    const mid=pt(f(0,0,d),c),rim=aroundCircle(n,t=>pt(f(w*cos(t),h*sin(t),d),sin(t)>.1?b:c))
     for(let i=0;i<n;i++)idx.push(mid,rim[i],rim[(i+1)%n])
   }
   function panel(f,w,h,d,r,a,b,c){
@@ -1404,7 +1407,7 @@ function nightsilk(group){
   }
   function star(f,r,c=white){
     const i=pt(f(0,0),c)
-    const a=seq(8,(t,j)=>pt(f(cos(t)*r*(j%2?.21:1),sin(t)*r*(j%2?.21:1.25)),j%2?white:c))
+    const a=aroundCircle(8,(t,j)=>pt(f(cos(t)*r*(j%2?.21:1),sin(t)*r*(j%2?.21:1.25)),j%2?white:c))
     for(let j=0;j<8;j++)idx.push(i,a[j],a[(j+1)%8])
   }
 
@@ -1466,7 +1469,7 @@ function nightsilk(group){
   const eye=front(2.663,1.713,6.863,.49)
   // Raised lens interfaces the spiral with the fluted body on both sides.
   rows([[.185,-.128,0x211631],[.154,-.023,0x482060],[.142,.001,ink],[.088,.023,black],[.002,.038,ink]],
-    ([r,d,c])=>seq(16,a=>pt(eye(r*cos(a),r*sin(a),d),c)))
+    ([r,d,c])=>aroundCircle(16,a=>pt(eye(r*cos(a),r*sin(a),d),c)))
   const spiral=t=>.023+t*.108
   rows(Array.from({length:52},(_,i)=>i/51),t=>{
     const a=t*PI*5.4,r=spiral(t)
@@ -1484,7 +1487,7 @@ function nightsilk(group){
   function liquor(x,z,profile,silver=false){
     const hues=silver?[plum,white,sky,slate,black,amber,gold,ink,white,sky,slate,ink]:
       [ink,0x351159,black,0x1c0b3d,violet,ink,black,0x110d22,black,0x804496,ink,black]
-    rows(profile,([y,r],i)=>seq(16,(a,j)=>{
+    rows(profile,([y,r],i)=>aroundCircle(16,(a,j)=>{
       let c=[ink,amber,black,ink,ink,plum,black,sky,white,ink,violet,black,ink,0xed813e,ink,black][j]
       if(silver&&i>=2)c=hues[(j+Math.floor(i/2))%12]
       if(i===profile.length-2)c=silver||j%3===0?gold:plum
@@ -1533,7 +1536,7 @@ function nightsilk(group){
   box(2.95,.404,14.60,1.04,.06,1.10,ink)
   function bubble(x,y,z,r,face=0){
     const n=face?20:12
-    rows([[0,1],[.4,.93],[.69,.76],[.79,.64],[.91,.437],[.987,.15],[1,0]],([h,w],i)=>seq(n,(t,j)=>{
+    rows([[0,1],[.4,.93],[.69,.76],[.79,.64],[.91,.437],[.987,.15],[1,0]],([h,w],i)=>aroundCircle(n,(t,j)=>{
       const u=t+.08*i
       let c=[0x7036d9,ink,black,ink,0x140c29,plum,0x2e184e][i]
       if(i===3&&j%6===0)c=violet
@@ -1577,7 +1580,7 @@ function nightsilk(group){
     const f=(t,d,h)=>[3.86+d*cos(t),h,z+d*sin(t)]
     rows([[3.69,.167,plum],[3.58,.429,orange],[3.546,.454,amber],[3.511,.448,rust],
       [3.481,.359,gold],[3.422,.271,cream],[3.385,.141,white],[3.38,.005,white]],
-      ([y,r,c])=>seq(12,t=>pt(f(t,r,y),c,.86+.14*cos(t))))
+      ([y,r,c])=>aroundCircle(12,t=>pt(f(t,r,y),c,.86+.14*cos(t))))
     for(let i=0;i<6;i++){
       const t=i*PI/3
       rod(f(t,.365,3.504),f(t,.264,3.381),.014,0x74312c)
@@ -1589,7 +1592,7 @@ function nightsilk(group){
       const ribs=[[-.445,.46,plum],[-.401,.473,amber],[-.331,.461,orange],[-.313,.412,plum]]
       for(let j=0;j<4;j++)ribs.push([-.243+.14*j,.445,tint],[-.178+.14*j,.403,ink])
       ribs.push([.311,.449,amber],[.34,.477,orange],[.395,.468,rust])
-      rows(ribs,([q,r,c])=>seq(12,a=>pt(p(a,r,q),c,.65-.35*sin(a))))
+      rows(ribs,([q,r,c])=>aroundCircle(12,a=>pt(p(a,r,q),c,.65-.35*sin(a))))
     }
   }
   // Black pipettes from the existing overhead main, each at a different
@@ -1597,7 +1600,7 @@ function nightsilk(group){
   const jets=[[3.45,2.9,2.6],[3.45,5,3.1],[3.45,8.1,2.3],[3.3,8.8,0],[3.45,11.4,3.4],[3.45,12.6,2.0]]
   for(const [x,z,h] of jets){
     rows([[4.43,.203,rust],[4.178,.202,orange],[4.157,.244,amber],[4.062,.243,0x8d3719],[4.043,.145,gold],
-      [4.02,.136,ink]],([y,r,c])=>seq(12,a=>pt([x+r*cos(a),y,z+r*sin(a)],c,.64+.36*cos(a-4))))
+      [4.02,.136,ink]],([y,r,c])=>aroundCircle(12,a=>pt([x+r*cos(a),y,z+r*sin(a)],c,.64+.36*cos(a-4))))
     if(h){
       drop(x,4.04,z,4.04-h,.105)
       const b=h-.55-.15*sin(z)
@@ -1605,7 +1608,7 @@ function nightsilk(group){
     }else liquor(x,z,[[4.04,.128],[3.88,.083],[3.124,.046],[1.54,.036],[.67,.049],[.526,.089],[.45,.18]])
     for(let j=0;j<3;j++){
       const r=.054+j*.064
-      rows([r,r+.015],(R,k)=>seq(18,(a,i)=>{
+      rows([r,r+.015],(R,k)=>aroundCircle(18,(a,i)=>{
         const u=x+.92*R*cos(a),t=z+1.23*R*sin(a)
         return pt([Math.min(3.5,u),depth(u,t)+.016+.017*(1-k),t],k?ink:i%4===0?white:[violet,sky,pink][j])
       }))
@@ -1678,7 +1681,7 @@ function nightsilk(group){
   rod(scout(.126,.276),scout(.159,.366),.034,indigo)
   rod(scout(.18,.425),scout(.19,.445),.044,cream)
   rod([3.46,.42,6.462],[3.46,.719,6.462],.053,rust)
-  const valve=seq(10,t=>[3.46+.112*cos(t),.726,6.462+.112*sin(t)])
+  const valve=aroundCircle(10,t=>[3.46+.112*cos(t),.726,6.462+.112*sin(t)])
   valve.forEach((p,i)=>rod(p,valve[(i+1)%10],.015,orange))
   rod(valve[0],valve[5],.018,gold)
 
@@ -1693,7 +1696,7 @@ function nightsilk(group){
     const bar=(p,q,r,m)=>rod(f(...p),f(...q),r,m)
     const dot=(u,v,d,w,h,c,b=c)=>oval((p,q,r)=>f(u+p,v+q,r),w,h,d,c,9,b)
     rows([[.08,.45,gold],[.17,.828,c],[.42,1,shade],[.63,.981,c],[.827,.78,c],[.96,.454,lit],[1,.01,c]],
-      ([v,r,t],i)=>seq(12,(b,j)=>pt(a(r*cos(b),v,r*sin(b)),i===4&&j===4?white:t,.86+.14*cos(b))))
+      ([v,r,t],i)=>aroundCircle(12,(b,j)=>pt(a(r*cos(b),v,r*sin(b)),i===4&&j===4?white:t,.86+.14*cos(b))))
     for(const s of [-1,1]){
       const u=w*.636*s
       ball(...f(u,.038,.065),.079,.044,.066,c)
@@ -1731,7 +1734,7 @@ function nightsilk(group){
       bead(-.14,.291,.326,.017,white)
       bead(-.11,.20,.2,.047,pink)
     }else if(id===4){ // Swimming ring and fin
-      rows(seq(15,a=>a).concat(tau),t=>seq(6,a=>pt(f((.17+.041*cos(a))*cos(t),.121+.045*sin(a),(.17+.041*cos(a))*sin(t)),cos(5*t)>.62?cream:sin(a)>.3?0xff8461:0xff3040)))
+      rows(aroundCircle(15,a=>a).concat(tau),t=>aroundCircle(6,a=>pt(f((.17+.041*cos(a))*cos(t),.121+.045*sin(a),(.17+.041*cos(a))*sin(t)),cos(5*t)>.62?cream:sin(a)>.3?0xff8461:0xff3040)))
       for(const s of [-1,1])quad(f(.09,.067,.089),f(.182,.025,.15),f(.221,.085+.034*s,.17),f(.156,.091,.118),orange,gold,cream,amber)
     }else if(id===5){ // Triple-eyed pilot with a chrome ladle
       for(let i=-2;i<=2;i++)bead(.021*i,h+.037-.009*i*i,.052*i,.044-.004*i*i,i%2?sky:0x0065ec)

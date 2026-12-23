@@ -17,6 +17,7 @@ import {builder,solid,lit,glass} from '../core/prop-kit.mjs'
 import {FIGURES} from '../../assets/figures.bin.mjs'
 import {cue} from '../sound/index.mjs'
 import {sing} from '../outdoors/geode-gate.mjs'
+import {insidePolygon} from '../core/polygon.mjs'
 
 const REACH=2.2,AHEAD=Math.cos(1.1),CELL=3,MOST=3,EYE=1.6
 const WALK=new Set(['KeyW','KeyA','KeyS','KeyD','KeyQ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])
@@ -134,8 +135,8 @@ export function touch({ctx,cam,world,work,ready,walking,moving,look,aim,dirty}){
 
  // ---- reading what was built ----
  const crewRoom=/CREW|WORK|BRIEF|CAFE|PLAY|PERF/
- const inPoly=(Q,x,z)=>{let c=false;for(let i=0,j=Q.length-1;i<Q.length;j=i++){const [ax,az]=Q[i],[bx,bz]=Q[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
- const crewArea=(x,z,l)=>l==='B'||(ctx.P.lands||[]).some(a=>a.land==='crew'&&String(a.level)===l&&a.outline&&inPoly(a.outline,x,z))
+ 
+ const crewArea=(x,z,l)=>l==='B'||(ctx.P.lands||[]).some(a=>a.land==='crew'&&String(a.level)===l&&a.outline&&insidePolygon(a.outline,x,z))
    ||Object.values(ctx.P.rooms||{}).some(r=>String(r.level)===l&&crewRoom.test(r.p)&&x>=r.b[0]&&x<=r.b[0]+r.b[2]&&z>=r.b[1]&&z<=r.b[1]+r.b[3])
  function levelOf(o){for(;o;o=o.parent)for(const [k,g] of Object.entries(ctx.groups))if(g===o)return k.at(-1);return ''}
  function build(){

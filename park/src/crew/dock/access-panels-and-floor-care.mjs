@@ -9,6 +9,8 @@
 // Local frames: x forward, z to the left of forward, y up; a is the plan angle (0 = east, pi/2 = north).
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {addScaled} from '../../core/points.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
 
 const PI=Math.PI, QY=new T.Vector3(0,1,0), QX=new T.Vector3(1,0,0)
 const Y0B=ctx.D.levels.B, Y1=6.08
@@ -328,7 +330,7 @@ export default function build(){
    return colors.get(c)
   }
   const tint=(c,k)=>color(c).map(v=>v*k)
-  const add=(a,b,t=1)=>a.map((x,i)=>x+b[i]*t)
+  
   function face(p,c,opacity){
    const b=opacity?soft:solid
    for(let i=2;i<p.length;i++)for(const j of [0,i-1,i]){
@@ -337,7 +339,7 @@ export default function build(){
    }
   }
   const quad=(a,b,c,d,L,H=L)=>face([a,b,c,d],[L,L,H,H])
-  const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i*tau/n,i))
+  
   function bridge(a,b,L,H){
    for(let i=0;i<a.length;i++){
     const j=(i+1)%a.length,k=.77+.22*cos((i+.5)*tau/a.length+.72)+.07*sin(i*12.13)
@@ -348,7 +350,7 @@ export default function build(){
   function spin(x,y,z,profile,n=8,axis=1){
    let prev,base
    for(const [h,r,c,w=r] of profile){
-    const pts=ring(n,t=>axis===1?[x+r*cos(t),y+h,z+w*sin(t)]:axis===2?[x+r*cos(t),y+w*sin(t),z+h]:[x+h,y+r*cos(t),z+w*sin(t)])
+    const pts=aroundCircle(n,t=>axis===1?[x+r*cos(t),y+h,z+w*sin(t)]:axis===2?[x+r*cos(t),y+w*sin(t),z+h]:[x+h,y+r*cos(t),z+w*sin(t)])
     if(prev)bridge(prev,pts,base,c)
     else face(pts,[tint(c,.62)])
     prev=pts;base=c
@@ -357,8 +359,8 @@ export default function build(){
   }
   const disk=(x,y,z,r,d,c,C=c,axis=1,n=8)=>spin(x,y,z,[[-d/2,r,c],[d/2,r,C]],n,axis)
   function orb(x,y,z,w,h,d,c,C,n=7){
-   const l=ring(n,t=>[x+w*.85*cos(t),y-h*.43,z+d*.85*sin(t)])
-   const u=ring(n,t=>[x+w*cos(t),y+h*.24,z+d*sin(t)])
+   const l=aroundCircle(n,t=>[x+w*.85*cos(t),y-h*.43,z+d*.85*sin(t)])
+   const u=aroundCircle(n,t=>[x+w*cos(t),y+h*.24,z+d*sin(t)])
    bridge(l,u,c,C)
    for(let i=0;i<n;i++){
     const j=(i+1)%n
@@ -377,14 +379,14 @@ export default function build(){
   function bar(p,q,r,c,C=c,R=r,n=5){
    const a=new T.Vector3(...q).sub(new T.Vector3(...p)).normalize()
    const u=a.clone().cross(Math.abs(a.y)>.98?QX:QY).normalize(),v=a.clone().cross(u)
-   const path=(o,s)=>ring(n,t=>add(add(o,u.toArray(),s*cos(t)),v.toArray(),s*sin(t)))
+   const path=(o,s)=>aroundCircle(n,t=>addScaled(addScaled(o,u.toArray(),s*cos(t)),v.toArray(),s*sin(t)))
    bridge(path(p,r),path(q,R),c,C)
   }
   function line(path,r,c,C=c){
    for(let i=1;i<path.length;i++)bar(path[i-1],path[i],r,c,C,r,6)
   }
   function pool(x,y,z,w,d,c=ink,k=.8){
-   const a=ring(12,t=>[x+w*cos(t),y,z+d*sin(t)])
+   const a=aroundCircle(12,t=>[x+w*cos(t),y,z+d*sin(t)])
    a.forEach((p,i)=>face([[x,y,z],p,a[(i+1)%a.length]],[c],[k,0,0]))
   }
   function glint(x,y,z,r,c=milk){
@@ -693,7 +695,7 @@ export default function build(){
   // (1) Standing lavender alien crew technician at the left edge of the stainless sink (-3.54, -0.14),
   //     inspecting a glowing amethyst filter jar — clear of both the far scrubber nose and the sink!
   {const x=-3.54,z=-.14,y=1.275,w=.165,X=x+.052,Z=z-.038
-   face(ring(10,t=>[x+.23*cos(t),-.031,z+.15*sin(t)]),[ink])
+   face(aroundCircle(10,t=>[x+.23*cos(t),-.031,z+.15*sin(t)]),[ink])
    for(const s of S){
     const u=x+s*.102
     block(u+.024,.032,z-.016,.172,.135,.268,obsidian,brass,.032)
@@ -728,7 +730,7 @@ export default function build(){
   //     Stands cleanly on the wall side (lx=-0.34, lz=+0.40), torso pitched forward over the machine spine,
   //     head peering eagerly down at the spinning brushes, teal-gloved hands gripping the throttle & hood.
   {const fx=-.34,fz=.40,hx=.02,hy=1.245,hz=-.07
-   face(ring(10,t=>[fx+.24*cos(t),.004,fz+.15*sin(t)]),[ink])
+   face(aroundCircle(10,t=>[fx+.24*cos(t),.004,fz+.15*sin(t)]),[ink])
    for(const s of S){
     const u=fx+s*.115
     block(u+.03,.058,fz-.02,.18,.13,.27,obsidian,brass,.032)
@@ -795,7 +797,7 @@ export default function build(){
   // Iridescent soap-bubble helper for Lather & loose tabletop bubble
   function bubble(x,y,z,r,n=8){
    const p=(u,v,d)=>[x+r*u,y+r*v,z+r*d]
-   const a=ring(n,t=>p(.76*cos(t),-.65,.76*sin(t))),b=ring(n,t=>p(cos(t),.05,sin(t))),c=ring(n,t=>p(.71*cos(t),.71,.71*sin(t)))
+   const a=aroundCircle(n,t=>p(.76*cos(t),-.65,.76*sin(t))),b=aroundCircle(n,t=>p(cos(t),.05,sin(t))),c=aroundCircle(n,t=>p(.71*cos(t),.71,.71*sin(t)))
    const sheen=[aqua,lilac,pink,lemon,'#8dadff',pink,mint,lilac,brass,ice]
    for(let i=0;i<n;i++){
     const j=(i+1)%n
@@ -809,7 +811,7 @@ export default function build(){
   // Adorable fluffy pearlescent-white/lilac alien service mascot Lather (inside peopleSweep0!)
   const bx=.02,bz=-3.26
   solid=people
-  face(ring(10,t=>[bx+.088*cos(t),ty+.004,bz+.08*sin(t)]),[copper])
+  face(aroundCircle(10,t=>[bx+.088*cos(t),ty+.004,bz+.08*sin(t)]),[copper])
   for(const s of S){
    bubble(bx+s*.054,ty+.026,bz+s*.038,.024,6)
    bar([bx+s*.054,ty+.032,bz+s*.038],[bx,ty+.096,bz],.013,pink,ice)

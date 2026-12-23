@@ -2,9 +2,10 @@
 // crew's room behind the band, and the closed-up slot behind the Canteen.
 import * as T from 'three'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,swarm,stats,TOP,flock,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {hero,mover,flock,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
 import {liquid} from '../../render/water.mjs'
 import {ctx} from '../../core/scene-context.mjs'
+import {swarm,TOP} from '../../core/hero-models.mjs'
 const WARM='#ffdf9c',CREAM='#fff0cc',GOO='#b4f53a',DEEP='#173f39',MID='#2b6c5e',LEAF='#6fb39a',ROSE='#ff8fb0',WINE='#8f2742'
 const poly=(n,r,a0=0)=>Array.from({length:n},(_,i)=>[r*cos(a0+i*tau/n),r*sin(a0+i*tau/n)])
 // ---- Sluice portholes: [x, z, way it faces]

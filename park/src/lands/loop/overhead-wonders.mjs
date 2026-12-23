@@ -2,7 +2,8 @@
 // table, a ring of surprise capsules at the gate of the Collectors' Quarter, and a sleepy moon on a swing over the Showground.
 // All of them hang at least 2.6 m above the floor.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {mover,act,spin,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {mover,act,spin,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const WARM='#ffdf9c',CREAM='#fff0cc',INK='#22103a'
 const MELON=[['#2f9e5b','#8fe07a','#ff5f7a'],['#e2632c','#ffc04a','#7a2a8c'],['#8a2f8f','#ff8ac0','#36c8b4']]
 export const BOATS=[[9.2,10.3],[2.4,11],[-4.6,10.5]],ORRERY=[-21.2,34.9],CAPSULES=[-4.7,57.3],MOON=[23,36.3]

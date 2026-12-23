@@ -1,7 +1,7 @@
 // What the shift adds to the park: the line on the floor, the marker, your cart, and the things that come and go.
 import * as T from 'three'
 import {smooth} from './sim/routes.mjs'
-import {TOTES,SKIN} from './work-tools.mjs'
+import {TOTES} from './work-tools.mjs'
 import {drop} from './order-packs.mjs'
 import {geometry,solid,lit,glass} from '../core/prop-kit.mjs'
 import {SPECIES,TINTS,STRIDE,walkerMaterial} from '../people/travellers.mjs'

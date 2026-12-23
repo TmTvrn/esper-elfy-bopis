@@ -13,6 +13,7 @@ import {ctx,V} from '../core/scene-context.mjs'
 import {every,time} from '../core/clock.mjs'
 import {gemMaterial} from '../building/spring.mjs'
 import {cue} from '../sound/index.mjs'
+import {smoothstep} from '../core/math.mjs'
 
 const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
 const CX=0,CZ=28,SPEED=8.5,WAIT=3.2,LAST=22,FIRST=45,EVERY=240
@@ -49,16 +50,16 @@ function build(){
  for(const o of [crown,drops]){o.frustumCulled=false;o.userData.moving=o.userData.plan=true;o.visible=false;ctx.group('spring').add(o)}
 }
 const M=new T.Matrix4(),q=new T.Quaternion(),P=new T.Vector3(),K=new T.Vector3(),up=new T.Vector3(0,1,0)
-const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+
 let start=null,told=0,round=-1
 /** hold: the hours pass without it, for as long as the tour (film.mjs) is running. */
 export const hours={hold:false}
 function pose(now){
- const r=(now-WAIT)*SPEED,k=smooth(WAIT-.6,WAIT+1.4,now)*(1-smooth(LAST-6,LAST-.5,now))
+ const r=(now-WAIT)*SPEED,k=smoothstep(WAIT-.6,WAIT+1.4,now)*(1-smoothstep(LAST-6,LAST-.5,now))
  tide.uTide.value.set(r,k*(calm?.4:1),now*.9)
  for(const [x,z,i] of JETS){
   // They stand up from the back to the front, sway, and drop together.
-  const lag=Math.abs(i-5)*.16,h=(3.6+1.5*Math.cos((i-5)*.55))*smooth(.2+lag,2.6+lag,now)*(1-smooth(LAST-7-lag,LAST-4.4-lag,now))*(1+.06*Math.sin(now*3.1+i*1.7))
+  const lag=Math.abs(i-5)*.16,h=(3.6+1.5*Math.cos((i-5)*.55))*smoothstep(.2+lag,2.6+lag,now)*(1-smoothstep(LAST-7-lag,LAST-4.4-lag,now))*(1+.06*Math.sin(now*3.1+i*1.7))
   q.setFromAxisAngle(up,now*1.3+i);crown.setMatrixAt(i,M.compose(V(x,.36,z),q,K.set(1+.12*h,Math.max(h,.001),1+.12*h)))
   for(let j=0;j<9;j++){const u=(now*.75+j/9+i*.37)%1,a=j*2.4+i,s=h>1?(1-u)*1.1:0;P.copy(V(x+Math.cos(a)*u*1.15,.36+h+u*1.1-u*u*3.4,z+Math.sin(a)*u*1.15));drops.setMatrixAt(i*9+j,M.compose(P,q,K.setScalar(Math.max(s,.001))))}
  }

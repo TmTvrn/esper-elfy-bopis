@@ -3,6 +3,7 @@
 import * as T from 'three'
 import {ctx, tau, sin, cos} from '../core/scene-context.mjs'
 import {seats} from '../building/fittings.mjs'
+import {addScaled,mixPoints} from '../core/points.mjs'
 
 export function crewFeast(){
  const Y=6.08, sides=[-1,1], ink='#231831', navy='#24224a', teal='#0d4955', sea='#19847c', aqua='#7ff4d6',
@@ -27,8 +28,8 @@ export function crewFeast(){
     tri(a,b,c,A,B,C,k);tri(a,c,d,A,C,D,k)
  }
  const box=(x,h,z,w,d,l,c,lit=false)=>ctx.box(x,Y+h,z,w,d,l,c,0,0,0,lit)
- const add=(p,q,t=1)=>p.map((v,i)=>v+t*q[i])
- const mix=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t)
+ 
+ 
  // Open-sided polygon tubes for ribs, seams, stems and articulated limbs.
  function rod(a,b,r,A,B=A,R=r,n=5){
     const dir=new T.Vector3(...b).sub(new T.Vector3(...a))
@@ -40,7 +41,7 @@ export function crewFeast(){
     let p=edge(0)
     for(let i=1;i<=n;i++){
        const q=edge(i)
-       quad(add(a,p,r),add(a,q,r),add(b,q,R),add(b,p,R),A,A,B,B,.78+.25*p[1]-.17*p[2]+.14*p[0])
+       quad(addScaled(a,p,r),addScaled(a,q,r),addScaled(b,q,R),addScaled(b,p,R),A,A,B,B,.78+.25*p[1]-.17*p[2]+.14*p[0])
        p=q
     }
  }
@@ -79,11 +80,11 @@ export function crewFeast(){
  }
  // Pleated blade with a projecting spine. Its middle can droop independently of its tip.
  function blade(a,b,w,bulge,A,B,C){
-    const center=add(mix(a,b,.54),bulge)
+    const center=addScaled(mixPoints(a,b,.54),bulge)
     let last=[a,a,a]
     for(const [t,s,f] of [[.31,.76,.78],[.59,1,1],[.82,.62,.55],[1,0,0]]){
-       const m=add(mix(a,b,t),bulge,f*.5)
-       const next=[add(m,w,-s),t===1?b:mix(add(mix(a,b,t),bulge,f),center,.14),add(m,w,s)]
+       const m=addScaled(mixPoints(a,b,t),bulge,f*.5)
+       const next=[addScaled(m,w,-s),t===1?b:mixPoints(addScaled(mixPoints(a,b,t),bulge,f),center,.14),addScaled(m,w,s)]
        for(let j=0;j<2;j++){
           const low=j?B:A,hi=j?C:B
           if(t>.31)tri(last[j],last[j+1],next[j],low,hi,low)
@@ -203,7 +204,7 @@ export function crewFeast(){
     for(const [i,[h,u,dy,dz,bx,by,midCol]] of fronds.entries()){
        const p=[wall+.1,h,axis+s*.14], q=[wall+.16,h+.84+dz,axis+s*u]
        blade(p,q,[.024,dy,-s*.14],[bx,by,.08*s],teal,midCol,i%2?'#b9f492':aqua)
-       line([p,add(mix(p,q,.38),[bx*.85,by*.85,0]),add(mix(p,q,.7),[bx*.8,by*.74,0]),q],.022,brass,silk)
+       line([p,addScaled(mixPoints(p,q,.38),[bx*.85,by*.85,0]),addScaled(mixPoints(p,q,.7),[bx*.8,by*.74,0]),q],.022,brass,silk)
     }
  }
  // Six faceted plum-to-hot-pink suspended pearls with lemon hearts on beaded brass rods.
@@ -280,8 +281,8 @@ export function crewFeast(){
     const arc=u=>[u,1.78+.46*cos((u+48)*.65),.108]
     const a=arc(x), b=arc(x+1.53)
     rod(a,b,.056,'#643278','#ffbf7a',.056,5)
-    line([add(a,[0,.095,0]),add(b,[0,.095,0])],.018,silk)
-    gem(...mix(a,b,.5),.066,.064,.044,sea,aqua,cream,5)
+    line([addScaled(a,[0,.095,0]),addScaled(b,[0,.095,0])],.018,silk)
+    gem(...mixPoints(a,b,.5),.066,.064,.044,sea,aqua,cream,5)
     rod(a,[x+.11,.26,.108],.042,'#6f4480')
     // Sunlit tropical garden leaves & pink-coral star-blossoms outside the lower sill.
     for(let j=0;j<4;j++){
@@ -526,7 +527,7 @@ export function crewFeast(){
     const keep=out;out=shade
     for(let i=1;i<path.length;i++){
        const a=path[i-1], b=path[i], w=s*(.014+.003*sin(i))
-       quad(a,b,add(b,[w,0,.007]),add(a,[w,0,.007]),cream,cream,cream,cream,.68-.068*i)
+       quad(a,b,addScaled(b,[w,0,.007]),addScaled(a,[w,0,.007]),cream,cream,cream,cream,.68-.068*i)
     }
     out=keep
  }
@@ -654,9 +655,9 @@ export function crewFeast(){
     disc(roll[0],base+.004,roll[2],.084,.08,ink,12)
     gem(...roll,.086,.078,.073,'#943742','#f06e28',gold,10)
     // Sliced front face of the pinwheel roll facing the entering worker.
-    const cut=(a,r)=>add(roll,[.058-.37*r*sin(a),r*cos(a),r*sin(a)])
+    const cut=(a,r)=>addScaled(roll,[.058-.37*r*sin(a),r*cos(a),r*sin(a)])
     for(let i=0;i<14;i++)tri(cut(0,0),cut(i*tau/14,.073),cut((i+1)*tau/14,.073),brass,silk,brass)
-    line(Array.from({length:28},(_,i)=>add(cut(i*.56,i*.00255),[.007,0,0])),.0074,'#6e2178','#c9469a',4)
+    line(Array.from({length:28},(_,i)=>addScaled(cut(i*.56,i*.00255),[.007,0,0])),.0074,'#6e2178','#c9469a',4)
  }
 
  // ======================================================================================
@@ -840,7 +841,7 @@ export function crewFeast(){
  }
  function badge(p){
     gem(...p,.044,.048,.048,bark,gold,cream,5)
-    gem(...add(p,[.034,0,0]),.02,.024,.02,sea,aqua,cream,4)
+    gem(...addScaled(p,[.034,0,0]),.02,.024,.02,sea,aqua,cream,4)
  }
  // Seated left-row aliens:
  //  1. Violet leaf-fin alien waving cheerfully over a steaming mug (-45.85, 0.56).
@@ -881,12 +882,12 @@ export function crewFeast(){
          c=greeting?[x+.368,1.14,z+.445]:[x+s*.249,.92,z+.499]
        rod(a,b,.093,teal,sea,.079);gem(...b,.067,.066,.071,skin[0],skin[1])
        rod(b,c,.062,...skin.slice(0,2),.042)
-       gem(...mix(b,c,.83),.058,.058,.06,brass,gold,silk,5)
+       gem(...mixPoints(b,c,.83),.058,.058,.06,brass,gold,silk,5)
        gem(...c,.062,.082,.085,...skin,6)
        // Four expressive spread waving fingers in greeting!
        if(greeting)for(let k=-1.5;k<=1.5;k+=1){
-          const d=add(c,[k*.018,.138-.024*Math.abs(k),k*.046])
-          rod(add(c,[0,.02,.022*k]),d,.022,skin[1],skin[2],.017)
+          const d=addScaled(c,[k*.018,.138-.024*Math.abs(k),k*.046])
+          rod(addScaled(c,[0,.02,.022*k]),d,.022,skin[1],skin[2],.017)
           gem(...d,.018,.02,.018,...skin,4)
        }
     }
@@ -932,7 +933,7 @@ export function crewFeast(){
              c=[x+.162*s-.11,near?1.49:1.28,z+.68]
        rod(a,b,.103,teal,sea,.08);gem(...b,.084,.08,.086,teal,sea)
        rod(b,c,.075,sea,aqua,.042)
-       gem(...mix(b,c,.77),.064,.063,.065,ember,brass,silk)
+       gem(...mixPoints(b,c,.77),.064,.063,.065,ember,brass,silk)
        gem(...c,.072,.058,.08,sea,aqua,cream)
     }
  }
@@ -950,7 +951,7 @@ export function crewFeast(){
        gem(x,y+.112,v-.14,.044,.046,.04,ember,gold,cream,6)
        for(const a of [-.66,.13,.91]){
           const p=[x+r*sin(a),y+.026-r*sin(a)*.18,v-r*.818*cos(a)]
-          tri(p,add(p,[.028,.052,0]),add(p,[-.028,.056,0]),ember,coral,gold)
+          tri(p,addScaled(p,[.028,.052,0]),addScaled(p,[-.028,.056,0]),ember,coral,gold)
        }
     }
     // Wide domed buttery-enamel cloche lid head with segmented seams, copper brim, broad happy smile & arched handle.
@@ -976,11 +977,11 @@ export function crewFeast(){
              c=s<0?[x-.435,1.56,6.78]:[x+.645,1.91,6.91]
        for(const p of [a,b]){
           gem(...p,.098,.094,.098,bark,brass,silk,7)
-          gem(...add(p,[.022,0,-.072]),.054,.053,.054,plum,ember,gold,5)
+          gem(...addScaled(p,[.022,0,-.072]),.054,.053,.054,plum,ember,gold,5)
        }
        rod(a,b,.069,gold,cream,.051,6);rod(b,c,.052,brass,silk,.078,6)
        gem(...c,.098,.06,.07,bark,brass,silk)
-       for(let k=-1;k<=1;k++)rod(add(c,[0,0,k*.04]),add(c,[.132,.048,k*.052-.036]),.022,'#ffd172',cream)
+       for(let k=-1;k<=1;k++)rod(addScaled(c,[0,0,k*.04]),addScaled(c,[.132,.048,k*.052-.036]),.022,'#ffd172',cream)
     }
     // Steaming ivory broth bowl offered gently right out over the pass!
     soup(-45.505,1.595,6.77,.158,true)

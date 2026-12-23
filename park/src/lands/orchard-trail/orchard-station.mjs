@@ -2,6 +2,8 @@
 // This is a skin for the existing six-door train and gantries. The cars remain hollow.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {addScaled,cross} from '../../core/points.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
 
 export function treeStation(){
  const {box,put,sign}=ctx, site=ctx.group('Site')
@@ -10,15 +12,15 @@ export function treeStation(){
  const col=c=>{if(!paint.has(c))paint.set(c,new T.Color(c));return paint.get(c)}
  const P=(p,c)=>{pos.push(p[0],p[1],-p[2]);const v=col(c);rgb.push(v.r,v.g,v.b)}
  const TP=(p,c)=>{tpos.push(p[0],p[1],-p[2]);const v=col(c);trgb.push(v.r,v.g,v.b)}
- const add=(a,b,s=1)=>a.map((v,i)=>v+s*b[i])
- const sub=(a,b)=>add(a,b,-1)
+ 
+ const sub=(a,b)=>addScaled(a,b,-1)
  const unit=a=>a.map(v=>v/(Math.hypot(...a)||1))
- const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
+ 
  function tri(a,b,c,A,B=A,C=A){P(a,A);P(b,B);P(c,C)}
  function quad(a,b,c,d,A,B=A,C=A,D=A){tri(a,b,c,A,B,C);tri(a,c,d,A,C,D)}
  function ttri(a,b,c,A,B=A,C=A){TP(a,A);TP(b,B);TP(c,C)}
  function tquad(a,b,c,d,A,B=A,C=A,D=A){ttri(a,b,c,A,B,C);ttri(a,c,d,A,C,D)}
- const seq=(n,f)=>Array.from({length:n},(_,i)=>f(tau*i/n,i))
+ 
  function band(a,b,c,d=c){
    for(let i=0;i<a.length;i++){
      const j=(i+1)%a.length
@@ -35,9 +37,9 @@ export function treeStation(){
  }
  function disc(p,a,c){a.forEach((q,i)=>tri(p,q,a[(i+1)%a.length],c))}
  function tdisc(p,a,c,edge=c){a.forEach((q,i)=>ttri(p,q,a[(i+1)%a.length],c,edge,edge))}
- function hoop(x,y,z,w,d,n=10,t=0){return seq(n,a=>[x+w*cos(a+t),y,z+d*sin(a+t)])}
+ function hoop(x,y,z,w,d,n=10,t=0){return aroundCircle(n,a=>[x+w*cos(a+t),y,z+d*sin(a+t)])}
  function fhoop(x,y,z,w,d,n=24,amp=.068,t=0){
-   return seq(n,(a,i)=>{const s=1+(i%2?-amp:amp);return [x+w*s*cos(a+t),y,z+d*s*sin(a+t)]})
+   return aroundCircle(n,(a,i)=>{const s=1+(i%2?-amp:amp);return [x+w*s*cos(a+t),y,z+d*s*sin(a+t)]})
  }
  // Low-sided turned shapes. Each horizontal station supplies its own underside / highlight colour.
  function loft(x,z,rows,n=10,t=0){
@@ -75,7 +77,7 @@ export function treeStation(){
      const w=unit(cross(v,u||(Math.abs(v[1])<.85?[0,1,0]:[0,0,1])))
      u=unit(cross(w,v))
      const R=Array.isArray(r)?r[i]:r
-     const next=seq(n,a=>add(add(p,u,cos(a)*R),w,sin(a)*R))
+     const next=aroundCircle(n,a=>addScaled(addScaled(p,u,cos(a)*R),w,sin(a)*R))
      if(ring)band(ring,next,c)
      if(i===0||i===points.length-1)disc(p,next,Array.isArray(c)?c[1]:c)
      ring=next
@@ -92,18 +94,18 @@ export function treeStation(){
   ['#193456','#135968','#169eae','#70eadc','#ffe48b']]
  function leaf(p,q,w,k,lift=.13,detail=false){
    const pal=greens[k],axis=unit(sub(q,p)),side=unit(cross(axis,[0,1,0]))
-   const mid=(t,h)=>add(add(p,sub(q,p),t),[0,h,0])
+   const mid=(t,h)=>addScaled(addScaled(p,sub(q,p),t),[0,h,0])
    const spine=[p,mid(.31,lift),mid(.68,lift*.81),q]
    for(const s of [-1,1]){
-     const edge=[p,add(mid(.29,lift+w*.34),side,s*w),add(mid(.67,lift*.86+w*.24),side,s*w*.8),q]
+     const edge=[p,addScaled(mid(.29,lift+w*.34),side,s*w),addScaled(mid(.67,lift*.86+w*.24),side,s*w*.8),q]
      tri(p,edge[1],spine[1],pal[0],pal[2],pal[1])
      tri(spine[1],edge[1],spine[2],pal[1],pal[2],pal[s<0?2:1])
      tri(edge[1],edge[2],spine[2],pal[2],pal[3],pal[s<0?2:1])
      tri(spine[2],edge[2],q,pal[2],pal[3],pal[4])
      if(detail){
-       for(let j=0;j<3;j++)quad(edge[j],edge[j+1],add(edge[j+1],side,-s*.022),add(edge[j],side,-s*.022),pal[4])
-       tri(mid(.25,lift*.73-.02),add(edge[2],[0,-.012,0]),mid(.32,lift-.016),pal[3])
-       tri(mid(.46,lift*.84-.018),add(edge[2],side,-s*.24*w),mid(.54,lift*.8-.014),pal[4])
+       for(let j=0;j<3;j++)quad(edge[j],edge[j+1],addScaled(edge[j+1],side,-s*.022),addScaled(edge[j],side,-s*.022),pal[4])
+       tri(mid(.25,lift*.73-.02),addScaled(edge[2],[0,-.012,0]),mid(.32,lift-.016),pal[3])
+       tri(mid(.46,lift*.84-.018),addScaled(edge[2],side,-s*.24*w),mid(.54,lift*.8-.014),pal[4])
      }
    }
    if(detail)line(spine,.016,'#ffd275',4)
@@ -242,10 +244,10 @@ export function treeStation(){
    // Subtle recessed cab driver seat & dash silhouette inside the wraparound glass.
    for(const k of [-1,1]){
      const a=profiles[5][3+k],b=profiles[5][3],c=profiles[6][3+k],d=profiles[6][3]
-     const mix=(p,q,t,off=.009)=>add(add(p,sub(q,p),t),[s*off,0,0])
+     const mix=(p,q,t,off=.009)=>addScaled(addScaled(p,sub(q,p),t),[s*off,0,0])
      // Dark cockpit silhouette behind specular reflections.
      const p0=mix(a,b,.32,.003),p1=mix(a,b,.64,.003),p2=mix(c,d,.78,.003),p3=mix(c,d,.46,.003)
-     quad(p0,p1,add(p1,[0,.42,0]),add(p0,[0,.38,0]),'#0e1c36','#102440','#183254','#0d1d38')
+     quad(p0,p1,addScaled(p1,[0,.42,0]),addScaled(p0,[0,.38,0]),'#0e1c36','#102440','#183254','#0d1d38')
      // Planar cyan-mint specular streaks + translucent glass sheen.
      quad(mix(a,b,.14),mix(a,b,.44),mix(c,d,.84),mix(c,d,.65),'#3be4ec','#82f7fc','#3e8cb5','#2c6a96')
      tri(mix(a,b,.58),mix(a,b,.69),mix(c,d,.93),'#a6ffff','#94f4f0','#316188')
@@ -269,7 +271,7 @@ export function treeStation(){
      // Specular top-left glint + subtle translucent headlamp bloom halo.
      gem(...point(.852,12.64,k*.94-.045),.038,.038,.038,'#ffffff')
      const hc=point(.86,12.58,k*.94)
-     tdisc(hc,seq(10,a=>[hc[0],hc[1]+.31*cos(a),hc[2]+.31*sin(a)]),'#fff49e','#ff9e2c')
+     tdisc(hc,aroundCircle(10,a=>[hc[0],hc[1]+.31*cos(a),hc[2]+.31*sin(a)]),'#fff49e','#ff9e2c')
    }
    // Recessed lower nose vent grille between the headlamps.
    for(let j=-2;j<=2;j++)box(...point(.75,12.44+j*.055,0),.06,.024,.64,ink)
@@ -365,7 +367,7 @@ export function treeStation(){
      const a=x+j*.762
      lamp(a,13.97,61.418,.06,.062,.05,[aqua,gold,'#ff306b'][Math.abs(j)%3])
      rod([a,14.27,61.015],[a,14.11,61.015],.019)
-     line(seq(10,t=>[a+.086*cos(t),14.023+.086*sin(t),61.015]).concat([[a+.086,14.023,61.015]]),.016,'#ffbc42',4)
+     line(aroundCircle(10,t=>[a+.086*cos(t),14.023+.086*sin(t),61.015]).concat([[a+.086,14.023,61.015]]),.016,'#ffbc42',4)
      box(a,12.986,61.388,.709,.578,.066,j%2?'#e8445d':'#ef7056')
      box(a,12.573,61.239,.704,.052,.447,j%2?'#921852':'#b2244f')
    }
@@ -373,7 +375,7 @@ export function treeStation(){
    rod([x-.88,14.27,58.96],[x+.88,14.27,58.96],.028)
    for(const u of [-.55,0,.55]){
      rod([x+u,14.27,58.96],[x+u,14.09,58.96],.017)
-     line(seq(10,t=>[x+u+.082*cos(t),14.005+.082*sin(t),58.96]).concat([[x+u+.082,14.005,58.96]]),.015,'#ffca4b',4)
+     line(aroundCircle(10,t=>[x+u+.082*cos(t),14.005+.082*sin(t),58.96]).concat([[x+u+.082,14.005,58.96]]),.015,'#ffca4b',4)
    }
    for(const j of [-1,1])rod([x+j*2.66,13.19,61.02],[x+j*2.66,14.27,61.02],.026)
    // Seated interior commuters on the far bench (z=61.0, completely clear of aisle & doors, visible through open doorways!).
@@ -437,10 +439,10 @@ export function treeStation(){
      for(let j=0;j<5;j++)for(let i=-1;i<=1;i++){
        const p=f(3.93+i*.46,.178-.022*Math.abs(j-2),.23+j*.13)
        gem(...p,.082*r,.09*r,.082*r,'#ffb018')
-       gem(...add(p,[-.04*r,.018*r,-.036*r]),.05*r,.054*r,.044*r,'#fffdc2')
+       gem(...addScaled(p,[-.04*r,.018*r,-.036*r]),.05*r,.054*r,.044*r,'#fffdc2')
      }
      // Soft translucent peach-gold aura radiating from the split seed core.
-     if(!deep)tdisc(f(3.93,.22,.48),seq(10,a=>add(f(3.93,.22,.48),[.34*r*cos(a),.42*r*sin(a),-.14*r*cos(a)])),'#fff6a6','#ff7a8a')
+     if(!deep)tdisc(f(3.93,.22,.48),aroundCircle(10,a=>addScaled(f(3.93,.22,.48),[.34*r*cos(a),.42*r*sin(a),-.14*r*cos(a)])),'#fff6a6','#ff7a8a')
    }
    for(let i=0;i<3;i++)leaf(stem,f(i*2.1+.42,.365,.24),.152*r,1,.064*r,split)
    // Tiny brass tip cup and glowing lime-mint status drop light.
@@ -460,7 +462,7 @@ export function treeStation(){
      [12.185,.308,.308,mul],[12.312,.274,.274,'#803652'],[12.345,.276,.276,'#ffbe35'],[12.375,.236,.236,gold]
    ],12)
    // True sculpted 24-vertex fluted plum shaft with alternating deep aubergine valleys and ruby-plum ridges.
-   const flutePaint=seq(24,(_,i)=>i%2?['#321233','#3d153a','#2b102d','#461842'][(i>>1)%4]:['#8f3252','#b34462','#792648','#9e3a58'][(i>>1)%4])
+   const flutePaint=aroundCircle(24,(_,i)=>i%2?['#321233','#3d153a','#2b102d','#461842'][(i>>1)%4]:['#8f3252','#b34462','#792648','#9e3a58'][(i>>1)%4])
    const flBot=fhoop(x,12.375,55.63,.234,.234,24,.068),flMid=fhoop(x,14.2,55.79,.23,.23,24,.068),flTop=fhoop(x,16.07,55.954,.234,.234,24,.068)
    band(flBot,flMid,flutePaint,flutePaint);band(flMid,flTop,flutePaint,flutePaint)
    // Golden botanical capital collar & flared brass rings.
@@ -474,8 +476,8 @@ export function treeStation(){
      const t=i*tau/6+.3,ca=cos(t),sa=sin(t)
      const b0=[x+.24*ca,16.16,55.96+.24*sa],m0=[x+.42*ca,16.32,55.96+.42*sa],tip=[x+.49*ca,16.46,55.96+.49*sa]
      const side=[-sa*.095,0,ca*.095]
-     tri(b0,add(m0,side),tip,'#c25d22','#ffd24c','#fff296')
-     tri(b0,tip,add(m0,side,-1),'#994124','#fff296','#ffaa2b')
+     tri(b0,addScaled(m0,side),tip,'#c25d22','#ffd24c','#fff296')
+     tri(b0,tip,addScaled(m0,side,-1),'#994124','#fff296','#ffaa2b')
    }
    for(let i=0;i<10;i++){
      const t=i*tau/10
@@ -488,7 +490,7 @@ export function treeStation(){
      // Brass pipe-clamp collars securing the sap pipes along the fluted shaft.
      for(const cy of [13.05,14.55,15.72])gem(...p(cy,.264),.034,.034,.034,'#ffbd3a')
      if(j>0&&x!==-10.5)continue
-     const q=y=>add(p(y,.236),[-.107*v,0,.107*u])
+     const q=y=>addScaled(p(y,.236),[-.107*v,0,.107*u])
      for(let k=0;k<3;k++){
        const y=13.52+k*.526
        line([q(y),q(y+.053),q(y+.398),q(y+.454)],[.018,.066,.066,.014],gold)
@@ -499,16 +501,16 @@ export function treeStation(){
    for(const s of [-1,1]){
      const arm=[[x,16.05,55.94],[x+.35*s,16.65,56.13],[x+.94*s,17.07,56.22],[x+1.92*s,17.33,56.39],[x+3.49*s,17.41,56.43]]
      line(arm,[.212,.18,.154,.13,.098],brass,7)
-     line(arm.map(p=>add(p,[0,-.108,-.07])),.028,'#ffe28f',4)
+     line(arm.map(p=>addScaled(p,[0,-.108,-.07])),.028,'#ffe28f',4)
      for(let k=0;k<4;k++){
        const a=arm[k+1]
-       leaf(a,add(a,[s*(1.08+.15*cos(k)),k===0?-.58:-.72-.16*sin(x+k),k%2?-.86:1.45]),.65,k===0?2:(k+Number(s>0))%2,.17,true)
-       leaf(a,add(a,[s*.9,-.4,1.95]),.74,k%2?0:3,.22,k<2)
+       leaf(a,addScaled(a,[s*(1.08+.15*cos(k)),k===0?-.58:-.72-.16*sin(x+k),k%2?-.86:1.45]),.65,k===0?2:(k+Number(s>0))%2,.17,true)
+       leaf(a,addScaled(a,[s*.9,-.4,1.95]),.74,k%2?0:3,.22,k<2)
      }
      // Lush upper canopy frond arches fanning cleanly overhead above head clearance.
-     leaf(arm[2],add(arm[2],[s*2.22,-.64,-.36]),.75,3,.36,true)
-     leaf(arm[1],add(arm[1],[s*.96,-.76,-.82]),.58,1,.26,true)
-     leaf(arm[3],add(arm[3],[s*1.35,-.52,-1.05]),.62,0,.22,true)
+     leaf(arm[2],addScaled(arm[2],[s*2.22,-.64,-.36]),.75,3,.36,true)
+     leaf(arm[1],addScaled(arm[1],[s*.96,-.76,-.82]),.58,1,.26,true)
+     leaf(arm[3],addScaled(arm[3],[s*1.35,-.52,-1.05]),.62,0,.22,true)
    }
    for(const s of [-1,1]){
      const a=[x,16.5,59.5+s*3.5]
@@ -654,7 +656,7 @@ export function treeStation(){
  tquad([K-.125,14.42,Z-.31],[K-.125,14.42,Z+.45],[K-.125,14.69,Z+.45],[K-.125,14.69,Z-.31],'#8bf5e2','#c6fff5','#ffffff','#a2f7e8')
  tquad([K-.125,14.69,Z-.31],[K-.125,14.69,Z+.45],[K+.04,14.69,Z+.45],[K+.04,14.69,Z-.31],'#ffffff','#e4fffb','#99f2e0','#a8f7e6')
  // Hanging Yolk egg-shell souvenir charm on a golden ring hook.
- line(seq(8,t=>[K-.087,14.81+.042*sin(t),Z-.403+.042*cos(t)]).concat([[K-.087,14.81,Z-.361]]),.009,gold,4)
+ line(aroundCircle(8,t=>[K-.087,14.81+.042*sin(t),Z-.403+.042*cos(t)]).concat([[K-.087,14.81,Z-.361]]),.009,gold,4)
  rod([K-.087,14.77,Z-.403],[K-.087,14.603,Z-.403],.011,gold)
  gem(K-.087,14.567,Z-.403,.076,.094,.078,'#ff9519')
  gem(K-.087,14.512,Z-.403,.086,.068,.082,cream)
@@ -704,7 +706,7 @@ export function treeStation(){
    loft(x,z,[[13.31,.124,.104,'#b56442'],[13.397,.204,.148,'#fff0b4'],[13.531,.226,.158,'#fff6cb']],12)
    for(let i=0;i<5;i++)gem(x-.14+i*.07,13.41+.04*(i%2),z-.142,.024,.024,.018,'#c87246')
    const eggs=hoop(x,13.531,z,.226,.158,12)
-   eggs.forEach((p,i)=>tri(p,eggs[(i+1)%12],add(p,[0,.048+(i%2)*.044,0]),cream))
+   eggs.forEach((p,i)=>tri(p,eggs[(i+1)%12],addScaled(p,[0,.048+(i%2)*.044,0]),cream))
    orb(x,13.603,z,.194,.204,.145,'#fc8918','#9a3221','#fff564')
    orb(x-.036,13.806,z-.031,.248,.18,.176,'#fd9c20','#d4511a','#fff488')
    for(const s of [-1,1]){
@@ -713,7 +715,7 @@ export function treeStation(){
      const hand=[x+s*.298,13.728+.152*s,z-.098]
      line([[x+s*.128,13.584,z],[x+s*.238,13.634,z-.057],hand],[.069,.058,.042],yellow)
      gem(...hand,.066,.077,.064,'#ffb21a')
-     for(let i=-1;i<=1;i++)rod(hand,add(hand,[.062*i,.088-.021*i*i,-.036]),.018,'#ffc431',5)
+     for(let i=-1;i<=1;i++)rod(hand,addScaled(hand,[.062*i,.088-.021*i*i,-.036]),.018,'#ffc431',5)
    }
    gem(x-.114,13.743,z-.192,.106,.075,.04,'#711d2d')
    gem(x-.122,13.715,z-.216,.066,.029,.025,'#fa4c67')
@@ -767,15 +769,15 @@ export function treeStation(){
      line([[x+s*.174,12.632,z],b,hand],[.11,.082,.066],['#491d44','#9a2747','#831b4e','#631e4e'])
      // Golden braided shoulder epaulettes & brass cuff rings.
      gem(x+s*.205,12.67,z,.075,.042,.085,'#ffc53c')
-     rod(add(hand,sub(b,hand),.21),add(hand,sub(b,hand),.31),.076,'#f8b32e')
+     rod(addScaled(hand,sub(b,hand),.21),addScaled(hand,sub(b,hand),.31),.076,'#f8b32e')
      gem(...hand,.084,.087,.073,'#455abb')
-     if(s>0)rod(hand,add(hand,[.118,.06,-.052]),.029,'#7c92f2')
+     if(s>0)rod(hand,addScaled(hand,[.118,.06,-.052]),.029,'#7c92f2')
      else{
-       const pad=add(hand,[-.098,-.198,-.042])
+       const pad=addScaled(hand,[-.098,-.198,-.042])
        rod(hand,pad,.027,gold)
-       rod(add(pad,[.024,0,.038]),add(pad,[-.024,0,-.038]),.145,brass,12)
-       rod(add(pad,[-.024,0,-.038]),add(pad,[-.031,0,-.05]),.118,'#7cff4a',12)
-       gem(...add(pad,[-.046,.028,-.06]),.03,.068,.026,'#dcffa0')
+       rod(addScaled(pad,[.024,0,.038]),addScaled(pad,[-.024,0,-.038]),.145,brass,12)
+       rod(addScaled(pad,[-.024,0,-.038]),addScaled(pad,[-.031,0,-.05]),.118,'#7cff4a',12)
+       gem(...addScaled(pad,[-.046,.028,-.06]),.03,.068,.026,'#dcffa0')
      }
    }
    loft(x,z,[[12.248,.224,.17,'#311631'],[12.283,.236,.174,'#b5394c'],[12.408,.196,.156,'#77173c'],[12.453,.195,.156,gold],[12.63,.234,.154,'#972856'],[12.682,.15,.134,'#ffbe36']],10)
@@ -842,9 +844,9 @@ export function treeStation(){
      const hand=s>0?[x+.14,12.88,z+.24]:[x-.12,12.72,z-.24]
      line([[x,13.16,z+s*.16],[x+.04*s,12.96,z+s*.24],hand],[.064,.052,.042],'#6b8f38')
      if(s>0){
-       rod(hand,add(hand,[.02,.18,.04]),.012,'#a4e64c',4)
-       leaf(add(hand,[.02,.12,.03]),add(hand,[.12,.22,.1]),.045,1,.02)
-       gem(...add(hand,[.02,.21,.04]),.034,.044,.034,'#e8ff7a')
+       rod(hand,addScaled(hand,[.02,.18,.04]),.012,'#a4e64c',4)
+       leaf(addScaled(hand,[.02,.12,.03]),addScaled(hand,[.12,.22,.1]),.045,1,.02)
+       gem(...addScaled(hand,[.02,.21,.04]),.034,.044,.034,'#e8ff7a')
      }
    }
    // Moss-green explorer tunic & ochre mantle.

@@ -6,10 +6,11 @@ import {OUT} from './landscape-kit.mjs'
 import {moonRow,flaps} from './hour-show.mjs'
 import {ribbon,fall} from '../render/water.mjs'
 import {crowd} from '../people/travellers.mjs'
+import {randomAt2} from '../core/random.mjs'
 
 export const DOORS=[-8.8,-5.2,-1.8,1.8,5.2,8.8].map(u=>18+u)
-const h=(a,b=0)=>{const t=Math.sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)}
-const pick=(list,a,b)=>list[Math.floor(h(a,b)*list.length)]
+
+const pick=(list,a,b)=>list[Math.floor(randomAt2(a,b)*list.length)]
 const EAST=Math.PI/2
 
 export function rail(){
@@ -26,9 +27,9 @@ export function rail(){
  const stones=(x0,z0,x1,z1,y0,y1,tones,cap)=>{ // a low dry rock wall with a smooth seat on top
   const len=Math.hypot(x1-x0,z1-z0),u=(x1-x0)/len,v=(z1-z0)/len,a=Math.atan2(v,u),rows=2,rh=(y1-.09-y0)/rows
   for(let r=0;r<rows;r++)for(let t=-r*.25,i=0;t<len-.05;i++){
-   const w=.45+h(x0+i,z0+r)*.45,s=Math.max(0,t),e=Math.min(len,t+w),m=(s+e)/2;t=e
+   const w=.45+randomAt2(x0+i,z0+r)*.45,s=Math.max(0,t),e=Math.min(len,t+w),m=(s+e)/2;t=e
    if(e-s<.1)continue
-   box(x0+u*m,y0+rh*(r+.5),z0+v*m,e-s-.03,rh-.02,.4+h(i,r+z0)*.14,pick(tones,x0+i*3,z0+r),0,a,0)
+   box(x0+u*m,y0+rh*(r+.5),z0+v*m,e-s-.03,rh-.02,.4+randomAt2(i,r+z0)*.14,pick(tones,x0+i*3,z0+r),0,a,0)
   }
   box((x0+x1)/2,y1-.045,(z0+z1)/2,len+.06,.09,.54,cap,0,a,0)
  }
@@ -131,7 +132,7 @@ export function rail(){
 
  // ---- platform ends: a buffer planter, and a railing beside the line north of the platform ----
  for(let z=35.6;z<54;z+=2)place('guard_out','out',66.6,0,z+.4,EAST)
- for(let z=36;z<54;z+=1.6){place(pick(['shrub_a','shrub_c','boulder_c'],z,3),'out',63+h(z)*2.4,0,z,h(z,2)*6,.55+h(z,4)*.3);place('tuft','out',61.6+h(z,5)*3.6,0,z+.8,h(z,6)*6,1.4)}
+ for(let z=36;z<54;z+=1.6){place(pick(['shrub_a','shrub_c','boulder_c'],z,3),'out',63+randomAt2(z)*2.4,0,z,randomAt2(z,2)*6,.55+randomAt2(z,4)*.3);place('tuft','out',61.6+randomAt2(z,5)*3.6,0,z+.8,randomAt2(z,6)*6,1.4)}
 
  // ---- two garden terraces, 0.3 m up, behind low rock walls ----
  const terrace=(x0,x1,z0,z1,tones,joint,rock,cap,gaps)=>{
@@ -157,25 +158,25 @@ export function rail(){
  const brook=[[41.3,34.5],[43,34.2],[45.5,34.6],[48,33.9],[51,34.4],[53.5,33.9],[56,34.6],[58.4,34.3],[60.2,34.3]]
  ribbon({level:'0',y:.04,path:brook,w:1.2,speed:.7,tone:'spring',foam:.25})
  for(let i=1;i<brook.length;i++){const [ax,az]=brook[i-1],[bx,bz]=brook[i]
-  for(let t=0;t<1;t+=.19)for(const s of [-1,1]){const x=ax+(bx-ax)*t,z=az+(bz-az)*t+s*(.7+h(x,s)*.16);if(x>57.7&&x<60.8||Math.abs(x-51)<1.45)continue
-   put('stone',x,.05,z,.26+h(x,z)*.32,.12+h(z,x)*.16,.22+h(x,7)*.24,pick([...rocks,'#b39cb0'],x,z),0,h(x,z)*6,0)}}
+  for(let t=0;t<1;t+=.19)for(const s of [-1,1]){const x=ax+(bx-ax)*t,z=az+(bz-az)*t+s*(.7+randomAt2(x,s)*.16);if(x>57.7&&x<60.8||Math.abs(x-51)<1.45)continue
+   put('stone',x,.05,z,.26+randomAt2(x,z)*.32,.12+randomAt2(z,x)*.16,.22+randomAt2(x,7)*.24,pick([...rocks,'#b39cb0'],x,z),0,randomAt2(x,z)*6,0)}}
  // the path crosses on a slab
  slab(57.8,60.8,33.4,35.2,.05,.1,'#dcc4c2');for(const x of [57.9,60.7])slab(x-.08,x+.08,33.3,35.3,.1,.22,'#6d4a7a')
  // it ends in a grate under the platform
  slab(60.2,60.8,33.55,35.05,.02,.07,'#2c2348');for(let z=33.65;z<35;z+=.2)slab(60.22,60.78,z,z+.06,.07,.09,gold)
  // and starts from a spout in the rock by the building
- for(const [x,y,z,s,c] of [[41,0,33.3,1.5,'#6d4a7a'],[40.9,0,35.9,1.8,'#5d3b86'],[40.7,1,34.5,1.7,'#8b5a8e']])put('stone',x,y+s*.42,z,s,s*1.15,s*1.1,c,0,h(x,z)*3,0)
+ for(const [x,y,z,s,c] of [[41,0,33.3,1.5,'#6d4a7a'],[40.9,0,35.9,1.8,'#5d3b86'],[40.7,1,34.5,1.7,'#8b5a8e']])put('stone',x,y+s*.42,z,s,s*1.15,s*1.1,c,0,randomAt2(x,z)*3,0)
  slab(40.8,41.85,34.2,34.8,1.28,1.42,'#b39cb0')
  fall({level:'0',from:[41.85,1.4,34.5],to:[42.5,.05,34.5],w:.55,tone:'spring'})
  for(const [n,x,z,s] of [['reed',42.6,33.3,1],['reed',43.8,35.5,1.1],['reed',47,35.4,.8],['reed',55,33.1,.9],['reed',57,35.6,1],['tuft',45,33.2,1.6],['tuft',53,35.6,1.5],['tuft',49,33,1.3]])place(n,'out',x,0,z,x,s)
 
  // ---- tables and planting ----
- for(const [x,z] of [[47.6,24.4],[54.4,25.2],[50.6,28.8]])place('picnic_out','out',x,.014,z,h(x,z)*6)
- for(const [x,z] of [[48,40.6],[54.3,41.2],[47.8,46.8],[54.2,47]])place('picnic_out','out',x,.014,z,h(x,z)*6)
+ for(const [x,z] of [[47.6,24.4],[54.4,25.2],[50.6,28.8]])place('picnic_out','out',x,.014,z,randomAt2(x,z)*6)
+ for(const [x,z] of [[48,40.6],[54.3,41.2],[47.8,46.8],[54.2,47]])place('picnic_out','out',x,.014,z,randomAt2(x,z)*6)
  // raised beds in the terrace corners, one small tree each
  for(const [x,z,n,s] of [[46.2,30.2,'otree_b',.5],[56.3,30.2,'shrub_b',.8],[46.2,23,'shrub_a',.8],[46.3,49.2,'otree_b',.55],[56.2,49.2,'otree_c',.45],[56.3,38.5,'shrub_c',.7]]){
   slab(x-.8,x+.8,z-.8,z+.8,0,.36,'#6d4a7a');slab(x-.72,x+.72,z-.72,z+.72,.36,.4,soil)
-  place(n,'out',x,.38,z,h(x,z)*6,s);for(let i=0;i<4;i++)place('tuft','out',x+(i%2?.6:-.6),.38,z+(i<2?.6:-.6),i,1)
+  place(n,'out',x,.38,z,randomAt2(x,z)*6,s);for(let i=0;i<4;i++)place('tuft','out',x+(i%2?.6:-.6),.38,z+(i<2?.6:-.6),i,1)
  }
  // coral garden: a branching sculpture in a bed of its own
  const branch=(x,y,z,dx,dz,len,r,c,n)=>{const q=[x+dx*len,y+len,z+dz*len];beam([x,y,z],q,r,c);if(n){for(const s of [-1,1])branch(...q,dx+s*.55,dz+s*.3*(n%2?1:-1),len*.74,r*.68,c,n-1)}else put('stone',...q,r*2.6,r*2.6,r*2.6,'#ffd0c0',0,0,0,true)}
@@ -202,15 +203,15 @@ export function rail(){
   for(let k=0;k<=8;k++){const z=z0+w*k/8;beam([x+.06,.5,z0+w*k/8],[x+.06,3.1,Math.min(z1,z+1.5)],.035,'#c67a50');beam([x+.06,.5,z],[x+.06,3.1,Math.max(z0,z-1.5)],.035,'#c67a50')}
   // an arched cap
   for(let k=0;k<8;k++){const P=i=>[x+.06,3.2+.55*Math.sin(Math.PI*i/8),z0+w*i/8];beam(P(k),P(k+1),.08,'#f0bd55')}
-  for(let k=0;k<46;k++){const u=h(k,z0),v=h(z0,k),z=z0+.25+u*(w-.5),y=.6+v*v*2.9+Math.sin(u*9)*.2
-   put('stone',x+.14,y,z,.12,.22+h(k)*.22,.3+h(k,3)*.3,h(k,5)>.5?OUT.moss2:OUT.moss,h(k,6)*2,0,0)
+  for(let k=0;k<46;k++){const u=randomAt2(k,z0),v=randomAt2(z0,k),z=z0+.25+u*(w-.5),y=.6+v*v*2.9+Math.sin(u*9)*.2
+   put('stone',x+.14,y,z,.12,.22+randomAt2(k)*.22,.3+randomAt2(k,3)*.3,randomAt2(k,5)>.5?OUT.moss2:OUT.moss,randomAt2(k,6)*2,0,0)
    if(k%6===0)put('stone',x+.24,y+.1,z,.16,.16,.16,k%12?OUT.pink:'#ffd98a',0,0,0,k%18===0)}
  }
 
  // ---- garden strips south of the walk and along the building ----
- for(let x=41.5;x<57;x+=1.7){if(x>48.6&&x<53.6)continue;const z=(x<46.4?7.6:11.4)-h(x)*1.2;place(pick(['shrub_a','shrub_b','shrub_c','boulder_c'],x,1),'out',x,0,z,h(x,3)*6,.6+h(x,4)*.35);place('tuft','out',x+.8,0,z+.7,h(x,5)*6,1.3)}
- for(const [x,z,s] of [[45,5,.75],[52,3.4,.9],[48,9,.55],[55.5,7.5,.6]])place('otree_b','out',x,0,z,h(x)*6,s)
- for(let z=23.1;z<53;z+=2.1){if(z>32.5&&z<36.5)continue;place(pick(['shrub_a','shrub_c','boulder_c'],z,8),'out',42.3+h(z)*1.2,0,z,h(z)*6,.6+h(z,9)*.4);place('tuft','out',43.9,0,z+1,z,1.4)}
- for(let x=43;x<60;x+=1.9)place(pick(['shrub_a','shrub_b','boulder_b'],x,11),'out',x,0,52.8+h(x)*1.6,h(x,12)*6,.7+h(x,13)*.5)
- for(const z of [23,27.5,39.5,47.5])place('tuft','out',59.2+h(z)*.4,0,z,z,1.2)
+ for(let x=41.5;x<57;x+=1.7){if(x>48.6&&x<53.6)continue;const z=(x<46.4?7.6:11.4)-randomAt2(x)*1.2;place(pick(['shrub_a','shrub_b','shrub_c','boulder_c'],x,1),'out',x,0,z,randomAt2(x,3)*6,.6+randomAt2(x,4)*.35);place('tuft','out',x+.8,0,z+.7,randomAt2(x,5)*6,1.3)}
+ for(const [x,z,s] of [[45,5,.75],[52,3.4,.9],[48,9,.55],[55.5,7.5,.6]])place('otree_b','out',x,0,z,randomAt2(x)*6,s)
+ for(let z=23.1;z<53;z+=2.1){if(z>32.5&&z<36.5)continue;place(pick(['shrub_a','shrub_c','boulder_c'],z,8),'out',42.3+randomAt2(z)*1.2,0,z,randomAt2(z)*6,.6+randomAt2(z,9)*.4);place('tuft','out',43.9,0,z+1,z,1.4)}
+ for(let x=43;x<60;x+=1.9)place(pick(['shrub_a','shrub_b','boulder_b'],x,11),'out',x,0,52.8+randomAt2(x)*1.6,randomAt2(x,12)*6,.7+randomAt2(x,13)*.5)
+ for(const z of [23,27.5,39.5,47.5])place('tuft','out',59.2+randomAt2(z)*.4,0,z,z,1.2)
 }

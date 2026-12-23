@@ -5,6 +5,8 @@ import m10RoughUrl from '../../../assets/materials/canopy-dining/m10-compass-mos
 import m10FieldUrl from '../../../assets/materials/canopy-dining/m10-jade-field-256.webp?inline'
 import {ctx, sin, cos, tau} from '../../core/scene-context.mjs'
 import {seats} from '../../building/fittings.mjs'
+import {addScaled,mixPoints} from '../../core/points.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 export function canopyDining(){
  const Y=ctx.D.levels['1']+.08, both=[-1,1]
@@ -15,8 +17,8 @@ export function canopyDining(){
  const make=()=>({p:[],c:[]}), deck=make(),roof=make(),cast=make(),glaze=make(),chairMesh=make(),chairSites=[],colors=new Map()
  let dst=deck
  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i,tau*i/n))
- const add=(a,b,f=1)=>a.map((v,i)=>v+b[i]*f)
- const at=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+ 
+ 
  const ray=(a,r=1,h=0)=>[r*cos(a),h,r*sin(a)]
  function vertex([x,y,z],c,k){
     if(!colors.has(c))colors.set(c,new T.Color(c))
@@ -39,7 +41,7 @@ export function canopyDining(){
        if(!u)u=Math.abs(v.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0)
        const w=v.clone().cross(u).normalize()
        u=w.clone().cross(v)
-       const section=seq(n,(_,t)=>add(p,u.clone().multiplyScalar(cos(t)).addScaledVector(w,sin(t)).toArray(),r[i]??r))
+       const section=seq(n,(_,t)=>addScaled(p,u.clone().multiplyScalar(cos(t)).addScaledVector(w,sin(t)).toArray(),r[i]??r))
        if(last)for(let j=0;j<n;j++){
           const l=(j+1)%n
           quad(last[j],last[l],section[l],section[j],j===0?B:A,j===n-1?B:A,j===n-1?B:A,j===0?B:A,.82+.2*cos(tau*(j+.4)/n))
@@ -86,8 +88,8 @@ export function canopyDining(){
  function blade(a,b,w,curve,A,B,C){
     let prev=[a,a,a]
     for(const t of [.31,.62,.83,1]){
-       const f=t===1?0:sin(t*3.142),m=at(a,b,t),p=add(m,curve,.52*f)
-       const row=[add(p,w,-f),add(m,curve,f),add(p,w,f)]
+       const f=t===1?0:sin(t*3.142),m=mixPoints(a,b,t),p=addScaled(m,curve,.52*f)
+       const row=[addScaled(p,w,-f),addScaled(m,curve,f),addScaled(p,w,f)]
        for(let j=0;j<2;j++){
           const l=j?B:A,r=j?C:B
           if(t>.31)tri(prev[j],prev[j+1],row[j],l,r,l,.58+.55*t)
@@ -102,17 +104,17 @@ export function canopyDining(){
     for(let i=0;i<=21;i++){
        const t=i*.34,q=r*(1-i/27)
        const v=[p[0]+s*r*.52*(1-cos(t)*q/r),p[1]+r*1.52+q*sin(t),p[2]+.81*(r-q*cos(t))]
-       const w=[.6*s*cos(t),-sin(t),.8*cos(t)],tip=add(v,w,-r*(.5-i*.015))
-       const a=at(prev,v,.7)
-       quad(prev,v,add(tip,[0,.038,0]),add(a,w,-r*.18),'#528331',lime,sun,'#83bc20')
-       tri(prev,v,add(a,w,r*.19),teal,'#94c525',lime)
+       const w=[.6*s*cos(t),-sin(t),.8*cos(t)],tip=addScaled(v,w,-r*(.5-i*.015))
+       const a=mixPoints(prev,v,.7)
+       quad(prev,v,addScaled(tip,[0,.038,0]),addScaled(a,w,-r*.18),'#528331',lime,sun,'#83bc20')
+       tri(prev,v,addScaled(a,w,r*.19),teal,'#94c525',lime)
        prev=v
     }
  }
  function flower(p,r,t){
     for(let j=0;j<5;j++){
-       const a=t+tau*j/5,b=add(p,ray(a,r,.16*r))
-       const v=add(p,ray(a+.51,r*.66,.29*r)),m=add(p,ray(a-.38,r*.71,.21*r))
+       const a=t+tau*j/5,b=addScaled(p,ray(a,r,.16*r))
+       const v=addScaled(p,ray(a+.51,r*.66,.29*r)),m=addScaled(p,ray(a-.38,r*.71,.21*r))
        tri(p,v,b,berry,pink,milk);tri(p,b,m,coral,'#ffd5e4','#fd3896')
     }
     gem(p,r*.27,r*.41,honey,gold,sun,1,5)
@@ -142,25 +144,25 @@ export function canopyDining(){
     // Inner 6-petal luminous rosette cradling the turquoise chandelier crystal core.
     for(let i=0;i<6;i++){
        const a=i*tau/6+.31
-       blade(add(p,ray(a,.09*r,-.04*r)),add(p,ray(a+.28,.56*r,-.14*r)),ray(a+1.57,.16*r,.03*r),[0,-.11*r,0],coral,amber,sun)
+       blade(addScaled(p,ray(a,.09*r,-.04*r)),addScaled(p,ray(a+.28,.56*r,-.14*r)),ray(a+1.57,.16*r,.03*r),[0,-.11*r,0],coral,amber,sun)
     }
     // Faceted central turquoise briolette crystal + golden calyx prongs + 4 orbiting aqua shards.
     turn(p,[[-.56*r,0,milk],[-.42*r,.135*r,'#c8ffff'],[-.27*r,.18*r,aqua],[-.11*r,.128*r,'#05d7cd'],
             [.02*r,.155*r,teal],[.08*r,.245*r,gold],[.12*r,.16*r,bronze]],10)
     for(let i=0;i<6;i++){
        const a=i*tau/6
-       stem([add(p,ray(a,.12*r,.05*r)),add(p,ray(a,.18*r,-.08*r)),add(p,ray(a,.14*r,-.22*r))],[.018,.014,.009],bronze,sun,4)
+       stem([addScaled(p,ray(a,.12*r,.05*r)),addScaled(p,ray(a,.18*r,-.08*r)),addScaled(p,ray(a,.14*r,-.22*r))],[.018,.014,.009],bronze,sun,4)
     }
     for(let i=0;i<4;i++){
-       const a=i*tau/4+.42,q=add(p,ray(a,.25*r,-.35*r-.04*r*sin(i*2)))
-       stem([add(p,ray(a,.14*r,-.04*r)),q],.01,gold,sun,3)
+       const a=i*tau/4+.42,q=addScaled(p,ray(a,.25*r,-.35*r-.04*r*sin(i*2)))
+       stem([addScaled(p,ray(a,.14*r,-.04*r)),q],.01,gold,sun,3)
        gem(q,.052*r,.115*r,teal,aqua,'#d8ffff',1,6)
     }
-    halo(add(p,[0,-.34*r,0]),.46*r,aqua,.28,8)
-    halo(add(p,[0,-.28*r,0]),.52*r,sun,.15,8)
+    halo(addScaled(p,[0,-.34*r,0]),.46*r,aqua,.28,8)
+    halo(addScaled(p,[0,-.28*r,0]),.52*r,sun,.15,8)
     // 18 staggered sweeping golden filaments tipped with glowing apricot pearls.
     for(let i=0;i<18;i++){
-       const a=tau*i/18,b=(d,h)=>add(p,ray(a,d*r,h*r)),q=b(.34+.046*sin(i*13),-.56+.11*sin(i*2.38))
+       const a=tau*i/18,b=(d,h)=>addScaled(p,ray(a,d*r,h*r)),q=b(.34+.046*sin(i*13),-.56+.11*sin(i*2.38))
        stem([b(.09,-.05),b(.23,-.13),b(.31,-.23),q],[.025,.015,.012,.008],honey,sun,4)
        gem(q,.046,.058,honey,sun,milk)
        if(i%3===0){
@@ -206,9 +208,9 @@ export function canopyDining(){
           stem([[-1,.47],[-1.07,.935],[-.68,1.19],[.36,1.215],[1.04,1.127],[1.09,.48]].map(([u,v])=>[x+u,h+.061*u,v]),.088,bronze,gold,6)
           for(let k=0;k<8;k++){
              const q=[x-.833+.23*k,h+.064,1.097]
-             blade(q,add(q,[.284*sin(k),.219+.077*sin(x+k),.193]),[.122,.018,-.016],[0,.143,.104],teal,emerald,lime)
+             blade(q,addScaled(q,[.284*sin(k),.219+.077*sin(x+k),.193]),[.122,.018,-.016],[0,.143,.104],teal,emerald,lime)
              if(k%2===1){
-                const top=add(q,[.152*cos(k),.31+.107*cos(x+k),.15])
+                const top=addScaled(q,[.152*cos(k),.31+.107*cos(x+k),.15])
                 stem([q,top],.017,teal,lime,3)
                 flower(top,.14,k)
              }
@@ -224,9 +226,9 @@ export function canopyDining(){
        const count=near?7:5
        for(let j=0;j<count;j++){
           const a=.1+(2.9/(count-1))*j,b=[x+.87*r*cos(a),h+.07,.15+.59*r*sin(a)]
-          blade(b,add(b,[.36*cos(a),.27+.24*sin(2*j),.24*sin(a)]),[.1,0,.044],[0,.26,.14],teal,'#69b438',lime)
+          blade(b,addScaled(b,[.36*cos(a),.27+.24*sin(2*j),.24*sin(a)]),[.1,0,.044],[0,.26,.14],teal,'#69b438',lime)
           if(j%2){
-             const c=add(b,ray(a,.15,.25+.075*sin(x+j)))
+             const c=addScaled(b,ray(a,.15,.25+.075*sin(x+j)))
              stem([b,c],.021,teal,lime,4);flower(c,.17,a+x)
           }
        }
@@ -254,15 +256,15 @@ export function canopyDining(){
        const a=i*1.61+m*2.66,p=[x,3.8,z]
        for(let j=0;j<leaves;j++){
           const t=a+(tau/leaves)*j
-          const q=add(p,ray(t,1.68+.36*cos(j*7+i),-.38-.285*sin(i+3*j+m)))
+          const q=addScaled(p,ray(t,1.68+.36*cos(j*7+i),-.38-.285*sin(i+3*j+m)))
           q[2]=Math.min(7.42,Math.max(.38,q[2]))
           q[0]=Math.min(20.4,Math.max(-13.35,q[0]))
           blade(p,q,ray(t+1.57,.63,.066),[.07,-.276,.03],j%2?'#1c5678':deep,j%3?emerald:'#238f86',j%3?'#78d4a8':'#e2d476')
           if(j===1&&i<7){
-             const b=add(at(p,q,.7),[0,-.04,0]),c=add(b,[0,-.6-.14*cos(x),0])
+             const b=addScaled(mixPoints(p,q,.7),[0,-.04,0]),c=addScaled(b,[0,-.6-.14*cos(x),0])
              stem([b,c],.012,honey,gold,3)
              gem(c,.086,.176,berry,pink,'#ffbdfd')
-             gem(add(c,[0,-.14,0]),.035,.04,pink,milk)
+             gem(addScaled(c,[0,-.14,0]),.035,.04,pink,milk)
           }
        }
     }
@@ -297,9 +299,9 @@ export function canopyDining(){
  dst=glaze
  for(const [sx,sz,w,a] of [[-9.6,5.2,.68,.085],[-7.9,4.1,.78,.095],[-5.8,3.5,.72,.08],[-2.6,3.8,.66,.065]]){
     const top=[sx-.45,3.82,sz+.55],bot=[sx+.95,.05,sz-.95]
-    quad(add(top,[-w,0,0]),add(top,[w,0,0]),add(bot,[w*1.15,0,0]),add(bot,[-w*1.15,0,0]),sun,sun,amber,amber,a)
-    quad(add(top,[-w*1.7,0,0]),add(top,[-w,0,0]),add(bot,[-w*1.15,0,0]),add(bot,[-w*1.85,0,0]),sun,sun,amber,amber,0)
-    quad(add(top,[w,0,0]),add(top,[w*1.7,0,0]),add(bot,[w*1.85,0,0]),add(bot,[w*1.15,0,0]),sun,sun,amber,amber,0)
+    quad(addScaled(top,[-w,0,0]),addScaled(top,[w,0,0]),addScaled(bot,[w*1.15,0,0]),addScaled(bot,[-w*1.15,0,0]),sun,sun,amber,amber,a)
+    quad(addScaled(top,[-w*1.7,0,0]),addScaled(top,[-w,0,0]),addScaled(bot,[-w*1.15,0,0]),addScaled(bot,[-w*1.85,0,0]),sun,sun,amber,amber,0)
+    quad(addScaled(top,[w,0,0]),addScaled(top,[w*1.7,0,0]),addScaled(bot,[w*1.85,0,0]),addScaled(bot,[w*1.15,0,0]),sun,sun,amber,amber,0)
  }
  dst=roof
  function bell(x,z,y,near=true){
@@ -308,17 +310,17 @@ export function canopyDining(){
     turn(p,[[.03,.216,honey],[.185,.096,gold],[.22,.082,bronze],[.265,0,sun]],n)
     if(near)for(let j=0;j<4;j++){
        const a=tau*j/4+.4
-       tri(add(p,[0,.19,0]),add(p,ray(a,.16,.07)),add(p,ray(a+.55,.16,.07)),bronze,gold,bronze)
+       tri(addScaled(p,[0,.19,0]),addScaled(p,ray(a,.16,.07)),addScaled(p,ray(a+.55,.16,.07)),bronze,gold,bronze)
     }
     for(let j=0;j<n;j++){
-       const a=tau*j/n,hw=Math.PI/n,b=(t,r,h)=>add(p,ray(a+t,r,h))
+       const a=tau*j/n,hw=Math.PI/n,b=(t,r,h)=>addScaled(p,ray(a+t,r,h))
        const m=b(0,.256,-.242),l=b(-hw,.314,-.322),r=b(hw,.314,-.322),tip=b(0,.378,-.39)
        tri(b(-hw,.134,.1),b(hw,.134,.1),m,bronze,honey,sun)
        tri(b(-hw,.134,.1),m,l,honey,sun,'#ff9234');tri(b(hw,.134,.1),m,r,bronze,sun,gold)
        tri(l,m,tip,gold,sun,milk);tri(m,r,tip,sun,honey,sun)
     }
-    gem(add(p,[0,-.356,0]),.196,.192,amber,milk,sun,1,n)
-    if(near)halo(add(p,[0,-.36,0]),.46,amber,.21,6)
+    gem(addScaled(p,[0,-.356,0]),.196,.192,amber,milk,sun,1,n)
+    if(near)halo(addScaled(p,[0,-.36,0]),.46,amber,.21,6)
  }
  // Quiet plain jade tesserae companion floor (M10F #158) with existing aisle-vs-bay vertex shading beneath the flush clockwork & compass medallions.
  const jadeFloor={p:[],c:[],uv:[]}
@@ -348,9 +350,9 @@ export function canopyDining(){
     const n=near?6:4
     for(let k=0;k<n;k++){
        const q=[x-.38+(k/(n-1))*.76,.31,z]
-       blade(q,add(q,[.18*sin(k*2.1),.28+.12*cos(k*1.7),.18*s+.08*cos(k)]),[.09,.015,.03],[0,.14,.05*s],teal,emerald,lime)
+       blade(q,addScaled(q,[.18*sin(k*2.1),.28+.12*cos(k*1.7),.18*s+.08*cos(k)]),[.09,.015,.03],[0,.14,.05*s],teal,emerald,lime)
        if(k%2===0){
-          const top=add(q,[.07*cos(k),.34+.11*sin(k*1.9),.11*s])
+          const top=addScaled(q,[.07*cos(k),.34+.11*sin(k*1.9),.11*s])
           stem([q,top],.013,teal,lime,3)
           flower(top,.125,k*1.3)
        }
@@ -362,7 +364,7 @@ export function canopyDining(){
        const border=u=>[x+u,.006,3.75+s*(1.16+.112*cos(1.698*u))]
        for(let j=-3;j<3;j++){
           const a=border(j*.61667),b=border((j+1)*.61667)
-          quad(a,b,add(b,[0,0,.038]),add(a,[0,0,.038]),honey,gold,bronze,bronze)
+          quad(a,b,addScaled(b,[0,0,.038]),addScaled(a,[0,0,.038]),honey,gold,bronze,bronze)
        }
        const z=3.75+s*2.05
        glow([x,.008,z],2.08,1.61,'#ffac60',.48)
@@ -392,7 +394,7 @@ export function canopyDining(){
     for(let j=0;j<dapples;j++){
        const z=2.45+2.6*(j/dapples),u=x-.97+.34*(z-3.7)+.52*sin(23*j+i*.87)
        const p=[u,.011,z]
-       quad(p,add(p,[.31,0,.048]),add(p,[.42,0,.22]),add(p,[.12,0,.17]),gold,sun,'#ff9f4d',coral,.24+.34*(1+cos(j*8))*.5)
+       quad(p,addScaled(p,[.31,0,.048]),addScaled(p,[.42,0,.22]),addScaled(p,[.12,0,.17]),gold,sun,'#ff9f4d',coral,.24+.34*(1+cos(j*8))*.5)
     }
     dst=deck
  }
@@ -514,7 +516,7 @@ export function canopyDining(){
     stem([c([-.008,.605]),c([.018,.73]),c([.038,.855])],[.011,.009,.006],bronze,sun,3)
     bevel(x,z,.252,.228,.048,[[.37,.95,bronze,coral],[.445,1.01,coral,'#ff9d5c'],[.472,.99,'#d45238','#ffc778']])
     for(const a of both)for(const b of both){
-       const foot=[x+.191*a,.008,z+.181*b],heel=add(foot,[0,.082,0])
+       const foot=[x+.191*a,.008,z+.181*b],heel=addScaled(foot,[0,.082,0])
        stem([foot,heel],[.043,.041],bronze,sun,4)
        stem([heel,[x+.169*a,.394,z+.159*b]],[.041,.061],grape,plum,3)
     }
@@ -525,7 +527,7 @@ export function canopyDining(){
  function napkin(x,z,r){
     const tip=[x,.76+r*1.82,z]
     for(let i=0;i<14;i++){
-       const p=j=>add([x,.762,z],ray(j*tau/14,j%2?r:r*.56))
+       const p=j=>addScaled([x,.762,z],ray(j*tau/14,j%2?r:r*.56))
        tri(tip,p(i),p(i+1),milk,i%2?'#ffe2b4':'#f0b87a',milk,i%2?1:.76)
     }
  }
@@ -539,7 +541,7 @@ export function canopyDining(){
  function table(x,z,i){
     turn([x,0,z],[[.007,.289,bronze],[.075,.272,gold],[.104,.251,bronze],[.356,.087,teal],[.69,.227,jade]],8)
     for(let j=0;j<4;j++){
-       const p=(r,y)=>add([x,y,z],ray(tau*(j+.5)/4,r))
+       const p=(r,y)=>addScaled([x,y,z],ray(tau*(j+.5)/4,r))
        stem([p(.236,.091),p(.081,.37),p(.281,.697)],[.059,.036,.054],bronze,gold,3)
     }
     bevel(x,z,.8,.4,.092,[[.686,.964,plum,berry],[.708,1,berry,coral],[.75,1,coral,gold],[.76,.98,'#fc915b',i%2?'#ffc77d':'#ffb976']])
@@ -558,16 +560,16 @@ export function canopyDining(){
  }
  // Plant-based lunch feasts (implicit botanical ethic, zero slogans).
  function sprout(p,r){
-    const top=add(p,[0,.48*r,0])
+    const top=addScaled(p,[0,.48*r,0])
     stem([p,top],.011,jade,lime,4)
-    for(const s of both)blade(top,add(top,[r*s*.65,r*(.86+.16*s),r*s*.58]),[.25*r,.09*r,-.175*r],[0,r*.35,0],jade,'#8fbd23',lime)
+    for(const s of both)blade(top,addScaled(top,[r*s*.65,r*(.86+.16*s),r*s*.58]),[.25*r,.09*r,-.175*r],[0,r*.35,0],jade,'#8fbd23',lime)
  }
  function burger(x,z,h,hero=false){
     const p=[x,h,z], n=hero?12:10
     turn(p,[[0,.12,honey],[.033,.148,gold],[.051,.149,honey],[.063,.132,gold],[.086,.153,plum],[.116,.148,'#8c2157'],
        [.131,.154,ruby],[.15,.142,berry],[.168,.156,lime],[.186,.168,honey],[.238,.148,'#ff8a20'],[.274,.09,gold],[.282,0,sun]],n)
     for(let i=0;i<n;i++){
-       const a=tau*i/n,f=(t,y,r)=>add(p,ray(a+t,r,y))
+       const a=tau*i/n,f=(t,y,r)=>addScaled(p,ray(a+t,r,y))
        // Ruffled chartreuse-lime leaf lettuce skirt.
        tri(f(-.46,.172,.126),f(.42,.158,.127),f(0,.134+.024*sin(i*4),.188),jade,lime,lime)
        if(i%3===1)tri(f(-.4,.07,.13),f(.44,.07,.133),f(0,.04,.182),gold,sun,'#ffa51e')
@@ -582,7 +584,7 @@ export function canopyDining(){
     turn([x,h,z],[[0,.076,berry],[.196,.103,'#ff98be'],[.212,.112,milk],[.22,.105,pink],[.272,.076,'#ffc0d7'],[.298,0,milk]],n)
     // Berry-swirl bands & floating faceted ruby jewel cubes visible through the rosy cup.
     for(let i=0;i<n;i++)for(let j=0;j<3;j++){
-       const a=(tau/n)*(i+(j%2)*.5),b=(d,v)=>add([x,h,z],ray(a+d,.087+j*.008,.045+j*.058+v))
+       const a=(tau/n)*(i+(j%2)*.5),b=(d,v)=>addScaled([x,h,z],ray(a+d,.087+j*.008,.045+j*.058+v))
        quad(b(0,-.025),b(.22,0),b(0,.027),b(-.22,0),ruby,'#e82067',j===2?milk:coral,pink)
     }
     // Bent berry-and-cream striped straw.
@@ -596,7 +598,7 @@ export function canopyDining(){
     turn([x,h,z],[[0,.142,berry],[.019,.192,milk],[.031,.2,gold],[.035,.186,milk],[.022,.116,milk],[.042,.126,ruby],
        [.108,.108,pink],[.138,.094,berry],[.146,0,coral]],n)
     for(let i=0;i<7;i++){
-       const p=add([x,h+.148,z],ray(i*.9,.059,.013*sin(i)))
+       const p=addScaled([x,h+.148,z],ray(i*.9,.059,.013*sin(i)))
        gem(p,.034,.039,'#7a154e',ruby,pink,1,5)
     }
     gem([x,h+.178,z],.062,.052,'#f8b39c',milk,milk,1,8)
@@ -613,27 +615,27 @@ export function canopyDining(){
     // 11 curling golden spiral twist fries rising out of the carton.
     for(let j=0;j<11;j++){
        const a=j*2.38,d=j%2?.059:.025
-       stem(seq(5,i=>add(p,ray(a+.36*sin(i*1.9),d+i*.009,.096+i*(.044+.009*cos(j))))),.0155,honey,sun,5)
+       stem(seq(5,i=>addScaled(p,ray(a+.36*sin(i*1.9),d+i*.009,.096+i*(.044+.009*cos(j))))),.0155,honey,sun,5)
     }
     // Crisp camera-facing winking twin-antenna emblem on the fry carton.
-    const f=(u,v)=>add(p,[-.081-u*.58,v,.064-u*.8])
+    const f=(u,v)=>addScaled(p,[-.081-u*.58,v,.064-u*.8])
     gem(f(0,.076),.04,.036,honey,gold,sun,.97,8)
     for(const s of both){
        stem([f(s*.013,.104),f(s*.035,.132)],.0045,sun)
        gem(f(s*.035,.132),.009,.008,gold,sun)
     }
-    gem(add(f(-.015,.08),[-.027,0,.018]),.0075,.0095,ink,ink)
-    stem([add(f(.008,.081),[-.027,0,.021]),add(f(.028,.083),[-.027,0,.018])],.0045,ink)
+    gem(addScaled(f(-.015,.08),[-.027,0,.018]),.0075,.0095,ink,ink)
+    stem([addScaled(f(.008,.081),[-.027,0,.021]),addScaled(f(.028,.083),[-.027,0,.018])],.0045,ink)
     // Hero left foreground feast (repositioned cleanly inside the camera-visible left tabletop corner!).
     flan(-10.68,5.74,.761,true)
     // Wind-up botanical bud souvenir with brass feet and double-loop brass winding key.
     const toy=[-10.74,.838,5.46]
     gem(toy,.07,.086,plum,ruby,pink,1,8)
-    turn(add(toy,[0,-.045,0]),[[0,.052,teal],[.02,.06,emerald],[.035,.046,lime]],7)
-    stem([toy,add(toy,[0,.154,0])],.01,honey,gold)
+    turn(addScaled(toy,[0,-.045,0]),[[0,.052,teal],[.02,.06,emerald],[.035,.046,lime]],7)
+    stem([toy,addScaled(toy,[0,.154,0])],.01,honey,gold)
     for(const s of both){
-       gem(add(toy,[-.04,-.06,.042*s]),.024,.022,teal,gold)
-       stem(seq(9,i=>add(toy,[0,.15+.036*sin(i*.785),s*.038+.036*cos(i*.785)])),.0075,honey,sun,4)
+       gem(addScaled(toy,[-.04,-.06,.042*s]),.024,.022,teal,gold)
+       stem(seq(9,i=>addScaled(toy,[0,.15+.036*sin(i*.785),s*.038+.036*cos(i*.785)])),.0075,honey,sun,4)
     }
     // Folded three-panel Wonder Wheel park map with inlaid golden wheel diagram and cyan rail loop.
     const m=(u,v,k=0)=>[-11.14+u,.771+.034*Math.abs(sin(v*17))+k,5.44+v]
@@ -661,7 +663,7 @@ export function canopyDining(){
     q.occupied=true
     const [dark,skin,light,coat]=fins[id],r=child?.242:.295,y=child?1.14:1.335
     const p=[x,y,z-(hero?.086:.129)*s],n=ray(angle),w=ray(angle+1.571)
-    const f=(u,h,d)=>add(add(add(p,w,u*r),[0,h*r,0]),n,d*r)
+    const f=(u,h,d)=>addScaled(addScaled(addScaled(p,w,u*r),[0,h*r,0]),n,d*r)
     dst=cast
     if(child){
        bevel(x,z,.218,.205,.051,[[.47,.97,bronze,honey],[.606,1,bronze,'#fa9745']])
@@ -689,7 +691,7 @@ export function canopyDining(){
        const b=count===1?.5:j/(count-1)
        const spread=id===1?1.32:id===0?.96:id===2?1.08:1.12
        const tip=f(t*((hero?.78:.64)*spread+(hero?.44:.24)*sin(b*3)),1.22-1.52*b-.1*id,-(hero?.86:.54)-(hero?.54:.26)*sin(3*b))
-       blade(f(t*.38,.66-b,.3),tip,[0,r*.38,0],add(w,n,-.42).map(v=>v*t*r*.36),dark,skin,j%2?light:skin)
+       blade(f(t*.38,.66-b,.3),tip,[0,r*.38,0],addScaled(w,n,-.42).map(v=>v*t*r*.36),dark,skin,j%2?light:skin)
     }
     if(hero&&id===1){
        // Iconic upper aqua crown crest fins for the laughing teal parent.
@@ -722,12 +724,12 @@ export function canopyDining(){
        const elbow=[x+.267*t,lift||wave||clasp?.995:.79,z-.19*s]
        stem([[x+.16*t,y-.35,z],elbow,hand],[.087,.067,.046],dark,skin,hero?6:4)
        gem(hand,.067,.078,dark,skin,light,.935,hero?6:4)
-       if(lift)stem(seq(17,j=>add(hand,[.078*sin(.73*j),j*.022,.045*cos(j*.73)])),.019,honey,sun,5)
+       if(lift)stem(seq(17,j=>addScaled(hand,[.078*sin(.73*j),j*.022,.045*cos(j*.73)])),.019,honey,sun,5)
        if(spoon){
-          const tip=add(hand,[-.115,.068,.18])
+          const tip=addScaled(hand,[-.115,.068,.18])
           stem([hand,tip],.0095,bronze,sun)
           gem(tip,.058,.024,honey,gold,milk,.62)
-          gem(add(tip,[0,.028,0]),.027,.042,ruby,pink)
+          gem(addScaled(tip,[0,.028,0]),.027,.042,ruby,pink)
        }
     }
     dst=deck
@@ -758,7 +760,7 @@ export function canopyDining(){
        // Deeper occupied bays have half-finished fruit tarts, rosy drinks, and warm tabletop bud votives.
        const v=[x+.19,.761,z]
        turn(v,[[0,.11,plum],[.026,.187,gold],[.033,.16,milk],[.025,0,milk]],8)
-       for(let j=0;j<i%4+1;j++)gem(add(v,ray(j*2.4,.078,.059)),.057,.045,i%2?berry:bronze,i%2?pink:honey,sun,1,4)
+       for(let j=0;j<i%4+1;j++)gem(addScaled(v,ray(j*2.4,.078,.059)),.057,.045,i%2?berry:bronze,i%2?pink:honey,sun,1,4)
        turn([x-.18,.761,z+.19],[[0,.063,berry],[.167,.086,i%2?pink:gold],[.173,0,milk]],7)
        stem([[x-.18,.928,z+.19],[x-.165,1.066,z+.15],[x-.111,1.087,z+.14]],.011,berry,milk,3)
        if([2,3,5,6].includes(i))votive(x-.04,z-.16*(left?1:-1))
@@ -776,7 +778,7 @@ export function canopyDining(){
  // Enamel CANOPY DINING filigree leaf medallion on the carved right trunk, aligned to the west approach.
  const a=-2.075,p=[-7.16,2.014,1.237],u=[cos(a),0,sin(a)],v=[sin(a),0,-cos(a)]
  function labelPoint(t,r=1,h=0){
-    return add(add(add(p,u,.83*r*cos(t)),[0,r*(.44*sin(t)-.078*cos(2*t)),0]),v,h)
+    return addScaled(addScaled(addScaled(p,u,.83*r*cos(t)),[0,r*(.44*sin(t)-.078*cos(2*t)),0]),v,h)
  }
  for(let j=0;j<24;j++){
     const t=tau*j/24,b=t+tau/24
@@ -786,24 +788,24 @@ export function canopyDining(){
  }
  // Symmetrical golden filigree leaf curls at plaque tips and botanical sprig flourish beneath DINING.
  for(const s of both){
-    stem([add(add(p,u,s*.82),v,.012),add(add(p,u,s*.96),[0,.09,0]),add(add(p,u,s*1.04),[0,-.02,0]),add(add(p,u,s*.94),[0,-.11,0])],
+    stem([addScaled(addScaled(p,u,s*.82),v,.012),addScaled(addScaled(p,u,s*.96),[0,.09,0]),addScaled(addScaled(p,u,s*1.04),[0,-.02,0]),addScaled(addScaled(p,u,s*.94),[0,-.11,0])],
          [.022,.018,.014,.01],bronze,sun,4)
-    blade(add(add(p,[0,-.29,0]),v,.015),add(add(add(p,u,s*.24),[0,-.24,0]),v,.02),[.02,.038,.01],[0,.03,0],bronze,gold,sun)
+    blade(addScaled(addScaled(p,[0,-.29,0]),v,.015),addScaled(addScaled(addScaled(p,u,s*.24),[0,-.24,0]),v,.02),[.02,.038,.01],[0,.03,0],bronze,gold,sun)
  }
  ctx.group('fit1')
- for(const [str,y] of [['CANOPY',.135],['DINING',-.102]])ctx.sign(str,...add(add(p,[0,Y+y,0]),v,.012),1.104,.251,'#11504e',a,'#ffe184')
- const center=add(p,[0,.54,0])
+ for(const [str,y] of [['CANOPY',.135],['DINING',-.102]])ctx.sign(str,...addScaled(addScaled(p,[0,Y+y,0]),v,.012),1.104,.251,'#11504e',a,'#ffe184')
+ const center=addScaled(p,[0,.54,0])
  for(let j=0;j<12;j++){
-    const f=(i,q)=>add(add(center,u,q*cos(i*tau/12)),[0,q*sin(i*tau/12),0])
+    const f=(i,q)=>addScaled(addScaled(center,u,q*cos(i*tau/12)),[0,q*sin(i*tau/12),0])
     tri(center,f(j,.214),f(j+1,.214),berry,plum,plum)
     quad(f(j,.214),f(j+1,.214),f(j+1,.248),f(j,.248),sun,gold,honey,bronze)
     // Brass gear teeth ringing the miniature clock crest.
     quad(f(j+.15,.248),f(j+.65,.248),f(j+.55,.286),f(j+.25,.286),bronze,gold,sun,gold)
-    stem([add(f(j,.151),v,.009),add(f(j,.216),v,.009)],.009,gold,sun,4)
+    stem([addScaled(f(j,.151),v,.009),addScaled(f(j,.216),v,.009)],.009,gold,sun,4)
  }
- stem([add(add(center,u,-.123),v,.022),add(center,v,.022),add(add(add(center,u,.093),v,.022),[0,.132,0])],.016,honey,sun)
- flower(add(center,[0,.198,0]),.154,1.4)
- for(const s of both)flower(add(add(center,u,s*.35),[0,-.05,0]),.14,1.1*s)
+ stem([addScaled(addScaled(center,u,-.123),v,.022),addScaled(center,v,.022),addScaled(addScaled(addScaled(center,u,.093),v,.022),[0,.132,0])],.016,honey,sun)
+ flower(addScaled(center,[0,.198,0]),.154,1.4)
+ for(const s of both)flower(addScaled(addScaled(center,u,s*.35),[0,-.05,0]),.14,1.1*s)
  for(const [batch,group,name] of [[chairMesh,'fit1','Dining / jade chairs'],[deck,'fit1','Dining / terrace'],[cast,'people1','Dining / families'],[roof,'lid1','Dining / flowering canopy'],[glaze,'fit1','Dining / glass and penumbra']]){
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.Float32BufferAttribute(batch.p,3))
@@ -824,7 +826,7 @@ export function canopyDining(){
  // Paired M10F quiet jade tesserae companion floor (256px RepeatWrapping) + single centered M10 compass mosaic medallion (ClampToEdgeWrapping).
  const texLoader=new T.TextureLoader()
  const loadM10=(url,colorSpace,wrap=T.ClampToEdgeWrapping)=>{
-    const t=texLoader.load(url,()=>globalThis.study?.draw?.())
+    const t=texLoader.load(url,requestRedraw)
     t.colorSpace=colorSpace
     t.wrapS=t.wrapT=wrap
     t.anisotropy=4

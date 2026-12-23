@@ -2,6 +2,7 @@
 // belong to crewfit and fittings. Dress those same footprints at finished floor.
 import * as T from 'three'
 import {ctx,tau,sin,cos} from '../core/scene-context.mjs'
+import {addScaled} from '../core/points.mjs'
 
 export function stockControl(){
  const ink='#19162f', navy='#283253', petrol='#17445d', steel='#687399', chrome='#bdd3dd',
@@ -26,7 +27,7 @@ export function stockControl(){
  function quad(a,b,c,d,A,B=A,C=B,D=C,k=1){
    tri(a,b,c,A,B,C,k);tri(c,d,a,C,D,A,k)
  }
- const add=(a,b,k=1)=>a.map((v,i)=>v+b[i]*k)
+ 
  const frame=(x,y,z,a=0)=> (u,h,d=0)=>[x+u*cos(a)+d*sin(a),y+h,z+u*sin(a)-d*cos(a)]
  const patch=(f,u,v,w,h,d,c,C=c)=>quad(f(u-w/2,v-h/2,d),f(u+w/2,v-h/2,d),f(u+w/2,v+h/2,d),f(u-w/2,v+h/2,d),c,c,C,C)
  const box=(...a)=>ctx.box(...a)
@@ -88,7 +89,7 @@ export function stockControl(){
    const dir=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
    const U=dir.clone().cross(Math.abs(dir.y)>.96?new T.Vector3(1,0,0):new T.Vector3(0,1,0)).normalize()
    const V=dir.clone().cross(U)
-   lathe((u,h,v)=>add(add(h?b:a,U.toArray(),u),V.toArray(),v),[[0,r,c],[1,R,C]],n)
+   lathe((u,h,v)=>addScaled(addScaled(h?b:a,U.toArray(),u),V.toArray(),v),[[0,r,c],[1,R,C]],n)
  }
  function line(path,r,c,C=c){
    for(let j=1;j<path.length;j++)rod(path[j-1],path[j],r,c,C,r,4)
@@ -820,7 +821,7 @@ export function stockControl(){
      rod(a,b,.066,skin,shade,.054,7);gem(a,.082,.092,.076,shade,skin,light)
      rod(b,hand,.059,shade,light,.037,6);gem(b,.057,.064,.063,shade,skin)
      gem(hand,.057,.063,.066,shade,skin,light)
-     for(let j=-1;j<=1;j++)gem(add(hand,[-.022,j*.03,-s*.039]),.038,.017,.04,skin,light,light,5)
+     for(let j=-1;j<=1;j++)gem(addScaled(hand,[-.022,j*.03,-s*.039]),.038,.017,.04,skin,light,light,5)
    }
  }
 

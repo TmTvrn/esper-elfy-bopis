@@ -1,12 +1,13 @@
 // Who lives on the lake, and the small things people leave along it. Drawn from park/land-out.mjs after the lake itself.
-import {place,define,mix,clamp,PI,tau,sin,cos,NORTH,SOUTH,EAST,WEST} from '../core/prop-kit.mjs'
+import {place,define,mix,clamp,PI,tau,sin,cos,SOUTH,EAST} from '../core/prop-kit.mjs'
 import {hero,mover,swarm} from '../core/hero-models.mjs'
 import {OUT} from './landscape-kit.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {lawn,WALK} from './shore.mjs'
+import {randomAt2} from '../core/random.mjs'
 
 const G=OUT.gold,PLUM='#432a66',CREAM='#ffeecf',CORAL='#ff7a70',ICE='#8ff6fa',WARM='#ffd98a',MINT='#57e0c0'
-const hash=(i,j=0)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
+
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)}
 const two=(b,p,q,r,o)=>{b.tri(p,q,r,o);b.tri(r,q,p,o)}
 const flat={rx:PI/2}
@@ -64,7 +65,7 @@ function lanterns(){
  swarm('Lake lanterns','Site',14,b=>{
   b.box(.62,.07,.62,0,.02,0,{c:'#b67d62',bevel:.02});b.lathe([[.17,.06],[.27,.24],[.27,.5],[.15,.7]],0,0,0,{n:6,c:['#ffb45e','#ffe9b0'],glow:true});for(let k=0;k<6;k++){const a=k*tau/6;b.bar([[cos(a)*.18,.05,sin(a)*.18],[cos(a)*.285,.25,sin(a)*.285],[cos(a)*.285,.5,sin(a)*.285],[cos(a)*.16,.72,sin(a)*.16]],.014,{c:PLUM,n:3,smooth:false})}
   b.ring(.16,.02,0,.71,0,{...flat,n:6,m:3,c:G})
- },(i,t)=>{const r=5.5+hash(i,1)*9,a=hash(i,2)*tau+t*.006*(hash(i,3)<.5?-1:1),x=3.5+cos(a)*r*.85+.5*sin(t*.11+i),z=-50+sin(a)*r*.42+.4*cos(t*.13+i*2);return[clamp(x,-7,15),.02+.03*sin(t*1.1+i*2),z,t*.05+i,.05*sin(t*1.3+i),.9+hash(i,4)*.35]})
+ },(i,t)=>{const r=5.5+randomAt2(i,1)*9,a=randomAt2(i,2)*tau+t*.006*(randomAt2(i,3)<.5?-1:1),x=3.5+cos(a)*r*.85+.5*sin(t*.11+i),z=-50+sin(a)*r*.42+.4*cos(t*.13+i*2);return[clamp(x,-7,15),.02+.03*sin(t*1.1+i*2),z,t*.05+i,.05*sin(t*1.3+i),.9+randomAt2(i,4)*.35]})
  // The steps they leave from, with a crate of flat ones and a guest letting one go.
  hero('Lantern steps','Site',b=>b.at(-12.7,0,-46.6,-PI/2-.1,()=>{for(let i=0;i<4;i++)b.box(3.6-.2*i,.2,.62,0,.24-.13*i,1.1-.6*i+.0,{c:mix('#8f7aa6','#d3a58a',i*.25),bevel:.03})
   for(const s of [-1,1]){b.lathe([[.3,-.1],[.26,.5],[.32,.6],[0,.8]],s*2.05,.1,.9,{n:7,c:[PLUM,G]});b.ball(.17,s*2.05,1.02,.9,{detail:0,c:WARM,glow:true})}
@@ -74,7 +75,7 @@ function lanterns(){
 // ---------- the willow and other places to sit ----------
 define('willow_out',b=>{const T=[[0,0,0],[.15,1.7,-.2],[.05,3.3,-.75],[-.1,4.6,-1.5]];b.bar(T,t=>.42-.2*t,{c:['#5b3f52','#b58a78'],n:7,seg:8});for(const [x,z,h] of [[1.7,-2.2,4.9],[-1.8,-2.3,4.8],[.2,-3.4,5.1],[1.4,.2,5],[-1.5,.1,4.9]])b.bar([[0,3.6,-1],[x*.5,h-.2,(z-1)*.5],[x,h,z]],t=>.17-.09*t,{c:'#a87c70',n:5,seg:6})
  for(const [x,y,z,r,c] of [[0,5.3,-1.6,1.7,'#5fb56e'],[1.5,5.1,-2.1,1.15,'#8fd06e'],[-1.6,5.05,-2.1,1.2,'#3f9b73'],[.1,5.2,-3.1,1.2,'#8fd06e'],[1.2,5.1,-.1,1.05,'#3f9b73'],[-1.3,5.1,-.1,1.05,'#6cc07a']])b.ball(r,x,y,z,{detail:1,c:[mix(c,'#1d4a5a',.35),c],s:[1,.5,1]})
- for(let i=0;i<26;i++){const a=i*tau/26+hash(i)*.2,r=2.2+hash(i,1)*.9,x=cos(a)*r,z=-1.6+sin(a)*r,h=1.5+hash(i,2)*1.9+(z>.5&&Math.abs(x)<1.5?1.2:0),w=.13,ux=-sin(a)*w,uz=cos(a)*w,c=['#6cc07a','#a9d66a','#4fae7c'][i%3]
+ for(let i=0;i<26;i++){const a=i*tau/26+randomAt2(i)*.2,r=2.2+randomAt2(i,1)*.9,x=cos(a)*r,z=-1.6+sin(a)*r,h=1.5+randomAt2(i,2)*1.9+(z>.5&&Math.abs(x)<1.5?1.2:0),w=.13,ux=-sin(a)*w,uz=cos(a)*w,c=['#6cc07a','#a9d66a','#4fae7c'][i%3]
   two(b,[x-ux,5.05,z-uz],[x+ux,5.05,z+uz],[x*1.05,h,-1.6+(z+1.6)*1.05],{c:[c,mix(c,'#ffffff',.18)]});if(i%6===0)b.ball(.1,x*1.05,h-.05,-1.6+(z+1.6)*1.05,{detail:0,c:i%4?WARM:'#ff9fbf',glow:true})}})
 define('buoypost_out',b=>{b.cyl(.09,1.9,0,.95,0,{n:7,c:[PLUM,'#157a80']});b.lathe([[.26,0],[.22,.1],[.1,.16]],0,0,0,{n:8,c:PLUM});b.box(.9,.95,.08,0,1.35,.02,{c:CREAM,bevel:.03});b.ring(.33,.085,0,1.35,-.08,{n:18,m:6,c:CORAL});for(let i=0;i<4;i++){const a=i*tau/4+.78;b.box(.14,.2,.19,cos(a)*.33,1.35+sin(a)*.33,-.08,{c:CREAM,rz:a})}b.lathe([[.62,0],[.5,.09],[0,.34]],0,1.84,0,{n:4,ry:PI/4,c:['#157a80',G]});b.bar([[-.38,1.0,-.06],[-.2,.86,-.1],[.2,.86,-.1],[.38,1.0,-.06]],.022,{c:G,n:4,seg:8})})
 function along(){

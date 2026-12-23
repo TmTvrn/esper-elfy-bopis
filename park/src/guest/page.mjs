@@ -10,6 +10,8 @@ import {voice} from '../style/land-letters.mjs' // each land's name in its own l
 import {passport} from './passport.mjs'
 import {BUTTONS} from '../props/mended-places.mjs'
 import {emblems,mix,outsideBounds,outsideSheet} from './map/map-drawings.mjs'
+import {escapeHtml} from './html.mjs'
+import {insidePolygon,polygonArea} from '../core/polygon.mjs'
 
 // One line for each land, shown as you cross into it. Edit here.
 export const STORIES={
@@ -32,19 +34,19 @@ const WELCOME='A mountain with a spring in its heart, and a village of small sho
 const KEY='wonder-wheel-welcomed',ORDER=['0','1','2','B','G']
 
 const $=id=>document.getElementById(id)
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+
 const title=s=>s[0]+s.slice(1).toLowerCase()
 const el=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);e.innerHTML=html;return e}
-const inside=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
+
 const edgeDist=(P,x,z)=>{let d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j],dx=bx-ax,dz=bz-az,u=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)));d=Math.min(d,Math.hypot(x-ax-u*dx,z-az-u*dz))}return d}
-const area=P=>Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2
+
 const inBox=([x,z,w,d],u,v,pad=0)=>u>=x-pad&&u<=x+w+pad&&v>=z-pad&&v<=z+d+pad
 const lum=h=>{const n=parseInt(h.slice(1),16);return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255}
 // A point well inside a shape, for a label or somewhere to stand.
 function heart(P){
  const xs=P.map(p=>p[0]),zs=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs),step=Math.max(.5,Math.max(x1-x0,z1-z0)/40)
  let best=[(x0+x1)/2,(z0+z1)/2],d=0
- for(let x=x0+step/2;x<x1;x+=step)for(let z=z0+step/2;z<z1;z+=step)if(inside(P,x,z)){const e=edgeDist(P,x,z);if(e>d){d=e;best=[x,z]}}
+ for(let x=x0+step/2;x<x1;x+=step)for(let z=z0+step/2;z<z1;z+=step)if(insidePolygon(P,x,z)){const e=edgeDist(P,x,z);if(e>d){d=e;best=[x,z]}}
  return {x:best[0],z:best[1],r:d}
 }
 
@@ -56,7 +58,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
  const lands=(P.lands||[]).filter(l=>LANDS[l.land]&&l.outline?.length>2)
  const rooms=Object.entries(P.rooms||D.rooms).map(([id,r])=>({id,...r,level:String(r.level)}))
  const Y=P.levels||D.levels
- const landAt=(level,x,z)=>lands.filter(l=>String(l.level)===level&&inside(l.outline,x,z)).sort((a,b)=>area(a.outline)-area(b.outline))[0]?.land
+ const landAt=(level,x,z)=>lands.filter(l=>String(l.level)===level&&insidePolygon(l.outline,x,z)).sort((a,b)=>polygonArea(a.outline)-polygonArea(b.outline))[0]?.land
  const roomAt=(level,x,z)=>rooms.find(r=>r.level===level&&inBox(r.b,x,z))
  const spring=(()=>{const g=ctx.groups.spring;if(!g)return {x:0,z:28,r:9};const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),s=b.getSize(new T.Vector3());return {x:c.x,z:-c.z,r:Math.min(11,Math.min(s.x,s.z)*.36)}})()
 
@@ -110,7 +112,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    go(r.name,r.level,ex-nx*.8,ez-nz*.8,cx,cz)
  }
  function goLand(land,level){
-   const q=lands.filter(l=>l.land===land&&String(l.level)===level).sort((a,b)=>area(b.outline)-area(a.outline))[0];if(!q)return
+   const q=lands.filter(l=>l.land===land&&String(l.level)===level).sort((a,b)=>polygonArea(b.outline)-polygonArea(a.outline))[0];if(!q)return
    const h=heart(q.outline),dx=spring.x-h.x,dz=spring.z-h.z,l=Math.hypot(dx,dz)||1
    go(placeName(land,level),level,h.x,h.z,h.x+dx/l*8,h.z+dz/l*8,STORIES[land])
  }
@@ -224,7 +226,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
 
  // ---- the map ----
  const map=dialog('map','Park map')
- map.innerHTML=`<div class="head"><h2>Park map</h2><div role="tablist" aria-label="Floors">${ORDER.filter(l=>l in Y).map(l=>`<button role="tab" data-level="${l}">${esc(levels[l])}</button>`).join('')}<button role="tab" data-level="out">Outside</button></div>
+ map.innerHTML=`<div class="head"><h2>Park map</h2><div role="tablist" aria-label="Floors">${ORDER.filter(l=>l in Y).map(l=>`<button role="tab" data-level="${l}">${escapeHtml(levels[l])}</button>`).join('')}<button role="tab" data-level="out">Outside</button></div>
  <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="x" data-close aria-label="Close map">×</button></div>
  <div class="jobs" hidden></div><div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="legend"></div>`
  const sheet=map.querySelector('.sheet'),jobs=map.querySelector('.jobs')
@@ -232,7 +234,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    water:['Water','<path d="M0-5C3-1 4 1 4 2a4 4 0 0 1-8 0C-4 1-3-1 0-5Z"/>'],aid:['First aid','<path d="M-1.6-5H1.6V-1.6H5V1.6H1.6V5H-1.6V1.6H-5V-1.6H-1.6Z"/>'],till:['Checkout','<path d="M-5-1H5L3.6 5H-3.6ZM-2.4-1 0-5 2.4-1 1.2-1 0-3-1.2-1Z"/>'],
    maps:['Maps','<path d="M-5-4-1.7-5 1.7-3.6 5-4.6V4L1.7 5-1.7 3.6-5 4.6Z"/>'],stop:['Train stop','<path d="M-3.5-5H3.5V3H-3.5ZM-2.3-3.6V-1H2.3V-3.6ZM-3 3.6-4.4 5.4H-2.6L-1.4 3.6ZM3 3.6 4.4 5.4H2.6L1.4 3.6Z" fill-rule="evenodd"/>']}
  const ICON=Object.fromEntries(Object.entries(KINDS).map(([k,n])=>[k,[n,SHAPE[k]?.[1]||'']]))
- const badge=(kind,x,y,s,label)=>`<g transform="translate(${x} ${y}) scale(${s})" class="badge"><title>${esc(label||ICON[kind][0])}</title>${signs?signs.badge(kind):`<circle r="8.5"/>${ICON[kind][1]}`}</g>`
+ const badge=(kind,x,y,s,label)=>`<g transform="translate(${x} ${y}) scale(${s})" class="badge"><title>${escapeHtml(label||ICON[kind][0])}</title>${signs?signs.badge(kind):`<circle r="8.5"/>${ICON[kind][1]}`}</g>`
  let tab='0',zoom=0,drawn=null,crew=null // crew: the shift's own pins while somebody works
  function marks(level){
    const out=[],add=(kind,x,z,label)=>{if(!out.some(m=>m.kind===kind&&Math.hypot(m.x-x,m.z-z)<(kind==='till'?14:3.5)))out.push({kind,x,z,label})}
@@ -279,13 +281,13 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    const level=tab,B=bounds(level),drawn0=B,ppm=scale(B),X=x=>+(x-B.x0).toFixed(2),Z=z=>+(B.z1-z).toFixed(2),px=n=>n/ppm
    const rect=([x,z,w,d],cls,extra='')=>`<rect class="${cls}" x="${X(x)}" y="${Z(z+d)}" width="${w}" height="${d}" ${extra}/>`
    const path=pts=>'M'+pts.map(([x,z])=>X(x)+' '+Z(z)).join('L')
-   const button=(act,label)=>crew?`aria-label="${esc(label)}"`:`role="button" tabindex="0" data-go="${act}" aria-label="${esc(label)}"`
+   const button=(act,label)=>crew?`aria-label="${escapeHtml(label)}"`:`role="button" tabindex="0" data-go="${act}" aria-label="${escapeHtml(label)}"`
    const wrap=(str,per)=>{const lines=[];for(const word of str.split(' '))if(lines.length&&(lines.at(-1)+' '+word).length<=per)lines[lines.length-1]+=' '+word;else lines.push(word);return lines}
    const text=(str,x,z,w,h,cls,size=12,wide=.62)=>{ // wide: how wide a letter of the face is, in ems
      for(let s=size;s>=9.5;s-=.5){
        const em=px(s),per=Math.max(1,Math.floor(w/(em*wide))),lines=wrap(str,per)
        if(lines.every(l=>l.length<=per)&&lines.length*em*1.1<=h)
-         return `<text class="${cls}" font-size="${em}" x="${X(x)}" y="${Z(z)-(lines.length-1)*em*.55+em*.34}">${lines.map((l,i)=>`<tspan x="${X(x)}" ${i?`dy="${em*1.1}"`:''}>${esc(l)}</tspan>`).join('')}</text>`
+         return `<text class="${cls}" font-size="${em}" x="${X(x)}" y="${Z(z)-(lines.length-1)*em*.55+em*.34}">${lines.map((l,i)=>`<tspan x="${X(x)}" ${i?`dy="${em*1.1}"`:''}>${escapeHtml(l)}</tspan>`).join('')}</text>`
      }
      return ''
    }
@@ -301,19 +303,19 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    for(const m of icons)if(!built(m.x,m.z))base+=`<circle class="garden" cx="${X(m.x)}" cy="${Z(m.z)}" r="${Math.max(4,px(20))}"/>`
    for(const [name,[x,z,y]] of Object.entries(P.stops||{}))if(stopLevel(y)===level&&!built(x,z)){const [x0,x1,z0,z1]=P.platforms?.[name]||[x-3,x+3,z-3,z+3];base+=rect([x0-4,z0-4,x1-x0+8,z1-z0+8],'garden','rx="4"')}
    for(const i of P.items||D.items||[])if(String(i.l)===level&&i.k==='lane')base+=rect(i.b,/walk/i.test(i.tag)?'lane walk':'lane')
-   const here=lands.filter(l=>String(l.level)===level&&onSheet(level,l.outline.reduce((s,p)=>s+p[0],0)/l.outline.length)).sort((a,b)=>area(b.outline)-area(a.outline))
-   for(const l of here){const c=LANDS[l.land];ground+=`<path class="land" d="${[l.outline,...(l.holes||[])].map(r=>path(r)+'Z').join('')}" fill="${mix(c.floor[1],'#f6ecd4',.62)}" stroke="${c.wall[1]}" fill-rule="evenodd" ${button('land:'+l.land,placeName(l.land,level))}><title>${esc(placeName(l.land,level))}</title></path>`}
+   const here=lands.filter(l=>String(l.level)===level&&onSheet(level,l.outline.reduce((s,p)=>s+p[0],0)/l.outline.length)).sort((a,b)=>polygonArea(b.outline)-polygonArea(a.outline))
+   for(const l of here){const c=LANDS[l.land];ground+=`<path class="land" d="${[l.outline,...(l.holes||[])].map(r=>path(r)+'Z').join('')}" fill="${mix(c.floor[1],'#f6ecd4',.62)}" stroke="${c.wall[1]}" fill-rule="evenodd" ${button('land:'+l.land,placeName(l.land,level))}><title>${escapeHtml(placeName(l.land,level))}</title></path>`}
    // a room's name moves up or down where pictures stand in its middle
    const clearBand=(x,z,w,d)=>{const hits=v=>icons.filter(m=>m.x>x&&m.x<x+w&&Math.abs(m.z-v)<px(14)).length;return d*ppm<24||!hits(z+d/2)?z+d/2:[.5,.8,.2,.74,.26].map(f=>z+d*f).sort((a,b)=>hits(a)-hits(b))[0]}
    const shown=rooms.filter(r=>r.level===level&&onSheet(level,r.b[0]+r.b[2]/2))
    for(const r of shown){
      const [x,z,w,d]=r.b,land=landAt(level,x+w/2,z+d/2),c=land&&LANDS[land],[field,edge]=c?[c.wall[1],c.metal[0]]:D.palette?.[r.p]||['#5a4a80','#8d7ab8'],ink=lum(field)>.55?'#1d1230':'#fff4da'
-     named+=`<g class="room" ${button('room:'+r.id,r.name)}><title>${esc(r.name)}</title>${rect([x+.15,z+.15,w-.3,d-.3],'',`rx="1.2" fill="${field}" stroke="${edge}"`)}<g fill="${ink}">${fitted(r.name,x+w/2,clearBand(x,z,w,d),w-.6,Math.max(d-.4-Math.abs(clearBand(x,z,w,d)-z-d/2)*2,Math.min(d-.4,px(28))),'rname')}</g></g>`
+     named+=`<g class="room" ${button('room:'+r.id,r.name)}><title>${escapeHtml(r.name)}</title>${rect([x+.15,z+.15,w-.3,d-.3],'',`rx="1.2" fill="${field}" stroke="${edge}"`)}<g fill="${ink}">${fitted(r.name,x+w/2,clearBand(x,z,w,d),w-.6,Math.max(d-.4-Math.abs(clearBand(x,z,w,d)-z-d/2)*2,Math.min(d-.4,px(28))),'rname')}</g></g>`
    }
    // the spring: a round eye with its spiral
    if(['0','1','2'].includes(level)){
      const {x,z,r}=spring,spiral=Array.from({length:90},(_,i)=>{const a=i/89*Math.PI*6,q=r*.58*i/89;return [x+q*Math.cos(a),z+q*Math.sin(a)]})
-     named+=`<g class="spring"><title>${esc(views.Spring?.[0]||'Spring')}</title><circle class="halo" cx="${X(x)}" cy="${Z(z)}" r="${r*1.18}"/><circle class="eye" cx="${X(x)}" cy="${Z(z)}" r="${r}"/><path d="${path(spiral)}"/></g>`
+     named+=`<g class="spring"><title>${escapeHtml(views.Spring?.[0]||'Spring')}</title><circle class="halo" cx="${X(x)}" cy="${Z(z)}" r="${r*1.18}"/><circle class="eye" cx="${X(x)}" cy="${Z(z)}" r="${r}"/><path d="${path(spiral)}"/></g>`
      if(views.Spring)labels+=settle(views.Spring[0],[[x,z-r*.8,4],[x,z+r*.8,3],[x,z-r*1.35,2],[x,z+r*1.35,1]],[12,11,10],'lname')
      taken.push([x-r,z-r,2*r,2*r])
    }
@@ -352,7 +354,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    }
    for(const key of new Set(here.map(l=>l.land))){
      const o=here.find(l=>l.land===key).outline,xs=o.map(p=>p[0]),zs=o.map(p=>p[1]),spots=[]
-     for(let x=Math.min(...xs)+1;x<Math.max(...xs);x+=1)for(let z=Math.min(...zs)+1;z<Math.max(...zs);z+=1)if(inside(o,x,z))spots.push([x,z,edgeDist(o,x,z)])
+     for(let x=Math.min(...xs)+1;x<Math.max(...xs);x+=1)for(let z=Math.min(...zs)+1;z<Math.max(...zs);z+=1)if(insidePolygon(o,x,z))spots.push([x,z,edgeDist(o,x,z)])
      const before=taken.length,name=settle(placeName(key,level),spots,[13,12,11,10],'lname',voice(key,placeName(key,level)))
      labels+=name
      if(name&&signs){ // above the name, or below, wherever it touches nothing
@@ -365,14 +367,14 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    let pins=''
    if(crew){
      const way=crew.way();if(way?.l===level&&way.path.length>1)pins+=`<path class="way" d="${path(way.path)}" stroke-width="${px(4)}"/>`
-     for(const p of crew.pins())if(p.l===level)pins+=`<g class="pin ${p.kind}${p.now?' now':''}" ${p.id?`role="button" tabindex="0" data-job="${p.id}" aria-label="${esc(p.label)}"`:''} transform="translate(${X(p.x)} ${Z(p.z)}) scale(${px(1)})"><title>${esc(p.label)}</title>${p.kind==='cart'?'<rect x="-10" y="-8" width="20" height="16" rx="3"/><path d="M-10 0H10M0-8V8"/>':p.kind==='shelf'?'<circle r="5"/>':`<circle r="12"/><text y="5">${p.mark}</text>`}</g>`
+     for(const p of crew.pins())if(p.l===level)pins+=`<g class="pin ${p.kind}${p.now?' now':''}" ${p.id?`role="button" tabindex="0" data-job="${p.id}" aria-label="${escapeHtml(p.label)}"`:''} transform="translate(${X(p.x)} ${Z(p.z)}) scale(${px(1)})"><title>${escapeHtml(p.label)}</title>${p.kind==='cart'?'<rect x="-10" y="-8" width="20" height="16" rx="3"/><path d="M-10 0H10M0-8V8"/>':p.kind==='shelf'?'<circle r="5"/>':`<circle r="12"/><text y="5">${p.mark}</text>`}</g>`
    }
-   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="${esc(levels[level])} floor">${base}${ground}${line}${named}<g class="marks">${icons.map(m=>badge(m.kind,X(m.x),Z(m.z),Math.max(small,px(1)),m.label)).join('')}</g>${stops}<g class="names">${labels}</g>${pins}${you}</svg>`
+   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="${escapeHtml(levels[level])} floor">${base}${ground}${line}${named}<g class="marks">${icons.map(m=>badge(m.kind,X(m.x),Z(m.z),Math.max(small,px(1)),m.label)).join('')}</g>${stops}<g class="names">${labels}</g>${pins}${you}</svg>`
    const kinds=[...new Set([...icons.map(m=>m.kind),...(stops?['stop']:[])])]
    map.querySelector('.legend').innerHTML=kinds.map(k=>`<span><svg viewBox="-9 -9 18 18" aria-hidden="true">${badge(k,0,0,1)}</svg>${ICON[k][0]}</span>`).join('')+`<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg>You</span>`
    drawn={level,B,ppm}
    map.classList.toggle('crew',!!crew);jobs.hidden=!crew
-   if(crew){const at=new Set(crew.pins().filter(p=>p.kind!=='cart').map(p=>p.l));for(const b of map.querySelectorAll('[role=tab]'))b.classList.toggle('has',at.has(b.dataset.level));jobs.innerHTML=crew.jobs().map((j,i)=>`<button data-job="${j.id}" aria-pressed="${!!j.now}"><kbd>${i+1}</kbd>${esc(j.title)}</button>`).join('')}
+   if(crew){const at=new Set(crew.pins().filter(p=>p.kind!=='cart').map(p=>p.l));for(const b of map.querySelectorAll('[role=tab]'))b.classList.toggle('has',at.has(b.dataset.level));jobs.innerHTML=crew.jobs().map((j,i)=>`<button data-job="${j.id}" aria-pressed="${!!j.now}"><kbd>${i+1}</kbd>${escapeHtml(j.title)}</button>`).join('')}
    for(const b of map.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',String(b.dataset.level===level))
    place()
  }
@@ -401,7 +403,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    spots=grounds()
    const B=outsideBounds(spots),ppm=Math.max(innerWidth<700?5:4,Math.min(sheet.clientWidth/B.w,sheet.clientHeight/B.h))*Math.pow(1.35,zoom),px=n=>n/ppm
    const you=`<g class="you" data-you><title>You are here</title><circle r="${px(13)}"/><path d="M0 ${-px(12)}L${px(8)} ${px(8)}L0 ${px(4)}L${-px(8)} ${px(8)}Z"/></g>`
-   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="The grounds outside">${outsideSheet({B,ppm,D,P,shore,spots,named,esc})}${you}</svg>`
+   sheet.innerHTML=`<svg width="${Math.round(B.w*ppm)}" height="${Math.round(B.h*ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="The grounds outside">${outsideSheet({B,ppm,D,P,shore,spots,named,esc:escapeHtml})}${you}</svg>`
    map.querySelector('.legend').innerHTML=`<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg>You, and the way you face</span><span>Choose a name to go there</span>`
    drawn={level:'out',B,ppm}
    for(const b of map.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',String(b.dataset.level==='out'))
@@ -496,8 +498,8 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    const groups=new Map()
    for(const [id,v] of Object.entries(views))if(id!=='here'){const [g,rank]=group(id,v);if(!groups.has(g))groups.set(g,{rank,items:[]});groups.get(g).items.push([id,v[0]])}
    for(const [g,{items}] of [...groups].sort((a,b)=>a[1].rank-b[1].rank||a[0].localeCompare(b[0]))){
-     const s=el('section',{},`<h3>${esc(g)}</h3>`)
-     for(const [id,name] of items.sort((a,b)=>a[1].localeCompare(b[1])))s.append(el('button',{'data-view':id},esc(name)))
+     const s=el('section',{},`<h3>${escapeHtml(g)}</h3>`)
+     for(const [id,name] of items.sort((a,b)=>a[1].localeCompare(b[1])))s.append(el('button',{'data-view':id},escapeHtml(name)))
      list.append(s)
    }
    list.append(el('p',{class:'none',hidden:''},'No place by that name.'))
@@ -611,7 +613,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
    if(last!==undefined&&land&&land!==last){
      const c=LANDS[land]
      const name=placeName(land,w.level),v=voice(land,name)
-     banner.style.setProperty('--accent',c.glow);banner.innerHTML=`<b${v?` style="${v.css};font-size:${Math.round(24*.7/v.cap+4)}px"`:''}>${esc(name)}</b><span>${esc(STORIES[land]||'')}</span>`
+     banner.style.setProperty('--accent',c.glow);banner.innerHTML=`<b${v?` style="${v.css};font-size:${Math.round(24*.7/v.cap+4)}px"`:''}>${escapeHtml(name)}</b><span>${escapeHtml(STORIES[land]||'')}</span>`
      banner.classList.add('on');clearTimeout(fade);fade=setTimeout(()=>banner.classList.remove('on'),2000)
    }
    if(land||last===undefined)last=land

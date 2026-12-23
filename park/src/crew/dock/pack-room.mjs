@@ -1,7 +1,7 @@
 // The pack room. Three benches at hand height, each with paper, tape, labels, a scale and a parcel chute; tubes carry the
 // finished parcels over the room to the ready shelves beside the gate, where every order has a numbered place.
 import {fit} from '../../style/walls.mjs'
-import {define,place,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {define,place,mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8',WOOD='#e0a868',WOOD2='#a8703f',KRAFT='#d2a06a',TEAL='#4cb6b0',PINK='#ff7583',GO='#7dff9a'
 // Worker stands on the south side (-z). 5.4 m long, top at .94 m.

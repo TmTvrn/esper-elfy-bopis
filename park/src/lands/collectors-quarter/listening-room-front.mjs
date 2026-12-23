@@ -1,8 +1,9 @@
 // The Listening Room's front on the street: a bowed marquee with a sunburst of record grooves, a scalloped border with lamps,
 // tied curtains, padded side walls with framed discs, and footlights sunk flush in the floor. Also the trellis on the dining
 // room's south wall.
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,flock,act,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {hero,flock,act,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const NIGHT='#2a1650',VIO='#5c2f94',LILAC='#a06fe0',GREEN='#1f6b50',LEAF='#3b9d6c',WARM='#ffdf9c',CREAM='#fff0cc',TEAL='#4fe3cf',PINK='#ff5fa8',PEACH='#ffa86a'
 const CX=-13,W=11.9,Z=59.98
 function front(b){ // local: x east, front -z is the street

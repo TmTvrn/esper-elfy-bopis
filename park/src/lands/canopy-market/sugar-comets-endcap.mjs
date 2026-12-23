@@ -26,6 +26,7 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import cartonArt from '../../../assets/logos/sugar-comets-face.png?inline'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const PI=Math.PI, NORTH=-PI/2, W=-PI/2
 const Y1=ctx.D.levels['1']+.08
@@ -38,7 +39,7 @@ const WIN={x0:.0385,x1:.965,y0:.3324,y1:.9732}
 const loader=new T.TextureLoader(), textures=new Map()
 function texture(url){                                      // decoding is asynchronous: ask the viewer for another frame on arrival
  if(!textures.has(url)){
-  const t=loader.load(url,()=>globalThis.study?.draw?.())
+  const t=loader.load(url,requestRedraw)
   t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)
  }
  return textures.get(url)

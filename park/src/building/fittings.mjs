@@ -9,14 +9,16 @@ import {facePacks,dress,dressed,stockShelves} from '../merchandise/shelf-fill.mj
 import * as THREE from 'three'
 import {LANDS} from '../style/lands.mjs'
 import {digSand} from '../lands/switchyard/painted-surfaces.mjs'
-import {ctx,C,plant,tau,sin,cos} from '../core/scene-context.mjs'
+import {ctx,C,tau,sin,cos} from '../core/scene-context.mjs'
 import boneModUrl from '../../assets/materials/fossil-dig/m04-fossil-bone-mod-512.webp?inline'
 import boneNormUrl from '../../assets/materials/fossil-dig/m04-fossil-bone-normal-gl-512.png?inline'
 import boneRoughUrl from '../../assets/materials/fossil-dig/m04-fossil-bone-roughness-512.webp?inline'
 import vaultEnamelUrl from '../../assets/materials/vault-lining/m08-vault-enamel-base-512x64.webp?inline'
+import {eachPairAround} from '../core/lists.mjs'
+import {requestRedraw} from '../core/redraw.mjs'
 const texLoader=new THREE.TextureLoader()
 function loadMap(url,colorSpace,wrapS=THREE.RepeatWrapping,wrapT=THREE.RepeatWrapping){
- const t=texLoader.load(url,()=>globalThis.study?.draw?.())
+ const t=texLoader.load(url,requestRedraw)
  t.colorSpace=colorSpace
  t.wrapS=wrapS
  t.wrapT=wrapT
@@ -1496,29 +1498,29 @@ function scenic(){
      arr.push(x0,y,-z0, x1,y,-z0, x1,y,-z1, x1,y,-z1, x0,y,-z1, x0,y,-z0)
    }
    const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
-   const each=(list,fn)=>list.forEach((a,i)=>fn(a,list[(i+1)%list.length],i))
+   
    function panel(x,y,z,w,h,c,top=c,a=0){
      const p=(i,j)=>[x+(i*w*cos(a)-j*h*sin(a))/2,y+(j*h*cos(a)+i*w*sin(a))/2,z]
      quad(p(-1,-1),p(1,-1),p(1,1),p(-1,1),c,c,top,top)
    }
    function oval(x,y,z,w,h,c,hi=c,n=9,a=0){
      const rim=ring(n,t=>[x+w*cos(t)*cos(a)-h*sin(t)*sin(a),y+w*cos(t)*sin(a)+h*sin(t)*cos(a),z])
-     each(rim,(p,q)=>tri([x,y,z],p,q,hi,c,c))
+     eachPairAround(rim,(p,q)=>tri([x,y,z],p,q,hi,c,c))
    }
    function discXZ(x,y,z,rx,rz,c,hi=c,n=12){
      const rim=ring(n,t=>[x+rx*cos(t),y,z+rz*sin(t)])
-     each(rim,(p,q)=>tri([x,y,z],p,q,hi,c,c))
+     eachPairAround(rim,(p,q)=>tri([x,y,z],p,q,hi,c,c))
    }
    function bezel(x,y,z,w,h,thick,c,hi,n=12,a=0){
      const p=(t,r)=>[x+(w-r)*cos(t)*cos(a)-(h-r)*sin(t)*sin(a),y+(w-r)*cos(t)*sin(a)+(h-r)*sin(t)*cos(a),z+r*.22]
-     each(ring(n,t=>t),(t,u)=>quad(p(t,0),p(u,0),p(u,thick),p(t,thick),c,c,hi,hi,.66+.34*cos(t*3+.8)))
+     eachPairAround(ring(n,t=>t),(t,u)=>quad(p(t,0),p(u,0),p(u,thick),p(t,thick),c,c,hi,hi,.66+.34*cos(t*3+.8)))
    }
    // Flat-sided turned forms. Each row specifies height, two radii and enamel.
    function turn(x,y,z,rows,n=8){
      let last,col
      for(const [b,w,d,c] of rows){
        const row=ring(n,t=>[x+w*sin(t),y+b,z+d*cos(t)])
-       if(last)each(last,(p,q,i)=>{
+       if(last)eachPairAround(last,(p,q,i)=>{
          const j=(i+1)%n,f=.77+.22*cos((i+1)*tau/n)
          if(!w)tri(p,q,row[i],col,col,c,f)
          else if(p[0]===q[0]&&p[2]===q[2])tri(p,row[j],row[i],col,c,c,f)
@@ -1538,7 +1540,7 @@ function scenic(){
      const v=axis.clone().cross(u)
      const row=(p,w)=>ring(n,t=>p.map((k,i)=>k+w*(cos(t)*u.getComponent(i)+sin(t)*v.getComponent(i))))
      const lo=row(a,r),hi=row(b,end)
-     each(lo,(p,q,i)=>{
+     eachPairAround(lo,(p,q,i)=>{
        const j=(i+1)%n,f=.69+.31*sin((i+.5)*tau/n)
        if(end)quad(p,q,hi[j],hi[i],c,c,c,c,f)
        else tri(p,q,b,c,c,c,f)
@@ -1550,7 +1552,7 @@ function scenic(){
    }
    function star(x,y,z,w,h,c,n=8){
      const r=ring(2*n,(t,i)=>[x+w*cos(t)*(i%2?.61:1),y+h*sin(t)*(i%2?.61:1),z])
-     each(r,(p,q)=>tri([x,y,z],p,q,c))
+     eachPairAround(r,(p,q)=>tri([x,y,z],p,q,c))
    }
    function eye(x,y,z,r,dir=0,iris=coal){
      oval(x,y,z,r,r,chalk,glint,10)
@@ -1572,7 +1574,7 @@ function scenic(){
        const outline=[[-.41,.23],[-.32,.15],[.35,.18],[.43,.30],[.11,1.03],[-.11,1.0]]
        const face=outline.map(([x,y])=>[x,y,.165])
        const back=outline.map(([x,y])=>[x*.82,y*.96+.03,-.21])
-       each(face,(a,b,i)=>{
+       eachPairAround(face,(a,b,i)=>{
          const ba=back[i],bb=back[(i+1)%back.length]
          tri([0,.53,.168],a,b,'#24314c','#415568','#26374b')
          quad(a,b,bb,ba,i%2?'#364a60':'#1e2a3c',i%2?'#4f667d':'#283a4e',coal,night)
@@ -1602,7 +1604,7 @@ function scenic(){
        // Dark recessed zigzag grin framed by crisp bright chalk teeth-strokes.
        oval(0,.495,.174,.205,.12,coal,night,10)
        const grin=[[-.2,.6],[-.1,.52],[-.03,.615],[.035,.51],[.125,.625],[.21,.585],[.125,.375],[.06,.43],[0,.34],[-.095,.45]]
-       each(grin,([a,b],[c,d])=>stroke(a,b,c,d,.185,.03,chalk))
+       eachPairAround(grin,([a,b],[c,d])=>stroke(a,b,c,d,.185,.03,chalk))
        // Vibrant neon chalk doodles on the slate chest.
        star(-.25,.39,.183,.072,.072,'#ff6ac1',5)
        star(.255,.30,.183,.064,.064,lime,5)
@@ -1919,7 +1921,7 @@ function scenic(){
      const cove1=ring(nRim,t=>[w*.76*cos(t),cy+h*.76*sin(t),.012])
      const cove2=ring(nRim,t=>[w*.52*cos(t),cy+h*.52*sin(t),-.022])
      const deepShadow=mix(c,night,.86),midShadow=mix(c,night,.6),brightCore=hero?mix(c,chalk,.62):mix(c,chalk,.2)
-     each(outer,(a,b,i)=>{
+     eachPairAround(outer,(a,b,i)=>{
        const k=(i+1)%nRim,ang=i*tau/nRim
        const backA=[a[0],a[1],-.048-zFwd],backB=[b[0],b[1],-.048-zFwd]
        const spec=.72+.28*sin(ang+1.1)
@@ -1944,7 +1946,7 @@ function scenic(){
      // Pass-3 painted sunburst rays inside each cove, so every medallion carries its own colour and depth.
      {
        const rr=ring(28,t=>[w*.5*cos(t),cy+h*.5*sin(t),-.014])
-       each(rr,(a,b,i)=>{if(i%2===0)tri([0,cy+.04*h,-.014],a,b,hero?chalk:mix(c,chalk,.16),hero?gold:mix(c,night,.2),hero?gold:mix(c,night,.2))
+       eachPairAround(rr,(a,b,i)=>{if(i%2===0)tri([0,cy+.04*h,-.014],a,b,hero?chalk:mix(c,chalk,.16),hero?gold:mix(c,night,.2),hero?gold:mix(c,night,.2))
          else tri([0,cy+.04*h,-.014],a,b,mix(c,night,hero?.15:.3),mix(c,night,hero?.25:.55),mix(c,night,hero?.25:.55))})
      }
      // Decorative gold keystone crown finial at the apex of each lunette arch.
@@ -1999,7 +2001,7 @@ function scenic(){
      // Pass-3 silhouette crests: each collector gets one oversized, unmistakable alien appendage that breaks
      // the lunette outline (all flat low-poly shapes, no new materials).
      {
-       const spoke=(cx,cy2,r,n,pa,pb,z)=>each(ring(2*n,(t,i)=>[cx+r*cos(t),cy2+r*1.12*sin(t),z]),(a,b,i)=>{if(i%2===0)tri([cx,cy2,z],a,b,pa,pb,pb)})
+       const spoke=(cx,cy2,r,n,pa,pb,z)=>eachPairAround(ring(2*n,(t,i)=>[cx+r*cos(t),cy2+r*1.12*sin(t),z]),(a,b,i)=>{if(i%2===0)tri([cx,cy2,z],a,b,pa,pb,pb)})
        if(j===0){
          // Orbiting chalk-star halo and two raw slate shoulder crystals.
          spoke(0,.74,.78,9,'#1e2a3c','#415568',-.3)
@@ -2089,7 +2091,7 @@ function scenic(){
      const spotTint=mix(glint,c,.28)
      const cTop=ring(10,t=>[X+coneTopR*cos(t),coneTopY,coneTopZ+coneTopR*.8*sin(t)])
      const cBot=ring(10,t=>[X+coneBotR*cos(t),coneBotY,coneBotZ+coneBotR*.55*sin(t)])
-     each(cTop,(a,b,i)=>{
+     eachPairAround(cTop,(a,b,i)=>{
        const k=(i+1)%10
        glQuad(a,b,cBot[k],cBot[i],spotTint,spotTint,'#000000','#000000',hero?.04:.022)
      })
@@ -2124,7 +2126,7 @@ function scenic(){
            if(i%2===1){
              const aperture=ring(10,b=>[x+rad*(cos(a)*(t+.098*t*cos(b))-sin(a)*.245*t*sin(b)),10.657,z+1.154*(sin(a)*(t+.098*t*cos(b))+cos(a)*.245*t*sin(b))])
              const inner=aperture.map(([px,,pz])=>[px*.74+p(0,0)[0]*.26,10.649,pz*.74+p(0,0)[2]*.26])
-             each(aperture,(u,v,j)=>{
+             eachPairAround(aperture,(u,v,j)=>{
                const k=(j+1)%inner.length
                quad(u,v,inner[k],inner[j],'#aad737','#7cab14',peacock,sea)
                tri(p(0,10.644),inner[j],inner[k],chalk,i%4===1?glint:'#cbfa4e',gold)
@@ -2196,7 +2198,7 @@ function scenic(){
    // Staggered rows of triangular amber facets and a pointed glass drop.
    const tiers=[[10.27,.484],[10.117,.436],[9.98,.298],[9.92,.149]]
    const facets=tiers.map(([y,r],i)=>ring(12,t=>[r*cos(t+i*tau/24),y,r*sin(t+i*tau/24)]))
-   for(let j=1;j<facets.length;j++)each(facets[j-1],(a,b,i)=>{
+   for(let j=1;j<facets.length;j++)eachPairAround(facets[j-1],(a,b,i)=>{
      const p=facets[j][i],q=facets[j][(i+11)%12]
      tri(a,b,p,bronze,i%3?gold:'#ff7111',glint)
      tri(a,p,q,gold,j===3?chalk:'#ff9212',i%2?glint:gold)
@@ -2206,7 +2208,7 @@ function scenic(){
    // Soft warm chandelier underside glow aura.
    {
      const hubRing=ring(14,t=>[1.15*cos(t),10.05,1.15*sin(t)])
-     each(hubRing,(a,b)=>glTri([0,9.92,0],a,b,glint,'#000000','#000000',.1))
+     eachPairAround(hubRing,(a,b)=>glTri([0,9.92,0],a,b,glint,'#000000','#000000',.1))
    }
    // Angled, gold-edged fascia. Stroke lettering gives the crest room in the centre.
    at(10.09,10.18,51.15,1,-.332)
@@ -2482,7 +2484,7 @@ function scenic(){
      [8.4,53.9,.76,.46],[10.5,53.8,.95,.54],[12.6,53.9,.76,.46]
    ]){
      const pr=ring(8,t=>[px+rw*cos(t),iy+.007,-(pz+rd*sin(t))])
-     each(pr,(a,b)=>glTri([px,iy+.007,-pz],a,b,gold,'#000000','#000000',.16))
+     eachPairAround(pr,(a,b)=>glTri([px,iy+.007,-pz],a,b,gold,'#000000','#000000',.16))
    }
 
    const g=new THREE.BufferGeometry()

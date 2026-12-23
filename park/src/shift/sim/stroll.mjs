@@ -3,6 +3,7 @@ import {Grid,CELL} from './floor-grid.mjs'
 import {LevelNav} from './routes.mjs'
 import {walk,BODY} from './walker.mjs'
 import {DECK,takes} from './shift.mjs'
+import {insidePolygon} from '../../core/polygon.mjs'
 const near=(a,s,r)=>Math.hypot(a.x-s[0],a.z-s[1])<=r
 /** The cliff walk, up the west stair tower: a deck of its own with the open steps to it (drawn in park/shelfwalk.mjs).
  *  Walk only. The rects are [x,z,w,d]; the lookout is a half round, so its back is shut again. */
@@ -58,7 +59,7 @@ function paint(g,[x0,z0,x1,z1],value,test){
    if(test(g.x0+(i+.5)*CELL,g.z0+(j+.5)*CELL))g.open[j*g.w+i]=value
 }
 const along=([ax,az],[bx,bz],x,z)=>{const dx=bx-ax,dz=bz-az,u=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));return [Math.hypot(x-ax-u*dx,z-az-u*dz),u]}
-const wet=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
+
 const disc=(g,[x,z],r,value)=>paint(g,[x-r,z-r,x+r,z+r],value,(u,v)=>Math.hypot(u-x,v-z)<r)
 function shoreline(g,{walk,beach:[bx,bz,rx,rz],lookout}){
  for(let i=1;i<walk.length;i++){const a=walk[i-1],b=walk[i];paint(g,[Math.min(a[0],b[0])-2,Math.min(a[1],b[1])-2,Math.max(a[0],b[0])+2,Math.max(a[1],b[1])+2],1,(x,z)=>along(a,b,x,z)[0]<1.5)}
@@ -68,7 +69,7 @@ function shoreline(g,{walk,beach:[bx,bz,rx,rz],lookout}){
 // The decks stand above the water at the height the shin test reads, so they are laid after it, inside their rails.
 function decks(g,{lake,pier,lookout,walk,way}){
  const xs=lake.map(p=>p[0]),zs=lake.map(p=>p[1])
- paint(g,[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)],0,(x,z)=>wet(lake,x,z))
+ paint(g,[Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs)],0,(x,z)=>insidePolygon(lake,x,z))
  const {from,head}=pier,[hx,hz]=head,end=[pier.to[0]+(hx-pier.to[0])*.5,pier.to[1]+(hz-pier.to[1])*.5]
  paint(g,[from[0]-2,end[1]-2,end[0]+2,from[1]+1],1,(x,z)=>along(from,end,x,z)[0]<1)
  disc(g,head,7.3,1)

@@ -21,6 +21,7 @@ import voidOnion from '../../../assets/logos/voidsnacks-onion.png?inline'
 import voidBeet from '../../../assets/logos/voidsnacks-beet.png?inline'
 import voidCheeze from '../../../assets/logos/voidsnacks-cheeze.png?inline'
 import zoomWrappers from '../../../assets/logos/zoomchews-wrappers.png?inline'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d', DARK='#3a2230'
 const Y1=ctx.D.levels['1']+.08
@@ -73,7 +74,7 @@ function canvasMat(key,cw,ch,draw){
 // F1 / F2 preview art (astra/art-room-45-proofs, reversible test): downscaled cut-outs, never stretched
 const texCache=new Map()
 function artTex(url){
- if(!texCache.has(url)){const t=new T.TextureLoader().load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texCache.set(url,t)}
+ if(!texCache.has(url)){const t=new T.TextureLoader().load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texCache.set(url,t)}
  return texCache.get(url)
 }
 const FONT='900 %px "Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
@@ -317,7 +318,7 @@ function spiralMark(a,cx,cy,R,lw){
 }
 let curlTex
 function curlTexture(){
- if(!curlTex){curlTex=new T.TextureLoader().load(curlLabelArt,()=>globalThis.study?.draw?.());curlTex.colorSpace=T.SRGBColorSpace;curlTex.anisotropy=4}
+ if(!curlTex){curlTex=new T.TextureLoader().load(curlLabelArt,requestRedraw);curlTex.colorSpace=T.SRGBColorSpace;curlTex.anisotropy=4}
  return curlTex
 }
 function sealSpiral(a,w,h){a.fillStyle=CG;a.fillRect(0,0,w,h);spiralMark(a,w/2,h/2,w*.32,6)}

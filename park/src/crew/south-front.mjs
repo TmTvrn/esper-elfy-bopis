@@ -2,19 +2,20 @@
 // the fire pumps stand behind a louvred door; the crew have a door and a lamp of their own; the kitchen upstairs has a bay
 // window with somebody always at it. Two signs only: Drive Up and Crew.
 import {fit} from '../style/walls.mjs'
-import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {mix,PI,sin,cos} from '../core/prop-kit.mjs'
 import {board} from '../style/signage.mjs'
+import {randomAt} from '../core/random.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',TEAL='#1f6a6f',TEAL2='#3f9a98',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',STEEL='#aeb8c4',STONE=['#4a3866','#6f5888','#5b4677'],WOOD='#c4935c',WOOD2='#8a5b3a',LEAF=['#2f7565','#4f9f6a','#7fc58a','#3b8a78','#9ad07a'],BLOOM=['#ff7f9f','#ffd08a','#8b6fd6','#ff9a52','#7ef3ff']
-const rnd=n=>{const s=sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+
 const shrub=(b,x,z,s,k,y=0)=>{b.ball(.5*s,x,y+.34*s,z,{c:[LEAF[(k+3)%5],LEAF[(k+1)%5]],detail:1,s:[1.15,.85,1]});b.ball(.34*s,x+.42*s,y+.22*s,z-.14*s,{c:LEAF[k%5],detail:0});for(let i=0;i<5;i++)b.ball(.07*s,x+.36*s*cos(i*2.4+k),y+.62*s+.08*s*sin(i*3),z-.2*s+.24*s*sin(i*2.4+k),{c:BLOOM[(k+(i>3?1:0))%5],gem:1})}
-const blades=(b,x,z,s,k,y=0)=>{for(let i=0;i<6;i++){const a=i*1.05+k,l=s*(.7+.4*rnd(i+k)),p=.05*s;for(const f of[1,-1])b.tri([x-f*p*cos(a),y,z+f*p*sin(a)],[x+f*p*cos(a),y,z-f*p*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k+(f>0?0:1))%5]})}}
+const blades=(b,x,z,s,k,y=0)=>{for(let i=0;i<6;i++){const a=i*1.05+k,l=s*(.7+.4*randomAt(i+k)),p=.05*s;for(const f of[1,-1])b.tri([x-f*p*cos(a),y,z+f*p*sin(a)],[x+f*p*cos(a),y,z-f*p*sin(a)],[x+sin(a)*l*.5,y+l,z+cos(a)*l*.5],{c:LEAF[(i+k+(f>0?0:1))%5]})}}
 // a goose-neck lamp on the wall
 const lamp=(b,x,h)=>{b.cyl(.12,.05,x,h,-.02,{c:ORANGE,rx:PI/2,n:8});b.bar([[x,h,-.05],[x,h+.3,-.3],[x,h+.24,-.6]],.028,{c:INK,n:5});b.lathe([[.06,.22],[.14,.18],[.3,.02],[.32,0]],x,h,-.62,{c:[NAVY,BLUE],n:10});b.cyl(.23,.04,x,h+.02,-.62,{c:WARM,glow:true,n:10})}
 const pipe=(b,x)=>{b.box(.34,.26,.26,x,4.62,-.16,{c:ORANGE,bevel:.03});b.cyl(.075,4.4,x,2.4,-.16,{c:TEAL2,n:8});for(const h of[.9,2.4,3.9])b.box(.24,.07,.2,x,h,-.12,{c:INK});b.bar([[x,.3,-.16],[x,.14,-.2],[x,.1,-.42]],.075,{c:TEAL2,n:7})}
 export function crewFront({level='0',y=0}){
  const Z=-.16
  fit('front|pack',b=>b.at(-57.5,0,Z,0,()=>{const W=16
-   b.box(W,.42,.4,0,.21,-.03,{c:[STONE[0],STONE[1]]});for(let i=0;i<13;i++)b.chamfer(1.1+.2*rnd(i),.3+.14*rnd(i+4),.3,-7.4+i*1.23,.17,-.2,{c:[STONE[i%3],mix(STONE[(i+1)%3],'#b7a2b8',.35)],r:.07})
+   b.box(W,.42,.4,0,.21,-.03,{c:[STONE[0],STONE[1]]});for(let i=0;i<13;i++)b.chamfer(1.1+.2*randomAt(i),.3+.14*randomAt(i+4),.3,-7.4+i*1.23,.17,-.2,{c:[STONE[i%3],mix(STONE[(i+1)%3],'#b7a2b8',.35)],r:.07})
    b.box(W,.72,.22,0,.78,0,{c:[NAVY,TEAL]});for(let i=0;i<32;i++)b.box(.07,.6,.06,-7.75+i*.5,.78,-.13,{c:i%4?TEAL2:NAVY});b.box(W,.09,.5,0,1.17,-.08,{c:ORANGE,bevel:.03})
    // the band: ten bays of steel sash, some lights tinted, two hoppers open
    b.box(W,.16,.26,0,3.72,0,{c:NAVY});b.box(W-.3,.04,.1,0,3.6,-.04,{c:WARM,glow:true})
@@ -28,7 +29,7 @@ export function crewFront({level='0',y=0}){
    for(const x of[-6.4,-3.2,3.2,6.4])lamp(b,x,3.86)
  }),'crew',level,0,y,0,0,false)
  fit('front|pump',b=>b.at(-44.9,0,Z,0,()=>{const W=9.2
-   b.box(W,.42,.4,0,.21,-.03,{c:[STONE[0],STONE[1]]});for(let i=0;i<8;i++){const x=-4.2+i*1.2;if(Math.abs(x+1.7)<1.6||Math.abs(x-2.5)<.8)continue;b.chamfer(1.05,.32+.12*rnd(i),.3,x,.17,-.2,{c:[STONE[i%3],mix(STONE[(i+1)%3],'#b7a2b8',.35)],r:.07})}
+   b.box(W,.42,.4,0,.21,-.03,{c:[STONE[0],STONE[1]]});for(let i=0;i<8;i++){const x=-4.2+i*1.2;if(Math.abs(x+1.7)<1.6||Math.abs(x-2.5)<.8)continue;b.chamfer(1.05,.32+.12*randomAt(i),.3,x,.17,-.2,{c:[STONE[i%3],mix(STONE[(i+1)%3],'#b7a2b8',.35)],r:.07})}
    b.box(W,4.4,.2,0,2.6,.02,{c:[NAVY,TEAL]});for(let i=0;i<19;i++)b.box(.07,4.0,.05,-4.5+i*.5,2.6,-.1,{c:i%4?'#2a8083':NAVY});b.box(W,.1,.16,0,3.72,-.1,{c:ORANGE})
    // the louvred pair the pumps breathe through; a stripe of red says fire water
    b.at(-1.7,0,-.12,0,()=>{b.box(3.1,3.2,.16,0,1.6,0,{c:INK,bevel:.03});b.box(3.3,.18,.26,0,3.24,-.03,{c:'#e8432f',bevel:.04});for(const s of[-1,1]){b.box(1.4,2.95,.1,s*.73,1.52,-.09,{c:['#a8261c','#e8432f'],bevel:.02});b.box(1.12,1.9,.04,s*.73,1.86,-.15,{c:INK});for(let k=0;k<11;k++)b.box(1.1,.07,.13,s*.73,1.0+k*.17,-.17,{c:['#c4392b','#ff6a4f'],rx:.55});b.box(1.12,.36,.03,s*.73,.42,-.15,{c:STEEL});b.box(.05,.5,.07,s*.12,1.35,-.19,{c:POP});for(const h of[.5,1.5,2.6])b.cyl(.04,.16,s*1.44,h,-.12,{c:STEEL,n:6})}
@@ -47,7 +48,7 @@ export function crewFront({level='0',y=0}){
    for(const x of[-65.35,-57.5,-49.55,-40.45])b.at(0,0,-.16,0,()=>pipe(b,x))
    // planting: a low curb, dense at the ends, thin in front of the glass so the view stays open
    const bed=(x0,x1)=>{const w=x1-x0,m=(x0+x1)/2;b.box(w,.24,.14,m,.12,-1.5,{c:['#8a94a4','#c9d2da'],bevel:.03});for(const x of[x0,x1])b.box(.14,.24,1.1,x,.12,-.98,{c:'#c9d2da'});b.box(w-.1,.05,1.0,m,.12,-.98,{c:'#4b3340'})
-     for(let i=0,x=x0+.45;x<x1-.3;x+=.62,i++){const k=Math.round(x*7+700);(i%4===1?shrub:blades)(b,x,-.95+.25*(rnd(k)-.5),i%4===1?.62:.42+.3*rnd(k+2),k%5,.14)}}
+     for(let i=0,x=x0+.45;x<x1-.3;x+=.62,i++){const k=Math.round(x*7+700);(i%4===1?shrub:blades)(b,x,-.95+.25*(randomAt(k)-.5),i%4===1?.62:.42+.3*randomAt(k+2),k%5,.14)}}
    bed(-65.1,-57.8);bed(-57.2,-49.9);bed(-41.4,-40.2)
    // a bench under the glass for whoever is waiting for a crew friend
    b.at(-53.4,0,-2.2,0,()=>{for(const s of[-1,1])b.box(.1,.42,.5,s*.8,.21,0,{c:NAVY,bevel:.02});b.box(2.0,.08,.52,0,.46,0,{c:[WOOD2,WOOD],bevel:.03})})
@@ -73,7 +74,7 @@ export function kitchenBay({level='1',y=0}){
    for(let i=0;i<=8;i++)b.box(i%4?.08:.15,4.1,.12,-W/2+.05+i*(W-.1)/8,2.42,-D,{c:NAVY,bevel:.015});for(const h of[1.5,3.5])b.box(W,.06,.1,0,h,-D,{c:NAVY})
    for(let i=0;i<8;i++){const x=-W/2+(i+.5)*W/8,drop=[.5,1.5,.9,.35,1.2,.6,1.7,.8][i],c=['#ffe3b8','#ffd0a0'][i%2],n=Math.max(2,Math.round(drop/.13));if(i%3===1)b.slab([[-.3,-.6],[-.12,-.6],[.34,.7],[.16,.7]],.006,x,1.9,-D+.03,{c:'#fff4e0'});b.box(W/8-.12,.1,.09,x,4.36,-D+.08,{c:ORANGE});for(let k=0;k<n;k++)b.box(W/8-.18,.085,.03,x,4.26-k*.13,-D+.09,{c,rx:-.45});b.box(W/8-.18,.05,.05,x,4.26-n*.13,-D+.09,{c:WOOD});b.box(.012,.5,.012,x+.42,4.0-n*.13,-D+.07,{c:INK})}
    // the garden on the sill
-   b.box(W-.2,.34,.34,0,.42,-D-.32,{c:[WOOD2,WOOD],bevel:.03});for(let i=0;i<19;i++){const x=-W/2+.35+i*.58;i%3===1?shrub(b,x,-D-.32,.4,i%5,.55):blades(b,x,-D-.32,.42,i%5,.56)}for(let i=0;i<8;i++)b.bar([[-5+i*1.42,.5,-D-.46],[-4.95+i*1.42,.2,-D-.56],[-5.02+i*1.42,-.25-.2*rnd(i),-D-.52]],.03,{c:LEAF[i%5],n:4})
+   b.box(W-.2,.34,.34,0,.42,-D-.32,{c:[WOOD2,WOOD],bevel:.03});for(let i=0;i<19;i++){const x=-W/2+.35+i*.58;i%3===1?shrub(b,x,-D-.32,.4,i%5,.55):blades(b,x,-D-.32,.42,i%5,.56)}for(let i=0;i<8;i++)b.bar([[-5+i*1.42,.5,-D-.46],[-4.95+i*1.42,.2,-D-.56],[-5.02+i*1.42,-.25-.2*randomAt(i),-D-.52]],.03,{c:LEAF[i%5],n:4})
  }),'crew',level,0,y,0,0,false)
 }
 // ---- Drive Up from above: what the train and the Great Wheel see. Moss roofs, vents, edge lamps and a number for every bay.
@@ -87,12 +88,12 @@ export function bayTops({level='0',y=0}){
      b.box(12.2,.12,7.7,-76.65,y0+.78,z,{c:[mix('#3b7a5a',INK,.2),k%2?'#5fa06a':'#4f8f62']});for(const s of[-1,1])b.box(12.3,.5,.16,-76.65,y0+.6,z+s*3.84,{c:[NAVY,BLUE]});for(const s of[-1,1])b.box(.18,.52,7.8,-76.65+s*6.1,y0+.6,z,{c:s<0?c:NAVY})
      for(let i=0;i<9;i++)b.ball(.09,-82.72,y0+.92,z-3.5+i*.88,{c:WARM,glow:true,detail:0})
      // cushions of moss and a few flowers, away from the numbers
-     for(let i=0;i<16;i++){const x=-82+10.8*rnd(i*3+k*31),v=z-3.5+7*rnd(i*7+k*13);if([-1,1].some(q=>Math.hypot(x+78.9,v-z-q*2)<1.55))continue;b.ball(.36+.35*rnd(i+k),x,y0+.84,v,{c:[LEAF[(i+k)%5],LEAF[(i+k+2)%5]],detail:0,s:[1.3,.42,1]});if(i%4===0)b.ball(.09,x+.2,y0+1.03,v,{c:BLOOM[(i+k)%5],detail:0})}
+     for(let i=0;i<16;i++){const x=-82+10.8*randomAt(i*3+k*31),v=z-3.5+7*randomAt(i*7+k*13);if([-1,1].some(q=>Math.hypot(x+78.9,v-z-q*2)<1.55))continue;b.ball(.36+.35*randomAt(i+k),x,y0+.84,v,{c:[LEAF[(i+k)%5],LEAF[(i+k+2)%5]],detail:0,s:[1.3,.42,1]});if(i%4===0)b.ball(.09,x+.2,y0+1.03,v,{c:BLOOM[(i+k)%5],detail:0})}
      for(const j of[0,1]){const v=z-2+j*4;b.box(2.9,.06,2.6,-78.9,y0+.86,v,{c:mix(c,INK,.72),bevel:.02});digit(b,String(k*2+j+1),-78.9,y0+.93,v,.95,c)}
      b.at(-72.6,y0+.84,z,0,()=>{b.chamfer(1.3,.6,1.1,0,.3,0,{c:[NAVY,BLUE],r:.06});b.cyl(.38,.1,0,.63,0,{c:INK,n:12});for(let q=0;q<3;q++)b.box(.68,.05,.1,0,.68,0,{c:STEEL,ry:q*PI/3});b.lathe([[.16,0],[.16,.5],[.28,.56],[.28,.72],[.001,.8]],-1.4,0,1.5,{c:[TEAL,TEAL2],n:9})})}
    const y0=3.65;b.box(5.5,.12,14.7,-92.6,y0+.6,15.5,{c:['#3b7a5a','#5fa06a']});for(const s of[-1,1])b.box(.18,.5,14.8,-92.6+s*2.75,y0+.44,15.5,{c:NAVY});for(const s of[-1,1])b.box(5.6,.5,.18,-92.6,y0+.44,15.5+s*7.35,{c:NAVY})
    for(let i=0;i<14;i++)b.ball(.09,-89.86,y0+.74,8.9+i*1.02,{c:WARM,glow:true,detail:0})
    for(let i=0;i<4;i++){const v=10.25+i*3.5,c=BAY[(i+1)%4];b.box(2.4,.06,2.9,-92.2,y0+.68,v,{c:mix(c,INK,.72)});digit(b,String(i+9),-92.2,y0+.75,v,i?.62:.8,c)}
-   for(let i=0;i<20;i++){const v=8.6+13.8*rnd(i*5),x=i%2?-94.5:-90.35;b.ball(.24+.2*rnd(i),x,y0+.66,v,{c:LEAF[i%5],detail:0,s:[1,.5,1.3]})}
+   for(let i=0;i<20;i++){const v=8.6+13.8*randomAt(i*5),x=i%2?-94.5:-90.35;b.ball(.24+.2*randomAt(i),x,y0+.66,v,{c:LEAF[i%5],detail:0,s:[1,.5,1.3]})}
  },'crew',level,0,y,0,0,false)
 }

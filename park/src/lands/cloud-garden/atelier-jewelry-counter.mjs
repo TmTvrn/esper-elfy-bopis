@@ -9,10 +9,13 @@
 import * as T from 'three'
 import tideformDial from '../../../assets/logos/tideform-dial.jpg?inline'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
+import {aroundCircle,eachPairAround} from '../../core/lists.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI
-const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
-const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
-const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+
+
+
 const GOLD='#d9a63a',GOLD2='#b98425',PLUM='#3b1f55',PLUM2='#2a1540',CREAM='#f3e9d2',OAK='#c9955a',OAK2='#e2b57c',ICE='#d4efff',WARM='#ffe9a8'
 export default function build(){
  const {put,sign,group,beam}=ctx
@@ -26,7 +29,7 @@ export default function build(){
   const part=(k,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
    const [X,Y,Z]=at(u,h,v)
    if(!roll&&!tilt)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
-   else put(k,X,Y,Z,w,hh,d,c,qy(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+   else put(k,X,Y,Z,w,hh,d,c,turnY(ry).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
   }
   // A plane tilted about the u axis at (u0,h0,v0). a along u, b up the slope, c out of the surface. pre turns a post to face c.
   function plane(u0,h0,v0,tilt){
@@ -34,8 +37,8 @@ export default function build(){
    const P=(a,b,c)=>at(u0+a,h0+b*cs-c*sn,v0+b*sn+c*cs)
    const p=(k,a,b,c,w,hh,d,col,roll=0,lit=false,pre=0)=>{
     const [X,Y,Z]=P(a,b,c)
-    const q=qy(ry).multiply(qx(tilt)).multiply(qz(roll))
-    if(pre)q.multiply(qx(pre))
+    const q=turnY(ry).multiply(turnX(tilt)).multiply(turnZ(roll))
+    if(pre)q.multiply(turnX(pre))
     put(k,X,Y,Z,w,hh,d,col,q,0,0,lit)
    }
    return {P,p}
@@ -155,8 +158,8 @@ export default function build(){
   const dusk=['#44147e','#9a46ed','#ef97ff','#ffecff'],rose=['#8b1149','#f52664','#ff9193','#fff0cc']
   const silver=['#2a2347','#72517c','#d8cce9',white],pearl=['#592e72','#b28dd2','#ffd1ef','#cbffff']
   const opals=[rose,tide,dawn,dusk,ice],sides=[-1,1]
-  const ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(tau*i/n,i))
-  const loop=(row,fn)=>row.forEach((a,i)=>fn(a,row[(i+1)%row.length],i))
+  
+  
   const flat=(a,b,c=0)=>[a,b,c]
   let place=flat
   function vertex(p,c){
@@ -184,25 +187,25 @@ export default function build(){
    }
   }
   function hoop(x,y,z,w,h,r,p=brass,n=10){
-   wire(ring(n,t=>[x+w*cos(t),y+h*sin(t),z]),r,p,true)
+   wire(aroundCircle(n,t=>[x+w*cos(t),y+h*sin(t),z]),r,p,true)
   }
   // Shallow rose cuts with dark pavilion facets opposite the window highlights.
   function shard(x,y,z,w,h,p,tilt=0,d=w*.66){
    const P=(u,v,b)=>[x+u*cos(tilt)+v*sin(tilt),y+v*cos(tilt)-u*sin(tilt),z+b]
-   const top=P(0,h,0),base=P(0,-h,0),waist=ring(5,t=>P(w*sin(t),h*.13,d*cos(t)))
-   loop(waist,(a,b,i)=>{
+   const top=P(0,h,0),base=P(0,-h,0),waist=aroundCircle(5,t=>P(w*sin(t),h*.13,d*cos(t)))
+   eachPairAround(waist,(a,b,i)=>{
     tri(a,b,top,p[i%2?0:2],p[i%3?2:3],p[3])
     tri(a,b,base,p[i%2?2:1],p[i%3?0:2],p[2])
    })
    tri(P(0,.13*h,d),P(.65*w,.49*h,.37*d),P(.12*w,.74*h,.33*d),white,p[3],p[2])
   }
   function flash(x,y,z,r){
-   loop(ring(8,(a,i)=>[x+r*cos(a)*(i%2?.2:1),y+r*sin(a)*(i%2?.2:1),z]),(a,b)=>tri([x,y,z+.003],a,b,white,white,ivory))
+   eachPairAround(aroundCircle(8,(a,i)=>[x+r*cos(a)*(i%2?.2:1),y+r*sin(a)*(i%2?.2:1),z]),(a,b)=>tri([x,y,z+.003],a,b,white,white,ivory))
   }
   function plinth(x,y,z,w,d,h,p,n=10,scallop=0){
-   const rim=t=>ring(n,(a,i)=>[x+w*cos(a)*(i%2?1-scallop:1),y+t,z+d*sin(a)*(i%2?1-scallop:1)])
+   const rim=t=>aroundCircle(n,(a,i)=>[x+w*cos(a)*(i%2?1-scallop:1),y+t,z+d*sin(a)*(i%2?1-scallop:1)])
    const bottom=rim(0),top=rim(h)
-   loop(top,(a,b,i)=>{
+   eachPairAround(top,(a,b,i)=>{
     quad(bottom[i],bottom[(i+1)%n],b,a,p[0],p[1],p[2],p[i%3?2:3])
     tri(a,b,[x,y+h,z],p[3],p[2],p[0])
    })
@@ -237,8 +240,8 @@ export default function build(){
    wire([a,b,c,e],[.021,.018,.014,.011])
    const P=(u,h,v=0)=>[e[0]+u*cos(t)+h*sin(t),e[1]+h*cos(t)-u*sin(t),e[2]+v]
    const body=e[1]>.94?1.19:e[0]>.47?.72:1
-   const cup=ring(8,a=>P(.044*cos(a),.047,.044*sin(a)))
-   loop(cup,(l,r,i)=>{
+   const cup=aroundCircle(8,a=>P(.044*cos(a),.047,.044*sin(a)))
+   eachPairAround(cup,(l,r,i)=>{
     const B=k=>P(.019*cos(k*PI/4),0,.019*sin(k*PI/4))
     quad(B(i),B(i+1),r,l,brass[0],gold,i%3?gold:white,brass[1])
    })
@@ -276,7 +279,7 @@ export default function build(){
   // Virelight. A ridged pin on a swivel, with an actual loose loop on the velvet.
   place=slope(0,DECK+.215,.49,-.94)
   panel(0,0,.034,.369,.269,'#08232f','#067573','#042229','#137272')
-  loop(ring(24,t=>[.281*cos(t),.24*sin(t)-.021,.035]),(a,b,i)=>{
+  eachPairAround(aroundCircle(24,t=>[.281*cos(t),.24*sin(t)-.021,.035]),(a,b,i)=>{
    tri(a,b,[0,0,.035],i>12?'#523622':'#063738','#061921','#030d13')
   })
   const chain=new T.CatmullRomCurve3([[.11,.159,.057],[.274,.163,.044],[.272,.028,.044],[.328,-.134,.044],[.285,-.198,.044],[.172,-.143,.044],[.11,-.085,.047]].map(p=>new T.Vector3(...p)))
@@ -284,7 +287,7 @@ export default function build(){
   links.forEach(({x,y,z},i)=>{
    const tangent=chain.getTangentAt(i/29),h=i%2?.004:.009
    const edge=t=>[x+.016*cos(t)*tangent.x-h*sin(t)*tangent.y,y+.016*cos(t)*tangent.y+h*sin(t)*tangent.x,z]
-   wire(ring(6,edge),.0034,brass,true)
+   wire(aroundCircle(6,edge),.0034,brass,true)
   })
   // Slight turn about the bearing reveals the fluted edge. The pad stays fixed.
   const mount=place
@@ -329,7 +332,7 @@ export default function build(){
    // Neck, pointed jaw and brow. Deeply shaded back edges and a lit cheek.
    const cheek=[.009,.023,.007]
    const outline=[[-.078,.052,.002],[-.006,.098,.002],[.062,.071,.002],[.106,.017,.002],[.128,.001,.002],[.095,-.003,.002],[.083,-.038,.002],[-.001,-.029,.002],[-.057,-.014,.002]]
-   loop(outline,(a,b,j)=>paint(a,b,cheek,face[j>5?0:1],face[j<5?2:1],face[2]))
+   eachPairAround(outline,(a,b,j)=>paint(a,b,cheek,face[j>5?0:1],face[j<5?2:1],face[2]))
    paint([-.039,.006,.001],[.046,-.129,.001],[-.105,-.128,.001],face[1],face[2],p[0])
    paint([-.158,-.128,.004],[.061,-.054,.004],[.113,-.128,.004],p[0],gold,ivory)
    paint([-.013,.034,.011],[.084,.026,.011],[.047,.008,.011],ink,ink,p[0])
@@ -402,9 +405,9 @@ export default function build(){
   // The little city is set into the front 9 cm of the rear ledge. Narrow
   // towers rise through the gaps and the wheel sightlines stay open.
   function tower(x,z,h,r,p){
-   const y=1.366,foot=ring(6,t=>[x+r*cos(t),y,z+r*sin(t)])
+   const y=1.366,foot=aroundCircle(6,t=>[x+r*cos(t),y,z+r*sin(t)])
    const roof=foot.map(([a,b,c])=>[a,b+h*.68,c])
-   loop(foot,(a,b,i)=>{
+   eachPairAround(foot,(a,b,i)=>{
     const A=roof[i],B=roof[(i+1)%6]
     quad(a,b,B,A,p[0],p[2],p[i%2?1:2],p[3])
     tri(A,B,[x+.006,y+h,z],p[i%2?1:2],p[i%2?3:0],white)
@@ -479,8 +482,8 @@ export default function build(){
   function opalBody(rows,n){
    let last
    for(const [x,y,z,w,d] of rows){
-    const row=ring(n,t=>[x+w*cos(t),y,z+d*sin(t)])
-    if(last)loop(row,(a,b,i)=>{
+    const row=aroundCircle(n,t=>[x+w*cos(t),y,z+d*sin(t)])
+    if(last)eachPairAround(row,(a,b,i)=>{
      const l=last[i],r=last[(i+1)%n]
      const lit=i<n/2
      quad(l,r,b,a,lit?pearl[1]:pearl[0],pearl[1],lit?pearl[2]:pearl[1],lit?pearl[3]:pearl[2])
@@ -559,7 +562,7 @@ export default function build(){
   for(const [a,b] of [[-.5,-.34],[.5,-.34],[-.5,.34],[.5,.34]])put('box',...P(a,b,.02),.07,.04,.07,BRASS,0,0,0)
   // N40 (preview): flat top-down dial engraving printed on the slate, natural 1:1 aspect (0.64 m square on the 0.66 m slate depth), sRGB
   {
-   const dtx=new T.TextureLoader().load(tideformDial,()=>globalThis.study?.draw?.());dtx.colorSpace=T.SRGBColorSpace;dtx.anisotropy=4
+   const dtx=new T.TextureLoader().load(tideformDial,requestRedraw);dtx.colorSpace=T.SRGBColorSpace;dtx.anisotropy=4
    const dm=new T.Mesh(new T.PlaneGeometry(.64,.64),new T.MeshBasicMaterial({map:dtx}))
    dm.position.copy(V(TX,BY+.04+.0175*ct,TZ-.0175*st));dm.quaternion.setFromAxisAngle(new T.Vector3(1,0,0),t-PI/2)
    ctx.groups.jewelry2.add(dm)
@@ -832,8 +835,8 @@ function scentSalon(floor){
   ctx.put(k,32.2+x+offset,floor+y,25.5-z,w,h,d,c,0,0,a,lit)
  }
  const box=(...p)=>part('box',...p),bead=(...p)=>part('stone',...p)
- const ring=(n,fn)=>Array.from({length:n},(_,j)=>fn(j*tau/n,j))
- const loop=(p,fn)=>p.forEach((a,j)=>fn(a,p[(j+1)%p.length],j))
+ 
+ 
  // Three longitudinal enamel planes with a bright ridge. Retain real depth
  // on return bends, handling curves that run almost directly away from us.
  function cord(path,r,p=metal,closed=false){
@@ -856,11 +859,11 @@ function scentSalon(floor){
  function cut(x,y,z,w,h,d,p,profile,n=8,twist=0,tilt=0){
   let last
   profile.forEach(([t,r],i)=>{
-   const row=ring(n,(a,j)=>{
+   const row=aroundCircle(n,(a,j)=>{
     const b=a+t*twist,k=r*(twist&&j%2?1.14:1),u=w*k*cos(b),v=h*t
     return [x+u*cos(tilt)-v*sin(tilt),y+v*cos(tilt)+u*sin(tilt),z+d*k*sin(b)]
    })
-   if(i)loop(row,(a,b,j)=>{
+   if(i)eachPairAround(row,(a,b,j)=>{
     const A=last[j],B=last[(j+1)%n],s=j%2,l=(j+2*i)%7===0
     const rim=i===1||i===profile.length-1
     if(profile[i-1][1])tri(A,B,a,rim?p[2]:p[s],l?p[3]:p[2-s],s?p[2]:p[1])
@@ -873,19 +876,19 @@ function scentSalon(floor){
  const ferrule=[[0,0],[0,1],[.8,1],[1,.82],[1,0]]
  function stud(x,y,z,r,h=r,p=metal){cut(x,y-h,z,r,h*2,r,p,[[0,0],[.52,1],[1,0]],6)}
  function star(x,y,z,r,n=4,p=metal){
-  loop(ring(n*2,(a,j)=>[x+r*sin(a)*(j%2?.33:1),y+r*cos(a)*(j%2?.33:1),z]),(a,b,j)=>{
+  eachPairAround(aroundCircle(n*2,(a,j)=>[x+r*sin(a)*(j%2?.33:1),y+r*cos(a)*(j%2?.33:1),z]),(a,b,j)=>{
    tri([x,y,z+r*.29],a,b,p[j%2?2:3],p[j%2?0:3],p[1])
   })
  }
  function heart(x,y,z,r,p){
   const outline=[[0,.47],[-.36,.79],[-.78,.72],[-1,.33],[-.89,-.12],[0,-1],[.89,-.12],[1,.33],[.78,.72],[.36,.79]]
-  loop(outline.map(([a,b])=>[x+a*r,y+b*r,z]),(a,b,j)=>{
+  eachPairAround(outline.map(([a,b])=>[x+a*r,y+b*r,z]),(a,b,j)=>{
    tri([x,y,z+r*.32],a,b,p[2],p[j%2?3:1],p[j%3?0:3])
    tri([x,y,z-r*.35],a,b,p[0],p[2],p[1])
   })
  }
  function pad(x,y,z,w,d,c,edge){
-  loop(ring(12,a=>[x+w*cos(a),y,z+d*sin(a)]),(a,b)=>tri([x,y,z],a,b,c,edge,edge))
+  eachPairAround(aroundCircle(12,a=>[x+w*cos(a),y,z+d*sin(a)]),(a,b)=>tri([x,y,z],a,b,c,edge,edge))
  }
  function bow(x,y,z,r,p){
   for(const s of [-1,1]){
@@ -1137,7 +1140,7 @@ function scentSalon(floor){
    const a=.82+i*.165,b=.746+i*.229
    const knot=wing(.5,(a+b)*.5+.105,.029)
    const rim=[wing(0,a),wing(1,b),wing(1,b+.228),wing(0,a+.165)]
-   loop(rim,(p,q,k)=>tri(p,q,knot,wine,k%2?velvet[2]:velvet[1],velvet[1]))
+   eachPairAround(rim,(p,q,k)=>tri(p,q,knot,wine,k%2?velvet[2]:velvet[1],velvet[1]))
    stud(...knot,.017)
   }
   cord([wing(0,.8),wing(1,.718),wing(1,1.71),wing(0,1.49)],.018)
@@ -1213,7 +1216,7 @@ function scentSalon(floor){
  star(-.085,1.415,.186,.036,4,[ruby[3],cream,snow,snow])
  const table=(r,t,z)=>[[-r,1.035-t,z],[r,1.035-t,z],[r,1.035+t,z],[-r,1.035+t,z]]
  const inner=table(.107,.168,.193),outer=table(.188,.222,.166),back=table(.188,.222,-.069)
- loop(outer,(a,b,i)=>{
+ eachPairAround(outer,(a,b,i)=>{
   const j=(i+1)%4
   const m=[(a[0]+b[0])*.446,1.035+(a[1]+b[1]-2.07)*.452,.231]
   quad(a,b,back[j],back[i],ruby[2],ruby[3],ruby[1],ruby[0])
@@ -1261,7 +1264,7 @@ function scentSalon(floor){
  stud(0,.678,.55,.018,.024,[ink,ink,wine,ink])
  for(let k=0;k<4;k++){
   const y=.672-k*.045,z=.531+.029*k
-  cord(ring(8,a=>[(k%2?.011:.022)*cos(a),y+.032*sin(a),z-.016*sin(a)]),.008,metal,true)
+  cord(aroundCircle(8,a=>[(k%2?.011:.022)*cos(a),y+.032*sin(a),z-.016*sin(a)]),.008,metal,true)
  }
  heart(.012,.392,.624,.13,[ink,ink,'#2c0824',ink])
  heart(0,.405,.662,.128,metal)
@@ -1383,7 +1386,7 @@ function scentSalon(floor){
  for(const [u,p] of [[-.474,sherbet],[.694,violet]]){
   pad(u,.575,.394,.228,.182,wine,'#f4a781')
   cut(u,.576,.391,.191,.156,.153,p,[[0,.68],[.64,1],[.98,.9]],12)
-  for(let j=0;j<2;j++)cord(ring(24,(a,k)=>[u+.185*cos(a),.705+.026*sin(a*6+j*PI),.39+.154*sin(a)]),.018,j?lime:p,true)
+  for(let j=0;j<2;j++)cord(aroundCircle(24,(a,k)=>[u+.185*cos(a),.705+.026*sin(a*6+j*PI),.39+.154*sin(a)]),.018,j?lime:p,true)
   pad(u,.731,.39,.15,.117,wine,p[0])
   for(const s of [-1,1])if(u<0||s>0)tester(u+s*.073,.724,.39,.074,.312+(s+1)*.03,s>0?violet:sea)
  }
@@ -1404,7 +1407,7 @@ function scentSalon(floor){
   cord([[.712*s,1.646,-.375],[.712*s,2.222,-.386]],.014)
   star(.712*s,2.224,-.354,.059)
  }
- const orbit=ring(36,a=>[.87*cos(a),1.077+.169*cos(a)-.328*sin(a),.05+.434*sin(a)])
+ const orbit=aroundCircle(36,a=>[.87*cos(a),1.077+.169*cos(a)-.328*sin(a),.05+.434*sin(a)])
  cord(orbit,.021,metal,true)
  for(const [a,p] of [[2.405,violet],[2.035,rose],[1.681,sea]]){
   const x=.87*cos(a),y=1.077+.169*cos(a)-.328*sin(a),z=.05+.434*sin(a)
@@ -1425,9 +1428,9 @@ function scentSalon(floor){
   const x=i*.17+(j%2?.085:0),y=1.14+j*.15
   if((x/.6)**2+((y-1.16)/.42)**2>=.82)continue
   const rhombus=[[x-.08,y,.214],[x,y+.073,.214],[x+.08,y,.214],[x,y-.073,.214]]
-  loop(rhombus,(a,b,k)=>tri([x-.012,y+.012,.236],a,b,k===1?'#565ddd':'#222ba7',k===0?'#4f61ce':'#1c226c','#14155a'))
+  eachPairAround(rhombus,(a,b,k)=>tri([x-.012,y+.012,.236],a,b,k===1?'#565ddd':'#222ba7',k===0?'#4f61ce':'#1c226c','#14155a'))
  }
- cord(ring(32,a=>[.65*cos(a)-.089*sin(a),1.16+.127*cos(a)+.442*sin(a),.061]),.022,cobalt,true)
+ cord(aroundCircle(32,a=>[.65*cos(a)-.089*sin(a),1.16+.127*cos(a)+.442*sin(a),.061]),.022,cobalt,true)
  cord(Array.from({length:15},(_,i)=>{const a=.5+.182*i;return [.5*cos(a)-.04,1.168+.4*sin(a),.194]}),.019)
  for(let k=0;k<12;k++){
   const a=PI*(.18+k*.065)
@@ -1474,7 +1477,7 @@ function scentSalon(floor){
  }
  cord([[.163,1.592,.037],[.009,1.578,.1],[-.103,1.678,.154]],.035,violet)
  cord([[-.33,1.539,.158],[-.33,1.838,.158]],.013)
- cord(ring(20,a=>[-.33+.279*cos(a),1.632-.055*cos(a)+.041*sin(a),.145+.128*sin(a)]),.009,metal,true)
+ cord(aroundCircle(20,a=>[-.33+.279*cos(a),1.632-.055*cos(a)+.041*sin(a),.145+.128*sin(a)]),.009,metal,true)
  stud(-.33,1.802,.157,.074,.09,rose)
  stud(-.531,1.693,.231,.036,.043,sea)
  const geo=new T.BufferGeometry()

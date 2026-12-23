@@ -8,13 +8,14 @@ import {mover} from './turntable-court.mjs'
 import {strata} from './canyon-hall.mjs'
 import {every} from '../../core/clock.mjs'
 import {ctx} from '../../core/scene-context.mjs'
+import {starOutline} from '../../core/outlines.mjs'
 const TE='#1a9196',TE1='#0d5257',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',DARK='#2a2440',WOOD='#8a5434',WOOD2='#54301f'
-const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
+
 // A race wheel seen from the front: fat tyre, bright rim, spokes that sweep.
 function wheel(b,x,y,z,r,c,turn=0){
  b.ring(r,r*.24,x,y,z,{c:['#221c36','#4a3f66'],n:18,m:6});for(let i=0;i<10;i++){const t=i*tau/10;b.box(r*.16,r*.26,r*.5,x+r*1.2*cos(t),y+r*1.2*sin(t),z,{c:'#3a3052',rz:t})}
  b.ring(r*.76,r*.07,x,y,z-r*.12,{c:[mix(c,'#1a1230',.3),c],n:18,m:5});for(let i=0;i<5;i++){const t=turn+i*tau/5;b.bar([[x+r*.12*cos(t),y+r*.12*sin(t),z-r*.18],[x+r*.45*cos(t+.35),y+r*.45*sin(t+.35),z-r*.2],[x+r*.74*cos(t+.2),y+r*.74*sin(t+.2),z-r*.12]],r*.07,{c:[mix(c,'#1a1230',.2),mix(c,'#ffffff',.2)],n:5})}
- b.cyl(r*.2,r*.3,x,y,z-r*.12,{c:[GO2,GO],n:10,rx:PI/2});b.slab(star(r*.13),.03,x,y,z-r*.3,{c:WARM,glow:true})
+ b.cyl(r*.2,r*.3,x,y,z-r*.12,{c:[GO2,GO],n:10,rx:PI/2});b.slab(starOutline(r*.13),.03,x,y,z-r*.3,{c:WARM,glow:true})
 }
 const lantern=(b,x,y,z)=>{b.bar([[x,y+.2,z+.3],[x,y+.32,z+.1],[x,y+.2,z]],.03,{c:GO2,n:5});b.lathe([[.05,.2],[.17,.1],[.15,.05]],x,y,z,{c:[GO2,GO],n:8});b.lathe([[.14,.05],[.12,-.2],[.05,-.26]],x,y,z,{c:'#ffd27a',n:8,glow:true});b.ring(.13,.02,x,y-.2,z,{c:GO,n:8,rx:PI/2})}
 // ---------- Crawler Canyon, on the back of the Cycles wall: rock, a stunt track in relief, a bench and spare wheels ----------
@@ -67,14 +68,14 @@ function lightbox(b,w,h,k){
  b.chamfer(w+.22,h+.22,.12,0,0,0,{c:[GO2,GO],r:.03});b.box(w,h,.05,0,0,-.05,{c:['#1c1446','#3a2a86'][k%2]});b.slab([[-w/2,-h/2],[w/2,-h/2],[w/2,-h*.12],[w*.1,.02],[-w*.2,-h*.1],[-w/2,.03]],.03,0,0,-.08,{c:[OR,'#1a9196','#c23a7c'][k%3],glow:true})
  if(k%3===0){b.cyl(.3,.03,w*.18,h*.22,-.08,{c:'#ffd58a',glow:true,n:18,rx:PI/2});b.chamfer(.62,.2,.05,-.08,-h*.22,-.11,{c:TE1,r:.03});b.cyl(.13,.4,.02,-h*.15,-.12,{c:TE,n:9,rz:PI/2});b.box(.2,.32,.05,-.3,-h*.13,-.12,{c:TE1});b.lathe([[.05,0],[.09,.16]],.16,-h*.11,-.12,{c:GO,n:7});for(const x of [-.3,-.02,.2])b.cyl(.08,.04,x,-h*.29,-.14,{c:CREAM,n:9,rx:PI/2})}
  else if(k%3===1){for(let i=0;i<5;i++){const a=-.6+i*.3;b.bar([[0,-h*.3,-.1],[.75*sin(a),-h*.3+.95*cos(a),-.13]],q=>.11*(1-q*.85),{c:i%2?'#d9b0ff':'#8effe6',glow:true,n:5,smooth:false})}}
- else{b.slab(star(.4),.04,0,.12,-.1,{c:WARM,glow:true});b.ring(.55,.03,0,.12,-.1,{c:CREAM,n:22});for(let i=0;i<6;i++)b.slab(star(.07),.03,.55*cos(i*tau/6),.12+.55*sin(i*tau/6),-.13,{c:CREAM})}
+ else{b.slab(starOutline(.4),.04,0,.12,-.1,{c:WARM,glow:true});b.ring(.55,.03,0,.12,-.1,{c:CREAM,n:22});for(let i=0;i<6;i++)b.slab(starOutline(.07),.03,.55*cos(i*tau/6),.12+.55*sin(i*tau/6),-.13,{c:CREAM})}
  b.box(w*.5,.05,.12,0,h/2+.16,-.1,{c:WARM,glow:true})
 }
 function passage(b){
  const boards=(x0,x1,z)=>{for(let i=0,n=Math.round((x1-x0)/.42);i<n;i++)b.box(.4,1.05,.06,x0+(i+.5)*(x1-x0)/n,.62,z,{c:i%2?['#5a2430','#a04a34']:['#64283a','#b8583a'],bevel:.015});b.box(x1-x0,.09,.12,(x0+x1)/2,1.19,z-.02,{c:[TE1,TE]});b.box(x1-x0,.14,.1,(x0+x1)/2,.14,z-.02,{c:TE1})}
  boards(5,15,86.16);b.at(4.95,0,0,PI/2,()=>{boards(81.35,84.12,-.02)});
  b.at(6.5,2.6,86.12,0,()=>lightbox(b,1.4,2,0));b.at(10.4,2.6,86.12,0,()=>lightbox(b,1.4,2,1));b.at(13.85,2.6,86.12,0,()=>lightbox(b,1.4,2,2));b.at(11.95,2.55,86.12,0,()=>lightbox(b,.8,1.3,0));
- for(const [x0,x1] of [[5.3,14.9]]){b.box(x1-x0,.07,.07,(x0+x1)/2,4.02,86.1,{c:[GO2,GO]});b.box(x1-x0,.07,.07,(x0+x1)/2,4.62,86.1,{c:[GO2,GO]});for(let i=0,n=16;i<n;i++)b.slab(star(i%2?.13:.2),.04,x0+(i+.5)*(x1-x0)/n,4.32,86.08,{c:i%2?TE:CREAM})}
+ for(const [x0,x1] of [[5.3,14.9]]){b.box(x1-x0,.07,.07,(x0+x1)/2,4.02,86.1,{c:[GO2,GO]});b.box(x1-x0,.07,.07,(x0+x1)/2,4.62,86.1,{c:[GO2,GO]});for(let i=0,n=16;i<n;i++)b.slab(starOutline(i%2?.13:.2),.04,x0+(i+.5)*(x1-x0)/n,4.32,86.08,{c:i%2?TE:CREAM})}
 b.at(4.96,2.6,83.1,PI/2,()=>lightbox(b,1.5,2,2))
  for(const x of [8.4,12.6])lantern(b,x,2.75,85.8);for(const z of [82])b.at(5.0,0,z,PI/2,()=>lantern(b,0,2.75,-.34))
 }
@@ -86,7 +87,7 @@ function bigwheel(b){
 }
 // ---------- the Bright Bypass stands on something: painted pilasters, dark panels with star vents, a lamp line under the lip ----------
 function skirt(b){
- const run=n=>{for(let i=0;i<n;i++){const u=.5+i;b.box(.9,.92,.08,u,.62,.05,{c:i%2?['#3a1c5c','#6a3a9a']:['#1c3a5c','#2f6d8e'],bevel:.02});b.box(.7,.7,.03,u,.62,-.005,{c:i%2?'#4a2676':'#245676'});for(let k=0;k<3;k++)b.slab(star(k===1?.13:.07),.03,u-.22+k*.22,.62+(k===1?.05:-.1),-.02,{c:k===1?WARM:GO,glow:k===1})}
+ const run=n=>{for(let i=0;i<n;i++){const u=.5+i;b.box(.9,.92,.08,u,.62,.05,{c:i%2?['#3a1c5c','#6a3a9a']:['#1c3a5c','#2f6d8e'],bevel:.02});b.box(.7,.7,.03,u,.62,-.005,{c:i%2?'#4a2676':'#245676'});for(let k=0;k<3;k++)b.slab(starOutline(k===1?.13:.07),.03,u-.22+k*.22,.62+(k===1?.05:-.1),-.02,{c:k===1?WARM:GO,glow:k===1})}
   for(let i=0;i<=n;i++){b.chamfer(.16,1.0,.2,i,.62,0,{c:['#c8a878','#fff0d0'],r:.03});b.box(.24,.1,.26,i,.14,0,{c:[GO2,GO]});b.box(.24,.08,.26,i,1.08,0,{c:[GO2,GO]})}
   b.box(n,.05,.06,n/2,1.1,-.04,{c:WARM,glow:true});b.box(n,.12,.14,n/2,.13,0,{c:'#2a1440'})}
  b.at(-28,0,56.2,0,()=>run(8));b.at(-20.16,0,56,-PI/2+PI,()=>run(4))

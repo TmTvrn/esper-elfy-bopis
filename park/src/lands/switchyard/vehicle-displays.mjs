@@ -107,14 +107,14 @@ import m06ScuffDecalUrl from '../../../assets/materials/dirt-angel-pit/m06-pit-s
 
 const matTexLoader=new T.TextureLoader()
 function matTex(url,{srgb=true,wrapS=T.RepeatWrapping,wrapT=T.RepeatWrapping}={}){
- const t=matTexLoader.load(url,()=>globalThis.study?.draw?.())
+ const t=matTexLoader.load(url,requestRedraw)
  t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace
  t.wrapS=wrapS;t.wrapT=wrapT;t.anisotropy=4
  return t
 }
 
 function canyonMark(group,board,url,y,depth,width,aspect=2){
- const map=new T.TextureLoader().load(url,()=>globalThis.study?.draw?.())
+ const map=new T.TextureLoader().load(url,requestRedraw)
  map.colorSpace=T.SRGBColorSpace
  map.anisotropy=4
  const plate=new T.Mesh(new T.PlaneGeometry(width,width/aspect),new T.MeshBasicMaterial({map,alphaTest:.42}))
@@ -2122,6 +2122,8 @@ function turboShift(g){
 
 // The #23 lockup is the approved transparent print. All other surfaces below are modelled.
 import cloudRacersMark from '../../../../art-source/shelf-atlas/display-lab/prints/logos/cloud-racers.webp?inline'
+import {aroundCircle} from '../../core/lists.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 function hoverGear(g){
  const CX=33, CZ=63.4, GL='#50e8ff', HULL='#202d4a', CHINE='#172036'
@@ -2145,7 +2147,7 @@ function hoverGear(g){
   })
  }
  const quad=(a,b,c,d,...cols)=>face([a,b,c,d],...cols)
- const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(tau*i/n,i))
+ 
  // Additive glow strips (one merged mesh): colour fades to black, so rings, cones and floor pools read as light without any sorting.
  const gp=[],gc=[],gi=[]
  const glowQuad=(a,b,c,d,ca,cb)=>{
@@ -2172,8 +2174,8 @@ function hoverGear(g){
  }
  // Low-sided sections with painted edge lighting. Round details use two rings and two poles.
  const lens=(p,x,y,z,w,h,d,c,n=7,glint=cream)=>{
-  const a=seq(n,t=>p(x+.86*w*cos(t),y-.42*h,z+.86*d*sin(t)))
-  const b=seq(n,t=>p(x+.85*w*cos(t+.23),y+.44*h,z+.85*d*sin(t+.23)))
+  const a=aroundCircle(n,t=>p(x+.86*w*cos(t),y-.42*h,z+.86*d*sin(t)))
+  const b=aroundCircle(n,t=>p(x+.85*w*cos(t+.23),y+.44*h,z+.85*d*sin(t+.23)))
   const base=mix(dim(c,.29),petrol,.14),light=mix(c,glint,.27)
   belt(a,b,c,light,.48)
   for(let i=0;i<n;i++){
@@ -2187,7 +2189,7 @@ function hoverGear(g){
   const u=new T.Vector3(...b).sub(new T.Vector3(...a)).normalize()
   const v=new T.Vector3(...(Math.abs(u.y)>.95?[1,0,0]:[0,1,0])).cross(u).normalize()
   const w=v.clone().cross(u)
-  const end=(at,r)=>seq(n,t=>new T.Vector3(...at).addScaledVector(v,r*cos(t)).addScaledVector(w,r*sin(t)).toArray())
+  const end=(at,r)=>aroundCircle(n,t=>new T.Vector3(...at).addScaledVector(v,r*cos(t)).addScaledVector(w,r*sin(t)).toArray())
   const l=end(a,r),h=end(b,r2)
   belt(l,h,dim(c,.76),c,.48)
   face(l,c);face(h,mix(c,cream,.18))
@@ -2206,13 +2208,13 @@ function hoverGear(g){
  function rim(P,profiles,n=14){
   let last
   for(const [r,h,c,hi] of profiles){
-   const row=seq(n,t=>P(r*cos(t),h,r*sin(t)))
+   const row=aroundCircle(n,t=>P(r*cos(t),h,r*sin(t)))
    if(last)belt(last,row,c,hi)
    last=row
   }
  }
  // Two recessed gold catches on each side of the indigo stage. Keep the SW step open.
- const ring=(r,y,n=32)=>seq(n,t=>f.W(r*cos(t),y,r*sin(t)))
+ const ring=(r,y,n=32)=>aroundCircle(n,t=>f.W(r*cos(t),y,r*sin(t)))
  rim(f.W,[[2.44,.086],[2.38,.094,'#9242e8','#ff5ce6'],[2.32,.116,'#3a2268',ink],[2.29,.122,ink],[2.31,.163,'#433963','#9d80bb'],[2.31,.286,'#201d46','#514a86'],
     [2.35,.312,'#192348',blue],[2.33,.346,'#52b8ff',ice],[2.28,.364,GL,ice],[2.04,.364,GL,ice],[1.98,.352,blue,'#2d4a96'],[1.42,.352,'#362f64',CHINE]],32)
  face(ring(1.42,.352),CHINE)
@@ -2285,7 +2287,7 @@ function hoverGear(g){
   face(front,ink,petrol,CHINE,ink,ink,ink,ink,ink);face(rear,CHINE)
  }
  badge(0,2.6,-.05,2.3,.702)
- const map=new T.TextureLoader().load(cloudRacersMark,()=>globalThis.study?.draw?.())
+ const map=new T.TextureLoader().load(cloudRacersMark,requestRedraw)
  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
  const sign=new T.Mesh(new T.PlaneGeometry(1.96,.66),new T.MeshBasicMaterial({map,alphaTest:.25}))
  sign.position.copy(V(...B.W(0,2.6,-.065)));g.add(sign)
@@ -2441,8 +2443,8 @@ function hoverGear(g){
  }
  const pad=(x,y,w,d,rise)=>{
   const p=(u,v,h)=>A(x+u*w,y+rise*w*u+h,v*d)
-  const row=seq(8,t=>p(cos(t),sin(t),.058))
-  belt(row,seq(8,t=>p(cos(t),sin(t),.036)),orange,'#962725')
+  const row=aroundCircle(8,t=>p(cos(t),sin(t),.058))
+  belt(row,aroundCircle(8,t=>p(cos(t),sin(t),.036)),orange,'#962725')
   face(row,orange,orange,'#ffab29',orange,'#df4413',orange,orange,'#df4413')
   starlet((u,v,h)=>p(u*.713,v*.711,.064+h*.012),4,'#992918')
  }
@@ -2903,7 +2905,7 @@ function hoverGear(g){
    [1.034,3.997,dp,c],[.879,3.936,cream,'#bd6a39'],[.711,3.913,'#a9522c',gold],
    [.58,3.902,orange,lemon],[.188,3.901,'#ffda60','#fffdd4']
   ],12)
-  face(seq(12,t=>bulb(.192*cos(t),3.901,.192*sin(t))),'#fffdd4')
+  face(aroundCircle(12,t=>bulb(.192*cos(t),3.901,.192*sin(t))),'#fffdd4')
   for(let i=0;i<8;i++){
    const a=i*PI/4
    const knee=(r,t,y)=>bulb(r*cos(a+t),y,r*sin(a+t))

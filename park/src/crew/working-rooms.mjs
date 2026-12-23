@@ -11,6 +11,10 @@
 import * as T from 'three'
 import {V,ctx,cos,sin,plant} from '../core/scene-context.mjs'
 import bathBrigade from '../../../art-source/shelf-atlas/display-lab/prints/logos/bath-brigade.webp?url&inline'
+import {randomAt} from '../core/random.mjs'
+import {times} from '../core/lists.mjs'
+import {addScaled} from '../core/points.mjs'
+import {requestRedraw} from '../core/redraw.mjs'
 
 const INK='#231d40', IVORY='#fff2cd', BRASS='#f8cc73', STEEL='#e8eef2', GLASS='#d2f2fb'
 const SUN='#ff964d', BUTTER='#ffd9a0', RUST='#c2552b', BLUE='#365876', MIST='#b5cfd2'
@@ -19,7 +23,7 @@ const PLUM='#6e3863', PLUM2='#8a4a7e', PLUMD='#4a2644', ROSE='#c993af', GOLD='#f
 const AQUA='#6fe0d4', AQUA2='#a4e9d9', AQUAD='#297990', WHITE='#f4fbfb'
 const CORAL='#ff9a73', HAZ='#ffd54a', SIG='#58e6f0', GREEN='#6dff9a', AMBER='#ffb845', RED='#ff5a5f'
 const JEWEL=['#ff8063','#39c6cb','#ad73db','#f9bd44','#d84178','#4da1d9','#95dba3']
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const mixc=(p,q,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(p.slice(i,i+2),16)*(1-t)+parseInt(q.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')
 const PI=Math.PI
 
@@ -31,7 +35,7 @@ export default function build(){
  const dot=(x,y,z,r,c,lit=false)=>put('seed',x,y,z,r,r,r,c,0,0,0,lit)
  const discX=(x,y,z,r,t,c,lit=false)=>put('post',x,y,z,r,t,r,c,0,0,PI/2,lit)   // flat disc, face on x
  const discZ=(x,y,z,r,t,c,lit=false)=>put('post',x,y,z,r,t,r,c,PI/2,0,0,lit)   // flat disc, face on z
- const row=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+ 
  // chevron lying on the floor and pointing east (+x) when dir=1, west when dir=-1
  const chevron=(x,y,z,len,wid,c,dir=1,lit=false)=>put('tri',x+(dir>0?0:0),y,z,wid,len,.014,c,PI/2,0,dir>0?-PI/2:PI/2,lit)
  const rect=(a,b,y,c,h=.012,lit=false)=>bx(a[0],b[0],y,y+h,a[1],b[1],c,lit)
@@ -71,8 +75,8 @@ export default function build(){
   // barrier across the pedestrian approach. All dimensions in plan metres.
   const ink='#231635',night='#332253',cobalt='#574894',blue='#8078da',plum='#683564',
     ochre='#b75927',gold='#ffae33',lemon='#ffe679',cream='#fff4cd',jade='#24dcc0',ice='#befff2'
-  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),TAU=2*PI
-  const add=(a,b,f=1)=>a.map((x,i)=>x+f*b[i])
+  const TAU=2*PI
+  
   const tone=new Map(),xyz=[],rgb=[]
   function vertex(p,c,k){
     if(!tone.has(c))tone.set(c,new T.Color(c))
@@ -103,18 +107,18 @@ export default function build(){
       prev=rim;base=c
     }
   }
-  const oval=(n,f)=>seq(n,i=>f(cos(i*TAU/n),sin(i*TAU/n)))
+  const oval=(n,f)=>times(n,i=>f(cos(i*TAU/n),sin(i*TAU/n)))
   function rod(p,q,r,a,b=a,d=r,n=5){
     const axis=new T.Vector3(...q).sub(new T.Vector3(...p)).normalize()
     const v=new T.Vector3(0,0,1)
     if(Math.abs(axis.z)>.95)v.set(1,0,0)
     v.cross(axis).normalize()
     const w=v.clone().cross(axis)
-    const ring=(o,s)=>oval(n,(x,y)=>add(add(o,v.toArray(),x*s),w.toArray(),y*s))
+    const ring=(o,s)=>oval(n,(x,y)=>addScaled(addScaled(o,v.toArray(),x*s),w.toArray(),y*s))
     loft([[ring(p,r),a],[ring(q,d),b]])
   }
   function profile(p,rows,n=7){
-    loft(rows.map(([y,r,d,c,dx=0,dz=0])=>[r?oval(n,(u,v)=>add(p,[dx-u*r,y,dz+v*d])):[add(p,[dx,y,dz])],c]))
+    loft(rows.map(([y,r,d,c,dx=0,dz=0])=>[r?oval(n,(u,v)=>addScaled(p,[dx-u*r,y,dz+v*d])):[addScaled(p,[dx,y,dz])],c]))
   }
   function gem(p,w,h,d,a,b,n=6){
     profile(p,[[-h,0,0,a],[-.17*h,w,d,a],[.48*h,.83*w,.83*d,b],[h,0,0,b]],n)
@@ -165,7 +169,7 @@ export default function build(){
   // into the underside of the hood, the foot seats on the door beam.
   const dial=(u,v,t=0)=>[-71.62+.56*u-.69*v-.46*t,4.08+.55*v-.835*t,35.48-.83*u-.465*v-.31*t]
   const radial=(a,r,t,w=0)=>dial(r*sin(a)+w*cos(a),r*cos(a)-w*sin(a),t)
-  const ring=(r,t,n=12)=>seq(n,i=>radial((i+.5)*TAU/n,r,t))
+  const ring=(r,t,n=12)=>times(n,i=>radial((i+.5)*TAU/n,r,t))
   loft([[[dial(0,0,-.12)],ink],[ring(1.01,-.12),night],[ring(1.07,-.06),ochre],
         [ring(1.07,.012),gold],[ring(1.02,.045),cream],[ring(.98,.045),ochre],
         [ring(.965,.04),ink],[ring(.54,.04),'#493671'],[ring(.51,.085),'#163456'],
@@ -338,7 +342,7 @@ export default function build(){
       const p=[x,y,z],tip=[x+dx,y+s*(1.4+.68*sin(j*4)),z+dz]
       const mid=[x+dx*.52,y+s*(1.03+.44*sin(j*4)),z+dz*.52]
       for(const k of [-1,1]){
-        const m=add(mid,[dz*.28,-.167*s,-dx*.28],k)
+        const m=addScaled(mid,[dz*.28,-.167*s,-dx*.28],k)
         tri(p,m,mid,ink,TEALD,TEAL);tri(mid,m,tip,TEAL,k>0?TEALD:TEAL2,k>0?jade:'#b4de56')
       }
     }
@@ -443,7 +447,7 @@ export default function build(){
       link(knee,foot,.078,night,ink,.073)
       jewel(...foot,.097,.082,ink,night,.109)
       jewel(foot[0],foot[1],foot[2]+.074,.108,.079,ink,plum,.117)
-      link(foot,add(foot,[0,.077,lift?.072:0]),.09,ochre,lemon)
+      link(foot,addScaled(foot,[0,.077,lift?.072:0]),.09,ochre,lemon)
       if(!lift){
         const [a,,b]=P(...foot)
         halo([a,.026,b],s*.17,s*.18,ink,night)
@@ -462,10 +466,10 @@ export default function build(){
     const arm=(k,e,h)=>{
       const sh=[k*.214,1.051,.012]
       link(sh,e,.105,cobalt,night,.073);jewel(...sh,.107,.094,cobalt,blue)
-      const cuff=add(e,add(h,e,-1),.62)
+      const cuff=addScaled(e,addScaled(h,e,-1),.62)
       link(e,cuff,.082,night,blue,.066);jewel(...e,.08,.088,night,cobalt)
-      link(cuff,add(e,add(h,e,-1),.73),.084,run?cream:gold,run?BUTTER:lemon,.081)
-      link(add(e,add(h,e,-1),.71),h,.06,dark,skin,.049)
+      link(cuff,addScaled(e,addScaled(h,e,-1),.73),.084,run?cream:gold,run?BUTTER:lemon,.081)
+      link(addScaled(e,addScaled(h,e,-1),.71),h,.06,dark,skin,.049)
       jewel(...h,.061,.078,skin,light)
     }
     if(scan){
@@ -554,8 +558,8 @@ export default function build(){
   bx(-64.6,-63.56,S,S+.55,34.65,38.35,SUN)
   bx(-64.66,-63.5,S+.55,S+.6,34.6,38.4,BUTTER)
   for(let i=0;i<22;i++){
-     const gz=34.95+3.0*rnd(i*3)+.1, gy=S+.9+1.3*rnd(i*7+1)
-     put('stone',-63.9,gy,gz,.12,.2+.12*rnd(i),.26+.1*rnd(i+4),['#245656','#47a67c','#aace60','#75d9b4'][i%4],rnd(i)*3,0,rnd(i+9)*3)
+     const gz=34.95+3.0*randomAt(i*3)+.1, gy=S+.9+1.3*randomAt(i*7+1)
+     put('stone',-63.9,gy,gz,.12,.2+.12*randomAt(i),.26+.1*randomAt(i+4),['#245656','#47a67c','#aace60','#75d9b4'][i%4],randomAt(i)*3,0,randomAt(i+9)*3)
   }
   sign('Welcome in',-64.62,S+.3,36.5,2.6,.4,INK,-PI/2,'#ffdf94')
   discX(-63.8,S+3.15,36.5,1.0,.05,RUST);discX(-63.83,S+3.15,36.5,.86,.05,SUN);discX(-63.86,S+3.15,36.5,.6,.05,BUTTER);discX(-63.89,S+3.15,36.5,.28,.05,'#fff1c4',true)
@@ -579,8 +583,8 @@ export default function build(){
   }
   bx(-69.44,-67.5,S+2.8,S+2.85,27.24,27.27,IVORY)
   for(let i=0;i<14;i++){
-     const x=-67.3+1.95*rnd(i*2+1), y=S+.5+2.0*rnd(i*5+2), w=.22+.18*rnd(i), h=.26+.14*rnd(i+3)
-     box(x,y,27.27,w,h,.02,['#fff1c4','#ffd9a0','#ffb6c8','#b6f0e6','#cfd8ff'][i%5],0,0,(rnd(i+6)-.5)*.3)
+     const x=-67.3+1.95*randomAt(i*2+1), y=S+.5+2.0*randomAt(i*5+2), w=.22+.18*randomAt(i), h=.26+.14*randomAt(i+3)
+     box(x,y,27.27,w,h,.02,['#fff1c4','#ffd9a0','#ffb6c8','#b6f0e6','#cfd8ff'][i%5],0,0,(randomAt(i+6)-.5)*.3)
      put('stone',x,y+h*.4,27.29,.022,.022,.022,RED)
   }
   // radio charging rack: two rows of six cradles, one LED each, charge bar underneath
@@ -590,7 +594,7 @@ export default function build(){
   for(let r=0;r<2;r++)for(let c=0;c<6;c++){
      const x=-66.15+c*.23, y=S+1.2+r*.55
      bx(x-.09,x+.09,y-.2,y+.22,27.85,27.9,'#11101f')
-     box(x,y,27.905,.11,.24,.05,rnd(c+r*7)>.5?'#46506e':'#2c3550')
+     box(x,y,27.905,.11,.24,.05,randomAt(c+r*7)>.5?'#46506e':'#2c3550')
      beam([x+.03,y+.12,27.905],[x+.03,y+.3,27.905],.01,'#46506e')
      put('stone',x,y+.16,27.935,.022,.022,.022,(c+r)%3?GREEN:AMBER,0,0,0,true)
   }
@@ -711,7 +715,7 @@ export default function build(){
   function spin(x,z,rings,n=8){
     let last
     for(const [y,rx,rz,c,dx=0,dz=0] of rings){
-      const ring=row(n,j=>{
+      const ring=times(n,j=>{
         const a=j*2*PI/n,h=.12*(1+sin(a-.62))
         return vertex([x+dx+rx*cos(a),y,z+dz+rz*sin(a)],mixc(c,INK,h))
       })
@@ -1002,7 +1006,7 @@ export default function build(){
   {
     const x=-56.4,hook=i=>21.32+.44*i
     const loop=(z,w,y,c=bronze)=>line([[x-.142,y,z+w],[x-.125,1.568,z+.032],[x-.106,1.602,z],[x-.125,1.568,z-.032],[x-.142,y,z-w]],.015,c)
-    const shadow=(z,w,y,h)=>facet(row(10,i=>[x-.053,y+h*cos(i*PI/5),z+w*sin(i*PI/5)]),'#154652')
+    const shadow=(z,w,y,h)=>facet(times(10,i=>[x-.053,y+h*cos(i*PI/5),z+w*sin(i*PI/5)]),'#154652')
     const z=hook(18),u=hook(17)
     shadow(z,.204,1.19,.302);shadow(u,.232,1.11,.355)
     // Open raspberry Bath Brigade wash capsule. Lid, hinge, brass clasp, soap pearls, bar soap & three combs.
@@ -1032,7 +1036,7 @@ export default function build(){
     const patchArt=new Image()
     patchArt.onload=()=>{
       patch.getContext('2d').drawImage(patchArt,0,0,256,84)
-      tex.needsUpdate=true;globalThis.study?.draw?.()
+      tex.needsUpdate=true;requestRedraw()
     }
     patchArt.src=bathBrigade
     const badge=new T.Mesh(new T.PlaneGeometry(.296,.097),new T.MeshBasicMaterial({map:tex,alphaTest:.2,transparent:true}))
@@ -1084,7 +1088,7 @@ export default function build(){
     for(const [i,a] of [[15,true],[12,false],[9,true],[6,false],[2,true]]){
       const p=hook(i),h=a?.835:.58
       shadow(p,.178,1.045,a?.312:.512)
-      line(row(13,j=>[x-.116,1.51+.09*cos(j*PI/6),p+.086*sin(j*PI/6)]),.014,bronze)
+      line(times(13,j=>[x-.116,1.51+.09*cos(j*PI/6),p+.086*sin(j*PI/6)]),.014,bronze)
       for(let j=0;j<6;j++){
         const edge=(l,r)=>{
            const bot=h+(a?.028*sin(l):.216*(1-Math.abs(l-3)/3)),spread=.068+.118*r
@@ -1099,7 +1103,7 @@ export default function build(){
     }
     // Constellation of punched shift tokens dangling from a brass ring (hook 14).
     const tk=hook(14)
-    line(row(11,j=>[x-.116,1.515+.072*cos(j*PI/5),tk+.068*sin(j*PI/5)]),.012,bronze)
+    line(times(11,j=>[x-.116,1.515+.072*cos(j*PI/5),tk+.068*sin(j*PI/5)]),.012,bronze)
     for(const [j,c] of [SUN,TEAL,RED].entries()){
        const p=tk+.072*(j-1),y=1.355-.086*j
        line([[x-.124,1.47,tk],[x-.124,y,p]],.008,bronze)
@@ -1190,7 +1194,7 @@ export default function build(){
       }
       // Clean terrazzo mineral chips (trimmed count, crisper readable scale)
       for(let i=0;i<7;i++){
-        const x=lo+.21+rnd(j*33+i)*.59,p=z+.43*rnd(j*17+i+52),r=.008+.011*rnd(j*64+i)
+        const x=lo+.21+randomAt(j*33+i)*.59,p=z+.43*randomAt(j*17+i+52),r=.008+.011*randomAt(j*64+i)
         facet([[x,.011,p-r],[x+r,.011,p],[x,.011,p+r]],i%3?'#8eb6b8':'#fff8cf')
       }
       // Dappled warm apricot & swimming aqua light pools cast from the skylight baffles
@@ -1224,7 +1228,7 @@ export default function build(){
     cur=crewBuf
     const x=-56.835,z=24.58,skin='#a99ff0',skinHi='#d1cbff',navy='#323272',lime='#d8fa3d'
     // Painted contact shadow disc under grounded boots
-    facet(row(10,i=>[x-.01+.22*cos(i*PI/5),.014,z+.24*sin(i*PI/5)]),'#2c2647')
+    facet(times(10,i=>[x-.01+.22*cos(i*PI/5),.014,z+.24*sin(i*PI/5)]),'#2c2647')
     for(const s of [-1,1]){
       const p=z+s*.104
       // Chunky orange work boots with dark charcoal lug soles & cream lace highlights
@@ -1261,7 +1265,7 @@ export default function build(){
       jewel(u-.025,1.116,p+.032,.015,.019,.015,WHITE)
       jewel(u-.014,1.09,p+.036,.007,.009,.007,SIG)
       // Chunky lime-green round glasses rim
-      line(row(13,j=>[u-.032+.054*sin(j*PI/6),1.098+.07*cos(j*PI/6),p+.032+.054*sin(j*PI/6)]),.013,lime)
+      line(times(13,j=>[u-.032+.054*sin(j*PI/6),1.098+.07*cos(j*PI/6),p+.032+.054*sin(j*PI/6)]),.013,lime)
     }
     // Glasses nose bridge + cheerful smile
     line([[f-.15,1.102,z+.12],[f-.12,1.102,z+.15]],.011,lime)
@@ -1315,7 +1319,7 @@ export default function build(){
       }
       const tones=[['#ffca74','#ff4484','#ffb275'],['#ff9164','#dc2d78','#ffe09c'],['#ff7266','#ea2d7a','#ffe082'],['#fed65e','#62bf7e','#6cf0c2'],['#68e0bc','#137d8c','#b8ffd0'],['#9bc23e','#107a84','#4be69c'],['#36798a','#0c425e','#90e5ac']][j]
       for(let i=0;i<7;i++)for(const k of [0,1])facet([pt(i,k),pt(i,k+1),pt(i+1,k+1),pt(i+1,k)],tones[k],tones[k+1],tones[k+1],tones[k])
-      line(row(8,i=>pt(i,0)),.022,bronze,[0,1,0])
+      line(times(8,i=>pt(i,0)),.022,bronze,[0,1,0])
     }
     // Curled poppy-pink & gold leaf boat suspended in relief inside the turquoise light well
     for(const s of [-1,1]){
@@ -1339,7 +1343,7 @@ export default function build(){
     // Lush overhanging botanical leaf cornice, reed fins & glowing faceted peach-rose fruits on left partition.
     bx(-56.486,-56.219,Y+2.063,Y+2.165,21,29.8,TEALD)
     for(let i=0;i<47;i++){
-      const p=21.15+i*.182,s=i%2?1:-1,h=.32+rnd(52+i)*.54
+      const p=21.15+i*.182,s=i%2?1:-1,h=.32+randomAt(52+i)*.54
       const c=[TEAL,'#a9e354','#8f3e84','#1f88a3','#52c7a8'][i%5]
       const root=[-56.353,2.125,p],mid=[-56.51,2.14+h*.52,p+s*.075],tip=[-56.59,2.18+h,p+s*.24]
       for(const d of [-1,1]){
@@ -1583,7 +1587,7 @@ export default function build(){
      beam([-53.2,Y+1.86,z],[-46.6,Y+1.86,z],.03,BRASS)
      dot(-53.2,Y+1.92,z,.06,pal[0],true);dot(-46.6,Y+1.92,z,.06,pal[1],true)
      for(let i=0;i<15;i++){
-        const x=-53.0+.44*i, c=pal[(i+Math.floor(rnd(r*40+i)*3))%4], k=(i+r)%3
+        const x=-53.0+.44*i, c=pal[(i+Math.floor(randomAt(r*40+i)*3))%4], k=(i+r)%3
         box(x,Y+1.84,z,.05,.05,.03,BRASS)
         if(k===0)put('flute',x,Y+1.18,z,.2,1.3,.18,c)
         if(k===1){box(x,Y+1.3,z,.3,.9,.12,c);box(x,Y+1.0,z+.01,.32,.07,.14,mixc(c,'#ffffff',.4))}
@@ -1597,7 +1601,7 @@ export default function build(){
   for(const t of [.5,1.15,1.8,2.45])bx(-45.1,-44.5,Y+t,Y+t+.05,36.2,47.6,ROSE)
   for(let i=0;i<=8;i++)bx(-45.1,-44.5,Y,Y+2.5,36.2+i*1.425-.03,36.2+i*1.425+.03,PLUM2)
   for(let t=0;t<3;t++)for(let i=0;i<12;i++){
-     const z=36.55+i*.43, y=Y+.55+.65*t, c=['#ff8063','#39c6cb','#ad73db','#f9bd44','#d84178','#4da1d9','#95dba3','#fff1c4'][Math.floor(rnd(i*5+t)*8)]
+     const z=36.55+i*.43, y=Y+.55+.65*t, c=['#ff8063','#39c6cb','#ad73db','#f9bd44','#d84178','#4da1d9','#95dba3','#fff1c4'][Math.floor(randomAt(i*5+t)*8)]
      put('round',-44.85,y+.12,z,.09,.12,.09,'#d8c7e6')
      const k=(i+t)%4
      if(k===0)put('round',-44.85,y+.2,z,.14,.14,.14,c)
@@ -1613,7 +1617,7 @@ export default function build(){
      if(k===2)dot(-44.85,y+.14,z,.13,c,i%2===0)
      if(k===3){put('half',-44.85,y,z,.3,.25,.1,c,0,0,0);put('spire',-44.85,y+.3,z-.1,.04,.2,.04,IVORY);put('spire',-44.85,y+.3,z+.1,.04,.2,.04,IVORY)}
      if(k===4){put('band',-44.84,y+.22,z,.18,.18,.18,c,0,PI/2,0);put('band',-44.85,y+.22,z,.12,.12,.12,GOLD,0,PI/2,0)}
-     if(k===5)put('stone',-44.85,y+.13,z,.15,.12,.15,c,rnd(i)*3,0,0)
+     if(k===5)put('stone',-44.85,y+.13,z,.15,.12,.15,c,randomAt(i)*3,0,0)
   }
   sign('Props',-44.54,Y+3.1,45,1.8,.5,PLUM,-PI/2,GOLD)
   for(const z of [39,45])bx(-44.52,-44.46,Y+2.88,Y+3.34,z-1.0,z+1.0,PLUM2)
@@ -1622,7 +1626,7 @@ export default function build(){
   bx(-49.6,-44.2,Y,Y+2.8,55.76,55.9,PLUM2);bx(-49.6,-44.2,Y,Y+.15,55.7,55.9,PLUMD)
   if(!ctx.P.streets){ // the costume wall stands here now, park/crew-wardrobe.mjs
   bx(-53.8,-45.0,Y+1.65,Y+1.71,55.1,55.8,'#e7c9a0')
-  for(let i=0;i<14;i++)bx(-53.6+.55*i,-53.6+.55*i+.4,Y+1.71,Y+1.74+.1*rnd(i),55.2,55.7,[PLUM2,GOLD,ROSE,'#d84178',WHITE][i%5])}
+  for(let i=0;i<14;i++)bx(-53.6+.55*i,-53.6+.55*i+.4,Y+1.71,Y+1.74+.1*randomAt(i),55.2,55.7,[PLUM2,GOLD,ROSE,'#d84178',WHITE][i%5])}
   for(const [x,z] of [[-52.6,52.0],[-49.4,52.0],[-52.6,52.9],[-49.4,52.9]])bx(x-.03,x+.03,Y,Y+.88,z-.03,z+.03,'#8a96a8')
   bx(-52.7,-49.3,Y+.88,Y+.94,51.9,53.0,WHITE)
   for(let i=0;i<4;i++)for(let j=0;j<4;j++)bx(-52.55+i*.78,-52.55+i*.78+.5,Y+.94+j*.07,Y+1.0+j*.07,52.2,52.7,[PLUM2,GOLD,ROSE,AQUA,WHITE,'#d84178'][(i+j*2)%6])
@@ -1658,12 +1662,12 @@ export default function build(){
      if(r===1&&c===3)continue
      const zz1=z0+.93+(big?1.0:0)
      bx(-57.36,-57.3,y0,y0+.74,z0,zz1,'#11101f')
-     const col=[SIG,GREEN,AMBER,'#ff6fb3','#9aa8ff',SIG][Math.floor(rnd(r*7+c*3)*6)]
+     const col=[SIG,GREEN,AMBER,'#ff6fb3','#9aa8ff',SIG][Math.floor(randomAt(r*7+c*3)*6)]
      bx(-57.3,-57.275,y0+.05,y0+.69,z0+.05,zz1-.05,big?'#1f3a58':mixc(col,'#102030',.45),true)
      if(big){
-        for(let k=0;k<5;k++)bx(-57.275,-57.26,y0+.12+.1*k,y0+.17+.1*k,z0+.2,z0+.2+.4+.3*rnd(k+3),k%2?SIG:AMBER,true)
+        for(let k=0;k<5;k++)bx(-57.275,-57.26,y0+.12+.1*k,y0+.17+.1*k,z0+.2,z0+.2+.4+.3*randomAt(k+3),k%2?SIG:AMBER,true)
         for(let k=0;k<4;k++)bx(-57.275,-57.26,y0+.1,y0+.58,z0+1.1+.2*k,z0+1.15+.2*k,GREEN,true)
-     }else for(let k=0;k<3;k++)bx(-57.275,-57.26,y0+.1+.18*k,y0+.14+.18*k,z0+.12,z0+.12+.3+.45*rnd(r*11+c*5+k),col,true)
+     }else for(let k=0;k<3;k++)bx(-57.275,-57.26,y0+.1+.18*k,y0+.14+.18*k,z0+.12,z0+.12+.3+.45*randomAt(r*11+c*5+k),col,true)
   }
   // status lights across the top, a stack tower, on-air lamp
   const stat=[GREEN,GREEN,GREEN,AMBER,GREEN,GREEN,RED,GREEN,GREEN,AMBER,GREEN,GREEN,GREEN,SIG,GREEN]
@@ -1725,7 +1729,7 @@ export default function build(){
   for(let r=0;r<2;r++)for(let c=0;c<13;c++){
      const z=45.7+c*.49, y=S+.95+r*.7
      bx(-64.69,-64.65,y-.2,y+.3,z-.17,z+.17,'#11101f')
-     box(-64.63,y,z,.04,.3,.12,rnd(c+r*9)>.5?'#46506e':'#2c3550')
+     box(-64.63,y,z,.04,.3,.12,randomAt(c+r*9)>.5?'#46506e':'#2c3550')
      dot(-64.61,y+.2,z+.07,.022,(c+r)%3?GREEN:AMBER,true)
   }
   bx(-64.66,-64.62,S+.62,S+.66,45.6,52,SIG,true)
@@ -1770,7 +1774,7 @@ export default function build(){
   // bubble wall on the north end
   bx(-70,-63.6,SB+.15,SB+3.7,40.9,41,mixc(AQUAD,'#ffffff',.12))
   for(let i=0;i<22;i++){
-     const x=-69.7+6.0*rnd(i*3+1), y=SB+.6+2.9*rnd(i*5+2), r=.12+.34*rnd(i*7+3)
+     const x=-69.7+6.0*randomAt(i*3+1), y=SB+.6+2.9*randomAt(i*5+2), r=.12+.34*randomAt(i*7+3)
      discZ(x,y,40.88,r,.03,[AQUA,WHITE,'#9edff0',AQUA2,'#b9a8e8'][i%5]);discZ(x-r*.3,y+r*.3,40.86,r*.28,.03,WHITE,true)
   }
   // washers (south faces) and dryers (north faces) as full fronts
@@ -1840,7 +1844,7 @@ export default function build(){
   for(let i=0;i<4;i++)bx(-59.15,-58.6,SB+2.28,SB+2.5,32.1+i*1.2,32.1+i*1.2+1.0,[HAZ,SUN,TEAL2,'#ff9ab8'][i])
   for(let s=0;s<4;s++)bx(-59.4,-58.8,SB+.4+s*.7,SB+.45+s*.7,36.0,40.8,'#46506e')
   for(const z of [36.0,37.6,39.2,40.77])bx(-59.4,-58.8,SB,SB+2.9,z-.03,z+.03,'#46506e')
-  if(!ctx.P.streets)for(let s=0;s<3;s++)for(let i=0;i<5;i++){const z=36.15+i*.92;bx(-59.35,-58.9,SB+.45+s*.7,SB+.45+s*.7+.3+.1*rnd(i+s*9),z,z+.7,[HAZ,SUN,TEAL2,'#ff9ab8',SKY,'#8a96a8'][(i+s*2)%6])}
+  if(!ctx.P.streets)for(let s=0;s<3;s++)for(let i=0;i<5;i++){const z=36.15+i*.92;bx(-59.35,-58.9,SB+.45+s*.7,SB+.45+s*.7+.3+.1*randomAt(i+s*9),z,z+.7,[HAZ,SUN,TEAL2,'#ff9ab8',SKY,'#8a96a8'][(i+s*2)%6])}
   sign('Parts',-59.0,SB+3.1,38.4,1.4,.34,HAZ,PI/2,INK)
   // E-stop and a lit status on the machine, yellow guard posts at its corners
   dot(-55.2,SB+1.3,32.55,.06,RED,true);bx(-55.5,-51.5,SB+1.8,SB+1.88,32.6,34.6,HAZ)
@@ -2074,7 +2078,7 @@ export default function build(){
   for(const [i,[t,c]] of [['To do',HAZ],['Doing',SUN],['Done',GREEN]].entries()){
      const z=33.45+i*.85
      sign(t,-58.41,SB+1.95,z,.7,.16,INK,PI/2,c)
-     for(let k=0;k<4;k++)if(rnd(i*9+k)>.3-.12*i)box(-58.4,SB+1.7-k*.17,z+(rnd(k*4+i)-.5)*.05,.012,.13,.4,[IVORY,'#ffd9a0','#cfd8ff','#ffb6c8'][(i+k)%4],(rnd(i+k*7)-.5)*.08,0,0)
+     for(let k=0;k<4;k++)if(randomAt(i*9+k)>.3-.12*i)box(-58.4,SB+1.7-k*.17,z+(randomAt(k*4+i)-.5)*.05,.012,.13,.4,[IVORY,'#ffd9a0','#cfd8ff','#ffb6c8'][(i+k)%4],(randomAt(i+k*7)-.5)*.08,0,0)
   }
   // tyre stacks in the south-west corner, a spare wheel on top of one
   for(const [x,n] of [[-58.0,4],[-57.35,3]]){

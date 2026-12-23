@@ -10,10 +10,12 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from '../core/scene-context.mjs'
 import m16UpholsteryUrl from '../../assets/materials/crew-lounge/m16-crew-upholstery-base-256.webp?inline'
 import m16BoucleUrl from '../../assets/materials/crew-lounge/m16-boucle-field-256.webp?inline'
+import {randomAt} from '../core/random.mjs'
+import {requestRedraw} from '../core/redraw.mjs'
 
 let m16Tex, m16BoucleTex
 function loadCrewTex(url,wrapT){
- const t=new T.TextureLoader().load(url,()=>globalThis.study?.draw?.())
+ const t=new T.TextureLoader().load(url,requestRedraw)
  t.colorSpace=T.SRGBColorSpace
  t.wrapS=T.RepeatWrapping
  t.wrapT=wrapT
@@ -24,7 +26,7 @@ const getM16Tex=()=>m16Tex??=loadCrewTex(m16UpholsteryUrl,T.ClampToEdgeWrapping)
 const getM16BoucleTex=()=>m16BoucleTex??=loadCrewTex(m16BoucleUrl,T.RepeatWrapping)
 
 const Y=6.08, CEIL=Y+5.1, TAU=Math.PI*2
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 // Shared crew-campus palette
 const WOOD=['#b9824f','#d19a62','#9a6a41'], BARK='#6e4630', AMBER='#ff964d', AMBERL='#ffb15c', PEACH='#ffc58a'
 const LEAF=[['#2c5e4f','#3f8561','#69b078','#9bd28a'],['#355f55','#4f8f6a','#86c284','#b8e08f'],['#2a4f5c','#3b7c78','#63b59a','#9ad7a8']]
@@ -65,7 +67,7 @@ export default function build(){
     const g=LEAF[hue]
     for(let i=0;i<7;i++){
        const a=i*TAU/7+k
-       cone([x,y,z],[x+cos(a)*r,y+r*(.55+.35*rnd(i+k)),z+sin(a)*r],r*.17,g[(i+k)%4])
+       cone([x,y,z],[x+cos(a)*r,y+r*(.55+.35*randomAt(i+k)),z+sin(a)*r],r*.17,g[(i+k)%4])
     }
  }
  // The crew thread: a lantern tree. Timber trunk, a layered canopy of round clumps, amber seed lanterns on cords.
@@ -74,7 +76,7 @@ export default function build(){
     beam([x,y,z],[x+.05*s,y+H,z],.17*s,BARK)
     put('post',x,y+.04,z,.42*s,.08,.42*s,BARK)
     for(let i=0;i<4;i++){
-       const a=i*1.6+k*.9+x, r=.95*s, bx=x+cos(a)*r, bz=z+sin(a)*r, by=y+H+.25*s+.35*s*rnd(i+k+x)
+       const a=i*1.6+k*.9+x, r=.95*s, bx=x+cos(a)*r, bz=z+sin(a)*r, by=y+H+.25*s+.35*s*randomAt(i+k+x)
        beam([x,y+H*.78,z],[bx,by,bz],.06*s,BARK)
        put('round',bx,by+.3*s,bz,.92*s,.6*s,.92*s,g[(i+k)%3],0,a)
        if(i%2===k%2){
@@ -236,7 +238,7 @@ export default function build(){
     // Broad folded sprays, paired fiddleheads and glowing coral buds.
     function spray(x,h,z,r,seed,bright=false){
        for(let i=0;i<10;i++){
-          const a=i*2.4+seed,l=r*(i<6?1:.58),tip=polar(x,h+r*(i<6?.58:.94)+rnd(i+seed)*.19*r,z,l,a)
+          const a=i*2.4+seed,l=r*(i<6?1:.58),tip=polar(x,h+r*(i<6?.58:.94)+randomAt(i+seed)*.19*r,z,l,a)
           const mid=polar(x,h+r*(i<6?.25:.45),z,l*.53,a)
           for(let s of [-1,1]){
              const edge=polar(x,mid[1]+r*.24,z,l*.91,a+s*.39)
@@ -246,7 +248,7 @@ export default function build(){
           }
        }
        if(seed%2===0)for(let i=0;i<3;i++){
-          const [u,v,w]=polar(x,h+r*(1.12+.36*rnd(i+seed)),z,r*.5,seed+i*2)
+          const [u,v,w]=polar(x,h+r*(1.12+.36*randomAt(i+seed)),z,r*.5,seed+i*2)
           stem([[x,h,z,.014],[u,v,w,.008]],['#ee9860','#b95861'],3)
           put('stone',u,Y+v,w,.048,.074,.048,i===1?'#ffba70':'#ff8478',0,i,0,true)
        }
@@ -528,7 +530,7 @@ export default function build(){
     // acoustic baffle wall between the sleepers and the kitchen: timber fins, planters on both sides
     box(-52.62,Y+2.5,5.75,.1,5.0,11.5,'#3f4875')
     for(let i=0;i<22;i++){
-       const z=.4+i*.5, top=4.2+.8*rnd(i*3)
+       const z=.4+i*.5, top=4.2+.8*randomAt(i*3)
        box(-52.72+(i%2)*.14,Y+top/2,z,.26,top,.14,WOOD[i%3])
        box(-52.92+(i%2)*.1,Y+.9,z,.22,1.8,.14,i%2?'#567387':'#414a75')
     }
@@ -600,9 +602,9 @@ export default function build(){
     }
     // Organic scalloped leaf-shaped golden-peach dappled sunlight patches across the purple carpet
     for(let i=0;i<42;i++){
-       const a=i*2.38, r=2.36+rnd(i)*1.05
+       const a=i*2.38, r=2.36+randomAt(i)*1.05
        const [x,y,z]=polar(hx,.013+i*.00005,hz,r,a)
-       const rx=.075+.11*rnd(i+31), rz=.065+.095*rnd(i+17)
+       const rx=.075+.11*randomAt(i+31), rz=.065+.095*randomAt(i+17)
        disc(x,y,z,rx,rz,'#eba87e','#7d557c',7)
     }
     shadeTree(hx,hz,false)
@@ -617,7 +619,7 @@ export default function build(){
     // Continuous honey-timber seat sections over teal-and-gold glazed aprons + warm under-lip glow.
     for(let i=0;i<10;i++){
        const a=i*TAU/10
-       for(let j=0;j<2;j++)spray(hx+1.12*cos(a+j*.31),.49,hz+1.12*sin(a+j*.31),.42+.14*rnd(i+3*j),2*i+j,i%3===0)
+       for(let j=0;j<2;j++)spray(hx+1.12*cos(a+j*.31),.49,hz+1.12*sin(a+j*.31),.42+.14*randomAt(i+3*j),2*i+j,i%3===0)
        if(i===2||i===3||i===7)continue
        for(let k=0;k<4;k++){
           const b=a+(k-2)*.153
@@ -951,7 +953,7 @@ export default function build(){
     for(const [x,z] of [[-64.67,10.41],[-64.58,12.18],[-62.47,9.02],[-62.21,11.25]]){
        disc(x,.365,z,.24,.22,'#194957','#4ec2b8',10)
        for(let i=0;i<7;i++){
-          const a=i*2.4, tip=polar(x,.84+.64*rnd(i+x),z,.19,a)
+          const a=i*2.4, tip=polar(x,.84+.64*randomAt(i+x),z,.19,a)
           for(const s of [-1,1])tri(polar(x,.361,z,.105,a),polar(x,.62,z,.155,a+s*.303),tip,'#0c4052',s<0?'#1f7a68':'#98bd4f','#e0f26b')
        }
     }
@@ -992,7 +994,7 @@ export default function build(){
     // Shimmering broken golden-amber vertical lantern reflections on the water
     for(const [x,z] of [[-64.22,11.82],[-62.67,10.89],[-63.54,9.43],[-64.45,12.1]])for(let i=0;i<14;i++){
        const c=i%3===0?'#fff096':'#ff9c5e'
-       disc(x+.072*sin(i*2.9),.367,z+.052*i,.022+rnd(i)*.11,.018,c,'#46968e',5)
+       disc(x+.072*sin(i*2.9),.367,z+.052*i,.022+randomAt(i)*.11,.018,c,'#46968e',5)
     }
     // hammock-style egg chair
     {
@@ -1054,7 +1056,7 @@ export default function build(){
     }
     beam([-61.3,Y,16.9],[-61.3,Y+1.7,16.9],.025,BARK);put('dome',-61.3,Y+1.7,16.9,.3,.22,.3,PEACH,0,0,0,true)
     // moss wall on the north return
-    for(let i=0;i<10;i++)for(let j=0;j<6;j++)box(-65.2+i*.55,Y+.45+j*.55+.12*rnd(i+j*7),17.83,.5,.5,.12+.1*rnd(i*3+j),LEAF[0][(i+j)%4])
+    for(let i=0;i<10;i++)for(let j=0;j<6;j++)box(-65.2+i*.55,Y+.45+j*.55+.12*randomAt(i+j*7),17.83,.5,.5,.12+.1*randomAt(i*3+j),LEAF[0][(i+j)%4])
     for(let i=0;i<4;i++)fern(-64.7+i*1.5,Y+1.2+i%2*1.1,17.6,.5,i%3,i)
     // west hedge and stair screen
     planter(-65.5,6.3,-64.95,8.3,.45,WOOD[2]);planter(-65.5,15.2,-64.95,17.2,.45,WOOD[2])
@@ -1080,7 +1082,7 @@ export default function build(){
     // [s04-07] Trailing ivy off each acoustic petal: tapered stems with folded diamond leaves.
     for(const [x,z,r,dropH] of [[-63.5,11,1.58,4.62],[-56,5,1.8,4.58],[-62,3.5,1.4,4.62],[-55.6,14.6,1.6,4.6],[-62.7,15.6,1.25,4.64],[-58.8,7.5,1.34,4.55]])
        for(let i=0;i<4;i++){
-          const a=TAU*(i+.3*rnd(x+i))/4+x, vx=x+cos(a)*r*.9, vz=z+sin(a)*r*.74, len=.5+.55*rnd(i+z)
+          const a=TAU*(i+.3*randomAt(x+i))/4+x, vx=x+cos(a)*r*.9, vz=z+sin(a)*r*.74, len=.5+.55*randomAt(i+z)
           stem([[vx,dropH+.25,vz,.014],[vx+.05,dropH+.25-len*.5,vz+.03,.01],[vx+.02,dropH+.25-len,vz-.02,.006]],['#365f4f','#4f8f6a','#9bd28a'],3)
           for(let k=0;k<4;k++){
              const h=dropH+.2-len*(.15+k*.22), px=vx+.03*k*.5, c=k%2?'#7cc27a':'#b8e08f'
@@ -1089,7 +1091,7 @@ export default function build(){
           }
        }
     // soft fireflies drifting between trunk and pool (tiny lit stones, no light cost)
-    for(let i=0;i<46;i++)put('stone',-64+9*rnd(i*3+1),Y+.9+2.6*rnd(i*3+2),4.5+11*rnd(i*3+3),.022,.022,.022,i%3?'#ffe8a0':'#9ff0d8',0,0,0,true)
+    for(let i=0;i<46;i++)put('stone',-64+9*randomAt(i*3+1),Y+.9+2.6*randomAt(i*3+2),4.5+11*randomAt(i*3+3),.022,.022,.022,i%3?'#ffe8a0':'#9ff0d8',0,0,0,true)
     // tea trolley and blanket cubby against the west hedge, near the left doorway
     {
        const tx=-64.65,tz=11.3
@@ -1239,8 +1241,8 @@ export default function build(){
     // bouldering: back wall with route-coloured holds, freestanding crag, crash mats
     rect(-65.4,55.55,-60.6,55.95,Y,4.3,'#3f3552')
     for(let i=0;i<5;i++)for(let j=0;j<5;j++){
-       const k=i*5+j,w=.7+.5*rnd(k),h=.6+.3*rnd(k+9)
-       box(-65.0+i*.95+.1*rnd(k+3),Y+.35+j*.78,55.5-.05*rnd(k),w,h,.22+.12*rnd(k+5),['#5d4a78','#75618b','#8a76a0','#4b3c66'][(i+j)%4],.05*rnd(k+2)-.025,0,.06*rnd(k+8))
+       const k=i*5+j,w=.7+.5*randomAt(k),h=.6+.3*randomAt(k+9)
+       box(-65.0+i*.95+.1*randomAt(k+3),Y+.35+j*.78,55.5-.05*randomAt(k),w,h,.22+.12*randomAt(k+5),['#5d4a78','#75618b','#8a76a0','#4b3c66'][(i+j)%4],.05*randomAt(k+2)-.025,0,.06*randomAt(k+8))
     }
     const routes=[[PINK,[[0,.5],[.5,1.2],[.3,2],[1,2.8],[1.5,3.6]]],[MINT,[[1.8,.4],[2.2,1.1],[2.9,1.9],[3.4,2.6],[3.2,3.5]]],[ORG,[[4,.6],[3.8,1.4],[4.4,2.2],[4.1,3.1],[4.5,3.9]]]]
     for(const [c,hs] of routes)for(const [dx,dy] of hs)put('stone',-65.1+dx,Y+.4+dy,55.33,.17,.12,.1,c,0,0,0,true)
@@ -1290,7 +1292,7 @@ export default function build(){
     well(-49,2.9,3.6,2.6,'#e5d6ae');well(-44.5,2.9,3.6,2.6,'#e5d6ae')
     for(const x of [-47.5,-44.5,-41.5]){
        beam([x,Y+3.9,6.2],[x,CEIL,6.2],.012,BARK);box(x,Y+3.8,6.2,.6,.18,.34,WOOD[2])
-       for(let k=0;k<5;k++)cone([x-.2+k*.1,Y+3.75,6.2],[x-.28+k*.14,Y+3.1+.2*rnd(k+x),6.25],.05,LEAF[k%3][1+k%2])
+       for(let k=0;k<5;k++)cone([x-.2+k*.1,Y+3.75,6.2],[x-.28+k*.14,Y+3.1+.2*randomAt(k+x),6.25],.05,LEAF[k%3][1+k%2])
        put('round',x,Y+3.95,6.2,.3,.16,.2,LEAF[0][2])
     }
     // acoustic cloud panels

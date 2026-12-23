@@ -7,9 +7,11 @@ import {hero,lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from './turntable-court.mjs'
 import {every} from '../../core/clock.mjs'
 import {pool,fall} from '../../render/water.mjs'
+import {starOutline} from '../../core/outlines.mjs'
+import {randomAt2} from '../../core/random.mjs'
 const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6',CREAM='#fff0d0'
-const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
-const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
+
+
 const wheel=(b,x,y,z,r)=>{b.ring(r,r*.14,x,y,z,{c:[GO2,GO],n:16,m:5,ry:0});for(let i=0;i<6;i++){const t=i*tau/6;b.bar([[x,y,z],[x+r*.92*cos(t),y+r*.92*sin(t),z]],r*.06,{c:CREAM,n:5,smooth:false})}b.cyl(r*.2,.12,x,y,z,{c:CORAL,n:10,rx:PI/2})}
 // A crescent moon you sit in, under an arch of stars. Its front faces -z.
 define('north_moonspot',b=>{const [GO,GO2]=LANDS.star.metal;lean(b);
@@ -25,8 +27,8 @@ define('north_moonspot',b=>{const [GO,GO2]=LANDS.star.metal;lean(b);
  b.ball(.055,.76,1.5,-.26,{c:PLUM,detail:1});b.bar([[.9,1.55,-.24],[.98,1.63,-.2]],.016,{c:PLUM,n:5});b.bar([[.6,1.2,-.24],[.72,1.13,-.27],[.86,1.2,-.26]],.02,{c:PLUM,n:5})
  // star arch
  b.bar(Array.from({length:13},(_,i)=>{const a=PI*i/12;return [1.42*cos(a),1.55+1.35*sin(a),.3]}),.045,{c:[GO2,GO],n:6});for(const s of [-1,1]){b.bar([[s*1.42,.1,.3],[s*1.42,1.56,.3]],.045,{c:[GO2,GO],n:6});b.chamfer(.2,.2,.2,s*1.42,.2,.3,{c:PLUM2})}
- for(let i=0;i<7;i++){const a=PI*(i+.5)/7,r=i===3?.34:.17;b.slab(star(r),.06,1.42*cos(a),1.55+1.35*sin(a),.22,{c:i%2?WARM:AQ,glow:true})}
- for(const [x,y,l] of [[.62,2.2,.5],[.2,2.42,.34],[.95,1.9,.6]]){b.bar([[x,y+.35,.28],[x,y-l+.35,.2]],.008,{c:GO,n:4});b.slab(star(.09),.03,x,y-l+.3,.2,{c:CREAM})}
+ for(let i=0;i<7;i++){const a=PI*(i+.5)/7,r=i===3?.34:.17;b.slab(starOutline(r),.06,1.42*cos(a),1.55+1.35*sin(a),.22,{c:i%2?WARM:AQ,glow:true})}
+ for(const [x,y,l] of [[.62,2.2,.5],[.2,2.42,.34],[.95,1.9,.6]]){b.bar([[x,y+.35,.28],[x,y-l+.35,.2]],.008,{c:GO,n:4});b.slab(starOutline(.09),.03,x,y-l+.3,.2,{c:CREAM})}
 })
 define('north_snapper',b=>{const [GO,GO2]=LANDS.star.metal;lean(b);                                   // a camera on three legs with a big painted eye
  for(let i=0;i<3;i++){const t=i*tau/3+.5;b.bar([[0,1.05,0],[.36*cos(t),0,.36*sin(t)]],.03,{c:[GO2,GO],n:6,smooth:false})}
@@ -35,13 +37,13 @@ define('north_snapper',b=>{const [GO,GO2]=LANDS.star.metal;lean(b);             
 })
 define('north_pincart',b=>{const [GO,GO2]=LANDS.star.metal;lean(b);                                   // two boards of enamel pins under a striped sail
  b.chamfer(1.7,.62,.86,0,.62,0,{c:[TE1,TE],r:.06});b.chamfer(1.86,.07,1.0,0,.96,0,{c:[PLUM,PLUM2]});b.box(1.72,.03,.88,0,.34,0,{c:GO});for(const z of [-.46,.46])wheel(b,.56,.34,z,.34);b.cyl(.09,.3,-.7,.16,0,{c:GO2,n:8})
- for(let i=0;i<4;i++)b.slab(star(.1),.03,-.6+i*.4,.62,-.44,{c:i%2?CORAL:GO})
+ for(let i=0;i<4;i++)b.slab(starOutline(.1),.03,-.6+i*.4,.62,-.44,{c:i%2?CORAL:GO})
  for(const x of [-.82,.82])b.bar([[x,.98,0],[x,2.3,0]],.035,{c:[GO2,GO],n:6})
  const cols=['#e0664e','#fff0d0']
  for(let i=0;i<8;i++){const x0=-1.05+i*.2625,x1=x0+.2625,c=cols[i%2],y=x=>2.32+.16*Math.cos(x*1.4);for(const s of [-1,1]){const p=[x0,y(x0)+.2,0],q=[x1,y(x1)+.2,0],r=[x1,y(x1)-.12,s*.72],t=[x0,y(x0)-.12,s*.72];b.tri(p,q,r,{c});b.tri(p,r,t,{c});b.tri(q,p,r,{c:mix(c,PLUM,.3)});b.tri(r,p,t,{c:mix(c,PLUM,.3)})
   const m=[(x0+x1)/2,y((x0+x1)/2)-.3,s*.74];b.tri(t,r,m,{c});b.tri(r,t,m,{c})}}
  for(const s of [-1,1])b.at(0,1.52,s*.17,s>0?PI:0,()=>{b.chamfer(1.5,.92,.05,0,0,0,{c:['#2b1a48','#3f2a66'],r:.02,rx:.12});for(let j=0;j<4;j++)for(let i=0;i<7;i++){const x=-.6+i*.2,y=.32-j*.21,z=-.05-(-y)*.12-.01,c=['#ff7a9a','#ffd24a',TE3,'#b49ae0',CORAL,'#8ee05a',CREAM][(i*3+j*2)%7],k=(i+j*3)%4
-   if(k===0)b.slab(star(.06),.02,x,y,z,{c});else if(k===1)b.cyl(.052,.02,x,y,z,{c,n:10,rx:PI/2});else if(k===2){b.ball(.05,x,y,z,{c,detail:0,s:[1,1.2,.4]})}else b.chamfer(.09,.09,.02,x,y,z,{c,rz:PI/4,r:.01})}})
+   if(k===0)b.slab(starOutline(.06),.02,x,y,z,{c});else if(k===1)b.cyl(.052,.02,x,y,z,{c,n:10,rx:PI/2});else if(k===2){b.ball(.05,x,y,z,{c,detail:0,s:[1,1.2,.4]})}else b.chamfer(.09,.09,.02,x,y,z,{c,rz:PI/4,r:.01})}})
  b.box(.34,.02,.24,-.5,1.01,-.3,{c:CREAM});b.ball(.12,.6,1.08,-.28,{c:['#7a5fae','#c9a8ff'],detail:1,s:[1,.8,1]})
  for(const x of [-.5,.5])b.ball(.05,x,2.0,-.1,{c:WARM,glow:true,detail:1})
 })
@@ -59,9 +61,9 @@ function nest(b){
  // Rock ledge out of the east cliff with a woven nest, three warm eggs, and one that opened early.
  const x=38.75,y=3.0,z=76.4
  for(const [dx,dy,dz,r,c] of [[.4,-.35,0,1.05,'#b54d33'],[.55,-.7,.7,.8,'#8a3a30'],[.6,-.75,-.7,.75,'#d4683d'],[.75,-1.25,0,.7,'#6e2c2a']])b.ball(r,x+dx,y+dy,z+dz,{c:[mix(c,'#3a1830',.35),c],detail:1,s:[.9,.55,1.1]})
- for(let i=0;i<26;i++){const t=i*tau/26*2.0+.2*h2(i),r=.5+.09*h2(i,3),y0=y+.12+.22*h2(i,5);b.bar([[x+r*cos(t),y0,z+r*sin(t)*1.15],[x+(r+.05)*cos(t+.35),y0+.06,z+(r+.05)*sin(t+.35)*1.15],[x+r*cos(t+.75),y0-.02,z+r*sin(t+.75)*1.15]],.035,{c:['#8a5a34','#c98a4a','#5e3a2a'][i%3],n:5})}
+ for(let i=0;i<26;i++){const t=i*tau/26*2.0+.2*randomAt2(i),r=.5+.09*randomAt2(i,3),y0=y+.12+.22*randomAt2(i,5);b.bar([[x+r*cos(t),y0,z+r*sin(t)*1.15],[x+(r+.05)*cos(t+.35),y0+.06,z+(r+.05)*sin(t+.35)*1.15],[x+r*cos(t+.75),y0-.02,z+r*sin(t+.75)*1.15]],.035,{c:['#8a5a34','#c98a4a','#5e3a2a'][i%3],n:5})}
  for(const [dx,dz,c] of [[-.12,-.2,TE3],[-.05,.22,'#ffb0c8'],[.2,.0,'#ffd878']]){b.ball(.17,x+dx,y+.33,z+dz,{c:[mix(c,PLUM,.25),c],detail:1,s:[1,1.3,1]});for(let k=0;k<4;k++)b.ball(.028,x+dx-.13+.03*k,y+.3+.06*k,z+dz-.1+.06*k,{c:CREAM,detail:0})}
- for(let i=0;i<6;i++){const s=i*.22-.6;b.bar([[x+.05,y-.25,z+s*1.4],[x-.25,y-.7-.2*h2(i),z+s*1.5],[x-.2,y-1.2-.4*h2(i,2),z+s*1.55]],t=>.03*(1-t*.6),{c:['#2f8a4a','#8ee05a'],n:5})}
+ for(let i=0;i<6;i++){const s=i*.22-.6;b.bar([[x+.05,y-.25,z+s*1.4],[x-.25,y-.7-.2*randomAt2(i),z+s*1.5],[x-.2,y-1.2-.4*randomAt2(i,2),z+s*1.55]],t=>.03*(1-t*.6),{c:['#2f8a4a','#8ee05a'],n:5})}
 }
 const chick=b=>{                                              // six-legged roostling: one tall crest, two pairs of eyes
  b.ball(.26,0,.2,0,{c:['#6d2f8a','#e07ad0'],detail:1,s:[1,.95,1.1]});b.ball(.2,0,.52,-.08,{c:['#8a3fa0','#ff9ae0'],detail:1})
@@ -106,15 +108,15 @@ function skiffback(b){
 const MURAL={
  star(b){                                                      // orbits, a comet train and the eight-point star
   for(const [r,c] of [[1.02,TE3],[.72,GO],[.44,CREAM]])b.ring(r,.022,0,2.35,-.1,{c,n:28,m:4,s:[1,1,1]})
-  b.slab(star(.4,.36,8),.08,0,2.35,-.1,{c:[GO,WARM],bevel:.02});b.ball(.1,0,2.35,-.17,{c:AQ,glow:true,detail:1})
+  b.slab(starOutline(.4,.36,8),.08,0,2.35,-.1,{c:[GO,WARM],bevel:.02});b.ball(.1,0,2.35,-.17,{c:AQ,glow:true,detail:1})
   for(const [r,t,q,c] of [[1.02,.6,.14,CORAL],[1.02,3.6,.1,'#b49ae0'],[.72,2.1,.12,AQ],[.72,5.2,.08,CREAM],[.44,.2,.06,CORAL]])b.ball(q,r*cos(t),2.35+r*sin(t),-.12,{c:[mix(c,PLUM,.35),c],detail:1})
   for(let i=0;i<4;i++){const t=1.0+i*.2;b.chamfer(.16,.11,.08,1.02*cos(t),2.35+1.02*sin(t),-.15,{c:i?TE3:CORAL,rz:t+PI/2,r:.02})}
-  for(let i=0;i<14;i++)b.ball(.018+.014*h2(i),-1+2*h2(i,2),1.15+2.4*h2(i,4),-.08,{c:WARM,glow:true,detail:0})
+  for(let i=0;i<14;i++)b.ball(.018+.014*randomAt2(i),-1+2*randomAt2(i,2),1.15+2.4*randomAt2(i,4),-.08,{c:WARM,glow:true,detail:0})
  },
  yard(b){                                                      // three meshed gears over a track that climbs
   for(const [x,y,r,n,c] of [[-.38,2.7,.55,12,GO],[.5,2.28,.4,9,CORAL],[-.3,1.72,.34,8,TE3]]){b.ring(r*.8,r*.13,x,y,-.12,{c:[mix(c,PLUM,.4),c],n:20,m:4});for(let i=0;i<n;i++){const t=i*tau/n;b.box(r*.2,r*.22,.09,x+r*cos(t),y+r*sin(t),-.12,{c,rz:t})}for(let i=0;i<4;i++){const t=i*PI/4;b.box(r*1.5,r*.1,.05,x,y,-.11,{c:mix(c,PLUM,.25),rz:t})}b.cyl(r*.2,.1,x,y,-.14,{c:CREAM,n:8,rx:PI/2})}
   for(const o of [0,.14])b.bar([[-1.1,1.2+o,-.1],[-.2,1.24+o,-.1],[.5,1.45+o,-.1],[1.12,1.95+o,-.1]],.02,{c:CREAM,n:5});for(let i=0;i<9;i++){const t=i/8,x=-1.05+2.1*t;b.box(.05,.24,.03,x,1.28+.7*t**2.4,-.09,{c:GO2,rz:-t*.5})}
-  for(const [x,y] of [[.75,3.2],[-.95,3.35],[.95,1.3]])b.slab(star(.12),.04,x,y,-.1,{c:WARM,glow:true})
+  for(const [x,y] of [[.75,3.2],[-.95,3.35],[.95,1.3]])b.slab(starOutline(.12),.04,x,y,-.1,{c:WARM,glow:true})
  },
  dig(b){                                                       // a coiled shell lying in bright layers
   for(let k=0;k<5;k++){const y=1.1+k*.43;b.slab([[-1.12,y+.05*k%.1],[1.12,y-.06],[1.12,y+.36],[.3,y+.42],[-.4,y+.34],[-1.12,y+.4]],.03,0,0,-.07,{c:[['#3a2566','#5d3a94'],['#7a3560','#b0527a'],['#c06a3c','#f0a85c'],['#4a2d7c','#7d4a9e'],['#1f6f78','#4db3b0'],['#3a2566','#6b43a5']][k]})}
@@ -130,10 +132,10 @@ function murals(b){
 // Spring water finds its way out of the cliff beside the lane arch and drops into a stone basin.
 function basin(b){
  const cx=38.85,cz=69.15
- for(let i=0;i<11;i++){const t=i*tau/11,r=.8+.06*h2(i);b.ball(.2+.07*h2(i,2),cx+r*cos(t)*.85,.2,cz+r*sin(t),{c:[['#6e2c2a','#d4683d'],['#8a3a30','#ea8a50'],['#a04432','#f4ab6c']][i%3],detail:1,s:[1,.85,1.1]})}
+ for(let i=0;i<11;i++){const t=i*tau/11,r=.8+.06*randomAt2(i);b.ball(.2+.07*randomAt2(i,2),cx+r*cos(t)*.85,.2,cz+r*sin(t),{c:[['#6e2c2a','#d4683d'],['#8a3a30','#ea8a50'],['#a04432','#f4ab6c']][i%3],detail:1,s:[1,.85,1.1]})}
  b.cyl(.72,.14,cx,.14,cz,{c:'#5a2630',n:12})
  for(const [dx,y,dz,r] of [[.75,4.95,0,.5],[.8,4.7,.42,.36],[.8,4.72,-.42,.34],[.7,2.5,.3,.28]])b.ball(r,cx+dx,y,cz+dz,{c:['#8a3a30','#d4683d'],detail:1,s:[1,.5,1]})
- for(let i=0;i<9;i++){const t=.4+i*.62,x=cx+.8*cos(t)*.85,z=cz+.82*sin(t);for(const k of [-1,0,1])b.bar([[x,.3,z],[x+k*.06,.5+.12*h2(i),z],[x+k*.17,.56+.2*h2(i,1),z-.05*k]],q=>.022*(1-q*.7),{c:['#1d7a5a','#8ee07a'],n:4})}
+ for(let i=0;i<9;i++){const t=.4+i*.62,x=cx+.8*cos(t)*.85,z=cz+.82*sin(t);for(const k of [-1,0,1])b.bar([[x,.3,z],[x+k*.06,.5+.12*randomAt2(i),z],[x+k*.17,.56+.2*randomAt2(i,1),z-.05*k]],q=>.022*(1-q*.7),{c:['#1d7a5a','#8ee07a'],n:4})}
 }
 // The way out at the end of the lane: two leaves with round windows set in the arch, and a tunnel lamp on each side.
 function wayout(b){
@@ -142,7 +144,7 @@ function wayout(b){
   b.slab([[-2.0,0],[2.0,0],...A.slice().reverse()],.08,0,0,.02,{c:['#2a1838','#4a2a5c']});b.bar([[-2,0,-.06],...A.map(([p,q])=>[p,q,-.06]),[2,0,-.06]],.09,{c:[GO2,GO],n:6,smooth:false})
   for(const s of [-1,1]){b.chamfer(1.24,2.5,.09,s*.65,1.27,-.07,{c:[TE1,TE],r:.03});b.cyl(.3,.04,s*.65,1.72,-.13,{c:['#ffd58a','#fff0c0'],n:14,rx:PI/2,glow:true});b.ring(.31,.05,s*.65,1.72,-.14,{c:[GO2,GO],n:16,m:5});b.box(1.0,.3,.03,s*.65,.38,-.13,{c:GO2});b.bar([[s*.2,.95,-.15],[s*1.1,.95,-.15]],.035,{c:GO,n:6})
    b.bar([[s*1.62,2.3,-.08],[s*1.62,2.42,-.26]],.03,{c:GO,n:5});b.ball(.1,s*1.62,2.26,-.28,{c:WARM,glow:true,detail:1});b.cyl(.13,.06,s*1.62,2.38,-.28,{c:GO2,n:8,r2:.06})}
-  for(let i=0;i<5;i++){const t=PI*(i+.5)/5;b.bar([[.35*cos(t),2.72+.3*sin(t),-.09],[1.5*cos(t),2.72+.72*sin(t),-.09]],.03,{c:GO,n:4,smooth:false})}b.slab(star(.2),.05,0,2.74,-.1,{c:WARM,glow:true})
+  for(let i=0;i<5;i++){const t=PI*(i+.5)/5;b.bar([[.35*cos(t),2.72+.3*sin(t),-.09],[1.5*cos(t),2.72+.72*sin(t),-.09]],.03,{c:GO,n:4,smooth:false})}b.slab(starOutline(.2),.05,0,2.74,-.1,{c:WARM,glow:true})
  })
 }
 // Underside of the Loop deck over the court corner: coffers, brackets and lamps instead of a bare slab.
@@ -164,12 +166,12 @@ function laps(b){
     for(let q=0;q<3;q++)b.bar([[x-.4-.2*q,y+.12+.05*q,-.2],[x-.62-.2*q,y+.1+.05*q,-.2]],.012,{c:CREAM,n:4})}}
   for(let i=0;i<5;i++)for(let j=0;j<4;j++)b.box(.14,.14,.03,3.72+i*.14,4.2+j*.14,-.07,{c:(i+j)%2?'#fff0d0':'#1a1230'});b.bar([[3.6,3.5,-.08],[3.6,4.78,-.08]],.025,{c:GO,n:5})
   for(const x of [-3,0,3]){b.bar([[x,5,0],[x,5.12,-.42],[x,4.98,-.5]],.025,{c:GO,n:5});b.chamfer(.9,.09,.14,x,4.94,-.52,{c:[GO2,GO],r:.03});b.box(.8,.03,.09,x,4.885,-.52,{c:WARM,glow:true})}
-  for(let i=0;i<16;i++)b.slab(star(.05+.05*h2(i)),.02,-4.2+8.4*h2(i,3),2.0+2.7*h2(i,6),-.05,{c:i%3?CREAM:WARM,glow:i%3===0})
+  for(let i=0;i<16;i++)b.slab(starOutline(.05+.05*randomAt2(i)),.02,-4.2+8.4*randomAt2(i,3),2.0+2.7*randomAt2(i,6),-.05,{c:i%3?CREAM:WARM,glow:i%3===0})
  })
 }
 // What years of feet and wheels did to the floor: thin strips a few millimetres over the slabs. pts are [x, z].
 function trail(b,pts,w,y,c,seed=0,gap=0){
- for(let i=0;i+1<pts.length;i++){if(gap&&h2(i,seed)<gap)continue;const [ax,az]=pts[i],[cx,cz]=pts[i+1],dx=cx-ax,dz=cz-az,l=Math.hypot(dx,dz)||1,W=k=>w*(.35+.65*Math.sin(PI*Math.min(1,Math.max(0,k/(pts.length-1)))))*(.8+.4*h2(k,seed+1)),p=W(i)/2,q=W(i+1)/2,nx=-dz/l,nz=dx/l
+ for(let i=0;i+1<pts.length;i++){if(gap&&randomAt2(i,seed)<gap)continue;const [ax,az]=pts[i],[cx,cz]=pts[i+1],dx=cx-ax,dz=cz-az,l=Math.hypot(dx,dz)||1,W=k=>w*(.35+.65*Math.sin(PI*Math.min(1,Math.max(0,k/(pts.length-1)))))*(.8+.4*randomAt2(k,seed+1)),p=W(i)/2,q=W(i+1)/2,nx=-dz/l,nz=dx/l
   const A=[ax-nx*p,y,az-nz*p],B=[cx-nx*q,y,cz-nz*q],C=[cx+nx*q,y,cz+nz*q],D=[ax+nx*p,y,az+nz*p];b.tri(A,B,C,{c});b.tri(A,C,D,{c})}
 }
 function wear(b){
@@ -177,19 +179,19 @@ function wear(b){
  // the turntable: cart tyres swing round it, and the rail heads are rubbed bright
  for(const [r,a0,a1,g] of [[2.35,2.2,5.2,.1],[2.62,2.5,5.6,.2],[2.95,3.4,4.9,.15]])trail(b,arc(12.8,66.3,r,a0,a1),.1,.1,'#141324',r,g)
  // ink that got away under the drums, and drops on the way to the counter
- for(let i=0;i<15;i++){const x=20.6+1.5*h2(i,2)-(i>9?1.6*h2(i,8):0),z=58.4+3*h2(i,3),r=.05+.13*h2(i,4)**2;for(let k=0;k<7;k++){const t=k*tau/7,u=(k+1)*tau/7,R=j=>r*(.8+.4*h2(j%7,i));b.tri([x,.112,z],[x+R(k)*cos(t),.112,z+R(k)*sin(t)],[x+R(k+1)*cos(u),.112,z+R(k+1)*sin(u)],{c:i%4?'#d8362c':'#2a2350'})}}
+ for(let i=0;i<15;i++){const x=20.6+1.5*randomAt2(i,2)-(i>9?1.6*randomAt2(i,8):0),z=58.4+3*randomAt2(i,3),r=.05+.13*randomAt2(i,4)**2;for(let k=0;k<7;k++){const t=k*tau/7,u=(k+1)*tau/7,R=j=>r*(.8+.4*randomAt2(j%7,i));b.tri([x,.112,z],[x+R(k)*cos(t),.112,z+R(k)*sin(t)],[x+R(k+1)*cos(u),.112,z+R(k+1)*sin(u)],{c:i%4?'#d8362c':'#2a2350'})}}
  // small shoes, left in a row by the bench; one has tipped over
- ;[['#e0664e','#fff0d0'],['#157a80','#ffe39a'],['#7a4fd0','#8effe6'],['#f0bd55','#e0664e']].forEach(([c,t],i)=>{for(const s of [0,1])b.at(27.55+i*.42+s*.15,.09,35.95+.02*((i+s)%3),(h2(i,s)-.5)*.5,()=>{const k=.8+.1*(i%3);b.chamfer(.11,.05,.24,0,.028,0,{c:t,r:.02});b.chamfer(.1,.08,.13,0,.09,.045,{c:[mix(c,'#1a1230',.25),c],r:.03});b.ball(.055,0,.07,-.06,{c,detail:1,s:[1,.8,1.2]});b.bar([[-.045,.115,0],[.045,.115,0]],.01,{c:t,n:4})})})
+ ;[['#e0664e','#fff0d0'],['#157a80','#ffe39a'],['#7a4fd0','#8effe6'],['#f0bd55','#e0664e']].forEach(([c,t],i)=>{for(const s of [0,1])b.at(27.55+i*.42+s*.15,.09,35.95+.02*((i+s)%3),(randomAt2(i,s)-.5)*.5,()=>{const k=.8+.1*(i%3);b.chamfer(.11,.05,.24,0,.028,0,{c:t,r:.02});b.chamfer(.1,.08,.13,0,.09,.045,{c:[mix(c,'#1a1230',.25),c],r:.03});b.ball(.055,0,.07,-.06,{c,detail:1,s:[1,.8,1.2]});b.bar([[-.045,.115,0],[.045,.115,0]],.01,{c:t,n:4})})})
 }
 // Back wall of Game Night: the pieces of the table game, grown tall, crossing a hill by moonlight.
 function longgame(b){const [GO,GO2]=LANDS.midway.metal;
  b.at(.5,0,86.3,0,()=>{
-  const pawn=(x,y,s,c,cap)=>{b.slab([[-.34,0],[.34,0],[.26,.12],[.12,.5],[.1,.72],[-.1,.72],[-.12,.5],[-.26,.12]].map(([p,q])=>[p*s,q*s]),.09,x,y,-.12,{c:[mix(c,'#1a1238',.35),c]});b.ball(.2*s,x,y+.86*s,-.13,{c:[mix(c,'#1a1238',.2),mix(c,'#ffffff',.18)],detail:1,s:[1,1,.5]});if(cap)b.slab(star(.13*s),.05,x,y+1.16*s,-.14,{c:WARM,glow:true})}
+  const pawn=(x,y,s,c,cap)=>{b.slab([[-.34,0],[.34,0],[.26,.12],[.12,.5],[.1,.72],[-.1,.72],[-.12,.5],[-.26,.12]].map(([p,q])=>[p*s,q*s]),.09,x,y,-.12,{c:[mix(c,'#1a1238',.35),c]});b.ball(.2*s,x,y+.86*s,-.13,{c:[mix(c,'#1a1238',.2),mix(c,'#ffffff',.18)],detail:1,s:[1,1,.5]});if(cap)b.slab(starOutline(.13*s),.05,x,y+1.16*s,-.14,{c:WARM,glow:true})}
   b.slab([[-4.3,2.2],[4.3,2.2],[4.3,3],[3,3.25],[1.6,2.95],[.2,3.3],[-1.4,2.9],[-2.8,3.2],[-4.3,2.85]],.06,0,0,-.05,{c:['#3a1f6e','#6a3cae']})
   b.slab([[-4.3,2.2],[4.3,2.2],[4.3,2.6],[2.4,2.82],[.6,2.5],[-1.2,2.78],[-3,2.5],[-4.3,2.62]],.06,0,0,-.1,{c:['#7a2468','#c23a8c']})
   b.cyl(.62,.05,2.6,4.05,-.04,{c:['#ffd58a','#fff0c0'],n:18,rx:PI/2,glow:true});b.cyl(.5,.05,2.86,4.2,-.09,{c:'#2a1450',n:18,rx:PI/2})
   pawn(-3.3,2.6,1.1,'#22c7d6');pawn(-2.2,2.62,1.35,'#f0bd55',true);pawn(-1.1,2.74,1.0,'#8fd83c');pawn(.2,2.55,1.15,'#ff5a9a');pawn(1.5,2.62,.95,'#ff8a3c')
-  for(let i=0;i<14;i++)b.slab(star(.04+.05*h2(i,2)),.02,-4+8*h2(i,5),3.7+1*h2(i,9),-.03,{c:i%2?CREAM:WARM,glow:true})
+  for(let i=0;i<14;i++)b.slab(starOutline(.04+.05*randomAt2(i,2)),.02,-4+8*randomAt2(i,5),3.7+1*randomAt2(i,9),-.03,{c:i%2?CREAM:WARM,glow:true})
  })
 }
 export function extras(){
@@ -207,7 +209,7 @@ export function extras(){
  const c=mover('Canyon · roostling','shell0',38.62,3.2,75.75,-PI/2+.4,chick)
  // Now and then: a puzzle piece finds its place, a fresh print drifts off the drums, the test piece hops under the finger.
  const piece=mover('Game Night · last piece','shell0',-3.8,2.07,78.96,PI/2,b=>{b.chamfer(.58,.58,.09,0,0,-.045,{c:['#c23a7c','#ff7ab4'],r:.03});b.cyl(.09,.1,.31,0,-.045,{c:'#ff9ac8',n:8,rx:PI/2})})
- const sheet=mover('Ink Arcade · loose print','shell0',20.1,3,60.6,.4,b=>{b.tri([-.3,0,-.2],[.3,.05,-.2],[.3,0,.2],{c:CREAM});b.tri([.3,0,.2],[.3,.05,-.2],[-.3,0,-.2],{c:CREAM});b.tri([-.3,0,-.2],[.3,0,.2],[-.3,.05,.2],{c:'#f6e5c0'});b.tri([-.3,.05,.2],[.3,0,.2],[-.3,0,-.2],{c:'#f6e5c0'});b.slab(star(.11),.012,0,.03,0,{c:'#d8362c',rx:PI/2})})
+ const sheet=mover('Ink Arcade · loose print','shell0',20.1,3,60.6,.4,b=>{b.tri([-.3,0,-.2],[.3,.05,-.2],[.3,0,.2],{c:CREAM});b.tri([.3,0,.2],[.3,.05,-.2],[-.3,0,-.2],{c:CREAM});b.tri([-.3,0,-.2],[.3,0,.2],[-.3,.05,.2],{c:'#f6e5c0'});b.tri([-.3,.05,.2],[.3,0,.2],[-.3,0,-.2],{c:'#f6e5c0'});b.slab(starOutline(.11),.012,0,.03,0,{c:'#d8362c',rx:PI/2})})
  every(t=>{const p=t%24,k=p<16?0:p<19?(p-16)/3:p<20?1:Math.max(0,1-(p-20)/.5);piece.position.x=-3.8+.55*k;piece.rotation.x=1.6*k
   const q=(t+3)%13,u=Math.min(1,q/6);sheet.visible=q<9;sheet.position.set(20.1-1.1*u+.35*Math.sin(u*9),4.6-4.5*u,-(60.6+.3*Math.cos(u*7)));sheet.rotation.set(.5*Math.sin(u*9)*(1-u),.4+u*2,.5*Math.cos(u*8)*(1-u))})
  every(t=>{const k=t%9;c.position.y=3.2+(k<1.2?.12*Math.abs(Math.sin(k*5.2)):0);c.rotation.y=-PI/2+.4+.5*Math.sin(t*.7)})

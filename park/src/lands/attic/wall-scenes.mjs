@@ -6,7 +6,8 @@ import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp,leafBlade} from '../../building/spring.mjs'
 import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
-import {every,time} from '../../core/clock.mjs'
+import {every} from '../../core/clock.mjs'
+import {ease01} from '../../core/math.mjs'
 const F=12.08,GOLD='#e8ae48',PALE='#ffe3a6',BARK='#5a3340',HONEY='#c98a4c',GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
 // ---- Quilt: tufted diamonds sewn on a wall. (u along the wall, v up, w out). skip(u,v) leaves room for what already hangs there.
 function quilt(b,at,L,y0,y1,skip=()=>false,flip=false){
@@ -59,9 +60,9 @@ function trailhead(){
  // six round doors on brass hinges; each opens for a few seconds, one every ten
  const g=new T.CylinderGeometry(.185,.185,.03,14);g.rotateX(PI/2);g.translate(.185,0,0)
  const m=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:'#ffffff',roughness:.6,flatShading:true}),BOX.length),M=new T.Matrix4(),R=new T.Matrix4(),S=new T.Matrix4();m.name='nest doors';m.userData.moving=true;m.frustumCulled=false;ctx.group('trail2').add(m)
- const base=new T.Matrix4().makeRotationY(PI/2).setPosition(V(35.52,F,cz)),ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+ const base=new T.Matrix4().makeRotationY(PI/2).setPosition(V(35.52,F,cz))
  BOX.forEach((_,i)=>m.setColorAt(i,new T.Color(['#ffb05a','#8fe0d8','#ffd98c','#c9b0ff','#ff9ec4','#a5d0ff'][i])))
- const pose=t=>{BOX.forEach(([x,y,s],i)=>{const u=((t-i*10+22)%60+60)%60,k=ease(u/1.1)*(1-ease((u-6)/1.3));M.copy(base).multiply(S.makeTranslation(x-.185*s,y,.27+.18*s)).multiply(R.makeRotationY(-2.1*k)).scale(new T.Vector3(s,s,s));m.setMatrixAt(i,M)});m.instanceMatrix.needsUpdate=true};pose(0);every(pose)
+ const pose=t=>{BOX.forEach(([x,y,s],i)=>{const u=((t-i*10+22)%60+60)%60,k=ease01(u/1.1)*(1-ease01((u-6)/1.3));M.copy(base).multiply(S.makeTranslation(x-.185*s,y,.27+.18*s)).multiply(R.makeRotationY(-2.1*k)).scale(new T.Vector3(s,s,s));m.setMatrixAt(i,M)});m.instanceMatrix.needsUpdate=true};pose(0);every(pose)
 }
 // ---- Platform: flap board on the left of the arch, three carved travel posters on the right, bags on a rack over the lean rail.
 function platform(){

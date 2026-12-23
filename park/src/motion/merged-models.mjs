@@ -7,6 +7,7 @@ import {every} from '../core/clock.mjs'
 import {since} from './turn-of-the-tide.mjs'
 import {stats} from '../core/hero-models.mjs'
 import {LANDS} from '../style/lands.mjs'
+import {smoothstep} from '../core/math.mjs'
 export {TOP,stats,swarm} from '../core/hero-models.mjs'
 // The metal of the land that is being drawn, bright and dark. metal('market') changes it for everything drawn after.
 export let [BR,BR2]=LANDS.clock.metal
@@ -83,8 +84,8 @@ export function finishLoop(){
   go(0);every((t,dt,v)=>go(t,v?.cam?.position))
  }
 }
-const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+
 // The act on the hour (turn.mjs). since a spot was reached: strength 0..1 over len seconds, extra angle for whole turns, seconds.
-export const act=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?0:smooth(0,1.2,s)*(1-smooth(len-1.8,len,s))}
-export const spin=(x,z,turns,len=12)=>{const s=since(x,z);return s<0||s>len?0:smooth(0,len,s)*turns*tau2}
+export const act=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?0:smoothstep(0,1.2,s)*(1-smoothstep(len-1.8,len,s))}
+export const spin=(x,z,turns,len=12)=>{const s=since(x,z);return s<0||s>len?0:smoothstep(0,len,s)*turns*tau2}
 export const clock=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?-1:s}

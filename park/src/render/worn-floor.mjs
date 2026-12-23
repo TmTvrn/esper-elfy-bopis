@@ -3,9 +3,10 @@
 // that is stepped on gets brighter.
 import * as T from 'three'
 import url from '../../assets/worn-floor.webp?inline'
+import {requestRedraw} from '../core/redraw.mjs'
 export const worn={uPkWorn:{value:null},uPkWear:{value:1}}
 const blank=new T.DataTexture(new Uint8Array([0]),1,1,T.RedFormat);blank.needsUpdate=true;worn.uPkWorn.value=blank
-new T.TextureLoader().load(url,t=>{Object.assign(t,{format:T.RedFormat,flipY:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,colorSpace:T.NoColorSpace,unpackAlignment:1});worn.uPkWorn.value=t;globalThis.study?.draw?.()})
+new T.TextureLoader().load(url,t=>{Object.assign(t,{format:T.RedFormat,flipY:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,colorSpace:T.NoColorSpace,unpackAlignment:1});worn.uPkWorn.value=t;requestRedraw()})
 /** Shader text: declarations, the change to a floor's colour and polish, and the weather on everything that stands on it. */
 export const WORN={head:`
 #if defined(PARK_GLOSS)||defined(PARK_FIELD)

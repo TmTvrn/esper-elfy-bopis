@@ -1,8 +1,9 @@
 // Signs of use on the Loop: floors worn where people turn and queue, things left behind, a mender's bench, a lost-property
 // rail, drawings pinned up by children, a height post with its marks, and a coat on a theatre seat.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {hero,mover,BR,BR2,metal} from '../../motion/merged-models.mjs'
 import {TABLE} from './small-rooms.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const CREAM='#fff0cc',WARM='#ffdc98',WOOD='#a5693a',WOOD2='#5a3420'
 const rnd=i=>{const s=sin(i*127.1+3.7)*43758.5;return s-Math.floor(s)}
 // A worn strip: thin, uneven at both edges, and see-through so the pattern below stays.

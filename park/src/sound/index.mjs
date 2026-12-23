@@ -1,3 +1,5 @@
+import {clamp} from '../core/math.mjs'
+import {insidePolygon,polygonArea} from '../core/polygon.mjs'
 // The park's sound (guide §13): a bed for every land, sounds that come from a place, and the job game's cues.
 // Nothing is recorded. Each sound is built from oscillators, noise and envelopes, rendered once into a buffer in an
 // offline context, and then only played back, so the live graph stays small.
@@ -9,7 +11,7 @@
 // sound({camera:{x,y,z,yaw}, level, cut, focus, night, hour})  call a few times a second, park metres
 // cue(name)  the job game's sounds     source(id,x,y,z)  move a sound that travels ('train')
 
-const RATE=24000,FADE=.45,CAP=38,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),hyp=Math.hypot,TAU=Math.PI*2
+const RATE=24000,FADE=.45,CAP=38,hyp=Math.hypot,TAU=Math.PI*2
 function rand(seed){let a=(seed*2654435761)>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
 const hash=s=>[...s].reduce((n,c)=>(n*31+c.charCodeAt(0))|0,7)>>>0
 
@@ -283,11 +285,11 @@ export function shotBuffer(name){
 const SPOTS={near_yard:[13,6,.5],near_dig:[11,5,.45],near_ink:[11,4,.45],near_tumble:[11,6,.4],near_games:[11,7,.45],near_skiff:[12,8,.4]}
 // ---- the plan: where each sound lives ----
 let plan={P:null,regions:[],lifts:[],wet:[],spring:[0,8,20],count:null}
-const inside=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
+
 function edge(P,x,z){let d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j],dx=bx-ax,dz=bz-az,u=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1));d=Math.min(d,hyp(x-ax-u*dx,z-az-u*dz))}return d}
-const area=P=>Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2
+
 export function setup({P,spring,count}={}){
- const regions=[],add=(land,level,outline)=>regions.push({land,level:String(level),outline,area:area(outline)})
+ const regions=[],add=(land,level,outline)=>regions.push({land,level:String(level),outline,area:polygonArea(outline)})
  const box=([x,z,w,d])=>[[x,z],[x+w,z],[x+w,z+d],[x,z+d]],rooms={}
  for(const l of P?.lands||[])if(BEDS[l.land]&&l.outline)add(l.land,l.level,l.outline)
  for(const [id,r] of Object.entries(P?.rooms||{})){
@@ -303,7 +305,7 @@ export function setup({P,spring,count}={}){
 }
 // Share of each bed at a point: the nearest region wins, with a cross-fade about 4 m wide (equal power).
 export function mix(x,z,lv){
- const here=plan.regions.filter(r=>r.level===lv).map(r=>{const inn=inside(r.outline,x,z),e=edge(r.outline,x,z);return {r,d:inn?0:e,depth:inn?e:-1}})
+ const here=plan.regions.filter(r=>r.level===lv).map(r=>{const inn=insidePolygon(r.outline,x,z),e=edge(r.outline,x,z);return {r,d:inn?0:e,depth:inn?e:-1}})
  // where areas overlap, the smaller one takes over as you walk into it
  for(const a of here){let extra=0;for(const b of here)if(b!==a&&b.depth>0&&b.r.area<a.r.area&&b.r.land!==a.r.land)extra=Math.max(extra,Math.min(b.depth,2));a.d+=extra}
  const near=Math.min(...here.map(h=>h.d),lv==='B'?0:6),w={}

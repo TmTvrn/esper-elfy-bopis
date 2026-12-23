@@ -11,6 +11,7 @@
 //   tickPower(seconds)                     true while something is still changing
 //   powerAt(level,x,z), powerKeys()
 import * as T from 'three'
+import {insidePolygon} from '../core/polygon.mjs'
 
 const X0=-152,Z0=-44,NX=226,NZ=142,LEVELS=['0','1','2','B'],N=NX*NZ
 const bytes=new Uint8Array(N*4).fill(255)
@@ -22,7 +23,7 @@ export const power={uPower:{value:texture},uPowerOn:{value:0},uTorch:{value:0},u
 const region=LEVELS.map(()=>new Uint8Array(N)),level=LEVELS.map(()=>new Float32Array(N).fill(1)),goal=LEVELS.map(()=>new Float32Array(N).fill(1)),wait=LEVELS.map(()=>new Float32Array(N))
 const names=['out'],parent=['out']
 const near=(b,x,z)=>x>=b[0]&&x<b[0]+b[2]&&z>=b[1]&&z<b[1]+b[3]
-const within=(ring,x,z)=>{let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [a,b]=ring[i],[u,w]=ring[j];if((b>z)!==(w>z)&&x<(u-a)*(z-b)/(w-b)+a)c=!c}return c}
+
 const slot=l=>Math.max(0,LEVELS.indexOf(l==='G'?'0':String(l)))
 const name=(key,land)=>{let i=names.indexOf(key);if(i<0){i=names.push(key)-1;parent.push(land??key)}return i}
 
@@ -37,7 +38,7 @@ export function buildPower(P){
    const px=X0+x+.5,pz=Z0+z+.5,c=x+z*NX
    if(!floors.some(b=>near(b,px,pz)))continue
    let v=255;if(hall?.(px,pz))v=name('spring')
-   else for(const t of lands)if(px>=t.x0&&px<=t.x1&&pz>=t.z0&&pz<=t.z1&&within(t.q.outline,px,pz)&&!t.q.holes.some(h=>within(h,px,pz))){v=t.i;break}
+   else for(const t of lands)if(px>=t.x0&&px<=t.x1&&pz>=t.z0&&pz<=t.z1&&insidePolygon(t.q.outline,px,pz)&&!t.q.holes.some(h=>insidePolygon(h,px,pz))){v=t.i;break}
    R[c]=v;if(v!==255)open.push(c)
   }
   // Floor no land has claimed belongs to the nearest one.

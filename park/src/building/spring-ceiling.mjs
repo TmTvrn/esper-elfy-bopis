@@ -3,7 +3,6 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,lit,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {builder} from '../core/lean-builder.mjs'
-import {lerp} from './spring.mjs'
 const GOLD='#e8ae48',PALE='#ffe3a6',CZ=28
 const at=(a,r,y)=>[r*cos(a),y,CZ+r*sin(a)]
 // Each petal takes the colour of the land it opens over: [deep, mid, light]. East is the orchard, west the choir.

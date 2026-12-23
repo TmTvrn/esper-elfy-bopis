@@ -4,9 +4,10 @@
 import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
+import {randomAt} from '../../core/random.mjs'
 const [BRASS,BRASS2]=LANDS.dig.metal,BOARD='#231a33',CHALK='#f6ecd8',SOFT='#a99bb4',FAINT='#4a3d60',RED='#ff5f5a',JADE='#5cf0c0',GOLD='#ffc861',WOOD='#9a5f48',WOOD2='#63384a'
 const MID=1.6,DROP=.3,LOW=.14          // machine x in the middle of the wall, how far it is sunk, lowest chalk
-const rnd=i=>{const v=sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 let seed=1
 /** One chalk line through [[x,y]...] in the machine's own metres. dots: broken into dots that long. */
 function line(b,pts,w,c,o={}){
@@ -20,7 +21,7 @@ function line(b,pts,w,c,o={}){
   let last=p
   for(let k=1;k<=n;k++){
    if(dots){quad(at((k-1)/n),at((k-.5)/n));continue}
-   const s=seed+++run,e=k===n?q:at(k/n).map((v,j)=>v+(rnd(s*2+j)-.5)*wob*2);quad(last,e,.75+.5*rnd(s));last=e
+   const s=seed+++run,e=k===n?q:at(k/n).map((v,j)=>v+(randomAt(s*2+j)-.5)*wob*2);quad(last,e,.75+.5*randomAt(s));last=e
   }
  }
  if(out.length)b.tri(...out,{c,glow})
@@ -78,7 +79,7 @@ function drawing(b){
 function string(b,p,q,n,c=GOLD){
  const f=([x,y,z=-.08])=>[x-MID,y-DROP,z],A=f(p),B=f(q),at=(t,s=.05)=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t-s*4*t*(1-t),-.08]
  b.bar([0,.25,.5,.75,1].map(t=>at(t)),.008,{c,n:4,seg:8,smooth:true});for(const E of [A,B]){b.cyl(.012,.1,E[0],E[1],-.05,{c:BRASS2,n:5,rx:PI/2});b.ball(.035,E[0],E[1],-.1,{c:RED,detail:0})}
- for(let i=1;i<=n;i++){const [x,y]=at(i/(n+1)),r=(rnd(i*7+p[0]*3)-.5)*.5;b.bar([[x,y,-.08],[x+r*.05,y-.07,-.085]],.004,{c,n:3,smooth:false});b.at(x+r*.05,y-.15,-.085,r,()=>{b.slab([[-.06,-.08],[.06,-.08],[.06,.05],[.03,.085],[-.03,.085],[-.06,.05]],.008,0,0,0,{c:i%3?'#fff0d0':'#ffd1c0'});for(let k=0;k<1+i%4;k++)b.box(.01,.06,.004,-.036+k*.022,-.01,-.006,{c:WOOD2});b.box(.08,.008,.004,0,-.055,-.006,{c:i%2?'#c4472f':'#1f8f7a'})})}
+ for(let i=1;i<=n;i++){const [x,y]=at(i/(n+1)),r=(randomAt(i*7+p[0]*3)-.5)*.5;b.bar([[x,y,-.08],[x+r*.05,y-.07,-.085]],.004,{c,n:3,smooth:false});b.at(x+r*.05,y-.15,-.085,r,()=>{b.slab([[-.06,-.08],[.06,-.08],[.06,.05],[.03,.085],[-.03,.085],[-.06,.05]],.008,0,0,0,{c:i%3?'#fff0d0':'#ffd1c0'});for(let k=0;k<1+i%4;k++)b.box(.01,.06,.004,-.036+k*.022,-.01,-.006,{c:WOOD2});b.box(.08,.008,.004,0,-.055,-.006,{c:i%2?'#c4472f':'#1f8f7a'})})}
 }
 /** A note pinned to the board: x,y in metres on the wall, tilt, and a small drawing. */
 function note(b,x,y,w,h,rz,fn){

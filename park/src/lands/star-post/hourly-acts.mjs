@@ -9,9 +9,10 @@ import {every,time} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {lift} from '../../motion/detach-parts.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
+import {smoothstep} from '../../core/math.mjs'
 const Y=.08, [GOLD,DIM]=LANDS.star.metal, TEAL='#157a80', CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', INK='#1b1633'
 const GIFT=['#ff5c8a','#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a']
-const ease=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
+
 const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),K=new T.Vector3(),P=new T.Vector3(),none=new T.Matrix4().makeScale(0,0,0)
 function group(name,b){const out=b.done(false),o=new T.Group();for(const [k,m] of [['solid',solid],['glow',lit]])if(out[k]?.attributes.position?.count){const q=new T.Mesh(out[k],m);q.name=name;q.userData.plan=q.userData.moving=true;o.add(q)}
  o.name=name;o.userData.plan=o.userData.moving=true;ctx.group('props0').add(o);return o}
@@ -48,7 +49,7 @@ function gulp(){
  const b=builder();b.ball(.3,0,0,0,{c:['#6fd01a','#e4ff7a'],glow:true,detail:1,s:[1,1.25,1]});b.ball(.13,.12,.42,0,{c:'#b8ff3a',glow:true,detail:1});const lump=group('Goo Sluice · lump',b);lump.visible=false
  if(!jaw.children.length)return;jaw.traverse(o=>{o.userData.moving=true})
  const axis=new T.Vector3(cos(.47),0,-sin(.47)).normalize()
- act(-37,23.6,13.5,s=>{const u=s%4.2,k=s<12.6?ease(0,.7,u)*(1-ease(1.75,2.05,u))+.35*ease(2.2,2.45,u)*(1-ease(2.5,2.8,u)):0
+ act(-37,23.6,13.5,s=>{const u=s%4.2,k=s<12.6?smoothstep(0,.7,u)*(1-smoothstep(1.75,2.05,u))+.35*smoothstep(2.2,2.45,u)*(1-smoothstep(2.5,2.8,u)):0
    jaw.quaternion.setFromAxisAngle(axis,-.3*k);jaw.position.y=2.85-.14*k
    const f=(u-.65)/1.2;lump.visible=s<12.6&&f>0&&f<1;if(lump.visible){lump.position.copy(V(-36.72+.0*f,5-2.1*f*f,23.3+.25*f));lump.scale.set(1-.25*f,1+.5*f,1-.25*f)}},()=>{jaw.quaternion.identity();jaw.position.y=2.85;lump.visible=false})
 }
@@ -57,7 +58,7 @@ function lagoon(){
  const b=builder();for(let i=0;i<7;i++)b.box(.08,.03,1.3,-1.25+i*.42,0,0,{c:['#5cffe0','#a8fff0'][i%2],glow:true});const rods=group('Lagoon · light from below',b);rods.position.copy(V(-30.28,Y+.03,44.3));rods.visible=false
  const c=builder();c.ball(.07,0,0,0,{c:'#c8fff4',glow:true,detail:1});const N=36,o=many('Lagoon · bubbles',c.done(false).glow,lit,N)
  const r=i=>{const v=Math.sin(i*43.7+2.3)*4375.85;return v-Math.floor(v)}
- act(-30.3,44.3,15,s=>{const k=ease(0,1.5,s)*(1-ease(12.5,15,s));rods.visible=k>.02;rods.scale.set(1,1,Math.max(.02,k));o.visible=true
+ act(-30.3,44.3,15,s=>{const k=smoothstep(0,1.5,s)*(1-smoothstep(12.5,15,s));rods.visible=k>.02;rods.scale.set(1,1,Math.max(.02,k));o.visible=true
    for(let i=0;i<N;i++){const born=r(i)*9,u=(s-born)/(3+r(i+50)*1.6);if(u<0||u>1){o.setMatrixAt(i,none);continue}
      P.copy(V(-31.5+2.5*r(i+9)+.09*sin(s*3+i),.7+2.65*u,43.75+1.15*r(i+20)+.09*cos(s*2.6+i)));o.setMatrixAt(i,M.compose(P,Q.identity(),K.setScalar((.5+.9*r(i+31))*Math.min(1,u*5)*(u>.94?(1-u)/.06:1))))}
    o.instanceMatrix.needsUpdate=true},()=>{rods.visible=o.visible=false})
@@ -80,13 +81,13 @@ function bell(){
  // Ribbon scraps: five long curls out of the horn, each a chain of short pieces.
  const q=builder();q.box(.11,.014,.19,0,0,0,{c:'#ffffff'});const R=8,L=26,ribbons=many('Collect · ribbons',q.done(false).solid,solid,R*L),c=new T.Color();for(let i=0;i<R*L;i++)ribbons.setColorAt(i,c.set(GIFT[(i/L|0)%5]))
  const g=builder();g.slab([0,1,2,3,4,5,6,7].map(k=>[(k%2?.025:.075)*sin(k*PI/4),(k%2?.025:.075)*cos(k*PI/4)]),.02,0,0,0,{c:'#ffffff',glow:true,ry:PI/2});const S=64,sparks=many('Collect · sparks',g.done(false).glow,lit,S);for(let i=0;i<S;i++)sparks.setColorAt(i,c.set([WARM,MINT,'#ff8fb0'][i%3]))
- const at=(k,u,s)=>{const a=k*tau/R+.5,f=Math.max(0,u),d=Math.min(2.7,1.9*f*f+.5*f),w=.2+1.15*ease(0,1,f)*(.75+.25*(k%2))
+ const at=(k,u,s)=>{const a=k*tau/R+.5,f=Math.max(0,u),d=Math.min(2.7,1.9*f*f+.5*f),w=.2+1.15*smoothstep(0,1,f)*(.75+.25*(k%2))
    return P.set(8.1-w*(.6+.5*cos(a))-.12*sin(d*5+s*2.2+k),Math.max(Y+.03,2.86-d),2.2+w*1.25*sin(a)+.14*cos(d*5+s*2.2+k*2))}
  const p0=new T.Vector3(),p1=new T.Vector3(),z=new T.Vector3(0,0,1)
  every(()=>{
    if(begun===null)return;const s=time.value-begun;if(s<0||s>9){begun=null;ribbons.visible=sparks.visible=false;o.rotation.set(0,0,0);return}
    o.rotation.x=s<3.5?.75*Math.exp(-s*.9)*sin(s*13):0;ribbons.visible=sparks.visible=true
-   const size=1-ease(7.4,9,s)
+   const size=1-smoothstep(7.4,9,s)
    for(let k=0;k<R;k++)for(let j=0;j<L;j++){const u=(s-.35)*.95-j*.052,i=k*L+j;if(u<0){ribbons.setMatrixAt(i,none);continue}
      p0.copy(at(k,u,s));p1.copy(at(k,u+.03,s));p0.z*=-1;p1.z*=-1;const flat=p0.y<Y+.05
      if(p1.distanceToSquared(p0)>1e-8)Q.setFromUnitVectors(z,p1.sub(p0).normalize());else Q.setFromEuler(E.set(0,i*1.7,0));if(flat){Q.setFromEuler(E.set(0,i*1.7,0));p0.x+=.22*sin(i*2.3);p0.z+=.22*cos(i*1.9);p0.y+=.012*(j%4)}

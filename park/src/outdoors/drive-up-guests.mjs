@@ -1,6 +1,6 @@
 // Drive Up, the guest's side: a call post at every bay, three hover cars being loaded, a window over the waiting bench where
 // the parcels go by, and an arch that shows the way out. Bays, lanes and the crew's hand-over posts are in dock.mjs.
-import {mix,PI,tau,sin,cos,place} from '../core/prop-kit.mjs'
+import {mix,PI,sin,cos,place} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {hero,swarm} from '../lands/loop.mjs'
 import {star} from '../lands/star-post/post-office.mjs'

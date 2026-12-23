@@ -2,7 +2,7 @@
 // Front looks south, origin on the floor at the centre, except mirror_crew, whose origin is its ceiling mount.
 // Wall-hung things sit within their own depth, back at +z. Panels for words are left empty; their rectangles are exported
 // as {x,y,w,h,z} in the model's own space, the way MAP_PANEL is.
-import {define,place,geometry,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {define,place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 
 const CR=LANDS.crew, UN=LANDS.under

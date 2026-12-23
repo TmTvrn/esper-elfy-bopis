@@ -14,13 +14,17 @@ import loamlightBadge from '../../../assets/logos/loamlight-badge.png?inline'
 import tallymark72 from '../../../assets/logos/tallymark-72.png?inline'
 import tallymark73 from '../../../assets/logos/tallymark-73.png?inline'
 import tallymark74 from '../../../assets/logos/tallymark-74.png?inline'
+import {randomAt} from '../../core/random.mjs'
+import {mixPoints} from '../../core/points.mjs'
+import {times} from '../../core/lists.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const FY=12.08, PI=Math.PI, GN='outdoor2'
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const PLUM='#2a1a3d', PLUM_N14='#2e192c', GOLD='#d9a93c', CREAM='#e8d6a8', IRON='#1f2024', WOOD='#c79a62'
 const imgLoader=new T.TextureLoader(),imgTexs=new Map(),imgMats=new Map()
 function imgTex(url){
- if(!imgTexs.has(url)){const t=imgLoader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
+ if(!imgTexs.has(url)){const t=imgLoader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
  return imgTexs.get(url)
 }
 function imgMat(url,side=T.FrontSide,alphaTest=.02){
@@ -67,7 +71,7 @@ function lens(w,h,n=18,seed=3){
  const R=[],L=[]
  for(let i=0;i<=n;i++){
    const t=i/n,hw=.5*w*Math.pow(Math.sin(PI*Math.pow(t,.85)),.8)*(i%3===1?.94:1),v=(t-.5)*h
-   R.push([hw*(1-.04*rnd(i+seed)),v]);L.push([-hw*(1-.05*rnd(i+seed+9)),v])
+   R.push([hw*(1-.04*randomAt(i+seed)),v]);L.push([-hw*(1-.05*randomAt(i+seed+9)),v])
  }
  return [...R,...L.reverse().slice(1,-1)]
 }
@@ -80,7 +84,7 @@ function twinmoon(){
  const block=(x,y,z,w,h,d,c,lit=false)=>put('box',...G(x,y,z),w,h,d,c,0,A,0,lit)
  const ink='#24112e',seam='#472141',bronze='#a54a28',gold='#ffae35',honey='#ffe076',glint='#fffada',ice='#afffff',aqua='#32eddb'
  const positions=[],colors=[],inks=new Map()
- const blend=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t)
+ 
  function rgb(c){
    if(typeof c!=='string')return c
    if(!inks.has(c))inks.set(c,new T.Color(c).toArray())
@@ -92,7 +96,7 @@ function twinmoon(){
    colors.push(...rgb(u),...rgb(v),...rgb(w))
  }
  function quad(a,b,c,d,u,v=u,w=u,x=u){tri(a,b,c,u,v,w);tri(a,c,d,u,w,x)}
- const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+ 
  // Parallel sections transported along each spine. A stripe on the sun-facing
  // facet and reflected cyan below give the cast metal a crisp moving silhouette.
  const alloy=[honey,'#ffd45b','#fff9cb','#eda039','#9c4821','#663032','#71b5ac','#793c25','#d9781f','#ffbd43','#ffef95','#aa4921']
@@ -105,7 +109,7 @@ function twinmoon(){
      if(ref.lengthSq()<.001)ref.set(0,1,0).cross(axis)
      ref.normalize()
      const up=ref.clone().cross(axis),r=typeof radii==='number'?radii:radii[i]
-     const ring=seq(n,j=>{
+     const ring=times(n,j=>{
        const t=tau*j/n
        return p.clone().addScaledVector(up,r*cos(t)).addScaledVector(ref,r*depth*sin(t)).toArray()
      })
@@ -189,7 +193,7 @@ function twinmoon(){
    block(side*1.382,2.75,.006,.025,2.2,.07,bronze)
    block(side*1.382,2.75,.05,.009,2.2,.02,'#ffcd78',true)
    for(let i=0;i<5;i++){
-     const p=seq(7,j=>pt(1.38+j*.101,1.83+.363*i+.09*sin(j*.82+i)+j*.014,.004))
+     const p=times(7,j=>pt(1.38+j*.101,1.83+.363*i+.09*sin(j*.82+i)+j*.014,.004))
      spine(p,.009,i%2?gold:honey,4)
    }
    for(let k=0;k<2;k++){
@@ -207,13 +211,13 @@ function twinmoon(){
  const ravine=['#241737','#34304b','#5e4d70','#14818b','#52c9b0']
  const outcrop=['#301932','#552745','#944b68','#de6a68','#ffb379']
  function mesa(x,y,z,w,h,d,dye,seed,n=8){
-   const ring=(t,r)=>seq(n,j=>{
-     const a=tau*j/n,b=r*(.89+.2*rnd(j+seed))
+   const ring=(t,r)=>times(n,j=>{
+     const a=tau*j/n,b=r*(.89+.2*randomAt(j+seed))
      return [x+b*w*sin(a)+t*.038*sin(seed),y+h*(t-1)+.009*cos(j+seed),z+b*d*cos(a)]
    })
    const rows=[ring(0,.8),ring(.38,1.04),ring(.84,.91),ring(.91,1),ring(1,.84)]
    for(let j=0;j<n;j++){
-     const k=(j+1)%n,s=.48+.64*rnd(seed*4+j)
+     const k=(j+1)%n,s=.48+.64*randomAt(seed*4+j)
      for(let i=0;i<4;i++){
        const p=rows[i],q=rows[i+1]
        tri(p[j],p[k],q[j],tint(dye[i],s),tint(dye[i],.74*s),tint(dye[i+1],s))
@@ -241,15 +245,15 @@ function twinmoon(){
  // Dovetailed voussoirs, with fresh fractured ends on both sides of the joint.
  function arch(x,y,z,w,h,thick,d,n,c){
    const point=(i,j,t)=>{
-     const a=i*PI/n,r=j*(.86+rnd(i+3)*.21)
-     return [x+(w+r*thick)*cos(a),y+(h+r*thick)*sin(a),z+t*d*(.86+rnd(i+8)*.28)]
+     const a=i*PI/n,r=j*(.86+randomAt(i+3)*.21)
+     return [x+(w+r*thick)*cos(a),y+(h+r*thick)*sin(a),z+t*d*(.86+randomAt(i+8)*.28)]
    }
    for(let i=0;i<n;i++){
      const left=i+.008,right=i+1-.008
      const cross=s=>[point(s,0,-1),point(s,0,1),point(s,.64,1.11),point(s,1,.83),point(s,1,-1)]
      const a=cross(left),b=cross(right)
      for(let j=0;j<5;j++){
-       const k=(j+1)%5,base=[c[0],c[1],c[3],c[4],c[1]][j],q=.66+.4*rnd(i+2)
+       const k=(j+1)%5,base=[c[0],c[1],c[3],c[4],c[1]][j],q=.66+.4*randomAt(i+2)
        quad(a[j],a[k],b[k],b[j],tint(base,q),tint(base,q*1.22),base,tint(base,q*.72))
      }
      for(const s of [a,b])for(let j=1;j<4;j++)tri(s[0],s[j],s[j+1],ink,c[1],ink)
@@ -264,7 +268,7 @@ function twinmoon(){
    block(x,y,z,.042,.017,.105,i%3===1?'#cf763d':honey)
    if(!(i%3))for(const s of [-1,1])spine([[x,y,z+s*.048],[x,y+.091,z+s*.048]],.006,gold,4)
  }
- for(const s of [-1,1])spine(seq(9,i=>{const [x,y,z]=step(i/8);return [x,y+.09,z+s*.048]}),.005,honey,4)
+ for(const s of [-1,1])spine(times(9,i=>{const [x,y,z]=step(i/8);return [x,y+.09,z+s*.048]}),.005,honey,4)
  // Folded strips share the same stream bed. Lighter edges curl over each lip.
  const falls=[[.56,1.876,.094],[.493,1.833,.149],[.5,1.593,.192],[.522,1.554,.243],[.524,1.217,.262],[.56,1.194,.402],[.469,1.19,.668],[.42,1.143,.742],[.365,.84,.764],[.254,.851,.873],[.241,.854,.951],[.219,.806,.987],[.19,.598,1.004]]
  for(let i=0;i<6;i++){
@@ -277,7 +281,7 @@ function twinmoon(){
  }
  for(const [x,y,z] of [falls[5],falls[9],falls[12]]){
    pod(x,y,z,.108,.014,.049,aqua,9)
-   for(let i=0;i<7;i++)pod(x+.024*(i-3),y+.018+.031*rnd(i),z+.008,.009,.024*rnd(i)+.004,.01,ice,4)
+   for(let i=0;i<7;i++)pod(x+.024*(i-3),y+.018+.031*randomAt(i),z+.008,.009,.024*randomAt(i)+.004,.01,ice,4)
  }
  // Doorway is recessed so the brass lamps and trading trunks read in silhouette.
  quad([.44,.64,.681],[.85,.64,.681],[.85,.958,.681],[.44,.958,.681],bronze,bronze,ink,ink)
@@ -334,9 +338,9 @@ function twinmoon(){
  spine(neck,cut,seam,9)
  for(let i=1;i<neck.length;i++){
    const a=neck[i-1],b=neck[i],r=cut[i-1]
-   spine([a,blend(a,b,.15),blend(a,b,.82),b],[r*.93,r*1.13,cut[i]*1.12,cut[i]*.93],alloy,10)
+   spine([a,mixPoints(a,b,.15),mixPoints(a,b,.82),b],[r*.93,r*1.13,cut[i]*1.12,cut[i]*.93],alloy,10)
    if(i<=5){
-     const [x,y,z]=blend(a,b,.47),dx=-(a[1]-b[1])/Math.hypot(a[0]-b[0],a[1]-b[1]),dy=(a[0]-b[0])/Math.hypot(a[0]-b[0],a[1]-b[1])
+     const [x,y,z]=mixPoints(a,b,.47),dx=-(a[1]-b[1])/Math.hypot(a[0]-b[0],a[1]-b[1]),dy=(a[0]-b[0])/Math.hypot(a[0]-b[0],a[1]-b[1])
      spine([[x,y,z],[x+.96*r*dx,y+.96*r*dy,z],[x+1.41*r*dx+.038,y+1.41*r*dy-.022,z]],[.043,.036,0],['#ffe59a','#eaa72e','#5fe4cb','#076376'],5)
    }
  }
@@ -345,13 +349,13 @@ function twinmoon(){
  spine(trunk,bulk,seam,9)
  for(let i=1;i<trunk.length;i++){
    const a=trunk[i-1],b=trunk[i]
-   spine([a,blend(a,b,.31),blend(a,b,.91),b],[bulk[i-1]*.95,bulk[i-1]*.91+bulk[i]*.32,bulk[i]*1.097,bulk[i]*.91],alloy,11,.829)
+   spine([a,mixPoints(a,b,.31),mixPoints(a,b,.91),b],[bulk[i-1]*.95,bulk[i-1]*.91+bulk[i]*.32,bulk[i]*1.097,bulk[i]*.91],alloy,11,.829)
  }
  // Splayed pads are load-bearing tripods. The sixth reaches forward to greet
  // the expedition leader. Offsetting each elbow keeps the far legs legible.
  function stride(hip,knee,heel,x,y,z,raised=false){
    const foot=[x,y+.046,z]
-   spine([hip,blend(hip,knee,.38),knee,heel,foot],[.047,.042,.02,.018,.013],alloy,7)
+   spine([hip,mixPoints(hip,knee,.38),knee,heel,foot],[.047,.042,.02,.018,.013],alloy,7)
    for(const [i,p] of [hip,knee,heel,foot].entries()){
      const r=[.054,.029,.022,.021][i]
      pod(...p,r,r*1.12,r,i?gold:bronze,6)
@@ -376,29 +380,29 @@ function twinmoon(){
  const tips=[[-.404,1.494],[-.298,1.606],[-.161,1.684],[.004,1.66],[.151,1.591],[.235,1.481],[.296,1.366],[.319,1.241],[.28,1.141]]
  const ribs=tips.map(([x,y],i)=>{
    const base=[-.365+.047*i,1.149+.055*sin(i*.4),1.014],tip=[x,y,1+.047*sin(i*.69)]
-   const mid=blend(base,tip,.55)
+   const mid=mixPoints(base,tip,.55)
    mid[0]-=.056;mid[1]+=.032;mid[2]+=.026
    spine([base,mid,tip],[.016,.007,.004],alloy,5)
    return [base,mid,tip]
  })
  for(let i=1;i<ribs.length;i++){
-   const [a,b,c]=ribs[i-1],[d,e,f]=ribs[i],scallop=blend(blend(c,f,.5),blend(a,d,.5),.108)
-   const fold=blend(b,e,.5)
+   const [a,b,c]=ribs[i-1],[d,e,f]=ribs[i],scallop=mixPoints(mixPoints(c,f,.5),mixPoints(a,d,.5),.108)
+   const fold=mixPoints(b,e,.5)
    fold[2]-=.022
    quad(a,d,e,b,glint,aqua,'#107788','#1cbbb2')
    tri(b,e,fold,'#096b75','#028395',aqua)
    for(const [p,q] of [[b,c],[e,f]])quad(p,q,scallop,fold,'#10bab0','#163151','#085365','#17a0a6')
    spine([c,scallop,f],.009,alloy,5)
-   const star=blend(fold,scallop,.23+.26*sin(i*1.27))
+   const star=mixPoints(fold,scallop,.23+.26*sin(i*1.27))
    burst(star[0],star[1],star[2]+.031,i%2?.019:.011)
  }
  // Vermilion and orchid ribbons unspool into two compass stars.
  for(const s of [-1,1]){
-   const rope=seq(13,j=>{
+   const rope=times(13,j=>{
      const t=j/12
      return [.023+.577*t+s*.043*t,1.186-.31*t+.063*sin(t*7.9+s*.57)+s*.068*t,.987+.042*cos(t*6+s)]
    })
-   spine(rope,seq(13,i=>.038-i*.0025),s>0?['#ffd373','#ff6341','#ac2147','#761342']:['#f55c91','#ae2450','#5b2243','#ffc161'],6,.42)
+   spine(rope,times(13,i=>.038-i*.0025),s>0?['#ffd373','#ff6341','#ac2147','#761342']:['#f55c91','#ae2450','#5b2243','#ffc161'],6,.42)
    burst(...rope[12],.048)
  }
  // Heart mask: two halves close around a third, sapphire eye. The lower shell
@@ -433,7 +437,7 @@ function twinmoon(){
  for(const s of [-1,1]){
    const x=-.802+s*.209,y=1.734+s*.008,z=1.087+s*.035
    const root=face(s*.135,.138,0)
-   const arc=seq(17,j=>[x+s*.099*cos(j*tau/16),y+.102*sin(j*tau/16),z-.026*cos(j*tau/16)])
+   const arc=times(17,j=>[x+s*.099*cos(j*tau/16),y+.102*sin(j*tau/16),z-.026*cos(j*tau/16)])
    spine([root,[x-s*.108,1.63,z],[x-s*.089,y+.049,z],[x,y+.103,z],[x+s*.074,y+.117,z],[x+s*.142,y+.085,z]],[.043,.029,.024,.014,.008,0],alloy,7)
    spine(arc,.008,alloy,5)
    spine([arc[4],[x,y,z]],.003,honey,3)
@@ -516,7 +520,7 @@ function fuzzwick(){
  const ink='#241529',ivory='#fff1cc',copper='#b64921',gold='#ffba47',glint='#fffda1',jade='#187975',navy='#192345',fire='#81ffff'
  const solid=[[],[]],glass=[[],[]],colors=new Map()
  let local,batch=solid
- const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+ 
  function col(c){
    if(typeof c!=='string')return c
    if(!colors.has(c))colors.set(c,new T.Color(c).toArray())
@@ -541,7 +545,7 @@ function fuzzwick(){
  }
  const cord=(p,r,c,n=4)=>p.slice(1).forEach((b,i)=>rod(p[i],b,r,c,r,n))
  function stitch(a,b,n,c=ivory,r=.004){
-   for(let i=0;i<n;i++)rod(mix(a,b,(i+.15)/n),mix(a,b,(i+.72)/n),r,c,r,3)
+   for(let i=0;i<n;i++)rod(mixPoints(a,b,(i+.15)/n),mixPoints(a,b,(i+.72)/n),r,c,r,3)
  }
  // Revolved rings. Each section gives height, width, depth, dye and optional centre offset.
  function shape(x,y,z,profile,n=9,flute=0){
@@ -560,13 +564,13 @@ function fuzzwick(){
    }
  }
  function bean(x,y,z,w,h,d,c,n=8){
-   const lo=mix(col(c).map(t=>t*.48),col(ink),.24),hi=mix(col(c),col(ivory),.13)
+   const lo=mixPoints(col(c).map(t=>t*.48),col(ink),.24),hi=mixPoints(col(c),col(ivory),.13)
    if(Math.max(w,h,d)<.038)return shape(x,y,z,[[-h,0,0,lo],[-h*.27,w,d,c],[.62*h,.79*w,.79*d,c],[h,0,0,hi]],5)
    shape(x,y,z,[[-h,0,0,lo],[-h*.53,.88*w,.88*d,lo],[h*.16,w,d,c],[h*.77,w*.7,d*.7,c],[h,0,0,hi]],n)
  }
  function jewel(x,y,z,r,h,c,tip=glint){
    if(r<.04)return shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[h,0,0,tip]],5)
-   shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[.63*h,.74*r,.74*r,mix(col(c),col(tip),.48)],[h,0,0,c]],6)
+   shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[.63*h,.74*r,.74*r,mixPoints(col(c),col(tip),.48)],[h,0,0,c]],6)
  }
  function oval(x,y,z,w,h,c,up=false,n=12){
    const point=a=>up?[x+w*cos(a),y,z+h*sin(a)]:[x+w*cos(a),y+h*sin(a),z]
@@ -648,7 +652,7 @@ function fuzzwick(){
  const rugBands=['#9e3b2e','#d97f36','#1e6a73','#e7c17a','#8f333a','#2a7b82','#e29a48','#a83f2f']
  for(let b=0;b<rugBands.length;b++){
    const z0=-.43+b*.085,z1=z0+.085,base=rugBands[b]
-   const lit=b>=4&&b<=6?mix(col(base),col('#36e6ee'),.32):base
+   const lit=b>=4&&b<=6?mixPoints(col(base),col('#36e6ee'),.32):base
    patch([-.56,.0025,z0],[.56,.0025,z0],[.56,.0025,z1],[-.56,.0025,z1],base,base,lit,lit)
    if(b%2===1)for(let k=-4;k<=4;k++){
      const x=k*.115,zc=(z0+z1)*.5
@@ -992,8 +996,8 @@ function fuzzwick(){
  }
  // Lush faceted emerald/jade overhanging leaves with golden-chartreuse veins & glass dewdrop crystals.
  for(let i=0;i<19;i++){
-   const a=i<13?branch[2+Math.floor(i/3)]:subBranch[(i-13)%subBranch.length],s=i%2?1:-1,l=.58+.48*rnd(i)
-   const tip=[a[0]+s*l,a[1]-.22-.44*rnd(i+8),a[2]+.24+.34*rnd(i+22)],m=mix(a,tip,.49)
+   const a=i<13?branch[2+Math.floor(i/3)]:subBranch[(i-13)%subBranch.length],s=i%2?1:-1,l=.58+.48*randomAt(i)
+   const tip=[a[0]+s*l,a[1]-.22-.44*randomAt(i+8),a[2]+.24+.34*randomAt(i+22)],m=mixPoints(a,tip,.49)
    m[2]+=.158
    for(const f of [-1,1]){
      const p=[m[0]+s*.11*f,m[1]+.225*f,m[2]-.14]

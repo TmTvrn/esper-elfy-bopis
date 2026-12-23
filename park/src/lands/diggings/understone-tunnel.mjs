@@ -13,9 +13,11 @@ import {slateWall} from '../switchyard/painted-surfaces.mjs'
 import basaltModUrl from '../../../assets/materials/fossil-dig/m04-understone-basalt-mod-512.webp?inline'
 import basaltNormalUrl from '../../../assets/materials/fossil-dig/m04-understone-basalt-normal-gl-512.png?inline'
 import basaltRoughUrl from '../../../assets/materials/fossil-dig/m04-understone-basalt-roughness-512.webp?inline'
+import {randomAt} from '../../core/random.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI
 const Y0=.08                                   // level 0 deck surface
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const ROCK=['#392543','#47284d','#542f62','#673355']   // charcoal-violet strata, dark enough to frame the lit opening in grey
 const ROCK2=['#221832','#361e3c','#502957','#73385f','#8f476c'] // N10 outer layer: deep basalt & weathered limestone ledges
 const SEAM='#15121f', UNDER='#1d1a2b', CLEFT='#110e1b'
@@ -27,7 +29,7 @@ function understoneBasalt(){
  if(understoneBasaltMat)return understoneBasaltMat
  const loader=new T.TextureLoader()
  const load=(url,colorSpace)=>{
-   const t=loader.load(url,()=>globalThis.study?.draw?.())
+   const t=loader.load(url,requestRedraw)
    t.colorSpace=colorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.RepeatWrapping;t.anisotropy=4
    return t
  }
@@ -96,10 +98,10 @@ export default function build(){
  let n=0
  const slab=(x0,x1,z0,z1,y,t,col,tilt=.04)=>{
    const j=++n
-   B((x0+x1)/2,y+t/2,(z0+z1)/2,x1-x0,t,z1-z0,col,(rnd(j)-.5)*tilt,(rnd(j+7)-.5)*tilt*2.2,(rnd(j+13)-.5)*tilt,false)
+   B((x0+x1)/2,y+t/2,(z0+z1)/2,x1-x0,t,z1-z0,col,(randomAt(j)-.5)*tilt,(randomAt(j+7)-.5)*tilt*2.2,(randomAt(j+13)-.5)*tilt,false)
  }
  const seam=(x0,x1,z0,z1,y)=>B((x0+x1)/2,y,(z0+z1)/2,x1-x0-.12,.05,z1-z0-.12,SEAM)
- const rock=(i)=>i%3===2?ROCK[3]:ROCK[Math.floor(rnd(i*3.7)*3)]       // every third stratum is a warm sandstone band
+ const rock=(i)=>i%3===2?ROCK[3]:ROCK[Math.floor(randomAt(i*3.7)*3)]       // every third stratum is a warm sandstone band
  // A leaning slab (the reference's tilted blocks): rotated about z (leans along x) or x (leans along z).
  const lean=(x,y,z,w,h,d,col,rx,ry,rz)=>B(x,y,z,w,h,d,col,rx,ry,rz)
 
@@ -108,13 +110,13 @@ export default function build(){
  const WEST=[-5.6,-5.9,-5.7,-6.2,-6.0,-6.4]
  let y=Y0
  T_.forEach((t,i)=>{
-   slab(WEST[i],-1.0,56.15,56.68-rnd(i)*.025,y,t,rock(i),.018)
+   slab(WEST[i],-1.0,56.15,56.68-randomAt(i)*.025,y,t,rock(i),.018)
    seam(WEST[i],-1.0,56.15,56.71,y+t)
    y+=t
  })
  // toe boulders break up the foot
  for(const [x,z,r,h] of [[-6.1,56.62,.62,.34],[-5.2,56.6,.4,.24],[-3.0,56.64,.3,.22],[-6.4,56.68,.28,.2]])
-   put('stone',x,Y0+h*.55,z,r,h,r*.85,rock(Math.floor(x*9)),rnd(x)*.5,rnd(z)*3,rnd(x+z)*.4)
+   put('stone',x,Y0+h*.55,z,r,h,r*.85,rock(Math.floor(x*9)),randomAt(x)*.5,randomAt(z)*3,randomAt(x+z)*.4)
 
  // ===== Roof (the lip): west of the screen it reaches z 61.5 so it swallows the SD/E run; east of the screen it stays at z 60.
  // Bottom of the lowest layer is y 2.80 and nothing hangs lower than 2.62 over the lane.
@@ -122,7 +124,7 @@ export default function build(){
  R.forEach(([ry,t,xw,xe],i)=>{
    const zs=[[56.15,57.6],[57.6,59.3],[59.3,61.3+i*.14]]
    zs.forEach(([za,zb],k)=>{
-     const wx=k===1?(i===0?-6.8:-6.5):xw-(rnd(i*5+k)-.5)*.7                      // each segment juts out by a different amount: ragged front edge
+     const wx=k===1?(i===0?-6.8:-6.5):xw-(randomAt(i*5+k)-.5)*.7                      // each segment juts out by a different amount: ragged front edge
      slab(wx,-4.1,za,zb,ry,t,rock(i+20+k))
      seam(wx,-4.1,za,zb,ry+t)
    })
@@ -131,7 +133,7 @@ export default function build(){
  })
  // crest boulders along the top, kept under the S5 ceiling (5.1)
  for(const [x,z,rx,ry2,rz,h] of [[-4.8,58.3,.95,.42,1.1,.38],[-5.0,60.4,.7,.35,.9,.3],[-3.6,57.4,.8,.3,.8,.28],[-4.0,60.6,.55,.4,.7,.5]])
-   put('stone',x,4.47+ry2*.3,z,rx,ry2,rz,rock(Math.floor(z*5)),.1,rnd(x)*3,.1)
+   put('stone',x,4.47+ry2*.3,z,rx,ry2,rz,rock(Math.floor(z*5)),.1,randomAt(x)*3,.1)
  // underside: dark, so the lit lamps and slots read against it
  B(-3.9,2.785,58.1,5.8,.03,3.8,UNDER)
  // One baked mesh for the mineral cuts, tools and cast, plus single-batch painted
@@ -406,8 +408,8 @@ export default function build(){
    ]
    for(const [r,d,edge,inner] of bands){
      const row=cycle(20,(a,i)=>{
-       const k=r*(.928+.102*rnd(i+9))+(r===.77&&i%2?.068:0)
-       return p(k*cos(a),k*sin(a),d+.012*rnd(i))
+       const k=r*(.928+.102*randomAt(i+9))+(r===.77&&i%2?.068:0)
+       return p(k*cos(a),k*sin(a),d+.012*randomAt(i))
      })
      if(prev)join(prev,row,edge,inner)
      prev=row
@@ -415,10 +417,10 @@ export default function build(){
    fan(p(0,0,-.06),prev,open?grape:fire,open?'#3c0c64':'#fff4b8')
    // Ring of 3D inward-pointing faceted emerald/mint druzy crystal teeth
    for(let i=0;i<12;i++){
-     const a=i*2*PI/12+.14,k=.76+.06*rnd(i+23)
+     const a=i*2*PI/12+.14,k=.76+.06*randomAt(i+23)
      const rx=k*cos(a),ry=k*sin(a)
-     const len=.16+.06*rnd(i+41)
-     shard(p,rx,ry,rx*(1-len/k),ry*(1-len/k),.072+.02*rnd(i+5),.01,teal,mint,5)
+     const len=.16+.06*randomAt(i+41)
+     shard(p,rx,ry,rx*(1-len/k),ry*(1-len/k),.072+.02*randomAt(i+5),.01,teal,mint,5)
    }
    if(open){
      // Deep recessed amethyst crystal needles behind Shardling + teal-violet cavity bloom
@@ -443,10 +445,10 @@ export default function build(){
  // Displaced wedge-shaped blocks frame the break. Narrow recessed seams
  // between the blocks pick up cyan spill along the inner step only.
  for(let i=0;i<16;i++){
-   const angle=i*PI/8,depth=.076+.058*rnd(i+71)
+   const angle=i*PI/8,depth=.076+.058*randomAt(i+71)
    const point=(a,r,d)=>breach(r*cos(angle+a),r*sin(angle+a),d)
    const crack=(r,d)=>[point(-.184,r,d),point(-.025,r+.04,d+.013),point(.185,r-.051,d)]
-   const back=crack(1.18+.09*rnd(i),-.04),cap=crack(1.065,depth),lip=crack(.963,depth+.017)
+   const back=crack(1.18+.09*randomAt(i),-.04),cap=crack(1.065,depth),lip=crack(.963,depth+.017)
    basaltJoin(back,cap,iron,slate,false)
    basaltJoin(cap,lip,slate,['#62385e','#433366','#357084'],false)
    join(lip,crack(.92,.012),teal,['#209b99','#61e0b9','#156777'],false)
@@ -508,7 +510,7 @@ export default function build(){
  glowDisc((u,v,d)=>[sx+u,.33+d,Math.min(56.96,56.84+v*.45)],.36,.36,0,'#58ffec',.36,'#1cd4d4',.12,16)
  glowDisc((u,v,d)=>[sx+u,.625+v,56.895+d],.28,.28,0,'#5cfff0',.22,'#c842ff',.08,14)
  glowCone(sx,.54,56.84,.12,.31,.24,'#38f5e0',.16,10)
- for(let i=0;i<9;i++)put('stone',sx+(.27+rnd(i)*.086)*(i%2?1:-1),.4+rnd(i+16)*.418,56.935,.023,.034,.023,i%3?'#bd88e6':'#7affdf',.28,i,.7,true)
+ for(let i=0;i<9;i++)put('stone',sx+(.27+randomAt(i)*.086)*(i%2?1:-1),.4+randomAt(i+16)*.418,56.935,.023,.034,.023,i%3?'#bd88e6':'#7affdf',.28,i,.7,true)
  // Armored floor power cable snaking from induction pedestal westward into south rock
  for(let i=0;i<6;i++){
    const x0=-4.68-i*.24,z0=56.88-.022*Math.sin(i*1.1)
@@ -519,7 +521,7 @@ export default function build(){
  const fault=[[-6.8,57.42],[-6.15,57.94],[-5.72,57.82],[-5.45,58.61],[-4.94,58.86],[-4.69,59.49],[-4.21,59.63]]
  let last,edge
  for(const [mix,yRoof,inks] of [[-1,2.76,slate],[-.61,2.665,slate],[-.29,2.69,slate],[-.11,2.655,teal],[-.043,2.688,mint],[.036,2.72,['#f2fff6','#58fff0']],[.135,2.668,teal],[.43,2.71,slate],[.7,2.655,slate],[1,2.76,slate]]){
-   const row=fault.map(([x,z],i)=>[x,yRoof+.036*rnd(i+mix),z+Math.abs(mix)*((mix<0?56.71:60.41)-z)])
+   const row=fault.map(([x,z],i)=>[x,yRoof+.036*randomAt(i+mix),z+Math.abs(mix)*((mix<0?56.71:60.41)-z)])
    if(last)join(last,row,edge,inks,false)
    last=row;edge=inks
  }
@@ -575,8 +577,8 @@ export default function build(){
  const NR=[[.55,0],[.45,.04],[.5,.1],[.4,.16],[.5,.22],[.45,.3],[.4,.38],[.45,.44]]
  let yn=Y0
  NR.forEach(([t,out],i)=>{
-   const x0=Math.max(i>=4?-4.9:-5.3,-4.72-out*.5-rnd(i+50)*.18)   // above y 3 stay east of -4.9: the Fossil Dig head hangs just west
-   const z1=65.6-i*.35-rnd(i+60)*.4
+   const x0=Math.max(i>=4?-4.9:-5.3,-4.72-out*.5-randomAt(i+50)*.18)   // above y 3 stay east of -4.9: the Fossil Dig head hangs just west
+   const z1=65.6-i*.35-randomAt(i+60)*.4
    slab(x0,-4.1,61.35,z1,yn,t,rock(i+40),.05)
    seam(x0,-4.1,61.35,z1,yn+t)
    yn+=t
@@ -584,7 +586,7 @@ export default function build(){
  // upper strata (4.0 to 4.7) tie it to the roof crest, which keeps clear of the S5 ceiling
  slab(-4.9,-4.1,61.35,63.9,yn,.28,rock(70))
  for(const [x,z,h,r] of [[-4.95,62.3,.55,.7],[-4.9,64.3,.45,.55],[-5.15,61.9,.4,.45],[-4.9,65.7,.3,.4]])
-   put('stone',x,Y0+h*.5,z,r,h,r,rock(Math.floor(z*3)),.2,rnd(z)*3,.1)
+   put('stone',x,Y0+h*.5,z,r,h,r,rock(Math.floor(z*3)),.2,randomAt(z)*3,.1)
  // three leaning slabs, the reference's wide irregular arch: they lean against the cliff beside the run
  lean(-5.05,1.05,63.0,.18,2.0,1.1,ROCK[2],0,0,.22)
  lean(-5.0,.85,64.5,.18,1.6,.95,ROCK[1],0,.2,-.18)
@@ -598,9 +600,9 @@ export default function build(){
      const verts=[]
      for(let i=0;i<=cols;i++){
        const id=seed+j*(cols+1)+i
-       const u=i+(i&&i<cols?.67*(rnd(id)-.5):0)
-       const v=j+(j&&j<rows?.86*(rnd(id+7)-.5):0)
-       verts.push(p(w*u/cols,h*v/rows,.013+rnd(id+14)*.049))
+       const u=i+(i&&i<cols?.67*(randomAt(id)-.5):0)
+       const v=j+(j&&j<rows?.86*(randomAt(id+7)-.5):0)
+       verts.push(p(w*u/cols,h*v/rows,.013+randomAt(id+14)*.049))
      }
      if(previous)emit(previous,verts,slate.slice(j%4),j%2?slate:slate.slice(2),false)
      previous=verts
@@ -648,7 +650,7 @@ export default function build(){
  for(let i=0;i<8;i++)for(let j=0;j<4;j++){
    const x=-7.64+i*.772,z=56.99+j*.761
    const p=(u,v)=>[x+u,.099,z+v]
-   const a=.012+.12*rnd(i*31+j),b=.023+.09*rnd(i+j*13+70)
+   const a=.012+.12*randomAt(i*31+j),b=.023+.09*randomAt(i+j*13+70)
    const row=[[a,.006],[.765-b,.006],[.765,b],[.765,.755-a],[.765-a,.755],[b,.755],[.007,.755-b],[.007,a]].map(([u,v])=>p(u,v))
    const c=tile[(i+j*3)%tile.length]
    fan(p(.375,.382),row,[c],tile[(i*3+j)%tile.length])
@@ -798,7 +800,7 @@ export default function build(){
  }
  B(-2.711,1.353,57.612,.066,.153,.071,'#f8dba2',0,0,-.34)
  B(-2.855,1.23,57.571,.103,.108,.028,'#ffb617',0,0,.234)
- for(let i=0;i<8;i++)put('stone',-2.096+.286*(rnd(i)-.5),1.24+.354*rnd(i+2),57.492+sin(i)*.078,.016,.024,.012,i%3?AMB:HOT,i,.23,.32,true)
+ for(let i=0;i<8;i++)put('stone',-2.096+.286*(randomAt(i)-.5),1.24+.354*randomAt(i+2),57.492+sin(i)*.078,.016,.024,.012,i%3?AMB:HOT,i,.23,.32,true)
 
  // SD/E keeps its geode stock, bin footprint, and native four-pebble mark.
  // Clip the new drawer bank to the skin, and use the free end for the demo.
@@ -887,7 +889,7 @@ export default function build(){
    B(-5.157,1.409,rockZ+side*.058,.016,.022,.056,'#ffd966',side*.28,0,0,true)
    B(-5.168,1.409,rockZ+side*.043,.011,.02,.012,'#18152a')
  }
- for(let i=0;i<10;i++)put('stone',-5.08+rnd(i)*.095,1.50+.036*rnd(i+1),rockZ+.052*(rnd(i+8)*2-1),.034,.024,.038,i%3?'#97b32a':'#d9c43a',0,i,.32)
+ for(let i=0;i<10;i++)put('stone',-5.08+randomAt(i)*.095,1.50+.036*randomAt(i+1),rockZ+.052*(randomAt(i+8)*2-1),.034,.024,.038,i%3?'#97b32a':'#d9c43a',0,i,.32)
  B(-5.113,1.234,rockZ,.082,.061,.274,'#af291a')
  B(-5.162,1.234,rockZ,.033,.049,.07,bronze)
  // Mini silver wrench tucked into Sulkstone's belt pouch
@@ -1001,10 +1003,10 @@ export default function build(){
  const cleft=(x0,x1,z0,z1,y,t=.08)=>B((x0+x1)/2,y+t/2,(z0+z1)/2,x1-x0,t,z1-z0,CLEFT)
  const ledge=(x0,x1,z0,z1,y,t,col,tilt=.014)=>{
    const j=++n
-   B((x0+x1)/2,y+t/2,(z0+z1)/2,x1-x0,t,z1-z0,col,(rnd(j)-.5)*tilt,(rnd(j+5)-.5)*tilt*1.2,(rnd(j+11)-.5)*tilt,false)
+   B((x0+x1)/2,y+t/2,(z0+z1)/2,x1-x0,t,z1-z0,col,(randomAt(j)-.5)*tilt,(randomAt(j+5)-.5)*tilt*1.2,(randomAt(j+11)-.5)*tilt,false)
  }
  const boulder=(x,z,rx,ry,rz,col,seed=0)=>{
-   put('stone',x,Y0+ry*.56,z,rx,ry,rz,col,(rnd(seed+1)-.5)*.32,rnd(seed+2)*PI*2,(rnd(seed+3)-.5)*.28)
+   put('stone',x,Y0+ry*.56,z,rx,ry,rz,col,(randomAt(seed+1)-.5)*.32,randomAt(seed+2)*PI*2,(randomAt(seed+3)-.5)*.28)
  }
 
  // N10.1 South outer buttress cheek (x -7.08..-5.88, z 56.06..56.90): staggered against inner south jamb, recessed around barn lamp (-6.1, 2.28, 56.78)

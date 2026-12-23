@@ -6,8 +6,10 @@ import {ctx,V} from '../core/scene-context.mjs'
 import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {every} from '../core/clock.mjs'
 import {dayAt} from '../render/sky.mjs'
+import {clamp} from '../core/math.mjs'
+import {insidePolygon,polygonArea} from '../core/polygon.mjs'
 
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),hash=n=>{const s=Math.sin(n*91.7+17.3)*4758.5453;return s-Math.floor(s)}
+const hash=n=>{const s=Math.sin(n*91.7+17.3)*4758.5453;return s-Math.floor(s)}
 const eveNow=()=>{const h=window.study?.hour?.();return h==null?0:dayAt(h).eve??0}
 
 // ---- the twelve things: shape, colours, how many round each lamp, and how one moves (p is its offset from the lamp) ----
@@ -35,9 +37,9 @@ export const AFTER_DARK={
  orchard:{geo:()=>new T.SphereGeometry(.045,6,5),colors:['#d8ff7a','#8dff9d','#fff59a'],n:7,move:(p,t,i)=>{p.set(.7*sin(t*.31+i*2.2),-.5+.45*sin(t*.47+i*4.1),.7*cos(t*.23+i*1.3));return {s:.4+.9*Math.abs(sin(t*1.4+i*3))}}},
 }
 const PER_LAND=10
-const inside=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
-const area=P=>Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2
-function landAt(x,z,level){let best=null,a=1e12;for(const l of ctx.P.lands||[])if(String(l.level)===level&&l.outline&&inside(l.outline,x,z)){const s=area(l.outline);if(s<a){a=s;best=l.land}}return best}
+
+
+function landAt(x,z,level){let best=null,a=1e12;for(const l of ctx.P.lands||[])if(String(l.level)===level&&l.outline&&insidePolygon(l.outline,x,z)){const s=polygonArea(l.outline);if(s<a){a=s;best=l.land}}return best}
 
 export const report={land:{},curls:0}
 function afterDark(){

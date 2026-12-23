@@ -8,10 +8,11 @@ import {OUT} from './landscape-kit.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {sign} from '../style/signage.mjs'
 import {lawn,WALK} from './shore.mjs'
+import {randomAt2} from '../core/random.mjs'
 
 const G=OUT.gold,B=OUT.bronze,PLUM='#432a66',CREAM='#ffeecf',CORAL='#ff7a70',MINT='#57e0c0',VIOLET='#8a63d6',ICE='#8ff6fa',WARM='#ffd98a',TEAL='#157a80'
 const PAINT=[[CORAL,'#ffc4a8'],['#ffb13d','#fff0a8'],[MINT,'#d6fff0'],['#f7dfc0','#ffffff'],[VIOLET,'#dcc4ff']]
-const hash=(i,j=0)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
+
 const rod=(b,p,q,r,c,n=5,o={})=>b.bar([p,q],r,{c,n,smooth:false,seg:1,...o})
 const two=(b,p,q,r,o)=>{b.tri(p,q,r,o);b.tri(r,q,p,o)}
 const flat={rx:PI/2}
@@ -107,7 +108,7 @@ function pier(){
  const {from,to}=PIER,dx=to[0]-from[0],dz=to[1]-from[1],L=Math.hypot(dx,dz),ry=Math.atan2(dx,-dz)
  hero('Pier and ferry landing','Site',b=>{
   b.at(from[0],0,from[1],ry,()=>{                     // runs along -z from the beach
-   const n=Math.round(L/.42);for(let i=0;i<n;i++){const z=-L*(i+.5)/n,y=Math.min(DECK,.12+-z*.045);b.box(2.5,.09,L/n-.03,0,y-.045,z,{c:mix(['#c98f6a','#b67d62','#d9a37a','#a8705c'][Math.floor(hash(i)*4)],'#fff',hash(i,2)*.1)})}
+   const n=Math.round(L/.42);for(let i=0;i<n;i++){const z=-L*(i+.5)/n,y=Math.min(DECK,.12+-z*.045);b.box(2.5,.09,L/n-.03,0,y-.045,z,{c:mix(['#c98f6a','#b67d62','#d9a37a','#a8705c'][Math.floor(randomAt2(i)*4)],'#fff',randomAt2(i,2)*.1)})}
    for(const s of [-1,1]){b.box(.14,.22,L-1.6,s*1.12,DECK-.2,-L/2-.8,{c:PLUM})
     const N=7;for(let i=0;i<=N;i++){const z=-.4-(L-.8)*i/N,y=Math.min(DECK,.12+-z*.045);b.cyl(.11,1.9,s*1.32,y-.05,z,{n:7,c:[PLUM,'#8a5a78']});b.ball(.15,s*1.32,y+.96,z,{detail:0,c:G})
      if(i<N){const e=-.4-(L-.8)*(i+1)/N,ye=Math.min(DECK,.12+-e*.045);for(const h of [.82,.42])b.bar([[s*1.32,y+h,z],[s*1.32,(y+ye)/2+h-.14,(z+e)/2],[s*1.32,ye+h,e]],.028,{c:CREAM,n:4,seg:4})}
@@ -168,7 +169,7 @@ function beach(){
   // A washed-up log, shells, a beach ball.
   b.bar([[40.6,.2,-26.2],[42.2,.28,-25.7],[43.9,.2,-25.9]],t=>.26-.1*t,{c:['#8d6a5c','#d2ab8c'],n:7,seg:6});b.bar([[42.6,.3,-25.7],[43.0,.8,-25.3],[42.8,1.1,-25.0]],.07,{c:'#c39a80',n:5})
   for(let i=0;i<8;i++){const a=i*tau/8,e=a+tau/8;b.lathe([[0,-.3],[.21,-.21],[.3,0],[.21,.21],[0,.3]],44.6,.36,-26.9,{n:1,arc:tau/8,ry:a,c:[CORAL,CREAM,MINT,CREAM,'#ffb13d',CREAM,VIOLET,CREAM][i]})}
-  for(let i=0;i<9;i++)b.at(41+hash(i,3)*14,.06,-28.4+hash(i,4)*2.2,i*2.1,()=>{b.at(0,0,0,0,()=>scallop(b,.16+hash(i,5)*.1,5,['#ffd9c8','#ffeecf','#e9c4ff'][i%3],'#fff',{bow:.4}))})
+  for(let i=0;i<9;i++)b.at(41+randomAt2(i,3)*14,.06,-28.4+randomAt2(i,4)*2.2,i*2.1,()=>{b.at(0,0,0,0,()=>scallop(b,.16+randomAt2(i,5)*.1,5,['#ffd9c8','#ffeecf','#e9c4ff'][i%3],'#fff',{bow:.4}))})
  },true)
  const people=[]
  ;[[42.6,-27.6],[46.2,-26.9],[49.7,-27.1]].forEach(([x,z],i)=>{const y=lawn(x,z)-.02,c=['#ff8f86','#57cfc0','#ffb94d'][i];place('parasol_out','out',x,y,z,i*.4,1.12,['#ffffff','#d8fff4','#fff0c8'][i])

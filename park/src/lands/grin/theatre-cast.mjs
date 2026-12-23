@@ -17,6 +17,7 @@ import grinLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logo
 import liningJacquard from '../../../assets/materials/vault-lining/m08-lining-jacquard-mod-256.webp?inline'
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI
 
 // A frame places geometry authored around a local origin (front faces -x, back +x, lz across, lz+ is the figure's right)
@@ -677,7 +678,7 @@ function liningCounter(){
  stroke(wall,[[1.22,1.65,.014],[1.22,1.54,.014]],.006,gold)
  loop(wall,1.22,1.66,.014,.02,.005,light)
  slab(wall,1.235,1.555,.014,.024,.014,.008,gold)
- const enamel=new T.TextureLoader().load(cabinetLogo,()=>globalThis.study?.draw?.())
+ const enamel=new T.TextureLoader().load(cabinetLogo,requestRedraw)
  enamel.colorSpace=T.SRGBColorSpace
  enamel.anisotropy=4
  const badge=new T.Mesh(new T.PlaneGeometry(1.456,.511),new T.MeshBasicMaterial({map:enamel,alphaTest:.36}))
@@ -991,7 +992,7 @@ function liningCounter(){
  cGeo.setAttribute('uv',new T.Float32BufferAttribute(cUv,2))
  cGeo.setIndex(cIdx)
  cGeo.computeVertexNormals()
- const jacquard=new T.TextureLoader().load(liningJacquard,()=>globalThis.study?.draw?.())
+ const jacquard=new T.TextureLoader().load(liningJacquard,requestRedraw)
  jacquard.colorSpace=T.SRGBColorSpace
  jacquard.wrapS=jacquard.wrapT=T.RepeatWrapping
  jacquard.anisotropy=4
@@ -1393,7 +1394,7 @@ function grinCounter(){
   }
  }
  // Raised illuminated SPLIT GRINS logo mark (exact asset, crisp & unobstructed).
- const logo=new T.TextureLoader().load(grinLogo,()=>globalThis.study?.draw?.())
+ const logo=new T.TextureLoader().load(grinLogo,requestRedraw)
  logo.colorSpace=T.SRGBColorSpace
  const badge=new T.Mesh(new T.PlaneGeometry(2.376,2.376*376/1254),new T.MeshBasicMaterial({map:logo,alphaTest:.4}))
  badge.position.set(0,2.075,1.146)

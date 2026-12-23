@@ -2,6 +2,7 @@
 // deck, north from the masking line. The stage steps end at x=.375.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {mixPoints,addScaled} from '../../core/points.mjs'
 
 export function backstage(){
  const set='backstageG',crew='peopleBackstageG',pair=[-1,1],pi=tau/2
@@ -25,8 +26,8 @@ export function backstage(){
  }
  function tri(a,b,c,A,B=A,C=B,k=1){pt(a,A,k);pt(b,B,k);pt(c,C,k)}
  function q(a,b,c,d,A,B=A,C=B,D=A,k=1){tri(a,b,c,A,B,C,k);tri(c,d,a,C,D,A,k)}
- const mix=(a,b,s)=>a.map((v,i)=>v+(b[i]-v)*s)
- const plus=(a,b,s=1)=>a.map((v,i)=>v+b[i]*s)
+ 
+ 
  const wall=(x,y,z,w,h,A,B=A)=>q([x-w/2,y-h/2,z],[x+w/2,y-h/2,z],[x+w/2,y+h/2,z],[x-w/2,y+h/2,z],A,A,B,B)
  const end=(x,y,z,w,h,A,B=A)=>q([x,y-h/2,z-w/2],[x,y-h/2,z+w/2],[x,y+h/2,z+w/2],[x,y+h/2,z-w/2],A,A,B,B)
  const box=(x,y,z,w,h,d,c,lit=false)=>ctx.box(x-38,y+1.5,78+fit(z),w,h,d*depth,c,0,0,0,lit)
@@ -36,7 +37,7 @@ export function backstage(){
    const axis=i=>u.clone().multiplyScalar(cos(i*tau/n)).addScaledVector(v,sin(i*tau/n)).toArray()
    let p=axis(0)
    for(let i=1;i<=n;i++){
-     const t=axis(i),l=plus(a,p,r),m=plus(a,t,r),o=plus(b,t,R),h=plus(b,p,R)
+     const t=axis(i),l=addScaled(a,p,r),m=addScaled(a,t,r),o=addScaled(b,t,R),h=addScaled(b,p,R)
      const k=.81+.25*p[1]-.16*p[0]+.1*p[2]
      if(r)tri(l,m,o,A,A,B,k)
      if(R)tri(o,h,l,B,B,A,k)
@@ -75,7 +76,7 @@ export function backstage(){
    }
  }
  function blade(a,b,w,bulge,A,B,C){
-   const m=mix(a,b,.43),l=plus(m,w),r=plus(m,w,-1),p=plus(m,bulge)
+   const m=mixPoints(a,b,.43),l=addScaled(m,w),r=addScaled(m,w,-1),p=addScaled(m,bulge)
    tri(a,l,p,A,B,C);tri(a,r,p,A,A,C);tri(l,b,p,B,B,C);tri(r,b,p,A,B,C)
    tri(a,l,r,A,B,A);tri(b,l,r,B,B,A)
  }
@@ -270,7 +271,7 @@ export function backstage(){
  link([1.411,.389,.73],[2.05,.911,.513],.055)
  const P=[1.561,1.756,.558],Q=[1.41,2.87,.346]
  rod(P,Q,.058,steel,ivory)
- for(const [a,b,r,A,B] of [[.06,.52,.099,ruby,rust],[.47,.574,.129,rust,gilt],[.74,.84,.093,rust,gilt]])rod(mix(P,Q,a),mix(P,Q,b),r,A,B,r,8,true)
+ for(const [a,b,r,A,B] of [[.06,.52,.099,ruby,rust],[.47,.574,.129,rust,gilt],[.74,.84,.093,rust,gilt]])rod(mixPoints(P,Q,a),mixPoints(P,Q,b),r,A,B,r,8,true)
  for(const [r,z,A,B] of [[.254,.854,rust,brass],[.214,.88,brass,gilt],[.189,.9,rust,brass],[.091,.94,brass,gilt],[.054,.968,rust,gilt]])
    rod([1.743,1.784,.749],[1.743,1.784,z],r,A,B,r,10,true)
  for(let i=0;i<6;i++)disk(1.743+.15*cos(i*tau/6),1.784+.15*sin(i*tau/6),.91,.024,.024,ink,brass,6)
@@ -298,7 +299,7 @@ export function backstage(){
  boot(2.924,.016,1.319);boot(2.438,.239,1.059)
  for(const [a,b,c] of [[[2.924,.194,1.349],[2.792,.456,1.328],[2.739,.76,1.23]],[[2.438,.419,1.082],[2.392,.696,1.063],[2.59,.791,1.23]]]){
    rod(a,b,.099,plum,light,.11,7)
-   rod(a,mix(a,b,.18),.114,berry,light,.121,7,true)
+   rod(a,mixPoints(a,b,.18),.114,berry,light,.121,7,true)
    gem(...b,.112,.114,.113,plum,suit,light)
    rod(b,c,.111,suit,plum,.143,7)
  }
@@ -315,7 +316,7 @@ export function backstage(){
    rod(a,b,.1,plum,light,.077,7)
    gem(...b,.078,.08,.082,suit,light)
    rod(b,c,.074,suit,berry,.058)
-   rod(mix(b,c,.66),mix(b,c,.89),.083,cuff,gilt,.077,6,true)
+   rod(mixPoints(b,c,.66),mixPoints(b,c,.89),.083,cuff,gilt,.077,6,true)
    gem(...c,.066,.09,.067,rust,gilt,lemon)
  }
  for(let i=0;i<3;i++){
@@ -429,9 +430,9 @@ export function backstage(){
      const [a,A]=bands[k-1],[b,B]=bands[k]
      q(p(i,a),p(i+1,a),p(i+1,b),p(i,b),A,A,B,B,i%2?.59:1)
    }
-   tri(plus(p(i,.855),[0,0,-.008]),plus(p(i+1,.855),[0,0,-.008]),plus(mix(p(i,.926),p(i+1,.926),.5),[0,0,-.007]),peach,ivory,lemon)
-   rod(p(i,1),plus(p(i,1),[0,-.116,0]),.017,brass,gilt,.023,4)
-   const hem=j=>plus(p(j,.734+.074*sin((j%5)*pi/5)),[0,0,-.01])
+   tri(addScaled(p(i,.855),[0,0,-.008]),addScaled(p(i+1,.855),[0,0,-.008]),addScaled(mixPoints(p(i,.926),p(i+1,.926),.5),[0,0,-.007]),peach,ivory,lemon)
+   rod(p(i,1),addScaled(p(i,1),[0,-.116,0]),.017,brass,gilt,.023,4)
+   const hem=j=>addScaled(p(j,.734+.074*sin((j%5)*pi/5)),[0,0,-.01])
    rod(hem(i),hem(i+1),.009,brass,gilt,.009,4)
  }
  loft(4.879,1.297,3.392,[[0,.338,brass],[.028,.338,gilt],[.045,.33,teal],[.401,.181,lake],[.451,.194,brass],[.493,.196,gilt],[.747,.288,lake],[.883,.18,mint]],.44,10)

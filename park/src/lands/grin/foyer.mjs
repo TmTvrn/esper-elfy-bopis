@@ -1,6 +1,7 @@
 // The Grin's foyer on the Clockwork Garden walk (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails.
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
+import {hero,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#d44bb0',WINE='#7a1f3a',RED='#e8304a',CREAM='#fff0d0',WARM='#ffd9a0',TEAL='#5ff0e0'
 const cup=(x,r,y0)=>Array.from({length:13},(_,i)=>{const a=PI+PI*i/12;return [x+r*cos(a),y0+r*.62*sin(a)]})
 function desk(b){

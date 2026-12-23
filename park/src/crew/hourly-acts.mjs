@@ -5,12 +5,13 @@ import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
 import {fit} from '../style/walls.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {every,time} from '../core/clock.mjs'
+import {every} from '../core/clock.mjs'
 import {since} from '../motion/turn-of-the-tide.mjs'
 import {TANKS} from './underway/goo-plant-gallery.mjs'
+import {smoothstep} from '../core/math.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',BRASS='#e2b45c'
-const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
-const bump=(s,a,b,c,d)=>s<0?0:sm(a,b,s)*(1-sm(c,d,s))
+
+const bump=(s,a,b,c,d)=>s<0?0:smoothstep(a,b,s)*(1-smoothstep(c,d,s))
 const flat=(c,o={})=>new T.MeshBasicMaterial({color:c,...o})
 const add=(group,mesh,name)=>{mesh.name=name;mesh.userData.plan=mesh.userData.moving=true;ctx.group(group).add(mesh);return mesh}
 
@@ -56,8 +57,8 @@ export function mountainWakes({level='2',y=0}){
  const eyes=[-1,1].map(s=>({w:M(white,1.1+s*.62,4.74,-.1,.32,.3),p:M(ink,1.1+s*.62,4.74,-.17,.13,.15),l:M(lid,1.1+s*.62,4.9,-.12,.36,.2,.13),s}))
  const mo=M(mouth,1.12,4.12,-.12,.3,.3),to=M(tongue,1.12,4.0,-.17,.16,.12)
  every(t=>{const s=since(-41,31.5);G.visible=s>=0&&s<13;if(!G.visible)return
-   const yawn=bump(s,2.6,4.4,6.4,7.8),shut=1-sm(11.2,12.8,s)
-   for(const e of eyes){const open=sm(e.s>0?0:.9,(e.s>0?0:.9)+1.1,s)*shut*(1-.75*yawn),look=.12*sin(Math.max(0,s-7.8)*1.9);e.w.scale.y=Math.max(.02,.3*open);e.p.scale.y=Math.max(.01,.15*open);e.p.position.x=1.1+e.s*.62+look;e.l.position.y=4.74+.34*open+.02;e.l.scale.y=.1+.05*(1-open)}
+   const yawn=bump(s,2.6,4.4,6.4,7.8),shut=1-smoothstep(11.2,12.8,s)
+   for(const e of eyes){const open=smoothstep(e.s>0?0:.9,(e.s>0?0:.9)+1.1,s)*shut*(1-.75*yawn),look=.12*sin(Math.max(0,s-7.8)*1.9);e.w.scale.y=Math.max(.02,.3*open);e.p.scale.y=Math.max(.01,.15*open);e.p.position.x=1.1+e.s*.62+look;e.l.position.y=4.74+.34*open+.02;e.l.scale.y=.1+.05*(1-open)}
    mo.scale.set(.18+.2*yawn,.02+.4*yawn,.08);to.scale.set(.13+.06*yawn,.01+.13*yawn,.06);mo.position.y=4.12-.05*yawn;to.position.y=4.02-.2*yawn;mo.visible=to.visible=yawn>.03})(0)
 }
 

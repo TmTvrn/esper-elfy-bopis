@@ -1,19 +1,19 @@
 // Tumble Yard: padded floor of big stitched cells, low walls, the keystone arch and its keeper.
 import {ctx} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {define,place} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../switchyard/turntable-court.mjs'
 import {every} from '../../core/clock.mjs'
+import {randomAt2} from '../../core/random.mjs'
 export const SAGE=['#4f7a58','#78a878','#a3c790','#d0e3b2'],CORAL=['#b84f4c','#e87a64','#ffa884'],BUTTER=['#c98a2e','#efb347','#ffd37d'],CREAM='#fbe9c8'
-const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
+
 function floor(b){
  // Jittered cells, each a pillow with a cream seam round it.
- const X0=26,Z0=24,nx=8,nz=9,dx=14/nx,dz=16/nz,V=(i,j)=>{const e=i<=0||j<=0||i>=nx||j>=nz;return [X0+i*dx+(e&&(i<=0||i>=nx)?0:(h2(i,j)-.5)*.75),Z0+j*dz+(e&&(j<=0||j>=nz)?0:(h2(j,i+4)-.5)*.75)]}
+ const X0=26,Z0=24,nx=8,nz=9,dx=14/nx,dz=16/nz,V=(i,j)=>{const e=i<=0||j<=0||i>=nx||j>=nz;return [X0+i*dx+(e&&(i<=0||i>=nx)?0:(randomAt2(i,j)-.5)*.75),Z0+j*dz+(e&&(j<=0||j>=nz)?0:(randomAt2(j,i+4)-.5)*.75)]}
  b.box(14,.054,16,33,.057,32,{c:'#dfc79a'})   // 4 mm over the old mats and shelf plinths, so no two floors share a height
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
   const q=[V(i,j),V(i+1,j),V(i+1,j+1),V(i,j+1)],cx=q.reduce((s,p)=>s+p[0],0)/4,cz=q.reduce((s,p)=>s+p[1],0)/4
-  const k=h2(i*3,j*7),c=k<.62?SAGE[1+(k*10|0)%2]:k<.8?SAGE[3]:k<.92?CORAL[2]:BUTTER[2]
+  const k=randomAt2(i*3,j*7),c=k<.62?SAGE[1+(k*10|0)%2]:k<.8?SAGE[3]:k<.92?CORAL[2]:BUTTER[2]
   const ring=(f,y)=>{const o=[];for(let e=0;e<4;e++){const p=q[e],n=q[(e+1)%4],m=q[(e+3)%4],w=t=>[cx+(t[0]-cx)*f,y,cz+(t[1]-cz)*f];o.push(w([p[0]+(m[0]-p[0])*.18,p[1]+(m[1]-p[1])*.18]),w([p[0]+(n[0]-p[0])*.18,p[1]+(n[1]-p[1])*.18]))}return o}
   const A=ring(.975,.087),B=ring(.9,.125),C=ring(.55,.14)
   for(let e=0;e<8;e++){const f=(e+1)%8
@@ -87,8 +87,8 @@ function walls(b){
  }
  b.at(39.86,.08,32,-PI/2,()=>run(15.6,4.9));b.at(32.9,.08,39.86,0,()=>run(13.6,4.9,[2,3]))
  // Canopy: leaf cushions along the beams, blossom boughs, hanging moss.
- for(let i=0;i<16;i++){const e=i%2,t=(i>>1)/7,x=e?26.9+12.4*t:39.1,z=e?39.1:25.4+13*t;for(let k=0;k<3;k++)b.ball(.42+.2*h2(i,k),x+(e?(k-1)*.5:-.1*k),4.85+.16*h2(k,i),z+(e?-.1*k:(k-1)*.5),{c:[[S1,S3],['#d67a92','#ffb3c0'],[LAV,LAV2]][(i+k)%3],detail:1,s:[1,.7,1]})}
- for(const [x,z,l] of [[27.2,24.8,1],[33.8,24.7,1.2],[38.8,27,1.1],[27,37.5,.8],[36.8,38.6,.9]])for(let i=0;i<5;i++){const u=x+(i-2)*.2,v=z+.12*sin(i*3);b.bar([[u,5.1,v],[u+.05,5.1-l*(.5+.12*i%3),v],[u,5.1-l*(.7+.3*h2(i,x)),v]],t=>.1*(1-t*.6),{c:['#c3cf4a','#6d8f3a'],n:5,seg:4})}
+ for(let i=0;i<16;i++){const e=i%2,t=(i>>1)/7,x=e?26.9+12.4*t:39.1,z=e?39.1:25.4+13*t;for(let k=0;k<3;k++)b.ball(.42+.2*randomAt2(i,k),x+(e?(k-1)*.5:-.1*k),4.85+.16*randomAt2(k,i),z+(e?-.1*k:(k-1)*.5),{c:[[S1,S3],['#d67a92','#ffb3c0'],[LAV,LAV2]][(i+k)%3],detail:1,s:[1,.7,1]})}
+ for(const [x,z,l] of [[27.2,24.8,1],[33.8,24.7,1.2],[38.8,27,1.1],[27,37.5,.8],[36.8,38.6,.9]])for(let i=0;i<5;i++){const u=x+(i-2)*.2,v=z+.12*sin(i*3);b.bar([[u,5.1,v],[u+.05,5.1-l*(.5+.12*i%3),v],[u,5.1-l*(.7+.3*randomAt2(i,x)),v]],t=>.1*(1-t*.6),{c:['#c3cf4a','#6d8f3a'],n:5,seg:4})}
 }
 function keeper(b){
  // Mendmoss: cream bark skin, a moss hood, a crown of cut fruit, a warm glow under the ribs. It holds the wedge a child just missed.

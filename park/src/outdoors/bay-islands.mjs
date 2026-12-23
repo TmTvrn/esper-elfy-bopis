@@ -1,23 +1,23 @@
 // The country round the bay: banded islands standing in the far water, the ridge the western roads tunnel through, and a viaduct.
 // Same rock as the mountain (park/mountain.mjs), washed with a little sky so it sits back.
-import * as T from 'three'
 import {place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {mesher} from '../building/mountain.mjs'
 import {hero} from '../core/hero-models.mjs'
 import {OUT} from './landscape-kit.mjs'
+import {randomAt2} from '../core/random.mjs'
 
-const hash=(i,j=0)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
-const soft=(x,s)=>{const i=Math.floor(x),t=x-i,u=t*t*(3-2*t);return hash(i,s)*(1-u)+hash(i+1,s)*u}
+
+const soft=(x,s)=>{const i=Math.floor(x),t=x-i,u=t*t*(3-2*t);return randomAt2(i,s)*(1-u)+randomAt2(i+1,s)*u}
 const SEA=-1.35, HAZE='#a99ad0'
 
 // One stepped island: cliff, ledge, cliff, ledge, cap. [x,z,height,radius,stretch,turn]
 function island(m,[cx,cz,h,r,k=1,turn=0],seed){
  const n=Math.min(15,Math.round(r*.35)+6),steps=Math.max(2,Math.round(h/8)),rings=[[1.16,SEA-1.4],[1.03,.4]]
  for(let i=0;i<steps;i++){const y=.4+(h-.4)*((i+1)/steps)**1.08,a=1-.82*(i/steps)**1.2,b=1-.82*((i+1)/steps)**1.2;rings.push([a*.9,y-.4],[(a*.9+b*2)/3,y])}
- const at=(j,i)=>{const [q,y]=rings[j],a=(i%n)*tau/n,w=.72+.56*soft((i%n)*.83,seed)+(hash(i%n,seed+j)-.5)*.13,u=cos(a)*r*q*w*k,v=sin(a)*r*q*w/k,c=cos(turn),s=sin(turn)
-  return[cx+u*c-v*s,j<1?y:y+(hash(i%n,seed*3+j)-.5)*h*.07,cz+u*s+v*c]}
+ const at=(j,i)=>{const [q,y]=rings[j],a=(i%n)*tau/n,w=.72+.56*soft((i%n)*.83,seed)+(randomAt2(i%n,seed+j)-.5)*.13,u=cos(a)*r*q*w*k,v=sin(a)*r*q*w/k,c=cos(turn),s=sin(turn)
+  return[cx+u*c-v*s,j<1?y:y+(randomAt2(i%n,seed*3+j)-.5)*h*.07,cz+u*s+v*c]}
  for(let j=0;j+1<rings.length;j++)for(let i=0;i<n;i++){const a=at(j,i),b=at(j,i+1),c=at(j+1,i+1),d=at(j+1,i);m.tri(a,b,c,seed*97+j*17+i);m.tri(a,c,d,seed*97+j*17+i+.5)}
- const J=rings.length-1,top=[cx,h+.8+hash(seed,5)*h*.12,cz];for(let i=0;i<n;i++)m.tri(at(J,i),at(J,i+1),top,seed*97+i)
+ const J=rings.length-1,top=[cx,h+.8+randomAt2(seed,5)*h*.12,cz];for(let i=0;i<n;i++)m.tri(at(J,i),at(J,i+1),top,seed*97+i)
  return{n,rings,at}
 }
 const ISLES=[ // south, east, north, west; the gap in the north-east is where the ringed planet rises
@@ -30,7 +30,7 @@ function islands(){
  ISLES.forEach((I,s)=>{const isle=island(m,I,s+3),[cx,cz,h,r]=I
   // Trees on the ledges and along the foot; a few lit windows, so the far side is not empty after dark.
   for(let i=0;i<9;i++){const j=1+2*(i%Math.min(3,(isle.rings.length-1)/2|0)),a=isle.at(j,i*2+s),p=isle.at(Math.min(j+1,isle.rings.length-1),i*2+s),t=.55
-   if(hash(i,s)<.34)continue;place('ftree_'+'abbd'[Math.floor(hash(i,s+9)*4)],'out',a[0]+(p[0]-a[0])*t,Math.min(a[1],p[1])-.1,a[2]+(p[2]-a[2])*t,i,1.1+hash(i,s+4)*.8,['#e6e0f6','#dfeef2','#efe2ec'][i%3])}
+   if(randomAt2(i,s)<.34)continue;place('ftree_'+'abbd'[Math.floor(randomAt2(i,s+9)*4)],'out',a[0]+(p[0]-a[0])*t,Math.min(a[1],p[1])-.1,a[2]+(p[2]-a[2])*t,i,1.1+randomAt2(i,s+4)*.8,['#e6e0f6','#dfeef2','#efe2ec'][i%3])}
   if(s%4===1){const a=Math.atan2(24-cz,-cx),x=cx+cos(a)*r*.86,z=cz+sin(a)*r*.86;place(['crag_m_a','crag_m_b','crag_l_b'][s%3],'out',x,-1.2,z,Math.atan2(cos(a),-sin(a)),1.25,'#e2d8f2')}})
  m.mesh('Far islands')
 }
@@ -45,15 +45,15 @@ function ridge(){
  for(let i=0;i+1<marks.length;i++){const n=Math.max(1,Math.round((marks[i+1]-marks[i])/3.4));for(let k=0;k<n;k++)Z.push(marks[i]+(marks[i+1]-marks[i])*k/n)}Z.push(79)
  const H=z=>{const e=Math.min(1,(z+46)/12,(79-z)/9);return Math.max(.2,e)**.7*(10.5+soft(z*.11+40,2)*8+soft(z*.31,5)*3)}
  const low=(z,k)=>{const o=MOUTHS.find(([c,w])=>z>=c-w-.01&&z<=c+w+.01);if(!o)return -.5;const inside=k?Z[Z.indexOf(z)+k]:z;return Math.abs(inside-o[0])<=o[1]+.01?arch(z,o):-.5}
- const lay=[0,.34,.68,1],P=(i,j,lo)=>{const z=Z[i],h=H(z),y=lo+(h-lo)*lay[j],edge=j===0&&lo>0;return[FACE-(edge?0:Math.max(0,y)*.17+(hash(i,j+2)-.5)*1.7*(j?1:.5)),y,z+(edge||!j?0:(hash(i,j+7)-.5)*1.1)]}
+ const lay=[0,.34,.68,1],P=(i,j,lo)=>{const z=Z[i],h=H(z),y=lo+(h-lo)*lay[j],edge=j===0&&lo>0;return[FACE-(edge?0:Math.max(0,y)*.17+(randomAt2(i,j+2)-.5)*1.7*(j?1:.5)),y,z+(edge||!j?0:(randomAt2(i,j+7)-.5)*1.1)]}
  for(let i=0;i+1<Z.length;i++){
   const la=low(Z[i],1),lb=low(Z[i+1],-1)
   for(let j=0;j<3;j++){const a=P(i,j,la),b=P(i+1,j,lb),c=P(i+1,j+1,lb),d=P(i,j+1,la);m.tri(a,b,c,i*7+j);m.tri(a,c,d,i*7+j+.5)}
   // Over the top and down to the water behind.
-  let A=P(i,3,la),B=P(i+1,3,lb);for(let s=1;s<=4;s++){const f=q=>[FACE-4-s*5.6,s===4?SEA-1:H(Z[q])*(1.06-.2*s)+(hash(q,s+20)-.5)*2.4,Z[q]+(hash(q,s+30)-.5)*1.4],C=f(i+1),D=f(i);m.tri(A,B,C,i*11+s);m.tri(A,C,D,i*11+s+.5);A=D;B=C}
+  let A=P(i,3,la),B=P(i+1,3,lb);for(let s=1;s<=4;s++){const f=q=>[FACE-4-s*5.6,s===4?SEA-1:H(Z[q])*(1.06-.2*s)+(randomAt2(q,s+20)-.5)*2.4,Z[q]+(randomAt2(q,s+30)-.5)*1.4],C=f(i+1),D=f(i);m.tri(A,B,C,i*11+s);m.tri(A,C,D,i*11+s+.5);A=D;B=C}
  }
  m.mesh('Western ridge')
- for(let i=2;i<Z.length-2;i+=2){if(hash(i,60)<.35)continue;const h=H(Z[i]);place(hash(i,61)<.5?'ftree_b':'ftree_a','out',FACE-6-hash(i,62)*5,h*.88,Z[i],i,.9+hash(i,63)*.6)}
+ for(let i=2;i<Z.length-2;i+=2){if(randomAt2(i,60)<.35)continue;const h=H(Z[i]);place(randomAt2(i,61)<.5?'ftree_b':'ftree_a','out',FACE-6-randomAt2(i,62)*5,h*.88,Z[i],i,.9+randomAt2(i,63)*.6)}
  hero('Tunnel mouths','Site',b=>{
   for(const [c,w,h] of MOUTHS){
    const N=12,ell=(g,x)=>Array.from({length:N+1},(_,i)=>{const a=PI*i/N;return[x,Math.max(0,sin(a)*(h+g)),c-cos(a)*(w+g)]})

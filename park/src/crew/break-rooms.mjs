@@ -7,11 +7,12 @@ import {board} from '../style/signage.mjs'
 import {mover} from '../core/hero-models.mjs'
 import {every} from '../core/clock.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {drawText,drawDisc} from '../core/canvas.mjs'
 const E_=PI/2,W_=-PI/2,INK='#1c1826',NAVY='#2c4560',PLUM='#4a2358',PLUM2='#7c3683',CREAM='#fff4dc',WOOD='#c08a5a',WOOD2='#7c4a30',MINT='#a2ffce',SAGE='#7cc09b',MOSS='#3f7a68',PEACH='#ffb98a',ORG='#ff9a52',POP='#ffd54a',PINK='#ff7aa8',LILAC='#8b78c8',TEAL='#168894',SKY='#7fd0e6',WARM='#ffe4a6',STEEL='#b9c7bd'
 const SET=[ORG,MINT,PINK,POP,SKY,LILAC,'#c8527a',SAGE]
 const rnd=i=>{const s=sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
-const say=(g,t,x,y,s,c,al='left',w='900')=>{g.fillStyle=c;g.font=`${w} ${s}px Inter, Arial, sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(t,x,y)}
-const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+
+
 const round=(w,h,r,n=5)=>{const P=[];for(const [x,y,a] of[[w/2-r,h/2-r,0],[-w/2+r,h/2-r,1],[-w/2+r,-h/2+r,2],[w/2-r,-h/2+r,3]])for(let i=0;i<=n;i++){const t=(a+i/n)*PI/2;P.push([x+r*cos(t),y+r*sin(t)])}return P}
 
 // A slab that lies flat is turned with -PI/2: the wall kit leaves out the back of every slab.
@@ -88,13 +89,13 @@ export function crewGames({level='1',y=0}){
   BEANS.forEach(([x,z,a],i)=>b.at(x,0,z,a,()=>{const c=[ORG,TEAL,PINK,POP][i];b.lathe([[.3,0],[.46,.08],[.47,.26],[.34,.44],[.0,.47]],0,0,0,{c:[mix(c,INK,.35),c],n:12});b.ball(.36,0,.62,.22,{c:[c,mix(c,CREAM,.25)],detail:1,s:[1.05,.95,.55]});b.ball(.03,0,.95,.26,{c:CREAM,gem:1})}))
  },'crew',level,0,y,0,0,false)
  board({key:'gleague',level,x:-64.92,y,z:43.8,ang:E_,p:{x:0,y:1.7,w:3.26,h:1.62,z:-.09},bg:'#2a1238',px:230,draw:(g,W,H)=>{
-  say(g,'Rally league',W*.035,H*.1,H*.13,MINT);say(g,'week 31 of 40',W*.965,H*.1,H*.065,PEACH,'right','700')
+  drawText(g,'Rally league',W*.035,H*.1,H*.13,MINT);drawText(g,'week 31 of 40',W*.965,H*.1,H*.065,PEACH,'right','700')
   NAMES.forEach(([n,p],i)=>{const v=H*(.235+i*.094),c=[POP,MINT,PINK,ORG,SKY,LILAC,SAGE,CREAM][i];g.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.1)';g.fillRect(W*.03,v-H*.042,W*.94,H*.084)
-   say(g,String(i+1),W*.065,v,H*.066,c,'center');for(let e=0;e<1+i%3;e++)dot(g,W*(.115+e*.018),v,H*.02,c);say(g,n,W*.19,v,H*.064,CREAM);g.fillStyle=c;g.fillRect(W*.45,v-H*.02,W*.38*p/31,H*.04);say(g,String(p),W*.945,v,H*.066,c,'right')})}})
+   drawText(g,String(i+1),W*.065,v,H*.066,c,'center');for(let e=0;e<1+i%3;e++)drawDisc(g,W*(.115+e*.018),v,H*.02,c);drawText(g,n,W*.19,v,H*.064,CREAM);g.fillStyle=c;g.fillRect(W*.45,v-H*.02,W*.38*p/31,H*.04);drawText(g,String(p),W*.945,v,H*.066,c,'right')})}})
  board({key:'gleagueback',level,x:-64.92,y,z:43.8,ang:W_,p:{x:0,y:1.7,w:3.26,h:1.62,z:-.09},bg:'#5a2a66',px:200,draw:(g,W,H)=>{
-  say(g,'House rules',W*.05,H*.13,H*.14,POP);['Loser pours the tea.','Three hands? Use two.','No floating over the net.','A lost ball belongs to the finder.'].forEach((t,i)=>{dot(g,W*.075,H*(.34+i*.16),H*.032,[MINT,PINK,ORG,SKY][i]);say(g,t,W*.125,H*(.34+i*.16),H*.085,CREAM,'left','700')})
-  g.save();g.translate(W*.84,H*.5);g.rotate(.35);g.fillStyle=PINK;g.beginPath();g.ellipse(0,-H*.1,H*.17,H*.21,0,0,tau);g.fill();g.fillStyle=WOOD;g.fillRect(-H*.035,H*.09,H*.07,H*.22);g.restore();dot(g,W*.93,H*.2,H*.05,CREAM)}})
- for(const [a,s] of[[0,-1],[PI,1]])board({key:'gscore'+s,level,x:HX,y,z:HZ,ang:a,p:{x:0,y:2.61,w:1.7,h:.32,z:-.21},bg:'#1c1026',px:220,draw:(g,W,H)=>{say(g,'4',W*.12,H*.54,H*.8,PINK,'center');say(g,'GLIDE',W*.5,H*.54,H*.52,CREAM,'center');say(g,'6',W*.88,H*.54,H*.8,MINT,'center')}})
+  drawText(g,'House rules',W*.05,H*.13,H*.14,POP);['Loser pours the tea.','Three hands? Use two.','No floating over the net.','A lost ball belongs to the finder.'].forEach((t,i)=>{drawDisc(g,W*.075,H*(.34+i*.16),H*.032,[MINT,PINK,ORG,SKY][i]);drawText(g,t,W*.125,H*(.34+i*.16),H*.085,CREAM,'left','700')})
+  g.save();g.translate(W*.84,H*.5);g.rotate(.35);g.fillStyle=PINK;g.beginPath();g.ellipse(0,-H*.1,H*.17,H*.21,0,0,tau);g.fill();g.fillStyle=WOOD;g.fillRect(-H*.035,H*.09,H*.07,H*.22);g.restore();drawDisc(g,W*.93,H*.2,H*.05,CREAM)}})
+ for(const [a,s] of[[0,-1],[PI,1]])board({key:'gscore'+s,level,x:HX,y,z:HZ,ang:a,p:{x:0,y:2.61,w:1.7,h:.32,z:-.21},bg:'#1c1026',px:220,draw:(g,W,H)=>{drawText(g,'4',W*.12,H*.54,H*.8,PINK,'center');drawText(g,'GLIDE',W*.5,H*.54,H*.52,CREAM,'center');drawText(g,'6',W*.88,H*.54,H*.8,MINT,'center')}})
  // the puck, and one breath of light rising out of each bell
  const m=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial(),19),o=new T.Object3D(),q=new T.Color(),tri=(v,p)=>{const k=((v/p)%2+2)%2;return k<1?k*2-1:3-k*2};m.name='games room';m.userData.plan=true;m.frustumCulled=false
  for(let i=0;i<19;i++)m.setColorAt(i,q.set(i?SET[i%8]:'#ff4f7a'));ctx.group('walls'+level).add(m)
@@ -147,7 +148,7 @@ export function crewTea({level='1',y=0}){
 
 // ---- three break corners ----------------------------------------------------------------------------------------------
 // x across, z from the street (0) to the back wall (4.6).
-const plate=(key,level,x,y,z,t,bg,c,u,h,w)=>board({key,level,x,y,z,ang:0,p:{x:u,y:h,w,h:w*.6,z:-.07},bg,px:260,draw:(g,W,H)=>t.forEach((q,i)=>say(g,q,W/2,H*(.54+(i-(t.length-1)/2)*.38),H*.32,c,'center'))})
+const plate=(key,level,x,y,z,t,bg,c,u,h,w)=>board({key,level,x,y,z,ang:0,p:{x:u,y:h,w,h:w*.6,z:-.07},bg,px:260,draw:(g,W,H)=>t.forEach((q,i)=>drawText(g,q,W/2,H*(.54+(i-(t.length-1)/2)*.38),H*.32,c,'center'))})
 const tag=(b,u,h,w,c,z=4.5)=>b.slab(round(w+.12,w*.6+.12,.1),.08,u,h,z,{c:[mix(c,INK,.5),c],bevel:.02})
 function lagoon({level='B',y=0,x:X,z:Z}){
  const R=1.3,C=[-.05,1.78]
@@ -191,16 +192,16 @@ function postcards({level='B',y=0,x:X,z:Z}){
  },'under',level,X,y,Z,0,false)
  board({key:'brkmap',level,x:X+2.5,y,z:Z+1.55,ang:W_,p:{x:0,y:1.65,w:1.2,h:.6,z:-.01},bg:'#23506f',px:320,draw:(g,W,H)=>{ // where they all went
   const A=[[.12,.62],[.24,.3],[.38,.55],[.5,.24],[.62,.66],[.76,.36],[.9,.6]];for(const [u,v,r] of[[.2,.45,.2],[.45,.4,.16],[.68,.52,.22],[.9,.55,.13]]){g.fillStyle='#3f8f9a';g.beginPath();g.ellipse(W*u,H*v,H*r*1.3,H*r,.3,0,tau);g.fill()}
-  g.strokeStyle='#ffd54a';g.lineWidth=5;g.setLineDash([14,12]);g.beginPath();A.forEach(([u,v],i)=>i?g.quadraticCurveTo(W*(u-.06),H*(v-.25),W*u,H*v):g.moveTo(W*u,H*v));g.stroke();g.setLineDash([]);A.forEach(([u,v],i)=>dot(g,W*u,H*v,H*.045,SET[i]));say(g,'Who is where',W*.04,H*.11,H*.12,CREAM)}})
+  g.strokeStyle='#ffd54a';g.lineWidth=5;g.setLineDash([14,12]);g.beginPath();A.forEach(([u,v],i)=>i?g.quadraticCurveTo(W*(u-.06),H*(v-.25),W*u,H*v):g.moveTo(W*u,H*v));g.stroke();g.setLineDash([]);A.forEach(([u,v],i)=>drawDisc(g,W*u,H*v,H*.045,SET[i]));drawText(g,'Who is where',W*.04,H*.11,H*.12,CREAM)}})
  board({key:'brkcards',level,x:X,y,z:Z+4.5,ang:0,p:{x:0,y:1.98,w:4.66,h:1.78,z:-.02},bg:'#e6cfa4',px:300,draw:(g,W,H)=>{
-  for(let i=0;i<240;i++)dot(g,W*rnd(i),H*rnd(i+500),2,'rgba(120,80,40,.25)')
-  g.save();g.translate(W/2,H*.095);g.rotate(-.008);g.fillStyle='#7a2f4a';g.fillRect(-W*.2,-H*.065,W*.4,H*.13);say(g,'Wish you were here',0,H*.006,H*.095,'#ffd54a','center');g.restore()
+  for(let i=0;i<240;i++)drawDisc(g,W*rnd(i),H*rnd(i+500),2,'rgba(120,80,40,.25)')
+  g.save();g.translate(W/2,H*.095);g.rotate(-.008);g.fillStyle='#7a2f4a';g.fillRect(-W*.2,-H*.065,W*.4,H*.13);drawText(g,'Wish you were here',0,H*.006,H*.095,'#ffd54a','center');g.restore()
   for(let i=0;i<30;i++){const c=i%10,r=i/10|0,w=W*.082,h=w*.72,x=W*(.058+c*.0982)+(rnd(i)-.5)*14,v=H*(.31+r*.265)+(rnd(i+9)-.5)*12,A=['#1c2a5c','#5a2a66','#0f4a5a','#7a2f3a','#2a5a4a'][i%5],B=['#ff9a7a','#ffd08a','#7fe0d0','#c9a6ff','#ffb8d0'][(i*3)%5],K=['#ff7f6a','#3f8f7a','#8b6fd6','#e2a24c'][(i*7)%4]
    g.save();g.translate(x,v);g.rotate((rnd(i+3)-.5)*.2);g.fillStyle='rgba(60,30,20,.3)';g.fillRect(-w/2+5,-h/2+7,w,h);g.fillStyle='#fff8e6';g.fillRect(-w/2,-h/2,w,h);g.beginPath();g.rect(-w/2+6,-h/2+6,w-12,h-12);g.clip()
-   const q=g.createLinearGradient(0,-h/2,0,h/2);q.addColorStop(0,A);q.addColorStop(1,B);g.fillStyle=q;g.fillRect(-w,-h,2*w,2*h);dot(g,w*(rnd(i+20)-.5)*.6,-h*.18,h*(.09+.1*rnd(i+30)),i%2?'#fff0c0':'#ffd0e0');if(i%3===0)dot(g,w*.25,-h*.25,h*.05,'#ffffff')
+   const q=g.createLinearGradient(0,-h/2,0,h/2);q.addColorStop(0,A);q.addColorStop(1,B);g.fillStyle=q;g.fillRect(-w,-h,2*w,2*h);drawDisc(g,w*(rnd(i+20)-.5)*.6,-h*.18,h*(.09+.1*rnd(i+30)),i%2?'#fff0c0':'#ffd0e0');if(i%3===0)drawDisc(g,w*.25,-h*.25,h*.05,'#ffffff')
    if(i%4===3){g.fillStyle='rgba(255,255,255,.35)';for(let j=0;j<4;j++)g.fillRect(-w/2,h*(.08+j*.1),w,h*.03);g.fillStyle=K;g.beginPath();g.moveTo(-w*.2,h*.22);g.lineTo(0,-h*.12);g.lineTo(w*.16,h*.22);g.fill()}
    else for(let j=0;j<2;j++){g.fillStyle=j?K:mix(K,A,.5);g.beginPath();g.moveTo(-w/2,h/2);for(let k=0;k<=8;k++)g.lineTo(-w/2+w*k/8,h*(.12+j*.14)+h*.17*sin(k*(1+i%3)*.7+i+j*2)*(i%2&&k%2?1.4:.8));g.lineTo(w/2,h/2);g.fill()}
-   g.restore();g.save();g.translate(x,v);if(i%3===1){say(g,WHERE[(i/3|0)%10],0,h*.33,h*.17,'#fff8e6','center')}dot(g,0,-h*.47,7,['#ff5f7a','#ffd54a','#3fb0ac'][i%3]);g.restore()}
+   g.restore();g.save();g.translate(x,v);if(i%3===1){drawText(g,WHERE[(i/3|0)%10],0,h*.33,h*.17,'#fff8e6','center')}drawDisc(g,0,-h*.47,7,['#ff5f7a','#ffd54a','#3fb0ac'][i%3]);g.restore()}
  }})
 }
 function parlor({level='B',y=0,x:X,z:Z}){
@@ -222,7 +223,7 @@ function parlor({level='B',y=0,x:X,z:Z}){
   b.at(2.42,0,1.5,W_,()=>{b.chamfer(.8,.08,.34,0,.82,0,{c:[WOOD2,WOOD],r:.02});for(const s of[-1,1])b.bar([[s*.3,.8,-.1],[s*.3,.5,.12]],.03,{c:ORG,n:5});charger(b,0,.86,-.02);b.slab(round(.9,.9,.45),.04,0,1.75,.12,{c:[POP,ORG]});b.cyl(.36,.03,0,1.75,.09,{c:CREAM,rx:PI/2,n:20});b.bar([[0,1.75,.06],[.0,1.99,.06]],.016,{c:INK,n:4});b.bar([[0,1.75,.06],[.16,1.66,.06]],.02,{c:'#c8527a',n:4})})
   water(b,-2.52,3.4,E_);pot(b,2.25,.55,1.05,5);sky(b,0,3.36,1.0,.6)
  },'under',level,X,y,Z,0,false)
- board({key:'brk3',level,x:X-.35,y,z:Z+4.12,ang:0,p:{x:0,y:2.74,w:1.5,h:.105,z:-.01},bg:'#3a2c66',px:420,draw:(g,W,H)=>say(g,'Your move',W/2,H*.55,H*.86,MINT,'center')})
+ board({key:'brk3',level,x:X-.35,y,z:Z+4.12,ang:0,p:{x:0,y:2.74,w:1.5,h:.105,z:-.01},bg:'#3a2c66',px:420,draw:(g,W,H)=>drawText(g,'Your move',W/2,H*.55,H*.86,MINT,'center')})
 }
 export const STOOLS=[[-.1,1.32,PI],[.88,2.3,W_],[-1.08,2.3,E_],[-.1,3.28,0]]
 export function breakCorners(q){for(const [f,x,z] of[[lagoon,3,18.2],[postcards,-11,57.2],[parlor,27,57.2]])f({level:q.level,y:q.y,x,z})}

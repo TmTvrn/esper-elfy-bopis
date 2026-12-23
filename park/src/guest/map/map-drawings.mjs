@@ -1,3 +1,4 @@
+import {insidePolygon} from '../../core/polygon.mjs'
 // The park map's drawings: the Outside sheet as a souvenir map, and the pictograms and land crests the signs use.
 // Everything is drawn here in SVG (and, for the pictograms, by the sign painter's own strokes). Map units are metres,
 // x east, z north; a point goes on the sheet at (x-B.x0, B.z1-z).
@@ -19,7 +20,7 @@ export function emblems(painter,lands){
 export const mix=(a,b,k)=>{const n=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),p=n(a),q=n(b);return '#'+p.map((v,i)=>Math.round(v+(q[i]-v)*k).toString(16).padStart(2,'0')).join('')}
 
 const rnd=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
-const inPoly=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c}return c}
+
 const near=(line,x,z,d)=>line.some((b,i)=>{if(!i)return false;const a=line[i-1],dx=b[0]-a[0],dz=b[1]-a[1],u=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-u*dx,z-a[1]-u*dz)<d})
 const hits=(a,b,gap=0)=>a[0]<b[0]+b[2]+gap&&b[0]<a[0]+a[2]+gap&&a[1]<b[1]+b[3]+gap&&b[1]<a[1]+a[3]+gap
 
@@ -64,7 +65,7 @@ export function outsideSheet({B,ppm,D,P,shore,spots,named,esc}){
     water+=poly(lake,'none','stroke="#e8c88a" stroke-width="3" stroke-linejoin="round"')+poly(lake,'#2f7fa6','stroke="#bff6ff" stroke-width=".8" stroke-linejoin="round"')
     const xs=lake.map(p=>p[0]),zs=lake.map(p=>p[1])
     for(let j=0,z=Math.min(...zs)+4;z<Math.max(...zs);z+=6.5,j++)for(let x=Math.min(...xs)+4+(j%2)*5;x<Math.max(...xs);x+=10.5)
-      if([[-2.6,0],[2.6,0],[0,1.6],[0,-1.6]].every(([u,v])=>inPoly(lake,x+u,z+v)))water+=`<path d="M${X(x-2.4)} ${Z(z)}q1.2 -1.5 2.4 0t2.4 0" fill="none" stroke="#bff6ff" stroke-opacity=".55" stroke-width=".45" stroke-linecap="round"/>`
+      if([[-2.6,0],[2.6,0],[0,1.6],[0,-1.6]].every(([u,v])=>insidePolygon(lake,x+u,z+v)))water+=`<path d="M${X(x-2.4)} ${Z(z)}q1.2 -1.5 2.4 0t2.4 0" fill="none" stroke="#bff6ff" stroke-opacity=".55" stroke-width=".45" stroke-linecap="round"/>`
   }
 
   // ---- the walk, the beach, the pier with its planks, the lookout ----
@@ -136,7 +137,7 @@ export function outsideSheet({B,ppm,D,P,shore,spots,named,esc}){
       if(q[0]<B.x0+3||q[0]+w>B.x1-3||q[1]<B.z0+3||q[1]+h>B.z1-3)continue
       if(taken.some(t=>hits(q,t,px(3))))continue
       // better off the drawings, and not astride the shore
-      const wet=lake?[[0,0],[w,0],[0,h],[w,h],[w/2,h/2]].filter(([a,b])=>inPoly(lake,q[0]+a,q[1]+b)).length:0
+      const wet=lake?[[0,0],[w,0],[0,h],[w,h],[w/2,h/2]].filter(([a,b])=>insidePolygon(lake,q[0]+a,q[1]+b)).length:0
       const score=d+icons.filter(t=>hits(q,t)).length*60+(wet%5?18:0)
       if(!best||score<best.score)best={score,q,cx,cz,d}
     }
@@ -148,7 +149,7 @@ export function outsideSheet({B,ppm,D,P,shore,spots,named,esc}){
 
   // ---- clumps of little crystal trees, wherever nothing else is ----
   let trees=''
-  const clear=(x,z)=>!flat.some(([x0,x1,z0,z1])=>x>x0-2.5&&x<x1+2.5&&z>z0-3&&z<z1+2.5)&&!(lake&&(inPoly(lake,x,z)||near([...lake,lake[0]],x,z,3.2)))&&!near(walk,x,z,4)&&!near(track,x,z,3)&&!(x>-46&&x<46&&z>-3&&z<33)&&!(x>7&&x<20&&z>-32&&z<-16)
+  const clear=(x,z)=>!flat.some(([x0,x1,z0,z1])=>x>x0-2.5&&x<x1+2.5&&z>z0-3&&z<z1+2.5)&&!(lake&&(insidePolygon(lake,x,z)||near([...lake,lake[0]],x,z,3.2)))&&!near(walk,x,z,4)&&!near(track,x,z,3)&&!(x>-46&&x<46&&z>-3&&z<33)&&!(x>7&&x<20&&z>-32&&z<-16)
     &&![...icons,...taken].some(q=>hits([x-1.6,z-1,3.2,4],q))&&x>B.x0+4&&x<B.x1-4&&z>B.z0+4&&z<B.z1-6
   const hue=[['#39b8a8','#7fe0cf'],['#d9608a','#ff9ac0'],['#7a5cc8','#b48aff'],['#4fa862','#a9d66a']]
   for(let j=0,z=B.z1-6;z>B.z0+3;z-=6.4,j++)for(let i=0,x=B.x0+5+(j%2)*3.6;x<B.x1-3;x+=7.2,i++){

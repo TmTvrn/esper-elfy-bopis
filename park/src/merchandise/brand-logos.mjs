@@ -26,13 +26,14 @@ import voidSnacks from '../../assets/logos/void-snacks.png?inline'
 import asphaltJelly from '../../assets/logos/asphalt-jelly.png?inline'
 import dirtAngel from '../../assets/logos/dirt-angel.png?inline'
 import chromeFang from '../../assets/logos/chrome-fang.png?inline'
+import {requestRedraw} from '../core/redraw.mjs'
 
 const loader=new T.TextureLoader()
 const textures=new Map()
 // Decoding is asynchronous, so ask the viewer for one more frame when each image arrives.
 function texture(url){
  if(!textures.has(url)){
-  const t=loader.load(url,img=>{t.userData.aspect=img.image.width/img.image.height;globalThis.study?.draw?.()})
+  const t=loader.load(url,img=>{t.userData.aspect=img.image.width/img.image.height;requestRedraw()})
   t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)
  }
  return textures.get(url)

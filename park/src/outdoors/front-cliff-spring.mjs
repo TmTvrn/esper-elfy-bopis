@@ -1,7 +1,7 @@
 // Life on the plain rock beside the doors: a thin spring down the cliff at the east end of the front, and a crystal seam in each
 // of the two standing stones of the geode gate.
 import {LANDS} from '../style/lands.mjs'
-import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {mix,PI,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../lands/loop.mjs'
 import {fall,pool} from '../render/water.mjs'
 const Y=.05, WET='#3a2a5e', DARK='#241a40', MOSS=['#2f7a55','#57a86a','#8fd07a'], STONE=['#5b3f7e','#7d5a9c','#a27ab4'], BLOOM=['#ff8fb0','#ffd27a','#ffc6d8'], rnd=(i,k)=>{const s=sin(i*127.1+k*311.7)*43758.5;return s-Math.floor(s)}

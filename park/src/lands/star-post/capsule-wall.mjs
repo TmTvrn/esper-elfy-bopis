@@ -23,12 +23,14 @@ import m14RoughUrl from '../../../assets/materials/star-post-counter/m14-celesti
 import m14NormUrl from '../../../assets/materials/star-post-counter/m14-celestial-enamel-normal-gl-256.webp?inline'
 import m14LacquerUrl from '../../../assets/materials/star-post-counter/m14-peacock-lacquer-256.webp?inline'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {randomAt} from '../../core/random.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI, TAU=PI*2
 const Y=.08                      // floor top, as fittings.mjs (level 0 + 0.08)
 const XB=-7.92                   // back plane of the capsule wall, just in front of the cooler face (x -7.85)
 const W=-PI/2                    // sign angle that faces west
 const INK='#231d40', PLUM='#3b2554', GOLD='#ffc83a', CREAM='#fff1c4'
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 // Capsule colour sets (lit) and machine body colours (lit by the room): every machine gets one of each.
 const CAP=[['#ff9ec0','#ffe45a','#6ef0d0','#ffffff'],['#c8a8ff','#ffc070','#8affc0','#ffb0cc'],['#8ad0ff','#fff08a','#ff9a9a','#d4ff9a'],
            ['#ffb060','#b4b8ff','#7af0e0','#ffe0f0'],['#ffa0e0','#b4f060','#80e8ff','#fff0c0'],['#fff060','#ff9a9a','#a8c0ff','#b8ffb8']]
@@ -168,7 +170,7 @@ function orrery(b){
      b.quad(P(a,1,4.29),P(c,1,4.29),P(c,1.047,4.29),P(a,1.047,4.29),amber,.54,.86,1.22,1.13)
      b.quad(P(a,1.047,4.29),P(c,1.047,4.29),P(c,1.047,4.419),P(a,1.047,4.419),GOLD,.59,.67,1.44,1.12)
    }
-   const star=i=>arc(i*TAU/64,.49+.34*rnd(i),4.298)
+   const star=i=>arc(i*TAU/64,.49+.34*randomAt(i),4.298)
    const [x,y,z]=star(j),r=j%3?.029:.05
    for(const s of [-1,1])b.tri([x,y,z+s*r],[x-r*.63,y,z],[x+r*.63,y,z],j%3?shine:cream,1,.8,1.44)
    if(j%5){
@@ -515,7 +517,7 @@ function postmaster(b,glass,prints){
  }
  a.fillStyle='#49127e';a.fillRect(132,141,124,115)
  const art=new Image()
- art.onload=()=>{a.drawImage(art,135,143,118,109);texture.needsUpdate=true;globalThis.study?.draw?.()}
+ art.onload=()=>{a.drawImage(art,135,143,118,109);texture.needsUpdate=true;requestRedraw()}
  art.src=cookieArt
 
  // Postal automaton on its original swivel. The cheek planes and the visor
@@ -1406,7 +1408,7 @@ export default function build(){
  // Staged queue burst for review shots only (STARPOST_BURST=1 at build time): low-poly alien queue figures, never visible by default.
  if(typeof process!=='undefined'&&process.env&&process.env.STARPOST_BURST==='1'){
    LX.forEach((x0,i)=>{for(let k=0;k<4;k++){
-     const fx=x0+1.475+(rnd(i*9+k)-.5)*.5, fz=6.6+k*1.05, c=['#ff9ec0','#8affc0','#8ad0ff','#ffc070','#c8a8ff'][(i+k)%5]
+     const fx=x0+1.475+(randomAt(i*9+k)-.5)*.5, fz=6.6+k*1.05, c=['#ff9ec0','#8affc0','#8ad0ff','#ffc070','#c8a8ff'][(i+k)%5]
      put('box',fx,Y+.45,fz,.42,.9,.3,c);put('seed',fx,Y+1.08,fz,.2,.2,.2,c)
      for(const s of [-1,1])beam([fx+s*.08,Y+1.25,fz],[fx+s*.16,Y+1.55,fz],.015,c)}})
  }
@@ -1568,7 +1570,7 @@ export default function build(){
 
  // ---------------- Night: warm pools on the floor in front of the wall, the island and the bottle spot ----------------
  const loader=new T.TextureLoader()
- const atlas=loader.load(atlasURL,()=>globalThis.study?.draw?.())
+ const atlas=loader.load(atlasURL,requestRedraw)
  atlas.colorSpace=T.SRGBColorSpace
  atlas.anisotropy=4
  metal.finish()
@@ -1576,7 +1578,7 @@ export default function build(){
  prints.finish({map:atlas})
  {
    const loadM14=(url,cs)=>{
-     const t=loader.load(url,()=>globalThis.study?.draw?.())
+     const t=loader.load(url,requestRedraw)
      t.colorSpace=cs;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4
      return t
    }

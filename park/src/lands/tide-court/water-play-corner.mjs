@@ -18,6 +18,8 @@ import puddleArt from '../../../assets/logos/prevn32-puddlepuff-wall.jpg?inline'
 import tripleArt from '../../../assets/logos/prevn31-triple-spray-box.jpg?inline'     // N31 Neon study, box-front label
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import {placeCast} from '../../people/sculpted-cast.mjs'
+import {roundedRectPath} from '../../core/canvas.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 const PI=Math.PI
 const F=ctx.D.levels['0']+.08
@@ -28,7 +30,7 @@ const mats=new Map()
 const imgLoader=new T.TextureLoader()
 function canvasMat(key,cw,ch,draw,alpha=true){
  if(typeof draw==='string'&&!mats.has(key)){                 // preview: a flat image print instead of the drawn plate
-  const t=imgLoader.load(draw,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
+  const t=imgLoader.load(draw,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
   mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide}))
  }
  if(!mats.has(key)){
@@ -41,7 +43,7 @@ function canvasMat(key,cw,ch,draw,alpha=true){
 }
 const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
 const BLACK='"Arial Black","Trebuchet MS",Verdana,sans-serif'
-const rr=(a,x,y,w,h,r)=>{a.beginPath();a.moveTo(x+r,y);a.arcTo(x+w,y,x+w,y+h,r);a.arcTo(x+w,y+h,x,y+h,r);a.arcTo(x,y+h,x,y,r);a.arcTo(x,y,x+w,y,r);a.closePath()}
+
 
 // Alien droplet: a rounded drop with one big slit-pupil eye. Replaces the three ace-of-spades marks.
 function drop(a,cx,cy,r,c,tilt=0){
@@ -128,7 +130,7 @@ function puddlepuff(a,W,H){
 // Slime Division logo (#183): keep the lime dripping SLIME, the riveted steel DIVISION with the slime-filled O, SPECIMEN 07
 // tag and hazard strip. The radiation trefoil is replaced by a spiral gauge.
 function slimeDivision(a,W,H,flavour='',fc='#ff9a1f'){
- a.fillStyle='#1b1030';rr(a,0,0,W,H,H*.07);a.fill()
+ a.fillStyle='#1b1030';roundedRectPath(a,0,0,W,H,H*.07);a.fill()
  const pipe=(x0,y0,x1,y1,c,w)=>{a.strokeStyle=c;a.lineWidth=w;a.lineCap='round';a.beginPath();a.moveTo(x0,y0);a.quadraticCurveTo((x0+x1)/2-H*.05,(y0+y1)/2,x1,y1);a.stroke()}
  pipe(W*.06,H*.55,W*.1,H*.2,'#ff8a1f',H*.05);pipe(W*.04,H*.62,W*.08,H*.34,'#2a6cf0',H*.04);pipe(W*.94,H*.4,W*.9,H*.7,'#ff8a1f',H*.05);pipe(W*.96,H*.3,W*.93,H*.6,'#2a6cf0',H*.04)
  // spiral gauge
@@ -142,26 +144,26 @@ function slimeDivision(a,W,H,flavour='',fc='#ff9a1f'){
  a.fillStyle='#a4f01c';a.fillText('SLIME',W*.5,H*.35,W*.72)
  a.fillStyle='rgba(255,255,255,.45)';a.fillRect(W*.2,H*.2,W*.6,H*.018)
  for(const [dx,dl] of [[.2,.12],[.31,.08],[.43,.16],[.55,.09],[.66,.13],[.78,.1]]){
-  a.fillStyle='#a4f01c';rr(a,W*dx,H*.4,W*.022,H*dl,W*.011);a.fill();a.beginPath();a.arc(W*dx+W*.011,H*(.4+dl),W*.018,0,tau);a.fill()
+  a.fillStyle='#a4f01c';roundedRectPath(a,W*dx,H*.4,W*.022,H*dl,W*.011);a.fill();a.beginPath();a.arc(W*dx+W*.011,H*(.4+dl),W*.018,0,tau);a.fill()
  }
  // DIVISION on riveted steel
  const pg=a.createLinearGradient(0,H*.5,0,H*.72);pg.addColorStop(0,'#eef1f4');pg.addColorStop(1,'#9aa2ad')
- a.fillStyle=pg;rr(a,W*.1,H*.5,W*.8,H*.2,H*.025);a.fill();a.strokeStyle='#2b2f38';a.lineWidth=5;a.stroke()
+ a.fillStyle=pg;roundedRectPath(a,W*.1,H*.5,W*.8,H*.2,H*.025);a.fill();a.strokeStyle='#2b2f38';a.lineWidth=5;a.stroke()
  a.fillStyle='#ff8a1f'
  for(const k of [.2,.38,.62,.8]){a.save();a.translate(W*k,H*.6);a.rotate(.5);a.fillRect(-W*.006,-H*.07,W*.012,H*.14);a.fillRect(W*.014,-H*.07,W*.01,H*.14);a.restore()}
  a.fillStyle='#2a2f3a';a.font=`900 ${H*.17}px ${BLACK}`;a.fillText('DIVISION',W*.5,H*.6,W*.74)
  a.fillStyle='#8b94a0'
  for(const [x,y] of [[.12,.52],[.88,.52],[.12,.68],[.88,.68]]){a.beginPath();a.arc(W*x,H*y,H*.012,0,tau);a.fill()}
  // SPECIMEN 07 tag
- a.fillStyle='#ff8a1f';rr(a,W*.68,H*.06,W*.22,H*.14,H*.02);a.fill();a.fillStyle='#1b1030';a.font=`900 ${H*.04}px ${BLACK}`;a.fillText('SPECIMEN',W*.77,H*.1)
+ a.fillStyle='#ff8a1f';roundedRectPath(a,W*.68,H*.06,W*.22,H*.14,H*.02);a.fill();a.fillStyle='#1b1030';a.font=`900 ${H*.04}px ${BLACK}`;a.fillText('SPECIMEN',W*.77,H*.1)
  a.font=`900 ${H*.075}px ${BLACK}`;a.fillText('07',W*.77,H*.16)
  // hazard strip
- a.fillStyle='#ffd21a';rr(a,W*.2,H*.76,W*.6,H*.1,H*.015);a.fill()
- a.save();rr(a,W*.2,H*.76,W*.6,H*.1,H*.015);a.clip();a.fillStyle='#1b1030'
+ a.fillStyle='#ffd21a';roundedRectPath(a,W*.2,H*.76,W*.6,H*.1,H*.015);a.fill()
+ a.save();roundedRectPath(a,W*.2,H*.76,W*.6,H*.1,H*.015);a.clip();a.fillStyle='#1b1030'
  for(let i=-4;i<18;i++){a.beginPath();a.moveTo(W*.2+i*W*.03,H*.86);a.lineTo(W*.2+i*W*.03+W*.015,H*.86);a.lineTo(W*.2+i*W*.03+W*.04,H*.76);a.lineTo(W*.2+i*W*.03+W*.025,H*.76);a.fill()}
  a.restore()
  a.fillStyle='#ffd21a';a.fillRect(W*.29,H*.77,W*.42,H*.08);a.fillStyle='#1b1030';a.font=`900 ${H*.04}px ${BLACK}`;a.fillText('NON-HAZARDOUS COMPOUND.',W*.5,H*.81,W*.4)
- if(flavour){a.fillStyle=fc;rr(a,W*.3,H*.89,W*.4,H*.08,H*.02);a.fill();a.fillStyle='#1b1030';a.font=`900 ${H*.055}px ${BLACK}`;a.fillText(flavour,W*.5,H*.93,W*.36)}
+ if(flavour){a.fillStyle=fc;roundedRectPath(a,W*.3,H*.89,W*.4,H*.08,H*.02);a.fill();a.fillStyle='#1b1030';a.font=`900 ${H*.055}px ${BLACK}`;a.fillText(flavour,W*.5,H*.93,W*.36)}
 }
 
 // Sludge Wink drip lettering (#185): pink dripping SLUDGE over a toxic lime splash, punk-black outline.
@@ -172,12 +174,12 @@ function sludgeWord(a,W,H){
  a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
  a.font=`900 ${H*.62}px ${FONT}`;a.strokeStyle='#14101e';a.lineWidth=H*.12;a.strokeText('Sludge',W*.5,H*.46,W*.92);a.fillStyle='#ff4f9c';a.fillText('Sludge',W*.5,H*.46,W*.92)
  a.fillStyle='rgba(255,255,255,.5)';a.fillRect(W*.12,H*.24,W*.7,H*.025)
- for(const x of [.2,.36,.52,.7,.82]){a.fillStyle='#ff4f9c';rr(a,W*x,H*.62,W*.03,H*.2,W*.015);a.fill();a.beginPath();a.arc(W*x+W*.015,H*.84,W*.022,0,tau);a.fill()}
+ for(const x of [.2,.36,.52,.7,.82]){a.fillStyle='#ff4f9c';roundedRectPath(a,W*x,H*.62,W*.03,H*.2,W*.015);a.fill();a.beginPath();a.arc(W*x+W*.015,H*.84,W*.022,0,tau);a.fill()}
 }
 
 // Small plates: header strips and labels.
 function header(a,W,H,txt,fg,bg,rim,sub){
- a.fillStyle=bg;rr(a,0,0,W,H,H*.18);a.fill();a.lineWidth=H*.07;a.strokeStyle=rim;a.stroke()
+ a.fillStyle=bg;roundedRectPath(a,0,0,W,H,H*.18);a.fill();a.lineWidth=H*.07;a.strokeStyle=rim;a.stroke()
  a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font=`900 ${H*(sub?.5:.62)}px ${BLACK}`
  a.fillText(txt,W*.5,H*(sub?.38:.52),W*.9)
  if(sub){a.font=`700 ${H*.22}px ${FONT}`;a.fillStyle=rim;a.fillText(sub,W*.5,H*.76,W*.9)}

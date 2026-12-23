@@ -3,8 +3,9 @@
 // the fire roars and the loaves on the sill jump one after another.
 import {board} from '../../style/signage.mjs'
 import {allergenCard,allergenRow} from '../../merchandise/allergen-friends.mjs'
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,flock,act,clock,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
+import {hero,mover,flock,act,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const X=-17.45,Z=12.1,W=3.1,BW=2.8,BX=-.15   // the back wall stops short, so the crew can walk round it
 const DEEP='#4a1a2c',WINE='#6e2838',RED='#d2573a',PEACH='#f7a35c',CREAM='#fff0d0',TEAL='#1f8f86',MINT='#56d6b4',WARM='#ffd993',PINK='#ff4fa8',LIME='#c9f23c'
 const loaf=(b,x,y,z,s=1,c='#e8a04a',plain)=>{b.ball(.13*s,x,y+.07*s,z,{c:[mix(c,'#7a3a14',.35),mix(c,'#fff0c0',.25)],s:[1.25,.75,.85],detail:1});if(!plain)for(const k of [-1,0,1])b.bar([[x+k*.07*s-.02,y+.145*s,z-.05*s],[x+k*.07*s+.02,y+.155*s,z+.05*s]],.012*s,{c:CREAM,n:3})}

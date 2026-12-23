@@ -7,6 +7,7 @@ import {hub} from '../building/spring.mjs'
 // coordinates and park/relocate.mjs carries them to P; anything drawn while ctx.plan is true is already in P coordinates.
 import D from '../../data/modelled-rooms.json'
 import P from '../../data/layout.json'
+import {randomAt} from './random.mjs'
 export const V=(x,y,z)=>new T.Vector3(x,y,-z)
 export const ctx={D,P,plan:false,src:'',own:null,halls:{audienceG:'L1',sluice0:'S3'}}
 // Unit prisms for roof and crest silhouettes: a profile in x/y, extruded one metre along z and centred.
@@ -111,7 +112,7 @@ export function plant(x,y,z,r,hue=0){
  put('seed',x,y+2.8*r,z,.15*r,.26*r,.15*r,C[6],0,0,0,true)
 }
 const DIP=-.06
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 // Keep every added mass out of the swept train envelope (2.251 m) with a 0.5 m margin and 4.6 m of car height.
 let railPts
 export function railClear(x,y,z,r){
@@ -835,14 +836,14 @@ function brow(a,b,out,y0,y1,h0,h1,seed,pal=STRATA,jewel=false){
  const L=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/L, uz=(b[1]-a[1])/L, ang=Math.atan2(uz,ux)
  const layers=[1.1,.5,1.5,.7,1.2,.45,.9], reach=[.7,.15,1.7,.9,2.3,.5,1.1], sum=layers.reduce((p,q)=>p+q)
  for(let s=0,k=0;s<L-.01;k++){
-    const r=rnd(seed+k), len=Math.min(r<.3?7+5*r:r<.75?2.6+2*r:1+r,L-s), m=s+len/2, t=m/L
+    const r=randomAt(seed+k), len=Math.min(r<.3?7+5*r:r<.75?2.6+2*r:1+r,L-s), m=s+len/2, t=m/L
     let y=y0+(y1-y0)*t
-    const H=(h0+(h1-h0)*t)*(r<.12?1.6:.8+.4*rnd(seed+k*5))
+    const H=(h0+(h1-h0)*t)*(r<.12?1.6:.8+.4*randomAt(seed+k*5))
     for(let j=0;j<layers.length;j++){
-       const th=H*layers[j]/sum, proj=reach[j]*(.6+.8*rnd(k*13+j+seed))*H/6
+       const th=H*layers[j]/sum, proj=reach[j]*(.6+.8*randomAt(k*13+j+seed))*H/6
        const cx=a[0]+ux*m+out[0]*(proj/2-.4), cz=a[1]+uz*m+out[1]*(proj/2-.4)
        if(railClear(cx,y+th/2,cz,Math.max(len,proj)/2))
-         box(cx,y+th/2,cz,len*(.9+.12*rnd(k+j*3)),th,proj+.8,j===layers.length-1&&r>.5?'#eab98d':pal[j],0,ang,DIP*.6)
+         box(cx,y+th/2,cz,len*(.9+.12*randomAt(k+j*3)),th,proj+.8,j===layers.length-1&&r>.5?'#eab98d':pal[j],0,ang,DIP*.6)
        y+=th
        if(jewel&&j===layers.length-1){
           // Warm cliff garden on the crown: gem spires, blossoms and hanging lime vines (facade brow only).
@@ -850,11 +851,11 @@ function brow(a,b,out,y0,y1,h0,h1,seed,pal=STRATA,jewel=false){
           for(let g=0;g<3;g++){
              const f=(g-1)*.28*len, gx=cx+ux*f+out[0]*.2, gz=cz+uz*f+out[1]*.2
              if(!railClear(gx,top+1,gz,.8))continue
-             put('spire',gx,top+.1+.45*rnd(k*7+g),gz,.22+.1*g%2,.9+.6*rnd(k+g*3),.22,GEM[(k+g)%5],0,r*2+g,0,true)
+             put('spire',gx,top+.1+.45*randomAt(k*7+g),gz,.22+.1*g%2,.9+.6*randomAt(k+g*3),.22,GEM[(k+g)%5],0,r*2+g,0,true)
              put('seed',gx+.4,top+.15,gz-.1*g,.34,.3,.3,GEM[(k+g+2)%5],0,0,0,true)
           }
           for(let v=0;v<3;v++){
-             const vx=cx+ux*(v-1)*.3*len+ox*1.9, vz=cz+uz*(v-1)*.3*len+oz*1.9, L=1.2+1.4*rnd(k*3+v)
+             const vx=cx+ux*(v-1)*.3*len+ox*1.9, vz=cz+uz*(v-1)*.3*len+oz*1.9, L=1.2+1.4*randomAt(k*3+v)
              if(railClear(vx,top-L/2,vz,.5))ctx.beam([vx,top-.1,vz],[vx,top-L,vz],.07,['#6fd23c','#2fa85a','#b6e83a'][(k+v)%3])
           }
        }

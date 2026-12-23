@@ -10,12 +10,13 @@ import {RIDGE,mass} from '../core/rock-geometry.mjs'
 import {board} from '../style/signage.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {time} from '../core/clock.mjs'
+import {cross} from '../core/points.mjs'
 const Z0=-12.5,Z1=-9.2,FOOT=.45                                       // back of the lit arch, the cut face, where the curve springs
 const BR='#e0a040',BR2='#8a5426',CREAM='#fff1d6',WARM='#ffe6a8',INK='#1d1038'
 const AME=['#2a0f5a','#5a2aa6','#8f55e6','#c79bff','#f3e3ff'],ROSE=['#4d0f45','#b02a86','#ff6fb4','#ffc0dc','#fff2f6'],SEA=['#0b3350','#157a8c','#39cfd2','#a5f5ec','#effffb'],HONEY=['#6a2f18','#c9722e','#ffb347','#ffe09a','#fffbe6']
 const SEED=[0,3.62,-10.85]                                            // the lamp every facet inside is painted by
 const frac=v=>v-Math.floor(v),hexOf=c=>'#'+c.getHexString()
-const unit=v=>{const r=Math.hypot(...v)||1;return v.map(q=>q/r)},cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
+const unit=v=>{const r=Math.hypot(...v)||1;return v.map(q=>q/r)}
 
 // ---- shapes: u runs from the lake (0) to the doors (1), a from east (0) over the top to west (PI)
 const cave=(u,a,d=0)=>{const s=Math.pow(sin(PI*clamp(u)),.8);return [(6.36+.55*s+d)*cos(a),FOOT+(3.12+1.3*s+d)*sin(a),Z0+(Z1-Z0)*u]}

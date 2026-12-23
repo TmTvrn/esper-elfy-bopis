@@ -1,7 +1,7 @@
 // The orchard's own walls: bark cladding with nest boxes above the east windows, and the little root theatre on the ring side of the
 // tree station. Plan coordinates, floor at 12.08.
 import {ceiling} from '../../style/floors-and-ceilings.mjs'
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp,leafBlade} from '../../building/spring.mjs'
 import {put,vine,tuft} from './trail-giant-and-camp.mjs'

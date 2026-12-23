@@ -5,7 +5,6 @@ import {mix,PI,tau,sin,cos,place} from '../../core/prop-kit.mjs'
 import {LANDS} from '../../style/lands.mjs'
 import {hero,mover} from '../loop.mjs'
 import {star} from './post-office.mjs'
-import {ctx} from '../../core/scene-context.mjs'
 const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#8ff5d8', WARM='#ffe39a', PEACH='#ffb98a', ROSE='#ff6f91', SEA='#2fb7a8', LILAC='#8d7ad0'
 const WOOD=['#9c6238','#d49a5c'], E=PI/2, W=-PI/2
 // The park's own sign for first aid: a leaf-shaped drop with a small star in it.

@@ -11,12 +11,15 @@ import {LANDS} from '../../style/lands.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {climbers} from '../tumble-yard/hill-climbers.mjs'
 import {light} from '../../render/light.mjs'
+import {randomAt2} from '../../core/random.mjs'
+import {starOutline} from '../../core/outlines.mjs'
+import {ease01} from '../../core/math.mjs'
 const EAST=PI/2,WEST=-PI/2,Y=LANDS.yard,O=LANDS.orchard,M=Y.metal[0],M2=Y.metal[1]
 const NAVY='#1a2150',NAVY2='#2f3a80',CREAM='#fff0d0',ORANGE='#ff7a3c',RED='#ff4f4f',LIME='#c8f04a',WARM='#ffe39a',VIOLET='#a56bff',LILAC='#d9b8ff'
-const h2=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)}
-const star=(r,k=.44,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
+
+
 const two=(b,p,q,r,c)=>{b.tri(p,q,r,{c});b.tri(p,r,q,{c})}
-const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
+
 /** 0 by day, 1 at night, in between at dusk and dawn. Read it while drawing, so a still page is right too. */
 export const eve=()=>light.uPkEve.value
 
@@ -79,7 +82,7 @@ function signals(){
   for(const k of [0,1])lamps.push([mover('Switchyard · signal lamp','shell0',BX+v*.43,k?4.22:4.5,wz,ang,b=>{b.cyl(.1,.05,0,0,-.02,{c:k?LIME:RED,n:12,rx:PI/2,glow:true})}),i,v,k])
  })
  return t=>{
-  const go=since(BX,BZ),free=(i,v)=>{if(go>=0&&go<40)return ease((go-i*.35)/.5);const u=((t/16+(v>0?.5:0))%1)*16;return ease((u-1-i*.45)/.4)*(1-ease((u-9-i*.3)/.6))}
+  const go=since(BX,BZ),free=(i,v)=>{if(go>=0&&go<40)return ease01((go-i*.35)/.5);const u=((t/16+(v>0?.5:0))%1)*16;return ease01((u-1-i*.45)/.4)*(1-ease01((u-9-i*.3)/.6))}
   for(const [m,i,v] of arms){const f=free(i,v);m.rotation.z=.72*f*(f<.98?1+.12*sin(t*9)*(1-f):1)}
   for(const [m,i,v,k] of lamps){const on=(free(i,v)>.5)===!!k;m.scale.setScalar(on?1:.42)}
  }
@@ -91,7 +94,7 @@ function mountain(b){
  // One folded peak: pleats from the tip to the foot, a white cap with a torn edge.
  const peak=(x,z,w,h,y0,lo,hi,cap,n=10)=>{
   const tip=[x+.06*w,y0+h,z+.1],P=i=>{const u=i/n;return [x-w/2+w*u,y0,z-.62*w*.4*sin(u*PI)-(i%2?.17:0)]},at=(p,k)=>p.map((v,j)=>v+(tip[j]-v)*k)
-  for(let i=0;i<n;i++){const p=P(i),q=P(i+1),kp=.6+.13*(i%2)+.05*h2(i,w),kq=.6+.13*((i+1)%2)+.05*h2(i+1,w),lit=i%2?0:.42,c=[mix(lo,NAVY,lit),mix(hi,NAVY,lit*.7)],s=[mix(cap,'#8f7ac0',lit),mix(cap,'#8f7ac0',lit*.6)]
+  for(let i=0;i<n;i++){const p=P(i),q=P(i+1),kp=.6+.13*(i%2)+.05*randomAt2(i,w),kq=.6+.13*((i+1)%2)+.05*randomAt2(i+1,w),lit=i%2?0:.42,c=[mix(lo,NAVY,lit),mix(hi,NAVY,lit*.7)],s=[mix(cap,'#8f7ac0',lit),mix(cap,'#8f7ac0',lit*.6)]
    const a=at(p,kp),d=at(q,kq);two(b,p,q,d,c);two(b,p,d,a,c);two(b,a,d,tip,s)
    if(i%2)b.bar([p,tip],.013,{c:cap,n:4,smooth:false})}
  }
@@ -108,7 +111,7 @@ function mountain(b){
   // rolled clouds at the foot and two streams that fall over the edge
   for(const [x,z,s,c] of [[-2.0,-.5,.62,CREAM],[-.55,-.56,.75,'#dff4ea'],[.75,-.56,.6,CREAM],[1.95,-.5,.66,'#ffe6b8']]){const puff=[[-.95,0],[-.85,.16],[-.6,.18],[-.5,.4],[-.2,.46],[0,.34],[.12,.6],[.45,.62],[.6,.36],[.8,.3],[.95,.08],[.9,0]].map(([u,v])=>[u*s,v*s]);b.slab(puff,.07,x,2.44,z,{c:[mix(c,'#6a5a9a',.25),c]});b.ring(.13*s,.02,x+.3*s,2.44+.36*s,z-.05,{c:'#3a4ab8',n:10})}
   for(const [x,l,k] of [[-.2,.75,0],[.0,.95,1],[.18,.62,2]])b.bar([[x+.1,3.1,-.62],[x,2.62,-.66],[x-.03,2.4,-.62],[x,2.4-l*.6,-.58],[x+.04*(k-1),2.4-l,-.6]],.035,{c:['#38c8d8','#d8fbff'],n:4,seg:10})
-  for(let i=0;i<4;i++)b.slab(star(.1+.03*(i%2)),.03,-2.1+i*1.4,2.32,-.5,{c:i%2?RED:CREAM})
+  for(let i=0;i<4;i++)b.slab(starOutline(.1+.03*(i%2)),.03,-2.1+i*1.4,2.32,-.5,{c:i%2?RED:CREAM})
  })
 }
 
@@ -142,7 +145,7 @@ function moonface(b){
  b.bar([[-.2,-.26,-1.0],[0,-.35,-1.0],[.2,-.26,-1.0]],.032,{c:'#7a3a5a',n:5,seg:8});for(const s of [-1,1])b.ball(.1,s*.56,-.2,-.86,{c:'#ff8f8f',detail:1,s:[1,.6,.4]})
  // night cap
  b.lathe([[.94,.44],[.98,.54],[.9,.68],[.62,.94],[.3,1.08],[.001,1.14]],0,0,0,{c:['#4b3aa0','#7a5ae0'],n:14,s:[1,1,1]});b.ring(.95,.09,0,.47,0,{c:CREAM,n:18,rx:PI/2})
- b.ball(.13,.1,1.12,-.2,{c:'#ffd24a',detail:1});for(const [x,y,z] of [[-.5,.8,-.52],[.35,.86,-.52],[0,.66,-.82]])b.slab(star(.09),.03,x,y,z,{c:'#ffd24a'})
+ b.ball(.13,.1,1.12,-.2,{c:'#ffd24a',detail:1});for(const [x,y,z] of [[-.5,.8,-.52],[.35,.86,-.52],[0,.66,-.82]])b.slab(starOutline(.09),.03,x,y,z,{c:'#ffd24a'})
  },.8)
 }
 // The west side of Tumble Yard: a climbing wall with a round door in it. The court outside gets a painted hillside.
@@ -162,9 +165,9 @@ function climb(b){
  b.at(X+.13,.08,mid,EAST,()=>{
   const nx=5,w=len/nx,row=[[0,1.25],[1.25,1.35],[2.6,1.35]]
   for(let i=0;i<nx;i++)row.forEach(([y,k],j)=>{b.chamfer(w-.05,k-.05,.14,-len/2+w*(i+.5),y+k/2,-.02,{r:.05,c:[['#2f7f5a','#7fcf86'],['#d97a4a','#ffb47a'],['#7a55c8','#b894ff'],['#2f8f98','#74dcd0'],['#d9a23a','#ffdc84']][(i*2+j*3)%5]})})
-  const C=['#ff5a7a','#ffe25a','#5af0e0','#ffffff'];for(let i=0;i<30;i++){const k=i%3,u=-len/2+.5+(len-1)*((i/3|0)/9)+.25*sin(i*2.7),y=.55+1.12*k+.28*sin(i*1.9);b.ball(.1+.04*h2(i),u,y,-.13,{c:C[(k+(i/7|0))%4],detail:1,s:[1.25,.85,.8]})}
-  for(let i=0;i<9;i++){const x=-len/2+.35+i*(len-.7)/8;b.ball(.5+.12*h2(i,4),x,4.28+.1*sin(i*2),-.02,{c:i%2?['#c8a8f0','#fff0ff']:['#f0b8c8','#fff4e0'],detail:1,s:[1.1,.72,.4]})}
-  b.box(len,.4,.1,0,4.8,-.02,{c:['#4b3aa0','#7a5ae0']});for(let i=0;i<13;i++)b.slab(star(.1),.03,-len/2+.3+i*(len-.6)/12,4.8,-.09,{c:'#ffd24a',glow:i%2===0})})
+  const C=['#ff5a7a','#ffe25a','#5af0e0','#ffffff'];for(let i=0;i<30;i++){const k=i%3,u=-len/2+.5+(len-1)*((i/3|0)/9)+.25*sin(i*2.7),y=.55+1.12*k+.28*sin(i*1.9);b.ball(.1+.04*randomAt2(i),u,y,-.13,{c:C[(k+(i/7|0))%4],detail:1,s:[1.25,.85,.8]})}
+  for(let i=0;i<9;i++){const x=-len/2+.35+i*(len-.7)/8;b.ball(.5+.12*randomAt2(i,4),x,4.28+.1*sin(i*2),-.02,{c:i%2?['#c8a8f0','#fff0ff']:['#f0b8c8','#fff4e0'],detail:1,s:[1.1,.72,.4]})}
+  b.box(len,.4,.1,0,4.8,-.02,{c:['#4b3aa0','#7a5ae0']});for(let i=0;i<13;i++)b.slab(starOutline(.1),.03,-len/2+.3+i*(len-.6)/12,4.8,-.09,{c:'#ffd24a',glow:i%2===0})})
  // court side: hills by evening light, a moon, small lit doors in the hills
  b.at(X-.13,.08,mid,WEST,()=>{
   const layer=(y,a,k,p,z,c)=>{const n=14,q=[[-len/2,.02]];for(let i=0;i<=n;i++)q.push([-len/2+len*i/n,y+a*sin(i*k+p)+a*.4*sin(i*k*2.1)]);q.push([len/2,.02]);b.slab(q,.07,0,0,z,{c})}
@@ -172,7 +175,7 @@ function climb(b){
   layer(2.7,.42,.55,0,-.05,['#7a55c8','#c8a4ff']);layer(1.95,.36,.7,2,-.1,['#2f8f98','#7fe0cc']);layer(1.2,.3,.62,4,-.15,['#2f7f5a','#8fd87a']);layer(.55,.16,.9,1,-.2,['#c9762e','#ffc46a'])
   for(const [x,y,z,s] of [[-2.3,1.0,-.2,1],[-.6,1.55,-.15,.8],[2.3,1.0,-.2,.9],[.9,.45,-.25,1.1]]){b.slab(Array.from({length:9},(_,i)=>[.2*s*cos(PI*i/8),.2*s+.24*s*sin(PI*i/8)]).concat([[-.2*s,0],[.2*s,0]]),.03,x,y,z,{c:WARM,glow:true});b.bar(Array.from({length:9},(_,i)=>[x+.23*s*cos(PI*i/8),y+.2*s+.27*s*sin(PI*i/8),z-.02]),.035,{c:NAVY,n:4,smooth:false})}
   for(const [x,y,s] of [[-3.0,1.7,1],[-1.6,2.3,.8],[.1,2.5,.7],[2.9,2.2,.9]]){b.bar([[x,y-.5*s,-.14],[x+.04,y+.2*s,-.14]],.05*s,{c:'#4a2f5a',n:5});for(const [u,v,r] of [[0,.45,.34],[-.24,.25,.24],[.25,.28,.25]])b.ball(r*s,x+u*s,y+v*s,-.16,{c:['#d9608a','#ffb0c4'],detail:1,s:[1,1,.4]})}
-  b.box(len,.34,.14,0,.17,-.18,{c:[NAVY,NAVY2]});b.box(len,.12,.12,0,4.98,-.04,{c:[O.metal[1],O.metal[0]]});for(let i=0;i<12;i++)b.slab(star(.06+.05*h2(i)),.02,-3.2+6.4*h2(i,3),3.6+1.1*h2(i,8),-.04,{c:CREAM,glow:true})})
+  b.box(len,.34,.14,0,.17,-.18,{c:[NAVY,NAVY2]});b.box(len,.12,.12,0,4.98,-.04,{c:[O.metal[1],O.metal[0]]});for(let i=0;i<12;i++)b.slab(starOutline(.06+.05*randomAt2(i)),.02,-3.2+6.4*randomAt2(i,3),3.6+1.1*randomAt2(i,8),-.04,{c:CREAM,glow:true})})
  ctx.sign('Tumble Yard',X-.42,3.05,mid+1.4,2.6,.42,NAVY,WEST,WARM)
  b.box(.1,.5,2.7,X-.35,3.05,mid+1.4,{c:[NAVY,NAVY2]});for(const u of [-1.1,1.1])b.box(.24,.06,.06,X-.2,3.05,mid+1.4+u,{c:O.metal[0]})
 }
@@ -212,7 +215,7 @@ function backs(b){
  back(19,5.3,74.6,0,2.86,'To the Switchyard',NAVY,WARM,ORANGE)
  back(19,4.6,56,0,4.54,'To the spring','#1c2a78',CREAM,RED)
  back(15,4.6,61,WEST,4.54,'','#1c2a78',CREAM,RED)                               // the words hang under the paper moon, which stands before this board (park/north-marks.mjs)
- for(let i=0;i<7;i++)b.at(15.11,4.6,59.2+i*.6,EAST,()=>b.slab(star(i%2?.1:.17),.02,0,0,0,{c:i%2?CREAM:RED}))
+ for(let i=0;i<7;i++)b.at(15.11,4.6,59.2+i*.6,EAST,()=>b.slab(starOutline(i%2?.1:.17),.02,0,0,0,{c:i%2?CREAM:RED}))
 }
 
 // ---------------------------------------------------------------- Relay Works: a place at the table for someone sitting down
@@ -287,7 +290,7 @@ export function nightCoat(mesh,sky,rock,stars){
 }
 export function starfield(x0,x1,y0,y1,z){
  const P=[],C=[],c=new T.Color();const tri=(a,b,d,k)=>{P.push(...a,...b,...d);c.set(k);for(let i=0;i<3;i++)C.push(c.r,c.g,c.b)}
- for(let i=0;i<70;i++){const x=x0+(x1-x0)*h2(i,1),y=y0+(y1-y0)*(1-h2(i,2)**1.6),r=.018+.035*h2(i,3)**2,k=i%5?'#fff0d0':'#9fe8ff';for(let j=0;j<4;j++){const t=j*PI/2,u=t+PI/2;tri([x,y,-z],[x+r*2.2*cos(t),y+r*2.2*sin(t),-z],[x+r*.5*cos(t+PI/4),y+r*.5*sin(t+PI/4),-z],k);tri([x,y,-z],[x+r*.5*cos(t+PI/4),y+r*.5*sin(t+PI/4),-z],[x+r*2.2*cos(u),y+r*2.2*sin(u),-z],k)}}
+ for(let i=0;i<70;i++){const x=x0+(x1-x0)*randomAt2(i,1),y=y0+(y1-y0)*(1-randomAt2(i,2)**1.6),r=.018+.035*randomAt2(i,3)**2,k=i%5?'#fff0d0':'#9fe8ff';for(let j=0;j<4;j++){const t=j*PI/2,u=t+PI/2;tri([x,y,-z],[x+r*2.2*cos(t),y+r*2.2*sin(t),-z],[x+r*.5*cos(t+PI/4),y+r*.5*sin(t+PI/4),-z],k);tri([x,y,-z],[x+r*.5*cos(t+PI/4),y+r*.5*sin(t+PI/4),-z],[x+r*2.2*cos(u),y+r*2.2*sin(u),-z],k)}}
  const mx=x0+(x1-x0)*.42,my=y1-.62,R=.42;for(let i=0;i<24;i++){const p=j=>{const t=j*tau/24;return [mx+R*cos(t),my+R*sin(t),-z]};tri([mx,my,-z],p(i),p(i+1),'#ffe9b0')}
  for(let i=0;i<24;i++){const p=j=>{const t=j*tau/24;return [mx+.17+R*.86*cos(t),my+.1+R*.86*sin(t),-z+.008]};tri([mx+.17,my+.1,-z+.008],p(i),p(i+1),'#12194a')}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3))

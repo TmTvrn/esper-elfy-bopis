@@ -6,6 +6,7 @@
 // hidden in the cutaway) and nightB (night accents only).
 import * as T from 'three'
 import {V,ctx,cos,sin,plant} from '../../core/scene-context.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
 const {D}=ctx
 const Y0=D.levels.B, TOP=4.1, PI=Math.PI
 const hex=c=>c.length===4?'#'+[1,2,3].map(i=>c[i]+c[i]).join(''):c
@@ -764,7 +765,7 @@ function shiftChange(){
  const buckets=new Map(),glassBuckets=new Map(),colors=new Map()
  const dark='#18162c',iron='#353552',blue='#2450bd',cobalt='#356df2',gold='#ffc236',brass='#f0a82e',hot='#ff681f',red='#eb3340',aqua='#32fff4',milk='#fffad5'
  const shade=(c,t)=>mix(c,'#161331',t),light=(c,t)=>mix(c,'#fff6de',t)
- const tau=2*PI,ring=(n,fn)=>Array.from({length:n},(_,i)=>fn(i*tau/n,i))
+ const tau=2*PI
  function local(x,z,a=0,group='shellB',base=0){
    grp(group)
    if(!buckets.has(group))buckets.set(group,{p:[],c:[]})
@@ -809,7 +810,7 @@ function shiftChange(){
    function rect(u,h,v,w,H,col){
      front([[u-w/2,h-H/2],[u+w/2,h-H/2],[u+w/2,h+H/2],[u-w/2,h+H/2]],v,col)
    }
-   const disc=(u,h,v,r,col,n=12,ry=r)=>front(ring(n,t=>[u+cos(t)*r,h+sin(t)*ry]),v,col)
+   const disc=(u,h,v,r,col,n=12,ry=r)=>front(aroundCircle(n,t=>[u+cos(t)*r,h+sin(t)*ry]),v,col)
    function frameAxes(A,B){
      const axis=new T.Vector3(...B).sub(new T.Vector3(...A)).normalize()
      const U=new T.Vector3(0,Math.abs(axis.y)>.95?0:1,Math.abs(axis.y)>.95?1:0).cross(axis).normalize()
@@ -818,7 +819,7 @@ function shiftChange(){
    }
    function rod(A,B,r,col,n=6,R=r,cap=true){
      const {U,W}=frameAxes(A,B)
-     const loop=(O,l)=>ring(n,t=>O.map((s,i)=>s+l*(U.getComponent(i)*sin(t)+W.getComponent(i)*cos(t))))
+     const loop=(O,l)=>aroundCircle(n,t=>O.map((s,i)=>s+l*(U.getComponent(i)*sin(t)+W.getComponent(i)*cos(t))))
      const P=loop(A,r),Q=loop(B,R)
      join(P,Q,i=>{
        const k=cos(tau*(i+.5)/n-.55),br=k>.72?light(col,.34):shade(col,.19-.18*k)
@@ -828,7 +829,7 @@ function shiftChange(){
    }
    function gRod(A,B,r,col=aqua,n=10,R=r){
      const {U,W}=frameAxes(A,B)
-     const loop=(O,l)=>ring(n,t=>O.map((s,i)=>s+l*(U.getComponent(i)*sin(t)+W.getComponent(i)*cos(t))))
+     const loop=(O,l)=>aroundCircle(n,t=>O.map((s,i)=>s+l*(U.getComponent(i)*sin(t)+W.getComponent(i)*cos(t))))
      const P=loop(A,r),Q=loop(B,R)
      join(P,Q,i=>{
        const k=cos(tau*(i+.5)/n-.45)
@@ -875,7 +876,7 @@ function shiftChange(){
    const tube=(pts,r,col,n=6)=>{for(let i=1;i<pts.length;i++)rod(pts[i-1],pts[i],r,col,n)}
    const cyl=(u,h,v,r,H,col,n=8,R=r)=>rod([u,h-H/2,v],[u,h+H/2,v],r,col,n,R)
    function oval(u,h,v,w,H,d,col,n=7){
-     const row=(y,s)=>ring(n,t=>[u+w*cos(t)*s,h+H*y,v+d*sin(t)*s])
+     const row=(y,s)=>aroundCircle(n,t=>[u+w*cos(t)*s,h+H*y,v+d*sin(t)*s])
      const a=row(-.51,.78),b=row(.27,1),e=row(.81,.61)
      join(a,b,()=>[shade(col,.52),shade(col,.52),shade(col,.12),col])
      join(b,e,()=>[shade(col,.14),col,light(col,.36),light(col,.22)])
@@ -885,7 +886,7 @@ function shiftChange(){
      }
    }
    function pool(u,h,v,w,d,col,edge,n=12){
-     const q=ring(n,t=>[u+w*cos(t),h,v+d*sin(t)])
+     const q=aroundCircle(n,t=>[u+w*cos(t),h,v+d*sin(t)])
      for(let i=0;i<n;i++)face([[u,h,v],q[i],q[(i+1)%n]],[col,edge,edge])
    }
    return {face,gFace,front,gFront,floor,join,panel,oct,box,rect,disc,rod,gRod,flange,gem,leaf,tube,cyl,oval,pool}
@@ -965,8 +966,8 @@ function shiftChange(){
    {
      const ju=-.54,jh=2.24,jv=.49
      // Faceted glowing dome bell with scalloped skirt
-     const bellRim=ring(8,t=>[ju+.20*cos(t),jh-.05+.025*sin(t*4),jv+.14*sin(t)])
-     const bellMid=ring(8,t=>[ju+.16*cos(t),jh+.09,jv+.11*sin(t)])
+     const bellRim=aroundCircle(8,t=>[ju+.20*cos(t),jh-.05+.025*sin(t*4),jv+.14*sin(t)])
+     const bellMid=aroundCircle(8,t=>[ju+.16*cos(t),jh+.09,jv+.11*sin(t)])
      const bellTop=[ju,jh+.19,jv]
      join(bellRim,bellMid,i=>i%2?['#38fff6','#8cffff','#d8ffff','#52fff4']:['#20d8e6','#68f8ff','#b2ffff','#3aeef4'])
      for(let i=0;i<8;i++)face([bellMid[i],bellMid[(i+1)%8],bellTop],['#82ffff','#d4ffff','#ffffff'])
@@ -1043,7 +1044,7 @@ function shiftChange(){
    cyl(.93,1.05,.18,.19,.18,cobalt,8)
    rod([.93,1.05,.14],[.93,1.05,.52],.15,brass,6)
    rod([.93,1.05,.50],[.93,1.05,.65],.105,iron,8)
-   const wheel=ring(16,t=>[.93+.415*cos(t),1.05+.415*sin(t),.65])
+   const wheel=aroundCircle(16,t=>[.93+.415*cos(t),1.05+.415*sin(t),.65])
    tube([...wheel,wheel[0]],.062,red,6)
    for(let i=0;i<5;i++){
      const ang=i*tau/5
@@ -1144,7 +1145,7 @@ function shiftChange(){
    // Overhead mini pressure valves (brass stem + red wheel) hanging from pipes
    for(const [vx,vh,vz] of [[-44.6,3.18,-27.42],[-39.8,3.65,-24.01],[-36.1,3.37,-25.2],[-35.48,3.37,-22.4]]){
      rod([vx,vh,vz],[vx,vh-.22,vz],.028,brass,6)
-     const vw=ring(10,t=>[vx+.13*cos(t),vh-.22,vz+.13*sin(t)])
+     const vw=aroundCircle(10,t=>[vx+.13*cos(t),vh-.22,vz+.13*sin(t)])
      tube([...vw,vw[0]],.022,red,5)
      gem(vx,vh-.22,vz,.038,gold)
    }
@@ -1265,7 +1266,7 @@ function shiftChange(){
    box(0,.79,-.34,.72,.16,.62,iron);box(0,1.07,-.67,.66,.64,.11,iron)
    rect(0,1.06,.24,.28,.16,aqua)
    rod([0,.86,.38],[0,1.24,.15],.034,dark,6)
-   const sw=ring(10,t=>[.19*cos(t),1.24+.16*sin(t),.15-.06*sin(t)])
+   const sw=aroundCircle(10,t=>[.19*cos(t),1.24+.16*sin(t),.15-.06*sin(t)])
    for(let i=0;i<10;i++)rod(sw[i],sw[(i+1)%10],.024,dark,5)
    rod([-.18,1.24,.15],[.18,1.24,.15],.020,STEEL,5)
    // Butter-yellow beveled roof canopy + glowing amber beacon
@@ -1592,8 +1593,8 @@ function shiftChange(){
    // Paired cobalt 3-toe alien bootprints along the pedestrian walkway
    for(const z of [26.7,30.2,33.7])for(const s of [-1,1]){
      const x=-40.5+s*.26,v=-z-(s>0?.35:0)
-     floor(ring(9,t=>[x+.115*cos(t),v+.154*sin(t)]),.14,cobalt)
-     for(const j of [-1,0,1])floor(ring(6,t=>[x+.084*j+.037*cos(t),v-.203+.041*sin(t)]),.14,cobalt)
+     floor(aroundCircle(9,t=>[x+.115*cos(t),v+.154*sin(t)]),.14,cobalt)
+     for(const j of [-1,0,1])floor(aroundCircle(6,t=>[x+.084*j+.037*cos(t),v-.203+.041*sin(t)]),.14,cobalt)
    }
    // Radiant cyan hero-pump bounce pool, warm Crew Desk glow pool & right shutter amber bounce
    pool(-38.05,.094,-26.68,1.85,1.42,'#1df4ec',slate,14)

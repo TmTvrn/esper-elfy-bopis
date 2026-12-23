@@ -1,6 +1,6 @@
 // Room sides of the kit walls: the kit dresses only the street face, so each shop here gets its own inner skin.
 import {LANDS} from '../../style/lands.mjs'
-import {mix,PI} from '../../core/prop-kit.mjs'
+import {PI} from '../../core/prop-kit.mjs'
 import {lining} from '../loop.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {ctx} from '../../core/scene-context.mjs'

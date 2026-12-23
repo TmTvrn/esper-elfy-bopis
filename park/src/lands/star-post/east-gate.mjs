@@ -1,6 +1,6 @@
 // East Gate: the claim desk and its hatch, two staffed tills, two pay posts and the arch out to the Rail.
 import {LANDS} from '../../style/lands.mjs'
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {define,place} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
 const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',[GO,GO2]=LANDS.star.metal,WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6'

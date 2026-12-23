@@ -3,9 +3,11 @@
 // Coordinates are x, height, north (plan metres). Guide: A shift worth working, Follow a carton, Follow an order;
 // section 7 (60/30/10 and grayscale), 9 (props that tell stories), 11 (ground), 12 (night layers), 15 (screening).
 import * as T from 'three'
-import {V,ctx,cos,sin,tau,plant,C} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin,tau,plant} from '../../core/scene-context.mjs'
 import {ANCHOR} from '../../build-steps.mjs'
 import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
+import {addScaled,cross} from '../../core/points.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 // One working palette. Dark violet ground is the 60, freight colours are the 30, hazard and quarantine are the 10.
 const K={
@@ -515,10 +517,10 @@ function receiving(e,G){
    return palette.get(c)
  }
  const tone=(c,k)=>rgb(c).map(v=>Math.min(1,v*k))
- const plus=(a,b,t=1)=>a.map((q,i)=>q+b[i]*t)
- const mix=(a,b,t)=>plus(a,plus(b,a,-1),t)
+ 
+ const mix=(a,b,t)=>addScaled(a,addScaled(b,a,-1),t)
  const norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
- const cross=([i,j,k],[x,y,z])=>[j*z-k*y,k*x-i*z,i*y-j*x]
+ 
  function tri(a,b,c,A,B=A,C=A){
    verts.push(...a,...b,...c);colors.push(...rgb(A),...rgb(B),...rgb(C))
  }
@@ -552,8 +554,8 @@ function receiving(e,G){
    }
  }
  function bar(a,b,r,c,d=r){
-   const n=norm(plus(b,a,-1)),u=norm(cross(n,Math.abs(n[1])>.97?[1,0,0]:[0,1,0])),v=cross(u,n)
-   const corners=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>plus(plus(p,u,s*d),v,t*r))
+   const n=norm(addScaled(b,a,-1)),u=norm(cross(n,Math.abs(n[1])>.97?[1,0,0]:[0,1,0])),v=cross(u,n)
+   const corners=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>addScaled(addScaled(p,u,s*d),v,t*r))
    const l=corners(a),h=corners(b)
    for(let i=0;i<4;i++){const j=(i+1)%4;quad(l[i],l[j],h[j],h[i],tone(c,[.39,.82,1.32,.64][i]))}
    cap(l,tone(c,.5));cap(h,c)
@@ -563,13 +565,13 @@ function receiving(e,G){
  function chain(a,b,n,r,c,hi=steel){
    for(let i=0;i<n;i++){
      const p=mix(a,b,i/n),q=mix(a,b,(i+1)/n),m=mix(p,q,.5),odd=i%2
-     block(m[0],m[1],m[2],odd?r*1.9:r*.95,Math.hypot(...plus(q,p,-1))*.92,odd?r*.95:r*1.9,odd?c:tone(c,.8),odd?hi:c,r*.28)
+     block(m[0],m[1],m[2],odd?r*1.9:r*.95,Math.hypot(...addScaled(q,p,-1))*.92,odd?r*.95:r*1.9,odd?c:tone(c,.8),odd?hi:c,r*.28)
    }
  }
  function block(x,y,z,w,h,d,c,hi=tone(c,1.2),bevel=0){
    const X=w/2,Z=d/2,b=bevel
    const pts=b?[[-X+b,-Z],[X-b,-Z],[X,-Z+b],[X,Z-b],[X-b,Z],[-X+b,Z],[-X,Z-b],[-X,-Z+b]]:[[-X,-Z],[X,-Z],[X,Z],[-X,Z]]
-   const p=pts.map(([u,v])=>[x+u,y-h/2,z+v]),q=p.map(v=>plus(v,[0,h,0]))
+   const p=pts.map(([u,v])=>[x+u,y-h/2,z+v]),q=p.map(v=>addScaled(v,[0,h,0]))
    join(p,q,c,hi);cap(p,tone(c,.4));cap(q,hi)
  }
  // Winged diamond freight emblem facing east (+x) or south/north (dir on z).
@@ -876,7 +878,7 @@ function receiving(e,G){
    }
  }
  qWindows()
- const qimg=new Image();qimg.onload=()=>{a2.drawImage(qimg,qx,0,qw,340);tex.needsUpdate=true;globalThis.study?.draw?.()};qimg.src=quantumCarton
+ const qimg=new Image();qimg.onload=()=>{a2.drawImage(qimg,qx,0,qw,340);tex.needsUpdate=true;requestRedraw()};qimg.src=quantumCarton
  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
  const packets=[],packetUV=[]
  function wrapper(x,y,z,w,h){
@@ -942,9 +944,9 @@ function receiving(e,G){
        for(const t of both)block(x+t*.54,y+.56,z+s*.45,.12,.82,.12,navy,steel,.03)
      }
      for(let i=0;i<6;i++){
-       const t=i*tau/6,p=[x+.585,y+.562,z],q=plus(p,[0,.24*sin(t),.24*cos(t)])
+       const t=i*tau/6,p=[x+.585,y+.562,z],q=addScaled(p,[0,.24*sin(t),.24*cos(t)])
        bar(p,q,.018,paper)
-       for(const s of both)bar(mix(p,q,.63),plus(q,[0,.064*cos(t)*s,-.064*sin(t)*s]),.012,paper)
+       for(const s of both)bar(mix(p,q,.63),addScaled(q,[0,.064*cos(t)*s,-.064*sin(t)*s]),.012,paper)
      }
      badgeZ(x,y+.56,z-.48,.11,-1)
      for(const a of [-1,0,1])for(const b of both){
@@ -1122,7 +1124,7 @@ function receiving(e,G){
      bar(joint,goal,.078,inspect?skin:navy) // coral bare forearms vs jade dark elbow gloves
      orb(...goal,.095,.085,.092,inspect?skin:navy,inspect?shine:steel)
      if(spotter){
-       const tip=plus(goal,[s*.095,.36,0])
+       const tip=addScaled(goal,[s*.095,.36,0])
        bar(goal,tip,.032,gold)
        orb(...tip,.05,.065,.05,sun,cream,6)
        glowDisc(tip[0]+.04,tip[1],tip[2],.24,.24,0,sun,.45)
@@ -1141,9 +1143,9 @@ function receiving(e,G){
        const p=[cx+.02,h+.155,cz+j*.102],q=[cx+.275,h+.44-.045*j*j,cz+j*.18]
        const m=mix(p,q,.48)
        for(const s of both){
-         const r=plus(m,[s*.115,-s*.065,0]),v=plus(m,[0,0,.078*s])
+         const r=addScaled(m,[s*.115,-s*.065,0]),v=addScaled(m,[0,0,.078*s])
          tri(p,r,v,rose,skin,shine);tri(q,r,v,shine,skin,shine)
-         tri(p,r,plus(m,[0,0,-s*.078]),rose,skin,skin);tri(q,r,plus(m,[0,0,-s*.078]),shine,skin,skin)
+         tri(p,r,addScaled(m,[0,0,-s*.078]),rose,skin,skin);tri(q,r,addScaled(m,[0,0,-s*.078]),shine,skin,skin)
        }
      }
    }else if(spotter){
@@ -1161,8 +1163,8 @@ function receiving(e,G){
    for(const j of [-1,0,1]){
      const t=-2.64+j*.76,p=[cx+.264*cos(t),h+.04-.056*j*j,cz+.264*sin(t)]
      orb(...p,.102,.118,.09,paper,cream)
-     orb(...plus(p,[-.066,-.01,-.014]),.052,.068,.069,ink)
-     orb(...plus(p,[-.083,.02,.036]),.025,.024,.025,'#ffffff')
+     orb(...addScaled(p,[-.066,-.01,-.014]),.052,.068,.069,ink)
+     orb(...addScaled(p,[-.083,.02,.036]),.025,.024,.025,'#ffffff')
    }
  }
  handler(-48.9,65.5,true)
@@ -1263,7 +1265,7 @@ function receiving(e,G){
  for(const [x,y] of [[-50.446,2.12],[-50.12,2.42]])drum(x,y,63.92,.1,.2,navy,2,8),drum(x,y,64.03,.055,.04,gold,2,6)
  const lens=ring(-49.775,1.946,64.005,.365,.29,1,14).map(([x,y,z])=>[x,y+.53*(x+49.775),z])
  pipe([...lens,lens[0]],.045,steel)
- pipe([...lens.map(p=>plus(p,[0,-.038,0])),plus(lens[0],[0,-.038,0])],.022,sun) // glowing ring-light underside
+ pipe([...lens.map(p=>addScaled(p,[0,-.038,0])),addScaled(lens[0],[0,-.038,0])],.022,sun) // glowing ring-light underside
  overlay(lens,'#40f2ff',.3)
  // Chunky teal-and-navy barcode pistol scanner + layered cyan laser scan fan hitting the barcode!
  bar([-49.308,1.325,64.943],[-49.308,1.438,64.848],.046,ink)
@@ -1294,7 +1296,7 @@ function receiving(e,G){
  const roll=[[-55.66,1.34,64.298],[-55.66,1.31,64.51],[-55.66,1.12,64.535],[-55.66,.96,64.47]]
  for(let i=1;i<roll.length;i++){
    const a=roll[i-1],b=roll[i]
-   quad(plus(a,[.13,0,0]),plus(a,[-.13,0,0]),plus(b,[-.13,0,0]),plus(b,[.13,0,0]),paper,tone(paper,.86),paper,paper)
+   quad(addScaled(a,[.13,0,0]),addScaled(a,[-.13,0,0]),addScaled(b,[-.13,0,0]),addScaled(b,[.13,0,0]),paper,tone(paper,.86),paper,paper)
  }
  for(const y of [1.26,1.21,1.16,1.08])block(-55.66,y,64.544,.2,.015,.015,ink)
  // Jewel-colored toy train engine lifted clear of the open carton.

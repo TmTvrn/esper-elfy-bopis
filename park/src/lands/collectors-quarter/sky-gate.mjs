@@ -2,7 +2,8 @@
 // ring as tall as the roof is high, with a slow wheel of six lanterns turning in it. A fan of coloured glass opens from each
 // pier over the benches, and a bell hangs from each pier and rings when a train is due.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,flock,act,spin,clock,TOP,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {hero,mover,flock,act,spin,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/hero-models.mjs'
 const X=-4.7,Z=82.15,HALF=3.6,BEAM=TOP+2.95,WY=BEAM+3.42,R=2.35
 const GREEN='#1f6a4d',DEEP='#0f3b38',NIGHT='#2a2a6e',NIGHT2='#4b3aa0',WARM='#ffd98a',TEAL='#66f0df',ROSE='#ff7fae',CREAM='#fff0c8'
 const FAN=['#38c9a4','#ffc25a','#ff7f7c','#8f79f0','#5bc6f2']

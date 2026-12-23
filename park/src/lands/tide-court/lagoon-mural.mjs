@@ -1,6 +1,5 @@
 // North wall of the Agate Lagoon paint shop: a mural of the lagoon at sunrise, drips running down to the skirting, brush marks at
 // the ends, and a last patch that is only drawn, with the ladder still in front of it.
-import * as T from 'three'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
 const X0=-35.35, X1=-26.05, Z=52.06, W=X1-X0, SEA=['#1d2f6f','#1f5f9c','#1fa0b8','#4fd6c8','#b8f5e0'], SKY=['#3a1f66','#7a2f8f','#e0528f','#ff9a5c','#ffd98a']

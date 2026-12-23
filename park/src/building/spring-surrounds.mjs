@@ -3,7 +3,7 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,lit,glass,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {builder} from '../core/lean-builder.mjs'
-import {hash,lerp,leafBlade,bell} from './spring.mjs'
+import {hash,lerp,leafBlade} from './spring.mjs'
 import {fall} from '../render/water.mjs'
 const CZ=28,GOLD='#e8ae48',BRONZE='#8d5a2b',PLUM='#2f2350',VIOLET='#4f3a7d',LILAC='#7d62ad',NIGHT='#171345'
 const rad=d=>d*PI/180

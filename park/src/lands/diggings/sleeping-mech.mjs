@@ -1,7 +1,7 @@
 // Understone: a giant mech asleep along the back wall. Its shell plates are the shelf alcoves, its raised hand points a soft
 // green light at the build table. Coordinates are the plan's.
 import {LANDS} from '../../style/lands.mjs'
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {define,place} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../switchyard/turntable-court.mjs'

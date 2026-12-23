@@ -6,9 +6,10 @@
 // Groups follow the Attic convention ('garden2' by day, 'night2' for lights shown with the Night button) so the level cut works.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {randomAt} from '../../core/random.mjs'
 
 const FY=12.08                                       // Attic floor finish
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+
 const STONE=['#e6d8bb','#d6c39f','#c8b189','#ddcba8'], BRASS='#d9a93c', AMBER='#ffb845'
 const NAVY='#162447', NAVY2='#1f2f58', CORAL='#ff5a45', TURQ='#6fe3e6'
 const MOSS=['#8fb23a','#6f9a2f','#a5c443','#7fa53a']
@@ -108,7 +109,7 @@ export default function build(){
    box(26.508,Y+2.2,lz,.024,.36,1.98,BRASS);box(26.494,Y+2.2,lz,.016,.31,1.92,NAVY)       // flush west plaque on back panel
    sign('Lamp studio',26.484,Y+2.2,lz,1.88,.28,NAVY,-Math.PI/2,'#ff9a86')                 // west face, readable from the Attic plaza
    // star-points in the lacquer (lit): a quiet sky behind the lamp
-   for(let k=0;k<16;k++)put('seed',26.738,Y+.5+rnd(k+2)*2.3,lz-1.4+rnd(k+9)*2.8,.022,.022,.022,k%3?'#9fe9ee':'#ffc4b4',0,0,0,true)
+   for(let k=0;k<16;k++)put('seed',26.738,Y+.5+randomAt(k+2)*2.3,lz-1.4+randomAt(k+9)*2.8,.022,.022,.022,k%3?'#9fe9ee':'#ffc4b4',0,0,0,true)
    // Low navy lacquer table with recessed toe-kick and non-z-fighting brass edge lip.
    blk(lx,Y,lz,1.62,.06,2.52,'#0e1730');blk(lx,Y+.06,lz,1.7,.36,2.6,NAVY2)
    box(lx,y0-.028,lz,1.74,.04,2.64,BRASS)                                       // top at y0-.008: crisp rim, zero table-top z-fighting
@@ -212,7 +213,7 @@ export default function build(){
  {
    const vx=32.7,vz=38.5,vy=Y+.16        // polish2: east end of the camp row (was beside the bonsai, overlapping the Fuzzwick pantry table)
    blk(vx,Y,vz,1.3,.1,1.0,'#9c4524');blk(vx,Y+.1,vz,1.2,.06,.9,'#b4502a')
-   for(let k=0;k<26;k++)put('seed',vx-.5+rnd(k)*1.0,vy+.005,vz-.35+rnd(k+40)*.7,.05+.03*rnd(k+9),.012,.04,k%2?'#c86238':'#a24a28')   // fired-clay grain
+   for(let k=0;k<26;k++)put('seed',vx-.5+randomAt(k)*1.0,vy+.005,vz-.35+randomAt(k+40)*.7,.05+.03*randomAt(k+9),.012,.04,k%2?'#c86238':'#a24a28')   // fired-clay grain
    put('post',vx,vy+.04,vz,.24,.08,.24,'#1f3fb0')                                  // broad rounded foot
    put('round',vx,vy+.34,vz,.33,.3,.33,'#2848c4')                                  // belly
    put('post',vx,vy+.66,vz,.22,.2,.22,'#2848c4')                                   // shoulder, no handles
@@ -259,7 +260,7 @@ export default function build(){
    const top=ty+.46
    // Moss cushions: nestled inside the glazed tray rim and around the outside of the stone well (zero clipping).
    for(const [x,z,s,h] of [[-.66,.34,.24,.16],[-.52,.12,.2,.14],[-.46,-.16,.19,.13],[.85,.1,.19,.13],[.78,.38,.15,.11],[-.34,.62,.18,.11],[-.24,-.28,.16,.1]])
-     put('round',Tx+x,top+h*.32,Tz+z,s,h,s*.85,MOSS[Math.floor(rnd(x*7+z*3)*3.99)])
+     put('round',Tx+x,top+h*.32,Tz+z,s,h,s*.85,MOSS[Math.floor(randomAt(x*7+z*3)*3.99)])
    // Crescent retaining wall (rear half), elliptical stone arc staying strictly inside the oval tray rim; four collared lamps tucked under capstones.
    const wallC=[Tx-.04,Tz-.04],WRx=.76,WRz=.66
    const tang=a=>Math.atan2(cos(a),-sin(a))
@@ -268,7 +269,7 @@ export default function build(){
      const n=6+(c%2),a0=3.56+(c%2)*.07,span=2.18,rx=WRx-.008*c,rz=WRz-.008*c
      for(let k=0;k<n;k++){
        const a=a0+span*(k+.5)/n
-       put('box',wallC[0]+cos(a)*rx,top+.062+c*.128,wallC[1]+sin(a)*rz,.31,.124,.2,STONE[(c+k)%4],0,tangE(a,rx,rz)+.025*(rnd(k+c*9)-.5),0)
+       put('box',wallC[0]+cos(a)*rx,top+.062+c*.128,wallC[1]+sin(a)*rz,.31,.124,.2,STONE[(c+k)%4],0,tangE(a,rx,rz)+.025*(randomAt(k+c*9)-.5),0)
      }
    }
    const bulbs=[]

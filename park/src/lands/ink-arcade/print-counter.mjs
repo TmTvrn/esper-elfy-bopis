@@ -12,6 +12,7 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import ppLogo from '../../../assets/logos/paintpuddle-logo.png?inline'
 import wsLogo from '../../../assets/logos/wavystars-lid.png?inline'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI, TAU=PI*2, L0=ctx.D.levels['0']+.08, G=ctx.D.levels['G']+.08
 
 // A frame places geometry authored around a local origin (front faces -x, lz across) at plan (nx, nz) on floor height y0,
@@ -95,7 +96,7 @@ function decal(f,url,aspect,lxFront,y,lz,w,col=null){
 }
 const loader=new T.TextureLoader(), textures=new Map()
 function texture(url){
- if(!textures.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)}
+ if(!textures.has(url)){const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)}
  return textures.get(url)
 }
 // wavy five-lobed outline: tip radius R, valley 0.56 R (lobe at angle rot, theta from +lx toward +lz), minus a constant radial wall w for the inner edge

@@ -46,7 +46,7 @@ import {finale,finaleOn} from './motion/closing-fireworks.mjs'
 import {turn,turnOn} from './motion/turn-of-the-tide.mjs'
 import {march,marchOn} from './motion/lantern-march.mjs'
 import {worn} from './render/worn-floor.mjs'
-import {HOURS,isNight,dayAt,setSky,paintSky,skyTime,hang} from './render/sky.mjs'
+import {HOURS,isNight,dayAt,setSky,paintSky,skyTime} from './render/sky.mjs'
 import {buildPower,setPower,tickPower,powerAt,regionAt,powerKeys,power} from './render/power.mjs'
 import {night as streetNight} from './style/floors-and-ceilings.mjs'
 import {setup as soundSetup,wire as soundButton,sound,source} from './sound/index.mjs'
@@ -59,6 +59,8 @@ import {PIER,LOOKOUT} from './outdoors/lake.mjs'
 import {prune} from './render/near-spot.mjs'
 import * as T from 'three'
 import {V,kit,structure,spring,site,ctx,cos,sin} from './core/scene-context.mjs'
+import {onRedraw} from './core/redraw.mjs'
+onRedraw(()=>globalThis.study?.draw?.())
 ;(async()=>{ // one function, so the loading bar can paint between the steps; keep new lines inside it
 const step=n=>window.parkStep?.(n)
 await lettering // the park's own letters, before any sign is drawn

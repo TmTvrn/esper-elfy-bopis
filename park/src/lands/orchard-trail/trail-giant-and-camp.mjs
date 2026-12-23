@@ -6,7 +6,7 @@ import {solid,lit,glass,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import * as T from 'three'
 import {Gem,hash,ramp,smooth,lerp,leafBlade,bell} from '../../building/spring.mjs'
-import {mass,shard,SAND,RIDGE,BASALT} from '../../core/rock-geometry.mjs'
+import {mass,shard,RIDGE,BASALT} from '../../core/rock-geometry.mjs'
 const F=12.08,GOLD='#e8ae48',BARK='#7a5238'
 const GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
 // The modules paint every metal part in brass. Here it becomes the metal of the land it stands in; round the spring it stays brass.

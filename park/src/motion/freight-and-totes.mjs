@@ -2,14 +2,15 @@
 // roof, totes and parcels on their way out, the waste capsule and the lifts.
 import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
-import {builder,solid,lit,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {builder,solid,lit,mix,PI,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {machine} from './land-machines.mjs'
 import {TUBES} from '../crew/dock/pack-room.mjs'
 import {REAL} from '../props/back-of-house.mjs'
 import {clearance,LAMPS,LAMP_Y,HOLD,CLEAR} from '../building/freight-crossing.mjs'
+import {clamp} from '../core/math.mjs'
 
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)}
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
 const hash=n=>{const s=Math.sin(n*91.7+17.3)*4758.5453;return s-Math.floor(s)}
 const KINDS=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud']
 const hue=i=>LANDS[KINDS[i%12]].wall[2]

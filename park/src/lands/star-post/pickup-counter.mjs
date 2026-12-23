@@ -2,7 +2,7 @@
 // small guests, a bell to call with; on top the card, stickers and ribbon; behind it an alcove for each size of order.
 // Also the seat corner by the door arch, and the picture on the back of the first toy shelf.
 import {LANDS} from '../../style/lands.mjs'
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
 import {star} from './post-office.mjs'
 import {ctx} from '../../core/scene-context.mjs'

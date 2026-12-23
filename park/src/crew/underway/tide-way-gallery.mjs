@@ -12,6 +12,8 @@ import m13TileRoughUrl from '../../../assets/materials/tide-way/m13-glazed-tile-
 import m13TileNormUrl from '../../../assets/materials/tide-way/m13-glazed-tile-normal-gl-256.png?inline'
 // M13F (#158) Tide Way slip-resistant rubber service apron (256px color field + vertex shading; paired with M13 wall).
 import m13RubberApronUrl from '../../../assets/materials/tide-way/m13-rubber-apron-256.webp?inline'
+import {addScaled} from '../../core/points.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 
 export function tideWay(){
  const y0=ctx.D.levels.B
@@ -31,15 +33,15 @@ export function tideWay(){
  function quad(a,b,c,d,A,B=A,C=B,D=A,k=1){tri(a,b,c,A,B,C,k);tri(a,c,d,A,C,D,k)}
  function gTri(target,a,b,c,A,B=A,C=B,k=1){pointTo(target,a,A,k);pointTo(target,b,B,k);pointTo(target,c,C,k)}
  function gQuad(target,a,b,c,d,A,B=A,C=B,D=A,k=1){gTri(target,a,b,c,A,B,C,k);gTri(target,a,c,d,A,C,D,k)}
- const add=(p,q,r=1)=>p.map((x,i)=>x+r*q[i])
+ 
  const box=(x,y,z,w,h,d,C,lit=false)=>ctx.box(x,y+y0,z,w,h,d,C,0,0,0,lit)
- const rod=(p,q,r,C,lit=false)=>ctx.beam(add(p,[0,y0,0]),add(q,[0,y0,0]),r,C,lit)
+ const rod=(p,q,r,C,lit=false)=>ctx.beam(addScaled(p,[0,y0,0]),addScaled(q,[0,y0,0]),r,C,lit)
  function disk(p,u,v,C,D=C,n=10,k=1){
-   const at=t=>add(add(p,u,cos(t)),v,sin(t))
+   const at=t=>addScaled(addScaled(p,u,cos(t)),v,sin(t))
    for(let i=0;i<n;i++)tri(p,at(i*tau/n),at((i+1)*tau/n),C,D,D,k)
  }
  function gDisk(target,p,u,v,C,D=C,n=10,k=1){
-   const at=t=>add(add(p,u,cos(t)),v,sin(t))
+   const at=t=>addScaled(addScaled(p,u,cos(t)),v,sin(t))
    for(let i=0;i<n;i++)gTri(target,p,at(i*tau/n),at((i+1)*tau/n),C,D,D,k)
  }
  const shade=(x,y,z,w,d,C=ink,D=C,n=10)=>disk([x,y,z],[w,0,0],[0,0,d],C,D,n)
@@ -494,12 +496,12 @@ export function tideWay(){
  const dial=[-25.8,2.13,15.05]
  rod(dial,[-25.55,2.13,15.05],.438,navy)
  for(const [d,r,C,D] of [[.01,.425,bronze,sun],[.018,.375,sun,lemon],[.024,.338,teal,navy],[.032,.292,ice,petrol]]){
-   disk(add(dial,[-d,0,0]),[0,r,0],[0,0,r],C,D,20)
+   disk(addScaled(dial,[-d,0,0]),[0,r,0],[0,0,r],C,D,20)
  }
  for(let i=0;i<15;i++){
-   const p=(f,r)=>add(dial,[-.038,r*sin(f*tau/15),r*cos(f*tau/15)])
+   const p=(f,r)=>addScaled(dial,[-.038,r*sin(f*tau/15),r*cos(f*tau/15)])
    tri(p(i,.27),p(i,.33),p(i+.24,.315),ice,white,lemon)
-   if(i%3===0)disk(add(dial,[-.020,.398*sin(i*tau/15),.398*cos(i*tau/15)]),[0,.022,0],[0,0,.022],white,silver,6)
+   if(i%3===0)disk(addScaled(dial,[-.020,.398*sin(i*tau/15),.398*cos(i*tau/15)]),[0,.022,0],[0,0,.022],white,silver,6)
  }
  tri([-25.86,2.04,15.20],[-25.86,2.37,15.03],[-25.89,2.04,15.03],red,white,pink)
  tri([-25.86,2.04,14.88],[-25.86,2.37,15.02],[-25.89,2.04,15.02],pink,lemon,'#e31d72')
@@ -802,7 +804,7 @@ export function tideWay(){
    tg.computeVertexNormals()
    const tLoader=new T.TextureLoader()
    const loadTile=(url,cs)=>{
-     const t=tLoader.load(url,()=>globalThis.study?.draw?.())
+     const t=tLoader.load(url,requestRedraw)
      t.colorSpace=cs;t.wrapS=T.RepeatWrapping;t.wrapT=T.RepeatWrapping;t.anisotropy=4
      return t
    }
@@ -856,7 +858,7 @@ export function tideWay(){
    ag.setAttribute('uv',new T.Float32BufferAttribute(u,2))
    ag.setAttribute('color',new T.Float32BufferAttribute(c,3))
    ag.computeVertexNormals()
-   const aTex=new T.TextureLoader().load(m13RubberApronUrl,()=>globalThis.study?.draw?.())
+   const aTex=new T.TextureLoader().load(m13RubberApronUrl,requestRedraw)
    aTex.colorSpace=T.SRGBColorSpace;aTex.wrapS=T.RepeatWrapping;aTex.wrapT=T.RepeatWrapping;aTex.anisotropy=4
    const apronMat=new T.MeshStandardMaterial({
      color:'#e4ecf0',map:aTex,

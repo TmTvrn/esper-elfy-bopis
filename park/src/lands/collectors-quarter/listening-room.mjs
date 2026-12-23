@@ -11,14 +11,17 @@ import echoDrum from '../../../assets/logos/echopulse-drum.png?inline'
 import staticBloom from '../../../assets/logos/staticbloom-logo.png?inline'
 import glowWord from '../../../assets/logos/glowclip-wordmark.png?inline'
 import glowDuo from '../../../assets/logos/glowclip-powerduo.png?inline'
+import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
+import {randomAt} from '../../core/random.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI
-const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
-const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
-const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+
+
+
 // imgB45 runtime art (downscaled copies in ./logos/, inlined as data URIs): decoding is asynchronous, so ask the viewer for one more frame on arrival.
 const imgLoader=new T.TextureLoader(),imgTexs=new Map(),imgMats=new Map()
 function imgTex(url){
- if(!imgTexs.has(url)){const t=imgLoader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
+ if(!imgTexs.has(url)){const t=imgLoader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
  return imgTexs.get(url)
 }
 function imgMat(url,side=T.FrontSide){
@@ -36,7 +39,7 @@ export default function build(){
   const part=(k,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
    const [X,Y,Z]=at(u,h,v)
    if(!roll&&!tilt)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
-   else put(k,X,Y,Z,w,hh,d,c,qy(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+   else put(k,X,Y,Z,w,hh,d,c,turnY(ry).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
   }
   // A plane tilted about the u axis at (u0,h0,v0). Plane coords: a along u, b up the slope, c out of the surface.
   // tilt < 0 leans the top away from the shopper (the surface faces up and toward them). pre turns a post or dome to face c.
@@ -45,8 +48,8 @@ export default function build(){
    const P=(a,b,c)=>at(u0+a,h0+b*cs-c*sn,v0+b*sn+c*cs)
    const p=(k,a,b,c,w,hh,d,col,roll=0,lit=false,pre=0)=>{
     const [X,Y,Z]=P(a,b,c)
-    const q=qy(ry).multiply(qx(tilt)).multiply(qz(roll))
-    if(pre)q.multiply(qx(pre))
+    const q=turnY(ry).multiply(turnX(tilt)).multiply(turnZ(roll))
+    if(pre)q.multiply(turnX(pre))
     put(k,X,Y,Z,w,hh,d,col,q,0,0,lit)
    }
    return {P,p}
@@ -67,7 +70,7 @@ export default function build(){
  const G1=group('sound1')
  const Y1=6,FL=Y1+.08
  const tau=PI*2
- const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+ 
  const LIME='#b6ff1f',AMETH='#b050ff',COB='#2a6bff',TAN='#ff8a1f',PINK='#ff5fb8',YEL='#ffd43a',AQUA='#47e4ff',VIO='#b88aff',CORAL='#ff6a52'
  // A flat painted plane in this room (canvas texture, cached by key). ang 0 faces south, like sign().
  const mats=new Map()
@@ -180,15 +183,15 @@ export default function build(){
  for(let i=0;i<20;i++){
   const x=-18.79+i*.58,y=FL+.012
   for(let z=60.2,j=0;z<79.8;j++){
-   const t=Math.min(79.8,z+(j?3.5+rnd(i+j)*1.3:1+3*rnd(i)))
+   const t=Math.min(79.8,z+(j?3.5+randomAt(i+j)*1.3:1+3*randomAt(i)))
    const c=WOOD[(i*3+j*4+(i>>2))%5]
    const row=(u,k)=>[pt([x,y,u],'#652e38',k),pt([x+.009,y,u],'#f5ac70',k),
     pt([x+.023,y,u],c,k),pt([x+.45,y,u],c,k*.89),pt([x+.577,y,u],c,k*.76),pt([x+.58,y,u],'#6e3844',k)]
-   const k=.68+.29*rnd(i+j*4)
+   const k=.68+.29*randomAt(i+j*4)
    join(row(z,.67*k),row(z+.012,k),false)
    join(row(z+.012,k),row(t,k*.76),false)
    for(let s=0;s<5;s++){
-    const xx=x+.06+.44*rnd(27*i+13*j+s),p=z+.11*(t-z)*s
+    const xx=x+.06+.44*randomAt(27*i+13*j+s),p=z+.11*(t-z)*s
     face(pt([xx,y+.002,p],'#622d39',1,0),pt([xx+.012,y+.002,p+.17*(t-z)],'#763337',1,.28),pt([xx+.015,y+.002,p+.48*(t-z)],'#ffbd83',1,0))
    }
    z=t
@@ -234,7 +237,7 @@ export default function build(){
  pool(GX,8.812,GZ,2.15,2.15,'#ffbc3b',.34,24)
  // Pleated absorbers fold out to the former batten line, with amber footlights and rising warm cove wash.
  for(let i=0;i<20;i++){
-  const z=64.1+i*.7,h=8.58+.38*rnd(i)
+  const z=64.1+i*.7,h=8.58+.38*randomAt(i)
   const peak=pt([-18.40,h,z-.06],'#ff9d58'),foot=pt([-18.40,6.24,z+.04],'#ffc24e')
   for(const s of [-1,1]){
    const base=pt([-18.76,6.17,z+s*.35],'#6e243a')
@@ -1150,7 +1153,7 @@ export default function build(){
   }
   // West glowing aqua/violet side acoustic vent & east cartridge dock
   for(const s of [-1,1]){
-   const q=qz(s*.104).multiply(qy(s*PI/2))
+   const q=turnZ(s*.104).multiply(turnY(s*PI/2))
    for(const [v,w,h,d,c] of [[.358,.072,.154,.024,'#a8164f'],[.366,.059,.14,.024,VIO],[.378,.051,.126,.019,'#0467ba'],[.384,.038,.114,.022,AQUA],[.399,.018,.086,.009,'#e2fffd']]){
     put('round',...f.at(s*v,1.061,.038),w,h,d,c,q,0,0,true)
    }
@@ -1646,7 +1649,7 @@ export default function build(){
    mats.set(key,new T.MeshBasicMaterial({map:t,side:T.DoubleSide,transparent:true,alphaTest:.04}))
   }
   const m=new T.Mesh(new T.PlaneGeometry(w,h),mats.get(key));m.position.copy(V(...pl.P(a,b,c)))
-  m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
+  m.quaternion.copy(turnY(f.ry).multiply(turnX(tilt)));G1.add(m)
  }
  // The far side of a display card, seen from Cast Parade: a framed felt board with ringed discs, hooks and coiled leads. P takes across, up, out.
  function cardBack(put3,P,at,w,h0,h1,kind){
@@ -1666,12 +1669,12 @@ export default function build(){
  // Translucent ring of light on a frame plane: torus in the plane's XY, lifted by c.
  function lightRing(f,pl,tilt,a,b,c,rad,tube,col,op){
   const m=new T.Mesh(new T.TorusGeometry(rad,tube,6,72),new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}))
-  m.position.copy(V(...pl.P(a,b,c)));m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
+  m.position.copy(V(...pl.P(a,b,c)));m.quaternion.copy(turnY(f.ry).multiply(turnX(tilt)));G1.add(m)
  }
  // An image plane on a frame plane pl (same placement as tplate): the runtime copy of an approved master, natural aspect, no stretching.
  function iplate(f,pl,tilt,a,b,c,w,h,url){
   const m=new T.Mesh(new T.PlaneGeometry(w,h),imgMat(url,T.DoubleSide));m.position.copy(V(...pl.P(a,b,c)))
-  m.quaternion.copy(qy(f.ry).multiply(qx(tilt)));G1.add(m)
+  m.quaternion.copy(turnY(f.ry).multiply(turnX(tilt)));G1.add(m)
  }
  // ECHO PULSE as redrawn from Local Astra's B4 master (imgB45): a carved copper-wood rim with the ECHO PULSE lettering and cream rope lashings,
  // and a skin of flowing glass ribbons with waveform pulses and THREE touch centres (teal upper right, orange left, magenta lower right), each a
@@ -1968,7 +1971,7 @@ export default function build(){
   }
   // Alternating graphic spines and moulded fronts below the rail.
   for(let i=0;i<7;i++){
-   const u=(i-3)*.375,h=.357+.075*rnd(i),id=i>>1
+   const u=(i-3)*.375,h=.357+.075*randomAt(i),id=i>>1
    const c=packs[i],trim=phones[id][0]
    f.part('box',u,.172+.5*h,0,.339,h,.493,c)
    f.part('box',u,.172+h,0,.34,.025,.497,trim)
@@ -2267,10 +2270,10 @@ export default function build(){
   for(let k=0;k<6;k++){
    const a=k*PI/3+PI/6,px=.17*cos(a),pz=.17*sin(a)
    const [ux,uy,uz]=f.at(px,T0+.04,pz)
-   put('seed',ux,uy,uz,.13,.026,.1,COP,qy(f.ry-a).multiply(qz(.16)),0,0,false)
-   put('seed',ux,uy+.012,uz,.12,.028,.092,IV,qy(f.ry-a).multiply(qz(.16)),0,0,false)
+   put('seed',ux,uy,uz,.13,.026,.1,COP,turnY(f.ry-a).multiply(turnZ(.16)),0,0,false)
+   put('seed',ux,uy+.012,uz,.12,.028,.092,IV,turnY(f.ry-a).multiply(turnZ(.16)),0,0,false)
    const [lx,ly,lz]=f.at(.25*cos(a),T0+.08+.025,.25*sin(a))
-   put('seed',lx,ly,lz,.03,.01,.02,LAMP[k],qy(f.ry-a),0,0,LAMP[k]==='#b56bff')
+   put('seed',lx,ly,lz,.03,.01,.02,LAMP[k],turnY(f.ry-a),0,0,LAMP[k]==='#b56bff')
   }
   // moonstone held by six open copper claws and a copper collar
   f.part('seed',0,T0+.1,0,.1,.085,.1,'#a8c4f0',0,0,true)
@@ -2290,10 +2293,10 @@ export default function build(){
   const cr=f.at(cu,T0+.012,cv)
   put('box',cr[0],cr[1],cr[2],.5,.025,.1,'#1d1620',0,f.ry-wa,0)
   const w0=f.at(cu,T0+.045,cv)
-  put('post',w0[0],w0[1],w0[2],.016,.38,.016,'#d49060',qy(f.ry-wa).multiply(qz(PI/2)))   // brushed copper handle
+  put('post',w0[0],w0[1],w0[2],.016,.38,.016,'#d49060',turnY(f.ry-wa).multiply(turnZ(PI/2)))   // brushed copper handle
   const ends=s=>f.at(cu+s*cos(wa),T0+.045,cv+s*sin(wa))
-  for(const s of [-.1,.1]){const p=ends(s);put('post',p[0],p[1],p[2],.026,.02,.026,COP,qy(f.ry-wa).multiply(qz(PI/2)))}      // two flared collars
-  {const p=ends(-.21);put('seed',p[0],p[1],p[2],.034,.016,.016,'#9b6bff',qy(f.ry-wa),0,0,true)}   // violet amethyst writing tip
+  for(const s of [-.1,.1]){const p=ends(s);put('post',p[0],p[1],p[2],.026,.02,.026,COP,turnY(f.ry-wa).multiply(turnZ(PI/2)))}      // two flared collars
+  {const p=ends(-.21);put('seed',p[0],p[1],p[2],.034,.016,.016,'#9b6bff',turnY(f.ry-wa),0,0,true)}   // violet amethyst writing tip
   {const p=ends(.21);put('seed',p[0],p[1],p[2],.022,.022,.022,'#f6f0ea')}                         // white pearl eraser tip
  }
  // =====================================================================================================

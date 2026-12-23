@@ -24,6 +24,10 @@ import basementLockup from '../../../assets/logos/basement-ufo-lockup.jpg?inline
 import blinkInsert from '../../../assets/logos/blinkcase-insert.jpg?inline'
 import badAppleArch from '../../../assets/logos/prevf4-badapple-arch.png?inline'
 import charmInset from '../../../assets/logos/prevn37-charmstorm-inset.jpg?inline'
+import {roundedRectPath} from '../../core/canvas.mjs'
+import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
+import {aroundCircle} from '../../core/lists.mjs'
+import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI
 // Preview toggles (claude/art-preview): set false to restore the original blockout.
 const PREV_F4=true    // F4 Bad Apple print in the arch (false = the old pending-face panel)
@@ -44,7 +48,7 @@ function canvasMat(key,cw,ch,draw){
 const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,Arial,sans-serif'
 // a tiny seeded generator so the confetti and fuzz are the same on every build
 function rng(seed){let s=seed;return()=>((s=(s*16807)%2147483647)/2147483647)}
-function round(a,x,y,w,h,r){a.beginPath();a.moveTo(x+r,y);a.arcTo(x+w,y,x+w,y+h,r);a.arcTo(x+w,y+h,x,y+h,r);a.arcTo(x,y+h,x,y,r);a.arcTo(x,y,x+w,y,r);a.closePath()}
+
 
 // #37 CHARMSTORM: ten letter charms on a pink cord, each a different finish (confetti, fuzz, gel, chrome, glitter, studs,
 // a bead stack with a heart, a star, a green check, polka dots).
@@ -56,7 +60,7 @@ function charmstormLetters(a,cw,ch){
   const cx=sw/2,cy=ch*.56
   const fill=['#f06bb0','#9a5fe0','#3ad6d0','#c9d2e4','#ffd21a','#ff5aa8','#ff9a3c','#ff5aa8','#7ee02a','#ffd21a'][i]
   if(i===6){                                    // T = bead stack with a heart
-   for(const [y,col] of [[.2,'#3ad6d0'],[.42,'#ff9a3c'],[.64,'#3ad6d0'],[.84,'#ff9a3c']]){b.fillStyle=col;round(b,sw*.2,ch*y,sw*.6,ch*.17,ch*.07);b.fill()}
+   for(const [y,col] of [[.2,'#3ad6d0'],[.42,'#ff9a3c'],[.64,'#3ad6d0'],[.84,'#ff9a3c']]){b.fillStyle=col;roundedRectPath(b,sw*.2,ch*y,sw*.6,ch*.17,ch*.07);b.fill()}
    b.fillStyle='#ff2f8a';b.beginPath();b.arc(cx-sw*.07,ch*.5,sw*.1,0,PI*2);b.arc(cx+sw*.07,ch*.5,sw*.1,0,PI*2);b.fill()
    b.beginPath();b.moveTo(cx-sw*.16,ch*.53);b.lineTo(cx+sw*.16,ch*.53);b.lineTo(cx,ch*.7);b.fill()
   }else{
@@ -83,7 +87,7 @@ function studioTiles(a,cw,ch){
  const cols=['#fff4e0','#ff9a3c','#8b3fc4','#3ad6d0','#ffd21a','#fff4e0'],ink=['#ff2f8a','#ffffff','#ffd21a','#ffffff','#8b3fc4','#ff2f8a']
  const sw=cw/6
  for(let i=0;i<6;i++){
-  a.fillStyle=cols[i];round(a,i*sw+sw*.07,ch*.14,sw*.86,ch*.84,ch*.14);a.fill()
+  a.fillStyle=cols[i];roundedRectPath(a,i*sw+sw*.07,ch*.14,sw*.86,ch*.84,ch*.14);a.fill()
   a.fillStyle=ink[i];a.font=`900 ${ch*.68}px ${FONT}`;a.textAlign='center';a.textBaseline='middle';a.fillText('STUDIO'[i].toLowerCase(),i*sw+sw/2,ch*.58)
   a.strokeStyle='#cfd6e2';a.lineWidth=4;a.beginPath();a.arc(i*sw+sw/2,ch*.07,ch*.06,0,PI*2);a.stroke()
  }
@@ -131,8 +135,8 @@ function chainsaw(a,cw,ch){
 }
 // #79 BOHEMIAN BLENDS: wide groovy serif with an iridescent run of violet, rose, orange and gold. Lettering only.
 function bohemian(a,cw,ch){
- a.fillStyle='#3a0f2a';round(a,0,0,cw,ch,ch*.12);a.fill()
- a.strokeStyle='#e8b43a';a.lineWidth=5;round(a,ch*.06,ch*.06,cw-ch*.12,ch-ch*.12,ch*.08);a.stroke()
+ a.fillStyle='#3a0f2a';roundedRectPath(a,0,0,cw,ch,ch*.12);a.fill()
+ a.strokeStyle='#e8b43a';a.lineWidth=5;roundedRectPath(a,ch*.06,ch*.06,cw-ch*.12,ch-ch*.12,ch*.08);a.stroke()
  a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
  for(const [txt,y,size] of [['BOHEMIAN',.32,.36],['BLENDS',.73,.36]]){
   a.save();a.translate(cw/2,ch*y);a.scale(1.18,1)
@@ -200,7 +204,7 @@ function bohemianSpiral(a,cw,ch){
 }
 // #358 STATIC BLOOM: chrome italic STATIC crossed by a red neon line, lime bubble Bloom, and the comet (coral bead, three lime trails) on a navy patch.
 function staticLogo(a,cw,ch){
- round(a,10,10,cw-20,ch-20,70);a.fillStyle='#0a1030';a.fill();a.lineWidth=12;a.strokeStyle='#ff2a5a';a.stroke()
+ roundedRectPath(a,10,10,cw-20,ch-20,70);a.fillStyle='#0a1030';a.fill();a.lineWidth=12;a.strokeStyle='#ff2a5a';a.stroke()
  a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
  a.font=`italic 900 ${ch*.3}px ${FONT}`
  const g=a.createLinearGradient(0,ch*.2,0,ch*.5);g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#aeb6c2');g.addColorStop(1,'#e4e8ee')
@@ -217,12 +221,12 @@ function nameWord(str,fg){return (a,cw,ch)=>{a.font=`900 ${ch*.7}px ${FONT}`;a.f
 export default function build(){
  const {put,sign,group}=ctx
  group(GROUP)
- const qy=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),a)
- const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
- const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+ 
+ 
+ 
 
  const loader=new T.TextureLoader(),texs=new Map()
-const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?.draw?.());t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
+const tex=url=>{if(!texs.has(url)){const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
 // A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 east, anticlockwise to north).
  // u runs left to right as seen from outside, h is height above fy, v is out of the face.
  function frame(cx,fy,cz,th){
@@ -231,7 +235,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   const part=(k,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
    const [X,Y,Z]=at(u,h,v)
    if(!roll&&!tilt)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
-   else put(k,X,Y,Z,w,hh,d,c,qy(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+   else put(k,X,Y,Z,w,hh,d,c,turnY(ry).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
   }
   const box=(u,h,v,w,hh,d,c,roll=0,lit=false)=>part('box',u,h,v,w,hh,d,c,roll,0,lit)
   const ball=(u,h,v,w,hh,d,c,lit=false,kind='seed',roll=0)=>part(kind,u,h,v,w,hh,d,c,roll,0,lit)
@@ -1550,7 +1554,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
   }
   const tri=(a,b,c,A,B=A,C=A,k=1)=>{vert(a,A,k);vert(b,B,k);vert(c,C,k)}
   const quad=(a,b,c,d,A,B=A,C=B,D=A,k=1)=>{tri(a,b,c,A,B,C,k);tri(c,d,a,C,D,A,k)}
-  const loop=(n,pt)=>Array.from({length:n},(_,i)=>pt(i*tau/n,i))
+  
   const disc=(p,r,c)=>r.forEach((a,i)=>tri(p,a,r[(i+1)%r.length],c))
   const band=(r,s,A,B=A,facets=false)=>r.forEach((a,i)=>{
    const j=(i+1)%r.length,k=facets ? .80+.16*cos((i+.5)*tau/r.length-1.45)+.04*sin(i*4) : 1
@@ -1561,7 +1565,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    return [x+u*cos(a)+l*sin(a),y+h*cos(b)-d*sin(b),z-u*sin(a)+l*cos(a)]
   }
   const table=(x,y,z)=>(u,h,d=0)=>[x+u,y+d,z-h]
-  const oval=(f,w,h,z=0,n=12)=>loop(n,t=>f(w*cos(t),h*sin(t),z))
+  const oval=(f,w,h,z=0,n=12)=>aroundCircle(n,t=>f(w*cos(t),h*sin(t),z))
   const rect=(f,w,h,z,r)=>[[-w+r,-h],[w-r,-h],[w,-h+r],[w,h-r],[w-r,h],[-w+r,h],[-w,h-r],[-w,-h+r]].map(([u,v])=>f(u,v,z))
   const panel=(f,w,h,z,r,C,K,C2=C)=>{
    const a=rect(f,w,h,0,r),b=rect(f,w,h,z-.006,r),d=rect(f,w-.006,h-.006,z,r)
@@ -1598,7 +1602,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
     axis??=Math.abs(dir.z)>.85?new T.Vector3(1,0,0):new T.Vector3(0,0,1)
     axis.addScaledVector(dir,-axis.dot(dir)).normalize()
     const cross=new T.Vector3().crossVectors(dir,axis),r=pts[i][3],C=pts[i][4]
-    const next=loop(n,t=>p.clone().addScaledVector(axis,r*cos(t+i*twist)).addScaledVector(cross,r*sin(t+i*twist)).toArray())
+    const next=aroundCircle(n,t=>p.clone().addScaledVector(axis,r*cos(t+i*twist)).addScaledVector(cross,r*sin(t+i*twist)).toArray())
     if(!prev||i===path.length-1)disc(p.toArray(),next,C)
     if(prev){
      if(paint)prev.forEach((a,k)=>{
@@ -1776,7 +1780,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    for(let j=0;j<=2*(profiles.length-1);j++){
     const t=j/2,i=Math.floor(t)
     const [y,z,r,tilt]=profiles[i].map((a,k)=>j%2?(a+profiles[i+1][k])*.5:a)
-    const ring=loop(N,a=>{
+    const ring=aroundCircle(N,a=>{
      let radius=r
      for(const [u,v,h,w,d] of pockets){
       const q=2*(1-cos(a-u))/(w*w)+((t-v)/d)**2
@@ -1885,7 +1889,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    panel(f,.206,.337,.056,.071,0x1d1338,black,colour)
    const a=oval(f,.180,.305,.058,24),b=oval(f,.160,.279,.074,24)
    band(a,b,colour,white,true)
-   const socket=loop(24,t=>{
+   const socket=aroundCircle(24,t=>{
     const w=1+.14*cos(5*t+.6)-.12*sin(t)
     return f(.118*w*cos(t),.188*w*sin(t),.084)
    })
@@ -1982,7 +1986,7 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    const l=s===1 ? .80 : 1.02
    let prev
    for(const [u,h,r,C] of [[.171,-.021,.060,violet],[.255,.002,.086,amber],[.294,.021,.100,lime],[.34,.047,.104,coral],[.386,.064,.096,honey],[.426,.076,.078,magenta],[.458,.072,.040,cream],[.467,.069,.004,white]]){
-    const next=loop(8,t=>head(s*(.171+(u-.171)*(s===1 ? .58 : 1)),h*l+r*l*cos(t)+(s<0 ? .039 : 0),.009+r*.59*sin(t)+(s===1 ? .59 : -.24)*(u-.2)))
+    const next=aroundCircle(8,t=>head(s*(.171+(u-.171)*(s===1 ? .58 : 1)),h*l+r*l*cos(t)+(s<0 ? .039 : 0),.009+r*.59*sin(t)+(s===1 ? .59 : -.24)*(u-.2)))
     if(prev)band(prev,next,C,C,true)
     prev=next
    }
@@ -2197,9 +2201,9 @@ const tex=url=>{if(!texs.has(url)){const t=loader.load(url,()=>globalThis.study?
    // Three paper-thin glossy iridescent goo-drip puddles tucked right against the sump base (strictly out of walk lanes)
    for(const [px,pz,pr,cA,cB] of [[1.15,1.42,.15,lime,emerald],[.52,1.74,.13,magenta,violet],[1.72,.82,.12,cyan,teal]]){
     const pf=table(px,.018,pz)
-    const pRim=loop(10,t=>{const w=1+.18*sin(3*t+.5);return pf(pr*w*cos(t),pr*w*sin(t),0)})
+    const pRim=aroundCircle(10,t=>{const w=1+.18*sin(3*t+.5);return pf(pr*w*cos(t),pr*w*sin(t),0)})
     disc(pf(0,0,.005),pRim,cA)
-    const pIn=loop(10,t=>{const w=.56+.12*cos(3*t);return pf(pr*w*cos(t),pr*w*sin(t),.007)})
+    const pIn=aroundCircle(10,t=>{const w=.56+.12*cos(3*t);return pf(pr*w*cos(t),pr*w*sin(t),.007)})
     disc(pf(0,0,.009),pIn,cB)
     egg([px-.02,.026,pz+.02],pr*.22,.006,pr*.16,white,ice,cA,4)
    }
