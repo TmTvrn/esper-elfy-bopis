@@ -54,6 +54,36 @@ export const WORLD = {
   },
   // three, two, one, go
   count: (ac, out, t, {go = false}) => glass(ac, out, t, note(go ? 10 : 5, go ? 1 : 0), {peak: 0.2, d: go ? 0.8 : 0.18}),
+  // a personal best: a little fanfare up the scale, and the top note held
+  best(ac, out, t) {
+    for (const [degree, late] of [[0, 0], [2, 0.09], [3, 0.18], [5, 0.32]])
+      glass(ac, out, t + late, note(degree, 1), {peak: 0.13, d: 0.3})
+    for (const degree of [7, 10]) glass(ac, out, t + 0.46, note(degree, 1), {peak: 0.11, d: 0.9})
+    return t + 1.4
+  },
+  // a run or a round is over
+  finish(ac, out, t) {
+    glass(ac, out, t, note(3, 1), {peak: 0.14, d: 0.25})
+    return glass(ac, out, t + 0.13, note(5, 1), {peak: 0.16, d: 0.6})
+  },
+  // the wind-up toy runs down: two last ticks, slower
+  stop(ac, out, t) {
+    drop(ac, out, t, note(3), {peak: 0.14, d: 0.06, up: 0.8})
+    return drop(ac, out, t + 0.22, note(0), {peak: 0.11, d: 0.1, up: 0.7})
+  },
+  // a hollow knock; force 0..1 is how hard
+  barrel(ac, out, t, {force = 0.6}) {
+    const k = 0.4 + 0.6 * force
+    hiss(ac, out, t, {f: 900, q: 2, peak: 0.12 * k, a: 0.002, d: 0.04})
+    tone(ac, out, t, {f: 168, to: 126, type: 'triangle', peak: 0.3 * k, a: 0.003, d: 0.26})
+    return tone(ac, out, t, {f: 262, to: 208, peak: 0.12 * k, a: 0.003, d: 0.18})
+  },
+  // into the puddle
+  mud(ac, out, t) {
+    hiss(ac, out, t, {f: 1500, to: 280, q: 1.4, type: 'lowpass', peak: 0.26, a: 0.008, d: 0.24})
+    for (let i = 0; i < 5; i++) drop(ac, out, t + 0.07 + i * 0.045, 190 + ((i * 97) % 230), {peak: 0.09, d: 0.05, up: 2})
+    return t + 0.36
+  },
   step(ac, out, t, {soft = 1, side = 0}) {
     hiss(ac, out, t, {f: 380 + side * 60, type: 'lowpass', peak: 0.11 * soft, a: 0.003, d: 0.055})
     return hiss(ac, out, t + 0.012, {f: 2400 + side * 300, q: 2, peak: 0.022 * soft, a: 0.002, d: 0.035})
