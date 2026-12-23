@@ -48,4 +48,5 @@ export const KINDS = {
   spree: 'spree', // {state: 'ready'|'go'|'horn'|'over', left}
   grab: 'grab', // {key, value}
   say: 'say', // {text, tone} words with nothing else to them
+  play: 'play', // {cue, value?} something on a break made a noise
 }
