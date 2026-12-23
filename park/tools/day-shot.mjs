@@ -3,6 +3,7 @@
 //   node tools/day-shot.mjs out.jpg --lab wrist                  src/shift/wrist/lab.mjs alone (seconds)
 //   --do "js"      runs in the page first; w is study.work, day the running day. May be async. Its result is printed.
 //   --file f.mjs   the same from a file: export default async page => {...} with Playwright's page
+//   --card         stay on the clock-in card (otherwise its button is pressed and the day runs)
 //   --mode day     which kind of shift; --seconds 3 to let it run before the picture; --size 1280x720; --scale 1; --query "&eye=1.05"
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
@@ -24,6 +25,11 @@ try {
       if (!name) {
         await page.waitForFunction(() => window.study?.work, null, {timeout: 240e3, polling: 400})
         await page.evaluate(m => void study.work.start(m), mode)
+        // The card at the start holds the clock and the picture until its button is pressed.
+        if (mode === 'day' && !rest.includes('--card')) {
+          const go = page.getByRole('button', {name: /^Clock in/})
+          await go.click({timeout: 60e3}).catch(() => console.error('No clock-in card came up.'))
+        }
       } else await wait(800)
       await wait(1000 * opt('seconds', 2))
       if (opt('do'))
