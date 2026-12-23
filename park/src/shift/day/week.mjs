@@ -3,13 +3,14 @@ import {CREW, EARNED, PLAN, WEEK} from './day-plan.mjs'
 
 export const STEPS = ['', 'Verbal warning', 'Written warning', 'Final warning', 'Let go']
 
-/** A fresh Monday. `was` is the week before it: keys, tools and friends carry over, the rest does not. */
+/** A fresh Monday. `was` is the week before it: keys, tools and friends carry over. `saved` are seconds earned for a spree not yet run. */
 export function newWeek(was) {
   return {
     number: (was?.number || 0) + 1,
     day: 0,
     writeUps: 0,
     spree: 0,
+    saved: was?.saved || 0,
     keys: was?.keys || [],
     tools: was?.tools || [],
     gifts: was?.gifts || [],
@@ -44,6 +45,7 @@ export function weekAfter(week, summary) {
       crew: summary.moods,
       scores: [...week.scores, summary.score],
     }
-  if (summary.letGo || next.day >= WEEK.length) return newWeek(next)
+  if (summary.letGo) return newWeek(next)
+  if (next.day >= WEEK.length) return newWeek({...next, saved: next.spree})
   return next
 }
