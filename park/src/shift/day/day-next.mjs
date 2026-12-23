@@ -43,7 +43,7 @@ export class DayNext extends DayHands {
   urgent(c) {
     const s = this.stage(c.order.parts[0].temp),
       away = Math.hypot(s.x - this.me.x, s.z - this.me.z) / 5 + (this.me.l === '0' ? 0 : 20)
-    return this.waited(c) > PLAN.car.onTime - 30 - away
+    return this.waited(c) > PLAN.car.onTime + (c.order.theirs ? 20 : 0) - away
   }
   nextWithBags() {
     const all = [this.hand.order, ...this.hand.more],

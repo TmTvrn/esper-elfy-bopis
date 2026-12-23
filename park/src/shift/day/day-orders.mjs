@@ -175,6 +175,10 @@ export class DayOrders extends Shift {
     this.orders.push(o)
     this.atWork = true
     this.stats.taken++
+    if (this.trip.length > this.stats.fullest) {
+      this.stats.fullest = this.trip.length
+      this.stats.fullestAt = this.t
+    }
     this.tell('taken', {order: o, tote: i})
   }
   // ---- the line you are on ----
@@ -547,9 +551,14 @@ export class DayOrders extends Shift {
         o.tote = -1
         o.state = 'staged'
         o.stagedAt = this.t
+        this.howFast(o)
       }
       this.tell('staged', {order: o, temp})
     }
+  }
+  howFast(o) {
+    const secs = Math.round(this.t - o.taken)
+    if (secs < (this.fastest?.secs ?? 75)) this.fastest = {t: this.t, clock: this.clock(), guest: o.guest, secs}
   }
   /** An order the others picked and packed: right, complete, and on the shelf. */
   fromTheOthers() {

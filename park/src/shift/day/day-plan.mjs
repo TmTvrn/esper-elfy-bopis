@@ -1,5 +1,6 @@
 // Every number of a working day, and the five days of the week. Seconds are seconds of play.
 // The rules read this and hold no numbers of their own; docs/game-day.md says what they are for.
+import {PEOPLE} from '../crew-life/people.mjs'
 
 export const PHASES = [
   {id: 'morning', name: 'Morning', secs: 210, from: 8, to: 11},
@@ -19,6 +20,7 @@ export const PLAN = {
   // From pulling in: tapping, cross, leaving, gone.
   car: {tapping: 60, cross: 105, leaving: 130, gone: 150, sorry: 45, onTime: 75},
   sorries: 3,
+  chat: {again: 45, praise: 3, answer: 60}, // seconds between remarks on how you do; good orders in a row for praise; seconds to answer
   runner: {notice: 4, out: 24, back: 14},
   cover: {again: 100, least: 0.68, late: 38}, // someone who likes you takes a car you will not reach
   call: {again: 55, least: 0.45},
@@ -36,7 +38,8 @@ export const PLAN = {
   // What management thinks. Praise counts for less the higher the score already is; blame always counts.
   smile: {
     start: 68,
-    handed: 4.5,
+    unfinished: -4,
+    handed: 4.2,
     flash: 3,
     slow: -2,
     cross: -4,
@@ -78,15 +81,8 @@ export const TROUBLE = {
   falls: 0.55, // how often a loose box comes off in a knock
 }
 
-/** The people you work with. crew-life/ draws them and gives them more to say. */
-export const CREW = [
-  {id: 'brightly', name: 'Quill', role: 'Shift manager', boss: true},
-  {id: 'gutter', name: 'Moss', role: 'Picker'},
-  {id: 'pim', name: 'Tikka', role: 'Runner'},
-  {id: 'pell', name: 'Pim', role: 'Runner'},
-  {id: 'ottaline', name: 'Orrin', role: 'Stock control'},
-  {id: 'desk', name: 'Bell', role: 'Packing bench'},
-]
+/** The people you work with. Who they are is in crew-life/people.mjs; here is only what the rules need. */
+export const CREW = Object.entries(PEOPLE).map(([id, {name, role}]) => ({id, name, role, boss: id === 'brightly'}))
 
 // offers: seconds into the phase when an order comes in; flash: the same, in a hurry;
 // theirs: when an order the others picked is on the shelf and its guest is about to come.
@@ -108,13 +104,13 @@ export const WEEK = [
     flash: {midday: [62], rush: [54, 146]},
     theirs: {morning: [118], midday: [48, 104], rush: [34, 68, 118, 160, 200], closing: [8]},
     notes: [
-      ['morning', 1, 'brightly', 'Welcome. Your score is on your wrist. It is always on your wrist.'],
-      ['morning', 34, 'gutter', 'Shelf signs have a letter and a number. So do the lines on your cuff. That is the whole trick.'],
+      ['morning', 1, 'brightly', 'Welcome, star! Your score is on your wrist. It is always on your wrist.'],
+      ['morning', 34, 'gutter', 'Shelf signs have a letter and a number. So do the lines on your cuff. That is all of it. Welcome.'],
       ['midday', 38, 'pim', 'Two cars and one of me. Shout if you can spare your legs.'],
-      ['midday', 96, 'pell', 'I left my lunch in the Attic. Could you take my next car?', 'cover'],
-      ['rush', 1, 'brightly', 'This is what we call a brisk afternoon.'],
-      ['rush', 100, 'gutter', 'My cart is full to the lid. Take one of mine?', 'order'],
-      ['closing', 2, 'desk', 'Last ones. Then we go home.'],
+      ['midday', 96, 'pell', 'I left my lunch in the Attic. High up. Could you cover the cars a minute?', 'cover'],
+      ['rush', 1, 'brightly', 'And here comes the afternoon! I love the afternoon. I watch it from upstairs.'],
+      ['rush', 100, 'gutter', 'Cart is full to the lamp. Take one of mine?', 'order'],
+      ['closing', 2, 'desk', 'Last ones. Then all four of us go home.'],
     ],
   },
   {
@@ -131,11 +127,11 @@ export const WEEK = [
     flash: {midday: [50], rush: [44, 140]},
     theirs: {morning: [70, 140], midday: [40, 52, 110], rush: [30, 60, 72, 118, 156, 196], closing: [6]},
     notes: [
-      ['morning', 1, 'brightly', 'Pim has called in happy. That is not a kind of sick, but here we are.'],
-      ['morning', 60, 'desk', 'Anything cold: straight to me. The slush does not wait.'],
-      ['midday', 30, 'pim', 'My knees would like a word. Could you do my next car?', 'cover'],
-      ['rush', 90, 'ottaline', 'Stock control has more than the shelves do. Just saying.'],
-      ['rush', 104, 'gutter', 'I have one too many. Yours?', 'order'],
+      ['morning', 1, 'brightly', 'Pell-Pell has called in happy! That is not a kind of sick. I checked.'],
+      ['morning', 60, 'desk', 'Anything cold comes straight to us. Three of us are patient. The slush is not.'],
+      ['midday', 30, 'pim', 'My knees want a word with me. Cover the cars a minute?', 'cover'],
+      ['rush', 90, 'ottaline', 'Shelf empty? Stock control usually is not. Count the bins.'],
+      ['rush', 104, 'gutter', 'One too many for one lamp. Yours?', 'order'],
     ],
   },
   {
@@ -158,9 +154,9 @@ export const WEEK = [
       closing: [4, 14],
     },
     notes: [
-      ['morning', 1, 'brightly', 'Tikka is off. Today the bags are yours. The scooter is by the staging shelves.'],
-      ['morning', 50, 'desk', 'Two bags at a time. Read the codes. I once gave a drum kit to a librarian.'],
-      ['rush', 84, 'gutter', 'I am stuck behind a parade. Could you pick one?', 'order'],
+      ['morning', 1, 'brightly', 'Pim is off today, so the bags are all yours! The scooter is on the crew side. Exciting!'],
+      ['morning', 50, 'desk', 'Two bags at a time. Read the codes. One of us once gave a drum kit to a librarian.'],
+      ['rush', 84, 'gutter', 'Stuck behind a parade. It has a second half. Pick one for me?', 'order'],
     ],
   },
   {
@@ -169,19 +165,19 @@ export const WEEK = [
     line: 'Short-staffed',
     crew: ['brightly', 'pim', 'desk'],
     runners: ['pim'],
-    leaves: {id: 'pim', phase: 'rush', at: 70},
-    slack: 1,
+    leaves: {id: 'pim', phase: 'rush', at: 96},
+    slack: 1.12,
     levels: {morning: '01', midday: '012', rush: '012', closing: '01'},
     lines: [1, 3],
     cold: 0.18,
-    offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 44, 88, 100, 140, 170], closing: []},
+    offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 50, 96, 108, 158], closing: []},
     flash: {morning: [140], midday: [40], rush: [30, 120]},
-    theirs: {morning: [80], midday: [70], rush: [58, 112, 170], closing: []},
+    theirs: {morning: [80], midday: [70], rush: [58, 128], closing: []},
     notes: [
-      ['morning', 1, 'brightly', 'Three of us. Think of it as an intimate team.'],
-      ['midday', 12, 'desk', 'You cannot save them all. Save the ones who are here.'],
-      ['rush', 66, 'pim', 'My ride is here. I am so sorry. Truly. Bye.'],
-      ['closing', 2, 'brightly', 'I have seen worse. I have not seen much worse.'],
+      ['morning', 1, 'brightly', 'Just a few of us today. Think of it as an intimate team!'],
+      ['midday', 12, 'desk', 'You cannot save them all. We voted. Save the ones who are here.'],
+      ['rush', 92, 'pim', 'My ride is here. I am so sorry. I left you my chalk. Bye.'],
+      ['closing', 2, 'brightly', 'I have seen worse days! Not many. I keep a list.'],
     ],
   },
   {
@@ -198,13 +194,23 @@ export const WEEK = [
     flash: {morning: [70], midday: [34, 104], rush: [26, 64, 110, 150]},
     theirs: {morning: [30, 38, 110, 150], midday: [10, 20, 74, 82], rush: [6, 14, 22, 58, 66, 98, 106, 140, 148, 182], closing: [3, 8]},
     notes: [
-      ['morning', 1, 'brightly', 'Spree tonight. Work first. In that order.'],
-      ['midday', 60, 'pell', 'Swap you a doughnut for a car?', 'cover'],
-      ['rush', 1, 'gutter', 'Here it comes. Nice knowing you.'],
-      ['rush', 96, 'gutter', 'Help. One of mine. Please.', 'order'],
-      ['closing', 2, 'desk', 'Leave the cart where it is. You will want it later.'],
+      ['morning', 1, 'brightly', 'The spree is tonight! Work is first. I made a chart.'],
+      ['midday', 60, 'pell', 'A doughnut for a minute off the cars?', 'cover'],
+      ['rush', 1, 'gutter', 'Here it comes. Nice knowing you. It goes in the jar.'],
+      ['rush', 96, 'gutter', 'Help. One of mine. Please. The lamp is flickering.', 'order'],
+      ['closing', 2, 'desk', 'Leave the cart where you can find it. You will want it later.'],
     ],
   },
+]
+
+/** When the crew say something of their own, from crew-life/lines-messages.mjs: [phase, second, moment]. */
+export const CHATTER = [
+  ['morning', 16, 'morning'],
+  ['morning', 150, 'nudge'],
+  ['midday', 72, 'favor'],
+  ['break', 3, 'lunch'],
+  ['rush', 48, 'nudge'],
+  ['closing', 14, 'closing'],
 ]
 
 /** What a finished day brings, by weekday: keys open doors, tools are yours from the next day on. ways/ draws them. */

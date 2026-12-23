@@ -34,7 +34,7 @@
 import {createDriver} from '../drive/index.mjs'
 import {near} from '../sim/work-terms.mjs'
 import {DayNext} from './day-next.mjs'
-import {EARNED, PHASES, PLAN, WEEK} from './day-plan.mjs'
+import {CHATTER, EARNED, PHASES, PLAN, WEEK} from './day-plan.mjs'
 import {ended, liters} from './day-orders.mjs'
 import {openSave} from './save.mjs'
 import {STEPS, weekAfter, writeUpsAfter} from './week.mjs'
@@ -161,6 +161,7 @@ export class Day extends DayNext {
     list('theirs', () => this.fromTheOthers())
     for (const [phase, s, who, text, favour] of plan.notes)
       if (phase === id) this.in(s, () => (favour ? this.favour(who, text, favour) : this.person(who).here && this.hear(who, text)))
+    for (const [phase, s, moment] of CHATTER) if (phase === id) this.in(s, () => this.chat(moment))
     if (plan.second?.phase === id) this.in(0, () => this.runners.push(this.runner(plan.second.id)))
     if (plan.leaves?.phase === id) this.in(plan.leaves.at, () => this.leave(plan.leaves.id))
     if (id === 'break') this.breakBegins()
@@ -215,6 +216,7 @@ export class Day extends DayNext {
     const c = this.choice
     if (c && !near(this.me, c.at.l, c.at.stand, 2.6)) this.choice = null
     this.tickRunners()
+    this.tickWords()
     if (this.phaseId !== 'break') this.work60(d)
     if (this.t - this.phaseFrom >= this.phaseNow.secs) {
       if (this.phaseId === 'closing') this.lastMinutes()
@@ -267,7 +269,13 @@ export class Day extends DayNext {
       // What is on the staging shelf is safe there until morning. What nobody finished is not.
       if (ended(o)) continue
       if (o.state === 'staged' && o.car?.state !== 'in') this.night(o)
-      else this.lose(o, 'late', `${o.guest}’s order was still here when the lights went out`)
+      else
+        this.lose(
+          o,
+          'late',
+          `${o.guest}’s order was still here when the lights went out`,
+          o.car?.state === 'in' ? undefined : PLAN.smile.unfinished,
+        )
     }
     if (this.hand?.type === 'item') this.putBack()
     this.hand = null

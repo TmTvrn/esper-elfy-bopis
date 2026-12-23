@@ -131,7 +131,9 @@ function handView(day) {
 
 function cartView(day) {
   const c = day.cart,
-    room = c.totes.map(o => (o ? Math.min(1, o.bag.reduce((n, b) => n + (b.loose || b.tube ? 0 : liters(day.by.get(b.key))), 0) / PLAN.tote) : 0)),
+    room = c.totes.map(o =>
+      o ? Math.min(1, o.bag.reduce((n, b) => n + (b.loose || b.tube ? 0 : liters(day.by.get(b.key))), 0) / PLAN.tote) : 0,
+    ),
     {loose} = day,
     zone = day.world.roomAt(c.l, c.x, c.z)
   return {
@@ -191,7 +193,7 @@ export function viewOf(day) {
       name: day.person(m.from)?.name || m.from,
       text: m.text,
       t: m.t,
-      ...(m.reply && {id: m.id, reply: m.reply}),
+      ...(m.reply && {id: m.id, reply: m.reply.map(({id, label}) => ({id, label}))}),
     })),
     spree: day.week.spree + day.spree,
     prompt: here && {verb: here.verb, text: here.text},

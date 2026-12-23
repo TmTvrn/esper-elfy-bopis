@@ -60,10 +60,11 @@ export class DayBot {
     const free = d.cart.totes.filter(o => !o).length,
       fresh = !d.cart.totes.some(o => o && (o.state === 'packed' || d.open(o).length < o.lines.length)),
       m = d.messages.find(m => m.reply)
-    if (m) d.act('reply', this.skill.kind ? 'yes' : 'no')
+    if (m && d.t - m.t > 3) d.act('reply', this.skill.kind ? 0 : m.reply.length - 1)
     for (const o of d.offers.slice()) {
       const room = 4 - d.cart.totes.filter(o => !o).length < this.skill.greed
-      if (o.flash ? free > 0 && this.skill.care > 0.6 : room && (fresh || this.skill.greed > 3) && (!this.skill.counts || this.canDo(o))) d.act('offer', o.no)
+      if (o.flash ? free > 0 && this.skill.care > 0.6 : room && (fresh || this.skill.greed > 3) && (!this.skill.counts || this.canDo(o)))
+        d.act('offer', o.no)
     }
     if (d.phaseId === 'break') return
     const car = d.yours()[0]
@@ -88,7 +89,8 @@ export class DayBot {
       this.stow(h)
       return null
     }
-    if (car && !h && d.waited(car) > this.skill.cars) {
+    // A car nobody has: go when it has waited long enough, sooner with an empty cart, later for an order the others picked.
+    if (car && !h && d.waited(car) > this.skill.cars + (car.order.theirs && d.trip.length ? 30 : 0)) {
       const p = car.order.parts.find(p => p.at === 'shelf')
       return {key: 'bag' + car.order.no, at: d.stage(p.temp)}
     }

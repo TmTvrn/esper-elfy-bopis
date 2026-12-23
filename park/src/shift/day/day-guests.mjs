@@ -1,9 +1,11 @@
 // Guests and the crew: cars that will not wait, the runners, who does you a favour and who does not, and what is said at the window.
 import {CREW, PLAN} from './day-plan.mjs'
+import {MESSAGES} from '../crew-life/lines-messages.mjs'
 import {GIFTS} from '../guests/gifts.mjs'
 import {REGULARS} from '../guests/regulars.mjs'
 import {DayOrders, ended, ready} from './day-orders.mjs'
 
+const DOING = {ottaline: 'Counting bins', pim: 'On the floor', pell: 'Up a ladder', gutter: 'Picking', desk: 'Packing'}
 const MOOD_AT = ['tapping', 'cross', 'leaving']
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
@@ -15,7 +17,8 @@ export class DayGuests extends DayOrders {
     this.mood = {...week.crew}
     this.crew = CREW.map(c => ({...c, here: this.plan.crew.includes(c.id), doing: ''}))
     this.runners = this.plan.runners.map(id => this.runner(id))
-    this.coverAt = this.callAt = 0
+    this.coverAt = this.callAt = this.remarkAt = this.streak = 0
+    this.heard = new Set()
   }
   runner(id) {
     return {id, name: this.person(id).name, state: 'idle', order: null, from: 0, until: 0}
@@ -71,13 +74,14 @@ export class DayGuests extends DayOrders {
     c.left = this.t
     this.lose(o, 'left', `${o.guest} waited, and waited, and left without it`)
   }
-  lose(o, why, story) {
+  lose(o, why, story, cost = PLAN.smile.lost) {
     this.away(o)
     o.state = 'missed'
     this.stats.missed++
-    this.smileBy(PLAN.smile.lost * (o.theirs ? PLAN.smile.theirs : 1), why === 'left' ? 'A guest drove off' : 'An order never made it')
+    this.smileBy(cost * (o.theirs ? PLAN.smile.theirs : 1), why === 'left' ? 'A guest drove off' : 'An order never made it')
     this.remember(o.theirs ? 5 : 7, story)
     this.tell('lost', {order: o, why})
+    if (why === 'left') this.remark('late')
   }
   sorry(no) {
     const c = this.cars
@@ -146,7 +150,7 @@ export class DayGuests extends DayOrders {
   doing(c) {
     if (!c.here) return 'Not in today'
     const r = this.runners.find(r => r.id === c.id)
-    if (!r) return c.boss ? 'Watching the score' : {Picker: 'Picking', Runner: 'On the floor'}[c.role] || 'At work'
+    if (!r) return c.boss ? 'Watching the score' : DOING[c.id]
     if (r.off > this.t) return 'Taking a minute'
     return r.state === 'out' ? `On the way to bay ${r.order.bay.tag}` : r.state === 'back' ? 'Walking back' : 'Ready for a car'
   }
@@ -201,32 +205,60 @@ export class DayGuests extends DayOrders {
     this.tell('crew', {who: id, mood: this.mood[id], why})
   }
   // ---- words ----
+  /** reply: [{id, label, mood?, smile?, then?, does?}] what it changes, what they say back, what it sets off. */
   hear(from, text, reply) {
     const m = {from, text, t: this.t, ...(reply && {reply, id: ++this.said})}
     this.messages.unshift(m)
     this.messages.length = Math.min(12, this.messages.length)
     this.tell('message', m)
   }
-  /** A favour somebody asks for. It costs you now and pays back later. */
-  favour(who, text, kind) {
-    if (!this.person(who)?.here) return
-    this.hear(who, text, [{id: 'yes', label: 'Sure'}, {id: 'no', label: 'Not now'}])
-    this.messages[0].kind = kind
+  /** One of the crew's own lines for this moment, never the same twice a day. */
+  chat(moment) {
+    const list = MESSAGES[moment].filter(m => this.person(m.from).here && !this.heard.has(m))
+    if (!list.length) return
+    const m = this.rng.pick(list)
+    this.heard.add(m)
+    this.hear(m.from, m.text, m.reply)
+  }
+  /** A remark on how it goes, not too often. */
+  remark(moment) {
+    if (this.t < this.remarkAt) return
+    this.remarkAt = this.t + PLAN.chat.again
+    this.in(3, () => this.chat(moment))
+  }
+  /** A favor somebody asks for. It costs you now and pays back later. */
+  favour(who, text, does) {
+    if (!this.person(who).here) return
+    this.hear(who, text, [
+      {
+        id: 'yes',
+        label: 'Sure',
+        mood: 0.16,
+        does,
+        then: does === 'cover' ? 'You are the best. One minute.' : 'It is on your cuff. Thank you.',
+      },
+      {id: 'no', label: 'Not now', mood: -0.05, then: 'Right. No. Fine.'},
+    ])
   }
   reply(value) {
-    const m = this.messages.find(m => m.reply && (value?.message == null || m.id === value.message))
-    if (!m) return
-    const id = value?.id ?? value
+    const m = this.messages.find(m => m.reply && (value?.message == null || m.id === value.message)),
+      r = m?.reply.find(r => r.id === (value?.id ?? value)) || m?.reply[value]
+    if (!r) return
     delete m.reply
-    if (id !== 'yes') return this.crewBy(m.from, -0.05, 'You said no')
-    this.crewBy(m.from, 0.16, 'You helped')
-    if (m.kind === 'cover') {
-      const r = this.runners.find(r => r.id === m.from) || this.runners[0]
-      if (r) r.off = this.t + 60
-    } else {
+    if (r.mood) this.crewBy(m.from, r.mood, r.label)
+    if (r.smile) this.smileBy(r.smile, r.label)
+    if (r.then) this.in(1.4, () => this.hear(m.from, r.then))
+    if (r.does === 'cover') {
+      const q = this.runners.find(r => r.id === m.from) || this.runners[0]
+      if (q) q.off = this.t + 60
+    } else if (r.does === 'order') {
       const o = this.offer()
       if (o) o.until += 60
     }
+  }
+  /** What nobody answered is answered by silence. */
+  tickWords() {
+    for (const m of this.messages) if (m.reply && this.t - m.t > PLAN.chat.answer) delete m.reply
   }
   // ---- the window ----
   /** What is wrong with the bag, compared with what was asked for. */
@@ -283,6 +315,10 @@ export class DayGuests extends DayOrders {
     else this.smileBy((S.handed + (o.flash ? S.flash : 0)) * share, o.flash ? 'A flash order, on time' : 'On time and right')
     this.tell('handed', {order: o, by, onTime, mood, wrong, tip})
     this.tellTale(o, by, wrong, waited)
+    if (!o.theirs) this.streak = perfect ? this.streak + 1 : 0
+    this.longest = Math.max(this.longest, this.streak)
+    if (this.streak && this.streak % PLAN.chat.praise === 0 && !o.theirs) this.remark('praise')
+    else if (!perfect && c.mood && share) this.remark('late')
     if (by === 'you') this.thank(o, mood)
   }
   complaint(w) {

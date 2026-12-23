@@ -23,6 +23,8 @@ export class DayTrouble extends DayGuests {
     this.bumped = new Map()
     this.story = []
     this.spree = 0
+    this.longest = 0 // orders in a row that were right and on time
+    this.fastest = null
   }
   smileBy(by, why) {
     if (this.relaxed && by < 0) by *= 0.5
@@ -36,12 +38,28 @@ export class DayTrouble extends DayGuests {
   }
   get moments() {
     const seen = new Set()
-    return this.story.slice()
+    return [...this.story, ...this.quietPride()]
       .sort((a, b) => b.weight - a.weight || b.t - a.t)
       .filter(m => !seen.has(m.text) && seen.add(m.text))
       .slice(0, 3)
       .sort((a, b) => a.t - b.t)
       .map(({clock, text}) => ({clock, text}))
+  }
+  /** For a day on which little went wrong: what was good about it. */
+  quietPride() {
+    const {stats, fastest} = this,
+      say = (weight, t, clock, text) => ({weight, t, clock, text}),
+      out = []
+    if (this.longest > 2) out.push(say(3.5, this.t, this.clock(), `${this.longest} orders in a row, every one right and on time`))
+    if (fastest)
+      out.push(say(3, fastest.t, fastest.clock, `${fastest.guest}’s order, from your cuff to the shelf in ${fastest.secs} seconds`))
+    if (stats.fullest > 2)
+      out.push(
+        say(2.5, stats.fullestAt, this.clock(stats.fullestAt), `${stats.fullest} orders on one cart, and it still went round corners`),
+      )
+    if (this.me.walked > 1500)
+      out.push(say(1, this.t, this.clock(), `You covered ${(this.me.walked / 1000).toFixed(1)} kilometers without leaving the building`))
+    return out
   }
   // ---- crashes ----
   /** The driving model touched something. The rules say what it costs, the pictures what it looks like. */
@@ -92,6 +110,7 @@ export class DayTrouble extends DayGuests {
     this.incidents.push(incident)
     this.remember(9, who?.boss ? `You launched ${name}, who signs the write-ups` : `You sent ${name} flying. There is a form`)
     this.tell('incident', incident)
+    this.in(6, () => this.chat('crash'))
   }
   /** Which corner took it: the push comes from the way the thing stands. */
   dent({nx = 0, nz = 0}, power) {
