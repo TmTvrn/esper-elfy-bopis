@@ -94,6 +94,7 @@ function checkDocsLinks() {
   const htmlFiles = walk(path.join(ROOT, 'docs'), f => f.endsWith('.html'))
   const mdFiles = [
     ...walk(path.join(ROOT, 'docs'), f => f.endsWith('.md')),
+    ...walk(path.join(ROOT, 'park'), f => f.endsWith('.md')),
     path.join(ROOT, 'CLAUDE.md'),
     path.join(ROOT, 'NVIDIA-inventory.md'),
   ].filter(existsSync)
@@ -307,6 +308,7 @@ function checkHardcodedPaths() {
   const targets = [
     ...walk(path.join(ROOT, 'game'), f => textExt.test(f) && path.basename(f) !== 'package-lock.json'),
     ...walk(path.join(ROOT, 'docs'), f => textExt.test(f)),
+    ...walk(path.join(ROOT, 'park'), f => textExt.test(f)),
     ...walk(path.join(ROOT, 'tools'), f => textExt.test(f) && path.resolve(f) !== selfPath),
   ]
   const preflight = path.join(ROOT, 'art-source/shelf-atlas/display-lab/studies/neon/tools/neon_preflight.py')
@@ -374,10 +376,23 @@ function checkAllLinks() {
   let allowed = 0
   const seenAllowed = new Set()
   const unresolved = []
+  // Where a folder moved as a whole, a moved.tsv at its old place lists old path and new path. Records that must not be
+  // edited may still name the old one; every living page has to be corrected.
+  const moved = new Map()
+  for (const list of files.filter(f => f.endsWith('/moved.tsv'))) {
+    for (const line of readFileSync(path.join(ROOT, list), 'utf8').trim().split('\n').slice(1)) {
+      const [from, to] = line.split('\t')
+      moved.set(from, to)
+      for (let a = path.posix.dirname(from), b = path.posix.dirname(to); !dirs.has(a) && !moved.has(a) && dirs.has(b); a = path.posix.dirname(a), b = path.posix.dirname(b)) moved.set(a, b)
+    }
+  }
+  let viaMoved = 0
   const resolveRef = (source, target, raw) => {
     checked++
     target = target.replace(/\/$/, '')
     if (!target || target === '.' || tracked.has(target) || dirs.has(target) || VIRTUAL_PATHS.has(target)) return
+    const now = moved.get(target)
+    if (now && source.startsWith('coordination/art-room/') && (tracked.has(now) || dirs.has(now))) { viaMoved++; return }
     const key = `${source} -> ${raw}`
     if (KNOWN_BROKEN_LINKS.has(key)) { allowed++; seenAllowed.add(key); return }
     unresolved.push({ source, raw, target, key })
@@ -419,7 +434,7 @@ function checkAllLinks() {
     if (ignored.has(u.target) || [...ignored].some(i => u.target.startsWith(i + '/'))) continue
     const hit = lowerIndex.get(u.target.toLowerCase())
     if (hit) fail('all-links', `${u.source} -> "${u.raw}" differs in case from ${hit} (breaks on Linux)`)
-    else fail('all-links', `${u.source} -> missing target "${u.raw}"`)
+    else fail('all-links', `${u.source} -> missing target "${u.raw}"${moved.has(u.target) ? `, moved to ${moved.get(u.target)}` : ''}`)
   }
   for (const key of KNOWN_BROKEN_LINKS.keys()) {
     if (!seenAllowed.has(key)) fail('all-links', `Stale allowlist entry (now fixed or gone, remove it): ${key}`)
@@ -427,7 +442,7 @@ function checkAllLinks() {
   if (args.has('--verbose')) for (const key of seenAllowed) console.log(`ALLOWED [all-links] ${KNOWN_BROKEN_LINKS.get(key)}: ${key}`)
 
   if (failures.length === before) {
-    pass('all-links', `${checked} links, imports and lab URLs resolve case-sensitively (${allowed} known breaks allowlisted)`)
+    pass('all-links', `${checked} links, imports and lab URLs resolve case-sensitively (${allowed} known breaks allowlisted, ${viaMoved} old records go through moved.tsv)`)
   }
 }
 
@@ -500,7 +515,7 @@ function checkLfsHydration(lfs) {
     ['docs images', new Set()],
     ['lab-served assets', new Set()],
   ])
-  for (const file of walk(path.join(ROOT, 'docs'), f => f.endsWith('.html') || f.endsWith('.md'))) {
+  for (const file of [...walk(path.join(ROOT, 'docs'), f => f.endsWith('.html') || f.endsWith('.md')), ...walk(path.join(ROOT, 'park'), f => f.endsWith('.md'))]) {
     const text = readFileSync(file, 'utf8')
     for (const m of text.matchAll(/\b(?:src|href)=["'](?!https?:|data:|#)([^"'#?]+)["']|\]\((?!https?:)([^)\s#?]+)\)/g)) {
       let ref = m[1] ?? m[2]

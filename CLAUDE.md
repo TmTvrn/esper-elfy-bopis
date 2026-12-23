@@ -23,3 +23,5 @@ Run `npm --prefix game test` for orders and routes, `npm --prefix game run check
 - Simulation runs at 60 Hz with interpolated rendering. Keep stock independent of visibility and preserve the WebGL 2 fallback. Run the layout check and inspect affected views after layout changes.
 
 The [Display Lab](art-source/shelf-atlas/display-lab/README.md) runs order 4472 across 47 displays and three levels around the Wonder Wheel. Keep its third-party references outside the release.
+
+The [park](park/README.md) runs with `npm --prefix park run dev`. `npm --prefix park run check` proves plan, walking distances, stock and whole shifts without a browser. Files that older notes name under `docs/plans/park/spring-arcade/` are listed with their new place in [moved.tsv](docs/plans/park/spring-arcade/moved.tsv).

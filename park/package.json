@@ -1,0 +1,12 @@
+{
+  "name": "wonder-wheel-park",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs",
+    "plan": "python3 -B -m plan",
+    "check": "node tools/check.mjs"
+  }
+}

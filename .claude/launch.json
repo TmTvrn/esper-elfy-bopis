@@ -23,6 +23,17 @@
       "port": 5173
     },
     {
+      "name": "park",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "park",
+        "run",
+        "dev"
+      ],
+      "port": 5180
+    },
+    {
       "name": "display-lab",
       "runtimeExecutable": "node",
       "runtimeArgs": [

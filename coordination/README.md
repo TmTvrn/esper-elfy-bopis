@@ -64,7 +64,7 @@ Phase 2 · Updated 20 December 2026
 
 ### Crew area · Steven’s design decision
 
-- [x] Keep **three sleeping pods** in the West Loop sleep garden. This supersedes the eight-pod proposals. The [Sixth Berth study](../docs/plans/park/spring-arcade/Sixth-Berth.html#roomCrew) reflects that count.
+- [x] Keep **three sleeping pods** in the West Loop sleep garden. This supersedes the eight-pod proposals. The [Sixth Berth study](../park/Sixth-Berth.html#roomCrew) reflects that count.
 - [ ] Give the employee area the same design attention as the guest park. Steven’s benchmark is a Google-style employee campus. Use the freed space for a planted quiet lounge, keep meals and games away from sleepers, and review the walk from lockers to the floor. See [A shift worth working](../docs/plans/park/theme-park-visual-design.md).
 
 ### Done · wrap-up, 19 December

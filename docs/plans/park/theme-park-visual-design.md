@@ -12,7 +12,7 @@ How Disney, Universal and similar parks build sculpted landscapes, biomes, color
 
 **Steven’s direction · updated 20 December 2026 · Open for review**
 
-[Current plan: the Sixth Berth](spring-arcade/README.md) · [Claude refinement](claude-blockout-review/README.md) · [Connected walks](connected-worlds.md) · [Floor and train alternatives](revision/README.md) · [Catalogue](revision/catalog.tsv) · [Shared TODO](../../../coordination/README.md) · [Design techniques below](#contents)
+[Current plan: the Sixth Berth](../../../park/README.md) · [Claude refinement](claude-blockout-review/README.md) · [Connected walks](connected-worlds.md) · [Floor and train alternatives](revision/README.md) · [Catalogue](revision/catalog.tsv) · [Shared TODO](../../../coordination/README.md) · [Design techniques below](#contents)
 
 **Build a toy park where you can spend the day, finish a five-minute errand or work a whole shift.** A child should be able to tell a friend how to find the tooth girl by describing what they walked under. A parent should be able to skip the show, find a bathroom and get to checkout. The person stocking the tooth girl should know which lift to take and where to park the cart.
 
@@ -71,7 +71,7 @@ Flag familiar Earth silhouettes such as the current dragon, rabbits and owls for
 
 ### Decided so far
 
-These choices govern the current study, [the Sixth Berth](spring-arcade/README.md), until Steven signs off. Details and remaining tests are in its decision ledger.
+These choices govern the current study, [the Sixth Berth](../../../park/README.md), until Steven signs off. Details and remaining tests are in its decision ledger.
 
 - **Grin Theatre** sits in a recess at +1.5 m with 7.6 m to the soffit, so the family bypass passes above the scare. A lined exit lock and an admission flat keep the stage hidden from the open doors, and the guest exit stays 2.7 m wide.
 - **Goo Sluice** gets a 6 × 16 m double-height slot and a 24 m dry path, handing over to a quiet Agate Lagoon.
@@ -99,7 +99,7 @@ These choices govern the current study, [the Sixth Berth](spring-arcade/README.m
 | 144 lockers in three sizes | Compare with overlapping shifts, costume storage, accessible reach and the number of people changing at once. |
 | Three passenger stops and a separate staff route | Compare with the [five-stop study](revision/README.md). Time a full trip including waits, boarding with carts and one lift out of service. |
 
-**Current coverage.** In the [current placement schedule](spring-arcade/placement-schedule.tsv), each of the 3,629 source records has a destination or a stated reason for being held. The store carries 204 stock IDs and 690 units on 75 runs, with 1,177 face blocks including reserves for future designs. Shelf density is 9.37 m per 100 m², short of the 10 m goal. Review the visual references for use as scenery, characters or merchandise. Keep the archived logo files and deliberately held concepts out of circulation. A room assignment alone says nothing about whether an asset appears in the scene or is ready to ship.
+**Current coverage.** In the [current placement schedule](../../../park/data/placement-schedule.tsv), each of the 3,629 source records has a destination or a stated reason for being held. The store carries 204 stock IDs and 690 units on 75 runs, with 1,177 face blocks including reserves for future designs. Shelf density is 9.37 m per 100 m², short of the 10 m goal. Review the visual references for use as scenery, characters or merchandise. Keep the archived logo files and deliberately held concepts out of circulation. A room assignment alone says nothing about whether an asset appears in the scene or is ready to ship.
 
 **Next review.** Walk the same busy ten minutes as a family, a pickup runner and a stocker. Mark where someone waits, loses the route, misses a product or has to back up. Repeat with reduced motion and a closed passage. The paper replays of the busy hour and a lost lift are done; the walked versions still need to happen. Also resolve these items from the [Claude refinement](claude-blockout-review/README.md#open-for-the-next-pass):
 
@@ -539,7 +539,7 @@ What must be hidden, and how:
 
 ## 19. Proposed additions
 
-> **Draft by the Claude director, 22 December 2026. Not part of the guide until Steven says so.** Sections 1 to 18 are unchanged. The guide is strong on what happens outdoors and between lands. Most of our park is indoors, stacked four floors deep, full of shelves and run by a crew, so these are the parts I kept missing while redesigning it. Points marked † are general design knowledge. Points marked ‡ come from a search summary; open the page before relying on it. The new [Sixth Berth](spring-arcade/README.md) follows these rules, so each one can be judged there.
+> **Draft by the Claude director, 22 December 2026. Not part of the guide until Steven says so.** Sections 1 to 18 are unchanged. The guide is strong on what happens outdoors and between lands. Most of our park is indoors, stacked four floors deep, full of shelves and run by a crew, so these are the parts I kept missing while redesigning it. Points marked † are general design knowledge. Points marked ‡ come from a search summary; open the page before relying on it. The new [Sixth Berth](../../../park/README.md) follows these rules, so each one can be judged there.
 
 ### 19.1 Ceilings †
 

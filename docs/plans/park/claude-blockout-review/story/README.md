@@ -1,6 +1,6 @@
 # Story and sightlines · Claude blockout refinement
 
-Seat: **story** (Astra's priority 1). Base: `astra/park-spring-arcade` at `8ad5c9f0`. Files changed: [`theatre.mjs`](../../spring-arcade/theatre.mjs), `spring()` in [`model.mjs`](../../spring-arcade/model.mjs) and `eyeTest` in [`viewer.mjs`](../../spring-arcade/viewer.mjs). The authority is the [visual design guide](../../theme-park-visual-design.md): §18 final checks, §2 controlled views, §3 overhang framing, §4 forced scale, §12 night and §17 mistakes. The benchmarks are the [Grin Theatre](../../revision/grin-theatre-devoura.webp) and the [Goo Sluice](../../revision/sluice.png).
+Seat: **story** (Astra's priority 1). Base: `astra/park-spring-arcade` at `8ad5c9f0`. Files changed: [`theatre.mjs`](../../../../../park/src/lands/grin/theatre.mjs), `spring()` in [`model.mjs`](../../../../../park/src/core/scene-context.mjs) and `eyeTest` in [`viewer.mjs`](../../../../../park/src/main.mjs). The authority is the [visual design guide](../../theme-park-visual-design.md): §18 final checks, §2 controlled views, §3 overhang framing, §4 forced scale, §12 night and §17 mistakes. The benchmarks are the [Grin Theatre](../../revision/grin-theatre-devoura.webp) and the [Goo Sluice](../../revision/sluice.png).
 
 All captures are 960 × 540 software-WebGL frames of the built `Sixth-Berth.html`. "Before" means the `8ad5c9f0` geometry.
 
@@ -72,7 +72,7 @@ S = street or approach, R = room, H = hand distance. ✓ pass, ~ weak, ✗ fail.
 - The palm is 1.4× larger, and the four splayed fingers curl down and towards the guest with pale claws, slime runs and solid drips.
 - A thumb hooks low on the wet side.
 - The hand fills the top third of the reveal frame, 4–6 m out.
-- Claw tips stop at **3.50 m**, above the 3.4 m dry-lane limit in the [benchmarks](../../spring-arcade/benchmarks.md). Drips sit at 3.51 m or higher.
+- Claw tips stop at **3.50 m**, above the 3.4 m dry-lane limit in the [benchmarks](../../../../../park/docs/round-3/west-wing-proposals.md). Drips sit at 3.51 m or higher.
 
 **5. The last 6 m had no transition.** [Before](before-SluiceExit.jpg) · [after](after-SluiceExit.jpg) · [reverse before](before-roomGoo.jpg) / [after](after-roomGoo.jpg). The vault ended in an open slot showing an upper-floor sign, and the walk then met a blank screen with the exit off to one side.
 - A teal bulkhead with a riveted blind outlet now closes the vault end.

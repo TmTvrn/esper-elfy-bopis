@@ -2,7 +2,7 @@
 
 **Steven's request.** Overhaul the blocking of the employee area, the docking area and a Disney-style underground employee pathway. It's still rough blocking, but it should look much better, and it includes a version of **the Tanglefin** (Critter ref 178) that floats in the air and lands in water. The [theme park visual design guide](../theme-park-visual-design.md) is the guiding light. Per Steven, modelling time was spent over test passes: each seat ran a build, a no-error load and before/after shots.
 
-Nine Claude Sonnet seats (high effort) each owned one module, all wired through [`boh.mjs`](../spring-arcade/boh.mjs), which also holds the shared anchors. Open the [standalone scene](../spring-arcade/Sixth-Berth.html) locally, and use **Back of house ▸** in the footer to step through the eleven new views in shift order.
+Nine Claude Sonnet seats (high effort) each owned one module, all wired through [`boh.mjs`](../../../../park/src/build-steps.mjs), which also holds the shared anchors. Open the [standalone scene](../../../../park/Sixth-Berth.html) locally, and use **Back of house ▸** in the footer to step through the eleven new views in shift order.
 
 | Seat | Module | What it built | Notes |
 |---|---|---|---|

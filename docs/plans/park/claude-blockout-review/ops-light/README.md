@@ -1,6 +1,6 @@
 # Blockout review · Operations and light
 
-Claude seat **ops-light**, refining Cloud Astra's colour blockout of [The Sixth Berth](../../spring-arcade/README.md) at `8ad5c9f0`. The [visual guide](../../theme-park-visual-design.md) has the final say. This seat covers Astra's priority 5: the 45 s cargo cycle with a late train, back-of-house routes, the night version (§12), signs and characters at night and in grey, and grayscale separation between neighbouring areas (§7).
+Claude seat **ops-light**, refining Cloud Astra's colour blockout of [The Sixth Berth](../../../../../park/README.md) at `8ad5c9f0`. The [visual guide](../../theme-park-visual-design.md) has the final say. This seat covers Astra's priority 5: the 45 s cargo cycle with a late train, back-of-house routes, the night version (§12), signs and characters at night and in grey, and grayscale separation between neighbouring areas (§7).
 
 All captures are 1088 × 648 from the built study in software WebGL, using the viewer's own camera choices. Day frames and the 32 eye rays match `8ad5c9f0` exactly. The day lighting is unchanged, and the reveal assertion in `proof.mjs` still passes.
 
@@ -50,12 +50,12 @@ The night frames now span 0.4–86 L* where they used to span 5–20. Median bri
 
 **5. Back of house had no working light.** [Cage before](before-roomCage-night.jpg) · [after](after-roomCage-night.jpg). *Change:* even, cool work light in receiving, the cage, the drive-up bays and the OPS corridor. Guests never see these rooms (§15), so they need safe light rather than theatre.
 
-**6. The cargo interlock trusted the clock.** `envelope.py` grants a 45 s cycle from the timetable phase. In the new `cargo()` replay in [simulation.py](../../spring-arcade/simulation.py):
+**6. The cargo interlock trusted the clock.** `envelope.py` grants a 45 s cycle from the timetable phase. In the new `cargo()` replay in [simulation.py](../../../../../park/plan/service_simulation.py):
 - With 30% of departures 5–90 s late, it started **10 of 30 cycles inside the lock**, and 14 with one 240 s stall.
 - With lost train position it keeps granting.
 - An event rule (actual departure plus positive clearance) had **zero** conflicts in all cases and never needs to hold a train, because the lock closes 68.5 s after departure, longer than a 45 s cycle. The cost is cargo waiting time: p95 330 s with the stall, 475 s with five minutes of lost position.
 
-See [service.md, "Late trains and the west spine"](../../spring-arcade/service.md#late-trains-and-the-west-spine).
+See [service.md, "Late trains and the west spine"](../../../../../park/docs/service.md#late-trains-and-the-west-spine).
 
 **7. The DUG–OPS route takes only one cart.** The swept strip in `check_layout()` is 1.8 m wide. The new `spine()` replay finds 26 of 72 passes meeting oncoming traffic at 24 runner and 12 stock trips/h, and 104 of 192 at the 72/h curbside surge. *Proposal for flow/architecture:* widen it to 3.6 m, add a passing bay at (−58, 42), or make it one way with the return through CRW0. The Grin rear crossover (BACK, 4 m) passes two carts. Restock, kitchen and guest pickup tables are unchanged and still pass.
 

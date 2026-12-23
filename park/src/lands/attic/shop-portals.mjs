@@ -1,0 +1,27 @@
+// The shop fronts of the Attic: each one is a different open portal, so a guest can tell the shops apart by shape alone.
+import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {builder} from '../../core/lean-builder.mjs'
+import {hash,lerp,leafBlade} from '../../building/spring.mjs'
+import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+const F=12.08,GOLD='#e8ae48',GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
+// Opal Atelier: a fan of cut opal set on two twisted gold stems, drops hung by size like a necklace.
+function opal(){
+ const b=builder(),x0=-23,x1=-9.6,z=12.05,gem=['#ff9ad8','#8fe9ff','#ffe08a','#b79bff','#9ff5cf']
+ for(const x of [x0,x1]){b.lathe([[.3,0],[.26,.12],[.14,.3]],x,F,z,{n:8,c:['#3a2560','#7d62ad']});for(const s of [0,PI])b.bar(Array.from({length:12},(_,i)=>[x+.07*cos(s+i*.7),F+.25+i*.36,z+.07*sin(s+i*.7)]),.055,{c:s?GOLD:'#c98a3c',n:5,seg:22});b.ball(.22,x,F+4.45,z,{c:'#bff3ff',gem:true,glow:true,s:[1,1.6,1]});for(let k=0;k<6;k++)b.tri([x,F+4.25,z],[x+.5*cos(k*PI/3),F+4.05,z+.5*sin(k*PI/3)],[x+.5*cos((k+.6)*PI/3),F+4.05,z+.5*sin((k+.6)*PI/3)],{c:GOLD})}
+ const arc=(t,d=0)=>[lerp(x0,x1,t),F+4.1+.75*sin(PI*t)+d,z]
+ for(const d of [0,.3])b.bar(Array.from({length:13},(_,i)=>arc(i/12,d)),d?.04:.075,{c:d?'#ffe3a6':'#c98a3c',n:6,seg:44})
+ for(let i=1;i<40;i++){const t=i/40,big=1-Math.abs(((i%8)-4)/4),l=.12+.5*big,p=arc(t);b.bar([p,[p[0],p[1]-l,z]],.008,{c:GOLD,n:4,seg:2});b.ball(.06+.09*big,p[0],p[1]-l-.1,z,{c:gem[i%5],gem:true,glow:true,s:[.8,1.5,.6]});if(i%2)b.bar([p,arc(t,.3)],.012,{c:GOLD,n:4,seg:2})}
+ const cx=(x0+x1)/2;for(let i=0;i<9;i++){const a0=PI*i/9,a1=PI*(i+1)/9,m=(a0+a1)/2,R=1.15+.3*(i%2),y=F+5.15,P=(a,r)=>[cx+r*cos(a),y+r*.75*sin(a),z];for(const f of [[P(a0,.3),P(a1,.3),P(m,R)],[P(a0,.3),P(m,R),P(a1,.3)]])b.tri(...f,{c:gem[i%5],glow:true})}
+ put(b,'opal front')
+}
+// High Orchard: two living trunks lean together over the way in, hung with fruit lamps.
+function orchard(){
+ const b=builder(),z=34.9,L=[26.15,F,z],R=[35.2,F,z]
+ const limb=(p,r)=>b.bar(p,t=>r*(1-.62*t),{c:['#5a3a34','#8a6046'],n:7,seg:18})
+ limb([L,[26.05,F+2,z],[26.6,F+3.9,z],[28.4,F+4.8,z],[30.9,F+5.05,z]],.27);limb([R,[35.35,F+2,z],[34.8,F+3.8,z],[33,F+4.75,z],[30.2,F+5.25,z]],.25);limb([[26.3,F+3,z],[27.3,F+3.5,z-.2],[28,F+4.1,z-.25]],.1);limb([[35.1,F+2.8,z],[34.1,F+3.4,z-.2],[33.6,F+4.1,z-.25]],.1)
+ for(const [x,s] of [[26.15,1],[35.2,-1]])for(let k=0;k<4;k++)limb([[x,F+.35,z],[x+.35*cos(k*1.6),F+.1,z+.35*sin(k*1.6)],[x+.6*cos(k*1.6),F+.02,z+.6*sin(k*1.6)]],.12)
+ for(let i=0;i<90;i++){const t=hash(i,1),x=lerp(26.2,35.2,t),y=F+3.9+1.35*sin(PI*t)+.45*hash(i,2);leafBlade(b,[x,y,z+(hash(i,3)-.5)*.5],hash(i,4)*tau,.42+.3*hash(i,5),.15,GREEN[i%4],-.2+.5*hash(i,6))}
+ for(let i=0;i<9;i++){const t=(i+.7)/9.4,x=lerp(26.8,34.6,t),y=F+4.1+.95*sin(PI*t),l=.25+.5*hash(i,7),c=['#ff9a4a','#ff6f8f','#ffd25a'][i%3];b.bar([[x,y,z-.15],[x,y-l,z-.15]],.01,{c:GOLD,n:4,seg:2});b.lathe([[0,-.2],[.14,-.1],[.17,.05],[.07,.17],[0,.19]],x,y-l-.15,z-.15,{n:8,c:[mix(c,'#a02a3a',.3),mix(c,'#fff0c0',.4)],glow:true})}
+ put(b,'orchard front')
+}
+export function fronts(){opal();orchard()}
