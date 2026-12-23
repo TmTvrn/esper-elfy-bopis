@@ -73,7 +73,8 @@ export function openRoom(kit, {save, back}) {
       [make('h3', '', 'Your room'), make('div', 'dw-dim', `${things.length} thing${things.length === 1 ? '' : 's'} on the shelves`)],
       'spc-title',
     ),
-    card = pane([], 'spc-card'),
+    words = make('div'), // cleared and refilled; the pane around it keeps its glass
+    card = pane(words, 'spc-card'),
     buttons = make('div', 'spc-buttons')
   root.append(title, card, buttons)
   let chosen = at(HONOR) || at(ORDER.find(n => at(n))) || null,
@@ -84,14 +85,14 @@ export function openRoom(kit, {save, back}) {
     hint = 0
 
   function show() {
-    card.textContent = ''
+    words.textContent = ''
     buttons.textContent = ''
     const item = chosen?.item
     if (!things.length)
-      card.append(make('b', '', 'Nothing here yet'), make('p', 'dw-dim', 'Win something on Friday, or be nice to a guest.'))
-    else if (mode === 'move') card.append(make('b', '', `Moving: ${item.name}`), make('p', 'dw-dim', 'Pick a new place for it.'))
+      words.append(make('b', '', 'Nothing here yet'), make('p', 'dw-dim', 'Win something on Friday, or be nice to a guest.'))
+    else if (mode === 'move') words.append(make('b', '', `Moving: ${item.name}`), make('p', 'dw-dim', 'Pick a new place for it.'))
     else if (item) {
-      card.append(
+      words.append(
         make('b', '', item.times > 1 ? `${item.name}  \u00d7${item.times}` : item.name),
         make(
           'p',
@@ -102,7 +103,7 @@ export function openRoom(kit, {save, back}) {
         ),
         make('p', 'dw-dim', item.when),
       )
-    } else card.append(make('p', 'dw-dim', 'An empty place.'))
+    } else words.append(make('p', 'dw-dim', 'An empty place.'))
     if (mode === 'close') buttons.append(button({label: 'Put it back', key: 'Esc', tone: 'action', press: () => enter('browse')}))
     else if (mode === 'move') buttons.append(button({label: 'Leave it', key: 'Esc', press: () => enter('browse')}))
     else {
