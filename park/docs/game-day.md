@@ -27,20 +27,21 @@ If a feature does not serve one of these, leave it out. Small chores (mopping, b
 | Midday | 11:00–13:00 | 2½ | Flash orders begin. The runner has more than one car. |
 | Break | 13:00 | up to 1½, may be skipped | The park is yours: ride, play, try a toy. Late back costs. |
 | Rush | 13:30–17:00 | 4 | Everything at once: overlapping promises, crowds, a parade across the street. |
-| Closing | 17:00–18:00 | 1½ | Last promises. Calm again. Leftovers go back. |
+| Closing | 17:00–18:00 | 1½ | Last promises, a last guest. Three things lie at the bench; bring them back to their shelves if you like. It ends early when nothing is left to do. |
 | The office | after | untimed | The result, what the crew says, a write-up if you earned one. |
 | Spree | after | 90 s | On the last day of the week. Also from the menu, for the score. |
 
-A day is about 13 minutes. Every number lives in `day/day-plan.mjs`. The light follows the work: sunny from the first minute, golden in the rush, dusk when the gates shut. Cars pull in at least 8 s apart, and what asks something of you waits a moment for the last thing that did.
+A day is about 13 minutes. Every number lives in `day/day-plan.mjs`. The light follows the work: sunny from the first minute, golden in the rush, dusk when the gates shut. Cars pull in at least 8 s apart, and what asks something of you waits about five seconds for the last thing that did. With nothing on the cart and nothing on offer, the next order comes after six seconds: **being quick earns more orders, not more waiting.**
 
 **The week.** Five days, told by who turns up: Monday full crew, Tuesday one runner, Wednesday *you* are the runner, Thursday short-staffed, Friday everything and the spree. Monday must be complete and polished; the others are the same systems with other settings.
 
 ## An order
 
-1. **Offered.** Orders arrive on the cuff with a promise: "ready by 10:15". You choose which to put on the cart, four at most, one per tote. More orders is more reward and a worse cart. An offer waits 55 s, a flash order 24 s; then a colleague takes it, or nobody does, and either way it costs you a little.
+1. **Offered.** Orders arrive on the cuff with a promise: "ready by 10:15". You choose which to put on the cart, four at most, one per tote. More orders is more reward and a worse cart. An offer waits 55 s, a flash order 24 s; then a colleague takes it, or nobody does, and either way it costs you a little. Saying no is free while there is work on your cart, and noticed when it is empty. The promise allows for what the cart already holds, and nobody comes after the gates shut.
 2. **Pick.** Each line names a land, a shelf sign (`B 3`) and a tote. E takes the pack you look at, E again puts it in the tote that is lit; 1 to 4 choose another. A tote holds 80 liters, and four big boxes ride loose on top. Nothing stops you taking the pack beside the right one, or using the wrong tote, and nothing tells you. **Scanning is optional**: it takes half a second, catches a wrong pack and lights the right tote. Skipping saves time, and the mistake comes out at the car window.
 3. **Stock is a belief.** The cuff says how many the computer *thinks* are there. Sometimes the shelf is empty: look in the next bay, in stock control, offer a swap, or leave it out.
 4. **Pack and stage** at the crew bench, by temperature. Frozen things last 130 s on the cart, chilled ones 230 s: the tote sweats, then drips, then the ice pop is soup.
+   A hard hit can dent anything in the totes, and a box that fell off often is. The cuff marks the line; leave the thing out and it opens again, for a fresh one. Otherwise the guest sees it: one in three gives it back, the rest sigh.
 5. **Handoff.** The guest pulls in. A runner takes it out, if there is one free. Otherwise it is you.
 
 **Flash orders** pay double, are due in a few minutes and jump the line. Two a day, more in the rush. You may say no.
@@ -100,7 +101,18 @@ The mess stays until crew clear it. It is in the way, and it is on your bill. Bi
 
 ## Being good at it, being bad at it
 
-- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 80, a careful one a little higher, a careless one near nothing. A light knock with the cart only rattles; real speed dents it and throws boxes off.
+- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is; below 60, blame counts for less and less, so a bad day can be saved. Half of an order's praise is for having it on the staging shelf by the time you promised, and each other order that shared the cart adds a little.
+- **What a week is worth**, played by the bot (`day/bot.mjs`), six days each. Knowing the park also doubles the spree seconds: 13 against 7 on a normal day.
+
+  | | Mon | Tue | Wed | Thu | Fri |
+  |---|---|---|---|---|---|
+  | Careful | 92 | 80 | 72 | 70 | 87 |
+  | Ordinary | 79 | 71 | 61 | 58 | 76 |
+  | Ordinary, knows every way | 80 | 66 | 63 | 61 | 78 |
+  | Ordinary, wanders | 68 | 52 | 63 | 58 | 54 |
+  | Careless | 24 | 22 | 39 | 20 | 22 |
+
+- **The cart takes knocks.** A light knock with the cart only rattles; real speed dents it and throws boxes off.
 - **What the crew thinks of you** is never shown as a number. You notice: someone holds the lift, covers a car, leaves you a doughnut. Or the lift closes in your face. They write to the cuff, sometimes ask a favor, and remember the answer.
 - **Write-ups:** a day under 50, or one big crash, is a write-up: verbal, written, final, then you are let go. A day over 80 takes one off. The fourth lets you go. Being let go ends the week, not the game: you are rehired on Monday, and what *you* know stays with you.
 - **Rewards:** seconds for Friday's spree, keys, tools, gifts from guests, and time in the park.

@@ -93,7 +93,7 @@ export function createMapPage({ctx, where, bays = []}) {
         marks += `<foreignObject x="${n1(h.x - 60 * px)}" y="${n1(-h.z - 19 * px)}" width="${n1(120 * px)}" height="${n1(52 * px)}" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="m-name${named ? '' : ' mark'}" title="${LANDS[a.land].name}" data-land="${a.land}" style="font-size:${px * 14.5}px"></div></foreignObject>`
       }
     }
-    const s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMidYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="marks">${near.map((b, i) => `<g transform="translate(${b.x - (i % 2) * 24 * px} ${-b.z}) scale(${px * 0.86})"><path class="baypin" d="M0-13C9-13 13-7 13-1 13 8 5 11 0 11S-13 8-13-1C-13-7-9-13 0-13Z"/><text y="5">${b.tag}</text></g>`).join('')}</g>${marks}<g class="flags"></g><g class="cartpin" style="display:none"><g transform="scale(${px})"><ellipse cy="3" rx="13" ry="4.5"/><g class="bob"><path d="M0 2C-5-7-25-15-25-34A25 25 0 0 1 25-34C25-15 5-7 0 2Z"/><circle cy="-34" r="18.5"/><g transform="translate(-13.500 -48) scale(1.12)">${icon('cart')}</g></g></g></g><g class="you" style="display:none"><g transform="scale(${px})"><circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/></g></g></svg>`
+    const s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMidYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="marks">${near.map((b, i) => `<g transform="translate(${b.x - (i % 2) * 24 * px} ${-b.z}) scale(${px * 0.86})"><path class="baypin" d="M0-13C9-13 13-7 13-1 13 8 5 11 0 11S-13 8-13-1C-13-7-9-13 0-13Z"/><text y="5">${b.tag}</text></g>`).join('')}</g>${marks}<g class="flags"></g><g class="cartpin" style="display:none"><g transform="scale(${px})"><ellipse cy="3" rx="13" ry="4.5"/><g class="bob"><path d="M0 2C-5-7-25-15-25-34A25 25 0 0 1 25-34C25-15 5-7 0 2Z"/><circle cy="-34" r="18.5"/><g transform="translate(-13.500 -48) scale(1.12)">${icon('cart').replace('<svg', '<svg width="24" height="24"')}</g></g></g></g><g class="you" style="display:none"><g transform="scale(${px})"><circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/></g></g></svg>`
     const box = make('div', 'm-sheet', {html: s})
     for (const m of box.querySelectorAll('.m-name')) m.append(landMark(m.dataset.land), make('span', '', LANDS[m.dataset.land].name))
     const view = box.firstChild
@@ -111,6 +111,49 @@ export function createMapPage({ctx, where, bays = []}) {
       plant()
     })
     return {box, px, q: c => box.querySelector(c)}
+  }
+  /** A small slice of the map for one line of an order, or any {level, land, title}: its floor, its land lit, you if you are there, and how far up or down it is. */
+  function slice() {
+    const picture = make('div', 'm-sheet some m-slice'),
+      head = make('b'),
+      line = make('p', 'dw-dim'),
+      box = make('div', 'o-way', [make('div', 'words', [make('small', 'dw-dim', 'Where it is'), head, line]), picture])
+    let at = '',
+      you = null
+    return {
+      el: box,
+      read(l) {
+        const w = where(),
+          here = w.l === l.level,
+          key = [l.level, l.land, w.l, here && Math.round(w.x / 12), here && Math.round(w.z / 12)].join()
+        if (key !== at) {
+          at = key
+          if (!drawn.has(l.level)) drawn.set(l.level, draw(l.level))
+          const map = drawn.get(l.level).box.firstChild.cloneNode(true)
+          for (const e of map.querySelectorAll('.want,.next')) e.classList.remove('want', 'next')
+          for (const e of map.querySelectorAll('.land')) e.classList.toggle('next', e.dataset.land === l.land)
+          for (const e of map.querySelectorAll('.marks,.flags,.cartpin,foreignObject')) e.remove()
+          you = map.querySelector('.you')
+          you.style.display = here ? '' : 'none'
+          // Close in on that land and you, wherever you are.
+          const P = plan.lands.filter(a => String(a.level) === l.level && a.land === l.land).flatMap(a => a.outline)
+          if (here) P.push([w.x, w.z])
+          if (P.length) {
+            const [xs, zs] = [P.map(p => p[0]), P.map(p => p[1])],
+              [x0, z1] = [Math.min(...xs) - 6, Math.max(...zs) + 6]
+            map.setAttribute('viewBox', `${n1(x0)} ${n1(-z1)} ${n1(Math.max(...xs) + 6 - x0)} ${n1(z1 - Math.min(...zs) + 6)}`)
+          }
+          picture.replaceChildren(map)
+          const steps = SHOWN.indexOf(w.l) - SHOWN.indexOf(l.level),
+            n = Math.abs(steps)
+          head.textContent = l.title || LEVEL[l.level]
+          line.textContent = !n
+            ? 'You are on this floor'
+            : `${['One floor', 'Two floors', 'Three floors'][n - 1]} ${steps > 0 ? 'up' : 'down'} from you`
+        }
+        if (here) you.setAttribute('transform', `translate(${n1(w.x)} ${n1(-w.z)}) rotate(${Math.round((w.yaw * 180) / Math.PI)})`)
+      },
+    }
   }
   function plant() {
     for (const [l, d] of drawn)
@@ -136,6 +179,7 @@ export function createMapPage({ctx, where, bays = []}) {
   return {
     el,
     flags,
+    slice,
     /** The floor you stand on, each time the page opens. */
     opened() {
       show(where().l)

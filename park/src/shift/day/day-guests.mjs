@@ -1,15 +1,16 @@
 // Guests and the crew: cars that will not wait, the runners, who does you a favour and who does not, and what is said at the window.
-import {CREW, PLAN} from './day-plan.mjs'
+import {CREW, PLAN, TROUBLE} from './day-plan.mjs'
 import {MESSAGES} from '../crew-life/lines-messages.mjs'
 import {GIFTS} from '../guests/gifts.mjs'
 import {REGULARS} from '../guests/regulars.mjs'
-import {DayOrders, ended, ready} from './day-orders.mjs'
+import {DayBench} from './day-bench.mjs'
+import {ended, ready} from './day-orders.mjs'
 
 const DOING = {ottaline: 'Counting bins', pim: 'On the floor', pell: 'Up a ladder', gutter: 'Picking', desk: 'Packing'}
 const MOOD_AT = ['tapping', 'cross', 'leaving']
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
-export class DayGuests extends DayOrders {
+export class DayGuests extends DayBench {
   setGuests(week) {
     this.messages = []
     this.gifts = []
@@ -36,8 +37,7 @@ export class DayGuests extends DayOrders {
         o.said = true
         this.tell('nearby', {order: o, seconds: Math.max(0, o.comes - this.t)})
       }
-      if (this.t >= o.comes && this.t - this.gateAt >= PLAN.car.apart && (this.t - this.askedAt >= PLAN.breath || this.t - o.comes > 12))
-        this.arrive(o)
+      if (this.t >= o.comes && this.t - this.gateAt >= PLAN.car.apart && this.t - this.askedAt >= PLAN.breath) this.arrive(o)
     }
     for (const c of this.cars) {
       if (c.state === 'in') {
@@ -77,11 +77,15 @@ export class DayGuests extends DayOrders {
     c.left = this.t
     this.lose(o, 'left', `${o.guest} waited, and waited, and left without it`)
   }
+  /** How much of a wait or a lost guest is yours: all of it for your own orders, and for every bag on the day you are the runner. */
+  onYou(o) {
+    return !o.theirs || this.plan.running ? 1 : PLAN.smile.waitedForThem
+  }
   lose(o, why, story, cost = PLAN.smile.lost) {
     this.away(o)
     o.state = 'missed'
     this.stats.missed++
-    this.smileBy(cost * (o.theirs ? PLAN.smile.theirs : 1), why === 'left' ? 'A guest drove off' : 'An order never made it')
+    this.smileBy(cost * this.onYou(o), why === 'left' ? 'A guest drove off' : 'An order never made it')
     this.remember(o.theirs ? 5 : 7, story)
     this.tell('lost', {order: o, why})
     if (why === 'left') this.remark('late')
@@ -292,37 +296,63 @@ export class DayGuests extends DayOrders {
       waited = this.waited(c),
       onTime = waited <= PLAN.car.onTime && !o.sorry,
       late = c.mood >= 2 ? S.cross : onTime ? 0 : S.slow,
-      share = !o.theirs ? 1 : by === 'you' ? S.theirs : 0 // what the others do from start to end is their score, not yours
+      share = !o.theirs ? 1 : by === 'you' ? S.theirs : 0, // what the others do from start to end is their score, not yours
+      blame = by === 'you' ? 1 : share // the wrong bag is all yours, whoever packed it
     c.state = 'out'
     c.left = this.t
     o.state = 'done'
     o.handed = this.t
     o.wrong = wrong
     for (const p of o.parts) p.at = 'gone'
-    for (const b of o.bag) b.melted ? this.ledger.spoil(b.key, 1) : this.ledger.handOver(b.key, 1)
+    const dented = this.showDents(o, blame)
+    for (const b of o.bag) b.melted || b.refused ? this.ledger.spoil(b.key, 1) : this.ledger.handOver(b.key, 1)
     o.bag = []
     const bad = Math.max(
         S.mostWrong,
         wrong.reduce((n, w) => n + S[w.why], 0),
       ),
       mood = clamp(c.mood + (wrong.length > 1 ? 2 : wrong.length), 0, 3),
-      perfect = !wrong.length && onTime
+      perfect = !wrong.length && !dented.length && onTime
     this.stats[onTime ? 'onTime' : 'late']++
     this.stats.wrong += wrong.length
     if (!o.theirs) this.stats.mine++
     const tip = +(
-      o.theirs ? share * PLAN.pay.order * 0.5 : (this.pay(o) + (perfect ? PLAN.pay.perfect : 0)) * (wrong.length ? 0.5 : 1)
+      o.theirs
+        ? share * PLAN.pay.order * 0.5
+        : (this.pay(o) + (perfect ? PLAN.pay.perfect + PLAN.pay.together * o.together : 0)) * (wrong.length ? 0.5 : 1)
     ).toFixed(1)
     this.spree += tip
-    if (bad + late < 0) this.smileBy((bad + late) * share, wrong.length ? this.complaint(wrong[0]) : 'A long wait')
-    else this.smileBy((S.handed + (o.flash ? S.flash : 0)) * share, o.flash ? 'A flash order, on time' : 'On time and right')
-    this.tell('handed', {order: o, by, onTime, mood, wrong, tip})
+    if (bad + late < 0)
+      this.smileBy(bad * blame + late * (by === 'you' ? this.onYou(o) : share), wrong.length ? this.complaint(wrong[0]) : 'A long wait')
+    else
+      this.smileBy(
+        (S.handed + (o.flash ? S.flash : 0) + S.together * o.together + (o.stagedAt <= o.due ? S.prompt : 0)) * share,
+        o.flash ? 'A flash order, on time' : 'On time and right',
+      )
+    this.tell('handed', {order: o, by, onTime, mood, wrong, dented, tip})
     this.tellTale(o, by, wrong, waited)
     if (!o.theirs) this.streak = perfect ? this.streak + 1 : 0
     this.longest = Math.max(this.longest, this.streak)
     if (this.streak && this.streak % PLAN.chat.praise === 0 && !o.theirs) this.remark('praise')
     else if (!perfect && c.mood && share) this.remark('late')
     if (by === 'you') this.thank(o, mood)
+  }
+  /** Dented things at the window: taken with a sigh, or not taken. [{key, name, refused}] */
+  showDents(o, share) {
+    const list = o.bag
+      .filter(b => b.dented && !b.melted)
+      .map(b => {
+        b.refused = this.rng.next() < TROUBLE.refuses
+        return {key: b.key, name: this.name(b.key), refused: b.refused}
+      })
+    for (const d of list)
+      this.smileBy(
+        PLAN.smile[d.refused ? 'refused' : 'dented'] * share,
+        d.refused ? `${d.name}, dented and sent back` : `${d.name}, a little square`,
+      )
+    this.stats.dented += list.length
+    if (list.some(d => d.refused)) this.remember(4, `${o.guest} looked at the dent, then at you, and gave it back`)
+    return list
   }
   complaint(w) {
     return {

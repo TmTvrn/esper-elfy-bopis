@@ -1,5 +1,5 @@
 // One working day, as rules. It grew out of the shift: the ledger, the shelves, the walking and the bench are the same.
-// Each file in this folder is a step on top of the one before: day-orders, day-guests, day-trouble, day-hands, day-next, and this.
+// Each file in this folder is a step on top of the one before: day-orders, day-picking, day-bench, day-guests, day-trouble, day-hands, day-next, and this.
 // Every number is in day-plan.mjs. A day runs without a page and ends the same for the same seed and inputs.
 //
 // What a hand can do, day.act(name, value):
@@ -34,6 +34,7 @@
 // day.standing.push({id, l, x, z, r}) for people who block the way; day.save.get(key), day.save.set(key, value).
 import {createDriver} from '../drive/index.mjs'
 import {near} from '../sim/work-terms.mjs'
+import {leaveThings, tidying} from './day-tidy.mjs'
 import {DayNext} from './day-next.mjs'
 import {CHATTER, EARNED, PHASES, PLAN, SUN, WEEK} from './day-plan.mjs'
 import {ended, liters} from './day-orders.mjs'
@@ -63,10 +64,12 @@ export class Day extends DayNext {
     this.vehicle = 'foot'
     this.agenda = []
     this.spots = []
+    this.leftovers = [] // at the bench at closing, to be brought home
     this.keys = new Set(week.keys)
     this.tools = new Set(week.tools)
     this.standing = []
     this.askedAt = -9
+    this.freeAt = 0
     this.world.breakables.reset()
     this.pingAt = this.pingFrom = this.said = 0
     this.pinged = null
@@ -87,6 +90,8 @@ export class Day extends DayNext {
       trips: 0,
       empty: 0,
       gaveBack: 0,
+      tidied: 0,
+      dented: 0,
       bumped: 0,
       power: 0,
     }
@@ -175,7 +180,7 @@ export class Day extends DayNext {
     this.tell('phase', {id, name})
     list('offers', () => this.whenCalm(() => this.offer()))
     list('flash', () => this.whenCalm(() => this.offer(true)))
-    list('theirs', () => this.fromTheOthers())
+    list('theirs', () => this.fromTheOthers(this.t < 9))
     for (const [phase, s, who, text, favour] of plan.notes)
       if (phase === id)
         this.in(s, () => (favour ? this.whenCalm(() => this.favour(who, text, favour)) : this.person(who).here && this.hear(who, text)))
@@ -183,6 +188,13 @@ export class Day extends DayNext {
     if (plan.second?.phase === id) this.in(0, () => this.runners.push(this.runner(plan.second.id)))
     if (plan.leaves?.phase === id) this.in(plan.leaves.at, () => this.leave(plan.leaves.id))
     if (id === 'break') this.breakBegins()
+    if (id === 'closing') this.in(6, () => leaveThings(this))
+  }
+  /** When the gates shut, as far as anybody can tell now. */
+  get shutAt() {
+    return (
+      this.t + PHASES.slice(Math.max(0, this.phaseAt)).reduce((n, p) => n + (p.id === 'break' ? 0 : p.secs), 0) - (this.t - this.phaseFrom)
+    )
   }
   /** What asks something of you waits until the last thing that did has had a moment, but not past its phase. */
   whenCalm(f, phase = this.phaseAt) {
@@ -225,7 +237,10 @@ export class Day extends DayNext {
     this.offers.splice(this.offers.indexOf(o), 1)
     o.state = 'missed'
     const picker = this.person('gutter').here
+    // One that came for a free tote is an extra: nobody minds when you leave it.
+    if (o.spare) kindly = true
     if (!kindly) this.smileBy(PLAN.smile.ignored * (picker ? 0.7 : 1), picker ? 'Gutter took what you left' : 'An order nobody took')
+    else if (!this.trip.length && this.phaseId !== 'break') this.smileBy(PLAN.smile.idle, 'Empty cart, and you said no')
     if (!kindly && picker) this.crewBy('gutter', -0.02, 'They took what you left')
     this.tell('passed', {order: o, who: picker ? 'gutter' : null})
   }
@@ -245,10 +260,31 @@ export class Day extends DayNext {
     this.tickRunners()
     this.tickWords()
     if (this.phaseId !== 'break') this.work60(d)
-    if (this.t - this.phaseFrom >= this.phaseNow.secs) {
+    this.whenFree()
+    const at = this.t - this.phaseFrom
+    if (this.phaseId === 'closing' && at > PLAN.closing.least && !this.openWork() && !tidying(this)) this.closeUp()
+    else if (at >= this.phaseNow.secs) {
       if (this.phaseId === 'closing') this.lastMinutes()
       else this.nextPhase()
     }
+  }
+  /** Whoever is done early gets the next one early, and a free tote draws one too. That is what knowing the way is worth. */
+  whenFree() {
+    const {wait, tote, lastCall} = PLAN.free,
+      {running} = this.plan,
+      shut = this.phaseId === 'break' || (this.phaseId === 'closing' && this.t - this.phaseFrom > lastCall),
+      full = running
+        ? this.orders.some(o => !ended(o))
+        : this.offers.length || this.yours().length || (!this.trip.length && this.hand) || !this.cart.totes.includes(null)
+    if (shut || full) this.freeAt = this.t
+    if (this.t - this.freeAt < (this.trip.length ? tote : wait)) return
+    this.freeAt = this.t
+    const spare = this.trip.length > 0
+    this.whenCalm(() => {
+      if (running) return this.fromTheOthers(true)
+      const o = this.offer()
+      if (o) o.spare = spare
+    })
   }
   /** The part of a step that rests during the break. */
   work60(d) {
@@ -308,6 +344,7 @@ export class Day extends DayNext {
     }
     // Boxes that fell off the cart and were never picked up, from orders long handed over.
     for (const f of this.fallen.splice(0)) this.ledger.toReserve(f.key, 1)
+    for (const a of this.leftovers.splice(0)) this.ledger.toReserve(a.key, 1)
     if (this.hand?.type === 'item') this.putBack()
     this.hand = null
     this.agenda = []
