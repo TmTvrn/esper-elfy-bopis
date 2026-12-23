@@ -32,7 +32,13 @@ export async function takeTurn(kind) {
       .sort()
   let place = join(line, me)
   writeFileSync(place, '')
-  const beat = setInterval(() => utimesSync(place, new Date(), new Date()), 5000)
+  const beat = setInterval(() => {
+    try {
+      utimesSync(place, new Date(), new Date())
+    } catch {
+      writeFileSync(place, '') // cleared away as stale while the machine stood still: we are still here
+    }
+  }, 5000)
   for (;;) {
     const running = live(now),
       youngest = Math.max(0, ...running.map(f => +f.split('-')[0]))
