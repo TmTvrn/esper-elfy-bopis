@@ -2,6 +2,7 @@
 import {LEVEL, near} from '../sim/work-terms.mjs'
 import {PLAN} from './day-plan.mjs'
 import {ready} from './day-orders.mjs'
+import {tidyHere} from './day-tidy.mjs'
 import {DayTrouble} from './day-trouble.mjs'
 
 const PACKING = ['Fold', 'Tape', 'Label']
@@ -25,6 +26,7 @@ export class DayHands extends DayTrouble {
     const spot = this.spots.find(s => near(me, s.l, [s.x, s.z], s.r || 1.4) && (!s.when || s.when(this)))
     if (spot?.first) return this.at(spot)
     if (hand?.type === 'order') return this.withBags(at)
+    if (hand?.leftover) return tidyHere(this)
     if (hand?.type === 'item') return this.withPack()
     if (this.cartNear) {
       const shelf = world.of('stage').find(s => at(s, 2.1) && this.toStage(s.temp).length)
@@ -42,7 +44,12 @@ export class DayHands extends DayTrouble {
       if (bag) return {verb: 'Take the bag', text: `${bag.code}, bay ${bag.bay.tag} is waiting`, then: () => this.takeBag(bag)}
     }
     const shelf = world.of('stage').find(s => at(s, 1.9) && this.bagsOn(s.temp).length)
+    const myCart = !cart.held && near(me, cart.l, [cart.x, cart.z], 1.7) && {verb: 'Take the cart', text: '', then: () => this.grab()}
+    // A bag nobody is here for does not come between you and the cart you parked beside its shelf.
+    if (shelf && myCart && !this.bagsOn(shelf.temp).some(o => o.car?.state === 'in' && !o.car.who)) return myCart
     if (shelf) return {verb: 'Take a bag', text: `from ${shelf.temp}`, then: () => this.whichBag(shelf.temp)}
+    const left = tidyHere(this)
+    if (left) return left
     const box = this.fallenHere()
     if (box) return {verb: 'Pick it up', text: this.name(box.key), then: () => this.pickUp(box)}
     if (this.trip.some(o => o.state === 'carted')) {
@@ -56,7 +63,7 @@ export class DayHands extends DayTrouble {
     if (spot) return this.at(spot)
     const link = this.linkHere()
     if (link) return {verb: 'Ride', text: link.kind === 'lift' ? 'the lift' : 'the stairs', then: () => this.rideWhere(link)}
-    if (!cart.held && near(me, cart.l, [cart.x, cart.z], 1.7)) return {verb: 'Take the cart', text: '', then: () => this.grab()}
+    if (myCart) return myCart
     if (cart.held && Object.values(this.damage).some(v => v > 0.15) && world.of('carts').some(s => at(s, 2.2)))
       return {verb: 'Swap the cart', text: 'for a straight one', then: () => this.newCart()}
     if (this.phaseId === 'closing' && at(this.site, 2.4) && !this.openWork())
