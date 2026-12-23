@@ -5,6 +5,7 @@ import {openCatalog, found} from './catalog.mjs'
 import {picturesFrom} from './toy-pictures.mjs'
 import {openSettings} from './settings-screen.mjs'
 import {openSave} from '../day/save.mjs'
+import {nameShelves} from '../day/shelf-signs.mjs'
 import {saveSettings} from '../training/settings.mjs'
 import {theSound} from '../sound/device.mjs'
 import {padKeys} from './pad-keys.mjs'
@@ -29,6 +30,12 @@ export function createFront(kit, pages = {}) {
     me.hide()
     action('start:' + how)
   }
+  let signs = null
+  /** Where a toy lives, as the shelf itself says it: {land, landName, sign}. Known once the park is. */
+  const shelfOf = key => {
+    if (!signs && kit.world?.addresses) signs = nameShelves(kit.world)
+    return signs?.get(key)
+  }
   function weekPage() {
     const w = save.week,
       settings = kit.settings
@@ -48,7 +55,7 @@ export function createFront(kit, pages = {}) {
       inside: make('div', '', relaxed),
       choices: [
         {label: 'Clock in', icon: 'week', tone: 'action', sound: 'launch', press: () => start('day')},
-        ...(w.day ? [{label: 'Start over on Monday', press: again}] : []),
+        ...(w.day ? [{label: 'Start over', press: again}] : []),
         {label: 'Not yet', tone: 'quiet', sound: 'back', press: () => home.above(false)},
       ],
     })
@@ -56,17 +63,17 @@ export function createFront(kit, pages = {}) {
   const again = () =>
     modal({
       title: 'Start the week again?',
-      text: 'You keep your keys, your gifts and everything you know. The scores of this week go.',
+      text: 'Starting over wipes the scores of this week. You keep your keys, your gifts and everything you know.',
       choices: [
+        {label: 'Keep this week', tone: 'action', press: weekPage},
         {
-          label: 'Yes, Monday',
-          tone: 'action',
+          label: 'Start over',
+          tone: 'danger',
           press: () => {
             save.restart()
             weekPage()
           },
         },
-        {label: 'No, carry on', press: weekPage},
       ],
     })
   /** Chosen on the menu. The answer 'above' means that a page opened over the pods. */
@@ -76,7 +83,7 @@ export function createFront(kit, pages = {}) {
     if (page) {
       home.above(true)
       const back = () => home?.above(false)
-      page({back, settings: kit.settings})
+      page({back, settings: kit.settings, where: shelfOf, start: ready ? () => start('day') : null})
       return 'above'
     }
     if (peek) return
@@ -86,7 +93,7 @@ export function createFront(kit, pages = {}) {
     modal({
       title: 'The room is locked',
       text: 'Somebody is still painting it. Try again soon.',
-      choices: [{label: 'Fine', press: () => home?.above(false)}],
+      choices: [{label: 'Back to the menu', icon: 'back', press: () => home?.above(false)}],
     })
     return 'above'
   }
