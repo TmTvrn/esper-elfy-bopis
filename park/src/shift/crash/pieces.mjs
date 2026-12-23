@@ -1,6 +1,7 @@
 // What one breakable comes apart into, worked out once and kept until it falls: a frame that goes over in one piece, lumps
 // that stood on it, and its packs. All of it is measured from the scene, so no shelf or display needs code of its own.
 import * as T from 'three'
+import {solid} from '../../core/prop-kit.mjs'
 import {cutFaces, cutCopy, reach, together, solids} from './cutting.mjs'
 
 const SMALL = 0.62, // a thing up to this long stands on a shelf; anything longer is the shelf
@@ -102,9 +103,20 @@ export function piecesOf(b, census, y) {
       shape = new T.Matrix4().compose(new T.Vector3(0, -s.y / 2, 0), new T.Quaternion(), s)
     packs.push({q, home, at: middle, turn, size: s, shape})
   }
-  return {b, place, frame, lumps, packs, plates: plates(frame, b)}
+  const boxes = plates(frame, b)
+  if (b.what === 'prop') cover(frame, boxes[0])
+  return {b, place, frame, lumps, packs, plates: boxes}
 }
 const volume = b => (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z)
+
+const LID = new T.CylinderGeometry(0.5, 0.5, 1, 14),
+  DARK = new T.Color(0.09, 0.07, 0.1)
+/** Pots and stands are modeled open below, where nobody could look until now. */
+function cover(frame, {box, at}) {
+  if (Math.min(box[0], box[2]) < 0.4) return
+  const matrix = new T.Matrix4().makeScale(box[0] * 0.98, 0.02, box[2] * 0.98).setPosition(at[0], at[1] - box[1] / 2 + 0.05, at[2])
+  frame.push({geometry: LID, material: solid, color: DARK, matrix, box: reach(LID, matrix)})
+}
 
 function lump(g, size) {
   const at = g.box.getCenter(new T.Vector3()),
