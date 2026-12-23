@@ -32,21 +32,23 @@ On a touch screen there is a stick, drag to look, and buttons for the job and th
 
 ## Files
 
-- `sim/` is the whole job as plain data: no page, no drawing. Fixed 60 steps a second and seeded, so the same seed and inputs give the same shift. `world.mjs` turns the plan into floors, routes, shelf addresses and job spots; `mend.mjs` opens ways that the drawn building seals and lists them; `shift.mjs` holds the orders, tasks and rules; `ledger.mjs` accounts for every unit; `race.mjs` is order 4471; `stroll.mjs` is the plain walk, with the grounds outside; `bot.mjs` plays with the same inputs a person has.
-- `solids.mjs` reads the drawn scene once when a shift opens, so walls and props you see are the ones you bump into.
-- `goods.mjs` asks the shelves (`ctx.stock`) where each pack stands. The marked, held, packed and missing unit is that pack. A product that no shelf holds is never ordered.
-- `props.mjs` has the cart, totes, scanner, hands, parcels, land switch and the FLASHFOLD stand, made with the park's kit. `fleet.mjs` cuts guests' vehicles from the cars in the lot.
-- `stage.mjs` draws the line, marker, cart, hands and visitors. `feel.mjs` holds the few sounds the park's own cues lack. `hud.mjs` is the handheld. `index.mjs` joins them to the viewer and hands everything back on leaving.
-- `products.json` is written by `node data.mjs` from the placement schedule. `node data.mjs --check` fails when it is stale.
+Everything is in `src/shift/`.
 
-The shift owns whether a deck group is visible between draws. `park/quick.mjs` may hide parts inside one draw and must put them back.
+- `sim/` is the whole job as plain data: no page, no drawing. Fixed 60 steps a second and seeded, so the same seed and inputs give the same shift. It turns the plan into floors, routes, shelf addresses and job spots, holds the orders, tasks and rules, and accounts for every unit. The FLASHFOLD race, the plain walk and the bot, which plays with the same inputs a person has, are here too. Where the drawn building seals a way, the way is opened and listed.
+- The drawn scene is read once when a shift opens, so walls and props you see are the ones you bump into.
+- The shelves (`ctx.stock`) say where each pack stands. The marked, held, packed and missing unit is that pack. A product that no shelf holds is never ordered.
+- Cart, totes, scanner, hands, parcels, land switch and the FLASHFOLD stand are made with the park's kit. Guests' vehicles are cut from the cars in the lot.
+- `index.mjs` joins all of it to the viewer and hands everything back on leaving.
+- `data/shift-products.json` is written by `node tools/make-products.mjs` from the placement schedule. With `--check` it fails when the file is stale.
+
+The shift owns whether a deck group is visible between draws. The culling may hide parts inside one draw and must put them back.
 Lights go through `study.power`: `set` for the lands, `torch` in the dark, `work(cart,scanner)` for the cart's lamp and the scanner's cone (strengths, 0 for visitors). `study.map({jobs,way,pins,pick,closed})` opens the park's map with the shift's pins. The time of day through `study.hour`. Both return to the visitor's own when a shift is left.
 
 `?eye=1.05` in the address walks and works at seated height; the scan aims from the same height.
 
-Settings are in `DEFAULTS` at the top of `sim/shift.mjs`. `pickFrom:'mixed'` is the default: orders come from stock control, and at least one line of each comes from a public shelf, so every order walks through the park. The shelf line is the one stock control has least of. A line stock control cannot cover also comes from the shelf. The job card names the lane or the land and says why. `'shelf'` picks from public shelves with reserve as the backup; `'reserve'` sends every pick to stock control. Order 4471 ignores the setting.
+Settings are in `DEFAULTS` at the top of `src/shift/sim/shift.mjs`. `pickFrom:'mixed'` is the default: orders come from stock control, and at least one line of each comes from a public shelf, so every order walks through the park. The shelf line is the one stock control has least of. A line stock control cannot cover also comes from the shelf. The job card names the lane or the land and says why. `'shelf'` picks from public shelves with reserve as the backup; `'reserve'` sends every pick to stock control. Order 4471 ignores the setting.
 
 ## Test
 
-`node --test docs/plans/park/spring-arcade/play/test/sim.test.mjs` plays full shifts without a browser.
+`node --test src/shift/sim/test/sim.test.mjs` plays full shifts without a browser.
 In the page, `?shift=bot&seed=3` plays by itself. In the console, `study.work.audit()` lists spots that cannot be used and `study.work.world.openings` lists ways that had to be cut through drawn walls or props.

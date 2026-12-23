@@ -384,7 +384,7 @@ Each land sets its names on gates, shop fronts, maps, the passport and room titl
 
 - **Basic shape (round / square / pointed)**: Pointed: eight-point stars.
 - **Ground surface**: Polished slabs with star inlays.
-- **What is worn, and why**: Checkout mats are short because lines really stop there. Soft worn tracks run from the lines to the pay doors and scuffs ring the self-pay post (park/worn.mjs).
+- **What is worn, and why**: Checkout mats are short because lines really stop there. Soft worn tracks run from the lines to the pay doors and scuffs ring the self-pay post.
 - **Something that says who lives here (three)**: Scarfling on his stand (-20.7,14.7); the postal clerks at checkouts 2 to 6; a half-wrapped parcel on the send-home desk (-17.2,14.3).
 
 - **Constant motion**: Parcels sliding through the glass tubes over the checkouts.
@@ -435,7 +435,7 @@ Each land sets its names on gates, shop fronts, maps, the passport and room titl
 
 - **Basic shape (round / square / pointed)**: Round.
 - **Ground surface**: Large polished violet slabs with ripple lines.
-- **What is worn, and why**: The lane from the door to the spring has lost polish and color where carts run; scuffs gather in front of the counters (park/worn.mjs).
+- **What is worn, and why**: The lane from the door to the spring has lost polish and color where carts run; scuffs gather in front of the counters.
 - **Something that says who lives here (three)**: Toys in the ship's windows; paint pots and a ladder at the half-finished mural (-27.2,52.8); a flower lantern someone hung on the prow.
 
 - **Constant motion**: Water in the channel, the spring, guests walking.
@@ -488,7 +488,7 @@ Each land sets its names on gates, shop fronts, maps, the passport and room titl
 
 - **Basic shape (round / square / pointed)**: Round pipe, square grid.
 - **Ground surface**: Iron plate and gratings.
-- **What is worn, and why**: The valve wheel at (-27.2,20.7) is bright on the two arcs where hands turn it; the walk along the filter house has lost its polish (park/worn.mjs).
+- **What is worn, and why**: The valve wheel at (-27.2,20.7) is bright on the two arcs where hands turn it; the walk along the filter house has lost its polish.
 - **Something that says who lives here (three)**: The purple goo creature at the Sluice window; the gauge on the lift tower; stools round the drip tree for a tea break.
 
 - **Constant motion**: The filter wheel, goo in the long tank and six falls over its edge, water in the trough that runs from goo to clear.

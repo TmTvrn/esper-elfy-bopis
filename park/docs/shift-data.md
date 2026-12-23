@@ -1,6 +1,6 @@
 # What the shift reads from the plan
 
-Everything comes from `layout.json`, `stock.json` and `placement-schedule.tsv` at load. No position is written in the code. A missing or blocked spot never stops a shift; it is listed by `study.work.audit()`.
+Everything comes from `layout.json`, `stock.json` and `shift-products.json` in `data/`, the last made from `placement-schedule.tsv`. No position is written in the code. A missing or blocked spot never stops a shift; it is listed by `study.work.audit()`.
 
 | Field | Use |
 |---|---|
@@ -10,7 +10,7 @@ Everything comes from `layout.json`, `stock.json` and `placement-schedule.tsv` a
 | `walls`, `rails`, `props` | thin solids and small footprints. In the page the drawn scene is read too |
 | `stalls` Bay01 to Bay08 | guest bays |
 | `site.DUG`, room `DUG` | the drive-up yard and the pack room |
-| `jobs` | spots written with `job(kind,level,x,z,ang,note)` |
+| `jobs` | spots written with `add_job(kind,level,x,z,ang,note)` in `plan/areas/` |
 
 ## Jobs
 
@@ -22,7 +22,7 @@ One job of a kind replaces every fallback of that kind, so write all of them.
 
 ## Fallbacks
 
-`spots.json` places a start, two benches and four bins relative to rooms, only while the plan has no job of that kind. Bins in `props` come before those. Pantry Row has no shelf boxes in the plan, so its addresses are spread over its room.
+`data/fallback-job-spots.json` places a start, two benches and four bins relative to rooms, only while the plan has no job of that kind. Bins in `props` come before those. Pantry Row has no shelf boxes in the plan, so its addresses are spread over its room.
 The spring centre is taken as 0, 28 with a 14.2 m clear eye unless `spring:{x,z,r}` is given.
 An online product without a place on a run is left out of orders and is listed in the audit.
 

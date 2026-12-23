@@ -50,7 +50,7 @@ The 9,080 m² footprint remains. Net horizontal plates from the drawing union be
 
 [Access samples](../reports/access.tsv) cover the 54 room envelopes at 250 mm spacing after subtracting hard furnishings and a 0.5 m inward offset. Follow orthogonal and diagonal links to the closest tagged approach, then add 1.3 m. Staff use the west wing. The theatre side landing still needs its continuation to discharge. The [verifier](../../plan/checks/walkability.py) tests hard fixtures for conflicts separately from host boxes and embedded fixtures, checks each run, terrain, track and lift axes, and rejects disconnected room samples. The updated run includes modelled end returns and tucked seats. It excludes unplaced walls, patrons, seats pulled out, scenery beyond the blocking shapes, slab construction, loaded turns and simultaneous collisions. The analytic tests are for design comparison only.
 
-Use Python 3.12, Shapely 2, NumPy and SciPy in this checkout. Run the following from this directory. The print step needs Inkscape and Poppler.
+Use Python 3.12, Shapely 2, NumPy and SciPy in this checkout. The commands of that round are kept as they were; today the plan and its checks run as the [park's README](../../README.md) says. The print step needs Inkscape and Poppler.
 
 ```sh
 python3 -B merch.py

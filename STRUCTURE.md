@@ -4,7 +4,7 @@ Where things live. The [design guide](docs/index.html) holds the decisions; this
 
 | Folder | Purpose |
 | --- | --- |
-| [`park/`](park/README.md) | The Wonder Wheel park: `src/` the code by land and by job, `plan/` the floor plan in Python, `data/` what the plan writes, `assets/` pictures and models, `tools/` build, bakes and checks, `docs/` its own documents. |
+| [`park/`](park/README.md) | The Wonder Wheel park: `src/` the code by land and by job, `plan/` the floor plan in Python, `data/` what the plan writes, `assets/` pictures and models, `tools/` build, bakes and checks, `docs/` its own documents. [ARCHITECTURE.md](park/ARCHITECTURE.md) says how they fit together. |
 | [`game/`](game/) | Public game (order 4471, Vite + three.js). `data/layout/` holds the store data, `src/` the code, `test/` the Node tests and `tools/` the layout check. |
 | [`art-source/shelf-atlas/display-lab/`](art-source/shelf-atlas/display-lab/README.md) | Display Lab and the **Explore store**. `floor/` is the walkable store (`play.js`), `lab/` the bay renderer, `tools/` its server (`serve.mjs`), tests and print scripts, `studies/` per-seat art work. |
 | [`art-source/`](art-source/) | Other art sources and their license records: departments, landmarks, prompts, toy tests and the shelf atlas pages. |
