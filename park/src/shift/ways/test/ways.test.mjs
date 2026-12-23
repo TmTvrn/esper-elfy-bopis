@@ -34,7 +34,10 @@ test('a door with no key is shut, costs a longer way round, and opens again afte
     locks = lockDoors(W, new Set()),
     long = cartTrip()
   assert.equal(locks.locked.size, DOORS.length)
-  assert.ok(long.every(d => d < Infinity), 'every shelf can still be reached')
+  assert.ok(
+    long.every(d => d < Infinity),
+    'every shelf can still be reached',
+  )
   assert.ok(long.filter((d, i) => d > short[i] + 10).length > 30, 'the doors are worth a key')
   locks.close()
   assert.equal(open(), before)
