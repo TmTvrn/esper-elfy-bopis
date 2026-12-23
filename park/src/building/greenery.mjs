@@ -5,7 +5,7 @@
 // On a walking line nothing here stands higher than 2 cm. Signs, lamps, sprinklers and shelf edges stay clear.
 import {ctx} from '../core/scene-context.mjs'
 import {LANDS} from '../core/lands.mjs'
-import {define, defined, place, mix, PI, tau, sin, cos, clamp} from '../core/prop-kit.mjs'
+import {define, defined, place, mix, sunlit, shaded, PI, tau, sin, cos, clamp} from '../core/prop-kit.mjs'
 import {addStillModel, addInstancedModel} from '../core/place-model.mjs'
 
 const TOP = {0: 0.08, 1: 6.08, 2: 12.08, G: 1.58},
@@ -70,7 +70,7 @@ function tip(b, k, x, y, z, s = 1) {
     for (let i = 0; i < 3; i++)
       b.ball(0.036 * s, x + sin(i * 2.1) * 0.035 * s, y - 0.03 * s * i, z + cos(i * 2.1) * 0.03 * s, {c: c[2], gem: true})
   else if (t === 'cup')
-    b.lathe([[0.06 * s, -0.07 * s], [0.03 * s, -0.02 * s], [0.01, 0.02 * s]], x, y, z, {n: 6, c: [c[2], mix(c[2], '#ffffff', 0.35)]})
+    b.lathe([[0.06 * s, -0.07 * s], [0.03 * s, -0.02 * s], [0.01, 0.02 * s]], x, y, z, {n: 6, c: [c[2], sunlit(c[2], 0.35)]})
   else if (t === 'coil') {
     const p = []
     for (let i = 0; i <= 7; i++) {
@@ -688,7 +688,7 @@ function understudy(b) {
           0,
           0,
           0,
-          {n: 9, c: [R1, mix(R1, '#000000', 0.25)], s},
+          {n: 9, c: [R1, shaded(R1, 0.25)], s},
         )
         for (const q of [-1, 1])
           for (let i = 0; i < 5; i++) {

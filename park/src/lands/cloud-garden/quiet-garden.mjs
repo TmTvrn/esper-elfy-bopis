@@ -1,5 +1,5 @@
 // Cloud Garden's own new places: the Quiet garden, the moon arch into the Cloud Room, and the paper lanterns and houses of Paper Lane.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {mass, RIDGE} from '../../core/rock-geometry.mjs'
 import {addTopFloorMeshes, addTrailRocks} from '../../building/top-floor-groups.mjs'
@@ -277,7 +277,7 @@ function paperLane() {
             [a, d] = q(z0, 0),
             [e, f] = q(m, 0.09),
             [g, h] = q(z1, 0),
-            c2 = mix(c, '#ffffff', 0.25)
+            c2 = sunlit(c, 0.25)
           both(b, a, e, f, {c})
           both(b, a, f, d, {c})
           both(b, e, g, h, {c: c2})
@@ -294,7 +294,7 @@ function paperLane() {
           inn = [[0.62, 0], [0.62, 1.02], arch[2], arch[3], arch[5], arch[7], arch[8], [-0.62, 1.02], [-0.62, 0]],
           p = q => [q[0], q[1], Z]
         for (let i = 0; i < 8; i++) {
-          const o = {c: mix(c, '#ffffff', 0.1 + 0.3 * (i % 2))}
+          const o = {c: sunlit(c, 0.1 + 0.3 * (i % 2))}
           both(b, p(inn[i]), p(out[i]), p(out[i + 1]), o)
           both(b, p(inn[i]), p(out[i + 1]), p(inn[i + 1]), o)
         }

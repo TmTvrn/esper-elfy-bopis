@@ -2,7 +2,7 @@
 // It stands on the street before the opal front, low enough for the smallest guest. Floor at 12.08.
 import * as T from 'three'
 import {ctx, V} from '../../core/scene-context.mjs'
-import {solid, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {solid, mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
@@ -52,7 +52,7 @@ const DRESS = [
   // three bells of petticoat under a star collar
   b => {
     for (const [y, r, h, c] of [[0.12, 0.3, 0.24, '#e6488f'], [0.3, 0.24, 0.22, '#ff86ba'], [0.46, 0.17, 0.2, '#ffc0da']])
-      b.lathe([[r, y], [r * 0.86, y + h * 0.35], [r * 0.45, y + h]], 0, 0, 0, {n: 7, c: [c, mix(c, '#ffffff', 0.25)]})
+      b.lathe([[r, y], [r * 0.86, y + h * 0.35], [r * 0.45, y + h]], 0, 0, 0, {n: 7, c: [c, sunlit(c, 0.25)]})
     b.lathe([[0.08, 0.62], [0.125, 0.82], [0.06, 0.96]], 0, 0, 0, {n: 6, c: ['#b02a6c', '#ff86ba']})
     for (let i = 0; i < 7; i++) {
       const a = (tau * i) / 7,
@@ -144,7 +144,7 @@ export function buildDressRunway() {
           c = GEM[(i * 3 + k) % 5]
         b.tri(at(p, 0.06), at(q, 0.06), at(o, 0.2), {c: mix(c, deep, 0.45)})
         b.tri(at(q, 0.06), at(q, TOP - 0.03), at(o, 0.2), {c: mix(c, deep, 0.2)})
-        b.tri(at(q, TOP - 0.03), at(p, TOP - 0.03), at(o, 0.2), {c: mix(c, '#ffffff', 0.2)})
+        b.tri(at(q, TOP - 0.03), at(p, TOP - 0.03), at(o, 0.2), {c: sunlit(c, 0.2)})
         b.tri(at(p, TOP - 0.03), at(p, 0.06), at(o, 0.2), {c: mix(c, deep, 0.1)})
       }
     }

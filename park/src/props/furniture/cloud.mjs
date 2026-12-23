@@ -1,7 +1,7 @@
 // Street furniture of Cloud Garden: bins, seats, lamps, planter, tree, rails, queue post and stall, defined as '<name>_cloud' models.
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
-import {mix, shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {define, star, moon, valance, ch, disc, steps, band, sprig, swag, openings, HOLE} from './kit.mjs'
 import {LANDS} from '../../core/lands.mjs'
 
@@ -16,7 +16,7 @@ import {LANDS} from '../../core/lands.mjs'
     velvet = '#6d2f62',
     velvetD = '#4c2048'
   const puff = (b, x, y, z, r, c, d = 1, s = 1) =>
-    b.ball(r, x, y, z, {c: c === br ? c : [mix(c, pl2, 0.5), mix(c, '#ffffff', 0.32)], detail: d, s: s === 1 ? 1 : [1, s, 1], ry: x * 3})
+    b.ball(r, x, y, z, {c: c === br ? c : [mix(c, pl2, 0.5), sunlit(c, 0.32)], detail: d, s: s === 1 ? 1 : [1, s, 1], ry: x * 3})
   const button = (b, x, y, z, c = br) => b.ball(0.022, x, y, z, {c, gem: true})
   // quilt: diamond studs and seams on an upright face
   const quilt = (b, x0, x1, y0, y1, z, nx) => {

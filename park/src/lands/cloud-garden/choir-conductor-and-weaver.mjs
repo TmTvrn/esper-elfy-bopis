@@ -2,7 +2,7 @@
 // six-armed weaver of the Opal Atelier.
 import * as T from 'three'
 import {ctx} from '../../core/scene-context.mjs'
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {time} from '../../core/clock.mjs'
 import {addTopFloorMeshes, WEAVER} from '../../building/top-floor-groups.mjs'
@@ -563,7 +563,7 @@ function organ() {
       c = NOTES[i % 7],
       r = 0.07 + 0.022 * Math.abs(2 * u - 1),
       y = F + 4.75 - h
-    b.lathe([[0, -0.22], [r, 0], [r, h], [r * 0.6, h + 0.1]], x, y, z + 0.14, {n: 6, c: [mix(c, '#1b1450', 0.45), mix(c, '#ffffff', 0.25)]})
+    b.lathe([[0, -0.22], [r, 0], [r, h], [r * 0.6, h + 0.1]], x, y, z + 0.14, {n: 6, c: [mix(c, '#1b1450', 0.45), sunlit(c, 0.25)]})
     b.lathe([[0, -0.23], [r * 1.05, -0.01], [r * 1.05, 0.05]], x, y, z + 0.14, {n: 6, c, glow: true})
     b.box(0.05, 0.16, 0.012, x, y + 0.3, z + 0.14 + r * 0.9, {c: '#0f0a2e'})
   }

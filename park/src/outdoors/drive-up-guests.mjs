@@ -1,6 +1,6 @@
 // Drive Up, the guest's side: a call post at every bay, three hover cars being loaded, a window over the waiting bench where
 // the parcels go by, and an arch that shows the way out. Bays, lanes and the crew's hand-over posts are in dock.mjs.
-import {mix, PI, sin, cos, place} from '../core/prop-kit.mjs'
+import {sunlit, PI, sin, cos, place} from '../core/prop-kit.mjs'
 import {starPlate} from '../core/star-plate.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {LANDS} from '../core/lands.mjs'
@@ -19,13 +19,13 @@ const BAY = ['#3fd0c0', '#ffb845', '#ff7f6e', '#6fb6ff'],
   GIFT = [ROSE, '#ffcf3a', '#2fd6c4', '#7a5cff', ORANGE, '#5b7cff'],
   W = -PI / 2
 const parcel = (b, x, y, z, w, h, d, c, r = CREAM) => {
-  b.chamfer(w, h, d, x, y + h / 2, z, {c: [c, mix(c, '#ffffff', 0.2)], r: 0.015})
+  b.chamfer(w, h, d, x, y + h / 2, z, {c: [c, sunlit(c, 0.2)], r: 0.015})
   b.box(0.035, h + 0.008, d + 0.008, x, y + h / 2, z, {c: r})
   b.box(w + 0.008, h + 0.008, 0.035, x, y + h / 2, z, {c: r})
   for (const s of [-1, 1]) b.ring(0.04, 0.013, x + s * 0.04, y + h + 0.025, z, {c: r, n: 8, m: 4, ry: s * 0.5})
 }
 const bag = (b, x, y, z, c) => {
-  b.chamfer(0.26, 0.32, 0.17, x, y + 0.16, z, {c: [c, mix(c, '#ffffff', 0.3)], r: 0.02, top: [1.08, 1.15]})
+  b.chamfer(0.26, 0.32, 0.17, x, y + 0.16, z, {c: [c, sunlit(c, 0.3)], r: 0.02, top: [1.08, 1.15]})
   b.bar([[x - 0.07, y + 0.32, z], [x - 0.05, y + 0.43, z], [x + 0.05, y + 0.43, z], [x + 0.07, y + 0.32, z]], 0.01, {c: CREAM, n: 4})
   starPlate(b, 0.06, x, y + 0.17, z - 0.1, {c: CREAM, d: 0.012})
 }
@@ -36,7 +36,7 @@ const pads = (b, x, zs, r, c) => {
     for (const z of zs) {
       b.lathe([[r * 0.7, 0], [r, 0.06], [r * 0.92, 0.15], [r * 0.5, 0.2]], s * x, 0.2, z, {c: [INK, '#4b4270'], n: 14})
       b.ring(r * 0.8, 0.03, s * x, 0.19, z, {c, glow: true, n: 16, m: 4, rx: PI / 2})
-      b.cyl(r * 0.6, 0.015, s * x, 0.205, z, {c: mix(c, '#ffffff', 0.4), glow: true, n: 12})
+      b.cyl(r * 0.6, 0.015, s * x, 0.205, z, {c: sunlit(c, 0.4), glow: true, n: 12})
     }
 }
 
@@ -215,7 +215,7 @@ function post(b, c, n) {
         0,
         1.16,
         -0.11,
-        {c: mix(c, '#ffffff', 0.35), glow: true, n: 18, rx: PI / 2},
+        {c: sunlit(c, 0.35), glow: true, n: 18, rx: PI / 2},
       )
       b.cyl(0.028, 0.012, 0, 1.16, -0.195, {c: INK, n: 8, rx: PI / 2})
     })
@@ -256,7 +256,7 @@ function waiting(b) {
   // cushions, a small table and a planter make the bench a place to sit; a lamp marks it from the bays
   b.at(-70.62, 0, 6.4, W, () => {
     for (const [x, c] of [[-0.72, '#3fd0c0'], [0.76, ROSE]])
-      b.chamfer(0.36, 0.34, 0.12, x, 0.72, 0.03, {c: [c, mix(c, '#ffffff', 0.3)], r: 0.05, rx: 0.25, rz: 0.08})
+      b.chamfer(0.36, 0.34, 0.12, x, 0.72, 0.03, {c: [c, sunlit(c, 0.3)], r: 0.05, rx: 0.25, rz: 0.08})
   })
   b.at(-70.55, 0, 4.72, W, () => {
     b.lathe(

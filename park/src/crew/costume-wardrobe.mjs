@@ -1,7 +1,7 @@
 // The costume wall at the end of the rehearsal hall: four bulb-lit alcoves with a whole character waiting in each, a mirror
 // between them, drawers below and hats on top.
 import {fit} from '../style/walls.mjs'
-import {mix, PI, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, sin, cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../core/lands.mjs'
 import {crest} from '../style/crests.mjs'
 const NAVY = '#2c4560',
@@ -200,7 +200,7 @@ export function buildCostume(b, L, cut, n) {
     b.box(0.27, 0.06, 0.19, 0, -0.54, 0, {c: M})
     b.slab([[-0.1, 0], [0, 0.03], [0.1, 0], [0.06, -0.13], [0, -0.05], [-0.06, -0.13]], 0.03, 0.05, -0.55, -0.11, {c: T})
     for (const s of [-1, 1]) {
-      b.ball(0.095, s * 0.17, -0.2, 0, {c: mix(A, '#ffffff', 0.18), detail: 0})
+      b.ball(0.095, s * 0.17, -0.2, 0, {c: sunlit(A, 0.18), detail: 0})
       sleeve(s, [[0.2, -0.25, 0], [0.24, -0.46, -0.03]], 0.036, A, T)
     }
     b.ring(0.085, 0.022, 0, -0.13, 0, {c: M, rx: PI / 2, n: 10, m: 4})

@@ -7,7 +7,7 @@ const CSS = `
 .tr-thumbs{position:fixed;inset:0;z-index:var(--l-thumbs);pointer-events:none;--k:max(1px,var(--u));--disc:min(var(--size,1),1.08);--words:min(var(--size,1),1.2);--body:.9}
 .tr-thumbs .th{--d:66;position:absolute;width:calc(var(--d)*var(--k)*var(--disc));height:calc(var(--d)*var(--k)*var(--disc));right:calc((var(--x) - var(--d)/2)*var(--k)*var(--disc) + env(safe-area-inset-right));bottom:calc((var(--y) - var(--d)/2)*var(--k)*var(--disc) + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;font:600 calc(14*var(--k)*var(--words))/1 Fredoka,system-ui,sans-serif /* own: words inside a disc grow with the disc */;transition:transform var(--press)}
 .tr-thumbs .th .dw-icon{font-size:calc(21*var(--k)*var(--disc))} /* own: the picture belongs to the disc */
-.tr-thumbs .small{--d:48;font-size:calc(13*var(--k)*var(--words))} /* own: as above */
+.tr-thumbs .small{--d:48;padding-bottom:calc(6*var(--k));font-size:calc(13*var(--k)*var(--words))} /* own: as above */
 .tr-thumbs .small .dw-icon{font-size:calc(17*var(--k)*var(--disc))} /* own: as above */
 .tr-thumbs .main{--d:72}
 /* The thumb covers the button, so the light that answers it stands around the thumb. */

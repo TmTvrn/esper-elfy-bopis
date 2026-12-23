@@ -2,7 +2,7 @@
 // so the light inside shows, and roll aside when somebody comes near or the Turn of the Tide passes. Floor at 12.08.
 import * as T from 'three'
 import {ctx, V} from '../../core/scene-context.mjs'
-import {solid, lit, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {solid, lit, mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
@@ -129,7 +129,7 @@ function half(s) {
     for (const x of [FRONT, BACK]) {
       const c = ROCK[2 + Math.floor(3 * randomAt2Offset(i, x * 50))]
       facet(b, P(i, x, 1), P(i + 1, x, 1), mid(i + 1), [(x - m) * 3, out[1], out[2]], c)
-      facet(b, P(i, x, 1), mid(i + 1), mid(i), [(x - m) * 3, out[1], out[2]], mix(c, '#ffffff', 0.12))
+      facet(b, P(i, x, 1), mid(i + 1), mid(i), [(x - m) * 3, out[1], out[2]], sunlit(c, 0.12))
     }
   }
   // the seam: crust, cream, then points that almost touch the other half

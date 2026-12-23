@@ -1,7 +1,7 @@
 // What you walk towards in Pipe Row: the great clean-water gauge on the lift housing, tall on the Lagoon side and a second
 // dial over the filter wheel. Also the quiet corner of the Pond's family room, and what guest care can do for you, in pictures.
 import * as T from 'three'
-import {builder, solid, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {builder, solid, mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
@@ -10,7 +10,7 @@ import {LANDS} from '../../core/lands.mjs'
 import {addStillModel} from '../../core/place-model.mjs'
 const Y = 0.08,
   [CU, DK] = LANDS.pipe.metal,
-  PALE = mix(CU, '#ffffff', 0.3),
+  PALE = sunlit(CU, 0.3),
   INK = '#1b1633',
   CREAM = '#fff2d4',
   GOO = '#b4f53a',

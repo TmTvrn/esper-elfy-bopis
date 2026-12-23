@@ -73,10 +73,11 @@ export const glanceCss = `
 .dew .totes .next.on{opacity:1;transform:none}
 .totes .pic{position:relative;flex:none;width:var(--pic);height:var(--pic)}.totes .pic .dw-toy{width:100%;height:100%}
 .totes .many{position:absolute;right:calc(-4*var(--u));bottom:calc(-2*var(--u));font:var(--f-key);padding:.25em .45em;border-radius:1em;background:var(--ink);color:var(--a)}
-.totes .where{flex:1;min-width:0}.totes .land{display:flex;align-items:center;gap:var(--s-8)}.totes .land b{font:var(--f-head);line-height:1;white-space:nowrap}
-.totes .land .dw-land{width:calc(30*var(--u));height:calc(30*var(--u))}
+.totes .where{flex:1;min-width:0}.totes .land{display:flex;align-items:center;gap:var(--s-8)}.totes .land b{font:var(--f-hero);line-height:1;white-space:nowrap}
+.totes .land .dw-land{width:calc(34*var(--u));height:calc(34*var(--u))}
+.dw-glance.touch .totes .land{gap:var(--s-12)}.dw-glance.touch .totes .land b{font-size:calc(36px*min(var(--size,1),1.05)) /* own: larger still, and the shelf would push the offers under the thumb */}
 .totes .name{font:var(--f-note);color:var(--dim);margin-top:var(--s-2)}
-.totes .next .due{margin-left:auto}.dw-glance.touch .pods{padding-bottom:calc(16*var(--t)) /* own: the pills under the totes */}
+.totes .next .due{margin-left:auto}.dw-glance.touch .pods{padding-bottom:calc(25*var(--t)) /* own: the pills under the totes */}
 .totes .neck{position:absolute;left:0;bottom:calc(var(--pod-h) + var(--s-12) - 17*var(--u));width:100%;height:calc(50*var(--u));overflow:visible;opacity:0;transition:opacity var(--slow)}.totes .neck.on{opacity:1}
 .totes .neck path{fill:color-mix(in srgb,var(--b) 45%,var(--c));stroke:var(--rim-b);stroke-width:1.2}
 

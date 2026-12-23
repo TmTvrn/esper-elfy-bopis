@@ -1,7 +1,7 @@
 // Walls between the big rooms of the Attic. Each one is meant to be read three times: a shape from across the floor, a thing with a
 // use from five metres, and something small that rewards a guest who stops in front of it.
 import {ctx} from '../../core/scene-context.mjs'
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {hangingVine, addFlower} from '../../props/small-plants.mjs'
@@ -59,7 +59,7 @@ function buttons(b) {
         both(b, A, M, L, {c: mix(c, '#3a1a5a', 0.35)})
         both(b, L, M, T, {c})
         both(b, B, R, M, {c: mix(c, '#3a1a5a', 0.15)})
-        both(b, R, T, M, {c: mix(c, '#ffffff', 0.25)})
+        both(b, R, T, M, {c: sunlit(c, 0.25)})
         both(b, A, B, M, {c: mix(c, '#3a1a5a', 0.5)})
         if (r1 > 0.6) b.ball(0.034, M[0], M[1], z - 0.06, {c: i % 2 ? '#fff2c8' : '#7ff0ea', gem: true, glow: true, s: [1, 1.3, 0.5]})
       }
@@ -105,7 +105,7 @@ function ribbons(b) {
         const x = -0.42 + i * 0.42,
           c = C[(i * 2 + j) % 6],
           l = 0.32 + 0.16 * randomAt2Offset(i, j + 4)
-        b.cyl(0.13, 0.09, x, y, -0.09, {c: [c, mix(c, '#ffffff', 0.3)], rx: PI / 2, n: 9})
+        b.cyl(0.13, 0.09, x, y, -0.09, {c: [c, sunlit(c, 0.3)], rx: PI / 2, n: 9})
         b.cyl(0.045, 0.11, x, y, -0.1, {c: PALE, rx: PI / 2, n: 6})
         const P = [[x + 0.12, y, -0.09], [x + 0.13, y - l * 0.5, -0.13], [x + 0.1 + 0.05 * (i - 1), y - l, -0.08]]
         for (let k = 0; k < 2; k++) {
@@ -138,7 +138,7 @@ function paper(b) {
       for (let i = 0; i < n; i++) {
         const a = lerp(-w, w, i / n),
           c = lerp(-w, w, (i + 1) / n)
-        quad(b, [a, 0.04, z], [c, 0.04, z], [c, top(i + 1), z], [a, top(i), z], {c: mix(C[k], '#ffffff', i % 2 ? 0.06 : 0)})
+        quad(b, [a, 0.04, z], [c, 0.04, z], [c, top(i + 1), z], [a, top(i), z], {c: sunlit(C[k], i % 2 ? 0.06 : 0)})
       }
       if (k && k < 4)
         for (let i = 0; i < 4; i++) {
@@ -187,7 +187,7 @@ function paper(b) {
             a = [x + (A[0] - x) * q, y + (A[1] - y) * q],
             e = [x + (B[0] - x) * q, y + (B[1] - y) * q]
           quad(b, [...A, 0], [...B, 0], [...B, -d], [...A, -d], {c: mix(c, '#5a2a40', 0.18 + 0.05 * k)})
-          quad(b, [...A, -d], [...B, -d], [...e, -d], [...a, -d], {c: mix(c, '#ffffff', 0.2)})
+          quad(b, [...A, -d], [...B, -d], [...e, -d], [...a, -d], {c: sunlit(c, 0.2)})
           both(b, [...a, -d], [...e, -d], [x, y, -d + 0.05], {c: home ? '#ffb765' : mix(c, '#3a1a30', 0.5), glow: home})
         }
         if (home) {

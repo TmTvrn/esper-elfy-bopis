@@ -1,6 +1,6 @@
 // Outdoor rock: banded crags, ledges, boulders, the arch, basalt, falls and vines. Strata sit at fixed heights above each
 // module's own floor, so crags standing side by side share their bands.
-import {define, mix, PI, sin, cos, clamp} from '../../core/prop-kit.mjs'
+import {define, mix, sunlit, PI, sin, cos, clamp} from '../../core/prop-kit.mjs'
 import {OUT} from '../../style/outdoor-colors.mjs'
 import {rng, rod, curl, gem, crystal, leaf} from './shapes.mjs'
 import {LANDS} from '../../core/lands.mjs'
@@ -422,7 +422,7 @@ define('falls', b => {
       b.tri(s, q, p, {c, glass: true})
       const back = v => [v[0], v[1], v[2] + 0.07],
         body = ['#9fe4f5', '#3f9ccc', '#3486bd', '#48a8d2', '#9fe4f5'][k]
-      b.tri(back(s), back(r), back(q), {c: i % 2 ? body : mix(body, '#ffffff', 0.14), glow: true})
+      b.tri(back(s), back(r), back(q), {c: i % 2 ? body : sunlit(body, 0.14), glow: true})
       b.tri(back(s), back(q), back(p), {c: i % 3 ? body : mix(body, '#12305a', 0.2), glow: true})
     }
   }

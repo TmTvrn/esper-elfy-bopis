@@ -1,7 +1,7 @@
 // The two openings beside the south-east stair, one above the other: from the Attic the eye falls through the Loop to the Station.
 // Each has the rail of its land and a lit rim underneath. Through both hangs the Long Hello: five acrobats, each holding the feet of
 // the one above, the smallest at the top with everybody's weight, the biggest at the bottom with a lantern for the arrivals.
-import {mix, PI, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, sin, cos} from '../core/prop-kit.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {LANDS} from '../core/lands.mjs'
 import {addStillModel, addMovingModel} from '../core/place-model.mjs'
@@ -160,7 +160,7 @@ function acrobat(b, H, s, k) {
     b.lathe([[0.0, 0], [0.2, 0.05], [0.27, 0.2], [0.22, 0.42], [0.13, 0.56], [0, 0.58]], 0, -1.42, 0, {n: 10, c: [mix(a, INK, 0.2), a]})
     for (let i = 0; i < 3; i++)
       b.ring([0.245, 0.262, 0.215][i], 0.022, 0, [-1.29, -1.19, -1.04][i], 0, {n: 12, m: 4, rx: PI / 2, c: i % 2 ? CREAM : d})
-    b.ball(0.29, 0, -0.62, 0, {n: 10, c: [mix(a, INK, 0.14), mix(a, '#ffffff', 0.2)], s: [1.08, 0.92, 1]})
+    b.ball(0.29, 0, -0.62, 0, {n: 10, c: [mix(a, INK, 0.14), sunlit(a, 0.2)], s: [1.08, 0.92, 1]})
   })
   b.at(0, H, 0, 0, () => {
     const f = -0.27

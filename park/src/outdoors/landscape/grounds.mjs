@@ -1,5 +1,5 @@
 // Outdoor grounds furniture (lamps, seats, bins, kerbs, bridge, tram stop) and the drive-up pickup bays.
-import {define, mix, PI, tau, sin, cos, shade} from '../../core/prop-kit.mjs'
+import {define, sunlit, PI, tau, sin, cos, shade} from '../../core/prop-kit.mjs'
 import {OUT} from '../../style/outdoor-colors.mjs'
 import {rng, disc, hring, rod, curl, gem, crystal, star, two, cloth, leaf} from './shapes.mjs'
 import {LANDS} from '../../core/lands.mjs'
@@ -572,7 +572,7 @@ define('lockerwall_out', b => {
   const col = (x, hs, k) => {
     let y = 0.17
     hs.forEach((h, i) => {
-      const c = h > 0.4 ? OUT.plum : h > 0.25 ? OUT.teal : mix(OUT.teal, '#ffffff', 0.18)
+      const c = h > 0.4 ? OUT.plum : h > 0.25 ? OUT.teal : sunlit(OUT.teal, 0.18)
       b.box(0.44, h - 0.025, 0.04, x, y + h / 2, -0.245, {c, bevel: h > 0.25 ? 0.012 : 0})
       b.box(0.03, Math.min(0.14, h * 0.5), 0.03, x + 0.15, y + h / 2, -0.275, {c: G})
       if ((i + k) % 3 === 0) b.box(0.035, 0.035, 0.02, x - 0.16, y + h - 0.055, -0.27, {c: OUT.lime, glow: true})

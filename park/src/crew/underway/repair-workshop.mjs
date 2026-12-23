@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {ctx, V} from '../../core/scene-context.mjs'
 import {fit} from '../../style/walls.mjs'
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
 import {drawText} from '../../core/canvas.mjs'
@@ -117,7 +117,7 @@ function bench(b, L, c) {
   for (const s of [-1, 1]) b.chamfer(0.8, 0.9, 0.72, s * (L / 2 - 0.48), 0.46, 0.02, {c: [INK, c], r: 0.03})
   for (const s of [-1, 1])
     for (let k = 0; k < 4; k++) {
-      b.box(0.7, 0.18, 0.03, s * (L / 2 - 0.48), 0.16 + k * 0.205, -0.345, {c: [mix(c, INK, 0.25), mix(c, '#ffffff', 0.1)], bevel: 0.01})
+      b.box(0.7, 0.18, 0.03, s * (L / 2 - 0.48), 0.16 + k * 0.205, -0.345, {c: [mix(c, INK, 0.25), sunlit(c, 0.1)], bevel: 0.01})
       b.box(0.22, 0.025, 0.04, s * (L / 2 - 0.48), 0.2 + k * 0.205, -0.37, {c: POP})
     }
   b.box(L - 1.9, 0.05, 0.6, 0, 0.3, 0.05, {c: STEEL2})
@@ -469,7 +469,7 @@ export function buildRepairWorkshop({level = 'B', y = 0}) {
             const n = r * 8 + k,
               d = n % 17 === 5 ? 0.13 : 0
             b.box(0.152, 0.182, 0.03 + d, -0.595 + k * 0.17, 0.26 + r * 0.204, -0.225 - d / 2, {
-              c: [SET[(k + r * 3) % 8], mix(SET[(k + r * 3) % 8], '#ffffff', 0.25)],
+              c: [SET[(k + r * 3) % 8], sunlit(SET[(k + r * 3) % 8], 0.25)],
             })
             b.ball(0.017, -0.595 + k * 0.17, 0.25 + r * 0.204, -0.25 - d, {c: INK, gem: 1})
           }
