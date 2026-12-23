@@ -1,27 +1,298 @@
-// One working day, as rules. It grew out of the shift: the ledger, the shelves, the packing and the walking are the same.
-// What is new is in this folder: who works today, orders you choose, cars that will not wait, and what it all costs.
-import {Shift} from '../sim/shift.mjs'
+// One working day, as rules. It grew out of the shift: the ledger, the shelves, the walking and the bench are the same.
+// Each file in this folder is a step on top of the one before: day-orders, day-guests, day-trouble, day-hands, day-next, and this.
+// Every number is in day-plan.mjs. A day runs without a page and ends the same for the same seed and inputs.
+//
+// What a hand can do, day.act(name, value):
+//   use                E: the one thing that can be done here. day.here() -> {verb, text} is that thing, or null
+//   choose i           1 to 4 (i is 0 to 3, or an option's id): answers day.choice {title, options: [{id, label}]};
+//                      with a pack in the hand, puts it in that tote; else lights that tote
+//   tote i             the same without a question
+//   take key?          takes the pack looked at (use does this too)
+//   scan               scans the pack in the hand, or the one looked at. Takes a moment. Right packs light their tote
+//   putBack            the pack in the hand goes back on its shelf
+//   cart               takes or parks the cart; steps off whatever you ride
+//   mount id, dismount 'scooter', 'hoverboard', 'radbug'
+//   offer no           takes an offered order; refuse no: says no to it, or gives back one that is on the cart
+//   drop {no, key}     leaves a line out, or throws a melted thing away so it can be picked again; drop no: gives the order back
+//   swap {no, key}     offers the guest something like it
+//   reserve {no, key}  that line comes from stock control
+//   line {no, key}     the line you are on: for the ping and the top of the cuff
+//   ping               shows the shelf of that line for four seconds
+//   sorry no?          five more minutes for that car, or the one that waits longest
+//   runner no?         asks a colleague to take a bag out
+//   reply 'yes'|'no'   answers the newest message that asks something, or {message: id, id: 'yes'}
+//   bell               ding
+//   back               back from the break, or no break at all
+//   settings {relaxed, pace}
+//
+// What other parts may set or call: day.spots.push({l, x, z, r?, verb, text?, when?(day), use(day), first?}) adds a thing E does somewhere;
+// day.playing = true while a break activity runs; day.hit(contact); day.smileBy(n, why); day.crewBy(id, n, why); day.remember(weight, text)
+// (weight 1 to 10, the top three are told tonight); day.hear(from, text); day.giftList = [{id, name}]; day.save.get(key), day.save.set(key, value).
 import {createDriver} from '../drive/index.mjs'
+import {near} from '../sim/work-terms.mjs'
+import {DayNext} from './day-next.mjs'
+import {EARNED, PHASES, PLAN, WEEK} from './day-plan.mjs'
+import {ended, liters} from './day-orders.mjs'
+import {openSave} from './save.mjs'
+import {STEPS, weekAfter, writeUpsAfter} from './week.mjs'
 import {viewOf} from './view.mjs'
 
-export class Day extends Shift {
+const CLOCK_IN = {id: 'clockin', name: 'Clock in', secs: 0, from: 7.5, to: 7.5}
+const GIFTS = [{id: 'shell', name: 'a shell that hums'}, {id: 'jam', name: 'a jar of something purple'}, {id: 'button', name: 'a very good button'}]
+
+export class Day extends DayNext {
   constructor(world, options = {}) {
-    super(world, {...options, mode: 'day'})
-    this.vehicle = this.cart.held ? 'cart' : 'foot'
+    super(world, {eye: 1.62, ...options, mode: 'day', late: PLAN.car.onTime})
     this.driver = createDriver(world)
+  }
+  /** Called by the shift before anything else exists: the day is set out here. */
+  schedule() {
+    const {options} = this
+    this.save = options.save || openSave()
+    const week = (this.week = this.save.week)
+    this.weekday = options.weekday ?? week.day
+    this.plan = WEEK[this.weekday]
+    this.vehicle = 'foot'
+    this.agenda = []
+    this.spots = []
+    this.keys = new Set(week.keys)
+    this.tools = new Set(week.tools)
+    this.giftList = GIFTS
+    this.pingAt = this.pingFrom = this.said = 0
+    this.pinged = null
+    this.lineOn = false
+    this.playing = false
+    this.atWork = true
+    this.set({relaxed: false, pace: 1, ...this.save.get('settings'), ...(options.relaxed != null && {relaxed: options.relaxed})})
+    this.stats = {onTime: 0, late: 0, missed: 0, mine: 0, taken: 0, wrong: 0, slips: 0, scans: 0, trips: 0, empty: 0, gaveBack: 0, bumped: 0, power: 0}
+    this.bins = []
+    this.setTrouble()
+    this.setOrders()
+    this.setGuests(week)
+    this.phaseAt = -1
+    this.phaseFrom = 0
+  }
+  set({relaxed, pace} = {}) {
+    if (relaxed != null) this.relaxed = !!relaxed
+    if (pace) this.pace = Math.min(1.5, Math.max(0.5, pace))
+    this.ease = this.relaxed ? 1.7 : 1 // promises and patience are this much longer
+    this.lineOn = this.relaxed
+  }
+  liters(key) {
+    return liters(this.by.get(key))
   }
   /** Something happened. Every part hears of it. */
   tell(kind, data = {}) {
     this.events.push({kind, t: this.t, ...data})
   }
+  /** Words with nothing else to them. The lift and the bench still speak the shift's way, for its sounds. */
+  say(text, tone = 'info', extra) {
+    if (tone === 'ride' || tone === 'arrive' || tone === 'tap') return super.say(text, tone, extra)
+    this.tell('say', {text, tone, ...extra})
+  }
+  // ---- time ----
+  get phaseNow() {
+    return PHASES[this.phaseAt] || CLOCK_IN
+  }
+  get phaseId() {
+    return this.phaseNow.id
+  }
+  get phase() {
+    return this.phaseNow.name
+  }
+  /** Hours, 0 to 24. While the break lasts, what is promised counts from when it ends. */
+  hourAt(t) {
+    let i = Math.max(0, this.phaseAt),
+      s = t - this.phaseFrom
+    if (this.phaseAt < 0) return CLOCK_IN.from
+    if (PHASES[i].id === 'break' && t > this.t) i++
+    while (i < PHASES.length - 1 && s > PHASES[i].secs) {
+      s -= PHASES[i].secs
+      if (PHASES[++i].id === 'break') i++
+    }
+    const p = PHASES[i]
+    return p.from + ((p.to - p.from) * s) / p.secs
+  }
+  get hour() {
+    return this.hourAt(this.t)
+  }
+  clock(t = this.t) {
+    const m = Math.max(0, Math.floor(this.hourAt(t) * 60 + 0.01)),
+      h = Math.floor(m / 60)
+    return `${((h + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')}`
+  }
+  clockIn() {
+    this.clocked = true
+    this.tell('clockIn')
+    this.nextPhase()
+  }
+  nextPhase() {
+    const was = this.phaseId,
+      lasted = this.t - this.phaseFrom
+    if (was === 'break') this.afterBreak(lasted)
+    this.phaseAt++
+    this.phaseFrom = this.t
+    const {id, name} = this.phaseNow,
+      {plan} = this,
+      list = (what, f) => (plan[what][id] || []).forEach(s => this.in(s, f))
+    this.tell('phase', {id, name})
+    list('offers', () => this.offer())
+    list('flash', () => this.offer(true))
+    list('theirs', () => this.fromTheOthers())
+    for (const [phase, s, who, text, favour] of plan.notes)
+      if (phase === id) this.in(s, () => (favour ? this.favour(who, text, favour) : this.person(who).here && this.hear(who, text)))
+    if (plan.second?.phase === id) this.in(0, () => this.runners.push(this.runner(plan.second.id)))
+    if (plan.leaves?.phase === id) this.in(plan.leaves.at, () => this.leave(plan.leaves.id))
+    if (id === 'break') this.breakBegins()
+  }
+  in(s, f) {
+    const at = this.t + s,
+      i = this.agenda.findIndex(q => q[0] > at)
+    this.agenda.splice(i < 0 ? this.agenda.length : i, 0, [at, f])
+  }
+  /** Everything with a clock on it stands still for the break; the others see to the cars that are here. */
+  breakBegins() {
+    this.atWork = false
+    for (const o of this.offers.slice()) this.letGo(o, true)
+    for (const c of this.cars) if (c.state === 'in' && !c.who && c.order.state === 'staged') this.lend(this.person(this.anyCrew()), c.order)
+  }
+  afterBreak(lasted) {
+    for (const o of this.orders)
+      if (!ended(o)) {
+        o.due += lasted
+        o.comes += lasted
+      }
+    for (const c of this.cars) if (c.state === 'in') c.at += lasted
+    this.lateAt = this.t + PLAN.lateBack.every
+    this.lateCost = 0
+    const {me} = this
+    if (!this.playing && (this.cartNear || me.x < -36)) this.atWork = true
+  }
+  comeBack() {
+    this.playing = false
+    this.atWork = true
+    if (this.phaseId === 'break') this.nextPhase()
+  }
+  /** Nobody took it. Somebody else has to, if there is anybody. */
+  letGo(o, kindly) {
+    this.offers.splice(this.offers.indexOf(o), 1)
+    o.state = 'missed'
+    const picker = this.person('gutter').here
+    if (!kindly && !picker) this.smileBy(PLAN.smile.ignored, 'An order nobody took')
+    if (!kindly && picker) this.crewBy('gutter', -0.02, 'They took what you left')
+    this.tell('passed', {order: o, who: picker ? 'gutter' : null})
+  }
+  // ---- sixty steps a second ----
+  step(dt, input = {}) {
+    if (this.done) return
+    this.n++
+    if (!this.clocked) return this.body(dt, input)
+    const d = dt * this.pace
+    this.t += d
+    while (this.agenda.length && this.agenda[0][0] <= this.t) this.agenda.shift()[1]()
+    this.body(dt, input)
+    const c = this.choice
+    if (c && !near(this.me, c.at.l, c.at.stand, 2.6)) this.choice = null
+    this.tickRunners()
+    if (this.phaseId !== 'break') this.work60(d)
+    if (this.t - this.phaseFrom >= this.phaseNow.secs) {
+      if (this.phaseId === 'closing') this.lastMinutes()
+      else this.nextPhase()
+    }
+  }
+  /** The part of a step that rests during the break. */
+  work60(d) {
+    this.warm(d)
+    this.tickCars()
+    for (const o of this.offers.slice()) if (this.t > o.until) this.letGo(o)
+    if (!this.atWork && this.phaseId === 'rush') this.lateBack()
+    this.nextShopper ??= this.t + 5
+    if (this.t > this.nextShopper) this.shopper()
+  }
+  lateBack() {
+    if (!this.playing && this.cartNear) this.atWork = true
+    if (this.t < this.lateAt || this.lateCost >= PLAN.lateBack.most) return
+    if (!this.lateCost) this.hear('brightly', 'The break was the bit before this.')
+    this.lateAt += PLAN.lateBack.every
+    this.lateCost++
+    this.smileBy(PLAN.smile.lateBack, 'Late back from the break')
+  }
+  /** Guests shop too. The till tells the computer; a pocket does not. */
+  shopper() {
+    this.nextShopper = this.t + PLAN.stock.shopper * this.rng.range(0.6, 1.4)
+    const a = this.rng.pick(this.world.addresses)
+    if (this.ledger.shelf(a.key) < 1 || (Math.hypot(a.x - this.me.x, a.z - this.me.z) < 6 && a.l === this.me.l)) return
+    this.ledger.sell(a.key)
+    if (this.rng.next() > PLAN.stock.thief) this.believed.set(a.key, Math.max(0, this.believed.get(a.key) - 1))
+  }
   /** One step of the feet, or of what they stand on. */
   move(input, dt) {
-    const contacts = this.driver.step(this.me, input, dt, {vehicle: this.cart.held ? 'cart' : this.vehicle, load: 0, damage: null})
-    for (const c of contacts) this.hit(c)
+    for (const c of this.driver.step(this.me, input, dt, {vehicle: this.riding, load: this.load, damage: this.damage})) this.hit(c)
   }
-  /** The driving model touched something. The rules say what it costs, the pictures what it looks like. */
-  hit(contact) {
-    this.tell('hit', {contact, force: contact.speed > 7 ? 'crash' : contact.speed > 4 ? 'knock' : 'brush'})
+  // ---- the end ----
+  openWork() {
+    return this.orders.some(o => !ended(o)) || this.offers.length > 0
+  }
+  lastMinutes() {
+    const over = this.t - this.phaseFrom - this.phaseNow.secs
+    if (!this.openWork() || over > PLAN.closing.overtime) return this.closeUp()
+    if (this.overtime) return
+    this.overtime = true
+    this.say('The gates are shut. See the last guests off', 'order')
+  }
+  closeUp() {
+    if (this.done) return
+    for (const o of this.orders) if (!ended(o)) this.lose(o, 'late', `${o.guest}’s order was still here when the lights went out`)
+    if (this.hand?.type === 'item') this.putBack()
+    this.hand = null
+    this.done = true
+    const s = (this.result = this.count())
+    if (this.options.weekday == null) {
+      s.best = this.save.keepBest(this.plan.id, s.score)
+      this.save.week = weekAfter(this.week, s)
+    }
+  }
+  /** The day in numbers and words, for the office and for the week. */
+  count() {
+    const s = this.stats,
+      score = Math.round(this.smile),
+      good = score >= PLAN.writeUp.over,
+      after = writeUpsAfter(this.week.writeUps, {score, incidents: this.incidents.length, relaxed: this.relaxed}),
+      earned = EARNED[this.weekday]
+    return {
+      mode: 'day',
+      weekday: this.weekday,
+      name: this.plan.name,
+      relaxed: this.relaxed,
+      score,
+      good,
+      orders: s.onTime + s.late + s.missed,
+      handed: s.onTime + s.late,
+      onTime: s.onTime,
+      late: s.late,
+      lost: s.missed,
+      yours: s.mine,
+      wrong: s.wrong,
+      scans: s.scans,
+      bumped: s.bumped,
+      spree: +(this.spree + (good ? PLAN.pay.goodDay : 0)).toFixed(1),
+      bills: this.bills.slice(),
+      bill: this.bills.reduce((n, b) => n + b.cost, 0),
+      incidents: this.incidents.slice(),
+      moments: this.moments,
+      gifts: this.gifts.slice(),
+      moods: {...this.mood},
+      earned: earned && !this.week.keys.includes(earned.id) && !this.week.tools.includes(earned.id) ? earned : null,
+      writeUps: after.now,
+      writeUp: after.step ? {step: after.step, name: STEPS[after.step], why: after.why} : null,
+      cleared: after.now < this.week.writeUps,
+      letGo: after.step >= PLAN.writeUp.last,
+      metres: Math.round(this.me.walked),
+      seconds: Math.round(this.t),
+    }
+  }
+  summary() {
+    return this.result || this.count()
   }
   view() {
     return viewOf(this)

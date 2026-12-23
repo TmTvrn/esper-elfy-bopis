@@ -1,0 +1,327 @@
+// Guests and the crew: cars that will not wait, the runners, who does you a favour and who does not, and what is said at the window.
+import {CREW, PLAN} from './day-plan.mjs'
+import {DayOrders, ended, ready} from './day-orders.mjs'
+
+const MOOD_AT = ['tapping', 'cross', 'leaving']
+export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
+
+export class DayGuests extends DayOrders {
+  setGuests(week) {
+    this.messages = []
+    this.gifts = []
+    this.sorries = PLAN.sorries
+    this.mood = {...week.crew}
+    this.crew = CREW.map(c => ({...c, here: this.plan.crew.includes(c.id), doing: ''}))
+    this.runners = this.plan.runners.map(id => this.runner(id))
+    this.coverAt = this.callAt = 0
+  }
+  runner(id) {
+    return {id, name: this.person(id).name, state: 'idle', order: null, from: 0, until: 0}
+  }
+  person(id) {
+    return this.crew.find(c => c.id === id)
+  }
+  // ---- cars ----
+  tickCars() {
+    const {car, comes} = PLAN
+    for (const o of this.orders) {
+      if (ended(o) || o.bay) continue
+      if (!o.said && this.t >= o.comes - comes.near) {
+        o.said = true
+        this.tell('nearby', {order: o, seconds: Math.max(0, o.comes - this.t)})
+      }
+      if (this.t >= o.comes) this.arrive(o)
+    }
+    for (const c of this.cars) {
+      if (c.state === 'in') {
+        const was = c.mood
+        c.mood = this.moodOf(c)
+        if (c.mood > was) this.tell('waiting', {order: c.order, mood: c.mood})
+        if (this.waited(c) > car.gone && !this.inHand(c.order)) this.drivesOff(c)
+        else this.helpUnasked(c)
+      } else if (c.state === 'out' && this.t - c.left > 6) c.state = 'gone'
+    }
+  }
+  /** Seconds waited, less what "five more minutes" bought. */
+  waited(c) {
+    return (this.t - c.at) / this.ease - c.bought
+  }
+  moodOf(c) {
+    const w = this.waited(c)
+    return MOOD_AT.filter(k => w >= PLAN.car[k]).length
+  }
+  arrive(o) {
+    const taken = new Set(this.cars.filter(c => c.state !== 'gone').map(c => c.bay)),
+      free = this.world.of('bay').filter(b => !taken.has(b))
+    if (!free.length) return
+    const c = {order: o, bay: this.rng.pick(free), at: this.t, state: 'in', hue: this.cars.length, mood: 0, bought: 0, who: null}
+    o.bay = c.bay
+    o.car = c
+    this.cars.push(c)
+    this.tell('arrived', {order: o, bay: c.bay})
+  }
+  inHand(o) {
+    return this.hand?.type === 'order' && [this.hand.order, ...this.hand.more].includes(o)
+  }
+  drivesOff(c) {
+    const o = c.order
+    c.state = 'out'
+    c.left = this.t
+    this.lose(o, 'left', `${o.guest} waited, and waited, and left without it`)
+  }
+  lose(o, why, story) {
+    this.away(o)
+    o.state = 'missed'
+    this.stats.missed++
+    this.smileBy(PLAN.smile.lost * (o.theirs ? PLAN.smile.theirs : 1), why === 'left' ? 'A guest drove off' : 'An order never made it')
+    this.remember(o.theirs ? 5 : 7, story)
+    this.tell('lost', {order: o, why})
+  }
+  sorry(no) {
+    const c = this.cars.filter(c => c.state === 'in' && (no == null || c.order.no === +no)).sort((a, b) => this.waited(b) - this.waited(a))[0]
+    if (!c) return this.say('Nobody is waiting', 'info')
+    if (!this.sorries) return this.say('No more sorries today. They have heard them all', 'warn')
+    this.sorries--
+    c.bought += PLAN.car.sorry
+    c.order.sorry = true
+    c.mood = this.moodOf(c)
+    this.tell('sorry', {order: c.order, left: this.sorries})
+  }
+  // ---- runners ----
+  tickRunners() {
+    const {runner} = PLAN
+    for (const r of this.runners) {
+      if (r.until > this.t) continue
+      if (r.state === 'out') {
+        const o = r.order
+        r.state = 'back'
+        r.until = this.t + runner.back
+        r.order = null
+        if (!ended(o)) this.handOver(o, r.id)
+        this.tell('runner', {who: r.id, order: o, state: 'back'})
+      } else if (r.state === 'back') {
+        r.state = 'idle'
+        if (r.leaves) this.sendHome(r)
+        else if (r.once) this.runners = this.runners.filter(q => q !== r)
+      }
+      if (r.state !== 'idle' || r.off > this.t || r.once) continue
+      const o = this.orders
+        .filter(o => ready(o) && o.car?.state === 'in' && !o.car.who && o.parts.every(p => p.at === 'shelf') && this.t - Math.max(o.car.at, o.stagedAt) > runner.notice)
+        .sort((a, b) => this.waited(b.car) - this.waited(a.car))[0]
+      if (o) this.sendOut(r, o)
+    }
+    for (const c of this.crew) c.doing = this.doing(c)
+  }
+  sendOut(r, o) {
+    r.state = 'out'
+    r.order = o
+    r.from = this.t
+    r.until = this.t + PLAN.runner.out
+    o.car.who = 'runner'
+    o.state = 'walking'
+    for (const p of o.parts) p.at = 'gone'
+    this.tell('runner', {who: r.id, order: o, state: 'out'})
+  }
+  leave(id) {
+    const r = this.runners.find(q => q.id === id)
+    if (!r) return
+    r.leaves = true
+    if (r.state === 'idle') this.sendHome(r)
+  }
+  sendHome(r) {
+    this.runners = this.runners.filter(q => q !== r)
+    this.person(r.id).here = false
+  }
+  doing(c) {
+    if (!c.here) return 'Not in today'
+    const r = this.runners.find(r => r.id === c.id)
+    if (!r) return c.boss ? 'Watching the score' : {Picker: 'Picking', Runner: 'On the floor'}[c.role] || 'At work'
+    if (r.off > this.t) return 'Taking a minute'
+    return r.state === 'out' ? `On the way to bay ${r.order.bay.tag}` : r.state === 'back' ? 'Walking back' : 'Ready for a car'
+  }
+  // ---- help ----
+  anyCrew(test = () => true) {
+    const list = this.crew.filter(c => c.here && !c.boss && test(c))
+    return list.length ? this.rng.pick(list).id : null
+  }
+  /** Who likes you best among those with their hands free. */
+  friend() {
+    return this.crew
+      .filter(c => c.here && !c.boss && !this.runners.some(r => r.id === c.id))
+      .sort((a, b) => this.mood[b.id] - this.mood[a.id])[0]
+  }
+  /** Somebody who likes you sees a car you will not reach, and goes. */
+  helpUnasked(c) {
+    const o = c.order,
+      {again, least, late} = PLAN.cover
+    if (c.who || !ready(o) || this.t < this.coverAt || PLAN.car.gone - this.waited(c) > late) return
+    const f = this.friend()
+    if (!f || this.mood[f.id] < least) return
+    this.coverAt = this.t + again
+    this.lend(f, o)
+    this.hear(f.id, `Bay ${o.bay.tag} is mine. You owe me nothing. Maybe a doughnut.`)
+    this.remember(4, `${f.name} covered a car for you without being asked`)
+  }
+  lend(f, o) {
+    const r = {...this.runner(f.id), once: true}
+    this.runners.push(r)
+    this.sendOut(r, o)
+  }
+  callRunner(no) {
+    const waiting = this.orders
+        .filter(o => ready(o) && o.car?.state === 'in' && !o.car.who && (no == null || o.no === +no))
+        .sort((a, b) => this.waited(b.car) - this.waited(a.car))[0],
+      f = this.friend()
+    if (!waiting) return this.say('No bag is waiting for a runner', 'info')
+    if (this.t < this.callAt || !f) return this.say('Nobody has their hands free', 'warn')
+    this.callAt = this.t + PLAN.call.again
+    if (this.mood[f.id] < PLAN.call.least) {
+      this.crewBy(f.id, -0.03, 'You asked again')
+      return this.hear(f.id, this.rng.pick(['Now you need me.', 'Ask someone you have not run over.', 'I am very busy. Look how busy.']))
+    }
+    this.crewBy(f.id, -0.07, 'You asked for help')
+    this.lend(f, waiting)
+    this.tell('runner', {who: f.id, order: waiting, state: 'called'})
+    this.hear(f.id, `On it. Bay ${waiting.bay.tag}.`)
+  }
+  crewBy(id, by, why) {
+    if (!id || !(id in this.mood)) return
+    this.mood[id] = clamp(this.mood[id] + by)
+    this.tell('crew', {who: id, mood: this.mood[id], why})
+  }
+  // ---- words ----
+  hear(from, text, reply) {
+    const m = {from, text, t: this.t, ...(reply && {reply, id: ++this.said})}
+    this.messages.unshift(m)
+    this.messages.length = Math.min(12, this.messages.length)
+    this.tell('message', m)
+  }
+  /** A favour somebody asks for. It costs you now and pays back later. */
+  favour(who, text, kind) {
+    if (!this.person(who)?.here) return
+    this.hear(who, text, [{id: 'yes', label: 'Sure'}, {id: 'no', label: 'Not now'}])
+    this.messages[0].kind = kind
+  }
+  reply(value) {
+    const m = this.messages.find(m => m.reply && (value?.message == null || m.id === value.message))
+    if (!m) return
+    const id = value?.id ?? value
+    delete m.reply
+    if (id !== 'yes') return this.crewBy(m.from, -0.05, 'You said no')
+    this.crewBy(m.from, 0.16, 'You helped')
+    if (m.kind === 'cover') {
+      const r = this.runners.find(r => r.id === m.from) || this.runners[0]
+      if (r) r.off = this.t + 60
+    } else {
+      const o = this.offer()
+      if (o) o.until += 60
+    }
+  }
+  // ---- the window ----
+  /** What is wrong with the bag, compared with what was asked for. */
+  judge(o) {
+    const wrong = [],
+      bag = o.bag.map(b => ({...b})),
+      say = (key, why) => wrong.push({key, name: this.name(key), why})
+    for (const l of o.lines) {
+      if (l.dropped) continue
+      for (let n = 0; n < l.qty; n++) {
+        const i = bag.findIndex(b => b.key === l.key)
+        if (i < 0) say(l.key, 'short')
+        else if (bag.splice(i, 1)[0].melted) say(l.key, 'melted')
+      }
+    }
+    // Something else in its place is a wrong thing; something on top is an extra one.
+    for (const b of bag) {
+      const gap = wrong.find(w => w.why === 'short')
+      if (gap) Object.assign(gap, {why: 'wrong', got: this.name(b.key)})
+      else say(b.key, 'extra')
+    }
+    return wrong
+  }
+  handOver(o, by) {
+    const c = o.car,
+      S = PLAN.smile,
+      wrong = this.judge(o),
+      waited = this.waited(c),
+      onTime = waited <= PLAN.car.onTime && !o.sorry,
+      late = c.mood >= 2 ? S.cross : onTime ? 0 : S.slow,
+      share = o.theirs ? S.theirs : 1
+    c.state = 'out'
+    c.left = this.t
+    o.state = 'done'
+    o.handed = this.t
+    o.wrong = wrong
+    for (const p of o.parts) p.at = 'gone'
+    for (const b of o.bag) b.melted ? this.ledger.spoil(b.key, 1) : this.ledger.handOver(b.key, 1)
+    o.bag = []
+    const bad = Math.max(S.mostWrong, wrong.reduce((n, w) => n + S[w.why], 0)),
+      mood = clamp(c.mood + (wrong.length > 1 ? 2 : wrong.length), 0, 3),
+      perfect = !wrong.length && onTime
+    this.stats[onTime ? 'onTime' : 'late']++
+    this.stats.wrong += wrong.length
+    if (!o.theirs) this.stats.mine++
+    const tip = +(o.theirs ? (by === 'you' ? PLAN.pay.order * 0.5 : 0) : (this.pay(o) + (perfect ? PLAN.pay.perfect : 0)) * (wrong.length ? 0.5 : 1)).toFixed(1)
+    this.spree += tip
+    if (bad + late < 0) this.smileBy((bad + late) * share, wrong.length ? this.complaint(wrong[0]) : 'A long wait')
+    else this.smileBy((S.handed + (o.flash ? S.flash : 0)) * share, o.flash ? 'A flash order, on time' : 'On time and right')
+    this.tell('handed', {order: o, by, onTime, mood, wrong, tip})
+    this.tellTale(o, by, wrong, waited)
+    if (by === 'you') this.thank(o, mood)
+  }
+  complaint(w) {
+    return {wrong: `${w.got} is not ${w.name}`, short: `No ${w.name} in the bag`, melted: `${w.name}, melted`, extra: `Nobody ordered ${w.name}`}[w.why]
+  }
+  tellTale(o, by, wrong, waited) {
+    const w = wrong[0]
+    if (w?.why === 'melted') this.remember(6, `${o.guest} ordered ${w.name} and got soup`)
+    else if (w?.why === 'wrong') this.remember(6, `${o.guest} asked for ${w.name} and got ${w.got}`)
+    else if (w?.why === 'short') this.remember(4, `${o.guest} drove home without ${w.name}`)
+    else if (o.flash && by === 'you' && waited < 30) this.remember(5, `A flash order for ${o.guest}, in the car ${Math.max(1, Math.round(waited))} seconds after they pulled in`)
+    else if (by === 'you' && PLAN.car.gone - waited < 20) this.remember(5, `${o.guest} had the engine running when you reached the window`)
+  }
+  /** Now and then somebody happy has brought you something. */
+  thank(o, mood) {
+    if (mood || this.gifts.length >= 2 || this.rng.next() > 0.16) return
+    const g = this.rng.pick(this.giftList.filter(g => !this.gifts.includes(g.id)))
+    if (!g) return
+    this.gifts.push(g.id)
+    this.remember(3, `${o.guest} gave you ${g.name}`)
+    this.tell('gift', {from: o.guest, id: g.id, name: g.name})
+  }
+  /** Whoever is at the window reads the code on the bag. Not everybody does. */
+  offerBag(car, o) {
+    const c = car.order
+    if (o === c) {
+      this.dropBag(o)
+      return this.handOver(o, 'you')
+    }
+    this.stats.slips++
+    if (this.rng.next() < PLAN.noticesWrongBag) {
+      car.bought -= 12
+      this.smileBy(PLAN.smile.wrongBag, 'The wrong bag at the window')
+      return this.tell('refuse', {order: c, shown: o.code})
+    }
+    // Off it goes, to the wrong home. The bag they came for stays on its shelf, and the other guest will find none.
+    this.dropBag(o)
+    ;[o.bag, c.bag] = [c.bag, o.bag]
+    this.tell('swapped', {order: c, with: o})
+    const at = o.parts
+    o.parts = c.parts
+    c.parts = at
+    if (o.tote < 0 && c.tote >= 0) {
+      this.cart.totes[c.tote] = o
+      o.tote = c.tote
+      c.tote = -1
+    }
+    const state = o.state
+    o.state = c.state
+    c.state = state
+    if (this.hand?.order === c) this.hand.order = o
+    this.handOver(c, 'you')
+  }
+  dropBag(o) {
+    const all = [this.hand.order, ...this.hand.more].filter(q => q !== o)
+    this.hand = all.length ? {type: 'order', order: all[0], n: all[0].parts.length, more: all.slice(1)} : null
+  }
+}

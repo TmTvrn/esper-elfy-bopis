@@ -1,0 +1,221 @@
+// Every number of a working day, and the five days of the week. Seconds are seconds of play.
+// The rules read this and hold no numbers of their own; docs/game-day.md says what they are for.
+
+export const PHASES = [
+  {id: 'morning', name: 'Morning', secs: 210, from: 8, to: 11},
+  {id: 'midday', name: 'Midday', secs: 150, from: 11, to: 13},
+  {id: 'break', name: 'Break', secs: 90, from: 13, to: 13.5},
+  {id: 'rush', name: 'Rush', secs: 240, from: 13.5, to: 17},
+  {id: 'closing', name: 'Closing', secs: 90, from: 17, to: 18},
+]
+
+export const PLAN = {
+  // An order on the cuff waits this long for you. After that a colleague takes it, or nobody does.
+  offer: {open: 55, flashOpen: 24, most: 3},
+  // Ready by: a start, plus the way there and back at an easy pace, plus something for every thing on it.
+  promise: {base: 58, perMeter: 0.5, perUnit: 9, flash: 0.68, least: 80, leastFlash: 62},
+  // Guests set off so that they pull in about when the order was promised: this many seconds after it.
+  comes: {from: -6, to: 24, near: 40},
+  // From pulling in: tapping, cross, leaving, gone.
+  car: {tapping: 60, cross: 105, leaving: 130, gone: 150, sorry: 45, onTime: 75},
+  sorries: 3,
+  runner: {notice: 4, out: 28, back: 20},
+  cover: {again: 100, least: 0.68, late: 38}, // someone who likes you takes a car you will not reach
+  call: {again: 55, least: 0.45},
+  ping: {shows: 4, again: 40, relaxed: 3},
+  hands: {scan: 0.55, big: 0.5, pack: 3, bags: 2},
+  tote: 80, // liters
+  loose: 3, // boxes that fit in no tote ride on top
+  sizes: {small: 12, big: 60, long: 0.75}, // liters, liters, meters
+  weight: {perLiter: 0.16, full: 60}, // toys are mostly air
+  warm: {frozen: 130, chilled: 230, packed: 0.3, staged: 0}, // seconds from the shelf to soup
+  stock: {extra: 2, ghosts: 0.07, thief: 0.12, shopper: 13}, // ghosts: shelves that are empty although the computer says otherwise
+  swapYes: 0.75,
+  noticesWrongBag: 0.75,
+  // What management thinks. Praise counts for less the higher the score already is; blame always counts.
+  smile: {
+    start: 68,
+    handed: 4.5,
+    flash: 3,
+    slow: -2,
+    cross: -4,
+    wrong: -5,
+    short: -3.5,
+    melted: -4,
+    extra: -1.5,
+    out: -1,
+    mostWrong: -10,
+    lost: -8,
+    ignored: -1.5,
+    gaveBack: -2,
+    wrongBag: -2,
+    theirs: 0.6,
+    lateBack: -1,
+  },
+  lateBack: {every: 12, most: 6},
+  // Seconds of Friday's spree.
+  pay: {order: 1, perUnit: 0.25, flash: 2, perfect: 0.5, goodDay: 6},
+  writeUp: {under: 50, over: 80, last: 4},
+  closing: {overtime: 55},
+}
+
+// speed times the vehicle's weight decides how hard a hit is; from `knock` they fall over, from `crash` they fly
+export const TROUBLE = {
+  weight: {foot: 0.6, cart: 1, scooter: 0.9, hoverboard: 0.75, radbug: 1.5},
+  knock: 3.6,
+  crash: 7.2,
+  again: 1.6, // the same thing twice within this many seconds is one accident
+  person: {brush: [0, 0], knock: [-4, 15], crash: [-10, 120]}, // smile, bill
+  shelf: {brush: [0, 0], knock: [-1, 10], crash: [-4, 80]},
+  display: {brush: [0, 0], knock: [-1, 15], crash: [-3, 60]},
+  prop: {brush: [0, 0], knock: [0, 5], crash: [-1, 25]},
+  cart: {brush: [0, 0], knock: [0, 5], crash: [-1, 20]},
+  wall: {brush: [0, 0], knock: [0, 0], crash: [0, 10]},
+  mood: {brush: -0.02, knock: -0.16, crash: -0.4},
+  dent: 0.07, // damage for each unit of force past a knock
+  wheel: 0.3,
+  falls: 0.55, // how often a loose box comes off in a knock
+}
+
+/** The people you work with. crew-life/ draws them and gives them more to say. */
+export const CREW = [
+  {id: 'brightly', name: 'Quill', role: 'Shift manager', boss: true},
+  {id: 'gutter', name: 'Moss', role: 'Picker'},
+  {id: 'pim', name: 'Tikka', role: 'Runner'},
+  {id: 'pell', name: 'Pim', role: 'Runner'},
+  {id: 'ottaline', name: 'Orrin', role: 'Stock control'},
+  {id: 'desk', name: 'Bell', role: 'Packing bench'},
+]
+
+// offers: seconds into the phase when an order comes in; flash: the same, in a hurry;
+// theirs: when an order the others picked is on the shelf and its guest is about to come.
+// levels: where the lines are; lines: how many; slack: how generous the promise is; cold: chance of something from the pantry.
+// notes: [phase, second, who, text, favour?]. A favour is one you may do for them: 'cover' or 'order'.
+export const WEEK = [
+  {
+    id: 'monday',
+    name: 'Monday',
+    line: 'Full crew',
+    crew: ['brightly', 'gutter', 'pim', 'pell', 'ottaline', 'desk'],
+    runners: ['pim'],
+    second: {id: 'pell', phase: 'rush'},
+    slack: 1.15,
+    levels: {morning: '0', midday: '012', rush: '012', closing: '0'},
+    lines: [1, 3],
+    cold: 0.12,
+    offers: {morning: [3, 58, 112, 122, 180], midday: [14, 26, 84, 120], rush: [6, 22, 74, 86, 128, 172], closing: [5]},
+    flash: {midday: [62], rush: [54, 146]},
+    theirs: {morning: [118], midday: [48, 104], rush: [34, 68, 118, 160, 200], closing: [8]},
+    notes: [
+      ['morning', 1, 'brightly', 'Welcome. Your score is on your wrist. It is always on your wrist.'],
+      ['morning', 34, 'gutter', 'Shelf signs have a letter and a number. So do the lines on your cuff. That is the whole trick.'],
+      ['midday', 38, 'pim', 'Two cars and one of me. Shout if you can spare your legs.'],
+      ['midday', 96, 'pell', 'I left my lunch in the Attic. Could you take my next car?', 'cover'],
+      ['rush', 1, 'brightly', 'This is what we call a brisk afternoon.'],
+      ['rush', 100, 'gutter', 'My cart is full to the lid. Take one of mine?', 'order'],
+      ['closing', 2, 'desk', 'Last ones. Then we go home.'],
+    ],
+  },
+  {
+    id: 'tuesday',
+    name: 'Tuesday',
+    line: 'One runner',
+    crew: ['brightly', 'gutter', 'pim', 'ottaline', 'desk'],
+    runners: ['pim'],
+    slack: 1.05,
+    levels: {morning: '01', midday: '012', rush: '012', closing: '01'},
+    lines: [1, 3],
+    cold: 0.2,
+    offers: {morning: [3, 40, 92, 104, 160], midday: [8, 20, 76, 116], rush: [5, 18, 66, 80, 126, 164], closing: [5]},
+    flash: {midday: [50], rush: [44, 140]},
+    theirs: {morning: [70, 140], midday: [40, 52, 110], rush: [30, 60, 72, 118, 156, 196], closing: [6]},
+    notes: [
+      ['morning', 1, 'brightly', 'Pim has called in happy. That is not a kind of sick, but here we are.'],
+      ['morning', 60, 'desk', 'Anything cold: straight to me. The slush does not wait.'],
+      ['midday', 30, 'pim', 'My knees would like a word. Could you do my next car?', 'cover'],
+      ['rush', 90, 'ottaline', 'Stock control has more than the shelves do. Just saying.'],
+      ['rush', 104, 'gutter', 'I have one too many. Yours?', 'order'],
+    ],
+  },
+  {
+    id: 'wednesday',
+    name: 'Wednesday',
+    line: 'You are the runner',
+    crew: ['brightly', 'gutter', 'pell', 'ottaline', 'desk'],
+    runners: [],
+    running: true,
+    slack: 1.15,
+    levels: {morning: '0', midday: '0', rush: '01', closing: '0'},
+    lines: [1, 2],
+    cold: 0,
+    offers: {midday: [70], rush: [90]},
+    flash: {midday: [24], rush: [40, 150]},
+    theirs: {
+      morning: [2, 34, 62, 70, 104, 134, 142, 176],
+      midday: [4, 14, 46, 78, 88, 122],
+      rush: [2, 10, 34, 62, 70, 78, 108, 130, 138, 166, 190, 198],
+      closing: [4, 14],
+    },
+    notes: [
+      ['morning', 1, 'brightly', 'Tikka is off. Today the bags are yours. The scooter is by the staging shelves.'],
+      ['morning', 50, 'desk', 'Two bags at a time. Read the codes. I once gave a drum kit to a librarian.'],
+      ['rush', 84, 'gutter', 'I am stuck behind a parade. Could you pick one?', 'order'],
+    ],
+  },
+  {
+    id: 'thursday',
+    name: 'Thursday',
+    line: 'Short-staffed',
+    crew: ['brightly', 'pim', 'desk'],
+    runners: ['pim'],
+    leaves: {id: 'pim', phase: 'rush', at: 70},
+    slack: 1,
+    levels: {morning: '01', midday: '012', rush: '012', closing: '01'},
+    lines: [1, 3],
+    cold: 0.18,
+    offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 44, 88, 100, 140, 176], closing: [4]},
+    flash: {morning: [140], midday: [40], rush: [30, 120]},
+    theirs: {morning: [80], midday: [70], rush: [58, 112, 170], closing: []},
+    notes: [
+      ['morning', 1, 'brightly', 'Three of us. Think of it as an intimate team.'],
+      ['midday', 12, 'desk', 'You cannot save them all. Save the ones who are here.'],
+      ['rush', 66, 'pim', 'My ride is here. I am so sorry. Truly. Bye.'],
+      ['closing', 2, 'brightly', 'I have seen worse. I have not seen much worse.'],
+    ],
+  },
+  {
+    id: 'friday',
+    name: 'Friday',
+    line: 'Everything, then the spree',
+    crew: ['brightly', 'gutter', 'pim', 'pell', 'ottaline', 'desk'],
+    runners: ['pim', 'pell'],
+    slack: 1,
+    levels: {morning: '012', midday: '012', rush: '012G', closing: '01'},
+    lines: [2, 4],
+    cold: 0.2,
+    offers: {morning: [2, 26, 58, 96, 108, 160], midday: [5, 16, 56, 90], rush: [3, 12, 40, 72, 84, 126, 168], closing: [3]},
+    flash: {morning: [70], midday: [34, 104], rush: [26, 64, 110, 150]},
+    theirs: {
+      morning: [30, 38, 110, 150],
+      midday: [10, 20, 74, 82],
+      rush: [6, 14, 22, 58, 66, 98, 106, 140, 148, 182],
+      closing: [3, 8],
+    },
+    notes: [
+      ['morning', 1, 'brightly', 'Spree tonight. Work first. In that order.'],
+      ['midday', 60, 'pell', 'Swap you a doughnut for a car?', 'cover'],
+      ['rush', 1, 'gutter', 'Here it comes. Nice knowing you.'],
+      ['rush', 96, 'gutter', 'Help. One of mine. Please.', 'order'],
+      ['closing', 2, 'desk', 'Leave the cart where it is. You will want it later.'],
+    ],
+  },
+]
+
+/** What a finished day brings, by weekday: keys open doors, tools are yours from the next day on. ways/ draws them. */
+export const EARNED = [
+  {kind: 'key', id: 'crew', name: 'Crew key', text: 'Opens the crew doors in the lands'},
+  {kind: 'tool', id: 'scooter', name: 'Hover scooter', text: 'Docks on the crew side'},
+  {kind: 'tool', id: 'tube', name: 'Parcel tube', text: 'Sends small things ahead to the bench'},
+  {kind: 'key', id: 'under', name: 'Underway key', text: 'Opens the way under the park'},
+  {kind: 'tool', id: 'spree', name: 'The spree', text: 'The gates shut, the park is yours'},
+]
