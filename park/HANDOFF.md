@@ -8,7 +8,7 @@ You need Git with Git LFS, and Node 22 or newer. In your copy of the repository:
 
 ```sh
 git fetch origin
-git switch codex/design-guide
+git switch main
 git lfs pull --include "park/**,art-source/shelf-atlas/display-lab/scenery/gamepad.glb"
 npm --prefix game ci
 npm --prefix park run dev
@@ -109,8 +109,8 @@ Six companies' published design guidelines were read and compared with our scree
 
 ## For the merge
 
-- Branch `codex/design-guide`, on top of `main` at 93b7073c. Nothing on `main` is missing from it.
-- `Sixth-Berth.html` is not rebuilt here, because the page is built when work reaches `main`.
+- Everything is on `main`, and `Sixth-Berth.html` is built from it.
+- To bring a computer up to date without losing local work, follow [the sync steps](../coordination/local-sync.md).
 - New: `@dimforge/rapier3d-compat` in `game/package.json`, Apache 2.0, named in [the readme](README.md#third-party) and in the first lines of the built page.
 - Untouched: the gray store and order 4471, Practice, the older shift, the plain walk, the art-room record and every original.
 - Checks: `node tools/check-repo.mjs`, `npm --prefix park run check`, `npm --prefix game test`, and `node --test park/src/shift/*/test/*.test.mjs`.
