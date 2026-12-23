@@ -67,11 +67,6 @@ export function createTrainingPart(kit) {
     card?.refresh()
   }
   function action(a) {
-    if (pause.open) {
-      if (a !== 'pause') return false
-      pause.carryOn()
-      return true
-    }
     if (TO_DAY.has(a)) day.act(a)
     return false
   }
@@ -105,10 +100,9 @@ export function createTrainingPart(kit) {
       lessons = createLessons({learned: monday ? readLearned() : LESSONS.map(l => l.id), keep: keepLearned, show: card.show})
       observer = createObserver()
       pause = createPauseScreen({
-        hud: kit.hud,
         input,
         settings,
-        still: kit.still,
+        action: kit.action,
         changed,
         lessons: () => (lessons.finished ? null : lessons),
       })
