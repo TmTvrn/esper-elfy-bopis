@@ -4,3 +4,5 @@ const {sin,floor}=Math
 export const randomAt=i=>{const v=sin(i*127.1+311.7)*43758.5453;return v-floor(v)}
 export const randomAt2=(i,j=0)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-floor(v)}
 export const randomAt2Offset=(i,j=0)=>{const v=sin(i*127.1+j*311.7+74.7)*43758.5453;return v-floor(v)}
+// A generator that starts from a seed and gives the next number each time it is called (mulberry32).
+export function seededRandom(seed){let a=(seed*2654435761)>>>0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
