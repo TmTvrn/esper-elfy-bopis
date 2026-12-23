@@ -68,7 +68,7 @@ window.lab = {
       'rush',
       {
         drive: still,
-        orders: [...v.orders, {...cars[0], no: 9001}],
+        orders: [...v.orders, {...cars[0], no: 9001, tote: -1}].filter(o => o.tote !== 3),
         ...(asks ? {choice} : {prompt: {verb: 'Hand the bags to', text: 'Professor Hob, bay C'}}),
       },
       touch,
@@ -86,7 +86,9 @@ window.lab = {
   },
   /** Which pieces on the glass touch each other, or leave the screen. An empty list is right. */
   meets() {
-    const seen = [...document.querySelectorAll('.score,.lesson.on,.next.on,.pods,.sun,.prompt.on,.hand.on,.ask.on,.car,.note,.pinger')]
+    const seen = [
+        ...document.querySelectorAll('.score,.lesson.on,.offers.on,.next.on,.pods,.sun,.prompt.on,.hand.on,.ask.on,.car,.note,.pinger'),
+      ]
         .map(e => [e, e.getBoundingClientRect()])
         .filter(([e, r]) => r.width && getComputedStyle(e).opacity > 0.1),
       bad = []

@@ -1,13 +1,13 @@
 // The one owner of the screen while you work. Every part asks here for a place, and things in different places never meet.
 // Three columns stand side by side; inside a column things stack, so one that grows pushes and never covers.
-//   left:   score, lesson ... shelf (the next shelf over the totes)
+//   left:   score, lesson ... offer, shelf (the next shelf over the totes)
 //   middle: sun, banner ... crosshair ... prompt ... choice, charge
 //   right:  task, arrivals ... talk, ping
 // On a touch screen the thumbs own the lower corners: the shelf moves up, the lesson and the talk go under the sun.
 import {addCss, createSurface, make} from './kit.mjs'
 
 const COLUMNS = {
-    left: ['score', 'lesson', 'shelf'],
+    left: ['score', 'lesson', 'offer', 'shelf'],
     over: ['sun', 'banner'],
     under: ['prompt', 'choice', 'charge'],
     right: ['task', 'arrivals', 'talk', 'ping'],
@@ -23,9 +23,9 @@ const css = `
 .dw-places .in-under{grid-area:under;align-items:center;padding:calc(34*var(--u)) 0 calc(18*var(--u))}
 .dw-places .in-right{grid-area:right;align-items:flex-end;padding:calc(16*var(--u)) 0 calc(24*var(--u));gap:calc(9*var(--u))}
 .dw-places .at{display:contents}
-.dw-places .in-left>.shelf-at>*{margin-top:auto}
+.dw-places .in-left>.offer-at>*{margin-top:auto}
 .dw-places .in-under>.choice-at>*{margin-top:auto}
-.dw-glance.touch .in-left>.shelf-at>*{margin-top:0}.dw-glance.touch .ping-at{display:none}
+.dw-glance.touch .in-left>.offer-at>*{margin-top:calc(12*var(--u));order:9}.dw-glance.touch .ping-at{display:none}
 .dw-glance.touch .in-left{padding-bottom:0;gap:calc(4*var(--u))}.dw-glance.touch .in-right{padding-bottom:calc(276px + env(safe-area-inset-bottom))}
 .dw-glance.touch .in-over:has(.lesson.on) .note:not(.dot,.flash){display:none}
 @media(max-aspect-ratio:4/5){.dw-places{grid-template:"over over" auto "left right" minmax(0,1fr) "under under" 36%/1fr 1fr}.dw-places .in-over{padding-bottom:calc(8*var(--u))}}
