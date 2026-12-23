@@ -114,7 +114,7 @@ export function emote(fig, state, dt, {mood = 'calm', talk = false, look = 0, up
   if (shown === 'open') B[prefix + 'open'].scale.y = talking ? 0.35 + s.mouth : 1
   if (shown === 'frown' && m.thin) B[prefix + 'frown'].scale.y = m.thin
   if (keepSmile && talking) {
-    B[prefix + 'open'].scale.set(0.9, 0.2 + s.mouth, 1)
-    B[prefix + 'open'].position.y = fig.rest[prefix + 'open'].y - r * 0.75
+    B[prefix + 'open'].scale.set(0.5, 0.08 + s.mouth * 0.34, 1)
+    B[prefix + 'open'].position.y = fig.rest[prefix + 'open'].y - r * 1.05
   }
 }

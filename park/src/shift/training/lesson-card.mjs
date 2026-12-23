@@ -1,32 +1,42 @@
-// The card a lesson is written on: who says it, one sentence, one key.
-import {dress} from './style.mjs'
+// The card a lesson is written on: who says it, one sentence, one key. It is a pod of the wrist's glass, in the lesson's own place.
+import {dress, make, place, whoFace} from '../wrist/kit.mjs'
 
-export function createLessonCard({settings, still, label}) {
-  const el = document.createElement('div')
+/** label(action): what to press. face(id): the picture of a colleague, if there is one. */
+export function createLessonCard({label, face}) {
+  const el = make('div', 'lesson')
   el.setAttribute('role', 'status')
-  el.className = 'tr-lesson'
-  document.body.append(el)
-  let shown = null
+  dress(el, {shape: 'pod'})
+  const inside = make('div', 'dw-lesson-in')
+  inside.style.display = 'contents'
+  el.append(inside)
+  const leave = place('lesson', el)
+  let shown = null,
+    cap = null,
+    press = null
 
   function key() {
-    const kbd = el.querySelector('kbd'),
-      text = shown && label(shown.action)
-    if (kbd && kbd.textContent !== text) kbd.textContent = text
+    const text = shown && label(shown.action)
+    if (cap && cap.textContent !== text) cap.textContent = text
   }
   return {
     show(lesson, done) {
-      dress(el, settings, still)
       if (lesson && lesson !== shown) {
         shown = lesson
-        el.dataset.who = lesson.who
-        el.innerHTML = `<div class="who"><span class="face">${lesson.who[0]}</span>${lesson.who}</div><q>${lesson.say}</q><p>${lesson.text}</p><div class="tr-key"><kbd></kbd></div>`
+        cap = make('span', 'dw-key')
+        press = make('div', 'press', cap)
+        inside.replaceChildren(
+          whoFace(lesson.who, face?.(lesson.who.toLowerCase())),
+          make('div', 'words', [make('small', '', lesson.say), make('p', '', lesson.text), press]),
+        )
         key()
       }
+      if (done && press.childNodes.length < 2) press.append('Got it!')
+      press?.classList.toggle('told', !!done)
       el.classList.toggle('done', !!done)
       el.classList.toggle('on', !!lesson)
       if (!lesson) shown = null
     },
     refresh: key,
-    remove: () => el.remove(),
+    remove: leave,
   }
 }

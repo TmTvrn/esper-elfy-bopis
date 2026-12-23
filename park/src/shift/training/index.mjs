@@ -6,6 +6,7 @@ import {createLessonCard} from './lesson-card.mjs'
 import {createPauseScreen} from './pause-screen.mjs'
 import {createThumbs} from './thumbs.mjs'
 import {addStyle} from './style.mjs'
+import {place} from '../wrist/kit.mjs'
 
 const LEARNED = 'park.day.lessons'
 // Actions the shift's own handler does not know; the day takes them directly.
@@ -33,6 +34,8 @@ export function createTrainingPart(kit) {
     settings = kit.settings, // one live object for the whole visit; a relaxed day's line on the floor is the rules' own
     standing = kit.eyeHeight || STANDING
   input.use(settings)
+  // No camera motion is reduced motion for every part, and this one is made first.
+  kit.still ||= settings.motion === 'none'
   kit.eyeHeight = settings.seated ? Math.min(1.05, standing) : standing
   let day = null,
     card = null,
@@ -42,6 +45,7 @@ export function createTrainingPart(kit) {
     thumbs = null,
     hudPause = null,
     note = null,
+    leaveNote = null,
     noteTimer = 0,
     look = 0
 
@@ -91,12 +95,12 @@ export function createTrainingPart(kit) {
       note.className = 'tr tr-note'
       note.setAttribute('role', 'status')
       note.hidden = true
-      document.body.append(note)
+      leaveNote = place('banner', note)
       input.day(true)
       input.on(action)
       input.watch(device)
       const monday = (day.view().week?.day ?? 1) === 1
-      card = createLessonCard({settings, still: kit.still, label: a => input.label(a)})
+      card = createLessonCard({label: a => input.label(a), face: id => kit.parts.crew?.portrait?.(id)})
       lessons = createLessons({learned: monday ? readLearned() : LESSONS.map(l => l.id), keep: keepLearned, show: card.show})
       observer = createObserver()
       pause = createPauseScreen({
@@ -147,7 +151,7 @@ export function createTrainingPart(kit) {
       kit.hud.root.classList.remove('tr-day')
       card?.remove()
       thumbs?.remove()
-      note?.remove()
+      leaveNote?.()
       input.day(false)
     },
     /** The key or button for an action, on whatever was last touched. */

@@ -40,13 +40,14 @@ export function createFloorMarks(scene) {
   const sm = new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: T.AdditiveBlending,
     uniforms: {now: {value: 0}, tall: {value: 720}},
     vertexShader: `attribute vec3 go,life,hue;uniform float now,tall;varying vec4 c;
       void main(){float t=now-life.x,f=t/life.y;vec3 p=position+go*t+vec3(0.,-5.5*t*t,0.);p.y=max(p.y,position.y-.05+abs(p.y-position.y+.05)*.25*step(p.y,position.y-.05));
-      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;c=vec4(mix(vec3(1.),hue,smoothstep(0.,.4,f)),f<0.||f>1.?0.:(1.-f*f));
+      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;c=vec4(hue,f<0.||f>1.?0.:(1.-f*f));
       gl_PointSize=c.a>0.?life.z*tall*projectionMatrix[1][1]/max(.2,-mv.z):0.;}`,
-    fragmentShader: `varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c.rgb*(1.+2.*smoothstep(.5,0.,d)),c.a*smoothstep(1.,.2,d));}`,
+    fragmentShader: `varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(c.rgb,vec3(1.,.95,.75),.55*smoothstep(.5,.1,d)),c.a*(1.-smoothstep(.55,1.,d)));
+      #include <colorspace_fragment>
+    }`,
   })
   const sparks = new T.Points(sg, sm)
   sparks.frustumCulled = false
@@ -111,7 +112,7 @@ export function createFloorMarks(scene) {
           wild = 0.35 * Math.hypot(vx, vy, vz) + 0.5
         at.set([x + r() * 0.05, y, z + r() * 0.05], i * 3)
         go.set([vx + r() * wild, vy * (0.5 + Math.random()), vz + r() * wild], i * 3)
-        life.set([now, 0.22 + Math.random() * 0.34, size * (0.5 + Math.random())], i * 3)
+        life.set([now, 0.32 + Math.random() * 0.4, size * (0.5 + Math.random())], i * 3)
         hue.set([color.r, color.g, color.b], i * 3)
         for (const a of [sg.attributes.position, sg.attributes.go, sg.attributes.life, sg.attributes.hue]) {
           a.addUpdateRange(i * 3, 3)

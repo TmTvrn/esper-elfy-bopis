@@ -47,7 +47,7 @@ export const KINDS = {
   smile: 'smile', // {score, by, why}
   crew: 'crew', // {who, mood, why}
   writeUp: 'writeUp', // {step: 1..4, why}
-  message: 'message', // {from, text, t, id?, reply?: [{id, label}]} from: a crew id, or a guest's name
+  message: 'message', // {from, name, text, t, id?, reply?: [{id, label}]} from: a crew id, or a guest's name
   // ways
   door: 'door', // {id, open}
   tube: 'tube', // {line, order, state: 'sent'|'there'}

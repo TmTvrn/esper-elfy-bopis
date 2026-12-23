@@ -6,6 +6,7 @@ import {knock, mess, debrisAt, tidy, settle} from './knock.mjs'
 import {PROPS, DISPLAYS, SHELVES, RACKS, SECTION} from './how-things-fall.mjs'
 
 const CELL = 4
+const SEATS = 0.6 // meters of chairs on each side of a table
 const HALF = Math.PI / 2
 /** The families in the plan that the table names: 'fig_big_windup_yard' is a fig_big, 'bin1_tide' a bin1. */
 export const family = name => (PROPS[name] ? name : name.startsWith('fig_big') ? 'fig_big' : name.split('_')[0])
@@ -48,8 +49,11 @@ function displays(items) {
     const rack = RACKS[q.k],
       t = rack || DISPLAYS[q.k]
     if (!t || !q.solid || q.y > 1) return []
-    const [, , w, d] = q.b,
-      along = d > w,
+    // the chairs in front of a table and behind it go with it: the floor plan keeps the same room for them
+    const seats = q.k === 'table' && q.p !== 'PLAY' ? SEATS : 0,
+      [, , w, bare] = q.b,
+      d = bare + 2 * seats,
+      along = bare > w,
       common = {
         what: rack ? 'shelf' : 'display',
         kind: q.k,
@@ -71,7 +75,7 @@ function displays(items) {
             of: 1,
             l: String(q.l),
             x: q.b[0] + w / 2,
-            z: q.b[1] + d / 2,
+            z: q.b[1] + bare / 2,
             w,
             d,
             h: q.h,
@@ -95,6 +99,8 @@ function props(list) {
       kind,
       name,
       how: t[0],
+      part: 0,
+      of: 1,
       l: String(l),
       x,
       z,
@@ -155,6 +161,9 @@ export function breakables({layout, stock}) {
         }
     return out
   }
+  // What stands on a plinth comes down with it, and the plinth with that.
+  for (const b of list)
+    if (b.what === 'prop') b.with = near(b.l, b.x, b.z).filter(q => q !== b && q.what === 'prop' && Math.hypot(q.x - b.x, q.z - b.z) < 0.4)
   return Object.assign(list, {
     near,
     fallen: new Set(),

@@ -14,7 +14,7 @@ const CROWD = 9,
   mix = (a, b, t) => a + (b - a) * t
 const bearing = (from, to) => Math.atan2(to.x - from.x, to.z - from.z)
 
-export function createIncidents({scene, world, still, sound, crew}) {
+export function createIncidents({scene, world, still, sound, crew, crash}) {
   let live = null
   const floorY = l => world.levels[l] + 0.05
 
@@ -72,9 +72,13 @@ export function createIncidents({scene, world, still, sound, crew}) {
     patient.visible = false
     root.add(patient)
 
-    const crowd = []
+    const [wx, wz] = way.at(0.9),
+      door = bearing(spot, {x: wx, z: wz})
+    const crowd = [],
+      spark = new T.SpriteMaterial({map: star(), transparent: true, depthWrite: false, blending: T.AdditiveBlending})
     for (let i = 0, tries = 0; i < CROWD && tries < 60; tries++) {
-      const a = rng.next() * Math.PI * 2,
+      // nobody stands where the ambulance comes in
+      const a = door + 0.55 + rng.next() * (Math.PI * 2 - 1.1),
         r = 2.1 + rng.next() * 1.5,
         q = nav.stand(spot.x + Math.sin(a) * r, spot.z + Math.cos(a) * r, 0.6)
       if (!q || Math.hypot(q[0] - spot.x, q[1] - spot.z) < 1.7 || crowd.some(c => Math.hypot(c.to.x - q[0], c.to.z - q[1]) < 0.75)) continue
@@ -84,6 +88,7 @@ export function createIncidents({scene, world, still, sound, crew}) {
         g = person(Math.floor(rng.next() * 997), i % 2 ? 'look' : 'stand')
       g.visible = false
       root.add(g)
+      const at = crowd.length
       crowd.push({
         g,
         to,
@@ -93,36 +98,17 @@ export function createIncidents({scene, world, still, sound, crew}) {
         come: 1 + rng.next() * 3.5,
         go: AT.leave - 1 + rng.next() * 3,
         walked: 0,
-        snap: 3 + rng.next() * 4,
+        snap: 2.6 + rng.next() * 3.5,
+        lit: 0,
+        flash: new T.Sprite(spark),
         block: {id: 'crowd' + i, l, x: far[0], z: far[1], r: 0.34},
       })
+      crowd[at].flash.visible = false
+      root.add(crowd[at].flash)
       i++
     }
-    // camera flashes: a few small stars that live a moment
-    const flash = new T.Sprite(new T.SpriteMaterial({map: star(), transparent: true, depthWrite: false, blending: T.AdditiveBlending}))
-    flash.visible = false
-    root.add(flash)
 
-    live = {
-      e,
-      t: 0,
-      l,
-      y,
-      spot,
-      way,
-      root,
-      ambulance,
-      stretcher,
-      beacon,
-      medics,
-      patient,
-      figure,
-      crowd,
-      flash,
-      flashFor: 0,
-      own,
-      said: new Set(),
-    }
+    live = {e, t: 0, l, y, spot, way, root, ambulance, stretcher, beacon, medics, patient, figure, crowd, spark, rng, own, said: new Set()}
     live.siren = sound?.hold('siren', {x: start[0], z: start[1], l})
     live.noise = sound?.hold('crowd', {x: spot.x, z: spot.z, l})
     sound?.play('gasp', {x: spot.x, z: spot.z, l})
@@ -160,7 +146,7 @@ export function createIncidents({scene, world, still, sound, crew}) {
       high = t > AT.leave ? ease((t - AT.leave - 2.5) / 3) * 7 : 0
     place(s.ambulance.group, ax, az, t > AT.leave ? ayaw + Math.PI : t < AT.arrive - 0.6 ? ayaw : bearing({x: ax, z: az}, spot), high)
     s.ambulance.frame(t, moving, still)
-    s.beacon.frame(t, still)
+    s.beacon.frame(t, still, Math.hypot(day.me.x - spot.x, day.me.z - spot.z))
     s.beacon.group.visible = t < AT.leave
     if (moving) s.siren?.set({x: ax, z: az})
     if (t > AT.arrive) once('quiet', () => s.siren?.stop())
@@ -197,6 +183,8 @@ export function createIncidents({scene, world, still, sound, crew}) {
       m.group.position.y = s.y + (still ? 0 : slip * Math.abs(Math.sin(t * 14)) * 0.08)
     })
 
+    // the body the crash left lying there is ours now
+    if (t > AT.out + 0.5 && !s.own) once('collect', () => crash?.()?.collect?.(s.e.x, s.e.z))
     const p = s.patient
     p.visible = t > AT.out + 0.5 && t < AT.load + 0.3
     if (p.visible) {
@@ -243,8 +231,6 @@ export function createIncidents({scene, world, still, sound, crew}) {
     if (t > AT.slip) once('slip', () => sound?.play('gasp', {x: spot.x, z: spot.z, l: s.l}))
 
     // ---- the crowd ----
-    s.flashFor -= dt
-    s.flash.visible = s.flashFor > 0 && !still
     for (const c of s.crowd) {
       const inK = ease((t - c.come) / 1.8),
         outK = ease((t - c.go) / 2.6),
@@ -256,6 +242,8 @@ export function createIncidents({scene, world, still, sound, crew}) {
       c.walked += d
       const on = t > c.come && outK < 1
       c.g.visible = on
+      c.lit -= dt
+      c.flash.visible = on && c.lit > 0 && !still
       block(day, c.block, on && inK > 0.6 && outK < 0.4)
       if (!on) continue
       c.block.x = x
@@ -265,10 +253,11 @@ export function createIncidents({scene, world, still, sound, crew}) {
       c.g.walk(c.walked, Math.min(1, d / dt))
       c.snap -= dt
       if (c.snap <= 0 && inK >= 1 && outK <= 0) {
-        c.snap = 2.5 + (c.come % 3)
-        s.flashFor = 0.12
-        s.flash.position.set(x + (spot.x - x) * 0.2, live.y + 1.15, -(z + (spot.z - z) * 0.2))
-        s.flash.scale.setScalar(0.55)
+        // everyone takes pictures at their own pace
+        c.snap = 1.4 + s.rng.next() * 3.5
+        c.lit = 0.12
+        c.flash.position.set(x + (spot.x - x) * 0.2, live.y + 1.15, -(z + (spot.z - z) * 0.2))
+        c.flash.scale.setScalar(0.45 + s.rng.next() * 0.25)
         sound?.play('camera', {x, z, l: s.l})
       }
     }
@@ -293,8 +282,8 @@ export function createIncidents({scene, world, still, sound, crew}) {
     s.ambulance.dispose()
     s.beacon.dispose()
     s.stretcher.traverse(o => o.isMesh && o.geometry.dispose())
-    s.flash.material.map.dispose()
-    s.flash.material.dispose()
+    s.spark.map.dispose()
+    s.spark.dispose()
     scene.remove(s.root)
   }
 
