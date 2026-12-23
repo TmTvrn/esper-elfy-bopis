@@ -14,20 +14,22 @@ const COLUMNS = {
   },
   TOUCH = {lesson: 'over', talk: 'over'}
 
+/* Left and right are as wide as each other, so the middle column stands exactly under the crosshair. */
 const css = `
-.dw-glance{position:fixed;inset:0;pointer-events:none;z-index:20;contain:layout style;overflow:hidden}
-.dw-places{position:absolute;inset:0;display:grid;grid-template:"left over right" 50% "left under right" 50%/calc(330*var(--u)) minmax(0,1fr) calc(340*var(--u));padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.dw-glance{position:fixed;inset:0;pointer-events:none;z-index:var(--l-glance);contain:layout style;overflow:hidden;--wide:calc(.6 + .4*var(--size,1));--column:max(226px*var(--wide),356*var(--u))} /* larger words get wider columns on a phone */
+.dw-places{position:absolute;inset:0;display:grid;grid-template:"left over right" 50% "left under right" 50%/var(--column) minmax(0,1fr) var(--column);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .dw-places>div{display:flex;flex-direction:column;min-width:0;min-height:0}
-.dw-places .in-left{grid-area:left;padding:calc(8*var(--u)) 0 calc(27*var(--u)) calc(22*var(--u));gap:calc(10*var(--u));align-items:flex-start}
-.dw-places .in-over{grid-area:over;align-items:center;gap:calc(8*var(--u))}
-.dw-places .in-under{grid-area:under;align-items:center;padding:calc(34*var(--u)) 0 calc(18*var(--u))}
-.dw-places .in-right{grid-area:right;align-items:flex-end;padding:calc(16*var(--u)) 0 calc(24*var(--u));gap:calc(9*var(--u))}
+.dw-places .in-left{grid-area:left;padding:var(--s-16) 0 var(--s-24) var(--s-24);gap:var(--s-12);align-items:flex-start}
+.dw-places .in-over{grid-area:over;align-items:center;gap:var(--s-12)}
+.dw-places .in-under{grid-area:under;align-items:center;padding:var(--s-32) 0 var(--s-24)}
+.dw-places .in-right{grid-area:right;align-items:flex-end;padding:var(--s-24) var(--s-24) var(--s-24) 0;gap:var(--s-12)}
 .dw-places .at{display:contents}
-.dw-places .in-left>.offer-at>*{margin-top:auto}
+.dw-places .in-left>.offer-at>*{margin-top:auto;margin-bottom:var(--s-12)}
 .dw-places .in-under>.choice-at>*{margin-top:auto}
-.dw-glance.touch .in-left>.offer-at>*{margin-top:calc(12*var(--u));order:9}.dw-glance.touch .ping-at{display:none}
-.dw-glance.touch .in-left{padding-bottom:0;gap:calc(4*var(--u))}.dw-glance.touch .in-right{padding-bottom:calc(276px + env(safe-area-inset-bottom))}
-@media(max-aspect-ratio:4/5){.dw-places{grid-template:"over over" auto "left right" minmax(0,1fr) "under under" 36%/1fr 1fr}.dw-places .in-over{padding-bottom:calc(8*var(--u))}}
+.dw-glance.touch .in-left{padding-top:var(--s-8);padding-bottom:0;gap:var(--s-4)}
+.dw-glance.touch .in-left>.offer-at>*{margin:0;order:9}.dw-glance.touch .ping-at{display:none}
+.dw-glance.touch .in-right{padding-top:var(--s-8);gap:var(--s-8);padding-bottom:calc(302px + env(safe-area-inset-bottom)) /* own: the thumbs' buttons reach this high */}
+@media(max-aspect-ratio:4/5){.dw-places{grid-template:"over over" auto "left right" minmax(0,1fr) "under under" 36%/1fr 1fr}.dw-places .in-over{padding-bottom:var(--s-8)}.dw-places .in-right{padding-right:var(--s-12)}.dw-places .in-left{padding-left:var(--s-12)}}
 `
 let now = null
 

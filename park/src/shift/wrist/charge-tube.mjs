@@ -1,6 +1,6 @@
 // Riding the line. Two streams of light run up a bowed tube from its ends and meet in the middle. The fuller, the more it trembles.
 // When they meet the bead in the middle opens; when you let go, everything in the tube shoots outwards.
-import {make} from './kit.mjs'
+import {make, calm} from './kit.mjs'
 import {Spring} from './motion.mjs'
 
 const W = 460,
@@ -196,14 +196,11 @@ export function createChargeTube({still}) {
             white: i % 3 === 0,
           })
         }
-      el.animate?.(
-        [
-          {transform: 'translateX(-50%) scale(1.14,.86)'},
-          {transform: 'translateX(-50%) scale(.98,1.04)', offset: 0.45},
-          {transform: 'translateX(-50%)'},
-        ],
-        {duration: 340, easing: 'ease-out'},
-      )
+      if (!calm())
+        el.animate?.([{transform: 'scale(1.14,.86)'}, {transform: 'scale(.98,1.04)', offset: 0.45}, {transform: 'none'}], {
+          duration: 340,
+          easing: 'ease-out',
+        })
     },
   }
 }
