@@ -30,8 +30,8 @@ export const CSS = `
 .cl-field s{color:var(--dim);text-decoration-thickness:2px}
 .cl-field .up{color:var(--stamp)}.cl-field .down{color:#0b6a47} /* own: his green pen */
 .cl-fields>:last-child{text-align:right}
-.cl-choose{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-16);margin-bottom:calc(-1*var(--s-8))}.cl-choose b{font:var(--f-label)}
-.dew .cl-other{font:var(--f-small);color:var(--dim);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em;padding:0 var(--s-8)}
+.cl-choose{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-16);margin-bottom:calc(-1*var(--s-4))}.cl-choose b{font:var(--f-label)}
+.dew .cl-other{font:var(--f-small);color:var(--dim);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em;padding-left:var(--s-8)}
 .cl-excuses{display:block}
 .dew .cl-row{display:flex;gap:var(--s-12);align-items:center;width:100%;min-height:var(--touch);padding:var(--s-8) 0;border-top:1px solid var(--rule);font:var(--f-body);color:var(--ink)}
 .cl-excuses>:last-child{border-bottom:1px solid var(--rule)}
@@ -44,7 +44,7 @@ export const CSS = `
 
 /* The bill comes off a roll: torn at both ends. */
 .cl-paper.roll{gap:var(--s-12);padding:var(--s-32) var(--s-24);--w:calc(12*var(--u));--h:calc(7*var(--u));
-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--w) var(--h) repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--w) var(--h) repeat-x,linear-gradient(#000 0 0) 50%/100% calc(100% - 2*var(--h) + 1px) no-repeat}
+mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--w) var(--h) repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--w) var(--h) repeat-x,linear-gradient(#000 0 0) 50%/100% calc(100% - 2*var(--h) + 1px) no-repeat}
 .cl-roll-top{text-align:center}
 .cl-bill{min-height:0;margin:0 calc(-1*var(--s-6))}
 .cl-line{padding:var(--s-6) 0;animation:dwin var(--pop) both;animation-delay:calc(.1s + var(--i)*70ms)} /* own: a roll prints line by line */
@@ -67,7 +67,7 @@ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 10
 .cl-sign{display:flex;align-items:baseline;gap:var(--s-8);font:var(--f-label);color:var(--dim)}.cl-sign:after{content:"";flex:1;border-bottom:1.5px solid var(--ink)}
 
 .cl-story{position:absolute;inset:0;margin:auto;height:fit-content;width:min(calc(560*var(--t)),88vw);display:grid;gap:var(--s-24);justify-items:center;text-align:center;color:#f4edff;font:var(--f-title);line-height:1.4} /* own: words in a dark room */
-.cl-story p{animation:cl-tell .8s both;animation-delay:calc(.2s + var(--i)*1.1s)} /* own: told slowly; the button does not wait */
+.cl-story p{text-wrap:balance;animation:cl-tell .8s both;animation-delay:calc(.2s + var(--i)*1.1s)} /* own: told slowly; the button does not wait */
 @keyframes cl-tell{from{opacity:0;translate:0 calc(-8*var(--u))}}
 .dew.dw-strong .cl-paper{--dim:var(--ink);--rule:var(--ink)}
 @media(pointer:coarse){.cl-office .dw-key,.cl-story .dw-key{display:none}}

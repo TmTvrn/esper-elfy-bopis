@@ -1,5 +1,5 @@
 // The office, after closing: the talk, a form for each ambulance, the bill, the write-up and, at worst, the door.
-import {openScreen, createSurface, pane, make, button, bubble, numeral, showMore, voice, addCss} from '../../wrist/kit.mjs'
+import {openScreen, createSurface, pane, make, button, bubble, skinOf, numeral, showMore, voice, addCss} from '../../wrist/kit.mjs'
 import {TALK, WRITE_UP, WHY_EXTRA, INCIDENT_FORM, BILL_NOTES, BILL_TITLES, LET_GO, REHIRE} from '../lines-office.mjs'
 import {threeExcuses, reactionTo} from '../excuses.mjs'
 import {createOffice} from './set.mjs'
@@ -9,6 +9,7 @@ import {makeRng} from '../../../../../game/src/core/rng.js'
 import {CSS} from './style.mjs'
 
 const HOUR = 19.3, // the day is over, whatever the park's clock says; the result that follows has the same light
+  HIS = {r: [22, 5, 26, 18], bow: 2}, // a drop whose corner points up at him; two lines never touch its edge
   TICK = '<svg class="cl-box" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.500 9.500 17.500C11.500 11 16 4 23 -1"/></svg>',
   STAR = '<svg class="cl-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.200 14.900 8.600 21.900 9.400 16.700 14.100 18.100 21 12 17.500 5.900 21 7.300 14.100 2.100 9.400 9.100 8.600Z"/></svg>'
 
@@ -45,6 +46,7 @@ export function createOfficeScreen({kit}) {
     s.act = act
     s.said?.remove()
     s.said = bubble({text, right: true})
+    skinOf(s.said).shape(HIS)
     s.wall.append(s.said)
     if (punch) kit.parts.sound?.play('hush', {seconds: 1.4})
     const secs = kit.parts.sound?.play('speak', {

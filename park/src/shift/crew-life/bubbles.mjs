@@ -4,7 +4,7 @@ import {addCss, bubble, createSurface, make, place, pod, skinOf, whoFace} from '
 import {portraits} from './portraits.mjs'
 
 const AT = new Vector3(),
-  BELOW = {r: [0.5, 0.5, 0.5, 0.08], bow: 2} // the drop's sharp corner: whoever speaks stands under it
+  BELOW = {r: [20, 24, 22, 5], bow: 2} // the drop's sharp corner: whoever speaks stands under it
 const CSS = `
 .cl-talk>.dw-bubble{position:fixed;z-index:var(--l-glance);left:0;top:0;max-width:calc(270*var(--u));pointer-events:none;transform-origin:12% 100%;animation:dwin var(--pop) both}
 .cl-pa,.cl-note{max-width:calc(440*var(--u));pointer-events:none;animation:dwin var(--pop) both}

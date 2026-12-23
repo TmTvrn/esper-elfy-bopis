@@ -23,9 +23,9 @@ const CSS = `
 .cl-cart{padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));min-height:var(--touch)}
 .cl-cart b,.cl-cart small{display:block}.cl-cart b{font:var(--f-small)}
 @media(pointer:coarse){.cl-roster .dw-key{display:none}}
-@media(max-height:520px){.cl-roster{width:min(calc(620px + 60px*(var(--size) - 1)),76vw);padding:var(--s-20) var(--s-40)}.cl-roster .cl-page{gap:var(--s-16)}.cl-roster .dw-actions{margin-top:var(--s-12)}
+@media(max-height:520px){.cl-roster{width:min(calc(640px + 60px*(var(--size) - 1)),78vw);padding:var(--s-20) var(--s-32)}.cl-roster .cl-page{gap:var(--s-16)}.cl-roster .dw-actions{margin-top:var(--s-12)}
 .cl-people{grid-template-columns:repeat(3,auto);justify-content:space-between;margin-top:var(--s-8);gap:var(--s-8) var(--s-12)}.cl-who img{width:40px;height:40px}.cl-who .dw-badge{top:8px;left:-6px}
-.cl-brief{padding-block:var(--s-8)}.cl-pick{display:none}.cl-carts{grid-template-columns:repeat(4,auto);margin:0}.cl-cart{padding-inline:var(--s-16)}}
+.cl-brief{padding-block:var(--s-8)}.cl-pick{display:none}.cl-carts{grid-template-columns:repeat(4,auto);margin:0}.cl-cart{padding-inline:var(--s-20)}}
 @media(max-width:700px){.cl-roster{inset:auto var(--s-8) var(--s-8);width:auto;max-height:66dvh}.cl-people{grid-template-columns:1fr 1fr}.cl-carts{grid-template-columns:1fr 1fr}}
 `
 const EYE = {x: -50.2, y: 1.85, z: 25.4},
