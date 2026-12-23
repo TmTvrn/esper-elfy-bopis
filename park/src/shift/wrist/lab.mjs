@@ -1,6 +1,6 @@
 // Every screen of the device, without the park.
 //   node tools/day-shot.mjs out.jpg --lab wrist --do "lab.cuff(20)"
-// lab.kit(hour) · play(hour, 'calm' | 'rush') · cuff(hour, page) · home(hour) · settings(hour) · result(hour, score) · behind(url): a picture to lay it on
+// lab.kit(hour, 1 stuff | 2 pieces) · play(hour, 'calm' | 'rush') · cuff(hour, page) · home(hour) · settings(hour) · result(hour, score) · behind(url): a picture to lay it on
 import layout from '../../../data/layout.json'
 import {lettering} from '../../style/lettering.mjs'
 import {labPieces} from './lab-pieces.mjs'
@@ -33,9 +33,9 @@ window.lab = {
   behind(url) {
     page.background = `center/cover url("${url}")`
   },
-  kit(hour = 11) {
+  kit(hour = 11, sheet = 1) {
     clean()
-    shown.push(labPieces(hour))
+    shown.push(labPieces(hour, sheet))
   },
   /** extra: parts of the view to set, for example {hand: {...}}. */
   play(hour = 11, mood = 'rush', extra, touch = false) {
@@ -111,7 +111,7 @@ window.lab = {
     const v = fakeView(mood),
       c = createCuff({
         hour,
-        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || a},
+        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || ''},
         map: {
           ctx: {D: layout, P: layout, groups: {}},
           where: () => ({l: '0', x: -18, z: 12, yaw: 0.7}),

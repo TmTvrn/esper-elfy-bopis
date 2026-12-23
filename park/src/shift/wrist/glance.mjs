@@ -5,7 +5,7 @@ import {place, placesRoot, touchPlaces} from './places.mjs'
 import {glanceCss} from './glance-style.mjs'
 import {createSunArc} from './sun-arc.mjs'
 import {createScore} from './score.mjs'
-import {createTotePods} from './tote-pods.mjs'
+import {createTotePods, dueTone} from './tote-pods.mjs'
 import {createOffers} from './offers.mjs'
 import {createCurb} from './curb.mjs'
 import {createChargeTube} from './charge-tube.mjs'
@@ -13,8 +13,10 @@ import {createNotes} from './notes.mjs'
 import {createPalm} from './palm.mjs'
 import {createSonar} from './sonar.mjs'
 import {icon} from './icons.mjs'
+import {promptWords} from './prompt-words.mjs'
 
-const READ_EVERY = 0.1 // seconds between two looks at the day
+const READ_EVERY = 0.1, // seconds between two looks at the day
+  FAST = 2.2 // at this speed the middle of the picture belongs to the road
 /** keyFor(action): what to press, for the device last used. face(id): a picture of a colleague. touch(): are thumbs on the glass. act(name, value): to the day. raise(): opens the cuff. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
 export function createGlance({keyFor, still, sonar, hour, face, touch = () => false, act = () => {}, raise}) {
   addCss('dw-glance-css', glanceCss)
@@ -29,38 +31,52 @@ export function createGlance({keyFor, still, sonar, hour, face, touch = () => fa
     },
     pieces = Object.values(inPlace),
     tube = createChargeTube({still}),
-    prompt = make('div', 'prompt', [make('span', 'dw-key'), make('b')]),
+    prompt = make('div', 'prompt', [make('span', 'dw-key'), make('b', 'spot'), make('span', 'what', [make('b'), make('span', 'rest')])]),
     pinger = make('div', 'pinger', {
       html: `<svg viewBox="0 0 60 60"><circle class="groove" cx="30" cy="30" r="25"/><circle class="level" cx="30" cy="30" r="25" pathLength="100" stroke-dasharray="100 200" transform="rotate(-90 30 30)"/></svg>${icon('ping')}<span class="dw-key"></span>`,
     })
-  dress(prompt, {shape: 'pod'})
-  dress(pinger, {shape: 'bead'})
+  dress(prompt, {shape: 'pod', lift: 2})
+  dress(pinger, {shape: 'bead', lift: 2})
+  inPlace.offer.el.classList.add('t-frost') // new, not an emergency
   const spots = {...Object.fromEntries(Object.entries(inPlace).map(([k, p]) => [k, p.el])), charge: tube.el, ping: pinger, prompt},
-    away = Object.entries(spots).map(([name, el]) => place(name, el, {hour})),
+    away = Object.entries(spots).map(([name, el]) => place(name, el, {hour})).concat(place('prompt', inPlace.talk.answer, {hour})),
     root = placesRoot(),
     ping = createSonar({...sonar, root, still})
   touchPlaces(!!touch())
   const level = pinger.querySelector('.level'),
     pingKey = pinger.querySelector('.dw-key'),
-    [capKey, words] = [prompt.querySelector('.dw-key'), prompt.querySelector('b')]
+    [capKey, spot, what, rest] = ['.dw-key', '.spot', '.what b', '.rest'].map(q => prompt.querySelector(q))
   let wait = 0,
     view = null,
     said = '',
+    loud = '',
     ready = null
   const read = day => {
     view = day.view()
     root.dw.light()
     touchPlaces(!!touch())
     for (const p of pieces) p.read?.(view)
-    // At speed the middle of the picture belongs to the road.
-    const p = view.drive.speed > 2.2 ? null : view.prompt,
-      now = p ? p.verb + '|' + p.text : ''
+    // One strong movement at a time, for whatever is lost first. Everything else that is urgent holds still and keeps its color.
+    const totes = view.orders.filter(o => o.tote >= 0 && dueTone(o.left).includes('bold')).map(o => o.left),
+      tote = totes.length ? Math.min(...totes) : null,
+      car = inPlace.arrivals.late,
+      most =
+        car != null && !(tote < car && tote != null) ? 'car' : tote != null ? 'tote' : view.hand?.kind === 'pack' && view.cart.lit >= 0 ? 'lit' : ''
+    if (most !== loud) {
+      loud = most
+      loud ? (root.dataset.loud = loud) : delete root.dataset.loud
+    }
+    const p = view.drive.speed > FAST ? null : view.prompt,
+      now = p ? p.verb + '|' + p.text + '|' + keyFor('use') : ''
     if (now !== said) {
       said = now
       prompt.classList.toggle('on', !!p)
       if (p) {
         capKey.textContent = keyFor('use')
-        words.textContent = p.text && !p.text.startsWith(p.verb) ? `${p.verb} ${p.text}` : p.text || p.verb
+        const w = promptWords(p)
+        spot.textContent = w.spot
+        what.textContent = w.verb
+        rest.textContent = w.rest && ' ' + w.rest
       }
     }
     const r = Math.round(view.ping.ready * 50) / 50

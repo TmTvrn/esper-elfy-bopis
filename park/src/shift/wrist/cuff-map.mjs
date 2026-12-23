@@ -1,12 +1,15 @@
 // The Map page: the park's plan drawn as ponds of light. It shows the lands, the bays, the cart, you, and the flags you set yourself.
 // The lands your orders want are lit. It does not show the way there: knowing that is what you are here for.
-import {make, icon, landMark, voice} from './kit.mjs'
+import {make, icon, dress, landMark, voice} from './kit.mjs'
 import {mixHex} from './mix.mjs'
 import {LANDS} from '../../core/lands.mjs'
 import {createParkPlan, heart} from '../../guest/park-plan.mjs'
+import {insidePolygon} from '../../core/polygon.mjs'
 import {LEVEL} from '../sim/work-terms.mjs'
 
 const SHOWN = ['2', '1', '0', 'B'],
+  EDGE = 8, // meters around the piece of the map beside an order
+  SMALL = 520, // pixels of height: here only the lands that matter now have their names
   n1 = v => Math.round(v * 10) / 10
 /** Corners cut round, so that a land looks like something that spread there. */
 function soft(P, r = 2.2) {
@@ -26,6 +29,17 @@ function soft(P, r = 2.2) {
   }
   return d + 'Z'
 }
+/** Where a point of a drawing lies in its box: {k: pixels for a meter, to(x, y)}. The size of a pin follows. */
+function frameOf(view, box) {
+  const [x, y, w, h] = view.getAttribute('viewBox').split(' ').map(Number),
+    [W, H] = [view.clientWidth || box.clientWidth, view.clientHeight || box.clientHeight]
+  if (!W || !H) return null
+  const k = Math.min(W / w, H / h),
+    left = view.clientWidth ? box.clientWidth - W : 0,
+    u = Math.max(0.62, Math.min(innerWidth / 1280, innerHeight / 720)) // as --u in the styles
+  view.style.setProperty('--pin', u / k)
+  return {k, to: (px, py) => [left + (W - w * k) / 2 + (px - x) * k, (H - h * k) / 2 + (py - y) * k]}
+}
 /** ctx: the park's {P, D, groups}. where(): {l, x, z, yaw}. bays: [{tag, l, x, z}]. */
 export function createMapPage({ctx, where, bays = []}) {
   let plan = null
@@ -33,7 +47,7 @@ export function createMapPage({ctx, where, bays = []}) {
     stage = make('div', 'm-stage'),
     floors = make('div', 'm-floors'),
     word = make('div', 'm-word'),
-    el = make('div', 'page map', [floors, stage, word])
+    el = make('div', 'page map', [make('div', 'm-left', [floors, word]), stage])
   const drawn = new Map()
   let level = null,
     youAt = '',
@@ -69,40 +83,87 @@ export function createMapPage({ctx, where, bays = []}) {
     const x0 = Math.min(...xs) - 4,
       x1 = Math.max(...xs) + 4,
       z0 = Math.min(...zs) - 4,
-      z1 = Math.max(...zs) + 4,
-      px = Math.max((x1 - x0) / 800, (z1 - z0) / 460) // meters in one of the kit's pixels, about
-    const seen = new Set(),
+      z1 = Math.max(...zs) + 4
+    const names = [], // {land, x, y, mark, word}: the largest lands first
       sorted = [...lands].sort((a, b) => heart(b.outline).r - heart(a.outline).r)
-    let shapes = '',
-      marks = ''
-    // Names must not lie on each other: the smaller land keeps only its mark.
-    const taken = [],
-      free = (x, y, w) => {
-        if (taken.some(t => Math.abs(t.x - x) < (t.w + w) / 2 && Math.abs(t.y - y) < 46 * px)) return false
-        taken.push({x, y, w})
-        return true
-      }
+    let shapes = ''
     for (const a of sorted) {
       const c = LANDS[a.land],
         tint = mixHex(a.land === 'crew' ? '#8fa9bd' : mixHex(c.wall[1], c.wall[2], 0.5), '#e9fbff', 0.3)
       shapes += `<path class="land" data-land="${a.land}" d="${soft(a.outline)}" style="--l:${tint};--e:${mixHex(tint, '#0b2440', 0.45)}"/>`
       const h = heart(a.outline)
-      if (!seen.has(a.land) && h.r > 3) {
-        seen.add(a.land)
-        const named = free(h.x, -h.z, (LANDS[a.land].name.length * 7.4 + 8) * px)
-        marks += `<foreignObject x="${n1(h.x - 60 * px)}" y="${n1(-h.z - 19 * px)}" width="${n1(120 * px)}" height="${n1(52 * px)}" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="m-name${named ? '' : ' mark'}" title="${LANDS[a.land].name}" data-land="${a.land}" style="font-size:${px * 14.5}px"></div></foreignObject>`
-      }
+      if (names.some(n => n.land === a.land) || h.r <= 3) continue
+      names.push({land: a.land, x: h.x, y: -h.z, mark: landMark(a.land), word: make('b', 'm-name', c.name)})
     }
-    const s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMidYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="marks">${near.map((b, i) => `<g transform="translate(${b.x - (i % 2) * 24 * px} ${-b.z}) scale(${px * 0.86})"><path class="baypin" d="M0-13C9-13 13-7 13-1 13 8 5 11 0 11S-13 8-13-1C-13-7-9-13 0-13Z"/><text y="5">${b.tag}</text></g>`).join('')}</g>${marks}<g class="flags"></g><g class="cartpin" style="display:none"><g transform="scale(${px})"><ellipse cy="3" rx="13" ry="4.5"/><g class="bob"><path d="M0 2C-5-7-25-15-25-34A25 25 0 0 1 25-34C25-15 5-7 0 2Z"/><circle cy="-34" r="18.5"/><g transform="translate(-13.500 -48) scale(1.12)">${icon('cart').replace('<svg', '<svg width="24" height="24"')}</g></g></g></g><g class="you" style="display:none"><g transform="scale(${px})"><circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/></g></g></svg>`
-    const box = make('div', 'm-sheet', {html: s})
-    for (const m of box.querySelectorAll('.m-name')) m.append(landMark(m.dataset.land), make('span', '', LANDS[m.dataset.land].name))
-    const view = box.firstChild
+    const pin = (cls, inside) => `<g class="${cls}" style="display:none"><g class="pin">${inside}</g></g>`,
+      s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMidYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="flags"></g>${pin('cartpin', `<ellipse cy="3" rx="13" ry="4.5"/><g class="bob"><path d="M0 2C-5-7-25-15-25-34A25 25 0 0 1 25-34C25-15 5-7 0 2Z"/><circle cy="-34" r="18.5"/><g transform="translate(-13.500 -48) scale(1.12)">${icon('cart').replace('<svg', '<svg width="24" height="24"')}</g></g>`)}${pin('you', '<circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/>')}</svg>`
+    const box = make('div', 'm-sheet', {html: s}),
+      over = make('div', 'm-over'),
+      gates = near.map(b => ({b, el: make('span', 'm-bay', b.tag)})),
+      you = make('b', 'm-name m-you', 'You')
+    over.append(...names.flatMap(n => [n.mark, n.word]), ...gates.map(g => g.el), you)
+    box.append(over)
+    const view = box.firstChild,
+      map = {box, view, k: 1, names, q: c => box.querySelector(c)}
+    /** Marks, names and bays lie over the plan in the size of the screen, so they can be read on a phone too. */
+    map.lay = () => {
+      const f = frameOf(view, box)
+      if (!f) return
+      map.k = f.k
+      const small = innerHeight < SMALL,
+        R = names[0]?.mark.offsetWidth / 2 || 12,
+        gap = R * 0.35,
+        taken = [],
+        hits = t => taken.some(o => Math.abs(o.x - t.x) < (o.w + t.w) / 2 && Math.abs(o.y - t.y) < (o.h + t.h) / 2),
+        w = where(),
+        mine = w.l === l ? lands.find(a => insidePolygon(a.outline, w.x, w.z))?.land : null,
+        rank = n => (n.word.classList.contains('next') ? 0 : n.word.classList.contains('want') ? 1 : n.land === mine ? 2 : 3),
+        spot = (e, x, y) => (e.style.transform = `translate(-50%,-50%) translate(${n1(x)}px,${n1(y)}px)`)
+      for (const n of names) {
+        ;[n.px, n.py] = f.to(n.x, n.y)
+        spot(n.mark, n.px, n.py)
+        taken.push({x: n.px, y: n.py, w: 2 * R, h: 2 * R})
+      }
+      // The bays stand in one row where they fit, else in two.
+      const size = gates[0]?.el.offsetWidth || 0,
+        ys = gates.map(g => f.to(g.b.x, -g.b.z)),
+        tight = ys.length > 1 && Math.abs(ys[1][1] - ys[0][1]) < size + 1
+      gates.forEach((g, i) => spot(g.el, ys[i][0] - (tight && i % 2 ? size + 2 : 0), ys[i][1]))
+      const place = (e, x, y, r, must) => {
+        const [bw, bh] = [e.offsetWidth, e.offsetHeight],
+          to = [
+            [x, y + r + gap + bh / 2],
+            [x + r + gap + bw / 2, y],
+            [x - r - gap - bw / 2, y],
+            [x, y - r - gap - bh / 2],
+          ].map(([x, y]) => ({x, y, w: bw, h: bh})),
+          t =
+            to.find(t => t.x - bw / 2 > 0 && t.x + bw / 2 < box.clientWidth && t.y + bh / 2 < box.clientHeight && !hits(t)) ||
+            (must && to[0])
+        e.classList.toggle('off', !t)
+        if (!t) return
+        spot(e, t.x, t.y)
+        taken.push(t)
+      }
+      const list = names.map(n => ({r: rank(n), put: must => place(n.word, n.px, n.py, R, must), word: n.word}))
+      you.classList.toggle('off', w.l !== l)
+      if (w.l === l) {
+        const [x, y] = f.to(w.x, -w.z)
+        taken.push({x, y, w: R * 1.8, h: R * 1.8})
+        list.push({r: 1.5, put: () => place(you, x, y, R * 0.9)})
+      }
+      // The names that matter find their place first; one that finds none stays away, its mark is enough.
+      for (const n of list.sort((a, b) => a.r - b.r))
+        if (small && n.r > 2) n.word.classList.add('off')
+        else n.put(n.r < 1.5)
+    }
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(map.lay).observe(box)
     // A press leaves a flag, a press on a flag takes it away. Four are enough.
     box.addEventListener('click', ev => {
       const m = view.getScreenCTM()
       if (!m) return
       const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()),
-        old = flags.findIndex(f => f.l === l && Math.hypot(f.x - p.x, f.z + p.y) < 14 * px)
+        old = flags.findIndex(f => f.l === l && Math.hypot(f.x - p.x, f.z + p.y) < 14 / map.k)
       if (old >= 0) flags.splice(old, 1)
       else {
         flags.push({l, x: p.x, z: -p.y})
@@ -110,16 +171,26 @@ export function createMapPage({ctx, where, bays = []}) {
       }
       plant()
     })
-    return {box, px, q: c => box.querySelector(c)}
+    return map
   }
   /** A small slice of the map for one line of an order, or any {level, land, title}: its floor, its land lit, you if you are there, and how far up or down it is. */
   function slice() {
-    const picture = make('div', 'm-sheet some m-slice'),
+    const picture = make('div', 'm-sheet m-slice'),
       head = make('b'),
       line = make('p', 'dw-dim'),
-      box = make('div', 'o-way', [make('div', 'words', [make('small', 'dw-dim', 'Where it is'), head, line]), picture])
+      box = make('div', 'o-way', [picture, make('div', 'words', [head, line])])
     let at = '',
-      you = null
+      you = null,
+      mark = null, // the emblem of the land, the same as on the card
+      spot = null
+    dress(box, {shape: 'pane', flat: true})
+    const lay = () => {
+      const f = picture.firstChild && frameOf(picture.firstChild, picture)
+      if (!f || !mark) return
+      const [x, y] = f.to(spot.x, -spot.z)
+      mark.style.transform = `translate(-50%,-50%) translate(${n1(x)}px,${n1(y)}px)`
+    }
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(lay).observe(picture)
     return {
       el: box,
       read(l) {
@@ -131,8 +202,9 @@ export function createMapPage({ctx, where, bays = []}) {
           if (!drawn.has(l.level)) drawn.set(l.level, draw(l.level))
           const map = drawn.get(l.level).box.firstChild.cloneNode(true)
           for (const e of map.querySelectorAll('.want,.next')) e.classList.remove('want', 'next')
-          for (const e of map.querySelectorAll('.land')) e.classList.toggle('next', e.dataset.land === l.land)
-          for (const e of map.querySelectorAll('.marks,.flags,.cartpin,foreignObject')) e.remove()
+          for (const e of map.querySelectorAll('.land'))
+            if (e.classList.toggle('next', e.dataset.land === l.land)) map.querySelector('.flags').before(e)
+          for (const e of map.querySelectorAll('.flags,.cartpin')) e.remove()
           you = map.querySelector('.you')
           you.style.display = here ? '' : 'none'
           // Close in on that land and you, wherever you are.
@@ -140,10 +212,14 @@ export function createMapPage({ctx, where, bays = []}) {
           if (here) P.push([w.x, w.z])
           if (P.length) {
             const [xs, zs] = [P.map(p => p[0]), P.map(p => p[1])],
-              [x0, z1] = [Math.min(...xs) - 6, Math.max(...zs) + 6]
-            map.setAttribute('viewBox', `${n1(x0)} ${n1(-z1)} ${n1(Math.max(...xs) + 6 - x0)} ${n1(z1 - Math.min(...zs) + 6)}`)
+              [x0, z1] = [Math.min(...xs) - EDGE, Math.max(...zs) + EDGE]
+            map.setAttribute('viewBox', `${n1(x0)} ${n1(-z1)} ${n1(Math.max(...xs) + EDGE - x0)} ${n1(z1 - Math.min(...zs) + EDGE)}`)
           }
-          picture.replaceChildren(map)
+          const parts = plan.lands.filter(a => String(a.level) === l.level && a.land === l.land).map(a => heart(a.outline))
+          spot = parts.sort((a, b) => b.r - a.r)[0]
+          mark = spot && landMark(l.land)
+          picture.replaceChildren(map, ...(mark ? [mark] : []))
+          lay()
           const steps = SHOWN.indexOf(w.l) - SHOWN.indexOf(l.level),
             n = Math.abs(steps)
           head.textContent = l.title || LEVEL[l.level]
@@ -161,7 +237,7 @@ export function createMapPage({ctx, where, bays = []}) {
         .filter(f => f.l === l)
         .map(
           f =>
-            `<g transform="translate(${n1(f.x)} ${n1(-f.z)}) scale(${d.px})"><path class="pole" d="M0 4V-24"/><path class="flag" d="M0-24C7-29 11-19 19-23 17-17 17-14 19-9 11-6 7-14 0-9Z"/><ellipse cy="4" rx="4" ry="2"/></g>`,
+            `<g transform="translate(${n1(f.x)} ${n1(-f.z)})"><g class="pin"><path class="pole" d="M0 4V-24"/><path class="flag" d="M0-24C7-29 11-19 19-23 17-17 17-14 19-9 11-6 7-14 0-9Z"/><ellipse cy="4" rx="4" ry="2"/></g></g>`,
         )
         .join('')
   }
@@ -173,6 +249,7 @@ export function createMapPage({ctx, where, bays = []}) {
       plant()
     }
     stage.replaceChildren(drawn.get(l).box)
+    drawn.get(l).lay()
     for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.l === l)
     youAt = cartAt = lands = ''
   }
@@ -183,7 +260,7 @@ export function createMapPage({ctx, where, bays = []}) {
     /** The floor you stand on, each time the page opens. */
     opened() {
       show(where().l)
-      word.textContent = 'Press the map to set a flag'
+      word.textContent = document.pointerLockElement ? '' : 'Press the map to set a flag'
     },
     read(v) {
       if (!level) this.opened()
@@ -198,23 +275,37 @@ export function createMapPage({ctx, where, bays = []}) {
         c = v.cart,
         cart = [c.held, c.l, n1(c.x), n1(c.z)].join(),
         open = v.orders.filter(o => o.tote >= 0).flatMap(o => o.lines.filter(l => l.state === 'open')),
+        waits = v.orders
+          .filter(o => o.car && !o.car.who)
+          .map(o => o.car.bay)
+          .join(),
         want = open.map(l => l.land + l.level + l.now).join()
+      let moved = false
+      for (const e of d.box.querySelectorAll('.m-bay')) e.classList.toggle('waits', waits.includes(e.textContent))
       if (want !== lands) {
         lands = want
         const here = new Set(open.filter(l => l.level === level).map(l => l.land)),
           next = open.find(l => l.now)
-        for (const e of d.box.querySelectorAll('[data-land]')) {
-          e.classList.toggle('want', here.has(e.dataset.land))
-          e.classList.toggle('next', next?.level === level && next.land === e.dataset.land)
+        const light = (e, land) => {
+          e.classList.toggle('want', here.has(land))
+          e.classList.toggle('next', next?.level === level && next.land === land)
         }
+        const ponds = [...d.box.querySelectorAll('.land')]
+        for (const e of ponds) light(e, e.dataset.land)
+        // What is wanted lies on top, so that its shore is whole.
+        for (const c of ['want', 'next']) d.q('.flags').before(...ponds.filter(e => e.classList.contains(c)))
+        for (const n of d.names) for (const e of [n.word, n.mark]) light(e, n.land)
         d.box.classList.toggle('some', here.size > 0)
+        moved = true
         for (const b of buttons) {
           const n = open.filter(l => l.level === b.dataset.l).length
           b.lastChild.textContent = n || ''
+          b.lastChild.classList.toggle('next', next?.level === b.dataset.l)
         }
       }
       if (me !== youAt) {
         youAt = me
+        moved = true
         put('.you', w.l === level, w.x, w.z, (w.yaw * 180) / Math.PI)
         for (const b of buttons) b.classList.toggle('here', b.dataset.l === w.l)
       }
@@ -222,6 +313,7 @@ export function createMapPage({ctx, where, bays = []}) {
         cartAt = cart
         put('.cartpin', !c.held && c.l === level, c.x, c.z, 0)
       }
+      if (moved) d.lay()
     },
   }
 }
