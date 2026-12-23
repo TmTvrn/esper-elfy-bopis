@@ -8,7 +8,7 @@ export const cuffCss = `
 @keyframes cuffshut{0%{transform:none;opacity:1}70%{opacity:1}100%{transform:scale(.05,.03) rotate(-10deg);opacity:0}}
 .c-skin{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .c-skin .ga{stop-color:var(--a)}.c-skin .gb{stop-color:var(--b)}.c-skin .gc{stop-color:var(--c)}.c-skin .sun{stop-color:#fff;stop-opacity:.75}.c-skin .sun0{stop-color:#fff;stop-opacity:0}
-.c-skin .wa{stop-color:color-mix(in srgb,var(--c) 40%,#35d3e8);stop-opacity:.62}.c-skin .wb{stop-color:color-mix(in srgb,var(--c) 30%,#0a9cc4);stop-opacity:.8}
+.c-skin .wa{stop-color:color-mix(in srgb,var(--c) 12%,#4fdcec);stop-opacity:.8}.c-skin .wb{stop-color:color-mix(in srgb,var(--c) 14%,#18a9cd);stop-opacity:.88}
 .c-skin .ra{stop-color:#fff}.c-skin .rm{stop-color:var(--rim-b)}.c-skin .rb{stop-color:#c9fbff}.c-skin .ha{stop-color:#fff;stop-opacity:.95}.c-skin .hb{stop-color:#fff;stop-opacity:.1}
 .c-skin .shade{fill:#02142c;fill-opacity:.26;transform:translateY(calc(9*var(--u)))}.c-skin .shade2{fill:none;stroke:#02142c;stroke-opacity:.12;stroke-width:calc(20*var(--u));transform:translateY(calc(8*var(--u)))}
 .c-skin .glass{fill-opacity:.955}.dw-solid .c-skin .glass{fill-opacity:1}.c-skin .rays{fill:#fff;fill-opacity:.17}
@@ -58,7 +58,7 @@ export const cuffCss = `
 .o-more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:calc(9*var(--u));animation:dwin var(--pop)}.o-more .dw-button,.o-foot .dw-button:not(.big){font-size:calc(15*var(--t));padding:calc(8*var(--u)) calc(15*var(--u))}
 .o-foot{display:flex;flex-wrap:wrap;align-items:center;gap:calc(12*var(--u))}.o-foot .pay{font:600 calc(16*var(--t)) Fredoka,system-ui;display:flex;align-items:center;gap:.4em}
 .o-past{display:flex;flex-wrap:wrap;gap:calc(14*var(--u))}.gone{display:flex;align-items:center;gap:calc(5*var(--u));opacity:.8}.gone .dw-toy{width:calc(40*var(--u));height:calc(40*var(--u))}.gone.got .dw-icon{color:var(--good)}
-.o-none{padding:calc(60*var(--u)) 0;text-align:center}
+.o-none{padding:calc(110*var(--u)) 0 0;text-align:center}.none>.o-rail{display:none}.none{grid-template-columns:1fr!important}
 
 .talks{display:grid;gap:calc(14*var(--u));justify-items:start;padding:calc(6*var(--u))}.talks .dw-bubble{max-width:calc(620*var(--u));animation:dwin var(--pop) both;animation-delay:calc(var(--i)*40ms)}
 .crewlist{display:grid;grid-template-columns:1fr 1fr;gap:calc(13*var(--u));padding:calc(4*var(--u))}
@@ -79,7 +79,7 @@ export const cuffCss = `
 .m-sheet .land.want{fill:color-mix(in srgb,var(--l) 88%,#fff);stroke:#ffa61f;stroke-width:1.1;stroke-opacity:1}.m-sheet .land.next{animation:mapglow 1.5s ease-in-out infinite}@keyframes mapglow{50%{stroke:#fff3c4;stroke-width:1.9}}
 .m-name{display:flex;flex-direction:column;align-items:center;gap:.1em;font-family:Fredoka,system-ui;font-weight:600;line-height:1.05;text-align:center;color:#10203a;-webkit-text-stroke:.3em #ffffffe0;paint-order:stroke fill}.m-name.mark:not(.want) span{display:none}.m-sheet.some .m-name:not(.want){opacity:.62}.m-name.want{font-size:1.24em}.m-name.want .dw-land{box-shadow:0 0 0 .14em #ffb52e,0 0 .7em #ffb52e}.m-name .dw-land{font-size:.86em;box-shadow:inset 0 0 0 .1em #ffffff8c,0 0 0 .1em var(--w1)}
 .m-sheet .baypin{fill:#ffcf5c;stroke:#6b3500;stroke-width:1.6}.m-sheet text{font:700 15px Fredoka,system-ui;text-anchor:middle;fill:#3d1e00}
-.m-sheet .cartpin{color:#0f324d}.m-sheet .cartpin path:first-child{fill:#ffb52e}.m-sheet .cartpin .bob>path{fill:#ffb52e;stroke:#fff;stroke-width:3}.m-sheet .cartpin circle{fill:#fff}.m-sheet .cartpin ellipse{fill:#06203a;fill-opacity:.35}.m-sheet .cartpin .bob{animation:mapbob 1.5s ease-in-out infinite}@keyframes mapbob{50%{transform:translateY(-5px)}}
+.m-sheet .cartpin{color:#0f324d}.m-sheet .cartpin path:first-child{fill:#ffb52e}.m-sheet .cartpin .bob>path{fill:#ffb52e;stroke:#fff;stroke-width:3}.m-sheet .cartpin circle{fill:#fff}.m-sheet .cartpin .dw-icon{width:24px;height:24px}.m-sheet .cartpin ellipse{fill:#06203a;fill-opacity:.35}.m-sheet .cartpin .bob{animation:mapbob 1.5s ease-in-out infinite}@keyframes mapbob{50%{transform:translateY(-5px)}}
 .m-sheet .you path{fill:#ff5d8f;stroke:#fff;stroke-width:2.4}.m-sheet .you circle{fill:#fff}.m-sheet .you .pulse{fill:#ff5d8f;fill-opacity:.3;animation:dwbreathe 1.6s ease-in-out infinite}
 .m-sheet .flag{fill:#19c6df;stroke:#04384a;stroke-width:1.4}.m-sheet .pole{stroke:#04384a;stroke-width:2.6;stroke-linecap:round}.m-sheet .flags ellipse{fill:#04384a;opacity:.4}
 .m-word{position:absolute;right:calc(6*var(--u));bottom:calc(-34*var(--u));display:none}

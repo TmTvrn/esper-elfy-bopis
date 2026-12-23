@@ -162,7 +162,9 @@ export function createOrdersPage(ask) {
             : `Bay ${o.car.bay}. The bags say ${o.code}`
         : o.state === 'packed'
           ? 'Packed. Now to the waiting shelves with it'
-          : `Ready by ${o.promised}`
+          : live.length
+            ? `Ready by ${o.promised}`
+            : `All here. To the packing bench by ${o.promised}`
     return [
       make('div', 'o-head', [
         kind === 'cart' && {html: toteMark(o.tote)},
@@ -233,6 +235,7 @@ export function createOrdersPage(ask) {
               ? inside(o, v)
               : [make('div', 'o-none', [make('h2', '', 'Nobody wants anything'), make('p', 'dw-dim', 'Enjoy it. It never lasts.')])]),
           )
+          el.classList.toggle('none', !o)
           sheet.classList.toggle('new', !body || !body.startsWith(now?.slice(0, 12)))
         }
         rows = list

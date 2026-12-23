@@ -1,5 +1,5 @@
 // The cuff, raised. The wrist comes up from below, the glass unfolds from it on a stem of water, and the world goes on behind.
-// Tab opens and shuts it. Q goes to the next page, 1 to 4 take an offer, arrows and E do the rest.
+// Tab opens and shuts it. The key that pings in play goes to the next page here, 1 to 4 take an offer, arrows and E do the rest.
 import {createSurface, createFocus, make, tabs, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
 import {cuffCss} from './cuff-style.mjs'
 import {createOrdersPage} from './cuff-orders.mjs'
@@ -39,12 +39,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     pages = {orders: createOrdersPage(ask), messages: createMessagesPage(ask), crew: createCrewPage(ask), map: createMapPage(map)}
     bar = tabs(PAGES, {value: last, change: show})
     parts = {clock: numeral('0:00'), spree: make('b'), late: make('b'), ping: dial({size: 54})}
-    const pinger = make('button', 'c-ping', [
-      parts.ping,
-      {html: icon('ping')},
-      make('span', '', 'Ping'),
-      make('span', 'dw-key', ask.keyFor('ping')),
-    ])
+    const pinger = make('button', 'c-ping', [parts.ping, {html: icon('ping')}, make('span', '', 'Ping')])
     pinger.type = 'button'
     pinger.addEventListener('click', () => ask.act('ping'))
     const facts = make('div', 'c-facts', [
@@ -76,7 +71,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     parts.pinger = pinger
   }
   const hints = () => [
-    make('span', '', [make('span', 'dw-key', 'Q'), ' next page']),
+    make('span', '', [make('span', 'dw-key', ask.keyFor('ping')), ' next page']),
     make('span', '', [make('span', 'dw-key', ask.keyFor('use')), ' choose']),
     make('span', '', [make('span', 'dw-key', ask.keyFor('cuff')), ' put away']),
   ]
@@ -169,7 +164,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     /** An action from the keys or the pad; true when the cuff took it. */
     act(a) {
       if (!focus) return false
-      if (a === 'next') return (bar.dw.step(1), true)
+      if (a === 'next' || a === 'ping') return (bar.dw.step(1), true)
       const n = /^choice(\d)$/.exec(a)
       if (n) return (last === 'orders' && pages.orders.pick(+n[1] - 1), true)
       return focus.act(a === 'use' ? 'ok' : a)
