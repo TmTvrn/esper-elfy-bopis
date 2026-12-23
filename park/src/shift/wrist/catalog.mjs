@@ -8,7 +8,7 @@ const css = `
 .dw-catalog{display:grid;place-items:center;padding:calc(22*var(--u))}.dw-catalog>.dw-pane{width:min(calc(1130*var(--u)),100%);height:calc(100dvh - 44*var(--u));display:flex;flex-direction:column;gap:calc(10*var(--u));animation:dwin var(--open) both}
 .dw-catalog .top{display:flex;align-items:baseline;gap:calc(16*var(--u))}.dw-catalog .top .n{margin-left:auto;font-size:calc(20*var(--t))}
 .dw-catalog .all{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(116*var(--u)),1fr));gap:calc(9*var(--u));align-content:start}
-.dew .c-toy{display:grid;place-items:center;aspect-ratio:1;padding:12%}.c-toy img{max-width:100%;max-height:100%;filter:drop-shadow(0 4px 3px #0b244055)}.c-toy.new{opacity:.75}.c-toy.new img{filter:brightness(0) opacity(.2)}.dw-night .c-toy.new img{filter:brightness(0) invert(1) opacity(.25)}
+.dew .c-toy{display:grid;place-items:center;height:calc(120*var(--u));padding:calc(13*var(--u))}.c-toy img{max-width:100%;max-height:100%;filter:drop-shadow(0 4px 3px #0b244055)}.c-toy.new{opacity:.75}.c-toy.new img{filter:brightness(0) opacity(.2)}.dw-night .c-toy.new img{filter:brightness(0) invert(1) opacity(.25)}
 .c-toy .times{position:absolute;right:6%;bottom:5%;font:600 calc(13*var(--t)) Fredoka,system-ui;color:var(--dim)}
 .dw-catalog .foot{display:flex;align-items:center;gap:calc(14*var(--u));min-height:calc(48*var(--u))}.dw-catalog .foot h3{flex:1}`
 const read = () => {

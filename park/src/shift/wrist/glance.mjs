@@ -45,7 +45,8 @@ export function createGlance({keyFor, still, sonar, hour, act = () => {}}) {
     view = day.view()
     root.dw.light()
     for (const p of pieces) p.read?.(view)
-    const p = view.prompt,
+    // At speed the middle of the picture belongs to the road.
+    const p = view.drive.speed > 2.2 ? null : view.prompt,
       now = p ? p.verb + '|' + p.text : ''
     if (now !== said) {
       said = now

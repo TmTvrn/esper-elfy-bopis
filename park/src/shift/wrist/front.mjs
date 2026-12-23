@@ -79,8 +79,14 @@ export function createFront(kit, pages = {}) {
     }
     if (peek) return
     if (id !== 'room') return start(id)
-    me.hide()
-    action('room')
+    action('room') // it takes the menu down itself
+    if (!home) return
+    modal({
+      title: 'The room is locked',
+      text: 'Somebody is still painting it. Try again soon.',
+      choices: [{label: 'Fine', press: () => home?.above(false)}],
+    })
+    return 'above'
   }
   const unlock = () => sounds.unlock()
   const me = {

@@ -51,4 +51,7 @@ Sizes in your CSS: `calc(12*var(--u))` for space, `calc(16*var(--t))` for words 
 
 ## The files
 
-`index.mjs` is the part of a day. `glance.mjs` is what is on glass in play, with one file for each instrument (`sun-arc score tote-pods curb charge-tube notes sonar`). `cuff.mjs` is the device raised, with its pages in `cuff-*.mjs`. `front.mjs` and `home/` are the menu outside a day, `result.mjs` the end of one.
+- `index.mjs` is the part of a day. `kit.parts.wrist` gives `up`, `raise(page)`, `lower()` and `hide(on)`, which clears the glass for a scene of your own.
+- `glance.mjs` is what is on glass in play, with one file for each instrument: `sun-arc score tote-pods curb charge-tube palm notes sonar`. At speed the middle stays empty.
+- `cuff.mjs` is the device raised, `cuff-body.mjs` its skin (lobes, stem and lean are a table at the top), and `cuff-orders`, `cuff-map` and `cuff-people` its pages.
+- `home.mjs` is the cuff outside a day: `front.mjs` with `home/` is the menu, `result.mjs` the end of a day. `settings-screen.mjs` and `catalog.mjs` open above the menu.
