@@ -1,7 +1,7 @@
 // The models of the crowd: seven small travellers, each as an adult and a child, plus the same folk in crew uniform.
 // Each pose is one model in the prop kit, called guest_<species>_<age>_<pose> or crew_<role>_<pose>.
 import * as T from 'three'
-import {define, geometry, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {builder, define, geometry, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import './person-shaders.mjs' // every person needs the shaders that read its flags
 
 export const STRIDE = {}
@@ -1120,6 +1120,13 @@ function figure(b, sp, age, pose, uni) {
     arm(-1, P(0.3), 0.9)
   }
   return {list: S.list, stride: strides}
+}
+
+/** One adult guest as loose geometry with the triangle ranges of head, arms and legs, for a figure that moves its parts. */
+export function sculptFigure(sp, pose = 'stand') {
+  const b = builder(),
+    {list} = figure(b, sp, 'adult', pose, false)
+  return {...b.done(false), list, body: BODY[sp], look: bySp[sp]}
 }
 
 export const GUEST_POSES = {
