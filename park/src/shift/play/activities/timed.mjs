@@ -68,7 +68,7 @@ export function createTimedActivity(env, {course, vehicle, stampAt, seal, ground
       else if (run.penalty) lines.push(`${run.penalty} s for missed gates`)
       if (run.ground > 0.2) lines.push(`${run.bonus.toFixed(1)} s back off the rails`)
       if (!stamp && !kept.record.stamp) lines.push(`Under ${seconds(stampAt)} earns a stamp`)
-      env.result({title: course.name, big: seconds(time), lines, seal: kept.newStamp ? seal : null, cheer: kept.isBest})
+      env.result({title: course.name, big: time.toFixed(1), unit: 's', lines, seal: kept.newStamp ? seal : null, cheer: kept.isBest})
     }
   }
   return {

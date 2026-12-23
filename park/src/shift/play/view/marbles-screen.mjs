@@ -13,13 +13,16 @@ const CSS = `
 .pl-marbles .left{display:flex;gap:var(--s-8);margin-top:var(--s-6)}
 .pl-marbles .left i{width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 24%,var(--frost));box-shadow:0 0 0 1.5px var(--rim-b)}
 .pl-marbles .left i.gone{background:var(--well);opacity:.6}
-.pl-marbles .side p:last-of-type{margin-top:auto;text-wrap:pretty}
+.pl-marbles .side p{margin-top:var(--s-8);text-wrap:pretty}
+.pl-marbles .side .score{margin-block:auto}
+.pl-marbles .side .score .fact{font:var(--f-body)}
 .pl-marbles .side .dw-button{margin-top:var(--s-8)}
-@media (max-height:500px){.pl-marbles .side{width:calc(212*var(--t));padding-top:0}.pl-marbles h2{font:var(--f-label)}.pl-marbles .fact{display:flex;justify-content:space-between;align-items:center}.pl-marbles .left{margin:0}.pl-marbles .big .dw-num{font:var(--f-hero)}}
+@media (max-height:500px){.pl-marbles .side{width:calc(212*var(--t));padding-top:0}.pl-marbles h2{font:var(--f-label)}.pl-marbles .fact:has(.left){display:flex;justify-content:space-between;align-items:center}.pl-marbles .left{margin:0}.pl-marbles .big .dw-num{font:var(--f-sign)}}
 @media (max-aspect-ratio:4/5){.pl-marbles .pl-plate{flex-direction:column;padding:var(--s-24)}.pl-marbles canvas{height:auto;width:min(80vw,56dvh)}.pl-marbles .side{width:auto}}
 `
 
-export function createMarblesScreen(on) {
+/** on('press'): a marble is let go. best: the most points so far, if there are any. */
+export function createMarblesScreen(on, {best} = {}) {
   const canvas = Object.assign(make('canvas'), {width: FIELD.w * S, height: FIELD.h * S}),
     score = numeral('0'),
     beads = Array.from({length: FIELD.marbles}, () => make('i')),
@@ -28,7 +31,16 @@ export function createMarblesScreen(on) {
     glass = createGlass({
       where: 'mid',
       field: canvas,
-      inside: [make('h2', '', 'Moon Marbles'), make('div', 'fact', ['Score', make('div', 'big', score)]), make('div', 'fact', ['Marbles', left]), hint],
+      // what it is and how it goes, then the score in the middle, then the marbles beside the button that lets them go
+      inside: [
+        make('div', '', [make('h2', '', 'Moon Marbles'), hint]),
+        make('div', 'score', [
+          make('div', 'fact', 'Score'),
+          make('div', 'big', [score, make('span', 'unit', 'points')]),
+          best != null && make('div', 'fact', `Best ${best} points`),
+        ]),
+        make('div', 'fact', ['Marbles', left]),
+      ],
       word: 'Drop',
       key: 'E',
       press: () => on('press'),

@@ -2,12 +2,11 @@
 import {addPlayStyle} from './play-style.mjs'
 import {createEndCard} from './end-card.mjs'
 import {createRunPlate} from './run-plate.mjs'
-import {calm, createSurface, icon, list as rowsOf, make, meter, numeral, place, pod, row} from '../../wrist/kit.mjs'
+import {button, calm, createSurface, icon, list as rowsOf, make, meter, numeral, place, pod, row} from '../../wrist/kit.mjs'
 
-/** 75.4 -> '1:15.4', 9.2 -> '9.2' */
-export const seconds = t => (t < 60 ? t.toFixed(1) : `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`)
+/** Every time of a break is seconds with one decimal and its unit: 75.42 -> '75.4 s'. */
+export const seconds = t => t.toFixed(1) + ' s'
 const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
-export const shown = (spot, v) => (v == null ? '' : spot.unit === 's' ? seconds(v) : String(v))
 
 /** on(word): a button was pressed: 'spot:board', 'back', 'again', 'done'. */
 export function createPlayCard(on) {
@@ -16,14 +15,18 @@ export function createPlayCard(on) {
   const time = numeral('0:00'),
     watch = pod(time, {cls: 'clock', tag: 'span', flat: true}),
     bar = meter({tone: 'good', label: 'How much of the break is left'}),
+    heading = make('div', 'heading', 'Your best'),
     games = rowsOf([]),
-    list = pod([make('div', 'head', [make('h3', '', 'Lunch break'), watch]), bar, games], {shape: 'pane', cls: 'pl-slip', lift: 2}),
+    leave = button({label: 'Clock back in', key: 'F', cls: 'leave'}),
+    list = pod([make('div', 'head', [make('h3', '', 'Lunch break'), watch]), bar, heading, games, leave], {shape: 'pane', cls: 'pl-slip', lift: 2}),
     words = make('span'),
     say = pod(words, {cls: 'dw-pod pl-say', lift: 2}),
     lights = pod([make('i'), make('i'), make('i')], {cls: 'pl-lights', lift: 2}),
     end = createEndCard(on),
     plate = createRunPlate()
   over.append(lights)
+  leave.dataset.do = 'back'
+  leave.tabIndex = -1
   for (const e of [list, say, lights]) e.hidden = true
   // The slip and the line under the clock take a place among the cuff's glass, so nothing lies on anything else.
   const leaves = [[list, 'task'], [say, 'banner']].map(([node, at]) => place(at, node))
@@ -56,15 +59,20 @@ export function createPlayCard(on) {
       const now = JSON.stringify([v.back, v.rows.map(r => [r.spot.id, r.best, r.stamp, r.key])])
       if (now === built) return
       built = now
+      heading.hidden = v.rows.every(r => r.best == null)
+      leave.querySelector('.dw-key').textContent = v.back
       games.replaceChildren(
         ...v.rows.map(({spot, best, stamp, key}) =>
           line('spot:' + spot.id, key, {
             title: spot.name,
             text: spot.where,
-            end: best != null && [stamp && {html: icon('star')}, make('b', '', shown(spot, best)), make('small', '', 'best')],
+            end: best != null && [
+              stamp && {html: icon('star')},
+              make('b', '', spot.unit === 's' ? best.toFixed(1) : String(best)),
+              make('small', spot.unit, spot.unit),
+            ],
           }),
         ),
-        line('back', v.back, {title: 'Clock back in', quiet: true}),
       )
     },
     say(text, seconds = 0) {

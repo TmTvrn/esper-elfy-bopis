@@ -109,15 +109,18 @@ const HELLO = {
     'One more order? It is always one more order.',
   ],
 }
-const BOOT = 1.9, // seconds from the first word to the open sky
+const LONG = 1.9, // seconds from the first word to the open sky, the first time
+  SHORT = 0.9, // and later
   LAUNCH = 0.62 // seconds a pod takes to swallow the page
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 
 /**
  * open(id): a pod was chosen. leave(): back to the tour. week(): {day: 0..4, writeUps, done} for the seeds on the first pod.
+ * boot: 'long' the first time, 'short' on a later visit, false when the cuff is already awake. Nobody has to wait for either.
  * tags: {id: words}, small notes on pods, for example a best score. off: ids that cannot be chosen yet.
  */
-export function createHome({open, leave, week = () => ({day: 0}), tags = () => ({}), off = () => [], hour, boot = true}) {
+export function createHome({open, leave, week = () => ({day: 0}), tags = () => ({}), off = () => [], hour, boot = 'long'}) {
+  const BOOT = boot === 'short' ? SHORT : LONG
   addCss('dw-home-css', homeCss)
   const now = new Date(),
     h = hour ?? now.getHours() + now.getMinutes() / 60,
@@ -227,7 +230,7 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
     if (waits === caption.classList.contains('waits')) return
     caption.classList.toggle('waits', waits)
     // They can all be opened now. Whoever has not chosen yet starts with the week.
-    if (!waits && !chose && focus && waking >= BOOT) focus.to(pods[0].e, {silent: true})
+    if (!waits && !chose && focus) focus.to(pods[0].e, {silent: true})
   }
   const firstOpen = () => (pods.find(p => !p.e.disabled) || pods[0]).e
   function layout() {
@@ -261,7 +264,7 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
       p.name.style.left = p.box.x + p.box.w * p.hang[0] + 'px'
       // A score hangs at the upper right corner, where the glass turns.
       if (p.note) Object.assign(p.note.style, {left: p.box.x + p.box.w * 0.36 + 'px', top: p.box.y - p.box.h * 0.45 + 'px'})
-      p.name.style.top = Math.min(p.box.y + p.box.h / 2, foot - 10 - p.name.offsetHeight / 2) + 'px'
+      p.name.style.top = Math.min(p.box.y + p.box.h / 2, foot - (p.i ? 10 : 18) - p.name.offsetHeight / 2) + 'px'
     }
   }
   let t = 0,
@@ -284,7 +287,7 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
     if (mid) face.look(((mid.x / el.clientWidth) * 2 - 1) * 0.9 - 0.6, 0.8)
   }
   function launch(p) {
-    if (going || waking < BOOT * 0.8) return
+    if (going) return
     // Pages that open above the menu do not swallow it.
     if (open(p.id, {peek: true}) === 'above') return
     going = {p, at: 0}
@@ -293,7 +296,6 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
     voice('launch')
   }
   focus = createFocus(el, {back: () => (leave(), true), shape: null})
-  focus.quiet(waking < BOOT)
   el.addEventListener('dw:lit', e => {
     const p = pods.find(p => p.e === e.target)
     for (const q of pods) q.lit.to = q === p && !asked ? 1 : 0
@@ -303,12 +305,14 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
     if (!still) p.swing.v += p.hang[1] > 0 ? -60 : 60
   })
   // A press while it wakes: straight to the open sky.
+  let awake = waking >= BOOT // what wakes it is not yet a choice
   const skip = e => {
+    awake = waking >= BOOT
     if (waking < BOOT && !e.repeat) waking = BOOT - 0.001
   }
   const looks = e => {
     if (e.type === 'keydown' || e.type === 'pointerdown') {
-      chose = waking >= BOOT
+      chose = chose || awake
       caption.classList.toggle('chose', chose)
     }
     if (e.clientX != null) pointer = e.pointerType === 'touch' ? null : [e.clientX, e.clientY]
@@ -329,10 +333,6 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
       if (waking >= BOOT * 0.62 && el.classList.contains('asleep')) {
         el.classList.remove('asleep')
       }
-      if (waking >= BOOT) {
-        focus.quiet(false)
-        focus.to(firstOpen(), {silent: true})
-      }
     }
     const from = (waking - BOOT * 0.55) / 0.07
     for (const p of pods) {
@@ -342,7 +342,7 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
       p.push.step(dt)
       // A present: it arrives in milky glass and clears from the middle. What cannot be opened yet stays wrapped.
       p.open.to = p.size.at > 0.6 && !p.e.disabled ? 1 : 0
-      still ? p.open.jump(p.open.to) : p.open.step(dt * 0.7)
+      still ? p.open.jump(p.open.to) : p.open.step(dt * (boot === 'long' ? 0.8 : 1.8))
       p.swing.to = p.hang[1]
       still ? p.swing.jump(p.hang[1]) : p.swing.step(dt)
       if ((p.touch[2] += dt / 0.7) > 9) p.touch[2] = 9
@@ -406,8 +406,11 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
       going.at += real
       if (going.at > LAUNCH * 1.35) {
         const id = going.p.id
-        stop()
-        return (open(id), false)
+        if (open(id) !== 'above') return false
+        // It could not be entered: the pods come back.
+        going = null
+        el.classList.remove('leaving')
+        for (const p of pods) p.size.jump(0)
       }
     }
     if (frame % 2) face.step(dt * 2)
@@ -427,10 +430,9 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
   if (waking < BOOT) {
     el.classList.add('asleep')
     voice('open')
-  } else {
-    word.remove()
-    focus.to(firstOpen(), {silent: true})
-  }
+  } else word.remove()
+  // The keys work from the first moment, also before the sky is open.
+  focus.to(firstOpen(), {silent: true})
   return {
     el,
     /** The hour it shows, for what opens above it. */

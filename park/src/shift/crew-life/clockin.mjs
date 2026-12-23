@@ -1,6 +1,6 @@
 // Seven thirty in the crew hall: who is in and who is not, Ottaline's two lines, the cuff on its stand, a cart to choose.
 import * as T from 'three'
-import {openScreen, pane, pod, make, button, badge, dress, voice, showMore, addCss} from '../wrist/kit.mjs'
+import {openScreen, pane, pod, make, button, badge, drop, dress, voice, showMore, addCss} from '../wrist/kit.mjs'
 import {PEOPLE, IDS} from './people.mjs'
 import {BRIEF} from './lines-manager.mjs'
 import {AWAY, CARTS, ROSTER} from './lines-clockin.mjs'
@@ -20,12 +20,12 @@ const CSS = `
 .cl-brief{padding:var(--s-12) var(--s-20)}
 .cl-carts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8);margin-top:var(--s-8)}
 .cl-pick{font:var(--f-label)}
-.cl-cart{padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));min-height:var(--touch)}
+.cl-cart{display:flex;align-items:center;gap:var(--s-8);padding:var(--s-8) var(--s-16) calc(var(--s-8) + var(--sink));min-height:var(--touch)}
 .cl-cart b,.cl-cart small{display:block}.cl-cart b{font:var(--f-small)}
 @media(pointer:coarse){.cl-roster .dw-key{display:none}}
-@media(max-height:520px){.cl-roster{width:min(calc(640px + 60px*(var(--size) - 1)),78vw);padding:var(--s-20) var(--s-32)}.cl-roster .cl-page{gap:var(--s-16)}.cl-roster .dw-actions{margin-top:var(--s-12)}
+@media(max-height:520px){.cl-roster{width:min(calc(676px + 60px*(var(--size) - 1)),81vw);padding:var(--s-20) var(--s-32)}.cl-roster .cl-page{gap:var(--s-16)}.cl-roster .dw-actions{margin-top:var(--s-12)}
 .cl-people{grid-template-columns:repeat(3,auto);justify-content:space-between;margin-top:var(--s-8);gap:var(--s-8) var(--s-12)}.cl-who img{width:40px;height:40px}.cl-who .dw-badge{top:8px;left:-6px}
-.cl-brief{padding-block:var(--s-8)}.cl-pick{display:none}.cl-carts{grid-template-columns:repeat(4,auto);margin:0}.cl-cart{padding-inline:var(--s-20)}}
+.cl-brief{padding-block:var(--s-8)}.cl-pick{display:none}.cl-carts{grid-template-columns:repeat(4,auto);margin:0}.cl-cart{padding-inline:var(--s-12);gap:var(--s-6)}}
 @media(max-width:700px){.cl-roster{inset:auto var(--s-8) var(--s-8);width:auto;max-height:66dvh}.cl-people{grid-template-columns:1fr 1fr}.cl-carts{grid-template-columns:1fr 1fr}}
 `
 const EYE = {x: -50.2, y: 1.85, z: 25.4},
@@ -115,8 +115,9 @@ export function createClockIn({kit, crew}) {
     let cart = 0
     // each cart says what it is like, so nobody has to try them all
     const carts = CARTS.map((c, i) => {
-        const b = make('button', 'cl-cart', [make('b', '', c.name), make('small', '', c.note)])
+        const b = make('button', 'cl-cart', [drop(), make('div', '', [make('b', '', c.name), make('small', '', c.note)])])
         b.type = 'button'
+        b.setAttribute('role', 'radio')
         dress(b, {shape: 'slab'})
         b.addEventListener('click', () => {
           voice('toggle')
@@ -127,11 +128,14 @@ export function createClockIn({kit, crew}) {
       choose = i => {
         cart = i
         carts.forEach((b, j) => {
-          b.setAttribute('aria-pressed', i === j)
+          b.setAttribute('aria-checked', i === j)
           b.classList.toggle('dw-chosen', i === j)
         })
       }
     choose(0)
+    const picks = make('div', 'cl-carts', carts)
+    picks.setAttribute('role', 'radiogroup')
+    picks.setAttribute('aria-label', ROSTER.cart)
     const person = s => {
       const img = make('img')
       img.src = faces[s.id]
@@ -148,7 +152,7 @@ export function createClockIn({kit, crew}) {
           make('div', 'cl-page', [
             make('div', '', [make('h2', '', `${view.week.name}. ${ROSTER.title}`), make('div', 'cl-people', staff.map(person))]),
             pod(two.map(t => make('p', '', t)), {shape: 'drop', cls: 'cl-brief', flat: true}),
-            make('div', '', [make('div', 'cl-pick', ROSTER.cart), make('div', 'cl-carts', carts)]),
+            make('div', '', [make('div', 'cl-pick', ROSTER.cart), picks]),
           ]),
         ),
         make('div', 'dw-actions', go),

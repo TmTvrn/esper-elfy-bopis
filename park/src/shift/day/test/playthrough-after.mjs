@@ -35,7 +35,7 @@ export default async function after(player) {
   await player.wait(1)
   await office(player, 'office')
   await player.shot('result', 4)
-  await player.press('^Home')
+  await player.press('^Go home')
   await player.shot('home', 3)
   console.log('home', JSON.stringify(await what(player)))
   await player.press('^Practice')

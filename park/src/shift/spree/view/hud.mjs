@@ -11,7 +11,7 @@ export function createSpreeHud({touch, reach}) {
   const root = createSurface({cls: 'spr' + (touch ? ' touch' : '')})
   addCss('spr-css', CSS) // after the kit's own rules, which it adds to
   const time = numeral('0.0'),
-    clock = pod([make('small', '', 'Closing time'), make('div', 'big', time)], {cls: 'spr-plate spr-clock', lift: 2}),
+    clock = pod([make('small', '', 'Closing time'), make('div', 'big', [time, 's'])], {cls: 'spr-plate spr-clock', lift: 2}),
     full = numeral('0'),
     banked = numeral('0'),
     cart = numeral('0'),

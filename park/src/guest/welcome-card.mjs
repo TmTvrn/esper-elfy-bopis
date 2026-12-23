@@ -185,6 +185,16 @@ export function createWelcomeCard({page, park, cam, views, choose, state, query,
     attributes: true,
     attributeFilter: ['open'],
   })
+  // A shift or the film can also start without the card's own buttons. They have the camera by then, so the card only steps aside.
+  new MutationObserver(() => {
+    if (!card.open || !['working', 'film'].some(c => document.body.classList.contains(c))) return
+    if (titled) {
+      titled = false
+      stopTurn()
+      aside(0)
+    }
+    shutCard()
+  }).observe(document.body, {attributes: true, attributeFilter: ['class']})
   byId('walk').onclick = glide
   byId('go-shift').onclick = () => {
     card.close()
