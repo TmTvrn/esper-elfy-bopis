@@ -53,7 +53,8 @@ export const freshRide = (vehicle = 'foot', heading = 0) => ({
   pressed: false, // nose against something, nearly standing
   jam: 0, // seconds without room to move
   from: null,
-  was: {heading, slip: 0, lean: 0, height: 0},
+  was: {heading, slip: 0, lean: 0}, // the step before, for drawing in between
+  at0: [1e9, 1e9],
 })
 
 /** The vehicle's numbers with this load on it, worked out once for each load. */

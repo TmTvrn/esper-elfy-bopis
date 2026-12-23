@@ -46,7 +46,8 @@ export function createDriver(world) {
     ride.load = clamp(ctx.load || 0, 0, 1)
     ride.wheel = clamp(ctx.damage?.wheel || 0, 0, 1)
     ride.carried = 0
-    ride.was = {heading: ride.heading, slip: ride.slip, lean: ride.lean, height: ride.height}
+    ride.was = {heading: ride.heading, slip: ride.slip, lean: ride.lean}
+    ride.at0 = [me.x, me.z]
     if (input.bell) tell('bell', {})
     if (VEHICLES[vehicle]?.pushed) footOnTheRail(me, input, ride)
     if (ride.on) go(me, input, dt, ctx, contacts)
@@ -76,8 +77,8 @@ export function createDriver(world) {
       ride.on = false
       endDrift(ride, tell)
       if (ride.onLine) tell('line', {on: false, id: ride.lineId})
-      const {heading, load, wheel, from, was, carried} = ride
-      Object.assign(ride, freshRide('cart', heading), {load, wheel, from, was, carried})
+      const {heading, load, wheel, from, was, at0, carried} = ride
+      Object.assign(ride, freshRide('cart', heading), {load, wheel, from, was, at0, carried})
       me.swing = clamp(turn(me.yaw, heading), -0.9, 0.9)
     }
   }
