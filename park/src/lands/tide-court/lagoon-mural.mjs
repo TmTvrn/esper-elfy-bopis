@@ -4,7 +4,7 @@ import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
 const X0=-35.35, X1=-26.05, Z=52.06, W=X1-X0, SEA=['#1d2f6f','#1f5f9c','#1fa0b8','#4fd6c8','#b8f5e0'], SKY=['#3a1f66','#7a2f8f','#e0528f','#ff9a5c','#ffd98a']
 const noise=i=>{const v=Math.sin(i*47.3+5.1)*43758.5;return v-Math.floor(v)}
-export function mural(b){
+function mural(b){
  // Seen from the north, so u runs from the viewer's left (east end) to the right (west end).
  b.at((X0+X1)/2,.08,Z,PI,()=>{
   const flat=(pts,d,c,o={})=>b.slab(pts,.02,0,0,-d,{c,...o}), H=4.55, done=-W/2+2.3      // left of `done` the paint has not reached yet

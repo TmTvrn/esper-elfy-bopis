@@ -8,7 +8,7 @@ import {star} from '../star-post/post-office.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
-const Y=.08, [CU,DK]=LANDS.pipe.metal, PALE=mix(CU,'#ffffff',.3), IRON='#2c2838', INK='#1b1633', CREAM='#fff2d4', GOO='#b4f53a', JADE='#3fd6a4', AQUA='#5cf0e4', WARM='#ffe39a', RED='#e8482f', ROSE='#ff5c8a', [SM]=LANDS.star.metal
+const Y=.08, [CU,DK]=LANDS.pipe.metal, PALE=mix(CU,'#ffffff',.3), INK='#1b1633', CREAM='#fff2d4', GOO='#b4f53a', JADE='#3fd6a4', AQUA='#5cf0e4', WARM='#ffe39a', RED='#e8482f', ROSE='#ff5c8a', [SM]=LANDS.star.metal
 const FROM=-2.2, SWEEP=4.4   // the needle runs from lower left over the top to lower right
 const on=(r,t)=>{const a=FROM+SWEEP*t;return [r*sin(a),r*cos(a)]}
 // A dial of radius r at the present origin, seen from the front (-z).

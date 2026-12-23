@@ -27,7 +27,7 @@ const PI=Math.PI
 const F=ctx.D.levels['0']+.08
 
 // ---- palette ---------------------------------------------------------------------------------------------------------
-const PEARL='#f2f8ee', JADE='#1f7f74', JADE2='#2a9d8c', WATER='#3fd4b4', DEEP='#1ba08f', SHALLOW='#93edd2', SAND='#e9ddb4',
+const PEARL='#f2f8ee', JADE='#1f7f74', JADE2='#2a9d8c', WATER='#3fd4b4', SHALLOW='#93edd2',
  CORAL='#ff7f8f', PINK='#ff9dbb', PEACH='#ffbf8a', AMBER='#ffc766', INDIGO='#2b3aa0', GOLD='#ffc83d', TEAL='#2fc7cf', MINT='#8cf0e0', PLUM='#3b2a5a'
 
 // ---- table geometry ----------------------------------------------------------------------------------------------------

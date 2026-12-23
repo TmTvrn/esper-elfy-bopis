@@ -1,6 +1,6 @@
 // The things people rely on. Part 1 keeps one ivory body in every land so guests know it at once; the crest on top and
 // the trim change with the land. Part 2 is the crew's tools and the stock flow, one design each in crew and under colours.
-import {define,place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {define,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {mapBack} from '../style/map-board-evenings.mjs'
 
@@ -203,7 +203,6 @@ function map(k){const L=LANDS[k],FRAME=shade(L.wall[1]),BACK=shade(L.wall[0]);de
  for(const s of[-1,1])run(b,[[s*.74,.66,.0],[s*.74,.76,-.2]],.02,STEEL2,5)
  crest(b,k,0,2.185,0,.9)})}
 
-export const ARM_PANEL={w:.86,h:.17,x:.66,y:0,z:-.031}
 function post(k){const L=LANDS[k];define('post_'+k,b=>{
  b.lathe([[.22,0],[.23,.07],[.13,.13],[.1,.3],[.07,.38]],0,0,0,{c:BASE,n:8})
  b.lathe([[.058,.36],[.048,2.98],[.06,3.02]],0,0,0,{c:BODY,n:8})
@@ -298,7 +297,6 @@ function lightSwitch(k){const L=LANDS[k];define('switch_'+k,b=>{
  for(let i=0;i<5;i++)quad(b,[-.27+i*.115,.905,-.193],[-.22+i*.115,.905,-.193],[-.19+i*.115,.955,-.193],[-.24+i*.115,.955,-.193],YELLOW)
  crest(b,k,0,1.885,-.09,.62)})}
 
-export const USE_LANDS=['water','wash','tray','clock','map','post','arm','safety','aed','cartbay','bell','switch']
 for(const k of Object.keys(LANDS)){water(k);wash(k);tray(k);clock(k);map(k);post(k);safety(k);safety(k,true);cartbay(k);bell(k);lightSwitch(k)}
 
 // ---------- part 2: crew tools and stock flow
@@ -559,22 +557,4 @@ function pallet(b){
  for(const x of[-.53,0,.53])box(b,.13,.022,1.0,x,.11,0,WOOD2)
  for(const z of[-.44,-.22,0,.22,.44])C(b,1.2,.028,.13,0,.135,z,WOOD,{r:.007})
 }
-export const CREW_TOOLS=Object.keys(TOOLS)
 for(const [n,f] of Object.entries(TOOLS))define(n,f)
-
-// ---------- review sheet: part 1 in four lands (rows from z=0), part 2 in rows from x=40
-export function sheet(){
- define('use_person',b=>{b.lathe([[.001,0],[.17,0],[.19,.9],[.23,1.25],[.08,1.45]],0,0,0,{c:'#8a86a0',n:8});b.ball(.14,0,1.57,0,{c:'#a8a4bc'})})
- const row=[['water',-7.4],['wash',-5.4],['tray',-3.2],['clock',-1.4],['map',.4],['post',2.2],['safety',4.3],['aed',5.6],['bell',6.7],['cartbay',8.6],['switch',10.8]]
- ;['tide','pipe','market','cloud'].forEach((k,j)=>{const z=j*7
-  for(const [n,x] of row){place(n+'_'+k,'0',x,0,z,0)
-   if(n==='post'){place('arm_'+k,'0',x,2.7,z,0);place('arm_'+k,'0',x,2.4,z,PI)}}
-  place('use_person','0',-8.9,0,z,0)})
- Object.keys(LANDS).forEach((k,i)=>{place('water_'+k,'0',20+(i%7)*1.7,0,Math.floor(i/7)*2.4-30,0);place('post_'+k,'0',20+(i%7)*1.7,0,Math.floor(i/7)*2.4-29,0)})
- const R=[['cart','cartrow','basketstack','pickcart','tote','totestack','ticket'],
-  ['restock','rollcage','palletempty','pallet_a','pallet_b','pallet_c','pallettruck'],
-  ['cartonstack','bale','baler','mopset','wetsign','cleancart','stepladder'],
-  ['scanner','radiorack','noticeboard','packbench','stagerack']]
- const X=[[0,1.3,2.8,4.3,5.6,6.7,7.9],[0,1.6,3.2,4.8,6.4,8,9.4],[0,1.5,3.2,4.7,5.8,7,8.4],[0,1.2,2.8,5.1,7.8]]
- R.forEach((r,j)=>{r.forEach((n,i)=>place(n,'0',40+X[j][i],0,j*3.2,0));place('use_person','0',38.7,0,j*3.2,0)})
-}

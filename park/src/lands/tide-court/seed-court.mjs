@@ -2,10 +2,6 @@
 // direction arrows and service fixtures. Distances in plan metres.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
-import m11FriezeBaseUrl from '../../../assets/materials/seed-court/m11-seed-frieze-base-512x256.webp?inline'
-import m11FriezeNormUrl from '../../../assets/materials/seed-court/m11-seed-frieze-normal-gl-256x128.webp?inline'
-import m11StrawFieldUrl from '../../../assets/materials/seed-court/m11-straw-field-256.webp?inline'
-import {requestRedraw} from '../../core/redraw.mjs'
 
 export function seedCourt(){
  const sides=[-1,1], gold='#ffa63d', sun='#fff3a4', bronze='#ad5030', ink='#211632', plum='#56265c',
@@ -321,97 +317,11 @@ export function seedCourt(){
  }
  face(9,45.55)
  // In the park the wall is a low planter back, so the court sees the street and the Switchyard behind it.
- const low=!!ctx.P.streets
- if(low){surface(5.99,.01,1.36,.004,['#49234e','#673165','#85457a','#6d3b72','#4b2955'],12,2);plate(0,.68,-.1,5.99,1.36,.19,'#4a2856',.03,plum);plate(0,1.4,-.08,6.1,.1,.34,gold,.03,sun)}
- else surface(5.99,.01,4.29,.004,['#49234e','#673165','#85457a','#6d3b72','#4b2955'],12,7)
- for(const [y,h,c] of [[.18,.158,plum],[1.42,.064,gold],[3.34,.098,gold],[4.236,.118,bronze]]){
-   if(low&&y>1.3)continue
-   plate(0,y,.046,5.985,h,.045,c,.018,sun)
- }
+ surface(5.99,.01,1.36,.004,['#49234e','#673165','#85457a','#6d3b72','#4b2955'],12,2);plate(0,.68,-.1,5.99,1.36,.19,'#4a2856',.03,plum);plate(0,1.4,-.08,6.1,.1,.34,gold,.03,sun)
+ plate(0,.18,.046,5.985,.158,.045,plum,.018,sun)
  // Recessed dark-aubergine seating alcove so family silhouettes pop crisply
  face(7.67,45.55)
  plate(0,.91,.041,3.34,1.18,.025,'#35153c',.08,plum)
- if(!low)for(const s of sides){
-   plate(s*1.63,2.38,.045,.07,1.9,.042,gold,.015,sun)
-   // Upper frieze structural ribs framing the central 1.56m x 0.778m (2:1) M11 bay
-   plate(s*1.63,3.783,.045,.07,.79,.042,gold,.015,sun)
-   plate(s*.815,3.783,.045,.07,.79,.042,gold,.015,sun)
- }
- // M11 (#146): Carved purple-opal & gold seed frieze — one fitted 2:1 repeat recessed
- // 34 mm behind the gold transom/cornice rails & ribs, 8 mm proud of base wall (x∈[6.89,8.45], y∈[3.394,4.172]).
- if(!low){const loader=new T.TextureLoader()
-  const friezeTex=(url,cs)=>{
-    const t=loader.load(url,requestRedraw)
-    t.colorSpace=cs;t.wrapS=T.ClampToEdgeWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4
-    return t
-  }
-  const friezeMat=new T.MeshStandardMaterial({
-    color:'#ffffff',
-    map:friezeTex(m11FriezeBaseUrl,T.SRGBColorSpace),
-    normalMap:friezeTex(m11FriezeNormUrl,T.NoColorSpace),
-    normalScale:new T.Vector2(.55,.55),
-    roughness:.72,
-    metalness:.08,
-    emissive:'#ffffff',
-    emissiveIntensity:.48
-  })
-  friezeMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
-  friezeMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
-  const frieze=new T.Mesh(new T.PlaneGeometry(1.56,.778),friezeMat)
-  frieze.position.set(7.67,3.783,-45.562)
-  frieze.rotation.y=Math.PI
-  frieze.name='Seed Court · carved seed frieze (M11)'
-  ctx.group('details0').add(frieze)
-  // M11F (#158): Pale woven Seed Court companion field — two fitted lilac-framed straw coffer cells
-  // flanking the central M11 frieze (1:2:1 triptych: West x∈[6.075,6.820] & East x∈[8.520,9.265],
-  // y∈[3.394,4.172], z=45.560), merged into one albedo-only 256px draw with subtle vertical vertex shading.
-  const fPos=[],fNorm=[],fUv=[],fCol=[]
-  const lo=[.88,.85,.90],hi=[1,1,1],tz=-45.560,y0=3.394,y1=4.172
-  for(const [x0,x1] of [[6.075,6.820],[8.520,9.265]]){
-    const pushV=(x,y,u,v,c)=>{fPos.push(x,y,tz);fNorm.push(0,0,-1);fUv.push(u,v);fCol.push(...c)}
-    // CCW when viewed from z=-51 looking +Z -> outward normal (0,0,-1)
-    pushV(x1,y0,0,0,lo);pushV(x0,y0,1,0,lo);pushV(x0,y1,1,1,hi)
-    pushV(x1,y0,0,0,lo);pushV(x0,y1,1,1,hi);pushV(x1,y1,0,1,hi)
-  }
-  const fGeo=new T.BufferGeometry()
-  fGeo.setAttribute('position',new T.Float32BufferAttribute(fPos,3))
-  fGeo.setAttribute('normal',new T.Float32BufferAttribute(fNorm,3))
-  fGeo.setAttribute('uv',new T.Float32BufferAttribute(fUv,2))
-  fGeo.setAttribute('color',new T.Float32BufferAttribute(fCol,3))
-  const fMat=new T.MeshStandardMaterial({
-    color:'#ffffff',
-    vertexColors:true,
-    map:friezeTex(m11StrawFieldUrl,T.SRGBColorSpace),
-    roughness:.90,
-    metalness:0,
-    emissive:'#ffffff',
-    emissiveIntensity:.48
-  })
-  fMat.customProgramCacheKey=()=>'diffuse-emissive-v1'
-  fMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb;')}
-  const strawField=new T.Mesh(fGeo,fMat)
-  strawField.name='Seed Court · woven straw companion field (M11F)'
-  ctx.group('details0').add(strawField)
- }
- // Embossed golden branching tendrils, sapphire side leaves & glowing wall-gems
- if(!low)for(const s of sides){
-   for(let j=0;j<3;j++){
-     const root=[-.42+s*.03,1.457,.084],k=1.75+j*.49
-     const trace=[root,[-.42+s*.24,k-.22,.084],[-.42+s*(.65+j*.088),k,.078],[-.42+s*1.32,k+.05,.078],[-.42+s*1.98,k-.3,.072]]
-     line(trace,.044,gold,.014)
-     bevelLeaf(trace[2],[-.42+s*(1.52+.08*j),k+.48,.075],.185,'#253478',j===1?'#385bb2':'#8a47b4','#c788ff',gold,-.07*s)
-     gem(-.42+1.52*s,k+.24,.118,.062,.115,.055,sun,6)
-     star(-.42+1.52*s,k+.24,.175,.07,cream)
-   }
- }
- // Hero giant sculpted glowing golden leaf-prism relief!
- if(!low){
- bevelLeaf([-.44,1.46,.105],[-.98,3.26,.085],.33,'#30236b','#5b46a8','#a684eb',gold,.05)
- bevelLeaf([-.42,1.466,.125],[.76,3.18,.135],.52,'#a83d20','#f07e28','#ffdf6e',sun,-.03)
- bevelLeaf([-.36,1.55,.215],[.54,2.98,.235],.34,'#e86f22','#ffae33','#fff9bd',cream,.04)
- for(const [x,y] of [[-.08,2.24],[.16,2.68],[-1.12,2.16],[1.22,2.58]])star(x,y,.42,.115,cream)
- }
- // Two-tier curved inlaid plum-wood slat bench with brass nosing & armrests
  for(let i=0;i<12;i++){
    const x=-1.37+i*.247,d=.68-.079*x*x
    plate(x,.236,d-.049,.253,.395,d-.053,'#5c204e',.021,bronze)

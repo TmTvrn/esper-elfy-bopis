@@ -42,7 +42,7 @@ function frame(nx,y0,nz,phi,s=1){
 }
 
 // ---- shared bits ---------------------------------------------------------------------------------------------------
-const INK='#17121f', BONE='#fff1d6', GOLD='#e6b44a', PLUM='#5b2347', PINK='#e8446a'
+const INK='#17121f', GOLD='#e6b44a'
 function crystal(f,x,y,z,h,r,col,tip,lean=0){               // a tall violet spire from y with a bright tip
  f.K('spire',x,y+h/2,z,r,h,r,col,0,0,lean,false)
  f.K('spire',x-Math.sin(lean)*h*.4,y+h*.86,z,r*.4,h*.28,r*.4,tip,0,0,lean,true)
@@ -1024,7 +1024,6 @@ const FONT={
  N:['X...X','XX..X','X.X.X','X..XX','X...X'], S:['.XXXX','X....','.XXX.','....X','XXXX.']}
 // Per-letter monster material: [colour, bubbly?, accent]
 const MAT={M:['#6a3fb0',false,'#e8d8b0'],U:['#9ee14a',false,'#d8ff9a'],T1:['#ef6a6a',false,'#fff0e0'],A:['#ff8a2a',true,'#2f5fe0'],T2:['#e6d6aa',false,'#fff6dc'],I:['#9ee14a',false,'#d8ff9a'],O:['#2f6fe0',true,'#9fc0ff'],N:['#ef6a6a',false,'#fff0e0'],S:['#2f6fe0',true,'#9fc0ff']}
-const spare={crest:0,horns:1,spring:2,stalk:3,fin:4,bubbles:5}
 // A replacement head, authored with its socket at the local origin (y up).
 function head(f,x,y,z,kind,col,acc,sc=1){
  const {B,R,S,L,C,K}=f, p=(dx,dy,dz)=>[x+dx*sc,y+dy*sc,z+dz*sc]
@@ -1143,7 +1142,7 @@ function grinLight(child,turn,colour,fill){
 }
 
 function grinCounter(){
- const cx=ctx.P.streets?-25.25:-37.425,wall=60.4,group=ctx.groups.detailsG,stage=new T.Group()
+ const cx=-25.25,wall=60.4,group=ctx.groups.detailsG,stage=new T.Group()
  stage.position.copy(V(cx,G,wall))
  stage.rotation.y=PI // Right and forward from the guest's point of view.
  group.add(stage)
@@ -1794,35 +1793,5 @@ export default function build(){
    ctx.beam([nx-.05,L0+1.78,nz+.6*Math.sin(a)],[nx-.05,L0+1.55-.1*Math.cos(a*1.4),nz+.6*Math.sin(a)],.004,'#d8d0c0')}
   const f=frame(nx,L0+.08,nz,PI,1.3); sniffle(f)
   ctx.sign('Sniffle',nx+.2,L0+1.95,nz,.8,.2,'#2a1030',PI/2,'#d8c8ff')
- }
- familyCues()
-}
-
-// ---- C16 FAMILY ROUTE CUES (level 0): the bright bypass z 52..56 passes the Grin stair foot (x -32..-28, z 56) and the show
-// lets out through the east door (x -20, z 70..72) onto a clear lane beside the theatre wall. Two blade signs over the bypass
-// name the scary show and the straight-on family route (plates start 2.5 m up, so carts and hover traffic pass under); a calm
-// green dash line follows the lane at floor level. The release gets a blade on the theatre wall and the same dash line south.
-export function familyCues(){
- if(ctx.P.streets)return                     // the street signs carry these words now, from the plan
- ctx.group('details0')
- const GREEN='#6fd6b4', PLUMD='#2c1030'
- // bypass blades: slim pole against the plinth face, arm over the lane, double-sided plates
- for(const x of [-36.4,-23.6]){
-  ctx.put('post',x,1.5,55.86,.09,3.0,.09,'#3a2a48',0,0,0,false)
-  ctx.put('box',x,3.28,55.2,.07,.07,1.5,'#3a2a48',0,0,0,false)                      // arm over the lane
-  for(const s of [-1,1]){
-   ctx.sign('Scary show',x+s*.05,3.0,54.9,2.0,.44,'#4a1a3a',s*PI/2,'#ffd27a')
-   ctx.sign('Family route',x+s*.05,2.54,54.9,2.0,.44,'#14504a',s*PI/2,'#c2f7bf')
-  }
- }
- // floor guide: dashed green line down the middle of the bypass, 1.1 m dashes on a 2.0 m pitch, then south along the
- // theatre's east lane so the show-release path joins it
- for(let x=-38.9;x<-18.4;x+=2.0)ctx.put('box',x,.03,54.1,1.1,.05,.18,GREEN,0,0,0,true)
- for(let z=68.9;z>55;z-=2.0)ctx.put('box',-18.9,.03,z,.18,.05,1.1,GREEN,0,0,0,true)
- // release blade: bracket off the theatre east wall, just south of the exit stair, plates facing the stair foot and the lane
- ctx.put('box',-19.45,3.3,67.4,1.1,.07,.07,'#3a2a48',0,0,0,false)
- for(const [a,dz] of [[PI,.05],[0,-.05]]){
-  ctx.sign('Show exit',-19.0,3.0,67.4+dz,1.8,.40,'#4a1a3a',a,'#ffd27a')
-  ctx.sign('Family route',-19.0,2.56,67.4+dz,1.8,.40,'#14504a',a,'#c2f7bf')
  }
 }

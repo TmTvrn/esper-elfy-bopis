@@ -120,7 +120,7 @@ function windowSeat(b,L,y0){
 }
 
 export function washrooms(){
- if(!ctx.P.streets||typeof document==='undefined')return
+ if(typeof document==='undefined')return
  for(const l of '012'){
   const L=LOOK[+l],y0=ctx.P.levels[l]+.08,list=[...faces(l,'WC'+l),...faces(l,'REED'+l),...wayIn(l),...lining(l)];if(!list.length)continue
   const cv=document.createElement('canvas');cv.width=LONG*PX;cv.height=Math.round(TALL*PX);paint(cv.getContext('2d'),L,+l)

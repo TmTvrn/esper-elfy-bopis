@@ -5,7 +5,7 @@ import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../lands/loop.mjs'
 import {star} from '../lands/star-post/post-office.mjs'
 import {ctx} from '../core/scene-context.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#7dffe0', WARM='#ffd98a', PLUM='#3b2a6a', LILAC='#54408e', ROSE='#ff8fb8'
+const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#7dffe0', WARM='#ffd98a', PLUM='#3b2a6a', ROSE='#ff8fb8'
 const X0=35.6, X1=39.88, S=.4, N=8.88
 const line=(b,p,w,c,y=.012,glow=false)=>{for(let i=1;i<p.length;i++){const [ax,az]=p[i-1],[bx,bz]=p[i],l=Math.hypot(bx-ax,bz-az);b.box(w,.012,l+w*.6,(ax+bx)/2,Y+y,(az+bz)/2,{c,glow,ry:Math.atan2(bx-ax,bz-az)})}}
 function wall(b,x,z,a,w,h=5.3,gap=0){   // boarding below, a warm line, stepped panels above; local x runs along the wall

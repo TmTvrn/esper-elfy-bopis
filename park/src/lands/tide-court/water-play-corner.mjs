@@ -90,42 +90,6 @@ function emblem(a,W,H){
 
 // Puddlepuff logo: #196 Tumbletub's graphic style (puffy inflatable letters, one colour each, bobbing on a clear water line)
 // under a new name, with a ringed-planet float as the central symbol in place of the floating rings.
-function puddlepuff(a,W,H){
- const cols=['#ffc61a','#3fc7ee','#ff6fa8','#2f5be0','#9a6cf0','#5fd896','#ff7b5a','#48b8f2','#ffc61a','#ff6fa8']
- // ringed planet float behind the middle letters
- const px=W/2, py=H*.2, pr=H*.17
- a.save();a.translate(px,py);a.rotate(-.35)
- a.strokeStyle='#8fe8ff';a.lineWidth=pr*.34;a.beginPath();a.ellipse(0,0,pr*2.05,pr*.62,0,Math.PI,tau);a.stroke()
- const pg=a.createRadialGradient(-pr*.35,-pr*.35,pr*.1,0,0,pr);pg.addColorStop(0,'#fff2a0');pg.addColorStop(1,'#ffb420');a.fillStyle=pg;a.beginPath();a.arc(0,0,pr,0,tau);a.fill()
- a.strokeStyle='#ffffff';a.lineWidth=5;a.stroke()
- a.strokeStyle='#8fe8ff';a.lineWidth=pr*.34;a.beginPath();a.ellipse(0,0,pr*2.05,pr*.62,0,0,Math.PI);a.stroke()
- a.strokeStyle='rgba(255,255,255,.7)';a.lineWidth=pr*.07;a.beginPath();a.ellipse(0,0,pr*2.05,pr*.62,0,.25,Math.PI-.25);a.stroke()
- a.restore()
- for(const [x,y,r,c] of [[W*.17,H*.24,26,'#ff6fa8'],[W*.83,H*.26,30,'#9a6cf0'],[W*.09,H*.5,14,'#3fc7ee'],[W*.93,H*.5,16,'#ffc61a'],[W*.3,H*.12,12,'#5fd896'],[W*.72,H*.1,14,'#ff7b5a']]){
-  a.fillStyle=c;a.beginPath();a.arc(x,y,r,0,tau);a.fill();a.fillStyle='rgba(255,255,255,.55)';a.beginPath();a.arc(x-r*.3,y-r*.3,r*.3,0,tau);a.fill()
- }
- const str='PUDDLEPUFF', n=str.length
- let px2=H*.5;a.font=`900 ${px2}px ${FONT}`
- const wd=[...str].map(c=>a.measureText(c).width), tot=wd.reduce((u,v)=>u+v,0)
- if(tot>W*.9){px2*=W*.9/tot;a.font=`900 ${px2}px ${FONT}`;for(let i=0;i<n;i++)wd[i]=a.measureText(str[i]).width}
- let x=(W-wd.reduce((u,v)=>u+v,0))/2
- a.textBaseline='middle';a.textAlign='center';a.lineJoin='round'
- ;[...str].forEach((c,i)=>{
-  const cx=x+wd[i]/2, cy=H*.58+((i%2)?-1:1)*H*.025, rot=((i*7)%5-2)*.035
-  a.save();a.translate(cx,cy);a.rotate(rot)
-  a.strokeStyle='rgba(10,50,110,.55)';a.lineWidth=px2*.2;a.strokeText(c,px2*.02,px2*.035)
-  a.strokeStyle=cols[i];a.lineWidth=px2*.16;a.strokeText(c,0,0);a.fillStyle=cols[i];a.fillText(c,0,0)
-  a.fillStyle='rgba(255,255,255,.6)';a.beginPath();a.ellipse(-wd[i]*.2,-px2*.22,wd[i]*.1,px2*.08,-.5,0,tau);a.fill()
-  a.restore();x+=wd[i]
- })
- // clear water line across the lower letters
- a.beginPath();a.moveTo(0,H*.74)
- for(let i=0;i<=24;i++)a.lineTo(W*i/24,H*.74+Math.sin(i*.9)*H*.025)
- a.lineTo(W,H);a.lineTo(0,H);a.closePath();a.fillStyle='rgba(126,222,246,.62)';a.fill()
- a.strokeStyle='rgba(255,255,255,.85)';a.lineWidth=5;a.beginPath()
- for(let i=0;i<=24;i++){const y=H*.74+Math.sin(i*.9)*H*.025;i?a.lineTo(W*i/24,y):a.moveTo(0,y)}
- a.stroke()
-}
 
 // Slime Division logo (#183): keep the lime dripping SLIME, the riveted steel DIVISION with the slime-filled O, SPECIMEN 07
 // tag and hazard strip. The radiation trefoil is replaced by a spiral gauge.
