@@ -80,16 +80,20 @@ export function touchPlaces(on) {
   }
 }
 
-/** Where glass hangs right now: {left, top, right, bottom, side}. For whatever floats over the park and must not cover it. */
+/** Where glass can be seen right now: {left, top, right, bottom, side}, side being left, right, over or under. For whatever floats over the park and must not cover it. */
 export function taken() {
   if (!now) return []
-  const all = []
+  const all = [],
+    add = (el, side) => {
+      const {left, top, right, bottom} = el.getBoundingClientRect()
+      // A prompt or a tube that is away keeps its size, but there is nothing to cover.
+      if (right > left && bottom > top && +getComputedStyle(el).opacity > 0.05) all.push({left, top, right, bottom, side})
+    }
+  // The thumbs' buttons lie over speech, so words must not run under them.
+  if (now.touch) for (const b of document.querySelectorAll('.tr-thumbs .th')) add(b, 'right')
   for (const [name, spot] of Object.entries(now.spots)) {
     const side = Object.keys(COLUMNS).find(c => COLUMNS[c].includes(name))
-    for (const el of spot.children) {
-      const {left, top, right, bottom} = el.getBoundingClientRect()
-      if (right > left && bottom > top) all.push({left, top, right, bottom, side: now.touch && TOUCH[name] || side})
-    }
+    for (const el of spot.children) add(el, (now.touch && TOUCH[name]) || side)
   }
   return all
 }

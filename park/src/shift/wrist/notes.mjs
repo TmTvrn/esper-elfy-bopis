@@ -113,7 +113,7 @@ export function createNotes({keyFor, face, raise}) {
             ]),
           ]),
           left: staysFor(e.text),
-          cls: 'talk',
+          cls: 'voice',
           who: e.from || '?',
           asks: e.reply?.length ? (e.id ?? 0) : null,
         })

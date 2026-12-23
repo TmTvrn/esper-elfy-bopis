@@ -6,6 +6,7 @@ import {portraits} from './portraits.mjs'
 
 const AT = new Vector3(),
   GAP = 8,
+  ORDER = ['left', 'right', 'over', 'under'], // first aside, then down, then up from what stands at the crosshair
   BELOW = {r: [20, 24, 22, 5], bow: 2} // the drop's sharp corner: whoever speaks stands under it
 const CSS = `
 .cl-talk>.dw-bubble{position:fixed;z-index:var(--l-glance);left:0;top:0;max-width:calc(270*var(--u));pointer-events:none;transform-origin:12% 100%;animation:dwin var(--pop) both}
@@ -72,7 +73,7 @@ export function createTalk(cam, sound) {
       }
       if (bubbles.length && (looked -= dt) <= 0) {
         looked = 0.25
-        glass = taken().sort((a, b) => (a.side === 'over') - (b.side === 'over')) // first aside, then down
+        glass = taken().sort((a, b) => ORDER.indexOf(a.side) - ORDER.indexOf(b.side))
       }
       const busy = [...glass]
       for (let i = bubbles.length - 1; i >= 0; i--) {
@@ -98,6 +99,7 @@ export function createTalk(cam, sound) {
           if (g.side === 'right') x = Math.max(GAP, g.left - w - GAP)
           else if (g.side === 'left') x = g.right + GAP
           else if (g.side === 'over') y = g.bottom + GAP
+          else y = Math.max(GAP, g.top - h - GAP)
         }
         busy.push({left: x, top: y, right: x + w, bottom: y + h, side: 'over'}) // two people talking stand one under the other
         b.e.style.translate = `${Math.round(x)}px ${Math.round(y)}px`

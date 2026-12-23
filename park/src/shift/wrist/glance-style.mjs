@@ -119,15 +119,15 @@ export const glanceCss = `
 .dw-glance .notes{position:relative;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s-8);max-width:100%}
 .dew .note{box-sizing:border-box;max-width:min(100%,calc(332*var(--u)));padding:var(--s-12) var(--s-20) calc(var(--s-12) + var(--sink));opacity:0;transform:translateX(calc(30*var(--u))) scale(.8);transform-origin:100% 100%;transition:transform var(--pop),opacity var(--fade)}
 .dew .note.on{opacity:1;transform:none}.note:has(.dw-who){display:flex;gap:var(--s-12);align-items:center}.dew .note:has(.dw-who){padding-left:var(--s-12)}
-.notes .dots{display:flex;gap:var(--s-8)}.notes .dots:empty{display:none}
+.notes .dots{display:flex;align-items:center;gap:var(--s-8)}.notes .dots:empty{display:none}
 .dew .note.dot{padding:var(--s-4);animation:dwpop var(--pop)}.note.dot .said{display:none}.note.dot .dw-who{width:max(30px,34*var(--u));height:max(30px,34*var(--u));font:var(--f-small)}
 .note.dot.asks:before{content:"?";position:absolute;right:-.35em;top:-.35em;z-index:1;min-width:1.5em;text-align:center;font:var(--f-key);padding:.2em 0;border-radius:1em;background:var(--sap);color:var(--on);--on:#3d1e00}
 .dew .note.gone{position:absolute;right:0;bottom:0}
 .note p{font:var(--f-body)}.dew .note small{font:var(--f-small);display:block;margin-bottom:var(--s-2)}
 .note .hint{display:flex;align-items:center;gap:var(--s-6);margin-top:var(--s-8);font:var(--f-small)}
-.note.flash{display:flex;align-items:center;gap:var(--s-12)}.note.flash .dw-icon{font-size:calc(24*var(--u)) /* own: a drawing */}.note.flash b{font:var(--f-label)}
+.note.flash{display:flex;align-items:center;gap:var(--s-12)}.note.flash .dw-icon{font-size:calc(24*var(--u)) /* own: a drawing */}.note.flash b{font:var(--f-label)}.dw-glance.touch .note.flash{padding-right:var(--s-32)}
 .note.flash.on{animation:dwbeat .6s ease-in-out .4s 3 /* own: three beats */}
-.dw-glance.touch .notes{align-items:center}.dw-glance.touch .note{max-width:100%;padding-block:var(--s-8) calc(var(--s-8) + var(--sink))}
+.dw-glance.touch .notes{align-items:center}.dw-glance.touch .note{max-width:100%}.dw-glance.touch .note:not(.dot){padding-block:var(--s-8) calc(var(--s-8) + var(--sink))}
 
 .dw-glance .pinned{left:0;top:0;display:flex;align-items:center;gap:var(--s-8);padding:var(--s-6) var(--s-16) calc(var(--s-6) + var(--sink)) var(--s-8);opacity:0;will-change:transform;transition:opacity var(--slow)}
 .dw-glance .pinned.on{opacity:1}.pinned .dw-toy{width:calc(44*var(--u));height:calc(44*var(--u))}.pinned b{display:block;font:var(--f-label);white-space:nowrap}.pinned small{white-space:nowrap}.pinned .way{width:calc(20*var(--u));height:calc(20*var(--u));background:var(--ink);clip-path:polygon(50% 0,100% 92%,50% 70%,0 92%)}
