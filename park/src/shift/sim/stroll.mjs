@@ -2,7 +2,7 @@
 import {Grid,CELL} from './floor-grid.mjs'
 import {LevelNav} from './routes.mjs'
 import {walk,BODY} from './walker.mjs'
-import {DECK,takes} from './shift.mjs'
+import {LEVEL,takes} from './work-terms.mjs'
 import {insidePolygon} from '../../core/polygon.mjs'
 const near=(a,s,r)=>Math.hypot(a.x-s[0],a.z-s[1])<=r
 /** The cliff walk, up the west stair tower: a deck of its own with the open steps to it (drawn in park/shelfwalk.mjs).
@@ -18,7 +18,7 @@ function cliff(world){
 }
 /** The steps climb 5 m from the tower door to the deck. */
 const rise=(x,z)=>x>-39.9?20.15:15.1+5.05*Math.max(0,Math.min(1,(6.4-z)/9.6))
-const NAMES={...DECK,R:'Cliff walk (steps only)'}
+const NAMES={...LEVEL,R:'Cliff walk (steps only)'}
 /** Level 0 with the grounds round it. The inside is the shift's own grid; the outside is read from the drawn scene. */
 export function grounds(D,world,burn,bay){
  const s=D.site,inside=world.grids[0],plates=[]
@@ -156,7 +156,7 @@ export class Stroll{
  alight(k){
    const [a,b,c,d]=this.D.platforms[k],[x,z,y]=this.D.stops[k],l=Object.keys(this.world.levels).find(l=>Math.abs(this.world.levels[l]-y)<.6)
    this.aboard=null;const X=Math.min(b-.8,Math.max(a+.8,x)),Z=Math.min(d-.8,Math.max(c+.8,z))
-   this.go(l,X,Z,Math.atan2((a+b)/2-x,(c+d)/2-z),8);this.say(this.world.levels[l]?DECK[l]:'Rail platform','arrive')
+   this.go(l,X,Z,Math.atan2((a+b)/2-x,(c+d)/2-z),8);this.say(this.world.levels[l]?LEVEL[l]:'Rail platform','arrive')
  }
 }
 export {BODY}
