@@ -37,6 +37,11 @@ const PLAYED = {
   lap: 'confirm',
   grind: 'rattle',
   buzz: 'runningOut',
+  best: 'best',
+  finish: 'finish',
+  stop: 'stop',
+  barrel: 'barrel',
+  mud: 'mud',
 }
 
 /** [[name, options], ...] for one event. `me` is where the player is; addressOf(key) finds a shelf. */
@@ -57,7 +62,19 @@ export function cuesFor(e, {me = null, addressOf = () => null} = {}) {
     case 'play': {
       const name = PLAYED[e.cue],
         step = typeof e.value === 'number' ? e.value : 0
-      return name ? [[name, {at: Math.min(1, step / 8), tier: Math.min(3, step), go: e.cue === 'go'}]] : []
+      return name
+        ? [
+            [
+              name,
+              {
+                at: Math.min(1, step / 8),
+                tier: Math.min(3, step),
+                go: e.cue === 'go',
+                force: typeof e.value === 'number' ? e.value : undefined,
+              },
+            ],
+          ]
+        : []
     }
     case 'picked':
       return [['grab', {at: Math.min(1, (e.line?.got || 1) / 4)}]]

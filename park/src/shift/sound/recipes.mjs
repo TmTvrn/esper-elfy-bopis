@@ -7,6 +7,9 @@ import {WORLD} from './world-voice.mjs'
 
 const TRIM = {
   tick: 1.4,
+  stop: 1.9,
+  barrel: 2.2,
+  mud: 2.2,
   close: 1.4,
   back: 1.5,
   toggle: 1.4,
