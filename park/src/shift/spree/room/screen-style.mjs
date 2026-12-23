@@ -52,9 +52,9 @@ export const CSS = `
 @keyframes spc-pop{0%{opacity:0;scale:.6}12%{opacity:1;scale:1.06}20%,75%{opacity:1;scale:1}100%{opacity:0;scale:1}}
 /* a phone on its side */
 @media (max-height:500px){.spc{--edge:var(--s-16)}
-.spc-count{gap:var(--s-12);grid-template:"lines total board" auto "lines . board" minmax(0,1fr) "go go go" auto/minmax(0,1fr) auto minmax(0,1fr)}
+.spc-count{gap:var(--s-12) var(--s-24);grid-template:"lines total board" auto "lines . board" minmax(0,1fr) "go go go" auto/minmax(0,1fr) auto minmax(0,1fr)}
 .spc-total .dw-num{font:var(--f-sign)}
-.spc-lines,.spc-board{padding:var(--s-20) var(--s-24)}.spc-lines h2,.spc-board h2{padding-left:var(--s-16)}.spc-line,.spc-score{padding-inline:var(--s-24)}.spc-line.list{padding-left:var(--s-40)}.spc-title,.spc-card{padding:var(--s-16) var(--s-32) var(--s-20)}.spc-card{max-width:none}.spc-card .words{min-width:calc(200*var(--t))}.spc-card b{font:var(--f-label)}}
+.spc-lines,.spc-board{padding:var(--s-20) var(--s-24)}.spc-lines h2,.spc-board h2{padding-left:var(--s-16)}.spc-line,.spc-score{padding-inline:var(--s-24)}.spc-line.list{padding-left:var(--s-40)}.spc-title,.spc-card{padding:var(--s-16) var(--s-48) var(--s-20)}.spc-card{max-width:none}.spc-card .words{min-width:calc(200*var(--t))}.spc-card b{font:var(--f-label)}}
 /* a phone held upright: one thing below the other, and the set in between */
 @media (max-aspect-ratio:4/5){.spc-count{grid-template:"total" auto "." minmax(0,1fr) "lines" minmax(0,auto) "board" minmax(0,26dvh) "go" auto/minmax(0,1fr)}
 .spc-lines{max-height:24dvh}.spc-room{grid-template:"title" auto "." minmax(0,1fr) "card" auto "back" auto/auto;justify-items:start}

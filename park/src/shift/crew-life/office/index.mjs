@@ -1,5 +1,5 @@
 // The office, after closing: the talk, a form for each ambulance, the bill, the write-up and, at worst, the door.
-import {openScreen, createSurface, pane, make, button, bubble, skinOf, numeral, showMore, voice, addCss} from '../../wrist/kit.mjs'
+import {openScreen, createSurface, make, button, bubble, skinOf, numeral, showMore, voice, addCss} from '../../wrist/kit.mjs'
 import {TALK, WRITE_UP, WHY_EXTRA, INCIDENT_FORM, BILL_NOTES, BILL_TITLES, LET_GO, REHIRE} from '../lines-office.mjs'
 import {threeExcuses, reactionTo} from '../excuses.mjs'
 import {createOffice} from './set.mjs'
@@ -34,9 +34,9 @@ export function createOfficeScreen({kit}) {
     s.screen = openScreen({inside: e, first, back: () => true, hour: HOUR})
   }
   /** Printed matter: the head stays, the middle scrolls if it must, and what stands under it stays too. */
-  const printed = (kind, {top, middle, foot, actions, cls = ''}) =>
+  const printed = (kind, {tab, top, middle, foot, actions, cls = ''}) =>
     make('div', 'cl-office printed ' + cls, [
-      make('div', 'cl-lift', make('div', 'cl-paper ' + kind, [top, middle && showMore(middle), foot])),
+      make('div', 'cl-lift', [tab && make('h2', 'cl-tab', tab), make('div', 'cl-paper ' + kind, [top, middle && showMore(middle), foot])]),
       actions && make('div', 'dw-actions', actions),
     ])
   /** punch: the music drops for a beat first. */
@@ -58,6 +58,8 @@ export function createOfficeScreen({kit}) {
   }
 
   const next = label => button({label, key: 'Enter', tone: 'action', big: true, press: () => live?.steps.shift()?.()})
+  /** What the button under a filed form leads to. Its bill always follows the last one. */
+  const ahead = () => (live.steps[0]?.form ? 'Next form' : 'See the bill')
   const pick = list => list[Math.floor(live.rng.next() * list.length)]
 
   function greet() {
@@ -65,22 +67,16 @@ export function createOfficeScreen({kit}) {
       crash = r.incidents.length,
       kind = crash ? 'crash' : r.score >= 85 ? 'great' : r.score >= 60 ? 'good' : 'poor'
     say(pick(TALK[kind]).replace('{n}', crash), crash || kind === 'poor' ? 'flat' : 'glad', kind === 'great' ? 'cheer' : 'idle')
-    const stat = (n, words) => make('div', 'cl-stat', [make('b', '', String(n)), make('span', '', words)])
+    const field = (name, value) => make('div', 'cl-field', [make('small', '', name), make('b', '', String(value))])
     const go = next('Carry on')
     card(
-      pane(
-        [
-          showMore(
-            make('div', 'cl-middle cl-filed', [
-              make('h2', '', `${r.name}, filed`),
-              make('div', '', [make('div', 'cl-count', numeral(r.score)), make('div', 'cl-what', 'Smile Score')]),
-              make('div', 'cl-stats', [stat(r.onTime, 'on time'), stat(r.late, 'late'), stat(r.lost, 'lost'), stat(r.wrong, 'wrong')]),
-            ]),
-          ),
-          make('div', 'dw-actions', go),
-        ],
-        'cl-office',
-      ),
+      printed('filed', {
+        cls: 'folder',
+        tab: `${r.name}, filed`,
+        top: make('div', 'cl-top', [make('div', 'cl-count', numeral(r.score)), make('b', 'cl-what', 'Smile Score')]),
+        middle: make('div', 'cl-middle', make('div', 'cl-fields', [field('On time', r.onTime), field('Late', r.late), field('Lost', r.lost), field('Wrong', r.wrong)])),
+        actions: go,
+      }),
       go,
     )
   }
@@ -152,7 +148,7 @@ export function createOfficeScreen({kit}) {
         const r = reactionTo(e.delta, s.rng)
         say(r.line, r.mood, r.mood === 'glad' ? 'cheer' : 'idle', true)
         kit.parts.sound?.play('stamp')
-        const go = next('Next')
+        const go = next(ahead())
         // the old charge is struck out by hand and the new one written beside it
         const charge = after === before ? String(before) : [make('s', '', String(before)), ' ', make('span', after > before ? 'up' : 'down', String(after))]
         card(
@@ -201,11 +197,10 @@ export function createOfficeScreen({kit}) {
     card(
       printed('roll', {
         cls: 'receipt',
-        top: make('div', 'cl-roll-top', [make('h2', '', 'The bill'), make('small', '', r.name)]),
+        top: make('div', 'cl-roll-top', [make('h2', '', 'The bill'), make('small', '', `${r.name}, ${r.bills.length} ${r.bills.length === 1 ? 'item' : 'items'}`)]),
         middle: make('div', 'cl-bill', lines),
         foot: [
-          make('div', 'cl-total', [make('span', '', BILL_TITLES.total), make('b', '', String(r.bill))]),
-          make('p', 'cl-take', BILL_TITLES.take),
+          make('div', 'cl-total', [make('span', '', BILL_TITLES.total), make('small', '', BILL_TITLES.take), make('b', '', String(r.bill))]),
           make('div', 'cl-bars'),
         ],
         actions: go,
@@ -299,7 +294,7 @@ export function createOfficeScreen({kit}) {
       kit.parts.sound?.mood?.(null)
       done(r)
     }
-    live.steps = [...live.summary.incidents.slice(0, 3).map(form), bill, writeUp, letGo, finish]
+    live.steps = [...live.summary.incidents.slice(0, 3).map(i => Object.assign(form(i), {form: true})), bill, writeUp, letGo, finish]
     greet()
   }
 

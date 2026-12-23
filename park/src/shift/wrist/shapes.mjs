@@ -5,10 +5,11 @@ export const POINTS = 4 * (ARC + SIDE)
 
 /**
  * r: the four corners from the top left, clockwise, as parts of the shorter side (0 to 1) or, above 2, in pixels.
+ * full: corners in pixels are drawn at full size from this shorter side on, and tighter in smaller glass, so a title keeps clear of the bend.
  * bow: how far the sides swell, in pixels. dent: [side 0..3, pixels] presses one side in.
  */
 export const SHAPES = {
-  pane: {r: [46, 30, 52, 34], bow: 5}, // a large window
+  pane: {r: [46, 30, 52, 34], bow: 5, full: 600}, // a large window
   slab: {r: [24, 17, 27, 19], bow: 2.5}, // a row, a card
   pod: {r: [0.56, 0.44, 0.52, 0.4], bow: 3}, // a button, a tile
   bean: {r: [0.62, 0.5, 0.44, 0.6], bow: 3, dent: [2, 0.07]}, // something with a back and a belly
@@ -20,12 +21,17 @@ export const SHAPES = {
   bead: {r: [0.5, 0.5, 0.5, 0.5], bow: 0},
 }
 const CORNER = [[0, 0, Math.PI], [1, 0, -Math.PI / 2], [1, 1, 0], [0, 1, Math.PI / 2]]
+/** The four corners of a shape in pixels, in glass whose shorter side is `least`. */
+export const corners = (S, least) => {
+  const small = S.full ? Math.max(0.45, Math.min(1, least / S.full)) : 1
+  return S.r.map(r => (r > 2 ? r * small : r * least))
+}
 /** The points of a shape in a box from (0,0) to (w,h), grown by `pad` on all sides. */
 export function ring(w, h, shape = 'pod', pad = 0) {
   const S = typeof shape === 'string' ? SHAPES[shape] : shape,
     least = Math.min(w, h),
     b = Math.min(S.bow ?? 0, least * 0.08),
-    raw = S.r.map(r => (r > 2 ? r : r * least)),
+    raw = corners(S, least),
     // Two corners never take more than the side between them.
     fit = Math.min(1, ...raw.map((r, i) => (i % 2 ? h : w) / (r + raw[(i + 1) % 4] || 1))),
     r = raw.map(v => Math.max(1, v * fit)),

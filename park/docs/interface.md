@@ -10,7 +10,7 @@ It was written in December 2026 after reading the public guidelines of Apple, Go
 2. **Everybody can read it at every hour.** Words reach 4.5 to 1 against the worst spot of the glass behind them. Marks and edges that mean something reach 3 to 1.
 3. **Eight sizes of type, one scale of space.** If two things differ, let them differ clearly. If not, make them the same.
 4. **Near means related.** 8 inside a group, 24 between groups.
-5. **Amber means "do this". Nothing else is amber.** Chosen is brighter glass with an aqua edge. Where you are is the ring.
+5. **Amber means "do this next". Nothing else is amber.** That is one button, and at most the one shelf or bay to go to. Chosen is brighter glass with an aqua edge. Where you are is the ring.
 6. **One loud thing at a time.** One big button, one strong movement, one alarm.
 7. **A thumb gets 44 pixels,** even when the glass is slimmer.
 8. **The harmless choice is the bright one.** Whatever loses something asks first, says what is lost, and is never lit by default.
@@ -59,6 +59,7 @@ Whole fonts, not sizes: `font:var(--f-body)`. Fredoka for names, numbers and but
 | `sign` | 56 / 1, Fredoka | A shelf's sign, readable from a moving cart |
 | `giant` | 78 / 1, Fredoka | The one number of a screen |
 
+- The most important word on a screen is the largest. In play that is the next shelf, not the score.
 - At most five sizes on one screen, six where there is a shelf sign. "B 3" at 56 beside 21 beside 13 is the best lettering we have. Be that brave elsewhere.
 - Between two ranks change the size *and* the color (`--ink`, `--dim`). Never make a word quiet by fading it.
 - Nothing under 13. A lone digit inside a drawn mark may be 12. A map on a phone names fewer places, not smaller ones.
@@ -117,15 +118,16 @@ Layers have names too: `--l-glance --l-thumbs --l-cuff --l-screen --l-modal --l-
 
 - 44 pixels for every target, 8 between two. The kit grows the area that answers and leaves the drawing slim (`dw-reach` for your own pieces).
 - Three different looks: *lit* (the ring), *chosen* (`dw-chosen`), *pressed* (squeezed). The ring has a dark aqua line outside, so it shows on white, on amber and at noon.
+- Something chosen in a list also carries a small drop, so that color is not its only sign.
 - When the lit thing disappears, its neighbor is lit, not the top of the page.
 - The shoulder buttons turn pages both ways wherever there are tabs. Marks on screen match the pad in the hand.
-- **Back is at the lower left, everywhere, and is called Back.** Escape and B do the same.
+- **Back is at the lower left, everywhere, and is called Back.** Escape and B do the same. Two exceptions: "Back to the park" leaves the game and says so, and on a phone the cuff's "Put away" is at the right, because Ping has the left corner.
 - The main button comes first, on the left, and is the only amber one. If the player should decide freely, no choice is amber.
 - On a phone, a button for a thumb may stay away until it can do something.
 
 ## Saying things
 
-- **Button:** a verb, one to three words, understandable without the text above it. "Clock in", "Keep this week", "Start over". Never "OK", "Yes" or "Fine".
+- **Button:** a verb, one to three words, understandable without the text above it. "Clock in", "Keep this week", "Start over". Never "OK", "Yes" or "Fine". (Under a bill, "Fine" is a pun, and allowed once.)
 - **Title:** the fact. **The small line:** the joke. In a warning there is no joke at all.
 - **A line heard once may be funny. A line heard five times a day is plain.**
 - Where before what: "Bay C: bags for Professor Hob".
@@ -151,6 +153,8 @@ Everything that was said stays on the cuff. The same subject is told once. A cou
 - **Settings.** Heading, few groups, everything takes effect at once. A switch says what it turns on, a slider says what its two ends mean and marks the usual value.
 - **A question.** Title, one or two sentences, two or three buttons. Title and buttons stay in place while long text scrolls.
 - **The end of a day.** First the result and what it means, then anything with a consequence, then the reasons, then the gifts, then two ways to go on.
+- **Paper.** Forms, bills and letters in the office are printed matter: straight edges, rules, tick boxes, a torn roll. Same type and space, no glass. The joke is how well they are made.
+- **The gate.** The page around the park is its evening front: plum glass and brass, the same steps and letters. "Work a shift" is the one piece of the game's morning glass on it.
 - **An empty place.** A face, what is the case, what to do about it, one button: `nothing({art, title, line, action})`.
 - **Waiting.** Under a second say nothing. After three say what is happening. Hold the place of what is still coming.
 
@@ -175,6 +179,10 @@ node --test src/shift/wrist/test/  readable at every hour, and no more of them t
 ```
 
 A number that has to stay on its own says why on its line: `/* own: the stamp is a drawing */`. The park's own page carries the same steps as `--pg-` variables in [`page.css`](../src/guest/page.css), and `/page-lab` on the development server shows its cards, map, passport and the older shift's display without the park. The printed guide has them as plain pixels.
+
+Before we did this, one page of the cuff showed seventeen sizes of type, amber meant five things and four materials stood side by side. Nobody had chosen that; it grew. Hence the count.
+
+What floats over the park (speech, prices, names) asks `taken()` in [`places.mjs`](../src/shift/wrist/places.mjs) where glass already hangs and keeps out of its way.
 
 Before you call a screen done: look at it at 1280 x 720, 1600 x 900 and 844 x 390, at noon and at night, with text at 140 percent, with high contrast, with nothing in it and with too much in it.
 

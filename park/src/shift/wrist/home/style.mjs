@@ -14,6 +14,8 @@ export const homeCss = `
 .h-tag{position:absolute}
 /* So small a glass has no room for the thread of light under its words. */
 .h-name:not(:has(.h-days)) .caustic,.h-tag .caustic{display:none}
+/* Nor, in the dark, for a bright window over them. */
+.dw-night .h-name{--gleam:.08}
 .h-name.off{color:var(--dim)}.h-name.lit .dw-skin .rim{stroke:var(--focus);stroke-width:2.6;stroke-opacity:1}
 .dew .h-pod[disabled]{opacity:1}
 .dew .h-name:has(.h-days){display:grid;justify-items:center;gap:var(--s-4);padding:var(--s-8) var(--s-24) var(--s-16)}
@@ -30,6 +32,7 @@ export const homeCss = `
 .dw-strong .h-foot .caption{padding:var(--s-4) var(--s-12);border-radius:var(--s-12);background:var(--foot)}
 .dw-home :is(.h-top,.h-foot,.h-inner,.h-names){transition:opacity var(--slow)}
 .dw-home:is(.asleep,.under) :is(.h-top,.h-foot,.h-inner,.h-names){opacity:0}
+.dw-home.asleep>.dw-ring{visibility:hidden}
 .dw-home.leaving :is(.h-top,.h-foot,.h-inner,.h-names){opacity:0;transition:opacity var(--fade)}
 .h-boot{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;color:#fff;pointer-events:none;transition:opacity var(--slow);font:var(--f-head)}.h-boot.off{opacity:0}
 .h-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--deep) 36%,transparent);opacity:0;pointer-events:none;transition:opacity var(--fade)}.h-veil.on{opacity:1}

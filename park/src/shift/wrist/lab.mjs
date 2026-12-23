@@ -16,8 +16,13 @@ import {openResult} from './result.mjs'
 import {openSettings} from './settings-screen.mjs'
 import {everyFrame} from './motion.mjs'
 
-// The crew's own portraits, as in the park; whoever is not of the crew has none.
-const face = id => portraits()[id]
+// The crew has its own portraits, as in the park; the people made up for this page have drawn ones, and strangers none.
+const drawn = color =>
+    `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><rect width='90' height='90' fill='%23314a86'/><ellipse cx='45' cy='58' rx='32' ry='38' fill='%23${color}'/><circle cx='35' cy='44' r='6'/><circle cx='56' cy='44' r='6'/></svg>`,
+  FACES = Object.fromEntries(
+    Object.entries({ferro: 'ff8f7a', ona: '62d6b4', bix: 'c7a4ff', prell: 'f08a5c', dov: 'a9b8c8'}).map(([id, c]) => [id, drawn(c)]),
+  ),
+  face = id => portraits()[id] || FACES[id.split(',')[0].toLowerCase()]
 const CAP = {use: 'E', cuff: 'Tab', ping: 'F'}
 const page = document.body.style
 page.background = 'linear-gradient(#8fc4d8,#5b8fa8)'
@@ -183,7 +188,7 @@ window.lab = {
         ...extra,
       },
       next = friday ? [{label: 'To the carts', icon: 'spree'}, {label: 'On to the next week', icon: 'week'}] : [{label: 'Clock in tomorrow', icon: 'week'}],
-      r = openResult(s, [...next, {label: 'Home', icon: 'home'}], {hour})
+      r = openResult(s, [...next, {label: 'Go home', icon: 'home'}], {hour})
     shown.push(() => r.close())
   },
 }
