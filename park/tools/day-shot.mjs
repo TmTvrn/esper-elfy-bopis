@@ -1,34 +1,17 @@
-// A look at a day at work, or at one lab, without a window. Two parks and two labs may run at once; the next one waits its turn.
+// A look at a day at work, or at one lab, without a window. Visits take turns: see lib/turns.mjs.
 //   node tools/day-shot.mjs out.jpg                              the start of a day in the whole park (about a minute)
 //   node tools/day-shot.mjs out.jpg --lab wrist                  src/shift/wrist/lab.mjs alone (seconds)
 //   --do "js"      runs in the page first; w is study.work, day the running day. May be async. Its result is printed.
 //   --file f.mjs   the same from a file: export default async page => {...} with Playwright's page
 //   --mode day     which kind of shift; --seconds 3 to let it run before the picture; --size 1280x720; --scale 1; --query "&eye=1.05"
-import {mkdirSync, rmdirSync, statSync, utimesSync} from 'node:fs'
-import {resolve, join} from 'node:path'
-import {tmpdir} from 'node:os'
+import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {inPark} from './lib/browser.mjs'
+import {takeTurn} from './lib/turns.mjs'
 const [out, ...rest] = process.argv.slice(2),
   opt = (name, other) => (rest.includes('--' + name) ? rest[rest.indexOf('--' + name) + 1] : other)
-// The whole park takes about 4.5 GB, a lab next to nothing: two of each.
-const slots = [0, 1].map(i => join(tmpdir(), (opt('lab') ? 'lab-browser-' : 'park-browser-') + i)),
-  wait = ms => new Promise(done => setTimeout(done, ms))
-async function slot() {
-  for (;;) {
-    for (const s of slots)
-      try {
-        mkdirSync(s)
-        return s
-      } catch {
-        // A holder touches its slot every 5 s; one left behind by a run that died is taken over.
-        if (Date.now() - statSync(s, {throwIfNoEntry: false})?.mtimeMs > 40e3) rmdirSync(s)
-      }
-    await wait(700)
-  }
-}
-const mine = await slot(),
-  beat = setInterval(() => utimesSync(mine, new Date(), new Date()), 5000)
+const wait = ms => new Promise(done => setTimeout(done, ms))
+const endTurn = await takeTurn(opt('lab') ? 'lab' : 'park')
 const [width, height] = opt('size', '1280x720').split('x').map(Number),
   name = opt('lab'),
   mode = opt('mode', 'day'),
@@ -56,6 +39,5 @@ try {
     {viewport: {width, height}, scale: +opt('scale', 1)},
   )
 } finally {
-  clearInterval(beat)
-  rmdirSync(mine)
+  endTurn()
 }
