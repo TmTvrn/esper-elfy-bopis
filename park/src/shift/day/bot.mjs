@@ -5,11 +5,12 @@ import {turn} from '../sim/walker.mjs'
 import {PLAN} from './day-plan.mjs'
 
 // way: how often it knows the way at once; scan: how often it scans; care: how rarely it takes the neighbor or misreads a code;
-// greed: orders on one trip; think: seconds before each thing it does; cars: seconds a guest may wait before it drops everything
+// greed: orders on one trip; think: seconds before each thing it does; cars: seconds a guest may wait before it drops everything;
+// kind: does favors and says sorry; counts: says no to what it cannot finish in time
 export const SKILLS = {
-  careful: {way: 0.92, scan: 0.5, care: 0.99, greed: 3, think: 0.35, cars: 25, kind: true},
-  ordinary: {way: 0.7, scan: 0.25, care: 0.9, greed: 2, think: 0.7, cars: 45, kind: true},
-  careless: {way: 0.45, scan: 0, care: 0.45, greed: 4, think: 0.8, cars: 95, kind: false},
+  careful: {way: 0.92, scan: 0.5, care: 0.99, greed: 3, think: 0.35, cars: 50, kind: true, counts: true},
+  ordinary: {way: 0.7, scan: 0.25, care: 0.9, greed: 2, think: 0.7, cars: 55, kind: true, counts: false},
+  careless: {way: 0.45, scan: 0, care: 0.45, greed: 4, think: 0.8, cars: 95, kind: false, counts: false},
 }
 
 export class DayBot {
@@ -62,13 +63,21 @@ export class DayBot {
     if (m) d.act('reply', this.skill.kind ? 'yes' : 'no')
     for (const o of d.offers.slice()) {
       const room = 4 - d.cart.totes.filter(o => !o).length < this.skill.greed
-      if (o.flash ? free > 0 && this.skill.care > 0.6 : room && (fresh || this.skill.greed > 3)) d.act('offer', o.no)
+      if (o.flash ? free > 0 && this.skill.care > 0.6 : room && (fresh || this.skill.greed > 3) && (!this.skill.counts || this.canDo(o))) d.act('offer', o.no)
     }
     if (d.phaseId === 'break') return
     const car = d.yours()[0]
     if (!car || d.waited(car) < 40) return
     if (d.t > d.callAt && this.skill.kind && d.mood[d.friend()?.id] > PLAN.call.least + 0.05) d.act('runner', car.order.no)
     else if (d.waited(car) > PLAN.car.tapping + 30 && d.sorries && this.skill.kind) d.act('sorry', car.order.no)
+  }
+  /** Time enough for this one after everything that is on the cart already? */
+  canDo(o) {
+    const d = this.day,
+      all = [...d.trip, o],
+      lines = all.reduce((n, q) => n + d.open(q).length, 0),
+      far = Math.max(...o.lines.map(l => d.far(d.by.get(l.key))))
+    return o.due - d.t > 35 + lines * 11 + (far * 2) / 5
   }
   // ---- what next ----
   goal() {

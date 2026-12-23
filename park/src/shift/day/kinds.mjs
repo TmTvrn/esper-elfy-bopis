@@ -49,7 +49,7 @@ export const KINDS = {
   message: 'message', // {from, text, t, id?, reply?: [{id, label}]} from: a crew id, or a guest's name
   // ways
   door: 'door', // {id, open}
-  tube: 'tube', // {line, state: 'sent'|'there'}
+  tube: 'tube', // {line, order, state: 'sent'|'there'}
   ping: 'ping', // {line, until}
   // shopping spree
   spree: 'spree', // {state: 'ready'|'go'|'horn'|'over', left}

@@ -83,7 +83,7 @@ export class CartAndHands {
           : packed
             ? o.parts.filter(p => p.at === 'cart').map(p => 'box ' + p.temp + o.no)
             : o.bag
-              ? o.bag.filter(b => !b.loose).map(b => b.key)
+              ? o.bag.filter(b => !b.loose && !b.tube).map(b => b.key)
               : o.lines.flatMap(l => Array(l.got).fill(l.key)),
         have = T0.units
       if (want.join() !== have.join()) {

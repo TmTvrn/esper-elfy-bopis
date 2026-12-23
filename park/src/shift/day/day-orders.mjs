@@ -292,7 +292,7 @@ export class DayOrders extends Shift {
   }
   room(o, a) {
     if (sizeOf(a) === 'L') return false
-    const used = o.bag.reduce((n, b) => n + (b.loose ? 0 : liters(this.by.get(b.key))), 0)
+    const used = o.bag.reduce((n, b) => n + (b.loose || b.tube ? 0 : liters(this.by.get(b.key))), 0)
     return used + liters(a) <= PLAN.tote * this.toteRoom(o.tote)
   }
   /** A crushed corner holds less. */
@@ -312,10 +312,15 @@ export class DayOrders extends Shift {
     if (!this.cartNear) return this.say('Your cart is not here', 'warn')
     const loose = !this.room(o, a)
     if (loose && this.loose >= PLAN.loose) return this.say('The cart is full. Take some of it to the bench first', 'warn')
-    const right = o.lines.find(l => l.key === h.key && l.got < l.qty && !l.dropped),
-      line = right || (h.scanned ? null : this.mistaken(o, h.p))
-    o.bag.push({key: h.key, warm: h.warm || 0, loose, scanned: h.scanned})
     this.lit = i
+    this.enter(o, {loose})
+  }
+  /** The pack in the hand becomes part of an order. */
+  enter(o, how) {
+    const h = this.hand,
+      right = o.lines.find(l => l.key === h.key && l.got < l.qty && !l.dropped),
+      line = right || (h.scanned ? null : this.mistaken(o, h.p))
+    o.bag.push({key: h.key, warm: h.warm || 0, scanned: h.scanned, ...how})
     this.hand = null
     if (line) {
       line.got++
@@ -323,7 +328,29 @@ export class DayOrders extends Shift {
     }
     if (h.p && !h.p.reserve && h.scanned) this.believed.set(h.key, Math.max(0, this.believed.get(h.key) - 1))
     if (!right) this.stats.slips++
-    this.tell('picked', {order: o, line, key: h.key, right: !!right, scanned: h.scanned, tote: i, loose})
+    this.tell('picked', {order: o, line, key: h.key, right: !!right, scanned: h.scanned, tote: o.tote, loose: !!how.loose})
+    return line
+  }
+  /** Whether the parcel tube would take what is in the hand. */
+  tubeable() {
+    const h = this.hand,
+      a = h?.type === 'item' && this.by.get(h.key),
+      o = this.cart.totes[this.lit]
+    if (!a) return {ok: false, why: 'Nothing in your hands'}
+    if (o?.state !== 'carted') return {ok: false, why: 'No order for it'}
+    if (sizeOf(a) !== 'S') return {ok: false, why: 'Too big for the tube'}
+    if (a.temp !== 'ambient') return {ok: false, why: 'Nothing cold in the tube'}
+    return {ok: true}
+  }
+  /** Sends it ahead to the bench for the order of the lit tote: no room on the cart, no walk back to it. */
+  tube() {
+    const can = this.tubeable()
+    if (!can.ok) return can
+    const order = this.cart.totes[this.lit],
+      line = this.enter(order, {tube: true})
+    this.tell('tube', {line, order, state: 'sent'})
+    this.in(PLAN.tube.secs, () => this.tell('tube', {line, order, state: 'there'}))
+    return {ok: true, line}
   }
   /** The line somebody would think this pack is for: the one whose place is right beside it. */
   mistaken(o, p) {

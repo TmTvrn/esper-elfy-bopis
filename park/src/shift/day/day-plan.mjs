@@ -19,12 +19,13 @@ export const PLAN = {
   // From pulling in: tapping, cross, leaving, gone.
   car: {tapping: 60, cross: 105, leaving: 130, gone: 150, sorry: 45, onTime: 75},
   sorries: 3,
-  runner: {notice: 4, out: 28, back: 20},
+  runner: {notice: 4, out: 24, back: 14},
   cover: {again: 100, least: 0.68, late: 38}, // someone who likes you takes a car you will not reach
   call: {again: 55, least: 0.45},
   ping: {shows: 4, again: 40, relaxed: 3},
   hands: {scan: 0.55, big: 0.5, pack: 3, bags: 2},
   tote: 80, // liters
+  tube: {secs: 8},
   loose: 3, // boxes that fit in no tote ride on top
   sizes: {small: 12, big: 60, long: 0.75}, // liters, liters, meters
   weight: {perLiter: 0.16, full: 60}, // toys are mostly air
@@ -103,7 +104,7 @@ export const WEEK = [
     levels: {morning: '0', midday: '012', rush: '012', closing: '0'},
     lines: [1, 3],
     cold: 0.12,
-    offers: {morning: [3, 58, 112, 122, 180], midday: [14, 26, 84, 120], rush: [6, 22, 74, 86, 128, 172], closing: [5]},
+    offers: {morning: [3, 58, 112, 122, 180], midday: [14, 26, 84, 120], rush: [6, 22, 74, 86, 128, 164], closing: []},
     flash: {midday: [62], rush: [54, 146]},
     theirs: {morning: [118], midday: [48, 104], rush: [34, 68, 118, 160, 200], closing: [8]},
     notes: [
@@ -126,7 +127,7 @@ export const WEEK = [
     levels: {morning: '01', midday: '012', rush: '012', closing: '01'},
     lines: [1, 3],
     cold: 0.2,
-    offers: {morning: [3, 40, 92, 104, 160], midday: [8, 20, 76, 116], rush: [5, 18, 66, 80, 126, 164], closing: [5]},
+    offers: {morning: [3, 40, 92, 104, 160], midday: [8, 20, 76, 116], rush: [5, 18, 66, 80, 126, 160], closing: []},
     flash: {midday: [50], rush: [44, 140]},
     theirs: {morning: [70, 140], midday: [40, 52, 110], rush: [30, 60, 72, 118, 156, 196], closing: [6]},
     notes: [
@@ -173,7 +174,7 @@ export const WEEK = [
     levels: {morning: '01', midday: '012', rush: '012', closing: '01'},
     lines: [1, 3],
     cold: 0.18,
-    offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 44, 88, 100, 140, 176], closing: [4]},
+    offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 44, 88, 100, 140, 170], closing: []},
     flash: {morning: [140], midday: [40], rush: [30, 120]},
     theirs: {morning: [80], midday: [70], rush: [58, 112, 170], closing: []},
     notes: [
@@ -193,7 +194,7 @@ export const WEEK = [
     levels: {morning: '012', midday: '012', rush: '012G', closing: '01'},
     lines: [2, 4],
     cold: 0.2,
-    offers: {morning: [2, 26, 58, 96, 108, 160], midday: [5, 16, 56, 90], rush: [3, 12, 40, 72, 84, 126, 168], closing: [3]},
+    offers: {morning: [2, 26, 58, 96, 108, 160], midday: [5, 16, 56, 90], rush: [3, 12, 40, 72, 84, 126, 164], closing: []},
     flash: {morning: [70], midday: [34, 104], rush: [26, 64, 110, 150]},
     theirs: {morning: [30, 38, 110, 150], midday: [10, 20, 74, 82], rush: [6, 14, 22, 58, 66, 98, 106, 140, 148, 182], closing: [3, 8]},
     notes: [
