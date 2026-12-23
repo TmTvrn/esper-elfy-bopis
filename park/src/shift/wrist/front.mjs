@@ -13,6 +13,16 @@ import {mmss} from './tote-pods.mjs'
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 let woken = false // the cuff wakes up once a visit
+/** Has this player seen it wake before? From then on it does so in half the time. */
+function visited() {
+  try {
+    const was = localStorage.getItem('park.day.menu')
+    localStorage.setItem('park.day.menu', '1')
+    return !!was
+  } catch {
+    return false
+  }
+}
 
 /** kit: what the shift gives its parts. pages: {id: ({back}) => screen}, for what opens above the menu instead of leaving it. */
 export function createFront(kit, pages = {}) {
@@ -23,8 +33,8 @@ export function createFront(kit, pages = {}) {
     hum = null // keeps the music going while no day does
   const action = a => kit.action(a),
     sounds = theSound()
-  const save = openSave(),
-    asked = DAYS.findIndex(d => d.toLowerCase() === new URLSearchParams(location.search).get('day')?.toLowerCase())
+  let save = openSave()
+  const asked = DAYS.findIndex(d => d.toLowerCase() === new URLSearchParams(location.search).get('day')?.toLowerCase())
   if (asked >= 0) save.week = {...save.week, day: asked} // ?day=friday goes there at once, to try one day
   const start = how => {
     me.hide()
@@ -53,7 +63,7 @@ export function createFront(kit, pages = {}) {
       hour: home.hour,
       title: `${DAYS[w.day]}, week ${w.number}`,
       text: w.writeUps ? `${w.writeUps} of 4 write-ups. ${w.writeUps > 2 ? 'Careful now.' : 'A day over 80 takes one off.'}` : TEASE[w.day],
-      inside: make('div', '', relaxed),
+      inside: make('div', 'dw-lines', relaxed),
       choices: [
         {label: 'Clock in', icon: 'week', tone: 'action', sound: 'launch', press: () => start('day')},
         ...(w.day ? [{label: 'Start over', press: again}] : []),
@@ -92,6 +102,7 @@ export function createFront(kit, pages = {}) {
     if (id !== 'room') return start(id)
     action('room') // it takes the menu down itself
     if (!home) return
+    home.above(true)
     modal({
       hour: home.hour,
       title: 'The room is locked',
@@ -111,6 +122,7 @@ export function createFront(kit, pages = {}) {
       const hold = kit.ctx?.stock?.hold
       if (ready && hold) picturesFrom({renderer: kit.renderer, hold})
       if (home) return home.refresh()
+      save = openSave() // a day has kept its own since
       suit(kit.settings)
       giveVoice((n, o) => sounds.play(n, o))
       sounds.mood('menu')
@@ -118,7 +130,7 @@ export function createFront(kit, pages = {}) {
       addEventListener('keydown', unlock, {once: true})
       home = createHome({
         open,
-        boot: !woken,
+        boot: !woken && (visited() ? 'short' : 'long'),
         leave: () => {
           me.hide()
           action('leave')
