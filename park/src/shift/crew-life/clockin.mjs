@@ -151,7 +151,16 @@ export function createClockIn({kit, crew}) {
     const prop = stand(),
       at = new T.Vector3()
     kit.parts.wrist?.hide?.(true)
+    // Ottaline says her two lines while you read them, one after the other
+    const lines = [...two]
+    let next = 0.8
     const release = hold(kit, (dt, t) => {
+      if (lines.length && t >= next) {
+        const text = lines.shift(),
+          secs = kit.parts.sound?.play('speak', {who: 'ottaline', text, mood: 'flat'}) || 0.6 + text.length * 0.04
+        crew.talk('ottaline', secs)
+        next = t + secs + 0.3
+      }
       const k = kit.still ? 1 : Math.min(1, t / 2.6),
         e = 1 - (1 - k) ** 3,
         drift = kit.still ? 0 : Math.sin(t * 0.23) * 0.25,
@@ -164,8 +173,6 @@ export function createClockIn({kit, crew}) {
       prop.spin(t)
       kit.draw()
     })
-    // Ottaline says her two lines while you read them
-    crew.talk('ottaline', 6)
     live = {screen, prop, release}
   }
 

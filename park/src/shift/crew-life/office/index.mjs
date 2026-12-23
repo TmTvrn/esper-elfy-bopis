@@ -29,7 +29,8 @@ export function createOfficeScreen({kit}) {
     const panel = pane(children, 'cl-office')
     s.screen = openScreen({inside: panel, first, back: () => true})
   }
-  function say(text, mood = 'calm', act = 'idle') {
+  /** punch: the music drops for a beat first. */
+  function say(text, mood = 'calm', act = 'idle', punch = false) {
     const s = live
     s.mood = mood
     s.act = act
@@ -37,6 +38,7 @@ export function createOfficeScreen({kit}) {
     s.said.classList.remove('in')
     void s.said.offsetWidth
     s.said.classList.add('in')
+    if (punch) kit.parts.sound?.play('hush', {seconds: 1.4})
     const secs = kit.parts.sound?.play('speak', {
       who: 'brightly',
       text,
@@ -98,7 +100,7 @@ export function createOfficeScreen({kit}) {
         s.summary = s.day.summary?.() ?? s.summary
         const after = s.summary.incidents.find(i => i.id === incident.id)?.bill ?? before
         const r = reactionTo(e.delta, s.rng)
-        say(r.line, r.mood, r.mood === 'glad' ? 'cheer' : 'idle')
+        say(r.line, r.mood, r.mood === 'glad' ? 'cheer' : 'idle', true)
         kit.parts.sound?.play('stamp')
         const go = next('Next')
         card(
@@ -119,7 +121,7 @@ export function createOfficeScreen({kit}) {
     const s = live,
       r = s.summary
     if (!r.bills.length) return s.steps.shift()?.()
-    say('And now the fun part. Itemized!', 'glad')
+    say('And now the fun part. Itemized!', 'glad', 'idle', true)
     // lines of the same thing are added up
     const rows = new Map()
     for (const b of r.bills) {
@@ -160,7 +162,12 @@ export function createOfficeScreen({kit}) {
     if (!w) return s.steps.shift()?.()
     const t = WRITE_UP[w.step] ?? WRITE_UP[1],
       last = w.step >= 4
-    say(last ? 'Please sit down. No, the other down.' : 'This next part is very serious. Watch my face.', last ? 'sad' : 'cross')
+    say(
+      last ? 'Please sit down. No, the other down.' : 'This next part is very serious. Watch my face.',
+      last ? 'sad' : 'cross',
+      'idle',
+      true,
+    )
     const go = next(t.sign)
     card(
       [
