@@ -4,6 +4,7 @@ import {escapeHtml} from '../guest/html.mjs'
 import {CSS} from './hud-styles.mjs'
 import {mmss, introScreen, pauseScreen, summaryScreen} from './hud-screens.mjs'
 import {createSmallPlay} from './hud-small-play.mjs'
+import {createFront} from './wrist/front.mjs'
 
 const el = (tag, cls, html = '') => {
   const e = document.createElement(tag)
@@ -126,16 +127,28 @@ export class Hud {
   }
   /** A day at work has the cuff on the wrist; the old handheld stays in the drawer. */
   day(on) {
+    this.onWrist = on
     this.root.classList.toggle('on-the-wrist', on)
   }
   screen(html) {
+    this.front?.hide()
     this.panel.hidden = !html
     document.body.classList.toggle('paused', !!html)
     this.panel.innerHTML = html ? `<div class="card">${html}</div>` : ''
     if (html) this.panel.querySelector('.first')?.focus({preventScroll: true})
   }
+  /** The way into the game: the cuff's own menu, or the plain card if the menu cannot be drawn. */
   intro(ready, best) {
-    this.screen(introScreen({touch: this.touch, ready, best}))
+    try {
+      this.front ??= createFront({action: this.on.action})
+      if (!this.front.open) this.screen('')
+      this.front.show({ready, best})
+      document.body.classList.add('paused')
+    } catch (error) {
+      console.error('The front menu stopped:', error)
+      this.front = {hide() {}}
+      this.screen(introScreen({touch: this.touch, ready, best}))
+    }
   }
   stroll(on) {
     this.rideCard.classList.remove('lift')
@@ -212,6 +225,7 @@ export class Hud {
   }
   /** Called every frame; writes to the page only when words change. */
   frame(s, g, near) {
+    if (this.onWrist) return this.riding(s.ride, s)
     const by = k => s.by.get(k).name,
       now = g.line?.order || s.hand?.order,
       C = s.choice,
