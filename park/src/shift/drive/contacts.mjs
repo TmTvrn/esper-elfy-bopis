@@ -1,0 +1,119 @@
+// What a touch does to the ride, and what is told about it: one report for each hit, with its speed, place and side.
+import {turn} from '../sim/walker.mjs'
+import {VEHICLES, WALLS, PEOPLE} from './tuning.mjs'
+import {clamp, wrap, endDrift} from './ride.mjs'
+import {fit} from './body.mjs'
+
+export function createContacts(floors, tell) {
+  let free = 9, // seconds since a wall was last touched
+    last = 0
+  const met = new Map(),
+    knock = [0, 0] // the recoil of a hard stop
+  let now = 0
+
+  /** What a wall does: it takes the speed into it and turns the rest along it. */
+  function wall(me, hit, list) {
+    const ride = me.ride,
+      v = ride.speed,
+      s = Math.sin(ride.way) * v,
+      c = Math.cos(ride.way) * v,
+      straight = Math.max(0, -(s * hit.nx + c * hit.nz)),
+      into = Math.max(hit.speed || 0, straight)
+    if (into > 0.6 && (free > WALLS.again || into > last * 1.7 + 1)) {
+      const thing = floors.thing(me.l, hit.x - hit.nx * 0.1, hit.z - hit.nz * 0.1),
+        at = turn(ride.heading, Math.atan2(hit.x - me.x, hit.z - me.z))
+      list.push({what: thing?.what || 'wall', id: thing?.id ?? null, l: me.l, x: hit.x, z: hit.z, nx: hit.nx, nz: hit.nz, speed: into, at})
+      last = into
+      free = 0
+      if (thing && into >= thing.tips) {
+        ride.speed *= WALLS.through
+        return
+      }
+      if (into > 3) {
+        endDrift(ride, tell)
+        ride.charge = ride.tier = ride.left = 0
+      }
+    }
+    if (into > 0.6) free = 0
+    if (into <= 0) return
+    const kx = s + hit.nx * straight,
+      kz = c + hit.nz * straight,
+      along = Math.hypot(kx, kz) * Math.max(0.55, 1 - WALLS.scrape * into),
+      headOn = hit.stuck || into > along * 1.9
+    if (into > 1.5) {
+      knock[0] = hit.nx * into * WALLS.bounce * (headOn ? 1.6 : 1)
+      knock[1] = hit.nz * into * WALLS.bounce * (headOn ? 1.6 : 1)
+    }
+    if (v < 0) {
+      // Backing into something swings the tail along it.
+      ride.speed = -Math.max(along, Math.min(-v, 0.6))
+      if (straight && along > 0.01) ride.heading = wrap(ride.heading + wrap(Math.atan2(-kx, -kz) - ride.way) * 0.15)
+      ride.way = ride.heading
+      ride.slip = 0
+      return
+    }
+    if (headOn) {
+      ride.speed = Math.min(along, 1.2)
+      return
+    }
+    ride.speed = along
+    ride.way = Math.atan2(kx, kz)
+    ride.slip = clamp(wrap(ride.heading - ride.way), -1, 1)
+  }
+
+  /** Slowly, people are something to walk round. Fast, they are not in the way for long. */
+  function people(me, bodies, grid, list, dt) {
+    const near = bodies?.(me.l, me.x, me.z, 2.2)
+    if (!near?.length) return
+    const ride = me.ride,
+      circles = VEHICLES[ride.vehicle]?.body || [[0, 0.25]]
+    for (const p of near) {
+      if (p.down) continue
+      for (const [ahead, r] of circles) {
+        const dx = me.x + Math.sin(ride.heading) * ahead - p.x,
+          dz = me.z + Math.cos(ride.heading) * ahead - p.z,
+          d = Math.hypot(dx, dz) || 1e-6,
+          wide = p.r || 0.24,
+          deep = r + wide - d
+        if (deep <= 0) continue
+        const nx = dx / d,
+          nz = dz / d,
+          speed = Math.max(0, -((me.vx - (p.vx || 0)) * nx + (me.vz - (p.vz || 0)) * nz))
+        if (speed < 2.4 && !me.ramp) {
+          const q = {x: me.x + nx * deep, z: me.z + nz * deep, heading: ride.heading}
+          if (fit(grid, q, circles) !== false) {
+            me.x += (q.x - me.x) * Math.min(1, dt * 14)
+            me.z += (q.z - me.z) * Math.min(1, dt * 14)
+          }
+        }
+        if (speed < 1.1 || now - (met.get(p.id) ?? -9) < PEOPLE.again) break
+        met.set(p.id, now)
+        const at = turn(ride.heading, Math.atan2(p.x - me.x, p.z - me.z))
+        list.push({what: p.what || 'person', id: p.id, l: me.l, x: p.x + nx * wide, z: p.z + nz * wide, nx, nz, speed, at})
+        if (ride.on) {
+          ride.speed *= PEOPLE.keep[speed > 7 ? 2 : speed > 4 ? 1 : 0]
+          ride.charge = ride.tier = 0
+        } else if (speed > 3) {
+          me.vx *= 0.5
+          me.vz *= 0.5
+        }
+        break
+      }
+    }
+  }
+  return {
+    knock,
+    wall,
+    people,
+    tick(dt) {
+      now += dt
+      free += dt
+      const fade = Math.exp(-7 * dt)
+      knock[0] *= fade
+      knock[1] *= fade
+    },
+    still() {
+      knock[0] = knock[1] = 0
+    },
+  }
+}

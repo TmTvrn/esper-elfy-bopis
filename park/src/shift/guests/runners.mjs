@@ -3,6 +3,7 @@
 import * as T from 'three'
 import {createBag} from './bag.mjs'
 import {createGuest} from './guest.mjs'
+import {balloon, drop} from './balloons.mjs'
 import {smooth} from '../sim/routes.mjs'
 
 const PACE = 2.2 // meters a second at most
@@ -32,7 +33,9 @@ function fromCrew(id, still) {
   } catch {
     return standIn(id, still)
   }
-  let act = ''
+  let act = '',
+    words = null,
+    left = 0
   return {
     group: f.group,
     height: f.height,
@@ -41,11 +44,23 @@ function fromCrew(id, still) {
       const next = p.waving ? 'wave' : p.carrying ? 'work' : 'idle'
       if (next !== act) f.set({act: (act = next), mood: p.waving ? 'glad' : 'happy'})
       f.frame(dt)
+      if (words && (left -= dt) <= 0) {
+        drop(words)
+        words = null
+      }
     },
-    say: () => f.say?.(2),
+    say(text) {
+      drop(words)
+      words = balloon(text)
+      words.position.y = f.height + 0.2
+      f.group.add(words)
+      left = 2.4
+      f.say(1.2)
+    },
     free() {
+      drop(words)
       f.group.removeFromParent()
-      f.dispose?.()
+      f.dispose()
     },
   }
 }

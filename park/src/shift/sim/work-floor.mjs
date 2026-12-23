@@ -7,6 +7,7 @@ import {LevelNav, Routes} from './routes.mjs'
 import {mend} from './missing-doors.mjs'
 import {edgeDistance, insidePolygon} from '../../core/polygon.mjs'
 import {breakables} from '../crash/breakables.mjs'
+import {rideLines} from '../ways/plain.mjs'
 export const RAMP = {rise: 0.6, run: 9.2, flat: 0.925, r0: 11.1, r1: 13.9, mid: 12.5, arc: 11.2, start: (-70 * Math.PI) / 180, span: 6}
 const SIDES = {n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0]}
 
@@ -484,6 +485,7 @@ export function buildWorld({layout: D, stock, products, spots, burn, sizes = {}}
     levels: D.levels,
     grids,
     breakables: breakables({layout: D, stock}),
+    lines: rideLines(D),
     nav,
     links,
     landings,

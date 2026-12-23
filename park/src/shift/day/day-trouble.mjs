@@ -166,9 +166,7 @@ export class DayTrouble extends DayGuests {
   mount(id) {
     if (this.vehicle === id) return
     if (this.cart.held) this.park()
-    const was = this.vehicle
-    this.vehicle = id
-    this.tell('vehicle', {id, was})
+    this.vehicle = id // the driver tells of it
   }
   /** Weight on the cart, 0 to 1, for the driving model. */
   get load() {
