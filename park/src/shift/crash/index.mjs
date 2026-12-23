@@ -134,8 +134,9 @@ export function createCrashPart(kit) {
     bodies: (l, x, z, r) => people?.bodies(l, x, z, r) ?? [],
     tumble: (figure, push, o) => people?.tumble(figure, push, o) ?? null,
     collect: (x, z) => people?.collect(x, z) ?? null,
-    begin() {
+    begin(day) {
       list.reset()
+      day.bodies = (l, x, z, r) => people?.bodies(l, x, z, r) ?? [] // so the cart meets who walks there
       start()
     },
     event(e, day) {
