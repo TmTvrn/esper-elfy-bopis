@@ -130,5 +130,5 @@ export const cuffCss = `
 .dew .o-line,.dew .one .o-line{min-height:88px;padding-block:var(--s-8)}.dew .o-line .dw-toy{width:60px;height:60px}.dew .one .o-line .dw-toy{width:88px;height:88px}
 .dew .o-line .at b{font:var(--f-head)}.dew .one .o-line .at b{font:var(--f-hero)}.dew .o-line .land{font:var(--f-small)}.dew .one .o-line .land{font:var(--f-title)}.dew .o-head h2{font:var(--f-title)}.o-open{gap:var(--s-12)}
 .dew .o-foot{order:-1}.dew .o-head{order:-2;min-height:0}.dew .o-foot .dw-button.big{font:var(--f-label);min-height:40px;padding-block:var(--s-6)}
-.dew .o-way{min-height:66px;margin-top:0}.dew .o-bud{min-height:48px;padding-block:calc(5*var(--t)) calc(8*var(--t))}.crewcard{min-height:0}.m-floor svg{width:74px;height:33px}.m-word{display:none}}
+.dew .o-way{min-height:66px;margin-top:0}.dew .o-bud{min-height:48px;padding-block:var(--s-8) var(--s-12)}.crewcard{min-height:0}.m-floor svg{width:74px;height:33px}.m-word{display:none}}
 `
