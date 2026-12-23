@@ -1,16 +1,6 @@
-// Back-of-house overhaul seat: bohlook. Called once from boh.mjs before ctx.finish().
-// Owns the crew-side sign family, the ground markings and the whole back-of-house night rig.
-// Guide refs: §9 shape language and lettering, §11 ground, §12 six light layers, §15 hiding the machinery.
-// Coordinates are x, height, north (plan metres), as everywhere in model.mjs.
-//
-// Colour logic (§7, 60/30/10): slate and chalk carry the sign family (60), the Underway's six sector colours
-// zone the work (30), and hi-vis amber is reserved for the one thing that must not be missed (10).
-// The sector colours, names and shapes are the underway seat's (SPINE orange, TIDE blue, ORCHARD green, WORKS pink,
-// CLOCK teal, SEED violet), so a crew sign above ground and a wall stripe below it agree. Coral is ours alone: waste and returns.
-// Shape follows colour, so the system survives grayscale and colour blindness: round, square, pointed, plus a cross for waste.
-//
-// Night groups follow lights.mjs: nightSite, night0, night1, nightB (viewer.mjs shows every night* group at night).
-// Real lights are budgeted (about 14); everything else is additive pools, washes and glow sprites, which cost a few draw calls.
+// The crew-side sign family, the painted ground markings and the whole back-of-house night lighting.
+// Sector colours, names and shapes come from the Underway streets; hi-vis amber is only for what must not be missed.
+// Coordinates are x, height, north (plan metres).
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../core/scene-context.mjs'
 import {ANCHOR} from '../build-steps.mjs'
@@ -28,7 +18,7 @@ const SECT={clock:from(UW.CREW),spine:from(UW.SPINE),tide:from(UW.TIDE),orchard:
  dock:from(UW.DOCK),seed:from(UW.SEED),coral:{c:'#ff6f61',shape:'cross',name:'Waste and returns'}}
 const KEY={CREW:'clock',SPINE:'spine',TIDE:'tide',WORKS:'works',DOCK:'dock',SEED:'seed'}
 const sector=(x,z)=>KEY[uwSec(x,z).name]
-const WARM='#ffb35c', LAMP='#ffd9a0', COOL='#d8ecff', TIDE='#8fe3cf', ACID='#cdf26a'
+const WARM='#ffb35c',COOL='#d8ecff'
 const hash=(a,b=0)=>{const v=Math.sin(a*127.1+b*311.7+17.3)*43758.5453;return v-Math.floor(v)}
 const col=(c,k)=>new T.Color(c).multiplyScalar(k)
 
@@ -204,9 +194,6 @@ function chevrons(pts,every,c,y=.05,size=1){
  }
 }
 // A flat painted ring: a torus laid on its side, squashed to paint thickness.
-function ring(x,z,r,c,y=.05,thin=.3){
- ctx.put('band',x,y,z,r,r,thin,c,Math.PI/2,0,0)
-}
 
 // ---------------------------------------------------------------------------------------------
 // The Tanglefin's lit round windows, in world coordinates. Mirrors the hull ellipsoids and pose maths in

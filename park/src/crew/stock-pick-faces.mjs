@@ -23,7 +23,7 @@ define('pick_face',b=>{
 // A lane that holds nothing yet keeps a closed drawer.
 define('pick_drawer',b=>{b.chamfer(W-.05,clear*.8,D-.06,0,clear*.4,.01,{c:['#35506b','#5d7f9a'],r:.02});b.box(.16,.03,.03,0,clear*.5,-D/2+.02,{c:ORANGE})})
 define('pick_number',b=>{for(const s of[-.2,.2])b.box(.04,.42,.04,s,.2,0,{c:NAVY});b.chamfer(.66,.62,.06,0,.68,0,{c:[ORANGE,'#ffc07a'],r:.03})})
-export function pickFaces(){
+export function buildStockPickFaces(){
  const P=ctx.P,floor=P.levels['0']+FACE.floor,cells=[...laneCells(P.items,products).values()],packs=[]
  for(const b of banks(P.items)){
   const mine=cells.filter(c=>c.tag===b.tag);if(!mine.length)continue

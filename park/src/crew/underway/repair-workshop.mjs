@@ -32,7 +32,7 @@ function bench(b,L,c){
  for(const s of[-1,1])for(let k=0;k<4;k++){b.box(.7,.18,.03,s*(L/2-.48),.16+k*.205,-.345,{c:[mix(c,INK,.25),mix(c,'#ffffff',.1)],bevel:.01});b.box(.22,.025,.04,s*(L/2-.48),.2+k*.205,-.37,{c:POP})}
  b.box(L-1.9,.05,.6,0,.3,.05,{c:STEEL2});b.box(L-1.9,.62,.04,0,.6,.34,{c:INK})}
 const lid=(b,x,y,z,r,o)=>{b.at(x,y,z,o?.ry||0,()=>{b.lathe([[r,0],[r,.05],[r*.8,.13],[r*.3,.18],[.001,.19]],0,0,0,{c:o?.c||[TEAL2,TEAL],n:16,rx:o?.rx||0});b.ring(r,.02,0,.02,0,{c:ORANGE,rx:PI/2+(o?.rx||0),n:18,m:4})})}
-export function workshop({level='B',y=0}){
+export function buildRepairWorkshop({level='B',y=0}){
  fit('shop|floor',b=>{b.box(11.4,.05,10,-53.7,F-.025,36,{c:'#4a5470'});for(let i=0;i<9;i++)for(let j=0;j<8;j++)if((i+j)%2)b.box(1.25,.006,1.23,-58.77+i*1.267,F+.004,31.63+j*1.25,{c:(i*5+j)%4?'#535e7c':'#5c6886'})
    // yellow line round the lift, walkway past the benches, a pale ring where the mechanic stands
    for(const s of[-1,1]){b.box(4.9,.006,.09,CX,F+.014,CZ+s*1.7,{c:POP});b.box(.09,.006,3.49,CX+s*2.45,F+.014,CZ,{c:POP})}

@@ -12,7 +12,7 @@ const blades=(b,x,z,s,k,y=0)=>{for(let i=0;i<6;i++){const a=i*1.05+k,l=s*(.7+.4*
 // a goose-neck lamp on the wall
 const lamp=(b,x,h)=>{b.cyl(.12,.05,x,h,-.02,{c:ORANGE,rx:PI/2,n:8});b.bar([[x,h,-.05],[x,h+.3,-.3],[x,h+.24,-.6]],.028,{c:INK,n:5});b.lathe([[.06,.22],[.14,.18],[.3,.02],[.32,0]],x,h,-.62,{c:[NAVY,BLUE],n:10});b.cyl(.23,.04,x,h+.02,-.62,{c:WARM,glow:true,n:10})}
 const pipe=(b,x)=>{b.box(.34,.26,.26,x,4.62,-.16,{c:ORANGE,bevel:.03});b.cyl(.075,4.4,x,2.4,-.16,{c:TEAL2,n:8});for(const h of[.9,2.4,3.9])b.box(.24,.07,.2,x,h,-.12,{c:INK});b.bar([[x,.3,-.16],[x,.14,-.2],[x,.1,-.42]],.075,{c:TEAL2,n:7})}
-export function crewFront({level='0',y=0}){
+export function buildSouthFront({level='0',y=0}){
  const Z=-.16
  fit('front|pack',b=>b.at(-57.5,0,Z,0,()=>{const W=16
    b.box(W,.42,.4,0,.21,-.03,{c:[STONE[0],STONE[1]]});for(let i=0;i<13;i++)b.chamfer(1.1+.2*randomAt(i),.3+.14*randomAt(i+4),.3,-7.4+i*1.23,.17,-.2,{c:[STONE[i%3],mix(STONE[(i+1)%3],'#b7a2b8',.35)],r:.07})
@@ -58,7 +58,7 @@ export function crewFront({level='0',y=0}){
  say('drive','Drive Up',-57.5,4.32,4.0,.74,-.5,'#2fd6c4','#10353f','#fff4da');say('crew','Crew',-42.4,4.28,1.9,.56,-.5,ORANGE,'#251e40','#ffdf94')
 }
 /** The kitchen's window on the road: a bay with blinds, a sill garden and three people who are always just about to go back. */
-export function kitchenBay({level='1',y=0}){
+export function buildKitchenBayWindow({level='1',y=0}){
  fit('front|bay',b=>b.at(-46.5,0,-.1,0,()=>{const W=11.2,D=.75,H=4.5
    b.box(W,4.3,.04,0,2.45,.0,{c:['#5a2f3f','#ffb878']});b.box(W,.5,.03,0,.55,-.03,{c:'#6d4426'})
    // back of the room: shelves of jars, pans, three lamps
@@ -80,7 +80,7 @@ export function kitchenBay({level='1',y=0}){
 // ---- Drive Up from above: what the train and the Great Wheel see. Moss roofs, vents, edge lamps and a number for every bay.
 const BAY=['#3fd0c0','#ffb845','#ff7f6e','#6fb6ff']
 export const SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'},BAR={a:[0,.9,1,0],b:[.45,.45,0,1],c:[.45,-.45,0,1],d:[0,-.9,1,0],e:[-.45,-.45,0,1],f:[-.45,.45,0,1],g:[0,0,1,0]}
-export function bayTops({level='0',y=0}){
+export function buildBayNumberTops({level='0',y=0}){
  // digits read from the west and from above: up is east for bays 1 to 8, so a rider on the line reads them the right way
  const digit=(b,t,x,h,z,s,c)=>[...t].forEach((q,i)=>{const o=(i-(t.length-1)/2)*1.5*s;for(const k of SEG[q]){const [u,v,wide]=BAR[k];b.box(wide?.24*s:1.05*s,.1,wide?1.05*s:.24*s,x+v*s,h,z-(o+u*s),{c})}})
  fit('bt|west',b=>{

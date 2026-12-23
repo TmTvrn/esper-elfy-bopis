@@ -9,14 +9,14 @@ import {every} from '../core/clock.mjs'
 import {since} from '../motion/turn-of-the-tide.mjs'
 import {TANKS} from './underway/goo-plant-gallery.mjs'
 import {smoothstep} from '../core/math.mjs'
-const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',BRASS='#e2b45c'
+const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',BRASS='#e2b45c'
 
 const bump=(s,a,b,c,d)=>s<0?0:smoothstep(a,b,s)*(1-smoothstep(c,d,s))
 const flat=(c,o={})=>new T.MeshBasicMaterial({color:c,...o})
 const add=(group,mesh,name)=>{mesh.name=name;mesh.userData.plan=mesh.userData.moving=true;ctx.group(group).add(mesh);return mesh}
 
 /** The whistle over the plant window and the three tanks behind it. */
-export function pumpWhistle({level='B',y=0}){
+export function buildPumpWhistle({level='B',y=0}){
  const X=-28.3,Z=19.5,H=2.62
  fit('hour|whistle',b=>{b.bar([[0,1.24,.2],[0,.95,.1],[0,.3,0]],.07,{c:'#c9763f',n:7});b.lathe([[.09,0],[.2,.04],[.2,.1],[.13,.14]],0,.22,0,{c:BRASS,n:12});b.lathe([[.15,0],[.16,.02],[.16,.46],[.12,.54],[.03,.6]],0,.42,0,{c:['#b9822e',BRASS],n:12});b.box(.2,.06,.04,0,.46,-.15,{c:INK});b.ring(.2,.035,0,.2,0,{c:ORANGE,rx:PI/2,n:12});b.bar([[.12,.6,0],[.42,.52,0],[.5,.1,0]],.02,{c:INK,n:5});b.ball(.07,.5,.06,0,{c:'#ff5a4d',detail:0})},'under',level,X,y+H-.3,Z,0,false)
  const puff=add('walls'+level,new T.InstancedMesh(new T.IcosahedronGeometry(1,1),flat('#eafffb',{transparent:true,opacity:.55,depthWrite:false}),22),'whistle steam')
@@ -31,7 +31,7 @@ export function pumpWhistle({level='B',y=0}){
 }
 
 /** A horn and a turning lamp between doors 1 and 2: the yard knows the hour without a clock. */
-export function dockHorn({level='0',y=0}){
+export function buildDockHorn({level='0',y=0}){
  const X=-71.75,Z=69.35,H=5.3
  fit('hour|horn',b=>{b.chamfer(1.5,.3,.5,0,-.2,.1,{c:[INK,NAVY],r:.05});b.lathe([[.34,0],[.36,.08],[.26,.14]],0,-.05,0,{c:ORANGE,n:12});b.cyl(.1,.34,0,.2,0,{c:'#ffb03a',glow:true,n:8});b.lathe([[.2,.38],[.08,.5],[.001,.54]],0,-.05,0,{c:ORANGE,n:12});for(let i=0;i<6;i++){const a=i*tau/6;b.bar([[.27*cos(a),.05,.27*sin(a)],[.2*cos(a),.34,.2*sin(a)]],.014,{c:INK,n:4})}
    for(const s of[-1,1]){b.lathe([[.06,0],[.09,.16],[.27,.42],[.3,.44]],s*.56,-.6,-.05,{c:['#b9822e',BRASS],n:12,rx:PI/2+.25});b.cyl(.1,.18,s*.56,-.5,.12,{c:NAVY,n:8})}},'crew',level,X,y+H,Z,-PI/2,false)
@@ -42,7 +42,7 @@ export function dockHorn({level='0',y=0}){
 }
 
 /** Drive Up: a ring of light in the bay's own colour rolls out on every pad, bay after bay, as the wave goes by. */
-export function bayRings({level='0',y=0}){
+export function buildBayRings({level='0',y=0}){
  const m=add('floor'+level,new T.InstancedMesh(new T.RingGeometry(.82,1,28),new T.MeshBasicMaterial({transparent:true,blending:T.AdditiveBlending,depthWrite:false}),24),'bay rings'),o=new T.Object3D(),q=new T.Color(),BAY=['#3fd0c0','#ffb845','#ff7f6e','#6fb6ff'];m.frustumCulled=false
  for(let i=0;i<24;i++)m.setColorAt(i,q.set(BAY[(i%8)>>1]))
  every(t=>{const s=since(-78,16);m.visible=s>=0&&s<12;if(!m.visible)return
@@ -51,7 +51,7 @@ export function bayRings({level='0',y=0}){
 }
 
 /** The mountain painted on the garden wall opens its eyes, yawns, looks both ways and goes back to sleep. */
-export function mountainWakes({level='2',y=0}){
+export function buildMountainYawn({level='2',y=0}){
  const G=add('walls'+level,new T.Group(),'mountain face');G.position.copy(V(-40.98,y,32.6));G.rotation.y=-PI/2
  const ball=new T.SphereGeometry(1,18,10),white=flat('#fff8e8'),ink=flat('#1c1826'),mouth=flat('#6e2544'),lid=flat('#3f7490'),tongue=flat('#ff7f9f'),M=(m,u,h,v,w,t,d=.08)=>{const o=new T.Mesh(ball,m);o.position.set(u,h,-v);o.scale.set(w,t,d);o.userData.moving=true;G.add(o);return o}
  const eyes=[-1,1].map(s=>({w:M(white,1.1+s*.62,4.74,-.1,.32,.3),p:M(ink,1.1+s*.62,4.74,-.17,.13,.15),l:M(lid,1.1+s*.62,4.9,-.12,.36,.2,.13),s}))
@@ -66,7 +66,7 @@ export function mountainWakes({level='2',y=0}){
 const PLACES=[];let tex=null,shown='',face=null
 const two=n=>String(n).padStart(2,'0')
 /** Park time: it is always on the hour when the tide turns, every four minutes, first at 45 s. */
-export const parkTime=t=>{const u=(t-45)/240,h=Math.floor(u),m=Math.floor((u-h)*60);return two(((h+16)%24+24)%24)+':'+two(m)}
+const parkTime=t=>{const u=(t-45)/240,h=Math.floor(u),m=Math.floor((u-h)*60);return two(((h+16)%24+24)%24)+':'+two(m)}
 function paint(text){
  if(shown===text)return;shown=text
  // lean.mjs empties every canvas once the card has it; this one is painted again, so it takes its size back
@@ -75,7 +75,7 @@ function paint(text){
  ;[0,1,3,4].forEach((i,k)=>{const x=W*(.035+k*.232+(k>1?.03:0)),w=W*.205;g.fillStyle='#2b2438';g.beginPath();g.roundRect(x,H*.1,w,H*.8,H*.07);g.fill();g.fillStyle='#ffe9b8';g.font=`900 ${H*.74}px "Arial Black",Arial,sans-serif`;g.fillText(text[i],x+w/2,H*.54,w*.88);g.fillStyle='#141019';g.fillRect(x,H*.488,w,H*.024)})
  g.fillStyle='#ff9a52';for(const h of[.36,.64]){g.beginPath();g.arc(W*.5,H*h,H*.045,0,7);g.fill()}tex.needsUpdate=true
 }
-export function flipClock({level='0',y=0,x,z,h=3.6,ang=0,both=true,rod=.9}){
+export function buildFlipClock({level='0',y=0,x,z,h=3.6,ang=0,both=true,rod=.9}){
  if(!tex){face=document.createElement('canvas');face.width=512;face.height=200;tex=new T.CanvasTexture(face);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;paint(parkTime(0))}
  fit('hour|clock'+both+rod,b=>{b.chamfer(1.86,.84,.3,0,0,0,{c:[INK,NAVY],r:.1});for(const s of[-1,1]){b.box(1.7,.05,.34,0,s*.4,0,{c:ORANGE,bevel:.02});b.cyl(.13,.1,s*.97,0,0,{c:BRASS,rz:PI/2,n:12});if(rod)b.cyl(.022,rod,s*.6,.42+rod/2,0,{c:INK,n:5})}
    b.lathe([[.13,0],[.24,.07],[.2,.2],[.05,.27]],0,.42,0,{c:['#b9822e',BRASS],n:12});b.ball(.045,0,.72,0,{c:'#ff5a4d',gem:1})},'crew',level,x,y+h,z,ang,false)

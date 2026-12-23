@@ -3,6 +3,7 @@
 import {fit} from '../../style/walls.mjs'
 import {define,place,mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
+import {TUBES} from '../../props/pack-room-tubes.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8',WOOD='#e0a868',WOOD2='#a8703f',KRAFT='#d2a06a',TEAL='#4cb6b0',PINK='#ff7583',GO='#7dff9a'
 // Worker stands on the south side (-z). 5.4 m long, top at .94 m.
 define('bench_pack',b=>{
@@ -45,9 +46,7 @@ define('ready_shelf',b=>{
  for(let r=0;r<3;r++)for(let k=0;k<4;k++){if((r*4+k)%6===4)continue;const c=['#ffb845','#8fdcff','#8b6fd6','#4cb6b0'][(k+r)%4],x=-.99+k*.66,y=.24+r*.64
    b.chamfer(.52,.32,.48,x,y+.17,-.02,{c:[mix(c,INK,.35),c],r:.03});b.box(.55,.04,.51,x,y+.32,-.02,{c:mix(c,'#ffffff',.25)});b.box(.2,.12,.18,x-.08,y+.4,0,{c:KRAFT,ry:.3});if((r+k)%2)b.ball(.08,x+.12,y+.4,-.04,{c:PINK,gem:1});b.box(.16,.05,.02,x,y+.2,-.27,{c:INK})}
 })
-// Paths of the three parcel tubes, park metres [x, height, north]; park/moves-work.mjs sends parcels down them.
-export const TUBES=[[-63.2,10.02,4.72],[-63.2,14.72,4.88],[-58.8,18.23,5.04]].map(([x,z,h])=>[[x,1.95,z],[x,h,z],[-65.05,h,z<17?z:17.1],[-65.05,h,17.1],[-65.05,2.4,17.1]].filter((p,i,a)=>!i||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1],p[2]-a[i-1][2])>.05))
-export function packRoom({level='0',y=0}){
+export function buildPackRoom({level='0',y=0}){
  const at=(name,x,z,a)=>place(name,level,x,y,z,a)
  // worker faces south at the first two; the third backs onto the second aisle
  at('bench_pack',-61,10.2,PI);at('bench_pack',-61,14.9,PI);at('bench_pack',-61,18.05,0)
@@ -68,7 +67,7 @@ export function packRoom({level='0',y=0}){
 }
 // The four steps, left to right as you come in from the clock: one long beam with a panel each, and the same number, colour
 // and lamp again over the place itself and on its floor.
-export const STEPS=[['1','Stage','#ffb52e',-56.6,-57.2,13],['2','Pack','#ff7f9f',-59.35,-61,12.55],['3','Check','#5fe0ff',-62.1,-64.1,8.6],['4','Hand off','#7dff9a',-64.75,-64.55,11.75]]
+const STEPS=[['1','Stage','#ffb52e',-56.6,-57.2,13],['2','Pack','#ff7f9f',-59.35,-61,12.55],['3','Check','#5fe0ff',-62.1,-64.1,8.6],['4','Hand off','#7dff9a',-64.75,-64.55,11.75]]
 function stations({level,y}){
  const Z=21.2,H=3.2
  fit('pack|beam',b=>{b.box(11.3,.16,.2,-60.7,H+.58,Z,{c:[NAVY,BLUE],bevel:.04});for(const x of[-65.7,-61.4,-57.4])b.cyl(.03,.9,x,H+1.1,Z,{c:INK,n:5});STEPS.forEach(([,,c,x],i)=>{const w=i>2?2.05:2.5;b.slab([[-w/2,-.42],[w/2-.18,-.42],[w/2,0],[w/2-.18,.42],[-w/2,.42]].map(([u,v])=>[-u,v]),.12,x,H,Z,{c:[INK,NAVY]});b.box(w-.24,.05,.18,x,H-.47,Z,{c,glow:true});for(const s of[-1,1])b.box(.07,.2,.07,x+s*w*.35,H+.47,Z,{c:ORANGE})})},'crew',level,0,y,0,0,false)
@@ -83,3 +82,4 @@ function stations({level,y}){
 // a number painted on the floor, its foot towards the north door
 const DIGIT={1:[[0,.62,0,-.62,.2],[-.2,.42,.02,.62,.16]],2:[[-.32,.6,.3,.6,.2],[.3,.6,.3,.02,.2],[-.32,.02,.3,.02,.2],[-.32,.02,-.32,-.6,.2],[-.32,-.6,.34,-.6,.2]],3:[[-.32,.6,.3,.6,.2],[.3,.6,.3,-.6,.2],[-.18,.02,.3,.02,.2],[-.32,-.6,.3,-.6,.2]],4:[[-.32,.62,-.32,-.05,.2],[-.32,-.05,.36,-.05,.2],[.2,.62,.2,-.64,.2]]}
 function floorDigit(level,x,y,z,n,c,r){fit('pack|dig'+n,b=>{for(const [u,v,p,q,w] of DIGIT[n]){const L=Math.hypot(p-u,q-v)+w;b.box(L*r,.008,w*r,(u+p)/2*r,0,(v+q)/2*r,{c,ry:Math.atan2(q-v,p-u)})}},'crew',level,x,y,z,PI,false)}
+export {TUBES} from '../../props/pack-room-tubes.mjs' // forward

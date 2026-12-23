@@ -46,15 +46,15 @@ function front(b,c,W,H,w,top,ajar){
  b.box(w,.05,.5,0,.03,-.05,{c:c.metal})
 }
 // kind 'door': stands in the partition; origin on the partition line, front to the street.
-export function staffDoor({land,level,x,z,y,ang=0,w=2,W=3,H=5.4,ajar=0}){
+export function buildStaffDoor({land,level,x,z,y,ang=0,w=2,W=3,H=5.4,ajar=0}){
  const c=pal(land)
  fit(`sd|${land}|${w}|${W}|${H}|${ajar}`,b=>{front(b,c,W,H,w,2.35,ajar);crewFace(b,W,H,w,2.35,.24)},land,level,x,y,z,ang)
- swing(c,land,level,x,y,z,ang,w,ajar)
+ buildSwingDoor(c,land,level,x,y,z,ang,w,ajar)
 }
 // The leaves go in a group of their own: they swing open for a body or a cart, so the walking check leaves them out.
-export function swing(c,land,level,x,y,z,ang,w,ajar){fit(`lv|${land}|${w}|${ajar}`,b=>leaves(b,c,w,2.35,.1,ajar),land,'doors'+level,x,y,z,ang)}
+export function buildSwingDoor(c,land,level,x,y,z,ang,w,ajar){fit(`lv|${land}|${w}|${ajar}`,b=>leaves(b,c,w,2.35,.1,ajar),land,'doors'+level,x,y,z,ang)}
 // kind 'hatch': the room itself. Origin at the middle of the lift face, room reaching D metres south at ang 0.
-export function hatch({land,level,x,z,y,ang=0,W=4.6,D=3.4,H=3.7,w=2.2,skip='',ajar=.9}){
+export function buildLiftHatchRoom({land,level,x,z,y,ang=0,W=4.6,D=3.4,H=3.7,w=2.2,skip='',ajar=.9}){
  const c=pal(land)
  fit(`ha|${land}|${W}|${D}|${H}|${skip}|${w}`,b=>{
    const zf=-(D-.42)
@@ -75,9 +75,9 @@ export function hatch({land,level,x,z,y,ang=0,W=4.6,D=3.4,H=3.7,w=2.2,skip='',aj
    if(!skip.includes('L')){b.box(.05,1.0,1.3,-W/2+.36,1.6,-1.7,{c:PALE});for(let i=0;i<4;i++){b.box(.03,.5-.08*(i%3),.1,-W/2+.4,1.62,-1.25-.3*i,{c:[ORANGE,POP,'#4cb6b0','#ff7583'][i]})}}
    b.box(.2,.34,.06,Math.min(W/2-.5,1.75),1.25,-.06,{c:INK});b.cyl(.06,.04,Math.min(W/2-.5,1.75),1.32,-.1,{c:GO,glow:true,rx:PI/2,n:8})
  },land,level,x,y,z,ang)
- const zf=D-.42;swing(c,land,level,x+zf*Math.sin(ang),y,z-zf*Math.cos(ang),ang,w,ajar)
+ const zf=D-.42;buildSwingDoor(c,land,level,x+zf*Math.sin(ang),y,z-zf*Math.cos(ang),ang,w,ajar)
 }
 // Plain partition between two dressed faces, so no light leaks along the line.
-export function partition({land='crew',level,x,z,y,w,d,h}){
+export function buildPartition({land='crew',level,x,z,y,w,d,h}){
  fit(`pt|${w}|${d}|${h}`,b=>b.box(w,h,d,0,h/2,0,{c:NAVY}),land,level,x+w/2,y,z+d/2)
 }

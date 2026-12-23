@@ -10,7 +10,7 @@ import {crest} from '../../props/guest-amenities.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8',GREEN='#2f5146',GREEN2='#47705f',WOOD='#c4935c'
+const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8'
 const ORDER=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud']
 const HUB=[-46.95,8.05,76],R=3.45
 const arrow=(b,x,z,a,y,s,c)=>b.at(x,y,z,a,()=>{const P=[[0,s],[s*.8,-s*.5],[0,-s*.12],[-s*.8,-s*.5]];b.slab(P,.012,0,0,0,{c,rx:-PI/2})})
@@ -31,7 +31,7 @@ define('sortbasket',b=>{
  b.box(.4,.2,.02,0,-.72,-.37,{c:'#26272f',bevel:.02})
 },{ground:false})
 
-export function dockHallRoom({level='0',y=0}){
+export function buildSortingHall({level='0',y=0}){
  // everything below is in park metres; the origin is the park's own
  fit('hall|walls',b=>{
    const H0=5.75,H1=10.7
@@ -96,7 +96,7 @@ every(t=>{const s=since(HUB[0],HUB[2]),u=s<0?1:Math.min(1,s/13),show=s<0||s>14?0
 }
 
 // ---- The hall's own map and clock, by the crew door in the north wall: what comes in where, and what happens to it next.
-export function hallMap({level='0',y=0}){
+export function buildHallMap({level='0',y=0}){
  const X=-62.6,Z=83.55
  fit('hall|map',b=>{b.chamfer(3.5,2.3,.12,0,2.0,0,{c:[INK,NAVY],r:.06});b.box(3.6,.12,.2,0,3.18,-.03,{c:ORANGE,bevel:.03});b.box(3.6,.08,.16,0,.84,-.03,{c:ORANGE});b.box(3.1,.04,.1,0,3.08,-.12,{c:WARM,glow:true});for(const s of[-1,1])b.box(.14,3.1,.16,s*1.72,1.6,0,{c:NAVY,bevel:.03})
    for(let i=0;i<4;i++){b.box(.2,.28,.05,-1.2+i*.26,.66,-.08,{c:['#ff7583',POP,'#4cb6b0','#fff4da'][i],bevel:.01})}},'crew',level,X,y+1.0,Z,0,false) // high enough to read over the floor machines

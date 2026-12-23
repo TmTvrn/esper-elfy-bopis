@@ -1,10 +1,6 @@
-// Art Room (#45) seat: art-crew. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Back of house decisions from Steven's review (coordination/art-room/applied/crew.md):
-//   Stack Shift #31 -> three full-size working forklifts on the apron (toy proportions, chunky wheels, blue hubs, yellow body)
-//   SweepVolt #35   -> a cleaning station at the dock (NW corner) and one in the Underway (dock lobby pocket)
-//   Sapstone #74    -> the crew tea dispenser on a rock platform, CAFE annex, west wall
-//   Icespore #16    -> a glowing slush machine beside the tea (the customer one is placed by art-products.mjs)
-// Local frames: x runs forward, z to the left of forward, y up; a is the plan angle (0 = east, pi/2 = north).
+// The three toy-proportion forklifts on the apron, the floor scrubber stations at the dock and the
+// Underway lobby, and the crew tea station in the cafe annex (Sapstone as reference, no branding).
+// Coordinates are x, height, north (plan metres). Local frames: x forward, z left, a plan angle.
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 

@@ -4,8 +4,8 @@ import {fit} from '../../style/walls.mjs'
 import {mix,PI} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',PALE='#c9dde0',ORANGE='#ff9a52',INK='#1c1826',POP='#ffd54a',GO='#7dff9a',STEEL='#b7bfc7',STEEL2='#77818e',GREEN='#34564a',GREEN2='#4a6e5a'
-export const STREAMS=[['Card','#c79a66'],['Film','#7ef3ff'],['Food','#86c95d'],['Glass','#4cb6b0'],['Goo','#b4f53a'],['Broken toys','#ff7583']]
-export function wasteYard({level='0',x=-70,z=85,y=0}){
+const STREAMS=[['Card','#c79a66'],['Film','#7ef3ff'],['Food','#86c95d'],['Glass','#4cb6b0'],['Goo','#b4f53a'],['Broken toys','#ff7583']]
+export function buildWasteYard({level='0',x=-70,z=85,y=0}){
  // origin at the south-west corner; x right to 13, z back to 5.4
  fit('yard|waste',b=>{
    const W=13,D=5.4,H=3.5
@@ -60,7 +60,7 @@ export function wasteYard({level='0',x=-70,z=85,y=0}){
 }
 
 // Dock office: a glazed box for the dock lead, with a hatch for drivers, a kettle, a window seat and a washroom door.
-export function dockOffice({level='0',x,z,y=0}){
+export function buildDockOffice({level='0',x,z,y=0}){
  fit('yard|office',b=>{
    const W=4.4,D=3.3,H=2.9
    b.box(W,.1,D,W/2,.05,D/2,{c:'#6f8796'});b.box(W+.3,.22,D+.3,W/2,H+.1,D/2,{c:NAVY,bevel:.06});b.box(W+.34,.07,D+.34,W/2,H+.02,D/2,{c:ORANGE})
@@ -79,7 +79,7 @@ export function dockOffice({level='0',x,z,y=0}){
 // Berth boards on the front edge, the two steps of the job between them, and a lamp on each bracket.
 const UP=(b,w,h,c,top)=>{for(const s of[-1,1]){b.box(.1,top-h/2,.1,s*w*.36,(top+h/2)/2,0,{c:NAVY});b.box(.34,.1,.3,s*w*.36,top-.05,0,{c:ORANGE,bevel:.03})}
  b.chamfer(w+.3,h+.24,.2,0,0,0,{c:[INK,NAVY],r:.05});for(const s of[-1,1])b.box(w+.1,.05,.24,0,s*(h/2+.05),0,{c,glow:true})}
-export function yardSigns({level='0',y=0}){
+export function buildYardSigns({level='0',y=0}){
  const hang=(key,text,x,z,h,w,t,top,c,deep,{num,px=130}={})=>{fit('ys|'+key,b=>UP(b,w,t,c,top),'crew',level,x,y+h,z,-PI/2,false)
    for(const a of[-PI/2,PI/2])board({key:'ys'+key,level,x,y:y+h,z,ang:a,p:{x:0,y:0,w,h:t,z:-.11},bg:deep,px,draw:(g,W,H,L)=>{if(num){g.fillStyle=c;g.beginPath();g.arc(H*.55,H/2,H*.42,0,7);g.fill();L(g,num,H*.55,H/2,H*.62,H*.7,INK,c,c);L(g,text,H*1.12,H/2,H*.52,W-H*1.3,'#fff4da',deep,deep,'left')}else L(g,text,W/2,H/2,H*.62,W*.92,'#fff4da',deep,deep)}})}
  // the canopy's underside runs from 7.75 m at the front edge to 7.0 m over the columns
@@ -99,7 +99,7 @@ export function yardSigns({level='0',y=0}){
 const WARM2='#ffe4a6'
 // ---- Drive Up: two bell lamps over every bay, each with a ring in the colour of its number.
 const BAY=['#3fd0c0','#ffb845','#ff7f6e','#6fb6ff']
-export function bayLamps({level='0',y=0}){
+export function buildBayLamps({level='0',y=0}){
  const lamp=(c,x,h,z,s=1)=>fit('bl|'+c+s,b=>{b.cyl(.025,.5,0,.62,0,{c:INK,n:5});b.cyl(.13,.05,0,.86,0,{c:ORANGE,n:8});b.lathe([[.06,.42],[.17,.36],[.24,.2],[.46*s,.02],[.5*s,0]],0,0,0,{c:[mix(NAVY,INK,.3),'#3f6a86'],n:9});b.ring(.5*s,.055,0,.0,0,{c,glow:true,rx:PI/2,n:12,m:3});b.lathe([[.001,-.1],[.2*s,-.05],[.33*s,.05]],0,0,0,{c:WARM2,glow:true,n:8})},'crew',level,x,y+h,z,0,false)
  fit('bl|ribs',b=>{for(let k=0;k<4;k++){const y0=3.7-(k%2)*.35-.13,z=k*8+4;for(const x of[-81.6,-76.5,-71.6]){b.box(.22,.12,7.6,x,y0-.06,z,{c:['#3f6a86','#6fa0b4'],bevel:.02});b.box(.07,.03,7.0,x,y0-.13,z,{c:'#ffd9a0',glow:true})}for(const q of[-3.7,0,3.7])b.box(11.6,.09,.16,-76.65,y0-.04,z+q,{c:mix(BAY[k],INK,.35)})}for(let i=0;i<5;i++)b.box(5.2,.1,.18,-92.6,3.4,8.7+i*3.4,{c:mix(BAY[i%4],INK,.35)})},'crew',level,0,y,0,0,false)
  for(let k=0;k<4;k++){const h=3.7-(k%2)*.35-1.02;for(const j of[0,1])for(const x of[-79.4,-73.6])lamp(BAY[k],x,h,k*8+2+j*4)}

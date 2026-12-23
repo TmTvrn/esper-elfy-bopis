@@ -1,5 +1,5 @@
-// OPS, Station. The cart lane, desk, ten reserve banks and both sign faces
-// belong to crewfit and fittings. Dress those same footprints at finished floor.
+// Stock control at finished floor: cart lane, scan-in arch, screen prints, rack banks, parcel tug,
+// bay shutter and trusses, on the footprints that the working rooms draw. Plan metres.
 import * as T from 'three'
 import {ctx,tau,sin,cos} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'

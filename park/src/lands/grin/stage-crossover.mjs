@@ -4,7 +4,7 @@ import * as T from 'three'
 import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import {mixPoints,addScaled} from '../../core/points.mjs'
 
-export function backstage(){
+export function buildStageCrossover(){
  const set='backstageG',crew='peopleBackstageG',pair=[-1,1],pi=tau/2
  const black=0x110d20,ink=0x220f26,plum=0x491738,berry=0x7e1b41,ruby=0xbc1941,
        rose=0xf13551,pink=0xff8373,red=0x8a0e37,wine=0x420e29,rust=0x843a29,
@@ -507,3 +507,4 @@ export function backstage(){
  }
  ctx.group(set)
 }
+export {buildStageCrossover as backstage} // forward

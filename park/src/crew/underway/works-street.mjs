@@ -102,7 +102,7 @@ function asleep(level,y){
 }
 
 // ---- Seed Spur: the roots of the attic's great tree, and the corner of whoever waters them.
-export function rootCorner({level='B',y=0}){
+export function buildRootCorner({level='B',y=0}){
  fit('st|roots',b=>b.at(0,0,-2.4,0,()=>{const B=['#6b4a34','#a8784e'],R=(p,r,q=7)=>b.bar(p,t=>r*(1-.72*t),{c:B,n:q,sides:q>5?6:3,seg:q>5?14:6})
    // where it broke through: a collar of cracked plaster, then six thick roots along the vault and down the east wall
    for(let k=0;k<9;k++){const a=k*tau/9;b.slab([[-.3,0],[.28,.05],[.2,.3],[-.12,.36]],.05,12.0+.95*cos(a),3.5-.12*Math.abs(cos(a)),66.2+1.1*sin(a),{c:['#d8c4e0','#b9a4c8'][k%2],rx:-PI/2,rz:a})}
@@ -126,4 +126,4 @@ export function rootCorner({level='B',y=0}){
  every(t=>{DRIP.forEach(([x,z],i)=>{const D=2.6+i*.9,s=(t+i*1.3)%D,f=s-1.4,h=f<0?2.62:2.62-4.9*f*f,hit=f>.695,k=hit?Math.min(1,(f-.695)/.5):0;o.position.copy(V(x,y+Math.max(.26,h),z));o.scale.setScalar(hit?.001:Math.min(1,.2+s*.6));o.updateMatrix();d.setMatrixAt(i,o.matrix);o.position.copy(V(x,y+.262,z));o.scale.setScalar(hit&&k<1?.03+.15*k:.001);o.updateMatrix();r.setMatrixAt(i,o.matrix)});d.instanceMatrix.needsUpdate=r.instanceMatrix.needsUpdate=true})(0)
 }
 const DRIP=[[12.95,62.3,'#c79a1e'],[12.9,66.5,'#4cb6b0'],[13.25,66.95,'#ff7f9f']]
-export function worksMarks({level='B',y=0}){lost(level,y);notes(level,y);ours(level,y);asleep(level,y)}
+export function buildWorksStreet({level='B',y=0}){lost(level,y);notes(level,y);ours(level,y);asleep(level,y)}

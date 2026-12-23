@@ -2,7 +2,7 @@
 // the crew lift, and the name of the land over every staff door, on the side the crew see.
 import {ctx} from '../core/scene-context.mjs'
 import {fit,pal} from '../style/walls.mjs'
-import {swing} from './staff-doors.mjs'
+import {buildSwingDoor} from './staff-doors.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {board,emblem} from '../style/signage.mjs'
@@ -12,7 +12,7 @@ const rnd=i=>{const s=sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
 
 
 // Two metres of cloth: shelves of blankets facing the diners, a quilted wall, a door at the north end.
-export function linen({level='1',y=0}){
+export function buildLinenCloset({level='1',y=0}){
  const X=-51.5,H=4.7,Z0=.12,Z1=5.7,L=Z1-Z0,ZC=(Z0+Z1)/2
  fit('rest|linen',b=>{
   b.box(1.6,H,L-.3,-.1,H/2,ZC,{c:[DUSK,'#54478a']});b.box(1.95,.24,L,0,.12,ZC,{c:INK})
@@ -43,12 +43,12 @@ export function linen({level='1',y=0}){
  board({key:'restquilt',level,x:X+.9,y,z:ZC+1.05,ang:E_,p:{x:-.02,y:4.27,w:2.5,h:.42,z:-.02},bg:'#2a2450',px:200,draw:(g,W,H)=>{drawText(g,'Sleepers behind this wall',W/2,H*.52,H*.4,CREAM,'center')}})
  board({key:'restlinen',level,x:X+.9,y,z:ZC-1.7,ang:E_,p:{x:0,y:4.05,w:1.9,h:.5,z:-.02},bg:'#2a2450',px:200,draw:(g,W,H)=>{drawText(g,'Blankets',W*.06,H*.36,H*.42,POP);drawText(g,'take one, fold one',W*.06,H*.76,H*.25,CREAM,'left','700')}})
  // The arch between them gets two shut leaves with a porthole each, so soup and laughter stay on their side.
- swing(pal('cloud'),'cloud',level,-53.05,y,13.5,E_,1.28,0)
+ buildSwingDoor(pal('cloud'),'cloud',level,-53.05,y,13.5,E_,1.28,0)
 }
 
 // Daylight: a deep splayed well with a paned roof light, ivy over the rim, and its patch of sun on the floor.
 const WELLS=[[-66.45,34,3.3,3.3,0],[-61.6,35.75,3.5,1.5,1]]
-export function wells({level='1',y=0}){
+export function buildDaylightWells({level='1',y=0}){
  const top=ctx.P.levels['2']-ctx.P.levels['1']-.62
  fit('rest|wells',b=>{for(const [x,z,w,d,k] of WELLS)b.at(x,0,z,0,()=>{const h=.95
    for(const s of[-1,1]){b.box(.1,h,d+.3,s*(w/2+.12),top-h/2+.1,0,{c:[CREAM,'#ffe3b0'],rz:s*.2});b.box(w+.3,h,.1,0,top-h/2+.1,s*(d/2+.12),{c:[CREAM,'#ffe3b0'],rx:-s*.2})
@@ -65,7 +65,7 @@ export function wells({level='1',y=0}){
 
 // Which land is behind this door, and one thing to remember before you push it.
 const SAY={tide:'Mind the wet stones',star:'Stand tall',pipe:'Duck at the elbow',dig:'Lamp on?',yard:'Look both ways',market:'Carts keep left',clock:'It chimes on the hour',collect:'Hands in pockets',midway:'Somebody will cheer',paper:'Hats on',cloud:'Low voices',orchard:'Mind the roots'}
-export function overDoors(){
+export function buildLandNamesOverDoors(){
  const lum=c=>{const n=parseInt(c.slice(1),16);return ((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255}
  for(const q of ctx.P.parts)if(q.kind==='door'&&SAY[q.land]){const L=LANDS[q.land],w=Math.min(q.W-.2,2.8),y=ctx.P.levels[q.level]+.05+(q.y||0),h=w*.36,v=2.95+h/2
   const bg=[...L.wall].sort((a,b)=>lum(a)-lum(b))[0]
@@ -76,7 +76,7 @@ export function overDoors(){
 }
 
 // Two supper tables by the crew's west window: soup, table tennis and water within a few steps of each other.
-export function supper({level='1',y=0}){
+export function buildSupperTables({level='1',y=0}){
  fit('rest|supper',b=>{for(const [k,z] of[[0,43.7],[1,45.35]])b.at(-68.9,0,z,0,()=>{b.chamfer(1.4,.07,.76,0,.74,0,{c:[WOOD2,WOOD],r:.02});b.box(1.42,.03,.78,0,.7,0,{c:'#ff9a52'});b.lathe([[.3,0],[.1,.06],[.07,.66]],0,.03,0,{c:[INK,NAVY],n:8})
    for(const s of[-1,1])b.lathe([[.17,0],[.2,.08],[.18,.38],[.21,.45]],s*.95,.02,k?.1:-.1,{c:[[MOSS,SAGE],['#a8492a',PEACH]][(k+(s>0?1:0))%2],n:9})
    b.lathe([[.06,0],[.12,.05],[.13,.09]],-.35,.78,.05,{c:[POP,LILAC][k],n:9});b.cyl(.11,.01,-.35,.855,.05,{c:'#e8874a',n:9});b.lathe([[.05,0],[.06,.11]],.02,.78,-.18,{c:SAGE,n:7});b.lathe([[.07,0],[.09,.1]],.42,.78,.1,{c:PEACH,n:8});for(let i=0;i<3;i++)b.ball(.07,.42+(i-1)*.06,.95+.04*(i%2),.1,{c:[MOSS,SAGE,'#ff7f9f'][i],gem:1})})
@@ -84,7 +84,7 @@ export function supper({level='1',y=0}){
 }
 // Walls the crew walk past every day: the control room gets a window and a rail of headsets, the fountain a splashback,
 // the two notice stands a second side, the changing-hall post a last thought, the sleepers a picture of tonight's sky.
-export function halls({level='1',y=0}){
+export function buildPassedByWalls({level='1',y=0}){
  const rr=(g,x,yy,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,yy,w,h,r);g.fill()}
  // control room, north side: face at z 37, x -59.6 to -57.9
  fit('halls|control',b=>{b.box(1.62,.14,.1,0,.12,-.03,{c:INK});b.box(1.62,.09,.12,0,1.0,-.04,{c:'#ff9a52'});b.box(1.62,.09,.12,0,2.62,-.04,{c:'#ff9a52'});for(const s of[-1,1])b.box(.1,1.6,.12,s*.77,1.8,-.04,{c:'#ff9a52'})
