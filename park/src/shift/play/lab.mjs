@@ -16,7 +16,7 @@ window.lab = {
     clean()
     addPlayStyle()
     const game = new MoonMarbles(makeRng(3)),
-      screen = (shown = createMarblesScreen(() => {}))
+      screen = (shown = createMarblesScreen(() => {}, {best: 320}))
     game.drop()
     for (let i = 0; i < 50; i++) game.step(1 / 60)
     screen.draw(game, 1 / 60, {use: 'E'}, false)
@@ -27,6 +27,7 @@ window.lab = {
     card.set({
       title: 'Radbug Meadow',
       big: '41.8',
+      unit: 's',
       lines: ['New best!', '3 barrels sent flying, 0.5 s each'],
       seal: 'Meadow Cup',
       again: 'E',

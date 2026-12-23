@@ -186,7 +186,7 @@ window.lab = {
         ...extra,
       },
       next = friday ? [{label: 'To the carts', icon: 'spree'}, {label: 'On to the next week', icon: 'week'}] : [{label: 'Clock in tomorrow', icon: 'week'}],
-      r = openResult(s, [...next, {label: 'Home', icon: 'home'}], {hour})
+      r = openResult(s, [...next, {label: 'Go home', icon: 'home'}], {hour})
     shown.push(() => r.close())
   },
 }

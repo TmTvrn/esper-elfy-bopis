@@ -280,6 +280,8 @@ export function slider({
   return e
 }
 const DROP = 'M8 1.6C10.4 5 13 7.6 13 10.4a5 5 0 0 1-10 0C3 7.6 5.6 5 8 1.6Z'
+/** The drop that fills on whatever is chosen: put it first in anything that can wear `dw-chosen`. */
+export const drop = () => ({html: `<svg class="dw-drop" viewBox="0 0 16 16" aria-hidden="true"><path class="cup" d="${DROP}"/><path class="fill" d="${DROP}"/></svg>`})
 /** One to choose from a few, each with a drop that fills when it is chosen. choices: [[value, words]]; change(value). */
 export function pick({label, text, value, choices, change}) {
   const set = choices.map(([v, words]) => {
@@ -294,7 +296,7 @@ export function pick({label, text, value, choices, change}) {
           change?.(v)
         },
       })
-      b.querySelector('span').insertAdjacentHTML('beforebegin', `<svg class="dw-drop" viewBox="0 0 16 16" aria-hidden="true"><path class="cup" d="${DROP}"/><path class="fill" d="${DROP}"/></svg>`)
+      b.querySelector('span').insertAdjacentHTML('beforebegin', drop().html)
       b.setAttribute('role', 'radio')
       return b
     }),
