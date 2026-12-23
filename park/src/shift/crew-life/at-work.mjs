@@ -60,7 +60,7 @@ export function createCrew({scene, world, still, layout, talk}) {
     return m
   }
 
-  const present = m => m.here && !m.out
+  const present = m => m.here && !m.out && !m.running
   function block(day, m) {
     const on = present(m) && m.down <= 0,
       i = day.standing?.indexOf(m.block) ?? -1
@@ -116,6 +116,8 @@ export function createCrew({scene, world, still, layout, talk}) {
       quiet -= dt
       for (const m of members.values()) {
         const f = m.figure
+        // out with a bag, or walking home from the bay: the guests part draws that one
+        m.running = !!day.runners?.some(r => r.id === m.id && (r.state === 'out' || r.state === 'back'))
         m.cool -= dt
         m.moodFor -= dt
         const seen = present(m) && day.me.l === level && Math.hypot(f.at.x - day.me.x, f.at.z - day.me.z) < TUNE.far

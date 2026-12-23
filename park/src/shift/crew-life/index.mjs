@@ -71,7 +71,6 @@ export function createCrewLifePart(kit) {
         crew.disperse()
       } else if (e.kind === 'incident') incidents.open(e, day)
       else if (e.kind === 'hit' && e.contact.what === 'person') crew.bumped(day, e.contact.id, e.force)
-      else if (e.kind === 'runner') crew.send(e.who, e.state === 'out')
       else if (e.kind === 'phase' && e.id === 'office') {
         if (auto) return
         held = true

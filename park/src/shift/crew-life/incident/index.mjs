@@ -146,7 +146,7 @@ export function createIncidents({scene, world, still, sound, crew, crash}) {
       high = t > AT.leave ? ease((t - AT.leave - 2.5) / 3) * 7 : 0
     place(s.ambulance.group, ax, az, t > AT.leave ? ayaw + Math.PI : t < AT.arrive - 0.6 ? ayaw : bearing({x: ax, z: az}, spot), high)
     s.ambulance.frame(t, moving, still)
-    s.beacon.frame(t, still)
+    s.beacon.frame(t, still, Math.hypot(day.me.x - spot.x, day.me.z - spot.z))
     s.beacon.group.visible = t < AT.leave
     if (moving) s.siren?.set({x: ax, z: az})
     if (t > AT.arrive) once('quiet', () => s.siren?.stop())
