@@ -92,7 +92,6 @@ export const DISPLAYS = {
   photo: ['tips', 90, 5.8],
   weaver: ['tips', 110, 6],
   falls: ['tips', 90, 5.6],
-  dune: ['bursts', 90, 5.4],
   float: ['slides', 200, 6.8],
   chair: ['slides', 40, 4.4],
   cube: ['bounces', 160, 6.4],

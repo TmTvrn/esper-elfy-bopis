@@ -6,7 +6,7 @@ import {createCuff} from './cuff.mjs'
 import {picturesFrom} from './toy-pictures.mjs'
 import {remember} from './catalog.mjs'
 
-const CAPS = {use: 'E', cuff: 'Tab', ping: 'F'} // until the training part says what is pressed
+const CAPS = {use: 'E', cuff: 'Tab', ping: 'Q'} // until the training part says what is pressed
 
 export function createWristPart(kit) {
   let glance = null,
@@ -55,7 +55,14 @@ export function createWristPart(kit) {
       picturesFrom({renderer: kit.renderer, hold: kit.ctx.stock.hold})
       giveVoice((n, o) => kit.parts.sound?.play?.(n, o))
       suit(kit.settings)
-      glance = createGlance({keyFor, still: kit.still, touch: kit.touch, act, sonar: {scene: kit.scene, cam: kit.cam, spotOf}})
+      glance = createGlance({
+        face: id => kit.parts.crew?.portrait?.(id),
+        touch: () => (input ? input.device === 'touch' : kit.touch),
+        keyFor,
+        still: kit.still,
+        act,
+        sonar: {scene: kit.scene, cam: kit.cam, spotOf},
+      })
       cuff = createCuff({
         ask: {act, keyFor, portrait: id => kit.parts.crew?.portrait?.(id)},
         map: {

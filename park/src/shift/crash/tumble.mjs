@@ -136,7 +136,7 @@ export function tumble({pile, figure: f, from, push, home, me, done, stars, soun
     limb('armR', -0.5 * k, 0.5)
     limb('armL', -0.5 * k, -0.5)
     limb('head', sin(w) * 0.28, cos(w) * 0.34)
-    head.set(0, f.tall * 0.62, 0).applyQuaternion(root.quaternion).add(root.position)
+    head.set(0, f.tall * 0.54, 0).applyQuaternion(root.quaternion).add(root.position)
   }
   const steps = {
     fly(dt) {

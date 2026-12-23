@@ -1,12 +1,11 @@
 // The cuff, raised. The wrist comes up from below, the glass unfolds from it on a stem of water, and the world goes on behind.
-// Tab opens and shuts it. Q goes to the next page, 1 to 4 take an offer, arrows and E do the rest.
-import {createSurface, createFocus, make, tabs, pod, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
+// Tab opens and shuts it. The key that pings in play goes to the next page here, 1 to 4 take an offer, arrows and E do the rest.
+import {createSurface, createFocus, make, tabs, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
 import {cuffCss} from './cuff-style.mjs'
 import {createOrdersPage} from './cuff-orders.mjs'
 import {createMessagesPage, createCrewPage} from './cuff-people.mjs'
 import {createMapPage} from './cuff-map.mjs'
-import {stem} from './shapes.mjs'
-import {svg} from './skin.mjs'
+import {createCuffBody} from './cuff-body.mjs'
 
 const PAGES = [
     {id: 'orders', label: 'Orders', icon: 'orders'},
@@ -40,12 +39,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     pages = {orders: createOrdersPage(ask), messages: createMessagesPage(ask), crew: createCrewPage(ask), map: createMapPage(map)}
     bar = tabs(PAGES, {value: last, change: show})
     parts = {clock: numeral('0:00'), spree: make('b'), late: make('b'), ping: dial({size: 54})}
-    const pinger = make('button', 'c-ping', [
-      parts.ping,
-      {html: icon('ping')},
-      make('span', '', 'Ping'),
-      make('span', 'dw-key', ask.keyFor('ping')),
-    ])
+    const pinger = make('button', 'c-ping', [parts.ping, {html: icon('ping')}, make('span', '', 'Ping')])
     pinger.type = 'button'
     pinger.addEventListener('click', () => ask.act('ping'))
     const facts = make('div', 'c-facts', [
@@ -53,14 +47,14 @@ export function createCuff({ask, map, arm, hour, changed}) {
         make('span', 'fact', [{html: icon('hourglass')}, parts.late]),
         parts.clock,
       ]),
-      body = make('div', 'c-body')
-    parts.body = body
-    parts.sheet = pod([make('div', 'c-top', [facts]), body, make('div', 'c-foot', [pinger, make('div', 'c-hints dw-dim', hints())])], {
-      shape: 'pane',
-      cls: 'c-sheet',
-    })
-    parts.stem = svg('svg', {class: 'c-stem', viewBox: '0 0 300 260'})
-    parts.stem.innerHTML = `<path class="back" d="${stem([44, 236], [262, 60], 40, 58, 26)}"/><path class="shine" d="M58 214C86 160 132 118 214 78"/>`
+      page = make('div', 'c-body')
+    parts.body = page
+    parts.skin = createCuffBody()
+    parts.sheet = make('div', 'c-sheet', [
+      make('div', 'c-top', [bar, facts]),
+      page,
+      make('div', 'c-foot', [pinger, make('div', 'c-hints dw-dim', hints())]),
+    ])
     const wrist = make('div', 'c-wrist', {
       html: `<svg viewBox="0 0 260 220"><defs><linearGradient id="dwarm" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#b9cbff"/><stop offset=".5" stop-color="#7f9ff0"/><stop offset="1" stop-color="#4a63b8"/></linearGradient><linearGradient id="dwband" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe0a0"/><stop offset="1" stop-color="#c97a1e"/></linearGradient><radialGradient id="dwdome" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#b8f4ff"/><stop offset=".75" stop-color="#19b3d2"/><stop offset="1" stop-color="#075c78"/></radialGradient></defs>
 <path d="M-34 240C-26 196 0 158 40 124C58 108 82 100 106 108C130 118 140 142 126 164C104 200 82 220 66 250Z" fill="url(#dwarm)" stroke="#2c3f86" stroke-width="3"/>
@@ -69,17 +63,32 @@ export function createCuff({ask, map, arm, hour, changed}) {
 <path class="glow" d="M82 176C44 170 30 138 48 112C66 86 106 86 120 112C132 136 118 182 82 176Z" fill="#7ef0ff" opacity=".35"/>
 <ellipse cx="82" cy="132" rx="33" ry="31" fill="url(#dwdome)" stroke="#063b4e" stroke-width="3" transform="rotate(-32 82 132)"/><path d="M60 124C62 108 78 102 92 106C78 110 70 118 68 130C66 138 59 134 60 124Z" fill="#fff" opacity=".9"/><circle cx="98" cy="146" r="3.5" fill="#fff" opacity=".9"/></svg>`,
     })
-    el.append(parts.stem, wrist, make('div', 'c-open', [bar, parts.sheet]))
+    parts.open = make('div', 'c-open', [parts.skin.el, parts.sheet])
+    parts.wrist = wrist
+    el.append(parts.open, wrist)
+    // The skin leans toward what has the focus, once that has come to rest.
+    el.addEventListener('dw:lit', e => requestAnimationFrame(() => focus && parts.skin.lean(e.target.getBoundingClientRect())))
     parts.pinger = pinger
   }
   const hints = () => [
-    make('span', '', [make('span', 'dw-key', 'Q'), ' next page']),
+    make('span', '', [make('span', 'dw-key', ask.keyFor('ping')), ' next page']),
     make('span', '', [make('span', 'dw-key', ask.keyFor('use')), ' choose']),
     make('span', '', [make('span', 'dw-key', ask.keyFor('cuff')), ' put away']),
   ]
-  const first = () => parts.body.querySelector('.o-car button,.now,.action,button,[data-focus]') || parts.pinger
+  /** The skin fits the room there is, and starts from where the dome is. */
+  function fit() {
+    const {sheet, wrist, open} = parts,
+      u = Math.max(0.62, Math.min(innerWidth / 1280, innerHeight / 720)), // as --u in the styles
+      dome = [wrist.offsetLeft + (82 / 260) * wrist.offsetWidth, wrist.offsetTop + (132 / 220) * wrist.offsetHeight]
+    open.style.transformOrigin = `${dome[0]}px ${dome[1]}px`
+    parts.skin.fit({x: sheet.offsetLeft, y: sheet.offsetTop, w: sheet.offsetWidth, h: sheet.offsetHeight}, dome, u)
+  }
+  const first = () =>
+    parts.body.querySelector('.open,.now,.action,.m-floor[aria-pressed=true]') ||
+    parts.body.querySelector('button,[data-focus]') ||
+    parts.pinger
   function show(id) {
-    last = id
+    last = el.dataset.page = id
     parts.body.replaceChildren(pages[id].el)
     pages[id].opened?.()
     if (id === 'messages') read = view?.messages.length || 0
@@ -126,6 +135,8 @@ export function createCuff({ask, map, arm, hour, changed}) {
       if (!el) build()
       document.body.append(el)
       el.classList.remove('down')
+      fit()
+      addEventListener('resize', fit)
       focus = createFocus(el, {back: () => (me.lower(), true), first: bar.children[1]})
       if (page) last = page
       bar.dw.set(last)
@@ -143,6 +154,8 @@ export function createCuff({ask, map, arm, hour, changed}) {
       el.classList.add('down')
       setTimeout(e => !focus && e.remove(), calm() ? 0 : 230, el)
       arm?.raise(false)
+      removeEventListener('resize', fit)
+      parts.skin.lean(null)
       removeEventListener('mousemove', mouse, true)
       removeEventListener('mousedown', press, true)
       voice('close')
@@ -151,7 +164,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     /** An action from the keys or the pad; true when the cuff took it. */
     act(a) {
       if (!focus) return false
-      if (a === 'next') return (bar.dw.step(1), true)
+      if (a === 'next' || a === 'ping') return (bar.dw.step(1), true)
       const n = /^choice(\d)$/.exec(a)
       if (n) return (last === 'orders' && pages.orders.pick(+n[1] - 1), true)
       return focus.act(a === 'use' ? 'ok' : a)

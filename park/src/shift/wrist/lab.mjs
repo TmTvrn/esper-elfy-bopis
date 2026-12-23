@@ -7,8 +7,10 @@ import {labPieces} from './lab-pieces.mjs'
 import {labToys} from './lab-toys.mjs'
 import {fakeView} from './fake-day.mjs'
 import {createGlance} from './glance.mjs'
+import {createLessonCard} from '../training/lesson-card.mjs'
 import {createCuff} from './cuff.mjs'
 import {createHome} from './home/home.mjs'
+import {openCatalog} from './catalog.mjs'
 import {openResult} from './result.mjs'
 import {openSettings} from './settings-screen.mjs'
 import {everyFrame} from './motion.mjs'
@@ -36,11 +38,11 @@ window.lab = {
     shown.push(labPieces(hour))
   },
   /** extra: parts of the view to set, for example {hand: {...}}. */
-  play(hour = 11, mood = 'rush', extra) {
+  play(hour = 11, mood = 'rush', extra, touch = false) {
     clean()
     const d = day(mood),
       seen = d.view,
-      g = createGlance({keyFor: a => CAP[a] || a, hour, sonar: {}}),
+      g = createGlance({keyFor: a => CAP[a] || a, hour, sonar: {}, touch: () => touch}),
       stop = everyFrame((dt, now) => {
         d.t += dt
         d.view = () => ({...seen.call(d), ...extra})
@@ -51,6 +53,56 @@ window.lab = {
       g.end()
     })
     return Object.assign((window.lab.now = {g, d}), {toString: () => 'ok'}) && undefined
+  },
+  /** The fullest the screen can get: a lesson, five cars, three speakers, a flash order and a prompt or a question. */
+  full(hour = 11, touch = false, asks = false) {
+    const still = {vehicle: 'cart', speed: 0, top: 9, charge: 0, boost: 0, line: false, drift: 0},
+      v = fakeView('rush'),
+      cars = v.orders.filter(o => o.car || o.near != null),
+      choice = {
+        title: 'Which tote?',
+        options: ['Tote 1, Ozzil', 'Tote 2, Miri & Pock', 'Tote 3, Quill', 'Tote 4, Bao Bao'].map((label, id) => ({id, label})),
+      }
+    this.play(
+      hour,
+      'rush',
+      {
+        drive: still,
+        orders: [...v.orders, {...cars[0], no: 9001}],
+        ...(asks ? {choice} : {prompt: {verb: 'Hand the bags to', text: 'Professor Hob, bay C'}}),
+      },
+      touch,
+    )
+    const card = createLessonCard({label: () => 'Space'}),
+      {g, d} = window.lab.now
+    shown.push(card.remove)
+    card.show({who: 'Ottaline', say: 'Do not push it. Ride it.', text: 'Clock in at the machine to get your cuff.', action: 'x'})
+    for (const e of [
+      {from: 'gutter', name: 'Gutter', text: 'It is on your cuff. Thank you.'},
+      {from: 'brightly', name: 'Mr. Brightly', text: 'Welcome, star! Your score is on your wrist. It is always on your wrist.'},
+      {from: 'gutter', name: 'Gutter', text: 'Cart is full to the lamp. Take one of mine?', reply: [{id: 'y', label: 'Yes'}]},
+    ])
+      g.event({kind: 'message', ...e}, d)
+  },
+  /** Which pieces on the glass touch each other, or leave the screen. An empty list is right. */
+  meets() {
+    const seen = [...document.querySelectorAll('.score,.lesson.on,.next.on,.pods,.sun,.prompt.on,.hand.on,.ask.on,.car,.note,.pinger')]
+        .map(e => [e, e.getBoundingClientRect()])
+        .filter(([e, r]) => r.width && getComputedStyle(e).opacity > 0.1),
+      bad = []
+    seen.forEach(([a, r], i) => {
+      if (r.left < -1 || r.top < -4 || r.bottom > innerHeight + 1 || (r.right > innerWidth + 1 && !a.matches('.car')))
+        bad.push(a.className + ' leaves')
+      for (const [b, q] of seen.slice(i + 1))
+        if (
+          Math.min(r.right, q.right) - Math.max(r.left, q.left) > 2 &&
+          Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top) > 2 &&
+          !a.contains(b) &&
+          !b.contains(a)
+        )
+          bad.push(`${a.className} x ${b.className}`)
+    })
+    return bad
   },
   cuff(hour = 11, at = 'orders', mood = 'calm') {
     clean()
@@ -85,6 +137,11 @@ window.lab = {
     shown.push(() => h.close())
     window.lab.now = h
   },
+  catalog(hour = 11) {
+    clean()
+    const s = openCatalog({hour})
+    shown.push(() => s.close())
+  },
   settings(hour = 11) {
     clean()
     const s = openSettings({hour})
@@ -106,6 +163,11 @@ window.lab = {
         bill: 41,
         spree: 23.5,
         metres: 4120,
+        moments: [
+          {clock: '9:12', text: 'Hesper’s order, from your cuff to the shelf in 74 seconds'},
+          {clock: '13:40', text: 'You met a pyramid of tins at full speed'},
+          {clock: '17:05', text: 'Little Onk drew a picture of you. The cart is very good'},
+        ],
         gifts: [{name: 'a shell that hums'}],
         cleared: score > 80,
         earned: {kind: 'key', name: 'the key to the Underway'},

@@ -32,7 +32,7 @@ color:var(--ink);font:500 calc(15*var(--t))/1.35 system-ui,sans-serif;-webkit-us
 .dw-skin.flat .rim{stroke-width:1.2;stroke-opacity:.8}
 
 .dw-icon{width:1.5em;height:1.5em;flex:none;overflow:visible;vertical-align:-.36em}
-.dw-icon .b{fill:currentColor;fill-opacity:.24}.dw-icon .l{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.dw-icon circle{fill:var(--spark,var(--sap));stroke:currentColor;stroke-width:.9}
+.dw-icon .b{fill:currentColor;fill-opacity:.42}.dw-icon .l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dw-icon circle{fill:var(--spark,var(--sap));stroke:currentColor;stroke-width:.9}
 .dw-tote{width:2em;height:2em;flex:none;overflow:visible}.dw-tote text{font:700 10px Fredoka,system-ui;text-anchor:middle;fill:#1c1430}
 
 .dew :where(button){all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:relative;color:var(--ink);min-height:0;background:none;border:0}
@@ -102,6 +102,7 @@ color:var(--ink);font:500 calc(15*var(--t))/1.35 system-ui,sans-serif;-webkit-us
 .dw-tab .dw-skin{opacity:.62;transition:opacity .15s}.dw-tab[aria-selected=true]{transform:translateY(calc(-4*var(--u))) scale(1.06)}.dw-tab[aria-selected=true] .dw-skin{opacity:1}
 .dw-tab .count{min-width:1.5em;padding:.16em .4em;border-radius:1em;background:var(--alarm);color:#2d0503;font-size:.82em;text-align:center}
 .dw-tab .count:empty{display:none}
+.dw-who{flex:none;width:calc(46*var(--u));height:calc(46*var(--u));border-radius:55% 45% 52% 48%/58% 52% 48% 42%;overflow:hidden;display:grid;place-items:center;font:700 calc(22*var(--u)) Fredoka,system-ui;color:#1c1430;background:linear-gradient(#ffffffd0,#fff0 46%),#ffd069;box-shadow:inset 0 0 0 2px #ffffffb8,0 0 0 1px var(--rim-b)}.dw-who img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 
 .dw-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:calc(20*var(--u))}
 .dw-tile{display:block;aspect-ratio:var(--ratio,1.28);transition:transform var(--pop)}

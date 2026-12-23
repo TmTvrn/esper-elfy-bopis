@@ -4,6 +4,8 @@ export function createViewEasing({head, still, eyeHeight}) {
   let turnTo = null
   let square = null
   function step(shift, dt) {
+    // Whoever rides steers the view.
+    if (shift.me.ride?.on) return void (turnTo = square = null)
     if (!still && !turnTo) {
       const g = shift.guide(),
         k =
