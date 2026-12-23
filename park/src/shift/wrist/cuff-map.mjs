@@ -38,7 +38,8 @@ function frameOf(view, box) {
     left = view.clientWidth ? box.clientWidth - W : 0,
     u = Math.max(0.62, Math.min(innerWidth / 1280, innerHeight / 720)) // as --u in the styles
   view.style.setProperty('--pin', u / k)
-  return {k, to: (px, py) => [left + (W - w * k) / 2 + (px - x) * k, (H - h * k) / 2 + (py - y) * k]}
+  const side = view.getAttribute('preserveAspectRatio').startsWith('xMax') ? 1 : 0.5
+  return {k, to: (px, py) => [left + (W - w * k) * side + (px - x) * k, (H - h * k) / 2 + (py - y) * k]}
 }
 /** ctx: the park's {P, D, groups}. where(): {l, x, z, yaw}. bays: [{tag, l, x, z}]. */
 export function createMapPage({ctx, where, bays = []}) {
@@ -77,13 +78,13 @@ export function createMapPage({ctx, where, bays = []}) {
       zs = slabs.flatMap(([, z, , d]) => [z, z + d]).concat(lands.flatMap(a => a.outline.map(p => p[1]))),
       near = l === '0' ? bays.filter(b => b.l === '0') : []
     for (const b of near) {
-      xs.push(b.x - 8, b.x + 4)
+      xs.push(b.x - 5, b.x + 4)
       zs.push(b.z - 3, b.z + 3)
     }
-    const x0 = Math.min(...xs) - 4,
-      x1 = Math.max(...xs) + 4,
-      z0 = Math.min(...zs) - 4,
-      z1 = Math.max(...zs) + 4
+    const x0 = Math.min(...xs) - 1,
+      x1 = Math.max(...xs) + 1,
+      z0 = Math.min(...zs) - 1,
+      z1 = Math.max(...zs) + 1
     const names = [], // {land, x, y, mark, word}: the largest lands first
       sorted = [...lands].sort((a, b) => heart(b.outline).r - heart(a.outline).r)
     let shapes = ''
@@ -96,7 +97,7 @@ export function createMapPage({ctx, where, bays = []}) {
       names.push({land: a.land, x: h.x, y: -h.z, mark: landMark(a.land), word: make('b', 'm-name', c.name)})
     }
     const pin = (cls, inside) => `<g class="${cls}" style="display:none"><g class="pin">${inside}</g></g>`,
-      s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMidYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="flags"></g>${pin('cartpin', `<ellipse cy="3" rx="13" ry="4.5"/><g class="bob"><path d="M0 2C-5-7-25-15-25-34A25 25 0 0 1 25-34C25-15 5-7 0 2Z"/><circle cy="-34" r="18.5"/><g transform="translate(-13.500 -48) scale(1.12)">${icon('cart').replace('<svg', '<svg width="24" height="24"')}</g></g>`)}${pin('you', '<circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/>')}</svg>`
+      s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMaxYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="flags"></g>${pin('cartpin', `<ellipse cy="3" rx="13" ry="4.5"/><g class="bob"><path d="M0 2C-5-7-25-15-25-34A25 25 0 0 1 25-34C25-15 5-7 0 2Z"/><circle cy="-34" r="18.5"/><g transform="translate(-13.500 -48) scale(1.12)">${icon('cart').replace('<svg', '<svg width="24" height="24"')}</g></g>`)}${pin('you', '<circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/>')}</svg>`
     const box = make('div', 'm-sheet', {html: s}),
       over = make('div', 'm-over'),
       gates = near.map(b => ({b, el: make('span', 'm-bay', b.tag)})),
@@ -128,7 +129,7 @@ export function createMapPage({ctx, where, bays = []}) {
       const size = gates[0]?.el.offsetWidth || 0,
         ys = gates.map(g => f.to(g.b.x, -g.b.z)),
         tight = ys.length > 1 && Math.abs(ys[1][1] - ys[0][1]) < size + 1
-      gates.forEach((g, i) => spot(g.el, ys[i][0] - (tight && i % 2 ? size + 2 : 0), ys[i][1]))
+      gates.forEach((g, i) => spot(g.el, ys[i][0] - (tight && i % 2 ? size + 3 : 0), ys[i][1]))
       const place = (e, x, y, r, must) => {
         const [bw, bh] = [e.offsetWidth, e.offsetHeight],
           to = [
@@ -201,6 +202,7 @@ export function createMapPage({ctx, where, bays = []}) {
           at = key
           if (!drawn.has(l.level)) drawn.set(l.level, draw(l.level))
           const map = drawn.get(l.level).box.firstChild.cloneNode(true)
+          map.setAttribute('preserveAspectRatio', 'xMidYMid meet')
           for (const e of map.querySelectorAll('.want,.next')) e.classList.remove('want', 'next')
           for (const e of map.querySelectorAll('.land'))
             if (e.classList.toggle('next', e.dataset.land === l.land)) map.querySelector('.flags').before(e)

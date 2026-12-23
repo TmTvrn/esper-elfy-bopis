@@ -18,7 +18,9 @@ import {everyFrame} from './motion.mjs'
 // Portraits come as the addresses of pictures, as in the park; the others have none.
 const drawn = color =>
     `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><rect width='90' height='90' fill='%23314a86'/><ellipse cx='45' cy='58' rx='32' ry='38' fill='%23${color}'/><circle cx='35' cy='44' r='6'/><circle cx='56' cy='44' r='6'/></svg>`,
-  FACES = {ona: drawn('62d6b4'), prell: drawn('f08a5c')}
+  FACES = Object.fromEntries(
+    Object.entries({ferro: 'ff8f7a', ona: '62d6b4', bix: 'c7a4ff', prell: 'f08a5c', dov: 'a9b8c8'}).map(([id, c]) => [id, drawn(c)]),
+  )
 const CAP = {use: 'E', cuff: 'Tab', ping: 'F'}
 const page = document.body.style
 page.background = 'linear-gradient(#8fc4d8,#5b8fa8)'
@@ -115,7 +117,7 @@ window.lab = {
     const v = fakeView(mood),
       c = createCuff({
         hour,
-        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || '', touch: () => touch, portrait: id => FACES[id]},
+        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || '', touch: () => touch, portrait: id => FACES[id.split(',')[0].toLowerCase()]},
         map: {
           ctx: {D: layout, P: layout, groups: {}},
           where: () => ({l: '0', x: -18, z: 12, yaw: 0.7}),
