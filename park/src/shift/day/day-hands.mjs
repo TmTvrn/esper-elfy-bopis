@@ -173,11 +173,11 @@ export class DayHands extends DayTrouble {
       return h ? h.then() : this.choice ? undefined : this.elsewhere?.()
     }
     if (this.toy) return
-    if (what === 'choose') return this.number(+value)
+    if (what === 'choose') return this.number(value)
     if (!this.clocked) return
     if (what === 'take') return this.takeByHand(value)
     if (what === 'scan') return this.scan()
-    if (what === 'tote') return this.number(+value)
+    if (what === 'tote') return this.number(value)
     if (what === 'putBack') return this.hand?.type === 'item' ? this.putBack() : undefined
     if (what === 'mount') return this.mount(value)
     if (what === 'dismount') return this.mount('foot')

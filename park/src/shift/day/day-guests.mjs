@@ -246,7 +246,7 @@ export class DayGuests extends DayOrders {
       waited = this.waited(c),
       onTime = waited <= PLAN.car.onTime && !o.sorry,
       late = c.mood >= 2 ? S.cross : onTime ? 0 : S.slow,
-      share = o.theirs ? S.theirs : 1
+      share = !o.theirs ? 1 : by === 'you' ? S.theirs : 0 // what the others do from start to end is their score, not yours
     c.state = 'out'
     c.left = this.t
     o.state = 'done'
@@ -261,7 +261,7 @@ export class DayGuests extends DayOrders {
     this.stats[onTime ? 'onTime' : 'late']++
     this.stats.wrong += wrong.length
     if (!o.theirs) this.stats.mine++
-    const tip = +(o.theirs ? (by === 'you' ? PLAN.pay.order * 0.5 : 0) : (this.pay(o) + (perfect ? PLAN.pay.perfect : 0)) * (wrong.length ? 0.5 : 1)).toFixed(1)
+    const tip = +(o.theirs ? share * PLAN.pay.order * 0.5 : (this.pay(o) + (perfect ? PLAN.pay.perfect : 0)) * (wrong.length ? 0.5 : 1)).toFixed(1)
     this.spree += tip
     if (bad + late < 0) this.smileBy((bad + late) * share, wrong.length ? this.complaint(wrong[0]) : 'A long wait')
     else this.smileBy((S.handed + (o.flash ? S.flash : 0)) * share, o.flash ? 'A flash order, on time' : 'On time and right')

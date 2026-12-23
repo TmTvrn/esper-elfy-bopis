@@ -178,7 +178,7 @@ export class Day extends DayNext {
     this.offers.splice(this.offers.indexOf(o), 1)
     o.state = 'missed'
     const picker = this.person('gutter').here
-    if (!kindly && !picker) this.smileBy(PLAN.smile.ignored, 'An order nobody took')
+    if (!kindly) this.smileBy(PLAN.smile.ignored * (picker ? 0.7 : 1), picker ? 'Gutter took what you left' : 'An order nobody took')
     if (!kindly && picker) this.crewBy('gutter', -0.02, 'They took what you left')
     this.tell('passed', {order: o, who: picker ? 'gutter' : null})
   }

@@ -206,22 +206,36 @@ export class DayOrders extends Shift {
     return c.held || near(this.me, c.l, [c.x, c.z], 2.6)
   }
   // ---- picking ----
+  /** How far the gaze is from a place, smaller is better: inside its edges the middle counts, outside them the edge. */
+  gaze(place) {
+    const m = this.me,
+      x = place.x - m.x,
+      y = place.y - this.options.eye,
+      z = place.z - m.z,
+      far = Math.hypot(x, y, z)
+    if (far > 2.7) return 9
+    const level = Math.cos(m.pitch),
+      along = (x * Math.sin(m.yaw) * level + y * Math.sin(m.pitch) + z * Math.cos(m.yaw) * level) / far,
+      angle = Math.acos(Math.min(1, along)),
+      half = Math.atan2(Math.max(place.w, place.h) / 2, far)
+    return angle < half ? 0.1 * angle : angle - half + 0.1 * half
+  }
   /** What the player looks at within reach: a shelf, or a bin in stock control. */
   looking() {
+    const m = this.me
     let best = null,
-      least = 0.24
-    const m = this.me,
-      try1 = (place, a, reserve) => {
-        if (!place || place.l !== m.l || Math.abs(place.x - m.x) > 2.7 || Math.abs(place.z - m.z) > 2.7) return
-        const off = this.off(place)
-        if (off < least) {
-          least = off
-          best = {a, place, reserve}
-        }
+      least = 0.22
+    const consider = (place, a, reserve) => {
+      if (!place || place.l !== m.l || Math.abs(place.x - m.x) > 2.7 || Math.abs(place.z - m.z) > 2.7) return
+      const off = this.gaze(place)
+      if (off < least) {
+        least = off
+        best = {a, place, reserve}
       }
+    }
     for (const a of this.world.addresses) {
-      try1(a, a, false)
-      try1(a.lane, a, true)
+      consider(a, a, false)
+      consider(a.lane, a, true)
     }
     return best
   }

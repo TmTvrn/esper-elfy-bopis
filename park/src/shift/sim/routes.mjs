@@ -269,6 +269,7 @@ export class Routes {
   constructor(world) {
     this.world = world
     this.cache = new Map()
+    this.keep = 14 // places whose distance fields are remembered, about 2 MB each
   }
   /** Everything needed to guide someone to `goal` {l,x,z} from any level. */
   to(goal, cart) {
@@ -277,7 +278,7 @@ export class Routes {
     if (!r) {
       r = {goal, F: {[goal.l]: this.world.nav[goal.l].field([[goal.x, goal.z]], cart)}}
       this.cache.set(key, r)
-      if (this.cache.size > 14) this.cache.delete(this.cache.keys().next().value)
+      if (this.cache.size > this.keep) this.cache.delete(this.cache.keys().next().value)
     } else {
       this.cache.delete(key)
       this.cache.set(key, r)
