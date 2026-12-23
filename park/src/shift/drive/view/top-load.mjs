@@ -4,7 +4,8 @@ import {wireLight} from '../../../render/light.mjs'
 import {createSpring} from './spring.mjs'
 
 const RIM = 0.36, // the totes' upper edge over the basket floor
-  LONG = 0.44 // the longest side a box is drawn with
+  LONG = 0.32, // the longest side a box is drawn with
+  LOW = 0.15 // and how high it may stand, so you see over the pile
 export function createTopLoad(kit, load) {
   let shown = []
   const slide = createSpring(70, 5.5),
@@ -15,9 +16,9 @@ export function createTopLoad(kit, load) {
     shown = want.map((key, i) => {
       const box = kit.goods.copy(key),
         s = box.size || [0.34, 0.24, 0.26],
-        k = Math.min(1, LONG / Math.max(...s)),
-        end = i % 2, // front and back in turn, then a second layer
-        flat = s[1] > Math.max(s[0], s[2]) * 1.15 // tall boxes lie on their backs
+        flat = s[1] > s[2] * 1.2, // tall boxes lie on their backs
+        k = Math.min(1, LONG / Math.max(...s), LOW / (flat ? s[2] : s[1])),
+        end = i % 2 // front and back in turn, then a second layer
       const high = (flat ? s[2] : s[1]) * k
       box.scale.setScalar(k)
       box.rotation.set(flat ? -Math.PI / 2 : 0, flat ? 0 : (i * 1.3) % 0.5, flat ? 0.12 - i * 0.09 : 0)
