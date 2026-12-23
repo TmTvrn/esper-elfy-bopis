@@ -96,6 +96,9 @@ export function buildWindupScene(world, spot, still) {
   })
   body.add(key)
   toy.add(body)
+  // The hall may not be powered up yet: the toys keep their own colors in any light.
+  const lit = new T.MeshBasicMaterial({vertexColors: true, color: '#d8d8d8'})
+  body.traverse(q => q.isMesh && (q.material = lit))
   mat.add(toy)
   let tag = null,
     round = -1
@@ -134,6 +137,7 @@ export function buildWindupScene(world, spot, still) {
     dispose() {
       root.removeFromParent()
       free(root)
+      lit.dispose()
     },
   }
 }

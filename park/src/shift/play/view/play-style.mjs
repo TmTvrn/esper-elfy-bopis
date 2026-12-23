@@ -34,26 +34,12 @@ const CSS = `
 .pl-end .row button+button{background:#dcebe9;color:#142039}
 .pl-end .seal{display:inline-block;margin:6px 0 0;padding:5px 14px;border:3px solid #e0532f;border-radius:12px;color:#e0532f;
   font-weight:900;transform:rotate(-6deg);animation:pl-seal .5s cubic-bezier(.2,1.6,.4,1)}
-.pl-screen{left:50%;top:50%;transform:translate(-50%,-50%);padding:14px;text-align:center;border-radius:26px;
-  background:linear-gradient(180deg,#e07a2a,#a5500f);border:3px solid #ffd45a;box-shadow:0 18px 60px rgba(0,0,0,.45);color:#fff8e8;pointer-events:auto}
-.pl-screen h2{margin:0 0 8px;font:900 21px system-ui;letter-spacing:2px;color:#ffd45a}
-.pl-screen canvas{display:block;margin:0 auto;border-radius:14px;border:4px solid #150d24;width:min(360px,80vw,52vh);height:auto;touch-action:none}
-.pl-screen .hint{margin-top:9px;font-size:13.5px}
-.pl.pl-screen button{margin-top:8px;border:0;border-radius:14px;padding:9px 34px;background:#fff8e8;color:#142039;font-weight:800}
-.pl-wind{left:50%;bottom:30px;transform:translateX(-50%);padding:11px 18px 10px;width:min(420px,90vw);text-align:center}
-.pl.pl-wind button{border:0;border-radius:14px;padding:9px 30px;background:#142039;color:#fff8e8;font-weight:800}
-.pl.pl-wind button:disabled{opacity:.35}
-.pl-spring{position:relative;height:20px;border-radius:12px;background:#d5e8e6;overflow:hidden;margin:7px 0}
-.pl-spring i{display:block;height:100%;background:linear-gradient(90deg,#53e0c4,#ffd45a 70%,#ff7a59)}
-.pl-spring.strain{animation:pl-shake .12s linear infinite}
-.pl-spring s{position:absolute;top:0;bottom:0;width:2px;background:rgba(20,32,57,.25)}
-.pl-fade{inset:0;background:#fff8e8;animation:pl-fade .45s ease-out forwards}
 @keyframes pl-pop{0%{opacity:0;scale:1.6}18%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0;translate:0 -18px}}
 @keyframes pl-seal{from{scale:2.4;opacity:0}to{scale:1;opacity:1}}
 @keyframes pl-shake{50%{translate:3px 0}}
 @keyframes pl-fade{from{opacity:1}to{opacity:0}}
 @media (max-width:640px){.pl.pl-break{width:230px}.pl-break small{display:none}}
-@media (prefers-reduced-motion:reduce){.pl *,.pl{animation-duration:.01s!important}.pl-flash{animation-duration:.9s!important}.pl-spring.strain{animation:none}}
+@media (prefers-reduced-motion:reduce){.pl *,.pl{animation-duration:.01s!important}.pl-flash{animation-duration:.9s!important}.pl-gauge.strain{animation:none}}
 `
 export function addPlayStyle() {
   if (document.getElementById('pl-style')) return
