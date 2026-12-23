@@ -1,11 +1,11 @@
 # Guide check
 
-Does the park follow the [design guide](../theme-park-visual-design.md)? State of 23 December 2026, 04:26 UTC, commit 669daf0b, checked by a reviewer who built none of it. Only the rows partly met on 22 December (21:11 UTC, commit 90f01a05) were checked again; the others stand as found then, except the backs of shelves.
+Does the park follow the [design guide](../theme-park-visual-design.md)? State of 23 December 2026, 04:33 UTC, commit 984716db and four small moves after it, checked by a reviewer who built none of it. Only the rows partly met on 22 December (21:11 UTC, commit 90f01a05) were checked again; the others stand as found then, except the backs of shelves.
 
 |Part|Yes|Partly|No|
 |---|---|---|---|
 |Brief and sections 1 to 18|270|19|0|
-|Section 19, a draft|38|5|0|
+|Section 19, a draft|37|6|0|
 
 On 22 December the brief and sections 1 to 18 stood at 206, 77 and 6, then at 250, 39 and 0. Of the 19 still partly met, nine need ears, a nose or real walkers, one is on purpose and nine are open. Rules that are met are grouped, with their number. Places are meters east and north of the front door, on the Station or outdoors unless a floor is named.
 
@@ -257,9 +257,9 @@ On 22 December the brief and sections 1 to 18 stood at 206, 77 and 6, then at 25
 |Floors shown as a stack|yes|A strip beside every lift, such as (−20, 28)|
 |Shelves nine tenths full|partly|Walls nine tenths, free-standing eight; gaps at Skiff Works (28, 65) and Clock Garden, Loop (−31, 47)|
 |Three heights|yes|Tables, free-standing shelves 1.5 m, wall shelves 2.1 m with the sign above|
-|Aisles never under 1.2 m|partly|Tumble Yard (36, 37) 0.56 m, Game Night (−1, 80) 0.84 m, Figure Nook, Loop (10, 57) 0.9 m; three more just under|
+|Aisles never under 1.2 m|partly|Game Night (−1, 80) 0.84 m, Figure Nook, Loop (10, 57) 0.9 m, Tumble Yard (36, 37) 1.01 m; two more just under|
 |One thing to try, two heights, a place to wait|partly|21 rooms, such as (17, 61); eleven have only figures, cards or one table, such as the Fossil Dig|
-|Bin within 12 m|yes|One corner of the drawn floor has 14.6 m, (−4, 85)|
+|Bin within 12 m|partly|At least 99.5 percent of every floor; a few small corners have 13 m, such as Attic (7, 2)|
 |Seat within 18 m|yes|One narrow end (−14, 52) has 24 m|
 |Extinguisher within 23 m|yes|Everywhere, the cooks included; 23.4 m at one window|
 |Defibrillator within 45 m|yes|Three guest floors and the Grin; farthest 42.5 m|
@@ -276,7 +276,7 @@ Calculated on the drawn floor, with people in the way and lift waits from the bu
 |---|---|---|---|
 |Family with a stroller|506 m, 29 min 58 s|0.93 m|Detours of 4 to 13 m in four places, such as (20, 13)|
 |Guest on wheels|506 m, 28 min 27 s|0.93 m, such as (4, 52)|The same detours|
-|Pickup runner|Station and Loop 384 m, 9 min 25 s; order in the Attic 388 m, 8 min 25 s|0.94 m beside the carts (−45, 34)|One cart at a time behind Stock control; no room beside the people at the gate (−27, 18), 80 m more to the Attic|
+|Pickup runner|Station and Loop 384 m, 9 min 25 s; order in the Attic 315 m, 7 min 18 s|0.94 m beside the carts (−45, 34)|The strip behind Stock control takes one cart at a time|
 |Stocker|154 m, 8 min 51 s|1.15 m|Nothing blocked|
 |Seed Court closed, motion off|Family 624 m, 34 min 22 s; wheels 624 m, 32 min 31 s; runner 438 m, 10 min 14 s|0.94 m|101 m from the west lifts to the Fossil Dig|
 

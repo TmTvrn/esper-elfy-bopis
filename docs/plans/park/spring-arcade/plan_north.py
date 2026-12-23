@@ -60,7 +60,7 @@ def shops():
     lift('ink tray',[-10,54.2,2,1.4],(18.55,58.65,0),runs=('S2/I',))
     lift('stamp bin',[-9.8,52.2,1.6,1.2],(21.1,56.4,2),runs=('S2/E',))
     # Tumble Yard: nest shelves go to the padded north wall, the floor clears for play.
-    lift('nest table',[32.3,30.4,1.4,7.6],(31.2,37.2,1),runs=('S6/I',))
+    lift('nest table',[32.3,30.4,1.4,7.6],(31.2,37.65,1),runs=('S6/I',))
     lift('plush bin',[31.7,24.4,2.6,1.2],(28.0,38.6,2),runs=('S6/E',))
     lose(lambda q:q['room']=='S6' and q['k']=='play')
     lift('soft tunnel',[30.8,25.8,4.4,3.9],(33.75,24.6,1));solid(L,'play',[33.95,24.8,3.5,4],1.5,'','S6','S6')   # 1.6 m of aisle to the wall run, for a cart
@@ -179,7 +179,7 @@ def small_():
     for x in (14.8,19.2,23.8,28.4,37.4):P('pendant','yard',L,x,54,0,y=5.05)
     # Skyway, Tumble Grove
     P('bin1','yard',L,25.4,44.6,WEST)
-    P('bin1','midway',L,-3.55,80.9,EAST)
+    P('bin1','midway',L,-3.55,81.4,EAST)
     P('bench','orchard',L,28.6,36.7,0);P('bin1','orchard',L,26.6,29.3,EAST)
     P('bin1','orchard',L,35.1,33.4,WEST)
     P('water','tide',L,24.6,33,0)

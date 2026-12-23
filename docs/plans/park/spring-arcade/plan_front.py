@@ -195,7 +195,7 @@ def people():
     walks.append(dict(level='0',path=[[1.85,1.5],[1.85,12.6]],closed=False,n=5,seed=5))
     walks.append(dict(level='0',path=[[-17.4,20.2],[-17.4,37.0]],closed=False,n=9,seed=8))
     G(-17.35,8.6,SOUTH,{'type':'queue','n':4},3);G(-33.0,6.5,SOUTH,{'type':'queue','n':3},4);G(-28.15,6.5,SOUTH,{'type':'queue','n':4},6);G(-23.35,6.5,SOUTH,{'type':'queue','n':2},9)
-    G(-8.9,5.4,EAST,'family',7);G(-25.7,19.6,0,'family',12)
+    G(-8.9,5.4,EAST,'family',7);G(-25.7,20.05,0,'family',12)
     G(7.5,3.4,EAST,{'type':'queue','n':3},14);G(14.0,12.4,EAST,'family',15);G(20.9,8.9,WEST,'pair',16)
     G(-22.4,23.2,SOUTH,{'type':'watching','n':5,'r':2.6},17)
     G(-19.0,40.0,0,'friends',19)
@@ -226,7 +226,7 @@ def grin():
     signs.append(dict(kind='hang',land='midway',level='G',x=-23.45,y=2.45,z=71.0,ang=-pi/2,drop=.3,lines=[dict(text='Side door',arrow=0,icon='exit')]))
 def tryits():
     """Something to try in every room that had nothing (park/tryit.mjs): a stand with a rail to lean on beside it."""
-    for key,level,x,z,ang in (('post','0',-16.1,11.8,0),('collect','0',3.6,2.6,pi/2),('ink','0',17.4,60.8,-pi/2),('game','0',-2.97,78.9,pi),('cycle','0',17.6,74.9,pi),('canyon','0',27.6,74.9,pi),('skiff','0',27.4,56.6,pi),('skyway','0',32.8,50.6,0),('grin','G',-21.4,62.2,-pi/2),('canteen','1',-13.9,6.0,-pi/2),('dining','1',-13.1,3.8,pi/2),('listen','1',-7.5,61.8,-pi/2),('vault','1',6.2,48.8,pi/2),('midway','1',38,28.6,0),('cove','1',-26.2,34.6,0),('opal','2',-9.55,4.8,-pi/2),('orchard','2',33,35.4,pi),('stage','1',26.8,45.05,pi),('quiet','2',-25.2,12.35,0),('nook','1',13.85,59.05,pi)):
+    for key,level,x,z,ang in (('post','0',-16.1,11.8,0),('collect','0',3.6,2.6,pi/2),('ink','0',17.4,60.8,-pi/2),('game','0',-3.55,78.9,pi/2),('cycle','0',17.6,74.9,pi),('canyon','0',27.6,74.9,pi),('skiff','0',27.4,56.6,pi),('skyway','0',32.8,50.6,0),('grin','G',-21.4,62.2,-pi/2),('canteen','1',-13.9,6.0,-pi/2),('dining','1',-13.1,3.8,pi/2),('listen','1',-7.5,61.8,-pi/2),('vault','1',6.2,48.8,pi/2),('midway','1',38,28.6,0),('cove','1',-26.2,34.6,0),('opal','2',-9.55,4.8,-pi/2),('orchard','2',33,35.4,pi),('stage','1',26.8,45.05,pi),('quiet','2',-25.2,12.35,0),('nook','1',13.85,59.05,pi)):
         put('try',key,level,x,z,ang)
     put('trytop','help','0',4.95,5.35,pi/2)
 def wayfinding():
