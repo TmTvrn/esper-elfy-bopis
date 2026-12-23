@@ -2,7 +2,7 @@
 // shared with the rest of the site, plus kit parts that already stand elsewhere. Furniture with a footprint is in plan_out.py.
 import {ctx} from '../core/scene-context.mjs'
 import {place} from '../core/prop-kit.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {moonRow,flaps} from './hour-show.mjs'
 import {ribbon,fall} from '../render/water.mjs'
 import {crowd} from '../people/travellers.mjs'

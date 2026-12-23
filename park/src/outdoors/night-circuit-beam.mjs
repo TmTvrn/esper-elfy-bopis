@@ -3,7 +3,7 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,lit,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {lawn} from './shore.mjs'
 
 const G=OUT.gold,PLUM='#432a66',ICE='#8ff6fa',flat={rx:PI/2}

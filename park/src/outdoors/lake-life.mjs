@@ -1,7 +1,7 @@
 // Who lives on the lake, and the small things people leave along it. Drawn from park/land-out.mjs after the lake itself.
 import {place,define,mix,clamp,PI,tau,sin,cos,SOUTH,EAST} from '../core/prop-kit.mjs'
 import {hero,mover,swarm} from '../core/hero-models.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {lawn,WALK} from './shore.mjs'
 import {randomAt2} from '../core/random.mjs'

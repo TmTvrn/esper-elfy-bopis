@@ -1,7 +1,7 @@
 // Close work on the rock that stands behind the freight dock: ledges that follow the dipping beds, a spring line under the
 // lowest one, and tufts where soil has lodged. Laid over the mountain's own faces (mountain.mjs calls it per triangle).
 import {place,mix} from '../core/prop-kit.mjs'
-import {OUT} from '../outdoors/landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 
 const DIP=.11                                   // the beds' slope, as in mountain.mjs
 const BEDS=[-5.6,-2.2,1.6,6.2], SPRING=0         // about 2.7, 6, 10 and 14.5 m up at x -75

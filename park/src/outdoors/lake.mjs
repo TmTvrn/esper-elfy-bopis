@@ -4,7 +4,7 @@ import {place,define,mix,PI,tau,sin,cos,NORTH,SOUTH,EAST,WEST} from '../core/pro
 import {fall,ring as swirl} from '../render/water.mjs'
 import {hero,mover} from '../core/hero-models.mjs'
 import {wakeInlay} from './painted-finishes.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {sign} from '../style/signage.mjs'
 import {lawn,WALK} from './shore.mjs'

@@ -3,7 +3,7 @@
 import {place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {mesher} from '../building/mountain.mjs'
 import {hero} from '../core/hero-models.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {randomAt2} from '../core/random.mjs'
 
 

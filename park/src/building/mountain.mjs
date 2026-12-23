@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,place,geometry,mix,clamp,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {OUT} from '../outdoors/landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {ribbon} from '../render/water.mjs'
 import {ledges,BEHIND_DOCK,FAR} from './mountain-ledges.mjs'
 

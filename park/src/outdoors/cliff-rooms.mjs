@@ -4,7 +4,7 @@
 import {define,place,PI,sin,cos,mix} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
 import {crowd} from '../people/travellers.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {board} from '../style/signage.mjs'
 
 const FACE=-2.6, SILL=17.95, DECK=20.15, BACK='#2a1a47', WOOD='#c9885a', RAIL='#35215a', GILT='#f0bd55'

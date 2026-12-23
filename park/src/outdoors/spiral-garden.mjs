@@ -2,7 +2,7 @@
 // with a small pavilion at the eye. Low enough to see the store over, broad enough to read from the air.
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {randomAt2} from '../core/random.mjs'
 
 export const EYE=[-49,-50]
