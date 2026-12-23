@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {createServer} from '../../../game/node_modules/vite/dist/node/index.js'
 import {PARK, threeAlias} from './paths.mjs'
+import {enginePack} from './engine-pack.mjs'
 
 /** The page shell with the viewer loaded as a module, for a server that knows Vite. */
 export const page = () =>
@@ -28,6 +29,7 @@ export async function servePark({port = 0, watch = false, cacheDir} = {}) {
     optimizeDeps: {noDiscovery: true, include: []},
     server: {port, host: '127.0.0.1', fs: {strict: false}, ...(watch ? {} : {hmr: false, watch: null})},
     plugins: [
+      enginePack(),
       {
         name: 'park-page',
         configureServer(s) {

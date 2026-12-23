@@ -72,3 +72,5 @@ Four choices are built so they can be judged, and each is easy to turn back:
 ## Third party
 
 The signs are lettered in Fredoka, Copyright 2016 The Fredoka Project Authors, under the SIL Open Font License 1.1. The font (inlined) is in `src/style/lettering.mjs`, its license in `assets/fonts/Fredoka-OFL.md`. Each land also has a display letter of its own, sixteen fonts from Google Fonts under the same license: `src/style/land-letters.mjs` holds the letters in use, `assets/fonts/land-lettering-OFL.md` names every author and carries the license. None of them is covered by the park's own terms.
+
+What falls over in a day at work is moved by Rapier 0.21 (https://rapier.rs), Copyright Dimforge, under the Apache License 2.0. It comes with the game's packages, unchanged; `tools/lib/engine-pack.mjs` only packs its WebAssembly smaller. The full license is in the first lines of the built page and in `game/node_modules/@dimforge/rapier3d-compat/LICENSE`.
