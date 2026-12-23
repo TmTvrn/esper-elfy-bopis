@@ -20,7 +20,7 @@ export const dueTone = left => (left < LAST ? 't-alarm bold' : left < SOON ? 't-
 /** A small pill with the time that is left. set(seconds, tone) writes only what is new. */
 export function duePill() {
   const el = make('span', 'due')
-  let was = ''
+  let was = null
   return {
     el,
     set(left, tone = dueTone(left)) {

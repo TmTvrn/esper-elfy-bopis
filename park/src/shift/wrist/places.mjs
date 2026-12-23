@@ -16,7 +16,7 @@ const COLUMNS = {
 
 /* Left and right are as wide as each other, so the middle column stands exactly under the crosshair. */
 const css = `
-.dw-glance{position:fixed;inset:0;pointer-events:none;z-index:var(--l-glance);contain:layout style;overflow:hidden;--wide:calc(.6 + .4*var(--size,1));--column:max(226px*var(--wide),356*var(--u))} /* larger words get wider columns on a phone */
+.dw-glance{position:fixed;inset:0;pointer-events:none;z-index:var(--l-glance);contain:layout style;overflow:hidden;--wide:calc(.48 + .52*var(--size,1));--column:max(226px*var(--wide),356*var(--u))} /* larger words get wider columns on a phone */
 .dw-places{position:absolute;inset:0;display:grid;grid-template:"left over right" 50% "left under right" 50%/var(--column) minmax(0,1fr) var(--column);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .dw-places>div{display:flex;flex-direction:column;min-width:0;min-height:0}
 .dw-places .in-left{grid-area:left;padding:var(--s-16) 0 var(--s-24) var(--s-24);gap:var(--s-12);align-items:flex-start}

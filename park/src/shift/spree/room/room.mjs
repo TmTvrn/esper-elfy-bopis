@@ -3,7 +3,7 @@ import * as T from 'three'
 import {createSet, solid} from './stage-set.mjs'
 import {buildRoom, slotAt, slotSize, untidy, SLOTS, HONOR, COLS} from './room-set.mjs'
 import {CSS} from './screen-style.mjs'
-import {createSurface, pane, button, make, addCss, createFocus, voice} from '../../wrist/kit.mjs'
+import {createSurface, pane, button, make, nothing, icon, addCss, createFocus, voice} from '../../wrist/kit.mjs'
 import {buildGift} from '../../guests/gift-models.mjs'
 import {moveThing, unpackGifts} from '../record.mjs'
 
@@ -15,7 +15,6 @@ const worth = q => (q.special ? 1000 : 0) + (q.value || 30)
 
 /** save: the day's save. back(): leaves the room. Returns {close(), set, look(id), select(slot)}. */
 export function openRoom(kit, {save, back}) {
-  addCss('spc-css', CSS)
   const record = unpackGifts(save),
     set = createSet(kit, {sky: '#3a2038', fov: 48, packs: 60}),
     {scene, mesh, sprites, camera} = set
@@ -68,15 +67,23 @@ export function openRoom(kit, {save, back}) {
   marker.visible = false
 
   // ---- the screen over it ----
-  const root = createSurface({cls: 'dw-screen spc', hour: 19.5}),
-    title = pane(
-      [make('h3', '', 'Your room'), make('div', 'dw-dim', `${things.length} thing${things.length === 1 ? '' : 's'} on the shelves`)],
+  const root = createSurface({cls: 'dw-screen spc', hour: 19.5})
+  addCss('spc-css', CSS) // after the kit's own rules, which it adds to
+  const title = pane(
+      [make('h2', '', 'Your room'), things.length > 0 && make('div', 'dw-dim', `${things.length} thing${things.length === 1 ? '' : 's'} on the shelves`)],
       'spc-title',
     ),
-    words = make('div'), // cleared and refilled; the pane around it keeps its glass
-    card = pane(words, 'spc-card'),
-    buttons = make('div', 'spc-buttons')
-  root.append(title, card, buttons)
+    words = make('div', 'words'),
+    buttons = make('div', 'do'), // both are cleared and refilled; the pane around them keeps its glass
+    leave = button({label: 'Back', key: kit.touch ? '' : 'Esc', cls: 'spc-back', press: () => (mode === 'browse' ? back() : enter('browse'))}),
+    empty =
+      !things.length &&
+      pane(
+        nothing({art: {html: icon('gift')}, title: 'Nothing here yet', line: 'Win something on Friday, or be nice to a guest.'}),
+        'spc-empty',
+      ),
+    capped = key => (kit.touch ? '' : key)
+  root.append(make('div', 'spc-frame spc-room', [title, empty || pane([words, buttons], 'spc-card'), leave]))
   let chosen = at(HONOR) || at(ORDER.find(n => at(n))) || null,
     cursor = chosen?.item.slot ?? HONOR,
     mode = 'browse', // 'browse', 'close', 'move'
@@ -85,12 +92,11 @@ export function openRoom(kit, {save, back}) {
     hint = 0
 
   function show() {
+    if (empty) return
     words.textContent = ''
     buttons.textContent = ''
     const item = chosen?.item
-    if (!things.length)
-      words.append(make('b', '', 'Nothing here yet'), make('p', 'dw-dim', 'Win something on Friday, or be nice to a guest.'))
-    else if (mode === 'move') words.append(make('b', '', `Moving: ${item.name}`), make('p', 'dw-dim', 'Pick a new place for it.'))
+    if (mode === 'move') words.append(make('b', '', `Moving: ${item.name}`), make('p', 'dw-dim', 'Pick a new place for it.'))
     else if (item) {
       words.append(
         make('b', '', item.times > 1 ? `${item.name}  \u00d7${item.times}` : item.name),
@@ -104,16 +110,13 @@ export function openRoom(kit, {save, back}) {
         make('p', 'dw-dim', item.when),
       )
     } else words.append(make('p', 'dw-dim', 'An empty place.'))
-    if (mode === 'close') buttons.append(button({label: 'Put it back', key: 'Esc', tone: 'action', press: () => enter('browse')}))
-    else if (mode === 'move') buttons.append(button({label: 'Leave it', key: 'Esc', press: () => enter('browse')}))
-    else {
-      if (item)
-        buttons.append(
-          button({label: 'Look closer', key: 'E', tone: 'action', press: () => enter('close')}),
-          button({label: 'Move it', key: 'M', press: () => enter('move')}),
-        )
-      buttons.append(button({label: 'Leave', key: 'Esc', tone: 'quiet', press: back}))
-    }
+    if (mode === 'close') buttons.append(button({label: 'Put it back', key: capped('E'), tone: 'action', press: () => enter('browse')}))
+    else if (mode === 'move') buttons.append(button({label: 'Put it here', key: capped('E'), tone: 'action', press: () => select(cursor)}))
+    else if (item)
+      buttons.append(
+        button({label: 'Look closer', key: capped('E'), tone: 'action', press: () => enter('close')}),
+        button({label: 'Move it', key: capped('M'), press: () => enter('move')}),
+      )
   }
   function enter(next) {
     if (next !== 'browse' && !chosen) return

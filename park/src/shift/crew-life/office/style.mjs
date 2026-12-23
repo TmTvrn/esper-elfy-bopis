@@ -1,40 +1,76 @@
+// The look of the office. His talk is glass like every other screen; the form, the bill and the warning are printed matter:
+// real paper with one ink, thin rules and straight corners. The more serious the printing, the funnier what it says.
 export const CSS = `
-.dew .cl-office{position:absolute;right:max(16px,3.5vw);top:50%;translate:0 -50%;width:min(max(440px,450*var(--u)),46vw);padding:calc(20*var(--u)) calc(24*var(--u));text-align:center}
-.cl-office h2{margin:0 0 calc(6*var(--u))}
-.cl-office .dw-button.action{width:100%;justify-content:center;margin-top:calc(10*var(--u))}
-.cl-wall{position:fixed;inset:0;pointer-events:none;z-index:4;transition:background 1.2s}
-.cl-wall.dark{background:#0d0822}
-.cl-said{position:absolute;left:4vw;bottom:5vh;max-width:min(calc(460*var(--u)),46vw);padding:calc(12*var(--u)) calc(20*var(--u));border-radius:24px 24px 24px 6px;font:650 calc(17*var(--t))/1.35 system-ui;color:#2a1650;
-  background:linear-gradient(170deg,#fffdf4,#efe6ff);box-shadow:0 10px 28px rgba(10,0,30,.5)}
-.cl-said:empty{display:none}
-.cl-said.in{animation:cl-say .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes cl-say{from{scale:.7;opacity:0}}
-.cl-score b{display:block;font:700 calc(76*var(--t))/1 'Fredoka',system-ui}
-.cl-stats{display:flex;justify-content:center;gap:calc(8*var(--u));margin:calc(10*var(--u)) 0}
-.cl-stat{flex:1;border-radius:16px;background:rgba(124,92,201,.16);padding:calc(6*var(--u)) 2px}
-.cl-stat b{display:block;font-size:calc(24*var(--t))}
-.cl-stat span{font-size:calc(13*var(--t))}
-.dew .cl-office .cl-sub{font-size:calc(13*var(--t));opacity:.75;margin:2px 0 calc(8*var(--u))}
-.cl-excuses{display:flex;flex-direction:column;gap:calc(7*var(--u));margin:calc(8*var(--u)) 0}
-.cl-excuses .dw-button{justify-content:flex-start;text-align:left;white-space:normal;font-size:calc(15*var(--t));line-height:1.3;padding:calc(10*var(--u)) calc(16*var(--u));font-family:system-ui;width:100%}
-.dew .cl-office .cl-quote{font-style:italic;font-size:calc(17*var(--t));margin:calc(8*var(--u)) 0}
-.cl-stamp{display:inline-block;font:900 calc(26*var(--t)) system-ui;letter-spacing:.12em;text-transform:uppercase;color:#d0245c;border:4px solid #d0245c;border-radius:10px;padding:2px calc(14*var(--u));rotate:-9deg;margin:calc(6*var(--u)) 0 calc(10*var(--u));animation:cl-stamp .3s cubic-bezier(.5,0,.3,1.6) both}
+.cl-wall{position:fixed;inset:0;pointer-events:none;z-index:4;transition:background 1.2s} /* own: the lights go out slowly */
+.cl-wall.dark{background:#0d0822} /* own: a dark room */
+.cl-wall .dw-bubble{position:absolute;left:var(--s-48);bottom:var(--s-40);max-width:min(calc(440*var(--u)),46vw);transform-origin:80% 0;animation:dwin var(--pop) both}
+.cl-wall .dw-bubble p{font:var(--f-label);text-wrap:balance}
+.cl-office{position:absolute;right:max(var(--s-16),3.5vw);inset-block:var(--s-16);margin-block:auto;width:min(max(calc(400px*var(--size)),calc(450*var(--u))),calc(34vw + 14vw*var(--size)));height:fit-content;max-height:calc(100dvh - 2*var(--s-16));display:flex;flex-direction:column;animation:dwin var(--open) both}
+.cl-office.receipt{width:min(max(calc(330px*var(--size)),calc(380*var(--u))),46vw)}
+.cl-office .dw-actions{flex-direction:column}
+.cl-office.printed .dw-actions{margin-top:var(--s-20)}
+.cl-middle{min-height:0;margin:0 calc(-1*var(--s-6));display:grid;gap:var(--s-16)}
+
+.cl-filed{text-align:center}
+.cl-count{font:var(--f-giant)}.cl-what{font:var(--f-label);color:var(--dim)}
+.cl-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid color-mix(in srgb,var(--rim-b) 38%,transparent);padding-top:var(--s-16)}
+.cl-stat b{display:block;font:var(--f-title);font-variant-numeric:tabular-nums}.cl-stat span{font:var(--f-note);color:var(--dim)}
+
+.cl-lift{display:flex;min-height:0;filter:drop-shadow(0 calc(1*var(--u)) calc(1*var(--u)) #0004) drop-shadow(calc(4*var(--u)) calc(14*var(--u)) calc(16*var(--u)) #0006)}
+.cl-paper{--ink:#2a1650;--dim:#65527f;--rule:#2a165047;--stamp:#c01d50;--rim-b:#65527f;color:var(--ink);background:linear-gradient(168deg,#fffdf6,#fbf3e2)} /* own: paper and its two inks do not change with the hour */
+.cl-paper{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--s-16);padding:var(--s-24) var(--s-32)}
+.cl-paper h2{color:var(--ink)}
+/* A form is punched for the file. */
+.cl-paper.punched{padding-left:var(--s-48);border-radius:2px;--hole:radial-gradient(circle calc(7*var(--u)) at calc(22*var(--u)) 50%,#0000 94%,#000);mask:var(--hole) 0 0/100% 50%}
+.cl-top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-16);padding-bottom:var(--s-12);border-bottom:3px solid var(--ink)}
+.cl-top small{display:block;margin-top:var(--s-2)}
+.cl-code{font:var(--f-sign);line-height:.76;white-space:nowrap}
+.cl-fields{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:var(--s-16)}
+.cl-field small{display:block}.cl-field b{font:var(--f-label);font-variant-numeric:tabular-nums}
+.cl-field s{color:var(--dim);text-decoration-thickness:2px}
+.cl-field .up{color:var(--stamp)}.cl-field .down{color:#0b6a47} /* own: his green pen */
+.cl-fields>:last-child{text-align:right}
+.cl-choose{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-16);margin-bottom:calc(-1*var(--s-4))}.cl-choose b{font:var(--f-label)}
+.dew .cl-other{font:var(--f-small);color:var(--dim);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em;padding-left:var(--s-8)}
+.cl-excuses{display:block}
+.dew .cl-row{display:flex;gap:var(--s-12);align-items:center;width:100%;min-height:var(--touch);padding:var(--s-8) 0;border-top:1px solid var(--rule);font:var(--f-body);color:var(--ink)}
+.cl-excuses>:last-child{border-bottom:1px solid var(--rule)}
+.cl-box{flex:none;width:calc(22*var(--t));height:calc(22*var(--t));border:2px solid var(--ink);border-radius:2px;background:#fff}
+.cl-box path{fill:none;stroke:var(--stamp);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset var(--slow)}
+.cl-excuse[data-lit] .cl-box path{stroke-dashoffset:0;stroke:var(--dim);stroke-opacity:.35}.cl-answer .cl-box path{stroke-dashoffset:0}
+.cl-box{overflow:visible}
+.cl-stamp{justify-self:end;color:var(--stamp);border:4px solid;border-radius:8px;padding:var(--s-4) var(--s-16);rotate:-8deg;margin:0 var(--s-8) var(--s-8);font:var(--f-head);mix-blend-mode:multiply;animation:cl-stamp var(--jelly) .25s both} /* own: it falls after his answer has begun */
 @keyframes cl-stamp{from{scale:2.6;opacity:0}}
-.cl-change b.up{color:#d0245c}.cl-change b.down{color:#127a55}
-.cl-bill{max-height:40vh;overflow:auto;text-align:left}
-.cl-line{display:flex;justify-content:space-between;gap:calc(10*var(--u));align-items:center;padding:calc(6*var(--u)) 2px;border-bottom:1.5px dashed rgba(80,50,140,.3);animation:cl-feed .3s both}
-.cl-line small{display:block;opacity:.7;font-size:calc(13*var(--t))}
-.cl-line span{font:700 calc(20*var(--t)) 'Fredoka',system-ui}
-@keyframes cl-feed{from{opacity:0;translate:0 -8px}}
-.cl-total{display:flex;justify-content:space-between;font-size:calc(22*var(--t));padding:calc(8*var(--u)) 2px 0}
-.cl-paper{background:#fffdf4;color:#2a1650;border-radius:10px;padding:calc(14*var(--u)) calc(18*var(--u));rotate:-1deg;box-shadow:0 6px 14px rgba(30,10,60,.25)}
-.cl-step{display:flex;gap:calc(6*var(--u));justify-content:center;margin-bottom:calc(6*var(--u))}
-.cl-step i{width:calc(30*var(--u));height:calc(8*var(--u));border-radius:5px;background:#e4dbf6}
-.cl-step i.on{background:#d0245c}
-.cl-story{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(520px,88vw);text-align:center;color:#f4edff;font:500 calc(20*var(--t))/1.5 system-ui;z-index:6}
-.cl-story p{animation:cl-feed .8s both}
-.cl-story .dw-button{margin-top:calc(18*var(--u))}
-@media(max-width:700px){.dew .cl-office{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none}.cl-said{top:8px;bottom:auto;left:8px;max-width:calc(100vw - 16px)}}
-@media(max-height:520px){.cl-score b{font-size:52px}.cl-said{font-size:15px;padding:9px 16px}.cl-excuses{gap:5px;margin:5px 0}.cl-excuses .dw-button{padding:7px 14px}}
-@media(prefers-reduced-motion:reduce){.cl-said.in,.cl-stamp,.cl-line,.cl-story p{animation:none}}
+
+/* The bill comes off a roll: torn at both ends. */
+.cl-paper.roll{gap:var(--s-12);padding:var(--s-32) var(--s-24);--w:calc(12*var(--u));--h:calc(7*var(--u));
+mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/var(--w) var(--h) repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/var(--w) var(--h) repeat-x,linear-gradient(#000 0 0) 50%/100% calc(100% - 2*var(--h) + 1px) no-repeat}
+.cl-roll-top{text-align:center}
+.cl-bill{min-height:0;margin:0 calc(-1*var(--s-6))}
+.cl-line{padding:var(--s-6) 0;animation:dwin var(--pop) both;animation-delay:calc(.1s + var(--i)*70ms)} /* own: a roll prints line by line */
+.cl-line div,.cl-total{display:flex;align-items:baseline;gap:var(--s-8);font:var(--f-label)}
+.cl-line div:after{content:"";order:1;flex:1;border-bottom:2px dotted var(--rule)}
+.cl-line span{order:2;font-variant-numeric:tabular-nums}.cl-line small{display:block}
+.cl-total{justify-content:space-between;border-top:3px double var(--ink);padding-top:var(--s-8);font:var(--f-title)}.cl-total b{font:var(--f-head);font-variant-numeric:tabular-nums}
+.cl-take{text-align:center;color:var(--dim);font:var(--f-note)}
+.cl-bars{height:calc(30*var(--u));flex:none;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 6px,#0000 6px 10px,var(--ink) 10px 14px,#0000 14px 17px)}
+
+/* A warning is a letter, with a card that is stamped four times at most. */
+.cl-letter{display:grid;gap:var(--s-16)}
+.cl-letter p{text-wrap:pretty}
+.cl-star{width:calc(44*var(--u));height:calc(44*var(--u));flex:none;rotate:12deg;overflow:visible}.cl-star path{fill:#ffc73d;stroke:#b36b00;stroke-width:1.6;stroke-linejoin:round} /* own: a gold sticker */
+.cl-steps{display:flex;gap:var(--s-12)}
+.cl-steps i{position:relative;display:grid;place-items:center;width:calc(44*var(--u));height:calc(44*var(--u));border:1.5px dashed var(--dim);border-radius:50%;font:var(--f-label);font-style:normal;color:var(--dim)}
+.cl-steps i.on:after{content:"";position:absolute;inset:0;border-radius:50%;border:calc(4*var(--u)) solid var(--stamp);background:radial-gradient(circle,#0000 52%,color-mix(in srgb,var(--stamp) 18%,#0000) 53%);transform:rotate(var(--turn)) scale(1.08,1.02);opacity:.88}
+.cl-steps i.on{color:var(--stamp);border-color:#0000}
+.cl-steps i.new:after{animation:cl-stamp var(--jelly) .25s both} /* own: as above */
+.cl-sign{display:flex;align-items:baseline;gap:var(--s-8);font:var(--f-label);color:var(--dim)}.cl-sign:after{content:"";flex:1;border-bottom:1.5px solid var(--ink)}
+
+.cl-story{position:absolute;inset:0;margin:auto;height:fit-content;width:min(calc(560*var(--t)),88vw);display:grid;gap:var(--s-24);justify-items:center;text-align:center;color:#f4edff;font:var(--f-title);line-height:1.4} /* own: words in a dark room */
+.cl-story p{text-wrap:balance;animation:cl-tell .8s both;animation-delay:calc(.2s + var(--i)*1.1s)} /* own: told slowly; the button does not wait */
+@keyframes cl-tell{from{opacity:0;translate:0 calc(-8*var(--u))}}
+.dew.dw-strong .cl-paper{--dim:var(--ink);--rule:var(--ink)}
+@media(pointer:coarse){.cl-office .dw-key,.cl-story .dw-key{display:none}}
+@media(max-height:520px){.cl-office .dw-actions,.cl-office.printed .dw-actions{margin-top:var(--s-16)}.cl-count{font:var(--f-sign)}.cl-paper{gap:var(--s-12);padding-block:var(--s-20)}.cl-letter{gap:var(--s-12)}.cl-bars{display:none}.cl-code{font:var(--f-hero);line-height:.76}.cl-wall .dw-bubble p{font:var(--f-body)}.cl-wall .dw-bubble{left:var(--s-24);bottom:var(--s-24)}}
+@media(max-width:700px){.cl-office,.cl-office.receipt{inset:auto var(--s-8) var(--s-8);width:auto;max-height:62dvh}.cl-wall .dw-bubble{inset:var(--s-8) auto auto var(--s-8);max-width:calc(100vw - 2*var(--s-8))}}
 `

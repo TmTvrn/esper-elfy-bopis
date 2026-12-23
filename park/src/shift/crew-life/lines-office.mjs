@@ -68,6 +68,10 @@ export const INCIDENT_FORM = {
   pick: 'Choose an excuse',
   other: 'Other words',
   stamp: 'Received',
+  day: 'Day',
+  guest: 'Guest',
+  unknown: 'Somebody',
+  charge: 'Charge',
 }
 
 /** The talk, by what the day was like. {n} is how many. */

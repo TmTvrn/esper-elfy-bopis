@@ -10,9 +10,10 @@ const KEY = 'wonder-wheel-welcomed'
 export function createWelcomeCard({page, park, cam, views, choose, state, query, dialogs: {dialog, show, shut}}) {
   const touch = matchMedia('(pointer:coarse)').matches
   const card = dialog('welcome', 'Welcome to Wonder Wheel')
-  card.innerHTML = `<button class="x" data-close aria-label="Close">×</button>${wordmark()}<p class="kicker">The Sixth Berth</p><p>${WELCOME}</p>
+  card.innerHTML = `${wordmark()}<h2>The Sixth Berth</h2><p>${WELCOME}</p>
  <div class="choices"><button id="walk" class="primary"${window === top ? ' autofocus' : ''}>Walk the park</button><button id="go-shift">Work a shift</button><button id="go-tour">Watch the tour</button><button id="go-map">Open the map</button></div>
- <p class="controls">${touch ? 'Drag to look &nbsp;·&nbsp; Map and Places to move about' : 'Drag to look &nbsp;·&nbsp; WASD to walk, Shift to hurry &nbsp;·&nbsp; M for the map &nbsp;·&nbsp; Esc closes'}</p>`
+ <div class="controls">${touch ? '<span>Drag to look</span><span>Map and Places to move about</span>' : '<span>Drag to look</span><span><kbd>W A S D</kbd>Walk</span><span><kbd>Shift</kbd>Hurry</span><span><kbd>M</kbd>Map</span>'}</div>
+ <button class="look" data-close>Just look around</button>`
   const remember = () => {
     try {
       localStorage.setItem(KEY, '1')

@@ -1,14 +1,12 @@
-// What a run or a round came to, on the cuff's glass: the big number, a few words, a stamp, again or done.
+// What a run or a round came to, on the plate all break games share: the big number, what it means, why, a stamp, again or done.
 import {createSurface, pane, make, button, badge, addCss} from '../../wrist/kit.mjs'
+import {addPlayStyle} from './play-style.mjs'
 
 const CSS = `
-.pl-result{position:fixed;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.pl-result .dw-pane{width:auto;min-width:calc(360*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--u));
-  text-align:center;pointer-events:auto;padding:calc(18*var(--u)) calc(34*var(--u)) calc(22*var(--u))}
-.pl-result .big{font:600 calc(60*var(--t))/1.05 Fredoka,system-ui;font-variant-numeric:tabular-nums}
-.pl-result .stamp{rotate:-5deg;font-size:calc(18*var(--t))}
-.pl-result .row{display:flex;gap:calc(12*var(--u));margin-top:calc(8*var(--u))}
-.pl-result .dw-button{min-width:calc(140*var(--u));justify-content:center}
+.pl-layer.result{z-index:var(--l-screen)}
+.result .pl-plate{min-width:calc(400*var(--u));gap:var(--s-4);animation:dwin var(--open) both}
+.result .means{font:var(--f-title)}
+.result .stamp{rotate:-5deg;font:var(--f-title);margin-top:var(--s-12);padding:var(--s-8) var(--s-20);animation:pl-lit var(--jelly) var(--slow) both}
 `
 export function createEndCard(on) {
   let root = null
@@ -23,20 +21,26 @@ export function createEndCard(on) {
     return b
   }
   return {
-    /** v: null, or {title, big, lines:[], seal, again, done}: again and done are the keys. */
+    /** v: null, or {title, big, lines:[], seal, again, done}: the first line says what the number means; again and done are the keys. */
     set(v) {
       gone()
       if (!v) return
+      root = createSurface({cls: 'pl-layer result'})
+      addPlayStyle()
       addCss('pl-result-css', CSS)
-      root = createSurface({cls: 'pl-result'})
+      const [means, ...why] = v.lines
       root.append(
-        pane([
-          make('h3', '', v.title),
-          make('div', 'big', v.big),
-          v.lines.map(line => make('div', '', line)),
-          v.seal && badge(v.seal, 'sap stamp', 'star'),
-          make('div', 'row', [choice('Again', v.again, 'action', 'again'), choice('Done', v.done, 'plain', 'done')]),
-        ]),
+        pane(
+          [
+            make('h2', '', v.title),
+            make('div', 'big', v.big),
+            means && make('div', 'means', means),
+            why.map(line => make('p', 'dw-dim', line)),
+            v.seal && badge(v.seal, 'sap stamp', 'star'),
+            make('div', 'do', [choice('Again', v.again, 'action', 'again'), choice('Done', v.done, 'plain', 'done')]),
+          ],
+          'pl-plate',
+        ),
       )
     },
     remove: gone,

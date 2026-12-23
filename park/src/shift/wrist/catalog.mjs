@@ -21,14 +21,14 @@ const css = `
 .c-toy.new .dw-skin{opacity:.42}
 i.toy{width:84%;aspect-ratio:1;background:linear-gradient(color-mix(in srgb,var(--rim-b) 34%,transparent),color-mix(in srgb,var(--rim-b) 58%,transparent));-webkit-mask:var(--of) center/contain no-repeat;mask:var(--of) center/contain no-repeat}
 .dw-strong i.toy{background:var(--dim)}
-.c-toy .times{position:absolute;right:0;bottom:0;padding:var(--s-4) var(--s-8);font:var(--f-key)}
+.c-toy .times{position:absolute;right:11%;bottom:11%;padding:var(--s-2) var(--s-6);border-radius:1em;background:color-mix(in srgb,var(--b) 88%,transparent);font:var(--f-key)}
 .c-page{display:none;flex:none;width:calc(304*var(--u));padding:var(--s-20) var(--s-24);flex-direction:column;align-items:center;justify-content:center;gap:var(--s-12);text-align:center}
-.c-page .show{position:relative;display:grid;place-items:center;width:100%;height:calc(250*var(--u));margin-bottom:var(--s-8)}.c-page .show img.toy{filter:drop-shadow(0 calc(10*var(--u)) calc(8*var(--u)) color-mix(in srgb,var(--deep) 42%,transparent))}.c-page i.toy{height:78%;width:auto}
+.c-page .show{position:relative;display:grid;place-items:center;width:100%;height:calc(280*var(--u));margin-bottom:var(--s-8)}.c-page .show img.toy{filter:drop-shadow(0 calc(10*var(--u)) calc(8*var(--u)) color-mix(in srgb,var(--deep) 42%,transparent))}.c-page i.toy{height:78%;width:auto}
 .c-page .show.fresh>.toy{animation:dwin var(--pop) both}.show.hop>.toy{animation:chop calc(var(--slow)*2.6) ease-out}@keyframes chop{0%{transform:scale(1.14,.82) translateY(6%)}45%{transform:scale(.94,1.08) translateY(-11%) rotate(-4deg)}100%{transform:none}}
 .c-page h3{font:var(--f-title);text-wrap:balance}.c-home{display:flex;align-items:center;gap:var(--s-12);text-align:left;font:var(--f-label)}.c-home small{display:block}
 .dw-catalog .foot{display:flex;align-items:center;gap:var(--s-24)}.dw-catalog .foot .now{flex:1;min-width:0;text-align:right}.foot .now{padding-right:var(--s-8)}.foot .now b{font:var(--f-label);display:block}
 @media(min-width:1200px){.c-page{display:flex}.dw-catalog .foot .now{display:none}}
-@media(max-height:520px){.dw-catalog{padding:var(--s-24) var(--s-48)}.dw-catalog>.dw-pane{padding:var(--s-16) var(--s-32);gap:var(--s-8)}}`
+@media(max-height:520px){.dw-catalog{padding:var(--s-24) var(--s-48)}.dw-catalog>.dw-pane{padding:var(--s-16) var(--s-32) var(--s-20);gap:var(--s-8)}}`
 const read = () => {
   try {
     return JSON.parse(localStorage.getItem(KEY)) || {}

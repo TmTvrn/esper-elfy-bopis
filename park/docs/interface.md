@@ -174,7 +174,7 @@ node tools/look.mjs [file] -v     every size, space, color, time or layer that a
 node --test src/shift/wrist/test/  readable at every hour, and no more of them than before
 ```
 
-A number that has to stay on its own says why on its line: `/* own: the stamp is a drawing */`. The park's own page and the printed guide carry the same steps as plain pixels.
+A number that has to stay on its own says why on its line: `/* own: the stamp is a drawing */`. The park's own page carries the same steps as `--pg-` variables in [`page.css`](../src/guest/page.css), and `/page-lab` on the development server shows its cards, map, passport and the older shift's display without the park. The printed guide has them as plain pixels.
 
 Before you call a screen done: look at it at 1280 x 720, 1600 x 900 and 844 x 390, at noon and at night, with text at 140 percent, with high contrast, with nothing in it and with too much in it.
 
