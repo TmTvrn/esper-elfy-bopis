@@ -144,6 +144,7 @@ export const glanceCss = `
 .ask .title{font:var(--f-title);text-align:center}
 .ask .options{display:flex;gap:var(--s-16) var(--s-12);flex-wrap:wrap;justify-content:center;max-width:100%}
 .dw-glance .option{pointer-events:auto;display:flex;align-items:center;gap:var(--s-8);min-height:max(44px,46*var(--u));padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink)) var(--s-12);font:var(--f-label);animation:dwin var(--pop) both;animation-delay:calc(var(--i)*35ms) /* own: one after the other */}
+.dw-glance.touch .ask{gap:var(--s-4)}.dw-glance.touch .ask .option{font:var(--f-small);padding-inline:calc(14*var(--t)) /* own: as in the prompt */}.dw-glance.touch .ask .options{gap:var(--s-12) var(--s-8)}
 .dw-glance:has(.ask.on) .prompt{display:none}
 .dw-glance.dw-still .sun .seed{transition:none}
 `
