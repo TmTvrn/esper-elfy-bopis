@@ -21,8 +21,15 @@ export function hold(kit, step) {
 }
 
 /** A short screen: the whole card shrinks to fit. It must not scroll, or what it says leaves its glass. */
+const fitted = new WeakMap() // panel -> the space it was told to keep free
 export function fit(panel, spare = 16) {
+  const first = !fitted.has(panel)
+  fitted.set(panel, spare)
   panel.style.zoom = 1
   const k = Math.min(1, (innerHeight - spare) / panel.offsetHeight)
   panel.style.zoom = k.toFixed(3)
+  if (!first) return
+  // a turned phone or a resized window
+  const again = () => (panel.isConnected ? fit(panel, fitted.get(panel)) : removeEventListener('resize', again))
+  addEventListener('resize', again)
 }
