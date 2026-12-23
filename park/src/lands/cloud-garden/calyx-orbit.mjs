@@ -13,7 +13,7 @@ export function buildCalyxOrbit(){
  // ---- Calyx Orbit (Studio #107): six cupped ivory petals round a moonstone held by copper claws, a copper turn-ring on rollers
  // with one bright satellite, a plum base on three feet, and the reversible wand in a felt cradle at the near edge:
  // violet amethyst writing tip at one end, white pearl eraser at the other.
- // Demo at (37.0, 31.7) on level 2, facing south, on the 0.14 m turntable dais of the atelier court (art-jewelry2.mjs, dais R 0.9).
+ // Demo at (37.0, 31.7) on level 2, facing south, on the 0.14 m turntable dais of the atelier court (atelier-jewelry-counter.mjs, dais R 0.9).
  // Table 1.2 m across: x 36.4..37.6, z 31.1..32.3. 1.2 m of aisle to the jewelry counter (x 39.1), 1.35 m to the knit-rail island, 1.45 m to the north run.
  {
   const f=frame(37.0,12.08+.14,31.7,-PI/2)

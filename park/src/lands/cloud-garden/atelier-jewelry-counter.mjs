@@ -1,11 +1,7 @@
-// Art Room (#45) seat: art-jewelry2. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Jewelry counter on the east wall of the Opal Atelier (A1, level 2, floor y 12.08), facing west into the aisle.
-//   Glass Grove light tree (Products #111; the sign #112 is a design reference only and is not built), Virelight brooch with its
-//   glow (#146; the sign #147 is retired and not built) and the Calyx Crystal Cradle that carries the Dawn, Tide and Dusk Prisms.
-// The Plume Shard spinner (art-jewelry.mjs) and the Calyx Orbit demo (art-sound.mjs) were moved here by Steven's "one jewelry section"
-// call. The atelier seat then pulled the whole section inside A1: see the "Atelier court" block at the end of this file (rug, turntable
-// dais under the Calyx Orbit demo at (37.0, 31.7), Plume Shard pad at (39.4, 28.3), chandelier and sign).
-// Counter x 39.1..40.0, z 28.9..33.4, bays from the north end: Glass Grove (z 32.65), Virelight (31.15), Calyx Crystal Cradle (29.65). Aisle in front: 2.1 m to the charm row end (x 37.0), 1.6 m to the island end (x 37.5).
+// Jewelry counter on the east wall of the Opal Atelier (A1, level 2, floor y 12.08), facing west into the aisle, and the court
+// around it. Glass Grove light tree (Products #111), Virelight brooch with its glow (#146) and the Calyx Crystal Cradle that
+// carries the Dawn, Tide and Dusk Prisms. Coordinates: x, height, north in plan metres.
+// Counter x 39.1..40.0, z 28.9..33.4, bays from the north end: Glass Grove (z 32.65), Virelight (31.15), cradle (29.65).
 import * as T from 'three'
 import tideformDial from '../../../assets/logos/tideform-dial.jpg?inline'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
@@ -126,7 +122,7 @@ export default function build(){
  }
 
  // One vertex-painted case, in the same (u,h,v) coordinates as the counter.
- // The rear forms, diadem bands, sample wheels and lamps are in art-jewelry.mjs.
+ // The rear forms, diadem bands, sample wheels and lamps are drawn by another part of the jewelry section.
  function showcase(){
   const pos=[],rgb=[],colors=new Map(),tau=2*PI
   const white='#fffef4',ivory='#ffe4aa',gold='#ffbb51',wine='#410e34',ink='#160c25'
@@ -573,9 +569,9 @@ export default function build(){
  }
 
  // =====================================================================================================================
- // ATELIER COURT (atelier seat). One jewelry cluster on the east side of A1 around the counter: the Calyx Orbit demo on a turntable
+ // ATELIER COURT. One jewelry cluster on the east side of A1 around the counter: the Calyx Orbit demo on a turntable
  // dais, the Plume Shard spinner as the south bookend of the counter, and the Static Bloom ear cuffs ending the charm row beside it
- // (art-curio.mjs, x 33.75..35.95). A plum rug with a gold border ties them together; a crystal chandelier and a hanging sign mark
+ // (the charm row, x 33.75..35.95). A plum rug with a gold border ties them together; a crystal chandelier and a hanging sign mark
  // the court from across the room. Aisles: dais to counter 1.2 m, dais to the knit-rail island 1.35 m, dais to the north run 1.45 m.
  // =====================================================================================================================
  {
