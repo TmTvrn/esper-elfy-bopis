@@ -70,6 +70,7 @@ body.working #view{cursor:none}body.working.paused #view{cursor:default}
 #shift.on-the-wrist .dot{width:7px;height:7px;margin:-3.5px;border:0;background:#fff;box-shadow:0 0 0 1.5px #0b2c48b0}
 #shift .pad{display:none}
 #shift.touch .pad{display:block}#shift.touch .stick{position:absolute;left:22px;bottom:150px;width:120px;height:120px;border-radius:50%;border:2px solid #fff8;background:#14203977;pointer-events:auto;touch-action:none}
+#shift.on-the-wrist.touch .stick{left:26px;bottom:24px}
 #shift.touch .stick i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fff8e8dd}
 #shift.touch .pad .cartb{position:absolute;right:18px;bottom:150px;min-width:88px;min-height:52px}#shift.touch .act kbd,#shift.touch .side kbd{display:none}
 #shift .act:empty{display:none}
