@@ -34,7 +34,7 @@ function doors(b,x0,x1){
  b.box(w,.3,.34,x,Y+2.72,.15,{c:[DEEP,TEAL],bevel:.03});b.box(w,.06,.4,x,Y+2.56,.15,{c:GOLD,bevel:.015});b.box(w,TOP-2.87,.16,x,Y+(TOP+2.87)/2,.1,{c:TEAL})
  b.box(w-.4,.025,.02,x,Y+2.52,-.03,{c:'#7bffb0',glow:true})
 }
-export function frontGlass(){
+export function buildRoadFrontWindows(){
  const G=.28
  hero('Road front · windows','props0',b=>{
   [[-33,-28.5],[-28.5,-24],[-24,-19.5],[-15,-10.5],[-10.5,-7]].forEach(([a,c],i)=>pane(b,a+G,c-(i===4?0:G),i*2+1,true))

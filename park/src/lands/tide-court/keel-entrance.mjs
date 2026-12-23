@@ -119,7 +119,7 @@ function lanterns(){
    for(const o of all)o.instanceMatrix.needsUpdate=true}
  pose(0);every(pose)
 }
-export function frontKeel(){
+export function buildKeelEntrance(){
  LANTERNS.length=0
  hero('Keel · hull','props0',hull);hero('Keel · stern','props0',stern);hero('Keel · cradle','props0',cradle);lanterns()
  ctx.group('props0');ctx.sign('SIXTH BERTH',0,3.8,S0-.13,3.3,.56,'#2a1550',0,'#ffe3a0')

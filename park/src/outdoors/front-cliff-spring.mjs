@@ -42,7 +42,7 @@ function seams(b){
   for(let i=0;i<5;i++){const x=(i%2?-1:1)*(.5+.12*i),y=1+.62*i;b.bar([[x,y,-.03],[x+.1,y-.25,-.03],[x-.02,y-.5,-.03]],t=>.03*(1-.7*t),{c:DARK,n:4,smooth:false})}
  })
 }
-export function frontRock(){
+export function buildCliffSpring(){
  hero('Front · spring on the cliff','props0',cliff);hero('Geode · seams in the stones','props0',seams)
  // local x south is park -z; the water steps from ledge to ledge
  const at=(x,y,out)=>[40.29-out,Y+y,-3.3-x];let p=at(.02,8.0,.03)

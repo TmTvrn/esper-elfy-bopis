@@ -17,7 +17,7 @@ function way(b){
  // Bed for the cart shelter.
  b.box(2.86,.05,5.4,-20.5,.03,-18.2,{c:'#2f2350'})
 }
-export function frontOut(){
+export function buildWayToCars(){
  hero('Road front · way to the cars','props0',way)
  // The channel keeps its carved kerbs; the painted band under it is covered by moving water.
  const route=new T.CatmullRomCurve3([[0,28],[-3,19],[-3,12],[-3,1],[-3,-14],[-2,-26],[10,-34],[21,-40]].map(([x,z])=>new T.Vector3(x,0,z)))

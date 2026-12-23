@@ -130,7 +130,7 @@ function drift(){
  set(0);return set
 }
 function pondFront(b){window(b,26.5,28.24,1);window(b,28.76,32.74,4);door(b);band(b,33,37.5,1)}   // the bays west of it carry the crests of their lands (palace.mjs)
-export function frontStore(){
+export function buildLostAndFound(){
  hero('Lost and found','props0',store);hero('Goo Sluice · end wall','props0',sluiceEnd);hero('Claim desk · pegs','props0',pegs);hero('Pond · plaza front','props0',pondFront);every(drift())
  ctx.group('props0');ctx.sign('THE POND',34.64,Y+3.36,-.36,1.5,.24,'#0a3138',0,'#b8fff0');ctx.sign('Washrooms and family room',34.64,Y+3.12,-.36,1.5,.13,'#0a3138',0,'#fff2d4');ctx.sign('LOST AND FOUND',19.9,Y+2.92,2.1,2.3,.24,'#0a3138',0,'#ffe39a');ctx.sign('THE FOUNDERS',21.68,Y+2.92,1.42,1.2,.13,'#4a3a72',-PI/2,'#ffe39a')
 }

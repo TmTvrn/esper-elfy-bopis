@@ -93,7 +93,7 @@ function wayOut(b){
  // a bold arrow in the lane, standing on the floor paint
  b.at(-86.6,.055,4.5,W,()=>{b.slab([[-.16,-.9],[.16,-.9],[.16,.1],[.5,.1],[0,.85],[-.5,.1],[-.16,.1]],.012,0,0,0,{c:MINT,rx:-PI/2})})
 }
-export function frontDrive(){
+export function buildDriveUpGuestSide(){
  const g=ctx.group('Site'),had=new Set(g.children)
  hero('Drive Up · cars','Site',b=>{for(const [i,fn] of [[2,bubble],[4,skiff],[7,camper]])b.at(-77.95-(i===4?.05:0),.045,i*4+2,W,()=>fn(b))})
  // The cars of the picture go home while somebody works a shift: the guests of the shift bring their own (play/index.mjs).

@@ -125,7 +125,7 @@ function mobile(b){
    if(i===0)drop(b,.12,0,0,0,{c:ROSE,d:.04});else if(i===1){b.lathe([[.001,-.05],[.08,-.03],[.13,.02],[.12,.03]],0,0,0,{c:[SEA,MINT],n:10,s:[1,1,.6]});b.slab([[0,.02],[.1,.05],[0,.19]],.012,0,0,0,{c:CREAM})}
    else if(i===2)starPlate(b,.13,0,0,0,{c:WARM,glow:true,d:.04});else if(i===3){b.ball(.09,0,0,0,{c:[LILAC,'#d9ccff'],n:10});b.ring(.14,.014,0,0,0,{c:GOLD,n:16,m:4,rx:1.2})}else for(let k=0;k<3;k++)b.ball(.06+.02*(k===1),-.07+.07*k,.012*(k===1),0,{c:'#ffffff',detail:1})})}
 }
-export function frontAid(){
+export function buildFirstAidRoom(){
  hero('First aid · walls','props0',walls);hero('First aid · mural','props0',mural);hero('First aid · bed','props0',bed);hero('First aid · room','props0',b=>{west(b);east(b)})
  hero('First aid · mobile hook','props0',b=>{b.cyl(.012,.36,15.1,Y+2.6,3.45,{c:GOLD,n:5});b.cyl(.06,.02,15.1,Y+2.77,3.45,{c:GOLD,n:10})})
  mover('First aid · mobile','props0',[15.1,Y+2.42,3.45],mobile,(o,t)=>{o.rotation.y=t*.22})

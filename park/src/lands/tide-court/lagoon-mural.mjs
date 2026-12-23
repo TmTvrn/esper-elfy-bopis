@@ -37,4 +37,4 @@ function mural(b){
   for(const x of [-1.6,2.6]){b.bar([[x,4.3,-.1],[x,4.42,-.5],[x,4.3,-.72]],.028,{c:'#e0a34a',n:6});b.lathe([[.18,-.12],[.13,.02],[.04,.08]],x,4.25,-.76,{c:'#8d5a2b',n:10});b.ball(.1,x,4.15,-.76,{c:'#ffe6b0',glow:true})}
  })
 }
-export function frontLagoon(){hero('Lagoon · mural','props0',mural)}
+export function buildLagoonMural(){hero('Lagoon · mural','props0',mural)}

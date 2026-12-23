@@ -38,7 +38,7 @@ import {buildRipplePanel} from './ripple-panel.mjs'
         // water surfaces
           // Tidekeeper island
 
-export default function build(){
+export default function buildLittleLagoon(){
  const {put:rawPut,box,pad,beam,tube,sign,group}=ctx
  // Sizes below are diameters for round/seed/stone (the unit meshes are radius 1) and for the width and depth of flute/post.
  const put=(k,x,y,z,w,h,d,...r)=>k==='round'||k==='seed'||k==='stone'?rawPut(k,x,y,z,w/2,h/2,d/2,...r):k==='flute'||k==='post'?rawPut(k,x,y,z,w/2,h,d/2,...r):rawPut(k,x,y,z,w,h,d,...r)

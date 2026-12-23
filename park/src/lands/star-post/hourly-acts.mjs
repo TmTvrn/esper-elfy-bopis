@@ -99,4 +99,5 @@ function bell(){
  // The game tells us when a guest has the order (play/index.mjs).
  if(typeof addEventListener==='function')addEventListener('park:handed',e=>celebrate(e.detail?.at||0))
 }
-export function frontActs(){for(const f of [drum,lockers,gulp,lagoon,bell])try{f()}catch(e){console.error('front act '+f.name,e)}}
+export function buildHourlyActs(){for(const f of [drum,lockers,gulp,lagoon,bell])try{f()}catch(e){console.error('front act '+f.name,e)}}
+export {buildHourlyActs as frontActs} // forward

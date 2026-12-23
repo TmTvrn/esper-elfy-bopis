@@ -6,7 +6,7 @@ import {sniffleShapes} from './sniffle-shapes.mjs'
 import {buildSniffleWaterMachines} from './sniffle-water-machines.mjs'
 import {buildSniffleSurround} from './sniffle-surround.mjs'
 
-export function sniffle(){
+export function buildSniffleCabinet(){
  const {floor,group,paint,glass,dapples,guest,sides,pi,gold,sun,copper,brown,ink,cherry,berry,plum,cream,pink,aqua,blue,mist,white,violet,colour,shade,face,useBatch,useFrame,seeThrough,dapple,mount,spin,bead,drop,sparkle,box,cut,pipe,brass,disc,arc,shell}=sniffleShapes()
  // The accessories pick out the original fists, eyes, pooling silver and the three little lenses.
  for(const s of sides){
@@ -169,3 +169,4 @@ export function sniffle(){
  const {hose}=buildSniffleWaterMachines({mist,blue,aqua,sides,seeThrough,pipe,bead,white,brass,spin,copper,gold,sun,cream,cherry,dapple,face,box,berry,sparkle,brown,plum,shell,pink,ink,arc,pi,useBatch,guest,disc,violet,drop})
  buildSniffleSurround({useBatch,paint,box,mist,pipe,brass,sides,spin,copper,gold,sun,bead,sparkle,white,blue,hose,aqua,useFrame,berry,cream,plum,pink,ink,face,seeThrough,arc,shade,drop,shell,disc,colour,dapple,pi,mount,glass,group,dapples,guest})
 }
+export {buildSniffleCabinet as sniffle} // forward

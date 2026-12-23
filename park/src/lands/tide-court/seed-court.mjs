@@ -7,7 +7,7 @@ import {buildSeedVaultAndFloor} from './seed-vault-and-floor.mjs'
 import {buildSeedVisitors} from './seed-visitors.mjs'// Seed Court, Station. Fit around the two original reader-oriented guide maps,
 // direction arrows and service fixtures. Distances in plan metres.
 
-export function seedCourt(){
+export function buildSeedCourt(){
  const sides=[-1,1], gold='#ffa63d', sun='#fff3a4', bronze='#ad5030', ink='#211632', plum='#56265c',
        violet='#b479e4', mint='#6affd8', jade='#108b83', rose='#f3356b', wine='#9c244c', sea='#124265',
        amber='#ff962e', cream='#fff9d6', aqua='#2ce6ff', deepPlum='#381742', berry='#d42458'
@@ -18,3 +18,4 @@ export function seedCourt(){
  buildSeedVaultAndFloor({face,surface,plate,bronze,gold,sides,line,leaf,gem,fan,tQuad,aqua,sun,tri,plum,wine,mint,cream,star,bevelLeaf,finish,tint,tDisc,disc,chevron,ink,jade,finishGlass})
  buildSeedVisitors({sides,line,gem,disc,ink,gold,tri,rose,face,plum,lathe,leaf,sun,cream,bevelLeaf,violet,guide,bronze,aqua,star,mint,jade,plate,wine,skiff,tQuad,amber,finish,finishGlass})
 }
+export {buildSeedCourt as seedCourt} // forward

@@ -98,7 +98,7 @@ function fleet(b){
      b.slab([[-.32,.1],[.36,.13],[.24,-.1],[-.2,-.1]].map(p=>p.map(v=>v*s)),.07,x,y,-.1,{c:[mix(c,INK,.3),c]});b.box(.02,.62*s,.02,x,y+.36*s,-.1,{c:DIM});if(last){b.ball(.05,x,y+.72*s,-.1,{c:WARM,glow:true,detail:1});for(const u of [-.12,.1])b.cyl(.03,.02,x+u,y+.02,-.145,{c:MINT,glow:true,n:9,rx:PI/2})}else{b.slab([[.03,.1],[.03,.62],[.3,.14]].map(p=>p.map(v=>v*s)),.02,x,y,-.1,{c:CREAM});b.slab([[-.03,.12],[-.03,.54],[-.2,.16]].map(p=>p.map(v=>v*s)),.02,x,y,-.1,{c})}}
  })
 }
-export function frontPickup(){
+export function buildPickupCounter(){
  hero('Pickup · lane rail','props0',rail);hero('Pickup · counter things','props0',counter);hero('Pickup · size alcoves','props0',alcoves);hero('Pickup · try it table','props0',tryit);hero('Star Post · seat corner','props0',corner);hero('Keel · wash stand back','props0',washback);hero('Keel · the fleet','props0',fleet)
  ctx.group('props0');const {sign}=ctx
  for(const [x,a] of [[5.435,-PI/2],[5.665,PI/2]]){sign('NOW CALLING',x,Y+2.16,3.45,.78,.14,'#17122e',a,'#8ff5d8');sign('4471',x,Y+1.82,3.45,.7,.3,'#17122e',a,'#ffe39a')}

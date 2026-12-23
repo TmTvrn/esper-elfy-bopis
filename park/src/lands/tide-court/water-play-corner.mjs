@@ -34,7 +34,7 @@ const NAVY='#13306a', NAVY2='#1b3a86', LIME='#7fe030', SKY='#4fb4f0', WHITE='#f4
 
 
 
-export default function build(){
+export default function buildWaterPlayCorner(){
  const {put,box,beam,tube}=ctx
  const G=ctx.group('water0')
  const M=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.copy(V(x,y,z));m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);G.add(m);return m}

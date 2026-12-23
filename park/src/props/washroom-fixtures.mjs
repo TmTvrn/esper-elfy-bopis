@@ -89,7 +89,7 @@ function boat(face,x,y,z,r,l){
  }
 }
 
-export function washstand([x,z,w,d],y,l){
+export function buildWashstand([x,z,w,d],y,l){
  const {box,put,beam}=ctx,face=facets('fit'+l)
  const side=x>0?1:-1,at=t=>z+(side===1?t:d-t)
  // Plum backsplash wall with recessed dark-plum border and stepped brass cap.
@@ -225,7 +225,7 @@ function reedWayIn(y){
  sign('WC \u2190',-11,y+2.3,44.62,1.8,.4,ink,Math.PI,pearl)
 }
 
-export function pondCeiling(x,y,z,l,reed){
+export function buildPondCeiling(x,y,z,l,reed){
  if(reed)reedWayIn(y);else pondWayIn(y)
  const {put,box,beam,D}=ctx,face=facets('details'+l)
  const [X,Z,W,H]=D.rooms[(reed?'REED':'WC')+l].b
@@ -398,7 +398,7 @@ export function pondCeiling(x,y,z,l,reed){
 
 // Two guest care suites beside the locker banks. The recessed leaves slide
 // within the front wall. Keep a 1.5 m opening and a clear centre for a chair.
-export function guestSuite([x,z,w,d],y,h,tag){
+export function buildGuestCareRoom([x,z,w,d],y,h,tag){
  const {box,put,pad,sign,beam}=ctx
  const aid=tag==='First aid',u=x+w/2,v=z+d/2
  const wall=aid?'#94caca':'#524671', edge=aid?'#175669':'#342b55'
@@ -441,3 +441,6 @@ export function guestSuite([x,z,w,d],y,h,tag){
    }
  }
 }
+export {buildWashstand as washstand} // forward
+export {buildPondCeiling as pondCeiling} // forward
+export {buildGuestCareRoom as guestSuite} // forward

@@ -47,7 +47,7 @@ function stairs(b){
  b.box(.9,.4,.32,37.74,Y+2.9,S+.22,{c:[DEEP,TEAL],bevel:.02});b.box(1,.06,.4,37.74,Y+3.12,S+.24,{c:GOLD,bevel:.02});b.box(.26,.05,.18,37.55,Y+3.17,S+.26,{c:ROSE,ry:.3});b.lathe([[.045,0],[.05,.09],[.03,.1]],37.98,Y+3.15,S+.26,{c:MINT,n:8})
 }
 function shell(b){wall(b,X0,(N+S)/2,PI/2,N-S);wall(b,X1,(N+S)/2,-PI/2,N-S);wall(b,(X0+X1)/2,S,PI,X1-X0);wall(b,(X0+X1)/2,N,0,X1-X0,5.3,2.2)}
-export function frontStairs(){
+export function buildSouthEastStairHall(){
  hero('South-east stair · floor','props0',floor);hero('South-east stair · walls','props0',shell);hero('South-east stair · steps','props0',stairs)
  ctx.group('props0');ctx.sign('THE SEVENTH BOAT',37.74,Y+4.86,S+.14,1.3,.14,'#0a3138',PI,'#ffe39a')
 }

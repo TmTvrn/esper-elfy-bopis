@@ -164,7 +164,7 @@ function parcels(){
    }
  })
 }
-export function frontPost(){
+export function buildPostOffice(){
  hero('Post Office · self pay','props0',ring);hero('Post Office · send home','props0',sendHome);hero('Collect · walls and hatch','props0',collect);parcels()
  ctx.group('props0');const {sign}=ctx
  sign('SEND IT HOME',-16.3,Y+2.8,14.85,2.9,.28,'#1b1633',0,'#ffe39a')

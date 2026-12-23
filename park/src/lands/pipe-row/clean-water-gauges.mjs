@@ -98,7 +98,7 @@ function marks(b){
   b.at(-.66,-.02,-.05,0,()=>{for(const x of [-.07,.07])b.ring(.035,.012,x,-.1,0,{c:CREAM,n:10,m:4});b.slab([[-.11,.03],[.11,.03],[.06,-.06],[-.08,-.06]],.02,0,0,0,{c:'#ffcf3a',glow:true});b.bar([[.1,.03,0],[.16,.11,0]],.012,{c:CREAM,n:4});b.slab([[-.11,.03],[-.09,.11],[-.02,.13],[0,.03]],.02,0,0,0,{c:ROSE})})
   b.at(-.4,-.02,-.05,0,()=>{b.ring(.075,.013,0,-.06,0,{c:CREAM,n:14,m:4});b.bar([[-.07,.12,0],[-.05,.0,0],[.06,0,0],[.09,-.1,0]],.014,{c:'#ffcf3a',n:4,glow:true});b.ring(.024,.01,.1,-.11,0,{c:CREAM,n:8,m:4})})})
 }
-export function frontFar(){
+export function buildWaterGauges(){
  hero('Pipe Row · great gauge','props0',tall);hero('Pipe Row · dial over the wheel','props0',over);needles()
  hero('Pond · family room','props0',family);hero('Care · picture signs','props0',marks)
  ctx.group('props0');const {sign}=ctx

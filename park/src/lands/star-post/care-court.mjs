@@ -86,7 +86,7 @@ function pond(b){
    b.at(.42,1.06,-.08,0,()=>{for(let i=0;i<7;i++){const a=-1.5+i*.5;b.slab([[0,0],[.06,.1],[0,.23],[-.06,.1]],.02,.05*sin(a),.0,.02,{c:LILY[i%3],rz:-a})}b.lathe([[.05,-.04],[.13,.03],[.15,.12],[.1,.24],[.03,.34],[0,.4]],0,0,0,{c:['#ffb45a','#ffe08a'],n:9,s:[1,1,.7]});b.cyl(.062,.02,0,.13,-.1,{c:CREAM,n:14,rx:PI/2});b.cyl(.03,.02,.008,.13,-.113,{c:INK,n:10,rx:PI/2});b.bar([[0,.38,0],[.05,.47,-.02],[.12,.46,-.03]],.012,{c:'#5cc07a',n:4});b.ball(.03,.13,.455,-.03,{c:'#c8fff4',glow:true,gem:true})})
  },[.91,1,1])
 }
-export function frontCare(){
+export function buildCareCourt(){
  hero('Care court · way to the Pond','props0',pond)
  hero('Care court · fronts','props0',rooms);hero('Care court · meeting star','props0',meeting)
  ctx.group('props0');const {sign}=ctx

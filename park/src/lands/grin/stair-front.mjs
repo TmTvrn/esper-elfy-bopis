@@ -11,7 +11,7 @@ import {buildStairUsherAndLanterns} from './stair-usher-and-lanterns.mjs'
 
 
 
-export function brightBypass(){
+export function buildGrinStairFront(){
  const shell=ctx.group('shellG'),doors=ctx.group('doorsG'),fit=ctx.group('fit0')
  const pos=[],col=[],palette=new Map()
  function color(c){
@@ -303,3 +303,4 @@ export function brightBypass(){
  const {lantern}=buildBrightArcade({local,blend,tri,quad,turned,wire,jewel,shade,box,star,flush,shell,fit})
  buildStairUsherAndLanterns({local,box,jewel,wire,turned,edge,tri,quad,bellEmblem,bell,star,shade,flush,fit,lantern})
 }
+export {buildGrinStairFront as brightBypass} // forward
