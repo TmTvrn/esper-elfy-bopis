@@ -13,6 +13,8 @@ npm run plan                        # after a change in plan/: writes data/layou
 npm run check                       # everything that can be proved without a browser, about three minutes
 ```
 
+The [handoff](HANDOFF.md) lists what to try first in the pickup game, what was checked and what is not finished.
+
 The plan and its checks need Python 3 with numpy, scipy and shapely; the picture bakes also need Pillow.
 
 | Key | |

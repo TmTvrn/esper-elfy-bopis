@@ -1,6 +1,6 @@
 # Handoff: a day at work
 
-For Steven, and for whoever merges this. It says how to run the new pickup game on your own computer, what to try first, what only a person can judge, and what is not finished. How the game plays and how it is built is in [A day at work](docs/game-day.md).
+For Steven, and for whoever merges this. It says how to run the new pickup game on your own computer, what to try first, what only a person can judge, what was checked, and what is not finished. How the game plays and how it is built is in [A day at work](docs/game-day.md).
 
 ## Get it running
 
@@ -44,13 +44,59 @@ Everything here was built and tested on a machine with no screen, no speakers, n
 
 1. **How riding feels.** http://127.0.0.1:5180/lab/drive?tune opens an empty hall with a slider for every number. Keep what you like in `src/shift/drive/tuning.mjs`; [Driving](docs/driving.md) says what each one does.
 2. **How it sounds.** Nobody has heard a note of it. http://127.0.0.1:5180/lab/sound plays every sound and every tune.
-3. **Speed.** A working day adds 37 draw calls and under 1 ms of script a frame to the park. How many frames a second that makes on your computer is unknown.
+3. **Speed.** A working day adds 37 draw calls to the park. Its script took under 1 ms a frame on this machine when it was quiet and about 5 ms when it was busy, with single frames of 20 to 30 ms after a big crash. How many frames a second that makes on your computer is unknown.
 4. **Is it fun, is it funny, is it too much?** Orders at once, seconds on the clock and patience are in `src/shift/day/day-plan.mjs`.
-5. **A real gamepad and a real phone.**
+5. **A real gamepad and a real phone.** On a phone, hold it sideways: the left thumb walks, the right thumb looks, and the buttons are glass beads. This was tried with simulated touches only, never on a phone, and never upright. No gamepad has been connected.
 
 The labs show one part alone and load in a second: `/lab/` and then `drive`, `crash`, `wrist`, `sound`, `ways`, `guests`, `crew-life` or `training`.
 
-UNFINISHED
+## What works, and how it was checked
+
+Programs played these in the real page, and the pictures were looked at:
+
+- Monday from clock-in through every phase to the result, then on to Tuesday.
+- Friday from clock-in to the shopping spree, the count, the leaderboard and your room, and Friday's start with the keyboard only.
+- A careless Wednesday: a guest and a crewmate sent flying, the forms, the bill, let go, hired again on Monday.
+- A guest and a crewmate hit at full speed in the park: the pillar of light, the crowd with cameras, the hover ambulance and the medics.
+- A mean player: every order at once, all of them refused, the day restarted, the cart left in the car lane, the cuff and the pause opened during a crash, the day left halfway.
+- Practice, order 4471 and the older shift, before and after a day.
+- On a simulated phone held sideways: the menu, clocking in, taking an order, putting the cuff away and walking.
+
+None of the finished runs logged an error, and memory stayed level.
+
+## What is not finished
+
+**Balance.** The numbers come from programs, not people.
+
+- A careful player beats an ordinary one by only 9 to 20 points.
+- Taking every order pays off only on Wednesday, and there by about a point. It should tempt you more often.
+- A careless Wednesday still scores 52, which is too kind.
+- The same player's score can swing by 15 points between two tries at one day.
+
+**Thin or missing.**
+
+- Break time has two small games. Four or five would fill it better.
+- The spree has few sounds, and your room looks sparse until you have won a few things.
+- The hidden ways have no sounds of their own, and the crew lift opens without a wait or a door.
+- Nothing happens after closing apart from the office, the spree and your room.
+- A phone gets no slice of map.
+
+**Built, never seen working in the park.**
+
+- Guests' cars braking for you, and guests stopping you at the spring ramp.
+- The parcel tubes' send and arrival, and the way signs glowing at night.
+- The giant thing in the spree when a player goes for it, rather than a script.
+- The hoverboard at break time with the final driving model.
+- Phone vibration, and keys 1 to 4 for the totes.
+
+**Rough edges.**
+
+- A shelf that lands on your face disappears until you move.
+- The charge arc covers part of the cart.
+- The first big crash of a day can stutter if it comes in the first seconds, before the shelves are ready to fall.
+- Three things count as knocked over but do not move: the Moon photo spot, the Loot wagon and one figure.
+- The camera can end up flat against a door frame.
+- The roster lists Gutter; the painted "On today" board in the crew hall does not.
 
 ## For the merge
 

@@ -81,7 +81,7 @@ async function install(skill) {
     const day = w.shift
     if (!day || day === p.day) return !!day
     p.day = day
-    p.bot = day.act ? new DayBot(day, p.skill) : null
+    p.bot = day.act && day.messages ? new DayBot(day, p.skill) : null // the older kinds of play have no bot
     const step = day.step.bind(day)
     day.step = (dt, input) => {
       const t = performance.now(),

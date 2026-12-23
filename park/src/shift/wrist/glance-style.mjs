@@ -1,7 +1,7 @@
 // Where the little that is always on glass sits, and how it moves.
 export const glanceCss = `
 .dw-glance .pinned,.dw-glance>.bloom3{position:absolute}
-.dw-glance.behind :is(.totes,.prompt,.pinger,.notes,.palm,.lesson,.offers){opacity:0;transition:opacity .15s}
+.dw-glance.behind :is(.totes,.prompt,.pinger,.notes,.palm,.lesson,.offers,.curb){opacity:0;transition:opacity .15s}
 .dw-glance .sun{position:relative;margin-top:calc(-2*var(--u));width:calc(440*var(--u));max-width:100%;height:calc(82*var(--u));flex:none;text-align:center}
 .sun svg{display:block;width:100%;overflow:visible}
 .sun .shade{fill:none;stroke:#06203a;stroke-opacity:.42;stroke-width:15;stroke-linecap:round}
@@ -90,7 +90,7 @@ export const glanceCss = `
 .notes .dots{display:flex;gap:calc(5*var(--u))}.notes .dots:empty{display:none}.dew .note.dot{padding:calc(4*var(--u));animation:dwpop .3s var(--pop)}.note.dot .said{display:none}.note.dot .dw-who{width:calc(30*var(--u));height:calc(30*var(--u));font-size:calc(15*var(--u))}
 .note.gone{position:absolute;right:0;bottom:0}.dw-glance.touch .notes{margin:0;align-items:center}.dw-glance.touch .note{max-width:100%;padding-top:calc(8*var(--u));padding-bottom:calc(9*var(--u))}.note p{font-size:calc(15.5*var(--t));line-height:1.3}.dew .note small{font:600 calc(13.5*var(--t)) Fredoka,system-ui;display:block}
 .note .hint{margin-top:calc(5*var(--u));font-size:calc(13.5*var(--t));color:var(--dim)}
-.note.flash{--a:#fff6d4;--b:#ffd566;--c:#ff9d2a;--rim-b:#d9780c;--ink:#3d1e00;--dim:#6b3a00;--deep:#6b3500;--spark:#fff;--body:1;display:flex}.note.flash>div{display:flex;align-items:center;gap:calc(12*var(--u))}.note.flash .dw-icon{font-size:calc(24*var(--u))}.note.flash b{font-size:calc(18*var(--t))}
+.note.flash{--a:#fff6d4;--b:#ffd566;--c:#ff9d2a;--rim-b:#d9780c;--ink:#3d1e00;--dim:#6b3a00;--deep:#6b3500;--spark:#fff;--body:1;display:flex;align-items:center;gap:calc(12*var(--u))}.note.flash .dw-key{flex:none}.note.flash .dw-icon{font-size:calc(24*var(--u))}.note.flash b{font-size:calc(18*var(--t))}
 .note.flash.on{animation:dwbeat .6s ease-in-out .4s 3}
 .note.warn,.note.bad{--rim-b:#ff6450}
 

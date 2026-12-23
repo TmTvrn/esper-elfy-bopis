@@ -24,7 +24,11 @@ export function createPa(talk, rng) {
   return {
     event(e) {
       if (e.kind === 'phase' && PHASE[e.id]) want(PHASE[e.id], 1.5)
-      else if (e.kind === 'incident') want('crash', 3)
+      else if (e.kind === 'incident') {
+        // the ambulance does not wait for the welcome speech to finish
+        want('crash', 1.2)
+        wait = 0
+      }
       else if (e.kind === 'handed') {
         streak = e.onTime ? streak + 1 : 0
         if (streak === 3) want('praise', 1)
