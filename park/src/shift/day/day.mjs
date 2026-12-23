@@ -20,7 +20,7 @@
 //   ping               shows the shelf of that line for four seconds
 //   sorry no?          five more minutes for that car, or the one that waits longest
 //   runner no?         asks a colleague to take a bag out
-//   reply 'yes'|'no'   answers the newest message that asks something, or {message: id, id: 'yes'}
+//   reply id           answers the newest message that asks something, by the reply's id or place; or {message, id}
 //   bell               ding
 //   back               back from the break, or no break at all
 //   clockIn {cart: 0..3}?  the day begins; it waits for this, or for E at the machine
