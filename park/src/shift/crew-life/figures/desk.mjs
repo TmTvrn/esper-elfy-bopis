@@ -2,6 +2,7 @@
 import {figureMaker, INK, WHITE} from './rig.mjs'
 import {face, emote} from './face.mjs'
 import {swing, breathe, ease} from './motion.mjs'
+import {wrapAngle} from '../../../core/math.mjs'
 
 const TOP = '#ffefcf',
   WOOD = '#c98a4b',
@@ -69,7 +70,7 @@ export function desk() {
       // the whole desk turns to bring the face that is speaking round to you
       const who = s.who ?? 0,
         want = (-who * Math.PI) / 2
-      turn.a += Math.atan2(Math.sin(want - turn.a), Math.cos(want - turn.a)) * Math.min(1, dt * 6)
+      turn.a += wrapAngle(want - turn.a) * Math.min(1, dt * 6)
       B.body.rotation.y = turn.a + (s.still ? 0 : Math.sin(s.t * 0.7) * 0.05)
       ease(B.body.rotation, 'z', w * 0.04, dt, 12)
       DESK_FACES.forEach((f, k) => {

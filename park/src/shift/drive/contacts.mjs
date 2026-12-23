@@ -1,8 +1,9 @@
 // What a touch does to the ride, and what is told about it: one report for each hit, with its speed, place and side.
 import {turn} from '../sim/walker.mjs'
 import {VEHICLES, WALLS, PEOPLE} from './tuning.mjs'
-import {clamp, wrap, endDrift} from './ride.mjs'
+import {endDrift} from './ride.mjs'
 import {fit} from './body.mjs'
+import {clamp, wrapAngle} from '../../core/math.mjs'
 
 export function createContacts(floors, tell) {
   let free = 9, // seconds since a wall was last touched
@@ -54,7 +55,7 @@ export function createContacts(floors, tell) {
     if (v < 0) {
       // Backing into something swings the tail along it.
       ride.speed = -Math.max(along, Math.min(-v, 0.6))
-      if (straight && along > 0.01) ride.heading = wrap(ride.heading + wrap(Math.atan2(-kx, -kz) - ride.way) * 0.15)
+      if (straight && along > 0.01) ride.heading = wrapAngle(ride.heading + wrapAngle(Math.atan2(-kx, -kz) - ride.way) * 0.15)
       ride.way = ride.heading
       ride.slip = 0
       return
@@ -65,7 +66,7 @@ export function createContacts(floors, tell) {
     }
     ride.speed = along
     ride.way = Math.atan2(kx, kz)
-    ride.slip = clamp(wrap(ride.heading - ride.way), -1, 1)
+    ride.slip = clamp(wrapAngle(ride.heading - ride.way), -1, 1)
   }
 
   /** Slowly, people are something to walk round. Fast, they are not in the way for long. */

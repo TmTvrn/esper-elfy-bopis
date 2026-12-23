@@ -1,5 +1,5 @@
 // Where the ride is drawn: between its last two steps, just as far as the eye is.
-import {wrap} from '../ride.mjs'
+import {wrapAngle} from '../../../core/math.mjs'
 
 /** eye is the drawn place of the player. Returns {x, y, z, heading, slip, lean, at}, at being the share of the step gone by. */
 export function drawnRide(me, eye) {
@@ -14,7 +14,7 @@ export function drawnRide(me, eye) {
     y: eye.y,
     z: eye.z,
     at: a,
-    heading: r.was.heading + wrap(r.heading - r.was.heading) * a,
+    heading: r.was.heading + wrapAngle(r.heading - r.was.heading) * a,
     slip: mix(r.was.slip, r.slip),
     lean: mix(r.was.lean, r.lean),
   }

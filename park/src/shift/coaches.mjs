@@ -1,5 +1,6 @@
 // Riding the drawn trains on a walk: which coach stands at the platform, getting in, and going along with it.
 import {Vector3} from 'three'
+import {wrapAngle} from '../core/math.mjs'
 
 export function createCoaches({scene, levels, stops, eyeHeight}) {
   let cars = null
@@ -31,7 +32,7 @@ export function createCoaches({scene, levels, stops, eyeHeight}) {
     ride.set(0, 1.86, 0).applyMatrix4(o.matrixWorld)
     const e = o.matrixWorld.elements,
       h = Math.atan2(e[0], -e[2])
-    if (a.h != null) head.yaw += Math.atan2(Math.sin(h - a.h), Math.cos(h - a.h))
+    if (a.h != null) head.yaw += wrapAngle(h - a.h)
     a.h = h
     Object.assign(m, {x: ride.x, z: -ride.z, y: ride.y - eyeHeight, yaw: head.yaw})
     m.l = Object.keys(levels)

@@ -2,11 +2,12 @@
 // the same with or without a page. step() moves `me`, keeps me.ride up to date for whoever draws or sounds it, and returns what was hit.
 import {walk, enterRamp, turn} from '../sim/walker.mjs'
 import {VEHICLES, WALLS, LINE, STEP_OFF} from './tuning.mjs'
-import {freshRide, roll, numbers, endDrift, wrap, clamp} from './ride.mjs'
+import {freshRide, roll, numbers, endDrift} from './ride.mjs'
 import {createLineFinder} from './lines.mjs'
 import {createFloors, fit} from './body.mjs'
 import {createContacts} from './contacts.mjs'
 import {alongRamp, atLanding, rideRamp, follow} from './heights.mjs'
+import {clamp, wrapAngle} from '../../core/math.mjs'
 
 export function createDriver(world) {
   const floors = createFloors(world),
@@ -74,7 +75,7 @@ export function createDriver(world) {
       if (!forward || v > 0.9) ride.balked = false
       if (!input.run || input.slow || !forward || ride.balked) return
       ride.on = true
-      ride.heading = ride.way = wrap(me.yaw + (me.swing || 0))
+      ride.heading = ride.way = wrapAngle(me.yaw + (me.swing || 0))
       ride.slip = ride.steer = ride.turning = 0
       ride.speed = Math.max(v, numbers('cart', ride.load).kick * (0.6 + 0.4 * Math.min(1, v / 3)))
       ride.squeeze = -0.6
@@ -97,7 +98,7 @@ export function createDriver(world) {
     me.vx *= real
     me.vz *= real
     ride.speed = v * real
-    ride.heading = wrap(me.yaw + (ride.vehicle === 'cart' ? me.swing || 0 : 0))
+    ride.heading = wrapAngle(me.yaw + (ride.vehicle === 'cart' ? me.swing || 0 : 0))
     ride.way = ride.speed > 0.3 ? Math.atan2(me.vx, me.vz) : ride.heading
     ride.top = 5.33
     ride.lean *= 0.85
@@ -216,8 +217,8 @@ export function createDriver(world) {
     ride.pressed = !!hit && Math.abs(ride.speed) < 1.6
     ride.stopped = ride.pressed ? ride.stopped + dt : 0
     if (!hit) return
-    ride.heading = wrap(pose.heading)
-    ride.slip = wrap(ride.heading - ride.way)
+    ride.heading = wrapAngle(pose.heading)
+    ride.slip = wrapAngle(ride.heading - ride.way)
     touch.wall(me, hit, contacts)
   }
 

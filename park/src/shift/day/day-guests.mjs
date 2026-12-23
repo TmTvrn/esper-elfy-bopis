@@ -5,10 +5,10 @@ import {GIFTS} from '../guests/gifts.mjs'
 import {REGULARS} from '../guests/regulars.mjs'
 import {DayBench} from './day-bench.mjs'
 import {ended, ready} from './day-orders.mjs'
+import {clamp} from '../../core/math.mjs'
 
 const DOING = {ottaline: 'Counting bins', pim: 'On the floor', pell: 'Up a ladder', gutter: 'Picking', desk: 'Packing'}
 const MOOD_AT = ['tapping', 'cross', 'leaving']
-export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
 export class DayGuests extends DayBench {
   setGuests(week) {

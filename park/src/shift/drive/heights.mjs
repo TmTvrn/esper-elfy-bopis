@@ -1,7 +1,7 @@
 // Up and down: bumps, ramps to jump from, the spring ramp in the middle of the park, and landing again.
 import {onRamp, turn} from '../sim/walker.mjs'
 import {GRAVITY} from './tuning.mjs'
-import {clamp, wrap} from './ride.mjs'
+import {clamp, wrapAngle} from '../../core/math.mjs'
 
 /** The spring ramp bends away under you, so it steers you round: -1 left, 1 right. Steer outwards at a landing to leave. */
 export function alongRamp(world, me) {
@@ -10,7 +10,7 @@ export function alongRamp(world, me) {
     up = Math.cos(ride.way + a) >= 0,
     along = up ? -a : Math.PI - a,
     out = Math.PI / 2 - a,
-    side = Math.sign(wrap(out - along)),
+    side = Math.sign(wrapAngle(out - along)),
     stops = world.landings,
     last = up ? stops.at(-1).s - me.ramp.s : me.ramp.s - stops[0].s
   if (last < 6) ride.speed = Math.min(ride.speed, 2.6 + Math.max(0, last)) // it runs out at the end
@@ -20,7 +20,7 @@ export function alongRamp(world, me) {
       last < 0.5 || ride.steer * side > 0.35
         ? out + clamp((at.s - me.ramp.s) * 0.9, -0.7, 0.7) * (up ? -side : side)
         : along + clamp((12.5 - me.ramp.r) * 0.5, -0.4, 0.4) * side
-  return clamp(wrap(aim - ride.way) * 2.4, -2.2, 2.2)
+  return clamp(wrapAngle(aim - ride.way) * 2.4, -2.2, 2.2)
 }
 
 /** At a landing the nose may already hang over the ramp. */

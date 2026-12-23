@@ -1,5 +1,6 @@
 // How a guest's car drives, with no picture: a smooth path from the road into a bay and back out, a speed that brakes for
 // the bend and for whoever is in the way, and a body on springs that dives, rolls and settles. Plan coordinates.
+import {wrapAngle} from '../../core/math.mjs'
 export const DRIVE = {
   lane: -84.6, // x of the road along the bays
   from: 40, // meters up or down the road where a car appears and disappears
@@ -170,7 +171,7 @@ export function stepCar(car, dt, others = [], people = []) {
     car.wheels += reversing ? -step : step
     const p = along(car.path, car.s),
       face = reversing ? Math.atan2(-p.dx, -p.dz) : Math.atan2(p.dx, p.dz),
-      turn = Math.atan2(Math.sin(face - car.heading), Math.cos(face - car.heading))
+      turn = wrapAngle(face - car.heading)
     car.x = p.x
     car.z = p.z
     car.heading += turn * Math.min(1, dt * (car.hover ? 4 : 12))

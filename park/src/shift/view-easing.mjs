@@ -1,5 +1,6 @@
 // Turns the view gently for the player: after clocking in towards the line, unless the player is already looking around, and squarely to
 // the bin or shelf when you stop there, once per item. It lets go as soon as you look yourself.
+import {wrapAngle} from '../core/math.mjs'
 export function createViewEasing({head, still, eyeHeight}) {
   let turnTo = null
   let square = null
@@ -19,7 +20,7 @@ export function createViewEasing({head, still, eyeHeight}) {
           const x = g.at.x - shift.me.x,
             z = g.at.z - shift.me.z,
             d = Math.atan2(x, z) - head.yaw,
-            a = Math.atan2(Math.sin(d), Math.cos(d)),
+            a = wrapAngle(d),
             b = Math.max(-0.9, Math.min(0.9, Math.atan2(g.at.y - eyeHeight, Math.hypot(x, z)))) - head.pitch,
             f = 1 - Math.exp(-6 * dt)
           head.yaw += a * f
@@ -38,7 +39,7 @@ export function createViewEasing({head, still, eyeHeight}) {
     const p = shift.job && shift.guide().path?.find(p => Math.hypot(p[0] - shift.me.x, p[1] - shift.me.z) > 2.5)
     if (!p) return
     const d = Math.atan2(p[0] - shift.me.x, p[1] - shift.me.z) - head.yaw,
-      a = Math.atan2(Math.sin(d), Math.cos(d))
+      a = wrapAngle(d)
     turnTo.v = Math.min(1.5, (turnTo.v || 0) + dt * 2.5)
     if (Math.abs(a) < 0.03) {
       turnTo = null

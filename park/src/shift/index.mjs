@@ -40,6 +40,7 @@ import {createViewEasing} from './view-easing.mjs'
 import {shiftMap} from './shift-map.mjs'
 import {showway} from './show-the-way.mjs'
 import {best, keep} from './personal-bests.mjs'
+import {wrapAngle} from '../core/math.mjs'
 
 // ?eye=1.05 walks and works at the height of somebody in a wheelchair or a cart seat.
 const EYE = Math.min(1.9, Math.max(0.9, +new URLSearchParams(location.search).get('eye') || 1.62))
@@ -635,7 +636,7 @@ export function workShift(view) {
       const w = stage.drawn(g.path) || g.path,
         p = w.find(p => Math.hypot(p[0] - eye.x, p[1] - eye.z) > 1.4) || w.at(-1),
         b = Math.atan2(p[0] - eye.x, p[1] - eye.z) - head.yaw
-      g.bearing = Math.atan2(Math.sin(b), Math.cos(b))
+      g.bearing = wrapAngle(b)
     }
     hud.frame(shift, g, near)
     stage.frame(shift, g, eye, now)

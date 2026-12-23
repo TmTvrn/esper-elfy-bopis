@@ -1,7 +1,7 @@
 // Excuses put together from the tables, and what each is worth. Plain: the same rng gives the same three.
 import {EXCUSE, REACTION} from './lines-office.mjs'
+import {clamp} from '../../core/math.mjs'
 
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 const pick = (list, rng) => list[Math.floor(rng.next() * list.length)]
 
 export function makeExcuse(rng) {

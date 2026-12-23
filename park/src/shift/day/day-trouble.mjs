@@ -2,7 +2,8 @@
 import {turn} from '../sim/walker.mjs'
 import {near} from '../sim/work-terms.mjs'
 import {PLAN, TROUBLE} from './day-plan.mjs'
-import {DayGuests, clamp} from './day-guests.mjs'
+import {DayGuests} from './day-guests.mjs'
+import {clamp} from '../../core/math.mjs'
 
 const NAMES = {
   shelf: 'a shelf',

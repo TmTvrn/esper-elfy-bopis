@@ -1,6 +1,7 @@
 // A timed line through gates, ridden alone: the board run and the Radbug course are both one of these.
 // Plain numbers. step(me, dt) watches where the rider is; it never moves them.
 import {RUN, RAIL} from './tuning.mjs'
+import {wrapAngle} from '../../core/math.mjs'
 
 /** A gate stands at {l,x,z,yaw,half}: yaw is the way through it. On the spring's ramp it is {s,r,half}, meters along and out. */
 export function crossed(gate, a, b) {
@@ -139,10 +140,5 @@ export function ghostAt(trail, t) {
   const u = f - i,
     at = k => trail[i * 4 + k] + (trail[i * 4 + 4 + k] - trail[i * 4 + k]) * u,
     turn = trail[i * 4 + 7] - trail[i * 4 + 3]
-  return {
-    x: at(0) / 100,
-    y: at(1) / 100,
-    z: at(2) / 100,
-    heading: (trail[i * 4 + 3] + Math.atan2(Math.sin(turn / 1000), Math.cos(turn / 1000)) * 1000 * u) / 1000,
-  }
+  return {x: at(0) / 100, y: at(1) / 100, z: at(2) / 100, heading: (trail[i * 4 + 3] + wrapAngle(turn / 1000) * 1000 * u) / 1000}
 }
