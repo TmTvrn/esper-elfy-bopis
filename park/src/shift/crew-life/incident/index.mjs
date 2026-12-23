@@ -14,7 +14,7 @@ const CROWD = 9,
   mix = (a, b, t) => a + (b - a) * t
 const bearing = (from, to) => Math.atan2(to.x - from.x, to.z - from.z)
 
-export function createIncidents({scene, world, still, sound, crew}) {
+export function createIncidents({scene, world, still, sound, crew, crash}) {
   let live = null
   const floorY = l => world.levels[l] + 0.05
 
@@ -72,9 +72,12 @@ export function createIncidents({scene, world, still, sound, crew}) {
     patient.visible = false
     root.add(patient)
 
+    const [wx, wz] = way.at(0.9),
+      door = bearing(spot, {x: wx, z: wz})
     const crowd = []
     for (let i = 0, tries = 0; i < CROWD && tries < 60; tries++) {
-      const a = rng.next() * Math.PI * 2,
+      // nobody stands where the ambulance comes in
+      const a = door + 0.55 + rng.next() * (Math.PI * 2 - 1.1),
         r = 2.1 + rng.next() * 1.5,
         q = nav.stand(spot.x + Math.sin(a) * r, spot.z + Math.cos(a) * r, 0.6)
       if (!q || Math.hypot(q[0] - spot.x, q[1] - spot.z) < 1.7 || crowd.some(c => Math.hypot(c.to.x - q[0], c.to.z - q[1]) < 0.75)) continue
@@ -197,6 +200,8 @@ export function createIncidents({scene, world, still, sound, crew}) {
       m.group.position.y = s.y + (still ? 0 : slip * Math.abs(Math.sin(t * 14)) * 0.08)
     })
 
+    // the body the crash left lying there is ours now
+    if (t > AT.out + 0.5 && !s.own) once('collect', () => crash?.()?.collect?.(s.e.x, s.e.z))
     const p = s.patient
     p.visible = t > AT.out + 0.5 && t < AT.load + 0.3
     if (p.visible) {

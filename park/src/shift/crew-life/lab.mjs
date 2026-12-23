@@ -2,6 +2,7 @@
 // window.lab.show(mood, act, talk, turn) poses everybody; lab.close(id) goes up to one.
 import * as T from 'three'
 import {createFigure} from './figures/index.mjs'
+import {fakeDay} from './lab-day.mjs'
 
 const renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true})
 renderer.setSize(innerWidth, innerHeight)
@@ -63,3 +64,24 @@ window.lab = {
   },
 }
 window.lab.show('happy', 'idle', false, 0, 0.7)
+
+/** The roster, an incident and the office, on a made-up day. */
+window.lab.day = () => {
+  for (const f of all) f.group.visible = false
+  const d = fakeDay({scene, cam, renderer, draw: () => renderer.render(scene, cam)})
+  window.lab.fake = d
+  return d
+}
+/** Steps an incident by hand: lab.incident(seconds) from a fresh one, seen from the side. */
+window.lab.incident = (seconds, who = 'guest') => {
+  const d = window.lab.fake || window.lab.day()
+  d.day.phaseId = 'rush'
+  d.day.me = {l: '0', x: 0, z: -5, yaw: 0}
+  d.incidents.open({id: 1, who, x: 0, z: 0}, d.day)
+  for (const m of d.crew.members.values()) d.crew.send(m.id, true)
+  for (let i = 0; i < seconds * 30; i++) d.incidents.fixed(d.day, 1 / 30)
+  cam.position.set(4.5, 3.6, 8)
+  cam.lookAt(0, 0.8, 0)
+  renderer.render(scene, cam)
+  return d.day.standing.length
+}

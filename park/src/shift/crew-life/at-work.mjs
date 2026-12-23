@@ -168,6 +168,19 @@ export function createCrew({scene, world, still, layout, talk}) {
         block(day, m)
       }
     },
+    /** While the day is held: everybody breathes, blinks and looks at the lens. */
+    pose(dt) {
+      for (const m of members.values()) {
+        if (!present(m)) continue
+        m.figure.group.visible = true
+        m.figure.set({mood: m.id === 'brightly' ? 'glad' : 'happy', act: m.id === 'brightly' ? 'wave' : 'idle'})
+        m.figure.frame(dt)
+      }
+    },
+    talk(id, seconds) {
+      const m = members.get(id)
+      if (m && present(m)) m.figure.say(seconds)
+    },
     /** A cart or a runner met one of them. */
     bumped(day, id, force) {
       const m = members.get(id)
@@ -202,6 +215,15 @@ export function createCrew({scene, world, still, layout, talk}) {
         m.wait = 1.5
         m.warm = Math.max(0, m.warm - 0.06)
       }
+    },
+    /** Gutter goes to where the mess is, sweeps, and goes back to the round. */
+    sweep(spot, l) {
+      const m = members.get('gutter')
+      if (!m || !present(m) || l !== level) return
+      m.figure.walk(route(m.figure.at, [spot.x, spot.z]), 2.6)
+      m.figure.set({act: 'sweep'})
+      m.wait = 16
+      m.beats[m.at] = {...m.beats[m.at], act: 'sweep'}
     },
     say(id, text, mood = 'happy') {
       const m = members.get(id)

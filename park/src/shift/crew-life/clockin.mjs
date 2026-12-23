@@ -1,0 +1,179 @@
+// Seven thirty in the crew hall: who is in and who is not, Ottaline's two lines, the cuff on its stand, a cart to choose.
+import * as T from 'three'
+import {openScreen, pane, make, button, addCss} from '../wrist/kit.mjs'
+import {PEOPLE, IDS} from './people.mjs'
+import {BRIEF} from './lines-manager.mjs'
+import {AWAY, CARTS, ROSTER} from './lines-clockin.mjs'
+import {portraits} from './portraits.mjs'
+import {hold} from './scene.mjs'
+
+const CSS = `
+.dew .cl-roster{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:min(440px,48vw);max-height:calc(100vh - 24px);overflow:auto;padding:18px 22px}
+.cl-roster h2{margin:0}
+.cl-people{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}
+.cl-who{display:flex;gap:8px;align-items:center;position:relative;min-width:0;text-align:left}
+.cl-who img{width:50px;height:50px;border-radius:40% 46% 42% 48%;background:radial-gradient(circle at 40% 30%,#fff,var(--face,#d9ccff));flex:none}
+.cl-who b{display:block;white-space:nowrap}
+.cl-who small{display:block;font-size:13px;line-height:1.2;opacity:.8}
+.cl-who.out img{filter:grayscale(1);opacity:.55}
+.cl-who.out::after{content:'${ROSTER.out}';position:absolute;left:4px;top:15px;font:900 13px system-ui;letter-spacing:.1em;color:#d0245c;
+  border:2.5px solid #d0245c;border-radius:6px;padding:0 5px;rotate:-14deg;background:rgba(255,255,255,.88)}
+.cl-brief{margin:4px 0 10px;padding:9px 14px;border-radius:18px 18px 18px 6px;background:rgba(124,92,201,.18);text-align:left}
+.cl-brief p{margin:0}
+.cl-carts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0}
+.cl-carts .dw-button{padding:6px 4px;min-width:0;font-size:13px;justify-content:center}
+.cl-carts .dw-button[aria-pressed=true]{outline:3px solid #ffb02e;outline-offset:-1px}
+.cl-note{font-size:13px;min-height:18px;opacity:.8;margin:0 0 6px}
+.cl-roster .dw-button.action{width:100%;justify-content:center}
+@media(max-width:700px){.dew .cl-roster{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none;max-height:62vh}}
+`
+const EYE = {x: -50.2, y: 1.85, z: 25.4},
+  LOOK = {x: -49.2, y: 1.15, z: 31.6}
+
+export function createClockIn({kit, crew}) {
+  let live = null
+  const floor = kit.world.levels['0'] + 0.05
+
+  /** The cuff waiting on its stand beside the machine. */
+  function stand() {
+    const g = new T.Group(),
+      made = []
+    const part = (into, geo, material, y = 0) => {
+      const m = new T.Mesh(geo, material)
+      m.position.y = y
+      into.add(m)
+      made.push(m)
+      return m
+    }
+    const paint = (color, o) => new T.MeshStandardMaterial({color, roughness: 0.4, ...o}),
+      light = color => new T.MeshBasicMaterial({color})
+    part(g, new T.CylinderGeometry(0.2, 0.28, 0.06, 20), paint('#3b2560'), 0.03)
+    part(g, new T.CylinderGeometry(0.035, 0.05, 1, 10), paint('#e6b44a'), 0.55)
+    part(g, new T.CylinderGeometry(0.17, 0.1, 0.07, 20), paint('#5b3fa0'), 1.07)
+    const cuff = new T.Group()
+    g.add(cuff)
+    part(cuff, new T.TorusGeometry(0.1, 0.036, 12, 32), paint('#2fbf9a'))
+    part(cuff, new T.SphereGeometry(0.062, 20, 14), light('#bff6ff'), 0.11).scale.set(1.25, 0.6, 1)
+    const q = kit.world.nav['0'].stand(-50.3, 29.6, 1.2) || [-50.3, 29.6]
+    g.position.set(q[0], floor, -q[1])
+    kit.scene.add(g)
+    return {
+      spin(t) {
+        cuff.rotation.y = kit.still ? 0.4 : t * 0.9
+        cuff.position.y = 1.3 + (kit.still ? 0 : Math.sin(t * 2) * 0.025)
+      },
+      end() {
+        kit.scene.remove(g)
+        for (const m of made) {
+          m.geometry.dispose()
+          m.material.dispose()
+        }
+      },
+    }
+  }
+
+  function brief(day, away) {
+    const kind =
+      day.view().week.day === 5
+        ? 'friday'
+        : away.length > 2
+          ? 'short'
+          : away.includes('pim')
+            ? 'noPim'
+            : away.includes('pell')
+              ? 'noPell'
+              : 'full'
+    return BRIEF[kind][(day.options.seed || 1) % BRIEF[kind].length]
+  }
+
+  function close() {
+    if (!live) return
+    const s = live
+    live = null
+    s.screen.close()
+    s.prop.end()
+    kit.parts.wrist?.hide?.(false)
+    s.release()
+  }
+
+  function done(day, cart) {
+    close()
+    if (day.phaseId === 'clockin') day.act('clockIn', {cart})
+  }
+
+  function open(day) {
+    if (live) return
+    addCss('cl-roster-css', CSS)
+    const view = day.view(),
+      faces = portraits(),
+      staff = IDS.map(id => ({id, ...PEOPLE[id], here: id === 'brightly' || !!view.crew.find(c => c.id === id)?.here})),
+      two = brief(
+        day,
+        staff.filter(s => !s.here).map(s => s.id),
+      )
+    let cart = 0
+    const note = make('p', 'cl-note', CARTS[0].note),
+      carts = CARTS.map((c, i) =>
+        button({
+          label: c.name,
+          sound: 'toggle',
+          press: () => {
+            cart = i
+            note.textContent = c.note
+            carts.forEach((b, j) => b.setAttribute('aria-pressed', i === j))
+          },
+        }),
+      )
+    carts.forEach((b, j) => b.setAttribute('aria-pressed', !j))
+    const person = s => {
+      const img = make('img')
+      img.src = faces[s.id]
+      img.alt = ''
+      const why = s.here ? s.role : (AWAY[s.id]?.[view.week.day % AWAY[s.id].length] ?? s.role)
+      const e = make('div', 'cl-who' + (s.here ? '' : ' out'), [img, make('div', '', [make('b', '', s.name), make('small', '', why)])])
+      e.style.setProperty('--face', s.color)
+      return e
+    }
+    const go = button({label: ROSTER.go, key: 'Enter', tone: 'action', big: true, press: () => done(day, cart)})
+    const panel = pane(
+      [
+        make('h2', '', `${view.week.name}. ${ROSTER.title}`),
+        make('div', 'cl-people', staff.map(person)),
+        make('div', 'cl-brief', [make('p', '', two[0]), make('p', '', two[1])]),
+        make('b', '', ROSTER.cart),
+        make('div', 'cl-carts', carts),
+        note,
+        go,
+      ],
+      'cl-roster',
+    )
+    const screen = openScreen({inside: panel, first: go, back: () => (done(day, cart), true)})
+    const prop = stand(),
+      at = new T.Vector3()
+    kit.parts.wrist?.hide?.(true)
+    const release = hold(kit, (dt, t) => {
+      const k = kit.still ? 1 : Math.min(1, t / 2.6),
+        e = 1 - (1 - k) ** 3,
+        drift = kit.still ? 0 : Math.sin(t * 0.23) * 0.25,
+        narrow = innerWidth < 700
+      // the panel sits to the right, so the lens looks a little right of the crew
+      kit.cam.position.set(EYE.x - 1.6 * (1 - e) + drift, floor + EYE.y + 0.5 * (1 - e), -(EYE.z - 2 * (1 - e)))
+      at.set(LOOK.x + (narrow ? -1.6 : 1.7), floor + LOOK.y - (narrow ? 1.2 : 0), -LOOK.z)
+      kit.cam.lookAt(at)
+      crew.pose(dt)
+      prop.spin(t)
+      kit.draw()
+    })
+    // Ottaline says her two lines while you read them
+    crew.talk('ottaline', 6)
+    live = {screen, prop, release}
+  }
+
+  return {
+    open,
+    close,
+    get showing() {
+      return !!live
+    },
+  }
+}
