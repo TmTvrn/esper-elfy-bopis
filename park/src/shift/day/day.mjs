@@ -48,6 +48,8 @@ export class Day extends DayNext {
   constructor(world, options = {}) {
     super(world, {eye: 1.62, ...options, mode: 'day', late: PLAN.car.onTime})
     this.driver = createDriver(world)
+    this.driver.reset(this.me, this.riding)
+    this.bodies = null // (l, x, z, r) => [{id, x, z, r, vx, vz, down}], the people who walk about near there
   }
   /** Called by the shift before anything else exists: the day is set out here. */
   schedule() {
@@ -254,7 +256,14 @@ export class Day extends DayNext {
   }
   /** One step of the feet, or of what they stand on. */
   move(input, dt) {
-    for (const c of this.driver.step(this.me, input, dt, {vehicle: this.riding, load: this.load, damage: this.damage})) this.hit(c)
+    const {load, damage, riding: vehicle} = this,
+      bodies = (l, x, z, r) => [
+        ...(this.bodies?.(l, x, z, r) || []),
+        ...this.standing.filter(b => b.l === l && Math.hypot(b.x - x, b.z - z) < r + b.r),
+      ]
+    const contacts = this.driver.step(this.me, input, dt, {vehicle, load, damage, bodies, lines: this.world.lines})
+    for (const [kind, data] of this.driver.news()) this.tell(kind, data)
+    for (const c of contacts) this.hit(c)
   }
   // ---- the end ----
   openWork() {
@@ -282,6 +291,8 @@ export class Day extends DayNext {
           o.car?.state === 'in' ? undefined : PLAN.smile.unfinished,
         )
     }
+    // Boxes that fell off the cart and were never picked up, from orders long handed over.
+    for (const f of this.fallen.splice(0)) this.ledger.toReserve(f.key, 1)
     if (this.hand?.type === 'item') this.putBack()
     this.hand = null
     this.agenda = []

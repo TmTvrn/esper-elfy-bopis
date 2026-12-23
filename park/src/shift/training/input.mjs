@@ -23,7 +23,8 @@ const STICK_REPEAT = [0.38, 0.14]
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const actionOfButton = (kind, button) => Object.keys(ACTIONS).find(id => ACTIONS[id][kind]?.includes(button))
 
-export function createDayInput({bus, look, head, stick, canvas, touch}) {
+// screen(): the focus of whatever screen is up (the wrist's), which the pad must be able to work.
+export function createDayInput({bus, look, head, stick, canvas, touch, screen = () => null}) {
   const down = new Set(),
     held = new Set(), // held by a thumb on a touch button
     listeners = [],
@@ -56,6 +57,8 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
   }
   const actionOf = code => Object.keys(ACTIONS).find(id => keys[id].includes(code))
   const top = () => [...menus.values()].at(-1)
+  /** The stick and A and B work a screen, not the feet. */
+  const inMenu = () => menus.size > 0 || (!look.active && !!screen())
 
   function release() {
     down.clear()
@@ -76,7 +79,7 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
   function navigate(way) {
     if (offer(way)) return
     const m = top()
-    if (!m) return
+    if (!m) return void screen()?.act(way)
     if (way !== 'back') return steerFocus(way, m.root || document.body)
     // The press that opened a screen must not shut it again.
     if (performance.now() - openedAt > 300) m.back?.()
@@ -124,12 +127,12 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
     for (let i = 0; i < now.down.length; i++) {
       if (!now.down[i]) continue
       const action = actionOfButton('pad', i)
-      if (menus.size) {
+      if (inMenu()) {
         if (PAD_NAV[i]) navigate(PAD_NAV[i])
         else if (action) offer(action)
       } else if (action && look.active) fire(action)
     }
-    if (!menus.size) return
+    if (!inMenu()) return
     const {x, y} = now.move,
       way = Math.hypot(x, y) < 0.5 ? null : Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : y > 0 ? 'down' : 'up',
       t = performance.now() / 1000
@@ -161,7 +164,7 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
     padId = p.id
     const now = readPad(p, pad)
     // A trigger counts as pressed for the toggle, like its key.
-    if (settings.toggleRun && now.gas > 0.5 && !(pad?.gas > 0.5) && look.active && !menus.size) runOn = !runOn
+    if (settings.toggleRun && now.gas > 0.5 && !(pad?.gas > 0.5) && !inMenu()) runOn = !runOn
     pad = now
     if (now.used) use('pad')
     padButtons(now)
