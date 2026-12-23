@@ -8,7 +8,6 @@ import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {strata} from '../../building/rock-strata.mjs'
 const RED='#d8472c',RED2='#7c1f2c',BONE='#ecd9c0',BONE2='#a08a8c',[BRASS,BRASS2]=LANDS.dig.metal,JADE='#3df0b4',ROCK='#3d2768',ROCK2='#6b43a5'
-const shell=(b,w,h,d,x,y,z,o={})=>b.chamfer(w,h,d,x,y,z,{r:Math.min(w,h,d)*.28,c:[RED2,RED],...o})
 const screw=(b,x,y,z,r=.13)=>{b.cyl(r,.08,x,y,z,{c:BRASS,n:12,rx:PI/2});b.box(r*1.3,.03,.03,x,y,z-.05,{c:BRASS2,rz:.7});b.box(r*1.3,.03,.03,x,y,z-.05,{c:BRASS2,rz:.7+PI/2})}
 // One arched plate of the shell: faceted hood from a to c, open below, h high at the crown.
 function hood(b,x,w,h,z,d,o={}){
@@ -24,7 +23,6 @@ function hood(b,x,w,h,z,d,o={}){
  for(const s of [-1,1]){b.box(w*.08+.06,h*.44,.5,x+s*w*.46,h*.22,z+.25,{c:[RED2,mix(RED,'#7c1f2c',.2)],bevel:.04});b.box(w*.08+.12,.16,.56,x+s*w*.46,.13,z+.25,{c:BRASS2})}
  b.box(w*.66,.05,.08,x,h*.74,z+.1,{c:'#ffcf7a',glow:true})
 }
-function rings(b,x,y,z,r,l,o={}){b.cyl(r*.82,l,x,y,z,{c:'#3b3040',n:12,...o});}
 function finger(b,p,q,r){                                    // one bone segment with its jade cuff
  b.bar([p,q],t=>r*(1-.22*t),{c:[BONE2,BONE],n:7,seg:1,smooth:false});const m=[0,1,2].map(i=>p[i]+(q[i]-p[i])*.12),e=[0,1,2].map(i=>p[i]+(q[i]-p[i])*.2);b.bar([m,e],r*1.06,{c:JADE,n:7,glow:true,smooth:false})
  b.ball(r*.8,...p,{c:'#4a3a48',detail:1})
