@@ -48,7 +48,7 @@ import {liters, sizeOf} from './day-orders.mjs'
  * @property {{kind:'pack'|'bags',key?:string,name?:string,size?:string,scanned?:boolean,right?:boolean|null,codes?:string[]}|null} hand   right is null until it is scanned
  * @property {{title:string,options:{id:any,label:string}[]}|null} choice   answered with act('choose', i)
  * @property {{ready:number,until:number,line:LineView|null}} ping   ready 0..1
- * @property {{vehicle:string,speed:number,top:number,charge:number,boost:number,line:boolean,drift:number}} drive
+ * @property {{vehicle:string,on:boolean,speed:number,top:number,charge:number,tier:0|1|2|3,boost:number,line:boolean,drift:number}} drive   on: riding, not pushing or walking
  * @property {number} smile           0..100
  * @property {number} writeUps        0..3
  * @property {number} sorries         "five more minutes" left today
@@ -175,15 +175,7 @@ export function viewOf(day) {
       until: pinged ? pinged.until : 0,
       line: pinged ? lineView(day, pinged.line, now) : null,
     },
-    drive: {
-      vehicle: day.riding,
-      speed: me.speed ?? Math.hypot(me.vx, me.vz),
-      top: me.top ?? 9,
-      charge: me.charge ?? 0,
-      boost: me.boost ?? 0,
-      line: !!me.line,
-      drift: me.drift ?? 0,
-    },
+    drive: driveOf(day),
     smile: day.smile,
     writeUps: day.week.writeUps,
     sorries: day.sorries,
@@ -199,3 +191,14 @@ export function viewOf(day) {
     prompt: here && {verb: here.verb, text: here.text},
   }
 }
+const driveOf = ({me: {ride: r}}) => ({
+  vehicle: r.vehicle,
+  on: r.on,
+  speed: Math.abs(r.speed),
+  top: r.top,
+  charge: r.charge,
+  tier: r.tier,
+  boost: r.boost,
+  line: r.onLine,
+  drift: r.drift,
+})

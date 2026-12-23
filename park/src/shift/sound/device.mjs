@@ -9,7 +9,9 @@ import {busOf, RECIPES} from './recipes.mjs'
 import {MOVING} from './voices.mjs'
 
 const REACH = 45, // meters at which a thing in the park falls silent
-  SAME = 0.045 // seconds in which the same name is played once
+  SAME = 0.045, // seconds in which the same name is played once
+  STALL = 250, // milliseconds without a frame after which the game counts as paused
+  STILL = {vehicle: 'foot', on: false, speed: 0}
 // these push the music back while they are heard
 const DUCKS = new Set(['nearby', 'arrived', 'flash', 'runningOut', 'writeUp', 'speak', 'horn'])
 
@@ -38,7 +40,9 @@ export function createSound({haptics = createHaptics()} = {}) {
     forced, // a mood somebody asked for over the day's own
     auto = null,
     how = {},
-    settings = {}
+    settings = {},
+    ticked = 0, // when the game last drew a frame
+    watch = 0
   const last = new Map(),
     holds = new Set()
 
@@ -49,6 +53,21 @@ export function createSound({haptics = createHaptics()} = {}) {
     music = createMusic(ac, mix.bus.music)
     ride = null
     last.clear()
+    if (globalThis.document && !watch) {
+      // a paused or hidden game draws no frames: the wheels must not go on turning, and the band plays on
+      watch = setInterval(() => {
+        if (performance.now() - ticked < STALL) return
+        ride?.update(STILL)
+        for (const h of holds) h.hush()
+        band()
+      }, 120)
+      document.addEventListener('visibilitychange', () => mix.set({...settings, muted: settings.muted || document.hidden}))
+    }
+  }
+  function band() {
+    if (!audible()) return
+    music.mood(forced === undefined ? auto : forced, how)
+    music.tick()
   }
   const audible = () => mix && ac.state === 'running' && !mix.settings.muted && !globalThis.document?.hidden
 
@@ -81,6 +100,11 @@ export function createSound({haptics = createHaptics()} = {}) {
 
   /** Returns how many seconds it lasts, 0 when it was not heard. */
   function play(name, options = {}) {
+    if (name === 'hush') {
+      const seconds = options.seconds ?? 0.6
+      if (audible()) mix.hush(seconds)
+      return seconds
+    }
     const recipe = RECIPES[name]
     if (!recipe) return 0
     haptics.fire(name)
@@ -115,6 +139,9 @@ export function createSound({haptics = createHaptics()} = {}) {
         holds.delete(h)
         h.chain?.level.gain.setTargetAtTime(0, ac.currentTime, 0.08)
       },
+      hush() {
+        h.chain?.level.gain.setTargetAtTime(0, ac.currentTime, 0.1)
+      },
       turn(time) {
         h.chain ??= chain(mix.bus.fx, place(ear, h.at), 0)
         const p = place(ear, h.at),
@@ -137,9 +164,9 @@ export function createSound({haptics = createHaptics()} = {}) {
     unlock,
     play,
     hold,
-    /** A mood over whatever the day plays ('menu', 'office', null for silence); undefined hands it back. */
+    /** A mood over whatever the day plays ('menu', 'office'); null hands it back. */
     mood(name) {
-      forced = name
+      forced = name ?? undefined
     },
     /** What the day says should be playing: a mood, and {tension, lift}. */
     scene(name, options = {}) {
@@ -166,13 +193,13 @@ export function createSound({haptics = createHaptics()} = {}) {
     },
     /** Every frame: the band and the moving sounds write a little ahead. */
     tick() {
+      ticked = performance.now()
       if (!mix) return
       // a page out of sight makes no sound at all; only a context of our own may be put to sleep
       if (own && globalThis.document?.hidden && ac.state === 'running') ac.suspend()
       else if (own && !globalThis.document?.hidden && ac.state === 'suspended') ac.resume()
       if (!audible()) return
-      music.mood(forced === undefined ? auto : forced, how)
-      music.tick()
+      band()
       for (const h of holds) h.turn(ac.currentTime)
     },
     /** The day is over or left: the riding stops, the moving sounds stop, the band ends its bar. */

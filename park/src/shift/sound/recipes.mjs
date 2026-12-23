@@ -18,7 +18,7 @@ const TRIM = {
   tier: 2.2,
   count: 2.2,
   grab: 1.8,
-  step: 3,
+  step: 6,
   boost: 1.3,
   brush: 4,
   thud: 1.6,

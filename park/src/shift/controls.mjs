@@ -7,6 +7,7 @@ import {PointerLook} from '../../../game/src/input/pointer-look.js'
 import {BINDINGS} from '../../../game/src/input/bindings.js'
 import {PLAYER} from '../../../game/src/game/player-state.js'
 import {createDayInput} from './training/input.mjs'
+import {topFocus} from './wrist/focus.mjs'
 
 const KEYS = {
   hold: BINDINGS.hold,
@@ -37,7 +38,7 @@ export function createControls({canvas, head, touch, dragging}) {
   // there Space drifts and Tab is the cuff.
   const old = new EventBus(),
     controls = new Controls(new Keyboard(window, KEYS, old), look),
-    day = createDayInput({bus, look, head, stick: controls.stick, canvas, touch})
+    day = createDayInput({bus, look, head, stick: controls.stick, canvas, touch, screen: topFocus})
   controls.input = day
   bus.on('control:active', on => old.emit('control:active', on))
   old.on('action', a => !day.active && bus.emit('action', a))
