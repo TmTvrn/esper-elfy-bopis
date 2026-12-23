@@ -2,9 +2,9 @@
 // painted cloth, on the yard side of the viaduct where the train swings round the apron. It reaches a little under a
 // seated rider's eye: the yard is out of sight, and the sky, the mountain and the dock's greeting stay. Nothing stands in the yard.
 import {PI,mix} from '../core/prop-kit.mjs'
-import {hero} from '../core/hero-models.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {randomAt2} from '../core/random.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 const OFF=3.0, DOWN=-2.3, UP=1.3, STEEL='#3c3358', HUB=[-75,78]   // HUB: a point inside the curve, over the apron
 
@@ -19,7 +19,7 @@ function run(step=3.3){
 
 export function buildYardScreen(){
  const P=run()
- hero('Rail screen · yard side','Site',b=>{
+ addStillModel('Rail screen · yard side','Site',b=>{
   for(let i=0;i+1<P.length;i++){
    const [x0,z0,y0]=P[i],[x1,z1,y1]=P[i+1],L=Math.hypot(x1-x0,z1-z0);if(L>6)continue
    let nx=-(z1-z0)/L,nz=(x1-x0)/L;if(nx*(HUB[0]-x0)+nz*(HUB[1]-z0)<0){nx=-nx;nz=-nz}
@@ -66,4 +66,3 @@ function cloth(b,w,i){
   for(let k=0;k<4;k++){const a=-hw+2*hw*k/4,c=-hw+2*hw*(k+1)/4,m=a+(c-a)*(.3+.4*randomAt2(i+shift*9,k));tri([a,y0],[c,y0],[m,y0+H*top*(.75+.45*randomAt2(k,i+dz*100))],col,dz)}
  b.cyl(.22,.02,hw*(randomAt2(i)-.5),y0+H*.82,z-.008,{c:'#ffe3a1',rx:PI/2,n:10})
 }
-export {buildYardScreen as railscreen} // forward

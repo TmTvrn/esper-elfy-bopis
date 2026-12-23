@@ -1,8 +1,9 @@
 // Small demonstrations, within the original play and machine footprints.
 // These are static samples. No input bindings, stock counts or prices.
-import {ctx,V,cos,sin,tau} from '../core/scene-context.mjs'
+import {ctx,V,cos,sin} from '../core/scene-context.mjs'
 import {placeModel} from '../people/sculpted-cast.mjs'
 import gamepad from '../../../art-source/shelf-atlas/display-lab/scenery/gamepad.glb?url&inline'
+import {tau} from '../core/math.mjs'
 const ink='#231d40', plum='#572c6b', cream='#ffedca', teal='#2ccdc5', gold='#ffc45a', red='#ff4772'
 
 // G1 / island-gamepad. Two Player's original paired climbers from Display Lab,

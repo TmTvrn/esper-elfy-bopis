@@ -2,8 +2,8 @@
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
 import {mix,shade,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {define,valance,fan,ch,disc,steps,hull,leaf,sprig,bloom,swag,openings,rail2,HOLE} from './furniture-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /* =============================================================== CANOPY MARKET: scallops, stacked discs, brass, fruit */
 {const L=LANDS.market,[tile,tile2]=L.floor,[w0,w1,w2]=L.wall,[br,brd]=L.metal,[sea,sead]=L.seat,[lf,lf2,pink]=L.leaf,cream='#fbe3b4'

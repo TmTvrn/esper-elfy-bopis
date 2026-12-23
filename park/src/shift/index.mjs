@@ -9,7 +9,7 @@ import spots from '../../data/fallback-job-spots.json'
 import {FixedLoop} from '../../../game/src/core/loop.js'
 import {createScanAudio} from '../../../game/src/ui/scan-audio.js'
 import {hold} from '../people/walking-crowds.mjs'
-import {LEVELS as FLOORS} from '../style/signage.mjs'
+import {LEVELS} from '../style/signage.mjs'
 import {lawn,WALK,LAKE} from '../outdoors/shore.mjs'
 import {PIER,LOOKOUT} from '../outdoors/lake.mjs'
 import {buildWorld,shelfWork,shelfPlaces,audit} from './sim/work-floor.mjs'
@@ -250,7 +250,7 @@ export function workShift(view){
  const api={get on(){return !!raf&&running},open,begin,close,audit:()=>audit(world),get shift(){return shift},get world(){return world},get cost(){return cost},get goods(){return goods},get stage(){return stage},
    stroll,get strolling(){return !!roam},get walker(){return roam},
    /** Lay the line on a walk to {l,x,z,name}, starting the walk if nobody is walking. False during a shift. */
-   guide(goal){if(shift||camera.taken&&!roam)return false;if(!goal){guide?.clear();return true}if(!roam)stroll(true);(guide??=showway({scene,levelName:FLOORS})).set(goal);return true},
+   guide(goal){if(shift||camera.taken&&!roam)return false;if(!goal){guide?.clear();return true}if(!roam)stroll(true);(guide??=showway({scene,levelName:LEVELS})).set(goal);return true},
    get guiding(){return guide?.goal||null},
    player(){const m=roam?.me||camera.taken&&shift?.me;return m?{l:m.l,x:m.x,y:m.y,z:m.z,yaw:head.yaw}:null},
    /** Put the walker at a spot, or as near as there is room. Starts a walk if there is none. */

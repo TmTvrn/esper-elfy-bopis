@@ -82,4 +82,3 @@ function stations({level,y}){
 // a number painted on the floor, its foot towards the north door
 const DIGIT={1:[[0,.62,0,-.62,.2],[-.2,.42,.02,.62,.16]],2:[[-.32,.6,.3,.6,.2],[.3,.6,.3,.02,.2],[-.32,.02,.3,.02,.2],[-.32,.02,-.32,-.6,.2],[-.32,-.6,.34,-.6,.2]],3:[[-.32,.6,.3,.6,.2],[.3,.6,.3,-.6,.2],[-.18,.02,.3,.02,.2],[-.32,-.6,.3,-.6,.2]],4:[[-.32,.62,-.32,-.05,.2],[-.32,-.05,.36,-.05,.2],[.2,.62,.2,-.64,.2]]}
 function floorDigit(level,x,y,z,n,c,r){fit('pack|dig'+n,b=>{for(const [u,v,p,q,w] of DIGIT[n]){const L=Math.hypot(p-u,q-v)+w;b.box(L*r,.008,w*r,(u+p)/2*r,0,(v+q)/2*r,{c,ry:Math.atan2(q-v,p-u)})}},'crew',level,x,y,z,PI,false)}
-export {TUBES} from '../../props/pack-room-tubes.mjs' // forward

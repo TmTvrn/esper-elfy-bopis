@@ -2,14 +2,14 @@
 // its tools and Riftwick on a crystal plinth. Products 322, 337 and 339.
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
-import {tau as TAU,PI} from '../../core/math.mjs'
+import {tau,PI} from '../../core/math.mjs'
 import {thin} from '../../core/thin-mesh.mjs'
 const L0=ctx.D.levels['0']+.08
 
 // The shop is drawn in metres from its south wall. +u runs to the
 // visitor's right, +d approaches the aisle. One two-sided vertex-colour
 // batch for the cut rock, lacquer, tools and baked pools of reflected light.
-export function understone(){
+export function buildRiftwickMineralStand(){
  const group=ctx.group('art30'), pos=[], rgb=[], inks=new Map()
  const plum=['#251339','#55316b','#8750a8','#472961','#2e1e4d','#634591']
  const slate=['#20213e','#484b72','#8399b7','#495071','#2b2945','#242039']
@@ -25,7 +25,7 @@ export function understone(){
  const fire=['#fa5a11','#ffa718','#fffac1','#ffed61','#ff9833','#dd4214']
  const oak=['#512131','#864023','#f9a151','#ca7035','#9a4b27','#673326']
  const ink='#18132c', mint='#9effef'
- const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i,TAU*i/n))
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i,tau*i/n))
  const color=(c,i)=>Array.isArray(c)?c[(i+c.length)%c.length]:c
  function vertex(p,c){
   if(!inks.has(c))inks.set(c,new T.Color(c).toArray())
@@ -296,7 +296,7 @@ export function understone(){
  line([key(0,.165,.052),key(0,.382,.052)],.008,'#fff8be',4)
  // Claw-set amethyst ring with bright magenta-white faceted crown glint
  box(1.214,1.013,1.032,.151,.031,.073,aqua)
- line(seq(13,i=>[1.214+.062*cos(i*TAU/12),1.079+.061*sin(i*TAU/12),1.034]),.014,aqua)
+ line(seq(13,i=>[1.214+.062*cos(i*tau/12),1.079+.061*sin(i*tau/12),1.034]),.014,aqua)
  for(const s of [-1,1]){
   line([[1.214+s*.044,1.115,1.039],[1.214+s*.076,1.162,1.039],[1.214+s*.06,1.19,1.039]],.012,copper)
   face(1.214+s*.063,1.15,1.057,.016,.015,0,gold,.029,6)
@@ -310,7 +310,7 @@ export function understone(){
   box(1.249+s*.072,1.129,.612,.051,.041,.083,aqua,.01)
  }
  line(seq(15,i=>[1.249+.127*cos(PI+i*PI/14),1.28+.093*sin(PI+i*PI/14),.599+.014*cos(i*PI)]),.022,red)
- line(seq(11,i=>[1.249+.032*cos(i*TAU/10),1.433+.042*sin(i*TAU/10),.574]),.012,gold)
+ line(seq(11,i=>[1.249+.032*cos(i*tau/10),1.433+.042*sin(i*tau/10),.574]),.012,gold)
  face(1.249,1.323,.617,.114,.114,0,copper,.112,14)
  face(1.249,1.323,.626,.091,.091,0,'#fff0c8',.013,14)
  for(let i=0;i<12;i++){

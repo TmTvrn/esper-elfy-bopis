@@ -59,7 +59,3 @@ export function pave({land,level='0',y=0,outline,holes=[],seed,tone}){
  B.flush();return B.mesh
 }
 
-export {night} from './floors/surface-paint.mjs' // forward
-export {border,HOMEWARD,route,court,stream} from './floors/inlays.mjs' // forward
-export {medallion} from './floors/medallions.mjs' // forward
-export {ceiling,tick} from './floors/ceilings.mjs' // forward

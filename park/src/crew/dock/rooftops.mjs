@@ -3,10 +3,10 @@
 import {fit} from '../../style/walls.mjs'
 import {mix,place,PI,tau,sin,cos,WEST} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
-import {hero,mover,swarm} from '../../core/hero-models.mjs'
 import {crowd} from '../../people/travellers.mjs'
 import {SEG,BAR} from '../south-front.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {addStillModel,addMovingModel,addInstancedModel} from '../../core/place-model.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',PINK='#ff7f9f',TEAL='#1f6a6f',TEAL2='#4cb6b0',VIOLET='#8b6fd6'
 const LEAF=['#4f9f6a','#7fc58a','#3b8a78','#9ad07a','#c9d86a']
 
@@ -30,7 +30,7 @@ export function buildCrateStacks({level='0',y=0,at=[]}){
 export function buildDockRooftops(){
  // ---- the canopy: one colour, one number for each berth, read from the west like the boards that hang below it
  const RX=-78.6,W=[-85.2,7.9],E=[-70.6,8.2],K=[['#b52f68','#e8558a','1'],['#c98a1c','#ffcf5a',''],['#17645f','#2fa89a','2'],['#1f7a5a','#46bd86','3']]
- hero('Dock · canopy paint','roof',b=>{
+ addStillModel('Dock · canopy paint','roof',b=>{
   const at=(x,z,h=.17)=>{const t=x<RX?(RX-x)/(RX-W[0]):(x-RX)/(E[0]-RX);return[x,7.1+(x<RX?W[1]-7.1:E[1]-7.1)*t+h,z]}
   const quad=(x0,x1,z0,z1,c,h)=>{const p=at(x0,z0,h),q=at(x1,z0,h),r=at(x1,z1,h),s=at(x0,z1,h);b.tri(p,q,r,{c});b.tri(p,r,s,{c})}
   K.forEach(([d,c,n],k)=>{const z0=61.15+k*5.8,z1=z0+5.5,m=(z0+z1)/2
@@ -46,7 +46,7 @@ export function buildDockRooftops(){
   for(let i=0;i<22;i++){const z=61.6+i*1.03+(randomAt(i)-.5)*.5;b.ball(.16+.16*randomAt(i+3),RX+(randomAt(i+9)-.5)*.5,7.3,z,{c:LEAF[i%5],detail:0,s:[1.2,.6,1.4]});if(i%4===1)b.ball(.07,RX+.1,7.55,z,{c:[PINK,POP,CREAM][i%3],detail:0})}
  })
  // ---- the low roof under the rail: nothing on it is taller than a boot
- hero('Dock · moss roof','roof',b=>{
+ addStillModel('Dock · moss roof','roof',b=>{
   const Y=9.99,patch=(x,z,rx,rz,c,n,h=.05)=>{const P=[];for(let k=0;k<n;k++){const a=k*tau/n,r=.82+.3*randomAt(k+x*3);P.push([x+rx*r*cos(a),Y+.012,z+rz*r*sin(a)])}for(let k=0;k<n;k++)b.tri([x,Y+h,z],P[k],P[(k+1)%n],{c:k%3?c:mix(c,CREAM,.14)})}
   ;[[-67.4,58.6,2.2,1.6],[-63.2,61.6,2.6,1.5],[-58.4,58.2,2.7,1.5],[-54.6,61.7,2.4,1.4],[-49.6,58.4,2.5,1.7],[-46.0,61.6,1.7,1.5]].forEach(([x,z,p,q],i)=>{patch(x,z,p,q,LEAF[i%5],11,.09);patch(x+.7,z+.3,p*.5,q*.5,['#e58ab0','#ffd06a','#a58be8'][i%3],8,.12)})
   for(let i=0;i<34;i++){const x=-69.2+i*.73,z=59.9+.55*sin(i*.7)+(i%2?.24:-.24);b.cyl(.24+.09*randomAt(i),.05,x,Y+.02,z,{n:6,c:i%3?'#c9c2d8':'#e9e2ee',ry:i})}
@@ -54,7 +54,7 @@ export function buildDockRooftops(){
  })
  // ---- the high roof: a deck with a ring-toss court east of the hatch, planted ends, two benches, washing on a line
  const Y=12.93
- hero('Dock · roof court','roof',b=>{
+ addStillModel('Dock · roof court','roof',b=>{
   for(let i=0;i<20;i++)b.box(7.7,.07,.32,-49.05,Y+.3,67.55+i*.335,{c:['#9c6f4c','#b98a62','#a87a54'][(i*2+(i>9?1:0))%3]})
   b.box(6.6,.03,5.4,-49.05,Y+.345,70.7,{c:TEAL});b.box(6.2,.03,5.0,-49.05,Y+.36,70.7,{c:TEAL2})
   for(const [r,c] of[[1.95,CREAM],[1.5,PINK],[1.02,CREAM],[.55,POP]])b.cyl(r,.025,-49.05,Y+.38+(2-r)*.012,70.7,{c,n:20})
@@ -75,9 +75,9 @@ export function buildDockRooftops(){
   const r=H*.38,u=Math.min(W-r*1.3,x+r*1.6),v=H*.5;g.fillStyle='#ffb845';g.beginPath();g.arc(u,v,r,0,tau);g.fill();g.fillStyle=INK;for(const q of[-1,0,1]){g.beginPath();g.arc(u+q*r*.42,v-r*.2,r*.12,0,tau);g.fill()}g.strokeStyle=INK;g.lineWidth=r*.12;g.lineCap='round';g.beginPath();g.arc(u,v+r*.02,r*.5,.3,PI-.3);g.stroke()}})
  // one of the crew always hears it coming, and the foam hand is bigger than they are
  crowd('roof',Y,[{x:-66.7,z:64.5,ang:WEST+.6,pose:'wave',species:'plume'}],77)
- mover('Dock · foam hand','roof',[-67.3,Y+.9,64.35],b=>{b.cyl(.05,1.1,0,.45,0,{c:WOOD2,n:6});b.chamfer(.8,.75,.22,0,1.35,0,{c:['#ff9a52',POP],r:.1});for(let k=0;k<3;k++)b.chamfer(.22,.7,.2,-.28+k*.28,1.95+(k===1?.12:0),0,{c:POP,r:.09,rz:(k-1)*-.16});b.chamfer(.2,.5,.2,.52,1.45,0,{c:POP,r:.08,rz:-.9});b.cyl(.2,.03,0,1.35,-.13,{c:PINK,rx:PI/2,n:12})},(o,t)=>{o.rotation.set(0,WEST+.6+PI*0,.42*sin(t*4)*(.35+.65*Math.max(0,sin(t*.7))),'YXZ')})
- swarm('Dock · vent flowers','roof',6,b=>{for(let k=0;k<7;k++){const a=k*tau/7,p=[cos(a)*.2,.04,sin(a)*.2],q=[cos(a+.35)*.95,.16,sin(a+.35)*.95],r=[cos(a+.8)*.3,.04,sin(a+.8)*.3],o={c:k%2?CREAM:ORANGE};b.tri(p,q,r,o);b.tri(r,q,p,o)}b.ball(.22,0,.1,0,{c:POP,detail:1,s:[1,.6,1]})},(i,t)=>[i%2?-45.8:-68.2,Y+3.7,[66,75,82][i>>1],t*(.5+.2*(i%3))*(i%2?1:-1),0,1.7])
+ addMovingModel('Dock · foam hand','roof',[-67.3,Y+.9,64.35],b=>{b.cyl(.05,1.1,0,.45,0,{c:WOOD2,n:6});b.chamfer(.8,.75,.22,0,1.35,0,{c:['#ff9a52',POP],r:.1});for(let k=0;k<3;k++)b.chamfer(.22,.7,.2,-.28+k*.28,1.95+(k===1?.12:0),0,{c:POP,r:.09,rz:(k-1)*-.16});b.chamfer(.2,.5,.2,.52,1.45,0,{c:POP,r:.08,rz:-.9});b.cyl(.2,.03,0,1.35,-.13,{c:PINK,rx:PI/2,n:12})},(o,t)=>{o.rotation.set(0,WEST+.6+PI*0,.42*sin(t*4)*(.35+.65*Math.max(0,sin(t*.7))),'YXZ')})
+ addInstancedModel('Dock · vent flowers','roof',6,b=>{for(let k=0;k<7;k++){const a=k*tau/7,p=[cos(a)*.2,.04,sin(a)*.2],q=[cos(a+.35)*.95,.16,sin(a+.35)*.95],r=[cos(a+.8)*.3,.04,sin(a+.8)*.3],o={c:k%2?CREAM:ORANGE};b.tri(p,q,r,o);b.tri(r,q,p,o)}b.ball(.22,0,.1,0,{c:POP,detail:1,s:[1,.6,1]})},(i,t)=>[i%2?-45.8:-68.2,Y+3.7,[66,75,82][i>>1],t*(.5+.2*(i%3))*(i%2?1:-1),0,1.7])
  for(const [n,x,z,s] of[['tree_crew',-51.4,77.8,.8],['tree_crew',-47.0,77.5,.95],['tree_crew',-67.8,71.4,.7]])place(n,'roof',x,Y+.55,z,x,s)
  // ---- the waste yard's own roof: the six sorting colours, and its number
- hero('Dock · waste roof','roof',b=>b.at(-70,3.98,85,0,()=>{const C=['#c79a66','#7ef3ff','#86c95d','#4cb6b0','#b4f53a','#ff7583'];C.forEach((c,i)=>b.box(1.25,.05,4.6,4.2+i*1.45,.02,2.7,{c:[mix(c,INK,.2),c]}));b.cyl(1.55,.05,1.9,.03,2.7,{c:INK,n:18});b.cyl(1.4,.06,1.9,.04,2.7,{c:POP,n:18});digit(b,'4',1.9,.1,2.7,.75,INK)}))
+ addStillModel('Dock · waste roof','roof',b=>b.at(-70,3.98,85,0,()=>{const C=['#c79a66','#7ef3ff','#86c95d','#4cb6b0','#b4f53a','#ff7583'];C.forEach((c,i)=>b.box(1.25,.05,4.6,4.2+i*1.45,.02,2.7,{c:[mix(c,INK,.2),c]}));b.cyl(1.55,.05,1.9,.03,2.7,{c:INK,n:18});b.cyl(1.4,.06,1.9,.04,2.7,{c:POP,n:18});digit(b,'4',1.9,.1,2.7,.75,INK)}))
 }

@@ -1,7 +1,7 @@
 // Each land's crest (about 0.38 wide and 0.36 tall, standing on y), the map panel size and the darker wall tone of board frames.
 import {WATER,WHITE,fan,rod,star,disc,DARK,run,quad,chamferBox,box} from '../core/solid-shapes.mjs'
 import {mix,PI,cos,sin,tau} from '../core/prop-kit.mjs'
-import {LANDS} from './lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 // ---------- crests: about 0.38 wide and 0.36 tall, standing on y
 export const CREST={

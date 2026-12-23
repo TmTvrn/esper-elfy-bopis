@@ -89,7 +89,7 @@ define('north_fin',b=>{lean(b); // painted sail of steel, the canyon's own marke
  const pts=[[-.55,0],[.5,0],[.62,1.1],[.38,2.3],[-.35,3.5],[-.05,2.2],[-.2,1.1]]
  b.slab(pts,.2,0,0,0,{c:[TEAL2,TEAL],bevel:.03});b.slab([[-.24,1.3],[.6,1.3],[.52,1.75],[-.16,1.75]],.28,0,0,0,{c:BONE});b.slab([[-.1,2],[.46,2],[.36,2.35],[-.1,2.35]],.28,0,0,0,{c:'#ff7a34'})
  b.box(1.3,.22,.6,0,.11,0,{c:CLAY[2],bevel:.05})})
-export function canyon(){
+export function buildCanyonHall(){
  hero('Canyon · vault','roof',vault)
  hero('Canyon · cliffs','shell0',b=>{cliffs(b)})
  hero('Canyon · arches','shell0',b=>{archway(b,23.2,4.3,5.4,1)})
@@ -103,4 +103,3 @@ export function canyon(){
  for(const [x,z,s] of [[38.6,69.5,1],[39,75.9,1.1],[24.5,69.5,.8],[38.4,57,1.2]])place('north_agave','0',x,.1,z,x,s)
  for(const z of [56.9,75.1])place('north_fin','0',z<60?39.2:22.9,.08,z,PI/2+(z<60?.3:0),z<60?1.2:1.15)
 }
-export {SKY} from '../../building/canyon-skylights.mjs' // forward

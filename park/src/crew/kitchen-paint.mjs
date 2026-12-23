@@ -1,8 +1,9 @@
 // Painter of the crew kitchen: merged room, staff and shade batches, with its leaves and seed lanterns.
 // Heights are relative to the finished floor.
-import {ctx,cos,tau,sin} from '../core/scene-context.mjs'
+import {ctx,cos,sin} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {addScaled,mixPoints} from '../core/points.mjs'
+import {tau} from '../core/math.mjs'
 
 export function createKitchenPainter(){
  const Y=6.08, sides=[-1,1], ink='#231831', navy='#24224a', teal='#0d4955', sea='#19847c', aqua='#7ff4d6',

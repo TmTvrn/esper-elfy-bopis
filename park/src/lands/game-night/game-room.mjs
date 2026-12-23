@@ -1,9 +1,8 @@
 // Game Night: a six-sided table under a lamp crown, a wall of puzzle pieces, and the dice that keep the door.
-import {LANDS} from '../../style/lands.mjs'
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {define,place} from '../../core/prop-kit.mjs'
+import {mix,PI,tau,sin,cos,define,place} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const VIO='#6c1f7d',VIO2='#2a0f3d',PINK='#f0469c',AQ='#5ff0e0',GOLD='#ffc23a',LIME='#c9ff4a',BRASS=LANDS.midway.metal[0],CREAM='#fff0d0',COL=[PINK,AQ,GOLD,LIME,'#8a5bff','#ff8a3c']
 const hex=(r,a=0)=>Array.from({length:6},(_,i)=>[r*cos(a+i*tau/6),r*sin(a+i*tau/6)])
 const pawn=(b,x,y,z,s,c)=>b.lathe([[.1,0],[.1,.03],[.05,.07],[.04,.17],[.07,.2],[.05,.24],[.08,.31],[.05,.4],[.001,.42]],x,y,z,{c:[mix(c,'#1a0a2c',.35),c],n:8,s})
@@ -42,7 +41,7 @@ function door(b){
  })
  for(const [x,z,r] of [[4.2,75.4,.4],[4.35,76,.28]])die(b,x,.08+r/2,z,r,COL[(z*3|0)%6],x)
 }
-export function games(){
+export function buildGameRoom(){
  hero('Game Night · table','shell0',table);hero('Game Night · puzzle wall','shell0',wall);hero('Game Night · door','shell0',door)
  mover('Game Night · die a','shell0',1.02,1.03,78.15,.4,b=>die(b,0,0,0,.15,LIME));mover('Game Night · die b','shell0',1.18,1.03,78.4,1,b=>die(b,0,0,0,.15,PINK))
  mover('Game Night · lamp star','shell0',.2,3.02,78.6,0,b=>{b.ring(1.3,.025,0,0,0,{c:BRASS,n:18,rx:PI/2});b.around(6,i=>{b.bar([[0,0,-1.3],[0,-.16,-1.3]],.01,{c:BRASS,n:4});b.slab(Array.from({length:10},(_,k)=>{const t=PI/2+k*PI/5,r=k%2?.06:.13;return [r*cos(t),r*sin(t)]}),.03,0,-.28,-1.3,{c:COL[i],glow:i%2===0})})})

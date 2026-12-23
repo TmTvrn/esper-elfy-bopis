@@ -1,8 +1,8 @@
 // The Places list: every view in the park, grouped by floor and land, with a search. It also keeps the title's tag line right.
-import {LANDS} from '../style/lands.mjs'
 import {placeName} from '../style/place-names.mjs'
 import {byId,element,escapeHtml} from './html.mjs'
 import {FLOORS} from './park-plan.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 export function createPlacesList({views,levels,state,plan:{landAt,roomAt},visit,dialogs:{dialog,show}}){
  const places=dialog('places','Places')

@@ -4,12 +4,12 @@
 import * as T from 'three'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {fit} from '../../style/walls.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {define,geometry,solid,lit,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {crest} from '../../props/guest-amenities.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {crest} from '../../style/crests.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8'
 const ORDER=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud']
 const HUB=[-46.95,8.05,76],R=3.45

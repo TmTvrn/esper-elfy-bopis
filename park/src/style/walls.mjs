@@ -110,6 +110,3 @@ function trimUnder(g){
 const HUNG=/^(wel|wash|recv|mural|bk\|(notice|freezers|flow|permit|sleep|sketch|mirror|hooks|orders)|st\|(lost|ours|holes)|tide\|end|shift\|wall|mt\|parts)/
 export const fit=(key,build,land,level,x,y,z,ang=0,ground=true)=>{const g=part(key,build,ground,HUNG.test(key));if((land==='crew'||land==='under')&&ctx.P&&Math.abs(y-ctx.P.levels[level])<.3)trimUnder(g);return stamp(g,pal(land).k+'|'+level,x,y,z,ang)}
 
-export {finishWalls} from './walls/stamping.mjs' // forward
-export {wall} from './walls/bays.mjs' // forward
-export {core} from './walls/cores.mjs' // forward

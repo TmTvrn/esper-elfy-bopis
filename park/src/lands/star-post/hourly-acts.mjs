@@ -3,13 +3,13 @@
 // Collect, which answer every finished order. Everything stands still, unseen, until its moment.
 import * as T from 'three'
 import {builder,solid,lit,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero} from '../loop.mjs'
 import {every,time} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {lift} from '../../motion/detach-parts.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {smoothstep} from '../../core/math.mjs'
 import {INK,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const Y=.08, MINT='#5cf0e4', ROSE='#ff5c8a'
 const GIFT=['#ff5c8a','#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a']
 
@@ -70,7 +70,7 @@ let begun=null
 function celebrate(at=0){begun=time.value-at}
 function bell(){
  const X=8.62,Z=5.72,top=Y+1.06
- hero('Collect · bell post and ribbon horn','props0',b=>{
+ addStillModel('Collect · bell post and ribbon horn','props0',b=>{
    b.at(X,top,Z,-PI/2,()=>{b.chamfer(.34,.06,.24,0,.03,0,{c:DIM,r:.02});b.bar([[.13,.05,0],[.15,.42,0],[.06,.58,0],[-.04,.56,0]],.02,{c:GOLD,n:6,seg:10});b.ball(.03,-.05,.56,0,{c:ROSE,glow:true,gem:true});b.box(.3,.1,.012,0,.1,-.125,{c:INK});b.box(.26,.014,.014,0,.1,-.13,{c:WARM,glow:true})})
    // The horn hangs from the header, over the place where the bag changes hands.
    b.at(8.24,Y+3.02,2.2,-PI/2,()=>{b.bar([[0,.42,.14],[0,.2,.12],[0,.02,0]],.045,{c:GOLD,n:7,seg:8});b.lathe([[.05,.1],[.07,0],[.13,-.12],[.27,-.22],[.25,-.2],[.05,.0]],0,0,0,{c:[ '#c98b3a',GOLD],n:14});b.ring(.265,.018,0,-.22,0,{c:WARM,rx:PI/2,n:18,m:4,glow:true})
@@ -100,4 +100,3 @@ function bell(){
  if(typeof addEventListener==='function')addEventListener('park:handed',e=>celebrate(e.detail?.at||0))
 }
 export function buildHourlyActs(){for(const f of [drum,lockers,gulp,lagoon,bell])try{f()}catch(e){console.error('front act '+f.name,e)}}
-export {buildHourlyActs as frontActs} // forward

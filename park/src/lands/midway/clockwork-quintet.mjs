@@ -10,7 +10,7 @@ import {buildBandBackdrop,buildStageDoorCallLamp,finishQuintetMeshes} from './qu
 import {buildGameCabinets} from './game-cabinets.mjs'
 import {buildGreetingPocket} from './jinglebop-host.mjs'
 import {buildPerformerDoor} from './performer-door.mjs'
-export default function buildMidway(){
+export function buildClockworkQuintet(){
  const kit=quintetKit()
  buildMidwayFloor(kit);buildBandstand(kit);buildMaestro(kit);buildPulseGardenPlayer(kit);buildTaffyPlayer(kit);buildRiftPlayer(kit);buildEchoMixPlayer(kit);buildBandBackdrop(kit);buildStageDoorCallLamp(kit);finishQuintetMeshes(kit);buildGameCabinets(kit);buildGreetingPocket(kit);buildPerformerDoor(kit);buildBunting(kit);buildMidwayNightLamps(kit)
 }

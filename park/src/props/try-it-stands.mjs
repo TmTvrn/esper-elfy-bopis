@@ -4,13 +4,13 @@
 // here. The bathrooms use their own basins.
 import * as T from 'three'
 import {builder,define,solid,lit,glass,mix,PI,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {every} from '../core/clock.mjs'
 import {cue} from '../sound/index.mjs'
 import {board} from '../style/signage.mjs'
 import {voice} from '../style/land-letters.mjs'
 import {addTouchable} from '../core/touchables.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const INK='#2b2740',CREAM='#fff1cc',WHITE='#fff8ee',WOOD='#9a6a45'
 const ball=(b,r,x,y,z,c,o={})=>b.ball(r,x,y,z,{c,detail:r>.13?1:0,...o})

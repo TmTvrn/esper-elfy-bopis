@@ -4,10 +4,10 @@ import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
 import {fit} from '../style/walls.mjs'
 import {board} from '../style/signage.mjs'
-import {mover} from '../core/hero-models.mjs'
 import {every} from '../core/clock.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {drawText,drawDisc} from '../core/canvas.mjs'
+import {addMovingModel} from '../core/place-model.mjs'
 const E_=PI/2,W_=-PI/2,INK='#1c1826',NAVY='#2c4560',PLUM='#4a2358',PLUM2='#7c3683',CREAM='#fff4dc',WOOD='#c08a5a',WOOD2='#7c4a30',MINT='#a2ffce',SAGE='#7cc09b',MOSS='#3f7a68',PEACH='#ffb98a',ORG='#ff9a52',POP='#ffd54a',PINK='#ff7aa8',LILAC='#8b78c8',TEAL='#168894',SKY='#7fd0e6',WARM='#ffe4a6',STEEL='#b9c7bd'
 const SET=[ORG,MINT,PINK,POP,SKY,LILAC,'#c8527a',SAGE]
 const rnd=i=>{const s=sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
@@ -101,7 +101,7 @@ export function buildGamesRoom({level='1',y=0}){
  for(let i=0;i<19;i++)m.setColorAt(i,q.set(i?SET[i%8]:'#ff4f7a'));ctx.group('walls'+level).add(m)
  // the two strikers slide over to where the puck arrives, so it turns on them and never runs through
  const puckX=t=>.74*tri(t+.7,1.15),puckZ=t=>.42*tri(t+.3,.83)
- for(const [i,s] of[-1,1].entries())mover('games room · striker '+i,'walls'+level,[HX+s*.92,y+.9,HZ+s*.14],b=>b.lathe([[.095,0],[.09,.03],[.03,.045],[.034,.1]],0,0,0,{c:[PINK,ORG][i],n:12}),(o,t)=>{const w=Math.min(1,Math.max(0,.5+s*puckX(t)/1.48)),z=Math.max(-.36,Math.min(.36,puckZ(t)));o.position.z=-(HZ+s*.14+(z-s*.14)*w*w*(3-2*w))})
+ for(const [i,s] of[-1,1].entries())addMovingModel('games room · striker '+i,'walls'+level,[HX+s*.92,y+.9,HZ+s*.14],b=>b.lathe([[.095,0],[.09,.03],[.03,.045],[.034,.1]],0,0,0,{c:[PINK,ORG][i],n:12}),(o,t)=>{const w=Math.min(1,Math.max(0,.5+s*puckX(t)/1.48)),z=Math.max(-.36,Math.min(.36,puckZ(t)));o.position.z=-(HZ+s*.14+(z-s*.14)*w*w*(3-2*w))})
  every(t=>{o.position.copy(V(HX+puckX(t),y+.915,HZ+puckZ(t)));o.scale.set(.075,.02,.075);o.updateMatrix();m.setMatrixAt(0,o.matrix)
   for(let i=1;i<19;i++){const n=i%9,s=((t*.32+rnd(i))%1+1)%1,u=(n-4)/4;o.position.copy(V(-65.25+.62+.12*sin(t+i),y+.28+2.0+.62*(1-Math.abs(u))+s*.95,49.2+u*1.12+.08*sin(t*1.4+i)));o.scale.setScalar(.055*sin(PI*s));o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.instanceMatrix.needsUpdate=true})(0)
 }

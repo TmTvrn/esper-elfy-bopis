@@ -5,7 +5,7 @@ import {HOURS,isNight,dayAt,setSky} from '../render/sky.mjs'
 import {mood} from '../render/light.mjs'
 import {trimLighting} from '../building/scenic-trim.mjs'
 import {surfaceLighting} from '../style/fitted-fabrics.mjs'
-import {night as streetNight} from '../style/floors-and-ceilings.mjs'
+import {night} from '../style/floors/surface-paint.mjs'
 
 /** view: the camera's {deck,cut}. options: what the visitor switched on. relit() is called after a change of light, changed() after any change. */
 export function makeViewLighting({world,sun,sky,lens,castSun,canvas,view,relit,changed}){
@@ -25,7 +25,7 @@ export function makeViewLighting({world,sun,sky,lens,castSun,canvas,view,relit,c
  function light(){
   if(options.night!==isNight(hour))hour=options.night?HOURS.night:HOURS.day
   day=dayAt(hour);setSky(day,{sun,sky,world})
-  trimLighting(options.night);surfaceLighting(options.night);streetNight(day.n)
+  trimLighting(options.night);surfaceLighting(options.night);night(day.n)
   castSun(false)
   canvas.style.filter=options.gray?'grayscale(1)':''
   relit();show();changed()
@@ -39,7 +39,7 @@ export function makeViewLighting({world,sun,sky,lens,castSun,canvas,view,relit,c
    const turned=isNight(h)!==options.night
    hour=h;options.night=isNight(h)
    if(turned)return light()
-   day=dayAt(hour);setSky(day,{sun,sky,world});streetNight(day.n);castSun(false);setMood();changed()
+   day=dayAt(hour);setSky(day,{sun,sky,world});night(day.n);castSun(false);setMood();changed()
   },
   reset(){hour=HOURS.day;Object.assign(options,{shafts:true,night:false,gray:false,plain:false,hidePeople:false,openDoors:false});light()}
  }

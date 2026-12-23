@@ -1,11 +1,12 @@
 // The Cloud Room's displays: the Prismmilk Pellune hero plush (studio sheet #105), moon cases, Baby Muscles (product #296),
 // Nibbin soft bowls (#312 and #314, not a toy) and the Fuzzy Theory plush (#303).
 import {FY,blob,PERI,PERI2,along,PI,GOLD,AMBER,WHITE,loop,put,BUTTER,y0,PLUM,INK,PEACH,CARD,BG,BG2,IRIS,add,pool,glow,NP,NG,NS,NY,NC} from './cloud-room-kit.mjs'
-import {tau,cos,sin,ctx,V} from '../../core/scene-context.mjs'
+import {cos,sin,ctx,V} from '../../core/scene-context.mjs'
 import {mixPoints} from '../../core/points.mjs'
 import * as T from 'three'
 import bmLetters from '../../../assets/logos/babymuscles-lettering.jpg?inline'
 import {requestRedraw} from '../../core/redraw.mjs'
+import {tau} from '../../core/math.mjs'
 
 // Pellune: tall fuzzy periwinkle egg, three stacked amber eyes, hoop ears with dangling jade beads, a lighter belly, a long reaching arm
 // and little toed feet. Seated on the throne, facing south (the door). Studio 105 (creature only).

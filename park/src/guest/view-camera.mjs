@@ -1,7 +1,7 @@
 // The visitor's camera: where it stands, where it looks and which level or cutaway it shows.
 import * as T from 'three'
-import {D} from '../core/plans.mjs'
 import {V} from '../core/scene-context.mjs'
+import {default as D} from '../../data/modelled-rooms.json'
 const {sin,cos}=Math,{clamp}=T.MathUtils
 
 /** views: see views/index.mjs. show() is called when the level or the cutaway changes, changed() when the picture does. */

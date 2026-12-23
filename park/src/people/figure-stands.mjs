@@ -9,9 +9,9 @@
 // name_plate('Ollo',...) writes on the plate every stand carries.
 import * as T from 'three'
 import {define,alias,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {sign} from '../style/signage.mjs'
 import {FIGURES} from '../../assets/figures.bin.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 export {FIGURES}
 const lin=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4),LIN=Float32Array.from({length:256},(_,i)=>lin(i/255))

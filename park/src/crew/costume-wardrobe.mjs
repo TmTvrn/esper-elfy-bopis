@@ -2,8 +2,8 @@
 // between them, drawers below and hats on top.
 import {fit} from '../style/walls.mjs'
 import {mix,PI,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
-import {crest} from '../props/guest-amenities.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {crest} from '../style/crests.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',WARM='#ffe4a6',PLUM='#4a2347',ROSE='#a8446a'
 const eye=(b,x,y,z,r,c='#1c1826')=>{b.ball(r,x,y,z,{c:'#fff8e8',detail:1});b.ball(r*.55,x,y,z-r*.62,{c,detail:0})}
 // four invented characters: a moth conductor, a reef diver, a clockwork cook, a comet

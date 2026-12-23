@@ -1,13 +1,13 @@
 // The two stencil kits on the ink counter: the Paintpuddle Studio tray with roller and logo wall, and the Wavy Stars clamshell.
-import {tau as TAU,PI} from '../../core/math.mjs'
+import {tau,PI} from '../../core/math.mjs'
 import {cos,sin} from '../../core/scene-context.mjs'
 import {lean,slab,rectAt,frame,plate,decal,rrect,tint} from '../../props/shop-frame.mjs'
 import wsLogo from '../../../assets/logos/wavystars-lid.png?inline'
 
 // wavy five-lobed outline: tip radius R, valley 0.56 R (lobe at angle rot, theta from +lx toward +lz), minus a constant radial wall w for the inner edge
-const wavy=(cx,cz,R,rot=0,w=0,n=40)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(.78+.22*cos(5*(th-rot)))-w;return [cx+r*cos(th),cz+r*sin(th)]})
+const wavy=(cx,cz,R,rot=0,w=0,n=40)=>Array.from({length:n},(_,i)=>{const th=i/n*tau,r=R*(.78+.22*cos(5*(th-rot)))-w;return [cx+r*cos(th),cz+r*sin(th)]})
 // a puffy blob for the case: lobe at +v, amplitude a
-const lobed=(cx,cz,R,a,rot=0,n=35)=>Array.from({length:n},(_,i)=>{const th=i/n*TAU,r=R*(1-a+a*cos(5*(th-rot)));return [cx+r*cos(th),cz+r*sin(th)]})
+const lobed=(cx,cz,R,a,rot=0,n=35)=>Array.from({length:n},(_,i)=>{const th=i/n*tau,r=R*(1-a+a*cos(5*(th-rot)));return [cx+r*cos(th),cz+r*sin(th)]})
 // a bean (kidney) outline along an arc about (cx, cz): radius ra, angles a0..a1, half width hw, fat toward the start
 function bean(cx,cz,ra,a0,a1,hw,grow=0,pad=0){
  const n=8,hwf=t=>(hw+grow)*(.82+.36*(1-t))*Math.pow(Math.sin(PI*t),.38), A=t=>a0-pad+(a1-a0+2*pad)*t, pts=[]
@@ -49,7 +49,7 @@ export function paintpuddle(base){
  lean(f,tx-WL/2,TOP,tz,tiltA,()=>{
   slab(f,lobed(tx,tz,.345,.06,PI*.4),TOP,.045,CREAM,{bv:.014})
   pods.forEach((col,i)=>{
-   const sp=spoke0+i*TAU/5
+   const sp=spoke0+i*tau/5
    slab(f,beanAt(tx,tz,sp,.012,.04),TOP+.045,.01,WELL,{bv:.004})                       // seat well
    if(col){
     slab(f,beanAt(tx,tz,sp),TOP+.055,.05,col,{bv:.02,lit:true})                                 // glossy gel pod
@@ -64,7 +64,7 @@ export function paintpuddle(base){
  const px0=tx-WL/2
  pods.forEach((col,i)=>{
   if(!col)return
-  const sp=spoke0+i*TAU/5, dx=tx+BEAN.ra*cos(sp-.18)-px0, dz=BEAN.ra*sin(sp-.18), ly=.114
+  const sp=spoke0+i*tau/5, dx=tx+BEAN.ra*cos(sp-.18)-px0, dz=BEAN.ra*sin(sp-.18), ly=.114
   f.K('stone',px0+dx*cT-ly*sT,TOP+dx*sT+ly*cT,tz+dz,.016,.009,.016,'#ffffff',0,0,0,true)
  })
  // ---- the roller: a teal loop grip, ribbed drum and a refill bay holding the same teal bean ----
@@ -92,7 +92,7 @@ export function paintpuddle(base){
  for(const [da,dr] of [[-.42,1],[.42,1],[-.42,-1],[.42,-1]]){const a=da, rr=BEAN.ra+dr*(BEAN.hw+.002);r.K('box',bx+rr*cos(a),.19,rr*sin(a),.03,.026,.016,clip,0,a+PI/2,0,false)}
  slab(r,[[.39,-.09],[.55,-.05],[.55,.05],[.39,.09]],.06,.06,TEAL,{bv:.018})                // neck
  r.B(.47,.118,0,.11,.014,.054,'#2ae3d2',true)                                              // tactile thumb grip pad
- r.path(Array.from({length:17},(_,i)=>{const a=i/16*TAU;return [.7+.16*cos(a),.04,.095*sin(a)]}),.032,TEAL)   // loop grip
+ r.path(Array.from({length:17},(_,i)=>{const a=i/16*tau;return [.7+.16*cos(a),.04,.095*sin(a)]}),.032,TEAL)   // loop grip
  // paint trail: ten touching ridged strands swept out of the drum toward the front of the counter
  const tr=[[.25,.63],[.18,.65],[.14,.72],[.12,.81],[.12,.94]]
  for(let j=0;j<10;j++){

@@ -1,10 +1,10 @@
 // What happens when you touch a thing: one function for each kind in touch-kinds.mjs.
 import * as T from 'three'
-import {LANDS} from '../../style/lands.mjs'
 import {cue} from '../../sound/index.mjs'
 import {LINES} from './greetings.mjs'
 import {PRIZES} from './capsule-prizes.mjs'
 import {part,at,drop,creature,P,INK,WATER} from './touch-models.mjs'
+import {LANDS} from '../../core/lands.mjs'
 
 const sin=Math.sin,PI=Math.PI,ease=k=>k<=0?0:k>=1?1:k*k*(3-2*k),swell=(k,a=.12,b=.82)=>Math.min(ease(k/a),ease((1-k)/(1-b)))
 

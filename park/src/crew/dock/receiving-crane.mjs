@@ -1,5 +1,6 @@
 // The overhead gantry crane of the receiving bay, its light bars and the mezzanine above.
-import {cos,tau,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildGantryCrane({block,ink,plum,steel,ocean,aqua,both,orange,drum,navy,sun,gold,cream,glowDisc,bar,rose,overlay,pipe,lightCone,orb,chain,mint,sign,badge,cap,join,tri,quad,badgeZ}){
  // ======================================================================================================

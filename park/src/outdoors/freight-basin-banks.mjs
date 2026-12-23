@@ -1,6 +1,7 @@
 // Freight Basin: rocks, planting and the soft banks.
 import {WY,R,ST,put,DIP,SAND,lean,LEAF,pick,CORAL,AMB,MINT,turn,INK,PLUM,GOLD,BRONZE,SUN,fire,polar,tint,box,jewel,beam,X0,Z0,Z1,H,X1,tube,CREAM} from './freight-basin-kit.mjs'
-import {cos,sin,tau} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 // ---------------------------------------------------------------- rock, planting
 export function rock(x,z,rx,rz,h,o={}){

@@ -12,7 +12,7 @@ const PI=Math.PI
 
 
 
-export default function buildJewelryCounter(){
+export function buildJewelryCounter(){
  const {put,sign,group,beam}=ctx
  group('jewelry2')
  const FY=12.08,WALL=40,CZ=31.15,L=4.5          // counter centre z and length; origin plan x at the wall

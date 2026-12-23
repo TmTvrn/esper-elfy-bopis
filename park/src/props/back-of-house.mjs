@@ -3,7 +3,7 @@
 // Wall-hung things sit within their own depth, back at +z. Panels for words are left empty; their rectangles are exported
 // as {x,y,w,h,z} in the model's own space, the way MAP_PANEL is.
 import {define,place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const CR=LANDS.crew, UN=LANDS.under
 const DARK='#1c1826',STEEL='#b7bfc7',STEEL2='#77818e',WHITE='#f7f5ee',IVORY='#e9e1d0',RED='#d2363c',RED2='#8f1f2b',GREEN='#2f9d5d'

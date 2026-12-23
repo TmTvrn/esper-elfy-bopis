@@ -1,12 +1,12 @@
 // The Tanglefin landed in the freight basin, and the Lantern Skiff, the second airship.
-import {ANCHOR} from '../build-steps.mjs'
 import {pose,HE,limb,taper,ramp,K,surf,addTube,flush,nightRim,q_,enamel} from './tanglefin-kit.mjs'
 import {hull} from './tanglefin-hull.mjs'
-import {smoothstep} from '../core/math.mjs'
-import {tau,cos,sin,V,ctx} from '../core/scene-context.mjs'
+import {smoothstep,tau} from '../core/math.mjs'
+import {cos,sin,V,ctx} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {randomAt} from '../core/random.mjs'
 import {crawl,PINKS,crate,glowTex} from './tanglefin-cargo.mjs'
+import {ANCHOR} from '../core/anchors.mjs'
 
 // ---- pose 2: water-landed in the freight basin --------------------------------------------------
 export function water(){

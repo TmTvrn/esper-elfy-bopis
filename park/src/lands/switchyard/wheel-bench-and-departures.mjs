@@ -1,14 +1,14 @@
 // Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by
 // the freight lift, and the big wheel at the back of Cycles.
-import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {lining} from '../loop.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {strata} from '../../building/rock-strata.mjs'
 import {every} from '../../core/clock.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {starOutline} from '../../core/outlines.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {buildWallLining} from '../../style/shopfronts.mjs'
 const TE='#1a9196',TE1='#0d5257',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',DARK='#2a2440',WOOD='#8a5434',WOOD2='#54301f'
 
 // A race wheel seen from the front: fat tyre, bright rim, spokes that sweep.
@@ -44,7 +44,7 @@ function bench(b){
 }
 // ---------- Relay Works, west end: the departures board over a wall of left luggage, on a boarded platform ----------
 function departures(b){
- lining(b,[-19.95,72.35],[-19.95,82],5.2,['#23326a','#3a55a8','#ff8a2e'],.08)
+ buildWallLining(b,[-19.95,72.35],[-19.95,82],5.2,['#23326a','#3a55a8','#ff8a2e'],.08)
  // boards laid over the gap in the floor, with a yellow edge
  for(let i=0;i<9;i++)b.box(.36,.05,12,-19.7+i*.375,.095,80.4,{c:[WOOD2,i%3?'#7c4a34':'#94603e'],bevel:.01});b.box(.12,.06,12,-16.42,.1,80.4,{c:GO});for(const z of [75.4,78.4,81.4,84.4])for(let i=0;i<9;i++)b.cyl(.02,.012,-19.7+i*.375,.125,z,{c:'#d8b080',n:6})
  b.at(-19.84,0,0,PI/2,()=>{
@@ -92,7 +92,7 @@ function skirt(b){
   b.box(n,.05,.06,n/2,1.1,-.04,{c:WARM,glow:true});b.box(n,.12,.14,n/2,.13,0,{c:'#2a1440'})}
  b.at(-28,0,56.2,0,()=>run(8));b.at(-20.16,0,56,-PI/2+PI,()=>run(4))
 }
-export function rooms(){
+export function buildWheelBenchAndDepartures(){
  hero('Bright Bypass · skirt','shell0',skirt);hero('Canyon · wheel bench','shell0',bench);hero('Relay Works · departures','shell0',departures);hero('Yard · lit passage','shell0',passage);hero('Cycles · big wheel','shell0',bigwheel)
  ctx.group('signs0');const E=PI/2
  ctx.sign('Next departures',-19.62,4.86,76.7,2.2,.36,'#146a70',E,'#ffe9b0')

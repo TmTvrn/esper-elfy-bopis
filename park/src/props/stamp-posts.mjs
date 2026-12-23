@@ -1,9 +1,9 @@
 // The visitor's passport has a post in every land: a slim pedestal, an ink pad on its slanted top and a brass stamp on a
 // sprung arm whose head carries the land's crest. Post and arm are two parts, placed on the same spot (plan_front.py),
 // so touch.mjs can bring the arm down without rebuilding anything. Front is -z here, as for every kit part.
-import {LANDS} from '../style/lands.mjs'
 import {define,PI} from '../core/prop-kit.mjs'
-import {crest} from './guest-amenities.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {crest} from '../style/crests.mjs'
 
 const PAD='#4a3a8c'
 for(const k of Object.keys(LANDS)){const L=LANDS[k]

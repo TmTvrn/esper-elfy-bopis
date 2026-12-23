@@ -1,8 +1,7 @@
 // East Gate: the claim desk and its hatch, two staffed tills, two pay posts and the arch out to the Rail.
-import {LANDS} from '../../style/lands.mjs'
-import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
-import {define,place} from '../../core/prop-kit.mjs'
+import {mix,PI,sin,cos,define,place} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',[GO,GO2]=LANDS.star.metal,WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6'
 const star=(r,k=.42,n=8)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 const parcel=(b,x,y,z,w,h,d,c,ry=0)=>b.at(x,y,z,ry,()=>{b.chamfer(w,h,d,0,h/2,0,{c:[mix(c,'#3a2038',.25),c],r:.012});b.box(w+.004,.03,d*.22,0,h-.012,0,{c:'#ffe9c0'});b.box(.1,.07,.01,w*.18,h*.55,-d/2-.004,{c:'#fff6e0'});b.box(.05,.02,.012,w*.18,h*.6,-d/2-.006,{c:CORAL})})
@@ -60,7 +59,7 @@ function arch(b){
   for(let i=0;i<11;i++)b.ball(.055,-2.5+i*.5,3.45,-.26,{c:WARM,glow:true,detail:0})
  })
 }
-export function gate(){
+export function buildEastGate(){
  hero('East Gate · claim desk','shell0',claim);hero('East Gate · Rail arch','shell0',arch)
  for(const x of [31.15,33.35])place('north_till','0',x,.08,17.45,PI)
  for(const x of [35.05,36.25])place('north_selfpay','0',x,.08,17.5,PI)

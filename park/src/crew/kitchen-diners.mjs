@@ -1,7 +1,7 @@
 // Cooks and diners of the crew kitchen, painted into peopleFeast1 so Hide guests removes them.
 import {cos,sin} from '../core/scene-context.mjs'
 import {addScaled,mixPoints} from '../core/points.mjs'
-import {seats} from '../building/fittings.mjs'
+import {seats} from '../building/fittings/shared.mjs'
 
 export function buildKitchenDiners({paintInto,staff,sides,gem,ink,gold,silk,cream,line,bark,sea,aqua,teal,turn,brass,ember,tri,blade,lime,plum,rod,coral,soup,steam}){
  // ======================================================================================

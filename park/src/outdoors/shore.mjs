@@ -4,11 +4,11 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,place,define,mix,clamp,tau,sin,cos} from '../core/prop-kit.mjs'
 import {pool,ribbon,fall,between} from '../render/water.mjs'
-import {hero} from '../core/hero-models.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {rockTop} from '../building/mountain.mjs'
 import {onWay} from './garden-paths.mjs'
 import {insidePolygon} from '../core/polygon.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
 const noise=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,s=u*u*(3-2*u),t=v*v*(3-2*v)
@@ -177,7 +177,7 @@ function bank(b,L,{closed=false,skip=()=>false,k=1,flip=1,seed=1,y=0}={}){
  }
 }
 function stones(){
- hero('Shore · banks and paving','Site',b=>{
+ addStillModel('Shore · banks and paving','Site',b=>{
   bank(b,BANK,{skip:([x,z])=>sandy(x,z)>.2||Math.hypot(x-59.8,z+30)<2.6||x<38.6,seed:3})
   bank(b,POOL,{closed:true,flip:-1,skip:([x,z])=>Math.hypot(x-47.4,z+12.8)<1.3,k:1.15,y:.1,seed:8})
   bank(b,FERN,{closed:true,flip:-1,skip:([x,z])=>x<9.35||Math.hypot(x-13.6,z+18)<2,k:.72,y:.1,seed:55})
@@ -254,4 +254,3 @@ function strip(){
  const m=new T.Mesh(q,new T.MeshStandardMaterial({map,roughness:.86,metalness:0}));m.name='Grass-paved strip';m.userData.plan=m.userData.settled=true;ctx.group('Site').add(m)
 }
 export function buildShore(){meadow();water();stones();plant();strip()}
-export {buildShore as shore} // forward

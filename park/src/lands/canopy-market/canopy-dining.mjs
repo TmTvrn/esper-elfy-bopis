@@ -3,12 +3,13 @@ import * as T from 'three'
 import m10BaseUrl from '../../../assets/materials/canopy-dining/m10-compass-mosaic-base-512.webp?inline'
 import m10RoughUrl from '../../../assets/materials/canopy-dining/m10-compass-mosaic-roughness-256.webp?inline'
 import m10FieldUrl from '../../../assets/materials/canopy-dining/m10-jade-field-256.webp?inline'
-import {ctx, sin, cos, tau} from '../../core/scene-context.mjs'
-import {seats} from '../../building/fittings.mjs'
+import {ctx,sin,cos} from '../../core/scene-context.mjs'
 import {addScaled,mixPoints} from '../../core/points.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
+import {tau} from '../../core/math.mjs'
+import {seats} from '../../building/fittings/shared.mjs'
 
-export function canopyDining(){
+export function buildCanopyDining(){
  const Y=ctx.D.levels['1']+.08, both=[-1,1]
  const plum='#401c42',berry='#c41c52',ruby='#d91b4c',coral='#ff6650',pink='#ff51a2',rose='#ff92cf',gold='#ffc158',
        sun='#fff49a',amber='#ffaa33',honey='#ed7f27',bronze='#9c421f',bark='#592433',grape='#281832',ink='#140f29',

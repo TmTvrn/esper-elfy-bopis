@@ -6,7 +6,7 @@ import m01SteelRoughUrl from '../../../assets/materials/goo-sluice/m01-sluice-st
 import m01SteelNormUrl from '../../../assets/materials/goo-sluice/m01-sluice-steel-normal-gl-512.png?inline'
 import m01DecalsUrl from '../../../assets/materials/goo-sluice/m01-sluice-decals-1024.webp?inline'
 
-export function sluice(group) {
+export function buildSluiceHall(group) {
   const {add, bulb, box, rod, curve, ring, finish} = workshop(group)
   const sides = [-1, 1]
   const moss = 0x428e32, slime = 0x77dc2e, copper = 0x8d4436, steel = 0x426575

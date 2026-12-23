@@ -1,10 +1,10 @@
 // The dig crew's survey of the sleeping machine in Understone, drawn life size on six dark boards across from the real one.
 // Same shapes and metres as mech() in north-under.mjs, 0.3 m lower so the back fits. Chalk is flat strips, no pictures.
 // Color: found. Dots: still missing. Red: drawn wrong first.
-import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const [BRASS,BRASS2]=LANDS.dig.metal,BOARD='#231a33',CHALK='#f6ecd8',SOFT='#a99bb4',FAINT='#4a3d60',RED='#ff5f5a',JADE='#5cf0c0',GOLD='#ffc861',WOOD='#9a5f48',WOOD2='#63384a'
 const MID=1.6,DROP=.3,LOW=.14          // machine x in the middle of the wall, how far it is sunk, lowest chalk
 
@@ -125,4 +125,4 @@ function survey(b){
   })
  })
 }
-export function surveyWall(){hero('Understone · survey of the sleeper','shell0',survey)}
+export function buildSurveyWall(){hero('Understone · survey of the sleeper','shell0',survey)}

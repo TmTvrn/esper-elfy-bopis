@@ -8,7 +8,7 @@ import {parkingCourt,verge,guestWalk} from './guest-lot-court.mjs'
 import {PLAN} from './guest-lot-plan.mjs'
 
 // Stall centres come from layout.json (D.stalls). The lot has two rows of 15 on a 3 m pitch either side of the drive lane z -29..-21.
-export default function buildGuestLot(){
+export function buildGuestLot(){
  const {D,sign}=ctx
  ctx.group('Site')
  // The generic guest cars in model.mjs skip every third stall (G01, G04 ... G28). G01 and G16, the 5 m stalls beside the Walk,

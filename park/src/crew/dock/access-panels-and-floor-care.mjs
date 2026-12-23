@@ -16,7 +16,7 @@ import {buildDayLockerTrim} from './day-locker-trim.mjs'
 import {Y0B} from './floor-care-kit.mjs'
 
 
-export default function buildAccessPanelsAndFloorCare(){
+export function buildAccessPanelsAndFloorCare(){
  const {put,box,pad,beam,tube,group}=ctx
  const {use,current,canvasMat,textPlate,rhBadge,svMark,svPlate,wf,frame,tape,floorPlane}=createFloorCareKit({group,put,beam,tube,pad})
  const {placed}=buildAccessPanels({wf,rhBadge,use})

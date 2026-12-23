@@ -1,5 +1,5 @@
 // Flat inlays in the paving: borders, the way home, parking rows and glowing water lines.
-import {nightly,envMap,rgb,landOf,PI,tone} from './surface-paint.mjs'
+import {nightly,envMap,landOf,tone} from './surface-paint.mjs'
 import * as T from 'three'
 import {batch} from './batching.mjs'
 import {ctx} from '../../core/scene-context.mjs'
@@ -7,6 +7,8 @@ import {LANDS} from '../../core/lands.mjs'
 import {mix} from '../../core/prop-kit.mjs'
 import {randomAt2Offset} from '../../core/random.mjs'
 import {ribbon} from '../../render/water.mjs'
+import {cachedColor} from '../../core/colors.mjs'
+import {PI} from '../../core/math.mjs'
 
 // ---------------------------------------------------------------- flat inlays: borders, routes, streams, medallions
 let inlayMat,paintMat,haloMat
@@ -16,7 +18,7 @@ const flatBatch=(level,key,mat)=>batch(ctx.group('pave'+level),key,mat,{position
 function tri(B,pts,color){
  const [a,b,c]=pts.map(([x,y,z])=>new T.Vector3(x,y,-z)),n=b.clone().sub(a).cross(c.clone().sub(a)).normalize(),flip=n.y<0
  if(flip)n.negate()
- const k=rgb(color);for(const p of flip?[a,c,b]:[a,b,c]){B.data.position.push(p.x,p.y,p.z);B.data.normal.push(n.x,n.y,n.z);B.data.color.push(k.r,k.g,k.b)}
+ const k=cachedColor(color);for(const p of flip?[a,c,b]:[a,b,c]){B.data.position.push(p.x,p.y,p.z);B.data.normal.push(n.x,n.y,n.z);B.data.color.push(k.r,k.g,k.b)}
 }
 const quad=(B,a,b,c,d,color)=>{tri(B,[a,b,c],color);tri(B,[a,c,d],color)}
 // Mitred frame along a polyline: at(i,offset) gives the point offset metres to the left of vertex i.

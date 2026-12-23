@@ -1,13 +1,13 @@
 // Corners that people only reach by looking: the lost and found store behind Guest care, the end wall of the Goo Sluice,
 // and the frosted window that closes the Pond's wash hall from the road.
-import {LANDS} from '../../style/lands.mjs'
 import * as T from 'three'
 import {every} from '../../core/clock.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero} from '../loop.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const Y=.08, MINT='#5cf0e4', ROSE='#ff5c8a', PLUM='#4a3a72'
 const PAINT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a','#5b7cff']
 const eyes=(b,x,y,z,r=.035,gap=.07)=>{for(const s of [-1,1]){b.cyl(r,.02,x+s*gap,y,z,{c:CREAM,n:9,rx:PI/2});b.cyl(r*.5,.02,x+s*gap*.95,y,z-.012,{c:INK,n:7,rx:PI/2})}}
@@ -131,6 +131,6 @@ function drift(){
 }
 function pondFront(b){window(b,26.5,28.24,1);window(b,28.76,32.74,4);door(b);band(b,33,37.5,1)}   // the bays west of it carry the crests of their lands (palace.mjs)
 export function buildLostAndFound(){
- hero('Lost and found','props0',store);hero('Goo Sluice · end wall','props0',sluiceEnd);hero('Claim desk · pegs','props0',pegs);hero('Pond · plaza front','props0',pondFront);every(drift())
+ addStillModel('Lost and found','props0',store);addStillModel('Goo Sluice · end wall','props0',sluiceEnd);addStillModel('Claim desk · pegs','props0',pegs);addStillModel('Pond · plaza front','props0',pondFront);every(drift())
  ctx.group('props0');ctx.sign('THE POND',34.64,Y+3.36,-.36,1.5,.24,'#0a3138',0,'#b8fff0');ctx.sign('Washrooms and family room',34.64,Y+3.12,-.36,1.5,.13,'#0a3138',0,'#fff2d4');ctx.sign('LOST AND FOUND',19.9,Y+2.92,2.1,2.3,.24,'#0a3138',0,'#ffe39a');ctx.sign('THE FOUNDERS',21.68,Y+2.92,1.42,1.2,.13,'#4a3a72',-PI/2,'#ffe39a')
 }

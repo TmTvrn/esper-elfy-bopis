@@ -1,7 +1,8 @@
 // Front walk: the stepped spring, falls and planters on the lawn.
-import {cos,sin,tau} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'
 import {pi,gold,honey,light,deep,teal,mint,unit,diff,mid,seams} from './front-walk-palette.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildFrontWalkGarden({tuft,blade,pipe,lathe,jewel,oval,crystal,shade,eye}){
  // A scalloped spring stepped through rock terraces on the lawn. Gold-tipped folded leaves, fern volutes and nectar cups.

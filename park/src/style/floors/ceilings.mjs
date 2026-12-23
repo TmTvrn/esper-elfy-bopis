@@ -5,9 +5,11 @@ import {LANDS} from '../../core/lands.mjs'
 import {mix} from '../../core/prop-kit.mjs'
 import {light} from '../../render/light.mjs'
 import {randomAt2Offset} from '../../core/random.mjs'
-import {PI,tau,sin,cos,landOf,rgb,tone,uNight,h,at,ring} from './surface-paint.mjs'
+import {sin,cos,landOf,tone,uNight,h,at,ring} from './surface-paint.mjs'
 import {stores,batch,triangulate,ccw} from './batching.mjs'
 import {frame} from './inlays.mjs'
+import {PI,tau} from '../../core/math.mjs'
+import {cachedColor} from '../../core/colors.mjs'
 
 // ---------------------------------------------------------------- ceilings
 // A module fills one 3 m cell. y = 0 is the underside of the slab and it may hang to y = -0.6 (scaled to `drop`).
@@ -18,7 +20,7 @@ function moduler(){
  const a=v(),b=v(),c=v(),n=v(),e=v()
  function push(A,B_,C_,color,glow){
   a.set(...A);b.set(...B_);c.set(...C_);n.subVectors(b,a).cross(e.subVectors(c,a)).normalize()
-  const k=rgb(color)
+  const k=cachedColor(color)
   for(const p of [A,B_,C_]){
    // Faces turned down catch the street's lamplight; sides fall off; everything darkens towards the slab.
    const f=glow?1:(.62+.3*Math.max(0,-n.y)+.16*Math.abs(n.x)+.05*Math.abs(n.z))*(.74+.34*Math.min(1,-p[1]/.5))
@@ -261,7 +263,7 @@ export function ceiling({land,level='0',y,outline,holes=[],drop=.6}){
  const B=batch(group,'lid_base',lidMat,{position:3,color:3,glow:1}),d=B.data
  const sky=k==='cloud'?'#66508c':L.ceil[0]
  const tris=triangulate(outline,holes).map(ccw),loops=[outline,...holes]
- const dot=(x,yy,z,c,f=1,lamp=0)=>{const q=rgb(c);d.position.push(x,yy,-z);d.color.push(q.r*f,q.g*f,q.b*f);d.glow.push(lamp)}
+ const dot=(x,yy,z,c,f=1,lamp=0)=>{const q=cachedColor(c);d.position.push(x,yy,-z);d.color.push(q.r*f,q.g*f,q.b*f);d.glow.push(lamp)}
  for(const t of tris)for(const i of [0,2,1])dot(t[i][0],y-.002,t[i][1],sky,.82)
  // Cells on a world grid. Whole ones are instanced; cut ones are trimmed to the polygon and merged.
  const xs=outline.map(p=>p[0]),zs=outline.map(p=>p[1]),inst=[[],[]]

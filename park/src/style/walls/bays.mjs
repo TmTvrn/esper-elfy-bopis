@@ -8,8 +8,8 @@ import {goodsFor,goods} from '../wall-case-goods.mjs'
 import {shelfRow,toy,TOYS,plant,PLANTS} from './toys-and-plants.mjs'
 import {cup,leaf,crystal,gear,star8,star5,moon} from './ornaments.mjs'
 import {picture} from './pictures.mjs'
-import {mover} from '../../core/hero-models.mjs'
 import {scene,STORIES} from '../shop-window-scenes.mjs'
+import {addMovingModel} from '../../core/place-model.mjs'
 
 // ------------------------------------------------------------------ bay furniture shared by the wall kinds
 const seedOf=c=>Object.keys(LANDS).indexOf(c.k)*13+3
@@ -255,7 +255,7 @@ const seen={}
 const windows={tris:0,most:0,list:[]}
 function story(c,pile,level,F,u,bw,nom,y,H){
  const n=seen[c.k]=(seen[c.k]??-1)+1,hw=(nom/2-.24)*bw/nom,top=Math.min(H-1.05,2.85),[x,z]=F.at(u),b=builder()
- const move=(X,Y,Z,build,step)=>{const [px,pz]=F.at(u+X,-Z);windows.tris+=mover('window of '+c.k,'walls'+level,[px,y+Y,pz],build,(o,t)=>{o.rotation.set(0,F.ang,0,'YXZ');o.position.y=y+Y;step(o,t)}).children.reduce((s,q)=>s+q.geometry.attributes.position.count/3,0)}
+ const move=(X,Y,Z,build,step)=>{const [px,pz]=F.at(u+X,-Z);windows.tris+=addMovingModel('window of '+c.k,'walls'+level,[px,y+Y,pz],build,(o,t)=>{o.rotation.set(0,F.ang,0,'YXZ');o.position.y=y+Y;step(o,t)}).children.reduce((s,q)=>s+q.geometry.attributes.position.count/3,0)}
  scene(b,c.k,n,{hw,y0:.835,top,move});const g=trimHidden(b.done(false)),k=stamp(g,pile,x,y,z,F.ang)
  windows.tris+=k;windows.most=Math.max(windows.most,k);windows.list.push([c.k,n,k]);return k
 }

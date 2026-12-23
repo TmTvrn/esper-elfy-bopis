@@ -1,9 +1,10 @@
 // The Melt House ice-cream showcase with its scoop artist, and the Jelly Milk parfait case.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import meltLogo from '../../../assets/logos/melt-house.png?inline'
 import conePrint from '../../../assets/logos/melthouse-cone-print.png?inline'
 import {aroundCircle} from '../../core/lists.mjs'
+import {tau} from '../../core/math.mjs'
 export function buildMeltHouseAndJellyMilk(kit){
  const {box,group,B,S,F,decal,CHERRY,PLUM,Y,INK,INK2,PINK,CREAM,STEEL2,JPINK,JLILAC,RUBY,FLAN,JAM}=kit
  {

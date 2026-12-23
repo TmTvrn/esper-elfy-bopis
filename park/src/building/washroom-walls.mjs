@@ -5,7 +5,7 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {hero} from '../lands/loop.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 const LONG=6,TALL=2.56,PX=190,BAND=1.09
 const LOOK=[
@@ -126,7 +126,7 @@ export function buildWashroomWalls(){
   const cv=document.createElement('canvas');cv.width=LONG*PX;cv.height=Math.round(TALL*PX);paint(cv.getContext('2d'),L,+l)
   const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.wrapS=T.RepeatWrapping;map.anisotropy=8
   const pos=[],uv=[],nor=[]
-  hero('washroom '+l,'wash'+l,b=>{
+  addStillModel('washroom '+l,'wash'+l,b=>{
    windowSeat(b,L,y0)
    for(const [a,c,h,u0,kind] of list){
     const dx=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dx,dz),n=[dz/len,-dx/len],U=u=>(u0+u)/LONG
@@ -178,4 +178,3 @@ export function buildWashroomWalls(){
   const m=new T.Mesh(g,new T.MeshStandardMaterial({map,roughness:.34,metalness:.02,side:T.DoubleSide}));m.name='washroom walls '+l;m.userData.plan=true;ctx.group('wash'+l).add(m)
  }
 }
-export {buildWashroomWalls as washrooms} // forward

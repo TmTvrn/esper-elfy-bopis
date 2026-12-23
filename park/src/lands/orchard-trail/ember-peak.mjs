@@ -1,13 +1,14 @@
 // Ember Peak, the small volcano of the Orchard Trail, with its ore tram and lookout. The build also draws the lava path, the
 // Lava Cube and the Bramblepop stones, then lights all of them for night. Day geometry is in 'volcano2', night in 'night2'.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {basaltSkin} from '../../style/fitted-fabrics.mjs'
 import {FY,LAVA,HOT,CORE,add,pool,light,column,enamel,slab,pick,VX,VZ} from './lava-kit.mjs'
 import {buildLavaCube,CX,CZ,BY,loc,tx,tz} from './lava-cube.mjs'
 import {buildLavaPath} from './lava-path.mjs'
 import {buildBramblepopTrail} from './bramblepop-trail.mjs'
+import {tau} from '../../core/math.mjs'
 
 const H=3.1
 
@@ -636,7 +637,7 @@ function buildVolcano(){
  }
 }
 
-export default function buildEmberPeak(){
+export function buildEmberPeak(){
  const {group}=ctx
  group('volcano2')
  buildLavaCube()

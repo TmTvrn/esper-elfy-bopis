@@ -169,4 +169,3 @@ export function buildSniffleCabinet(){
  const {hose}=buildSniffleWaterMachines({mist,blue,aqua,sides,seeThrough,pipe,bead,white,brass,spin,copper,gold,sun,cream,cherry,dapple,face,box,berry,sparkle,brown,plum,shell,pink,ink,arc,pi,useBatch,guest,disc,violet,drop})
  buildSniffleSurround({useBatch,paint,box,mist,pipe,brass,sides,spin,copper,gold,sun,bead,sparkle,white,blue,hose,aqua,useFrame,berry,cream,plum,pink,ink,face,seeThrough,arc,shade,drop,shell,disc,colour,dapple,pi,mount,glass,group,dapples,guest})
 }
-export {buildSniffleCabinet as sniffle} // forward

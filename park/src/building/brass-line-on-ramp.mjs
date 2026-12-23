@@ -3,8 +3,8 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {builder,sin,cos} from '../core/prop-kit.mjs'
-import {angleOf,slope} from './spring.mjs'
-import {HOMEWARD} from '../style/floors-and-ceilings.mjs'
+import {angleOf,slope} from './spring/shared.mjs'
+import {HOMEWARD} from '../style/floors/inlays.mjs'
 
 export function wayline(){
  const b=builder(),R=12.5,CZ=28

@@ -1,5 +1,6 @@
 // The free-meals serving line: fascia and boards, hood, food and back bar, and the seed-pod chandelier.
-import {cos,sin,tau} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildServingLine({box,teal,gold,navy,brass,emblem,silk,rod,gem,sides,tri,ember,coral,bark,line,cream,blade,jade,lime,sea,disc,plum,turn,paintInto,shade,quad,aqua,room,steam}){
  // ======================================================================================

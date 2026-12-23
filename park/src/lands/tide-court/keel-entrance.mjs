@@ -4,8 +4,8 @@ import * as T from 'three'
 import {builder,solid,lit,mix,PI,tau,sin,cos,clamp} from '../../core/prop-kit.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-import {hero} from '../loop.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 
 const Y=.08, S0=.45, S1=13.7, GUN=5.08, WALL=3.62
 const BRASS='#e7a94a', SHADE='#8a5528', SEAM='#5cf0e4', WARM='#ffd27a'
@@ -121,6 +121,6 @@ function lanterns(){
 }
 export function buildKeelEntrance(){
  LANTERNS.length=0
- hero('Keel · hull','props0',hull);hero('Keel · stern','props0',stern);hero('Keel · cradle','props0',cradle);lanterns()
+ addStillModel('Keel · hull','props0',hull);addStillModel('Keel · stern','props0',stern);addStillModel('Keel · cradle','props0',cradle);lanterns()
  ctx.group('props0');ctx.sign('SIXTH BERTH',0,3.8,S0-.13,3.3,.56,'#2a1550',0,'#ffe3a0')
 }

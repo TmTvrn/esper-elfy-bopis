@@ -1,5 +1,6 @@
 // The hover freight tug in the westbound lane of the Tide Way gallery and the two crew members beside it (peopleB).
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildTideTugAndCrew(gallery){
  const {ink,navy,petrol,teal,aqua,foam,sun,amber,lemon,white,bronze,rust,red,pink,ice,sides,staff,glassBase,tri,quad,box,rod,disk,gDisk,shade,lathe,gem,coil,cbox,paintOn}=gallery

@@ -2,8 +2,8 @@
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
 import {mix,shade,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {define,star,moon,valance,ch,disc,steps,band,sprig,swag,openings,HOLE} from './furniture-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /* =============================================================== CLOUD GARDEN: quilting, scroll arms, puffs, crescents on chains, geodes */
 {const L=LANDS.cloud,[pl0,pl1,pl2]=L.wall,[br,brd]=L.metal,[cr,crd]=L.seat,[lf,lf2,bl]=L.leaf,aqua=L.pop,velvet='#6d2f62',velvetD='#4c2048'

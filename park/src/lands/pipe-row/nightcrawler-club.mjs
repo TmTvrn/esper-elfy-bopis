@@ -1,11 +1,12 @@
 // Nightcrawler Club display (products 286-287) outside the Goo Sluice: Mothgoo, a goo creature, on level 0.
 // The logo and lettering are cropped runtime images; the creature is rebuilt in code. Pot and pack labels are drawn in code.
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import mgLogo from '../../../assets/logos/mothgoo-logo.png?inline'
 import mgWord from '../../../assets/logos/mothgoo-word.png?inline'
 import {roundedRectPath} from '../../core/canvas.mjs'
 import {F0,E,canvasMat,texture,star,bolt,header} from '../../props/wall-display-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 const PI=Math.PI
 // ---- Nightcrawler Club (#286-287, B1 master): the logo and MOTHGOO lettering are cropped runtime PNGs (see build()); the creature is rebuilt

@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {time} from '../../core/clock.mjs'
 import {V} from '../../core/scene-context.mjs'
-import {randomAt2Offset as hash} from '../../core/random.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
 import {ramp} from '../../core/colors.mjs'
 import {lerp} from '../../core/curves.mjs'
 
@@ -34,7 +34,7 @@ export class Gem{
  tri(a,b,c,ink,fa,fb,fc){
    const A=V(...a),B=V(...b),C=V(...c);if(this.M)for(const v of [A,B,C])v.applyMatrix4(this.M)
    const n=new T.Vector3().subVectors(B,A).cross(new T.Vector3().subVectors(C,A)).normalize(),mid=A.clone().add(B).add(C).divideScalar(3)
-   const k=ink(n,mid,hash(this.k++,3))
+   const k=ink(n,mid,randomAt2Offset(this.k++,3))
    for(const v of [A,B,C]){this.p.push(v.x,v.y,v.z);this.c.push(k.r,k.g,k.b)}
    if(fa)this.f.push(...fa,...fb,...fc)
    return this
@@ -52,7 +52,7 @@ export function ribbon(gem,pts,{tone=t=>.5,seed=0}={}){
    const a=pts[Math.max(0,i-1)].p,b=pts[Math.min(pts.length-1,i+1)].p,tan=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize()
    const sd=new T.Vector3(...q.side).addScaledVector(tan,-tan.dot(new T.Vector3(...q.side))).normalize(),nn=new T.Vector3().crossVectors(sd,tan).normalize()
    if(i)along+=Math.hypot(...q.p.map((v,k)=>v-pts[i-1].p[k]))
-   rows.push({a:along,v:S.map(([u,v],j)=>{const jt=1+(hash(i*8+j,seed)-.5)*.16;return [0,1,2].map(k=>q.p[k]+sd.getComponent(k)*u*q.w/2*jt+nn.getComponent(k)*v*q.th/2*jt)})})
+   rows.push({a:along,v:S.map(([u,v],j)=>{const jt=1+(randomAt2Offset(i*8+j,seed)-.5)*.16;return [0,1,2].map(k=>q.p[k]+sd.getComponent(k)*u*q.w/2*jt+nn.getComponent(k)*v*q.th/2*jt)})})
  })
  const L=along||1
  for(let i=0;i<rows.length-1;i++)for(let j=0;j<8;j++){

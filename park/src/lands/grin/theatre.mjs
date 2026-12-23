@@ -7,7 +7,7 @@ import m02BraidBaseUrl from '../../../assets/materials/grin-theatre/m02-devoura-
 import m02BraidNormUrl from '../../../assets/materials/grin-theatre/m02-devoura-braid-normal-gl-256x64.png?inline'
 import {loadTex,pi,vec,gold,gilt,bone,ink,cherry,red,garnet,iron,exitGreen,amber,fang,workshop} from '../../props/hall-workshop.mjs'
 
-export function theatre(group) {
+export function buildTheatre(group) {
   const {add, bulb, box, rod, curve, ring, finish} = workshop(group)
   const centre = 1.45, drop = .34
   const sides = [-1, 1]

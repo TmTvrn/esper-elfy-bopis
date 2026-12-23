@@ -1,8 +1,9 @@
 // The lantern launch. Plan coordinates throughout, +z towards the hotel.
 import * as T from 'three'
-import {ctx, tau, cos, sin} from '../core/scene-context.mjs'
+import {ctx,cos,sin} from '../core/scene-context.mjs'
 import {addScaled,cross} from '../core/points.mjs'
 import {aroundCircle} from '../core/lists.mjs'
+import {tau} from '../core/math.mjs'
 
 const pi=Math.PI, sides=[-1,1], up=[0,1,0]
 const navy='#26183f',ink='#17112e',plum='#55284e',violet='#583687',mulberry='#7f1e5a',crimson='#c82055',rose='#df245e',peach='#ff9575'
@@ -780,4 +781,3 @@ export function buildFerryLanding(){
  flush(people,'The first holiday · lantern exchange')
  ctx.group('Site')
 }
-export {buildFerryLanding as arrivalDock} // forward

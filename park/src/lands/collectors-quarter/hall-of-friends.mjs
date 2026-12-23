@@ -5,8 +5,7 @@
 import * as T from 'three'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {LANDS} from '../../style/lands.mjs'
-import {fit,crest,pal} from '../../style/walls.mjs'
+import {fit} from '../../style/walls.mjs'
 import {skin} from '../../style/painted-surfaces.mjs'
 import {SHEET,FACE} from '../../people/friend-portraits.mjs'
 import {FIGURES} from '../../../assets/figures.bin.mjs'
@@ -15,6 +14,9 @@ import {voice} from '../../style/land-letters.mjs'
 import {placeName} from '../../style/place-names.mjs'
 import {cue} from '../../sound/index.mjs'
 import {addTouchable} from '../../core/touchables.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {crest} from '../../style/walls/mouldings.mjs'
+import {pal} from '../../style/walls/stamping.mjs'
 
 const HANG=[[
  {title:['cloud','2'],cols:[[['puffpet',.43],['vitreel',.43],['crinkleton',.43]],[['lanterngrin',.72],[['trunkle',.31],['bow_spectra',.31]]],[['nova_twinkle',.43],['lullabane',.43],['pluvia_grey',.43]]]},
@@ -95,7 +97,7 @@ function arch([w,e]){
   g.fillStyle='#fff0cf';g.beginPath();g.moveTo(cx+r*.75,cy-r*1.02);g.lineTo(cx+r*.9,cy-r*.95);g.lineTo(cx+r*.36,cy+r*.62);g.lineTo(cx+r*.24,cy+r*.55);g.fill()
   const v=voice('collect','Listening Room');letters(g,'Listening',X/2,Y*.77,Y*.115,X*.86,'#fff0cf','#7a1f3a','#c94b63','center',v);letters(g,'Room',X/2,Y*.9,Y*.115,X*.86,'#fff0cf','#7a1f3a','#c94b63','center',v)}})
 }
-export function gallery(){
+export function buildHallOfFriends(){
  const walls=(ctx.P.walls||[]).filter(q=>q.kind==='gallery'),hung=[];if(!walls.length)return
  arch(walls)
  walls.forEach((w,i)=>{

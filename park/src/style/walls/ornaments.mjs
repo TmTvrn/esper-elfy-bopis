@@ -1,8 +1,8 @@
 // Flat outlines and small shapes that every land's walls are decorated with.
-import {shade as hood,tau,PI,cos,sin,mix} from '../../core/prop-kit.mjs'
+import {shade,tau,PI,cos,sin,mix} from '../../core/prop-kit.mjs'
 
 // A small shade on a wall or a post: the light falls down, nobody looks into it.
-export const cup=(b,c,x,y,z,R=.12,col=c.metal,n=6)=>hood(b,x,y,z,[[R,-R*.8],[R*.8,R*.3],[R*.25,R*.8]],col,c.glow,{n,up:R*.45,r:R*.35})
+export const cup=(b,c,x,y,z,R=.12,col=c.metal,n=6)=>shade(b,x,y,z,[[R,-R*.8],[R*.8,R*.3],[R*.25,R*.8]],col,c.glow,{n,up:R*.45,r:R*.35})
 export const star8=(R,r)=>Array.from({length:16},(_,i)=>{const a=i*tau/16+PI/2,q=i%2?r:(i%4?R*.68:R);return [q*cos(a),q*sin(a)]})
 export const star5=(R,r)=>Array.from({length:10},(_,i)=>{const a=i*tau/10+PI/2,q=i%2?r:R;return [q*cos(a),q*sin(a)]})
 export const moon=R=>[...Array.from({length:9},(_,i)=>{const a=PI/2+PI*i/8;return [R*cos(a),R*sin(a)]}),...Array.from({length:7},(_,i)=>{const a=PI*1.5-PI*(i+1)/8;return [R*.45*cos(a),R*sin(a)]})]

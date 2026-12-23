@@ -1,11 +1,13 @@
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import * as THREE from 'three'
 import {eachPairAround} from '../../core/lists.mjs'
-import {mix,loadMap} from './shared.mjs'
 import {vaultLining} from '../../style/land-paintings.mjs'
-import {D} from '../../core/plans.mjs'
 import stock from '../../../data/stock.json'
 import vaultEnamelUrl from '../../../assets/materials/vault-lining/m08-vault-enamel-base-512x64.webp?inline'
+import {tau} from '../../core/math.mjs'
+import {mixHex} from '../../core/colors.mjs'
+import {loadMap} from '../../core/textures.mjs'
+import {default as D} from '../../../data/modelled-rooms.json'
 
 // Brass fan vault above the seven collector bays at L6.
 export function figureVault(){
@@ -83,7 +85,7 @@ export function figureVault(){
    }
  }
  function bulb(x,y,z,w,h,d,c,hi=c,n=7){
-   turn(x,y,z,[[-h,0,0,mix(c,night,.62)],[-.34*h,w*.95,d*.95,c],[.42*h,w*.9,d*.9,hi],[h,0,0,mix(hi,chalk,.34)]],n)
+   turn(x,y,z,[[-h,0,0,mixHex(c,night,.62)],[-.34*h,w*.95,d*.95,c],[.42*h,w*.9,d*.9,hi],[h,0,0,mixHex(hi,chalk,.34)]],n)
  }
  function shaft(a,b,r,c,end=r,n=6,cap=true){
    const axis=new THREE.Vector3().fromArray(b).sub(new THREE.Vector3().fromArray(a)).normalize()
@@ -432,7 +434,7 @@ export function figureVault(){
    for(const [x0,x1,y0,y1] of [[wallL+.18,-1.05,hSide,hSide],[-1.05,1.05,hMid,hMid],[1.05,wallR-.18,hSide,hSide]]){
      quad([x0,y0,0],[x1,y1,0],[x1,y1+.09,.15],[x0,y0+.09,.15],wine,wine,gold,gold)
      quad([x0,y0+.09,.15],[x1,y1+.09,.15],[x1,y1+.14,.16],[x0,y0+.14,.16],bronze,bronze,glint,glint)
-     quad([x0,y0+.01,.02],[x1,y1+.01,.02],[x1,y1+.07,.13],[x0,y0+.07,.13],plum,plum,mix(gold,wine,.35),mix(gold,wine,.35))
+     quad([x0,y0+.01,.02],[x1,y1+.01,.02],[x1,y1+.07,.13],[x0,y0+.07,.13],plum,plum,mixHex(gold,wine,.35),mixHex(gold,wine,.35))
    }
    // Dark fluted inter-bay pilasters dividing the 7 lunettes.
    for(let i=0;i<6;i++){
@@ -473,7 +475,7 @@ export function figureVault(){
    const fillet=ring(nRim,t=>[w*.865*cos(t),cy+h*.865*sin(t),.092])
    const cove1=ring(nRim,t=>[w*.76*cos(t),cy+h*.76*sin(t),.012])
    const cove2=ring(nRim,t=>[w*.52*cos(t),cy+h*.52*sin(t),-.022])
-   const deepShadow=mix(c,night,.86),midShadow=mix(c,night,.6),brightCore=hero?mix(c,chalk,.62):mix(c,chalk,.2)
+   const deepShadow=mixHex(c,night,.86),midShadow=mixHex(c,night,.6),brightCore=hero?mixHex(c,chalk,.62):mixHex(c,chalk,.2)
    eachPairAround(outer,(a,b,i)=>{
      const k=(i+1)%nRim,ang=i*tau/nRim
      const backA=[a[0],a[1],-.048-zFwd],backB=[b[0],b[1],-.048-zFwd]
@@ -489,9 +491,9 @@ export function figureVault(){
      // Deep concave jewel-box cove with warm overhead museum spotlight gradation & scalloped pleat ribs.
      const topSpot=Math.max(0,sin(ang))*(hero?.5:.22)
      const pleat=.82+.18*cos(i*4)
-     const rimCol=topSpot>.25?mix(midShadow,gold,topSpot*.65):deepShadow
-     const midCol=hero?mix(c,glint,topSpot):mix(c,night,.45)
-     const inCol=hero?mix(c,chalk,.24+topSpot*.55):mix(c,night,.12)
+     const rimCol=topSpot>.25?mixHex(midShadow,gold,topSpot*.65):deepShadow
+     const midCol=hero?mixHex(c,glint,topSpot):mixHex(c,night,.45)
+     const inCol=hero?mixHex(c,chalk,.24+topSpot*.55):mixHex(c,night,.12)
      quad(fillet[i],fillet[k],cove1[k],cove1[i],rimCol,rimCol,midCol,midCol,pleat)
      quad(cove1[i],cove1[k],cove2[k],cove2[i],midCol,midCol,inCol,inCol,.86+.14*cos(i*4))
      tri([0,cy+.08*h,-.034],cove2[i],cove2[k],brightCore,inCol,inCol)
@@ -499,8 +501,8 @@ export function figureVault(){
    // Pass-3 painted sunburst rays inside each cove, so every medallion carries its own colour and depth.
    {
      const rr=ring(28,t=>[w*.5*cos(t),cy+h*.5*sin(t),-.014])
-     eachPairAround(rr,(a,b,i)=>{if(i%2===0)tri([0,cy+.04*h,-.014],a,b,hero?chalk:mix(c,chalk,.16),hero?gold:mix(c,night,.2),hero?gold:mix(c,night,.2))
-       else tri([0,cy+.04*h,-.014],a,b,mix(c,night,hero?.15:.3),mix(c,night,hero?.25:.55),mix(c,night,hero?.25:.55))})
+     eachPairAround(rr,(a,b,i)=>{if(i%2===0)tri([0,cy+.04*h,-.014],a,b,hero?chalk:mixHex(c,chalk,.16),hero?gold:mixHex(c,night,.2),hero?gold:mixHex(c,night,.2))
+       else tri([0,cy+.04*h,-.014],a,b,mixHex(c,night,hero?.15:.3),mixHex(c,night,hero?.25:.55),mixHex(c,night,hero?.25:.55))})
    }
    // Decorative gold keystone crown finial at the apex of each lunette arch.
    oval(0,cy+h*.97,.148,.075,.058,gold,glint,8)
@@ -641,7 +643,7 @@ export function figureVault(){
    // Soft additive museum spotlight cone pouring down from the hood onto the lunette & hero figure.
    const coneTopY=Y-.115,coneBotY=hero?8.1:8.36,coneTopR=.13,coneBotR=hero?.95:.56
    const coneTopZ=-2.41,coneBotZ=-2.78
-   const spotTint=mix(glint,c,.28)
+   const spotTint=mixHex(glint,c,.28)
    const cTop=ring(10,t=>[X+coneTopR*cos(t),coneTopY,coneTopZ+coneTopR*.8*sin(t)])
    const cBot=ring(10,t=>[X+coneBotR*cos(t),coneBotY,coneBotZ+coneBotR*.55*sin(t)])
    eachPairAround(cTop,(a,b,i)=>{
@@ -815,7 +817,7 @@ export function figureVault(){
  for(const f of packs){
    if(!f.key.startsWith('brief/'))continue
    const col=Math.round(f.x/.4-.5),j=Math.floor((col-(col>7?1:0))/2)
-   const top=f.y>.6,window=(col%2===1)!==(col>7),c=halos[j],dark=mix(c,night,.718)
+   const top=f.y>.6,window=(col%2===1)!==(col>7),c=halos[j],dark=mixHex(c,night,.718)
    const x=ix+f.x,y=iy+f.y
    at(x,y,iz)
    const w=f.w*.488
@@ -836,12 +838,12 @@ export function figureVault(){
      const arch=[[-w*.9,.085],[-w*.9,.3],...Array.from({length:7},(_,i)=>[-w*.9*cos(i*Math.PI/6),.3+.165*sin(i*Math.PI/6)]),[w*.9,.085]]
      for(let i=0;i<arch.length-1;i++){
        const [a,b]=[arch[i],arch[i+1]]
-       tri([0,.25,-depth+.002],[a[0],a[1],-depth+.002],[b[0],b[1],-depth+.002],mix(c,chalk,.5),mix(c,night,.25),mix(c,night,.25))
+       tri([0,.25,-depth+.002],[a[0],a[1],-depth+.002],[b[0],b[1],-depth+.002],mixHex(c,chalk,.5),mixHex(c,night,.25),mixHex(c,night,.25))
        stroke(a[0],a[1],b[0],b[1],.008,.018,glint)
      }
    }else{
      // Carton art: one repeat motif per collector, so no two neighbouring editions match.
-     const ink2=mix(c,chalk,.4),z=-depth+.003
+     const ink2=mixHex(c,chalk,.4),z=-depth+.003
      if(j===0)for(let r=0;r<4;r++)for(let k=0;k<4;k++)stroke(-w+k*w/2,.12+r*.1+(k%2)*.05,-w+(k+1)*w/2,.12+r*.1+((k+1)%2)*.05,z,.026,r%2?'#ff6ac1':mint)
      if(j===1)for(let r=0;r<5;r++)for(let k=0;k<3;k++)oval((k-1)*w*.62+(r%2)*w*.3-w*.15,.11+r*.085,z,.043,.043,r%2?gold:bronze,glint,6)
      if(j===2)for(let r=4;r>0;r--)oval(0,.26,z-r*.0004+.002,w*.23*r,.055*r,r%2?ice:'#4a1c86',chalk,14)
@@ -857,7 +859,7 @@ export function figureVault(){
    quad([-w,.084,-.001],[w,.084,-.001],[w,.084,-depth],[-w,.084,-depth],velvet,red,velvet,wine)
    // Crisp brass corner standoff pins anchoring each display bay.
    for(const s of sides)oval(s*(w-.018),.044,.005,.011,.011,gold,glint,5)
-   if(!window)oval(0,.26,-depth+.004,.13,.165,night,mix(c,night,.3),12)
+   if(!window)oval(0,.26,-depth+.004,.13,.165,night,mixHex(c,night,.3),12)
    if(window){
      // Gold puck under the capsule figure.
      turn(0,.082,-.05,[[0,w*.8,.066,bronze],[.02,w*.76,.062,gold],[.026,0,0,glint]],10)
@@ -865,7 +867,7 @@ export function figureVault(){
      discXZ(0,.086,-.054,w*.68,.052,umbra,night,10)
      // Crisp 3D beveled blister/clamshell bay frame & top inner warm cove light splash.
             for(const s of sides){
-       quad([s*w,.085,-depth],[s*w,.472,-depth],[s*w,.472,.006],[s*w,.085,.006],night,dark,mix(c,chalk,.3),bronze)
+       quad([s*w,.085,-depth],[s*w,.472,-depth],[s*w,.472,.006],[s*w,.085,.006],night,dark,mixHex(c,chalk,.3),bronze)
        // Clear acrylic shell edge bevel glints, leaving an unobstructed view of the mini sculpt.
        quad([s*w,.118,-depth],[s*w,.428,-depth],[s*.152,.386,.01],[s*.152,.086,.01],dark,ice,'#fff3e6',c)
        stroke(s*.15,.394,s*.112,.434,.014,.016,chalk)

@@ -17,7 +17,7 @@ import {buildPinRail} from './pin-rail.mjs'
                    // back plane of the capsule wall, just in front of the cooler face (x -7.85)
                     // sign angle that faces west
 
-export default function buildCapsuleWall(){
+export function buildCapsuleWall(){
  const {put,box,beam,sign,group}=ctx
  group('starpost0')
  const metal=batch('Post office | enamel and brass'),glass=batch('Post office | pneumatic tubes'),prints=batch('Post office | pack labels')

@@ -3,8 +3,10 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,lit,glass,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {builder} from '../core/lean-builder.mjs'
-import {hash,lerp,leafBlade} from './spring.mjs'
 import {fall} from '../render/water.mjs'
+import {randomAt2Offset} from '../core/random.mjs'
+import {lerp} from '../core/curves.mjs'
+import {leafBlade} from './spring/plants.mjs'
 const CZ=28,GOLD='#e8ae48',BRONZE='#8d5a2b',PLUM='#2f2350',VIOLET='#4f3a7d',LILAC='#7d62ad',NIGHT='#171345'
 const rad=d=>d*PI/180
 function put(b,name,group,moving){const g=b.done(false),out=new T.Group();out.name=name;if(moving)out.userData.moving=true;for(const [k,m] of [['solid',solid],['glow',lit],['glass',glass]])if(g[k]){const o=new T.Mesh(g[k],m);o.name=name;out.add(o)}ctx.group(group).add(out);return out}
@@ -28,7 +30,7 @@ function fallsTable(){
  // panel: a night field in a double gold frame
  brick(b,-h,h,0,L,-.01,.012,{c:NIGHT});for(const [v0,v1] of [[-.02,.03],[L-.03,L+.02]])brick(b,-h-.03,h+.03,v0,v1,0,.045,{c:GOLD});for(const u of [-h,h])brick(b,u-.03,u+.03,-.02,L+.02,0,.045,{c:GOLD})
  brick(b,-h+.08,h-.08,.07,.08,.01,.02,{c:'#ffe3a6',glow:true})
- for(let i=0;i<46;i++){const u=lerp(-h+.12,h-.12,hash(i,1)),v=.6*L+.36*L*hash(i,2);b.ball(.007+.008*hash(i,3),...P(u,v,.016),{c:'#fff4cf',glow:true,detail:0})}
+ for(let i=0;i<46;i++){const u=lerp(-h+.12,h-.12,randomAt2Offset(i,1)),v=.6*L+.36*L*randomAt2Offset(i,2);b.ball(.007+.008*randomAt2Offset(i,3),...P(u,v,.016),{c:'#fff4cf',glow:true,detail:0})}
  for(const s of [-1,1])for(let j=0;j<2;j++)b.ball(.035,...P(s*(h-.09),j?L-.09:.1,.03),{c:'#ffd98a',gem:true,glow:true,detail:0})
  // viaduct: six arches in high relief
  const n=6,x0=-h+.2,w=(W-.4)/n,vb=.12,vt=.53,spring=.3
@@ -43,7 +45,7 @@ function fallsTable(){
      for(const v of [.14,.165])b.bar([P(u-.22,v,.02),P(u-.08,v+.012,.02),P(u+.08,v-.008,.02),P(u+.22,v,.02)],.006,{c:'#54d9f0',glow:true,n:3,seg:6})}
  }
  // the sixth arch lets the water through, from a slot under the rails into a small bowl on the ledge
- {const u=x0+w*5.5;for(let k=0;k<3;k++)fall({group:'spring',tone:'spring',from:P(u-.14+.14*k,.46,.05),to:P(u-.17+.17*k,.03,.14),w:.13,speed:1.1,bow:.5});for(let k=0;k<9;k++)b.ball(.022+.016*hash(k,4),...P(u-.24+.06*k,.03+.02*hash(k,6),.13),{c:'#eaffff',glow:true,detail:0})}
+ {const u=x0+w*5.5;for(let k=0;k<3;k++)fall({group:'spring',tone:'spring',from:P(u-.14+.14*k,.46,.05),to:P(u-.17+.17*k,.03,.14),w:.13,speed:1.1,bow:.5});for(let k=0;k<9;k++)b.ball(.022+.016*randomAt2Offset(k,4),...P(u-.24+.06*k,.03+.02*randomAt2Offset(k,6),.13),{c:'#eaffff',glow:true,detail:0})}
  // deck and rails, running on over the gap
  brick(b,-h+.12,h-.12,vt,vt+.035,0,.15,{c:'#ffd27a'});for(let i=0;i<48;i++){const u=lerp(-h+.16,h-.16,i/47);brick(b,u-.008,u+.008,vt+.035,vt+.05,.03,.13,{c:BRONZE})}for(const q of [.05,.11])brick(b,-h+.12,h-.12,vt+.05,vt+.06,q-.006,q+.006,{c:'#fff0c8'})
  put(b,'falls-table','spring')
@@ -61,7 +63,7 @@ function fallsTable(){
 
 // ---- lit display arches ---------------------------------------------------------------------------------------------------
 const GEMS=['#ff7fb4','#ffb35c','#7fe9e2','#b79bff','#ffe08a','#8ff0b0','#ff8f7a','#8fc4ff']
-function piece(b,k,x,y,z){const c=GEMS[(k*5+3)%8],d=mix(c,'#7a2c6a',.35),t=k%6,s=.85+.3*hash(k,2)
+function piece(b,k,x,y,z){const c=GEMS[(k*5+3)%8],d=mix(c,'#7a2c6a',.35),t=k%6,s=.85+.3*randomAt2Offset(k,2)
  if(t===0)b.lathe([[.045,0],[.06,.05],[.05,.12],[.018,.16],[.03,.2]],x,y,z,{n:6,c:[d,c],glow:true,s})
  else if(t===1)b.ball(.07,x,y+.1*s,z,{c,gem:true,glow:true,s:[.75,1.5*s,.75]})
  else if(t===2){b.ball(.062,x,y+.09,z,{c,glow:true,detail:1});b.cyl(.045,.03,x,y+.015,z,{c:GOLD,n:7})}
@@ -87,12 +89,11 @@ function arch(b,seed,wd=1.2,H=2.5,k=1){
  // the narrow sides carry a framed panel with a gem
  for(const s of [-1,1]){const x=s*(w+.012),d=D*.68,hh=(sp-.5)/2,y=.45+hh;b.box(.02,hh*2,d*2,x,y,0,{c:['#4a2f86','#7a58b8']});for(const z of [-d,d])b.box(.035,hh*2,.03,x,y,z,{c:GOLD});for(const v of [-hh,hh])b.box(.035,.03,d*2,x,y+v,0,{c:GOLD});b.ball(.07,x,y,0,{c:'#39d8e6',gem:true,glow:true,s:[.4,1.7,1]});for(const v of [-.36,.36])b.ball(.035,x,y+v,0,{c:'#ffd98c',s:[.4,1,1],detail:0})}
  // a planted crown
- for(let i=0;i<10;i++){const t=hash(seed,i),x=lerp(-w,w,t),y=lerp(H,sp+.5,Math.pow(Math.abs(x)/w,1.4))+.03;leafBlade(b,[x,y,(hash(i,seed)-.5)*.3],hash(seed,i+9)*tau,.3+.16*hash(i,seed+2),.095,['#1f7f83','#3fb7a6','#2a8f74'][i%3],.35)
-  if(i%2)b.ball(.055,x,y+.08,(hash(i,seed+1)-.5)*.34,{c:['#ff7fb4','#ffc9e0'][i>>1&1],gem:true,s:1.2})}
+ for(let i=0;i<10;i++){const t=randomAt2Offset(seed,i),x=lerp(-w,w,t),y=lerp(H,sp+.5,Math.pow(Math.abs(x)/w,1.4))+.03;leafBlade(b,[x,y,(randomAt2Offset(i,seed)-.5)*.3],randomAt2Offset(seed,i+9)*tau,.3+.16*randomAt2Offset(i,seed+2),.095,['#1f7f83','#3fb7a6','#2a8f74'][i%3],.35)
+  if(i%2)b.ball(.055,x,y+.08,(randomAt2Offset(i,seed+1)-.5)*.34,{c:['#ff7fb4','#ffc9e0'][i>>1&1],gem:true,s:1.2})}
  const s=seed%2?1:-1;for(let i=0;i<7;i++)b.ball(.055-.004*i,s*(w+.02),sp+.5-i*.13,.08*sin(i),{c:i%3===2?'#ff8fbe':'#2a8f74',s:[1.15,1.6,1],gem:true})
 }
 // Angle round the spring and side of the column. The lift doors, the stream, the two landings and the view from the gate stay open.
 export const ARCHES={0:[[7,1],[33,-1],[33,1],[67,-1],[67,1],[97,1],[127,-1],[127,1],[162,-1],[162,1],[187,1],[217,-1],[217,1],[337,-1],[337,1]],1:[[33,-1],[67,1],[127,-1],[162,-1],[217,1],[244,-1],[307,1],[337,-1]]}
 function arches(){for(const l of ['0','1']){const b=builder();ARCHES[l].forEach(([d,s],i)=>{const a=rad(d+s*3.7),r=l==='1'?14.66:14.75;b.at(r*cos(a),l==='1'?6.08:.08,CZ+r*sin(a),PI/2+a,()=>arch(b,i+(l==='1'?40:3),l==='1'?1.04:1.2,l==='1'?2.2:2.5,l==='1'?.72:1))});put(b,'display-arches','trail'+l)}}
 export function buildSpringSurrounds(){fallsTable();arches()}
-export {buildSpringSurrounds as falls} // forward

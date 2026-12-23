@@ -2,9 +2,9 @@
 // channel that runs in through the entrance arches. Everything on the fire lane is flush: nothing to drive round.
 import * as T from 'three'
 import {mix,PI} from '../core/prop-kit.mjs'
-import {hero} from '../lands/loop.mjs'
 import {starPlate} from '../core/star-plate.mjs'
 import {ribbon} from '../render/water.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 const X=-17.25, W=3
 function way(b){
  // Crossing, z -9 to -.4: cream steps between brass lines, a star in every third.
@@ -18,7 +18,7 @@ function way(b){
  b.box(2.86,.05,5.4,-20.5,.03,-18.2,{c:'#2f2350'})
 }
 export function buildWayToCars(){
- hero('Road front · way to the cars','props0',way)
+ addStillModel('Road front · way to the cars','props0',way)
  // The channel keeps its carved kerbs; the painted band under it is covered by moving water.
  const route=new T.CatmullRomCurve3([[0,28],[-3,19],[-3,12],[-3,1],[-3,-14],[-2,-26],[10,-34],[21,-40]].map(([x,z])=>new T.Vector3(x,0,z)))
  const path=[],y=[];for(let i=0;i<=56;i++){const p=route.getPoint((3+4*i/56)/7);path.push([p.x,p.z]);y.push(.026+Math.min(.044,Math.max(0,(p.x-7.5)*.022)))}

@@ -1,6 +1,7 @@
 // SipZip, the reusable water bottle: the bottle tower, its water-wisp sculpture and the kiosk. Product sheets #60-64.
-import {tau,cos,sin} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
 import {bubble,W,ICE,PI,enamelShop,COPPER,BRASS,IVORY} from './pack-printing.mjs'
+import {tau} from '../core/math.mjs'
 
 // ---- The bottle tower (product sheets #60-64). SipZip is a reusable water bottle, not a toy and not a drink. ----
 // Restyled toward #64: tall capsule bottles with a half-full glowing liquid, a pale gel shell above the waterline and a

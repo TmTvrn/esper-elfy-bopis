@@ -9,7 +9,7 @@ const at=(a,r,y)=>[r*cos(a),y,CZ+r*sin(a)]
 const INK=[['#4a9a93','#5bc2af','#b1f8c6'],['#6f7fbc','#93a9e8','#c7f0ff'],['#bc6598','#e984af','#ffcbd9'],['#9d65b8','#c786de','#ffc4fc'],
  ['#7f6cbe','#a28ce4','#e1caff'],['#726fc6','#8f9aec','#cbe4ff'],['#7f6cbe','#a28ce4','#e1caff'],['#ad6aa3','#da86bc','#ffc8e1'],
  ['#ca7565','#f99d77','#ffe1a6'],['#d18655','#ffb66f','#fff6af'],['#ca7565','#f99d77','#ffe1a6'],['#918e62','#a0ca81','#e8ffad']]
-export function eye(){
+export function buildSpringCeiling(){
  const b=builder(),n=12,step=tau/n,down=(p,q,r,c)=>{b.tri(p,q,r,{c})}
  // Backing: a ring of deep violet scales, two tones, from the outer rim to the round opening.
  for(let i=0;i<72;i++){const a0=tau*i/72,a1=tau*(i+1)/72,am=(a0+a1)/2

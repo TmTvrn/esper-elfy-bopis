@@ -2,8 +2,8 @@
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
 import {mix,shade,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {define,poly,ch,disc,steps,leaf,bloom,swag,openings,HOLE} from './furniture-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /* =============================================================== ORCHARD TRAIL: greenhouse ribs, roots, seed pods, cloches, river stones */
 {const L=LANDS.orchard,[w0,w1,w2]=L.wall,[br,brd]=L.metal,[wd,wdd]=L.seat,[lf,lf2,bl]=L.leaf,stone='#a99492',stoneD='#6f5a62',pale='#e4cfae',soil='#2c1b18',pane='#cfeee6'

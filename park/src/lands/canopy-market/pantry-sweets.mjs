@@ -1,9 +1,10 @@
 // Pantry Row's cookie bay: Quantum Cookies and Solarchew cartons, pastries and the sweet wall (#59-79).
-import {tau,sin,cos} from '../../core/scene-context.mjs'
+import {sin,cos} from '../../core/scene-context.mjs'
 import {PI,canvasMat,W,Y1,frame,enamelShop,texture,ICE,COPPER,PLUM} from '../../merchandise/pack-printing.mjs'
 import * as T from 'three'
 import {cabinet} from './pantry-drinks-bay.mjs'
 import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
+import {tau} from '../../core/math.mjs'
 
 // ---- Solarchew (Products #65; #66 retired): sugar-coated cubes with green gel centres and starry eyes --------------------
 // The pack keeps the starry eyes, the sugar-coated cubes with green centres and a bitten cube, with

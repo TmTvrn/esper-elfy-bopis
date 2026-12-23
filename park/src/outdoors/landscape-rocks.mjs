@@ -1,9 +1,9 @@
 // Outdoor rock: banded crags, ledges, boulders, the arch, basalt, falls and vines. Strata sit at fixed heights above each
 // module's own floor, so crags standing side by side share their bands.
 import {define,mix,PI,sin,cos,clamp} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {rng,rod,curl,gem,crystal,leaf} from './landscape-shapes.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const Td=LANDS.tide
 

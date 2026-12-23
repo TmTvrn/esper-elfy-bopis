@@ -5,17 +5,17 @@
 import {ctx} from '../core/scene-context.mjs'
 import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {builder} from '../core/lean-builder.mjs'
-import {randomAt2Offset as hash} from '../core/random.mjs'
+import {randomAt2Offset} from '../core/random.mjs'
 import {ramp} from '../core/colors.mjs'
-import {lerp} from '../core/curves.mjs'
-import {smoothPoints as smooth} from '../core/curves.mjs'
-import {pave,stream} from '../style/floors-and-ceilings.mjs'
+import {lerp,smoothPoints} from '../core/curves.mjs'
+import {pave} from '../style/floors-and-ceilings.mjs'
 import {ring,fall} from '../render/water.mjs'
 import {CZ,rad,at,GOLD,PLUM,VIOLET,LILAC,SEA,SEAT,put} from './spring/shared.mjs'
 import {tidekeeper} from './spring/tidekeeper.mjs'
 import {helix} from './spring/helix-ramp.mjs'
 import {galleries,village} from './spring/galleries.mjs'
 import {bed} from './spring/plants.mjs'
+import {stream} from '../style/floors/inlays.mjs'
 
 // ---------------------------------------------------------------- pool, stream, ring floor
 function basin(){
@@ -31,7 +31,7 @@ function basin(){
  // scalloped lip where the pool spills
  for(let i=0;i<40;i++){const a=tau*i/40,[x,,z]=at(a,8.78,0);b.at(x,.74,z,PI/2+a,()=>{b.slab([[-.5,.2],[.5,.2],[.42,.02],[0,-.16],[-.42,.02]],.06,0,0,-.02,{c:i%2?VIOLET:LILAC});b.ball(.05,0,.02,-.08,{c:GOLD})})}
  // pads and flowers on the water, and six little listeners on the rim
- for(let i=0;i<9;i++){const a=hash(i,40)*tau,r=5.2+hash(i,41)*2.4,[x,,z]=at(a,r,0),q=.42+.3*hash(i,42);b.cyl(q,.05,x,.82,z,{c:i%2?'#c9546f':'#2f9a86',n:9});b.ring(q,.03,x,.845,z,{c:i%2?'#ff9ab6':'#7fdcb0',n:9,rx:PI/2});if(i%2===0)for(let j=0;j<7;j++){const w=tau*j/7;b.ball(.14,x+.12*cos(w),.95,z+.12*sin(w),{c:j%2?'#ffb8d2':'#ff7fae',s:[.6,1.3,.6],rz:-cos(w)*.6,rx:-sin(w)*.6,detail:0})}}
+ for(let i=0;i<9;i++){const a=randomAt2Offset(i,40)*tau,r=5.2+randomAt2Offset(i,41)*2.4,[x,,z]=at(a,r,0),q=.42+.3*randomAt2Offset(i,42);b.cyl(q,.05,x,.82,z,{c:i%2?'#c9546f':'#2f9a86',n:9});b.ring(q,.03,x,.845,z,{c:i%2?'#ff9ab6':'#7fdcb0',n:9,rx:PI/2});if(i%2===0)for(let j=0;j<7;j++){const w=tau*j/7;b.ball(.14,x+.12*cos(w),.95,z+.12*sin(w),{c:j%2?'#ffb8d2':'#ff7fae',s:[.6,1.3,.6],rz:-cos(w)*.6,rx:-sin(w)*.6,detail:0})}}
  put(ctx.group(SEAT),b,{ground:false,name:'pool'})
  // Real water: the pool, the runnel it spills into, the spill itself, and four falls from the ring the boats ride.
  const tone='spring',W={group:SEAT,tone}
@@ -41,7 +41,7 @@ function basin(){
 }
 
 
-export function hub(){
+export function buildSpring(){
  const was=ctx.plan;ctx.plan=true
  const circle=(r,n=64)=>Array.from({length:n},(_,i)=>{const [x,,z]=at(tau*i/n,r,0);return [x,z]})
  pave({land:'tide',level:'0',y:.078,outline:circle(14.25),holes:[circle(10.2)]})
@@ -49,8 +49,5 @@ export function hub(){
  basin();helix();bed();galleries();tidekeeper();village()
  ctx.plan=was
 }
-export {hash,ramp,lerp,smooth} // forward
+export {ramp,lerp}
 
-export {gemMaterial,Gem} from './spring/crystal.mjs' // forward
-export {angleOf,slope} from './spring/shared.mjs' // forward
-export {blades,leafBlade,bell} from './spring/plants.mjs' // forward

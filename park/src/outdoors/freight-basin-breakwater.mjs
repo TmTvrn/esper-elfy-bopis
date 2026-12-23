@@ -1,8 +1,9 @@
 // Freight Basin: the breakwater ridge and the lighthouse.
 import {X0,Z1,R,put,WY,ST,H,box,TIM,CORAL,beam,sculptTube,CREAM,turn,INK,GOLD,BRONZE,PLUM,fire,SUN,jewel,MINT,tint,DIP,LEAF} from './freight-basin-kit.mjs'
-import {sin,cos,tau} from '../core/scene-context.mjs'
+import {sin,cos} from '../core/scene-context.mjs'
 import {rock} from './freight-basin-banks.mjs'
 import {wake} from './freight-basin-water.mjs'
+import {tau} from '../core/math.mjs'
 
 // ---------------------------------------------------------------- breakwater and lighthouse
 export function breakwater(){

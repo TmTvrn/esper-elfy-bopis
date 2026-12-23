@@ -1,7 +1,7 @@
 // The picture on the page: draws the scene through the lens, only what can be seen and only when something changed.
-import {quick} from './render/culling.mjs'
-import {tuner} from './render/auto-quality.mjs'
-import {STILL,WHOLE} from './core/page-options.mjs'
+import {quick} from '../render/culling.mjs'
+import {tuner} from '../render/auto-quality.mjs'
+import {STILL,WHOLE} from '../core/page-options.mjs'
 const everything=()=>Object.assign((cam,render)=>render(),{reset(){},probe:()=>({ms:0}),stats:{}})
 
 export function makePicture({renderer,world,cam,lens}){

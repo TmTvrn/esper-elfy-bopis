@@ -1,9 +1,10 @@
 // Pantry Row's back row: the bottled-drink coolers, Blueberry Current (#164), Valve Mist (#179) and the Prismmilk endcap (#42).
-import {tau,cos,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {BRASS,ICE,PI,INK,packPrint,canvasMat,IVORY,COPPER,enamelShop,bubble,W} from '../../merchandise/pack-printing.mjs'
 import bloomPrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__bloom-tonic-kiosk/face-512.webp?inline'
 import firePrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__fireroot-kiosk/face-512.webp?inline'
 import * as T from 'three'
+import {tau} from '../../core/math.mjs'
 
 // The cold wall uses one small print sheet. Each mark sits on its own pack or clip.
 // Prices follow coordination/vendor/stock/inventory.tsv (the products table shows units).

@@ -8,9 +8,8 @@ import {plants} from './bloom-beds.mjs'
 import {packs} from './daypacks.mjs'
 import {cartLane} from './cart-lane-markings.mjs'
 
-export default function buildTrailCamp(){
+export function buildTrailCamp(){
  cartLane()
  ctx.group(GN)
  twinmoon();fuzzwick();tallymark();plants();packs()
 }
-export {daypack} from './daypacks.mjs' // forward

@@ -1,11 +1,13 @@
 // Draws one shelf run of the stock plan in the shape of its family, with the department's mark on it.
-import {R,mix,ink,ivory,brass,pane} from './shared.mjs'
-import {sin,cos,tau,ctx} from '../../core/scene-context.mjs'
+import {R,ink,ivory,brass,pane} from './shared.mjs'
+import {sin,cos,ctx} from '../../core/scene-context.mjs'
 import * as THREE from 'three'
 import fillData from '../../../data/shelf-fill.json'
 import stock from '../../../data/stock.json'
-import {D} from '../../core/plans.mjs'
 import {dressed,facePacks,dress} from '../../merchandise/shelf-fill.mjs'
+import {mixHex} from '../../core/colors.mjs'
+import {tau} from '../../core/math.mjs'
+import {default as D} from '../../../data/modelled-rooms.json'
 
 // Native department marks replace the old text headers. Each mark is a flat, original glyph on a
 // silhouette plate: round, square or pointed by the department's shape language (guide §9).
@@ -56,7 +58,7 @@ export function shelve(item,y){
  const rotate=Math.abs(w-L)>.001||Math.abs(w-d)<.001&&tag.endsWith('/E')
  const rev=rotate?(p==='L1'||p==='L4'||(p==='S1'&&x<-9)):(['S2','S4','A2','A4','R1','R2','R3','S6','S8','L3','L5'].includes(p)&&tag.endsWith('/E'))
  const C=dressed(tag)                         // runs that park/fill.json stocks: open frame, department back
- const back=C?C.back:mix(a,ink,.55)
+ const back=C?C.back:mixHex(a,ink,.55)
  const where=(u,h,v)=>{const q=rev?T-v:v;return rotate?[x+q,y+h,z+u]:[x+u,y+h,z+q]}
  function part(u,h,v,r,t,s,c,lit=false){
    const [X,Y,Z]=where(u,h,v)
@@ -101,16 +103,16 @@ export function shelve(item,y){
  const dupTop=C?Math.min(H,Math.max(...[...stockDecks(tag),topY-.335])+.335):0
  const high=tall?H:Math.max(dupTop,Math.min(H,Math.max(1,topY)))
  // Shared base: a recessed kick in the edge colour so every fixture sits on the same floor datum.
- part(L/2,kick/2,T/2+.03,L-.06,kick,T-.06,mix(edge,ink,.35))
+ part(L/2,kick/2,T/2+.03,L-.06,kick,T-.06,mixHex(edge,ink,.35))
  const bays=Math.ceil(L/(fam==='glass'?1.2:fam==='cubby'?.45:fam==='peg'?2:1.25))
  const rows=[...new Set(faces.map(f=>+(f.y).toFixed(2)))].sort((m,n)=>m-n)
  if(fam==='wall'||fam==='ledge'||fam==='cubby'||fam==='peg'||fam==='cold'||(fam==='glass'&&wall)||(fam==='rail'&&wall)){
    // Wall-backed families: a coloured back, never a black void.
-   part(L/2,(kick+high)/2,T-.02,L,high-kick,.04,C?back:fam==='glass'?mix(ink,a,.15):fam==='peg'?mix(a,ivory,.25):back)
+   part(L/2,(kick+high)/2,T-.02,L,high-kick,.04,C?back:fam==='glass'?mixHex(ink,a,.15):fam==='peg'?mixHex(a,ivory,.25):back)
    for(const s of [.03,L-.03])part(s,high/2,T/2,.06,high,T,edge)
  }
  if(fam==='wall'){
-   if(!C)for(let j=1;j<bays;j++)part(j*L/bays,high/2,T-.06,.03,high-kick,.06,mix(back,edge,.5))
+   if(!C)for(let j=1;j<bays;j++)part(j*L/bays,high/2,T-.06,.03,high-kick,.06,mixHex(back,edge,.5))
    part(L/2,high-.04,T/2,L,.08,T,edge)
    part(L/2,high-.1,.012,L,.04,.024,accent,true)
    // Crown follows the department shape: round arches, square steps or points.
@@ -129,7 +131,7 @@ export function shelve(item,y){
  }
  if(fam==='ledge'){
    // Strata back and irregular stone shelf ends.
-   const bands=[edge,a,mix(edge,accent,.25),back]
+   const bands=[edge,a,mixHex(edge,accent,.25),back]
    for(let j=0;j<4;j++)part(L/2,kick+(high-kick)*(j+.5)/4,T-.05,L,(high-kick)/4,.04,bands[j])
    if(!C)for(const r of rows)for(const s of [.12,L-.12])shape('stone',s,r-.05,T/2,.2,.16,T*.55,j2(r)?edge:a)
    for(let j=0;j<Math.round(L/1.1);j++)shape('stone',.5+j*(L-1)/Math.max(1,Math.round(L/1.1)-1),high+.07,T*.55,.32,.16+.06*sin(j*2.3),T*.45,j%2?edge:back)
@@ -141,11 +143,11 @@ export function shelve(item,y){
    for(let j=1;j<bays;j++)part(j*L/bays,(kick+high)/2,T/2,.03,high-kick,T,edge)
    // Every third cubby gets a soft tint so empty growth space reads as a cushioned nook.
    for(let i=0;i<bays;i++)for(let j=0;j<n;j++)if((i+j)%3===0)
-     part((i+.5)*L/bays,kick+(high-kick)*(j+.5)/n,T-.05,L/bays-.05,(high-kick)/n-.05,.02,mix(a,ivory,.35))
+     part((i+.5)*L/bays,kick+(high-kick)*(j+.5)/n,T-.05,L/bays-.05,(high-kick)/n-.05,.02,mixHex(a,ivory,.35))
  }
  if(fam==='peg'){
    // Pegboard with a dot grid; stock hangs from hooks rather than standing on decks.
-   const dots=mix(a,ink,.45)
+   const dots=mixHex(a,ink,.45)
    for(let i=1;i<Math.floor(L/.25);i++)for(let j=1;j<Math.floor((high-kick)/.25);j++)
      part(i*.25,kick+j*.25,T-.045,.022,.022,.01,dots)
    part(L/2,high-.05,T/2,L,.1,T,edge)
@@ -162,20 +164,20 @@ export function shelve(item,y){
  if(fam==='glass'){
    // Collector case: base cabinet, brass frame, glass decks, lit canopy and dark back.
    const base=C?.09:Math.max(.12,Math.min(minY-.03,.9))
-   part(L/2,base/2,T/2,L,base,T,mix(edge,ink,.25))
+   part(L/2,base/2,T/2,L,base,T,mixHex(edge,ink,.25))
    part(L/2,base-.02,.01,L,.03,.02,brass)
    const top=wall?high:Math.min(H,C?Math.max(dupTop,topY+.04)+.08:topY+.12)
    for(let j=0;j<=bays;j++){
      const u=.02+j*(L-.04)/bays
      for(const v of [.02,T-.02])if(C&&j>0&&j<bays?false:wall?v<.5:true)part(u,(base+top)/2,v,.035,top-base,.035,brass)
    }
-   if(!wall)part(L/2,(base+top)/2,T/2,.02,top-base,T-.08,mix(ink,a,.15))
-   part(L/2,top+.05,T/2,L,.1,T,mix(edge,ink,.4))
+   if(!wall)part(L/2,(base+top)/2,T/2,.02,top-base,T-.08,mixHex(ink,a,.15))
+   part(L/2,top+.05,T/2,L,.1,T,mixHex(edge,ink,.4))
    part(L/2,top-.01,T/2,L-.1,.02,T-.1,'#fff3c2',true)
    if(p==='L6'&&wall||p==='L1'&&wall)for(let j=0;j<bays;j++)
      // Lunette heads over each window.
      arch((j+.5)*L/bays,top+.1,T-.06,L/bays*.4,.05,j%2?accent:brass)
-   if(!C&&/stepped/.test(kind))rows.forEach((r,i)=>part(L/2,(base+r)/2,T*(.55+.1*i),L-.1,Math.max(.02,r-base),T*.4,mix(edge,ink,.2+.1*i)))
+   if(!C&&/stepped/.test(kind))rows.forEach((r,i)=>part(L/2,(base+r)/2,T*(.55+.1*i),L-.1,Math.max(.02,r-base),T*.4,mixHex(edge,ink,.2+.1*i)))
  }
  if(fam==='rail'){
    const isWard=/wardrobe/.test(kind)
@@ -184,9 +186,9 @@ export function shelve(item,y){
      for(const s of [.04,L-.04])part(s,H/2,T/2,.08,H,T,edge)
      part(L/2,H-.04,T/2,L,.08,T,edge)
      for(const s of [.6,L-.6])arch(s,H+.32,T/2,.3,.1,a)
-     part(L/2,H/2,T/2,L-.1,H-kick,.02,mix(a,ink,.3))
+     part(L/2,H/2,T/2,L-.1,H-kick,.02,mixHex(a,ink,.3))
      // The back of the wardrobe is a run of dressing mirrors, never a blank panel.
-     for(let j=0;j<Math.floor(L/1.5);j++)part(.75+j*1.5+(L-1.5*Math.floor(L/1.5))/2,1.05,T-.06,1.1,1.5,.01,j%2?'#d9eef0':mix(a,ivory,.4),j%2===1)
+     for(let j=0;j<Math.floor(L/1.5);j++)part(.75+j*1.5+(L-1.5*Math.floor(L/1.5))/2,1.05,T-.06,1.1,1.5,.01,j%2?'#d9eef0':mixHex(a,ivory,.4),j%2===1)
    }
    for(const r of rows){
      const hb=Math.max(...faces.filter(f=>+f.y.toFixed(2)===r).map(f=>f.y+f.h))+.04
@@ -209,7 +211,7 @@ export function shelve(item,y){
    const spine=tag.endsWith('/I')&&T>=.85?T/2:T-.028
    part(L/2,(kick+hi)/2,spine,L-.06,hi-kick,.016,back)
    part(L/2,hi+.012,spine,L-.04,.03,.04,accent)
-   for(const s of [.014,L-.014])part(s,.1,T/2,.03,.12,T-.04,mix(post,ink,.3))
+   for(const s of [.014,L-.014])part(s,.1,T/2,.03,.12,T-.04,mixHex(post,ink,.3))
  }
  if(fam==='table'&&!open){
    // Display table: top at the main row, a nesting shelf below, risers for upper rows. No back panel.
@@ -218,13 +220,13 @@ export function shelve(item,y){
    for(const s of [.06,L-.06])for(const v of [.06,T-.06])part(s,tableTop/2,v,.08,tableTop,.08,edge)
    part(L/2,tableTop-.04,T/2,L,.06,T,a)
    part(L/2,tableTop-.09,T/2,L-.1,.05,T-.1,edge)
-   for(const r of lower)part(L/2,r-.02,T/2,L-.12,.04,T-.12,mix(a,ink,.25))
+   for(const r of lower)part(L/2,r-.02,T/2,L-.12,.04,T-.12,mixHex(a,ink,.25))
    const upper=faces.filter(f=>f.y>tableTop+.05)
-   for(const f of upper)part(f.x,(tableTop+f.y)/2,T/2,f.w+.04,f.y-tableTop,Math.min(T*.6,f.d+.1),mix(edge,a,.4))
+   for(const f of upper)part(f.x,(tableTop+f.y)/2,T/2,f.w+.04,f.y-tableTop,Math.min(T*.6,f.d+.1),mixHex(edge,a,.4))
    if(/tray|dig|hull/.test(kind))for(const v of [.02,T-.02])part(L/2,tableTop+.04,v,L,.08,.03,accent)
    if(/platform/.test(kind)){
      // Fort platform: soft bolsters at both ends.
-     for(const s of [.25,L-.25])shape('seed',s,tableTop+.18,T/2,.22,.2,T*.45,mix(a,ivory,.3))
+     for(const s of [.25,L-.25])shape('seed',s,tableTop+.18,T/2,.22,.2,T*.45,mixHex(a,ivory,.3))
    }
    if(/cradle/.test(kind))for(let j=0;j<3;j++)shape('band',L*(j+1)/4,tableTop+.25,T/2,.35,.3,.6,accent)
    if(/bench/.test(kind)){
@@ -250,7 +252,7 @@ export function shelve(item,y){
  if(fam==='tower'&&!open){
    // Endcap tower: narrow spine, stepped tiers and a finial in the department shape.
    part(L/2,(kick+H)/2,T*.75,Math.min(.18,L*.2),H-kick,T*.5,edge)
-   for(const s of [.04,L-.04])part(s,(kick+high)/2,T/2,.08,high-kick,T,mix(edge,a,.3))
+   for(const s of [.04,L-.04])part(s,(kick+high)/2,T/2,.08,high-kick,T,mixHex(edge,a,.3))
    part(L/2,high+.03,T/2,L,.06,T,a)
    const sh=(MARKS[p]||MARKS.S1)[0]
    if(sh==='pointed')shape('spire',L/2,high+.25,T/2,.18,.4,.18,accent)
@@ -267,8 +269,8 @@ export function shelve(item,y){
    for(let j=0;j<n;j++){
      const lo=j*s,hi=lo+s
      if(faces.some(f=>f.x+f.w/2>lo+.05&&f.x-f.w/2<hi-.05))continue
-     const c=(lo+hi)/2,tone=mix(back,accent,.22)
-     part(c,(kick+high)/2,T-.07,s-.16,high-kick-.25,.012,mix(back,a,.3))
+     const c=(lo+hi)/2,tone=mixHex(back,accent,.22)
+     part(c,(kick+high)/2,T-.07,s-.16,high-kick-.25,.012,mixHex(back,a,.3))
      if(sh==='round')arch(c,1.15,T-.085,s*.28,.01,tone)
      else if(sh==='square')part(c,1.15,T-.085,s*.5,s*.5,.01,tone)
      else{const [X,Y,Z]=where(c,1.15,T-.085);put('box',X,Y,Z,s*.38,s*.38,.01,tone,frame.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),tau/8)),0,0,false)}

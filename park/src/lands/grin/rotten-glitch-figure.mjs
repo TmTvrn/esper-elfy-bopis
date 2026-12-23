@@ -160,7 +160,7 @@ function glitch(f){
   leg.position.set(0,RISER,zTop+zOff); leg.rotation.y=yaw; root.add(leg)
  }
 }
-export function rotten(){
+export function buildRottenGlitchFigure(){
  const x0=-37.5, x1=-36.3, z0=70.3, z1=71.5, cx=(x0+x1)/2, cz=(z0+z1)/2
  ctx.group('art3G')
  ctx.put('box',cx,G+.17,cz,x1-x0,.34,z1-z0,'#14102a',0,0,0,false)

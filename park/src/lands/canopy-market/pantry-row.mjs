@@ -58,7 +58,7 @@ function prBanner(a,w,h){
 
 
 // ---------------------------------------------------------------------------------------------------------------
-export default function buildPantryRow(){
+export function buildPantryRow(){
  const {group,box,put,beam,sign}=ctx, col=frame(0,0,0).col
  group('details1')
  const A=frame(0,0,0)

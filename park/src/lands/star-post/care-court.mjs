@@ -1,9 +1,9 @@
 // The care court: fronts for First aid and the Calm room, and the meeting star that everyone can find.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero} from '../loop.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const Y=.08, MINT='#8ff5d8', PEACH='#ffc08a', PLUM='#4a3a72', LILAC='#7a62a8'
 const Z=7.74, H=5.0
 // One front, drawn looking south from the court: x runs west to east, everything stands proud to the north.
@@ -87,8 +87,8 @@ function pond(b){
  },[.91,1,1])
 }
 export function buildCareCourt(){
- hero('Care court · way to the Pond','props0',pond)
- hero('Care court · fronts','props0',rooms);hero('Care court · meeting star','props0',meeting)
+ addStillModel('Care court · way to the Pond','props0',pond)
+ addStillModel('Care court · fronts','props0',rooms);addStillModel('Care court · meeting star','props0',meeting)
  ctx.group('props0');const {sign}=ctx
  sign('THE POND',26.46,Y+5.08,10.5,1.7,.36,'#0a3138',-PI/2,'#b8fff0')
  sign('FIRST AID',15.9,Y+3.62,Z+.16,1.9,.34,'#0b5c33',PI,'#eafff0');sign('CALM ROOM',19.9,Y+3.62,Z+.16,1.9,.34,'#2a1d4a',PI,'#ffd9b0')

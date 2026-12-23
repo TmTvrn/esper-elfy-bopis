@@ -1,8 +1,8 @@
 // The floor slabs of every level, cut round the stairs and wells.
-import {P} from '../core/plans.mjs'
 import * as T from 'three'
 import {cutRects} from '../core/rectangles.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {default as P} from '../../data/layout.json'
 
 export function deck(l){
  const {pad,group}=ctx

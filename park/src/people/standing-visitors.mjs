@@ -2,7 +2,8 @@
 // purchase and gesture all share a small vertex-colour mesh on each deck.
 // Local +Z points towards the viewer at the front of a figure.
 import * as T from 'three'
-import {ctx,tau,cos,sin} from '../core/scene-context.mjs'
+import {ctx,cos,sin} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 const ink='#201337',night='#311f57',violet='#593792',lilac='#b688fa',
    reef='#087189',mint='#47efdc',ice='#bafff3',teal='#118ca6',

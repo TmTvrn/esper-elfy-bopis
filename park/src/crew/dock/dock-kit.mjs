@@ -2,8 +2,8 @@
 // Coordinates are x, height, north (plan metres).
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
-import {randomAt as rnd} from '../../core/random.mjs'
-import {ANCHOR} from '../../build-steps.mjs'
+import {randomAt} from '../../core/random.mjs'
+import {ANCHOR} from '../../core/anchors.mjs'
 
 // One working palette. Dark violet ground is the 60, freight colours are the 30, hazard and quarantine are the 10.
 const K={
@@ -171,7 +171,7 @@ export function createDockKit(){
  }
  const to=n=>{G=group(n);return G}
  const ctxk={put,box,pad,beam,tube,sign,group,H}
- const ctxh={K,CLS,SKIN,rnd,TOP,slab,frame,flat,arrow,chevron,hazard,bollard,rail,lamp,tote,pallet,crew,cart,tugger,rollCage,flatLabel,pool,poolMat}
+ const ctxh={K,CLS,SKIN,rnd:randomAt,TOP,slab,frame,flat,arrow,chevron,hazard,bollard,rail,lamp,tote,pallet,crew,cart,tugger,rollCage,flatLabel,pool,poolMat}
  const env={...ctxk,...ctxh,to}
  return env
 }

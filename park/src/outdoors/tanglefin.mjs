@@ -13,6 +13,6 @@ function flight(){
  flush(P)
 }
 
-export default function buildTanglefin(){
+export function buildTanglefin(){
  hover();water();flight();receiving()
 }

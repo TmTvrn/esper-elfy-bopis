@@ -4,13 +4,14 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {define,place,mix,clamp,PI,tau,sin,cos,NORTH,EAST,WEST} from '../core/prop-kit.mjs'
-import {hero,mover} from '../core/hero-models.mjs'
-import {hash,ramp} from '../building/spring.mjs'
 import {RIDGE,mass} from '../core/rock-geometry.mjs'
 import {board} from '../style/signage.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {time} from '../core/clock.mjs'
 import {cross} from '../core/points.mjs'
+import {addStillModel,addMovingModel} from '../core/place-model.mjs'
+import {randomAt2Offset} from '../core/random.mjs'
+import {ramp} from '../core/colors.mjs'
+import {LANDS} from '../core/lands.mjs'
 const Z0=-12.5,Z1=-9.2,FOOT=.45                                       // back of the lit arch, the cut face, where the curve springs
 const BR='#e0a040',BR2='#8a5426',CREAM='#fff1d6',WARM='#ffe6a8',INK='#1d1038'
 const AME=['#2a0f5a','#5a2aa6','#8f55e6','#c79bff','#f3e3ff'],ROSE=['#4d0f45','#b02a86','#ff6fb4','#ffc0dc','#fff2f6'],SEA=['#0b3350','#157a8c','#39cfd2','#a5f5ec','#effffb'],HONEY=['#6a2f18','#c9722e','#ffb347','#ffe09a','#fffbe6']
@@ -29,15 +30,15 @@ function cutter(){
  const tri=(A,B,C,a,b=a,d=a,flat=0)=>{
   u.set(B[0]-A[0],B[1]-A[1],B[2]-A[2]);v.set(C[0]-A[0],C[1]-A[1],C[2]-A[2]);n.crossVectors(u,v).normalize()
   L.set(SEED[0]-(A[0]+B[0]+C[0])/3,SEED[1]-(A[1]+B[1]+C[1])/3,SEED[2]-(A[2]+B[2]+C[2])/3);const far=L.length();L.divideScalar(far||1)
-  const lit=flat||(.46+.66*Math.abs(n.dot(L))/(1+far*far*.012)+(hash(p.length,2)-.5)*.12)
+  const lit=flat||(.46+.66*Math.abs(n.dot(L))/(1+far*far*.012)+(randomAt2Offset(p.length,2)-.5)*.12)
   for(const [q,k] of [[A,a],[B,b],[C,d]]){p.push(q[0],q[1],-q[2]);c.push(Math.min(1,k.r*lit),Math.min(1,k.g*lit),Math.min(1,k.b*lit))}
  }
  const quad=(A,B,C,D,a,b=a,c=a,d=a,flat=0)=>{tri(A,B,C,a,b,c,flat);tri(A,C,D,a,c,d,flat)}
  // A pointed prism from its root, foot sunk, dark at the root and pale at the tip.
  const crystal=(root,dir,len,w,pal,k,sides=5)=>{
   const d=unit(dir),a=unit(cross(d,Math.abs(d[1])<.9?[0,1,0]:[1,0,0])),b=cross(d,a),at=(t,x,y)=>[0,1,2].map(j=>root[j]+d[j]*len*t+a[j]*x+b[j]*y)
-  const ring=(t,r)=>Array.from({length:sides},(_,i)=>{const q=tau*i/sides+k,e=r*(.8+.4*hash(k+i,4));return at(t,cos(q)*e,sin(q)*e)})
-  const foot=ring(-.14,w*.84),top=ring(.62+.18*hash(k,1),w),tip=at(1,(hash(k,7)-.5)*w*.9,(hash(k,8)-.5)*w*.9),lo=ramp(pal,.1),mid=ramp(pal,.44+.22*hash(k,9)),hi=ramp(pal,.98)
+  const ring=(t,r)=>Array.from({length:sides},(_,i)=>{const q=tau*i/sides+k,e=r*(.8+.4*randomAt2Offset(k+i,4));return at(t,cos(q)*e,sin(q)*e)})
+  const foot=ring(-.14,w*.84),top=ring(.62+.18*randomAt2Offset(k,1),w),tip=at(1,(randomAt2Offset(k,7)-.5)*w*.9,(randomAt2Offset(k,8)-.5)*w*.9),lo=ramp(pal,.1),mid=ramp(pal,.44+.22*randomAt2Offset(k,9)),hi=ramp(pal,.98)
   for(let i=0;i<sides;i++){const j=(i+1)%sides;quad(foot[i],foot[j],top[j],top[i],lo,lo,mid,mid);tri(top[i],top[j],tip,mid,mid,hi)}
  }
  return {p,c,tri,quad,crystal,mesh(mat,name){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();const m=new T.Mesh(g,mat);m.name=name;m.userData.plan=true;return m}}
@@ -66,10 +67,10 @@ function crystalMaterial(){
 // ---- the crystal inside
 function crystals(c){
  const deep=['#22104a','#4a2392','#7a45cc'],N=46,M=9,at=[]
- for(let j=0;j<=M;j++)at.push(Array.from({length:N+1},(_,i)=>cave((j+(j%M?.62*(hash(i,j+19)-.5):0))/M,PI*(i+(i%N?.6*(hash(i,j+21)-.5):0))/N,(j%M?.2:0)*(hash(i,j+20)-.4))))
+ for(let j=0;j<=M;j++)at.push(Array.from({length:N+1},(_,i)=>cave((j+(j%M?.62*(randomAt2Offset(i,j+19)-.5):0))/M,PI*(i+(i%N?.6*(randomAt2Offset(i,j+21)-.5):0))/N,(j%M?.2:0)*(randomAt2Offset(i,j+20)-.4))))
  for(let j=0;j<M;j++)for(let i=0;i<N;i++){
-  const q=[at[j][i],at[j][i+1],at[j+1][i+1],at[j+1][i]],mid=[0,1,2].map(n=>(q[0][n]+q[1][n]+q[2][n]+q[3][n])/4+(hash(i*7+j,n+24)-.5)*.16),in_=unit([-mid[0],.6-mid[1],0]),h=(.07+.3*hash(i,j+22)**2)*(j&&j<M-1?1:.5),tip=mid.map((v,n)=>v+in_[n]*h)
-  const patch=.5+.5*sin(i*.55+j*.8)*sin(i*.21-j*.5+2),pal=patch>.8?ROSE:patch<.17?SEA:null,lo=ramp(pal||deep,.05),hi=ramp(pal||AME,pal?.42:.3+.42*hash(i,j+23))
+  const q=[at[j][i],at[j][i+1],at[j+1][i+1],at[j+1][i]],mid=[0,1,2].map(n=>(q[0][n]+q[1][n]+q[2][n]+q[3][n])/4+(randomAt2Offset(i*7+j,n+24)-.5)*.16),in_=unit([-mid[0],.6-mid[1],0]),h=(.07+.3*randomAt2Offset(i,j+22)**2)*(j&&j<M-1?1:.5),tip=mid.map((v,n)=>v+in_[n]*h)
+  const patch=.5+.5*sin(i*.55+j*.8)*sin(i*.21-j*.5+2),pal=patch>.8?ROSE:patch<.17?SEA:null,lo=ramp(pal||deep,.05),hi=ramp(pal||AME,pal?.42:.3+.42*randomAt2Offset(i,j+23))
   for(let k=0;k<4;k++)c.tri(q[k],q[(k+1)%4],tip,lo,lo,hi)
  }
  for(const s of [-1,1])for(let j=0;j<M;j++){const [a,b]=[at[j],at[j+1]].map(q=>q[s>0?0:N]);c.quad(a,b,[b[0],-.05,b[2]],[a[0],-.05,a[2]],ramp(deep,.3))}
@@ -77,9 +78,9 @@ function crystals(c){
  let k=0
  for(let i=0;i<104;i++){
   const u=.07+.86*frac(i*.7548777+.2),a=.07+(PI-.14)*frac(i*.6180339),root=cave(u,a,.06),side=Math.abs(cos(a)),crown=1-side
-  const inward=unit([-root[0]*.9,.9-root[1],-10.85-root[2]]),big=.4+1.05*hash(i,5)**2,r=hash(i,6),pal=r<.13+.12*crown?ROSE:r>.88-.1*side?SEA:r>.8&&crown>.4?HONEY:AME
+  const inward=unit([-root[0]*.9,.9-root[1],-10.85-root[2]]),big=.4+1.05*randomAt2Offset(i,5)**2,r=randomAt2Offset(i,6),pal=r<.13+.12*crown?ROSE:r>.88-.1*side?SEA:r>.8&&crown>.4?HONEY:AME
   for(let q=0;q<5;q++){
-   const j=q?.62:0,dir=unit(inward.map((v,n)=>v+(hash(i*5+q,n+10)-.5)*j*1.5)),from=root.map((v,n)=>v+(q?(hash(i*5+q,n+30)-.5)*.34:0));let len=big*(q?.4+.42*hash(i*5+q,14):1)
+   const j=q?.62:0,dir=unit(inward.map((v,n)=>v+(randomAt2Offset(i*5+q,n+10)-.5)*j*1.5)),from=root.map((v,n)=>v+(q?(randomAt2Offset(i*5+q,n+30)-.5)*.34:0));let len=big*(q?.4+.42*randomAt2Offset(i*5+q,14):1)
    if(dir[1]<0&&Math.abs(from[0]+dir[0]*len)<5.5)len=Math.min(len,(from[1]-3)/-dir[1])
    const reach=Math.abs(from[0])-5.5;if(from[1]<3&&dir[0]*from[0]<0)len=Math.min(len,reach/Math.max(.2,Math.abs(dir[0])))
    if(len>.12)c.crystal(from,dir,len,.04+len*.105,pal,++k)
@@ -88,9 +89,9 @@ function crystals(c){
  // A thicket behind each bench, taller than a guest, growing out of a low bed.
  const bed=['#2b1b45','#4a2f70']
  for(const s of [-1,1]){
-  const top=(i,j)=>[s*(5.32+j*.45),j?.2+.2*hash(i,j+40):.05,Z0+.1+i*.394]
-  for(let i=0;i<8;i++)for(let j=0;j<3;j++)c.quad(top(i,j),top(i+1,j),top(i+1,j+1),top(i,j+1),ramp(bed,hash(i,j+50)))
-  for(let i=0;i<22;i++){const z=Z0+.25+2.8*frac(i*.618+.1),x=5.72+.75*hash(i,s+60),len=.45+1.15*hash(i,s+61),out=.1+.34*hash(i,s+62);c.crystal([s*x,.1,z],[s*out*(x<5.95?.3:1),1,(hash(i,s+63)-.5)*.6],len,.06+len*.1,i%4===1?SEA:i%7===3?ROSE:AME,++k,6)}
+  const top=(i,j)=>[s*(5.32+j*.45),j?.2+.2*randomAt2Offset(i,j+40):.05,Z0+.1+i*.394]
+  for(let i=0;i<8;i++)for(let j=0;j<3;j++)c.quad(top(i,j),top(i+1,j),top(i+1,j+1),top(i,j+1),ramp(bed,randomAt2Offset(i,j+50)))
+  for(let i=0;i<22;i++){const z=Z0+.25+2.8*frac(i*.618+.1),x=5.72+.75*randomAt2Offset(i,s+60),len=.45+1.15*randomAt2Offset(i,s+61),out=.1+.34*randomAt2Offset(i,s+62);c.crystal([s*x,.1,z],[s*out*(x<5.95?.3:1),1,(randomAt2Offset(i,s+63)-.5)*.6],len,.06+len*.1,i%4===1?SEA:i%7===3?ROSE:AME,++k,6)}
  }
 }
 
@@ -100,7 +101,7 @@ const BANDS=[[0,.05,'#fff7ea','#f3dcff'],[.05,.2,'#dcb8ff','#b483e8'],[.2,.41,'#
 function agate(c,from,to,a0,a1,n){
  const at=(t,a)=>{const w=t<=0||t>=1?t:t+.016*sin(9*a+t*7)+.011*sin(23*a+t*17),p=from(a),q=to(a);return p.map((v,i)=>v+(q[i]-v)*w)}
  const col=BANDS.map(b=>[new T.Color(b[2]),new T.Color(b[3])])
- BANDS.forEach(([t0,t1],k)=>{for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,b=a0+(a1-a0)*(i+1)/n;c.quad(at(t0,a),at(t0,b),at(t1,b),at(t1,a),col[k][0],col[k][0],col[k][1],col[k][1],.8+.1*sin(a*3+k)+.05*(hash(i,k+70)-.5))}})
+ BANDS.forEach(([t0,t1],k)=>{for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,b=a0+(a1-a0)*(i+1)/n;c.quad(at(t0,a),at(t0,b),at(t1,b),at(t1,a),col[k][0],col[k][0],col[k][1],col[k][1],.8+.1*sin(a*3+k)+.05*(randomAt2Offset(i,k+70)-.5))}})
  return at
 }
 const HALF=[9.02,4.25,-9.34],HR=[1.06,1.62],TILT=.21                  // the smaller slices, one on the back of each standing rock
@@ -112,23 +113,23 @@ function faces(c){
  for(const s of [-1,1]){
   agate(c,half(s,.42,-.06),half(s,1),0,tau,30)
   const hole=half(s,.42,-.06),back=half(s,.3,-.3),dark=ramp(AME,.05);for(let i=0;i<14;i++){const a=tau*i/14,b=tau*(i+1)/14;c.quad(hole(a),hole(b),back(b),back(a),ramp(AME,.3),ramp(AME,.3),dark,dark,.8);c.tri(back(a),back(b),[s*HALF[0],HALF[1],HALF[2]-.34],dark,dark,dark,.7)}
-  for(let i=0;i<13;i++){const a=i*2.4,r=.3*Math.sqrt(i/13),p=half(s,r,-.3)(a);c.crystal(p,[(hash(i,s+80)-.5)*.9,(hash(i,s+81)-.5)*.9,1],.2+.28*(1-r*2)+.1*hash(i,82),.075,i%5===2?ROSE:i%4===1?SEA:AME,200+i)}
+  for(let i=0;i<13;i++){const a=i*2.4,r=.3*Math.sqrt(i/13),p=half(s,r,-.3)(a);c.crystal(p,[(randomAt2Offset(i,s+80)-.5)*.9,(randomAt2Offset(i,s+81)-.5)*.9,1],.2+.28*(1-r*2)+.1*randomAt2Offset(i,82),.075,i%5===2?ROSE:i%4===1?SEA:AME,200+i)}
  }
 }
 
 // ---- the rough rind, its brass, its green
 function rock(b){
- const N=34,M=7,at=[];for(let j=0;j<=M;j++)at.push(Array.from({length:N+1},(_,i)=>rind(j/M,PI*i/N,j===M?0:.5*(hash(i,j+90)-.5))))
+ const N=34,M=7,at=[];for(let j=0;j<=M;j++)at.push(Array.from({length:N+1},(_,i)=>rind(j/M,PI*i/N,j===M?0:.5*(randomAt2Offset(i,j+90)-.5))))
  const n=new T.Vector3(),u=new T.Vector3(),v=new T.Vector3()
  const face=(A,B,C,h)=>{u.set(B[0]-A[0],B[1]-A[1],A[2]-B[2]);v.set(C[0]-A[0],C[1]-A[1],A[2]-C[2]);n.crossVectors(u,v).normalize()
-  const y=(A[1]+B[1]+C[1])/3+.12*A[0],up=n.y;b.tri(A,B,C,{c:up>.66&&h>.2?mix('#2f7a55','#7cc774',h):hexOf(ramp(RIDGE,.3+.24*up+.24*(hash(Math.floor(y/.36),3)-.5)+(h-.5)*.16))})}
- for(let j=0;j<M;j++)for(let i=0;i<N;i++){const A=at[j][i],B=at[j][i+1],C=at[j+1][i+1],D=at[j+1][i],h=hash(i,j+95);face(A,C,B,h);face(A,D,C,h*.9+.05)}
+  const y=(A[1]+B[1]+C[1])/3+.12*A[0],up=n.y;b.tri(A,B,C,{c:up>.66&&h>.2?mix('#2f7a55','#7cc774',h):hexOf(ramp(RIDGE,.3+.24*up+.24*(randomAt2Offset(Math.floor(y/.36),3)-.5)+(h-.5)*.16))})}
+ for(let j=0;j<M;j++)for(let i=0;i<N;i++){const A=at[j][i],B=at[j][i+1],C=at[j+1][i+1],D=at[j+1][i],h=randomAt2Offset(i,j+95);face(A,C,B,h);face(A,D,C,h*.9+.05)}
  for(const i of [0,N])for(let j=0;j<M;j++){const A=at[j][i],B=at[j+1][i],a=[A[0],-.05,A[2]],d=[B[0],-.05,B[2]];if(i){face(A,d,a,.4);face(A,B,d,.5)}else{face(A,a,d,.4);face(A,d,B,.5)}}
 }
 // Banded rock over the plain backs of the standing stones beside the gate, as on the hills round the lake.
 function flanks(b){
  const n=new T.Vector3(),u=new T.Vector3(),v=new T.Vector3();let k=0
- const g={tri(A,B,C,ink){u.set(B[0]-A[0],B[1]-A[1],A[2]-B[2]);v.set(C[0]-A[0],C[1]-A[1],A[2]-C[2]);n.crossVectors(u,v).normalize();const h=hash(k++,3),y=(A[1]+B[1]+C[1])/3;b.tri(A,B,C,{c:n.y>.7&&h>.35&&y>1?mix('#2f7a55','#7cc774',h):hexOf(ink(n,null,h))})}}
+ const g={tri(A,B,C,ink){u.set(B[0]-A[0],B[1]-A[1],A[2]-B[2]);v.set(C[0]-A[0],C[1]-A[1],A[2]-C[2]);n.crossVectors(u,v).normalize();const h=randomAt2Offset(k++,3),y=(A[1]+B[1]+C[1])/3;b.tri(A,B,C,{c:n.y>.7&&h>.35&&y>1?mix('#2f7a55','#7cc774',h):hexOf(ink(n,null,h))})}}
  for(const s of [-1,1]){
   mass(g,[s*10.5,1.5,-12.0],[1.5,3.55,2.4],{seed:11+s,pal:RIDGE,band:.42,detail:3,dip:.1*s,lean:s*.1})
   mass(g,[s*11.7,.5,-11.6],[1.1,1.75,1.7],{seed:17+s,pal:RIDGE,band:.36,detail:3,dip:-.12*s});mass(g,[s*10.7,.6,-15.4],[1.7,2.25,1.5],{seed:23+s,pal:RIDGE,band:.38,detail:3,dip:.16*s})
@@ -163,9 +164,9 @@ function brass(b){
 function vines(b){
  for(let i=0;i<34;i++){
   const a=.3+(PI-.6)*(i+.5)/34,p=rind(1,a);if(Math.abs(p[0])<3.1)continue
-  const len=.35+.85*hash(i,110),n=Math.ceil(len/.13),sway=(hash(i,111)-.5)*.3,at=t=>[p[0]+sway*t*t,p[1]-.02-len*t,Z1+.12+.05*sin(i+t*5)]
+  const len=.35+.85*randomAt2Offset(i,110),n=Math.ceil(len/.13),sway=(randomAt2Offset(i,111)-.5)*.3,at=t=>[p[0]+sway*t*t,p[1]-.02-len*t,Z1+.12+.05*sin(i+t*5)]
   b.bar([at(0),at(.5),at(1)],.012,{c:'#2f7a55',n:3,seg:3})
-  for(let j=0;j<n;j++){const q=at((j+.4)/n),s=j%2?1:-1,w=.15-.05*j/n,c=mix('#2f8f62','#9be07a',hash(i,j+112));b.tri([q[0],q[1]+.03,q[2]],[q[0]+s*w*.55,q[1]-.09,q[2]+.03],[q[0]+s*w,q[1]-.02,q[2]],{c});b.tri([q[0],q[1]+.03,q[2]],[q[0]+s*w,q[1]-.02,q[2]],[q[0]+s*w*.55,q[1]-.09,q[2]+.03],{c})}
+  for(let j=0;j<n;j++){const q=at((j+.4)/n),s=j%2?1:-1,w=.15-.05*j/n,c=mix('#2f8f62','#9be07a',randomAt2Offset(i,j+112));b.tri([q[0],q[1]+.03,q[2]],[q[0]+s*w*.55,q[1]-.09,q[2]+.03],[q[0]+s*w,q[1]-.02,q[2]],{c});b.tri([q[0],q[1]+.03,q[2]],[q[0]+s*w,q[1]-.02,q[2]],[q[0]+s*w*.55,q[1]-.09,q[2]+.03],{c})}
   if(i%3===0){const q=at(1);b.ball(.065,...q,{c:['#ff8fc0','#ffd9ec'],detail:0});b.ball(.03,q[0],q[1]-.05,q[2],{c:'#fff1b0',glow:true,detail:0})}
  }
 }
@@ -205,10 +206,9 @@ define('songstone',b=>{
 
 export function buildGeodeGate(){
  const c=cutter();crystals(c);faces(c);const m=c.mesh(crystalMaterial(),'Gate · crystal');ctx.group('Site').add(m)
- hero('Gate · rind','Site',b=>{rock(b);flanks(b);ends(b)});hero('Gate · brass','Site',brass);hero('Gate · vines','Site',vines);hero('Gate · crossing','Site',floor)
- mover('Gate · seed','Site',SEED,seed,(o,t)=>{o.rotation.y=.2+t*.1})
+ addStillModel('Gate · rind','Site',b=>{rock(b);flanks(b);ends(b)});addStillModel('Gate · brass','Site',brass);addStillModel('Gate · vines','Site',vines);addStillModel('Gate · crossing','Site',floor)
+ addMovingModel('Gate · seed','Site',SEED,seed,(o,t)=>{o.rotation.y=.2+t*.1})
  board({key:'gate-home',level:'0',x:0,y:4.66,z:Z1+.07,ang:NORTH,p:{x:0,y:0,w:4.96,h:.62,z:-.05},bg:'#2a1746',px:200,draw:(g,W,H,L)=>{g.fillStyle='#2a1746';g.fillRect(0,0,W,H);L(g,'COME BACK WITH THE TIDE',W/2,H*.53,H*.62,W*.93,'#ffe9b4','#2a1746','#2a1746')}})
  for(const s of [-1,1]){place('shrub_a','0',s*10.6,-.02,-9.75,s,.8);place('tuft','0',s*9.75,-.02,-9.55,2+s,1.1);place('shrub_c','0',s*12.3,-.02,-10.1,s*2,.7);place('tuft','0',s*11.6,-.02,-9.6,s*3,1.3)}
  for(const [n,x,z,s] of [['shrub_b',-4.6,-10.9,.7],['tuft',-2.2,-10.4,1],['shrub_a',1.8,-11,.6],['tuft',3.6,-10.1,1.1],['shrub_b',5.3,-11.1,.75],['tuft',-6.2,-10.2,1]]){const a=Math.acos(clamp(x/9.3,-1,1));place(n,'0',x,rind(.6,a)[1]-.18,z,x*2,s)}
 }
-export {buildGeodeGate as geode} // forward

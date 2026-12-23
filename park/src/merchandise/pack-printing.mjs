@@ -1,8 +1,9 @@
 // The shared kit for packaged goods: a turned local frame to draw a display in, cached canvas and image packs,
 // bubble lettering and the glossy enamel batch.
-import {ctx,cos,sin,V,tau} from '../core/scene-context.mjs'
+import {ctx,cos,sin,V} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {requestRedraw} from '../core/redraw.mjs'
+import {tau} from '../core/math.mjs'
 
 export const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d'
 export const Y1=ctx.D.levels['1']+.08

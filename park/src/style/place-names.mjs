@@ -1,5 +1,5 @@
 // One name per place, and one list of the things people look for, for the wall boards and the page's map alike.
-import {LANDS} from './lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 // Downstairs areas that borrow the look of a land upstairs have names of their own.
 const OWN={midway:'Game Night',paper:'Ink Arcade',orchard:'Tumble Yard'}

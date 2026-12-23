@@ -1,7 +1,7 @@
 // The page's own controls round the picture: the list of views, the tour buttons, the switches, dragging, the wheel and the walking keys.
 import {ctx} from '../core/scene-context.mjs'
-import {seats} from '../building/fittings.mjs'
 import {levels,shortcuts,artTour,bohTour} from './views/tours.mjs'
+import {seats} from '../building/fittings/shared.mjs'
 const $=id=>document.getElementById(id)
 
 /** Writes a view's name, place and words under the picture. */

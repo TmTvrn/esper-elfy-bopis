@@ -7,7 +7,7 @@ import {canopy,pit,nightPit} from './cloud-room-reading-pit.mjs'
 import {pellune,moonCases,babyPanel,nibbin,fuzzy} from './cloud-room-plush.mjs'
 import {islandTrim,nooks,nests,pillowFort,softApocalypse} from './cloud-room-nooks.mjs'
 
-export default function buildCloudRoom(){
+export function buildCloudRoom(){
  const {group}=ctx
  group('night2');group('cloud2')
  const fabric=sewing()

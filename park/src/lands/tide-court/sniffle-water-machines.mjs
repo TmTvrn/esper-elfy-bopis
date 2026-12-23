@@ -1,5 +1,6 @@
 // The bubble columns, lever, screw-driven workers, buttons, splash crown, gauge and pier visitors of the Sniffle cabinet.
-import {tau,cos,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildSniffleWaterMachines({mist,blue,aqua,sides,seeThrough,pipe,bead,white,brass,spin,copper,gold,sun,cream,cherry,dapple,face,box,berry,sparkle,brown,plum,shell,pink,ink,arc,pi,useBatch,guest,disc,violet,drop}){
 

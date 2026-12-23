@@ -1,5 +1,5 @@
 // Each land's own arch, post, cornice, crown and trim.
-import {sin,PI,cos,mix,tau,shade as hood} from '../../core/prop-kit.mjs'
+import {sin,PI,cos,mix,tau,shade} from '../../core/prop-kit.mjs'
 import {star8,cup,gear,moon,leaf,crystal,star5} from './ornaments.mjs'
 import * as T from 'three'
 
@@ -73,7 +73,7 @@ export function post(b,c,h,D=.36){
    b.cyl(.15,.16,0,h-.22,z,{c:c.metal,n:8,r2:.11});b.ball(.11,0,h-.04,z,{c:c.glow,glow:true,detail:0});break
  case 'paper': foot(.28,c.deep);b.box(.16,h-.3,.2,0,.3+(h-.3)/2,z+.06,{c:c.bronze,bevel:.02})
    for(const y of [1.1,h-.55])b.box(.3,.09,D-.06,0,y,z+.02,{c:c.metal,bevel:.015})
-   hood(b,0,h-1,z-.1,[[.21,-.14],[.13,.02],[.16,.05],[.05,.26]],[c.seatd,c.light],c.glow,{n:8,up:.08,r:.06});b.lathe([[.215,-.15],[.215,-.11]],0,h-1,z-.1,{c:'#e8482f',n:8});b.box(.04,.04,.18,0,h-.72,z-.03,{c:c.deep});break
+   shade(b,0,h-1,z-.1,[[.21,-.14],[.13,.02],[.16,.05],[.05,.26]],[c.seatd,c.light],c.glow,{n:8,up:.08,r:.06});b.lathe([[.215,-.15],[.215,-.11]],0,h-1,z-.1,{c:'#e8482f',n:8});b.box(.04,.04,.18,0,h-.72,z-.03,{c:c.deep});break
  case 'cloud': foot(.3,c.deep);for(let i=0,n=Math.round((h-.7)/.5);i<n;i++)b.ball(.13,0,.3+(h-.7)/n*(i+.5),z+.02,{c:i%2?c.frame:c.light,detail:1,s:[1,(h-.7)/n/.22,1]})
    for(let i=1,n=Math.round((h-.7)/.5);i<n;i++)cyl(.1,.05,.3+(h-.7)/n*i,c.metal,{n:8})
    b.slab(moon(.19),.09,0,h-.2,z-.06,{c:c.metal,rz:.3});cup(b,c,.06,h-.27,z-.08,.09,c.light);cyl(.09,.14,h-.42,c.metal);break

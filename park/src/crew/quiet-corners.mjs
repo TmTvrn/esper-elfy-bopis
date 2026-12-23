@@ -1,12 +1,14 @@
 // The quiet end of the crew side: a linen closet between the kitchen and the pods, a shut door in the arch, daylight by
 // the crew lift, and the name of the land over every staff door, on the side the crew see.
 import {ctx} from '../core/scene-context.mjs'
-import {fit,pal} from '../style/walls.mjs'
+import {fit} from '../style/walls.mjs'
 import {buildSwingDoor} from './staff-doors.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {board,emblem} from '../style/signage.mjs'
+import {board} from '../style/signage.mjs'
 import {drawText,drawDisc} from '../core/canvas.mjs'
+import {pal} from '../style/walls/stamping.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {emblem} from '../style/signs/pictograms.mjs'
 const E_=PI/2,W_=-PI/2,INK='#1c1826',NAVY='#2c4560',BLUE='#5d7f9a',CREAM='#fff4dc',WOOD='#b87a4a',WOOD2='#7c4a30',MOSS='#3f7a68',SAGE='#7cc09b',PEACH='#ffb98a',DUSK='#3c3362',LILAC='#8b78c8',POP='#ffd54a'
 const rnd=i=>{const s=sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
 

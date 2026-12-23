@@ -1,11 +1,12 @@
 // Fitted surfaces from Local Astra's NB3 worlds. Coordinates are metres in plan.
 // Each fabric or mineral is one opaque batch. Keep the stock and signs independent.
 import * as T from 'three'
-import {ctx,cos,sin,V,tau} from '../core/scene-context.mjs'
+import {ctx,cos,sin,V} from '../core/scene-context.mjs'
 import checks from '../../assets/materials/painted-worlds/02-06-256.webp?inline'
 import clinker from '../../assets/materials/painted-worlds/02-09-256.webp?inline'
 import paisley from '../../assets/materials/painted-worlds/03-05-256.webp?inline'
 import chevrons from '../../assets/materials/painted-worlds/03-07-256.webp?inline'
+import {tau} from '../core/math.mjs'
 
 const surfaces=[]
 // Short square brass strips use the existing instanced boxes. A round post
@@ -208,7 +209,7 @@ export function basaltSkin(){
  }
 }
 
-export function worldSurfaces(){
+export function buildFittedFabrics(){
  pantry()
  scent()
  relay()

@@ -9,7 +9,7 @@
 import * as T from 'three'
 import {light,FIELD} from './light.mjs'
 import {power} from './power.mjs'
-import {tide,TIDE} from '../motion/turn-of-the-tide.mjs'
+import {tide,TIDE} from './tide-light.mjs'
 
 const VERT='out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}'
 const HEAD='precision highp float;precision highp sampler3D;in vec2 uv;\n'

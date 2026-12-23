@@ -1,4 +1,5 @@
-import {ctx,tau,cos,sin} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 // A dollhouse the size of a travelling case, viewed head-on across the lagoon.
 // Both faces open. Keep the stepped approach and the loose red couch on the 2.1 × .7 m table.

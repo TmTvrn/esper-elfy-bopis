@@ -1,12 +1,12 @@
 // Merged drawing for level 1: still models are gathered by quarter, moving ones share one mesh per material, and the acts
 // on the hour read their time here.
-import {builder,lit,solid as mat,glass,PI} from '../core/prop-kit.mjs'
+import {builder,lit,solid,glass,PI} from '../core/prop-kit.mjs'
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {every} from '../core/clock.mjs'
 import {since} from './turn-of-the-tide.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {smoothstep} from '../core/math.mjs'
+import {LANDS} from '../core/lands.mjs'
 // The metal of the land that is being drawn, bright and dark. setLandMetal('market') changes it for everything drawn after.
 export let [BR,BR2]=LANDS.clock.metal
 export const setLandMetal=k=>{[BR,BR2]=LANDS[k].metal}
@@ -44,7 +44,7 @@ export function gatherMovingCopies(name,group,n,build,step){
 function part(group,[x,y,z],out,step){
  const o=new T.Object3D();o.rotation.order='YXZ';o.position.set(x,y,-z);(rigs[group]??=[]).push({o,out,step});return o
 }
-const MATS={solid:mat,glow:lit,glass}
+const MATS={solid:solid,glow:lit,glass}
 function joined(list){
  const n=list.reduce((a,g)=>a+g.attributes.position.count,0),g=new T.BufferGeometry()
  for(const k of ['position','color','normal']){const A=new Float32Array(n*3);let i=0;for(const q of list){A.set(q.attributes[k].array,i);i+=q.attributes[k].array.length}g.setAttribute(k,new T.BufferAttribute(A,3))}
@@ -86,4 +86,3 @@ export function flushMergedModels(){
 export const hourActStrength=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?0:smoothstep(0,1.2,s)*(1-smoothstep(len-1.8,len,s))}
 export const hourActTurn=(x,z,turns,len=12)=>{const s=since(x,z);return s<0||s>len?0:smoothstep(0,len,s)*turns*tau2}
 export const hourActSeconds=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?-1:s}
-export {gatherStillModel as hero,gatherMovingModel as mover} // forward

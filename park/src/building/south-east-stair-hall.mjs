@@ -1,10 +1,10 @@
 // South-east stair hall: the lobby between the Rail side, the Pond and the stair (x 35.5 to 39.9, z 9 to 12.4), and the
 // stairwell behind its door (z 0 to 9). Lines in the floor split at the compass: left to the stair, right to the Pond.
-import {LANDS} from '../style/lands.mjs'
 import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {hero} from '../lands/loop.mjs'
 import {starPlate} from '../core/star-plate.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#7dffe0', WARM='#ffd98a', PLUM='#3b2a6a', ROSE='#ff8fb8'
 const X0=35.6, X1=39.88, S=.4, N=8.88
 const line=(b,p,w,c,y=.012,glow=false)=>{for(let i=1;i<p.length;i++){const [ax,az]=p[i-1],[bx,bz]=p[i],l=Math.hypot(bx-ax,bz-az);b.box(w,.012,l+w*.6,(ax+bx)/2,Y+y,(az+bz)/2,{c,glow,ry:Math.atan2(bx-ax,bz-az)})}}
@@ -48,6 +48,6 @@ function stairs(b){
 }
 function shell(b){wall(b,X0,(N+S)/2,PI/2,N-S);wall(b,X1,(N+S)/2,-PI/2,N-S);wall(b,(X0+X1)/2,S,PI,X1-X0);wall(b,(X0+X1)/2,N,0,X1-X0,5.3,2.2)}
 export function buildSouthEastStairHall(){
- hero('South-east stair · floor','props0',floor);hero('South-east stair · walls','props0',shell);hero('South-east stair · steps','props0',stairs)
+ addStillModel('South-east stair · floor','props0',floor);addStillModel('South-east stair · walls','props0',shell);addStillModel('South-east stair · steps','props0',stairs)
  ctx.group('props0');ctx.sign('THE SEVENTH BOAT',37.74,Y+4.86,S+.14,1.3,.14,'#0a3138',PI,'#ffe39a')
 }

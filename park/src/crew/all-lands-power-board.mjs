@@ -1,10 +1,10 @@
 // The all-lands board: one lever for every land, laid out under a painted mountain. The opening shift starts here and
 // wakes the park from the ground up. Built from the same parts as the switch each land has on its own wall.
 import {fit} from '../style/walls.mjs'
-import {LANDS} from '../style/lands.mjs'
-import {crest} from '../props/guest-amenities.mjs'
 import {board} from '../style/signage.mjs'
 import {mix,PI} from '../core/prop-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {crest} from '../style/crests.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',STEEL='#b7bfc7',WARM='#fff0c8'
 const ROWS=[['under','crew','star','tide','pipe'],['dig','yard','orchard','market','clock'],['collect','midway','paper','cloud']]
 const NAMES={under:'Tunnels',crew:'Crew',star:'Star Post',tide:'Lagoon',pipe:'Sluice',dig:'Dig',yard:'Yard',orchard:'Orchard',market:'Market',clock:'Clocks',collect:'Vault',midway:'Midway',paper:'Paper',cloud:'Cloud'}

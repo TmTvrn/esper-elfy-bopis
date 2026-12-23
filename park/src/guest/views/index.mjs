@@ -1,9 +1,9 @@
 // All views of the park, by id. Call this after the regions are set: a camera follows the room it looks at.
-import {D} from '../../core/plans.mjs'
 import {movePoint} from '../../core/relocation.mjs'
 import {modelledViews} from './modelled-views.mjs'
 import {presentViews,reaimed} from './present-views.mjs'
 import {levels} from './tours.mjs'
+import {default as D} from '../../../data/modelled-rooms.json'
 
 // One cutaway from above for each level.
 const deckViews=()=>Object.fromEntries(Object.entries(levels).map(([k,name])=>{

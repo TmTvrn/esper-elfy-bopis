@@ -1,7 +1,8 @@
 // Orchard station: the leaf canopy on fluted columns, with lantern fruits.
-import {cos,sin,tau} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {addScaled} from '../../core/points.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildStationCanopy({line,loft,tri,quad,brass,gem,tdisc,leaf,shade,mul,gold,fhoop,band,tquad}){
  // ---- HANGING ORCHARD CANOPY: FLUTED COLUMNS, BOTANICAL CAPITALS, LEAF ARCHES & LANTERN FRUITS ----

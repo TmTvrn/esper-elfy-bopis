@@ -2,10 +2,10 @@
 // small guests, a bell to call with; on top the card, stickers and ribbon; behind it an alcove for each size of order.
 // Also the seat corner by the door arch, and the picture on the back of the first toy shelf.
 import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
-import {hero} from '../loop.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const Y=.08, MINT='#5cf0e4', ROSE='#ff5c8a', PLUM='#4a3a72'
 const GIFT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a','#5b7cff']
 // A parcel standing on y, with ribbon and bow.
@@ -99,7 +99,7 @@ function fleet(b){
  })
 }
 export function buildPickupCounter(){
- hero('Pickup · lane rail','props0',rail);hero('Pickup · counter things','props0',counter);hero('Pickup · size alcoves','props0',alcoves);hero('Pickup · try it table','props0',tryit);hero('Star Post · seat corner','props0',corner);hero('Keel · wash stand back','props0',washback);hero('Keel · the fleet','props0',fleet)
+ addStillModel('Pickup · lane rail','props0',rail);addStillModel('Pickup · counter things','props0',counter);addStillModel('Pickup · size alcoves','props0',alcoves);addStillModel('Pickup · try it table','props0',tryit);addStillModel('Star Post · seat corner','props0',corner);addStillModel('Keel · wash stand back','props0',washback);addStillModel('Keel · the fleet','props0',fleet)
  ctx.group('props0');const {sign}=ctx
  for(const [x,a] of [[5.435,-PI/2],[5.665,PI/2]]){sign('NOW CALLING',x,Y+2.16,3.45,.78,.14,'#17122e',a,'#8ff5d8');sign('4471',x,Y+1.82,3.45,.7,.3,'#17122e',a,'#ffe39a')}
  ;['S','M','L','XL'].forEach((t,i)=>sign(t,10.965,Y+2.16,4.815-i*1.01,.2,.15,'#fff2d4',-PI/2,'#1b1633'))

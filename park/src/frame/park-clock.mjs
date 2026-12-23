@@ -1,7 +1,7 @@
 // Everything that moves runs on one clock. ?still holds it at zero for captures and proofs.
-import {STILL} from './core/page-options.mjs'
-import {run} from './core/clock.mjs'
-import {skyTime} from './render/sky.mjs'
+import {STILL} from '../core/page-options.mjs'
+import {run} from '../core/clock.mjs'
+import {skyTime} from '../render/sky.mjs'
 
 export function makeParkClock({cam,view,lighting}){
  const button=document.getElementById('motion')

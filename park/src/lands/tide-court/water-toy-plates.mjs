@@ -1,8 +1,9 @@
 // Canvas plates of the lagoon water toys: emblem, Slime Division logo, headers and tank decals.
 import * as T from 'three'
 import {requestRedraw} from '../../core/redraw.mjs'
-import {tau,cos,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {roundedRectPath} from '../../core/canvas.mjs'
+import {tau} from '../../core/math.mjs'
 
 // ---- canvas plates ------------------------------------------------------------------------------------------------
 const mats=new Map()

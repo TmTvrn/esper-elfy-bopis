@@ -1,7 +1,7 @@
 // What the guest page asks of the park's plan: which land or room a point is in, where the spring and the train stops are.
 import * as T from 'three'
-import {LANDS} from '../style/lands.mjs'
 import {edgeDistance,insidePolygon,polygonArea} from '../core/polygon.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 export const FLOORS=['0','1','2','B','G']
 export const inBox=([x,z,w,d],u,v,pad=0)=>u>=x-pad&&u<=x+w+pad&&v>=z-pad&&v<=z+d+pad

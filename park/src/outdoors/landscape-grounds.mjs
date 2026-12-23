@@ -1,8 +1,8 @@
 // Outdoor grounds furniture (lamps, seats, bins, kerbs, bridge, tram stop) and the drive-up pickup bays.
-import {define,mix,PI,tau,sin,cos,shade as hood} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
+import {define,mix,PI,tau,sin,cos,shade} from '../core/prop-kit.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {rng,disc,hring,rod,curl,gem,crystal,star,two,cloth,leaf} from './landscape-shapes.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const O=LANDS.orchard
 
@@ -12,7 +12,7 @@ const HOLE='#140e1e', MARK=['#39d8e6','#ffd24a','#8fdc4c']
 
 const G=OUT.gold,B=OUT.bronze
 const lantern=(b,x,y,z,s=1,c=OUT.glow)=>{ // hangs below (x,y,z): a closed flower, the light deep inside
- hood(b,x,y,z,[[.23*s,-.5*s],[.19*s,-.24*s],[.03*s,-.02*s]],[OUT.pink,OUT.plum],c,{n:8,up:-.18*s,r:.08*s});hring(b,.23*s,.016*s,x,y-.5*s,z,{c:G,n:8})
+ shade(b,x,y,z,[[.23*s,-.5*s],[.19*s,-.24*s],[.03*s,-.02*s]],[OUT.pink,OUT.plum],c,{n:8,up:-.18*s,r:.08*s});hring(b,.23*s,.016*s,x,y-.5*s,z,{c:G,n:8})
  for(let i=0;i<4;i++){const a=PI/4+i*PI/2;leaf(b,[x+cos(a)*.18*s,y-.36*s,z+sin(a)*.18*s],[x+cos(a)*.33*s,y-.66*s,z+sin(a)*.33*s],.1*s,OUT.pink,0)}}
 define('lamp_out',b=>{b.lathe([[.3,0],[.3,.12],[.2,.18],[.17,.5],[.09,.62]],0,0,0,{n:8,c:[OUT.dark,OUT.plum]});hring(b,.29,.03,0,.13,0,{c:G,n:8});hring(b,.17,.03,0,.5,0,{c:G,n:8})
  b.cyl(.085,3.9,0,2.5,0,{r2:.06,n:8,c:OUT.teal});for(const y of [1.2,3.3,4.45])hring(b,.09,.026,0,y,0,{c:G,n:8})

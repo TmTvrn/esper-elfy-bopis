@@ -2,14 +2,14 @@
 import {fit} from '../../style/walls.mjs'
 import {CREAM,INK,E_,NAVY,BLUE,STEEL,STEEL2,ORANGE,POP,WARM,RED,WOOD2,WOOD,W_,rnd,RED2} from '../street-kit.mjs'
 import {PI,sin,cos,geometry,solid,tau,mix,define} from '../../core/prop-kit.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {board} from '../../style/signage.mjs'
-import {crest} from '../../props/guest-amenities.mjs'
 import * as T from 'three'
 import {V,ctx} from '../../core/scene-context.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {liquid} from '../../render/water.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {crest} from '../../style/crests.mjs'
 
 // ---- East street, x 34..40, z 18..42: cart lane and footpath, and three windows into the workshops behind the wall.
 define('lid_pair',b=>{for(const s of[-1,1])b.lathe([[.37,0],[.345,.14],[.22,.31],[.001,.37]],s*.52,0,0,{c:['#6b3f9a','#8f5fc4'],n:12})},{ground:false})

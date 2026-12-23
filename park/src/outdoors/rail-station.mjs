@@ -215,4 +215,3 @@ export function buildRailStation(){
  for(let x=43;x<60;x+=1.9)place(pick(['shrub_a','shrub_b','boulder_b'],x,11),'out',x,0,52.8+randomAt2(x)*1.6,randomAt2(x,12)*6,.7+randomAt2(x,13)*.5)
  for(const z of [23,27.5,39.5,47.5])place('tuft','out',59.2+randomAt2(z)*.4,0,z,z,1.2)
 }
-export {buildRailStation as rail} // forward

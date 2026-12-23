@@ -13,7 +13,7 @@ import {buildTerraceStonework} from './terrace-stonework.mjs'
 import {buildDockFieldCarts} from '../../props/dock-field-carts.mjs'
 import {buildPlatformEdges} from '../../props/platform-edges.mjs'
 
-export default function buildDriftingTerrace(){
+export function buildDriftingTerrace(){
  const {put,box,beam,tube,sign,group}=ctx
  const add=(name,m)=>{ctx.groups[name].add(m)}
 

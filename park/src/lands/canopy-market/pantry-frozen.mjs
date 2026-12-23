@@ -2,7 +2,8 @@
 import {coldCase} from './pantry-coolers.mjs'
 import {BRASS,ICE,PI,IVORY,W,INK,PLUM,TEAL,COPPER} from '../../merchandise/pack-printing.mjs'
 import * as T from 'three'
-import {cos,sin,tau} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 // ---- Ghost Cream freezer (Products #14): white packaging, the ghost, a spiral lid over the swirl -------------------
 export function ghost(F,B){

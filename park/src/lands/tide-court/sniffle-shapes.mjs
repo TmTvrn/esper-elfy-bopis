@@ -1,6 +1,7 @@
 // Shapes the Sniffle cabinet is cut from: lathes, cut-outs, bent strips and the lit liner.
-import {ctx,V,tau,cos,sin} from '../../core/scene-context.mjs'
+import {ctx,V,cos,sin} from '../../core/scene-context.mjs'
 import * as T from 'three'
+import {tau} from '../../core/math.mjs'
 
 export function sniffleShapes(){
  const floor=ctx.D.levels['0']+.08, group=ctx.group('details0')

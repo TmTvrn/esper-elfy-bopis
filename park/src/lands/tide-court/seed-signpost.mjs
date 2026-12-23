@@ -1,5 +1,6 @@
 // The Seed Court signpost and map totem.
-import {tau,cos,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildSeedSignpost({face,lathe,ink,deepPlum,gold,mint,aqua,jade,quad,tri,bronze,sun,useLift,sides,bevelLeaf,leaf,gem,star,cream,plate,line,wine,rose,berry,plum,disc,skiff,amber,finish}){
 

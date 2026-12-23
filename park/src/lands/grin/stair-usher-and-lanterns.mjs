@@ -1,8 +1,9 @@
 // Beside the Grin stair: the ticket press, the paper usher on its drum, and the soffit lanterns and bunting.
 import {pi,brass,lemon,copper,both,gold,plum,ivory,mint,sea,jade,hot,silk,rose,berry,iris,navy,offset,dark,mix} from './stair-front-palette.mjs'
-import {cos,sin,tau} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
 import {addScaled} from '../../core/points.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildStairUsherAndLanterns({local,box,jewel,wire,turned,edge,tri,quad,bellEmblem,bell,star,shade,flush,fit,lantern}){
 

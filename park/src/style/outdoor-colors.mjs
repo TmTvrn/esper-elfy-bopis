@@ -1,5 +1,5 @@
 // The colors of the outdoors: rock, planting, water and grounds furniture, with metal and wood from the land styles.
-import {LANDS} from './lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const S=LANDS.star, O=LANDS.orchard
 export const OUT={

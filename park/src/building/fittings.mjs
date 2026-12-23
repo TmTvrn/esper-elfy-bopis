@@ -1,17 +1,17 @@
 // Fit-out is intentionally abstract. Never sample research images or infer art clearance.
-import {washstand,guestSuite} from '../props/washroom-fixtures.mjs'
+import {buildWashstand,buildGuestCareRoom} from '../props/washroom-fixtures.mjs'
 import {twoPlayer,gameNight,tumbleYard} from '../props/play-table-demos.mjs'
 import {stockShelves} from '../merchandise/shelf-fill.mjs'
-import {ctx,C} from '../core/scene-context.mjs'
+import {ctx} from '../core/scene-context.mjs'
 import {ink,ivory,brass,seats} from './fittings/shared.mjs'
-export {seats} from './fittings/shared.mjs'
 import {bubbleVilla} from './fittings/bubble-villa.mjs'
-import {D} from '../core/plans.mjs'
 import {checkout} from './fittings/checkouts.mjs'
 import {scenic} from './fittings/overhead.mjs'
 import {shelve} from './fittings/shelf-runs.mjs'
+import {C} from '../core/planting.mjs'
+import {default as D} from '../../data/modelled-rooms.json'
 
-export function fit(){
+export function buildFittings(){
  const {box,pad,put,beam,sign,group}=ctx
  let runs=0,count=0
  for(const item of D.items){
@@ -104,7 +104,7 @@ export function fit(){
        }
        put('round',u,y+.36,z+.6,.38,.28,.5,ivory)
     }
-    if(k==='basins')washstand(b,y,l)
+    if(k==='basins')buildWashstand(b,y,l)
     if(k==='locker'){
        // the bank of sixty stands in two halves, one by the court and one by the Rail door
        if(tag==='60')for(const i of [0,1])pad([x+i*w/2,z,w/2,d],y,h,ink);else pad(b,y,h,ink)
@@ -126,7 +126,7 @@ export function fit(){
        put('round',u,y+1.36,z+d,.98,.88,.09,'#283760')
        put('band',u,y+1.36,z+d,.98,.88,.09,'#88ccdd',0,0,0,true)
     }
-    if(k==='suite'&&tag!=='Showers')guestSuite(b,y,h,tag)
+    if(k==='suite'&&tag!=='Showers')buildGuestCareRoom(b,y,h,tag)
     // dock.mjs supplies the intake worktops. The previous blocks engulfed the cartons.
     if(k==='prep'&&l==='0'&&['Reject','Unpack','Inspection'].includes(tag))continue
     if(k==='prep'||k==='compactor'){

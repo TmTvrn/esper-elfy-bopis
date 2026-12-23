@@ -1,7 +1,7 @@
 // One plant grows up through the building (guide: the seedling). Every land has it in a different pot: a sprout in the
 // Underway, a bush on the Station and the Loop, a young tree in the Attic. Same leaves and same glowing bud everywhere.
-import {LANDS} from '../style/lands.mjs'
 import {define,PI,sin,cos} from '../core/prop-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const LEAF=['#3f9d6c','#63c08a','#8fdc9c'],STEM='#6b4a34',BUD='#ffe27a',SOIL='#3a2a22'
 // land: [stage 0..3, pot]. A pot is a side profile [radius, height] turned round n sides.

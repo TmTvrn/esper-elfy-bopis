@@ -1,5 +1,4 @@
 // The building itself: decks, columns, outer walls and the plain furniture of the modelled plan.
-import {D,P} from '../core/plans.mjs'
 import {deck} from './deck-slabs.mjs'
 import {crest,skyline,glass} from './roofline.mjs'
 import {C,plant} from '../core/planting.mjs'
@@ -7,9 +6,11 @@ import {cutRects} from '../core/rectangles.mjs'
 import {bohShell} from './crew-buildings.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {lightness} from '../core/colors.mjs'
+import {default as D} from '../../data/modelled-rooms.json'
+import {default as P} from '../../data/layout.json'
 const {sin}=Math
 
-export function structure(){
+export function buildStructure(){
  const {group,pad,box,sign,put,beam}=ctx
  for(const l of Object.keys(D.floors)){
     ctx.plan=true;deck(l);ctx.plan=false

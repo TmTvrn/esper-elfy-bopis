@@ -1,13 +1,13 @@
 // What you walk towards in Pipe Row: the great clean-water gauge on the lift housing, tall on the Lagoon side and a second
 // dial over the filter wheel. Also the quiet corner of the Pond's family room, and what guest care can do for you, in pictures.
 import * as T from 'three'
-import {LANDS} from '../../style/lands.mjs'
 import {builder,solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero} from '../loop.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const Y=.08, [CU,DK]=LANDS.pipe.metal, PALE=mix(CU,'#ffffff',.3), INK='#1b1633', CREAM='#fff2d4', GOO='#b4f53a', JADE='#3fd6a4', AQUA='#5cf0e4', WARM='#ffe39a', RED='#e8482f', ROSE='#ff5c8a', [SM]=LANDS.star.metal
 const FROM=-2.2, SWEEP=4.4   // the needle runs from lower left over the top to lower right
 const on=(r,t)=>{const a=FROM+SWEEP*t;return [r*sin(a),r*cos(a)]}
@@ -99,10 +99,10 @@ function marks(b){
   b.at(-.4,-.02,-.05,0,()=>{b.ring(.075,.013,0,-.06,0,{c:CREAM,n:14,m:4});b.bar([[-.07,.12,0],[-.05,.0,0],[.06,0,0],[.09,-.1,0]],.014,{c:'#ffcf3a',n:4,glow:true});b.ring(.024,.01,.1,-.11,0,{c:CREAM,n:8,m:4})})})
 }
 export function buildWaterGauges(){
- hero('Pipe Row · great gauge','props0',tall);hero('Pipe Row · dial over the wheel','props0',over);needles()
- hero('Pond · family room','props0',family);hero('Care · picture signs','props0',marks)
+ addStillModel('Pipe Row · great gauge','props0',tall);addStillModel('Pipe Row · dial over the wheel','props0',over);needles()
+ addStillModel('Pond · family room','props0',family);addStillModel('Care · picture signs','props0',marks)
  ctx.group('props0');const {sign}=ctx
- hero('Star Post · show board','props0',showBoard)
+ addStillModel('Star Post · show board','props0',showBoard)
  sign('ON THE HOUR',-10.9,Y+.86,11.725,.72,.13,'#1b1633',PI,'#ffe39a');sign('TURN OF THE TIDE',-10.9,Y+1.82,11.725,.76,.13,'#1b1633',PI,'#9dfff0')
  sign('CLEAN WATER',-22.4,Y+2.72,31.62,.9,.17,'#12302e',PI,'#d8fff0')
  sign('RETURNS',9.28,Y+.6,7.99,.74,.2,'#0d4a54',PI,'#fff2d4');sign('STROLLERS AND CHAIRS',10.7,Y+.6,7.99,.98,.17,'#0d4a54',PI,'#fff2d4')

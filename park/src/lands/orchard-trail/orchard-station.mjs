@@ -125,4 +125,3 @@ export function buildOrchardStation(){
  tmesh.name='TREE / glass cloches, headlamp halos and sunlit shafts'
  site.add(tmesh)
 }
-export {buildOrchardStation as treeStation} // forward

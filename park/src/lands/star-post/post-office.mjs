@@ -3,9 +3,9 @@ import {starPlate} from '../../core/star-plate.mjs'
 import * as T from 'three'
 import {builder,solid,lit,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {every} from '../../core/clock.mjs'
-import {hero} from '../loop.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const Y=.08, MINT='#5cf0e4', ROSE='#ff5c8a'
 
 function payPoint(b,low){
@@ -165,7 +165,7 @@ function parcels(){
  })
 }
 export function buildPostOffice(){
- hero('Post Office · self pay','props0',ring);hero('Post Office · send home','props0',sendHome);hero('Collect · walls and hatch','props0',collect);parcels()
+ addStillModel('Post Office · self pay','props0',ring);addStillModel('Post Office · send home','props0',sendHome);addStillModel('Collect · walls and hatch','props0',collect);parcels()
  ctx.group('props0');const {sign}=ctx
  sign('SEND IT HOME',-16.3,Y+2.8,14.85,2.9,.28,'#1b1633',0,'#ffe39a')
  sign('YOUR ORDERS',8.53,Y+3.72,3.7,2.5,.5,'#0a3138',-PI/2,'#ffe39a')

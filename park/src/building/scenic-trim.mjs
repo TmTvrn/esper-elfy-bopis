@@ -2,7 +2,8 @@
 // Facet colours and highlights are baked into one opaque draw per pocket.
 import {facetBatch} from '../core/facet-batch.mjs'
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../core/scene-context.mjs'
+import {ctx,cos,sin} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 const brass='#ec923c',gold='#ffd46b',cream='#fff2c4',bronze='#934634',ink='#352040'
 const garnet='#891b4b',pink='#ff5c89',jade='#137877',mint='#7df0cc'
@@ -286,7 +287,7 @@ function pond({wire,facet,gem,tri}){
  }
 }
 
-export function scenicTrim(){
+export function buildScenicTrim(){
  pocket(1,'Listening Room · fluted root collar',resonator)
  pocket(2,'Calyx · garnet tiara',tiara)
  pocket(2,'Pellune · sleepy sprout mobiles',dreamers)

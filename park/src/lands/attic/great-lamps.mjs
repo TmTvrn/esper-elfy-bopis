@@ -3,8 +3,9 @@
 import {ctx} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
-import {hash,lerp} from '../../building/spring.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
+import {lerp} from '../../core/curves.mjs'
 const F=12.08,GOLD='#e8ae48',PALE='#ffe3a6',BARK='#6b4126'
 const both=(b,P,Q,R,o)=>{b.tri(P,Q,R,o);b.tri(P,R,Q,o)}
 const thread=(b,x,y,z,top)=>b.bar([[x,y,z],[x,top,z]],.014,{c:GOLD,n:4,smooth:false})
@@ -21,7 +22,7 @@ function moon(b){
    b.bar([[-1.16,.2,s*.27],[-1.0,.09,s*.335],[-.82,.16,s*.32]],.024,{c:'#6a3a78',n:4});for(let i=0;i<3;i++)b.bar([[-1.1+.11*i,.12-.02*(i===1),s*.32],[-1.14+.12*i,.0,s*.36]],.014,{c:'#6a3a78',n:3,smooth:false})
    b.bar([[-1.02,-.36,s*.3],[-.88,-.43,s*.31],[-.76,-.34,s*.29]],.022,{c:'#b0486a',n:4});b.ball(.11,-1.14,-.2,s*.26,{c:'#ff9a8a',glow:true,s:[1.2,.7,.4]})}
   for(const [x,y,z,r] of [[-.75,-1.36,.1,.4],[-.25,-1.5,-.12,.5],[.35,-1.42,.1,.42],[.72,-1.5,-.06,.27],[-1.12,-1.46,-.05,.27]])b.ball(r,x,y,z,{c:['#8f7bd8','#e4d8ff'],glow:true,s:[1.15,.72,.8],detail:1})
-  for(let i=0;i<7;i++){const x=-.35+i*.26,l=.4+.55*hash(i,3)+.1*(i%3);b.bar([[x,.95-.12*i,0],[x,.95-.12*i-l,0]],.008,{c:GOLD,n:3,smooth:false});b.ball(.075+.03*(i%2),x,.9-.12*i-l,0,{c:i%2?'#9fe6ff':'#fff2c8',gem:true,glow:true,s:[1,1.5,.6]})}
+  for(let i=0;i<7;i++){const x=-.35+i*.26,l=.4+.55*randomAt2Offset(i,3)+.1*(i%3);b.bar([[x,.95-.12*i,0],[x,.95-.12*i-l,0]],.008,{c:GOLD,n:3,smooth:false});b.ball(.075+.03*(i%2),x,.9-.12*i-l,0,{c:i%2?'#9fe6ff':'#fff2c8',gem:true,glow:true,s:[1,1.5,.6]})}
   for(const x of [-.6,.45])thread(b,x,x<0?1.28:1.34,0,2.0)
  })
 }
@@ -48,7 +49,7 @@ function blossom(b){
   const petal=(a,W,pts,c0,c1)=>{for(let k=0;k<pts.length-1;k++){const P=(j,s)=>{const [r,y,w]=pts[j],q=s*w*W;return [r*cos(a)-q*sin(a),y-Math.abs(s)*.1*w,r*sin(a)+q*cos(a)]},t=k/(pts.length-1),c=mix(c0,c1,t+.1);for(const s of [-1,1]){const o={c:s>0?c:mix(c,'#fff0d0',.08),glow:true};both(b,P(k,0),P(k,s),P(k+1,s),o);both(b,P(k,0),P(k+1,s),P(k+1,0),o)}}}
   for(let i=0;i<8;i++)petal(tau*i/8,.46,[[.18,.75,.35],[.75,.5,.9],[1.35,.02,1],[1.78,-.42,.5],[1.95,-.62,.04]],'#d42f68','#f28a62')
   for(let i=0;i<6;i++)petal(tau*(i+.5)/6,.34,[[.12,.5,.4],[.5,.2,.9],[.9,-.22,.8],[1.12,-.6,.05]],'#e0683a','#ffc862')
-  for(let i=0;i<9;i++){const a=tau*i/8,r=i<8?.34:0,l=.3+.32*hash(i,5);b.bar([[r*.6*cos(a),.2,r*.6*sin(a)],[r*cos(a),-.35-l,r*sin(a)]],.012,{c:'#ffd98c',n:3,smooth:false});b.lathe([[0,-.14],[.09,-.04],[.06,.1],[0,.13]],r*cos(a),-.42-l,r*sin(a),{n:6,c:['#ffc24a','#fff6d0'],glow:true})}
+  for(let i=0;i<9;i++){const a=tau*i/8,r=i<8?.34:0,l=.3+.32*randomAt2Offset(i,5);b.bar([[r*.6*cos(a),.2,r*.6*sin(a)],[r*cos(a),-.35-l,r*sin(a)]],.012,{c:'#ffd98c',n:3,smooth:false});b.lathe([[0,-.14],[.09,-.04],[.06,.1],[0,.13]],r*cos(a),-.42-l,r*sin(a),{n:6,c:['#ffc24a','#fff6d0'],glow:true})}
   b.lathe([[.42,.66],[.34,.92],[.1,1.12],[.05,1.3]],0,0,0,{n:8,c:['#2a8f74','#5fbf6e']});for(let i=0;i<5;i++){const a=tau*i/5+.3;both(b,[.2*cos(a),.95,.2*sin(a)],[.9*cos(a-.22),1.02,.9*sin(a-.22)],[1.5*cos(a),.72,1.5*sin(a)],{c:'#2f9a68'});both(b,[.2*cos(a),.95,.2*sin(a)],[1.5*cos(a),.72,1.5*sin(a)],[.9*cos(a+.22),1.02,.9*sin(a+.22)],{c:'#5fbf6e'})}
   b.bar([[0,1.25,0],[.12,1.7,.05],[0,2.5,0]],.05,{c:BARK,n:5})
  })
@@ -73,7 +74,7 @@ function lowDoor(b){
   const w=.3,a=[[-w,0],[-w,.42],[-w*.7,.6],[0,.7],[w*.7,.6],[w,.42],[w,0]],o=[[-.44,0],[-.44,.55],[-.3,.78],[0,.9],[.3,.78],[.44,.55],[.44,0]]
   for(let i=0;i<6;i++){const P=q=>[...q,-.2];both(b,P(a[i]),P(o[i]),P(o[i+1]),{c:i%2?'#f7ead0':'#ffd9b8'});both(b,P(a[i]),P(o[i+1]),P(a[i+1]),{c:i%2?'#ffe9cc':'#f2c8a0'});const O=(q,z)=>[...q,z];both(b,O(o[i],-.2),O(o[i],.1),O(o[i+1],.1),{c:'#a8364f'});both(b,O(o[i],-.2),O(o[i+1],.1),O(o[i+1],-.2),{c:'#c9485c'})}
   b.bar(a.map(q=>[...q,-.21]),.014,{c:GOLD,n:4,smooth:false});b.box(.6,.7,.01,0,.35,.09,{c:['#ff9a6a','#4a3a9c'],glow:true})
-  for(let j=0;j<3;j++){const z=.06-j*.07;for(let i=0;i<4-j;i++){const x=-.24+j*.05+i*(.17-.0*j),h=.44-.12*j+.07*hash(i,j+4),c=['#5a4aa8','#c9547f','#f2c867'][j];b.box(.12,h,.012,x,h/2,z,{c});both(b,[x-.08,h,z],[x+.08,h,z],[x,h+.09,z],{c:mix(c,'#fff2d8',.3)});for(let k=0;k<2;k++)b.box(.028,.04,.006,x-.025+k*.05,h-.09-.03*(k*i%2),z-.01,{c:'#fff0a8',glow:true})}}
+  for(let j=0;j<3;j++){const z=.06-j*.07;for(let i=0;i<4-j;i++){const x=-.24+j*.05+i*(.17-.0*j),h=.44-.12*j+.07*randomAt2Offset(i,j+4),c=['#5a4aa8','#c9547f','#f2c867'][j];b.box(.12,h,.012,x,h/2,z,{c});both(b,[x-.08,h,z],[x+.08,h,z],[x,h+.09,z],{c:mix(c,'#fff2d8',.3)});for(let k=0;k<2;k++)b.box(.028,.04,.006,x-.025+k*.05,h-.09-.03*(k*i%2),z-.01,{c:'#fff0a8',glow:true})}}
   // the door stands open; the owner waves from the step, and has dropped a ticket on the lane
   both(b,[w,0,-.2],[w,.44,-.2],[w+.12,.44,-.44],{c:'#38a8b0'});both(b,[w,0,-.2],[w+.12,.44,-.44],[w+.12,0,-.44],{c:'#2a8f97'});b.ball(.015,w+.1,.22,-.42,{c:GOLD,gem:true})
   b.box(.66,.04,.16,0,.02,-.28,{c:'#a8364f'});b.lathe([[.055,0],[.04,.09],[.0,.13]],-.12,.04,-.27,{n:5,c:['#e8583c','#ffb07a']});b.ball(.045,-.12,.19,-.27,{c:'#fff6e0',detail:0});for(const s of [-1,1])b.ball(.009,-.12+s*.017,.195,-.314,{c:'#24163c',gem:true});b.bar([[-.08,.12,-.28],[-.03,.19,-.29]],.008,{c:'#fff6e0',n:3,smooth:false});both(b,[-.19,.22,-.27],[-.05,.22,-.27],[-.12,.31,-.27],{c:'#38a8b0'})
@@ -84,7 +85,7 @@ function lowDoor(b){
 function burrow(b){
  b.at(16.12,F,14.2,PI/2,()=>{
   const n=10,R=.36,Y=.4,q=(a,r,z)=>[r*cos(a),Math.max(0,Y+r*sin(a)),z]
-  for(let i=0;i<n;i++){const a=tau*i/n,e=tau*(i+1)/n,w=.55+.12*hash(i,2),v=.55+.12*hash((i+1)%n,2);both(b,q(a,R,-.12),q(a,w,-.02),q(e,v,-.02),{c:i%2?'#7a5238':'#8f6444'});both(b,q(a,R,-.12),q(e,v,-.02),q(e,R,-.12),{c:i%2?'#96603a':'#a5764f'});both(b,q(a,R,-.12),q(e,R,-.12),q(e,R,.3),{c:'#4a2a30'});both(b,q(a,R,-.12),q(e,R,.3),q(a,R,.3),{c:'#5a3340'});both(b,q(a,w,-.02),q(e,v,-.02),q(a,w+.05,.4),{c:'#5a4030'});both(b,q(e,v,-.02),q(e,v+.05,.4),q(a,w+.05,.4),{c:'#4f382c'})}
+  for(let i=0;i<n;i++){const a=tau*i/n,e=tau*(i+1)/n,w=.55+.12*randomAt2Offset(i,2),v=.55+.12*randomAt2Offset((i+1)%n,2);both(b,q(a,R,-.12),q(a,w,-.02),q(e,v,-.02),{c:i%2?'#7a5238':'#8f6444'});both(b,q(a,R,-.12),q(e,v,-.02),q(e,R,-.12),{c:i%2?'#96603a':'#a5764f'});both(b,q(a,R,-.12),q(e,R,-.12),q(e,R,.3),{c:'#4a2a30'});both(b,q(a,R,-.12),q(e,R,.3),q(a,R,.3),{c:'#5a3340'});both(b,q(a,w,-.02),q(e,v,-.02),q(a,w+.05,.4),{c:'#5a4030'});both(b,q(e,v,-.02),q(e,v+.05,.4),q(a,w+.05,.4),{c:'#4f382c'})}
   b.cyl(R,.02,0,Y,.3,{c:'#ffb45a',glow:true,rx:PI/2,n:10});b.bar(Array.from({length:11},(_,i)=>q(tau*i/10,R,-.135)),.016,{c:GOLD,n:4,smooth:false})
   b.box(.6,.03,.34,0,.1,.06,{c:'#8a5238'});b.box(.3,.02,.14,0,.24,.1,{c:'#c98a4c'});for(const s of [-1,1])b.box(.02,.13,.12,s*.12,.17,.1,{c:BARK})
   for(const [x,c,k] of [[-.19,'#8fc65a',0],[.2,'#ff9d6c',1]]){b.lathe([[.05,0],[.075,.06],[.05,.16],[0,.19]],x,.115,.02,{n:6,c:[mix(c,'#3a5a2a',.3),c]});b.ball(.06,x,.33,.02,{c,detail:1});for(const s of [-1,1])b.ball(.019,x+s*.026,.34,-.038,{c:'#fff8e0',glow:true,detail:0});for(const s of [-1,1])b.ball(.009,x+s*.026,.34,-.056,{c:'#2a163e',gem:true});both(b,[x,.38,.02],[x+.09,.45,.0],[x+.02,.49,.02],{c:'#5fbf6e'})}
@@ -93,7 +94,7 @@ function burrow(b){
   for(const [x,h,c] of [[-.62,.2,'#ff7f8f'],[-.74,.13,'#ffb35c'],[.6,.16,'#ffb35c'],[.72,.24,'#ff7f8f']]){b.cyl(.025,h,x,h/2,-.06,{c:'#ffe9cc',n:5});b.lathe([[.0,-.01],[.1,0],[.07,.06],[0,.09]],x,h,-.06,{n:7,c:[mix(c,'#fff',.4),c],glow:h>.18})}
  })
 }
-export function evening(){
+export function buildGreatLamps(){
  const b=builder();moon(b);dragonet(b);blossom(b);addTopFloorMeshes(b,'evening lamps')
  const l=builder();napDrawer(l);lowDoor(l);burrow(l);addTopFloorMeshes(l,'low finds');ctx.group('trail2')
  ctx.sign('Mind the nap',-34.72,F+.545,36.36+.235,.42,.07,'#3a2560',PI,'#ffe9b0')

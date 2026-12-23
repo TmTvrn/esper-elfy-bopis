@@ -3,13 +3,13 @@ import {Stroll,grounds} from '../stroll.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {world as make,data} from './load.mjs'
+import {world,data} from './load.mjs'
 import {audit,rampY,shelfPlaces} from '../work-floor.mjs'
 import {Shift} from '../shift.mjs'
 import {Race} from '../flashfold-race.mjs'
 import {Bot,playOut} from '../bot.mjs'
 import {products} from '../../../../tools/make-products.mjs'
-const W=make(),DT=1/60
+const W=world(),DT=1/60
 const until=(s,b,f,limit=60*400)=>{for(let i=0;i<limit&&!f();i++)s.step(DT,b.input(DT));assert.ok(f(),'did not get there: '+s.want().text)}
 const solo=s=>{s.clockIn();s.agenda.length=s.waves.length=0;s.order(2,true);s.step(DT,{})} // one order and nothing else
 
@@ -102,11 +102,11 @@ test('full shifts finish, repeat exactly and never lose a unit',()=>{
 test('jobs written in the plan become work, and a bad one is only listed',()=>{
  const d=data(),[x,z]=W.of('department').find(q=>q.l==='0').stand
  d.layout.jobs=[...(d.layout.jobs||[]),{kind:'juggle',level:'0',x,z,ang:Math.PI,note:'Juggle the display'},{kind:'fill',level:'0',x:900,z:900,ang:0,note:'Nowhere'}]
- const w=make({...d}),k=w.of('task').find(s=>s.word==='juggle');assert.ok(k);assert.ok(w.notes.some(n=>/900/.test(n)))
+ const w=world({...d}),k=w.of('task').find(s=>s.word==='juggle');assert.ok(k);assert.ok(w.notes.some(n=>/900/.test(n)))
  const s=new Shift(w,{seed:4}),b=new Bot(s);s.clockIn();s.agenda.length=s.waves.length=0;s.step(DT,{});const old=w.of;w.of=q=>q==='task'?[k]:old.call(w,q);s.chore();until(s,b,()=>s.stats.chores===1);w.of=old
 })
 test('a free walk rides the lifts and the train, and leaves by the gate',()=>{
- const D=data().layout,w=make(),out=grounds(D,w),s=new Stroll(w,out,D),run=(t,i={})=>{for(let k=0;k<t*60;k++)s.step(1/60,i)}
+ const D=data().layout,w=world(),out=grounds(D,w),s=new Stroll(w,out,D),run=(t,i={})=>{for(let k=0;k<t*60;k++)s.step(1/60,i)}
  assert.ok(out.gate)
  const lift=w.links.find(k=>k.kind==='lift'&&!k.crew&&k.stops[0]&&k.stops[2]);s.go('0',...lift.stops[0]);s.use();if(s.choice)s.choose(s.choice.options.findIndex(o=>o.label==='Attic'));run(10);assert.equal(s.me.l,'2')
  for(const [stop,l,next] of [['RAIL','0','SKY'],['SKY','1','TREE'],['TREE','2','RAIL']]){const [a,b,c,d]=D.platforms[stop];s.go(l,(a+b)/2,(c+d)/2);assert.equal(s.stop(),stop);s.use(null);run(6);assert.equal(s.stop(),next)}
@@ -152,7 +152,7 @@ test('floor jobs have their own play: strokes, a ring, three packs, crates and a
 })
 
 test('every product goes to a pack that stands on a shelf, new ones too, and shut-in shelves are passed over',()=>{
- const products=data().products,w=make(),a=w.addresses[0],lost=products.find(p=>!w.addresses.some(q=>q.key===p.key))
+ const products=data().products,w=world(),a=w.addresses[0],lost=products.find(p=>!w.addresses.some(q=>q.key===p.key))
  const pack=(x,z)=>({level:a.l,run:'R',x:a.stand[0]+x,y:w.levels[a.l]+1,z:a.stand[1]+z,ang:0,id:'p'+x+z})
  const ask=products.slice(0,4).concat(lost||[]),missed=shelfPlaces(w,ask,k=>k===a.key||k===lost?.key?[pack(9999,0),pack(0,.95),pack(.3,.95)]:[])
  assert.equal(a.packs.length,2);assert.ok(Math.hypot(a.stand[0]-a.x,a.stand[1]-a.z)<1.8)
@@ -161,7 +161,7 @@ test('every product goes to a pack that stands on a shelf, new ones too, and shu
 })
 
 test('racks behind the staff doors are never the public shelf',()=>{
- const w=make(data()),a=w.addresses.find(a=>a.l==='0'&&a.zone),bin=w.addresses.find(b=>b.lane)?.lane,front=(x,z,ang,run)=>({level:'0',run,x,y:1,z,ang,id:run})
+ const w=world(data()),a=w.addresses.find(a=>a.l==='0'&&a.zone),bin=w.addresses.find(b=>b.lane)?.lane,front=(x,z,ang,run)=>({level:'0',run,x,y:1,z,ang,id:run})
  const ang=Math.atan2(bin.nx??0,-(bin.nz??1)),rack=front(bin.x,bin.z,ang,1),open=front(a.x,a.z,Math.atan2(a.nx,-a.nz),2)
  shelfPlaces(w,data().products.filter(p=>p.key===a.key),()=>[rack,open]);assert.notEqual(w.roomAt('0',a.x,a.z),'OPS');assert.ok(a.packs.every(p=>p.run===2))
 })

@@ -4,7 +4,7 @@ import {every} from '../core/clock.mjs'
 const Z=-28,sin=Math.sin
 /** How far the arm with the gift boat is raised, 0 to 1. Set by the act in attic-acts.mjs. */
 export const lift={arm:0}
-export function tideMotion(){
+export function runTidekeeper(){
  const all={};for(const o of ctx.group('spring').children)if(o.userData.moving)all[o.name]=[o,o.position.clone()]
  // shift from the still place, and turn about the spring's own axis
  const set=(n,x,y,a=0)=>{const q=all[n];if(!q)return;const [o,p]=q,c=Math.cos(a),s=sin(a),dx=p.x,dz=p.z-Z;o.position.set(dx*c+dz*s+x,p.y+y,Z-dx*s+dz*c);o.rotation.y=a}

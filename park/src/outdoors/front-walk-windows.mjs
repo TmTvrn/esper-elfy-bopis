@@ -1,7 +1,8 @@
 // Front walk: the two open shop windows in the rock beside the arch.
 import {addScaled} from '../core/points.mjs'
-import {cos,tau,sin} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
 import {pi,gold,honey,light,bronze,ink,deep,teal,mint,pearl,up,seams} from './front-walk-palette.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildFrontWalkWindows({oval,blade,pipe,cutBox,quad,lantern,tone,tri,boxSet,jewel,rocketToy,eye,lathe}){
  // Finned, brass-shod express used both in the window demonstration and in the child's arms.

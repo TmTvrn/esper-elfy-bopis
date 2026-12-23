@@ -1,12 +1,13 @@
 // The front of the Grin stair seen from the south: admission curtain, ticket marquee and bells, then the blind arcade and the
 // usher beside it. Local x = 0 is the middle of the stair. The moving fabric belongs to doorsG; fly, ticket fan and bells stay put.
 import * as T from 'three'
-import {ctx, cos, sin, tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {addScaled,cross} from '../../core/points.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
 import {plum,dark,velvet,berry,rose,hot,navy,sea,jade,copper,brass,gold,lemon,ivory,cream,both,pi,mix,unit,offset} from './stair-front-palette.mjs'
 import {buildBrightArcade} from './bright-arcade.mjs'
 import {buildStairUsherAndLanterns} from './stair-usher-and-lanterns.mjs'
+import {tau} from '../../core/math.mjs'
 
 
 
@@ -303,4 +304,3 @@ export function buildGrinStairFront(){
  const {lantern}=buildBrightArcade({local,blend,tri,quad,turned,wire,jewel,shade,box,star,flush,shell,fit})
  buildStairUsherAndLanterns({local,box,jewel,wire,turned,edge,tri,quad,bellEmblem,bell,star,shade,flush,fit,lantern})
 }
-export {buildGrinStairFront as brightBypass} // forward

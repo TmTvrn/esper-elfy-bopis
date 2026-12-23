@@ -1,13 +1,15 @@
-import {cachedColor} from '../../core/colors.mjs'
+import {cachedColor,mixHex} from '../../core/colors.mjs'
 import {facetBatch} from '../../core/facet-batch.mjs'
-import {ctx,sin,cos,tau} from '../../core/scene-context.mjs'
+import {ctx,sin,cos} from '../../core/scene-context.mjs'
 import * as THREE from 'three'
-import {R,mix,loadMap} from './shared.mjs'
+import {R} from './shared.mjs'
 import {LANDS} from '../../core/lands.mjs'
-import {digSand} from '../../lands/switchyard/painted-surfaces.mjs'
 import boneModUrl from '../../../assets/materials/fossil-dig/m04-fossil-bone-mod-512.webp?inline'
 import boneNormUrl from '../../../assets/materials/fossil-dig/m04-fossil-bone-normal-gl-512.png?inline'
 import boneRoughUrl from '../../../assets/materials/fossil-dig/m04-fossil-bone-roughness-512.webp?inline'
+import {tau} from '../../core/math.mjs'
+import {loadMap} from '../../core/textures.mjs'
+import {digSand} from '../dig-paintings.mjs'
 
 // Fossil Dig. The suspended sky-sieve faces the low approach to the lab.
 // One batch of cut planes with painted light, plus a separate removable lid.
@@ -78,7 +80,7 @@ export function digSieve(){
    const up=dir.clone().cross(side)
    const ends=p=>R(5,(_,t)=>new THREE.Vector3(...p).addScaledVector(side,r*cos(t)).addScaledVector(up,r*sin(t)).toArray())
    const lo=ends(a),hi=ends(b)
-   join(lo,hi,[c,mix(c,cream,.27),c,mix(c,plum,.31),mix(c,plum,.55)])
+   join(lo,hi,[c,mixHex(c,cream,.27),c,mixHex(c,plum,.31),mixHex(c,plum,.55)])
    for(const e of [lo,hi])for(let i=1;i<4;i++)tri(e[0],e[i],e[i+1],c)
  }
  // Faceted amethyst/pink/cyan crystal spire helper for rock walls and dig displays.
@@ -170,7 +172,7 @@ export function digSieve(){
    const up=dir.clone().cross(side)
    const ends=p=>R(5,(_,t)=>new THREE.Vector3(...p).addScaledVector(side,r*cos(t)).addScaledVector(up,r*sin(t)).toArray())
    const lo=ends(a),hi=ends(b)
-   boneJoin(lo,hi,[c,mix(c,cream,.27),c,mix(c,plum,.31),mix(c,plum,.55)],space)
+   boneJoin(lo,hi,[c,mixHex(c,cream,.27),c,mixHex(c,plum,.31),mixHex(c,plum,.55)],space)
    for(const e of [lo,hi])for(let i=1;i<4;i++)boneTri(e[0],e[i],e[i+1],c,c,c,space)
  }
 
@@ -329,9 +331,9 @@ export function digSieve(){
    const pool=Math.max(0,1-Math.hypot((cx+11)*.22,(cz-62.8)*.28))*.6
    const lampGlow=Math.max(0,1-Math.hypot((cx+17.2)*.36,(cz-65)*.22))*.28
    const base=['#a7563c','#bd613d','#ac583b','#975038'][(i*3+j*7)%4]
-   const c0=mix(base,amber,pool+lampGlow),c1=mix('#dd844a',gleam,pool*.85+lampGlow)
-   const c2=mix((i+j)%3?'#f5ae5c':'#dc7943',cream,pool*.55),c3=mix('#d67b41',amber,pool*.7+lampGlow)
-   const dusk=(px,pz,c)=>mix(c,'#3c1248',Math.min(.66,Math.max(0,Math.hypot((px+11)*.19,(pz-63)*.27)-.34)*.7))
+   const c0=mixHex(base,amber,pool+lampGlow),c1=mixHex('#dd844a',gleam,pool*.85+lampGlow)
+   const c2=mixHex((i+j)%3?'#f5ae5c':'#dc7943',cream,pool*.55),c3=mixHex('#d67b41',amber,pool*.7+lampGlow)
+   const dusk=(px,pz,c)=>mixHex(c,'#3c1248',Math.min(.66,Math.max(0,Math.hypot((px+11)*.19,(pz-63)*.27)-.34)*.7))
    quad(slab(x,z),slab(x+1.678,z),slab(x+1.678,z+1.554),slab(x,z+1.554),dusk(x,z,c0),dusk(x+1.68,z,c1),dusk(x+1.68,z+1.55,c2),dusk(x,z+1.55,c3))
    for(const [rx,rz] of [[x+.08,z+.08],[x+1.59,z+.08],[x+1.59,z+1.47],[x+.08,z+1.47]]){
      quad([rx-.022,.089,rz-.022],[rx+.022,.089,rz-.022],[rx+.022,.089,rz+.022],[rx-.022,.089,rz+.022],gold,gleam,umber,gold)
@@ -378,11 +380,11 @@ export function digSieve(){
      const spread=.28+Math.max(0,3.7-y)*.5
      glow=Math.max(glow,Math.max(0,1-Math.abs(z-lz)/spread)*Math.max(0,1-Math.max(0,3.55-y)*.27)*(y>3.75?0:1))
    }
-   return mix(mix(c,shadeViolet,.34+(y>3.3?.3:0)-glow*.34),'#ffc457',glow*.86)
+   return mixHex(mixHex(c,shadeViolet,.34+(y>3.3?.3:0)-glow*.34),'#ffc457',glow*.86)
  }
  for(let k=0;k<32;k++)for(let j=0;j<9;j++){
    const q=[ledge(j,k/2),ledge(j,(k+1)/2),ledge(j+1,(k+1)/2),ledge(j+1,k/2)]
-   const cols=[strata[j],strata[j],mix(strata[j+1],strata[j],.5),mix(strata[j+1],cut,.55)]
+   const cols=[strata[j],strata[j],mixHex(strata[j+1],strata[j],.5),mixHex(strata[j+1],cut,.55)]
    quad(...q,...q.map((p,i)=>wallLight(p,cols[i])))
  }
  const wallBeam=(y,h,c)=>box(-19.29,y,65.25,.29,h,8.47,c)
@@ -473,20 +475,20 @@ export function digSieve(){
  for(let k=0;k<10;k++)for(let j=0;j<8;j++){
    const warm=(.34+.5*Math.max(0,sin(k*1.25)))*Math.max(0,1-Math.abs(j-3)*.27)
    quad(eLedge(j,k),eLedge(j,k+1),eLedge(j+1,k+1),eLedge(j+1,k),
-     mix(eStrata[j],'#2a0c46',.1),mix(eStrata[j],gleam,warm),mix(eStrata[j+1],peach,warm),mix(eStrata[j+1],'#2a0c46',.4))
+     mixHex(eStrata[j],'#2a0c46',.1),mixHex(eStrata[j],gleam,warm),mixHex(eStrata[j+1],peach,warm),mixHex(eStrata[j+1],'#2a0c46',.4))
  }
  // The slot behind the outcrop is too narrow to walk, so it is filled with fallen rock up to the wall and the shelf.
  for(let k=0;k<9;k++)for(let i=0;i<3;i++){
    const x=-5.33+i*.5,z=63.65+k*.63,h=.62+.5*Math.abs(sin(k*2.3+i*1.7))
    put('stone',x,h*.42,z,.72,h,.82,eStrata[(k+i*3)%8],.14*sin(k+i),k*1.9+i,.1*sin(k*3+i))
  }
- box(-4.83,.44,66.16,1.48,.84,5.76,mix(eStrata[5],'#2a0c46',.5))
+ box(-4.83,.44,66.16,1.48,.84,5.76,mixHex(eStrata[5],'#2a0c46',.5))
  for(let j=0;j<4;j++){
    put('stone',-5.62,.3+j*.46,68.84,.44,.62,.52,eStrata[(j*2+1)%8],0,j*1.3,0)
    put('stone',-4.36,.3+j*.52,69.28,.62,.7,.62,eStrata[(j*2+4)%8],0,j*2.1,0)
  }
- box(-4.36,.9,69.3,.5,1.8,.55,mix(eStrata[0],eStrata[1],.3))
- box(-5.62,.8,68.86,.3,1.6,.46,mix(eStrata[7],eStrata[1],.3))
+ box(-4.36,.9,69.3,.5,1.8,.55,mixHex(eStrata[0],eStrata[1],.3))
+ box(-5.62,.8,68.86,.3,1.6,.46,mixHex(eStrata[7],eStrata[1],.3))
  // Two dramatic glowing amethyst/pink/cyan crystal clusters on the east outcrop.
  for(const [xc,yc,zc,sc] of [[-5.69,.62,64.38,.92],[-5.48,2.04,65.92,.72]]){
    for(let k=-2;k<=2;k++){
@@ -540,8 +542,8 @@ export function digSieve(){
    }
    for(let j=0;j<5;j++)for(let k=0;k<6;k++){
      const c=['#b663b7','#ed8d55','#1a9c9a','#944139','#f67948'][j]
-     if(j>0)tri(section(j,k),section(j,k+1),section(j+1,k+1),c,mix(c,cut,.34),mix(c,chalk,.22))
-     if(j<4)tri(section(j,k),section(j+1,k+1),section(j+1,k),c,mix(c,chalk,.22),c)
+     if(j>0)tri(section(j,k),section(j,k+1),section(j+1,k+1),c,mixHex(c,cut,.34),mixHex(c,chalk,.22))
+     if(j<4)tri(section(j,k),section(j+1,k+1),section(j+1,k),c,mixHex(c,chalk,.22),c)
    }
    // Sparkling mini crystal cluster tucked inside each porthole cutaway.
    for(let c=-1;c<=1;c++)shard(x+.14*c+(i-1)*.06,y-.34,69.17,.26-.05*Math.abs(c),.28*c,-.12)
@@ -641,7 +643,7 @@ export function digSieve(){
    const x=-11.19+i*.4,[bg,hi]=cardCols[i]
    box(x,1.231,63.058,.36,.28,.021,bg)
    box(x,1.32,63.042,.312,.042,.02,cream)
-   box(x,1.18,63.042,.26,.14,.014,mix(bg,cut,.32))
+   box(x,1.18,63.042,.26,.14,.014,mixHex(bg,cut,.32))
    if(i===0)put('stone',x,1.18,63.03,.062,.062,.024,gleam)
    else if(i===1)put('spire',x,1.18,63.03,.055,.11,.024,hi)
    else if(i===2)put('seed',x,1.18,63.03,.048,.066,.024,hi)
@@ -747,7 +749,7 @@ export function digSieve(){
  const glass=circle(lens,0,0,.008,.182,.144,12)
  for(let j=0;j<12;j++){
    const c=j<4?'#9eeeff':j<8?'#5ea4ff':'#76d6ff'
-   tri(glass[j],glass[(j+1)%12],lens(0,0,.004),c,mix(c,cream,.25),'#c6ffff')
+   tri(glass[j],glass[(j+1)%12],lens(0,0,.004),c,mixHex(c,cream,.25),'#c6ffff')
  }
  quad(lens(-.13,-.02,-.008),lens(-.07,.09,-.008),lens(.02,.09,-.008),lens(-.05,-.02,-.008),cream,cream,'#c2fff4','#c2fff4')
  quad(lens(.02,-.06,-.008),lens(.08,.05,-.008),lens(.12,.04,-.008),lens(.06,-.07,-.008),'#d8ffff',cream,'#9eeeff','#9eeeff')
@@ -756,7 +758,7 @@ export function digSieve(){
  box(-10.42,1.69,63.80,.76,.016,.1,gold)
  for(let i=0;i<5;i++){
    const x=-10.70+i*.14,liq=['#ff4fa0','#5ef0ff','#d6ff3a','#ffb332','#b87bff'][i],h=.19+.03*(i%3)
-   put('post',x,1.69+h/2,63.80,.07,h,.07,mix(liq,cream,.45))
+   put('post',x,1.69+h/2,63.80,.07,h,.07,mixHex(liq,cream,.45))
    put('post',x,1.69+h*.38,63.795,.052,h*.7,.052,liq,0,0,0,true)
    put('post',x,1.695+h,63.80,.06,.04,.06,umber)
    put('stone',x,1.72+h,63.80,.036,.03,.036,gleam)

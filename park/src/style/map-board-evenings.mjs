@@ -2,7 +2,7 @@
 // board itself. u runs to the right and v up for somebody standing behind it; the picture is 1.32 by 1.1 m. The Orchard Trail
 // has its picture in hung-figures.mjs.
 import * as T from 'three'
-import {LANDS} from './lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 const {PI,sin,cos,min,max}=Math,tau=PI*2,W=.66,H=.55
 function brush(b,mid,z0,lamp){
  let z=z0;const p={}

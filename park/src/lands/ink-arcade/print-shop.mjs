@@ -1,10 +1,10 @@
 // Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it.
-import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {randomAt2} from '../../core/random.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const PAPER='#f6e5c0',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',[BRASS,BRASS2]=LANDS.paper.metal,WOOD='#2b2456',WOOD2='#4a3f8c',TEAL='#1f8f8c',TEAL2='#11575c',INK='#191426'
 
 const star=(r,k=.46,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
@@ -164,7 +164,7 @@ function inkwall(b){
    else for(let k=0;k<3;k++)b.bar([-.7,-.3,.15,.6].map(s=>q(s,.28+k*.2+.09*sin(s*6))),.018,{c:TEAL,n:4,smooth:false})}
  })
 }
-export function ink(){
+export function buildPrintShop(){
  hero('Ink Arcade · drawing table','shell0',doodles)
  hero('Ink Arcade · ink wall','shell0',inkwall)
  hero('Ink Arcade · press','shell0',press);hero('Ink Arcade · ribbon','lid0',ribbon);hero('Ink Arcade · paper mountain','shell0',mountain);hero('Ink Arcade · timber','lid0',frame);hero('Ink Arcade · counter','shell0',counter)

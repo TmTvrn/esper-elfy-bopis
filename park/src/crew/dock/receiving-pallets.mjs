@@ -1,9 +1,10 @@
 // Stacked pallets, the Quantum Cookies master case and the small fork robot in the receiving bay.
-import {tau,cos,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
 import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
 import * as T from 'three'
 import {addScaled} from '../../core/points.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildReceivingPallets({e,sun,quad,paper,ink,block,navy,tri,shade,both,ocean,aqua,steel,gold,bar,mix,badgeZ,drum,rose,glowDisc,tone,plum,badge,orange,mint,orb,cream,pipe,I1,sky,lime,G}){
  // ======================================================================================================

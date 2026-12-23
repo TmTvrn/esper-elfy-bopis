@@ -1,12 +1,12 @@
 // Pipe Row and the Lagoon: the settling run, the filter wheel that turns, and the pool of clean water.
-import {LANDS} from '../../style/lands.mjs'
 import * as T from 'three'
 import {builder,solid,lit,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero} from '../loop.mjs'
 import {ribbon,pool,fall} from '../../render/water.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const Y=.08, [CU,DK]=LANDS.pipe.metal, IRON='#34303f', GOO='#b4f53a', BRASS=mix(CU,'#ffffff',.18), JADE='#3fd6a4'
 function run(b){
  // Trough along the Sluice wall, z 20.4 to 29: green at the inlet, clear at the far end.
@@ -81,16 +81,16 @@ function wayBoard(b){
  })
 }
 export function buildSettlingRun(){
- hero('Lagoon · board at the way in','props0',wayBoard)
+ addStillModel('Lagoon · board at the way in','props0',wayBoard)
  for(const [x,a,r] of [[-25.91,PI/2,'\u2192'],[-26.05,-PI/2,'\u2190']]){ctx.sign(r==='\u2192'?'Baths '+r:r+' Baths',x,Y+2.93,41.2,1.2,.27,'#10363c',a,'#fff2d4');ctx.sign(r==='\u2192'?'Lagoon '+r:r+' Lagoon',x,Y+2.63,41.2,1.2,.24,'#10363c',a,'#9dfff0')}
- hero('Pipe Row · lamps and dials','props0',lamps);hero('Lagoon · reed lights','props0',reeds)
+ addStillModel('Pipe Row · lamps and dials','props0',lamps);addStillModel('Lagoon · reed lights','props0',reeds)
  // The Sluice: moving goo in the long tank and down from its pipes. The Little Lagoon: water on the shelf, over the lip and in the pool.
  pool({level:'0',y:1.372,outline:[[-39.6,20.2],[-36.44,20.2],[-36.44,35.8],[-39.6,35.8]],tone:'goo',flow:[.05,.3],foam:.35})
  for(const [z,w] of [[27.9,.8],[29.9,.42],[31.6,.42],[33,.7],[34.15,.66],[35.1,.6]])fall({level:'0',from:[-36.8,4.2,z],to:[-36.58,1.38,z],w,speed:1.6,tone:'goo'})
  pool({level:'0',y:.9155,outline:[[-31.62,43.63],[-28.93,43.63],[-28.93,44.03],[-31.62,44.03]],tone:'lagoon',flow:[-.12,.05],foam:.07})
  pool({level:'0',y:.6605,outline:[[-31.62,44.29],[-28.93,44.29],[-28.93,44.98],[-31.62,44.98]],tone:'lagoon',flow:[.1,.04],foam:.09})
  fall({level:'0',from:[-30.1,.93,44.14],to:[-30.1,.665,44.34],w:.28,speed:1,tone:'lagoon'})
- hero('Pipe Row · water works','props0',run);wheel()
+ addStillModel('Pipe Row · water works','props0',run);wheel()
  // Green goo at the inlet, clear water by the far end; the pool under the Lagoon arch is clean.
  ribbon({level:'0',y:Y+.42,path:[[-27.54,20.6],[-27.54,25]],w:.6,speed:.5,tone:'goo'});ribbon({level:'0',y:Y+.42,path:[[-27.54,25],[-27.54,28.8]],w:.6,speed:.5,tone:'tide'})
  pool({level:'0',y:Y+.42,outline:[[-25.45,40.5],[-23.15,40.5],[-23.15,41.55],[-25.45,41.55]],tone:'lagoon',flow:[.12,0],foam:.08})

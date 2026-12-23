@@ -12,7 +12,7 @@ const shut=(t,a,w)=>t<a||t>a+w?0:Math.sin((t-a)/w*Math.PI)
 export const sway=(t,period,phase=0)=>Math.sin(TAU*t/period+phase)-Math.sin(phase)
 const Y=new T.Vector3(0,1,0)
 
-export function spring(moves){
+export function runSpringBoats(moves){
  lagoon(moves)
  const root=ctx.groups.spring,find=n=>root?.getObjectByName(n)
  const head=find('tide-head'),pupils=find('tide-pupils'),gift=find('gift-boat'),headHome=head?.position.y

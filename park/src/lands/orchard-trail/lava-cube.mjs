@@ -1,10 +1,11 @@
 // The Sector 13 Lava Cube, a cracked basalt cube with a glowing top, its expedition kits and the crystal gondolas on the rail
 // overhead. Product sheet #329; the logo on sheet #330 is not used.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {mixPoints} from '../../core/points.mjs'
 import {FY,add,enamel} from './lava-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 // Where the cube stands. u runs right of its front face, w out of it.
 export const CX=18.6, CZ=34.2

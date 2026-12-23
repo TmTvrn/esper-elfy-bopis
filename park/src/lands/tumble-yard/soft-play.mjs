@@ -181,7 +181,7 @@ function pinnow(b){
  for(let i=0;i<8;i++){const a=i*2.4,q=.09*Math.sqrt((i+.4)/8)*1.15,p=[q*cos(a),.27-.3*q,.03+q*sin(a)*.8],o=[p[0]*1.75,p[1]+.13,p[2]*1.7];b.bar([p,o],.005,{c:'#eef4ff',n:4,smooth:false});b.ball(.02,...o,{c:[B1,'#6fd8cf',LAV2][i%3],detail:1,glow:true})}
  b.bar([[.0,.12,-.2],[.0,.36,-.19]],.007,{c:'#eef4ff',n:4,smooth:false});b.bar([[0,.35,-.19],[-.1,.42,-.2],[-.24,.3,-.19],[-.36,.36,-.17]],.006,{c:C1,n:4,seg:9})
 }
-export function tumble(){
+export function buildSoftPlay(){
  hero('Tumble Grove · sewing corner','shell0',sewing);const N=mover('Tumble Grove · pin cushion','shell0',SEW.x-.1,1.825,SEW.z-.24,.12,pinnow)
  every(t=>{const h=Math.max(0,Math.sin(t*2.1))*(Math.sin(t*.35)>.4?1:0);N.position.y=1.825+.05*h;N.rotation.z=.05*Math.sin(t*1.05)})
  hero('Tumble Grove · floor','shell0',floor);hero('Tumble Grove · keystone arch','shell0',keystone);hero('Tumble Grove · play mat','shell0',mat);hero('Tumble Grove · ball run','shell0',ballrun);hero('Tumble Grove · walls and canopy','lid0',walls);hero('Tumble Grove · star quilt','shell0',quilt)

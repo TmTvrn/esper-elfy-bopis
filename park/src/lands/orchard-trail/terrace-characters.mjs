@@ -1,7 +1,8 @@
 // Drifting Terrace: the looped plant in its alcove, the little creatures, pots, the trail map and the lanterns under the deck.
-import {cos,tau,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {PI,FY} from './terrace-palette.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildTerraceCharacters({local,block,shade,loft,gold,green,tri,sun,gem,ink,quad,chip,sand,line,offset,curl,rod,glow,blade,facet,rose,jade,sign,pendant}){
  // Plant Room #129. A locking foot with brass clasp, painted mountain band on fired clay and glowing amber dew-loops.

@@ -1,9 +1,9 @@
 // Life on the plain rock beside the doors: a thin spring down the cliff at the east end of the front, and a crystal seam in each
 // of the two standing stones of the geode gate.
-import {LANDS} from '../style/lands.mjs'
 import {mix,PI,sin,cos} from '../core/prop-kit.mjs'
-import {hero} from '../lands/loop.mjs'
 import {fall,pool} from '../render/water.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 const Y=.05, WET='#3a2a5e', DARK='#241a40', MOSS=['#2f7a55','#57a86a','#8fd07a'], STONE=['#5b3f7e','#7d5a9c','#a27ab4'], BLOOM=['#ff8fb0','#ffd27a','#ffc6d8'], rnd=(i,k)=>{const s=sin(i*127.1+k*311.7)*43758.5;return s-Math.floor(s)}
 // A tuft of moss or a small fern, growing out of the wall towards -z.
 function tuft(b,x,y,r,k){for(let i=0;i<5;i++)b.ball(r*(.5+.4*rnd(k,i)),x+r*1.5*(rnd(k,i+9)-.5)*2,y+r*.4*rnd(k,i+19),-.06-.05*rnd(k,i+29),{c:MOSS[(i+k)%3],detail:0,s:[1.3,.6,.7]})
@@ -43,7 +43,7 @@ function seams(b){
  })
 }
 export function buildCliffSpring(){
- hero('Front · spring on the cliff','props0',cliff);hero('Geode · seams in the stones','props0',seams)
+ addStillModel('Front · spring on the cliff','props0',cliff);addStillModel('Geode · seams in the stones','props0',seams)
  // local x south is park -z; the water steps from ledge to ledge
  const at=(x,y,out)=>[40.29-out,Y+y,-3.3-x];let p=at(.02,8.0,.03)
  for(const [i,[x,y]] of LEDGE.entries()){const out=.3+.07*i;fall({from:p,to:at(x,y+.09,out-.04),w:.26+.07*i,speed:2.6,bow:.6});p=at(x+(i<3?(LEDGE[i+1][0]-x)*.6:.05),y+.09,out+.02)}

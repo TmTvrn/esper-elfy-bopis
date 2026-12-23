@@ -1,6 +1,6 @@
 // The split-seed arrival arch and the walk to the doors. Plan coordinates. Holds the painted-mesh helpers its parts share.
 import * as T from 'three'
-import {ctx, tau, sin, cos} from '../core/scene-context.mjs'
+import {ctx,sin,cos} from '../core/scene-context.mjs'
 import {addScaled,cross} from '../core/points.mjs'
 import {aroundCircle} from '../core/lists.mjs'
 import {buildArrivingTravellers} from './arriving-travellers.mjs'
@@ -9,6 +9,7 @@ import {buildFrontWalkWindows} from './front-walk-windows.mjs'
 import {buildSeedArch} from './seed-arch.mjs'
 import {layFrontWalkPaving} from './front-walk-paving.mjs'
 import {pi,gold,honey,light,bronze,ink,teal,mint,pearl,unit,diff,mid,up} from './front-walk-palette.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildFrontWalk(){
  const site=ctx.group('Site')
@@ -174,4 +175,3 @@ export function buildFrontWalk(){
  buildArrivingTravellers({shade,pipe,oval,lathe,tone,blade,jewel,cutBox,eye,engine,parcel,tri,flush,softShadows})
  ctx.group('Site')
 }
-export {buildFrontWalk as arrival} // forward

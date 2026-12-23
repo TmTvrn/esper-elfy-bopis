@@ -4,10 +4,12 @@ import * as T from 'three'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
-import {hash,lerp,leafBlade} from '../../building/spring.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {every} from '../../core/clock.mjs'
 import {ease01} from '../../core/math.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
+import {lerp} from '../../core/curves.mjs'
+import {leafBlade} from '../../building/spring/plants.mjs'
 const F=12.08,GOLD='#e8ae48',PALE='#ffe3a6',BARK='#5a3340',HONEY='#c98a4c',GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
 // ---- Quilt: tufted diamonds sewn on a wall. (u along the wall, v up, w out). skip(u,v) leaves room for what already hangs there.
 function quilt(b,at,L,y0,y1,skip=()=>false,flip=false){
@@ -17,7 +19,7 @@ function quilt(b,at,L,y0,y1,skip=()=>false,flip=false){
   for(let k=0;k<4;k++){const n=flip?k:(k+1)%4,m=flip?(k+1)%4:k,q=mix(c,k===2?'#cbb0ee':k===0?'#2a1a4c':'#a98cd8',k%2?.16:.28);b.tri(P[m],P[n],I[n],{c:q});b.tri(P[m],I[n],I[m],{c:q})}
   for(const [p,q,r] of flip?[[0,2,1],[0,3,2]]:[[0,1,2],[0,2,3]])b.tri(I[p],I[q],I[r],{c})
   if((i+j)%2===0)b.ball(.035,...at(u-du/2,v-dv/2,.03),{c:GOLD,gem:true})
-  if(hash(i,j+3)>.9){const [x,y,z]=at(u,v,.1);b.ball(.085,x,y,z,{c:'#ffe9b0',gem:true,glow:true,s:[.7,1.2,.7]})}}
+  if(randomAt2Offset(i,j+3)>.9){const [x,y,z]=at(u,v,.1);b.ball(.085,x,y,z,{c:'#ffe9b0',gem:true,glow:true,s:[.7,1.2,.7]})}}
 }
 function cloudRoom(){
  const b=builder(),busy=(z,y)=>(z>20.3&&z<24.9&&y<14.75)||(z>24.8&&z<27.8&&y<15.2)||(z>29.3&&z<35.3&&y<14.3)
@@ -36,12 +38,12 @@ const BOX=[[-1.62,3.0,.95],[-.72,3.22,.8],[.72,3.25,.82],[1.62,3.02,.95],[-1.72,
 function trailhead(){
  const b=builder(),W=2.12,cz=40
  b.at(35.52,F,cz,PI/2,()=>{ // local -z looks east, at whoever steps out of the stairs
-  const n=14;for(let i=0;i<n;i++){const x=-W+(i+.5)*2*W/n,h=3.1+.14*hash(i,4)-.1*Math.abs(x);let y=.02;for(let k=0;y<h;k++){const e=Math.min(h,y+.8+.9*hash(i,k+8)),c=['#8a5238','#a5683f','#7a4636','#96603c'][Math.floor(hash(i,k)*4)];b.box(2*W/n-.02,e-y-.015,.05+.03*hash(k,i),x,(e+y)/2,-.04,{c:[mix(c,'#3a1f3c',.25),c]});y=e}}
+  const n=14;for(let i=0;i<n;i++){const x=-W+(i+.5)*2*W/n,h=3.1+.14*randomAt2Offset(i,4)-.1*Math.abs(x);let y=.02;for(let k=0;y<h;k++){const e=Math.min(h,y+.8+.9*randomAt2Offset(i,k+8)),c=['#8a5238','#a5683f','#7a4636','#96603c'][Math.floor(randomAt2Offset(i,k)*4)];b.box(2*W/n-.02,e-y-.015,.05+.03*randomAt2Offset(k,i),x,(e+y)/2,-.04,{c:[mix(c,'#3a1f3c',.25),c]});y=e}}
   for(const s of [-1,1]){b.bar([[s*2.2,0,-.1],[s*2.12,1.5,-.16],[s*2.2,2.7,-.12],[s*1.7,3.45,-.2],[s*.7,3.72,-.22],[0,3.68,-.2]],t=>.14-.05*t,{c:[BARK,'#94603a'],n:7,seg:14});b.bar([[s*2.35,0,-.12],[s*2.24,1,-.24],[s*2.02,2.1,-.2]],t=>.07-.03*t,{c:BARK,n:5,seg:7})}
-  for(let i=0;i<30;i++){const x=(hash(i,60)-.5)*4;leafBlade(b,[x,3.62-.09*x*x*.6,-.22],-PI/2+(hash(i,61)-.5)*2.4,.3+.25*hash(i,62),.12,GREEN[i%4],-.15)}
+  for(let i=0;i<30;i++){const x=(randomAt2Offset(i,60)-.5)*4;leafBlade(b,[x,3.62-.09*x*x*.6,-.22],-PI/2+(randomAt2Offset(i,61)-.5)*2.4,.3+.25*randomAt2Offset(i,62),.12,GREEN[i%4],-.15)}
   // the map: water, meadow, three ridges and the round spring, cut in steps
   const w=1.34,y0=.95,h=1.25;b.box(2*w+.16,h+.16,.06,0,y0+h/2,-.09,{c:HONEY});b.box(2*w,h,.03,0,y0+h/2,-.125,{c:'#1f6f78'})
-  const step=(cx,cy,rx,ry,d,c,seed)=>{const p=[];for(let i=0;i<14;i++){const a=tau*i/14,k=.82+.3*hash(i,seed);p.push([Math.max(-w+.02,Math.min(w-.02,cx+rx*k*cos(a))),Math.max(y0+.02,Math.min(y0+h-.02,cy+ry*k*sin(a)))])}b.slab(p,.035,0,0,-.14-d,{c})}
+  const step=(cx,cy,rx,ry,d,c,seed)=>{const p=[];for(let i=0;i<14;i++){const a=tau*i/14,k=.82+.3*randomAt2Offset(i,seed);p.push([Math.max(-w+.02,Math.min(w-.02,cx+rx*k*cos(a))),Math.max(y0+.02,Math.min(y0+h-.02,cy+ry*k*sin(a)))])}b.slab(p,.035,0,0,-.14-d,{c})}
   step(-.1,1.55,1.3,.58,0,'#2f8f6a',1);step(.75,1.68,.5,.4,.03,'#57b070',2);step(.85,1.78,.34,.27,.06,'#8a5a3a',3);step(.88,1.84,.2,.17,.09,'#d9703f',4);step(-.95,1.8,.34,.3,.03,'#7d62ad',5);step(-1,1.86,.19,.17,.06,'#b79bff',6);step(-.7,1.2,.4,.2,.03,'#f2c867',7);step(.45,1.18,.42,.17,.03,'#57b070',8)
   for(const [r,d,c] of [[.24,.05,GOLD],[.2,.065,'#4fd8e6'],[.08,.085,'#2f5cf0']])b.cyl(r,.03,-.02,1.6,-.14-d,{c,rx:PI/2,n:18})
   const way=[[1.22,1.05],[.95,1.3],[.6,1.42],[.42,1.75],[.62,2.05],[.2,2.08],[-.35,1.95],[-.62,1.62],[-.55,1.36],[-.95,1.14],[-.4,1.06],[.15,1.12]];b.bar(way.map(([x,y])=>[x,y,-.235]),.018,{c:PALE,n:5,seg:44})
@@ -70,7 +72,7 @@ function platform(){
  b.at(-1.95,F,52.0,PI,()=>{ // faces north, to the trains
   b.chamfer(2.3,1.36,.14,0,2.42,-.08,{c:['#241a3c','#3c2c5c'],r:.03});b.box(2.36,.05,.2,0,3.12,-.09,{c:GOLD});b.box(2.36,.05,.2,0,1.72,-.09,{c:GOLD})
   for(let r=0;r<4;r++){const y=2.72-r*.26,c=['#ff9a4a','#8fe0d8','#ff8fb0','#b9a2ff'][r];b.ball(.075,-1.0,y,-.17,{c,gem:true,glow:true,s:[1,1.2,.4]})
-   for(let k=0;k<11;k++){if(k===7)continue;const x=-.8+k*.17;b.box(.15,.094,.03,x,y+.05,-.16,{c:'#17122a'});b.box(.15,.094,.034,x,y-.05,-.16,{c:'#1f1838'});const q=Math.floor(hash(r,k)*5),C=k>7?'#ffd98c':'#f4ecd8';if(q!==1)b.box(.075,.014,.006,x,y+.055,-.181,{c:C,glow:true});if(q!==2)b.box(.014,.075,.006,x-.032,y+(q%2?.03:-.03),-.181,{c:C,glow:true});if(q!==3)b.box(.075,.014,.006,x,y-.055,-.181,{c:C,glow:true});if(q!==0)b.box(.014,.075,.006,x+.032,y-(q%2?.03:-.03),-.181,{c:C,glow:true})}}
+   for(let k=0;k<11;k++){if(k===7)continue;const x=-.8+k*.17;b.box(.15,.094,.03,x,y+.05,-.16,{c:'#17122a'});b.box(.15,.094,.034,x,y-.05,-.16,{c:'#1f1838'});const q=Math.floor(randomAt2Offset(r,k)*5),C=k>7?'#ffd98c':'#f4ecd8';if(q!==1)b.box(.075,.014,.006,x,y+.055,-.181,{c:C,glow:true});if(q!==2)b.box(.014,.075,.006,x-.032,y+(q%2?.03:-.03),-.181,{c:C,glow:true});if(q!==3)b.box(.075,.014,.006,x,y-.055,-.181,{c:C,glow:true});if(q!==0)b.box(.014,.075,.006,x+.032,y-(q%2?.03:-.03),-.181,{c:C,glow:true})}}
  })
  const SKY=[['#2a2a78','#8a4aa8','#ff9a6a'],['#15395f','#2f8fa0','#ffd98c'],['#4a1f5c','#c0507f','#ffc27a']]
  for(let p=0;p<3;p++)b.at(1.12+p*.88,F,52.0,PI,()=>{
@@ -85,7 +87,7 @@ function platform(){
  // rack with bags, high over the board and posters
  b.at(0,F,52.0,PI,()=>{for(const [x0,x1] of [[-3.05,-.75],[.75,3.1]]){for(const d of [.1,.2,.3])b.bar([[x0,3.32,-d],[x1,3.32,-d]],.016,{c:GOLD,n:5,seg:1});for(let i=0;i<3;i++){const x=lerp(x0+.15,x1-.15,i/2);b.bar([[x,3.05,-.02],[x,3.3,-.3],[x,3.4,-.33]],.02,{c:'#8d5a2b',n:5,smooth:false})}
   b.box(x1-x0-.2,.045,.05,(x0+x1)/2,3.24,-.24,{c:'#ffdf9a',glow:true});b.box(x1-x0-.1,.05,.09,(x0+x1)/2,3.28,-.25,{c:GOLD})
-  for(let i=0;i<5;i++){const x=lerp(x0+.28,x1-.28,i/4),c=['#d9663f','#2f9c93','#8a5cc0','#e0a53a','#c9547f'][(i+(x0>0?2:0))%5],h=.2+.1*hash(i,x1);if(i%3===1)b.cyl(.13,.36,x,3.47,-.2,{c:[mix(c,'#201030',.3),c],rz:PI/2,n:9});else b.chamfer(.36,h,.24,x,3.34+h/2,-.2,{c:[mix(c,'#201030',.3),c],r:.03});b.bar([[x-.07,3.34+h,-.2],[x-.05,3.42+h,-.2],[x+.05,3.42+h,-.2],[x+.07,3.34+h,-.2]],.012,{c:PALE,n:4,smooth:false})}}})
+  for(let i=0;i<5;i++){const x=lerp(x0+.28,x1-.28,i/4),c=['#d9663f','#2f9c93','#8a5cc0','#e0a53a','#c9547f'][(i+(x0>0?2:0))%5],h=.2+.1*randomAt2Offset(i,x1);if(i%3===1)b.cyl(.13,.36,x,3.47,-.2,{c:[mix(c,'#201030',.3),c],rz:PI/2,n:9});else b.chamfer(.36,h,.24,x,3.34+h/2,-.2,{c:[mix(c,'#201030',.3),c],r:.03});b.bar([[x-.07,3.34+h,-.2],[x-.05,3.42+h,-.2],[x+.05,3.42+h,-.2],[x+.07,3.34+h,-.2]],.012,{c:PALE,n:4,smooth:false})}}})
  addTopFloorMeshes(b,'platform wall');ctx.group('trail2');ctx.sign('Next departures',1.95-3.9,F+3.0,52.2,1.5,.16,'#241a3c',PI,'#ffd98c')
 }
 // ---- Night niche: under the pipes the wall steps back into a small sky with a ringed world, threads of stars and a comet.
@@ -93,7 +95,7 @@ function niche(){
  const b=builder(),z=36.09,x0=-39.2,x1=-34.1,n=26,W=x1-x0,cx=(x0+x1)/2,edge=u=>F+4.52-(1+1.45*Math.pow(Math.abs(2*u-1),1.3)+.14*cos(u*tau*2.5))
  for(let j=0;j<5;j++){const k=1-j*.13,l=1-(j+1)*.13,C=['#6a4fc0','#4a37a0','#32267e','#201a5c','#140f3e'][j],d=.13-.026*j,bot=F+2.02
   for(let i=0;i<n;i++){const P=(q,u)=>{const x=cx+(u-.5)*W*q,y=bot+(edge(u)-bot)*q;return [x,Math.max(bot,y),z+d]},u=i/n,v=(i+1)/n,A=P(k,u),B=P(k,v),D=P(l,v),E=P(l,u);b.tri(A,B,D,{c:C});b.tri(A,D,E,{c:C});b.tri(A,D,B,{c:C});b.tri(A,E,D,{c:C});b.tri(E,D,[D[0],D[1],D[2]-.026],{c:PALE});b.tri(E,[D[0],D[1],D[2]-.026],D,{c:PALE})}}
- for(let i=0;i<54;i++){const u=.2+.6*hash(i,1),top=F+2.02+(edge(u)-F-2.02)*.62,y=lerp(F+2.08,top,hash(i,2));b.ball(.012+.022*hash(i,3)*hash(i,4),lerp(x0,x1,u),y,z+.045,{c:['#fff4cf','#9ff4ff','#ffc2e0'][i%3],glow:true,gem:true})}
+ for(let i=0;i<54;i++){const u=.2+.6*randomAt2Offset(i,1),top=F+2.02+(edge(u)-F-2.02)*.62,y=lerp(F+2.08,top,randomAt2Offset(i,2));b.ball(.012+.022*randomAt2Offset(i,3)*randomAt2Offset(i,4),lerp(x0,x1,u),y,z+.045,{c:['#fff4cf','#9ff4ff','#ffc2e0'][i%3],glow:true,gem:true})}
  b.ball(.2,cx+.12,F+2.62,z+.07,{c:['#ff8f5c','#ffd98c'],detail:2,s:[1,1,.45]});b.bar(Array.from({length:21},(_,i)=>{const a=tau*i/20;return [cx+.12+.36*cos(a),F+2.62+.1*sin(a)+.1*cos(a),z+.1+.05*sin(a)]}),.014,{c:'#c9f4ff',glow:true,n:4,seg:40})
  b.ball(.07,cx-.75,F+2.42,z+.06,{c:'#8fe9ff',glow:true,detail:1,s:[1,1,.5]});b.bar([[cx+.62,F+2.36,z+.06],[cx+.95,F+2.5,z+.06],[cx+1.25,F+2.56,z+.06]],t=>.022*(1-t)+.002,{c:'#fff0c0',glow:true,n:4,seg:6})
  // quilted skirt under the pipes and on the back of the shelves, and a stage wall of three curtained arches toward the stairs
@@ -116,10 +118,10 @@ function mapBack(){
 // ---- The ring floor is rubbed pale where people lean on the rail, with a few dropped ticket stubs and wishing coins.
 function worn(){
  for(const l of [0,1,2]){const b=builder(),y=l*6+.112
-  for(let i=0;i<17;i++){const a=tau*(i+.5*hash(i,l))/17;if(l===0&&sin(a)<-.85)continue
-   for(let k=0;k<6;k++){const q=a+(hash(k,i)-.5)*.11,r=14.98+.42*hash(i,k+9)*hash(k,i+4),L=.05+.08*hash(k,i+20),w=.009+.01*hash(i,k),t=q+PI/2+(hash(i,k+2)-.5)*.9,c=cos(t),d=sin(t),P=[[-L,-w],[L,-w],[L,w],[-L,w]].map(([u,v])=>[r*cos(q)+u*c-v*d,y,28+r*sin(q)+u*d+v*c]),o={c:mix('#5a4a86','#a493c4',.2+.5*hash(k,i+7))}
+  for(let i=0;i<17;i++){const a=tau*(i+.5*randomAt2Offset(i,l))/17;if(l===0&&sin(a)<-.85)continue
+   for(let k=0;k<6;k++){const q=a+(randomAt2Offset(k,i)-.5)*.11,r=14.98+.42*randomAt2Offset(i,k+9)*randomAt2Offset(k,i+4),L=.05+.08*randomAt2Offset(k,i+20),w=.009+.01*randomAt2Offset(i,k),t=q+PI/2+(randomAt2Offset(i,k+2)-.5)*.9,c=cos(t),d=sin(t),P=[[-L,-w],[L,-w],[L,w],[-L,w]].map(([u,v])=>[r*cos(q)+u*c-v*d,y,28+r*sin(q)+u*d+v*c]),o={c:mix('#5a4a86','#a493c4',.2+.5*randomAt2Offset(k,i+7))}
     b.tri(P[0],P[2],P[1],o);b.tri(P[0],P[3],P[2],o);b.tri(P[0],P[1],P[2],o);b.tri(P[0],P[2],P[3],o)}
    if(i%3===0){const q=a+.05,r=15.35;b.cyl(.026,.008,r*cos(q),y+.005,28+r*sin(q),{c:'#ffd98c',n:9})}if(i%4===1){const q=a-.06,r=15.2;b.box(.1,.004,.05,r*cos(q),y+.003,28+r*sin(q),{c:['#ff9a6a','#f7ead0','#8fd6d0'][i%3],ry:q*3})}}
   addTopFloorMeshes(b,'worn floor',String(l))}
 }
-export function walls(){cloudRoom();trailhead();platform();niche();mapBack();worn()}
+export function buildWallScenes(){cloudRoom();trailhead();platform();niche();mapBack();worn()}

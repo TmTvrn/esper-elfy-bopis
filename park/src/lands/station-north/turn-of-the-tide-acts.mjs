@@ -1,5 +1,4 @@
 // What the northern lands do when the wave from the spring passes them: one act each, 8 to 14 seconds, then back to work.
-import {LANDS} from '../../style/lands.mjs'
 import {PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
@@ -7,12 +6,13 @@ import {since} from '../../motion/turn-of-the-tide.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {source,cueAt} from '../../sound/index.mjs'
 import {ease01} from '../../core/math.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const [GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',TE='#157a80',TE1='#0d4a54',CREAM='#fff0d0',JADE='#3df0b4'
 
 /** 0 outside the act, 1 in the middle; a and b are the seconds to come and go. */
 const env=(s,len,a=.8,b=1.2)=>s<0||s>len?0:Math.min(ease01(s/a),ease01((len-s)/b))
 const find=n=>ctx.group('shell0').getObjectByName(n)
-export function acts(){
+export function buildStationNorthTideActs(){
  // Switchyard: the engine blows its stack and the table makes one whole round.
  const turn=find('Switchyard · turntable')
  const puffs=Array.from({length:7},(_,i)=>mover('Switchyard · steam '+i,'shell0',12.8,-9,66.3,i,b=>{for(const [x,y,z,r] of [[0,0,0,.2],[.17,.05,.04,.14],[-.15,.04,-.06,.15],[.02,.14,.1,.13]])b.ball(r,x,y,z,{c:['#d8c8e8','#fff8ee'],detail:1})}))

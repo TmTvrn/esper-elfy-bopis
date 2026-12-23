@@ -15,7 +15,6 @@ import {createTouchFinder} from './touch/touch-finder.mjs'
 import {createMover} from './touch/borrow-and-move.mjs'
 import {createSeatCamera} from './touch/seat-camera.mjs'
 import {createActions} from './touch/touch-actions.mjs'
-export {PRIZE_NAMES} from './touch/capsule-prizes.mjs'
 
 const WALK=new Set(['KeyW','KeyA','KeyS','KeyD','KeyQ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'])
 

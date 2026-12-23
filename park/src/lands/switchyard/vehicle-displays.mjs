@@ -12,7 +12,7 @@ import {updraft} from './updraft-table.mjs'
 
 const Y2=ctx.D.levels['2']+.08
 
-export default function buildVehicleDisplays(){
+export function buildVehicleDisplays(){
  const {group}=ctx
  // Level 0 pieces share one group so the deck cutaways show them with the floor.
  const g0=group('vehicles0')

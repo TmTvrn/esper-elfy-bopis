@@ -4,10 +4,14 @@ import {ctx} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import * as T from 'three'
-import {Gem,hash,ramp,smooth,lerp,leafBlade,bell} from '../../building/spring.mjs'
 import {mass,shard,RIDGE,BASALT} from '../../core/rock-geometry.mjs'
 import {addTopFloorMeshes,addTrailRocks} from '../../building/top-floor-groups.mjs'
 import {grassTuft,addFlower,hangingVine,TRAIL_GREENS} from '../../props/small-plants.mjs'
+import {Gem} from '../../building/spring/crystal.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
+import {ramp} from '../../core/colors.mjs'
+import {smoothPoints,lerp} from '../../core/curves.mjs'
+import {leafBlade,bell} from '../../building/spring/plants.mjs'
 const F=12.08,GOLD='#e8ae48',BARK='#7a5238'
 
 // ---- the giant --------------------------------------------------------------------------------------------------------
@@ -20,7 +24,7 @@ function giant(){
    mass(g,[.12,3.12,-.62],[.86,.72,.7],{seed:31,detail:3,band:.24,lift:.07,step:.045});mass(g,[.12,2.62,-.82],[.56,.32,.48],{seed:33,detail:2,lift:.1,step:.04});mass(g,[.12,3.5,-1],[.82,.2,.36],{seed:35,detail:2,lift:.13,step:.05,pitch:.2});mass(g,[.12,2.98,-1.34],[.17,.22,.16],{seed:37,detail:1,lift:.16})
    for(const s of [-1,1]){mass(g,[.12+s*.84,3.02,-.5],[.2,.36,.3],{seed:40+s,detail:1});mass(g,[.12+s*.47,2.82,-1.12],[.27,.2,.2],{seed:44+s,detail:1,lift:.12,step:.02})}
    // mane of tilted slabs from the brow over the back
-   for(let r=0;r<5;r++)for(let i=0;i<5-(r>3);i++){const u=(i-(r>3?1.5:2))/2,y=3.62+.42*Math.min(r,2)-.32*Math.max(0,r-2),z=-.95+r*.52,x=.1+u*(1+.16*r);shard(g,[x*.8,y-.12*u*u,z],[x*1.15+.1*u,y+.72-.42*u*u-.08*r,z+.78],.52,.24,{seed:r*7+i,lift:.02+.08*hash(r,i)})}
+   for(let r=0;r<5;r++)for(let i=0;i<5-(r>3);i++){const u=(i-(r>3?1.5:2))/2,y=3.62+.42*Math.min(r,2)-.32*Math.max(0,r-2),z=-.95+r*.52,x=.1+u*(1+.16*r);shard(g,[x*.8,y-.12*u*u,z],[x*1.15+.1*u,y+.72-.42*u*u-.08*r,z+.78],.52,.24,{seed:r*7+i,lift:.02+.08*randomAt2Offset(r,i)})}
    // near arm: shoulder, forearm, open palm held low in front
    mass(g,[-1.62,2.75,.2],[.78,.72,.74],{seed:51,step:.1});mass(g,[-1.98,1.85,-.32],[.6,.86,.6],{seed:53,pitch:-.25});mass(g,[-1.72,1,-1.12],[.62,.55,.86],{seed:55,turn:-.45});mass(g,[-1.05,.72,-1.72],[.62,.42,.6],{seed:57,turn:-.5})
    mass(g,[-.32,.55,-1.92],[1,.36,.78],{seed:59,detail:3,step:.05,lift:.06})
@@ -38,13 +42,13 @@ function giant(){
    b.bar([[-1.42,1.5,-.15],[-.8,1.42,-.55],[0,1.38,-.66],[.8,1.42,-.55],[1.42,1.5,-.15]],.13,{c:['#4b2c28','#8a5238'],n:6});for(const [x,z] of [[-.82,-.7],[.82,-.7],[1.2,-.5]])b.chamfer(.34,.36,.2,x,1.3,z,{c:['#6d3f30','#b06c44'],r:.05});b.ball(.17,0,1.4,-.82,{c:GOLD,gem:true,s:[1,1.1,.5]})
    b.bar([[1.35,3.3,-.25],[.9,2.5,-.72],[.3,1.7,-.72],[-.2,1.4,-.72]],.1,{c:['#5a332c','#96583a'],n:5});b.slab([[-.2,.0],[.2,.0],[.3,-.72],[0,-.98],[-.3,-.72]],.07,.02,1.3,-.8,{c:'#7f3b3e'});for(let i=0;i<4;i++)b.box(.42-.02*i,.05,.02,.02,1.12-i*.17,-.845,{c:i%2?'#e2a34e':'#d8c49a'})
    // the small mountain in the palm, with meadow and seedlings
-   const peak=(x,y,z,r,h,s)=>{const n=8,R=[[1,0],[.72,.28],[.42,.62],[0,1]],pt=(k,i)=>{const [q,u]=R[k],a=tau*(i+.4*hash(k,s))/n,j=1+.22*(hash(i%n,k+s)-.5);return [x+r*q*j*cos(a),y+h*u*(1+.12*(hash(i%n+3,k+s)-.5)*(k<3)),z+r*q*j*sin(a)]}
+   const peak=(x,y,z,r,h,s)=>{const n=8,R=[[1,0],[.72,.28],[.42,.62],[0,1]],pt=(k,i)=>{const [q,u]=R[k],a=tau*(i+.4*randomAt2Offset(k,s))/n,j=1+.22*(randomAt2Offset(i%n,k+s)-.5);return [x+r*q*j*cos(a),y+h*u*(1+.12*(randomAt2Offset(i%n+3,k+s)-.5)*(k<3)),z+r*q*j*sin(a)]}
      for(let k=0;k<3;k++)for(let i=0;i<n;i++){const c=k===2?['#d9d0f5','#ffffff']:k===1?['#7f6bc4','#b7a2ec']:['#54409a','#8a72c8'],ink=(nn,p,q)=>new T.Color(mix(c[0],c[1],Math.max(0,Math.min(1,.45+.5*nn.y-.4*nn.x+(q-.5)*.3))));g.quad(pt(k,i),pt(k+1,i),pt(k+1,i+1),pt(k,i+1),ink)}}
    peak(-.3,.86,-1.9,.55,.82,2);peak(.12,.84,-2.02,.36,.46,5);peak(-.72,.85,-1.98,.33,.4,8)
-   for(let i=0;i<26;i++){const a=tau*i/26,x=-.3+cos(a)*(.72+.16*hash(i)),z=-1.92+sin(a)*(.5+.1*hash(i,2));b.ball(.11,x,.88,z,{c:TRAIL_GREENS[i%4],s:[1.3,.6,1.1],detail:0});if(i%2)addFlower(b,x,.9,z,.8+.4*hash(i,3),['#ff9ac8','#ffffff','#c7a0ff'][i%3])}
+   for(let i=0;i<26;i++){const a=tau*i/26,x=-.3+cos(a)*(.72+.16*randomAt2Offset(i)),z=-1.92+sin(a)*(.5+.1*randomAt2Offset(i,2));b.ball(.11,x,.88,z,{c:TRAIL_GREENS[i%4],s:[1.3,.6,1.1],detail:0});if(i%2)addFlower(b,x,.9,z,.8+.4*randomAt2Offset(i,3),['#ff9ac8','#ffffff','#c7a0ff'][i%3])}
    // moss, flowers and a sapling on the shoulders
-   for(let i=0;i<46;i++){const s=i%2?1:-1,a=hash(i)*tau,r=hash(i,2)*.62,x=s*(1.5+.1*hash(i,4))+r*cos(a),z=.25+r*sin(a),y=3.36-.55*r*r+.05*hash(i,5);b.ball(.14+.08*hash(i,6),x,y-.02,z,{c:TRAIL_GREENS[(i>>1)%4],s:[1.3,.5,1.2],detail:0});if(i%3===0)addFlower(b,x,y+.04,z,1.1,i%9?'#c7a0ff':'#ff9ac8')}
-   for(let i=0;i<8;i++)hangingVine(b,-2.2-.12*hash(i),2.7+.3*hash(i,3),-.3+i*.12,.5+.7*hash(i,8),i)
+   for(let i=0;i<46;i++){const s=i%2?1:-1,a=randomAt2Offset(i)*tau,r=randomAt2Offset(i,2)*.62,x=s*(1.5+.1*randomAt2Offset(i,4))+r*cos(a),z=.25+r*sin(a),y=3.36-.55*r*r+.05*randomAt2Offset(i,5);b.ball(.14+.08*randomAt2Offset(i,6),x,y-.02,z,{c:TRAIL_GREENS[(i>>1)%4],s:[1.3,.5,1.2],detail:0});if(i%3===0)addFlower(b,x,y+.04,z,1.1,i%9?'#c7a0ff':'#ff9ac8')}
+   for(let i=0;i<8;i++)hangingVine(b,-2.2-.12*randomAt2Offset(i),2.7+.3*randomAt2Offset(i,3),-.3+i*.12,.5+.7*randomAt2Offset(i,8),i)
    b.bar([[1.5,3.3,.4],[1.6,3.8,.42],[1.5,4.25,.4]],t=>.07-.03*t,{c:BARK});for(let i=0;i<5;i++){const a=tau*i/5;b.ball(.26,1.5+.24*cos(a),4.3+.1*(i%2),.4+.24*sin(a),{c:i%2?'#ff9ac8':'#ffc9e0',s:[1,.75,1],detail:0})}
    // A small guide stands on the fingertips: pod body, two eyes on stalks, a leaf coat and a brass spyglass.
    b.at(.84,1.16,-2.02,.7,()=>{
@@ -55,7 +59,7 @@ function giant(){
    })
  }))
  // foot of the clearing: boulders, grass and flowers that hide the join with the floor
- for(let i=0;i<30;i++){const a=tau*i/30+.1,r=2.25+.22*hash(i,3),x=28.8+r*cos(a),z=30.6+r*1.02*sin(a);if(hash(i,9)>.45)mass(g,[x,F+.1,z],[.24+.16*hash(i),.2+.1*hash(i,2),.24],{seed:i+200,detail:1,pal:RIDGE});else grassTuft(b,x,F,z,1.1,i);if(i%3===0)addFlower(b,x+.1,F+.08,z,1.4,'#ff9ac8')}
+ for(let i=0;i<30;i++){const a=tau*i/30+.1,r=2.25+.22*randomAt2Offset(i,3),x=28.8+r*cos(a),z=30.6+r*1.02*sin(a);if(randomAt2Offset(i,9)>.45)mass(g,[x,F+.1,z],[.24+.16*randomAt2Offset(i),.2+.1*randomAt2Offset(i,2),.24],{seed:i+200,detail:1,pal:RIDGE});else grassTuft(b,x,F,z,1.1,i);if(i%3===0)addFlower(b,x+.1,F+.08,z,1.4,'#ff9ac8')}
  addTrailRocks(g,'giant');addTopFloorMeshes(b,'giant dressing')
 }
 // ---- the gate ---------------------------------------------------------------------------------------------------------
@@ -67,23 +71,23 @@ function ridgeGate(){
  for(const [u,w,h,l] of [[.08,.95,.62,.75],[.3,.95,.6,.4],[.52,.9,.66,0],[.72,.95,.58,-.4],[.93,.95,.62,-.75]])mass(g,[lerp(15.1,19.95,u),F+4.1+.8*sin(PI*u),z+.1*sin(u*20)],[w,h,.84],{seed:u*90|0,detail:3,pal:RIDGE,band:.4,dip:.2,step:.045,rough:.1,square:.74,lean:l,lift:.17})
  for(const [x,h,w] of [[14.9,1.25,.7],[16.1,1.7,.8],[17.5,2.15,1],[18.7,1.55,.8],[20.1,1.1,.6]]){const y=F+4.4+.55*sin(PI*(x-14.9)/5.3);shard(g,[x,y,z],[x+.35,y+.1+h,z+.15],w,.7,{pal:RIDGE,seed:x*9|0})}
  // crystals in the seams, moss on top, vines and one seed lantern on a chain
- for(let i=0;i<9;i++){const s=i%2?1:-1,x=s<0?15.35+.1*hash(i):19.7-.1*hash(i);b.ball(.1+.06*hash(i,2),x,F+.5+i*.4,z-.8,{c:['#ff9ae0','#7ff0ff','#c99bff'][i%3],gem:true,glow:true,s:[.6,1.8,.6],rz:s*.5})}
- for(let i=0;i<20;i++){const u=i/19,x=lerp(14.8,20.3,u),y=F+4.75+.85*sin(PI*u);b.ball(.24+.1*hash(i),x,y,z-.35+.7*hash(i,4),{c:TRAIL_GREENS[i%4],s:[1.3,.55,1.2],detail:0});if(i%2)addFlower(b,x,y+.1,z-.4,1.5,i%4===1?'#ff9ac8':'#ffffff')}
- for(let i=0;i<13;i++){const u=(i+.5)/13;hangingVine(b,lerp(15.4,19.6,u),F+3.85+.7*sin(PI*u),z-.75+.1*hash(i),.35+.9*hash(i,7)*(Math.abs(u-.5)*1.5+.25),i)}
+ for(let i=0;i<9;i++){const s=i%2?1:-1,x=s<0?15.35+.1*randomAt2Offset(i):19.7-.1*randomAt2Offset(i);b.ball(.1+.06*randomAt2Offset(i,2),x,F+.5+i*.4,z-.8,{c:['#ff9ae0','#7ff0ff','#c99bff'][i%3],gem:true,glow:true,s:[.6,1.8,.6],rz:s*.5})}
+ for(let i=0;i<20;i++){const u=i/19,x=lerp(14.8,20.3,u),y=F+4.75+.85*sin(PI*u);b.ball(.24+.1*randomAt2Offset(i),x,y,z-.35+.7*randomAt2Offset(i,4),{c:TRAIL_GREENS[i%4],s:[1.3,.55,1.2],detail:0});if(i%2)addFlower(b,x,y+.1,z-.4,1.5,i%4===1?'#ff9ac8':'#ffffff')}
+ for(let i=0;i<13;i++){const u=(i+.5)/13;hangingVine(b,lerp(15.4,19.6,u),F+3.85+.7*sin(PI*u),z-.75+.1*randomAt2Offset(i),.35+.9*randomAt2Offset(i,7)*(Math.abs(u-.5)*1.5+.25),i)}
  b.bar([[17.45,F+4.5,z-.3],[17.45,F+4,z-.3]],.014,{c:GOLD,n:4,seg:2});b.lathe([[0,-.3],[.17,-.12],[.2,.08],[.1,.26],[0,.3]],17.45,F+3.75,z-.3,{n:6,c:['#ffb24a','#fff2c0'],glow:true});b.ring(.2,.02,17.45,F+3.8,z-.3,{c:GOLD,rx:PI/2,n:6})
  for(const x of [14.9,20.2]){grassTuft(b,x,F,z-1.05,1.4,x*3|0);grassTuft(b,x,F,z+1.05,1.4,x*5|0)}
  addTrailRocks(g,'ridge gate');addTopFloorMeshes(b,'gate dressing')
 }
 // ---- cooled lava runs flush in the paving from the peak past the giant to the Lava Cube ----------------------------------
 function lavaPath(){
- const g=new Gem(),n=40,spine=smooth([[29,17],[27.2,19.2],[25.7,21.6],[25.3,24.4],[25.4,27.6],[25.2,31],[23.2,32.6],[20.9,33.8]].map(([x,z])=>[x,0,z]),n),lava=new T.MeshBasicMaterial({vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})
+ const g=new Gem(),n=40,spine=smoothPoints([[29,17],[27.2,19.2],[25.7,21.6],[25.3,24.4],[25.4,27.6],[25.2,31],[23.2,32.6],[20.9,33.8]].map(([x,z])=>[x,0,z]),n),lava=new T.MeshBasicMaterial({vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})
  for(let i=0;i<n;i++){
    const [ax,,az]=spine[i],[bx,,bz]=spine[i+1],L=Math.hypot(bx-ax,bz-az),dx=(bx-ax)/L,dz=(bz-az)/L,w=.72+.16*sin(i*.9)
-   const q=(u,v,y)=>[ax+dx*u*L-dz*v,F+y,az+dz*u*L+dx*v],c=ramp(['#ff5a1c','#ff8a24','#ffc14a'],hash(i)*.8+.1)
+   const q=(u,v,y)=>[ax+dx*u*L-dz*v,F+y,az+dz*u*L+dx*v],c=ramp(['#ff5a1c','#ff8a24','#ffc14a'],randomAt2Offset(i)*.8+.1)
    g.quad(q(0,-w,.004),q(0,w,.004),q(1.02,w,.004),q(1.02,-w,.004),()=>c)
    // worn plates of basalt with lit joints between them
-   for(let k=0;k<3;k++){const v0=lerp(-w-.1,w+.1,k/3)+.035,v1=lerp(-w-.1,w+.1,(k+1)/3)-.035,j=e=>(hash(i*5+k,e)-.5)*.05
-     const c0=ramp(BASALT,.2+.5*hash(i,k)),P=[[.03,v0+j(1)],[.5,v0-.02],[.97,v0+j(2)],[.99,(v0+v1)/2],[.96,v1],[.5,v1+.02],[.04,v1+j(3)],[.01,(v0+v1)/2]].map(([u,v])=>q(u,v,.009)),m=q(.5,(v0+v1)/2,.011)
+   for(let k=0;k<3;k++){const v0=lerp(-w-.1,w+.1,k/3)+.035,v1=lerp(-w-.1,w+.1,(k+1)/3)-.035,j=e=>(randomAt2Offset(i*5+k,e)-.5)*.05
+     const c0=ramp(BASALT,.2+.5*randomAt2Offset(i,k)),P=[[.03,v0+j(1)],[.5,v0-.02],[.97,v0+j(2)],[.99,(v0+v1)/2],[.96,v1],[.5,v1+.02],[.04,v1+j(3)],[.01,(v0+v1)/2]].map(([u,v])=>q(u,v,.009)),m=q(.5,(v0+v1)/2,.011)
      for(let e=0;e<8;e++)g.tri(P[(e+1)%8],P[e],m,(nn,p,h)=>c0.clone().multiplyScalar(.85+.35*h))}
  }
  lava.side=T.DoubleSide;ctx.group('trail2').add(g.mesh(lava,'lava path'))
@@ -110,7 +114,7 @@ function camp(){
  for(let i=0;i<15;i++)b.box(.23,.03,3.1,36.32+i*.245,F+.012,33.75,{c:i%3?'#8f6444':'#a5764f'});for(const z of [32.2,35.3])b.box(3.66,.05,.09,38.03,F+.02,z,{c:GOLD})
  for(const z of [32.7,35]){b.lathe([[.24,0],[.2,.08],[.07,.2],[.06,1.05],[.11,1.12]],39.25,F,z,{n:8,c:['#3a2a45','#7a5a86']});b.cyl(.09,.62,39.28,F+1.28,z,{c:['#c98a3c','#ffe0a0'],rz:PI/2-.12,n:10});b.ring(.13,.02,39.58,F+1.32,z,{c:'#fff2c0',ry:PI/2,n:12});b.ring(.1,.018,38.97,F+1.24,z,{c:'#2a1a3a',ry:PI/2,n:12})}
  for(const z of [32.25,35.4]){b.bar([[39.55,F,z],[39.4,F+2.6,z],[38.6,F+3.5,z],[37.4,F+3.75,z]],t=>.1-.05*t,{c:BARK,n:6,seg:10});b.bar([[36.4,F,z],[36.5,F+2.6,z],[36.9,F+3.45,z],[37.4,F+3.75,z]],t=>.09-.04*t,{c:BARK,n:6,seg:10})}
- b.bar([[37.4,F+3.75,32.1],[37.4,F+3.95,33.8],[37.4,F+3.75,35.5]],.07,{c:BARK,n:6,seg:6});for(let i=0;i<22;i++){const z=32.2+3.2*hash(i,2),s=i%2?1:-1;leafBlade(b,[37.4+s*.1,F+3.8,z],(s>0?0:PI)-.3+hash(i)*.6,1.35+.5*hash(i,4),.28,TRAIL_GREENS[i%4],-.12)}
+ b.bar([[37.4,F+3.75,32.1],[37.4,F+3.95,33.8],[37.4,F+3.75,35.5]],.07,{c:BARK,n:6,seg:6});for(let i=0;i<22;i++){const z=32.2+3.2*randomAt2Offset(i,2),s=i%2?1:-1;leafBlade(b,[37.4+s*.1,F+3.8,z],(s>0?0:PI)-.3+randomAt2Offset(i)*.6,1.35+.5*randomAt2Offset(i,4),.28,TRAIL_GREENS[i%4],-.12)}
  for(let i=0;i<5;i++){const x=36.8+i*.55,z=32.6+i*.5;b.bar([[x,F+3.6,z],[x,F+3.1,z]],.008,{c:GOLD,n:4,seg:2});bell(b,x,F+3.15,z,1)}
  addTrailRocks(g,'camp stones');addTopFloorMeshes(b,'camp')
 }
@@ -120,10 +124,10 @@ function trellis(x0,x1,z,y0,h){
  const fruit=['#ff9a4a','#ff6f8f','#ffd25a','#8fe0a0']
  for(let i=0;i<=n;i++){const x=lerp(x0,x1,i/n);b.cyl(.035,h,x,F+y0+h/2,z,{c:BARK,n:6});b.ball(.06,x,F+y0+h+.03,z,{c:GOLD})}
  for(const s of [-1,1])for(let i=-3;i<n;i++){const a=[lerp(x0,x1,(s>0?i:n-i)/n),y0],e=[a[0]+s*(x1-x0)/n*3,y0+h],t0=Math.max(0,s>0?(x0-a[0])/(e[0]-a[0]):(x1-a[0])/(e[0]-a[0])),t1=Math.min(1,s>0?(x1-a[0])/(e[0]-a[0]):(x0-a[0])/(e[0]-a[0]));if(t1-t0>.05)b.bar([[lerp(a[0],e[0],t0),F+lerp(a[1],e[1],t0),z-.02],[lerp(a[0],e[0],t1),F+lerp(a[1],e[1],t1),z-.02]],.018,{c:'#a5764f',n:4,seg:2})}
- for(let i=0;i<n*46;i++){const x=lerp(x0,x1,hash(i,90)),y=F+y0+h*hash(i,91);leafBlade(b,[x,y,z-.05-.12*hash(i,95)],-PI/2+(hash(i,92)-.5)*2.4,.44+.26*hash(i,93),.225,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],-.75+.45*hash(i,94));if(i%7===0)b.ball(.12,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
+ for(let i=0;i<n*46;i++){const x=lerp(x0,x1,randomAt2Offset(i,90)),y=F+y0+h*randomAt2Offset(i,91);leafBlade(b,[x,y,z-.05-.12*randomAt2Offset(i,95)],-PI/2+(randomAt2Offset(i,92)-.5)*2.4,.44+.26*randomAt2Offset(i,93),.225,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],-.75+.45*randomAt2Offset(i,94));if(i%7===0)b.ball(.12,x,y-.08,z-.14,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:1})}
  // the side towards the bonsai: laths, fewer leaves and some of the same fruit
  for(let i=0;i<=n*2;i++)b.box(.045,h-.1,.02,lerp(x0+.1,x1-.1,i/n/2),F+y0+h/2,z+.09,{c:i&1?'#a5764f':BARK});for(const v of [.12,.5,.88])b.box(x1-x0,.06,.02,(x0+x1)/2,F+y0+h*v,z+.108,{c:'#c08a5c'})
- for(let i=0;i<84;i++){const x=lerp(x0+.1,x1-.1,hash(i,190)),y=F+y0+h*(.1+.9*Math.sqrt(hash(i,191)));leafBlade(b,[x,y,z+.13+.1*hash(i,195)],-PI/2+(hash(i,192)-.5)*2.4,.46+.26*hash(i,193),.24,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],.75-.45*hash(i,194));if(i%7===0)b.ball(.12,x,y-.08,z+.2,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:0})}
+ for(let i=0;i<84;i++){const x=lerp(x0+.1,x1-.1,randomAt2Offset(i,190)),y=F+y0+h*(.1+.9*Math.sqrt(randomAt2Offset(i,191)));leafBlade(b,[x,y,z+.13+.1*randomAt2Offset(i,195)],-PI/2+(randomAt2Offset(i,192)-.5)*2.4,.46+.26*randomAt2Offset(i,193),.24,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],.75-.45*randomAt2Offset(i,194));if(i%7===0)b.ball(.12,x,y-.08,z+.2,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:0})}
  addTopFloorMeshes(b,'bean trellis')
 }
-export function trail(){giant();ridgeGate();lavaPath();camp();trellis(26.6,32.1,34.98,.35,3.0)}
+export function buildTrailGiantAndCamp(){giant();ridgeGate();lavaPath();camp();trellis(26.6,32.1,34.98,.35,3.0)}

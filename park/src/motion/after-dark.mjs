@@ -117,7 +117,7 @@ function breath(){
  pose(0);every((t,dt,view)=>{const c=view?.cam?.position;if(c&&(c.y>y+9||Math.hypot(c.x-x,-c.z-z)>30))return;pose(t)})
 }
 
-export function dusk(){
+export function runAfterDark(){
  try{breath()}catch(e){report.error=e.message;console.warn('breath',e)}
  try{afterDark()}catch(e){report.error=e.message;console.warn('dusk',e)}
  try{curls()}catch(e){report.error=e.message;console.warn('smells',e)}

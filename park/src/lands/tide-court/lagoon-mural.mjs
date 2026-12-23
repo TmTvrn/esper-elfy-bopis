@@ -1,7 +1,7 @@
 // North wall of the Agate Lagoon paint shop: a mural of the lagoon at sunrise, drips running down to the skirting, brush marks at
 // the ends, and a last patch that is only drawn, with the ladder still in front of it.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero} from '../loop.mjs'
+import {addStillModel} from '../../core/place-model.mjs'
 const X0=-35.35, X1=-26.05, Z=52.06, W=X1-X0, SEA=['#1d2f6f','#1f5f9c','#1fa0b8','#4fd6c8','#b8f5e0'], SKY=['#3a1f66','#7a2f8f','#e0528f','#ff9a5c','#ffd98a']
 const noise=i=>{const v=Math.sin(i*47.3+5.1)*43758.5;return v-Math.floor(v)}
 function mural(b){
@@ -37,4 +37,4 @@ function mural(b){
   for(const x of [-1.6,2.6]){b.bar([[x,4.3,-.1],[x,4.42,-.5],[x,4.3,-.72]],.028,{c:'#e0a34a',n:6});b.lathe([[.18,-.12],[.13,.02],[.04,.08]],x,4.25,-.76,{c:'#8d5a2b',n:10});b.ball(.1,x,4.15,-.76,{c:'#ffe6b0',glow:true})}
  })
 }
-export function buildLagoonMural(){hero('Lagoon · mural','props0',mural)}
+export function buildLagoonMural(){addStillModel('Lagoon · mural','props0',mural)}

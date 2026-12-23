@@ -3,14 +3,14 @@
 // window of its own. Below the horizon hang the cues: done, now, next. The GO button on the desk starts the Turn of the Tide.
 // Local frame: the wall stands at z 0, x runs along it, the room lies in front (minus z) and opens onto the crew street.
 import {fit} from '../style/walls.mjs'
-import {LANDS} from '../style/lands.mjs'
-import {crest} from '../props/guest-amenities.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {mover,swarm} from '../core/hero-models.mjs'
 import {board} from '../style/signage.mjs'
 import {turn,turnOn} from '../motion/turn-of-the-tide.mjs'
 import {cue} from '../sound/index.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {crest} from '../style/crests.mjs'
+import {addMovingModel,addInstancedModel} from '../core/place-model.mjs'
 const NIGHT='#191440',INDIGO='#2c2468',VIOLET='#54409c',INK='#120f2c',GOLD='#f0b95a',DIM='#a8742f',CREAM='#fff2d4',WARM='#ffe4a6',CYAN='#58e6e6',GREEN='#74f59a',AMBER='#ffb845',ROSE='#ff6f91',ORANGE='#ff9a52',STEEL='#b7bfc7'
 const F=.035,CY=1.74,R0=.86,R1=1.6,RW=2.13,RB=2.5
 const RING=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud']
@@ -147,19 +147,19 @@ export function buildShowControlWall({level='1',x,z,y=0,ang=0}){
  const hour=()=>window.study?.hour?.()??19.3
  // the arm: a sun in front, a moon that pulls the other way
  const [ax,az]=out(0,-.2)
- mover('Show control · hour hand',group,[ax,y+CY+F,az],b=>{
+ addMovingModel('Show control · hour hand',group,[ax,y+CY+F,az],b=>{
    b.bar([[0,0,0],[1.36,0,0]],.022,{c:[DIM,GOLD],n:6});b.cyl(.075,.06,0,0,0,{c:GOLD,n:16,rx:PI/2});b.cyl(.04,.08,0,0,0,{c:ROSE,n:12,rx:PI/2})
    b.at(1.5,0,0,0,()=>{b.cyl(.125,.05,0,0,-.01,{c:'#ffd45a',glow:true,n:18,rx:PI/2});b.ring(.14,.016,0,0,-.02,{c:ORANGE,n:18,m:4});for(let i=0;i<10;i++){const a=i*tau/10;b.slab([[.15,-.03],[.225,0],[.15,.03]],.03,0,0,0,{c:i%2?ORANGE:GOLD,rz:a})}})
    b.at(-.69,0,.152,0,()=>{b.cyl(.105,.012,0,0,0,{c:['#cfd4ff','#ffffff'],glow:true,n:18,rx:PI/2});for(const [u,v,r] of [[.03,.04,.022],[-.04,-.02,.03],[.02,-.055,.016]])b.cyl(r,.014,u,v,-.002,{c:'#a9aee0',n:8,rx:PI/2})})
  },o=>o.rotation.set(0,ang,angle(hour()),'YXZ'))
  // one lamp beside every window, passing the word round
- swarm('Show control · land lamps',group,12,b=>b.ball(.042,0,0,0,{c:GREEN,glow:true,gem:1}),(i,t)=>{const a=angleOf(i),[u,v]=out((RW-.3)*cos(a),-.09);return [u,y+F+CY+(RW-.3)*sin(a),v,ang,0,turnOn()?.8+1.3*Math.max(0,sin(t*5-i*.52)):.75+.5*Math.max(0,sin(t*1.6-i*.52))]})
+ addInstancedModel('Show control · land lamps',group,12,b=>b.ball(.042,0,0,0,{c:GREEN,glow:true,gem:1}),(i,t)=>{const a=angleOf(i),[u,v]=out((RW-.3)*cos(a),-.09);return [u,y+F+CY+(RW-.3)*sin(a),v,ang,0,turnOn()?.8+1.3*Math.max(0,sin(t*5-i*.52)):.75+.5*Math.max(0,sin(t*1.6-i*.52))]})
  // faders that move by themselves
- swarm('Show control · faders',group,20,b=>{b.chamfer(.055,.045,.085,0,.02,0,{c:[VIOLET,CREAM],r:.012,rx:SL});b.box(.056,.006,.012,0,.044,-.012,{c:ROSE,rx:SL})},(i,t)=>{const s=i<10?-1:1,k=i%10,v=-.07+.13*sin(t*.32*(1+.3*(k%3))+k*1.7+s),[u,w]=on(s*.4,2.95,-.45+k*.1,v);return [u,y+F+top(v)+.018,w,ang-s*.4,0,1]})
+ addInstancedModel('Show control · faders',group,20,b=>{b.chamfer(.055,.045,.085,0,.02,0,{c:[VIOLET,CREAM],r:.012,rx:SL});b.box(.056,.006,.012,0,.044,-.012,{c:ROSE,rx:SL})},(i,t)=>{const s=i<10?-1:1,k=i%10,v=-.07+.13*sin(t*.32*(1+.3*(k%3))+k*1.7+s),[u,w]=on(s*.4,2.95,-.45+k*.1,v);return [u,y+F+top(v)+.018,w,ang-s*.4,0,1]})
  // the button
- const [gx,gz]=on(0,2.95,.22,-.1),G=mover('Show control · go',group,[gx,y+F+top(-.1)+.035,gz],b=>{b.lathe([[.125,0],[.125,.045],[.1,.085],[.05,.105],[.001,.11]],0,0,0,{c:['#1fae5c','#8dffb0'],glow:true,n:16,rx:SL})},(o,t)=>{o.rotation.y=ang;o.scale.set(1,turnOn()?.45:1+.08*Math.max(0,sin(t*2.4)),1)})
+ const [gx,gz]=on(0,2.95,.22,-.1),G=addMovingModel('Show control · go',group,[gx,y+F+top(-.1)+.035,gz],b=>{b.lathe([[.125,0],[.125,.045],[.1,.085],[.05,.105],[.001,.11]],0,0,0,{c:['#1fae5c','#8dffb0'],glow:true,n:16,rx:SL})},(o,t)=>{o.rotation.y=ang;o.scale.set(1,turnOn()?.45:1+.08*Math.max(0,sin(t*2.4)),1)})
  ;(ctx.touchables??=[]).push({name:'The GO button',verb:'Press it',level,x:gx,y:y+.7,z:gz,r:.32,h:.6,mesh:G,act:()=>{if(turnOn()){cue('bell');return {title:'Show control',text:'One show at a time. This one is still running.'}}turn();cue('bell');return {title:'Go!',text:'Down at the spring the water stands up. Its light runs through every land.'}}})
- const [lx,lz]=out(-2.86,-3.52);mover('Show control · show lamp',group,[lx,y+2.68+F,lz],b=>b.ball(.085,0,.04,0,{c:'#ff5a6e',glow:true,gem:1}),(o,t)=>o.scale.setScalar(turnOn()?1.15+.2*sin(t*7):.55))
+ const [lx,lz]=out(-2.86,-3.52);addMovingModel('Show control · show lamp',group,[lx,y+2.68+F,lz],b=>b.ball(.085,0,.04,0,{c:'#ff5a6e',glow:true,gem:1}),(o,t)=>o.scale.setScalar(turnOn()?1.15+.2*sin(t*7):.55))
  // words
  const say=(key,text,p,fg,bg,k=.58,turned=0)=>{const [u,v]=out(p.x,p.z);board({key:'cue|'+key,level,x:u,y,z:v,ang:ang+turned,p:{...p,x:0,z:0},bg,px:320,draw:(g,W,H,L)=>L(g,text,W/2,H/2,H*k,W*.92,fg,bg,bg)})}
  say('now','Now',{x:-2.42+3*.807,y:1.572+F,z:-.2,w:.46,h:.12},'#0d3b2e',GREEN,.8);say('next','Next',{x:-2.42+4*.807,y:1.572+F,z:-.2,w:.46,h:.12},'#4a2408',AMBER,.8)

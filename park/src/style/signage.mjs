@@ -468,4 +468,3 @@ export function finishSigns(){
 
 // ---------- review sheet. Each kind has its own patch of ground, seen from the distance it is read at.
 
-export {icon,emblem} from './signs/pictograms.mjs' // forward

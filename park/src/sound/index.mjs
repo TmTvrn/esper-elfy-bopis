@@ -13,7 +13,6 @@ import {clamp} from '../core/math.mjs'
 import {CUES,SHOTS} from './short-sounds.mjs'
 import {shotBuffer} from './sound-buffers.mjs'
 import {engine} from './sound-engine.mjs'
-export {setup} from './sound-map.mjs'
 
 // ---- the visitor's side: one button, one slider, remembered ----
 const KEY='wonder-wheel-sound'

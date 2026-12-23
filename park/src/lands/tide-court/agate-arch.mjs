@@ -1,7 +1,8 @@
 // The banded agate arch with its crystal clusters over the Little Lagoon table.
-import {sin,cos,tau} from '../../core/scene-context.mjs'
+import {sin,cos} from '../../core/scene-context.mjs'
 import * as T from 'three'
 import {PEARL,F} from './little-lagoon-layout.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildAgateArch({quad,beam,face,put}){
  // A folded, stepped banded agate-geode seam sweeping across the ceiling and curving down both west and east edges.

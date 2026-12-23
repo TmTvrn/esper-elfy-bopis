@@ -1,6 +1,7 @@
 // The Little Lagoon table body, its shelf and basin, the spill and the foam on the water.
 import {X0,LZ0,W,LZ1,F,LO,JADE,X1,PEARL,IX,IZ,WLO,SZ0,SZ1,JADE2,HI,WHI,CX,CORAL,SHALLOW,WATER,PI} from './little-lagoon-layout.mjs'
-import {cos,tau,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildLagoonTableAndWater({pad,put,box,quad,ripple}){
 

@@ -2,11 +2,11 @@
 // statues, one crest for every land over the shop windows, the station front on the Rail side, and the pilasters, friezes
 // and awnings that run round the upper floors. Everything is flat on the wall or above head height except the door piers.
 import {define,place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {hero,mover} from '../core/hero-models.mjs'
-import {crest} from '../props/guest-amenities.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {sign} from '../style/signage.mjs'
 import '../people/figure-stands.mjs'
+import {addStillModel,addMovingModel} from '../core/place-model.mjs'
+import {crest} from '../style/crests.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const INK='#1b1236',PLUM='#3a1f57',PLUM2='#5c3a80',LILAC='#8a62ae',BERRY='#7d2f62',ROSE='#c9486a',CORAL='#f0745a',TEAL='#157a80',DEEP='#0c4750',SEA='#4db3b0',AQUA='#8effe6',GOLD='#f0bd55',GOLD2='#a8672a',WARM='#ffe39a',CREAM='#fff2d4',ORANGE='#e37a3a'
 const EAST=PI/2
@@ -223,12 +223,12 @@ function seed(b){
 }
 
 export function buildBuildingFront(){
- hero('Summit · seed lantern','Facade',seed)
- hero('Great door · stone fan','Facade',fan)
- for(const s of[-1,1])hero('Great door · pier '+(s<0?'west':'east'),'Facade',b=>b.at(s*6.32,0,0,0,()=>pier(b,s)),true)
+ addStillModel('Summit · seed lantern','Facade',seed)
+ addStillModel('Great door · stone fan','Facade',fan)
+ for(const s of[-1,1])addStillModel('Great door · pier '+(s<0?'west':'east'),'Facade',b=>b.at(s*6.32,0,0,0,()=>pier(b,s)),true)
  place('fig_countess_driftbell','out',-6.32,1.13,-1.18,0,.98);place('fig_lanterngrin','out',6.32,1.13,-1.18,0,1.04)
  for(const [x,text] of[[-6.32,'Countess Driftbell'],[6.32,'Lanterngrin']])sign({kind:'facade',land:'star',level:'0',x,y:.85,z:-2.115,ang:0,text,w:1.02,h:.16})
- hero('Road front · land crests','Facade',b=>{for(const s of[-1,1])ROW[s<0?0:1].forEach((k,j)=>b.at(s*(8.25+4.5*j),0,-.19,0,()=>bay(b,k)))})
+ addStillModel('Road front · land crests','Facade',b=>{for(const s of[-1,1])ROW[s<0?0:1].forEach((k,j)=>b.at(s*(8.25+4.5*j),0,-.19,0,()=>bay(b,k)))})
  for(const s of[-1,1])ROW[s<0?0:1].forEach((k,j)=>{if(LANDS[k])sign({kind:'facade',land:k,level:'0',x:s*(8.25+4.5*j),y:3.9,z:-.19-.2,ang:0,text:LANDS[k].name,w:2.3,h:.27})})
  // the long wall: x is the wall's face, a the way it looks
  const wall=(x,a,pier,skip)=>{
@@ -238,11 +238,10 @@ export function buildBuildingFront(){
    for(const z of[6,12,18,24,30,36,42,48]){if(!skip(z,0))go('palace_suns',z,4.02);if(!skip(z,1))go('palace_comets',z,10.3);go('palace_awning',z,16.2,.0)}
  }
  wall(X,EAST,[15,21,33],(z,l)=>l===0&&z===18)                          // the crew halls stand against the west wall
- hero('Rail front · station door','Facade',railDoor);hero('Rail front · travel pictures','Facade',posters);hero('Road front · attraction posters','props0',gallery)
+ addStillModel('Rail front · station door','Facade',railDoor);addStillModel('Rail front · travel pictures','Facade',posters);addStillModel('Road front · attraction posters','props0',gallery)
  for(const q of boards){const e=q.ang===EAST;sign({kind:'facade',land:'star',level:'0',x:e?q.x+.05+.155:q.u,y:q.y,z:e?q.z+q.u:-.3-.155,ang:q.ang,text:q.text,w:1.26,h:.18})}
  sign({kind:'facade',land:'star',level:'0',x:X+.23,y:4.98,z:DOOR,ang:EAST,text:'The Sixth Berth',w:5.7,h:.86})
  // hands of the clock over the Rail door keep the visitor's own time
- const hands=(name,len,w,turn)=>mover(name,'Facade',[X+.33,6.42,DOOR],b=>{b.slab([[-w,-.1],[w,-.1],[w*.6,len],[0,len+.06],[-w*.6,len]],.02,0,0,0,{c:INK});b.cyl(.05,.03,0,0,-.01,{c:GOLD,rx:PI/2,n:10})},(o,t)=>{const d=new Date(),s=t?d.getHours()*3600+d.getMinutes()*60+d.getSeconds():36480;o.rotation.set(0,EAST,0);o.rotateZ(-turn(s))})
+ const hands=(name,len,w,turn)=>addMovingModel(name,'Facade',[X+.33,6.42,DOOR],b=>{b.slab([[-w,-.1],[w,-.1],[w*.6,len],[0,len+.06],[-w*.6,len]],.02,0,0,0,{c:INK});b.cyl(.05,.03,0,0,-.01,{c:GOLD,rx:PI/2,n:10})},(o,t)=>{const d=new Date(),s=t?d.getHours()*3600+d.getMinutes()*60+d.getSeconds():36480;o.rotation.set(0,EAST,0);o.rotateZ(-turn(s))})
  hands('Rail clock · hours',.3,.035,s=>s/43200*tau);hands('Rail clock · minutes',.47,.025,s=>s/3600*tau)
 }
-export {buildBuildingFront as palace} // forward

@@ -2,7 +2,8 @@
 // Dark lower rings give the small objects reflected violet from the floor, even at night.
 import * as T from 'three'
 import {addScaled,cross} from '../../core/points.mjs'
-import {cos,tau,sin,ctx} from '../../core/scene-context.mjs'
+import {cos,sin,ctx} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function createReceivingPaint({e,G}){
  const {sign,TOP:{I1}}=e

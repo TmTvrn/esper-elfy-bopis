@@ -3,9 +3,10 @@
 import {ctx} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
-import {hash,lerp} from '../../building/spring.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {hangingVine,addFlower} from '../../props/small-plants.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
+import {lerp} from '../../core/curves.mjs'
 const F=12.08,GOLD='#e8ae48',PALE='#ffe3a6',WOOD=['#5a3520','#8a5a34'],W=-PI/2
 const both=(b,P,Q,R,o)=>{b.tri(P,Q,R,o);b.tri(P,R,Q,o)}
 const quad=(b,A,B,C,D,o)=>{both(b,A,B,C,o);both(b,A,C,D,o)}
@@ -35,7 +36,7 @@ function ribbons(b){
  b.at(-9.7,F,2.8,W,()=>{
   sheet(b,-.68,.14,.68,2.56,-.005,{c:'#3a2560'});for(const s of [-1,1])b.box(.05,2.44,.06,s*.68,1.35,-.03,{c:GOLD});for(const y of [.14,2.57])b.box(1.4,.06,.08,0,y,-.03,{c:GOLD})
   const C=['#ff7fb4','#ffc857','#5fd0c8','#a48be0','#ff8a5a','#8fe07a']
-  for(let j=0;j<3;j++){const y=2.16-j*.72;b.box(1.26,.035,.05,0,y+.17,-.03,{c:WOOD[1]});for(let i=0;i<3;i++){const x=-.42+i*.42,c=C[(i*2+j)%6],l=.32+.16*hash(i,j+4);b.cyl(.13,.09,x,y,-.09,{c:[c,mix(c,'#ffffff',.3)],rx:PI/2,n:9});b.cyl(.045,.11,x,y,-.1,{c:PALE,rx:PI/2,n:6})
+  for(let j=0;j<3;j++){const y=2.16-j*.72;b.box(1.26,.035,.05,0,y+.17,-.03,{c:WOOD[1]});for(let i=0;i<3;i++){const x=-.42+i*.42,c=C[(i*2+j)%6],l=.32+.16*randomAt2Offset(i,j+4);b.cyl(.13,.09,x,y,-.09,{c:[c,mix(c,'#ffffff',.3)],rx:PI/2,n:9});b.cyl(.045,.11,x,y,-.1,{c:PALE,rx:PI/2,n:6})
    const P=[[x+.12,y,-.09],[x+.13,y-l*.5,-.13],[x+.1+.05*(i-1),y-l,-.08]];for(let k=0;k<2;k++){const a=P[k],d=P[k+1];quad(b,[a[0]-.035,a[1],a[2]],[a[0]+.035,a[1],a[2]],[d[0]+.035,d[1],d[2]],[d[0]-.035,d[1],d[2]],{c:mix(c,'#2a1040',k*.18)})}}}
   b.ball(.085,-.13,.86,-.1,{c:['#5fbf9a','#a8f0c8'],s:[1,1.15,.8]});eyes(b,-.13,.9,-.17,.9);b.bar([[-.07,.83,-.13],[0,.8,-.17],[.06,.76,-.15]],.014,{c:'#5fbf9a',n:3})
  })
@@ -44,14 +45,14 @@ function ribbons(b){
 function paper(b){
  b.at(20.85,F,.02,PI,()=>{const w=1,C=['#38306e','#6a3f86','#b0506e','#e8835a','#ffd9a0']
   for(let k=0;k<5;k++){const z=-.03-.035*k,top=i=>{const h=[2.45,2.05,1.6,1.12,.62][k];return h+(.16*sin(i*1.7+k*2)+(i%2?.16:-.06))*(k<4?1:.4)},n=8;for(let i=0;i<n;i++){const a=lerp(-w,w,i/n),c=lerp(-w,w,(i+1)/n);quad(b,[a,.04,z],[c,.04,z],[c,top(i+1),z],[a,top(i),z],{c:mix(C[k],'#ffffff',i%2?.06:0)})}
-   if(k&&k<4)for(let i=0;i<4;i++){const x=-.78+.5*i+.12*(k%2),y=[0,1.5,1.05,.68][k]+.12*hash(i,k);sheet(b,x-.045,y,x+.045,y+.15,z-.006,{c:'#ffe08a',glow:true})}}
+   if(k&&k<4)for(let i=0;i<4;i++){const x=-.78+.5*i+.12*(k%2),y=[0,1.5,1.05,.68][k]+.12*randomAt2Offset(i,k);sheet(b,x-.045,y,x+.045,y+.15,z-.006,{c:'#ffe08a',glow:true})}}
   b.ring(.2,.018,.45,2.62,-.05,{c:GOLD,n:12});for(let i=0;i<9;i++){const a=tau*i/9;both(b,[.45,2.62,-.05],[.45+.19*cos(a),2.62+.19*sin(a),-.05],[.45+.19*cos(a+.55),2.62+.19*sin(a+.55),-.08],{c:i%2?'#fff3da':'#ffd98c',glow:i%3===0})}
   // two neighbours on the lowest roof share one umbrella
   for(const [x,c] of [[-.3,'#38a8b0'],[-.17,'#a8364f']]){b.lathe([[.055,0],[.03,.1],[0,.13]],x,.7,-.2,{n:5,c});b.ball(.035,x,.85,-.2,{c:'#fff3da',detail:0})}b.bar([[-.235,.78,-.2],[-.235,1.02,-.2]],.007,{c:GOLD,n:3});b.lathe([[.15,0],[.08,.07],[0,.1]],-.235,.98,-.2,{n:7,c:['#ffc857','#f0683c']})
  })
  b.at(21.93,F,2.4,PI/2,()=>{const C=['#fff3da','#ffcf7a','#f0683c','#38a8b0','#a8364f','#c9a4ff'],r=.13
   b.box(1.5,.06,.24,0,.52,-.1,{c:WOOD[1]});for(const s of [-1,1])b.box(.06,.4,.2,s*.66,.3,-.08,{c:WOOD[0]})
-  for(let j=0;j<8;j++)for(let i=0;i<(j%2?5:6);i++){const x=(i-(j%2?2:2.5))*.25,y=.68+j*.217;if(y>2.1&&Math.abs(x)>.45)continue;const home=j===4&&i===2,c=C[Math.floor(hash(i+3,j)*6)],d=home?.05:.06+.14*hash(j,i),P=k=>[x+r*cos(PI/6+k*PI/3),y+r*sin(PI/6+k*PI/3)]
+  for(let j=0;j<8;j++)for(let i=0;i<(j%2?5:6);i++){const x=(i-(j%2?2:2.5))*.25,y=.68+j*.217;if(y>2.1&&Math.abs(x)>.45)continue;const home=j===4&&i===2,c=C[Math.floor(randomAt2Offset(i+3,j)*6)],d=home?.05:.06+.14*randomAt2Offset(j,i),P=k=>[x+r*cos(PI/6+k*PI/3),y+r*sin(PI/6+k*PI/3)]
    for(let k=0;k<6;k++){const A=P(k),B=P(k+1),q=.62,a=[x+(A[0]-x)*q,y+(A[1]-y)*q],e=[x+(B[0]-x)*q,y+(B[1]-y)*q];quad(b,[...A,0],[...B,0],[...B,-d],[...A,-d],{c:mix(c,'#5a2a40',.18+.05*k)});quad(b,[...A,-d],[...B,-d],[...e,-d],[...a,-d],{c:mix(c,'#ffffff',.2)});both(b,[...a,-d],[...e,-d],[x,y,-d+.05],{c:home?'#ffb765':mix(c,'#3a1a30',.5),glow:home})}
    if(home){b.ball(.055,x,y-.03,-.07,{c:['#c9a4ff','#e8d8ff']});eyes(b,x,y,-.12,.6);b.box(.09,.05,.01,x+.02,y-.07,-.13,{c:'#fff3da',rx:-.5})}}
  })
@@ -70,7 +71,7 @@ function garden(b){
   b.lathe([[.4,0],[.44,.05],[.36,.09]],0,1.52,0,{n:16,c:['#8d5a2b',GOLD],rx:-PI/2});b.cyl(.36,.02,0,1.52,-.06,{c:'#fff3da',rx:PI/2,n:16});const C=['#5fb0e0','#8fd0e8','#c9d8e8','#ffe08a','#ffc257'];for(let i=0;i<5;i++){const a=PI*1.1-i*PI*1.2/5,e=a-PI*1.2/5+.04,q=(t,r)=>[r*cos(t),1.52+r*sin(t),-.075];quad(b,q(a,.2),q(e,.2),q(e,.33),q(a,.33),{c:C[i],glow:i>2})}
   both(b,[-.03,1.5,-.09],[.03,1.53,-.09],[.2,1.76,-.09],{c:'#d23a3a'});b.ball(.03,0,1.52,-.09,{c:GOLD});b.cyl(.035,.62,0,.78,-.06,{c:'#ffe9cc',n:6});b.cyl(.02,.4,0,.68,-.09,{c:'#ff5a5a',glow:true,n:5});b.ball(.07,0,.44,-.07,{c:'#ff5a5a',gem:true,glow:true});b.box(.3,.9,.03,0,.78,-.02,{c:WOOD})
  })
- b.box(.34,.05,3.0,-40.36,F+.24,50,{c:WOOD[1]});for(const z of [48.6,50,51.4])b.box(.28,.24,.06,-40.34,F+.12,z,{c:WOOD[0]});for(let i=0;i<8;i++){const z=48.68+i*.38,c=['#c2603a','#e0854a'][i%2];b.lathe([[.06,0],[.085,.13],[.095,.15]],-40.37,F+.265,z,{n:7,c});addFlower(b,-40.37,F+.38,z,.75+.4*hash(i,2),['#ff9ec4','#ffc857','#c9a4ff'][i%3])}
+ b.box(.34,.05,3.0,-40.36,F+.24,50,{c:WOOD[1]});for(const z of [48.6,50,51.4])b.box(.28,.24,.06,-40.34,F+.12,z,{c:WOOD[0]});for(let i=0;i<8;i++){const z=48.68+i*.38,c=['#c2603a','#e0854a'][i%2];b.lathe([[.06,0],[.085,.13],[.095,.15]],-40.37,F+.265,z,{n:7,c});addFlower(b,-40.37,F+.38,z,.75+.4*randomAt2Offset(i,2),['#ff9ec4','#ffc857','#c9a4ff'][i%3])}
  for(const [z,l,s] of [[48.35,1.1,1],[50.75,1.7,2],[51.25,1.2,3],[52.3,1.9,4]])hangingVine(b,-40.46,F+2.36,z,l,s)
  for(const z of [52.42]){b.box(.05,.5,.05,-40.5,F+2.05,z,{c:GOLD});b.ball(.1,-40.58,F+1.86,z,{c:'#ffe2a0',gem:true,glow:true,s:[1,1.5,1]})}
  ctx.group('trail2');ctx.sign('Full left. Empty right.',-40.26,F+1.0,49.45,.9,.08,'#5a3520',W,'#ffe3a6');ctx.sign('Garden weather',-40.27,F+1.03,51.86,.42,.07,'#5a3520',W,'#ffe3a6')
@@ -79,8 +80,8 @@ function garden(b){
 function gear(b){
  b.at(28.72,F,51.99,PI,()=>{const w=1.52
   sheet(b,-w,1.95,w,5.0,-.012,{c:'#6a3f86'});const L=[['#ffb27a',3.9,.5],['#e0708a',3.45,.6],['#8a3f7c',2.95,.55],['#3a5a6e',2.45,.4],['#2f7a5c',2.15,.18]]
-  L.forEach(([c,h,a],k)=>{const n=7,z=-.03-.035*k,Y=i=>h+a*(((i+k)%2)?1:.1)*(.6+.5*hash(i,k+2));for(let i=0;i<n;i++){const x=lerp(-w,w,i/n),X=lerp(-w,w,(i+1)/n);quad(b,[x,1.95,z],[X,1.95,z],[X,Y(i+1),z],[x,Y(i),z],{c:mix(c,'#2a1040',i%2?.14:0)})}})
-  b.ball(.27,.62,4.45,-.05,{c:['#ffd98c','#fff2c8'],glow:true,s:[1,1,.25]});b.ring(.42,.022,.62,4.45,-.06,{c:GOLD,n:18,s:[1,1,1]});for(let i=0;i<9;i++)b.ball(.028,-1.3+i*.3,4.55+.3*hash(i,8),-.03,{c:'#fff2c8',glow:true,detail:0})
+  L.forEach(([c,h,a],k)=>{const n=7,z=-.03-.035*k,Y=i=>h+a*(((i+k)%2)?1:.1)*(.6+.5*randomAt2Offset(i,k+2));for(let i=0;i<n;i++){const x=lerp(-w,w,i/n),X=lerp(-w,w,(i+1)/n);quad(b,[x,1.95,z],[X,1.95,z],[X,Y(i+1),z],[x,Y(i),z],{c:mix(c,'#2a1040',i%2?.14:0)})}})
+  b.ball(.27,.62,4.45,-.05,{c:['#ffd98c','#fff2c8'],glow:true,s:[1,1,.25]});b.ring(.42,.022,.62,4.45,-.06,{c:GOLD,n:18,s:[1,1,1]});for(let i=0;i<9;i++)b.ball(.028,-1.3+i*.3,4.55+.3*randomAt2Offset(i,8),-.03,{c:'#fff2c8',glow:true,detail:0})
   for(const [y,h] of [[5.02,.1],[1.93,.09]])b.box(2*w+.1,h,.14,0,y,-.06,{c:WOOD});for(const s of [-1,1])b.box(.1,3.1,.12,s*w,3.45,-.05,{c:WOOD})
   // a lit path of pins climbs the range
   for(const [i,[x,y]] of [[-1.2,2.25],[-.8,2.55],[-.35,2.5],[.05,2.85],[.45,3.1],[.3,3.5]].entries())b.ball(.03,x,y,-.2,{c:i===5?'#ff7f8f':'#ffe28a',glow:true,gem:true})
@@ -89,11 +90,11 @@ function gear(b){
   // the boot shelf, and the one boot that has been let
   b.box(2.9,.06,.32,0,.56,-.16,{c:WOOD});b.box(2.9,.06,.32,0,.12,-.16,{c:WOOD});for(const s of [-1.4,0,1.4])b.box(.07,.56,.28,s,.3,-.15,{c:WOOD[0]})
   const boot=(x,y,c,s)=>{b.lathe([[.075*s,0],[.07*s,.2*s],[.085*s,.24*s],[.06*s,.23*s]],x,y,-.13,{n:7,c:[mix(c,'#1a1024',.3),c]});b.ball(.085*s,x,y+.055*s,-.13-.09*s,{c,s:[.85,.62,1.3]});b.box(.15*s,.025,.3*s,x,y+.01,-.13-.05*s,{c:'#2a1a24'})}
-  for(let j=0;j<2;j++)for(let i=0;i<6;i++){const y=j?.59:.15,x=-1.22+i*.49,c=['#d2694a','#4f9a8a','#e0a84a','#8a5fb0','#c0506e'][(i+j*2)%5],s=.8+.4*hash(i,j+5);if(j&&i===3){boot(x,y,'#e0a84a',1.35);b.ball(.075,x,y+.36,-.13,{c:['#8fd86a','#d0f0a0']});eyes(b,x,y+.38,-.2,.9,3);for(const q of [-1,1])b.bar([[x+q*.03,y+.42,-.13],[x+q*.07,y+.5,-.13]],.008,{c:'#8fd86a',n:3})}else for(const d of [-.085,.085])boot(x+d,y,c,s)}
+  for(let j=0;j<2;j++)for(let i=0;i<6;i++){const y=j?.59:.15,x=-1.22+i*.49,c=['#d2694a','#4f9a8a','#e0a84a','#8a5fb0','#c0506e'][(i+j*2)%5],s=.8+.4*randomAt2Offset(i,j+5);if(j&&i===3){boot(x,y,'#e0a84a',1.35);b.ball(.075,x,y+.36,-.13,{c:['#8fd86a','#d0f0a0']});eyes(b,x,y+.38,-.2,.9,3);for(const q of [-1,1])b.bar([[x+q*.03,y+.42,-.13],[x+q*.07,y+.5,-.13]],.008,{c:'#8fd86a',n:3})}else for(const d of [-.085,.085])boot(x+d,y,c,s)}
  })
  ctx.group('trail2');ctx.sign('Dry boots walk further',28.72,F+1.1,51.99+.035,1.1,.075,'#5a3520',PI,'#ffe3a6')
  // outside the rail the pier of the house wears a fall of blossom
- for(let i=0;i<9;i++){const z=52.25+i*.27;hangingVine(b,39.8,F+2.6+.25*(i%3),z,1.1+1.3*hash(i,6),i*1.7);if(i%2)b.ball(.09,39.72,F+1.7+.5*hash(i,3),z,{c:i%4===1?'#ff93c0':'#ffd0e2',gem:true,s:[1,1.4,1]})}
+ for(let i=0;i<9;i++){const z=52.25+i*.27;hangingVine(b,39.8,F+2.6+.25*(i%3),z,1.1+1.3*randomAt2Offset(i,6),i*1.7);if(i%2)b.ball(.09,39.72,F+1.7+.5*randomAt2Offset(i,3),z,{c:i%4===1?'#ff93c0':'#ffd0e2',gem:true,s:[1,1.4,1]})}
  b.bar([[39.8,F+2.62,52.1],[39.76,F+2.9,53.2],[39.8,F+2.7,54.6]],.05,{c:WOOD[1],n:5})
 }
 // The dial sign's back carries the tide it tells.
@@ -113,7 +114,7 @@ function canes(b){
  b.at(-40.44,F,50.1,W,()=>{const q=(t,r,z=-.05)=>[2.75*r*cos(t),2.72+2.45*r*sin(t),z],G=['#2f7f4f','#4fae62','#8fd06a','#ff93c0']
   for(let i=0;i<11;i++){const t=PI*(i+.5)/11;b.bar([q(t,.12),q(t,1)],.028,{c:WOOD,n:4,seg:1})}
   for(const r of [.42,.72,1])b.bar(Array.from({length:13},(_,i)=>q(PI*(.045+.91*i/12),r,-.085)),.022,{c:WOOD[1],n:4,seg:16});b.box(5.7,.08,.1,0,2.66,-.05,{c:WOOD})
-  for(let i=0;i<66;i++){const r=i<24?.72:i<50?1:.42,t=PI*(.05+.9*hash(i,1)),p=q(t+.03*sin(i),r+.09*(hash(i,2)-.5),-.12);b.ball(.075+.06*hash(i,3),...p,{c:G[i%9===4?3:i%3],gem:true,s:[1.1,1.5,.6]})}
+  for(let i=0;i<66;i++){const r=i<24?.72:i<50?1:.42,t=PI*(.05+.9*randomAt2Offset(i,1)),p=q(t+.03*sin(i),r+.09*(randomAt2Offset(i,2)-.5),-.12);b.ball(.075+.06*randomAt2Offset(i,3),...p,{c:G[i%9===4?3:i%3],gem:true,s:[1.1,1.5,.6]})}
   const K=[-1.35,4.05,-.24],k=(x,y,z=0)=>[K[0]+x*.9-y*.35,K[1]+y*.9+x*.35,K[2]+z],T=k(0,.72),L=k(-.46,.18,.04),R=k(.46,.18,.04),B=k(0,-.75),M=k(0,.18,-.1)
   for(const [P,Q,c] of [[T,L,'#ff7a55'],[R,T,'#ffcf5a'],[L,B,'#ffe9c4'],[B,R,'#e8583c']])both(b,P,Q,M,{c});b.bar([B,k(.25,-1.05),k(-.05,-1.35),k(.3,-1.7),k(.05,-2)],.012,{c:'#ffe3a6',n:3,seg:10})
   for(const [x,y,c] of [[.2,-1.02,'#8fd6d0'],[0,-1.38,'#ffb7c4'],[.26,-1.72,'#8fd6d0']]){const o=k(x,y,-.02);for(const e of [-1,1])both(b,o,[o[0]+e*.15,o[1]+.08,o[2]],[o[0]+e*.15,o[1]-.08,o[2]],{c})}
@@ -151,7 +152,7 @@ function espalier(b){
   b.lathe([[.17,0],[.23,.36],[.25,.38],[.22,.4]],tx,0,-.27,{n:9,c:['#b5522f','#e88a4a']});b.ball(.2,tx,.37,-.27,{c:'#3a2436',detail:1,s:[1,.25,1]})
   b.bar([[tx,.36,-.24],[tx+.03,1,-.12],[tx-.02,1.8,-.07],[tx,2.72,-.06]],t=>.05*(1-.55*t),{c:WOOD,n:6,seg:12})
   for(const [y,l] of [[1.5,.55],[2.05,1.55],[2.6,1.62]]){b.bar([[tx,y-.14,-.08],[tx-.16,y-.01,-.07],[tx-l,y+.01,-.06]],t=>.03*(1-.6*t),{c:WOOD,n:5,seg:7});b.bar([[tx,y-.12,-.08],[tx+.12,y,-.07],[tx+.24,y+.02,-.06]],.018,{c:WOOD,n:4,seg:4})
-   const n=Math.round(l/.085);for(let i=0;i<n;i++){const x=tx+.22-(l+.2)*(i+.5)/n,u=hash(i,y*7),a=(i%2?1:-1)*(.5+.6*u),L=.17+.07*u,c=G[i%3],q=[x+L*sin(a),y+.02+L*cos(a)*(i%3?1:-.8)],m=[(x+q[0])/2,(y+q[1])/2],d=[(q[1]-y)*.32,-(q[0]-x)*.32],z=-.075-.05*u;both(b,[x,y,z],[m[0]+d[0],m[1]+d[1],z-.035],[...q,z-.02],{c});both(b,[x,y,z],[...q,z-.02],[m[0]-d[0],m[1]-d[1],z-.03],{c:mix(c,'#133a2c',.3)})}
+   const n=Math.round(l/.085);for(let i=0;i<n;i++){const x=tx+.22-(l+.2)*(i+.5)/n,u=randomAt2Offset(i,y*7),a=(i%2?1:-1)*(.5+.6*u),L=.17+.07*u,c=G[i%3],q=[x+L*sin(a),y+.02+L*cos(a)*(i%3?1:-.8)],m=[(x+q[0])/2,(y+q[1])/2],d=[(q[1]-y)*.32,-(q[0]-x)*.32],z=-.075-.05*u;both(b,[x,y,z],[m[0]+d[0],m[1]+d[1],z-.035],[...q,z-.02],{c});both(b,[x,y,z],[...q,z-.02],[m[0]-d[0],m[1]-d[1],z-.03],{c:mix(c,'#133a2c',.3)})}
    for(let i=0;i<Math.round(l*2.6);i++){const x=tx-.1-(l-.1)*(i+.6)/Math.round(l*2.6),c=['#ff8a4a','#ff5f7a','#ffcf5a'][(i+Math.round(y*3))%3];b.bar([[x,y,-.07],[x,y-.1,-.11]],.007,{c:WOOD[0],n:3,seg:1});b.ball(.068,x,y-.17,-.12,{c:[mix(c,'#8a2030',.3),c],detail:1,s:[1,1.15,.9]})}}
   // the tub's tenant, a tiny lamp, and a wicker tray with two windfalls
   eyes(b,tx-.04,.44,-.46,.8,3);b.ball(.05,tx-.04,.42,-.42,{c:'#6fbf8a',detail:1});b.bar([[tx+.14,.4,-.33],[tx+.16,.6,-.38],[tx+.09,.62,-.42]],.008,{c:M,n:3,seg:4});b.ball(.028,tx+.09,.585,-.42,{c:'#ffe3a0',glow:true,detail:0})
@@ -159,4 +160,4 @@ function espalier(b){
  })
  ctx.sign('Windfalls are for whoever bends down',26.95,F+1.24,47.2,.62,.07,'#5a2f22',PI,'#ffe3a6')
 }
-export function corners(){const b=builder();buttons(b);ribbons(b);paper(b);garden(b);gear(b);dial(b);hushery(b);workshop(b);espalier(b);canes(b);addTopFloorMeshes(b,'wall corners')}
+export function buildWallCorners(){const b=builder();buttons(b);ribbons(b);paper(b);garden(b);gear(b);dial(b);hushery(b);workshop(b);espalier(b);canes(b);addTopFloorMeshes(b,'wall corners')}

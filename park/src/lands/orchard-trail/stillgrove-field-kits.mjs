@@ -1,8 +1,9 @@
 // The garden field-kit table of the High Orchard: botanical cases, the stocked props on the tabletop and the ledges by the stone courses.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {FY,add,scrollPlant,BRASS,DKGREEN,BEAD} from './stillgrove-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 // One lit batch for all ridged alien leaf blades, split-rind lantern husks and closed ribbed pods,
 // paired with one unlit emissive batch for the faceted golden-amber inner seed cores.

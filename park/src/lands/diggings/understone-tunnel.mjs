@@ -9,7 +9,7 @@ import {buildGeode} from './understone-geode.mjs'
 import {buildNorthCliff,buildExitBend} from './understone-cliff.mjs'
 import {buildWorkshopBench} from './understone-workshop-bench.mjs'
 
-export default function buildUnderstoneTunnel(){
+export function buildUnderstoneTunnel(){
  ctx.group('cave0')
  const cave=createCaveKit()
  buildJambAndRoof(cave)

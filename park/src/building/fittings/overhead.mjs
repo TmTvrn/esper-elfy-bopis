@@ -1,13 +1,14 @@
 // What hangs under the ceilings: light strips by district and the hanging pieces of single rooms.
-import {ctx,tau,cos,sin,C} from '../../core/scene-context.mjs'
-import {D} from '../../core/plans.mjs'
-import {pondCeiling} from '../../props/washroom-fixtures.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
+import {buildPondCeiling} from '../../props/washroom-fixtures.mjs'
 import {digSieve} from './dig-sieve.mjs'
-import {ink,brass,ivory,jewel} from './shared.mjs'
+import {ink,brass,ivory,jewel,seats,tint} from './shared.mjs'
 import {figureVault} from './figure-vault.mjs'
 import {choir} from './crystal-choir.mjs'
 import {paperHouses} from './paper-houses.mjs'
-import {seats,tint} from './shared.mjs'
+import {tau} from '../../core/math.mjs'
+import {C} from '../../core/planting.mjs'
+import {default as D} from '../../../data/modelled-rooms.json'
 
 export function scenic(){
  const {group,box,sign,put,tube,beam}=ctx
@@ -19,7 +20,7 @@ export function scenic(){
     group('details'+r.level)
     if(k==='L1'||k==='S3'||k==='A4'||ctx.P.rooms[k]?.off?.includes('strips'))continue
     if(k.startsWith('WC')||k.startsWith('REED')){
-       pondCeiling(u,y,v,r.level,k.startsWith('REED'))
+       buildPondCeiling(u,y,v,r.level,k.startsWith('REED'))
        continue
     }
     // Keep the spine and builder suspension clear of the ceiling lights.

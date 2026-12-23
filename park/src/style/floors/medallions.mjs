@@ -1,10 +1,11 @@
 // The round emblem of a land in its floor.
-import {PI,rr,circ,tau,open,cos,sin,poly,painter,star,texture,nightly,envMap,SHEEN,landOf} from './surface-paint.mjs'
+import {rr,circ,open,cos,sin,poly,painter,star,texture,nightly,envMap,SHEEN,landOf} from './surface-paint.mjs'
 import {SECTORS,LANDS} from '../../core/lands.mjs'
 import {mix} from '../../core/prop-kit.mjs'
 import * as T from 'three'
 import {batch} from './batching.mjs'
 import {ctx} from '../../core/scene-context.mjs'
+import {PI,tau} from '../../core/math.mjs'
 
 // ---------------------------------------------------------------- medallions
 const EMBLEM={

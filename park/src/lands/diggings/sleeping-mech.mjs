@@ -1,12 +1,11 @@
 // Understone: a giant mech asleep along the back wall. Its shell plates are the shelf alcoves, its raised hand points a soft
 // green light at the build table. Coordinates are the plan's.
-import {LANDS} from '../../style/lands.mjs'
-import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
-import {define,place} from '../../core/prop-kit.mjs'
+import {mix,PI,sin,cos,define,place} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {strata} from '../../building/rock-strata.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const RED='#d8472c',RED2='#7c1f2c',BONE='#ecd9c0',BONE2='#a08a8c',[BRASS,BRASS2]=LANDS.dig.metal,JADE='#3df0b4',ROCK='#3d2768',ROCK2='#6b43a5'
 const screw=(b,x,y,z,r=.13)=>{b.cyl(r,.08,x,y,z,{c:BRASS,n:12,rx:PI/2});b.box(r*1.3,.03,.03,x,y,z-.05,{c:BRASS2,rz:.7});b.box(r*1.3,.03,.03,x,y,z-.05,{c:BRASS2,rz:.7+PI/2})}
 // One arched plate of the shell: faceted hood from a to c, open below, h high at the crown.
@@ -107,7 +106,7 @@ function sigh(b){
   for(const [x,y,a,l] of [[1.33,1.95,1.05,.34],[1.08,2.36,.8,.42],[.72,2.72,.45,.5],[.2,2.94,.1,.6],[-.32,2.84,-.25,.52],[-.72,2.5,-.6,.44],[-1.12,2.24,-.85,.38],[-1.33,1.85,-1.1,.32]])b.bar([[x-.05*sin(a),y-.08,0],[x+sin(a)*l,y+cos(a)*l,0]],t=>.085*(1-t*.9),{c:['#ff9a3a','#fff0b8'],n:5,smooth:false,glow:true})
  })
 }
-export function under(){
+export function buildSleepingMech(){
  hero('Fossil Dig · light on the arch','shell0',sigh)
  hero('Understone · crystal niches','shell0',niches)
  hero('Understone · street bank','shell0',bank)

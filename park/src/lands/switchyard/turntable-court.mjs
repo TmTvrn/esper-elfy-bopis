@@ -1,9 +1,9 @@
 // The Switchyard: the robot arch of Relay Works, the turntable court with its engine, and the tower clock.
-import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {every} from '../../core/clock.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const [GOLD,GOLD2]=LANDS.yard.metal,BOT='#f0b02e',BOT2='#b06a1c',BLUE='#2f55c4',BLUE2='#1b2f7c',PINK='#f0469c',LIME='#d6f04a',STEEL='#8a83a8',DARK='#2a2440',MAG='#ff5fc4',CREAM='#fff0c8'
 const plate=(b,w,h,d,x,y,z,o={})=>b.chamfer(w,h,d,x,y,z,{r:Math.min(w,h,d)*.22,c:[BOT2,BOT],...o})
 function joint(b,x,y,z,r,o={}){b.cyl(r,r*1.1,x,y,z,{c:DARK,n:10,rx:PI/2,...o});b.cyl(r*.72,r*1.25,x,y,z,{c:STEEL,n:10,rx:PI/2,...o});b.cyl(r*.4,r*1.36,x,y,z,{c:PINK,n:8,rx:PI/2,glow:true,...o})}
@@ -111,7 +111,7 @@ function towerClock(b){
   for(const s of [-1,1]){b.cyl(.17,.14,s*.92,-.05,-.1,{c:STEEL,n:10,rx:PI/2});b.cyl(.21,.05,s*.92,-.05,-.18,{c:'#ff8a3c',n:12,rx:PI/2});b.box(.35,.1,.1,s*.72,-.05,0,{c:GOLD})}
  })
 }
-export function yard(){
+export function buildTurntableCourt(){
  hero('Switchyard · robot arch','shell0',robot);hero('Switchyard · court','shell0',court);hero('Switchyard · tower clock','shell0',towerClock)
  const t0=.62,turn=mover('Switchyard · turntable','shell0',12.8,.08,66.3,t0,table)
  // It turns a third of a round, then rests while people climb on.

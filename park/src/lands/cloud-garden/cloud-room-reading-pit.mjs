@@ -1,11 +1,12 @@
 // The Cloud Room's reading pit with its cushion steps, the cloud canopy and crescent moons above it, and its night lights.
 import {along,PI,PIT,PEACH,GOLD,WHITE,put,y0,INK,shade,BUTTER,THREAD,FY,BLUSH,CREAM,LAV,pool,spot,glow,blob} from './cloud-room-kit.mjs'
-import {sin,cos,tau} from '../../core/scene-context.mjs'
+import {sin,cos} from '../../core/scene-context.mjs'
 import {times} from '../../core/lists.mjs'
 import {randomAt} from '../../core/random.mjs'
 import * as T from 'three'
 import {mixPoints} from '../../core/points.mjs'
 import {cloudQuilts} from '../../style/land-paintings.mjs'
+import {tau} from '../../core/math.mjs'
 
 // Faceted crescent with a folded ridge. Its tips meet at the outer arc's endpoints.
 function crescent({pin,sew},pt){

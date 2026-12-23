@@ -2,9 +2,9 @@
 import {PI,cos,sin,mix,tau} from '../core/prop-kit.mjs'
 import {fit} from '../style/walls.mjs'
 import {POP,ORANGE,CREAM,E_,WOOD2,WOOD,INK,STEEL,W_,NAVY,STEEL2} from './street-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {buildCostume} from './costume-wardrobe.mjs'
 import {board} from '../style/signage.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 // One pair of wind-up jaws: gums, a row of teeth above and below, brass key, two flat feet.
 function jaws(b,r,gap){

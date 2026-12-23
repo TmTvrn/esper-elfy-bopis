@@ -1,10 +1,11 @@
 // Shared kit of the Cloud Room: its soft palette, the place of the reading pit, lamps and light pools, cloud puffs and the
 // sewn-fabric mesh with its piping and stitches.
-import {ctx,V,tau,cos,sin} from '../../core/scene-context.mjs'
+import {ctx,V,cos,sin} from '../../core/scene-context.mjs'
 import * as T from 'three'
 import {randomAt} from '../../core/random.mjs'
 import {times} from '../../core/lists.mjs'
 import {mixPoints,addScaled} from '../../core/points.mjs'
+import {tau} from '../../core/math.mjs'
 
 export const FY=12.08
 export const PI=Math.PI

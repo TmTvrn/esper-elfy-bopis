@@ -1,5 +1,4 @@
 // The skyline: roofs, shopfront crests and the rock brow that ties them into one mountain.
-import {D} from '../core/plans.mjs'
 import * as T from 'three'
 import {randomAt} from '../core/random.mjs'
 import {cutRects} from '../core/rectangles.mjs'
@@ -8,6 +7,7 @@ import {GAG} from './service-colors.mjs'
 import {prism} from '../core/prism.mjs'
 import {tau} from '../core/math.mjs'
 import {V,ctx} from '../core/scene-context.mjs'
+import {default as D} from '../../data/modelled-rooms.json'
 const {cos,sin}=Math
 
 const DIP=-.06

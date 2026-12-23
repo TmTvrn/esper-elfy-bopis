@@ -1,9 +1,10 @@
 // Under the Pond (atlas/pond.md). All six guest washrooms share the petal boat
 // and pearl trail. Station, Loop and Attic pick up different colours in the sail.
-import {ctx,cos,sin,tau} from '../core/scene-context.mjs'
+import {ctx,cos,sin} from '../core/scene-context.mjs'
 const pearl='#fff1d2',gold='#ffc778', plum='#54305e',pink='#ff80ae'
 const sail=['#ffbfd3','#ffe395','#e1c5ff']
 import * as T from 'three'
+import {tau} from '../core/math.mjs'
 
 // Batch the cut faces of each installation. Coordinates follow model.mjs.
 const enamel=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
@@ -441,6 +442,3 @@ export function buildGuestCareRoom([x,z,w,d],y,h,tag){
    }
  }
 }
-export {buildWashstand as washstand} // forward
-export {buildPondCeiling as pondCeiling} // forward
-export {buildGuestCareRoom as guestSuite} // forward

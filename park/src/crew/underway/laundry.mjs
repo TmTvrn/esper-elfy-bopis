@@ -3,12 +3,12 @@
 import * as T from 'three'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {fit} from '../../style/walls.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {builder,solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
 import {buildCostume} from '../costume-wardrobe.mjs'
 import {drawText} from '../../core/canvas.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#ffe4a6',CREAM='#fff4da',WOOD='#e0a868',WOOD2='#a8703f',TEAL='#4cb6b0',TEAL2='#1f6a6f',PINK='#ff7583',LILAC='#8b6fd6',BRASS='#e2b45c',MINT='#7dffc0',ROSE='#a8446a'
 const SET=[TEAL,PINK,POP,LILAC,ORANGE,'#86c95d',CREAM,'#5a7af0'],W_=-PI/2,E_=PI/2
 const rnd=n=>{const s=sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)}

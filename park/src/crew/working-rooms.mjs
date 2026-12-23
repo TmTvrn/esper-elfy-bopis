@@ -18,7 +18,7 @@ import {buildStockControlRoom} from './stock-control-room.mjs'
 import {buildFirePumpRoom} from './fire-pump-room.mjs'
 import {buildRoomNightLights} from './room-night-lights.mjs'
 
-export default function buildWorkingRooms(){
+export function buildWorkingRooms(){
  const {put,box,beam,tube,sign,group}=ctx
  const {bx,cyl,dot,discX,discZ,chevron,rect,mirror,mirrorX}=createRoomKit()
  buildClockInRoom({group,bx,sign,box,put,discX,beam,rect,chevron})

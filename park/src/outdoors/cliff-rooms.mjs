@@ -2,10 +2,10 @@
 // taller from the walk) and, on the west side, a railed ledge path with a lookout over the front walk.
 // Guests are drawn small up there for the same reason. Walking mode reaches it by the west stair tower (play/sim/stroll.mjs).
 import {define,place,PI,sin,cos,mix} from '../core/prop-kit.mjs'
-import {hero} from '../core/hero-models.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {board} from '../style/signage.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 const FACE=-2.6, SILL=17.95, DECK=20.15, BACK='#2a1a47', WOOD='#c9885a', RAIL='#35215a', GILT='#f0bd55'
 
@@ -57,8 +57,8 @@ function ledge(b){
 
 export function buildCliffRooms(){
  rooms()
- hero('Cliff walk','Site',ledge,false)
- hero('Cliff walk · steps','Site',steps,false)
+ addStillModel('Cliff walk','Site',ledge,false)
+ addStillModel('Cliff walk · steps','Site',steps,false)
  const S=(x,z,ang,pose='stand',age='adult')=>({x,z,ang,pose,age,s:.74})
  // all stand at the rail and look out, so the way along stays clear
  crowd('0',DECK,[S(-15.3,FACE-1.75,0,'look'),S(-14.6,FACE-1.8,.15,'look','child'),S(-19.5,FACE-1.14,0,'look'),
@@ -92,4 +92,3 @@ function steps(b){
  b.bar([[-36.58,DECK+.12,-2.75],[-36.53,DECK+.34,-2.8]],.018,{c:'#86c95d',n:4,seg:1,smooth:false});b.ball(.055,-36.53,DECK+.37,-2.8,{c:'#86c95d',detail:1});b.ball(.022,-36.53,DECK+.38,-2.85,{c:'#160d28',detail:0})
 
 }
-export {buildCliffRooms as shelfwalk} // forward

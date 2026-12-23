@@ -1,7 +1,8 @@
 // Freight Basin after dark: pools of warm light, the lighthouse sweep and lit windows.
-import {ctx,V,tau,cos,sin} from '../core/scene-context.mjs'
+import {ctx,V,cos,sin} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {QY,Z0,WY,X1,OFX,OFZ,LHX,LHZ,Z1,HX,HZ,put,MINT,CORAL,AMB} from './freight-basin-kit.mjs'
+import {tau} from '../core/math.mjs'
 
 // ---------------------------------------------------------------- night: pools of warm light, a swept beam, glow on the water
 export function night(){

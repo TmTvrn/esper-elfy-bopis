@@ -1,14 +1,13 @@
 // Things to stop at in the north-east: the moon photo spot, the pin cart, a loot wagon by the exit, a nest on the canyon
 // ledge, and the painted back of the skiff rack.
-import {LANDS} from '../../style/lands.mjs'
-import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {define,place} from '../../core/prop-kit.mjs'
+import {mix,PI,tau,sin,cos,define,place} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {pool,fall} from '../../render/water.mjs'
 import {starOutline} from '../../core/outlines.mjs'
 import {randomAt2} from '../../core/random.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const TE='#157a80',TE1='#0d4a54',TE3='#4db3b0',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',PLUM='#362752',PLUM2='#6d5597',CORAL='#e0664e',AQ='#8effe6',CREAM='#fff0d0'
 
 
@@ -194,7 +193,7 @@ function longgame(b){const [GO,GO2]=LANDS.midway.metal;
   for(let i=0;i<14;i++)b.slab(starOutline(.04+.05*randomAt2(i,2)),.02,-4+8*randomAt2(i,5),3.7+1*randomAt2(i,9),-.03,{c:i%2?CREAM:WARM,glow:true})
  })
 }
-export function extras(){
+export function buildCanyonCorners(){
  hero('Game Night · the long game','shell0',longgame)
  hero('Floors · wear and small shoes','shell0',wear)
  hero('Switchyard · deck underside','shell0',deck);hero('Skyway · lap mural','shell0',laps)

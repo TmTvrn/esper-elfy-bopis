@@ -2,9 +2,9 @@
 // Same rock as the mountain (park/mountain.mjs), washed with a little sky so it sits back.
 import {place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {mesher} from '../building/mountain.mjs'
-import {hero} from '../core/hero-models.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {randomAt2} from '../core/random.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 
 const soft=(x,s)=>{const i=Math.floor(x),t=x-i,u=t*t*(3-2*t);return randomAt2(i,s)*(1-u)+randomAt2(i+1,s)*u}
@@ -54,7 +54,7 @@ function ridge(){
  }
  m.mesh('Western ridge')
  for(let i=2;i<Z.length-2;i+=2){if(randomAt2(i,60)<.35)continue;const h=H(Z[i]);place(randomAt2(i,61)<.5?'ftree_b':'ftree_a','out',FACE-6-randomAt2(i,62)*5,h*.88,Z[i],i,.9+randomAt2(i,63)*.6)}
- hero('Tunnel mouths','Site',b=>{
+ addStillModel('Tunnel mouths','Site',b=>{
   for(const [c,w,h] of MOUTHS){
    const N=12,ell=(g,x)=>Array.from({length:N+1},(_,i)=>{const a=PI*i/N;return[x,Math.max(0,sin(a)*(h+g)),c-cos(a)*(w+g)]})
    b.bar(ell(.35,FACE+.3).map(([x,y,z],i,A)=>i===0||i===N?[x,-.3,z]:[x,y,z]),.52,{c:['#54407c','#8d72b4'],n:6,smooth:false});b.bar(ell(.02,FACE+.62),.13,{c:OUT.gold,n:5,smooth:false})
@@ -71,11 +71,10 @@ function ridge(){
 
 // ---------- the viaduct between two of the eastern islands ----------
 function viaduct(){
- hero('Far viaduct','Site',b=>{
+ addStillModel('Far viaduct','Site',b=>{
   const A=[160,-101],B=[173,-52],n=8,at=t=>[A[0]+(B[0]-A[0])*t+sin(t*PI)*6,20+2*t,A[1]+(B[1]-A[1])*t],c='#a798cf',l='#d9cbea'
   for(let i=0;i<n;i++){const p=at(i/n),q=at((i+1)/n),L=Math.hypot(q[0]-p[0],q[2]-p[2]),ry=Math.atan2(q[0]-p[0],-(q[2]-p[2])),x=(p[0]+q[0])/2,y=(p[1]+q[1])/2,z=(p[2]+q[2])/2
    b.box(2.4,.7,L+.2,x,y,z,{ry,c:[c,l]});b.box(2.8,.25,L+.2,x,y+.45,z,{ry,c:l});b.box(1.7,p[1]+2,1.5,p[0],(p[1]-2)/2,p[2],{ry,c:[mix(c,'#4a3a80',.5),l]})
    b.bar(Array.from({length:9},(_,k)=>{const a=PI*k/8,t=(1-cos(a))/2;return[p[0]+(q[0]-p[0])*t,y-3.2+sin(a)*2.9,p[2]+(q[2]-p[2])*t]}),.42,{c,n:5,smooth:false});b.ball(.3,x,y+.9,z,{detail:0,c:'#ffd98a',glow:true})}})
 }
 export function buildBayIslands(){islands();ridge();viaduct()}
-export {buildBayIslands as hills} // forward

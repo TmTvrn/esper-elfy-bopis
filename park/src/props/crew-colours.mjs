@@ -1,5 +1,5 @@
 // The crew and under-level colors the stock-flow tools are painted in.
-import {LANDS} from '../style/lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const CR=LANDS.crew, UN=LANDS.under
 export const ORANGE=CR.seat[0], ORANGE2=CR.seat[1], BLUE=CR.metal[1], NAVY=CR.wall[0], YELLOW=UN.floor[3], AMBER=UN.metal[0]

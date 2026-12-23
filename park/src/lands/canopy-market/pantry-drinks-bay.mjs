@@ -1,7 +1,8 @@
 // The north-facing drinks bay: Sunpogo cans (#70-72) and Sporesip vials (#67).
 import {COPPER,BRASS,enamelShop,IVORY,ICE,TEAL,INK,PI,ORANGE,PLUM,bubble} from '../../merchandise/pack-printing.mjs'
-import {tau,sin,cos,ctx} from '../../core/scene-context.mjs'
+import {sin,cos,ctx} from '../../core/scene-context.mjs'
 import {valveMist} from './pantry-coolers.mjs'
+import {tau} from '../../core/math.mjs'
 
 // ---- Drinks bay: Sunpogo cans (Products #70-72) and Sporesip vials (#67), faces the through lane ---------------------------
 // Slim shelf unit 3.6 m long and 0.6 m deep, level with the cookie bay, so it keeps the 2.4 m lane clear. West half is

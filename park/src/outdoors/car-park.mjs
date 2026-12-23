@@ -118,4 +118,3 @@ export function buildCarPark(){
  for(let x=-146,i=0;x<-64;x+=13,i++)for(const [z,d] of [[-31.6,0],[-18.2,4.5]]){const px=x+d,y=Math.max(0,lawn(px,z))
   place(i%2?'otree_e':'otree_c','out',px,y-.05,z,i*1.7+d,.55+randomAt2(px,z)*.25);place('tuft','out',px+.9,y,z+.5,i,1.6)}
 }
-export {buildCarPark as carpark} // forward

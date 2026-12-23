@@ -1,11 +1,12 @@
 // The blind arcade along the Bright Bypass: sunny relief scenery, its plaque, marble wings, paving and balustrades.
 import {brass,lemon,ivory,copper,gold,pi,both,cream,plum,sea,jade,stone,lilac,iris,hot,navy,velvet,berry} from './stair-front-palette.mjs'
-import {tau,cos,sin,ctx} from '../../core/scene-context.mjs'
+import {cos,sin,ctx} from '../../core/scene-context.mjs'
 import {addScaled} from '../../core/points.mjs'
 import * as T from 'three'
 import m12IvoryWingUrl from '../../../assets/materials/bright-bypass/m12-ivory-wing-base-512.webp?inline'
 import {requestRedraw} from '../../core/redraw.mjs'
 import m12PlasterFieldUrl from '../../../assets/materials/bright-bypass/m12-plaster-field-256.webp?inline'
+import {tau} from '../../core/math.mjs'
 
 export function buildBrightArcade({local,blend,tri,quad,turned,wire,jewel,shade,box,star,flush,shell,fit}){
 

@@ -1,8 +1,9 @@
 // West crossover. Local metres east from the Wings camera, up from the G
 // deck, north from the masking line. The stage steps end at x=.375.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {mixPoints,addScaled} from '../../core/points.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildStageCrossover(){
  const set='backstageG',crew='peopleBackstageG',pair=[-1,1],pi=tau/2
@@ -507,4 +508,3 @@ export function buildStageCrossover(){
  }
  ctx.group(set)
 }
-export {buildStageCrossover as backstage} // forward

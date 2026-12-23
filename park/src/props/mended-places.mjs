@@ -3,12 +3,13 @@
 // Press a button and the thing it holds does one small silly thing for a second. The passport keeps the buttons; the twelve
 // that guests can reach sew the last patch into the star quilt in Tumble Grove (north-tumble.mjs). The two crew ones are extra.
 import * as T from 'three'
-import {fit,pal} from '../style/walls.mjs'
+import {fit} from '../style/walls.mjs'
 import {PI,tau,sin,cos,mix,builder,solid} from '../core/prop-kit.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {every} from '../core/clock.mjs'
 import {cue} from '../sound/index.mjs'
 import {addTouchable} from '../core/touchables.mjs'
+import {pal} from '../style/walls/stamping.mjs'
 const E_=PI/2,W_=-PI/2,N_=PI,GOLD='#ffcf6a',CREAM='#fff1d2',DARK='#120d1c',STEEL='#b9c3d2',STEEL2='#7d889c',WOOD='#b98350',WOOD2='#7c5233'
 
 // a broken line: P [[x,y,half width]..] at depth z, a dark gap between two light lips
@@ -212,7 +213,7 @@ export const PLACES=[
 export const BUTTONS=PLACES.map(([key,land,,,,,,name])=>({key,land,name,crew:land==='crew',c:'#ffffff',thread:'#241242'}))
 const HIGH=1.3 // a child's reach; a button above it gets a cord with a small button on its end
 export const tally={}
-export function mended(Y){
+export function buildMendedPlaces(Y){
  const levels={},ease=k=>k*k*(3-2*k)
  let n=0
  PLACES.forEach(([key,land,l,x,z,a,y,name,text,sound],at)=>{

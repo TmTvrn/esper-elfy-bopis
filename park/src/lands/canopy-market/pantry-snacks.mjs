@@ -3,13 +3,14 @@
 // Clearances: the lane stays 1.9 m wide, the lintel over it starts 3.15 m above the floor, and every piece is more than
 // 21 m from the spring.
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import curlLabelArt from '../../../assets/logos/curlcrop-label.png?inline'
 import voidOnion from '../../../assets/logos/voidsnacks-onion.png?inline'
 import voidBeet from '../../../assets/logos/voidsnacks-beet.png?inline'
 import voidCheeze from '../../../assets/logos/voidsnacks-cheeze.png?inline'
 import zoomWrappers from '../../../assets/logos/zoomchews-wrappers.png?inline'
 import {requestRedraw} from '../../core/redraw.mjs'
+import {tau} from '../../core/math.mjs'
 
 const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d', DARK='#3a2230'
 const Y1=ctx.D.levels['1']+.08
@@ -403,7 +404,7 @@ function sparkTwist(F,B){
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-export default function buildPantrySnacks(){
+export function buildPantrySnacks(){
  const {group,beam,sign,put,box}=ctx
  group('details1')
  const NX=-22.65, NZ=18.75, L=5.1, D=.5, B=Y1

@@ -1,31 +1,31 @@
 // Level 1 and the Grin hall: builds every part in order, then lines the plain walls and puts a frieze over the open shopfronts.
 // Coordinates are those of data/layout.json.
-import {LANDS} from '../style/lands.mjs'
-import {buildSkyGate} from './collectors-quarter/sky-gate.mjs'
-import {buildCastParade} from './collectors-quarter/cast-parade.mjs'
-import {buildShowground} from './midway/showground.mjs'
-import {buildSmallRooms} from './loop/small-rooms.mjs'
-import {buildGrinHouse} from './grin/theatre-house.mjs'
-import {buildTesselMorrow} from './grin/tessel-morrow.mjs'
-import {buildSignsOfUse} from './loop/signs-of-use.mjs'
-import {buildHushedCove} from './clockwork-garden/hushed-cove.mjs'
+import {buildSkyGate} from '../lands/collectors-quarter/sky-gate.mjs'
+import {buildCastParade} from '../lands/collectors-quarter/cast-parade.mjs'
+import {buildShowground} from '../lands/midway/showground.mjs'
+import {buildSmallRooms} from '../lands/loop/small-rooms.mjs'
+import {buildGrinHouse} from '../lands/grin/theatre-house.mjs'
+import {buildTesselMorrow} from '../lands/grin/tessel-morrow.mjs'
+import {buildSignsOfUse} from '../lands/loop/signs-of-use.mjs'
+import {buildHushedCove} from '../lands/clockwork-garden/hushed-cove.mjs'
 import {TOP} from '../core/place-model.mjs'
 import {buildShopfrontFrieze,buildWallLining} from '../style/shopfronts.mjs'
 import {gatherStillModel,flushMergedModels} from '../motion/merged-models.mjs'
-import {buildHourShows} from './loop/hour-show.mjs'
-import {buildGlassMovement} from './clockwork-garden/glass-movement.mjs'
-import {buildOpenOven} from './canopy-market/open-oven.mjs'
-import {buildGrinTourCanvas} from './midway/grin-tour-canvas.mjs'
-import {buildListeningRoomFront} from './collectors-quarter/listening-room-front.mjs'
-import {buildOverheadWonders} from './loop/overhead-wonders.mjs'
-import {buildBackstageWalls} from './grin/backstage-walls.mjs'
-import {buildGrinFoyer} from './grin/foyer.mjs'
-import {buildPuppetStage} from './midway/puppet-stage.mjs'
-import {stairChain} from '../building/stair-openings.mjs'
-import {bigTick} from './clockwork-garden/big-tick-pendulum.mjs'
-import {buildListeningCeiling} from './collectors-quarter/listening-ceiling.mjs'
+import {buildHourShows} from '../lands/loop/hour-show.mjs'
+import {buildGlassMovement} from '../lands/clockwork-garden/glass-movement.mjs'
+import {buildOpenOven} from '../lands/canopy-market/open-oven.mjs'
+import {buildGrinTourCanvas} from '../lands/midway/grin-tour-canvas.mjs'
+import {buildListeningRoomFront} from '../lands/collectors-quarter/listening-room-front.mjs'
+import {buildOverheadWonders} from '../lands/loop/overhead-wonders.mjs'
+import {buildBackstageWalls} from '../lands/grin/backstage-walls.mjs'
+import {buildGrinFoyer} from '../lands/grin/foyer.mjs'
+import {buildPuppetStage} from '../lands/midway/puppet-stage.mjs'
+import {buildStairOpenings} from '../building/stair-openings.mjs'
+import {buildBigTickPendulum} from '../lands/clockwork-garden/big-tick-pendulum.mjs'
+import {buildListeningCeiling} from '../lands/collectors-quarter/listening-ceiling.mjs'
+import {LANDS} from '../core/lands.mjs'
 export function buildLoopLevel(){
- buildSkyGate();buildCastParade();buildShowground();buildSmallRooms();buildGrinHouse();buildTesselMorrow();buildSignsOfUse();buildHushedCove();buildHourShows();buildGlassMovement();buildOpenOven();buildGrinFoyer();buildPuppetStage();stairChain();bigTick();buildListeningCeiling()
+ buildSkyGate();buildCastParade();buildShowground();buildSmallRooms();buildGrinHouse();buildTesselMorrow();buildSignsOfUse();buildHushedCove();buildHourShows();buildGlassMovement();buildOpenOven();buildGrinFoyer();buildPuppetStage();buildStairOpenings();buildBigTickPendulum();buildListeningCeiling()
  gatherStillModel('Loop · wall linings','props1',b=>{
   const Q=['#3b2a58','#7a2340',LANDS.collect.metal[0]],M=['#2c4560','#5d7f9a','#ff9a52'],h=3.4
   for(const [p,q] of [[[-7,60.2],[-7,69.4]],[[-7,72.6],[-7,80]],[[-7,80],[-19,80]]])buildWallLining(b,p,q,h,['#2b3759','#4a3c78',LANDS.clock.metal[0]])
@@ -56,6 +56,3 @@ export function buildLoopLevel(){
  })
  buildListeningRoomFront();buildGrinTourCanvas();buildOverheadWonders();buildBackstageWalls();flushMergedModels()
 }
-export {TOP,addStillModel as hero,addMovingModel as mover,addInstancedModel as swarm} from '../core/place-model.mjs' // forward
-export {buildWallLining as lining} from '../style/shopfronts.mjs' // forward
-export {buildLoopLevel as landLoop} // forward

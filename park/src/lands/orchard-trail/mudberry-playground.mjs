@@ -1,8 +1,9 @@
 // The Mudberry Garden Club tactile letter playground on the plaza west of the atrium (x 14.4-23.8, z 40.4-47.2). Studio sheet #061;
 // a 2 m walk stays clear at x 23.8-25.9 into the atrium.
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {FY,MOSS,CLAY,BRICK,glow,spot,blk,scrollPlant,LEAF,LEAF2,BEAD} from './stillgrove-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildMudberryPlayground(){
  const {put,box,pad,beam,tube,sign}=ctx

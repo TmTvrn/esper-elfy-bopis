@@ -1,6 +1,6 @@
 // The northern builds, drawn with fewer triangles where nobody can tell from three metres: thin rods get four sides, small
 // blocks lose their cut edges, thin hoops three sides and beads eight faces.
-import {hero as gather} from '../lands/loop.mjs'
+import {addStillModel} from './place-model.mjs'
 export function lean(b){
  const {bar,chamfer,ring,ball,cyl}=b
  b.bar=(p,r,o={})=>{const R=typeof r==='number'?r:Math.max(r(0),r(.5));return bar(p,r,{...o,n:Math.min(o.n||6,R<.032?4:R<.06?5:7),...(o.seg&&!o.closed?{seg:Math.min(o.seg,Math.max(p.length-1,Math.round((p.length-1)*2)))}:{})})}
@@ -10,4 +10,4 @@ export function lean(b){
  b.cyl=(r,h,x,y,z,o={})=>cyl(r,h,x,y,z,{...o,n:Math.min(o.n||10,r<.05?6:r<.12?8:99)})
  return b
 }
-export const hero=(name,group,build,ground)=>gather(name,group,b=>build(lean(b)),ground)
+export const hero=(name,group,build,ground)=>addStillModel(name,group,b=>build(lean(b)),ground)

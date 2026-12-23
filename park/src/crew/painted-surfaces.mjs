@@ -1,8 +1,10 @@
 // Painted surfaces on the crew's side: six of Local Astra's originals, each on the one thing it was made for.
 import {skin} from '../style/painted-surfaces.mjs'
 import {ctx} from '../core/scene-context.mjs'
-import {fit,pal,head} from '../style/walls.mjs'
+import {fit} from '../style/walls.mjs'
 import {PI,sin,cos,mix} from '../core/prop-kit.mjs'
+import {pal} from '../style/walls/stamping.mjs'
+import {head} from '../style/walls/mouldings.mjs'
 const E_=PI/2,INK='#1c1826',STEEL='#b7bfc7',STEEL2='#77818e',CREAM='#fff4da',COPPER='#c9763f',GOLD='#ffb845',YEL='#f2c52b',POP='#ffd54a'
 // The freight dock is one cluster that the plan moves as a whole; dock.mjs and art-staff2.mjs still count from its first place.
 const dock=()=>{const m=(ctx.P.moves||[]).find(q=>q.id==='DOCK');return m?.to?[m.to[1]-m.b[0],m.to[2]-m.b[1]]:[0,0]}

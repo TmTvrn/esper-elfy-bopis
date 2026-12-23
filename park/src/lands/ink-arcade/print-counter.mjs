@@ -4,11 +4,9 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import ppLogo from '../../../assets/logos/paintpuddle-logo.png?inline'
-import {PI,tau as TAU} from '../../core/math.mjs'
+import {PI,tau} from '../../core/math.mjs'
 import {frame,canvasMat,decal} from '../../props/shop-frame.mjs'
 import {PP,ppWall,paintpuddle,scribblepop} from './stencil-kits.mjs'
-import {understone} from '../diggings/riftwick-mineral-stand.mjs'
-import {rotten} from '../grin/rotten-glitch-figure.mjs'
 const L0=ctx.D.levels['0']+.08
 
                        // arc radius, sweep (radians either side of its spoke), half width
@@ -20,7 +18,7 @@ function proofInk(g,w,h){
  g.fillStyle='#ffedc7';g.fillRect(0,0,w,h)
  for(const x of [.415,.5,.585]){
   g.lineWidth=w*.059;g.strokeStyle='#00898b';g.beginPath()
-  for(let j=0;j<=36;j++)g.lineTo(w*(x+.12*sin(TAU*j/36)),h*j/36)
+  for(let j=0;j<=36;j++)g.lineTo(w*(x+.12*sin(tau*j/36)),h*j/36)
   g.stroke()
  }
  for(const [x,y,r] of [[.195,.26,.14],[.80,.74,.14]]){
@@ -39,7 +37,7 @@ function proofInk(g,w,h){
 }
 
 // The ink counter. Coordinates in metres from the centre of its south edge, +z into the shop.
-function printCounter(){
+export function buildPrintCounter(){
  const X=-12.35,Z=52.3,grp=ctx.group('art30')
  const plum='#452455',wine='#281633',coral='#fb553f',gold='#ec9034',lemon='#ffe28b',aqua='#37e7dc',berry='#eb2366',ivory='#fff0cc'
  const box=(x,y,z,w,h,d,c,L=false,ax=0,ay=0,az=0)=>ctx.box(X+x,L0+y,Z+z,w,h,d,c,ax,ay,az,L)
@@ -186,7 +184,7 @@ function printCounter(){
  function roll(x,y,z,r,w,phase=0){
   const path=[]
   for(let i=0;i<=16;i++){
-   const a=TAU*i/16,l=Math.round(195+59*cos(a-.57))
+   const a=tau*i/16,l=Math.round(195+59*cos(a-.57))
    path.push([x,y+r*sin(a),z-r*cos(a),w,phase+i/16,'rgb('+l+','+(l-10)+','+(l-16)+')'])
   }
   print(path)
@@ -334,9 +332,9 @@ function printCounter(){
  // Open-spoked brass drive wheel with spoke rivets, bevel flange, meshed lower pinion, bronze idler gear & sculpted crank
  function wheel(y,r,n,ox=-.702,oz=shaft){
   const m=n*2
-  function at(i,s,dx=0){return [ox+dx,y+s*r*sin(i*TAU/m),oz+s*r*cos(i*TAU/m)]}
+  function at(i,s,dx=0){return [ox+dx,y+s*r*sin(i*tau/m),oz+s*r*cos(i*tau/m)]}
   for(let i=0;i<m;i++){
-   const a=i*TAU/m
+   const a=i*tau/m
    quad(at(i,.81,-.039),at(i+1,.81,-.039),at(i+1,1,-.039),at(i,1,-.039),gold,i%4?'#ffc25f':lemon)
    quad(at(i,.81,.039),at(i+1,.81,.039),at(i+1,1,.039),at(i,1,.039),'#cf6632',gold)
    for(const j of [.81,1])quad(at(i,j,-.039),at(i+1,j,-.039),at(i+1,j,.039),at(i,j,.039),i%3?'#e78a23':'#b5561e','#883524')
@@ -404,7 +402,7 @@ function printCounter(){
   // Faceted plum-and-brass conical shade with bright apricot-gold inner reflector & warm glowing bulb
   const nS=8, topR=.048, botR=.155, shH=.13
   for(let i=0;i<nS;i++){
-   const a0=i*TAU/nS, a1=(i+1)*TAU/nS
+   const a0=i*tau/nS, a1=(i+1)*tau/nS
    const t0=[sx+topR*cos(a0),sy,sz+topR*sin(a0)], t1=[sx+topR*cos(a1),sy,sz+topR*sin(a1)]
    const b0=[sx+botR*cos(a0),sy-shH,sz+botR*sin(a0)], b1=[sx+botR*cos(a1),sy-shH,sz+botR*sin(a1)]
    quad(t0,t1,b1,b0,plum,'#7a387c')
@@ -472,7 +470,7 @@ function printCounter(){
    for(const sx of [-1.17,-.87])disc(sx,2.791,2.24,.052,.024,gold,true)
    // Faceted glass-sheen barrel around the capsule (upper/lower specular highlights, open visual clarity)
    for(let s=0;s<8;s++){
-    const a0=s*TAU/8, a1=(s+1)*TAU/8, r=.078
+    const a0=s*tau/8, a1=(s+1)*tau/8, r=.078
     const p=(x,a)=>[x,2.791+r*sin(a),2.24+r*cos(a)]
     const cLo=[1,2].includes(s)?'#9cebf4':'#57467b', cHi=[1,2].includes(s)?'#ffffff':'#b9a8d8'
     if(s!==5&&s!==6)quad(p(-1.30,a0),p(-.72,a0),p(-.72,a1),p(-1.30,a1),cLo,cHi)
@@ -608,7 +606,7 @@ function printCounter(){
   quad([liftX,liftY+y0,liftZ+z0],[liftX,liftY+y0,liftZ+z1],[liftX,liftY+y1,liftZ+z1],[liftX,liftY+y1,liftZ+z0],aqua,'#a2fff7')
  }
  for(let i=0;i<10;i++){
-  const a0=i*TAU/10, a1=(i+1)*TAU/10
+  const a0=i*tau/10, a1=(i+1)*tau/10
   quad([liftX,liftY+.026*sin(a0),liftZ+.026*cos(a0)],[liftX,liftY+.026*sin(a1),liftZ+.026*cos(a1)],
        [liftX,liftY+.015*sin(a1),liftZ+.015*cos(a1)],[liftX,liftY+.015*sin(a0),liftZ+.015*cos(a0)],aqua,'#ffffff')
  }
@@ -686,7 +684,7 @@ function printCounter(){
 
 function rackInk(g,w,h,k){
  const ink='#302259',mag='#e21d72',sea='#007b89',blue='#2551ba',cream='#ffebbf'
- const dot=(x,y,a,b,c)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fillStyle=c;g.fill()}
+ const dot=(x,y,a,b,c)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,tau);g.fillStyle=c;g.fill()}
  const path=(pts,c)=>{g.beginPath();for(const p of pts)g.lineTo(...p);g.closePath();g.fillStyle=c;g.fill()}
  const star=(x,y,r,c,n=5)=>path(Array.from({length:n*2},(_,i)=>[x+(i%2?.55:1)*r*sin(i*PI/n),y-(i%2?.55:1)*r*cos(i*PI/n)]),c)
  g.fillStyle=cream;g.fillRect(0,0,w,h)
@@ -702,7 +700,7 @@ function rackInk(g,w,h,k){
   path([[98,110],[137,118],[193,98],[165,128],[123,131]],cream)
  }else if(k===1){
   g.save();g.translate(142,97);g.rotate(-.47)
-  for(let j=0;j<3;j++){g.beginPath();g.ellipse(0,0,119-10*j,42-10*j,0,0,TAU);g.strokeStyle=j===1?'#16b5a8':sea;g.lineWidth=6.5;g.stroke()}
+  for(let j=0;j<3;j++){g.beginPath();g.ellipse(0,0,119-10*j,42-10*j,0,0,tau);g.strokeStyle=j===1?'#16b5a8':sea;g.lineWidth=6.5;g.stroke()}
   g.restore();star(133,94,86,'#ef4a1c');star(133,94,58,cream)
   star(221,129,24,'#f5981a',4);star(61,49,18,'#f5981a',4)
  }else{
@@ -715,9 +713,4 @@ function rackInk(g,w,h,k){
  for(const [x,y] of [[34,86],[237,79],[84,26],[248,157]])star(x,y,8.5,k===1?'#fb770e':mag,4)
 }
 
-export default function buildInkCounter(){
- printCounter()
- understone()
- rotten()
-}
 

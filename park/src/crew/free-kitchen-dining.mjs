@@ -11,7 +11,7 @@ import {buildKitchenTables} from './kitchen-tables.mjs'
 import {buildServingLine,buildSeedChandelier} from './kitchen-serving-line.mjs'
 import {buildKitchenDiners} from './kitchen-diners.mjs'
 
-export function crewFeast(){
+export function buildFreeKitchenDining(){
  const {sides,ink,navy,teal,sea,aqua,brass,gold,silk,cream,plum,ember,coral,berry,bark,jade,lime,periwinkle,hall,people,room,staff,shade,paintInto,painting,tri,quad,box,rod,line,turn,gem,disc,shadow,blade,lantern}=createKitchenPainter()
  buildLanternWall({quad,box,ink,brass,bark,paintInto,shade,tri,room,turn,ember,gold,silk,gem,cream,sides,line,blade,teal,aqua,rod,lantern})
  buildKitchenFloor({quad,tri,box,teal,gold,paintInto,shade,plum,room})

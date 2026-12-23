@@ -3,8 +3,8 @@
 import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
 import {time,every} from '../core/clock.mjs'
-import {blades} from '../building/spring.mjs'
 import {hung} from '../style/signage.mjs'
+import {blades} from '../building/spring/plants.mjs'
 
 const CELL=.8
 const cell=(i,j,k)=>(i+2048)*16777216+(j+2048)*4096+k+2048   // one number a cell: a string for every corner is slow
@@ -25,7 +25,7 @@ function swaying(material){
  return m
 }
 
-export function smallThings(moves){
+export function runSwayAndSteam(moves){
  const report=moves.small={leaves:0,signs:0,flags:0,meshes:0}
  const leaf=new Map(),sign=new Map(),colour=new T.Color()
  blades.forEach((b,i)=>{

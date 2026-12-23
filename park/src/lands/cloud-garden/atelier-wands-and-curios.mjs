@@ -16,7 +16,7 @@ const up=new T.Vector3(0,1,0)
 const qd=(a,b)=>new T.Quaternion().setFromUnitVectors(up,new T.Vector3(b[0]-a[0],b[1]-a[1],-(b[2]-a[2])).normalize())
 
 
-export default function build(){
+export function buildWandsAndCurios(){
  const {put:rawPut,beam:rawBeam,tube:rawTube,group,groups}=ctx
  // Rigid placement layer. Each display below was modelled in the old annex frame (every piece facing west at x 39.1..40.0).
  // setTF(th,px,pz,tx,tz) turns what follows by th (plan, anticlockwise) about (px,pz) and moves it to (tx,tz); clr() ends it. Geometry,

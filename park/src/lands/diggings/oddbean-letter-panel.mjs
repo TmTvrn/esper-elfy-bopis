@@ -1,7 +1,7 @@
 // Oddbean Learning Goods letter-slider panel (product 315) in Understone, on the east face of the west screen.
-import {tau} from '../../core/scene-context.mjs'
 import {roundedRectPath} from '../../core/canvas.mjs'
 import {F0,FONT,header} from '../../props/wall-display-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 // ---- Oddbean Learning Goods (#315): cream tray, each letter a different tactile slider ------------------------------
 function obPanel(a,W,H){

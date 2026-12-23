@@ -1,5 +1,6 @@
 // Around the Sniffle cabinet: the Splash Targets trim, prize shelving, sunlit deck, lagoon backdrop and bunting.
-import {sin,cos,tau,ctx} from '../../core/scene-context.mjs'
+import {sin,cos,ctx} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildSniffleSurround({useBatch,paint,box,mist,pipe,brass,sides,spin,copper,gold,sun,bead,sparkle,white,blue,hose,aqua,useFrame,berry,cream,plum,pink,ink,face,seeThrough,arc,shade,drop,shell,disc,colour,dapple,pi,mount,glass,group,dapples,guest}){
  useBatch(paint)

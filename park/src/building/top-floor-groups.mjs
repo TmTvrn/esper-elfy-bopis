@@ -1,9 +1,9 @@
 // Puts built geometry into the top floor's groups (trail0 to trail2) on level 2, and repaints brass parts in the metal of the land
 // they stand in.
 import * as T from 'three'
-import {LANDS} from '../style/lands.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,lit,glass} from '../core/prop-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 // The modules paint every metal part in brass. Here it becomes the metal of the land it stands in; round the spring it stays brass.
 const line=c=>new T.Color(c),BRASS=[line('#8d5a2b'),line('#e8ae48')],OWN=Object.fromEntries(['cloud','paper','orchard'].map(k=>[k,LANDS[k].metal.map(line).reverse()]))

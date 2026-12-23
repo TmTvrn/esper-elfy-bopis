@@ -3,8 +3,8 @@
 import * as T from 'three'
 import {skin} from '../style/painted-surfaces.mjs'
 import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {hero} from '../core/hero-models.mjs'
-import {LANDS} from '../style/lands.mjs'
+import {addStillModel} from '../core/place-model.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /** 02-08. A girdle 2.2 m high on both flanks, from the stern hoop (x -11.6) to the bow hoop (8.72), under the lit rounds
  *  and over the strakes, so the hoops and ports frame it. Same hull maths as tanglefin.mjs (P.W, surf are passed in). */
@@ -32,7 +32,7 @@ export function quayTimber({X0,X1,Z0,Z1,QY}){
    S.floor(n,.36,X1+.22,y,Z0+4+n/2,{size,ry:PI/2,v0:.5})
  })
  // flat iron along every cut edge
- hero('Freight wharf · iron edges','Site',b=>{
+ addStillModel('Freight wharf · iron edges','Site',b=>{
    for(const z of [Z0-2.4,Z0-1.2,Z0-.91,Z0-.09])b.box(L,.022,.05,X0+L/2,y+.004,z,{c:'#4a4358'})
    for(const x of [X1+.04,X1+.4,X1+.7,X1+1.74])b.box(.05,.022,Z1-Z0-4,x,y+.004,(Z0+4+Z1)/2,{c:'#4a4358'})
  })
@@ -44,7 +44,7 @@ export function wakeInlay(cx,y,cz,inner){
  const outer=5.55,hole=inner+.08
  skin('06-05',{name:'ferry landing, wake inlay',group:'Site',both:true},s=>
    s.disc(outer,cx,y+.012,cz,{up:true,hole,n:64,shade:1}))
- hero('Ferry landing · inlay strips','Site',b=>{
+ addStillModel('Ferry landing · inlay strips','Site',b=>{
    for(const r of [hole,outer])b.ring(r,.045,cx,y+.012,cz,{rx:PI/2,n:64,m:4,c:LANDS.tide.metal})
  })
 }
@@ -58,7 +58,7 @@ export function veyrCanvas(P,k){
    s.sheet((u,v)=>{const a=v*tau;return W(RX+R*cos(a),RY+R*sin(a),Z0+(Z1-Z0)*u)},{nu:2,nv:12,U:1.15,V:1.18,u0:.1,v0:.05,shade:(u,v)=>1.25+.3*sin(v*tau)})
    for(const [z,u0] of [[Z0,.3],[Z1,.6]])s.sheet((u,v)=>{const a=u*tau;return W(RX+R*v*cos(a),RY+R*v*sin(a),z)},{nu:12,nv:1,U:1,V:.3,u0,v0:.4,shade:.75})
  })
- hero('VEYR Scouts · roll straps','props0',b=>{
+ addStillModel('VEYR Scouts · roll straps','props0',b=>{
    for(const z of [Z0+.2,Z1-.2])b.bar(Array.from({length:13},(_,i)=>{const a=i/12*tau;return W(RX+(R+.01)*cos(a),RY+(R+.01)*sin(a),z)}),.026,{c:'#e0b06a',n:4,smooth:false})
    for(const z of [Z0,Z1])b.ball(.05,...W(RX,RY,z),{c:'#f0bd55',detail:0})
  })

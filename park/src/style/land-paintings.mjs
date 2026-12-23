@@ -2,8 +2,8 @@
 // chime post of the Clock Garden, the lining of the seven bays in the Figure Vault, and the quilts round the reading pit.
 // Each one is called where its thing is built, in the same coordinates, so it moves with it.
 import {skin} from './painted-surfaces.mjs'
-import {LANDS} from './lands.mjs'
 import {PI,sin,cos} from '../core/prop-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 const at01=q=>Math.max(0,Math.min(1,q))
 
 /** Keyboard wheels in wood: one row of them, 29 cm high, in the middle of the apron. (x,y,z) is the front edge of the stage floor, block the builder of art-midway. */

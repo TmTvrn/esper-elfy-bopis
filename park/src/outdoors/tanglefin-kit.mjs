@@ -1,6 +1,7 @@
 // Shared by the Tanglefin poses: colours, tube meshes, and the hull frame (x forward to the bow, y up, z to port) with its shape.
 import * as T from 'three'
-import {V,tau,cos,sin,ctx} from '../core/scene-context.mjs'
+import {V,cos,sin,ctx} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 // 60 / 30 / 10: green and teal hull, pink tentacles and sacs, amber light and orange eyes.
 export const K={hull:'#137061',hullD:'#103e48',hullL:'#48a882',keel:'#132b3a',brass:'#ffc046',brassL:'#ffe07a',brassD:'#bb6925',copper:'#c96832',iron:'#2a2c3d',

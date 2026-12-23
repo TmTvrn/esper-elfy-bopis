@@ -1,10 +1,10 @@
 // Drive Up, the guest's side: a call post at every bay, three hover cars being loaded, a window over the waiting bench where
 // the parcels go by, and an arch that shows the way out. Bays, lanes and the crew's hand-over posts are in dock.mjs.
 import {mix,PI,sin,cos,place} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
-import {hero,swarm} from '../lands/loop.mjs'
 import {starPlate} from '../core/star-plate.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {addStillModel,addInstancedModel} from '../core/place-model.mjs'
 const Y=.02, INK='#1b1633', NAVY='#1d3550', BLUE='#4c7ea0', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', WARM='#ffe39a', MINT='#5cf0e4', ROSE='#ff5c8a', ORANGE='#ff8a3a'
 const BAY=['#3fd0c0','#ffb845','#ff7f6e','#6fb6ff'], GIFT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff',ORANGE,'#5b7cff'], W=-PI/2
 const parcel=(b,x,y,z,w,h,d,c,r=CREAM)=>{b.chamfer(w,h,d,x,y+h/2,z,{c:[c,mix(c,'#ffffff',.2)],r:.015});b.box(.035,h+.008,d+.008,x,y+h/2,z,{c:r});b.box(w+.008,h+.008,.035,x,y+h/2,z,{c:r});for(const s of [-1,1])b.ring(.04,.013,x+s*.04,y+h+.025,z,{c:r,n:8,m:4,ry:s*.5})}
@@ -95,12 +95,12 @@ function wayOut(b){
 }
 export function buildDriveUpGuestSide(){
  const g=ctx.group('Site'),had=new Set(g.children)
- hero('Drive Up · cars','Site',b=>{for(const [i,fn] of [[2,bubble],[4,skiff],[7,camper]])b.at(-77.95-(i===4?.05:0),.045,i*4+2,W,()=>fn(b))})
+ addStillModel('Drive Up · cars','Site',b=>{for(const [i,fn] of [[2,bubble],[4,skiff],[7,camper]])b.at(-77.95-(i===4?.05:0),.045,i*4+2,W,()=>fn(b))})
  // The cars of the picture go home while somebody works a shift: the guests of the shift bring their own (play/index.mjs).
  const cars=g.children.filter(o=>!had.has(o));ctx.parked=on=>{for(const o of cars)o.visible=on}
- hero('Drive Up · call posts','Site',b=>{for(const [x,z,n,c] of POSTS)b.at(x,Y,z,W,()=>post(b,c,n))})
- hero('Drive Up · waiting','Site',waiting);hero('Drive Up · way out','Site',wayOut)
- swarm('Drive Up · belt','Site',5,b=>{parcel(b,0,0,0,.24,.2,.13,'#ffffff',ROSE)},(i,t)=>{const u=((i/5+t*.035)%1);return [-70.4,1.565,8.6-2*u,W,0,Math.min(1,u*12,(1-u)*12)+.001]})
+ addStillModel('Drive Up · call posts','Site',b=>{for(const [x,z,n,c] of POSTS)b.at(x,Y,z,W,()=>post(b,c,n))})
+ addStillModel('Drive Up · waiting','Site',waiting);addStillModel('Drive Up · way out','Site',wayOut)
+ addInstancedModel('Drive Up · belt','Site',5,b=>{parcel(b,0,0,0,.24,.2,.13,'#ffffff',ROSE)},(i,t)=>{const u=((i/5+t*.035)%1);return [-70.4,1.565,8.6-2*u,W,0,Math.min(1,u*12,(1-u)*12)+.001]})
  ctx.group('Site');const {sign}=ctx
  for(const [x,z,n,c] of POSTS)for(const s of [-1,1]){sign('BAY '+n,x+s*.122,Y+1.43,z,.46,.17,INK,s*PI/2,c);sign("I'M HERE",x+s*.122,Y+.94,z,.46,.12,INK,s*PI/2,CREAM)}
  sign('WAIT HERE',-70.56,2.84,7.6,1.3,.12,INK,W,WARM);sign('WAY OUT',-89.42,4.32,4.52,2.9,.6,INK,PI/2,CREAM)

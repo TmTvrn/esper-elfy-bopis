@@ -1,11 +1,11 @@
 // The ground round the building: plates, water edges, trees and track supports.
-import {D} from '../core/plans.mjs'
 import {cutRects} from '../core/rectangles.mjs'
 import {plant,C} from '../core/planting.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {default as D} from '../../data/modelled-rooms.json'
 const {sin,cos}=Math
 
-export function site(){
+export function buildSite(){
  const {put,box,pad,beam,tube,sign,group}=ctx
  group('Site')
  // The ground plates are cut round the freight basin and its entrance channel so the water at y -0.6 shows;

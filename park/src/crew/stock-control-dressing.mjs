@@ -1,10 +1,11 @@
 // Stock control at finished floor: cart lane, scan-in arch, screen prints, rack banks, parcel tug,
 // bay shutter and trusses, on the footprints that the working rooms draw. Plan metres.
 import * as T from 'three'
-import {ctx,tau,sin,cos} from '../core/scene-context.mjs'
+import {ctx,sin,cos} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'
+import {tau} from '../core/math.mjs'
 
-export function stockControl(){
+export function buildStockControlDressing(){
  const ink='#19162f', navy='#283253', petrol='#17445d', steel='#687399', chrome='#bdd3dd',
    gold='#ffb327', lemon='#ffe063', cream='#fff6ce', copper='#a4412a', orange='#fb7132',
    pink='#ff6694', plum='#5b275a', mint='#58e4bd', wave='#23b9cf', ice='#91fffc',

@@ -2,7 +2,7 @@
 // Local coordinates below use metres east, up and north. The display is static.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {SPECIES} from '../people/travellers.mjs'
+import {SPECIES} from '../people/traveller-figures.mjs'
 
 export function buildFrontExpress(){
  const {D,group}=ctx,front=group('Facade'),P=[],C=[],colors=new Map()
@@ -449,4 +449,3 @@ export function buildFrontExpress(){
  obj.userData.train={cars,joins,railY}
  front.add(obj)
 }
-export {buildFrontExpress as skyCoach} // forward

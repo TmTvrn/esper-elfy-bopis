@@ -4,8 +4,8 @@ import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel,gatherMovingModel} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {every} from '../../core/clock.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {board} from '../../style/signage.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const [MT,MT2]=LANDS.midway.metal
 const Y=1.52,X=-21.5,Z=73.02,FL=Y+.34
 const SKIN='#cfc9c4',SKIN2='#8a8380',NAVY='#3a4a94',NAVY2='#1a2250',SILVER='#d8d4cc',RED='#e01f2c',RED2='#7c0d1a',BLACK='#1b1a20',INK='#1a0b2c'

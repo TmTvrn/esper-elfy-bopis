@@ -2,9 +2,10 @@
 // All projecting sculpture lives high above the clear aisle.
 import {thin} from '../../core/thin-mesh.mjs'
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import gpHead from '../../../assets/logos/ghoulpatrol-header.jpg?inline'      // Neon study, O ring recentred to 65%/72%
 import {F0,W,canvasMat,texture,BLACK} from '../../props/wall-display-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 const PI=Math.PI
 export function buildGhoulPatrol(kit){

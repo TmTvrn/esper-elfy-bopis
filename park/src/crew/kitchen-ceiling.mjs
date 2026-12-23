@@ -1,5 +1,6 @@
 // Planted leaf rafts, skylight coffers, baffles and bell pendants over the crew kitchen.
-import {sin,cos,tau} from '../core/scene-context.mjs'
+import {sin,cos} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildKitchenCeiling({sides,box,gold,rod,brass,bark,silk,line,blade,teal,aqua,lime,tri,jade,lantern,turn,ink,sea,cream,paintInto,shade,quad,room}){
  // ======================================================================================

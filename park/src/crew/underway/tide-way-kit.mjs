@@ -1,8 +1,9 @@
 // Kit of the Tide Way pressure gallery: its colours, the merged vertex-colour buffers and the painters that fill them
 // (triangles, discs, lathes, gems, coils, chamfered boxes).
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {addScaled} from '../../core/points.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function createTideWayKit(){
  const y0=ctx.D.levels.B

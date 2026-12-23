@@ -1,6 +1,7 @@
 // Freight Basin: the harbour office.
 import {OFX,OFZ,pad,put,ST,TIM,CREAM,box,slab,beam,AMB,CORAL,sign,X1,Z1,QY,MINT,tube} from './freight-basin-kit.mjs'
-import {tau,cos,sin} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 export function office(){
  const x=OFX,z=OFZ,y=.02

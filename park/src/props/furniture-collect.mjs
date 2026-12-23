@@ -2,8 +2,8 @@
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
 import {mix,shade,PI,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {define,oct,poly,valance,fan,ch,disc,steps,band,sprig,swag,openings,rail2,HOLE} from './furniture-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /* =============================================================== COLLECTORS' QUARTER: theatre plinths, turned brass, lattice, lobed lanterns */
 {const L=LANDS.collect,[gr0,gr1,gr2]=L.wall,[br,brd]=L.metal,[red,redd]=L.seat,[lf,lf2,bl]=L.leaf,ivory='#f1dfb4',ink='#2a1224'

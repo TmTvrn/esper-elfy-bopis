@@ -1,7 +1,7 @@
 // What a crew member works with: the pick cart, its totes, the scanner, two hands, the parcels and the FLASHFOLD stand.
 // Same kit as the park. The side the player sees is south (-z), so the cart's handle is there and hands reach in from there.
 import {define,mix,PI} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
+import {LANDS} from '../core/lands.mjs'
 const CR=LANDS.crew,DARK='#1c1826',SLATE='#33425e',STEEL='#cfd6dd',STEEL2='#8a95a3',WHITE='#f7f5ee',CREAM='#fff1cf',GOLD='#f2bb4c'
 const ORANGE=CR.seat[0],ORANGE2=CR.seat[1],CYAN='#7ef3ff',GO='#7dff9a',WAIT='#ffd24a',CARD='#cf9f68',CARD2='#a87c4e',TAPE='#f3dfb0'
 export const TOTES=['#ffd257','#48cdb8','#ff8258','#b194f7']

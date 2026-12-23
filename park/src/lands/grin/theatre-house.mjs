@@ -1,16 +1,16 @@
 // The Grin hall, level G: lift doors that open into the house, a padded wall round the seats, lamps along the aisles,
 // lit ways out and the lamp that stays burning on the empty stage. What must be found in the dark is on the safety circuit.
 import * as T from 'three'
-import {builder,PI,tau,sin,cos,lit,solid as mat} from '../../core/prop-kit.mjs'
+import {builder,PI,tau,sin,cos,lit,solid} from '../../core/prop-kit.mjs'
 import {gatherStillModel} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
-import {LANDS} from '../../style/lands.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const Y=1.52,ST=2.12,[BR,BR2]=LANDS.midway.metal,RED='#b3203f',WINE='#4a0f28',WARM='#ffcf82',CREAM='#fff0cc',OUT='#8dffb0',PLUM='#24102c'
 const safe=lit.clone();safe.userData.safe=true
 // Lamps on the safety circuit. The lamp glows on when the house is off.
 function lamps(name,build){
  const b=builder();build(b);const out=b.done(false)
- for(const [k,m] of [['solid',mat],['glow',safe]])if(out[k]){const o=new T.Mesh(out[k],m);o.name=name+' · '+k;o.userData.plan=true;ctx.group('propsG').add(o)}
+ for(const [k,m] of [['solid',solid],['glow',safe]])if(out[k]){const o=new T.Mesh(out[k],m);o.name=name+' · '+k;o.userData.plan=true;ctx.group('propsG').add(o)}
 }
 const drape=(b,x,z,w,h,y,n,c1,c2)=>{for(let i=0;i<n;i++)b.cyl(w/n*.62,h,x-w/2+w*(i+.5)/n,y+h/2,z,{c:i%2?c1:c2,n:6,s:[1,1,.55]})}
 function liftFront(b,x,tag){

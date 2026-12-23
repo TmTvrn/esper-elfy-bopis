@@ -4,11 +4,12 @@ import * as T from 'three'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
-import {lerp,leafBlade} from '../../building/spring.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
-import {LANDS} from '../../style/lands.mjs'
+import {lerp} from '../../core/curves.mjs'
+import {leafBlade} from '../../building/spring/plants.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const F=12.08,X=-14.9,Z=14.1,A=1.5,R=.58,TOP=.36,ROUND=4*A+tau*R,GEM=['#ff9ad8','#8fe9ff','#ffe08a','#b79bff','#9ff5cf']
 // Point u metres along the belt, and the way it heads. It starts in the gate at the east end.
 const on=u=>{u=((u%ROUND)+ROUND)%ROUND;const h=PI*R/2
@@ -26,7 +27,7 @@ const DRESS=[
  // four lantern sleeves and a skirt like a stack of clouds
  b=>{for(const [y,r,c] of [[.2,.27,'#7f8fe0'],[.4,.21,'#a9b4f2'],[.56,.15,'#d5dbff']])b.ball(r,0,y,0,{c,detail:1,s:[1,.55,1]});b.lathe([[.08,.6],[.12,.82],[.055,.97]],0,0,0,{n:6,c:['#5a63b8','#a9b4f2']});for(const [s,y] of [[-1,.86],[1,.86],[-1,.7],[1,.7]]){b.bar([[s*.09,y,0],[s*.2,y-.03,0]],.02,{c:'#d5dbff',n:4,seg:1});b.ball(.075,s*.25,y-.05,0,{c:'#ffd9a0',detail:0,s:[1,1.2,1]})}},
 ]
-export function runway(){
+export function buildDressRunway(){
  const M=LANDS.cloud.metal,b=builder(),deep='#3d1f5e'
  b.at(X,F,Z,0,()=>{
   const O=oval(.96),I=oval(.9),n=O.length,flat=(p,q,y,c)=>{for(let i=0;i<n;i++){const j=(i+1)%n;b.tri([p[i][0],y,p[i][1]],[p[j][0],y,p[j][1]],[q[j][0],y,q[j][1]],{c});b.tri([p[i][0],y,p[i][1]],[q[j][0],y,q[j][1]],[q[i][0],y,q[i][1]],{c})}}

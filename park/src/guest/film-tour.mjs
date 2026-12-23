@@ -7,8 +7,8 @@
 //   study.film.at(s)     poses second s for a picture or a recording     .secs  the whole length     .shots
 // Space pauses, the arrow keys step, Esc stops. Reduced motion gets the same shots standing still.
 import * as T from 'three'
-import {LANDS} from '../style/lands.mjs'
 import {hours} from '../motion/turn-of-the-tide.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 // land for the colour, title, line, level, camera from, to, looks from, to, lens, seconds, {hour, act}
 const SHOTS=[

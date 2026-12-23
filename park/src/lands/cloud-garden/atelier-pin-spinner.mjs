@@ -14,7 +14,7 @@ const WAYS=[
  {back:'#0d4a3c',mid:'#18805b',front:'#37ad6e',tip:'#8fd98a',jewel:'#ff7a59'},
  {back:'#2c2a66',mid:'#3f58a0',front:'#2b9a96',tip:'#53cdb4',jewel:'#8ff0c8'}
 ]
-export default function buildPinSpinner(){
+export function buildPinSpinner(){
  const {put,sign,group}=ctx
  group('jewelry2')   // spinner now stands in the Opal Atelier, level 2
  const Y0=12.08                              // level 2 floor finish

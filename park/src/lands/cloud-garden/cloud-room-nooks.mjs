@@ -2,9 +2,10 @@
 // Apocalypse blocks (#333).
 import {along,GOLD,put,y0,PERI,AMBER,CREAM,THREAD,PI,INK,BLUSH,LAV,MINT,puff,WHITE,blob,BUTTER,pool,glow,PERI2,loop,JADE} from './cloud-room-kit.mjs'
 import {mixPoints} from '../../core/points.mjs'
-import {sin,tau,cos,ctx} from '../../core/scene-context.mjs'
+import {sin,cos,ctx} from '../../core/scene-context.mjs'
 import * as T from 'three'
 import {randomAt} from '../../core/random.mjs'
+import {tau} from '../../core/math.mjs'
 
 // The two lower product envelopes double as drawers. All decoration follows
 // the original front edges. Leave the narrow portrait row at 1.30 m clear.

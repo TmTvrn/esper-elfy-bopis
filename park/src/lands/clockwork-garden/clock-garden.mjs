@@ -8,8 +8,7 @@ import {buildWindUpStations,buildGearBloomStation} from './wind-up-stations.mjs'
 import {buildClockCounters} from './clock-counters.mjs'
 import {buildPocketGardens,buildFloorLightAndVault} from './clock-garden-room.mjs'
 import {finishAndLightClockGarden} from './clock-garden-night.mjs'
-export default function buildClockGarden(){
+export function buildClockGarden(){
  const kit=clockGardenKit()
  buildGalleryPanels(kit);buildWallGears(kit);buildMarbleLaunch(kit);buildMarbleTrack(kit);buildWindUpStations(kit);buildClockCounters(kit);buildPocketGardens(kit);buildFloorLightAndVault(kit);buildGearBloomStation(kit);finishAndLightClockGarden(kit)
 }
-export {marbleRuns} from './clock-garden-kit.mjs'

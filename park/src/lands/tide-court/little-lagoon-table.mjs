@@ -4,7 +4,7 @@
 // Presentation only: no stock or schedule rows, and the art meshes block nothing.
 // Original alien forms only: no Earth animals, no humans, no real marks. The Tidekeeper is the park's own central character.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {F,PEARL,X0,X1,SZ0,SZ1,LZ0,LZ1,WHI} from './little-lagoon-layout.mjs'
 import {buildAgateArch} from './agate-arch.mjs'
 import {buildLagoonBeachRelief} from './lagoon-beach-relief.mjs'
@@ -12,6 +12,7 @@ import {buildLagoonTableAndWater} from './lagoon-table-and-water.mjs'
 import {buildTidekeeperIsland} from './tidekeeper-island.mjs'
 import {buildLagoonBoatsAndToys} from './lagoon-boats-and-toys.mjs'
 import {buildRipplePanel} from './ripple-panel.mjs'
+import {tau} from '../../core/math.mjs'
 
 
 
@@ -21,7 +22,7 @@ import {buildRipplePanel} from './ripple-panel.mjs'
         // water surfaces
           // Tidekeeper island
 
-export default function buildLittleLagoon(){
+export function buildLittleLagoon(){
  const {put:rawPut,box,pad,beam,tube,sign,group}=ctx
  // Sizes below are diameters for round/seed/stone (the unit meshes are radius 1) and for the width and depth of flute/post.
  const put=(k,x,y,z,w,h,d,...r)=>k==='round'||k==='seed'||k==='stone'?rawPut(k,x,y,z,w/2,h/2,d/2,...r):k==='flute'||k==='post'?rawPut(k,x,y,z,w/2,h,d/2,...r):rawPut(k,x,y,z,w,h,d,...r)

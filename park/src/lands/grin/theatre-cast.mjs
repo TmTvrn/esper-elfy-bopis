@@ -23,7 +23,7 @@ import {grinCounter} from './split-grins-stand.mjs'
 // CABINET 13 (Studio 17, 19): youthful storybook cast. Walnut cupboards, pearl chimes, lilac velvet, gold lining.
 // ================================================================================================================
 
-export default function buildTheatreCast(){
+export function buildTheatreCast(){
  // ---- SPLIT GRINS pocket (Grin Theatre, level G): south wall z 60.3, aisle north of the plinth stays 2.4 m ---------------
  ctx.group('detailsG')
  grinCounter()

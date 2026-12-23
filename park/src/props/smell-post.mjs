@@ -12,7 +12,7 @@ define('smell_post',b=>{
  b.cyl(.075,.07,0,1.375,0,{c:'#8fd0e4',n:8});b.ball(.028,0,1.5,-.165,{c:'#f0bd55',detail:0})
 })
 
-export function smell(){
+export function buildSmellPosts(){
  board({key:'smell|spring',level:'0',x:POST[0],y:0,z:POST[1],ang:0,p:{x:0,y:1.17,w:.62,h:.32,z:-.03},bg:'#fff0cf',px:480,draw:(g,W,H,letters)=>{
    const v=voice('tide','Smells like rain on warm stone'),say=t=>v?v.say(t):t
    for(const [t,y,k] of [['Smells like:',.2,.2],['rain on',.52,.27],['warm stone',.81,.27]])letters(g,say(t),W/2,H*y,H*k,W*.92,'#123a55','#fff0cf','#fff0cf','center',v)}})

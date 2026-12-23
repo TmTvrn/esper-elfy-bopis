@@ -4,9 +4,9 @@ import {ctx,V} from '../../core/scene-context.mjs'
 import {sway} from '../../motion/spring-boats.mjs'
 import {runNearCamera} from '../../motion/near-camera.mjs'
 import {plain,soft,mark,add,hung} from '../../motion/machine-kit.mjs'
-import {marbleRuns} from './clock-garden.mjs'
 import {chime,CHIME} from '../../motion/chime-post.mjs'
 import {cueAt} from '../../sound/index.mjs'
+import {marbleRuns} from './clock-garden-kit.mjs'
 
 // Clock Garden: the wall pendulum, the crescent moon pendulum, and marbles on the whole run.
 export function runClock(){

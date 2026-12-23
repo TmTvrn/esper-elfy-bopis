@@ -13,7 +13,7 @@ const N={ // shared colours
  teal:'#2fc4b2',tealD:'#1b7f8a',green:'#44d08a'
 }
 
-export default function build(){
+export function buildForkliftsAndScrubbers(){
  const {put,box,pad,beam,tube,sign,group}=ctx
  let cur
  const use=k=>{cur=group(k);return cur}

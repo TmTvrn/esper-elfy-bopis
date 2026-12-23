@@ -10,7 +10,7 @@ import {buildGooDrips} from './goo-drips.mjs'
 import {buildGooNight} from './goo-night.mjs'
 import {buildGooProductDisplays} from './goo-product-displays.mjs'
 
-export default function buildGooSluice(){
+export function buildGooSluice(){
   const {put,group}=ctx
   const G=group('goo0')
   gloxnor(G)

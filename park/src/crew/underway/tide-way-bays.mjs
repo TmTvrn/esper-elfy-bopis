@@ -1,7 +1,8 @@
 // The turnout on the right of the Tide Way gallery: numbered lightboxes, bay lighting and the supply cubbies with their
 // domed sail impellers.
-import {cos,sin,tau} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {addScaled} from '../../core/points.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildTideBays(gallery){
  const {ink,navy,petrol,teal,aqua,foam,sun,amber,lemon,white,bronze,red,silver,pink,ice,sides,glassBase,tri,quad,gTri,gQuad,box,rod,disk,gDisk,shade,gem,cbox,port}=gallery

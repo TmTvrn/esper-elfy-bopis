@@ -1,5 +1,4 @@
 // One floor of the park map as a drawing: slab, lands, rooms, the spring, the train line and names placed where they cover nothing.
-import {LANDS,SECTORS} from '../../style/lands.mjs'
 import {placeName,WING,KINDS} from '../../style/place-names.mjs'
 import {voice} from '../../style/land-letters.mjs' // each land's name in its own letters
 import {edgeDistance,insidePolygon,polygonArea} from '../../core/polygon.mjs'
@@ -8,6 +7,7 @@ import {SHAPE,createMapMarks} from './map-marks.mjs'
 import {inBox} from '../park-plan.mjs'
 import {stopTitle} from '../travel.mjs'
 import {escapeHtml} from '../html.mjs'
+import {LANDS,SECTORS} from '../../core/lands.mjs'
 
 const luminance=h=>{const n=parseInt(h.slice(1),16);return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255}
 const overlap=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]))

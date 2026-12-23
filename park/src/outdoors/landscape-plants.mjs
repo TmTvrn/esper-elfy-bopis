@@ -1,8 +1,8 @@
 // Outdoor planting: trees, shrubs, hedges, beds, reeds and lily pads.
 import {define,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {rng,hring,rod,curl,gem,crystal,two,leaf} from './landscape-shapes.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const Td=LANDS.tide, O=LANDS.orchard
 

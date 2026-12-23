@@ -1,10 +1,11 @@
 // Freight Basin: the boarding pontoons and the freight waiting on the quay.
 import {tint,GOLD,BRONZE,TIM,sculptTube,SUN,turn,jewel,beam,slab,CORAL,box,INK,PLUM,shade,put,TEAL,sign,CREAM,band,ropeCoil,QY,BLUE,barrel,lanternBollard,MINT,cleat} from './freight-basin-kit.mjs'
-import {cos,sin,V,tau} from '../core/scene-context.mjs'
+import {cos,sin,V} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {crew,pallet,parcel} from './freight-basin-fittings.mjs'
 import {badge} from './freight-basin-boats.mjs'
 import {wake} from './freight-basin-water.mjs'
+import {tau} from '../core/math.mjs'
 
 export function boarding(){
  // Follow the existing living bridges without replacing their geometry. Each

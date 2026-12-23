@@ -4,10 +4,11 @@ import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
 import {fit} from '../style/walls.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {board,emblem} from '../style/signage.mjs'
+import {board} from '../style/signage.mjs'
 import {every} from '../core/clock.mjs'
 import {randomAt} from '../core/random.mjs'
 import {drawDisc,drawText} from '../core/canvas.mjs'
+import {emblem} from '../style/signs/pictograms.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',PLUM='#4a2a58',TEAL='#1f6a6f',TEAL2='#4cb6b0'
 const LEAF=['#2f7565','#4f9f6a','#7fc58a','#3b8a78','#9ad07a'],BLOOM=['#ff7f9f','#ffd08a','#8b6fd6','#ff9a52','#7ef3ff'],SKIN=['#5fb88c','#8b6fd6','#ff9a7a','#4cb6b0','#ffb845','#ff7f9f','#7fc58a','#6fa8ff']
 

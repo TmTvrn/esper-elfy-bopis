@@ -1,8 +1,9 @@
 // The paving pattern of each land.
-import {sin,tau,PX,slab,poly,tone,open,circ,PI,star,rr,cells,ragged,both,cos} from './surface-paint.mjs'
+import {sin,PX,slab,poly,tone,open,circ,star,rr,cells,ragged,both,cos} from './surface-paint.mjs'
 import {randomAt2Offset} from '../../core/random.mjs'
 import {mix} from '../../core/prop-kit.mjs'
 import {SECTORS} from '../../core/lands.mjs'
+import {tau,PI} from '../../core/math.mjs'
 
 // ---------------------------------------------------------------- one paving pattern per land (1024 px = 6 m)
 export const FLOOR={

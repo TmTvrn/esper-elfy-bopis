@@ -1,8 +1,9 @@
 // Freight Basin: the water surface, its ripples and the wakes on it.
 import {X0,X1,Z0,Z1,HX,HZ,WY,BW,BD,tint,fire} from './freight-basin-kit.mjs'
-import {sin,tau,cos} from '../core/scene-context.mjs'
+import {sin,cos} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {randomAt} from '../core/random.mjs'
+import {tau} from '../core/math.mjs'
 
 // ---------------------------------------------------------------- water
 export function water(){

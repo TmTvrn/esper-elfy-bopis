@@ -1,6 +1,7 @@
 // Orchard station: the commuters and station attendant on the platform.
 import {addScaled} from '../../core/points.mjs'
-import {cos,sin,tau} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function seatStationRiders({orb,gem,box,lamp,loft,hoop,tri,cream,line,yellow,rod,shade,ink,sub,gold,brass,teal,aqua,mul,leaf}){
  // ---- INDIVIDUALLY CRAFTED ALIEN COMMUTERS & STATION ATTENDANT ----

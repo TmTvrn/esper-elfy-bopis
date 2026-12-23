@@ -11,11 +11,10 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {every,time} from '../core/clock.mjs'
-import {gemMaterial} from '../building/spring.mjs'
 import {cue} from '../sound/index.mjs'
 import {smoothstep} from '../core/math.mjs'
 import {tide,CX,CZ} from '../render/tide-light.mjs'
-export {tide,TIDE} from '../render/tide-light.mjs' // forward
+import {gemMaterial} from '../building/spring/crystal.mjs'
 
 const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
 const SPEED=8.5,WAIT=3.2,LAST=22,FIRST=45,EVERY=240

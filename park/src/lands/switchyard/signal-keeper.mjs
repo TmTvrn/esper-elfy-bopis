@@ -2,10 +2,10 @@
 // piece as tall as the room that leans over the table to throw (Game Night), a signal keeper with folded arms over the turntable
 // (the Switchyard). And upstairs in the Collectors' Quarter, a collectible that has outgrown its box. Also the type cabinet behind the press, and the three plants to remember. Places stand in plan_north.py.
 import * as T from 'three'
-import {LANDS} from '../../style/lands.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {define,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const PAPER='#fbeccb',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',TEAL='#1f8f8c',NAVY='#1c1f4a',INK='#10143c',BLUE='#2a35b8',CREAM='#fff3d8',GOLD='#ffc936',[STEEL,STEEL2]=LANDS.yard.metal,WOOD='#a8683c',WOOD2='#6a3a28'
 const star=(r,k=.46,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 
@@ -170,7 +170,7 @@ define('pompalm_tumble',b=>{lean(b)                              // a stem of st
  for(let i=0;i<7;i++){const a=i*tau/7,R=.72,q=t=>[R*t*cos(a),1.72+.34*sin(t*2.5)-.26*t*t,R*t*sin(a)];b.bar([q(0),q(.35),q(.7),q(1)],t=>.03-.012*t,{c:['#4a9a6a','#8fdc9c'],n:5,seg:6});for(let k=1;k<4;k++){const p=q(k/3);b.ball(.075+.03*k,...p,{c:[mix(C[(i+k)%6],'#4a3a6a',.15),C[(i+k)%6]],detail:1})}}
  b.ball(.17,0,1.86,0,{c:['#e0a040','#ffe27a'],detail:1})
 })
-export function marks(){
+export function buildSignalKeeper(){
  hero('Ink Arcade · the drop','shell0',drop);hero('Ink Arcade · type cabinet','shell0',typeCabinet)
  hero('Game Night · the big piece','shell0',piece);hero('Switchyard · the keeper','shell0',keeper);hero('Switchyard · the signal plate','shell0',plate)
  hero('Collectors · too big for the box','props1',b=>{outgrown(b,-3.55,54.15,PI+.3,true,1.1);outgrown(b,-.75,79.4,PI,false)})

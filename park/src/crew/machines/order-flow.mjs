@@ -2,12 +2,12 @@
 import * as T from 'three'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {mix,sin,cos} from '../../core/prop-kit.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {runNearCamera} from '../../motion/near-camera.mjs'
 import {add,model} from '../../motion/machine-kit.mjs'
-import {TUBES} from '../dock/pack-room.mjs'
 import {REAL} from '../../props/back-of-house.mjs'
 import {hash,hue,KINDS} from './freight-paint.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {TUBES} from '../../props/pack-room-tubes.mjs'
 
 export function runOrderFlow(){
  runNearCamera('hall totes','0',()=>{

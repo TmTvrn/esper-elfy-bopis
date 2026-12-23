@@ -1,6 +1,7 @@
 // Back wall of the crew kitchen: indigo and copper slats round the split-seed lantern.
-import {tau,sin,cos} from '../core/scene-context.mjs'
+import {sin,cos} from '../core/scene-context.mjs'
 import {addScaled,mixPoints} from '../core/points.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildLanternWall({quad,box,ink,brass,bark,paintInto,shade,tri,room,turn,ember,gold,silk,gem,cream,sides,line,blade,teal,aqua,rod,lantern}){
  // ======================================================================================

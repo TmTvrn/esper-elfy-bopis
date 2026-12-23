@@ -1,8 +1,8 @@
 // The park's own paving, laid where people go: flags in three warm tones between violet kerb stones, with low lamps.
 // Every path is 2.4 m clear and flush; where one meets another its kerb stops, so a chair or a pushchair rolls through.
 import {mix} from '../core/prop-kit.mjs'
-import {hero} from '../core/hero-models.mjs'
 import {randomAt2} from '../core/random.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 
 export const HALF=1.2
@@ -41,6 +41,6 @@ function lay(b,name,pts,{lamps=true}={}){
     b.cyl(.07,.56,x,p[1]+.26,z,{n:6,c:'#1a7f86'});b.cyl(.13,.07,x,p[1]+.62,z,{n:6,c:'#f0bd55'});b.cyl(.085,.12,x,p[1]+.53,z,{n:6,c:'#ffe7ae',glow:true})}}
  }
 }
-export function paths(){
- hero('Park paths','Site',b=>{for(const [name,pts] of Object.entries(WAYS))lay(b,name,pts)},true)
+export function buildGardenPaths(){
+ addStillModel('Park paths','Site',b=>{for(const [name,pts] of Object.entries(WAYS))lay(b,name,pts)},true)
 }

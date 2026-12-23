@@ -1,8 +1,9 @@
 // The Bramblepop stepping stones from the Mudberry kids' gate (x 15.4-17.4, z 40.4) south to the lava path. Product sheets #341-342.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {FY} from './lava-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildBramblepopTrail(){
  const {put,group}=ctx

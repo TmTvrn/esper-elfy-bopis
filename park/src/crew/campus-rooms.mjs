@@ -6,7 +6,7 @@ import {buildSleepGarden} from './sleep-garden.mjs'
 import {buildPlayRoom} from './play-room.mjs'
 import {buildCafe} from './cafe.mjs'
 
-export default function buildCampusRooms(){
+export function buildCampusRooms(){
  const kit=createCampusKit()
  buildSleepGarden(kit)
  buildPlayRoom(kit)

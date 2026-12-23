@@ -1,9 +1,9 @@
 // The name of a land, in its own letters, as you cross into it.
-import {LANDS} from '../style/lands.mjs'
 import {placeName} from '../style/place-names.mjs'
 import {voice} from '../style/land-letters.mjs'
 import {STORIES} from './land-stories.mjs'
 import {element,escapeHtml} from './html.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /** beforeCheck runs with every look at where the visitor is. */
 export function createLandBanner({where,landAt,busy,beforeCheck}){

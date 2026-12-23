@@ -1,5 +1,6 @@
 // The Drive Up yard with its parking bays and the team's room where orders are staged and handed over.
-import {ctx,plant} from '../../core/scene-context.mjs'
+import {ctx} from '../../core/scene-context.mjs'
+import {plant} from '../../core/planting.mjs'
 
 // ======================================================================================================
 // DRIVE UP & GO. The yard (x -94..-70, z 0..32) and the team's room (x -65.5..-49.5, z 0..26).

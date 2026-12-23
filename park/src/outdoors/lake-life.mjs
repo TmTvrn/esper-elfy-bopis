@@ -1,10 +1,10 @@
 // Who lives on the lake, and the small things people leave along it. Drawn from park/land-out.mjs after the lake itself.
 import {place,define,mix,clamp,PI,tau,sin,cos,SOUTH,EAST} from '../core/prop-kit.mjs'
-import {hero,mover,swarm} from '../core/hero-models.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {lawn,WALK} from './shore.mjs'
 import {randomAt2} from '../core/random.mjs'
+import {addStillModel,addMovingModel,addInstancedModel} from '../core/place-model.mjs'
 
 const G=OUT.gold,PLUM='#432a66',CREAM='#ffeecf',CORAL='#ff7a70',ICE='#8ff6fa',WARM='#ffd98a'
 
@@ -19,11 +19,11 @@ export const surfaced=t=>{const u=((t+12)%EVERY+EVERY)%EVERY;return ease(u/4.5)*
 function murmur(){
  const B='#3f97b8',V='#4a3a86',spot=(b,x,y,z,r=.12)=>b.ball(r,x,y,z,{detail:0,c:ICE,glow:true}),MX=-1.5,MZ=-57,TURN=-.62
  // Three humps behind, each with its own row of fins. They stay put while the neck looks round.
- mover('Murmur · back','Site',[MX,0,MZ],b=>{for(const [x,z,r] of [[.9,5.2,1.9],[2.6,8.6,1.6],[4.9,11.4,1.15]]){b.ball(r,x,-.75*r+.35,z,{detail:2,c:[V,B],s:[.8,1,1.3]});for(let k=-1;k<2;k++)two(b,[x,r*.22,z+k*r*.55-.3],[x,r*.22,z+k*r*.55+.35],[x+.06,r*.22+.62-.1*Math.abs(k),z+k*r*.55+.4],{c:k?CORAL:'#ff9fbf'})
+ addMovingModel('Murmur · back','Site',[MX,0,MZ],b=>{for(const [x,z,r] of [[.9,5.2,1.9],[2.6,8.6,1.6],[4.9,11.4,1.15]]){b.ball(r,x,-.75*r+.35,z,{detail:2,c:[V,B],s:[.8,1,1.3]});for(let k=-1;k<2;k++)two(b,[x,r*.22,z+k*r*.55-.3],[x,r*.22,z+k*r*.55+.35],[x+.06,r*.22+.62-.1*Math.abs(k),z+k*r*.55+.4],{c:k?CORAL:'#ff9fbf'})
    for(let k=0;k<4;k++)spot(b,x+(k%2?-1:1)*r*.62,-.05*r+.12,z-r*.6+k*r*.42,.1);b.ring(r*.86,.07,x,.06,z,{...flat,n:16,m:3,c:'#ffffff'})}
  },(o,t)=>{const k=surfaced(t);o.visible=k>.004;o.position.y=-3.4*(1-k)+.07*sin(t*.8+1)*k;o.rotation.y=TURN})
  // Neck and head, drawn round the foot of the neck so that it can turn to either shore.
- mover('Murmur','Site',[MX-1.5*sin(TURN),0,MZ+1.5*cos(TURN)],b=>{
+ addMovingModel('Murmur','Site',[MX-1.5*sin(TURN),0,MZ+1.5*cos(TURN)],b=>{
   const N=[[0,-3,.1],[0,-.6,0],[0,1.7,-.6],[0,3.7,-.95],[0,5.0,-1.3],[0,5.6,-2.0]]
   b.bar(N,t=>1.12-.52*t,{c:[V,B],n:9,seg:12});b.bar(N.map(([x,y,z],i)=>[x,y,z-.62+.06*i]),t=>.62-.2*t,{c:['#d98fb0','#ffd9c4'],n:7,seg:12})
   for(let i=0;i<9;i++){const t=.2+i*.085,y=-.4+i*.68,z=.05-.13*i;for(const s of [-1,1])spot(b,s*(.98-t*.42),y,z+.22,.09+.03*(i%3))}
@@ -52,7 +52,7 @@ function murmur(){
 function bobbins(){
  const L=[[-2.4,-62.4],[-.2,-66.4],[3,-70.2],[6.4,-71.6],[9.4,-69.2],[6.6,-64.4],[2.8,-60.6],[-.6,-59.8]],n=L.length
  const at=u=>{const i=Math.floor(u),f=u-i,p=k=>L[((i+k)%n+n)%n],q=[0,1].map(d=>.5*((2*p(0)[d])+(p(1)[d]-p(-1)[d])*f+(2*p(-1)[d]-5*p(0)[d]+4*p(1)[d]-p(2)[d])*f*f+(3*p(0)[d]-p(-1)[d]-3*p(1)[d]+p(2)[d])*f*f*f));return q}
- swarm('Bobbins','Site',7,b=>{
+ addInstancedModel('Bobbins','Site',7,b=>{
   b.lathe([[0,-.22],[.34,-.16],[.5,.06],[.44,.3],[.2,.46],[0,.5]],0,0,0,{n:9,c:['#2f8a86','#a9f0d8'],s:[1,1,1.25]});b.lathe([[.62,.4],[.66,.45],[.2,.62],[0,.64]],0,0,.05,{n:9,c:[OUT.moss,'#b9e07a']})
   for(const s of [-1,1]){b.bar([[s*.16,.34,-.42],[s*.24,.62,-.56]],.035,{c:'#57cfc0',n:4,smooth:false});b.ball(.12,s*.25,.68,-.58,{detail:1,c:CREAM});b.ball(.06,s*.26,.69,-.69,{detail:0,c:'#1b1236'});two(b,[s*.42,.1,.1],[s*.86,.04,.32],[s*.44,.02,.42],{c:CORAL})}
   b.ball(.07,0,.16,-.64,{detail:0,c:'#ff8f86'});two(b,[0,.2,.52],[0,.66,.94],[0,.02,1.0],{c:'#ff9fbf'});for(let k=0;k<5;k++){const a=k*tau/5;two(b,[0,.64,.05],[cos(a-.4)*.14,.74,.05+sin(a-.4)*.14],[cos(a)*.22,.82,.05+sin(a)*.22],{c:'#ffd9e6'})}
@@ -62,12 +62,12 @@ function bobbins(){
 
 // ---------- paper lanterns set out from the steps ----------
 function lanterns(){
- swarm('Lake lanterns','Site',14,b=>{
+ addInstancedModel('Lake lanterns','Site',14,b=>{
   b.box(.62,.07,.62,0,.02,0,{c:'#b67d62',bevel:.02});b.lathe([[.17,.06],[.27,.24],[.27,.5],[.15,.7]],0,0,0,{n:6,c:['#ffb45e','#ffe9b0'],glow:true});for(let k=0;k<6;k++){const a=k*tau/6;b.bar([[cos(a)*.18,.05,sin(a)*.18],[cos(a)*.285,.25,sin(a)*.285],[cos(a)*.285,.5,sin(a)*.285],[cos(a)*.16,.72,sin(a)*.16]],.014,{c:PLUM,n:3,smooth:false})}
   b.ring(.16,.02,0,.71,0,{...flat,n:6,m:3,c:G})
  },(i,t)=>{const r=5.5+randomAt2(i,1)*9,a=randomAt2(i,2)*tau+t*.006*(randomAt2(i,3)<.5?-1:1),x=3.5+cos(a)*r*.85+.5*sin(t*.11+i),z=-50+sin(a)*r*.42+.4*cos(t*.13+i*2);return[clamp(x,-7,15),.02+.03*sin(t*1.1+i*2),z,t*.05+i,.05*sin(t*1.3+i),.9+randomAt2(i,4)*.35]})
  // The steps they leave from, with a crate of flat ones and a guest letting one go.
- hero('Lantern steps','Site',b=>b.at(-12.7,0,-46.6,-PI/2-.1,()=>{for(let i=0;i<4;i++)b.box(3.6-.2*i,.2,.62,0,.24-.13*i,1.1-.6*i+.0,{c:mix('#8f7aa6','#d3a58a',i*.25),bevel:.03})
+ addStillModel('Lantern steps','Site',b=>b.at(-12.7,0,-46.6,-PI/2-.1,()=>{for(let i=0;i<4;i++)b.box(3.6-.2*i,.2,.62,0,.24-.13*i,1.1-.6*i+.0,{c:mix('#8f7aa6','#d3a58a',i*.25),bevel:.03})
   for(const s of [-1,1]){b.lathe([[.3,-.1],[.26,.5],[.32,.6],[0,.8]],s*2.05,.1,.9,{n:7,c:[PLUM,G]});b.ball(.17,s*2.05,1.02,.9,{detail:0,c:WARM,glow:true})}
   b.box(.9,.42,.6,-1.2,.62,1.5,{c:['#8d5a3a','#d09a62'],bevel:.04});for(let i=0;i<4;i++)b.lathe([[.18,0],[.2,.05],[.15,.09]],-1.42+.24*i%.6,.84+.05*i,1.5,{n:6,c:'#ffe0a0'})}),true)
 }
@@ -88,4 +88,3 @@ function along(){
  place('map_tide','out',6.0,.16,-90.6,EAST);place('buoypost_out','out',40.6,lawn(40.6,-30.6),-30.6,SOUTH);place('water_tide','out',38.9,lawn(38.9,-23.2)-.02,-23.2,EAST)
 }
 export function buildLakeLife(){murmur();bobbins();lanterns();along()}
-export {buildLakeLife as lakelife} // forward

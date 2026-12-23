@@ -1,12 +1,12 @@
 // The things people rely on. Part 1 keeps one ivory body in every land so guests know it at once; the crest on top and
 // the trim change with the land. Part 2 is the crew's tools and the stock flow, one design each in crew and under colours.
 import {define,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {mapBack} from '../style/map-board-evenings.mjs'
 import {BODY,BODY2,BASE,DARK,STEEL,STEEL2,WATER,RED,RED2,GREEN,WHITE,CARD,chamferBox,box,rod,run,disc,face,quad,fan,rear,ngon,star,tub} from '../core/solid-shapes.mjs'
 import {YELLOW,PALE} from './crew-colours.mjs'
 import {TOOLS} from './crew-tools.mjs'
 import {CREST,crest,MAP_PANEL,shade} from '../style/crests.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 
 
@@ -199,4 +199,3 @@ function lightSwitch(k){const L=LANDS[k];define('switch_'+k,b=>{
 for(const k of Object.keys(LANDS)){water(k);wash(k);tray(k);clock(k);map(k);post(k);safety(k);safety(k,true);cartbay(k);bell(k);lightSwitch(k)}
 
 for(const [n,f] of Object.entries(TOOLS))define(n,f)
-export {crest,MAP_PANEL,shade} from '../style/crests.mjs' // forward

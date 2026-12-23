@@ -1,5 +1,5 @@
 // The boards the signs are painted on, in each land's own outline, with their lamps.
-import {cos,sin,PI,shade as hood,tau} from '../../core/prop-kit.mjs'
+import {cos,sin,PI,shade,tau} from '../../core/prop-kit.mjs'
 import {LANDS} from '../../core/lands.mjs'
 import {star2} from './pictograms.mjs'
 
@@ -43,7 +43,7 @@ export function lamp(b,k,x,y){
  const L=LANDS[k],m=L.metal[0],z=-.3,H=HOOD[k]
  b.bar([[x,y-.1,.02],[x,y+.12,-.04],[x,y+.16,-.2],[x,y+.08,z]],.016,{c:L.metal[1],n:4,seg:6})
  if(H){const c={tide:[L.pop,m],pipe:L.metal,dig:L.seat,yard:[L.seat[0],L.seat[0]],market:[L.seat[0],m],collect:L.seat,midway:[L.seat[0],L.wall[2]],paper:[L.metal[0],L.wall[2]],cloud:[L.wall[2],L.seat[0]],orchard:[L.leaf[2],L.leaf[0]]}[k]||m
-  hood(b,x,y,z,H[0],c,L.glow,{n:H[1],rx:.6,up:.0,r:.05})}
+  shade(b,x,y,z,H[0],c,L.glow,{n:H[1],rx:.6,up:.0,r:.05})}
  else{b.chamfer(k==='crew'?.2:.34,.05,.12,x,y+.03,z,{c:m,r:.016});b.box(k==='crew'?.2:.34,.09,.016,x,y-.015,z-.052,{c:m});b.box(k==='crew'?.14:.3,.012,.05,x,y,z+.01,{c:L.glow,glow:true})}
 }
 export const DRESS={

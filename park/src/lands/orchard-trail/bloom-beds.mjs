@@ -1,8 +1,9 @@
 // The planting of the High Orchard camp: the Rootlight bloom bench, the Loamlight leaf badge pole and the frond spiral planter.
-import {ctx,tau,cos,sin,V} from '../../core/scene-context.mjs'
+import {ctx,cos,sin,V} from '../../core/scene-context.mjs'
 import {slab,PI,FY,frame,imgMat,GN,orient} from './camp-kit.mjs'
 import * as T from 'three'
 import loamlightBadge from '../../../assets/logos/loamlight-badge.png?inline'
+import {tau} from '../../core/math.mjs'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 098-099, 103  PLANT SECTION in A4's open west half: Rootlight bloom bench, leaf-badge placeholder, frond spiral planter.

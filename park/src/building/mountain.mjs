@@ -306,4 +306,3 @@ function dress(cells,xs,zs){
  }
  for(const [n,x,z,a,s] of [['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9]])P(n,x,-.3,z,a,s)
 }
-export {buildMountain as mountain} // forward

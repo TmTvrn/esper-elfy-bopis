@@ -1,10 +1,10 @@
 // The Tanglefin hovering over the apron, unloading.
-import {ANCHOR} from '../build-steps.mjs'
 import {pose,limb,taper,ramp,flush,nightRim,surf} from './tanglefin-kit.mjs'
 import {hull} from './tanglefin-hull.mjs'
 import {sin,cos,ctx,V} from '../core/scene-context.mjs'
 import {crate,barrel,carry,PINKS,suckers,shadow,glowTex} from './tanglefin-cargo.mjs'
 import * as T from 'three'
+import {ANCHOR} from '../core/anchors.mjs'
 
 // ---- pose 1: hover-unload over the apron --------------------------------------------------------
 // Plan seat: the viaduct crosses the apron at y 10.6-11.8 (train envelope to y 15.5), so the hull centre rides at y 23 and its

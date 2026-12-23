@@ -3,8 +3,8 @@
 // Coordinates are x, height, north (plan metres).
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../core/scene-context.mjs'
-import {ANCHOR} from '../build-steps.mjs'
-import {SECS,sec as uwSec} from './underway/streets.mjs'
+import {ANCHOR} from '../core/anchors.mjs'
+import {SECS,sec as uwSec} from './underway/sectors-and-lanes.mjs'
 
 const D=ctx.D
 const PLATE='#e7efe8', INK='#15262c', SLATE='#2a3842', PLINTH='#1d2830'
@@ -221,7 +221,7 @@ function portHalos(o,yaw,pitch,roll,kBig=1){
 }
 
 // ---------------------------------------------------------------------------------------------
-export default function build(){
+export function buildCrewSignsAndNight(){
  const {box,put,beam,group}=ctx
  const lvl=D.levels
  // Hover hull centre is (-91, 23, 70) after the plan seat's change: 23 m keeps the keel clear of the viaduct.

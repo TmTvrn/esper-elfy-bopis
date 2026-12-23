@@ -1,8 +1,9 @@
 // The Pulse Garden lamp studio alcove and the Stillgrove bonsai in the west and south-west of High Orchard (product sheets #117,
 // #119, #120). Daytime pieces are in group 'garden2', night lights in 'night2'.
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {tau} from '../../core/math.mjs'
 
 const FY=12.08                                       // Attic floor finish
 
@@ -78,7 +79,7 @@ function loopRibbon(c0,d,p,L,W,width,col,drops=true,n=22){
  }
 }
 
-export default function build(){
+export function buildLampStudioAndBonsai(){
  const {put,box,beam,tube,sign,group}=ctx
  const Y=FY
  group('garden2')

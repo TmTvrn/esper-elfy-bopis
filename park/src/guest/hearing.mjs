@@ -1,8 +1,9 @@
 // What the visitor hears: tells the sound where the camera is, and finds the train and the spring by name.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {setup,wire,sound,source} from '../sound/index.mjs'
+import {wire,sound,source} from '../sound/index.mjs'
 import {headcount} from '../people/walking-crowds.mjs'
+import {setup} from '../sound/sound-map.mjs'
 const EVERY=150   // ms
 
 export function makeHearing({cam,view,lighting,now}){

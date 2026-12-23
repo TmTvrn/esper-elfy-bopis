@@ -1,7 +1,7 @@
 // Peppermoon charm tower (products 291-293) by the backpacks, level 2.
-import {tau} from '../../core/scene-context.mjs'
 import pmHead from '../../../assets/logos/peppermoon-header.jpg?inline'    // 2:1
 import {F2,star,header} from '../../props/wall-display-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 function starTag(a,W,H){
  a.fillStyle='#8a6a2e';a.beginPath();a.arc(W/2,H/2,W*.48,0,tau);a.fill();a.fillStyle='#c9a24a';a.beginPath();a.arc(W/2,H/2,W*.42,0,tau);a.fill()

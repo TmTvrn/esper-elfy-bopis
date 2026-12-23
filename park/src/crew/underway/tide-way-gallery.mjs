@@ -7,7 +7,7 @@ import {buildTideBays} from './tide-way-bays.mjs'
 import {buildTideTugAndCrew} from './tide-way-crew.mjs'
 import {buildTideSurfaces} from './tide-way-surfaces.mjs'
 
-export function tideWay(){
+export function buildTideWayGallery(){
  const gallery=createTideWayKit()
  buildTideVault(gallery)
  buildTideFloor(gallery)

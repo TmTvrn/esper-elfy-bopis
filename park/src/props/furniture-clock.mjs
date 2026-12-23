@@ -2,8 +2,8 @@
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
 import {shade,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {define,moon,valance,ch,disc,steps,band,hull,leaf,sprig,openings,rail2,HOLE} from './furniture-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /* =============================================================== CLOCKWORK GARDEN: crescents, gears, keys, springs, long leaves */
 {const L=LANDS.clock,[g0,g1,g2]=L.wall,[br,brd]=L.metal,[sea,sead]=L.seat,[lf,lf2,bl]=L.leaf,glassA='#cfe9c8',glassB=L.pop

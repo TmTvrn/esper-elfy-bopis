@@ -3,12 +3,12 @@
 import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {runNearCamera} from '../motion/near-camera.mjs'
 import {model} from '../motion/machine-kit.mjs'
 import {cue} from '../sound/index.mjs'
 import {ease01} from '../core/math.mjs'
 import {addTouchable} from '../core/touchables.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const INK='#171522'
 
@@ -94,7 +94,7 @@ const JOB={
 // they walk a few steps to the side and back; the ones at a table stay
 const STEPS={fitter:0,keeper:.7,steward:.5,usher:.6,appraiser:.35,folder:0,gardener:.8,porter:0}
 
-export function hosts(){
+export function runHosts(){
  const water=new T.InstancedMesh(new T.IcosahedronGeometry(.022,0),new T.MeshBasicMaterial({color:'#9fe4ff'}),8)
  HOSTS.forEach(([land,level,x,z,way,kind,name,line],n)=>runNearCamera('host '+kind,level,()=>{
    const L=LANDS[land],y=ctx.D.levels[level]+.05,face=way*PI/2,G=new T.Group(),f=figure(kind,L),me=new T.Group()

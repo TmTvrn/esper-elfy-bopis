@@ -1,8 +1,9 @@
 // Drifting Terrace: the reflecting pools and cascades, lanterns and the broad twisted tree.
 import {FY,PI,STONE} from './terrace-palette.mjs'
-import {cos,sin,tau,V} from '../../core/scene-context.mjs'
+import {cos,sin,V} from '../../core/scene-context.mjs'
 import * as T from 'three'
 import {randomAt} from '../../core/random.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildTerracePoolsAndTree({blade,waterPool,waterSpill,block,sand,shade,creviceMoss,lantern,glow,quad,gold,loft,rod,guide,local,tri,gem,sun,line,add,put,sign,green,ink,offset,chip,jade,rose}){
  // Three-tier shallow reflecting pools & cascading water steps descending diagonally from the twisted tree's skylight.

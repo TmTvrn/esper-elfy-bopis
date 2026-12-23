@@ -1,8 +1,7 @@
 // The page round the park. This file puts its parts together: the opening card, the map, the Places list, the passport,
 // the control bar's panels and the name of each land as you cross into it. The page draws nothing in the park itself.
 // `park` is the running park: its shows, hour, picture settings and walk.
-import {LANDS} from '../style/lands.mjs'
-import {picture as painting} from '../style/painted-surfaces.mjs'
+import {picture} from '../style/painted-surfaces.mjs'
 import {FACE} from '../people/friend-portraits.mjs'
 import {BUTTONS} from '../props/mended-places.mjs'
 import {passport} from './passport.mjs'
@@ -18,6 +17,7 @@ import {createPictureSettings} from './picture-settings.mjs'
 import {createDayControls} from './day-controls.mjs'
 import {createLandBanner} from './land-banner.mjs'
 import {byId} from './html.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,prizes,park=window.study}){
  const query=new URLSearchParams(location.search)
@@ -36,7 +36,7 @@ export function page({ctx,cam,views,levels,choose,state,shore,painter,friends,pr
 
  // ---- the passport ----
  const book=passport({lands:LANDS,friends,prizes,buttons:BUTTONS,painter,dialog,show,finale:()=>park.finale?.(),
-  faces:()=>painting('friends').then(im=>(c,slug)=>{const f=FACE[slug];if(f)c.getContext('2d').drawImage(im,f[0]+3,f[1]+3,f[2]-6,f[2]-6,0,0,c.width,c.height)})})
+  faces:()=>picture('friends').then(im=>(c,slug)=>{const f=FACE[slug];if(f)c.getContext('2d').drawImage(im,f[0]+3,f[1]+3,f[2]-6,f[2]-6,0,0,c.width,c.height)})})
  park.passport=book;dispatchEvent(new Event('passport'))
  byId('passbtn').onclick=()=>book.open()
  addEventListener('keydown',e=>{ // P is also the walk's mouse capture, which a click does; in a shift it stays the shift's

@@ -30,7 +30,7 @@ import {launchDeck,marshal,meteor} from './skyway-launch.mjs'
 
 
 
-export default function buildSkywayRacerLoop(){
+export function buildSkywayRacerLoop(){
  const {put,box,beam,sign,group}=ctx
  const peoplePaint=bodywork(group('people0'),'Skyway • race marshal')
  marshal(peoplePaint);peoplePaint.finish()
@@ -291,4 +291,3 @@ export default function buildSkywayRacerLoop(){
  }
  box(33.0,3.54,51.62,2.5,.03,.08,C.yellow,0,0,0,true)
 }
-export {circuit} from '../../motion/skyway-circuit.mjs' // forward

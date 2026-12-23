@@ -20,4 +20,3 @@ export function buildSeedCourt(){
  buildSeedVaultAndFloor({face,surface,plate,bronze,gold,sides,line,leaf,gem,fan,tQuad,aqua,sun,tri,plum,wine,mint,cream,star,bevelLeaf,finish,tint,tDisc,disc,chevron,ink,jade,finishGlass})
  buildSeedVisitors({sides,line,gem,disc,ink,gold,tri,rose,face,plum,lathe,leaf,sun,cream,bevelLeaf,violet,guide,bronze,aqua,star,mint,jade,plate,wine,skiff,tQuad,amber,finish,finishGlass})
 }
-export {buildSeedCourt as seedCourt} // forward

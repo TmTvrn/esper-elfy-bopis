@@ -1,9 +1,10 @@
 // Shared colors and drawing helpers of the Sky Canteen: boxes, sign frames, printed art and the model burger.
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import alienArt from '../../../assets/logos/dripburger-alien-wink.png?inline'
 import wordmarkArt from '../../../assets/logos/dripburger-wordmark.png?inline'
 import {requestRedraw} from '../../core/redraw.mjs'
+import {tau} from '../../core/math.mjs'
 const DISH={'TWIST FRIES':['gluten'],'LOADED TWISTS':['gluten','milk','soy'],'HOUSE STACK':['gluten','milk','sesame'],'CRUNCH DOUBLE':['gluten','egg','soy','sesame'],'CLOUD FIZZ':['milk'],'BLUE POP':['nuts']}
 const Y=6
 // ---- palette: Steven's splash page (ink, lime, hot pink, cyan, cream) + #24 Melt House + #18/#20 Jelly Milk ----

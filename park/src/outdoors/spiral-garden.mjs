@@ -1,9 +1,9 @@
 // The Spiral Garden on the front lawn: flower bands that wind like the Tidekeeper's water round a gravel walk,
 // with a small pavilion at the eye. Low enough to see the store over, broad enough to read from the air.
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {hero} from '../core/hero-models.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {randomAt2} from '../core/random.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 export const EYE=[-49,-50]
 // The walk is 2.4 m wide from its mouth on the north side to the pavilion, so a chair goes all the way in.
@@ -12,7 +12,7 @@ const KX=1.1,PITCH=3.4,R0=4,TURNS=1.4,END=TURNS*tau,TAIL=.7,LAST=END+TAIL,MOUTH=
 const TIDES=[['#35c9c2','#a8f4e6'],['#a46be0','#dcbcff'],['#ff6f7f','#ffc2b4'],['#ffc832','#fff0a0']]
 
 export function buildSpiralGarden(){
- hero('Spiral Garden','Site',b=>{
+ addStillModel('Spiral Garden','Site',b=>{
   const [cx,cz]=EYE
   const at=(t,o,y)=>{const r=R0+PITCH*t/tau+o+.75*Math.max(0,t-END)**2,a=MOUTH+LAST-t;return[cx+cos(a)*r*KX,y,cz+sin(a)*r]}
   const quad=(p,q,r,s,c)=>{b.tri(p,q,r,{c});b.tri(p,r,s,{c})}
@@ -57,4 +57,3 @@ export function buildSpiralGarden(){
    b.box(.34,.42,.09,cx+cos(a+PI*.02)*2.33,.82,cz+sin(a+PI*.02)*2.33,{c:'#ff8f7a',ry:a+PI/2+PI*.02,bevel:.03})}
  },true)
 }
-export {buildSpiralGarden as spiral} // forward

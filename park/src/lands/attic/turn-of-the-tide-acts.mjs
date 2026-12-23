@@ -3,13 +3,13 @@ import * as T from 'three'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {solid,lit,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
-import {hash,lerp} from '../../building/spring.mjs'
 import {every,time} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
-import {WEAVER} from '../../building/top-floor-groups.mjs'
+import {addTopFloorMeshes,WEAVER} from '../../building/top-floor-groups.mjs'
 import {lift} from '../../motion/tidekeeper.mjs'
 import {smoothstep} from '../../core/math.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
+import {lerp} from '../../core/curves.mjs'
 const F=12.08,GOLD='#e8ae48',GEM=['#ff9ad8','#8fe9ff','#ffe08a','#b79bff','#9ff5cf']
 const NOTES=['#4fe3f2','#7a8cff','#c07bff','#ff7fc4','#ff8f5c','#ffd25a','#7ff0a8']
 const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),K=new T.Vector3(),C=new T.Color(),D=new T.Color()
@@ -79,7 +79,7 @@ function atelier(){
 function ember(){
  const n=34,X=30.4,Z=20.1,sparks=many(new T.OctahedronGeometry(.12,0),n,'embers rise'),halo=ctx.group('volcano2').children.find(o=>/heat halo/.test(o.name));let was=false
  every(()=>{const s=since(X,Z),on=s>=0&&s<13,k=on?Math.pow(sin(PI*Math.min(1,s/6.5)),2)+.8*Math.pow(sin(PI*Math.min(1,Math.max(0,(s-6.5)/6.5))),2):0;sparks.visible=on;if(halo&&(on||was))halo.material.color.setScalar(1+2.6*k);was=on;if(!on)return
-  for(let i=0;i<n;i++){const u=(s*.2+hash(i,1))%1,a=tau*hash(i,2)+u*3+s*.2,r=.25+u*(.5+.9*hash(i,3)),q=k*sin(PI*u)*(.6+.8*hash(i,4));sparks.setMatrixAt(i,M.compose(V(X+r*cos(a),15.1+u*3.5,Z+r*sin(a)),Q.setFromEuler(E.set(s*2+i,s*1.4+i,0)),K.setScalar(Math.max(.001,q))));sparks.setColorAt(i,C.set(u<.4?'#fff0a0':u<.7?'#ffb03a':'#ff5a2a'))}
+  for(let i=0;i<n;i++){const u=(s*.2+randomAt2Offset(i,1))%1,a=tau*randomAt2Offset(i,2)+u*3+s*.2,r=.25+u*(.5+.9*randomAt2Offset(i,3)),q=k*sin(PI*u)*(.6+.8*randomAt2Offset(i,4));sparks.setMatrixAt(i,M.compose(V(X+r*cos(a),15.1+u*3.5,Z+r*sin(a)),Q.setFromEuler(E.set(s*2+i,s*1.4+i,0)),K.setScalar(Math.max(.001,q))));sparks.setColorAt(i,C.set(u<.4?'#fff0a0':u<.7?'#ffb03a':'#ff5a2a'))}
   sparks.instanceMatrix.needsUpdate=sparks.instanceColor.needsUpdate=true})
 }
 // The Tidekeeper raises the arm that carries the gift boat; a lantern climbs out of it and opens.
@@ -90,4 +90,4 @@ function lantern(){
  const G=free(b,'raised lantern',boat);G.visible=false
  every(()=>{const s=since(6.35,22.35),on=s>=0&&s<13,k=on?smoothstep(0,2.6,s)*(1-smoothstep(10,12.8,s)):0;lift.arm=k;G.visible=on&&k>.01;if(!G.visible)return;G.position.set(0,.55+1.25*k,0);G.scale.setScalar(.3+1.35*k);G.rotation.y=s*.7})
 }
-export function acts(){choir();folded();atelier();ember();lantern()}
+export function buildAtticTideActs(){choir();folded();atelier();ember();lantern()}

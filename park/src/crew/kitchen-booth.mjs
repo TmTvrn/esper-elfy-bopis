@@ -1,5 +1,6 @@
 // Cherry and teal booth divider with marquetry and a hanging satchel.
-import {cos,sin,tau} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildBoothDivider({tri,brass,gold,cream,sides,blade,line,box,quad,plum,bark,ink,teal,turn,gem,paintInto,shade,room,silk,coral,ember}){
  // ======================================================================================

@@ -1,6 +1,7 @@
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
-import {mix} from './shared.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import * as THREE from 'three'
+import {tau} from '../../core/math.mjs'
+import {mixHex} from '../../core/colors.mjs'
 
 // Long notes descend from the wave, with a second, quieter brass line above.
 // The longest pipe ends at or above 15.52, 3.44 m clear of the finished floor.
@@ -113,7 +114,7 @@ export function choir(){
     put('post',x,y-.215,z,.174,.076,.174,bezel)
     // One faceted hexagonal crystal per chime (instanced below): saturated hue, pointed lower facet.
     const top=y-.25, h=len-.25-.1*0, r=.1+.05*(h-.7)/.82
-    crystals.push([x,top-h,-z,r,h,-ang+Math.PI/6,mix(gems[i%gems.length],i%2?'#1a0c33':'#ffffff',i%2?.16:.05)])
+    crystals.push([x,top-h,-z,r,h,-ang+Math.PI/6,mixHex(gems[i%gems.length],i%2?'#1a0c33':'#ffffff',i%2?.16:.05)])
  }
  // Shared hexagonal crystal geometry: tip (0), lower bevel, six-sided shaft, top bevel, flat cap; flat shading
  // plus per-facet vertex tones give each prism six readable faces for 34 triangles.

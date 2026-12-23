@@ -2,9 +2,9 @@
 // Each has the rail of its land and a lit rim underneath. Through both hangs the Long Hello: five acrobats, each holding the feet of
 // the one above, the smallest at the top with everybody's weight, the biggest at the bottom with a lantern for the arrivals.
 import {mix,PI,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
-import {hero,mover} from '../core/hero-models.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {addStillModel,addMovingModel} from '../core/place-model.mjs'
 const INK='#1a1030',CREAM='#fff0d0'
 const CUT=.42                                                   // the corners of the square cut are closed to an octagon
 const ring=([x,z,w,d],o=0)=>{const a=x-o,c=x+w+o,e=z-o,f=z+d+o,k=CUT-o*.4;return [[a+k,e],[c-k,e],[c,e+k],[c,f-k],[c-k,f],[a+k,f],[a,f-k],[a,e+k]]}
@@ -62,13 +62,12 @@ function acrobat(b,H,s,k){const [a,d,trim]=[['#5cbf6a','#ffb0d0','#a3c088'],['#f
 const star=(b,r,x,y,z)=>b.slab(Array.from({length:10},(_,i)=>{const a=PI/2+i*PI/5,q=i%2?r*.45:r;return [q*cos(a),q*sin(a)]}),.03,x,y,z,{c:'#fff2c0'})
 export function buildStairOpenings(){const H=(ctx.P?.parts||[]).find(q=>q.kind==='opening');if(!H)return
  const h=H.b,x=h[0]+h[2]/2,z=h[1]+h[3]/2,TOP=19.3
- hero('Stair openings · Loop','props1',b=>{rim(b,h,6.08,5.6,'midway','star');railing(b,h,6.08,'midway')})
- hero('Stair openings · Attic','props2',b=>{rim(b,h,12.08,11.62,'orchard','midway');railing(b,h,12.08,'orchard')})
+ addStillModel('Stair openings · Loop','props1',b=>{rim(b,h,6.08,5.6,'midway','star');railing(b,h,6.08,'midway')})
+ addStillModel('Stair openings · Attic','props2',b=>{rim(b,h,12.08,11.62,'orchard','midway');railing(b,h,12.08,'orchard')})
  const S=[.95,1.1,1.25,1.4,1.32],G=[];let y=15.2;for(const s of S){G.push([y-TOP,s]);y-=2.02*s}
- mover('The Long Hello','props2',[x,TOP,z],b=>{
+ addMovingModel('The Long Hello','props2',[x,TOP,z],b=>{
   b.lathe([[.05,-.1],[.16,-.02],[.2,.1],[.1,.2]],0,.05,0,{n:8,c:LANDS.orchard.metal});b.bar([[0,.1,0],[0,(15.2-TOP)/2,0],[0,15.2-TOP-.1,0]],.028,{n:5,seg:4,c:['#8a5a38','#e0b070']});b.ball(.09,0,15.2-TOP-.12,0,{detail:0,c:'#e0b070'})
   for(let i=0;i<7;i++)b.slab([[0,0],[.08,.1],[0,.26],[-.08,.1]],.02,0,-.5-i*.45,0,{ry:i*1.3,rz:i%2?1.1:-1.1,c:[LANDS.orchard.leaf[0],LANDS.orchard.leaf[1]]})
   G.forEach(([Y,s],k)=>b.at(0,Y,0,k%2?.25:-.2,()=>acrobat(b,0,s,k),s))
  },(o,t)=>{o.rotation.set(.007*sin(t*.55),-PI/2+.75*sin(t*.12),.008*sin(t*.43+1),'YXZ')})
 }
-export {buildStairOpenings as stairChain} // forward

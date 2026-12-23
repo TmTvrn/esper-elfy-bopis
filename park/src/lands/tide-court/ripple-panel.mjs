@@ -1,7 +1,8 @@
 // The hanging ripple panel over the Little Lagoon and its night layer.
 import * as T from 'three'
 import {F,CX,PI,W,LZ1,LZ0,WLO,SZ1,SZ0,WHI,PEARL,AMBER,CORAL,MINT,PINK,GOLD,INDIGO,PEACH} from './little-lagoon-layout.mjs'
-import {tau,V,cos,sin} from '../../core/scene-context.mjs'
+import {V,cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildRipplePanel({vertices,colours,g,beam,put,sign,box,group}){
 

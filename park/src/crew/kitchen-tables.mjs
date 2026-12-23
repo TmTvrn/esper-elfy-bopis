@@ -1,7 +1,8 @@
 // Chairs, tables, sprout lamps and the tray feast of the crew kitchen.
-import {seats} from '../building/fittings.mjs'
-import {sin,tau,cos} from '../core/scene-context.mjs'
+import {sin,cos} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'
+import {seats} from '../building/fittings/shared.mjs'
+import {tau} from '../core/math.mjs'
 
 export function buildKitchenTables({shadow,box,brass,gold,teal,rod,sides,gem,ember,quad,bark,painting,paintInto,shade,cream,turn,plum,silk,berry,line,sea,lime,jade,aqua,tri,periwinkle,ink,blade,lantern,disc}){
  // ======================================================================================

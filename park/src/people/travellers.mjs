@@ -3,7 +3,6 @@
 import {place,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {seededRandom} from '../core/random.mjs'
 import {GUEST_POSES,SPECIES,TINTS} from './traveller-figures.mjs'
-export {SPECIES,TINTS,STRIDE} from './traveller-figures.mjs' // forward
 
 const luma=TINTS.map(h=>{const n=parseInt(h.slice(1),16);return .21*(n>>16)+.72*(n>>8&255)+.07*(n&255)})
 // Species and tint so that no near neighbour matches: fewest clashes wins, ties go to chance.

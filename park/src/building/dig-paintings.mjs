@@ -1,7 +1,7 @@
 // Two paintings of the Diggings, fitted to real things: the sand of the Fossil Dig tray and the slate wall of Understone.
 import {skin} from '../style/painted-surfaces.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {hero} from '../core/lean-builder-flat.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /** Fossil Dig: one slab of sandstone fills the tilted tray; the coiled shell lies in its middle, under the arch of the neck. T is the tray's own slope, K its scale. */
 export function digSand(T,w,d){

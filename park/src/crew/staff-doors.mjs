@@ -1,8 +1,10 @@
 // The line between shop and crew side. One family of parts: staff doors in the long partition, and hatch rooms that stand
 // in front of every freight lift. Guests see the arch, the metal and the crest of the street they are in; crew see navy,
 // orange bumpers, a mirror and the light that says the next step is on stage.
-import {fit,pal,head,trim,spandrel,crest,cornice} from '../style/walls.mjs'
+import {fit} from '../style/walls.mjs'
 import {mix,PI} from '../core/prop-kit.mjs'
+import {pal} from '../style/walls/stamping.mjs'
+import {head,trim,spandrel,crest,cornice} from '../style/walls/mouldings.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',PALE='#c9dde0',ORANGE='#ff9a52',INK='#1c1826',POP='#ffd54a',GO='#7dff9a'
 
 // Two leaves between jambs, seen from both sides. w clear width, top clear height; ajar swings the right leaf inwards.

@@ -1,5 +1,5 @@
 // One frame after another: hear, power, move, walk, draw.
-import {tickPower} from './render/power.mjs'
+import {tickPower} from '../render/power.mjs'
 
 /** Everything it gets is asked anew each frame. `drawn()` is true while somebody else, such as a shift, draws the frames. */
 export function makeFrameLoop({picture,clock,hear,tour,controls,drawn}){

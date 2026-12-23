@@ -1,7 +1,8 @@
 // Pop Ops Cloud Stack working sample (product 306) in the High Orchard, level 2: one frame mid-release.
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {roundedRectPath} from '../../core/canvas.mjs'
 import {F2,FONT,BLACK,star} from '../../props/wall-display-kit.mjs'
+import {tau} from '../../core/math.mjs'
 
 const PI=Math.PI
 function poStarTop(a,W,H){a.clearRect(0,0,W,H);a.fillStyle='#8a1010';a.beginPath();a.arc(W/2,H/2,W*.48,0,tau);a.fill();a.fillStyle='#e03030';a.beginPath();a.arc(W/2,H/2,W*.42,0,tau);a.fill();a.fillStyle='#ffd23a';star(a,W/2,H/2,W*.3,W*.12,5);a.fill()}

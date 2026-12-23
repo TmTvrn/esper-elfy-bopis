@@ -27,7 +27,7 @@ function props(){
  rope(X1+.8,Z1-5.2,.5)
 }
 
-export default function buildFreightBasin(){
+export function buildFreightBasin(){
  startBasin()
  ctx.group('Basin')
  openBatches()

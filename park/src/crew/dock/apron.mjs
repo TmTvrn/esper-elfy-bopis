@@ -1,7 +1,9 @@
 // The apron outside the dock: landing pad, pallet road with scan arch and the four numbered berths.
 import {disc,outline} from './dock-kit.mjs'
-import {tau,cos,sin,V,ctx,plant} from '../../core/scene-context.mjs'
+import {cos,sin,V,ctx} from '../../core/scene-context.mjs'
 import * as T from 'three'
+import {tau} from '../../core/math.mjs'
+import {plant} from '../../core/planting.mjs'
 
 // ======================================================================================================
 // THE APRON. Left to right on the plan: quay and tote return, the pallet landing pad under the Tanglefin,

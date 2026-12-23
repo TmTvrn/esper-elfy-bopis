@@ -1,7 +1,8 @@
 // Coordinates throughout are x, height, north. Only this layer mirrors z into WebGL.
 import * as T from 'three'
-import {D,P} from './plans.mjs'
 import {prism} from './prism.mjs'
+import {default as D} from '../../data/modelled-rooms.json'
+import {default as P} from '../../data/layout.json'
 export const V=(x,y,z)=>new T.Vector3(x,y,-z)
 export const ctx={D,P,plan:false,src:'',own:null,halls:{audienceG:'L1',sluice0:'S3'}}
 // arrange(rows,groups) runs once, just before the boxes are batched: it may move rows, or drop one by clearing its `g`.
@@ -88,8 +89,6 @@ export function openContext(scene,{arrange=()=>{}}={}){
  Object.assign(ctx,{put,box,pad,group,groups,sign,tube,beam,finish,instances})
  return ctx
 }
-export {tau} from './math.mjs'
 export const {sin,cos}=Math
-export {plant,C} from './planting.mjs' // forward
 
 

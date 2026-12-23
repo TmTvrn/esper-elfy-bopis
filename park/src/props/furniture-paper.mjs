@@ -2,8 +2,8 @@
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
 import {shade,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {define,star,ch,disc,steps,hull,leaf,sprig,swag,openings,HOLE} from './furniture-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /* =============================================================== PAPER LANE: timber frames, pleats, scrolls, ink drops, stars */
 {const L=LANDS.paper,[n0,n1,cr]=L.wall,[br,brd]=L.metal,[pa,pad]=L.seat,[lf,sand,red]=L.leaf,teal='#2f9a96',timber=n0,cord=L.pop

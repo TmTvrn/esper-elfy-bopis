@@ -1,11 +1,11 @@
 // The glass-roofed High Orchard atrium (x 26-35.5, z 35-52, glass lantern x 26-33, z 37-47): stone shelving, downlights, light
 // shafts and the north-bay displays. Studio sheets #062-068. Planting goes landform, canopy, middle, ground, edge, hero, air.
-export {default} from '../garden-displays.mjs' // forward
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
-import {daypack} from './trail-camp.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {FY,STONE,MOSS,orient,shaft,addContactShadows,addSunDapples,glow,can,blk,scrollPlant,BRASS,DKGREEN,LEAF,LEAF2,COPPER,AMBER} from './stillgrove-kit.mjs'
 import {buildFieldKits} from './stillgrove-field-kits.mjs'
+import {tau} from '../../core/math.mjs'
+import {daypack} from './daypacks.mjs'
 
 export function buildAtrium(){
  const {put,box,beam,tube,sign}=ctx

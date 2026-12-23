@@ -2,9 +2,9 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,lit,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {hero} from '../core/hero-models.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {lawn} from './shore.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 
 const G=OUT.gold,PLUM='#432a66',ICE='#8ff6fa',flat={rx:PI/2}
 // Outline of the girder, clockwise seen along the line: [out, up] from its middle, with the colour of the face that follows.
@@ -25,7 +25,7 @@ function girder(){
 }
 // The two piers beside the front walk: seven reeds gathered at the waist round a lit crystal, open to look through.
 function piers(){
- hero('Front piers','Site',b=>{
+ addStillModel('Front piers','Site',b=>{
   for(const x of [-10,10]){let best=ctx.D.track[0],d=1e9;for(const q of ctx.D.track){const e=Math.hypot(q[0]-x,q[1]+22);if(e<d){d=e;best=q}}
    const top=best[2]-1.0
    b.at(x,0,-22,0,()=>{
@@ -61,7 +61,7 @@ function bough(b,s,top){
 // Reed columns: a stem out of the ground or the water, two leaves cupping the beam, a collar of light.
 const REEDS=[[-6.5,-44,1],[41.5,-44,1],[51.5,-44,1],[66,-44,1],[79,-43.4,1],[88.6,-38.6,1],[96,-20],[96,-2],[96,18],[96,37],[88.5,54.6],[70,60],[54,89],[36,90],[22,90],[-20,90],[-34,90]]
 function reeds(){
- hero('Reed columns','Site',b=>{const T0=ctx.D.track
+ addStillModel('Reed columns','Site',b=>{const T0=ctx.D.track
   for(const [x,z,wet] of REEDS){
    let best=T0[0],d=1e9;for(const q of T0){const e=Math.hypot(q[0]-x,q[1]-z);if(e<d){d=e;best=q}}
    const [u,v,t]=best,k=T0.indexOf(best),n=T0[(k+20)%T0.length],a=Math.atan2(n[0]-u,n[1]-v),y0=wet?-.4:lawn(u,v)-.3,top=t-1.0,H=top-y0
@@ -71,4 +71,3 @@ function reeds(){
  },true)
 }
 export function buildNightCircuitBeam(){girder();reeds();piers()}
-export {buildNightCircuitBeam as line} // forward

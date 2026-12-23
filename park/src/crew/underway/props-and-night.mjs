@@ -1,10 +1,11 @@
 // Loose props along the Underway streets and the night-only LED lines on kerbs, island and walls (nightB).
 import {grp,bx,F,plate} from './street-kit.mjs'
 import {SOUTH_ISLAND,Y0,TIDE,YEL,JEWEL,mix,WARM,WORKS,L0,CREAM,SECS,PI,NAVY,STEEL,INK,rects,sec} from './sectors-and-lanes.mjs'
-import {plant,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {bench,mirror,tugger,PORTALS} from './niches-and-signs.mjs'
 import {shiftChange} from './spine-junction.mjs'
 import {CURBS,EDGES,runs} from './walls-and-lanes.mjs'
+import {plant} from '../../core/planting.mjs'
 
 export function props(){
  grp('shellB')

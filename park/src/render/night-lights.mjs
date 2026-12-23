@@ -46,7 +46,7 @@ function window_(g,x,y,z,w,h,ry,dim){
  const m=new T.Mesh(new T.PlaneGeometry(w,h),dim?dimPane:pane);m.position.copy(V(x,y,z));m.rotation.y=ry;m.name='window';g.add(m)
 }
 
-export function nightRig(){
+export function buildNightLights(){
  lightShafts()
  const grp=k=>ctx.group('night'+k)
  // ---- Outside ------------------------------------------------------------------------

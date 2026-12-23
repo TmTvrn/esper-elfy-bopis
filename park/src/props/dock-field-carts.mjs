@@ -1,7 +1,8 @@
 // Two hover-pad field carts at the dock, the spotter beside them and the trim on the parked truck. Coordinates: x, height, north.
-import {cos,sin,tau} from '../core/scene-context.mjs'
+import {cos,sin} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {randomAt} from '../core/random.mjs'
+import {tau} from '../core/math.mjs'
 
 const PI=Math.PI
 const QY=new T.Vector3(0,1,0), QZ=new T.Vector3(0,0,1)

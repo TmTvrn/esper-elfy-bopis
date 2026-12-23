@@ -1,7 +1,7 @@
 // Two wall pieces for shopfronts: the frieze that closes the gap up to the street ceiling, and the plain inner face of a kit wall.
 import {shade,mix,PI} from '../core/prop-kit.mjs'
-import {LANDS} from './lands.mjs'
 import {TOP} from '../core/place-model.mjs'
+import {LANDS} from '../core/lands.mjs'
 // Frieze that closes the gap between an open shopfront and the street ceiling. Its face is on the right walking a to b.
 export function buildShopfrontFrieze(b,land,a,c,y0,y1,lamps=true){
  const L=LANDS[land],len=Math.hypot(c[0]-a[0],c[1]-a[1]),ang=Math.atan2(c[1]-a[1],c[0]-a[0]),h=y1-y0,n=Math.max(2,Math.round(len/1.1))

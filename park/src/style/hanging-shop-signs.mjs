@@ -4,10 +4,10 @@
 // Pantry Row. Local frame as for every sign: x along the board, front towards -z.
 import {ctx} from '../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from './lands.mjs'
 import {fit} from './walls.mjs'
 import {board} from './signage.mjs'
 import {voice} from './land-letters.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 const arc=(cx,cy,rx,ry,a,b,n)=>Array.from({length:Math.abs(b-a)>tau-.01?n:n+1},(_,i)=>{const t=a+(b-a)*i/n;return [cx+rx*cos(t),cy+ry*sin(t)]})
 const star=(R,r,n=5)=>Array.from({length:n*2},(_,i)=>{const a=PI/2+i*PI/n,q=i&1?r:R;return [q*cos(a),q*sin(a)]})

@@ -1,13 +1,13 @@
 // Builds the whole park into a scene. It needs no renderer and no page, so the checks can build one too.
 import * as T from 'three'
-import {ctx,openContext} from './core/scene-context.mjs'
-import {setRegions,moveObjects,moveRows} from './core/relocation.mjs'
-import {clearWays,unstack} from './building/cart-ways.mjs'
+import {ctx,openContext} from '../core/scene-context.mjs'
+import {setRegions,moveObjects,moveRows} from '../core/relocation.mjs'
+import {clearWays,unstack} from '../building/cart-ways.mjs'
 import {PHASES} from './build-steps.mjs'
-import {lettering} from './style/lettering.mjs'
-import {finishWater} from './render/water.mjs'
-import {prune} from './render/near-spot.mjs'
-import {castReady} from './people/sculpted-cast.mjs'
+import {lettering} from '../style/lettering.mjs'
+import {finishWater} from '../render/water.mjs'
+import {prune} from '../render/near-spot.mjs'
+import {castReady} from '../people/sculpted-cast.mjs'
 
 function run({steps,present=false,keyless=false}){
  ctx.plan=present

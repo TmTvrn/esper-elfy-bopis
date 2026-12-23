@@ -1,6 +1,5 @@
 // The last blank walls of the north: the freight yard by night above the Relay steps, the enamel line map in the lift
 // passage, three lit boxes in the cliff of Crawler Canyon, and the marks that feet leave.
-import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
@@ -10,6 +9,7 @@ import {ctx} from '../../core/scene-context.mjs'
 import {board,LEVELS} from '../../style/signage.mjs'
 import {randomAt2} from '../../core/random.mjs'
 import {starOutline} from '../../core/outlines.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const TE='#1a9196',TE1='#0d5257',[GO,GO2]=LANDS.yard.metal,WARM='#ffe39a',CREAM='#fff0d0',PINK='#f0469c',OR='#ff8a3c',OR2='#a8431f',INK='#161236'
 
 
@@ -162,7 +162,7 @@ function liftMaps(){
   }})
  }
 }
-export function reliefs(){
+export function buildYardWallReliefs(){
  liftMaps()
  hero('Relay Works · night yard','shell0',freight);hero('Yard · line map','shell0',linemap);mapWords()
  hero('Canyon · cliff boxes','shell0',boxes);hero('Floors · scuffs and polish','shell0',marks)

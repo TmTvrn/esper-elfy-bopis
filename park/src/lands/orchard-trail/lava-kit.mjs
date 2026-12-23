@@ -1,7 +1,8 @@
 // Shared kit of the Ember Peak area: the lava palette, light pools, night beams and the baked enamel batch.
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {tau} from '../../core/math.mjs'
 
 export const FY=12.08
 

@@ -29,15 +29,15 @@ import {buildUnderwayLaundryLine} from './underway/laundry.mjs'
 import {buildRepairWorkshop} from './underway/repair-workshop.mjs'
 import {buildShowControlWall} from './show-control-wall.mjs'
 import {buildPaintedSurfaces} from './painted-surfaces.mjs'
-import {mended} from '../props/mended-places.mjs'
+import {buildMendedPlaces} from '../props/mended-places.mjs'
 const MAKE={cueroom:buildShowControlWall,laundry:buildUnderwayLaundryLine,workshop:buildRepairWorkshop,suppertables:buildSupperTables,halls:buildPassedByWalls,linen:buildLinenCloset,wells:buildDaylightWells,overdoors:buildLandNamesOverDoors,porch:buildClockInPorch,murals:buildMurals,shows:buildPosters,photowall:buildPhotoWall,basedesk:buildDriveUpDesk,recvbacks:buildReceivingCounterBacks,screens:buildScreenBacks,showers:buildShowerDressing,washwall:buildWashWall,nookbacks:buildNookBacks,docktops:buildDockRooftops,stacks:buildCrateStacks,worksmarks:buildWorksStreet,rootcorner:buildRootCorner,bayrings:buildBayRings,backs0:buildGroundWallBacks,backs1:buildUpperWallBacks,orders:buildOrderBoard,supper:buildRoofSupperTerrace,front:buildSouthFront,kitchenbay:buildKitchenBayWindow,baytops:buildBayNumberTops,whistle:buildPumpWhistle,horn:buildDockHorn,wakes:buildMountainYawn,flip:buildFlipClock,stock:buildStockRackGoods,yardsigns:buildYardSigns,baylamps:buildBayLamps,hallmap:buildHallMap,signpost:buildSignpost,streetlight:buildStreetLight,corners:buildDockOddments,boardback:buildCrossroadsPostcard,cabsides:buildCabinetSides,pumppair:buildPumpPair,backstage:buildGrinBackstage,wear:buildFloorWear,pumproom:buildPumpRoom,eaststreet:buildEastStreet,tideend:buildTideEnd,ports:buildLagoonPortholes,liftbacks:buildLiftBacks,spurend:buildSpurEnd,partsrack:buildPartsRack,shiftwall:buildShiftWall,hall:buildSortingHall,packroom:buildPackRoom,garden:buildRoofGarden,gardenwall:buildGardenWall,layby:buildLayby,scope:buildSpyglass,lifts:buildLiftPictures,roots:buildRootsBelow,costumes:buildCostumeAlcoves,wardrobe:buildCostumeRails,power:buildAllLandsPowerBoard,plant:buildGooPlantGallery,door:buildStaffDoor,hatch:buildLiftHatchRoom,partition:buildPartition,waste:buildWasteYard,office:buildDockOffice}
 import {buildGamesRoom,buildTeaKitchen,buildBreakCorners} from './break-rooms.mjs'
 Object.assign(MAKE,{crewgames:buildGamesRoom,crewtea:buildTeaKitchen,breakcorners:buildBreakCorners})
-export function landCrew(){
+export function buildCrewLevel(){
  const P=ctx.P
  for(const q of P.parts||[])if(MAKE[q.kind])MAKE[q.kind]({...q,y:P.levels[q.level]+.05+(q.y||0)})
  buildPaintedSurfaces()
- mended()
+ buildMendedPlaces()
  buildStockPickFaces()
  buildBoardLettering(l=>P.levels[l]+.08)
 }

@@ -1,8 +1,9 @@
 // The Tanglefin hull and everything bolted to it: strakes, ports, flippers, paddle wheel, bridge, deckhand, eyes and the lookout.
 import {K,HE,sheet,faceQ,surf,ramp,top,q_,enamel} from './tanglefin-kit.mjs'
-import {sin,cos,tau} from '../core/scene-context.mjs'
+import {sin,cos} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {tanglefinBand} from './painted-finishes.mjs'
+import {tau} from '../core/math.mjs'
 
 // Sweep a rolled hoop over the two intersecting lobes. The tapered sidewalls
 // follow the actual hull at each station, including the join below the bow.

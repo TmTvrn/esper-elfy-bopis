@@ -2,9 +2,9 @@
 // same patch, a chair for whoever came along, and everything the crew needs along the two side walls.
 // The room is x 14.12 to 17.68, z 2.62 to 7.55; the door is in the middle of the north side.
 import {mix,PI,tau,sin,cos,place} from '../../core/prop-kit.mjs'
-import {hero,mover} from '../loop.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+import {addStillModel,addMovingModel} from '../../core/place-model.mjs'
 const Y=.08, MINT='#8ff5d8', PEACH='#ffb98a', ROSE='#ff6f91', SEA='#2fb7a8', LILAC='#8d7ad0'
 const WOOD=['#9c6238','#d49a5c'], E=PI/2, W=-PI/2
 // The park's own sign for first aid: a leaf-shaped drop with a small star in it.
@@ -126,9 +126,9 @@ function mobile(b){
    else if(i===2)starPlate(b,.13,0,0,0,{c:WARM,glow:true,d:.04});else if(i===3){b.ball(.09,0,0,0,{c:[LILAC,'#d9ccff'],n:10});b.ring(.14,.014,0,0,0,{c:GOLD,n:16,m:4,rx:1.2})}else for(let k=0;k<3;k++)b.ball(.06+.02*(k===1),-.07+.07*k,.012*(k===1),0,{c:'#ffffff',detail:1})})}
 }
 export function buildFirstAidRoom(){
- hero('First aid · walls','props0',walls);hero('First aid · mural','props0',mural);hero('First aid · bed','props0',bed);hero('First aid · room','props0',b=>{west(b);east(b)})
- hero('First aid · mobile hook','props0',b=>{b.cyl(.012,.36,15.1,Y+2.6,3.45,{c:GOLD,n:5});b.cyl(.06,.02,15.1,Y+2.77,3.45,{c:GOLD,n:10})})
- mover('First aid · mobile','props0',[15.1,Y+2.42,3.45],mobile,(o,t)=>{o.rotation.y=t*.22})
+ addStillModel('First aid · walls','props0',walls);addStillModel('First aid · mural','props0',mural);addStillModel('First aid · bed','props0',bed);addStillModel('First aid · room','props0',b=>{west(b);east(b)})
+ addStillModel('First aid · mobile hook','props0',b=>{b.cyl(.012,.36,15.1,Y+2.6,3.45,{c:GOLD,n:5});b.cyl(.06,.02,15.1,Y+2.77,3.45,{c:GOLD,n:10})})
+ addMovingModel('First aid · mobile','props0',[15.1,Y+2.42,3.45],mobile,(o,t)=>{o.rotation.y=t*.22})
  // the patient on the edge of the bed, and the one who came along
  place('guest_frill_child_sit','0',15.72,Y+.06,3.62,PI,1,'#ffb845');place('guest_frill_adult_sit','0',17.12,Y+.02,3.32,-2.3+0,1,'#3a5fd0')
 }

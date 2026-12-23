@@ -7,7 +7,7 @@ import {buildWasteBay} from './waste-bay.mjs'
 import {buildDriveUp} from './drive-up.mjs'
 import {buildDockNightLights} from './dock-night.mjs'
 
-export default function buildFreightDock(){
+export function buildFreightDock(){
  const env=createDockKit()
  buildApron(env)
  buildDockHall(env)

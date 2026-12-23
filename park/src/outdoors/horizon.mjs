@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 
-export function horizon(){
+export function buildHorizon(){
  const vertices=[],colors=[],kinds=[],palette=new Map();let kind=0 // 0 sky, 1 cloud, 2 peak: park/sky.mjs paints each its own way
  function point(u,c){
    if(!palette.has(c))palette.set(c,new T.Color(c))

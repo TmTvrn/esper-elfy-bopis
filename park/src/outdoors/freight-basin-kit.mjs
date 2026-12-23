@@ -1,8 +1,9 @@
 // Shared by the Freight Basin parts: its site and levels, colours, seeded random numbers, painted batches and small fittings.
 // startBasin() binds the scene builders; the other files read them as live bindings.
 import {randomAt} from '../core/random.mjs'
-import {sin,cos,ctx,V,tau} from '../core/scene-context.mjs'
+import {sin,cos,ctx,V} from '../core/scene-context.mjs'
 import * as T from 'three'
+import {tau} from '../core/math.mjs'
 
 // Mirrors ANCHOR.basin in build-steps.mjs (build-steps imports this module). Keep the two in step.
 export const [X0,Z0,BW,BD]=[-150,80,36,32], X1=X0+BW, Z1=Z0+BD

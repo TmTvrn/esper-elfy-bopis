@@ -1,8 +1,10 @@
 // The shop fronts of the Attic: each one is a different open portal, so a guest can tell the shops apart by shape alone.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
-import {hash,lerp,leafBlade} from '../../building/spring.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
+import {lerp} from '../../core/curves.mjs'
+import {leafBlade} from '../../building/spring/plants.mjs'
 const F=12.08,GOLD='#e8ae48',GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
 // Opal Atelier: a fan of cut opal set on two twisted gold stems, drops hung by size like a necklace.
 function opal(){
@@ -20,8 +22,8 @@ function orchard(){
  const limb=(p,r)=>b.bar(p,t=>r*(1-.62*t),{c:['#5a3a34','#8a6046'],n:7,seg:18})
  limb([L,[26.05,F+2,z],[26.6,F+3.9,z],[28.4,F+4.8,z],[30.9,F+5.05,z]],.27);limb([R,[35.35,F+2,z],[34.8,F+3.8,z],[33,F+4.75,z],[30.2,F+5.25,z]],.25);limb([[26.3,F+3,z],[27.3,F+3.5,z-.2],[28,F+4.1,z-.25]],.1);limb([[35.1,F+2.8,z],[34.1,F+3.4,z-.2],[33.6,F+4.1,z-.25]],.1)
  for(const [x,s] of [[26.15,1],[35.2,-1]])for(let k=0;k<4;k++)limb([[x,F+.35,z],[x+.35*cos(k*1.6),F+.1,z+.35*sin(k*1.6)],[x+.6*cos(k*1.6),F+.02,z+.6*sin(k*1.6)]],.12)
- for(let i=0;i<90;i++){const t=hash(i,1),x=lerp(26.2,35.2,t),y=F+3.9+1.35*sin(PI*t)+.45*hash(i,2);leafBlade(b,[x,y,z+(hash(i,3)-.5)*.5],hash(i,4)*tau,.42+.3*hash(i,5),.15,GREEN[i%4],-.2+.5*hash(i,6))}
- for(let i=0;i<9;i++){const t=(i+.7)/9.4,x=lerp(26.8,34.6,t),y=F+4.1+.95*sin(PI*t),l=.25+.5*hash(i,7),c=['#ff9a4a','#ff6f8f','#ffd25a'][i%3];b.bar([[x,y,z-.15],[x,y-l,z-.15]],.01,{c:GOLD,n:4,seg:2});b.lathe([[0,-.2],[.14,-.1],[.17,.05],[.07,.17],[0,.19]],x,y-l-.15,z-.15,{n:8,c:[mix(c,'#a02a3a',.3),mix(c,'#fff0c0',.4)],glow:true})}
+ for(let i=0;i<90;i++){const t=randomAt2Offset(i,1),x=lerp(26.2,35.2,t),y=F+3.9+1.35*sin(PI*t)+.45*randomAt2Offset(i,2);leafBlade(b,[x,y,z+(randomAt2Offset(i,3)-.5)*.5],randomAt2Offset(i,4)*tau,.42+.3*randomAt2Offset(i,5),.15,GREEN[i%4],-.2+.5*randomAt2Offset(i,6))}
+ for(let i=0;i<9;i++){const t=(i+.7)/9.4,x=lerp(26.8,34.6,t),y=F+4.1+.95*sin(PI*t),l=.25+.5*randomAt2Offset(i,7),c=['#ff9a4a','#ff6f8f','#ffd25a'][i%3];b.bar([[x,y,z-.15],[x,y-l,z-.15]],.01,{c:GOLD,n:4,seg:2});b.lathe([[0,-.2],[.14,-.1],[.17,.05],[.07,.17],[0,.19]],x,y-l-.15,z-.15,{n:8,c:[mix(c,'#a02a3a',.3),mix(c,'#fff0c0',.4)],glow:true})}
  addTopFloorMeshes(b,'orchard front')
 }
-export function fronts(){opal();orchard()}
+export function buildShopPortals(){opal();orchard()}

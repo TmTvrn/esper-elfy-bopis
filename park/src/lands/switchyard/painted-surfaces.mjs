@@ -2,8 +2,8 @@
 // under the Skyway loop. Each function is called where the thing itself is built. Hems, rails and frames are in the land's metal.
 import {skin} from '../../style/painted-surfaces.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {PI,sin,cos} from '../../core/prop-kit.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const {abs}=Math,lerp=(a,b,t)=>a+(b-a)*t
 const YARD=LANDS.yard.metal,CREAM=['#c9a47a','#fff0cf']
 
@@ -42,4 +42,3 @@ export function loopField(x0,x1,z0,z1,y){
   for(const s of [-1,1]){b.box(F,.024,d,x+s*(w-F)/2,y+.01,z,{c:YARD,bevel:.006});b.box(w-2*F,.024,F,x,y+.01,z+s*(d-F)/2,{c:YARD,bevel:.006})}
  })
 }
-export {digSand} from '../../building/dig-paintings.mjs' // forward

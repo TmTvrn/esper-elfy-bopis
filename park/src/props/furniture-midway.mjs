@@ -2,8 +2,8 @@
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
 import {shade,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {LANDS} from '../style/lands.mjs'
 import {define,fan,ch,disc,steps,sprig,swag,openings,rail2,HOLE} from './furniture-kit.mjs'
+import {LANDS} from '../core/lands.mjs'
 
 /* =============================================================== THE MIDWAY: drums, striped tents, bulb strings, fans, neon */
 {const L=LANDS.midway,[m0,m1,m2]=L.wall,[br,brd]=L.metal,[pk,pkd]=L.seat,[pu,or,am]=L.leaf,neon=L.floor[3],aqua=L.pop,cream='#ffe9c4'

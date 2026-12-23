@@ -6,7 +6,7 @@
 import {ctx} from '../core/scene-context.mjs'
 import {LANDS} from '../core/lands.mjs'
 import {define,defined,place,mix,PI,tau,sin,cos,clamp} from '../core/prop-kit.mjs'
-import {hero,swarm} from '../core/hero-models.mjs'
+import {addStillModel,addInstancedModel} from '../core/place-model.mjs'
 
 const TOP={0:.08,1:6.08,2:12.08,G:1.58}, SOIL='#2a1c30', ROOT='#6b4a5e', CABLE='#241a38'
 const rnd=s=>{const v=Math.sin(s*127.1+11.7)*43758.5453;return v-Math.floor(v)}
@@ -144,7 +144,7 @@ function gates(P){
  const byLevel={}
  P.gates.forEach((g,i)=>{for(const back of[0,1])(byLevel[g.level]??=[]).push([g,i,back])})
  const mate={2:['dig','midway']}                         // the gate inside The Diggings leads to the theatre
- for(const [l,rows] of Object.entries(byLevel))hero('Green · gates '+l,'props'+l,b=>{for(const [g,i,back] of rows){
+ for(const [l,rows] of Object.entries(byLevel))addStillModel('Green · gates '+l,'props'+l,b=>{for(const [g,i,back] of rows){
   const [from,to]=mate[i]||[g.from,g.to],a=g.ang+(back?PI:0),E=extra[i]?.[back]||{},k=back?to:from   // each face carries the other land's plant
   b.at(g.x,top(l),g.z,a,()=>{for(const s of[-1,1]){const o={...(s<0?E.l:E.r),seed:i*13+back*5+s+7};growth(b,k,g,s,o)
    if(o.drip){const [u,v]=o.drip;DRIPS.push([l,g.x+u*cos(a)-v*sin(a),g.z+u*sin(a)+v*cos(a),top(l)+2.04,top(l)+.02])}}})
@@ -155,7 +155,7 @@ const SEAMS=[['0',-10.4,56.7,0,'yard','dig'],['0',18.6,15.4,0,'tide','star'],['0
  ['1',-18.4,24.8,0,'market','clock'],['1',-13.6,16.9,PI/2,'market','tide'],['1',-7,53.4,PI/2,'collect','clock'],['1',16.3,44.4,PI/2,'collect','midway'],['1',22,10.6,PI/2,'market','midway'],
  ['2',11.2,12.6,0,'paper','tide'],['2',-20,54,PI/2,'cloud','orchard'],['2',21,12.6,0,'paper','orchard'],['2',-13.7,40.1,PI/2,'cloud','tide']]
 function seams(){
- for(const l of['0','1','2'])hero('Green · seams '+l,'props'+l,b=>{for(const [q,x,z,a,k,m] of SEAMS)if(q===l)b.at(x,TOP[l]+.004,z,a,()=>{
+ for(const l of['0','1','2'])addStillModel('Green · seams '+l,'props'+l,b=>{for(const [q,x,z,a,k,m] of SEAMS)if(q===l)b.at(x,TOP[l]+.004,z,a,()=>{
   // growth follows the metal strip on both sides and closes over it in one place
   for(let i=0;i<7;i++){const u=-1.35+i*.45+.2*rnd(i+x),n=i%2?1:-1;moss(b,n>0?k:m,u,0,n*(.27+.07*rnd(i*3+z)),.17-.02*Math.abs(i-3),4,i+x,1.7,.55)}
   moss(b,k,.1,.003,.05,.1,3,5,1.4,.9);moss(b,m,-.14,.004,-.06,.09,3,8,1.4,.9)
@@ -252,11 +252,11 @@ function catcher(b){
   for(const [x,z] of[[-.95,-.2],[-.85,.25],[.95,.16],[.84,-.26]])root(b,[[x*.6,.3,z*.8],[x*.76,.16,z],[x*.9,.05,z*1.05],[x*1.12,.0,z]],.03,mix(T1,ROOT,.5))
  })
 }
-export function green(){
+export function buildGreenery(){
  const P=ctx.P;if(!P.gates)return
  gates(P);seams()
- hero('Green · finds 0','props0',finds0);hero('Green · finds 1','props1',finds1);hero('Green · finds 2','props2',finds2)
- hero('Green · the understudy','propsG',understudy);hero('Green · the parcel catcher','Site',catcher)
+ addStillModel('Green · finds 0','props0',finds0);addStillModel('Green · finds 1','props1',finds1);addStillModel('Green · finds 2','props2',finds2)
+ addStillModel('Green · the understudy','propsG',understudy);addStillModel('Green · the parcel catcher','Site',catcher)
  // one falling drop per leaking joint, one draw per level
- for(const l of['0','1','2']){const D=DRIPS.filter(d=>d[0]===l);if(D.length)swarm('Green · drips '+l,'props'+l,D.length,b=>b.ball(.016,0,0,0,{c:'#bff3f6',detail:0,s:[1,1.5,1]}),(i,t)=>{const [,x,z,y1,y0]=D[i],u=(t/2.6+i*.37)%1,f=u<.62?0:(u-.62)/.38,grow=u<.62?.3+u*1.1:1;return [x,y1-(y1-y0)*f*f,z,0,0,f>=.99?0.01:grow]})}
+ for(const l of['0','1','2']){const D=DRIPS.filter(d=>d[0]===l);if(D.length)addInstancedModel('Green · drips '+l,'props'+l,D.length,b=>b.ball(.016,0,0,0,{c:'#bff3f6',detail:0,s:[1,1.5,1]}),(i,t)=>{const [,x,z,y1,y0]=D[i],u=(t/2.6+i*.37)%1,f=u<.62?0:(u-.62)/.38,grow=u<.62?.3+u*1.1:1;return [x,y1-(y1-y0)*f*f,z,0,0,f>=.99?0.01:grow]})}
 }

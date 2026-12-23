@@ -3,7 +3,7 @@ import * as T from 'three'
 import {V} from '../../core/scene-context.mjs'
 import {runNearCamera} from '../../motion/near-camera.mjs'
 import {plain,mark,add} from '../../motion/machine-kit.mjs'
-import {circuit} from './skyway-racer-loop.mjs'
+import {circuit} from '../../motion/skyway-circuit.mjs'
 
 const UP=new T.Vector3(0,1,0)
 

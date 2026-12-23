@@ -1,6 +1,7 @@
 // Step-free showers and washrooms beside the lockers, and the ready walk from the lockers to the floor.
 import {AQUA2,AQUAD,PI,WHITE,STEEL,INK,SUN,TEAL2,IVORY,RED,AQUA,CORAL,GREEN,INDIGO,PLUM2,mixc,AMBER,BRASS,PLUM,GOLD,PLUMD,ROSE} from './room-kit.mjs'
-import {ctx,sin,plant} from '../core/scene-context.mjs'
+import {ctx,sin} from '../core/scene-context.mjs'
+import {plant} from '../core/planting.mjs'
 
 export function buildShowers({Y,rect,bx,sign,cyl,beam,put,dot,box,discZ,mirrorX}){
  // ---- Showers and washrooms inside the Showers suite (x -50..-42.2, z 20..30), step-free, one roll-in stall

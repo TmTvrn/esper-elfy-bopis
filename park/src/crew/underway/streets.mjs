@@ -39,7 +39,7 @@ function carve(){
    m.name='box';site.add(m)
  }
 }
-export default function buildUnderwayStreets(){
+export function buildUnderwayStreets(){
  const fin=ctx.finish
  ctx.finish=(...a)=>{fin(...a);carve()}
  walls();lanes();racks();ceilings();for(const q of NICHES)niche(q)
@@ -48,4 +48,3 @@ export default function buildUnderwayStreets(){
  props();night()
  for(const [x,z,face,hx,hz,big] of BOARDS)board(x,z,face,hx,hz,big)
 }
-export {SECS,sec} from './sectors-and-lanes.mjs' // forward

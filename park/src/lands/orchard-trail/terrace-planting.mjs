@@ -1,8 +1,9 @@
 // Drifting Terrace: planting clusters, surface roots and three small creatures.
 import {randomAt} from '../../core/random.mjs'
-import {tau,cos,sin} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {PI,FY} from './terrace-palette.mjs'
 import * as T from 'three'
+import {tau} from '../../core/math.mjs'
 
 export function plantTerrace({shade,tri,cushion,starBloom,local,rod,line,gem,sun,tuft,tree,loft,blade,eye,ink,rose,chip,gold,glow,xyz,rgb,add}){
  // ---- planting clusters, grounded roots, three small designed creatures --------------------------------------

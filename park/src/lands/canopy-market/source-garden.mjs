@@ -1,6 +1,8 @@
 // The growing garden on the roof of the kitchen block.
-import {cos,sin,plant,tau} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {plant} from '../../core/planting.mjs'
+import {tau} from '../../core/math.mjs'
 export function buildSourceGarden(kit){
  const {box,tube,beam,B,S,rod,F,wink,dripmark,Y,INK,INK2,LIME,PINK,CYAN,CREAM,VIOLET,LEAF,TEAL}=kit
  {

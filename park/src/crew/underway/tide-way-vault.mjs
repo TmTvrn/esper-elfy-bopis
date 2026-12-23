@@ -1,6 +1,7 @@
 // Ceiling of the Tide Way gallery: the aquarium vault with its ribs and fish, the overhead signs and ducts, and the
 // Tidekeeper current vane (lidB).
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildTideVault(gallery){
  const {y0,ink,navy,petrol,teal,aqua,foam,sun,amber,lemon,white,bronze,rust,red,silver,pink,ice,cobalt,sides,glassLid,tri,quad,gQuad,box,rod,disk,gDisk,gem}=gallery

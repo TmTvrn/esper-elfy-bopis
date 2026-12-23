@@ -1,7 +1,7 @@
 // The team briefing area (x -65.5..-57, z 44..55.5): amber and slate blue.
 import {INK,WHITE,AMBER,GREEN,IVORY,PI,STEEL,SIG,TEAL2} from './room-kit.mjs'
 import {randomAt} from '../core/random.mjs'
-import {plant} from '../core/scene-context.mjs'
+import {plant} from '../core/planting.mjs'
 
 export function buildBriefingArea({group,bx,discZ,sign,cyl,beam,dot,box,rect,put}){
  // =====================================================================================================

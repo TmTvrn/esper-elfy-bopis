@@ -31,7 +31,7 @@ A file under `src/` imports only from its own folder and from rows above it, and
 1. `plan/modelled_rooms.py` holds the rooms where they were first modelled. It is finished: the room code still draws at those places.
 2. `plan/build_layout.py` runs the files in `plan/areas/`, which move those rooms and lay streets, walls, props, signs and jobs with the verbs of `plan/layout_kit.py`. The result is `data/layout.json`.
 3. `plan/merchandise.py` puts the products on the shelves and writes `data/stock.json`.
-4. The page loads both. `src/build-steps.mjs` lists every building step in order. The finished rooms draw first, at their modelled places. Then each land draws its new work, straight in the present plan. The streets come last, with every prop of the plan.
+4. The page loads both. `src/assembly/build-steps.mjs` lists every building step in order. The finished rooms draw first, at their modelled places. Then each land draws its new work, straight in the present plan. The streets come last, with every prop of the plan.
 5. `src/core/relocation.mjs` carries the finished rooms from the modelled place to the present one.
 6. `ctx.finish()` gathers the boxes and packs into a few large batches. Light, power and motion are wired to what then stands there.
 7. Each frame runs the clock, asks the culling what can be seen, and draws through the lens.

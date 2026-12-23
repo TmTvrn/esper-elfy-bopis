@@ -2,13 +2,13 @@
 // beside the marble run and swings over the Station's hall, east to west along the reed wall. The bob is wide awake and looks where
 // it is going. Somebody fell asleep on top of it and is never woken. Below, Brine follows it with his eyes.
 import {PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {LANDS} from '../../style/lands.mjs'
-import {hero,mover} from '../../motion/merged-models.mjs'
+import {gatherStillModel,gatherMovingModel} from '../../motion/merged-models.mjs'
 import {rim} from '../../building/stair-openings.mjs'
 import {every} from '../../core/clock.mjs'
 import {cueAt} from '../../sound/index.mjs'
 import {ctx} from '../../core/scene-context.mjs'
-import {TOP} from '../../core/hero-models.mjs'
+import {LANDS} from '../../core/lands.mjs'
+import {TOP} from '../../core/place-model.mjs'
 const INK='#1a1030',CREAM='#fff0c8',DARK='#0b2a30',L=LANDS.clock,[BR,BR2]=L.metal
 const PY=11.28,LEN=8,T=5.7,A=.139                                  // axle height, rod to the middle of the bob, seconds for a full swing, 8 degrees
 const phase=t=>t/T+.09,angle=t=>A*sin(tau*phase(t))
@@ -59,19 +59,19 @@ function bob(b){
   })
  })
 }
-export function bigTick(){const H=(ctx.P?.parts||[]).find(q=>q.kind==='pendulum');if(!H)return
+export function buildBigTickPendulum(){const H=(ctx.P?.parts||[]).find(q=>q.kind==='pendulum');if(!H)return
  const h=H.b,x=H.x,z=H.z
- hero('Big Tick · opening','props1',b=>{rim(b,h,TOP,5.6,'clock','tide');railing(b,h);housing(b,x,z)})
- mover('Big Tick · wheel','props1',[x,10.62,z+.18],b=>toothed(b,.56,12,.06,0,0,0,BR,BR2,3),(o,t)=>{o.rotation.z=-beats(t)*tau/24})
+ gatherStillModel('Big Tick · opening','props1',b=>{rim(b,h,TOP,5.6,'clock','tide');railing(b,h);housing(b,x,z)})
+ gatherMovingModel('Big Tick · wheel','props1',[x,10.62,z+.18],b=>toothed(b,.56,12,.06,0,0,0,BR,BR2,3),(o,t)=>{o.rotation.z=-beats(t)*tau/24})
  // everything on the pendulum turns about the axle; du, dv shift a part along the swinging frame
  const hang=(o,t,u=0,v=0)=>{const a=angle(t),c=cos(a),s=sin(a);o.rotation.z=a;o.position.set(x+u*c-v*s,PY+u*s+v*c,-z)}
- mover('Big Tick · pendulum','props1',[x,PY,z],b=>{rod(b);bob(b)},(o,t)=>hang(o,t))
+ gatherMovingModel('Big Tick · pendulum','props1',[x,PY,z],b=>{rod(b);bob(b)},(o,t)=>hang(o,t))
  const look=t=>cos(tau*(phase(t)+.06))                                     // a little ahead of the swing
- mover('Big Tick · eyes','props1',[x,PY,z],b=>{for(const q of[-1,1]){b.ball(.056,q*.135,-LEN+.045,-.272,{c:INK,detail:1,s:[1,1.1,.5]});b.ball(.016,q*.135+.018,-LEN+.07,-.302,{c:'#ffffff',gem:true})}},(o,t)=>hang(o,t,.052*look(t),-.012*Math.abs(look(t))))
- mover('Big Tick · breath','props1',[x,PY,z],b=>b.ball(.07,0,0,0,{c:'#bff7f0',glass:true,detail:1}),(o,t)=>{const k=.35+.65*(.5-.5*cos(t*1.5));hang(o,t,.235+.04*k,-LEN+.535-.03*k);o.position.z=-z+.24+.05*k;o.scale.setScalar(k)})
+ gatherMovingModel('Big Tick · eyes','props1',[x,PY,z],b=>{for(const q of[-1,1]){b.ball(.056,q*.135,-LEN+.045,-.272,{c:INK,detail:1,s:[1,1.1,.5]});b.ball(.016,q*.135+.018,-LEN+.07,-.302,{c:'#ffffff',gem:true})}},(o,t)=>hang(o,t,.052*look(t),-.012*Math.abs(look(t))))
+ gatherMovingModel('Big Tick · breath','props1',[x,PY,z],b=>b.ball(.07,0,0,0,{c:'#bff7f0',glass:true,detail:1}),(o,t)=>{const k=.35+.65*(.5-.5*cos(t*1.5));hang(o,t,.235+.04*k,-LEN+.535-.03*k);o.position.z=-z+.24+.05*k;o.scale.setScalar(k)})
  // Brine, on his plinth: two eyes that go with the bob
  const E=[[-16,1.655,40.9],[-15.83,1.67,40.9]]
- hero('Big Tick · Brine looks','props0',b=>{for(const [u,v,w] of E){b.ball(.075,u,v,w,{c:'#fff6dc',detail:1});b.ring(.075,.016,u,v+.012,w-.012,{c:'#42604a',n:10,m:3})}})
- for(const [u,v,w] of E)mover('Big Tick · Brine looks','props0',[u,v,w],b=>b.ball(.036,0,.035,-.052,{c:INK,detail:1}),(o,t)=>{o.rotation.y=.75*angle(t)/A})
+ gatherStillModel('Big Tick · Brine looks','props0',b=>{for(const [u,v,w] of E){b.ball(.075,u,v,w,{c:'#fff6dc',detail:1});b.ring(.075,.016,u,v+.012,w-.012,{c:'#42604a',n:10,m:3})}})
+ for(const [u,v,w] of E)gatherMovingModel('Big Tick · Brine looks','props0',[u,v,w],b=>b.ball(.036,0,.035,-.052,{c:INK,detail:1}),(o,t)=>{o.rotation.y=.75*angle(t)/A})
  let last=null;every(t=>{const n=Math.floor(phase(t)*2-.5);if(last!==null&&n===last+1){const a=n%2?-A:A;cueAt('tap_thud',x+LEN*sin(a),PY-LEN*cos(a),z,13,.3)}last=n})
 }

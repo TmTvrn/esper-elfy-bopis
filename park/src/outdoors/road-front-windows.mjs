@@ -1,8 +1,8 @@
 // Road front on level 0: shop windows between the facade columns, toys standing in them, and the pay doors.
-import {LANDS} from '../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {hero} from '../lands/loop.mjs'
 import {ctx} from '../core/scene-context.mjs'
+import {LANDS} from '../core/lands.mjs'
+import {addStillModel} from '../core/place-model.mjs'
 const Y=.08, [GOLD,DIM]=LANDS.star.metal, TEAL='#157a80', DEEP='#0d4a54', INK='#1b1633', WARM='#ffe39a', CREAM='#fff2d4', HUE=['#ff5c8a','#2fd6c4','#ffcf3a','#7a5cff','#ff8a3a','#4aa8ff']
 const TOP=3.55
 // Window toys. Each stands on the plinth, about .3 m wide.
@@ -36,7 +36,7 @@ function doors(b,x0,x1){
 }
 export function buildRoadFrontWindows(){
  const G=.28
- hero('Road front · windows','props0',b=>{
+ addStillModel('Road front · windows','props0',b=>{
   [[-33,-28.5],[-28.5,-24],[-24,-19.5],[-15,-10.5],[-10.5,-7]].forEach(([a,c],i)=>pane(b,a+G,c-(i===4?0:G),i*2+1,true))
   pane(b,-35.5,-33-G,4,true);pane(b,6+G,10.5-G,3,false);doors(b,-19.5+G,-15-G)
  })

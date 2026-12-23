@@ -1,5 +1,5 @@
 // Twinmoon Ridge in the High Orchard camp: the plum wall panel with emblem and dusk lens window, and the brushed-gold alien steed.
-import {ctx,tau,cos,sin,V} from '../../core/scene-context.mjs'
+import {ctx,cos,sin,V} from '../../core/scene-context.mjs'
 import {PI,frame,FY,PLUM_N14,GOLD,imgMat,GN,lens,PLUM,CREAM} from './camp-kit.mjs'
 import * as T from 'three'
 import {times} from '../../core/lists.mjs'
@@ -7,6 +7,7 @@ import twinmoonEmblem from '../../../assets/logos/twinmoon-emblem.png?inline'
 import twinmoonDusk from '../../../assets/logos/twinmoon-dusk.png?inline'
 import {randomAt} from '../../core/random.mjs'
 import {mixPoints} from '../../core/points.mjs'
+import {tau} from '../../core/math.mjs'
 
 // 088–089 Twinmoon Ridge. Screen-local metres from the floor. +X is the book-rack
 // side, +Z is out into the plaza. The rockwork is cantilevered from the screen

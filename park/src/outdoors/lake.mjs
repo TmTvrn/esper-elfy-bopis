@@ -1,14 +1,14 @@
 // On and around the lake: the two rides, the pier and its sky ferry, the beach, the lookout, and places to sit and watch.
 // Park metres: x east, y up, z north. The land and the water itself are in park/shore.mjs.
 import {place,define,mix,PI,tau,sin,cos,NORTH,SOUTH,EAST,WEST} from '../core/prop-kit.mjs'
-import {fall,ring as swirl} from '../render/water.mjs'
-import {hero,mover} from '../core/hero-models.mjs'
+import {fall,ring} from '../render/water.mjs'
 import {wakeInlay} from './painted-finishes.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {sign} from '../style/signage.mjs'
 import {lawn,WALK} from './shore.mjs'
 import {randomAt2} from '../core/random.mjs'
+import {addStillModel,addMovingModel} from '../core/place-model.mjs'
 
 const G=OUT.gold,B=OUT.bronze,PLUM='#432a66',CREAM='#ffeecf',CORAL='#ff7a70',MINT='#57e0c0',VIOLET='#8a63d6',ICE='#8ff6fa',WARM='#ffd98a',TEAL='#157a80'
 const PAINT=[[CORAL,'#ffc4a8'],['#ffb13d','#fff0a8'],[MINT,'#d6fff0'],['#f7dfc0','#ffffff'],[VIOLET,'#dcc4ff']]
@@ -40,7 +40,7 @@ function lanternOn(b,x,y,z,s=1,c=WARM){
 // ---------- the Tide Ring: five shell boats round a fountain on its own island ----------
 const RX=34,RZ=-68,RR=17.5,TILT=-.32
 function tideRing(){
- hero('Tide Ring · island and fountain','Site',b=>b.at(RX,0,RZ,0,()=>{
+ addStillModel('Tide Ring · island and fountain','Site',b=>b.at(RX,0,RZ,0,()=>{
   b.lathe([[4.9,-.6],[4.6,.05],[3.9,.5],[3.4,1.0],[2.6,1.15],[1.7,1.3]],0,0,0,{n:11,c:[OUT.deep,'#a98cc4']});b.lathe([[3.42,1.02],[2.62,1.2],[1.7,1.34]],0,0,0,{n:11,c:OUT.moss2})
   b.lathe([[1.7,1.2],[1.15,2.0],[.78,3.6],[.72,5.0],[1.3,6.0]],0,0,0,{n:10,c:[PLUM,TEAL]})
   for(const y of [2.1,3.6,5.05])b.ring(y<3?1.12:.8,.07,0,y,0,{...flat,n:16,m:4,c:G})
@@ -52,10 +52,10 @@ function tideRing(){
   b.around(8,()=>b.bar([[0,11.0,-.45],[0,12.1,-1.0],[0,13.4,-.72],[0,14.5,-.12]],.06,{c:G,n:4,seg:6}));b.ball(.24,0,14.95,0,{gem:true,c:ICE,glow:true})
   b.around(12,i=>b.ball(.1,0,1.22,-3.0,{detail:0,c:i%2?ICE:WARM,glow:true}))
  }),true)
- swirl({level:'0',group:'Site',y:6.82,at:[RX,RZ],r1:2.75,tone:'spring',speed:.5,foam:.5})
+ ring({level:'0',group:'Site',y:6.82,at:[RX,RZ],r1:2.75,tone:'spring',speed:.5,foam:.5})
  for(let i=0;i<5;i++){const a=i*tau/5+.3,p=[cos(a),sin(a)];fall({level:'0',group:'Site',from:[RX+p[0]*2.95,6.92,RZ+p[1]*2.95],to:[RX+p[0]*5.5,.06,RZ+p[1]*5.5],w:1.25,tone:'spring',bow:.3})}
  for(const [x,z,a] of [[-3.4,2.4,0],[3.2,-2.6,2],[-1.6,-3.8,4],[4.1,1.4,1]]){place('shrub_a','out',RX+x*.9,.45,RZ+z*.9,a,1.3);place('reed','out',RX+x*1.25,-.15,RZ+z*1.25,a,1.1)}
- mover('Tide Ring · boats','Site',[RX,10,RZ],b=>{
+ addMovingModel('Tide Ring · boats','Site',[RX,10,RZ],b=>{
   b.ring(RR,.52,0,0,0,{...flat,n:70,m:7,c:'#5b3a8e'});b.ring(RR,.1,0,.56,0,{...flat,n:70,m:4,c:G});b.ring(RR-.52,.075,0,0,0,{...flat,n:70,m:4,c:ICE,glow:true});b.ring(RR+.52,.075,0,0,0,{...flat,n:70,m:4,c:'#ff9fbf',glow:true})
   b.ring(1.5,.22,0,0,0,{...flat,n:20,m:6,c:G});b.ring(9.2,.09,0,.1,0,{...flat,n:44,m:4,c:G})
   b.around(20,i=>{b.ring(.62,.075,0,0,-RR,{ry:PI/2,n:10,m:4,c:G});if(i%2)b.ball(.17,0,.72,-RR,{gem:true,c:WARM,glow:true})})
@@ -78,7 +78,7 @@ function tideRing(){
 const WX=112,WZ=-40,WH=17.6,WR=14,FACE=-1.62
 function greatWheel(){
  const y0=lawn(WX,WZ)
- hero('Great Wheel · frame and landing','Site',b=>b.at(WX,y0,WZ,FACE,()=>{const H=WH-y0
+ addStillModel('Great Wheel · frame and landing','Site',b=>b.at(WX,y0,WZ,FACE,()=>{const H=WH-y0
   for(const z of [-2.5,2.5]){
    for(const s of [-1,1]){b.bar([[s*8.2,0,z*1.25],[s*4.6,H*.52,z*1.1],[0,H,z*.72]],t=>.55-.2*t,{c:[PLUM,'#7a55b8'],n:7,seg:8});b.lathe([[1.3,-.6],[1.25,.3],[.8,.7]],s*8.2,0,z*1.25,{n:8,c:[OUT.deep,'#a78fae']});b.ring(.62,.08,s*6.5,H*.27,z*1.18,{...flat,n:10,m:4,c:G})}
    rod(b,[-5.6,H*.4,z*1.14],[5.6,H*.4,z*1.14],.16,G,6);for(let k=-3;k<=3;k++)lanternOn(b,k*1.5,H*.4-.42,z*1.14,1.1,k%2?ICE:WARM)
@@ -87,7 +87,7 @@ function greatWheel(){
   b.cyl(6.4,2.4,0,-.45,-6.2,{n:18,c:['#6a5490','#e6b795']});b.ring(6.4,.09,0,.76,-6.2,{...flat,n:36,m:4,c:G});b.cyl(5.6,.03,0,.765,-6.2,{n:24,c:'#d79a88'});b.cyl(3,.03,0,.78,-6.2,{n:18,c:'#f0c8a4'})
   b.lathe([[1.15,.55],[1.15,2.9],[1.3,2.95]],-4.2,0,-8,{n:8,c:TEAL});for(let i=0;i<8;i++)b.at(-4.2,0,-8,i*tau/8,()=>two(b,[-.75,2.9,-1.75],[.75,2.9,-1.75],[0,4.3,0],{c:i%2?CORAL:CREAM}));b.ball(.2,-4.2,4.4,-8,{gem:true,c:WARM,glow:true})
  }),true)
- mover('Great Wheel','Site',[WX,WH,WZ],b=>{
+ addMovingModel('Great Wheel','Site',[WX,WH,WZ],b=>{
   for(const z of [-1.05,1.05]){b.ring(WR,.24,0,0,z,{n:60,m:6,c:'#7a55b8'});b.ring(WR*.6,.13,0,0,z,{n:40,m:4,c:G});b.ring(WR-.42,.07,0,0,z*1.12,{n:60,m:4,c:'#ff9fbf',glow:true})
    for(let i=0;i<12;i++){const a=i*tau/12;rod(b,[cos(a)*1.4,sin(a)*1.4,z],[cos(a)*WR,sin(a)*WR,z],.11,i%2?G:'#cdb6ff',5)}
    for(let i=0;i<36;i++){const a=i*tau/36;b.ball(.17,cos(a)*(WR+.3),sin(a)*(WR+.3),z*1.06,{detail:0,c:i%3?WARM:ICE,glow:true})}}
@@ -106,7 +106,7 @@ const AX=63,AZ=-62,DECK=.62
 export const PIER={from:[54.6,-31.6],to:[60.2,-54.2],head:[AX,AZ],y:DECK},LOOKOUT={at:[9.4,-88.6],y:.18}
 function pier(){
  const {from,to}=PIER,dx=to[0]-from[0],dz=to[1]-from[1],L=Math.hypot(dx,dz),ry=Math.atan2(dx,-dz)
- hero('Pier and ferry landing','Site',b=>{
+ addStillModel('Pier and ferry landing','Site',b=>{
   b.at(from[0],0,from[1],ry,()=>{                     // runs along -z from the beach
    const n=Math.round(L/.42);for(let i=0;i<n;i++){const z=-L*(i+.5)/n,y=Math.min(DECK,.12+-z*.045);b.box(2.5,.09,L/n-.03,0,y-.045,z,{c:mix(['#c98f6a','#b67d62','#d9a37a','#a8705c'][Math.floor(randomAt2(i)*4)],'#fff',randomAt2(i,2)*.1)})}
    for(const s of [-1,1]){b.box(.14,.22,L-1.6,s*1.12,DECK-.2,-L/2-.8,{c:PLUM})
@@ -130,7 +130,7 @@ function pier(){
  sign({kind:'shop',land:'tide',level:'0',x:from[0]-sin(ry)*.09,y:3.2,z:from[1]+cos(ry)*.09-.2,ang:ry+PI,text:'Sky Ferry',w:3.1})
  place('bench_out','out',AX-5.6,DECK,AZ-2.6,-2.0);place('bench_out','out',AX+5.7,DECK,AZ+1.8,1.9);place('bin1_out','out',AX-3.6,DECK,AZ+5.9,.5);place('lotsign_out','out',AX+3.2,DECK,AZ+6,0,.8)
  // The ferry herself: a lantern-bellied balloon over a shell gondola.
- mover('Sky Ferry','Site',[AX,DECK,AZ],b=>{
+ addMovingModel('Sky Ferry','Site',[AX,DECK,AZ],b=>{
   const P=[[.7,8.3],[2.2,8.9],[3.9,10.4],[4.75,12.6],[4.55,14.7],[3.3,16.7],[1.7,17.8],[0,18.3]],n=12
   for(let i=0;i<n;i++){b.lathe(P,0,0,0,{n:1,arc:tau/n,ry:i*tau/n,c:[[CORAL,'#ffb7a0'],[CREAM,'#ffffff'],['#ffb13d','#ffe39a']][i%3]});b.at(0,0,0,i*tau/n,()=>b.bar(P.map(([r,y])=>[0,y,-r-.03]),.055,{c:G,n:4,smooth:false}))}
   b.ring(4.78,.13,0,12.7,0,{...flat,n:36,m:5,c:G});b.lathe([[0,8.0],[.62,8.2],[.7,8.45]],0,0,0,{n:10,c:WARM,glow:true});b.around(12,i=>{b.ball(.2,0,12.7,-4.95,{detail:0,c:i%2?ICE:WARM,glow:true})})
@@ -154,7 +154,7 @@ define('lounger_out',b=>{for(const s of [-.33,.33]){b.box(.06,.06,1.5,s,.3,-.1,{
  b.box(.72,.1,1.42,0,.37,-.12,{c:'#ffffff',bevel:.03});b.box(.72,.1,.78,0,.62,.86,{c:'#ffffff',rx:.8,bevel:.03});b.box(.5,.12,.22,0,.9,1.08,{c:'#fff0d8',rx:.8,bevel:.03})})
 define('towel_out',b=>{for(let i=0;i<5;i++)b.box(.86,.025,.36,0,.014,-.72+i*.36,{c:i%2?'#ffffff':'#f0c8d8'});b.box(.6,.09,.26,0,.05,.66,{c:'#fff0d8',bevel:.03})},{ground:false})
 function beach(){
- hero('Beach · castle, guard and toys','Site',b=>{
+ addStillModel('Beach · castle, guard and toys','Site',b=>{
   // The store, in sand.
   b.at(47.3,.06,-25.4,PI,()=>{const s='#e9b27c',d='#c98f62',S=[d,s];b.lathe([[1.75,0],[1.6,.1],[1.2,.14]],0,0,0,{n:12,c:'#eebc88'});b.box(1.9,.62,.8,0,.4,.1,{c:S,bevel:.03})
    for(let i=0;i<8;i++)b.box(.14,.12,.8,-.84+i*.24,.76,.1,{c:s});b.lathe([[.5,.6],[.34,1.0],[.2,1.35],[0,1.6]],.55,0,.3,{n:7,c:S});b.lathe([[.3,.6],[.2,.95],[0,1.2]],.05,0,.35,{n:6,c:S})
@@ -182,7 +182,7 @@ function beach(){
 
 // At the east end of the boards: a place to wash sand off and drink, a map and a clock, in the lake's own shells.
 function comforts(){
- hero('Beach · wash post, map and clock','Site',b=>{
+ addStillModel('Beach · wash post, map and clock','Site',b=>{
   // wash and drink
   b.at(37.3,.05,-28.3,-PI/2,()=>{b.lathe([[.5,0],[.46,.1],[.14,.18],[.11,.9],[.2,1]],0,0,0,{n:9,c:[PLUM,TEAL]});b.lathe([[.14,.98],[.5,1.08],[.54,1.16],[.44,1.13],[0,1.07]],0,0,0,{n:12,c:[CREAM,CORAL]});b.ring(.52,.03,0,1.16,0,{...flat,n:16,m:4,c:G})
    rod(b,[0,1.05,.2],[0,2.1,.24],.05,G,6);b.at(0,2.05,.24,0,()=>scallop(b,.55,9,CORAL,CREAM));b.bar([[0,1.55,.2],[0,1.66,-.04],[0,1.5,-.16]],.035,{c:G,n:5,seg:6});b.ball(.05,0,1.42,-.16,{detail:0,c:ICE,glow:true})
@@ -209,7 +209,7 @@ define('blanket_out',b=>{for(let i=0;i<5;i++)for(let j=0;j<5;j++)b.box(.48,.03,.
  for(const [x,z] of [[-.8,.75],[.9,-.8]])b.box(.44,.14,.44,x,.1,z,{c:'#fff0d8',bevel:.05,ry:.3})},{ground:false})
 function lookout(){
  const y=.1
- hero('Lookout · deck and frame','Site',b=>b.at(LX,y,LZ,0,()=>{
+ addStillModel('Lookout · deck and frame','Site',b=>b.at(LX,y,LZ,0,()=>{
   b.cyl(4.7,.34,0,-.1,0,{n:20,c:['#6a5490','#e2a987']});b.ring(4.7,.12,0,.07,0,{...flat,n:36,m:5,c:G});{const R=(a,r,y)=>[Math.sin(a)*r,y,Math.cos(a)*r];for(let i=0;i<24;i++){const a=i*tau/24,c=(i+1)*tau/24,k=i%2?'#d9a58c':'#cf9680';b.tri(R(a,4.6,.075),R(a,6.4,.025),R(c,6.4,.025),{c:k});b.tri(R(a,4.6,.075),R(c,6.4,.025),R(c,4.6,.075),{c:k});b.tri(R(c,6.4,.025),R(a,6.4,.025),R(a,4.6,.075),{c:k});b.tri(R(c,4.6,.075),R(c,6.4,.025),R(a,4.6,.075),{c:k})}}
   b.cyl(3.6,.02,0,.078,0,{n:30,c:'#c98f86'});b.cyl(3.3,.02,0,.086,0,{n:30,c:'#efc09c'})
   b.slab(Array.from({length:16},(_,i)=>{const a=PI/2+i*PI/8,r=i%2?.7:i%4?1.5:2.7;return[cos(a)*r,sin(a)*r]}),.02,0,.1,0,{rx:-PI/2,c:TEAL});b.ring(.42,.05,0,.11,0,{...flat,n:16,m:4,c:G})
@@ -236,8 +236,8 @@ function picnic(){
  // Two kites over the meadow, their strings running to the children who hold them.
  ;[[-27,-61,-41,15,-74,CORAL,CREAM],[-15,-62,-26,19,-80,'#ffb13d',MINT]].forEach(([x,z,kx,ky,kz,c,l],i)=>{const y=lawn(x,z)
   crowd('out',y,[{x,z,ang:Math.atan2(kx-x,-(kz-z)),pose:'look',age:'child'},{x:x+.9,z:z+.3,ang:Math.atan2(kx-x,-(kz-z)),pose:'stand'}],400+i)
-  hero('Kite string '+i,'Site',b=>b.bar([[x,y+1,z],[(x+kx)/2,y+ky*.38,(z+kz)/2],[kx,ky-.4,kz]],.014,{c:CREAM,n:3,seg:10}))
-  mover('Kite '+i,'Site',[kx,ky,kz],b=>{const t=[0,.35,-2.2],m=[0,0,1.6];for(const s of [-1,1]){two(b,t,[s*2.3,.55,.1],m,{c:s>0?c:mix(c,l,.4)});two(b,t,[s*1.0,.2,-1.0],[s*2.3,.55,.1],{c:l});b.ball(.12,s*.42,.34,-1.35,{detail:0,c:'#241433'})}
+  addStillModel('Kite string '+i,'Site',b=>b.bar([[x,y+1,z],[(x+kx)/2,y+ky*.38,(z+kz)/2],[kx,ky-.4,kz]],.014,{c:CREAM,n:3,seg:10}))
+  addMovingModel('Kite '+i,'Site',[kx,ky,kz],b=>{const t=[0,.35,-2.2],m=[0,0,1.6];for(const s of [-1,1]){two(b,t,[s*2.3,.55,.1],m,{c:s>0?c:mix(c,l,.4)});two(b,t,[s*1.0,.2,-1.0],[s*2.3,.55,.1],{c:l});b.ball(.12,s*.42,.34,-1.35,{detail:0,c:'#241433'})}
    for(let k=0;k<7;k++)two(b,[-.16,0,1.7+k*.75],[.16,0,1.7+k*.75],[0,-.12,2.3+k*.75],{c:k%2?c:l});rod(b,[0,0,1.5],[0,-.1,6.8],.018,CREAM,3)},
    (o,t)=>{o.rotation.set(-.35+.1*sin(t*.9+i),.5+i*.6+.16*sin(t*.5+i*2),.18*sin(t*.7+i));o.position.y=ky+.5*sin(t*.6+i*1.7)})})
 }
@@ -256,7 +256,7 @@ function headland(){
 // ---------- the floor of the ferry landing ----------
 function landing(){
  place('safety_yard','out',37.4,.05,-35.8,-PI/2)   // fire point, in the same housing as the others outdoors
- hero('Ferry landing floor','Site',b=>{
+ addStillModel('Ferry landing floor','Site',b=>{
   const X0=18.2,X1=38,Z0=-40,Z1=-26.9,Y=.05,off=(x,z)=>{const t=Math.min(1,Math.max(0,((x-10)*11-(z+34)*6)/157));return Math.hypot(x-10-11*t,z+34+6*t)}
   const flat=(p,q,r,s,c)=>{b.tri(p,q,r,{c});b.tri(p,r,s,{c})}
   flat([X0,Y-.03,Z0],[X1,Y-.03,Z0],[X1,Y-.03,Z1],[X0,Y-.03,Z1],'#8d6072')
@@ -277,4 +277,3 @@ function landing(){
  },true)
 }
 export function buildLake(){comforts();landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}
-export {buildLake as lake} // forward

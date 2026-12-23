@@ -1,9 +1,10 @@
 // Fuzzwick Provisions in the High Orchard camp: the camp cook, tent, fire, canopy and the pantry table with its provisions.
-import {ctx,cos,tau,sin} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import * as T from 'three'
 import {mixPoints} from '../../core/points.mjs'
 import {frame,PI,IRON,FY,WOOD,plate,GOLD,GN,AMB} from './camp-kit.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {tau} from '../../core/math.mjs'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 090–094  FUZZWICK PROVISIONS. Cook, pantry and the little expedition sharing the threshold stone.

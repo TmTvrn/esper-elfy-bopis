@@ -1,7 +1,8 @@
 // Shared kit of the High Orchard displays: the stone and leaf palette, light shafts, floor pools, contact shadows and sun dapples,
 // downlight cans and the looped ornamental plant.
 import * as T from 'three'
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export const FY=12.08                       // Attic floor finish
 

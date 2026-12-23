@@ -1,10 +1,11 @@
 // The morning handover in the team briefing room: ceiling, briefing board and dawn map, crew, benches,
 // radio wall and lectern. The base shell and fittings come from the working rooms. Plan metres.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../core/scene-context.mjs'
+import {ctx,cos,sin} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'
+import {tau} from '../core/math.mjs'
 
-export function shiftBriefing(){
+export function buildBriefingRoomHandover(){
  const ink='#19132f',navy='#292554',indigo='#37326e',violet='#554b98',periwinkle='#8e85c4',
        gold='#ffac25',saffron='#ffb833',honey='#ffe576',white='#fffae3',copper='#ae4a28',
        apricot='#ff9d57',peach='#ffc898',aqua='#54fbff',cyan='#1ed9e8',sea='#12667d',

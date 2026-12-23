@@ -2,7 +2,7 @@
 import {mix,cos,sin,PI,tau} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {angleOf,slope,at,VIOLET,GOLD,put,SEAT} from './shared.mjs'
-import {randomAt2Offset as hash} from '../../core/random.mjs'
+import {randomAt2Offset} from '../../core/random.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 
 // ---------------------------------------------------------------- planting under the low end of the ramp
@@ -19,8 +19,8 @@ export function bed(){
    b.tri(at(a,10.98,top),at(a1,14.02,top),at(a1,10.98,top),{c:'#1f5a57'});b.tri(at(a,10.98,top),at(a,14.02,top),at(a1,14.02,top),{c:'#267066'})
    for(const r of [10.98,14.02])b.bar([at(a,r,top),at(a1,r,top)],.035,{c:GOLD,n:4,smooth:false})
    const room=slope(s)-.45-top;if(room<.35)continue
-   for(let k=0;k<3;k++){const p=at(a+hash(i,k)*.05,11.35+hash(i,k+5)*2.3,top);leafBlade(b,p,hash(i,k+9)*tau,Math.min(.75,room*.8),.13,['#1f7f83','#3fb7a6','#2a8f74'][k],.6)}
-   if(i%2){const p=at(a,11.3+hash(i,20)*2.4,top),h=Math.min(.8,room*.8);b.bar([p,[p[0]+.06,p[1]+h,p[2]]],.015,{c:'#2f8f6a',n:4});bell(b,p[0]+.06,p[1]+h,p[2],.8)}
+   for(let k=0;k<3;k++){const p=at(a+randomAt2Offset(i,k)*.05,11.35+randomAt2Offset(i,k+5)*2.3,top);leafBlade(b,p,randomAt2Offset(i,k+9)*tau,Math.min(.75,room*.8),.13,['#1f7f83','#3fb7a6','#2a8f74'][k],.6)}
+   if(i%2){const p=at(a,11.3+randomAt2Offset(i,20)*2.4,top),h=Math.min(.8,room*.8);b.bar([p,[p[0]+.06,p[1]+h,p[2]]],.015,{c:'#2f8f6a',n:4});bell(b,p[0]+.06,p[1]+h,p[2],.8)}
  }
  put(ctx.group(SEAT),b,{ground:true,name:'under-ramp bed'})
 }

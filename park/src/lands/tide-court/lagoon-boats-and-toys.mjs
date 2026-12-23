@@ -1,6 +1,7 @@
 // Pearl stepping stones, petal boats and lagoon toys of the Little Lagoon table.
 import {WLO,PEARL,PINK,INDIGO,AMBER,MINT,CORAL,WHI,PEACH,GOLD} from './little-lagoon-layout.mjs'
-import {cos,sin,tau} from '../../core/scene-context.mjs'
+import {cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function buildLagoonBoatsAndToys({put,face,quad,beam,ripple,shelfBounds,lagoonBounds,foamStrip,FOAM,FOAM2,FOAM3}){
 

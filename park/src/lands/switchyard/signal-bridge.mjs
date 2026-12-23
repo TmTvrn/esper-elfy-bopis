@@ -7,13 +7,13 @@ import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
-import {LANDS} from '../../style/lands.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {climbers} from '../../motion/hill-climbers.mjs'
 import {light} from '../../render/light.mjs'
 import {randomAt2} from '../../core/random.mjs'
 import {starOutline} from '../../core/outlines.mjs'
 import {ease01} from '../../core/math.mjs'
+import {LANDS} from '../../core/lands.mjs'
 const EAST=PI/2,WEST=-PI/2,Y=LANDS.yard,O=LANDS.orchard,M=Y.metal[0],M2=Y.metal[1]
 const NAVY='#1a2150',NAVY2='#2f3a80',CREAM='#fff0d0',ORANGE='#ff7a3c',RED='#ff4f4f',LIME='#c8f04a',WARM='#ffe39a',VIOLET='#a56bff',LILAC='#d9b8ff'
 
@@ -251,7 +251,7 @@ function line(b){
  for(const [x,z] of VIO.slice(1,3))b.cyl(.13,.01,x,.099,z,{c:VIOLET,n:12});b.box(.07,.008,1.3,VIO[0][0]+2.7,.098,54.2,{c:VIOLET});b.box(3.6,.008,.07,11.5,.098,70.55,{c:VIOLET});b.box(.07,.008,.6,9.7,.098,70.8,{c:VIOLET})
 }
 
-export function far(){
+export function buildSignalBridge(){
  hero('Switchyard · signal bridge','shell0',bridge);hero('Ink Arcade · folded mountain','shell0',mountain)
  hero('Tumble Grove · climbing hill','shell0',hill);hero('Tumble Grove · climbing wall','shell0',climb);hero('Crawler Canyon · ride loop','shell0',loop);hero('Crawler Canyon · lap board','shell0',lapboard)
  hero('Signs · printed backs','shell0',backs);hero('Relay Works · low place to play','shell0',lowseat);hero('Hover-carts · places and line','shell0',b=>{nook(b);line(b)})

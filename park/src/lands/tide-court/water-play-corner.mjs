@@ -9,9 +9,10 @@
 import * as T from 'three'
 import puddleArt from '../../../assets/logos/prevn32-puddlepuff-wall.jpg?inline'      // N32 Neon study, 2.56:1 crop
 import tripleArt from '../../../assets/logos/prevn31-triple-spray-box.jpg?inline'     // N31 Neon study, box-front label
-import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import {placeCast} from '../../people/sculpted-cast.mjs'
 import {canvasMat,emblem,slimeDivision,sludgeWord,header,tankDecal} from './water-toy-plates.mjs'
+import {tau} from '../../core/math.mjs'
 
 const PI=Math.PI
 const F=ctx.D.levels['0']+.08
@@ -27,7 +28,7 @@ const NAVY='#13306a', NAVY2='#1b3a86', LIME='#7fe030', SKY='#4fb4f0', WHITE='#f4
 
 
 
-export default function buildWaterPlayCorner(){
+export function buildWaterPlayCorner(){
  const {put,box,beam,tube}=ctx
  const G=ctx.group('water0')
  const M=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.copy(V(x,y,z));m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);G.add(m);return m}

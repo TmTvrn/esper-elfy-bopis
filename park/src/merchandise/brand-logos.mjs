@@ -60,7 +60,7 @@ function logo(group,url,plate,face,size,{fit,back,lift=0,only}={}){
  m.position.copy(at(.012+lift));m.rotation.y=angle;m.name='logo';g.add(m)
 }
 
-export default function build(){
+export function buildBrandLogos(){
  // #62 SipZip header A: art-products.mjs now turns the tower to face north-west (frame phi -PI/4, tower at -16.95, 15.55), so the
  // header's front plate sits 0.335 m out along that facing: (-16.95 - .335 cos 45, 8.5, 15.55 + .335 sin 45). The old plate is 0.86 x 0.30
  // on a 0.34 tall header box; the logo uses the box height. The hidden south face and the north-face workaround are gone.

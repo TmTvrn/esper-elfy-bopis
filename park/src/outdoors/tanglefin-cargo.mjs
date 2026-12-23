@@ -1,7 +1,8 @@
 // Tanglefin tentacles and what they carry: crates, barrels, drips and the soft ground shadows.
-import {sin,cos,ctx,V,tau} from '../core/scene-context.mjs'
+import {sin,cos,ctx,V} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {K,q_,ramp,addTube} from './tanglefin-kit.mjs'
+import {tau} from '../core/math.mjs'
 
 // ---- tentacles, drawn in world coordinates -----------------------------------------------------
 // A walk along a bending line: pitch below horizontal rises along the length, the last part curls, and with `lay`

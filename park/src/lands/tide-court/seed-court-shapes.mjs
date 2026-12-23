@@ -1,6 +1,7 @@
 // The folded and turned shapes of Seed Court, with shadows and highlights baked into their facets.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
+import {tau} from '../../core/math.mjs'
 
 export function seedCourtShapes({gold,sun,sides,bronze,rose,aqua,mint}){
  // A small set of folded and turned profiles. Bake highlights and shadow directly
