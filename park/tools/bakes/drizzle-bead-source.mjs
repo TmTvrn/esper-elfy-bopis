@@ -1,6 +1,6 @@
-// The street-size Drizzle Bead, opened up again so minis-bake.mjs can thin it to shelf size.
+// The street-size Drizzle Bead, opened up again so shelf-figures.mjs can thin it to shelf size.
 import * as T from 'three'
-import {FIGURES} from '../assets/figures.bin.mjs'
+import {FIGURES} from '../../assets/figures.bin.mjs'
 const lin=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)
 export function drizzle(){
  const {data,q,nv,nt}=FIGURES.find(f=>f.slug==='drizzle_bead')

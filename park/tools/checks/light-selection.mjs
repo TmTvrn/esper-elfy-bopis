@@ -1,13 +1,8 @@
 // Run with Node 22.15+ and the game's normal dependencies.
 import assert from 'node:assert/strict'
-import {registerHooks} from 'node:module'
-const three=new URL('../../../game/node_modules/three/build/three.module.js',import.meta.url)
-const hook=registerHooks({resolve(id,ctx,next){
- return id==='three'?{url:three.href,shortCircuit:true}:next(id,ctx)
-}})
+import '../lib/three-in-node.mjs'
 const T=await import('three')
 const {nearbyLights}=await import('../../src/render/nearby-lights.mjs')
-hook.deregister()
 
 const root=new T.Scene(),station=new T.Group(),loop=new T.Group(),sun=new T.DirectionalLight()
 station.name='night0'

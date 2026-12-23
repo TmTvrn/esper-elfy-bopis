@@ -1,10 +1,9 @@
-// Re-render from the actual embedded HTML with software WebGL. 
-import {createRequire} from 'node:module'
+// Opens the finished Sixth-Berth.html, tests the first view into the Spring and writes the Round 3 pictures and frame figures
+// again. Those are a frozen record in docs/round-3: run this only to compare, and restore them afterwards.
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const {chromium}=createRequire(import.meta.url)('playwright')
-const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_BIN,
- args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
+import {launchBrowser} from '../lib/browser.mjs'
+const browser=await launchBrowser()
 try{
  const page=await browser.newPage({viewport:{width:1088,height:648}})
  const errors=[]

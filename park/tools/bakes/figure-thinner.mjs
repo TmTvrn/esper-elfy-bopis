@@ -1,47 +1,5 @@
-// Bakes modelled characters into park/figures.bin.mjs: a few thousand flat one-colour triangles each.
-//   node park/figures-bake.mjs              all of LIST
-//   FIG_SRC=<folder>  where the LFS files have been fetched, laid out like the repository (default: the repository)
-// To add a figure, add a row to LIST, fetch its file (git lfs pull --include=<path>) and run this again.
-// Left out on looking: patchgrowl (reads as a cat), globule (reads as a person), scenery/fort (studded bricks, another maker's),
-// hatch (a dragon), spume (reads as a bear), groundkeep (chest marks read as letters).
-// A row: slug, name, source (.glb or a cast module#export), height in metres, triangles, and extras
-// { w: widest it may be, turn: quarter turns to bring its front to the south }.
-
-const LAB='art-source/shelf-atlas/display-lab/',N=LAB+'studies/neon/'
-const vendor=n=>N+`vendor-art/sculpts/${n}/${n}.glb`,cast=(f,e)=>LAB+`floor/${f}.js#${e}`
-const G=2000,C=1600,H=4000
-export const LIST=[
- // gallery characters, street size
- ['nova_twinkle','Nova Twinkle',vendor('nova_twinkle'),1.45,G],['pluvia_grey','Pluvia Grey',vendor('rain_belle'),1.6,G],
- ['vitreel','Vitreel',N+'batch-4/vitreel/vitreel_b4.glb',1.6,G],['puffpet','Puffpet',vendor('gem_grinner'),1.2,G],
- ['trunkle','Trunkle',vendor('maw_chest'),1.25,G],['bow_spectra','Bow Spectra',vendor('prism_titan'),1.8,G],
- ['lullabane','Lullabane',N+'batch-2/polish/moon-harlequin/moon_harlequin_b2_refmatch.glb',1.75,G],
- ['lanterngrin','Lanterngrin',vendor('lanterngrin'),1.6,G],['orbitot','Orbitot',vendor('orbitot'),1.2,G],
- ['periscout','Periscout',vendor('goggle_strider'),1.4,G],['buzzglow','Buzzglow',vendor('neon_box'),1.3,G],
- ['crinkleton','Crinkleton',N+'batch-4/crinkleton/crinkleton_b4.glb',1.4,G],['scoreblaze','Scoreblaze',N+'batch-5/scoreblaze/scoreblaze_b5.glb',1.5,G],
- ['tidebauble','Tidebauble',vendor('tidebauble'),1.3,G],
- ['isolde_coldfire','Isolde Coldfire',vendor('frost_puff'),1.55,G],['countess_driftbell','Countess Driftbell',vendor('jelly_ballerina'),1.65,G],
- ['snorkmaw','Snorkmaw',vendor('hazard_ogre'),1.7,G],['drizzle_bead','Drizzle Bead',vendor('drip_harpist'),1.5,G],['dahl_ironbloom','Dahl Ironbloom',vendor('jet_knuckle'),1.7,G],
- ['hush_behind','Hush-Behind',N+'batch-2/polish/hush-behind-hem-fix/hush_behind_b2_hemfix.glb',1.8,2400],
- ['sporelight_drifter','Sporelight Drifter',N+'batch-2/sporelight-drifter/sporelight_drifter_b2.glb',1.6,G],['thornwail','Thornwail',N+'batch-4/thornwail/thornwail_b4.glb',1.7,G],
- ['boggleflop','Boggleflop',vendor('boggleflop'),1.2,G],['chalkfiend','Chalkfiend',vendor('chalkfiend'),1.35,G],['quillbreach','Quillbreach',vendor('quillbreach'),1.45,G],
- // water, goo and stone casts built in code
- ['drainspout','Drainspout',cast('wave-cast','waveCast'),1.5,C],['brine','Brine',cast('brine-cast','brineCast'),1.5,C],['polyp','Polyp',cast('polyp-cast','polypCast'),1.25,C],
- ['lagoon','Lagoon',cast('lagoon-cast','lagoonCast'),1.3,C],['geyser','Geyser',cast('geyser-cast','geyserCast'),1.5,C],
- ['puddle','Puddle',cast('puddle-cast','puddleCast'),1.2,C],['wrack','Wrack',cast('wrack-cast','wrackCast'),1.4,C],
- ['plasmo','Plasmo',cast('plasmo-cast','plasmoCast'),1.3,C],
- ['shardling','Shardling',cast('shardling','shardling'),1.2,C],['vug','Vug',cast('vug-cast','vugCast'),1.3,C],
- // oversized department pieces
- ...[['compact','Giant Mirror Box',2.2],['windup','Giant Wind-up',2.4],['crayons','Giant Crayons',2.4],['rail','Giant Toy Engine',2.0],
-   ['harp','Giant Locket',2.7],['gloop','Giant Star Press',2.2],['drums','Giant Block Castle',2.2]].map(([s,n,h])=>['big_'+s,n,LAB+`scenery/${s}.glb`,h,H,{w:2.3}]),
- ...[['tread','Giant Tread',2.3],['skate','Giant Skate',2.0],['oven','Giant Oven',2.4]].map(([s,n,h])=>['big_'+s,n,`art-source/departments/${s}.glb`,h,H,{w:2.3}]),
- // walk-up landmarks and the greeter
- ['wander_stage','Wander Stage','art-source/landmarks/wander-stage.glb',3,5000,{w:3.6}],['sighing_arch','Sighing Arch','art-source/landmarks/sighing-arch.glb',3,5000,{w:3.6}],
- ['the_forgotten','The Forgotten','art-source/landmarks/the-forgotten.glb',2.8,5000,{w:3.6}],['hushery','Hushery','art-source/landmarks/hushery.glb',3,5000,{w:3.6}],
- ['ollo','Ollo','art-source/ollo/ollo.glb',1.5,G]
-]
-
-// ---------------------------------------------------------------- in the browser
+// Turns a modelled character into a few thousand flat one-colour triangles. Runs inside the browser, where textures can be read:
+// load the source, stand it on the floor at its height, thin it, colour every triangle from the original, pack it as text.
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const lin=v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4),srgb=v=>v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055
 
@@ -192,36 +150,4 @@ export async function bake([slug,name,path,height,budget,opt={}],root){
  let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode(...bytes.subarray(i,i+32768))
  const cm=v=>Math.round(v*100)/100
  return {slug,name,w:cm(W),h:cm(Hh),d:cm(D),q,nv:pts.length,nt:list.length,ng:list.filter(x=>x.glow).length,was:tris.length,data:btoa(bin)}
-}
-
-// ---------------------------------------------------------------- in node
-if(typeof window==='undefined'){
- const {createRequire}=await import('node:module'),{fileURLToPath,pathToFileURL}=await import('node:url'),fs=await import('node:fs'),path=await import('node:path'),os=await import('node:os'),{execSync}=await import('node:child_process')
- const here=path.dirname(fileURLToPath(import.meta.url)),root=path.join(here,'..'),repo=path.resolve(here,'../..'),src=path.resolve(process.env.FIG_SRC||repo)
- const require=createRequire(import.meta.url)
- let chromium;try{({chromium}=require('playwright'))}catch{({chromium}=require(path.join(execSync('npm root -g').toString().trim(),'playwright')))}
- const nm=fs.realpathSync(path.join(repo,'game/node_modules')),vite=await import(pathToFileURL(path.join(nm,'vite/dist/node/index.js')))
- const cacheDir=path.join(os.tmpdir(),'vite-figures-'+process.pid)
- const srv=await vite.createServer({root,configFile:false,publicDir:false,logLevel:'error',cacheDir,
-  resolve:{alias:[{find:/^three$/,replacement:path.join(nm,'three/build/three.module.js')},{find:/^three\/addons\//,replacement:path.join(nm,'three/examples/jsm/')}]},
-  optimizeDeps:{noDiscovery:true,include:[]},server:{port:0,host:'127.0.0.1',hmr:false,watch:null,fs:{strict:false}},
-  plugins:[{name:'bake',configureServer(s){s.middlewares.use((q,r,n)=>{if(q.url!=='/__bake')return n();r.setHeader('content-type','text/html');r.end('<!doctype html><title>bake</title>')})}}]})
- await srv.listen();const browser=await chromium.launch()
- try{
-  const page=await browser.newPage();page.setDefaultTimeout(0);page.on('pageerror',e=>console.error(e.message))
-  await page.goto(`http://127.0.0.1:${srv.httpServer.address().port}/__bake`)
-  const out=[]
-  for(const row of LIST){
-   const [slug,name,file,...rest]=row,[f,fn]=file.split('#')
-   // casts are code and live in the repository; models may live in FIG_SRC
-   const full=fn?path.join(repo,f)+'#'+fn:path.join(src,f)
-   if(!fs.existsSync(full.split('#')[0])||fs.statSync(full.split('#')[0]).size<300){console.error('missing',slug,f);continue}
-   const r=await page.evaluate(async([row])=>(await import('/tools/bake-figures.mjs')).bake(row,''),[[slug,name,fs.realpathSync(full.split('#')[0])+(fn?'#'+fn:''),...rest]])
-   out.push(r);console.log(slug,r.was,'->',r.nt,'glow',r.ng,`${r.w}x${r.h}x${r.d}`,Math.round(r.data.length/1024)+'k')
-  }
-  fs.writeFileSync(path.join(root,'assets/figures.bin.mjs'),'// Written by tools/bake-figures.mjs. Do not edit.\nexport const FIGURES=[\n'+out.map(({was,...r})=>JSON.stringify(r)).join(',\n')+'\n]\n')
-  // floor sizes for the walking check in plan/layout_kit.py
-  fs.writeFileSync(path.join(root,'data/figure-sizes.json'),JSON.stringify(Object.fromEntries(out.map(r=>['fig_'+r.slug,[r.w,r.d]])))+'\n')
-  console.log(out.length,'figures',Math.round(fs.statSync(path.join(root,'assets/figures.bin.mjs')).size/1024),'kB',out.reduce((a,r)=>a+r.nt,0),'triangles')
- }finally{await browser.close();await srv.close();fs.rmSync(cacheDir,{recursive:true,force:true})}
 }
