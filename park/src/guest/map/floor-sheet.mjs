@@ -22,6 +22,10 @@ const overlap = (a, b) =>
 export const youAreHere = px =>
   `<g class="you" data-you><title>You are here</title><circle r="${px(13)}"/><path d="M0 ${-px(12)}L${px(8)} ${px(8)}L0 ${px(4)}L${-px(8)} ${px(8)}Z"/></g>`
 
+// What is asked for most keeps its place first.
+const FIRST = ['lift', 'stair', 'care', 'aid', 'aed', 'exit', 'till', 'help']
+const rank = kind => (FIRST.indexOf(kind) + 1 || 99)
+
 export function createFloorSheet({plan, views, levels, signs, where}) {
   const {P, D, lands, rooms, spring, landAt, stopLevel} = plan
   const ICON = Object.fromEntries(Object.entries(KINDS).map(([k, n]) => [k, [n, SHAPE[k]?.[1] || '']]))
@@ -46,6 +50,24 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
       x1 = Math.max(...b.map(q => q[2])) + 3,
       z1 = Math.max(...b.map(q => q[3])) + 3
     return {x0, z0, x1, z1, w: x1 - x0, h: z1 - z0}
+  }
+  // Where a mark would lie on a shop or on another mark it moves aside a little. If there is no room beside it, it waits until somebody comes closer.
+  function seat(all, level, px) {
+    const shops = rooms.filter(r => r.level === level).map(r => r.b),
+      set = [],
+      s = px(17),
+      free = q => !shops.some(b => overlap(q, b) > 0) && !set.some(m => overlap(q, m.q) > 0)
+    for (const m of [...all].sort((a, b) => rank(a.kind) - rank(b.kind)))
+      near: for (let r = 0; r <= 26; r += 3)
+        for (let i = 0; i < (r ? 16 : 1); i++) {
+          const x = m.x + px(r) * Math.cos((i * Math.PI) / 8),
+            z = m.z + px(r) * Math.sin((i * Math.PI) / 8),
+            q = [x - s / 2, z - s / 2, s, s]
+          if (!free(q)) continue
+          set.push({...m, x, z, q})
+          break near
+        }
+    return set
   }
   /** B: bounds(level); ppm: pixels a metre; crew: the shift's own pins while somebody works. */
   function drawFloor(level, B, ppm, crew) {
@@ -87,8 +109,8 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
       ground = '',
       named = '',
       labels = ''
-    const icons = marks(level).filter(m => onSheet(level, m.x - 2)),
-      taken = icons.map(m => [m.x - px(11), m.z - px(11), px(22), px(22)])
+    const icons = seat(marks(level).filter(m => onSheet(level, m.x - 2)), level, px),
+      taken = icons.map(m => [m.x - px(9), m.z - px(9), px(18), px(18)])
     for (const b of D.floors?.[level] || []) if (onSheet(level, b[0] + b[2] / 2)) base += rect(b, 'slab')
     for (const b of D.holes?.[level] || []) base += rect(b, 'hole')
     const zones = level === 'B' ? sectors() : []
@@ -167,7 +189,7 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
         stops += `<g class="stop" ${button('stop:' + name, stopTitle(name) + ' stop')}>${badge('stop', X(x), Z(z), px(1.35), stopTitle(name) + ' stop')}<g class="lname">${text(stopTitle(name), x, z - px(20), px(80), px(24), '', LEAST)}</g></g>`
     // A name goes where it covers no room, icon or other name: across its land first, smaller if it must.
     for (const r of shown) taken.push(r.b)
-    function settle(str, spots, sizes, cls, v) {
+    function settle(str, spots, sizes, cls, v, home) {
       const wide = v ? v.wide * 1.1 : 0.6
       let best = null
       if (v) sizes = sizes.map(n => (n * 0.74) / v.cap + 1)
@@ -180,7 +202,8 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
             if (x - w / 2 < B.x0 || x + w / 2 > B.x1) continue // the sheet's own edge would cut it
             const q = [x - w / 2, z - h / 2, w, h],
               hit = taken.reduce((s, b) => s + overlap(q, b), 0) / (w * h),
-              score = hit * 100 - Math.min(room, 6) / 20 - size / 40 - (per > 11 ? 0.05 : 0)
+              out = home && !(insidePolygon(home, x - w / 2, z) && insidePolygon(home, x + w / 2, z)) ? 12 : 0, // rather a little over a mark than off its own land
+              score = hit * 100 + out - Math.min(room, 6) / 20 - size / 40 - (per > 11 ? 0.05 : 0)
             if (!best || score < best.score) best = {score, hit, q, x, z, w, h, size}
           }
         }
@@ -213,7 +236,7 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
       for (let x = Math.min(...xs) + 1; x < Math.max(...xs); x += 1)
         for (let z = Math.min(...zs) + 1; z < Math.max(...zs); z += 1) if (insidePolygon(o, x, z)) spots.push([x, z, edgeDistance(o, x, z)])
       const before = taken.length,
-        name = settle(placeName(key, level), spots, [15, 14, 13], 'lname', voice(key, placeName(key, level)))
+        name = settle(placeName(key, level), spots, [15, 14, 13], 'lname', voice(key, placeName(key, level)), o)
       labels += name
       if (name && signs) {
         // above the name, or below, wherever it touches nothing
@@ -240,11 +263,10 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
         if (p.l === level)
           pins += `<g class="pin ${p.kind}${p.now ? ' now' : ''}" ${p.id ? `role="button" tabindex="0" data-job="${p.id}" aria-label="${escapeHtml(p.label)}"` : ''} transform="translate(${X(p.x)} ${Z(p.z)}) scale(${px(1)})"><title>${escapeHtml(p.label)}</title>${p.kind === 'cart' ? '<rect x="-10" y="-8" width="20" height="16" rx="3"/><path d="M-10 0H10M0-8V8"/>' : p.kind === 'shelf' ? '<circle r="5"/>' : `<circle r="12"/><text y="5">${p.mark}</text>`}</g>`
     }
-    const drawing = `<svg width="${Math.round(B.w * ppm)}" height="${Math.round(B.h * ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="${escapeHtml(levels[level])} floor">${base}${ground}${line}${named}<g class="marks">${icons.map(m => badge(m.kind, X(m.x), Z(m.z), Math.max(small, px(1)), m.label)).join('')}</g>${stops}<g class="names">${labels}</g>${pins}${you}</svg>`
+    const drawing = `<svg width="${Math.round(B.w * ppm)}" height="${Math.round(B.h * ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="${escapeHtml(levels[level])} floor">${base}${ground}${line}${named}<g class="marks">${icons.map(m => badge(m.kind, X(m.x), Z(m.z), Math.max(small, px(0.86)), m.label)).join('')}</g>${stops}<g class="names">${labels}</g>${pins}${you}</svg>`
     const kinds = [...new Set([...icons.map(m => m.kind), ...(stops ? ['stop'] : [])])]
     const legend =
-      kinds.map(k => `<span><svg viewBox="-9 -9 18 18" aria-hidden="true">${badge(k, 0, 0, 1)}</svg>${ICON[k][0]}</span>`).join('') +
-      `<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg>You</span>`
+      kinds.map(k => `<span><svg viewBox="-9 -9 18 18" aria-hidden="true">${badge(k, 0, 0, 1)}</svg>${ICON[k][0]}</span>`).join('')
     return {drawing, legend}
   }
   return {bounds, drawFloor}

@@ -2,6 +2,7 @@
 import {placeName} from '../style/place-names.mjs'
 import {byId, element, escapeHtml} from './html.mjs'
 import {FLOORS} from './park-plan.mjs'
+import {showMore} from '../shift/wrist/kit.mjs'
 import {LANDS} from '../core/lands.mjs'
 
 // A signpost whose arms are still blank.
@@ -55,6 +56,7 @@ export function createPlacesList({views, levels, state, plan: {landAt, roomAt}, 
       ),
     )
   }
+  showMore(list)
   find.addEventListener('input', () => {
     const q = find.value.trim().toLowerCase()
     let any = 0
