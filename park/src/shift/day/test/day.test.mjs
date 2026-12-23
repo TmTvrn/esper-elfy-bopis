@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {world} from '../../sim/test/load.mjs'
 import {Day} from '../day.mjs'
 import {playDay} from '../bot.mjs'
+import {PLAN} from '../day-plan.mjs'
 import {openSave} from '../save.mjs'
 import {weekAfter} from '../week.mjs'
 
@@ -44,7 +45,8 @@ test('every day of the week can be played to its end, and no unit is lost', () =
     assert.equal(held, 0, `${d.plan.name}: ${held} still in somebody's hands`)
   }
 })
-test('the same seed and the same hands make the same day', () => {
+test('the same seed and the same hands make the same day, whatever was played before it', () => {
+  // Tuesday to Friday lie between the two.
   assert.deepEqual(playDay(day({weekday: 0}), 'ordinary'), monday)
 })
 test('E takes a pack, a second E puts it in the lit tote, and the wrong one comes out at the window', () => {
@@ -140,4 +142,91 @@ test('on a break things cost nothing, people still do', () => {
     d.bills.map(b => b.what),
     ['person'],
   )
+})
+test('whoever has nothing to do is soon asked again, and never for two things at once', () => {
+  const d = quiet(),
+    asks = []
+  for (let i = 0; i < 60 * 60; i++) {
+    d.step(DT)
+    for (const e of d.events.splice(0)) if (e.kind === 'offer') asks.push(e.t)
+    if (d.offers.length) d.act('refuse', d.offers[0].no)
+  }
+  assert.ok(asks.length >= 5, `${asks.length} offers in a minute`)
+  assert.ok(
+    asks.every((t, i) => !i || t - asks[i - 1] >= PLAN.breath - 0.1),
+    asks.join(),
+  )
+})
+test('a promise allows for what is on the cart already, and nobody comes to a closed park', () => {
+  const d = quiet(),
+    slack = () => {
+      const o = d.offer()
+      d.act('refuse', o.no)
+      return o.due - d.t
+    }
+  const empty = Array.from({length: 30}, slack).reduce((a, b) => a + b)
+  for (let i = 0; i < 3; i++) d.act('offer', d.offer().no)
+  assert.ok(Array.from({length: 30}, slack).reduce((a, b) => a + b) > empty)
+  while (d.phaseId !== 'closing') d.nextPhase()
+  assert.ok(d.offer().comes <= d.shutAt + PLAN.comes.lastIn)
+})
+test('the cart parked beside the bags comes back to your hands, not a bag nobody is waiting for', () => {
+  const d = quiet(),
+    o = d.offer()
+  d.act('offer', o.no)
+  Object.assign(o, {state: 'packed', parts: [{temp: 'ambient', at: 'cart'}]})
+  d.stageHere('ambient')
+  const shelf = d.stage('ambient')
+  Object.assign(d.me, {l: shelf.l, x: shelf.stand[0], z: shelf.stand[1]})
+  Object.assign(d.cart, {l: shelf.l, x: d.me.x + 0.8, z: d.me.z, held: false})
+  d.step(DT)
+  assert.equal(d.here().verb, 'Take the cart')
+  d.arrive(o)
+  d.step(DT)
+  assert.equal(d.here().verb, 'Take a bag')
+})
+test('a dented thing shows on the cuff, can be swapped for a fresh one, and is noticed at the window', () => {
+  const d = quiet(),
+    o = d.offer()
+  d.act('offer', o.no)
+  const [line] = o.lines,
+    put = () => {
+      d.ledger.fromShelf(line.key, 1)
+      d.hand = {type: 'item', key: line.key, n: 1, scanned: true, right: true}
+      d.enter(o, {})
+      d.dentGoods(o, o.bag.at(-1))
+    },
+    state = () => d.view().orders.find(q => q.no === o.no).lines[0].state
+  put()
+  assert.equal(state(), 'dented')
+  d.act('drop', {no: o.no, key: line.key})
+  assert.equal(state(), 'open')
+  put()
+  for (const l of o.lines.slice(1)) l.dropped = true
+  d.arrive(o)
+  d.events.length = 0
+  d.handOver(o, 'you')
+  const {wrong, dented} = d.events.find(e => e.kind === 'handed')
+  assert.deepEqual([wrong.filter(w => w.why !== 'short').length, dented.length, dented[0].key], [0, 1, line.key])
+})
+test('what is left at the bench goes home for a little praise, and back to stock control when nobody has the time', () => {
+  const d = quiet()
+  while (d.phaseId !== 'closing') d.nextPhase()
+  for (let i = 0; i < 7 * 60; i++) d.step(DT)
+  const [first] = d.leftovers,
+    {bench, home} = {bench: d.closest('bench'), home: first},
+    was = d.smile
+  assert.ok(d.leftovers.length > 1)
+  Object.assign(d.me, {l: bench.l, x: bench.stand[0], z: bench.stand[1]})
+  Object.assign(d.cart, {l: '2', held: false})
+  d.step(DT)
+  d.act('use')
+  assert.equal(d.hand?.key, first.key)
+  Object.assign(d.me, {l: home.l, x: home.stand[0], z: home.stand[1]})
+  d.step(DT)
+  d.act('use')
+  assert.equal(d.hand, null)
+  assert.ok(d.smile > was)
+  d.closeUp()
+  assert.equal(d.leftovers.length, 0)
 })

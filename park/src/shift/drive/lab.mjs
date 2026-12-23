@@ -253,6 +253,23 @@ window.lab = {
     driver.reset(me, day.cart.held ? 'cart' : day.vehicle)
     from = {x, z}
   },
+  /** Draw calls of the last picture, without the hall. */
+  cost() {
+    root.visible = false
+    renderer.render(scene, cam)
+    const hall = renderer.info.render.calls
+    root.visible = true
+    renderer.render(scene, cam)
+    return renderer.info.render.calls - hall
+  },
+  /** A look at the vehicle from outside: eye and target beside it, x right, y up, z back. */
+  view(x, y, z, tx, ty, tz) {
+    const at = new T.Matrix4().makeRotationY(-me.ride.heading).setPosition(me.x, me.y, -me.z)
+    cam.position.set(x, y, z).applyMatrix4(at)
+    cam.up.set(0, 1, 0)
+    cam.lookAt(new T.Vector3(tx, ty, tz).applyMatrix4(at))
+    renderer.render(scene, cam)
+  },
   script(seconds, input) {
     live = false
     for (let i = 0; i < seconds * 60; i++) {

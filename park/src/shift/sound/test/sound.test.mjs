@@ -58,6 +58,14 @@ test('every cue an event asks for exists', () => {
   assert.deepEqual(cuesFor({kind: 'hit', force: 'brush', contact: {what: 'wall', speed: 0.3}}), [])
 })
 
+test('every cue from a break is heard', () => {
+  const asked = 'coin drop peg wall star cup wind strain go sproing light gate lap grind buzz best finish stop barrel mud'
+  for (const cue of asked.split(' ')) {
+    const [[name]] = cuesFor({kind: 'play', cue})
+    assert.equal(typeof RECIPES[name], 'function', `${cue} asks for ${name}`)
+  }
+})
+
 test('a promise is warned about once', () => {
   const seen = new Set(),
     view = {orders: [{no: 3, state: 'carted', left: 28}]}

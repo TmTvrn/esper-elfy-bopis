@@ -4,19 +4,23 @@ import {makeRng} from '../../../../game/src/core/rng.js'
 import {turn} from '../sim/walker.mjs'
 import {PLAN} from './day-plan.mjs'
 
-// way: how often it knows the way at once; scan: how often it scans; care: how rarely it takes the neighbor or misreads a code;
+// way: how often it knows the way at once, and again after every wrong shelf; scan: how often it scans; care: how rarely it takes the neighbor or misreads a code;
 // greed: orders on one trip; think: seconds before each thing it does; cars: seconds a guest may wait before it drops everything;
-// kind: does favors and says sorry; counts: says no to what it cannot finish in time
+// kind: does favors and says sorry; counts: says no to what it cannot finish in time, and carries two bags
 export const SKILLS = {
   careful: {way: 0.92, scan: 0.5, care: 0.99, greed: 3, think: 0.35, cars: 50, kind: true, counts: true},
   ordinary: {way: 0.7, scan: 0.25, care: 0.9, greed: 2, think: 0.7, cars: 55, kind: true, counts: false},
+  greedy: {way: 1, scan: 0.5, care: 0.99, greed: 4, think: 0.35, cars: 50, kind: true, counts: true},
   careless: {way: 0.45, scan: 0, care: 0.45, greed: 4, think: 0.8, cars: 95, kind: false, counts: false},
+  // The same pair of hands, with and without the park in its head.
+  knows: {way: 1},
+  wanders: {way: 0.3},
 }
 
 export class DayBot {
   constructor(day, skill = 'ordinary') {
     this.day = day
-    this.skill = {...SKILLS[typeof skill === 'string' ? skill : 'ordinary'], ...(typeof skill === 'object' && skill)}
+    this.skill = {...SKILLS.ordinary, ...(typeof skill === 'string' ? SKILLS[skill] : skill)}
     this.rng = makeRng(day.options.seed * 31 + 7)
     this.wait = 0
   }
@@ -90,17 +94,27 @@ export class DayBot {
     const d = this.day,
       h = d.hand,
       car = d.clocked && d.yours()[0]
-    if (h?.type === 'item' && d.cartNear) {
+    if (h?.type === 'item' && !h.leftover && d.cartNear) {
       this.stow(h)
       return null
+    }
+    // Two bags on one walk, when a second guest is here for one from the same shelf.
+    if (this.skill.counts && car && h?.type === 'order' && !h.more.length) {
+      const at = car.order.parts.length === 1 && d.stage(car.order.parts[0].temp)
+      if (at && at.l === d.me.l && Math.hypot(at.stand[0] - d.me.x, at.stand[1] - d.me.z) < 3) return {key: 'two' + car.order.no, at}
     }
     // A car nobody has: go when it has waited long enough, sooner with an empty cart, later for an order the others picked.
     if (car && !h && d.waited(car) > this.skill.cars + (car.order.theirs && d.trip.length ? 30 : 0)) {
       const p = car.order.parts.find(p => p.at === 'shelf')
       return {key: 'bag' + car.order.no, at: d.stage(p.temp)}
     }
+    // Who counts takes a finished order to the bench before its guest is here, and gets the rest later.
+    if (this.skill.counts && !h && d.cart.held && !d.trip.some(o => o.state === 'packed')) {
+      const o = d.toPack()
+      if (o && !d.open(o).length && o.due - d.t < 60) return {key: 'pack' + o.no, at: d.closest('bench')}
+    }
     const w = d.want()
-    if (w.idle || w.choose) return null
+    if (w.idle || w.choose || (w.tidy && !this.skill.kind)) return null
     const key = w.verb + (w.line ? w.line.line.key + w.line.line.from + w.line.line.got : w.at.l + w.at.x.toFixed(1) + w.at.z.toFixed(1))
     return {key, at: w.at, line: w.line}
   }
@@ -140,7 +154,7 @@ export class DayBot {
     const cars = d.cars.filter(k => k.state === 'in').sort((a, b) => d.waited(b) - d.waited(a)),
       here = cars.find(k => k.bay.l === d.me.l && Math.hypot(k.bay.stand[0] - d.me.x, k.bay.stand[1] - d.me.z) < 2),
       mine = c.options.find(o => o.id === here?.order.no) || cars.map(k => c.options.find(o => o.id === k.order.no)).find(Boolean)
-    d.act('choose', mine && this.chance(0.7 + care * 0.3) ? mine.id : this.rng.pick(c.options).id)
+    d.act('choose', mine && this.chance(0.5 + care * 0.5) ? mine.id : this.rng.pick(c.options).id)
   }
   // ---- walking ----
   go(goal, dt) {
@@ -162,7 +176,7 @@ export class DayBot {
     const there = this.walk(this.detour || goal.at, dt, goal)
     if (there !== true) return there
     if (!this.detour) return this.reach(goal, dt)
-    this.detour = null
+    this.detour = this.chance(this.skill.way) ? null : this.astray(goal.at)
     this.path = null
     return null
   }
@@ -197,16 +211,28 @@ export class DayBot {
       const s = this.link.stops[me.l]
       if (Math.hypot(s[0] - me.x, s[1] - me.z) < (cart ? 1.8 : 1.1)) {
         this.out = this.link.out
+        // Eyes off a shelf that stands beside the lift, or E takes a pack from it.
+        if (!d.here() || d.here().verb === 'Take' || d.here().verb === 'Look') return {x: 0, z: 0, yaw: me.yaw, pitch: -1.2}
         if (this.pause()) d.act('use')
         if (d.ride) this.path = null
         return null
       }
     }
-    // Wedged in a corner: roll back out of it, and look for the way again.
-    this.wedged = me.vx ** 2 + me.vz ** 2 < 0.2 ? (this.wedged || 0) + 1 : 0
-    if (this.wedged > 50) this.back = d.n + 45
+    // Wedged in a corner: roll back out of it, further each time it is the same corner, and look for the way again.
+    const {spot} = this
+    if (!spot || Math.hypot(spot.x - me.x, spot.z - me.z) > 0.8) this.spot = {x: me.x, z: me.z, steps: 0}
+    else if (++spot.steps > 70 && !(this.back > d.n)) {
+      const {corner} = this,
+        again = corner && Math.hypot(corner.x - me.x, corner.z - me.z) < 5
+      this.corner = {x: me.x, z: me.z, times: again ? corner.times + 1 : 1}
+      this.back = d.n + 45 * Math.min(4, this.corner.times)
+      this.spot = null
+    }
     if (this.back > d.n) {
       this.path = null
+      // Something behind as well: turn on the spot, then push out whichever way it now faces.
+      const {times} = this.corner
+      if (times % 2 === 0) return {x: 0, z: this.back - d.n > 60 ? 0 : 1, yaw: me.yaw + (this.back - d.n > 60 ? 0.05 : 0), pitch: 0}
       return {x: 0, z: -1, yaw: me.yaw, pitch: 0}
     }
     if (me.ride.on)

@@ -70,7 +70,7 @@ export const LESSONS = [
   {
     id: 'scan',
     who: 'Ottaline',
-    say: 'Colors can fool you here.',
+    say: 'Some of these look alike.',
     text: 'Scan the pack before you drop it in.',
     action: 'scan',
     when: s => s.hand && s.picks > 0,

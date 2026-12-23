@@ -9,6 +9,7 @@ const DONE = {got: 'In the tote', out: 'Left out', swapped: 'Swapped', dropped: 
 const kindOf = o => (o.car ? 'car' : o.tote >= 0 ? 'cart' : o.near != null ? 'coming' : o.state === 'offered' ? 'offer' : 'rest')
 const secondsOf = o => (o.car ? o.car.left : o.near != null && o.tote < 0 ? o.near : o.left)
 
+const BENCH = {level: '0', land: 'crew', title: 'The packing bench'}
 /** ask: {act(name, value), keyFor(action), light(element)}. Returns {el, read(view), pick(i)}: pick answers the number keys. */
 export function createOrdersPage(ask) {
   const vine = make('div', 'o-vine'),
@@ -197,6 +198,14 @@ export function createOrdersPage(ask) {
     ].filter(Boolean)
   }
 
+  const way = ask.slice?.()
+  /** The line the slice of the map is about: the one you are on, else the first that is still open. */
+  const wayTo = o => {
+    const live = o.lines.filter(l => l.state === 'open')
+    if (!live.length) return o.state === 'packed' || kindOf(o) !== 'cart' ? null : BENCH
+    return live.length < 3 && !more ? live.find(l => l.now) || live[0] : null
+  }
+
   const page = {
     el,
     /** The page is shown: the pods arrive again. */
@@ -236,6 +245,10 @@ export function createOrdersPage(ask) {
               : [make('div', 'o-none', [make('h2', '', 'Nobody wants anything'), make('p', 'dw-dim', 'Enjoy it. It never lasts.')])]),
           )
           el.classList.toggle('none', !o)
+          const n = o ? o.lines.filter(l => l.state === 'open').length : 0
+          sheet.classList.toggle('one', n === 1)
+          sheet.classList.toggle('two', n === 2)
+          if (way && o && ['cart', 'offer'].includes(kindOf(o)) && wayTo(o)) sheet.append(way.el)
           sheet.classList.toggle('new', !body || !body.startsWith(now?.slice(0, 12)))
         }
         rows = list
@@ -244,6 +257,8 @@ export function createOrdersPage(ask) {
         if (again) ask.light(again)
         else if (had) ask.light(el.querySelector('.o-bud.open'))
       }
+      const line = way?.el.isConnected && wayTo(all.find(o => o.no === chosen))
+      if (line) way.read(line)
       for (const [n, no] of clocks) {
         const o = all.find(o => o.no === no)
         if (!o) continue

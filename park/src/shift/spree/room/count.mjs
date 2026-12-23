@@ -6,6 +6,7 @@ import {CSS} from './screen-style.mjs'
 import {createSurface, pane, button, make, addCss, createFocus, voice} from '../../wrist/kit.mjs'
 import {person} from '../../stage/stage-kit.mjs'
 import {board} from '../record.mjs'
+import {SPREE} from '../plan.mjs'
 
 const CREW = [
   // x, z, seed, role, the pose they cheer with
@@ -76,7 +77,10 @@ export function openCount(kit, {summary, filed, seen, on}) {
     buttons = make('div', 'spc-buttons')
   const head = pane([total, sub], 'spc-total'),
     left = pane([make('h3', '', 'The haul'), lines], 'spc-lines')
-  const tag = pane([make('b'), make('span')], 'spc-tag'),
+  // the kit's glass is a child too, so the two lines are held by name
+  const tagName = make('b'),
+    tagWorth = make('span'),
+    tag = pane([tagName, tagWorth], 'spc-tag'),
     shade = make('div', 'spc-shade')
   root.append(shade, head, left, tag, buttons)
   left.hidden = true
@@ -112,8 +116,8 @@ export function openCount(kit, {summary, filed, seen, on}) {
           what = it.special === 'golden' ? 'The golden pack' : it.special === 'giant' ? 'The giant thing' : it.name
         tag.hidden = false
         tag.classList.toggle('star', !!turn.star)
-        tag.children[0].textContent = turn.items.length > 1 ? `${what}  \u00d7${turn.items.length}` : what
-        tag.children[1].textContent = turn.star ? `Best find of the night  +${worth}` : `+${worth}`
+        tagName.textContent = turn.items.length > 1 ? `${what}  \u00d7${turn.items.length}` : what
+        tagWorth.textContent = turn.star ? `Best find of the night  +${worth}` : `+${worth}`
         tag.classList.remove('in')
         void tag.offsetWidth
         tag.classList.add('in')
@@ -143,16 +147,16 @@ export function openCount(kit, {summary, filed, seen, on}) {
     const rows = [
       () => line(`${items.length} thing${items.length === 1 ? '' : 's'} brought home`, String(summary.things)),
       ...summary.list.map(q => () => {
-        line(q.name, q.got ? '+30' : 'not found', q.got ? '' : 'miss')
+        line(q.name, q.got ? `+${SPREE.list.each}` : 'not found', q.got ? '' : 'miss')
         if (q.got) {
-          counted += 30
+          counted += SPREE.list.each
           voice('confirm')
         }
       }),
       summary.list.every(q => q.got) &&
         (() => {
-          line('The whole list', '+60')
-          counted += 60
+          line('The whole list', `+${SPREE.list.all}`)
+          counted += SPREE.list.all
           cheer = 1
         }),
       summary.lost.count && (() => line(`Left on the cart: ${summary.lost.count}`, `-${summary.lost.value}`, 'miss')),

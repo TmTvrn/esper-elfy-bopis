@@ -1,25 +1,33 @@
 // The playfield of Moon Marbles, painted on a canvas in the cabinet's own colors.
+import {badge, addCss} from '../../wrist/kit.mjs'
 import {FIELD, CUPS, LIPS} from '../moon-marbles.mjs'
+import {createGlass, words as write, make} from './glass.mjs'
 
 const S = 4 // canvas dots for one unit of the field
+const CSS = `
+.pl-marbles canvas{display:block;width:min(calc(380*var(--u)),44vh);min-width:230px;height:auto;border-radius:18px;touch-action:none;
+  box-shadow:0 0 0 2px var(--rim-b),0 4px 14px #0b244055}
+.pl-marbles .top{display:flex;gap:calc(12*var(--u));align-items:center}
+.pl-marbles small{max-width:calc(390*var(--u));text-align:center}
+`
 
 export function createMarblesScreen(on) {
-  const root = document.createElement('div')
-  root.className = 'pl pl-screen'
-  root.innerHTML = `<h2>MOON MARBLES</h2><canvas width="${FIELD.w * S}" height="${FIELD.h * S}"></canvas><div class="hint"></div><button></button>`
-  document.body.append(root)
-  const canvas = root.querySelector('canvas'),
-    hint = root.querySelector('.hint'),
-    button = root.querySelector('button'),
-    x = canvas.getContext('2d'),
+  addCss('pl-marbles-css', CSS)
+  const canvas = Object.assign(make('canvas'), {width: FIELD.w * S, height: FIELD.h * S}),
+    score = make('span'),
+    left = make('span'),
+    hint = make('small'),
+    top = make('div', 'top', [badge([score], 'sap'), make('h3', '', 'Moon Marbles'), badge([left], 'frost')]),
+    glass = createGlass({where: 'mid', inside: [top, canvas, hint], word: 'Drop', key: 'E', press: () => on('press')})
+  glass.root.classList.add('pl-marbles')
+  const x = canvas.getContext('2d'),
     sparks = [],
     words = []
-  for (const node of [canvas, button])
-    node.addEventListener('pointerdown', e => {
-      e.preventDefault()
-      e.stopPropagation()
-      on('press')
-    })
+  canvas.addEventListener('pointerdown', e => {
+    e.preventDefault()
+    e.stopPropagation()
+    on('press')
+  })
   const back = x.createLinearGradient(0, 0, 0, canvas.height)
   back.addColorStop(0, '#16165a')
   back.addColorStop(1, '#5a1a72')
@@ -85,7 +93,8 @@ export function createMarblesScreen(on) {
       if (!game.done) {
         x.fillStyle = '#c98a1d'
         x.beginPath()
-        x.roundRect((game.chute - 6) * S, (FIELD.chuteY - 5) * S, 12 * S, 6 * S, 2 * S)
+        for (const [dx, dy] of [[-7, -7], [7, -7], [4.2, 1.5], [-4.2, 1.5]])
+          x.lineTo((game.chute + dx) * S, (FIELD.chuteY + dy) * S)
         x.fill()
       }
       if (game.ball || (!game.done && game.left)) {
@@ -93,8 +102,6 @@ export function createMarblesScreen(on) {
         dot(bx - 0.9, by - 0.9, 1, '#fff')
         dot(bx + 0.8, by + 0.9, 1.1, '#b9c6ee')
       }
-      for (let i = 0; i < game.left; i++) dot(5 + i * 5, 5, 1.8, '#f4f7ff')
-      text(String(game.score), 50, 22, 9, '#ffd45a')
       if (game.double) text('DOUBLE', 50, 29, 4, '#ff8fd0')
       for (const s of sparks) {
         s.age += dt
@@ -106,11 +113,11 @@ export function createMarblesScreen(on) {
       }
       while (sparks[0]?.age > 0.5) sparks.shift()
       while (words[0]?.age > 0.9) words.shift()
-      const h = game.done ? '' : `${keys.use}: drop when the chute is where you want it. Light all three stars to double up.`
-      if (hint.textContent !== h) hint.textContent = h
-      button.hidden = game.done
-      if (!button.hidden && button.textContent !== 'Drop') button.textContent = 'Drop'
+      write(score, `Score ${game.score}`)
+      write(left, `Marbles ${game.left}`)
+      write(hint, game.done ? '' : 'Drop when the chute is where you want it. Light all three stars to double up.')
+      glass.button({word: 'Drop', key: keys.use, hidden: game.done})
     },
-    remove: () => root.remove(),
+    remove: glass.remove,
   }
 }

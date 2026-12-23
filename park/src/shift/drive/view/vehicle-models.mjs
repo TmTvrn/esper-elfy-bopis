@@ -198,8 +198,8 @@ function hood(b) {
     side = (x0, x1, z0, z1, h, c, lift = 0) => {
       const at = (x, z, d) => [x, top(z) + lift - d, z]
       const q = (p, r, s, t, col) => {
-        b.tri(p, r, s, {c: col})
-        b.tri(p, s, t, {c: col})
+        b.tri(p, s, r, {c: col})
+        b.tri(p, t, s, {c: col})
       }
       q(at(-x0, z0, 0), at(-x1, z1, 0), at(x1, z1, 0), at(x0, z0, 0), c)
       for (const s of [-1, 1]) {

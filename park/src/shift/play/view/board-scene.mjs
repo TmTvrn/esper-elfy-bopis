@@ -1,14 +1,14 @@
 // The board line as it looks: the dock, the three gates ahead, rails, the kicker, and the ghost of your best run.
 import * as T from 'three'
 import {defined, geometry} from '../../../core/prop-kit.mjs'
-import {V, piece, onFloor, free, mat, ease} from '../../stage/stage-kit.mjs'
+import {V, piece, onFloor, free, mat} from '../../stage/stage-kit.mjs'
+import {createGates} from './gates.mjs'
 import {rampY, rampAngle} from '../../sim/work-floor.mjs'
 import {BOARD} from '../board-line.mjs'
 import {ghostAt} from '../timed-run.mjs'
 import {RAIL} from '../tuning.mjs'
 
-const GOLD = new T.Color('#ffd45a'),
-  MINT = new T.Color('#53e0c4')
+const MINT = new T.Color('#53e0c4')
 
 /** Where a gate stands in the scene, and which way through it. */
 export function gatePlace(world, gate) {
@@ -36,35 +36,7 @@ export function buildBoardScene(world, still) {
   start.add(piece('play_dock'), board)
   root.add(start)
 
-  // ---- three gates, moved along as they are passed ----
-  const band = new T.TorusGeometry(1, 0.04, 6, 48, Math.PI)
-  // Light that rises from the floor and is gone before the eye: what you add at the bottom, nothing at the top.
-  const sheet = new T.PlaneGeometry(1, 1.2).translate(0, 0.6, 0)
-  sheet.setAttribute('color', new T.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0.5, 0.36, 0.1, 0.5, 0.36, 0.1], 3))
-  const light = new T.MeshBasicMaterial({
-    vertexColors: true,
-    transparent: true,
-    depthWrite: false,
-    blending: T.AdditiveBlending,
-    side: T.DoubleSide,
-    toneMapped: false,
-  })
-  const gates = [0, 1, 2].map(i => {
-    const g = new T.Group(),
-      paint = new T.MeshBasicMaterial({color: MINT, transparent: true, opacity: 0.95 - i * 0.3, toneMapped: false}),
-      posts = [piece('play_post'), piece('play_post')],
-      arch = new T.Mesh(band, paint),
-      floor = new T.Mesh(new T.PlaneGeometry(1, 0.24), onFloor(MINT, {transparent: true, opacity: 0.7 - i * 0.2}))
-    floor.rotation.x = -Math.PI / 2
-    floor.position.y = 0.012
-    const arrow = piece('play_arrow'),
-      veil = new T.Mesh(sheet, light)
-    g.add(...posts, arch, floor)
-    if (!i) g.add(arrow, veil)
-    g.visible = false
-    root.add(g)
-    return {g, paint, posts, arch, floor, arrow, veil, at: -1, born: 0}
-  })
+  const gates = createGates(root, i => gatePlace(world, BOARD.gates[i]), still)
 
   // ---- chevrons along the way meant, one drawing for each floor ----
   const chevron = new T.ShapeGeometry(
@@ -156,25 +128,6 @@ export function buildBoardScene(world, still) {
   ghost.visible = false
   root.add(ghost)
 
-  function seat(slot, i, now) {
-    const gate = BOARD.gates[i]
-    slot.at = i
-    slot.born = now
-    if (!gate) return
-    const p = gatePlace(world, gate),
-      fx = Math.cos(p.yaw),
-      fz = -Math.sin(p.yaw) // across the way through
-    slot.g.position.copy(V(p.x, p.y, p.z))
-    slot.g.rotation.y = -p.yaw
-    slot.posts[0].position.x = -p.half
-    slot.posts[1].position.x = p.half
-    slot.arch.scale.set(p.half, 0.55, 1)
-    slot.arch.position.y = 1.92
-    slot.floor.scale.x = p.half * 2
-    slot.veil.scale.x = p.half * 2
-    slot.across = [fx, fz]
-  }
-
   return {
     root,
     /** run: the TimedRun being ridden, or null; trail: the ghost's footprints. */
@@ -185,18 +138,7 @@ export function buildBoardScene(world, still) {
       for (const p of painted) p.marks.visible = riding
       board.position.y = still ? 0.1 : 0.1 + 0.05 * Math.sin(t * 2.2)
       board.rotation.y = still ? 0 : Math.sin(t * 0.7) * 0.25
-      gates.forEach((slot, k) => {
-        const i = riding ? run.next + k : -1,
-          on = i >= 0 && i < BOARD.gates.length
-        slot.g.visible = on
-        if (!on) return void (slot.at = -1)
-        if (slot.at !== i) seat(slot, i, now)
-        const pop = still ? 1 : ease((now - slot.born) / 260)
-        slot.g.scale.setScalar(0.7 + 0.3 * pop)
-        slot.paint.color.copy(k ? MINT : GOLD)
-        slot.floor.material.color.copy(k ? MINT : GOLD)
-        if (!k) slot.arrow.position.set(0, 2.8 + (still ? 0 : 0.09 * Math.sin(t * 5)), 0)
-      })
+      gates(riding ? run.next : -1, BOARD.gates.length, now)
       const g = run?.state === 'riding' ? ghostAt(trail, run.t) : null
       ghost.visible = !!g
       if (g) {

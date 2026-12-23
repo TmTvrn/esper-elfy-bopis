@@ -16,14 +16,16 @@ export const SUN = [[7.5, 9], [11, 11.5], [13.5, 14.5], [15.5, 17.2], [17, 18.5]
 export const PLAN = {
   // An order on the cuff waits this long for you. After that a colleague takes it, or nobody does.
   offer: {open: 55, flashOpen: 24, most: 3},
+  // perOrder: the cuff knows what is on your cart already, so one more is a chance and not a trap.
   // Ready by: a start, plus the way there and back at an easy pace, plus something for every thing on it.
-  promise: {base: 58, perMeter: 0.5, perUnit: 9, flash: 0.68, least: 80, leastFlash: 62},
+  promise: {base: 44, perMeter: 0.4, perUnit: 7, perOrder: 14, flash: 0.8, least: 66, leastFlash: 56},
   // Guests set off so that they pull in about when the order was promised: this many seconds after it.
-  comes: {from: -6, to: 24, near: 40},
+  comes: {from: -6, to: 24, near: 40, soon: 16, ahead: 72, each: 14, lastIn: 25}, // ahead: a runner's shelf holds several bags at once, so the codes matter; each: seconds between the first guests of such a morning
   // From pulling in: tapping, cross, leaving, gone.
   car: {tapping: 60, cross: 105, leaving: 130, gone: 150, sorry: 45, onTime: 75, apart: 8}, // apart: the gate lets them in one by one
+  free: {wait: 6, tote: 20, lastCall: 28}, // seconds with nothing to do, or with a tote free, before the next one comes; none this far into closing
   sorries: 3,
-  breath: 7, // seconds between two things that ask something of you, where the rules can choose
+  breath: 5.2, // seconds between two things that ask something of you, where the rules can choose
   chat: {again: 45, praise: 3, answer: 60}, // seconds between remarks on how you do; good orders in a row for praise; seconds to answer
   runner: {notice: 4, out: 24, back: 14},
   cover: {again: 100, least: 0.68, late: 38}, // someone who likes you takes a car you will not reach
@@ -40,32 +42,43 @@ export const PLAN = {
   stock: {extra: 2, ghosts: 0.07, thief: 0.12, shopper: 13}, // ghosts: shelves that are empty although the computer says otherwise
   swapYes: 0.75,
   noticesWrongBag: 0.75,
-  // What management thinks. Praise counts for less the higher the score already is; blame always counts.
+  // What management thinks. Praise counts for less the higher the score already is, blame for less the lower it is.
   smile: {
-    start: 68,
+    start: 64,
+    soft: 60, // below this, blame begins to count for less
+    softer: 1.8,
+    least: 0.12,
+    climb: 58, // praise counts in full this far below 100, and less above
     unfinished: -4,
-    handed: 4.2,
+    handed: 2,
+    prompt: 2.5, // on the staging shelf by the time you promised
     flash: 3,
+    together: 0.7, // more for each order that was on the cart with it: one more on this trip?
     slow: -2,
     cross: -4,
-    wrong: -5,
-    short: -3.5,
+    wrong: -6.5,
+    short: -4.5,
     melted: -4,
     extra: -1.5,
+    dented: -0.8, // taken with a sigh
+    refused: -2, // or not taken at all
     out: -1,
-    mostWrong: -10,
-    lost: -8,
-    ignored: -1.5,
+    mostWrong: -11,
+    lost: -7,
+    ignored: -2.2,
+    idle: -1.6, // saying no with work on your cart is judgment; with an empty cart it is noticed
     gaveBack: -2,
-    wrongBag: -2,
-    theirs: 0.6,
+    wrongBag: -4,
+    theirs: 0.2,
+    waitedForThem: 0.4, // of the cost, when an order the others packed waits too long
     lateBack: -1,
   },
   lateBack: {every: 12, most: 6},
   // Seconds of Friday's spree, on top of its 90: a good week earns about 50.
-  pay: {order: 0.4, perUnit: 0.1, flash: 1, perfect: 0.2, goodDay: 2.5, billPerSecond: 120},
+  pay: {order: 0.25, perUnit: 0.06, flash: 1, perfect: 0.12, together: 0.08, carried: 0.15, goodDay: 2.5, billPerSecond: 120},
+  tidy: {things: 3, within: 55, smile: 1.2, patience: 22}, // meters from the bench; seconds they wait for you before the day ends without them
   writeUp: {under: 50, over: 80, last: 4},
-  closing: {overtime: 55},
+  closing: {overtime: 70, least: 45},
 }
 
 // speed times the vehicle's weight decides how hard a hit is; from `knock` they fall over, from `crash` they fly
@@ -84,6 +97,8 @@ export const TROUBLE = {
   dents: 5.2, // a knock softer than this only rattles: no dent, and nothing comes off the cart
   dent: 0.07, // damage for each unit of force past that
   wheel: 0.3,
+  goods: {knock: 0.12, crash: 0.35, fall: 0.5}, // how often a thing on the cart is dented by one; fall: a box that came off
+  refuses: 0.35, // how often a guest will not have a dented thing
   falls: 0.35, // how often a loose box comes off in a knock
 }
 
@@ -148,17 +163,17 @@ export const WEEK = [
     crew: ['brightly', 'gutter', 'pell', 'ottaline', 'desk'],
     runners: [],
     running: true,
-    slack: 1.15,
+    slack: 1.8,
     levels: {morning: '0', midday: '0', rush: '01', closing: '0'},
     lines: [1, 2],
     cold: 0,
-    offers: {midday: [70], rush: [90]},
-    flash: {midday: [24], rush: [40, 150]},
+    offers: {},
+    flash: {midday: [40], rush: [24]},
     theirs: {
-      morning: [2, 34, 62, 70, 104, 134, 142, 176],
-      midday: [4, 14, 46, 78, 88, 122],
-      rush: [2, 10, 34, 62, 70, 78, 108, 130, 138, 166, 190, 198],
-      closing: [4, 14],
+      morning: [2, 6, 26, 52, 60, 88, 112, 120, 146, 170, 180],
+      midday: [2, 8, 58, 64, 72, 96, 104, 128],
+      rush: [2, 8, 14, 20, 56, 62, 68, 76, 100, 106, 112, 136, 142, 148, 172, 178],
+      closing: [],
     },
     notes: [
       ['morning', 1, 'brightly', 'Pim is off today, so the bags are all yours! The scooter is on the crew side. Exciting!'],
@@ -172,18 +187,18 @@ export const WEEK = [
     line: 'Short-staffed',
     crew: ['brightly', 'pim', 'desk'],
     runners: ['pim'],
-    leaves: {id: 'pim', phase: 'rush', at: 96},
+    leaves: {id: 'pim', phase: 'rush', at: 130},
     slack: 1.12,
     levels: {morning: '01', midday: '012', rush: '012', closing: '01'},
     lines: [1, 3],
     cold: 0.18,
-    offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 50, 96, 108, 158], closing: []},
-    flash: {morning: [140], midday: [40], rush: [30, 120]},
-    theirs: {morning: [80], midday: [70], rush: [58, 128, 172, 208], closing: [10]},
+    offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 50, 84, 96, 158], closing: []},
+    flash: {morning: [140], midday: [40], rush: [30, 116]},
+    theirs: {morning: [80], midday: [70], rush: [40, 146, 196], closing: []},
     notes: [
       ['morning', 1, 'brightly', 'Just a few of us today. Think of it as an intimate team!'],
       ['midday', 12, 'desk', 'You cannot save them all. We voted. Save the ones who are here.'],
-      ['rush', 92, 'pim', 'My ride is here. I am so sorry. I left you my chalk. Bye.'],
+      ['rush', 126, 'pim', 'My ride is here. I am so sorry. I left you my chalk. Bye.'],
       ['closing', 2, 'brightly', 'I have seen worse days! Not many. I keep a list.'],
     ],
   },
@@ -193,12 +208,12 @@ export const WEEK = [
     line: 'Everything, then the spree',
     crew: ['brightly', 'gutter', 'pim', 'pell', 'ottaline', 'desk'],
     runners: ['pim', 'pell'],
-    slack: 1,
+    slack: 1.2,
     levels: {morning: '012', midday: '012', rush: '012G', closing: '01'},
     lines: [2, 4],
     cold: 0.2,
-    offers: {morning: [2, 26, 58, 96, 108, 160], midday: [5, 16, 56, 90], rush: [3, 12, 40, 72, 84, 126, 164], closing: []},
-    flash: {morning: [70], midday: [34, 104], rush: [26, 64, 110, 150]},
+    offers: {morning: [2, 26, 58, 96, 108, 160], midday: [5, 16, 56, 90], rush: [3, 12, 40, 72, 84, 126], closing: []},
+    flash: {morning: [70], midday: [34, 104], rush: [26, 64, 146]},
     theirs: {morning: [30, 38, 110, 150], midday: [10, 20, 74, 82], rush: [6, 14, 22, 58, 66, 98, 106, 140, 148, 182], closing: [3, 8]},
     notes: [
       ['morning', 1, 'brightly', 'The spree is tonight! Work is first. I made a chart.'],
@@ -218,6 +233,7 @@ export const CHATTER = [
   ['break', 3, 'lunch'],
   ['rush', 48, 'nudge'],
   ['closing', 14, 'closing'],
+  ['closing', 36, 'favor'],
 ]
 
 /** What a finished day brings, by weekday: keys open doors, tools are yours from the next day on. ways/ draws them. */

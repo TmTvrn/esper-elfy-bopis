@@ -4,6 +4,7 @@ import {record, keepResult} from '../bests.mjs'
 import {buildWindupScene} from '../view/windup-scene.mjs'
 import {SPOTS} from '../spots.mjs'
 import {goTo} from '../visit.mjs'
+import {createWindupGauge} from '../view/windup-gauge.mjs'
 
 export function createWindupActivity(env) {
   const {day, world, card, still, scene} = env
@@ -25,17 +26,9 @@ export function createWindupActivity(env) {
     if (!stage) {
       stage = buildWindupScene(world, spot, still)
       scene.add(stage.root)
-      gauge = document.createElement('div')
-      gauge.className = 'pl pl-card pl-wind'
-      gauge.innerHTML =
-        '<b></b><div class="pl-spring"><i></i><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div><button></button>'
-      gauge.querySelector('button').addEventListener('pointerdown', e => {
-        e.preventDefault()
-        press()
-      })
-      document.body.append(gauge)
+      gauge = createWindupGauge(press)
     }
-    gauge.hidden = false
+    gauge.show(true)
   }
   // One press starts winding, the next lets go.
   function press() {
@@ -61,7 +54,7 @@ export function createWindupActivity(env) {
   function finish() {
     const old = record(day, 'windup'),
       kept = keepResult(day, 'windup', game.score, {better: 'more', stamp: game.score >= WIND_STAMP})
-    gauge.hidden = true
+    gauge.show(false)
     env.cue(kept.isBest ? 'best' : 'finish')
     const lines = [
       kept.isBest ? (old.best == null ? 'Three toys wound' : 'New best!') : `Best ${kept.record.best}`,
@@ -92,15 +85,13 @@ export function createWindupActivity(env) {
       if (!game) return
       stage.frame(game, now)
       const title = note || `${game.toy.name}: toy ${game.round + 1} of 3 · ${game.score} points`
-      const b = gauge.querySelector('b')
-      if (b.textContent !== title) b.textContent = title
-      const spring = gauge.querySelector('.pl-spring'),
-        button = gauge.querySelector('button'),
-        word = `${game.state === 'winding' ? 'Let go' : 'Wind'} (${env.key('use')})`
-      spring.firstChild.style.width = 100 * game.tension + '%'
-      spring.classList.toggle('strain', game.tension >= 1 && game.state === 'winding')
-      if (button.textContent !== word) button.textContent = word
-      button.disabled = game.state !== 'ready' && game.state !== 'winding'
+      gauge.set({
+        title,
+        tension: game.tension,
+        winding: game.state === 'winding',
+        can: game.state === 'ready' || game.state === 'winding',
+        key: env.key('use'),
+      })
     },
     end() {
       stage?.dispose()
