@@ -158,6 +158,7 @@ export function createDrivePart(kit) {
       marks.end()
       air.end()
       glow.end()
+      for (const m of cart.userData.lamps) m.material.dispose()
     },
   }
 }
