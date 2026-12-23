@@ -4,7 +4,7 @@ import {openSettings} from '../wrist/settings-screen.mjs'
 import {openKeys} from './keys-page.mjs'
 
 const CSS = `
-.tr-pause{display:grid;place-items:center;padding:var(--off) var(--off-side)}
+.tr-pause{background:var(--veil);display:grid;place-items:center;padding:var(--off) var(--off-side)}
 .tr-pause .dw-pane{width:min(max(440px,calc(500*var(--u))),100%);max-height:calc(100dvh - 2*var(--off));display:flex;flex-direction:column;animation:dwin var(--open) both}
 .tr-pause h2{margin-bottom:var(--s-4)}
 .tr-pause .dw-scroll{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--off) var(--s-16);margin:var(--s-12) calc(-1*var(--s-6)) 0}
@@ -19,7 +19,7 @@ export function createPauseScreen({input, settings, action, changed, lessons, ti
     asking = null, // a question over the pause
     off = null
 
-  // One card of glass at a time: the pause is out of sight while its own pages are up.
+  // One card of glass at a time: the pause is out of sight while its own pages and questions are up.
   const cover = on => screen?.el.style.setProperty('visibility', on ? 'hidden' : '')
   function close() {
     if (!screen) return
@@ -33,13 +33,18 @@ export function createPauseScreen({input, settings, action, changed, lessons, ti
     close()
     action('begin')
   }
+  const stay = () => {
+    asking = null
+    cover(false)
+  }
   /** Both ways out lose the day, so both ask; to go on working is what is lit. */
   const ask = (title, yes, how) => () => {
+    cover(true)
     asking = modal({
       title,
       text: 'What you did today is lost. The rest of your week stays.',
       choices: [
-        {label: 'Keep working', press: () => (asking = null)},
+        {label: 'Keep working', press: stay},
         {
           label: yes,
           tone: 'danger',

@@ -68,8 +68,9 @@ export function createTrainingPart(kit) {
   }
   /** Nobody looks: a covered window, another app, a locked phone. The day waits, whatever it is played with. */
   function away() {
-    if (!document.hidden || pause.open || performance.now() - ran > 400) return
-    input.fire('pause')
+    // Frames only come while the day runs; a scene that holds the clock itself needs no pause.
+    if (!document.hidden || performance.now() - ran > 1000) return
+    if (!pause.open) input.fire('pause')
     pause.show('Welcome back. Nothing moved without you.')
   }
   const startLessons = learned => (lessons = createLessons({learned, keep: keepLearned, show: card.show}))
