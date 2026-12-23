@@ -4,7 +4,7 @@ import {TALK, WRITE_UP, WHY_EXTRA, INCIDENT_FORM, BILL_NOTES, BILL_TITLES, LET_G
 import {threeExcuses, reactionTo} from '../excuses.mjs'
 import {createOffice} from './set.mjs'
 import {portraits} from '../portraits.mjs'
-import {hold} from '../scene.mjs'
+import {hold, fit} from '../scene.mjs'
 import {makeRng} from '../../../../../game/src/core/rng.js'
 import {CSS} from './style.mjs'
 
@@ -28,6 +28,7 @@ export function createOfficeScreen({kit}) {
     s.screen?.close()
     const panel = pane(children, 'cl-office')
     s.screen = openScreen({inside: panel, first, back: () => true})
+    fit(panel, innerWidth < 700 ? 90 : 16)
   }
   /** punch: the music drops for a beat first. */
   function say(text, mood = 'calm', act = 'idle', punch = false) {
