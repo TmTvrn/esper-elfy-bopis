@@ -39,11 +39,8 @@ export function createFloors(world) {
     },
     /** The thing that stands at a point, if it is one of those that can fall. */
     thing(l, x, z) {
-      let best = null
-      for (const b of world.breakables || [])
-        if (b.l === l && !b.down && Math.abs(b.x - x) < 6 && Math.abs(b.z - z) < 6 && inside(b, x, z, 0.16))
-          if (!best || b.w * b.d < best.w * best.d) best = b
-      return best
+      const near = world.breakables?.near?.(l, x, z, 0.16) || (world.breakables || []).filter(b => b.l === l && inside(b, x, z, 0.16))
+      return near.filter(b => !b.down).sort((a, b) => a.w * a.d - b.w * b.d)[0] || null
     },
   }
   return floors

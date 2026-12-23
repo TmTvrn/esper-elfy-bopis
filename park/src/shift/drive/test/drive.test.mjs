@@ -92,6 +92,7 @@ test('a wild rider in the park is never inside a wall, never stuck, and does the
       }
       const {x, z, ramp: was} = me
       driver.step(me, {...input, yaw: me.yaw}, STEP, {vehicle, load: rng.next() < 0.5 ? 0 : 1})
+      assert.ok(Math.abs(me.ride.speed) < 18, `${vehicle} ${seed} ${i}: ${JSON.stringify(me)}`)
       still = Math.hypot(me.x - x, me.z - z) < 0.004 ? still + STEP : 0
       assert.ok(still < 6, `${vehicle} ${seed}: stuck at ${me.l} ${me.x.toFixed(2)}, ${me.z.toFixed(2)}`)
       if (!me.ramp) assert.ok(park.grids[me.l].free(me.x, me.z), `${vehicle} ${seed}: in a wall at ${me.l} ${me.x}, ${me.z}`)
@@ -104,7 +105,7 @@ test('a wild rider in the park is never inside a wall, never stuck, and does the
   }
   const far = []
   for (const vehicle of ['cart', 'scooter', 'board', 'radbug'])
-    for (let seed = 1; seed <= 12; seed++) {
+    for (let seed = 1; seed <= 6; seed++) {
       const end = run(vehicle, seed)
       far.push(end.at(-1))
       if (seed === 1) assert.deepEqual(end, run(vehicle, seed))

@@ -17,7 +17,8 @@ export function createContacts(floors, tell) {
       v = ride.speed,
       s = Math.sin(ride.way) * v,
       c = Math.cos(ride.way) * v,
-      into = Math.max(hit.speed || 0, -(s * hit.nx + c * hit.nz))
+      straight = Math.max(0, -(s * hit.nx + c * hit.nz)),
+      into = Math.max(hit.speed || 0, straight)
     if (into > 0.6 && (free > WALLS.again || into > last * 1.7 + 1)) {
       const thing = floors.thing(me.l, hit.x - hit.nx * 0.1, hit.z - hit.nz * 0.1),
         at = turn(ride.heading, Math.atan2(hit.x - me.x, hit.z - me.z))
@@ -35,20 +36,27 @@ export function createContacts(floors, tell) {
     }
     if (into > 0.6) free = 0
     if (into <= 0) return
-    const kx = s + hit.nx * into,
-      kz = c + hit.nz * into,
+    const kx = s + hit.nx * straight,
+      kz = c + hit.nz * straight,
       along = Math.hypot(kx, kz) * Math.max(0.55, 1 - WALLS.scrape * into),
       headOn = hit.stuck || into > along * 1.9
     if (into > 1.5) {
       knock[0] = hit.nx * into * WALLS.bounce * (headOn ? 1.6 : 1)
       knock[1] = hit.nz * into * WALLS.bounce * (headOn ? 1.6 : 1)
     }
-    if (headOn) {
-      ride.speed = Math.sign(v) * Math.min(along, 1.2)
+    if (v < 0) {
+      // Backing into something swings the tail along it.
+      ride.speed = -Math.max(along, Math.min(-v, 0.6))
+      if (straight && along > 0.01) ride.heading = wrap(ride.heading + wrap(Math.atan2(-kx, -kz) - ride.way) * 0.15)
+      ride.way = ride.heading
+      ride.slip = 0
       return
     }
-    ride.speed = v < 0 ? -along : along
-    if (v < 0) return
+    if (headOn) {
+      ride.speed = Math.min(along, 1.2)
+      return
+    }
+    ride.speed = along
     ride.way = Math.atan2(kx, kz)
     ride.slip = clamp(wrap(ride.heading - ride.way), -1, 1)
   }

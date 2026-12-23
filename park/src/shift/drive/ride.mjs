@@ -166,6 +166,12 @@ export function roll(ride, input, yaw, dt, ctx, tell) {
   ride.brake = ease(ride.brake, v0 > 0.1 ? stop : 0, 0.05, dt)
   drifting(ride, input, want, stop, D, dt, tell)
 
+  if (v0 < 0) {
+    // backwards there is no sliding
+    ride.way = ride.heading
+    ride.slip = 0
+  }
+
   // ---- turning ----
   const s = ride.side,
     inward = ride.steer * s

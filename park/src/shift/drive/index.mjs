@@ -83,7 +83,12 @@ export function createDriver(world) {
   }
   /** On foot the ride only says how fast you go and where you face. */
   function afoot(me, ride) {
-    ride.speed = Math.hypot(me.vx, me.vz)
+    // Being squeezed out of a corner is not speed.
+    const v = Math.hypot(me.vx, me.vz),
+      real = Math.min(1, 6 / (v || 1))
+    me.vx *= real
+    me.vz *= real
+    ride.speed = v * real
     ride.heading = wrap(me.yaw + (ride.vehicle === 'cart' ? me.swing || 0 : 0))
     ride.way = ride.speed > 0.3 ? Math.atan2(me.vx, me.vz) : ride.heading
     ride.top = 5.33
@@ -185,7 +190,10 @@ export function createDriver(world) {
     }
     me.x = pose.x
     me.z = pose.z
-    if (ride.jam && !hit?.stuck && fit(grids[me.l], {...pose}, n.body) !== false) ride.jam = 0
+    if (ride.jam && !hit?.stuck) {
+      const q = {...pose}
+      if (fit(grids[me.l], q, n.body) !== false && Math.hypot(q.x - pose.x, q.z - pose.z) < 0.03) ride.jam = 0
+    }
     ride.pressed = !!hit && Math.abs(ride.speed) < 1.6
     if (!hit) return
     ride.heading = wrap(pose.heading)
