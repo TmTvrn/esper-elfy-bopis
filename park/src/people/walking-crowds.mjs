@@ -1,4 +1,4 @@
-// The crowd on the move. Walkers stroll along street paths in the people.mjs figures: one instanced model per people,
+// The crowd on the move. Walkers stroll along street paths in the traveller-figures.mjs people: one instanced model per people,
 // with the legs, arms and head driven in the shader, so a planted foot stays put and nothing is swapped between frames.
 //
 // How it stays tidy: every path is turned into closed one-way lanes (keep right; an open path loops back at its ends).
@@ -6,10 +6,10 @@
 // 1/30 s and drawn in between, so the result does not depend on the frame rate.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {geometry,define,place,PI,sin,cos,clamp} from '../core/prop-kit.mjs'
+import {geometry,define,PI,sin,cos,clamp} from '../core/prop-kit.mjs'
 import {every} from '../core/clock.mjs'
 import {passing} from '../motion/lantern-march.mjs'
-import {dresser,crowd,group} from './travellers.mjs'
+import {dresser} from './travellers.mjs'
 import {TINTS,STRIDE} from './traveller-figures.mjs'
 import {walkerMaterial} from './person-shaders.mjs'
 import {seededRandom} from '../core/random.mjs'
@@ -275,9 +275,6 @@ function reset(sim){
  for(const m of sim.people){m.phase=m.prevPhase=m.phase0}
 }
 every(t=>{let any=false;for(const s of sims)if(!s.frozen){update(s,t);any=true}if(any)flush()})
-// Draw calls used by walkers on a level, and a fingerprint of where everybody is (for checks).
-export const walkerDraws=level=>[...pools.values()].filter(p=>p.level===String(level)&&p.mesh).length
-export const snapshot=sim=>sim.groups.map(g=>[g.prev,g.s,g.turn,g.stopped?1:0])
 
 // How many walkers are within r metres, for the crowd's murmur.
 export function headcount(level,x,z,r){
@@ -286,16 +283,3 @@ export function headcount(level,x,z,r){
  return n
 }
 
-// ---- review sheet ----
-export function sheetMotion(){
- // six strips, west to east start, each the same street frozen at a later moment
- ;[0,.25,.5,.75,1,5].forEach((t,i)=>{
-   const z=i*4.2,sim=walkers({level:'0',y:0,path:[[-9,z],[9,z]],closed:false,n:22,seed:7,live:false});update(sim,t)
-   define('motion_mark',b=>{for(let x=-9;x<=9;x++)b.box(.04,.01,x%3?.25:.6,x,.005,0,{c:'#e2ac4f'})});place('motion_mark','0',0,0,z)
- })
- // a live loop with crew, and a standing crowd that breathes and looks about
- walkers({level:'0',path:[[14,0],[26,0],[26,10],[14,10]],n:40,seed:3});walkers({level:'0',path:[[17,3],[23,3],[23,7],[17,7]],n:8,seed:5,crew:true,width:.6})
- group('0',0,-14,4,0,'family',3);group('0',0,-14,8,0,{type:'watching',n:6},5);crowd('0',0,[{x:-12.5,z:2,pose:'sit'},{x:-13.6,z:2,pose:'stand'},{x:-15,z:2,pose:'carry'}],4)
- flush()
-}
-export const sheet=sheetMotion

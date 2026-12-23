@@ -103,4 +103,3 @@ const DIM=/^(yard|clock|paper|star|dig|crew|under)$/
 export function mapBack(b,k,mid,z){const f=EVENING[k];if(!f)return k==='orchard';const L=LANDS[k],p=brush(b,mid,z+.002,DIM.test(k));f(p,L)
  for(const s of [-1,1]){p.rect(0,s*(H-.011),2*W,.022,L.metal[0]);p.rect(s*(W-.011),0,.022,2*H,L.metal[0])}
  return true}
-export const mapScenes=Object.keys(EVENING)

@@ -1,8 +1,8 @@
 // Places the crowd: single people, and families, friends, pairs, queues and watchers. Models are built once and instanced.
 // Neighbours differ in species and in the tint of their cloaks.
-import {place,PI,tau,sin,cos,SOUTH,EAST,NORTH,WEST} from '../core/prop-kit.mjs'
+import {place,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {seededRandom} from '../core/random.mjs'
-import {CREW,GUEST_POSES,SPECIES,TINTS} from './traveller-figures.mjs'
+import {GUEST_POSES,SPECIES,TINTS} from './traveller-figures.mjs'
 export {SPECIES,TINTS,STRIDE} from './traveller-figures.mjs' // forward
 
 const luma=TINTS.map(h=>{const n=parseInt(h.slice(1),16);return .21*(n>>16)+.72*(n>>8&255)+.07*(n&255)})
@@ -59,29 +59,4 @@ export function group(level,y,x,z,ang,kind,seed=1){
      add(sin(a)*q,cos(a)*q,a+PI,pick(age==='child'?['look','look','stand']:['look','stand','stand','carry']),age)}
  }else throw Error('No group '+type)
  return out
-}
-
-// ---- review sheet ----
-export const sheet=K=>{
- const L='0',POSES=['stand','walk1','walk2','sit','look','carry','push']
- SPECIES.forEach(({key},r)=>{
-   POSES.forEach((pose,i)=>place(`guest_${key}_adult_${pose}`,L,i*1.3,0,r*2.1,0,1,TINTS[(r*5+i)%12]))
-   GUEST_POSES.child.forEach((pose,i)=>place(`guest_${key}_child_${pose}`,L,10+i*1.05,0,r*2.1,0,1,TINTS[(r*5+i+3)%12]))
- })
- // crew row, south of the guests
- let i=0;for(const [role,[,poses]] of Object.entries(CREW))for(const pose of poses)place(`crew_${role}_${pose}`,L,(i++)*1.4,0,-9)
- // a height post for scale
- K.define('people_post',b=>{b.cyl(.025,1.7,0,.85,0,{c:'#e8e0c8'});for(const h of [.45,1,1.5,1.7])b.box(.14,.02,.02,0,h,0,{c:'#ff8a32'})})
- place('people_post',L,-1.2,0,0);place('people_post',L,-1.2,0,-9)
- // the busy square, about 40 people in 12 x 12 m, centred on x 30, z 6
- group(L,0,26.5,8.5,SOUTH,'family',3);group(L,0,33,3.2,WEST,'family',8)
- group(L,0,33.8,11,SOUTH,{type:'queue',n:6},5);group(L,0,30,7,SOUTH,{type:'watching',n:7,r:2},11)
- group(L,0,26,3.4,SOUTH,'friends',4);group(L,0,35,7,SOUTH,'pair',6);group(L,0,29.5,10.8,EAST,'pair',9)
- const spots=[[24.8,6,EAST,'walk1'],[25.5,11.2,EAST,'walk2','child'],[28,1.2,EAST,'walk1'],[29,1.4,EAST,'walk2','child'],[31,.8,WEST,'walk2'],
-   [35.4,1.2,NORTH,'push'],[24.5,1.3,NORTH,'walk1'],[31.6,9.8,WEST,'walk1'],[24.6,9.6,SOUTH,'carry'],[35.6,9,SOUTH,'walk2'],[28,11.8,SOUTH,'stand']]
- crowd(L,0,spots.map(([x,z,ang,pose,age])=>({x,z,ang,pose,age})),21)
- K.define('people_statue',b=>{b.cyl(.5,.3,0,.15,0,{c:'#5d4a8c',n:8});b.ball(.45,0,1.25,0,{c:'#39d8e6',gem:true})});place('people_statue',L,30,0,7)
- K.define('people_bench',b=>{b.box(1.7,.1,.45,0,.4,0,{c:'#2a8f97',bevel:.02});for(const x of [-.7,.7])b.box(.1,.35,.38,x,.175,0,{c:'#e0a34a'})})
- place('people_bench',L,33,0,5.6);crowd(L,0,[{x:32.6,z:5.6,pose:'sit'},{x:33.4,z:5.6,pose:'sit',age:'child'}],31)
- place('crew_host_wave',L,27.5,0,5.4,0);place('crew_picker_push',L,31.5,0,3,EAST);place('crew_cleaner_mop',L,24.8,0,8,SOUTH)
 }

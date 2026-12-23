@@ -8,7 +8,7 @@ import {add,glowing,model} from '../../motion/machine-kit.mjs'
 import {hue} from './freight-paint.mjs'
 
 // One loop: west along the south side of Tide Way, up Spine Street, round at the top, back down and east again.
-export const TUG=[[33.6,9.97],[-39.3,9.97],[-40.6,11.4],[-43.2,11.5],[-43.8,12.4],[-43.8,36.6],[-45,37.8],[-47.1,38.2],[-47.1,53.3],[-46.35,54.1],[-45.6,53.3],
+const TUG=[[33.6,9.97],[-39.3,9.97],[-40.6,11.4],[-43.2,11.5],[-43.8,12.4],[-43.8,36.6],[-45,37.8],[-47.1,38.2],[-47.1,53.3],[-46.35,54.1],[-45.6,53.3],
  [-45.6,39.9],[-44.8,39.2],[-43.2,39.2],[-42.4,38.3],[-42.4,13],[-41.6,12.4],[-40,11.4],[-38.6,11.1],[33.6,11.1],[34.3,10.55]]
 export function runTuggers(moves){
  runNearCamera('tote tuggers','B',()=>{

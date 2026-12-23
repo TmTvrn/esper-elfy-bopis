@@ -7,7 +7,7 @@ import {add,at,model} from '../../motion/machine-kit.mjs'
 import {clearance,LAMPS,LAMP_Y,HOLD,CLEAR} from '../../building/freight-crossing.mjs'
 import {ease,hue} from './freight-paint.mjs'
 
-export const BED={x0:-60,x1:-46.4,z:77.3,y:.5}
+const BED={x0:-60,x1:-46.4,z:77.3,y:.5}
 export function runFreightDrop(moves){
  const track=moves.freight=clearance(moves.trains)
  // The two lamps: one bar each, seen from both sides, lying for hold and standing for lower.

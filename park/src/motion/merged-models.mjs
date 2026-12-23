@@ -85,7 +85,7 @@ export function finishLoop(){
  }
 }
 
-// The act on the hour (turn.mjs). since a spot was reached: strength 0..1 over len seconds, extra angle for whole turns, seconds.
+// The act on the hour (turn-of-the-tide.mjs). since a spot was reached: strength 0..1 over len seconds, extra angle for whole turns, seconds.
 export const act=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?0:smoothstep(0,1.2,s)*(1-smoothstep(len-1.8,len,s))}
 export const spin=(x,z,turns,len=12)=>{const s=since(x,z);return s<0||s>len?0:smoothstep(0,len,s)*turns*tau2}
 export const clock=(x,z,len=12)=>{const s=since(x,z);return s<0||s>len?-1:s}

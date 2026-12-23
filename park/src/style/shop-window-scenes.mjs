@@ -1,4 +1,4 @@
-// What stands in the shop windows of park/walls.mjs. Every land tells its own short stories, cut from paper and built small:
+// What stands in the shop windows of style/walls.mjs. Every land tells its own short stories, cut from paper and built small:
 // light papers at the back, darker ones towards the glass, one hero in the middle, and nobody sees the lamp.
 //   scene(b,land,n,{hw,y0,top,move})   n counts the windows of a land; from the fourth on a story goes on or changes color
 // hw is half the width inside the frame, y0 the stage, top the crown. Everything stays between z -.045 and -.28.

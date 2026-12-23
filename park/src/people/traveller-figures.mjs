@@ -507,8 +507,7 @@ function figure(b,sp,age,pose,uni){
 export const GUEST_POSES={adult:['stand','walk1','walk2','sit','look','carry','push','wave'],child:['stand','walk1','walk2','sit','look','tug']}
 for(const {key} of SPECIES)for(const age of ['adult','child'])for(const pose of GUEST_POSES[age])
  person(`guest_${key}_${age}_${pose}`,b=>figure(b,key,age,pose,false))
-export const CREW={picker:['finn',['stand','walk1','walk2','push','reach']],clerk:['frill',['serve','stand']],stocker:['shell',['kneel','lift','stand','push']],
+const CREW={picker:['finn',['stand','walk1','walk2','push','reach']],clerk:['frill',['serve','stand']],stocker:['shell',['kneel','lift','stand','push']],
  cleaner:['pod',['mop','stand']],host:['plume',['wave','stand']],driver:['trine',['sit']],technician:['peak',['reach','stand']]}
 for(const [role,[sp,poses]] of Object.entries(CREW))for(const pose of poses)
  person(`crew_${role}_${pose}`,b=>figure(b,sp,'adult',pose,true))
-export const CREW_ROLES=Object.fromEntries(Object.entries(CREW).map(([k,[sp,p]])=>[k,{species:sp,poses:p}]))

@@ -1,11 +1,11 @@
 // What a crew member works with: the pick cart, its totes, the scanner, two hands, the parcels and the FLASHFOLD stand.
 // Same kit as the park. The side the player sees is south (-z), so the cart's handle is there and hands reach in from there.
-import {define,place,mix,PI} from '../core/prop-kit.mjs'
+import {define,mix,PI} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 const CR=LANDS.crew,DARK='#1c1826',SLATE='#33425e',STEEL='#cfd6dd',STEEL2='#8a95a3',WHITE='#f7f5ee',CREAM='#fff1cf',GOLD='#f2bb4c'
 const ORANGE=CR.seat[0],ORANGE2=CR.seat[1],CYAN='#7ef3ff',GO='#7dff9a',WAIT='#ffd24a',CARD='#cf9f68',CARD2='#a87c4e',TAPE='#f3dfb0'
 export const TOTES=['#ffd257','#48cdb8','#ff8258','#b194f7']
-export const SKIN='#7f9ff0',PALM='#c4d6ff'
+const SKIN='#7f9ff0',PALM='#c4d6ff'
 const rod=(b,p,r,c,o={})=>b.bar(p,r,{c,n:6,smooth:false,...o})
 
 define('cart_pick',b=>{
@@ -101,9 +101,3 @@ define('flash_stand',b=>{
 })
 // The creature behind the veil: two eyes and the tips of its fingers.
 define('peeper',b=>{for(const s of[-1,1]){b.ball(.075,s*.12,0,0,{c:'#ffe9a0',n:14,glow:true,s:[1,.86,.6]});b.ball(.036,s*.112,.004,-.036,{c:'#24102e',n:10,s:[.62,1.3,.6]});for(let i=0;i<3;i++)b.bar([[s*(.3+i*.05),-.34,.03],[s*(.3+i*.05),-.24+i*.012,-.02],[s*(.3+i*.05),-.27,-.06]],.017,{c:'#6d3f9e',n:6})}},{ground:false})
-
-export const sheet=()=>{
- place('cart_pick','0',0,0,0,0);TOTES.forEach((_,i)=>place('tote_pick_'+i,'0',i%2?.14:-.14,.65,i<2?-.19:.19,0))
- place('cart_pick','0',1.3,0,0,2.4);place('hand_scan','0',2.4,1,0,0);place('hand_hold','0',2.8,1,0,0);place('hand_side','0',3.2,1,0,0);place('hand_bar','0',3.6,1,0,0);place('hand_scan','0',2.4,1.5,0,2.3);place('hand_hold','0',2.8,1.5,0,2.3)
- ;['parcel_ambient','parcel_chilled','parcel_frozen','carton_open'].forEach((n,i)=>place(n,'0',2.4+i*.45,.5,0,.3));place('flash_stand','0',5.6,0,0,0);place('peeper','0',4.1,1.2,0,0)
-}

@@ -7,7 +7,7 @@
 //   turnOn()      whether it is running
 //   since(x,z)    seconds since the wave passed that spot, or -1. A land's own hourly act reads it inside every():
 //                 a clock that strikes, a smile that lights up, a float that opens its eye. Keep acts under 20 seconds.
-// By itself it follows the boat that rises from the pool (moves-spring.mjs): first after 45 seconds, then every four minutes.
+// By itself it follows the boat that rises from the pool (spring-boats.mjs): first after 45 seconds, then every four minutes.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {every,time} from '../core/clock.mjs'
@@ -36,7 +36,7 @@ function build(){
 const M=new T.Matrix4(),q=new T.Quaternion(),P=new T.Vector3(),K=new T.Vector3(),up=new T.Vector3(0,1,0)
 
 let start=null,told=0,round=-1
-/** hold: the hours pass without it, for as long as the tour (film.mjs) is running. */
+/** hold: the hours pass without it, for as long as the tour (guest/film-tour.mjs) is running. */
 export const hours={hold:false}
 function pose(now){
  const r=(now-WAIT)*SPEED,k=smoothstep(WAIT-.6,WAIT+1.4,now)*(1-smoothstep(LAST-6,LAST-.5,now))

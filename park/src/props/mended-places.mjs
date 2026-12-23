@@ -35,7 +35,6 @@ function button(b,x,y,z,c,thread){
  b.cyl(.115,.035,x,y,z-.018,{c,rx:PI/2,n:12});b.ring(.1,.016,x,y,z-.036,{c:mix(c,'#ffffff',.35),n:12,m:4})
  for(const r of[PI/4,-PI/4])b.box(.125,.02,.014,x,y,z-.044,{c:thread,rz:r})
 }
-const blob=(n,rx,ry,wob=0,k=5)=>Array.from({length:n},(_,i)=>{const a=tau*i/n,r=1+wob*sin(k*a+.7);return[rx*r*cos(a),ry*r*sin(a)]})
 const plate=(w,h,cut)=>[[-w/2+cut,-h/2],[w/2-cut,-h/2],[w/2,-h/2+cut],[w/2,h/2-cut],[w/2-cut,h/2],[-w/2+cut,h/2],[-w/2,h/2-cut],[-w/2,-h/2+cut]]
 const rope=(b,x,y,z,w,d,c,n=4)=>{for(let i=0;i<n;i++)b.box(w,.032,d,x,y+(i-(n-1)/2)*.037,z,{c:i%2?c:mix(c,'#000000',.18),rz:.05})}
 

@@ -9,7 +9,7 @@ import {ease,hue} from './freight-paint.mjs'
 
 // Each door is found by looking at the wall in front of it, and gets two glazed leaves. Behind the glass the car runs
 // up and down the shaft; when it stops here the leaves slide apart on a lit car with its riders or its load.
-export const DOORS=[
+const DOORS=[
  // [level, x, north, way the door looks (0 south, 1 east, 2 north, 3 west), width, height, kind]
  ...['0','1','2'].flatMap(l=>[[l,-20.6,28,1,1.66,2.55,'guest'],[l,20.6,28,3,1.66,2.55,'guest'],[l,0,48.6,0,1.66,2.55,'guest']]),
  ['0',-50.1,59.8,2,2.2,2.6,'freight'],['0',-46.3,59.8,2,2.2,2.6,'freight'],

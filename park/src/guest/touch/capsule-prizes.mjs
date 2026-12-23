@@ -1,5 +1,4 @@
 // Twenty-four tiny prizes, about 12 cm, standing on y=0. The passport remembers them by their place in this list: add at the end only.
-import * as T from 'three'
 import {P,INK} from './touch-models.mjs'
 
 const ring=(b,r,t,y,c,o={})=>b.ring(r,t,0,y,0,{c,m:4,n:10,...o})

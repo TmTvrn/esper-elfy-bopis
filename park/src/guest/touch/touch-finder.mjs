@@ -1,6 +1,5 @@
 // Finds what a visitor can touch: reads every built prop batch once, then answers with the nearest thing ahead.
 import * as T from 'three'
-import {FIGURES} from '../../../assets/figures.bin.mjs'
 import {insidePolygon} from '../../core/polygon.mjs'
 import {touchables} from '../../core/touchables.mjs'
 import {FAMILIES,SEATS,NAMES,figureSlug} from './touch-kinds.mjs'

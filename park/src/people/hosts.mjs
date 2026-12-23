@@ -14,7 +14,7 @@ const INK='#171522'
 
 
 // [land, level, x, north, way they look (0 south), kind, name, line]
-export const HOSTS=[
+const HOSTS=[
  ['pipe','0',-19.4,24,1,'fitter','Pipe fitter','One more turn and the goo behaves.'],
  ['tide','0',-32.6,44.4,0,'keeper','Lagoon keeper','I skim the lagoon so the lights can see themselves.'],
  ['orchard','0',30,26,3,'steward','Tumble steward','Shoes off, hops on. I will watch the hoop.'],
