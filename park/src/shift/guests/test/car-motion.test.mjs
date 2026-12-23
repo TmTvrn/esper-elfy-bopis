@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createCar, stepCar} from '../car-motion.mjs'
+import {createCar, stepCar, spring} from '../car-motion.mjs'
 
 const run = (cars, seconds, people = []) => {
   let nearest = Infinity
@@ -40,4 +40,17 @@ test('a car waits for somebody standing in its way', () => {
   assert.ok(c.z > 25 && c.speed < 0.05)
   run([c], 14)
   assert.equal(c.stage, 'parked')
+})
+
+test('a long frame does not throw the body off its springs', () => {
+  const s = spring(130, 7)
+  s.v = 0.25
+  for (let i = 0; i < 40; i++) s.step(0, 0.5)
+  assert.ok(Math.abs(s.x) < 0.05)
+})
+
+test('a frame of no length leaves the body in one piece', () => {
+  const car = createCar({x: -77.5, z: 6})
+  for (const dt of [0, 1 / 60, 0, 1 / 60]) stepCar(car, dt)
+  for (const k of ['pitch', 'roll', 'heave', 'slide']) assert.ok(Number.isFinite(car[k].x), k)
 })

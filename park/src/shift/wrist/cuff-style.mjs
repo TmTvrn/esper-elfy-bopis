@@ -68,7 +68,7 @@ export const cuffCss = `
 
 .page.map{margin:calc(-10*var(--u)) calc(-14*var(--u)) calc(-40*var(--u)) 0}
 .m-floors{position:absolute;left:calc(-4*var(--u));top:calc(20*var(--u));z-index:1;display:grid}
-.dew .m-floor{display:flex;align-items:center;gap:calc(10*var(--u));margin-bottom:calc(-13*var(--u));z-index:calc(9 - var(--i));transition:transform var(--pop);padding-right:calc(12*var(--u));font:600 calc(17*var(--t)) Fredoka,system-ui;min-height:calc(max(44px,54*var(--u)))}
+.dew .m-floor{display:flex;align-items:center;gap:calc(10*var(--u));margin-bottom:calc(-2*var(--u));z-index:calc(9 - var(--i));transition:transform var(--pop);padding-right:calc(12*var(--u));font:600 calc(17*var(--t)) Fredoka,system-ui;min-height:calc(max(44px,54*var(--u)))}
 .m-floor svg{width:calc(112*var(--u));height:calc(50*var(--u));overflow:visible}.m-floor .top{fill:var(--b);stroke:var(--rim-b);stroke-width:2}.m-floor .edge{fill:var(--rim-b);fill-opacity:.7}.m-floor .wet{fill:#fff;fill-opacity:.8}
 .m-floor span{opacity:.75}.m-floor[aria-pressed=true]{transform:translateX(calc(20*var(--u))) scale(1.08)}.m-floor[aria-pressed=true] span{opacity:1}.m-floor[aria-pressed=true] .top{fill:#ffd666;stroke:#d9780c}.m-floor[aria-pressed=true] .edge{fill:#d9780c}
 .m-floor i{font:700 calc(13*var(--t))/1.45 Fredoka,system-ui;min-width:1.5em;text-align:center;border-radius:1em;background:#ffb52e;color:#3d1e00}.m-floor i:empty{display:none}

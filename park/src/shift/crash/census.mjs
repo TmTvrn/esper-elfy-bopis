@@ -89,7 +89,8 @@ export function createCensus({scene, ctx, list, levels}) {
         }
       }
       if (!best) continue
-      if (long < Math.max(best.w, best.d) + 0.6) found.get(best).copies.push([o, i])
+      // a prop is one model, and a tree is wider than its pot
+      if (long < Math.max(best.w, best.d) + (best.what === 'prop' ? 1.7 : 0.6)) found.get(best).copies.push([o, i])
       else if (best.of > 1 && Math.min(x1 - x0, z1 - z0) < 1.2) runs.get(best.run).copies.push([o, i])
       return
     }
