@@ -1,5 +1,6 @@
 // After a day: the creature waits for the number with you, the number rolls up, and then the facts come one by one, good ones first.
 import {openScreen, make, pane, pod, button, createFace, numeral, icon, badge, voice, addCss, calm, everyFrame} from './kit.mjs'
+import {gift} from '../guests/gifts.mjs'
 
 const css = `
 .dw-result{display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 34% 40%,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--deep) 74%,transparent) 78%)}
@@ -44,12 +45,12 @@ export function openResult(s, choices, {hour = 19.3} = {}) {
       s.lost ? ['gone', 'Went home without', String(s.lost)] : null,
       s.bumped ? ['alert', 'People you ran into', String(s.bumped)] : null,
       ['race', 'You covered', `${(s.metres / 1000).toFixed(1)} km`],
-      s.bill ? ['shelf', 'Broken things', `${s.bill}`] : null,
+      s.bill ? ['shelf', 'Damage bill', `${s.bill}`] : null,
       s.spree != null && !s.relaxed ? ['spree', 'Earned for the spree', `+${s.spree} s`] : null,
     ].filter(Boolean),
     notes = [
       s.earned && {html: `${icon(s.earned.kind === 'key' ? 'key' : 'gift')}<b>You earned ${s.earned.name || 'something'}</b>`},
-      ...(s.gifts || []).map(g => ({html: `${icon('gift')}<span></span>`, words: `A present: ${g.name}`})),
+      ...(s.gifts || []).map(g => ({html: `${icon('gift')}<span></span>`, words: `A present: ${gift(g)?.name || 'something nice'}`})),
       s.cleared && {html: `${icon('star')}<span>One write-up torn up. Well earned.</span>`},
     ].filter(Boolean)
   const moments = (s.moments || []).map((m, i) => {
