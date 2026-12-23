@@ -5,11 +5,13 @@ import {createSpring} from './spring.mjs'
 
 /** For each vehicle: how far above standing the eyes are, how far behind the middle at speed, and how far the look is lowered. */
 export const SEATS = {
-  cart: {up: 0.08, back: 0.36, down: 0.085},
+  cart: {up: 0.1, back: 0.36, down: 0.1},
   scooter: {up: 0.12, back: 0.3, down: 0.09},
-  board: {up: -0.22, back: 0.42, down: 0.13},
-  radbug: {sit: 1.36, back: 0.3, down: 0.04},
+  board: {up: -0.2, back: 0.42, down: 0.2},
+  radbug: {sit: 1.47, back: 0.3, down: 0.04},
 }
+/** Pushing on foot you stand a little back and tall, to see what is in the cart. At a shelf that goes away. */
+const PUSH = {up: 0.07, back: 0.24}
 const VIEW = {
   speed: 11, // degrees the view opens at the top speed
   boost: 8, // and at a full boost
@@ -30,6 +32,7 @@ export function createRideCamera(kit) {
     roll = 0,
     lag = 0,
     seat = 0,
+    push = 0,
     seatOf = null
   const jolt = createSpring(90, 13),
     pitch = createSpring(150, 17),
@@ -76,6 +79,12 @@ export function createRideCamera(kit) {
       pitch.step(r.on ? -Math.max(0, r.squeeze) * VIEW.dip * k : 0, dt)
       surge.step(0, dt)
       bump.step(0, dt)
+      push = ease(push, day.cart.held && !r.on && !(kit.stage.player.aside > 0.05) ? 1 : 0, 6, dt)
+      if (push > 0.002) {
+        cam.position.x -= Math.sin(p.heading) * PUSH.back * push
+        cam.position.z += Math.cos(p.heading) * PUSH.back * push
+        cam.position.y += PUSH.up * push
+      }
       if (!seat && Math.abs(roll) + Math.abs(lag) + Math.abs(pitch.at) + Math.abs(surge.at) < 1e-4) return
       const s = seatOf || SEATS.cart,
         moving = smooth(Math.abs(r.speed) / 3.5),

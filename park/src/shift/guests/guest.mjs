@@ -5,7 +5,8 @@ import {POSES} from './poses.mjs'
 import {balloon, moodBadge, drop} from './balloons.mjs'
 
 const NEAR = 9, // meters within which words are worth reading
-  FACE_ENOUGH = 3.2 // and nearer than this the face says it all
+  FACE_ENOUGH = 3.2, // and nearer than this the face says it all
+  FACE_PARTS = 11 // beyond this the lids and mouths are too small to see, and the badge says the mood
 const angle = a => Math.atan2(Math.sin(a), Math.cos(a))
 const hand = new T.Vector3()
 
@@ -140,6 +141,7 @@ export function createGuest({species, tint, still = false}) {
       // one thing over a head at a time: the badge for reading from far off, words for reading up close
       const far = eye ? Math.hypot(eye.x - group.position.x, eye.z - group.position.z) : 99,
         size = Math.min(1.5, Math.max(0.62, far / 6))
+      puppet.face.group.visible = far < FACE_PARTS
       if (words) {
         wordsFor -= dt
         words.born += dt

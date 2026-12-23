@@ -139,7 +139,8 @@ define(
   b => {
     for (const s of [-1, 1]) b.chamfer(0.009, 0.1, 0.036, s * 0.036, 0.03, -0.004, {c: STEEL, r: 0.003})
     b.chamfer(0.084, 0.02, 0.05, 0, 0.085, 0, {c: STEEL, r: 0.006})
-    b.cyl(0.022, 0.03, 0, 0.1, 0, {c: DARK, n: 12})
+    b.cyl(0.02, 0.12, 0, 0.14, 0, {c: DARK, n: 12})
+    for (let i = 0; i < 4; i++) b.ring(0.027, 0.006, 0, 0.108 + i * 0.016, 0, {c: ORANGE, rx: PI / 2, n: 14, m: 5}) // its spring
   },
   {ground: false},
 )
@@ -161,7 +162,22 @@ define(
 )
 
 const CORNERS = {fl: [-1, -1], fr: [1, -1], bl: [-1, 1], br: [1, 1]} // three.js: x right, z back
-export const CHARGE_COLORS = ['#fff3c8', '#5fe9ff', '#ffc53d', '#ff6a4d']
+export const CHARGE_COLORS = ['#fff3c8', '#19d3ff', '#ffb000', '#ff4a2e']
+
+/** Where the charge runs: from the nose along the rails and up to the bar. */
+export const CART_GLOW = [-1, 1].map(s => [
+  [0, 0.905, -0.448],
+  [s * 0.2, 0.9, -0.44],
+  [s * 0.296, 0.898, -0.36],
+  [s * 0.302, 0.898, -0.1],
+  [s * 0.298, 0.88, 0.34],
+  [s * 0.3, 0.94, 0.44],
+  [s * 0.275, 1.02, 0.482],
+  [s * 0.2, 1.045, 0.49],
+  [s * 0.085, 1.046, 0.492],
+])
+/** How high the body rides on its springs. */
+export const REST = 0.045
 
 /**
  * The cart as a group whose parts move by themselves. In userData:
