@@ -121,3 +121,5 @@ function frame(now) {
 }
 requestAnimationFrame(frame)
 window.lab = stage || {guests, cam}
+window.scene = scene
+window.drawn = () => (renderer.render(scene, cam), {calls: renderer.info.render.calls, tris: renderer.info.render.triangles})
