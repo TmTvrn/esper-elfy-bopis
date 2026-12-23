@@ -5,7 +5,7 @@ import {ctx} from '../model.mjs'
 import {solid,place,geometry,mix,clamp,PI,tau,sin,cos} from './kit.mjs'
 import {OUT} from './props-out.mjs'
 import {ribbon} from './water.mjs'
-import {ledges,BEHIND_DOCK} from './yardrock.mjs'
+import {ledges,BEHIND_DOCK,FAR} from './yardrock.mjs'
 
 const ROOF=19.67, GROUND=-.35, DIP=.11
 const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
@@ -237,7 +237,7 @@ export function mountain(){
    const P=c.q.map((p,k)=>[p.x,c.top[k],p.z]),low=c.q.map(p=>[p.x,c.B,p.z]),s=i*97+j
    if((i+j)%2){m.tri(P[0],P[1],P[2],s);m.tri(P[0],P[2],P[3],s+.5)}else{m.tri(P[0],P[1],P[3],s);m.tri(P[1],P[2],P[3],s+.5)}
    if(WORN.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d)){const h=(a,b,c,k)=>wear(m,P[a],P[b],P[c],k);if((i+j)%2){h(0,1,2,s);h(0,2,3,s+.5)}else{h(0,1,3,s);h(1,2,3,s+.5)}}
-   if(BEHIND_DOCK(x,z)){const t=(i+j)%2?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];for(const [a,b,c] of t)ledges(m,P[a],P[b],P[c])}
+   if(BEHIND_DOCK(x,z)||FAR(x,z)){const t=(i+j)%2?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];for(const [a,b,c] of t)ledges(m,P[a],P[b],P[c],FAR(x,z)?{at:x,deep:.55,spring:false}:undefined)}
    if(c.hung){m.put(low[0],low[3],low[2],'#3a2760');m.put(low[0],low[2],low[1],'#432a66')}
    // Close the sides wherever the neighbour does not carry on at the same footing.
    for(const [di,dj,a,b] of [[0,-1,0,1],[1,0,1,2],[0,1,2,3],[-1,0,3,0]]){
@@ -266,7 +266,7 @@ export function mountain(){
  }
  rill(chunk.north,cells,xs,zs,[-70,118],Math.PI*.9,'dock');rill(chunk.far,cells,xs,zs,[80,30],-Math.PI/2,'rail')
  for(const [k,m] of Object.entries(chunk))m.mesh('Mountain · '+k)
- rockTop=(x,z)=>{let i=xs.findIndex(v=>v>x)-1,j=zs.findIndex(v=>v>z)-1;const c=cells[i]?.[j];return c?c.top.reduce((a,b)=>a+b)/4:null}
+ rockTop=(x,z,ground)=>{let i=xs.findIndex(v=>v>x)-1,j=zs.findIndex(v=>v>z)-1;const c=cells[i]?.[j];return c&&!(ground&&c.B>1)?c.top.reduce((a,b)=>a+b)/4:null} // ground: only rock that stands on it, not a lip hanging over a front
  dress(cells,xs,zs);sods()
 }
 // Kit pieces set on the finished mesh: crags against walls and faces, vines off the lips, life on the ledges.

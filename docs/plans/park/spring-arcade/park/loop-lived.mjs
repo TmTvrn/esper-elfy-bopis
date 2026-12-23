@@ -28,7 +28,7 @@ export function loopLived(){metal('clock');
   worn(b,line([-16.8,2.2],[-16.7,10.2],10),.8,'#5a2618',22);worn(b,line([-13.4,9.2],[-16.6,8.4],5),.9,'#5a2618',23);worn(b,line([-18.8,12.75],[-16,12.75],5),.4,'#5a2430',24)
   worn(b,line([31.4,33.4],[31.4,37.2],6),.9,'#9a72b8',7);worn(b,arc(22.6,18.7,3.35,PI*.7,PI*1.3,12),.5,'#9a72b8',8);worn(b,line([31,19.7],[35.8,19.7],8),.55,'#9a72b8',9)
   // Market: today's pot on an easel, and a cup and a scarf on the bench by the portholes
-  b.at(-15.45,TOP,12.95,PI,()=>{for(const s of [-1,1])b.bar([[s*.36,0,-.14],[s*.26,1.45,.06]],.03,{c:WOOD,n:5});b.bar([[0,0,.42],[0,1.35,.08]],.025,{c:WOOD2,n:5});b.box(.74,.92,.04,0,.92,-.03,{c:['#1c3530','#2b4f48'],rx:-.13});b.box(.82,.05,.08,0,.45,-.1,{c:WOOD})
+  b.at(-13.15,TOP,12.75,PI,()=>{for(const s of [-1,1])b.bar([[s*.36,0,-.14],[s*.26,1.45,.06]],.03,{c:WOOD,n:5});b.bar([[0,0,.42],[0,1.35,.08]],.025,{c:WOOD2,n:5});b.box(.74,.92,.04,0,.92,-.03,{c:['#1c3530','#2b4f48'],rx:-.13});b.box(.82,.05,.08,0,.45,-.1,{c:WOOD})
    b.lathe([[.1,0],[.17,.05],[.18,.14],[.15,.17]],0,.72,-.09,{n:9,c:['#d2573a','#ffa35c'],s:[1,1,.3]});for(let i=0;i<3;i++)b.bar([[-.1+i*.1,.95,-.09],[-.13+i*.1,1.03,-.1],[-.08+i*.1,1.12,-.11]],.009,{c:CREAM,n:4});for(let i=0;i<2;i++)b.box(.4-.12*i,.025,.01,0,.62-.07*i,-.11,{c:CREAM});b.ball(.025,.3,.5,-.13,{c:CREAM,detail:0})})
   cup(b,-28.3,TOP+.5,24.25,'#56d6b4');scarf(b,-27.0,TOP+.96,24.52,'#f7a35c',.5)
   // Clockwork Row: the mender's bench. A toy with its back open, tags on the mended ones, spectacles, tea.

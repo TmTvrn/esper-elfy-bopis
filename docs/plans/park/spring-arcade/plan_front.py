@@ -167,7 +167,7 @@ def little():
     P('bench','star',17.9,8.42,NORTH)
     for x,z in ((15.9,9.6),(19.9,9.6),(11.2,10.2),(23.4,11.6)):P('pendant','star',x,z,y=5.1)
     for x in (-30.2,-25.4,-15.8,-10.6):P('pendant','star',x,10.6,y=4.5)
-    for x in (-24.0,-19.4,-15.6):P('pendant','tide',x,40.3,y=4.3)
+    for x in (-24.0,-19.4):P('pendant','tide',x,40.3,y=4.3)     # the pendulum of park/big-tick.mjs swings at x -15.5
     for x,z in ((6.0,2.6),(6.0,5.2),(11,2.6),(11,5.2)):P('pendant','star',x,z,y=4.6)
     # Pipe Row
     P('lamp','pipe',-20.75,18.2);P('lamp','pipe',-20.3,34.6);P('lamp','pipe',-14.9,37.4)
@@ -226,7 +226,7 @@ def grin():
     signs.append(dict(kind='hang',land='midway',level='G',x=-23.45,y=2.45,z=71.0,ang=-pi/2,drop=.3,lines=[dict(text='Side door',arrow=0,icon='exit')]))
 def tryits():
     """Something to try in every room that had nothing (park/tryit.mjs): a stand with a rail to lean on beside it."""
-    for key,level,x,z,ang in (('post','0',-16.1,11.8,0),('collect','0',3.6,2.6,pi/2),('ink','0',17.4,60.8,-pi/2),('game','0',-2.97,78.9,pi),('cycle','0',17.6,74.9,pi),('canyon','0',27.6,74.9,pi),('skiff','0',27.4,56.6,pi),('skyway','0',32.8,50.6,0),('grin','G',-21.4,62.2,-pi/2),('canteen','1',-13.9,6.0,-pi/2),('dining','1',-13.1,3.8,pi/2),('listen','1',-8.0,60.8,-pi/2),('vault','1',6.2,48.8,pi/2),('midway','1',38,28.6,0),('cove','1',-26.2,34.6,0),('opal','2',-9.7,4.8,-pi/2),('orchard','2',33,35.4,pi),('stage','1',26.8,45.05,pi),('quiet','2',-24.7,11.6,0),('nook','1',13.6,58.8,pi/2)):
+    for key,level,x,z,ang in (('post','0',-16.1,11.8,0),('collect','0',3.6,2.6,pi/2),('ink','0',17.4,60.8,-pi/2),('game','0',-2.97,78.9,pi),('cycle','0',17.6,74.9,pi),('canyon','0',27.6,74.9,pi),('skiff','0',27.4,56.6,pi),('skyway','0',32.8,50.6,0),('grin','G',-21.4,62.2,-pi/2),('canteen','1',-13.9,6.0,-pi/2),('dining','1',-13.1,3.8,pi/2),('listen','1',-7.5,61.8,-pi/2),('vault','1',6.2,48.8,pi/2),('midway','1',38,28.6,0),('cove','1',-26.2,34.6,0),('opal','2',-9.55,4.8,-pi/2),('orchard','2',33,35.4,pi),('stage','1',26.8,45.05,pi),('quiet','2',-25.2,12.35,0),('nook','1',13.85,59.05,pi)):
         put('try',key,level,x,z,ang)
     put('trytop','help','0',4.95,5.35,pi/2)
 def wayfinding():

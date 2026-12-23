@@ -2,6 +2,7 @@
 // the trim change with the land. Part 2 is the crew's tools and the stock flow, one design each in crew and under colours.
 import {define,place,mix,PI,tau,sin,cos} from './kit.mjs'
 import {LANDS} from './lands.mjs'
+import {mapBack} from './map-backs.mjs'
 
 // ---------- shared colours
 const BODY='#e9e1d0', BODY2='#c9bfae', BASE='#342d44', DARK='#1c1826', STEEL='#b7bfc7', STEEL2='#77818e'
@@ -189,8 +190,8 @@ function map(k){const L=LANDS[k],FRAME=shade(L.wall[1]),BACK=shade(L.wall[0]);de
  const {w,h,y}=MAP_PANEL
  face(b,w,h,0,y,-.037,'#2b2740')
  rear(b,1.34,1.12,0,1.56,.037,BACK)
- // the back is seen too: the land's crest, large, in a ring of its metal
- b.ring(.3,.018,0,1.46,.055,{c:L.metal[0],m:4,n:24});crest(b,k,0,1.31,.07,1.15,PI)
+ // the back is seen too: an evening in this land (map-backs.mjs), or its crest in a ring of its metal
+ if(!mapBack(b,k,1.56,.037)){b.ring(.3,.018,0,1.46,.055,{c:L.metal[0],m:4,n:24});crest(b,k,0,1.31,.07,1.15,PI)}
  for(const s of[-1,1]){C(b,w+.07,.035,.04,0,y+s*(h/2+.018),-.045,L.metal[0],{r:.008});C(b,.035,h,.04,s*(w/2+.018),y,-.045,L.metal[0],{r:.008})}
  C(b,1.6,.15,.1,0,2.31,0,L.seat[0],{r:.035});face(b,1.3,.025,0,2.31,-.052,L.metal[0])
  // tactile rail: sloped desk with a raised plan on it and a braille strip

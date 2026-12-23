@@ -4,6 +4,7 @@ import * as T from 'three'
 import {ctx,V} from '../model.mjs'
 import {fit} from './walls.mjs'
 import {board} from './signage.mjs'
+import {mover} from './loop-kit.mjs'
 import {every} from './clock.mjs'
 import {mix,PI,tau,sin,cos} from './kit.mjs'
 const E_=PI/2,W_=-PI/2,INK='#1c1826',NAVY='#2c4560',PLUM='#4a2358',PLUM2='#7c3683',CREAM='#fff4dc',WOOD='#c08a5a',WOOD2='#7c4a30',MINT='#a2ffce',SAGE='#7cc09b',MOSS='#3f7a68',PEACH='#ffb98a',ORG='#ff9a52',POP='#ffd54a',PINK='#ff7aa8',LILAC='#8b78c8',TEAL='#168894',SKY='#7fd0e6',WARM='#ffe4a6',STEEL='#b9c7bd'
@@ -46,7 +47,7 @@ export function crewGames({level='1',y=0}){
    for(const s of[-1,1])b.lathe([[.42,0],[.36,.08],[.16,.2],[.14,.5],[.36,.68]],s*.72,0,0,{c:[INK,PLUM2],n:10})
    b.slab(round(2.6,1.42,.4,6),.2,0,.76,0,{c:[TEAL,'#0d4a54'],rx:-PI/2,bevel:.03});b.slab(round(2.36,1.18,.3,6),.02,0,.885,0,{c:'#e9fbff',glow:true,rx:-PI/2})
    const rim=round(2.52,1.34,.36,6).map(([u,v])=>[u,.93,v]);b.bar(rim,.06,{c:[ORG,POP],n:7,closed:true,seg:48})
-   b.box(.03,.006,1.16,0,.9,0,{c:PINK,glow:true});b.ring(.26,.012,0,.9,0,{c:PINK,glow:true,rx:PI/2,n:20,m:3});for(const s of[-1,1]){b.ring(.3,.012,s*1.1,.9,0,{c:TEAL,glow:true,rx:PI/2,n:20,m:3});b.box(.05,.09,.42,s*1.26,.93,0,{c:INK});b.lathe([[.095,0],[.09,.03],[.03,.045],[.034,.1]],s*.92,.9,s*.14,{c:[PINK,ORG][s>0?1:0],n:12})}
+   b.box(.03,.006,1.16,0,.9,0,{c:PINK,glow:true});b.ring(.26,.012,0,.9,0,{c:PINK,glow:true,rx:PI/2,n:20,m:3});for(const s of[-1,1]){b.ring(.3,.012,s*1.1,.9,0,{c:TEAL,glow:true,rx:PI/2,n:20,m:3});b.box(.05,.09,.42,s*1.26,.93,0,{c:INK})}
    // the lamp over it counts the goals
    for(const s of[-1,1])b.cyl(.012,2.6,s*.8,3.95,0,{c:INK,n:4});full(b,round(2.0,.42,.2),.34,0,2.6,0,{c:[PLUM,PLUM2],bevel:.03});b.box(1.7,.03,.26,0,2.375,0,{c:WARM,glow:true})
   })
@@ -97,7 +98,10 @@ export function crewGames({level='1',y=0}){
  // the puck, and one breath of light rising out of each bell
  const m=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial(),19),o=new T.Object3D(),q=new T.Color(),tri=(v,p)=>{const k=((v/p)%2+2)%2;return k<1?k*2-1:3-k*2};m.name='games room';m.userData.plan=true;m.frustumCulled=false
  for(let i=0;i<19;i++)m.setColorAt(i,q.set(i?SET[i%8]:'#ff4f7a'));ctx.group('walls'+level).add(m)
- every(t=>{o.position.copy(V(HX+.98*tri(t+.7,1.15),y+.915,HZ+.42*tri(t+.3,.83)));o.scale.set(.075,.02,.075);o.updateMatrix();m.setMatrixAt(0,o.matrix)
+ // the two strikers slide over to where the puck arrives, so it turns on them and never runs through
+ const puckX=t=>.74*tri(t+.7,1.15),puckZ=t=>.42*tri(t+.3,.83)
+ for(const [i,s] of[-1,1].entries())mover('games room · striker '+i,'walls'+level,[HX+s*.92,y+.9,HZ+s*.14],b=>b.lathe([[.095,0],[.09,.03],[.03,.045],[.034,.1]],0,0,0,{c:[PINK,ORG][i],n:12}),(o,t)=>{const w=Math.min(1,Math.max(0,.5+s*puckX(t)/1.48)),z=Math.max(-.36,Math.min(.36,puckZ(t)));o.position.z=-(HZ+s*.14+(z-s*.14)*w*w*(3-2*w))})
+ every(t=>{o.position.copy(V(HX+puckX(t),y+.915,HZ+puckZ(t)));o.scale.set(.075,.02,.075);o.updateMatrix();m.setMatrixAt(0,o.matrix)
   for(let i=1;i<19;i++){const n=i%9,s=((t*.32+rnd(i))%1+1)%1,u=(n-4)/4;o.position.copy(V(-65.25+.62+.12*sin(t+i),y+.28+2.0+.62*(1-Math.abs(u))+s*.95,49.2+u*1.12+.08*sin(t*1.4+i)));o.scale.setScalar(.055*sin(PI*s));o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.instanceMatrix.needsUpdate=true})(0)
 }
 export const BEANS=[[-61.75,48.25,-1.95],[-61.35,49.3,-1.6],[-61.75,50.4,-1.2],[-62.6,47.35,-2.3]]
@@ -138,7 +142,7 @@ export function crewTea({level='1',y=0}){
   b.at(-51.46,0,15.185,E_,()=>{for(let i=0;i<4;i++){const u=-.81+i*.54,c=[MOSS,'#2f8f92',MOSS,'#2f8f92'][i];b.slab([[-.22,-.3],[.22,-.3],...Array.from({length:7},(_,k)=>[.22*cos(PI*k/6),.08+.2*sin(PI*k/6)])],.04,u,.42,0,{c:[mix(c,INK,.25),c],bevel:.012});b.ball(.032,u+(i%2?-.13:.13),.44,-.05,{c:POP,detail:0});b.slab([[0,.09],[.05,0],[0,-.09],[-.05,0]],.012,u,.56,-.035,{c:PEACH})}for(let i=0;i<9;i++)b.box(.225,.1,.02,-.96+i*.24,.8,-.01,{c:[PEACH,CREAM,'#3fb0ac'][i%3]})})
  },'crew',level,0,y,0,0,false)
  const o=new T.Object3D(),m=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:'#fff4e2',transparent:true,opacity:.34,depthWrite:false}),10);m.name='kettle steam';m.userData.plan=true;m.frustumCulled=false;ctx.group('walls'+level).add(m)
- every(t=>{for(let i=0;i<10;i++){const s=((t*.35+i*.2)%1+1)%1,k=i%2;o.position.copy(V(-48.87-(k?.49:-.05)+.05*sin(t*1.7+i)-.1*s,y+1.3+s*.55,11.95+(k?-.05:.1)));o.scale.setScalar(.03+.07*s*(1.3-s));o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.instanceMatrix.needsUpdate=true})(0)
+ every(t=>{for(let i=0;i<10;i++){const s=((t*.35+i*.2)%1+1)%1,k=i%2;o.position.copy(V(-48.87-(k?.49:-.05)+.05*sin(t*1.7+i)-.1*s,y+1.3+s*.55,11.95+(k?-.05:.1)));o.scale.setScalar((.03+.07*s*(1.3-s))*Math.min(1,s*7,(1-s)*4));o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.instanceMatrix.needsUpdate=true})(0)
 }
 
 // ---- three break corners ----------------------------------------------------------------------------------------------

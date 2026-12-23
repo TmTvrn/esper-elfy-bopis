@@ -1,6 +1,7 @@
 // Three lands you know from a postage stamp, by one large shape each: a drop of ink caught on a paper moon (Ink Arcade), a game
 // piece as tall as the room that leans over the table to throw (Game Night), a signal keeper with folded arms over the turntable
 // (the Switchyard). And upstairs in the Collectors' Quarter, a collectible that has outgrown its box. Also the type cabinet behind the press, and the three plants to remember. Places stand in plan_north.py.
+import * as T from 'three'
 import {LANDS} from './lands.mjs'
 import {ctx} from '../model.mjs'
 import {define,mix,PI,tau,sin,cos} from './kit.mjs'
@@ -91,6 +92,9 @@ function outgrown(b,x,z,ang,out,k=1){
   b.ball(.64,0,.92,-.12,{c:[SKIN2,SKIN],detail:1,s:[.96,1.06,.92]});b.ball(.4,0,.88,-.46,{c:[mix(BELLY,SKIN2,.25),BELLY],detail:2,s:[1,1.2,.72]})
   // four ruby stones down the front, the mark of the set
   for(let i=0;i<4;i++)b.ball(.075-.008*i,0,1.2-i*.19,-.725-.03*sin(PI*(i+.6)/4),{c:RUBY,gem:true,s:[1,1.15,.5]})
+  // the box is lit from inside: a warm seam behind the window frame and one along the rim, under the chin
+  b.bar([[-.475,.28,-D/2-.03],[-.475,1.0,-D/2-.03],...Array.from({length:7},(_,i)=>{const t=PI-(i+1)*PI/8;return [.475*cos(t),1.0+.455*sin(t),-D/2-.03]}),[.475,1.0,-D/2-.03],[.475,.28,-D/2-.03]],.02,{c:['#ffb04a','#ffe9b0'],n:4,smooth:false,glow:true})
+  b.bar([[-.62,H+.075,-D/2+.06],[.62,H+.075,-D/2+.06]],.024,{c:'#ffdf9a',n:4,glow:true})
   // two feet have found their own way out
   for(const s of [-1,1]){b.ball(.2,s*.3,.35,-.66,{c:[SKIN2,SKIN],detail:1,s:[1,.72,1.35]});for(let i=-1;i<2;i++)b.ball(.066,s*.3+i*.11,.34,-.91,{c:BELLY,detail:1})}
   // neck and head: wide, soft, with cheeks that catch on the rim
@@ -120,9 +124,16 @@ function outgrown(b,x,z,ang,out,k=1){
  },k)
 }
 // ---------- The Switchyard: the keeper hangs from the roof truss over the turntable, arms folded until the way is clear. Two faces.
+const DROP=.3
+// The great signal plate he stands before: enamel on both faces, one orange ring, cut straight over the engine, with a lit sill. It passes through his middle.
+function plate(b){
+ b.at(12.7,-DROP,67,-.38,()=>{const y=3.85,R=1.72,F=2.74,arc=(r,n)=>{const h=Math.asin((F-y)/r);return Array.from({length:n+1},(_,i)=>{const a=h+(PI-2*h)*i/n;return[r*cos(a),y+r*sin(a)]})},flat=(r,n)=>arc(r,n).map(p=>[p[0],p[1],0]),w=2*Math.sqrt(R*R-(F-y)**2)
+  b.slab(arc(R,28),.07,0,0,0,{c:['#ffe9bd','#c4ab7c'],glow:true});b.bar(flat(1.5,26),.085,{c:LANDS.yard.seat[0],n:4,seg:26});b.bar(flat(R,28),.055,{c:[STEEL2,STEEL],n:4,seg:28})
+  b.box(w+.12,.1,.26,0,F,0,{c:[STEEL2,STEEL]});for(const f of [-1,1])b.box(w-.1,.035,.05,0,F+.06,f*.1,{c:'#ffe39a',glow:true})})
+}
 function keeper(b){
- b.at(12.7,0,67,-.38,()=>{
-  b.box(3.0,.14,.3,0,5.1,0,{c:[STEEL2,STEEL]});for(const s of [-1,1])b.bar([[s*.42,5.05,0],[s*.42,4.3,0]],.05,{c:[STEEL2,STEEL],n:6})
+ b.at(12.7,-DROP,67,-.38,()=>{
+  b.box(3.0,.14,.3,0,5.1+DROP,0,{c:[STEEL2,STEEL]});for(const s of [-1,1])b.bar([[s*.42,5.05+DROP,0],[s*.42,4.3,0]],.05,{c:[STEEL2,STEEL],n:6})
   b.chamfer(1.25,1.45,.66,0,3.62,0,{c:[mix(NAVY,'#000000',.3),'#4a4fae'],r:.1,top:[1.25,1]});b.box(.12,1.3,.7,0,3.62,0,{c:GOLD})
   // head: two lamps under a flat cap
   b.chamfer(1.12,.5,.56,0,4.56,0,{c:[NAVY,'#3a3f92'],r:.08});b.cyl(.6,.09,0,4.85,0,{c:[RED2,RED],n:14,s:[1,1,.72]});b.cyl(.44,.17,0,4.96,0,{c:RED,n:14,s:[1,1,.75]})
@@ -130,12 +141,12 @@ function keeper(b){
    for(const [s,c] of [[-1,'#ff4a3a'],[1,'#8dff5a']]){b.cyl(.215,.06,s*f*.27,4.56,f*.3,{c:'#0e1030',n:14,rx:PI/2});b.cyl(.155,.05,s*f*.27,4.55,f*.33,{c,n:12,rx:PI/2,glow:true});b.bar([[s*f*.27-.21,4.6,f*.33],[s*f*.27,4.79,f*.36],[s*f*.27+.21,4.6,f*.33]],.03,{c:GOLD,n:4,seg:6})}
    // two arms, striped, one laid over the other
    for(const s of [-1,1]){const p=[s*1.02,4.16],q=[-s*1.38,2.98],z=f*(s*f>0?.46:.62),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),a=Math.atan2(dy,dx),N=7
-    b.cyl(.31,.16,p[0],p[1],z,{c:[STEEL2,STEEL],n:14,rx:PI/2});b.cyl(.13,.2,p[0],p[1],z,{c:GOLD,n:8,rx:PI/2})
-    for(let i=0;i<N;i++){const t=(i+.5)/N;b.box(L/N+.002,.36+.05*t,.1,p[0]+dx*t,p[1]+dy*t,z,{c:i%2?RED:CREAM,rz:a})}
-    b.slab([[-.1,-.21],[.2,-.21],[.06,0],[.2,.21],[-.1,.21]],.1,q[0],q[1],z,{c:CREAM,rz:a})}
+    b.cyl(.31,.16,p[0],p[1],z,{c:['#20263a',STEEL2],n:14,rx:PI/2});b.cyl(.13,.2,p[0],p[1],z,{c:GOLD,n:8,rx:PI/2})
+    for(let i=0;i<N;i++){const t=(i+.5)/N;b.box(L/N+.002,.36+.05*t,.1,p[0]+dx*t,p[1]+dy*t,z,{c:i%2?'#8e1f26':'#141736',rz:a})}
+    b.slab([[-.1,-.21],[.2,-.21],[.06,0],[.2,.21],[-.1,.21]],.1,q[0],q[1],z,{c:'#141736',rz:a})}
   }
   // a lantern held over the engine
-  b.bar([[0,2.95,0],[0,2.8,0]],.03,{c:STEEL,n:5});b.lathe([[.2,0],[.13,.13],[.04,.17]],0,2.66,0,{c:[RED2,RED],n:10});b.ball(.09,0,2.66,0,{c:'#ffe39a',glow:true,detail:1})
+  b.bar([[0,3.0,0],[0,2.94,0]],.03,{c:STEEL,n:5});b.lathe([[.2,0],[.13,.13],[.04,.17]],0,2.8,0,{c:[RED2,RED],n:10});b.ball(.09,0,2.8,0,{c:'#ffe39a',glow:true,detail:1})
  })
 }
 // ---------- The plants to remember. Leaves and fruit are the land's own idea.
@@ -162,6 +173,8 @@ define('pompalm_tumble',b=>{lean(b)                              // a stem of st
 })
 export function marks(){
  hero('Ink Arcade · the drop','shell0',drop);hero('Ink Arcade · type cabinet','shell0',typeCabinet)
- hero('Game Night · the big piece','shell0',piece);hero('Switchyard · the keeper','shell0',keeper)
+ hero('Game Night · the big piece','shell0',piece);hero('Switchyard · the keeper','shell0',keeper);hero('Switchyard · the signal plate','shell0',plate)
  hero('Collectors · too big for the box','props1',b=>{outgrown(b,-3.55,54.15,PI+.3,true,1.1);outgrown(b,-.75,79.4,PI,false)})
+ // What the lit boxes give to belly, chin and floor. These feed the light field only and cost nothing to draw.
+ for(const [x,y,z,p] of [[-3.8,7.9,55.05,30],[-.75,7.7,80.25,26]]){const l=new T.PointLight('#ffc27a',p,5,2);l.position.set(x,y,-z);l.name='Collectors · light from the box';ctx.group('night1').add(l)}
 }

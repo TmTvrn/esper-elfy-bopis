@@ -177,6 +177,7 @@ export default function build(){
  }
  // =========================================================================================================
  // 1. THE KITCHEN LINE (against the east face of the L4/W wall, x -20.2). Open to the guests, over the counter.
+ // Nothing between .2 and 2 m stands proud of x -19.6: the aisle behind the counter stays 1.1 m wide for the crew.
  // =========================================================================================================
  {
   // splash-back of the wall, ticket rail, back-bar
@@ -185,45 +186,45 @@ export default function build(){
   B(-20.15,-20.0,1.9,1.96,6.0,10.2,ORANGE,true)              // lit ticket rail
   for(let i=0;i<9;i++)B(-20.0,-19.96,1.6,1.9,6.2+i*.44,6.2+i*.44+.26,i%2?CREAM:'#ffe6f0')   // order tickets
   // griddle with eight patties
-  B(-20.15,-19.5,0,.86,5.95,7.4,STEEL);B(-20.15,-19.5,.86,.92,5.95,7.4,STEEL2)
-  for(let i=0;i<8;i++)S('post',-19.95+.28*(i%2),.97,6.25+.34*Math.floor(i/2),.1,.05,.1,PATTY)
-  B(-19.5,-19.45,.2,.6,6.1,7.2,ORANGE,true)                 // flame glow through the cabinet front
+  B(-20.15,-19.65,0,.86,5.95,7.4,STEEL);B(-20.15,-19.65,.86,.92,5.95,7.4,STEEL2)
+  for(let i=0;i<8;i++)S('post',-20.02+.24*(i%2),.97,6.25+.34*Math.floor(i/2),.1,.05,.1,PATTY)
+  B(-19.65,-19.6,.2,.6,6.1,7.2,ORANGE,true)                 // flame glow through the cabinet front
   // fryer pair with twisted fries baskets
   for(const z of [7.55,8.1]){
-    B(-20.15,-19.55,0,.9,z,z+.48,STEEL)
-    B(-20.1,-19.6,.9,.93,z+.04,z+.44,'#ff8a2b',true)
+    B(-20.15,-19.65,0,.9,z,z+.48,STEEL)
+    B(-20.1,-19.7,.9,.93,z+.04,z+.44,'#ff8a2b',true)
     B(-19.95,-19.75,.95,1.0,z+.1,z+.38,STEEL2)
     for(let i=0;i<4;i++)S('stone',-19.85,1.05,z+.12+i*.07,.09,.05,.04,'#ffd052',false,0,i,0)
   }
   // assembly table with ingredient tubs
-  B(-20.15,-19.5,0,.9,8.75,10.0,STEEL);B(-20.15,-19.5,.9,.93,8.75,10.0,CREAM)
-  ;[LEAF,BEET,MUSH,'#f4b858','#ff9a8c'].forEach((c,i)=>{B(-20.0,-19.65,.93,1.05,8.82+i*.23,8.82+i*.23+.19,c)})
+  B(-20.15,-19.65,0,.9,8.75,10.0,STEEL);B(-20.15,-19.65,.9,.93,8.75,10.0,CREAM)
+  ;[LEAF,BEET,MUSH,'#f4b858','#ff9a8c'].forEach((c,i)=>{B(-20.08,-19.73,.93,1.05,8.82+i*.23,8.82+i*.23+.19,c)})
   // Juice shelf beside the pickup window. Each fruit has a tiny leaf.
   B(-20.16,-20.09,1.12,2.18,5.96,8.08,'#8f7b9e')                         // soft mauve back panel behind juice shelf
-  B(-20.08,-19.44,1.385,1.42,5.94,8.02,'#4a2854')                        // baked under-shelf shadow strip
-  B(-20.08,-19.4,1.42,1.49,5.91,8.03,CREAM)
-  for(const z of [6.05,7.92])B(-20.06,-19.48,1.26,1.42,z-.02,z+.02,STEEL2)
+  B(-20.08,-19.64,1.385,1.42,5.94,8.02,'#4a2854')                        // baked under-shelf shadow strip
+  B(-20.08,-19.6,1.42,1.49,5.91,8.03,CREAM)
+  for(const z of [6.05,7.92])B(-20.06,-19.68,1.26,1.42,z-.02,z+.02,STEEL2)
   for(let i=0;i<4;i++){
     const z=6.2+.47*i,c=[JPINK,LILAC,'#ffdc69',LIME][i]
-    B(-19.92,-19.48,1.49,1.83,z-.2,z+.2,c)
-    S('tri',-19.7,1.83,z,.44,.1,.4,c)
-    B(-19.72,-19.68,1.92,1.95,z-.2,z+.2,c)
-    S('round',-19.473,1.65,z,.016,.095,.086,[RUBY,VIOLET,ORANGE,JAM][i])
-    S('stone',-19.466,1.75,z+.03,.02,.034,.066,TEAL,false,.5)
+    B(-20.07,-19.63,1.49,1.83,z-.2,z+.2,c)
+    S('tri',-19.85,1.83,z,.44,.1,.4,c)
+    B(-19.87,-19.83,1.92,1.95,z-.2,z+.2,c)
+    S('round',-19.623,1.65,z,.016,.095,.086,[RUBY,VIOLET,ORANGE,JAM][i])
+    S('stone',-19.616,1.75,z+.03,.02,.034,.066,TEAL,false,.5)
   }
   // Dark-plum architectural pass pilasters & recessed pass-through window frame behind the cyclops
   for(const [z0,z1] of [[5.80,5.98],[10.18,10.36]]){
-    B(-19.92,-18.96,1.12,2.22,z0,z1,PLUM)
-    B(-19.04,-18.94,1.12,2.22,z0+.025,z1-.025,'#57265e')
+    B(-20.15,-19.68,1.12,2.22,z0,z1,PLUM)
+    B(-19.72,-19.6,1.12,2.22,z0+.025,z1-.025,'#57265e')
   }
-  B(-19.34,-19.22,1.12,2.17,8.08,8.18,'#421d47')                         // pass window left jamb
-  B(-19.34,-19.22,1.12,2.17,9.98,10.08,'#421d47')                        // pass window right jamb
-  B(-19.34,-19.22,2.07,2.17,8.08,10.08,'#421d47')                        // pass window lintel
-  B(-19.26,-19.20,1.12,2.09,8.16,8.20,'#d4cde0')                         // crisp inner window trim
-  B(-19.26,-19.20,1.12,2.09,9.96,10.00,'#d4cde0')
-  B(-19.26,-19.20,2.05,2.09,8.16,10.00,'#d4cde0')
+  B(-19.72,-19.62,1.12,2.17,8.08,8.18,'#421d47')                         // pass window left jamb
+  B(-19.72,-19.62,1.12,2.17,9.98,10.08,'#421d47')                        // pass window right jamb
+  B(-19.72,-19.62,2.07,2.17,8.08,10.08,'#421d47')                        // pass window lintel
+  B(-19.66,-19.60,1.12,2.09,8.16,8.20,'#d4cde0')                         // crisp inner window trim
+  B(-19.66,-19.60,1.12,2.09,9.96,10.00,'#d4cde0')
+  B(-19.66,-19.60,2.05,2.09,8.16,10.00,'#d4cde0')
   // Apron and antennae of the little cyclops in the pass.
-  const a=F('e',-18.95,1.55,8.69)
+  const a=F('e',-19.86,1.55,8.69)
   a.q('round',0,-.34,0,.22,.26,.16,PINK)
   a.q('box',0,-.33,.135,.27,.27,.05,CREAM)
   a.q('round',0,.04,0,.236,.19,.21,CYAN)
@@ -261,9 +262,9 @@ export default function build(){
   B(-17.61,-17.592,.042,.082,6.04,9.96,'#877696')                        // brushed steel kickplate rail
   slab(-18,5.71,10.29,.104,.022,.86,'#5c0820')                           // body-to-plinth overhang shadow reveal
   slab(-18,5.7,10.3,.12,.87,.92,CHERRY)
-  slab(-17.98,5.63,10.37,.99,.13,1.13,CREAM)
-  slab(-17.98,5.622,10.378,1.046,.024,1.146,'#dce6eb')                   // sculpted chrome counter bullnose
-  slab(-17.98,5.626,10.374,1.028,.018,1.140,'#8d9ca6')                   // lower chrome shadow bevel
+  slab(-17.94,5.63,10.37,.99,.13,1.05,CREAM)
+  slab(-17.94,5.622,10.378,1.046,.024,1.066,'#dce6eb')                   // sculpted chrome counter bullnose
+  slab(-17.94,5.626,10.374,1.028,.018,1.06,'#8d9ca6')                   // lower chrome shadow bevel
   // Recessed checkerboard skirt with molded plum frame & top catchlight
   B(-17.555,-17.522,.118,.134,5.99,10.01,PLUM)
   B(-17.555,-17.522,.414,.440,5.99,10.01,PLUM)

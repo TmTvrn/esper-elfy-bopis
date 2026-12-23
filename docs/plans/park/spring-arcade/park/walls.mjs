@@ -343,15 +343,16 @@ function glowBack(b,c,hw,sill,s,top,x,y){
 function niche(b,c,W,h,v,_,n=v){
  const R=rng(v*31+seedOf(c)+(W*10|0)), hw=W/2-.27, sill=.52, top=topOf(h), {s,pts}=head(c,hw,top,sill)
  const rows=(s+(top-s)*.35-sill)/3<.42?2:3, gap=(s+(top-s)*.35-sill)/rows, own=goodsFor(c.k,n,rows)
+ const tall=i=>own?(i===own.row?1.2:rows<3?.8:.9):1, at=i=>{let y=sill+.03;for(let k=0;k<i;k++)y+=gap*tall(k);return y}   // the large piece has the tallest shelf
  base(b,c,W,h,c.deep)
- const paint=glowBack(b,c,hw,sill,s,top,own?own.x*hw:0,sill+.03+gap*((own?own.row:1)+.5))
+ const paint=glowBack(b,c,hw,sill,s,top,own?own.x*hw:0,at(own?own.row:1)+gap*.5)
  spandrel(b,pts,W/2-.06,sill,Math.min(h-.3,top+.22),.24,-.17,[c.body,c.frame])
  trim(b,c,pts,sill,-.305,.04,c.metal)
  b.box(2*hw+.14,.09,.34,0,sill-.02,-.17,{c:c.frame,bevel:.02})
- for(let i=0;i<rows;i++){const y=sill+.03+gap*i
+ for(let i=0;i<rows;i++){const y=at(i)
    if(i){b.box(2*hw,.045,.22,0,y,-.145,{c:c.frame});b.box(2*hw,.03,.02,0,y,-.258,{c:c.metal})
      b.box(2*hw-.2,.02,.03,0,y-.034,-.22,{c:c.glow,glow:true})}
-   if(own)goods(b,c.k,n,i,{hw:hw-.06,y:y+(i?.022:0),rows,room:i===rows-1?Math.min(gap,top-.42-y):gap-.07,z:-.15,c})
+   if(own)goods(b,c.k,n,i,{hw:hw-.06,y:y+(i?.022:0),rows,room:i===rows-1?Math.min(gap*tall(i),top-.42-y):gap*tall(i)-(i?.07:.05),z:-.15,c})
    else shelfRow(b,R,-hw+.05,hw-.05,y+(i?.022:.03),-.17,i===1?2:3,clamp(gap/.48,.95,1.45))
  }
  const ly=top-.3

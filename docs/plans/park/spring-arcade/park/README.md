@@ -113,6 +113,7 @@ The parts every land uses.
 |---|---|
 | [land-north.mjs](land-north.mjs) | Station north of the spring and east of x 13: the north departments, Tumble Yard, Skyway, the Rail door: everything modelled new for the present plan. |
 | [north-canyon.mjs](north-canyon.mjs) | The canyon hall over Skiff Works, Cycles, Crawler Canyon and the east half of the Switchyard: rock vault with open skylights, layered cliff wall to the east, two natural arches across the lane, pennants and rock planting. |
+| [north-climbers.mjs](north-climbers.mjs) | Two small friends on the climbing hill of the Tumble Yard. |
 | [north-extras.mjs](north-extras.mjs) | Things to stop at in the north-east: the moon photo spot, the pin cart, a loot wagon by the exit, a nest on the canyon ledge, and the painted back of the skiff rack. |
 | [north-far.mjs](north-far.mjs) | The big things you see first from a doorway, and what the evening does to them: the signal bridge of the Switchyard, the folded mountain of the Ink Arcade, the hill and the low moon of Tumble Yard, the race loop of Crawler Canyon. |
 | [north-games.mjs](north-games.mjs) | Game Night: a six-sided table under a lamp crown, a wall of puzzle pieces, and the dice that keep the door. |
@@ -138,6 +139,7 @@ The parts every land uses.
 | [loop-aloft.mjs](loop-aloft.mjs) | One thing to look up at in each land: melon balloons sailing down the Canopy Market, a brass orrery over the wind-up table, a ring of surprise capsules at the gate of the Collectors' Quarter, and a sleepy moon on a swing over the Showground. |
 | [loop-cove.mjs](loop-cove.mjs) | Hushed Cove: a low room by the goo portholes. |
 | [loop-crew.mjs](loop-crew.mjs) | Where the crew spends a break: the games room, the tea kitchen, and three corners off the Underway streets. |
+| [loop-ear.mjs](loop-ear.mjs) | The Listening Room's ceiling listens: ripples run out from the lamp over the Pulse Garden, felt shells ride on them and grow on the way, and at the north end a great ear trumpet hangs with its mouth towards the harp. |
 | [loop-foyer.mjs](loop-foyer.mjs) | The Grin's foyer on the Clockwork Garden walk (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails. |
 | [loop-front.mjs](loop-front.mjs) | The Listening Room's front on the street: a bowed marquee with a sunburst of record grooves, a scalloped border with lamps, tied curtains, padded side walls with framed discs, and footlights sunk flush in the floor. |
 | [loop-gate.mjs](loop-gate.mjs) | Sky Gate: the Loop's front door for everyone who comes by train. |
@@ -258,6 +260,7 @@ Run by hand; the results are kept.
 
 | File | |
 |---|---|
+| [big-tick.mjs](big-tick.mjs) | The Big Tick: the pendulum of the Clockwork Garden. |
 | [clearance.mjs](clearance.mjs) | Freight and trains share one piece of sky: the Night Circuit bends round the dock. |
 | [friends.mjs](friends.mjs) | Where each friend of the park stands on skins/friends.webp: [x, y, size] in pixels. |
 | [friends.py](friends.py) | Bakes the album of the park's friends: park/skins/friends.webp and park/friends.mjs. |
@@ -266,6 +269,7 @@ Run by hand; the results are kept.
 | [green.mjs](green.mjs) | Green that found its own way. Three parts: 1 spill(): every planter and potted tree in the plan gets growth that hangs over its rim. |
 | [hung-figures.mjs](hung-figures.mjs) | Second signs: where a shop's own sign is hidden from the street by a stall, a figure or a track, what the place is hangs over the street: a skiff, a cup of cloud, a fruit, an oven, a moon with its hoop. |
 | [letters-land.mjs](letters-land.mjs) | Each land writes its names in letters of its own: pipes that drip, crates stencilled for the railway, runes cut in stone. |
+| [map-backs.mjs](map-backs.mjs) | What a guest sees who walks past a map board from behind: one evening for every land, cut from flat shapes and drawn into the board itself. |
 | [mended.mjs](mended.mjs) | Old damage, mended by hand. One place per land: something broke long ago and somebody who lives there put it right with what they had. |
 | [railscreen.mjs](railscreen.mjs) | The screen between the line and the freight yard: modules of planted scaffold, containers painted as scenery and a painted cloth, on the yard side of the viaduct where the train swings round the apron. |
 | [skin-crew.mjs](skin-crew.mjs) | Painted surfaces on the crew's side: six of Local Astra's originals, each on the one thing it was made for. |
@@ -274,6 +278,7 @@ Run by hand; the results are kept.
 | [skin-out.mjs](skin-out.mjs) | Four of Local Astra's paintings outdoors: embossed copper round the Tanglefin's hull, quay timber on the freight wharf, the wake terrazzo on the ferry landing and forest canvas with the VEYR Scout family. |
 | [skin-staff.mjs](skin-staff.mjs) | The painted tiles of the crew's tea kitchen, and the sample for every other painting: look at the place, choose the real size, let something real cover each free edge, darken what lies in shade. |
 | [skins.mjs](skins.mjs) | Painted surfaces: tiles, cloth, inlay and planks from Local Astra's twenty originals (art-source/environment/nb3/worlds and crew). |
+| [smell.mjs](smell.mjs) | A smell you can only be told about: a nose-high post by the spring with a little flap, in the Tide Court's letters. |
 | [stair-chain.mjs](stair-chain.mjs) | The two openings beside the south-east stair, one above the other: from the Attic the eye falls through the Loop to the Station. |
 | [tryit.mjs](tryit.mjs) | Something to try in every room (guide 19.3). |
 | [windows.mjs](windows.mjs) | What stands in the shop windows of park/walls.mjs. |

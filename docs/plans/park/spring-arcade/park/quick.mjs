@@ -99,6 +99,12 @@ function still(o){
  for(const a of Object.values(g.attributes))if(a.isInstancedBufferAttribute)return false
  return true
 }
+// Things that switch off three's frustum test because they move. Where the shape on the card is the shape we know (it
+// only sways a little, or the CPU moves it), it can still be left out by where it is now.
+const drifts=o=>!o.frustumCulled&&!o.isSkinnedMesh&&!o.isBatchedMesh&&!o.morphTargetInfluences&&o.onBeforeRender===before&&!o.geometry.isInstancedBufferGeometry&&
+ !Object.values(o.geometry.attributes).some(a=>a.isInstancedBufferAttribute)&&[].concat(o.material).every(m=>!m.isShaderMaterial&&(ordinary(m,o.geometry)||m.customProgramCacheKey().startsWith('sway ')))
+// Hanging lamps and flags only turn where they hang (moves-small.mjs), so each copy can be culled by itself.
+const turns=o=>o.isInstancedMesh&&!o.frustumCulled&&o.name.endsWith(' swaying')&&drifts(o)
 // What the clock moves: run it and see which places, instances or shapes changed.
 function movers(scene,view){
  const state=o=>[o.matrixWorld.elements.join(),o.visible,[].concat(o.material).map(m=>[m.color?.getHex(),m.emissive?.getHex(),m.emissiveIntensity,m.opacity,m.map?.offset.x,m.map?.offset.y]).join(),o.isInstancedMesh?o.instanceMatrix.version+':'+o.count:'',o.geometry?.attributes.position?.version]
@@ -237,18 +243,23 @@ const versions=g=>(g.index?.version||0)*65536+g.attributes.position.version
 const MIRROR=new T.Matrix4().makeScale(-1,1,1),WIDE=new T.Sphere(new T.Vector3(),1e4)
 function pool(recs){
  const first=recs[0].o,flip=first.matrixWorld.determinant()<0,total=recs.reduce((n,r)=>n+r.count,0)
- const mesh=new T.InstancedMesh(first.geometry,first.material,total)
- mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
- if(first.instanceColor)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(3*total),3).setUsage(T.DynamicDrawUsage)
- mesh.name='pooled';mesh.frustumCulled=false;mesh.matrixAutoUpdate=false;mesh.raycast=()=>{};mesh.boundingSphere=WIDE
- mesh.renderOrder=first.renderOrder;mesh.layers.mask=first.layers.mask;mesh.receiveShadow=first.receiveShadow
- // a mirrored hall keeps its winding only if the object that draws it is mirrored too
- if(flip)mesh.matrix.copy(MIRROR)
+ // one mesh for each level of detail, so a near copy does not make all the far ones fine
+ const shapes=[...(recs[0].detail??[]).map(d=>d[1]),first.geometry]
+ const parts=shapes.map(shape=>{
+   const mesh=new T.InstancedMesh(shape,first.material,total)
+   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
+   if(first.instanceColor)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(3*total),3).setUsage(T.DynamicDrawUsage)
+   mesh.name='pooled';mesh.frustumCulled=false;mesh.matrixAutoUpdate=false;mesh.raycast=()=>{};mesh.boundingSphere=WIDE
+   mesh.renderOrder=first.renderOrder;mesh.layers.mask=first.layers.mask;mesh.receiveShadow=first.receiveShadow
+   // a mirrored hall keeps its winding only if the object that draws it is mirrored too
+   if(flip)mesh.matrix.copy(MIRROR)
+   return {mesh,sign:''}
+ })
  for(const r of recs){
    r.baked=new Float32Array(16*r.count)
    for(let i=0;i<r.count;i++){r.o.getMatrixAt(i,M);M.premultiply(r.o.matrixWorld);if(flip)M.premultiply(MIRROR);M.toArray(r.baked,16*i)}
  }
- return {recs,mesh,plain:first.geometry,sign:''}
+ return {recs,parts,mesh:parts.at(-1).mesh}
 }
 
 // The ground floor as a plan: which quarter-metre squares are solid from above. What lies under the floor can only be
@@ -368,12 +379,17 @@ function build(scene,moving,split){
  const walk=(o,moves)=>{
    moves=moves||!!o.userData.moving
    for(const c of o.children)walk(c,moves)
-   if(!o.isMesh||!still(o))return
-   if(moves||moving.has(o)){loose.push(o);return}
+   if(!o.isMesh)return
+   const spin=turns(o)
+   if(spin)o.userData.rev??=0   // its matrices are rewritten: copy them again (current)
+   else{
+     if(!still(o)){if(drifts(o))loose.push(o);return}
+     if(moves||moving.has(o)){loose.push(o);return}
+   }
    const g=o.geometry,count=o.isInstancedMesh?o.count:1,m=o.material
    if(!count)return
    if(!g.boundingBox)g.computeBoundingBox()
-   const custom=[].concat(m).some(q=>!ordinary(q,g)||q.isShaderMaterial),pad=custom?.3:0
+   const custom=[].concat(m).some(q=>!ordinary(q,g)||q.isShaderMaterial),pad=spin?.5:custom?.3:0
    const rec={o,count,at:new Float32Array(6*count),mark:new Uint32Array(count),on:new Uint8Array(count),
      glint:[].concat(m).some(q=>q.isMeshBasicMaterial),inst:o.isInstancedMesh,ids:new Uint32Array(count),n:-1,home:o.matrixWorld.elements.slice(),shape:g,edits:versions(g),dead:false,
      seen:0,shown:false,tris:(g.index?g.index.count:g.attributes.position.count)/3}
@@ -400,8 +416,9 @@ function build(scene,moving,split){
      rec.m=o.instanceMatrix.clone().setUsage(T.DynamicDrawUsage);rec.c=o.instanceColor?.clone().setUsage(T.DynamicDrawUsage)
      rec.version=o.instanceMatrix.version;rec.geometry=g}
    recs.push(rec)
+   if(spin)return
    occlude(o,count)
-   if(rec.inst&&DETAIL.has(o.name))rec.detail=DETAIL.get(o.name)
+   if(rec.inst&&DETAIL.has(o.name)){rec.detail=DETAIL.get(o.name);rec.level=new Uint8Array(count)}
    const fits=!Array.isArray(m)&&!m.transparent&&!m.isShaderMaterial&&!o.userData.slab
    if(rec.inst&&fits&&!custom&&count<=POOLED){
      const key=[g.uuid,m.uuid,!!o.instanceColor,o.receiveShadow,o.renderOrder,o.layers.mask,o.matrixWorld.determinant()<0,o.name].join()
@@ -567,7 +584,8 @@ export function quick(scene,view={}){
      const r2=u*u+v*v+w*w,dx=x-eye.x,dy=y-eye.y,dz=z-eye.z,d2=dx*dx+dy*dy+dz*dz,px=(rec.on[i]?HIDE:SHOW)*unit
      if(4*r2*focal*focal<px*px*d2){rec.on[i]=0;continue}
      rec.on[i]=1;rec.mark[i]=stamp
-     if(rec.detail){const s=Math.max(u,v,w),px2=s*s*focal*focal/Math.max(d2,1e-6);if(rec.pxAt!==stamp){rec.pxAt=stamp;rec.px2=px2}else if(px2>rec.px2)rec.px2=px2}
+     if(rec.detail){const s=Math.max(u,v,w),px2=s*s*focal*focal/Math.max(d2,1e-6);if(rec.pxAt!==stamp){rec.pxAt=stamp;rec.px2=px2}else if(px2>rec.px2)rec.px2=px2
+       let l=0;while(l<rec.detail.length&&px2>rec.detail[l][0]**2)l++;rec.level[i]=l}
    }
  }
  // moved or given a new shape since the index was made: stop culling it, and stop hiding things behind it
@@ -584,37 +602,41 @@ export function quick(scene,view={}){
  // the copies of one pool that can be seen now, written into its own buffers
  function fill(q){
    chosen.length=0
-   let n=0,hash=0,px2=0
-   for(let k=0;k<q.recs.length;k++){
-     const r=q.recs[k],o=r.o
+   for(const r of q.recs){
+     const o=r.o
      if(r.dead||!o.visible||o.instanceMatrix!==r.matrix||o.count!==r.count||!current(r))continue
-     let mine=0
-     for(let i=0;i<r.count;i++)if(r.mark[i]===stamp){mine++;hash=Math.imul(hash^(k*65536+i+1),16777619)}
-     if(mine){chosen.push(r);n+=mine;if(r.detail&&r.px2>px2)px2=r.px2;hash^=r.version}
+     for(let i=0;i<r.count;i++)if(r.mark[i]===stamp){chosen.push(r);break}
    }
    if(chosen.length<2)return
-   const mesh=q.mesh,sign=n+':'+hash
-   if(sign!==q.sign){
-     q.sign=sign
-     const out=mesh.instanceMatrix.array,col=mesh.instanceColor?.array
-     let j=0
-     for(const r of chosen){const src=r.baked,c=r.color?.array,gone=r.matrix.array
-       for(let i=0;i<r.count;i++)if(r.mark[i]===stamp){
-         // a copy that play has folded away stays folded
-         const folded=gone[16*i]===0&&gone[16*i+1]===0&&gone[16*i+2]===0
-         for(let k=0;k<16;k++)out[16*j+k]=folded?0:src[16*i+k]
-         if(col){col[3*j]=c[3*i];col[3*j+1]=c[3*i+1];col[3*j+2]=c[3*i+2]}
-         j++
+   const split=q.parts.length>1
+   for(let level=0;level<q.parts.length;level++){
+     const part=q.parts[level],mesh=part.mesh
+     let n=0,hash=0
+     for(let k=0;k<chosen.length;k++){const r=chosen[k]
+       for(let i=0;i<r.count;i++)if(r.mark[i]===stamp&&(!split||r.level[i]===level)){n++;hash=Math.imul(hash^(q.recs.indexOf(r)*65536+i+1),16777619)}
+       hash^=r.version}
+     if(!n)continue
+     const sign=n+':'+hash
+     if(sign!==part.sign){
+       part.sign=sign
+       const out=mesh.instanceMatrix.array,col=mesh.instanceColor?.array
+       let j=0
+       for(const r of chosen){const src=r.baked,c=r.color?.array,gone=r.matrix.array
+         for(let i=0;i<r.count;i++)if(r.mark[i]===stamp&&(!split||r.level[i]===level)){
+           // a copy that play has folded away stays folded
+           const folded=gone[16*i]===0&&gone[16*i+1]===0&&gone[16*i+2]===0
+           for(let k=0;k<16;k++)out[16*j+k]=folded?0:src[16*i+k]
+           if(col){col[3*j]=c[3*i];col[3*j+1]=c[3*i+1];col[3*j+2]=c[3*i+2]}
+           j++
+         }
        }
+       mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.addUpdateRange(0,16*n);mesh.instanceMatrix.needsUpdate=true
+       if(col){mesh.instanceColor.clearUpdateRanges();mesh.instanceColor.addUpdateRange(0,3*n);mesh.instanceColor.needsUpdate=true}
      }
-     mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.addUpdateRange(0,16*n);mesh.instanceMatrix.needsUpdate=true
-     if(col){mesh.instanceColor.clearUpdateRanges();mesh.instanceColor.addUpdateRange(0,3*n);mesh.instanceColor.needsUpdate=true}
+     mesh.count=n
+     holder.add(mesh)
    }
-   mesh.count=n
-   const coarse=chosen[0].detail?.find(([px])=>px2<=px*px)
-   mesh.geometry=coarse?coarse[1]:q.plain
    for(const r of chosen){r.o.visible=false;hidden.push(r.o)}
-   holder.add(mesh)
  }
  // Has something rewritten the instances? Play folds goods away and says so (userData.rev): the places are unchanged,
  // so culling goes on. Anything else is left whole.

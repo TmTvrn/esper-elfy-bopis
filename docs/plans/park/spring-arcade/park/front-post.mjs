@@ -62,6 +62,7 @@ function sendHome(b){
 function collect(b){
  // Wall bodies behind the shop windows of the Keel and round Collect.
  b.box(3.2,5,4.9,-5.33,2.55,8.9,{c:['#2f2350','#3d2e66']})
+ b.box(3,1.4,4.7,-5.33,.75,8.9,{c:'#1a1430'})   // solid all through: the works of the parcel lift, nobody walks in there
  b.box(.5,5,5.2,3.95,2.55,8.75,{c:['#0d4a54','#157a80']})
  b.box(4.1,5,.14,6.3,2.55,7.8,{c:DEEP});b.box(.1,5,1.4,12.06,2.55,7.2,{c:[DEEP,TEAL]})
  for(const z of [6.5,7.85])b.box(.2,5,.12,12.06,2.55,z,{c:GOLD})

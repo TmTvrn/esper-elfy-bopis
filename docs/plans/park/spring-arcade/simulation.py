@@ -212,9 +212,43 @@ def curb(interval, dwell, runners, count=8):
     return [len(done), peak(line), stats(pulls), stats(done)]
 
 
+def receiving(crews=3, shut=False, extra=()):
+    """One hour at the four freight berths: cold, dry, oversize and returns, in that order.
+
+    Sixteen booked loads, 7 cold of 5 min, 7 dry of 9 and 2 returns of 8. A cold load stays shut in its truck until
+    both the cold berth and a crew are free, so it warms only while it is carried in. Dry loads may borrow the
+    oversize or returns berth when nothing with a claim on it is due. A crew scans for 45 s, unloads and brings the
+    empty cages back in the last 90 s. shut closes the oversize berth. extra adds loads as (minute, stream, minutes).
+    """
+    base = [(60*(4+8*i), "cold", 300) for i in range(7)]+[(60*(1+8*i), "dry", 540) for i in range(7)]
+    base += [(60*22, "returns", 480), (60*50, "returns", 480)]
+    loads = sorted(base+[(60*m, k, 60*n) for m, k, n in extra])
+    berth, team = {"cold": 0, "dry": 0, "oversize": HOUR*9 if shut else 0, "returns": 0}, [0]*crews
+    waits, stay, warm, blocked = [], [], [], 0
+    due = {k: [t for t, q, _ in loads if q == k] for k in berth}
+    for t, kind, work in loads:
+        can = ["returns"] if shut and kind == "oversize" else [kind]
+        if kind == "dry":
+            can += [b for b in ("oversize", "returns") if not any(t-900 < d < t+work+45 for d in due[b])]
+        b = min(can, key=lambda q: max(t, berth[q]))
+        j = team.index(min(team))
+        start = max(t, berth[b], team[j])
+        blocked += berth[b] > t
+        berth[b] = team[j] = start+45+work
+        waits.append((start-t)/60)
+        stay.append((t, start+45+work))
+        if kind == "cold":
+            warm.append((45+work)/60)
+    late = max(e for _, e in stay)-HOUR
+    return [len(loads), f"{mean(waits):.0f}/{max(waits):.0f} min", peak([(t, t+w*60) for (t, _), w in zip(stay, waits)]),
+            blocked, f"{max(warm):.0f} min", f"{max(0, late)/60:.0f} min"]
+
+
 # Train phase from envelope.py: cage lock closes 68.50 s and releases 128.20 s after
 # RAIL departure, at a 163.03 s headway. Copied so this script stays dependency-free.
 CLOSE, RELEASE, HEADWAY, CYCLE = 68.50, 128.20, 163.03, 45
+# The bad minute at the dock: an oversize truck and a refused load that goes back out through quarantine.
+BAD = ((24, "oversize", 20), (24, "returns", 15))
 
 
 def cargo(policy, late=0.0, seed=4, stall=0, blind=0):
@@ -420,6 +454,13 @@ def report():
          [[f"{interval} / {dwell} / {crew} / {count}", *curb(interval, dwell, crew, count)]
           for interval, dwell, crew, count in ((150, 300, 3, 8), (0, 300, 4, 8), (50, 300, 3, 8),
                                                (50, 300, 4, 8), (50, 480, 4, 8), (50, 480, 4, 12))]),
+        ("Freight berths", ["Hour at the dock", "Loads", "Wait at the gate, mean/longest", "Trucks waiting at once",
+                            "Loads that found their berth taken", "Cold load out of the cold", "After the hour"],
+         [[label, *receiving(**kw)] for label, kw in (
+             ("Booked loads, three crews", {}),
+             ("Oversize 20 min and rejected pallet 15 min together, three crews", dict(extra=BAD)),
+             ("The same with two crews", dict(crews=2, extra=BAD)),
+             ("The same with three crews, oversize berth shut", dict(shut=True, extra=BAD)))]),
         ("Cargo interlock with late trains", ["Grant rule / trains", "Requests", "Cycles inside lock",
                                               "Wait"],
          [[f"{policy} / {label}", *cargo(policy, **kw)]

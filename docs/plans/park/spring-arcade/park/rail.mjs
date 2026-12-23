@@ -5,6 +5,7 @@ import {place} from './kit.mjs'
 import {OUT} from './props-out.mjs'
 import {moonRow,flaps} from './hour.mjs'
 import {ribbon,fall} from './water.mjs'
+import {crowd} from './people.mjs'
 
 export const DOORS=[-8.8,-5.2,-1.8,1.8,5.2,8.8].map(u=>18+u)
 const h=(a,b=0)=>{const t=Math.sin(a*127.1+b*311.7)*43758.5453;return t-Math.floor(t)}
@@ -110,6 +111,27 @@ export function rail(){
  for(const [x,z,a] of [[62.9,9.2,.3],[63.1,23.3,-.2],[62.7,30.9,1.4]]){
   bag(x,.015,z,.72,.44,.34,'#8a2560',a);bag(x+.05,.455,z,.52,.3,.3,'#1c5f6e',a+.2);bag(x-.1,.015,z+.55,.42,.56,.28,'#e37a3a',a-.3)
  }
+ // ---- waiting for the train: everybody stays behind the edge strip at x 67.3 ----
+ const G=(x,z,pose,age,ang=EAST,s)=>({x,z,ang,pose,age,s})
+ // a family with far too much luggage
+ crowd('0',.016,[G(65.7,10.3,'carry','adult'),G(65.65,11.4,'stand','child',EAST+.4)],941)
+ for(const [x,z,y,w,hh,d,c,a] of [[64.75,10.25,0,.75,.5,.4,'#c9486a',.1],[64.75,10.25,.5,.62,.34,.36,'#1f8f86',-.15],[64.75,10.25,.84,.4,.3,.28,'#e0a14a',.3],
+   [64.85,11.0,0,.46,.7,.3,'#6d5aa6',-.2],[64.7,11.6,0,.55,.36,.55,'#e37a3a',.5],[64.7,11.6,.36,.4,.3,.3,'#4a7fb5',.2]])bag(x,.016+y,z,w,hh,d,c,a)
+ // somebody who sat down on a case and did not stay awake
+ bag(64.5,.016,21.5,.42,.44,.7,'#1c5f6e',0)
+ crowd('0',.016,[{...G(64.55,21.5,'sit','adult',-EAST),species:'finn'}],942)
+ // a sleep mask with its two shut eyes drawn on
+ for(let t=-1.25;t<1.3;t+=.31){const x=64.59-.275*Math.cos(t),z=21.5+.275*Math.sin(t),eye=Math.abs(Math.abs(t)-.6)<.2
+  box(x,1.325,z,.04,.11,.093,'#f2a8c6',0,t,0);if(eye)box(x-.03*Math.cos(t),1.315,z+.03*Math.sin(t),.012,.022,.075,'#3a1d4a',0,t,0)}
+ for(const [u,y,z,s] of [[0,1.6,21.3,.14],[-.06,1.84,21.08,.18],[-.14,2.12,20.8,.24]]){
+  box(64.45+u,y+s/2,z,.025,.028,s,'#cfefff');box(64.45+u,y-s/2,z,.025,.028,s,'#cfefff');box(64.45+u,y,z,.025,.028,s*1.35,'#cfefff',Math.PI/4,0,0)}
+ // a child on tiptoe to see the train come, a grown-up's step behind
+ crowd('0',.09,[G(66.95,18.0,'look','child')],943);crowd('0',.016,[G(66.2,18.5,'stand','adult',EAST-.3)],944)
+ // the platform hand, watching down the line with the signal disc up
+ place('crew_host_stand','out',66.55,.016,6.4,Math.PI,1)
+ beam([66.92,.8,6.42],[66.98,1.72,6.42],.035,'#35215a')
+ for(const r of [0,Math.PI/4]){box(66.99,1.86,6.42,.3,.3,.035,'#e8482f',0,0,r);box(66.99,1.86,6.42,.15,.15,.05,'#fff0cf',0,0,r)}
+
  // ---- platform ends: a buffer planter, and a railing beside the line north of the platform ----
  for(let z=35.6;z<54;z+=2)place('guard_out','out',66.6,0,z+.4,EAST)
  for(let z=36;z<54;z+=1.6){place(pick(['shrub_a','shrub_c','boulder_c'],z,3),'out',63+h(z)*2.4,0,z,h(z,2)*6,.55+h(z,4)*.3);place('tuft','out',61.6+h(z,5)*3.6,0,z+.8,h(z,6)*6,1.4)}

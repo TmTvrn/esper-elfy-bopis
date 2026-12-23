@@ -123,7 +123,7 @@ const MURAL={
  }
 }
 function murals(b){
- for(const [k,x,z,a] of [['star',33.4,15,PI],['star',35,13.5,PI/2],['yard',18.1,48,0],['yard',16.5,49.5,-PI/2],['yard',18.1,51,PI],['dig',-12.1,48,0],['dig',-13.7,49.5,-PI/2],['dig',-12.1,51,PI]])
+ for(const [k,x,z,a] of [['star',33.4,15,PI],['star',35,13.5,PI/2],['yard',16.5,49.5,-PI/2],['yard',18.1,51,PI],['dig',-13.7,49.5,-PI/2]]) // the sides toward the spring carry fern walls, the Diggings' north side a case of small goods
   b.at(x,0,z,a,()=>{b.at(0,0,-.12,0,()=>{const w=1.24;b.slab([[-w,1.02],[w,1.02],[w,3.3],[.8,3.72],[-.8,3.72],[-w,3.3]],.05,0,0,0,{c:k==='star'?['#0d3a44','#1a5a68']:k==='yard'?['#3a1c34','#6e2f3a']:['#2a1a44','#3a2566']})
    b.bar([[-w,1.02,-.04],[w,1.02,-.04],[w,3.3,-.04],[.8,3.72,-.04],[-.8,3.72,-.04],[-w,3.3,-.04]],.04,{c:[GO2,GO],n:5,closed:true,smooth:false});MURAL[k](b)})})
 }

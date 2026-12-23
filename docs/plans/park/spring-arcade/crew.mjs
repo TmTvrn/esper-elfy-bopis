@@ -1186,7 +1186,7 @@ export default function build(){
     }
     // arcade bay: six cabinets facing west
     for(let i=0;i<6;i++){
-       const z=38.5+i*1.0, c=[PLUM2,TEAL,'#c8527a',PLUM2,TEAL,'#c8527a'][i], s=[MINT,'#ffd27a',PINK,'#7fe6ff',MINT,'#ffb15c'][i]
+       const z=38.8+i*1.0, c=[PLUM2,TEAL,'#c8527a',PLUM2,TEAL,'#c8527a'][i], s=[MINT,'#ffd27a',PINK,'#7fe6ff',MINT,'#ffb15c'][i]
        box(-55.3,Y+.9,z,.8,1.8,.85,c)
        // The west face is at x -55.70. Keep the game ahead of the case and behind the stick.
        box(-55.71,Y+1.4,z,.04,.64,.72,INK)
@@ -1266,7 +1266,7 @@ export default function build(){
     fig(-63.6,43.2,0,ORG);fig(-57.9,43.4,Math.PI,MINT);fig(-56.4,40.9,Math.PI,'#c8527a')
     // night: pinball glow, mat edges, neon
     group('night1')
-    for(let i=0;i<6;i++)box(-56.4,Y+.06,38.5+i,.9,.03,.9,[MINT,'#ffd27a',PINK,'#7fe6ff',MINT,'#ffb15c'][i],0,0,0,true)
+    for(let i=0;i<6;i++)box(-56.4,Y+.06,38.8+i,.9,.03,.9,[MINT,'#ffd27a',PINK,'#7fe6ff',MINT,'#ffb15c'][i],0,0,0,true)
     for(const x of [-64.6,-56.6])box(x,Y+.05,43.85,.07,.02,8.7,MINT,0,0,0,true)
     if(!ctx.P?.streets)put('post',-63.1,Y+.05,50.2,1.9,.02,1.9,'#8a3a8a',0,0,0,true)
  }

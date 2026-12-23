@@ -94,5 +94,7 @@ def lay():
     who(909,(-23.0,-49.8,NORTH,'carry','adult'),(-29.0,-48.8,WEST,'stand','child'))
     # Travellers waiting: on the platform benches and one at the terrace.
     who(910,(62.62,14.2,EAST,'sit','adult'),(62.62,14.9,EAST,'sit','child'),(62.62,28.7,EAST,'sit','adult'),(50.8,49.68,SOUTH,'sit','adult'))
+    # The smell post by the spring (its board is park/smell.mjs).
+    thing('smell_post',3.2,13.2)
     # A fire point by the beach boards, in the usual housing (the ferry landing's is set in park/lake.mjs).
     put('safety_yard','','0',45.2,-28.8,SOUTH,y=-.01)

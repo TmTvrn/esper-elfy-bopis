@@ -1002,7 +1002,7 @@ export default function build(){
     // bench x -36.5..-35.0, z 36.85..39.35, the front faces west (towards Mondomold, 1.24 m aisle); two-faced logo header on back.
     // ====================================================================================================
     {
-      const f=frame(-35.75,0,38.1,PI)           // front faces west; u runs south
+      const f=frame(-34.5,0,38.45,PI)           // front faces west; u runs south. Stands 2.3 m from Mondomold: people walk in past the sluice and read both fronts
       const LIME='#8cf01f',PURP='#3b1d6e'
       f.box(0,.38,0,2.5,.76,1.4,'#2f1a55');f.box(0,.78,0,2.54,.04,1.44,'#5b3596')
       f.box(0,.7,.722,2.5,.05,.02,'#9bff2a',0,true)

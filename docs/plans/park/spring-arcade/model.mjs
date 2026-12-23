@@ -210,9 +210,9 @@ function deck(l){
    }
    for(let [i,j,r,s] of parts){
       const g=group('slab'+l)
-      let geo=new T.Shape()
-      geo.moveTo(i,j);geo.lineTo(i+r,j);geo.lineTo(i+r,j+s);geo.lineTo(i,j+s);geo.closePath()
-      const cut=new T.ExtrudeGeometry(geo,{depth:.36,bevelEnabled:false})
+      // Cut in pieces of 6 m at most: an edge face 84 m long and .36 tall, running past the eye, is drawn through walls by
+      // a software renderer.
+      const cut=new T.BoxGeometry(r,s,.36,Math.ceil(r/6),Math.ceil(s/6),1).translate(i+r/2,j+s/2,.18)
       // Triangles through the eye are clipped using a world-space circular mask below.
       let m=new T.MeshStandardMaterial({color:l==='B'?'#617485':'#dfc9aa',side:T.DoubleSide})
       if(l==='1'||l==='2'){

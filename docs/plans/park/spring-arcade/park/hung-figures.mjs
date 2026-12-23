@@ -25,7 +25,7 @@ const DRAW={
   b.slab([[-1.0,.3],[-.5,.3],[-.92,.98],[-1.2,1.02]],.07,0,0,0,{c:[YARD.seat[1],YARD.seat[0]]})
   b.bar([[-.1,.3,0],[-.02,1.12,0]],.03,{c:YARD.metal[0],n:5,smooth:false})
   b.slab([[.03,.42],[.92,.5],[.42,.78],[.05,1.1]],.035,0,0,0,{c:['#fff1d0',YARD.wall[2]]});b.slab([[.04,.56],[.8,.6],[.6,.68],[.04,.7]],.045,0,0,0,{c:YARD.pop})
-  for(const s of [-1,1]){b.cyl(.13,.46,-.82,-.02,s*.24,{c:YARD.metal,rz:PI/2,n:8});b.cyl(.1,.05,-1.07,-.02,s*.24,{c:YARD.glow,rz:PI/2,n:8,glow:true})}
+  for(const s of [-1,1]){b.cyl(.13,.3,-1.06,-.0,s*.2,{c:YARD.metal,rz:PI/2,n:8});b.cyl(.1,.05,-1.23,0,s*.2,{c:YARD.glow,rz:PI/2,n:8,glow:true})}
   b.ball(.07,1.36,.42,0,{c:YARD.glow,gem:true,glow:true});rods(b,[-.6,.62],.32,up,YARD.metal[1])},
  // a wide cup of cloud, with somebody looking over the rim
  cup(b,up){
@@ -86,6 +86,19 @@ function fly(b){
 }
 const jar=(g,x,y,w,h,c,lid)=>{g.fillStyle=c;g.beginPath();g.roundRect(x-w/2,y-h,w,h,w*.22);g.fill();g.fillStyle=lid;g.fillRect(x-w*.42,y-h-w*.16,w*.84,w*.2);g.fillStyle='rgba(255,255,255,.28)';g.fillRect(x-w*.34,y-h*.85,w*.12,h*.6)}
 
+function orchardDusk(g,X,H){
+ const sky=g.createLinearGradient(0,0,0,H*.7);sky.addColorStop(0,'#3a2a63');sky.addColorStop(.55,'#b0578c');sky.addColorStop(1,'#ffb98a');g.fillStyle=sky;g.fillRect(0,0,X,H)
+ const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(X*x,H*y,X*r,0,tau);g.fill()}
+ dot(.24,.24,.085,'#fff0c4');dot(.37,.14,.035,'#ffd7e6');for(const [x,y] of [[.08,.12],[.5,.09],[.62,.2],[.9,.1],[.76,.07],[.12,.36]])dot(x,y,.005,'#fff6dc')
+ const hill=(y,a,f,p,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let i=0;i<=24;i++)g.lineTo(X*i/24,H*(y-a*sin(i/24*f+p)));g.lineTo(X,H);g.fill()}
+ hill(.6,.07,5,.4,'#6b4a86');hill(.68,.05,6,2,'#3f5f74');hill(.77,.06,4,.2,'#2f7565')
+ g.fillStyle='#f0c98a';g.beginPath();g.moveTo(X*.36,H);g.quadraticCurveTo(X*.66,H*.88,X*.5,H*.8);g.quadraticCurveTo(X*.42,H*.75,X*.5,H*.715);g.lineTo(X*.515,H*.715);g.quadraticCurveTo(X*.47,H*.75,X*.58,H*.8);g.quadraticCurveTo(X*.78,H*.88,X*.62,H);g.fill()
+ for(const [x,y,s,c] of [[.33,.76,.45,0],[.7,.75,.5,1],[.14,.9,1,1],[.86,.92,1.1,0]]){const u=X*s
+  g.strokeStyle='#4a2c3a';g.lineCap='round';g.lineWidth=u*.035;g.beginPath();g.moveTo(X*x,H*y);g.quadraticCurveTo(X*x+u*.05,H*y-u*.12,X*x,H*y-u*.24);g.stroke()
+  for(const [a,b,r] of [[-.08,.25,.085],[.085,.26,.08],[0,.33,.1]]){g.fillStyle=c?'#4f9f6a':'#2f8574';g.beginPath();g.arc(X*x+u*a,H*y-u*b,u*r,0,tau);g.fill();g.fillStyle=c?'#7fc58a':'#5fb88c';g.beginPath();g.arc(X*x+u*(a-.02),H*y-u*(b+.025),u*r*.6,0,tau);g.fill()}
+  for(const [a,b] of [[-.11,.2],[-.02,.23],[.09,.19],[.04,.33],[-.06,.32],[.12,.28]]){g.fillStyle='#ff84b3';g.beginPath();g.ellipse(X*x+u*a,H*y-u*b,u*.02,u*.028,0,0,tau);g.fill();g.fillStyle='#fff0b4';g.beginPath();g.arc(X*x+u*a,H*y-u*b,u*.009,0,tau);g.fill()}}
+ g.strokeStyle='#a3c088';g.lineWidth=X*.022;g.strokeRect(X*.011,X*.011,X*.978,H-X*.022)
+}
 export function hungFigures(){
  const Y=ctx.P.levels
  for(const [k,land,l,x,h,z,ang,name,bg,w,bh,off,up] of FIGURE_SIGNS){const y=Y[l]+h,v=voice(land,name),L=LANDS[land]
@@ -102,6 +115,8 @@ export function hungFigures(){
   ;[[.3,.96,.42,.2,'#e4593c'],[.72,.96,.4,.27,'#e9d3a6'],[.36,.78,.34,.16,'#7fb8a8'],[.68,.7,.32,.13,'#e8c57c'],[.42,.63,.26,.1,'#c9668a']].reverse().forEach(([x,y,w,h,c])=>{const a=X*x,d=H*y,q=X*w/2,e=H*h
    g.fillStyle=c;g.fillRect(a-q,d-e*.62,q*2,e*.62);g.fillStyle='#8a3140';g.beginPath();g.moveTo(a-q*1.15,d-e*.6);g.lineTo(a,d-e);g.lineTo(a+q*1.15,d-e*.6);g.fill();g.fillStyle='#fff0b4';g.beginPath();g.arc(a,d-e*.32,q*.3,0,tau);g.fill()})
   g.fillStyle='#28274f';g.fillRect(X*.07,H*.945,X*.86,H*.015)}})
+ // the maps of the Orchard Trail from behind: the trees at dusk, their fruit lit, and the path that leads up to them
+ for(const [n,l,x,z,ang,y=0] of ctx.P.props)if(n==='map_orchard')board({key:'orchard map back',level:l,x,y:Y[l]+.08+y,z,ang:ang+PI,p:{x:0,y:1.56,z:-.046,w:1.32,h:1.1},bg:'#2b4a3a',px:330,draw:orchardDusk})
  // Pantry Row from behind: two painted shelves
  const v=voice('market','Pantry Row')
  for(const [i,x,w] of [[0,-24,1.9],[1,-21.2,2.1]])board({key:'pantry back|'+i,level:'1',x,y:Y[1]+1.68,z:22.02,ang:PI,p:{x:0,y:0,z:-.02,w,h:1.1},bg:'#6e2838',px:240,draw:(g,X,H,letters)=>{

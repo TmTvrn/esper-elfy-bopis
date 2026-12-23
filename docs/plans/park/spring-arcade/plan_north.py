@@ -161,7 +161,7 @@ def small_():
     for x in (-11.5,-7.5):P('pendant','dig',L,x,54.4,0,y=5.05)
     for z in (59.5,64,68):P('pendant','dig',L,-18.4,z,0,y=5.05)
     # spur, court and lane
-    P('bench','yard',L,14.35,61.5,WEST);P('map','yard',L,14.5,59.2,WEST)
+    P('bench','yard',L,14.35,61.5,WEST);P('map','yard',L,14.6,58.5,NORTH)
     P('bench','yard',L,19.3,69.5,0);P('bin','yard',L,17.1,69,0)
     P('water','yard',L,15.8,66.9,NORTH);P('wash','yard',L,17.6,66.95,NORTH);P('aed','yard',L,19.2,66.75,NORTH)
     P('bin1','midway',L,10.1,85.75,0);P('bin1','yard',L,-19.45,80.7,EAST)
@@ -220,7 +220,7 @@ def figures_():
     put('case','dig',L,6.3,63.4,WEST);put('fig_periscout','dig',L,6.25,63.2,WEST,y=1.05,s=.3);put('fig_vug','dig',L,6.25,63.6,WEST,y=.55,s=.32);put('fig_vug','dig',L,6.25,63.2,WEST,y=1.55,s=.32)
     put('fig_big_crayons','paper',L,16.8,64.8,0);F('big_tread','podium','yard',26.2,77.7,.35,.4,.913)
     F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.0,49.58,2.8,.4,.913)
-    put('fig_sighing_arch','dig',L,-9.4,58.6,.25)
+    put('fig_sighing_arch','dig',L,-9.4,58.6,-.55)
 
 def extras_():
     # Solids for the things drawn in park/north-extras.mjs, and what fills the last long gaps.
@@ -256,7 +256,7 @@ def crew_():
             ('crew_picker_push',18.8,73.9,EAST),('crew_cleaner_mop',21.55,60.9,WEST),('crew_technician_reach',11.2,63.7,0),('crew_stocker_lift',5.9,77.2,WEST),('crew_host_stand',-4.95,58.68,SOUTH)):
         put(n,None,L,x,z,a)
     for n,x,z,a in (('pickcart',18.8,74.7,EAST),('mopset',22.4,61.4,0),('wetsign',21.0,61.7,.4),('restock',34.6,75.0,EAST),('cartonstack',5.3,77.6,0),('stepladder',-17.9,79.3,.5),
-            ('totestack',31.2,15.5,0),('cleancart',-12.4,51.9,EAST),('basketstack',26.4,17.6,0),('basketstack',14.5,57.3,0),('restock',24.7,42.3,0)):
+            ('totestack',31.2,15.5,0),('cleancart',-12.4,51.9,EAST),('basketstack',26.4,17.6,0),('basketstack',14.5,62.95,0),('restock',24.7,42.3,0)):
         put(n,None,L,x,z,a)
 
 def switches_():

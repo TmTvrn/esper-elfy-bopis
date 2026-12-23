@@ -105,7 +105,7 @@ export function lawn(x,z){
 }
 function meadow(){
  const {xs,zs,V}=grid(),pos=[],col=[],C=new T.Color()
- const covered=(x,z,y)=>{const r=rockTop?.(x,z);return r!=null&&r>y+1.5}
+ const covered=(x,z,y)=>{const r=rockTop?.(x,z,true);return r!=null&&r>y+1.5}
  const hidden=q=>[[-172,-149,-44,77],[-71,40,0,81.5],[-111,-71,57,83],[-93,-71,0,31.5],[-149,-95,24,29],[-149,-95,2,7],[-149,-71,34,54],[-149,-113,66,79],[-149,-115,81,111],[-57,-9,-36,-16],[-7,7,-35.5,-1],[21,37,-39,-28],[-39,39,-8.3,-.5]].some(([a,c,b,d])=>q.every(p=>p.x>a&&p.x<c&&p.z>b&&p.z<d))||q.every(p=>p.x>-125.5&&p.x<-115.5&&p.z>110&&p.z<140)
  const tone=(x,y,z,flat,r)=>{
   const s=sandy(x,z),d=near(LAKE,x,z,true)[0]

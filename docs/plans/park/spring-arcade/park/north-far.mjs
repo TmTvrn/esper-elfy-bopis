@@ -9,6 +9,7 @@ import {mover} from './north-yard.mjs'
 import {every} from './clock.mjs'
 import {LANDS} from './lands.mjs'
 import {since} from './turn.mjs'
+import {climbers} from './north-climbers.mjs'
 import {light} from './light.mjs'
 const EAST=PI/2,WEST=-PI/2,Y=LANDS.yard,O=LANDS.orchard,M=Y.metal[0],M2=Y.metal[1]
 const NAVY='#1a2150',NAVY2='#2f3a80',CREAM='#fff0d0',ORANGE='#ff7a3c',RED='#ff4f4f',LIME='#c8f04a',WARM='#ffe39a',VIOLET='#a56bff',LILAC='#d9b8ff'
@@ -144,13 +145,6 @@ function moonface(b){
  b.ball(.13,.1,1.12,-.2,{c:'#ffd24a',detail:1});for(const [x,y,z] of [[-.5,.8,-.52],[.35,.86,-.52],[0,.66,-.82]])b.slab(star(.09),.03,x,y,z,{c:'#ffd24a'})
  },.8)
 }
-const kid=(c,c2,ears)=>b=>{
- // A small visitor from somewhere else: bell body, big head, two feelers.
- b.lathe([[.17,0],[.2,.06],[.14,.3],[.08,.38],[.001,.39]],0,0,0,{c:[mix(c2,NAVY,.2),c2],n:9})
- for(const s of [-1,1])b.bar([[s*.1,.31,0],[s*.24,.42,-.05],[s*.27,.6,-.06]],.032,{c,n:5});b.ball(.19,0,.52,0,{c:[mix(c,NAVY,.18),c],detail:1,s:[1.1,.95,1]})
- for(const s of [-1,1]){b.ball(.06,s*.08,.54,-.155,{c:CREAM,detail:1,s:[1,1.2,.5]});b.ball(.03,s*.08,.54,-.19,{c:'#1a1238',detail:0});b.bar([[s*.07,.68,0],[s*.13,.8,.01],[s*.17*ears,.84,-.02]],.018,{c,n:4});b.ball(.032,s*.17*ears,.85,-.02,{c:'#ffd24a',detail:0})}
-}
-
 // The west side of Tumble Yard: a climbing wall with a round door in it. The court outside gets a painted hillside.
 const WALL={z0:30.4,z1:37.3,d1:39.7,h:5.1}
 function climb(b){
@@ -264,14 +258,13 @@ export function far(){
  // What the moon gives to the floor. These lamps only feed the light field and cost nothing to draw.
  ctx.group('night0')
  for(const [x,y,z,p] of [[HX,3.2,HZ,42],[HX-2.4,2.2,HZ-1.8,34],[HX+2.2,2.2,HZ+2.2,34],[HX-2,2.2,HZ+3.2,34],[HX+3.4,2.2,HZ-2.4,26],[36.6,2.2,36.4,26],[28.6,2.2,26.6,26]]){const l=new T.PointLight('#cfd8ff',p,9,2);l.position.set(x,y,-z);l.name='Tumble Grove · moonlight';ctx.group('night0').add(l)}
- const k1=mover('Tumble Grove · small climber','shell0',30.6,.72,31.5,2.2,kid('#7fd86a','#ff8f6a',1)),k2=mover('Tumble Grove · small climber','shell0',HX+.1,1.27,HZ-.1,PI,kid('#ff9ac8','#38b8c8',1.3))
+ climbers()
  // running lights: they go ahead of a cart, or walk the line on their own when nobody is near
  const dots=Array.from({length:9},(_,i)=>mover('Hover-carts · running light','shell0',0,.107,0,0,b=>{b.box(.085,.012,.42-.025*i,0,0,0,{c:mix('#f4e6ff',VIOLET,i/12),glow:true})}))
  let was=0,dir=1,head=6
  every((t,dt,view)=>{
   tick(t)
   const sway=.03*sin(t*.5);m.position.y=f.position.y=3.84+.04*sin(t*.7);m.rotation.z=f.rotation.z=sway
-  k1.position.y=.72+.05*Math.abs(sin(t*2.1));k1.rotation.z=.06*sin(t*2.1);const j=(t*.5)%6;k2.position.y=1.27+(j<1?.22*Math.abs(sin(j*PI*2)):0);k2.rotation.y=PI+.4*sin(t*.6)
   const p=view?.cam?.position;let s=null
   if(p&&!view.cut&&p.y<4&&p.y>0){const [d,at]=nearest(p.x,-p.z);if(d<2.2){if(Math.abs(at-was)>.004)dir=Math.sign(at-was);was=at;s=at}}
   head=s===null?(head+dt*2.4)%ALL:s+dir*(1.6+((t*3.2)%4.5))

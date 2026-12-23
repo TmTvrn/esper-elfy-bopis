@@ -40,6 +40,19 @@ const GRIP={
  paw:{build:(b,L)=>{rod(b,[[0,0,0],[0,.01,-.1]],.028,L.seat[0]);ball(b,.055,0,.02,-.13,L.pop,{detail:1,s:[1,1,.7]});for(const x of[-.045,0,.045])ball(b,.022,x,.075-Math.abs(x)*.3,-.14,CREAM)},move:(w,e,s)=>({rz:.6*sin(s*9)*w})},
 }
 
+// A flat mat under each stand, the land's floor one tone lighter with a lit edge, and two footprints at its front edge
+// where the next one waits. 60 triangles, under 12 mm, the same shape everywhere.
+const MAT={r:.72,z:-.14}
+function mat(b,L){const floor=mix(L.floor[1],'#ffffff',.22),print=L.floor[2],edge=mix(L.glow,L.floor[1],.2),{r:R,z:Z}=MAT
+ const at=(r,i,y,x=0,z=Z,n=16)=>[x+r*cos(i*PI*2/n),y,z+r*sin(i*PI*2/n)]
+ for(let i=0;i<16;i++){b.tri([0,.007,Z],at(R-.05,i,.007),at(R-.05,i+1,.007),{c:floor})
+  const [a,c,d,e]=[at(R-.05,i,.009),at(R-.05,i+1,.009),at(R,i+1,.004),at(R,i,.004)];b.tri(a,e,d,{c:edge,glow:true});b.tri(a,d,c,{c:edge,glow:true})}
+ // alien prints: a round heel and two splayed toes, toes toward the stand
+ for(const [x,z] of[[.24,-.68],[.45,-.63]]){const y=.011
+  for(let i=1;i<5;i++)b.tri(at(.055,0,y,x,z,6),at(.055,i,y,x,z,6),at(.055,i+1,y,x,z,6),{c:print})
+  for(const k of[-1,1]){const p=[x+k*.012,y,z+.045],q=[x+k*.085,y,z+.14],w=[x+k*.052,y,z+.038];b.tri(...(k>0?[p,w,q]:[p,q,w]),{c:print})}}
+}
+
 // ---- the twenty-two. land, name, verb (also on the plate), answer, sound; grips [kind, x, y, z] twice; plate [y,z];
 // body(b,L) stands still; move: [pivot, build(b,L), motion(w,e,s)] with w=0..1..0 over the go and e=0..1
 const TOYS={
@@ -163,7 +176,7 @@ const TOYS={
 }
 
 for(const [key,t] of Object.entries(TOYS)){const L=LANDS[t.land],[py,pz]=t.plate
- define('try_'+key,b=>{t.body(b,L);rail(b,L)
+ define('try_'+key,b=>{mat(b,L);t.body(b,L);rail(b,L)
   for(const [,gx,gy,gz] of t.grips)rod(b,[[gx*.25,gy-.12,.03],[gx*.9,gy-.04,gz+.07],[gx,gy,gz]],.028,L.metal[0],4)
   b.chamfer(.62,.17,.05,0,py,pz+.035,{c:L.metal[0],r:.02});for(const s of[-1,1])ball(b,.028,s*.33,py,pz+.02,L.pop)
   rod(b,[[0,py,pz+.05],[0,py,0]],.03,L.metal[1])})
@@ -174,6 +187,7 @@ const HELP={land:'star',name:'Welcome wheel',verb:'Spin the welcome wheel',say:'
  move:[[[0,1.24,-.06],(b,L)=>{for(let i=0;i<8;i++){const a=i*PI/4;b.slab([[0,0],[.3*cos(a-PI/8),.3*sin(a-PI/8)],[.3*cos(a+PI/8),.3*sin(a+PI/8)]],.05,0,0,0,{c:[L.pop,CREAM,L.seat[0],'#ff8fb0'][i%4]});ball(b,.026,.3*cos(a),.3*sin(a),-.03,L.metal[0])}disc(b,.06,.08,0,0,-.03,INK,{rx:PI/2})},(w,e)=>({rz:-e*PI*6})],
   [[0,1.54,-.1],(b,L)=>{b.slab([[-.05,.07],[.05,.07],[0,-.06]],.04,0,0,0,{c:'#ffd166'})},(w,e,s)=>({rz:.4*sin(s*22)*w})]]}
 define('trytop_help',b=>{const L=LANDS.star
+ mat(b,L)
  rod(b,[[0,.8,.08],[0,1.24,.05]],.04,L.metal[0]);disc(b,.2,.04,0,.82,.04,L.wall[1]);b.ball(.1,0,1.5,.08,{c:L.wall[2],detail:1});eyes(b,[[-.04,1.52,0],[.04,1.52,0]],.042)
  for(const s of[-1,1]){b.slab([[0,0],[s*.2,.12],[s*.36,.1],[s*.24,-.02]],.03,s*.08,1.46,.11,{c:L.pop});rod(b,[[s*.07,1.42,.1],[s*.34,1.3,.02],[s*.31,1.2,-.05]],.028,L.wall[2])}
  b.chamfer(.5,.14,.05,0,.9,-.2,{c:L.metal[0],r:.02});rod(b,[[0,.9,-.18],[0,.9,.06]],.024,L.metal[1])})

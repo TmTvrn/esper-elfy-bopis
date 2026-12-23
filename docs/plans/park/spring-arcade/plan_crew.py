@@ -42,7 +42,7 @@ def ground():
     land('crew','0',box(-49.4,60,-44.4,84))
     for z in (73.4,76.4,79.4):solid('0','rack',[-45.75,z-1.45,1.3,2.9],5,'buffer','WORK','DOCK')
     solid('0','post',[-62.47,77.09,.42,.42],3.3,'drop lamp','WORK','DOCK')      # park/clearance.mjs LAMPS; the second one stands on the open apron
-    for x,z in ((-61,8.4),(-61,16.5),(-57.6,9.4),(-57.4,15.6),(-61,24.4),(-57,24.4)):put('pendant','crew','0',x,z,0,y=3.7)
+    for x,z in ((-62.4,3.9),(-58.4,3.9),(-61,8.4),(-61,16.5),(-57.6,9.4),(-57.4,15.6),(-61,24.4),(-57,24.4)):put('pendant','crew','0',x,z,0,y=3.7)
     part('hall','0',0,0);part('packroom','0',0,0)
     for z in (10.2,14.9,18.05):solid('0','bench',[-63.7,z-.55,5.4,1.1],2.5,'pack','WORK','DUG')
     for z in (15.7,18.55):solid('0','shelf',[-65.34,z-1.35,.7,2.7],2.3,'ready','WORK','DUG')
@@ -75,7 +75,7 @@ def ground():
     f((-44.4,71.7),(-44.4,69.6),'niche');f((-44.4,65.3),(-44.4,60.1),'works')      # clean bay in the dock hall
 
 def loop():
-    # Show control: the wall of the day, the desk with three chairs, the low rail to the crew street.
+    # Show control: the wall of the day, the desk with two chairs, the low rail to the crew street.
     part('cueroom','1',-59.43,34,E_)
     put('crew_driver_sit','','1',-56.9,32.81,W_+.62);put('crew_technician_reach','','1',-58.5,31.75,W_+.25);put('crew_clerk_stand','','1',-58.42,36.3,W_-.3)
     for b,h,t in (([-59.5,31.05,.45,5.9],4.2,'cue wall'),([-58.7,32.8,1.05,2.4],1.1,'cue desk'),([-58.15,31.5,1.5,1.3],1.1,'cue desk'),([-58.15,35.2,1.5,1.3],1.1,'cue desk'),([-56.1,31.05,.16,1.6],1,'rail'),([-56.1,35.35,.16,1.6],1,'rail')):solid('1','fitting',b,h,t)
@@ -138,6 +138,8 @@ def hour():
     part('workshop','B',0,0)
     for b,h,t in (([-55.65,32.65,4.3,2.6],3.4,'cabin on the lift'),([-54.75,36.5,2.5,.9],1.5,'swing boat'),([-56.7,33.1,.95,.75],1.1,'tool chest'),([-50.45,32.3,.9,1.6],1.7,'hoist'),([-58.4,39.8,8.6,1.1],2.9,'benches'),([-49.7,39.6,1.6,1.3],2.7,'spray corner'),([-59.45,36,.7,4.8],2.9,'parts'),([-59.5,31.6,.6,2.7],2.6,'mended'),([-48.5,36.8,.4,1.9],2.4,'safety')):solid('B','workshop',b,h,t)
     for x in (-55.5,-50.9):put('pendant','under','B',x,38.2,0,y=3.6)
+    for x,z in ((-57.4,34.6),(-53.4,36.2)):put('pendant','under','B',x,z,0,y=3.6)
+    for x,z in ((-12.5,59.3),(25.2,59.9),(28.8,59.9)):put('pendant','crew','B',x,z,0,y=3.6)   # two break corners: faces stay readable after dark
     solid('B','lost',[-22.6,47.1,5.2,.65],2.9,'lost property');solid('B','tray',[-35.4,48.5,1.95,2.05],2.4,'note tray');solid('B','rack',[2.2,47.1,3.2,.6],1.5,'wet shoes')
     solid('B','float',[30.7,47.7,4.7,2.1],2.2,'float at rest');solid('B','sign',[29.4,50.3,1.2,.4],1.2,'float card');solid('B','chair',[12.75,62.25,1.2,5.0],1.2,'root corner')
     part('bayrings','0',0,0);part('backs0','0',0,0);part('backs1','1',0,0);part('orders','B',0,0);part('supper','2',0,0,y=-.05)
@@ -268,8 +270,8 @@ def small():
     p('rollcage','0',-41,53,W_);p('cartonstack','0',-41.4,55.2,W_) if False else None
     # ---- Loop
     c('tree','1',-66.5,34,0,s=1.1)
-    for i in (0,1,2,4,5):c('perch','1',-66.5+1.6*cos(i*pi/3),34+1.6*sin(i*pi/3),pi/2+i*pi/3)
-    c('clock','1',-69.4,31.4,E_);c('bin','1',-69.4,36.7,E_);c('map','1',-63.6,36.5,S_);p('noticeboard','1',-61.9,36.6,S_);c('water','1',-60.3,36.6,S_);p('coffeebar','1',-69.4,39,E_)
+    for a in (-.35,.42,1.2,1.97,2.75):c('perch','1',-66.5+1.6*cos(a),34+1.6*sin(a),pi/2+a)   # all on the north side: the way in from the door in the south stays open
+    c('clock','1',-69.4,31.4,E_);c('bin','1',-69.4,36.7,E_);c('map','1',-69.4,33.2,E_);p('noticeboard','1',-61.9,36.6,S_);c('water','1',-60.3,36.6,S_);p('coffeebar','1',-69.4,39,E_)
     for z in (13.2,17.2):c('bench','1',-68.8,z,W_)
     c('planter','1',-68.9,15.2,W_)
     for z in (41.65,):c('bench','1',-68.1,z,W_)
@@ -339,7 +341,7 @@ def signs_():
     hang('0',-61.4,57.8,N,('Stock control',L,None),('Briefing',L,None))
     hang('1',-67.6,29.2+.9,N,('Changing',0,None),('Crew lift',L,'lift')) if False else None
     hang('1',-39.2,21.6,S_,('Stage walk',0,'show'),('Wardrobe',0,None),y=3.4)
-    hang('B',37,43.6,S_,('Workshops',pi,None),('Seed spur',pi,None),land='under',y=2.9,drop=.6)
+    hang('B',34.2,50.6,S_,('Workshops',pi,None),('Seed spur',pi,None),land='under',y=2.9,drop=.6);signs[-1]['w']=1.9    # at the north end of the passage
     hang('B',37,16.8,N,('Tide Way',R,None),('Orchard Row',pi,None),land='under',y=2.9,drop=.6)
     for l,x,z,ang,t in (('0',-39.72,11.6+.05,E_,''),):pass
     s('level','B',34.1,2.2,33.4,E_,land='under')
@@ -358,7 +360,7 @@ def play_():
     j=job
     j('start','0',-49.2,29.2,N,'Clock in and take a radio')
     for x in (-48,-46.9,-45.8):j('cart','0',x,34.6,S_,'Take a pick cart')
-    j('cart','0',-59.6,5.9,W_,'Take a pick cart')
+    j('cart','0',-59.6,7.6,S_,'Take a pick cart')
     j('pack','0',-61,11.3,S_,'pack and label the order');j('pack','0',-61,16.1,S_,'pack and label the order')
     for z,t in ((4.5,'ambient'),(12.5,'chilled'),(20.5,'frozen')):j('stage','0',-56.6,z,E_,f'Stage {t} totes by bay number',temp=t)
     for i in range(8):j('bay','0',-73.7,i*4+2,W_,f'Hand the order to bay {i+1}',tag=str(i+1),car=[-77.5,i*4+2])

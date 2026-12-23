@@ -208,12 +208,6 @@ export function drawFixtures(ctx,shelfPacks,places){
   }
   // the north end of the pantry gondola faces the market
   endcap(ctx,{tag:'PR/W',p:'PR',l:'1',b:[-28.81,19.2,.92,3.2]},1,out)
-  // the slot between the Goo Sluice tank and the Mondomold stand is too narrow to walk: a rail shuts it, the stand stays in view
-  ctx.group('fit0')
-  const y0=ctx.P.levels['0']+.08
-  for(const z of [36.39,36.81])ctx.put('box',-36.45,y0+.53,z,.08,1.06,.08,DARK)
-  for(const h of [.55,1.03])ctx.put('box',-36.45,y0+h,36.6,.06,.07,.5,'#e8702e')
-  ctx.put('box',-36.45,y0+.22,36.6,.04,.34,.46,'#2e5f4a')
   ctx.plan=false;reserved(ctx);headers(ctx);comets(ctx,out)
   shelfPacks(out)
   ;[ctx.plan,ctx.own]=was

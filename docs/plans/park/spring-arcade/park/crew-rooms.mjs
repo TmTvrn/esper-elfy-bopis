@@ -247,8 +247,8 @@ export function boardBack({level='B',y=0}){
 }
 // The crew's game cabinets show their backs and ends to the Wardrobe walk: painted sides, vents, and stickers nobody will own up to.
 export function cabinetSides({level='1',y=0}){
- fit('cab|sides',b=>{for(let i=0;i<6;i++){const z=38.5+i,c=['#ffd54a','#ff7583','#7ef3ff','#b4f53a','#ff9a52','#c98bff'][i];b.at(-54.88,0,z,E_,()=>{b.box(.74,1.6,.03,0,.95,0,{c:[INK,'#3a2350'],bevel:.01});for(let k=0;k<4;k++)b.box(.44,.03,.03,0,.3+k*.08,-.03,{c:STEEL2});b.slab(Array.from({length:10},(_,k)=>{const r=k%2?.13:.27;return[r*cos(k*PI/5+i),r*sin(k*PI/5+i)]}),.03,0,1.3,-.03,{c});b.ball(.09,0,1.3,-.05,{c:CREAM,detail:0,s:[1,1,.5]});b.ball(.04,.02,1.3,-.1,{c:INK,detail:0})})}
-   b.at(-55.3,0,38.05,0,()=>{b.box(.76,1.7,.03,0,.95,0,{c:[INK,'#4a2f7a'],bevel:.01});for(let k=0;k<3;k++)b.slab([[-.3,0],[.0,.18],[.3,0],[.3,.12],[0,.3],[-.3,.12]],.03,0,.45+k*.34,-.03,{c:[ORANGE,POP,'#7ef3ff'][k]});b.box(.26,.2,.02,.12,1.6,-.03,{c:CREAM,rz:.1})})},'crew',level,0,y,0,0,false)
+ fit('cab|sides',b=>{for(let i=0;i<6;i++){const z=38.8+i,c=['#ffd54a','#ff7583','#7ef3ff','#b4f53a','#ff9a52','#c98bff'][i];b.at(-54.88,0,z,E_,()=>{b.box(.74,1.6,.03,0,.95,0,{c:[INK,'#3a2350'],bevel:.01});for(let k=0;k<4;k++)b.box(.44,.03,.03,0,.3+k*.08,-.03,{c:STEEL2});b.slab(Array.from({length:10},(_,k)=>{const r=k%2?.13:.27;return[r*cos(k*PI/5+i),r*sin(k*PI/5+i)]}),.03,0,1.3,-.03,{c});b.ball(.09,0,1.3,-.05,{c:CREAM,detail:0,s:[1,1,.5]});b.ball(.04,.02,1.3,-.1,{c:INK,detail:0})})}
+   b.at(-55.3,0,38.35,0,()=>{b.box(.76,1.7,.03,0,.95,0,{c:[INK,'#4a2f7a'],bevel:.01});for(let k=0;k<3;k++)b.slab([[-.3,0],[.0,.18],[.3,0],[.3,.12],[0,.3],[-.3,.12]],.03,0,.45+k*.34,-.03,{c:[ORANGE,POP,'#7ef3ff'][k]});b.box(.26,.2,.02,.12,1.6,-.03,{c:CREAM,rz:.1})})},'crew',level,0,y,0,0,false)
 }
 // Two proper pumps in the open middle of the pump room, where a visitor on the walk can see them working.
 export function pumpPair({level='0',y=0}){

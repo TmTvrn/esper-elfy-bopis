@@ -85,7 +85,7 @@ function props(b){
    b.at(.48,2.145,-.13,0,()=>{for(const [u,q,c] of [[-.07,.12,CYAN],[.03,0,GOLD],[.1,-.18,ROSE]]){b.bar([[u,0,0],[u+q*.35,.2,0]],.01,{c:CREAM,n:4});b.slab(star(.055),.02,u+q*.42,.24,0,{c,glow:true})}b.lathe([[.1,0],[.13,.1],[.1,.1]],.01,0,0,{c:[DIM,GOLD],n:9})})})
 }
 
-// ---- the desk: a horseshoe round three chairs. Its middle is (0, -4.2); r counts from there, f turns to the right.
+// ---- the desk: a horseshoe round two chairs. Its middle is (0, -4.2); r counts from there, f turns to the right.
 const MZ=-4.2,seat=(b,f,r,fn)=>b.at(r*sin(f),F,MZ+r*cos(f),-f,fn),top=z=>.964+z*.3634,SL=.3486 // height and tilt of the slope in the middle of one of its five sides
 function desk(b){
  const bow=(p,o)=>b.lathe(p,0,F,MZ,{n:5,arc:2,ry:PI-1,...o})
@@ -115,7 +115,8 @@ function desk(b){
  // a stand with two headsets
  seat(b,.36,3.37,()=>{});seat(b,-.18,3.36,()=>{b.cyl(.06,.02,0,1.14,0,{c:INK,n:10});b.cyl(.012,.26,0,1.26,0,{c:STEEL,n:6});b.ring(.085,.013,0,1.32,0,{c:VIOLET,arc:PI,n:12,m:4});for(const u of[-.085,.085])b.cyl(.036,.035,u,1.31,0,{c:ORANGE,n:8,rz:PI/2})})
 }
-function chairs(b){for(const [f,c,a] of [[-.62,ROSE,0],[0,ORANGE,.25],[.62,'#2fb8b0',-.5]])seat(b,f,2.02,()=>b.at(0,0,0,a,()=>{
+// The button is pressed standing up, so the middle of the horseshoe stays free: 1.6 m between the two chairs.
+function chairs(b){for(const [f,c,a] of [[-.62,ROSE,0],[.62,'#2fb8b0',-.5]])seat(b,f,2.02,()=>b.at(0,0,0,a,()=>{
   for(let i=0;i<5;i++){const q=i*tau/5;b.bar([[0,.09,0],[.27*sin(q),.05,.27*cos(q)]],.022,{c:STEEL,n:5});b.ball(.03,.27*sin(q),.03,.27*cos(q),{c:INK,detail:0})}
   b.cyl(.03,.3,0,.24,0,{c:STEEL,n:8});b.lathe([[.1,.36],[.24,.39],[.26,.44],[.22,.47],[.001,.475]],0,0,0,{c:[mix(c,INK,.35),c],n:12})
   b.bar([[0,.4,-.2],[0,.5,-.28],[0,.72,-.27]],.02,{c:STEEL,n:5});b.slab([[-.2,-.13],[.2,-.13],[.23,.06],[.12,.17],[-.12,.17],[-.23,.06]],.06,0,.82,-.25,{c:[mix(c,INK,.3),c],bevel:.02,rx:-.1})}))}

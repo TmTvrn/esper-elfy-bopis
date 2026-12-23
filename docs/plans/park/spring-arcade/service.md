@@ -107,6 +107,15 @@ Run `python3 -B simulation.py` here against [layout.json](layout.json) to regene
 | 50 / 480 / 4 / 8 | 72 | 12 | 0/0/0 | 443/763/763 |
 | 50 / 480 / 4 / 12 | 72 | 0 | 0/0/0 | 123/123/123 |
 
+### Freight berths
+
+| Hour at the dock | Loads | Wait at the gate, mean/longest | Trucks waiting at once | Loads that found their berth taken | Cold load out of the cold | After the hour |
+| --- | --- | --- | --- | --- | --- | --- |
+| Booked loads, three crews | 16 | 0/1 min | 1 | 0 | 6 min | 0 min |
+| Oversize 20 min and rejected pallet 15 min together, three crews | 18 | 5/13 min | 4 | 8 | 6 min | 6 min |
+| The same with two crews | 18 | 13/30 min | 7 | 9 | 6 min | 28 min |
+| The same with three crews, oversize berth shut | 18 | 9/28 min | 6 | 10 | 6 min | 16 min |
+
 ### Cargo interlock with late trains
 
 | Grant rule / trains | Requests | Cycles inside lock | Wait |
@@ -143,10 +152,12 @@ Run `python3 -B simulation.py` here against [layout.json](layout.json) to regene
 
 ## Late trains and the west spine
 
-Claude's operations pass (blockout review, ops-light seat) replayed two risks the colour study left as prose.
+Claude's operations pass (blockout review, ops-light seat) replayed two risks the colour study left as prose. The third came with the redesign.
 
 - **Grant cargo cycles from the train, never from the clock.** The `grant()` rule in [envelope.py](envelope.py) reads the timetable. It passes on time, but when 30% of departures run 5–90 s late it starts **10 of 30** cycles while a train is inside the 6 m buffer, and 14 with one 240 s stall. With lost train position it keeps granting blind. The event rule starts a 45 s cycle only after positive clearance of the last train, and only if the cycle ends before the departed train reaches the buffer. It produced no cycle inside the lock in any case. Because the lock closes 68.5 s after departure, a cycle that starts before the train leaves RAIL always finishes first, so the rule never needs to hold a train. The cost is waiting: the p95 rises to 330 s with a stall and 475 s after five minutes without position. Queue cargo, never the train. Keep envelope.py's assertion as the scheduled-case check and treat this table as the operating rule.
 - **The DUG–OPS strip takes one cart.** The swept route in `check_layout()` is 1.8 m wide and 31 m long. With 24 runner and 12 stock round trips an hour, 26 of 72 passes meet a cart coming the other way. At the 72/h curbside surge, 104 of 192 passes do. Each meeting costs up to 31 s of reversing or waiting, and a loaded trolley cannot back out safely. Widen the strip to 3.6 m, add a passing bay at its corner (−58, 42), or run it one way with the return through CRW0. The Grin rear crossover (BACK, 4 m clear) can pass two carts and is not the limit, but keep performer escorts off it during the dock's waste runs.
+
+- **An oversize truck and a refused pallet at the same minute.** Four separate berths (cold, dry, oversize, returns) take sixteen booked loads an hour almost without waiting when three crews unload. If a 20-minute oversize load and a 15-minute refusal arrive together, the longest wait at the gate is 13 minutes and four trucks stand in the yard. With two crews it is 30 minutes and seven trucks, and the last leaves 28 minutes after the hour. So roster three receiving crews for the busy hour, keep the returns berth free for refusals and book no dry load in the quarter hour after an oversize slot. A cold load stays shut in its truck until berth and crew are both free, so it spends six minutes out of the cold in every case. The crew brings the empty cages back within the unloading time.
 
 ## Checkout and dispatch
 

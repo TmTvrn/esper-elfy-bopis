@@ -19,7 +19,7 @@ export const LANDS={
   metal:['#5fbf9d','#255c4e'],seat:['#7a5340','#4a342b'],glow:'#ffc257',pop:'#b4f53a',leaf:['#356f4e','#8fdc4c','#a86be0'],
   word:'bent pipe, flanges, rivets, valve wheels, caged bulbs; drips'},
  dig:{name:'The Diggings',level:'0',
-  floor:['#b99a7c','#cfb290','#785d42','#f7ecd2'],wall:['#3d2768','#9d7fc8','#d2b8f2'],ceil:['#46316c','#c9b48a','#ffb65a'],
+  floor:['#b99a7c','#cfb290','#785d42','#f7ecd2'],wall:['#664a90','#a988cf','#dcc4f4'],ceil:['#46316c','#c9b48a','#ffb65a'],
   metal:['#e9d8b0','#86704c'],seat:['#a3653a','#6d4226'],glow:'#ffb24a',pop:'#55e0d2',leaf:['#6b43a5','#c98bff','#ff9e6b'],
   word:'timber props, wedges, ore tubs, crystal clusters, banded agate; lanterns on hooks'},
  yard:{name:'The Switchyard',level:'01',

@@ -70,13 +70,14 @@ def rooms_():
     for x in (-35.1,-25.06):solid('G','rail',[x,63.45,.16,6.1],.75,'house')
     for x in (-34.9,-28.4):solid('G','rail',[x,63.45,3.3,.2],.75,'house')
     solid('0','rock',[-5.75,63.3,1.65,5.74],1.5,'dig');solid('0','rock',[-4.59,69.04,.49,.58],2,'dig')   # fallen rock: the slot behind the Fossil Dig outcrop
-    solid('0','rail',[-36.51,36.35,.12,.49],1.05,'goo')   # a rail shuts the slot between the sluice and the Mondomold stand
+    # Goo Sluice: Gunkworks and Mondomold face each other across a short aisle, open past the end of the sluice (art-goo.mjs, art-curio.mjs draw them).
+    solid('0','fitting',[-39.84,36.88,2.12,2.44],.9,'Mondomold');solid('0','fitting',[-35.22,37.18,1.44,2.54],.8,'Gunkworks')
     # The Reed baths washroom row stands off the fern shelves: 1.4 m between them (fittings.mjs and care.mjs draw it the same way).
     for q in solids:
         x,z,w,d=q['b']
         if q['k']=='stall' and q['l'] in '12' and z==42.25 and x<-13:
             q['b']=[round(-24.95+round((x+25.7)/1.38)*1.3,2),z,1.27,d] if x<-18.9 else [-18.45 if x<-17 else -16.22,z,w,d]
-    solid('1','bench',[-18.35,37.5,1.5,.85],1,'mender');solid('1','post',[18.95,16.8,.4,.4],1.7,'height');solid('1','easel',[-15.85,12.6,.8,.6],1.3,'pot')
+    solid('1','bench',[-18.35,37.5,1.5,.85],1,'mender');solid('1','post',[18.95,16.8,.4,.4],1.7,'height');solid('1','easel',[-13.55,12.4,.8,.6],1.3,'pot')
     solid('1','settee',[-30.75,25.9,.62,8],.75,'cove');solid('1','settee',[-29.65,25.15,3.4,.68],1.1,'cove')
     # the orchard trunks on the dining room's south wall are solid to the glass
     for x in (-10.5,-6,6,10.5,15,19.5):solid('1','trunk',[x-1.05,0,min(2.1,20.5-x+1.05),1.25],4,'orchard')
@@ -93,7 +94,7 @@ def rooms_():
     # Pick shelves for the online pantry lines (park/pantry.mjs): gondola, chilled case, freezer.
     solid('1','pantry',[-28.8,19.2,.9,3.2],1.9,'gondola');solid('1','pantry',[-28.5,16.07,1.7,.66],1.75,'chilled');solid('1','pantry',[-29.4,18.43,1.3,.68],1.1,'frozen')
     for l,b,h in (('2',[35.17,36.15,.36,1.2],1.6),('2',[-10.19,8.95,.45,1.1],2),('0',[-28.66,29.51,.18,.98],1.6)):solid(l,'pantry',b,h,'rack')
-    solid('1','stage',[27.6,39.1,7.6,3.75],1,'band');[solid('1','rail',b,1.1,'marble') for b in ([-16.7,39.2,2.4,.2],[-14.5,39.4,.2,2.2])]
+    solid('1','stage',[27.6,39.1,7.6,3.75],1,'band');[solid('1','rail',b,1.1,'pendulum') for b in ([-16.7,39.2,2.4,.2],[-14.5,39.4,.2,2.5],[-16.7,39.4,.2,2.5])]   # park/big-tick.mjs
 def lay():
     rooms_()
     open_=guest('1')
@@ -156,7 +157,6 @@ def rails_():
     rail('collect','1',[(14,88),(14,70),(16.1,70),(16.1,58.9),(18.6,58.9),(18.6,56)])
     rail('collect','1',[(-14,80),(-14,88)])
     rail('midway','1',[(18.6,55.9),(39.8,55.9)]);rail('midway','1',[(39.8,43),(39.8,9)]);rail('midway','1',[(39.8,56),(39.8,52)])
-    rail('clock','1',[(-16.65,39.25),(-14.35,39.25),(-14.35,41.55)])
 def small_():
     M,C,Q,G='market','clock','collect','midway'
     def p(kind,land,x,z,ang=0,**k):put(kind,land,'1',x,z,ang,**k)
@@ -188,7 +188,7 @@ def small_():
     # Canopy Market
     p('tray',M,-12.6,8.1,N);p('wash',M,-10.7,8.15,N);p('water',M,-9.2,8.15,N);p('bin1',M,-7,8.1);p('bin',M,19.4,8.2,N)
     p('bin',M,-16.6,19.6,E_);p('planter',M,-13.8,14.6,E_);p('perch',M,-16.7,21.3,E_);p('bench',M,-27.6,24.3,S_)
-    p('bin',M,-31.9,19.4,S_);p('safety',M,-14.6,12.75,N);p('cartbay',M,-35.4,19.05);p('sconce',M,-39.85,11.57,E_,y=2.2);p('sconce',M,-39.85,14.03,E_,y=2.2);p('perch',M,-33.4,19.55,S_);p('perch',C,-36.6,53);p('clock',M,-19.2,22.8)
+    p('bin',M,-31.9,19.4,S_);p('safety',M,-13.8,15.84,N);p('cartbay',M,-35.4,19.05);p('sconce',M,-39.85,11.57,E_,y=2.2);p('sconce',M,-39.85,14.03,E_,y=2.2);p('perch',M,-33.4,19.55,S_);p('perch',C,-36.6,53);p('clock',M,-19.2,22.8)
     for x in (-8,-1,6,13.2):p('lamp',M,x,8)
     p('bench',M,-4.4,8.1,N);p('bench',M,2.6,8.1,N);p('bin',M,4.6,8.1,N);p('planter',M,.6,8.1,N);p('bench',M,9.4,8.1,N);p('planter',M,11.4,8.1,N)
     p('map',M,15.7,12.4,N);p('tree',M,18.6,13.6)
@@ -249,7 +249,7 @@ def breaks_():
     q=lambda name,l,x,z,a,y=0:put(name,'',l,x,z,a,y=y)
     at=lambda x,z,cx,cz:round(atan2(cx-x,-(cz-z)),3)
     # Games: a glide match, a rally, one at the machines, one on the breath organ, one on the wall
-    q('crew_technician_reach','1',-62.5,39.25,E_);q('crew_picker_reach','1',-62.75,42.0,E_);q('crew_clerk_stand','1',-56.45,41.5,E_)
+    q('crew_technician_reach','1',-62.5,39.25,E_);q('crew_picker_reach','1',-62.75,42.0,E_);q('crew_clerk_stand','1',-56.45,41.8,E_)
     q('crew_host_stand','1',-63.7,49.2,W_,.3);q('crew_picker_reach','1',-62.7,54.55,N,.3)
     away=[dict(x=-58.7,z=39.25,ang=W_,pose='carry'),dict(x=-58.1,z=42.0,ang=W_,pose='look'),dict(x=-60.5,z=43.65,ang=S_,pose='wave'),dict(x=-61.6,z=53.0,ang=N+.4,pose='look')]
     away+=[dict(x=x,z=z,ang=a,pose='sit') for x,z,a in ((-61.75,48.25,-1.95),(-61.35,49.3,-1.6),(-62.6,47.35,-2.3))]
@@ -324,3 +324,8 @@ def openings():
     for l in '12':
         holes[l].append(b)
         for r in ([x-.1,z-.1,w+.2,.1],[x-.1,z+d,w+.2,.1],[x-.1,z,.1,d]):solid(l,'rail',[round(v,2) for v in r],1.1,'opening')
+    # The Clockwork Garden's pendulum goes down through the opening beside the marble run: the Station's ceiling is cut there too.
+    b=[-16.5,39.4,2,2];x,z,w,d=b;mid=Point(x+w/2,z+d/2)
+    parts.append(dict(kind='pendulum',level='1',x=x+w/2,z=z+d/2,ang=0,b=b))
+    for q in lands:
+        if q['level']=='0' and q.get('ceil') and Polygon(q['outline'],q['holes']).buffer(0).contains(mid):q['ceil']['holes']=q['holes']+[[[x,z],[x+w,z],[x+w,z+d],[x,z+d]]]

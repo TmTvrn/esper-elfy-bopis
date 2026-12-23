@@ -136,7 +136,7 @@ def seams(least=1.2):
 
 # ---- small things -----------------------------------------------------------------------------------------------------
 # Footprint of each kit part, width along its front and depth, for the clearance checks. Taken from the models.
-SIZE=dict(songstone=(.54,.54),bin=(1.55,.66),bin1=(.62,.62),bench=(2.1,.72),perch=(.62,.62),lamp=(.5,.5),planter=(1.7,.75),tree=(1.5,1.5),stall=(2.9,1.6),
+SIZE=dict(smell_post=(.3,.3),songstone=(.54,.54),bin=(1.55,.66),bin1=(.62,.62),bench=(2.1,.72),perch=(.62,.62),lamp=(.5,.5),planter=(1.7,.75),tree=(1.5,1.5),stall=(2.9,1.6),
     water=(1.1,.55),wash=(1.5,.6),tray=(1.6,.7),clock=(.6,.6),map=(1.7,.35),post=(.5,.5),safety=(.9,.35),aed=(.5,.3),cartbay=(2.4,1.8),bell=(.5,.5),switch=(.6,.3),
     pendant=None,basket=None,sconce=None,arm=None,rail=(2,.12),railpost=(.12,.12),queue=(1.5,.35),
     plinth=(1,1),case=(1.1,.8),dome=(.65,.65),podium=(2.4,2.4),stamp=(.55,.5),seedling=(.55,.55),brushbloom=(.8,.8),dicebush=(.8,.8),pompalm=(.8,.8),**{'try':(1.2,.6)})

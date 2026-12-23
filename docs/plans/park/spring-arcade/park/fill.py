@@ -184,7 +184,7 @@ COLLECT=LINEUP['L6']
 EXTRA={
  'L1/W':[(100,2250,4080,330,'cryptid-department-evidence hazard-berry-charm-set'),(1350,2250,4270,330,'rotten-cherry-arcade-mystery-pack cryptid-department-evidence hazard-berry-charm-set')],
  'L4/W':[(100,100,7900,180,MENU),(500,100,7900,180,MENU)],
- 'L4/I':[(250,80,1620,170,MENU)],
+ 'L4/I':[(250,80,1620,170,MENU),(580,80,1620,190,MENU)],
  'L6/I':[(150,100,5900,300,COLLECT),(620,100,5900,300,COLLECT)]}
 def extra():
     rows=[]

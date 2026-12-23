@@ -95,13 +95,22 @@ function bank(b){
 function niches(b){
  b.at(.85,.08,56.9,0,()=>{
   b.chamfer(3.5,2.75,.12,0,1.5,.04,{c:['#24163f','#3d2768'],r:.04});b.box(3.6,.3,.34,0,.15,-.04,{c:['#2a1838','#5d3a94'],bevel:.04});b.box(3.6,.06,.3,0,.33,-.04,{c:BRASS})
-  for(let i=0;i<3;i++){const x=-1.14+i*1.14,c=[['#7b3ff0','#d9b0ff'],['#1aa89c','#a8fff0'],['#e85a9a','#ffd0e6']][i],A=Array.from({length:9},(_,k)=>{const t=PI*k/8;return [x-.44*cos(t),1.85+.6*sin(t)]})
+  for(let i=0;i<3;i++){const x=-1.14+i*1.14,c=[['#4a2596','#8a6ab4'],['#126a66','#5aa8a0'],['#8e3868','#b0809c']][i],A=Array.from({length:9},(_,k)=>{const t=PI*k/8;return [x-.44*cos(t),1.85+.6*sin(t)]})
    b.slab([[x-.44,.75],[x+.44,.75],...A.slice().reverse()],.03,0,0,-.04,{c:['#160b28','#3a1f5c']});b.bar([[x-.44,.75,-.07],...A.map(([p,q])=>[p,q,-.07]),[x+.44,.75,-.07]],.045,{c:[BRASS2,BRASS],n:6,smooth:false});b.box(1.0,.08,.26,x,.72,-.12,{c:BRASS})
    for(let k=0;k<5;k++){const a=-.44+k*.22,l=.62+.4*cos(a*1.8)-.08*(k%2);b.bar([[x+.08*(k-2),.78,-.1],[x+.08*(k-2)+sin(a)*l,.78+cos(a)*l,-.16]],t=>.1*(1-t*.85),{c,n:5,smooth:false})}
    b.ball(.05,x,2.28,-.1,{c:'#ffe0a0',glow:true,detail:1});b.cyl(.09,.06,x,2.35,-.1,{c:BRASS,n:8})}
  })
 }
+// The Sighing Arch breathes light: a warm seam round the way through, on both faces, and a crown of lit crystals along its back.
+function sigh(b){
+ b.at(-9.4,.08,58.6,-.55,()=>{
+  const In=[[.6,.1],[.645,.8],[.65,1.35],[.58,1.65],[.4,1.93],[.2,2.07],[0,2.1]],path=[...In,...In.slice(0,-1).reverse().map(([x,y])=>[-x,y])]
+  for(const f of [-1,1])b.bar(path.map(([x,y])=>[x,y,f*(.6-.055*y)]),.042,{c:['#ff8a2a','#ffe6a0'],n:5,seg:24,glow:true})
+  for(const [x,y,a,l] of [[1.33,1.95,1.05,.34],[1.08,2.36,.8,.42],[.72,2.72,.45,.5],[.2,2.94,.1,.6],[-.32,2.84,-.25,.52],[-.72,2.5,-.6,.44],[-1.12,2.24,-.85,.38],[-1.33,1.85,-1.1,.32]])b.bar([[x-.05*sin(a),y-.08,0],[x+sin(a)*l,y+cos(a)*l,0]],t=>.085*(1-t*.9),{c:['#ff9a3a','#fff0b8'],n:5,smooth:false,glow:true})
+ })
+}
 export function under(){
+ hero('Fossil Dig · light on the arch','shell0',sigh)
  hero('Understone · crystal niches','shell0',niches)
  hero('Understone · street bank','shell0',bank)
  hero('Understone · sleeping mech','shell0',mech)

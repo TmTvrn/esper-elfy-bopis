@@ -16,7 +16,8 @@ const X0=-152,Z0=-44,Y0=-4.5,NX=226,NZ=142,NY=17,DY=1.5,N=NX*NZ*NY
 const field=new T.Data3DTexture(new Uint16Array(N*4),NX,NZ,NY)
 Object.assign(field,{format:T.RGBAFormat,type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,wrapS:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,wrapR:T.ClampToEdgeWrapping,unpackAlignment:1})
 // The key of each land: one number per square metre and storey (red Underway, green Station, blue Loop, alpha Attic), 100 for "as painted".
-const keys=new T.DataTexture(new Uint8Array(NX*NZ*4).fill(100),NX,NZ)
+const KEYMAX=3.2,KEYED=255/KEYMAX   // the brightest key a land can have, and what 1 is in the bytes of the picture that holds them
+const keys=new T.DataTexture(new Uint8Array(NX*NZ*4).fill(Math.round(KEYED)),NX,NZ)
 Object.assign(keys,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,unpackAlignment:1,needsUpdate:true})
 // Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.
 // eve: 0 by day, 1 after dark. shine: soft reflection of the lamps on anything smooth. glow: how far lit parts go past white, for the bloom.
@@ -34,7 +35,7 @@ vec4 pkField(vec3 p){return texture(uPkField,(vec3(p.x,-p.z,p.y)-vec3(${X0}.,${Z
 #if defined(PARK_FIELD)||defined(PARK_GLOW)||defined(PARK_STILL)
 uniform float uPkHush,uPkToned;uniform sampler2D uPkTone;
 // How light this land is kept, on everything but printed goods, signs and hung pictures.
-float pkKey(vec3 p){vec4 t=texture(uPkTone,(vec2(p.x,-p.z)-vec2(${X0}.,${Z0}.))/vec2(${NX}.,${NZ}.));return mix(1.,(p.y<-.3?t.r:p.y<5.85?t.g:p.y<11.85?t.b:t.a)*2.55,uPkToned);}
+float pkKey(vec3 p){vec4 t=texture(uPkTone,(vec2(p.x,-p.z)-vec2(${X0}.,${Z0}.))/vec2(${NX}.,${NZ}.));return mix(1.,(p.y<-.3?t.r:p.y<5.85?t.g:p.y<11.85?t.b:t.a)*${KEYMAX},uPkToned);}
 // A lighter land lifts its shadows and middle tones and leaves its whites; a deeper one keeps more of its highlights.
 vec3 pkKeyed(vec3 c,vec3 p){float k=pkKey(p);return c*k/(1.+(k-1.)*min(1.,max(c.r,max(c.g,c.b)))*(k>1.?.9:.5));}
 // Pantry Row tells one story at a time: whatever stands on top of its shelves steps back, so the goods and the tower lead.
@@ -388,9 +389,8 @@ const STAY={midway:2.1,paper:.74,cloud:.6,orchard:.46,market:.46,clock:.42,colle
 // and the Diggings are bright, Tide Court lies between, Pipe Row and the Switchyard are deep. On the Loop the Collectors' Quarter is
 // the bright gallery between two darker streets; upstairs the Cloud Garden is light and Orchard Trail lies in leaf shade.
 // 1 is "as painted". A room can have a key of its own. Printed goods, signs and hung pictures are left alone, so they stand out.
-export const KEY={'0':{tide:1.6,star:1.6,dig:2.5,pipe:.3,yard:.3,midway:2.1,paper:1.2,orchard:2.2,L1:.9},'1':{market:1.2,clock:.76,collect:1.6,midway:.82,L1:.9},'2':{paper:.42,cloud:2.3,orchard:.62}}
+export const KEY={'0':{tide:1.55,star:1.6,dig:3.1,pipe:.26,yard:.26,midway:2,paper:1.2,orchard:2.2,L1:.9},'1':{market:1.2,clock:.76,collect:1.6,midway:.82,L1:.9},'2':{paper:.42,cloud:2.3,orchard:.62}}
 /** Fill the keys, softened over about four metres where two lands meet. `more` changes some of them for a trial: {'0':{pipe:.6}} */
-const KEYED=100   // 2.55 is the most a byte can hold
 export function keyed(more={}){
  const d=keys.image.data
  ;['B','0','1','2'].forEach((l,q)=>{const K={...KEY[l],...more[l]};let a=new Float32Array(NX*NZ)

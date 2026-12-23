@@ -8,7 +8,7 @@ import {ctx} from '../model.mjs'
 const INK='#1a1030',CREAM='#fff0d0'
 const CUT=.42                                                   // the corners of the square cut are closed to an octagon
 const ring=([x,z,w,d],o=0)=>{const a=x-o,c=x+w+o,e=z-o,f=z+d+o,k=CUT-o*.4;return [[a+k,e],[c-k,e],[c,e+k],[c,f-k],[c-k,f],[a+k,f],[a,f-k],[a,e+k]]}
-function rim(b,h,y,under,land,below){const L=LANDS[land],U=LANDS[below],o=ring(h),[x,z,w,d]=h
+export function rim(b,h,y,under,land,below){const L=LANDS[land],U=LANDS[below],o=ring(h),[x,z,w,d]=h
  // corner plates: floor on top, ceiling below
  for(const [cx,cz,sx,sz] of [[x,z,1,1],[x+w,z,-1,1],[x+w,z+d,-1,-1],[x,z+d,1,-1]]){const A=[cx,cz],B=[cx+sx*CUT,cz],C=[cx,cz+sz*CUT],flip=sx*sz<0
   const face=(yy,up,c)=>{const p=[A,B,C].map(([u,v])=>[u,yy,v]);(up===flip)?b.tri(p[0],p[2],p[1],{c}):b.tri(p[0],p[1],p[2],{c})}
