@@ -4,6 +4,7 @@ import * as T from 'three'
 import {sculptFigure} from '../../people/traveller-figures.mjs'
 import {glass} from '../../core/prop-kit.mjs'
 import {buildFace} from './face.mjs'
+import {createArmMesh} from './arm-mesh.mjs'
 
 export const skinned = new T.MeshStandardMaterial({vertexColors: true, roughness: 0.58, metalness: 0.06, flatShading: true})
 const glowing = new T.MeshBasicMaterial({vertexColors: true})
@@ -66,18 +67,17 @@ function tinted(geo, tint) {
   return g
 }
 
-const paint = color => new T.MeshStandardMaterial({color, roughness: 0.58, metalness: 0.06, flatShading: true})
 const UP = new T.Vector3(0, 1, 0),
   a = new T.Vector3(),
   b = new T.Vector3()
 /** A tapering bar of length 1 along y, stood between two points by span(). */
-const limb = (r0, r1, mat) => new T.Mesh(new T.CylinderGeometry(r1, r0, 1, 7).translate(0, 0.5, 0), mat)
-function span(mesh, from, to) {
+const limb = (r0, r1) => new T.CylinderGeometry(r1, r0, 1, 7).translate(0, 0.5, 0)
+function span(node, from, to) {
   a.subVectors(to, from)
   const L = a.length() || 1e-3
-  mesh.position.copy(from)
-  mesh.quaternion.setFromUnitVectors(UP, a.divideScalar(L))
-  mesh.scale.y = L
+  node.position.copy(from)
+  node.quaternion.setFromUnitVectors(UP, a.divideScalar(L))
+  node.scale.y = L
 }
 
 /** species: a key of the park's SPECIES; tint: the color of the cloth. */
@@ -117,28 +117,37 @@ export function createPuppet({species, tint}) {
   const thick = 0.066 * (species === 'plume' ? 0.82 : species === 'pod' ? 1.12 : 1),
     reach = (B.sh - B.hip) * 1.12 + 0.08,
     shoulderX = species === 'pod' ? B.top * 1.02 : B.top * 0.9
-  const cloth = paint(tint),
-    fold = paint(new T.Color(tint).multiplyScalar(0.78)),
-    trim = paint('#f2bb4c'),
-    skin = paint(q.look.skin)
-  own.push(cloth, fold, trim, skin)
+  const cloth = new T.Color(tint),
+    fold = new T.Color(tint).multiplyScalar(0.78),
+    trim = new T.Color('#f2bb4c'),
+    skin = new T.Color(q.look.skin)
+  const parts = []
+  const part = (geo, color, under) => {
+    const node = new T.Object3D()
+    parts.push({node, geo, color, under})
+    return node
+  }
   const arms = [-1, 1].map(side => {
     const shoulder = new T.Vector3(side * shoulderX, B.sh - 0.07, 0),
-      upper = limb(thick * 1.1, thick * 1.02, cloth),
-      fore = limb(thick * 1.0, thick * 1.4, fold),
-      cuff = limb(thick * 1.55, thick * 1.55, trim),
-      hand = new T.Group(),
-      palm = new T.Mesh(new T.IcosahedronGeometry(thick * 0.92, 1), skin),
-      thumb = new T.Mesh(new T.IcosahedronGeometry(thick * 0.42, 0), skin),
-      knob = new T.Mesh(new T.IcosahedronGeometry(thick * 1.12, 1), cloth)
+      first = parts.length,
+      upper = part(limb(thick * 1.1, thick * 1.02), cloth),
+      fore = part(limb(thick * 1.0, thick * 1.4), fold),
+      cuff = part(limb(thick * 1.55, thick * 1.55), trim),
+      hand = new T.Object3D(),
+      palm = part(new T.IcosahedronGeometry(thick * 0.92, 1), skin, hand),
+      thumb = part(new T.IcosahedronGeometry(thick * 0.42, 0), skin, hand),
+      knob = part(new T.IcosahedronGeometry(thick * 1.12, 1), cloth)
     palm.scale.set(1, 1.05, 1.1)
     thumb.position.set(-side * thick * 0.75, thick * 0.45, thick * 0.2)
-    hand.add(palm, thumb)
     knob.position.copy(shoulder)
-    lean.add(upper, fore, cuff, hand, knob)
-    own.push(upper.geometry, fore.geometry, cuff.geometry, palm.geometry, thumb.geometry, knob.geometry)
-    return {side, shoulder, upper, fore, cuff, hand, elbow: new T.Vector3(), at: new T.Vector3(side * B.hem * 0.82, B.hip * 0.95, 0.03)}
+    const last = parts.length
+    const elbow = new T.Vector3(),
+      at = new T.Vector3(side * B.hem * 0.82, B.hip * 0.95, 0.03)
+    return {side, shoulder, upper, fore, cuff, hand, elbow, at, first, last}
   })
+  const sleeves = createArmMesh(parts, skinned, new T.Vector3(0, B.sh, 0), reach + 0.4)
+  lean.add(sleeves.mesh)
+  own.push({dispose: sleeves.free})
 
   /** Put an arm's hand at its place (`arm.at`), the elbow out and back. */
   function solve(arm) {
@@ -161,6 +170,7 @@ export function createPuppet({species, tint}) {
     b.copy(elbow).lerp(at, 0.98)
     span(arm.cuff, a.clone().lerp(b, -0.1), b)
     arm.hand.position.copy(at)
+    for (let i = arm.first; i < arm.last; i++) sleeves.write(i)
   }
   for (const arm of arms) solve(arm)
 

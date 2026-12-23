@@ -1,24 +1,37 @@
-// What people say while you work: a bubble that comes, waits and goes. A flash order comes louder.
-// It never needs an answer here; the cuff keeps everything.
-import {make, dress, icon} from './kit.mjs'
+// What people say while you work: a bubble that comes, waits and goes. A flash order comes louder. The newest two are read out in full;
+// an older one draws in to the face that said it. It never needs an answer here; the cuff keeps everything.
+import {make, dress, icon, whoFace} from './kit.mjs'
 
 const STAY = 6.5, // seconds
-  MOST = 2
-export function createNotes({keyFor}) {
-  const el = make('div', 'notes'),
+  MOST = 2, // bubbles in full; one on a small screen
+  SHORT = 520, // pixels of height
+  DOTS = 3
+/** face(id): the picture of a colleague, if there is one. */
+export function createNotes({keyFor, face}) {
+  const dots = make('div', 'dots'),
+    el = make('div', 'notes', dots),
     up = []
   el.setAttribute('role', 'status')
-  const add = (node, stay, cls) => {
+  function add(node, stay, cls) {
     node.className = 'note ' + cls
     dress(node, {shape: cls === 'flash' ? 'pod' : 'dropRight'})
     el.append(node)
     requestAnimationFrame(() => node.classList.add('on'))
     up.push({node, left: stay})
-    while (up.length > MOST) go(up.shift())
+    const most = el.closest('.touch') || innerHeight < SHORT ? 1 : MOST
+    for (const old of up.slice(0, -most))
+      if (old.node.parentNode !== dots)
+        if (old.node.querySelector('.dw-who')) {
+          old.node.classList.add('dot')
+          dots.append(old.node)
+        } else go(old)
+    if (dots.children.length > DOTS) go(up.find(n => n.node === dots.firstChild))
   }
   const go = n => {
+    if (up.includes(n)) up.splice(up.indexOf(n), 1)
     n.node.classList.remove('on')
-    setTimeout(() => n.node.remove(), 350)
+    n.node.classList.add('gone')
+    setTimeout(() => n.node.remove(), 220)
   }
   return {
     el,
@@ -26,9 +39,12 @@ export function createNotes({keyFor}) {
       if (e.kind === 'message')
         add(
           make('div', '', [
-            e.from && make('small', '', e.name || e.from),
-            make('p', '', e.text),
-            e.reply?.length && make('div', 'hint', [make('span', 'dw-key', keyFor('cuff')), ' answer']),
+            whoFace(e.name || e.from || '?', face?.(e.from)),
+            make('div', 'said', [
+              e.from && make('small', '', e.name || e.from),
+              make('p', '', e.text),
+              e.reply?.length && make('div', 'hint', [make('span', 'dw-key', keyFor('cuff')), ' answer']),
+            ]),
           ]),
           STAY,
           'talk',
@@ -53,11 +69,7 @@ export function createNotes({keyFor}) {
       }
     },
     frame(dt) {
-      for (const n of [...up])
-        if ((n.left -= dt) <= 0) {
-          up.splice(up.indexOf(n), 1)
-          go(n)
-        }
+      for (const n of [...up]) if ((n.left -= dt) <= 0) go(n)
     },
   }
 }
