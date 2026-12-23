@@ -15,7 +15,7 @@ const CSS = `
 .pl-plate .dw-button{min-width:calc(150*var(--u))}
 .pl-plate .do{display:flex;gap:var(--s-16);margin-top:var(--s-16);white-space:nowrap}
 /* the slip of the break */
-.pl-slip{width:max(calc(312*var(--u)),calc(228*var(--t)));margin-right:var(--s-16);padding:var(--s-20) var(--s-16) var(--s-16);pointer-events:auto}
+.pl-slip{width:max(calc(312*var(--u)),calc(150*var(--t) + 76px));margin-right:var(--s-16);padding:var(--s-20) var(--s-16) var(--s-16);pointer-events:auto}
 .pl-slip .head{display:flex;justify-content:space-between;align-items:center;padding:0 var(--s-12)}
 .pl-slip .head h3{font:var(--f-title)}
 .pl-slip .clock{padding:var(--s-2) var(--s-12);margin-right:calc(-1*var(--s-12))}
@@ -39,7 +39,7 @@ const CSS = `
 @keyframes pl-lit{from{scale:1.35}}
 @keyframes pl-shout{0%{opacity:0;scale:1.5}18%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0}}
 @keyframes pl-fade{from{opacity:.85}to{opacity:0}}
-@media (max-height:500px){.pl-plate .big,.pl-plate .big .dw-num{font:var(--f-sign)}.pl-slip .dw-key,.pl-slip .dw-row .dw-dim{display:none}.pl-slip .dw-row .end small{display:none}
+@media (max-height:500px){.pl-plate .big,.pl-plate .big .dw-num{font:var(--f-sign)}.pl-slip .dw-key,.pl-slip .dw-row .dw-dim{display:none}.pl-slip .dw-row .end small{display:none}.pl-slip{padding-inline:var(--s-12)}.pl-slip .dw-row{padding-inline:var(--s-16);gap:var(--s-4)}.pl-slip .head{padding:0 var(--s-16)}
 .pl-slip .head h3{font:var(--f-label)}.pl-slip .clock .dw-num{font:var(--f-title)}.pl-slip .dw-list{gap:var(--s-4)}}
 `
 export const addPlayStyle = () => addCss('pl-style', CSS)
