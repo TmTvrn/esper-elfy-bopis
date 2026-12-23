@@ -222,7 +222,7 @@ export function createOfficeScreen({kit}) {
     addCss('cl-office-css', CSS)
     const room = createOffice({still: kit.still, portrait: portraits().brightly, score: summary.score}),
       said = make('div', 'cl-said'),
-      wall = make('div', 'cl-wall', [said])
+      wall = make('div', 'dew cl-wall', [said])
     document.body.append(wall)
     kit.parts.wrist?.hide?.(true)
     live = {day, summary, room, wall, said, mood: 'glad', act: 'wave', rng: makeRng((day.options.seed || 1) * 31 + 5), steps: []}

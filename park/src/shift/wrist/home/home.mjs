@@ -226,12 +226,22 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
     for (const q of pods) q.lit.to = q === p && !asked ? 1 : 0
     if (p) tell(p)
   })
-  const stop = everyFrame(dt => {
+  // A press while it wakes: straight to the open sky.
+  const skip = e => {
+    if (waking < BOOT && !e.repeat) waking = BOOT - 0.001
+  }
+  addEventListener('keydown', skip, true)
+  addEventListener('pointerdown', skip, true)
+  let last = performance.now()
+  const stop = everyFrame((dt, now) => {
     if (closed) return false
+    // Waking and leaving take their own seconds, also where pictures are few.
+    const real = Math.min(0.5, Math.max(0, (now - last) / 1000))
+    last = now
     t += dt
     frame++
     if (waking < BOOT) {
-      waking += dt
+      waking += real
       if (waking >= BOOT * 0.62 && el.classList.contains('asleep')) {
         el.classList.remove('asleep')
         word.classList.add('off')
@@ -290,7 +300,7 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
       })
     }
     if (going) {
-      going.at += dt
+      going.at += real
       if (going.at > LAUNCH * 1.35) {
         const id = going.p.id
         stop()
@@ -333,6 +343,8 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
       closed = true
       stop()
       removeEventListener('resize', layout)
+      removeEventListener('keydown', skip, true)
+      removeEventListener('pointerdown', skip, true)
       focus.end()
       glass.free()
       el.dw.end()

@@ -8,24 +8,26 @@ import {portraits} from './portraits.mjs'
 import {hold, fit} from './scene.mjs'
 
 const CSS = `
-.dew .cl-roster{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:min(440px,48vw);padding:18px 22px}
+.dew .cl-roster{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:min(max(440px,450*var(--u)),48vw);padding:calc(18*var(--u)) calc(22*var(--u))}
 .cl-roster h2{margin:0}
-.cl-people{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}
-.cl-who{display:flex;gap:8px;align-items:center;position:relative;min-width:0;text-align:left}
-.cl-who img{width:50px;height:50px;border-radius:40% 46% 42% 48%;background:radial-gradient(circle at 40% 30%,#fff,var(--face,#d9ccff));flex:none}
+.cl-people{display:grid;grid-template-columns:1fr 1fr;gap:calc(6*var(--u)) calc(10*var(--u));margin:calc(8*var(--u)) 0}
+.cl-who{display:flex;gap:calc(8*var(--u));align-items:center;position:relative;min-width:0;text-align:left}
+.cl-who img{width:calc(50*var(--u));height:calc(50*var(--u));border-radius:40% 46% 42% 48%;background:radial-gradient(circle at 40% 30%,#fff,var(--face,#d9ccff));flex:none}
 .cl-who b{display:block;white-space:nowrap}
-.cl-who small{display:block;font-size:13px;line-height:1.2;opacity:.8}
+.cl-who small{display:block;font-size:calc(13*var(--t));line-height:1.2;opacity:.8}
 .cl-who.out img{filter:grayscale(1);opacity:.55}
-.cl-who.out::after{content:'${ROSTER.out}';position:absolute;left:4px;top:15px;font:900 13px system-ui;letter-spacing:.1em;color:#d0245c;
-  border:2.5px solid #d0245c;border-radius:6px;padding:0 5px;rotate:-14deg;background:rgba(255,255,255,.88)}
-.cl-brief{margin:4px 0 10px;padding:9px 14px;border-radius:18px 18px 18px 6px;background:rgba(124,92,201,.18);text-align:left}
+.cl-who.out::after{content:'${ROSTER.out}';position:absolute;left:calc(4*var(--u));top:calc(15*var(--u));font:900 calc(13*var(--t)) system-ui;letter-spacing:.1em;color:#d0245c;
+  border:2.5px solid #d0245c;border-radius:6px;padding:0 calc(5*var(--u));rotate:-14deg;background:rgba(255,255,255,.88)}
+.cl-brief{margin:calc(4*var(--u)) 0 calc(10*var(--u));padding:calc(9*var(--u)) calc(14*var(--u));border-radius:18px 18px 18px 6px;background:rgba(124,92,201,.18);text-align:left}
 .cl-brief p{margin:0}
-.cl-carts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0}
-.cl-carts .dw-button{padding:6px 4px;min-width:0;font-size:13px;justify-content:center}
+.cl-carts{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(6*var(--u));margin:calc(4*var(--u)) 0}
+.cl-carts .dw-button{padding:calc(6*var(--u)) calc(4*var(--u));min-width:0;font-size:calc(13*var(--t));justify-content:center}
 .cl-carts .dw-button[aria-pressed=true]{border-radius:999px;box-shadow:0 0 0 3px #ffb02e,0 0 14px #ffb02e99}
-.dew .cl-roster .cl-cartnote{font-size:13px;line-height:18px;height:18px;margin:6px 0 16px;opacity:.8;text-align:center;white-space:nowrap;overflow:hidden}
+.dew .cl-roster .cl-cartnote{font-size:calc(13*var(--t));line-height:calc(18*var(--t));height:calc(18*var(--t));margin:calc(6*var(--u)) 0 calc(16*var(--u));opacity:.8;text-align:center;white-space:nowrap;overflow:hidden}
 .cl-roster .dw-button.action{width:100%;justify-content:center}
 @media(max-width:700px){.dew .cl-roster{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none}}
+@media(max-height:520px) and (min-width:701px){.dew .cl-roster{width:min(600px,72vw);padding:12px 20px}.cl-people{grid-template-columns:repeat(3,1fr);margin:6px 0}
+  .cl-who img{width:42px;height:42px}.cl-brief{margin:4px 0 6px;padding:6px 14px}.dew .cl-roster .cl-cartnote{margin:3px 0 8px}}
 `
 const EYE = {x: -50.2, y: 1.85, z: 25.4},
   LOOK = {x: -49.2, y: 1.15, z: 31.6}

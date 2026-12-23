@@ -1,6 +1,6 @@
 // The Orders page. Everything that wants something from you is a pod on the vine to the left, most urgent first. One of them is open:
 // its toys as they look, and in the biggest letters where they stand.
-import {make, pod, button, badge, toy, landMark, icon, toteMark, numeral, escapeHtml} from './kit.mjs'
+import {createFace, everyFrame, make, pod, button, badge, toy, landMark, icon, toteMark, numeral, escapeHtml} from './kit.mjs'
 import {STAGGER} from './tokens.mjs'
 import {mmss} from './tote-pods.mjs'
 
@@ -61,7 +61,7 @@ export function createOrdersPage(ask) {
                 : kind === 'coming'
                   ? 'On the way here'
                   : kind === 'offer'
-                    ? `Wants ${o.lines.reduce((n, l) => n + l.qty, 0)}, +${o.pay} s`
+                    ? `Wants ${o.lines.reduce((n, l) => n + l.qty, 0)}`
                     : o.state === 'packed'
                       ? 'Packed'
                       : `${got} of ${o.lines.length} in the tote`,
@@ -198,6 +198,19 @@ export function createOrdersPage(ask) {
     ].filter(Boolean)
   }
 
+  /** Somebody to look at while nobody wants anything. */
+  const idle = () => {
+    const f = createFace(100, 'idle')
+    let t = 0
+    f.look(-0.5, 0.2)
+    everyFrame(dt => {
+      if (t > 0.1 && !f.el.isConnected) return false
+      if (Math.floor((t += dt) / 2.2) !== Math.floor((t - dt) / 2.2)) f.look(Math.sin(t * 7) * 0.9, 0.35)
+      f.step(dt)
+    })
+    return f.el
+  }
+
   const way = ask.slice?.()
   /** The line the slice of the map is about: the one you are on, else the first that is still open. */
   const wayTo = o => {
@@ -242,9 +255,15 @@ export function createOrdersPage(ask) {
           sheet.replaceChildren(
             ...(o
               ? inside(o, v)
-              : [make('div', 'o-none', [make('h2', '', 'Nobody wants anything'), make('p', 'dw-dim', 'Enjoy it. It never lasts.')])]),
+              : [
+                  make('div', 'o-none', [
+                    idle(),
+                    make('h2', '', 'Nobody wants anything'),
+                    make('p', 'dw-dim', 'Enjoy it. It never lasts.'),
+                  ]),
+                ]),
           )
-          el.classList.toggle('none', !o)
+          el.classList.toggle('no-orders', !o)
           const n = o ? o.lines.filter(l => l.state === 'open').length : 0
           sheet.classList.toggle('one', n === 1)
           sheet.classList.toggle('two', n === 2)
