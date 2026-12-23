@@ -1,192 +1,250 @@
-// The Orders page: who waits at the curb, what is on the cart line by line, and what is offered.
+// The Orders page. Everything that wants something from you is a pod on the vine to the left, most urgent first. One of them is open:
+// its toys as they look, and in the biggest letters where they stand.
 import {make, pod, button, badge, toy, landMark, icon, toteMark, numeral, escapeHtml} from './kit.mjs'
+import {STAGGER} from './tokens.mjs'
 import {mmss} from './tote-pods.mjs'
 
 const TEMP = {chilled: ['cool', 'Cold'], frozen: ['frost', 'Frozen']}
 const DONE = {got: 'In the tote', out: 'Left out', swapped: 'Swapped', dropped: 'Fell off the cart'}
+const kindOf = o => (o.car ? 'car' : o.tote >= 0 ? 'cart' : o.near != null ? 'coming' : o.state === 'offered' ? 'offer' : 'rest')
+const secondsOf = o => (o.car ? o.car.left : o.near != null && o.tote < 0 ? o.near : o.left)
 
-/** ask: {act(name, value), keyFor(action)}. Returns {el, read(view), pick(i)}: pick answers the number keys. */
+/** ask: {act(name, value), keyFor(action), light(element)}. Returns {el, read(view), pick(i)}: pick answers the number keys. */
 export function createOrdersPage(ask) {
-  const curb = make('div', 'o-curb'),
-    mine = make('div', 'o-mine'),
-    offers = make('div', 'o-offers'),
-    head = make('h3', '', 'On the cart'),
-    askHead = make('h3', '', 'Who wants what'),
-    el = make('div', 'page orders', [make('div', 'dw-scroll left', [curb, head, mine]), make('div', 'dw-scroll right', [askHead, offers])])
-  const clocks = new Map() // node -> how to read its seconds from the view
-  let was = '',
-    open = null, // the line whose choices are shown: 'no/key'
+  const vine = make('div', 'o-vine'),
+    rail = make('div', 'o-rail dw-scroll', vine),
+    sheet = make('div', 'o-open dw-scroll'),
+    el = make('div', 'page orders', [rail, sheet])
+  const clocks = new Map() // numeral -> number of the order it counts for
+  let rows = '',
+    body = '',
+    chosen = null, // the order that is open
+    more = null, // the line whose choices are shown
     view = null
-  const tick = (o, kind) => {
+  const everything = v => [...v.orders.filter(o => kindOf(o) !== 'rest'), ...v.offers]
+  const tick = o => {
     const n = numeral('0:00')
     n.classList.add('left')
-    clocks.set(n, [o.no, kind])
+    clocks.set(n, o.no)
     return n
   }
-  const lineRow = (o, l) => {
-    const id = o.no + '/' + l.key,
-      live = l.state === 'open',
-      b = pod(
+  const act = (name, value) => () => {
+    more = null
+    ask.act(name, value)
+  }
+
+  // ---- the vine ----
+  function bud(o, i, offer) {
+    const kind = kindOf(o),
+      got = o.lines.filter(l => l.state !== 'open').length,
+      e = pod(
+        [
+          make(
+            'span',
+            'mark',
+            kind === 'car'
+              ? make('b', '', o.car.bay)
+              : {html: kind === 'cart' ? toteMark(o.tote) : icon(kind === 'offer' ? (o.flash ? 'flash' : 'gift') : 'car')},
+          ),
+          make('span', 'who', [
+            make('b', '', o.guest),
+            make(
+              'small',
+              '',
+              kind === 'car'
+                ? o.car.who === 'runner'
+                  ? 'A runner has it'
+                  : o.car.who === 'you'
+                    ? 'You have the bags'
+                    : 'Waiting at the curb'
+                : kind === 'coming'
+                  ? 'On the way here'
+                  : kind === 'offer'
+                    ? `Wants ${o.lines.reduce((n, l) => n + l.qty, 0)}, +${o.pay} s`
+                    : o.state === 'packed'
+                      ? 'Packed'
+                      : `${got} of ${o.lines.length} in the tote`,
+            ),
+          ]),
+          offer != null && offer < 4 && make('span', 'dw-key', String(offer + 1)),
+          tick(o),
+        ],
+        {tag: 'button', shape: i % 2 ? 'bean' : 'pod', cls: `o-bud ${kind} ${o.flash ? 'hot' : ''} m${o.car?.mood ?? 0}`},
+      )
+    e.type = 'button'
+    e.dataset.id = 'o' + o.no
+    e.style.setProperty('--i', i)
+    e.addEventListener('dw:lit', () => choose(o.no))
+    // Pressing a pod goes on to what is inside; on an offer that is the button that takes it.
+    e.addEventListener('click', () => {
+      choose(o.no)
+      const first = sheet.querySelector('button')
+      if (first) ask.light(first)
+    })
+    return e
+  }
+  function choose(no) {
+    if (chosen === no) return
+    chosen = no
+    more = null
+    body = ''
+    if (view) page.read(view)
+  }
+
+  // ---- what is open ----
+  function lineCard(o, l, i, offered) {
+    const id = `${o.no}/${l.key}`,
+      e = pod(
         [
           toy(l.key),
-          make('div', 'what', [
-            make('b', '', l.name + (l.qty > 1 ? ` × ${l.qty}` : '')),
+          make('div', 'spot', [
+            make('div', 'at', [landMark(l.land), make('b', '', l.shelf)]),
+            make('div', 'land', l.landName),
+            make('div', 'thing', l.name + (l.qty > 1 ? ` × ${l.qty}` : '')),
             make('div', 'tags', [
               make('span', 'size', l.size),
               TEMP[l.temp] && {html: `<span class="temp ${l.temp}">${icon(TEMP[l.temp][0])}${TEMP[l.temp][1]}</span>`},
-              live
-                ? make('span', l.believed ? 'dw-dim' : 'none', l.believed ? `${l.believed} there, I think` : 'None there, I think')
-                : make('span', 'dw-dim', DONE[l.state] || ''),
+              !offered && make('span', l.believed ? 'dw-dim' : 'none', l.believed ? `${l.believed} there, I think` : 'None there, I think'),
             ]),
           ]),
-          live
-            ? make('div', 'spot', [landMark(l.land), make('div', '', [make('b', '', l.shelf), make('small', '', l.landName)])])
-            : {html: icon(l.state === 'got' ? 'check' : 'cross')},
         ],
-        {tag: 'button', shape: 'slab', cls: `o-line ${l.now ? 'now' : ''} ${live ? '' : 'past'}`, flat: !l.now},
-      )
-    b.type = 'button'
-    b.dataset.id = id
-    b.addEventListener('click', () => {
-      ask.act('line', {no: o.no, key: l.key})
-      open = open === id ? null : id
-      was = ''
-      page.read(view, id)
-    })
-    if (open !== id || !live) return b
-    const say = (label, i, act) =>
-      button({
-        label,
-        icon: i,
-        press: () => {
-          ask.act(act, {no: o.no, key: l.key})
-          open = null
-          was = ''
+        {
+          tag: offered ? 'div' : 'button',
+          shape: ['drop', 'pane', 'pod'][i % 3],
+          cls: `o-line ${l.now && !offered ? 'now' : ''}`,
+          flat: !l.now,
         },
-      })
+      )
+    e.style.setProperty('--i', i)
+    if (offered) return e
+    e.type = 'button'
+    e.dataset.id = id
+    e.addEventListener('click', () => {
+      ask.act('line', {no: o.no, key: l.key})
+      more = more === id ? null : id
+      body = ''
+      page.read(view)
+    })
+    if (more !== id) return e
+    const say = (label, i, name) => button({label, icon: i, press: act(name, {no: o.no, key: l.key})})
     return [
-      b,
+      e,
       make('div', 'o-more', [
         say('Offer a swap', 'swap', 'swap'),
-        !l.reserve && say('Look in stock control', 'shelf', 'reserve'),
+        !l.reserve && say('Get it from stock control', 'shelf', 'reserve'),
         say('Leave it out', 'cross', 'drop'),
       ]),
     ]
   }
-  const orderCard = o =>
-    make('div', 'o-order', [
+  function inside(o, v) {
+    const kind = kindOf(o),
+      live = o.lines.filter(l => l.state === 'open'),
+      past = o.lines.filter(l => l.state !== 'open'),
+      offered = kind === 'offer',
+      buttons = offered
+        ? [
+            button({label: 'Take it', tone: 'action', big: true, press: act('offer', o.no)}),
+            button({label: 'No, thank you', tone: 'quiet', sound: 'back', press: act('refuse', o.no)}),
+            make('span', 'pay', {html: `${icon('spree')}+${escapeHtml(o.pay)} s for the spree`}),
+          ]
+        : kind === 'car' && !o.car.who
+          ? [
+              button({label: 'Send a runner', icon: 'runner', tone: 'action', press: act('runner', o.no)}),
+              v.sorries > 0 && button({label: `Five more minutes (${v.sorries} left)`, icon: 'hourglass', press: act('sorry', o.no)}),
+            ]
+          : []
+    const words =
+      kind === 'car'
+        ? o.car.who === 'you'
+          ? `Bay ${o.car.bay}. Bring the bags that say ${o.code}`
+          : o.car.who
+            ? `Bay ${o.car.bay}. It is on its way out`
+            : `Bay ${o.car.bay}. The bags say ${o.code}`
+        : o.state === 'packed'
+          ? 'Packed. Now to the waiting shelves with it'
+          : `Ready by ${o.promised}`
+    return [
       make('div', 'o-head', [
-        {html: toteMark(o.tote)},
-        make('b', '', o.guest),
+        kind === 'cart' && {html: toteMark(o.tote)},
+        make('h2', '', o.guest),
+        make('span', 'dw-dim', words),
         o.flash && badge('Flash', 'sap', 'flash'),
         o.melt > 0.38 && badge(o.melt > 0.72 ? 'Dripping' : 'Getting warm', 'frost', 'frost'),
-        make('span', 'dw-dim', o.state === 'packed' ? 'Packed. To the shelves with it' : `by ${o.promised}`),
-        tick(o, 'left'),
       ]),
-      ...(o.state === 'packed' ? [] : o.lines.flatMap(l => lineRow(o, l))),
-    ])
-  const curbRow = (o, v) => {
-    const c = o.car
-    return pod(
-      [
-        make('b', 'bay', c ? c.bay : ''),
-        !c && {html: icon('car')},
-        make('div', 'what', [
-          make('b', '', o.guest),
-          make(
-            'div',
-            'dw-dim',
-            c
-              ? c.who === 'runner'
-                ? 'A runner has it'
-                : c.who === 'you'
-                  ? 'You have the bags'
-                  : `In bay ${c.bay}. The code is ${o.code}`
-              : 'On the way',
-          ),
-        ]),
-        tick(o, c ? 'car' : 'near'),
-        c &&
-          !c.who &&
-          make('div', 'acts', [
-            button({label: 'Send a runner', icon: 'runner', press: () => ask.act('runner', o.no)}),
-            v.sorries > 0 && button({label: `Five more minutes (${v.sorries})`, icon: 'hourglass', press: () => ask.act('sorry', o.no)}),
-          ]),
-      ],
-      {shape: 'slab', cls: `o-car m${c?.mood ?? 0}`},
-    )
-  }
-  const offerCard = (o, i) =>
-    pod(
-      [
-        make('div', 'o-head', [
-          make('b', '', o.guest),
-          o.flash && badge('Flash', 'sap', 'flash'),
-          make('span', 'dw-dim', `ready by ${o.promised}`),
-        ]),
+      kind !== 'car' &&
+        o.state !== 'packed' &&
         make(
           'div',
-          'o-toys',
-          o.lines.map(l => {
-            const t = make('div', 'o-toy', [
-              toy(l.key),
-              landMark(l.land),
-              l.size === 'L' && make('span', 'size', 'L'),
-              l.qty > 1 && make('span', 'many', '×' + l.qty),
-            ])
-            t.title = `${l.name}, ${l.landName} ${l.shelf}`
-            return t
-          }),
+          'o-lines',
+          live.flatMap((l, i) => lineCard(o, l, i, offered)),
         ),
-        make('div', 'o-foot', [
-          button({label: 'Take it', key: i < 4 ? String(i + 1) : null, tone: i ? 'plain' : 'action', press: () => ask.act('offer', o.no)}),
-          button({label: 'No', tone: 'quiet', sound: 'back', press: () => ask.act('refuse', o.no)}),
-          make('span', 'pay', {html: `${icon('spree')}+${escapeHtml(o.pay)} s`}),
-          tick(o, 'left'),
-        ]),
-      ],
-      {shape: 'pane', cls: `o-offer ${o.flash ? 'hot' : ''}`},
-    )
+      buttons.length && make('div', 'o-foot', buttons),
+      past.length &&
+        !offered &&
+        make(
+          'div',
+          'o-past',
+          past.map(l =>
+            make('span', `gone ${l.state}`, [
+              toy(l.key),
+              {html: icon(l.state === 'got' ? 'check' : 'cross')},
+              make('small', '', DONE[l.state]),
+            ]),
+          ),
+        ),
+    ].filter(Boolean)
+  }
+
   const page = {
     el,
-    /** keep: the data-id of the button that should stay lit after the page was laid out again. */
-    read(v, keep) {
+    /** The page is shown: the pods arrive again. */
+    opened() {
+      rows = body = ''
+      vine.style.setProperty('--gap', STAGGER + 's')
+    },
+    read(v) {
       view = v
-      const at = v.orders.filter(o => o.car || o.near != null),
-        cart = v.orders.filter(o => o.tote >= 0),
-        shape = JSON.stringify([
-          open,
-          v.sorries,
-          at.map(o => [o.no, o.car?.bay, o.car?.who, o.car?.mood]),
-          cart.map(o => [
-            o.no,
-            o.state,
-            o.flash,
-            Math.floor((o.melt || 0) * 3),
-            o.lines.map(l => [l.key, l.got, l.state, l.now, l.believed, l.shelf]),
-          ]),
-          v.offers.map(o => o.no),
-        ])
-      if (shape !== was) {
-        const lit = keep || el.querySelector('[data-lit]')?.dataset.id,
-          first = !was
-        was = shape
-        clocks.clear()
-        curb.replaceChildren(...at.map(o => curbRow(o, v)))
-        head.textContent = cart.length ? 'On the cart' : 'The cart is empty'
-        mine.replaceChildren(...cart.map(orderCard))
-        if (!cart.length) mine.append(make('p', 'dw-dim', 'Take an order from the right, and its things show up here.'))
-        askHead.textContent = v.offers.length ? 'Who wants what' : 'Nobody wants anything'
-        offers.replaceChildren(...v.offers.map(offerCard))
-        if (!v.offers.length) offers.append(make('p', 'dw-dim', 'Enjoy it. It never lasts.'))
+      const all = everything(v),
+        lit = el.querySelector('[data-lit]')?.dataset.id,
+        had = !!el.querySelector('[data-lit]')
+      if (!all.some(o => o.no === chosen)) chosen = (all.find(o => o.lines.some(l => l.now) && o.tote >= 0) || all[0])?.no ?? null
+      const list = JSON.stringify([
+        all.map(o => [o.no, kindOf(o), o.state, o.car?.who, o.car?.bay, o.car?.mood, o.lines.map(l => l.state)]),
+      ])
+      const o = all.find(o => o.no === chosen),
+        now =
+          o &&
+          JSON.stringify(
+            [o.no, more, kindOf(o), o.state, v.sorries, Math.floor((o.melt || 0) * 3), o.car, o.lines].map((x, i) =>
+              i === 6 ? x?.who : x,
+            ),
+          )
+      if (list !== rows || now !== body) {
+        if (list !== rows) {
+          const nOffer = all.length - v.offers.length
+          clocks.clear()
+          vine.classList.toggle('new', !rows)
+          vine.replaceChildren(...all.map((o, i) => bud(o, i, i >= nOffer ? i - nOffer : null)))
+        }
+        for (const b of vine.children) b.classList.toggle('open', b.dataset.id === 'o' + chosen)
+        if (now !== body) {
+          sheet.replaceChildren(
+            ...(o
+              ? inside(o, v)
+              : [make('div', 'o-none', [make('h2', '', 'Nobody wants anything'), make('p', 'dw-dim', 'Enjoy it. It never lasts.')])]),
+          )
+          sheet.classList.toggle('new', !body || !body.startsWith(now?.slice(0, 12)))
+        }
+        rows = list
+        body = now
         const again = lit && el.querySelector(`[data-id="${CSS.escape(lit)}"]`)
-        if (again) ask.light?.(again)
-        else if (!first) ask.light?.(null)
+        if (again) ask.light(again)
+        else if (had) ask.light(el.querySelector('.o-bud.open'))
       }
-      for (const [n, [no, kind]] of clocks) {
-        const o = v.orders.find(o => o.no === no) || v.offers.find(o => o.no === no)
+      for (const [n, no] of clocks) {
+        const o = all.find(o => o.no === no)
         if (!o) continue
-        const s = kind === 'left' ? o.left : kind === 'car' ? (o.car?.left ?? 0) : (o.near ?? 0)
+        const s = secondsOf(o)
         n.dw.set(mmss(s))
         n.classList.toggle('soon', s < 60)
         n.classList.toggle('late', s < 25)

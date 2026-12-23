@@ -1,7 +1,7 @@
 // Where the little that is always on glass sits, and how it moves.
 export const glanceCss = `
 .dw-glance{position:fixed;inset:0;pointer-events:none;z-index:20;contain:layout style;overflow:hidden;transition:opacity .2s}
-.dw-glance>*{position:absolute}
+.dw-glance.dw-glance>*{position:absolute}
 .dw-glance.behind>.totes,.dw-glance.behind>.prompt,.dw-glance.behind>.pinger,.dw-glance.behind>.notes{opacity:0;transition:opacity .15s}
 .dw-glance .sun{left:50%;top:calc(-2*var(--u));width:calc(440*var(--u));transform:translateX(-50%);text-align:center}
 .sun svg{display:block;width:100%;overflow:visible}
