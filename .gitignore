@@ -29,3 +29,6 @@ venv/
 park/node_modules/
 archive/*/node_modules/
 archive/*/dist/
+
+# Design Kit, refreshed by tools/refresh-design-kit.mjs
+/kits/design-kit/
