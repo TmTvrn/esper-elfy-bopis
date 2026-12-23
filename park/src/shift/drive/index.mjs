@@ -28,7 +28,7 @@ export function createDriver(world) {
     return me.ride
   }
 
-  /** ctx: {vehicle, load 0..1, damage, lines, bodies(l, x, z, r)}. */
+  /** ctx: {vehicle, load 0..1, damage, lines, bodies(l, x, z, r), solids(l, x, z, r)}. */
   function step(me, input, dt, ctx = {}) {
     const vehicle = ctx.vehicle || 'foot',
       contacts = []
@@ -57,6 +57,7 @@ export function createDriver(world) {
       afoot(me, ride)
     }
     touch.people(me, ctx.bodies, grids[me.l], contacts, dt)
+    touch.solids(me, ctx.solids, grids[me.l], contacts)
     follow(world, me, dt)
     if (ride.debris) ride.bumpy = Math.max(ride.bumpy, ride.debris * Math.min(1, Math.abs(ride.speed) / 5))
     ride.from = [me.x, me.z, me.l]

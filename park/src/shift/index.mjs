@@ -21,6 +21,7 @@ import {createParts} from './day/parts.mjs'
 import {createHome} from './wrist/home.mjs'
 import {loadSettings} from './training/settings.mjs'
 import {Spree} from './spree/spree-rules.mjs'
+import {openRoom} from './spree/index.mjs'
 import {Bot} from './sim/bot.mjs'
 import {Stroll, grounds} from './sim/stroll.mjs'
 import {burnScene} from './scene-solids.mjs'
@@ -436,6 +437,11 @@ export function workShift(view) {
       return begin()
     }
     if (a === 'choose') return menu(true)
+    if (a === 'room') {
+      hud.screen('')
+      home?.clear?.()
+      return openRoom(kit())
+    }
     if (a === 'leave') return close()
     if (a === 'show') {
       const h = parkLights.visitorHour
