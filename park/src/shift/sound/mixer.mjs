@@ -12,6 +12,8 @@ const BUSES = {
 export const DEFAULTS = {music: 0.6, effects: 0.8, voices: 0.8, muted: false, vibration: true}
 // how far the music and the riding step back under something that must be heard
 const DUCK = {music: 0.38, ride: 0.65}
+// the held breath before a reveal
+const HUSH = {music: 0.03, ride: 0.1}
 const CEILING = 0.89, // about -1 dBFS
   MAKEUP = 0.66 // takes back the gain the compressor adds by itself
 
@@ -57,20 +59,25 @@ export function createMixer(ac, dest = ac.destination) {
     for (const [name, {level, by}] of Object.entries(BUSES)) put(bus[name].gain, level * settings[by] ** 1.3)
   }
   set({}, true)
+  // step back to `levels` for `seconds`, then return gently
+  function lower(levels, seconds, at) {
+    until = at + seconds
+    for (const [name, to] of Object.entries(levels)) {
+      const p = duck[name].gain
+      p.cancelScheduledValues(at)
+      p.setTargetAtTime(to, at, 0.04)
+      p.setTargetAtTime(1, at + seconds, 0.3)
+    }
+  }
   return {
     bus,
     set,
     settings,
-    /** Music and riding step back for `seconds`, then return gently. */
+    /** Music and riding step back under something that must be heard. A longer duck is not cut short. */
     duck(seconds = 1, at = ac.currentTime) {
-      if (at + seconds < until) return
-      until = at + seconds
-      for (const [name, to] of Object.entries(DUCK)) {
-        const p = duck[name].gain
-        p.cancelScheduledValues(at)
-        p.setTargetAtTime(to, at, 0.04)
-        p.setTargetAtTime(1, at + seconds, 0.35)
-      }
+      if (at + seconds > until) lower(DUCK, seconds, at)
     },
+    /** Near silence, for the beat before something lands. */
+    hush: (seconds = 0.6, at = ac.currentTime) => lower(HUSH, seconds, at),
   }
 }
