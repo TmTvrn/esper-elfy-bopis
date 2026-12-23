@@ -1,3 +1,4 @@
+// Night lights of the freight dock: cool work light, warm path pools and the teal landing ring.
 
 // ======================================================================================================
 // NIGHT. Designed, not floodlit (guide section 12): cool work light on the working floors, warm pools on

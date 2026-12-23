@@ -1,3 +1,4 @@
+// Signs of daily use: the shift wall, floor wear, cabinet sides and small things round the dock bays.
 import {fit} from '../style/walls.mjs'
 import {PI,cos,sin,tau,mix} from '../core/prop-kit.mjs'
 import {NAVY,BLUE,ORANGE,INK,CREAM,POP,WOOD2,WOOD,RED,rnd,E_,STEEL2,STEEL,W_,eye} from './street-kit.mjs'

@@ -1,3 +1,4 @@
+// The apron outside the dock: landing pad, pallet road with scan arch and the four numbered berths.
 import {disc,outline} from './dock-kit.mjs'
 import {tau,cos,sin,V,ctx,plant} from '../../core/scene-context.mjs'
 import * as T from 'three'

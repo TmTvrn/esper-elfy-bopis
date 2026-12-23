@@ -1,3 +1,4 @@
+// The fire pump room and its pair of pumps.
 import {fit} from '../style/walls.mjs'
 import {E_,RED2,RED,POP,INK,NAVY,STEEL,ORANGE,CREAM,WOOD,W_} from './street-kit.mjs'
 import {cos,PI,sin,mix} from '../core/prop-kit.mjs'

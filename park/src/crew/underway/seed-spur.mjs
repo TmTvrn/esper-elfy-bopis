@@ -1,3 +1,4 @@
+// Seed Spur in the Underway and its parts rack.
 import {fit} from '../../style/walls.mjs'
 import {INK,rnd,WARM,NAVY,WOOD2,WOOD,CREAM,ORANGE,STEEL,POP,E_,RED,STEEL2} from '../street-kit.mjs'
 import {PI,mix} from '../../core/prop-kit.mjs'

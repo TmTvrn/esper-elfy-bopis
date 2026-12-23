@@ -1,3 +1,4 @@
+// The Underway crossroads: painted postcard, six-arm signpost and street lamp.
 import {fit} from '../../style/walls.mjs'
 import {PI,cos,sin,mix,tau,define} from '../../core/prop-kit.mjs'
 import {POP,CREAM,ORANGE,INK,WARM,NAVY,WOOD,WOOD2} from '../street-kit.mjs'

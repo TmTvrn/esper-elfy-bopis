@@ -1,3 +1,4 @@
+// Backstage of the Grin theatre along the west walk: wind-up jaws, paint wall and prop shelves.
 import {PI,cos,sin,mix,tau} from '../core/prop-kit.mjs'
 import {fit} from '../style/walls.mjs'
 import {POP,ORANGE,CREAM,E_,WOOD2,WOOD,INK,STEEL,W_,NAVY,STEEL2} from './street-kit.mjs'

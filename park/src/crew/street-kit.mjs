@@ -1,3 +1,4 @@
+// Colours and small helpers shared by the street-end and back-room files.
 import {sin,PI} from '../core/prop-kit.mjs'
 
 export const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#ffe4a6',WOOD='#c08a5a',WOOD2='#7a5038',RED='#d9433f',RED2='#9a2a28',CREAM='#fff4da'

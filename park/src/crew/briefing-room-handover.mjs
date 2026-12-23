@@ -1,5 +1,5 @@
-// Morning handover (Pass 2). All dimensions are plan metres.
-// Base room shell, benches, lockers, strip lights, radio docks and lectern live in model/crewfit/fittings.
+// The morning handover in the team briefing room: ceiling, briefing board and dawn map, crew, benches,
+// radio wall and lectern. The base shell and fittings come from the working rooms. Plan metres.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'

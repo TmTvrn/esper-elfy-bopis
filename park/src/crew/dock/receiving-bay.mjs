@@ -1,3 +1,4 @@
+// The receiving bay under the dock hall roof, one file per part; this file builds them in order.
 import {createReceivingPaint} from './receiving-paint.mjs'
 import {buildGantryCrane} from './receiving-crane.mjs'
 import {buildReceivingPallets} from './receiving-pallets.mjs'

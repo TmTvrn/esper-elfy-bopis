@@ -1,3 +1,4 @@
+// The Drive Up yard with its parking bays and the team's room where orders are staged and handed over.
 import {ctx,plant} from '../../core/scene-context.mjs'
 
 // ======================================================================================================

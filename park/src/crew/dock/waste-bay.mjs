@@ -1,3 +1,4 @@
+// The waste bay: stream bins, cardboard baler, bales, tray racks and the roll-off skip.
 
 // ======================================================================================================
 // WASTE BAY. SWV holds the compactor (a plan fixture); Berth 2 in front of it carries the stream bins,
