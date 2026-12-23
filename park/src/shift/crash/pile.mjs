@@ -90,6 +90,7 @@ export function createPile(R, {levels, grids, breakables}) {
         if (x < 0 || z < 0 || x >= g.w || z >= g.h || g.open[z * g.w + x]) continue
         const X = g.x0 + (x + 0.5) * CELL,
           Z = g.z0 + (z + 0.5) * CELL
+        if (breakables.ownerAt?.(l, X, Z)) continue
         // props are drawn a little bigger than their box in the plan; behind a shelf stands a real wall
         if (!near.some(q => inside(q, X, Z, q.what === 'shelf' ? 0.14 : 0.34))) shut[b * n + a] = 1
       }
