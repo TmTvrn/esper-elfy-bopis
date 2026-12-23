@@ -2,6 +2,7 @@
 
 const CSS = `
 .tr{--ink:#eafcf6;--dim:#a9cbd0;--glass:linear-gradient(165deg,#24506cf2,#14233ff5 60%);--mint:#7ff0d2;--gold:#ffd27a;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:var(--ink);font-size:calc(15px*var(--tr-size,1))}
+body:has(.cl-roster) .tr-lesson{display:none}
 .tr-lesson{position:fixed;z-index:12;left:max(18px,env(safe-area-inset-left));top:15%;width:min(19em,44vw);pointer-events:none;padding:.9em 1.1em 1em;border-radius:1.5em .6em 1.5em .6em;background:var(--glass);border:1px solid #bff5ec66;box-shadow:inset 0 1px 0 #ffffff55,0 .6em 1.8em #06122466;opacity:0;transform:translateX(-1.2em) scale(.96);transition:opacity .22s,transform .34s cubic-bezier(.2,1.5,.4,1)}
 .tr-lesson.on{opacity:1;transform:none}
 .tr-lesson .who{display:flex;align-items:center;gap:.55em;font-weight:800;font-size:.8em;letter-spacing:.04em;color:var(--mint)}
