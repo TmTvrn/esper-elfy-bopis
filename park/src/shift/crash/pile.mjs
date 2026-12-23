@@ -13,9 +13,17 @@ export const PILE = {
 const DT = 1 / 60,
   UP = new Vector3(0, 1, 0),
   ONE = new Vector3(1, 1, 1)
-// who meets whom: the ground and walls 1, things 2, the cart 4, loose limbs 8
+// who meets whom: standing things 1, loose things 2, the cart 4, loose limbs 8, the ground 16, walls 32
 const mask = (is, meets) => (is << 16) | meets
-export const GROUPS = {still: mask(1, 14), thing: mask(2, 15), cart: mask(4, 10), limb: mask(8, 3)}
+export const GROUPS = {
+  still: mask(1, 14),
+  ground: mask(16, 14),
+  wall: mask(32, 14),
+  thing: mask(2, 63),
+  cart: mask(4, 10),
+  limb: mask(8, 51),
+  slip: mask(2, 50), // something that got stuck passes by what stands, for a moment
+}
 
 export async function loadEngine() {
   const {default: R} = await import('./engine.mjs')
@@ -61,7 +69,7 @@ export function createPile(R, {levels, grids, breakables}) {
       R.ColliderDesc.cuboid(wide / 2 + 20, 0.5, wide / 2 + 20)
         .setTranslation(g.x0 + (g.w * CELL) / 2, levels[l] + 0.08 - 0.5, -(g.z0 + (g.h * CELL) / 2))
         .setFriction(0.8)
-        .setCollisionGroups(GROUPS.still),
+        .setCollisionGroups(GROUPS.ground),
     )
   }
   /** Walls of one tile, as few boxes as rows of blocked cells need. Cells under something that can fall are left open. */
@@ -82,7 +90,8 @@ export function createPile(R, {levels, grids, breakables}) {
         if (x < 0 || z < 0 || x >= g.w || z >= g.h || g.open[z * g.w + x]) continue
         const X = g.x0 + (x + 0.5) * CELL,
           Z = g.z0 + (z + 0.5) * CELL
-        if (!near.some(q => inside(q, X, Z, 0.14))) shut[b * n + a] = 1
+        // props are drawn a little bigger than their box in the plan; behind a shelf stands a real wall
+        if (!near.some(q => inside(q, X, Z, q.what === 'shelf' ? 0.14 : 0.34))) shut[b * n + a] = 1
       }
     for (let b = 0; b < n; b++)
       for (let a = 0; a < n; a++) {
@@ -99,7 +108,7 @@ export function createPile(R, {levels, grids, breakables}) {
           R.ColliderDesc.cuboid((w * CELL) / 2, PILE.tall / 2, (h * CELL) / 2)
             .setTranslation(g.x0 + (a0 + a + w / 2) * CELL, levels[l] + PILE.tall / 2, -(g.z0 + (b0 + b + h / 2) * CELL))
             .setFriction(0.3)
-            .setCollisionGroups(GROUPS.still),
+            .setCollisionGroups(GROUPS.wall),
         )
       }
   }
@@ -107,7 +116,8 @@ export function createPile(R, {levels, grids, breakables}) {
     if (boxes.has(b) || b.down) return
     Q.setFromAxisAngle(UP, b.turn)
     const c = world.createCollider(
-      R.ColliderDesc.cuboid(b.w / 2, b.h / 2, b.d / 2).setTranslation(b.x, levels[b.l] + b.h / 2, -b.z).setRotation(Q).setFriction(0.5)
+      R.ColliderDesc.cuboid(b.w / 2 - 0.02, b.h / 2, b.d / 2 - 0.02).setTranslation(b.x, levels[b.l] + b.h / 2, -b.z).setRotation(Q)
+        .setFriction(0.5)
         .setCollisionGroups(GROUPS.still),
     )
     boxes.set(b, c)
@@ -126,6 +136,11 @@ export function createPile(R, {levels, grids, breakables}) {
     const c = boxes.get(b)
     if (c) world.removeCollider(c, true)
     boxes.delete(b)
+  }
+  /** What stands so close that it overlaps b lets it go for now, or the two would push each other through the ceiling. */
+  pile.unwedge = b => {
+    for (const q of breakables.near(b.l, b.x, b.z, Math.hypot(b.w, b.d) / 2))
+      if (q !== b && boxes.has(q) && !(q.run && q.run === b.run) && overlap(b, q)) pile.free(q)
   }
 
   /**
@@ -189,6 +204,21 @@ export function createPile(R, {levels, grids, breakables}) {
   pile.drop = b => {
     if (!bodies.delete(b)) return
     world.removeRigidBody(b.rb)
+  }
+  /** Changes what a body meets. */
+  pile.meet = (b, group) => {
+    for (let i = 0; i < b.rb.numColliders(); i++) b.rb.collider(i).setCollisionGroups(group)
+  }
+  /** From a certain moment on a body that slips by what stands meets it again, once it is clear of it. */
+  pile.solidify = b => {
+    b.think = () => {
+      for (let i = 0; i < b.rb.numColliders(); i++) {
+        const c = b.rb.collider(i)
+        if (world.intersectionWithShape(c.translation(), c.rotation(), c.shape, undefined, mask(2, 1))) return
+      }
+      pile.meet(b, GROUPS.thing)
+      b.think = null
+    }
   }
   /** Something the game moves, which shoves what lies in its way. */
   pile.push = (id, spec) => {
@@ -254,7 +284,6 @@ export function createPile(R, {levels, grids, breakables}) {
   /** True while something moves. */
   pile.run = dt => {
     if (!pile.awake && !pile.stir) return false
-    pile.stir = false
     const t = performance.now()
     left += Math.min(dt, 0.1) * pile.pace
     let n = 0
@@ -262,6 +291,7 @@ export function createPile(R, {levels, grids, breakables}) {
       step()
       left -= DT
       n++
+      pile.stir = false
     }
     if (left > DT) left = 0
     const k = left / DT
@@ -280,6 +310,18 @@ export function createPile(R, {levels, grids, breakables}) {
     world.free()
   }
   return pile
+}
+
+/** Whether two boxes on the floor overlap, near enough: their middles are closer than the reach of both along the line between. */
+function overlap(a, b) {
+  const dx = b.x - a.x,
+    dz = b.z - a.z,
+    d = Math.hypot(dx, dz) || 1,
+    reach = q =>
+      (Math.abs((dx * Math.cos(q.turn) + dz * Math.sin(q.turn)) / d) * q.w +
+        Math.abs((-dx * Math.sin(q.turn) + dz * Math.cos(q.turn)) / d) * q.d) /
+      2
+  return d < reach(a) + reach(b) + 0.03
 }
 
 function inside(b, x, z, more) {
