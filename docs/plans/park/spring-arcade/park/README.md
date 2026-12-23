@@ -262,7 +262,9 @@ Run by hand; the results are kept.
 | [friends.mjs](friends.mjs) | Where each friend of the park stands on skins/friends.webp: [x, y, size] in pixels. |
 | [friends.py](friends.py) | Bakes the album of the park's friends: park/skins/friends.webp and park/friends.mjs. |
 | [gallery.mjs](gallery.mjs) | The Hall of Friends, between Sky Gate and the Spring: thirty-five square portraits of Steven's Save Sparky cast. |
+| [goods.mjs](goods.mjs) | What stands in the lit wall cases (niche() in walls.mjs): every land sells its own small collection. |
 | [green.mjs](green.mjs) | Green that found its own way. Three parts: 1 spill(): every planter and potted tree in the plan gets growth that hangs over its rim. |
+| [hung-figures.mjs](hung-figures.mjs) | Second signs: where a shop's own sign is hidden from the street by a stall, a figure or a track, what the place is hangs over the street: a skiff, a cup of cloud, a fruit, an oven, a moon with its hoop. |
 | [letters-land.mjs](letters-land.mjs) | Each land writes its names in letters of its own: pipes that drip, crates stencilled for the railway, runes cut in stone. |
 | [mended.mjs](mended.mjs) | Old damage, mended by hand. One place per land: something broke long ago and somebody who lives there put it right with what they had. |
 | [railscreen.mjs](railscreen.mjs) | The screen between the line and the freight yard: modules of planted scaffold, containers painted as scenery and a painted cloth, on the yard side of the viaduct where the train swings round the apron. |

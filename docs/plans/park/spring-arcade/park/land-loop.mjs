@@ -10,7 +10,7 @@ import {loopTessel} from './loop-tessel.mjs'
 import {loopLived} from './loop-lived.mjs'
 import {loopCove} from './loop-cove.mjs'
 import {frieze,lining} from './loop-kit.mjs'
-import {hero,finishLoop} from './loop-one.mjs'
+import {hero,finishLoop,TOP} from './loop-one.mjs'
 import {loopHour} from './loop-hour.mjs'
 import {loopMovement} from './loop-movement.mjs'
 import {loopKitchen} from './loop-kitchen.mjs'
@@ -32,6 +32,9 @@ export function landLoop(){
   for(const [p,q] of [[[7,76.2],[2.2,76.2]],[[.6,76.2],[-2.4,76.2]]])lining(b,q,p,h,Q)
   for(const [p,q] of [[[-2.4,78.25],[-2.4,76.1]],[[4.75,78.25],[-2.4,78.25]]])lining(b,p,q,h,M)
   for(const [p,q] of [[[26,51.95],[26,51.05]],[[26,47.95],[26,46.7]],[[26,44.6],[26,43.05]],[[35.4,51.95],[26,51.95]],[[35.4,43.05],[35.4,51.95]]])lining(b,p,q,5.5,M)
+  // the metre behind the Listening Room's screen leads nowhere: one panel carries the screen on to the north wall, one shuts the south end
+  b.box(.14,3.3,2.06,-18.95,TOP+1.65,79,{c:['#4b2f74','#6d4a9a']});b.box(.2,.14,2.06,-18.92,TOP+.1,79,{c:'#2b3759'});b.box(.17,.05,2.06,-18.93,TOP+2.9,79,{c:'#ff9a52'})
+  b.box(1.06,3.3,.14,-19.5,TOP+1.65,60.08,{c:['#3b2a58','#5e4379']})
   lining(b,[-40,20.6],[-37.1,20.6],5.5,M);lining(b,[-37.1,38.6],[-40,38.6],5.5,M)
  })
  // The Attic floor ends at z 55.5 and the lower north roof starts at 56: one beam closes the slot, a frieze faces it on the street.

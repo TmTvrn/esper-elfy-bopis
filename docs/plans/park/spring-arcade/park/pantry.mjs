@@ -159,11 +159,23 @@ function reserved(ctx){
   ctx.group('fit1')
   for(const f of run.faces){
     if(!f.key.startsWith('brief/'))continue
-    const lines=[['Reserved for',.5,'#5a1a44'],['a new edition',.5,'#5a1a44']]
+    const lines=[['Reserved for',.5,'#5a1a44'],['collector editions',.5,'#5a1a44']]
     card('1',{x:x+f.x,y:y+f.y+.045,z:z-.012,ang:0,w:f.w*.86,h:.08},lines,'#fff1c9')
     // the upper backs show the line's crest large, with the card small below it
-    if(f.y>.6)card('1',{x:x+f.x,y:y+f.y+.25,z:z+f.d+.006,ang:Math.PI,w:f.w*.9,h:.36},[['*',.66,'#ffd766'],['Reserved for',.14,'#fff1c9'],['a new edition',.14,'#fff1c9']],'#3a1a4e')
+    if(f.y>.6)card('1',{x:x+f.x,y:y+f.y+.25,z:z+f.d+.006,ang:Math.PI,w:f.w*.9,h:.36},[['*',.66,'#ffd766'],['Reserved for',.14,'#fff1c9'],['collector editions',.14,'#fff1c9']],'#3a1a4e')
     else card('1',{x:x+f.x,y:y+f.y+.3,z:z+f.d+.006,ang:Math.PI,w:f.w*.86,h:.1},lines,'#fff1c9')
+  }
+}
+// The other two held lines are named on a long card along the top board of their wall: the kit wall and the fashion
+// wall. Below the dressing above the shelf, so nothing stands before it.
+function headers(ctx){
+  for(const [tag,line] of [['G1/W','mecha builders'],['A1/W','new fashion lines']]){
+    const item=ctx.D.items.find(i=>i.tag===tag)
+    if(!item)continue
+    const [x,z,w]=item.b, l=item.l, y=ctx.D.levels[l]+.08+1.385, u=x+w/2
+    ctx.group('fit'+l)
+    ctx.put('box',u,y,z-.012,1.66,.15,.012,DARK)
+    card(l,{x:u,y,z:z-.022,ang:0,w:1.6,h:.125},[['Reserved for '+line,.72,'#5a1a44']],'#fff1c9')
   }
 }
 // The Sugar Comets stand (art-candy.mjs, old plan: it follows its room): its comets lie too deep to be seen from above, so
@@ -202,7 +214,7 @@ export function drawFixtures(ctx,shelfPacks,places){
   for(const z of [36.39,36.81])ctx.put('box',-36.45,y0+.53,z,.08,1.06,.08,DARK)
   for(const h of [.55,1.03])ctx.put('box',-36.45,y0+h,36.6,.06,.07,.5,'#e8702e')
   ctx.put('box',-36.45,y0+.22,36.6,.04,.34,.46,'#2e5f4a')
-  ctx.plan=false;reserved(ctx);comets(ctx,out)
+  ctx.plan=false;reserved(ctx);headers(ctx);comets(ctx,out)
   shelfPacks(out)
   ;[ctx.plan,ctx.own]=was
 }

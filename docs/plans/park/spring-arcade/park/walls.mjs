@@ -11,6 +11,7 @@ import {builder,mix,shade as hood,solid,lit,glass,PI,tau,sin,cos,clamp} from './
 import {LANDS} from './lands.mjs'
 import {STORIES,scene} from './windows.mjs'
 import {mover} from './loop-kit.mjs'
+import {goods,goodsFor} from './goods.mjs'
 
 // ------------------------------------------------------------------ stamping
 const cache=new Map(), piles=new Map()
@@ -56,7 +57,7 @@ function trimHidden(g){
  return g
 }
 function part(key,build,ground=true,hide=true){
- let g=cache.get(key); if(!g){const b=lean();build(b);g=b.done(ground);if(hide)trimHidden(g);cache.set(key,g)} return g
+ let g=cache.get(key); if(!g){const b=lean(),paint=build(b);g=b.done(ground);if(hide)trimHidden(g);if(typeof paint==='function')paint(g);cache.set(key,g)} return g
 }
 // Piles are typed arrays that double when full, so nothing is collected as a list of numbers first.
 const heap=()=>({P:new Float32Array(3072),C:new Float32Array(3072),n:0})
@@ -326,25 +327,38 @@ function upper(b,c,W,h,y){
 }
 
 // ------------------------------------------------------------------ the six wall kinds
-function niche(b,c,W,h,v){
+// The back of a lit case: a warm pool behind the large piece, darker towards the rim. Mean light stays that of a plain ramp.
+function glowBack(b,c,hw,sill,s,top,x,y){
+ const z=-.042,X=[-hw,(x-hw)*.5,x,(x+hw)*.5,hw],Y=[sill,(sill+y)*.5,y,(y+s)*.5,s,top].sort((a,b)=>a-b)
+ for(let i=0;i<4;i++)for(let j=0;j<5;j++){const p=[X[i],Y[j],z],q=[X[i+1],Y[j],z],r=[X[i+1],Y[j+1],z],t=[X[i],Y[j+1],z];b.tri(p,r,t,p,q,r,{c:c.glow,glow:true})}
+ const low=new T.Color(mix(c.dark,c.glow,.12)),mid=new T.Color(mix(c.dark,c.glow,.34)),high=new T.Color(mix(c.dark,c.glow,.62)),dark=new T.Color(c.dark),warm=new T.Color(c.glow),o=new T.Color()
+ const ramp=v=>v<s?o.copy(low).lerp(mid,(v-sill)/(s-sill)):o.copy(mid).lerp(high,(v-s)/(top-s))
+ return g=>{const P=g.glow.attributes.position.array,C=g.glow.attributes.color.array,at=[]
+  for(let i=0;i<P.length;i+=3)if(Math.abs(-P[i+2]-z)<1e-4)at.push(i)
+  const light=()=>{let n=0,m=0;for(let k=0;k<at.length;k+=3){const [i,j,q]=at.slice(k,k+3),A=Math.abs((P[j]-P[i])*(P[q+1]-P[i+1])-(P[q]-P[i])*(P[j+1]-P[i+1]));n+=A;for(const v of[i,j,q])m+=A*(.2126*C[v]+.7152*C[v+1]+.0722*C[v+2])/3}return m/n}
+  for(const i of at){ramp(P[i+1]).toArray(C,i)}const want=light()
+  for(const i of at){const d=Math.min(1,Math.hypot((P[i]-x)/(hw*1.15),(P[i+1]-y)/((top-sill)*.72))),k=1-d*d*(3-2*d);ramp(P[i+1]).lerp(dark,.62*(1-k)).lerp(warm,.4*k).toArray(C,i)}
+  const f=want/light();for(const i of at)for(let k=0;k<3;k++)C[i+k]*=f}
+}
+function niche(b,c,W,h,v,_,n=v){
  const R=rng(v*31+seedOf(c)+(W*10|0)), hw=W/2-.27, sill=.52, top=topOf(h), {s,pts}=head(c,hw,top,sill)
+ const rows=(s+(top-s)*.35-sill)/3<.42?2:3, gap=(s+(top-s)*.35-sill)/rows, own=goodsFor(c.k,n,rows)
  base(b,c,W,h,c.deep)
- // lit back: warm at the crown, falling off to the floor of the recess
- b.box(2*hw,s-sill,.012,0,(sill+s)/2,-.036,{c:[mix(c.dark,c.glow,.12),mix(c.dark,c.glow,.34)],glow:true})
- b.box(2*hw,top-s,.012,0,(s+top)/2,-.036,{c:[mix(c.dark,c.glow,.34),mix(c.dark,c.glow,.62)],glow:true})
+ const paint=glowBack(b,c,hw,sill,s,top,own?own.x*hw:0,sill+.03+gap*((own?own.row:1)+.5))
  spandrel(b,pts,W/2-.06,sill,Math.min(h-.3,top+.22),.24,-.17,[c.body,c.frame])
  trim(b,c,pts,sill,-.305,.04,c.metal)
  b.box(2*hw+.14,.09,.34,0,sill-.02,-.17,{c:c.frame,bevel:.02})
- const gap=(s+(top-s)*.35-sill)/3
- for(let i=0;i<3;i++){const y=sill+.03+gap*i
+ for(let i=0;i<rows;i++){const y=sill+.03+gap*i
    if(i){b.box(2*hw,.045,.22,0,y,-.145,{c:c.frame});b.box(2*hw,.03,.02,0,y,-.258,{c:c.metal})
      b.box(2*hw-.2,.02,.03,0,y-.034,-.22,{c:c.glow,glow:true})}
-   shelfRow(b,R,-hw+.05,hw-.05,y+(i?.022:.03),-.17,i===1?2:3,clamp(gap/.48,.95,1.45))
+   if(own)goods(b,c.k,n,i,{hw:hw-.06,y:y+(i?.022:0),rows,room:i===rows-1?Math.min(gap,top-.42-y):gap-.07,z:-.15,c})
+   else shelfRow(b,R,-hw+.05,hw-.05,y+(i?.022:.03),-.17,i===1?2:3,clamp(gap/.48,.95,1.45))
  }
  const ly=top-.3
  b.box(.014,top-ly,.014,0,(top+ly)/2,-.15,{c:c.bronze});cup(b,c,0,ly,-.15,.1)
  if(v===1)crest(b,c,0,Math.min(h-.5,top+.07),-.32,.13)
  upper(b,c,W,h,top+.26)
+ return paint
 }
 function shop(b,c,W,h,v,story=false){
  const R=rng(v*17+seedOf(c)+(W*10|0)), hw=W/2-.24, sill=.78, top=Math.min(h-1.05,2.85), {s,pts}=head(c,hw,top,sill+.6)
@@ -623,6 +637,7 @@ function story(c,pile,level,F,u,bw,nom,y,H){
  scene(b,c.k,n,{hw,y0:.835,top,move});const g=trimHidden(b.done(false)),k=stamp(g,pile,x,y,z,F.ang)
  windows.tris+=k;windows.most=Math.max(windows.most,k);windows.list.push([c.k,n,k]);return k
 }
+const cases={}   // lit cases built so far in each land, so that neighbours differ
 export function wall({land,level='0',y=0,h=4.2,a,b,kind='plain'}){
  const c=pal(land),F=frame(a,b),pile=c.k+'|'+level,H=Math.round(h*10)/10,fn=KINDS[kind]||plain
  if(F.L<.4)return 0
@@ -631,7 +646,8 @@ export function wall({land,level='0',y=0,h=4.2,a,b,kind='plain'}){
  for(let i=0;i<n;i++){
    const v=kind==='plain'?i%2:i%3,[x,z]=F.at(bw*(i+.5)),told=kind==='shop'&&STORIES[c.k]&&!BARE(land,a,b)
    if(told)tris+=story(c,pile,level,F,bw*(i+.5),bw,nom,y,H)
-   tris+=stamp(part(`w|${c.k}|${kind}|${H}|${nom}|${told?'story':v}`,g=>fn(g,c,nom,H,v,told)),pile,x,y,z,F.ang,bw/nom)
+   const k=kind==='niche'?(cases[c.k]=(cases[c.k]??-1)+1)%12:v
+   tris+=stamp(part(`w|${c.k}|${kind}|${H}|${nom}|${told?'story':v+'.'+k}`,g=>fn(g,c,nom,H,v,told,k)),pile,x,y,z,F.ang,bw/nom)
  }
  const P=part(`p|${c.k}|${H}`,g=>post(g,c,H))
  for(let i=0;i<=n;i++){const u=i===0?.17:i===n?F.L-.17:bw*i,[x,z]=F.at(u);tris+=stamp(P,pile,x,y,z,F.ang)}

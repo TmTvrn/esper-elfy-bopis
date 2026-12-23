@@ -38,6 +38,7 @@ def rooms_():
     gone=lambda q:q['l']=='2' and q['k']=='screen' and q['room'] in ('A3S','A4','')
     keep=[q for q in solids if not gone(q)];plankit.ITEMS0-=len(solids)-len(keep);solids[:]=keep
     # New solid things.
+    solid('2','post',[33.69,28.01,.3,.3],4.5,'High Orchard fruit')   # park/hung-figures.mjs
     solid('2','giant',[26.6,28.3,4.4,4.6],4.8,'giant');solid('2','peak',[27.9,17.4,5.2,5.4],7,'peak')
     solid('2','cube',[17,32.7,3.1,3],3,'cube');solid('2','camp',[36.6,23.4,1.4,4],4.3,'ridge');solid('2','camp',[33.5,24.1,1.5,1.6],2.3,'packs')
     solid('2','letters',[15,38.65,8.4,2.2],2.6,'berry');solid('2','rock',[14.6,13.2,1,2],4,'gate W');solid('2','rock',[19.4,13.2,1.1,2],4,'gate E')
@@ -109,8 +110,8 @@ def small_():
     # Orchard Trail
     p('tree',O,24,14.6);p('bin',O,25.8,12.7,N);p('lamp',O,21.7,13);p('bench',O,23.4,17.6,E_);p('lamp',O,25.4,20.6);p('planter',O,39,40.4,W_)
     p('cartbay',O,22.1,21.6);p('bin',O,21.2,23.9,S_)
-    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,39.2,14.7,W_);p('map',O,26.6,54.9,S_);p('aed',O,37.2,52.4,N)
-    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.8,16.7,E_)
+    p('perch',O,34.4,22.7);p('perch',O,34.8,21.2);p('bench',O,38.1,33.8,E_);p('perch',O,38.4,31.4,E_);p('bin',O,36.7,34.4,E_);p('lamp',O,36.4,30.4);p('map',O,38.5,14.0,N);p('map',O,26.6,54.9,S_);p('aed',O,37.2,52.4,N)
+    p('safety',O,37.6,9.55,N);p('bench',O,38.8,20.4,E_);p('bin1',O,38.9,18.6,E_);p('water',O,30.6,11.95,N);p('bench',O,38.35,16.7,E_)
     p('perch',O,18.4,30.6);p('lamp',O,26.1,36);p('bench',O,24.9,34,E_);p('bin',O,24.7,46.2,W_)
     p('tree',O,21.4,45.4);p('water',O,23.75,47.5,S_);p('safety',O,26.6,52.5,N);p('bench',O,30,54.6,S_);p('bin',O,33,54.6,S_);p('lamp',O,23.6,54.6)
     p('tree',O,-9.8,44.6);p('planter',O,-7.6,46.2,S_);p('bin',O,-13.3,45.4,E_);p('bin',O,14.45,39.3,W_);p('safety',O,-11,47.4,S_)

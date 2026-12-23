@@ -282,6 +282,8 @@
 <polyline points="1117.2,589.4 1192.8,589.4" fill="none" stroke="#f7efdf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
 <polyline points="735.0,603.4 735.0,653.8" fill="none" stroke="#f7efdf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
 <polyline points="1342.6,1072.4 1342.6,1131.2" fill="none" stroke="#f7efdf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="551.6" cy="722.4" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
+<circle cx="914.9" cy="431.9" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="583.8" cy="1203.3" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="882.0" cy="713.3" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1306.2" cy="686.7" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
@@ -529,6 +531,7 @@
 <path d="M937.3,1346.0l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M637.0,1369.8l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M600.6,643.2l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
+<path d="M551.6,704.1l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M583.8,1185.0l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M588.7,889.6l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>
 <path d="M524.0,1369.8l4,5l-4,5l-4,-5z" fill="#fff" stroke="#1c1433" stroke-width=".9"/>

@@ -97,8 +97,8 @@ function outgrown(b,x,z,ang,out,k=1){
   b.lathe([[.6,H-.32],[.58,H+.02],[.5,hy-.3]],0,0,0,{c:[SKIN2,SKIN],n:14})
   b.ball(.62,0,hy,-.02,{c:[SKIN2,SKIN],detail:2,s:[1.1,.86,.88]})
   // three eyes: a great one in front and one that looks round each corner
-  const eye=(x,y,z,e,ang)=>b.at(x,y,z,ang,()=>{b.ball(.3*e,0,0,0,{c:'#fff6e2',detail:e<1?1:2,s:[1,1.08,.62]});b.ball(.17*e,0,-.01,-.15*e,{c:'#2a1230',detail:1,s:[1,1.2,.42]});b.ball(.05*e,-.06*e,.09*e,-.225*e,{c:'#ffffff',detail:0})})
-  eye(0,hy+.12,-.46,1,0);for(const s of [-1,1]){eye(s*.54,hy+.1,-.27,.7,-s*.85);b.ball(.13,s*.37,hy-.24,-.44,{c:'#ff6f7d',detail:1,s:[1,.65,.5]})}
+  const eye=(x,y,z,e,ang)=>b.at(x,y,z,ang,()=>{b.ball(.3*e,0,0,0,{c:'#fff6e2',detail:e<1?1:2,s:[1,1.08,.62]});b.ball(.17*e,0,-.01,-.15*e,{c:'#2a1230',detail:e<1?0:1,s:[1,1.2,.42]});b.ball(.05*e,-.06*e,.09*e,-.225*e,{c:'#ffffff',detail:0})})
+  eye(0,hy+.12,-.46,1,0);for(const s of [-1,1]){eye(s*.54,hy+.1,-.27,.7,-s*.85);b.ball(.13,s*.37,hy-.24,-.44,{c:'#ff6f7d',detail:0,s:[1,.65,.5]})}
   // a grin of relief, or a mouth pressed tight with the effort
   if(out){b.slab(Array.from({length:9},(_,i)=>{const t=PI+i*PI/8;return [.25*cos(t),.2*sin(t)]}),.05,0,hy-.16,-.54,{c:'#5a1433',rx:-.18});b.ball(.1,.03,hy-.31,-.52,{c:'#ff7f92',detail:1,s:[1.1,.55,.5]})}
   else b.bar([[-.17,hy-.24,-.52],[-.06,hy-.19,-.56],[.06,hy-.24,-.56],[.17,hy-.19,-.52]],.026,{c:'#5a1433',n:4})
@@ -163,5 +163,5 @@ define('pompalm_tumble',b=>{lean(b)                              // a stem of st
 export function marks(){
  hero('Ink Arcade · the drop','shell0',drop);hero('Ink Arcade · type cabinet','shell0',typeCabinet)
  hero('Game Night · the big piece','shell0',piece);hero('Switchyard · the keeper','shell0',keeper)
- hero('Collectors · too big for the box','props1',b=>{outgrown(b,-4.2,54.15,PI+.3,true,1.1);outgrown(b,-1.5,79.85,PI,false)})
+ hero('Collectors · too big for the box','props1',b=>{outgrown(b,-3.55,54.15,PI+.3,true,1.1);outgrown(b,-.75,79.4,PI,false)})
 }

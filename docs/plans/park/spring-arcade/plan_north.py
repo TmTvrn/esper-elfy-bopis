@@ -219,7 +219,7 @@ def figures_():
     F('shardling','plinth','dig',5.7,58.9,-.5,.45);put('fig_the_forgotten','dig',L,-6.8,66.2,WEST)
     put('case','dig',L,6.3,63.4,WEST);put('fig_periscout','dig',L,6.25,63.2,WEST,y=1.05,s=.3);put('fig_vug','dig',L,6.25,63.6,WEST,y=.55,s=.32);put('fig_vug','dig',L,6.25,63.2,WEST,y=1.55,s=.32)
     put('fig_big_crayons','paper',L,16.8,64.8,0);F('big_tread','podium','yard',26.2,77.7,.35,.4,.913)
-    F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.0,49.75,1.3,.4,.913)
+    F('big_windup','podium','yard',33.4,58,-.4,.4,.917);F('big_rail','podium','yard',21.2,76.3,-.35,.4,.913);F('big_skate','podium','yard',28.0,49.58,2.8,.4,.913)
     put('fig_sighing_arch','dig',L,-9.4,58.6,.25)
 
 def extras_():
@@ -248,7 +248,7 @@ def marks_():
             ('pompalm','tumble',36.5,33.9),('seedling','tumble',26.0,27.6)):
         put(kind,k,L,x,z)
     # Collectors' Quarter, one floor up: the collectible that has outgrown its box, and its twin at the Sky Gate.
-    solid('1','play',[-5.2,53.2,2,1.9],3.6,'too big for the box');solid('1','play',[-2.4,79.2,1.8,1.4],3.1,'too big for the box, Sky Gate')
+    solid('1','play',[-4.55,53.2,2,1.9],3.6,'too big for the box');solid('1','play',[-1.65,78.7,1.8,1.4],3.1,'too big for the box, Sky Gate')
 
 def crew_():
     # Crew at work and the things they use, each beside its own job.

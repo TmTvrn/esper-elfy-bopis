@@ -550,6 +550,45 @@ def front(k,p,shape):
         d.text((W/2,y0+11+lh*(i+.5)),t,font=f,fill=col,anchor='mm')
     return im.resize((CELL,CELL),Image.LANCZOS),ground,acc,use
 
+# Nine tenths full: what is still bare on any board gets more of that run's own lines. Added last, so that the
+# numbering fill-skip.mjs goes by stays as it was.
+def topup():
+    stock={r['id']:r for l in json.load(open(os.path.join(HERE,'../stock.json'))).values() for r in l}
+    tall_of={i['tag']:int(i.get('h',2.1)*1000) for i in json.load(open(os.path.join(HERE,'../layout.json')))['items'] if i['k']=='run'}
+    mine={}
+    for r in FILL:
+        if r['kind']=='dup' and r['run'] in stock:mine.setdefault(r['run'],[]).append(r)
+    n0=0
+    for run,rows in sorted(mine.items()):
+        if run in('A1/I','L4/E','S1/W'):continue
+        length=int(stock[run]['length']*1000);faces=[f for f in stock[run]['faces'] if f['key'].split('/')[0] not in('atlas','brief')]
+        line=list(dict.fromkeys(r['product_key'] for r in rows))
+        sides=sorted({r.get('side',0) for r in rows})
+        for side in sides:
+            here=[r for r in rows if r.get('side',0)==side];decks=sorted({int(r['deck_mm']) for r in here})
+            span=lambda r:(int(r['x_mm'])-(int(r['facings'])*(int(r['w_mm'])+15)-15)/2,int(r['x_mm'])+(int(r['facings'])*(int(r['w_mm'])+15)-15)/2)
+            total=2*length if max(span(r)[1] for r in here)>length*1.15 else length
+            for di,deck in enumerate(decks):
+                above=[d for d in decks if d>deck+150]
+                tall=min(300,(min(above) if above else tall_of.get(run,2100)+80)-deck-45)
+                if tall<110:continue
+                taken=[span(r) for r in here if int(r['deck_mm'])<deck+tall and int(r['deck_mm'])+int(r['h_mm'])>deck+10]
+                if side!=2:taken+=[((f['x']-f['w']/2)*1000,(f['x']+f['w']/2)*1000) for f in faces if f['y']*1000<deck+tall+30 and (f['y']+f['h'])*1000>deck+10]
+                x=60;i=n0
+                for a,b in sorted(t for t in taken if t[1]>60)+[(total-60,total)]:
+                    while x<a-90:
+                        k=line[i%len(line)];w0,h0,d0=size(k);s=min(1,tall*(1,.9,.95)[i%3]/h0)
+                        s=min(s,max(75,a-15-x)/w0) if a-15-x>=75 else s
+                        w,h,d=int(w0*s),int(h0*s),max(30,min(160,int(d0*s)));n=min(3,int((a-15-x+15)//(w+15)))
+                        i+=1
+                        if n<1:
+                            if i-n0>len(line)*2:break
+                            continue
+                        width=n*w+(n-1)*15
+                        FILL.append(dict(run=run,deck_mm=deck,x_mm=int(x+width/2),product_key=k,facings=n,depth=2,w_mm=w,h_mm=h,d_mm=d,kind='dup',**({'side':side} if side else {})))
+                        x+=width+25;n0+=1
+                    x=max(x,b+20)
+
 def main():
     FILL.extend(extra())
     order={}
@@ -566,6 +605,7 @@ def main():
     lagoon()
     orchard()
     low()
+    topup()
     keys=sorted(set(PROD)|{r['product_key'] for r in FILL})
     assert len(keys)<=GRID*GRID
     atlas=Image.new('RGB',(4096,4096),(40,32,70))

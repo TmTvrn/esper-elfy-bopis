@@ -40,6 +40,15 @@ What moved in the last redraw, with the finished rooms carried over rather than 
 | Crew crossed the shop floor on the Loop | A crew lane and a crew hatch keep them behind the walls |
 | Waste stood inside the dock | It has a yard outside, and the dock hall grew |
 
+## Things to find
+
+- **Passport** (More, Passport). A stamp in every land, fifty friends, prizes from the capsule machines and twelve buttons.
+- **Mended with love.** One thing in each land was broken and lovingly repaired. Press its button and it does something. When all twelve are found, the star quilt in the Tumble Yard is finished.
+- **Hall of Friends**, Loop (−4.7, 76). Thirty-five framed portraits of Steven's Save Sparky cast, in his original art, and a mirror. Look at one and press E, and the brass line on the floor leads to that friend.
+- **Something to try in every room.** Twenty small creatures, each with a lever, crank or wheel at child height.
+- **Shop windows.** Small scenes along the streets, a different story in each kind of shop.
+- **Show control**, Loop (−57, 33). Watch the day dial follow the park's clock, look into every land through its window, and press GO to start the Turn of the Tide.
+
 ## Read more
 
 | Read | For |
@@ -58,7 +67,9 @@ The [design guide](../theme-park-visual-design.md) leads. [Environment art and d
 
 - **Plan.** `plan.py` with `plan_front`, `plan_north`, `plan_loop`, `plan_attic`, `plan_crew` and `plan_out` write [layout.json](layout.json). [authored.json](authored.json) keeps the old drawing, and `park/relocate.mjs` carries every finished room from the old place to the new one.
 - **Little things.** `plan.py` places bins, seats, water, maps, clocks, lamps, extinguishers and defibrillators. `verify.py` fails when a guest would have to walk farther than the guide allows, or when something leaves less than 0.9 m to pass.
-- **Light.** `park/light.mjs` works out lamps, floors and soft shadow from what stands in the park. **More, Plain light** shows the artwork in its own colors for comparison.
+- **Light.** `park/light.mjs` works out lamps, floors and soft shadow from what stands in the park. Its `KEY` table keeps each land at its own level of light, so neighbors also differ in gray. **More, Plain light** shows the artwork in its own colors for comparison.
+- **Paintings.** `park/skins.mjs` fits one painting to one thing in real size: Local Astra's twenty materials and the portraits.
+- **Letters.** `park/letters-land.mjs` gives each land its own lettering on signs, gates, map, passport and titles. Plain directions stay in one clear face everywhere.
 - **Speed.** `park/quick.mjs` skips what walls and floors hide. The 17 measured views stay under 2.5 million triangles and 1,100 draws; without the skipping the way in would take 11 million. The heaviest pictures left are the tour's view from across the lake with 4.3 million, the spring at the full hour with 3.3 million and one spot on the walk to the Tumble Yard with 3.0 million.
 - **Checks.**
 

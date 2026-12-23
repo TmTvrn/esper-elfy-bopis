@@ -119,6 +119,7 @@
 <polyline points="903.0,824.6 1267.0,824.6" fill="none" stroke="#fff0c2" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=".1 8" opacity=".8"/>
 <polyline points="648.2,759.5 732.2,759.5" fill="none" stroke="#fff0c2" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray=".1 8" opacity=".8"/>
 <polyline points="870.8,807.8 870.8,858.2" fill="none" stroke="#f7efdf" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="516.6" cy="279.3" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="372.4" cy="840.0" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="372.4" cy="721.0" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="372.4" cy="602.0" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
@@ -209,14 +210,14 @@
 <circle cx="1534.4" cy="499.8" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1538.6" cy="533.4" r="2.8" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1514.8" cy="491.4" r="4.2" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
-<circle cx="1549.8" cy="767.2" r="4.5" fill="#cfa6ff" stroke="#1c1433" stroke-width=".8"/>
+<circle cx="1540.0" cy="777.0" r="4.5" fill="#cfa6ff" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1373.4" cy="204.4" r="4.5" fill="#cfa6ff" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1521.8" cy="239.4" r="4.8" fill="#ff5868" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1527.4" cy="839.3" r="3.9" fill="#ff5868" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1544.2" cy="687.4" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1545.6" cy="712.6" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1429.4" cy="805.7" r="4.2" fill="#62d6ff" stroke="#1c1433" stroke-width=".8"/>
-<circle cx="1544.2" cy="739.2" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
+<circle cx="1537.9" cy="739.2" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1258.6" cy="544.6" r="2.8" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1349.6" cy="497.0" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1346.8" cy="326.2" r="4.2" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>

@@ -18,4 +18,7 @@ for l in '012':
     for k in dict.fromkeys(k[:-1] if k[:-1] in ('PL-W','PL-E','PL-N','GR') else k for (a,k) in shafts if a==l):
         if (l,k) not in done:dress('crew' if any(b[0]<-40.2 for (a,q),b in shafts.items() if a==l and q.startswith(k)) else 'tide',l,k)
 seams()
+# Free-standing shelves are chest high: the walk, the crew and the drawing all get the same number.
+for q in solids:
+    if q['k']=='run' and q.get('tag','').endswith('/I'):q['h']=1.5
 if __name__=='__main__':write()

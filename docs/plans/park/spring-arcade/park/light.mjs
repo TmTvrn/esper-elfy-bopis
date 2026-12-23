@@ -365,7 +365,7 @@ export function fillField(world){
    // Where a dozen shelf strips meet, the sum is far more than any one lamp gives, and white cards lose their print. The
    // top is bent over, all three colours by the same share, so the hue stays.
    const top=Math.max(L[0][c],L[1][c],L[2][c])*TINT*GAIN+y*GAIN,ease=top>KNEE?(KNEE+(top-KNEE)/(1+(top-KNEE)/ROOM))/top:1
-   for(let q=0;q<3;q++){const w=(L[q][c]*TINT+y)*GAIN*ease,v=w,n=b<3?w:w*((1-h)*LATE[q]+h*Math.min(LATE[q],HOUSE[q]*stay/.3))+spot[c*3+q]*ease;d[i+q]=dayside[c*3+q]=half(v);nightside[c*3+q]=half(n)}
+   for(let q=0;q<3;q++){const w=(L[q][c]*TINT+y)*GAIN*ease,v=w,n=b<3?w:w*((1-h)*LATE[q]+h*Math.min(LATE[q]*Math.max(1,stay),HOUSE[q]*stay/.3))+spot[c*3+q]*ease;d[i+q]=dayside[c*3+q]=half(v);nightside[c*3+q]=half(n)}
    d[i+3]=half(S[c])}
  mixed=0;field.needsUpdate=true;keyed()
  const late={},full=T.DataUtils.fromHalfFloat
@@ -381,8 +381,9 @@ const POOL=2.4
 // What is left of the house lights, and what the rest gains: red, green, blue.
 const HOUSE=[.3,.34,.52],LATE=[1.3,1.22,1.1]
 // Some lands are lit by what hangs overhead: the Midway's bulbs, the lanterns of Paper Lane, the moons of the Cloud Garden.
-// Those stay on. The number is the share that is left, in place of .3; shops keep a little more than the street.
-const STAY={midway:1.45,paper:.74,cloud:.6,orchard:.46,market:.46,clock:.42,collect:.38,crew:.7,out:.6}
+// Those stay on. The number is the share that is left, in place of .3; shops keep a little more than the street. The fairground
+// goes past 1: when the rest of the park turns its lights down, the Midway turns them up.
+const STAY={midway:2.1,paper:.74,cloud:.6,orchard:.46,market:.46,clock:.42,collect:.7,crew:.7,out:.6}
 // Known in gray (guide, sections 3 and 4): lands that touch differ in how light they are, not only in color. Star Post, Tumble Yard
 // and the Diggings are bright, Tide Court lies between, Pipe Row and the Switchyard are deep. On the Loop the Collectors' Quarter is
 // the bright gallery between two darker streets; upstairs the Cloud Garden is light and Orchard Trail lies in leaf shade.

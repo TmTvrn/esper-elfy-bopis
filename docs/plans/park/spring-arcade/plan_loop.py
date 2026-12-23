@@ -81,6 +81,7 @@ def rooms_():
     # the orchard trunks on the dining room's south wall are solid to the glass
     for x in (-10.5,-6,6,10.5,15,19.5):solid('1','trunk',[x-1.05,0,min(2.1,20.5-x+1.05),1.25],4,'orchard')
     solid('1','oven',[-19,12.0,3.1,.3],5,'window');solid('1','oven',[-18.65,10.24,2.65,.2],2.5,'back');solid('1','oven',[-16,10.24,.1,1.75],2.5,'end');solid('1','booth',[33.8,45.3,1.3,1.3],2.6,'backstage');solid('1','worklight',[26.5,49.35,.5,.5],2.2,'backstage');solid('1','counter',[28.0,43.1,3.8,.6],1,'backstage');solid('1','desk',[-30.15,58.45,2.7,.75],1.1,'tickets');solid('1','rail',[-25.15,59.1,1.4,.5],1.7,'coats');solid('1','basin',[-25.65,40.9,.85,.85],1,'marble')
+    solid('1','screen',[-20,60,1,20],3.3,'dead strip')      # between the Grin's wall and the Listening Room's screen: closed at both ends, see park/land-loop.mjs
     for x,z in ((35.34,14.4),):solid('1','stool',[x-.22,z-.22,.44,.44],.45,'puppets')
     solid('G','stand',[-27.6,60.4,4.75,1.4],2.8,'Split Grins')
     solid('G','stand',[-22.8,72.3,2.6,1.4],3.4,'Exit window')
@@ -162,7 +163,7 @@ def small_():
     # Collectors' Quarter
     for x in (-12,12):p('bin',Q,x,84.5,N)
     p('map',Q,4.4,83.3,N);p('clock',Q,-13,83,N);p('bench',Q,-10.7,82.6,N);p('bench',Q,1.3,82.6,N);p('bench',Q,9.6,84.6,N);p('planter',Q,-13,86.6,N);p('planter',Q,13,86.6,N)
-    p('aed',Q,3.6,78.95,N);p('bench',Q,1,79.1,N);p('bin1',Q,2.6,79,N)
+    p('aed',Q,3.6,78.95,N);p('bench',Q,1.35,79.1,N);p('bin1',Q,2.85,79,N)
     p('tree',Q,-1,56.4);p('perch',Q,.7,56.4,E_);p('perch',Q,-2.7,56.4,W_);p('perch',Q,-1,54.7,S_);p('perch',Q,-1,58.1,N)
     p('bin',Q,-6.1,53.2,E_);p('clock',Q,-1.2,52.5,N);p('map',Q,0,52.65,N)
     p('water',Q,2.6,52.7,N)
@@ -300,6 +301,10 @@ def jobs_():
         put('switch',land,'1',x,z,a);job('power','1',x+.7*sin(a),z-.7*cos(a),a+pi,name,land=land)
     j('wind',-21.2,33.05,N,'Wind the parade table');j('fix',-30,69.8,N,'Oil the chattering teeth','G');j('fix',-22.2,70.5,N,'Close the exit drape','G')
 tau=2*pi
+# Trash cans for the shop corners that were more than 12 m from one.
+for ld,level,x,z,a in (('dig','0',-32.1,47.9,N),('dig','0',-6.15,68.65,S_),('cloud','2',-34.6,49.55,E_)):
+    put('bin1',ld,level,x,z,a)
+
 def openings():
     """Beside the south-east stair one can look a floor up and a floor down: the same opening in the Loop's floor and the Attic's. Runs after every
     area is laid, because it also cuts the Station's ceiling and must leave the Attic's roof whole."""

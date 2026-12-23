@@ -7,6 +7,7 @@ import {pave,ceiling,border,route,stream,medallion,court,tick} from './surfaces.
 import {wall,core,gate,edge,finishWalls} from './walls.mjs'
 import {sign,maps,finishSigns} from './signage.mjs'
 import {gallery} from './gallery.mjs'
+import {hungFigures} from './hung-figures.mjs'
 import {dropLamps} from './clearance.mjs'
 import {crowd,group as party} from './people.mjs'
 import {walkers} from './motion.mjs'
@@ -58,7 +59,7 @@ export function streets(){
  for(const q of P.medals||[])medallion({...q,y:top(q.level)})
  for(const q of P.courts||[])court({...q,y:top(q.level)+(q.y||0)})
  for(const q of P.walls||[])wall({...q,y:top(q.level)-.03+(q.y||0)})
- gallery();dropLamps()
+ gallery();hungFigures();dropLamps()
  for(const q of P.cores||[])core({...q,y:top(q.level)-.03})
  for(const q of P.gates||[])gate({...q,y:top(q.level)-.03})
  for(const q of P.edges||[])edge({...q,y:top(q.level)})
