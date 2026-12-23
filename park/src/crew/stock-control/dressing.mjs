@@ -770,16 +770,25 @@ export function buildStockControlDressing() {
   pool(-44.74, 0.091, 42, 0.68, 2.24, orange, 0.3)
   shadowBand(-44.72, -44.2, 0.09, 40.3, 43.7, ink, 0.42)
 
-  // Glowing violet/magenta connecting corridor glimpse south of the bay door (z 38.9..40.0)
+  // The strip curtain south of the bay door (z 38.9..40.0). Carts pass close by, so it is made of real strips.
   {
     const cz = 39.48
-    box(-44.22, 1.38, cz - 0.54, 0.14, 2.62, 0.12, petrol)
-    box(-44.22, 1.38, cz + 0.54, 0.14, 2.62, 0.12, petrol)
-    box(-44.24, 2.68, cz, 0.18, 0.16, 1.22, navy)
-    patch(frame(-44.19, 1.38, cz, W), 0, 0, 0.96, 2.52, 0, '#4f1f6e', '#c850d6')
-    patch(frame(-44.2, 1.42, cz, W), 0, 0, 0.58, 2.24, 0, '#7b2ea3', '#ff8cf0')
-    box(-44.27, 2.56, cz, 0.04, 0.06, 0.92, '#ff9cf4', 0, 0, 0, true)
-    pool(-44.65, 0.091, cz, 0.68, 0.62, '#d45cff', 0.32)
+    for (const side of [-1, 1]) {
+      box(-44.22, 1.38, cz + side * 0.54, 0.16, 2.62, 0.12, petrol)
+      box(-44.31, 0.62, cz + side * 0.54, 0.03, 0.9, 0.1, orange)
+    }
+    box(-44.24, 2.68, cz, 0.2, 0.18, 1.22, navy)
+    box(-44.16, 1.38, cz, 0.02, 2.5, 0.98, '#1d1238') // the dark behind
+    for (let i = 0; i < 7; i++) {
+      const z = cz - 0.42 + i * 0.14,
+        near = i % 2
+      box(near ? -44.25 : -44.21, 1.36, z, 0.014, 2.42 - near * 0.05, 0.156, near ? '#5a4a9c' : '#43357f')
+      box(near ? -44.26 : -44.22, 2.0, z - 0.05, 0.006, 1.02, 0.016, '#8f84d6') // light along one edge
+      box(near ? -44.26 : -44.22, 0.42, z, 0.006, 0.09, 0.15, orange) // the band at bumper height
+    }
+    rod([-44.27, 2.5, cz - 0.5], [-44.27, 2.5, cz + 0.5], 0.022, steel, copper)
+    box(-44.35, 2.79, cz, 0.05, 0.05, 0.62, lemon, 0, 0, 0, true)
+    pool(-44.65, 0.091, cz, 0.68, 0.62, orange, 0.2)
   }
 
   // Overhead indigo ceiling trusses, purlins & receding warm industrial pendant rows
