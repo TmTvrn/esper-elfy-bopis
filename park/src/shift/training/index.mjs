@@ -33,6 +33,8 @@ export function createTrainingPart(kit) {
     settings = kit.settings, // one live object for the whole visit; a relaxed day's line on the floor is the rules' own
     standing = kit.eyeHeight || STANDING
   input.use(settings)
+  // No camera motion is reduced motion for every part, and this one is made first.
+  kit.still ||= settings.motion === 'none'
   kit.eyeHeight = settings.seated ? Math.min(1.05, standing) : standing
   let day = null,
     card = null,
