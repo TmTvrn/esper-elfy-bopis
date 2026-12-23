@@ -50,7 +50,7 @@ function outcrop(m,p,q,out,deep){
  const E=[p,s,q].map(e=>{const d=(.08+.8*rnd(e)*rnd(e))*deep,t=.14+.4*rnd([e[2],0,e[0]]);return{in:e,top:out(e,d,.1*rnd(e)),low:out(e,d*.8,-t),foot:out(e,.02,-t-.35)}})
  for(let i=0;i<2;i++){const a=E[i],b=E[i+1],r=rnd(i?q:p)
    quad(a.in,a.top,b.top,b.in,r>.4?mix(OUT.moss,OUT.plum,.25):mix(OUT.plum,OUT.lilac,.5),3)
-   quad(a.top,a.low,b.low,b.top,mix(OUT.plum,r>.7?OUT.sand:OUT.lilac,.3+r*.2),.2)
+   quad(a.top,a.low,b.low,b.top,r>.45?mix(OUT.moss,r>.75?OUT.moss2:OUT.plum,.25):mix(OUT.plum,OUT.lilac,.3+r*.2),.2)
    quad(a.low,a.foot,b.foot,b.low,'#3a285f',-.6)}
  if(rnd(s)>.93)place('tuft','out',(E[1].top[0]+s[0])/2,s[1],(E[1].top[2]+s[2])/2,rnd(q)*6,.7+rnd(s)*.6)
 }

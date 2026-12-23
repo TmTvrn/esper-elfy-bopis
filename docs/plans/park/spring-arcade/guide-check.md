@@ -1,13 +1,13 @@
 # Guide check
 
-Does the park follow the [design guide](../theme-park-visual-design.md)? State of 22 December 2026, 21:11 UTC, commit 90f01a05, checked by a reviewer who built none of it. Changed since by the builders: the front page link, eight more trash cans, with the row “Bin within 12 m” measured again, and ten crew rooms built anew.
+Does the park follow the [design guide](../theme-park-visual-design.md)? State of 23 December 2026, 04:26 UTC, commit 669daf0b, checked by a reviewer who built none of it. Only the rows partly met on 22 December (21:11 UTC, commit 90f01a05) were checked again; the others stand as found then, except the backs of shelves.
 
 |Part|Yes|Partly|No|
 |---|---|---|---|
-|Brief and sections 1 to 18|250|39|0|
-|Section 19, a draft|36|7|0|
+|Brief and sections 1 to 18|270|19|0|
+|Section 19, a draft|38|5|0|
 
-At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 stood at 206, 77 and 6. "Partly" also covers rules that can only be read, not seen. Rules that are met are grouped, with their number. Places are meters east and north of the front door, on the Station or outdoors unless a floor is named.
+On 22 December the brief and sections 1 to 18 stood at 206, 77 and 6, then at 250, 39 and 0. Of the 19 still partly met, nine need ears, a nose or real walkers, one is on purpose and nine are open. Rules that are met are grouped, with their number. Places are meters east and north of the front door, on the Station or outdoors unless a floor is named.
 
 ## The brief
 
@@ -25,12 +25,12 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Grin: curtain, cherry, brass and bone, Mab on stage, a choice before the scare, Tessel|5 yes|(−30, 58 to 76), sign (−26, 55)|
 |Goo Sluice: ooze, huge hand, flow and drips, readable when still|4 yes|(−34, 28)|
 |Every threshold changes; quiet lagoon after the machines; works without sound|3 yes|Pipe Row gate (−24, 17), Agate Lagoon (−31, 47)|
-|A rock shelf you can walk on|partly|Guests stand on a railed ledge (−19, −3); no way up is built|
+|A rock shelf you can walk on|yes|Stairs from the west door (−38, 9) to a lookout (−15, −3); on wheels, the same view from the train|
 |Symbol, violet edge and brass lead home|yes|Three floors; floor discs such as Loop (10, 42)|
 |Every change of land works both ways|yes|All gates, such as (33, 56)|
 |Strongest contrast for the action and the way through|yes|Midway, Loop (24, 30); Canopy Market, Loop (−18, 20)|
-|Land known from a tiny picture, in a second|2 partly|12 of 16; not Ink Arcade, Game Night, Switchyard, Collectors’ Quarter|
-|Land known in gray, neighbors differ in brightness|2 partly|12 of 22 pairs of neighbors differ clearly, 6 before|
+|Land known from a tiny picture, in a second|2 yes|62 of 62 tiny pictures from random spots told apart|
+|Land known in gray, neighbors differ in brightness|2 partly|18 of 22 pairs differ clearly, 12 before; too close: Tide Court, Pipe Row, Switchyard, Game Night, Diggings|
 |Works at cart height|yes|All 16 lands seen from 1.05 m, day and evening|
 |Works after dark|yes|All 16 lands|
 
@@ -43,7 +43,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Reading den, soft toys, lagoon table, experiments, horror together, figures apart, paper ribbon, listening booth|8 yes|Attic (−31, 24), (−31, 47)|
 |Gentle floor by the seats, tiny habitat, band, performer with escort, backstage way|5 yes|(33, 32), Attic (31, 43)|
 |Old models reused, mixed packs, invented anatomy, licensed items as research only|4 yes|Everywhere|
-|Sparky portraits stay square|partly|Rule kept; none hangs yet|
+|Sparky portraits stay square|yes|Hall of Friends, Loop (−5, 75)|
 |Space for incoming studies|yes|Figure Vault, Loop (7 to 14, 55)|
 |Play stations at two heights, room for companions|yes|Relay Works (−14, 76)|
 |Test course with a return lane|yes|Crawler Canyon (34, 82)|
@@ -78,9 +78,9 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Raised Grin with family route; Goo Sluice over two floors; real mountain; streets and courts|5 yes|(−30, 71), (−34, 28)|
 |25 departments, six lifts, step-free spiral, two bathroom towers, room for 900 guests, 72 seats, crew kitchen and pods|6 yes|(0, 28), (30, 6)|
 |Signs read in gray; fire lane|2 yes|(0, −4)|
-|Cargo drops only when clear|partly|Read in the code, not seen|
+|Cargo drops only when clear|yes|The pallet waits for the train, (−62, 77): nine drops in 15 minutes, no coach within 49 m|
 |Pantry Row, Jelly Milk at the burger, SipZip placed, room names, sound garden|6 yes|Loop (−22, 17), (−18, 6)|
-|Marked reserves for three lines|partly|Cards mark the space, but do not name the lines|
+|Marked reserves for three lines|yes|Named on cards: (−12, 86), Attic (−16, 1), Loop (10, 52)|
 |Orders come from the back store|partly|Two lines of three; one per order comes from a public shelf, on purpose|
 |Six layers of light at night|yes|Outdoors and now indoors, such as Midway, Loop (24, 30)|
 |Waiting places at the stairs|yes|Loop and Attic, such as Loop (36, 9)|
@@ -94,13 +94,13 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |---|---|---|
 |Tills in a show crowd, 202 lockers, three stops, fewer lifts, on paper|4 yes|Waits under three minutes|
 |Shaped shops, orchard sky, clear foot of the Grin’s side stairs|3 yes|(15, 61), Attic (31, 43)|
-|Eight pickup bays, four freight berths|partly|Eight-minute stops need all twelve places; two cases not played|
-|10 m of shelf per 100 square meters|partly|7.7 m|
+|Eight pickup bays, four freight berths|yes|Timed with an oversized and a rejected load: 13 minutes’ wait at worst with three crews|
+|10 m of shelf per 100 square meters|yes|10.3 m the way the guide counts; 7.7 m over all 25 shop rooms|
 |Walk ten minutes as family, runner and stocker|partly|Calculated, not walked by people; table below|
 |Again with reduced motion and a closed passage|partly|The same; a board at (−4, 48) names other lifts and stairs|
-|Rock sculpted for close looks|partly|Ridge path better; plain faces behind the dock (−77, 90)|
+|Rock sculpted for close looks|yes|Ridge path; ledges and a dripping spring behind the dock (−77, 90)|
 |Stepped floor in the Grin|yes|(−30, 67)|
-|Backs of shelves and signs|yes|Skiff Works sign (33, 56); shelves have a second side|
+|Backs of shelves and signs|partly|Signs, yes; six of 25 end shelves show a bare back, such as (26, 57), Loop (5, 76), Attic (−22, 9)|
 
 ## 1. The core idea
 
@@ -108,7 +108,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |---|---|---|
 |Safe even where it is scary|yes|Grin: lit way out, bright way round|
 |Nothing contradicts the story|yes|No floor flickers; gray packs have their picture|
-|One story at a time, no equal detail everywhere|2 partly|Pantry Row, Loop (−22, 20), stays loud from edge to edge|
+|One story at a time, no equal detail everywhere|2 partly|Pantry Row, Loop (−22, 20), is as loud as before|
 
 ## 2. Layout and controlled views
 
@@ -125,7 +125,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |---|---|---|
 |Story first, real rock, one angle, train in cuttings, rock to suit the mood|5 yes|Mountain, front geode (0, −11)|
 |Overhangs: shadow, squeeze, frame, purpose, soft edge, thick foot, hidden support|7 yes|(−4, 56), (−1, 58)|
-|Big, middle and small detail|partly|Ridge path, yes; hill behind the dock (−77, 90), no|
+|Big, middle and small detail|yes|Ridge path; hill behind the dock (−77, 90)|
 |Stains and moss where water runs|yes|Dark streaks and moss on every face of the mountain; brook (51, 34)|
 
 ## 4. Faking scale and distance
@@ -143,18 +143,18 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |---|---|---|
 |Own planting, mood first, plants as actors, stepped planters|4 yes|(−24, 36), Loop (−26, 37)|
 |Landform, canopy, shrubs, something in the air|4 yes|Attic (31, 20), (24, 34)|
-|One plant in every land|partly|A seedling in 12 lands; none in Ink Arcade, Game Night, Tumble Yard, Grin|
-|Looks found, not designed|partly|Outside and Quiet Garden, Attic (−30, 5); elsewhere pots and neat beds|
+|One plant in every land|yes|A seedling in all 16, such as Ink Arcade (16, 61)|
+|Looks found, not designed|yes|Outside, Quiet Garden, and ten plants that moved in by themselves, such as (−29, 55)|
 |Ground cover|yes|Outside; moss and clover in the Attic (−30, 5), (24, 15)|
-|Vines, roots and puddles at the seams|partly|Pipe Row, Orchard Trail, Quiet Garden, Understone (−1, 57); elsewhere clean cuts|
-|One plant to remember per land|partly|12 lands; none in Ink Arcade, Game Night, Grin, freight yard|
+|Vines, roots and puddles at the seams|yes|Climbers at all six gates, moss and roots on 14 seams, such as (19, 15)|
+|One plant to remember per land|yes|New: dice bush (1, 77), the Grin’s understudy (−39, 74), freight yard (−75, 69)|
 
 ## 6. Water
 
 |Rule|Met|Where|
 |---|---|---|
 |Hides, connects, opens, runs downhill, mirrors, holds back, gives space|7 yes|Spring (0, 28), brook (51, 34)|
-|Covers noise|partly|Read in the sound file, not heard|
+|Covers noise|partly|Measured, not heard: louder than 30 people around the spring|
 
 ## 7. Color
 
@@ -163,38 +163,38 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Mood, warm light draws in, floors show the way, one neutral|5 yes|Grin (−30, 58), Cloud Garden|
 |Bright against dull, not every color strong|2 yes|Strong color fills 2 to 11 percent|
 |Things that should vanish do|yes|Services, backs of posts and signs|
-|60, 30, 10|partly|Largest color 15 to 39 percent; brass and wood still lead in 4 lands|
+|60, 30, 10|partly|Close hues together: Grin and Cloud Garden reach 60, six lands about 50, Pipe Row 17|
 
 ## 8. Transitions between areas
 
 |Rule|Met|Where|
 |---|---|---|
 |Dissolve, bridge, plain passage, hard cut, slow reveal, calm place|6 yes|(−6, 57), (30, 21)|
-|Several senses change together|partly|Floor, ceiling and lamps yes; sound read, not heard|
+|Several senses change together|partly|Floor, ceiling and lamps yes; sound measured, not heard|
 
 ## 9. Buildings, props and shape language
 
 |Rule|Met|Where|
 |---|---|---|
 |Own shape, bins and lamps, signs of life, reasons, rooflines|6 yes|All lands, notice wall|
-|Lettering fits the place|partly|Same rounded letters everywhere; the typeface now comes with the page|
+|Lettering fits the place|yes|Names on gates, shops and plates change with the land|
 
 ## 10. Aging and surface texture
 
 |Rule|Met|Where|
 |---|---|---|
 |History, reasoned wear, never neglected, worn edges, rust, moss, odd repairs|7 yes|(−27, 21), (−36, 28)|
-|Detail at every distance|partly|Ink Arcade (23, 60): part of the wall behind the press is plain|
-|Dirt in corners|partly|Clear in Pipe Row and the Diggings; elsewhere too faint to see|
-|Sun-faded tops, damp feet|partly|Front of the store only|
+|Detail at every distance|partly|A bare wall (−4, 83) and the shelf backs named above|
+|Dirt in corners|yes|Stained feet on 18 of 24 random walls, in every land|
+|Sun-faded tops, damp feet|yes|Paler tops on 19 of 24 random walls, in every land|
 
 ## 11. Ground and paving
 
 |Rule|Met|Where|
 |---|---|---|
 |Paving changes at borders and tells the story|2 yes|Every gate; 460 m of metal strip where floors meet|
-|Exaggerated damage|partly|Diggings (−6, 57) only|
-|Planting spills over the edge|partly|Outdoor walks, Quiet Garden, Orchard Trail; elsewhere indoors clean lines|
+|Exaggerated damage|yes|Twelve mended places, such as (22, 25) and Loop (24, 26)|
+|Planting spills over the edge|yes|Every planter, such as (15, 47); moss over the metal strips|
 
 ## 12. Lighting and the night version
 
@@ -204,15 +204,15 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Theatrical light, cool base, side light, warm windows, lanterns, dark areas|7 yes|Outdoors at night; spring (0, 28)|
 |Designed for day and for night, with night colors and mood|4 yes|Every land; indoors 5 to 14 steps of 100 darker|
 |Small warm pools|yes|Drive (0, −25), Canopy Market, Loop (−18, 20)|
-|Lamps out of sight|partly|Goo Sluice, Grin, Diggings; bare lamp heads in many streets|
+|Lamps out of sight|yes|Shades and bells everywhere; only the Midway’s string bulbs are bare|
 
 ## 13. Sound and smell
 
 |Rule|Met|Where|
 |---|---|---|
-|Own sound per land, quick fade, hidden sources|3 partly|Built, not heard|
-|Lively morning, calm evening|partly|Built, not heard: four tempos|
-|Smell|partly|Drawn only: steam, Loop (−17, 12), scent lines (−34, 24)|
+|Own sound per land, quick fade, hidden sources|3 partly|Measured, not heard; Tumble Yard still plays the Orchard Trail’s sound|
+|Lively morning, calm evening|partly|Measured, not heard: Canopy Market 6 decibels quieter in the evening|
+|Smell|partly|Drawn only: steam, Loop (−17, 12), scent lines (−34, 24), a post that names it (3, 13)|
 
 ## 14. Movement
 
@@ -225,7 +225,7 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Rule|Met|Where|
 |---|---|---|
 |Service underground, big buildings apart, detail where people look|3 yes|Underway; west of (−40, 0)|
-|Planting and walls hide the rest|partly|The freight yard shows from the train|
+|Planting and walls hide the rest|partly|Screened inside the curve; ahead and outside, the freight yard shows for 25 m of track, (−95, 88)|
 
 ## 17. Common mistakes
 
@@ -238,7 +238,8 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Rule|Met|Where|
 |---|---|---|
 |One sheet per area|yes|[All 25](lands.md)|
-|Final checks: thumbnail, gray|2 partly|Reasons in the tables above|
+|Final check: thumbnail|yes|All 16 lands|
+|Final check: gray|partly|Reasons in the first table|
 |Final checks: three distances, story, where to go next, seat|4 yes|All lands|
 
 ## 19. Proposed additions (draft)
@@ -252,17 +253,17 @@ At the first check, at 16:55 UTC the same day, the brief and sections 1 to 18 st
 |Works busy and empty, groups, space per person|3 yes|On paper and in pictures|
 |Crew: same care, land above named, cart widths|4 yes|Underway, narrowest 2.7 m|
 |Five rhythms of movement; lamps, mirrors, daylight, plain-light switch; extra worksheet lines|6 yes|All floors|
-|See one floor up and down from each landing|partly|Spring, yes; the outer stairs end in closed towers with signs|
+|See one floor up and down from each landing|partly|Spring, south-east stair (39, 12), pendulum, Loop (−15, 40); five outer stairs are closed towers|
 |Floors shown as a stack|yes|A strip beside every lift, such as (−20, 28)|
-|Shelves nine tenths full|partly|83 percent of the length; free-standing 91, along the walls 79|
-|Three heights|partly|Free-standing shelves are 1.6 m, not 1.5|
-|Aisles never under 1.2 m|partly|Counter lane, Loop (−14, 1), 0.95 m; Understone (−2, 63) 1.05 m|
-|One thing to try, two heights, a place to wait|partly|Relay Works (−14, 76), Crawler Canyon (34, 82), Loop (−21, 35); not every room|
-|Bin within 12 m|partly|99 percent, every street and bathroom; a few shop corners up to 16 m, Attic (−31, 51)|
+|Shelves nine tenths full|partly|Walls nine tenths, free-standing eight; gaps at Skiff Works (28, 65) and Clock Garden, Loop (−31, 47)|
+|Three heights|yes|Tables, free-standing shelves 1.5 m, wall shelves 2.1 m with the sign above|
+|Aisles never under 1.2 m|partly|Tumble Yard (36, 37) 0.56 m, Game Night (−1, 80) 0.84 m, Figure Nook, Loop (10, 57) 0.9 m; three more just under|
+|One thing to try, two heights, a place to wait|partly|21 rooms, such as (17, 61); eleven have only figures, cards or one table, such as the Fossil Dig|
+|Bin within 12 m|yes|One corner of the drawn floor has 14.6 m, (−4, 85)|
 |Seat within 18 m|yes|One narrow end (−14, 52) has 24 m|
 |Extinguisher within 23 m|yes|Everywhere, the cooks included; 23.4 m at one window|
 |Defibrillator within 45 m|yes|Three guest floors and the Grin; farthest 42.5 m|
-|Walkers and lookers apart|partly|Bandstand and five places, such as Tide Court (−11, 17)|
+|Walkers and lookers apart|partly|Five courts, bandstand, 21 toys; not the turntable (13, 66) or the carousel, Loop (21, 38)|
 |A host in each land|yes|Such as Paper Lane, Attic (−9, 9)|
 |Staff doors speak to the crew|yes|Boards such as "You are going on stage in Canopy Market", Loop (−40, 18)|
 |Rest on the way to the floor|yes|Loop (−60, 37): water, bench, daylight, a tree|
@@ -273,14 +274,14 @@ Calculated on the drawn floor, with people in the way and lift waits from the bu
 
 |Who|Way and time|Narrowest|What goes wrong|
 |---|---|---|---|
-|Family with a stroller|505 m, 29 min 55 s|0.94 m|Detours of 4 to 12 m in four places, such as (20, 13)|
-|Guest on wheels|505 m, 28 min 25 s|0.94 m, such as the food counter lane, Loop (−14, 1)|The same detours|
-|Pickup runner|Station and Loop 382 m, 9 min 23 s; order in the Attic 308 m, 7 min 12 s|0.94 m beside the carts (−45, 34)|The strip behind Stock control takes one cart at a time|
-|Stocker|155 m, 8 min 52 s|1.15 m|Nothing blocked|
-|Seed Court closed, motion off|Family 620 m, 34 min 17 s; wheels 620 m, 32 min 26 s; runner 435 m, 10 min 11 s|0.94 m|100 m from the west lifts to the Fossil Dig|
+|Family with a stroller|506 m, 29 min 58 s|0.93 m|Detours of 4 to 13 m in four places, such as (20, 13)|
+|Guest on wheels|506 m, 28 min 27 s|0.93 m, such as (4, 52)|The same detours|
+|Pickup runner|Station and Loop 384 m, 9 min 25 s; order in the Attic 388 m, 8 min 25 s|0.94 m beside the carts (−45, 34)|One cart at a time behind Stock control; no room beside the people at the gate (−27, 18), 80 m more to the Attic|
+|Stocker|154 m, 8 min 51 s|1.15 m|Nothing blocked|
+|Seed Court closed, motion off|Family 624 m, 34 min 22 s; wheels 624 m, 32 min 31 s; runner 438 m, 10 min 14 s|0.94 m|101 m from the west lifts to the Fossil Dig|
 
 ## Left as it is, or not checked
 
-Pantry Row stays loud. The Switchyard, the Ink Arcade and Game Night look alike in a tiny picture. No real person has walked the routes, and nobody has judged the sound by ear.
+Pantry Row is as loud as before, and five lands on the Station still look alike in gray. No real person has walked the routes, and nobody has judged the sound by ear.
 
 Motion was judged from the files and from still pictures. Nobody has compared shelves with their stand-ins from the aisle.

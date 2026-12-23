@@ -120,9 +120,6 @@ export function rail(){
  // somebody who sat down on a case and did not stay awake
  bag(64.5,.016,21.5,.42,.44,.7,'#1c5f6e',0)
  crowd('0',.016,[{...G(64.55,21.5,'sit','adult',-EAST),species:'finn'}],942)
- // a sleep mask with its two shut eyes drawn on
- for(let t=-1.25;t<1.3;t+=.31){const x=64.59-.275*Math.cos(t),z=21.5+.275*Math.sin(t),eye=Math.abs(Math.abs(t)-.6)<.2
-  box(x,1.325,z,.04,.11,.093,'#f2a8c6',0,t,0);if(eye)box(x-.03*Math.cos(t),1.315,z+.03*Math.sin(t),.012,.022,.075,'#3a1d4a',0,t,0)}
  for(const [u,y,z,s] of [[0,1.6,21.3,.14],[-.06,1.84,21.08,.18],[-.14,2.12,20.8,.24]]){
   box(64.45+u,y+s/2,z,.025,.028,s,'#cfefff');box(64.45+u,y-s/2,z,.025,.028,s,'#cfefff');box(64.45+u,y,z,.025,.028,s*1.35,'#cfefff',Math.PI/4,0,0)}
  // a child on tiptoe to see the train come, a grown-up's step behind
