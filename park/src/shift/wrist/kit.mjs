@@ -523,7 +523,7 @@ export function grid(tiles, {cols = 4, named, cls = ''} = {}) {
   if (named) e.addEventListener('dw:lit', ev => named(ev.target.getAttribute('aria-label'), ev.target))
   return e
 }
-/** A question over everything. choices: [{label, tone, press}], the harmless one first: it is lit. Returns {close()}. Escape takes the last choice. */
+/** A question over everything. choices: [{label, tone, press}], the harmless one first: it is lit. Returns {close()}. Escape takes the last choice, but never the dangerous one. */
 export function modal({title, text, inside, choices = [{label: 'Carry on', tone: 'action'}], hour}) {
   const el = createSurface({cls: 'dw-modal', hour})
   let screen
@@ -549,7 +549,7 @@ export function modal({title, text, inside, choices = [{label: 'Carry on', tone:
   p.setAttribute('aria-modal', 'true')
   p.setAttribute('aria-label', title || text || '')
   el.append(p)
-  screen = createFocus(el, {first: buttons[0], back: () => buttons.at(-1).click()})
+  screen = createFocus(el, {first: buttons[0], back: () => (choices.at(-1).tone === 'danger' ? buttons[0] : buttons.at(-1)).click()})
   voice('open')
   return {el, close}
 }
