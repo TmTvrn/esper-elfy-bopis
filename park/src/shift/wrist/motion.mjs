@@ -1,7 +1,13 @@
 // Springs, and the one clock behind everything that moves on the glass.
 import {MOTION} from './tokens.mjs'
 
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+let hushed = false
+/** The player's own wish for no motion, from the settings. */
+export const hush = on => {
+  hushed = on
+}
+/** Nothing should move: the player or their computer asks for it. */
+export const calm = () => hushed || matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const live = new Set()
 let raf = 0,

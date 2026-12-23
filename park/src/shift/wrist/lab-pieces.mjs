@@ -24,7 +24,7 @@ export function labPieces(hour) {
   }
   const col = (w, ...x) => {
     const e = K.make('div', '', x)
-    e.style.cssText = `width:calc(${w}*var(--u));display:grid;gap:calc(13*var(--u));align-content:start;justify-items:start`
+    e.style.cssText = `width:calc(${w}*var(--u));flex:none;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-12);align-content:start;justify-items:start`
     return e
   }
   const wide = x => ((x.style.width = '100%'), x)
@@ -58,6 +58,10 @@ export function labPieces(hour) {
     K.dial({value: 0.72, words: '72', label: 'smile'}),
     K.dial({value: 0.3, words: '0:41', label: 'left', color: 'var(--alarm)'}),
   ])
+  const chosen = [
+    K.row({title: 'Chosen', text: 'Brighter glass, aqua edge', cls: 'dw-chosen'}),
+    K.row({title: 'Do this next', text: 'The only amber', cls: 't-sap'}),
+  ]
   const s = K.openScreen({
     hour,
     cls: 'lab-pieces',
@@ -73,9 +77,10 @@ export function labPieces(hour) {
         tabs,
         wide(K.toggle({label: 'Shapes on totes', text: 'So color is never the only sign', value: true})),
         wide(K.toggle({label: 'Relaxed day'})),
-        wide(K.slider({label: 'Music', value: 0.7})),
+        wide(K.slider({label: 'Clock speed', value: 0.7, ends: ['Slower', 'Faster'], usual: 0.5})),
         wide(K.meter({value: 0.62})),
         wide(K.meter({value: 0.3, tone: 'alarm'})),
+        wide(K.make('div', 'dw-list', chosen)),
       ),
       col(
         380,

@@ -1,20 +1,20 @@
 # Dewglass, the language of the cuff
 
-The cuff is an instrument grown on another world by people with a sense of humor. It is made of water that has learned to keep a shape. `node tools/day-shot.mjs out.jpg --lab wrist --do "lab.kit(20)"` shows every piece; so do `lab.play`, `lab.cuff`, `lab.home` and `lab.result`.
+The cuff is an instrument grown on another world by people with a sense of humor. It is made of water that has learned to keep a shape. `node tools/day-shot.mjs out.jpg --lab wrist --do "lab.kit(20)"` shows every piece; so do `lab.play`, `lab.cuff`, `lab.home` and `lab.result`. How to lay out, letter and color a screen with it: [The interface](../../../docs/interface.md).
 
 **Five rules**
 
 1. **Calm until it matters.** At rest almost nothing is on glass. When something matters it swells, warms and moves; it never only changes color.
 2. **Nothing is a rectangle.** Every shape is one ring of 40 points with four different corners and slightly swollen sides (`shapes.mjs`), so any shape can turn into any other. Related things hang from one stem.
 3. **Glass is thick.** Lit from the upper left, bright rim, light pooled on its floor, one gleam. It is painted, never `backdrop-filter`: blurring a moving park costs too much.
-4. **One bright thing.** One amber `action` button on a screen. Accents keep their meaning all day: amber *do it*, aqua *you are here*, green *good*, coral *now or never*, ice blue *cold*.
+4. **One bright thing.** One amber `action` button on a screen. Accents keep their meaning all day: amber *do it*, aqua *you are here*, green *good*, coral *now or never*, ice blue *cold or new*. What is only chosen gets brighter glass and an aqua edge (`dw-chosen`), never amber.
 5. **Words are short and kind of funny.** Fredoka for names, numbers and buttons; the system's own face for sentences. Nothing under 13 px at 1280 x 720.
 
 **The hour.** Glass takes its colors from the park's clock: white and aqua at noon, peach in the evening, violet at dusk, deep blue with lit edges at night. Use the CSS variables `--ink --dim --a --b --c --well --rim-b --deep`, never your own grays, and it follows.
 
 **The four totes** (`TOTE`, `toteMark(i)`): 1 amber drop, 2 teal trio, 3 orange pebble, 4 violet moon. Always the mark with the number, never the color alone.
 
-**Motion** (`MOTION` in `tokens.mjs`; the same springs are `var(--open) --close --pop --press --settle` in CSS). Things arrive one after another, 35 ms apart (`dw-arrive`), overshoot once, and leave faster than they came. The focus ring is a drop: its front runs ahead, its back catches up. With reduced motion everything simply appears.
+**Motion** (`MOTION` in `tokens.mjs`; the same springs are `var(--open) --close --pop --press --settle` in CSS). Things arrive one after another, 35 ms apart (`dw-arrive`), overshoot once and a little, and leave faster than they came. Only the tiny and glad wobble (`var(--jelly)`). Under a finger the glass is squeezed and flows back; `skinOf(element).morph('pod')` turns any shape into any other. The focus ring is a drop: its front runs ahead, its back catches up. With reduced motion everything simply appears.
 
 **Icons** (`icon(name)`): a soft body, one round line, and one loose drop that says it is ours. Add new ones in `icons.mjs` on the same 24 grid, always with the drop.
 
@@ -36,18 +36,19 @@ const screen = openScreen({
 
 | Piece | Call |
 |---|---|
-| Glass around anything | `pod(inside, {shape, cls, tag, flat})`, `pane(inside)`, `dress(element, {shape})` |
+| Glass around anything | `pod(inside, {shape, cls, tag, flat, lift: 1 2 3})`, `pane(inside)`, `dress(element, {shape})` |
 | Shapes | `pane slab pod bean bud drop dropRight bead` |
-| Button | `button({label, icon, key, tone: 'action' 'plain' 'quiet' 'danger', big, press})` |
-| Choices | `toggle({label, text, value, change})`, `slider({label, value, min, max, step, show, change})`; `.dw.value`, `.dw.set(v)` |
+| Button | `button({label, icon, key, tone: 'action' 'plain' 'quiet' 'danger', big, small, press})` |
+| Choices | `toggle({label, text, value, change})`, `slider({label, text, value, min, max, step, show, ends: ['Slower', 'Faster'], usual, change})`; `.dw.value`, `.dw.set(v)` |
 | Lists | `list([row({icon, art, title, text, end, press, quiet})])` |
 | Tiles | `grid([tile({art, name, press})], {cols, named: name => {}})` |
 | Values | `meter({value, tone})`, `dial({value, words, label, size, color})`, `numeral('9:40')`; `.dw.set(...)` |
 | Marks | `badge(words, tone, icon)`, `landMark('pipe')`, `toteMark(0)`, `toy(key)` for the toy's own picture |
 | People | `bubble({from, text, replies, answer})`, `createFace(0..100)` with `.el .set .start('joy' 'hurt') .step(dt)` |
+| Nothing there, or more below | `nothing({art, title, line, action})`, `showMore(element)` for whatever scrolls |
 | Pages | `tabs([{id, label, icon}], {change})`, `modal({title, text, inside, choices})` |
 
-Sizes in your CSS: `calc(12*var(--u))` for space, `calc(16*var(--t))` for words (it honors the player's text size). Players can ask for solid glass (`contrast`); `--body` does it for you.
+In your CSS take spaces, fonts, fades and layers from the scale: `padding:var(--s-8) var(--inset)`, `font:var(--f-label)`, `transition:opacity var(--fade)`, `z-index:var(--l-cuff)`. Tones are classes: `t-sap t-good t-alarm t-frost`, each with `bold`. Only the size of a *thing* is yours: `width:calc(58*var(--u))`. `node tools/look.mjs yourfile -v` lists what is still written by hand. Players can ask for high contrast and no motion; the kit does both for you.
 
 ## A place on the screen
 
@@ -63,6 +64,7 @@ Leave `position`, `top` and `left` out of your own styles; width comes from the 
 
 ## The files
 
+- `scale.mjs` and `glass-hours.mjs` hold the numbers and colors, `tokens.mjs` gathers them, `style.mjs` is the look of the pieces and `kit.mjs` the pieces.
 - `index.mjs` is the part of a day. `kit.parts.wrist` gives `up`, `raise(page)`, `lower()` and `hide(on)`, which clears the glass for a scene of your own.
 - `places.mjs` owns the screen in play.
 - `glance.mjs` is what is on glass in play, with one file for each instrument: `sun-arc score tote-pods curb charge-tube palm notes sonar`. At speed the middle stays empty.

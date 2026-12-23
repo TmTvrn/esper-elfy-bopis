@@ -36,6 +36,7 @@ const seen = e => {
  */
 export function createFocus(root, {back, first, keys = true, shape} = {}) {
   let at = null,
+    place = 0, // where it stands among the others
     byHand = false, // the ring shows once the keys or the pad are used, or on hover
     off = false
   const ringOf = drawRing(root)
@@ -45,6 +46,7 @@ export function createFocus(root, {back, first, keys = true, shape} = {}) {
     at?.removeAttribute('data-lit')
     at?.dispatchEvent(new CustomEvent('dw:unlit', {bubbles: true}))
     at = e
+    place = Math.max(0, all().indexOf(e))
     e.setAttribute('data-lit', '')
     if (!soft) {
       e.focus?.({preventScroll: true})
@@ -58,9 +60,11 @@ export function createFocus(root, {back, first, keys = true, shape} = {}) {
     }
   }
   function step(way) {
-    if (at && (!at.isConnected || !seen(at))) at = null
+    const gone = at && (!at.isConnected || !seen(at))
+    if (gone) at = null
     const list = all()
-    if (!at) return to(first?.isConnected ? first : list[0])
+    // What was lit has left: its neighbor takes over, not the top of the page.
+    if (!at) return to(gone ? list[Math.min(place, list.length - 1)] : first?.isConnected ? first : list[0])
     // A slider keeps left and right for itself.
     if (at.dwStep && (way === 'left' || way === 'right')) return at.dwStep(way === 'left' ? -1 : 1)
     const a = at.getBoundingClientRect(),
@@ -98,7 +102,15 @@ export function createFocus(root, {back, first, keys = true, shape} = {}) {
     if (a === 'ok') {
       if (!at) return (step('down'), true)
       at.classList.add('dw-squeeze')
-      setTimeout(e => e.classList.remove('dw-squeeze'), 90, at)
+      at.dwPress?.(true)
+      setTimeout(
+        e => {
+          e.classList.remove('dw-squeeze')
+          e.dwPress?.(false)
+        },
+        90,
+        at,
+      )
       at.click()
       return true
     }
@@ -171,7 +183,7 @@ if (typeof window !== 'undefined')
 /** The ring itself: as many springs as a shape has points. Those that face the way it runs are quicker than those behind. */
 function drawRing(root) {
   const s = svg('svg', {class: 'dw-ring', 'aria-hidden': 'true'}),
-    lines = ['halo', 'edge', 'core', 'run'].map(c => s.appendChild(svg('path', {class: c, pathLength: 100}))),
+    lines = ['halo', 'line', 'edge', 'core', 'run'].map(c => s.appendChild(svg('path', {class: c, pathLength: 100}))),
     pts = Array.from({length: POINTS}, () => [new Spring(0, 'focus'), new Spring(0, 'focus')])
   s.style.opacity = 0
   root.append(s)
@@ -184,7 +196,7 @@ function drawRing(root) {
   const aim = () => {
     if (!target?.isConnected) return false
     const r = target.getBoundingClientRect(),
-      key = [r.x, r.y, r.width, r.height].map(v => Math.round(v * 2)).join()
+      key = [r.x, r.y, r.width, r.height].map(v => Math.round(v * 2)).join() + skinOf(target)?.name
     if (key === box) return true
     box = key
     // Fixed children of a transformed parent count from that parent.

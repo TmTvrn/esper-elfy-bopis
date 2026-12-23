@@ -1,6 +1,7 @@
 // The glass itself. dress(element) lays a drawn pane behind the element's content and keeps it the element's size.
 // Nothing here blurs what is behind it: over a moving scene that costs too much. Depth, inner light and rim are painted.
 import {ring, smooth, SHAPES} from './shapes.mjs'
+import {everyFrame, calm, Spring} from './motion.mjs'
 
 const NS = 'http://www.w3.org/2000/svg'
 let made = 0
@@ -20,13 +21,14 @@ const watcher =
 
 /**
  * shape: a name in SHAPES or a shape of your own. flat: no highlight and no light on the floor of the glass, for wells and quiet rows.
+ * lift: how high it floats, which its shadow tells. 1 rests on what is below, 2 floats over the park, 3 is raised over everything.
  * The colors come from CSS: --a, --b, --c for the body, --rim-a and --rim-b for the edge, --deep for the shade; --body is its strength.
- * Returns {shape(next), fit(), path}; the same skin is returned when the element is already dressed.
+ * Returns {shape(next), morph(next), fit(), path}: morph flows from one shape into the next; the same skin is returned when the element is already dressed.
  */
-export function dress(el, {shape = 'pod', flat = false} = {}) {
+export function dress(el, {shape = 'pod', flat = false, lift = 1} = {}) {
   if (skins.has(el)) return skins.get(el)
   const id = 'dw' + ++made,
-    s = svg('svg', {class: 'dw-skin' + (flat ? ' flat' : ''), 'aria-hidden': 'true'})
+    s = svg('svg', {class: 'dw-skin' + (flat ? ' flat' : lift > 1 ? ' lift' + lift : ''), 'aria-hidden': 'true'})
   s.innerHTML = `<defs><linearGradient id="${id}b" x1="0" y1="0" x2=".12" y2="1"><stop offset="0" class="ga"/><stop offset=".5" class="gb"/><stop offset="1" class="gc"/></linearGradient>${
     flat
       ? ''
@@ -43,7 +45,21 @@ export function dress(el, {shape = 'pod', flat = false} = {}) {
     q = n => s.querySelector('.' + n),
     parts = {floor: q('floor'), depth: q('depth'), rim: q('rim'), gleam: q('gleam'), caustic: q('caustic')}
   let w = 0,
-    h = 0
+    h = 0,
+    flow = null // {from, rim, k}: on the way from another shape
+  const rings = () => [ring(w, h, shape), ring(w, h, shape, -0.8)],
+    between = (P, Q, k) => (P ? Q.map(([x, y], i) => [P[i][0] + (x - P[i][0]) * k, P[i][1] + (y - P[i][1]) * k]) : Q),
+    paint = () => {
+      let [out, rim] = rings()
+      if (flow) {
+        out = between(flow.from, out, flow.k.at)
+        rim = between(flow.rim, rim, flow.k.at)
+        flow.now = [out, rim]
+      }
+      const d = (skin.path = smooth(out))
+      for (const p of [clip, body, parts.depth, parts.floor]) p?.setAttribute('d', d)
+      parts.rim.setAttribute('d', smooth(rim))
+    }
   const skin = {
     path: '',
     el,
@@ -56,10 +72,9 @@ export function dress(el, {shape = 'pod', flat = false} = {}) {
       if (!W || !H || (!force && W === w && H === h)) return
       w = W
       h = H
-      const d = (skin.path = smooth(ring(w, h, shape)))
       s.setAttribute('viewBox', `0 0 ${w} ${h}`)
-      for (const p of [clip, body, parts.depth, parts.floor]) p?.setAttribute('d', d)
-      parts.rim.setAttribute('d', smooth(ring(w, h, shape, -0.8)))
+      if (flow) flow.from = flow.rim = null
+      paint()
       if (parts.gleam) {
         const [g, c] = light(w, h, shape)
         parts.gleam.setAttribute('d', g)
@@ -69,6 +84,23 @@ export function dress(el, {shape = 'pod', flat = false} = {}) {
     shape(next) {
       shape = next
       skin.fit(true)
+    },
+    /** Flows into another shape; with reduced motion it simply takes it. */
+    morph(next, kind = 'press') {
+      if (next === shape) return
+      if (!w || calm()) return skin.shape(next)
+      const [from, rim] = flow?.now || rings(),
+        running = !!flow
+      shape = next
+      flow = {from, rim, k: new Spring(0, kind)}
+      flow.k.to = 1
+      if (!running)
+        everyFrame(dt => {
+          const on = flow.k.step(dt) && el.isConnected
+          if (!on) flow = null
+          paint()
+          return on
+        })
     },
   }
   skins.set(el, skin)

@@ -7,7 +7,8 @@ import {escapeHtml} from '../../guest/html.mjs'
 import {parkHour} from '../../core/park-hour.mjs'
 import {glassAt} from './tokens.mjs'
 import {kitCss} from './style.mjs'
-import {dress, svg} from './skin.mjs'
+import {dress, skinOf, svg} from './skin.mjs'
+import {hush} from './motion.mjs'
 import {shapePath} from './shapes.mjs'
 import {createFocus} from './focus.mjs'
 import {voice} from './voice.mjs'
@@ -19,7 +20,7 @@ export {icon, iconNames, toteMark} from './icons.mjs'
 export {voice, giveVoice} from './voice.mjs'
 export {createFocus, topFocus} from './focus.mjs'
 export {createFace} from './face.mjs'
-export {TOTE, ACCENT, MOTION} from './tokens.mjs'
+export {TOTE, ACCENT, MOTION, STAGGER} from './tokens.mjs'
 export {Spring, everyFrame, calm} from './motion.mjs'
 export {place} from './places.mjs'
 
@@ -55,11 +56,13 @@ export const addCss = (id, css) => {
 // ---- the ground everything lies on ----
 const surfaces = new Set()
 let settings = {}
-/** What the player has chosen: {textSize: 1|1.2|1.4, contrast: true}. Every open surface follows. */
+/** What the player has chosen: {textSize: 1|1.2|1.4, contrast: true, motion: 'none'}. Every open surface follows. */
 export function suit(chosen = {}) {
   settings = chosen
+  hush(chosen.motion === 'none')
   for (const s of surfaces) s.dw.light()
 }
+const asksContrast = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-contrast: more)').matches
 /** An empty layer with the kit's look. hour: a fixed hour, or leave it out to follow the park. */
 export function createSurface({cls = '', host = document.body, hour} = {}) {
   addCss('dw-css', kitCss())
@@ -69,15 +72,16 @@ export function createSurface({cls = '', host = document.body, hour} = {}) {
     /** Takes the glass of an hour; without one, the hour of the park. */
     light(h = hour ?? parkHour() ?? 12) {
       const g = glassAt(h),
-        key = JSON.stringify([g, settings.textSize, settings.contrast])
+        strong = !!settings.contrast || asksContrast(),
+        key = JSON.stringify([g, settings.textSize, strong, settings.motion])
       if (key === was) return
       was = key
       const v = {
         '--a': g.a,
         '--b': g.b,
-        '--c': g.c,
+        '--c': strong ? g.b : g.c,
         '--ink': g.ink,
-        '--dim': g.dim,
+        '--dim': strong ? g.ink : g.dim,
         '--rim-a': g.rimA,
         '--rim-b': g.rimB,
         '--deep': g.deep,
@@ -86,7 +90,8 @@ export function createSurface({cls = '', host = document.body, hour} = {}) {
       for (const k in v) e.style.setProperty(k, v[k])
       e.style.setProperty('--size', settings.textSize || 1)
       e.classList.toggle('dw-night', g.night)
-      e.classList.toggle('dw-strong', !!settings.contrast)
+      e.classList.toggle('dw-strong', strong)
+      e.classList.toggle('dw-still', settings.motion === 'none')
     },
     end() {
       surfaces.delete(e)
@@ -116,22 +121,39 @@ export function openScreen({cls = '', back, first, hour, keys, inside} = {}) {
 }
 
 // ---- pieces ----
-/** A piece of glass. shape: a name in shapes.mjs. */
-export function pod(inside, {shape = 'pod', cls = 'dw-pod', tag = 'div', flat} = {}) {
+/** A piece of glass. shape: a name in shapes.mjs. lift: 1 lies on a page, 2 floats over the park, 3 is raised over everything. */
+export function pod(inside, {shape = 'pod', cls = 'dw-pod', tag = 'div', flat, lift} = {}) {
   const e = make(tag, cls, inside)
-  dress(e, {shape, flat})
+  dress(e, {shape, flat, lift})
   return e
 }
-export const pane = (inside, cls = '') => pod(inside, {shape: 'pane', cls: 'dw-pane ' + cls})
-/** key: the letter on a small cap. tone: 'action' (one on a screen), 'plain', 'quiet' or 'danger'. */
-export function button({label, icon: i, key, tone = 'plain', big, press, sound = 'confirm', cls = '', shape = 'pod'}) {
-  const e = make('button', `dw-button ${tone} ${big ? 'big' : ''} ${cls}`, [
+export const pane = (inside, cls = '') => pod(inside, {shape: 'pane', cls: 'dw-pane ' + cls, lift: 3})
+/** Under a finger the glass is squeezed: its corners tighten, and it flows back when it is let go. */
+function pressable(e) {
+  const skin = skinOf(e)
+  let rest = null
+  e.dwPress = on => {
+    if (on && !rest) {
+      rest = skin.name
+      skin.morph('pressed')
+    } else if (!on && rest) {
+      if (skin.name === 'pressed') skin.morph(rest, 'pop')
+      rest = null
+    }
+  }
+  e.addEventListener('pointerdown', () => e.disabled || e.dwPress(true))
+  for (const n of ['pointerup', 'pointerleave', 'pointercancel']) e.addEventListener(n, () => e.dwPress(false))
+}
+/** key: the letter on a small cap. tone: 'action' (one on a screen, the first), 'plain', 'quiet' or 'danger'. big or small. */
+export function button({label, icon: i, key, tone = 'plain', big, small, press, sound = 'confirm', cls = '', shape = 'pod'}) {
+  const e = make('button', `dw-button ${tone} ${big ? 'big' : small ? 'small' : ''} ${cls}`, [
     i && {html: icon(i)},
     label && make('span', '', label),
     key && make('span', 'dw-key', key),
   ])
   e.type = 'button'
   dress(e, {shape})
+  pressable(e)
   e.addEventListener('click', ev => {
     voice(sound)
     press?.(ev)
@@ -167,20 +189,17 @@ export const list = (rows, cls = '') =>
 export function toggle({label, text, value = false, change}) {
   const e = make('button', 'dw-toggle', [
     make('div', 'grow', [make('b', '', label), text && make('div', 'dw-dim', text)]),
+    make('span', 'said'),
     make('div', 'pool'),
   ])
   e.type = 'button'
   e.setAttribute('role', 'switch')
   dress(e, {shape: 'slab', flat: true})
-  e.lastChild.innerHTML = `<svg viewBox="0 0 58 30" width="100%" height="100%" overflow="visible"><path class="bed" d="${shapePath(58, 30, 'bean')}"/><g class="bead" style="transition:transform var(--pop)"><circle cx="15" cy="15" r="11" fill="#fff" stroke="var(--rim-b)" stroke-width="1.5"/><path d="M8 13a7.500 7.5 0 0 1 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle class="heart" cx="15" cy="15" r="4.5"/></g></svg>`
-  const bed = e.querySelector('.bed'),
-    bead = e.querySelector('.bead'),
-    heart = e.querySelector('.heart')
+  e.lastChild.innerHTML = `<svg viewBox="0 0 58 30" width="100%" height="100%" overflow="visible"><path class="bed" d="${shapePath(58, 30, 'bean')}"/><g class="bead"><circle class="ball" cx="15" cy="15" r="11"/><path d="M8 13a7.5 7.5 0 0 1 6-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle class="heart" cx="15" cy="15" r="4.5"/><path class="tick" d="M10.5 15.5l3.2 3.2 6-7"/></g></svg>`
+  const said = e.querySelector('.said')
   const show = () => {
     e.setAttribute('aria-checked', value)
-    bed.setAttribute('style', `fill:${value ? 'var(--good)' : 'var(--well)'};stroke:var(--rim-b);stroke-width:1.3`)
-    heart.setAttribute('style', `fill:${value ? 'var(--good)' : 'color-mix(in srgb,var(--dim) 50%,#fff)'}`)
-    bead.style.transform = `translateX(${value ? 28 : 0}px)`
+    said.textContent = value ? 'On' : 'Off'
   }
   e.dw = {
     get value() {
@@ -199,9 +218,12 @@ export function toggle({label, text, value = false, change}) {
   show()
   return e
 }
-/** Arrows, wheel and drag all move it. show(value): the words at its end. */
+/** Arrows and drag move it. show(value): the words at its end. text: what it does. ends: ['Slower', 'Faster']. usual: the value most people want, which gets a mark. */
 export function slider({
   label,
+  text,
+  ends,
+  usual,
   value = 0,
   min = 0,
   max = 1,
@@ -212,8 +234,9 @@ export function slider({
   const words = make('div', 'value'),
     bead = make('div', 'bead'),
     fillBar = make('i'),
-    track = make('div', 'track', [make('div', 'dw-tube', fillBar), bead]),
-    e = make('div', 'dw-slider', [make('b', '', label), words, track])
+    track = make('div', 'track', [usual != null && make('i', 'usual'), make('div', 'dw-tube', fillBar), bead]),
+    e = make('div', 'dw-slider', [make('b', '', label), words, text && make('div', 'dw-dim', text), track, ends && make('div', 'ends', ends.map(w => make('span', '', w)))])
+  if (usual != null) e.style.setProperty('--usual', (usual - min) / (max - min))
   dress(e, {shape: 'slab', flat: true})
   dress(bead, {shape: 'bead'})
   Object.assign(e, {tabIndex: 0})
@@ -324,6 +347,7 @@ export function numeral(value = '0') {
       e.setAttribute('aria-label', v)
     },
   }
+  e.setAttribute('role', 'img')
   e.dw.set(value)
   return e
 }
@@ -365,7 +389,7 @@ export function toy(key, cls = '') {
 }
 /** Somebody says something. replies: [{id, label}]; answer(id) is called once. */
 export function bubble({from, text, replies, answer, right}) {
-  const e = pod([from && make('b', '', from), make('p', '', text)], {shape: right ? 'dropRight' : 'drop', cls: 'dw-bubble'})
+  const e = pod([from && make('b', '', from), make('p', '', text)], {shape: right ? 'dropRight' : 'drop', cls: 'dw-bubble', lift: 2})
   if (replies?.length)
     e.append(
       make(
@@ -374,6 +398,7 @@ export function bubble({from, text, replies, answer, right}) {
         replies.map(r =>
           button({
             label: r.label,
+            small: true,
             tone: r.tone || 'plain',
             press: () => {
               e.querySelector('.dw-replies')?.remove()
@@ -430,7 +455,10 @@ export function tabs(items, {value = items[0].id, change} = {}) {
     },
     set(id) {
       value = id
-      buds.forEach((b, i) => b.setAttribute('aria-selected', items[i].id === id))
+      buds.forEach((b, i) => {
+        b.setAttribute('aria-selected', items[i].id === id)
+        skinOf(b).morph(items[i].id === id ? 'pod' : 'bud', 'pop')
+      })
     },
     /** A small number on a bud; 0 takes it away. */
     count(id, n) {
@@ -464,6 +492,29 @@ export function tile({art, name, mark, press, shape = 'pod', cls = '', ratio, so
   })
   return e
 }
+/** Something that scrolls: the edge behind which there is more fades. Gives the element back. */
+export function showMore(e) {
+  e.classList.add('dw-scroll')
+  const look = () => {
+    const below = e.scrollHeight - e.clientHeight - e.scrollTop
+    e.style.setProperty('--above', Math.min(24, Math.max(0, e.scrollTop)) + 'px')
+    e.style.setProperty('--below', Math.min(24, Math.max(0, below - 1)) + 'px')
+  }
+  e.addEventListener('scroll', look, {passive: true})
+  if (typeof ResizeObserver !== 'undefined') {
+    const o = new ResizeObserver(look)
+    o.observe(e)
+    new MutationObserver(() => {
+      for (const c of e.children) o.observe(c)
+      look()
+    }).observe(e, {childList: true, subtree: true})
+    for (const c of e.children) o.observe(c)
+  }
+  return e
+}
+/** An empty place. art: a face or a picture; title: what is the case; line: what to do about it; action: a button that does it. */
+export const nothing = ({art, title, line, action}) =>
+  make('div', 'dw-nothing', [art && make('div', 'art', art), make('h3', '', title), line && make('p', '', line), action])
 /** Tiles in rows. named(name): called with the name of the lit tile, for one caption that all of them share. */
 export function grid(tiles, {cols = 4, named, cls = ''} = {}) {
   const e = make('div', 'dw-grid dw-arrive ' + cls, tiles)
@@ -472,8 +523,8 @@ export function grid(tiles, {cols = 4, named, cls = ''} = {}) {
   if (named) e.addEventListener('dw:lit', ev => named(ev.target.getAttribute('aria-label'), ev.target))
   return e
 }
-/** A question over everything. choices: [{label, tone, press}]. Returns {close()}. Escape takes the last choice. */
-export function modal({title, text, inside, choices = [{label: 'OK', tone: 'action'}], hour}) {
+/** A question over everything. choices: [{label, tone, press}], the harmless one first: it is lit. Returns {close()}. Escape takes the last choice. */
+export function modal({title, text, inside, choices = [{label: 'Carry on', tone: 'action'}], hour}) {
   const el = createSurface({cls: 'dw-modal', hour})
   let screen
   const close = () => {
@@ -490,9 +541,12 @@ export function modal({title, text, inside, choices = [{label: 'OK', tone: 'acti
         },
       }),
     ),
-    p = pane([title && make('h2', '', title), text && make('p', '', text), inside, make('div', 'dw-actions', buttons)], 'dw-in')
+    middle = (text || inside) && make('div', 'dw-middle dw-scroll', [text && make('p', '', text), inside]),
+    p = pane([title && make('h2', '', title), middle, make('div', 'dw-actions', buttons)], 'dw-in')
+  if (middle) showMore(middle)
   p.style.animation = 'dwin var(--open) both'
   p.setAttribute('role', 'dialog')
+  p.setAttribute('aria-modal', 'true')
   p.setAttribute('aria-label', title || text || '')
   el.append(p)
   screen = createFocus(el, {first: buttons[0], back: () => buttons.at(-1).click()})

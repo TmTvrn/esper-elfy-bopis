@@ -12,6 +12,7 @@ export const SHAPES = {
   slab: {r: [24, 17, 27, 19], bow: 2.5}, // a row, a card
   pod: {r: [0.56, 0.44, 0.52, 0.4], bow: 3}, // a button, a tile
   bean: {r: [0.62, 0.5, 0.44, 0.6], bow: 3, dent: [2, 0.07]}, // something with a back and a belly
+  pressed: {r: [0.3, 0.22, 0.32, 0.24], bow: 5}, // any button under a finger: squeezed flat, corners tight
   bud: {r: [0.5, 0.5, 0.36, 0.36], bow: 4}, // hangs from a stem
   drop: {r: [0.08, 0.5, 0.5, 0.5], bow: 2}, // points at who is speaking
   dropRight: {r: [0.5, 0.08, 0.5, 0.5], bow: 2},
