@@ -2,8 +2,8 @@
 // the page runs, takes a picture at every important moment, and counts errors and what each part costs.
 //   node tools/play-day.mjs [outDir] [--day 0..4] [--seed n] [--size 1280x720] [--skill ordinary] [--script file.mjs]
 // --script runs your own visit instead: export default async (player) => {...}, with the same player.
-import {execFileSync} from 'node:child_process'
-import {mkdirSync, writeFileSync} from 'node:fs'
+import {execFileSync, execSync} from 'node:child_process'
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {join, resolve} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
 
@@ -17,11 +17,29 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(out, {recursive: true})
   const env = {...process.env, PLAY: JSON.stringify({out, day: +opt('day'), skill: opt('skill'), script: opt('script')})}
   const here = fileURLToPath(new URL('.', import.meta.url))
-  execFileSync(
-    process.execPath,
-    [join(here, 'day-shot.mjs'), join(out, 'end.jpg'), '--file', fileURLToPath(import.meta.url), '--size', opt('size'), '--seed', opt('seed')],
-    {stdio: 'inherit', env},
-  )
+  const run = () =>
+    execFileSync(
+      process.execPath,
+      [join(here, 'day-shot.mjs'), join(out, 'end.jpg'), '--file', fileURLToPath(import.meta.url), '--size', opt('size'), '--seed', opt('seed')],
+      {stdio: 'inherit', env},
+    )
+  // A park takes gigabytes, and on a full machine the system kills the page. That gets one more try.
+  try {
+    run()
+  } catch {
+    console.log('the visit broke off; once more')
+    run()
+  }
+}
+/** Memory the machine still has and the largest page on it, in MB. */
+const memory = () => {
+  try {
+    const free = +/MemAvailable:\s+(\d+)/.exec(readFileSync('/proc/meminfo', 'utf8'))[1],
+      pages = execSync('ps -eo rss,args | grep -- --type=renderer | grep -v grep || true').toString().split('\n').map(l => parseInt(l) || 0)
+    return `free ${Math.round(free / 1024)} largest page ${Math.round(Math.max(...pages) / 1024)}`
+  } catch {
+    return ''
+  }
 }
 
 // ---- in the page ----
@@ -154,7 +172,7 @@ export async function playerFor(page, {out, skill = 'ordinary'}) {
       const path = join(out, String(shots.length).padStart(2, '0') + '-' + name + '.jpg')
       await page.screenshot({path, type: 'jpeg', quality: 80, timeout: 120e3})
       shots.push(path)
-      console.log('shot', path)
+      console.log('shot', path, memory(), await page.evaluate(() => 'heap ' + Math.round(performance.memory?.usedJSHeapSize / 1e6)))
       return path
     },
     advance: o => ev(advance, o),
