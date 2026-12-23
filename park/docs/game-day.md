@@ -143,9 +143,11 @@ Everything is in `src/shift/`. A day is one more kind of shift: plain rules that
 
 ## How the parts meet
 
-- **`day/parts.mjs`** lists the parts. A part is `createSomethingPart(kit)` returning any of `{name, begin(day), fixed(day, dt), frame(day, eye, dt, now), event(e, day), end(day)}`. `src/shift/index.mjs` makes them when a day starts, calls them in order and ends them. **Do not edit `index.mjs`;** ask the director for a socket if you need one.
+- **`day/parts.mjs`** lists the parts. A part is `createSomethingPart(kit)` returning any of `{name, begin(day), fixed(day, dt), frame(day, eye, dt, now), event(e, day), action(id, day), end(day)}`. `action` returns true when it has dealt with a key or button. `src/shift/index.mjs` makes them when a day starts, calls them in order and ends them. **Do not edit `index.mjs`;** ask the director for a socket if you need one.
 - **`kit`** holds what a part may use: `{scene, cam, renderer, canvas, ctx, world, goods, stage, lot, hud, head, park, layout, still, touch, feel, audio, eyeHeight, settings, parts, draw, action}`. `kit.parts.crash`, `kit.parts.wrist` and so on are the other parts, by name. They may be missing or late: write `kit.parts.crash?.shake?.(0.4)`.
 - **Things happen as events.** Rules call `day.tell(kind, data)`; every part gets it in `event(e, day)`. `e.kind` is one of the kinds in `day/kinds.mjs`. Add a kind there, with its data in the comment, when you need one.
+- **Outside a day** there are no parts. `wrist/home.mjs` shows the menu, the pause and the result. `kit.settings` is one live object for the whole visit.
+- **The end of a day.** The office is the last phase, so `day.done` comes after it. Then the result shows. A set of rules with `ownsScreen` shows its own ending.
 - **Pictures ask the rules, never the other way round.** A part changes the day only through `day.act(name, value)`, `day.hit(contact)` and the methods the day documents.
 - **The device reads `day.view()`**, a plain picture of the day described in `day/view.mjs`. The rules own its shape. Need a field? Ask the day's owner.
 - **Contacts.** The driving model reports what it touched: `{what: 'person'|'shelf'|'display'|'prop'|'wall'|'cart', id, l, x, z, nx, nz, speed, at}`. `Day.hit` decides what it costs. `crash/` decides what it looks like.
