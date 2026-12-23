@@ -1,5 +1,6 @@
 // The parts of a day, in the order they are called. Each is made once per day by createSomethingPart(kit).
-// A part may have {name, begin(day), fixed(day, dt), frame(day, eye, dt, now), event(e, day), end(day)}; leave out what it does not need.
+// A part may have {name, begin(day), fixed(day, dt), frame(day, eye, dt, now), event(e, day), action(id, day), end(day)}; leave out what it does not need.
+// action() returns true when the part has dealt with a key or button; then nobody else gets it.
 import {createTrainingPart} from '../training/index.mjs'
 import {createDrivePart} from '../drive/part.mjs'
 import {createWaysPart} from '../ways/part.mjs'
@@ -49,5 +50,13 @@ export function createParts(kit) {
     (...args) => {
       for (const p of list) guard(p, what, args)
     }
-  return {list, begin: all('begin'), fixed: all('fixed'), frame: all('frame'), event: all('event'), end: all('end')}
+  return {
+    list,
+    begin: all('begin'),
+    fixed: all('fixed'),
+    frame: all('frame'),
+    event: all('event'),
+    end: all('end'),
+    action: (...args) => list.some(p => guard(p, 'action', args)),
+  }
 }

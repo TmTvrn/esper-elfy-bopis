@@ -40,6 +40,24 @@ function floorPaint() {
   return {beam, shadow}
 }
 
+let ring
+function hoverPaint() {
+  if (ring) return ring
+  const c = Object.assign(document.createElement('canvas'), {width: 128, height: 128}),
+    x = c.getContext('2d'),
+    g = x.createRadialGradient(64, 64, 4, 64, 64, 62)
+  g.addColorStop(0, 'rgba(150,250,255,.55)')
+  g.addColorStop(0.55, 'rgba(120,230,255,.28)')
+  g.addColorStop(0.75, 'rgba(190,140,255,.75)')
+  g.addColorStop(1, 'rgba(150,120,255,0)')
+  x.fillStyle = g
+  x.fillRect(0, 0, 128, 128)
+  const map = new T.CanvasTexture(c)
+  map.colorSpace = T.SRGBColorSpace
+  ring = new T.MeshBasicMaterial({map, transparent: true, depthWrite: false, blending: T.AdditiveBlending})
+  return ring
+}
+
 /** Puffs of dust, shared by all the cars. */
 export function createDust(parent, n = 36) {
   const mat = new T.MeshBasicMaterial({color: '#e8dcc8', transparent: true, opacity: 0.3, depthWrite: false}),
@@ -112,6 +130,12 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
   under.position.y = 0.035
   light.position.set(0, 0.05, v.length / 2 + 2.3)
   root.add(under, light)
+  let pool = null
+  if (v.hover) {
+    pool = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), hoverPaint())
+    pool.position.y = 0.06
+    root.add(pool)
+  }
   parent.add(root)
   let t = model.id * 1.7,
     dustIn = 0,
@@ -130,11 +154,15 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
       root.rotation.y = Math.atan2(Math.sin(model.heading), -Math.cos(model.heading))
       const soft = still ? 0 : 1,
         idle = model.stage === 'parked' ? 0.3 : 1,
-        float = v.hover ? (model.stage === 'parked' && model.parkedFor > 1.2 ? 0.5 : 1) : 0
+        bob = v.hover ? soft * 0.13 * Math.sin(t * 1.7) : 0
       model.parkedFor = model.stage === 'parked' ? (model.parkedFor || 0) + dt : 0
-      ride.position.y =
-        v.hover * float +
-        soft * (model.heave.x * 0.5 + (v.hover ? 0.07 * Math.sin(t * 2.3) : 0.006 * idle * Math.sin(t * 23) * (model.speed > 0.2)))
+      ride.position.y = v.hover + bob + soft * (model.heave.x * 0.5 + (v.hover ? 0 : 0.006 * idle * Math.sin(t * 23) * (model.speed > 0.2)))
+      if (pool) {
+        // high up: a wide faint pool and a small shadow; low: tight and bright
+        const k = 1 - bob * 1.6
+        pool.scale.set(v.width * 1.5 * (2 - k), 1, v.length * 1.4 * (2 - k))
+        under.scale.set(v.width * 0.75 * k, 1, v.length * 0.75 * k)
+      }
       ride.rotation.set(
         soft * (model.pitch.x + (v.hover ? 0.015 * Math.sin(t * 1.7) : 0)),
         soft * model.slide.x,
@@ -175,6 +203,7 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
     free() {
       root.removeFromParent()
       under.geometry.dispose()
+      pool?.geometry.dispose()
       light.geometry.dispose()
     },
   }

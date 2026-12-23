@@ -5,8 +5,7 @@ import {Routes, smooth} from './sim/routes.mjs'
 const BRASS = '#ffc44d',
   HALF = 0.11
 
-// chip false: the line alone, for a relaxed day at work, where the cuff names the place.
-export function showway({scene, lawn, levelName, chip: named = true}) {
+export function showway({scene, lawn, levelName}) {
   const flat = o =>
     new T.MeshBasicMaterial({
       depthWrite: false,
@@ -28,7 +27,7 @@ export function showway({scene, lawn, levelName, chip: named = true}) {
   chip.className = 'glass'
   chip.hidden = true
   chip.innerHTML = '<span role="status"></span><button aria-label="Stop showing the way">×</button>'
-  if (named) document.body.append(chip)
+  document.body.append(chip)
   let goal = null,
     routes = null,
     world = null,
@@ -55,15 +54,6 @@ export function showway({scene, lawn, levelName, chip: named = true}) {
       return goal
     },
     clear,
-    dispose() {
-      clear()
-      scene.remove(line, spot)
-      for (const m of [line, spot]) {
-        m.geometry.dispose()
-        m.material.dispose()
-      }
-      chip.remove()
-    },
     set(g) {
       clear()
       goal = {...g, l: String(g.l)}
@@ -89,11 +79,9 @@ export function showway({scene, lawn, levelName, chip: named = true}) {
         return
       }
       if (m.l === G.l && Math.hypot(m.x - G.x, m.z - G.z) < 2) {
-        line.visible = spot.visible = false
-        // Without a chip nobody is told, and the line comes back if they wander off before they are done.
-        if (!named) return
         say(`You are at ${G.name}`)
         G.reached = true
+        line.visible = spot.visible = false
         done = setTimeout(clear, 3500)
         return
       }
@@ -136,7 +124,6 @@ export function showway({scene, lawn, levelName, chip: named = true}) {
       line.visible = !!seen
       spot.visible = m.l === G.l
       if (spot.visible) spot.position.set(G.x, floor(roam, G.l, G.x, G.z) + 0.13, -G.z)
-      if (!named) return
       const via =
         m.l !== G.l && g.link
           ? `, by the ${g.link.kind === 'lift' ? 'lift' : 'stairs'} to ${levelName[g.link.out] || 'the next floor'}`

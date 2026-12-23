@@ -16,10 +16,10 @@ export function definePlayModels() {
   // A gate post: a weighted foot, a candy stem and a lamp on a collar.
   once('play_post', b => {
     b.lathe([[0.2, 0], [0.21, 0.05], [0.12, 0.11], [0.05, 0.13]], 0, 0, 0, {c: INK, n: 14})
-    for (let i = 0; i < 6; i++) b.cyl(0.042, 0.19, 0, 0.21 + i * 0.19, 0, {c: i % 2 ? CREAM : CORAL, n: 10})
-    b.cyl(0.075, 0.05, 0, 1.29, 0, {c: BRASS, n: 12})
-    b.ball(0.1, 0, 1.4, 0, {c: GOLD, glow: true})
-    b.ring(0.135, 0.012, 0, 1.4, 0, {c: BRASS, n: 20})
+    for (let i = 0; i < 8; i++) b.cyl(0.055, 0.2, 0, 0.22 + i * 0.2, 0, {c: i % 2 ? CREAM : CORAL, n: 10})
+    b.cyl(0.1, 0.06, 0, 1.73, 0, {c: BRASS, n: 12})
+    b.ball(0.15, 0, 1.9, 0, {c: GOLD, glow: true})
+    b.ring(0.2, 0.018, 0, 1.9, 0, {c: BRASS, n: 22})
   })
   // A board at rest, for when nothing else has drawn one.
   once('play_board', b => {

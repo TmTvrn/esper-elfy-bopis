@@ -126,6 +126,7 @@ export class Hud {
   }
   /** A day at work has the cuff on the wrist; the old handheld stays in the drawer. */
   day(on) {
+    this.onWrist = on
     this.root.classList.toggle('on-the-wrist', on)
   }
   screen(html) {
@@ -212,6 +213,7 @@ export class Hud {
   }
   /** Called every frame; writes to the page only when words change. */
   frame(s, g, near) {
+    if (this.onWrist) return this.riding(s.ride, s)
     const by = k => s.by.get(k).name,
       now = g.line?.order || s.hand?.order,
       C = s.choice,
