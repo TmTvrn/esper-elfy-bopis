@@ -1,6 +1,7 @@
 // Smile Score: the creature and its number. It looks where things happen, winces when you crash and beams when a guest leaves happy.
 // A change starts where your hands are, says why, and swims up to the number.
 import {make, numeral, createFace, dress, calm} from './kit.mjs'
+import {createReasons} from './score-reasons.mjs'
 
 const STAY = 4, // seconds the reason is up
   FAST = 2.2 // at this speed the middle of the picture belongs to the road
@@ -11,9 +12,9 @@ export function createScore() {
     el = make('div', 'score', [face.el, make('div', 'n', num), note])
   dress(note, {shape: 'pod', lift: 2})
   let was = null,
-    why = '',
     gaze = 0,
     hide = 0
+  const reasons = createReasons()
   const words = (d, why) => [make('b', '', (d > 0 ? '+' : '\u2212') + Math.abs(d)), ...(why ? [make('span', '', why)] : [])]
   const tone = (e, d) => {
     e.classList.toggle('t-good', d > 0)
@@ -56,18 +57,18 @@ export function createScore() {
       if (s === was) return
       if (was == null) face.set(s, true)
       else {
-        const d = s - was
+        const d = s - was,
+          why = reasons.take(d)
         face.set(s)
         face.start(d < 0 ? 'hurt' : 'joy')
         v.drive.speed > FAST || calm() || document.hidden ? tell(d, why) : swim(d, why)
       }
       was = s
-      why = ''
       num.dw.set(s)
       el.classList.toggle('low', s < 50)
     },
     event(e) {
-      if (e.kind === 'smile') why = e.why || ''
+      if (e.kind === 'smile') reasons.add(e)
       if (e.kind === 'hit' && e.force !== 'brush') face.start('hurt')
       if (e.kind === 'nearby' || e.kind === 'arrived') {
         face.look(1, 0)
