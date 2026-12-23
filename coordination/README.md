@@ -4,6 +4,8 @@
 
 **Every team** · Phase 1 is complete. Start with the [Phase 2 redesign index](../docs/plans/phase2-redesign-index.md), then the [shared TODO](#shared-team-todo) below. The earlier [refactor brief](cloud-refactor-and-remodel.md) is kept for history.
 
+**Bringing a computer up to date?** Follow [the sync steps](local-sync.md).
+
 ## Find work
 
 [Local Astra master assignments](art-room/local-materials.md) · [Local Astra ready list](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aopen+label%3A%22owner%3A+Local+Astra%22+label%3A%22status%3A+ready%22+sort%3Acreated-asc) · Respect named owner labels before claiming any task.

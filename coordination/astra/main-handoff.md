@@ -23,6 +23,8 @@ Steven wants the BOPIS work brought together on **main** in the [TmTvrn/esper-el
 
 ## Local Astra after GitHub lands
 
+**Replaced on 23 December 2026** by [the current sync steps](../local-sync.md). Kept for history.
+
 The exact destination is `/Users/stevencasteel/Desktop/Technomancy Tavern/repos/esper-elfy-bopis`. This is the BOPIS checkout. The packaging worktree lives separately under `~/.codex/worktrees/bopis-packaging/esper-elfy-bopis`.
 
 - The Desktop checkout was on `codex/design-guide` at `7cace75`. Its local `main` was `826d5b6`. **361 tracked JPEGs under `art-source/shelf-atlas/display-lab/casting/refs/` have unstaged changes.** They carry JPEGmini metadata. The packaging checkout retains the committed versions. Preserve the Desktop versions on a separate local checkpoint with verified LFS bytes before switching branches. Compare the two sets before adopting any optimized copies. Keep unrelated work intact.
