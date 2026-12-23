@@ -9,9 +9,9 @@
 import * as T from 'three'
 import tideformDial from '../../../assets/logos/tideform-dial.jpg?inline'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
-import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
 import {aroundCircle,eachPairAround} from '../../core/lists.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
+import {turnedFrame} from '../../props/turned-frame.mjs'
 const PI=Math.PI
 
 
@@ -21,30 +21,7 @@ export default function build(){
  const {put,sign,group,beam}=ctx
  group('jewelry2')
  const FY=12.08,WALL=40,CZ=31.15,L=4.5          // counter centre z and length; origin plan x at the wall
- // Face frame: origin at the wall (WALL,CZ) at floor FY, outward normal heading th (PI = facing west). u runs left to right as seen
- // from the aisle (south at this heading), h is height above the floor, v is distance out from the wall.
- function frame(cx,fy,cz,th){
-  const ry=th+PI/2,tx=-sin(th),tz=cos(th),nx=cos(th),nz=sin(th)
-  const at=(u,h,v)=>[cx+u*tx+v*nx,fy+h,cz+u*tz+v*nz]
-  const part=(k,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
-   const [X,Y,Z]=at(u,h,v)
-   if(!roll&&!tilt)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
-   else put(k,X,Y,Z,w,hh,d,c,turnY(ry).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
-  }
-  // A plane tilted about the u axis at (u0,h0,v0). a along u, b up the slope, c out of the surface. pre turns a post to face c.
-  function plane(u0,h0,v0,tilt){
-   const cs=cos(tilt),sn=sin(tilt)
-   const P=(a,b,c)=>at(u0+a,h0+b*cs-c*sn,v0+b*sn+c*cs)
-   const p=(k,a,b,c,w,hh,d,col,roll=0,lit=false,pre=0)=>{
-    const [X,Y,Z]=P(a,b,c)
-    const q=turnY(ry).multiply(turnX(tilt)).multiply(turnZ(roll))
-    if(pre)q.multiply(turnX(pre))
-    put(k,X,Y,Z,w,hh,d,col,q,0,0,lit)
-   }
-   return {P,p}
-  }
-  return {at,part,plane,ry}
- }
+ const frame=turnedFrame(put)
  const f=frame(WALL,FY,CZ,PI)
  const BAY=[-1.5,0,1.5]                       // bay centres along u (Glass Grove, Virelight, Crystal Cradle), bays 1.5 m wide
  const DECK=.86                               // case floor

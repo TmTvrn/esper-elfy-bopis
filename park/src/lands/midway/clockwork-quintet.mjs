@@ -14,40 +14,18 @@
 import {bandApron} from '../../style/land-paintings.mjs'
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
-import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
+import {turnY,turnX} from '../../core/quaternions.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {mixPoints,addScaled,cross} from '../../core/points.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
+import {turnedFrame} from '../../props/turned-frame.mjs'
 const PI=Math.PI, tau=PI*2
 
 
 
 export default function build(){
  const {put,group,tube,beam}=ctx
- // A face frame: origin plan (cx,cz) at floor height fy, outward normal at heading th (0 = east, anticlockwise to north).
- // Local u runs left-to-right as seen from outside, h is height above fy, v is out of the face (toward the shopper).
- function frame(cx,fy,cz,th){
-  const ry=th+PI/2,tx=-sin(th),tz=cos(th),nx=cos(th),nz=sin(th)
-  const at=(u,h,v)=>[cx+u*tx+v*nx,fy+h,cz+u*tz+v*nz]
-  const part=(k,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
-   const [X,Y,Z]=at(u,h,v)
-   if(!roll&&!tilt)put(k,X,Y,Z,w,hh,d,c,0,ry,0,lit)
-   else put(k,X,Y,Z,w,hh,d,c,turnY(ry).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
-  }
-  // A plane tilted about the u axis at (u0,h0,v0). Plane coords: a along u, b up the slope, c out of the surface. tilt < 0 leans the top away.
-  function plane(u0,h0,v0,tilt){
-   const cs=cos(tilt),sn=sin(tilt)
-   const P=(a,b,c)=>at(u0+a,h0+b*cs-c*sn,v0+b*sn+c*cs)
-   const p=(k,a,b,c,w,hh,d,col,roll=0,lit=false,pre=0)=>{
-    const [X,Y,Z]=P(a,b,c)
-    const q=turnY(ry).multiply(turnX(tilt)).multiply(turnZ(roll))
-    if(pre)q.multiply(turnX(pre))
-    put(k,X,Y,Z,w,hh,d,col,q,0,0,lit)
-   }
-   return {P,p}
-  }
-  return {at,part,plane,ry}
- }
+ const frame=turnedFrame(put)
 
  const G=group('midway1')
  const FL=6.085
