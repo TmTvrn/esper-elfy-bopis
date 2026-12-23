@@ -75,6 +75,8 @@ export class DayTrouble extends DayGuests {
       return
     }
     this.bumped.set(key, {t: this.t, power})
+    // On a break, things are there to be bumped into. People never are.
+    if (this.playing && what !== 'person') return this.tell('hit', {contact, force, power, bill: 0, falls: [], rattles: force !== 'brush'})
     // What comes down is told by the list of breakable things, and each thing that falls is paid for.
     const {falls = [], rattles = false} = (KNOCKED.includes(what) && force !== 'brush' && this.world.breakables.knock?.(contact)) || {},
       [smile, bill] = (TROUBLE[what] || TROUBLE.prop)[force],
@@ -93,8 +95,9 @@ export class DayTrouble extends DayGuests {
     else if (force === 'crash')
       this.remember(what === 'wall' ? 2 : 4, `You met ${NAMES[what] || NAMES.prop} at speed. It lost, and so did you`)
     if (force !== 'brush') {
-      if (this.riding === 'cart') this.dent(contact, power)
-      if (this.riding === 'cart') this.shake(contact, force)
+      if (this.riding !== 'cart' || power < TROUBLE.dents) return
+      this.dent(contact, power)
+      this.shake(contact, force)
     }
   }
   hurt({id, x, z}, force) {
@@ -116,7 +119,7 @@ export class DayTrouble extends DayGuests {
   dent({nx = 0, nz = 0}, power) {
     const side = turn(this.me.yaw, Math.atan2(-nx, -nz)),
       part = Math.abs(side) < 0.7 ? 'front' : side > 0 ? 'right' : 'left',
-      by = (power - TROUBLE.knock) * TROUBLE.dent + 0.05,
+      by = (power - TROUBLE.dents) * TROUBLE.dent + 0.05,
       d = this.damage
     d[part] = clamp(d[part] + by)
     this.tell('damage', {part, level: d[part]})
