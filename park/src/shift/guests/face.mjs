@@ -1,7 +1,6 @@
 // What a guest's face does. The park's heads already have eyes and a smile; this finds them and lays lids, brows and
 // mouths over them, so seven kinds of head can all be happy, cross, surprised or heartbroken.
 import * as T from 'three'
-import {oneMesh} from './one-mesh.mjs'
 
 const INK = '#1c0f30'
 /** name -> lids (how far shut, slant: + is cross, - is sad), mouth, eyes wide. */
@@ -130,8 +129,6 @@ export function buildFace(headGeo, look, own) {
     }),
     flat: shape(g => add(g, new T.BoxGeometry(w * 1.3, w * 0.2, 0.006), ink)),
   }
-  for (const e of parts) oneMesh(e.wide, own)
-  for (const g of Object.values(mouths)) oneMesh(g, own)
   let shut = 0,
     slant = 0,
     now = 'plain'
