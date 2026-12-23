@@ -55,7 +55,14 @@ export function createWristPart(kit) {
       picturesFrom({renderer: kit.renderer, hold: kit.ctx.stock.hold})
       giveVoice((n, o) => kit.parts.sound?.play?.(n, o))
       suit(kit.settings)
-      glance = createGlance({keyFor, still: kit.still, touch: kit.touch, act, sonar: {scene: kit.scene, cam: kit.cam, spotOf}})
+      glance = createGlance({
+        face: id => kit.parts.crew?.portrait?.(id),
+        touch: () => (input ? input.device === 'touch' : kit.touch),
+        keyFor,
+        still: kit.still,
+        act,
+        sonar: {scene: kit.scene, cam: kit.cam, spotOf},
+      })
       cuff = createCuff({
         ask: {act, keyFor, portrait: id => kit.parts.crew?.portrait?.(id)},
         map: {

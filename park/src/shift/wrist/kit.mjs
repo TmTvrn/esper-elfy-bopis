@@ -21,6 +21,7 @@ export {createFocus, topFocus} from './focus.mjs'
 export {createFace} from './face.mjs'
 export {TOTE, ACCENT, MOTION} from './tokens.mjs'
 export {Spring, everyFrame, calm} from './motion.mjs'
+export {place} from './places.mjs'
 
 /** Any element: make('div', 'class', 'words' | node | [nodes]). Strings are text, never HTML; use {html: '...'} for your own markup. */
 export function make(tag, cls = '', inside) {
@@ -34,6 +35,13 @@ export function fill(e, inside) {
     if (x == null || x === false) continue
     else if (x.html != null) e.insertAdjacentHTML('beforeend', x.html)
     else e.append(x)
+  return e
+}
+/** The little round face of somebody who speaks: their picture, or the first letter of their name. */
+export const whoFace = (name, picture) => {
+  const e = make('span', 'dw-who')
+  if (picture) e.append(Object.assign(new Image(), {src: picture, alt: ''}))
+  else e.textContent = name[0].toUpperCase()
   return e
 }
 export const addCss = (id, css) => {
