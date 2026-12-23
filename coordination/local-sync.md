@@ -10,13 +10,15 @@ Steven wants the Mac to hold everything that is on GitHub. **All of it is on `ma
 | --- | --- |
 | Checkout | `/Users/stevencasteel/Desktop/Technomancy Tavern/repos/esper-elfy-bopis`, plus any extra worktrees that `git worktree list` shows |
 | Last known clean point on the Mac | `18dd52e2`, 22 December. Nobody in the cloud has seen the Mac since, so check rather than assume. |
+| Rehearsed | A fresh copy set back to `18dd52e2` went through steps 1, 3, 4 and 6 in the cloud on 23 December, with the art for the park, the guide and the Art Room. The game, repository and park checks passed. GitHub confirms it has all 8,792 art files; the full `git lfs fsck` is yours to run, because the rehearsal did not download the whole library. |
 | Biggest change | The park's code moved from `docs/plans/park/spring-arcade/` to [`park/`](../park/README.md), and nearly every file was split or renamed. [moved.tsv](../docs/plans/park/spring-arcade/moved.tsv) lists old and new places. |
 | New | The pickup game in the park, a new floor plan, Rapier as a game dependency, the interface rules. [Handoff for the game](../park/HANDOFF.md). |
-| Needs | Git, Git LFS, Node 22 or newer. Python 3 only for the plan checks. |
+| Needs | Git, Git LFS, Node 22 or newer. For the plan checks Python 3.10 or newer with numpy, scipy and shapely (step 4). |
 
 ## Rules
 
 - **Nothing local may be lost.** Never use `git reset --hard`, `git clean`, `git checkout -- .`, `git stash` or a forced push here. Delete no branch and no worktree.
+- Put new folders for tools outside the repository.
 - `art-source/shelf-atlas/media/` is ignored by Git. It holds Steven's 134 numbered shelf scenes, and they exist only on the Mac. Do not move, add or delete them. Field photos, raw text and labels stay off the remote.
 - `coordination/art-room/` outside `applied/` is Steven's own commentary. Do not edit it.
 - If something does not match this page, stop and tell Steven what you see.
@@ -73,6 +75,14 @@ git lfs pull
 npm --prefix game ci
 ```
 
+The plan checks need three Python packages. A folder of their own keeps them apart from everything else. The `python3` on a Mac can be 3.9, which is too old; `python3 --version` tells.
+
+```sh
+python3 -m venv ~/.venvs/bopis
+source ~/.venvs/bopis/bin/activate
+pip install numpy scipy shapely
+```
+
 The whole art library is about 8 GB. A Mac that was current on 22 December already has nearly all of it: only 37 files, about 51 MB, are new since `18dd52e2`.
 
 ## 5. Bring in work that only the Mac had
@@ -88,6 +98,8 @@ git merge origin/main
 - Run the checks in step 6, push the branch under its own name, and post it on [TmTvrn/esper-elfy-bopis#45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45). Ask Steven before it goes to `main`.
 
 ## 6. Check
+
+In the same terminal as step 4, so the Python packages are found:
 
 ```sh
 npm --prefix game run verify
