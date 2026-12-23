@@ -7,22 +7,31 @@
 //  print     shoulder on the highlights, a slight grade and a soft edge
 // quality 2 does all of it, 1 leaves out contact, gloss and air, 0 draws straight to the screen.
 import * as T from 'three'
-import {light,FIELD} from './light.mjs'
+import {light, FIELD} from './light.mjs'
 import {power} from './power.mjs'
-import {tide,TIDE} from './tide-light.mjs'
+import {tide, TIDE} from './tide-light.mjs'
 
-const VERT='out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}'
-const HEAD='precision highp float;precision highp sampler3D;in vec2 uv;\n'
-const pass=(frag,uniforms)=>new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:'precision highp float;'+VERT,fragmentShader:HEAD+frag,uniforms,depthTest:false,depthWrite:false,blending:T.NoBlending})
-const U=v=>({value:v})
-const DEPTH=`
+const VERT = 'out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}'
+const HEAD = 'precision highp float;precision highp sampler3D;in vec2 uv;\n'
+const pass = (frag, uniforms) =>
+  new T.RawShaderMaterial({
+    glslVersion: T.GLSL3,
+    vertexShader: 'precision highp float;' + VERT,
+    fragmentShader: HEAD + frag,
+    uniforms,
+    depthTest: false,
+    depthWrite: false,
+    blending: T.NoBlending,
+  })
+const U = v => ({value: v})
+const DEPTH = `
 uniform sampler2D tDepth;uniform mat4 uInv;
 float raw(vec2 p){return textureLod(tDepth,p,0.).r;}
 vec3 view(vec2 p){vec4 q=uInv*vec4(vec3(p,raw(p))*2.-1.,1.);return q.xyz/q.w;}
 `
 
 // How much light a spot has when its land's switch is off: the emergency circuit, daylight and the crew's torch.
-const POWER=`
+const POWER = `
 uniform sampler2D uPower;uniform float uPowerOn,uTorch,uLamp;uniform vec3 uMin,uSize;uniform sampler3D uField;
 float lamps(vec3 w){vec2 q=(vec2(w.x,-w.z)-uMin.xz)/uSize.xz;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;vec4 v=texture(uPower,q);return w.y<-.15?v.a:w.y<5.85?v.r:w.y<11.85?v.g:v.b;}
 float sky(vec3 w){return texture(uField,(vec3(w.x,-w.z,w.y)-uMin.xzy)/uSize.xzy).a;}
@@ -41,22 +50,45 @@ vec3 work(vec3 w,float d,vec2 uv,float wide){
 }
 `
 
-export function makeLens(renderer){
- const half={type:T.HalfFloatType,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false}
- const depth=new T.DepthTexture(4,4,T.UnsignedIntType)
- const main=new T.WebGLRenderTarget(4,4,{...half,depthBuffer:true,samples:4,depthTexture:depth})
- const copy=new T.WebGLRenderTarget(4,4,{...half,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
- const make=()=>new T.WebGLRenderTarget(4,4,{...half,count:2})
- const gather=make(),soft=make()
- const chain=[0,1,2,3,4].map(()=>new T.WebGLRenderTarget(4,4,half)),up=[0,1,2,3].map(()=>new T.WebGLRenderTarget(4,4,half))
- const tri=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(new Float32Array(9),3)),null),scene=new T.Scene(),cam=new T.OrthographicCamera()
- tri.frustumCulled=false;scene.add(tri)
- const view={tDepth:U(depth),uInv:U(new T.Matrix4()),uProj:U(new T.Matrix4()),uTurn:U(new T.Matrix3()),uEye:U(new T.Vector3()),uPx:U(new T.Vector2()),uField:light.uPkField,uLamp:light.uPkLamp,uMin:U(FIELD.min),uSize:U(FIELD.size),uAir:U(new T.Vector4()),...power,...tide}
+export function makeLens(renderer) {
+  const half = {type: T.HalfFloatType, format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false}
+  const depth = new T.DepthTexture(4, 4, T.UnsignedIntType)
+  const main = new T.WebGLRenderTarget(4, 4, {...half, depthBuffer: true, samples: 4, depthTexture: depth})
+  const copy = new T.WebGLRenderTarget(4, 4, {...half, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter})
+  const make = () => new T.WebGLRenderTarget(4, 4, {...half, count: 2})
+  const gather = make(),
+    soft = make()
+  const chain = [0, 1, 2, 3, 4].map(() => new T.WebGLRenderTarget(4, 4, half)),
+    up = [0, 1, 2, 3].map(() => new T.WebGLRenderTarget(4, 4, half))
+  const tri = new T.Mesh(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(new Float32Array(9), 3)), null),
+    scene = new T.Scene(),
+    cam = new T.OrthographicCamera()
+  tri.frustumCulled = false
+  scene.add(tri)
+  const view = {
+    tDepth: U(depth),
+    uInv: U(new T.Matrix4()),
+    uProj: U(new T.Matrix4()),
+    uTurn: U(new T.Matrix3()),
+    uEye: U(new T.Vector3()),
+    uPx: U(new T.Vector2()),
+    uField: light.uPkField,
+    uLamp: light.uPkLamp,
+    uMin: U(FIELD.min),
+    uSize: U(FIELD.size),
+    uAir: U(new T.Vector4()),
+    ...power,
+    ...tide,
+  }
 
- const pCopy=pass(`${DEPTH}${POWER}${TIDE}uniform sampler2D tMap;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;out vec4 o;void main(){o=texture(tMap,uv);if(!(o.r+o.g+o.b<1e4))o=vec4(0.,0.,0.,1.);o.rgb=clamp(o.rgb,0.,12.);
+  const pCopy = pass(
+    `${DEPTH}${POWER}${TIDE}uniform sampler2D tMap;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;out vec4 o;void main(){o=texture(tMap,uv);if(!(o.r+o.g+o.b<1e4))o=vec4(0.,0.,0.,1.);o.rgb=clamp(o.rgb,0.,12.);
   if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);o.rgb*=dim(uEye+uTurn*p,-p.z,o.a-1.,uv,uPx.y/uPx.x);}
-  if(uTide.y>.001&&raw(uv)<1.)o.rgb=turnOfTide(o.rgb,uEye+uTurn*view(uv));}`,{...view,tMap:U(main.texture)})
- const pGather=pass(`${DEPTH}
+  if(uTide.y>.001&&raw(uv)<1.)o.rgb=turnOfTide(o.rgb,uEye+uTurn*view(uv));}`,
+    {...view, tMap: U(main.texture)},
+  )
+  const pGather = pass(
+    `${DEPTH}
  ${POWER}uniform sampler2D tCopy;uniform mat4 uProj;uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uPx;uniform vec4 uAir;
  layout(location=0) out vec4 oA;layout(location=1) out vec4 oB;
  vec4 field(vec3 w){return texture(uField,(vec3(w.x,-w.z,w.y)-uMin.xzy)/uSize.xzy);}
@@ -97,18 +129,33 @@ export function makeLens(renderer){
   if(got>0.){vec2 e=smoothstep(vec2(0.),vec2(.1),huv)*smoothstep(vec2(0.),vec2(.1),1.-huv);got=e.x*e.y*smoothstep(30.,14.,ht);
    float rough=1.-gloss;hit=textureLod(tCopy,huv,clamp(log2(1.+ht*(1.2+6.*rough)),0.,5.)).rgb;}
   oA.rgb=mix(base,min(hit,vec3(4.)),got)*min(.75,F*2.6)*gloss;
- }`,{...view,tCopy:U(copy.texture)})
- // Two crossed blurs that stop at an edge in depth.
- const pSoft=pass(`uniform sampler2D tA,tB;uniform vec2 uStep;layout(location=0) out vec4 oA;layout(location=1) out vec4 oB;
+ }`,
+    {...view, tCopy: U(copy.texture)},
+  )
+  // Two crossed blurs that stop at an edge in depth.
+  const pSoft = pass(
+    `uniform sampler2D tA,tB;uniform vec2 uStep;layout(location=0) out vec4 oA;layout(location=1) out vec4 oB;
  void main(){vec4 a=texture(tA,uv),b=texture(tB,uv);float w=1.,z=b.a;for(int i=-3;i<=3;i++){if(i==0)continue;vec2 q=uv+uStep*float(i);vec4 b2=texture(tB,q);float k=exp(-float(i*i)*.16)*max(0.,1.-abs(b2.a-z)/(.06*z+.05));a+=texture(tA,q)*k;b+=vec4(b2.rgb,0.)*k;w+=k;}
-  oA=a/w;oB=vec4(b.rgb/w,z);}`,{tA:U(null),tB:U(null),uStep:U(new T.Vector2())})
- const pBright=pass(`uniform sampler2D tMap;uniform vec2 uPx;uniform float uFloor;out vec4 o;
+  oA=a/w;oB=vec4(b.rgb/w,z);}`,
+    {tA: U(null), tB: U(null), uStep: U(new T.Vector2())},
+  )
+  const pBright = pass(
+    `uniform sampler2D tMap;uniform vec2 uPx;uniform float uFloor;out vec4 o;
  vec3 tap(vec2 d){vec3 c=min(textureLod(tMap,uv+d*uPx,0.).rgb,vec3(8.));float m=max(c.r,max(c.g,c.b));return c*max(0.,m-uFloor)/max(m,1e-4)/(1.+m*.25);}
- void main(){o=vec4((tap(vec2(0.))*4.+tap(vec2(1.,1.))+tap(vec2(-1.,1.))+tap(vec2(1.,-1.))+tap(vec2(-1.,-1.)))/8.,1.);}`,{tMap:U(copy.texture),uPx:U(new T.Vector2()),uFloor:U(.95)})
- const pDown=pass(`uniform sampler2D tMap;uniform vec2 uPx;out vec4 o;void main(){vec2 h=uPx;o=(texture(tMap,uv)*4.+texture(tMap,uv+h)+texture(tMap,uv-h)+texture(tMap,uv+vec2(h.x,-h.y))+texture(tMap,uv+vec2(-h.x,h.y)))/8.;}`,{tMap:U(null),uPx:U(new T.Vector2())})
- const pUp=pass(`uniform sampler2D tMap,tBase;uniform vec2 uPx;uniform float uMix;out vec4 o;void main(){vec2 h=uPx;vec4 s=texture(tMap,uv+vec2(-2.*h.x,0.))+texture(tMap,uv+vec2(2.*h.x,0.))+texture(tMap,uv+vec2(0.,2.*h.y))+texture(tMap,uv+vec2(0.,-2.*h.y));
-  s+=(texture(tMap,uv+vec2(-h.x,h.y))+texture(tMap,uv+h)+texture(tMap,uv+vec2(h.x,-h.y))+texture(tMap,uv-h))*2.;o=texture(tBase,uv)+s/12.*uMix;}`,{tMap:U(null),tBase:U(null),uPx:U(new T.Vector2()),uMix:U(1)})
- const pPrint=pass(`${DEPTH}
+ void main(){o=vec4((tap(vec2(0.))*4.+tap(vec2(1.,1.))+tap(vec2(-1.,1.))+tap(vec2(1.,-1.))+tap(vec2(-1.,-1.)))/8.,1.);}`,
+    {tMap: U(copy.texture), uPx: U(new T.Vector2()), uFloor: U(0.95)},
+  )
+  const pDown = pass(
+    `uniform sampler2D tMap;uniform vec2 uPx;out vec4 o;void main(){vec2 h=uPx;o=(texture(tMap,uv)*4.+texture(tMap,uv+h)+texture(tMap,uv-h)+texture(tMap,uv+vec2(h.x,-h.y))+texture(tMap,uv+vec2(-h.x,h.y)))/8.;}`,
+    {tMap: U(null), uPx: U(new T.Vector2())},
+  )
+  const pUp = pass(
+    `uniform sampler2D tMap,tBase;uniform vec2 uPx;uniform float uMix;out vec4 o;void main(){vec2 h=uPx;vec4 s=texture(tMap,uv+vec2(-2.*h.x,0.))+texture(tMap,uv+vec2(2.*h.x,0.))+texture(tMap,uv+vec2(0.,2.*h.y))+texture(tMap,uv+vec2(0.,-2.*h.y));
+  s+=(texture(tMap,uv+vec2(-h.x,h.y))+texture(tMap,uv+h)+texture(tMap,uv+vec2(h.x,-h.y))+texture(tMap,uv-h))*2.;o=texture(tBase,uv)+s/12.*uMix;}`,
+    {tMap: U(null), tBase: U(null), uPx: U(new T.Vector2()), uMix: U(1)},
+  )
+  const pPrint = pass(
+    `${DEPTH}
  ${POWER}${TIDE}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
  uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uWear;
  // How sharply the surface bends at p, from depth alone. A flat plane is exactly 0 because this depth is linear in 1/distance.
@@ -144,45 +191,127 @@ export function makeLens(renderer){
   vec2 e=(uv-.5)*vec2(1.05,1.);c*=1.-uEdge*smoothstep(.16,.62,dot(e,e)*1.9);
   c=mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));
   o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,1.);
- }`,{...view,tMain:U(main.texture),tA:U(gather.textures[0]),tB:U(gather.textures[1]),tGlow:U(up[0].texture),uHalf:U(new T.Vector2()),uFull:U(1),uGlow:U(.46),uExpose:U(1),uTime:U(0),uSat:U(1.05),uShade:U(new T.Vector3(.97,.96,1.06)),uLight:U(new T.Vector3(1.02,1.,.97)),uEdge:U(.24),uWear:U(new T.Vector2(1,.2))})
+ }`,
+    {
+      ...view,
+      tMain: U(main.texture),
+      tA: U(gather.textures[0]),
+      tB: U(gather.textures[1]),
+      tGlow: U(up[0].texture),
+      uHalf: U(new T.Vector2()),
+      uFull: U(1),
+      uGlow: U(0.46),
+      uExpose: U(1),
+      uTime: U(0),
+      uSat: U(1.05),
+      uShade: U(new T.Vector3(0.97, 0.96, 1.06)),
+      uLight: U(new T.Vector3(1.02, 1, 0.97)),
+      uEdge: U(0.24),
+      uWear: U(new T.Vector2(1, 0.2)),
+    },
+  )
 
- const lens={quality:2,look:{air:pPrint.uniforms.uAir,glow:pPrint.uniforms.uGlow,expose:pPrint.uniforms.uExpose,sat:pPrint.uniforms.uSat,edge:pPrint.uniforms.uEdge,wear:pPrint.uniforms.uWear,bright:pBright.uniforms.uFloor},targets:{main,copy,gather}}
- lens.look.air.value.set(.008,.0028,.03,.0022)
- let W=0,H=0
- const size=new T.Vector2()
- function fit(){
-  renderer.getDrawingBufferSize(size);if(size.x===W&&size.y===H)return
-  W=size.x;H=size.y;const w=Math.ceil(W/2),h=Math.ceil(H/2)
-  main.setSize(W,H);copy.setSize(w,h);gather.setSize(w,h);soft.setSize(w,h)
-  chain.forEach((t,i)=>t.setSize(Math.max(2,w>>i+1),Math.max(2,h>>i+1)));up.forEach((t,i)=>t.setSize(Math.max(2,w>>i+1),Math.max(2,h>>i+1)))
-  view.uPx.value.set(1/w,1/h);pPrint.uniforms.uHalf.value.set(1/w,1/h)
- }
- const run=(m,target)=>{tri.material=m;renderer.setRenderTarget(target);renderer.render(scene,cam)}
- /** Let the graphics card prepare every material in the background. Resolves when the first frame can be drawn at once. */
- lens.warm=(world,camera)=>{const was=renderer.getRenderTarget();if(lens.quality){fit();renderer.setRenderTarget(main)}else renderer.setRenderTarget(null);light.uPkLens.value=lens.quality?1:0
-  try{return renderer.compileAsync(world,camera)}finally{renderer.setRenderTarget(was)}}
- /** Draw a frame. paint() must call renderer.render(world,camera) once. */
- lens.draw=(paint,camera)=>{
-  light.uPkLens.value=lens.quality?1:0
-  if(!lens.quality){renderer.setRenderTarget(null);paint();return}
-  fit()
-  const reset=renderer.info.autoReset
-  renderer.setRenderTarget(main);paint()
-  renderer.info.autoReset=false
-  view.uInv.value.copy(camera.projectionMatrixInverse);view.uProj.value.copy(camera.projectionMatrix);view.uTurn.value.setFromMatrix4(camera.matrixWorld);view.uEye.value.setFromMatrixPosition(camera.matrixWorld)
-  run(pCopy,copy)
-  const full=lens.quality>1;pPrint.uniforms.uFull.value=full?1:0
-  if(full){
-   run(pGather,gather)
-   const s=pSoft.uniforms;s.tA.value=gather.textures[0];s.tB.value=gather.textures[1];s.uStep.value.set(view.uPx.value.x,0);run(pSoft,soft)
-   s.tA.value=soft.textures[0];s.tB.value=soft.textures[1];s.uStep.value.set(0,view.uPx.value.y);run(pSoft,gather)
+  const lens = {
+    quality: 2,
+    look: {
+      air: pPrint.uniforms.uAir,
+      glow: pPrint.uniforms.uGlow,
+      expose: pPrint.uniforms.uExpose,
+      sat: pPrint.uniforms.uSat,
+      edge: pPrint.uniforms.uEdge,
+      wear: pPrint.uniforms.uWear,
+      bright: pBright.uniforms.uFloor,
+    },
+    targets: {main, copy, gather},
   }
-  pBright.uniforms.uPx.value.set(1/copy.width,1/copy.height);run(pBright,chain[0])
-  for(let i=1;i<chain.length;i++){pDown.uniforms.tMap.value=chain[i-1].texture;pDown.uniforms.uPx.value.set(1/chain[i-1].width,1/chain[i-1].height);run(pDown,chain[i])}
-  let last=chain.at(-1)
-  for(let i=up.length-1;i>=0;i--){pUp.uniforms.tMap.value=last.texture;pUp.uniforms.tBase.value=chain[i].texture;pUp.uniforms.uPx.value.set(.5/last.width,.5/last.height);run(pUp,up[i]);last=up[i]}
-  run(pPrint,null)
-  renderer.info.autoReset=reset
- }
- return lens
+  lens.look.air.value.set(0.008, 0.0028, 0.03, 0.0022)
+  let W = 0,
+    H = 0
+  const size = new T.Vector2()
+  function fit() {
+    renderer.getDrawingBufferSize(size)
+    if (size.x === W && size.y === H) return
+    W = size.x
+    H = size.y
+    const w = Math.ceil(W / 2),
+      h = Math.ceil(H / 2)
+    main.setSize(W, H)
+    copy.setSize(w, h)
+    gather.setSize(w, h)
+    soft.setSize(w, h)
+    chain.forEach((t, i) => t.setSize(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1))))
+    up.forEach((t, i) => t.setSize(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1))))
+    view.uPx.value.set(1 / w, 1 / h)
+    pPrint.uniforms.uHalf.value.set(1 / w, 1 / h)
+  }
+  const run = (m, target) => {
+    tri.material = m
+    renderer.setRenderTarget(target)
+    renderer.render(scene, cam)
+  }
+  /** Let the graphics card prepare every material in the background. Resolves when the first frame can be drawn at once. */
+  lens.warm = (world, camera) => {
+    const was = renderer.getRenderTarget()
+    if (lens.quality) {
+      fit()
+      renderer.setRenderTarget(main)
+    } else renderer.setRenderTarget(null)
+    light.uPkLens.value = lens.quality ? 1 : 0
+    try {
+      return renderer.compileAsync(world, camera)
+    } finally {
+      renderer.setRenderTarget(was)
+    }
+  }
+  /** Draw a frame. paint() must call renderer.render(world,camera) once. */
+  lens.draw = (paint, camera) => {
+    light.uPkLens.value = lens.quality ? 1 : 0
+    if (!lens.quality) {
+      renderer.setRenderTarget(null)
+      paint()
+      return
+    }
+    fit()
+    const reset = renderer.info.autoReset
+    renderer.setRenderTarget(main)
+    paint()
+    renderer.info.autoReset = false
+    view.uInv.value.copy(camera.projectionMatrixInverse)
+    view.uProj.value.copy(camera.projectionMatrix)
+    view.uTurn.value.setFromMatrix4(camera.matrixWorld)
+    view.uEye.value.setFromMatrixPosition(camera.matrixWorld)
+    run(pCopy, copy)
+    const full = lens.quality > 1
+    pPrint.uniforms.uFull.value = full ? 1 : 0
+    if (full) {
+      run(pGather, gather)
+      const s = pSoft.uniforms
+      s.tA.value = gather.textures[0]
+      s.tB.value = gather.textures[1]
+      s.uStep.value.set(view.uPx.value.x, 0)
+      run(pSoft, soft)
+      s.tA.value = soft.textures[0]
+      s.tB.value = soft.textures[1]
+      s.uStep.value.set(0, view.uPx.value.y)
+      run(pSoft, gather)
+    }
+    pBright.uniforms.uPx.value.set(1 / copy.width, 1 / copy.height)
+    run(pBright, chain[0])
+    for (let i = 1; i < chain.length; i++) {
+      pDown.uniforms.tMap.value = chain[i - 1].texture
+      pDown.uniforms.uPx.value.set(1 / chain[i - 1].width, 1 / chain[i - 1].height)
+      run(pDown, chain[i])
+    }
+    let last = chain.at(-1)
+    for (let i = up.length - 1; i >= 0; i--) {
+      pUp.uniforms.tMap.value = last.texture
+      pUp.uniforms.tBase.value = chain[i].texture
+      pUp.uniforms.uPx.value.set(0.5 / last.width, 0.5 / last.height)
+      run(pUp, up[i])
+      last = up[i]
+    }
+    run(pPrint, null)
+    renderer.info.autoReset = reset
+  }
+  return lens
 }

@@ -4,10 +4,12 @@ import {buildAtrium} from '../lands/orchard-trail/stillgrove-atrium.mjs'
 import {buildMudberryPlayground} from '../lands/orchard-trail/mudberry-playground.mjs'
 import {buildScarflingMascot} from '../lands/star-post/scarfling-mascot.mjs'
 
-export function buildGardenDisplays(){
- const {group}=ctx
- group('garden2');group('night2');group('garden2')
- buildAtrium()
- buildMudberryPlayground()
- buildScarflingMascot()
+export function buildGardenDisplays() {
+  const {group} = ctx
+  group('garden2')
+  group('night2')
+  group('garden2')
+  buildAtrium()
+  buildMudberryPlayground()
+  buildScarflingMascot()
 }

@@ -6,8 +6,16 @@ import {buildBurgerCounter} from './burger-counter.mjs'
 import {buildMeltHouseAndJellyMilk} from './melt-house-counter.mjs'
 import {buildMenuGantry} from './menu-gantry.mjs'
 import {buildSourceGarden} from './source-garden.mjs'
-import {buildQueueAndPickup,buildTrayReturn,buildCanteenNightGlow} from './canteen-queue.mjs'
-export function buildSkyCanteen(){
- const kit=skyCanteenKit()
- buildKitchenLine(kit);buildBurgerCounter(kit);buildMeltHouseAndJellyMilk(kit);buildMenuGantry(kit);buildSourceGarden(kit);buildQueueAndPickup(kit);buildTrayReturn(kit);buildCanteenNightGlow(kit)
+import {buildQueueAndPickup, buildTrayReturn, buildCanteenNightGlow} from './canteen-queue.mjs'
+
+export function buildSkyCanteen() {
+  const kit = skyCanteenKit()
+  buildKitchenLine(kit)
+  buildBurgerCounter(kit)
+  buildMeltHouseAndJellyMilk(kit)
+  buildMenuGantry(kit)
+  buildSourceGarden(kit)
+  buildQueueAndPickup(kit)
+  buildTrayReturn(kit)
+  buildCanteenNightGlow(kit)
 }

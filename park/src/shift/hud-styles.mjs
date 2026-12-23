@@ -1,5 +1,5 @@
 // The look of the handheld and everything else on glass.
-export const CSS=`
+export const CSS = `
 #work-start{display:block;margin-top:9px;background:#ffda85;color:#141e36;border-color:#ffda85}#work-start:hover{background:#ffe7ae}
 body.working header,body.working footer,body.working #readout,body.working #hint{display:none!important}
 body.working #view{cursor:none}body.working.paused #view{cursor:default}

@@ -5,10 +5,10 @@ import {buildTankAndGantry} from './junction-tank-and-gantry.mjs'
 import {buildServiceBays} from './junction-service-bays.mjs'
 import {buildCrewLounge} from './junction-lounge.mjs'
 
-export function shiftChange(){
- const kit=createJunctionKit()
- buildTankAndGantry(kit)
- buildServiceBays(kit)
- buildCrewLounge(kit)
- kit.flush()
+export function shiftChange() {
+  const kit = createJunctionKit()
+  buildTankAndGantry(kit)
+  buildServiceBays(kit)
+  buildCrewLounge(kit)
+  kit.flush()
 }

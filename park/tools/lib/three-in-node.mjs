@@ -2,5 +2,5 @@
 import {registerHooks} from 'node:module'
 import {pathToFileURL} from 'node:url'
 import {threeFile} from './paths.mjs'
-const url=pathToFileURL(threeFile).href
-registerHooks({resolve:(id,context,next)=>id==='three'?{url,shortCircuit:true}:next(id,context)})
+const url = pathToFileURL(threeFile).href
+registerHooks({resolve: (id, context, next) => (id === 'three' ? {url, shortCircuit: true} : next(id, context))})

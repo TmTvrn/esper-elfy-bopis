@@ -16,4 +16,22 @@ import {buildGreatLamps} from '../lands/attic/great-lamps.mjs'
 import {buildWallCorners} from '../lands/attic/wall-corners.mjs'
 import {buildDressRunway} from '../lands/cloud-garden/dress-runway.mjs'
 import {buildGeodeDoor} from '../lands/cloud-garden/geode-door.mjs'
-export function buildAttic(){buildTrailGiantAndCamp();buildQuietGarden();buildShopPortals();buildChoirConductorAndWeaver();buildBarkWallsAndRootTheatre();buildSpringSurrounds();buildSpringCeiling();buildLivedInDetails();buildWallScenes();buildAtticTideActs();buildGreatLamps();buildWallCorners();buildGeodeDoor();buildDressRunway();gather();runTidekeeper()}
+
+export function buildAttic() {
+  buildTrailGiantAndCamp()
+  buildQuietGarden()
+  buildShopPortals()
+  buildChoirConductorAndWeaver()
+  buildBarkWallsAndRootTheatre()
+  buildSpringSurrounds()
+  buildSpringCeiling()
+  buildLivedInDetails()
+  buildWallScenes()
+  buildAtticTideActs()
+  buildGreatLamps()
+  buildWallCorners()
+  buildGeodeDoor()
+  buildDressRunway()
+  gather()
+  runTidekeeper()
+}

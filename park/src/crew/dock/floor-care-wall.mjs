@@ -1,126 +1,223 @@
 // Rear wall of the floor-care bay: scrubber wall, utility sink, pegboard and detergent shelf.
-import {sin,cos} from '../../core/scene-context.mjs'
+import {sin, cos} from '../../core/scene-context.mjs'
 
-export function buildFloorCareWall({block,navy,violet,obsidian,copper,S,disk,brass,face,lemon,bar,steel,spin,orb,gold,milk,line,teal,mint,plum,lilac,ice,glint,tau,silver,coral,graph,royal,sky,aqua,crimson,pink}){
-
+export function buildFloorCareWall({
+  block,
+  navy,
+  violet,
+  obsidian,
+  copper,
+  S,
+  disk,
+  brass,
+  face,
+  lemon,
+  bar,
+  steel,
+  spin,
+  orb,
+  gold,
+  milk,
+  line,
+  teal,
+  mint,
+  plum,
+  lilac,
+  ice,
+  glint,
+  tau,
+  silver,
+  coral,
+  graph,
+  royal,
+  sky,
+  aqua,
+  crimson,
+  pink,
+}) {
   // ---- REAR FLOOR CARE • SV-42 WALL, UTILITY SINK, PEGBOARD & DETERGENT SHELF ---------------------------
   // Keep the RH access panel (lx=+0.15..+1.25, ly=2.11..2.69), FLOOR CARE sign, tube lights, hanging tools
   // and stainless utility sink in art-crew.mjs 100% protected and unobstructed.
-  block(-2.59,2.52,.583,7.66,5.12,.026,navy,'#1d4f68')
-  for(let i=0;i<8;i++)block(-6.32+i*1.033,2.483,.553,.044,4.974,.042,navy,violet)
+  block(-2.59, 2.52, 0.583, 7.66, 5.12, 0.026, navy, '#1d4f68')
+  for (let i = 0; i < 8; i++) block(-6.32 + i * 1.033, 2.483, 0.553, 0.044, 4.974, 0.042, navy, violet)
   // Sign surround bezel & warm under-sign light fixtures
-  block(-3.6,3.16,.529,2.78,.56,.042,obsidian,violet,.07)
-  for(const x of [-4.6,-2.2]){
-   block(x,2.81,.523,1.62,.14,.08,copper,navy,.042)
-   for(const s of S)disk(x+s*.751,2.81,.481,.068,.182,brass,navy,2)
-   face([[x-.72,2.76,.39],[x+.72,2.76,.39],[x+1.1,.9,-.08],[x-1.1,.9,-.08]],[lemon],[.14,.14,0,0])
+  block(-3.6, 3.16, 0.529, 2.78, 0.56, 0.042, obsidian, violet, 0.07)
+  for (const x of [-4.6, -2.2]) {
+    block(x, 2.81, 0.523, 1.62, 0.14, 0.08, copper, navy, 0.042)
+    for (const s of S) disk(x + s * 0.751, 2.81, 0.481, 0.068, 0.182, brass, navy, 2)
+    face([[x - 0.72, 2.76, 0.39], [x + 0.72, 2.76, 0.39], [x + 1.1, 0.9, -0.08], [x - 1.1, 0.9, -0.08]], [lemon], [0.14, 0.14, 0, 0])
   }
   // Warm overhead industrial hooded work-lamps cleanly above the bay & sign!
-  for(const lx of [-4.2,-2.0]){
-   bar([lx,4.65,-.30],[lx,3.82,-.30],.024,obsidian,steel)
-   spin(lx,3.58,-.30,[[0,.34,obsidian],[.04,.34,brass],[.16,.24,navy],[.24,.10,brass]],10)
-   orb(lx,3.55,-.30,.15,.08,.15,gold,milk,8)
-   // Soft warm downward lamp cone
-   face([[lx-.28,3.55,-.30],[lx+.28,3.55,-.30],[lx+.95,1.15,-.30],[lx-.95,1.15,-.30]],[lemon],[.12,.12,0,0])
+  for (const lx of [-4.2, -2.0]) {
+    bar([lx, 4.65, -0.3], [lx, 3.82, -0.3], 0.024, obsidian, steel)
+    spin(lx, 3.58, -0.3, [[0, 0.34, obsidian], [0.04, 0.34, brass], [0.16, 0.24, navy], [0.24, 0.1, brass]], 10)
+    orb(lx, 3.55, -0.3, 0.15, 0.08, 0.15, gold, milk, 8)
+    // Soft warm downward lamp cone
+    face([[lx - 0.28, 3.55, -0.3], [lx + 0.28, 3.55, -0.3], [lx + 0.95, 1.15, -0.3], [lx - 0.95, 1.15, -0.3]], [lemon], [0.12, 0.12, 0, 0])
   }
   // Heavy recovery riser routed cleanly ABOVE and PAST the RH access panel (turns down at lx=+1.36, clear of panel!)
-  line([[-5.71,.22,.241],[-5.71,3.89,.241],[-5.53,4.07,.241],[1.16,4.07,.241],[1.36,3.85,.241],[1.36,1.35,.241]],.116,violet,steel)
-  for(let i=0;i<9;i++)disk(-5.26+i*.78,4.07,.241,.144,.082,copper,brass,0,10)
-  line([[-2.6,.36,.42],[-3.65,.36,.42],[-3.65,1.84,.42],[-4.61,1.84,.42],[-4.61,1.57,.42],[-5.18,1.57,.42],[-5.36,1.75,.42],[-5.36,3.529,.42],[-5.174,3.715,.42],[-2.25,3.715,.42],[-2.08,3.526,.42],[-2.08,3.423,.42]],.048,copper,brass)
+  line(
+    [[-5.71, 0.22, 0.241], [-5.71, 3.89, 0.241], [-5.53, 4.07, 0.241], [1.16, 4.07, 0.241], [1.36, 3.85, 0.241], [1.36, 1.35, 0.241]],
+    0.116,
+    violet,
+    steel,
+  )
+  for (let i = 0; i < 9; i++) disk(-5.26 + i * 0.78, 4.07, 0.241, 0.144, 0.082, copper, brass, 0, 10)
+  line(
+    [
+      [-2.6, 0.36, 0.42],
+      [-3.65, 0.36, 0.42],
+      [-3.65, 1.84, 0.42],
+      [-4.61, 1.84, 0.42],
+      [-4.61, 1.57, 0.42],
+      [-5.18, 1.57, 0.42],
+      [-5.36, 1.75, 0.42],
+      [-5.36, 3.529, 0.42],
+      [-5.174, 3.715, 0.42],
+      [-2.25, 3.715, 0.42],
+      [-2.08, 3.526, 0.42],
+      [-2.08, 3.423, 0.42],
+    ],
+    0.048,
+    copper,
+    brass,
+  )
   // Glowing turquoise spiral sight glass & amethyst sediment trap
-  for(const [x,y,h,w,c,C] of [[-5.36,2.412,.62,.265,teal,mint],[-4.309,1.85,.305,.168,plum,lilac]]){
-   spin(x,y,.334,[[-h,w,obsidian],[-h+.08,w,brass],[-h+.095,w*.83,c],[h-.082,w*.83,c],[h-.06,w,brass],[h,w,steel]],10)
-   for(const s of S)bar([x+s*w*.695,y-h+.085,.194],[x+s*w*.695,y+h-.062,.194],.014,C,ice)
-   const spiral=Array.from({length:26},(_,i)=>[x+sin(i*.545)*w*.585,y-h+.089+i*(2*h-.166)/25,.105+w*.235*cos(i*.545)])
-   line(spiral,.044,C,ice)
-   for(let i=0;i<6;i++)orb(x+w*.45*cos(i*8),y+h*(i-2.5)/4,.042,.019,.02,.019,C,ice,4)
-   glint(x+.14,y+.12,.044,.062)
+  for (const [x, y, h, w, c, C] of [[-5.36, 2.412, 0.62, 0.265, teal, mint], [-4.309, 1.85, 0.305, 0.168, plum, lilac]]) {
+    spin(
+      x,
+      y,
+      0.334,
+      [[-h, w, obsidian], [-h + 0.08, w, brass], [-h + 0.095, w * 0.83, c], [h - 0.082, w * 0.83, c], [h - 0.06, w, brass], [h, w, steel]],
+      10,
+    )
+    for (const s of S) bar([x + s * w * 0.695, y - h + 0.085, 0.194], [x + s * w * 0.695, y + h - 0.062, 0.194], 0.014, C, ice)
+    const spiral = Array.from({length: 26}, (_, i) => [
+      x + sin(i * 0.545) * w * 0.585,
+      y - h + 0.089 + (i * (2 * h - 0.166)) / 25,
+      0.105 + w * 0.235 * cos(i * 0.545),
+    ])
+    line(spiral, 0.044, C, ice)
+    for (let i = 0; i < 6; i++) orb(x + w * 0.45 * cos(i * 8), y + (h * (i - 2.5)) / 4, 0.042, 0.019, 0.02, 0.019, C, ice, 4)
+    glint(x + 0.14, y + 0.12, 0.044, 0.062)
   }
   // 3-lobed golden shutoff valves
-  for(const [x,y] of [[-5.69,2.62],[-4.6,1.853],[-3.65,1.37]]){
-   disk(x,y,.27,.082,.28,navy,gold,2)
-   for(let i=0;i<3;i++)disk(x+.086*sin(i*tau/3),y+.086*cos(i*tau/3),.112,.064,.044,gold,lemon,2,6)
-   disk(x,y,.082,.038,.022,obsidian,navy,2)
+  for (const [x, y] of [[-5.69, 2.62], [-4.6, 1.853], [-3.65, 1.37]]) {
+    disk(x, y, 0.27, 0.082, 0.28, navy, gold, 2)
+    for (let i = 0; i < 3; i++) disk(x + 0.086 * sin((i * tau) / 3), y + 0.086 * cos((i * tau) / 3), 0.112, 0.064, 0.044, gold, lemon, 2, 6)
+    disk(x, y, 0.082, 0.038, 0.022, obsidian, navy, 2)
   }
   // Mint-tiled splashback, clean-water header tank & brass pressure dial
-  block(-2.638,1.64,.513,1.74,1.98,.086,obsidian,violet,.199)
-  for(let i=0;i<5;i++)for(let j=0;j<4;j++)block(-3.26+i*.314,1.15+j*.287,.452,.305,.278,.022,j%2?teal:'#319e9f',j===3?mint:'#54c3b0')
-  block(-2.396,2.327,.332,.97,.44,.34,teal,mint,.074)
-  block(-2.396,2.379,.155,.854,.03,.022,mint,ice)
-  glint(-2.096,2.399,.135,.068)
-  disk(-3.175,2.332,.287,.192,.23,brass,obsidian,2,12)
-  disk(-3.175,2.332,.159,.148,.036,milk,silver,2,12)
-  bar([-3.22,2.247,.122],[-3.109,2.451,.122],.018,obsidian,coral)
+  block(-2.638, 1.64, 0.513, 1.74, 1.98, 0.086, obsidian, violet, 0.199)
+  for (let i = 0; i < 5; i++)
+    for (let j = 0; j < 4; j++)
+      block(-3.26 + i * 0.314, 1.15 + j * 0.287, 0.452, 0.305, 0.278, 0.022, j % 2 ? teal : '#319e9f', j === 3 ? mint : '#54c3b0')
+  block(-2.396, 2.327, 0.332, 0.97, 0.44, 0.34, teal, mint, 0.074)
+  block(-2.396, 2.379, 0.155, 0.854, 0.03, 0.022, mint, ice)
+  glint(-2.096, 2.399, 0.135, 0.068)
+  disk(-3.175, 2.332, 0.287, 0.192, 0.23, brass, obsidian, 2, 12)
+  disk(-3.175, 2.332, 0.159, 0.148, 0.036, milk, silver, 2, 12)
+  bar([-3.22, 2.247, 0.122], [-3.109, 2.451, 0.122], 0.018, obsidian, coral)
   // Deep stainless utility sink apron, folded blue-and-gold towel, sparkling aqua stream, suds & coral soap pump!
-  block(-2.60,.697,.264,1.417,.319,.578,graph,silver,.04)
-  block(-2.27,.719,-.052,.236,.404,.048,royal,sky,.033)
-  block(-2.27,.588,-.081,.234,.045,.009,gold,lemon)
-  for(const x of [-3.23,-1.968])block(x,.259,.017,.048,.593,.061,graph,silver)
-  block(-2.6,.907,.256,.803,.012,.339,teal,mint)
-  line([[-2.6,.889,.472],[-2.6,1.483,.472],[-2.6,1.591,.381],[-2.6,1.591,.274],[-2.6,1.481,.185]],.028,copper,brass)
-  for(const s of [-1,0,1])bar([-2.6+s*.011,1.243,.19],[-2.6+s*.054,.914,.191],.008,ice,aqua,.019)
-  for(let i=0;i<12;i++)orb(-2.6+.15*cos(i*2.41),.912+.028*(i%3),.209+.088*sin(i),.025,.023,.022,aqua,ice,5)
+  block(-2.6, 0.697, 0.264, 1.417, 0.319, 0.578, graph, silver, 0.04)
+  block(-2.27, 0.719, -0.052, 0.236, 0.404, 0.048, royal, sky, 0.033)
+  block(-2.27, 0.588, -0.081, 0.234, 0.045, 0.009, gold, lemon)
+  for (const x of [-3.23, -1.968]) block(x, 0.259, 0.017, 0.048, 0.593, 0.061, graph, silver)
+  block(-2.6, 0.907, 0.256, 0.803, 0.012, 0.339, teal, mint)
+  line([[-2.6, 0.889, 0.472], [-2.6, 1.483, 0.472], [-2.6, 1.591, 0.381], [-2.6, 1.591, 0.274], [-2.6, 1.481, 0.185]], 0.028, copper, brass)
+  for (const s of [-1, 0, 1]) bar([-2.6 + s * 0.011, 1.243, 0.19], [-2.6 + s * 0.054, 0.914, 0.191], 0.008, ice, aqua, 0.019)
+  for (let i = 0; i < 12; i++)
+    orb(-2.6 + 0.15 * cos(i * 2.41), 0.912 + 0.028 * (i % 3), 0.209 + 0.088 * sin(i), 0.025, 0.023, 0.022, aqua, ice, 5)
   // Cute faceted coral-pink soap pump dispenser on left rim of stainless sink
-  spin(-3.12,.905,.16,[[0,.048,crimson],[.02,.054,pink],[.12,.052,'#ff8fab'],[.14,.024,milk],[.18,.018,silver]],8)
-  bar([-3.12,1.08,.16],[-3.06,1.08,.16],.012,milk,silver)
-  block(-2.83,-.032,-.237,.753,.005,.192,navy)
-  for(let i=0;i<12;i++)block(-3.174+i*.062,-.027,-.237,.022,.004,.157,steel)
+  spin(
+    -3.12,
+    0.905,
+    0.16,
+    [[0, 0.048, crimson], [0.02, 0.054, pink], [0.12, 0.052, '#ff8fab'], [0.14, 0.024, milk], [0.18, 0.018, silver]],
+    8,
+  )
+  bar([-3.12, 1.08, 0.16], [-3.06, 1.08, 0.16], 0.012, milk, silver)
+  block(-2.83, -0.032, -0.237, 0.753, 0.005, 0.192, navy)
+  for (let i = 0; i < 12; i++) block(-3.174 + i * 0.062, -0.027, -0.237, 0.022, 0.004, 0.157, steel)
   // Wringer jaws snapped accurately onto art-crew.mjs's yellow mop bucket (-1.637, -0.639)
-  block(-1.637,.545,-.639,.315,.046,.382,gold,lemon,.012)
-  for(const x of [-1.71,-1.564])disk(x,.612,-.645,.044,.292,navy,steel,2)
+  block(-1.637, 0.545, -0.639, 0.315, 0.046, 0.382, gold, lemon, 0.012)
+  for (const x of [-1.71, -1.564]) disk(x, 0.612, -0.645, 0.044, 0.292, navy, steel, 2)
   // Organized framed dark-indigo pegboard with brass drip ledge, coiled hose reel, mops, squeegee, broom & star wheel
-  block(-.94,1.62,.528,1.88,1.58,.038,obsidian,navy,.06)
-  block(-.94,2.45,.425,1.94,.078,.205,obsidian,brass,.018)
-  block(-.94,.86,.455,1.86,.055,.15,navy,steel,.014)
-  for(const [z,r,c] of [[.38,.308,navy],[.265,.274,aqua],[.172,.252,gold],[.128,.118,brass],[.066,.07,obsidian]])disk(-1.58,2.08,z,r,.096,c,c,2,12)
-  line([[-1.535,2.06,.008],[-1.645,1.55,.05],[-1.38,1.34,.072],[-1.24,1.46,.08],[-1.30,2.05,.275]],.023,obsidian,graph)
-  for(const x of [-1.14,-.82,-.46,-.16]){
-   disk(x,2.34,.35,.054,.145,gold,navy,2)
-   line([[x,2.36,.225],[x+.042,2.23,.225],[x-.028,x<-.95?.99:x<-.65?1.18:1.78,.225]],.021,silver,gold)
+  block(-0.94, 1.62, 0.528, 1.88, 1.58, 0.038, obsidian, navy, 0.06)
+  block(-0.94, 2.45, 0.425, 1.94, 0.078, 0.205, obsidian, brass, 0.018)
+  block(-0.94, 0.86, 0.455, 1.86, 0.055, 0.15, navy, steel, 0.014)
+  for (const [z, r, c] of [[0.38, 0.308, navy], [0.265, 0.274, aqua], [0.172, 0.252, gold], [0.128, 0.118, brass], [0.066, 0.07, obsidian]])
+    disk(-1.58, 2.08, z, r, 0.096, c, c, 2, 12)
+  line(
+    [[-1.535, 2.06, 0.008], [-1.645, 1.55, 0.05], [-1.38, 1.34, 0.072], [-1.24, 1.46, 0.08], [-1.3, 2.05, 0.275]],
+    0.023,
+    obsidian,
+    graph,
+  )
+  for (const x of [-1.14, -0.82, -0.46, -0.16]) {
+    disk(x, 2.34, 0.35, 0.054, 0.145, gold, navy, 2)
+    line([[x, 2.36, 0.225], [x + 0.042, 2.23, 0.225], [x - 0.028, x < -0.95 ? 0.99 : x < -0.65 ? 1.18 : 1.78, 0.225]], 0.021, silver, gold)
   }
   // Twisted ivory rope mop
-  for(let i=0;i<9;i++)bar([-1.17+.055*cos(i),1.28,.232+.04*sin(i)],[-1.16+.12*sin(i*4),.89+.026*sin(i),.23+.10*cos(i*4)],.019,silver,milk,.026)
+  for (let i = 0; i < 9; i++)
+    bar(
+      [-1.17 + 0.055 * cos(i), 1.28, 0.232 + 0.04 * sin(i)],
+      [-1.16 + 0.12 * sin(i * 4), 0.89 + 0.026 * sin(i), 0.23 + 0.1 * cos(i * 4)],
+      0.019,
+      silver,
+      milk,
+      0.026,
+    )
   // Colorful angled bristle broom on peg 2
-  block(-.85,1.22,.222,.28,.075,.07,obsidian,gold,.015)
-  for(let i=0;i<7;i++)bar([-.96+i*.036,1.18,.222],[-.98+i*.042,.95,.222],.018,i%2?coral:gold,i%2?pink:lemon,.022)
+  block(-0.85, 1.22, 0.222, 0.28, 0.075, 0.07, obsidian, gold, 0.015)
+  for (let i = 0; i < 7; i++)
+    bar([-0.96 + i * 0.036, 1.18, 0.222], [-0.98 + i * 0.042, 0.95, 0.222], 0.018, i % 2 ? coral : gold, i % 2 ? pink : lemon, 0.022)
   // Broad yellow split-blade squeegee on peg 3
-  block(-.48,1.76,.22,.36,.078,.078,steel,gold,.015)
-  for(const s of S)block(-.48+s*.092,1.692,.22,.168,.065,.058,obsidian,lilac)
+  block(-0.48, 1.76, 0.22, 0.36, 0.078, 0.078, steel, gold, 0.015)
+  for (const s of S) block(-0.48 + s * 0.092, 1.692, 0.22, 0.168, 0.065, 0.058, obsidian, lilac)
   // Turquoise star-cut scouring wheel on peg 4
-  for(let i=0;i<8;i++)bar([-.18,1.675,.236],[-.18+.162*cos(i*tau/8),1.675+.162*sin(i*tau/8),.235],.026,teal,mint,.042)
-  disk(-.18,1.675,.208,.082,.088,brass,obsidian,2)
+  for (let i = 0; i < 8; i++)
+    bar([-0.18, 1.675, 0.236], [-0.18 + 0.162 * cos((i * tau) / 8), 1.675 + 0.162 * sin((i * tau) / 8), 0.235], 0.026, teal, mint, 0.042)
+  disk(-0.18, 1.675, 0.208, 0.082, 0.088, brass, obsidian, 2)
   // Vented dry cubby column beside lockers (cleanly below RH access panel): folded coral/mint cloths + 2 spare rotary brush pads!
-  block(.09,1.22,.43,.30,1.56,.26,obsidian,navy,.025)
-  for(const sy of [.52,.98,1.44,1.74,1.98])block(.09,sy,.38,.28,.026,.22,steel,silver)
-  for(let i=0;i<2;i++){
-   block(.09,1.81+i*.06,.34,.22,.048,.16,coral,'#ff9a76',.015)
-   block(.09,1.51+i*.06,.34,.22,.048,.16,teal,mint,.015)
+  block(0.09, 1.22, 0.43, 0.3, 1.56, 0.26, obsidian, navy, 0.025)
+  for (const sy of [0.52, 0.98, 1.44, 1.74, 1.98]) block(0.09, sy, 0.38, 0.28, 0.026, 0.22, steel, silver)
+  for (let i = 0; i < 2; i++) {
+    block(0.09, 1.81 + i * 0.06, 0.34, 0.22, 0.048, 0.16, coral, '#ff9a76', 0.015)
+    block(0.09, 1.51 + i * 0.06, 0.34, 0.22, 0.048, 0.16, teal, mint, 0.015)
   }
-  for(const [py,c,C] of [[1.21,teal,mint],[.75,silver,milk]]){
-   disk(.09,py,.34,.18,.085,c,C,2,12)
-   disk(.09,py,.295,.058,.02,obsidian,brass,2,8)
+  for (const [py, c, C] of [[1.21, teal, mint], [0.75, silver, milk]]) {
+    disk(0.09, py, 0.34, 0.18, 0.085, c, C, 2, 12)
+    disk(0.09, py, 0.295, 0.058, 0.02, obsidian, brass, 2, 8)
   }
   // Two arched dry-store lockers below RH access panel with trefoil brass latches
-  for(const x of [.48,.976]){
-   block(x,1.065,.442,.477,1.793,.211,graph,'#edb597',.104)
-   for(let i=0;i<3;i++){
-    block(x,.521+i*.064,.328,.212,.029,.018,obsidian,steel)
-    disk(x+.056*cos(i*tau/3),1.161+.056*sin(i*tau/3),.299,.053,.041,brass,milk,2,6)
-   }
-   disk(x,1.161,.277,.041,.027,navy,obsidian,2)
+  for (const x of [0.48, 0.976]) {
+    block(x, 1.065, 0.442, 0.477, 1.793, 0.211, graph, '#edb597', 0.104)
+    for (let i = 0; i < 3; i++) {
+      block(x, 0.521 + i * 0.064, 0.328, 0.212, 0.029, 0.018, obsidian, steel)
+      disk(x + 0.056 * cos((i * tau) / 3), 1.161 + 0.056 * sin((i * tau) / 3), 0.299, 0.053, 0.041, brass, milk, 2, 6)
+    }
+    disk(x, 1.161, 0.277, 0.041, 0.027, navy, obsidian, 2)
   }
   // Top detergent shelf — stops cleanly at lx=+0.12 (100% clear of RH access panel & duct!)
   // 8 glowing magenta, lime-green, cyan & violet detergent jugs/sprayers with distinct handles & emblems.
-  block(-1.03,2.64,.335,2.30,.092,.43,obsidian,silver,.03)
-  for(let i=0;i<8;i++){
-   const x=-2.02+i*.282,t=i<2?0:i<5?1:i<7?2:3
-   const c=[plum,'#4d8c0a',navy,teal][t],C=[pink,'#daff42',lilac,mint][t]
-   const h=[.315,.275,.415,.365][t],y=2.69+h
-   block(x,2.69+h*.5,.285,.226,h,.205,c,C,.044)
-   disk(x-.04,y+.04,.285,.058,.098,C,c)
-   if(t===0)line([[x-.054,y+.018,.285],[x+.095,y+.058,.285],[x+.098,y-.168,.285]],.024,pink,'#ff8fab')
-   if(t===1)line([[x-.04,y,.285],[x-.052,y+.122,.285],[x-.136,y+.178,.285]],.034,lemon,milk)
-   if(t>=2)glint(x,y-.19,.168,.066)
-   else for(let j=0;j<(t?1:3);j++)disk(x+.042*sin(j*tau/3),y-.155+.035*cos(j*tau/3),.172,t?.044:.021,.016,milk,ice,2,6)
+  block(-1.03, 2.64, 0.335, 2.3, 0.092, 0.43, obsidian, silver, 0.03)
+  for (let i = 0; i < 8; i++) {
+    const x = -2.02 + i * 0.282,
+      t = i < 2 ? 0 : i < 5 ? 1 : i < 7 ? 2 : 3
+    const c = [plum, '#4d8c0a', navy, teal][t],
+      C = [pink, '#daff42', lilac, mint][t]
+    const h = [0.315, 0.275, 0.415, 0.365][t],
+      y = 2.69 + h
+    block(x, 2.69 + h * 0.5, 0.285, 0.226, h, 0.205, c, C, 0.044)
+    disk(x - 0.04, y + 0.04, 0.285, 0.058, 0.098, C, c)
+    if (t === 0)
+      line([[x - 0.054, y + 0.018, 0.285], [x + 0.095, y + 0.058, 0.285], [x + 0.098, y - 0.168, 0.285]], 0.024, pink, '#ff8fab')
+    if (t === 1)
+      line([[x - 0.04, y, 0.285], [x - 0.052, y + 0.122, 0.285], [x - 0.136, y + 0.178, 0.285]], 0.034, lemon, milk)
+    if (t >= 2) glint(x, y - 0.19, 0.168, 0.066)
+    else
+      for (let j = 0; j < (t ? 1 : 3); j++)
+        disk(x + 0.042 * sin((j * tau) / 3), y - 0.155 + 0.035 * cos((j * tau) / 3), 0.172, t ? 0.044 : 0.021, 0.016, milk, ice, 2, 6)
   }
 }

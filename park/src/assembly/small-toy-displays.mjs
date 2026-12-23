@@ -10,14 +10,14 @@ import {buildCloudStack} from '../lands/orchard-trail/pop-ops-cloud-stack.mjs'
 import {buildRockDrop} from '../lands/switchyard/pop-ops-rock-drop.mjs'
 import {buildOddbeanPanel} from '../lands/diggings/oddbean-letter-panel.mjs'
 
-export function buildSmallToyDisplays(){
- const kit=createDisplayKit()
- buildNightcrawlerClub(kit)
- buildPeppermoonCharms(kit)
- buildArchwaysRoller(kit)
- buildDoodlevoltCase(kit)
- buildGhoulPatrol(kit)
- buildCloudStack(kit)
- buildRockDrop(kit)
- buildOddbeanPanel(kit)
+export function buildSmallToyDisplays() {
+  const kit = createDisplayKit()
+  buildNightcrawlerClub(kit)
+  buildPeppermoonCharms(kit)
+  buildArchwaysRoller(kit)
+  buildDoodlevoltCase(kit)
+  buildGhoulPatrol(kit)
+  buildCloudStack(kit)
+  buildRockDrop(kit)
+  buildOddbeanPanel(kit)
 }

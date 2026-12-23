@@ -11,7 +11,18 @@ import {crewFurniture} from './station-furniture/crew.mjs'
 import {underFurniture} from './station-furniture/under.mjs'
 import {LANDS} from '../core/lands.mjs'
 
-const F={tide:tideFurniture,star:starFurniture,pipe:pipeFurniture,dig:digFurniture,yard:yardFurniture,crew:crewFurniture,under:underFurniture}
-const PARTS=['bin','bin1','bench','perch','lamp','pendant','sconce','planter','tree','rail','railpost','queue','stall']
-const HUNG=new Set(['pendant','sconce'])
-for(const k in F){const fam=F[k](LANDS[k]);for(const p of PARTS)define(p+'_'+k,b=>fam[p](b),HUNG.has(p)?{ground:false}:{})}
+const F = {
+  tide: tideFurniture,
+  star: starFurniture,
+  pipe: pipeFurniture,
+  dig: digFurniture,
+  yard: yardFurniture,
+  crew: crewFurniture,
+  under: underFurniture,
+}
+const PARTS = ['bin', 'bin1', 'bench', 'perch', 'lamp', 'pendant', 'sconce', 'planter', 'tree', 'rail', 'railpost', 'queue', 'stall']
+const HUNG = new Set(['pendant', 'sconce'])
+for (const k in F) {
+  const fam = F[k](LANDS[k])
+  for (const p of PARTS) define(p + '_' + k, b => fam[p](b), HUNG.has(p) ? {ground: false} : {})
+}

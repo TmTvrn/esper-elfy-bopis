@@ -3,11 +3,12 @@
 import * as T from 'three'
 
 /** the middle of the spring, on the plan */
-export const CX=0,CZ=28
+export const CX = 0,
+  CZ = 28
 /** x: how far the wave has run in metres, y: its strength, z: seconds for the web of light. */
-export const tide={uTide:{value:new T.Vector3(-1,0,0)}}
+export const tide = {uTide: {value: new T.Vector3(-1, 0, 0)}}
 // A web of light like the one on the pool, but in all three directions, so walls and ceilings carry it too.
-export const TIDE=`
+export const TIDE = `
 uniform vec3 uTide;
 float web(vec3 p,float t){
  vec3 q=p*1.7;q+=.6*sin(q.yzx*1.15+vec3(t*.9,-t*.7,t*.8));q+=.35*sin(q.zxy*2.1+vec3(-t*.8,t*.6,t));

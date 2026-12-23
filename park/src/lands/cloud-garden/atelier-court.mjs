@@ -7,13 +7,13 @@ import {buildJewelBays} from './atelier-jewel-bays.mjs'
 import {buildWandDrum} from './atelier-wand-drum.mjs'
 import {buildCourtFloor} from './atelier-court-floor.mjs'
 
-export function buildAtelierCourt(floor){
- const kit=courtKit(floor)
- buildPinWall(kit)
- buildBroochCounter(kit)
- buildCourtCanopy(kit)
- buildJewelBays(kit)
- buildWandDrum(kit)
- buildCourtFloor(kit)
- kit.finish()
+export function buildAtelierCourt(floor) {
+  const kit = courtKit(floor)
+  buildPinWall(kit)
+  buildBroochCounter(kit)
+  buildCourtCanopy(kit)
+  buildJewelBays(kit)
+  buildWandDrum(kit)
+  buildCourtFloor(kit)
+  kit.finish()
 }

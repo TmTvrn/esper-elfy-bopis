@@ -17,6 +17,23 @@ import {buildFirstAidRoom} from '../lands/star-post/first-aid-room.mjs'
 import {buildDriveUpGuestSide} from '../outdoors/drive-up-guests.mjs'
 import {buildGreenery} from '../building/greenery.mjs'
 import {buildGeodeGate} from '../outdoors/geode-gate.mjs'
-export function buildStationSouth(){
- buildKeelEntrance();buildPostOffice();buildSettlingRun();buildRoadFrontWindows();buildCareCourt();buildWayToCars();buildLagoonMural();buildFigureNamePlates();buildLostAndFound();buildSouthEastStairHall();buildPickupCounter();buildWaterGauges();buildCliffSpring();buildGeodeGate();buildFirstAidRoom();buildDriveUpGuestSide();buildGreenery()
+
+export function buildStationSouth() {
+  buildKeelEntrance()
+  buildPostOffice()
+  buildSettlingRun()
+  buildRoadFrontWindows()
+  buildCareCourt()
+  buildWayToCars()
+  buildLagoonMural()
+  buildFigureNamePlates()
+  buildLostAndFound()
+  buildSouthEastStairHall()
+  buildPickupCounter()
+  buildWaterGauges()
+  buildCliffSpring()
+  buildGeodeGate()
+  buildFirstAidRoom()
+  buildDriveUpGuestSide()
+  buildGreenery()
 }

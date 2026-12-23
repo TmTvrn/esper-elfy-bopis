@@ -7,13 +7,13 @@ import {buildTideBays} from './tide-way-bays.mjs'
 import {buildTideTugAndCrew} from './tide-way-crew.mjs'
 import {buildTideSurfaces} from './tide-way-surfaces.mjs'
 
-export function buildTideWayGallery(){
- const gallery=createTideWayKit()
- buildTideVault(gallery)
- buildTideFloor(gallery)
- buildTideBays(gallery)
- buildTideTugAndCrew(gallery)
- gallery.flush()
- buildTideSurfaces()
- ctx.group('shellB')
+export function buildTideWayGallery() {
+  const gallery = createTideWayKit()
+  buildTideVault(gallery)
+  buildTideFloor(gallery)
+  buildTideBays(gallery)
+  buildTideTugAndCrew(gallery)
+  gallery.flush()
+  buildTideSurfaces()
+  ctx.group('shellB')
 }

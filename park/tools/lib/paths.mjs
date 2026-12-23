@@ -2,7 +2,11 @@
 import {realpathSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
-export const PARK=fileURLToPath(new URL('../..',import.meta.url)),REPO=resolve(PARK,'..')
-export const MODULES=realpathSync(resolve(REPO,'game/node_modules'))          // vite and three come from the game
-export const threeFile=resolve(MODULES,'three/build/three.module.js')
-export const threeAlias=[{find:/^three$/,replacement:threeFile},{find:/^three\/addons\//,replacement:resolve(MODULES,'three/examples/jsm')+'/'}]
+export const PARK = fileURLToPath(new URL('../..', import.meta.url)),
+  REPO = resolve(PARK, '..')
+export const MODULES = realpathSync(resolve(REPO, 'game/node_modules')) // vite and three come from the game
+export const threeFile = resolve(MODULES, 'three/build/three.module.js')
+export const threeAlias = [
+  {find: /^three$/, replacement: threeFile},
+  {find: /^three\/addons\//, replacement: resolve(MODULES, 'three/examples/jsm') + '/'},
+]

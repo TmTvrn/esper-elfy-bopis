@@ -1,5 +1,5 @@
 // The prompt at the foot of the screen, and the card that says what happened.
-const CSS=`#touch{position:fixed;left:50%;bottom:134px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,420px);pointer-events:none;z-index:6;font:600 14px system-ui,sans-serif;color:#fff8e8;text-align:center}
+const CSS = `#touch{position:fixed;left:50%;bottom:134px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,420px);pointer-events:none;z-index:6;font:600 14px system-ui,sans-serif;color:#fff8e8;text-align:center}
 #touch button,#touch .say{pointer-events:auto;background:#142039ee;border:1px solid #fff5;border-radius:10px;color:inherit;font:inherit}
 #touch button{display:flex;align-items:center;gap:9px;padding:9px 14px;cursor:pointer;touch-action:none;user-select:none}
 #touch button:hover{background:#304561}#touch button:focus-visible{outline:3px solid #ffda85;outline-offset:2px}
@@ -7,22 +7,39 @@ const CSS=`#touch{position:fixed;left:50%;bottom:134px;transform:translateX(-50%
 #touch .say{padding:8px 14px;font-weight:500}#touch .say b{font:bold 16px Georgia,serif;display:block;letter-spacing:0}#touch [hidden]{display:none}
 body.working #touch{bottom:230px}body.clean #touch{bottom:24px}body.paused #touch{display:none}`
 
-export function createTouchPrompt(){
- const style=document.createElement('style');style.textContent=CSS;document.head.append(style)
- const root=document.createElement('div');root.id='touch'
- root.innerHTML='<div class="say" role="status" hidden></div><button type="button" hidden><kbd>E</kbd><span></span></button>'
- document.body.append(root)
- const say=root.firstChild,btn=root.lastChild,text=btn.lastChild
- let sayUntil=0
- function prompt(label){
-   btn.hidden=!label
-   if(label&&text.textContent!==label)text.textContent=label
- }
- function card(title,words,secs=4){
-   say.textContent='';const b=document.createElement('b');b.textContent=title;say.append(b,words);say.hidden=false;sayUntil=performance.now()+secs*1000
- }
- const hideCard=()=>{say.hidden=true}
- /** Takes the card away once it has been read. */
- const tidy=now=>{if(sayUntil&&now>sayUntil){say.hidden=true;sayUntil=0}}
- return {button:btn,prompt,card,hideCard,tidy}
+export function createTouchPrompt() {
+  const style = document.createElement('style')
+  style.textContent = CSS
+  document.head.append(style)
+  const root = document.createElement('div')
+  root.id = 'touch'
+  root.innerHTML = '<div class="say" role="status" hidden></div><button type="button" hidden><kbd>E</kbd><span></span></button>'
+  document.body.append(root)
+  const say = root.firstChild,
+    btn = root.lastChild,
+    text = btn.lastChild
+  let sayUntil = 0
+  function prompt(label) {
+    btn.hidden = !label
+    if (label && text.textContent !== label) text.textContent = label
+  }
+  function card(title, words, secs = 4) {
+    say.textContent = ''
+    const b = document.createElement('b')
+    b.textContent = title
+    say.append(b, words)
+    say.hidden = false
+    sayUntil = performance.now() + secs * 1000
+  }
+  const hideCard = () => {
+    say.hidden = true
+  }
+  /** Takes the card away once it has been read. */
+  const tidy = now => {
+    if (sayUntil && now > sayUntil) {
+      say.hidden = true
+      sayUntil = 0
+    }
+  }
+  return {button: btn, prompt, card, hideCard, tidy}
 }

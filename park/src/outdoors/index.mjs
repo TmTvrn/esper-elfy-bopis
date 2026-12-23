@@ -17,20 +17,21 @@ import {buildSpiralGarden} from './spiral-garden.mjs'
 import {buildGardenPaths} from './garden-paths.mjs'
 import './landscape-kit.mjs'
 import './story-props.mjs'
-export function buildOutdoors(){
- buildMountain()
- buildCliffRooms()
- buildYardScreen()
- buildSmellPosts()
- buildRoofs()
- buildRailStation()
- buildCarPark()
- buildBuildingFront()
- buildSpiralGarden()
- buildGardenPaths()
- buildShore()
- buildLake()
- buildLakeLife()
- buildNightCircuitBeam()
- buildBayIslands()
+
+export function buildOutdoors() {
+  buildMountain()
+  buildCliffRooms()
+  buildYardScreen()
+  buildSmellPosts()
+  buildRoofs()
+  buildRailStation()
+  buildCarPark()
+  buildBuildingFront()
+  buildSpiralGarden()
+  buildGardenPaths()
+  buildShore()
+  buildLake()
+  buildLakeLife()
+  buildNightCircuitBeam()
+  buildBayIslands()
 }

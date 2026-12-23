@@ -4,11 +4,13 @@ import {buildCharmRow} from '../lands/cloud-garden/charm-row.mjs'
 import {buildScentRow} from '../lands/cloud-garden/scent-row.mjs'
 import {buildMondomoldIsland} from '../lands/pipe-row/mondomold-island.mjs'
 import {buildSplitGrinsLogo} from '../lands/grin/split-grins-logo.mjs'
-export function buildCurioDisplays(){
- useDisplayGroup('curio2')
- buildCharmRow();buildScentRow()
- useDisplayGroup('curio0')
- buildMondomoldIsland()
- useDisplayGroup('curio1')
- buildSplitGrinsLogo()
+
+export function buildCurioDisplays() {
+  useDisplayGroup('curio2')
+  buildCharmRow()
+  buildScentRow()
+  useDisplayGroup('curio0')
+  buildMondomoldIsland()
+  useDisplayGroup('curio1')
+  buildSplitGrinsLogo()
 }

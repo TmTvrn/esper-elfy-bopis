@@ -62,7 +62,7 @@ import {buildTheatre} from '../lands/grin/theatre.mjs'
 import {buildSluiceHall} from '../lands/pipe-row/sluice-hall.mjs'
 import {buildStreets} from '../building/streets.mjs'
 import {buildHallOfFriends} from '../lands/collectors-quarter/hall-of-friends.mjs'
-import '../outdoors/landscape-kit.mjs'   // these two only add shapes that the plan places by name
+import '../outdoors/landscape-kit.mjs' // these two only add shapes that the plan places by name
 import '../outdoors/geode-gate.mjs'
 import {buildStationSouth} from './station-south.mjs'
 import {buildStationNorth} from './station-north.mjs'
@@ -75,23 +75,107 @@ import {paintSky} from '../render/sky.mjs'
 import {buildSpring} from '../building/spring.mjs'
 import {buildSite} from '../building/site.mjs'
 import {buildStructure} from '../building/structure.mjs'
-import {ctx,V} from '../core/scene-context.mjs'
+import {ctx, V} from '../core/scene-context.mjs'
 
 // The two halls are drawn from their own corner and seen in a mirror.
-const hall=(key,pos,make)=>()=>{const g=ctx.group(key);g.position.copy(V(...pos));g.scale.z=-1;make(g)}
+const hall = (key, pos, make) => () => {
+  const g = ctx.group(key)
+  g.position.copy(V(...pos))
+  g.scale.z = -1
+  make(g)
+}
 
 // say: what the loading bar shows. present: drawn straight in the present plan, not carried there from the modelled one.
 // keyless: these draw without a key.
-export const PHASES=[
- {say:'Raising the mountain and the station',steps:{site:buildSite,structure:buildStructure,spring:buildSpring,arrival:buildFrontWalk,skyCoach:buildFrontExpress,treeStation:buildOrchardStation}},
- {keyless:true,steps:{sky:()=>paintSky(buildHorizon())}},
- {say:'Building the theatre',keyless:true,steps:{audienceG:hall('audienceG',[-30,1.5,60],buildTheatre),sluice0:hall('sluice0',[-34,0,18],buildSluiceHall)}},
- {say:'Furnishing the rooms',steps:{
-   fit:buildFittings,basin:buildFreightBasin,dock:buildFreightDock,tanglefin:buildTanglefin,underway:buildUnderwayStreets,crew:buildCampusRooms,crewfit:buildWorkingRooms,artCrew:buildForkliftsAndScrubbers,artParking:buildGuestLot,artGarden:buildGardenDisplays,artProducts:buildPantryRow,artBurger:buildSkyCanteen,artJewelry:buildPinSpinner,artSnacks:buildPantrySnacks,artOutdoor:buildTrailCamp,artCast:buildTheatreCast,artGoo:buildGooSluice,
-   artCurio:buildCurioDisplays,artSound:buildSoundDisplays,artWorkshop:buildBoltCrewWorkshop,artVehicles:buildVehicleDisplays,artGarden2:buildLampStudioAndBonsai,artStaff2:buildAccessPanelsAndFloorCare,artLandscape:buildDriftingTerrace,artJewelry2:buildJewelryCounter,artLogos:buildBrandLogos,artWater:buildWaterPlayCorner,artWands:buildWandsAndCurios,artCloud:buildCloudRoom,artSkyway:buildSkywayRacerLoop,artClock:buildClockGarden,
-   artStarpost:buildCapsuleWall,artToys3:buildSmallToyDisplays,artLagoon:buildLittleLagoon,artMidway:buildClockworkQuintet,artVolcano:buildEmberPeak,artArt3:buildInkDisplays,artToys4:buildLargeToyDisplays,artCandy:buildSugarComets,artCave:buildUnderstoneTunnel,bohlook:buildCrewSignsAndNight,
-   backstage:buildStageCrossover,sniffle:buildSniffleCabinet,crewFeast:buildFreeKitchenDining,shiftBriefing:buildBriefingRoomHandover,stockControl:buildStockControlDressing,canopyDining:buildCanopyDining,arrivalDock:buildFerryLanding,seedCourt:buildSeedCourt,brightBypass:buildGrinStairFront,tideWay:buildTideWayGallery,scenicTrim:buildScenicTrim,worldSurfaces:buildFittedFabrics,nightRig:buildNightLights,
- }},
- {say:'Laying out the lands and streets',present:true,steps:{landFront:buildStationSouth,landNorth:buildStationNorth,landLoop:buildLoopLevel,landAttic:buildAttic,landCrew:buildCrewLevel,landOut:buildOutdoors,washrooms:buildWashroomWalls}},
- {steps:{streets:()=>buildStreets({gallery:buildHallOfFriends})}},   // last: the streets close the kit's instancing
+export const PHASES = [
+  {
+    say: 'Raising the mountain and the station',
+    steps: {
+      site: buildSite,
+      structure: buildStructure,
+      spring: buildSpring,
+      arrival: buildFrontWalk,
+      skyCoach: buildFrontExpress,
+      treeStation: buildOrchardStation,
+    },
+  },
+  {keyless: true, steps: {sky: () => paintSky(buildHorizon())}},
+  {
+    say: 'Building the theatre',
+    keyless: true,
+    steps: {audienceG: hall('audienceG', [-30, 1.5, 60], buildTheatre), sluice0: hall('sluice0', [-34, 0, 18], buildSluiceHall)},
+  },
+  {
+    say: 'Furnishing the rooms',
+    steps: {
+      fit: buildFittings,
+      basin: buildFreightBasin,
+      dock: buildFreightDock,
+      tanglefin: buildTanglefin,
+      underway: buildUnderwayStreets,
+      crew: buildCampusRooms,
+      crewfit: buildWorkingRooms,
+      artCrew: buildForkliftsAndScrubbers,
+      artParking: buildGuestLot,
+      artGarden: buildGardenDisplays,
+      artProducts: buildPantryRow,
+      artBurger: buildSkyCanteen,
+      artJewelry: buildPinSpinner,
+      artSnacks: buildPantrySnacks,
+      artOutdoor: buildTrailCamp,
+      artCast: buildTheatreCast,
+      artGoo: buildGooSluice,
+      artCurio: buildCurioDisplays,
+      artSound: buildSoundDisplays,
+      artWorkshop: buildBoltCrewWorkshop,
+      artVehicles: buildVehicleDisplays,
+      artGarden2: buildLampStudioAndBonsai,
+      artStaff2: buildAccessPanelsAndFloorCare,
+      artLandscape: buildDriftingTerrace,
+      artJewelry2: buildJewelryCounter,
+      artLogos: buildBrandLogos,
+      artWater: buildWaterPlayCorner,
+      artWands: buildWandsAndCurios,
+      artCloud: buildCloudRoom,
+      artSkyway: buildSkywayRacerLoop,
+      artClock: buildClockGarden,
+      artStarpost: buildCapsuleWall,
+      artToys3: buildSmallToyDisplays,
+      artLagoon: buildLittleLagoon,
+      artMidway: buildClockworkQuintet,
+      artVolcano: buildEmberPeak,
+      artArt3: buildInkDisplays,
+      artToys4: buildLargeToyDisplays,
+      artCandy: buildSugarComets,
+      artCave: buildUnderstoneTunnel,
+      bohlook: buildCrewSignsAndNight,
+      backstage: buildStageCrossover,
+      sniffle: buildSniffleCabinet,
+      crewFeast: buildFreeKitchenDining,
+      shiftBriefing: buildBriefingRoomHandover,
+      stockControl: buildStockControlDressing,
+      canopyDining: buildCanopyDining,
+      arrivalDock: buildFerryLanding,
+      seedCourt: buildSeedCourt,
+      brightBypass: buildGrinStairFront,
+      tideWay: buildTideWayGallery,
+      scenicTrim: buildScenicTrim,
+      worldSurfaces: buildFittedFabrics,
+      nightRig: buildNightLights,
+    },
+  },
+  {
+    say: 'Laying out the lands and streets',
+    present: true,
+    steps: {
+      landFront: buildStationSouth,
+      landNorth: buildStationNorth,
+      landLoop: buildLoopLevel,
+      landAttic: buildAttic,
+      landCrew: buildCrewLevel,
+      landOut: buildOutdoors,
+      washrooms: buildWashroomWalls,
+    },
+  },
+  {steps: {streets: () => buildStreets({gallery: buildHallOfFriends})}}, // last: the streets close the kit's instancing
 ]

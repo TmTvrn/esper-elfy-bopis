@@ -15,6 +15,21 @@ import {buildYardWallReliefs} from '../lands/switchyard/yard-wall-reliefs.mjs'
 import {buildSignalBridge} from '../lands/switchyard/signal-bridge.mjs'
 import {buildSurveyWall} from '../lands/diggings/survey-wall.mjs'
 import {buildSignalKeeper} from '../lands/switchyard/signal-keeper.mjs'
-export function buildStationNorth(){
- buildShopInteriorLinings();buildCanyonHall();buildTurntableCourt();buildSleepingMech();buildPrintShop();buildGameRoom();buildEastGate();buildSoftPlay();buildCanyonCorners();buildWheelBenchAndDepartures();buildYardWallReliefs();buildSignalBridge();buildSurveyWall();buildSignalKeeper();buildStationNorthTideActs()
+
+export function buildStationNorth() {
+  buildShopInteriorLinings()
+  buildCanyonHall()
+  buildTurntableCourt()
+  buildSleepingMech()
+  buildPrintShop()
+  buildGameRoom()
+  buildEastGate()
+  buildSoftPlay()
+  buildCanyonCorners()
+  buildWheelBenchAndDepartures()
+  buildYardWallReliefs()
+  buildSignalBridge()
+  buildSurveyWall()
+  buildSignalKeeper()
+  buildStationNorthTideActs()
 }

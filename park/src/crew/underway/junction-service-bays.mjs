@@ -1,180 +1,219 @@
 // The two service bays of the Spine Street junction: a parked tugger train with its driver on the left, the floor scrubber,
 // its technician, a small helper bot and the charge dock on the right.
-import {STEEL,COOL,CREAM} from './sectors-and-lanes.mjs'
-import {cos,sin} from '../../core/scene-context.mjs'
+import {STEEL, COOL, CREAM} from './sectors-and-lanes.mjs'
+import {cos, sin} from '../../core/scene-context.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
 
-export function buildServiceBays(kit){
- const {dark,iron,blue,cobalt,gold,hot,aqua,milk,shade,tau,local,head}=kit
- // 4) LEFT TUGGER TRAIN, COLORFUL FREIGHT CARTS & CHEERFUL ALIEN DRIVER
- //    Tucked cleanly inside dedicated charging bay x in [-47.4, -45.6], z in [30.6, 36.2] (100% clear of tugger lane!)
- {
-   const x=-46.12,z=33.10
-   const {box,panel,oct,rod,disc,cyl,front,pool,rect,gem}=local(x,z)
-   pool(0,.13,0,.74,1.12,'#0d0d25','#36394c')
-   const wheels=(h,v,r)=>{for(const s of [-1,1]){
-     rod([s*.34,h,v],[s*.545,h,v],r,dark,10)
-     rod([s*.545,h,v],[s*.56,h,v],r*.66,STEEL,8)
-     rod([s*.56,h,v],[s*.572,h,v],r*.38,cobalt,8)
-   }}
-   for(const v of [-.57,.52])wheels(.34,v,.22)
-   box(0,.44,0,.96,.24,1.62,iron)
-   // Sculpted beveled vermilion nose cowl & apron
-   panel(oct(0,.74,1.06,.56,.11),.89,.66,'#ff4a26',.10)
-   rect(0,.76,.895,.36,.16,cobalt)
-   rect(0,.76,.90,.22,.10,gold)
-   // Chunky hazard-striped front bumper
-   panel(oct(0,.445,1.16,.235,.042),.97,.22,iron,.06)
-   for(let i=0;i<4;i++){
-     const u=-.51+i*.255
-     front([[u,.36],[u+.14,.36],[u+.25,.53],[u+.11,.53]],.976,gold)
-   }
-   // Bright inset warm rectangular headlamps + side fenders + canopy posts
-   for(const s of [-1,1]){
-     panel(oct(.32*s,.765,.33,.24,.048),.925,.06,dark)
-     front(oct(.32*s,.765,.265,.18,.04),.930,milk)
-     front(oct(.32*s,.765,.16,.11,.025),.934,'#fff49e')
-     box(.485*s,.70,-.43,.11,.35,.74,'#ff522d')
-     box(.495*s,.52,0,.06,.06,1.45,gold)
-     for(const v of [-.71,.43]){
-       rod([s*.43,.54,v],[s*.43,1.97,v],.030,STEEL,6)
-       rod([s*.43,1.80,v],[s*.31,1.94,v],.020,gold,5)
-     }
-   }
-   // Driver seat, glowing cyan dash screen & faceted 10-segment steering wheel
-   box(0,.79,-.34,.72,.16,.62,iron);box(0,1.07,-.67,.66,.64,.11,iron)
-   rect(0,1.06,.24,.28,.16,aqua)
-   rod([0,.86,.38],[0,1.24,.15],.034,dark,6)
-   const sw=aroundCircle(10,t=>[.19*cos(t),1.24+.16*sin(t),.15-.06*sin(t)])
-   for(let i=0;i<10;i++)rod(sw[i],sw[(i+1)%10],.024,dark,5)
-   rod([-.18,1.24,.15],[.18,1.24,.15],.020,STEEL,5)
-   // Butter-yellow beveled roof canopy + glowing amber beacon
-   panel([[-.62,1.91],[.62,1.91],[.62,1.99],[.42,2.17],[-.42,2.17],[-.62,1.99]],.64,1.56,gold,.08)
-   cyl(0,2.18,-.14,.14,.08,dark,10);cyl(0,2.28,-.14,.12,.15,'#ff841d',8,.072)
-   gem(0,2.30,-.04,.065,milk,1.1)
-   // Two articulated freight wagons with colorful lidded totes, steel grab bars, mustard straps & toy/square decals
-   for(let i=0;i<2;i++){
-     const v=-1.45-i*1.15
-     pool(0,.13,v,.60,.58,dark,'#37384b')
-     for(const q of [-.33,.33])wheels(.265,v+q,.142)
-     box(0,.425,v,.98,.15,1.02,'#6b458a')
-     box(0,.41,v+.58,.10,.09,.31,STEEL)
-     for(let j=0;j<=i;j++){
-       const h=.705+.435*j,c=[['#19cbb9'],['#eb357c','#ff774b']][i][j]
-       box(0,h,v,.84,.38,.94,c);box(0,h+.19,v,.87,.075,.98,shade(c,.24))
-       for(const s of [-1,1]){
-         box(s*.45,h+.06,v,.055,.045,.42,STEEL)
-         box(s*.455,h,v+.28,.05,.415,.075,gold)
-         // Destination crate sticker: SPINE blue square + charming smiling green/pink toy icon
-         box(s*.43,h-.04,v-.26,.03,.21,.22,CREAM)
-         box(s*.45,h-.04,v-.26,.016,.145,.15,j===0&&i===0?'#4fe08c':blue)
-         box(s*.458,h-.02,v-.26,.01,.05,.09,j===0&&i===0?dark:COOL)
-       }
-     }
-   }
-   // Charging cable tucked cleanly from rear wagon to west charging post
-   rod([-.46,.62,-2.87],[-1.05,.74,-2.96],.034,aqua,6)
-   // Cheerful Lavender Alien Driver (peopleB) in cobalt jacket, gold patch & saffron lap belt
-   const f=local(x,z,0,'peopleB')
-   f.oval(.065,1.17,-.33,.295,.42,.22,blue,9)
-   f.disc(.20,1.24,-.11,.068,gold,8)
-   f.rod([-.15,1.37,-.21],[.26,.98,-.13],.048,gold,6)
-   for(const s of [-1,1]){
-     f.rod([s*.19+.06,1.27,-.30],[s*.20,1.22,.08],.095,cobalt,6,.070)
-     f.oval(s*.19,1.24,.145,.085,.075,.086,'#cf9bff',6)
-   }
-   head(f,.10,1.60,-.29,.27,'#c486ff',1,0)
- }
+export function buildServiceBays(kit) {
+  const {dark, iron, blue, cobalt, gold, hot, aqua, milk, shade, tau, local, head} = kit
+  // 4) LEFT TUGGER TRAIN, COLORFUL FREIGHT CARTS & CHEERFUL ALIEN DRIVER
+  //    Tucked cleanly inside dedicated charging bay x in [-47.4, -45.6], z in [30.6, 36.2] (100% clear of tugger lane!)
+  {
+    const x = -46.12,
+      z = 33.1
+    const {box, panel, oct, rod, disc, cyl, front, pool, rect, gem} = local(x, z)
+    pool(0, 0.13, 0, 0.74, 1.12, '#0d0d25', '#36394c')
+    const wheels = (h, v, r) => {
+      for (const s of [-1, 1]) {
+        rod([s * 0.34, h, v], [s * 0.545, h, v], r, dark, 10)
+        rod([s * 0.545, h, v], [s * 0.56, h, v], r * 0.66, STEEL, 8)
+        rod([s * 0.56, h, v], [s * 0.572, h, v], r * 0.38, cobalt, 8)
+      }
+    }
+    for (const v of [-0.57, 0.52]) wheels(0.34, v, 0.22)
+    box(0, 0.44, 0, 0.96, 0.24, 1.62, iron)
+    // Sculpted beveled vermilion nose cowl & apron
+    panel(oct(0, 0.74, 1.06, 0.56, 0.11), 0.89, 0.66, '#ff4a26', 0.1)
+    rect(0, 0.76, 0.895, 0.36, 0.16, cobalt)
+    rect(0, 0.76, 0.9, 0.22, 0.1, gold)
+    // Chunky hazard-striped front bumper
+    panel(oct(0, 0.445, 1.16, 0.235, 0.042), 0.97, 0.22, iron, 0.06)
+    for (let i = 0; i < 4; i++) {
+      const u = -0.51 + i * 0.255
+      front([[u, 0.36], [u + 0.14, 0.36], [u + 0.25, 0.53], [u + 0.11, 0.53]], 0.976, gold)
+    }
+    // Bright inset warm rectangular headlamps + side fenders + canopy posts
+    for (const s of [-1, 1]) {
+      panel(oct(0.32 * s, 0.765, 0.33, 0.24, 0.048), 0.925, 0.06, dark)
+      front(oct(0.32 * s, 0.765, 0.265, 0.18, 0.04), 0.93, milk)
+      front(oct(0.32 * s, 0.765, 0.16, 0.11, 0.025), 0.934, '#fff49e')
+      box(0.485 * s, 0.7, -0.43, 0.11, 0.35, 0.74, '#ff522d')
+      box(0.495 * s, 0.52, 0, 0.06, 0.06, 1.45, gold)
+      for (const v of [-0.71, 0.43]) {
+        rod([s * 0.43, 0.54, v], [s * 0.43, 1.97, v], 0.03, STEEL, 6)
+        rod([s * 0.43, 1.8, v], [s * 0.31, 1.94, v], 0.02, gold, 5)
+      }
+    }
+    // Driver seat, glowing cyan dash screen & faceted 10-segment steering wheel
+    box(0, 0.79, -0.34, 0.72, 0.16, 0.62, iron)
+    box(0, 1.07, -0.67, 0.66, 0.64, 0.11, iron)
+    rect(0, 1.06, 0.24, 0.28, 0.16, aqua)
+    rod([0, 0.86, 0.38], [0, 1.24, 0.15], 0.034, dark, 6)
+    const sw = aroundCircle(10, t => [0.19 * cos(t), 1.24 + 0.16 * sin(t), 0.15 - 0.06 * sin(t)])
+    for (let i = 0; i < 10; i++) rod(sw[i], sw[(i + 1) % 10], 0.024, dark, 5)
+    rod([-0.18, 1.24, 0.15], [0.18, 1.24, 0.15], 0.02, STEEL, 5)
+    // Butter-yellow beveled roof canopy + glowing amber beacon
+    panel([[-0.62, 1.91], [0.62, 1.91], [0.62, 1.99], [0.42, 2.17], [-0.42, 2.17], [-0.62, 1.99]], 0.64, 1.56, gold, 0.08)
+    cyl(0, 2.18, -0.14, 0.14, 0.08, dark, 10)
+    cyl(0, 2.28, -0.14, 0.12, 0.15, '#ff841d', 8, 0.072)
+    gem(0, 2.3, -0.04, 0.065, milk, 1.1)
+    // Two articulated freight wagons with colorful lidded totes, steel grab bars, mustard straps & toy/square decals
+    for (let i = 0; i < 2; i++) {
+      const v = -1.45 - i * 1.15
+      pool(0, 0.13, v, 0.6, 0.58, dark, '#37384b')
+      for (const q of [-0.33, 0.33]) wheels(0.265, v + q, 0.142)
+      box(0, 0.425, v, 0.98, 0.15, 1.02, '#6b458a')
+      box(0, 0.41, v + 0.58, 0.1, 0.09, 0.31, STEEL)
+      for (let j = 0; j <= i; j++) {
+        const h = 0.705 + 0.435 * j,
+          c = [['#19cbb9'], ['#eb357c', '#ff774b']][i][j]
+        box(0, h, v, 0.84, 0.38, 0.94, c)
+        box(0, h + 0.19, v, 0.87, 0.075, 0.98, shade(c, 0.24))
+        for (const s of [-1, 1]) {
+          box(s * 0.45, h + 0.06, v, 0.055, 0.045, 0.42, STEEL)
+          box(s * 0.455, h, v + 0.28, 0.05, 0.415, 0.075, gold)
+          // Destination crate sticker: SPINE blue square + charming smiling green/pink toy icon
+          box(s * 0.43, h - 0.04, v - 0.26, 0.03, 0.21, 0.22, CREAM)
+          box(s * 0.45, h - 0.04, v - 0.26, 0.016, 0.145, 0.15, j === 0 && i === 0 ? '#4fe08c' : blue)
+          box(s * 0.458, h - 0.02, v - 0.26, 0.01, 0.05, 0.09, j === 0 && i === 0 ? dark : COOL)
+        }
+      }
+    }
+    // Charging cable tucked cleanly from rear wagon to west charging post
+    rod([-0.46, 0.62, -2.87], [-1.05, 0.74, -2.96], 0.034, aqua, 6)
+    // Cheerful Lavender Alien Driver (peopleB) in cobalt jacket, gold patch & saffron lap belt
+    const f = local(x, z, 0, 'peopleB')
+    f.oval(0.065, 1.17, -0.33, 0.295, 0.42, 0.22, blue, 9)
+    f.disc(0.2, 1.24, -0.11, 0.068, gold, 8)
+    f.rod([-0.15, 1.37, -0.21], [0.26, 0.98, -0.13], 0.048, gold, 6)
+    for (const s of [-1, 1]) {
+      f.rod([s * 0.19 + 0.06, 1.27, -0.3], [s * 0.2, 1.22, 0.08], 0.095, cobalt, 6, 0.07)
+      f.oval(s * 0.19, 1.24, 0.145, 0.085, 0.075, 0.086, '#cf9bff', 6)
+    }
+    head(f, 0.1, 1.6, -0.29, 0.27, '#c486ff', 1, 0)
+  }
 
- // 5) RIGHT SERVICE BAY: SWEEPVOLT SV-42 FLOOR-SCRUBBER + MINT CREW TECHNICIAN
- //    + CUTE COMPACT YELLOW/NAVY COMPANION SERVICE BOT + WALL CHARGE DOCK
- {
-   const x=-36.95,z=24.03,a=-1.27
-   const {panel,rod,disc,rect,front,pool,tube,cyl,floor,box,gem}=local(x,z,a,'shellB',.083)
-   floor([[-1.32,-.72],[1.04,-.72],[1.04,.70],[-1.32,.70]],.008,'#474663')
-   for(const s of [-1,1])floor([[-1.32,s*.73],[1.06,s*.73],[1.06,s*.65],[-1.32,s*.65]],.011,gold)
-   // Clean-swept gleaming arc on the floor right in front of the yellow brush deck
-   pool(.62,.012,0,.76,.56,'#7a87a8','#474663',14)
-   pool(-.14,.014,0,1.18,.67,'#100d22','#474663')
-   // Chunky rear wheels with alloy rims
-   for(const s of [-1,1]){
-     rod([-.214,.226,s*.229],[-.214,.226,s*.408],.215,dark,10)
-     rod([-.214,.226,s*.408],[-.214,.226,s*.424],.148,'#8c92a4',10)
-     rod([-.214,.226,s*.424],[-.214,.226,s*.448],.096,gold,8)
-   }
-   // Revolving lemon-yellow bristle deck with 14 angled bristle tufts & steel splash hood
-   cyl(.54,.082,0,.47,.132,gold,16,.41)
-   for(let i=0;i<14;i++){
-     const ang=tau*i/14
-     rod([.54+.41*cos(ang),.14,.41*sin(ang)],[.54+.48*cos(ang+.08),.02,.48*sin(ang+.08)],.036,i%2?'#ffe44d':'#e6a818',5)
-   }
-   cyl(.54,.215,0,.425,.142,'#262c44',14,.395)
-   cyl(.54,.295,0,.34,.04,STEEL,12)
-   // Deep navy-graphite beveled humpback shell with bold yellow wraparound trim
-   panel([[-.425,.39],[.15,.294],[.755,.411],[.765,.625],[.625,.95],[.415,1.10],[-.235,1.175],[-.36,1.085]],.345,.69,'#3a4160',.105)
-   tube([[-.25,1.09,.355],[-.13,.66,.355],[.70,.51,.355]],.032,gold,6)
-   // Dual push handles, yellow grip sleeves & cyan battery charge bar
-   for(const s of [-1,1])tube([[-.25,1.06,s*.22],[-.47,1.24,s*.22],[-.65,1.24,s*.22]],.046,dark,6)
-   rod([-.64,1.24,-.25],[-.64,1.24,.25],.046,iron,8)
-   rod([-.64,1.24,-.21],[-.64,1.24,-.06],.052,gold,6)
-   rod([-.64,1.24,.06],[-.64,1.24,.21],.052,gold,6)
-   rect(-.45,1.21,.22,.16,.055,aqua)
-   // Ribbed black vacuum hose with collar rings
-   tube([[-.33,1.0,.31],[-.53,.82,.31],[-.63,.56,.31],[-.61,.35,.31],[-.43,.31,.31]],.054,dark,7)
-   for(let j=0;j<5;j++)disc(-.52-.022*j,.80-.064*j,.368,.040,'#636c82',6,.016)
-   // Nested silver & golden enamel SV badge
-   const sv=[[.253,.989],[.026,.989],[-.026,.951],[-.034,.857],[.128,.826],[.105,.796],[-.05,.796],[-.078,.739],[.17,.739],[.214,.781],[.22,.864],[.05,.899],[.067,.93],[.225,.93]]
-   for(const [i,j] of [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]])front([sv[i],sv[j],sv[13-j],sv[13-i]],.362,COOL)
-   front([[.244,.94],[.313,.94],[.348,.811],[.289,.74]],.365,gold)
-   front([[.289,.74],[.377,.74],[.558,.94],[.471,.94]],.365,gold)
-   // Glowing amber nose headlight & wheel chock
-   rect(.68,.58,.358,.15,.07,'#fff37b')
-   box(-.505,.091,0,.135,.155,.80,gold)
-   // Grounded yellow/navy charging pedestal with lightning badge & coiled aqua lead beside SweepVolt
-   box(-.55,.06,-.92,.40,.12,.34,'#242942')
-   box(-.55,.64,-.92,.16,1.18,.16,iron)
-   box(-.55,1.22,-.92,.36,.46,.18,'#2b3352')
-   rect(-.55,1.22,-.82,.22,.28,gold)
-   front([[-.52,1.32],[-.61,1.21],[-.54,1.21],[-.58,1.11],[-.48,1.23],[-.55,1.23]],-.81,dark)
-   tube([[-.55,.99,-.88],[-.68,.78,-.82],[-.50,.66,-.76],[-.64,.52,-.70],[-.48,.48,-.45]],.026,aqua,6)
-   // Mint-Green Crew Technician with coral-tipped head fins, plum overalls & orange safety yoke (peopleB)
-   const f=local(x,z,a,'peopleB',.083)
-   for(const s of [-1,1]){
-     const u=-.965+s*.155
-     f.oval(u,.14,s*.172,.225,.142,.125,dark,8)
-     f.box(u,.04,s*.172,.38,.045,.20,gold)
-     f.rod([u-.046,.215,s*.172],[-.992,.936,s*.145],.130,'#9a4477',7,.156)
-     f.cyl(u-.034,.37,s*.172,.148,.098,'#ee7aa4',8)
-   }
-   f.rod([-.999,.80,0],[-.762,1.405,0],.252,'#96376f',9,.228)
-   f.rod([-.822,1.255,0],[-.772,1.396,0],.248,hot,8)
-   f.disc(-.77,1.28,.24,.062,gold,7)
-   for(const s of [-1,1]){
-     f.rod([-.82,1.33,s*.172],[-.659,1.225,s*.23],.104,cobalt,6,.080)
-     f.oval(-.624,1.26,s*.23,.090,.074,.076,'#80ffd6',6)
-   }
-   head(f,-.653,1.615,.017,.284,'#66e7c7',1,1)
- }
- // Cute compact yellow/navy companion floor-care/tool-caddy service bot parked cleanly in the right bay apron
- {
-   const {panel,oct,cyl,rod,disc,rect,pool,gem}=local(-34.15,23.25,-.58,'shellB',.083)
-   pool(0,.01,0,.58,.48,'#100d22','#474663',10)
-   // Stubby wheel pods & navy lower chassis skirt
-   for(const s of [-1,1]){
-     rod([s*.28,.12,-.04],[s*.38,.12,-.04],.115,dark,8)
-     rod([s*.38,.12,-.04],[s*.395,.12,-.04],.065,gold,6)
-   }
-   cyl(0,.10,.14,.28,.09,gold,12,.25)
-   panel(oct(0,.28,.66,.26,.08),.28,.56,'#24325e',.08)
-   // Cheerful rounded yellow dome body + dark visor screen with two glowing cyan LED eyes & smile
-   panel(oct(0,.56,.62,.36,.12),.26,.50,gold,.10)
-   panel(oct(0,.57,.44,.22,.06),.28,.05,dark,.05)
-   for(const s of [-1,1])disc(s*.11,.60,.286,.048,aqua,8)
-   rect(0,.51,.286,.14,.024,'#7effdf')
-   // Top blinking beacon antenna + tidy rear tool pocket with a mini cyan spray bottle
-   rod([0,.74,-.04],[0,.92,-.04],.018,STEEL,5)
-   gem(0,.95,-.04,.045,'#ff7f38')
-   cyl(-.12,.79,-.16,.05,.14,'#39c6cb',6)
-   cyl(.11,.80,-.16,.04,.16,hot,6)
- }
+  // 5) RIGHT SERVICE BAY: SWEEPVOLT SV-42 FLOOR-SCRUBBER + MINT CREW TECHNICIAN
+  //    + CUTE COMPACT YELLOW/NAVY COMPANION SERVICE BOT + WALL CHARGE DOCK
+  {
+    const x = -36.95,
+      z = 24.03,
+      a = -1.27
+    const {panel, rod, disc, rect, front, pool, tube, cyl, floor, box, gem} = local(x, z, a, 'shellB', 0.083)
+    floor([[-1.32, -0.72], [1.04, -0.72], [1.04, 0.7], [-1.32, 0.7]], 0.008, '#474663')
+    for (const s of [-1, 1])
+      floor([[-1.32, s * 0.73], [1.06, s * 0.73], [1.06, s * 0.65], [-1.32, s * 0.65]], 0.011, gold)
+    // Clean-swept gleaming arc on the floor right in front of the yellow brush deck
+    pool(0.62, 0.012, 0, 0.76, 0.56, '#7a87a8', '#474663', 14)
+    pool(-0.14, 0.014, 0, 1.18, 0.67, '#100d22', '#474663')
+    // Chunky rear wheels with alloy rims
+    for (const s of [-1, 1]) {
+      rod([-0.214, 0.226, s * 0.229], [-0.214, 0.226, s * 0.408], 0.215, dark, 10)
+      rod([-0.214, 0.226, s * 0.408], [-0.214, 0.226, s * 0.424], 0.148, '#8c92a4', 10)
+      rod([-0.214, 0.226, s * 0.424], [-0.214, 0.226, s * 0.448], 0.096, gold, 8)
+    }
+    // Revolving lemon-yellow bristle deck with 14 angled bristle tufts & steel splash hood
+    cyl(0.54, 0.082, 0, 0.47, 0.132, gold, 16, 0.41)
+    for (let i = 0; i < 14; i++) {
+      const ang = (tau * i) / 14
+      rod(
+        [0.54 + 0.41 * cos(ang), 0.14, 0.41 * sin(ang)],
+        [0.54 + 0.48 * cos(ang + 0.08), 0.02, 0.48 * sin(ang + 0.08)],
+        0.036,
+        i % 2 ? '#ffe44d' : '#e6a818',
+        5,
+      )
+    }
+    cyl(0.54, 0.215, 0, 0.425, 0.142, '#262c44', 14, 0.395)
+    cyl(0.54, 0.295, 0, 0.34, 0.04, STEEL, 12)
+    // Deep navy-graphite beveled humpback shell with bold yellow wraparound trim
+    panel(
+      [[-0.425, 0.39], [0.15, 0.294], [0.755, 0.411], [0.765, 0.625], [0.625, 0.95], [0.415, 1.1], [-0.235, 1.175], [-0.36, 1.085]],
+      0.345,
+      0.69,
+      '#3a4160',
+      0.105,
+    )
+    tube([[-0.25, 1.09, 0.355], [-0.13, 0.66, 0.355], [0.7, 0.51, 0.355]], 0.032, gold, 6)
+    // Dual push handles, yellow grip sleeves & cyan battery charge bar
+    for (const s of [-1, 1])
+      tube([[-0.25, 1.06, s * 0.22], [-0.47, 1.24, s * 0.22], [-0.65, 1.24, s * 0.22]], 0.046, dark, 6)
+    rod([-0.64, 1.24, -0.25], [-0.64, 1.24, 0.25], 0.046, iron, 8)
+    rod([-0.64, 1.24, -0.21], [-0.64, 1.24, -0.06], 0.052, gold, 6)
+    rod([-0.64, 1.24, 0.06], [-0.64, 1.24, 0.21], 0.052, gold, 6)
+    rect(-0.45, 1.21, 0.22, 0.16, 0.055, aqua)
+    // Ribbed black vacuum hose with collar rings
+    tube([[-0.33, 1.0, 0.31], [-0.53, 0.82, 0.31], [-0.63, 0.56, 0.31], [-0.61, 0.35, 0.31], [-0.43, 0.31, 0.31]], 0.054, dark, 7)
+    for (let j = 0; j < 5; j++) disc(-0.52 - 0.022 * j, 0.8 - 0.064 * j, 0.368, 0.04, '#636c82', 6, 0.016)
+    // Nested silver & golden enamel SV badge
+    const sv = [
+      [0.253, 0.989],
+      [0.026, 0.989],
+      [-0.026, 0.951],
+      [-0.034, 0.857],
+      [0.128, 0.826],
+      [0.105, 0.796],
+      [-0.05, 0.796],
+      [-0.078, 0.739],
+      [0.17, 0.739],
+      [0.214, 0.781],
+      [0.22, 0.864],
+      [0.05, 0.899],
+      [0.067, 0.93],
+      [0.225, 0.93],
+    ]
+    for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]])
+      front([sv[i], sv[j], sv[13 - j], sv[13 - i]], 0.362, COOL)
+    front([[0.244, 0.94], [0.313, 0.94], [0.348, 0.811], [0.289, 0.74]], 0.365, gold)
+    front([[0.289, 0.74], [0.377, 0.74], [0.558, 0.94], [0.471, 0.94]], 0.365, gold)
+    // Glowing amber nose headlight & wheel chock
+    rect(0.68, 0.58, 0.358, 0.15, 0.07, '#fff37b')
+    box(-0.505, 0.091, 0, 0.135, 0.155, 0.8, gold)
+    // Grounded yellow/navy charging pedestal with lightning badge & coiled aqua lead beside SweepVolt
+    box(-0.55, 0.06, -0.92, 0.4, 0.12, 0.34, '#242942')
+    box(-0.55, 0.64, -0.92, 0.16, 1.18, 0.16, iron)
+    box(-0.55, 1.22, -0.92, 0.36, 0.46, 0.18, '#2b3352')
+    rect(-0.55, 1.22, -0.82, 0.22, 0.28, gold)
+    front([[-0.52, 1.32], [-0.61, 1.21], [-0.54, 1.21], [-0.58, 1.11], [-0.48, 1.23], [-0.55, 1.23]], -0.81, dark)
+    tube([[-0.55, 0.99, -0.88], [-0.68, 0.78, -0.82], [-0.5, 0.66, -0.76], [-0.64, 0.52, -0.7], [-0.48, 0.48, -0.45]], 0.026, aqua, 6)
+    // Mint-Green Crew Technician with coral-tipped head fins, plum overalls & orange safety yoke (peopleB)
+    const f = local(x, z, a, 'peopleB', 0.083)
+    for (const s of [-1, 1]) {
+      const u = -0.965 + s * 0.155
+      f.oval(u, 0.14, s * 0.172, 0.225, 0.142, 0.125, dark, 8)
+      f.box(u, 0.04, s * 0.172, 0.38, 0.045, 0.2, gold)
+      f.rod([u - 0.046, 0.215, s * 0.172], [-0.992, 0.936, s * 0.145], 0.13, '#9a4477', 7, 0.156)
+      f.cyl(u - 0.034, 0.37, s * 0.172, 0.148, 0.098, '#ee7aa4', 8)
+    }
+    f.rod([-0.999, 0.8, 0], [-0.762, 1.405, 0], 0.252, '#96376f', 9, 0.228)
+    f.rod([-0.822, 1.255, 0], [-0.772, 1.396, 0], 0.248, hot, 8)
+    f.disc(-0.77, 1.28, 0.24, 0.062, gold, 7)
+    for (const s of [-1, 1]) {
+      f.rod([-0.82, 1.33, s * 0.172], [-0.659, 1.225, s * 0.23], 0.104, cobalt, 6, 0.08)
+      f.oval(-0.624, 1.26, s * 0.23, 0.09, 0.074, 0.076, '#80ffd6', 6)
+    }
+    head(f, -0.653, 1.615, 0.017, 0.284, '#66e7c7', 1, 1)
+  }
+  // Cute compact yellow/navy companion floor-care/tool-caddy service bot parked cleanly in the right bay apron
+  {
+    const {panel, oct, cyl, rod, disc, rect, pool, gem} = local(-34.15, 23.25, -0.58, 'shellB', 0.083)
+    pool(0, 0.01, 0, 0.58, 0.48, '#100d22', '#474663', 10)
+    // Stubby wheel pods & navy lower chassis skirt
+    for (const s of [-1, 1]) {
+      rod([s * 0.28, 0.12, -0.04], [s * 0.38, 0.12, -0.04], 0.115, dark, 8)
+      rod([s * 0.38, 0.12, -0.04], [s * 0.395, 0.12, -0.04], 0.065, gold, 6)
+    }
+    cyl(0, 0.1, 0.14, 0.28, 0.09, gold, 12, 0.25)
+    panel(oct(0, 0.28, 0.66, 0.26, 0.08), 0.28, 0.56, '#24325e', 0.08)
+    // Cheerful rounded yellow dome body + dark visor screen with two glowing cyan LED eyes & smile
+    panel(oct(0, 0.56, 0.62, 0.36, 0.12), 0.26, 0.5, gold, 0.1)
+    panel(oct(0, 0.57, 0.44, 0.22, 0.06), 0.28, 0.05, dark, 0.05)
+    for (const s of [-1, 1]) disc(s * 0.11, 0.6, 0.286, 0.048, aqua, 8)
+    rect(0, 0.51, 0.286, 0.14, 0.024, '#7effdf')
+    // Top blinking beacon antenna + tidy rear tool pocket with a mini cyan spray bottle
+    rod([0, 0.74, -0.04], [0, 0.92, -0.04], 0.018, STEEL, 5)
+    gem(0, 0.95, -0.04, 0.045, '#ff7f38')
+    cyl(-0.12, 0.79, -0.16, 0.05, 0.14, '#39c6cb', 6)
+    cyl(0.11, 0.8, -0.16, 0.04, 0.16, hot, 6)
+  }
 }

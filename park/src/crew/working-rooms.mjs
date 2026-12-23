@@ -6,38 +6,38 @@
 import {ctx} from '../core/scene-context.mjs'
 import {createRoomKit} from './room-kit.mjs'
 import {buildClockInRoom} from './clock-in-room.mjs'
-import {buildSwitchgear,buildSwitchgearFeeds} from './switchgear-room.mjs'
+import {buildSwitchgear, buildSwitchgearFeeds} from './switchgear-room.mjs'
 import {buildLockerRoom} from './locker-room.mjs'
-import {buildShowers,buildReadyWalk} from './showers.mjs'
+import {buildShowers, buildReadyWalk} from './showers.mjs'
 import {buildWardrobeRoom} from './wardrobe-room.mjs'
-import {buildShowControlRoom,buildShowControlClock} from './show-control-room.mjs'
+import {buildShowControlRoom, buildShowControlClock} from './show-control-room.mjs'
 import {buildBriefingArea} from './briefing-corner.mjs'
-import {buildLaundryRoom,buildPressingCorner} from './underway/laundry-room.mjs'
-import {buildMaintenanceShop,buildMaintenanceBoard} from './underway/maintenance-shop.mjs'
+import {buildLaundryRoom, buildPressingCorner} from './underway/laundry-room.mjs'
+import {buildMaintenanceShop, buildMaintenanceBoard} from './underway/maintenance-shop.mjs'
 import {buildStockControlRoom} from './stock-control-room.mjs'
 import {buildFirePumpRoom} from './fire-pump-room.mjs'
 import {buildRoomNightLights} from './room-night-lights.mjs'
 
-export function buildWorkingRooms(){
- const {put,box,beam,tube,sign,group}=ctx
- const {bx,cyl,dot,discX,discZ,chevron,rect,mirror,mirrorX}=createRoomKit()
- buildClockInRoom({group,bx,sign,box,put,discX,beam,rect,chevron})
- buildSwitchgear({bx,dot,put,rect,tube,sign})
- const {Y}=buildLockerRoom({group,bx,sign,box,beam,rect,mirror,discZ,dot})
- buildShowers({Y,rect,bx,sign,cyl,beam,put,dot,box,discZ,mirrorX})
- buildReadyWalk({group,rect,Y,bx,chevron,mirror,sign,put,dot,beam})
- buildWardrobeRoom({put,Y,mirror,box,dot,sign,beam,cyl,bx,tube,rect})
- buildShowControlRoom({rect,Y,bx,dot,cyl,put,sign,box,beam})
- buildBriefingArea({group,bx,discZ,sign,cyl,beam,dot,box,rect,put})
- const {SB,CB}=buildLaundryRoom({group,rect,bx,discZ,dot,cyl,beam,put,sign,tube})
- buildMaintenanceShop({rect,SB,box,bx,put,sign,beam,dot,cyl,CB})
- // Second pass: one identity piece per room, plus clutter that tells you the job. Aisles stay 1.2 m or more;
- // the cart route (x -58 to -45.25 along z 42, 1.8 m swept) and the fire lane (x -45..-43, z 0..4) stay open.
- buildStockControlRoom({bx,cyl,discX,group,rect,chevron,sign,put,dot,beam})
- buildFirePumpRoom({group,rect,put,bx,dot,discX,discZ,beam,sign})
- buildSwitchgearFeeds({group,rect,tube,bx,sign,put,cyl})
- buildShowControlClock({group,bx,dot,sign,beam})
- buildPressingCorner({group,bx,SB,put,sign,beam,dot})
- buildMaintenanceBoard({group,bx,SB,sign,box,put,beam,discX})
- buildRoomNightLights({group})
+export function buildWorkingRooms() {
+  const {put, box, beam, tube, sign, group} = ctx
+  const {bx, cyl, dot, discX, discZ, chevron, rect, mirror, mirrorX} = createRoomKit()
+  buildClockInRoom({group, bx, sign, box, put, discX, beam, rect, chevron})
+  buildSwitchgear({bx, dot, put, rect, tube, sign})
+  const {Y} = buildLockerRoom({group, bx, sign, box, beam, rect, mirror, discZ, dot})
+  buildShowers({Y, rect, bx, sign, cyl, beam, put, dot, box, discZ, mirrorX})
+  buildReadyWalk({group, rect, Y, bx, chevron, mirror, sign, put, dot, beam})
+  buildWardrobeRoom({put, Y, mirror, box, dot, sign, beam, cyl, bx, tube, rect})
+  buildShowControlRoom({rect, Y, bx, dot, cyl, put, sign, box, beam})
+  buildBriefingArea({group, bx, discZ, sign, cyl, beam, dot, box, rect, put})
+  const {SB, CB} = buildLaundryRoom({group, rect, bx, discZ, dot, cyl, beam, put, sign, tube})
+  buildMaintenanceShop({rect, SB, box, bx, put, sign, beam, dot, cyl, CB})
+  // Second pass: one identity piece per room, plus clutter that tells you the job. Aisles stay 1.2 m or more;
+  // the cart route (x -58 to -45.25 along z 42, 1.8 m swept) and the fire lane (x -45..-43, z 0..4) stay open.
+  buildStockControlRoom({bx, cyl, discX, group, rect, chevron, sign, put, dot, beam})
+  buildFirePumpRoom({group, rect, put, bx, dot, discX, discZ, beam, sign})
+  buildSwitchgearFeeds({group, rect, tube, bx, sign, put, cyl})
+  buildShowControlClock({group, bx, dot, sign, beam})
+  buildPressingCorner({group, bx, SB, put, sign, beam, dot})
+  buildMaintenanceBoard({group, bx, SB, sign, box, put, beam, discX})
+  buildRoomNightLights({group})
 }

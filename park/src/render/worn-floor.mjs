@@ -4,17 +4,33 @@
 import * as T from 'three'
 import url from '../../assets/worn-floor.webp?inline'
 import {requestRedraw} from '../core/redraw.mjs'
-export const worn={uPkWorn:{value:null},uPkWear:{value:1}}
-const blank=new T.DataTexture(new Uint8Array([0]),1,1,T.RedFormat);blank.needsUpdate=true;worn.uPkWorn.value=blank
-new T.TextureLoader().load(url,t=>{Object.assign(t,{format:T.RedFormat,flipY:false,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,colorSpace:T.NoColorSpace,unpackAlignment:1});worn.uPkWorn.value=t;requestRedraw()})
+export const worn = {uPkWorn: {value: null}, uPkWear: {value: 1}}
+const blank = new T.DataTexture(new Uint8Array([0]), 1, 1, T.RedFormat)
+blank.needsUpdate = true
+worn.uPkWorn.value = blank
+new T.TextureLoader().load(url, t => {
+  Object.assign(t, {
+    format: T.RedFormat,
+    flipY: false,
+    generateMipmaps: false,
+    minFilter: T.LinearFilter,
+    magFilter: T.LinearFilter,
+    colorSpace: T.NoColorSpace,
+    unpackAlignment: 1,
+  })
+  worn.uPkWorn.value = t
+  requestRedraw()
+})
 /** Shader text: declarations, the change to a floor's colour and polish, and the weather on everything that stands on it. */
-export const WORN={head:`
+export const WORN = {
+  head: `
 #if defined(PARK_GLOSS)||defined(PARK_FIELD)
 uniform sampler2D uPkWorn;uniform float uPkWear;
 float pkDot(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float pkGrain(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(pkDot(i),pkDot(i+vec2(1.,0.)),f.x),mix(pkDot(i+vec2(0.,1.)),pkDot(i+1.),f.x),f.y);}
 #endif
-`,body:`
+`,
+  body: `
 #if defined(PARK_GLOSS)
 {	vec3 pkF=cameraPosition-vViewPosition*mat3(viewMatrix);
 	float pkL=pkF.y<-2.?0.:pkF.y<4.?1.:pkF.y<10.?2.:3.;
@@ -37,9 +53,9 @@ float pkGrain(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(p
 }
 #endif
 `,
-// Damp and dirt climb a little way up from the floor, ragged, and most where two walls meet, because the dust picture is fullest
-// there. High up, daylight has taken some of the color, in soft streaks. What lies flat above the hand gathers dust.
-stand:`
+  // Damp and dirt climb a little way up from the floor, ragged, and most where two walls meet, because the dust picture is fullest
+  // there. High up, daylight has taken some of the color, in soft streaks. What lies flat above the hand gathers dust.
+  stand: `
 #if defined(PARK_FIELD)&&defined(STANDARD)&&!defined(PARK_GLOSS)&&!defined(USE_MAP)
 {	bool pkMouth=max(abs(pkPos.x+30.)-11.,abs(pkPos.z+70.)-14.)<0.&&pkPos.y>1.4&&pkPos.y<9.;
 	float pkL=pkPos.y<-2.?0.:pkPos.y<5.2||pkMouth?1.:pkPos.y<11.2?2.:3.,pkH=pkPos.y-(pkMouth?1.58:pkL<.5?-4.42:pkL*6.-5.92),pkUp=abs(pkNor.y);
@@ -59,4 +75,5 @@ stand:`
 	}
 }
 #endif
-`}
+`,
+}

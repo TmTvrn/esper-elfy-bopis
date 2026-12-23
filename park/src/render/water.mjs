@@ -12,17 +12,18 @@ import {ctx} from '../core/scene-context.mjs'
 import {time} from '../core/clock.mjs'
 import {light} from './light.mjs'
 
-const TONES={ // deep, shallow, web of light, foam, how much it glows by itself, web size in metres, thickness, how much web in open water
- tide:['#0a4a86','#1fb4d8','#8ff6fa','#eaffff',.95,.34,0],
- spring:['#0b3f86','#16a3c4','#7af0ea','#f2fff4',.9,.62,0],
- lagoon:['#127f8c','#36cdb8','#b9fff0','#fffdf0',.75,.5,0],
- river:['#164f7a','#2aa3b8','#a6f2ee','#ffffff',.45,.8,0],
- lake:['#0b4f8c','#2fc2c2','#a8f6ea','#ffffff',.5,1.5,0,.42],
- sea:['#12386e','#1f80a6','#8adfe6','#ffffff',.4,2.6,0,.3],
- goo:['#1f6a1e','#62d62a','#d9ff6a','#f6ffb8',.95,.55,1],
- amber:['#8a3d12','#f09a2a','#ffe08a','#fff4cf',.95,.5,1]
+const TONES = {
+  // deep, shallow, web of light, foam, how much it glows by itself, web size in metres, thickness, how much web in open water
+  tide: ['#0a4a86', '#1fb4d8', '#8ff6fa', '#eaffff', 0.95, 0.34, 0],
+  spring: ['#0b3f86', '#16a3c4', '#7af0ea', '#f2fff4', 0.9, 0.62, 0],
+  lagoon: ['#127f8c', '#36cdb8', '#b9fff0', '#fffdf0', 0.75, 0.5, 0],
+  river: ['#164f7a', '#2aa3b8', '#a6f2ee', '#ffffff', 0.45, 0.8, 0],
+  lake: ['#0b4f8c', '#2fc2c2', '#a8f6ea', '#ffffff', 0.5, 1.5, 0, 0.42],
+  sea: ['#12386e', '#1f80a6', '#8adfe6', '#ffffff', 0.4, 2.6, 0, 0.3],
+  goo: ['#1f6a1e', '#62d62a', '#d9ff6a', '#f6ffb8', 0.95, 0.55, 1],
+  amber: ['#8a3d12', '#f09a2a', '#ffe08a', '#fff4cf', 0.95, 0.5, 1],
 }
-const VERT=`
+const VERT = `
 attribute float edge;attribute float speed;varying vec3 vW;varying vec2 vQ;varying float vE,vS;
 #include <common>
 #include <fog_pars_vertex>
@@ -31,7 +32,7 @@ void main(){
  vec4 mvPosition=viewMatrix*w;gl_Position=projectionMatrix*mvPosition;
  #include <fog_vertex>
 }`
-const FRAG=`
+const FRAG = `
 varying vec3 vW;varying vec2 vQ;varying float vE,vS;
 uniform float uTime,uGlow,uSize,uThick,uNet,uPkLamp,uPkLens,uFall;uniform vec3 uDeep,uShallow,uWeb,uFoam,uPkPaint,uSkyC;uniform highp sampler3D uPkField;
 #include <common>
@@ -75,70 +76,210 @@ void main(){
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`
-const shared={uTime:time,uPkField:light.uPkField,uPkLamp:light.uPkLamp,uPkLens:light.uPkLens,uPkPaint:light.uPkPaint,uSkyC:{value:new T.Color('#82d7f5')}}
+const shared = {
+  uTime: time,
+  uPkField: light.uPkField,
+  uPkLamp: light.uPkLamp,
+  uPkLens: light.uPkLens,
+  uPkPaint: light.uPkPaint,
+  uSkyC: {value: new T.Color('#82d7f5')},
+}
 /** The colour of the open sky in the water. The viewer sets it with the hour. */
-export const waterSky=c=>shared.uSkyC.value.copy(c)
-const mats=new Map()
-export function liquid(tone='tide',falling=false){
- const key=tone+falling;if(mats.has(key))return mats.get(key)
- const [deep,shallow,web,foam,glow,size,thick,net=1]=TONES[tone]||TONES.tide,C=c=>({value:new T.Color(c)}),n=x=>x.toFixed(1)
- const min=[-152,-44,-6],ext=[226,142,25.5]
- const m=new T.ShaderMaterial({name:'water',vertexShader:VERT,fragmentShader:FRAG.replaceAll('uMin','vec3('+min.map(n)+')').replaceAll('uExt','vec3('+ext.map(n)+')'),
-  uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),...shared,uDeep:C(deep),uShallow:C(shallow),uWeb:C(web),uFoam:C(foam),uGlow:{value:glow},uSize:{value:size},uThick:{value:thick},uNet:{value:net},uFall:{value:+falling}},
-  fog:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-2})
- mats.set(key,m);return m
+export const waterSky = c => shared.uSkyC.value.copy(c)
+const mats = new Map()
+
+export function liquid(tone = 'tide', falling = false) {
+  const key = tone + falling
+  if (mats.has(key)) return mats.get(key)
+  const [deep, shallow, web, foam, glow, size, thick, net = 1] = TONES[tone] || TONES.tide,
+    C = c => ({value: new T.Color(c)}),
+    n = x => x.toFixed(1)
+  const min = [-152, -44, -6],
+    ext = [226, 142, 25.5]
+  const m = new T.ShaderMaterial({
+    name: 'water',
+    vertexShader: VERT,
+    fragmentShader: FRAG.replaceAll('uMin', 'vec3(' + min.map(n) + ')').replaceAll('uExt', 'vec3(' + ext.map(n) + ')'),
+    uniforms: {
+      ...T.UniformsUtils.clone(T.UniformsLib.fog),
+      ...shared,
+      uDeep: C(deep),
+      uShallow: C(shallow),
+      uWeb: C(web),
+      uFoam: C(foam),
+      uGlow: {value: glow},
+      uSize: {value: size},
+      uThick: {value: thick},
+      uNet: {value: net},
+      uFall: {value: +falling},
+    },
+    fog: true,
+    side: T.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 0,
+    polygonOffsetUnits: -2,
+  })
+  mats.set(key, m)
+  return m
 }
 // One mesh per level and tone, so a whole land of water is one draw.
-const open=new Map()
-function sheet({group,level='0',tone='tide',falling=false}){
- const g=typeof group==='string'?ctx.group(group):group||ctx.group('water'+level),key=(g.uuid||g.name)+tone+falling
- if(!open.has(key))open.set(key,{g,tone,falling,p:[],q:[],e:[],s:[]})
- return open.get(key)
+const open = new Map()
+
+function sheet({group, level = '0', tone = 'tide', falling = false}) {
+  const g = typeof group === 'string' ? ctx.group(group) : group || ctx.group('water' + level),
+    key = (g.uuid || g.name) + tone + falling
+  if (!open.has(key)) open.set(key, {g, tone, falling, p: [], q: [], e: [], s: []})
+  return open.get(key)
 }
-const push=(S,[x,y,z],u,v,e,s)=>{S.p.push(x,y,-z);S.q.push(u,v);S.e.push(e);S.s.push(s)}
-const face=(S,...pts)=>{for(let i=1;i<pts.length-1;i++)for(const k of [0,i,i+1])push(S,...pts[k])}
+const push = (S, [x, y, z], u, v, e, s) => {
+  S.p.push(x, y, -z)
+  S.q.push(u, v)
+  S.e.push(e)
+  S.s.push(s)
+}
+const face = (S, ...pts) => {
+  for (let i = 1; i < pts.length - 1; i++) for (const k of [0, i, i + 1]) push(S, ...pts[k])
+}
+
 /** Build everything asked for so far. The viewer calls it after the rooms are built. */
-export function finishWater(){
- for(const S of open.values()){
-  if(!S.p.length)continue
-  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(S.p,3));G.setAttribute('uv',new T.Float32BufferAttribute(S.q,2));G.setAttribute('edge',new T.Float32BufferAttribute(S.e,1));G.setAttribute('speed',new T.Float32BufferAttribute(S.s,1))
-  const m=new T.Mesh(G,liquid(S.tone,S.falling));m.name='water';S.g.add(m);m.userData.plan=true // already at its place in the new plan
- }
- open.clear()
+export function finishWater() {
+  for (const S of open.values()) {
+    if (!S.p.length) continue
+    const G = new T.BufferGeometry()
+    G.setAttribute('position', new T.Float32BufferAttribute(S.p, 3))
+    G.setAttribute('uv', new T.Float32BufferAttribute(S.q, 2))
+    G.setAttribute('edge', new T.Float32BufferAttribute(S.e, 1))
+    G.setAttribute('speed', new T.Float32BufferAttribute(S.s, 1))
+    const m = new T.Mesh(G, liquid(S.tone, S.falling))
+    m.name = 'water'
+    S.g.add(m)
+    m.userData.plan = true // already at its place in the new plan
+  }
+  open.clear()
 }
-const area=r=>r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1]},0)/2
-function inset(r,d){const n=r.length
- return r.map((p,i)=>{const a=r[(i+n-1)%n],b=r[(i+1)%n],u=[p[0]-a[0],p[1]-a[1]],v=[b[0]-p[0],b[1]-p[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1
-  const nx=-u[1]/lu-v[1]/lv,nz=u[0]/lu+v[0]/lv,l=Math.hypot(nx,nz)||1,c=Math.max(.4,(nx*-u[1]+nz*u[0])/lu/l);return [p[0]+nx/l*d/c,p[1]+nz/l*d/c]})}
-export function pool({outline,y=0,foam=.7,flow=[0,0],...where}){
- const S=sheet(where),r=area(outline)<0?[...outline].reverse():outline,i=inset(r,foam),k=Math.hypot(...flow),a=Math.atan2(flow[1],flow[0]),cos=Math.cos(a),sin=Math.sin(a)
- const at=([x,z],e)=>[[x,y,z],x*cos+z*sin,-x*sin+z*cos,e,k]
- r.forEach((p,n)=>{const m=(n+1)%r.length;face(S,at(p,1),at(r[m],1),at(i[m],0),at(i[n],0))})
- for(const t of T.ShapeUtils.triangulateShape(i.map(p=>new T.Vector2(...p)),[]))face(S,...t.map(n=>at(i[n],0)))
+const area = r =>
+  r.reduce((s, p, i) => {
+    const q = r[(i + 1) % r.length]
+    return s + p[0] * q[1] - q[0] * p[1]
+  }, 0) / 2
+
+function inset(r, d) {
+  const n = r.length
+  return r.map((p, i) => {
+    const a = r[(i + n - 1) % n],
+      b = r[(i + 1) % n],
+      u = [p[0] - a[0], p[1] - a[1]],
+      v = [b[0] - p[0], b[1] - p[1]],
+      lu = Math.hypot(...u) || 1,
+      lv = Math.hypot(...v) || 1
+    const nx = -u[1] / lu - v[1] / lv,
+      nz = u[0] / lu + v[0] / lv,
+      l = Math.hypot(nx, nz) || 1,
+      c = Math.max(0.4, (nx * -u[1] + nz * u[0]) / lu / l)
+    return [p[0] + ((nx / l) * d) / c, p[1] + ((nz / l) * d) / c]
+  })
 }
+
+export function pool({outline, y = 0, foam = 0.7, flow = [0, 0], ...where}) {
+  const S = sheet(where),
+    r = area(outline) < 0 ? [...outline].reverse() : outline,
+    i = inset(r, foam),
+    k = Math.hypot(...flow),
+    a = Math.atan2(flow[1], flow[0]),
+    cos = Math.cos(a),
+    sin = Math.sin(a)
+  const at = ([x, z], e) => [[x, y, z], x * cos + z * sin, -x * sin + z * cos, e, k]
+  r.forEach((p, n) => {
+    const m = (n + 1) % r.length
+    face(S, at(p, 1), at(r[m], 1), at(i[m], 0), at(i[n], 0))
+  })
+  for (const t of T.ShapeUtils.triangulateShape(
+    i.map(p => new T.Vector2(...p)),
+    [],
+  ))
+    face(S, ...t.map(n => at(i[n], 0)))
+}
+
 /** Open water between two loops of the same number of plan points. */
-export function between({a,b,y=0,speed=.2,...where}){
- const S=sheet(where),n=a.length,at=([x,z])=>[[x,y,z],x,z,0,speed]
- for(let i=0;i<n;i++){const j=(i+1)%n;face(S,at(a[i]),at(a[j]),at(b[j]),at(b[i]))}
+export function between({a, b, y = 0, speed = 0.2, ...where}) {
+  const S = sheet(where),
+    n = a.length,
+    at = ([x, z]) => [[x, y, z], x, z, 0, speed]
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n
+    face(S, at(a[i]), at(a[j]), at(b[j]), at(b[i]))
+  }
 }
-export function ring({at:[cx,cz],r0=0,r1,a0=0,a1=Math.PI*2,y=0,foam=.7,speed=.25,...where}){
- const S=sheet(where),n=Math.max(12,Math.round((a1-a0)*r1*1.1)),mid=(r0+r1)/2||1,R=[r0,...(r0?[Math.min(r0+foam,mid)]:[]),Math.max(r1-foam,mid),r1],E=[r0?1:0,...(r0?[0]:[]),0,1]
- const at=(k,j)=>{const a=a0+(a1-a0)*k/n;return [[cx+Math.cos(a)*R[j],y,cz+Math.sin(a)*R[j]],a*mid,R[j],E[j],speed]}
- for(let k=0;k<n;k++)for(let j=0;j<R.length-1;j++)face(S,at(k,j),at(k+1,j),at(k+1,j+1),at(k,j+1))
+
+export function ring({at: [cx, cz], r0 = 0, r1, a0 = 0, a1 = Math.PI * 2, y = 0, foam = 0.7, speed = 0.25, ...where}) {
+  const S = sheet(where),
+    n = Math.max(12, Math.round((a1 - a0) * r1 * 1.1)),
+    mid = (r0 + r1) / 2 || 1,
+    R = [r0, ...(r0 ? [Math.min(r0 + foam, mid)] : []), Math.max(r1 - foam, mid), r1],
+    E = [r0 ? 1 : 0, ...(r0 ? [0] : []), 0, 1]
+  const at = (k, j) => {
+    const a = a0 + ((a1 - a0) * k) / n
+    return [[cx + Math.cos(a) * R[j], y, cz + Math.sin(a) * R[j]], a * mid, R[j], E[j], speed]
+  }
+  for (let k = 0; k < n; k++) for (let j = 0; j < R.length - 1; j++) face(S, at(k, j), at(k + 1, j), at(k + 1, j + 1), at(k, j + 1))
 }
-export function ribbon({path,y=0,w=.6,speed=.8,foam=.45,...where}){
- const S=sheet(where),n=path.length,h=w/2,f=Math.min(foam,.45)*w,Y=i=>Array.isArray(y)?y[i]:y;let run=0
- const side=path.map((p,i)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(n-1,i+1)],u=[p[0]-a[0],p[1]-a[1]],v=[b[0]-p[0],b[1]-p[1]],lu=Math.hypot(...u)||0,lv=Math.hypot(...v)||0
-  const U=lu?u.map(q=>q/lu):v.map(q=>q/lv),W=lv?v.map(q=>q/lv):U,nx=-U[1]-W[1],nz=U[0]+W[0],l=Math.hypot(nx,nz)||1,c=Math.max(.35,(nx*-U[1]+nz*U[0])/l);return [nx/l/c,nz/l/c]})
- for(let i=0;i<n-1;i++){
-  const l=Math.hypot(path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]),at=(k,o,e)=>[[path[k][0]+side[k][0]*o,Y(k),path[k][1]+side[k][1]*o],run+(k===i?0:l),o,e,speed]
-  for(const [a,b,ea,eb] of [[-h,-h+f,1,0],[-h+f,h-f,0,0],[h-f,h,0,1]])if(b>a)face(S,at(i,a,ea),at(i+1,a,ea),at(i+1,b,eb),at(i,b,eb))
-  run+=l
- }
+
+export function ribbon({path, y = 0, w = 0.6, speed = 0.8, foam = 0.45, ...where}) {
+  const S = sheet(where),
+    n = path.length,
+    h = w / 2,
+    f = Math.min(foam, 0.45) * w,
+    Y = i => (Array.isArray(y) ? y[i] : y)
+  let run = 0
+  const side = path.map((p, i) => {
+    const a = path[Math.max(0, i - 1)],
+      b = path[Math.min(n - 1, i + 1)],
+      u = [p[0] - a[0], p[1] - a[1]],
+      v = [b[0] - p[0], b[1] - p[1]],
+      lu = Math.hypot(...u) || 0,
+      lv = Math.hypot(...v) || 0
+    const U = lu ? u.map(q => q / lu) : v.map(q => q / lv),
+      W = lv ? v.map(q => q / lv) : U,
+      nx = -U[1] - W[1],
+      nz = U[0] + W[0],
+      l = Math.hypot(nx, nz) || 1,
+      c = Math.max(0.35, (nx * -U[1] + nz * U[0]) / l)
+    return [nx / l / c, nz / l / c]
+  })
+  for (let i = 0; i < n - 1; i++) {
+    const l = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]),
+      at = (k, o, e) => [[path[k][0] + side[k][0] * o, Y(k), path[k][1] + side[k][1] * o], run + (k === i ? 0 : l), o, e, speed]
+    for (const [a, b, ea, eb] of [[-h, -h + f, 1, 0], [-h + f, h - f, 0, 0], [h - f, h, 0, 1]])
+      if (b > a) face(S, at(i, a, ea), at(i + 1, a, ea), at(i + 1, b, eb), at(i, b, eb))
+    run += l
+  }
 }
-export function fall({from,to,w=1,speed=3,bow=.35,...where}){
- const S=sheet({...where,falling:true}),n=6,dx=to[0]-from[0],dz=to[2]-from[2],l=Math.hypot(dx,dz)||1e-6,H=from[1]-to[1]
- const nx=l>.02?-dz/l:1,nz=l>.02?dx/l:0,Q=k=>{const t=k/n,o=Math.sqrt(t)*(1-bow)+t*bow;return [from[0]+dx*o,from[1]-H*t*t*(1-bow)-H*t*bow,from[2]+dz*o]}
- const at=(k,s)=>{const [x,y,z]=Q(k);return [[x+nx*s*w/2,y,z+nz*s*w/2],H*k/n,s*w/2,k===n?1:Math.abs(s)*.35+.25*(k/n)**3,speed]}
- for(let k=0;k<n;k++)for(const [a,b] of [[-1,0],[0,1]])face(S,at(k,a),at(k,b),at(k+1,b),at(k+1,a))
+
+export function fall({from, to, w = 1, speed = 3, bow = 0.35, ...where}) {
+  const S = sheet({...where, falling: true}),
+    n = 6,
+    dx = to[0] - from[0],
+    dz = to[2] - from[2],
+    l = Math.hypot(dx, dz) || 1e-6,
+    H = from[1] - to[1]
+  const nx = l > 0.02 ? -dz / l : 1,
+    nz = l > 0.02 ? dx / l : 0,
+    Q = k => {
+      const t = k / n,
+        o = Math.sqrt(t) * (1 - bow) + t * bow
+      return [from[0] + dx * o, from[1] - H * t * t * (1 - bow) - H * t * bow, from[2] + dz * o]
+    }
+  const at = (k, s) => {
+    const [x, y, z] = Q(k)
+    return [
+      [x + (nx * s * w) / 2, y, z + (nz * s * w) / 2],
+      (H * k) / n,
+      (s * w) / 2,
+      k === n ? 1 : Math.abs(s) * 0.35 + 0.25 * (k / n) ** 3,
+      speed,
+    ]
+  }
+  for (let k = 0; k < n; k++)
+    for (const [a, b] of [[-1, 0], [0, 1]])
+      face(S, at(k, a), at(k, b), at(k + 1, b), at(k + 1, a))
 }

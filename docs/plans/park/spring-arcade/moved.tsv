@@ -322,7 +322,7 @@ docs/plans/park/spring-arcade/park/crew-pack.mjs	park/src/crew/dock/pack-room.mj
 docs/plans/park/spring-arcade/park/crew-plant.mjs	park/src/crew/underway/goo-plant-gallery.mjs
 docs/plans/park/spring-arcade/park/crew-power.mjs	park/src/crew/all-lands-power-board.mjs
 docs/plans/park/spring-arcade/park/crew-rest.mjs	park/src/crew/quiet-corners.mjs
-docs/plans/park/spring-arcade/park/crew-rooms.mjs	park/src/crew/street-ends.mjs
+docs/plans/park/spring-arcade/park/crew-rooms.mjs	park/src/crew/underway/east-street.mjs
 docs/plans/park/spring-arcade/park/crew-show.mjs	park/src/crew/show-control-wall.mjs
 docs/plans/park/spring-arcade/park/crew-stock.mjs	park/src/crew/stock-rack-goods.mjs
 docs/plans/park/spring-arcade/park/crew-street.mjs	park/src/crew/underway/works-street.mjs
@@ -383,8 +383,8 @@ docs/plans/park/spring-arcade/park/lake.mjs	park/src/outdoors/lake.mjs
 docs/plans/park/spring-arcade/park/lakelife.mjs	park/src/outdoors/lake-life.mjs
 docs/plans/park/spring-arcade/park/land-attic.mjs	park/src/lands/attic.mjs
 docs/plans/park/spring-arcade/park/land-crew.mjs	park/src/crew/index.mjs
-docs/plans/park/spring-arcade/park/land-front.mjs	park/src/lands/station-south.mjs
-docs/plans/park/spring-arcade/park/land-loop.mjs	park/src/lands/loop.mjs
+docs/plans/park/spring-arcade/park/land-front.mjs	park/src/assembly/station-south.mjs
+docs/plans/park/spring-arcade/park/land-loop.mjs	park/src/assembly/loop.mjs
 docs/plans/park/spring-arcade/park/land-north.mjs	park/src/lands/station-north.mjs
 docs/plans/park/spring-arcade/park/land-out.mjs	park/src/outdoors/index.mjs
 docs/plans/park/spring-arcade/park/lands.mjs	park/src/style/lands.mjs
@@ -432,7 +432,7 @@ docs/plans/park/spring-arcade/park/moves-work.mjs	park/src/motion/freight-and-to
 docs/plans/park/spring-arcade/park/moves.mjs	park/src/motion/index.mjs
 docs/plans/park/spring-arcade/park/near.mjs	park/src/render/near-spot.mjs
 docs/plans/park/spring-arcade/park/north-canyon.mjs	park/src/lands/switchyard/canyon-hall.mjs
-docs/plans/park/spring-arcade/park/north-climbers.mjs	park/src/lands/tumble-yard/hill-climbers.mjs
+docs/plans/park/spring-arcade/park/north-climbers.mjs	park/src/motion/hill-climbers.mjs
 docs/plans/park/spring-arcade/park/north-extras.mjs	park/src/lands/switchyard/canyon-corners.mjs
 docs/plans/park/spring-arcade/park/north-far.mjs	park/src/lands/switchyard/signal-bridge.mjs
 docs/plans/park/spring-arcade/park/north-games.mjs	park/src/lands/game-night/game-room.mjs

@@ -4,21 +4,21 @@
 // 'cave0' by day, 'night0' for the lamps. Products 422-423 informed the form of the entrance only.
 import {ctx} from '../../core/scene-context.mjs'
 import {createCaveKit} from './understone-kit.mjs'
-import {buildJambAndRoof,buildEmblem,buildOuterStrata,buildNightLamps} from './understone-mouth.mjs'
+import {buildJambAndRoof, buildEmblem, buildOuterStrata, buildNightLamps} from './understone-mouth.mjs'
 import {buildGeode} from './understone-geode.mjs'
-import {buildNorthCliff,buildExitBend} from './understone-cliff.mjs'
+import {buildNorthCliff, buildExitBend} from './understone-cliff.mjs'
 import {buildWorkshopBench} from './understone-workshop-bench.mjs'
 
-export function buildUnderstoneTunnel(){
- ctx.group('cave0')
- const cave=createCaveKit()
- buildJambAndRoof(cave)
- buildGeode(cave)
- buildNorthCliff(cave)
- buildWorkshopBench(cave)
- buildExitBend(cave)
- cave.flush()
- buildEmblem(cave)
- buildOuterStrata(cave)
- buildNightLamps(cave)
+export function buildUnderstoneTunnel() {
+  ctx.group('cave0')
+  const cave = createCaveKit()
+  buildJambAndRoof(cave)
+  buildGeode(cave)
+  buildNorthCliff(cave)
+  buildWorkshopBench(cave)
+  buildExitBend(cave)
+  cave.flush()
+  buildEmblem(cave)
+  buildOuterStrata(cave)
+  buildNightLamps(cave)
 }

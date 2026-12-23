@@ -2,20 +2,43 @@
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {createServer} from '../../../game/node_modules/vite/dist/node/index.js'
-import {PARK,threeAlias} from './paths.mjs'
+import {PARK, threeAlias} from './paths.mjs'
 
 /** The page shell with the viewer loaded as a module, for a server that knows Vite. */
-export const page=()=>readFileSync(resolve(PARK,'index.html'),'utf8').replace('<script>/*viewer*/</script>','<script type="module" src="/src/main.mjs"></script>')
-const BLANK='<!doctype html><title>bake</title>'
+export const page = () =>
+  readFileSync(resolve(PARK, 'index.html'), 'utf8').replace(
+    '<script>/*viewer*/</script>',
+    '<script type="module" src="/src/main.mjs"></script>',
+  )
+const BLANK = '<!doctype html><title>bake</title>'
 
 /** Serves the park at / and an empty page at /blank. With `watch` the page reloads when a file changes. */
-export async function servePark({port=0,watch=false,cacheDir}={}){
- const server=await createServer({root:PARK,configFile:false,publicDir:false,logLevel:'error',appType:'custom',...cacheDir&&{cacheDir},
-  resolve:{alias:threeAlias},optimizeDeps:{noDiscovery:true,include:[]},
-  server:{port,host:'127.0.0.1',fs:{strict:false},...watch?{}:{hmr:false,watch:null}},
-  plugins:[{name:'park-page',configureServer(s){s.middlewares.use(async(request,response,next)=>{
-   const path=request.url.split('?')[0],html=path==='/blank'?BLANK:path==='/'||path==='/index.html'?await s.transformIndexHtml(request.url,page()):null
-   if(html===null)return next()
-   response.setHeader('content-type','text/html');response.end(html)})}}]})
- return server.listen()
+export async function servePark({port = 0, watch = false, cacheDir} = {}) {
+  const server = await createServer({
+    root: PARK,
+    configFile: false,
+    publicDir: false,
+    logLevel: 'error',
+    appType: 'custom',
+    ...(cacheDir && {cacheDir}),
+    resolve: {alias: threeAlias},
+    optimizeDeps: {noDiscovery: true, include: []},
+    server: {port, host: '127.0.0.1', fs: {strict: false}, ...(watch ? {} : {hmr: false, watch: null})},
+    plugins: [
+      {
+        name: 'park-page',
+        configureServer(s) {
+          s.middlewares.use(async (request, response, next) => {
+            const path = request.url.split('?')[0],
+              html =
+                path === '/blank' ? BLANK : path === '/' || path === '/index.html' ? await s.transformIndexHtml(request.url, page()) : null
+            if (html === null) return next()
+            response.setHeader('content-type', 'text/html')
+            response.end(html)
+          })
+        },
+      },
+    ],
+  })
+  return server.listen()
 }

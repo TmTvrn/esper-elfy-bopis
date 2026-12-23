@@ -7,12 +7,12 @@ import {buildPhaseCore} from '../lands/switchyard/phase-core.mjs'
 import {buildGlideprintsBoard} from '../lands/switchyard/glideprints-board.mjs'
 import {buildTuggleToy} from '../lands/orchard-trail/tuggle-toy.mjs'
 
-export function buildLargeToyDisplays(){
- buildAisleSigns()
- buildGyrewayGate()
- buildMoterayRaygun()
- buildRelayWorks()
- buildPhaseCore()
- buildGlideprintsBoard()
- buildTuggleToy()
+export function buildLargeToyDisplays() {
+  buildAisleSigns()
+  buildGyrewayGate()
+  buildMoterayRaygun()
+  buildRelayWorks()
+  buildPhaseCore()
+  buildGlideprintsBoard()
+  buildTuggleToy()
 }
