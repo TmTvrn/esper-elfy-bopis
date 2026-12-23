@@ -1,10 +1,11 @@
-// The count: the haul tipped out after closing and counted piece by piece, the crew watching, then the scores.
+// The count: the haul tipped out after closing and counted kind by kind, the crew watching, then the scores.
 import * as T from 'three'
 import {createSet, paint, solid} from './stage-set.mjs'
+import {createCountShow, turns} from './count-show.mjs'
 import {CSS} from './screen-style.mjs'
 import {createSurface, pane, button, make, addCss, createFocus, voice} from '../../wrist/kit.mjs'
 import {person} from '../../stage/stage-kit.mjs'
-import {board, fileRun, unpackGifts} from '../record.mjs'
+import {board} from '../record.mjs'
 
 const CREW = [
   // x, z, seed, role, the pose they cheer with
@@ -60,15 +61,13 @@ function dress(set) {
 }
 
 /**
- * summary: the run's. save: the day's save. on: {again(), room(), done()}.
+ * summary: the run's. filed: what fileRun made of it. seen: it has been watched before. on: {again(), room(), done()}.
  * Returns {close(), skip(), set}.
  */
-export function openCount(kit, {summary, save, on}) {
+export function openCount(kit, {summary, filed, seen, on}) {
   addCss('spc-css', CSS)
   const set = createSet(kit, {sky: '#141a44', fov: 46, packs: 110}),
-    crew = dress(set),
-    filed = fileRun(save, summary)
-  unpackGifts(save)
+    crew = dress(set)
   const root = createSurface({cls: 'dw-screen spc', hour: 21}),
     total = make('b', '', '0'),
     sub = make('div', 'dw-dim', 'Tipping it out...'),
@@ -77,27 +76,22 @@ export function openCount(kit, {summary, save, on}) {
     buttons = make('div', 'spc-buttons')
   const head = pane([total, sub], 'spc-total'),
     left = pane([make('h3', '', 'The haul'), lines], 'spc-lines')
-  root.append(head, left, buttons)
+  const tag = pane([make('b'), make('span')], 'spc-tag'),
+    shade = make('div', 'spc-shade')
+  root.append(shade, head, left, tag, buttons)
   left.hidden = true
+  tag.hidden = true
   const skipHint = button({label: 'Skip', key: 'E', tone: 'quiet', press: () => skip()})
   buttons.append(skipHint)
 
-  // Dearest last: the count builds.
-  const items = [...summary.haul].sort((a, b) => !!a.special - !!b.special || a.value - b.value),
-    pace = Math.max(0.06, Math.min(0.32, 6 / Math.max(1, items.length))),
-    falling = [],
-    heap = []
-  let next = 0,
-    wait = 0.8,
+  const items = summary.haul
+  let wait = 0.6,
     counted = 0,
     stage = 'count', // 'count', 'bonus', 'done'
     step = 0,
     cheer = 0,
     hurry = false,
     shown = 0
-  const q = new T.Quaternion(),
-    e = new T.Euler(),
-    v = new T.Vector3()
 
   const beat = () => {
     total.classList.remove('beat')
@@ -109,29 +103,38 @@ export function openCount(kit, {summary, save, on}) {
     root.append(p)
     setTimeout(() => p.remove(), 1150)
   }
-  function drop(item) {
-    const handle = set.packs.add(item.key),
-      i = heap.length,
-      a = i * 2.39996,
-      r = item.special === 'giant' ? 0 : Math.min(0.86, 0.16 * Math.sqrt(i % 34)),
-      size = handle?.size,
-      f = !size ? 1 : item.special === 'giant' ? 0.9 / Math.max(size.x, size.y) : Math.min(1, 0.42 / Math.max(size.x, size.y, size.z)),
-      rest = new T.Vector3(Math.cos(a) * r, 0.125 + Math.floor(i / 34) * 0.17, Math.sin(a) * r * 0.75),
-      rec = {handle, item, f, rest, t: hurry || kit.still ? 1 : 0, turn: (a % 1.6) - 0.8}
-    heap.push(rec)
-    falling.push(rec)
-  }
-  function land(rec) {
-    counted += rec.item.value
-    beat()
-    voice('tick', {at: Math.min(1, counted / Math.max(1, summary.things))})
-    cheer = Math.min(1, cheer + (rec.item.value > 40 ? 0.9 : 0.22))
-    if (rec.item.special || rec.item.value >= 60)
-      pop(
-        `${rec.item.special === 'golden' ? 'Golden pack! ' : rec.item.special === 'giant' ? 'The big one! ' : ''}${rec.item.name}  +${rec.item.value}`,
-      )
-    else if (heap.length % 9 === 0) pop(YAY[((heap.length / 9) % YAY.length) | 0])
-  }
+  const show = createCountShow(set, turns(items, summary.best), {
+    still: kit.still,
+    on: {
+      name(turn) {
+        const it = turn.items[0],
+          worth = turn.items.reduce((a, q) => a + q.value, 0),
+          what = it.special === 'golden' ? 'The golden pack' : it.special === 'giant' ? 'The giant thing' : it.name
+        tag.hidden = false
+        tag.classList.toggle('star', !!turn.star)
+        tag.children[0].textContent = turn.items.length > 1 ? `${what}  \u00d7${turn.items.length}` : what
+        tag.children[1].textContent = turn.star ? `Best find of the night  +${worth}` : `+${worth}`
+        tag.classList.remove('in')
+        void tag.offsetWidth
+        tag.classList.add('in')
+      },
+      star() {
+        shade.classList.add('on')
+        voice('open')
+        sub.textContent = 'And the best thing...'
+      },
+      land(item) {
+        counted += item.value
+        beat()
+        voice('tick', {at: Math.min(1, counted / Math.max(1, summary.things))})
+        cheer = Math.min(1, cheer + (item === summary.best ? 1 : item.value > 40 ? 0.7 : 0.12))
+        if (item === summary.best) {
+          voice('confirm')
+          pop(YAY[(items.length + item.value) % YAY.length])
+        }
+      },
+    },
+  })
   const line = (words, points, cls = '') => lines.append(make('div', 'spc-line ' + cls, [make('span', '', words), make('b', '', points)]))
 
   /** After the things: the list, what was lost, the best thing, then the scores. */
@@ -153,12 +156,7 @@ export function openCount(kit, {summary, save, on}) {
           cheer = 1
         }),
       summary.lost.count && (() => line(`Left on the cart: ${summary.lost.count}`, `-${summary.lost.value}`, 'miss')),
-      summary.best &&
-        (() => {
-          line('Best find', summary.best.name)
-          const rec = heap.find(r => r.item === summary.best)
-          if (rec) rec.star = 0.001
-        }),
+      summary.best && (() => line('Best find', summary.best.name)),
     ].filter(Boolean)
     return rows
   }
@@ -195,26 +193,25 @@ export function openCount(kit, {summary, save, on}) {
     buttons.firstChild.focus()
   }
   function skip() {
-    if (stage !== 'done') hurry = true
+    if (stage === 'done') return
+    hurry = true
+    show.rush()
   }
   const focus = createFocus(root, {back: () => (stage === 'done' ? on.done() : skip()), keys: true}),
     keys = e => e.code === 'KeyE' && !e.repeat && stage !== 'done' && skip()
   addEventListener('keydown', keys)
 
+  if (seen) skip()
+
   function frame(t, dt) {
-    if (stage === 'count') {
-      wait -= hurry ? 1 : dt
-      while (wait <= 0 && next < items.length) {
-        drop(items[next++])
-        wait += hurry ? 0.001 : pace
-        if (!hurry) break
-      }
-      if (next >= items.length && !falling.length) {
-        stage = 'bonus'
-        rows = tally()
-        sub.textContent = 'The list...'
-        wait = 0.6
-      }
+    show.step(dt, t)
+    if (stage === 'count' && show.done) {
+      stage = 'bonus'
+      tag.hidden = true
+      shade.classList.remove('on')
+      rows = tally()
+      sub.textContent = 'The list...'
+      wait = 0.6
     } else if (stage === 'bonus') {
       wait -= hurry ? 1 : dt
       if (wait <= 0) {
@@ -223,27 +220,6 @@ export function openCount(kit, {summary, save, on}) {
         wait = 0.42
         beat()
       }
-    }
-    for (let i = falling.length - 1; i >= 0; i--) {
-      const r = falling[i]
-      r.t = Math.min(1, r.t + dt / 0.42)
-      if (r.t >= 1) {
-        falling.splice(i, 1)
-        land(r)
-      }
-    }
-    for (const r of heap) {
-      if (!r.handle) continue
-      const fall = 1 - r.t * r.t
-      v.copy(r.rest)
-      v.y += fall * 2.6
-      if (r.star) {
-        r.star = Math.min(1, r.star + dt * 1.4)
-        const s = r.star * r.star * (3 - 2 * r.star)
-        v.lerp(set.camera.position.clone().set(0, 1.28, 0.9), s)
-      }
-      q.setFromEuler(e.set(fall * 4, r.star ? t * 1.2 : r.turn + fall * 3, fall * 2))
-      r.handle.set(v, q, r.f)
     }
     shown += (counted - shown) * Math.min(1, dt * 14)
     total.textContent = Math.round(Math.abs(counted - shown) < 1 ? counted : shown)

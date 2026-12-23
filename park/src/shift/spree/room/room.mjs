@@ -1,14 +1,17 @@
 // Your room: what you have won and been given stands on the shelves. Look closer, or move things about.
 import * as T from 'three'
 import {createSet, solid} from './stage-set.mjs'
-import {buildRoom, slotAt, slotSize, SLOTS, COLS} from './room-set.mjs'
+import {buildRoom, slotAt, slotSize, untidy, SLOTS, HONOR, COLS} from './room-set.mjs'
 import {CSS} from './screen-style.mjs'
 import {createSurface, pane, button, make, addCss, createFocus, voice} from '../../wrist/kit.mjs'
 import {buildGift} from '../../guests/gift-models.mjs'
 import {moveThing, unpackGifts} from '../record.mjs'
 
-// Middle shelves fill first, from the middle outwards.
-const ORDER = [1, 2, 0, 3].flatMap(row => [5, 6, 4, 7, 3, 8, 2, 9, 1, 10, 0, 11].map(col => row * COLS * 2 + col))
+// The two middle shelves fill first, then the others, scattered the way things get put down.
+const ORDER = [[1, 2], [0, 3]].flatMap(rows =>
+  Array.from({length: COLS * 4}, (_, i) => (i * 7) % (COLS * 4)).map(k => rows[k >= COLS * 2 ? 1 : 0] * COLS * 2 + (k % (COLS * 2))),
+)
+const worth = q => (q.special ? 1000 : 0) + (q.value || 30)
 
 /** save: the day's save. back(): leaves the room. Returns {close(), set, look(id), select(slot)}. */
 export function openRoom(kit, {save, back}) {
@@ -19,6 +22,13 @@ export function openRoom(kit, {save, back}) {
   buildRoom(set, {best: record.runs[0]?.score})
 
   // ---- the things ----
+  // The best thing you have takes the place of honor, unless you have put something there yourself.
+  const honored = record.room.find(q => q.slot === HONOR),
+    best = [...record.room].sort((a, b) => worth(b) - worth(a))[0]
+  if (best && !honored?.chosen && best !== honored) {
+    if (honored) honored.slot = best.slot
+    best.slot = HONOR
+  }
   const free = ORDER.filter(n => !record.room.some(q => q.slot === n))
   for (const item of record.room) if (item.slot == null || item.slot >= SLOTS) item.slot = free.shift()
   save.set('spree', record)
@@ -26,7 +36,7 @@ export function openRoom(kit, {save, back}) {
   const things = record.room
     .filter(q => q.slot != null)
     .map(item => {
-      const t = {item, turn: ((item.slot * 37) % 9) / 30 - 0.13, spin: 0, lift: 0}
+      const t = {item, turn: untidy(item.slot, 3) * 0.42, spin: 0, lift: 0}
       if (item.kind === 'gift') {
         t.object = buildGift(item.key)
         t.height = 0.2
@@ -34,9 +44,7 @@ export function openRoom(kit, {save, back}) {
       } else {
         t.handle = set.packs.add(item.key)
         if (!t.handle) return null
-        const s = t.handle.size
-        t.scale = Math.min(1, (slotSize.w * 0.88) / s.x, (slotSize.h * 0.82) / s.y, 0.28 / s.z)
-        t.height = s.y * t.scale
+        fit(t)
       }
       if (item.special === 'golden') {
         t.glow = sprites.make('gold', 0.55)
@@ -45,6 +53,12 @@ export function openRoom(kit, {save, back}) {
       return t
     })
     .filter(Boolean)
+  function fit(t) {
+    const s = t.handle.size,
+      roomy = t.item.slot === HONOR ? 1.5 : 1
+    t.scale = Math.min(1.35 * roomy, (slotSize.w * 0.9 * roomy) / s.x, (slotSize.h * 0.84 * roomy) / s.y, (0.28 * roomy) / s.z)
+    t.height = s.y * t.scale
+  }
   const at = slot => things.find(t => t.item.slot === slot)
 
   const marker = mesh(
@@ -62,8 +76,8 @@ export function openRoom(kit, {save, back}) {
     card = pane([], 'spc-card'),
     buttons = make('div', 'spc-buttons')
   root.append(title, card, buttons)
-  let chosen = things.length ? at(ORDER.find(n => at(n))) : null,
-    cursor = chosen?.item.slot ?? ORDER[0],
+  let chosen = at(HONOR) || at(ORDER.find(n => at(n))) || null,
+    cursor = chosen?.item.slot ?? HONOR,
     mode = 'browse', // 'browse', 'close', 'move'
     drag = null,
     pan = 0,
@@ -78,7 +92,7 @@ export function openRoom(kit, {save, back}) {
     else if (mode === 'move') card.append(make('b', '', `Moving: ${item.name}`), make('p', 'dw-dim', 'Pick a new place for it.'))
     else if (item) {
       card.append(
-        make('b', '', item.name),
+        make('b', '', item.times > 1 ? `${item.name}  \u00d7${item.times}` : item.name),
         make(
           'p',
           '',
@@ -115,6 +129,8 @@ export function openRoom(kit, {save, back}) {
       moveThing(save, chosen.item.id, slot)
       chosen.item.slot = slot
       if (other && other !== chosen) other.item.slot = from
+      // bigger on the pedestal, ordinary size on a shelf
+      for (const t of [chosen, other]) if (t?.handle) fit(t)
       chosen.lift = 1
       if (other) other.lift = 1
       voice('confirm')
@@ -126,14 +142,20 @@ export function openRoom(kit, {save, back}) {
     }
     show()
   }
+  /** The place one press away. The honor sits between the two units, level with the middle shelves. */
+  function beside(n, step) {
+    const across = Math.abs(step) === 1
+    if (n === HONOR) return across ? 12 + (step < 0 ? 5 : 6) : n
+    const col = n % 12,
+      row = Math.floor(n / 12)
+    if (across && (row === 1 || row === 2) && col === (step > 0 ? 5 : 6)) return HONOR
+    return across ? row * 12 + Math.max(0, Math.min(11, col + step)) : Math.max(0, Math.min(3, row + step / 12)) * 12 + col
+  }
   const keys = e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return
       const step = {ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1, ArrowUp: -12, KeyW: -12, ArrowDown: 12, KeyS: 12}[e.code]
-      if (step && mode !== 'close') {
-        const col = (cursor % 12) + (Math.abs(step) === 1 ? step : 0),
-          row = Math.floor(cursor / 12) + (Math.abs(step) === 12 ? step / 12 : 0)
-        select(Math.max(0, Math.min(3, row)) * 12 + Math.max(0, Math.min(11, col)))
-      } else if (step) chosen.spin += step > 0 ? 0.5 : -0.5
+      if (step && mode !== 'close') select(beside(cursor, step))
+      else if (step) chosen.spin += step > 0 ? 0.5 : -0.5
       else if (/^(KeyE|Enter|Space)$/.test(e.code)) mode === 'move' ? select(cursor) : enter(mode === 'close' ? 'browse' : 'close')
       else if (e.code === 'KeyM' && mode === 'browse') enter('move')
       else if (e.code === 'Escape') mode === 'browse' ? back() : enter('browse')
@@ -245,6 +267,7 @@ export function openRoom(kit, {save, back}) {
       removeEventListener('pointerup', up)
       focus.end()
       root.dw.end()
+      for (const t of things) t.object?.removeFromParent() // gift models share their shapes: not ours to free
       set.dispose()
     },
   }

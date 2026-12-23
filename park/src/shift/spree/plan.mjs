@@ -5,6 +5,17 @@ export const SPREE = {
   start: {l: '0', x: 0, z: 6, yaw: 0}, // inside the front doors, facing the park
   countdown: 3.6, // 3, 2, 1 at the gate
   horn: 1.8, // the freeze after the horn, before the count
+  hour: 13, // the park's brightest light, whatever the clock says
+  // The shutters are down, then the park comes on bank by bank: seconds into the countdown, and the lands that wake.
+  lights: {
+    dim: 0.1,
+    banks: [
+      [0.5, ['crew0', 'tide0', 'star0', 'paper0', 'orchard0']],
+      [1.4, ['dig0', 'midway0', 'pipe0', 'yard0']],
+      [2.3, ['clock1', 'collect1', 'crew1', 'market1', 'midway1', 'tide1']],
+      [3.1, ['all']],
+    ],
+  },
   gate: {half: 2.6, depth: 2.2}, // the zone that banks a cart
   startBack: 1.6, // you start this far behind its middle, with the arch ahead
   cart: {rim: 250, max: 420}, // liters: above the rim the pile wobbles, nothing goes above max

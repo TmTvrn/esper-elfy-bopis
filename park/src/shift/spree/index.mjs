@@ -3,6 +3,7 @@ import {createRunView} from './run-view.mjs'
 import {openCount} from './room/count.mjs'
 import {openRoom as openRoomScreen} from './room/room.mjs'
 import {openSave} from '../day/save.mjs'
+import {fileRun, unpackGifts} from './record.mjs'
 
 let outside = null // the room, opened from the front menu with no day running
 
@@ -40,15 +41,19 @@ export function createSpreePart(kit) {
     },
     event(e) {
       run?.event(e)
-      if (e.kind === 'dayOver' && run) {
-        const count = () =>
-          openCount(kit, {
-            summary: e.summary,
-            save: save(),
-            on: {room, again: () => kit.action('restart'), done: () => kit.action('leave')},
-          })
-        run.result = count
-        show(count)
+      if (e.kind === 'dayOver' && run && !run.result) {
+        // one thing on screen at a time: the run's own glass is put away, and the run is filed once only
+        run.hud.root.hidden = true
+        const filed = fileRun(save(), e.summary)
+        unpackGifts(save())
+        let seen = false
+        run.result = () => {
+          const on = {room, again: () => kit.action('restart'), done: () => kit.action('leave')},
+            open = openCount(kit, {summary: e.summary, filed, seen, on})
+          seen = true
+          return open
+        }
+        show(run.result)
       }
     },
     end() {

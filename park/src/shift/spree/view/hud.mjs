@@ -24,7 +24,7 @@ export function createSpreeHud({touch, reach}) {
       root,
       '<div class="row"><span>Banked</span><b class="in">0</b></div><div class="row cart"><span>On the cart</span><b>0</b></div><div class="spr-fill"><i></i><u></u></div><div class="spr-note"></div>',
     ),
-    list = make('div', 'spr-list glass', root, '<h4>Shopping list</h4><ul></ul>'),
+    list = make('div', 'spr-list glass', root, '<ul></ul>'),
     big = make('div', 'spr-big', root),
     aim = make('div', 'spr-aim', root, '<b></b>'),
     combo = make('div', 'spr-combo', root),
@@ -64,6 +64,43 @@ export function createSpreeHud({touch, reach}) {
   let shown = 0,
     comboUntil = 0,
     noteUntil = 0
+
+  // ---- the list: built once, then ticked; only the nearest unfound line says where it is ----
+  let rows = null
+  function tickOff(spree) {
+    const B = spree.bonus
+    if (!rows) {
+      const things = [
+        ...B.list.map(q => ({name: q.name, where: q.where, at: q, is: it => it.key === q.key})),
+        ...[B.golden, B.giant].filter(Boolean).map(p => ({
+          name: p.special === 'golden' ? 'The golden pack' : 'The giant thing',
+          where: p.where,
+          at: p,
+          gold: true,
+          is: it => it.special === p.special,
+        })),
+      ]
+      rows = things.map(q => {
+        const li = make('li', q.gold ? 'gold' : '', items, `<i></i><span>${escapeHtml(q.name)}<small></small></span>`)
+        return {...q, li, where: q.where, small: li.querySelector('small'), got: false}
+      })
+    }
+    let near = null,
+      least = Infinity
+    for (const r of rows) {
+      const got = spree.banked.some(r.is) || spree.pile.items.some(r.is)
+      if (got !== r.got) r.li.classList.toggle('got', (r.got = got))
+      const d = r.at.l === spree.me.l ? Math.hypot(r.at.x - spree.me.x, r.at.z - spree.me.z) : 1e4
+      if (!got && d < least) [near, least] = [r, d]
+    }
+    for (const r of rows) {
+      const words = r === near ? r.where + (least < 1e4 ? `, ${Math.round(least)} m` : '') : ''
+      if (r.words !== words) {
+        r.small.textContent = r.words = words
+        r.li.classList.toggle('near', !!words)
+      }
+    }
+  }
 
   return {
     root,
@@ -110,25 +147,7 @@ export function createSpreeHud({touch, reach}) {
       set('tall', spree.pile.liters > 250, v => fill.classList.toggle('tall', v))
       if (t > noteUntil) set('note', spree.pile.wobble > 0.55 ? 'Piled high. Easy on the corners.' : '', v => (note.textContent = v))
       else was.note = null
-      const have = new Set([...spree.banked, ...spree.pile.items].map(q => q.key)),
-        safe = new Set(spree.banked.map(q => q.key)),
-        B = spree.bonus
-      if (B) {
-        const prize = (p, label) =>
-          p
-            ? `<li class="gold${[...spree.banked, ...spree.pile.items].some(q => q.special === p.special) ? ' got' : ''}"><i></i><span>${label}<small>${escapeHtml(p.where)}</small></span></li>`
-            : ''
-        const rows =
-          B.list
-            .map(
-              q =>
-                `<li class="${have.has(q.key) ? 'got' : ''}"><i></i><span>${escapeHtml(q.name)}<small>${safe.has(q.key) ? 'safe in the bank' : escapeHtml(q.where)}</small></span></li>`,
-            )
-            .join('') +
-          prize(B.golden, 'The golden pack') +
-          prize(B.giant, 'The giant thing')
-        set('list', rows, v => (items.innerHTML = v))
-      }
+      if (spree.bonus) tickOff(spree)
       aim.classList.toggle('on', !!aimed)
       if (aimed) {
         aim.style.transform = `translate(${aimed.x.toFixed(1)}px,${aimed.y.toFixed(1)}px)`

@@ -20,6 +20,14 @@ export const CSS = `
 .spc-card b{font-size:calc(22*var(--u));display:block}
 .spc-card p{margin:calc(6*var(--u)) 0 0}
 .spc-title{left:16px;top:16px}
+.spc-tag{left:50%;bottom:84px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.spc-tag b{display:block;font-size:calc(30*var(--u))}
+.spc-tag span{font-size:calc(22*var(--u));font-weight:800;color:#ffe08a}
+.spc-tag.in{animation:spc-tag .22s cubic-bezier(.2,1.8,.4,1)}
+.spc-tag.star b{font-size:calc(44*var(--u))}
+.spc-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 40% at 50% 52%,transparent 40%,rgba(8,6,30,.78));opacity:0;transition:opacity .35s}
+.spc-shade.on{opacity:1}
+@keyframes spc-tag{0%{scale:.6;opacity:0}100%{scale:1;opacity:1}}
 @keyframes spc-beat{0%{scale:1.14}100%{scale:1}}
 @keyframes spc-in{0%{opacity:0;translate:-24px 0}100%{opacity:1;translate:0 0}}
 @keyframes spc-pop{0%{opacity:0;scale:.6}15%{opacity:1;scale:1.06}75%{opacity:1}100%{opacity:0;translate:-50% -30px}}

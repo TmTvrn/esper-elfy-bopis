@@ -19,15 +19,18 @@ body:has(.spr,.spc) #shift>:is(.hand,.do,.side,.dot,.toasts,.ride),body:has(.spr
 .spr-fill.tall i{background:linear-gradient(#ffe9a0,#ffa42c)}
 .spr-fill u{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.85}
 .spr-note{margin-top:calc(6*var(--u));font-size:calc(14*var(--u));color:#ffd9a0;min-height:1.25em}
-.spr-list{position:absolute;right:calc(16*var(--u));top:calc(14*var(--u));border-radius:calc(18*var(--u)) calc(30*var(--u)) calc(18*var(--u)) calc(30*var(--u));padding:calc(12*var(--u)) calc(18*var(--u));width:calc(270*var(--u))}
-.spr-list h4{margin:0 0 calc(4*var(--u));font-size:calc(13*var(--u));letter-spacing:.14em;color:#9df3dc;text-transform:uppercase}
-.spr-list li{list-style:none;display:grid;grid-template-columns:calc(20*var(--u)) 1fr;gap:calc(8*var(--u));margin:calc(5*var(--u)) 0;font-size:calc(16*var(--u))}
+.spr-list{position:absolute;right:calc(16*var(--u));top:calc(14*var(--u));border-radius:calc(16*var(--u)) calc(28*var(--u)) calc(16*var(--u)) calc(28*var(--u));padding:calc(10*var(--u)) calc(16*var(--u));min-width:calc(180*var(--u));max-width:calc(250*var(--u))}
 .spr-list ul{margin:0;padding:0}
-.spr-list li i{width:calc(18*var(--u));height:calc(18*var(--u));border-radius:45% 55% 50% 50%;border:2px solid #b3c9ea;margin-top:2px}
-.spr-list li small{display:block;color:#b3c9ea;font-size:calc(12.5*var(--u));font-weight:500}
-.spr-list li.got{color:#9df3dc}
-.spr-list li.got i{background:#35c795;border-color:#c9f8df;animation:spr-pop .4s cubic-bezier(.2,2,.4,1)}
+.spr-list li{position:relative;list-style:none;display:grid;grid-template-columns:calc(18*var(--u)) 1fr;gap:calc(8*var(--u));margin:calc(3*var(--u)) 0;font-size:calc(17*var(--u))}
+.spr-list li i{width:calc(16*var(--u));height:calc(16*var(--u));border-radius:45% 55% 50% 50%;border:2px solid #b3c9ea;margin-top:calc(3*var(--u));position:relative}
+.spr-list li small{display:block;color:#9df3dc;font-size:calc(13*var(--u));font-weight:500}
+.spr-list li small:empty{display:none}
+.spr-list li.near{font-size:calc(19*var(--u))}
 .spr-list li.gold i{border-color:#ffd166;border-radius:50%}
+.spr-list li.got{color:#9df3dc;animation:spr-got .7s cubic-bezier(.2,1.8,.4,1)}
+.spr-list li.got span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.spr-list li.got i{background:#35c795;border-color:#c9f8df;animation:spr-pop .4s cubic-bezier(.2,2,.4,1)}
+.spr-list li.got i::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:3px solid #fff0a0;animation:spr-ring .7s ease-out forwards}
 .spr-list li.gold.got i{background:#ffd166}
 .spr-big{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:calc(150*var(--u));font-weight:900;color:#fff6dc;-webkit-text-stroke:calc(5*var(--u)) #142a4a;paint-order:stroke fill;text-shadow:0 10px 30px rgba(4,9,32,.6);opacity:0}
 .spr-big small{display:block;font-size:.24em;-webkit-text-stroke-width:calc(3*var(--u))}
@@ -51,9 +54,11 @@ body:has(.spr,.spc) #shift>:is(.hand,.do,.side,.dot,.toasts,.ride),body:has(.spr
 .spr-hint kbd{font:700 .85em system-ui;border:1.5px solid #d6eeff;border-radius:6px;padding:0 .45em;margin:0 .15em}
 .spr-grab{position:absolute;right:5vmin;bottom:22vmin;width:104px;height:104px;border-radius:46% 54% 52% 48%;pointer-events:auto;touch-action:none;color:#fff;font:800 18px system-ui;display:none}
 .spr.touch .spr-grab{display:block}
-.spr.touch .spr-hint,.spr.touch .spr-list li small{display:none}
+.spr.touch .spr-hint{display:none}
 .spr-flash{position:absolute;inset:0;background:radial-gradient(transparent 55%,rgba(255,80,60,.55));opacity:0;transition:opacity .3s}
 @keyframes spr-beat{0%{scale:1.16}100%{scale:1}}
+@keyframes spr-got{0%{translate:0 0;scale:1}25%{translate:-14px 0;scale:1.18}100%{translate:0 0;scale:1}}
+@keyframes spr-ring{0%{scale:.6;opacity:1}100%{scale:2.8;opacity:0}}
 @keyframes spr-pop{0%{scale:.3}100%{scale:1}}
 @keyframes spr-big{0%{opacity:0;scale:1.7}22%{opacity:1;scale:1}72%{opacity:1;scale:1.02}100%{opacity:0;scale:.86}}
 @keyframes spr-plus{0%{opacity:0;translate:-50% 0;scale:.5}18%{opacity:1;scale:1.15}100%{opacity:0;translate:-50% calc(-70*var(--u));scale:1}}

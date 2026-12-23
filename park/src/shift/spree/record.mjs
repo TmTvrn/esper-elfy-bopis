@@ -49,17 +49,22 @@ export function fileRun(save, summary) {
     stamp = when(save.week, n),
     before = record.runs[0]?.score || 0
   record.runs = [...record.runs, {n, score: summary.score, when: stamp}].sort((a, b) => b.score - a.score).slice(0, RUNS)
-  for (const it of keepers(summary.haul))
-    record.room.push({
-      id: n + ':' + it.id,
-      kind: 'pack',
-      key: it.key,
-      name: it.name,
-      value: it.value,
-      special: it.special,
-      when: stamp,
-      where: it.where || it.from || 'the park',
-    })
+  for (const it of keepers(summary.haul)) {
+    // the shelves keep one of each: winning it again only counts up
+    const had = !it.special && record.room.find(q => q.kind === 'pack' && q.key === it.key)
+    if (had) had.times = (had.times || 1) + 1
+    else
+      record.room.push({
+        id: n + ':' + it.id,
+        kind: 'pack',
+        key: it.key,
+        name: it.name,
+        value: it.value,
+        special: it.special,
+        when: stamp,
+        where: it.where || it.from || 'the park',
+      })
+  }
   // What has not been arranged by hand makes way first.
   while (record.room.length > ROOM) {
     const i = record.room.findIndex(q => q.slot == null && !q.special)
@@ -90,6 +95,7 @@ export function moveThing(save, id, slot) {
   if (!item) return record
   if (other) other.slot = item.slot
   item.slot = slot
+  item.chosen = true
   save.set(KEY, record)
   return record
 }

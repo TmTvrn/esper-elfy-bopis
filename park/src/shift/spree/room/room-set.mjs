@@ -4,17 +4,25 @@ import {paint, solid} from './stage-set.mjs'
 
 export const COLS = 6,
   ROWS = 4,
-  SLOTS = COLS * ROWS * 2
+  HONOR = COLS * ROWS * 2, // the lit place between the two units, for the best thing you have
+  SLOTS = HONOR + 1
 const CELL = {w: 0.36, h: 0.45},
   BOARD = [1.66, 1.21, 0.76, 0.31], // the top of each shelf, highest first
-  WALL = -1.9
+  WALL = -1.9,
+  GAP = 0.4, // half the space between the units, where the honor stands
+  PEDESTAL = 1.14
 
-/** Where slot n stands: rows count from the top, six places to a unit, two units side by side. */
+/** A fixed bit of disorder for slot n, -1..1. */
+export const untidy = (n, salt = 0) => Math.sin(n * 12.9898 + salt * 4.1 + 1) % 1
+
+/** Where slot n stands: rows count from the top, six places to a unit, two units side by side, then the honor. */
 export function slotAt(n, out = new T.Vector3()) {
+  if (n === HONOR) return out.set(0, PEDESTAL, WALL + 0.24)
   const row = Math.floor(n / (COLS * 2)),
     col = n % (COLS * 2),
-    unit = col < COLS ? 0 : 1
-  return out.set((unit ? 0.14 : -0.14 - COLS * CELL.w) + ((col % COLS) + 0.5) * CELL.w, BOARD[row], WALL + 0.2)
+    unit = col < COLS ? 0 : 1,
+    x = (unit ? GAP : -GAP - COLS * CELL.w) + ((col % COLS) + 0.5) * CELL.w
+  return out.set(x + untidy(n, 1) * 0.035, BOARD[row], WALL + 0.21 + untidy(n, 2) * 0.07)
 }
 export const slotSize = CELL
 
@@ -97,7 +105,7 @@ const poster = (title, small, bg, ink) =>
 export function buildRoom(set, {best = 0} = {}) {
   const {scene, mesh, sprites} = set,
     box = (w, h, d, m, x, y, z) => mesh(new T.BoxGeometry(w, h, d), m, x, y, z)
-  scene.add(new T.HemisphereLight('#ffe9d2', '#3a2448', 1.25))
+  scene.add(new T.HemisphereLight('#ffe9d2', '#3a2448', 0.95))
   const lamp = new T.PointLight('#ffb469', 7, 9, 1.6),
     moon = new T.DirectionalLight('#a9c4ff', 0.6),
     front = new T.DirectionalLight('#ffe6c6', 0.9)
@@ -119,15 +127,38 @@ export function buildRoom(set, {best = 0} = {}) {
   const wood = solid('#e8c795'),
     back = solid('#5b3a5e'),
     wide = COLS * CELL.w
-  for (const x of [-0.14 - wide / 2, 0.14 + wide / 2]) {
+  const brass = solid('#d9a93f', {metalness: 0.7, roughness: 0.3}),
+    bulb = new T.MeshBasicMaterial({color: '#fff0c4', toneMapped: false})
+  for (const x of [-GAP - wide / 2, GAP + wide / 2]) {
+    // a picture lamp over each unit
+    box(0.62, 0.045, 0.07, brass, x, 2.33, WALL + 0.3)
+    box(0.56, 0.008, 0.045, bulb, x, 2.304, WALL + 0.3)
+    box(0.03, 0.03, 0.28, brass, x, 2.34, WALL + 0.15)
+    const shine = new T.PointLight('#ffd9a0', 1.5, 2.8, 1.4)
+    shine.position.set(x, 1.95, WALL + 0.75)
+    scene.add(shine)
     box(wide + 0.04, 1.86, 0.03, back, x, 1.13, WALL + 0.03)
     for (const y of [...BOARD, 2.08]) box(wide + 0.1, 0.035, 0.34, wood, x, y - 0.018, WALL + 0.18)
     for (const s of [-1, 1]) box(0.05, 2.1, 0.34, wood, x + s * (wide / 2 + 0.03), 1.05, WALL + 0.18)
   }
+  // The place of honor: velvet, a gold frame, a pedestal and its own light.
+  box(0.62, 1.12, 0.02, solid('#2b1a44', {roughness: 0.95}), 0, 1.53, WALL + 0.03)
+  for (const [w, h, x, y] of [[0.68, 0.04, 0, 2.11], [0.68, 0.04, 0, 0.95], [0.035, 1.2, -0.325, 1.53], [0.035, 1.2, 0.325, 1.53]])
+    box(w, h, 0.06, brass, x, y, WALL + 0.06)
+  mesh(new T.CylinderGeometry(0.24, 0.27, 0.05, 32), brass, 0, PEDESTAL - 0.028, WALL + 0.24)
+  mesh(new T.CylinderGeometry(0.05, 0.07, 0.2, 20), brass, 0, PEDESTAL - 0.15, WALL + 0.2)
+  const spot = new T.PointLight('#ffe6b0', 2.2, 1.6, 1.2)
+  spot.position.set(0, 1.85, WALL + 0.55)
+  scene.add(spot)
+  const aura = sprites.make('gold', 0.9)
+  aura.position.set(0, 1.42, WALL + 0.09)
+  aura.material.opacity = 0.55
+  scene.add(aura)
+
   // A string of little lights along the top of the shelves.
   for (let i = 0; i < 30; i++) {
-    const x = -2.35 + (i / 29) * 4.7,
-      y = 2.19 - Math.abs(Math.sin((i / 29) * Math.PI * 4)) * 0.09,
+    const x = -2.6 + (i / 29) * 5.2,
+      y = 2.24 - Math.abs(Math.sin((i / 29) * Math.PI * 4)) * 0.09,
       color = ['#ffd166', '#ff9ab0', '#8ff0d8'][i % 3]
     mesh(new T.SphereGeometry(0.018, 8, 6), new T.MeshBasicMaterial({color, toneMapped: false}), x, y, WALL + 0.36)
     const g = sprites.make('gold', 0.16)

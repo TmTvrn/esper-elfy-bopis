@@ -39,12 +39,22 @@ test('the room never holds more than its shelves, and special things stay', () =
       save,
       run(
         10,
-        ['a', 'b', 'c', 'd', 'e', 'f'].map(k => pack(k + i, k, 1)),
+        ['a', 'b', 'c', 'd', 'e', 'f'].map(k => pack(k + i, k + i, 1)),
       ),
     )
   const room = readRecord(save).room
   assert.equal(room.length, 48)
   assert.ok(room.some(q => q.special === 'golden'))
+})
+
+test('the same pack won again counts up instead of standing twice', () => {
+  const save = memory()
+  fileRun(save, run(10, [pack('a', 'x', 2)]))
+  fileRun(save, run(10, [pack('b', 'x', 2)]))
+  assert.deepEqual(
+    readRecord(save).room.map(q => q.times),
+    [2],
+  )
 })
 
 test('moving a thing onto another swaps their places', () => {

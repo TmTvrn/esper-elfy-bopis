@@ -19,6 +19,7 @@ export class Spree extends Day {
     this.state = 'ready'
     this.until = SPREE.countdown
     this.beat = 4
+    this.banksLit = 0
     const G = options.gate || SPREE.start,
       at = world.nav[G.l].stand(G.x, G.z, 4, null, 0.6) || [G.x, G.z],
       gate = {...G, x: at[0], z: at[1]}
@@ -62,7 +63,7 @@ export class Spree extends Day {
     return 'Spree'
   }
   get hour() {
-    return 21
+    return SPREE.hour
   }
   /** The plain picture of a day, for parts that ask during a spree. */
   view() {
@@ -172,8 +173,20 @@ export class Spree extends Day {
     if (now !== before && (now === 30 || (now <= 10 && now > 0))) this.tell('spree', {state: 'go', left: now})
     if (this.left <= 0) this.horn()
   }
+  /** Switches for the park's lights, which the shift reads each step. */
+  lightUp(at) {
+    const {dim, banks} = SPREE.lights
+    if (!this.dark) {
+      this.dark = true
+      this.power.push({key: 'all', value: dim, now: true})
+    }
+    while (this.banksLit < banks.length && at >= banks[this.banksLit][0]) {
+      for (const key of banks[this.banksLit++][1]) this.power.push({key, value: 1})
+    }
+  }
   countDown(dt) {
     this.until -= dt
+    this.lightUp(SPREE.countdown - this.until)
     const n = Math.ceil(this.until - 0.6)
     if (n < this.beat && n >= 1) this.tell('spree', {state: 'ready', left: (this.beat = n)})
     if (this.until <= 0) {
