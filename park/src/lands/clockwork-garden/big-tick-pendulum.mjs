@@ -9,7 +9,7 @@ import {every} from '../../core/clock.mjs'
 import {cueAt} from '../../sound/index.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {TOP} from '../../core/hero-models.mjs'
-const INK='#1a1030',CREAM='#fff0c8',DARK='#0b2a30',DEEP='#123f42',WARM='#ffe3a0',L=LANDS.clock,[BR,BR2]=L.metal
+const INK='#1a1030',CREAM='#fff0c8',DARK='#0b2a30',L=LANDS.clock,[BR,BR2]=L.metal
 const PY=11.28,LEN=8,T=5.7,A=.139                                  // axle height, rod to the middle of the bob, seconds for a full swing, 8 degrees
 const phase=t=>t/T+.09,angle=t=>A*sin(tau*phase(t))
 const beats=t=>{const p=phase(t)*2-.5,n=Math.floor(p),u=Math.min(1,(p-n)*7);return n+u*u*(3-2*u)}          // one step at each end of the swing

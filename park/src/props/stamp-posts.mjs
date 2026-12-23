@@ -5,7 +5,7 @@ import {LANDS} from '../style/lands.mjs'
 import {define,PI} from '../core/prop-kit.mjs'
 import {crest} from './guest-amenities.mjs'
 
-const INK='#2b2146',PAD='#4a3a8c'
+const PAD='#4a3a8c'
 for(const k of Object.keys(LANDS)){const L=LANDS[k]
  define('stamp_'+k,b=>{
   b.cyl(.2,.06,0,.03,0,{c:L.metal[1],n:10});b.cyl(.14,.05,0,.085,0,{c:L.metal[0],n:10})

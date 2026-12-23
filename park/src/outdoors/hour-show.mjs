@@ -6,7 +6,7 @@ import {every} from '../core/clock.mjs'
 import {since} from '../motion/turn-of-the-tide.mjs'
 import {solid,lit} from '../core/prop-kit.mjs'
 
-const M=new T.Matrix4(),Q=new T.Quaternion(),S=new T.Vector3(),E=new T.Euler(),C=new T.Color(),ONE=new T.Vector3(1,1,1)
+const M=new T.Matrix4(),Q=new T.Quaternion(),S=new T.Vector3(),E=new T.Euler(),C=new T.Color(),GLOW=new T.Color('#fff3b0'),ONE=new T.Vector3(1,1,1)
 const paint=(g,c)=>{const n=g.attributes.position.count,a=new Float32Array(n*3);C.set(c);for(let i=0;i<n;i++)C.toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3));return g}
 function herd(name,geo,mat,spots,tint){
  const m=new T.InstancedMesh(geo,mat,spots.length);m.name=name;m.userData.moving=m.userData.rig=m.userData.plan=true;m.frustumCulled=false
@@ -21,7 +21,7 @@ export function moonRow(spots,[x,z]){
  let on=false
  every(()=>{const a=act(x,z,13);if(a<0&&!on)return;on=a>=0
   spots.forEach(([u,y,v],i)=>{const k=a<0?0:Math.min(1,Math.max(0,(a-i*.45)/.3))*Math.min(1,(13-a)/1.5),s=1+.55*k*(1+.2*Math.sin(a*6-i))
-   lamps.setMatrixAt(i,M.compose(V(u,y,v),Q.identity(),S.setScalar(s)));lamps.setColorAt(i,C.set('#8f86b8').lerp(new T.Color('#fff3b0'),k))})
+   lamps.setMatrixAt(i,M.compose(V(u,y,v),Q.identity(),S.setScalar(s)));lamps.setColorAt(i,C.set('#8f86b8').lerp(GLOW,k))})
   lamps.instanceMatrix.needsUpdate=lamps.instanceColor.needsUpdate=true})
 }
 /** A row of split flaps above the departure board; `spots` are their hinges, turned to face `ang`. */
@@ -45,9 +45,9 @@ export function totems(spots,colours){
  k.setAttribute('position',new T.Float32BufferAttribute(p,3));k.setAttribute('color',new T.Float32BufferAttribute(c,3));k.computeVertexNormals()
  const caps=herd('Row post caps',cap,solid,spots,i=>colours[i])
  const kites=herd('Lot kites',k,solid,spots,i=>colours[i])
- let on=true
- every(t=>{const moving=spots.map(([x,,z])=>act(x,z,12))
-  if(!on&&moving.every(a=>a<0))return;on=moving.some(a=>a>=0)
+ let on=true;const moving=spots.map(()=>-1) // seconds since the hour reached each post, -1 when it stands still
+ every(()=>{let any=false;for(let i=0;i<spots.length;i++)if((moving[i]=act(spots[i][0],spots[i][2],12))>=0)any=true
+  if(!on&&!any)return;on=any
   spots.forEach(([x,y,z],i)=>{const a=moving[i],d=a<0?0:Math.min(1,a*2)*(1-a/12)
    caps.setMatrixAt(i,M.compose(V(x,y,z),Q.setFromEuler(E.set(0,0,Math.sin(a*5)*.55*d)),ONE))
    const hop=Math.abs(Math.sin(a*3.2+i))*1.5*d

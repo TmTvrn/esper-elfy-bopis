@@ -7,7 +7,7 @@ import {LevelNav,Routes} from './routes.mjs'
 import {mend} from './missing-doors.mjs'
 import {insidePolygon} from '../../core/polygon.mjs'
 export const RAMP={rise:.6,run:9.2,flat:.925,r0:11.1,r1:13.9,mid:12.5,arc:11.2,start:-70*Math.PI/180,span:6}
-export const SIDES={n:[0,1],s:[0,-1],e:[1,0],w:[-1,0]}
+const SIDES={n:[0,1],s:[0,-1],e:[1,0],w:[-1,0]}
 /** Height on the spring ramp after s metres, matching the helix drawn in model.mjs spring(). */
 export function rampY(s){
  const n=Math.floor(s/RAMP.run),q=s-n*RAMP.run,f=RAMP.flat
@@ -15,7 +15,7 @@ export function rampY(s){
 }
 export const rampAngle=s=>RAMP.start+s/RAMP.arc
 
-export const FACING={N:'n',S:'s',E:'e',W:'w'}
+const FACING={N:'n',S:'s',E:'e',W:'w'}
 // What a job written in the plan means here. Several words may share one mechanic; any other word is a short timed task.
 const JOB={start:'start',clockin:'start',cart:'carts',carts:'carts',pack:'bench',stage:'stage',receive:'receive',unpack:'receive',aside:'aside',compactor:'compactor',bay:'bay',bin:'bin'}
 /** Box b drawn in room box `home`, after `turn` quarter turns anticlockwise about the room's middle (plankit.carried). */
@@ -280,7 +280,7 @@ export function shelfPlaces(world,products,where){
  }
  return missed
 }
-export const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway',clock:'Clockwork Garden',collect:'Collectors’ Quarter',cloud:'Cloud Garden'}
+const LANDS={tide:'Tide Court',market:'Canopy Market',midway:'The Midway',clock:'Clockwork Garden',collect:'Collectors’ Quarter',cloud:'Cloud Garden'}
 function switches(D,nav,links,sites,{x:hx,z:hz}){
  const home=[hx,hz]
  const said=sites.filter(s=>s.kind==='power'),done=new Set(said.map(s=>s.key||s.land&&s.land+s.l));for(const s of said)s.key??=s.land?s.land+s.l:s.tag

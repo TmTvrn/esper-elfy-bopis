@@ -16,7 +16,7 @@ const eveNow=()=>{const h=window.study?.hour?.();return h==null?0:dayAt(h).eve??
 const drop=()=>new T.SphereGeometry(.06,8,6).scale(1,1.5,1)
 const wing=()=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,0,.16, -.17,.05,-.08, 0,0,-.03, 0,0,.16, 0,0,-.03, .17,.05,-.08],3));g.computeVertexNormals();return g}
 const orbit=(p,a,r,h)=>p.set(r*cos(a),h,r*sin(a))
-export const AFTER_DARK={
+const AFTER_DARK={
  // Diggings: crystals wake and take over from the lamps
  dig:{geo:()=>new T.OctahedronGeometry(.11,0).scale(.7,1.9,.7),colors:['#7ff0ff','#b98bff','#5fd8c8'],n:5,move:(p,t,i,e)=>{orbit(p,i*1.257+t*.12,.34+.07*(i%3),-.35+.13*(i%4)+.04*sin(t*1.3+i));return {ry:t*.7+i,s:.75+.35*sin(t*1.7+i*2)}}},
  // Switchyard: signal lamps that change in turn
@@ -86,7 +86,7 @@ function afterDark(){
 
 // ---- smells ----
 // [what, level, x, height, north, colour]
-export const SMELLS=[
+const SMELLS=[
  ['cinnamon at the oven','1',-17.4,1.75,11.2,'#e08a48'],
  ['wet stone at the sluice','0',-34,1.5,22,'#8fd0e4'],
  ['sawdust in the workshop','0',-3.1,1.25,64.5,'#e8bf74'],
@@ -105,7 +105,7 @@ function curls(){
 }
 
 // The sleeping machine in the Diggings breathes: every eight seconds a soft puff of dust leaves its mouth.
-export const MOUTH=['0',4.92,2.47,66.45]
+const MOUTH=['0',4.92,2.47,66.45]
 function breath(){
  const [level,x,h,z]=MOUTH,y=ctx.D.levels[level]+.05,mesh=new T.InstancedMesh(new T.IcosahedronGeometry(.16,1),new T.MeshBasicMaterial({color:'#e9d3b8',transparent:true,opacity:.34,depthWrite:false}),9)
  mesh.name='sleeper breath';mesh.userData.moving=true;mesh.frustumCulled=false;ctx.group('moves'+level).add(mesh)

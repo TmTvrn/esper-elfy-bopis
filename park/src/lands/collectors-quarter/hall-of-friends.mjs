@@ -14,6 +14,7 @@ import {board} from '../../style/signage.mjs'
 import {voice} from '../../style/land-letters.mjs'
 import {placeName} from '../../style/place-names.mjs'
 import {cue} from '../../sound/index.mjs'
+import {addTouchable} from '../../core/touchables.mjs'
 
 const HANG=[[
  {title:['cloud','2'],cols:[[['puffpet',.43],['vitreel',.43],['crinkleton',.43]],[['lanterngrin',.72],[['trunkle',.31],['bow_spectra',.31]]],[['nova_twinkle',.43],['lullabane',.43],['pluvia_grey',.43]]]},
@@ -127,7 +128,7 @@ export function gallery(){
   const now=friends.map(q=>P.has('friend',q.slug)?1:0).join('');if(now===seen)return
   seen=now;friends.forEach((q,i)=>stars.setColorAt(i,c.set(now[i]==='1'?on:dim)));stars.instanceColor.needsUpdate=true;globalThis.study.draw?.()}
  ctx.group('props'+walls[0].level).add(stars)
- for(const q of hung)(ctx.touchables??=[]).push({name:q.name,verb:q.slug==='you'?'Look in':'Show me the way',level:q.level,x:q.x+q.nx*.12,y:q.y-q.h/2,z:q.z+q.nz*.12,r:q.p/2,h:q.h,mesh:art,aim:true,act:()=>{
+ for(const q of hung)addTouchable({name:q.name,verb:q.slug==='you'?'Look in':'Show me the way',level:q.level,x:q.x+q.nx*.12,y:q.y-q.h/2,z:q.z+q.nz*.12,r:q.p/2,h:q.h,mesh:art,aim:true,act:()=>{
   const S=globalThis.study,met=S.passport?.has('friend',q.slug)
   if(q.slug==='you'){const n=S.passport?.count('friend')||0;cue('tap_chime');return {title:'A friend of the park',text:n>=FIGURES.length?'You have met every friend there is. They all know your name.':`That is you. You have met ${n} of ${FIGURES.length} friends so far.`}}
   const at=home(q.slug),place=q.land==='grin'?'Grin Theatre':`${placeName(q.land,at.l)}, ${FLOOR[at.l]}`,led=S.work?.guide?.({name:q.name,...at});cue(led?'tap_chime':'tap_thud')
