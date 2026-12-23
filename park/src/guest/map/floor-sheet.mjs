@@ -9,6 +9,8 @@ import {stopTitle} from '../travel.mjs'
 import {escapeHtml} from '../html.mjs'
 import {LANDS, SECTORS} from '../../core/lands.mjs'
 
+// No name is smaller than this; where none fits, the place is named when somebody comes closer. The rooms say their names to a pointer and to a reader.
+const LEAST = 13
 const luminance = h => {
   const n = parseInt(h.slice(1), 16)
   return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255
@@ -63,7 +65,7 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
     }
     const text = (str, x, z, w, h, cls, size = 12, wide = 0.62) => {
       // wide: how wide a letter of the face is, in ems
-      for (let s = size; s >= 9.5; s -= 0.5) {
+      for (let s = size; s >= LEAST; s -= 0.5) {
         const em = px(s),
           per = Math.max(1, Math.floor(w / (em * wide))),
           lines = wrap(str, per)
@@ -73,7 +75,7 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
       return ''
     }
     const fitted = (str, x, z, w, h, cls) => {
-      const size = Math.max(10, Math.min(15, Math.round((Math.min(w, h) * ppm) / 7)))
+      const size = Math.max(LEAST, Math.min(17, Math.round((Math.min(w, h) * ppm) / 7)))
       w -= px(8)
       h -= px(6)
       const flat = text(str, x, z, w, h, cls, size)
@@ -136,7 +138,7 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
         labels += settle(
           views.Spring[0],
           [[x, z - r * 0.8, 4], [x, z + r * 0.8, 3], [x, z - r * 1.35, 2], [x, z + r * 1.35, 1]],
-          [12, 11, 10],
+          [15, 13],
           'lname',
         )
       taken.push([x - r, z - r, 2 * r, 2 * r])
@@ -162,7 +164,7 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
     let stops = ''
     for (const [name, [x, z, y]] of Object.entries(P.stops || {}))
       if (stopLevel(y) === level)
-        stops += `<g class="stop" ${button('stop:' + name, stopTitle(name) + ' stop')}>${badge('stop', X(x), Z(z), px(1.35), stopTitle(name) + ' stop')}<g class="lname">${text(stopTitle(name), x, z - px(20), px(80), px(24), '', 12)}</g></g>`
+        stops += `<g class="stop" ${button('stop:' + name, stopTitle(name) + ' stop')}>${badge('stop', X(x), Z(z), px(1.35), stopTitle(name) + ' stop')}<g class="lname">${text(stopTitle(name), x, z - px(20), px(80), px(24), '', LEAST)}</g></g>`
     // A name goes where it covers no room, icon or other name: across its land first, smaller if it must.
     for (const r of shown) taken.push(r.b)
     function settle(str, spots, sizes, cls, v) {
@@ -195,13 +197,13 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
           spots.push(
             tall ? [x + w / 2 + off, z + (d * i) / 8, 8 - Math.abs(4 - i)] : [x + (w * i) / 8, z + d / 2 + off, 8 - Math.abs(4 - i)],
           )
-      labels += settle(s.name, spots, [13, 12, 11], 'lname sector')
+      labels += settle(s.name, spots, [15, 13], 'lname sector')
     }
     for (const n of names(level)) {
       const spots = []
       for (let d = 0; d <= 8; d += 1)
         for (const k of d ? [-d, d] : [0]) spots.push(n.along === 'z' ? [n.x, n.z + k, 8 - d] : [n.x + k, n.z, 8 - d])
-      labels += settle(n.name, spots, [11, 10], 'lname street')
+      labels += settle(n.name, spots, [13], 'lname street')
     }
     for (const key of new Set(here.map(l => l.land))) {
       const o = here.find(l => l.land === key).outline,
@@ -211,7 +213,7 @@ export function createFloorSheet({plan, views, levels, signs, where}) {
       for (let x = Math.min(...xs) + 1; x < Math.max(...xs); x += 1)
         for (let z = Math.min(...zs) + 1; z < Math.max(...zs); z += 1) if (insidePolygon(o, x, z)) spots.push([x, z, edgeDistance(o, x, z)])
       const before = taken.length,
-        name = settle(placeName(key, level), spots, [13, 12, 11, 10], 'lname', voice(key, placeName(key, level)))
+        name = settle(placeName(key, level), spots, [15, 14, 13], 'lname', voice(key, placeName(key, level)))
       labels += name
       if (name && signs) {
         // above the name, or below, wherever it touches nothing

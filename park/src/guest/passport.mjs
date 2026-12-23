@@ -5,7 +5,7 @@
 import {createPassportStore} from './passport/passport-store.mjs'
 import {createPassportBook} from './passport/passport-book.mjs'
 
-export function passport({lands, friends = [], prizes = [], buttons = [], painter, dialog, show, finale, faces}) {
+export function passport({lands, friends = [], prizes = [], buttons = [], painter, dialog, show, finale, faces, openMap}) {
   const all = {
     stamp: Object.keys(lands),
     friend: friends.map(f => f.slug),
@@ -44,7 +44,7 @@ export function passport({lands, friends = [], prizes = [], buttons = [], painte
     return `Prize found, ${n}: ${prizes[+key]}`
   }
 
-  const book = createPassportBook({store, lands, friends, prizes, buttons, ours, sewn, painter, faces, dialog, show})
+  const book = createPassportBook({store, lands, friends, prizes, buttons, ours, sewn, painter, faces, dialog, show, openMap})
   return {
     add(kind, key) {
       key = String(key)

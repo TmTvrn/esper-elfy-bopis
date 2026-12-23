@@ -319,7 +319,7 @@ export function outsideSheet({B, ppm, D, P, shore, spots, named, esc}) {
   // ---- names on little plates: at least 12.5 px, none touching another, a dot, a drawing or the edge ----
   const taken = spots.map(s => [s.x - px(8), s.z - px(8), px(16), px(16)])
   const names = spots.map(s => {
-    const em = px(12.5),
+    const em = px(13),
       w = s.name.length * em * 0.6 + px(12),
       h = em + px(8)
     let best = null
@@ -350,7 +350,7 @@ export function outsideSheet({B, ppm, D, P, shore, spots, named, esc}) {
       s,
       q: best.q,
       tie,
-      svg: `<rect class="plate" x="${X(best.q[0])}" y="${Z(best.q[1] + h)}" width="${f(w)}" height="${f(h)}" rx="${f(px(6))}" fill="${CREAM}" stroke="${BRASS}" stroke-width="${f(px(1.2))}"/><text x="${X(best.cx)}" y="${Z(best.cz) + f(em * 0.35)}" font-size="${f(em)}" font-weight="700" text-anchor="middle" fill="${INK}">${esc(s.name)}</text>`,
+      svg: `<rect class="plate" x="${X(best.q[0])}" y="${Z(best.q[1] + h)}" width="${f(w)}" height="${f(h)}" rx="${f(px(6))}" fill="${CREAM}" stroke="${BRASS}" stroke-width="${f(px(1.2))}"/><text x="${X(best.cx)}" y="${Z(best.cz) + f(em * 0.35)}" font-size="${f(em)}" font-family="Fredoka,system-ui,sans-serif" font-weight="600" text-anchor="middle" fill="${INK}">${esc(s.name)}</text>`,
     }
   })
 
