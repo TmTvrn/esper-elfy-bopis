@@ -6,7 +6,7 @@ import {createCuff} from './cuff.mjs'
 import {picturesFrom} from './toy-pictures.mjs'
 import {remember} from './catalog.mjs'
 
-const CAPS = {use: 'E', cuff: 'Tab', ping: 'F'} // until the training part says what is pressed
+const CAPS = {use: 'E', cuff: 'Tab', ping: 'Q'} // until the training part says what is pressed
 
 export function createWristPart(kit) {
   let glance = null,

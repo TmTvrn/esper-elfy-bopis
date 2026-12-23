@@ -35,13 +35,14 @@
 import {createDriver} from '../drive/index.mjs'
 import {near} from '../sim/work-terms.mjs'
 import {DayNext} from './day-next.mjs'
-import {CHATTER, EARNED, PHASES, PLAN, WEEK} from './day-plan.mjs'
+import {CHATTER, EARNED, PHASES, PLAN, SUN, WEEK} from './day-plan.mjs'
 import {ended, liters} from './day-orders.mjs'
 import {openSave} from './save.mjs'
 import {STEPS, weekAfter, writeUpsAfter} from './week.mjs'
 import {viewOf} from './view.mjs'
 
 const CLOCK_IN = {id: 'clockin', name: 'Clock in', secs: 0, from: 7.5, to: 7.5}
+const ASKS = new Set(['offer', 'flash', 'arrived', 'empty'])
 const OFFICE = {id: 'office', name: 'The office', secs: 0, from: 18, to: 18}
 
 export class Day extends DayNext {
@@ -64,6 +65,7 @@ export class Day extends DayNext {
     this.keys = new Set(week.keys)
     this.tools = new Set(week.tools)
     this.standing = []
+    this.askedAt = -9
     this.world.breakables.reset()
     this.pingAt = this.pingFrom = this.said = 0
     this.pinged = null
@@ -106,6 +108,7 @@ export class Day extends DayNext {
   /** Something happened. Every part hears of it. */
   tell(kind, data = {}) {
     this.events.push({kind, t: this.t, ...data})
+    if (ASKS.has(kind) || (kind === 'message' && data.reply)) this.askedAt = this.t
   }
   /** Words with nothing else to them. The lift and the bench still speak the shift's way, for its sounds. */
   say(text, tone = 'info', extra) {
@@ -138,6 +141,14 @@ export class Day extends DayNext {
   get hour() {
     return this.hourAt(this.t)
   }
+  /** The hour the light shows: sunny from the first minute, golden in the rush, dusk when the gates shut. */
+  get sun() {
+    const h = this.hour,
+      i = SUN.findIndex(k => k[0] >= h)
+    if (i < 1) return SUN.at(i)[1]
+    const [a, b] = [SUN[i - 1], SUN[i]]
+    return a[1] + ((b[1] - a[1]) * (h - a[0])) / (b[0] - a[0])
+  }
   clock(t = this.t) {
     const m = Math.max(0, Math.floor(this.hourAt(t) * 60 + 0.01)),
       h = Math.floor(m / 60)
@@ -161,15 +172,23 @@ export class Day extends DayNext {
       {plan} = this,
       list = (what, f) => (plan[what][id] || []).forEach(s => this.in(s, f))
     this.tell('phase', {id, name})
-    list('offers', () => this.offer())
-    list('flash', () => this.offer(true))
+    list('offers', () => this.whenCalm(() => this.offer()))
+    list('flash', () => this.whenCalm(() => this.offer(true)))
     list('theirs', () => this.fromTheOthers())
     for (const [phase, s, who, text, favour] of plan.notes)
-      if (phase === id) this.in(s, () => (favour ? this.favour(who, text, favour) : this.person(who).here && this.hear(who, text)))
-    for (const [phase, s, moment] of CHATTER) if (phase === id) this.in(s, () => this.chat(moment))
+      if (phase === id)
+        this.in(s, () => (favour ? this.whenCalm(() => this.favour(who, text, favour)) : this.person(who).here && this.hear(who, text)))
+    for (const [phase, s, moment] of CHATTER) if (phase === id) this.in(s, () => this.whenCalm(() => this.chat(moment)))
     if (plan.second?.phase === id) this.in(0, () => this.runners.push(this.runner(plan.second.id)))
     if (plan.leaves?.phase === id) this.in(plan.leaves.at, () => this.leave(plan.leaves.id))
     if (id === 'break') this.breakBegins()
+  }
+  /** What asks something of you waits until the last thing that did has had a moment, but not past its phase. */
+  whenCalm(f, phase = this.phaseAt) {
+    if (this.phaseAt !== phase) return
+    const wait = this.askedAt + PLAN.breath - this.t
+    if (wait > 0) this.in(wait, () => this.whenCalm(f, phase))
+    else f()
   }
   in(s, f) {
     const at = this.t + s,
@@ -189,6 +208,7 @@ export class Day extends DayNext {
         o.comes += lasted
       }
     for (const c of this.cars) if (c.state === 'in') c.at += lasted
+    this.gateAt = this.t // the first car does not pull in with the bell
     this.lateAt = this.t + PLAN.lateBack.every
     this.lateCost = 0
     const {me} = this
@@ -283,13 +303,7 @@ export class Day extends DayNext {
       // What is on the staging shelf is safe there until morning. What nobody finished is not.
       if (ended(o)) continue
       if (o.state === 'staged' && o.car?.state !== 'in') this.night(o)
-      else
-        this.lose(
-          o,
-          'late',
-          `${o.guest}’s order was still here when the lights went out`,
-          o.car?.state === 'in' ? undefined : PLAN.smile.unfinished,
-        )
+      else this.lose(o, 'late', `${o.guest}’s order was still here when the lights went out`, PLAN.smile.unfinished)
     }
     // Boxes that fell off the cart and were never picked up, from orders long handed over.
     for (const f of this.fallen.splice(0)) this.ledger.toReserve(f.key, 1)

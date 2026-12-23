@@ -14,7 +14,7 @@ export function createParkLights({park, feel, still}) {
     if (first) {
       before ??= S().hour?.()
       P.set('all', 1, {now: true})
-      S().hour?.(shift.hour)
+      S().hour?.(shift.sun ?? shift.hour)
       hourAt = performance.now()
     }
     let on = 0
@@ -35,9 +35,9 @@ export function createParkLights({park, feel, still}) {
     before = null
   }
   function follow(shift, now, dt) {
-    if (now - hourAt > 1000 && shift.options.mode === 'shift') {
+    if (now - hourAt > 1000 && (shift.options.mode === 'shift' || shift.options.mode === 'day')) {
       hourAt = now
-      S().hour?.(shift.hour)
+      S().hour?.(shift.sun ?? shift.hour)
     }
     const P = S().power
     if (!P) return

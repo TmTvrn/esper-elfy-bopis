@@ -31,7 +31,12 @@ const result = await build({
   logLevel: 'warn',
   plugins: web ? [enginePack(), beside] : [enginePack()],
   resolve: {alias: threeAlias},
-  build: {write: false, lib: {entry: resolve(PARK, 'src/main.mjs'), formats: [web ? 'es' : 'iife'], name: 'SixthBerth'}},
+  build: {
+    write: false,
+    lib: {entry: resolve(PARK, 'src/main.mjs'), formats: [web ? 'es' : 'iife'], name: 'SixthBerth'},
+    // the physics engine is asked for late, which would make it a second file
+    rolldownOptions: {output: {codeSplitting: false}},
+  },
 })
 const [{code}, ...rest] = [result].flat().flatMap(b => b.output)
 if (rest.length) throw Error('Expected a single offline bundle')

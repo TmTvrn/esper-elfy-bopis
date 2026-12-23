@@ -1,6 +1,7 @@
 // Takes single copies and triangles out of the picture, and puts them back exactly as they were. The meshes stay where they are:
 // a copy is folded to nothing in its batch, a triangle collapses to a point. The culling knows folded copies (userData.rev).
 import {Matrix4} from 'three'
+import {offset} from './census.mjs'
 
 const M = new Matrix4(),
   NONE = new Matrix4().makeScale(0, 0, 0)
@@ -98,4 +99,25 @@ function send(a, list, size) {
   }
   out()
   a.needsUpdate = true
+}
+
+/**
+ * The renderer skips what stands behind big faces, and a shelf that has fallen has big faces too. unhide(b) takes those of one
+ * breakable out of its list; the returned function puts them back. look() gives the renderer's list, or nothing.
+ */
+export function createSight(look, levels) {
+  return b => {
+    const list = look?.()?.occluders
+    if (!list) return () => {}
+    const y = levels[b.l],
+      mine = w => {
+        const q = w.box
+        return q[1] > y - 0.2 && q[1] < y + b.h + 0.3 && q[4] < y + b.h + 1 && offset(b, (q[0] + q[3]) / 2, -(q[2] + q[5]) / 2).out < 0.15
+      },
+      gone = list.filter(mine)
+    for (const w of gone) list.splice(list.indexOf(w), 1)
+    return () => {
+      if (look()?.occluders === list) list.push(...gone)
+    }
+  }
 }
