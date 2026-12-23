@@ -28,4 +28,4 @@ How riding should feel, and the numbers that say whether it does. The model is `
 
 ## Trying it
 
-`/lab/drive` is an empty hall. 1 to 4 change the vehicle, `?tune` opens a slider for every number. The checks in `drive/test/` ride the whole park at random and must never end inside a wall, stuck, or with a leap.
+`/lab/drive` is an empty hall. 1 to 4 change the vehicle, `?tune` opens a slider for every number.

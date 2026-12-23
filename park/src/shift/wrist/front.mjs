@@ -4,6 +4,7 @@ import {everyFrame, giveVoice, make, modal, suit, toggle} from './kit.mjs'
 import {openCatalog, found} from './catalog.mjs'
 import {picturesFrom} from './toy-pictures.mjs'
 import {openSettings} from './settings-screen.mjs'
+import {keptOf} from '../day/keep.mjs'
 import {openSave} from '../day/save.mjs'
 import {nameShelves} from '../day/shelf-signs.mjs'
 import {saveSettings} from '../training/settings.mjs'
@@ -48,6 +49,7 @@ export function createFront(kit, pages = {}) {
   }
   function weekPage() {
     const w = save.week,
+      left = keptOf(save),
       settings = kit.settings
     home.above(true)
     const relaxed = toggle({
@@ -62,15 +64,34 @@ export function createFront(kit, pages = {}) {
     modal({
       hour: home.hour,
       title: `${DAYS[w.day]}, week ${w.number}`,
-      text: w.writeUps ? `${w.writeUps} of 4 write-ups. ${w.writeUps > 2 ? 'Careful now.' : 'A day over 80 takes one off.'}` : TEASE[w.day],
+      text: left
+        ? `You left in the middle of the day. It goes on from ${left.clock}.`
+        : w.writeUps ? `${w.writeUps} of 4 write-ups. ${w.writeUps > 2 ? 'Careful now.' : 'A day over 80 takes one off.'}` : TEASE[w.day],
       inside: make('div', 'dw-lines', relaxed),
       choices: [
-        {label: 'Clock in', icon: 'week', tone: 'action', sound: 'launch', press: () => start('day')},
-        ...(w.day ? [{label: 'Start over', press: again}] : []),
+        {label: left ? `Go on from ${left.clock}` : 'Clock in', icon: 'week', tone: 'action', sound: 'launch', press: () => start('day')},
+        ...(left ? [{label: 'Start the day again', press: dayAgain}] : w.day ? [{label: 'Start over', press: again}] : []),
         {label: 'Not yet', tone: 'quiet', sound: 'back', press: () => home.above(false)},
       ],
     })
   }
+  const dayAgain = () =>
+    modal({
+      hour: home.hour,
+      title: 'Start the day again?',
+      text: 'What you did today is lost. The rest of your week stays.',
+      choices: [
+        {label: 'Keep this day', tone: 'action', press: weekPage},
+        {
+          label: 'Start again',
+          tone: 'danger',
+          press: () => {
+            save.today = null
+            weekPage()
+          },
+        },
+      ],
+    })
   const again = () =>
     modal({
       hour: home.hour,

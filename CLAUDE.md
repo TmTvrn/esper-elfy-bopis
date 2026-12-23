@@ -18,7 +18,7 @@ Open [the design guide](docs/index.html) directly in a browser. The four local p
 
 Run `npm --prefix park ci` once, then `npm --prefix park run dev` and open http://127.0.0.1:5180/. [The park](park/README.md) says how to play and [ARCHITECTURE.md](park/ARCHITECTURE.md) how it is built. Read its rules on names, order and seeds before renaming anything.
 
-- `npm --prefix park run check` proves plan, walking distances, stock and whole shifts without a browser. It needs Python 3.10 or newer with numpy, scipy and shapely. `npm --prefix park test` runs the code tests, `npm --prefix park run build` writes `Sixth-Berth.html` and `npm --prefix park run check:repo` checks links and structure.
+- `npm --prefix park run check` proves plan, walking distances and stock without a browser. It needs Python 3.10 or newer with numpy, scipy and shapely. `npm --prefix park test` plays a whole day and a closed page in ten seconds. Steven wants few, quick tests, so extend those two rather than add more. `npm --prefix park run build` writes `Sixth-Berth.html` and `npm --prefix park run check:repo` checks links and structure.
 - `park/src` imports nothing from outside `park/`. Copy finished art into `park/assets/` and note its source.
 - Files that older notes name under `docs/plans/park/spring-arcade/` are listed with their new place in [moved.tsv](docs/plans/park/spring-arcade/moved.tsv).
 

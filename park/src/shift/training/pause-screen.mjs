@@ -14,8 +14,9 @@ const CSS = `
 .tr-pause .rare .dw-button{font:var(--f-small);min-height:var(--touch);padding-inline:var(--s-16)}`
 const NAV = new Set(['up', 'down', 'left', 'right', 'ok', 'back', 'prev', 'next'])
 
-/** action('begin' | 'restart' | 'leave') goes to the shift. lessons(): the running lessons, or null when all are known. tips(): give them again. */
-export function createPauseScreen({input, settings, action, changed, lessons, tips}) {
+/** action('begin' | 'restart' | 'leave') goes to the shift. lessons(): the running lessons, or null when all are known. tips(): give them again.
+ * kept(): {phase, clock} where the day can go on after leaving, or null. */
+export function createPauseScreen({input, settings, action, kept, changed, lessons, tips}) {
   let screen = null,
     above = null, // the settings or the keys, over the pause
     asking = null, // a question over the pause
@@ -39,12 +40,19 @@ export function createPauseScreen({input, settings, action, changed, lessons, ti
     asking = null
     cover(false)
   }
-  /** Both ways out lose the day, so both ask; to go on working is what is lit. */
-  const ask = (title, yes, how) => () => {
+  /** Leaving keeps the day from where its last part began; before that there is nothing to keep. */
+  const leaving = () => {
+    const at = kept?.()
+    return at
+      ? `You can come back and go on from ${at.clock}. What you did since then is lost.`
+      : 'What you did today is lost. The rest of your week stays.'
+  }
+  /** Both ways out lose something, so both ask; to go on working is what is lit. */
+  const ask = (title, yes, how, text = () => 'What you did today is lost. The rest of your week stays.') => () => {
     cover(true)
     asking = modal({
       title,
-      text: 'What you did today is lost. The rest of your week stays.',
+      text: text(),
       choices: [
         {label: 'Keep working', press: stay},
         {
@@ -111,7 +119,7 @@ export function createPauseScreen({input, settings, action, changed, lessons, ti
               make('div', 'wide rare', [
                 noTips,
                 button({label: 'Start the day again', tone: 'quiet', press: ask('Start the day again?', 'Start again', 'restart')}),
-                button({label: 'Leave', tone: 'quiet', press: ask('Leave in the middle of the day?', 'Leave', 'leave')}),
+                button({label: 'Leave', tone: 'quiet', press: ask('Leave in the middle of the day?', 'Leave', 'leave', leaving)}),
               ]),
             ]),
           ),

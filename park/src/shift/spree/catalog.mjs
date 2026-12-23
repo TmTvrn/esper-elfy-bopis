@@ -1,5 +1,5 @@
 // What can be grabbed, as plain data, and what each thing is worth. In the park the list is read off the real shelves;
-// tests read a baked copy (test/store.json).
+// runs without a page read a baked copy (test/store.json).
 import {SPREE} from './plan.mjs'
 
 /** stock: the park's ctx.stock; products: data/shelf-fill.json products. z is north, y the base of the pack. */

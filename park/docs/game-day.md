@@ -167,6 +167,7 @@ Everything is in `src/shift/`. A day is one more kind of shift: plain rules that
 - **What falls.** `crash/breakables.mjs` lists everything that can fall, read from the park's own data, so a new shelf or display falls without code of its own. How a kind goes over is one word in `crash/how-things-fall.mjs`. Other parts may ask `kit.parts.crash`: `shake(0 to 1)`, `tumble(figure, push, {home, done})`, `bodies(l, x, z, r)` for walkers to hit, `mess()` and `tidy(id, share)` for the crew. Everything stands again, to the last number, when a day ends.
 - **Plan and scene coordinates.** Rules use park meters: x east, z north, yaw 0 looks north. Three.js uses z south: `scene z = -z`.
 - **What a hand can do** is one list: the top of `day/day.mjs`. The bot in `day/bot.mjs` plays through it with a person's inputs and a set skill, which is how the numbers are balanced.
+- **A day that is left goes on.** The start of every part of the day but the first is kept (`day/keep.mjs`), so closing the page costs a few minutes. A new field of the day that has to outlast that goes on the list there. `day/save.mjs` keeps the write before the last one and falls back to it when the newest cannot be read.
 - **Same seed, same day.** Rules use `this.rng`, never `Math.random`. Physics is picture only: a day played without it ends the same.
 
 ## Budget

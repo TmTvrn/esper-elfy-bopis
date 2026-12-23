@@ -71,7 +71,7 @@ Whole fonts, not sizes: `font:var(--f-body)`. Fredoka for names, numbers and but
 
 ## Color
 
-**The hour** colors the glass: `--ink --dim --a --b --c --well --rim-a --rim-b --deep`. Words must be readable on `a`, `b` *and* `c`; a test checks this for every tenth of an hour. The glow of the evening therefore sits in the rim and along the bottom edge, not in the floor under the words.
+**The hour** colors the glass: `--ink --dim --a --b --c --well --rim-a --rim-b --deep`. Words must be readable on `a`, `b` *and* `c`. The glow of the evening therefore sits in the rim and along the bottom edge, not in the floor under the words.
 
 **Tones** are whole sets of glass, edge and words. Take the set, never one color out of it. `soft` is a hint, for tags and rows. `bold` is for the one thing that matters now.
 
@@ -99,7 +99,7 @@ Whole fonts, not sizes: `font:var(--f-body)`. Fredoka for names, numbers and but
 
 ![Every land in ten steps, by day and at night](views/ten-steps.webp)
 
-At night the jobs keep their numbers and only the direction turns: `tenAtNight(color, ground)` starts just above the ground and ends in pale words. Say "step 3 of Tide Court" and it is right at noon and at midnight. A test holds step 10 to 7 to 1 on steps 1 to 3 by day and 4.5 to 1 at night, for every land.
+At night the jobs keep their numbers and only the direction turns: `tenAtNight(color, ground)` starts just above the ground and ends in pale words. Say "step 3 of Tide Court" and it is right at noon and at midnight. Keep step 10 at 7 to 1 on steps 1 to 3 by day and 4.5 to 1 at night, for every land.
 
 - **Chosen** is `dw-chosen`: brighter glass, a thicker aqua edge. Open orders, picked settings, the floor you look at.
 - News that is not an emergency is not red. Two new offers are frost.
@@ -194,7 +194,6 @@ Everything that was said stays on the cuff. The same subject is told once. A cou
 
 ```
 node tools/look.mjs [file] -v     every size, space, color, time or layer that a screen writes by hand
-node --test src/shift/wrist/test/  readable at every hour, and no more of them than before
 ```
 
 A number that has to stay on its own says why on its line: `/* own: the stamp is a drawing */`. The park's own page carries the same steps as `--pg-` variables in [`page.css`](../src/guest/page.css), and `/page-lab` on the development server shows its cards, map, passport and the older shift's display without the park. The printed guide has them as plain pixels.

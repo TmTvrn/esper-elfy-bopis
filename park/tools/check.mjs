@@ -9,7 +9,6 @@ const cwd = fileURLToPath(new URL('..', import.meta.url)),
     ['stock', 'python3 -B -m plan.merchandise'],
     ['products', 'node tools/make-products.mjs --check'],
     ['floor plans', 'python3 -B -m tools.draw_floor_plans'],
-    ['shift', 'node --test src/shift/sim/test/sim.test.mjs'],
   ]
 let bad = 0
 for (const [name, command] of steps) {

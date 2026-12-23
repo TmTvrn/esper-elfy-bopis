@@ -50,5 +50,5 @@ Settings are in `DEFAULTS` at the top of `src/shift/sim/shift.mjs`. `pickFrom:'m
 
 ## Test
 
-`node --test src/shift/sim/test/sim.test.mjs` plays full shifts without a browser.
+`npm test` plays a whole day without a browser, in about ten seconds.
 In the page, `?shift=bot&seed=3` plays by itself. In the console, `study.work.audit()` lists spots that cannot be used and `study.work.world.openings` lists ways that had to be cut through drawn walls or props.

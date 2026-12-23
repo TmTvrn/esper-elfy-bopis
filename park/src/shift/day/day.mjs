@@ -38,6 +38,7 @@ import {leaveThings, tidying} from './day-tidy.mjs'
 import {DayNext} from './day-next.mjs'
 import {CHATTER, EARNED, PHASES, PLAN, SUN, WEEK} from './day-plan.mjs'
 import {ended, liters} from './day-orders.mjs'
+import {keepDay, keptOf, resumeDay} from './keep.mjs'
 import {openSave} from './save.mjs'
 import {STEPS, weekAfter, writeUpsAfter} from './week.mjs'
 import {viewOf} from './view.mjs'
@@ -53,6 +54,8 @@ export class Day extends DayNext {
     this.driver.reset(this.me, this.riding)
     this.bodies = null // (l, x, z, r) => [{id, x, z, r, vx, vz, down}], the people who walk about near there
     this.solids = null // (l, x, z, r) => [{id, what: 'car', x, z, hx, hz, yaw, vx, vz, touched(speed)}], boxes that move, near there
+    this.kept = null // {phase, clock}: where this day goes on if the page is closed now
+    this.resume()
   }
   /** Called by the shift before anything else exists: the day is set out here. */
   schedule() {
@@ -121,6 +124,37 @@ export class Day extends DayNext {
     if (tone === 'ride' || tone === 'arrive' || tone === 'tap') return super.say(text, tone, extra)
     this.tell('say', {text, tone, ...extra})
   }
+  /** A day that was left goes on where its last part began. One picked from the menu for fun is not kept. */
+  get keeps() {
+    return this.options.weekday == null
+  }
+  resume() {
+    const kept = this.keeps && keptOf(this.save)
+    if (!kept) return
+    try {
+      resumeDay(this, kept)
+    } catch (error) {
+      // The park has changed under it, or the note is damaged: the day begins again, the week stays.
+      console.warn('The kept day could not go on:', error.message)
+      this.save.today = null
+      return
+    }
+    this.kept = {phase: kept.phase, clock: kept.clock}
+    this.tell('clockIn')
+    for (const r of this.runners) if (r.state === 'out') this.tell('runner', {who: r.id, order: r.order, state: 'out'})
+    this.beginPhase()
+  }
+  keep() {
+    if (!this.keeps) return
+    const today = this.phaseAt > 0 ? keepDay(this) : null // the morning has nothing to lose yet
+    this.save.today = today
+    this.kept = today && {phase: today.phase, clock: today.clock}
+  }
+  /** Start the day again: what was kept of it goes. */
+  forget() {
+    if (this.keeps) this.save.today = null
+    this.kept = null
+  }
   // ---- time ----
   get phaseNow() {
     return this.closed ? OFFICE : PHASES[this.phaseAt] || CLOCK_IN
@@ -174,6 +208,11 @@ export class Day extends DayNext {
     if (was === 'break') this.afterBreak(lasted)
     this.phaseAt++
     this.phaseFrom = this.t
+    this.keep()
+    this.beginPhase()
+  }
+  /** What this part of the day has in store. */
+  beginPhase() {
     const {id, name} = this.phaseNow,
       {plan} = this,
       list = (what, f) => (plan[what][id] || []).forEach(s => this.in(s, f))

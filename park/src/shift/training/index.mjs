@@ -99,7 +99,11 @@ export function createTrainingPart(kit) {
       pause = createPauseScreen({
         input,
         settings,
-        action: kit.action,
+        action(how) {
+          if (how === 'restart') day.forget?.()
+          kit.action(how)
+        },
+        kept: () => day.kept,
         changed,
         lessons: () => (lessons.finished ? null : lessons),
         tips() {

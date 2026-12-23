@@ -68,7 +68,7 @@ None of the finished runs logged an error, and memory stayed level.
 
 Six companies' published design guidelines were read and compared with our screens. What suits us is in [the interface rules](docs/interface.md), in our own words and with the sources named. Every screen was then gone over once and polished once more.
 
-- **One place for sizes and colors.** New glass takes its numbers from `src/shift/wrist/scale.mjs` and `glass-hours.mjs`. A test fails if anyone writes one by hand (`src/shift/wrist/test/look.test.mjs`).
+- **One place for sizes and colors.** New glass takes its numbers from `src/shift/wrist/scale.mjs` and `glass-hours.mjs`. `node tools/look.mjs` lists any that are written by hand.
 - **Ten steps of one color.** `src/core/ten-steps.mjs` turns any color into ten, lighter toward the sun and darker toward the night. The map on your cuff wears them, the kit builds with `sunlit` and `shaded`, and the finished picture does the same to every shadow (`dusk` in `src/render/lens.mjs`). The strength is `uDusk` there: 0 is off, 1 is now.
 - **To judge by eye.** Is the shade in The Midway and the Market right for you? Do the lands on the cuff's map read apart at arm's length? Both were only judged from pictures.
 - **Known and left alone.** If a script starts the older shift during a walk, walking and working run at once. No button does this.
