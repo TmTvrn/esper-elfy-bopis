@@ -18,6 +18,7 @@ color:var(--ink);font:500 calc(15*var(--t))/1.35 system-ui,sans-serif;-webkit-us
 .dew h1{font-size:calc(38*var(--t));line-height:1.08}.dew h2{font-size:calc(25*var(--t));line-height:1.14}.dew h3{font-size:calc(18*var(--t));line-height:1.2}
 .dew small,.dw-dim{color:var(--dim);font-size:calc(13.5*var(--t))}
 .dw-dressed{position:relative;isolation:isolate}
+.dew button.dw-dressed{isolation:isolate}
 .dw-skin{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none;filter:drop-shadow(0 calc(3*var(--u)) calc(5*var(--u)) color-mix(in srgb,var(--deep) 34%,transparent))}
 .dw-skin.flat{filter:none}
 .dw-skin .body{fill-opacity:var(--body);transition:fill-opacity .2s}

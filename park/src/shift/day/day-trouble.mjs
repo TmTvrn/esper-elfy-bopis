@@ -29,7 +29,13 @@ export class DayTrouble extends DayGuests {
   smileBy(by, why) {
     if (this.relaxed && by < 0) by *= 0.5
     const was = this.smile
-    this.smile = clamp(was + (by > 0 ? (by * (100 - was)) / 34 : by), 0, 100)
+    this.smile = clamp(
+      was +
+        by *
+          (by > 0 ? (100 - was) / PLAN.smile.climb : Math.max(PLAN.smile.least, Math.min(1, (was / PLAN.smile.soft) ** PLAN.smile.softer))),
+      0,
+      100,
+    )
     if (Math.abs(this.smile - was) > 0.01) this.tell('smile', {score: this.smile, by: this.smile - was, why})
   }
   /** Something worth telling tonight; the heaviest three are told. */
@@ -130,9 +136,18 @@ export class DayTrouble extends DayGuests {
   /** What rides on top comes off. */
   shake({nx = 0, nz = 0}, force) {
     for (const o of this.cart.totes)
+      for (const b of o?.bag || []) if (!b.tube && this.rng.next() < TROUBLE.goods[force]) this.dentGoods(o, b)
+    for (const o of this.cart.totes)
       for (const b of o?.bag.filter(b => b.loose) || []) if (force === 'crash' || this.rng.next() < TROUBLE.falls) this.fall(o, b, nx, nz)
   }
+  /** The corner of a box. Whoever it is for will see it; until then a fresh one can take its place. */
+  dentGoods(o, b) {
+    if (b.dented) return
+    b.dented = true
+    this.tell('dented', {order: o, line: o.lines.find(l => l.key === b.key) || null, key: b.key})
+  }
   fall(o, b, nx = 0, nz = 0) {
+    if (this.rng.next() < TROUBLE.goods.fall) this.dentGoods(o, b)
     const m = this.me,
       a = this.rng.range(-0.9, 0.9),
       at = this.world.nav[m.l].stand(m.x + nx * 1.4 - nz * a, m.z + nz * 1.4 + nx * a, 2.5) || [m.x, m.z],
@@ -142,7 +157,7 @@ export class DayTrouble extends DayGuests {
       line.got--
       line.state = 'open'
     }
-    this.fallen.push({key: b.key, order: o, l: m.l, x: at[0], z: at[1]})
+    this.fallen.push({key: b.key, order: o, dented: b.dented, l: m.l, x: at[0], z: at[1]})
     this.tell('dropped', {line, key: b.key, l: m.l, x: at[0], z: at[1]})
   }
   /** A box on the floor beside you. */
@@ -151,7 +166,7 @@ export class DayTrouble extends DayGuests {
   }
   pickUp(f) {
     this.fallen.splice(this.fallen.indexOf(f), 1)
-    this.hand = {type: 'item', key: f.key, n: 1, p: null, bagged: true, scanned: true, right: true, warm: 0}
+    this.hand = {type: 'item', key: f.key, n: 1, p: null, bagged: true, scanned: true, right: true, warm: 0, dented: f.dented}
     if (f.order.tote >= 0) this.lit = f.order.tote
     this.tell('hand', {key: f.key})
   }

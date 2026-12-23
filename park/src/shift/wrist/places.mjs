@@ -27,7 +27,6 @@ const css = `
 .dw-places .in-under>.choice-at>*{margin-top:auto}
 .dw-glance.touch .in-left>.offer-at>*{margin-top:calc(12*var(--u));order:9}.dw-glance.touch .ping-at{display:none}
 .dw-glance.touch .in-left{padding-bottom:0;gap:calc(4*var(--u))}.dw-glance.touch .in-right{padding-bottom:calc(276px + env(safe-area-inset-bottom))}
-.dw-glance.touch .in-over:has(.lesson.on) .note:not(.dot,.flash){display:none}
 @media(max-aspect-ratio:4/5){.dw-places{grid-template:"over over" auto "left right" minmax(0,1fr) "under under" 36%/1fr 1fr}.dw-places .in-over{padding-bottom:calc(8*var(--u))}}
 `
 let now = null

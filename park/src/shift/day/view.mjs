@@ -34,7 +34,7 @@ import {liters, sizeOf} from './day-orders.mjs'
  * @property {'ambient'|'chilled'|'frozen'} temp
  * @property {number} believed        how many the computer thinks are there
  * @property {boolean} now            the line the player has chosen, or the first open one
- * @property {'open'|'got'|'out'|'swapped'|'dropped'} state
+ * @property {'open'|'got'|'dented'|'out'|'swapped'|'dropped'} state   dented: in the tote, but act('drop') swaps it for a fresh one
  * @property {boolean} reserve       it comes from stock control; shelf is the bin
  *
  * @typedef {object} DayView
@@ -61,7 +61,7 @@ import {liters, sizeOf} from './day-orders.mjs'
 const STATE = {offered: 'offered', carted: 'carted', packed: 'packed', staged: 'staged', walking: 'walking', done: 'done', missed: 'lost'},
   WORKDAY = [7.5, 18]
 
-function lineView(day, line, now) {
+function lineView(day, line, now, bag) {
   const a = day.by.get(line.key),
     {land, landName, level, shelf} = day.placeOfLine(line)
   return {
@@ -77,7 +77,7 @@ function lineView(day, line, now) {
     temp: a.temp,
     believed: line.from === 'reserve' ? day.ledger.of(line.key).reserve : day.believed.get(line.key),
     now: line === now,
-    state: line.state,
+    state: line.got && bag?.some(b => b.key === line.key && b.dented) ? 'dented' : line.state,
     reserve: line.from === 'reserve',
   }
 }
@@ -112,7 +112,7 @@ function orderView(day, o, now) {
     melt: cold ? o.melt : null,
     pay: day.pay(o),
     temps: o.parts.length ? o.parts.map(p => p.temp) : [...new Set(o.lines.map(l => day.by.get(l.key).temp))],
-    lines: o.lines.map(l => lineView(day, l, now)),
+    lines: o.lines.map(l => lineView(day, l, now, o.bag)),
     car: carView(day, o),
     near,
   }
@@ -173,7 +173,7 @@ export function viewOf(day) {
     ping: {
       ready: t >= day.pingAt ? 1 : Math.max(0, (t - day.pingFrom) / (day.pingAt - day.pingFrom)),
       until: pinged ? pinged.until : 0,
-      line: pinged ? lineView(day, pinged.line, now) : null,
+      line: pinged ? lineView(day, pinged.line, now, pinged.order.bag) : null,
     },
     drive: driveOf(day),
     smile: day.smile,
