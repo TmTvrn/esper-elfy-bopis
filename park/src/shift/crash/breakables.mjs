@@ -2,6 +2,7 @@
 // x, z is the middle in park meters, w runs along the front and d behind it, turn is the three.js angle of its front, tips
 // the speed in m/s that brings it down. The rules set `down` when it falls and clear it when it stands again.
 // Only what is in here can be hit. Walls, the mountain, water, lifts and landmarks are not, so they stand firm.
+import {knock, mess, debrisAt, tidy, settle} from './knock.mjs'
 import {PROPS, DISPLAYS, SHELVES, RACKS, SECTION} from './how-things-fall.mjs'
 
 const CELL = 4
@@ -110,7 +111,15 @@ function props(list) {
   return out
 }
 
-/** Everything that can fall, as an array that also knows near(l, x, z, r), get(id) and reset(). */
+/**
+ * Everything that can fall, as an array that also knows:
+ *   near(l, x, z, r)      those whose box comes within r of a spot
+ *   knock(contact)        {rattles, falls}: what a hit does. Whoever holds the day calls it once for each contact with one of these
+ *   step(dt, me)          time passes: heaps left alone are cleared in the end
+ *   mess()                what lies about, for the crew; tidy(id, share) clears some of it
+ *   debrisAt(l, x, z)     0 to 1, how deep in fallen things a spot is
+ *   reset()               a new day: all of it stands
+ */
 export function breakables({layout, stock}) {
   const runs = new Map(
     Object.values(stock).flat()
@@ -146,14 +155,22 @@ export function breakables({layout, stock}) {
         }
     return out
   }
-  return Object.defineProperties(list, {
-    near: {value: near},
-    get: {value: id => byId.get(id)},
-    /** A new day: all of it stands again. */
-    reset: {
-      value() {
-        for (const b of list) b.down = false
-      },
+  return Object.assign(list, {
+    near,
+    fallen: new Set(),
+    get: id => byId.get(id),
+    section: (run, i) => byId.get(run + '#' + i),
+    knock: contact => knock(list, contact),
+    step: (dt, me) => settle(list, dt, me),
+    mess: () => mess(list),
+    tidy: (id, share) => tidy(list, id, share),
+    debrisAt: (l, x, z) => debrisAt(list, l, x, z),
+    reset() {
+      for (const b of list.fallen) {
+        b.down = false
+        b.blow = null
+      }
+      list.fallen.clear()
     },
   })
 }
