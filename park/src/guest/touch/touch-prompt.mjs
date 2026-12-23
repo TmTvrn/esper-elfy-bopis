@@ -5,6 +5,9 @@ const CSS = `#touch{position:fixed;left:50%;bottom:134px;transform:translateX(-5
 #touch button:hover{background:#304561}#touch button:focus-visible{outline:3px solid #ffda85;outline-offset:2px}
 #touch kbd{background:#ffda85;color:#141e36;border-radius:5px;padding:2px 8px;font:bold 13px system-ui}
 #touch .say{padding:8px 14px;font-weight:500}#touch .say b{font:bold 16px Georgia,serif;display:block;letter-spacing:0}#touch [hidden]{display:none}
+@media(pointer:coarse){#touch kbd{display:none}}
+body:has(#shift.on-the-wrist) #touch button,body:has(#shift.on-the-wrist) #touch .say{background:linear-gradient(170deg,#fffffff2,#d3f1fbf2);color:#0b3350;border:1.5px solid #fff;border-radius:1.5em 1.2em 1.4em 1.1em;box-shadow:0 5px 14px #04203a55;font-family:Fredoka,system-ui,sans-serif}
+body:has(#shift.on-the-wrist) #touch kbd{background:#0b3350;color:#eafaff;border-radius:7px}
 body.working #touch{bottom:230px}body.clean #touch{bottom:24px}body.paused #touch{display:none}`
 
 export function createTouchPrompt() {

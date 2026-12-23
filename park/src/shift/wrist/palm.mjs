@@ -26,7 +26,7 @@ export function createPalm({act, keyFor}) {
         if (h) {
           const words =
             h.kind === 'bags'
-              ? make('div', '', {html: `<small>Bags for</small>${letters(h.codes)}`})
+              ? make('div', '', {html: `<small>Bags for</small> ${letters(h.codes)}`})
               : make('div', '', [
                   make('b', '', h.name),
                   make(

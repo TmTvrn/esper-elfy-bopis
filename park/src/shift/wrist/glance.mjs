@@ -15,16 +15,16 @@ import {createSonar} from './sonar.mjs'
 import {icon} from './icons.mjs'
 
 const READ_EVERY = 0.1 // seconds between two looks at the day
-/** keyFor(action): what to press, for the device last used. face(id): a picture of a colleague. touch(): are thumbs on the glass. act(name, value): to the day. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
-export function createGlance({keyFor, still, sonar, hour, face, touch = () => false, act = () => {}}) {
+/** keyFor(action): what to press, for the device last used. face(id): a picture of a colleague. touch(): are thumbs on the glass. act(name, value): to the day. raise(): opens the cuff. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
+export function createGlance({keyFor, still, sonar, hour, face, touch = () => false, act = () => {}, raise}) {
   addCss('dw-glance-css', glanceCss)
   const inPlace = {
       sun: createSunArc(),
       score: createScore(),
-      offer: createOffers({keyFor}),
+      offer: createOffers({keyFor, raise}),
       shelf: createTotePods({still}),
       arrivals: createCurb({still}),
-      talk: createNotes({keyFor, face}),
+      talk: createNotes({keyFor, face, raise}),
       choice: createPalm({act, keyFor}),
     },
     pieces = Object.values(inPlace),

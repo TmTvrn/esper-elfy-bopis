@@ -2,6 +2,7 @@
 // loudspeaker talks nobody else does. The others wait their turn; one that waited too long, or was talked over, is only the
 // little face of who said it. Nothing is lost: the cuff keeps every message.
 import {make, dress, icon, whoFace} from './kit.mjs'
+import {taps} from './taps.mjs'
 
 const STAY = 6.5, // seconds a bubble is up
   READ = 3, // at least this long before another may take its place
@@ -11,7 +12,7 @@ const STAY = 6.5, // seconds a bubble is up
   DOTS = 3,
   LOOK_EVERY = 0.2
 /** face(id): the picture of a colleague, if there is one. */
-export function createNotes({keyFor, face}) {
+export function createNotes({keyFor, face, raise}) {
   const dots = make('div', 'dots'),
     el = make('div', 'notes', dots)
   el.setAttribute('role', 'status')
@@ -32,7 +33,7 @@ export function createNotes({keyFor, face}) {
     setTimeout(() => n.node.remove(), 220)
   }
   function show(n) {
-    n.node.className = 'note ' + n.cls
+    n.node.className = `note ${n.cls}${n.node.classList.contains('taps') ? ' taps' : ''}`
     dress(n.node, {shape: n.cls === 'flash' ? 'pod' : 'dropRight'})
     el.append(n.node)
     requestAnimationFrame(() => n.node.classList.add('on'))
@@ -42,7 +43,7 @@ export function createNotes({keyFor, face}) {
   function toFace(n) {
     if (!n.who) return n.node.parentNode && fade(n)
     if (!n.node.classList.contains('note')) {
-      n.node.className = 'note ' + n.cls
+      n.node.className = `note ${n.cls}${n.node.classList.contains('taps') ? ' taps' : ''}`
       dress(n.node, {shape: 'dropRight'})
     }
     n.node.classList.add('dot', 'on')
@@ -51,7 +52,7 @@ export function createNotes({keyFor, face}) {
     faces.push(n)
     if (faces.length > DOTS) fade(faces.shift())
   }
-  const say = n => (n.now ? (show(n), turns()) : queue.push({...n, waited: 0}))
+  const say = n => (n.node.querySelector('.dw-key') && taps(n.node, raise), n.now ? (show(n), turns()) : queue.push({...n, waited: 0}))
   function turns() {
     const most = room()
     // What answers your own hand is shown at once and pushes the oldest aside.

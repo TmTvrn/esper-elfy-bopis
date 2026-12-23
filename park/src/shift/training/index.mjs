@@ -47,7 +47,8 @@ export function createTrainingPart(kit) {
     note = null,
     leaveNote = null,
     noteTimer = 0,
-    look = 0
+    look = 0,
+    waiting = false
 
   /** A few words at the top that go away by themselves. */
   function say(text, seconds = 4) {
@@ -126,10 +127,12 @@ export function createTrainingPart(kit) {
     frame(d, eye, dt) {
       pause.close() // frames only come while the day runs
       if (kit.eyeHeight < standing) kit.cam.position.y -= standing - kit.eyeHeight
-      thumbs.frame(!!day.me.ride?.on, true)
-      // The facts are read a few times a second; a lesson does not need more.
+      thumbs.frame(!!day.me.ride?.on, !kit.parts.wrist?.up, waiting)
+      // The facts are read a few times a second; the thumbs and a lesson do not need more.
       look += dt
-      if (look < 0.2 || lessons.finished) return
+      if (look < 0.2) return
+      waiting = day.sorries > 0 && !!day.view().orders?.some(o => o.car && !o.car.who)
+      if (lessons.finished) return void (look = 0)
       const facts = observer.see(day, look)
       lessons.update(facts, look)
       look = 0

@@ -61,10 +61,11 @@ export function createWristPart(kit) {
         keyFor,
         still: kit.still,
         act,
+        raise: () => listen('cuff'),
         sonar: {scene: kit.scene, cam: kit.cam, spotOf},
       })
       cuff = createCuff({
-        ask: {act, keyFor, portrait: id => kit.parts.crew?.portrait?.(id)},
+        ask: {act, keyFor, touch: () => input?.device === 'touch', portrait: id => kit.parts.crew?.portrait?.(id)},
         map: {
           ctx: kit.ctx,
           where: () => ({l: day.me.l, x: day.me.x, z: day.me.z, yaw: kit.head.yaw}),

@@ -1,6 +1,6 @@
 // The cuff, raised. The wrist comes up from below, the glass unfolds from it on a stem of water, and the world goes on behind.
 // Tab opens and shuts it. The key that pings in play goes to the next page here, 1 to 4 take an offer, arrows and E do the rest.
-import {createSurface, createFocus, make, tabs, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
+import {createSurface, createFocus, button, make, tabs, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
 import {cuffCss} from './cuff-style.mjs'
 import {createOrdersPage} from './cuff-orders.mjs'
 import {createMessagesPage, createCrewPage} from './cuff-people.mjs'
@@ -59,7 +59,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     parts.sheet = make('div', 'c-sheet', [
       make('div', 'c-top', [bar, facts]),
       page,
-      make('div', 'c-foot', [pinger, make('div', 'c-hints dw-dim', hints())]),
+      make('div', 'c-foot', [pinger, (parts.hints = make('div', 'c-hints dw-dim'))]),
     ])
     const wrist = make('div', 'c-wrist', {
       html: `<svg viewBox="0 0 260 220"><defs><linearGradient id="dwarm" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#b9cbff"/><stop offset=".5" stop-color="#7f9ff0"/><stop offset="1" stop-color="#4a63b8"/></linearGradient><linearGradient id="dwband" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe0a0"/><stop offset="1" stop-color="#c97a1e"/></linearGradient><radialGradient id="dwdome" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#b8f4ff"/><stop offset=".75" stop-color="#19b3d2"/><stop offset="1" stop-color="#075c78"/></radialGradient></defs>
@@ -75,7 +75,12 @@ export function createCuff({ask, map, arm, hour, changed}) {
     // The skin leans toward what has the focus, once that has come to rest.
     el.addEventListener('dw:lit', e => requestAnimationFrame(() => focus && parts.skin.lean(e.target.getBoundingClientRect())))
     parts.pinger = pinger
+    // A thumb beside the glass puts it away.
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch' && !e.target.closest('.c-sheet')) me.lower()
+    })
   }
+  const away = () => button({label: 'Put away', icon: 'cross', sound: 'back', cls: 'c-away', press: () => me.lower()})
   const hints = () => [
     make('span', '', [make('span', 'dw-key', ask.keyFor('ping')), ' next page']),
     make('span', '', [make('span', 'dw-key', ask.keyFor('use')), ' choose']),
@@ -141,6 +146,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
       if (!el) build()
       document.body.append(el)
       el.classList.remove('down')
+      parts.hints.replaceChildren(...(ask.touch?.() ? [away()] : hints()))
       fit()
       addEventListener('resize', fit)
       focus = createFocus(el, {back: () => (me.lower(), true), first: bar.children[1]})

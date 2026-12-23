@@ -1,12 +1,14 @@
 // An order somebody wants you to take: a small bud over the shelf card with the key that opens the cuff. It shows while there is
 // an order to take and a tote free for it.
+import {taps} from './taps.mjs'
 import {make, dress, icon} from './kit.mjs'
 
-export function createOffers({keyFor}) {
+export function createOffers({keyFor, raise}) {
   const words = make('b'),
     key = make('span', 'dw-key'),
     el = make('div', 'offers', [{html: icon('orders')}, words, key])
   dress(el, {shape: 'bean'})
+  taps(el, raise)
   let was = ''
   return {
     el,
