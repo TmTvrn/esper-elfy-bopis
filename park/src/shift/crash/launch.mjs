@@ -9,7 +9,9 @@ export const FALL = {
   over: 1.05, // until it leans this far, in radians, and is left to itself
   back: 0.24, // a shelf on a wall first knocks against it for so long, then comes down on you
   toss: 0.34, // the share of the cart's speed that packs take with them
-  late: [0.9, 2.1], // seconds until the last pack, which had held on, lets go
+  late: [0.5, 1.1], // seconds of silence before the last pack, which had held on, lets go
+  arc: 0.85, // seconds it takes to hop to the middle of your view ...
+  ahead: 3, // ... which is so many meters before you
 }
 const UP = new T.Vector3(0, 1, 0),
   ONE = new T.Vector3(1, 1, 1),
@@ -201,12 +203,13 @@ export function createLauncher({pile, dress, levels, still}) {
       const w = frame.rb.angvel()
       quiet = Math.hypot(w.x, w.y, w.z) < 0.6 ? quiet + 1 / 60 : 0
       M.compose(frame.p1, frame.q1, ONE).multiply(local).decompose(A, Q, B)
-      if (quiet > until * 0.6 || t > 5) {
+      if (quiet > until || t > 3.2) {
         body.think = null
         body.rb.setBodyType(pile.R.RigidBodyType.Dynamic, true)
-        body.rb.collider(0).setCollisionGroups(GROUPS.thing)
-        body.rb.setLinvel({x: rnd(-0.3, 0.3), y: 0.9, z: rnd(-0.3, 0.3)}, true)
-        body.rb.setAngvel({x: rnd(-4, 4), y: 0, z: rnd(-4, 4)}, true)
+        pile.solidify(body)
+        body.rb.collider(0).setCollisionGroups(GROUPS.slip)
+        body.rb.setLinvel(hop(body, state.b), true)
+        body.rb.setAngvel({x: rnd(3, 7), y: rnd(-2, 2), z: rnd(-3, 3)}, true)
         return
       }
       // it teeters a little before it goes
@@ -214,6 +217,20 @@ export function createLauncher({pile, dress, levels, still}) {
       Q.multiply(Q2.setFromAxisAngle(B.set(1, 0, 0), s))
       body.rb.setNextKinematicTranslation(A)
       body.rb.setNextKinematicRotation(Q)
+    }
+  }
+
+  /** The speed that takes the last pack to the floor in the middle of what the player sees, or just off the edge from afar. */
+  function hop(body, b) {
+    const eye = pile.eye,
+      g = pile.gravity
+    if (!eye || Math.hypot(eye.x - body.p1.x, eye.z - body.p1.z) > 7) return {x: rnd(-0.3, 0.3), y: 0.9, z: rnd(-0.3, 0.3)}
+    const far = pile.clearAhead(b.l, eye, FALL.ahead),
+      s = FALL.arc
+    return {
+      x: (eye.x + Math.sin(eye.yaw) * far - body.p1.x) / s,
+      y: (levels[b.l] + 0.2 - body.p1.y) / s + (g * s) / 2,
+      z: (eye.z - Math.cos(eye.yaw) * far - body.p1.z) / s,
     }
   }
 

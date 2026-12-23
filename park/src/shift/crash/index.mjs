@@ -9,6 +9,7 @@ import {createFalling} from './falling.mjs'
 import {createFolding, createSight} from './folding.mjs'
 import {createCartDamage} from './cart-damage.mjs'
 import {createPeople} from './people.mjs'
+import {keepClear} from './near-eye.mjs'
 import {createStars} from './stars.mjs'
 import {createCameraShake} from './camera-shake.mjs'
 
@@ -176,8 +177,10 @@ export function createCrashPart(kit) {
           d: v ? 1.1 : 0.4,
         })
         pile.pace = pace
+        pile.eye = kit.cam ? {x: kit.cam.position.x, y: kit.cam.position.y, z: kit.cam.position.z, yaw: eye.yaw} : null
         pile.run(dt)
         falling.frame(dt, list)
+        if (pile.eye) keepClear(pile, pile.eye, dt)
         me = {x: eye.x, z: -eye.z}
         floor = day.me.l
         people.frame(dt * pace, day.me.l)
