@@ -66,6 +66,7 @@ export default async function wholeDay(player, options) {
     }
   }
   console.log('timeline', JSON.stringify(timeline))
+  console.log('smile', JSON.stringify(await player.ev(() => window.__p.log.filter(e => e.kind === 'smile').map(e => [Math.round(e.t), +e.data.by.toFixed(1), e.data.why]))))
   await player.shot('result', 6)
   console.log('buttons', JSON.stringify(await player.buttons()))
   console.log('summary', JSON.stringify(await player.ev(() => study.work.shift?.summary())))
