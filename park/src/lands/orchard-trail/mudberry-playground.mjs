@@ -44,17 +44,17 @@ export function buildMudberryPlayground(){
    const tops=GLY[ch].flatMap(s=>[[s[0],s[1]],[s[2],s[3]]]).sort((p,q)=>q[1]-p[1]).filter((p,k,arr)=>arr.findIndex(o=>o[0]===p[0]&&o[1]===p[1])===k).slice(0,2)
    tops.forEach(([u,v],k)=>{const p=pt(u,v),dx=(k?1:-1)*.12;beam(p,[p[0]+dx,p[1]+.42,p[2]],.025,col);put('seed',p[0]+dx,p[1]+.46,p[2],.075,.075,.075,BEAD[(i+k)%5])})
  })
- // Cream "Garden Club" strip with branded product and price cards (price lines left blank for Steven to set).
+ // Cream "Garden Club" strip with branded product and price cards (price lines left blank to be set).
  blk(18.6,Y+.07,Z0+.62,7.6,.34,.62,'#f4e7c3');put('round',14.85,Y+.24,Z0+.62,.4,.34,.34,'#f4e7c3');put('round',22.35,Y+.24,Z0+.62,.4,.34,.34,'#f4e7c3')
  sign('Garden Club',18.6,Y+.27,Z0+.3,7.0,.34,'#f4e7c3',0,'#e0566a')
- // Wordmark banner hung between two tall stalks, ABOVE the letters (polish3: it used to sit at letter-top height and cover the antennae
+ // Wordmark banner hung between two tall stalks, ABOVE the letters (it used to sit at letter-top height and cover the antennae
  // and the clay strokes; the letters are the sign, the banner is only the name tag over them). Letter beads top out at Y+3.3.
  for(const x of [14.65,23.45]){beam([x,Y+.45,LZ+.6],[x,Y+5.5,LZ+.6],.06,'#6aa24a');put('seed',x,Y+5.6,LZ+.6,.14,.14,.14,'#f5c92e')}
  sign('Mudberry Garden Club',19.05,Y+4.95,LZ+.55,8.5,.95,'#2c3a1c',0,'#ffe9a8')
  // Product table: Clay Letter Bed stock with a standing card and three blank price tags.
  blk(22.9,Y,Z0+1.3,1.5,.78,.8,'#f4e7c3')
  for(let k=0;k<3;k++)blk(22.5+k*.4,Y+.78,Z0+1.3,.3,.2,.22,CLAY[k+1])
- sign('Clay Letter Bed',22.9,Y+.5,Z0+.89,1.3,.34,'#2c3a1c',0,'#ffe9a8')   // polish3: fascia on the table front instead of a card standing up in the letters' sightline
+ sign('Clay Letter Bed',22.9,Y+.5,Z0+.89,1.3,.34,'#2c3a1c',0,'#ffe9a8')   // fascia on the table front instead of a card standing up in the letters' sightline
  for(let k=0;k<3;k++){beam([22.5+k*.4,Y+.98,Z0+1.1],[22.5+k*.4,Y+1.12,Z0+1.1],.01,'#222');box(22.5+k*.4,Y+1.16,Z0+1.1,.22,.1,.02,'#fff1c4',0,0,0,true)}
  // Play: ball pit (clay ring, berry balls), crawl-through worm tunnel, step stones and grip mats.
  {

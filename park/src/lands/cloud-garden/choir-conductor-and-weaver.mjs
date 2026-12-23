@@ -7,6 +7,7 @@ import {builder} from '../../core/lean-builder.mjs'
 import {Gem,hash,lerp,smooth} from '../../building/spring.mjs'
 import {time} from '../../core/clock.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
+import {WEAVER} from '../../building/top-floor-groups.mjs'
 const F=12.08,GOLD='#e8ae48',BONE='#efe6d2'
 const NOTES=['#4fe3f2','#7a8cff','#c07bff','#ff7fc4','#ff8f5c','#ffd25a','#7ff0a8']
 // Light in the seam runs along with the time, and a ring of it spreads from wherever the visitor stands.
@@ -38,7 +39,7 @@ function choirFloor(){
 }
 const limb=(b,p,r,c)=>b.bar(p,r,{c,n:7,seg:10})
 function hand(b,[x,y,z],c,s=1,up=1){b.ball(.05*s,x,y,z,{c,s:[1,.7,1]});for(let i=0;i<4;i++){const a=-.9+i*.6;b.bar([[x,y,z],[x+.07*s*sin(a),y+.05*s*up,z-.06*s*cos(a)],[x+.09*s*sin(a),y+.12*s*up,z-.075*s*cos(a)]],t=>.016*s*(1-.5*t),{c,n:4,seg:4})}}
-export const CONDUCT=[-33.5,40.65,-.86]
+const CONDUCT=[-33.5,40.65,-.86]
 function conductor(){
  const b=builder(),gl=builder(),[X,Z,ang]=CONDUCT
  b.at(X,F,Z,ang,()=>{
@@ -71,7 +72,6 @@ function conductor(){
  })
  addTopFloorMeshes(b,'choir conductor');addTopFloorMeshes(gl,'choir light')
 }
-export const WEAVER=[-21.95,12.98,2.45]
 function weaver(){
  const b=builder(),[X,Z,ang]=WEAVER,D='#3d3160',D2='#7564a0'
  b.at(X,F,Z,ang,()=>{

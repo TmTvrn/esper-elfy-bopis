@@ -6,7 +6,7 @@ import {cabinet} from './pantry-drinks-bay.mjs'
 import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
 
 // ---- Solarchew (Products #65; #66 retired): sugar-coated cubes with green gel centres and starry eyes --------------------
-// Steven kept the starry eyes, the sugar-coated cubes with green centres and a bitten cube shown on the pack, and asked for
+// The pack keeps the starry eyes, the sugar-coated cubes with green centres and a bitten cube, with
 // a new sun and new packaging. Original take: the sun is a "cube sun", a tilted square of sugar-crystal gold with sugar-crystal
 // rays instead of wavy flames, three pink star eyes and a wide grin; the pouch is sunrise gold with an indigo band and a round
 // window that shows a bitten cube. Drawn inside bay2 beside Quantum Cookies: a lower-shelf row of pouches, one big pouch and a

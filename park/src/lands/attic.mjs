@@ -1,5 +1,5 @@
-// Level 2, the Attic: everything modelled new for the present plan. Coordinates here are the plan's own (layout.json), so nothing in
-// this file is carried by relocate.mjs. Draw with the kit in park/kit.mjs or with group()/box() from ../model.mjs.
+// Level 2: the call list of everything built on the upper floor in the present plan's own coordinates, so nothing built from here
+// is carried by relocate.mjs. The call order is the drawing order.
 import {trail} from './orchard-trail/trail-giant-and-camp.mjs'
 import {cloudParts} from './cloud-garden/quiet-garden.mjs'
 import {fronts} from './attic/shop-portals.mjs'

@@ -1,11 +1,5 @@
-// Art Room (#45) seat: art-jewelry2. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Jewelry counter on the east wall of the Opal Atelier (A1, level 2, floor y 12.08), facing west into the aisle.
-//   Glass Grove light tree (Products #111; the sign #112 is a design reference only and is not built), Virelight brooch with its
-//   glow (#146; the sign #147 is retired and not built) and the Calyx Crystal Cradle that carries the Dawn, Tide and Dusk Prisms.
-// The Plume Shard spinner (art-jewelry.mjs) and the Calyx Orbit demo (art-sound.mjs) were moved here by Steven's "one jewelry section"
-// call. The atelier seat then pulled the whole section inside A1: see the "Atelier court" block at the end of this file (rug, turntable
-// dais under the Calyx Orbit demo at (37.0, 31.7), Plume Shard pad at (39.4, 28.3), chandelier and sign).
-// Counter x 39.1..40.0, z 28.9..33.4, bays from the north end: Glass Grove (z 32.65), Virelight (31.15), Calyx Crystal Cradle (29.65). Aisle in front: 2.1 m to the charm row end (x 37.0), 1.6 m to the island end (x 37.5).
+// The jewelry counter on the east wall of the Opal Atelier (A1, level 2), facing west: Glass Grove light tree, Virelight brooch
+// and the Calyx Crystal Cradle (product sheets #111, #146). Counter x 39.1-40.0, z 28.9-33.4; 2.1 m of aisle to the charm row.
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
 import {buildShowcase} from './atelier-showcase.mjs'

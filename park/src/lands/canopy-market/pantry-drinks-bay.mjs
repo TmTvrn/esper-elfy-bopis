@@ -177,7 +177,7 @@ export function drinks(F,B){
  box(0,B+1.42,0,D+.06,.05,L+.06,TEAL)
  box(.0,B+.9,0,.03,1.8,.03,'#3a2230')                                                // divider between the two halves
  // ---- Sunpogo cooler section, lit pale back and glowing shelf edges
- box(.235,B+.88,-.9,.01,.8,1.7,'#2fb3b6',0,0,0,true)      // burger2 seat: coloured lit back, not a pale void
+ box(.235,B+.88,-.9,.01,.8,1.7,'#2fb3b6',0,0,0,true)      // coloured lit back, not a pale void
  for(const y of [.45,.85,1.2])box(-.27,B+y,-.9,.012,.012,1.7,'#46dff0',0,0,0,true)
  for(const y of [.85,1.2])for(let row=0;row<2;row++)for(let i=0;i<14;i++)sunCan(S,1.72-i*.12-row*.06,y+.016,.16-row*.1,(i+row*2+(y>1?1:0))%6)
  // Three colorful stacked Sunpogo drink carriers on the lower shelf with wrap labels, brass corner trims & peeking can tops

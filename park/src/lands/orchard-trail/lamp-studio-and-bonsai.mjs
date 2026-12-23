@@ -1,9 +1,5 @@
-// Art Room (#45) seat: art-garden2. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Decisions carried here (coordination/art-room/applied/garden2.md):
-//   117 Pulse Garden (keep): the rhythm lamp as an enlarged hero in a navy-and-stone LAMP STUDIO ALCOVE, west side of High Orchard (A4).
-//   119 Lantern Terrace (keep, bonsai) + 120 Turning Tree (keep-preferred, "the larger plant"): one Stillgrove bonsai hero display
-//       in the south-west corner of A4: the glazed pine-green tray, crescent lamp wall and well of 119, with the 120 tree rooted in the well.
-// Groups follow the Attic convention ('garden2' by day, 'night2' for lights shown with the Night button) so the level cut works.
+// The Pulse Garden lamp studio alcove and the Stillgrove bonsai in the west and south-west of High Orchard (product sheets #117,
+// #119, #120). Daytime pieces are in group 'garden2', night lights in 'night2'.
 import * as T from 'three'
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
@@ -211,7 +207,7 @@ export default function build(){
  //   left to a refined placeholder sign. Small display east of the bonsai: platform x 29.85–31.15, z 38.6–39.6.
  // =====================================================================================
  {
-   const vx=32.7,vz=38.5,vy=Y+.16        // polish2: east end of the camp row (was beside the bonsai, overlapping the Fuzzwick pantry table)
+   const vx=32.7,vz=38.5,vy=Y+.16        // east end of the camp row (was beside the bonsai, overlapping the Fuzzwick pantry table)
    blk(vx,Y,vz,1.3,.1,1.0,'#9c4524');blk(vx,Y+.1,vz,1.2,.06,.9,'#b4502a')
    for(let k=0;k<26;k++)put('seed',vx-.5+randomAt(k)*1.0,vy+.005,vz-.35+randomAt(k+40)*.7,.05+.03*randomAt(k+9),.012,.04,k%2?'#c86238':'#a24a28')   // fired-clay grain
    put('post',vx,vy+.04,vz,.24,.08,.24,'#1f3fb0')                                  // broad rounded foot

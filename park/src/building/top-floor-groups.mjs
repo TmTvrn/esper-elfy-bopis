@@ -13,3 +13,6 @@ function metals(g){const P=g.attributes.position.array,C=g.attributes.color.arra
   const k=landAt(P[i],-P[i+2]);if(!k)continue;const [e,f]=OWN[k];C[i]=e.r+(f.r-e.r)*t;C[i+1]=e.g+(f.g-e.g)*t;C[i+2]=e.b+(f.b-e.b)*t}}
 export function addTopFloorMeshes(b,name,level='2',ground=false){const g=b.done(ground);for(const [k,m] of [['solid',solid],['glow',lit],['glass',glass]])if(g[k]){if(k==='solid'&&level==='2')metals(g[k]);const o=new T.Mesh(g[k],m);o.name=name;ctx.group('trail'+level).add(o)}}
 export const addTrailRocks=(g,name)=>ctx.group('trail2').add(g.mesh(solid,name))
+
+// Where the Weaver stands: x, north, heading. The turn-of-the-tide act over it uses the same spot.
+export const WEAVER=[-21.95,12.98,2.45]

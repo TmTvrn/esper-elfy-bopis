@@ -5,7 +5,7 @@ import {aroundCircle,eachPairAround} from '../../core/lists.mjs'
 
 const PI=Math.PI
 // One vertex-painted case, in the same (u,h,v) coordinates as the counter.
-// The rear forms, diadem bands, sample wheels and lamps are in art-jewelry.mjs.
+// The rear forms, diadem bands, sample wheels and lamps are in atelier-pin-spinner.mjs.
 export function buildShowcase({f,FY,WALL,CZ,BAY,DECK}){
   const pos=[],rgb=[],colors=new Map(),tau=2*PI
   const white='#fffef4',ivory='#ffe4aa',gold='#ffbb51',wine='#410e34',ink='#160c25'

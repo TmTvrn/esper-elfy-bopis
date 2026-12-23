@@ -1,8 +1,7 @@
 // Orchard Trail, the outdoor land of the Attic: a rock gate, the stone giant that holds a small mountain, a cooled lava path,
 // the camp under Twinmoon Ridge and the lookout over the train. Plan coordinates, floor at 12.08.
-import {LANDS} from '../../style/lands.mjs'
 import {ctx} from '../../core/scene-context.mjs'
-import {solid,lit,glass,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import * as T from 'three'
 import {Gem,hash,ramp,smooth,lerp,leafBlade,bell} from '../../building/spring.mjs'

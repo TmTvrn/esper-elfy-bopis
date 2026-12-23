@@ -187,7 +187,7 @@ export function buildTuggleToy(){
   for(const x of [-.56,.06,.68,1.12])face([[x-.012,.004,-1.04],[x+.012,.004,-1.04],[x+.012,.004,1.04],[x-.012,.004,1.04]],'#195a63',.85,.34)
   gBurst(.55,.007,.62,.42,.26,butter,.24,'flat',10)
   gBurst(.32,.007,-.72,.38,.24,peach,.20,'flat',10)
-  // Crown the 6 nearby east-aisle stepping pads from art-garden.mjs (k=2..7) with crisp mossy-jade
+  // Crown the 6 nearby east-aisle stepping pads from stillgrove-atrium.mjs (k=2..7) with crisp mossy-jade
   // faceted leaf inlays, golden chamfered rim highlights & leaf veins (flush at y = 0.022..0.056).
   for(let k=2;k<=7;k++){
    const px=33.75+randomAt(k)*.5-33,pz=38.2+k*.7-42.12,rx=.22+.12*randomAt(k+2),rz=.19+.06*randomAt(k+5)

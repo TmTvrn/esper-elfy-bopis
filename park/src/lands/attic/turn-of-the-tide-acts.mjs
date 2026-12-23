@@ -7,7 +7,7 @@ import {hash,lerp} from '../../building/spring.mjs'
 import {every,time} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
-import {WEAVER} from '../cloud-garden/choir-conductor-and-weaver.mjs'
+import {WEAVER} from '../../building/top-floor-groups.mjs'
 import {lift} from '../../motion/tidekeeper.mjs'
 import {smoothstep} from '../../core/math.mjs'
 const F=12.08,GOLD='#e8ae48',GEM=['#ff9ad8','#8fe9ff','#ffe08a','#b79bff','#9ff5cf']

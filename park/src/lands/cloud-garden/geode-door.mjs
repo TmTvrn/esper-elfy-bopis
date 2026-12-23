@@ -16,7 +16,7 @@ const hex=c=>'#'+c.getHexString()
 const u=new T.Vector3(),v=new T.Vector3()
 const facet=(b,p,q,r,out,c,glow=false)=>{u.set(q[0]-p[0],q[1]-p[1],p[2]-q[2]);v.set(r[0]-p[0],r[1]-p[1],p[2]-r[2]);const n=u.cross(v);n.x*out[0]+n.y*out[1]-n.z*out[2]<0?b.tri(p,r,q,{c,glow}):b.tri(p,q,r,{c,glow})}
 // A pointed crystal: root, direction, length, half width. The point is pale, the root deep.
-export function crystal(b,p,d,len,w,k,glow=false,n=5){
+function crystal(b,p,d,len,w,k,glow=false,n=5){
  const l=Math.hypot(...d);d=d.map(q=>q/l);const a=Math.abs(d[1])<.8?[-d[2],0,d[0]]:[1,0,0],m=Math.hypot(...a),A=a.map(q=>q/m),B=[d[1]*A[2]-d[2]*A[1],d[2]*A[0]-d[0]*A[2],d[0]*A[1]-d[1]*A[0]],at=(t,x,y)=>p.map((q,i)=>q+d[i]*len*t+A[i]*x+B[i]*y),P=PAL[Math.floor(hash(k,5)*4)]
  const ring=(t,r)=>Array.from({length:n},(_,i)=>{const q=tau*i/n+k;return at(t,r*cos(q),r*sin(q))}),lo=ring(-.05,w*.8),hi=ring(.58+.2*hash(k,1),w),tip=at(1,0,0)
  for(let i=0;i<n;i++){const j=(i+1)%n,q=tau*(i+.5)/n+k,out=[0,1,2].map(e=>A[e]*cos(q)+B[e]*sin(q)),t=.12+.34*hash(i,k)

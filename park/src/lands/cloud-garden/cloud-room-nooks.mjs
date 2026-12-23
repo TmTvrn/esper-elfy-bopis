@@ -281,7 +281,7 @@ export function pillowFort(fabric){
 // the plinth length), seated dead flush on the upholstered plinth. High-relief cushion letters S O F T swept from round strokes:
 // orange S with embroidered black star, violet O with lime drip and woven eye tag, bright cobalt F (long top bar, SHORTER middle bar,
 // empty lower right so it cannot read as E, surface slashed vents) and red T with stitched round button patch and corduroy ribs.
-// Soft felt corner cones varied per cube; clean readable 'Soft Apocalypse' plinth front card (preserving held name awaiting Steven).
+// Soft felt corner cones varied per cube; clean readable 'Soft Apocalypse' plinth front card (preserving held name until decided).
 const FELT='#4d4d5a', LIME='#b6e633'
 const curvePts=(pts,n)=>new T.CatmullRomCurve3(pts.map(([u,v])=>new T.Vector3(u,v,0))).getPoints(n).map(p=>[p.x,p.y])
 function letterBlock(cx,y,cz,s,ch,k){
@@ -360,7 +360,7 @@ export function softApocalypse(){
  ctx.beam([cx-1.55,y0(.68),cz+.28],[cx+1.55,y0(.68),cz+.28],.014,'#58586a')
  // Subtle stitched colour-accent felt tabs along lower plinth hem echoing the four letters.
  for(const [dx,col] of [[-1.12,'#f2761f'],[-.40,'#8a3fc4'],[.40,'#3a6ff2'],[1.12,'#d62b2b']])put('box',cx+dx,y0(.085),cz-.505,.32,.034,.014,col)
- // Clean readable plinth front card (preserving held name 'Soft Apocalypse' awaiting Steven — no rename).
+ // Clean readable plinth front card (preserving held name 'Soft Apocalypse' not to be renamed yet).
  put('box',cx,y0(.31),cz-.504,1.32,.31,.016,'#dcd3c2')
  ctx.sign('Soft Apocalypse',cx,y0(.31),cz-.514,1.24,.27,'#f5efe2',0,'#2c253a')
  // Four soft blocks seated DEAD FLUSH on the plinth top (bottom y0(.56), back z 31.83 clear of backstop at 31.88).

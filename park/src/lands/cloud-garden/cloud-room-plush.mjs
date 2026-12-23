@@ -333,8 +333,8 @@ export function babyPanel(){
 // rim (high on the left, scooping low to the right, opening toward the shopper) on a wide suction foot with a pull tab, and three nested bowls in
 // salmon, purple and yellow stepping up out of each other, with a salmon scoop spoon in front. Soft rubber, solid colour inside and out (the inside only a
 // shade deeper), thick rounded lips. Dishware, not a toy. The header wordmark is spaced and coloured after the #312 lettering.
-export const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
-export const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
+const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
+const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
 const deeper=c=>new T.Color(c).multiplyScalar(.8)
 // A bowl is an upturned hemisphere (the dome flipped over) in two shells. (x, z) is the centre of its rim and yr the height of that centre; tilt is an extra
 // rotation (applied after the flip) that leans the opening. The lip is a soft torus on the rim, in the outer colour.

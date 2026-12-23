@@ -93,7 +93,7 @@ export function buildAtrium(){
    beam([x,Y+h,z+.38],[x,Y+1.13,z+.38],.014,BRASS)
    put('stone',x,Y+1.02,z+.38,.12,.18,.12,AMBER,0,0,0,true)
  }
- // polish3: the pack is now the #134 Ravine Club daypack (the same builder the outdoor seat uses in the nook): canyon-orange body, rust lower pocket,
+ // the pack is now the #134 Ravine Club daypack (the same builder the trail camp uses in the nook): canyon-orange body, rust lower pocket,
  // olive base and straps, strata ridges, a cobalt river that is also the zipper from a dark arch to the pull. Turned north-west (yaw -3PI/4) so the
  // tent beside it does not hide the river from the camp row or the atrium; its name plate is on the plinth's north face.
  // (It used to be a navy box pack with an orange flap that matched nothing in Products #134.)

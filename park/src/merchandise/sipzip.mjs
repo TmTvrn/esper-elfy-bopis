@@ -143,7 +143,7 @@ export function sipzipKiosk(F,B){
  }
  waterWisp(S)
  S.finish('SipZip • water wisp and flask carousel')
- // Sculpted beveled hexagonal plum-and-brass canopy header framing the approved art-logos overlay (logo sits at x -.347, z +/-.43).
+ // Sculpted beveled hexagonal plum-and-brass canopy header framing the approved logo overlay (logo sits at x -.347, z +/-.43).
  box(-.302,B+2.42,0,.063,.374,.93,'#5a103e')
  box(-.323,B+2.42,0,.023,.343,.891,'#1c0a33')
  box(-.305,B+2.618,0,.072,.034,.78,BRASS)

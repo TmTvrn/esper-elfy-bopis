@@ -49,7 +49,7 @@ export function buildCalyxCourt(FY,frame){
   put('stone',DX,CY-.12,DZ,.13,.3,.13,'#ffffff',0,0,0,true)
   for(let k=0;k<6;k++){const a=k*PI/3,x=DX+.24*cos(a),z=DZ+.24*sin(a);put('stone',x,CY-.02-(k%2)*.06,z,.04,.1,.04,HUE[k%4],0,a,0,true)}
   // hanging sign over the south side of the court, two faces, on two gold rods with sculpted tapered collars
-  // (jewelry3: widened to 3.4 m and centred on x 36.1 so it spans the Core Pulse counter and the Calyx dais)
+  // (widened to 3.4 m and centred on x 36.1 so it spans the Core Pulse counter and the Calyx dais)
   const SX=37.95
   for(const [ry,dz] of [[0,0],[PI,.02]])sign('Jewelry & Wands',SX,FY+2.2,30.2+dz,2.44,.5,'#2a1540',ry,'#ffd98a')
   for(const u of [-1.1,1.1]){
@@ -59,7 +59,7 @@ export function buildCalyxCourt(FY,frame){
   }
   put('box',SX,FY+2.47,30.2,2.52,.04,.06,GOLD)
   for(const s of [-1,1])put('seed',SX+s*1.27,FY+2.47,30.2,.032,.032,.032,GOLD2)
-  // crystal mobile over the wand pair (jewelry3): a smaller sister of the chandelier at (34.65, 31.75), same height, with a lit crown drop,
+  // crystal mobile over the wand pair: a smaller sister of the chandelier at (34.65, 31.75), same height, with a lit crown drop,
   // and two garlands of lit beads that swag between the two rings, so Calyx, Core Pulse and Aster read as one lit canopy
   const MX=34.65,MZ=31.75,MR=.62
   put('post',MX,CEIL-.03,MZ,.14,.06,.14,GOLD)
@@ -84,7 +84,7 @@ export function buildCalyxCourt(FY,frame){
    }
   }
   // ---------------------------------------------------------------------------------------------------------------------
-  // ECLIPSE ATELIER alcove (Products #368 keep; #369 poster retired; Steven: the cloak goes with the wands and wearable accessories go in jewelry).
+  // ECLIPSE ATELIER alcove (Products #368 keep; #369 poster retired; the cloak goes with the wands and wearable accessories go in jewelry).
   // After #368: an ivory hooded cloak, no wearer, hung on a slim open brass crescent from two near-invisible lines in a black arched alcove, three thin
   // hoops on the back wall (one large warm-white lit ring round two gold ones, one a smoked mirror), on a shallow dark stone plinth lettered ECLIPSE
   // ATELIER. Free-standing, facing north to the north aisle, backed on the blinkcase: centre (32.6, 32.0), x 31.8..33.4, z 31.98..32.67, 1.4 m of
