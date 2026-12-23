@@ -155,11 +155,13 @@ function icon(kind) {
     x.bezierCurveTo(24, -48, 56, -4, 0, 34)
     fill('#ff5f8f')
   } else if (kind === 'star') {
-    path(Array.from({length: 8}, (_, i) => {
-      const r = i % 2 ? 11 : 40,
-        a = (i * Math.PI) / 4
-      return [r * Math.sin(a), -r * Math.cos(a)]
-    }))
+    path(
+      Array.from({length: 8}, (_, i) => {
+        const r = i % 2 ? 11 : 40,
+          a = (i * Math.PI) / 4
+        return [r * Math.sin(a), -r * Math.cos(a)]
+      }),
+    )
     fill('#ffe45c')
   } else if (kind === 'steam') {
     x.beginPath()
@@ -222,11 +224,9 @@ export function createEmotes(parent) {
     /** kind: heart, star, steam, drop, cloud, vein or a letter. */
     burst(kind, at, n = 1, {rise = 0.5, spread = 0.5, size = 0.22, life = 1.4, gravity = 0} = {}) {
       for (let i = 0; i < n; i++) {
-        const s = new T.Sprite(
-          new T.SpriteMaterial({map: icon(kind), transparent: true, depthWrite: false, fog: false, toneMapped: false}),
-        )
+        const s = new T.Sprite(new T.SpriteMaterial({map: icon(kind), transparent: true, depthWrite: false, fog: false, toneMapped: false}))
         const a = n > 1 ? -1 + (2 * i) / (n - 1) : 0
-        s.position.set(at.x + a * 0.14, at.y + (i % 2) * 0.05, at.z)
+        s.position.set(at.x, at.y + (i % 2) * 0.05, at.z + a * 0.18)
         s.renderOrder = 10
         parent.add(s)
         live.push({
@@ -234,10 +234,26 @@ export function createEmotes(parent) {
           size,
           life: life * (0.85 + 0.3 * ((i * 0.618) % 1)),
           age: -i * 0.05,
-          v: new T.Vector3(a * spread, rise * (0.8 + 0.4 * ((i * 0.37) % 1)), ((i % 3) - 1) * spread * 0.4),
+          v: new T.Vector3(((i % 3) - 1) * spread * 0.3, rise * (0.8 + 0.4 * ((i * 0.37) % 1)), a * spread),
           gravity,
         })
       }
+    },
+    /** A few big ones in an arc beside and above a face. side: the scene direction from the face's one ear to the other. */
+    crown(kinds, head, side, {size = 0.34, life = 2.2} = {}) {
+      kinds.forEach((kind, i) => {
+        const s = new T.Sprite(new T.SpriteMaterial({map: icon(kind), transparent: true, depthWrite: false, fog: false, toneMapped: false}))
+        const u = i % 2 ? 1 : -1,
+          high = Math.floor(i / 2),
+          out = 0.66 - high * 0.14
+        s.position.copy(head).addScaledVector(side, u * out)
+        s.position.y += 0.05 + high * 0.5
+        s.renderOrder = 10
+        parent.add(s)
+        const v = new T.Vector3().copy(side).multiplyScalar(u * 0.22)
+        v.y = 0.2
+        live.push({s, size, life, age: -i * 0.09, v, gravity: 0})
+      })
     },
     step(dt) {
       for (let i = live.length - 1; i >= 0; i--) {
@@ -264,4 +280,38 @@ export function createEmotes(parent) {
       for (const e of live.splice(0)) drop(e.s)
     },
   }
+}
+
+/** The guest's code, one letter to a tile. tick(n) turns the first n green: this is the bag being compared. */
+export function codeCard(code) {
+  const c = canvas(384, 148),
+    x = c.getContext('2d'),
+    s = sprite(c, 0.96, 0.37, 9)
+  let shown = -1
+  s.center.set(0.5, 0)
+  s.tick = (n, bad = false) => {
+    const key = n + (bad ? 100 : 0)
+    if (key === shown) return
+    shown = key
+    x.clearRect(0, 0, 384, 148)
+    x.font = '900 84px system-ui'
+    x.textAlign = 'center'
+    x.textBaseline = 'middle'
+    x.lineWidth = 8
+    ;[...String(code).slice(0, 3)].forEach((letter, i) => {
+      const lit = i < n,
+        up = lit && i === n - 1 ? 0 : 10
+      x.fillStyle = lit ? (bad ? '#ff5470' : '#58e0a8') : CREAM
+      x.strokeStyle = INK
+      x.beginPath()
+      x.roundRect(12 + i * 124, 6 + up, 112, 128, 24)
+      x.fill()
+      x.stroke()
+      x.fillStyle = INK
+      x.fillText(letter, 68 + i * 124, 74 + up)
+    })
+    s.material.map.needsUpdate = true
+  }
+  s.tick(0)
+  return s
 }

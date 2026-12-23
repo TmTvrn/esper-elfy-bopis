@@ -53,13 +53,7 @@ export function wayOut(x, z, to) {
     end = z - to * 5,
     back = [[x, z]]
   for (let i = 0; i <= 20; i++) back.push(bezier([x - 2, z], [road + 1.4, z], [road, z - to * 1.4], [road, end], i / 20))
-  return {
-    back: path(back),
-    on: path([
-      [road, end],
-      [road, z + to * DRIVE.from],
-    ]),
-  }
+  return {back: path(back), on: path([[road, end], [road, z + to * DRIVE.from]])}
 }
 
 /** A damped spring toward a target: the whole feel of the body is in these. */
