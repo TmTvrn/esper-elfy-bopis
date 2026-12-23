@@ -6,6 +6,7 @@ import {POSES} from './poses.mjs'
 import {REGULARS} from './regulars.mjs'
 import {GIFTS} from './gifts.mjs'
 import {buildGift} from './gift-models.mjs'
+import {curb} from './curb-lab.mjs'
 import {createCar} from './car-motion.mjs'
 import {createCarView, createDust} from './car-view.mjs'
 
@@ -69,8 +70,43 @@ if (show === 'gifts') {
     scene.add(g)
   })
   floor.position.y = 0.66
-  cam.position.set(0, 1.45, 4.5)
+  cam.position.set(0, 1.35, 2.35)
   cam.lookAt(0, 0.98, 0)
+}
+if (show === 'gift') {
+  for (const g of guests.splice(0)) g.free()
+  scene.clear()
+  scene.background = new T.Color('#241c3a')
+  scene.add(new T.HemisphereLight('#8a86c8', '#2a1c38', 0.9))
+  const lamp = new T.PointLight('#ffc677', 1.6, 6, 1.6)
+  lamp.position.set(-0.35, 0.55, 0.4)
+  const rim = new T.DirectionalLight('#8fd8ff', 0.8)
+  rim.position.set(1, 0.8, -1)
+  const table = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 0.03, 40), new T.MeshStandardMaterial({color: '#7a4f4a', roughness: 0.7}))
+  table.position.y = -0.016
+  scene.add(lamp, rim, table)
+  let shown = null
+  window.gift = i => {
+    shown?.removeFromParent()
+    shown = buildGift(GIFTS[i].id)
+    shown.rotation.y = -0.35
+    scene.add(shown)
+    return GIFTS[i].id
+  }
+  window.gift(0)
+  cam.fov = 30
+  cam.updateProjectionMatrix()
+  cam.position.set(0, 0.26, 0.66)
+  cam.lookAt(0, 0.105, 0)
+}
+let stage = null
+if (show === 'curb') {
+  for (const g of guests.splice(0)) g.free()
+  floor.visible = false
+  stage = curb({scene, cam, still: false})
+  cam.fov = 50
+  cam.updateProjectionMatrix()
+  stage.look(-71, 3.4, 14.5, -77, 0.9, 8.5)
 }
 let last = performance.now()
 function frame(now) {
@@ -79,8 +115,9 @@ function frame(now) {
   for (const g of guests) g.frame(dt, null, 0, cam.position)
   for (const c of cars) c.frame(dt, dust, [], [])
   dust?.step(dt)
+  if (stage && !window.hold) stage.step(dt)
   renderer.render(scene, cam)
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
-window.lab = {guests, cam}
+window.lab = stage || {guests, cam}

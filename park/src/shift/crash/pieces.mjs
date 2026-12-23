@@ -1,0 +1,149 @@
+// What one breakable comes apart into, worked out once and kept until it falls: a frame that goes over in one piece, lumps
+// that stood on it, and its packs. All of it is measured from the scene, so no shelf or display needs code of its own.
+import * as T from 'three'
+import {cutFaces, cutCopy, reach, together, solids} from './cutting.mjs'
+
+const SMALL = 0.62, // a thing up to this long stands on a shelf; anything longer is the shelf
+  CRUMB = 0.055, // price tickets and trim stay with what they are on
+  LUMPS = 34, // most lumps of one breakable; the smallest stay on the frame
+  PLATES = 14 // most boxes that stand for the frame in the physics
+const UP = new T.Vector3(0, 1, 0),
+  WHITE = new T.Color(1, 1, 1)
+
+/** The place of a breakable: its middle on the floor, its front towards +z. */
+export const placeOf = (b, y) =>
+  new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromAxisAngle(UP, b.turn)).setPosition(b.x, y, -b.z)
+
+/** One drawn thing: a copy of a shared shape {geometry, material, color, matrix}, or a cut shape of its own (matrix null). */
+function parts(record, into, clip) {
+  const out = [],
+    m = new T.Matrix4()
+  for (const [mesh, i] of record.copies) {
+    mesh.getMatrixAt(i, m)
+    if (!m.elements[0] && !m.elements[1] && !m.elements[2]) continue
+    m.premultiply(mesh.matrixWorld).premultiply(into)
+    const matrix = clip ? cutCopy(mesh.geometry, m, ...clip) : m.clone()
+    if (!matrix) continue
+    const color = new T.Color(1, 1, 1)
+    if (mesh.instanceColor) mesh.getColorAt(i, color)
+    out.push({geometry: mesh.geometry, material: mesh.material, color, matrix, box: reach(mesh.geometry, matrix), name: mesh.name})
+  }
+  for (const [mesh, list] of record.faces) {
+    const geometry = cutFaces(mesh, list, into, clip)
+    if (!geometry) continue
+    const material = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material
+    out.push({geometry, material, color: WHITE, matrix: null, box: geometry.boundingBox.clone(), own: true})
+  }
+  return out
+}
+
+export function piecesOf(b, census, y) {
+  const record = census.of(b),
+    place = placeOf(b, y),
+    into = place.clone().invert(),
+    clip = [-b.w / 2, b.w / 2],
+    all = parts(record, into)
+  if (b.of > 1) {
+    // a section's own frame runs along x whichever way it faces, so its share of the long boards is a stretch of x
+    all.push(...parts(census.along(b.run), into, clip))
+  }
+  const size = new T.Vector3(),
+    frame = [],
+    small = []
+  if (b.how === 'bursts') {
+    for (const p of all) {
+      if (!p.matrix) {
+        frame.push(p)
+        continue
+      }
+      for (const s of solids(p.geometry)) {
+        const matrix = p.matrix.clone().multiply(new T.Matrix4().makeTranslation(s.at.x, s.at.y, s.at.z)),
+          q = {...p, geometry: s.geometry, matrix, box: reach(s.geometry, matrix)}
+        q.box.getSize(size)
+        ;(Math.max(size.x, size.y, size.z) > 1.3 ? frame : small).push(q)
+      }
+    }
+  } else
+    for (const p of all) {
+      p.box.getSize(size)
+      const long = Math.max(size.x, size.y, size.z)
+      ;(b.what === 'prop' || long > SMALL || (p.own && long > SMALL * 0.7) || p.box.min.y < 0.03 ? frame : small).push(p)
+    }
+  // Small things that touch are one lump: a figure, its feet and its hat.
+  const groups = new Map()
+  if (small.length) {
+    const inner = small.map(p => p.box.clone().expandByScalar(-0.004)),
+      of = b.how === 'bursts' ? inner.map((_, i) => i) : together(inner)
+    small.forEach((p, i) => {
+      let g = groups.get(of[i])
+      if (!g) groups.set(of[i], (g = {parts: [], box: new T.Box3()}))
+      g.parts.push(p)
+      g.box.union(p.box)
+    })
+  }
+  const lumps = []
+  for (const g of [...groups.values()].sort((p, q) => volume(q.box) - volume(p.box))) {
+    g.box.getSize(size)
+    const long = Math.max(size.x, size.y, size.z)
+    if (lumps.length >= LUMPS || long < CRUMB || size.y < 0.035 || (b.how !== 'bursts' && long > 0.85)) frame.push(...g.parts)
+    else lumps.push(lump(g, size))
+  }
+  const packs = []
+  for (const q of record.packs) {
+    if (!q.mesh.getVisibleAt(q.inst)) continue
+    const home = new T.Matrix4()
+    q.mesh.getMatrixAt(q.inst, home)
+    const at = new T.Vector3(),
+      turn = new T.Quaternion(),
+      s = new T.Vector3()
+    home.decompose(at, turn, s)
+    // origin at the middle of the base; the body turns about the middle of the pack
+    const middle = at.clone().add(new T.Vector3(0, s.y / 2, 0).applyQuaternion(turn)),
+      shape = new T.Matrix4().compose(new T.Vector3(0, -s.y / 2, 0), new T.Quaternion(), s)
+    packs.push({q, home, at: middle, turn, size: s, shape})
+  }
+  return {b, place, frame, lumps, packs, plates: plates(frame, b)}
+}
+const volume = b => (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z)
+
+function lump(g, size) {
+  const at = g.box.getCenter(new T.Vector3()),
+    back = new T.Matrix4().makeTranslation(-at.x, -at.y, -at.z)
+  for (const p of g.parts) {
+    if (p.own) p.geometry.applyMatrix4(back)
+    else p.matrix.premultiply(back)
+  }
+  const shape = g.parts.length === 1 && g.parts[0].geometry,
+    round = shape && /Sphere|Icosahedron/.test(shape.type) && Math.max(size.x, size.y, size.z) < 1.35 * Math.min(size.x, size.y, size.z)
+  return {parts: g.parts, at, size: size.clone(), round}
+}
+
+/** The frame as a handful of boxes: the biggest boards and backs, or one box round all of it. */
+function plates(frame, b) {
+  const size = new T.Vector3(),
+    at = new T.Vector3(),
+    all = new T.Box3()
+  const list = []
+  for (const p of frame) {
+    all.union(p.box)
+    p.box.getSize(size)
+    const flat = [size.x, size.y, size.z].sort((m, n) => n - m)
+    // a finger's width less than drawn, so that neighbors do not wedge each other
+    list.push({
+      area: flat[0] * flat[1],
+      box: [size.x > 0.3 ? size.x - 0.06 : size.x, size.y, size.z > 0.3 ? size.z - 0.03 : size.z],
+      at: p.box.getCenter(at).toArray(),
+    })
+  }
+  if (!list.length) return [{box: [b.w * 0.8, b.h * 0.2, b.d * 0.8], at: [0, b.h * 0.1, 0]}]
+  if (b.what === 'prop' || list.length < 4) {
+    all.getSize(size)
+    all.getCenter(at)
+    // a narrower box at the foot lets a lamp or a sign go over the way it would
+    return [{box: [size.x * 0.92, size.y * 0.98, size.z * 0.92], at: at.toArray()}]
+  }
+  return list
+    .filter(p => Math.max(...p.box) > 0.25)
+    .sort((m, n) => n.area - m.area)
+    .slice(0, PLATES)
+}

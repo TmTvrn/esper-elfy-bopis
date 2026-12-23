@@ -66,6 +66,8 @@ body.working #view{cursor:none}body.working.paused #view{cursor:default}
 #shift .go{display:flex;gap:8px;flex-wrap:wrap}#shift .go button{background:#26385a;color:inherit;border:1px solid #fff4;border-radius:8px;padding:12px 18px;font:650 15px system-ui;cursor:pointer}
 #shift .go button.first{background:#ffda85;color:#141e36;border-color:#ffda85}
 #shift table{border-collapse:collapse;width:100%;margin:4px 0 18px}#shift td{padding:7px 0;border-top:1px solid #fff2}#shift td:last-child{text-align:right;font:700 17px system-ui;font-variant-numeric:tabular-nums}
+#shift.on-the-wrist>:not(.ride,.panel,.dot,.pad,.stamp){display:none!important}
+#shift.on-the-wrist .dot{width:7px;height:7px;margin:-3.5px;border:0;background:#fff;box-shadow:0 0 0 1.5px #0b2c48b0}
 #shift .pad{display:none}
 #shift.touch .pad{display:block}#shift.touch .stick{position:absolute;left:22px;bottom:150px;width:120px;height:120px;border-radius:50%;border:2px solid #fff8;background:#14203977;pointer-events:auto;touch-action:none}
 #shift.touch .stick i{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fff8e8dd}

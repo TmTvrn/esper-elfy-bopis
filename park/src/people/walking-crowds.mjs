@@ -441,6 +441,16 @@ function step(sim) {
           }
         }
       }
+      if (g.stare) {
+        at(l, g.prev, tmp)
+        at(l, g.prev + 0.25, tmp2)
+        const turnTo = Math.atan2(g.stare[0] - tmp[0], -(g.stare[1] - tmp[1])) - Math.atan2(tmp2[0] - tmp[0], -(tmp2[1] - tmp[1]))
+        watch = Math.atan2(Math.sin(turnTo), Math.cos(turnTo))
+        held = true
+        glance = 0
+      }
+      if (g.aside) side = g.aside
+      if (g.away) held = true // waits for whoever was knocked out of the group
       g.watch = watch != null
       const want = g.stopped || held ? 0 : g.pref * clamp((gap - 0.1) / 0.9)
       g.v += clamp(want - g.v, -2.6 * DT, 1.1 * DT)
@@ -520,15 +530,19 @@ function write(sim, k) {
         l = hyp(fx, fz) || 1
       at(g.lane, u, tmp)
       const off = m.lat + side,
-        x = tmp[0] + (fz / l) * off,
-        z = tmp[1] - (fx / l) * off
+        x = (m.x = tmp[0] + (fz / l) * off),
+        z = (m.z = tmp[1] - (fx / l) * off)
       // park heading: 0 faces south; a turn to the walker's left is positive
-      const a = Math.atan2(fx, -fz) + (m.mode === 'push' ? 0 : turnBy),
+      const a = (m.a = Math.atan2(fx, -fz) + (m.mode === 'push' ? 0 : turnBy)),
         ph = m.prevPhase + (m.phase - m.prevPhase) * k
+      if (m.away) {
+        hideAll(m)
+        continue
+      }
       const look = m.lookPool && (g.stopped || g.watch) && amp < 0.05 && (m.child || g.members.length === 1)
       const P = look ? m.lookPool : m.pool,
         I = look ? m.li : m.i
-      matrix(P, I, x, y, z, a, m.s)
+      matrix(P, I, x, y + (m.hop || 0), z, a, m.s)
       gait(P, I, ph - Math.floor(ph), amp, m.mode === 'push' ? head * 1.4 : head)
       if (m.lookPool) matrix(look ? m.pool : m.lookPool, look ? m.i : m.li, 0, -50, 0, 0, 0)
       if (m.cartPool) matrix(m.cartPool, m.ci, x, y, z, a, 1)
@@ -576,6 +590,24 @@ every(t => {
     }
   if (any) flush()
 })
+
+/**
+ * Everybody who walks on a level, as [person, group, height of the floor]. For whoever meets them: person.x, .z and .a say where
+ * they are; person.away takes one out of the crowd and .hop lifts one off the floor; group.stare = [x, z] makes a group stop and
+ * look there, .aside steps it over by so many metres, .away holds it. All of these are nothing unless somebody sets them.
+ */
+export function* strolling(level) {
+  for (const s of sims) if (s.level === level) for (const g of s.groups) for (const m of g.members) yield [m, g, s.y]
+}
+/** Lets go of everybody. */
+export function letStroll() {
+  for (const s of sims)
+    for (const g of s.groups) {
+      g.stare = null
+      g.aside = g.away = 0
+      for (const m of g.members) m.away = m.hop = 0
+    }
+}
 
 // How many walkers are within r metres, for the crowd's murmur.
 export function headcount(level, x, z, r) {
