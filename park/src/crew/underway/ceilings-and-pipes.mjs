@@ -1,3 +1,4 @@
+// Ceilings of the Underway (lidB): each sector's vault, ribs, coffers and rotundas, the pipe trunks and the cable racks.
 import {PI,Y0,mix,TIDE,TOP,WORKS,INK,SPINE,CREW,DOCK,SEED,STEEL,PIPE,sec} from './sectors-and-lanes.mjs'
 import {cos,sin,ctx} from '../../core/scene-context.mjs'
 import {grp,bx,pipe} from './street-kit.mjs'

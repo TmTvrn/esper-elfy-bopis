@@ -1,9 +1,8 @@
-// Back-of-house overhaul seat: underway. Called once from boh.mjs before ctx.finish().
-// The Underway is our Disney "utilidor" (guide §15): a working service tunnel that is still a designed place.
-// Six colour-coded sectors, each with its own wall band, floor stripe, ceiling and shape language (§9: square west
-// works, round spring, pointed orchard). Tugger lane and walking lane are kerbed apart. Props tell stories (§9).
-// Coordinates are x, height, north (plan metres). Groups: shellB (visible in the Underway cutaway), lidB (ceiling,
-// hidden in the cutaway) and nightB (night accents only).
+// The Underway streets, built once before the park is finished: a working service tunnel that is still a designed place
+// (guide section 15). Six colour-coded sectors, each with its own wall band, floor stripe, ceiling and shape language
+// (square west works, round spring, pointed orchard); tugger and walking lanes are kerbed apart and props tell stories.
+// Coordinates are x, height, north (plan metres). Groups: shellB (seen in the cutaway), lidB (ceiling, hidden in the
+// cutaway) and nightB (night accents only).
 import * as T from 'three'
 import {ctx} from '../../core/scene-context.mjs'
 import {NICHES} from './sectors-and-lanes.mjs'
@@ -11,8 +10,6 @@ import {walls,lanes} from './walls-and-lanes.mjs'
 import {ceilings,racks} from './ceilings-and-pipes.mjs'
 import {niche,PORTALS,portal,BOARDS,GATES,gate,board} from './niches-and-signs.mjs'
 import {props,night} from './props-and-night.mjs'
-
-
 
 // The three ground layers in site() are 520 and 300 m boxes that run straight through the Underway at 2.2 to 4 m above its
 // floor, so every ceiling would read as soil. After the batches are built, split each layer around the Underway footprint.
@@ -42,7 +39,7 @@ function carve(){
    m.name='box';site.add(m)
  }
 }
-export default function build(){
+export default function buildUnderwayStreets(){
  const fin=ctx.finish
  ctx.finish=(...a)=>{fin(...a);carve()}
  walls();lanes();racks();ceilings();for(const q of NICHES)niche(q)

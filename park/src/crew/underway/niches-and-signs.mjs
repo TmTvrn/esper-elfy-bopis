@@ -1,3 +1,5 @@
+// The Underway's recesses and wayfinding: break rooms and parked carts in the niches, lift and stair portals, sector gates,
+// "you are here" boards, tuggers, corner mirrors and benches.
 import {F,grp,plate,bx} from './street-kit.mjs'
 import {FACE,sec,tint,mix,INK,WARM,CREAM,JEWEL,Y0,STEEL,L0,YEL,PI,TIDE,WORKS,SPINE,CREW,SEED,NAVY,FL,D,SECS,PIPE} from './sectors-and-lanes.mjs'
 import {plant,ctx,cos,sin} from '../../core/scene-context.mjs'

@@ -1,3 +1,5 @@
+// Walls of the Underway with their sector stripes and pilasters, and the floor: tugger and walking lanes, kerbs, bollards
+// and crossings.
 import {FL,inFl,NICHES,sec,tint,mix,INK,TOP,CREAM,YEL,Y0,PI,L0,TUG,GRAPH,PED,D,SPINE,CREW,SEED,SOUTH_ISLAND} from './sectors-and-lanes.mjs'
 import {grp,bx} from './street-kit.mjs'
 import {ctx,cos,sin} from '../../core/scene-context.mjs'

@@ -9,7 +9,7 @@ import {foundry} from './bolt-crew-foundry.mjs'
 import {crew} from './bolt-crew-builders.mjs'
 import {shopFinish} from './bolt-crew-showcase.mjs'
 // ---- the display -----------------------------------------------------------------------------------------------------------
-export default function build(){
+export default function buildBoltCrewWorkshop(){
  const {group,box}=ctx
  group('workshop0')
  openSheets()

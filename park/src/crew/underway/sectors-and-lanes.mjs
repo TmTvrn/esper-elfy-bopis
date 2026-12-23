@@ -1,3 +1,4 @@
+// The Underway's data: colours, the six sectors, lane rectangles, niches and the floor footprint.
 import {ctx} from '../../core/scene-context.mjs'
 
 export const {D}=ctx
@@ -26,7 +27,7 @@ export function sec(x,z){
  return WORKS
 }
 export const tint=s=>mix('#ebe5d6',s.c,.2)
-// ---- Lane rectangles [x0,x1,z0,z1]: south, north and west come from layout.json (plan seat); the spine jogs are ours --
+// ---- Lane rectangles [x0,x1,z0,z1]: south, north and west come from layout.json; the spine jogs are ours --
 export const rects=(k,p)=>D.items.filter(i=>i.l==='B'&&i.k===k&&(!p||i.p===p)).map(i=>[i.b[0],i.b[0]+i.b[2],i.b[1],i.b[1]+i.b[3]])
 const SPINE_TUG=[[-44.6,-40,11,14],[-40,-38,9,14],[-44.6,-41.6,14,37],[-48,-44.6,24,27],[-47.9,-41.6,37,40],[-47.9,-44.95,40,54.8],[-52,-47.9,51.8,54.8],[-47.9,-35.5,52.05,54.8]]
 const SPINE_PED=[[-41.4,-38,16.2,18],[-41.4,-39.6,16.2,36.2],[-44.78,-44.15,40.3,52]]
@@ -36,7 +37,7 @@ export const TUG=[...rects('lane','TUG'),...SPINE_TUG,...SPUR_TUG]
 export const PED=[...rects('lane','WALK'),...SPINE_PED,...SPUR_PED]
 export const SOUTH_ISLAND=[-31.8,31.8,12.35,16]
 export const L0=.115
-// ---- Niches: recesses beyond the boundary wall (the shell seat leaves matching openings) ------------------------
+// ---- Niches: recesses beyond the boundary wall (the shell leaves matching openings) ------------------------
 export const NICHES=[
  {n:'S',fx:9,a:-31,b:-26,t:'cart',id:'T-1'},{n:'S',fx:9,a:-21,b:-14,t:'break',id:'T-2'},{n:'S',fx:9,a:-9,b:-4,t:'cart',id:'T-3'},
  {n:'S',fx:9,a:7,b:14,t:'break',id:'T-4'},{n:'S',fx:9,a:20,b:25,t:'cart',id:'T-5'},

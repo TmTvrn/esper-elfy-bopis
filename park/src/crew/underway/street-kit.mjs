@@ -1,3 +1,4 @@
+// Drawing tools of the Underway streets: boxes and pipes at crew-level height, a wall-facing frame and canvas sign plates.
 import {ctx,V} from '../../core/scene-context.mjs'
 import {Y0,PI,NAVY,WARM} from './sectors-and-lanes.mjs'
 import * as T from 'three'
