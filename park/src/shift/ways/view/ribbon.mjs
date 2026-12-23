@@ -22,6 +22,7 @@ export function createStrips() {
     ix = [],
     c = new T.Color()
   function strip(path, closed, y, from, to, color) {
+    if (from > to) [from, to] = [to, from] // so its face is up
     const N = normals(path, closed),
       n = path.length + (closed ? 1 : 0),
       base = pos.length / 3
@@ -54,7 +55,7 @@ export function createStrips() {
       uv.push(a, 0.5)
       col.push(c.r, c.g, c.b)
     }
-    for (let i = 2; i < corners.length; i++) ix.push(base, base + i - 1, base + i)
+    for (let i = 2; i < corners.length; i++) ix.push(base, base + i, base + i - 1) // face up
   }
   function geometry() {
     const g = new T.BufferGeometry()
