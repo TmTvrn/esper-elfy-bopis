@@ -27,7 +27,11 @@ export function board(record, latest) {
     (a, b) => b.score - a.score,
   )
 }
-const when = (week, count) => `${DAYS[week?.day] || 'After hours'}, week ${week?.number || 1} · run ${count}`
+/** Friday's result has already turned the calendar to a fresh Monday, so what happens before that Monday still belongs to Friday. */
+function when(week, count) {
+  const over = week?.day === 0 && week.number > 1
+  return `${over ? 'Friday' : DAYS[week?.day] || 'After hours'}, week ${(week?.number || 1) - over} · run ${count}`
+}
 
 /** The few things from a haul that are worth a shelf: the special ones, then the dearest of different kinds. */
 export function keepers(haul) {

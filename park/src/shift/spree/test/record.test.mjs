@@ -78,3 +78,10 @@ test('each gift from a guest is unpacked once', () => {
   unpackGifts(save)
   assert.equal(readRecord(save).room.length, 1)
 })
+
+test("Friday's spree is filed under Friday, though the calendar already shows the next Monday", () => {
+  const filed = week => fileRun(memory(week), run(10, [])).record.runs[0].when
+  assert.equal(filed({number: 2, day: 0}), 'Friday, week 1 · run 1')
+  assert.equal(filed({number: 2, day: 2}), 'Wednesday, week 2 · run 1')
+  assert.equal(filed({number: 1, day: 0}), 'Monday, week 1 · run 1')
+})
