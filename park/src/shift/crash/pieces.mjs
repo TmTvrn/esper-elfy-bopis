@@ -8,6 +8,7 @@ const SMALL = 0.62, // a thing up to this long stands on a shelf; anything longe
   CRUMB = 0.055, // price tickets and trim stay with what they are on
   LUMPS = 34, // most lumps of one breakable; the smallest stay on the frame
   PLATES = 14 // most boxes that stand for the frame in the physics
+const MERGED = 15e3 // corners; a bigger model stays whole, for taking it apart would be felt
 const UP = new T.Vector3(0, 1, 0),
   WHITE = new T.Color(1, 1, 1)
 
@@ -50,7 +51,8 @@ export function piecesOf(b, census, y) {
   }
   const size = new T.Vector3(),
     frame = [],
-    small = []
+    small = [],
+    loners = b.what === 'display' && b.how !== 'bursts' ? apart(all) : []
   if (b.how === 'bursts') {
     for (const p of all) {
       if (!p.matrix) {
@@ -82,7 +84,7 @@ export function piecesOf(b, census, y) {
       g.box.union(p.box)
     })
   }
-  const lumps = []
+  const lumps = loners.map(g => lump(g, g.box.getSize(size)))
   for (const g of [...groups.values()].sort((p, q) => volume(q.box) - volume(p.box))) {
     g.box.getSize(size)
     const long = Math.max(size.x, size.y, size.z)
@@ -108,6 +110,38 @@ export function piecesOf(b, census, y) {
   return {b, place, frame, lumps, packs, plates: boxes}
 }
 const volume = b => (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z)
+
+/** A table and its chairs may be drawn as one model. What touches nothing else is taken out of `all`, to fall by itself. */
+function apart(all) {
+  const mine = all.filter(p => p.own && p.geometry.attributes.position.count < MERGED)
+  if (!mine.length) return []
+  const pieces = mine.flatMap(p => solids(p.geometry, 90, false).map(s => ({...p, geometry: s.geometry, box: s.box}))),
+    rest = all.filter(p => !mine.includes(p)),
+    every = [...pieces, ...rest],
+    of = together(
+      every.map(p => p.box),
+      0.012,
+    ),
+    groups = new Map()
+  every.forEach((p, i) => {
+    const g = groups.get(of[i]) || {parts: [], box: new T.Box3()}
+    groups.set(of[i], g)
+    g.parts.push(p)
+    g.box.union(p.box)
+  })
+  // the biggest stays the frame, and so does what is too small to matter or flat on the floor
+  const big = [...groups.values()].sort((p, q) => volume(q.box) - volume(p.box)),
+    size = new T.Vector3(),
+    alone = big.slice(1, 9).filter(g => g.box.getSize(size) && Math.max(size.x, size.y, size.z) > 0.25 && size.y > 0.15)
+  if (!alone.length) {
+    for (const p of pieces) p.geometry.dispose()
+    return []
+  }
+  const out = new Set(alone.flatMap(g => g.parts))
+  for (const p of mine) p.geometry.dispose()
+  all.splice(0, all.length, ...every.filter(p => !out.has(p)))
+  return alone
+}
 
 const LID = new T.CylinderGeometry(0.5, 0.5, 1, 14),
   DARK = new T.Color(0.09, 0.07, 0.1)

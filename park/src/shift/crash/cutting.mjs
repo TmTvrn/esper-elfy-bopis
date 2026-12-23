@@ -156,8 +156,11 @@ export function together(boxes, slack = 0) {
 }
 
 const split = new Map()
-/** One model as its separate solids: [{geometry, box}], each about its own middle. What sticks deep into another stays with it. */
-export function solids(geometry, most = 16) {
+/**
+ * One model as its separate solids: [{geometry, at, size, box}], at most `most`. What sticks deep into another stays with it.
+ * Shared models are remembered and each solid lies about its own middle; with `shared` off they stay where they are.
+ */
+export function solids(geometry, most = 16, shared = true) {
   if (split.has(geometry)) return split.get(geometry)
   const pos = geometry.attributes.position,
     ix = geometry.index,
@@ -200,19 +203,22 @@ export function solids(geometry, most = 16) {
       home =
         main.find(q => q.box.containsPoint(c)) ||
         (main.length >= most ? main.reduce((a, q) => (near(q.box, c) < near(a.box, c) ? q : a)) : null)
-    if (home) home.list.push(...p.list)
-    else main.push(p)
+    if (home) {
+      home.list.push(...p.list)
+      home.box.union(p.box)
+    } else main.push(p)
   }
   const mesh = {geometry, matrixWorld: new T.Matrix4()}
   const out = main.map(p => {
     const c = p.box.getCenter(new T.Vector3())
     return {
-      geometry: cutFaces(mesh, p.list, new T.Matrix4().makeTranslation(-c.x, -c.y, -c.z)),
+      geometry: cutFaces(mesh, p.list, shared ? new T.Matrix4().makeTranslation(-c.x, -c.y, -c.z) : new T.Matrix4()),
+      box: p.box,
       at: c,
       size: p.box.getSize(new T.Vector3()),
     }
   })
-  split.set(geometry, out)
+  if (shared) split.set(geometry, out)
   return out
 }
 const volume = b => (b.max.x - b.min.x + 0.01) * (b.max.y - b.min.y + 0.01) * (b.max.z - b.min.z + 0.01)
