@@ -8,7 +8,7 @@
 // Nothing here has to be told about a new room. Move a lamp or a sign and the light follows at the next load.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {land} from '../style/lands.mjs'
+import {land} from '../core/lands.mjs'
 import {worn,WORN} from './worn-floor.mjs'
 import {landAt,regionAt} from './power.mjs'
 

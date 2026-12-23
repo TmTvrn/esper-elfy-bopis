@@ -6,7 +6,6 @@ import {place,finishProps} from '../core/prop-kit.mjs'
 import {pave,ceiling,border,route,stream,medallion,court,tick} from '../style/floors-and-ceilings.mjs'
 import {wall,core,gate,edge,finishWalls} from '../style/walls.mjs'
 import {sign,maps,finishSigns} from '../style/signage.mjs'
-import {gallery} from '../lands/collectors-quarter/hall-of-friends.mjs'
 import {hungFigures} from '../style/hanging-shop-signs.mjs'
 import {dropLamps} from './freight-crossing.mjs'
 import {crowd,group as party} from '../people/travellers.mjs'
@@ -19,10 +18,8 @@ import '../props/stamp-posts.mjs'
 import '../props/seedling-pots.mjs'
 import {tryIt} from '../props/try-it-stands.mjs'
 import {wayline} from './brass-line-on-ramp.mjs'
-import '../outdoors/landscape-kit.mjs'
 import {spill} from './greenery.mjs'
 import '../props/back-of-house.mjs'
-import '../outdoors/geode-gate.mjs'
 import '../people/figure-stands.mjs'
 
 // Floor finish stands 8 cm above the slab everywhere, level with the room floors.
@@ -44,9 +41,10 @@ function rail({land,level,path,closed=false}){
  }
  if(!closed){const [x0,z0]=pts.at(-2),[x1,z1]=pts.at(-1);place('railpost_'+land,level,x1,top(level),z1,Math.atan2(z1-z0,x1-x0))}
 }
-export function streets(){
+/** gallery() hangs the portraits of the Hall of Friends; it comes at its place between the lands and the hung figures. */
+export function streets({gallery}){
  const P=ctx.P
- if(!P.streets)return
+ 
  ctx.plan=true
  for(const q of P.lands){
    if(q.floor!==false)pave({tone:q.tone,land:q.land,level:q.level,y:P.levels[q.level]+(q.y??FLOOR-.002),outline:q.outline,holes:q.holes})

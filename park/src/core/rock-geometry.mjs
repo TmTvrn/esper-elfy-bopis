@@ -1,7 +1,7 @@
 // Cut rock in tilted layers, for the giant, the gate and the ridge. One shape call per boulder; the painter gives each layer its own tone.
 import * as T from 'three'
-import {hash,ramp} from '../building/spring.mjs'
-const C=[-1,1]
+import {randomAt2Offset as hash} from './random.mjs'
+import {ramp} from './colors.mjs'
 export const SAND=['#5e3a35','#8a5742','#ad7650','#cf9b68','#e9c08d','#f7dcb0'], RIDGE=['#2c1d45','#4a3168','#6d4a8a','#94689f','#bf8fae','#ecc3b4'], BASALT=['#17121f','#2a2034','#3d2d49','#57405f','#7a5c78','#a08296']
 const ico=new Map(),sphere=d=>{if(!ico.has(d)){const p=new T.IcosahedronGeometry(1,d).attributes.position,v=[];for(let i=0;i<p.count;i++)v.push([p.getX(i),p.getY(i),p.getZ(i)]);ico.set(d,v)}return ico.get(d)}
 // Centre c, half sizes r. band is the layer height, dip the slope of the layers, turn a rotation about the upright axis, lean about the depth axis.

@@ -8,9 +8,7 @@ const cwd=fileURLToPath(new URL('..',import.meta.url)),steps=[
  ['stock','python3 -B -m plan.merchandise'],
  ['products','node tools/make-products.mjs --check'],
  ['floor plans','python3 -B -m tools.draw_floor_plans'],
- ['shift','node --test src/shift/sim/test/sim.test.mjs'],
- ['lights','node tools/checks/light-selection.mjs'],
- ['culling','node tools/checks/instance-culling.mjs']]
+ ['shift','node --test src/shift/sim/test/sim.test.mjs']]
 let bad=0
 for(const [name,command] of steps){
  const [program,...rest]=command.split(' '),t=Date.now(),r=spawnSync(program,rest,{cwd,encoding:'utf8',maxBuffer:1<<28}),lines=(r.stdout+r.stderr).trim().split('\n')

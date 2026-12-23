@@ -1,0 +1,156 @@
+// Tidekeeper, the giant of the spring, with the gift boat in its palm and the boats that ride round it.
+import {lerp} from '../../core/curves.mjs'
+import {sin,PI,mix,tau,cos,clamp} from '../../core/prop-kit.mjs'
+import {randomAt2Offset as hash} from '../../core/random.mjs'
+import {GOLD,nest,rad,put,BRONZE,SEAT,CZ} from './shared.mjs'
+import {gemMaterial,Gem,key,ribbon,COBALT,LIGHT} from './crystal.mjs'
+import * as T from 'three'
+import {builder} from '../../core/lean-builder.mjs'
+import {smoothPoints as smooth} from '../../core/curves.mjs'
+import {V,ctx} from '../../core/scene-context.mjs'
+import {ramp,cachedColor as rgb} from '../../core/colors.mjs'
+
+// ---------------------------------------------------------------- boats
+const petal=[['#ff5fa8','#c4287c','#ffd1e4'],['#ff8a5c','#c44a34','#ffe0bd'],['#b06cf0','#6d38b8','#ecd4ff'],['#ffc14d','#c47a1c','#fff0c0'],['#39cdb6','#14807f','#c9fff0']]
+const riders=[['#ff9d3c','#ffd27a'],['#7fe0c4','#d5fff0'],['#ffd24f','#fff2b8'],['#8fb8ff','#dbe9ff'],['#ff8fb0','#ffdbe6']]
+// A folded petal hull 2.6 m long with a curled gold prow and stern, and a seed child looking out over the side (-z).
+function boat(b,k=0,hero=false){
+ const [c,dk,lt]=petal[k%5],[skin,glow]=riders[k%5],n=10
+ const hull=t=>{const x=lerp(-1.3,1.3,t),s=sin(PI*t);return {x,w:.62*Math.pow(s,.62),y:.62-.62*Math.pow(s,.75),r:.66-.18*s}}
+ for(let i=0;i<n;i++){
+   const A=hull(i/n),B=hull((i+1)/n)
+   for(const s of [-1,1]){
+     const rim=q=>[q.x,q.r+.02,s*q.w],mid=q=>[q.x,(q.r+q.y)/2-.04,s*q.w*.86],keel=q=>[q.x,q.y,0]
+     const f=(p,q,r,u,cc)=>{b.tri(p,q,r,{c:cc});b.tri(p,r,q,{c:cc});b.tri(p,r,u,{c:cc});b.tri(p,u,r,{c:cc})}
+     f(rim(A),rim(B),mid(B),mid(A),mix(c,lt,.25+.35*hash(i,s+4)));f(mid(A),mid(B),keel(B),keel(A),mix(dk,c,.25+.5*hash(i,s+9)))
+   }
+ }
+ for(const s of [-1,1])b.bar(Array.from({length:9},(_,i)=>{const q=hull(i/8);return [q.x,q.r+.04,s*q.w]}),.028,{c:GOLD,n:5,seg:16})
+ for(const s of [-1,1]){b.bar([[s*1.27,.66,0],[s*1.52,.84,0],[s*1.58,1.12,0],[s*1.4,1.26,0],[s*1.27,1.12,0],[s*1.37,1.04,0]],t=>.05-.028*t,{c:GOLD,n:5,seg:16});b.ball(.06,s*1.36,1.05,0,{c:'#ffe7a0',glow:true})}
+ for(let i=0;i<7;i++){const q=hull((i+1)/8);b.ball(.075,q.x,q.r-.13,-q.w-.02,{c:i%2?GOLD:lt,gem:true,s:[1,1.35,.5]})}
+ // seat of folded petals, then the child
+ for(let i=0;i<6;i++){const a=tau*i/6;b.ball(.24,.3*cos(a),.5,.26*sin(a),{c:mix(c,'#ffe9f2',.5),s:[1.1,.7,.7],ry:-a,detail:0})}
+ const z=-.04;b.ball(.36,0,.78,z,{c:[mix(skin,'#c2552e',.35),skin],detail:2,s:[1,.95,.95]})
+ for(let i=0;i<6;i++){const a=tau*i/6+.3;b.ball(.2,.2*cos(a),1,z+.2*sin(a),{c:i%2?skin:glow,s:[.55,1.25,.55],rx:sin(a)*.5,rz:-cos(a)*.5,detail:0})}
+ b.bar([[0,1.1,z],[.03,1.3,z],[.14,1.38,z]],.022,{c:'#6fcf7a',n:5});b.ball(.075,.17,1.39,z,{c:'#fff3b0',glow:true})
+ for(const s of [-1,1]){b.ball(.075,s*.13,.82,z-.31,{c:'#23123c',n:8,s:[1,1.25,.6]});b.ball(.026,s*.13+.025,.855,z-.355,{c:'#ffffff',glow:true});b.ball(.045,s*.22,.72,z-.27,{c:'#ff7d8c',s:[1.2,.7,.5]})}
+ b.bar([[-.055,.715,z-.335],[0,.69,z-.35],[.055,.715,z-.335]],.014,{c:'#5a1a34',n:4})
+ for(const s of [-1,1])b.ball(.085,s*.31,.74,z-.2,{c:skin})
+ b.ball(.12,0,-.08,0,{c:'#ffe9a8',glow:true,gem:true,s:[1,1.7,1]});b.cyl(.07,.08,0,.03,0,{c:GOLD})
+}
+// ---------------------------------------------------------------- Tidekeeper
+export function tidekeeper(){
+ const water=gemMaterial({flow:true,opacity:.93,rim:.75}),thin=gemMaterial({flow:true,opacity:.62,rim:.9}),crystal=gemMaterial({rim:.42})
+ // Two ribbons climb and cross under the chin. An opal seed floats between them.
+ const G=nest('tide-body'),bodyGem=new Gem()
+ for(const s of [0,1]){
+   const n=34,pts=[]
+   for(let i=0;i<=n;i++){
+     const t=i/n,y=lerp(.72,7.15,t),a=PI*s+rad(200)+t*tau*1.02
+     const r=key([[0,3.1],[.18,2.1],[.42,1.55],[.62,1.18],[.8,1.5],[1,1.9]],t),w=key([[0,1.9],[.2,2.05],[.5,1.75],[.8,1.7],[1,2.3]],t),th=key([[0,.5],[.3,.62],[1,.7]],t)
+     // the face of the ribbon looks out from the axis; its width leans with the climb
+     const out=[cos(a),0,sin(a)],tan=[-sin(a)*r*1.0,6.43/6.4*1,cos(a)*r*1.0]
+     const side=new T.Vector3(...out).cross(new T.Vector3(...tan)).normalize()
+     pts.push({p:[r*cos(a),y,27.55+r*sin(a)*.86],w,th,side:[side.x,side.y,side.z]})
+   }
+   const rows=ribbon(bodyGem,pts,{seed:s+1,tone:t=>key([[0,.78],[.15,.6],[.5,.46],[.8,.3],[1,.14]],t)})
+   const b=builder();for(const e of [0,4])b.bar(rows.filter((_,i)=>i%2===0).map(r=>r.v[e]),.028,{c:'#d8fbff',glow:true,n:4,seg:34});put(G,b,{name:'water-lip'})
+ }
+ G.add(bodyGem.mesh(water,'water'))
+ {const b=builder(),c=[0,3.85,27.5]
+  b.lathe([[0,0],[.42,.62],[.5,.95],[.3,1.4],[0,1.75]],c[0],c[1]-.9,c[2],{n:7,c:['#4fe3e6','#f2fffb'],glow:true});b.ring(.78,.035,c[0],c[1],c[2],{c:GOLD,n:24,rx:PI/2});b.ring(.95,.022,c[0],c[1],c[2],{c:'#fff0b8',glow:true,n:24,rx:.5,ry:.4})
+  // drops that rise off the climb
+  for(let i=0;i<26;i++){const a=hash(i)*tau,r=1.9+hash(i,2)*2.1,y=1.3+hash(i,3)*5;if(sin(a)<-.2&&y>4.6)continue;const q=.05+.13*hash(i,4)**2;b.ball(q,r*cos(a),y,27.6+r*sin(a),{c:hash(i,5)>.6?'#eaffff':'#6fe6f4',glow:true,s:[1,1.35,1],detail:1})}
+  // foam where the water leaves the pool
+  for(let i=0;i<34;i++){const a=tau*i/34,k=i%2?0:PI,r=.45+.7*hash(i,6),base=k+rad(200);b.ball(.14+.16*hash(i,7),3.1*cos(base)+r*cos(a),.82,27.55+2.66*sin(base)+r*sin(a),{c:i%3?'#c8fbff':'#ffffff',glow:true,s:[1.3,.55,1.3],detail:0})}
+  put(G,b,{name:'opal'})}
+ // The giving arm: one long sheet from under the chin to an open hand. Three fingers curl up behind the boat.
+ const A=nest('tide-arm'),armGem=new Gem(),up=[0,1,0]
+ const armPts=smooth([[1.1,6.2,26.4],[2.3,5.6,25.3],[3.5,5.3,24],[4.7,5.55,22.9],[5.6,5.85,22.35]],16)
+ ribbon(armGem,armPts.map((p,i)=>{const t=i/16;return {p,w:key([[0,1.2],[.4,1.35],[.75,1.1],[1,1.7]],t),th:.36,side:[lerp(-.35,.45,t),lerp(.9,.12,t),lerp(-.1,.85,t)]}}),{seed:5,tone:t=>key([[0,.26],[.5,.5],[1,.68]],t)})
+ for(const [i,tip] of [[[5.3,5.85,22.9],[6.4,6.0,23.6],[7.3,6.6,23.9],[7.5,7.35,23.75]],[[5.6,5.85,22.4],[6.9,5.85,22.5],[8.05,6.4,22.5],[8.5,7.2,22.35]],[[5.3,5.85,21.95],[6.3,5.8,21.35],[7.3,6.15,20.95],[7.9,6.75,20.7]]].entries()){
+   const P=smooth(tip,10);ribbon(armGem,P.map((p,j)=>({p,w:key([[0,.95],[.5,.72],[.85,.42],[1,.06]],j/10),th:lerp(.3,.08,j/10),side:[i===0?-.5:i===2?.5:0,.1,1]})),{seed:8+i,tone:t=>.62+.25*t})
+   const b=builder();b.bar(P.map(([x,y,z])=>[x,y+.17*(1-P.indexOf(P[0])),z]).slice(1),t=>.03*(1-t*.6),{c:GOLD,n:4,seg:14});put(A,b,{name:'finger-line'})
+ }
+ A.add(armGem.mesh(water,'water'))
+ {const b=builder();b.bar(armPts.map(([x,y,z],i)=>[x,y+lerp(.62,.2,i/16),z-lerp(.1,.75,i/16)]),.03,{c:GOLD,n:5,seg:24});put(A,b,{name:'arm-line'})
+  const boatG=new T.Group();boatG.name='gift-boat';boatG.userData.moving=true;boatG.position.copy(V(6.35,6.12,22.35));boatG.rotation.y=.18;A.add(boatG);const h=builder();boat(h,0,true);h.ring(1.1,.02,0,.35,0,{c:'#fff2c0',glow:true,rx:PI/2,n:28});put(boatG,h,{name:'gift-boat'})}
+ // The other arm trails like a fin and ends in a curl.
+ const F=nest('tide-fin'),finGem=new Gem()
+ const fp=smooth([[-1.1,6.1,26.4],[-2.6,5.4,25.6],[-3.9,4.6,24.9],[-5.2,4.5,24.3],[-6.3,5.2,24.1],[-6.8,6,24.3]],20)
+ ribbon(finGem,fp.map((p,i)=>{const t=i/20;return {p,w:key([[0,1.2],[.35,1.5],[.7,1.05],[1,.08]],t),th:lerp(.34,.08,t),side:[-.2,.95,-.25+.4*t]}}),{seed:15,tone:t=>.28+.5*t})
+ F.add(finGem.mesh(water,'water'));{const b=builder();b.bar(fp.map(([x,y,z],i)=>[x,y+key([[0,.58],[.35,.72],[.7,.5],[1,.04]],i/20),z]),.028,{c:GOLD,n:5,seg:26});put(F,b,{name:'fin-line'})}
+
+ // Head: one cut sapphire, wider than tall, drawn to a point at each cheek.
+ const H=nest('tide-head'),hg=new Gem(),ico=new T.IcosahedronGeometry(1,3),P=ico.attributes.position,vv=[]
+ for(let i=0;i<P.count;i++){let x=P.getX(i),y=P.getY(i),z=P.getZ(i);const ax=Math.abs(x),h=hash(Math.round(x*50)+91*Math.round(y*50),Math.round(z*50))-.5
+   const pinch=1-.5*Math.pow(ax,2.6);vv.push([4.45*Math.sign(x)*Math.pow(ax,.94)*(1+h*.03),8.62+(y>0?2.75:2.5)*y*pinch*(1+h*.06)+.35*ax*ax,27.75-(z>0?2.98:3.2)*z*(1-.32*ax*ax)*(1+h*.05)])}
+ for(let i=0;i<vv.length;i+=3)hg.tri(vv[i],vv[i+1],vv[i+2],(n,p,h)=>ramp(COBALT,.2+.34*Math.max(0,n.dot(LIGHT))+.12*Math.max(0,n.y)+(h-.5)*.24+(p.y<7.4?-.1:0)))
+ H.add(hg.mesh(crystal,'crystal'))
+ const b=builder()
+ for(const s of [-1,1]){
+   const x=s*1.62
+   // amber eyes set in a dark socket: rings of cut gold round a deep pupil
+   b.ball(1.42,x,8.67,24.98,{c:'#160c3a',n:24,s:[1,1.04,.5]})
+   b.ring(1.36,.03,x,8.67,24.5,{c:GOLD,n:32,m:5,s:[1,1.04,1]})
+   const dome=(r,z0,dz,n,inks,k)=>{const R=[1,.8,.58,.3,0],pt=(q,a)=>[x+r*q*cos(a),8.67+r*1.04*q*sin(a),z0-dz*Math.sqrt(1-q*q*.98)]
+     for(let i=0;i<4;i++)for(let j=0;j<n;j++){const a0=tau*(j+i*.5)/n,a1=tau*(j+1+i*.5)/n,m=(a0+a1)/2,cc=inks[Math.min(3,Math.floor(hash(i*31+j,k)*1.6)+i)]
+       const shade=mix(cc,'#8a3a08',clamp(.42*Math.max(0,sin(m))+(i===0?.1:0)))
+       b.tri(pt(R[i],a0),pt(R[i],a1),pt(R[i+1],m),{c:shade,glow:true});b.tri(pt(R[i+1],m-tau/n),pt(R[i],a0),pt(R[i+1],m),{c:mix(shade,'#fff0a0',.12),glow:true})}}
+   dome(1.27,24.56,.42,22,['#f08a1c','#ffa826','#ffc23a','#ffdc68'],s+2)
+   // heavy upper lid and brow facets, a cheek blush and coral feelers
+   for(let i=0;i<6;i++){const a0=rad(28+i*20.6),a1=rad(48.6+i*20.6),q=(r,a,z)=>[x+r*cos(a),8.67+r*1.04*sin(a),z];const c1=rgb(COBALT[2+i%2]);b.tri(q(1.6,a0,24.72),q(1.6,a1,24.72),q(1.2,(a0+a1)/2,24.1),{c:'#'+c1.getHexString()});b.tri(q(1.2,a0-rad(10.3),24.1),q(1.6,a0,24.72),q(1.2,(a0+a1)/2,24.1),{c:'#1d1f9a'})}
+   b.ball(.24,s*3.12,7.72,25.42,{c:'#8f7dff',glow:true,s:[1.5,.8,.4]})
+   // gold and water crescents that float beside the cheeks
+   for(const [i,R,w,c,dz] of [[0,2.05,.46,GOLD,0],[1,1.72,.4,'#49b8f5',.25]]){
+     const K=9,arc=j=>rad(-58+j*116/K),mid=[s*(3.95+i*.05),9.05-i*.35,27.35+dz],o=(j,q)=>[mid[0]+s*(R*q*cos(arc(j))),mid[1]+R*1.15*q*sin(arc(j)),mid[2]+.3*sin(arc(j))]
+     for(let j=0;j<K;j++){const wq=u=>1-w/R*sin(PI*clamp(u/K,.02,.98)),t=(a,q,z)=>{const p=o(a,q);return [p[0],p[1],p[2]+z]}
+       const c0=mix(c,'#fff2c8',hash(j,i)*.45),c1=mix(c,i?'#1b2f9e':BRONZE,.35+hash(j,i+5)*.3)
+       for(const [p0,p1,p2,cc] of [[t(j,1,0),t(j+1,1,0),t(j+1,wq(j+1),0),c0],[t(j,1,0),t(j+1,wq(j+1),0),t(j,wq(j),0),mix(c0,c1,.4)],[t(j,1,0),t(j+1,1,0),t((2*j+1)/2,(1+wq(j+.5))/2,-.22),c1]]){b.tri(p0,p1,p2,{c:cc,glow:true});b.tri(p0,p2,p1,{c:cc,glow:true})}}
+   }
+   for(let i=0;i<3;i++){const X=s*(2.9+i*.62),y=10.35-i*.5;b.bar([[X,y,27.6],[X+s*.35,y+.75,27.5],[X+s*.3,y+1.25,27.45]],t=>.1-.06*t,{c:'#ff6a5c',n:5,seg:6});b.bar([[X+s*.3,y+.55,27.5],[X+s*.75,y+.85,27.45]],t=>.07-.04*t,{c:'#ff8a70',n:5,seg:4});b.ball(.09,X+s*.3,y+1.3,27.45,{c:'#ffd9b0',glow:true})}
+ }
+ // open smile
+ {const m=(x,y,z)=>[x,y,z],top=[[-.78,6.98],[-.4,6.82],[0,6.76],[.4,6.82],[.78,6.98]],bot=[[-.78,6.98],[-.5,6.5],[0,6.26],[.5,6.5],[.78,6.98]]
+  const zf=x=>25.02+.16*x*x
+  for(let i=0;i<4;i++){for(const f of [[m(...top[i],zf(top[i][0])),m(...top[i+1],zf(top[i+1][0])),m(...bot[i+1],zf(bot[i+1][0])+.16)],[m(...top[i],zf(top[i][0])),m(...bot[i+1],zf(bot[i+1][0])+.16),m(...bot[i],zf(bot[i][0])+.16)]]){b.tri(...f,{c:'#35104a',glow:true});b.tri(f[0],f[2],f[1],{c:'#35104a',glow:true})}}
+  b.ball(.34,0,6.5,25.1,{c:'#ff6f8d',glow:true,s:[1.2,.62,.35]});b.bar(top.map(([x,y])=>[x,y+.02,zf(x)-.02]),.035,{c:'#8fd6ff',glow:true,n:5,seg:10})}
+ // brow gem and a small crown of water flames
+ b.ball(.36,0,10.05,25.35,{c:'#fff0b0',gem:true,glow:true,s:[1,1.4,.6]});b.ring(.5,.05,0,10.05,25.5,{c:GOLD,n:8,s:[1,1.35,1]})
+ for(const [x,h,z,c] of [[0,2.3,27.2,'#5fd8f8'],[-.75,1.8,27.3,'#3a86f4'],[.75,1.8,27.3,'#3a86f4'],[-1.5,1.35,27.5,'#7ff0e4'],[1.5,1.35,27.5,'#7ff0e4']])b.lathe([[.34,0],[.42,h*.25],[.2,h*.7],[0,h]],x,10.7-Math.abs(x)*.16,z,{n:5,c:[mix(c,'#1d1f9a',.5),c],glow:true,rz:-x*.28})
+ // From the north balconies the back of the head shows a whirlpool: three arms of light turning into a pearl.
+ {const on=(x,y,o=.05)=>[x,y,27.75+3.2*Math.sqrt(Math.max(.02,1-(x/4.25)**2-((y-8.62)/2.6)**2))+o]
+  for(let k=0;k<3;k++){const P=Array.from({length:16},(_,i)=>{const t=i/15,r=.42+1.75*t,a=k*tau/3+t*4.4;return on(r*1.3*cos(a),8.72+r*.92*sin(a))});b.bar(P,t=>.13-.09*t,{c:['#7ff0ea','#e9b85c','#58b4ff'][k],n:5,seg:30,glow:k!==1});for(const i of [5,8,11,14])b.ball(.1,...on(P[i][0]*1.12,8.72+(P[i][1]-8.72)*1.12),{c:'#ffe9a8',gem:true,glow:true})}
+  b.ball(.34,...on(0,8.72,-.02),{c:'#eafffb',glow:true,gem:true});b.bar(Array.from({length:17},(_,i)=>on(.48*cos(i*PI/8),8.72+.46*sin(i*PI/8))),.05,{c:GOLD,n:5,seg:24})
+  for(const s of [-1,1])for(let i=0;i<5;i++){const x=s*(1.5+i*.45),p=on(x,10.2-i*.42),q=on(x+s*.5,9.35-i*.36,.42);b.bar([p,[(p[0]+q[0])/2,(p[1]+q[1])/2+.12,(p[2]+q[2])/2+.25],q],t=>.13-.1*t,{c:i%2?'#49b8f5':'#2f7be0',n:5,seg:6})}}
+ put(H,b,{name:'face'})
+ const E=nest('tide-pupils'),e=builder()
+ for(const s of [-1,1]){const x=s*1.62
+   e.ball(.8,x+.14,8.6,24.16,{c:'#120824',n:18,s:[.86,1.12,.24]});e.ball(.24,x+.15,8.9,23.74,{c:'#fffbf0',n:12,s:[1,1.25,.6],glow:true});e.ball(.1,x-.28,8.2,23.9,{c:'#ffe3a0',n:8,glow:true})}
+ put(E,e,{name:'pupils'})
+ // Fronds of sheer water sweep back from the crown.
+ const fr=new Gem()
+ for(const s of [-1,1])for(let i=0;i<4;i++){
+   const p0=[s*(1.6+i*.55),10.7-i*.55,28.6],l=3.4-i*.35,a=rad(62-i*24),p=smooth([p0,[p0[0]+s*cos(a)*l*.4,p0[1]+sin(a)*l*.42,29.3+i*.1],[p0[0]+s*cos(a-.3)*l*.95,p0[1]+sin(a-.3)*l*.86,29.7],[p0[0]+s*cos(a-.7)*l*1.35,p0[1]+sin(a-.75)*l*1.05-.1,29.6]],9)
+   ribbon(fr,p.map((q,j)=>({p:q,w:key([[0,.3],[.45,1.25-i*.1],[.8,.8],[1,.05]],j/9),th:.1,side:[-sin(a)*s,cos(a),.15]})),{seed:30+i+s,tone:t=>.4+.4*t+(i%2)*.06})
+   const l1=builder();l1.bar(p.map(([x,y,z])=>[x,y,z-.07]),t=>.045-.03*t,{c:GOLD,n:4,seg:12});put(H,l1,{name:'frond-rib'})
+ }
+ H.add(fr.mesh(thin,'frond'))
+ // The halo behind it carries six pips. Five are lit; the sixth waits.
+ {const h=builder();h.ring(5.55,.13,0,8.7,29.9,{c:['#a86a1f','#ffd06a'],n:64,m:6});h.ring(5.28,.04,0,8.7,29.8,{c:'#ffe9a0',glow:true,n:64,m:5})
+  for(let i=0;i<24;i++){const a=tau*i/24;if(i%4)h.ball(.1,5.55*cos(a),8.7+5.55*sin(a),29.72,{c:'#ffe184',glow:true,gem:true})}
+  for(let i=0;i<6;i++){const a=PI/2-tau*i/6+rad(30);h.ball(.32,5.55*cos(a),8.7+5.55*sin(a),29.7,{c:i===1?'#4a3a68':'#ffe9a8',glow:i!==1,gem:true,s:[1,1.4,.6]});h.ring(.42,.05,5.55*cos(a),8.7+5.55*sin(a),29.7,{c:GOLD,n:8})}
+  put(ctx.group(SEAT),h,{name:'halo'})}
+ // Five boats ride a ring of water. The sixth place, under the open hand, stays empty.
+ const O=nest('tide-boats');O.position.copy(V(0,0,CZ))
+ const rg=new Gem(),N=72,R=7.6,Y=a=>3.2+.16*sin(3*a)
+ {const pts=[];for(let i=0;i<=N;i++){const a=tau*i/N;pts.push({p:[R*cos(a),Y(a),R*sin(a)],w:1.25,th:.2,side:[cos(a),0,sin(a)]})}ribbon(rg,pts,{seed:50,tone:()=>.62})}
+ O.add(rg.mesh(thin,'orbit-water'))
+ {const o=builder();for(const q of [-.66,.66])o.bar(Array.from({length:48},(_,i)=>{const a=tau*i/48;return [(R+q)*cos(a),Y(a)+.04,(R+q)*sin(a)]}),.032,{c:GOLD,n:5,seg:96,closed:true})
+  for(let i=0;i<48;i++){const a=tau*(i+.5)/48;o.ball(.05,(R+.66)*cos(a),Y(a)-.1,(R+.66)*sin(a),{c:'#fff0b8',glow:true})}
+  for(let i=0;i<6;i++){const a=rad(312)-tau*i/6;if(i===0){o.ring(.9,.05,R*cos(a),Y(a)+.2,R*sin(a),{c:'#fff3c4',glow:true,rx:PI/2,n:28,s:[1.35,1,1]});for(let j=0;j<8;j++){const q=tau*j/8;o.ball(.07,R*cos(a)+1.1*cos(q),Y(a)+.2,R*sin(a)+.85*sin(q),{c:'#ffe49a',glow:true,gem:true})}continue}
+   // each boat its own group, hung at its waterline, so park/moves.mjs can bob it
+      const q=builder(),p=V(R*cos(a),Y(a),R*sin(a)),ride=new T.Group(),hull=new T.Group();ride.name='orbit-boat';ride.position.copy(p);hull.position.copy(p).negate();ride.add(hull);O.add(ride)
+      q.at(R*cos(a),Y(a)+.06,R*sin(a),-(a+PI/2)+PI,()=>boat(q,i),.86);put(hull,q,{name:'boats'})}
+  put(O,o,{name:'boats'})}
+}

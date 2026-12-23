@@ -139,4 +139,3 @@ export function setSky(day,{sun,sky,world}){
 }
 export const skyTime=t=>{u.uTime.value=t}
 /** Where the ringed neighbour hangs: elevation and azimuth in degrees. */
-export const hang=(el,az)=>u.uAt.value.copy(toward(el,az))
