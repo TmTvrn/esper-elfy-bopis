@@ -8,10 +8,12 @@ export const homeCss = `
 .h-hello{display:flex;align-items:center;gap:var(--s-8)}.h-hello .dw-face{width:calc(74*var(--u));height:calc(74*var(--u))}
 .h-hello .dw-bubble{color:var(--ink);transform-origin:100% 0;animation:dwin var(--pop) both}
 .h-pod{position:absolute!important}
-.h-tag{position:absolute;right:4%;top:-3%;pointer-events:none}
 /* The names hang on their pods like the tags on presents. */
 .h-names{position:absolute;inset:0;pointer-events:none;z-index:calc(var(--l-ring) + 1)}
 .dew .h-name{position:absolute;padding:var(--s-4) var(--s-12) calc(var(--s-4) + var(--sink));font:var(--f-label);white-space:nowrap;transform-origin:50% -40%}
+.h-tag{position:absolute}
+/* So small a glass has no room for the thread of light under its words. */
+.h-name:not(:has(.h-days)) .caustic,.h-tag .caustic{display:none}
 .h-name.off{color:var(--dim)}.h-name.lit .dw-skin .rim{stroke:var(--focus);stroke-width:2.6;stroke-opacity:1}
 .dew .h-pod[disabled]{opacity:1}
 .dew .h-name:has(.h-days){display:grid;justify-items:center;gap:var(--s-4);padding:var(--s-8) var(--s-24) var(--s-16)}

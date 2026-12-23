@@ -218,10 +218,11 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
     for (const p of pods) {
       p.note?.remove()
       p.note = t[p.id] ? make('div', 'h-tag', badge(t[p.id], 'frost')) : null
-      if (p.note) p.e.append(p.note)
+      if (p.note) names.append(p.note)
       p.e.disabled = no.includes(p.id)
       p.name.classList.toggle('off', p.e.disabled)
     }
+    if (pods[0].box) hang()
     const waits = no.length > 0
     if (waits === caption.classList.contains('waits')) return
     caption.classList.toggle('waits', waits)
@@ -258,6 +259,8 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
     glass.foot((el.clientHeight - foot) / el.clientHeight)
     for (const p of pods) {
       p.name.style.left = p.box.x + p.box.w * p.hang[0] + 'px'
+      // A score hangs at the upper right corner, where the glass turns.
+      if (p.note) Object.assign(p.note.style, {left: p.box.x + p.box.w * 0.36 + 'px', top: p.box.y - p.box.h * 0.45 + 'px'})
       p.name.style.top = Math.min(p.box.y + p.box.h / 2, foot - 10 - p.name.offsetHeight / 2) + 'px'
     }
   }
@@ -383,6 +386,7 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
       const at = Math.min(1, k),
         drop = ((grow - 1) * b.h) / 2 - 0.0275 * push * b.h
       p.name.style.transform = `translate(-50%,-50%) translateY(${(bob + drop).toFixed(1)}px) rotate(${p.swing.at.toFixed(2)}deg) scale(${(at * (1 + 0.06 * p.lit.at)).toFixed(3)})`
+      if (p.note) p.note.style.transform = `translate(-50%,-50%) translateY(${(bob - drop).toFixed(1)}px) scale(${at.toFixed(3)})`
       glass.place(p.id, {
         x,
         y,
