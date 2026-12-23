@@ -54,6 +54,7 @@ body:has(.spr,.spc) #shift>:is(.hand,.do,.side,.dot,.toasts,.ride),body:has(.spr
 .spr-aim:before{content:"";position:absolute;inset:0;border-radius:46% 54% 52% 48%;border:3px solid #fff;box-shadow:0 0 0 2px var(--deep),inset 0 0 0 1.5px var(--deep)}
 .spr-aim.on{opacity:1}
 .spr-aim .tag{position:absolute;left:50%;top:calc(100% + var(--s-8));transform:translateX(-50%);display:flex;gap:var(--s-8);padding:var(--s-4) var(--s-12);font:var(--f-small);white-space:nowrap}
+.spr-aim.hush .tag{animation:spr-hush .95s ease-out} /* own: as long as the shout it steps aside for */
 .spr-combo{position:absolute;left:calc(50% + 96*var(--u));bottom:32%;font:var(--f-head);opacity:0;transition:opacity var(--slow)}
 .spr-combo.on{opacity:1}
 .spr-combo.tick{animation:spr-pop var(--jelly)}
@@ -66,6 +67,7 @@ body:has(.spr,.spc) #shift>:is(.hand,.do,.side,.dot,.toasts,.ride),body:has(.spr
 @keyframes spr-caught{from{scale:1.07 .9}}
 @keyframes spr-got{from{scale:1.5 1.2}}
 @keyframes spr-pop{from{scale:.5}}
+@keyframes spr-hush{0%,76%{opacity:0}100%{opacity:1}}
 @keyframes spr-big{0%{opacity:0;scale:1.5}18%{opacity:1;scale:.97}28%{scale:1}76%{opacity:1;scale:1}100%{opacity:0;scale:.9}}
 @keyframes spr-plus{0%{opacity:0;translate:-50% 0;scale:.5}18%{opacity:1;scale:1.12}100%{opacity:0;translate:-50% calc(-70*var(--u));scale:1}}
 /* a phone on its side: the same glass with less air, and the giants one size down */

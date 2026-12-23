@@ -129,6 +129,7 @@ export function createSpreeHud({touch, reach}) {
       big.replaceChildren(...[words, small && make('span', '', small)].filter(Boolean))
       big.className = 'spr-big' + (red ? ' red' : '')
       if (words) again(big, hold ? 'hold' : 'show')
+      if (words && !hold) again(aim, 'hush')
     },
     plus(words, x, y, large) {
       const p = make('div', 'spr-plus' + (large ? ' big' : ''), words)

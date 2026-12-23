@@ -2,6 +2,16 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {promptWords} from '../prompt-words.mjs'
+import {createReasons} from '../score-reasons.mjs'
+
+test('a change of the score tells its own reason, never an older one', () => {
+  const r = createReasons()
+  r.add({by: 0.2, why: 'Very'})
+  r.add({by: -3, why: 'A guest drove off'})
+  r.add({by: -0.5, why: 'A knock'})
+  assert.equal(r.take(-3), 'A guest drove off')
+  assert.equal(r.take(2), '')
+})
 
 test('a prompt says where before what, and loses no word', () => {
   assert.deepEqual(promptWords({verb: 'Take', text: 'from shelf B 3'}), {spot: 'Shelf B 3', verb: 'Take', rest: ''})

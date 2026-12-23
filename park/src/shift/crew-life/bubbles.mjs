@@ -1,9 +1,11 @@
 // What is said out loud: a bubble over whoever says it, the banner for the loudspeakers, and a note for small things.
 import {Vector3} from 'three'
 import {addCss, bubble, createSurface, make, place, pod, skinOf, whoFace} from '../wrist/kit.mjs'
+import {taken} from '../wrist/places.mjs'
 import {portraits} from './portraits.mjs'
 
 const AT = new Vector3(),
+  GAP = 8,
   BELOW = {r: [20, 24, 22, 5], bow: 2} // the drop's sharp corner: whoever speaks stands under it
 const CSS = `
 .cl-talk>.dw-bubble{position:fixed;z-index:var(--l-glance);left:0;top:0;max-width:calc(270*var(--u));pointer-events:none;transform-origin:12% 100%;animation:dwin var(--pop) both}
@@ -21,6 +23,8 @@ export function createTalk(cam, sound) {
   const bubbles = []
   let pa = null,
     note = null,
+    glass = [],
+    looked = 0,
     since = 0
   const lasts = text => 1.4 + text.length * 0.055
   const gone = (e, leave = () => e.remove(), after = 300) => {
@@ -66,6 +70,11 @@ export function createTalk(cam, sound) {
         since = 0
         layer.dw.light()
       }
+      if (bubbles.length && (looked -= dt) <= 0) {
+        looked = 0.25
+        glass = taken().sort((a, b) => (a.side === 'over') - (b.side === 'over')) // first aside, then down
+      }
+      const busy = [...glass]
       for (let i = bubbles.length - 1; i >= 0; i--) {
         const b = bubbles[i],
           f = b.who.figure
@@ -80,9 +89,17 @@ export function createTalk(cam, sound) {
         b.e.style.display = shown ? '' : 'none'
         if (!shown) continue
         const w = b.e.offsetWidth,
-          h = b.e.offsetHeight,
-          x = Math.min(innerWidth - w - 8, Math.max(8, (AT.x / 2 + 0.5) * innerWidth - w * 0.15)),
+          h = b.e.offsetHeight
+        let x = Math.min(innerWidth - w - 8, Math.max(8, (AT.x / 2 + 0.5) * innerWidth - w * 0.15)),
           y = Math.min(innerHeight - h - 8, Math.max(8, (0.5 - AT.y / 2) * innerHeight - h))
+        // the guests' cars, the totes and the banner are never covered: the bubble moves to the middle, or under it
+        for (const g of busy) {
+          if (x > g.right + GAP || x + w < g.left - GAP || y > g.bottom + GAP || y + h < g.top - GAP) continue
+          if (g.side === 'right') x = Math.max(GAP, g.left - w - GAP)
+          else if (g.side === 'left') x = g.right + GAP
+          else if (g.side === 'over') y = g.bottom + GAP
+        }
+        busy.push({left: x, top: y, right: x + w, bottom: y + h, side: 'over'}) // two people talking stand one under the other
         b.e.style.translate = `${Math.round(x)}px ${Math.round(y)}px`
       }
       for (const [o, clear] of [
