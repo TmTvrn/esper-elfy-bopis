@@ -3,7 +3,7 @@ import * as T from 'three'
 import {createPuppet} from './puppet.mjs'
 import {oneDraw, oneMaterial} from './one-draw.mjs'
 import {POSES} from './poses.mjs'
-import {balloon, moodBadge, drop} from './balloons.mjs'
+import {balloon, moodBadge, drop, fitWords} from './balloons.mjs'
 
 const NEAR = 9, // meters within which words are worth reading
   FACE_ENOUGH = 3.2, // and nearer than this the face says it all
@@ -142,8 +142,7 @@ export function createGuest({species, tint, still = false}) {
       puppet.face.step(dt, blinkIn < 0 && !still ? 1 : 0)
 
       // one thing over a head at a time: the badge for reading from far off, words for reading up close
-      const far = eye ? Math.hypot(eye.x - group.position.x, eye.z - group.position.z) : 99,
-        size = Math.min(1.5, Math.max(0.62, far / 6))
+      const far = eye ? Math.hypot(eye.x - group.position.x, eye.z - group.position.z) : 99
       puppet.face.group.visible = far < FACE_PARTS
       if (words) {
         wordsFor -= dt
@@ -152,7 +151,7 @@ export function createGuest({species, tint, still = false}) {
           s = still ? 1 : g < 0.22 ? 1 + 0.25 * Math.sin((g / 0.22) * Math.PI) - (1 - g / 0.22) ** 2 : 1
         words.visible = !moody || far < NEAR
         words.material.depthTest = far > NEAR // up close, no lamp or beam may run through the words
-        words.scale.set(512 * 0.0031 * s * size, words.tall * s * size, 1)
+        fitWords(words, far, s)
         words.position.y = puppet.top + 0.14
         if (wordsFor <= 0) guest.say(null)
       }
