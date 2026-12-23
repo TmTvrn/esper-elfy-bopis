@@ -27,8 +27,16 @@ export class DayHands extends DayTrouble {
     if (hand?.type === 'item') return this.withPack()
     if (this.cartNear) {
       const shelf = world.of('stage').find(s => at(s, 2.1) && this.toStage(s.temp).length)
-      if (shelf) return {verb: 'Put on the shelf', text: this.toStage(shelf.temp).map(o => o.code).join(', '), then: () => this.stageHere(shelf.temp)}
-      if (world.of('bench').some(b => at(b, 2.2)) && this.toPack()) return {verb: 'Pack', text: `for ${this.toPack().guest}`, then: () => this.packNext()}
+      if (shelf)
+        return {
+          verb: 'Put on the shelf',
+          text: this.toStage(shelf.temp)
+            .map(o => o.code)
+            .join(', '),
+          then: () => this.stageHere(shelf.temp),
+        }
+      if (world.of('bench').some(b => at(b, 2.2)) && this.toPack())
+        return {verb: 'Pack', text: `for ${this.toPack().guest}`, then: () => this.packNext()}
       const bag = this.cart.totes.find(o => o?.state === 'packed' && o.car?.state === 'in' && !o.car.who)
       if (bag) return {verb: 'Take the bag', text: `${bag.code}, bay ${bag.bay.tag} is waiting`, then: () => this.takeBag(bag)}
     }
@@ -39,13 +47,15 @@ export class DayHands extends DayTrouble {
     if (this.trip.some(o => o.state === 'carted')) {
       const p = this.looking()
       // The sign, not the name: reading it is your job.
-      if (p) return this.left(p) ? {verb: 'Take', text: `from ${this.signOf(p)}`, then: () => this.takePack(p)} : {verb: 'Look', text: `${this.signOf(p)} is bare`, then: () => this.takePack(p)}
+      if (p)
+        return this.left(p)
+          ? {verb: 'Take', text: `from ${this.signOf(p)}`, then: () => this.takePack(p)}
+          : {verb: 'Look', text: `${this.signOf(p)} is bare`, then: () => this.takePack(p)}
     }
     if (spot) return this.at(spot)
     const link = this.linkHere()
     if (link) return {verb: 'Ride', text: link.kind === 'lift' ? 'the lift' : 'the stairs', then: () => this.rideWhere(link)}
-    if (!cart.held && near(me, cart.l, [cart.x, cart.z], 1.7))
-      return {verb: 'Take the cart', text: '', then: () => this.grab()}
+    if (!cart.held && near(me, cart.l, [cart.x, cart.z], 1.7)) return {verb: 'Take the cart', text: '', then: () => this.grab()}
     if (cart.held && Object.values(this.damage).some(v => v > 0.15) && world.of('carts').some(s => at(s, 2.2)))
       return {verb: 'Swap the cart', text: 'for a straight one', then: () => this.newCart()}
     if (this.phaseId === 'closing' && at(this.site, 2.4) && !this.openWork())
@@ -61,7 +71,8 @@ export class DayHands extends DayTrouble {
   withPack() {
     const h = this.hand,
       wrong = h.scanned && !h.right
-    if (h.p && (wrong || !this.cartNear) && near(this.me, h.p.place.l, h.p.place.stand, 2.2)) return {verb: 'Put it back', text: '', then: () => this.putBack()}
+    if (h.p && (wrong || !this.cartNear) && near(this.me, h.p.place.l, h.p.place.stand, 2.2))
+      return {verb: 'Put it back', text: '', then: () => this.putBack()}
     if (!this.cartNear) return null
     const o = this.cart.totes[this.lit]
     if (o?.state === 'carted') return {verb: 'Put it in', text: `tote ${this.lit + 1}, ${o.guest}`, then: () => this.putIn()}
@@ -69,14 +80,19 @@ export class DayHands extends DayTrouble {
   }
   // ---- bags ----
   bagsOn(temp) {
-    return this.orders.filter(o => (ready(o) || (o.state === 'walking' && this.inHand(o))) && o.parts.some(p => p.at === 'shelf' && p.temp === temp))
+    return this.orders.filter(
+      o => (ready(o) || (o.state === 'walking' && this.inHand(o))) && o.parts.some(p => p.at === 'shelf' && p.temp === temp),
+    )
   }
   /** Codes only. The cuff says which one goes to which bay. */
   whichBag(temp) {
     const list = this.bagsOn(temp).sort((a, b) => (a.code < b.code ? -1 : 1))
     if (list.length === 1) return this.takeBag(list[0], temp)
     // The cuff and the shelf have the same codes; a guest who is here is never pushed off the list.
-    const show = list.slice().sort((a, b) => !!b.bay - !!a.bay || a.comes - b.comes).slice(0, 4).sort((a, b) => (a.code < b.code ? -1 : 1))
+    const show = list.slice()
+      .sort((a, b) => !!b.bay - !!a.bay || a.comes - b.comes)
+      .slice(0, 4)
+      .sort((a, b) => (a.code < b.code ? -1 : 1))
     this.ask({title: 'Which bag?', options: show.map(o => ({id: o.no, label: o.code, then: () => this.takeBag(o, temp)}))})
   }
   takeBag(o, temp) {
@@ -102,7 +118,10 @@ export class DayHands extends DayTrouble {
         text: all.map(o => o.code).join(' or '),
         then: () => {
           if (all.length === 1) return this.offerBag(car, all[0])
-          this.ask({title: `${car.order.guest} shows ${car.order.code}`, options: all.map(o => ({id: o.no, label: o.code, then: () => this.offerBag(car, o)}))})
+          this.ask({
+            title: `${car.order.guest} shows ${car.order.code}`,
+            options: all.map(o => ({id: o.no, label: o.code, then: () => this.offerBag(car, o)})),
+          })
         },
       }
     const shelf = this.world.of('stage').find(s => at(s, 1.9))
@@ -123,7 +142,9 @@ export class DayHands extends DayTrouble {
   linkHere() {
     const {me, cart} = this
     if (this.vehicle !== 'foot') return null
-    return this.world.links.find(k => k.stops[me.l] && near(me, me.l, k.stops[me.l], cart.held ? 2.1 : 1.35) && !(cart.held && k.kind === 'stair'))
+    return this.world.links.find(
+      k => k.stops[me.l] && near(me, me.l, k.stops[me.l], cart.held ? 2.1 : 1.35) && !(cart.held && k.kind === 'stair'),
+    )
   }
   rideWhere(link) {
     const to = Object.keys(link.stops)
@@ -149,8 +170,10 @@ export class DayHands extends DayTrouble {
   }
   // ---- everything a hand can do; the list is at the top of day.mjs ----
   act(what, value) {
+    if (what === 'excuse') return this.excuse(value)
     if (this.done) return
     if (what === 'settings') return this.set(value)
+    if (what === 'clockIn') return this.clocked ? undefined : this.clockIn(value)
     const now = {
       offer: () => this.take(value),
       refuse: () => this.giveBack(+value),

@@ -54,7 +54,7 @@ export const PLAN = {
   },
   lateBack: {every: 12, most: 6},
   // Seconds of Friday's spree.
-  pay: {order: 1, perUnit: 0.25, flash: 2, perfect: 0.5, goodDay: 6},
+  pay: {order: 1, perUnit: 0.25, flash: 2, perfect: 0.5, goodDay: 6, billPerSecond: 60},
   writeUp: {under: 50, over: 80, last: 4},
   closing: {overtime: 55},
 }
@@ -195,12 +195,7 @@ export const WEEK = [
     cold: 0.2,
     offers: {morning: [2, 26, 58, 96, 108, 160], midday: [5, 16, 56, 90], rush: [3, 12, 40, 72, 84, 126, 168], closing: [3]},
     flash: {morning: [70], midday: [34, 104], rush: [26, 64, 110, 150]},
-    theirs: {
-      morning: [30, 38, 110, 150],
-      midday: [10, 20, 74, 82],
-      rush: [6, 14, 22, 58, 66, 98, 106, 140, 148, 182],
-      closing: [3, 8],
-    },
+    theirs: {morning: [30, 38, 110, 150], midday: [10, 20, 74, 82], rush: [6, 14, 22, 58, 66, 98, 106, 140, 148, 182], closing: [3, 8]},
     notes: [
       ['morning', 1, 'brightly', 'Spree tonight. Work first. In that order.'],
       ['midday', 60, 'pell', 'Swap you a doughnut for a car?', 'cover'],

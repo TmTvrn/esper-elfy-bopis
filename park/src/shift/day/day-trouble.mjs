@@ -4,7 +4,15 @@ import {near} from '../sim/work-terms.mjs'
 import {PLAN, TROUBLE} from './day-plan.mjs'
 import {DayGuests, clamp} from './day-guests.mjs'
 
-const NAMES = {shelf: 'a shelf', display: 'a display', prop: 'something that was not in the way yesterday', cart: 'a parked cart', wall: 'a wall'}
+const NAMES = {
+  shelf: 'a shelf',
+  display: 'a display',
+  prop: 'something that was not in the way yesterday',
+  cart: 'a parked cart',
+  wall: 'a wall',
+}
+
+const KNOCKED = ['shelf', 'display', 'prop']
 
 export class DayTrouble extends DayGuests {
   setTrouble() {
@@ -49,12 +57,23 @@ export class DayTrouble extends DayGuests {
       return
     }
     this.bumped.set(key, {t: this.t, power})
-    const [smile, bill] = (TROUBLE[what] || TROUBLE.prop)[force]
-    this.tell('hit', {contact, force, power, bill})
-    if (bill) this.bills.push({what, id, cost: bill})
+    // What comes down is told by the list of breakable things, and each thing that falls is paid for.
+    const {falls = [], rattles = false} = (KNOCKED.includes(what) && force !== 'brush' && this.world.breakables.knock?.(contact)) || {},
+      [smile, bill] = (TROUBLE[what] || TROUBLE.prop)[force],
+      cost = what === 'person' ? bill : Math.round(bill * Math.max(1, falls.length * 0.8))
+    this.tell('hit', {contact, force, power, bill: cost, falls: falls.map(b => b.id), rattles})
+    if (cost)
+      this.bills.push({
+        what,
+        id,
+        name: falls[0]?.name || NAMES[what] || (this.person(id)?.name ?? 'A guest'),
+        cost,
+        ...(what === 'person' && force === 'crash' && {incident: this.incidents.length + 1}),
+      })
     if (smile) this.smileBy(smile, what === 'person' ? 'You ran into somebody' : `You hit ${NAMES[what] || NAMES.prop}`)
     if (what === 'person') this.hurt(contact, force)
-    else if (force === 'crash') this.remember(what === 'wall' ? 2 : 4, `You met ${NAMES[what] || NAMES.prop} at speed. It lost, and so did you`)
+    else if (force === 'crash')
+      this.remember(what === 'wall' ? 2 : 4, `You met ${NAMES[what] || NAMES.prop} at speed. It lost, and so did you`)
     if (force !== 'brush') {
       if (this.riding === 'cart') this.dent(contact, power)
       if (this.riding === 'cart') this.shake(contact, force)
@@ -65,7 +84,8 @@ export class DayTrouble extends DayGuests {
     if (who) this.crewBy(id, TROUBLE.mood[force], 'You ran into them')
     if (force === 'brush') return
     this.stats.bumped++
-    if (who && force === 'knock') this.hear(id, this.rng.pick(['Ow. I am at work, you know.', 'I had soup in that hand.', 'You have a bell. It goes ding.']))
+    if (who && force === 'knock')
+      this.hear(id, this.rng.pick(['Ow. I am at work, you know.', 'I had soup in that hand.', 'You have a bell. It goes ding.']))
     if (force !== 'crash') return
     const name = who?.name || 'a guest',
       incident = {id: this.incidents.length + 1, who: id ?? null, name, x, z, bill: TROUBLE.person.crash[1]}

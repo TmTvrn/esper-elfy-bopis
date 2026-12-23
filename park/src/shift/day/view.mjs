@@ -58,8 +58,6 @@ import {liters, sizeOf} from './day-orders.mjs'
  * @property {{verb:string,text:string}|null} prompt   what E does here
  */
 
-
-
 const STATE = {offered: 'offered', carted: 'carted', packed: 'packed', staged: 'staged', walking: 'walking', done: 'done', missed: 'lost'},
   WORKDAY = [7.5, 18]
 
@@ -88,7 +86,13 @@ function carView(day, o) {
   const c = o.car
   if (!c || c.state !== 'in') return null
   const waited = day.waited(c)
-  return {bay: c.bay.tag, since: waited, left: Math.max(0, PLAN.car.gone - waited), who: c.who || (day.inHand(o) ? 'you' : null), mood: c.mood}
+  return {
+    bay: c.bay.tag,
+    since: waited,
+    left: Math.max(0, PLAN.car.gone - waited),
+    who: c.who || (day.inHand(o) ? 'you' : null),
+    mood: c.mood,
+  }
 }
 
 function orderView(day, o, now) {
@@ -182,7 +186,13 @@ export function viewOf(day) {
     writeUps: day.week.writeUps,
     sorries: day.sorries,
     crew: day.crew.map(({id, name, role, here, doing}) => ({id, name, role, here, doing})),
-    messages: day.messages.map(m => ({from: m.from, name: day.person(m.from)?.name || m.from, text: m.text, t: m.t, ...(m.reply && {id: m.id, reply: m.reply})})),
+    messages: day.messages.map(m => ({
+      from: m.from,
+      name: day.person(m.from)?.name || m.from,
+      text: m.text,
+      t: m.t,
+      ...(m.reply && {id: m.id, reply: m.reply}),
+    })),
     spree: day.week.spree + day.spree,
     prompt: here && {verb: here.verb, text: here.text},
   }

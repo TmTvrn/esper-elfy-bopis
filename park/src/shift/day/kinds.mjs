@@ -38,7 +38,7 @@ export const KINDS = {
   boost: 'boost', // {power: 0..1}
   bell: 'bell', // {}
   // trouble
-  hit: 'hit', // {contact, force: 'brush'|'knock'|'crash', power, bill}
+  hit: 'hit', // {contact, force: 'brush'|'knock'|'crash', power, bill, falls: [ids that come down], rattles}
   dropped: 'dropped', // {key, line, l, x, z} something fell off the cart
   damage: 'damage', // {part: 'front'|'left'|'right'|'wheel', level: 0..1}
   incident: 'incident', // {id, who: crew id or null, name, x, z, bill} the ambulance is on its way and a form is waiting

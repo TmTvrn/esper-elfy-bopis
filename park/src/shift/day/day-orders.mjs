@@ -1,7 +1,8 @@
 // Orders: what is on offer, what you put on the cart, what the computer believes is on the shelf, and what is really in the totes.
 import {Shift} from '../sim/shift.mjs'
 import {Ledger} from '../sim/stock-ledger.mjs'
-import {GUESTS, LETTERS, near} from '../sim/work-terms.mjs'
+import {LETTERS, near} from '../sim/work-terms.mjs'
+import {OTHERS, REGULARS} from '../guests/regulars.mjs'
 import {PLAN} from './day-plan.mjs'
 import {nameShelves} from './shelf-signs.mjs'
 
@@ -40,13 +41,16 @@ export class DayOrders extends Shift {
     this.signs = nameShelves(this.world)
     this.guests = this.names()
   }
+  /** Today's guests: every second one is somebody you will come to know. */
   names() {
-    const list = GUESTS.slice()
-    for (let i = list.length - 1; i > 0; i--) {
-      const j = this.rng.int(0, i)
-      ;[list[i], list[j]] = [list[j], list[i]]
-    }
-    return list
+    const mix = list =>
+        list
+          .map(name => [this.rng.next(), name])
+          .sort((a, b) => a[0] - b[0])
+          .map(q => q[1]),
+      known = mix(REGULARS.map(r => r.name)),
+      others = mix(OTHERS)
+    return others.flatMap((name, i) => (known[i] ? [name, known[i]] : [name]))
   }
   name(key) {
     return this.by.get(key).name
@@ -73,12 +77,18 @@ export class DayOrders extends Shift {
         a => levels.includes(a.l) && this.believed.get(a.key) > this.claimed(a.key) && (!small || sizeOf(a) !== 'L'),
       )
     if (!free.length) return []
-    const frosty = rng.next() < cold ? this.world.addresses.filter(a => a.temp !== 'ambient' && this.believed.get(a.key) > this.claimed(a.key)) : [],
+    const frosty =
+        rng.next() < cold ? this.world.addresses.filter(a => a.temp !== 'ambient' && this.believed.get(a.key) > this.claimed(a.key)) : [],
       close = by && free.filter(a => a.l === by.l && Math.hypot(a.x - by.x, a.z - by.z) < 24),
       first = rng.pick(frosty.length ? frosty : close?.length > 3 ? close : free),
       out = [first],
       around = this.world.addresses.filter(
-        a => a !== first && a.l === first.l && this.believed.get(a.key) > this.claimed(a.key) && (!small || sizeOf(a) !== 'L') && Math.hypot(a.x - first.x, a.z - first.z) < 26,
+        a =>
+          a !== first &&
+          a.l === first.l &&
+          this.believed.get(a.key) > this.claimed(a.key) &&
+          (!small || sizeOf(a) !== 'L') &&
+          Math.hypot(a.x - first.x, a.z - first.z) < 26,
       )
     while (out.length < count && around.length) out.push(...around.splice(rng.int(0, around.length - 1), 1))
     return out
@@ -333,7 +343,13 @@ export class DayOrders extends Shift {
   foundEmpty(p) {
     const {a, reserve} = p
     if (!reserve) this.believed.set(a.key, 0)
-    const hits = this.cart.totes.flatMap(order => (order?.state === 'carted' ? this.open(order).filter(l => l.key === a.key).map(line => ({order, line})) : []))
+    const hits = this.cart.totes.flatMap(order =>
+      order?.state === 'carted'
+        ? this.open(order)
+            .filter(l => l.key === a.key)
+            .map(line => ({order, line}))
+        : [],
+    )
     if (!hits.length) return this.say('Nothing there', 'warn')
     const {order, line} = hits[0],
       back = !reserve && a.lane && this.ledger.of(a.key).reserve > 0,
@@ -461,7 +477,19 @@ export class DayOrders extends Shift {
     const o = this.toPack(),
       gaps = this.open(o),
       begin = () => {
-        this.toy = {kind: 'pack', order: o, label: `Packing for ${o.guest}`, got: 1, need: PLAN.hands.pack, beat: -1, from: this.t, yaw: this.me.yaw, swing: 0, way: 0, then: () => this.pack(o)}
+        this.toy = {
+          kind: 'pack',
+          order: o,
+          label: `Packing for ${o.guest}`,
+          got: 1,
+          need: PLAN.hands.pack,
+          beat: -1,
+          from: this.t,
+          yaw: this.me.yaw,
+          swing: 0,
+          way: 0,
+          then: () => this.pack(o),
+        }
         this.me.vx = this.me.vz = 0
         this.tell('packing', {order: o})
       }

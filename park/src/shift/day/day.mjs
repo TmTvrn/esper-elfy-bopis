@@ -23,11 +23,14 @@
 //   reply 'yes'|'no'   answers the newest message that asks something, or {message: id, id: 'yes'}
 //   bell               ding
 //   back               back from the break, or no break at all
+//   clockIn {cart: 0..3}?  the day begins; it waits for this, or for E at the machine
+//   excuse {id, delta} what was said about an incident: its bill times delta. Also after the day is done
 //   settings {relaxed, pace}
 //
 // What other parts may set or call: day.spots.push({l, x, z, r?, verb, text?, when?(day), use(day), first?}) adds a thing E does somewhere;
 // day.playing = true while a break activity runs; day.hit(contact); day.smileBy(n, why); day.crewBy(id, n, why); day.remember(weight, text)
-// (weight 1 to 10, the top three are told tonight); day.hear(from, text); day.giftList = [{id, name}]; day.save.get(key), day.save.set(key, value).
+// (weight 1 to 10, the top three are told tonight); day.hear(from, text);
+// day.standing.push({id, l, x, z, r}) for people who block the way; day.save.get(key), day.save.set(key, value).
 import {createDriver} from '../drive/index.mjs'
 import {near} from '../sim/work-terms.mjs'
 import {DayNext} from './day-next.mjs'
@@ -38,7 +41,6 @@ import {STEPS, weekAfter, writeUpsAfter} from './week.mjs'
 import {viewOf} from './view.mjs'
 
 const CLOCK_IN = {id: 'clockin', name: 'Clock in', secs: 0, from: 7.5, to: 7.5}
-const GIFTS = [{id: 'shell', name: 'a shell that hums'}, {id: 'jam', name: 'a jar of something purple'}, {id: 'button', name: 'a very good button'}]
 
 export class Day extends DayNext {
   constructor(world, options = {}) {
@@ -57,14 +59,29 @@ export class Day extends DayNext {
     this.spots = []
     this.keys = new Set(week.keys)
     this.tools = new Set(week.tools)
-    this.giftList = GIFTS
+    this.standing = []
+    this.world.breakables.reset()
     this.pingAt = this.pingFrom = this.said = 0
     this.pinged = null
     this.lineOn = false
     this.playing = false
     this.atWork = true
     this.set({relaxed: false, pace: 1, ...this.save.get('settings'), ...(options.relaxed != null && {relaxed: options.relaxed})})
-    this.stats = {onTime: 0, late: 0, missed: 0, mine: 0, taken: 0, wrong: 0, slips: 0, scans: 0, trips: 0, empty: 0, gaveBack: 0, bumped: 0, power: 0}
+    this.stats = {
+      onTime: 0,
+      late: 0,
+      missed: 0,
+      mine: 0,
+      taken: 0,
+      wrong: 0,
+      slips: 0,
+      scans: 0,
+      trips: 0,
+      empty: 0,
+      gaveBack: 0,
+      bumped: 0,
+      power: 0,
+    }
     this.bins = []
     this.setTrouble()
     this.setOrders()
@@ -121,7 +138,10 @@ export class Day extends DayNext {
       h = Math.floor(m / 60)
     return `${((h + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')}`
   }
-  clockIn() {
+  /** The carts in the row differ only in where they stand; the one you pick is yours. */
+  clockIn({cart} = {}) {
+    const c = this.world.of('carts')[cart]
+    if (c && !this.clocked) Object.assign(this.cart, {l: c.l, x: c.x, z: c.z, stand: c.stand})
     this.clocked = true
     this.tell('clockIn')
     this.nextPhase()
@@ -191,6 +211,7 @@ export class Day extends DayNext {
     this.t += d
     while (this.agenda.length && this.agenda[0][0] <= this.t) this.agenda.shift()[1]()
     this.body(dt, input)
+    this.world.breakables.step?.(d, this.me)
     const c = this.choice
     if (c && !near(this.me, c.at.l, c.at.stand, 2.6)) this.choice = null
     this.tickRunners()
@@ -242,15 +263,35 @@ export class Day extends DayNext {
   }
   closeUp() {
     if (this.done) return
-    for (const o of this.orders) if (!ended(o)) this.lose(o, 'late', `${o.guest}’s order was still here when the lights went out`)
+    for (const o of this.orders) {
+      // What is on the staging shelf is safe there until morning. What nobody finished is not.
+      if (ended(o)) continue
+      if (o.state === 'staged' && o.car?.state !== 'in') this.night(o)
+      else this.lose(o, 'late', `${o.guest}’s order was still here when the lights went out`)
+    }
     if (this.hand?.type === 'item') this.putBack()
     this.hand = null
     this.done = true
-    const s = (this.result = this.count())
-    if (this.options.weekday == null) {
-      s.best = this.save.keepBest(this.plan.id, s.score)
-      this.save.week = weekAfter(this.week, s)
-    }
+    this.best = this.options.weekday == null ? this.save.keepBest(this.plan.id, Math.round(this.smile)) : null
+    this.fileDay()
+  }
+  /** Writes the day into the week. A day picked from the menu for fun is not kept. */
+  fileDay() {
+    this.result = {...this.count(), best: this.best}
+    if (this.options.weekday == null) this.save.week = weekAfter(this.week, this.result)
+  }
+  /** What was said in the office about an incident: its bill times delta. */
+  excuse({id, delta}) {
+    const i = this.incidents.find(i => i.id === id)
+    if (!i) return
+    i.bill = Math.round(i.bill * delta)
+    const b = this.bills.find(b => b.incident === id)
+    if (b) b.cost = i.bill
+    if (this.done) this.fileDay()
+  }
+  night(o) {
+    this.away(o)
+    o.state = 'returned'
   }
   /** The day in numbers and words, for the office and for the week. */
   count() {
@@ -258,7 +299,8 @@ export class Day extends DayNext {
       score = Math.round(this.smile),
       good = score >= PLAN.writeUp.over,
       after = writeUpsAfter(this.week.writeUps, {score, incidents: this.incidents.length, relaxed: this.relaxed}),
-      earned = EARNED[this.weekday]
+      earned = EARNED[this.weekday],
+      bill = Math.round(this.bills.reduce((n, b) => n + b.cost, 0))
     return {
       mode: 'day',
       weekday: this.weekday,
@@ -275,10 +317,10 @@ export class Day extends DayNext {
       wrong: s.wrong,
       scans: s.scans,
       bumped: s.bumped,
-      spree: +(this.spree + (good ? PLAN.pay.goodDay : 0)).toFixed(1),
-      bills: this.bills.slice(),
-      bill: this.bills.reduce((n, b) => n + b.cost, 0),
-      incidents: this.incidents.slice(),
+      spree: +Math.max(0, this.spree + (good ? PLAN.pay.goodDay : 0) - bill / PLAN.pay.billPerSecond).toFixed(1),
+      bills: this.bills.map(b => ({...b})),
+      bill,
+      incidents: this.incidents.map(i => ({...i})),
       moments: this.moments,
       gifts: this.gifts.slice(),
       moods: {...this.mood},

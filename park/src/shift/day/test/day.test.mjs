@@ -1,0 +1,109 @@
+// node --test park/src/shift/day/test/
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {world} from '../../sim/test/load.mjs'
+import {Day} from '../day.mjs'
+import {playDay} from '../bot.mjs'
+import {openSave} from '../save.mjs'
+import {weekAfter} from '../week.mjs'
+
+const W = world(),
+  DT = 1 / 60
+W.routes.keep = 60
+const day = options => new Day(W, {seed: 3, ...options})
+/** A day at work with nobody asking for anything. */
+const quiet = options => {
+  const d = day({weekday: 0, ...options})
+  d.clockIn()
+  d.agenda = []
+  d.events.length = 0
+  return d
+}
+/** Stand before a shelf and look at it. */
+const before = (d, a) => {
+  Object.assign(d.me, {l: a.l, x: a.stand[0], z: a.stand[1], vx: 0, vz: 0, yaw: Math.atan2(a.x - a.stand[0], a.z - a.stand[1])})
+  d.me.pitch = Math.atan2(a.y - d.options.eye, Math.hypot(a.x - d.me.x, a.z - d.me.z))
+  Object.assign(d.cart, {l: a.l, x: d.me.x, z: d.me.z, held: true})
+}
+const wait = (d, secs) => {
+  for (let i = 0; i < secs * 60; i++) d.step(DT)
+}
+const kinds = d => d.events.splice(0).map(e => e.kind)
+
+test('every day of the week can be played to its end, and no unit is lost', () => {
+  for (let weekday = 0; weekday < 5; weekday++) {
+    const d = day({weekday}),
+      s = playDay(d, 'ordinary')
+    assert.ok(d.done, d.plan.name)
+    assert.ok(s.handed > 8, `${d.plan.name}: ${s.handed} handed over`)
+    d.ledger.check()
+    const held = [...d.ledger.rows.values()].reduce((n, r) => n + r.held, 0)
+    assert.equal(held, 0, `${d.plan.name}: ${held} still in somebody's hands`)
+  }
+})
+test('the same seed and the same hands make the same day', () => {
+  const [a, b] = [1, 2].map(() => playDay(day({weekday: 0, seed: 9}), 'ordinary'))
+  assert.deepEqual(a, b)
+})
+test('E takes a pack, a second E puts it in the lit tote, and the wrong one comes out at the window', () => {
+  const d = quiet(),
+    a = W.addresses.find(a => d.ledger.shelf(a.key) > 1 && d.offers.length === 0 && a.temp === 'ambient' && a.size[0] < 300 && a.l === '1'),
+    other = W.addresses.find(
+      b => b !== a && b.l === a.l && d.ledger.shelf(b.key) > 0 && Math.hypot(a.x - b.x, a.z - b.z) < 2 && b.size[0] < 300,
+    )
+  const o = d.make([a])
+  Object.assign(o, {state: 'offered', until: 99, due: 200, comes: 220})
+  d.offers.push(o)
+  d.act('offer', o.no)
+  before(d, other)
+  d.step(DT)
+  assert.equal(d.here().verb, 'Take')
+  d.act('use')
+  wait(d, 0.7)
+  assert.equal(d.view().hand.right, null, 'nobody says so before it is scanned')
+  d.act('use')
+  assert.equal(o.lines[0].got, 1, 'the cuff believes it')
+  assert.deepEqual(
+    d.judge(o).map(w => w.why),
+    ['wrong'],
+  )
+})
+test('a scan tells the truth and lights the right tote', () => {
+  const d = quiet(),
+    a = W.addresses.find(a => d.ledger.shelf(a.key) > 1 && a.size[0] < 300 && a.temp === 'ambient')
+  for (const list of [[W.addresses.find(b => b !== a)], [a]]) {
+    const o = d.make(list)
+    Object.assign(o, {state: 'offered', until: 99, due: 200, comes: 220})
+    d.offers.push(o)
+    d.act('offer', o.no)
+  }
+  before(d, a)
+  d.act('use')
+  wait(d, 0.7)
+  assert.equal(d.lit, 0)
+  d.act('scan')
+  wait(d, 1)
+  assert.equal(d.lit, 1)
+  assert.equal(d.hand.right, true)
+})
+test('running into people costs score, friends and paper', () => {
+  const d = quiet(),
+    was = {smile: d.smile, mood: d.mood.pim}
+  d.vehicle = 'scooter'
+  d.hit({what: 'person', id: 'pim', l: '0', x: 0, z: 0, nx: 0, nz: 1, speed: 9})
+  assert.ok(d.smile < was.smile && d.mood.pim < was.mood)
+  assert.ok(kinds(d).includes('incident'))
+  const s = d.summary()
+  assert.equal(s.writeUp.step, 1)
+  assert.equal(quiet({relaxed: true}).count().writeUp, null)
+})
+test('the week goes on, and being let go starts a new one', () => {
+  const save = openSave(null),
+    d = new Day(W, {seed: 3, save})
+  d.clockIn()
+  d.closeUp()
+  assert.equal(save.week.day, 1)
+  assert.ok(save.week.keys.includes('crew'))
+  const next = weekAfter({...save.week, writeUps: 3}, {...d.summary(), weekday: 1, letGo: true})
+  assert.deepEqual([next.day, next.writeUps, next.number], [0, 0, 2])
+})

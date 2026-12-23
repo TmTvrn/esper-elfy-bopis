@@ -1,5 +1,7 @@
 // Guests and the crew: cars that will not wait, the runners, who does you a favour and who does not, and what is said at the window.
 import {CREW, PLAN} from './day-plan.mjs'
+import {GIFTS} from '../guests/gifts.mjs'
+import {REGULARS} from '../guests/regulars.mjs'
 import {DayOrders, ended, ready} from './day-orders.mjs'
 
 const MOOD_AT = ['tapping', 'cross', 'leaving']
@@ -78,7 +80,9 @@ export class DayGuests extends DayOrders {
     this.tell('lost', {order: o, why})
   }
   sorry(no) {
-    const c = this.cars.filter(c => c.state === 'in' && (no == null || c.order.no === +no)).sort((a, b) => this.waited(b) - this.waited(a))[0]
+    const c = this.cars
+      .filter(c => c.state === 'in' && (no == null || c.order.no === +no))
+      .sort((a, b) => this.waited(b) - this.waited(a))[0]
     if (!c) return this.say('Nobody is waiting', 'info')
     if (!this.sorries) return this.say('No more sorries today. They have heard them all', 'warn')
     this.sorries--
@@ -106,7 +110,14 @@ export class DayGuests extends DayOrders {
       }
       if (r.state !== 'idle' || r.off > this.t || r.once) continue
       const o = this.orders
-        .filter(o => ready(o) && o.car?.state === 'in' && !o.car.who && o.parts.every(p => p.at === 'shelf') && this.t - Math.max(o.car.at, o.stagedAt) > runner.notice)
+        .filter(
+          o =>
+            ready(o) &&
+            o.car?.state === 'in' &&
+            !o.car.who &&
+            o.parts.every(p => p.at === 'shelf') &&
+            this.t - Math.max(o.car.at, o.stagedAt) > runner.notice,
+        )
         .sort((a, b) => this.waited(b.car) - this.waited(a.car))[0]
       if (o) this.sendOut(r, o)
     }
@@ -255,13 +266,18 @@ export class DayGuests extends DayOrders {
     for (const p of o.parts) p.at = 'gone'
     for (const b of o.bag) b.melted ? this.ledger.spoil(b.key, 1) : this.ledger.handOver(b.key, 1)
     o.bag = []
-    const bad = Math.max(S.mostWrong, wrong.reduce((n, w) => n + S[w.why], 0)),
+    const bad = Math.max(
+        S.mostWrong,
+        wrong.reduce((n, w) => n + S[w.why], 0),
+      ),
       mood = clamp(c.mood + (wrong.length > 1 ? 2 : wrong.length), 0, 3),
       perfect = !wrong.length && onTime
     this.stats[onTime ? 'onTime' : 'late']++
     this.stats.wrong += wrong.length
     if (!o.theirs) this.stats.mine++
-    const tip = +(o.theirs ? share * PLAN.pay.order * 0.5 : (this.pay(o) + (perfect ? PLAN.pay.perfect : 0)) * (wrong.length ? 0.5 : 1)).toFixed(1)
+    const tip = +(
+      o.theirs ? share * PLAN.pay.order * 0.5 : (this.pay(o) + (perfect ? PLAN.pay.perfect : 0)) * (wrong.length ? 0.5 : 1)
+    ).toFixed(1)
     this.spree += tip
     if (bad + late < 0) this.smileBy((bad + late) * share, wrong.length ? this.complaint(wrong[0]) : 'A long wait')
     else this.smileBy((S.handed + (o.flash ? S.flash : 0)) * share, o.flash ? 'A flash order, on time' : 'On time and right')
@@ -270,23 +286,31 @@ export class DayGuests extends DayOrders {
     if (by === 'you') this.thank(o, mood)
   }
   complaint(w) {
-    return {wrong: `${w.got} is not ${w.name}`, short: `No ${w.name} in the bag`, melted: `${w.name}, melted`, extra: `Nobody ordered ${w.name}`}[w.why]
+    return {
+      wrong: `${w.got} is not ${w.name}`,
+      short: `No ${w.name} in the bag`,
+      melted: `${w.name}, melted`,
+      extra: `Nobody ordered ${w.name}`,
+    }[w.why]
   }
   tellTale(o, by, wrong, waited) {
     const w = wrong[0]
     if (w?.why === 'melted') this.remember(6, `${o.guest} ordered ${w.name} and got soup`)
     else if (w?.why === 'wrong') this.remember(6, `${o.guest} asked for ${w.name} and got ${w.got}`)
     else if (w?.why === 'short') this.remember(4, `${o.guest} drove home without ${w.name}`)
-    else if (o.flash && by === 'you' && waited < 30) this.remember(5, `A flash order for ${o.guest}, in the car ${Math.max(1, Math.round(waited))} seconds after they pulled in`)
+    else if (o.flash && by === 'you' && waited < 30)
+      this.remember(5, `A flash order for ${o.guest}, in the car ${Math.max(1, Math.round(waited))} seconds after they pulled in`)
     else if (by === 'you' && PLAN.car.gone - waited < 20) this.remember(5, `${o.guest} had the engine running when you reached the window`)
   }
-  /** Now and then somebody happy has brought you something. */
+  /** Now and then somebody happy has brought you something. The regulars bring their own. */
   thank(o, mood) {
-    if (mood || this.gifts.length >= 2 || this.rng.next() > 0.16) return
-    const g = this.rng.pick(this.giftList.filter(g => !this.gifts.includes(g.id)))
+    const known = REGULARS.find(r => r.name === o.guest)
+    if (mood || this.gifts.length >= 2 || this.rng.next() > (known ? 0.4 : 0.1)) return
+    const had = [...this.week.gifts, ...this.gifts],
+      g = this.rng.pick(GIFTS.filter(g => !had.includes(g.id) && (!known || known.gifts.includes(g.id))))
     if (!g) return
     this.gifts.push(g.id)
-    this.remember(3, `${o.guest} gave you ${g.name}`)
+    this.remember(3, `${o.guest} gave you a present: ${g.name}`)
     this.tell('gift', {from: o.guest, id: g.id, name: g.name})
   }
   /** Whoever is at the window reads the code on the bag. Not everybody does. */
