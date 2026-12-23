@@ -5,9 +5,10 @@ import * as T from 'three'
 import {every} from '../../core/clock.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
-import {star} from './post-office.mjs'
+import {starPlate} from '../../core/star-plate.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', PLUM='#4a3a72'
+import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+const Y=.08, MINT='#5cf0e4', ROSE='#ff5c8a', PLUM='#4a3a72'
 const PAINT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a','#5b7cff']
 const eyes=(b,x,y,z,r=.035,gap=.07)=>{for(const s of [-1,1]){b.cyl(r,.02,x+s*gap,y,z,{c:CREAM,n:9,rx:PI/2});b.cyl(r*.5,.02,x+s*gap*.95,y,z-.012,{c:INK,n:7,rx:PI/2})}}
 // Eight things people leave behind. Each stands on y 0 and is about 30 cm wide.
@@ -19,7 +20,7 @@ const LOST=[
  (b,c)=>{b.cyl(.012,.5,0,.25,0,{c:DIM,n:5});b.lathe([[.03,.0],[.06,.12],[.05,.36],[.01,.44]],0,.03,0,{c,n:8});b.bar([[0,.48,0],[.04,.54,0],[.08,.48,0]],.014,{c:DIM,n:5})},
  (b,c)=>{b.ring(.1,.03,0,.03,0,{c,rx:PI/2,n:14,m:6});b.ring(.085,.03,.02,.08,0,{c:mix(c,'#ffffff',.3),rx:PI/2,n:14,m:6});b.box(.06,.02,.16,.14,.02,-.03,{c,ry:.5})},
  (b,c)=>{b.cyl(.065,.22,0,.11,0,{c,n:10});b.cyl(.045,.05,0,.245,0,{c:CREAM,n:10});b.cyl(.067,.03,0,.15,0,{c:CREAM,n:10})},
- (b,c)=>{b.box(.26,.03,.18,0,.015,0,{c,bevel:.008});b.box(.24,.035,.17,.01,.047,0,{c:CREAM});b.box(.26,.02,.18,0,.075,0,{c,bevel:.008});star(b,.05,0,.1,0,{c:GOLD,rx:-PI/2,d:.01})}]
+ (b,c)=>{b.box(.26,.03,.18,0,.015,0,{c,bevel:.008});b.box(.24,.035,.17,.01,.047,0,{c:CREAM});b.box(.26,.02,.18,0,.075,0,{c,bevel:.008});starPlate(b,.05,0,.1,0,{c:GOLD,rx:-PI/2,d:.01})}]
 function store(b){
  // Shelves on the Calm room's back wall, x 18.1 to 21.7.
  b.at(19.9,Y,2.5,0,()=>{
@@ -30,7 +31,7 @@ function store(b){
  })
  // The back of First aid, x 14.1 to 17.8: boarding with a brass rail, so the whole passage belongs together.
  b.at(16,Y,2.505,0,()=>{for(let i=0;i<9;i++)b.box(.4,2.78,.025,-1.68+i*.42,1.48,0,{c:i%2?DEEP:'#115c66',bevel:.01});b.box(3.8,.08,.07,0,2.9,-.02,{c:GOLD,bevel:.02});b.box(3.8,.12,.05,0,.08,-.02,{c:INK});b.box(3.8,.06,.05,0,.95,-.02,{c:GOLD,bevel:.015})
-   for(let i=0;i<4;i++){const x=-1.7+i*.24;b.box(.2,.28,.012,x,1.7-.05*(i%2),-.03,{c:[CREAM,'#ffd3dc','#c8fff4',WARM][i],rz:.05*sin(i*3)});star(b,.05,x,1.72,-.045,{c:PAINT[i]})}})
+   for(let i=0;i<4;i++){const x=-1.7+i*.24;b.box(.2,.28,.012,x,1.7-.05*(i%2),-.03,{c:[CREAM,'#ffd3dc','#c8fff4',WARM][i],rz:.05*sin(i*3)});starPlate(b,.05,x,1.72,-.045,{c:PAINT[i]})}})
  // End wall, the stair tower at x 22: photographs of the founders over coat hooks, and prams to borrow below.
  b.at(21.8,Y,1.42,-PI/2,()=>{
    b.box(2.0,3.0,.05,0,1.55,-.0,{c:PLUM});b.box(2.04,.07,.09,0,1.42,-.04,{c:GOLD,bevel:.015});b.box(2.04,.1,.08,0,.06,-.03,{c:INK});b.box(2.04,.07,.09,0,3.04,-.04,{c:GOLD,bevel:.015})
@@ -45,10 +46,10 @@ function store(b){
    for(const [i,c] of [[0,'#ff8a3a'],[2,TEAL],[3,ROSE]]){const x=-.8+i*.4;b.lathe([[.2,-.62],[.17,-.4],[.12,-.08],[.03,0]],x,1.4,-.17,{c,n:9,s:[1,1,.55]});b.box(.02,.5,.012,x,1.08,-.27,{c:CREAM})}
    // two folded prams
    for(const [x,c] of [[-.45,'#7a5cff'],[.45,'#2fd6c4']])b.at(x,0,-.32,x<0?.16:-.12,()=>{for(const s of [-1,1])for(const z of [-.12,.12]){b.ring(.085,.024,s*.2,.1,z,{c:INK,ry:PI/2,n:12,m:5});b.cyl(.03,.03,s*.2,.1,z,{c:GOLD,n:7,rz:PI/2})}
-     for(const s of [-1,1])b.bar([[s*.2,.12,-.12],[s*.2,.5,.05],[s*.18,.92,.14],[s*.13,.98,.08]],.016,{c:CREAM,n:5});b.box(.3,.03,.03,0,.98,.08,{c:INK});b.chamfer(.34,.44,.12,0,.46,.02,{c,r:.05,rx:-.25});b.lathe([[.19,0],[.17,.09],[.09,.15],[.01,.17]],0,.66,.0,{c:mix(c,INK,.25),n:10,s:[1,1,.7]});star(b,.07,0,.48,-.07,{c:GOLD,rx:-.25})})
+     for(const s of [-1,1])b.bar([[s*.2,.12,-.12],[s*.2,.5,.05],[s*.18,.92,.14],[s*.13,.98,.08]],.016,{c:CREAM,n:5});b.box(.3,.03,.03,0,.98,.08,{c:INK});b.chamfer(.34,.44,.12,0,.46,.02,{c,r:.05,rx:-.25});b.lathe([[.19,0],[.17,.09],[.09,.15],[.01,.17]],0,.66,.0,{c:mix(c,INK,.25),n:10,s:[1,1,.7]});starPlate(b,.07,0,.48,-.07,{c:GOLD,rx:-.25})})
  })
  // Between the windows on the road side: slim boards with brass lines, so no pillar is bare.
- for(const x of [19.9,21.5])b.at(x,Y,.34,PI,()=>{b.box(.5,2.7,.04,0,1.5,-.02,{c:DEEP,bevel:.015});for(const s of [-1,1])b.box(.03,2.6,.03,s*.22,1.5,-.05,{c:GOLD});star(b,.15,0,2.3,-.06,{c:GOLD});star(b,.1,0,1.9,-.06,{c:MINT});for(let i=0;i<4;i++)b.box(.3,.2,.012,0,1.5-i*.27,-.05,{c:[CREAM,'#ffd3dc','#c8fff4',WARM][i],rz:.05*sin(i*4)});for(let i=0;i<4;i++)b.box(.2,.02,.01,0,1.52-i*.27,-.06,{c:PLUM})})
+ for(const x of [19.9,21.5])b.at(x,Y,.34,PI,()=>{b.box(.5,2.7,.04,0,1.5,-.02,{c:DEEP,bevel:.015});for(const s of [-1,1])b.box(.03,2.6,.03,s*.22,1.5,-.05,{c:GOLD});starPlate(b,.15,0,2.3,-.06,{c:GOLD});starPlate(b,.1,0,1.9,-.06,{c:MINT});for(let i=0;i<4;i++)b.box(.3,.2,.012,0,1.5-i*.27,-.05,{c:[CREAM,'#ffd3dc','#c8fff4',WARM][i],rz:.05*sin(i*4)});for(let i=0;i<4;i++)b.box(.2,.02,.01,0,1.52-i*.27,-.06,{c:PLUM})})
 }
 // ---------- the wall beside the Lagoon gate, x -36.8 to -33.1, facing back into the Sluice
 function sluiceEnd(b){
@@ -64,7 +65,7 @@ function sluiceEnd(b){
    // poster case, right bay, with a lamp of its own; a pipe drips beside it into a bucket
    b.box(1.0,1.5,.07,.72,2.2,-.02,{c:[DIM,BRASS],bevel:.025});b.box(.88,1.38,.02,.72,2.2,-.06,{c:'#241046'});b.box(.88,.36,.015,.72,1.72,-.075,{c:'#3fa02a'})
    b.lathe([[.3,-.3],[.27,-.05],[.33,.14],[.2,.34],[.05,.38]],.72,2.05,-.08,{c:['#5fc01a',GOO],n:10,s:[1,1,.3]});eyes(b,.72,2.2,-.185,.07,.12);b.ball(.09,.72,1.98,-.175,{c:'#3b1230',detail:1,s:[1.3,1,.2]});for(const s of [-1,1])b.box(.03,.05,.012,.72+s*.05,2.03,-.2,{c:CREAM})
-   for(let i=0;i<5;i++)star(b,.045+.02*(i%2),.4+i*.16,2.6+.08*(i%2),-.075,{c:[GOLD,ROSE,MINT][i%3]});b.box(1.0,.07,.2,.72,3.02,-.1,{c:CU,bevel:.02});b.box(.8,.02,.05,.72,2.975,-.15,{c:WARM,glow:true})
+   for(let i=0;i<5;i++)starPlate(b,.045+.02*(i%2),.4+i*.16,2.6+.08*(i%2),-.075,{c:[GOLD,ROSE,MINT][i%3]});b.box(1.0,.07,.2,.72,3.02,-.1,{c:CU,bevel:.02});b.box(.8,.02,.05,.72,2.975,-.15,{c:WARM,glow:true})
    b.bar([[1.5,3.7,-.12],[1.5,2.3,-.12],[1.5,1.95,-.16],[1.42,1.82,-.3]],.075,{c:CU,n:8,seg:10});for(const y of [3.1,2.4])b.cyl(.11,.07,1.5,y,-.12,{c:BRASS,n:8});b.ball(.055,1.41,1.7,-.31,{c:GOO,glow:true,detail:1,s:[1,1.7,1]});b.ball(.035,1.41,1.2,-.31,{c:GOO,glow:true,detail:1,s:[1,1.5,1]})
    b.lathe([[.14,0],[.19,.3],[.2,.31],[.17,.29],[.01,.27]],1.41,0,-.34,{c:['#7d8aa8','#aeb6c2'],n:11});b.cyl(.165,.015,1.41,.275,-.34,{c:GOO,glow:true,n:11})
  })
@@ -75,7 +76,7 @@ const TILE=['#38a398','#46b8aa','#2f938b','#5accba'], WATER=['#2b7f96','#3fa9b4'
 function pegs(b){
  const W=1.36, C=['#5a4596','#6f58b0']
  b.at(31.05,Y,14.87,0,()=>{
-   b.box(W,1.9,.04,0,3.8,0,{c:C});for(const [x,k] of [[-.43,.6],[0,1.0],[.43,.6]]){star(b,.3*k,x,3.95,-.05,{c:x?TEAL:GOLD,d:.04});b.ring(.36*k,.015,x,3.95,-.03,{c:GOLD,n:18,m:4})}
+   b.box(W,1.9,.04,0,3.8,0,{c:C});for(const [x,k] of [[-.43,.6],[0,1.0],[.43,.6]]){starPlate(b,.3*k,x,3.95,-.05,{c:x?TEAL:GOLD,d:.04});b.ring(.36*k,.015,x,3.95,-.03,{c:GOLD,n:18,m:4})}
    b.box(W+.1,.09,.66,0,2.86,-.3,{c:GOLD,bevel:.02});for(const s of [-1,1])b.box(.06,2.8,.58,s*(W/2),1.42,-.29,{c:[DEEP,TEAL]})})
  b.at(31.05,Y,14.29,0,()=>{
    b.box(W,2.8,.04,0,1.42,0,{c:C});b.box(W,.14,.07,0,.07,-.02,{c:INK});for(const y of [1.02,1.88,2.66])b.box(W,.07,.08,0,y,-.03,{c:GOLD,bevel:.015});b.box(W-.12,.025,.04,0,2.75,-.06,{c:WARM,glow:true})

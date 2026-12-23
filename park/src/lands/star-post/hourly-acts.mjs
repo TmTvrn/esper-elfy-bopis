@@ -1,7 +1,6 @@
 // What happens in the front lands when the Turn of the Tide passes: the sorting drum races and parcels rush the tubes, the
 // lockers blink a pattern, the goo face gulps, and the Little Lagoon glows from below. Also the bell and the ribbons at
 // Collect, which answer every finished order. Everything stands still, unseen, until its moment.
-import {LANDS} from '../../style/lands.mjs'
 import * as T from 'three'
 import {builder,solid,lit,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
@@ -10,7 +9,8 @@ import {since} from '../../motion/turn-of-the-tide.mjs'
 import {lift} from '../../motion/detach-parts.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
 import {smoothstep} from '../../core/math.mjs'
-const Y=.08, [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', INK='#1b1633'
+import {INK,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+const Y=.08, MINT='#5cf0e4', ROSE='#ff5c8a'
 const GIFT=['#ff5c8a','#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a']
 
 const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),K=new T.Vector3(),P=new T.Vector3(),none=new T.Matrix4().makeScale(0,0,0)

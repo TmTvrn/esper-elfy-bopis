@@ -1,10 +1,10 @@
 // The care court: fronts for First aid and the Calm room, and the meeting star that everyone can find.
-import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
-import {star} from './post-office.mjs'
+import {starPlate} from '../../core/star-plate.mjs'
 import {ctx} from '../../core/scene-context.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#8ff5d8', WARM='#ffe39a', PEACH='#ffc08a', PLUM='#4a3a72', LILAC='#7a62a8'
+import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+const Y=.08, MINT='#8ff5d8', PEACH='#ffc08a', PLUM='#4a3a72', LILAC='#7a62a8'
 const Z=7.74, H=5.0
 // One front, drawn looking south from the court: x runs west to east, everything stands proud to the north.
 function porthole(b,x,y,r,glow,cloth){
@@ -32,14 +32,14 @@ function front(b,x0,x1,door,A,B,acc,glow,cloth){
  })
  // cornice, frieze of stars, corner posts
  slab(x0-.02,x1+.02,3.92,4.04,.17,.34,{c:GOLD,bevel:.03});slab(x0,x1,4.04,H,.13,.2,{c:mix(A,'#000000',.15)});slab(x0-.02,x1+.02,H-.12,H,.18,.38,{c:DIM,bevel:.03})
- for(let i=0,n=Math.round(w/.62);i<n;i++)star(b,i%2?.15:.21,x0+w*(i+.5)/n,Y+4.46,Z+.25,{c:i%2?acc:GOLD,ry:PI})
+ for(let i=0,n=Math.round(w/.62);i<n;i++)starPlate(b,i%2?.15:.21,x0+w*(i+.5)/n,Y+4.46,Z+.25,{c:i%2?acc:GOLD,ry:PI})
  for(const x of [x0+.09,x1-.09]){b.chamfer(.2,H,.32,x,Y+H/2,Z+.14,{c:[mix(A,'#000000',.2),B],r:.05});for(const y of [.5,1.05,3.98])b.chamfer(.27,.08,.38,x,Y+y,Z+.15,{c:GOLD,r:.02})}
 }
 function rooms(b){
  front(b,13.94,17.9,15.9,DEEP,TEAL,MINT,'#d8fff0','#2f9a8c');front(b,17.9,21.86,19.9,PLUM,LILAC,PEACH,'#ffd9a0','#b06a8c')
  porthole(b,17.32,Y+1.95,.36,'#d8fff0','#2f9a8c');porthole(b,18.48,Y+1.95,.36,'#ffc98a','#a35a86');porthole(b,21.25,Y+1.95,.3,'#ffc98a','#a35a86')
  // first aid drop in a round frame, crescent for the calm room
- b.at(14.52,Y+1.95,Z+.14,PI,()=>{b.cyl(.33,.06,0,0,-.03,{c:CREAM,n:18,rx:PI/2});b.ring(.35,.05,0,0,-.05,{c:GOLD,n:20});const P=[];for(let i=0;i<=14;i++){const a=-PI*.78+PI*1.56*i/14;P.push([.18*sin(a),-.07-.18*cos(a)])}P.push([.04,.15],[0,.25],[-.04,.15]);b.slab(P.reverse(),.05,0,0,-.08,{c:'#17935a',glow:true});star(b,.09,0,-.065,-.112,{c:CREAM,d:.012})})
+ b.at(14.52,Y+1.95,Z+.14,PI,()=>{b.cyl(.33,.06,0,0,-.03,{c:CREAM,n:18,rx:PI/2});b.ring(.35,.05,0,0,-.05,{c:GOLD,n:20});const P=[];for(let i=0;i<=14;i++){const a=-PI*.78+PI*1.56*i/14;P.push([.18*sin(a),-.07-.18*cos(a)])}P.push([.04,.15],[0,.25],[-.04,.15]);b.slab(P.reverse(),.05,0,0,-.08,{c:'#17935a',glow:true});starPlate(b,.09,0,-.065,-.112,{c:CREAM,d:.012})})
  // lamps on brackets beside each door
  for(const [x,c] of [[14.86,MINT],[16.94,MINT],[18.86,PEACH],[20.94,PEACH]]){
    b.bar([[x,Y+2.72,Z+.16],[x,Y+2.86,Z+.36],[x,Y+2.74,Z+.46]],.025,{c:GOLD,n:5});b.lathe([[.03,-.26],[.11,-.14],[.12,.02],[.05,.12]],x,Y+2.55,Z+.46,{c:[mix(c,'#ffffff',.2),'#fff8e6'],n:7,glow:true});b.cyl(.1,.05,x,Y+2.69,Z+.46,{c:GOLD,n:7,r2:.04})}
@@ -64,7 +64,7 @@ function meeting(b){
      b.lathe([[.09,.09],[.05,.3],[.04,2.6],[.07,2.75]],x,0,z,{c:[DIM,GOLD],n:8});for(const y of [.5,1.5,2.5])b.ring(.06,.02,x,y,z,{c:CREAM,rx:PI/2,n:8,m:4})
      b.bar([[x,2.7,z],[x*.9,3.1,z*.9],[x*.4,3.4,z*.4],[0,3.5,0]],.035,{c:GOLD,n:6});b.ball(.07,x,2.86,z,{c:WARM,glow:true})}
    b.ring(1.02,.05,0,2.95,0,{c:GOLD,rx:PI/2,n:28,m:6});b.lathe([[1.0,2.9],[1.04,3.0],[.96,3.02]],0,0,0,{c:TEAL,n:24});for(let i=0;i<16;i++)b.ball(.035,1.05*cos(i*tau/16),2.9,1.05*sin(i*tau/16),{c:WARM,glow:true,detail:0})
-   for(const ry of [0,PI/2])star(b,.62,0,4.05,0,{c:WARM,glow:true,d:.05,ry});star(b,.3,0,4.05,0,{c:'#fffdf0',glow:true,d:.12,ry:PI/4});b.cyl(.03,.5,0,3.62,0,{c:GOLD,n:6});b.ring(.5,.022,0,4.05,0,{c:GOLD,n:24,m:4,ry:PI/4})
+   for(const ry of [0,PI/2])starPlate(b,.62,0,4.05,0,{c:WARM,glow:true,d:.05,ry});starPlate(b,.3,0,4.05,0,{c:'#fffdf0',glow:true,d:.12,ry:PI/4});b.cyl(.03,.5,0,3.62,0,{c:GOLD,n:6});b.ring(.5,.022,0,4.05,0,{c:GOLD,n:24,m:4,ry:PI/4})
  })
 }
 // The way into the Pond baths, between the clock tower and the stair: a water line overhead with lilies hanging down from it,

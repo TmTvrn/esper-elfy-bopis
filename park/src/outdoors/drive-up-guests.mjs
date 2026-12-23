@@ -3,12 +3,12 @@
 import {mix,PI,sin,cos,place} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 import {hero,swarm} from '../lands/loop.mjs'
-import {star} from '../lands/star-post/post-office.mjs'
+import {starPlate} from '../core/star-plate.mjs'
 import {ctx} from '../core/scene-context.mjs'
 const Y=.02, INK='#1b1633', NAVY='#1d3550', BLUE='#4c7ea0', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', WARM='#ffe39a', MINT='#5cf0e4', ROSE='#ff5c8a', ORANGE='#ff8a3a'
 const BAY=['#3fd0c0','#ffb845','#ff7f6e','#6fb6ff'], GIFT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff',ORANGE,'#5b7cff'], W=-PI/2
 const parcel=(b,x,y,z,w,h,d,c,r=CREAM)=>{b.chamfer(w,h,d,x,y+h/2,z,{c:[c,mix(c,'#ffffff',.2)],r:.015});b.box(.035,h+.008,d+.008,x,y+h/2,z,{c:r});b.box(w+.008,h+.008,.035,x,y+h/2,z,{c:r});for(const s of [-1,1])b.ring(.04,.013,x+s*.04,y+h+.025,z,{c:r,n:8,m:4,ry:s*.5})}
-const bag=(b,x,y,z,c)=>{b.chamfer(.26,.32,.17,x,y+.16,z,{c:[c,mix(c,'#ffffff',.3)],r:.02,top:[1.08,1.15]});b.bar([[x-.07,y+.32,z],[x-.05,y+.43,z],[x+.05,y+.43,z],[x+.07,y+.32,z]],.01,{c:CREAM,n:4});star(b,.06,x,y+.17,z-.1,{c:CREAM,d:.012})}
+const bag=(b,x,y,z,c)=>{b.chamfer(.26,.32,.17,x,y+.16,z,{c:[c,mix(c,'#ffffff',.3)],r:.02,top:[1.08,1.15]});b.bar([[x-.07,y+.32,z],[x-.05,y+.43,z],[x+.05,y+.43,z],[x+.07,y+.32,z]],.01,{c:CREAM,n:4});starPlate(b,.06,x,y+.17,z-.1,{c:CREAM,d:.012})}
 // A turned hull that lies along the car: pairs of [radius, place along the car], nose first.
 const hull=(b,P,y,wide,tall,c,n=18)=>b.lathe(P,0,y,0,{c,n,s:[wide,1,tall],rx:-PI/2})
 const pads=(b,x,zs,r,c)=>{for(const s of [-1,1])for(const z of zs){b.lathe([[r*.7,0],[r,.06],[r*.92,.15],[r*.5,.2]],s*x,.2,z,{c:[INK,'#4b4270'],n:14});b.ring(r*.8,.03,s*x,.19,z,{c,glow:true,n:16,m:4,rx:PI/2});b.cyl(r*.6,.015,s*x,.205,z,{c:mix(c,'#ffffff',.4),glow:true,n:12})}}
@@ -41,7 +41,7 @@ function skiff(b){
  b.lathe([[.001,-.9],[.24,-.6],[.32,.2],[.24,.9],[.001,1.0]],0,.36,-.25,{c:[INK,'#4b4270'],n:12,rx:PI/2});b.box(.14,.02,2.6,0,.12,0,{c:MINT,glow:true})
  b.slab([[-.72,0],[.72,0],[.56,.46],[-.56,.46]],.03,0,.84,-1.0,{c:'#9fe0f5',rx:-.5});b.bar([[-.74,.84,-1.0],[-.58,1.26,-.76],[.58,1.26,-.76],[.74,.84,-1.0]],.026,{c:GOLD,n:6,smooth:false})
  b.ring(.17,.02,.36,1.14,-.8,{c:INK,n:14,m:5,rx:.5});b.bar([[-.86,.84,.08],[-.78,1.5,.06],[.78,1.5,.06],[.86,.84,.08]],.04,{c:CREAM,n:7,smooth:false});for(let i=0;i<4;i++){b.lathe([[.05,0],[.085,.07]],-.48+.32*i,1.55,-.02,{c:INK,n:9,rx:PI/2});b.cyl(.07,.02,-.48+.32*i,1.55,-.1,{c:WARM,glow:true,n:10,rx:PI/2})}
- b.at(0,.78,1.84,0,()=>{b.chamfer(1.6,.06,.52,0,-.1,.24,{c:[A,L],r:.02,rx:.35});for(const s of [-1,1])b.bar([[s*.8,.24,-.1],[s*.78,-.16,.42]],.012,{c:GOLD,n:4});star(b,.14,0,-.05,.25,{c:CREAM,rx:-PI/2+.35,d:.02})})
+ b.at(0,.78,1.84,0,()=>{b.chamfer(1.6,.06,.52,0,-.1,.24,{c:[A,L],r:.02,rx:.35});for(const s of [-1,1])b.bar([[s*.8,.24,-.1],[s*.78,-.16,.42]],.012,{c:GOLD,n:4});starPlate(b,.14,0,-.05,.25,{c:CREAM,rx:-PI/2+.35,d:.02})})
  parcel(b,-.4,.85,.78,.62,.52,.62,GIFT[4]);parcel(b,.42,.85,.7,.5,.34,.5,GIFT[2],ROSE);parcel(b,.4,1.2,.72,.34,.26,.34,GIFT[1]);parcel(b,.1,.85,1.4,.46,.24,.36,GIFT[0]);bag(b,.58,.85,1.36,GIFT[3])
  // a long roll strapped across the bar
  b.cyl(.09,1.9,-.62,1.28,.95,{c:['#7a5cff','#b7a4ff'],n:12,rx:PI/2+.14});for(const z of [.4,1.35])b.ring(.095,.02,-.62,1.28+(.95-z)*.14,z,{c:CREAM,n:12,m:4})
@@ -83,7 +83,7 @@ function waiting(b){
  })
  // cushions, a small table and a planter make the bench a place to sit; a lamp marks it from the bays
  b.at(-70.62,0,6.4,W,()=>{for(const [x,c] of [[-.72,'#3fd0c0'],[.76,ROSE]])b.chamfer(.36,.34,.12,x,.72,.03,{c:[c,mix(c,'#ffffff',.3)],r:.05,rx:.25,rz:.08})})
- b.at(-70.55,0,4.72,W,()=>{b.lathe([[.2,0],[.22,.03],[.05,.07],[.04,.5],[.25,.54],[.26,.57],[.001,.58]],0,.01,0,{c:[NAVY,GOLD],n:16});b.lathe([[.04,0],[.05,.02],[.05,.1],[.04,.1]],-.08,.59,-.04,{c:[ROSE,'#ffb0c0'],n:10});b.chamfer(.2,.02,.14,.08,.6,.03,{c:'#5b7cff',r:.005,ry:.4});star(b,.05,.08,.615,.03,{c:WARM,rx:-PI/2,d:.006})})
+ b.at(-70.55,0,4.72,W,()=>{b.lathe([[.2,0],[.22,.03],[.05,.07],[.04,.5],[.25,.54],[.26,.57],[.001,.58]],0,.01,0,{c:[NAVY,GOLD],n:16});b.lathe([[.04,0],[.05,.02],[.05,.1],[.04,.1]],-.08,.59,-.04,{c:[ROSE,'#ffb0c0'],n:10});b.chamfer(.2,.02,.14,.08,.6,.03,{c:'#5b7cff',r:.005,ry:.4});starPlate(b,.05,.08,.615,.03,{c:WARM,rx:-PI/2,d:.006})})
 }
 function wayOut(b){
  // Arch over the way out, the brother of the one at the way in: three arrows run to the road.

@@ -4,7 +4,7 @@ import * as T from 'three'
 import {LANDS} from '../../style/lands.mjs'
 import {builder,solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
-import {star} from '../star-post/post-office.mjs'
+import {starPlate} from '../../core/star-plate.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
@@ -89,7 +89,7 @@ function pictures(b,kind){
  else{b.ball(.036,-.085,.02,-.045,{...q,detail:1,s:[1,1,.4]});b.slab([[-.04,.04],[.07,.03],[.11,-.0],[.07,-.02],[-.04,-.02]],.012,0,0,-.045,q);b.box(.27,.028,.012,0,-.05,-.045,{c:'#8ff5d8',glow:true});for(const s of [-1,1])b.box(.022,.07,.012,s*.11,-.09,-.045,{c:'#8ff5d8',glow:true});b.bar([[.02,.04,-.045],[.05,.1,-.045]],.012,{...q,n:4})}
 }
 function marks(b){
- b.at(33.98,Y+2.66,7.36,PI,()=>pictures(b,'mat'));b.at(33.5,Y+2.7,7.36,PI,()=>star(b,.09,0,0,-.03,{c:SM}));b.at(33.02,Y+2.66,7.36,PI,()=>pictures(b,'sit'))
+ b.at(33.98,Y+2.66,7.36,PI,()=>pictures(b,'mat'));b.at(33.5,Y+2.7,7.36,PI,()=>starPlate(b,.09,0,0,-.03,{c:SM}));b.at(33.02,Y+2.66,7.36,PI,()=>pictures(b,'sit'))
  // Guest care, on the counter front: a toy that comes home, and wheels you can borrow
  const board=w=>{b.chamfer(w,.42,.05,0,0,0,{c:['#0d4a54','#157a80'],r:.03});for(const s of [-1,1])b.box(w+.04,.03,.06,0,s*.21,-.01,{c:SM})}
  b.at(9.42,Y+.6,7.955,PI,()=>{board(1.24)

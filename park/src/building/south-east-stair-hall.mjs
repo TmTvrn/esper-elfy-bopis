@@ -3,7 +3,7 @@
 import {LANDS} from '../style/lands.mjs'
 import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../lands/loop.mjs'
-import {star} from '../lands/star-post/post-office.mjs'
+import {starPlate} from '../core/star-plate.mjs'
 import {ctx} from '../core/scene-context.mjs'
 const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#7dffe0', WARM='#ffd98a', PLUM='#3b2a6a', ROSE='#ff8fb8'
 const X0=35.6, X1=39.88, S=.4, N=8.88
@@ -13,7 +13,7 @@ function wall(b,x,z,a,w,h=5.3,gap=0){   // boarding below, a warm line, stepped 
   const bits=gap?[[-w/2,-gap/2],[gap/2,w/2]]:[[-w/2,w/2]]
   for(const [p,q] of bits){const l=q-p,m=(p+q)/2;b.box(l,1.2,.08,m,.6,0,{c:[DEEP,TEAL]});b.box(l,.09,.13,m,1.22,-.02,{c:GOLD,bevel:.02});b.box(l,.13,.11,m,.065,-.02,{c:INK})
    for(let i=0,n=Math.max(1,Math.round(l/.5));i<n;i++)b.box(.035,1.02,.02,p+l*(i+.5)/n,.68,-.05,{c:i%2?DIM:GOLD})
-   b.box(l,h-1.25,.05,m,1.25+(h-1.25)/2,.01,{c:['#5d4a9e','#7a64bc']});for(let i=0,n=Math.round(l/1.45);i<n;i++){const u=p+l*(i+.5)/n;b.box(.95,2.5,.02,u,3.05,-.02,{c:'#46367f'});b.box(.8,2.34,.02,u,3.05,-.03,{c:'#6b56ac'});star(b,.26,u,3.35,-.05,{c:i%2?GOLD:'#3fa8a0',d:.03});b.bar([[u-.3,2.3,-.045],[u,2.6,-.045],[u+.3,2.3,-.045]],.018,{c:GOLD,n:4,smooth:false})}b.box(l,.1,.14,m,h-.1,-.03,{c:GOLD,bevel:.02});b.box(l-.1,.025,.03,m,h-.2,-.06,{c:WARM,glow:true})}
+   b.box(l,h-1.25,.05,m,1.25+(h-1.25)/2,.01,{c:['#5d4a9e','#7a64bc']});for(let i=0,n=Math.round(l/1.45);i<n;i++){const u=p+l*(i+.5)/n;b.box(.95,2.5,.02,u,3.05,-.02,{c:'#46367f'});b.box(.8,2.34,.02,u,3.05,-.03,{c:'#6b56ac'});starPlate(b,.26,u,3.35,-.05,{c:i%2?GOLD:'#3fa8a0',d:.03});b.bar([[u-.3,2.3,-.045],[u,2.6,-.045],[u+.3,2.3,-.045]],.018,{c:GOLD,n:4,smooth:false})}b.box(l,.1,.14,m,h-.1,-.03,{c:GOLD,bevel:.02});b.box(l-.1,.025,.03,m,h-.2,-.06,{c:WARM,glow:true})}
   if(gap){b.box(gap+.1,h-2.6,.08,0,2.6+(h-2.6)/2,0,{c:PLUM});for(const s of [-1,1])b.box(.12,2.6,.16,s*gap/2,1.3,-.03,{c:GOLD,bevel:.02});b.box(gap+.3,.12,.18,0,2.62,-.03,{c:GOLD,bevel:.02})}
  })
 }
@@ -25,7 +25,7 @@ function floor(b){
  line(b,[[37.75,12.35],[37.75,7.7]],.09,GOLD);for(const s of [-.16,.16])line(b,[[37.75+s,12.35],[37.75+s,7.7]],.03,MINT,.012,true)
  line(b,[[37.75,10.6],[35.62,10.6]],.09,'#ff9cc4');line(b,[[37.75,10.76],[35.62,10.76]],.03,MINT,.012,true)
  line(b,[[37.75,7.7],[38.9,7.3]],.09,GOLD)
- b.cyl(.62,.014,37.75,Y+.014,10.6,{c:DEEP,n:24});b.ring(.6,.022,37.75,Y+.02,10.6,{c:GOLD,rx:PI/2,n:28,m:4});b.at(37.75,Y+.026,10.6,0,()=>star(b,.5,0,0,0,{c:GOLD,rx:-PI/2,d:.012}))
+ b.cyl(.62,.014,37.75,Y+.014,10.6,{c:DEEP,n:24});b.ring(.6,.022,37.75,Y+.02,10.6,{c:GOLD,rx:PI/2,n:28,m:4});b.at(37.75,Y+.026,10.6,0,()=>starPlate(b,.5,0,0,0,{c:GOLD,rx:-PI/2,d:.012}))
  for(let i=0;i<3;i++){b.at(37.75,Y+.022,9.75-i*.32,0,()=>b.slab([[-.16,0],[0,-.14],[.16,0],[0,-.06]],.01,0,0,0,{c:CREAM,rx:PI/2}));b.at(36.85-i*.36,Y+.022,10.6,PI/2,()=>b.slab([[-.16,0],[0,-.14],[.16,0],[0,-.06]],.01,0,0,0,{c:'#ffd3e2',rx:PI/2}))}
 }
 function stairs(b){
@@ -43,7 +43,7 @@ function stairs(b){
  b.at(37.74,Y+4.0,S+.08,PI,()=>{b.cyl(.66,.05,0,0,.0,{c:'#123a6a',n:22,rx:PI/2});b.ring(.68,.09,0,0,-.05,{c:GOLD,n:26,m:6});for(let i=0;i<10;i++)b.ball(.035,.68*cos(i*tau/10),.68*sin(i*tau/10),-.14,{c:CREAM,detail:0})
   for(let k=0;k<3;k++)b.bar([[-.58,-.3-.09*k,-.05-.03*k],[-.25,-.24-.09*k,-.06-.03*k],[.1,-.32-.09*k,-.06-.03*k],[.55,-.26-.09*k,-.05-.03*k]],.045,{c:['#2fa7b4','#2a8d9c','#1f6f86'][k],n:5})
   b.slab([[-.3,-.05],[.3,-.05],[.2,-.22],[-.18,-.22]],.14,0,-.02,-.1,{c:['#a4552f','#c9784a']});b.bar([[.02,-.06,-.1],[.02,.42,-.1]],.016,{c:DIM,n:5});b.slab([[.05,.38],[.05,0],[.3,.02]],.015,0,0,-.1,{c:ROSE});b.slab([[-.01,.32],[-.01,.02],[-.2,.04]],.015,0,0,-.1,{c:CREAM})
-  b.ball(.06,-.1,.03,-.18,{c:'#5cc07a',detail:1});b.cyl(.02,.01,-.1,.05,-.24,{c:CREAM,n:8,rx:PI/2});b.cyl(.01,.01,-.1,.05,-.248,{c:INK,n:6,rx:PI/2});b.ball(.035,.24,.02,-.15,{c:WARM,glow:true,detail:1});for(const [u,y] of [[-.4,.35],[.38,.4],[-.1,.52],[.45,.1]])star(b,.05,u,y,-.05,{c:CREAM,glow:true})})
+  b.ball(.06,-.1,.03,-.18,{c:'#5cc07a',detail:1});b.cyl(.02,.01,-.1,.05,-.24,{c:CREAM,n:8,rx:PI/2});b.cyl(.01,.01,-.1,.05,-.248,{c:INK,n:6,rx:PI/2});b.ball(.035,.24,.02,-.15,{c:WARM,glow:true,detail:1});for(const [u,y] of [[-.4,.35],[.38,.4],[-.1,.52],[.45,.1]])starPlate(b,.05,u,y,-.05,{c:CREAM,glow:true})})
  b.box(.9,.4,.32,37.74,Y+2.9,S+.22,{c:[DEEP,TEAL],bevel:.02});b.box(1,.06,.4,37.74,Y+3.12,S+.24,{c:GOLD,bevel:.02});b.box(.26,.05,.18,37.55,Y+3.17,S+.26,{c:ROSE,ry:.3});b.lathe([[.045,0],[.05,.09],[.03,.1]],37.98,Y+3.15,S+.26,{c:MINT,n:8})
 }
 function shell(b){wall(b,X0,(N+S)/2,PI/2,N-S);wall(b,X1,(N+S)/2,-PI/2,N-S);wall(b,(X0+X1)/2,S,PI,X1-X0);wall(b,(X0+X1)/2,N,0,X1-X0,5.3,2.2)}

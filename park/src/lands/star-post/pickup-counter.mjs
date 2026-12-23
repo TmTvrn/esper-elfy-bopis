@@ -1,12 +1,12 @@
 // The Pickup counter, seen by a guest: a rail and a number to wait by, a bench, a table to try things on, a low ledge for
 // small guests, a bell to call with; on top the card, stickers and ribbon; behind it an alcove for each size of order.
 // Also the seat corner by the door arch, and the picture on the back of the first toy shelf.
-import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
-import {star} from './post-office.mjs'
+import {starPlate} from '../../core/star-plate.mjs'
 import {ctx} from '../../core/scene-context.mjs'
-const Y=.08, INK='#1b1633', TEAL='#157a80', DEEP='#0d4a54', [GOLD,DIM]=LANDS.star.metal, CREAM='#fff2d4', MINT='#5cf0e4', WARM='#ffe39a', ROSE='#ff5c8a', PLUM='#4a3a72'
+import {INK,TEAL,DEEP,CREAM,WARM,GOLD,DIM} from './palette.mjs'
+const Y=.08, MINT='#5cf0e4', ROSE='#ff5c8a', PLUM='#4a3a72'
 const GIFT=[ROSE,'#ffcf3a','#2fd6c4','#7a5cff','#ff8a3a','#5b7cff']
 // A parcel standing on y, with ribbon and bow.
 const parcel=(b,x,y,z,w,h,d,c,r=CREAM)=>{b.box(w,h,d,x,y+h/2,z,{c,bevel:.015});b.box(.035,h+.008,d+.008,x,y+h/2,z,{c:r});b.box(w+.008,h+.008,.035,x,y+h/2,z,{c:r});for(const s of [-1,1])b.ring(.04,.013,x+s*.04,y+h+.025,z,{c:r,n:8,m:4,ry:s*.5})}
@@ -14,7 +14,7 @@ function rail(b){
  // Lane rail between SCAN (north) and COLLECT (south), with the number board on its near end.
  const z=3.45
  for(const x of [5.55,6.35,7.15]){b.lathe([[.15,0],[.15,.03],[.05,.07],[.035,.9],[.06,.94]],x,Y,z,{c:[DIM,GOLD],n:10});b.ball(.055,x,Y+.99,z,{c:CREAM,detail:1})}
- for(const y of [.5,.86])b.bar([[5.55,Y+y,z],[6.35,Y+y,z],[7.15,Y+y,z]],.026,{c:y>.6?GOLD:TEAL,n:6,smooth:false});for(const x of [5.95,6.75]){star(b,.13,x,Y+.68,z,{c:MINT,d:.03});b.ring(.15,.012,x,Y+.68,z,{c:GOLD,n:14,m:4})}
+ for(const y of [.5,.86])b.bar([[5.55,Y+y,z],[6.35,Y+y,z],[7.15,Y+y,z]],.026,{c:y>.6?GOLD:TEAL,n:6,smooth:false});for(const x of [5.95,6.75]){starPlate(b,.13,x,Y+.68,z,{c:MINT,d:.03});b.ring(.15,.012,x,Y+.68,z,{c:GOLD,n:14,m:4})}
  b.cyl(.03,.75,5.55,Y+1.27,z,{c:GOLD,n:7})
  b.at(5.55,Y+1.98,z,0,()=>{b.chamfer(.18,.72,1.02,0,0,0,{c:[DEEP,TEAL],r:.04});for(const s of [-1,1]){b.box(.02,.6,.9,s*.09,0,0,{c:'#17122e'});b.box(.025,.02,.86,s*.095,.02,0,{c:MINT,glow:true})}b.box(.2,.05,1.08,0,.37,0,{c:GOLD,bevel:.015});b.box(.2,.05,1.08,0,-.37,0,{c:GOLD,bevel:.015})})
  // Feet on the floor show where to stand, one spot to a party.
@@ -24,15 +24,15 @@ function counter(b){
  const top=Y+1.06
  b.at(8.4,Y,3.55,-PI/2,()=>{   // low ledge with a step, for small guests and for wheelchairs
    b.chamfer(1.05,.07,.36,0,.66,-.18,{c:GOLD,r:.02});b.chamfer(.98,.03,.31,0,.705,-.18,{c:'#3b2554',r:.01});for(const s of [-1,1])b.bar([[s*.44,.62,-.3],[s*.44,.42,-.12],[s*.44,.4,-.02]],.022,{c:DIM,n:5})
-   b.lathe([[.055,0],[.055,.015],[.045,.05],[.014,.065]],.33,.72,-.2,{c:GOLD,n:10});b.ball(.013,.33,.795,-.2,{c:CREAM,detail:0});b.box(.2,.012,.14,-.05,.725,-.18,{c:'#123a5e',glow:true});star(b,.07,-.36,.76,-.18,{c:WARM,glow:true})
+   b.lathe([[.055,0],[.055,.015],[.045,.05],[.014,.065]],.33,.72,-.2,{c:GOLD,n:10});b.ball(.013,.33,.795,-.2,{c:CREAM,detail:0});b.box(.2,.012,.14,-.05,.725,-.18,{c:'#123a5e',glow:true});starPlate(b,.07,-.36,.76,-.18,{c:WARM,glow:true})
  })
  b.at(8.72,top,4.95,-PI/2,()=>{   // call bell on a tile, a pen in its stand
    b.chamfer(.2,.02,.2,0,.01,0,{c:TEAL,r:.006});b.lathe([[.08,0],[.082,.015],[.07,.06],[.03,.085],[.012,.088]],0,.02,0,{c:['#c98b3a','#ffe08a'],n:14});b.ball(.017,0,.118,0,{c:CREAM,detail:1})
    b.lathe([[.035,0],[.03,.03],[.012,.04]],.24,0,.02,{c:DIM,n:8});b.bar([[.24,.04,.02],[.27,.2,.06]],.009,{c:ROSE,n:5})
  })
  b.at(8.76,top,3.05,-PI/2,()=>{   // thank-you cards, one opened, and a roll of star stickers
-   for(let i=0;i<5;i++)b.box(.17,.006,.12,.0,.006+.007*i,0,{c:i%2?CREAM:'#ffd3dc',ry:.04*(i-2)});b.box(.16,.13,.008,-.24,.075,-.01,{c:'#ffd3dc',rx:-.2});b.box(.16,.13,.008,-.24,.075,.05,{c:CREAM,rx:.2});star(b,.045,-.24,.08,-.03,{c:ROSE,rx:-.2,d:.01})
-   b.at(.27,.1,.02,.3,()=>{b.ring(.07,.028,0,0,0,{c:CREAM,n:18,m:6});b.box(.2,.015,.1,0,-.09,0,{c:DIM});for(const s of [-1,1])b.box(.015,.12,.05,s*.0,-.03,s*.05,{c:GOLD});b.box(.055,.003,.24,0,-.075,-.17,{c:CREAM});for(let i=0;i<4;i++)b.at(0,-.071,-.09-.055*i,0,()=>star(b,.022,0,0,0,{c:GIFT[i],rx:-PI/2,d:.004}))})
+   for(let i=0;i<5;i++)b.box(.17,.006,.12,.0,.006+.007*i,0,{c:i%2?CREAM:'#ffd3dc',ry:.04*(i-2)});b.box(.16,.13,.008,-.24,.075,-.01,{c:'#ffd3dc',rx:-.2});b.box(.16,.13,.008,-.24,.075,.05,{c:CREAM,rx:.2});starPlate(b,.045,-.24,.08,-.03,{c:ROSE,rx:-.2,d:.01})
+   b.at(.27,.1,.02,.3,()=>{b.ring(.07,.028,0,0,0,{c:CREAM,n:18,m:6});b.box(.2,.015,.1,0,-.09,0,{c:DIM});for(const s of [-1,1])b.box(.015,.12,.05,s*.0,-.03,s*.05,{c:GOLD});b.box(.055,.003,.24,0,-.075,-.17,{c:CREAM});for(let i=0;i<4;i++)b.at(0,-.071,-.09-.055*i,0,()=>starPlate(b,.022,0,0,0,{c:GIFT[i],rx:-PI/2,d:.004}))})
  })
  // Ribbon spools on a brass rod at the south end, with tails that hang over the crew side.
  b.at(8.9,top,1.72,-PI/2,()=>{for(const s of [-1,1]){b.box(.035,.42,.12,s*.4,.21,0,{c:GOLD,bevel:.01});b.ball(.03,s*.4,.44,0,{c:CREAM,detail:0})}b.cyl(.014,.84,0,.3,0,{c:DIM,n:6,rz:PI/2})
@@ -46,7 +46,7 @@ function alcoves(b){
   
    for(let i=0;i<4;i++){const x=-1.515+i*1.01,P=[[-.455,0]];for(let k=0;k<=10;k++){const a=PI*k/10;P.push([-.455*cos(a),.0-.3+.3*sin(a)])}P.push([.455,0]);b.slab(P,.06,x,3.52,-.28,{c:[GOLD,DIM]});b.cyl(.13,.03,x,2.16,-.355,{c:CREAM,n:16,rx:PI/2})}
    // S, M, L, XL
-   for(let j=0;j<3;j++)b.box(.4-.03*j,.03,.28,-1.6+.05*j,2.215+.032*j,-.02,{c:GIFT[j]});b.box(.24,.17,.012,-1.34,2.31,-.1,{c:CREAM,rx:-.2});star(b,.04,-1.34,2.32,-.115,{c:ROSE,rx:-.2,d:.01});b.box(.9,.03,.5,-1.515,2.7,.02,{c:DIM});for(let i=0;i<4;i++)parcel(b,-1.83+i*.21,2.715,-.02,.15,.1+.03*(i%2),.15,GIFT[(i+2)%6])
+   for(let j=0;j<3;j++)b.box(.4-.03*j,.03,.28,-1.6+.05*j,2.215+.032*j,-.02,{c:GIFT[j]});b.box(.24,.17,.012,-1.34,2.31,-.1,{c:CREAM,rx:-.2});starPlate(b,.04,-1.34,2.32,-.115,{c:ROSE,rx:-.2,d:.01});b.box(.9,.03,.5,-1.515,2.7,.02,{c:DIM});for(let i=0;i<4;i++)parcel(b,-1.83+i*.21,2.715,-.02,.15,.1+.03*(i%2),.15,GIFT[(i+2)%6])
    parcel(b,-.72,2.2,0,.36,.26,.3,GIFT[2]);parcel(b,-.3,2.2,.02,.3,.36,.3,GIFT[0]);parcel(b,-.7,2.46,.01,.28,.2,.26,GIFT[1],ROSE)
    parcel(b,.5,2.2,0,.68,.56,.42,GIFT[3],'#ffcf3a');parcel(b,.42,2.76,0,.36,.18,.3,GIFT[4])
    // XL: a rocking shell-snail with a tag, too big for any box
@@ -71,14 +71,14 @@ function corner(b){
    b.at(-.36,.45,-.012,0,()=>{
    b.box(2.1,1.6,.05,0,2.5,-.04,{c:GOLD,bevel:.02});b.box(1.96,1.46,.02,0,2.5,-.075,{c:'#43256e'});b.box(1.96,.5,.012,0,2.35,-.086,{c:'#b8457e'});b.box(1.96,.3,.012,0,2.2,-.09,{c:'#ff8a5a'})
    b.cyl(.27,.012,.42,2.36,-.095,{c:WARM,glow:true,n:20,rx:PI/2});for(const [x,y,r,c] of [[-.62,2.0,.42,'#5a3a8a'],[.1,1.96,.36,'#4a2f7a'],[.68,1.98,.36,'#5a3a8a']])b.slab([[-r,-.2],[-r*.55,r*.35],[-.02,r*.6],[r*.5,r*.3],[r,-.2]],.015,x,y+.0,-.105,{c});b.box(1.96,.24,.015,0,1.89,-.115,{c:DEEP})
-   b.slab([[-.16,-.12],[-.02,.12],[.04,.12],[.3,-.12]],.012,.05,1.89,-.125,{c:'#ffd98a'});for(let i=0;i<9;i++)star(b,.03+.012*(i%3),-.85+i*.21,2.86+.12*sin(i*2.3)+.06,-.09,{c:CREAM,glow:i%2===0,d:.008})
+   b.slab([[-.16,-.12],[-.02,.12],[.04,.12],[.3,-.12]],.012,.05,1.89,-.125,{c:'#ffd98a'});for(let i=0;i<9;i++)starPlate(b,.03+.012*(i%3),-.85+i*.21,2.86+.12*sin(i*2.3)+.06,-.09,{c:CREAM,glow:i%2===0,d:.008})
    for(const [x,h,c] of [[-.44,.42,'#2fd6c4'],[-.2,.28,'#ffcf3a']]){b.lathe([[.11*h/.4,0],[.08*h/.4,h*.5],[.03,h*.66]],x,1.82,-.14,{c,n:8,s:[1,1,.4]});b.ball(.075*h/.4,x,1.82+h*.78,-.14,{c:mix(c,'#ffffff',.2),detail:1,s:[1,1,.5]})}b.box(.12,.09,.05,-.32,2.0,-.17,{c:ROSE});b.box(.02,.095,.052,-.32,2.0,-.17,{c:CREAM})},.82)
    {const s=-1;b.bar([[s*1.2,2.9,0],[s*1.2,3.0,-.2],[s*1.2,2.86,-.26]],.018,{c:GOLD,n:5});b.ball(.1,s*1.2,2.74,-.26,{c:WARM,glow:true,detail:1,s:[1,1.3,1]});b.lathe([[.15,2.76],[.13,2.85],[.05,2.92]],s*1.2,0,-.26,{c:[DIM,GOLD],n:10})}
  })
  // the inner face of the door arch: brass seams, a run of stars and small lamps, clear of the hull above
  const Z=.985,at=(a,w)=>[(4.45+w)*cos(a),.45+(3.98+w)*sin(a)]
  for(const s of [1,-1]){for(const w of [-.12,.62])b.bar(Array.from({length:14},(_,i)=>{const [x,y]=at(.05+i*.075,w);return [s*x,y,Z]}),.032,{c:GOLD,n:5,smooth:false})
-  for(let i=0;i<7;i++){const [x,y]=at(.14+i*.14,.25);if(i%2)b.ball(.07,s*x,y,Z,{c:WARM,glow:true,detail:1,s:[1,1,.6]});else{star(b,.2,s*x,y,Z,{c:[MINT,ROSE,'#ffcf3a',MINT][i/2],d:.04,rz:0});b.ball(.035,s*x,y,Z+.03,{c:CREAM,detail:0})}}}
+  for(let i=0;i<7;i++){const [x,y]=at(.14+i*.14,.25);if(i%2)b.ball(.07,s*x,y,Z,{c:WARM,glow:true,detail:1,s:[1,1,.6]});else{starPlate(b,.2,s*x,y,Z,{c:[MINT,ROSE,'#ffcf3a',MINT][i/2],d:.04,rz:0});b.ball(.035,s*x,y,Z+.03,{c:CREAM,detail:0})}}}
 }
 // The hand-wash stand by the door shows its back to everyone who comes in: scales, a drop and two hands' worth of bubbles.
 function washback(b){
@@ -91,7 +91,7 @@ function washback(b){
 function fleet(b){
  b.at(-7.1,Y,3.92,PI/2,()=>{   // faces east; local x runs south to north
    const W=4.86,H=2.5;b.box(W,H,.05,0,H/2,.0,{c:'#2c1f5c'});b.box(W,.7,.02,0,1.15,-.03,{c:'#8a3f86'});b.box(W,.4,.02,0,.98,-.04,{c:'#ff8f6a'});b.box(W+.08,.12,.14,0,H,-.01,{c:GOLD,bevel:.03});b.box(W+.06,.1,.12,0,.05,-.02,{c:INK});for(const s of [-1,1])b.box(.1,H,.14,s*W/2,H/2,-.01,{c:GOLD,bevel:.03});b.box(W-.3,.026,.05,0,H-.12,-.06,{c:WARM,glow:true})
-   b.cyl(.34,.02,1.5,1.62,-.045,{c:'#fff0b8',glow:true,n:22,rx:PI/2});b.ring(.42,.014,1.5,1.62,-.05,{c:GOLD,n:26,m:4});for(let i=0;i<22;i++)star(b,.025+.02*(i%3),-2.2+i*.205,1.75+.42*((i*7)%10)/10,-.04,{c:CREAM,d:.01,glow:i%3===0})
+   b.cyl(.34,.02,1.5,1.62,-.045,{c:'#fff0b8',glow:true,n:22,rx:PI/2});b.ring(.42,.014,1.5,1.62,-.05,{c:GOLD,n:26,m:4});for(let i=0;i<22;i++)starPlate(b,.025+.02*(i%3),-2.2+i*.205,1.75+.42*((i*7)%10)/10,-.04,{c:CREAM,d:.01,glow:i%3===0})
    for(let k=0;k<4;k++){const P=[];for(let i=0;i<=24;i++){const u=-W/2+.08+(W-.16)*i/24;P.push([u,.82-k*.2+.05*sin(u*3.2+k*1.7)])}b.slab([...P,[W/2-.08,.1],[-W/2+.08,.1]],.03,0,0,-.05-.03*k,{c:['#2fa7b4','#2389a0','#1c6f8c','#175a78'][k]});b.bar(P.map(([x,y])=>[x,y,-.07-.03*k]),.014,{c:'#b8fff0',n:4,smooth:false,glow:k===0})}
    // five boats go out; the sixth keeps her lantern lit at the quay
    for(let i=0;i<6;i++){const last=i===5,x=last?1.95:-2.0+i*.74,y=last?.74:.86+.04*sin(i*2),s=last?1.15:.62+.07*i,c=['#ff5c8a','#ffcf3a','#2fd6c4','#ff8a3a','#b88aff','#b9633a'][i]
