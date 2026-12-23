@@ -7,6 +7,7 @@ import {LevelNav, Routes} from './routes.mjs'
 import {mend} from './missing-doors.mjs'
 import {edgeDistance, insidePolygon} from '../../core/polygon.mjs'
 import {breakables} from '../crash/breakables.mjs'
+import {claimOverhang} from '../crash/overhang.mjs'
 import {rideLines} from '../ways/plain.mjs'
 export const RAMP = {rise: 0.6, run: 9.2, flat: 0.925, r0: 11.1, r1: 13.9, mid: 12.5, arc: 11.2, start: (-70 * Math.PI) / 180, span: 6}
 const SIDES = {n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0]}
@@ -113,10 +114,10 @@ export function buildWorld({layout: D, stock, products, spots, burn, sizes = {}}
     grids[l] = g
   }
   // Real props come from the drawn scene. Work out first where the jobs are, so sealed ones can be opened up.
-  const openings = []
+  const openings = [],
+    plain = {}
   if (burn) {
-    const wish = buildWorld({layout: D, stock, products, spots, sizes}),
-      plain = {}
+    const wish = buildWorld({layout: D, stock, products, spots, sizes})
     for (const [l, g] of Object.entries(grids)) plain[l] = g.open.slice()
     burn(grids)
     for (const [l, g] of Object.entries(grids)) {
@@ -480,11 +481,13 @@ export function buildWorld({layout: D, stock, products, spots, burn, sizes = {}}
           temp: 'ambient',
         })
     }
+  const falling = breakables({layout: D, stock})
+  if (burn) claimOverhang(falling, grids, plain)
   const world = {
     lane,
     levels: D.levels,
     grids,
-    breakables: breakables({layout: D, stock}),
+    breakables: falling,
     /** The lines to ride, laid out the first time somebody rides. */
     get lines() {
       return rideLines(D, world)

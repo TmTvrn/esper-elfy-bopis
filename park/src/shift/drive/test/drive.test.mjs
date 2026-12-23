@@ -7,12 +7,23 @@ import {createDriver} from '../index.mjs'
 import {createHall, newcomer, LINES} from '../hall.mjs'
 
 const STEP = 1 / 60
-function drive({start = [5, 5, 0], seconds, input, vehicle = 'cart', load = 0, world = createHall([]), lines = null, bodies, damage}) {
+function drive({
+  start = [5, 5, 0],
+  seconds,
+  input,
+  vehicle = 'cart',
+  load = 0,
+  world = createHall([]),
+  lines = null,
+  bodies,
+  solids,
+  damage,
+}) {
   const me = newcomer(...start),
     driver = createDriver(world),
     out = {me, contacts: [], news: [], fastest: 0}
   for (let i = 0; i < seconds * 60; i++) {
-    const c = driver.step(me, {yaw: me.yaw, ...input(i / 60, me)}, STEP, {vehicle, load, lines, bodies, damage})
+    const c = driver.step(me, {yaw: me.yaw, ...input(i / 60, me)}, STEP, {vehicle, load, lines, bodies, solids, damage})
     out.contacts.push(...c)
     out.news.push(...driver.news())
     out.fastest = Math.max(out.fastest, me.ride.speed)
@@ -72,6 +83,41 @@ test('people are hit once, and something that tips lets you through', () => {
 })
 
 const park = parkWorld()
+test('a parked car is solid for feet and for every vehicle, and a moving one pushes you ahead of it', () => {
+  const car = {id: 'car1', what: 'car', x: 30, z: 20, hx: 1, hz: 2, yaw: 0.6, vx: 0, vz: 0}
+  const inside = ({x, z}, m = 0) => {
+    const s = Math.sin(car.yaw),
+      c = Math.cos(car.yaw)
+    return Math.abs((x - car.x) * c - (z - car.z) * s) < car.hx + m && Math.abs((x - car.x) * s + (z - car.z) * c) < car.hz + m
+  }
+  for (const vehicle of ['foot', 'cart', 'scooter', 'board', 'radbug'])
+    for (const from of [-2, -0.5, 0.3, 1.8]) {
+      let touched = 0,
+        worst = false
+      const box = {...car, touched: () => touched++}
+      const {contacts} = drive({
+        start: [30 + from, 11, 0],
+        seconds: 5,
+        vehicle,
+        solids: () => [box],
+        input: (t, me) => ((worst ||= inside(me)), {...flat, x: t > 3 ? 0.5 : 0}),
+      })
+      assert.ok(!worst, vehicle + ' ends up in the car')
+      const told = contacts.filter(c => c.what === 'car').length // the far wall of the hall is another matter
+      assert.ok(told < 6 && told === touched, vehicle + ' ' + told)
+      if (!from || from === 0.3) assert.ok(touched, vehicle)
+    }
+  const rolling = {id: 'car2', what: 'car', x: 30, z: 10, hx: 1, hz: 2, yaw: 0, vx: 0, vz: 3}
+  const {me, contacts} = drive({
+    start: [30.2, 16, 0],
+    seconds: 4,
+    vehicle: 'foot',
+    solids: () => [rolling],
+    input: () => ((rolling.z += 3 / 60), {}),
+  })
+  assert.ok(me.z > rolling.z + 2.1, 'pushed along')
+  assert.ok(contacts.length && contacts[0].speed > 2)
+})
 test('a wild rider in the park is never inside a wall, never stuck, and does the same thing twice', () => {
   const run = (vehicle, seed) => {
     const rng = makeRng(seed),

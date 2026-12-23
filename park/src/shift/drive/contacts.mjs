@@ -20,7 +20,7 @@ export function createContacts(floors, tell) {
       straight = Math.max(0, -(s * hit.nx + c * hit.nz)),
       into = Math.max(hit.speed || 0, straight)
     if (into > 0.6 && (free > WALLS.again || into > last * 1.7 + 1)) {
-      const thing = floors.thing(me.l, hit.x - hit.nx * 0.1, hit.z - hit.nz * 0.1),
+      const thing = hit.thing || floors.thing(me.l, hit.x - hit.nx * 0.1, hit.z - hit.nz * 0.1),
         at = turn(ride.heading, Math.atan2(hit.x - me.x, hit.z - me.z))
       list.push({what: thing?.what || 'wall', id: thing?.id ?? null, l: me.l, x: hit.x, z: hit.z, nx: hit.nx, nz: hit.nz, speed: into, at})
       last = into
@@ -101,10 +101,56 @@ export function createContacts(floors, tell) {
       }
     }
   }
+  /**
+   * Boxes that move or are parked, such as guests' cars: {id, what, x, z, hx, hz, yaw, vx, vz, touched?(speed)}. They push you out,
+   * also when it is they who drive into you. Walls count for more: squeezed between the two, you stay on your side of the wall.
+   */
+  function solids(me, boxes, grid, list) {
+    const near = me.ramp ? null : boxes?.(me.l, me.x, me.z, 5)
+    if (!near?.length) return
+    const ride = me.ride,
+      circles = VEHICLES[ride.vehicle]?.body || [[0, 0.25]]
+    for (const b of near) {
+      let deepest = 0,
+        hit = null
+      for (let n = 0; n < 2; n++)
+        for (const [ahead, r] of circles) {
+          const x = me.x + Math.sin(ride.heading) * ahead,
+            z = me.z + Math.cos(ride.heading) * ahead,
+            q = outOf(b, x, z, r)
+          if (!q) continue
+          const pose = {x: me.x + q.nx * q.deep, z: me.z + q.nz * q.deep, heading: ride.heading}
+          if (fit(grid, pose, circles) !== false && Math.hypot(pose.x - me.x, pose.z - me.z) < q.deep + 0.12) {
+            me.x = pose.x
+            me.z = pose.z
+          }
+          if (q.deep > deepest) {
+            deepest = q.deep
+            hit = {nx: q.nx, nz: q.nz, x: x - q.nx * (r - q.deep), z: z - q.nz * (r - q.deep)}
+          }
+        }
+      if (!hit) continue
+      const speed = Math.max(0, -((me.vx - (b.vx || 0)) * hit.nx + (me.vz - (b.vz || 0)) * hit.nz)),
+        told = list.length
+      if (ride.on) wall(me, {...hit, speed, thing: {what: b.what || 'car', id: b.id, tips: Infinity}}, list)
+      else {
+        if (speed > 1.1 && now - (met.get(b.id) ?? -9) >= PEOPLE.again) {
+          met.set(b.id, now)
+          const at = turn(ride.heading, Math.atan2(hit.x - me.x, hit.z - me.z))
+          list.push({what: b.what || 'car', id: b.id, l: me.l, ...hit, speed, at})
+        }
+        const into = Math.min(0, me.vx * hit.nx + me.vz * hit.nz)
+        me.vx -= hit.nx * into
+        me.vz -= hit.nz * into
+      }
+      if (list.length > told) b.touched?.(speed)
+    }
+  }
   return {
     knock,
     wall,
     people,
+    solids,
     tick(dt) {
       now += dt
       free += dt
@@ -116,4 +162,30 @@ export function createContacts(floors, tell) {
       knock[0] = knock[1] = 0
     },
   }
+}
+
+/** How a circle gets out of a box: the way, and how far; null when they do not touch. The box's front looks along its yaw. */
+function outOf(b, x, z, r) {
+  const s = Math.sin(b.yaw || 0),
+    c = Math.cos(b.yaw || 0),
+    side = (x - b.x) * c - (z - b.z) * s,
+    front = (x - b.x) * s + (z - b.z) * c,
+    cs = clamp(side, -b.hx, b.hx),
+    cf = clamp(front, -b.hz, b.hz)
+  let ns = side - cs,
+    nf = front - cf,
+    deep = r - Math.hypot(ns, nf)
+  if (deep <= 0) return null
+  if (!ns && !nf) {
+    // The middle is already inside: out by the nearest face.
+    const byside = b.hx - Math.abs(side),
+      byfront = b.hz - Math.abs(front)
+    if (byside < byfront) ns = Math.sign(side) || 1
+    else nf = Math.sign(front) || 1
+    deep = r + Math.min(byside, byfront)
+  }
+  const d = Math.hypot(ns, nf)
+  ns /= d
+  nf /= d
+  return {nx: ns * c + nf * s, nz: -ns * s + nf * c, deep}
 }
