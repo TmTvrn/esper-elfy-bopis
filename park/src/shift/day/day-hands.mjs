@@ -44,7 +44,7 @@ export class DayHands extends DayTrouble {
       if (bag) return {verb: 'Take the bag', text: `${bag.code}, bay ${bag.bay.tag} is waiting`, then: () => this.takeBag(bag)}
     }
     const shelf = world.of('stage').find(s => at(s, 1.9) && this.bagsOn(s.temp).length)
-    const myCart = !cart.held && near(me, cart.l, [cart.x, cart.z], 1.7) && {verb: 'Take the cart', text: '', then: () => this.grab()}
+    const myCart = !cart.held && near(me, cart.l, [cart.x, cart.z], 2.2) && {verb: 'Take the cart', text: '', then: () => this.grab()}
     // A bag nobody is here for does not come between you and the cart you parked beside its shelf.
     if (shelf && myCart && !this.bagsOn(shelf.temp).some(o => o.car?.state === 'in' && !o.car.who)) return myCart
     if (shelf) return {verb: 'Take a bag', text: `from ${shelf.temp}`, then: () => this.whichBag(shelf.temp)}
