@@ -27,9 +27,10 @@ test('every cue an event asks for exists', () => {
     {kind: 'arrived'},
     {kind: 'runner', state: 'back'},
     {kind: 'sorry'},
-    {kind: 'handed', mood: 0, wrong: []},
     {kind: 'lost'},
-    {kind: 'gift'},
+    {kind: 'message', from: 'juno', text: 'Hi'},
+    {kind: 'phase', id: 'rush'},
+    {kind: 'play', cue: 'peg'},
     {kind: 'vehicle', id: 'cart'},
     {kind: 'tier', tier: 2},
     {kind: 'boost', power: 1},
@@ -52,6 +53,8 @@ test('every cue an event asks for exists', () => {
     assert.ok(cues.length, `nothing for ${e.kind}`)
     for (const [name] of cues) assert.equal(typeof RECIPES[name], 'function', `${e.kind} asks for ${name}`)
   }
+  // the window is the guests' own to sound: they keep a hush before the face
+  assert.deepEqual(cuesFor({kind: 'handed', mood: 0, wrong: []}), [])
   assert.deepEqual(cuesFor({kind: 'hit', force: 'brush', contact: {what: 'wall', speed: 0.3}}), [])
 })
 

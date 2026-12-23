@@ -54,9 +54,11 @@ export const TROUBLE = {
     for (let i = 0; i < 6; i++) knock(ac, out, t + 0.56 + dice() * 0.18, 150 * jit(0.7), 0.14)
     return t + 1
   },
-  land(ac, out, t, {size = 'M'}) {
-    const f = {S: 240, M: 165, L: 105}[size] || 165
-    return knock(ac, out, t, f * jit(0.25), size === 'L' ? 0.4 : size === 'S' ? 0.22 : 0.3, size === 'L' ? 0.16 : 0.1)
+  // speed, when given, says how hard it came down
+  land(ac, out, t, {size = 'M', speed = 4}) {
+    const f = {S: 240, M: 165, L: 105}[size] || 165,
+      hard = Math.max(0.35, Math.min(1.25, speed / 4))
+    return knock(ac, out, t, f * jit(0.25), (size === 'L' ? 0.4 : size === 'S' ? 0.22 : 0.3) * hard, size === 'L' ? 0.16 : 0.1)
   },
   // the one that was still up there
   lastLand(ac, out, t) {

@@ -32,6 +32,8 @@ export function createSoundPart(kit) {
       looked = LOOK
       warned.clear()
       hit.clear()
+      // whatever a menu asked for, the day has its own music
+      sound.mood(null)
       sound.rumble(kit.controls?.input?.rumble ? (strength, ms) => kit.controls.input.rumble(strength, ms) : null)
       setDayVoice(word)
     },
@@ -49,8 +51,8 @@ export function createSoundPart(kit) {
       for (const [name, options] of cuesFor(e, {me: day.me, addressOf})) sound.play(name, options)
     },
     frame(d, eye, dt) {
-      // the old shift's context was unlocked by the player's click: share it
-      if (kit.feel?.ctx) sound.unlock(kit.feel.ctx)
+      // the menu may have made a context already; else share the one the player's click unlocked for the old shift
+      sound.unlock(sound.context ? undefined : kit.feel?.ctx)
       const s = kit.settings || {}
       sound.settings({...s, muted: !!(s.muted || kit.feel?.muted || kit.audio?.muted)})
       Object.assign(ear, {x: d.me.x, z: d.me.z, yaw: kit.head?.yaw ?? d.me.yaw, l: d.me.l})

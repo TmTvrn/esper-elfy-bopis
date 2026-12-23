@@ -86,7 +86,7 @@ export function walk(world, me, input, dt, pushing) {
   }
 }
 
-function enterRamp(world, me) {
+export function enterRamp(world, me) {
   const e = world.eye,
     dx = me.x - e.x,
     dz = me.z - e.z,
@@ -109,7 +109,7 @@ function place(world, me) {
   me.y = rampY(me.ramp.s)
 }
 
-function onRamp(world, me, dt) {
+export function onRamp(world, me, dt) {
   const q = me.ramp,
     a = rampAngle(q.s),
     c = Math.cos(a),

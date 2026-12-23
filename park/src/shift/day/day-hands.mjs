@@ -243,13 +243,11 @@ export class DayHands extends DayTrouble {
     c.stand = null
     this.atWork = true
     this.stats.trips++
-    this.tell('vehicle', {id: 'cart', was: 'foot'})
   }
   park() {
     if (!this.cart.held) return
     this.cart.held = false
     this.cart.stand = [this.me.x, this.me.z]
-    this.tell('vehicle', {id: 'foot', was: 'cart'})
   }
   ping() {
     if (this.t < this.pingAt) return
