@@ -30,7 +30,7 @@ export function createHome(kit) {
       shown = openResult(s, [
         ...(friday ? [{label: 'To the carts', icon: 'spree', press: go('start:spree')}] : []),
         {label: next, icon: 'week', press: go('start:day')},
-        {label: 'Home', icon: 'home', press: go('choose')},
+        {label: 'Go home', icon: 'home', press: go('choose')},
       ])
     },
     clear() {

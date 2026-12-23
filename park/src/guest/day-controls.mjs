@@ -55,7 +55,7 @@ export function createDayControls({park, views, choose, closeMore}) {
       word = set ? 'Time' : sky.classList.contains('active') ? 'Day' : 'Night',
       span = sky.querySelector('span')
     if (span.textContent !== word) span.textContent = word
-    if (set && sky.hasAttribute('aria-pressed')) {
+    if (set && !sky.hasAttribute('aria-expanded')) {
       sky.removeAttribute('aria-pressed')
       sky.setAttribute('aria-controls', 'times')
       sky.setAttribute('aria-expanded', 'false')

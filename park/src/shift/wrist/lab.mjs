@@ -7,6 +7,7 @@ import {labPieces} from './lab-pieces.mjs'
 import {labToys} from './lab-toys.mjs'
 import {fakeView} from './fake-day.mjs'
 import {createGlance} from './glance.mjs'
+import {portraits} from '../crew-life/portraits.mjs'
 import {createLessonCard} from '../training/lesson-card.mjs'
 import {createCuff} from './cuff.mjs'
 import {createHome} from './home/home.mjs'
@@ -15,10 +16,13 @@ import {openResult} from './result.mjs'
 import {openSettings} from './settings-screen.mjs'
 import {everyFrame} from './motion.mjs'
 
-// Portraits come as the addresses of pictures, as in the park; the others have none.
+// The crew has its own portraits, as in the park; the people made up for this page have drawn ones, and strangers none.
 const drawn = color =>
     `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><rect width='90' height='90' fill='%23314a86'/><ellipse cx='45' cy='58' rx='32' ry='38' fill='%23${color}'/><circle cx='35' cy='44' r='6'/><circle cx='56' cy='44' r='6'/></svg>`,
-  FACES = {ona: drawn('62d6b4'), prell: drawn('f08a5c')}
+  FACES = Object.fromEntries(
+    Object.entries({ferro: 'ff8f7a', ona: '62d6b4', bix: 'c7a4ff', prell: 'f08a5c', dov: 'a9b8c8'}).map(([id, c]) => [id, drawn(c)]),
+  ),
+  face = id => portraits()[id] || FACES[id.split(',')[0].toLowerCase()]
 const CAP = {use: 'E', cuff: 'Tab', ping: 'F'}
 const page = document.body.style
 page.background = 'linear-gradient(#8fc4d8,#5b8fa8)'
@@ -46,7 +50,7 @@ window.lab = {
     clean()
     const d = day(mood),
       seen = d.view,
-      g = createGlance({keyFor: a => CAP[a] || a, hour, sonar: {}, touch: () => touch}),
+      g = createGlance({keyFor: a => CAP[a] || a, hour, sonar: {}, face, touch: () => touch}),
       stop = everyFrame((dt, now) => {
         d.t += dt
         d.view = () => ({...seen.call(d), ...extra})
@@ -77,7 +81,7 @@ window.lab = {
       },
       touch,
     )
-    const card = createLessonCard({label: () => 'Space'}),
+    const card = createLessonCard({label: () => 'Space', face}),
       {g, d} = window.lab.now
     shown.push(card.remove)
     card.show({who: 'Ottaline', say: 'Do not push it. Ride it.', text: 'Clock in at the machine to get your cuff.', action: 'x'})
@@ -115,7 +119,7 @@ window.lab = {
     const v = fakeView(mood),
       c = createCuff({
         hour,
-        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || '', touch: () => touch, portrait: id => FACES[id]},
+        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || '', touch: () => touch, portrait: face},
         map: {
           ctx: {D: layout, P: layout, groups: {}},
           where: () => ({l: '0', x: -18, z: 12, yaw: 0.7}),
@@ -184,7 +188,7 @@ window.lab = {
         ...extra,
       },
       next = friday ? [{label: 'To the carts', icon: 'spree'}, {label: 'On to the next week', icon: 'week'}] : [{label: 'Clock in tomorrow', icon: 'week'}],
-      r = openResult(s, [...next, {label: 'Home', icon: 'home'}], {hour})
+      r = openResult(s, [...next, {label: 'Go home', icon: 'home'}], {hour})
     shown.push(() => r.close())
   },
 }

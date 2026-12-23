@@ -120,8 +120,8 @@ button.dw-row{min-height:calc(max(44px,50*var(--u)))}
 .dw-lines>*+*:before{content:"";position:absolute;left:var(--inset);right:var(--inset);top:calc(-2.5*var(--u));height:1px;background:color-mix(in srgb,var(--rim-b) 62%,transparent)}
 @container (min-width:34em){ /* side by side: words at the left, what the hand moves at the right */
 .dw-lines .dw-pick{display:flex;align-items:center;gap:var(--s-16);min-height:calc(max(44px,56*var(--u)))}.dw-lines .dw-pick .grow{flex:1;min-width:0}.dw-lines .dw-pick .set{margin:0;justify-content:flex-end}
-.dw-lines .dw-slider{grid-template-columns:minmax(0,1fr) calc(max(200px,260*var(--u))) 3.4em;align-items:center;min-height:calc(max(44px,56*var(--u)));padding-bottom:var(--s-8)}
-.dw-lines .dw-slider>b{grid-area:1/1}.dw-lines .dw-slider:has(>.dw-dim)>b{align-self:end}.dw-lines .dw-slider>.dw-dim{grid-area:2/1;align-self:start}.dw-lines .dw-slider>.track{grid-area:1/2}.dw-lines .dw-slider>.value{grid-area:1/3}.dw-lines .dw-slider>.ends{grid-area:2/2;align-self:start}
+.dw-lines .dw-slider{grid-template-columns:minmax(0,1fr) calc(max(200px,260*var(--u))) 3.4em;align-items:center;align-content:center;row-gap:0;min-height:calc(max(44px,56*var(--u)));padding-bottom:var(--s-8)}
+.dw-lines .dw-slider>b{grid-area:1/1}.dw-lines .dw-slider>.dw-dim{grid-area:2/1;align-self:start}.dw-lines .dw-slider>.track{grid-area:1/2;margin-block:calc(-.25*var(--bead))}.dw-lines .dw-slider>.value{grid-area:1/3}.dw-lines .dw-slider>.ends{grid-area:2/2;align-self:start}
 }
 .dw-tube{position:absolute;inset:30% 0;border-radius:99px;background:var(--well);box-shadow:inset 0 calc(2*var(--u)) calc(4*var(--u)) color-mix(in srgb,var(--deep) 38%,transparent),inset 0 0 0 1.5px color-mix(in srgb,var(--line) 60%,transparent),0 1px 0 #ffffff66;overflow:hidden}
 .dw-tube>i{position:absolute;inset:0;border-radius:99px;transform-origin:0 50%;background:linear-gradient(#fff9 0 22%,transparent 46%),linear-gradient(90deg,var(--fill-a,#8fefff),var(--fill,var(--focus)));transform:translateX(calc((var(--p,0) - 1)*100%));will-change:transform}

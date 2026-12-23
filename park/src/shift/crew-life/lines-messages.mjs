@@ -2,7 +2,7 @@
 //
 // MESSAGES[moment] is a list of {from, text, reply?}. `from` is a crew id (people.mjs). Send one, never the same twice a day.
 // reply: [{id, label, mood?, smile?, then}]  mood: change to the sender's opinion of you (-1..1 scale, small steps),
-// smile: change to the Smile Score, then: what the sender says back.
+// smile: change to the Smile Score, why: what stands beside the score then, without the question. then: what the sender says back.
 
 export const MESSAGES = {
   // sent once, early
@@ -11,7 +11,7 @@ export const MESSAGES = {
       from: 'brightly',
       text: 'Good morning, star! This week we aim to hand over orders before guests have finished leaving home.',
       reply: [
-        {id: 'sure', label: 'Love it!', smile: 1, mood: 0.02, then: 'I knew you would. I wrote down that you said it.'},
+        {id: 'sure', label: 'Love it!', smile: 1, why: 'You love the plan', mood: 0.02, then: 'I knew you would. I wrote down that you said it.'},
         {id: 'how', label: 'How?', mood: -0.02, then: 'Great question. Great, great question. Anyway.'},
       ],
     },
@@ -38,23 +38,23 @@ export const MESSAGES = {
       from: 'brightly',
       text: 'Tiny note! Your pace is wonderful. Could it be a different wonderful? A faster one?',
       reply: [
-        {id: 'yes', label: 'On it!', smile: 2, mood: 0.02, then: 'Music to my feelers.'},
-        {id: 'no', label: 'This is the pace', smile: -3, then: 'So honest! I love that. I have subtracted it.'},
+        {id: 'yes', label: 'On it!', smile: 2, why: 'You promised to be faster', mood: 0.02, then: 'Music to my feelers.'},
+        {id: 'no', label: 'This is the pace', smile: -3, why: 'You like your own pace', then: 'So honest! I love that. I have subtracted it.'},
       ],
     },
     {
       from: 'brightly',
       text: 'Survey time! How happy are you to be measured right now?',
       reply: [
-        {id: 'very', label: 'Very', smile: 3, then: 'The graph thanks you.'},
-        {id: 'busy', label: 'I am working', smile: -1, then: 'Recorded as: very.'},
+        {id: 'very', label: 'Very', smile: 3, why: 'Very happy to be measured', then: 'The graph thanks you.'},
+        {id: 'busy', label: 'I am working', smile: -1, why: 'Too busy to be happy', then: 'Recorded as: very.'},
       ],
     },
     {
       from: 'brightly',
       text: 'Reminder: walking is just running that has given up.',
       reply: [
-        {id: 'ok', label: 'Noted', smile: 1, then: 'Frame it. I did.'},
+        {id: 'ok', label: 'Noted', smile: 1, why: 'Wise words, noted', then: 'Frame it. I did.'},
         {id: 'hall', label: 'No running in the halls', mood: -0.03, then: 'Correct! Which is why we call it urgent strolling.'},
       ],
     },

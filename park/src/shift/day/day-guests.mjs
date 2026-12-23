@@ -253,7 +253,7 @@ export class DayGuests extends DayBench {
     if (!r) return
     delete m.reply
     if (r.mood) this.crewBy(m.from, r.mood, r.label)
-    if (r.smile) this.smileBy(r.smile, r.label)
+    if (r.smile) this.smileBy(r.smile, r.why || 'What you answered')
     if (r.then) this.in(1.4, () => this.hear(m.from, r.then))
     if (r.does === 'cover') {
       const q = this.runners.find(r => r.id === m.from) || this.runners[0]

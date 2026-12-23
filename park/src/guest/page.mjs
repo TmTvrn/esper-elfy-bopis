@@ -82,7 +82,7 @@ export function page({ctx, cam, views, levels, choose, state, shore, painter, fr
   const panel = byId('more'),
     moreButton = byId('morebtn')
   function more(open = panel.hidden) {
-    if (open) byId('times').hidden = true
+    if (open) page.day?.timesOpen(false)
     panel.hidden = !open
     moreButton.setAttribute('aria-expanded', String(open))
   }
