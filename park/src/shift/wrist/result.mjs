@@ -16,11 +16,9 @@ const css = `
 .dw-result .gauge .ends i{position:absolute;left:calc(var(--at)*1%);translate:-50%;font-style:normal;padding-top:var(--s-4)}
 .dw-result .gauge .ends i:before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:calc(18*var(--u));translate:-50%;background:var(--ink)}
 .dw-result .rule{font:var(--f-note);color:var(--dim)}.dw-result .rule span{display:block}
-.dw-result .left .dw-badge{margin-top:var(--s-8)}
-/* The glass of a slip reaches out by --inset, so its words begin on the same line as all the others. */
-.dw-result .right{display:grid;align-content:start;gap:var(--s-24);margin:0 calc(-1*var(--inset));padding:0 var(--inset)}
-.dw-result .head{display:grid;gap:var(--s-2)}.dw-result .day{font:var(--f-body);color:var(--dim)}
-.dw-result .slip{display:flex;align-items:center;gap:var(--s-12);margin:calc(-1*var(--s-8)) calc(-1*var(--inset)) 0;padding:var(--s-12) var(--inset) calc(var(--s-12) + var(--sink))}
+.dw-result .right{display:grid;align-content:start;gap:var(--s-24)}
+.dw-result .head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-12)}.dw-result h1{width:100%}.dw-result .day{font:var(--f-body);color:var(--dim)}
+.dw-result .slip{display:flex;align-items:center;gap:var(--s-12);margin-top:calc(-1*var(--s-8));padding:var(--s-12) var(--inset) calc(var(--s-12) + var(--sink))}
 .dw-result .slip>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-16)}.dw-result .slip p{font:var(--f-body)}.dw-result h1{text-wrap:balance}
 .dw-result .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(225*var(--t))),1fr));gap:0 var(--s-32)}
 .dw-result .fact,.dw-result .moment,.dw-result .gifts>div{display:flex;align-items:center;gap:var(--s-12)}
@@ -40,7 +38,7 @@ const css = `
 .dw-result .tide{position:absolute;inset:0;overflow:hidden;pointer-events:none}.dw-result .tide i{position:absolute;bottom:calc(-60*var(--u));width:calc(var(--s)*var(--u));height:calc(var(--s)*var(--u));border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,#fff0 16%),radial-gradient(circle,#fff0 58%,#ffffff9c 70%,#ffffff30);animation:rise var(--d) linear var(--w) both}
 @keyframes rise{to{transform:translateY(-115vh) translateX(30px)}}
 @media(max-height:520px){.dw-result{padding:var(--s-12)}.dw-result .sheet{width:min(780px,100%);max-height:calc(100dvh - 2*var(--s-12));grid-template-columns:calc(90px + 80px*var(--size)) minmax(0,1fr);gap:var(--s-20) var(--s-40);padding:var(--s-24) var(--s-32)}
-.dw-result .left{gap:var(--s-4)}.dw-result .left .dw-face{width:calc(140*var(--u));height:calc(140*var(--u))}.dw-result .count{font:var(--f-sign)}.dw-result .gauge{width:140px}.dw-result h1{font:var(--f-head)}.dw-result .right{gap:var(--s-20)}.dw-result .dw-button:not(.action) .dw-icon{display:none}}
+.dw-result .left{gap:var(--s-4)}.dw-result .left .dw-face{width:calc(140*var(--u));height:calc(140*var(--u))}.dw-result .count{font:var(--f-sign)}.dw-result .gauge{width:140px}.dw-result h1{font:var(--f-head)}.dw-result .right{gap:var(--s-16)}.dw-result .moments{order:1}.dw-result .dw-button:not(.action) .dw-icon{display:none}}
 `
 const COUNT = 1.1 // seconds the number takes to roll up
 const say = s =>
@@ -133,12 +131,11 @@ export function openResult(s, choices, {hour = 19.3} = {}) {
           make('div', 'gauge', [gauge, !s.relaxed && make('div', 'ends', [mark(FAIL), mark(GREAT)])]),
           // the numbers have a consequence, so they say which
           !s.relaxed && make('p', 'rule', [make('span', '', `Under ${FAIL} is a write\u2011up.`), ' ', make('span', '', `Over ${GREAT} tears one up.`)]),
-          kept && badge(`Your best ${s.name}`, 'good', 'star'),
         ]),
       ),
       showMore(
         make('div', 'right', [
-          make('div', 'head', [make('div', 'day', `${s.name || 'Today'}${s.relaxed ? ', relaxed' : ''}`), make('h1', '', say(s))]),
+          make('div', 'head', [make('div', 'day', `${s.name || 'Today'}${s.relaxed ? ', relaxed' : ''}`), kept && badge(`Your best ${s.name}`, 'good', 'star'), make('h1', '', say(s))]),
           ...slips,
           group('facts', lines),
           group('moments', moments),

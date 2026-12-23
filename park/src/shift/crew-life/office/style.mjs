@@ -11,15 +11,15 @@ export const CSS = `
 .cl-office.printed .dw-actions{margin-top:var(--s-20)}
 .cl-middle{min-height:0;margin:0 calc(-1*var(--s-6));display:grid;gap:var(--s-16)}
 
-.cl-filed{text-align:center}
-.cl-count{font:var(--f-giant)}.cl-what{font:var(--f-label);color:var(--dim)}
-.cl-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid color-mix(in srgb,var(--rim-b) 38%,transparent);padding-top:var(--s-16)}
-.cl-stat b{display:block;font:var(--f-title);font-variant-numeric:tabular-nums}.cl-stat span{font:var(--f-note);color:var(--dim)}
-
-.cl-lift{display:flex;min-height:0;filter:drop-shadow(0 calc(1*var(--u)) calc(1*var(--u)) #0004) drop-shadow(calc(4*var(--u)) calc(14*var(--u)) calc(16*var(--u)) #0006)}
+.cl-count{font:var(--f-giant);line-height:.86}.cl-what{font:var(--f-label);color:var(--dim)}
+.cl-lift{display:flex;flex-direction:column;min-height:0;filter:drop-shadow(0 calc(1*var(--u)) calc(1*var(--u)) #0004) drop-shadow(calc(4*var(--u)) calc(14*var(--u)) calc(16*var(--u)) #0006)}
 .cl-paper{--ink:#2a1650;--dim:#65527f;--rule:#2a165047;--stamp:#c01d50;--rim-b:#65527f;color:var(--ink);background:linear-gradient(168deg,#fffdf6,#fbf3e2)} /* own: paper and its two inks do not change with the hour */
 .cl-paper{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--s-16);padding:var(--s-24) var(--s-32)}
 .cl-paper h2{color:var(--ink)}
+/* The day goes into a folder, and its name onto the tab. */
+.cl-paper.filed,.cl-tab{background:linear-gradient(168deg,#ffe9b3,#f6d58e);--dim:#57406b} /* own: a buff folder */
+.cl-paper.filed{border-radius:0 6px 3px 3px}.cl-paper.filed .cl-top{justify-content:flex-start}.cl-paper.filed .cl-fields{grid-template-columns:repeat(4,auto)}.cl-paper.filed .cl-field b{font:var(--f-title)}
+.dew .cl-tab{align-self:flex-start;color:#2a1650;padding:var(--s-12) var(--s-48) var(--s-4) var(--s-32);margin-bottom:-1px;clip-path:polygon(0 0,calc(100% - var(--s-24)) 0,100% 100%,0 100%);border-radius:6px 0 0 0} /* own: the same folder */
 /* A form is punched for the file. */
 .cl-paper.punched{padding-left:var(--s-48);border-radius:2px;--hole:radial-gradient(circle calc(7*var(--u)) at calc(22*var(--u)) 50%,#0000 94%,#000);mask:var(--hole) 0 0/100% 50%}
 .cl-top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-16);padding-bottom:var(--s-12);border-bottom:3px solid var(--ink)}
@@ -37,7 +37,7 @@ export const CSS = `
 .cl-excuses>:last-child{border-bottom:1px solid var(--rule)}
 .cl-box{flex:none;width:calc(22*var(--t));height:calc(22*var(--t));border:2px solid var(--ink);border-radius:2px;background:#fff}
 .cl-box path{fill:none;stroke:var(--stamp);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset var(--slow)}
-.cl-excuse[data-lit] .cl-box path{stroke-dashoffset:0;stroke:var(--dim);stroke-opacity:.35}.cl-answer .cl-box path{stroke-dashoffset:0}
+.cl-answer .cl-box path{stroke-dashoffset:0}
 .cl-box{overflow:visible}
 .cl-stamp{justify-self:end;color:var(--stamp);border:4px solid;border-radius:8px;padding:var(--s-4) var(--s-16);rotate:-8deg;margin:0 var(--s-8) var(--s-8);font:var(--f-head);mix-blend-mode:multiply;animation:cl-stamp var(--jelly) .25s both} /* own: it falls after his answer has begun */
 @keyframes cl-stamp{from{scale:2.6;opacity:0}}
@@ -51,8 +51,7 @@ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/
 .cl-line div,.cl-total{display:flex;align-items:baseline;gap:var(--s-8);font:var(--f-label)}
 .cl-line div:after{content:"";order:1;flex:1;border-bottom:2px dotted var(--rule)}
 .cl-line span{order:2;font-variant-numeric:tabular-nums}.cl-line small{display:block}
-.cl-total{justify-content:space-between;border-top:3px double var(--ink);padding-top:var(--s-8);font:var(--f-title)}.cl-total b{font:var(--f-head);font-variant-numeric:tabular-nums}
-.cl-take{text-align:center;color:var(--dim);font:var(--f-note)}
+.cl-total small{flex:1}.cl-total{border-top:3px double var(--ink);padding-top:var(--s-8);font:var(--f-title)}.cl-total b{font:var(--f-head);font-variant-numeric:tabular-nums}
 .cl-bars{height:calc(30*var(--u));flex:none;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 6px,#0000 6px 10px,var(--ink) 10px 14px,#0000 14px 17px)}
 
 /* A warning is a letter, with a card that is stamped four times at most. */
@@ -71,6 +70,6 @@ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/
 @keyframes cl-tell{from{opacity:0;translate:0 calc(-8*var(--u))}}
 .dew.dw-strong .cl-paper{--dim:var(--ink);--rule:var(--ink)}
 @media(pointer:coarse){.cl-office .dw-key,.cl-story .dw-key{display:none}}
-@media(max-height:520px){.cl-office .dw-actions,.cl-office.printed .dw-actions{margin-top:var(--s-16)}.cl-count{font:var(--f-sign)}.cl-paper{gap:var(--s-12);padding-block:var(--s-20)}.cl-letter{gap:var(--s-12)}.cl-bars{display:none}.cl-code{font:var(--f-hero);line-height:.76}.cl-wall .dw-bubble p{font:var(--f-body)}.cl-wall .dw-bubble{left:var(--s-24);bottom:var(--s-24)}}
+@media(max-height:520px){.cl-office .dw-actions,.cl-office.printed .dw-actions{margin-top:var(--s-16)}.cl-count{font:var(--f-sign)}.cl-paper{gap:var(--s-12);padding-block:var(--s-20)}.cl-letter{gap:var(--s-12)}.cl-bars{display:none}.cl-paper.roll{padding-block:var(--s-20);gap:var(--s-6)}.cl-line{padding:var(--s-2) 0}.cl-roll-top{display:flex;justify-content:space-between;align-items:baseline}.cl-code{font:var(--f-hero);line-height:.76}.cl-wall .dw-bubble p{font:var(--f-body)}.cl-wall .dw-bubble{left:var(--s-24);bottom:var(--s-24)}}
 @media(max-width:700px){.cl-office,.cl-office.receipt{inset:auto var(--s-8) var(--s-8);width:auto;max-height:62dvh}.cl-wall .dw-bubble{inset:var(--s-8) auto auto var(--s-8);max-width:calc(100vw - 2*var(--s-8))}}
 `
