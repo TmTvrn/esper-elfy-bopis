@@ -60,7 +60,7 @@ export function createCrew({scene, world, still, layout, talk}) {
     return m
   }
 
-  const present = m => m.here && !m.out
+  const present = m => m.here && !m.out && !m.running
   function block(day, m) {
     const on = present(m) && m.down <= 0,
       i = day.standing?.indexOf(m.block) ?? -1
@@ -116,6 +116,8 @@ export function createCrew({scene, world, still, layout, talk}) {
       quiet -= dt
       for (const m of members.values()) {
         const f = m.figure
+        // out with a bag, or walking home from the bay: the guests part draws that one
+        m.running = !!day.runners?.some(r => r.id === m.id && (r.state === 'out' || r.state === 'back'))
         m.cool -= dt
         m.moodFor -= dt
         const seen = present(m) && day.me.l === level && Math.hypot(f.at.x - day.me.x, f.at.z - day.me.z) < TUNE.far
@@ -160,6 +162,8 @@ export function createCrew({scene, world, still, layout, talk}) {
             }
           }
         }
+        // had enough of you: their back, while you are near
+        if (warmth(m) === 'cool' && m.moodFor <= 0 && !f.walking && d < TUNE.near && !morning) f.turn(Math.atan2(-dx, -dz))
         if (seen) {
           f.set({mood: m.moodFor > 0 ? m.mood : warmth(m) === 'cool' ? 'flat' : warmth(m) === 'warm' ? 'happy' : 'calm'})
           if (m.id === 'desk') f.set({who: m.who ?? (m.who = 0)})
@@ -167,6 +171,19 @@ export function createCrew({scene, world, still, layout, talk}) {
         }
         block(day, m)
       }
+    },
+    /** While the day is held: everybody breathes, blinks and looks at the lens. */
+    pose(dt) {
+      for (const m of members.values()) {
+        if (!present(m)) continue
+        m.figure.group.visible = true
+        m.figure.set({mood: m.id === 'brightly' ? 'glad' : 'happy', act: m.id === 'brightly' ? 'wave' : 'idle'})
+        m.figure.frame(dt)
+      }
+    },
+    talk(id, seconds) {
+      const m = members.get(id)
+      if (m && present(m)) m.figure.say(seconds)
     },
     /** A cart or a runner met one of them. */
     bumped(day, id, force) {
@@ -202,6 +219,15 @@ export function createCrew({scene, world, still, layout, talk}) {
         m.wait = 1.5
         m.warm = Math.max(0, m.warm - 0.06)
       }
+    },
+    /** Gutter goes to where the mess is, sweeps, and goes back to the round. */
+    sweep(spot, l) {
+      const m = members.get('gutter')
+      if (!m || !present(m) || l !== level) return
+      m.figure.walk(route(m.figure.at, [spot.x, spot.z]), 2.6)
+      m.figure.set({act: 'sweep'})
+      m.wait = 16
+      m.beats[m.at] = {...m.beats[m.at], act: 'sweep'}
     },
     say(id, text, mood = 'happy') {
       const m = members.get(id)

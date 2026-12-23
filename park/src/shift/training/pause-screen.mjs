@@ -1,86 +1,110 @@
-// Pause, and behind it the settings and the keys. It stands in the shift's own card, so its buttons that leave,
-// restart and carry on are the shift's.
-import {keysPage, settingsPage} from './settings-page.mjs'
-import {dress} from './style.mjs'
+// Pause, on the cuff's glass: carry on, settings, keys, start again or leave. The focus and the look are the wrist's kit.
+import {addCss, button, make, openScreen, pane, suit} from '../wrist/kit.mjs'
+import {openSettings} from '../wrist/settings-screen.mjs'
+import {keysPage} from './keys-page.mjs'
 
-export function createPauseScreen({hud, input, settings, still, changed, lessons}) {
-  let open = false
+const CSS = `
+.tr-pause{display:grid;place-items:center;padding:calc(20*var(--u))}
+.tr-pause .dw-pane{width:min(calc(520*var(--u)),100%);max-height:calc(100dvh - 24px);overflow:auto;display:flex;flex-direction:column;gap:calc(12*var(--u));text-align:center;animation:dwin var(--open) both}
+.tr-pause h2,.tr-pause p{margin:0}
+.tr-pause .two{display:grid;grid-template-columns:1fr 1fr;gap:calc(10*var(--u))}`
+const NAV = new Set(['up', 'down', 'left', 'right', 'ok', 'back'])
 
-  const button = (text, attrs = {}, cls = '') => {
-    const b = document.createElement('button')
-    b.textContent = text
-    b.className = cls
-    Object.assign(b.dataset, attrs)
-    return b
+export function createPauseScreen({input, settings, action, changed, lessons}) {
+  let screen = null,
+    above = null, // the settings or the keys, over the pause
+    off = null
+
+  // One card of glass at a time: the pause is out of sight while its own pages are up.
+  const cover = on => screen?.el.style.setProperty('visibility', on ? 'hidden' : '')
+  const shut = () => {
+    above?.close()
+    above = null
+    cover(false)
   }
-  function page(title, note, ...rest) {
-    hud.screen('<div class="tr-page"></div>')
-    const root = hud.panel.querySelector('.tr-page')
-    dress(root, settings, still)
-    root.innerHTML = `<h2></h2><p></p>`
-    root.querySelector('h2').textContent = title
-    root.querySelector('p').textContent = note
-    root.append(...rest)
-    return root
+  function close() {
+    if (!screen) return
+    off()
+    shut()
+    screen.close()
+    screen = off = null
   }
-  function row(...buttons) {
-    const d = document.createElement('div')
-    d.className = 'row'
-    d.append(...buttons)
-    return d
+  const carryOn = () => {
+    close()
+    action('begin')
   }
-  function sub(title, note, body) {
-    const back = button('Back', {}, 'first'),
-      root = page(title, note, body, row(back))
-    back.onclick = e => {
-      e.stopPropagation()
-      main()
-    }
-    input.menu(true, {owner: 'pause', root, back: main})
-    back.focus({preventScroll: true})
+  const leave = how => () => {
+    close()
+    action(how)
   }
-  function main(note = 'The clock is waiting for you.') {
-    const carry = button('Carry on', {do: 'begin'}, 'first'),
-      prefs = button('Settings'),
-      keys = button('Keys'),
-      tips = lessons?.() && button('No more tips'),
-      root = page(
-        'Paused',
-        note,
-        row(carry, prefs, keys, ...(tips ? [tips] : [])),
-        row(button('Start the day again', {do: 'restart'}), button('Leave', {do: 'leave'})),
-      )
-    prefs.onclick = () => sub('Settings', 'Changes count at once.', settingsPage(settings, apply))
-    keys.onclick = () =>
-      sub('Keys', 'Pick one, then press the new key. The middle column is the gamepad.', keysPage(settings, input, changed))
-    if (tips)
-      tips.onclick = () => {
-        lessons().skip()
-        tips.remove()
-        carry.focus()
-      }
-    input.menu(true, {owner: 'pause', root, back: () => carry.click()})
-    carry.focus({preventScroll: true})
+  function settingsUp() {
+    cover(true)
+    above = openSettings({
+      settings,
+      changed,
+      back() {
+        above = null
+        cover(false)
+      },
+    })
   }
-  function apply(id) {
-    changed(id)
-    const root = hud.panel.querySelector('.tr-page')
-    if (root) dress(root, settings, still)
+  function keysUp() {
+    const back = () => (shut(), true),
+      done = button({label: 'Back', icon: 'back', sound: 'back', press: back})
+    cover(true)
+    above = openScreen({
+      cls: 'tr-pause',
+      back,
+      first: done,
+      inside: pane([
+        make('h2', '', 'Keys'),
+        make('p', 'dw-dim', 'Pick one, then press the new key. The middle column is the gamepad.'),
+        keysPage(settings, input, changed),
+        done,
+      ]),
+    })
   }
   return {
-    show(note) {
-      open = true
-      main(note)
+    show(note = 'The clock is waiting for you.') {
+      close()
+      addCss('tr-pause-css', CSS)
+      suit(settings)
+      // While this is up the game's own actions go nowhere, and Start carries on.
+      off = input.on(a => {
+        if (a === 'pause') carryOn()
+        return !NAV.has(a)
+      })
+      const carry = button({label: 'Carry on', tone: 'action', big: true, press: carryOn}),
+        tips =
+          lessons() &&
+          button({
+            label: 'No more tips',
+            press: () => {
+              lessons()?.skip()
+              tips.remove()
+              screen.focus.to(carry)
+            },
+          })
+      screen = openScreen({
+        cls: 'tr-pause',
+        first: carry,
+        back: () => (carryOn(), true),
+        inside: pane([
+          make('h2', '', 'Paused'),
+          make('p', 'dw-dim', note),
+          carry,
+          make('div', 'two', [button({label: 'Settings', press: settingsUp}), button({label: 'Keys', press: keysUp})]),
+          tips,
+          make('div', 'two', [
+            button({label: 'Start the day again', press: leave('restart')}),
+            button({label: 'Leave', tone: 'quiet', press: leave('leave')}),
+          ]),
+        ]),
+      })
     },
-    close() {
-      if (!open) return
-      open = false
-      input.menu(false, {owner: 'pause'})
-    },
-    /** Start on the gamepad carries on. */
-    carryOn: () => hud.panel.querySelector('[data-do=begin]')?.click(),
+    close,
     get open() {
-      return open
+      return !!screen
     },
   }
 }

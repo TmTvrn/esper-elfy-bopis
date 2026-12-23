@@ -94,13 +94,17 @@ export function createBeacon() {
         side: T.DoubleSide,
       }),
     )
-  mark.position.y = 3.5
-  beam.position.y = 1.8
   g.add(mark, beam)
   return {
     group: g,
-    frame(t, still) {
-      mark.position.y = 3.4 + (still ? 0 : Math.sin(t * 3) * 0.14)
+    // the pin grows with distance so it still reads from across the street, and shrinks to size up close
+    frame(t, still, far = 0) {
+      const k = Math.min(3, Math.max(1, far / 13))
+      mark.scale.setScalar(k)
+      beam.scale.set(k, 1 + (k - 1) * 0.5, k)
+      beam.position.y = 1.7 * beam.scale.y
+      beam.material.opacity = 0.16 + (k - 1) * 0.08
+      mark.position.y = 3.4 * beam.scale.y + (still ? 0 : Math.sin(t * 3) * 0.14)
       mark.rotation.y = still ? 0 : t * 1.6
     },
     dispose() {
