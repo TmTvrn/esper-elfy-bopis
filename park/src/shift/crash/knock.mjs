@@ -2,7 +2,7 @@
 // Plain numbers and no chance, so a day without a page ends the same. The pictures only follow what is written here.
 export const KNOCK = {
   along: 1.3, // this many times the speed a thing needs, and the next section goes too
-  wait: 0.16, // seconds between one section and the next
+  wait: 0.24, // seconds between one section and the next
   reach: 2, // most sections that go along on each side
   clear: 80, // seconds until the crew has cleared a heap by itself
   far: 7, // unless you still stand within this many meters

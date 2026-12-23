@@ -1,5 +1,8 @@
 // The glass of a break: the slip that lists what there is to do, the clock of a run, and the result.
 import {addPlayStyle} from './play-style.mjs'
+import {createEndCard} from './end-card.mjs'
+import {createRunPlate} from './run-plate.mjs'
+import {place} from '../../wrist/kit.mjs'
 
 const el = (cls, html = '') => {
   const e = document.createElement('div')
@@ -19,18 +22,20 @@ export function createPlayCard(on) {
   addPlayStyle()
   const list = el('pl-card pl-break'),
     say = el('pl-card pl-say'),
-    run = el('pl-card pl-run'),
     lights = el('pl-lights', '<i></i><i></i><i></i>'),
-    end = el('pl-card pl-end')
+    end = createEndCard(on),
+    plate = createRunPlate()
   let flash = null,
     sayTimer = 0
+  // The slip and the line under the clock take a place among the cuff's glass, so nothing lies on anything else.
+  const leaves = [[list, 'task'], [say, 'banner']].map(([node, at]) => place(at, node))
   const written = new Map()
   const write = (node, html) => {
     if (written.get(node) === html) return
     written.set(node, html)
     node.innerHTML = html
   }
-  for (const node of [list, end])
+  for (const node of [list])
     node.addEventListener('pointerdown', e => {
       const b = e.target.closest('[data-do]')
       if (!b) return
@@ -65,21 +70,7 @@ export function createPlayCard(on) {
       write(say, text)
       if (seconds) sayTimer = setTimeout(() => (say.hidden = true), seconds * 1000)
     },
-    /** v: null, or {time, delta, gate, gates, lap, laps}. */
-    run(v) {
-      run.hidden = !v
-      if (!v) return
-      const d =
-        v.delta == null
-          ? ''
-          : `<span class="d ${v.delta <= 0 ? 'good' : 'bad'}">${v.delta <= 0 ? '−' : '+'}${Math.abs(v.delta).toFixed(1)}</span>`
-      write(
-        run,
-        `<div class="t">${seconds(v.time)}</div><div class="sub"><span>Gate ${v.gate} of ${v.gates}</span>${
-          v.laps > 1 ? `<span>Lap ${v.lap} of ${v.laps}</span>` : ''
-        }${d}</div>`,
-      )
-    },
+    run: plate.set,
     lights(n) {
       lights.hidden = !n
       for (const [i, l] of [...lights.children].entries()) l.classList.toggle('on', i < n)
@@ -97,21 +88,13 @@ export function createPlayCard(on) {
       f.hidden = false
       setTimeout(() => f.remove(), 500)
     },
-    /** v: null, or {title, big, lines:[], seal, again, done}. */
-    end(v) {
-      end.hidden = !v
-      written.delete(end)
-      if (!v) return
-      write(
-        end,
-        `<h2>${v.title}</h2><div class="big">${v.big}</div>${v.lines.map(l => `<p>${l}</p>`).join('')}${
-          v.seal ? `<div class="seal">${v.seal}</div>` : ''
-        }<div class="row"><button data-do="again"><kbd>${v.again}</kbd> Again</button><button data-do="done"><kbd>${v.done}</kbd> Done</button></div>`,
-      )
-    },
+    end: end.set,
     remove() {
       clearTimeout(sayTimer)
-      for (const n of [list, say, run, lights, end]) n.remove()
+      lights.remove()
+      end.remove()
+      for (const leave of leaves) leave()
+      plate.remove()
       flash?.remove()
     },
   }

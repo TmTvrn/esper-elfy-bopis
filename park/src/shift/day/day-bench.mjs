@@ -1,5 +1,5 @@
 // After the shelves: what melts on the way, packing at the bench, the staging shelves, and what the others bring there.
-import {TEMPS} from './day-orders.mjs'
+import {TEMPS, ready} from './day-orders.mjs'
 import {DayPicking} from './day-picking.mjs'
 import {PLAN} from './day-plan.mjs'
 
@@ -104,8 +104,11 @@ export class DayBench extends DayPicking {
     }
     o.stagedAt = this.t
     o.due = this.t + 20
-    const {soon: now, near, ahead} = PLAN.comes
-    o.comes = this.t + (soon ? now : this.plan.running ? ahead : near) + rng.range(-6, 10)
+    const {soon: now, near, ahead, each} = PLAN.comes,
+      queue = this.orders.filter(q => ready(q) && !q.bay).length,
+      // The first morning guests come one after the other; later the shelf is always full.
+      wait = soon ? now : !this.plan.running ? near : this.phaseId === 'morning' ? Math.min(ahead, now + each * queue) : ahead
+    o.comes = this.t + wait + rng.range(-6, 10)
     this.orders.push(o)
   }
 }

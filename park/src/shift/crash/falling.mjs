@@ -2,11 +2,13 @@
 // Later the pieces go home one by one, and at the end the park is exactly what it was.
 import * as T from 'three'
 import {createLooseCopies} from './loose-copies.mjs'
+import {forgetSolids} from './cutting.mjs'
 import {piecesOf} from './pieces.mjs'
 import {createLauncher} from './launch.mjs'
 import {forgetSpills} from './spills.mjs'
 
 export const HOME = 0.55 // seconds a piece takes to fly home
+const KEEP = 24 // things made ready to fall and kept so; the oldest are let go
 const RATTLE = {time: 0.6, lean: 0.035, fast: 34} // seconds, radians, and how quick
 const A = new T.Vector3(),
   B = new T.Vector3(),
@@ -41,7 +43,7 @@ export function createFalling({scene, ctx, pile, census, levels, folding, unhide
     if (!p) {
       p = piecesOf(b, census, yOf(b))
       cache.set(b, p)
-      if (cache.size > 48) for (const [k, q] of cache) if (!down.has(k) && k !== b) return (drop(k, q), p)
+      if (cache.size > KEEP) for (const [k, q] of cache) if (!down.has(k) && k !== b) return (drop(k, q), p)
     }
     return p
   }
@@ -242,6 +244,7 @@ export function createFalling({scene, ctx, pile, census, levels, folding, unhide
     end() {
       for (const b of [...down.keys()]) restore(b)
       forgetSpills()
+      forgetSolids()
       for (const [b, p] of [...cache]) drop(b, p)
       for (const f of floors.values()) {
         f.copies.end()

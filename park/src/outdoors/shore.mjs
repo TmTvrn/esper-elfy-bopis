@@ -1,5 +1,6 @@
 // The land around the store: rolling meadow, the lake and its shore, the beach, and the stream that falls off the summit.
 // Park metres: x east, y up, z north. `lawn(x,z)` is the height of the ground at a point; plant and place on it.
+import {onTrack} from '../shift/play/radbug-course.mjs'
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid, place, define, mix, clamp, tau, sin, cos} from '../core/prop-kit.mjs'
@@ -758,6 +759,7 @@ function plant() {
     if (!free(x, z, 1.7)) continue
     const y = lawn(x, z)
     if (y < -0.2 || rockTop?.(x, z) > y + 0.3) continue
+    if (onTrack(x, z)) continue // the Radbug course's dirt
     const patch = valueNoise(x * 0.11 + 70, z * 0.11)
     if (patch > 0.62 && f < 230) {
       f++

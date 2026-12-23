@@ -52,7 +52,7 @@ export function createSpreeHud({touch, reach}) {
       ev.preventDefault()
       reach(on)
     })
-  const arrow = home.querySelector('svg')
+  const arrow = home.querySelector('i svg') // the first drawing in a pod is its glass
   const was = {}
   const set = (key, value, write) => {
     if (was[key] !== value) write((was[key] = value))

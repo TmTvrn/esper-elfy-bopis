@@ -32,7 +32,7 @@ export function createCrewLifePart(kit) {
     begin(day) {
       const sound = (name, o) => kit.parts.sound?.play(name, o)
       talk = createTalk(cam, sound)
-      crew = createCrew({scene, world, still, layout, talk})
+      crew = createCrew({scene, world, still, layout, talk, crash: () => kit.parts.crash})
       crew.begin(day)
       pa = createPa(talk, makeRng((day.options.seed || 1) * 13 + 1))
       posters = createPosters(scene, world)
@@ -70,7 +70,7 @@ export function createCrewLifePart(kit) {
         clockin.close()
         crew.disperse()
       } else if (e.kind === 'incident') incidents.open(e, day)
-      else if (e.kind === 'hit' && e.contact.what === 'person') crew.bumped(day, e.contact.id, e.force)
+      else if (e.kind === 'hit' && e.contact.what === 'person') crew.bumped(day, e.contact.id, e.force, e.contact.speed)
       else if (e.kind === 'phase' && e.id === 'office') {
         if (auto) return
         held = true
@@ -88,7 +88,7 @@ export function createCrewLifePart(kit) {
         office.close()
         incidents.end(day)
         // a day that ends without an office phase still gets its talk, then hands the result to the cuff
-        if (!held && !auto)
+        if (!held && !auto && !day.ownsScreen)
           office.open(day, e.summary, summary => {
             if (kit.parts.wrist?.result) kit.parts.wrist.result(summary)
             else kit.action('leave')

@@ -103,7 +103,10 @@ export const WALLS = {
   again: 0.35, // seconds clear before the next touch is a new hit
   feel: 0.26, // seconds ahead the whiskers feel for a corner
   nudge: 1.9, // rad/s they turn you past it
-  through: 0.62, // speed kept when something tips over
+  through: 0.62, // speed kept when something light tips over
+  heavy: 60, // kg: from here on, and for every shelf and display, you bounce back and watch it fall
+  reel: [0.9, 0.11, 2], // meters back: at least, more for every m/s, at most
+  reeling: 0.6, // seconds that takes
 }
 export const PEOPLE = {again: 0.9, keep: [0.9, 0.72, 0.62]} // speed kept after a brush, a knock, a crash
 export const STEP_OFF = 1.45

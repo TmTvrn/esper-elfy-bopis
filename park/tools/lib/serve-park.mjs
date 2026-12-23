@@ -36,7 +36,13 @@ export async function servePark({port = 0, watch = false, cacheDir} = {}) {
           s.middlewares.use(async (request, response, next) => {
             const path = request.url.split('?')[0],
               html =
-                path === '/blank' ? BLANK : /^\/lab\/[\w-]+$/.test(path) ? await s.transformIndexHtml(request.url, lab(path.slice(5))) : path === '/' || path === '/index.html' ? await s.transformIndexHtml(request.url, page()) : null
+                path === '/blank'
+                  ? BLANK
+                  : /^\/lab\/[\w-]+$/.test(path)
+                    ? await s.transformIndexHtml(request.url, lab(path.slice(5)))
+                    : path === '/' || path === '/index.html'
+                      ? await s.transformIndexHtml(request.url, page())
+                      : null
             if (html === null) return next()
             response.setHeader('content-type', 'text/html')
             response.end(html)

@@ -19,7 +19,8 @@ export async function takeTurn(kind) {
     dir = join(tmpdir(), 'browser-turns-' + kind),
     line = join(dir, 'line'),
     now = join(dir, 'now'),
-    me = `${String(Date.now()).padStart(15, '0')}-${process.pid}`
+    // TURN_FIRST=1 goes to the head of the line: for a fault that holds everybody up
+    me = `${String(process.env.TURN_FIRST ? 1 : Date.now()).padStart(15, '0')}-${process.pid}`
   mkdirSync(line, {recursive: true})
   mkdirSync(now, {recursive: true})
   const live = d =>
@@ -32,7 +33,13 @@ export async function takeTurn(kind) {
       .sort()
   let place = join(line, me)
   writeFileSync(place, '')
-  const beat = setInterval(() => utimesSync(place, new Date(), new Date()), 5000)
+  const beat = setInterval(() => {
+    try {
+      utimesSync(place, new Date(), new Date())
+    } catch {
+      writeFileSync(place, '') // cleared away as stale while the machine stood still: we are still here
+    }
+  }, 5000)
   for (;;) {
     const running = live(now),
       youngest = Math.max(0, ...running.map(f => +f.split('-')[0]))

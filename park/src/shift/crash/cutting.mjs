@@ -223,3 +223,9 @@ export function solids(geometry, most = 16, shared = true) {
 }
 const volume = b => (b.max.x - b.min.x + 0.01) * (b.max.y - b.min.y + 0.01) * (b.max.z - b.min.z + 0.01)
 const near = (b, p) => b.distanceToPoint(p)
+
+/** The day is over: what was taken apart is forgotten. */
+export function forgetSolids() {
+  for (const out of split.values()) for (const s of out) s.geometry.dispose()
+  split.clear()
+}

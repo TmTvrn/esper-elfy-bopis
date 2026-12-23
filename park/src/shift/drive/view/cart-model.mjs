@@ -105,32 +105,30 @@ define(
   },
   {ground: false},
 )
-/** One corner: rubber bumper, its bracket and the caster's housing. Drawn for +x, +z; the others are mirrored. */
+/** One corner of a tray: rubber bumper and its bracket. Drawn for +x, +z; the others are mirrored. */
+function bumper(b) {
+  b.bar(
+    [[-0.13, 0, 0.012], [-0.05, 0, 0.012], [-0.012, 0, -0.012], [0.006, 0, -0.05], [0.006, 0, -0.14]],
+    0.029,
+    {c: RUBBER, n: 10, seg: 14},
+  )
+  b.bar(
+    [[-0.12, 0.004, 0.034], [-0.045, 0.004, 0.034], [0.012, 0.004, 0.012], [0.03, 0.004, -0.045], [0.03, 0.004, -0.13]],
+    0.0085,
+    {c: ORANGE, n: 6, seg: 14},
+  )
+  b.ball(0.031, -0.13, 0, 0.012, {c: RUBBER, n: 10})
+  b.ball(0.031, 0.006, 0, -0.14, {c: RUBBER, n: 10})
+  b.chamfer(0.09, 0.03, 0.09, -0.055, -0.005, -0.055, {c: SKY, r: 0.01})
+}
+/** Both bumpers and the post of the basket between them: what crumples together. */
 define(
   'ride_cart_corner',
   b => {
-    b.bar(
-      [[-0.13, 0, 0.012], [-0.05, 0, 0.012], [-0.012, 0, -0.012], [0.006, 0, -0.05], [0.006, 0, -0.14]],
-      0.029,
-      {c: RUBBER, n: 10, seg: 14},
-    )
-    b.bar(
-      [[-0.12, 0.004, 0.034], [-0.045, 0.004, 0.034], [0.012, 0.004, 0.012], [0.03, 0.004, -0.045], [0.03, 0.004, -0.13]],
-      0.0085,
-      {c: ORANGE, n: 6, seg: 14},
-    )
-    b.ball(0.031, -0.13, 0, 0.012, {c: RUBBER, n: 10})
-    b.ball(0.031, 0.006, 0, -0.14, {c: RUBBER, n: 10})
-    b.chamfer(0.09, 0.03, 0.09, -0.055, -0.005, -0.055, {c: SKY, r: 0.01})
-  },
-  {ground: false},
-)
-/** The upper corner of the basket, that folds in with its bumper. */
-define(
-  'ride_cart_post',
-  b => {
-    b.bar([[-0.03, -0.24, -0.03], [-0.004, -0.13, -0.01], [-0.004, 0.02, -0.01], [-0.03, 0.045, -0.02]], 0.0155, {c: STEEL, n: 8, seg: 9})
-    b.ball(0.026, -0.004, 0.028, -0.01, {c: ORANGE, n: 12})
+    b.at(0, 0.225, 0, 0, bumper)
+    b.at(0, 0.612, 0, 0, bumper)
+    b.bar([[-0.03, 0.62, -0.03], [-0.004, 0.73, -0.01], [-0.004, 0.88, -0.01], [-0.03, 0.905, -0.02]], 0.0155, {c: STEEL, n: 8, seg: 9})
+    b.ball(0.026, -0.004, 0.888, -0.01, {c: ORANGE, n: 12})
   },
   {ground: false},
 )
@@ -181,7 +179,7 @@ export const REST = 0.045
 
 /**
  * The cart as a group whose parts move by themselves. In userData:
- * corners {fl, fr, bl, br}: a pivot at each corner, to crumple; wheels: four casters {turn, spin}; load: the basket floor, for a pile;
+ * corners {fl, fr, bl, br}: a pivot at each corner, to crumple; wheels: four casters {turn, shake, spin}, drawn by forks and tires; load: the basket floor, for a pile;
  * sprung: everything above the wheels; bar, bell, lamps and grips (the hands).
  */
 export function buildCart() {
@@ -196,16 +194,13 @@ export function buildCart() {
     const c = (corners[k] = new T.Group())
     c.position.set(x * HALF.x, 0, z * HALF.z)
     c.name = 'corner_' + k
-    for (const [name, y] of [['ride_cart_corner', 0.225], ['ride_cart_corner', 0.612], ['ride_cart_post', 0.86]]) {
-      const p = piece(name)
-      p.position.y = y
-      p.scale.set(x, 1, -z)
-      c.add(p)
-    }
+    const p = piece('ride_cart_corner')
+    p.scale.set(x, 1, -z)
+    c.add(p)
     sprung.add(c)
-    const w = {turn: new T.Group(), spin: piece('ride_cart_wheel'), front: z < 0}
+    const w = {turn: new T.Group(), shake: new T.Group(), spin: new T.Group(), front: z < 0}
     w.turn.position.set(x * 0.235, 0.082, z * 0.33)
-    w.turn.add(piece('ride_cart_fork'), w.spin)
+    w.turn.add(w.shake, w.spin)
     cart.add(w.turn)
     wheels.push(w)
   }
@@ -216,16 +211,30 @@ export function buildCart() {
   bell.position.set(0.062, 0.028, 0)
   bell.rotation.x = 0.35
   bar.add(bell)
-  const lamps = [-1, 0, 1].map(i => {
-    const q = piece('ride_cart_lamp')
-    q.position.set(-0.028 + i * 0.036, 0.041, 0.004)
-    q.rotation.x = 0.5
-    const m = q.children[0]
-    m.material = new T.MeshBasicMaterial({color: '#3a4460', toneMapped: false})
-    m.userData.own = true
-    bar.add(q)
+  // Four forks, four wheels and three lamps are one draw call each.
+  const many = (name, n) => {
+    const one = piece(name).children[0],
+      m = new T.InstancedMesh(one.geometry, one.material, n)
+    m.userData.shared = true
+    m.frustumCulled = false
+    m.name = name
     return m
-  })
+  }
+  const forks = many('ride_cart_fork', 4),
+    tires = many('ride_cart_wheel', 4)
+  cart.add(forks, tires)
+  const lamps = many('ride_cart_lamp', 3),
+    at = new T.Object3D()
+  lamps.material = new T.MeshBasicMaterial({toneMapped: false})
+  lamps.userData.own = true
+  for (let i = 0; i < 3; i++) {
+    at.position.set(-0.064 + i * 0.036, 0.041, 0.004)
+    at.rotation.x = 0.5
+    at.updateMatrix()
+    lamps.setMatrixAt(i, at.matrix)
+    lamps.setColorAt(i, new T.Color('#3a4460'))
+  }
+  bar.add(lamps)
   const grips = [-1, 1].map(s => {
     const h = piece('hand_bar')
     h.position.set(s * 0.175, 0.004, 0.003)
@@ -236,7 +245,7 @@ export function buildCart() {
   load.position.y = BED.y
   load.name = 'load'
   sprung.add(load)
-  Object.assign(cart.userData, {corners, wheels, load, sprung, bar, bell, lamps, grips, bed: BED})
+  Object.assign(cart.userData, {corners, wheels, forks, tires, load, sprung, bar, bell, lamps, grips, bed: BED})
   return cart
 }
 

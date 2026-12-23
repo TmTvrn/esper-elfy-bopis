@@ -94,6 +94,7 @@ export function tumble({pile, figure: f, from, push, home, me, done, stars, soun
       doll.z = root.position.z
     },
     end() {
+      if (doll.state === 'gone') return
       if (body) pile.drop(body)
       root.parent?.remove(root)
       f.free()

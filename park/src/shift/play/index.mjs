@@ -11,6 +11,7 @@ import {buildBoardScene, gatePlace} from './view/board-scene.mjs'
 import {createPlayCard} from './view/play-card.mjs'
 import {createCompany} from './view/company.mjs'
 import {createTimedActivity} from './activities/timed.mjs'
+import {createRadbugActivity} from './activities/radbug.mjs'
 import {createMarblesActivity} from './activities/marbles.mjs'
 import {createWindupActivity} from './activities/windup.mjs'
 
@@ -21,8 +22,7 @@ export function createPlayPart(kit) {
     card = null,
     company = null,
     board = null,
-    input = null,
-    off = null
+    input = null
   let open = false, // the break is on, or something begun in it still is
     over = false, // the break ended while you were still busy
     buzzed = false,
@@ -118,12 +118,14 @@ export function createPlayPart(kit) {
         ground: boardGround,
         scene: board,
       })
+    if (id === 'radbug') return createRadbugActivity(env)
     if (id === 'marbles') return createMarblesActivity(env)
     return createWindupActivity(env)
   }
   function begin(id) {
     const spot = SPOTS.find(s => s.id === id)
     if (!spot) return
+    start()
     if (doing) stopDoing()
     home ??= where(day.me)
     company.leave()
@@ -216,12 +218,12 @@ export function createPlayPart(kit) {
 
   return {
     name: 'play',
+    action,
     begin(d) {
       day = d
       card = createPlayCard(choose)
       company = createCompany(kit.scene, kit.world, kit.still)
       input = kit.controls?.input || null
-      off = input?.on(action)
       if (!input) addEventListener('keydown', keydown)
     },
     fixed(d, dt) {
@@ -255,7 +257,6 @@ export function createPlayPart(kit) {
     },
     end() {
       close()
-      off?.()
       removeEventListener('keydown', keydown)
       card?.remove()
       card = null

@@ -31,23 +31,30 @@ const MAKE = {
     grips(stem, [[-0.335, 0.752, 0.36, -0.5], [0.335, 0.752, 0.36, 0.5]])
     // The mirrors show the light behind you, sliding by as you go.
     const c = document.createElement('canvas')
-    c.width = 64
-    c.height = 128
+    c.width = 128
+    c.height = 64
     const x = c.getContext('2d'),
-      sky = x.createLinearGradient(0, 0, 0, 64)
-    sky.addColorStop(0, '#8fc7e8')
-    sky.addColorStop(0.55, '#ffe9c2')
-    sky.addColorStop(1, '#c99a6e')
-    x.fillStyle = sky
-    x.fillRect(0, 0, 64, 64)
-    x.fillRect(0, 64, 64, 64)
-    for (let i = 0; i < 9; i++) {
-      x.fillStyle = `rgba(${i % 2 ? '70,60,110' : '255,250,235'},.5)`
-      x.fillRect((i * 23) % 60, 30 + ((i * 11) % 14), 5 + (i % 3) * 4, 20)
+      hall = x.createLinearGradient(0, 0, 0, 64)
+    hall.addColorStop(0, '#2c1f5e')
+    hall.addColorStop(0.5, '#8a5a9e')
+    hall.addColorStop(0.62, '#e8a765')
+    hall.addColorStop(1, '#4b2f70')
+    x.fillStyle = hall
+    x.fillRect(0, 0, 128, 64)
+    for (let i = 0; i < 26; i++) {
+      x.fillStyle = ['#ffe3a0', '#7fe4f2', '#ff9f7a'][i % 3]
+      x.beginPath()
+      x.arc((i * 37) % 128, 5 + ((i * 17) % 24), 1 + (i % 3) * 0.7, 0, 7)
+      x.fill()
+    }
+    for (let i = 0; i < 7; i++) {
+      x.fillStyle = i % 2 ? '#3a2566' : '#1f4d63'
+      x.fillRect(i * 18 + 3, 26 - (i % 3) * 5, 8, 18 + (i % 3) * 5)
     }
     const picture = new T.CanvasTexture(c)
     picture.colorSpace = T.SRGBColorSpace
-    picture.repeat.set(0.8, 0.5)
+    picture.wrapS = T.RepeatWrapping
+    picture.repeat.set(-0.5, 1)
     const glass = new T.MeshBasicMaterial({map: picture})
     for (const s of [-1, 1]) {
       const m = new T.Mesh(new T.CircleGeometry(0.046, 24), glass)
@@ -81,7 +88,7 @@ const MAKE = {
     return {
       root,
       shift: 0.34,
-      glow: [-1, 1].map(s => [[s * 0.03, 0.4, -1.03], [s * 0.2, 0.32, -0.8], [s * 0.222, 0.3, -0.3], [s * 0.222, 0.3, 0.45]]),
+      glow: [-1, 1].map(s => [[s * 0.05, 0.297, -0.632], [s * 0.128, 0.297, -0.622], [s * 0.222, 0.297, -0.345], [s * 0.222, 0.297, 0.45]]),
       stemGlow: [
         stem,
         [-1, 1].map(s => [
