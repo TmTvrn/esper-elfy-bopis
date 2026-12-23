@@ -1,6 +1,7 @@
 // The glass of a break: the slip that lists what there is to do, the clock of a run, and the result.
 import {addPlayStyle} from './play-style.mjs'
 import {createRunPlate} from './run-plate.mjs'
+import {place} from '../../wrist/kit.mjs'
 
 const el = (cls, html = '') => {
   const e = document.createElement('div')
@@ -25,6 +26,8 @@ export function createPlayCard(on) {
     plate = createRunPlate()
   let flash = null,
     sayTimer = 0
+  // The slip and the line under the clock take a place among the cuff's glass, so nothing lies on anything else.
+  const leaves = [[list, 'task'], [say, 'banner']].map(([node, at]) => place(at, node))
   const written = new Map()
   const write = (node, html) => {
     if (written.get(node) === html) return
@@ -98,7 +101,8 @@ export function createPlayCard(on) {
     },
     remove() {
       clearTimeout(sayTimer)
-      for (const n of [list, say, lights, end]) n.remove()
+      for (const n of [lights, end]) n.remove()
+      for (const leave of leaves) leave()
       plate.remove()
       flash?.remove()
     },

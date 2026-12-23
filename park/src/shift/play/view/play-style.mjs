@@ -4,22 +4,22 @@ const CSS = `
 .pl button{font:inherit;color:inherit;pointer-events:auto;cursor:pointer}
 .pl-card{background:linear-gradient(180deg,rgba(255,252,244,.95),rgba(230,250,246,.9));border:1.5px solid #fff;
   border-radius:22px 22px 22px 8px;box-shadow:0 10px 30px rgba(20,32,57,.28),inset 0 1px 0 #fff;backdrop-filter:blur(8px)}
-.pl-break{right:16px;top:16px;width:292px;padding:12px 12px 10px}
+.pl.pl-break{position:static;width:292px;max-width:100%;padding:12px 12px 10px}
 .pl-break h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:19px;font-weight:800}
 .pl-break h3 b{font-variant-numeric:tabular-nums;color:#0e7f74}
 .pl-break h3 b.soon{color:#d9462a}
 .pl-bar{height:6px;border-radius:9px;background:#d5e8e6;overflow:hidden;margin:7px 0 9px}
 .pl-bar i{display:block;height:100%;background:linear-gradient(90deg,#53e0c4,#ffd45a);border-radius:9px}
-.pl-row{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:0;background:rgba(255,255,255,.72);
+.pl .pl-row{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:0;background:rgba(255,255,255,.72);
   border-radius:13px;padding:7px 9px;margin-top:5px;box-shadow:0 1px 3px rgba(20,32,57,.14)}
-.pl-row:hover{background:#fff}
+.pl .pl-row:hover{background:#fff}
 .pl-row span{flex:1}
 .pl-row small{display:block;font-weight:500;color:#52627f;font-size:12.5px}
 .pl-row em{font-style:normal;font-size:13px;color:#0e7f74;font-variant-numeric:tabular-nums}
 .pl kbd{display:inline-block;min-width:21px;text-align:center;border-radius:7px;background:#142039;color:#fff8e8;font:700 12px/21px system-ui;padding:0 3px}
 .pl-stamp{color:#e0532f;font-size:15px}
-.pl-back{background:transparent;box-shadow:none}
-.pl-say{left:50%;bottom:104px;transform:translateX(-50%);padding:9px 18px;white-space:nowrap;border-radius:30px}
+.pl .pl-back{background:transparent;box-shadow:none}
+.pl.pl-say{position:static;padding:9px 18px;white-space:nowrap;border-radius:30px}
 .pl-flash{left:50%;top:31%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;color:#fff8e8;white-space:nowrap;
   text-shadow:0 3px 0 #142039,0 0 18px rgba(20,32,57,.6);animation:pl-pop .9s ease-out forwards}
 .pl-lights{left:50%;top:30%;transform:translate(-50%,-50%);display:flex;gap:14px;padding:14px 18px;border-radius:40px;background:#142039}
@@ -52,7 +52,7 @@ const CSS = `
 @keyframes pl-seal{from{scale:2.4;opacity:0}to{scale:1;opacity:1}}
 @keyframes pl-shake{50%{translate:3px 0}}
 @keyframes pl-fade{from{opacity:1}to{opacity:0}}
-@media (max-width:640px){.pl-break{width:230px;top:8px;right:8px}.pl-break small{display:none}}
+@media (max-width:640px){.pl.pl-break{width:230px}.pl-break small{display:none}}
 @media (prefers-reduced-motion:reduce){.pl *,.pl{animation-duration:.01s!important}.pl-flash{animation-duration:.9s!important}.pl-spring.strain{animation:none}}
 `
 export function addPlayStyle() {

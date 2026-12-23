@@ -125,6 +125,7 @@ export function createPlayPart(kit) {
   function begin(id) {
     const spot = SPOTS.find(s => s.id === id)
     if (!spot) return
+    start()
     if (doing) stopDoing()
     home ??= where(day.me)
     company.leave()
