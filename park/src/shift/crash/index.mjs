@@ -16,6 +16,7 @@ import {createCameraShake} from './camera-shake.mjs'
 export const CRASH = {
   read: 2.5, // milliseconds a frame, at least, spent on finding out what belongs to what, until that is done ...
   share: 0.12, // ... and this share of a slow frame, so that it takes as long on any machine
+  hurry: 60, // milliseconds a frame when something has been hit before it is done
   ahead: 9, // meters: what is nearer than this is made ready to fall
   slow: 0.28, // the pace of the pile right after the biggest hits
   back: 1.6, // how fast it gets back to normal, a second
@@ -165,7 +166,8 @@ export function createCrashPart(kit) {
       if (!census) return
       heard = 0
       pace += (1 - pace) * Math.min(1, dt * CRASH.back)
-      if (!census.done) census.read(Math.max(CRASH.read, Math.min(40, dt * 1000 * CRASH.share)))
+      // somebody who crashes in the first seconds waits a moment, not until it is done at leisure
+      if (!census.done) census.read(list.fallen.size ? CRASH.hurry : Math.max(CRASH.read, Math.min(40, dt * 1000 * CRASH.share)))
       else if (falling) {
         ahead(day)
         follow(day, dt)
