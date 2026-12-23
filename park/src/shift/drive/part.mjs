@@ -7,6 +7,7 @@ import {createFloorMarks} from './view/floor-marks.mjs'
 import {createSpeedLines} from './view/speed-lines.mjs'
 import {createChargeGlow} from './view/charge-glow.mjs'
 import {CHARGE_COLORS, CART_GLOW} from './view/cart-model.mjs'
+import {createTopLoad} from './view/top-load.mjs'
 import {drawnRide} from './view/pose.mjs'
 
 /**
@@ -24,6 +25,7 @@ export function createDrivePart(kit) {
   const cart = kit.stage.player.dayCart(kit.stage.root),
     camera = createRideCamera(kit),
     motion = createCartMotion(cart),
+    top = createTopLoad(kit, cart.userData.load),
     vehicle = createVehicleView(kit.stage.root, (root, paths, r) => glow.strips(root, paths, r)),
     marks = createFloorMarks(kit.stage.root),
     air = createSpeedLines(kit.cam),
@@ -104,6 +106,7 @@ export function createDrivePart(kit) {
       t += dt
       camera.frame(day, eye, dt, t)
       motion.frame(r, day.cart.held, dt, t, share)
+      if (day.cart.held) top.frame(day, r, dt)
       vehicle.frame(day, eye, dt, t, share)
       const p = drawnRide(day.me, eye)
       onFloor(day, p, dt)
@@ -154,6 +157,7 @@ export function createDrivePart(kit) {
     },
     end() {
       camera.end()
+      top.end()
       vehicle.end()
       marks.end()
       air.end()
