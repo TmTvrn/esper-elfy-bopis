@@ -12,11 +12,10 @@ import {chooseBonuses} from './bonuses.mjs'
 export class Spree extends Day {
   /** options: {seed, earned: extra seconds from the week, gate: {l,x,z,yaw}} */
   constructor(world, options = {}) {
-    super(world, {...options, clockIn: false})
+    super(world, {...options, weekday: 4, clockIn: false}) // a spree is Friday evening
     this.options.mode = 'spree'
     this.ownsScreen = true
-    this.earned = Math.max(0, Math.min(SPREE.bonusMax, options.earned || 0))
-    this.options.length = this.left = SPREE.time + this.earned
+    this.earn(options.earned || 0)
     this.state = 'ready'
     this.until = SPREE.countdown
     this.beat = 4
@@ -24,7 +23,9 @@ export class Spree extends Day {
       at = world.nav[G.l].stand(G.x, G.z, 4, null, 0.6) || [G.x, G.z],
       gate = {...G, x: at[0], z: at[1]}
     this.gate = {...gate, ...SPREE.gate}
-    Object.assign(this.me, {l: gate.l, x: gate.x, z: gate.z, y: world.levels[gate.l], yaw: gate.yaw, pitch: -0.15, vx: 0, vz: 0})
+    const x = gate.x - Math.sin(gate.yaw) * SPREE.startBack,
+      z = gate.z - Math.cos(gate.yaw) * SPREE.startBack
+    Object.assign(this.me, {l: gate.l, x, z, y: world.levels[gate.l], yaw: gate.yaw, pitch: -0.15, vx: 0, vz: 0})
     this.cart.held = true
     this.vehicle = 'cart'
     Object.assign(this.cart, {l: gate.l, ...cartAt(this.me), yaw: gate.yaw})
@@ -42,8 +43,14 @@ export class Spree extends Day {
     this.sway = {side: 0, vx: 0, vz: 0, quiet: 0}
     this.bonus = null
   }
+  /** The seconds the week earned, added before the start. */
+  earn(seconds) {
+    this.earned = Math.max(0, Math.min(SPREE.bonusMax, seconds || 0))
+    this.options.length = this.left = SPREE.time + this.earned
+  }
   // A spree has no orders, shifts or jobs.
   schedule() {
+    super.schedule() // a day sets out its scores, damage and save here
     this.agenda = []
     this.waves = []
   }

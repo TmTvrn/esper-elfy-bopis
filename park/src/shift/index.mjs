@@ -19,6 +19,7 @@ import {Race} from './sim/flashfold-race.mjs'
 import {Day} from './day/day.mjs'
 import {createParts} from './day/parts.mjs'
 import {Spree} from './spree/spree-rules.mjs'
+import {openRoom} from './spree/index.mjs'
 import {Bot} from './sim/bot.mjs'
 import {Stroll, grounds} from './sim/stroll.mjs'
 import {burnScene} from './scene-solids.mjs'
@@ -411,6 +412,10 @@ export function workShift(view) {
       return begin()
     }
     if (a === 'choose') return hud.intro(true, best())
+    if (a === 'room') {
+      hud.screen('')
+      return openRoom(kit())
+    }
     if (a === 'leave') return close()
     if (a === 'show') {
       const h = parkLights.visitorHour

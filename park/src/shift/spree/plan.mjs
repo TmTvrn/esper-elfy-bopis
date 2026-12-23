@@ -6,6 +6,7 @@ export const SPREE = {
   countdown: 3.6, // 3, 2, 1 at the gate
   horn: 1.8, // the freeze after the horn, before the count
   gate: {half: 2.6, depth: 2.2}, // the zone that banks a cart
+  startBack: 1.6, // you start this far behind its middle, with the arch ahead
   cart: {rim: 250, max: 420}, // liters: above the rim the pile wobbles, nothing goes above max
   arm: {reach: 1.9, holdAfter: 0.18, tap: 0.75, sweep: 1.25, first: 0.16, fast: 0.07, quicken: 0.009, high: 1.5, highExtra: 0.1},
   shed: {turn: 11, turnFull: 5, knock: 3.6, crash: 6.2, pause: 0.9}, // sideways m/s² the pile stands; speeds that shake it loose
