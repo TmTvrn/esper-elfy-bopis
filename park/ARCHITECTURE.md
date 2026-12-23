@@ -22,6 +22,7 @@ A file under `src/` imports only from its own folder and from rows above it, and
 | `src/outdoors` | Lake, beach, train, car park, cliff and the way in |
 | `src/guest` | The page around the picture: views, map, passport, tour, touching things |
 | `src/shift` | The pickup shift. `sim/` is the whole job as plain data and runs without a page |
+| `src/shift/day` and its neighbors | [A day at work](docs/game-day.md): the full pickup game, one folder for each part of it |
 | `src/assembly` | What is built, and in which order: one list for the whole park, and one for each level or group of displays |
 | `src/frame` | One frame after another: the clock, the picture, and `window.study` for the console |
 | `src/main.mjs` | The page: builds the park, puts a camera and a light in it, starts the frames |
@@ -52,6 +53,8 @@ A file under `src/` imports only from its own folder and from rows above it, and
 **Something that moves.** Use `every(fn)` from `src/core/clock.mjs`. At time 0 it stands in its still pose, so `?still` pictures always match. For a show on the hour, `since(x, z)` gives the seconds since the wave from the spring passed that spot, or -1.
 
 **A sound.** Write a recipe among the others in `src/sound`, and play it with `cue(name)`, or `cueAt(name, x, y, z)` when it comes from a place. Sounds are silent until the guest presses Sound.
+
+**Something in the pickup game.** Read [how it is built](docs/game-day.md#how-it-is-built). `node tools/day-shot.mjs out.jpg` takes a picture of a day without a window; with `--lab wrist` it opens one part alone.
 
 **A check.** Rules about the plan go in `plan/checks/`, called from `walkability.py`. Rules about code go in `tools/checks/` as a plain Node script that throws. Add a line to `tools/check.mjs`.
 

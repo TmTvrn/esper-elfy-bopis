@@ -11,6 +11,9 @@ export const page = () =>
     '<script type="module" src="/src/main.mjs"></script>',
   )
 const BLANK = '<!doctype html><title>bake</title>'
+/** /lab/drive opens src/shift/drive/lab.mjs on an empty page: a small room to try one part of the game without the park. */
+const lab = name =>
+  `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${name} lab</title><style>html,body{margin:0;height:100%;overflow:hidden}</style><script type="module" src="/src/shift/${name}/lab.mjs"></script>`
 
 /** Serves the park at / and an empty page at /blank. With `watch` the page reloads when a file changes. */
 export async function servePark({port = 0, watch = false, cacheDir} = {}) {
@@ -31,7 +34,7 @@ export async function servePark({port = 0, watch = false, cacheDir} = {}) {
           s.middlewares.use(async (request, response, next) => {
             const path = request.url.split('?')[0],
               html =
-                path === '/blank' ? BLANK : path === '/' || path === '/index.html' ? await s.transformIndexHtml(request.url, page()) : null
+                path === '/blank' ? BLANK : /^\/lab\/[\w-]+$/.test(path) ? await s.transformIndexHtml(request.url, lab(path.slice(5))) : path === '/' || path === '/index.html' ? await s.transformIndexHtml(request.url, page()) : null
             if (html === null) return next()
             response.setHeader('content-type', 'text/html')
             response.end(html)

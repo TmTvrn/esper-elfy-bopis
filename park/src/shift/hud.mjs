@@ -124,6 +124,10 @@ export class Hud {
     this.root.hidden = !v
     document.body.classList.toggle('working', v)
   }
+  /** A day at work has the cuff on the wrist; the old handheld stays in the drawer. */
+  day(on) {
+    this.root.classList.toggle('on-the-wrist', on)
+  }
   screen(html) {
     this.panel.hidden = !html
     document.body.classList.toggle('paused', !!html)

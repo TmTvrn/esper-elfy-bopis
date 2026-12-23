@@ -145,7 +145,7 @@ export class Shift extends HandActions {
         this.think()
       }
     } else if (!this.choice || input.x || input.z) {
-      walk(this.world, this.me, input, dt, this.cart.held)
+      this.move(input, dt)
       if (this.choice && !this.hand && !near(this.me, this.choice.at.l, this.choice.at.stand, 2.4)) this.choice = null
     }
     if (this.cart.held) {
@@ -248,6 +248,10 @@ export class Shift extends HandActions {
         }
       this.say('Shift over', 'end')
     }
+  }
+  /** One step of the feet. A day at work rides as well: day/day.mjs has its own. */
+  move(input, dt) {
+    walk(this.world, this.me, input, dt, this.cart.held)
   }
   arrive(o) {
     const free = this.world.of(o.counter ? 'counter' : 'bay')

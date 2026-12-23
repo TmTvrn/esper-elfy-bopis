@@ -16,6 +16,8 @@ import {buildWorld, shelfWork, shelfPlaces, audit} from './sim/work-floor.mjs'
 import {Shift} from './sim/shift.mjs'
 import {ARM} from './sim/work-terms.mjs'
 import {Race} from './sim/flashfold-race.mjs'
+import {Day} from './day/day.mjs'
+import {createParts} from './day/parts.mjs'
 import {Bot} from './sim/bot.mjs'
 import {Stroll, grounds} from './sim/stroll.mjs'
 import {burnScene} from './scene-solids.mjs'
@@ -64,6 +66,7 @@ export function workShift(view) {
   let shift = null,
     stage = null,
     bot = null,
+    parts = null, // what draws, sounds and shows a day at work
     mode = 'shift' // a shift
   let roam = null,
     resting = false,
@@ -197,8 +200,10 @@ export function workShift(view) {
     lot ??= fleet(scene, layout)
     const o = {seed: +query.get('seed') || 1 + Math.floor(Math.random() * 9999), mode, ...options}
     mode = o.mode
+    parts?.end(shift)
+    parts = null
     stage?.dispose()
-    shift = mode === '4471' ? new Race(world, {...o, eye: EYE}) : new Shift(world, {...o, eye: EYE})
+    shift = new (mode === '4471' ? Race : mode === 'day' ? Day : Shift)(world, {...o, eye: EYE})
     stage = new Stage(scene, cam, world, still, goods, lot)
     stage.machine((ctx.P?.props || []).find(p => p[0] === 'timeclock'))
     parkLights.lights(shift, true)
@@ -213,10 +218,52 @@ export function workShift(view) {
     ctx.parked?.(false)
     shift.elsewhere = touching
     camera.lens()
+    hud.day(mode === 'day')
+    if (mode === 'day') {
+      parts = createParts(kit())
+      parts.begin(shift)
+    }
     loop.reset()
     place(1)
     frame(1, 0, performance.now())
   }
+  /** What the parts of a day may use. docs/game-day.md says how they meet. */
+  const kit = () => ({
+    scene,
+    cam,
+    renderer,
+    canvas,
+    ctx,
+    world,
+    goods,
+    stage,
+    lot,
+    hud,
+    head,
+    park,
+    layout,
+    still,
+    touch,
+    feel,
+    audio,
+    controls,
+    eyeHeight: EYE,
+    settings: {},
+    draw: view.draw,
+    action,
+    /** Holds the clock, for a screen that needs the mouse; the returned function lets it go on. */
+    rest() {
+      const s = shift
+      running = false
+      look.release()
+      return () => {
+        if (shift !== s || s.done) return
+        running = true
+        loop.reset()
+        if (!bot) look.capture()
+      }
+    },
+  })
   function begin() {
     if (!shift) return
     if (shift.done) prepare()
@@ -239,6 +286,8 @@ export function workShift(view) {
     raf = 0
     parkLights.daylight()
     ctx.parked?.(true)
+    parts?.end(shift)
+    parts = null
     stage?.dispose()
     stage = null
     shift = null
@@ -436,13 +485,18 @@ export function workShift(view) {
     }
     sounds.work(shift)
     if (!bot) easing.step(shift, dt)
-    for (const e of shift.events.splice(0)) report(e)
+    parts?.fixed(shift, dt)
+    for (const e of shift.events.splice(0)) {
+      if (parts) parts.event(e, shift)
+      if (!e.kind) report(e)
+    }
     parkLights.lights(shift)
     sounds.pack(shift, stage)
     if (shift.done) {
       running = false
       look.release()
       const r = shift.summary()
+      if (parts) return parts.event({kind: 'dayOver', t: shift.t, summary: r}, shift)
       hud.summary(r, keep(r))
     }
   }
@@ -551,6 +605,7 @@ export function workShift(view) {
     }
     hud.frame(shift, g, near)
     stage.frame(shift, g, eye, now)
+    parts?.frame(shift, eye, dt || 0, now)
     parkLights.follow(shift, now, dt || 0)
     draw(dt)
   }
@@ -565,6 +620,14 @@ export function workShift(view) {
     },
     open,
     begin,
+    /** Open and begin one kind of shift at once: 'day', 'shift', 'practice' or '4471'. */
+    start(kind, options) {
+      if (!camera.taken) open()
+      mode = kind
+      prepare({mode, ...options})
+      begin()
+      return api
+    },
     close,
     audit: () => audit(world),
     get shift() {
@@ -581,6 +644,9 @@ export function workShift(view) {
     },
     get stage() {
       return stage
+    },
+    get parts() {
+      return parts
     },
     stroll,
     get strolling() {

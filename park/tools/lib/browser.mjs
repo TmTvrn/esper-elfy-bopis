@@ -21,13 +21,13 @@ export async function launchBrowser() {
 }
 
 /** Runs `job(page)` on `path` of a fresh server and returns its result. Page errors are printed. */
-export async function inPark(path, job, {viewport = {width: 320, height: 180}} = {}) {
+export async function inPark(path, job, {viewport = {width: 320, height: 180}, scale = 1} = {}) {
   const cacheDir = join(tmpdir(), 'vite-park-' + process.pid),
     server = await servePark({cacheDir})
   let browser
   try {
     browser = await launchBrowser()
-    const page = await browser.newPage({viewport})
+    const page = await browser.newPage({viewport, deviceScaleFactor: scale})
     page.setDefaultTimeout(0)
     page.on('pageerror', e => console.error(e.message))
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}${path}`, {waitUntil: 'commit'})

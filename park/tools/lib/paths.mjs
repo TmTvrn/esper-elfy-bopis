@@ -8,5 +8,6 @@ export const MODULES = realpathSync(resolve(REPO, 'game/node_modules')) // vite 
 export const threeFile = resolve(MODULES, 'three/build/three.module.js')
 export const threeAlias = [
   {find: /^three$/, replacement: threeFile},
+  {find: /^@dimforge\/rapier3d-compat$/, replacement: resolve(MODULES, '@dimforge/rapier3d-compat/dist/rapier.mjs')},
   {find: /^three\/addons\//, replacement: resolve(MODULES, 'three/examples/jsm') + '/'},
 ]
