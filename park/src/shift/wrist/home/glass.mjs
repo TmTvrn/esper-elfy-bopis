@@ -15,7 +15,7 @@ const SKY = `precision highp float;varying vec2 vUv;uniform float uT,uBoot,uAspe
 ${NOISE}
 void main(){
  vec2 p=vec2((vUv.x-.5)*uAspect,vUv.y);
- float line=.27+.006*sin(p.x*2.+1.);
+ float line=max(.27,uFoot+.1)+.006*sin(p.x*2.+1.);
  vec3 sky=mix(uLow,uMid,smoothstep(line,.62,p.y));sky=mix(sky,uTop,smoothstep(.5,1.05,p.y));
  vec2 s=p-uSunAt;float d=length(s);
  sky+=uSun*(.55*exp(-d*3.6)+.5*smoothstep(.105,.085,d));
@@ -32,7 +32,6 @@ void main(){
  steps=abs(p.x+.52)<.27?steps:0.;
  vec3 far=mix(uMid,uSea,.42);
  vec3 c=sky;c=mix(c,far,smoothstep(.0015,-.0015,p.y-hill));c=mix(c,far*.93,smoothstep(.0015,-.0015,p.y-steps)*step(line,p.y));
- float w=abs(length(p-vec2(-.17,line+.085))-.066);c=mix(c,far*.95,smoothstep(.0035,.0015,w)*step(line,p.y));
  // the sea takes the sky, and plays with it
  if(p.y<line){float k=(line-p.y)/line;vec2 q=vec2(p.x/(k*.9+.12),1./(k*.55+.07));
   float rip=sin(q.y*5.+uT*.8+sin(q.x*2.))*.012*k;
@@ -42,7 +41,9 @@ void main(){
   float path=exp(-abs(p.x-uSunAt.x+rip*3.)*(9.-5.*k));c+=uSun*path*(.2+.5*pow(.5+.5*sin(q.y*21.+sin(q.x*6.+uT)*2.-uT*2.),6.))*(1.-k*.7);
   c+=vec3(1.)*smoothstep(.012,0.,k)*.35;}
  // under the lowest lines the water is deep, dark and calm
- float deep=smoothstep(uFoot+.09,uFoot-.01,p.y);c=mix(c,uDeep*(1.+.25*sin(p.x*3.+uT*.2)*(1.-deep)),deep*.94);
+ // It sinks away from the light without an edge: first the color of the sea closes over the bright water, then the dark.
+ float sink=clamp((line-.02-p.y+.008*sin(p.x*5.+uT*.25))/(line-.02-uFoot),0.,1.),deep=smoothstep(.12,1.,sink);
+ c=mix(c,mix(uSea,uDeep,.35),smoothstep(0.,.8,sink)*.7);c=mix(c,uDeep,deep*.94);
  // bubbles, thin as breath
  for(int i=0;i<12;i++){float f=float(i);float r=.012+.05*h21(vec2(f,3.));
   float life=fract(uT*(.012+.012*h21(vec2(f,1.)))+h21(vec2(f,7.)));

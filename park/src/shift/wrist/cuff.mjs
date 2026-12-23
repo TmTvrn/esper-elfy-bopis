@@ -62,7 +62,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     const facts = make('div', 'c-facts', [
         make('span', 'fact', [{html: icon('spree')}, parts.spree, make('small', '', 'for the spree')]),
         make('span', 'fact', [{html: icon('hourglass')}, parts.late, make('small', '', 'sorries left')]),
-        parts.clock,
+        make('span', 'fact now', [{html: icon('clock')}, parts.clock]),
       ]),
       page = make('div', 'c-body')
     parts.body = page

@@ -82,7 +82,7 @@ export function openCatalog({back, hour, where = () => null, start} = {}) {
     },
     out = button({label: 'Back', icon: 'back', sound: 'back', press: away}),
     top = line =>
-      make('div', 'top', [make('h2', '', 'Catalog'), make('p', 'dw-dim', line), make('b', 'n', [numeral(mine), ` of ${list.length}`])])
+      make('div', 'top', [make('h2', '', 'Catalog'), make('p', 'dw-dim', line || ''), make('b', 'n', [numeral(mine), ` of ${list.length}`])])
 
   if (!mine) {
     const face = createFace(74)
@@ -92,7 +92,7 @@ export function openCatalog({back, hour, where = () => null, start} = {}) {
       back: () => (away(), true),
       inside: pane(
         [
-          top('Every toy you have ever picked'),
+          top(),
           nothing({
             art: face.el,
             title: 'No toys in here yet',
