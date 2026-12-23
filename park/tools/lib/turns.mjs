@@ -4,7 +4,8 @@ import {mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writ
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 const KINDS = {park: {most: 2, needs: 7000}, lab: {most: 2, needs: 900}},
-  STALE = 40e3 // a turn whose holder has not been heard of for this long is over
+  STALE = 40e3, // a turn whose holder has not been heard of for this long is over
+  LONGEST = 12 * 60e3 // a visit that takes longer hangs, or wants too much at once
 const freeMB = () => {
   try {
     return +/MemAvailable:\s+(\d+)/.exec(readFileSync('/proc/meminfo', 'utf8'))[1] / 1024
@@ -46,7 +47,12 @@ export async function takeTurn(kind) {
     }
     await new Promise(done => setTimeout(done, 500))
   }
+  const limit = setTimeout(() => {
+    console.error('This visit took more than 12 minutes and is stopped. Split it, and give every wait a limit.')
+    process.kill(process.pid, 'SIGTERM')
+  }, LONGEST)
   const end = () => {
+    clearTimeout(limit)
     clearInterval(beat)
     rmSync(place, {force: true})
   }
