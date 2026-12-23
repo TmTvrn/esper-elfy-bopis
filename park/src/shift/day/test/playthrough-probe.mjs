@@ -34,7 +34,11 @@ export default async function probe(player) {
           const walk = bot.walk
           bot.walk = function (at, dt, goal) {
             const r = walk.call(this, at, dt, goal)
-            seen.walk = {to: [at.l, n(at.x), n(at.z), at.stand?.map(n)], gave: r && r !== true ? [n(r.x), n(r.z)] : r, path: this.path?.length}
+            seen.walk = {
+              to: [at.l, n(at.x), n(at.z), at.stand?.map(n)],
+              gave: r && r !== true ? [n(r.x), n(r.z)] : r,
+              path: this.path?.length,
+            }
             return r
           }
           for (let i = 0; i < 3; i++) {
@@ -42,12 +46,30 @@ export default async function probe(player) {
             inputs.push([n(r.x), n(r.z), n(r.yaw % 6.283)])
           }
           bot.walk = walk
-          const way = bot.aim && d.world.routes.from(d.world.routes.to({l: bot.aim.l, x: bot.aim.stand[0], z: bot.aim.stand[1]}, d.cart.held), me, d.cart.held)
+          const way =
+            bot.aim &&
+            d.world.routes.from(d.world.routes.to({l: bot.aim.l, x: bot.aim.stand[0], z: bot.aim.stand[1]}, d.cart.held), me, d.cart.held)
           return {
             inputs,
             seen,
             route: way && {len: way.path.length, dist: n(way.dist)},
-            flags: {ride: !!d.ride, busy: d.busy, toy: !!d.toy, choice: d.choice?.title, phase: d.phaseId, want: d.want()?.verb, idle: d.want()?.idle, hand: d.hand?.type, cartNear: d.cartNear, on: study.work.on, atWork: d.atWork, playing: d.playing, wait: n(bot.wait), stuck: bot.stuck, tries: bot.tries},
+            flags: {
+              ride: !!d.ride,
+              busy: d.busy,
+              toy: !!d.toy,
+              choice: d.choice?.title,
+              phase: d.phaseId,
+              want: d.want()?.verb,
+              idle: d.want()?.idle,
+              hand: d.hand?.type,
+              cartNear: d.cartNear,
+              on: study.work.on,
+              atWork: d.atWork,
+              playing: d.playing,
+              wait: n(bot.wait),
+              stuck: bot.stuck,
+              tries: bot.tries,
+            },
             at: [me.l, n(me.x), n(me.z)],
             goal: bot.key,
             aim: bot.aim && [bot.aim.l, n(bot.aim.x), n(bot.aim.z), bot.aim.stand?.map(n)],
