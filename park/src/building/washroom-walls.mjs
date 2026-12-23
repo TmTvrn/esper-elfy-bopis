@@ -119,8 +119,8 @@ function windowSeat(b,L,y0){
   for(const x of [.05,.21]){b.box(.11,.06,.24,x,.03,.36,{c:'#8a4a3a',bevel:.02});b.box(.1,.16,.11,x,.13,.31,{c:'#b5654a',bevel:.025})}})
 }
 
-export function washrooms(){
- if(!ctx.P.streets||typeof document==='undefined')return
+export function buildWashroomWalls(){
+ if(typeof document==='undefined')return
  for(const l of '012'){
   const L=LOOK[+l],y0=ctx.P.levels[l]+.08,list=[...faces(l,'WC'+l),...faces(l,'REED'+l),...wayIn(l),...lining(l)];if(!list.length)continue
   const cv=document.createElement('canvas');cv.width=LONG*PX;cv.height=Math.round(TALL*PX);paint(cv.getContext('2d'),L,+l)
@@ -178,3 +178,4 @@ export function washrooms(){
   const m=new T.Mesh(g,new T.MeshStandardMaterial({map,roughness:.34,metalness:.02,side:T.DoubleSide}));m.name='washroom walls '+l;m.userData.plan=true;ctx.group('wash'+l).add(m)
  }
 }
+export {buildWashroomWalls as washrooms} // forward

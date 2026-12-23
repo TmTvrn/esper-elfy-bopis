@@ -1,15 +1,8 @@
-// Art Room (#45) seat: art-water. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Products #181-197 "Slime and water toys" (Steven, Products 181-209 notes). Presentation only: no layout.json item,
-// stock row or schedule row is touched.
-//
-//  WATER PLAY CORNER (Agate Lagoon S7, level 0, room b [-35.5, 42, 9.5, 10]), along the west wall, facing east into the 1.7 m aisle
-//    between the wall and the S7/I island. The Sniffle cabinet (x -35.3..-34.5, z 47.55..49.05) stays untouched in the middle.
-//    z 44.35..46.75  Splash Targets: the carnival knockdown game (hero). Navy table and basin, three tip-back alien targets,
-//                    a swivel water gun, a scalloped awning with bulbs, header plate and the "Drop Trio" emblem above.
-//    z 49.2..50.9    Triple Spray blasters on a pegboard (companion product) over the Puddlepuff float-ring tub and its logo.
-//  SLIME DIVISION stretch lab + Sludge Wink placeholder: S7 east wall just outside the Goo Sluice exit (the sluice interior is full
-//    after goo2), bench x -27.5..-26.62, z 45.65..47.85, facing west into the aisle; Wink plush shelf above it. Clear of Blue Basin
-//    (z 47.95..49.65), the S7/E run (z to 45.5) and the S7/I island (east end x -28.75, 1.25 m aisle).
+// Water play corner of the Agate Lagoon (S7, level 0), along the west wall facing east: Splash Targets (z 44.35..46.75) and
+// Triple Spray blasters over the Puddlepuff tub (z 49.2..50.9), with the Sniffle cabinet between them, and the Slime Division
+// bench on the east wall by the Goo Sluice exit (x -27.5..-26.62, z 45.65..47.85).
+// Products 181-197 "Slime and water toys". Presentation only: no stock or schedule rows.
+// Original names and art only: no playing cards, no Earth animals, no real marks.
 
 // Original names and art only: no playing cards, no Earth animals, no real marks. "Three Aces" is replaced by "Drop Trio";
 // Tumbletub is replaced by "Puddlepuff"; the radiation trefoil of the old Slime Division logo is replaced by a spiral gauge.
@@ -18,175 +11,23 @@ import puddleArt from '../../../assets/logos/prevn32-puddlepuff-wall.jpg?inline'
 import tripleArt from '../../../assets/logos/prevn31-triple-spray-box.jpg?inline'     // N31 Neon study, box-front label
 import {V,ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import {placeCast} from '../../people/sculpted-cast.mjs'
-import {roundedRectPath} from '../../core/canvas.mjs'
-import {requestRedraw} from '../../core/redraw.mjs'
+import {canvasMat,emblem,slimeDivision,sludgeWord,header,tankDecal} from './water-toy-plates.mjs'
 
 const PI=Math.PI
 const F=ctx.D.levels['0']+.08
 const NAVY='#13306a', NAVY2='#1b3a86', LIME='#7fe030', SKY='#4fb4f0', WHITE='#f4fbff', ORANGE='#ff8a1f', RED='#f2493a', BLUE='#2f6fe8', GREEN='#6fd62a'
 
-// ---- canvas plates ------------------------------------------------------------------------------------------------
-const mats=new Map()
-const imgLoader=new T.TextureLoader()
-function canvasMat(key,cw,ch,draw,alpha=true){
- if(typeof draw==='string'&&!mats.has(key)){                 // preview: a flat image print instead of the drawn plate
-  const t=imgLoader.load(draw,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide}))
- }
- if(!mats.has(key)){
-  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-  draw(cv.getContext('2d'),cw,ch)
-  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t,transparent:alpha,alphaTest:alpha?.04:0,side:T.DoubleSide}))
- }
- return mats.get(key)
-}
-const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
-const BLACK='"Arial Black","Trebuchet MS",Verdana,sans-serif'
 
 
-// Alien droplet: a rounded drop with one big slit-pupil eye. Replaces the three ace-of-spades marks.
-function drop(a,cx,cy,r,c,tilt=0){
- a.save();a.translate(cx,cy);a.rotate(tilt)
- a.beginPath();a.moveTo(0,-r*1.55);a.bezierCurveTo(r*.5,-r*.8,r*1.05,-r*.35,r*1.0,r*.35);a.bezierCurveTo(r*.95,r*1.0,r*.5,r*1.25,0,r*1.25)
- a.bezierCurveTo(-r*.5,r*1.25,-r*.95,r*1.0,-r,r*.35);a.bezierCurveTo(-r*1.05,-r*.35,-r*.5,-r*.8,0,-r*1.55);a.closePath()
- a.fillStyle=c;a.fill();a.lineWidth=r*.16;a.strokeStyle='#ffffff';a.stroke()
- a.fillStyle='rgba(255,255,255,.35)';a.beginPath();a.ellipse(-r*.45,-r*.15,r*.16,r*.42,.35,0,tau);a.fill()
- a.fillStyle='#ffffff';a.beginPath();a.ellipse(0,r*.28,r*.55,r*.42,0,0,tau);a.fill()
- a.fillStyle='#0b1a40';a.beginPath();a.ellipse(r*.04,r*.3,r*.13,r*.34,0,0,tau);a.fill()
- a.fillStyle='#ffffff';a.beginPath();a.arc(r*.0,r*.18,r*.05,0,tau);a.fill()
- a.restore()
-}
 
-// #192-derived emblem. Keeps the deep blue vignette, the wet grass line, the white bevel, the lime and blue palette and the
-// glossy water ribbons. New: three alien droplets instead of aces, no sprinkler head, name "Drop Trio" over a lime "Splash" banner.
-function emblem(a,W,H){
- const g=a.createRadialGradient(W/2,H*.42,W*.06,W/2,H*.5,W*.78);g.addColorStop(0,'#2358b8');g.addColorStop(.5,'#0b2a6b');g.addColorStop(1,'#020822')
- a.fillStyle=g;a.fillRect(0,0,W,H)
- const shield=inset=>{a.beginPath();a.moveTo(70+inset,112+inset);a.lineTo(140+inset,66+inset);a.lineTo(372-inset,66+inset);a.lineTo(442-inset,112+inset);a.lineTo(442-inset,332-inset);a.lineTo(256,478-inset*1.4);a.lineTo(70+inset,332-inset);a.closePath()}
- shield(0);a.lineJoin='round';a.lineWidth=20;a.strokeStyle='#ffffff';a.stroke();a.fillStyle='#0d2d72';a.fill()
- shield(14);a.lineWidth=7;a.strokeStyle='#58d83a';a.stroke()
- // water ribbons fanning out behind the drops
- a.lineCap='round'
- for(const [sx,c1x,c1y,ex,ey,w] of [[256,190,240,96,222,12],[256,170,200,118,160,9],[256,322,240,416,222,12],[256,342,200,394,160,9],[256,256,180,256,92,8]]){
-  a.strokeStyle='#bff0ff';a.lineWidth=w;a.beginPath();a.moveTo(sx,312);a.quadraticCurveTo(c1x,c1y,ex,ey);a.stroke()
-  a.strokeStyle='#ffffff';a.lineWidth=w*.3;a.beginPath();a.moveTo(sx,312);a.quadraticCurveTo(c1x,c1y-4,ex,ey-4);a.stroke()
- }
- for(const [x,y,r] of [[100,205,6],[84,178,4],[412,205,6],[430,176,4],[200,112,5],[318,112,5],[128,140,4],[386,140,4]]){a.fillStyle='#d8f6ff';a.beginPath();a.arc(x,y,r,0,tau);a.fill()}
- // the three droplets, centre one raised and bigger
- drop(a,188,206,40,'#58d83a',-.22);drop(a,324,206,40,'#ff4a3a',.22);drop(a,256,176,52,'#2a7bff',0)
- // wet grass line
- for(let i=0;i<40;i++){
-  const x=104+i*7.2, h=26+((i*37)%18), lean=((i*53)%11-5)
-  a.fillStyle=i%3?'#2fae35':'#7be34a';a.beginPath();a.moveTo(x-5,330);a.lineTo(x+lean,330-h);a.lineTo(x+5,330);a.closePath();a.fill()
- }
- // name: chunky white, navy outline, then a lime banner
- a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
- a.font=`900 74px ${BLACK}`;a.lineWidth=16;a.strokeStyle='#0a1d52';a.strokeText('DROP TRIO',256,372,320);a.fillStyle='#ffffff';a.fillText('DROP TRIO',256,372,320)
- a.fillStyle='#0a1d52';a.beginPath();a.moveTo(112,412);a.lineTo(400,412);a.lineTo(376,452);a.lineTo(136,452);a.closePath();a.fill();a.strokeStyle='#ffffff';a.lineWidth=5;a.stroke()
- a.font=`900 44px ${BLACK}`;a.fillStyle='#9cf03a';a.fillText('SPLASH',256,433,210)
- drop(a,256,468,9,'#2a7bff',0)
-}
 
 // Puddlepuff logo: #196 Tumbletub's graphic style (puffy inflatable letters, one colour each, bobbing on a clear water line)
 // under a new name, with a ringed-planet float as the central symbol in place of the floating rings.
-function puddlepuff(a,W,H){
- const cols=['#ffc61a','#3fc7ee','#ff6fa8','#2f5be0','#9a6cf0','#5fd896','#ff7b5a','#48b8f2','#ffc61a','#ff6fa8']
- // ringed planet float behind the middle letters
- const px=W/2, py=H*.2, pr=H*.17
- a.save();a.translate(px,py);a.rotate(-.35)
- a.strokeStyle='#8fe8ff';a.lineWidth=pr*.34;a.beginPath();a.ellipse(0,0,pr*2.05,pr*.62,0,Math.PI,tau);a.stroke()
- const pg=a.createRadialGradient(-pr*.35,-pr*.35,pr*.1,0,0,pr);pg.addColorStop(0,'#fff2a0');pg.addColorStop(1,'#ffb420');a.fillStyle=pg;a.beginPath();a.arc(0,0,pr,0,tau);a.fill()
- a.strokeStyle='#ffffff';a.lineWidth=5;a.stroke()
- a.strokeStyle='#8fe8ff';a.lineWidth=pr*.34;a.beginPath();a.ellipse(0,0,pr*2.05,pr*.62,0,0,Math.PI);a.stroke()
- a.strokeStyle='rgba(255,255,255,.7)';a.lineWidth=pr*.07;a.beginPath();a.ellipse(0,0,pr*2.05,pr*.62,0,.25,Math.PI-.25);a.stroke()
- a.restore()
- for(const [x,y,r,c] of [[W*.17,H*.24,26,'#ff6fa8'],[W*.83,H*.26,30,'#9a6cf0'],[W*.09,H*.5,14,'#3fc7ee'],[W*.93,H*.5,16,'#ffc61a'],[W*.3,H*.12,12,'#5fd896'],[W*.72,H*.1,14,'#ff7b5a']]){
-  a.fillStyle=c;a.beginPath();a.arc(x,y,r,0,tau);a.fill();a.fillStyle='rgba(255,255,255,.55)';a.beginPath();a.arc(x-r*.3,y-r*.3,r*.3,0,tau);a.fill()
- }
- const str='PUDDLEPUFF', n=str.length
- let px2=H*.5;a.font=`900 ${px2}px ${FONT}`
- const wd=[...str].map(c=>a.measureText(c).width), tot=wd.reduce((u,v)=>u+v,0)
- if(tot>W*.9){px2*=W*.9/tot;a.font=`900 ${px2}px ${FONT}`;for(let i=0;i<n;i++)wd[i]=a.measureText(str[i]).width}
- let x=(W-wd.reduce((u,v)=>u+v,0))/2
- a.textBaseline='middle';a.textAlign='center';a.lineJoin='round'
- ;[...str].forEach((c,i)=>{
-  const cx=x+wd[i]/2, cy=H*.58+((i%2)?-1:1)*H*.025, rot=((i*7)%5-2)*.035
-  a.save();a.translate(cx,cy);a.rotate(rot)
-  a.strokeStyle='rgba(10,50,110,.55)';a.lineWidth=px2*.2;a.strokeText(c,px2*.02,px2*.035)
-  a.strokeStyle=cols[i];a.lineWidth=px2*.16;a.strokeText(c,0,0);a.fillStyle=cols[i];a.fillText(c,0,0)
-  a.fillStyle='rgba(255,255,255,.6)';a.beginPath();a.ellipse(-wd[i]*.2,-px2*.22,wd[i]*.1,px2*.08,-.5,0,tau);a.fill()
-  a.restore();x+=wd[i]
- })
- // clear water line across the lower letters
- a.beginPath();a.moveTo(0,H*.74)
- for(let i=0;i<=24;i++)a.lineTo(W*i/24,H*.74+Math.sin(i*.9)*H*.025)
- a.lineTo(W,H);a.lineTo(0,H);a.closePath();a.fillStyle='rgba(126,222,246,.62)';a.fill()
- a.strokeStyle='rgba(255,255,255,.85)';a.lineWidth=5;a.beginPath()
- for(let i=0;i<=24;i++){const y=H*.74+Math.sin(i*.9)*H*.025;i?a.lineTo(W*i/24,y):a.moveTo(0,y)}
- a.stroke()
-}
 
-// Slime Division logo (#183): keep the lime dripping SLIME, the riveted steel DIVISION with the slime-filled O, SPECIMEN 07
-// tag and hazard strip. The radiation trefoil is replaced by a spiral gauge.
-function slimeDivision(a,W,H,flavour='',fc='#ff9a1f'){
- a.fillStyle='#1b1030';roundedRectPath(a,0,0,W,H,H*.07);a.fill()
- const pipe=(x0,y0,x1,y1,c,w)=>{a.strokeStyle=c;a.lineWidth=w;a.lineCap='round';a.beginPath();a.moveTo(x0,y0);a.quadraticCurveTo((x0+x1)/2-H*.05,(y0+y1)/2,x1,y1);a.stroke()}
- pipe(W*.06,H*.55,W*.1,H*.2,'#ff8a1f',H*.05);pipe(W*.04,H*.62,W*.08,H*.34,'#2a6cf0',H*.04);pipe(W*.94,H*.4,W*.9,H*.7,'#ff8a1f',H*.05);pipe(W*.96,H*.3,W*.93,H*.6,'#2a6cf0',H*.04)
- // spiral gauge
- const gx=W*.14, gy=H*.17, gr=H*.1
- a.fillStyle='#c8ced6';a.beginPath();a.arc(gx,gy,gr*1.2,0,tau);a.fill();a.fillStyle='#ffd21a';a.beginPath();a.arc(gx,gy,gr,0,tau);a.fill()
- a.strokeStyle='#1b1030';a.lineWidth=gr*.2;a.beginPath();for(let t=0;t<=1;t+=.02){const rr2=gr*.15+gr*.7*t, an=t*tau*1.6;t?a.lineTo(gx+rr2*cos(an),gy+rr2*sin(an)):a.moveTo(gx+rr2*cos(an),gy+rr2*sin(an))};a.stroke()
- // SLIME
- a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
- a.font=`900 ${H*.4}px ${FONT}`
- a.strokeStyle='#3a1560';a.lineWidth=H*.07;a.strokeText('SLIME',W*.5,H*.35,W*.72)
- a.fillStyle='#a4f01c';a.fillText('SLIME',W*.5,H*.35,W*.72)
- a.fillStyle='rgba(255,255,255,.45)';a.fillRect(W*.2,H*.2,W*.6,H*.018)
- for(const [dx,dl] of [[.2,.12],[.31,.08],[.43,.16],[.55,.09],[.66,.13],[.78,.1]]){
-  a.fillStyle='#a4f01c';roundedRectPath(a,W*dx,H*.4,W*.022,H*dl,W*.011);a.fill();a.beginPath();a.arc(W*dx+W*.011,H*(.4+dl),W*.018,0,tau);a.fill()
- }
- // DIVISION on riveted steel
- const pg=a.createLinearGradient(0,H*.5,0,H*.72);pg.addColorStop(0,'#eef1f4');pg.addColorStop(1,'#9aa2ad')
- a.fillStyle=pg;roundedRectPath(a,W*.1,H*.5,W*.8,H*.2,H*.025);a.fill();a.strokeStyle='#2b2f38';a.lineWidth=5;a.stroke()
- a.fillStyle='#ff8a1f'
- for(const k of [.2,.38,.62,.8]){a.save();a.translate(W*k,H*.6);a.rotate(.5);a.fillRect(-W*.006,-H*.07,W*.012,H*.14);a.fillRect(W*.014,-H*.07,W*.01,H*.14);a.restore()}
- a.fillStyle='#2a2f3a';a.font=`900 ${H*.17}px ${BLACK}`;a.fillText('DIVISION',W*.5,H*.6,W*.74)
- a.fillStyle='#8b94a0'
- for(const [x,y] of [[.12,.52],[.88,.52],[.12,.68],[.88,.68]]){a.beginPath();a.arc(W*x,H*y,H*.012,0,tau);a.fill()}
- // SPECIMEN 07 tag
- a.fillStyle='#ff8a1f';roundedRectPath(a,W*.68,H*.06,W*.22,H*.14,H*.02);a.fill();a.fillStyle='#1b1030';a.font=`900 ${H*.04}px ${BLACK}`;a.fillText('SPECIMEN',W*.77,H*.1)
- a.font=`900 ${H*.075}px ${BLACK}`;a.fillText('07',W*.77,H*.16)
- // hazard strip
- a.fillStyle='#ffd21a';roundedRectPath(a,W*.2,H*.76,W*.6,H*.1,H*.015);a.fill()
- a.save();roundedRectPath(a,W*.2,H*.76,W*.6,H*.1,H*.015);a.clip();a.fillStyle='#1b1030'
- for(let i=-4;i<18;i++){a.beginPath();a.moveTo(W*.2+i*W*.03,H*.86);a.lineTo(W*.2+i*W*.03+W*.015,H*.86);a.lineTo(W*.2+i*W*.03+W*.04,H*.76);a.lineTo(W*.2+i*W*.03+W*.025,H*.76);a.fill()}
- a.restore()
- a.fillStyle='#ffd21a';a.fillRect(W*.29,H*.77,W*.42,H*.08);a.fillStyle='#1b1030';a.font=`900 ${H*.04}px ${BLACK}`;a.fillText('NON-HAZARDOUS COMPOUND.',W*.5,H*.81,W*.4)
- if(flavour){a.fillStyle=fc;roundedRectPath(a,W*.3,H*.89,W*.4,H*.08,H*.02);a.fill();a.fillStyle='#1b1030';a.font=`900 ${H*.055}px ${BLACK}`;a.fillText(flavour,W*.5,H*.93,W*.36)}
-}
 
-// Sludge Wink drip lettering (#185): pink dripping SLUDGE over a toxic lime splash, punk-black outline.
-function sludgeWord(a,W,H){
- a.fillStyle='#b8f01c';a.beginPath();a.moveTo(0,H*.55)
- for(let i=0;i<=12;i++)a.lineTo(W*i/12,H*(.35+((i*37)%5)*.04))
- a.lineTo(W,H*.9);for(let i=12;i>=0;i--)a.lineTo(W*i/12,H*(.82+((i*19)%4)*.05));a.closePath();a.fill()
- a.textAlign='center';a.textBaseline='middle';a.lineJoin='round'
- a.font=`900 ${H*.62}px ${FONT}`;a.strokeStyle='#14101e';a.lineWidth=H*.12;a.strokeText('Sludge',W*.5,H*.46,W*.92);a.fillStyle='#ff4f9c';a.fillText('Sludge',W*.5,H*.46,W*.92)
- a.fillStyle='rgba(255,255,255,.5)';a.fillRect(W*.12,H*.24,W*.7,H*.025)
- for(const x of [.2,.36,.52,.7,.82]){a.fillStyle='#ff4f9c';roundedRectPath(a,W*x,H*.62,W*.03,H*.2,W*.015);a.fill();a.beginPath();a.arc(W*x+W*.015,H*.84,W*.022,0,tau);a.fill()}
-}
 
-// Small plates: header strips and labels.
-function header(a,W,H,txt,fg,bg,rim,sub){
- a.fillStyle=bg;roundedRectPath(a,0,0,W,H,H*.18);a.fill();a.lineWidth=H*.07;a.strokeStyle=rim;a.stroke()
- a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font=`900 ${H*(sub?.5:.62)}px ${BLACK}`
- a.fillText(txt,W*.5,H*(sub?.38:.52),W*.9)
- if(sub){a.font=`700 ${H*.22}px ${FONT}`;a.fillStyle=rim;a.fillText(sub,W*.5,H*.76,W*.9)}
-}
-function tankDecal(a,W,H){drop(a,W*.2,H*.5,H*.22,'#58d83a',-.2);drop(a,W*.5,H*.46,H*.27,'#2a7bff',0);drop(a,W*.8,H*.5,H*.22,'#ff4a3a',.2)}
 
-export default function build(){
+export default function buildWaterPlayCorner(){
  const {put,box,beam,tube}=ctx
  const G=ctx.group('water0')
  const M=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(geo,mat);m.position.copy(V(x,y,z));m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);G.add(m);return m}
@@ -423,7 +264,7 @@ export default function build(){
 
  // =====================================================================================================================
  //  SLIME DIVISION stretch lab and the Sludge Wink placeholder: S7 east wall, just outside the Goo Sluice exit
- //  (the sluice interior is full after goo2). Authored in bench-local coordinates (x along the bench, z toward the wall,
+ //  (the sluice interior is full). Authored in bench-local coordinates (x along the bench, z toward the wall,
  //  front faces -z) and rotated 90 degrees onto the east wall: it faces west into the aisle.
  // =====================================================================================================================
  const XW=-26.62, ZB=46.75, XB=-38.5, ZBK=39.84                       // wall face, bench centre along the wall, authoring origin

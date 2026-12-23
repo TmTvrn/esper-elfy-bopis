@@ -80,7 +80,7 @@ function wayBoard(b){
    for(const f of [-1,1])for(let i=0;i<3;i++)b.bar([[-.52+i*.36,2.4,f*.065],[-.43+i*.36,2.45,f*.065],[-.34+i*.36,2.4,f*.065],[-.25+i*.36,2.44,f*.065]],.014,{c:'#5cf0e4',n:5,glow:true})
  })
 }
-export function frontPipe(){
+export function buildSettlingRun(){
  hero('Lagoon · board at the way in','props0',wayBoard)
  for(const [x,a,r] of [[-25.91,PI/2,'\u2192'],[-26.05,-PI/2,'\u2190']]){ctx.sign(r==='\u2192'?'Baths '+r:r+' Baths',x,Y+2.93,41.2,1.2,.27,'#10363c',a,'#fff2d4');ctx.sign(r==='\u2192'?'Lagoon '+r:r+' Lagoon',x,Y+2.63,41.2,1.2,.24,'#10363c',a,'#9dfff0')}
  hero('Pipe Row · lamps and dials','props0',lamps);hero('Lagoon · reed lights','props0',reeds)

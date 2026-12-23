@@ -4,11 +4,11 @@ import * as T from 'three'
 import {LANDS} from '../../style/lands.mjs'
 import {builder,solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../loop.mjs'
-import {star} from '../star-post/post-office.mjs'
+import {starPlate} from '../../core/star-plate.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {ctx,V} from '../../core/scene-context.mjs'
-const Y=.08, [CU,DK]=LANDS.pipe.metal, PALE=mix(CU,'#ffffff',.3), IRON='#2c2838', INK='#1b1633', CREAM='#fff2d4', GOO='#b4f53a', JADE='#3fd6a4', AQUA='#5cf0e4', WARM='#ffe39a', RED='#e8482f', ROSE='#ff5c8a', [SM]=LANDS.star.metal
+const Y=.08, [CU,DK]=LANDS.pipe.metal, PALE=mix(CU,'#ffffff',.3), INK='#1b1633', CREAM='#fff2d4', GOO='#b4f53a', JADE='#3fd6a4', AQUA='#5cf0e4', WARM='#ffe39a', RED='#e8482f', ROSE='#ff5c8a', [SM]=LANDS.star.metal
 const FROM=-2.2, SWEEP=4.4   // the needle runs from lower left over the top to lower right
 const on=(r,t)=>{const a=FROM+SWEEP*t;return [r*sin(a),r*cos(a)]}
 // A dial of radius r at the present origin, seen from the front (-z).
@@ -89,7 +89,7 @@ function pictures(b,kind){
  else{b.ball(.036,-.085,.02,-.045,{...q,detail:1,s:[1,1,.4]});b.slab([[-.04,.04],[.07,.03],[.11,-.0],[.07,-.02],[-.04,-.02]],.012,0,0,-.045,q);b.box(.27,.028,.012,0,-.05,-.045,{c:'#8ff5d8',glow:true});for(const s of [-1,1])b.box(.022,.07,.012,s*.11,-.09,-.045,{c:'#8ff5d8',glow:true});b.bar([[.02,.04,-.045],[.05,.1,-.045]],.012,{...q,n:4})}
 }
 function marks(b){
- b.at(33.98,Y+2.66,7.36,PI,()=>pictures(b,'mat'));b.at(33.5,Y+2.7,7.36,PI,()=>star(b,.09,0,0,-.03,{c:SM}));b.at(33.02,Y+2.66,7.36,PI,()=>pictures(b,'sit'))
+ b.at(33.98,Y+2.66,7.36,PI,()=>pictures(b,'mat'));b.at(33.5,Y+2.7,7.36,PI,()=>starPlate(b,.09,0,0,-.03,{c:SM}));b.at(33.02,Y+2.66,7.36,PI,()=>pictures(b,'sit'))
  // Guest care, on the counter front: a toy that comes home, and wheels you can borrow
  const board=w=>{b.chamfer(w,.42,.05,0,0,0,{c:['#0d4a54','#157a80'],r:.03});for(const s of [-1,1])b.box(w+.04,.03,.06,0,s*.21,-.01,{c:SM})}
  b.at(9.42,Y+.6,7.955,PI,()=>{board(1.24)
@@ -98,7 +98,7 @@ function marks(b){
   b.at(-.66,-.02,-.05,0,()=>{for(const x of [-.07,.07])b.ring(.035,.012,x,-.1,0,{c:CREAM,n:10,m:4});b.slab([[-.11,.03],[.11,.03],[.06,-.06],[-.08,-.06]],.02,0,0,0,{c:'#ffcf3a',glow:true});b.bar([[.1,.03,0],[.16,.11,0]],.012,{c:CREAM,n:4});b.slab([[-.11,.03],[-.09,.11],[-.02,.13],[0,.03]],.02,0,0,0,{c:ROSE})})
   b.at(-.4,-.02,-.05,0,()=>{b.ring(.075,.013,0,-.06,0,{c:CREAM,n:14,m:4});b.bar([[-.07,.12,0],[-.05,.0,0],[.06,0,0],[.09,-.1,0]],.014,{c:'#ffcf3a',n:4,glow:true});b.ring(.024,.01,.1,-.11,0,{c:CREAM,n:8,m:4})})})
 }
-export function frontFar(){
+export function buildWaterGauges(){
  hero('Pipe Row · great gauge','props0',tall);hero('Pipe Row · dial over the wheel','props0',over);needles()
  hero('Pond · family room','props0',family);hero('Care · picture signs','props0',marks)
  ctx.group('props0');const {sign}=ctx

@@ -1,7 +1,7 @@
 // Under the Pond (atlas/pond.md). All six guest washrooms share the petal boat
 // and pearl trail. Station, Loop and Attic pick up different colours in the sail.
 import {ctx,cos,sin,tau} from '../core/scene-context.mjs'
-const pearl='#fff1d2',gold='#ffc778', plum='#54305e',jade='#2a8683',pink='#ff80ae'
+const pearl='#fff1d2',gold='#ffc778', plum='#54305e',pink='#ff80ae'
 const sail=['#ffbfd3','#ffe395','#e1c5ff']
 import * as T from 'three'
 
@@ -89,7 +89,7 @@ function boat(face,x,y,z,r,l){
  }
 }
 
-export function washstand([x,z,w,d],y,l){
+export function buildWashstand([x,z,w,d],y,l){
  const {box,put,beam}=ctx,face=facets('fit'+l)
  const side=x>0?1:-1,at=t=>z+(side===1?t:d-t)
  // Plum backsplash wall with recessed dark-plum border and stepped brass cap.
@@ -206,7 +206,7 @@ function pondWayIn(y){
  sign('WC \u2193',31.73,y+2.2,13.5,1.7,.4,ink,-Math.PI/2,pearl)
  for(const [px,rot] of [[27.6,0],[33.4,0]])box(px,y+2.3,15.045,1.9,.46,.02,gold,0,rot,0,true)
  // Closed end: a full-height panel in the stall colour, capped and skirted like the stall fronts.
- if(!ctx.P.streets||y>1){   // on the ground floor the lift housing closes the end
+ if(y>1){   // on the ground floor the lift housing closes the end
   box(26.42,y+1.15,11.3,.8,2.3,.1,jade)
   box(26.42,y+2.31,11.3,.84,.05,.14,ink)
   box(26.42,y+.06,11.3,.84,.12,.14,ink)
@@ -225,7 +225,7 @@ function reedWayIn(y){
  sign('WC \u2190',-11,y+2.3,44.62,1.8,.4,ink,Math.PI,pearl)
 }
 
-export function pondCeiling(x,y,z,l,reed){
+export function buildPondCeiling(x,y,z,l,reed){
  if(reed)reedWayIn(y);else pondWayIn(y)
  const {put,box,beam,D}=ctx,face=facets('details'+l)
  const [X,Z,W,H]=D.rooms[(reed?'REED':'WC')+l].b
@@ -236,7 +236,7 @@ export function pondCeiling(x,y,z,l,reed){
  // Keep the latches proud of the door skin and the threshold clear.
  for(let {k,b:[a,b,w,d0],l:level} of D.items){
    if(k==='stall'&&level!=='0'&&b===42.25&&a<-13){w=a<-18.9?1.27:w;a=a<-18.9?-24.95+Math.round((a+25.7)/1.38)*1.3:a<-17?-18.45:-16.22}   // as in fittings.mjs
-   const d=ctx.P.streets&&k==='stall'&&level==='0'&&a===26.8&&b===8.2?2.28:d0   // as in fittings.mjs
+   const d=k==='stall'&&level==='0'&&a===26.8&&b===8.2?2.28:d0   // as in fittings.mjs
    if(level!==l||k!=='stall'||a<X||a>=X+W||b<Z||b>=Z+H)continue
    const u=a+w/2,v=b+d
    // Crisp sage-mint stall door leaf with inset bevel panel & dark-teal bottom rail.
@@ -398,7 +398,7 @@ export function pondCeiling(x,y,z,l,reed){
 
 // Two guest care suites beside the locker banks. The recessed leaves slide
 // within the front wall. Keep a 1.5 m opening and a clear centre for a chair.
-export function guestSuite([x,z,w,d],y,h,tag){
+export function buildGuestCareRoom([x,z,w,d],y,h,tag){
  const {box,put,pad,sign,beam}=ctx
  const aid=tag==='First aid',u=x+w/2,v=z+d/2
  const wall=aid?'#94caca':'#524671', edge=aid?'#175669':'#342b55'
@@ -425,20 +425,8 @@ export function guestSuite([x,z,w,d],y,h,tag){
  box(u,y+.019,z-.5,1.5,.008,.7,aid?'#b4f9da':'#f7c695',0,0,0,true)
  if(!aid)box(u,y+2.17,z+.55,1.3,.03,.9,'#f7c695',0,0,0,true)
  // Offset the rest surface from the door. A curtain stacks on the head side.
- if(aid&&ctx.P.streets){}   // the room is in park/front-aid.mjs
- else if(aid){
-   box(x+.75,y+.291,v+.27,.72,.56,1.92,edge)
-   box(x+.75,y+.622,v+.27,.89,.135,2.07,pearl)
-   put('round',x+.75,y+.739,v+.967,.384,.104,.234,'#89c9c4')
-   beam([x+1.46,y+2.39,v-1.12],[x+1.46,y+2.39,end-.1],.034,pearl)
-   for(let i=0;i<6;i++)box(x+1.46,y+1.33,end-.18-i*.104,.113,2.08,.113,i%2?'#509fa7':jade,0,.42,0)
-   box(x+w-.438,y+.45,v+.42,.62,.87,2.04,edge)
-   box(x+w-.438,y+.91,v+.42,.65,.06,2.08,pearl)
-   for(let j=0;j<3;j++)box(x+w-.41,y+1.15,v-.19+j*.39,.36,.41,.276,[jade,'#efb278',plum][j])
-   for(const q of [-1,1])box(u+q*.69,y+2.87,v,.19,.046,2.9,pearl,0,0,0,true)
-   box(u+.38,y+1.59,end-.064,1.27,.85,.116,edge)
-   sign('Supplies',u+.38,y+1.59,end-.13,1.14,.29,edge,0,pearl)
- }else{
+ // The first-aid room itself is in lands/star-post/first-aid-room.mjs.
+ if(!aid){
    // No moving lights or screens. A warm crescent echoes the arch of the seat.
    box(u,y+.256,end-.61,2.67,.47,.94,edge)
    box(u,y+.81,end-.282,2.72,.91,.25,'#8471a3')
@@ -453,3 +441,6 @@ export function guestSuite([x,z,w,d],y,h,tag){
    }
  }
 }
+export {buildWashstand as washstand} // forward
+export {buildPondCeiling as pondCeiling} // forward
+export {buildGuestCareRoom as guestSuite} // forward
