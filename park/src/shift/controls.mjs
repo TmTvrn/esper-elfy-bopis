@@ -1,10 +1,12 @@
-// The keys, mouse and touch of a shift or a walk, taken from the store game's own input.
+// The keys, mouse and touch of a shift or a walk, taken from the store game's own input. A day at work has its own
+// reading of them, with a gamepad besides: training/input.mjs.
 import {EventBus} from '../../../game/src/core/events.js'
 import {Keyboard} from '../../../game/src/input/keyboard.js'
 import {Controls} from '../../../game/src/input/controls.js'
 import {PointerLook} from '../../../game/src/input/pointer-look.js'
 import {BINDINGS} from '../../../game/src/input/bindings.js'
 import {PLAYER} from '../../../game/src/game/player-state.js'
+import {createDayInput} from './training/input.mjs'
 
 const KEYS = {
   hold: BINDINGS.hold,
@@ -31,14 +33,24 @@ export function createControls({canvas, head, touch, dragging}) {
     look = new PointerLook(canvas, bus)
   look.preferTouch = touch
   look.enabled = false
-  const controls = new Controls(new Keyboard(window, KEYS, bus), look)
+  // The shift's and the walk's keys speak through a board of their own, so that a day at work can silence them:
+  // there Space drifts and Tab is the cuff.
+  const old = new EventBus(),
+    controls = new Controls(new Keyboard(window, KEYS, old), look),
+    day = createDayInput({bus, look, head, stick: controls.stick, canvas, touch})
+  controls.input = day
+  bus.on('control:active', on => old.emit('control:active', on))
+  old.on('action', a => !day.active && bus.emit('action', a))
   bus.on('look', ({dx, dy}) => {
-    head.yaw += dx * PLAYER.lookSensitivity
-    head.pitch = clampPitch(head.pitch - dy * PLAYER.lookSensitivity)
+    const {look: speed = 1, invertY} = day.active ? day.settings : {},
+      turn = PLAYER.lookSensitivity * speed
+    head.yaw += dx * turn
+    head.pitch = clampPitch(head.pitch - dy * turn * (invertY ? -1 : 1))
   })
   /** The keys that turn the head, for one step; returns what the feet should do. */
   function steer(dt) {
     const i = controls.intent()
+    if (day.active) return day.steer(dt, i)
     head.yaw -= i.turn * 1.9 * dt
     head.pitch = clampPitch(head.pitch + i.tilt * 1.4 * dt)
     return {
