@@ -7,12 +7,13 @@
 //   marchOn()        whether it is out
 //   passing(x,z)     for somebody on level 1: {d, x, z, dx, dz, face} when the march is near, or null
 // By itself it sets out at 150 s and every eight minutes after, and six seconds after the hour turns to evening.
-// It never sets out on top of the Turn of the Tide (park/turn.mjs): it waits for the wave to pass.
+// It never sets out on top of the Turn of the Tide (turn-of-the-tide.mjs): it waits for the wave to pass.
 import * as T from 'three'
-import {ctx,V} from '../core/scene-context.mjs'
+import {ctx} from '../core/scene-context.mjs'
 import {every,time} from '../core/clock.mjs'
 import {builder,geometry,PI,sin,cos} from '../core/prop-kit.mjs'
-import {walkerMaterial,STRIDE,TINTS} from '../people/travellers.mjs'
+import {STRIDE,TINTS} from '../people/traveller-figures.mjs'
+import {walkerMaterial} from '../people/person-shaders.mjs'
 import {turnOn} from './turn-of-the-tide.mjs'
 import {source} from '../sound/index.mjs'
 
@@ -119,8 +120,9 @@ function build(){
 }
 
 // ---- where everybody is ----
-const M=new T.Matrix4(),Q=new T.Quaternion(),P=new T.Vector3(),ONE=new T.Vector3(1,1,1),HIDE=new T.Vector3(0,0,0),UP=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0),Q2=new T.Quaternion()
-let start=null,spots=[],lead=0
+const M=new T.Matrix4(),Q=new T.Quaternion(),P=new T.Vector3(),ONE=new T.Vector3(1,1,1),HIDE=new T.Vector3(0,0,0),UP=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0),at_=new T.Vector3(),Q2=new T.Quaternion()
+let start=null,spots=[],lead=0,ahead=[] // spots: where the march is; ahead: the few metres in front of the leader
+const AHEAD=[1.5,3,4.5,6]
 // place and heading for somebody s metres along the way and lat metres to the right of it
 function stand(s,lat){
  const p=at(s),b=at(s-.45),f=at(s+.45),dx=f[0]-b[0],dz=f[1]-b[1],l=Math.hypot(dx,dz)||1
@@ -130,7 +132,7 @@ function pose(now){
  lead=now*SPEED;spots=[]
  for(const w of WHO){
   const s=lead-w.back,out=s>0&&s<LENGTH,p=stand(s,w.lat),step=s/(4*w.stride),bob=out?.012*(1-cos(step*PI*4)):0
-  Q.setFromAxisAngle(UP,p.a);const at_=V(p.x,FLOOR,p.z)
+  Q.setFromAxisAngle(UP,p.a);at_.set(p.x,FLOOR,-p.z)
   w.mesh.setMatrixAt(w.i,M.compose(at_,Q,out?ONE:HIDE))
   const g=w.mesh.geometry.attributes.aGait.array;g[w.i*3]=step-Math.floor(step);g[w.i*3+1]=out?1:0;g[w.i*3+2]=0
   // what is carried rises and sways with the step
@@ -139,11 +141,12 @@ function pose(now){
   if(out)spots.push(stand(s,0)) // the middle of the march's line, whichever side they walk on
  }
  const s=lead-FLOAT,out=s>0&&s<LENGTH,p=stand(s,0)
- Q.setFromAxisAngle(UP,p.a);matrices[WHO.float].compose(V(p.x,FLOOR,p.z),Q,out?ONE:HIDE)
+ Q.setFromAxisAngle(UP,p.a);matrices[WHO.float].compose(at_.set(p.x,FLOOR,-p.z),Q,out?ONE:HIDE)
  // two slow nods and then a little start, as if it had nearly dropped off
  const n=(now%7)/7,nod=n<.8?.2*(1-cos(n/.8*PI*4))/2+n*.14:.11*(1-(n-.8)/.2)**3
  M.makeRotationX(nod);M.setPosition(0,.72,.56);matrices[WHO.head].multiplyMatrices(matrices[WHO.float],M)
  if(out)spots.push(p,stand(s+.7,0),stand(s-.7,0))
+ ahead=AHEAD.map(d=>lead+d).filter(s=>s>0&&s<LENGTH).map(s=>stand(s,0))
  for(const m of people){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.aGait.needsUpdate=true}
  group.visible=spots.length>0
  // the tune walks with the drummers
@@ -163,7 +166,7 @@ export function passing(x,z,reach=5.5){
  let best=null,d=reach
  for(const p of spots){const q=Math.hypot(p.x-x,p.z-z);if(q<d){d=q;best=p}}
  // and whoever stands on the few metres just ahead of the leader makes way before it arrives
- for(const ahead of [1.5,3,4.5,6]){const s=lead+ahead;if(s>0&&s<LENGTH){const p=stand(s,0),q=Math.hypot(p.x-x,p.z-z);if(q<d){d=q;best=p}}}
+ for(const p of ahead){const q=Math.hypot(p.x-x,p.z-z);if(q<d){d=q;best=p}}
  return best&&{d,x:best.x,z:best.z,dx:best.dx,dz:best.dz}
 }
 
