@@ -8,15 +8,29 @@ const MOMENTS = [
 // Seconds of game to let pass before the picture, so that what the moment shows has arrived on screen.
 const AFTER = {offer: 1, flash: 1, handed: 1.2, arrived: 3, incident: 5, phase: 3, hit: 0.5, packing: 0.4}
 
-export default async function wholeDay(player, {day = 0, stunts = true}) {
+export default async function wholeDay(player, options) {
+  const {day = 0, stunts = true} = options
   await fromMenu(player, day)
   await player.shot('started')
   const seen = new Set(),
     timeline = []
   let did = !stunts,
-    office = 0
+    office = 0,
+    still = {at: '', since: 0, told: 0}
+  const began = Date.now(),
+    late = () => Date.now() - began > (options.minutes ?? 8) * 60e3
   for (let i = 0; i < 400; i++) {
     const kinds = MOMENTS.filter(k => !seen.has(k))
+    // does the bot get anywhere?
+    const now = JSON.parse((await player.state()) || '{}'),
+      at = JSON.stringify(now.at?.slice(0, 3))
+    if (at !== still.at) still = {at, since: i, told: still.told}
+    else if (i - still.since > 4 && now.goal && still.told < 3) {
+      still.told++
+      still.since = i
+      console.log('STOOD STILL', JSON.stringify(now))
+      await player.shot('stood-still')
+    }
     const got = await player.advance({kinds, seconds: 45, test: did ? null : "day.phaseId === 'morning' && day.t > 14"})
     if (got.why === 'done') break
     if (got.why === 'stopped') {
@@ -43,7 +57,7 @@ export default async function wholeDay(player, {day = 0, stunts = true}) {
       if (got.why === 'phase') seen.delete('phase')
       await player.advance({seconds: AFTER[got.why] || 0.2})
       const name = got.why === 'phase' ? 'phase-' + got.phase : got.why
-      if (!seen.has('pic-' + name)) await player.shot(name)
+      if (!seen.has('pic-' + name) && (!late() || got.why === 'phase' || got.why === 'incident')) await player.shot(name)
       seen.add('pic-' + name)
       if (got.why === 'incident') {
         await player.advance({seconds: 7})
