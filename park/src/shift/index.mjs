@@ -20,6 +20,7 @@ import {Day} from './day/day.mjs'
 import {createParts} from './day/parts.mjs'
 import {createHome} from './wrist/home.mjs'
 import {loadSettings} from './training/settings.mjs'
+import {Spree} from './spree/spree-rules.mjs'
 import {Bot} from './sim/bot.mjs'
 import {Stroll, grounds} from './sim/stroll.mjs'
 import {burnScene} from './scene-solids.mjs'
@@ -46,6 +47,8 @@ const alone = () => {
   for (const level of '012BG') hold(null, null, level)
 }
 const openDialog = () => document.querySelector('dialog[open]')
+// The kinds of shift that are played with a day's parts.
+const worksWithParts = mode => mode === 'day' || mode === 'spree'
 
 /** view.park(): the running park (its hour, power, map, passport and touch); by default window.study. */
 export function workShift(view) {
@@ -207,7 +210,8 @@ export function workShift(view) {
     parts?.end(shift)
     parts = null
     stage?.dispose()
-    shift = new (mode === '4471' ? Race : mode === 'day' ? Day : Shift)(world, {...o, eye: EYE})
+    const Kind = {4471: Race, day: Day, spree: Spree}[mode] || Shift
+    shift = new Kind(world, {...o, eye: EYE})
     stage = new Stage(scene, cam, world, still, goods, lot)
     stage.machine((ctx.P?.props || []).find(p => p[0] === 'timeclock'))
     parkLights.lights(shift, true)
@@ -222,8 +226,8 @@ export function workShift(view) {
     ctx.parked?.(false)
     shift.elsewhere = touching
     camera.lens()
-    hud.day(mode === 'day')
-    if (mode === 'day') {
+    hud.day(worksWithParts(mode))
+    if (worksWithParts(mode)) {
       parts = createParts(kit())
       parts.begin(shift)
     }
@@ -617,10 +621,8 @@ export function workShift(view) {
     })
     draw(dt)
   }
-  function frame(alpha, dt, now) {
-    if (roam) return wander(alpha, dt)
-    if (!shift) return
-    stand(shift, alpha)
+  /** The shift's own screen and stage: the line on the floor, the marker, the cart and hands. */
+  function guided(now) {
     const g = shift.guide(),
       near = reach(g)
     if (g.path?.length > 1) {
@@ -631,6 +633,12 @@ export function workShift(view) {
     }
     hud.frame(shift, g, near)
     stage.frame(shift, g, eye, now)
+  }
+  function frame(alpha, dt, now) {
+    if (roam) return wander(alpha, dt)
+    if (!shift) return
+    stand(shift, alpha)
+    if (!shift.ownsScreen) guided(now)
     parts?.frame(shift, eye, dt || 0, now)
     parkLights.follow(shift, now, dt || 0)
     draw(dt)
