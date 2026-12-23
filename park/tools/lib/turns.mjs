@@ -3,7 +3,7 @@
 import {mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-const KINDS = {park: {most: 1, needs: 7000}, lab: {most: 2, needs: 900}},
+const KINDS = {park: {most: 2, needs: 7000}, lab: {most: 2, needs: 900}},
   STALE = 40e3, // a turn whose holder has not been heard of for this long is over
   LONGEST = 12 * 60e3 // a visit that takes longer hangs, or wants too much at once
 const freeMB = () => {

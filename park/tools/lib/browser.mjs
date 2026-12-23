@@ -17,7 +17,20 @@ export async function launchBrowser() {
   } catch {
     ;({chromium} = require(join(execSync('npm root -g').toString().trim(), 'playwright')))
   }
-  return chromium.launch({args: SOFTWARE_GL, ...(process.env.BROWSER_BIN && {executablePath: process.env.BROWSER_BIN})})
+  const browser = await chromium.launch({args: SOFTWARE_GL, ...(process.env.BROWSER_BIN && {executablePath: process.env.BROWSER_BIN})}),
+    open = browser.newPage.bind(browser)
+  browser.newPage = async options => {
+    const page = await open(options)
+    await page.addInitScript(freeMouse)
+    return page
+  }
+  return browser
+}
+
+// Without a window, a locked mouse reports "moved by 0" without end: half a million events in seconds, and gigabytes of them.
+// The park can be played without the lock, so the tools never give it.
+const freeMouse = () => {
+  Element.prototype.requestPointerLock = async () => {}
 }
 
 /** Runs `job(page)` on `path` of a fresh server and returns its result. Page errors are printed. */

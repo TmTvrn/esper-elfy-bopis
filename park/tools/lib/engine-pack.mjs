@@ -8,7 +8,9 @@ import {PARK, MODULES} from './paths.mjs'
 
 export const engineFile = resolve(MODULES, '@dimforge/rapier3d-compat/dist/rapier.mjs')
 /** Every printable letter that is safe between double quotes in a script in a page: 91 of them, so two carry 13 bits. */
-export const LETTERS = Array.from({length: 94}, (_, i) => String.fromCharCode(33 + i)).filter(c => !'"\\<'.includes(c)).join('')
+export const LETTERS = Array.from({length: 94}, (_, i) => String.fromCharCode(33 + i))
+  .filter(c => !'"\\<'.includes(c))
+  .join('')
 
 export function pack(bytes) {
   const out = []
