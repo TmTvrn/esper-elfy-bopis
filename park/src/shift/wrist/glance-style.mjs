@@ -1,7 +1,7 @@
 // Where the little that is always on glass sits, and how it moves.
 export const glanceCss = `
 .dw-glance .pinned,.dw-glance>.bloom3{position:absolute}
-.dw-glance.behind :is(.totes,.prompt,.pinger,.notes,.palm,.lesson){opacity:0;transition:opacity .15s}
+.dw-glance.behind :is(.totes,.prompt,.pinger,.notes,.palm,.lesson,.offers){opacity:0;transition:opacity .15s}
 .dw-glance .sun{position:relative;margin-top:calc(-2*var(--u));width:calc(440*var(--u));max-width:100%;height:calc(82*var(--u));flex:none;text-align:center}
 .sun svg{display:block;width:100%;overflow:visible}
 .sun .shade{fill:none;stroke:#06203a;stroke-opacity:.42;stroke-width:15;stroke-linecap:round}
@@ -53,9 +53,13 @@ export const glanceCss = `
 .totes .where{flex:1;min-width:0}.totes .land{display:flex;align-items:center;gap:calc(8*var(--u))}.totes .land b{font-size:calc(25*var(--t));line-height:1;white-space:nowrap}
 .totes .name{font:600 calc(15*var(--t))/1.2 Fredoka,system-ui;color:var(--dim);margin-top:calc(3*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .totes .next .time{align-self:flex-start;font-size:calc(19*var(--t));margin-top:calc(8*var(--u));padding:0 .3em;border-radius:.6em}
+.totes .clock{align-self:flex-start;text-align:center}.dew .totes .clock small{display:block;font:600 calc(13.5*var(--t)) Fredoka,system-ui;color:var(--dim);margin-top:calc(2*var(--u))}
 .totes .next.soon .time{background:#ffd069;color:#3d1e00}.totes .next.last .time{background:#ff6450;color:#2d0503}
 .totes .neck{position:absolute;left:0;top:calc(90*var(--u));width:calc(304*var(--u));height:calc(50*var(--u));overflow:visible;opacity:0;transition:opacity .2s}.totes .neck.on{opacity:1}
 .totes .neck path{fill:var(--c);fill-opacity:.9;stroke:var(--rim-b);stroke-width:1}
+
+.dw-glance .offers{flex:none;display:flex;align-items:center;gap:calc(9*var(--u));padding:calc(6*var(--u)) calc(14*var(--u)) calc(7*var(--u)) calc(13*var(--u));max-width:calc(292*var(--u));margin-left:calc(6*var(--u));--a:#f4fff4;--b:#c4f5d2;--c:#74dca4;--rim-b:#1c8f62;--ink:#06351f;--dim:#17553a;opacity:0;transform:translateX(-20px) scale(.8);transition:opacity .18s,transform var(--pop)}.offers.on{opacity:1;transform:none}
+.offers b{font-size:calc(15.5*var(--t));line-height:1.15}.offers .dw-icon{font-size:calc(18*var(--u))}.offers .dw-key{background:var(--ink);color:var(--a);box-shadow:none;margin-left:auto}
 
 .dw-glance .curb{margin-right:calc(-14*var(--u));flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:flex-end;gap:calc(9*var(--u))}
 .car{display:flex;align-items:center;gap:calc(9*var(--u));padding:calc(5*var(--u)) calc(30*var(--u)) calc(6*var(--u)) calc(7*var(--u));min-width:calc(206*var(--u));animation:dwslide var(--open) both;transition:transform var(--open),opacity .3s}
@@ -113,6 +117,6 @@ export const glanceCss = `
 .dew .option{pointer-events:auto;display:flex;align-items:center;gap:calc(9*var(--u));min-height:calc(max(44px,46*var(--u)));padding:calc(7*var(--u)) calc(19*var(--u)) calc(8*var(--u)) calc(11*var(--u));font:600 calc(16.5*var(--t)) Fredoka,system-ui;color:var(--ink);animation:dwin var(--pop) both;animation-delay:calc(var(--i)*40ms)}
 .option .dw-key{background:var(--ink);color:var(--a);box-shadow:none}
 .dw-glance:has(.ask.on) .prompt{opacity:0!important}
-@media(max-aspect-ratio:4/5){.dw-glance .prompt{max-width:80vw}.totes .next .time{display:none}}
-@media(max-height:520px){.totes .next .time{display:none}.dw-places .in-left{padding-left:10px;padding-bottom:8px}}
+@media(max-aspect-ratio:4/5){.dw-glance .prompt{max-width:80vw}.totes .next .clock{display:none}}
+@media(max-height:520px){.totes .next .clock{display:none}.dw-places .in-left{padding-left:10px;padding-bottom:8px}}
 `

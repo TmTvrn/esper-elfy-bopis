@@ -1,6 +1,7 @@
 // What is said out loud: a bubble over whoever says it, the banner for the loudspeakers, and a note for small things.
 import {Vector3} from 'three'
 import {el, style, HORN} from './ui.mjs'
+import {place} from '../wrist/kit.mjs'
 
 const AT = new Vector3()
 
@@ -13,9 +14,9 @@ export function createTalk(cam, sound) {
   let pa = null,
     note = null
   const lasts = text => 1.4 + text.length * 0.055
-  const gone = (e, after = 300) => {
+  const gone = (e, leave = () => e.remove(), after = 300) => {
     e.classList.add('out')
-    setTimeout(() => e.remove(), after)
+    setTimeout(leave, after)
   }
   return {
     /** who: {id, name, color, figure}. Returns the seconds the mouth should move. */
@@ -31,18 +32,18 @@ export function createTalk(cam, sound) {
       return secs
     },
     announce(text, who = 'brightly') {
-      pa?.e.remove()
+      pa?.leave()
       const e = el('div.cl-pa.cl-glass', null, el('i', {html: HORN}), el('div', null, el('b', null, 'Mr. Brightly, all speakers'), text))
-      layer.append(e)
-      const secs = sound?.('speak', {who, text, speaker: true, mood: 'happy'}) || lasts(text) * 0.6
-      pa = {e, left: lasts(text) + 0.8}
+      // the cuff's kit gives it the spot under the clock, clear of everything else
+      const leave = place('banner', e),
+        secs = sound?.('speak', {who, text, speaker: true, mood: 'happy'}) || lasts(text) * 0.6
+      pa = {e, leave, left: lasts(text) + 0.8}
       return secs
     },
     note(text) {
-      note?.e.remove()
+      note?.leave()
       const e = el('div.cl-note.cl-glass', null, text)
-      layer.append(e)
-      note = {e, left: lasts(text) + 0.6}
+      note = {e, leave: place('banner', e), left: lasts(text) + 0.6}
     },
     /** Follows the heads. Bubbles for somebody out of sight wait at nothing. */
     frame(dt, level) {
@@ -70,11 +71,14 @@ export function createTalk(cam, sound) {
         [note, () => (note = null)],
       ])
         if (o && (o.left -= dt) <= 0) {
-          gone(o.e, 450)
+          gone(o.e, o.leave, 450)
           clear()
         }
     },
     clear() {
+      pa?.leave()
+      note?.leave()
+      pa = note = null
       layer.remove()
       bubbles.length = 0
     },

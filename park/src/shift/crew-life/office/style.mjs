@@ -1,5 +1,5 @@
 export const CSS = `
-.dew .cl-office{position:absolute;right:max(16px,3.5vw);top:50%;translate:0 -50%;width:min(440px,46vw);max-height:calc(100vh - 24px);overflow:auto;padding:20px 24px;text-align:center}
+.dew .cl-office{position:absolute;right:max(16px,3.5vw);top:50%;translate:0 -50%;width:min(440px,46vw);padding:20px 24px;text-align:center}
 .cl-office h2{margin:0 0 6px}
 .cl-office .dw-button.action{width:100%;justify-content:center;margin-top:10px}
 .cl-wall{position:fixed;inset:0;pointer-events:none;z-index:4;transition:background 1.2s}
@@ -34,6 +34,6 @@ export const CSS = `
 .cl-story{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(520px,88vw);text-align:center;color:#f4edff;font:500 20px/1.5 system-ui;z-index:6}
 .cl-story p{animation:cl-feed .8s both}
 .cl-story .dw-button{margin-top:18px}
-@media(max-width:700px){.dew .cl-office{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none;max-height:64vh}.cl-said{top:8px;bottom:auto;left:8px;max-width:calc(100vw - 16px)}}
+@media(max-width:700px){.dew .cl-office{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none}.cl-said{top:8px;bottom:auto;left:8px;max-width:calc(100vw - 16px)}}
 @media(prefers-reduced-motion:reduce){.cl-said.in,.cl-stamp,.cl-line,.cl-story p{animation:none}}
 `
