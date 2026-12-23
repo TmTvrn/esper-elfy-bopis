@@ -31,6 +31,6 @@ West’s case bottom is at y 1.69. The lowest cart ray reaches the near rail bou
 
 ### How to check
 
-At 6026f1be sample [lunaLine](../../art-source/shelf-atlas/display-lab/floor/luna-line.js#L164-L213) at 20 Hz over seven seconds. After each tick update transforms and project mesh vertices including the intake and vent instances. Use [75° vertical field](../../game/src/render/cameras.js#L9) and 288 / tan(37.5°) focal length. At the west return mark the moving silhouette starts at column 571 cart or 572 standing. Tanglefin’s box ends at 531 or 533. Even the static cabin’s approximate box starts beyond 567. Retain this gap through a full walk before approving.
+At 6026f1be sample [lunaLine](../../art-source/shelf-atlas/display-lab/floor/luna-line.js#L164-L213) at 20 Hz over seven seconds. After each tick update transforms and project mesh vertices including the intake and vent instances. Use [75° vertical field](../../archive/gray-store/src/render/cameras.js#L9) and 288 / tan(37.5°) focal length. At the west return mark the moving silhouette starts at column 571 cart or 572 standing. Tanglefin’s box ends at 531 or 533. Even the static cabin’s approximate box starts beyond 567. Retain this gap through a full walk before approving.
 
 These are sampled projections of the existing animation and proposed boxes. Check the final coils, skyline, parked traffic, reflections and passing shoppers in motion. No new passenger access, working berth or landing pad is assumed.

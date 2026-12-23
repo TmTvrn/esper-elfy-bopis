@@ -1,6 +1,6 @@
 // One shift as crew. Plain data, 60 steps a second, the same result every time for the same seed and inputs.
 // step(dt,input) moves time. act(name,value) is what the player's hands do. guide() says what to do next and where.
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 import {Ledger} from './stock-ledger.mjs'
 import {walk, cartAt, turn} from './walker.mjs'
 import {DEFAULTS, LEVEL, over, near} from './work-terms.mjs'

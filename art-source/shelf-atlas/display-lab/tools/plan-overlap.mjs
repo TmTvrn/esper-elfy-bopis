@@ -5,7 +5,7 @@
 //
 // Two checks, each against a recorded baseline so the gate fails only on NEW problems:
 //  1. Overlaps: solids from buildFloor() with different area names that interpenetrate by more
-//     than 2 cm on all three axes (the rule of game/tools/check-layout.mjs, minus the
+//     than 2 cm on all three axes (the rule of archive/gray-store/tools/check-layout.mjs, minus the
 //     same-area exemption the private floor needs for composite fixtures).
 //  2. Stops: every tour, site and feature camera stop must
 //     - stand outside every solid (point in box),
@@ -17,7 +17,7 @@
 import { registerHooks } from 'node:module'
 import { pathToFileURL } from 'node:url'
 
-const three = new URL('../../../../game/node_modules/three/', import.meta.url)
+const three = new URL('../../../../archive/gray-store/node_modules/three/', import.meta.url)
 const hook = registerHooks({ resolve: (id, ctx, next) =>
   id === 'three' ? { url: new URL('build/three.module.js', three).href, shortCircuit: true }
     : id.startsWith('three/addons/') ? { url: new URL(id.replace('three/addons/', 'examples/jsm/'), three).href, shortCircuit: true }

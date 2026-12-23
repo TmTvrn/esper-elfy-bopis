@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
-import {GLTFLoader} from '../../../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {GLTFLoader} from '../../../../../../archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {batchMesh} from '../../../tools/batch-mesh.mjs'
 import {cabinetCasts} from '../../../floor/cabinet-casts.js'
 import {cabinetWall} from '../../../floor/cabinet-wall.js'
@@ -68,7 +68,7 @@ neon3.maps={albedo:tex(mat.pbrMetallicRoughness.baseColorTexture),normal:tex(mat
   scale:mat.normalTexture.scale,orm:tex(mat.pbrMetallicRoughness.metallicRoughnessTexture)}
 
 // One standalone file. Bundle the installed renderer with its license.
-const three='../../../../../../game/node_modules/three/'
+const three='../../../../../../archive/gray-store/node_modules/three/'
 const bundle={
   rows:rows.map(r=>r.id===id?{...r,guide:guide(r),face:undefined,profile:undefined,front:undefined,side:undefined}:{name:toys[r.id].name,edition:r.edition,max:r.max}),
   portrait:toys[id].src,depth,art,original,neon3,

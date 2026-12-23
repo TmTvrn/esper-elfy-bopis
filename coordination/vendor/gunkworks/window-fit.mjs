@@ -3,9 +3,9 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {strict as assert} from 'node:assert'
-import {GLTFLoader} from '../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
-import {Vector3} from '../../../game/node_modules/three/build/three.module.js'
-import {PLAYER} from '../../../game/src/game/player-state.js'
+import {GLTFLoader} from '../../../archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {Vector3} from '../../../archive/gray-store/node_modules/three/build/three.module.js'
+import {PLAYER} from '../../../archive/gray-store/src/game/player-state.js'
 import {cartEye} from '../../../art-source/shelf-atlas/display-lab/floor/shot-framing.js'
 import game,{columns,deck,edges,gunkSite,opening,rows,stock} from '../../../art-source/shelf-atlas/display-lab/floor/gunkworks-feature.js'
 const lab=new URL('../../../art-source/shelf-atlas/display-lab/',import.meta.url)

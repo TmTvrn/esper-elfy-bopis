@@ -1,7 +1,7 @@
 // The Turbo Puff racer (Pitlane Puff) in Crawler Canyon.
 import {PI, rig, slab, STEEL, GUN, INK, canyonMark} from './toy-display-kit.mjs'
 import {cos, sin, ctx} from '../../core/scene-context.mjs'
-import puffMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__turbo-slug-pocket-racer/mark.webp?inline'
+import puffMark from '../../../assets/brands/turbo-slug-pocket-racer-mark.webp?inline'
 
 const puffBurst = (g, w, h) => {
   g.fillStyle = '#c4151c'

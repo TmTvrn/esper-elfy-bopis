@@ -10,7 +10,7 @@ NAMES = {'mab': 'Mab Milktooth', 'hushlurk': 'Hushlurk', 'tallowgob': 'Tallowgob
 FIGID = {'mab': 'mab_milktooth', 'hushlurk': 'seam_stalker', 'tallowgob': 'apron_ghoul'}
 head = subprocess.check_output(['git', '-C', REPO, 'rev-parse', 'HEAD'], text=True).strip()
 out = {'product': 'Split Grins (Cabinet 13 upper row)', 'units': 'game mm; package frame origin = bottom centre of the FRONT face, x right, y up, z toward shoppers',
-       'fail_rule': 'any clearance under 5 mm', 'renderer': {'engine': 'three.js r' + json.load(open(f'{REPO}/game/node_modules/three/package.json'))['version'],
+       'fail_rule': 'any clearance under 5 mm', 'renderer': {'engine': 'three.js r' + json.load(open(f'{REPO}/archive/gray-store/node_modules/three/package.json'))['version'],
        'browser': 'headless Chromium (Playwright 1.63), --use-gl=angle --use-angle=swiftshader', 'size_px': [1400, 1050],
        'views': {'front_eye_1620': 'eye 1.62 m, 1.4 m from the pack face', 'front_cart_950': 'eye 0.95 m, 1.4 m', 'three_quarter': '3/4 from front right',
                  'top_cutaway': 'orthographic straight down, lid and PET hidden'}, 'shelf_y_m': 0.959, 'shelf_note': 'cabinet-wall.js upper-row carton bottom'},

@@ -1,12 +1,12 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {build} from '../../../../../game/node_modules/vite/dist/node/index.js'
+import {build} from '../../../../../archive/gray-store/node_modules/vite/dist/node/index.js'
 import {rows} from '../../sketch.mjs'
 
 const path=n=>fileURLToPath(new URL(n,import.meta.url))
 const src=n=>readFileSync(path(n),'utf8')
-const three='../../../../../game/node_modules/three/'
+const three='../../../../../archive/gray-store/node_modules/three/'
 function fileData(name,type){
   const buf=readFileSync(path(name))
   assert.ok(buf.length>1024,'Hydrate '+name+' from LFS')

@@ -4,6 +4,8 @@
 
 Steven wants the Mac to hold everything that is on GitHub. **All of it is on `main`**: every one of the 203 published branches is contained in it. So this is one fast-forward, plus the art files. Nothing has to be merged branch by branch. The exact commit is in Steven's message and on [TmTvrn/esper-elfy-bopis#45](https://github.com/TmTvrn/esper-elfy-bopis/issues/45). This page is the current one; it replaces the older Desktop steps in `astra/main-handoff.md`.
 
+**Later the same day:** the gray store moved from `game/` to [`archive/gray-store/`](../archive/README.md), and the park now has its own packages. The commands below are already the new ones. An old `game/` folder left on the Mac holds only ignored packages and builds.
+
 ## What to expect
 
 | | |
@@ -72,7 +74,8 @@ If another worktree already has `main` checked out, run this step there. A clean
 ```sh
 git lfs install --local
 git lfs pull
-npm --prefix game ci
+npm --prefix park ci
+npm --prefix archive/gray-store ci
 ```
 
 The plan checks need three Python packages. A folder of their own keeps them apart from everything else. The `python3` on a Mac can be 3.9, which is too old; `python3 --version` tells.
@@ -102,14 +105,15 @@ git merge origin/main
 In the same terminal as step 4, so the Python packages are found:
 
 ```sh
-npm --prefix game run verify
-npm --prefix game run check:repo
+npm --prefix archive/gray-store run verify
+npm --prefix park run check:repo
+npm --prefix park test
 npm --prefix park run check
 git lfs fsck --objects HEAD
 find art-source/shelf-atlas/media -type f | wc -l
 ```
 
-Expect 65 of 65 game tests, 14 of 14 repository checks, every park check `ok`, no broken LFS objects, and the same number of media files as in step 1. The park check takes two to four minutes.
+Expect 65 of 65 gray store tests, every park test passing, 14 of 14 repository checks, every park check `ok`, no broken LFS objects, and the same number of media files as in step 1. The park check takes two to four minutes.
 
 Then open it:
 

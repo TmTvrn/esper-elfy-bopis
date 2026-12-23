@@ -1,4 +1,4 @@
-# Fast checks without Git LFS (a few seconds). The full integration gate, which needs every LFS
+# Fast checks without Git LFS (a few minutes). The full integration gate, which needs every LFS
 # file and a browser, stays manual: tools/refactor-gate.sh (coordination/refactor/CHECKPOINT.md).
 name: check
 on:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,7 +19,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: game/package-lock.json
-      - run: npm --prefix game ci
-      - run: npm --prefix game run check:repo
-      - run: npm --prefix game run verify
+          cache-dependency-path: park/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy shapely
+      - run: npm --prefix park ci
+      - run: npm --prefix park run check:repo
+      - run: npm --prefix park test
+      - run: npm --prefix park run check
+      - run: npm --prefix park run build

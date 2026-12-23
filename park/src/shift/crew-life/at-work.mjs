@@ -5,7 +5,7 @@ import {PEOPLE, IDS} from './people.mjs'
 import {BEATS, MORNING} from './spots.mjs'
 import {REMARKS, BUMPED} from './lines-crew.mjs'
 import {smooth} from '../sim/routes.mjs'
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 import {wrapAngle} from '../../core/math.mjs'
 
 const TUNE = {near: 3.2, facing: 0.9, quiet: 22, again: 70, far: 46, pace: 1.15, body: 0.36, down: 4.2}

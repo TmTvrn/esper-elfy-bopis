@@ -19,7 +19,7 @@ The lab applies the [finishing pass](../../../art-source/shelf-atlas/display-lab
 
 ## Measured checks
 
-These panels use the square Gallery portraits and the actual hand inspection renderer with [shop lights](../../../game/src/render/lights.js) and the [hall’s three light colors](../../../art-source/shelf-atlas/display-lab/floor/hall.js). The five front and five side inspection canvases matched the full-floor pickup captures byte for byte. The table measures the 640 × 640 inspection image before WebP compression. Values are mean Rec. 709 luma of sRGB channels on a 0–255 scale, excluding pixels below 230 alpha. The broad color masks are useful for comparing editions at the same angle.
+These panels use the square Gallery portraits and the actual hand inspection renderer with [shop lights](../../../archive/gray-store/src/render/lights.js) and the [hall’s three light colors](../../../art-source/shelf-atlas/display-lab/floor/hall.js). The five front and five side inspection canvases matched the full-floor pickup captures byte for byte. The table measures the 640 × 640 inspection image before WebP compression. Values are mean Rec. 709 luma of sRGB channels on a 0–255 scale, excluding pixels below 230 alpha. The broad color masks are useful for comparing editions at the same angle.
 
 | Region | Packed | Neon input | Lab finish |
 | --- | ---: | ---: | ---: |

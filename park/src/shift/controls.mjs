@@ -1,11 +1,11 @@
 // The keys, mouse and touch of a shift or a walk, taken from the store game's own input. A day at work has its own
 // reading of them, with a gamepad besides: training/input.mjs.
-import {EventBus} from '../../../game/src/core/events.js'
-import {Keyboard} from '../../../game/src/input/keyboard.js'
-import {Controls} from '../../../game/src/input/controls.js'
-import {PointerLook} from '../../../game/src/input/pointer-look.js'
-import {BINDINGS} from '../../../game/src/input/bindings.js'
-import {PLAYER} from '../../../game/src/game/player-state.js'
+import {EventBus} from '../core/event-bus.mjs'
+import {Keyboard} from './input/keyboard.mjs'
+import {Controls} from './input/controls.mjs'
+import {PointerLook} from './input/pointer-look.mjs'
+import {BINDINGS} from './input/bindings.mjs'
+import {PLAYER} from './sim/player-state.mjs'
 import {createDayInput} from './training/input.mjs'
 import {topFocus} from './wrist/focus.mjs'
 

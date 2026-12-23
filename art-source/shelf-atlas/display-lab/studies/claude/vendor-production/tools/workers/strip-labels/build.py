@@ -7,7 +7,7 @@ Per flagged product (derivatives/shelf/n7/scale-guide.json, 'flag' contains px_a
   - the ORIGINAL logo, linked unaltered (derivatives/faces/<job>/mark.png; Solweft: derivatives/faces/retail__solweft/textile-emblem.png),
   - the brand name as the readable secondary line, Inter Display ExtraBold caps at 35 mm cap height,
   - an optional short descriptor from the queue title (text after the '·', or after the brand name).
-Strip: 40 mm tall (no strip height is defined in game/data/layout or derivatives/shelf; provisional). The width
+Strip: 40 mm tall (no strip height is defined in archive/gray-store/data/layout or derivatives/shelf; provisional). The width
 follows the content; for narrow packs it is wider than one facing (recorded per label).
 
 Writes derivatives/shelf/n7/strip-labels/:
@@ -206,7 +206,7 @@ def main(argv=None):
            'request': 'Astra, issue #1 (23:16): small alternative shelf label per undersize N7 mark; original logos; readable secondary line >= 35 mm letter height; one 2K WebP with cell coordinates, text source and a ruler',
            'scale_guide': {'path': f'{VPR}/derivatives/shelf/n7/scale-guide.json', 'sha256': sha(os.path.join(VP, 'derivatives', 'shelf', 'n7', 'scale-guide.json')),
                            'commit': commit_of(os.path.join(VP, 'derivatives', 'shelf', 'n7', 'scale-guide.json')), 'flagged': [l['job_id'] for l in labels]},
-           'strip': {'h_mm': STRIP_H, 'provisional': True, 'basis': 'no strip height in game/data/layout (shelving.json has none) or derivatives/shelf notes; 40 mm per the request'},
+           'strip': {'h_mm': STRIP_H, 'provisional': True, 'basis': 'no strip height in archive/gray-store/data/layout (shelving.json has none) or derivatives/shelf notes; 40 mm per the request'},
            'type': {'name': 'Inter Display ExtraBold, caps, cap height 35 mm', 'descriptor': 'Inter Display SemiBold caps, cap height 9 mm, from the queue title', 'cap_ratio': round(capk, 4)},
            'sheet': {'png': rel(png), 'webp': rel(wp), 'size_px': [A, A], 'px_per_mm': round(s, 4), 'mm_per_px': round(1 / s, 4),
                      'ruler': f'top, 0-{N} mm, ticks 1/5/10 mm'},

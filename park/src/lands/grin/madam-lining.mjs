@@ -4,7 +4,7 @@ import {ctx, V, cos, sin} from '../../core/scene-context.mjs'
 import {placeCast} from '../../people/sculpted-cast.mjs'
 import {G} from './theatre-plinth.mjs'
 import {PI} from '../../people/figure-frame.mjs'
-import cabinetLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logos/cabinet-13.webp?url&inline'
+import cabinetLogo from '../../../assets/brands/cabinet-13.webp?url&inline'
 import {requestRedraw} from '../../core/redraw.mjs'
 import liningJacquard from '../../../assets/materials/vault-lining/m08-lining-jacquard-mod-256.webp?inline'
 

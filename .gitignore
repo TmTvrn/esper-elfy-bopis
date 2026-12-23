@@ -25,6 +25,7 @@ venv/
 # Local Claude settings
 .claude/settings.local.json
 
-# Web game
-game/node_modules/
-game/dist/
+# Packages and builds
+park/node_modules/
+archive/*/node_modules/
+archive/*/dist/

@@ -9,8 +9,8 @@ You need Git with Git LFS, and Node 22 or newer. In your copy of the repository:
 ```sh
 git fetch origin
 git switch main
-git lfs pull --include "park/**,art-source/shelf-atlas/display-lab/scenery/gamepad.glb"
-npm --prefix game ci
+git lfs pull --include "park/**"
+npm --prefix park ci
 npm --prefix park run dev
 ```
 
@@ -111,6 +111,6 @@ Six companies' published design guidelines were read and compared with our scree
 
 - Everything is on `main`, and `Sixth-Berth.html` is built from it.
 - To bring a computer up to date without losing local work, follow [the sync steps](../coordination/local-sync.md).
-- New: `@dimforge/rapier3d-compat` in `game/package.json`, Apache 2.0, named in [the readme](README.md#third-party) and in the first lines of the built page.
-- Untouched: the gray store and order 4471, Practice, the older shift, the plain walk, the art-room record and every original.
-- Checks: `node tools/check-repo.mjs`, `npm --prefix park run check`, `npm --prefix game test`, and `node --test park/src/shift/*/test/*.test.mjs`.
+- New: `@dimforge/rapier3d-compat` in `package.json`, Apache 2.0, named in [the readme](README.md#third-party) and in the first lines of the built page.
+- Archived since: [the gray store and Explore store](../archive/README.md). Untouched: order 4471, Practice, the older shift, the plain walk, the art-room record and every original.
+- Checks: `node tools/check-repo.mjs`, `npm --prefix park run check`, `npm --prefix park test`.

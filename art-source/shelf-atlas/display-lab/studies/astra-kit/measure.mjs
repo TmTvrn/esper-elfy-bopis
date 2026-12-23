@@ -2,7 +2,7 @@
 // Game mm from the bottom center of the carton front, +Z toward shoppers.
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
-import {GLTFLoader} from '../../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {GLTFLoader} from '../../../../../archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {cabinetWall} from '../../floor/cabinet-wall.js'
 import {cabinetCasts} from '../../floor/cabinet-casts.js'
 import {batchMesh} from '../../tools/batch-mesh.mjs'

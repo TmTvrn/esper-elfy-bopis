@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {threeExcuses, makeExcuse, reactionTo} from '../excuses.mjs'
 import {EXCUSE, BILL_NOTES, TALK, WRITE_UP} from '../lines-office.mjs'
-import {makeRng} from '../../../../../game/src/core/rng.js'
+import {makeRng} from '../../../core/seeded-rng.mjs'
 
 test('three excuses always offer a good one, a middling one and a bad one', () => {
   for (let seed = 1; seed < 300; seed++) {

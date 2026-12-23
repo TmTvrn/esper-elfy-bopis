@@ -4,7 +4,7 @@ import test from 'node:test'
 import { buildFloor } from '../floor/plan.js'
 import { shelfScreens } from '../floor/visibility.js'
 
-const threeUrl = new URL('../../../../game/node_modules/three/build/three.module.js', import.meta.url).href
+const threeUrl = new URL('../../../../archive/gray-store/node_modules/three/build/three.module.js', import.meta.url).href
 const hooks = registerHooks({ resolve: (id, ctx, next) => (id === 'three' ? { url: threeUrl, shortCircuit: true } : next(id, ctx)) })
 const { Box3, BoxGeometry, Color, InstancedMesh, Matrix4, MeshBasicMaterial, PerspectiveCamera, Scene, Vector3 } = await import('three')
 const { watchStore } = await import('../floor/renderer.js')

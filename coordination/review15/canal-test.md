@@ -15,7 +15,7 @@ Coordinates are metres at Station on `6026f1be`. [Table geometry](../../art-sour
 
 ## What changes on the way back
 
-These projections compare the two unbuilt positions. At x 26.755 aim at (24.49, 1.00, 18.29) using the [75° vertical field](../../game/src/render/cameras.js#L9-L13). Read each trip in either direction. Numbers are degrees above the aim point, cart / standing at .95 / 1.65 m.
+These projections compare the two unbuilt positions. At x 26.755 aim at (24.49, 1.00, 18.29) using the [75° vertical field](../../archive/gray-store/src/render/cameras.js#L9-L13). Read each trip in either direction. Numbers are degrees above the aim point, cart / standing at .95 / 1.65 m.
 
 |Eye z|A head centre|B head centre|B smile|
 |---|---:|---:|---:|

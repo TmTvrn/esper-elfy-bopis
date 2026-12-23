@@ -6,7 +6,7 @@
 import {registerHooks} from 'node:module'
 
 export const repo=new URL('../../../../',import.meta.url)
-export const threeDir=new URL('game/node_modules/three/',repo)
+export const threeDir=new URL('archive/gray-store/node_modules/three/',repo)
 export const threeUrl=new URL('build/three.module.js',threeDir).href
 
 export function hookThree(){

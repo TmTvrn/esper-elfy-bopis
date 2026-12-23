@@ -14,7 +14,7 @@ const here=path.dirname(fileURLToPath(import.meta.url))
 const r2=v=>Math.round(v*100)/100, r3=v=>Math.round(v*1000)/1000
 
 export async function recheck(ROOT,{only}={}){
-  const L=ROOT+'/art-source/shelf-atlas/display-lab/floor/', T=ROOT+'/art-source/shelf-atlas/display-lab/tools/', G=ROOT+'/game/src/'
+  const L=ROOT+'/art-source/shelf-atlas/display-lab/floor/', T=ROOT+'/art-source/shelf-atlas/display-lab/tools/', G=ROOT+'/archive/gray-store/src/'
   const want=g=>!only||only.includes(g)
   const { buildFloor } = await import(L+'plan.js')
   const { floorPlanner } = await import(L+'levels.js')

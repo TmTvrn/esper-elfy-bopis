@@ -143,7 +143,7 @@ Draw the shelf front and the cart path to scale. Group related snacks together a
 
 **Space.** The [two-bay proposal](https://github.com/TmTvrn/esper-elfy-bopis/issues/14) puts ten makers across each 2.4 m deck. That leaves 240 mm per maker before uprights, dividers or gaps. Five provisional widths exceed this allowance. Veinlight, Petalwhip and Solarchew are enlarged samples. Icespore and Solweft also exceed it. Test variable widths at normal pack scale and keep large dispensers off the snack rack. Compare the available target area with the neighboring pack at both eye heights (0.95 m and 1.62 m).
 
-**Visibility.** The [scale guide data](../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/scale-guide.json) uses a 9 px screening threshold for marks. At the [75° vertical field of view](../game/src/render/cameras.js), a face-on mark projects to approximately `mark_mm × viewport_height_px / (2 × distance_mm × tan(37.5°))`. These estimates use the original 30 mark heights before shelf labels. They do not measure picking accuracy or guarantee readability.
+**Visibility.** The [scale guide data](../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/shelf/n7/scale-guide.json) uses a 9 px screening threshold for marks. At the [75° vertical field of view](../archive/gray-store/src/render/cameras.js), a face-on mark projects to approximately `mark_mm × viewport_height_px / (2 × distance_mm × tan(37.5°))`. These estimates use the original 30 mark heights before shelf labels. They do not measure picking accuracy or guarantee readability.
 
 | View height | Mark height for 9 px at 2 m | Below threshold at 2 m | Below threshold at 1.65 m |
 | --- | ---: | ---: | ---: |

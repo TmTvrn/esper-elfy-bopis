@@ -2,7 +2,7 @@
 // Static imports keep the offline page to the figures on display. These are small copies: park/cast-bake.py makes them
 // from the originals listed in park/cast/sources.txt.
 import {Box3, Vector3} from 'three'
-import {GLTFLoader} from '../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import mab_milktooth from '../../assets/cast/mab_milktooth.glb?url&inline'
 import seam_stalker from '../../assets/cast/seam_stalker.glb?url&inline'
 import madam_lining from '../../assets/cast/madam_lining.glb?url&inline'

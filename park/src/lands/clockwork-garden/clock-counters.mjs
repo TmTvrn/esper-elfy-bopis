@@ -1,7 +1,7 @@
 // The counter displays, boxed figures, marble cubbies and nameplate of the Clock Garden.
 import * as T from 'three'
-import windwonder from '../../../../art-source/shelf-atlas/display-lab/prints/logos/windwonder.webp?inline'
-import falls from '../../../../art-source/shelf-atlas/display-lab/prints/logos/marble-falls.webp?inline'
+import windwonder from '../../../assets/brands/windwonder.webp?inline'
+import falls from '../../../assets/brands/marble-falls.webp?inline'
 import {V, cos, sin} from '../../core/scene-context.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
 

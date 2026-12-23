@@ -1,7 +1,7 @@
 // Physical products used by Explore. A stock key identifies one price and
 // stock pool, even if several packages are visible on the same shelf.
 import {lanes,till} from './checkout.js'
-import {clampPitch} from '../../../../game/src/game/player-state.js'
+import {clampPitch} from '../../../../archive/gray-store/src/game/player-state.js'
 
 export function basket(){
   const items=new Map(),taken=[],sold=new Map()

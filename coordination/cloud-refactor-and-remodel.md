@@ -13,7 +13,7 @@ Use the [team queue](README.md#find-work) and [shared thread](https://github.com
 Two surfaces need explicit coverage.
 
 * [Explore Store](../art-source/shelf-atlas/display-lab/floor/play.js) is the detailed walkthrough and first visual blockout target. Trace its actual placement, loading, billboard, visibility, picking and cart paths.
-* [Game](../game/src/) and [layout data](../game/data/layout/) drive the playable shift and public build. Trace how the two surfaces share or diverge in coordinates, IDs, floors, collision and routes. Pick one authoritative placement source or a tested translation between them. Keep the public version playable with cleared art or neutral stand-ins.
+* [Game](../archive/gray-store/src/) and [layout data](../archive/gray-store/data/layout/) drive the playable shift and public build. Trace how the two surfaces share or diverge in coordinates, IDs, floors, collision and routes. Pick one authoritative placement source or a tested translation between them. Keep the public version playable with cleared art or neutral stand-ins.
 
 ## Phase 1 • Independent audits, then one refactor
 

@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
 
 const here=new URL('.',import.meta.url)
-const game=new URL('../../../game/',here)
+const game=new URL('../../../archive/gray-store/',here)
 const three=new URL('node_modules/three/',game)
 const require=createRequire(new URL('package.json',game))
 const {rolldown}=await import(pathToFileURL(require.resolve('rolldown')))

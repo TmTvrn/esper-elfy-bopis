@@ -81,7 +81,7 @@ The models and portraits are read from `art-source/`, fetched with `git lfs pull
 - **The keys of `layout.json` are fixed.** Its items use short ones: `l` level, `k` kind, `b` box, `h` height, `p` palette, `i` its place in the modelled drawing.
 - **Saved games and links live long.** Keep the names of stored values and of the options in the address.
 - **`LANDS` and `ANCHOR` keep their names.** Python tools look those two tables up in the code by name (`plan/source_values.py`). The files they are in may move.
-- **The game is a neighbor.** Order 4471 in the shift uses the rules in `game/src`, and Vite and three.js come from `game/node_modules`.
+- **The park stands alone.** `src/` imports nothing from outside `park/`; finished prints from `art-source/` are copied to `assets/brands`. Order 4471 keeps the rules of the [archived gray store](../archive/README.md) in `src/shift/sim/order.mjs`.
 
 A change that should not alter the picture must leave `git diff data` empty after `npm run check`, and must look the same at `?still`.
 

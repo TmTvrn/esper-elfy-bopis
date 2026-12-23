@@ -3,7 +3,7 @@ import {readFileSync, writeFileSync} from 'node:fs'
 import {registerHooks} from 'node:module'
 import assert from 'node:assert/strict'
 const root = new URL('../../../../', import.meta.url)
-const three = new URL('game/node_modules/three/', root)
+const three = new URL('archive/gray-store/node_modules/three/', root)
 const file = new URL('art-source/shelf-atlas/display-lab/floor/surroundings.js',root)
 const hook = registerHooks({
   load(url,ctx,next) {

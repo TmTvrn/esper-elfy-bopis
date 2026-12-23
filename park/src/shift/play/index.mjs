@@ -1,6 +1,6 @@
 // What there is to do on a break: the hoverboard line, a cabinet, the wind-up toys, and somebody to sit with.
 // The rules of each are in this folder; view/ draws them and activities/ joins the two.
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 import {BREAK, BOARD_STAMP} from './tuning.mjs'
 import {BOARD, boardGround, helpRamp} from './board-line.mjs'
 import {SPOTS} from './spots.mjs'

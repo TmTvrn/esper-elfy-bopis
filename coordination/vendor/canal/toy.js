@@ -3,7 +3,7 @@ import {canal} from '../../../art-source/shelf-atlas/display-lab/floor/play-tabl
 import {dewdropMinnowCast} from '../../../art-source/shelf-atlas/display-lab/floor/dewdrop-minnow-cast.js'
 import {canalSite} from '../../../art-source/shelf-atlas/display-lab/floor/canal-feature.js'
 import showcase from '../../../art-source/shelf-atlas/display-lab/floor/canal-live.js'
-import {createScanAudio} from '../../../game/src/ui/scan-audio.js'
+import {createScanAudio} from '../../../archive/gray-store/src/ui/scan-audio.js'
 
 const $=selector=>document.querySelector(selector)
 const canvas=$('#scene'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})

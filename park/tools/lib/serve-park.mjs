@@ -1,5 +1,5 @@
 // One Vite server for the park, shared by the dev page and every tool that needs a browser.
-import {createServer} from '../../../game/node_modules/vite/dist/node/index.js'
+import {createServer} from 'vite'
 import {PARK, threeAlias} from './paths.mjs'
 import {pageShell} from './page-shell.mjs'
 import {enginePack} from './engine-pack.mjs'

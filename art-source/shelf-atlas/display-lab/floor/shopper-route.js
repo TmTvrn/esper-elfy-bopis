@@ -3,7 +3,7 @@ import {crossX,cartZ} from './counter-walk.js'
 // counters and back to the airship. Both branches share the front walk.
 // Distances run from the scanner in metres, not seconds or frame numbers.
 import {lanes,till} from './checkout.js'
-import {PLAYER} from '../../../../game/src/game/player-state.js'
+import {PLAYER} from '../../../../archive/gray-store/src/game/player-state.js'
 
 const {hypot,abs,min,max,sin,cos,atan2,sqrt}=Math
 const left=lanes[0].x, right=lanes[1].x

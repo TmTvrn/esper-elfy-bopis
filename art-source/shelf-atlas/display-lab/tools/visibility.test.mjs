@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { PLAYER } from '../../../../game/src/game/player-state.js'
+import { PLAYER } from '../../../../archive/gray-store/src/game/player-state.js'
 import { rampPoint } from '../floor/curve.js'
 import { STEP, ramps, run } from '../floor/levels.js'
 import { hiddenByBuilding, shelfScreens } from '../floor/visibility.js'

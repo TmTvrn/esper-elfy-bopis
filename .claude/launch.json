@@ -2,27 +2,6 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "docs",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8417"
-      ],
-      "port": 8417
-    },
-    {
-      "name": "game",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "game",
-        "run",
-        "dev"
-      ],
-      "port": 5173
-    },
-    {
       "name": "park",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
@@ -34,13 +13,34 @@
       "port": 5180
     },
     {
-      "name": "display-lab",
+      "name": "docs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8417"
+      ],
+      "port": 8417
+    },
+    {
+      "name": "archive-display-lab",
       "runtimeExecutable": "node",
       "runtimeArgs": [
         "art-source/shelf-atlas/display-lab/tools/serve.mjs",
         "5199"
       ],
       "port": 5199
+    },
+    {
+      "name": "archive-gray-store",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "archive/gray-store",
+        "run",
+        "dev"
+      ],
+      "port": 5173
     }
   ]
 }

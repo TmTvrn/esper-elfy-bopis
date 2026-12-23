@@ -1,7 +1,7 @@
 // Two ways to hand the park to somebody without a development server.
 //   node tools/build.mjs               one offline page, Sixth-Berth.html, with everything inside
 //   node tools/build.mjs --web <dir>   a folder for a web host: index.html, viewer.js and the pictures beside them (a third lighter)
-import {build} from '../../game/node_modules/vite/dist/node/index.js'
+import {build} from 'vite'
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {resolve, extname} from 'node:path'
 import {createHash} from 'node:crypto'

@@ -1,5 +1,5 @@
-import { PLAYER } from '../../../../game/src/game/player-state.js'
-import { scanTarget } from '../../../../game/src/game/stations.js'
+import { PLAYER } from '../../../../archive/gray-store/src/game/player-state.js'
+import { scanTarget } from '../../../../archive/gray-store/src/game/stations.js'
 import { inspectionTarget } from './inspect.js'
 import { cabinet, stacks } from './stacks.js'
 import { stadiumSet } from './visitor-prints.js'

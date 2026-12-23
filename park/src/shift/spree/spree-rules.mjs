@@ -2,7 +2,7 @@
 // what is still out on the cart when the horn goes is lost. Plain data, the same run twice for the same seed and inputs.
 // ownsScreen: it draws its own screen, so the shift's HUD and stage stay out of it.
 import {Day} from '../day/day.mjs'
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 import {cartAt} from '../sim/walker.mjs'
 import {SPREE} from './plan.mjs'
 import {createCartLoad} from './cart-load.mjs'

@@ -1,7 +1,7 @@
 // The Turbo Shift kid hover trike and its speed badge in Crawler Canyon.
 import {rig, drum, PI, GUN, canyonMark} from './toy-display-kit.mjs'
 import {cos, sin, ctx} from '../../core/scene-context.mjs'
-import shiftMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__turbo-fern-identity/mark.webp?inline'
+import shiftMark from '../../../assets/brands/turbo-fern-identity-mark.webp?inline'
 
 // ===== R2 · Turbo Shift (, rework of Turbo Fern) =========================================================================
 // Kid-ergonomic hover trike: compact stubby delta stance (1 front steering pad + 2 wide rear stability pads), low hover clearance,

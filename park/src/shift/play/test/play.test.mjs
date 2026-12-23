@@ -1,7 +1,7 @@
 // node --test park/src/shift/play/test/
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {makeRng} from '../../../../../game/src/core/rng.js'
+import {makeRng} from '../../../core/seeded-rng.mjs'
 import {world} from '../../sim/test/load.mjs'
 import {walk} from '../../sim/walker.mjs'
 import {rampY, rampAngle} from '../../sim/work-floor.mjs'

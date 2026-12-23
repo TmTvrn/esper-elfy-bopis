@@ -10,7 +10,7 @@ import {createClockIn} from './clockin.mjs'
 import {createOfficeScreen} from './office/index.mjs'
 import {portraits} from './portraits.mjs'
 import {DOUGHNUT} from './lines-crew.mjs'
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 
 export function createCrewLifePart(kit) {
   const {scene, world, still, layout, cam} = kit,

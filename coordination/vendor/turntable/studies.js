@@ -1,6 +1,6 @@
 import {LoadingManager} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {createLights} from '../../../game/src/render/lights.js'
+import {createLights} from '../../../archive/gray-store/src/render/lights.js'
 import {approved} from '../../../art-source/shelf-atlas/display-lab/floor/cabinet-casts.js'
 import {finishCast} from '../../../art-source/shelf-atlas/display-lab/floor/cast-finish.js'
 

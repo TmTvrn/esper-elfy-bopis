@@ -35,7 +35,7 @@ Treat the 1,412 entries as visual sightings. Search across them before assigning
 
 ## Using a reference in the game
 
-Use the existing [1.2 m shelf bay](../../game/data/layout/shelving.json) as a trial ruler. For 12 pegs across, the pitch would be 100 mm. Check the actual card including finger clearance. Widen the run or reduce the count when it does not fit. The diagrams show front views. They cannot establish carton depth or prove a tie is present.
+Use the existing [1.2 m shelf bay](../../archive/gray-store/data/layout/shelving.json) as a trial ruler. For 12 pegs across, the pitch would be 100 mm. Check the actual card including finger clearance. Widen the run or reduce the count when it does not fit. The diagrams show front views. They cannot establish carton depth or prove a tie is present.
 
 1. For a layout density test, use a flat face on a shallow carton. Add the spine when visible from the side. Repeat fronts behind one independent stock slot. Keep the ticket when the last unit leaves.
 2. Give a blister a projecting bubble, a window a recessed figure and an open tray an actual toy with a footprint. Reserve the most geometry for reachable toys and working displays. Test the top clearance by lifting the pack.

@@ -5,7 +5,7 @@ import test from 'node:test'
 import { createLabServer, floorPage } from './serve.mjs'
 
 const LAB = '/art-source/shelf-atlas/display-lab/'
-const gameHtml = readFileSync(new URL('../../../../game/index.html', import.meta.url), 'utf8')
+const gameHtml = readFileSync(new URL('../../../../archive/gray-store/index.html', import.meta.url), 'utf8')
 
 async function withServer(options, fn) {
   const server = createLabServer({ port: 0, ...options })
@@ -45,8 +45,8 @@ test('M01 GET floor/ injects play.js, importmap, base href, floor.css and hero s
     assert.equal(res.headers['cross-origin-resource-policy'], 'same-origin')
     assert.equal(res.headers['x-content-type-options'], 'nosniff')
     assert.equal(res.headers.etag, undefined, 'dynamic floor/ HTML must not emit a static ETag')
-    assert.match(res.body, /<base href="\/game\/">/)
-    assert.match(res.body, /<script type="importmap">\{"imports":\{"three":"\/game\/node_modules\/three\/build\/three\.module\.js","three\/addons\/":"\/game\/node_modules\/three\/examples\/jsm\/"\}\}<\/script>/)
+    assert.match(res.body, /<base href="\/archive\/gray-store\/">/)
+    assert.match(res.body, /<script type="importmap">\{"imports":\{"three":"\/archive\/gray-store\/node_modules\/three\/build\/three\.module\.js","three\/addons\/":"\/archive\/gray-store\/node_modules\/three\/examples\/jsm\/"\}\}<\/script>/)
     assert.match(res.body, /<link rel="stylesheet" href="\/art-source\/shelf-atlas\/display-lab\/floor\/floor\.css">/)
     assert.match(res.body, /<script type="module" src="\/art-source\/shelf-atlas\/display-lab\/floor\/play\.js"><\/script>/)
     assert.doesNotMatch(res.body, /src="\.?\/src\/main\.js"/)
@@ -94,9 +94,9 @@ test('M01 core directory, HTML, JS, JSON, and archive routes respond as expected
     for (const [urlPath, contentType] of [
       [`${LAB}floor/play.js`, 'text/javascript'],
       [`${LAB}floor/floor.css`, 'text/css'],
-      ['/game/src/run.js', 'text/javascript'],
-      ['/game/data/layout/index.js', 'text/javascript'],
-      ['/game/node_modules/three/build/three.module.js', 'text/javascript'],
+      ['/archive/gray-store/src/run.js', 'text/javascript'],
+      ['/archive/gray-store/data/layout/index.js', 'text/javascript'],
+      ['/archive/gray-store/node_modules/three/build/three.module.js', 'text/javascript'],
     ]) {
       const res = await request(urlPath)
       assert.equal(res.status, 200, `GET ${urlPath}`)
@@ -122,7 +122,7 @@ test('M01 rejects disallowed paths, traversal, non-GET/HEAD methods, and foreign
   await withServer({}, async ({ request }) => {
     for (const urlPath of [
       '/package.json',
-      '/game/package.json',
+      '/archive/gray-store/package.json',
       `${LAB}tools/serve.mjs`,
       `${LAB}floor/../../package.json`,
       `${LAB}floor/sub/nested.js`,

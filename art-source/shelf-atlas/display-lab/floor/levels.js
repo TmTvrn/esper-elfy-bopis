@@ -1,6 +1,6 @@
-import { createRoutePlanner } from '../../../../game/src/game/route.js'
+import { createRoutePlanner } from '../../../../archive/gray-store/src/game/route.js'
 import { shaft } from './lift-shaft.js'
-import { PLAYER } from '../../../../game/src/game/player-state.js'
+import { PLAYER } from '../../../../archive/gray-store/src/game/player-state.js'
 
 import { STEP, run, sideX, rampPoint, onCurve, stations } from './curve.js'
 export { STEP, run }

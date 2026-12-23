@@ -12,8 +12,8 @@
 //                    the list of roots for the Phase 2 replacement list (not a privacy gate)
 //   lfs-tracked      every path with filter=lfs is an LFS pointer in the index
 //   lfs-hydration    WARN only: docs images and lab-served assets that are still pointers
-//   public-boundary  code structure: game/ builds on its own, importing nothing outside game/
-//   lab-syntax       every Display Lab .js/.mjs parses (module, else classic script)
+//   public-boundary  code structure: park/ builds on its own, park/src imports nothing outside park/
+//   lab-syntax       every park and Display Lab .js/.mjs parses (module, else classic script)
 //   generated        generated ledgers parse and keep their structure (no freshness;
 //                    hash freshness belongs to check_provenance.py --head)
 //   tool-tests       node --test tools/*.test.mjs
@@ -218,8 +218,8 @@ async function checkSyntax() {
     : []
 
   const files = [
-    ...walk(path.join(ROOT, 'game/src'), f => f.endsWith('.js')),
-    ...walk(path.join(ROOT, 'game/tools'), f => f.endsWith('.mjs')),
+    ...walk(path.join(ROOT, 'archive/gray-store/src'), f => f.endsWith('.js')),
+    ...walk(path.join(ROOT, 'archive/gray-store/tools'), f => f.endsWith('.mjs')),
     path.join(ROOT, 'docs/terms.js'),
     ...walk(path.join(ROOT, 'tools'), f => f.endsWith('.mjs')),
     ...coordCheckIns,
@@ -246,8 +246,9 @@ async function checkSyntax() {
 function checkJson() {
   const before = failures.length
   const files = [
-    ...walk(path.join(ROOT, 'game/data/layout'), f => f.endsWith('.json')),
-    path.join(ROOT, 'game/package.json'),
+    ...walk(path.join(ROOT, 'archive/gray-store/data/layout'), f => f.endsWith('.json')),
+    path.join(ROOT, 'archive/gray-store/package.json'),
+    path.join(ROOT, 'park/package.json'),
     path.join(ROOT, '.claude/launch.json'),
   ].filter(existsSync)
 
@@ -306,7 +307,7 @@ function checkHardcodedPaths() {
   const selfPath = path.resolve(fileURLToPath(import.meta.url))
   const textExt = /\.(js|mjs|cjs|ts|py|html|css|json|md|txt|svg|yml|yaml)$/i
   const targets = [
-    ...walk(path.join(ROOT, 'game'), f => textExt.test(f) && path.basename(f) !== 'package-lock.json'),
+    ...walk(path.join(ROOT, 'archive'), f => textExt.test(f) && path.basename(f) !== 'package-lock.json'),
     ...walk(path.join(ROOT, 'docs'), f => textExt.test(f)),
     ...walk(path.join(ROOT, 'park'), f => textExt.test(f)),
     ...walk(path.join(ROOT, 'tools'), f => textExt.test(f) && path.resolve(f) !== selfPath),
@@ -541,51 +542,31 @@ function checkLfsHydration(lfs) {
 
 function checkPublicBoundary() {
   const before = failures.length
-  const game = path.join(ROOT, 'game')
-  const pkg = JSON.parse(readFileSync(path.join(game, 'package.json'), 'utf8'))
+  const park = path.join(ROOT, 'park')
+  const pkg = JSON.parse(readFileSync(path.join(park, 'package.json'), 'utf8'))
   const packages = new Set([...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})])
-  const files = [
-    ...['src', 'test', 'tools', 'data'].flatMap(dir => walk(path.join(game, dir), f => /\.(m?js|cjs)$/.test(f))),
-    path.join(game, 'vite.config.js'),
-  ].filter(existsSync)
+  const files = walk(path.join(park, 'src'), f => /\.m?js$/.test(f))
   const specifier = /(?:^|[\s;{}(])(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|(?:^|[\s;{}(])import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)|new URL\(\s*['"]([^'"]+)['"]\s*,\s*import\.meta\.url/gm
   let imports = 0
   for (const file of files) {
-    const text = readFileSync(file, 'utf8')
-    for (const m of text.matchAll(specifier)) {
+    for (const m of readFileSync(file, 'utf8').matchAll(specifier)) {
       const spec = m[1] ?? m[2] ?? m[3] ?? m[4]
       imports++
-      if (spec.startsWith('.') || spec.startsWith('/')) {
-        const target = path.resolve(path.dirname(file), spec)
-        if (spec.startsWith('/') || path.relative(game, target).startsWith('..')) fail('public-boundary', `${rel(file)} imports "${spec}" from outside game/ (code structure: the game must build on its own)`)
-      } else if (!spec.startsWith('node:')) {
+      if (spec.startsWith('.')) {
+        if (path.relative(park, path.resolve(path.dirname(file), spec)).startsWith('..')) fail('public-boundary', `${rel(file)} imports "${spec}" from outside park/ (code structure: the park must build on its own)`)
+      } else if (!spec.startsWith('node:') && !spec.startsWith('/')) { // a leading slash is the park's own server root
         const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0]
         if (!packages.has(name)) fail('public-boundary', `${rel(file)} imports undeclared package "${spec}"`)
       }
     }
   }
-  const html = readFileSync(path.join(game, 'index.html'), 'utf8')
-  for (const m of html.matchAll(/\b(?:src|href)=["']([^"'#?]+)["']/g)) {
-    if (/^(?:https?:|data:)/.test(m[1])) continue
-    if (m[1].startsWith('/') || path.relative(game, path.resolve(game, m[1])).startsWith('..')) fail('public-boundary', `game/index.html references "${m[1]}" outside game/ (code structure: the game must build on its own)`)
-  }
-  const shipped = [...walk(path.join(game, 'src'), f => /\.(m?js|css|html)$/.test(f)), ...walk(path.join(game, 'data'), () => true), path.join(game, 'index.html')]
-  for (const file of shipped) {
-    const lines = readFileSync(file, 'utf8').split('\n')
-    lines.forEach((line, i) => {
-      const hit = /art-source|shelf-atlas|display-lab|coordination\//.exec(line)
-      if (hit) fail('public-boundary', `${rel(file)}:${i + 1} references "${hit[0]}", which is outside the game build (code structure, not privacy)`)
-    })
-  }
-  if (failures.length === before) {
-    pass('public-boundary', `${imports} imports in ${files.length + 1} game files stay inside game/; ${shipped.length} shipped files reference no path outside the game build`)
-  }
+  if (failures.length === before) pass('public-boundary', `${imports} imports in ${files.length} park files stay inside park/`)
 }
 
 // Parse in one child process: node --check per file would take seconds for 1,200 files.
 function checkLabSyntax() {
   const before = failures.length
-  const files = trackedFiles().filter(f => f.startsWith(LAB + '/') && /\.(m?js|cjs)$/.test(f) && existsSync(path.join(ROOT, f)))
+  const files = trackedFiles().filter(f => (f.startsWith(LAB + '/') || f.startsWith('park/')) && /\.(m?js|cjs)$/.test(f) && existsSync(path.join(ROOT, f)))
   const parser = `
     const vm = require('node:vm'), fs = require('node:fs')
     const bad = []
@@ -603,7 +584,7 @@ function checkLabSyntax() {
   })
   if (out.status !== 0) fail('lab-syntax', `parser failed: ${out.stderr.toString().trim().split('\n')[0]}`)
   else for (const line of JSON.parse(out.stdout.toString())) fail('lab-syntax', line)
-  if (failures.length === before) pass('lab-syntax', `${files.length} Display Lab JS/MJS files parse`)
+  if (failures.length === before) pass('lab-syntax', `${files.length} park and Display Lab JS/MJS files parse`)
 }
 
 // Generated ledgers: parse and structure only. Freshness (regeneration, hashes) is checked by

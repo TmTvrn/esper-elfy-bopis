@@ -4,8 +4,8 @@
 // Static meshes only. Read back actual vertex data, not accessor min/max.
 import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
-import {Box3, LoadingManager, Vector3} from '../../../../game/node_modules/three/build/three.module.js'
-import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {Box3, LoadingManager, Vector3} from '../../../../archive/gray-store/node_modules/three/build/three.module.js'
+import {GLTFLoader} from '../../../../archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 
 export function measure(root){
   root.updateWorldMatrix(true,true)

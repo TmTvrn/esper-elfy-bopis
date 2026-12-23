@@ -1,6 +1,6 @@
 // Dump each Split Grins figure's mesh in shelf scale/yaw (mm, x right, y up from base datum, z as measure.mjs) plus triangle indices.
 import {readFileSync, writeFileSync} from 'node:fs'
-import {GLTFLoader} from '/home/user/esper-elfy-bopis/game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {GLTFLoader} from '/home/user/esper-elfy-bopis/archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 const meas = JSON.parse(readFileSync('${VP_SCRATCH}/fits/measure.json')).filter(r => r.edition === 'original')
 const loop = readFileSync('${VP_MASTERS}/art-source/shelf-atlas/display-lab/scenery/loop.glb')
 const {scene} = await new GLTFLoader().parseAsync(loop.buffer.slice(loop.byteOffset, loop.byteOffset + loop.length), '')

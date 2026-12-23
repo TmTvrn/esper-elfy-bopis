@@ -6,7 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import {dirname,extname,resolve} from 'node:path'
 import {isLfsPointer} from '../../tools/lfs-pointer.mjs'
 
-const game=new URL('../../game/',import.meta.url)
+const game=new URL('../../archive/gray-store/',import.meta.url)
 const lab=new URL('../art-source/shelf-atlas/display-lab/',game)
 const three=new URL('node_modules/three/',game)
 const require=createRequire(new URL('package.json',game))

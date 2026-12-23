@@ -12,7 +12,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "node tools/check-layout.mjs",
-    "check:repo": "node ../tools/check-repo.mjs",
+    "check:repo": "node ../../tools/check-repo.mjs",
     "verify": "npm test && npm run check && npm run build"
   },
   "dependencies": {

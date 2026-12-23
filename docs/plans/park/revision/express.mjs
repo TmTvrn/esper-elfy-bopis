@@ -1,7 +1,7 @@
 // Design check only. Node 24, installed game dependencies. No renderer or writes.
 import assert from 'node:assert/strict'
 import {buildFloor} from '../../../../art-source/shelf-atlas/display-lab/floor/plan.js'
-import {PLAYER} from '../../../../game/src/game/player-state.js'
+import {PLAYER} from '../../../../archive/gray-store/src/game/player-state.js'
 import {sketch,solid,intersects} from '../sketch.mjs'
 const {abs,sin,cos,sqrt,hypot,min,max,PI}=Math
 const R=6, W=2.6, depth=2.9, cap=12, arcCap=5.4, accel=6.5, gate=.49, stroke=1.50

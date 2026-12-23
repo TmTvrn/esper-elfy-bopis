@@ -13,7 +13,7 @@ import {guideIndex} from '../../../art-source/shelf-atlas/display-lab/floor/prod
 const lab='../../../art-source/shelf-atlas/display-lab/'
 const file=path=>new URL(path,import.meta.url)
 const registry=file(lab+'floor/features-live.js')
-const three=file('../../../game/node_modules/three/')
+const three=file('../../../archive/gray-store/node_modules/three/')
 const jobs=lab+'studies/claude/vendor-production/DELIVERABLES.tsv'
 const read=path=>readFileSync(file(path),'utf8').replaceAll('\r\n','\n')
 const jobIds=new Set(read(jobs).trim().split(/\r?\n/).slice(1).map(row=>row.split('\t')[0]))

@@ -4,7 +4,7 @@
 
 A toy store inside a mountain, on a bay with a lake, a beach and a train that runs through the roof. Three floors of shops, food and rides turn round a spring where a water keeper holds up a small boat. Underneath lies the Underway, where the crew moves everything. You can walk all of it, watch a day pass, take the guided tour or work a day at the pickup counter.
 
-**Open it.** Save the raw [Sixth-Berth.html](Sixth-Berth.html) and open it in a desktop browser. It is a big scene, so give it up to a minute. That file is rebuilt when work reaches `main`, so on a branch it can be older than the source. To build the park as it stands, install the game's dependencies once and run this here:
+**Open it.** Save the raw [Sixth-Berth.html](Sixth-Berth.html) and open it in a desktop browser. It is a big scene, so give it up to a minute. That file is rebuilt when work reaches `main`, so on a branch it can be older than the source. To build the park as it stands, install its packages once with `npm ci` and run this here:
 ```sh
 npm run dev                         # http://127.0.0.1:5180/, reloads when a file changes
 npm run build                       # writes Sixth-Berth.html, one file, works offline
@@ -70,11 +70,11 @@ Four choices are built so they can be judged, and each is easy to turn back:
 
 1. **Where orders are picked.** Most lines come from stock control, as the guide says. At least one line of each order comes from a public shelf, so every order also walks through the park. `pickFrom` in `src/shift/sim/shift.mjs` switches it.
 2. **Shelves look full.** Display copies of real products fill the faces. What can be sold is unchanged.
-3. **The pickup shift lives in the park.** The gray store and order 4471 still work as before.
+3. **The pickup shift lives in the park.** Order 4471 is one of its shifts. The gray store it came from is [archived](../archive/README.md).
 4. **Each land has its own metal and floor tone.** Brass is kept for the spring and the way home. `lands.mjs` holds them all.
 
 ## Third party
 
 The signs are lettered in Fredoka, Copyright 2016 The Fredoka Project Authors, under the SIL Open Font License 1.1. The font (inlined) is in `src/style/lettering.mjs`, its license in `assets/fonts/Fredoka-OFL.md`. Each land also has a display letter of its own, sixteen fonts from Google Fonts under the same license: `src/style/land-letters.mjs` holds the letters in use, `assets/fonts/land-lettering-OFL.md` names every author and carries the license. None of them is covered by the park's own terms.
 
-What falls over in a day at work is moved by Rapier 0.21 (https://rapier.rs), Copyright Dimforge, under the Apache License 2.0. It comes with the game's packages, unchanged; `tools/lib/engine-pack.mjs` only packs its WebAssembly smaller. The full license is in the first lines of the built page and in `game/node_modules/@dimforge/rapier3d-compat/LICENSE`.
+What falls over in a day at work is moved by Rapier 0.21 (https://rapier.rs), Copyright Dimforge, under the Apache License 2.0. It comes with the park's packages, unchanged; `tools/lib/engine-pack.mjs` only packs its WebAssembly smaller. The full license is in the first lines of the built page and in `node_modules/@dimforge/rapier3d-compat/LICENSE`.

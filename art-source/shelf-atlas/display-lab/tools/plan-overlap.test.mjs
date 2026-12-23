@@ -8,7 +8,7 @@ import {
 } from './plan-overlap.mjs'
 import { buildFloor } from '../floor/plan.js'
 
-const url = new URL('../../../../game/node_modules/three/build/three.module.js', import.meta.url).href
+const url = new URL('../../../../archive/gray-store/node_modules/three/build/three.module.js', import.meta.url).href
 const hook = registerHooks({ resolve: (id, ctx, next) => id === 'three' ? { url, shortCircuit: true } : next(id, ctx) })
 const { addPrivacy } = await import('../floor/privacy.js')
 hook.deregister()

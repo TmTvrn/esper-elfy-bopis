@@ -3,7 +3,7 @@ import { touchIntro } from './touch-visit.js'
 import { rally } from './rally-route.js'
 import { features } from './features.js'
 import { visitRooms } from './site.js'
-import { makeEyeCamera } from '../../../../game/src/render/cameras.js'
+import { makeEyeCamera } from '../../../../archive/gray-store/src/render/cameras.js'
 import { levels } from './levels.js'
 
 const byId = id => document.getElementById(id)

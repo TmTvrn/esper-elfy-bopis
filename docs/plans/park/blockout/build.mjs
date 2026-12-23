@@ -1,4 +1,4 @@
-import {build} from '../../../../game/node_modules/vite/dist/node/index.js'
+import {build} from '../../../../archive/gray-store/node_modules/vite/dist/node/index.js'
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
@@ -60,11 +60,11 @@ for(const [file,content] of [['addresses.tsv',ledger],['assets.tsv',manifest]]){
 console.log({rows:rows.length,slots:627,assets:entries.length,portraits:entries.filter(([k])=>k.startsWith('face-')).length,unassigned:rows.filter(r=>!r.id).length})
 if(!process.argv[2]||process.argv[2]==='--check')process.exit(0)
 const result=await build({configFile:false,root:here,publicDir:false,logLevel:'warn',
-  resolve:{alias:[{find:/^three$/,replacement:resolve(root,'game/node_modules/three/build/three.module.js')}]},
+  resolve:{alias:[{find:/^three$/,replacement:resolve(root,'archive/gray-store/node_modules/three/build/three.module.js')}]},
   build:{write:false,lib:{entry:resolve(here,'viewer.mjs'),formats:['iife'],name:'WonderWheel'}}})
 const chunks=[result].flat().flatMap(item=>item.output)
 assert.equal(chunks.length,1)
 const data=JSON.stringify({rows,assets}).replaceAll('<','\\u003c')
 writeFileSync(process.argv[2],read('viewer.html.in')
-  .replace('/*LICENSE*/',()=>read('../../../../game/node_modules/three/LICENSE'))
+  .replace('/*LICENSE*/',()=>read('../../../../archive/gray-store/node_modules/three/LICENSE'))
   .replace('/*DATA*/',()=>data).replace('/*CODE*/',()=>chunks[0].code))

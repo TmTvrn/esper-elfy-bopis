@@ -60,9 +60,9 @@ if [ "$POINTERS" = 0 ] && [ "$HYDRATED" -gt 0 ]; then log "ok   lfs: 0 pointers 
 else log "FAIL lfs: $POINTERS pointers / $HYDRATED hydrated; run an unfiltered git lfs pull"; FAILED=1; fi
 
 # 2. Public game and repository checks.
-[ -d "$TREE/game/node_modules" ] || run npm-ci "$TREE/game" npm ci || FAILED=1
-run check-repo "$TREE/game" npm run check:repo || FAILED=1
-run verify "$TREE/game" npm run verify || FAILED=1
+[ -d "$TREE/archive/gray-store/node_modules" ] || run npm-ci "$TREE/archive/gray-store" npm ci || FAILED=1
+run check-repo "$TREE/archive/gray-store" npm run check:repo || FAILED=1
+run verify "$TREE/archive/gray-store" npm run verify || FAILED=1
 
 # 3. Display Lab test glob, plus the Cabinet GLB identity checks on their own (must be 15/15, 0 skipped).
 run lab-test "$TREE/art-source/shelf-atlas/display-lab" bash -c 'node --test tools/*.test.mjs'

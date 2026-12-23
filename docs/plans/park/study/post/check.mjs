@@ -5,7 +5,7 @@ import {rows} from '../../sketch.mjs'
 import {shelves} from './batches.mjs'
 import {cabinet} from './case.mjs'
 
-const three=new URL('../../../../../game/node_modules/three/build/three.module.js',import.meta.url)
+const three=new URL('../../../../../archive/gray-store/node_modules/three/build/three.module.js',import.meta.url)
 const hook=registerHooks({resolve(id,c,next){
   return next(id,id.startsWith('three')?{...c,parentURL:three.href}:c)
 }})

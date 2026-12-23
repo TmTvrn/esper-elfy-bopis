@@ -1,6 +1,6 @@
 import {readFileSync as read,writeFileSync as save,existsSync} from 'node:fs'
 import {rooms,byID,service,lifted} from '../../../docs/plans/park/blockout/plan.mjs'
-import {CatmullRomCurve3,Vector3} from '../../../game/node_modules/three/build/three.module.js'
+import {CatmullRomCurve3,Vector3} from '../../../archive/gray-store/node_modules/three/build/three.module.js'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 const out=resolve(process.argv[2] || '.', 'Wonder-Wheel-')

@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
 
 export async function routeSweep(ROOT,{only}={}){
-const L=ROOT+'/art-source/shelf-atlas/display-lab/floor/', G=ROOT+'/game/src/'
+const L=ROOT+'/art-source/shelf-atlas/display-lab/floor/', G=ROOT+'/archive/gray-store/src/'
 const { buildFloor } = await import(L+'plan.js')
 const { STEP } = await import(L+'curve.js')
 const { PlayerState, PLAYER } = await import(G+'game/player-state.js')

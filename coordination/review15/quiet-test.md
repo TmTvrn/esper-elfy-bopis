@@ -52,7 +52,7 @@ The earlier 4.29 m crossing has gone. The updated J1 trace misses the solid room
 
 ### Independent walking check
 
-I used [the movement system](../../game/src/game/systems/movement-system.js) and the existing order route planner in memory. Keep the current structures, move just Soft Studio, add C’s five wall sections, seat with knee space and waiting group. Leave all other current fixtures in place. No trellis or new displays are included in this test.
+I used [the movement system](../../archive/gray-store/src/game/systems/movement-system.js) and the existing order route planner in memory. Keep the current structures, move just Soft Studio, add C’s five wall sections, seat with knee space and waiting group. Leave all other current fixtures in place. No trellis or new displays are included in this test.
 
 - From R1 at (13,29.65) and back, 115 Attic listings gave **230/230** successful walks on the current Explore floor. Some share a position. In C rebase studio, front41 and bay41, add the doorway, room interior and second studio side. Both bay 41 views use (20,24.42). The entry and interior use (23.45,21.50) and (18,21.50). With the two close studio views this gives **236/236**. [Wider views and the thread packets](studio-test.md) bring that to **248/248**.
 - With the active order display, default bay 23 at (0,32.40) lies 200 mm beyond its face, short of the player’s 250 mm half-width. Out and back both fail even on the current floor. Use [the existing route-test offset](../../art-source/shelf-atlas/display-lab/tools/route.test.mjs) of 2.12 m from the bay at (0,34.38) to repeat the successful checks. Do not treat this inspection point as a scan target.

@@ -3,7 +3,7 @@ import {cos, sin, ctx, V} from '../../core/scene-context.mjs'
 import * as T from 'three'
 import {G} from './theatre-plinth.mjs'
 import {PI} from '../../people/figure-frame.mjs'
-import grinLogo from '../../../../art-source/shelf-atlas/display-lab/prints/logos/split-grins.webp?url&inline'
+import grinLogo from '../../../assets/brands/split-grins.webp?url&inline'
 import {requestRedraw} from '../../core/redraw.mjs'
 import {placeCast} from '../../people/sculpted-cast.mjs'
 

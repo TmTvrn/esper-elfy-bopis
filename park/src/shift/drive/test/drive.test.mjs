@@ -1,7 +1,7 @@
 // What the driving promises: nothing passes a wall or sticks, a drift pays, a line pays more, and one hit is told once.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {makeRng} from '../../../../../game/src/core/rng.js'
+import {makeRng} from '../../../core/seeded-rng.mjs'
 import {world as parkWorld} from '../../sim/test/load.mjs'
 import {createDriver} from '../index.mjs'
 import {createHall, newcomer, LINES} from '../hall.mjs'

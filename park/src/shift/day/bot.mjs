@@ -1,6 +1,6 @@
 // A worker that plays a day through the same inputs a person has: a direction to walk, a way to look, and act().
 // How good it is can be set, so the tests can ask what a careless day is worth. It drives the tests and a day that plays by itself.
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 import {turn} from '../sim/walker.mjs'
 import {PLAN} from './day-plan.mjs'
 

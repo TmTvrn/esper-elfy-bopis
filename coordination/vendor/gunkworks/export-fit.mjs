@@ -4,14 +4,14 @@ import {registerHooks} from 'node:module'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {strict as assert} from 'node:assert'
-import {GLTFExporter} from '../../../game/node_modules/three/examples/jsm/exporters/GLTFExporter.js'
-import {GLTFLoader} from '../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
-import {Box3,Group,MeshStandardMaterial,Vector3} from '../../../game/node_modules/three/build/three.module.js'
+import {GLTFExporter} from '../../../archive/gray-store/node_modules/three/examples/jsm/exporters/GLTFExporter.js'
+import {GLTFLoader} from '../../../archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {Box3,Group,MeshStandardMaterial,Vector3} from '../../../archive/gray-store/node_modules/three/build/three.module.js'
 import {deck,columns,rows,edges} from '../../../art-source/shelf-atlas/display-lab/floor/gunkworks-feature.js'
 
 const lab=new URL('../../../art-source/shelf-atlas/display-lab/',import.meta.url)
 const hook=registerHooks({resolve(id,ctx,next){
-  return id==='three'?{url:new URL('../../../game/node_modules/three/build/three.module.js',import.meta.url).href,shortCircuit:true}:next(id,ctx)
+  return id==='three'?{url:new URL('../../../archive/gray-store/node_modules/three/build/three.module.js',import.meta.url).href,shortCircuit:true}:next(id,ctx)
 }})
 const {mixingSet}=await import(new URL('floor/gunkworks-pump.js',lab))
 hook.deregister()

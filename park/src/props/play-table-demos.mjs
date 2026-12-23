@@ -2,7 +2,7 @@
 // These are static samples. No input bindings, stock counts or prices.
 import {ctx, V, cos, sin} from '../core/scene-context.mjs'
 import {placeModel} from '../people/sculpted-cast.mjs'
-import gamepad from '../../../art-source/shelf-atlas/display-lab/scenery/gamepad.glb?url&inline'
+import gamepad from '../../assets/models/gamepad.glb?url&inline'
 import {tau} from '../core/math.mjs'
 const ink = '#231d40',
   plum = '#572c6b',

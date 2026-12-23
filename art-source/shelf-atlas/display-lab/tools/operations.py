@@ -50,7 +50,7 @@ def tint(key, part):
 # Use the game's existing WASM simplifier. Only the final pack leaves the work folder.
 simplify = """
 import fs from 'node:fs'
-import {MeshoptSimplifier as S} from './game/node_modules/three/examples/jsm/libs/meshopt_simplifier.module.js'
+import {MeshoptSimplifier as S} from './archive/gray-store/node_modules/three/examples/jsm/libs/meshopt_simplifier.module.js'
 await S.ready
 const [dir,target,stride]=process.argv.slice(1)
 const read=(file,T)=>{ const buf=fs.readFileSync(dir+'/'+file); return new T(buf.buffer,buf.byteOffset,buf.length/4) }

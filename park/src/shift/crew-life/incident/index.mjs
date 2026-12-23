@@ -5,7 +5,7 @@ import {createAmbulance, createStretcher, createBeacon} from './ambulance.mjs'
 import {createFigure} from '../figures/index.mjs'
 import {person, free} from '../../stage/stage-kit.mjs'
 import {smooth} from '../../sim/routes.mjs'
-import {makeRng} from '../../../../../game/src/core/rng.js'
+import {makeRng} from '../../../core/seeded-rng.mjs'
 
 // seconds from the hit
 const AT = {arrive: 4.5, out: 4.5, reach: 6.5, lift: 8.6, slip: 10.2, again: 12.2, walk: 14, load: 17.5, leave: 19.5, gone: 25}

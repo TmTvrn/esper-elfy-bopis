@@ -7,7 +7,7 @@ import {registerHooks} from 'node:module'
 import {readFile} from 'node:fs/promises'
 const root=new URL('../',import.meta.url)
 const floor=new URL('floor/',root)
-const three=new URL('../../../game/node_modules/three/',root)
+const three=new URL('../../../archive/gray-store/node_modules/three/',root)
 const hook=registerHooks({resolve(id,ctx,next){
   if(id==='three')return {url:new URL('build/three.module.js',three).href,shortCircuit:true}
   return next(id,ctx)

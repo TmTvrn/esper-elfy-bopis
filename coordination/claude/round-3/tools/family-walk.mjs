@@ -1,4 +1,4 @@
-const R=process.argv[2], L=R+'/art-source/shelf-atlas/display-lab/floor/', G=R+'/game/src/'
+const R=process.argv[2], L=R+'/art-source/shelf-atlas/display-lab/floor/', G=R+'/archive/gray-store/src/'
 const {buildFloor}=await import(L+'plan.js')
 const {shopperFlow,avoidShoppers}=await import(L+'shopper-route.js')
 const {PlayerState}=await import(G+'game/player-state.js')

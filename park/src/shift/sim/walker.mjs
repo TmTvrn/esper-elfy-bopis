@@ -1,6 +1,6 @@
 // The walker: one body, an optional cart held in front, and the ways to change level.
 import {RAMP, rampY, rampAngle} from './work-floor.mjs'
-import {PLAYER} from '../../../../game/src/game/player-state.js'
+import {PLAYER} from './player-state.mjs'
 import {wrapAngle} from '../../core/math.mjs'
 export const BODY = 0.25,
   CART = 0.32,

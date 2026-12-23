@@ -1,6 +1,8 @@
 # BOPIS Display Lab
 
-Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root. On a fresh checkout, install the game's dependencies once with `npm --prefix game ci`. The server runs on loopback and uses local assets.
+**Archived build, living art source.** The game is the [park](../../../park/README.md). This lab and its Explore store still run for comparison ([archive](../../../archive/README.md)). Keep the art, casts and studies here: the park's figures and prints are made from them.
+
+Run `node art-source/shelf-atlas/display-lab/tools/serve.mjs` from the repo root. On a fresh checkout, install the packages once with `npm --prefix archive/gray-store ci`. The server runs on loopback and uses local assets.
 
 **Third-party collector references.** The [collector photos](../research/README.md) stay in their original folders. The viewer and collector photos are excluded from Git archives and live outside the game. Keep third-party photos out of any public repository, game build or CC0 release. Prices are sample text. A few stand-ins use catalog photos or loose toys on boxes.
 
@@ -169,7 +171,7 @@ Try the [game wall from an angle](http://127.0.0.1:5199/art-source/shelf-atlas/d
 With the local server above running, use Node 24 and an installed Playwright and Chrome. Run these commands from the repository root. The browser check creates a **new private directory** for phone captures. Keep it outside the checkout.
 
 ```sh
-node --test game/test/input.test.js art-source/shelf-atlas/display-lab/tools/{touch-visit,product-guide}.test.mjs
+node --test archive/gray-store/test/input.test.js art-source/shelf-atlas/display-lab/tools/{touch-visit,product-guide}.test.mjs
 node art-source/shelf-atlas/display-lab/tools/touch-visit-check.mjs /tmp/bopis-touch-proof 5199
 node art-source/shelf-atlas/display-lab/tools/product-guide-check.mjs /tmp/bopis-guide-proof 5199
 ```

@@ -1,5 +1,5 @@
 // node coordination/claude/round-3/tools/entrance-walk.mjs <worktree-root>  — walk out (-z) and in (+z) through the doors at 14 x offsets after 60 s and 180 s of live cart traffic
-const R=process.argv[2], L=R+'/art-source/shelf-atlas/display-lab/floor/', G=R+'/game/src/'
+const R=process.argv[2], L=R+'/art-source/shelf-atlas/display-lab/floor/', G=R+'/archive/gray-store/src/'
 const {buildFloor}=await import(L+'plan.js')
 const {shopperFlow,avoidShoppers}=await import(L+'shopper-route.js')
 const {PlayerState}=await import(G+'game/player-state.js')

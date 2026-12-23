@@ -4,13 +4,13 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 import {setImmediate} from 'node:timers/promises'
-import * as T from '../../../../game/node_modules/three/build/three.module.js'
-import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import * as T from '../../../../archive/gray-store/node_modules/three/build/three.module.js'
+import {GLTFLoader} from '../../../../archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import {buildFloor} from '../floor/plan.js'
 
 const hook=registerHooks({resolve(id,ctx,next){
   const file=id==='three'?'build/three.module.js':id==='three/addons/loaders/GLTFLoader.js'?'examples/jsm/loaders/GLTFLoader.js':null
-  if(file)return {url:new URL('../../../../game/node_modules/three/'+file,import.meta.url).href,shortCircuit:true}
+  if(file)return {url:new URL('../../../../archive/gray-store/node_modules/three/'+file,import.meta.url).href,shortCircuit:true}
   return next(id,ctx)
 }})
 const {LabScene}=await import('../lab/render.js')

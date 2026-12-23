@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { hookThree } from './three-loader.mjs'
 import test from 'node:test'
-import { PLAYER } from '../../../../game/src/game/player-state.js'
+import { PLAYER } from '../../../../archive/gray-store/src/game/player-state.js'
 import { buildFloor } from '../floor/plan.js'
 
 const hook=hookThree()

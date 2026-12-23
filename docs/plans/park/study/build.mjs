@@ -1,7 +1,7 @@
 // Build a standalone, local review copy. No edits to the game or Display Lab.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {fileURLToPath,pathToFileURL} from 'node:url'
-import {build} from '../../../../game/node_modules/vite/dist/node/index.js'
+import {build} from '../../../../archive/gray-store/node_modules/vite/dist/node/index.js'
 import assert from 'node:assert/strict'
 import {landscapeSource} from './landscape-source.mjs'
 
@@ -27,7 +27,7 @@ export async function renderStudy({exterior=false,terrain}={}) {
     .replace('Real floor heights and ramp curves. The gallery, guards and show are proposed.','Proposed flight over the closer mountain study. Two laps of 45 s each.')
     :layout)
     .replace('%%CODE%%',()=>code)
-    .replace('%%LICENSE%%',()=>src('../../../../game/node_modules/three/LICENSE'))
+    .replace('%%LICENSE%%',()=>src('../../../../archive/gray-store/node_modules/three/LICENSE'))
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url) {
   const path=process.argv[2]

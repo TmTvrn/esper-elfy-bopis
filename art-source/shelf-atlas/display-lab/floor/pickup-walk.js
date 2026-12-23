@@ -1,5 +1,5 @@
-import { CollisionWorld } from '../../../../game/src/game/collision-world.js'
-import { PLAYER } from '../../../../game/src/game/player-state.js'
+import { CollisionWorld } from '../../../../archive/gray-store/src/game/collision-world.js'
+import { PLAYER } from '../../../../archive/gray-store/src/game/player-state.js'
 
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const bearing=(a,b)=>Math.atan2(a.x-b.x,a.z-b.z)

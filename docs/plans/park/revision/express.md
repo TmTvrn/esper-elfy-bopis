@@ -33,7 +33,7 @@ Single player. Lock the guideway in one direction per trip, choose the shorter a
 | Diagonal A–C or B–D | 88.45 m | 15.55 s | 17.68 s | 8.84 s |
 | Across A–D or B–C | 40.45 m | 10.87 s | 9.72 s | 4.86 s |
 
-The guided straight saves about one third of a normal walk. Unobstructed sprinting beats every ride. The [game’s movement settings](../../../../game/src/game/player-state.js) give 3.25 and 6.50 m/s. The walking estimates use straight-line distance between table centres, excluding obstacles and acceleration. Guided time includes closing and reopening, two 1.50 s lift strokes, acceleration and braking. It excludes walking to the pad, choosing a stop and any wait.
+The guided straight saves about one third of a normal walk. Unobstructed sprinting beats every ride. The [game’s movement settings](../../../../archive/gray-store/src/game/player-state.js) give 3.25 and 6.50 m/s. The walking estimates use straight-line distance between table centres, excluding obstacles and acceleration. Guided time includes closing and reopening, two 1.50 s lift strokes, acceleration and braking. It excludes walking to the pad, choosing a stop and any wait.
 
 Run `node docs/plans/park/revision/express.mjs` from the repository root after installing game dependencies. The study integrates a 12 m/s straight limit, 5.4 m/s bends at 6 m radius and 6.5 m/s² acceleration and braking. It reuses the [0.49 s gate timing](../../../../art-source/shelf-atlas/display-lab/floor/lift.js). The vertical strokes use continuous cubic easing, including in reduced motion. Keep the horizon level, remove camera banking, fade the passing lights and offer slower travel.
 

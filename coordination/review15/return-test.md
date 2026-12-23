@@ -17,7 +17,7 @@ Each line lists cart **centers** in metres (x,z) at Attic y = 10.8. Start and fi
 
 Each trip measures **18.602 m** (15.46 m straight + π m curved). The tightest clearance is **100 mm** at R1, where the buffered nose reaches z = 30.41 against the z = 30.51 fixture. The straight pass clears the column by 420 mm. On the return arc past Starline, even conservative swept boxes leave over 207 mm.
 
-[scanTarget](../../game/src/game/stations.js) selected shelf and reserve at the centers. A separate pusher 1.01 m behind the center misses Hatchwood at 2.66 m range. If walking, park and step to the −x side. At (−0.26,29.75) aim at (0.54,31.40), or at (12.20,29.65) aim at (13,30.50). Both positions clear the parked rectangle by 100 mm for a player half-width of 0.25 m and returned the correct scan against live solids. A new cart occluder or attached pusher needs its own test.
+[scanTarget](../../archive/gray-store/src/game/stations.js) selected shelf and reserve at the centers. A separate pusher 1.01 m behind the center misses Hatchwood at 2.66 m range. If walking, park and step to the −x side. At (−0.26,29.75) aim at (0.54,31.40), or at (12.20,29.65) aim at (13,30.50). Both positions clear the parked rectangle by 100 mm for a player half-width of 0.25 m and returned the correct scan against live solids. A new cart occluder or attached pusher needs its own test.
 
 ## Earlier J1 at 6756c97e
 

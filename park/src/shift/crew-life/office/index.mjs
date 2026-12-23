@@ -5,7 +5,7 @@ import {threeExcuses, reactionTo} from '../excuses.mjs'
 import {createOffice} from './set.mjs'
 import {portraits} from '../portraits.mjs'
 import {hold} from '../scene.mjs'
-import {makeRng} from '../../../../../game/src/core/rng.js'
+import {makeRng} from '../../../core/seeded-rng.mjs'
 import {CSS} from './style.mjs'
 
 const HOUR = 19.3, // the day is over, whatever the park's clock says; the result that follows has the same light

@@ -1,4 +1,4 @@
-import {PLAYER} from '../../../../game/src/game/player-state.js'
+import {PLAYER} from '../../../../archive/gray-store/src/game/player-state.js'
 import {featureStops} from './features.js'
 import {shopTarget} from './shop.js'
 import {levels,levelOf} from './levels.js'

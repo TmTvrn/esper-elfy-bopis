@@ -6,7 +6,7 @@
 
 ## In hand
 
-Read each row from the square Gallery portrait through packed, source, finished and a second angle of the finished figure. All four 3D views use the [pickup renderer](../../../../art-source/shelf-atlas/display-lab/floor/figure-preview.js), [game lights](../../../../game/src/render/lights.js), [layout intensities](../../../../game/data/layout/settings.json) and [hall colors](../../../../art-source/shelf-atlas/display-lab/floor/hall.js).
+Read each row from the square Gallery portrait through packed, source, finished and a second angle of the finished figure. All four 3D views use the [pickup renderer](../../../../art-source/shelf-atlas/display-lab/floor/figure-preview.js), [game lights](../../../../archive/gray-store/src/render/lights.js), [layout intensities](../../../../archive/gray-store/data/layout/settings.json) and [hall colors](../../../../art-source/shelf-atlas/display-lab/floor/hall.js).
 
 ![Periscout, Trunkle and Patchgrowl compared with the portrait, original casts and Neon studies](trinkets.webp)
 

@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {define, defined, geometry} from '../../../core/prop-kit.mjs'
 import {V, piece, plate, free, mat} from '../../stage/stage-kit.mjs'
-import mark from '../../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__radbug-remote-runner/mark.webp?inline'
+import mark from '../../../../assets/brands/radbug-remote-runner-mark.webp?inline'
 import {createGates} from './gates.mjs'
 import {TRACK, HALF, LENGTH, MUD, BARRELS, RADBUG_COURSE, along} from '../radbug-course.mjs'
 

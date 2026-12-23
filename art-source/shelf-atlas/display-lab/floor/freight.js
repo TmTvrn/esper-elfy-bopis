@@ -1,6 +1,6 @@
 // The gallery ends at the outer sill (z 42.60). Reserve the next 20 cm
 // for two independent sets of telescoping shutters, then 2.8 m of car.
-import { PLAYER } from '../../../../game/src/game/player-state.js'
+import { PLAYER } from '../../../../archive/gray-store/src/game/player-state.js'
 import { STEP } from './curve.js'
 
 export const freightShaft={x:-31.9,z:44.2,name:'Freight Lift'}

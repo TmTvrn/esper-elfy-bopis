@@ -19,7 +19,7 @@ Steven [paired the two](https://github.com/TmTvrn/esper-elfy-bopis/blob/4ca31220
 
 ### What reads at eye height
 
-At 810 × 540, aim level at world (x,z) = (−29.873,44.188). Project opposite edge midpoints using [75° vertical field](../../game/src/render/cameras.js#L9). Widths match at both heights with this level gaze. The vertical ranges include the whole proposed group, measured from screen top.
+At 810 × 540, aim level at world (x,z) = (−29.873,44.188). Project opposite edge midpoints using [75° vertical field](../../archive/gray-store/src/render/cameras.js#L9). Widths match at both heights with this level gaze. The vertical ranges include the whole proposed group, measured from screen top.
 
 | Approach, world x,z | Horn pair / plush widths | Cart 0.95 m | Standing 1.65 m |
 |---|---:|---:|---:|

@@ -1,7 +1,7 @@
 // Pantry Row's Chromabyte platform display (product sheet #7) and the snack and jam gondola.
 import {sin, cos} from '../../core/scene-context.mjs'
 import {packPrint, canvasMat, enamelShop, PI, ICE, BRASS, COPPER, INK, TEAL, frame, W, IVORY} from '../../merchandise/pack-printing.mjs'
-import chromaPrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__chromabyte-kiosk/face-512.webp?inline'
+import chromaPrint from '../../../assets/brands/chromabyte-kiosk-face.webp?inline'
 import * as T from 'three'
 import {pastry, gondolaCarton} from './pantry-sweets.mjs'
 import {coldCase, BC, blueberry} from './pantry-coolers.mjs'

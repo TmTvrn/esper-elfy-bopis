@@ -3,12 +3,12 @@ import { tour } from '../floor/tour.js';
 
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EventBus } from '../../../../game/src/core/events.js';
-import { CollisionWorld } from '../../../../game/src/game/collision-world.js';
-import { PLAYER, PlayerState } from '../../../../game/src/game/player-state.js';
-import { approach, distance, scanTarget } from '../../../../game/src/game/stations.js';
-import { MovementSystem } from '../../../../game/src/game/systems/movement-system.js';
-import { ShiftSystem } from '../../../../game/src/game/systems/shift-system.js';
+import { EventBus } from '../../../../archive/gray-store/src/core/events.js';
+import { CollisionWorld } from '../../../../archive/gray-store/src/game/collision-world.js';
+import { PLAYER, PlayerState } from '../../../../archive/gray-store/src/game/player-state.js';
+import { approach, distance, scanTarget } from '../../../../archive/gray-store/src/game/stations.js';
+import { MovementSystem } from '../../../../archive/gray-store/src/game/systems/movement-system.js';
+import { ShiftSystem } from '../../../../archive/gray-store/src/game/systems/shift-system.js';
 import { buildFloor, exhibits, SPAWN, viewPoint } from '../floor/plan.js';
 import { maxGrade,rampPoint } from '../floor/curve.js';
 import { STEP, ramps, run, rampAt } from '../floor/levels.js';

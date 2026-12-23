@@ -29,7 +29,7 @@ import {
 } from '../room-kit.mjs'
 import * as T from 'three'
 import {requestRedraw} from '../../core/redraw.mjs'
-import bathBrigade from '../../../../art-source/shelf-atlas/display-lab/prints/logos/bath-brigade.webp?url&inline'
+import bathBrigade from '../../../assets/brands/bath-brigade.webp?url&inline'
 import {randomAt} from '../../core/random.mjs'
 
 export function buildLockerBenches({bronze, line, facet, spin, jewel, box, Y, group, panel, bloom, ZON, KIND, XB, bx, rect, sign}) {

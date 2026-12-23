@@ -48,7 +48,7 @@ SHEET1 = {
 DESCRIPTORS = {'studies/red-mill-counter-tin': ('HOUSE SPICE', 'assortments.tsv size_basis "(Cinderpip / House Spice)"; the brand type.svg second line')}
 SHEET2 = ['retail/zoomchews-nectar', 'retail/sunpogo-cooler-cans', 'retail/rare-candy-nectar', 'retail/solthread-sunbraid',
           'retail/forest-curlcrop', 'retail/flowstate-tideglass', 'retail/sweet-mycelia-kiosk', 'retail/petalfast-kiosk']
-RAIL2 = (630, 100, 110, 'provisional 630 x 100 rail (no smaller real rail found in game/data/layout or derivatives/shelf)')
+RAIL2 = (630, 100, 110, 'provisional 630 x 100 rail (no smaller real rail found in archive/gray-store/data/layout or derivatives/shelf)')
 
 
 def img_size(p):

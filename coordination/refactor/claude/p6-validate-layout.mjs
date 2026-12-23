@@ -1,6 +1,6 @@
 // Read-only placement validator for both surfaces (Phase 1, pair 6, Claude seat).
 // Usage: node validate-layout.mjs <repo-root> [--json out.json] [--strict]
-// Needs game/node_modules (three). Never writes inside the repo.
+// Needs archive/gray-store/node_modules (three). Never writes inside the repo.
 // Exit code: 0 unless --strict and an ERROR finding exists.
 import { registerHooks } from 'node:module'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
@@ -12,7 +12,7 @@ const args = process.argv.slice(3)
 const jsonOut = args.includes('--json') ? args[args.indexOf('--json') + 1] : null
 const strict = args.includes('--strict')
 const U = p => pathToFileURL(resolve(ROOT, p)).href
-const three = new URL('game/node_modules/three/', pathToFileURL(ROOT + '/'))
+const three = new URL('archive/gray-store/node_modules/three/', pathToFileURL(ROOT + '/'))
 registerHooks({ resolve(id, c, next) {
   if (id === 'three') return { url: new URL('build/three.module.js', three).href, shortCircuit: true }
   if (id.startsWith('three/addons/')) return { url: new URL(id.replace('three/addons/', 'examples/jsm/'), three).href, shortCircuit: true }
@@ -37,13 +37,13 @@ const inside = (p, s, pad = 0, y = p.y ?? 0) =>
 const r2 = n => Math.round(n * 100) / 100
 
 // ───────────────────────── A. Public game layout ─────────────────────────
-const { layout } = await import(U('game/data/layout/index.js'))
-const { buildWorld } = await import(U('game/src/world/build-world.js'))
-const { createFixtureRegistry } = await import(U('game/src/world/fixtures/index.js'))
-const { flashfold, approach, pickSite } = await import(U('game/src/game/stations.js'))
-const { PLAYER } = await import(U('game/src/game/player-state.js'))
+const { layout } = await import(U('archive/gray-store/data/layout/index.js'))
+const { buildWorld } = await import(U('archive/gray-store/src/world/build-world.js'))
+const { createFixtureRegistry } = await import(U('archive/gray-store/src/world/fixtures/index.js'))
+const { flashfold, approach, pickSite } = await import(U('archive/gray-store/src/game/stations.js'))
+const { PLAYER } = await import(U('archive/gray-store/src/game/player-state.js'))
 
-const settingsNote = JSON.parse(readFileSync(resolve(ROOT, 'game/data/layout/settings.json'), 'utf8')).note
+const settingsNote = JSON.parse(readFileSync(resolve(ROOT, 'archive/gray-store/data/layout/settings.json'), 'utf8')).note
 const PUB = { minX: 0, maxX: 80, minZ: 0, maxZ: 60 }
 {
   const pal = layout.palette, names = new Set(), registry = createFixtureRegistry()
@@ -345,7 +345,7 @@ const PRIV = { minX: -30, maxX: 30.4, minZ: 0, maxZ: 46.5 }
   }
   for (const k of Object.keys(pub)) if (!(k in job.stations)) report(ERR, 'C1.leak', `private job lacks station ${k}`)
   report(INFO, 'C1.leak', `private plan.js overrides ${['reserve', 'stage', 'bay', 'wrongBay'].filter(k => job.stations[k] !== pub[k]).length}/4 hard-coded public stations from pickSite()`)
-  const run = readFileSync(resolve(ROOT, 'game/src/run.js'), 'utf8')
+  const run = readFileSync(resolve(ROOT, 'archive/gray-store/src/run.js'), 'utf8')
   for (const m of run.matchAll(/layout\.(\w+)(\.\w+)?/g)) report(INFO, 'C2.fallback', `run.js reads public layout.${m[1]}${m[2] ?? ''} even when given a private world`)
   const pubNames = new Map(layout.areas.map(a => [a.name.toLowerCase(), a]))
   const privNames = [...bays.map(b => [b.title, `bay ${b.id} L${b.level} (${b.x}, ${b.z})`]),

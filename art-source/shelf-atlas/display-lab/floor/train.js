@@ -5,7 +5,7 @@ import {
   MeshBasicMaterial, MeshPhongMaterial, Object3D, Shape, SphereGeometry,
   TorusGeometry, TubeGeometry, Vector3,
 } from 'three'
-import { LAYER_CEILING } from '../../../../game/src/render/layers.js'
+import { LAYER_CEILING } from '../../../../archive/gray-store/src/render/layers.js'
 import { bake, part, strut } from './wonder.js'
 
 const tau = 2 * Math.PI, half = Math.PI / 2

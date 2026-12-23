@@ -1,5 +1,5 @@
 // Small flat-shaded primitives for the paper model. One mesh per moving assembly.
-import * as T from '../../../../game/node_modules/three/build/three.module.js'
+import * as T from '../../../../archive/gray-store/node_modules/three/build/three.module.js'
 export {T}
 export const {sin,cos,sqrt,PI,abs,min,max,pow}=Math
 export const tau=PI*2

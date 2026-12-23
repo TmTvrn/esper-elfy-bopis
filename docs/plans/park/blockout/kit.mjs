@@ -1,6 +1,6 @@
 import {shardling} from '../../../../art-source/shelf-atlas/display-lab/floor/shardling.js'
 import {T,Facets,V,cos,sin,tau,random} from '../study/facets.mjs'
-import {GLTFLoader} from '../../../../game/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
+import {GLTFLoader} from '../../../../archive/gray-store/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 export {T,V,Facets,tau,sin,cos}
 export const {rows,assets}=window.park
 export const ticks=[],videos=[],solids=[],work=[]

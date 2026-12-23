@@ -10,7 +10,7 @@ import {approved,studyPath} from '../../../art-source/shelf-atlas/display-lab/fl
 
 const here=new URL('.',import.meta.url)
 const lab=new URL('../../../art-source/shelf-atlas/display-lab/',here)
-const game=new URL('../../../game/',here)
+const game=new URL('../../../archive/gray-store/',here)
 const three=new URL('node_modules/three/',game)
 const library=new URL('build/three.module.js',three)
 const hooks=registerHooks({resolve:(name,ctx,next)=>name==='three'?

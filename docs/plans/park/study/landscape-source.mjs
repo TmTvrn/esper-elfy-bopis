@@ -9,7 +9,7 @@ import {FLOOR_HALF_X} from '../../../../art-source/shelf-atlas/display-lab/floor
 
 const root=new URL('../../../../',import.meta.url)
 const floor='art-source/shelf-atlas/display-lab/floor/'
-const three='game/node_modules/three/'
+const three='archive/gray-store/node_modules/three/'
 const path=name=>fileURLToPath(new URL(name,root))
 const revision='43e81bbe3a1ecba80241f8c546f58673c09062c7'
 const digest='3d60e7df4b66b99bef75329b077dfcf4dd43781e9d5744b7fcfacc54d7d71101'

@@ -4,7 +4,7 @@ Press **Work a shift** in the header. **A day at work** is the full game: five d
 
 - **Shift** is one working day in twelve minutes. You clock in before sunrise, pull the all-lands lever, and the park wakes land by land. Then you pick through the day, meet the rush in golden light and leave after the lights go down.
 - **Practice** is one order with no clock. The steps are the same as in a shift.
-- **Order 4471** is the FLASHFOLD race with the gray store's own rules (`game/src/game/order.js`): twelve seconds to the last ◆, thirty from staging to the bay.
+- **Order 4471** is the FLASHFOLD race with the gray store's own rules (`src/shift/sim/order.mjs`): twelve seconds to the last ◆, thirty from staging to the bay.
 
 Follow the line on the floor. It always leads to the next job, and the card at the bottom says what to do there. Take a cart and pick each line: most come from the open bins of stock control, and at least one per order from a public shelf in the park. The card names the lane or the land and says why. Scan it, put it in the numbered tote, pack and label, stage by temperature, then walk the order to the bay or the pickup counter and compare codes. An order may hold more than one temperature: each part has its own staging shelf, and all are collected before the walk. An order nobody comes for goes back into stock. Guests may add or drop a line, and take a substitute or a refund when stock runs out. In between: switch lands on and off, check returns, refill shelves, scan a delivery, change bins, mop spills, help lost guests, and do the floor jobs written in the plan. Some evenings bring a power cut, others one last order from the dark Grin Theatre.
 

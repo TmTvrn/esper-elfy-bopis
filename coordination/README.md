@@ -6,6 +6,8 @@
 
 **Bringing a computer up to date?** Follow [the sync steps](local-sync.md).
 
+**One game.** Steven decided on 23 December 2026 that the [park](../park/README.md) is the game. The gray store and Explore store are [archived](../archive/README.md). Older tasks below that build on Explore store or `game/` need a new home in the park before anyone claims them.
+
 ## Find work
 
 [Local Astra master assignments](art-room/local-materials.md) · [Local Astra ready list](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aopen+label%3A%22owner%3A+Local+Astra%22+label%3A%22status%3A+ready%22+sort%3Acreated-asc) · Respect named owner labels before claiming any task.

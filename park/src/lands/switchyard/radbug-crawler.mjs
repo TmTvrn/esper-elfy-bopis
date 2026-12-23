@@ -6,7 +6,7 @@ import m05BasaltNormUrl from '../../../assets/materials/crawler-canyon/m05-canyo
 import {V, cos, sin, ctx} from '../../core/scene-context.mjs'
 import m05TrimBaseUrl from '../../../assets/materials/crawler-canyon/m05-tread-trim-base-256x64.webp?inline'
 import m05TrimNormUrl from '../../../assets/materials/crawler-canyon/m05-tread-trim-normal-gl-256x64.png?inline'
-import radbugMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__radbug-remote-runner/mark.webp?inline'
+import radbugMark from '../../../assets/brands/radbug-remote-runner-mark.webp?inline'
 
 // ===== R2 · Radbug articulated rock crawler ===============================================================================
 // Ride-in interpretation of the approved #6 buggy on the existing rock terrace.

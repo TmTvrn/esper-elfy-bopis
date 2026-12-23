@@ -1,6 +1,6 @@
-// Order 4471, the FLASHFOLD race, on the park's floor. The rules are the gray store's own (game/src/game/order.js):
+// Order 4471, the FLASHFOLD race, on the park's floor. The rules are the gray store's own (order.mjs):
 // a guest reaches the last ◆ after 12 seconds, then it is reserve; stage it, and be at the right bay within 30.
-import {Order} from '../../../../game/src/game/order.js'
+import {Order} from './order.mjs'
 import {Shift} from './shift.mjs'
 import {SPEED} from './walker.mjs'
 const near = (m, s, r) => Math.hypot(m.x - s[0], m.z - s[1]) <= r

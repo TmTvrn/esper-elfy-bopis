@@ -1,5 +1,5 @@
 // node coordination/claude/round-3/tools/frontwalk-noise.mjs <worktree-root>: Codex front-walk cases (3 warm-ups x 14 x x walk/run x in/out = 168) under 4 steering profiles; exact player-to-cart OBB gap, excluding overlaps present at spawn
-const R=process.argv[2], L=R+'/art-source/shelf-atlas/display-lab/floor/', G=R+'/game/src/'
+const R=process.argv[2], L=R+'/art-source/shelf-atlas/display-lab/floor/', G=R+'/archive/gray-store/src/'
 const {buildFloor}=await import(L+'plan.js')
 const {shopperFlow,avoidShoppers}=await import(L+'shopper-route.js')
 const {PLAYER,PlayerState}=await import(G+'game/player-state.js')

@@ -1,6 +1,6 @@
 // The break's own screens without the park: node tools/day-shot.mjs out.jpg --lab play --do "lab.marbles()"
 // lab.marbles() · lab.windup(tension 0..1)
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 import {MoonMarbles} from './moon-marbles.mjs'
 import {createMarblesScreen} from './view/marbles-screen.mjs'
 import {createEndCard} from './view/end-card.mjs'

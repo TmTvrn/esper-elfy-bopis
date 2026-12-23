@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {createScanAudio} from '../../../game/src/ui/scan-audio.js'
+import {createScanAudio} from '../../../archive/gray-store/src/ui/scan-audio.js'
 import {lagoon} from './lagoon.js'
 import {openCarton} from './product.js'
 import {pressure,judge,gates,journey} from './current.mjs'

@@ -1,10 +1,10 @@
-// Node 24. Run after npm --prefix game ci. This study edits no runtime files.
+// Node 24. Run after npm --prefix archive/gray-store ci. This study edits no runtime files.
 import {registerHooks} from 'node:module'
 import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-import * as T from '../../../game/node_modules/three/build/three.module.js'
+import * as T from '../../../archive/gray-store/node_modules/three/build/three.module.js'
 import {buildFloor} from '../../../art-source/shelf-atlas/display-lab/floor/plan.js'
 
 // Bake authored near-detail triangles into world coordinates. Retain only
@@ -80,7 +80,7 @@ const terrain = process.argv[2] ? readFileSync(process.argv[2],'utf8')
   : execFileSync('git',['show',revision+':'+file],{cwd:root,encoding:'utf8'})
 assert.equal(createHash('sha256').update(terrain).digest('hex'),
   'b310bee6eab7d8910fb4fea8c47fa8870060b4c813dc85489b0012d6ab17962e','Expected the close mountain study from '+revision)
-const three = new URL('game/node_modules/three/',root)
+const three = new URL('archive/gray-store/node_modules/three/',root)
 const hook = registerHooks({
   resolve(id,ctx,next){
     if(id==='three')return {url:new URL('build/three.module.js',three).href,shortCircuit:true}

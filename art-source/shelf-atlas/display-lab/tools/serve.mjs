@@ -181,12 +181,12 @@ const allow = [
   /^art-source\/shelf-atlas\/research\/(?:index\.html|catalog\.js|[\w-]+\.csv|photos\/[\w-]+\/manifest\.csv)$/,
   /^art-source\/shelf-atlas\/display-lab\/(?:(?:catalog|staging)\/(?:index\.html|[\w-]+\.(?:js|css))|prints\/(?:\d\d|sofubi-0[1-6])\.webp|scenery\/[a-z]+\.glb)$/,
   /^art-source\/shelf-atlas\/media\/isolated\/\d{3}-\d{2}-[a-z0-9-]+\.(?:jpg|png)$/,
-  /^game\/node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/,
+  /^archive\/gray-store\/node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/,
   /^art-source\/shelf-atlas\/display-lab\/(?:index\.html|(?:lab|displays|floor)\/[\w-]+\.(?:js|css))$/,
   /^art-source\/shelf-atlas\/pack-study\/(?:2k|cutouts|study-02\/\d\d)\/\d{3}-\d\d\.png$/,
-  /^game\/src\/(?:[\w-]+\/)*[\w-]+\.(?:js|css|webp)$/,
-  /^game\/data\/layout\/(?:areas\/)?[\w-]+\.(?:js|json)$/,
-  /^game\/node_modules\/three\/build\/three\.(?:core|module)\.js$/,
+  /^archive\/gray-store\/src\/(?:[\w-]+\/)*[\w-]+\.(?:js|css|webp)$/,
+  /^archive\/gray-store\/data\/layout\/(?:areas\/)?[\w-]+\.(?:js|json)$/,
+  /^archive\/gray-store\/node_modules\/three\/build\/three\.(?:core|module)\.js$/,
 ]
 // Serve the game's existing menu and HUD with the private entry module.
 // The public entry point has no import or URL pointing back at this folder.
@@ -211,7 +211,7 @@ export function floorPage(html, { isPointer = isLfsPointerFile } = {}) {
   const toys=Object.keys(approved).filter(id=>has(study(approved[id])))
   const pair=Object.values(cabinetCasts.neon3).every(file=>has(study(file)))
   const withHead = html.replace('<head>', `<head>
-    <base href="/game/">
+    <base href="/archive/gray-store/">
     <meta name="lab-cabinet" content="${pair?'neon3':'source'}">
     ${has(study(stageFile))?'<meta name="lab-jawbox" content="installed">':''}
     ${has(rainfilm)?'<meta name="lab-rainfilm" content="installed">':''}
@@ -223,7 +223,7 @@ export function floorPage(html, { isPointer = isLfsPointerFile } = {}) {
     <meta name="lab-scenes" content="${scenes.join(',')}">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/${lab}floor/floor.css">
-    <script type="importmap">{"imports":{"three":"/game/node_modules/three/build/three.module.js","three/addons/":"/game/node_modules/three/examples/jsm/"}}</script>`)
+    <script type="importmap">{"imports":{"three":"/archive/gray-store/node_modules/three/build/three.module.js","three/addons/":"/archive/gray-store/node_modules/three/examples/jsm/"}}</script>`)
   if (withHead === html) throw new Error('floorPage: missing <head> marker')
   const withPlay = withHead.replace(/src="\.?\/src\/main\.js"/, `src="/${lab}floor/play.js"`)
   if (withPlay === withHead) throw new Error('floorPage: missing main.js script marker')
@@ -288,7 +288,7 @@ export function createLabServer({ port = +process.argv[2] || 5199, floorHtml, is
     }
     const floor = rel === lab + 'floor/'
     const archive=rel==='art-source/shelf-atlas/research/index.html'
-    if (floor) rel = 'game/index.html'
+    if (floor) rel = 'archive/gray-store/index.html'
     else if (!cabinetFiles.has(rel) && !vendorFiles.has(rel) && !allow.some(re => re.test(rel)) && !(rel.startsWith(photos) && /^[\w-]+\/[\w .-]+\.webp$/.test(rel.slice(photos.length)))) return miss()
     const file = path.join(root, rel)
     try { if (fs.realpathSync(file) !== file) return miss() } catch { return miss() }

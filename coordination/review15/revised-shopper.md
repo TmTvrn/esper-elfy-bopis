@@ -21,7 +21,7 @@ The near seed relief lacks a fixed location and facing. With a level 75° vertic
 I ran [floorPlanner](../../art-source/shelf-atlas/display-lab/floor/levels.js) over buildFloor solids plus the job display, summing horizontal waypoint distances. The tested floor and game sources match 6026f1be.
 
 * Spawn (0,1.6) → shelf **99.65 m** via the west landing, then Stage 03 **114.52 m** and Bay 03 **8.98 m**. Both existing route tests passed, including forced reserve.
-* At Attic y = 10.8, [scanTarget](../../game/src/game/stations.js) rejects the proposed (0,31.4) on the display face. Facing +z, (0.54,29.75) selects Night and (13,29.65) selects R1. Horizontal rays to each scan face stop 30 mm short and clear current solids at both eye heights. Scanner selection itself uses floor height and yaw.
+* At Attic y = 10.8, [scanTarget](../../archive/gray-store/src/game/stations.js) rejects the proposed (0,31.4) on the display face. Facing +z, (0.54,29.75) selects Night and (13,29.65) selects R1. Horizontal rays to each scan face stop 30 mm short and clear current solids at both eye heights. Scanner selection itself uses floor height and yaw.
 * Direct travel between scans crosses Starline and Lunar Rover. Routed shelf → R1 **13.446 m**, reverse **13.378 m**. Returning from (2.86,28.38) to (1.24,28.38) leaves 0.308 m to Starline at z = 28.688. The 0.25 m player half-width fits. A centered 0.70 m cart overlaps by **42 mm**. Give carts a separate sweep and check turns before accepting the aisle.
 
 ## What the [route table](https://github.com/TmTvrn/esper-elfy-bopis/blob/0d26d28f6bc1394c026a624088f794667d71bd49/docs/plans/wonder-wheel-floor-redesign.md#L194-L208) supports

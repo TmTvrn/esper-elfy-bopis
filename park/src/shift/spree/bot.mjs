@@ -1,7 +1,7 @@
 // A shopper that plays through the same inputs a person has, to test the rules and to balance them.
 // 'rookie' takes the first shelf it sees and goes home once; 'ace' plans by points a second and banks often.
 import {turn} from '../sim/walker.mjs'
-import {makeRng} from '../../../../game/src/core/rng.js'
+import {makeRng} from '../../core/seeded-rng.mjs'
 import {SPREE} from './plan.mjs'
 import {front} from './bonuses.mjs'
 

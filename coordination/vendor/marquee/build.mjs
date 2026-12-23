@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 
 const here=new URL('.',import.meta.url)
-const game=new URL('../../../game/',here)
+const game=new URL('../../../archive/gray-store/',here)
 const art=new URL('../../../art-source/shelf-atlas/display-lab/studies/astra/production/series/retail/',here)
 const three=new URL('node_modules/three/',game)
 function illustration(id){

@@ -6,7 +6,7 @@
 
 ## Pickup review
 
-Each row starts with the square Gallery portrait. The other three views come from the [hand renderer](../../../../art-source/shelf-atlas/display-lab/floor/figure-preview.js) using [game lights](../../../../game/src/render/lights.js), [layout intensities](../../../../game/data/layout/settings.json) and [hall colors](../../../../art-source/shelf-atlas/display-lab/floor/hall.js). The last column turns the raw study a quarter turn.
+Each row starts with the square Gallery portrait. The other three views come from the [hand renderer](../../../../art-source/shelf-atlas/display-lab/floor/figure-preview.js) using [game lights](../../../../archive/gray-store/src/render/lights.js), [layout intensities](../../../../archive/gray-store/data/layout/settings.json) and [hall colors](../../../../art-source/shelf-atlas/display-lab/floor/hall.js). The last column turns the raw study a quarter turn.
 
 ![Mercurial, Rimefang and Cindermaw in the Gallery, packed and in both Neon inspection poses](ink-frost.webp)
 

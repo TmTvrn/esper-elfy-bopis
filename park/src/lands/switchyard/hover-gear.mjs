@@ -3,7 +3,7 @@ import * as T from 'three'
 import {cos, sin, V, ctx} from '../../core/scene-context.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
 import {skiffDeck} from './painted-surfaces.mjs'
-import cloudRacersMark from '../../../../art-source/shelf-atlas/display-lab/prints/logos/cloud-racers.webp?inline'
+import cloudRacersMark from '../../../assets/brands/cloud-racers.webp?inline'
 import {requestRedraw} from '../../core/redraw.mjs'
 import {thin} from '../../core/thin-mesh.mjs'
 

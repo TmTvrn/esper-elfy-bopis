@@ -5,7 +5,7 @@ import {keeper} from './keeper.mjs'
 import {village} from './village.mjs'
 // Node 22.15+ resolves bare Three imports as Vite does. No hall texture pixels are needed.
 const floor='../../../../art-source/shelf-atlas/display-lab/floor/'
-const three=new URL('../../../../game/node_modules/three/build/three.module.js',import.meta.url)
+const three=new URL('../../../../archive/gray-store/node_modules/three/build/three.module.js',import.meta.url)
 const hook=registerHooks({resolve(s,c,next){return next(s,s.startsWith('three')?{...c,parentURL:three.href}:c)}})
 const {addTrain}=await import(floor+'train.js')
 const {buildHall}=await import(floor+'hall.js')
