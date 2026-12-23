@@ -36,6 +36,8 @@ const meshes = {},
 const byId = new Map(),
   byProduct = new Map(),
   facings = new Map()
+/** Every pack that is drawn, display copies too: {mesh, inst, level, x, y, z}. What falls over looks its packs up here. */
+const every = []
 let shared, geo
 const hash = s => {
   let h = 2166136261
@@ -795,6 +797,7 @@ function batch(list, l) {
       tris += geo[shape].attributes.position.count / 3
       fillStats.packs++
     }
+    every.push({mesh, inst: id, level: l, x: q.x, y: q.y, z: q.z})
     if (!q.display) record(q, mesh, id, where, gap)
     if (q.messy) {
       untidy.push({...where, id})
@@ -877,5 +880,5 @@ export function stockShelves() {
     finish()
     build()
   }
-  ctx.stock = {gaps, untidy, restock, faceUp, where, take, put, hold, shelfPacks, places, stats: fillStats, meshes}
+  ctx.stock = {gaps, untidy, restock, faceUp, where, take, put, hold, shelfPacks, places, every, stats: fillStats, meshes}
 }
