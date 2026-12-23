@@ -65,7 +65,7 @@ export function buildWindupScene(world, spot, still) {
   root.rotation.y = -spot.yaw
   // The mat starts a step ahead of you and runs away, 1 to 1.
   const mat = new T.Group()
-  mat.position.set(0, 0.02, -0.7)
+  mat.position.set(0, 0.02, -0.95)
   root.add(mat)
   const flat = (w, d, color, z, y = 0, x = 0) => {
     const m = new T.Mesh(new T.PlaneGeometry(w, d), onFloor(color))
@@ -91,7 +91,6 @@ export function buildWindupScene(world, spot, still) {
   key.position.set(0, 0.18, 0.1)
   const models = TOYS.map(t => {
     const g = piece('play_' + t.id)
-    g.rotation.y = PI // looking down the mat
     body.add(g)
     return g
   })
