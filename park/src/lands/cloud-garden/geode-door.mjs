@@ -7,7 +7,7 @@ import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp,ramp} from '../../building/spring.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {LANDS} from '../../style/lands.mjs'
 const F=12.08,X=-25.42,Z=38.75,WIDE=1.2,H=2.95,MID=1.5,REST=.17,OPEN=1.24
 const ROCK=['#2c1d45','#4a3168','#6d4a8a','#94689f','#bf8fae','#ecc3b4'],AME=['#4a2392','#8f55e6','#c79bff','#f3e3ff'],ROSE=['#8a2472','#ff6fb4','#ffc0dc','#fff2f6'],SEA=['#0f5a74','#39cfd2','#a5f5ec','#effffb'],PAL=[AME,ROSE,AME,SEA]
@@ -16,7 +16,7 @@ const hex=c=>'#'+c.getHexString()
 const u=new T.Vector3(),v=new T.Vector3()
 const facet=(b,p,q,r,out,c,glow=false)=>{u.set(q[0]-p[0],q[1]-p[1],p[2]-q[2]);v.set(r[0]-p[0],r[1]-p[1],p[2]-r[2]);const n=u.cross(v);n.x*out[0]+n.y*out[1]-n.z*out[2]<0?b.tri(p,r,q,{c,glow}):b.tri(p,q,r,{c,glow})}
 // A pointed crystal: root, direction, length, half width. The point is pale, the root deep.
-export function crystal(b,p,d,len,w,k,glow=false,n=5){
+function crystal(b,p,d,len,w,k,glow=false,n=5){
  const l=Math.hypot(...d);d=d.map(q=>q/l);const a=Math.abs(d[1])<.8?[-d[2],0,d[0]]:[1,0,0],m=Math.hypot(...a),A=a.map(q=>q/m),B=[d[1]*A[2]-d[2]*A[1],d[2]*A[0]-d[0]*A[2],d[0]*A[1]-d[1]*A[0]],at=(t,x,y)=>p.map((q,i)=>q+d[i]*len*t+A[i]*x+B[i]*y),P=PAL[Math.floor(hash(k,5)*4)]
  const ring=(t,r)=>Array.from({length:n},(_,i)=>{const q=tau*i/n+k;return at(t,r*cos(q),r*sin(q))}),lo=ring(-.05,w*.8),hi=ring(.58+.2*hash(k,1),w),tip=at(1,0,0)
  for(let i=0;i<n;i++){const j=(i+1)%n,q=tau*(i+.5)/n+k,out=[0,1,2].map(e=>A[e]*cos(q)+B[e]*sin(q)),t=.12+.34*hash(i,k)
@@ -60,7 +60,7 @@ export function geodeDoor(){
  for(const s of [-1,1])for(let i=0;i<9;i++){const y=[.05,.3,.12,1.75,2.1,2.35,2.6,2.75,.5][i];crystal(b,[-25.98+.28*hash(i,s+2),F+y,Z+s*(WIDE+.06)],[.2*(hash(i,6)-.5),y<1?1.2:-.8,-s*.9],.1+.1*hash(i,7),.045,i*7+s,i%4===3,4)}
  // two crowns of crystal hold the name, one on the ring street and one in the room
  for(const [x,d] of [[xw+.02,1],[-26.12,-1]])for(let i=0;i<19;i++){const t=PI*i/18,k=i%2,e=.75+.5*k+.2*hash(i,d+9);crystal(b,[x,F+4.3+.3*sin(t),Z+1.36*cos(t)],[.3*d*(k?1:.4),.35+sin(t),1.15*cos(t)],e,.1+.05*k,i*11+d,false,5)}
- put(b,'choir door')
+ addTopFloorMeshes(b,'choir door')
  const halves=[-1,1].map(s=>{const g=half(s).done(false),G=new T.Group();G.name='choir stone';G.userData.moving=true;for(const [k,m] of [['solid',solid],['glow',lit]])if(g[k])G.add(new T.Mesh(g[k],m));G.position.copy(V(X,F,Z));ctx.group('doors2').add(G);return [G,s]})
  let gap=REST
  const show=()=>{for(const [G,s] of halves){G.position.z=-(Z+s*gap);G.position.y=F+.012*sin(gap*17)*(gap>REST+.01&&gap<OPEN-.01)}}

@@ -4,7 +4,8 @@ import {ceiling} from '../../style/floors-and-ceilings.mjs'
 import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp,leafBlade} from '../../building/spring.mjs'
-import {put,vine,tuft} from './trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
+import {hangingVine,grassTuft} from '../../props/small-plants.mjs'
 const F=12.08,BARK='#6b4126',HONEY='#b67a45',GOLD='#e8ae48',GREEN=['#1f7f83','#3fb7a6','#2a8f74','#5cbf6a']
 const BOARD=['#96603f','#ab7249','#865540','#b98052','#93624a','#a36c53']
 // one nest box; look out into -x
@@ -34,11 +35,11 @@ function cladding(X,z0,z1,y0,top,b=builder(),done=true){
    if(k===2)nest(b,X-.1,y0+.55,zm-.62,.66,i+5)
    if(k===1||k===3){ // lantern on a bent twig between two leaves
      b.bar([[X-.12,y0+1.75,zm],[X-.55,y0+1.85,zm],[X-.7,y0+1.6,zm]],.03,{c:BARK,n:5,seg:7});b.lathe([[0,-.2],[.16,-.08],[.19,.1],[.09,.24],[0,.28]],X-.7,y0+1.25,zm,{n:8,c:['#ff9a4a','#ffe39a'],glow:true});b.cyl(.11,.05,X-.7,y0+1.54,zm,{c:GOLD,n:8});for(const s of [-1,1])leafBlade(b,[X-.6,y0+1.8,zm],PI+s*.9,.7,.2,GREEN[(i+(s>0))%4],-.2)
-     if(k===3)for(let q=0;q<3;q++){const zz=zm-.6+q*.6;b.lathe([[0,0],[.14,.04],[.17,.2],[.12,.24]],X-.28,y0+.22,zz,{n:8,c:['#a8502f','#e08a56']});tuft(b,X-.28,y0+.42,zz,.6,i*7+q,5)}}
+     if(k===3)for(let q=0;q<3;q++){const zz=zm-.6+q*.6;b.lathe([[0,0],[.14,.04],[.17,.2],[.12,.24]],X-.28,y0+.22,zz,{n:8,c:['#a8502f','#e08a56']});grassTuft(b,X-.28,y0+.42,zz,.6,i*7+q,5)}}
  }
- for(let i=0;i<(z1-z0)*1.5;i++){const z=lerp(z0,z1,hash(i,40)),t=top(z);vine(b,X-.28-.18*hash(i,43),t-.12,z,.6+1.5*hash(i,41),i,0,.12)}
+ for(let i=0;i<(z1-z0)*1.5;i++){const z=lerp(z0,z1,hash(i,40)),t=top(z);hangingVine(b,X-.28-.18*hash(i,43),t-.12,z,.6+1.5*hash(i,41),i,0,.12)}
  for(let i=0;i<(z1-z0)*5;i++){const z=lerp(z0,z1,hash(i,50)),t=top(z);leafBlade(b,[X-.22,t-.1-.35*hash(i,53),z],PI+(hash(i,51)-.5)*1.7,.46+.32*hash(i,52),.19,GREEN[i%4],-.55)}
- if(done)put(b,'orchard cladding')
+ if(done)addTopFloorMeshes(b,'orchard cladding')
 }
 // ---- the root theatre: a lit scene in a frame of living wood, with drawn curtains on either side ---------------------------
 function theatre(){
@@ -56,7 +57,7 @@ function theatre(){
    // behind them painted boards, so no gap opens on the far side
    b.box(Math.abs(xb-xa)+.2,H,.04,(xa+xb)/2,F+H/2,Z-.03,{c:['#2c1744','#4a2a66']});for(let i=0;i<9;i++)b.ball(.035,lerp(xa,xb,hash(i,s+2)),F+1.9+1.8*hash(i,s+5),Z-.08,{c:'#ffe9a8',gem:true,glow:true,detail:0})
    // a planter at the foot and a hanging lamp in front
-   b.chamfer(1.05,.34,.4,(xa+xb)/2,F+.19,Z-.52,{c:['#7a3f2c','#c0714a'],r:.05});for(let i=0;i<4;i++)tuft(b,(xa+xb)/2-.36+i*.24,F+.34,Z-.52,.9,i+s*9+20,6)
+   b.chamfer(1.05,.34,.4,(xa+xb)/2,F+.19,Z-.52,{c:['#7a3f2c','#c0714a'],r:.05});for(let i=0;i<4;i++)grassTuft(b,(xa+xb)/2-.36+i*.24,F+.34,Z-.52,.9,i+s*9+20,6)
    b.bar([[(xa+xb)/2,F+H+.1,Z-.5],[(xa+xb)/2,F+3.1,Z-.55]],.012,{c:GOLD,n:4,seg:2});b.lathe([[0,-.22],[.18,-.1],[.22,.08],[.1,.26],[0,.3]],(xa+xb)/2,F+2.85,Z-.55,{n:8,c:['#ffa24a','#fff0b0'],glow:true})}
  // the stage: a waist-high counter with a box behind the arch, layered hills, a trestle and the Sky Train under two moons
  const y0=F+.95,yt=F+3.35;b.chamfer(2*W+.1,.86,.5,cx,F+.45,Z-.27,{c:['#5b3140','#8a5140'],r:.04});b.box(2*W+.3,.07,.66,cx,F+.91,Z-.33,{c:[BARK,HONEY]});for(let i=0;i<7;i++){const x=cx+(i-3)*.37;b.slab([[-.14,.1],[-.14,.5],[0,.68],[.14,.5],[.14,.1]],.03,x,F+.08,Z-.535,{c:i%2?'#2a8f86':'#c9603f'});b.ball(.035,x,F+.42,Z-.565,{c:'#ffd98a',gem:true,glow:true,detail:0})}
@@ -71,8 +72,8 @@ function theatre(){
  const A=[[-W,y0-F],[-W,2.2],[-W*.8,2.8],[-W*.42,3.2],[0,3.36],[W*.42,3.2],[W*.8,2.8],[W,2.2],[W,y0-F]];for(let i=1;i<7;i++){const [a,c]=A[i],[d,e]=A[i+1],q=[[cx+a,F+c],[cx+a,F+H],[cx+d,F+H],[cx+d,F+e]].map(p=>[...p,Z-.47]);b.tri(q[0],q[1],q[2],{c:'#5b3550'});b.tri(q[0],q[2],q[3],{c:'#5b3550'});b.tri(q[0],q[2],q[1],{c:'#5b3550'});b.tri(q[0],q[3],q[2],{c:'#5b3550'})}
  b.bar(A.map(([x,y])=>[cx+x,F+y,Z-.49]),.06,{c:[HONEY,GOLD],n:7,seg:36});b.bar(A.map(([x,y])=>[cx+x*.95,F+y-.05,Z-.46]),.014,{c:'#ffe6a8',glow:true,n:4,seg:36});for(let i=0;i<8;i++)b.ball(.035,cx+(i-3.5)*.33,y0+.03,Z-.58,{c:'#ffd27a',glow:true,detail:1})
  for(let i=0;i<34;i++){const x=lerp(X0,X1,hash(i,60)),y=F+H+.12+.3*cos((x-cx)/3*PI/2);leafBlade(b,[x,y,Z-.3+.2*hash(i,61)],-PI/2+(hash(i,62)-.5)*2.6,.35+.3*hash(i,63),.13,GREEN[i%4],-.1)}
- for(const x of [X0+.15,X1-.15])vine(b,x,F+H,Z-.42,1.7,x,.1,0)
- put(b,'root theatre')
+ for(const x of [X0+.15,X1-.15])hangingVine(b,x,F+H,Z-.42,1.7,x,.1,0)
+ addTopFloorMeshes(b,'root theatre')
 }
 // ---- the story circle: a painted night on canvas for the log seats round the fire, laced canvas on the camp's street side ----
 function story(){
@@ -95,13 +96,13 @@ function story(){
  for(let i=0;i<9;i++){const z=lerp(z0+.05,z1-.05,i/8);b.bar([[x-.04,t-.05,z],[x-.03,F+2.36,z+.09]],.011,{c:'#f0dcae',n:4,seg:2});b.bar([[x-.04,a+.05,z],[x-.03,F+.8,z+.09]],.011,{c:'#f0dcae',n:4,seg:2})}
  b.bar([[x-.05,F+1.5,z0+.3],[x-.05,F+1.85,z0+.75],[x-.05,F+1.35,z0+1.15],[x-.05,F+1.8,z0+1.6]],.013,{c:'#a8364f',n:4,seg:16});for(const [y,z] of [[1.5,.3],[1.85,.75],[1.35,1.15],[1.8,1.6]])b.ball(.05,x-.055,F+y,z0+z,{c:'#ffcf5a',gem:true,glow:true,s:[.4,1,1],detail:0})
  for(let i=0;i<4;i++){const z=z0+.3+i*.45;b.bar([[x-.05,F+.8,z],[x-.12,F+.68,z]],.01,{c:GOLD,n:4,seg:2});b.lathe([[.05,0],[.06,.11],[.05,.115]],x-.13,F+.56,z,{n:9,c:['#d9663f','#2f9c93','#e0a53a','#8a5cc0'][i]})}
- put(b,'story screen')
+ addTopFloorMeshes(b,'story screen')
 }
 // The lift houses and shafts are lower than the leaves, so the roof over them gets the same boarded ceiling as the lane.
 function overs(){for(const [x0,z0,x1,z1] of [[-5.4,48.6,-3.4,51.6],[-3.4,48.6,3.4,52],[26.6,12,28.6,15],[31.8,12,35,15],[20.6,24.6,24.2,31.4],[16.5,48,19.7,51]])ceiling({land:'orchard',level:'2',y:19.62,drop:.9,outline:[[x0,z0],[x1,z0],[x1,z1],[x0,z1]]})
  ceiling({land:'cloud',level:'2',y:18.2,drop:.9,outline:[[-24.2,24.6],[-20.6,24.6],[-20.6,31.4],[-24.2,31.4]]})}
 // The lift house by the ember log wears the same boards, roots and nests on the side that faces the camp.
-function lifthouse(){const b=builder();b.at(24.24,0,28,PI,()=>cladding(0,-3.3,3.3,F+.95,()=>F+5.2,b,false));put(b,'lift house cladding')
+function lifthouse(){const b=builder();b.at(24.24,0,28,PI,()=>cladding(0,-3.3,3.3,F+.95,()=>F+5.2,b,false));addTopFloorMeshes(b,'lift house cladding')
  // the crew shafts wear them too, wherever a guest comes out beside one
- const c=builder();for(const [x,z,a,h] of [[35.3,13.5,PI,1.55],[-12.15,51.26,-PI/2,1.62],[18.05,51.26,-PI/2,1.62],[16.24,49.6,0,1.6]])c.at(x,0,z,a,()=>cladding(0,-h,h,F+.4,()=>F+5.15,c,false));put(c,'shaft cladding')}
+ const c=builder();for(const [x,z,a,h] of [[35.3,13.5,PI,1.55],[-12.15,51.26,-PI/2,1.62],[18.05,51.26,-PI/2,1.62],[16.24,49.6,0,1.6]])c.at(x,0,z,a,()=>cladding(0,-h,h,F+.4,()=>F+5.15,c,false));addTopFloorMeshes(c,'shaft cladding')}
 export function orchard(){lifthouse();overs();story();cladding(39.9,12.3,43,15.3,()=>19.2);theatre()}

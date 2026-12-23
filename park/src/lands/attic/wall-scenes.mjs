@@ -5,7 +5,7 @@ import {ctx,V} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp,leafBlade} from '../../building/spring.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {every} from '../../core/clock.mjs'
 import {ease01} from '../../core/math.mjs'
 const F=12.08,GOLD='#e8ae48',PALE='#ffe3a6',BARK='#5a3340',HONEY='#c98a4c',GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
@@ -29,7 +29,7 @@ function cloudRoom(){
  quilt(b,(u,v,w)=>[-35.2+u,v,12.8-w],3.5,F+.5,F+5.1)
  b.at(-35.42,F+3.1,14.5,-PI/2,()=>{const n=9,p=(i,r,q)=>{const a=.9+(tau-1.8)*i/n;return [r*cos(a)+q,r*sin(a),0]};for(let i=0;i<n;i++){const A=p(i,.62,0),B=p(i+1,.62,0),k=j=>.5+.12*Math.abs(j/n*2-1)*2,C=p(i+1,k(i+1),.2-.4*0),D=p(i,k(i),.2);for(const z of [0]){b.tri(A,B,C,{c:i%2?'#ffe3a6':'#ffd27a',glow:true});b.tri(A,C,D,{c:i%2?'#ffe3a6':'#ffd27a',glow:true});b.tri(A,C,B,{c:'#ffe3a6',glow:true});b.tri(A,D,C,{c:'#ffe3a6',glow:true})}}b.ball(.1,.42,.2,0,{c:'#ffd0e6',gem:true,glow:true,s:[1,1.4,.5]})})
  for(const y of [17.6])b.bar([[-39.86,y,17.3],[-39.86,y,35.72],[-33.5,y,35.72]],.05,{c:GOLD,n:5,smooth:false})
- put(b,'cloud room quilts')
+ addTopFloorMeshes(b,'cloud room quilts')
 }
 // ---- Trailhead: a carved plan of the trail, pegs with lanterns, and nest boxes whose doors open one after another.
 const BOX=[[-1.62,3.0,.95],[-.72,3.22,.8],[.72,3.25,.82],[1.62,3.02,.95],[-1.72,1.95,.72],[1.72,1.95,.72]]
@@ -55,7 +55,7 @@ function trailhead(){
    b.cyl(.17*s,.02,x,y,-.24-.17*s,{c:'#1a1024',rx:PI/2,n:14});b.ring(.18*s,.03*s,x,y,-.24-.175*s,{c:PALE,n:14,m:5})
    b.ball(.11*s,x,y-.02*s,-.25-.17*s,{c:['#ff9ec4','#8fe0d8','#ffc46a','#b9a2ff'][i%4],detail:1,s:[1,.95,.5]});for(const q of [-1,1])b.ball(.034*s,x+q*.045*s,y+.01*s,-.29-.17*s,{c:'#fffbe8',glow:true,detail:1});b.cyl(.016,.16*s,x,y-.23*s,-.3-.17*s,{c:BARK,rx:PI/2,n:5})}
  })
- put(b,'trailhead')
+ addTopFloorMeshes(b,'trailhead')
  ctx.group('trail2');ctx.sign('Mudberry Trail',35.92,F+2.4,cz,1.7,.2,'#3a2030',PI/2,'#ffe3a6');ctx.sign('Warm fruit. Breathe in.',35.86,F+.66,cz+.02,1.1,.1,'#3a2030',PI/2,'#ffd98c')
  // six round doors on brass hinges; each opens for a few seconds, one every ten
  const g=new T.CylinderGeometry(.185,.185,.03,14);g.rotateX(PI/2);g.translate(.185,0,0)
@@ -86,7 +86,7 @@ function platform(){
  b.at(0,F,52.0,PI,()=>{for(const [x0,x1] of [[-3.05,-.75],[.75,3.1]]){for(const d of [.1,.2,.3])b.bar([[x0,3.32,-d],[x1,3.32,-d]],.016,{c:GOLD,n:5,seg:1});for(let i=0;i<3;i++){const x=lerp(x0+.15,x1-.15,i/2);b.bar([[x,3.05,-.02],[x,3.3,-.3],[x,3.4,-.33]],.02,{c:'#8d5a2b',n:5,smooth:false})}
   b.box(x1-x0-.2,.045,.05,(x0+x1)/2,3.24,-.24,{c:'#ffdf9a',glow:true});b.box(x1-x0-.1,.05,.09,(x0+x1)/2,3.28,-.25,{c:GOLD})
   for(let i=0;i<5;i++){const x=lerp(x0+.28,x1-.28,i/4),c=['#d9663f','#2f9c93','#8a5cc0','#e0a53a','#c9547f'][(i+(x0>0?2:0))%5],h=.2+.1*hash(i,x1);if(i%3===1)b.cyl(.13,.36,x,3.47,-.2,{c:[mix(c,'#201030',.3),c],rz:PI/2,n:9});else b.chamfer(.36,h,.24,x,3.34+h/2,-.2,{c:[mix(c,'#201030',.3),c],r:.03});b.bar([[x-.07,3.34+h,-.2],[x-.05,3.42+h,-.2],[x+.05,3.42+h,-.2],[x+.07,3.34+h,-.2]],.012,{c:PALE,n:4,smooth:false})}}})
- put(b,'platform wall');ctx.group('trail2');ctx.sign('Next departures',1.95-3.9,F+3.0,52.2,1.5,.16,'#241a3c',PI,'#ffd98c')
+ addTopFloorMeshes(b,'platform wall');ctx.group('trail2');ctx.sign('Next departures',1.95-3.9,F+3.0,52.2,1.5,.16,'#241a3c',PI,'#ffd98c')
 }
 // ---- Night niche: under the pipes the wall steps back into a small sky with a ringed world, threads of stars and a comet.
 function niche(){
@@ -103,7 +103,7 @@ function niche(){
   b.bar([[-w,0,-.12],...Array.from({length:9},(_,i)=>{const x=-w*cos(PI*i/8);return [x,top(x),-.12]}),[w,0,-.12]],.045,{c:GOLD,n:4,smooth:false});b.lathe([[0,-.2],[.09,-.06],[.07,.08],[0,.12]],0,2.5,-.26,{n:6,c:['#ff9ad8','#fff2d8'],glow:true});for(const s of [-1,1])b.ball(.07,s*w*.62,1.25,-.17,{c:GOLD,gem:true})})
  // three stoppered jars of first rain on a small shelf
  b.chamfer(.95,.05,.22,-38.75,F+.92,36.2,{c:['#8d5a2b',GOLD],r:.012});for(let i=0;i<3;i++){const x=-39.05+i*.3;b.lathe([[.07,0],[.09,.06],[.08,.16],[.035,.2],[.04,.24]],x,F+.95,36.2,{n:9,c:['#2f6fc0','#bfeaff']});b.ball(.035,x,F+1.22,36.2,{c:GOLD,gem:true});b.ball(.03,x,F+1.04,36.28,{c:'#dffcff',glow:true,detail:0,s:[.7,1.4,.5]})}
- put(b,'night niche');ctx.group('trail2');ctx.sign('First rain. Lift a lid.',-38.75,F+.8,36.32,.92,.1,'#1c1446',PI,'#bfeaff')
+ addTopFloorMeshes(b,'night niche');ctx.group('trail2');ctx.sign('First rain. Lift a lid.',-38.75,F+.8,36.32,.92,.1,'#1c1446',PI,'#bfeaff')
 }
 // ---- The back of the Paper Lane map: a folded landscape, so the walk meets a picture from either side.
 function mapBack(){
@@ -111,7 +111,7 @@ function mapBack(){
   for(let j=0;j<3;j++)for(let i=0;i<8;i++){const x=-w+(i+.5)*w/4,y=y0+.42-j*.12+.09*sin(i*2.1+j*2),c=[['#5a6fc0','#8fa5e0'],['#c9547f','#ff9ab0'],['#e8583c','#ff9a6a']][j];b.tri([x-w/8,y0,-.03-j*.02],[x,y,-.055-j*.02],[x,y0,-.055-j*.02],{c:c[0]});b.tri([x,y0,-.055-j*.02],[x,y,-.055-j*.02],[x+w/8,y0,-.03-j*.02],{c:c[1]})
    b.tri([x-w/8,y0,-.03-j*.02],[x,y0,-.055-j*.02],[x,y,-.055-j*.02],{c:c[0]});b.tri([x,y0,-.055-j*.02],[x+w/8,y0,-.03-j*.02],[x,y,-.055-j*.02],{c:c[1]})}
   b.ball(.1,.42,y0+.76,-.03,{c:'#ffe3a6',glow:true,detail:1,s:[1,1,.25]});for(let i=0;i<4;i++){const x=-.45+i*.24,y=y0+.62+.09*sin(i*2);for(const s of [-1,1])for(const f of [[0,1,2],[0,2,1]]){const P=[[x,y,-.06],[x+s*.12,y+.07,-.035],[x+s*.03,y-.05,-.05]];b.tri(P[f[0]],P[f[1]],P[f[2]],{c:s>0?'#fff6e0':'#d8c8b0'})}}})
- put(b,'map back');ctx.group('trail2');ctx.sign('Baked paper, folded warm',19.4,F+1.98,8.2,1.3,.09,'#f7ead0',0,'#a8364f')
+ addTopFloorMeshes(b,'map back');ctx.group('trail2');ctx.sign('Baked paper, folded warm',19.4,F+1.98,8.2,1.3,.09,'#f7ead0',0,'#a8364f')
 }
 // ---- The ring floor is rubbed pale where people lean on the rail, with a few dropped ticket stubs and wishing coins.
 function worn(){
@@ -120,6 +120,6 @@ function worn(){
    for(let k=0;k<6;k++){const q=a+(hash(k,i)-.5)*.11,r=14.98+.42*hash(i,k+9)*hash(k,i+4),L=.05+.08*hash(k,i+20),w=.009+.01*hash(i,k),t=q+PI/2+(hash(i,k+2)-.5)*.9,c=cos(t),d=sin(t),P=[[-L,-w],[L,-w],[L,w],[-L,w]].map(([u,v])=>[r*cos(q)+u*c-v*d,y,28+r*sin(q)+u*d+v*c]),o={c:mix('#5a4a86','#a493c4',.2+.5*hash(k,i+7))}
     b.tri(P[0],P[2],P[1],o);b.tri(P[0],P[3],P[2],o);b.tri(P[0],P[1],P[2],o);b.tri(P[0],P[2],P[3],o)}
    if(i%3===0){const q=a+.05,r=15.35;b.cyl(.026,.008,r*cos(q),y+.005,28+r*sin(q),{c:'#ffd98c',n:9})}if(i%4===1){const q=a-.06,r=15.2;b.box(.1,.004,.05,r*cos(q),y+.003,28+r*sin(q),{c:['#ff9a6a','#f7ead0','#8fd6d0'][i%3],ry:q*3})}}
-  put(b,'worn floor',String(l))}
+  addTopFloorMeshes(b,'worn floor',String(l))}
 }
 export function walls(){cloudRoom();trailhead();platform();niche();mapBack();worn()}

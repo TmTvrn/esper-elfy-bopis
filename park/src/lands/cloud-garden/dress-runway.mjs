@@ -7,7 +7,7 @@ import {builder} from '../../core/lean-builder.mjs'
 import {lerp,leafBlade} from '../../building/spring.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {LANDS} from '../../style/lands.mjs'
 const F=12.08,X=-14.9,Z=14.1,A=1.5,R=.58,TOP=.36,ROUND=4*A+tau*R,GEM=['#ff9ad8','#8fe9ff','#ffe08a','#b79bff','#9ff5cf']
 // Point u metres along the belt, and the way it heads. It starts in the gate at the east end.
@@ -47,7 +47,7 @@ export function runway(){
   // foot lamps on the stage edge, small and shaded, and a stool with a ribbon roll at the end
   for(const s of [-1,1])for(let i=0;i<6;i++){b.at(-1.4+i*.56,TOP,s*.87,s<0?PI:0,()=>{b.ball(.035,0,.03,0,{c:'#fff0c0',glow:true,detail:0});b.lathe([[.06,0],[.055,.06],[.0,.075]],0,.0,.025,{n:5,c:M[0]})})}
  })
- put(b,'dress runway')
+ addTopFloorMeshes(b,'dress runway')
  ctx.sign?.('Next out: comet silk',X+A+1.03,F+.2,Z,.9,.11,'#3d1f5e',PI/2,'#ffe8b0')
  // slats and stands ride together
  const G=ctx.group('trail2'),make=(g,n,name,mat)=>{const m=new T.InstancedMesh(g,mat,n);m.name=name;m.frustumCulled=false;m.userData.moving=m.userData.plan=true;G.add(m);return m}

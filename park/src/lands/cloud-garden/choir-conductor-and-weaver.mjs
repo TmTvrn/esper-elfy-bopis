@@ -6,7 +6,8 @@ import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {Gem,hash,lerp,smooth} from '../../building/spring.mjs'
 import {time} from '../../core/clock.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
+import {WEAVER} from '../../building/top-floor-groups.mjs'
 const F=12.08,GOLD='#e8ae48',BONE='#efe6d2'
 const NOTES=['#4fe3f2','#7a8cff','#c07bff','#ff7fc4','#ff8f5c','#ffd25a','#7ff0a8']
 // Light in the seam runs along with the time, and a ring of it spreads from wherever the visitor stands.
@@ -30,7 +31,7 @@ function choirFloor(){
   g.tri(v(I[0]),v(I[2]),v(I[1]),col(3));lines.push([A,B],[B,C],[C,A])}
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=pt(i,j),c=pt(i+1,j),e=pt(i+1,j+1),f=pt(i,j+1);if(j%2){cut(a,f,c);cut(c,f,e)}else{cut(a,f,e);cut(a,e,c)}}
  const seen=new Set();for(const [A,B] of lines){const k=[A,B].map(q=>q.map(v=>v.toFixed(2)).join()).sort().join('|');if(seen.has(k))continue;seen.add(k);const L=Math.hypot(B[0]-A[0],B[1]-A[1]),u=(B[1]-A[1])/L*.011,v=-(B[0]-A[0])/L*.011,y=Y+.002,q=[[A[0]-u,y,A[1]-v],[B[0]-u,y,B[1]-v],[B[0]+u,y,B[1]+v],[A[0]+u,y,A[1]+v]];b.tri(q[0],q[1],q[2],{c:'#b98a3e'});b.tri(q[0],q[2],q[1],{c:'#b98a3e'});b.tri(q[0],q[2],q[3],{c:'#b98a3e'});b.tri(q[0],q[3],q[2],{c:'#b98a3e'})}
- const m=g.mesh(new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.22,metalness:.1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),'choir floor');ctx.group('pave2').add(m);put(b,'choir seams')
+ const m=g.mesh(new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.22,metalness:.1,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),'choir floor');ctx.group('pave2').add(m);addTopFloorMeshes(b,'choir seams')
  // the one seam that plays
  const s=new Gem(),path=smooth([[-35.4,38.2],[-33.6,38.3],[-31.4,38.5],[-29.4,39.9],[-28.1,42.4],[-28.9,45],[-28.6,48.2],[-30.8,50.2],[-33.2,49],[-33.4,46.2],[-35.4,44.6]].map(([x,z])=>[x,0,z]),110);let run=0
  for(let i=0;i<110;i++){const A=path[i],B=path[i+1],P=path[Math.max(0,i-1)],N=path[Math.min(110,i+2)],off=(a,c)=>{const l=Math.hypot(c[0]-a[0],c[2]-a[2]);return [-(c[2]-a[2])/l*.12,(c[0]-a[0])/l*.12]},[ax,az]=off(P,B),[bx,bz]=off(A,N),l=Math.hypot(B[0]-A[0],B[2]-A[2]),y=Y+.005,c=new T.Color(NOTES[Math.floor((run+l/2)*2)%7]);s.quad([A[0]+ax,y,A[2]+az],[A[0]-ax,y,A[2]-az],[B[0]-bx,y,B[2]-bz],[B[0]+bx,y,B[2]+bz],()=>c,[run,1],[run,-1],[run+l,-1],[run+l,1]);run+=l}
@@ -38,7 +39,7 @@ function choirFloor(){
 }
 const limb=(b,p,r,c)=>b.bar(p,r,{c,n:7,seg:10})
 function hand(b,[x,y,z],c,s=1,up=1){b.ball(.05*s,x,y,z,{c,s:[1,.7,1]});for(let i=0;i<4;i++){const a=-.9+i*.6;b.bar([[x,y,z],[x+.07*s*sin(a),y+.05*s*up,z-.06*s*cos(a)],[x+.09*s*sin(a),y+.12*s*up,z-.075*s*cos(a)]],t=>.016*s*(1-.5*t),{c,n:4,seg:4})}}
-export const CONDUCT=[-33.5,40.65,-.86]
+const CONDUCT=[-33.5,40.65,-.86]
 function conductor(){
  const b=builder(),gl=builder(),[X,Z,ang]=CONDUCT
  b.at(X,F,Z,ang,()=>{
@@ -69,9 +70,8 @@ function conductor(){
      b.at(-.7,2.2,-.55,.5,()=>{const r=.2;for(const u of [-r,r])for(const v of [-r,r]){for(const p of [[[u,v,-r],[u,v,r]],[[u,-r,v],[u,r,v]],[[-r,u,v],[r,u,v]]])b.bar(p,.011,{c:'#ff4a4a',glow:true,n:4,seg:2});for(const w of [-r,r])b.ball(.022,u,v,w,{c:'#ff9a8a',glow:true,detail:0})}b.ball(.065,0,0,0,{c:'#17101f',detail:2});b.ball(.015,-.02,.03,-.055,{c:'#ffffff',glow:true})})
    })
  })
- put(b,'choir conductor');put(gl,'choir light')
+ addTopFloorMeshes(b,'choir conductor');addTopFloorMeshes(gl,'choir light')
 }
-export const WEAVER=[-21.95,12.98,2.45]
 function weaver(){
  const b=builder(),[X,Z,ang]=WEAVER,D='#3d3160',D2='#7564a0'
  b.at(X,F,Z,ang,()=>{
@@ -95,7 +95,7 @@ function weaver(){
    const n=14;for(let i=0;i<n;i++)for(let k=0;k<8;k++){const p=(i,k)=>{const t=i/n;return [lerp(-.46,.46,k/8)*(1+.25*t),Math.max(.03,1.22-1.25*Math.pow(t,.7)+.03*sin(k*2+i))+.38*(1-t)*.1,-.62-.95*t-.03*cos(k*1.7)]},A=p(i,k),B=p(i,k+1),C=p(i+1,k+1),E=p(i+1,k),c=mix(hue(k),'#fff2ff',.25+.25*hash(i,k));b.tri(A,B,C,{c});b.tri(A,C,B,{c});b.tri(A,C,E,{c});b.tri(A,E,C,{c})}
  },.82)
  function hue(k){return ['#ff6f86','#ff9a5a','#ffd95a','#a0e87a','#5fe0cc','#6fa8ff','#a98aff','#ea86dc'][k]}
- put(b,'opal weaver')
+ addTopFloorMeshes(b,'opal weaver')
 }
 // Crystal organ on the long wall west of the choir: pipes over a stave whose notes repeat the colours of the floor's seam.
 function organ(){
@@ -106,6 +106,6 @@ function organ(){
  for(const [y,h] of [[4.35,.09],[3.72,.05]])b.box(W+.2,h,.05,(x0+x1)/2,F+y,z+.25,{c:GOLD});for(const x of [x0-.12,x1+.12]){b.bar([[x,F+1.3,z+.1],[x,F+4.6,z+.1],[x,F+4.95,z+.16]],.075,{c:['#8d5a2b',GOLD],n:7,seg:5});b.ball(.14,x,F+5.05,z+.16,{c:'#c9b6ff',gem:true,glow:true,s:[.8,1.5,.8]})}
  for(let k=0;k<5;k++)b.bar(Array.from({length:9},(_,i)=>[lerp(x0,x1,i/8),F+1.52+k*.075+.07*sin(i*1.1),z+.05]),.007,{c:'#e9c97a',n:4,seg:26})
  for(let i=0;i<19;i++){const u=(i+.6)/19.6,x=lerp(x0,x1,u),k=Math.floor(hash(i,3)*5),y=F+1.52+k*.075+.07*sin(u*8.8),c=NOTES[k+(i%2)];b.ball(.052,x,y,z+.08,{c,glow:true,s:[1.25,.9,.6],detail:1});b.bar([[x+.05,y,z+.08],[x+.05,y+.3,z+.08]],.009,{c:'#fff0c4',n:4,seg:2});if(i%3===0)b.bar([[x+.05,y+.3,z+.08],[x+.14,y+.2,z+.08]],.014,{c:'#fff0c4',n:4,seg:2})}
- put(b,'choir organ')
+ addTopFloorMeshes(b,'choir organ')
 }
 export function cast(){organ();choirFloor();conductor();weaver()}

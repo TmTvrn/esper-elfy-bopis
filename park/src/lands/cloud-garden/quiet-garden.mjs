@@ -4,7 +4,8 @@ import {builder} from '../../core/lean-builder.mjs'
 import {stream} from '../../style/floors-and-ceilings.mjs'
 import {Gem,hash,ramp,lerp} from '../../building/spring.mjs'
 import {mass,RIDGE} from '../../core/rock-geometry.mjs'
-import {put,rocks,tuft,bloom} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes,addTrailRocks} from '../../building/top-floor-groups.mjs'
+import {grassTuft,addFlower} from '../../props/small-plants.mjs'
 const F=12.08,GOLD='#e8ae48',MOSS=['#123f4a','#1c6660','#2f8f74','#58b886','#94dba0','#d6f5c0']
 const both=(b,A,B,C,o)=>{b.tri(A,B,C,o);b.tri(A,C,B,o)}
 const blob=(cx,cz,rx,rz,seed,n=22)=>Array.from({length:n},(_,i)=>{const a=tau*i/n,j=1+.2*sin(a*3+seed)+.1*sin(a*5+seed*2);return [cx+rx*j*cos(a),cz+rz*j*sin(a)]})
@@ -24,21 +25,21 @@ function quietGarden(){
    const o=blob(x,z,rx,rz,i*2+1).map(([u,v])=>[Math.max(-35.4,Math.min(-23.5,u)),Math.max(.3,Math.min(11.9,v))])
    for(let j=0;j<o.length;j++){const A=o[j],B=o[(j+1)%o.length],m=p=>[x+(p[0]-x)*.55,F+.05,z+(p[1]-z)*.55],up=p=>[p[0],F+.012,p[1]],ink=(n,p,h)=>ramp(MOSS,.28+.3*h);g.quad(up(A),up(B),m(B),m(A),ink);g.tri(m(A),m(B),[x,F+.09,z],ink)
      if(j%2)mass(g,[A[0],F+.03,A[1]],[.13+.07*hash(j,i),.07,.11],{seed:j+i*30,detail:1,pal:RIDGE,lift:.2})
-     if(j%3===0)tuft(b,x+(A[0]-x)*.8,F+.03,z+(A[1]-z)*.8,.8,j+i*9,5);if(j%4===1)bloom(b,x+(A[0]-x)*.62,F+.05,z+(A[1]-z)*.62,1.2,['#ffd0ec','#c9b2ff','#ffffff'][(j+i)%3])}
+     if(j%3===0)grassTuft(b,x+(A[0]-x)*.8,F+.03,z+(A[1]-z)*.8,.8,j+i*9,5);if(j%4===1)addFlower(b,x+(A[0]-x)*.62,F+.05,z+(A[1]-z)*.62,1.2,['#ffd0ec','#c9b2ff','#ffffff'][(j+i)%3])}
  }
  stream({level:'2',y:F+.012,path:[[-35.2,5.6],[-33.2,5.3],[-31.6,6.2],[-30.2,7.4],[-28.2,7.3],[-26.4,6.8],[-24.8,7.4],[-23.6,7.6]],w:.62})
  // dunes with a face asleep in each
  for(const [i,[x,z,r,h,a]] of [[-33.8,2.1,1.35,1.5,.5],[-25.1,2.2,1.3,1.9,-.4],[-33.9,9.2,1.05,.95,1.2]].entries()){
    mass(g,[x,F+.12,z],[r,h,r*.92],{seed:i*7+2,pal:MOSS,band:.22,step:.03,rough:.05,square:.96,detail:2,dip:.3});mass(g,[x+.5*r,F+.1,z+.62*r],[r*.55,h*.5,r*.5],{seed:i+60,pal:MOSS,band:.2,step:.03,square:.96,lift:.08})
    b.at(x,F,z,a+PI,()=>{for(const s of [-1,1])b.bar([[s*.2-.11,h*.55,-r*.83],[s*.2,h*.5,-r*.9],[s*.2+.11,h*.55,-r*.83]],.022,{c:'#123f4a',n:4,seg:5});b.bar([[-.07,h*.38,-r*.93],[0,h*.35,-r*.95],[.07,h*.38,-r*.93]],.018,{c:'#123f4a',n:4,seg:4});for(const s of [-1,1])b.ball(.07,s*.36,h*.42,-r*.83,{c:'#ff9ac8',s:[1.3,.7,.4]})})
-   for(let j=0;j<7;j++){const q=hash(j,i+3)*tau;bloom(b,x+.5*r*cos(q),F+h*.93,z+.5*r*sin(q),1.1,j%2?'#ffd0ec':'#ffffff')}
+   for(let j=0;j<7;j++){const q=hash(j,i+3)*tau;addFlower(b,x+.5*r*cos(q),F+h*.93,z+.5*r*sin(q),1.1,j%2?'#ffd0ec':'#ffffff')}
  }
  pod(b,-30.9,9.9,PI-.35,0);pod(b,-28.9,10.1,PI+.3,1);pod(b,-24.8,5,PI*.75,2)
  // window seat under the south glass
  b.chamfer(3.4,.34,.7,-31.1,F+.2,.62,{c:['#3a2560','#5a4490'],r:.05});b.box(3.5,.04,.76,-31.1,F+.39,.62,{c:GOLD});for(let i=0;i<4;i++){b.chamfer(.8,.12,.62,-32.35+i*.83,F+.47,.64,{c:i%2?'#7fd2cf':'#b9a4ee',r:.05});b.ball(.22,-32.2+i*.83,F+.7,.42,{c:['#ffb3d2','#ffe0a0','#8fe0cf','#d9c6ff'][i],s:[1.2,1,.5],detail:1})}
  // moon lamps on bent reeds
  for(const [x,z,h,s] of [[-32,3.9,2.7,1],[-27.2,5.7,3,-1],[-31.9,11.1,2.5,1]]){b.lathe([[.18,0],[.14,.08],[.05,.14]],x,F,z,{n:8,c:'#3a2560'});b.bar([[x,F+.1,z],[x-.1*s,F+h*.6,z],[x+.15*s,F+h,z],[x+.55*s,F+h-.12,z]],t=>.045-.02*t,{c:GOLD,n:5,seg:12});b.ball(.2,x+.55*s,F+h-.4,z,{c:'#fff0c4',glow:true,detail:2});b.ring(.23,.018,x+.55*s,F+h-.4,z,{c:GOLD,n:16})}
- rocks(g,'quiet garden');put(b,'quiet garden')
+ addTrailRocks(g,'quiet garden');addTopFloorMeshes(b,'quiet garden')
 }
 function moonArch(){
  const b=builder(),cy=1.45,R=1.9,n=36,z0=31.6,H=5.4,half=2.05
@@ -50,7 +51,7 @@ function moonArch(){
    for(const s of [-1,1])for(const f of [-1,1]){for(const [x,y,r] of [[1.95,.32,.42],[1.62,.22,.3],[2.05,.85,.34],[1.98,1.3,.24]])b.ball(r,s*x,y,f*.2,{c:['#b9c4ff','#f4ecff'],detail:2,s:[1.15,.85,.7]});for(const [x,y,q] of [[1.5,3.7,.13],[1.75,4.4,.09],[.7,4.35,.1],[1.1,4.85,.07],[0,4.95,.12]])b.ball(q,s*x,y,f*.19,{c:'#ffe7a0',glow:true,gem:true,s:[1,1.4,.5]})}
    for(let i=0;i<7;i++){const x=-1.2+i*.4,y=cy+Math.sqrt(R*R-x*x)-.12,l=.18+.12*hash(i);b.bar([[x,y,0],[x,y-l,0]],.007,{c:GOLD,n:4,seg:2});b.lathe([[.075,-.14],[.06,0],[0,.05]],x,y-l,0,{n:7,c:i%2?'#8fd8ff':'#ffc9e6',glow:true})}
  })
- put(b,'moon arch')
+ addTopFloorMeshes(b,'moon arch')
 }
 function paperLane(){
  const b=builder(),col=['#ffb35c','#ff7f8f','#ffe08a','#8fdcc6','#c9a4ff','#ff9f6b']
@@ -72,6 +73,6 @@ function paperLane(){
    for(const s of [-1,1])for(let i=0;i<6;i++){const z0=lerp(-D-.25,D+.25,i/6),z1=lerp(-D-.25,D+.25,(i+1)/6),m=(z0+z1)/2,A=[0,H+1.16,z0],B=[s*(W+.28),H-.14,z0],C=[s*(W+.28),H-.02,m],E=[0,H+1.28,m],G=[s*(W+.28),H-.14,z1],K=[0,H+1.16,z1],r2=mix(rf,'#ffe9d0',.28);both(b,A,B,C,{c:rf});both(b,A,C,E,{c:rf});both(b,E,C,G,{c:r2});both(b,E,G,K,{c:r2})}
    b.ball(.15,0,1.62,0,{c:'#ffd58a',glow:true,gem:true})
  })
- put(b,'paper lane')
+ addTopFloorMeshes(b,'paper lane')
 }
 export function cloudParts(){quietGarden();moonArch();paperLane()}

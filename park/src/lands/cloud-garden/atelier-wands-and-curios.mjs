@@ -1,16 +1,6 @@
-// Art Room (#45) seat: art-wands. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Products #210-211, #227-229, #255-258, #269-280 (Charmstorm promo, Dead Battery Society device, Bloblight, Aster, Core Pulse).
-//
-// JEWELRY COURT, Opal Atelier (A1, level 2, floor y 12.08). jewelry3 seat: Steven said Core Pulse and the wands belong in the jewelry section next to the
-// Calyx, so the old "Wands & Light" annex in the north corridor is gone. Every display below was modelled facing west at x 39.1..40.0 and is now moved
-// whole by the placement layer in build() (setTF), so only its place changed, not its design:
-//   Aster demonstrator dais   centre (34.00, 32.35) facing south, dais R 0.45     (behind-left of the counter, ribbon arcs to its west end)
-//   Core Pulse family counter x 34.325..35.975  z 30.85..31.75, facing south    (six wands, the opened trio-case lid behind, with a finished back)
-//   Calyx Orbit dais          centre (37.0, 31.7), R 0.9 (art-jewelry2.mjs / art-sound.mjs, unchanged), 0.125 m east of the counter end
-//   Bloblight lamp table      R 0.42 at (39.5, 38.0), z 37.58..38.42, with its own short backing panel on the east edge, z 37.15..38.85
-//   Dead Battery Society curio centre (39.4, 23.85), x 38.85..39.95, z 23.4..24.3, facing south, at the south end of the A1/E run (its stock row)
-// Corridor: nothing of this seat stands within 1.7 m of the ST-NE refuge (z 40.6), the Tideform table keeps its place, and the A1 doorway is untouched.
-// Charmstorm promo panel: x 26.1..26.4, z 31.5..32.9 (faces west to the cart lifts), 1.2 m west of the Charmstorm board (x 27.55).
+// The wand counter, Aster demonstrator, Bloblight lamp table and Dead Battery Society curio of the Opal Atelier jewelry court
+// (A1, level 2). Product sheets #210-211, #227-229, #255-258, #269-280. Each display is modelled facing west and moved whole into
+// place by setTF, so only its place differs from its design.
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import charmstormPromo from '../../../assets/logos/charmstorm-promo.png?inline'
@@ -19,8 +9,8 @@ import {turnY} from '../../core/quaternions.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
 const PI=Math.PI
 const FY=12.08
-const PLUM='#3b1f55',PLUM2='#2a1540',PLUM3='#5b2a6e',COPPER='#c8764a',COPPER2='#e3a173',CREAM='#f3e9d2',PEARL='#f6ead8',GOLD='#d9a63a',MINT='#cdeee0'
-const AMETH='#7a45c8',AMETHL='#b690ff',WARM='#ffe9a8'
+const PLUM='#3b1f55',PLUM2='#2a1540',COPPER='#c8764a',COPPER2='#e3a173',CREAM='#f3e9d2',PEARL='#f6ead8',GOLD='#d9a63a',MINT='#cdeee0'
+const AMETHL='#b690ff',WARM='#ffe9a8'
 const WEST=3*PI/2
 const up=new T.Vector3(0,1,0)
 const qd=(a,b)=>new T.Quaternion().setFromUnitVectors(up,new T.Vector3(b[0]-a[0],b[1]-a[1],-(b[2]-a[2])).normalize())
@@ -28,7 +18,7 @@ const qd=(a,b)=>new T.Quaternion().setFromUnitVectors(up,new T.Vector3(b[0]-a[0]
 
 export default function build(){
  const {put:rawPut,beam:rawBeam,tube:rawTube,group,groups}=ctx
- // Rigid placement layer (jewelry3 seat). Each display below was modelled in the old annex frame (every piece facing west at x 39.1..40.0).
+ // Rigid placement layer. Each display below was modelled in the old annex frame (every piece facing west at x 39.1..40.0).
  // setTF(th,px,pz,tx,tz) turns what follows by th (plan, anticlockwise) about (px,pz) and moves it to (tx,tz); clr() ends it. Geometry,
  // beams, tubes, plates, pools and lamps all go through it, so a display keeps its design and only its place changes.
  let TF=null
@@ -64,7 +54,7 @@ export default function build(){
   a.fillStyle=bg;a.fillRect(0,0,cw,ch);a.fillStyle=fg;a.fillRect(5,5,3,ch-10);a.fillRect(cw-8,5,3,ch-10)
   a.font=font+' '+Math.round(ch*.58)+'px sans-serif';a.textAlign='center';a.textBaseline='middle';a.fillText(txt,cw/2,ch*.54,cw*.9)
  },x,y,z,w,h,ry)
- // textured plane from an inlined PNG (same method as art-logos.mjs): natural aspect, sRGB, MeshBasicMaterial, transparent where the PNG is
+ // textured plane from an inlined PNG (same method as the logo planes): natural aspect, sRGB, MeshBasicMaterial, transparent where the PNG is
  const loader=new T.TextureLoader(),texs=new Map()
  const tex=url=>{if(!texs.has(url)){const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
  function imgPlate(url,aspect,x,y,z,w,h,ry=WEST){
@@ -208,7 +198,7 @@ export default function build(){
  //   Baton (ribbon baton, amethyst tip) | Duet (quartz end, amethyst end) | Lens (oval amethyst loop) | Spindle (diamond, copper spiral)
  //   | Tempo (long copper rod, amber dot buttons) | Trio (three small wands in one collar). Counter x 39.1..40.0, z 36.35..38.0.
  // =====================================================================================================================
- setTF(PI/2,39.55,37.18,35.15,31.3)           // jewelry3: Core Pulse counter now in the court, facing south, between Aster and the Calyx dais
+ setTF(PI/2,39.55,37.18,35.15,31.3)           // Core Pulse counter now in the court, facing south, between Aster and the Calyx dais
  {
   const TOP=FY+.8,X=39.58,Z0=36.62,DZ=.275
   put('box',39.55,FY+.4,37.18,.9,.8,1.65,PLUM)
@@ -289,7 +279,7 @@ export default function build(){
  // orange blob with a cream-lit oval hole and the small blue blob on two books with a cyan-lit hole. Lit logo cloud above (#255).
  // Table R 0.42 at (39.5, 38.55); top at 0.74 m.
  // =====================================================================================================================
- setTF(...TFB)                                // jewelry3: Bloblight table moved 0.55 m south, 1.75 m clear of the ST-NE refuge
+ setTF(...TFB)                                // Bloblight table moved 0.55 m south, 1.75 m clear of the ST-NE refuge
  {
   const TX=39.5,TZ=38.55,TY=FY+.74
   put('post',TX,TY-.025,TZ,.42,.05,.42,'#8a5a34')
@@ -340,7 +330,7 @@ export default function build(){
  // wrinkled purple one with sleepy amber eyes, bun of dark hair, a tie-dye tank and a lime sleeve with black hearts; two arms only:
  // the left hand props the chin, the right holds the device. Torn purple and orange paper wall behind.
  // =====================================================================================================================
- setTF(PI/2,39.55,39.65,39.4,23.85)           // jewelry3: Dead Battery curio at the south end of the A1/E run, facing south
+ setTF(PI/2,39.55,39.65,39.4,23.85)           // Dead Battery curio at the south end of the A1/E run, facing south
  {
   const Z=39.65,LY=FY+.88
   // torn-paper wall: base panel with tilted purple and orange shards
