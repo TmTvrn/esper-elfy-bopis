@@ -25,17 +25,7 @@ const CSS = `
 .pl-lights{left:50%;top:30%;transform:translate(-50%,-50%);display:flex;gap:14px;padding:14px 18px;border-radius:40px;background:#142039}
 .pl-lights i{width:30px;height:30px;border-radius:50%;background:#33436b}
 .pl-lights i.on{background:#ffd45a;box-shadow:0 0 18px #ffd45a}
-.pl-end{left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 26px 14px;text-align:center;min-width:300px}
-.pl-end h2{margin:0 0 2px;font-size:17px;color:#52627f}
-.pl-end .big{font-size:54px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.pl-end p{margin:4px 0;font-weight:700}
-.pl-end .row{display:flex;gap:10px;margin-top:12px}
-.pl-end .row button{flex:1;border:0;border-radius:14px;padding:10px;background:#142039;color:#fff8e8}
-.pl-end .row button+button{background:#dcebe9;color:#142039}
-.pl-end .seal{display:inline-block;margin:6px 0 0;padding:5px 14px;border:3px solid #e0532f;border-radius:12px;color:#e0532f;
-  font-weight:900;transform:rotate(-6deg);animation:pl-seal .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pl-pop{0%{opacity:0;scale:1.6}18%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0;translate:0 -18px}}
-@keyframes pl-seal{from{scale:2.4;opacity:0}to{scale:1;opacity:1}}
 @keyframes pl-shake{50%{translate:3px 0}}
 @keyframes pl-fade{from{opacity:1}to{opacity:0}}
 @media (max-width:640px){.pl.pl-break{width:230px}.pl-break small{display:none}}

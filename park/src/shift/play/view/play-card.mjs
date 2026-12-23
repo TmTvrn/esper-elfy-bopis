@@ -1,5 +1,6 @@
 // The glass of a break: the slip that lists what there is to do, the clock of a run, and the result.
 import {addPlayStyle} from './play-style.mjs'
+import {createEndCard} from './end-card.mjs'
 import {createRunPlate} from './run-plate.mjs'
 import {place} from '../../wrist/kit.mjs'
 
@@ -22,7 +23,7 @@ export function createPlayCard(on) {
   const list = el('pl-card pl-break'),
     say = el('pl-card pl-say'),
     lights = el('pl-lights', '<i></i><i></i><i></i>'),
-    end = el('pl-card pl-end'),
+    end = createEndCard(on),
     plate = createRunPlate()
   let flash = null,
     sayTimer = 0
@@ -34,7 +35,7 @@ export function createPlayCard(on) {
     written.set(node, html)
     node.innerHTML = html
   }
-  for (const node of [list, end])
+  for (const node of [list])
     node.addEventListener('pointerdown', e => {
       const b = e.target.closest('[data-do]')
       if (!b) return
@@ -87,21 +88,11 @@ export function createPlayCard(on) {
       f.hidden = false
       setTimeout(() => f.remove(), 500)
     },
-    /** v: null, or {title, big, lines:[], seal, again, done}. */
-    end(v) {
-      end.hidden = !v
-      written.delete(end)
-      if (!v) return
-      write(
-        end,
-        `<h2>${v.title}</h2><div class="big">${v.big}</div>${v.lines.map(l => `<p>${l}</p>`).join('')}${
-          v.seal ? `<div class="seal">${v.seal}</div>` : ''
-        }<div class="row"><button data-do="again"><kbd>${v.again}</kbd> Again</button><button data-do="done"><kbd>${v.done}</kbd> Done</button></div>`,
-      )
-    },
+    end: end.set,
     remove() {
       clearTimeout(sayTimer)
-      for (const n of [lights, end]) n.remove()
+      lights.remove()
+      end.remove()
       for (const leave of leaves) leave()
       plate.remove()
       flash?.remove()
