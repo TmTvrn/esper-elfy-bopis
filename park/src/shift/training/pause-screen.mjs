@@ -6,10 +6,12 @@ import {openKeys} from './keys-page.mjs'
 const CSS = `
 .tr-pause{background:var(--veil);display:grid;place-items:center;padding:var(--off) var(--off-side)}
 .tr-pause .dw-pane{width:min(max(440px,calc(500*var(--u))),100%);max-height:calc(100dvh - 2*var(--off));display:flex;flex-direction:column;animation:dwin var(--open) both}
-.tr-pause h2{margin-bottom:var(--s-4)}
+.tr-pause :is(h2,h2+p){text-align:center}.tr-pause h2{margin-bottom:var(--s-4)}
 .tr-pause .dw-scroll{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--off) var(--s-16);margin:var(--s-12) calc(-1*var(--s-6)) 0}
 .tr-pause .dw-scroll>.wide{grid-column:1/3}
-.tr-pause .dw-scroll>.last{margin-top:var(--s-8)}`
+/* Three ranks: go on, look something up, stop. */
+.tr-pause .rare{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--between);margin-top:var(--s-8)}
+.tr-pause .rare .dw-button{font:var(--f-small);min-height:var(--touch);padding-inline:var(--s-16)}`
 const NAV = new Set(['up', 'down', 'left', 'right', 'ok', 'back', 'prev', 'next'])
 
 /** action('begin' | 'restart' | 'leave') goes to the shift. lessons(): the running lessons, or null when all are known. tips(): give them again. */
@@ -86,7 +88,7 @@ export function createPauseScreen({input, settings, action, changed, lessons, ti
       const carry = button({label: 'Carry on', tone: 'action', big: true, cls: 'wide', press: carryOn})
       noTips = button({
         label: 'No more tips',
-        cls: 'wide',
+        tone: 'quiet',
         press() {
           lessons()?.skip()
           tipsLine()
@@ -106,14 +108,11 @@ export function createPauseScreen({input, settings, action, changed, lessons, ti
               carry,
               button({label: 'Settings', icon: 'settings', press: up(openSettings)}),
               button({label: 'Keys', icon: 'key', press: up(openKeys)}),
-              noTips,
-              button({
-                label: 'Start the day again',
-                tone: 'quiet',
-                cls: 'last',
-                press: ask('Start the day again?', 'Start again', 'restart'),
-              }),
-              button({label: 'Leave', tone: 'quiet', cls: 'last', press: ask('Leave in the middle of the day?', 'Leave', 'leave')}),
+              make('div', 'wide rare', [
+                noTips,
+                button({label: 'Start the day again', tone: 'quiet', press: ask('Start the day again?', 'Start again', 'restart')}),
+                button({label: 'Leave', tone: 'quiet', press: ask('Leave in the middle of the day?', 'Leave', 'leave')}),
+              ]),
             ]),
           ),
         ]),

@@ -16,7 +16,7 @@ const STICKS = {forward: 'Left stick', left: 'Left stick', right: 'Left stick'}
 for (const id of ['turnLeft', 'turnRight', 'lookUp', 'lookDown']) STICKS[id] = 'Right stick'
 
 const css = `
-.tr-keys .dw-pane>h2{margin-bottom:var(--s-4)}
+.tr-keys .top{display:grid;gap:var(--s-4)}
 .tr-keys .line,.tr-keys .heads{display:grid;grid-template-columns:minmax(0,1fr) calc(108*var(--t)) calc(108*var(--t));gap:var(--s-16);align-items:center}
 .tr-keys .line{padding:0 var(--inset)}.tr-keys .line>.dw-key{justify-self:center}.tr-keys .line>.dw-button{width:100%}
 .tr-keys .heads{padding:var(--s-16) 0 var(--s-4);font:var(--f-small);color:var(--dim)}.tr-keys .heads>:not(:first-child){text-align:center}
@@ -24,7 +24,8 @@ const css = `
 .tr-keys .dw-scroll h3{padding:var(--s-16) var(--inset) 0}.tr-keys .dw-scroll h3:first-child{padding-top:0}
 .tr-keys.dw-page>.box{width:min(max(540px,calc(640*var(--u))),100%)}
 .tr-keys .said{min-height:1.35em}
-@media(max-height:520px){.tr-keys .dw-pane>h2{font:var(--f-title)}.tr-keys .heads{padding-top:var(--s-4)}}`
+/* A low screen is for the keys: the help stands beside the title, and what is a key and what a button of the pad shows by itself. */
+@media(max-height:520px){.tr-keys .top{display:flex;align-items:baseline;gap:var(--s-16);margin-bottom:var(--s-8)}.tr-keys .top>h2{font:var(--f-title)}.tr-keys .said{flex:1;min-width:0}.tr-keys .heads{display:none}}`
 
 /** The page of keys over whatever opened it. changed('keys') after a new one is set; back() when it is shut. */
 export function openKeys({settings, changed, back, hour}) {
@@ -113,8 +114,7 @@ export function openKeys({settings, changed, back, hour}) {
       'div',
       'box',
       pane([
-        make('h2', '', 'Keys'),
-        said,
+        make('div', 'top', [make('h2', '', 'Keys'), said]),
         make('div', 'heads', [make('span', '', 'What it does'), make('span', '', 'Gamepad'), make('span', '', 'Key')]),
         list,
         make('div', 'dw-actions', [button({label: 'Back', icon: 'back', sound: 'back', press: close}), first]),

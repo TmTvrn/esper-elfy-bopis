@@ -7,6 +7,9 @@ import {outsideBounds, outsideSheet} from './map-drawings.mjs'
 import {createFloorSheet, youAreHere} from './floor-sheet.mjs'
 import {createGrounds} from './grounds.mjs'
 
+const YOU =
+  '<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg><span>You<i>, and the way you face</i></span></span>'
+
 export function createParkMap({park, ctx, plan, views, levels, signs, shore, where, travel, guest, dialogs: {dialog, show}}) {
   const {P, D, Y, rooms} = plan,
     {bounds, drawFloor} = createFloorSheet({plan, views, levels, signs, where}),
@@ -16,9 +19,11 @@ export function createParkMap({park, ctx, plan, views, levels, signs, shore, whe
     .map(l => `<button role="tab" data-level="${l}">${escapeHtml(levels[l])}</button>`)
     .join('')}<button role="tab" data-level="out">Outside</button></div>
  <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div></div>
- <div class="jobs" hidden></div><div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="foot"><button class="back" data-close>Back</button><div class="legend"></div></div>`
+ <div class="jobs" hidden></div><div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="foot"><button class="back" data-close>Back</button><div class="tip"></div><details class="signs"><summary>What the signs mean</summary><div class="legend"></div></details></div>`
   const sheet = map.querySelector('.sheet'),
-    jobs = map.querySelector('.jobs')
+    jobs = map.querySelector('.jobs'),
+    tip = map.querySelector('.tip'),
+    signsMean = map.querySelector('.signs')
   let tab = '0',
     zoom = 0,
     drawn = null,
@@ -35,6 +40,8 @@ export function createParkMap({park, ctx, plan, views, levels, signs, shore, whe
       {drawing, legend} = drawFloor(level, B, ppm, crew)
     sheet.innerHTML = drawing
     map.querySelector('.legend').innerHTML = legend
+    tip.innerHTML = YOU
+    signsMean.hidden = false
     drawn = {level, B, ppm}
     map.classList.toggle('crew', !!crew)
     jobs.hidden = !crew
@@ -59,8 +66,8 @@ export function createParkMap({park, ctx, plan, views, levels, signs, shore, whe
       px = n => n / ppm
     const you = youAreHere(px)
     sheet.innerHTML = `<svg width="${Math.round(B.w * ppm)}" height="${Math.round(B.h * ppm)}" viewBox="0 0 ${B.w} ${B.h}" role="group" aria-label="The grounds outside">${outsideSheet({B, ppm, D, P, shore, spots, named, esc: escapeHtml})}${you}</svg>`
-    map.querySelector('.legend').innerHTML =
-      `<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg>You, and the way you face</span><span>Choose a name to go there</span>`
+    signsMean.hidden = true
+    tip.innerHTML = `${YOU}<span>Choose a name to go there</span>`
     drawn = {level: 'out', B, ppm}
     for (const b of map.querySelectorAll('[role=tab]')) b.setAttribute('aria-selected', String(b.dataset.level === 'out'))
     place()
@@ -103,6 +110,7 @@ export function createParkMap({park, ctx, plan, views, levels, signs, shore, whe
     const w = where()
     tab = outdoors(w) ? 'out' : FLOORS.includes(w.level) ? w.level : '0'
     zoom = 0
+    signsMean.open = false
     show(map)
     drawMap()
     centre()
