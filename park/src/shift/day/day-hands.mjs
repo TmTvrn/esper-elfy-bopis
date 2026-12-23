@@ -151,8 +151,21 @@ export class DayHands extends DayTrouble {
     const {me, cart} = this
     if (this.vehicle !== 'foot') return null
     return this.world.links.find(
-      k => k.stops[me.l] && near(me, me.l, k.stops[me.l], cart.held ? 2.1 : 1.35) && !(cart.held && k.kind === 'stair'),
+      k =>
+        k.stops[me.l] &&
+        near(me, me.l, k.stops[me.l], cart.held ? 2.1 : 1.35) &&
+        !(cart.held && k.kind === 'stair') &&
+        this.inSight(k.stops[me.l]),
     )
+  }
+  /** Nothing solid between you and the spot: a lift is not called through a wall or a locked door. */
+  inSight([x, z]) {
+    const {me} = this,
+      g = this.world.grids[me.l],
+      far = Math.hypot(x - me.x, z - me.z)
+    // the last half meter is the lift's own sill
+    for (let t = 0.1; t < far - 0.5; t += 0.1) if (!g.free(me.x + ((x - me.x) * t) / far, me.z + ((z - me.z) * t) / far)) return false
+    return true
   }
   rideWhere(link) {
     const to = Object.keys(link.stops)
