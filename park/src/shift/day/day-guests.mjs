@@ -19,6 +19,7 @@ export class DayGuests extends DayOrders {
     this.runners = this.plan.runners.map(id => this.runner(id))
     this.coverAt = this.callAt = this.remarkAt = this.streak = 0
     this.heard = new Set()
+    this.gateAt = -9
   }
   runner(id) {
     return {id, name: this.person(id).name, state: 'idle', order: null, from: 0, until: 0}
@@ -35,7 +36,8 @@ export class DayGuests extends DayOrders {
         o.said = true
         this.tell('nearby', {order: o, seconds: Math.max(0, o.comes - this.t)})
       }
-      if (this.t >= o.comes) this.arrive(o)
+      if (this.t >= o.comes && this.t - this.gateAt >= PLAN.car.apart && (this.t - this.askedAt >= PLAN.breath || this.t - o.comes > 12))
+        this.arrive(o)
     }
     for (const c of this.cars) {
       if (c.state === 'in') {
@@ -59,6 +61,7 @@ export class DayGuests extends DayOrders {
     const taken = new Set(this.cars.filter(c => c.state !== 'gone').map(c => c.bay)),
       free = this.world.of('bay').filter(b => !taken.has(b))
     if (!free.length) return
+    this.gateAt = this.t
     const c = {order: o, bay: this.rng.pick(free), at: this.t, state: 'in', hue: this.cars.length, mood: 0, bought: 0, who: null}
     o.bay = c.bay
     o.car = c

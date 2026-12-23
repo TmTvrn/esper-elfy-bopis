@@ -110,3 +110,12 @@ test('the week goes on, and being let go starts a new one', () => {
   const next = weekAfter({...save.week, writeUps: 3}, {...d.summary(), weekday: 1, letGo: true})
   assert.deepEqual([next.day, next.writeUps, next.number], [0, 0, 2])
 })
+test('Monday begins with the order made for learning', () => {
+  const d = day({weekday: 0})
+  d.clockIn()
+  wait(d, 5)
+  assert.deepEqual(
+    d.offers[0].lines.map(l => l.key),
+    d.plan.first,
+  )
+})

@@ -112,11 +112,19 @@ export class DayBot {
       h.checked = true
       if (this.chance(this.skill.scan)) return d.act('scan')
     }
-    if (h.scanned && !h.right) return d.act('putBack')
+    // The sign gets read this time.
+    if (h.scanned && !h.right) {
+      this.key = null
+      this.read = true
+      return d.act('putBack')
+    }
     const line = d.now()
     if (!h.scanned && line && this.chance(this.skill.care)) d.act('tote', line.order.tote)
     else d.act('use')
-    if (d.hand === h) d.act('putBack')
+    // No room for it: back on the shelf, and the guest is told.
+    if (d.hand !== h) return
+    d.act('putBack')
+    if (line) d.act('drop', {no: line.order.no, key: line.line.key})
   }
   answer(c) {
     const d = this.day,
@@ -143,7 +151,9 @@ export class DayBot {
       this.path = null
       this.aim = goal.at
       // It takes the neighbor when it does not read the sign.
-      if (goal.line && !goal.at.label && !this.chance(this.skill.care)) {
+      const read = this.read
+      this.read = false
+      if (goal.line && !goal.at.label && !read && !this.chance(this.skill.care)) {
         const near = d.world.addresses.filter(a => a.l === goal.at.l && a !== goal.at && Math.hypot(a.x - goal.at.x, a.z - goal.at.z) < 1.4)
         if (near.length) this.aim = this.rng.pick(near)
       }
@@ -192,7 +202,15 @@ export class DayBot {
         return null
       }
     }
-    if (me.ride.on) return this.steer(here ? close : this.link ? Math.hypot(this.link.stops[me.l][0] - me.x, this.link.stops[me.l][1] - me.z) : 9)
+    // Wedged in a corner: roll back out of it, and look for the way again.
+    this.wedged = me.vx ** 2 + me.vz ** 2 < 0.2 ? (this.wedged || 0) + 1 : 0
+    if (this.wedged > 50) this.back = d.n + 45
+    if (this.back > d.n) {
+      this.path = null
+      return {x: 0, z: -1, yaw: me.yaw, pitch: 0}
+    }
+    if (me.ride.on)
+      return this.steer(here ? close : this.link ? Math.hypot(this.link.stops[me.l][0] - me.x, this.link.stops[me.l][1] - me.z) : 9)
     const p = this.path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > (cart ? 1.1 : 0.8)) || this.path.at(-1)
     if (!p) return null
     const yaw = Math.atan2(p[0] - me.x, p[1] - me.z),
@@ -206,7 +224,7 @@ export class DayBot {
   steer(left) {
     const {me} = this.day,
       v = me.ride.speed,
-      p = this.path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > 1 + v * 0.22) || this.path.at(-1),
+      p = this.path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > 1 + v * 0.22) || this.path.at(-1) || [me.x, me.z + 1],
       by = turn(me.ride.way, Math.atan2(p[0] - me.x, p[1] - me.z)),
       most = Math.min(Math.sqrt(Math.max(0, left - 1.2) * 14), 9 - 7 * Math.min(1, Math.abs(by) * 1.1))
     return {x: Math.max(-1, Math.min(1, by * 3)), z: v > most ? -1 : 1, yaw: me.yaw, pitch: 0, run: most > 5}
