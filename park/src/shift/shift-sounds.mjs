@@ -4,6 +4,11 @@ import {cue} from '../sound/index.mjs'
 const SCANNER = {scan: 'correct', good: 'complete', bad: 'wrong', warn: 'empty', order: 'arrival', car: 'arrival'}
 const CUES = {scan: 'scan', good: 'done', bad: 'wrong', warn: 'wrong', order: 'order', car: 'bell'}
 const WORKING = {mop: 'mop', wind: 'wind', bin: 'bin'}
+// in a day at work the day's own sound part speaks instead, and hands itself in here
+let dayVoice = null
+export const setDayVoice = fn => {
+  dayVoice = fn
+}
 
 /** audio: the scanner's sounds; feel: work-sounds.mjs. */
 export function createShiftSounds({audio, feel}) {
@@ -17,6 +22,10 @@ export function createShiftSounds({audio, feel}) {
   return {
     /** Something happened: how it was said, and the words. */
     event(e) {
+      if (dayVoice) {
+        if (!audio.muted) dayVoice(e)
+        return
+      }
       if (e.tone === 'morning' && !audio.muted) cue('bell')
       if (e.tone === 'beep') say('scan', '')
       else if (e.tone === 'tap' && !e.text) feel.tap()
