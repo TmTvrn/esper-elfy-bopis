@@ -13,7 +13,7 @@ export function createScreens(query) {
     input = {device, label: (a, d = device) => labelFor(a, d), on: () => () => {}, thumb() {}, capture() {}}
   addStyle()
   document.body.style.cssText = 'margin:0;min-height:100vh;background:linear-gradient(160deg,#bfe7e2,#7fb7c9 40%,#c99d6d)'
-  const card = createLessonCard({settings, still: true, label: input.label})
+  const card = createLessonCard({label: input.label})
   card.show(LESSONS.find(l => l.id === query.get('card')) || (query.has('page') ? null : LESSONS[4]))
   if (query.has('thumbs')) createThumbs({input, settings, still: true}).frame(false, true)
   if (!query.has('page')) return

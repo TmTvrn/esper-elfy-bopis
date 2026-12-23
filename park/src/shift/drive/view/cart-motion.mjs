@@ -1,6 +1,6 @@
 // Life in the cart: wheels that roll and swivel, a body that leans on its springs, a bell, and lamps that fill with the charge.
 import * as T from 'three'
-import {CHARGE_COLORS} from './cart-model.mjs'
+import {CHARGE_COLORS, REST} from './cart-model.mjs'
 import {createSpring} from './spring.mjs'
 
 const OFF = new T.Color('#3a4460')
@@ -16,6 +16,7 @@ export function createCartMotion(cart) {
   let last = null,
     rolled = 0,
     shimmy = 0
+  sprung.position.y = REST
   return {
     ring() {
       ring.push(26)
@@ -25,8 +26,14 @@ export function createCartMotion(cart) {
       tilt.push(side * Math.min(2.4, speed * 0.3))
       sway.push(-side * Math.min(3, speed * 0.4))
     },
+    /** One foot down and off: the back squats, the nose comes up. */
+    kick() {
+      dive.push(-1.1)
+      heave.push(-0.9)
+    },
     boost() {
-      dive.push(-1.7)
+      heave.push(-0.8)
+      dive.push(-2.2)
     },
     frame(ride, held, dt, now, share) {
       const at = cart.position,
@@ -58,12 +65,15 @@ export function createCartMotion(cart) {
         w.spin.rotation.x = -rolled / 0.082
       })
       const r = on ? ride : null
-      sprung.rotation.z = tilt.step(r ? (ride.lean / 0.55) * 0.085 * (1 + ride.load * 0.5) : 0, dt)
-      sprung.rotation.x = dive.step(r ? -ride.squeeze * 0.045 : 0, dt)
-      sprung.position.y = heave.step(0, dt) * 0.12 + (on && !ride.air ? share * Math.sin(rolled * 23) * 0.0016 * fast : 0)
+      sprung.rotation.z = tilt.step(r ? (ride.lean / 0.55) * 0.13 * (1 + ride.load * 0.4) : 0, dt)
+      sprung.rotation.x = dive.step(r ? -ride.squeeze * 0.075 : 0, dt)
+      sprung.position.y =
+        REST +
+        Math.max(-0.05, Math.min(0.07, heave.step(0, dt) * 0.12)) +
+        share * (Math.sin(rolled * 2.3) * 0.007 + Math.sin(rolled * 23) * 0.0016) * fast
       cart.position.y += on && ride.hop ? Math.sin((1 - ride.hop / 0.22) * Math.PI) * 0.09 : 0
       // What stands in it moves a little later than the cart does.
-      load.rotation.z = sway.step(r ? (ride.lean / 0.55) * 0.06 : 0, dt)
+      load.rotation.z = sway.step(r ? (ride.lean / 0.55) * 0.05 : 0, dt)
       load.rotation.x = sprung.rotation.x * 0.5
       bell.rotation.z = ring.step(0, dt) * 0.35
       bar.rotation.y = r ? -ride.steer * 0.045 : 0

@@ -56,14 +56,35 @@ function guest(o) {
     },
   }
 }
+/** Cars at a bay first, then those on the way; what a runner has can wait. */
+const urgency = o => (o.car ? (o.car.who === 'runner' ? 1000 : 0) + o.car.left : 500 + o.near)
+
 export function createCurb() {
-  const el = make('div', 'curb'),
+  const more = make('span', 'more'),
+    el = make('div', 'curb', more),
     here = new Map()
-  let half = 0
+  let half = 0,
+    room = 9, // how many fit whole
+    waiting = 0
+  more.style.order = 99
+  function fit() {
+    const one = el.querySelector('.car:not([hidden])'),
+      gap = parseFloat(getComputedStyle(el).rowGap) || 0,
+      each = (one?.offsetHeight || 60) + gap,
+      whole = Math.floor((el.clientHeight + gap) / each)
+    // The words "+2 more" need half a place themselves.
+    room = Math.max(1, whole >= waiting ? whole : Math.floor((el.clientHeight - 24) / each))
+    for (const g of here.values()) g.el.hidden = g.at >= room
+    const words = waiting > room ? `+${waiting - room} more` : ''
+    if (more.textContent !== words) more.textContent = words
+  }
+  new ResizeObserver(() => requestAnimationFrame(fit)).observe(el)
   return {
     el,
     read(v) {
-      const now = v.orders.filter(o => o.car || o.near != null).slice(0, 5)
+      const now = v.orders.filter(o => o.car || o.near != null).sort((a, b) => urgency(a) - urgency(b)),
+        before = waiting + '/' + here.size
+      waiting = now.length
       for (const o of now) {
         let g = here.get(o.no)
         if (!g) {
@@ -75,7 +96,10 @@ export function createCurb() {
       // Most urgent on top.
       now.forEach((o, i) => {
         const g = here.get(o.no)
-        if (g.at !== i) g.el.style.order = g.at = i
+        if (g.at !== i) {
+          g.el.style.order = g.at = i
+          g.el.hidden = i >= room
+        }
       })
       for (const [no, g] of here)
         if (!now.some(o => o.no === no)) {
@@ -83,6 +107,7 @@ export function createCurb() {
           g.el.classList.add('off')
           setTimeout(() => g.el.remove(), 420)
         }
+      if (before !== waiting + '/' + here.size) fit()
     },
     frame(dt) {
       if ((half += dt) < 0.045) return
