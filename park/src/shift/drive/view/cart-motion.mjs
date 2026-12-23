@@ -5,14 +5,15 @@ import {createSpring} from './spring.mjs'
 
 const OFF = new T.Color('#3a4460')
 export function createCartMotion(cart) {
-  const {wheels, sprung, load, bell, lamps, bar} = cart.userData,
+  const {wheels, forks, tires, sprung, load, bell, lamps, bar} = cart.userData,
     tilt = createSpring(170, 15),
     dive = createSpring(190, 16),
     heave = createSpring(300, 17),
     sway = createSpring(120, 9),
     ring = createSpring(900, 7),
     tints = CHARGE_COLORS.map(c => new T.Color(c)),
-    paint = new T.Color()
+    paint = new T.Color(),
+    place = new T.Matrix4()
   let last = null,
     rolled = 0,
     shimmy = 0
@@ -61,9 +62,13 @@ export function createCartMotion(cart) {
           shake = share * Math.sin(shimmy + i * 1.7) * 0.05 * fast * (w.front ? 1 : 0.4)
         w.turn.rotation.y += (swing - w.turn.rotation.y) * Math.min(1, dt * 14)
         w.turn.rotation.z = bent
-        w.turn.children[0].rotation.y = shake
+        w.shake.rotation.y = shake
         w.spin.rotation.x = -rolled / 0.082
+        for (const o of [w.turn, w.shake, w.spin]) o.updateMatrix()
+        forks.setMatrixAt(i, place.multiplyMatrices(w.turn.matrix, w.shake.matrix))
+        tires.setMatrixAt(i, place.multiplyMatrices(w.turn.matrix, w.spin.matrix))
       })
+      forks.instanceMatrix.needsUpdate = tires.instanceMatrix.needsUpdate = true
       const r = on ? ride : null
       sprung.rotation.z = tilt.step(r ? (ride.lean / 0.55) * 0.13 * (1 + ride.load * 0.4) : 0, dt)
       sprung.rotation.x = dive.step(r ? -ride.squeeze * 0.075 : 0, dt)
@@ -77,14 +82,15 @@ export function createCartMotion(cart) {
       load.rotation.x = sprung.rotation.x * 0.5
       bell.rotation.z = ring.step(0, dt) * 0.35
       bar.rotation.y = r ? -ride.steer * 0.045 : 0
-      lamps.forEach((m, i) => {
+      for (let i = 0; i < 3; i++) {
         const full = r ? Math.min(1, Math.max(0, ride.charge * 3 - i)) : 0,
           top = r && ride.tier > i ? ride.tier : 0,
           pulse = top === 3 ? 0.75 + 0.25 * Math.sin(now * 22 - i) * share : 1
         paint.copy(OFF).lerp(tints[Math.max(1, top)], top ? 1 : full * 0.65)
         if (r && ride.boost) paint.lerp(tints[2], ride.boost)
-        m.material.color.copy(paint).multiplyScalar(top ? 1.5 * pulse : 1)
-      })
+        lamps.setColorAt(i, paint.multiplyScalar(top ? 1.5 * pulse : 1))
+      }
+      lamps.instanceColor.needsUpdate = true
     },
   }
 }
