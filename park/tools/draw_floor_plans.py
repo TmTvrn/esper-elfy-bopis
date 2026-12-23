@@ -1,22 +1,17 @@
-"""Draws the floor plan of each level from layout.json: lands, rooms, shelves, towers, walks and every small thing. Writes sheets/plan-*.svg."""
-import json,re,sys
+"""Draws the floor plan of each level from layout.json: lands, rooms, shelves, towers, walks and every small thing. Writes docs/sheets/."""
+import sys
 from html import escape
 from math import cos,sin,hypot
 from pathlib import Path
 from shapely.geometry import Polygon,LineString,box
 from shapely.ops import unary_union,polylabel
-from plan.paths import DATA,DOCS,SRC
+from plan.paths import DATA,DOCS
+from plan.source_values import exported_value
+from plan.tables import read_json
 K=14                                                      # pixels a meter
 NAVY='#120f24';PAPER='#f7efdf';BRASS='#f0bd55';GRAY='#a9a3c8';CREW='#7fd6c9'
-def lands():
-    """Names and colors of the lands, read from src/style/lands.mjs so the drawing never disagrees with the park."""
-    s=(SRC/'style/lands.mjs').read_text();out={}
-    for k,name,body in re.findall(r"^ (\w+):\{name:'([^']+)'(.*?)(?=^ \w+:\{name:|\Z)",s,re.S|re.M):
-        c={f:re.findall(r"#[0-9a-f]{6}",m.group(1)) for f in('floor','wall','metal') if (m:=re.search(f+r":\[([^\]]*)\]",body))}
-        out[k]=dict(name=name,floor=c['floor'],wall=c['wall'],metal=c['metal'])
-    return out
-L=lands()
-# the crew's own street names, as painted on the walls below (src/crew/underway/streets.mjs)
+L=exported_value('LANDS','lands.mjs')          # names and colors of the lands, from the park's own table
+# the crew's own street names, as painted on the walls below
 BELOW=[('Tide Way',2,12.4),('Spine Street',-44,17),('Crew Row',-60,20.2),('Works Way',-6,49.4),('Seed Spur',9.5,64),('Orchard Row',36.2,33)]
 rgb=lambda c:[int(c[i:i+2],16) for i in(1,3,5)]
 mix=lambda a,b,t:'#'+''.join(f'{round(u+(v-u)*t):02x}' for u,v in zip(rgb(a),rgb(b)))
@@ -110,7 +105,7 @@ def sheet(D,l,title,sub,view,out):
         a(f'<text x="{x+24}" y="{y}" fill="{PAPER}" font-size="17">{t}</text>');x+=44+len(t)*9.6
     a('</svg>');out.write_text('\n'.join(o));return out
 if __name__=='__main__':
-    D=json.loads((Path(sys.argv[1]) if len(sys.argv)>1 else DATA/'layout.json').read_text());O=Path(sys.argv[2]) if len(sys.argv)>2 else DOCS/'sheets'
+    D=read_json(Path(sys.argv[1]) if len(sys.argv)>1 else DATA/'layout.json');O=Path(sys.argv[2]) if len(sys.argv)>2 else DOCS/'sheets'
     O.mkdir(exist_ok=True,parents=True);V=(-71.5,-1.5,41.5,91.5)
     for l,t,s,f in(('0','Station','Ground floor. The front door is at the bottom, the crew side at the left. The Grin sits 1.5 m up in its own corner.','station'),('1','Loop','One floor up, 6 m. Food, clockwork, collectors and the Midway.','loop'),
                    ('2','Attic','Two floors up, 12 m, under the mountain roof.','attic'),('B','Underway','4.5 m down. Crew only: carts, stock and waste move here.','underway')):

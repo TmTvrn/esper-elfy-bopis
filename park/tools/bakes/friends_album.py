@@ -1,14 +1,16 @@
-"""Bakes the album of the park's friends: park/skins/friends.webp and park/friends.mjs.   python3 -B park/friends.py [folder with <slug>.png renders]
+"""Bakes the album of the park's friends: assets/paintings/friends.webp and src/people/friend-portraits.mjs.
+From park/:   python3 -B -m tools.bakes.friends_album <folder with <slug>.png renders>     (without the folder those fifteen are left out)
 Thirty-five are Steven's own Save Sparky portraits (art-source/shelf-atlas/display-lab/casting/refs, CC0). The figure is taken as it is;
 only the plain gray behind it gives way to a backdrop in the colors of the land where that friend lives. The other fifteen friends never had a
 portrait: they are renders of their own park models on a clear ground, and only the passport shows them. Needs Pillow, numpy and scipy."""
-import json,os,subprocess,sys
+import json,os,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from scipy import ndimage as nd
 from plan.paths import ASSETS,REPO,SRC
-REFS=REPO+'/art-source/shelf-atlas/display-lab/casting/refs/'
-LANDS=json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import {{LANDS}} from 'file://{SRC}/style/lands.mjs';console.log(JSON.stringify(LANDS))"]))
+from plan.source_values import exported_value
+REFS=f'{REPO}/art-source/shelf-atlas/display-lab/casting/refs/'
+LANDS=exported_value('LANDS','lands.mjs')
 SOURCE=dict(pluvia_grey='rain_belle',puffpet='gem_grinner',trunkle='maw_chest',bow_spectra='prism_titan',lullabane='moon_harlequin',periscout='goggle_strider',buzzglow='neon_box',
  isolde_coldfire='frost_puff',countess_driftbell='jelly_ballerina',snorkmaw='hazard_ogre',drizzle_bead='drip_harpist',dahl_ironbloom='jet_knuckle',drainspout='wave_sprite',shardling='amethyst_crawler')
 # who lives where. The first of each row marked with * hangs large.

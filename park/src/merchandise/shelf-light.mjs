@@ -16,7 +16,7 @@ const LAND={
 const OF={S1:'star',S2:'ink',S3:'goo',S4:'collect',S5:'dig',SD:'dig',S6:'orchard',S7:'tide',S8:'yard',G1:'midway',GX:'midway',
   R1:'yard',R2:'yard',R3:'yard',L1:'grin',L2:'collect',L3:'clock',L4:'market',L5:'collect',L6:'collect',A1:'clock',A2:'cloud',
   A3:'cloud',A3S:'paper',A4:'orchard',PR:'market'}
-export const toneOf=dept=>LAND[OF[dept]]||LAND.market
+const toneOf=dept=>LAND[OF[dept]]||LAND.market
 // The Cloud Room and the Atelier are pale already: their shelves give half as much.
 const soft=dept=>dept==='A3'||dept==='A1'?.5:1
 

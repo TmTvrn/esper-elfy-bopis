@@ -1,6 +1,6 @@
 """Small copies of the Figure Vault sculpts for the page: the same models with their pictures made smaller.
 
-  python3 park/cast-bake.py        reads the originals in art-source/ and writes park/cast/<name>.glb
+  python3 -B -m tools.bakes.cast_models        from park/: reads the originals in art-source/, writes assets/cast/<name>.glb
 
 The originals stay as they are. Their pictures are up to 2048 pixels across and 31 MB in the page together; on a figure
 a metre high, 768 pixels for the colour and 384 for the bumps and gloss look the same.

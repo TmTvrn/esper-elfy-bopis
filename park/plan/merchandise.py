@@ -1,9 +1,9 @@
 """Rebuild the Round 3 shelf plan from the frozen Round 2 ledger and source tables."""
 import csv
-import json
 from collections import Counter
 from pathlib import Path
 from .paths import DATA, REPO, RESEARCH
+from .tables import read_tsv, write_json
 
 # Width in metres, followed by the wall, feature island and endcap treatments.
 KITS = """
@@ -35,8 +35,8 @@ A4 10 6 3 trail-hooks seed-table pack-stand
 """
 
 def read(path):
-    with (RESEARCH / path).open(encoding='utf8', newline='') as f:
-        return list(csv.DictReader(f, delimiter='\t'))
+    """A table of the frozen research folder, or of any full path."""
+    return read_tsv(RESEARCH/path)
 
 def kits():
     result = {}
@@ -45,21 +45,21 @@ def kits():
         fixtures = []
         for i, code in enumerate('WIE'):
             depth = [.7 if z=='S1' else .8 if z=='L1' else .6, .9, .6][i]
-            # Flow seat: wall runs lengthened as empty growth for density (selling hand-off), no new units.
+            # Wall runs lengthened as empty growth: denser aisles, no new units.
             growth = {'A1/W':6, 'G1/W':6, 'L6/I':6, 'L5/I':2, 'L2/W':6, 'SD/W':4.5, 'A2/W':3, 'L3/W':3, 'S8/W':1.2}.get(f'{z}/{code}',0)
             fixtures.append(dict(id=f'{z}/{code}', kind=spec[i+3], length=float(spec[i]),
                                  depth=depth, height=[2.1,1.6,1.8][i], growth=growth, faces=[]))
         result[z] = fixtures
-    # Art-rendered fixtures: displays that an art module draws, so plan.py emits no `run` solid
-    # and fittings.mjs never shelves them. They carry inventory faces (key and facing count only).
+    # Art-rendered fixtures: displays that a land draws by hand, so the plan has no `run` solid for them
+    # and the shelving leaves them alone. They carry inventory faces (key and facing count only).
     for fid,kind,length,depth,height,art in ART_FIXTURES:
         z = fid.split('/')[0]
         result.setdefault(z, []).append(dict(id=fid, kind=kind, length=length, depth=depth,
                                              height=height, growth=0, faces=[], art=art))
     return result
 
-# id, kind, length, depth, height (m, envelope only) and the module that draws it. Zone PR has no room in
-# plan.py: Pantry Row stands on the Loop (level 1, x -26.2..-17.7, z 12.4..19.0), north of the Sky Canteen.
+# id, kind, length, depth, height (m, envelope only) and what draws it. The last text goes to stock.json as it is, with
+# the file names of its day. Zone PR has no room of its own: Pantry Row stands on the Loop (level 1, x -26.2..-17.7, z 12.4..19.0), north of the Sky Canteen.
 ART_FIXTURES = [
     ('PR/W', 'art-rendered Pantry Row', 8.5, 6.6, 2.1,
      'art-products.mjs, art-snacks.mjs: level 1, x -26.2..-17.7, z 12.4..19.0 (coolers, snack gondolas, jam, Valve Mist, Spark Twist)'),
@@ -72,7 +72,7 @@ ART_FIXTURES = [
 ]
 
 def save(data):
-    (DATA/'stock.json').write_text(json.dumps(data, indent=1)+'\n', encoding='utf8')
+    write_json(DATA/'stock.json', data, indent=1)
 
 # Only an existing inventory key can move. Keep identifying keys and parent links.
 MOVES = {
@@ -427,18 +427,16 @@ def rename_rooms(rows):
                 r[field] = r[field].replace(old,new)
 
 def decisions():
-    """Rows of art-room-decisions.tsv, without its leading # comment lines."""
-    with (DATA/'art-decisions.tsv').open(encoding='utf8',newline='') as f:
-        lines = [l for l in f if not l.startswith('#')]
-    return list(csv.DictReader(lines,delimiter='\t'))
+    """Verdicts of the Art Room, one row for each stock key."""
+    return read_tsv(DATA/'art-decisions.tsv')
 
 def apply_decisions(rows):
     """Art Room verdicts (retire, art status, Pantry Row, burger, SipZip tags).
 
-    Data lives in art-room-decisions.tsv. Provenance is in
+    The data is data/art-decisions.tsv. Provenance is in
     coordination/art-room/applied/ledger.tsv and applied/schedule.md. Only
     disposition, art_status and a rationale note are touched; zone, fixture and
-    geometry columns never change here, so plan.py and stock.json are unaffected.
+    geometry columns never change here, so the plan and stock.json are unaffected.
     """
     index = {(r['source'],r['key']):r for r in rows}
     seen = set()
@@ -454,12 +452,12 @@ def apply_decisions(rows):
             r['rationale'] += ' '+d['rationale_note']
 
 # Stock rows whose display an art module already draws. Pantry Row and SipZip are found by their
-# art_status text in art-room-decisions.tsv; the rest are named here.
+# art_status text in data/art-decisions.tsv; the rest are named here.
 ART_MOVES = {
-    'calyx-dawn': 'A1/J', 'calyx-tide': 'A1/J', 'calyx-dusk': 'A1/J',   # Calyx Crystal Cradle (Products #38-41 area, art-jewelry2.mjs)
-    'glass-grove-grove': 'A1/J',                                        # Glass Grove light tree (Products #111)
-    'plume-shard': 'A1/J',                                              # Plume Shard spinner (Products #38): Steven wants it with the Calyx and the wands
-    'asphalt-jelly': 'S3/G',                                            # Asphalt Jelly case (Products #155)
+    'calyx-dawn': 'A1/J', 'calyx-tide': 'A1/J', 'calyx-dusk': 'A1/J',   # Calyx Crystal Cradle
+    'glass-grove-grove': 'A1/J',                                        # Glass Grove light tree
+    'plume-shard': 'A1/J',                                              # Plume Shard spinner, kept with the Calyx and the wands
+    'asphalt-jelly': 'S3/G',                                            # Asphalt Jelly case
 }
 ART_SCHEDULE_NOTE = {
     'PR/W': 'Pantry Row (art-rendered, art-products.mjs and art-snacks.mjs)',
@@ -469,7 +467,7 @@ ART_SCHEDULE_NOTE = {
 }
 
 def relocate(rows,runs):
-    """Apply the plan seat's geometry decisions after placement and the Art Room tags.
+    """Apply the geometry decisions after placement and the Art Room tags.
 
     Placement above stays untouched, so every other face keeps its exact position.
     - Retired stock rows (disposition retire) lose their face. The row and its capacity_units stay,

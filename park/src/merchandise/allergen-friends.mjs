@@ -4,7 +4,7 @@
 //   allergenRow(g,keys,x,y,r)      a row from the left, 2.4 r apart
 //   ALLERGENS                      {key:{name,says,color}}
 const TAU=Math.PI*2,INK='#22103a'
-export const ALLERGENS={
+const ALLERGENS={
  gluten:{name:'Sheaf',says:'Gluten',color:'#f0b63c'},milk:{name:'Drop',says:'Milk',color:'#8fd8ff'},egg:{name:'Sunny',says:'Egg',color:'#fff3d6'},
  nuts:{name:'Cap',says:'Nuts',color:'#c27a45'},soy:{name:'Pod',says:'Soy',color:'#7fcf5a'},sesame:{name:'Speck',says:'Sesame',color:'#ff9ac0'}}
 const SHAPE={
@@ -21,7 +21,7 @@ const SHAPE={
  // a fat seed with three little ones that follow it
  sesame(g){g.moveTo(-.2,-.95);g.bezierCurveTo(.3,-.5,.62,.0,.3,.42);g.bezierCurveTo(.05,.72,-.45,.72,-.7,.42);g.bezierCurveTo(-1.02,.0,-.7,-.5,-.2,-.95);for(const [x,y,r] of [[.72,-.42,.17],[.8,.2,.2],[.5,.78,.19]]){g.moveTo(x+r,y);g.ellipse(x,y,r,r*1.25,0,0,TAU)}}}
 const FACE={gluten:[0,-.05,.9],milk:[0,.28,1],egg:[.02,.0,.95],nuts:[0,.2,1],soy:[.06,.06,.85],sesame:[-.2,.12,.95]}
-export function allergen(g,key,x,y,r){
+function allergen(g,key,x,y,r){
  const c=ALLERGENS[key].color,[fx,fy,k]=FACE[key];g.save();g.translate(x,y);g.scale(r,r);g.lineJoin=g.lineCap='round'
  g.beginPath();SHAPE[key](g);g.closePath();g.lineWidth=.3;g.strokeStyle=INK;g.stroke();g.fillStyle=c;g.fill()
  if(key==='egg'){g.beginPath();g.arc(fx,fy,.5,0,TAU);g.fillStyle='#ffb52e';g.fill()}

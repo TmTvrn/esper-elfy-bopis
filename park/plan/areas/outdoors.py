@@ -1,7 +1,9 @@
-"""Outdoors, metres on the site plane (y 0 is the plaza). Owner of this file: whoever builds the arrival. Level name for outdoor things is '0'."""
-from ..layout_kit import *
-def lay():
-    # The geode at the gate (park/geode.mjs): a stone bench on each side of the walk, and beside each a stone that sings when touched.
+"""Outdoors, metres on the site plane (y 0 is the plaza). Level name for outdoor things is '0'."""
+from math import cos, pi, sin
+from ..layout_kit import EAST, NORTH, SOUTH, WEST, crowds, put, signs
+
+def lay_out():
+    # The geode at the gate: a stone bench on each side of the walk, and beside each a stone that sings when touched.
     for s,a in ((-1,EAST),(1,WEST)):put('bench_geode','','0',s*4.98,-10.66,a,y=-.01);put('songstone','','0',s*4.98,-12.3,a,y=-.01)
     # Today's programme, on the ends of the two kiosks where the walk narrows: seen coming in and going out.
     for s,a in ((-1,EAST),(1,WEST)):signs.append(dict(kind='times',land='tide',level='0',x=s*6.8,y=2.5,z=-17.98,ang=a,text='Today',
@@ -18,7 +20,7 @@ def lay():
     put('cartbay_star','','0',59.3,9.8,WEST,y=-.01)
     for x,z in ((46,13.4),(54,18.6)):put('bench_yard','','0',x,z,SOUTH if z>15 else NORTH,y=-.01)
     put('bin1_yard','','0',56.4,13.3,y=-.01)
-    # The forecourt of the Rail door (park/palace.mjs, park/rail.mjs): two lamps at its corners, a planter each side of the door,
+    # The forecourt of the Rail door: two lamps at its corners, a planter each side of the door,
     # and the cart bay with its two rows beside the path.
     for x,z in ((45.5,12.3),(45.5,20.9),(59.6,52.6)):put('lamp_yard','','0',x,z,y=-.01)
     for z in (14.25,21.7):put('planter_star','','0',41.25,z,EAST,y=-.01)
@@ -62,18 +64,17 @@ def lay():
     put('water_yard','','0',-24.7,-20.8,SOUTH,y=-.01);put('clock_star','','0',-27.3,-20.8,SOUTH,y=-.01)
     # Two low lamps to light the way onto the south end of the platform.
     put('lamp_yard','','0',59.6,-1.6,SOUTH,y=-.01,s=.6);put('lamp_yard','','0',59.6,2,SOUTH,y=-.01,s=.6)
-    # ---- small stories out of doors (park/folk.mjs): about thirty figures, none on the fire lane ----
-    from math import pi as PI_,sin as S,cos as C
+    # ---- small stories out of doors: about thirty figures, none on the fire lane ----
     def who(seed,*spots):crowds.append(dict(level='0',seed=seed,spots=[dict(x=x,z=z,ang=a,pose=p,age=g) for x,z,a,p,g in spots]))
     def thing(kind,x,z,ang=0,y=-.01):put(kind,'','0',x,z,ang,y=y)
-    def ahead(x,z,a,d,side=0):return (x+d*S(a)-side*C(a), z-d*C(a)-side*S(a))     # d in front of a figure facing a
+    def ahead(x,z,a,d,side=0):return (x+d*sin(a)-side*cos(a), z-d*cos(a)-side*sin(a))     # d in front of a figure facing a
     # A family at the edge of the lot walk, unloading a cart into their pod.
     who(901,(-21.5,-23.9,NORTH,'push','adult'),(-23.2,-23.4,SOUTH,'carry','adult'),(-24.1,-24.0,EAST,'stand','child'))
     x,z=ahead(-21.5,-23.9,NORTH,.86);thing('gcart_out',x,z,NORTH);thing('parcels_out',-23.9,-23.0)
     # Somebody lost, turning the map about, at the fork on the lawn.
     who(902,(-33.4,-41.4,WEST+.5,'push','adult'));x,z=ahead(-33.4,-41.4,WEST+.5,.46);thing('handmap_out',x,z,WEST+.5)
     # Old friends on the spiral pavilion's seat.
-    who(903,(-50.45,-51.45,NORTH+PI_/4,'sit','adult'),(-49.7,-51.95,NORTH+PI_/6,'sit','adult'))
+    who(903,(-50.45,-51.45,NORTH+pi/4,'sit','adult'),(-49.7,-51.95,NORTH+pi/6,'sit','adult'))
     # A child with a balloon and a grown-up, walking in by the spiral.
     who(904,(-40.2,-40.0,WEST,'look','child'),(-39.0,-40.2,WEST,'walk1','adult'))
     x,z=ahead(-40.2,-40.0,WEST,.27,.34);thing('balloon_out',x,z,WEST,y=.84)
@@ -94,7 +95,7 @@ def lay():
     who(909,(-23.0,-49.8,NORTH,'carry','adult'),(-29.0,-48.8,WEST,'stand','child'))
     # Travellers waiting: on the platform benches and one at the terrace.
     who(910,(62.62,14.2,EAST,'sit','adult'),(62.62,14.9,EAST,'sit','child'),(62.62,28.7,EAST,'sit','adult'),(50.8,49.68,SOUTH,'sit','adult'))
-    # The smell post by the spring (its board is park/smell.mjs).
+    # The smell post by the spring.
     thing('smell_post',3.2,13.2)
-    # A fire point by the beach boards, in the usual housing (the ferry landing's is set in park/lake.mjs).
+    # A fire point by the beach boards, in the usual housing (the ferry landing's is set with the ferry).
     put('safety_yard','','0',45.2,-28.8,SOUTH,y=-.01)

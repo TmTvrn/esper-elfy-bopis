@@ -1,12 +1,11 @@
 """Rebuild service.md tables with Python 3.10+ and no dependencies."""
 from collections import defaultdict
-from heapq import heappush, heappop
-from json import loads
 from math import ceil
+from heapq import heappush, heappop
 from random import Random
 from statistics import mean
-
 from .paths import DATA, DOCS
+from .tables import read_json
 
 HOUR = 3600
 WARM = 600
@@ -322,7 +321,7 @@ def table(headers, rows):
 
 def check_layout():
     """Check the resources against layout.json and return the cart run from the pack benches to the stock lifts."""
-    plan = loads((DATA/"layout.json").read_text())
+    plan = read_json(DATA/"layout.json")
     items = plan["items"]
 
     def boxes(level, kind, palette=None):

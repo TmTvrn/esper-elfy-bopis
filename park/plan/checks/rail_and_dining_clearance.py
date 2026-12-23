@@ -1,28 +1,31 @@
 """Check the arrival arch, service interlock and dining aisles in the colour study.
 A paper timing test at the proposed headway. No external equipment is controlled.
 """
-from ..build_layout import B, train, solids, rooms
+from itertools import pairwise
 from math import dist, sqrt
 from shapely.geometry import LineString, Point
-from itertools import pairwise
+from .. import railway
+from ..build_layout import lay_out_park
+from ..modelled_rooms import rooms, solids
+from ..shapes import box_shape
 
-def rail():
-    track=train.TRACK
+def check_rail():
+    track=railway.TRACK
     parts=[LineString([a[:2],b[:2]]) for a,b in pairwise(track)]
     arc=[0.]
     for part in parts:
         arc.append(arc[-1]+part.length)
     # Lowest end within swept distance of the arch cap, including both fascia and sign.
-    cap=B([-11,-23.55,22,3.05])
+    cap=box_shape([-11,-23.55,22,3.05])
     reserve=min(min(track[i][2],track[i+1][2])-1.101-3.755
                 for i,p in enumerate(parts) if p.distance(cap)<=2.251)
     assert reserve>0, reserve
     print('Arch reserve above fascia',round(reserve,3))
-    cage=B(next(q['b'] for q in solids if q['k']=='cage'))
+    cage=box_shape(next(q['b'] for q in solids if q['k']=='cage'))
     print('Cage to swept rail',round(min(g.distance(cage) for g in parts)-2.251,3))
 
     # Distance and passage time from RAIL departure. Low acceleration near each stop.
-    start=[min(range(len(track)),key=lambda i:dist(track[i],s)) for s in train.STOPS.values()]
+    start=[min(range(len(track)),key=lambda i:dist(track[i],s)) for s in railway.STOPS.values()]
     bounds=[arc[i] for i in start]+[arc[-1]+arc[start[0]]]
     def elapsed(x,length):
         # Five-second acceleration, then the matching brake over the last ten metres.
@@ -52,17 +55,18 @@ def rail():
     print('Pass lock, headway, unlocked, latest start relative to release',
           [round(x,2) for x in [close,release,headway,headway-release+close,headway-release+close-45]])
 
-def dining():
+def check_dining():
     for area,n in [('DIN',9),('CAFE',4)]:
         tables=[s['b'] for s in solids if s['p']==area and s['k']=='table']
         assert len(tables)==2*n
-        shapes=[B([x,z-.60,w,d+1.20]) for x,z,w,d in tables]
+        shapes=[box_shape([x,z-.60,w,d+1.20]) for x,z,w,d in tables]
         along=min(g.distance(h) for g,h in pairwise(shapes[:n]))
         between=min(g.distance(h) for g,h in zip(shapes[:n],shapes[n:]))
         print(area,'side gap, cross aisle',round(along,2),round(between,2))
         assert min(along,between)>=(2.09 if area=='DIN' else 1.39)
-        assert all(B(rooms[area]['b']).covers(g) for g in shapes)
+        assert all(box_shape(rooms[area]['b']).covers(g) for g in shapes)
 
 if __name__=='__main__':
-    rail()
-    dining()
+    lay_out_park()
+    check_rail()
+    check_dining()

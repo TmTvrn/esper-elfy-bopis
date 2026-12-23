@@ -1,7 +1,7 @@
-// Shelves full of products. fittings.shelve() hands each run its frame: every face is drawn as a printed pack, and runs named
-// in fill.json get boards, a price rail and display duplicates. The packs are batched at ctx.finish(), after every room module
+// Shelves full of products. The room fittings hand each run its frame: every face is drawn as a printed pack, and runs named
+// in data/shelf-fill.json get boards, a price rail and display duplicates. The packs are batched at ctx.finish(), after every room module
 // has drawn and moved to its place in the present plan. A duplicate that would poke into another module's display is left
-// out: fill-skip.json lists them, and `node park/fill-skip.mjs` measures them again after a display changes. One BatchedMesh
+// out: data/shelf-fill-skip.json lists them, and tools/bakes/shelf-fill-skip.mjs measures them again after a display changes. One BatchedMesh
 // per level: each pack is an instance, its print is chosen by the atlas cell carried in the alpha of the instance colour.
 import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
@@ -22,12 +22,12 @@ const FAR=new Set(['L6/I'])
 // Islands whose back is a panel of its own: no boards there.
 const NEAR=new Set(['G1/I'])
 /** Empty facings the player restocks: {level,run,deck,x,y,z,ang,product,need,ids}. x,y,z are park metres, ang turns the front (three.js y). */
-export const gaps=[]
+const gaps=[]
 /** Packs left turned or pushed back, for facing up: {level,run,deck,x,y,z,ang,product,id}. */
-export const untidy=[]
+const untidy=[]
 /** Where the lines without a plan run stand: product -> {fixture,level,x,y,z,ang,w,h,d}, the front pack of one facing. */
-export const places={}
-export const fillStats={packs:0,clipped:0,byRun:{},levels:{}}
+const places={}
+const fillStats={packs:0,clipped:0,byRun:{},levels:{}}
 const meshes={}, queue=[], home=new Map(), deptSpots={}
 // Every pack that stands on a shelf, by id and by product; a facing is one front place with what is behind and on it.
 const byId=new Map(), byProduct=new Map(), facings=new Map()
@@ -200,7 +200,7 @@ function clip(world){
     }
   })
 }
-// What is in the food, in the same small figures the burger board uses (park/allergens.mjs). Only where the product's own
+// What is in the food, in the same small figures the burger board uses. Only where the product's own
 // name says so: a cookie, a cream, a milk, a mousse, toasted twists, a drizzle made with ghee. The rest carry no mark.
 const CONTAINS={cookies:['gluten','milk','egg'],'car-ghost':['milk','egg'],'night-petalfast-kiosk':['milk','egg'],
   'car-milk-0':['milk'],'car-milk-1':['milk'],'car-milk-2':['milk'],'car-milk-3':['milk'],'night-moonmilk-night-shakes':['milk'],
@@ -363,14 +363,14 @@ function record(q,mesh,inst,where,gap){
 const bare=product=>product.replace(/^stock\//,'')
 /** The visible packs of a product, front row first and the top of a stack before what carries it. With near {level,x,z},
  *  each row is sorted by distance from there. Accepts 'stock/<id>' or '<id>'. */
-export function where(product,near){
+function where(product,near){
   const d=r=>near?(r.where.level===String(near.level)?0:1000)+Math.hypot(r.where.x-near.x,r.where.z-near.z):0
   return (byProduct.get(bare(product))||[]).filter(r=>r.mesh.getVisibleAt(r.inst))
     .sort((a,b)=>a.row-b.row||d(a)-d(b)||b.stack-a.stack)
     .map(({id,where:{level,run,deck,x,y,z,ang}})=>({level,run,deck:deck??y,x,y,z,ang,id}))
 }
 /** Take one pack off the shelf. A facing with nothing left joins `gaps`. False if it is not there. */
-export function take(id){
+function take(id){
   const r=byId.get(id)
   if(!r||!r.mesh.getVisibleAt(r.inst))return false
   r.mesh.setVisibleAt(r.inst,false)
@@ -385,7 +385,7 @@ export function take(id){
   return true
 }
 /** Set a taken pack back in its place. */
-export function put(id){
+function put(id){
   const r=byId.get(id)
   if(!r||r.mesh.getVisibleAt(r.inst))return false
   r.mesh.setVisibleAt(r.inst,true)
@@ -394,7 +394,7 @@ export function put(id){
   return true
 }
 /** One pack of a product as its own small mesh, for a hand or a tote: origin at the middle of its base, front +z. */
-export function hold(product){
+function hold(product){
   const key=bare(product),p=P[key]
   if(!p||!shared)return null
   const list=byProduct.get(key)||[],depth=r=>{const m=new T.Matrix4();r.mesh.getMatrixAt(r.inst,m);return m.elements.slice(8,11).reduce((a,v)=>a+v*v,0)}
@@ -460,12 +460,12 @@ export function shelfPacks(list){
   return made.map(q=>q?q.id:null)
 }
 /** Put n packs back into a gap (default: all it needs). Returns how many are still missing. */
-export function restock(gap,n=gap.need){
+function restock(gap,n=gap.need){
   for(const id of gap.ids.splice(0,n))gap.mesh.setVisibleAt(id,true)
   gap.need=gap.ids.length;return gap.need
 }
 /** Turn an untidy pack back square. */
-export function faceUp(item){
+function faceUp(item){
   const q=home.get(item.level+':'+item.id)
   if(q){meshes[item.level].setMatrixAt(item.id,matrixOf(q));home.delete(item.level+':'+item.id);untidy.splice(untidy.indexOf(item),1)}
 }

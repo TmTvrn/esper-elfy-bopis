@@ -1,7 +1,7 @@
 """The Night Circuit: track, stops, platforms and the places outside. Metres, x east, z north, y up.
 Copied from docs/plans/park/astra-floorplan/transit.py, which stays as the record of that study."""
-from math import atan2, ceil, cos, degrees, dist, hypot, radians, sin, sqrt
 from itertools import combinations
+from math import atan2, ceil, cos, degrees, dist, hypot, radians, sin, sqrt
 from shapely.geometry import LineString, Point, box
 from shapely.strtree import STRtree
 
