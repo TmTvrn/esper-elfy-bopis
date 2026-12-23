@@ -105,7 +105,7 @@ export function buildCharmRow(){
    rim(p,.055,.032,-.014,gold,plum)
    fan(p(0,0,-.018),oval(p,.043,.027,-.016),white,'#fff0bd')
   }
-  // N37 r2. Cut each letter out of the existing artwork in texture space, then lift the
+  // Cut each letter out of the existing artwork in texture space, then lift the
   // same UVs onto a raised cap. The negative spaces and drop shadows stay in their wells.
   {
    const logo=[],uv=[],holes=[],paper=[[0,0],[512,0],[512,341],[0,341]]
@@ -162,7 +162,7 @@ export function buildCharmRow(){
     band(oval(p,.021,.052),oval(p,.009,.037,.008),STEEL,white)
    }
   }
-  // ---- Pass 2: Rainbow crystal bead bar on glossy chrome rod + brass end-caps, velvet cases, pouches & stands --------
+  // ---- Rainbow crystal bead bar on glossy chrome rod + brass end-caps, velvet cases, pouches & stands --------
   const bead=(x,y,z,l,r,profile,n=10)=>{
    const layer=([u,s])=>ring(n,t=>[x+u*l,y+r*cos(t)*s,z+r*sin(t)*s])
    around(profile,(a,b)=>{
@@ -411,7 +411,7 @@ export function buildCharmRow(){
   }
   finishBatch('Charmstorm · enamel, gel, chrome and six velvet scoops')
 
-  // ---- Pass 2: Right showcase counter, star-halo compact mirror, two upgraded alien dolls & lit boutique shelves -----
+  // ---- Right showcase counter, star-halo compact mirror, two upgraded alien dolls & lit boutique shelves -----
   // All north-face additions stay strictly <= z 29.475 (preserving > 1.22 m clear aisle to Charmstorm slab at z 30.71).
   const north=(x,y,z)=>(u=0,h=0,d=0)=>[x-29.25-u,y+h,31.3-z-d]
   // Continuous beveled rose-opal & gold showcase countertop deck capping the y=1.80 wardrobe mirror rim cleanly
@@ -741,7 +741,7 @@ export function buildCharmRow(){
   }
   finishBatch('Charmstorm · compact and dress-up charms')
 
-  // ---- Pass 2: Overhead iridescent faceted prism-ribbon ceiling canopy + twin crystal & brass chandeliers (+1 draw call)
+  // ---- Overhead iridescent faceted prism-ribbon ceiling canopy + twin crystal & brass chandeliers
   {
    // Sweeping backlit faceted opal kite ribbons streaming overhead in forced perspective along Charmstorm aisle
    // Strictly above y >= 3.68 and clear of Bohemian Blends (x >= 30.96, z <= 29.10) & Charmstorm Studio sign (y <= 2.63).

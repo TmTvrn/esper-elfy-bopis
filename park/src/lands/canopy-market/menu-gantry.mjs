@@ -60,7 +60,7 @@ export function buildMenuGantry(kit){
     if(hero)a.fillRect(187,138,5,188)
     a.fillStyle=CREAM
     a.font='bold 51px sans-serif'
-    // under every dish the small characters of what is in it (park/allergens.mjs)
+    // under every dish the small characters of what is in it (style/signage)
     items.forEach((label,i)=>{
       a.textAlign='left'
       a.fillText(label,left,178+103*i,W-left-84)

@@ -672,7 +672,7 @@ export function buildTaffyPixelPod(kit){
  }
 
  // =====================================================================================================
- // ECHO PULSE (Products #281, active again; #282 retired) and EFFECTS DIAL (Products #283) -- music2 seat.
+ // ECHO PULSE (Products #281, active again; #282 retired) and EFFECTS DIAL (Products #283).
  // Echo Pulse: an alien drum for the bohemian music corner of the north run L2/W. The rawhide skin, surf wave and kraft tag are gone.
  // imgB45 (Local Astra's B4 master): the head now carries the master's carved copper rim with its ECHO PULSE lettering and rope lashings, flowing glass
 }

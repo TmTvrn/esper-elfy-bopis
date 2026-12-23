@@ -1,28 +1,10 @@
-// Art Room (#45) seat: art-candy. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Presentation only: nothing here touches the schedule, stock.json or the stock IDs.
-//
-// Sugar Comets (Products #403, Image pass #45 C4, Steven: "Sugar Comets is cool", KEEP). The earlier A4 proof was put on hold
-// (it recalled a detergent-pod brand) and nothing from it remains: no name, no packaging, no blue-and-amber gel tiles. The endcap keeps its
-// place and footprint and is rebuilt from the C4 r2 master (c4-products-403-sugar-comets-r2.png, on the review branch astra/art-room-45-proofs):
-// thin pulled-sugar comets with a faceted raspberry head and a long twisted tail streaked raspberry, gold and cream, some in clear twist
-// wrappers, one snapped in two with hard facets and splinters. The carton face is Local Astra's native 4K straight-on face
-// (products-403-sugar-comets-face-nb3-4k-r1.jpg on codex/art-room-45-nb3, 5120 x 3200), cropped to the box face (the slightly dark left edge is gone) and
-// downscaled to logos/sugar-comets-face.png (512 x 334 px, 256-colour PNG, natural 1.533 aspect). The printed sweets in its comet-shaped window are
-// CUT OUT of the alpha and the wrapped comets are modelled behind it, so nothing is printed twice. The face is the backing panel and the retail cartons'
-// face (the small cartons get a lit amber window with two flat streaks). All packaged
-// food lives in Pantry Row (art-products.mjs).
-//
-//   Candy endcap: x -26.45..-25.45, z 15.95..16.55 (level 1, floor y 6.08), faces north into the through lane. It is a shelf
-//   extension of the cookie, mint and pantry bay, flush with the bay's west end (bay x -25.4..-21.8), so Quantum Cookies
-//   (case at x -25.0..-24.3) are next door and the snack and jam gondola (x -24.4..-22.4) is across the back. It has the bay's depth
-//   (0.6 m), so the lane stays 1.85 m at x -26.05 (z 16.55..18.4 to the Spark Twist plinth) and the 1.6 m shopping aisle
-//   (z 13.2..14.8) is untouched. West of the Chromabyte platform (x -25.95) is a dead-end pocket against the lift riser
-//   (x -26.6), so nothing walks through the spot.
-//     The unit is 1.1 m high (the bay is 1.42 m) so the hero pieces sit at cart eye height (1.03 m).
-//     bottom shelf  crimson-and-gold striped paper tray heaped with wrapped comets
-//     middle shelf  four retail cartons with the Sugar Comets face and an amber lit window
-//     upper shelf   six loose comets lying on a cream stand
-//     top           the carton face as the backing panel with wrapped comets modelled in its window; in front a snapped comet on gold parchment
+// The Sugar Comets candy endcap of Pantry Row (Products #403) and the walk-side amenity posts. Coordinates: x, height, north in
+// plan metres. Presentation only: nothing here touches stock.
+// Source: the comets and carton follow the C4 r2 master (c4-products-403-sugar-comets-r2.png). The carton face is a native 4K
+// straight-on face (products-403-sugar-comets-face-nb3-4k-r1.jpg), cropped to the box face and downscaled to
+// sugar-comets-face.png. The sweets printed in its window are cut out of the alpha and modelled behind it.
+// The unit is 1.1 m high so the hero pieces sit at cart eye height (1.03 m): a tray of wrapped comets, four cartons, six loose
+// comets, and the carton face as the backing panel.
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import cartonArt from '../../../assets/logos/sugar-comets-face.png?inline'

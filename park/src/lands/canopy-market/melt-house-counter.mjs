@@ -8,7 +8,7 @@ export function buildMeltHouseAndJellyMilk(kit){
  const {box,group,B,S,F,decal,CHERRY,PLUM,Y,INK,INK2,PINK,CREAM,STEEL2,JPINK,JLILAC,RUBY,FLAN,JAM}=kit
  {
   // Three tight vertex-color batches: opaque shop/showcase (burger1), expressive scoop artist (people1),
-  // and one shared RGBA translucent glass/crystal gleam batch (burger1). Total delta vs Pass 1: +2 draw calls.
+  // and one shared RGBA translucent glass/crystal gleam batch (burger1).
   const opaque={p:[],c:[]},cast={p:[],c:[]},glaze={p:[],c:[]},palette=new Map()
   let dst=opaque
   const tint=(c,k=1)=>{

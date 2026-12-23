@@ -20,7 +20,7 @@ export function listeningRoomKit(){
  const frame=turnedFrame(put)
 
  // =====================================================================================================
- // LISTENING ROOM (L2, level 1): a small alien SOUND GARDEN in a warm, rebuilt room (sound2 seat, direction b of the instruments review).
+ // LISTENING ROOM (L2, level 1): a small alien SOUND GARDEN in a warm, rebuilt room.
  // Floor finish y 6.08. Room x -19..-7, z 60..80, ceiling y 9.2. The front (open) side is south, z 60; the west screen (x -19) is the Grin Theatre wall.
  // Aisles of at least 1.2 m kept round every solid. All sound is local: headphones in the shells, a felt wall on the Grin side, no speaker faces west.
  //   Front   : three ribbed listening shells with headphones (z 61.6 to 62.95), a walnut soffit with a string of warm bulbs over the threshold.

@@ -171,5 +171,5 @@ export function buildInstrumentShelfSamples(kit){
   }
  }
  // =====================================================================================================
- // PASS 3 (s02-02): warmer golden light and hand-made company. Everything here is baked batch geometry or a handful of puts.
+ // Warmer golden light and hand-made company. Everything here is baked batch geometry or a handful of puts.
 }

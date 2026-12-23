@@ -15,7 +15,6 @@ export function buildCalyxOrbit(){
  // violet amethyst writing tip at one end, white pearl eraser at the other.
  // Demo at (37.0, 31.7) on level 2, facing south, on the 0.14 m turntable dais of the atelier court (art-jewelry2.mjs, dais R 0.9).
  // Table 1.2 m across: x 36.4..37.6, z 31.1..32.3. 1.2 m of aisle to the jewelry counter (x 39.1), 1.35 m to the knit-rail island, 1.45 m to the north run.
- // (atelier seat: coordinates only, moved from (39.0, 38.7) outside the room; the design is unchanged.)
  {
   const f=frame(37.0,12.08+.14,31.7,-PI/2)
   const COP='#c47a4a',IV='#f1e6cc',PLUM='#4a1f48'
@@ -64,7 +63,4 @@ export function buildCalyxOrbit(){
   {const p=ends(-.21);put('seed',p[0],p[1],p[2],.034,.016,.016,'#9b6bff',turnY(f.ry-wa),0,0,true)}   // violet amethyst writing tip
   {const p=ends(.21);put('seed',p[0],p[1],p[2],.022,.022,.022,'#f6f0ea')}                         // white pearl eraser tip
  }
- // =====================================================================================================
- // HUSHED COVE (REST1, level 1, room b [-30.8, 25, 6, 10], ceiling y 9.8): the park's quiet seat for the Sluice, Wheel and Midway crowds (rotation 2, seat c21).
- // The shell was empty: the CARE quiet room had no seat, and its west edge looks straight down the Goo void. Floor finish y 6.085.
 }

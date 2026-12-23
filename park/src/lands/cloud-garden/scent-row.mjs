@@ -8,7 +8,7 @@ import {PI} from '../../core/math.mjs'
 import {chromeFang,comet,chainsaw,bohemian,basementUfo,popWord,joyWord,bohemianSpiral,staticLogo,nameWord,rng} from '../../style/product-lettering.mjs'
 import {frame,ped,standoff,riser,FY,SOUTH,NORTH,SILVER,STEEL,GOLD,GOLD2,PLUM_BACK,PLUM_DEEP} from '../../props/product-display.mjs'
 export function buildScentRow(){
- // ---- #39 / #244-245 / #358 Static Bloom ear cuffs. jewelry3 seat: Products #358 is the A+ preferred version, grouped with Products #244-245 and Studio #39
+ // ---- #39 / #244-245 / #358 Static Bloom ear cuffs. Products #358 is the A+ preferred version, grouped with Products #244-245 and Studio #39
  //      (all one display). Preserved: the STATIC / Bloom logo with the comet (a hot coral bead with three lime trails; no flower glyph anywhere),
  //      the hot red, white chrome, chartreuse and deep ink velvet colours, and the display: two deep purple-blue flocked ear fins on a low oval plinth,
  //      a matching pair of open spring cuffs on them, each with a smoke-violet teardrop canopy, three lime fibre-optic fins streaming to a coral bead,
@@ -118,7 +118,7 @@ export function buildScentRow(){
    f.ball(u,1.82,-.187,.1,.1,.022,c)
    f.ball(u,1.82,-.164,.06,.06,.024,'#f0e6ff')
   })
-  // atelier seat (#204-206): a small gel-phone platform after the style of #206. A round iridescent stage on the plinth with three puffy gel-covered
+  // #204-206: a small gel-phone platform after the style of #206. A round iridescent stage on the plinth with three puffy gel-covered
   // phones (pink heart, lavender bubbles, lime star), a rainbow "pop" bubble on the backdrop, a tall "joy" at the left edge and the lime gel
   // puddle at the lower right. The oval planet charm above stays #204 / Studio #40; #205 (the logo) stays reference.
   f.part('post',.5,.63,.26,.4,.1,.4,'#c6b2ff')
@@ -168,7 +168,7 @@ export function buildScentRow(){
   f.ball(0,2.3,.17,.035,.035,.03,'#0b0b12')
  }
 
- // ---- #44 / #198-200 Bad Apple (atelier seat: no longer a perfume). Steven asked for a product other than perfume, so the line is now
+ // ---- #44 / #198-200 Bad Apple (no longer a perfume). Steven asked for a product other than perfume, so the line is now
  //      dark-pop accessories: a bitten "gloombulb" hero fruit, pendant necklaces, hair clips and striped arm warmers. The fruit is an invented
  //      three-lobed gloombulb in purple (lower lobes) and green (upper lobes) with the bite, the plaster and a lime drip kept from #198;
  //      the alien girl in the arch is a PLACEHOLDER panel until the GPT Image face rework (#198) arrives. #199 and #200 stay reference.
@@ -333,7 +333,7 @@ export function buildScentRow(){
   for(const u of [-1.84,1.84])f.box(u,4.25,-.064,.014,.92,.006,GOLD2)
  }
 
- // ---- #207 Bohemian Blends tag (atelier seat): the printed hang tag grouped with the #79 lettering plate. An orange-to-magenta tag with the purple and gold
+ // ---- #207 Bohemian Blends tag: the printed hang tag grouped with the #79 lettering plate. An orange-to-magenta tag with the purple and gold
  //      spiral, brass eyelet and two cords, hung under the plate on its centre line at (33, 29), facing south into the opt-in scent row with a quiet
  //      dark-plum matte & brass north backing toward the bright Jewelry Court. #208 is retired.
  {
@@ -355,7 +355,7 @@ export function buildScentRow(){
   for(const s of [-1,1])f.box(s*.05,3.27,0,.012,.74,.012,GOLD,s*.04)             // twin brass cords up to #79 bottom header bar
  }
 
- // ---- #201-203 Basement UFO saucer jacket (atelier seat). Placement-schedule says Dress Circle knit rail (A1/I), so the hero form stands against the
+ // ---- #201-203 Basement UFO saucer jacket. Placement-schedule says Dress Circle knit rail (A1/I), so the hero form stands against the
  //      west end of the knit-rail island, facing south, centre (27.95, 29.0), plinth R 0.55 (x 27.4..28.5). It is a sell-through jacket on a form in the
  //      Sip alien's species: slim teal gel body, long neck, a small bulb head with five magenta eyes, a purple metal cropped jacket with a high
  //      lime-lined collar, dotted mesh sleeves, an embroidered saucer patch and the little grey pilot under its dome. Lettering after #203.

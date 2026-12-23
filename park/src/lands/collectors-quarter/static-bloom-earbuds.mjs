@@ -6,7 +6,7 @@ import glowWord from '../../../assets/logos/glowclip-wordmark.png?inline'
 import glowDuo from '../../../assets/logos/glowclip-powerduo.png?inline'
 export function buildStaticBloomAndGlowclip(kit){
  const {put,sign,tube,beam,frame,G1,FL,tau,tplate,iplate,PI,imgMat}=kit
- // ELECTRO seat (Products #358 and #351): two small electronics displays in the sound garden, group sound1 (night lamps in night1).
+ // Products #358 and #351): two small electronics displays in the sound garden, group sound1 (night lamps in night1).
  // STATIC BLOOM EARBUDS (Products #358, A+ preferred, keep the logo, colours, product and display language; the ear cuffs go to jewelry in A1):
  //   a navy velvet cushion drum with two shark-fin velvet horns behind it, two oversize alien earbuds (chrome teardrop pods, lime comet swoosh,
  //   red bead, crown knob, red-bolt cuff with a stability hook) on chrome cradles, a chrome charging case with an open bloom lid and lime slots,
