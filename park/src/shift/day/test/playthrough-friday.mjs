@@ -67,17 +67,17 @@ export async function spree(player) {
   if (await player.press('^Your room')) {
     await player.shot('room', 4)
     console.log('room buttons', JSON.stringify(await player.buttons()))
-    await player.press('^Leave')
+    await player.press('^Back')
     await player.shot('count-again', 2)
     console.log('after the room', JSON.stringify(await player.buttons()))
   }
-  await player.press('^Done')
+  await player.press('^Leave')
   await player.wait(2)
   await player.shot('after-done', 2)
   await player.menu()
   await player.press('^My room')
   await player.shot('my-room', 5)
   console.log('my room buttons', JSON.stringify(await player.buttons()))
-  await player.press('^Leave')
+  await player.press('^Back')
   await player.shot('menu-after-room', 3)
 }

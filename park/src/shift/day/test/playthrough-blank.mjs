@@ -3,7 +3,7 @@ export default async function room(player) {
   await player.menu()
   await player.press('^My room')
   await player.shot('room', 4)
-  await player.press('^Leave')
+  await player.press('^Back')
   await player.shot('menu-again', 4)
   console.log('buttons', JSON.stringify(await player.buttons()))
 }
