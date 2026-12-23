@@ -10,6 +10,9 @@ export const PHASES = [
   {id: 'closing', name: 'Closing', secs: 90, from: 17, to: 18},
 ]
 
+/** [hour on the clock, hour the sky shows]: the park is lit and sunny at clock-in, golden in the rush, dusky at closing. */
+export const SUN = [[7.5, 9], [11, 11.5], [13.5, 14.5], [15.5, 17.2], [17, 18.5], [18, 19.4]]
+
 export const PLAN = {
   // An order on the cuff waits this long for you. After that a colleague takes it, or nobody does.
   offer: {open: 55, flashOpen: 24, most: 3},
@@ -18,8 +21,9 @@ export const PLAN = {
   // Guests set off so that they pull in about when the order was promised: this many seconds after it.
   comes: {from: -6, to: 24, near: 40},
   // From pulling in: tapping, cross, leaving, gone.
-  car: {tapping: 60, cross: 105, leaving: 130, gone: 150, sorry: 45, onTime: 75},
+  car: {tapping: 60, cross: 105, leaving: 130, gone: 150, sorry: 45, onTime: 75, apart: 8}, // apart: the gate lets them in one by one
   sorries: 3,
+  breath: 7, // seconds between two things that ask something of you, where the rules can choose
   chat: {again: 45, praise: 3, answer: 60}, // seconds between remarks on how you do; good orders in a row for praise; seconds to answer
   runner: {notice: 4, out: 24, back: 14},
   cover: {again: 100, least: 0.68, late: 38}, // someone who likes you takes a car you will not reach
@@ -28,7 +32,8 @@ export const PLAN = {
   hands: {scan: 0.55, big: 0.5, pack: 3, bags: 2},
   tote: 80, // liters
   tube: {secs: 8},
-  loose: 3, // boxes that fit in no tote ride on top
+  lift: {wait: 6, held: 1.5, shut: 4, again: 90}, // somebody else may be on it; who likes you holds it, who does not lets it close
+  loose: 4, // boxes that fit in no tote ride on top
   sizes: {small: 12, big: 60, long: 0.75}, // liters, liters, meters
   weight: {perLiter: 0.16, full: 60}, // toys are mostly air
   warm: {frozen: 130, chilled: 230, packed: 0.3, staged: 0}, // seconds from the shelf to soup
@@ -70,15 +75,16 @@ export const TROUBLE = {
   crash: 7.2,
   again: 1.6, // the same thing twice within this many seconds is one accident
   person: {brush: [0, 0], knock: [-4, 15], crash: [-10, 120]}, // smile, bill
-  shelf: {brush: [0, 0], knock: [-1, 10], crash: [-4, 80]},
-  display: {brush: [0, 0], knock: [-1, 15], crash: [-3, 60]},
+  shelf: {brush: [0, 0], knock: [0, 10], crash: [-4, 80]},
+  display: {brush: [0, 0], knock: [0, 15], crash: [-3, 60]},
   prop: {brush: [0, 0], knock: [0, 5], crash: [-1, 25]},
   cart: {brush: [0, 0], knock: [0, 5], crash: [-1, 20]},
   wall: {brush: [0, 0], knock: [0, 0], crash: [0, 10]},
   mood: {brush: -0.02, knock: -0.16, crash: -0.4},
-  dent: 0.07, // damage for each unit of force past a knock
+  dents: 5.2, // a knock softer than this only rattles: no dent, and nothing comes off the cart
+  dent: 0.07, // damage for each unit of force past that
   wheel: 0.3,
-  falls: 0.55, // how often a loose box comes off in a knock
+  falls: 0.35, // how often a loose box comes off in a knock
 }
 
 /** The people you work with. Who they are is in crew-life/people.mjs; here is only what the rules need. */
@@ -93,6 +99,7 @@ export const WEEK = [
     id: 'monday',
     name: 'Monday',
     line: 'Full crew',
+    first: ['stock/tide-racer', 'stock/geode-gazestone'],
     crew: ['brightly', 'gutter', 'pim', 'pell', 'ottaline', 'desk'],
     runners: ['pim'],
     second: {id: 'pell', phase: 'rush'},
@@ -100,16 +107,16 @@ export const WEEK = [
     levels: {morning: '0', midday: '012', rush: '012', closing: '0'},
     lines: [1, 3],
     cold: 0.12,
-    offers: {morning: [3, 58, 112, 122, 180], midday: [14, 26, 84, 120], rush: [6, 22, 74, 86, 128, 164], closing: []},
+    offers: {morning: [3, 50, 98, 112, 162], midday: [14, 26, 84, 120], rush: [6, 22, 78, 98, 132, 164], closing: []},
     flash: {midday: [62], rush: [54, 146]},
-    theirs: {morning: [118], midday: [48, 104], rush: [34, 68, 118, 160, 200], closing: [8]},
+    theirs: {morning: [92], midday: [48, 104], rush: [22, 66, 116, 158, 196], closing: [2, 24]},
     notes: [
       ['morning', 1, 'brightly', 'Welcome, star! Your score is on your wrist. It is always on your wrist.'],
       ['morning', 34, 'gutter', 'Shelf signs have a letter and a number. So do the lines on your cuff. That is all of it. Welcome.'],
       ['midday', 38, 'pim', 'Two cars and one of me. Shout if you can spare your legs.'],
       ['midday', 96, 'pell', 'I left my lunch in the Attic. High up. Could you cover the cars a minute?', 'cover'],
       ['rush', 1, 'brightly', 'And here comes the afternoon! I love the afternoon. I watch it from upstairs.'],
-      ['rush', 100, 'gutter', 'Cart is full to the lamp. Take one of mine?', 'order'],
+      ['rush', 116, 'gutter', 'Cart is full to the lamp. Take one of mine?', 'order'],
       ['closing', 2, 'desk', 'Last ones. Then all four of us go home.'],
     ],
   },
@@ -172,7 +179,7 @@ export const WEEK = [
     cold: 0.18,
     offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 50, 96, 108, 158], closing: []},
     flash: {morning: [140], midday: [40], rush: [30, 120]},
-    theirs: {morning: [80], midday: [70], rush: [58, 128], closing: []},
+    theirs: {morning: [80], midday: [70], rush: [58, 128, 172, 208], closing: [10]},
     notes: [
       ['morning', 1, 'brightly', 'Just a few of us today. Think of it as an intimate team!'],
       ['midday', 12, 'desk', 'You cannot save them all. We voted. Save the ones who are here.'],
@@ -205,8 +212,8 @@ export const WEEK = [
 
 /** When the crew say something of their own, from crew-life/lines-messages.mjs: [phase, second, moment]. */
 export const CHATTER = [
-  ['morning', 16, 'morning'],
-  ['morning', 150, 'nudge'],
+  ['morning', 26, 'morning'],
+  ['morning', 78, 'nudge'],
   ['midday', 72, 'favor'],
   ['break', 3, 'lunch'],
   ['rush', 48, 'nudge'],

@@ -1,12 +1,14 @@
 // What one breakable comes apart into, worked out once and kept until it falls: a frame that goes over in one piece, lumps
 // that stood on it, and its packs. All of it is measured from the scene, so no shelf or display needs code of its own.
 import * as T from 'three'
+import {solid} from '../../core/prop-kit.mjs'
 import {cutFaces, cutCopy, reach, together, solids} from './cutting.mjs'
 
 const SMALL = 0.62, // a thing up to this long stands on a shelf; anything longer is the shelf
   CRUMB = 0.055, // price tickets and trim stay with what they are on
   LUMPS = 34, // most lumps of one breakable; the smallest stay on the frame
   PLATES = 14 // most boxes that stand for the frame in the physics
+const MERGED = 15e3 // corners; a bigger model stays whole, for taking it apart would be felt
 const UP = new T.Vector3(0, 1, 0),
   WHITE = new T.Color(1, 1, 1)
 
@@ -49,7 +51,8 @@ export function piecesOf(b, census, y) {
   }
   const size = new T.Vector3(),
     frame = [],
-    small = []
+    small = [],
+    loners = b.what === 'display' && b.how !== 'bursts' ? apart(all) : []
   if (b.how === 'bursts') {
     for (const p of all) {
       if (!p.matrix) {
@@ -81,7 +84,7 @@ export function piecesOf(b, census, y) {
       g.box.union(p.box)
     })
   }
-  const lumps = []
+  const lumps = loners.map(g => lump(g, g.box.getSize(size)))
   for (const g of [...groups.values()].sort((p, q) => volume(q.box) - volume(p.box))) {
     g.box.getSize(size)
     const long = Math.max(size.x, size.y, size.z)
@@ -102,9 +105,52 @@ export function piecesOf(b, census, y) {
       shape = new T.Matrix4().compose(new T.Vector3(0, -s.y / 2, 0), new T.Quaternion(), s)
     packs.push({q, home, at: middle, turn, size: s, shape})
   }
-  return {b, place, frame, lumps, packs, plates: plates(frame, b)}
+  const boxes = plates(frame, b)
+  if (b.what === 'prop') cover(frame, boxes[0])
+  return {b, place, frame, lumps, packs, plates: boxes}
 }
 const volume = b => (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z)
+
+/** A table and its chairs may be drawn as one model. What touches nothing else is taken out of `all`, to fall by itself. */
+function apart(all) {
+  const mine = all.filter(p => p.own && p.geometry.attributes.position.count < MERGED)
+  if (!mine.length) return []
+  const pieces = mine.flatMap(p => solids(p.geometry, 90, false).map(s => ({...p, geometry: s.geometry, box: s.box}))),
+    rest = all.filter(p => !mine.includes(p)),
+    every = [...pieces, ...rest],
+    of = together(
+      every.map(p => p.box),
+      0.012,
+    ),
+    groups = new Map()
+  every.forEach((p, i) => {
+    const g = groups.get(of[i]) || {parts: [], box: new T.Box3()}
+    groups.set(of[i], g)
+    g.parts.push(p)
+    g.box.union(p.box)
+  })
+  // the biggest stays the frame, and so does what is too small to matter or flat on the floor
+  const big = [...groups.values()].sort((p, q) => volume(q.box) - volume(p.box)),
+    size = new T.Vector3(),
+    alone = big.slice(1, 9).filter(g => g.box.getSize(size) && Math.max(size.x, size.y, size.z) > 0.25 && size.y > 0.15)
+  if (!alone.length) {
+    for (const p of pieces) p.geometry.dispose()
+    return []
+  }
+  const out = new Set(alone.flatMap(g => g.parts))
+  for (const p of mine) p.geometry.dispose()
+  all.splice(0, all.length, ...every.filter(p => !out.has(p)))
+  return alone
+}
+
+const LID = new T.CylinderGeometry(0.5, 0.5, 1, 14),
+  DARK = new T.Color(0.09, 0.07, 0.1)
+/** Pots and stands are modeled open below, where nobody could look until now. */
+function cover(frame, {box, at}) {
+  if (Math.min(box[0], box[2]) < 0.4) return
+  const matrix = new T.Matrix4().makeScale(box[0] * 0.98, 0.02, box[2] * 0.98).setPosition(at[0], at[1] - box[1] / 2 + 0.05, at[2])
+  frame.push({geometry: LID, material: solid, color: DARK, matrix, box: reach(LID, matrix)})
+}
 
 function lump(g, size) {
   const at = g.box.getCenter(new T.Vector3()),
@@ -137,13 +183,38 @@ function plates(frame, b) {
   }
   if (!list.length) return [{box: [b.w * 0.8, b.h * 0.2, b.d * 0.8], at: [0, b.h * 0.1, 0]}]
   if (b.what === 'prop' || list.length < 4) {
-    all.getSize(size)
-    all.getCenter(at)
-    // a narrower box at the foot lets a lamp or a sign go over the way it would
-    return [{box: [size.x * 0.92, size.y * 0.98, size.z * 0.92], at: at.toArray()}]
+    return slabs(frame, all)
   }
   return list
     .filter(p => Math.max(...p.box) > 0.25)
     .sort((m, n) => n.area - m.area)
     .slice(0, PLATES)
+}
+
+/** One model as three boxes over each other, each as wide as what is drawn at that height: a tree gets a pot, a stem and a crown. */
+function slabs(frame, all) {
+  const n = 3,
+    boxes = Array.from({length: n}, () => new T.Box3()),
+    v = new T.Vector3(),
+    tall = all.max.y - all.min.y || 1,
+    size = new T.Vector3(),
+    at = new T.Vector3()
+  for (const p of frame) {
+    const pos = p.geometry.attributes.position,
+      each = Math.max(1, Math.floor(pos.count / 1500))
+    for (let i = 0; i < pos.count; i += each) {
+      v.fromBufferAttribute(pos, i)
+      if (p.matrix) v.applyMatrix4(p.matrix)
+      boxes[Math.min(n - 1, Math.floor(((v.y - all.min.y) / tall) * n))].expandByPoint(v)
+    }
+  }
+  const out = []
+  boxes.forEach((b, i) => {
+    if (b.isEmpty()) return
+    b.getSize(size)
+    b.getCenter(at)
+    const low = all.min.y + (tall * i) / n
+    out.push({box: [Math.max(0.05, size.x * 0.88), (tall / n) * 0.98, Math.max(0.05, size.z * 0.88)], at: [at.x, low + tall / n / 2, at.z]})
+  })
+  return out
 }

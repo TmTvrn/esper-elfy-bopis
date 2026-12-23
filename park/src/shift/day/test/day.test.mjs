@@ -30,10 +30,13 @@ const wait = (d, secs) => {
 }
 const kinds = d => d.events.splice(0).map(e => e.kind)
 
+let monday = null // played once, used by three checks
+
 test('every day of the week can be played to its end, and no unit is lost', () => {
   for (let weekday = 0; weekday < 5; weekday++) {
     const d = day({weekday}),
       s = playDay(d, 'ordinary')
+    monday ??= s
     assert.ok(d.done, d.plan.name)
     assert.ok(s.handed > 8, `${d.plan.name}: ${s.handed} handed over`)
     d.ledger.check()
@@ -42,8 +45,7 @@ test('every day of the week can be played to its end, and no unit is lost', () =
   }
 })
 test('the same seed and the same hands make the same day', () => {
-  const [a, b] = [1, 2].map(() => playDay(day({weekday: 0, seed: 9}), 'ordinary'))
-  assert.deepEqual(a, b)
+  assert.deepEqual(playDay(day({weekday: 0}), 'ordinary'), monday)
 })
 test('E takes a pack, a second E puts it in the lit tote, and the wrong one comes out at the window', () => {
   const d = quiet(),
@@ -109,4 +111,33 @@ test('the week goes on, and being let go starts a new one', () => {
   assert.ok(save.week.keys.includes('crew'))
   const next = weekAfter({...save.week, writeUps: 3}, {...d.summary(), weekday: 1, letGo: true})
   assert.deepEqual([next.day, next.writeUps, next.number], [0, 0, 2])
+})
+test('Monday begins with the order made for learning', () => {
+  const d = day({weekday: 0})
+  d.clockIn()
+  wait(d, 5)
+  assert.deepEqual(
+    d.offers[0].lines.map(l => l.key),
+    d.plan.first,
+  )
+})
+// Careful and ordinary lie close together and swap places from seed to seed; carelessness never does.
+test('carelessness costs a day, and an ordinary Monday is a decent one', () => {
+  const [careful, careless] = ['careful', 'careless'].map(skill => playDay(day({weekday: 0}), skill).score),
+    ordinary = monday.score,
+    all = `careful ${careful}, ordinary ${ordinary}, careless ${careless}`
+  assert.ok(Math.min(careful, ordinary) > careless + 30, all)
+  assert.ok(ordinary > 50 && ordinary < 95, all)
+})
+test('on a break things cost nothing, people still do', () => {
+  const d = quiet(),
+    at = {l: '0', x: 0, z: 0, nx: 0, nz: 1, speed: 9}
+  d.playing = true
+  d.hit({what: 'wall', id: 'a', ...at})
+  assert.equal(d.bills.length, 0)
+  d.hit({what: 'person', id: 'pim', ...at})
+  assert.deepEqual(
+    d.bills.map(b => b.what),
+    ['person'],
+  )
 })

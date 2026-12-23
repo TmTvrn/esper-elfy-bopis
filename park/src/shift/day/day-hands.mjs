@@ -157,17 +157,19 @@ export class DayHands extends DayTrouble {
   /** The crew lift is shared. Somebody who likes you holds the door; somebody who does not lets it close. */
   board(link, to) {
     super.board(link, to)
-    if (!link.crew || this.t < (this.liftAt || 0)) return
-    this.liftAt = this.t + 90
-    const id = this.anyCrew()
-    if (!id) return
-    if (this.mood[id] > 0.7) {
-      this.ride.until -= 1.5
+    if (!link.crew || !this.ride) return
+    const {wait, held, shut, again} = PLAN.lift,
+      id = this.t >= (this.liftAt || 0) && this.anyCrew(),
+      mood = id ? this.mood[id] : 0.5
+    if (mood > 0.7) {
+      this.ride.until -= held
       this.hear(id, 'Held it for you.')
-    } else if (this.mood[id] < 0.35) {
-      this.ride.until += 4
+    } else if (!this.relaxed) this.ride.until += this.rng.range(0, wait)
+    if (mood < 0.35) {
+      this.ride.until += shut
       this.hear(id, 'Oh. Were you coming?')
     }
+    if (mood > 0.7 || mood < 0.35) this.liftAt = this.t + again
   }
   // ---- everything a hand can do; the list is at the top of day.mjs ----
   act(what, value) {

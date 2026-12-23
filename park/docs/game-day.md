@@ -31,14 +31,14 @@ If a feature does not serve one of these, leave it out. Small chores (mopping, b
 | The office | after | untimed | The result, what the crew says, a write-up if you earned one. |
 | Spree | after | 90 s | On the last day of the week. Also from the menu, for the score. |
 
-A day is about 13 minutes. Every number lives in `day/day-plan.mjs`.
+A day is about 13 minutes. Every number lives in `day/day-plan.mjs`. The light follows the work: sunny from the first minute, golden in the rush, dusk when the gates shut. Cars pull in at least 8 s apart, and what asks something of you waits a moment for the last thing that did.
 
 **The week.** Five days, told by who turns up: Monday full crew, Tuesday one runner, Wednesday *you* are the runner, Thursday short-staffed, Friday everything and the spree. Monday must be complete and polished; the others are the same systems with other settings.
 
 ## An order
 
 1. **Offered.** Orders arrive on the cuff with a promise: "ready by 10:15". You choose which to put on the cart, four at most, one per tote. More orders is more reward and a worse cart. An offer waits 55 s, a flash order 24 s; then a colleague takes it, or nobody does, and either way it costs you a little.
-2. **Pick.** Each line names a land, a shelf sign (`B 3`) and a tote. E takes the pack you look at, E again puts it in the tote that is lit; 1 to 4 choose another. A tote holds 80 liters, and three big boxes ride loose on top. Nothing stops you taking the pack beside the right one, or using the wrong tote, and nothing tells you. **Scanning is optional**: it takes half a second, catches a wrong pack and lights the right tote. Skipping saves time, and the mistake comes out at the car window.
+2. **Pick.** Each line names a land, a shelf sign (`B 3`) and a tote. E takes the pack you look at, E again puts it in the tote that is lit; 1 to 4 choose another. A tote holds 80 liters, and four big boxes ride loose on top. Nothing stops you taking the pack beside the right one, or using the wrong tote, and nothing tells you. **Scanning is optional**: it takes half a second, catches a wrong pack and lights the right tote. Skipping saves time, and the mistake comes out at the car window.
 3. **Stock is a belief.** The cuff says how many the computer *thinks* are there. Sometimes the shelf is empty: look in the next bay, in stock control, offer a swap, or leave it out.
 4. **Pack and stage** at the crew bench, by temperature. Frozen things last 130 s on the cart, chilled ones 230 s: the tote sweats, then drips, then the ice pop is soup.
 5. **Handoff.** The guest pulls in. A runner takes it out, if there is one free. Otherwise it is you.
@@ -100,7 +100,7 @@ The mess stays until crew clear it. It is in the way, and it is on your bill. Bi
 
 ## Being good at it, being bad at it
 
-- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 75, a careful one around 90, a careless one around 25.
+- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 80, a careful one a little higher, a careless one near nothing. A light knock with the cart only rattles; real speed dents it and throws boxes off.
 - **What the crew thinks of you** is never shown as a number. You notice: someone holds the lift, covers a car, leaves you a doughnut. Or the lift closes in your face. They write to the cuff, sometimes ask a favor, and remember the answer.
 - **Write-ups:** a day under 50, or one big crash, is a write-up: verbal, written, final, then you are let go. A day over 80 takes one off. The fourth lets you go. Being let go ends the week, not the game: you are rehired on Monday, and what *you* know stays with you.
 - **Rewards:** seconds for Friday's spree, keys, tools, gifts from guests, and time in the park.
@@ -152,6 +152,7 @@ Everything is in `src/shift/`. A day is one more kind of shift: plain rules that
 - **Pictures ask the rules, never the other way round.** A part changes the day only through `day.act(name, value)`, `day.hit(contact)` and the methods the day documents.
 - **The device reads `day.view()`**, a plain picture of the day described in `day/view.mjs`. The rules own its shape. Need a field? Ask the day's owner.
 - **Contacts.** The driving model reports what it touched: `{what: 'person'|'shelf'|'display'|'prop'|'wall'|'cart', id, l, x, z, nx, nz, speed, at}`. `Day.hit` decides what it costs. `crash/` decides what it looks like.
+- **What falls.** `crash/breakables.mjs` lists everything that can fall, read from the park's own data, so a new shelf or display falls without code of its own. How a kind goes over is one word in `crash/how-things-fall.mjs`. Other parts may ask `kit.parts.crash`: `shake(0 to 1)`, `tumble(figure, push, {home, done})`, `bodies(l, x, z, r)` for walkers to hit, `mess()` and `tidy(id, share)` for the crew. Everything stands again, to the last number, when a day ends.
 - **Plan and scene coordinates.** Rules use park meters: x east, z north, yaw 0 looks north. Three.js uses z south: `scene z = -z`.
 - **What a hand can do** is one list: the top of `day/day.mjs`. The bot in `day/bot.mjs` plays through it with a person's inputs and a set skill, which is how the numbers are balanced.
 - **Same seed, same day.** Rules use `this.rng`, never `Math.random`. Physics is picture only: a day played without it ends the same.

@@ -218,7 +218,8 @@ export class CartAndHands {
     const busy = !!s.busy || !!s.ride
     H.visible = !s.ride
     H.position.set(bx, by - (busy && !h ? 0.12 : 0), 0)
-    this.gun.visible = !both && !(s.cart.held && !h)
+    // At work the cuff does the scanning.
+    this.gun.visible = s.options.mode !== 'day' && !both && !(s.cart.held && !h)
     this.palm.visible = h?.type === 'item'
     this.left.visible = this.right.visible = !!both
     const aim = scanning ? 0.018 : 0
