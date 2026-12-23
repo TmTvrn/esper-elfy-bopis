@@ -2,6 +2,7 @@
 import {PLAN} from './day-plan.mjs'
 import {ready} from './day-orders.mjs'
 import {DayHands} from './day-hands.mjs'
+import {nextTidy} from './day-tidy.mjs'
 
 export class DayNext extends DayHands {
   /** {text, verb, where, at: {l, x, y, z, stand}} or {text, idle} */
@@ -10,6 +11,7 @@ export class DayNext extends DayHands {
     if (!this.clocked) return {text: 'Clock in', verb: 'Clock in', where: 'Crew hall', reach: 2.9, at: {...this.site, y: 1.45}}
     if (this.choice) return {text: this.choice.title, choose: true}
     if (this.hand?.type === 'order') return this.nextWithBags()
+    if (this.hand?.leftover) return nextTidy(this)
     if (this.hand?.type === 'item')
       return this.cartNear
         ? {text: `Put it in tote ${this.lit + 1}`, verb: 'Put it in', at: this.spot(this.me)}
@@ -22,7 +24,7 @@ export class DayNext extends DayHands {
     if (!this.trip.length)
       return this.offers.length
         ? {text: 'Take an order on your cuff', idle: true, offer: this.offers[0].no}
-        : {text: 'All caught up. Look around', idle: true}
+        : nextTidy(this) || {text: 'All caught up. Look around', idle: true}
     if (!cart.held && !this.cartNear) return {text: 'Go back to your cart', verb: 'Take the cart', at: this.cartSpot()}
     if (!cart.held) return {text: 'Take the cart', verb: 'Take the cart', at: this.cartSpot()}
     const line = this.nextStop()

@@ -32,6 +32,7 @@ export function createFloors(world) {
               const c = g.cell(x, z)
               if (c >= 0 && inside(b, x, z, CELL * 0.8)) open[c] = 1
             }
+          for (const c of b.over || []) open[c] = 1
         }
         q = cleared[l] = {n, from: list, of: g, grid: Object.create(g, {open: {value: open}})}
       }
@@ -40,7 +41,15 @@ export function createFloors(world) {
     /** The thing that stands at a point, if it is one of those that can fall. */
     thing(l, x, z) {
       const near = world.breakables?.near?.(l, x, z, 0.16) || (world.breakables || []).filter(b => b.l === l && inside(b, x, z, 0.16))
-      return near.filter(b => !b.down).sort((a, b) => a.w * a.d - b.w * b.d)[0] || null
+      const own = near.filter(b => !b.down).sort((a, b) => a.w * a.d - b.w * b.d)[0]
+      if (own || !world.breakables?.ownerAt) return own || null
+      // the drawn thing may stand out from its plan: then its cells know whose they are
+      for (const dx of [0, -CELL, CELL])
+        for (const dz of [0, -CELL, CELL]) {
+          const b = world.breakables.ownerAt(l, x + dx, z + dz)
+          if (b && !b.down) return b
+        }
+      return null
     },
   }
   return floors

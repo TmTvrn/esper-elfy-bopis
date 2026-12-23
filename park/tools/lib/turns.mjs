@@ -3,8 +3,9 @@
 import {mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-const KINDS = {park: {most: 2, needs: 7000}, lab: {most: 2, needs: 900}},
-  STALE = 40e3 // a turn whose holder has not been heard of for this long is over
+const KINDS = {park: {most: 1, needs: 7000}, lab: {most: 2, needs: 900}},
+  STALE = 40e3, // a turn whose holder has not been heard of for this long is over
+  LONGEST = 12 * 60e3 // a visit that takes longer hangs, or wants too much at once
 const freeMB = () => {
   try {
     return +/MemAvailable:\s+(\d+)/.exec(readFileSync('/proc/meminfo', 'utf8'))[1] / 1024
@@ -18,7 +19,8 @@ export async function takeTurn(kind) {
     dir = join(tmpdir(), 'browser-turns-' + kind),
     line = join(dir, 'line'),
     now = join(dir, 'now'),
-    me = `${String(Date.now()).padStart(15, '0')}-${process.pid}`
+    // TURN_FIRST=1 goes to the head of the line: for a fault that holds everybody up
+    me = `${String(process.env.TURN_FIRST ? 1 : Date.now()).padStart(15, '0')}-${process.pid}`
   mkdirSync(line, {recursive: true})
   mkdirSync(now, {recursive: true})
   const live = d =>
@@ -46,7 +48,12 @@ export async function takeTurn(kind) {
     }
     await new Promise(done => setTimeout(done, 500))
   }
+  const limit = setTimeout(() => {
+    console.error('This visit took more than 12 minutes and is stopped. Split it, and give every wait a limit.')
+    process.kill(process.pid, 'SIGTERM')
+  }, LONGEST)
   const end = () => {
+    clearTimeout(limit)
     clearInterval(beat)
     rmSync(place, {force: true})
   }

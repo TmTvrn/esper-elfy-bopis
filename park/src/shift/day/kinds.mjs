@@ -28,7 +28,7 @@ export const KINDS = {
   swapped: 'swapped', // {order, with} the guest did not notice, and drives off with somebody else's things
   runner: 'runner', // {who, order, state: 'out'|'back'|'called'}
   sorry: 'sorry', // {order, left} "five more minutes" was sent
-  handed: 'handed', // {order, by, onTime, mood: 0..3, wrong: [{key, name, why: 'wrong'|'short'|'extra'|'melted', got?}], tip} by: 'you' or who
+  handed: 'handed', // {order, by, onTime, mood: 0..3, wrong: [{key, name, why: 'wrong'|'short'|'extra'|'melted', got?}], dented: [{key, name, refused}], tip} by: 'you' or who
   lost: 'lost', // {order, why: 'left'|'late'|'refused'}
   gift: 'gift', // {from, id, name}
   // moving
@@ -40,6 +40,7 @@ export const KINDS = {
   bell: 'bell', // {}
   // trouble
   hit: 'hit', // {contact, force: 'brush'|'knock'|'crash', power, bill, falls: [ids that come down], rattles}
+  dented: 'dented', // {key, line, order} a hard hit or a fall squared a corner of something on the cart
   dropped: 'dropped', // {key, line, l, x, z} something fell off the cart
   damage: 'damage', // {part: 'front'|'left'|'right'|'wheel', level: 0..1}
   incident: 'incident', // {id, who: crew id or null, name, x, z, bill} the ambulance is on its way and a form is waiting

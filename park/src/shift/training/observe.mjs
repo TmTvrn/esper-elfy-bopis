@@ -38,7 +38,7 @@ export function createObserver() {
         near,
         far,
         bumped: bumped > 0,
-        ready: v.orders.some(o => o.state === 'carted' && !o.lines.some(open)),
+        ready: v.orders.some(o => o.state === 'carted' && !o.lines.some(l => open(l) || l.state === 'dented')),
         coming: coming > 0,
         waiting: v.orders.some(o => o.car && o.car.who === 'you'),
       }
