@@ -22,8 +22,8 @@ const CSS = `
 .cl-brief p{margin:0}
 .cl-carts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0}
 .cl-carts .dw-button{padding:6px 4px;min-width:0;font-size:13px;justify-content:center}
-.cl-carts .dw-button[aria-pressed=true]{outline:3px solid #ffb02e;outline-offset:-1px}
-.cl-note{font-size:13px;min-height:18px;opacity:.8;margin:0 0 6px}
+.cl-carts .dw-button[aria-pressed=true]{border-radius:999px;box-shadow:0 0 0 3px #ffb02e,0 0 14px #ffb02e99}
+.cl-cartnote{font-size:13px;min-height:18px;opacity:.8;margin:0 0 6px}
 .cl-roster .dw-button.action{width:100%;justify-content:center}
 @media(max-width:700px){.dew .cl-roster{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none;max-height:62vh}}
 `
@@ -112,7 +112,7 @@ export function createClockIn({kit, crew}) {
         staff.filter(s => !s.here).map(s => s.id),
       )
     let cart = 0
-    const note = make('p', 'cl-note', CARTS[0].note),
+    const note = make('p', 'cl-cartnote', CARTS[0].note),
       carts = CARTS.map((c, i) =>
         button({
           label: c.name,
