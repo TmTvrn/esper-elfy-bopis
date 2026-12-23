@@ -1,9 +1,8 @@
 // Freight Basin: buoys, the pod skiffs and their pilots.
-import {WY,put,CREAM,beam,CORAL,AMB,MINT,SUN,fire,polar,BLUE,GOLD,turn,INK,BRONZE,PLUM,mesh,TIM,tint,box,jewel,TEAL,band,sculptTube} from './freight-basin-kit.mjs'
+import {WY,put,CREAM,beam,CORAL,AMB,MINT,SUN,fire,polar,BLUE,GOLD,turn,INK,BRONZE,PLUM,mesh,TIM,tint,box,jewel,TEAL,band,sculptTube,cleat} from './freight-basin-kit.mjs'
 import {tau,cos,sin} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {wake} from './freight-basin-water.mjs'
-import {cleat} from './freight-basin-fittings.mjs'
 
 // ---------------------------------------------------------------- buoys, skiffs, office
 export function buoy(x,z,col,y=WY){

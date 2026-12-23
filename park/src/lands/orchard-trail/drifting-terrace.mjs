@@ -10,8 +10,8 @@ import {buildTerraceCharacters} from './terrace-characters.mjs'
 import {buildTerracePoolsAndTree} from './terrace-pools-and-tree.mjs'
 import {cladTerraceTiles} from './terrace-tiles-cladding.mjs'
 import {buildTerraceStonework} from './terrace-stonework.mjs'
-import {buildDockFieldCarts} from '../../outdoors/dock-field-carts.mjs'
-import {buildPlatformEdges} from '../../outdoors/platform-edges.mjs'
+import {buildDockFieldCarts} from '../../props/dock-field-carts.mjs'
+import {buildPlatformEdges} from '../../props/platform-edges.mjs'
 
 export default function buildDriftingTerrace(){
  const {put,box,beam,tube,sign,group}=ctx

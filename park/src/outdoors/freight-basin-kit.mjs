@@ -143,3 +143,9 @@ export function slab(axis,a0,a1,c,w,y0,y1,th,col){
  const len=Math.hypot(a1-a0,y1-y0), ang=Math.atan2(y1-y0,a1-a0), m=(a0+a1)/2, my=(y0+y1)/2-th/2*Math.cos(ang)
  if(axis==='z')box(c,my,m,w,th,len,col,ang,0,0);else box(m,my,c,len,th,w,col,0,0,ang)
 }
+
+export function cleat(x,y,z,ry=0){ // compact marine horn cleat seated flush on deck
+ box(x,y+.02,z,.24,.04,.14,'#2b3048',0,ry)
+ box(x,y+.065,z,.14,.06,.08,'#3b3358',0,ry)
+ box(x,y+.105,z,.40,.045,.09,AMB,0,ry)
+}

@@ -1,6 +1,6 @@
 // Freight Basin: the stone and timber quay.
-import {wall,piles,bollard,cleat,pallet,rope,crane,lamp,planter} from './freight-basin-fittings.mjs'
-import {Z0,X0,X1,pad,BW,QY,TIM,R,box,slab,CORAL,Z1,BD,beam,put,AMB,CREAM,H,MINT,ring,WY,ST,DIP,sign} from './freight-basin-kit.mjs'
+import {wall,piles,bollard,pallet,rope,crane,lamp,planter} from './freight-basin-fittings.mjs'
+import {Z0,X0,X1,pad,BW,QY,TIM,R,box,slab,CORAL,Z1,BD,beam,put,AMB,CREAM,H,MINT,ring,WY,ST,DIP,sign,cleat} from './freight-basin-kit.mjs'
 import {quayTimber} from './painted-finishes.mjs'
 
 export function quay(){

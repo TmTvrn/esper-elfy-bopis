@@ -45,11 +45,6 @@ export function bollard(x,z,col=CORAL){
  put('post',x,QY+.3,z,.26,.6,.26,'#3b3358');put('post',x,QY+.62,z,.38,.12,.38,col)
  put('dome',x,QY+.66,z,.3,.2,.3,col)
 }
-export function cleat(x,y,z,ry=0){ // compact marine horn cleat seated flush on deck
- box(x,y+.02,z,.24,.04,.14,'#2b3048',0,ry)
- box(x,y+.065,z,.14,.06,.08,'#3b3358',0,ry)
- box(x,y+.105,z,.40,.045,.09,AMB,0,ry)
-}
 export function rope(x,z,r=.5,c=CREAM){ // a coil of mooring line on the deck
  for(let i=0;i<3;i++)put('band',x,QY+.04+i*.045,z,r-i*.04,r-i*.04,3.4,c,Math.PI/2)
 }

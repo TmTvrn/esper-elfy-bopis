@@ -1,6 +1,7 @@
 // A dark safety band with warm studs along the track side of each station platform (the rail station draws its own).
 import {ctx} from '../core/scene-context.mjs'
-import {AMBER} from '../lands/orchard-trail/terrace-palette.mjs'
+
+const AMBER='#ffb845'
 
 export function buildPlatformEdges({put}){
  // 0. TRAIN PLATFORM EDGES. The three station pads are tan and so are the car roofs and flanks, and nothing marks the
