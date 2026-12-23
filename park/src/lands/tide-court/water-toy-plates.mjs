@@ -5,8 +5,8 @@ import {tau,cos,sin} from '../../core/scene-context.mjs'
 import {roundedRectPath} from '../../core/canvas.mjs'
 
 // ---- canvas plates ------------------------------------------------------------------------------------------------
-export const mats=new Map()
-export const imgLoader=new T.TextureLoader()
+const mats=new Map()
+const imgLoader=new T.TextureLoader()
 export function canvasMat(key,cw,ch,draw,alpha=true){
  if(typeof draw==='string'&&!mats.has(key)){                 // preview: a flat image print instead of the drawn plate
   const t=imgLoader.load(draw,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
@@ -20,10 +20,10 @@ export function canvasMat(key,cw,ch,draw,alpha=true){
  }
  return mats.get(key)
 }
-export const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
-export const BLACK='"Arial Black","Trebuchet MS",Verdana,sans-serif'
+const FONT='"Arial Rounded MT Bold","Trebuchet MS",Verdana,sans-serif'
+const BLACK='"Arial Black","Trebuchet MS",Verdana,sans-serif'
 // Alien droplet: a rounded drop with one big slit-pupil eye. Replaces the three ace-of-spades marks.
-export function drop(a,cx,cy,r,c,tilt=0){
+function drop(a,cx,cy,r,c,tilt=0){
  a.save();a.translate(cx,cy);a.rotate(tilt)
  a.beginPath();a.moveTo(0,-r*1.55);a.bezierCurveTo(r*.5,-r*.8,r*1.05,-r*.35,r*1.0,r*.35);a.bezierCurveTo(r*.95,r*1.0,r*.5,r*1.25,0,r*1.25)
  a.bezierCurveTo(-r*.5,r*1.25,-r*.95,r*1.0,-r,r*.35);a.bezierCurveTo(-r*1.05,-r*.35,-r*.5,-r*.8,0,-r*1.55);a.closePath()

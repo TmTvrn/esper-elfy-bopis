@@ -5,7 +5,7 @@ import {mix,PI,cos,sin} from '../core/prop-kit.mjs'
 
 // ---------- part 2: crew tools and stock flow
 // guest hover cart: nose south, handle north. lite leaves off the small parts for the nested row.
-export function hoverCart(b,lite){
+function hoverCart(b,lite){
  // skirted hover pods under a Y-shaped spine, no wheels
  for(const [x,z] of[[-.23,-.3],[.23,-.3],[-.25,.34],[.25,.34]]){
   b.lathe(lite?[[.07,.075],[.11,.095],[.03,.165]]:[[.07,.075],[.11,.095],[.085,.14],[.03,.165]],x,0,z,{c:BLUE,n:lite?6:10})
@@ -253,9 +253,9 @@ export const TOOLS={
   for(const x of[-.06,.06]){fan(b,[[-.035,-.04],[.035,-.04],[.035,.04],[-.035,.04]],x,1.54,-.02,'#3a3050');for(const y of[-.035,0,.035])face(b,.05,.012,x,1.54+y,-.022,'#ffd24a',{glow:true})}}
 }
 // wrapped film shell and its top edge
-export function wrap(b,w,d,y0,h){b.box(w,h,d,0,y0+h/2,0,{c:'#cfeaff',glass:true});rimRect(b,w,d,0,y0+h,0,.009,'#dff3ff',3)
+function wrap(b,w,d,y0,h){b.box(w,h,d,0,y0+h/2,0,{c:'#cfeaff',glass:true});rimRect(b,w,d,0,y0+h,0,.009,'#dff3ff',3)
  for(const s of[-1,1])b.tri([s*w*.42,y0+h*.1,-d/2-.003],[s*w*.34,y0+h*.1,-d/2-.003],[s*w*.2,y0+h*.92,-d/2-.003],{c:WHITE,glass:true})}
-export function pallet(b){
+function pallet(b){
  for(const x of[-.53,0,.53])for(const z of[-.43,0,.43])chamferBox(b,.13,.075,.12,x,.062,z,WOOD2,{r:.01})
  for(const z of[-.43,0,.43])chamferBox(b,1.2,.025,.12,0,.0125,z,WOOD,{r:.006})
  for(const x of[-.53,0,.53])box(b,.13,.022,1.0,x,.11,0,WOOD2)
