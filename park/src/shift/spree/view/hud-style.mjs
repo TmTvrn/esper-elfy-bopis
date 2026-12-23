@@ -11,11 +11,11 @@ body:has(.spr,.spc) #shift>:is(.hand,.do,.side,.dot,.toasts,.ride),body:has(.spr
 .spr .spr-bank{position:absolute;left:calc(16*var(--u));top:calc(14*var(--u));width:calc(250*var(--u));padding:calc(14*var(--u)) calc(22*var(--u))}
 .spr-bank .line{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .spr-bank .line .dw-num{font-size:calc(32*var(--t))}
-.spr-bank span{font-size:calc(15*var(--t))}
+.spr-bank .line>span:first-child{font-size:calc(15*var(--t))}
 .spr-bank .dw-meter{margin-top:calc(8*var(--u))}
 .spr-bank .dw-meter u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.6}
 .spr-note{margin-top:calc(6*var(--u));font-size:calc(14*var(--t));min-height:1.25em}
-.spr .spr-list{position:absolute;right:calc(16*var(--u));top:calc(14*var(--u));padding:calc(10*var(--u)) calc(18*var(--u));min-width:calc(200*var(--u));max-width:calc(280*var(--u))}
+.spr .spr-list{position:absolute;right:calc(16*var(--u));top:calc(14*var(--u));padding:calc(12*var(--u)) calc(30*var(--u)) calc(14*var(--u)) calc(20*var(--u));min-width:calc(210*var(--u));max-width:calc(310*var(--u))}
 .spr-list li{display:flex;align-items:center;gap:calc(8*var(--u));margin:calc(2*var(--u)) 0;font-size:calc(16*var(--t))}
 .spr-list .dw-toy{width:calc(34*var(--u));height:calc(34*var(--u))}
 .spr-list small{display:block}

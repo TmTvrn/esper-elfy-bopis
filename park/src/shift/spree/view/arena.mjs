@@ -122,7 +122,7 @@ export function createArena({scene, world, gate, still}) {
   }
   const wide = sides[-1] + sides[1],
     mid = (sides[1] - sides[-1]) / 2,
-    curve = new T.QuadraticBezierCurve3(new T.Vector3(-sides[-1], 2.25, 0), new T.Vector3(mid, 3.45, 0), new T.Vector3(sides[1], 2.55, 0))
+    curve = new T.QuadraticBezierCurve3(new T.Vector3(-sides[-1], 2.25, 0), new T.Vector3(mid, 2.85, 0), new T.Vector3(sides[1], 2.25, 0))
   arch.add(new T.Mesh(new T.TubeGeometry(curve, 30, 0.07, 10), mat('#2f8f9d', {metalness: 0.3, roughness: 0.3})))
   for (let i = 1; i < 14; i++) {
     const b = new T.Mesh(new T.SphereGeometry(0.055, 10, 8), bulb.clone())
@@ -132,9 +132,9 @@ export function createArena({scene, world, gate, still}) {
     arch.add(b)
   }
   const sign = plate('SHOPPING SPREE', Math.min(2.4, wide - 0.4), 0.38, {bg: '#142a4a', fg: '#fff6dc', px: 768, size: 0.66})
-  sign.position.set(mid, 2.93, 0.08)
+  sign.position.set(mid, 2.58, 0.08)
   const back = plate('WELCOME BACK', Math.min(2.4, wide - 0.4), 0.38, {bg: '#142a4a', fg: '#9df3dc', px: 768, size: 0.66})
-  back.position.set(mid, 2.93, -0.08)
+  back.position.set(mid, 2.58, -0.08)
   back.rotation.y = Math.PI
   arch.add(sign, back)
 

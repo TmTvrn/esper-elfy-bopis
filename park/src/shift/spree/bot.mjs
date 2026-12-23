@@ -82,6 +82,14 @@ export function createSpreeBot(spree, skill = 'ace', seed = spree.options.seed) 
     if (Math.hypot(target.stand[0] - me.x, target.stand[1] - me.z) < 1.2) p = target.stand
     return p
   }
+  /** On the rolling cart: look further ahead the faster it goes, and brake for bends and for the end. */
+  function steerRide(left) {
+    const v = me.ride.speed,
+      p = path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > 1 + v * 0.22) || target.stand,
+      by = turn(me.ride.way, Math.atan2(p[0] - me.x, p[1] - me.z)),
+      most = Math.min(Math.sqrt(Math.max(0, left - 0.9) * 12), 8 - 6 * Math.min(1, Math.abs(by) * 1.1))
+    return {x: Math.max(-1, Math.min(1, by * 3)), z: v > most ? -1 : 1, yaw: me.yaw, pitch: -0.1, run: most > 4.5}
+  }
   const facing = (x, z, dt) => {
     const d = turn(me.yaw, Math.atan2(x - me.x, z - me.z))
     return me.yaw + Math.sign(d) * Math.min(Math.abs(d), K.turnRate * dt)
@@ -113,7 +121,7 @@ export function createSpreeBot(spree, skill = 'ace', seed = spree.options.seed) 
         }
         // Waiting at the gate for the horn when there is no time to go out again.
         if (spree.inGate() && spree.left < 8) return idle
-      } else if (near < 0.55 || (near < 1.3 && still > 0.3)) {
+      } else if (!me.ride?.on && (near < 0.55 || (near < 1.3 && still > 0.3))) {
         const yaw = facing(target.x, target.z, dt),
           pitch = Math.atan2(target.y - me.y - SPREE.eye, Math.hypot(target.x - me.x, target.z - me.z))
         if (Math.abs(turn(yaw, Math.atan2(target.x - me.x, target.z - me.z))) < 0.3) {
@@ -146,6 +154,7 @@ export function createSpreeBot(spree, skill = 'ace', seed = spree.options.seed) 
       const moved = Math.hypot(me.x - last.x, me.z - last.z)
       last = {x: me.x, z: me.z}
       still = moved < dt * 0.4 ? still + dt : Math.max(0, still - dt * 0.5)
+      if (me.ride?.on) return steerRide(near)
       if (still > 1.4 && near >= 1.3) {
         back = 0.4
         if (!target.home) target.done = true
@@ -157,7 +166,7 @@ export function createSpreeBot(spree, skill = 'ace', seed = spree.options.seed) 
       return {
         x: Math.sin(off) * slow,
         z: Math.max(0.15, Math.cos(off)) * slow,
-        run: K.run && near > 3 && Math.abs(off) < 0.5,
+        run: K.run && near > 5 && Math.abs(off) < 0.25,
         yaw,
         pitch: -0.1,
       }
