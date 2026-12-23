@@ -43,6 +43,8 @@ export function createThumbs({input, settings, still}) {
     for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, up)
     root.append(b)
   }
+  const wear = () => dress(root, settings, still)
+  wear()
   document.body.append(root)
   return {
     /** The right button kicks off on foot and drifts while riding. */
@@ -53,7 +55,7 @@ export function createThumbs({input, settings, still}) {
       buttons.run.dataset.now = now
       buttons.run.textContent = input.label(now, 'touch')
     },
-    wear: () => dress(root, settings, still),
+    wear,
     remove: () => root.remove(),
   }
 }
