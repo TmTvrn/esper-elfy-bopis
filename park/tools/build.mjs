@@ -6,6 +6,7 @@ import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {resolve, extname} from 'node:path'
 import {createHash} from 'node:crypto'
 import {MODULES, PARK, threeAlias} from './lib/paths.mjs'
+import {enginePack} from './lib/engine-pack.mjs'
 const at = process.argv.indexOf('--web'),
   web = at > 0 && resolve(process.argv[at + 1] || 'web')
 const read = p => readFileSync(resolve(PARK, p), 'utf8')
@@ -28,13 +29,16 @@ const result = await build({
   configFile: false,
   publicDir: false,
   logLevel: 'warn',
-  plugins: web ? [beside] : [],
+  plugins: web ? [enginePack(), beside] : [enginePack()],
   resolve: {alias: threeAlias},
   build: {write: false, lib: {entry: resolve(PARK, 'src/main.mjs'), formats: [web ? 'es' : 'iife'], name: 'SixthBerth'}},
 })
 const [{code}, ...rest] = [result].flat().flatMap(b => b.output)
 if (rest.length) throw Error('Expected a single offline bundle')
-const page = read('index.html').replace('/*license*/', () => read(resolve(MODULES, 'three/LICENSE')))
+// A page comment may not hold two hyphens in a row.
+const licenses = ['three/LICENSE', '@dimforge/rapier3d-compat/LICENSE'].map(f => read(resolve(MODULES, f)).replace(/--+/g, '-')),
+  names = ['three.js', 'Rapier physics engine, Copyright Dimforge (https://rapier.rs), Apache License 2.0']
+const page = read('index.html').replace('/*license*/', () => licenses.map((text, i) => `${names[i]}\n\n${text}`).join('\n\n'))
 if (web) {
   mkdirSync(resolve(web, 'art'), {recursive: true})
   writeFileSync(resolve(web, 'viewer.js'), code)
