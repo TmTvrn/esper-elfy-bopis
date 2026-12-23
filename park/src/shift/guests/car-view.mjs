@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {buildVehicle} from './vehicles.mjs'
 import {stepCar} from './car-motion.mjs'
-import {oneMesh} from './one-mesh.mjs'
+import {oneDraw, oneMaterial} from './one-draw.mjs'
 
 const lamp = color => new T.MeshBasicMaterial({color, toneMapped: false, fog: false})
 const LAMPS = {head: lamp('#fff3c4'), tail: lamp('#8c1f36'), stop: lamp('#ff3355'), amber: lamp('#ffb02e'), off: lamp('#5a3a1a')}
@@ -103,6 +103,8 @@ export function createDust(parent, n = 36) {
   }
 }
 
+const coat = oneMaterial({roughness: 0.36, metalness: 0.12})
+
 /** model: a car from car-motion.mjs. floor: the height of the bay's level. */
 export function createCarView(parent, model, {kind, color, lot, pick, floor = 0, still = false}) {
   const v = buildVehicle(kind, color, lot, pick),
@@ -113,26 +115,17 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
   v.group.remove(v.body)
   ride.add(v.body)
   v.group.add(ride)
-  // one mesh a set of lamps: head, tail, and the blinkers of each side
-  const own = []
-  const lamps = (list, mat, size) => {
-    const g = new T.Group()
-    for (const [x, y, f] of list) {
+  const lamps = (list, mat, size) =>
+    list.map(([x, y, f]) => {
       const m = new T.Mesh(dot, mat)
       m.position.set(x, y, f)
       m.scale.set(size, size * 0.72, size * 0.55)
-      g.add(m)
-    }
-    oneMesh(g, own)
-    ride.add(g)
-    return g.children[0]
-  }
+      ride.add(m)
+      return m
+    })
   lamps(v.head, LAMPS.head, 0.13)
   const tails = lamps(v.tail, LAMPS.tail, 0.12),
-    blinks = [-1, 1].map(side => {
-      const list = v.blink.filter(p => Math.sign(p[0]) === side)
-      return lamps(list, LAMPS.off, 0.085)
-    })
+    blinks = lamps(v.blink, LAMPS.off, 0.085)
   const paint = floorPaint(),
     under = new T.Mesh(new T.CircleGeometry(0.5, 24).rotateX(-Math.PI / 2), paint.shadow),
     light = new T.Mesh(new T.PlaneGeometry(2.6, 4.5).rotateX(-Math.PI / 2), paint.beam)
@@ -147,6 +140,7 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
     root.add(pool)
   }
   parent.add(root)
+  const one = oneDraw(root, coat, 6)
   let t = model.id * 1.7,
     dustIn = 0,
     lampsOn = 1
@@ -186,8 +180,8 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
       // indicators: the side that turns. In reduced motion they stay lit and do not flash.
       const on = still || t % 0.8 < 0.45
       // The body faces +z, so its own left is +x.
-      blinks.forEach((m, i) => (m.material = on && model.blink === (i ? -1 : 1) ? LAMPS.amber : LAMPS.off))
-      tails.material = model.brakes ? LAMPS.stop : LAMPS.tail
+      blinks.forEach((m, i) => (m.material = on && model.blink === (v.blink[i][0] > 0 ? -1 : 1) ? LAMPS.amber : LAMPS.off))
+      for (const m of tails) m.material = model.brakes ? LAMPS.stop : LAMPS.tail
       lampsOn += ((model.stage === 'parked' && model.parkedFor > 1.5 ? 0 : 1) - lampsOn) * Math.min(1, dt * 6)
       light.visible = lampsOn > 0.05
       light.scale.set(lampsOn, 1, lampsOn)
@@ -212,7 +206,7 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
     },
     free() {
       root.removeFromParent()
-      for (const g of own) g.dispose()
+      one.free()
       under.geometry.dispose()
       pool?.geometry.dispose()
       light.geometry.dispose()
