@@ -17,6 +17,7 @@ export function cutFaces(mesh, list, into, clip) {
     m = new T.Matrix4().multiplyMatrices(into, mesh.matrixWorld),
     out = []
   n3.getNormalMatrix(m)
+  if (!clip) return whole(names, attrs, ix, list, m)
   const corner = i => {
     const row = new Float32Array(size)
     let k = 0
@@ -46,7 +47,7 @@ export function cutFaces(mesh, list, into, clip) {
   }
   for (const t of list) {
     let poly = [0, 1, 2].map(k => corner(ix ? ix.getX(3 * t + k) : 3 * t + k))
-    if (clip) poly = side(side(poly, 1, clip[0]), -1, clip[1])
+    poly = side(side(poly, 1, clip[0]), -1, clip[1])
     for (let i = 2; i < poly.length; i++) out.push(poly[0], poly[i - 1], poly[i])
   }
   if (!out.length) return null
@@ -60,6 +61,29 @@ export function cutFaces(mesh, list, into, clip) {
     })
     cut.setAttribute(name, new T.BufferAttribute(array, w))
     k += w
+  })
+  cut.computeBoundingBox()
+  cut.computeBoundingSphere()
+  return cut
+}
+
+/** The same with nothing to clip: straight from one array into the other, for models of ten thousand triangles. */
+function whole(names, attrs, ix, list, m) {
+  if (!list.length) return null
+  const cut = new T.BufferGeometry()
+  names.forEach((name, a) => {
+    const q = attrs[a],
+      w = q.itemSize,
+      array = new Float32Array(list.length * 3 * w)
+    let o = 0
+    for (const t of list)
+      for (let k = 0; k < 3; k++, o += w) {
+        const i = ix ? ix.getX(3 * t + k) : 3 * t + k
+        if (name === 'position') v.fromBufferAttribute(q, i).applyMatrix4(m).toArray(array, o)
+        else if (name === 'normal') v.fromBufferAttribute(q, i).applyMatrix3(n3).normalize().toArray(array, o)
+        else for (let c = 0; c < w; c++) array[o + c] = q.getComponent(i, c)
+      }
+    cut.setAttribute(name, new T.BufferAttribute(array, w))
   })
   cut.computeBoundingBox()
   cut.computeBoundingSphere()
@@ -132,8 +156,11 @@ export function together(boxes, slack = 0) {
 }
 
 const split = new Map()
-/** One model as its separate solids: [{geometry, box}], each about its own middle. What sticks deep into another stays with it. */
-export function solids(geometry, most = 16) {
+/**
+ * One model as its separate solids: [{geometry, at, size, box}], at most `most`. What sticks deep into another stays with it.
+ * Shared models are remembered and each solid lies about its own middle; with `shared` off they stay where they are.
+ */
+export function solids(geometry, most = 16, shared = true) {
   if (split.has(geometry)) return split.get(geometry)
   const pos = geometry.attributes.position,
     ix = geometry.index,
@@ -176,19 +203,22 @@ export function solids(geometry, most = 16) {
       home =
         main.find(q => q.box.containsPoint(c)) ||
         (main.length >= most ? main.reduce((a, q) => (near(q.box, c) < near(a.box, c) ? q : a)) : null)
-    if (home) home.list.push(...p.list)
-    else main.push(p)
+    if (home) {
+      home.list.push(...p.list)
+      home.box.union(p.box)
+    } else main.push(p)
   }
   const mesh = {geometry, matrixWorld: new T.Matrix4()}
   const out = main.map(p => {
     const c = p.box.getCenter(new T.Vector3())
     return {
-      geometry: cutFaces(mesh, p.list, new T.Matrix4().makeTranslation(-c.x, -c.y, -c.z)),
+      geometry: cutFaces(mesh, p.list, shared ? new T.Matrix4().makeTranslation(-c.x, -c.y, -c.z) : new T.Matrix4()),
+      box: p.box,
       at: c,
       size: p.box.getSize(new T.Vector3()),
     }
   })
-  split.set(geometry, out)
+  if (shared) split.set(geometry, out)
   return out
 }
 const volume = b => (b.max.x - b.min.x + 0.01) * (b.max.y - b.min.y + 0.01) * (b.max.z - b.min.z + 0.01)
