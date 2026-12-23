@@ -14,22 +14,22 @@ export function createScore() {
     why = '',
     gaze = 0,
     hide = 0
-  const words = d => [make('b', '', (d > 0 ? '+' : '\u2212') + Math.abs(d)), why && make('span', '', why)].filter(Boolean)
+  const words = (d, why) => [make('b', '', (d > 0 ? '+' : '\u2212') + Math.abs(d)), ...(why ? [make('span', '', why)] : [])]
   const tone = (e, d) => {
     e.classList.toggle('t-good', d > 0)
     e.classList.toggle('t-alarm', d < 0)
   }
-  function tell(d) {
-    note.replaceChildren(note.querySelector('.dw-skin'), ...words(d))
+  function tell(d, why) {
+    note.replaceChildren(note.querySelector('.dw-skin'), ...words(d, why))
     tone(note, d)
     note.classList.add('on')
     hide = STAY
   }
   /** The drop that carries the news from the middle of the picture to the number. */
-  function swim(d) {
+  function swim(d, why) {
     const root = el.closest('.dw-glance'),
-      drop = make('div', 'news', words(d))
-    if (!root) return tell(d)
+      drop = make('div', 'news', words(d, why))
+    if (!root) return tell(d, why)
     dress(drop, {shape: 'pod', lift: 2})
     tone(drop, d)
     root.append(drop)
@@ -46,7 +46,7 @@ export function createScore() {
       {duration: 1300, fill: 'forwards'},
     ).onfinish = () => {
       drop.remove()
-      tell(d)
+      tell(d, why)
     }
   }
   return {
@@ -59,7 +59,7 @@ export function createScore() {
         const d = s - was
         face.set(s)
         face.start(d < 0 ? 'hurt' : 'joy')
-        v.drive.speed > FAST || calm() || document.hidden ? tell(d) : swim(d)
+        v.drive.speed > FAST || calm() || document.hidden ? tell(d, why) : swim(d, why)
       }
       was = s
       why = ''
