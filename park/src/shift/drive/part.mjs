@@ -58,7 +58,7 @@ export function createDrivePart(kit) {
       })
     }
     // Sparks jump off the line to both sides, more of them and warmer as the charge climbs. In a drift they fly to the outside.
-    due += r.on && r.onLine && r.speed > 3 ? dt * (10 + 55 * r.charge + (r.side ? 30 : 0)) * (kit.still ? 0.3 : 1) : 0
+    due += r.on && r.onLine && r.speed > 3 ? dt * (16 + 100 * r.charge + (r.side ? 60 : 0)) * (kit.still ? 0.3 : 1) : 0
     if (due < 1) return
     const n = Math.min(8, Math.floor(due)),
       s = Math.sin(p.heading),
@@ -67,20 +67,20 @@ export function createDrivePart(kit) {
     for (let i = 0; i < n; i++) {
       const out = r.side ? -r.side : flip,
         [x, z] = spot(p, [w.brush[0] * out, w.brush[1] - 0.2 * (i % 3)]),
-        side = out * (0.7 + 0.7 * r.charge),
-        on = r.speed * 0.86
+        side = out * (0.6 + 1.1 * r.charge * (1 + (i % 2))),
+        on = r.speed * (0.96 + 0.05 * (i % 3))
       flip = -flip
       marks.spark(
         x,
-        y + 0.05,
+        y + 0.3,
         z,
         Math.sin(r.way) * on + c * side,
-        3.7 + r.charge,
+        3 + r.charge,
         -(Math.cos(r.way) * on - s * side),
         1,
         CHARGE_COLORS[r.tier || 1],
         t,
-        0.026 + 0.007 * r.tier,
+        0.013 + 0.003 * r.tier,
       )
     }
   }
