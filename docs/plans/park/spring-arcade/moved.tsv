@@ -335,7 +335,7 @@ docs/plans/park/spring-arcade/park/crew-yard.mjs	park/src/crew/dock/waste-yard.m
 docs/plans/park/spring-arcade/park/dusk.mjs	park/src/motion/after-dark.mjs
 docs/plans/park/spring-arcade/park/falls.mjs	park/src/building/spring-surrounds.mjs
 docs/plans/park/spring-arcade/park/fast.mjs	park/src/render/fast-picture.mjs
-docs/plans/park/spring-arcade/park/figures-bake.mjs	park/tools/bake-figures.mjs
+docs/plans/park/spring-arcade/park/figures-bake.mjs	park/tools/bakes/figure-thinner.mjs
 docs/plans/park/spring-arcade/park/figures.bin.mjs	park/assets/figures.bin.mjs
 docs/plans/park/spring-arcade/park/figures.mjs	park/src/people/figure-stands.mjs
 docs/plans/park/spring-arcade/park/figures.sizes.json	park/data/figure-sizes.json
@@ -346,7 +346,7 @@ docs/plans/park/spring-arcade/park/fill-skip.json	park/data/shelf-fill-skip.json
 docs/plans/park/spring-arcade/park/fill-skip.mjs	park/tools/bakes/shelf-fill-skip.mjs
 docs/plans/park/spring-arcade/park/fill.json	park/data/shelf-fill.json
 docs/plans/park/spring-arcade/park/fill.mjs	park/src/merchandise/shelf-fill.mjs
-docs/plans/park/spring-arcade/park/fill.py	park/tools/bakes/shelf_fill.py
+docs/plans/park/spring-arcade/park/fill.py	park/tools/bakes/shelf_fill/fronts.py
 docs/plans/park/spring-arcade/park/film.mjs	park/src/guest/film-tour.mjs
 docs/plans/park/spring-arcade/park/finale.mjs	park/src/motion/closing-fireworks.mjs
 docs/plans/park/spring-arcade/park/folk.mjs	park/src/outdoors/story-props.mjs
@@ -421,7 +421,7 @@ docs/plans/park/spring-arcade/park/map-backs.mjs	park/src/style/map-board-evenin
 docs/plans/park/spring-arcade/park/march.mjs	park/src/motion/lantern-march.mjs
 docs/plans/park/spring-arcade/park/mended.mjs	park/src/props/mended-places.mjs
 docs/plans/park/spring-arcade/park/minis-bake.mjs	park/tools/bake-shelf-figures.mjs
-docs/plans/park/spring-arcade/park/minis-src.mjs	park/tools/shelf-figure-source.mjs
+docs/plans/park/spring-arcade/park/minis-src.mjs	park/tools/bakes/drizzle-bead-source.mjs
 docs/plans/park/spring-arcade/park/minis.bin.mjs	park/assets/shelf-figures.bin.mjs
 docs/plans/park/spring-arcade/park/motion.mjs	park/src/people/walking-crowds.mjs
 docs/plans/park/spring-arcade/park/mountain.mjs	park/src/building/mountain.mjs
