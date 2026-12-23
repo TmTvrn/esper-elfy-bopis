@@ -6,6 +6,7 @@ import {turnY} from '../../core/quaternions.mjs'
 import blackLagoonUrl from '../../../assets/logos/black-lagoon-goo.png?inline'
 import blueBasinBackUrl from '../../../assets/logos/blue-basin-backplate.png?inline'
 import gunkPortholeUrl from '../../../assets/logos/gunkworks-porthole.png?inline'
+import {turnX,turnZ} from '../../core/quaternions.mjs'
 
 export function buildGooProductDisplays({group,put,G,env,std,cube,gooM,sph,chromeM,ooze,M,glint,CHROME,dome}){
   // ======================================================================================================
@@ -19,8 +20,6 @@ export function buildGooProductDisplays({group,put,G,env,std,cube,gooM,sph,chrom
   {
     group('goo0')
     
-    const qz=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a)
-    const qx=a=>new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a)
     // frame(cx,fy,cz,th): local u runs along (-sin th, cos th), local v runs out of the front along (cos th, sin th), h is up.
     function frame(cx,fy,cz,th,k=1){            // k scales the whole local space (positions and sizes)
       const ry=th+PI/2,tx=-sin(th),tz=cos(th),nx=cos(th),nz=sin(th)
@@ -28,7 +27,7 @@ export function buildGooProductDisplays({group,put,G,env,std,cube,gooM,sph,chrom
       const part=(kd,u,h,v,w,hh,d,c,roll=0,tilt=0,lit=false)=>{
         const [X,Y,Z]=at(u,h,v)
         if(!roll&&!tilt)put(kd,X,Y,Z,w*k,hh*k,d*k,c,0,ry,0,lit)
-        else put(kd,X,Y,Z,w*k,hh*k,d*k,c,turnY(ry).multiply(qz(roll)).multiply(qx(tilt)),0,0,lit)
+        else put(kd,X,Y,Z,w*k,hh*k,d*k,c,turnY(ry).multiply(turnZ(roll)).multiply(turnX(tilt)),0,0,lit)
       }
       const box=(u,h,v,w,hh,d,c,roll=0,lit=false)=>part('box',u,h,v,w,hh,d,c,roll,0,lit)
       const ball=(u,h,v,w,hh,d,c,lit=false,kind='seed',roll=0)=>part(kind,u,h,v,w,hh,d,c,roll,0,lit)
@@ -48,7 +47,7 @@ export function buildGooProductDisplays({group,put,G,env,std,cube,gooM,sph,chrom
       return {at,part,box,ball,disc,col,tube,plate,mesh,ry,k}
     }
     const torusG=new T.TorusGeometry(1,.06,10,40)
-    const flatQ=qx(PI/2)                                                              // lies a torus flat (axis up)
+    const flatQ=turnX(PI/2)                                                              // lies a torus flat (axis up)
     const domeM=new T.MeshStandardMaterial({color:0xe8f6fa,transparent:true,opacity:.16,roughness:.04,envMap:env,envMapIntensity:1.3,depthWrite:false,side:T.DoubleSide})
     const coverM=new T.MeshStandardMaterial({color:0xcfe8ff,transparent:true,opacity:.1,roughness:.1,envMap:env,envMapIntensity:.25,depthWrite:false})
     const lidM=std(0xaab3bd,{roughness:.25,metalness:.9,envMapIntensity:1.1})
@@ -98,7 +97,7 @@ export function buildGooProductDisplays({group,put,G,env,std,cube,gooM,sph,chrom
       f.part('band',0,.972,0,.11,.11,.11,'#35e8d4',0,PI/2,true)
       f.mesh(sph,chromeM,0,.968,0,.038,.018,.038)
       for(const [r,a0,arc] of [[.155,.2,2.4],[.155,PI+.2,2.4],[.22,1.6,2.0]])
-        f.mesh(new T.TorusGeometry(r,.013,6,28,arc),chromeM,0,.94-.035*(r-.155),0,1,1,1,flatQ.clone().multiply(qz(a0)))
+        f.mesh(new T.TorusGeometry(r,.013,6,28,arc),chromeM,0,.94-.035*(r-.155),0,1,1,1,flatQ.clone().multiply(turnZ(a0)))
       put('seed',...f.at(.015,.98,.02),.014*kk,.008*kk,.014*kk,'#ffffff',0,0,0,true)   // pupil catchlight
       {
         ooze([[.1,.86,.1],[.15,.94,.16],[.18,1.01,.21],[.19,1.05,.245]].map(p=>f.at(...p)),.045*kk,.02*kk,gooM,18)
@@ -243,7 +242,7 @@ export function buildGooProductDisplays({group,put,G,env,std,cube,gooM,sph,chrom
       f.disc(CU,1.14,CV+.304,.225,.012,'#150a22')
       // N56 sleepy-alien porthole vignette recessed inside the physical metallic bezel & clear bubble glass dome
       f.mesh(new T.CircleGeometry(.202,48),imgMat(gunkPortholeUrl,T.DoubleSide),CU,1.14,CV+.315,1,1,1)
-      f.mesh(dome,domeM,CU,1.14,CV+.316,.208,.208,.14,qx(PI/2))
+      f.mesh(dome,domeM,CU,1.14,CV+.316,.208,.208,.14,turnX(PI/2))
       f.mesh(torusG,lidM,CU,1.14,CV+.317,.216,.216,.216)
       for(let k=0;k<8;k++){
         const a=k*PI/4

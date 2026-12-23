@@ -3,6 +3,7 @@ import {sin,cos,V} from '../../core/scene-context.mjs'
 import * as T from 'three'
 import {imgMat,PI} from './goo-plates.mjs'
 import asphaltInsertUrl from '../../../assets/logos/asphalt-jelly-insert.png?inline'
+import {randomAt} from '../../core/random.mjs'
 
 export function buildAsphaltJellyCorner({group,env,M,sph,put,cube,G}){
   // ======================================================================================================
@@ -13,13 +14,12 @@ export function buildAsphaltJellyCorner({group,env,M,sph,put,cube,G}){
   // ======================================================================================================
   {
     group('goo0')
-    const rr=i=>{const v=sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
     const pads=[['#9a3cff',-29.55,27.3],['#1fc8ff',-29.85,28.4],['#8cf01f',-29.55,29.5],['#ffa21a',-29.85,30.6],['#ff2d9c',-29.55,31.7]]
     const gel=new Map(pads.map(([c])=>[c,new T.MeshStandardMaterial({color:c,transparent:true,opacity:.86,roughness:.06,envMap:env,envMapIntensity:.8,depthWrite:false})]))
     pads.forEach(([c,x,z],i)=>{
       const m=gel.get(c)
       M(sph,m,x,.028,z,.34,.03,.3)
-      for(let k=0;k<5;k++){const a=k*1.2566+i*.7+.3,d=.27+.05*rr(i*5+k);M(sph,m,x+cos(a)*d,.026,z+sin(a)*d,.15+.03*rr(k+i),.026,.14+.03*rr(k*3+i))}
+      for(let k=0;k<5;k++){const a=k*1.2566+i*.7+.3,d=.27+.05*randomAt(i*5+k);M(sph,m,x+cos(a)*d,.026,z+sin(a)*d,.15+.03*randomAt(k+i),.026,.14+.03*randomAt(k*3+i))}
     })
     // violet pad: its south lip curls up into the light (peeling and rerouting)
     M(sph,gel.get('#9a3cff'),-29.55,.12,26.86,.3,.025,.16,-.95)
@@ -33,7 +33,7 @@ export function buildAsphaltJellyCorner({group,env,M,sph,put,cube,G}){
     put('box',cx,.27,cz,.5,.54,1.0,0x14202e)
     put('box',cx,.545,cz,.54,.02,1.04,0x426575)
     put('box',cx,.615,cz,.36,.12,.9,0x3b3b44)
-    for(let i=0;i<70;i++)put('box',cx+(rr(i)-.5)*.34,.677,cz+(rr(i+99)-.5)*.88,.014,.008,.014,i%3?0x5a5a62:0xb0743d)
+    for(let i=0;i<70;i++)put('box',cx+(randomAt(i)-.5)*.34,.677,cz+(randomAt(i+99)-.5)*.88,.014,.008,.014,i%3?0x5a5a62:0xb0743d)
     for(let i=0;i<5;i++){
       const z=cz-.36+i*.18
       put('stone',cx,.676,z,.24,.022,.15,0x121216);put('stone',cx+.02,.676,z+.04,.16,.022,.1,0x121216);put('stone',cx-.02,.676,z-.045,.15,.022,.09,0x121216)
