@@ -5,7 +5,7 @@ import {Grid} from './floor-grid.mjs'
 import {FACE, banks, laneCells} from '../../merchandise/stock-control-bins.mjs'
 import {LevelNav, Routes} from './routes.mjs'
 import {mend} from './missing-doors.mjs'
-import {insidePolygon} from '../../core/polygon.mjs'
+import {edgeDistance, insidePolygon} from '../../core/polygon.mjs'
 import {breakables} from '../crash/breakables.mjs'
 export const RAMP = {rise: 0.6, run: 9.2, flat: 0.925, r0: 11.1, r1: 13.9, mid: 12.5, arc: 11.2, start: (-70 * Math.PI) / 180, span: 6}
 const SIDES = {n: [0, 1], s: [0, -1], e: [1, 0], w: [-1, 0]}
@@ -495,6 +495,21 @@ export function buildWorld({layout: D, stock, products, spots, burn, sizes = {}}
     openings,
     of(k) {
       return this.sites.filter(s => s.kind === k)
+    },
+    /** The land at a spot: the one whose outline holds it, else the nearest on that floor. */
+    landAt(l, x, z) {
+      let best = l === 'B' ? 'under' : 'crew',
+        nearest = Infinity
+      for (const q of D.lands || []) {
+        if (String(q.level) !== l) continue
+        const inside = insidePolygon(q.outline, x, z) && !(q.holes || []).some(h => insidePolygon(h, x, z)),
+          d = inside ? -1 : edgeDistance(q.outline, x, z)
+        if (d < nearest) {
+          nearest = d
+          best = q.land
+        }
+      }
+      return best
     },
     roomAt(l, x, z) {
       for (const [k, r] of Object.entries(rooms))

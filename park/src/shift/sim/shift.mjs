@@ -12,7 +12,7 @@ export class Shift extends HandActions {
     const o = (this.options = {...DEFAULTS, ...options})
     this.world = world
     this.rng = makeRng(o.seed)
-    this.ledger = new Ledger(world.addresses, o)
+    this.ledger = this.openLedger(world.addresses, o)
     this.by = new Map(world.addresses.map(a => [a.key, a]))
     const s = world.of('start')[0] || world.of('carts')[0]
     this.me = {l: s.l, x: s.stand[0], z: s.stand[1], y: world.levels[s.l], yaw: s.yaw || 0, pitch: 0, vx: 0, vz: 0, walked: 0, ramp: null}
@@ -70,6 +70,9 @@ export class Shift extends HandActions {
     this.schedule()
     this.think()
   }
+  openLedger(addresses, options) {
+    return new Ledger(addresses, options)
+  }
   /** Nothing runs before this: no clock, no orders. */
   clockIn() {
     this.clocked = true
@@ -110,48 +113,7 @@ export class Shift extends HandActions {
     }
     this.t += dt
     while (this.agenda.length && this.agenda[0][0] <= this.t) this.agenda.shift()[1]()
-    if (input.yaw != null) this.me.yaw = input.yaw
-    if (input.pitch != null) this.me.pitch = input.pitch
-    if (this.ride) {
-      if (this.t >= this.ride.until) {
-        const {link, to} = this.ride,
-          s = link.stops[to],
-          f = link.face[to]
-        Object.assign(this.me, {l: to, x: s[0], z: s[1], y: this.world.levels[to], vx: 0, vz: 0, yaw: Math.atan2(-f[0], -f[1])})
-        this.ride = null
-        this.say(LEVEL[to], 'arrive')
-      }
-    } else if (this.toy) {
-      const q = this.toy
-      this.me.vx = this.me.vz = 0
-      // Side to side, by key, stick or a swing of the view, is one stroke each way.
-      const d = turn(q.yaw, this.me.yaw)
-      q.yaw = this.me.yaw
-      q.swing = Math.sign(d) === Math.sign(q.swing) ? q.swing + d : d
-      const way = Math.abs(input.x || 0) > 0.4 ? Math.sign(input.x) : Math.abs(q.swing) > 0.16 ? Math.sign(q.swing) : 0
-      if (q.kind === 'strokes' && way && way !== q.way) {
-        q.way = way
-        this.tap()
-      }
-      q.away = input.z || (q.kind !== 'strokes' && input.x) ? (q.away || 0) + dt : 0
-      if (this.toy && q.away > 0.5) this.toy = null
-    } else if (this.busy) {
-      this.me.vx = this.me.vz = 0
-      if ((input.x || input.z) && this.t - this.busy.from > 0.35) this.busy = null
-      else if (this.t >= this.busy.until) {
-        const f = this.busy.then
-        this.busy = null
-        f()
-        this.think()
-      }
-    } else if (!this.choice || input.x || input.z) {
-      this.move(input, dt)
-      if (this.choice && !this.hand && !near(this.me, this.choice.at.l, this.choice.at.stand, 2.4)) this.choice = null
-    }
-    if (this.cart.held) {
-      const c = cartAt(this.me)
-      Object.assign(this.cart, {l: this.me.l, x: c.x, z: c.z, yaw: this.me.yaw + (this.me.swing || 0), y: this.me.y})
-    }
+    this.body(dt, input)
     // guests pull in when they said they would
     if (this.options.mode === 'practice') {
       const o = this.orders[0]
@@ -247,6 +209,51 @@ export class Shift extends HandActions {
           else this.miss(o, true)
         }
       this.say('Shift over', 'end')
+    }
+  }
+  /** One step of the player: looking, riding a lift, the small play of a job, waiting, or walking, with the cart in front. */
+  body(dt, input) {
+    if (input.yaw != null) this.me.yaw = input.yaw
+    if (input.pitch != null) this.me.pitch = input.pitch
+    if (this.ride) {
+      if (this.t >= this.ride.until) {
+        const {link, to} = this.ride,
+          s = link.stops[to],
+          f = link.face[to]
+        Object.assign(this.me, {l: to, x: s[0], z: s[1], y: this.world.levels[to], vx: 0, vz: 0, yaw: Math.atan2(-f[0], -f[1])})
+        this.ride = null
+        this.say(LEVEL[to], 'arrive')
+      }
+    } else if (this.toy) {
+      const q = this.toy
+      this.me.vx = this.me.vz = 0
+      // Side to side, by key, stick or a swing of the view, is one stroke each way.
+      const d = turn(q.yaw, this.me.yaw)
+      q.yaw = this.me.yaw
+      q.swing = Math.sign(d) === Math.sign(q.swing) ? q.swing + d : d
+      const way = Math.abs(input.x || 0) > 0.4 ? Math.sign(input.x) : Math.abs(q.swing) > 0.16 ? Math.sign(q.swing) : 0
+      if (q.kind === 'strokes' && way && way !== q.way) {
+        q.way = way
+        this.tap()
+      }
+      q.away = input.z || (q.kind !== 'strokes' && input.x) ? (q.away || 0) + dt : 0
+      if (this.toy && q.away > 0.5) this.toy = null
+    } else if (this.busy) {
+      this.me.vx = this.me.vz = 0
+      if ((input.x || input.z) && this.t - this.busy.from > 0.35) this.busy = null
+      else if (this.t >= this.busy.until) {
+        const f = this.busy.then
+        this.busy = null
+        f()
+        this.think()
+      }
+    } else if (!this.choice || input.x || input.z) {
+      this.move(input, dt)
+      if (this.choice && !this.hand && !near(this.me, this.choice.at.l, this.choice.at.stand, 2.4)) this.choice = null
+    }
+    if (this.cart.held) {
+      const c = cartAt(this.me)
+      Object.assign(this.cart, {l: this.me.l, x: c.x, z: c.z, yaw: this.me.yaw + (this.me.swing || 0), y: this.me.y})
     }
   }
   /** One step of the feet. A day at work rides as well: day/day.mjs has its own. */
