@@ -13,7 +13,6 @@ const CSS = `
 .pl-gap.new{animation:pl-lit var(--jelly)}
 @media (max-height:500px){.pl-run{padding-inline:var(--s-40)}.pl-run .big .dw-num{font:var(--f-hero)}}
 `
-const written = t => (t < 60 ? t.toFixed(1) : `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`)
 
 export function createRunPlate() {
   const root = createSurface({cls: 'pl-layer top'})
@@ -26,7 +25,7 @@ export function createRunPlate() {
     // how you stand has a glass of its own, so the clock never changes its size
     gap = pod(lead, {cls: 'dw-pod pl-gap', lift: 2}),
     light = keepHour(root)
-  root.append(pod([make('div', 'big', time), make('div', 'facts', [gate, lap])], {shape: 'pane', cls: 'pl-plate pl-run', lift: 2}), gap)
+  root.append(pod([make('div', 'big', [time, make('span', 'unit', 's')]), make('div', 'facts', [gate, lap])], {shape: 'pane', cls: 'pl-plate pl-run', lift: 2}), gap)
   root.hidden = true
   gap.hidden = true
   return {
@@ -35,10 +34,10 @@ export function createRunPlate() {
       root.hidden = !v
       if (!v) return
       light()
-      time.dw.set(written(v.time))
+      time.dw.set(v.time.toFixed(1))
       words(gate, `Gate ${v.gate} of ${v.gates}`)
       words(lap, v.laps > 1 ? `Lap ${v.lap} of ${v.laps}` : '')
-      const d = v.delta == null ? '' : `${v.delta <= 0 ? '−' : '+'}${Math.abs(v.delta).toFixed(1)}`
+      const d = v.delta == null ? '' : `${v.delta <= 0 ? '−' : '+'}${Math.abs(v.delta).toFixed(1)} s`
       gap.hidden = !d
       if (!d || d === lead.textContent) return
       lead.textContent = d
