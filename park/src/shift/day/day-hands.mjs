@@ -16,6 +16,7 @@ export class DayHands extends DayTrouble {
     return this.hereIs
   }
   lookAround() {
+    if (this.closed) return {verb: 'Clock out', text: 'and go home', then: () => this.clockOut()}
     const {me, hand, cart, world} = this,
       at = (s, r) => near(me, s.l, s.stand, r)
     if (this.toy) return {verb: PACKING[Math.min(2, this.toy.got | 0)], text: this.toy.label, then: () => this.tap()}
@@ -59,7 +60,7 @@ export class DayHands extends DayTrouble {
     if (cart.held && Object.values(this.damage).some(v => v > 0.15) && world.of('carts').some(s => at(s, 2.2)))
       return {verb: 'Swap the cart', text: 'for a straight one', then: () => this.newCart()}
     if (this.phaseId === 'closing' && at(this.site, 2.4) && !this.openWork())
-      return {verb: 'Clock out', text: 'and go home', then: () => this.closeUp()}
+      return {verb: 'Close up', text: 'and see the office', then: () => this.closeUp()}
     return null
   }
   at(s) {
@@ -173,6 +174,7 @@ export class DayHands extends DayTrouble {
     if (what === 'excuse') return this.excuse(value)
     if (this.done) return
     if (what === 'settings') return this.set(value)
+    if (this.closed) return what === 'clockOut' || what === 'use' ? this.clockOut() : undefined
     if (what === 'clockIn') return this.clocked ? undefined : this.clockIn(value)
     const now = {
       offer: () => this.take(value),

@@ -25,6 +25,7 @@
 //   back               back from the break, or no break at all
 //   clockIn {cart: 0..3}?  the day begins; it waits for this, or for E at the machine
 //   excuse {id, delta} what was said about an incident: its bill times delta. Also after the day is done
+//   clockOut           leaves the office: day.done. The office is the last phase; no clock runs in it, summary() is ready, E does the same
 //   settings {relaxed, pace}
 //
 // What other parts may set or call: day.spots.push({l, x, z, r?, verb, text?, when?(day), use(day), first?}) adds a thing E does somewhere;
@@ -41,6 +42,7 @@ import {STEPS, weekAfter, writeUpsAfter} from './week.mjs'
 import {viewOf} from './view.mjs'
 
 const CLOCK_IN = {id: 'clockin', name: 'Clock in', secs: 0, from: 7.5, to: 7.5}
+const OFFICE = {id: 'office', name: 'The office', secs: 0, from: 18, to: 18}
 
 export class Day extends DayNext {
   constructor(world, options = {}) {
@@ -66,6 +68,7 @@ export class Day extends DayNext {
     this.lineOn = false
     this.playing = false
     this.atWork = true
+    this.closed = false // work is over, the office is open
     this.set({relaxed: false, pace: 1, ...this.save.get('settings'), ...(options.relaxed != null && {relaxed: options.relaxed})})
     this.stats = {
       onTime: 0,
@@ -109,7 +112,7 @@ export class Day extends DayNext {
   }
   // ---- time ----
   get phaseNow() {
-    return PHASES[this.phaseAt] || CLOCK_IN
+    return this.closed ? OFFICE : PHASES[this.phaseAt] || CLOCK_IN
   }
   get phaseId() {
     return this.phaseNow.id
@@ -207,7 +210,8 @@ export class Day extends DayNext {
   step(dt, input = {}) {
     if (this.done) return
     this.n++
-    if (!this.clocked) return this.body(dt, input)
+    // No clock runs before the machine is stamped, or in the office after closing.
+    if (!this.clocked || this.closed) return this.body(dt, input)
     const d = dt * this.pace
     this.t += d
     while (this.agenda.length && this.agenda[0][0] <= this.t) this.agenda.shift()[1]()
@@ -263,8 +267,9 @@ export class Day extends DayNext {
     this.overtime = true
     this.say('The gates are shut. See the last guests off', 'order')
   }
+  /** Work is over and counted. The talk in the office is all that is left of the day. */
   closeUp() {
-    if (this.done) return
+    if (this.closed) return
     for (const o of this.orders) {
       // What is on the staging shelf is safe there until morning. What nobody finished is not.
       if (ended(o)) continue
@@ -279,9 +284,14 @@ export class Day extends DayNext {
     }
     if (this.hand?.type === 'item') this.putBack()
     this.hand = null
-    this.done = true
+    this.agenda = []
+    this.closed = true
     this.best = this.options.weekday == null ? this.save.keepBest(this.plan.id, Math.round(this.smile)) : null
     this.fileDay()
+    this.tell('phase', {id: OFFICE.id, name: OFFICE.name})
+  }
+  clockOut() {
+    if (this.closed) this.done = true
   }
   /** Writes the day into the week. A day picked from the menu for fun is not kept. */
   fileDay() {
@@ -295,7 +305,7 @@ export class Day extends DayNext {
     i.bill = Math.round(i.bill * delta)
     const b = this.bills.find(b => b.incident === id)
     if (b) b.cost = i.bill
-    if (this.done) this.fileDay()
+    if (this.closed) this.fileDay()
   }
   night(o) {
     this.away(o)

@@ -223,6 +223,7 @@ export function playDay(day, skill, {each, limit = 60 * 1500} = {}) {
   const bot = new DayBot(day, skill),
     dt = 1 / 60
   while (!day.done && day.n < limit) {
+    if (day.closed) day.act('clockOut')
     day.step(dt, bot.input(dt))
     each?.(day)
     day.events.length = 0
