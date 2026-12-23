@@ -23,7 +23,7 @@ const watcher =
  * shape: a name in SHAPES or a shape of your own. flat: no highlight and no light on the floor of the glass, for wells and quiet rows.
  * lift: how high it floats, which its shadow tells. 1 rests on what is below, 2 floats over the park, 3 is raised over everything.
  * The colors come from CSS: --a, --b, --c for the body, --rim-a and --rim-b for the edge, --deep for the shade; --body is its strength.
- * Returns {shape(next), morph(next), fit(), path}: morph flows from one shape into the next; the same skin is returned when the element is already dressed.
+ * Returns {shape(next), morph(next), fit(), path, painted}: set painted(path) to hear of every change; morph flows from one shape into the next; the same skin is returned when the element is already dressed.
  */
 export function dress(el, {shape = 'pod', flat = false, lift = 1} = {}) {
   if (skins.has(el)) return skins.get(el)
@@ -59,6 +59,7 @@ export function dress(el, {shape = 'pod', flat = false, lift = 1} = {}) {
       const d = (skin.path = smooth(out))
       for (const p of [clip, body, parts.depth, parts.floor]) p?.setAttribute('d', d)
       parts.rim.setAttribute('d', smooth(rim))
+      skin.painted?.(d)
     }
   const skin = {
     path: '',

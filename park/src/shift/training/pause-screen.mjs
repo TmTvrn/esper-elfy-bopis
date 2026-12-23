@@ -1,69 +1,73 @@
 // Pause, on the cuff's glass: carry on, settings, keys, start again or leave. The focus and the look are the wrist's kit.
-import {addCss, button, make, openScreen, pane, suit} from '../wrist/kit.mjs'
+import {addCss, button, make, modal, openScreen, pane, showMore, suit} from '../wrist/kit.mjs'
 import {openSettings} from '../wrist/settings-screen.mjs'
-import {keysPage} from './keys-page.mjs'
+import {openKeys} from './keys-page.mjs'
 
 const CSS = `
-.tr-pause{display:grid;place-items:center;padding:calc(20*var(--u))}
-.tr-pause .dw-pane{width:min(calc(520*var(--u)),100%);max-height:calc(100dvh - 24px);overflow:auto;display:flex;flex-direction:column;gap:calc(12*var(--u));text-align:center;animation:dwin var(--open) both}
-.tr-pause h2,.tr-pause p{margin:0}
-.tr-pause .two{display:grid;grid-template-columns:1fr 1fr;gap:calc(10*var(--u))}`
-const NAV = new Set(['up', 'down', 'left', 'right', 'ok', 'back'])
+.tr-pause{display:grid;place-items:center;padding:var(--off) var(--off-side)}
+.tr-pause .dw-pane{width:min(max(440px,calc(500*var(--u))),100%);max-height:calc(100dvh - 2*var(--off));display:flex;flex-direction:column;animation:dwin var(--open) both}
+.tr-pause h2{margin-bottom:var(--s-4)}
+.tr-pause .dw-scroll{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--off) var(--s-16);margin:var(--s-12) calc(-1*var(--s-6)) 0}
+.tr-pause .dw-scroll>.wide{grid-column:1/3}
+.tr-pause .dw-scroll>.last{margin-top:var(--s-8)}`
+const NAV = new Set(['up', 'down', 'left', 'right', 'ok', 'back', 'prev', 'next'])
 
-export function createPauseScreen({input, settings, action, changed, lessons}) {
+/** action('begin' | 'restart' | 'leave') goes to the shift. lessons(): the running lessons, or null when all are known. tips(): give them again. */
+export function createPauseScreen({input, settings, action, changed, lessons, tips}) {
   let screen = null,
     above = null, // the settings or the keys, over the pause
+    asking = null, // a question over the pause
     off = null
 
   // One card of glass at a time: the pause is out of sight while its own pages are up.
   const cover = on => screen?.el.style.setProperty('visibility', on ? 'hidden' : '')
-  const shut = () => {
-    above?.close()
-    above = null
-    cover(false)
-  }
   function close() {
     if (!screen) return
     off()
-    shut()
+    asking?.close()
+    above?.close()
     screen.close()
-    screen = off = null
+    screen = above = asking = off = null
   }
   const carryOn = () => {
     close()
     action('begin')
   }
-  const leave = how => () => {
-    close()
-    action(how)
+  /** Both ways out lose the day, so both ask; to go on working is what is lit. */
+  const ask = (title, yes, how) => () => {
+    asking = modal({
+      title,
+      text: 'What you did today is lost. The rest of your week stays.',
+      choices: [
+        {label: 'Keep working', press: () => (asking = null)},
+        {
+          label: yes,
+          tone: 'danger',
+          press() {
+            asking = null
+            close()
+            action(how)
+          },
+        },
+      ],
+    })
   }
-  function settingsUp() {
+  const up = open => () => {
     cover(true)
-    above = openSettings({
+    above = open({
       settings,
       changed,
+      tips,
       back() {
         above = null
         cover(false)
+        tipsLine()
       },
     })
   }
-  function keysUp() {
-    const back = () => (shut(), true),
-      done = button({label: 'Back', icon: 'back', sound: 'back', press: back})
-    cover(true)
-    above = openScreen({
-      cls: 'tr-pause',
-      back,
-      first: done,
-      inside: pane([
-        make('h2', '', 'Keys'),
-        make('p', 'dw-dim', 'Pick one, then press the new key. The middle column is the gamepad.'),
-        keysPage(settings, input, changed),
-        done,
-      ]),
-    })
-  }
+  let noTips = null
+  /** The way to stop the lessons stands there only while there are any. */
+  const tipsLine = () => (noTips.hidden = !lessons())
   return {
     show(note = 'The clock is waiting for you.') {
       close()
@@ -74,17 +78,17 @@ export function createPauseScreen({input, settings, action, changed, lessons}) {
         if (a === 'pause') carryOn()
         return !NAV.has(a)
       })
-      const carry = button({label: 'Carry on', tone: 'action', big: true, press: carryOn}),
-        tips =
-          lessons() &&
-          button({
-            label: 'No more tips',
-            press: () => {
-              lessons()?.skip()
-              tips.remove()
-              screen.focus.to(carry)
-            },
-          })
+      const carry = button({label: 'Carry on', tone: 'action', big: true, cls: 'wide', press: carryOn})
+      noTips = button({
+        label: 'No more tips',
+        cls: 'wide',
+        press() {
+          lessons()?.skip()
+          tipsLine()
+          screen.focus.to(carry)
+        },
+      })
+      tipsLine()
       screen = openScreen({
         cls: 'tr-pause',
         first: carry,
@@ -92,13 +96,21 @@ export function createPauseScreen({input, settings, action, changed, lessons}) {
         inside: pane([
           make('h2', '', 'Paused'),
           make('p', 'dw-dim', note),
-          carry,
-          make('div', 'two', [button({label: 'Settings', press: settingsUp}), button({label: 'Keys', press: keysUp})]),
-          tips,
-          make('div', 'two', [
-            button({label: 'Start the day again', press: leave('restart')}),
-            button({label: 'Leave', tone: 'quiet', press: leave('leave')}),
-          ]),
+          showMore(
+            make('div', '', [
+              carry,
+              button({label: 'Settings', icon: 'settings', press: up(openSettings)}),
+              button({label: 'Keys', icon: 'key', press: up(openKeys)}),
+              noTips,
+              button({
+                label: 'Start the day again',
+                tone: 'quiet',
+                cls: 'last',
+                press: ask('Start the day again?', 'Start again', 'restart'),
+              }),
+              button({label: 'Leave', tone: 'quiet', cls: 'last', press: ask('Leave in the middle of the day?', 'Leave', 'leave')}),
+            ]),
+          ),
         ]),
       })
     },

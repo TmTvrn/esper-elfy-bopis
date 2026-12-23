@@ -1,6 +1,6 @@
 # Dewglass, the language of the cuff
 
-The cuff is an instrument grown on another world by people with a sense of humor. It is made of water that has learned to keep a shape. `node tools/day-shot.mjs out.jpg --lab wrist --do "lab.kit(20)"` shows every piece; so do `lab.play`, `lab.cuff`, `lab.home` and `lab.result`. How to lay out, letter and color a screen with it: [The interface](../../../docs/interface.md).
+The cuff is an instrument grown on another world by people with a sense of humor. It is made of water that has learned to keep a shape. `node tools/day-shot.mjs out.jpg --lab wrist --do "lab.kit(20)"` shows what everything is made of and `lab.kit(20, 2)` every piece in each of its states; so do `lab.play`, `lab.cuff`, `lab.home` and `lab.result`. How to lay out, letter and color a screen with it: [The interface](../../../docs/interface.md).
 
 **Five rules**
 
@@ -32,23 +32,28 @@ const screen = openScreen({
 })
 ```
 
-`openScreen` brings focus for mouse, keys, touch and pad: it finds every `<button>` and `[data-focus]` by itself, and `screen.focus.act('up' | 'down' | 'left' | 'right' | 'ok' | 'back')` takes a pad's actions. For something that only shows, use `createSurface({cls})` and `el.dw.end()`.
+`openScreen` brings focus for mouse, keys, touch and pad: it finds every `<button>` and `[data-focus]` by itself, and `screen.focus.act('up' | 'down' | 'left' | 'right' | 'ok' | 'back')` takes a pad's actions. `'prev'` and `'next'`, the shoulders of a pad and PageUp and PageDown, turn the tabs of the screen without any work of yours. For something that only shows, use `createSurface({cls})` and `el.dw.end()`.
 
 | Piece | Call |
 |---|---|
 | Glass around anything | `pod(inside, {shape, cls, tag, flat, lift: 1 2 3})`, `pane(inside)`, `dress(element, {shape})` |
 | Shapes | `pane slab pod bean bud drop dropRight bead` |
 | Button | `button({label, icon, key, tone: 'action' 'plain' 'quiet' 'danger', big, small, press})` |
-| Choices | `toggle({label, text, value, change})`, `slider({label, text, value, min, max, step, show, ends: ['Slower', 'Faster'], usual, change})`; `.dw.value`, `.dw.set(v)` |
+| Choices | `toggle({label, text, value, change})`, `slider({label, text, value, min, max, step, show, ends: ['Slower', 'Faster'], usual, change})`, `pick({label, text, value, choices: [[value, words]], change})`; `.dw.value`, `.dw.set(v)` |
 | Lists | `list([row({icon, art, title, text, end, press, quiet})])` |
 | Tiles | `grid([tile({art, name, press})], {cols, named: name => {}})` |
 | Values | `meter({value, tone})`, `dial({value, words, label, size, color})`, `numeral('9:40')`; `.dw.set(...)` |
 | Marks | `badge(words, tone, icon)`, `landMark('pipe')`, `toteMark(0)`, `toy(key)` for the toy's own picture |
 | People | `bubble({from, text, replies, answer})`, `createFace(0..100)` with `.el .set .start('joy' 'hurt') .step(dt)` |
 | Nothing there, or more below | `nothing({art, title, line, action})`, `showMore(element)` for whatever scrolls |
-| Pages | `tabs([{id, label, icon}], {change})`, `modal({title, text, inside, choices})` |
+| Many settings | `make('div', 'dw-lines', [toggle, slider, pick, …])`: lines instead of a rim around each, side by side where there is room |
+| Pages | `tabs([{id, label, icon}], {change(id, way), shoulders})`, `slideIn(element, way)` for what the new page brings, `modal({title, text, inside, choices})` |
 
 In your CSS take spaces, fonts, fades and layers from the scale: `padding:var(--s-8) var(--inset)`, `font:var(--f-label)`, `transition:opacity var(--fade)`, `z-index:var(--l-cuff)`. Tones are classes: `t-sap t-good t-alarm t-frost`, each with `bold`. Only the size of a *thing* is yours: `width:calc(58*var(--u))`. `node tools/look.mjs yourfile -v` lists what is still written by hand. Players can ask for high contrast and no motion; the kit does both for you.
+
+A question that can lose something: `modal` with the harmless choice first and `tone: 'danger'` on the other. The first is lit, and Escape takes it.
+
+**Marks of keys and pads** are plain text from `input.label(action)`; ask again when `dw:hand` is sent. `pad-marks.mjs` draws the signs of a pad's buttons as letters of a tiny font, so `make('span', 'dw-key', label)` is all you need. A pad nobody knows gets marks that show where the button lies.
 
 ## A place on the screen
 
@@ -69,4 +74,5 @@ Leave `position`, `top` and `left` out of your own styles; width comes from the 
 - `places.mjs` owns the screen in play.
 - `glance.mjs` is what is on glass in play, with one file for each instrument: `sun-arc score tote-pods curb charge-tube palm notes sonar`. At speed the middle stays empty.
 - `cuff.mjs` is the device raised, `cuff-body.mjs` its skin (lobes, stem and lean are a table at the top), and `cuff-orders`, `cuff-map` and `cuff-people` its pages.
-- `home.mjs` is the cuff outside a day: `front.mjs` with `home/` is the menu, `result.mjs` the end of a day. `settings-screen.mjs` and `catalog.mjs` open above the menu.
+- `home.mjs` is the cuff outside a day: `front.mjs` with `home/` is the menu, `result.mjs` the end of a day. `settings-screen.mjs` and `catalog.mjs` open above the menu; settings and keys share `page-style.mjs`.
+- `pad-hand.mjs` knows which gamepad is in the hand, `pad-keys.mjs` reads it outside a day.

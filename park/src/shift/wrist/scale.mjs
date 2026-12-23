@@ -4,8 +4,9 @@
 /** Space, as --s-2 to --s-64. Inside a thing 4 to 8, between things in a list 8, inside a pane 16 to 24, between groups 24, at the edge of a page 32 and more. */
 export const SPACE = [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64]
 
-const NAME = 'Fredoka,system-ui,sans-serif',
-  TEXT = 'system-ui,sans-serif'
+// Dewmarks holds only the marks of gamepad buttons: pad-marks.mjs
+const NAME = 'Dewmarks,Fredoka,system-ui,sans-serif',
+  TEXT = 'Dewmarks,system-ui,sans-serif'
 /** Type, as --f-note and so on: a whole font, for `font:var(--f-note)`. [size, line height, weight, face]. Eight sizes; neighbors differ clearly. */
 export const TYPE = {
   note: [13, 1.35, 500, TEXT], // the quiet second line, help, a time stamp
@@ -23,19 +24,19 @@ export const TYPE = {
 /** Colors of news. soft: glass with a hint of it, for tags and rows. bold: for the one thing that matters now. ink and dim are the words on it. */
 export const TONE = {
   sap: {
-    soft: {a: '#fff6da', b: '#ffe09a', c: '#ffc861', rimB: '#d17a10', deep: '#6b3500', ink: '#3d1e00', dim: '#6b4310'},
+    soft: {a: '#fffaea', b: '#ffeec2', c: '#ffdc93', rimB: '#d17a10', deep: '#6b3500', ink: '#3d1e00', dim: '#6b4310'},
     bold: {a: '#fff3c9', b: '#ffcf5c', c: '#ff9d2a', rimB: '#e57d0c', deep: '#6b3500', ink: '#3d1e00', dim: '#5e3500'},
   },
   good: {
-    soft: {a: '#effff6', b: '#c3f5dc', c: '#8be8bf', rimB: '#1c8f62', deep: '#00442b', ink: '#00341f', dim: '#1d5a43'},
+    soft: {a: '#f6fffa', b: '#d9f8e8', c: '#b2eed3', rimB: '#1c8f62', deep: '#00442b', ink: '#00341f', dim: '#1d5a43'},
     bold: {a: '#d8ffea', b: '#7fe6b8', c: '#3fcf97', rimB: '#0d7a50', deep: '#00442b', ink: '#00301d', dim: '#054a31'},
   },
   alarm: {
-    soft: {a: '#fff0eb', b: '#ffcfc4', c: '#ffa898', rimB: '#c23a2b', deep: '#5e0f0a', ink: '#4a0b06', dim: '#7a271c'},
+    soft: {a: '#fff6f3', b: '#ffe0d8', c: '#ffc5b9', rimB: '#c23a2b', deep: '#5e0f0a', ink: '#4a0b06', dim: '#7a271c'},
     bold: {a: '#ffe3da', b: '#ff9c8b', c: '#ff7464', rimB: '#c22f22', deep: '#5e0f0a', ink: '#3a0704', dim: '#55100a'},
   },
   frost: {
-    soft: {a: '#ffffff', b: '#dceeff', c: '#b0dbff', rimB: '#3a86c8', deep: '#0a2f57', ink: '#062f57', dim: '#2c5478'},
+    soft: {a: '#ffffff', b: '#e6f3ff', c: '#c8e4ff', rimB: '#3a86c8', deep: '#0a2f57', ink: '#062f57', dim: '#2c5478'},
     bold: {a: '#f1f9ff', b: '#abd8ff', c: '#78c0ff', rimB: '#2673b8', deep: '#0a2f57', ink: '#052748', dim: '#14406b'},
   },
 }
