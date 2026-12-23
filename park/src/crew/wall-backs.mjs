@@ -224,13 +224,14 @@ function noticeWall(level, y) {
       g.fillRect(W * 0.03, H * 0.23, W * 0.58, H * 0.735)
       drawText(g, 'On today', W * 0.045, H * 0.295, H * 0.09, INK)
       drawText(g, 'swap with a friend', W * 0.595, H * 0.3, H * 0.036, INK, 'right', '700')
+      // the crew of a day at work (src/shift/crew-life/people.mjs); Gutter is missing on purpose and minds
       const J = [
-        ['Pell', 'Picks', '#5fb88c'],
-        ['Oona', 'Packs', '#8b6fd6'],
-        ['Tuk', 'Dock', '#ff9a7a'],
+        ['Ottaline', 'Leads', '#7c5cc9'],
+        ['Pim', 'Runs', '#ff8a32'],
+        ['Pell-Pell', 'Runs', '#ff6fa3'],
         ['Mib', 'Cold', '#4cb6b0'],
-        ['Bo', 'Bays', '#ffb845'],
-        ['Fenn', 'Floats', '#ff7f9f'],
+        ['The Desk', 'Packs', '#c98a4b'],
+        ['Tuk', 'Dock', '#5fb88c'],
         ['Quill', 'Fixes', '#6fa8ff'],
         ['You', 'Carts', '#fff4da'],
       ]

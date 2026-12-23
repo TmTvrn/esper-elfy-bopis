@@ -58,7 +58,7 @@ import {place} from '../wrist/kit.mjs'
 const leave = place('banner', el) // leave() takes it out again
 ```
 
-Left: `score lesson shelf`. Middle: `sun banner`, then `prompt choice charge` under the crosshair. Right: `task arrivals talk ping`.
+Left: `score lesson offer shelf`. Middle: `sun banner`, then `prompt choice charge` under the crosshair. Right: `task arrivals talk ping`.
 Leave `position`, `top` and `left` out of your own styles; width comes from the column. `lab.full()` fills the screen and `lab.meets()` lists what touches: it should be empty.
 
 ## The files

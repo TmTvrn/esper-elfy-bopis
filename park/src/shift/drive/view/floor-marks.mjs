@@ -2,7 +2,7 @@
 import * as T from 'three'
 
 const MARKS = 420,
-  SPARKS = 260,
+  SPARKS = 320,
   FADE = 9 // seconds a mark can be seen
 // Park floors carry tiles and rugs up to a hand high, so the marks' depth is taken a little nearer the eye.
 const LIFT = 'vec4 near=projectionMatrix*vec4(mv.xyz*.94,1.);gl_Position=projectionMatrix*mv;gl_Position.z=near.z/near.w*gl_Position.w;'
@@ -42,10 +42,10 @@ export function createFloorMarks(scene) {
     depthWrite: false,
     uniforms: {now: {value: 0}, tall: {value: 720}},
     vertexShader: `attribute vec3 go,life,hue;uniform float now,tall;varying vec4 c;
-      void main(){float t=now-life.x,f=t/life.y;vec3 p=position+go*t+vec3(0.,-5.5*t*t,0.);p.y=max(p.y,position.y-.05+abs(p.y-position.y+.05)*.25*step(p.y,position.y-.05));
+      void main(){float t=now-life.x,f=t/life.y;vec3 p=position+go*t+vec3(0.,-5.5*t*t,0.);p.y=max(p.y,position.y-.28);
       vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;c=vec4(hue,f<0.||f>1.?0.:(1.-f*f));
       gl_PointSize=c.a>0.?life.z*tall*projectionMatrix[1][1]/max(.2,-mv.z):0.;}`,
-    fragmentShader: `varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(c.rgb,vec3(1.,.95,.75),.55*smoothstep(.5,.1,d)),c.a*(1.-smoothstep(.55,1.,d)));
+    fragmentShader: `varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(c.rgb,vec3(1.,.95,.75),.7*(1.-smoothstep(0.,.45,d))),c.a*(1.-smoothstep(.55,1.,d)));
       #include <colorspace_fragment>
     }`,
   })

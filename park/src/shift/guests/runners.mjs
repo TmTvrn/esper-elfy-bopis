@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {createBag} from './bag.mjs'
 import {createGuest} from './guest.mjs'
-import {balloon, drop} from './balloons.mjs'
+import {balloon, drop, fitWords} from './balloons.mjs'
 import {smooth} from '../sim/routes.mjs'
 
 const PACE = 2.2 // meters a second at most
@@ -44,6 +44,7 @@ function fromCrew(id, still) {
       const next = p.waving ? 'wave' : p.carrying ? 'work' : 'idle'
       if (next !== act) f.set({act: (act = next), mood: p.waving ? 'glad' : 'happy'})
       f.frame(dt)
+      if (words) fitWords(words, p.far)
       if (words && (left -= dt) <= 0) {
         drop(words)
         words = null
@@ -162,7 +163,16 @@ export function createRunners({parent, world, still, say}) {
         if (near && !walked) p.yaw = Math.atan2(me.x - p.x, me.z - p.z)
         r.p = p
         r.who.group.visible = !r.down
-        r.who.frame(dt, {x: p.x, y: floor, z: p.z, yaw: p.yaw, walked, carrying: r.carrying, waving})
+        r.who.frame(dt, {
+          x: p.x,
+          y: floor,
+          z: p.z,
+          yaw: p.yaw,
+          walked,
+          carrying: r.carrying,
+          waving,
+          far: me ? Math.hypot(me.x - p.x, me.z - p.z) : 5,
+        })
         r.bag.group.visible = r.carrying && !r.down
         if (r.carrying) {
           hand.set(p.x + Math.sin(p.yaw) * 0.42, floor + r.who.height * 0.42, -(p.z + Math.cos(p.yaw) * 0.42))

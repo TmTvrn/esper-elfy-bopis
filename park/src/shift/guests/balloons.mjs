@@ -20,6 +20,12 @@ export function drop(s) {
   s.material.dispose()
 }
 
+/** Sizes words by how far off the reader is, so the letters never drop much under 15 pixels on a 720p screen. */
+export function fitWords(sprite, far, pop = 1) {
+  const size = Math.min(3, Math.max(0.7, far * 0.25)) * pop
+  sprite.scale.set(512 * 0.0031 * size, sprite.tall * size, 1)
+}
+
 /** A speech balloon, wrapped to two or three lines. Its height in meters is in .tall. */
 export function balloon(text) {
   const px = 40,

@@ -1,6 +1,6 @@
 # Work a shift
 
-A pickup shift inside the park viewer. Press **Work a shift** in the header and choose one of three:
+Press **Work a shift** in the header. **A day at work** is the full game: five days, a cart you ride, a crew, a manager and a spree on Friday. It has [its own page](game-day.md). This page is about the three smaller ways to work, which use the same store and stay as they are:
 
 - **Shift** is one working day in twelve minutes. You clock in before sunrise, pull the all-lands lever, and the park wakes land by land. Then you pick through the day, meet the rush in golden light and leave after the lights go down.
 - **Practice** is one order with no clock. The steps are the same as in a shift.
@@ -32,7 +32,7 @@ On a touch screen there is a stick, drag to look, and buttons for the job and th
 
 ## Files
 
-Everything is in `src/shift/`.
+Everything is in `src/shift/`. The day at work has its own folders there, [listed on its page](game-day.md#how-it-is-built).
 
 - `sim/` is the whole job as plain data: no page, no drawing. Fixed 60 steps a second and seeded, so the same seed and inputs give the same shift. It turns the plan into floors, routes, shelf addresses and job spots, holds the orders, tasks and rules, and accounts for every unit. The FLASHFOLD race, the plain walk and the bot, which plays with the same inputs a person has, are here too. Where the drawn building seals a way, the way is opened and listed.
 - The drawn scene is read once when a shift opens, so walls and props you see are the ones you bump into.
