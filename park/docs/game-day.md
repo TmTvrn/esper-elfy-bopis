@@ -55,7 +55,7 @@ A guest says "on my way" (**Nearby**, about 40 s of warning), then pulls into a 
 - **Runner free:** they take it. One car at a time, about 40 s for the round trip. If all are out, you may ask a colleague who likes you.
 - **Runner busy or nobody on the roster:** it is yours. Leave the cart where it is (remember where), fetch the bags, bring them to the bay, come back to a cart that kept warming up.
 - **Running late:** send "five more minutes" from the cuff. It buys 45 s of patience. Three a day.
-- **The bags have codes.** You carry two. Give somebody the wrong one and most of them notice; the others find out at home.
+- **The bags have codes.** You carry two, and on the day you are the runner that is the whole skill. Give somebody the wrong one and most of them notice; the others find out at home.
 - **Very late orders drop off** by themselves with a complaint. A bad minute must not ruin the day.
 
 On an awful day, the win is choosing well who to disappoint.
@@ -102,15 +102,15 @@ The mess stays until crew clear it. It is in the way, and it is on your bill. Bi
 ## Being good at it, being bad at it
 
 - **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is; below 60, blame counts for less and less, so a bad day can be saved. Half of an order's praise is for having it on the staging shelf by the time you promised, and each other order that shared the cart adds a little.
-- **What a week is worth**, played by the bot (`day/bot.mjs`), six days each. Knowing the park also doubles the spree seconds: 13 against 7 on a normal day.
+- **What a week is worth**, played by the bot (`day/bot.mjs`), six days each. Over a week the careful one earns about 54 seconds of spree; the ordinary one 34 when it knows every way and 20 when it wanders.
 
   | | Mon | Tue | Wed | Thu | Fri |
   |---|---|---|---|---|---|
-  | Careful | 92 | 80 | 72 | 70 | 87 |
-  | Ordinary | 79 | 71 | 61 | 58 | 76 |
-  | Ordinary, knows every way | 80 | 66 | 63 | 61 | 78 |
-  | Ordinary, wanders | 68 | 52 | 63 | 58 | 54 |
-  | Careless | 24 | 22 | 39 | 20 | 22 |
+  | Careful | 92 | 85 | 82 | 78 | 85 |
+  | Ordinary | 79 | 70 | 65 | 58 | 76 |
+  | Ordinary, knows every way | 80 | 66 | 72 | 61 | 77 |
+  | Ordinary, wanders | 68 | 57 | 61 | 58 | 54 |
+  | Careless | 26 | 30 | 52 | 21 | 23 |
 
 - **The cart takes knocks.** A light knock with the cart only rattles; real speed dents it and throws boxes off.
 - **What the crew thinks of you** is never shown as a number. You notice: someone holds the lift, covers a car, leaves you a doughnut. Or the lift closes in your face. They write to the cuff, sometimes ask a favor, and remember the answer.

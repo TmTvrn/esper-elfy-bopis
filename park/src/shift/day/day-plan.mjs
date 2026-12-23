@@ -20,7 +20,7 @@ export const PLAN = {
   // Ready by: a start, plus the way there and back at an easy pace, plus something for every thing on it.
   promise: {base: 44, perMeter: 0.4, perUnit: 7, perOrder: 14, flash: 0.8, least: 66, leastFlash: 56},
   // Guests set off so that they pull in about when the order was promised: this many seconds after it.
-  comes: {from: -6, to: 24, near: 40, soon: 16, ahead: 72, lastIn: 25}, // ahead: a runner's shelf holds several bags at once, so the codes matter
+  comes: {from: -6, to: 24, near: 40, soon: 16, ahead: 72, each: 14, lastIn: 25}, // ahead: a runner's shelf holds several bags at once, so the codes matter; each: seconds between the first guests of such a morning
   // From pulling in: tapping, cross, leaving, gone.
   car: {tapping: 60, cross: 105, leaving: 130, gone: 150, sorry: 45, onTime: 75, apart: 8}, // apart: the gate lets them in one by one
   free: {wait: 6, tote: 20, lastCall: 28}, // seconds with nothing to do, or with a tote free, before the next one comes; none this far into closing
@@ -75,7 +75,7 @@ export const PLAN = {
   },
   lateBack: {every: 12, most: 6},
   // Seconds of Friday's spree, on top of its 90: a good week earns about 50.
-  pay: {order: 0.4, perUnit: 0.1, flash: 1, perfect: 0.2, together: 0.15, goodDay: 2.5, billPerSecond: 120},
+  pay: {order: 0.25, perUnit: 0.06, flash: 1, perfect: 0.12, together: 0.08, carried: 0.15, goodDay: 2.5, billPerSecond: 120},
   tidy: {things: 3, within: 55, smile: 1.2, patience: 22}, // meters from the bench; seconds they wait for you before the day ends without them
   writeUp: {under: 50, over: 80, last: 4},
   closing: {overtime: 70, least: 45},

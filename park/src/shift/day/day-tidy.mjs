@@ -54,6 +54,6 @@ export function nextTidy(day) {
   const p = day.hand?.leftover && day.hand.p
   if (p) return {text: 'Put it back where it lives', verb: 'Put it back', where: day.signOf(p), at: p.place}
   if (day.phaseId === 'closing' && day.leftovers.length)
-    return {text: 'Things to bring home', verb: 'Take', where: 'Packing bench', at: day.closest('bench')}
+    return {text: 'Things to bring home', verb: 'Take', where: 'Packing bench', at: day.closest('bench'), tidy: true}
   return null
 }

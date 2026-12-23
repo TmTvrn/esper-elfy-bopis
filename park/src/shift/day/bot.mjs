@@ -6,7 +6,7 @@ import {PLAN} from './day-plan.mjs'
 
 // way: how often it knows the way at once, and again after every wrong shelf; scan: how often it scans; care: how rarely it takes the neighbor or misreads a code;
 // greed: orders on one trip; think: seconds before each thing it does; cars: seconds a guest may wait before it drops everything;
-// kind: does favors and says sorry; counts: says no to what it cannot finish in time
+// kind: does favors and says sorry; counts: says no to what it cannot finish in time, and carries two bags
 export const SKILLS = {
   careful: {way: 0.92, scan: 0.5, care: 0.99, greed: 3, think: 0.35, cars: 50, kind: true, counts: true},
   ordinary: {way: 0.7, scan: 0.25, care: 0.9, greed: 2, think: 0.7, cars: 55, kind: true, counts: false},
@@ -98,6 +98,11 @@ export class DayBot {
       this.stow(h)
       return null
     }
+    // Two bags on one walk, when a second guest is here for one from the same shelf.
+    if (this.skill.counts && car && h?.type === 'order' && !h.more.length) {
+      const at = car.order.parts.length === 1 && d.stage(car.order.parts[0].temp)
+      if (at && at.l === d.me.l && Math.hypot(at.stand[0] - d.me.x, at.stand[1] - d.me.z) < 3) return {key: 'two' + car.order.no, at}
+    }
     // A car nobody has: go when it has waited long enough, sooner with an empty cart, later for an order the others picked.
     if (car && !h && d.waited(car) > this.skill.cars + (car.order.theirs && d.trip.length ? 30 : 0)) {
       const p = car.order.parts.find(p => p.at === 'shelf')
@@ -109,7 +114,7 @@ export class DayBot {
       if (o && !d.open(o).length && o.due - d.t < 60) return {key: 'pack' + o.no, at: d.closest('bench')}
     }
     const w = d.want()
-    if (w.idle || w.choose || (!this.skill.kind && d.leftovers.length)) return null
+    if (w.idle || w.choose || (w.tidy && !this.skill.kind)) return null
     const key = w.verb + (w.line ? w.line.line.key + w.line.line.from + w.line.line.got : w.at.l + w.at.x.toFixed(1) + w.at.z.toFixed(1))
     return {key, at: w.at, line: w.line}
   }
@@ -149,7 +154,7 @@ export class DayBot {
     const cars = d.cars.filter(k => k.state === 'in').sort((a, b) => d.waited(b) - d.waited(a)),
       here = cars.find(k => k.bay.l === d.me.l && Math.hypot(k.bay.stand[0] - d.me.x, k.bay.stand[1] - d.me.z) < 2),
       mine = c.options.find(o => o.id === here?.order.no) || cars.map(k => c.options.find(o => o.id === k.order.no)).find(Boolean)
-    d.act('choose', mine && this.chance(0.7 + care * 0.3) ? mine.id : this.rng.pick(c.options).id)
+    d.act('choose', mine && this.chance(0.5 + care * 0.5) ? mine.id : this.rng.pick(c.options).id)
   }
   // ---- walking ----
   go(goal, dt) {
