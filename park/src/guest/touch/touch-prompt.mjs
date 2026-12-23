@@ -1,13 +1,12 @@
 // The prompt at the foot of the screen, and the card that says what happened.
-const CSS = `#touch{position:fixed;left:50%;bottom:134px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,420px);pointer-events:none;z-index:6;font:600 14px system-ui,sans-serif;color:#fff8e8;text-align:center}
-#touch button,#touch .say{pointer-events:auto;background:#142039ee;border:1px solid #fff5;border-radius:10px;color:inherit;font:inherit}
-#touch button{display:flex;align-items:center;gap:9px;padding:9px 14px;cursor:pointer;touch-action:none;user-select:none}
-#touch button:hover{background:#304561}#touch button:focus-visible{outline:3px solid #ffda85;outline-offset:2px}
-#touch kbd{background:#ffda85;color:#141e36;border-radius:5px;padding:2px 8px;font:bold 13px system-ui}
-#touch .say{padding:8px 14px;font-weight:500}#touch .say b{font:bold 16px Georgia,serif;display:block;letter-spacing:0}#touch [hidden]{display:none}
+const CSS = `#touch{position:fixed;left:50%;bottom:134px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--pg-8);width:min(92vw,420px);pointer-events:none;z-index:6;font:var(--pg-small);color:var(--pg-ink);text-align:center}
+#touch button,#touch .say{pointer-events:auto;background:var(--pg-glass);border:1.5px solid var(--pg-brass);border-radius:var(--pg-pod);box-shadow:var(--pg-thick),var(--pg-floating);color:inherit;font:inherit}
+#touch button{display:flex;align-items:center;gap:var(--pg-8);min-height:44px;padding:var(--pg-6) var(--pg-20) var(--pg-8);cursor:pointer;touch-action:none;user-select:none}
+#touch .say{padding:var(--pg-12) var(--pg-20);border-radius:var(--pg-slab);font:var(--pg-body);text-wrap:balance}#touch .say b{font:var(--pg-label);display:block;margin-bottom:var(--pg-2)}#touch [hidden]{display:none}
 @media(pointer:coarse){#touch kbd{display:none}}
-body:has(#shift.on-the-wrist) #touch button,body:has(#shift.on-the-wrist) #touch .say{background:linear-gradient(170deg,#fffffff2,#d3f1fbf2);color:#0b3350;border:1.5px solid #fff;border-radius:1.5em 1.2em 1.4em 1.1em;box-shadow:0 5px 14px #04203a55;font-family:Fredoka,system-ui,sans-serif}
-body:has(#shift.on-the-wrist) #touch kbd{background:#0b3350;color:#eafaff;border-radius:7px}
+/* beside the cuff it is a piece of the cuff's water */
+body:has(#shift.on-the-wrist) #touch button,body:has(#shift.on-the-wrist) #touch .say{background:var(--pg-water);color:var(--pg-w-ink);border-color:var(--pg-w-a);box-shadow:var(--pg-thick-water),var(--pg-floating)}
+body:has(#shift.on-the-wrist) #touch kbd{background:var(--pg-w-well);color:inherit;box-shadow:inset 0 0 0 1px var(--pg-w-rim)}
 body.working #touch{bottom:230px}body.clean #touch{bottom:24px}body.paused #touch{display:none}`
 
 export function createTouchPrompt() {

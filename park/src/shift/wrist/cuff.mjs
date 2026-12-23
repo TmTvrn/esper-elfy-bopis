@@ -1,5 +1,6 @@
 // The cuff, raised. The wrist comes up from below, the glass unfolds from it on a stem of water, and the world goes on behind.
 // Tab opens and shuts it. The key that pings in play goes to the next page here, 1 to 4 take an offer, arrows and E do the rest.
+// Pages turn both ways: step(-1 | 1), also as the actions 'prev' and 'next', and with Page Up and Page Down.
 import {createSurface, createFocus, button, make, tabs, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
 import {cuffCss} from './cuff-style.mjs'
 import {createOrdersPage} from './cuff-orders.mjs'
@@ -14,11 +15,13 @@ const PAGES = [
     {id: 'crew', label: 'Crew', icon: 'crew'},
   ],
   READ_EVERY = 0.12, // seconds
+  ROOM = 4, // steps in which the header gets shorter
   MOUSE_STEP = 70 // how far the held mouse moves before the focus takes a step
 
 /** ask: {act, keyFor, portrait}. map: what createMapPage takes. arm: {raise(on)}, the wrist in the scene, if there is one. */
 export function createCuff({ask, map, arm, hour, changed}) {
   addCss('dw-cuff-css', cuffCss)
+  const heard = new Map() // message -> what the clock said when it came
   let el = null,
     focus = null,
     pages = null,
@@ -26,7 +29,9 @@ export function createCuff({ask, map, arm, hour, changed}) {
     wait = 0,
     view = null,
     last = 'orders',
-    read = 0, // how many messages were seen
+    seen = -Infinity, // when the newest message came that was read
+    way = 0, // which way a page turns: 1 to the right, -1 to the left
+    fits = '',
     dx = 0,
     dy = 0,
     parts = {}
@@ -39,7 +44,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     const plan = createMapPage(map)
     pages = {
       orders: createOrdersPage({...ask, slice: plan.slice, light: e => ask.light(e)}),
-      messages: createMessagesPage(ask),
+      messages: createMessagesPage({...ask, when: m => heard.get(idOf(m)), fresh: m => m.t > seen}),
       crew: createCrewPage(ask),
       map: plan,
     }
@@ -57,7 +62,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     parts.body = page
     parts.skin = createCuffBody()
     parts.sheet = make('div', 'c-sheet', [
-      make('div', 'c-top', [bar, facts]),
+      (parts.top = make('div', 'c-top', [bar, facts])),
       page,
       make('div', 'c-foot', [pinger, (parts.hints = make('div', 'c-hints dw-dim'))]),
     ])
@@ -72,6 +77,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     parts.open = make('div', 'c-open', [parts.skin.el, parts.sheet])
     parts.wrist = wrist
     el.append(parts.open, wrist)
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => focus && fit()).observe(parts.sheet)
     // The skin leans toward what has the focus, once that has come to rest.
     el.addEventListener('dw:lit', e => requestAnimationFrame(() => focus && parts.skin.lean(e.target.getBoundingClientRect())))
     parts.pinger = pinger
@@ -81,11 +87,25 @@ export function createCuff({ask, map, arm, hour, changed}) {
     })
   }
   const away = () => button({label: 'Put away', icon: 'cross', sound: 'back', cls: 'c-away', press: () => me.lower()})
+  const both = () => ask.keyFor('prev') && ask.keyFor('next')
   const hints = () => [
-    make('span', '', [make('span', 'dw-key', ask.keyFor('ping')), ' next page']),
-    make('span', '', [make('span', 'dw-key', ask.keyFor('use')), ' choose']),
-    make('span', '', [make('span', 'dw-key', ask.keyFor('cuff')), ' put away']),
+    both()
+      ? make('span', '', [make('span', 'dw-key', ask.keyFor('prev')), make('span', 'dw-key', ask.keyFor('next')), 'pages'])
+      : make('span', '', [make('span', 'dw-key', ask.keyFor('ping')), 'next page']),
+    make('span', '', [make('span', 'dw-key', ask.keyFor('use')), 'choose']),
+    make('span', '', [make('span', 'dw-key', ask.keyFor('cuff')), 'put away']),
   ]
+  /** The header gives up its least important words when it is full: first those beside the numbers, then the icons, then the names of the pages that are shut. */
+  function headroom() {
+    const {top} = parts,
+      key = [top.clientWidth, el.style.getPropertyValue('--size'), last, bar.textContent, view?.spree, view?.sorries].join()
+    if (key === fits || !top.clientWidth) return
+    fits = key
+    for (let i = 0; i < ROOM; i++) {
+      top.dataset.room = i
+      if (top.scrollWidth <= top.clientWidth + 1) break
+    }
+  }
   /** The skin fits the room there is, and starts from where the dome is. */
   function fit() {
     const {sheet, wrist, open} = parts,
@@ -99,12 +119,22 @@ export function createCuff({ask, map, arm, hour, changed}) {
     parts.body.querySelector('button,[data-focus]') ||
     parts.pinger
   function show(id) {
+    way ||= Math.sign(PAGES.findIndex(p => p.id === id) - PAGES.findIndex(p => p.id === last))
+    parts.body.style.setProperty('--way', way)
+    if (way) parts.skin.turn(way)
+    way = 0
     last = el.dataset.page = id
     parts.body.replaceChildren(pages[id].el)
     pages[id].opened?.()
-    if (id === 'messages') read = view?.messages.length || 0
     update()
     ask.light?.(null)
+  }
+  /** Only the newest twelve are kept, so they are told apart by when they came, not counted. */
+  const unread = v => v.messages.filter(m => m.t > seen).length
+  const idOf = m => `${m.t} ${m.text}`
+  /** Remembers what the clock said when each message came. */
+  function listen(v) {
+    for (const m of v.messages) if (!heard.has(idOf(m))) heard.set(idOf(m), m.clock || v.clock)
   }
   function update() {
     if (!view) return
@@ -117,9 +147,10 @@ export function createCuff({ask, map, arm, hour, changed}) {
     if (parts.late.textContent !== late) parts.late.textContent = late
     parts.ping.dw.set(view.ping.ready)
     parts.pinger.classList.toggle('full', view.ping.ready >= 1)
-    if (last === 'messages') read = view.messages.length
-    bar.dw.count('messages', Math.max(0, view.messages.length - read))
+    if (last === 'messages') seen = view.messages[0]?.t ?? seen
+    bar.dw.count('messages', unread(view))
     bar.dw.count('orders', view.offers.length)
+    headroom()
   }
   const mouse = e => {
     if (!document.pointerLockElement || !focus) return
@@ -136,6 +167,13 @@ export function createCuff({ask, map, arm, hour, changed}) {
     e.stopImmediatePropagation()
     focus.act('ok')
   }
+  const turned = e => {
+    const d = {PageUp: -1, PageDown: 1}[e.code]
+    if (!d) return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    me.step(d)
+  }
   const me = {
     get up() {
       return !!focus
@@ -143,6 +181,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     raise(v, page) {
       if (focus) return
       view = v
+      listen(v)
       if (!el) build()
       document.body.append(el)
       el.classList.remove('down')
@@ -155,6 +194,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
       show(last)
       arm?.raise(true)
       addEventListener('mousemove', mouse, true)
+      addEventListener('keydown', turned, true)
       addEventListener('mousedown', press, true)
       voice('open')
       changed?.(true)
@@ -169,25 +209,34 @@ export function createCuff({ask, map, arm, hour, changed}) {
       removeEventListener('resize', fit)
       parts.skin.lean(null)
       removeEventListener('mousemove', mouse, true)
+      removeEventListener('keydown', turned, true)
       removeEventListener('mousedown', press, true)
       voice('close')
       changed?.(false)
     },
+    /** To the next page (1) or the one before (-1), round and round. */
+    step(d) {
+      if (!focus) return
+      way = Math.sign(d)
+      bar.dw.step(way)
+    },
     /** An action from the keys or the pad; true when the cuff took it. */
     act(a) {
       if (!focus) return false
-      if (a === 'next' || a === 'ping') return (bar.dw.step(1), true)
+      if (a === 'next' || a === 'ping' || a === 'prev') return (me.step(a === 'prev' ? -1 : 1), true)
       const n = /^choice(\d)$/.exec(a)
       if (n) return (last === 'orders' && pages.orders.pick(+n[1] - 1), true)
       return focus.act(a === 'use' ? 'ok' : a)
     },
     frame(dt, latest) {
-      if (!focus || (wait -= dt) > 0) return
+      if ((wait -= dt) > 0) return
       wait = READ_EVERY
+      if (latest) listen(latest)
+      if (!focus) return
       view = latest
       update()
     },
-    unread: v => Math.max(0, v.messages.length - read),
+    unread,
     end() {
       me.lower()
       el?.dw.end()

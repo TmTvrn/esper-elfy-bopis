@@ -4,10 +4,14 @@ import {escapeHtml} from '../html.mjs'
 import {keepPointerFree, releasePointer} from '../dialogs.mjs'
 import {createStampPress, hash} from './stamp-drawing.mjs'
 
-const GOLD = '#e2ac4f'
+const GOLD = '#e2ac4f',
+  KIND_KEYS = ['stamp', 'friend', 'prize', 'button']
+// The first page before anything is stamped: a post with its stamp, and where to begin.
+const START =
+  '<div class="nothing"><svg viewBox="0 0 88 88" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="44" cy="79" rx="26" ry="5" fill="#d9c49a"/><path d="M34 78 38 44H50L54 78Z" fill="#8d5a2b" stroke="#241242" stroke-width="2.5"/><path d="M20 34q0-6 6-6H62q6 0 6 6v4q0 6-6 6H26q-6 0-6-6Z" fill="#e2ac4f" stroke="#241242" stroke-width="2.5"/><path d="M37 28q3-6 0-12a7.5 7.5 0 1 1 14 0q-3 6 0 12Z" fill="#c4544c" stroke="#241242" stroke-width="2.5"/><path d="M41 10q2-3 5-2" fill="none" stroke="#fff4da" stroke-width="2.5"/><path d="M12 14l5 4M9 27h6M76 14l-5 4M79 27h-6" stroke="#17839a" stroke-width="3" fill="none"/></svg><b>Your first stamp is waiting</b><p>Every land has a stamp post. Choose a land on the map and follow the line on the floor.</p><button data-map class="primary">Open the map</button></div>'
 
 /** ours: the buttons on the guests' side; sewn(): how many of them are found. faces(): paints the friends' portraits. */
-export function createPassportBook({store, lands, friends, prizes, buttons, ours, sewn, painter, faces, dialog, show}) {
+export function createPassportBook({store, lands, friends, prizes, buttons, ours, sewn, painter, faces, dialog, show, openMap}) {
   const {all, complete, count} = store,
     press = createStampPress({lands, painter})
   const tab = k => (k === 'button' ? `${sewn()} of ${ours.length}` : `${count(k)} of ${all[k].length}`)
@@ -34,11 +38,12 @@ export function createPassportBook({store, lands, friends, prizes, buttons, ours
     complete()
       ? `<svg class="seal" viewBox="-30 -30 60 60" role="img" aria-label="Gold seal: every land stamped"><polygon points="${star(18, 29, 24)}" fill="${GOLD}"/><circle r="21" fill="#ffd98a" stroke="#8d5a2b" stroke-width="1.5"/><polygon points="${star(8, 15, 6)}" fill="#8d5a2b"/></svg>`
       : `<svg class="seal" viewBox="-30 -30 60 60" role="img" aria-label="The seal comes with the last stamp"><circle r="24" fill="none" stroke="${GOLD}" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 4"/></svg>`
-  book.innerHTML = `<div class="cover">${wheel}<div><h2>Park Passport</h2><small>Wonder Wheel · The Sixth Berth</small></div><span class="sealed"></span><button class="x" data-close aria-label="Close passport">×</button></div>
+  book.innerHTML = `<div class="cover">${wheel}<div><h2>Park Passport</h2><small>Wonder Wheel · The Sixth Berth</small></div><span class="sealed"></span></div>
   <div role="tablist" aria-label="Pages">${[['stamp', 'Stamps'], ['friend', 'Friends'], ['prize', 'Prizes'], ['button', 'Buttons']]
     .map(([k, n]) => `<button role="tab" data-page="${k}">${n} <span></span></button>`)
     .join('')}</div>
-  <div class="leaf" tabindex="0"></div>`
+  <div class="leaf" tabindex="0"></div>
+  <div class="foot"><button class="back" data-close>Back</button><div class="again"></div></div>`
   // a strip of cloth with a hole for every button; a found one is sewn on in its own colors
   const hole = q => {
     const on = store.has('button', q.key),
@@ -52,7 +57,8 @@ export function createPassportBook({store, lands, friends, prizes, buttons, ours
       .map(hole)
       .join('')}</ul>`
   }
-  const leaf = book.querySelector('.leaf')
+  const leaf = book.querySelector('.leaf'),
+    again = book.querySelector('.again')
   let page = 'stamp',
     asking = false
   function draw() {
@@ -63,9 +69,15 @@ export function createPassportBook({store, lands, friends, prizes, buttons, ours
       t.setAttribute('aria-selected', String(k === page))
       t.querySelector('span').textContent = tab(k)
     }
-    const {has} = store
+    const {has} = store,
+      fresh = all[KIND_KEYS.find(k => k === page)].every(k => !has(page, k))
+    again.innerHTML = asking
+      ? `<span>Clear every stamp, friend, prize and button?</span><button data-no>Keep them</button><button data-yes>Clear them all</button>`
+      : page === 'prize' && KIND_KEYS.some(count)
+        ? `<button data-again>Start again</button>`
+        : ''
     if (page === 'stamp')
-      leaf.innerHTML = `<p>Find the stamp post in each land.</p><ul class="stamps">${all.stamp.map(k => `<li class="${has('stamp', k) ? 'got' : ''}">${has('stamp', k) ? `<img src="${press(k)}" alt="Stamped:">` : '<i aria-hidden="true"></i>'}<b${own(k)}>${escapeHtml(lands[k].name)}</b></li>`).join('')}</ul>`
+      leaf.innerHTML = `${fresh ? START : '<p>Find the stamp post in each land.</p>'}<ul class="stamps">${all.stamp.map(k => `<li class="${has('stamp', k) ? 'got' : ''}">${has('stamp', k) ? `<img src="${press(k)}" alt="Stamped:">` : '<i aria-hidden="true"></i>'}<b${own(k)}>${escapeHtml(lands[k].name)}</b></li>`).join('')}</ul>`
     else if (page === 'button') leaf.innerHTML = mending()
     else {
       const rows = page === 'friend' ? friends.map(f => [f.slug, f.name]) : prizes.map((n, i) => [String(i), n])
@@ -91,14 +103,11 @@ export function createPassportBook({store, lands, friends, prizes, buttons, ours
         })
         .join('')}</ul>`
     }
-    if (page === 'prize')
-      leaf.innerHTML += asking
-        ? `<div class="again"><span>Clear every stamp, friend, prize and button?</span><button data-yes>Yes, clear them</button><button data-no>Keep them</button></div>`
-        : `<div class="again"><button data-again>Start again</button></div>`
   }
   book.addEventListener('click', e => {
     const b = e.target.closest('button')
     if (!b) return
+    if ('map' in b.dataset) return openMap()
     if (b.dataset.page) {
       page = b.dataset.page
       asking = false
@@ -110,7 +119,7 @@ export function createPassportBook({store, lands, friends, prizes, buttons, ours
       asking = false
     } else return
     draw()
-    if (b.hasAttribute('data-again')) leaf.querySelector('[data-no]').focus()
+    if (b.hasAttribute('data-again')) again.querySelector('[data-no]').focus()
     else if (!b.isConnected) leaf.focus()
   })
   book.addEventListener('keydown', e => {
