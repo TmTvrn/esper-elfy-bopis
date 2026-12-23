@@ -2,7 +2,7 @@
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp,leafBlade} from '../../building/spring.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 const F=12.08,GOLD='#e8ae48',GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
 // Opal Atelier: a fan of cut opal set on two twisted gold stems, drops hung by size like a necklace.
 function opal(){
@@ -12,7 +12,7 @@ function opal(){
  for(const d of [0,.3])b.bar(Array.from({length:13},(_,i)=>arc(i/12,d)),d?.04:.075,{c:d?'#ffe3a6':'#c98a3c',n:6,seg:44})
  for(let i=1;i<40;i++){const t=i/40,big=1-Math.abs(((i%8)-4)/4),l=.12+.5*big,p=arc(t);b.bar([p,[p[0],p[1]-l,z]],.008,{c:GOLD,n:4,seg:2});b.ball(.06+.09*big,p[0],p[1]-l-.1,z,{c:gem[i%5],gem:true,glow:true,s:[.8,1.5,.6]});if(i%2)b.bar([p,arc(t,.3)],.012,{c:GOLD,n:4,seg:2})}
  const cx=(x0+x1)/2;for(let i=0;i<9;i++){const a0=PI*i/9,a1=PI*(i+1)/9,m=(a0+a1)/2,R=1.15+.3*(i%2),y=F+5.15,P=(a,r)=>[cx+r*cos(a),y+r*.75*sin(a),z];for(const f of [[P(a0,.3),P(a1,.3),P(m,R)],[P(a0,.3),P(m,R),P(a1,.3)]])b.tri(...f,{c:gem[i%5],glow:true})}
- put(b,'opal front')
+ addTopFloorMeshes(b,'opal front')
 }
 // High Orchard: two living trunks lean together over the way in, hung with fruit lamps.
 function orchard(){
@@ -22,6 +22,6 @@ function orchard(){
  for(const [x,s] of [[26.15,1],[35.2,-1]])for(let k=0;k<4;k++)limb([[x,F+.35,z],[x+.35*cos(k*1.6),F+.1,z+.35*sin(k*1.6)],[x+.6*cos(k*1.6),F+.02,z+.6*sin(k*1.6)]],.12)
  for(let i=0;i<90;i++){const t=hash(i,1),x=lerp(26.2,35.2,t),y=F+3.9+1.35*sin(PI*t)+.45*hash(i,2);leafBlade(b,[x,y,z+(hash(i,3)-.5)*.5],hash(i,4)*tau,.42+.3*hash(i,5),.15,GREEN[i%4],-.2+.5*hash(i,6))}
  for(let i=0;i<9;i++){const t=(i+.7)/9.4,x=lerp(26.8,34.6,t),y=F+4.1+.95*sin(PI*t),l=.25+.5*hash(i,7),c=['#ff9a4a','#ff6f8f','#ffd25a'][i%3];b.bar([[x,y,z-.15],[x,y-l,z-.15]],.01,{c:GOLD,n:4,seg:2});b.lathe([[0,-.2],[.14,-.1],[.17,.05],[.07,.17],[0,.19]],x,y-l-.15,z-.15,{n:8,c:[mix(c,'#a02a3a',.3),mix(c,'#fff0c0',.4)],glow:true})}
- put(b,'orchard front')
+ addTopFloorMeshes(b,'orchard front')
 }
 export function fronts(){opal();orchard()}

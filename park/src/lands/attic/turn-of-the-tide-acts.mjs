@@ -6,7 +6,7 @@ import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp} from '../../building/spring.mjs'
 import {every,time} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {WEAVER} from '../cloud-garden/choir-conductor-and-weaver.mjs'
 import {lift} from '../../motion/tidekeeper.mjs'
 import {smoothstep} from '../../core/math.mjs'
@@ -61,7 +61,7 @@ function folded(){
 // Opal Atelier: the wheel behind the weaver turns all day; now it stops and its gems light in turn, then the drops along the front.
 function atelier(){
  const [X,Z,a]=WEAVER,n=12,r=.62,h=3.02,b=builder(),w=builder()
- b.at(X,F,Z,a,()=>{for(const s of [-1,1])b.bar([[s*.5,.3,.5],[s*.34,1.5,.62],[0,h,.6]],.032,{c:['#8d5a2b',GOLD],n:6,seg:10});b.ball(.08,0,h,.62,{c:GOLD})});put(b,'opal wheel stand')
+ b.at(X,F,Z,a,()=>{for(const s of [-1,1])b.bar([[s*.5,.3,.5],[s*.34,1.5,.62],[0,h,.6]],.032,{c:['#8d5a2b',GOLD],n:6,seg:10});b.ball(.08,0,h,.62,{c:GOLD})});addTopFloorMeshes(b,'opal wheel stand')
  w.ring(r,.03,0,0,0,{c:GOLD,n:36});w.ring(r*.48,.018,0,0,0,{c:'#ffe3a6',n:24});w.ball(.11,0,0,-.03,{c:'#efe6d2',gem:true,s:[1,1,.6]})
  for(let i=0;i<n;i++){const q=tau*i/n;w.bar([[.1*cos(q),.1*sin(q),0],[r*cos(q),r*sin(q),0]],.012,{c:GOLD,n:4,seg:1});const m=q+PI/n;w.tri([r*.48*cos(m),r*.48*sin(m),-.01],[r*cos(q),r*sin(q),0],[r*cos(q+tau/n),r*sin(q+tau/n),0],{c:GEM[i%5]});w.tri([r*.48*cos(m),r*.48*sin(m),-.01],[r*cos(q+tau/n),r*sin(q+tau/n),0],[r*cos(q),r*sin(q),0],{c:GEM[i%5]})}
  const G=new T.Group();G.userData.moving=true;G.position.copy(V(X,F,Z));G.rotation.y=a;ctx.group('trail2').add(G)

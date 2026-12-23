@@ -7,19 +7,9 @@ import {builder} from '../../core/lean-builder.mjs'
 import * as T from 'three'
 import {Gem,hash,ramp,smooth,lerp,leafBlade,bell} from '../../building/spring.mjs'
 import {mass,shard,RIDGE,BASALT} from '../../core/rock-geometry.mjs'
+import {addTopFloorMeshes,addTrailRocks} from '../../building/top-floor-groups.mjs'
+import {grassTuft,addFlower,hangingVine,TRAIL_GREENS} from '../../props/small-plants.mjs'
 const F=12.08,GOLD='#e8ae48',BARK='#7a5238'
-const GREEN=['#1f7f5c','#2f9a68','#5fbf6e','#23705c']
-// The modules paint every metal part in brass. Here it becomes the metal of the land it stands in; round the spring it stays brass.
-const line=c=>new T.Color(c),BRASS=[line('#8d5a2b'),line('#e8ae48')],OWN=Object.fromEntries(['cloud','paper','orchard'].map(k=>[k,LANDS[k].metal.map(line).reverse()]))
-const landAt=(x,z)=>Math.hypot(x,z-28)<17.2?null:x>-9.1&&x<22&&z<12.7?'paper':x<(z<17?-9.1:-13.7)?'cloud':'orchard'
-function metals(g){const P=g.attributes.position.array,C=g.attributes.color.array,[a,b]=BRASS,d=[b.r-a.r,b.g-a.g,b.b-a.b],q=d[0]**2+d[1]**2+d[2]**2
- for(let i=0;i<P.length;i+=3){const v=[C[i]-a.r,C[i+1]-a.g,C[i+2]-a.b],t=(v[0]*d[0]+v[1]*d[1]+v[2]*d[2])/q;if(t<-.01||t>1.01||Math.hypot(v[0]-t*d[0],v[1]-t*d[1],v[2]-t*d[2])>.004)continue
-  const k=landAt(P[i],-P[i+2]);if(!k)continue;const [e,f]=OWN[k];C[i]=e.r+(f.r-e.r)*t;C[i+1]=e.g+(f.g-e.g)*t;C[i+2]=e.b+(f.b-e.b)*t}}
-export function put(b,name,level='2',ground=false){const g=b.done(ground);for(const [k,m] of [['solid',solid],['glow',lit],['glass',glass]])if(g[k]){if(k==='solid'&&level==='2')metals(g[k]);const o=new T.Mesh(g[k],m);o.name=name;ctx.group('trail'+level).add(o)}}
-export const rocks=(g,name)=>ctx.group('trail2').add(g.mesh(solid,name))
-export function tuft(b,x,y,z,s,seed,n=6){for(let i=0;i<n;i++)leafBlade(b,[x+(hash(seed,i)-.5)*.2*s,y,z+(hash(seed,i+7)-.5)*.2*s],hash(seed,i+3)*tau,(.38+.3*hash(seed,i+20))*s,.085*s,GREEN[i%4],.7)}
-export function bloom(b,x,y,z,s,c){b.bar([[x,y,z],[x+.03*s,y+.2*s,z]],.012*s,{c:'#3f8f5a',n:4,seg:2});for(let j=0;j<5;j++){const a=tau*j/5;b.ball(.055*s,x+.03*s+.055*s*cos(a),y+.22*s,z+.055*s*sin(a),{c,s:[1.15,.6,1.15],gem:true})}b.ball(.035*s,x+.03*s,y+.24*s,z,{c:'#ffe28a',glow:true,detail:0})}
-export function vine(b,x,y,z,l,seed,dx=0,dz=0){const n=Math.ceil(l/.16);for(let i=0;i<n;i++){const u=i/n;b.ball(.085-.045*u,x+.04*sin(i*1.9+seed)+dx*u,y-i*.16,z+.04*cos(i*1.3+seed)+dz*u,{c:i%4===3?'#ff93c0':GREEN[(i+Math.floor(seed))%4],s:[1.15,1.5,.7],gem:true})}}
 
 // ---- the giant --------------------------------------------------------------------------------------------------------
 function giant(){
@@ -52,10 +42,10 @@ function giant(){
    const peak=(x,y,z,r,h,s)=>{const n=8,R=[[1,0],[.72,.28],[.42,.62],[0,1]],pt=(k,i)=>{const [q,u]=R[k],a=tau*(i+.4*hash(k,s))/n,j=1+.22*(hash(i%n,k+s)-.5);return [x+r*q*j*cos(a),y+h*u*(1+.12*(hash(i%n+3,k+s)-.5)*(k<3)),z+r*q*j*sin(a)]}
      for(let k=0;k<3;k++)for(let i=0;i<n;i++){const c=k===2?['#d9d0f5','#ffffff']:k===1?['#7f6bc4','#b7a2ec']:['#54409a','#8a72c8'],ink=(nn,p,q)=>new T.Color(mix(c[0],c[1],Math.max(0,Math.min(1,.45+.5*nn.y-.4*nn.x+(q-.5)*.3))));g.quad(pt(k,i),pt(k+1,i),pt(k+1,i+1),pt(k,i+1),ink)}}
    peak(-.3,.86,-1.9,.55,.82,2);peak(.12,.84,-2.02,.36,.46,5);peak(-.72,.85,-1.98,.33,.4,8)
-   for(let i=0;i<26;i++){const a=tau*i/26,x=-.3+cos(a)*(.72+.16*hash(i)),z=-1.92+sin(a)*(.5+.1*hash(i,2));b.ball(.11,x,.88,z,{c:GREEN[i%4],s:[1.3,.6,1.1],detail:0});if(i%2)bloom(b,x,.9,z,.8+.4*hash(i,3),['#ff9ac8','#ffffff','#c7a0ff'][i%3])}
+   for(let i=0;i<26;i++){const a=tau*i/26,x=-.3+cos(a)*(.72+.16*hash(i)),z=-1.92+sin(a)*(.5+.1*hash(i,2));b.ball(.11,x,.88,z,{c:TRAIL_GREENS[i%4],s:[1.3,.6,1.1],detail:0});if(i%2)addFlower(b,x,.9,z,.8+.4*hash(i,3),['#ff9ac8','#ffffff','#c7a0ff'][i%3])}
    // moss, flowers and a sapling on the shoulders
-   for(let i=0;i<46;i++){const s=i%2?1:-1,a=hash(i)*tau,r=hash(i,2)*.62,x=s*(1.5+.1*hash(i,4))+r*cos(a),z=.25+r*sin(a),y=3.36-.55*r*r+.05*hash(i,5);b.ball(.14+.08*hash(i,6),x,y-.02,z,{c:GREEN[(i>>1)%4],s:[1.3,.5,1.2],detail:0});if(i%3===0)bloom(b,x,y+.04,z,1.1,i%9?'#c7a0ff':'#ff9ac8')}
-   for(let i=0;i<8;i++)vine(b,-2.2-.12*hash(i),2.7+.3*hash(i,3),-.3+i*.12,.5+.7*hash(i,8),i)
+   for(let i=0;i<46;i++){const s=i%2?1:-1,a=hash(i)*tau,r=hash(i,2)*.62,x=s*(1.5+.1*hash(i,4))+r*cos(a),z=.25+r*sin(a),y=3.36-.55*r*r+.05*hash(i,5);b.ball(.14+.08*hash(i,6),x,y-.02,z,{c:TRAIL_GREENS[(i>>1)%4],s:[1.3,.5,1.2],detail:0});if(i%3===0)addFlower(b,x,y+.04,z,1.1,i%9?'#c7a0ff':'#ff9ac8')}
+   for(let i=0;i<8;i++)hangingVine(b,-2.2-.12*hash(i),2.7+.3*hash(i,3),-.3+i*.12,.5+.7*hash(i,8),i)
    b.bar([[1.5,3.3,.4],[1.6,3.8,.42],[1.5,4.25,.4]],t=>.07-.03*t,{c:BARK});for(let i=0;i<5;i++){const a=tau*i/5;b.ball(.26,1.5+.24*cos(a),4.3+.1*(i%2),.4+.24*sin(a),{c:i%2?'#ff9ac8':'#ffc9e0',s:[1,.75,1],detail:0})}
    // A small guide stands on the fingertips: pod body, two eyes on stalks, a leaf coat and a brass spyglass.
    b.at(.84,1.16,-2.02,.7,()=>{
@@ -66,8 +56,8 @@ function giant(){
    })
  }))
  // foot of the clearing: boulders, grass and flowers that hide the join with the floor
- for(let i=0;i<30;i++){const a=tau*i/30+.1,r=2.25+.22*hash(i,3),x=28.8+r*cos(a),z=30.6+r*1.02*sin(a);if(hash(i,9)>.45)mass(g,[x,F+.1,z],[.24+.16*hash(i),.2+.1*hash(i,2),.24],{seed:i+200,detail:1,pal:RIDGE});else tuft(b,x,F,z,1.1,i);if(i%3===0)bloom(b,x+.1,F+.08,z,1.4,'#ff9ac8')}
- rocks(g,'giant');put(b,'giant dressing')
+ for(let i=0;i<30;i++){const a=tau*i/30+.1,r=2.25+.22*hash(i,3),x=28.8+r*cos(a),z=30.6+r*1.02*sin(a);if(hash(i,9)>.45)mass(g,[x,F+.1,z],[.24+.16*hash(i),.2+.1*hash(i,2),.24],{seed:i+200,detail:1,pal:RIDGE});else grassTuft(b,x,F,z,1.1,i);if(i%3===0)addFlower(b,x+.1,F+.08,z,1.4,'#ff9ac8')}
+ addTrailRocks(g,'giant');addTopFloorMeshes(b,'giant dressing')
 }
 // ---- the gate ---------------------------------------------------------------------------------------------------------
 function ridgeGate(){
@@ -79,11 +69,11 @@ function ridgeGate(){
  for(const [x,h,w] of [[14.9,1.25,.7],[16.1,1.7,.8],[17.5,2.15,1],[18.7,1.55,.8],[20.1,1.1,.6]]){const y=F+4.4+.55*sin(PI*(x-14.9)/5.3);shard(g,[x,y,z],[x+.35,y+.1+h,z+.15],w,.7,{pal:RIDGE,seed:x*9|0})}
  // crystals in the seams, moss on top, vines and one seed lantern on a chain
  for(let i=0;i<9;i++){const s=i%2?1:-1,x=s<0?15.35+.1*hash(i):19.7-.1*hash(i);b.ball(.1+.06*hash(i,2),x,F+.5+i*.4,z-.8,{c:['#ff9ae0','#7ff0ff','#c99bff'][i%3],gem:true,glow:true,s:[.6,1.8,.6],rz:s*.5})}
- for(let i=0;i<20;i++){const u=i/19,x=lerp(14.8,20.3,u),y=F+4.75+.85*sin(PI*u);b.ball(.24+.1*hash(i),x,y,z-.35+.7*hash(i,4),{c:GREEN[i%4],s:[1.3,.55,1.2],detail:0});if(i%2)bloom(b,x,y+.1,z-.4,1.5,i%4===1?'#ff9ac8':'#ffffff')}
- for(let i=0;i<13;i++){const u=(i+.5)/13;vine(b,lerp(15.4,19.6,u),F+3.85+.7*sin(PI*u),z-.75+.1*hash(i),.35+.9*hash(i,7)*(Math.abs(u-.5)*1.5+.25),i)}
+ for(let i=0;i<20;i++){const u=i/19,x=lerp(14.8,20.3,u),y=F+4.75+.85*sin(PI*u);b.ball(.24+.1*hash(i),x,y,z-.35+.7*hash(i,4),{c:TRAIL_GREENS[i%4],s:[1.3,.55,1.2],detail:0});if(i%2)addFlower(b,x,y+.1,z-.4,1.5,i%4===1?'#ff9ac8':'#ffffff')}
+ for(let i=0;i<13;i++){const u=(i+.5)/13;hangingVine(b,lerp(15.4,19.6,u),F+3.85+.7*sin(PI*u),z-.75+.1*hash(i),.35+.9*hash(i,7)*(Math.abs(u-.5)*1.5+.25),i)}
  b.bar([[17.45,F+4.5,z-.3],[17.45,F+4,z-.3]],.014,{c:GOLD,n:4,seg:2});b.lathe([[0,-.3],[.17,-.12],[.2,.08],[.1,.26],[0,.3]],17.45,F+3.75,z-.3,{n:6,c:['#ffb24a','#fff2c0'],glow:true});b.ring(.2,.02,17.45,F+3.8,z-.3,{c:GOLD,rx:PI/2,n:6})
- for(const x of [14.9,20.2]){tuft(b,x,F,z-1.05,1.4,x*3|0);tuft(b,x,F,z+1.05,1.4,x*5|0)}
- rocks(g,'ridge gate');put(b,'gate dressing')
+ for(const x of [14.9,20.2]){grassTuft(b,x,F,z-1.05,1.4,x*3|0);grassTuft(b,x,F,z+1.05,1.4,x*5|0)}
+ addTrailRocks(g,'ridge gate');addTopFloorMeshes(b,'gate dressing')
 }
 // ---- cooled lava runs flush in the paving from the peak past the giant to the Lava Cube ----------------------------------
 function lavaPath(){
@@ -121,9 +111,9 @@ function camp(){
  for(let i=0;i<15;i++)b.box(.23,.03,3.1,36.32+i*.245,F+.012,33.75,{c:i%3?'#8f6444':'#a5764f'});for(const z of [32.2,35.3])b.box(3.66,.05,.09,38.03,F+.02,z,{c:GOLD})
  for(const z of [32.7,35]){b.lathe([[.24,0],[.2,.08],[.07,.2],[.06,1.05],[.11,1.12]],39.25,F,z,{n:8,c:['#3a2a45','#7a5a86']});b.cyl(.09,.62,39.28,F+1.28,z,{c:['#c98a3c','#ffe0a0'],rz:PI/2-.12,n:10});b.ring(.13,.02,39.58,F+1.32,z,{c:'#fff2c0',ry:PI/2,n:12});b.ring(.1,.018,38.97,F+1.24,z,{c:'#2a1a3a',ry:PI/2,n:12})}
  for(const z of [32.25,35.4]){b.bar([[39.55,F,z],[39.4,F+2.6,z],[38.6,F+3.5,z],[37.4,F+3.75,z]],t=>.1-.05*t,{c:BARK,n:6,seg:10});b.bar([[36.4,F,z],[36.5,F+2.6,z],[36.9,F+3.45,z],[37.4,F+3.75,z]],t=>.09-.04*t,{c:BARK,n:6,seg:10})}
- b.bar([[37.4,F+3.75,32.1],[37.4,F+3.95,33.8],[37.4,F+3.75,35.5]],.07,{c:BARK,n:6,seg:6});for(let i=0;i<22;i++){const z=32.2+3.2*hash(i,2),s=i%2?1:-1;leafBlade(b,[37.4+s*.1,F+3.8,z],(s>0?0:PI)-.3+hash(i)*.6,1.35+.5*hash(i,4),.28,GREEN[i%4],-.12)}
+ b.bar([[37.4,F+3.75,32.1],[37.4,F+3.95,33.8],[37.4,F+3.75,35.5]],.07,{c:BARK,n:6,seg:6});for(let i=0;i<22;i++){const z=32.2+3.2*hash(i,2),s=i%2?1:-1;leafBlade(b,[37.4+s*.1,F+3.8,z],(s>0?0:PI)-.3+hash(i)*.6,1.35+.5*hash(i,4),.28,TRAIL_GREENS[i%4],-.12)}
  for(let i=0;i<5;i++){const x=36.8+i*.55,z=32.6+i*.5;b.bar([[x,F+3.6,z],[x,F+3.1,z]],.008,{c:GOLD,n:4,seg:2});bell(b,x,F+3.15,z,1)}
- rocks(g,'camp stones');put(b,'camp')
+ addTrailRocks(g,'camp stones');addTopFloorMeshes(b,'camp')
 }
 // ---- a bean trellis covers the backs of the shop shelves that face the giant ----------------------------------------------
 function trellis(x0,x1,z,y0,h){
@@ -135,6 +125,6 @@ function trellis(x0,x1,z,y0,h){
  // the side towards the bonsai: laths, fewer leaves and some of the same fruit
  for(let i=0;i<=n*2;i++)b.box(.045,h-.1,.02,lerp(x0+.1,x1-.1,i/n/2),F+y0+h/2,z+.09,{c:i&1?'#a5764f':BARK});for(const v of [.12,.5,.88])b.box(x1-x0,.06,.02,(x0+x1)/2,F+y0+h*v,z+.108,{c:'#c08a5c'})
  for(let i=0;i<84;i++){const x=lerp(x0+.1,x1-.1,hash(i,190)),y=F+y0+h*(.1+.9*Math.sqrt(hash(i,191)));leafBlade(b,[x,y,z+.13+.1*hash(i,195)],-PI/2+(hash(i,192)-.5)*2.4,.46+.26*hash(i,193),.24,['#4fc4a8','#6fd07a','#a0dc74','#35ab8e'][i%4],.75-.45*hash(i,194));if(i%7===0)b.ball(.12,x,y-.08,z+.2,{c:fruit[(i/7|0)%4],s:[1,1.25,1],glow:i%3===0,detail:0})}
- put(b,'bean trellis')
+ addTopFloorMeshes(b,'bean trellis')
 }
 export function trail(){giant();ridgeGate();lavaPath();camp();trellis(26.6,32.1,34.98,.35,3.0)}

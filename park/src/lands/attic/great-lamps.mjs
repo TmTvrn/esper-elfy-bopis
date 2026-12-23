@@ -4,7 +4,7 @@ import {ctx} from '../../core/scene-context.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp} from '../../building/spring.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 const F=12.08,GOLD='#e8ae48',PALE='#ffe3a6',BARK='#6b4126'
 const both=(b,P,Q,R,o)=>{b.tri(P,Q,R,o);b.tri(P,R,Q,o)}
 const thread=(b,x,y,z,top)=>b.bar([[x,y,z],[x,top,z]],.014,{c:GOLD,n:4,smooth:false})
@@ -94,8 +94,8 @@ function burrow(b){
  })
 }
 export function evening(){
- const b=builder();moon(b);dragonet(b);blossom(b);put(b,'evening lamps')
- const l=builder();napDrawer(l);lowDoor(l);burrow(l);put(l,'low finds');ctx.group('trail2')
+ const b=builder();moon(b);dragonet(b);blossom(b);addTopFloorMeshes(b,'evening lamps')
+ const l=builder();napDrawer(l);lowDoor(l);burrow(l);addTopFloorMeshes(l,'low finds');ctx.group('trail2')
  ctx.sign('Mind the nap',-34.72,F+.545,36.36+.235,.42,.07,'#3a2560',PI,'#ffe9b0')
  ctx.sign('Knock low',-8.42+.215,F+.82,12.1,.34,.07,'#a8364f',PI/2,'#fff3da')
  ctx.sign('Berry post',16.12+.16,F+.95,14.2,.5,.09,'#4a2a20',PI/2,'#ffe3a6')

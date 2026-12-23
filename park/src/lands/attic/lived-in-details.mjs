@@ -2,7 +2,7 @@
 import {mix,PI,sin} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {hash} from '../../building/spring.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 const F=12.08,GOLD='#e8ae48'
 export function lived(){
  const b=builder()
@@ -30,5 +30,5 @@ export function lived(){
   for(let i=0;i<9;i++)b.ball(.035,cx-1.6+i*.4,14.05+.42*hash(seed,i),-.36,{c:'#fff0c0',gem:true,glow:true})
   for(let i=0;i<4;i++){const x=cx-1.3+i*.85,y=12.62+.12*hash(i,seed);b.chamfer(.26,.3,.05,x,y,-.03,{c:'#f0c890',r:.02});b.tri([x+.19,y+.15,0],[x-.19,y+.15,0],[x,y+.42,0],{c:'#c8506e'});b.box(.08,.1,.02,x,y,.005,{c:'#ffd98c',glow:true})}
  }
- put(b,'lived in')
+ addTopFloorMeshes(b,'lived in')
 }

@@ -7,7 +7,7 @@ import {builder} from '../../core/lean-builder.mjs'
 import {hash,lerp,ramp} from '../../building/spring.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-import {put} from '../orchard-trail/trail-giant-and-camp.mjs'
+import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {LANDS} from '../../style/lands.mjs'
 const F=12.08,X=-25.42,Z=38.75,WIDE=1.2,H=2.95,MID=1.5,REST=.17,OPEN=1.24
 const ROCK=['#2c1d45','#4a3168','#6d4a8a','#94689f','#bf8fae','#ecc3b4'],AME=['#4a2392','#8f55e6','#c79bff','#f3e3ff'],ROSE=['#8a2472','#ff6fb4','#ffc0dc','#fff2f6'],SEA=['#0f5a74','#39cfd2','#a5f5ec','#effffb'],PAL=[AME,ROSE,AME,SEA]
@@ -60,7 +60,7 @@ export function geodeDoor(){
  for(const s of [-1,1])for(let i=0;i<9;i++){const y=[.05,.3,.12,1.75,2.1,2.35,2.6,2.75,.5][i];crystal(b,[-25.98+.28*hash(i,s+2),F+y,Z+s*(WIDE+.06)],[.2*(hash(i,6)-.5),y<1?1.2:-.8,-s*.9],.1+.1*hash(i,7),.045,i*7+s,i%4===3,4)}
  // two crowns of crystal hold the name, one on the ring street and one in the room
  for(const [x,d] of [[xw+.02,1],[-26.12,-1]])for(let i=0;i<19;i++){const t=PI*i/18,k=i%2,e=.75+.5*k+.2*hash(i,d+9);crystal(b,[x,F+4.3+.3*sin(t),Z+1.36*cos(t)],[.3*d*(k?1:.4),.35+sin(t),1.15*cos(t)],e,.1+.05*k,i*11+d,false,5)}
- put(b,'choir door')
+ addTopFloorMeshes(b,'choir door')
  const halves=[-1,1].map(s=>{const g=half(s).done(false),G=new T.Group();G.name='choir stone';G.userData.moving=true;for(const [k,m] of [['solid',solid],['glow',lit]])if(g[k])G.add(new T.Mesh(g[k],m));G.position.copy(V(X,F,Z));ctx.group('doors2').add(G);return [G,s]})
  let gap=REST
  const show=()=>{for(const [G,s] of halves){G.position.z=-(Z+s*gap);G.position.y=F+.012*sin(gap*17)*(gap>REST+.01&&gap<OPEN-.01)}}
