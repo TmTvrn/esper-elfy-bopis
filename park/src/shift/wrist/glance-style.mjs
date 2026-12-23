@@ -18,7 +18,7 @@ export const glanceCss = `
 
 .dw-glance .score{left:calc(18*var(--u));top:calc(8*var(--u));display:flex;align-items:center;gap:calc(4*var(--u))}
 .score .dw-face{width:calc(70*var(--u));height:calc(70*var(--u));filter:drop-shadow(0 calc(3*var(--u)) calc(4*var(--u)) #06203a88)}
-.score .n{font-size:calc(30*var(--t));color:#fff;text-shadow:0 0 calc(3*var(--u)) #06203ae6,0 calc(1*var(--u)) calc(6*var(--u)) #06203ae6}
+.score .n{font-size:calc(30*var(--t));color:#fff;-webkit-text-stroke:calc(4*var(--u)) #0b2f4e;paint-order:stroke fill;text-shadow:0 calc(1*var(--u)) calc(5*var(--u)) #06203a99}
 .score .why{font:700 calc(20*var(--t)) Fredoka,system-ui;padding:0 .5em .08em;border-radius:1em;opacity:0;transform:translate(-30%,20%) scale(.5);transition:transform var(--pop),opacity .15s}
 .score .why.on{opacity:1;transform:none}.score .why.up{background:#c9f8df;color:#00502f}.score .why.down{background:#ffcabf;color:#7a160b}
 
@@ -100,7 +100,7 @@ export const glanceCss = `
 .hand .code{display:inline-block;letter-spacing:.12em;margin-right:.5em;font-size:calc(22*var(--t))}
 .hand.good{--rim-b:#1c8f62;--c:#8fe8c4}.hand.bad{--rim-b:#d5432f;--c:#ffb09e;--b:#ffd9cd;--a:#fff4ee;--ink:#470b05;--dim:#7a2115}
 .palm .ask{display:none;flex-direction:column;align-items:center;gap:calc(7*var(--u))}.palm .ask.on{display:flex}
-.ask .title{font-size:calc(20*var(--t));color:#fff;text-shadow:0 0 calc(3*var(--u)) #06203ae6,0 calc(1*var(--u)) calc(6*var(--u)) #06203ae6;text-align:center}
+.ask .title{font-size:calc(20*var(--t));color:#fff;-webkit-text-stroke:calc(4*var(--u)) #0b2f4e;paint-order:stroke fill;text-shadow:0 calc(1*var(--u)) calc(5*var(--u)) #06203a99;text-align:center}
 .ask .options{display:flex;gap:calc(8*var(--u));flex-wrap:wrap;justify-content:center;max-width:94vw}
 .dew .option{pointer-events:auto;display:flex;align-items:center;gap:calc(9*var(--u));min-height:calc(max(44px,46*var(--u)));padding:calc(7*var(--u)) calc(19*var(--u)) calc(8*var(--u)) calc(11*var(--u));font:600 calc(16.5*var(--t)) Fredoka,system-ui;color:var(--ink);animation:dwin var(--pop) both;animation-delay:calc(var(--i)*40ms)}
 .option .dw-key{background:var(--ink);color:var(--a);box-shadow:none}
