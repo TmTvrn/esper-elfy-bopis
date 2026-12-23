@@ -75,7 +75,7 @@ export const TALK = {
   great: ['Sit, sit! No, stay standing, this is quick. You were magnificent.', 'If you do that again I will have to invent a new target.'],
   good: ['Good day! Not my favorite word. My favorite word is better.', 'You are on the board. The board is small, but you are on it.'],
   poor: ['Let us talk about your numbers. Your numbers are shy.', 'I am not angry. I am smiling. Those are different.'],
-  crash: ['I counted {n} ambulance rides. The ambulance counted them too.', 'The crowd took photos. Several are on the break room wall.'],
+  crash: ['Ambulance rides today: {n}. The ambulance counted too.', 'The crowd took photos. Several are on the break room wall.'],
 }
 
 export const WRITE_UP = [
