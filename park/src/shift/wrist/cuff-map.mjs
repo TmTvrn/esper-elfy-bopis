@@ -1,10 +1,10 @@
 // The Map page: the park's plan drawn as ponds of light. It shows the lands, the bays, the cart, you, and the flags you set yourself.
 // The lands your orders want are lit. It does not show the way there: knowing that is what you are here for.
 import {make, icon, dress, landMark, voice} from './kit.mjs'
-import {mixHex} from './mix.mjs'
 import {LANDS} from '../../core/lands.mjs'
 import {createParkPlan, heart} from '../../guest/park-plan.mjs'
 import {insidePolygon} from '../../core/polygon.mjs'
+import {tenAtNight, tenSteps} from '../../core/ten-steps.mjs'
 import {LEVEL} from '../sim/work-terms.mjs'
 
 const SHOWN = ['2', '1', '0', 'B'],
@@ -40,6 +40,25 @@ function frameOf(view, box) {
   view.style.setProperty('--pin', u / k)
   const side = view.getAttribute('preserveAspectRatio').startsWith('xMax') ? 1 : 0.5
   return {k, to: (px, py) => [left + (W - w * k) * side + (px - x) * k, (H - h * k) / 2 + (py - y) * k]}
+}
+/** Every land in ten steps of its own color, on the glass it lies on: 2 or 3 calm, 5 wanted, the edge two further, 10 for its name. */
+const calmStep = (id, night) => (id === 'tide' || (night && id !== 'paper' && id !== 'crew') ? 3 : 2) // Tide Court and Paper Lane have nearly the same hue
+function paint(box, from) {
+  const css = getComputedStyle(from),
+    ground = css.getPropertyValue('--b').trim(),
+    night = !!from.closest('.dw-night'),
+    key = ground + night
+  if (!from.isConnected || box.dataset.ground === key) return
+  box.dataset.ground = key
+  const of = new Map()
+  for (const e of box.querySelectorAll('[data-land]')) {
+    const id = e.dataset.land
+    if (!of.has(id)) of.set(id, night ? tenAtNight(LANDS[id].wall[1], ground) : tenSteps(LANDS[id].wall[1]))
+    const ten = of.get(id),
+      calm = calmStep(id, night)
+    for (const [name, step] of [['--calm', calm], ['--shore', calm + 2], ['--lit', 5], ['--edge', 7], ['--word', 10]])
+      e.style.setProperty(name, ten[step - 1])
+  }
 }
 /** ctx: the park's {P, D, groups}. where(): {l, x, z, yaw}. bays: [{tag, l, x, z}]. */
 export function createMapPage({ctx, where, bays = []}) {
@@ -89,12 +108,11 @@ export function createMapPage({ctx, where, bays = []}) {
       sorted = [...lands].sort((a, b) => heart(b.outline).r - heart(a.outline).r)
     let shapes = ''
     for (const a of sorted) {
-      const c = LANDS[a.land],
-        tint = mixHex(a.land === 'crew' ? '#8fa9bd' : mixHex(c.wall[1], c.wall[2], 0.5), '#e9fbff', 0.3)
-      shapes += `<path class="land" data-land="${a.land}" d="${soft(a.outline)}" style="--l:${tint};--e:${mixHex(tint, '#0b2440', 0.45)}"/>`
+      shapes += `<path class="land" data-land="${a.land}" d="${soft(a.outline)}"/>`
       const h = heart(a.outline)
       if (names.some(n => n.land === a.land) || h.r <= 3) continue
-      names.push({land: a.land, x: h.x, y: -h.z, mark: landMark(a.land), word: make('b', 'm-name', c.name)})
+      names.push({land: a.land, x: h.x, y: -h.z, mark: landMark(a.land), word: make('b', 'm-name', LANDS[a.land].name)})
+      names.at(-1).word.dataset.land = a.land
     }
     const pin = (cls, inside) => `<g class="${cls}" style="display:none"><g class="pin">${inside}</g></g>`,
       s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMaxYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="flags"></g>${pin('cartpin', `<ellipse cy="3" rx="13" ry="4.5"/><g class="bob"><path d="M0 2C-5-7-25-15-25-34A25 25 0 0 1 25-34C25-15 5-7 0 2Z"/><circle cy="-34" r="18.5"/><g transform="translate(-13.500 -48) scale(1.12)">${icon('cart').replace('<svg', '<svg width="24" height="24"')}</g></g>`)}${pin('you', '<circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/>')}</svg>`
@@ -220,6 +238,7 @@ export function createMapPage({ctx, where, bays = []}) {
           const parts = plan.lands.filter(a => String(a.level) === l.level && a.land === l.land).map(a => heart(a.outline))
           spot = parts.sort((a, b) => b.r - a.r)[0]
           mark = spot && landMark(l.land)
+          delete picture.dataset.ground
           picture.replaceChildren(map, ...(mark ? [mark] : []))
           lay()
           const steps = SHOWN.indexOf(w.l) - SHOWN.indexOf(l.level),
@@ -229,6 +248,7 @@ export function createMapPage({ctx, where, bays = []}) {
             ? 'You are on this floor'
             : `${['One floor', 'Two floors', 'Three floors'][n - 1]} ${steps > 0 ? 'up' : 'down'} from you`
         }
+        paint(picture, box)
         if (here) you.setAttribute('transform', `translate(${n1(w.x)} ${n1(-w.z)}) rotate(${Math.round((w.yaw * 180) / Math.PI)})`)
       },
     }
@@ -283,6 +303,7 @@ export function createMapPage({ctx, where, bays = []}) {
           .join(),
         want = open.map(l => l.land + l.level + l.now).join()
       let moved = false
+      paint(d.box, stage)
       for (const e of d.box.querySelectorAll('.m-bay')) e.classList.toggle('waits', waits.includes(e.textContent))
       if (want !== lands) {
         lands = want
@@ -292,7 +313,7 @@ export function createMapPage({ctx, where, bays = []}) {
           e.classList.toggle('want', here.has(land))
           e.classList.toggle('next', next?.level === level && next.land === land)
         }
-        const ponds = [...d.box.querySelectorAll('.land')]
+        const ponds = [...d.box.querySelectorAll('path.land')]
         for (const e of ponds) light(e, e.dataset.land)
         // What is wanted lies on top, so that its shore is whole.
         for (const c of ['want', 'next']) d.q('.flags').before(...ponds.filter(e => e.classList.contains(c)))
