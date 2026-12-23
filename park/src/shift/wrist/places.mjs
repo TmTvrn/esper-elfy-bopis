@@ -79,3 +79,17 @@ export function touchPlaces(on) {
     else now.columns[home].insertBefore(now.spots[name], now.spots[next])
   }
 }
+
+/** Where glass hangs right now: {left, top, right, bottom, side}. For whatever floats over the park and must not cover it. */
+export function taken() {
+  if (!now) return []
+  const all = []
+  for (const [name, spot] of Object.entries(now.spots)) {
+    const side = Object.keys(COLUMNS).find(c => COLUMNS[c].includes(name))
+    for (const el of spot.children) {
+      const {left, top, right, bottom} = el.getBoundingClientRect()
+      if (right > left && bottom > top) all.push({left, top, right, bottom, side: now.touch && TOUCH[name] || side})
+    }
+  }
+  return all
+}
