@@ -433,11 +433,14 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
   }
   return {
     el,
+    /** The hour it shows, for what opens above it. */
+    hour: h,
     focus,
     refresh,
     /** A page opened above the pods, or went away again. */
     above(on) {
       asked = on
+      el.classList.toggle('under', on)
       veil.classList.toggle('on', on)
       focus.quiet(on)
       for (const q of pods) q.lit.to = !on && q.e === focus.at ? 1 : 0

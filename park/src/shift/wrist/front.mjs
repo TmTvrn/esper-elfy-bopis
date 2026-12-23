@@ -50,6 +50,7 @@ export function createFront(kit, pages = {}) {
       },
     })
     modal({
+      hour: home.hour,
       title: `${DAYS[w.day]}, week ${w.number}`,
       text: w.writeUps ? `${w.writeUps} of 4 write-ups. ${w.writeUps > 2 ? 'Careful now.' : 'A day over 80 takes one off.'}` : TEASE[w.day],
       inside: make('div', '', relaxed),
@@ -62,6 +63,7 @@ export function createFront(kit, pages = {}) {
   }
   const again = () =>
     modal({
+      hour: home.hour,
       title: 'Start the week again?',
       text: 'Starting over wipes the scores of this week. You keep your keys, your gifts and everything you know.',
       choices: [
@@ -83,7 +85,7 @@ export function createFront(kit, pages = {}) {
     if (page) {
       home.above(true)
       const back = () => home?.above(false)
-      page({back, settings: kit.settings, where: shelfOf, start: ready ? () => start('day') : null})
+      page({back, hour: home.hour, settings: kit.settings, where: shelfOf, start: ready ? () => start('day') : null})
       return 'above'
     }
     if (peek) return
@@ -91,6 +93,7 @@ export function createFront(kit, pages = {}) {
     action('room') // it takes the menu down itself
     if (!home) return
     modal({
+      hour: home.hour,
       title: 'The room is locked',
       text: 'Somebody is still painting it. Try again soon.',
       choices: [{label: 'Back to the menu', icon: 'back', press: () => home?.above(false)}],

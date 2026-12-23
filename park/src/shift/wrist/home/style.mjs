@@ -29,7 +29,7 @@ export const homeCss = `
 .dw-strong .h-top .time,.dw-strong.dw-home .h-top .time{padding:0 var(--s-12);border-radius:var(--s-12);background:var(--sky-ground)}
 .dw-strong .h-foot .caption{padding:var(--s-4) var(--s-12);border-radius:var(--s-12);background:var(--foot)}
 .dw-home :is(.h-top,.h-foot,.h-inner,.h-names){transition:opacity var(--slow)}
-.dw-home.asleep :is(.h-top,.h-foot,.h-inner,.h-names){opacity:0}
+.dw-home:is(.asleep,.under) :is(.h-top,.h-foot,.h-inner,.h-names){opacity:0}
 .dw-home.leaving :is(.h-top,.h-foot,.h-inner,.h-names){opacity:0;transition:opacity var(--fade)}
 .h-boot{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);text-align:center;color:#fff;pointer-events:none;transition:opacity var(--slow);font:var(--f-head)}.h-boot.off{opacity:0}
 .h-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--deep) 36%,transparent);opacity:0;pointer-events:none;transition:opacity var(--fade)}.h-veil.on{opacity:1}
