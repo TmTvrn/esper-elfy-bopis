@@ -85,19 +85,23 @@ export function createOfficeScreen({kit}) {
     )
   }
 
-  /** The head of form 7-B: its name, its number set as large as numbers of forms are, and what is known already. */
-  function formHead(incident, charge) {
+  /** The head of form 7-B: its name, and its number set as large as the numbers of forms are. */
+  function formHead() {
     const words = INCIDENT_FORM.title.split(' '),
-      code = words.pop(),
-      field = (name, value) => make('div', 'cl-field', [make('small', '', name), make('b', '', value)])
-    return [
-      make('div', 'cl-top', [make('div', '', [make('h2', '', words.join(' ')), make('small', '', INCIDENT_FORM.sub)]), make('div', 'cl-code', code)]),
-      make('div', 'cl-fields', [
-        field(INCIDENT_FORM.day, live.summary.name),
-        field(INCIDENT_FORM.guest, incident.name || INCIDENT_FORM.unknown),
-        field(INCIDENT_FORM.charge, charge),
-      ]),
-    ]
+      code = words.pop()
+    return make('div', 'cl-top', [
+      make('div', '', [make('h2', '', words.join(' ')), make('small', '', INCIDENT_FORM.sub)]),
+      make('div', 'cl-code', code),
+    ])
+  }
+  /** What the office has filled in already. */
+  function known(incident, charge) {
+    const field = (name, value) => make('div', 'cl-field', [make('small', '', name), make('b', '', value)])
+    return make('div', 'cl-fields', [
+      field(INCIDENT_FORM.day, live.summary.name),
+      field(INCIDENT_FORM.guest, incident.name || INCIDENT_FORM.unknown),
+      field(INCIDENT_FORM.charge, charge),
+    ])
   }
 
   function form(incident) {
@@ -131,8 +135,12 @@ export function createOfficeScreen({kit}) {
       const bill = () => s.summary.incidents.find(i => i.id === incident.id)?.bill ?? incident.bill
       card(
         printed('punched', {
-          top: formHead(incident, String(bill())),
-          middle: make('div', 'cl-middle', [make('div', 'cl-choose', [make('b', '', INCIDENT_FORM.pick), other]), list]),
+          top: formHead(),
+          middle: make('div', 'cl-middle', [
+            known(incident, String(bill())),
+            make('div', 'cl-choose', [make('b', '', INCIDENT_FORM.pick), other]),
+            list,
+          ]),
         }),
         list.firstChild,
       )
@@ -149,8 +157,9 @@ export function createOfficeScreen({kit}) {
         const charge = after === before ? String(before) : [make('s', '', String(before)), ' ', make('span', after > before ? 'up' : 'down', String(after))]
         card(
           printed('punched', {
-            top: formHead(incident, charge),
+            top: formHead(),
             middle: make('div', 'cl-middle', [
+              known(incident, charge),
               make('div', 'cl-excuses', make('div', 'cl-row cl-answer', [{html: TICK}, make('span', '', e.text)])),
               make('div', 'cl-stamp', INCIDENT_FORM.stamp),
             ]),
@@ -255,7 +264,6 @@ export function createOfficeScreen({kit}) {
         })
       })
     }
-    s.steps.unshift(() => {})
     const go = button({label: 'Hand back the cuff', key: 'Enter', tone: 'action', big: true, press: gone})
     letter(WRITE_UP[4], 4, '', go)
     function story(lines, label, then) {
