@@ -8,17 +8,18 @@ const CSS = `
   transform-origin:12% 100%;animation:cl-pop .32s cubic-bezier(.3,1.7,.5,1) both}
 .cl-bubble b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--who,#7c5cc9)}
 .cl-bubble.out{transition:opacity .25s,translate .25s;opacity:0;translate:0 -8px}
-.cl-pa{position:fixed;z-index:20;left:50%;top:14px;translate:-50% 0;width:min(520px,calc(100vw - 330px));min-width:280px;display:flex;gap:12px;
-  align-items:center;padding:9px 18px 9px 10px;border-radius:40px;pointer-events:none;animation:cl-drop .45s cubic-bezier(.3,1.5,.5,1) both}
-.cl-pa.out{transition:opacity .4s,translate .4s;opacity:0;translate:-50% -20px}
+.cl-pa{width:100%;box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:9px 18px 9px 10px;border-radius:40px;pointer-events:none;
+  animation:cl-drop .45s cubic-bezier(.3,1.5,.5,1) both}
+.cl-pa.out{transition:opacity .4s,translate .4s;opacity:0;translate:0 -20px}
 .cl-pa i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb02e)}
 .cl-pa i svg{width:30px;height:30px}
 .cl-pa b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b5641a}
-.cl-note{position:fixed;z-index:20;left:50%;bottom:118px;translate:-50% 0;padding:10px 18px;border-radius:18px;pointer-events:none;
-  animation:cl-rise .4s cubic-bezier(.3,1.5,.5,1) both;max-width:min(440px,90vw);text-align:center}
+.cl-note{margin:0 auto;padding:10px 18px;border-radius:18px;pointer-events:none;animation:cl-rise .4s cubic-bezier(.3,1.5,.5,1) both;
+  max-width:min(440px,90vw);text-align:center}
+.cl-note.out{transition:opacity .4s;opacity:0}
 @keyframes cl-pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
-@keyframes cl-drop{from{opacity:0;translate:-50% -30px}to{opacity:1;translate:-50% 0}}
-@keyframes cl-rise{from{opacity:0;translate:-50% 18px}to{opacity:1;translate:-50% 0}}
+@keyframes cl-drop{from{opacity:0;translate:0 -30px}to{opacity:1;translate:0 0}}
+@keyframes cl-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.cl *,.cl{animation:none!important;transition:none!important}}
 `
 let styled = false

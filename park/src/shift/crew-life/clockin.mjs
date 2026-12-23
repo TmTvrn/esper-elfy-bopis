@@ -156,6 +156,8 @@ export function createClockIn({kit, crew}) {
     const lines = [...two]
     let next = 0.8
     const release = hold(kit, (dt, t) => {
+      // clocked in some other way (E at the machine, a bot): the roster gets out of the way
+      if (day.phaseId !== 'clockin') return close()
       if (lines.length && t >= next) {
         const text = lines.shift(),
           secs = kit.parts.sound?.play('speak', {who: 'ottaline', text, mood: 'flat'}) || 0.6 + text.length * 0.04
