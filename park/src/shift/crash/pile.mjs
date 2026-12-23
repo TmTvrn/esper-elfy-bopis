@@ -13,15 +13,16 @@ export const PILE = {
 const DT = 1 / 60,
   UP = new Vector3(0, 1, 0),
   ONE = new Vector3(1, 1, 1)
-// who meets whom: walls and standing things 1, things 2, the cart 4, loose limbs 8, the ground 16
+// who meets whom: standing things 1, loose things 2, the cart 4, loose limbs 8, the ground 16, walls 32
 const mask = (is, meets) => (is << 16) | meets
 export const GROUPS = {
   still: mask(1, 14),
   ground: mask(16, 14),
-  thing: mask(2, 31),
+  wall: mask(32, 14),
+  thing: mask(2, 63),
   cart: mask(4, 10),
-  limb: mask(8, 19),
-  slip: mask(2, 18), // something that got stuck passes by what stands, for a moment
+  limb: mask(8, 51),
+  slip: mask(2, 50), // something that got stuck passes by what stands, for a moment
 }
 
 export async function loadEngine() {
@@ -107,7 +108,7 @@ export function createPile(R, {levels, grids, breakables}) {
           R.ColliderDesc.cuboid((w * CELL) / 2, PILE.tall / 2, (h * CELL) / 2)
             .setTranslation(g.x0 + (a0 + a + w / 2) * CELL, levels[l] + PILE.tall / 2, -(g.z0 + (b0 + b + h / 2) * CELL))
             .setFriction(0.3)
-            .setCollisionGroups(GROUPS.still),
+            .setCollisionGroups(GROUPS.wall),
         )
       }
   }
@@ -207,6 +208,17 @@ export function createPile(R, {levels, grids, breakables}) {
   /** Changes what a body meets. */
   pile.meet = (b, group) => {
     for (let i = 0; i < b.rb.numColliders(); i++) b.rb.collider(i).setCollisionGroups(group)
+  }
+  /** From a certain moment on a body that slips by what stands meets it again, once it is clear of it. */
+  pile.solidify = b => {
+    b.think = () => {
+      for (let i = 0; i < b.rb.numColliders(); i++) {
+        const c = b.rb.collider(i)
+        if (world.intersectionWithShape(c.translation(), c.rotation(), c.shape, undefined, mask(2, 1))) return
+      }
+      pile.meet(b, GROUPS.thing)
+      b.think = null
+    }
   }
   /** Something the game moves, which shoves what lies in its way. */
   pile.push = (id, spec) => {

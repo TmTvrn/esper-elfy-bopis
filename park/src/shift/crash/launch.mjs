@@ -78,9 +78,7 @@ export function createLauncher({pile, dress, levels, still}) {
         let t = 0
         body.think = () => {
           t += 1 / 60
-          if (t < 0.25) return
-          pile.meet(body, GROUPS.thing)
-          body.think = null
+          if (t > 0.25) pile.solidify(body)
         }
       } else if (b.how === 'floats') {
         const top = y + 4.6
@@ -166,8 +164,9 @@ export function createLauncher({pile, dress, levels, still}) {
       if (t < wait) return
       const tilt = Math.acos(Math.min(1, B.copy(UP).applyQuaternion(body.q1).y))
       if (tilt > FALL.over || t > 2.4) {
-        if (slips) pile.meet(body, GROUPS.thing)
-        return (body.think = null)
+        body.think = null
+        if (slips) pile.solidify(body)
+        return
       }
       if (!slips && t - wait > 0.3 && tilt < 0.2) {
         slips = true
