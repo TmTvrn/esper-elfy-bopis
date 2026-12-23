@@ -14,7 +14,7 @@ export function createSpeedLines(cam) {
         for(int i=0;i<2;i++){float q=a*(i==0?1.:1.7)+float(i)*13.,id=floor(q),f=fract(q)-.5,z=h(id+float(i)*50.),
           t=fract(run*(.6+z*.8)+z*7.),from=.62+z*.35-much*.22+t*.9;
           s+=step(z,.25+much*.4)*smoothstep(.5,.0,abs(f)*(2.6-r))*smoothstep(from-.03,from,r)*smoothstep(from+.5,from,r)*(1.-t);}
-        gl_FragColor=vec4(tint,s*much*.3*smoothstep(.55,1.15,r));}`,
+        gl_FragColor=vec4(tint,s*much*.5*smoothstep(.55,1.15,r));}`,
   })
   const q = new T.Mesh(new T.PlaneGeometry(2, 2), m)
   q.frustumCulled = false
