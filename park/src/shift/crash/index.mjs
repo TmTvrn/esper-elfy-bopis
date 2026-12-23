@@ -6,7 +6,8 @@
 import {loadEngine, createPile} from './pile.mjs'
 import {createCensus} from './census.mjs'
 import {createFalling} from './falling.mjs'
-import {createFolding} from './folding.mjs'
+import {createFolding, createSight} from './folding.mjs'
+import {createCartDamage} from './cart-damage.mjs'
 import {createPeople} from './people.mjs'
 import {createStars} from './stars.mjs'
 import {createCameraShake} from './camera-shake.mjs'
@@ -28,7 +29,9 @@ export function createCrashPart(kit) {
     falling = null,
     people = null,
     stars = null,
+    damage = null,
     me = {x: 0, z: 0},
+    floor = '0', // where you are
     over = false,
     pace = 1,
     heard = 0
@@ -43,9 +46,19 @@ export function createCrashPart(kit) {
         pile = createPile(R, {levels, grids: kit.world.grids, breakables: list})
         const {scene, ctx, still} = kit,
           folding = createFolding()
-        falling = createFalling({scene, ctx, pile, census, levels, folding, still})
+        falling = createFalling({
+          scene,
+          ctx,
+          pile,
+          census,
+          levels,
+          folding,
+          still,
+          unhide: createSight(kit.park?.()?.visible?.look, levels),
+        })
         stars = createStars(scene)
         people = createPeople({scene, ctx, levels, folding, pile, stars, sound, still, me: () => me})
+        damage = createCartDamage({kit, pile, stars})
         pile.onLand = land
       })
       .catch(error => console.warn('Things will not fall over today:', error))
@@ -53,13 +66,13 @@ export function createCrashPart(kit) {
   // A dozen packs land in one frame; a few of them are enough to hear.
   function land(body, speed) {
     const t = body.tag
-    if (!t || heard > 5) return
+    if (!t || heard > 5 || t.what === 'crumb') return
     heard++
     if (t.doll) {
       t.doll.land(speed)
-      return sound('land', {x: body.p1.x, z: -body.p1.z, speed, size: 'M', who: t.doll.name})
+      return sound('land', {x: body.p1.x, z: -body.p1.z, l: floor, speed, size: 'M', who: t.doll.name})
     }
-    const at = {x: body.p1.x, z: -body.p1.z, l: t.b.l, speed, size: t.size}
+    const at = {x: body.p1.x, z: -body.p1.z, l: t.b?.l ?? floor, speed, size: t.size}
     if (t.last && body.born) sound('lastLand', at)
     else if (t.what === 'frame') {
       sound('land', at)
@@ -69,7 +82,7 @@ export function createCrashPart(kit) {
 
   function follow(day, dt) {
     for (const b of list.fallen) {
-      if (falling.down.has(b)) {
+      if (falling.down.has(b) && !falling.down.get(b).shaking) {
         if (b.cleared) falling.clear(b, 1 - b.cleared)
         continue
       }
@@ -87,7 +100,7 @@ export function createCrashPart(kit) {
         speed: b.blow.speed,
       })
     }
-    for (const b of falling.down.keys()) if (!b.down) falling.clear(b, 0)
+    for (const [b, s] of falling.down) if (!b.down && !s.shaking) falling.clear(b, 0)
   }
   // Works one thing out ahead of the cart in each frame, so that the hit itself has nothing left to do.
   function ahead(day) {
@@ -130,7 +143,11 @@ export function createCrashPart(kit) {
       if (e.kind !== 'hit') return
       const c = e.contact,
         thing = c.what === 'shelf' || c.what === 'display' || c.what === 'prop'
-      if (thing && !e.falls) list.knock(c)
+      const {rattles} = thing && !e.falls ? list.knock(c) : e
+      if (thing && rattles && falling && census.done) {
+        falling.rattle(list.get(c.id), list, c.speed)
+        sound('rattle', {x: c.x, z: c.z, l: c.l, speed: c.speed})
+      }
       if (c.what === 'person' && e.force !== 'brush' && !day.standing?.some?.(q => q.id === c.id))
         people?.hit(c.id, {x: -c.nx * c.speed, z: -c.nz * c.speed})
       else if (e.force !== 'brush') people?.startle(c.l, c.x, c.z, e.force === 'crash' ? 1 : 0.6)
@@ -160,13 +177,16 @@ export function createCrashPart(kit) {
         pile.run(dt)
         falling.frame(dt, list)
         me = {x: eye.x, z: -eye.z}
+        floor = day.me.l
         people.frame(dt * pace, day.me.l)
         stars.frame(dt * pace)
+        damage.frame(day, dt)
       }
       shake.frame(dt, eye)
     },
     end() {
       over = true
+      damage?.end()
       people?.end()
       stars?.end()
       falling?.end()

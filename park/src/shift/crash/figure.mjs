@@ -15,9 +15,15 @@ function cut(geometry) {
     lists = Object.fromEntries(PARTS.map(k => [k, []])),
     mesh = {geometry, matrixWorld: HERE}
   for (let t = 0; t < n; t++) {
-    const i = ix ? ix.getX(3 * t) : 3 * t,
-      leg = aLimb?.getX(i) || 0,
-      arm = aLimb?.getY(i) || 0
+    const i = ix ? ix.getX(3 * t) : 3 * t
+    // only the lower end of a leg carries the mark, so one marked corner makes the whole triangle a leg
+    let leg = 0,
+      arm = 0
+    for (let k = 0; k < 3 && aLimb; k++) {
+      const c = ix ? ix.getX(3 * t + k) : 3 * t + k
+      leg ||= aLimb.getX(c)
+      arm ||= aLimb.getY(c)
+    }
     lists[aPerson?.getY(i) > 0.5 ? 'head' : leg ? (leg > 0 ? 'legR' : 'legL') : arm ? (arm > 0 ? 'armR' : 'armL') : 'body'].push(t)
   }
   const parts = {}

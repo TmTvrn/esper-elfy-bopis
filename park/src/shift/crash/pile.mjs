@@ -82,7 +82,8 @@ export function createPile(R, {levels, grids, breakables}) {
         if (x < 0 || z < 0 || x >= g.w || z >= g.h || g.open[z * g.w + x]) continue
         const X = g.x0 + (x + 0.5) * CELL,
           Z = g.z0 + (z + 0.5) * CELL
-        if (!near.some(q => inside(q, X, Z, 0.14))) shut[b * n + a] = 1
+        // props are drawn a little bigger than their box in the plan; behind a shelf stands a real wall
+        if (!near.some(q => inside(q, X, Z, q.what === 'shelf' ? 0.14 : 0.34))) shut[b * n + a] = 1
       }
     for (let b = 0; b < n; b++)
       for (let a = 0; a < n; a++) {
@@ -107,7 +108,8 @@ export function createPile(R, {levels, grids, breakables}) {
     if (boxes.has(b) || b.down) return
     Q.setFromAxisAngle(UP, b.turn)
     const c = world.createCollider(
-      R.ColliderDesc.cuboid(b.w / 2, b.h / 2, b.d / 2).setTranslation(b.x, levels[b.l] + b.h / 2, -b.z).setRotation(Q).setFriction(0.5)
+      R.ColliderDesc.cuboid(b.w / 2 - 0.02, b.h / 2, b.d / 2 - 0.02).setTranslation(b.x, levels[b.l] + b.h / 2, -b.z).setRotation(Q)
+        .setFriction(0.5)
         .setCollisionGroups(GROUPS.still),
     )
     boxes.set(b, c)
@@ -126,6 +128,11 @@ export function createPile(R, {levels, grids, breakables}) {
     const c = boxes.get(b)
     if (c) world.removeCollider(c, true)
     boxes.delete(b)
+  }
+  /** What stands so close that it overlaps b lets it go for now, or the two would push each other through the ceiling. */
+  pile.unwedge = b => {
+    for (const q of breakables.near(b.l, b.x, b.z, Math.hypot(b.w, b.d) / 2))
+      if (q !== b && boxes.has(q) && !(q.run && q.run === b.run) && overlap(b, q)) pile.free(q)
   }
 
   /**
@@ -254,7 +261,6 @@ export function createPile(R, {levels, grids, breakables}) {
   /** True while something moves. */
   pile.run = dt => {
     if (!pile.awake && !pile.stir) return false
-    pile.stir = false
     const t = performance.now()
     left += Math.min(dt, 0.1) * pile.pace
     let n = 0
@@ -262,6 +268,7 @@ export function createPile(R, {levels, grids, breakables}) {
       step()
       left -= DT
       n++
+      pile.stir = false
     }
     if (left > DT) left = 0
     const k = left / DT
@@ -280,6 +287,18 @@ export function createPile(R, {levels, grids, breakables}) {
     world.free()
   }
   return pile
+}
+
+/** Whether two boxes on the floor overlap, near enough: their middles are closer than the reach of both along the line between. */
+function overlap(a, b) {
+  const dx = b.x - a.x,
+    dz = b.z - a.z,
+    d = Math.hypot(dx, dz) || 1,
+    reach = q =>
+      (Math.abs((dx * Math.cos(q.turn) + dz * Math.sin(q.turn)) / d) * q.w +
+        Math.abs((-dx * Math.sin(q.turn) + dz * Math.cos(q.turn)) / d) * q.d) /
+      2
+  return d < reach(a) + reach(b) + 0.03
 }
 
 function inside(b, x, z, more) {

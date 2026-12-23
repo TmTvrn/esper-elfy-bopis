@@ -95,6 +95,8 @@ function props(list) {
       kind,
       name,
       how: t[0],
+      part: 0,
+      of: 1,
       l: String(l),
       x,
       z,
@@ -155,6 +157,9 @@ export function breakables({layout, stock}) {
         }
     return out
   }
+  // What stands on a plinth comes down with it, and the plinth with that.
+  for (const b of list)
+    if (b.what === 'prop') b.with = near(b.l, b.x, b.z).filter(q => q !== b && q.what === 'prop' && Math.hypot(q.x - b.x, q.z - b.z) < 0.4)
   return Object.assign(list, {
     near,
     fallen: new Set(),
