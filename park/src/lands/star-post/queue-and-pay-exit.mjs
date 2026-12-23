@@ -6,12 +6,12 @@ import {randomAt} from '../../core/random.mjs'
 
 export function buildQueueAndPayExit({metal,glass,prints,box,put,beam,sign}){
 
- // ---------------- Queue entrance and service end of the ten lanes (C03 preserved verbatim) ----------------
+ // ---------------- Queue entrance and service end of the ten lanes ----------------
  // Floor inlays and overhead tabs only: nothing stands in the lanes. The north end of each queue pad (z 10.8) takes gold
  // chevrons pointing south and a hanging JOIN tab; the south end below each till (z 3) takes a mint PAY bar with a token ring.
  const LX=[-35.2,-32.8,-30.4,-28.0,-25.6,-23.2,-20.8,-18.4,-16.0,-13.6]
  const PAD=Y+.035
- // M14 (#149): single batched BufferGeometry + shared material across all 20 identical N/S till fascia bays (1x1 star repeat).
+ // Single batched BufferGeometry + shared material across all 20 identical N/S till fascia bays (1x1 star repeat).
  const fasciaPos=[],fasciaUv=[],fasciaNrm=[]
  const addFascia=(p0,p1,p2,p3,nx,ny,nz)=>{
    const a=[p0[0],p0[1],-p0[2]],b=[p1[0],p1[1],-p1[2]],c=[p2[0],p2[1],-p2[2]],d=[p3[0],p3[1],-p3[2]]
@@ -19,7 +19,7 @@ export function buildQueueAndPayExit({metal,glass,prints,box,put,beam,sign}){
    fasciaUv.push(0,0,1,0,1,1,0,0,1,1,0,1)
    for(let q=0;q<6;q++)fasciaNrm.push(nx,ny,nz)
  }
- // M14F (#158): single batched BufferGeometry + shared satin-lacquer material across 200 cabinet surround quads (0 net tri delta).
+ // Single batched BufferGeometry + shared satin-lacquer material across 200 cabinet surround quads (0 net tri delta).
  const lacqPos=[],lacqUv=[],lacqNrm=[],lacqRgb=[]
  const addLacquer=(p0,p1,p2,p3,u0,u1,v0,v1,l,m,n,o)=>{
    const a=[p0[0],p0[1],-p0[2]],b=[p1[0],p1[1],-p1[2]],c=[p2[0],p2[1],-p2[2]],d=[p3[0],p3[1],-p3[2]]
@@ -51,7 +51,7 @@ export function buildQueueAndPayExit({metal,glass,prints,box,put,beam,sign}){
    put('post',sx,PAD+.021,2.35,.09,.008,.09,INK)
  })
 
- // ---------------- Pay exit cue (C18 preserved verbatim, x -20..-14, z 0..3) ----------------
+ // ---------------- Pay exit cue (x -20..-14, z 0..3) ----------------
  // Paid guests leave south through this bay. A lit blade sign hangs over the bay and reads from both sides of the pay strip, a header
  // reads from the tills, and three lit mint chevrons on the floor point at the door. All overhead (y >= 2.85) or inlaid flat: no barrier.
  const EXX=-17

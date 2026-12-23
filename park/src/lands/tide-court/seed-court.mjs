@@ -1,3 +1,5 @@
+// Seed Court, the hall north of the spring: signpost, guardian wall, water station, ceiling and floor, and a visiting family.
+// It fits around the two original reader-oriented guide maps, direction arrows and service fixtures. Distances in plan metres.
 
 import {seedCourtShapes} from './seed-court-shapes.mjs'
 import {buildSeedSignpost} from './seed-signpost.mjs'

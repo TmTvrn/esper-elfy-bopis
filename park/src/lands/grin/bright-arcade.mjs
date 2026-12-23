@@ -126,7 +126,7 @@ export function buildBrightArcade({local,blend,tri,quad,turned,wire,jewel,shade,
  }
  flush(shell,'Bright Bypass · silk cloud regatta and enamel blade')
 
- // M12 (#147) — Fitted blush-ivory marble & gilded Art Deco wing wainscot panels (+1 draw, static shellG only).
+ // Fitted blush-ivory marble & gilded Art Deco wing wainscot panels (+1 draw, static shellG only).
  // Built directly in world space (X = x - 30, Y = y, Z = -z) at positive unit scale so CCW winding
  // produces verified outward normal (0, 0, +1) toward roomBypass. Strictly off doorsG & Reveal flat.
  {
@@ -178,7 +178,7 @@ export function buildBrightArcade({local,blend,tri,quad,turned,wire,jewel,shade,
    shell.add(wMesh)
  }
 
- // M12F (#158) — Seamless 256px ivory shell plaster companion field framing M12 wing panels (+1 draw, static shellG only).
+ // Seamless 256px ivory shell plaster companion field framing M12 wing panels (+1 draw, static shellG only).
  // World-space continuous 1.6 m RepeatWrapping UV with positive unit scale; strictly off doorsG & Reveal flat.
  {
    const pPos=[],pNorm=[],pCol=[],pUv=[],pIdx=[],S=1.6

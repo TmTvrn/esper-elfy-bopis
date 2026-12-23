@@ -1,5 +1,5 @@
-// The tide-collector. Local X runs north across the cabinet, Z points into the aisle.
-// The original cast, chimes, water games, signs and scheduled stock stay in place.
+// The tide-collector: Sniffle's cabinet at the west end of the Agate Lagoon aisle. Local x runs north across the cabinet and z
+// points into the aisle. The original cast, chimes, water games, signs and scheduled stock stay in place.
 import * as T from 'three'
 import {ctx,V,cos,sin} from '../../core/scene-context.mjs'
 import {sniffleShapes} from './sniffle-shapes.mjs'

@@ -1,15 +1,8 @@
-// Art Room (#45) seat: art-water. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Products #181-197 "Slime and water toys" (Steven, Products 181-209 notes). Presentation only: no layout.json item,
-// stock row or schedule row is touched.
-//
-//  WATER PLAY CORNER (Agate Lagoon S7, level 0, room b [-35.5, 42, 9.5, 10]), along the west wall, facing east into the 1.7 m aisle
-//    between the wall and the S7/I island. The Sniffle cabinet (x -35.3..-34.5, z 47.55..49.05) stays untouched in the middle.
-//    z 44.35..46.75  Splash Targets: the carnival knockdown game (hero). Navy table and basin, three tip-back alien targets,
-//                    a swivel water gun, a scalloped awning with bulbs, header plate and the "Drop Trio" emblem above.
-//    z 49.2..50.9    Triple Spray blasters on a pegboard (companion product) over the Puddlepuff float-ring tub and its logo.
-//  SLIME DIVISION stretch lab + Sludge Wink placeholder: S7 east wall just outside the Goo Sluice exit (the sluice interior is full
-//    after goo2), bench x -27.5..-26.62, z 45.65..47.85, facing west into the aisle; Wink plush shelf above it. Clear of Blue Basin
-//    (z 47.95..49.65), the S7/E run (z to 45.5) and the S7/I island (east end x -28.75, 1.25 m aisle).
+// Water play corner of the Agate Lagoon (S7, level 0), along the west wall facing east: Splash Targets (z 44.35..46.75) and
+// Triple Spray blasters over the Puddlepuff tub (z 49.2..50.9), with the Sniffle cabinet between them, and the Slime Division
+// bench on the east wall by the Goo Sluice exit (x -27.5..-26.62, z 45.65..47.85).
+// Products 181-197 "Slime and water toys" (Steven, Products 181-209 notes). Presentation only: no stock or schedule rows.
+// Original names and art only: no playing cards, no Earth animals, no real marks.
 
 // Original names and art only: no playing cards, no Earth animals, no real marks. "Three Aces" is replaced by "Drop Trio";
 // Tumbletub is replaced by "Puddlepuff"; the radiation trefoil of the old Slime Division logo is replaced by a spiral gauge.

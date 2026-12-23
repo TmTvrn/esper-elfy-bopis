@@ -35,7 +35,7 @@ export function sky(){
   return t
 }
 // ======================================================================================================================
-// goo2 seat (Products #158-176): canvas artwork helpers. Flat plates only; everything is drawn here, nothing is a copied image.
+// Products ( #158-176): canvas artwork helpers. Flat plates only; everything is drawn here, nothing is a copied image.
 // ======================================================================================================================
 export const PI=Math.PI
 const FONT2='"Arial Rounded MT Bold","Arial Black","Trebuchet MS",Verdana,Arial,sans-serif'

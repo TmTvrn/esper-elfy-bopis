@@ -1,25 +1,8 @@
-// Art Room (#45) seat: art-lagoon. Called once from boh.mjs before ctx.finish(). Coordinates: x, height, north (plan metres).
-// Opus walkthrough shot 03, seat C: "Lagoon in Miniature". Agate Lagoon (S7, level 0, room b [-35.5, 42, 9.5, 10], ceiling 4.7 m).
-// Presentation only: no layout.json item, stock row or schedule row is touched. Art meshes block nothing.
-//
-//  THE LITTLE LAGOON play table  x -31.75..-28.8 (2.95 m), z 43.5..45.1 (1.6 m), directly in the line of sight out of the Goo Sluice
-//    (the sluice mouth is x -33..-28.15 at z 42). The long side facing the Sluice (z 43.5) is the wheelchair side.
-//    z 43.5..44.15  TIDE SHELF   rim 0.85 m, open knee space under it (0.72 m clear, 0.65 m deep, posts only at the two ends)
-//    z 44.15..45.1   LAGOON       rim 0.60 m, child height; jade water, the Tidekeeper island, pearl stepping stones
-//    a spill of water runs from the shelf down into the lagoon; five petal boats float on the two pools.
-//  RIPPLE PANEL  3.3 x 1.8 m translucent panel hung at 3.6 m (north edge 3.45, south edge 3.75, so its face tips toward the exit),
-//    on four hangers to the ceiling, with a plaque; it throws jade light down: a floor pool, a faint shaft, caustics on the water.
-//  NIGHT LAYER   group night0 (only shown at night): cool jade spot and fill, a glowing water sheet, a brighter panel, lantern glints.
-//
-// Neighbours (clearances checked against layout.json and the other seats' boxes):
-//   villa (shell model) x -34..-31.9, z 43..43.7      0.15 m gap to the table's west end (a closed pocket, nobody walks it)
-//   S7/I island   x -32.75..-28.75, z 46.55..47.45    1.45 m aisle to the table's far long side
-//   S7/E run      stands against the table's east end (plan_front.py)
-//   Slime Division bench x -27.5..-26.62, z 45.65..47.85 (clear)
-//   Sluice side: z 42..43.5 is 1.5 m of open floor, then the sluice itself, so the exit path never narrows below 1.5 m.
-// Original alien forms only: no Earth animals, no humans, no real marks. The Tidekeeper is the park's own central character,
-// shrunk to a table island with the spring's signature: dome head, two gold eyes, a water-twist body, leaf fins, coral crown,
-// the little floating orchard above, and the pink sixth boat on its palm.
+// The Little Lagoon play table in the Agate Lagoon (S7, level 0, room [-35.5, 42, 9.5, 10], ceiling 4.7 m), in the line of
+// sight out of the Goo Sluice: x -31.75..-28.8, z 43.5..45.1. The tide shelf (rim 0.85 m, open knee space, wheelchair side)
+// spills into the lagoon (rim 0.60 m); a ripple panel hangs above at 3.6 m. Night layer: group night0.
+// Presentation only: no stock or schedule rows, and the art meshes block nothing.
+// Original alien forms only: no Earth animals, no humans, no real marks. The Tidekeeper is the park's own central character.
 import * as T from 'three'
 import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
 import {F,PEARL,X0,X1,SZ0,SZ1,LZ0,LZ1,WHI} from './little-lagoon-layout.mjs'

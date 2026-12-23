@@ -5,7 +5,7 @@ import {cos,sin} from '../../core/scene-context.mjs'
 
 export function buildGooDrips({group,std,M,cyl,sph,put,gooM,cube}){
   // ======================================================================================================
-  // N14: TRACE GOO DRIP FROM SUSPENDED FIGURE / OVERHEAD LEAKS TO COLLECTORS & DRY ROUTE
+  // TRACE GOO DRIP FROM SUSPENDED FIGURE / OVERHEAD LEAKS TO COLLECTORS & DRY ROUTE
   // Every settled residue element sits directly beneath a gravity drip path in theatre.mjs (sluice) or
   // the Nightsilk overhead pipe weep, keeping the amber dry grating walkway (local x -1.775..+1.775,
   // amber guides |x| 1.745..1.935) 100% clean, obvious, and slip-free.

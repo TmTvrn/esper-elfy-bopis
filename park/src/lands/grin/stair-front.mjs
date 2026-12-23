@@ -1,5 +1,5 @@
-// Station, looking north. Local x = 0 is the middle of the Grin stair.
-// The moving fabric belongs to doorsG. The fly, ticket fan and bells stay put.
+// The front of the Grin stair seen from the south: admission curtain, ticket marquee and bells, then the blind arcade and the
+// usher beside it. Local x = 0 is the middle of the stair. The moving fabric belongs to doorsG; fly, ticket fan and bells stay put.
 import * as T from 'three'
 import {ctx, cos, sin, tau} from '../../core/scene-context.mjs'
 import {addScaled,cross} from '../../core/points.mjs'

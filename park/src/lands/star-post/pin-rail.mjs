@@ -81,11 +81,11 @@ export function buildPinRail({metal,put,sign,glass}){
    }
  }
 
- // ---------------- Separate SipZip water-bottle spot (reusable bottles, preserving C09 cold-storage separation) ----------------
+ // ---------------- Separate SipZip water-bottle spot (reusable bottles, kept apart from cold storage) ----------------
  // South side beside till 10's exit leg, west of the Site rock (x -10.3..-7.1, z up to 2.07) and clear of the Pay exit (x -20..-14).
  const SX=-11.6, SZ=1.35
 
- // ---------------- Quick-grab tower (S1/E, C09 preserved): west face dressed for the queue ----------------
+ // ---------------- Quick-grab tower (S1/E): west face dressed for the queue ----------------
  // fittings.mjs faces the tower's stock east, toward the capsule wall, so from the till lanes it read as a bare orange frame.
  // A plum back panel and three lit ledges on its west face carry impulse stories grouped strictly one category per row
  // (row 0 pink sweets, row 1 teal mints, row 2 gold chews/blind-boxes). Decor only: zero stock, run size or footprint changes (x -10.3..-9.7, z 2.5..3.5).

@@ -265,7 +265,7 @@ export default function buildCapsuleWall(){
    const fMesh=new T.Mesh(fGeo,fMat)
    fMesh.name='Star Post | celestial counter enamel (M14)'
    ctx.groups.starpost0.add(fMesh)
-   // M14F (#158): shared 256px satin peacock lacquer field framing all 20 M14 enamel bays.
+   // Shared 256px satin peacock lacquer field framing all 20 enamel fascia bays.
    const lGeo=new T.BufferGeometry()
    lGeo.setAttribute('position',new T.Float32BufferAttribute(lacqPos,3))
    lGeo.setAttribute('normal',new T.Float32BufferAttribute(lacqNrm,3))

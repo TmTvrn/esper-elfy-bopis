@@ -35,9 +35,9 @@ export function lane(b,glass,prints,x0,i,addFascia,addLacquer){
      const u0=perim/.6,u1=(perim+seg)/.6
      perim+=seg
      if(j===6&&(k===3||k===7))continue
-     // M14 (#149): North (k=5, z=6.009) & South (k=1, z=2.991) till fascia bays (0.586 m x 0.606 m, 1x1 star repeat).
+     // North (k=5, z=6.009) & South (k=1, z=2.991) till fascia bays (0.586 m x 0.606 m, 1x1 star repeat).
      if(j===6&&(k===1||k===5)){addFascia(a[k],a[t],d[t],d[k],0,0,k===1?1:-1);continue}
-     // M14F (#158): Quiet peacock lacquer cabinet surround — lower plinth skirt (j=2), 45° returns flanking M14 enamel (j=6 k=0,2,4,6), and upper rail (j=7).
+     // Quiet peacock lacquer cabinet surround — lower plinth skirt (j=2), 45° returns flanking M14 enamel (j=6 k=0,2,4,6), and upper rail (j=7).
      if(j===2||j===7||(j===6&&k%2===0)){
        addLacquer(a[k],a[t],d[t],d[k],u0,u1,edge[j-1][0]/.6,edge[j][0]/.6,k%2?.86:.94,.9,k%2?1.02:1.08,1.04)
        continue
