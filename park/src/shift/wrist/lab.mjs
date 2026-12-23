@@ -111,7 +111,7 @@ window.lab = {
     const v = fakeView(mood),
       c = createCuff({
         hour,
-        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || a},
+        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || ''},
         map: {
           ctx: {D: layout, P: layout, groups: {}},
           where: () => ({l: '0', x: -18, z: 12, yaw: 0.7}),

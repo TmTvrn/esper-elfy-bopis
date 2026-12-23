@@ -5,17 +5,18 @@ import {smooth} from './shapes.mjs'
 import {Spring, calm, everyFrame} from './motion.mjs'
 
 // Corner roundness from the top left clockwise, as a part of the height.
-const CORNERS = [0.2, 0.15, 0.27, 0.19],
+const CORNERS = [0.13, 0.115, 0.18, 0.16],
   // Lobes: where along the outline (0 to 1 on a side: top, right, bottom, left), how wide in pixels of the kit, how far out.
+  // The first and the third stand over the tabs and the clock, so that no word ever comes near the rim.
   LOBES = [
-    ['top', 0.26, 250, 27],
-    ['top', 0.55, 50, -9],
-    ['top', 0.79, 230, 25], // under the numbers and the clock
-    ['right', 0.3, 110, -9],
-    ['right', 0.68, 130, 14],
-    ['bottom', 0.22, 150, 13],
-    ['bottom', 0.56, 120, -8],
-    ['left', 0.3, 120, 11],
+    ['top', 0.25, 260, 17],
+    ['top', 0.545, 60, -7],
+    ['top', 0.83, 210, 13],
+    ['right', 0.3, 120, -7],
+    ['right', 0.7, 130, 13],
+    ['bottom', 0.24, 150, 12],
+    ['bottom', 0.58, 130, -8],
+    ['left', 0.32, 130, 9],
   ],
   STEM_AT = 0.8, // where the stem leaves the left side
   STEM_WIDE = 84, // how much of that side turns into stem
@@ -94,9 +95,9 @@ export function createCuffBody() {
   const id = 'dwcb' + made++,
     el = svg('svg', {class: 'c-skin', 'aria-hidden': 'true'})
   el.innerHTML = `<defs><linearGradient id="${id}b" x1=".1" y1="0" x2=".3" y2="1"><stop offset="0" class="ga"/><stop offset=".55" class="gb"/><stop offset="1" class="gc"/></linearGradient><radialGradient id="${id}s" cx=".8" cy=".04" r=".75"><stop offset="0" class="sun"/><stop offset="1" class="sun0"/></radialGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="wa"/><stop offset="1" class="wb"/></linearGradient><linearGradient id="${id}r" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" class="ra"/><stop offset=".5" class="rm"/><stop offset="1" class="rb"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" class="ha"/><stop offset="1" class="hb"/></linearGradient><clipPath id="${id}c"><path class="o"/></clipPath></defs>
-<path class="o shade2"/><path class="o shade"/><path class="o glass" fill="url(#${id}b)"/><g clip-path="url(#${id}c)"><path class="o" fill="url(#${id}s)"/><path class="rays"/><g class="water back"><path/></g><g class="water"><path fill="url(#${id}w)"/><path class="line"/></g><g class="air"></g><path class="o thick2"/><path class="o thick"/><path class="lip" fill="url(#${id}g)"/></g><path class="o rim" stroke="url(#${id}r)"/><path class="glint"/>`
+<path class="o shade2"/><path class="o shade"/><path class="o glass" fill="url(#${id}b)"/><g clip-path="url(#${id}c)"><path class="o" fill="url(#${id}s)"/><path class="rays"/><g class="sea"><g class="water back"><path/></g><g class="water"><path fill="url(#${id}w)"/><path class="line"/></g></g><g class="air"></g><path class="o thick2"/><path class="o thick"/><path class="lip" fill="url(#${id}g)"/></g><path class="o rim" stroke="url(#${id}r)"/><path class="glint"/>`
   const skins = [...el.querySelectorAll('.o')],
-    [rays, lip, glint, air] = ['.rays', '.lip', '.glint', '.air'].map(c => el.querySelector(c)),
+    [rays, lip, glint, air, sea] = ['.rays', '.lip', '.glint', '.air', '.sea'].map(c => el.querySelector(c)),
     [back, front, line] = el.querySelectorAll('.water path'),
     lean = new Spring(0, 'focus'),
     lx = new Spring(0, 'focus'),
@@ -154,13 +155,24 @@ export function createCuffBody() {
       const gx = dome[0] + (x - dome[0]) * 0.42,
         gy = dome[1] + (y + h * STEM_AT - dome[1]) * 0.42
       glint.setAttribute('d', `M${gx - 14 * u} ${gy + 4 * u}Q${gx + 16 * u} ${gy - 2 * u} ${gx + 44 * u} ${gy - 18 * u}`)
-      air.innerHTML = [0.12, 0.31, 0.5, 0.72, 0.9]
+      air.innerHTML = [0.14, 0.34, 0.52, 0.7, 0.88]
         .map(
           (k, i) =>
-            `<circle cx="${x + w * k}" cy="${y + h - 26 * u}" r="${(3 + ((i * 7) % 5)) * u}" style="--d:${5 + ((i * 3) % 4)}s;--w:${-i * 1.7}s;--up:${-(120 + ((i * 67) % 150)) * u}px"/>`,
+            `<circle cx="${x + w * k}" cy="${y + h - 26 * u}" r="${(3 + ((i * 7) % 5)) * u}" style="--d:${1.7 + ((i * 3) % 4) * 0.35}s;--w:${i * 0.09}s;--up:${-(120 + ((i * 67) % 150)) * u}px"/>`,
         )
         .join('')
       paint()
+    },
+    /** A page turns: the water runs after it, and a few bubbles come loose. way: 1 to the right, -1 to the left. */
+    turn(way) {
+      if (calm()) return
+      sea.animate(
+        [0, 34, -13, 5, 0].map((x, i) => ({transform: `translate(${-way * x * unit}px,${(i % 2 ? -4 : 2) * (i && i < 4) * unit}px)`})),
+        {duration: 900, easing: 'ease-out'},
+      )
+      air.classList.remove('up')
+      void el.clientWidth // so that it starts again
+      air.classList.add('up')
     },
     /** Lean toward a rectangle on the page, or stand straight without one. */
     lean(r) {
