@@ -12,7 +12,7 @@ export function createMarblesActivity(env) {
   function begin() {
     card.end(null)
     game = new MoonMarbles(env.rng())
-    screen ??= createMarblesScreen(press)
+    screen ??= createMarblesScreen(press, {best: record(day, 'marbles').best})
     wait = 0
     env.cue('coin')
   }
@@ -63,8 +63,8 @@ export function createMarblesActivity(env) {
     screen.remove()
     screen = null
     env.cue(kept.isBest ? 'best' : 'finish')
-    const lines = [kept.isBest ? (old.best == null ? 'On the board' : 'New best!') : `Best ${kept.record.best}`]
+    const lines = [kept.isBest ? (old.best == null ? 'On the board' : 'New best!') : `Best ${kept.record.best} points`]
     if (!kept.record.stamp) lines.push(`${MARBLE_STAMP} points earns a stamp`)
-    env.result({title: 'Moon Marbles', big: String(game.score), lines, seal: kept.newStamp ? 'Marble Keeper' : null, cheer: kept.isBest})
+    env.result({title: 'Moon Marbles', big: String(game.score), unit: 'points', lines, seal: kept.newStamp ? 'Marble Keeper' : null, cheer: kept.isBest})
   }
 }

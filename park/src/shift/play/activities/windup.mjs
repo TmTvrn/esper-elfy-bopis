@@ -57,11 +57,11 @@ export function createWindupActivity(env) {
     gauge.show(false)
     env.cue(kept.isBest ? 'best' : 'finish')
     const lines = [
-      kept.isBest ? (old.best == null ? 'Three toys wound' : 'New best!') : `Best ${kept.record.best}`,
+      kept.isBest ? (old.best == null ? 'Three toys wound' : 'New best!') : `Best ${kept.record.best} points`,
       game.results.join('  ·  '),
     ]
     if (!kept.record.stamp) lines.push(`${WIND_STAMP} points earns a stamp`)
-    env.result({title: 'Wind-up Walk', big: String(game.score), lines, seal: kept.newStamp ? 'Master Winder' : null, cheer: kept.isBest})
+    env.result({title: 'Wind-up Walk', big: String(game.score), unit: 'points', lines, seal: kept.newStamp ? 'Master Winder' : null, cheer: kept.isBest})
   }
   return {
     id: 'windup',
