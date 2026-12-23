@@ -6,7 +6,7 @@ export const VEHICLES = {
     top: 8.8, // Shift held; without it 86 % of that
     accel: 8.5, // from standstill, fading towards the top
     kick: 3.6, // speed of the first push with the foot
-    coast: 0.9,
+    coast: 3.4,
     brake: 11.5,
     turn: 2.55, // rad/s at middling speed
     turnTop: 1.85, // rad/s at the top
@@ -22,7 +22,7 @@ export const VEHICLES = {
     top: 11,
     accel: 9,
     kick: 0,
-    coast: 0.7,
+    coast: 2.8,
     brake: 11,
     turn: 2.7,
     turnTop: 1.6,
@@ -38,7 +38,7 @@ export const VEHICLES = {
     top: 9.6,
     accel: 7,
     kick: 2.6,
-    coast: 0.35,
+    coast: 1.6,
     brake: 9,
     turn: 3,
     turnTop: 2.1,
@@ -54,7 +54,7 @@ export const VEHICLES = {
     top: 10.2,
     accel: 9.5,
     kick: 0,
-    coast: 1.3,
+    coast: 3.4,
     brake: 13,
     turn: 2.2,
     turnTop: 1.35,
