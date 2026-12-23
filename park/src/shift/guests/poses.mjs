@@ -2,15 +2,12 @@
 // measured from the guest's own size so it fits all seven bodies. t is seconds, k a per-guest phase.
 const sin = Math.sin,
   abs = Math.abs
+/** Where a hand hangs when nothing is asked of it. side: -1 or 1. */
+const rest = (B, side, f = 0.05, lift = 0) => [side * Math.max(B.waist + 0.07, B.shoulderX + 0.07), B.sh - 0.07 - B.reach * 0.93 + lift, f]
 
 /** pose(t, B) -> {hands: [[x,y,z] left, right], pitch, yaw, lean, sway, tap, hop, bag} with + z forward, pitch + down. */
 export const POSES = {
-  stand: (t, B) => ({
-    hands: [
-      [-B.hem * 0.82, B.hip * 0.95 + 0.01 * sin(t * 1.7), 0.04],
-      [B.hem * 0.82, B.hip * 0.95 + 0.01 * sin(t * 1.7 + 1), 0.04],
-    ],
-  }),
+  stand: (t, B) => ({hands: [rest(B, -1, 0.05, 0.01 * sin(t * 1.7)), rest(B, 1, 0.05, 0.01 * sin(t * 1.7 + 1))]}),
   behind: (t, B) => ({
     hands: [
       [-0.07, B.hip + 0.02, -B.waist - 0.06],
@@ -21,7 +18,7 @@ export const POSES = {
   }),
   wave: (t, B) => ({
     hands: [
-      [-B.hem * 0.82, B.hip * 0.95, 0.04],
+      rest(B, -1),
       [B.top + 0.26 + 0.12 * sin(t * 11), B.hy + 0.16 + 0.02 * abs(sin(t * 11)), 0.1],
     ],
     lean: -0.03,
@@ -48,7 +45,7 @@ export const POSES = {
     // looking at a wrist that has no watch on it
     hands: [
       [B.waist * 0.2, B.sh - 0.14, B.waist + 0.22],
-      [B.hem * 0.82, B.hip * 0.95, 0.04],
+      rest(B, 1),
     ],
     pitch: 0.34,
     yaw: -0.2,
@@ -56,7 +53,7 @@ export const POSES = {
   }),
   lookout: (t, B) => ({
     hands: [
-      [-B.hem * 0.82, B.hip * 0.95, 0.04],
+      rest(B, -1),
       [B.top * 0.5, B.hy + 0.13, B.waist + 0.14],
     ],
     yaw: 0.65 * sin(t * 0.9),
@@ -148,15 +145,15 @@ export const POSES = {
   }),
   walk: (t, B, step) => ({
     hands: [
-      [-B.hem * 0.86, B.hip * 0.97, -0.2 * sin(step)],
-      [B.hem * 0.86, B.hip * 0.97, 0.2 * sin(step)],
+      rest(B, -1, -0.2 * sin(step), 0.04),
+      rest(B, 1, 0.2 * sin(step), 0.04),
     ],
     lean: 0.06,
   }),
   stomp: (t, B, step) => ({
     hands: [
-      [-B.hem - 0.04, B.hip * 0.93, -0.3 * sin(step)],
-      [B.hem + 0.04, B.hip * 0.93, 0.3 * sin(step)],
+      rest(B, -1, -0.3 * sin(step), 0.03),
+      rest(B, 1, 0.3 * sin(step), 0.03),
     ],
     lean: 0.18,
     pitch: 0.16,

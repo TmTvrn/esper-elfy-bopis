@@ -32,20 +32,17 @@ function pieces(species) {
     head = cut(solid, of('head')),
     legs = [-1, 1].map(s => cut(solid, of('leg', s))),
     body = cut(solid, [...of('head'), ...of('leg'), ...of('arm')], false)
-  // The park's figures face -z; here they face +z.
-  const turned = [head, ...legs, body, f.glow, f.glass].filter(Boolean)
-  for (const g of turned) g.rotateY(Math.PI)
   const B = f.body,
     neck = B.neck,
     z = of('head')[0].pivot
-  head.translate(0, -neck, z)
+  head.translate(0, -neck, -z)
   for (const g of legs) g.translate(0, -B.hip * 0.82, 0)
   q = {head, legs: legs[0].attributes.position.count ? (meanX(legs[0]) < 0 ? legs : [legs[1], legs[0]]) : legs, body}
   q.glow = f.glow
   q.glass = f.glass
   q.B = B
   q.look = f.look
-  q.neck = [0, neck, -z]
+  q.neck = [0, neck, z]
   sculpted.set(species, q)
   return q
 }
@@ -176,7 +173,7 @@ export function createPuppet({species, tint}) {
     arms,
     solve,
     species,
-    size: B, // hip, sh, hy, waist, hem, top: what poses.mjs measures from
+    size: {...B, reach, shoulderX}, // what poses.mjs measures from
     top: B.hy + B.r[1] + 0.12,
     free() {
       group.removeFromParent()
