@@ -323,7 +323,10 @@ Source: [Duchess of Disneyland](https://duchessofdisneyland.com/tips-trivia/the-
 - **Build with `sunlit(color, 0.3)` and `shaded(color, 0.3)`**, never by mixing in white or black. The surface stays as bright as before, so the grayscale review does not change. Only the hue turns.
 - **Skip steps between neighbors.** Two surfaces that touch differ by two steps or more. Then the shape reads without a line around it.
 - **One land, one family.** Walls, floor and props take steps of the same few colors. The accent stays at step 6, so it keeps its power.
+- **The picture does the same for every shadow.** The last drawing step turns whatever falls into shade a little toward the night and keeps its color strong. That is `dusk` in [lens.mjs](../../../park/src/render/lens.mjs). Paint the color you want in the light, and leave the shade to the picture. "Plain light" shows the paint without it.
 - **The key art already does this.** Measured in December 2026, all 51 measured pairs of light and dark wall and floor colors in our lands turn the right way or stay level.
+
+![The Midway without and with the turn toward night: the tent goes violet, the ride stays magenta](../../../park/docs/views/night-shade.webp)
 
 ### Colors meant to disappear
 

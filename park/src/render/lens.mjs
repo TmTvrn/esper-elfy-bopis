@@ -156,13 +156,21 @@ export function makeLens(renderer) {
   )
   const pPrint = pass(
     `${DEPTH}
- ${POWER}${TIDE}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
+ ${POWER}${TIDE}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat,uDusk;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
  uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uWear;
  // How sharply the surface bends at p, from depth alone. A flat plane is exactly 0 because this depth is linear in 1/distance.
  float bend(vec2 e,float d,float a,float tan_){float l=raw(uv-e),r=raw(uv+e),k=d-a;float jl=abs(l-d)/abs(k),jr=abs(r-d)/abs(k),lim=tan_*7.;return jl>lim||jr>lim?0.:(l+r-2.*d)/(k*tan_);}
  float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
  float grain(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
  vec3 neutral(vec3 c){float x=min(c.r,min(c.g,c.b)),off=x<.08?x-6.25*x*x:.04;c-=off;float p=max(c.r,max(c.g,c.b));const float s=.76;if(p<s)return c;float d=1.-s,np=1.-d*d/(p+d-s);c*=np/p;float g=1.-1./(.15*(p-np)+1.);return mix(c,vec3(np),g);}
+ // Shade turns toward the night and keeps its strength instead of going to mud: core/ten-steps.mjs for every pixel. Its brightness stays.
+ vec3 dusk(vec3 c,float k){
+  vec3 q=pow(max(mat3(.4122214708,.2119034982,.0883024619,.5363325363,.6806995451,.2817188376,.0514459929,.1073969566,.6299787005)*c,0.),vec3(1./3.));
+  vec3 lab=mat3(.2104542553,1.9779984951,.0259040371,.793617785,-2.428592205,.7827717662,-.0040720468,.4505937099,-.808675766)*q;
+  float a=k*.42*dot(normalize(lab.yz+1e-6),vec2(-.985,-.174)),n=cos(a),e=sin(a);   // most for a color at right angles to blue, nothing for blue itself and for yellow
+  lab.yz=vec2(n*lab.y-e*lab.z,e*lab.y+n*lab.z)*(1.+.22*k);
+  q=vec3(lab.x+.3963377774*lab.y+.2158037573*lab.z,lab.x-.1055613458*lab.y-.0638541728*lab.z,lab.x-.0894841775*lab.y-1.291485548*lab.z);q*=q*q;
+  return max(mat3(4.0767416621,-1.2684380046,-.0041960863,-3.3077115913,2.6097574011,-.7034186147,.2309699292,-.3413193965,1.707614701)*q,0.);}
  void main(){
   vec4 m=texture(tMain,uv);vec3 c=m.rgb;if(!(c.r+c.g+c.b<1e4))c=vec3(0.);
   if(uPowerOn>.5&&raw(uv)<1.){vec3 p=view(uv);c*=dim(uEye+uTurn*p,-p.z,m.a-1.,uv,float(textureSize(tMain,0).x)/float(textureSize(tMain,0).y));}
@@ -187,7 +195,7 @@ export function makeLens(renderer) {
   c+=texture(tGlow,uv).rgb*uGlow;
   c=neutral(max(c,0.)*uExpose);
   float y=dot(c,vec3(.2126,.7152,.0722));
-  c=mix(vec3(y),c,uSat);c*=mix(uShade,uLight,smoothstep(.0,.55,y));c=mix(c,c*c*(3.-2.*c),.1);
+  c=dusk(c,uDusk*(1.-smoothstep(.015,.2,y)));c=mix(vec3(y),c,uSat);c*=mix(uShade,uLight,smoothstep(.0,.55,y));c=mix(c,c*c*(3.-2.*c),.1);
   vec2 e=(uv-.5)*vec2(1.05,1.);c*=1.-uEdge*smoothstep(.16,.62,dot(e,e)*1.9);
   c=mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));
   o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,1.);
@@ -204,6 +212,7 @@ export function makeLens(renderer) {
       uExpose: U(1),
       uTime: U(0),
       uSat: U(1.05),
+      uDusk: U(1),
       uShade: U(new T.Vector3(0.97, 0.96, 1.06)),
       uLight: U(new T.Vector3(1.02, 1, 0.97)),
       uEdge: U(0.24),
