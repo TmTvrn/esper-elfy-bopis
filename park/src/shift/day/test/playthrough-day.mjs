@@ -48,7 +48,7 @@ export default async function wholeDay(player, options) {
     }
     if (got.why === 'test') {
       did = true
-      await stuntsNow(player)
+      await stuntsNow(player).catch(e => console.log('STUNT SCRIPT FAILED', e.message.slice(0, 300)))
       continue
     }
     if (got.why !== 'time') {
@@ -145,7 +145,7 @@ export async function stuntsNow(player) {
   }
   const shelf = await player.ev(() => {
     const day = study.work.shift
-    const s = day.world.breakables.list.filter(b => b.what === 'shelf' && String(b.l) === '0' && !b.down && b.tips)
+    const s = day.world.breakables.filter(b => b.what === 'shelf' && String(b.l) === '0' && !b.down && b.tips)
     for (const b of s) {
       const c = Math.cos(b.turn || 0),
         n = Math.sin(b.turn || 0)
@@ -155,7 +155,7 @@ export async function stuntsNow(player) {
         if (free) return {x: from[0], z: from[1], yaw: Math.atan2(-dx, -dz), id: b.id, of: s.length}
       }
     }
-    return {none: s.length, list: day.world.breakables.list.length}
+    return {none: s.length, list: day.world.breakables.length}
   })
   console.log('shelf', JSON.stringify(shelf))
   if (shelf?.id != null) {
