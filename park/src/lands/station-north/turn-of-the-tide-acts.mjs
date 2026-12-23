@@ -1,7 +1,7 @@
 // What the northern lands do when the wave from the spring passes them: one act each, 8 to 14 seconds, then back to work.
 import {LANDS} from '../../style/lands.mjs'
 import {PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {mover} from '../switchyard/turntable-court.mjs'
+import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
 import {ctx} from '../../core/scene-context.mjs'

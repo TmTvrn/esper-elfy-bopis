@@ -1,10 +1,10 @@
 // Two small friends on the climbing hill of the Tumble Yard. Bop takes the yellow steps and comes down the slide; Lully goes up
 // hand over hand and bumps down the soft side on her seat. Both look round at the top, rest at the bottom and walk back.
 // One loop takes 36 seconds and they are never at the same place in it. At t = 0 Bop waves from the top while Lully climbs.
-import {PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {mover} from '../switchyard/turntable-court.mjs'
-import {every} from '../../core/clock.mjs'
-import {ease01} from '../../core/math.mjs'
+import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {mover} from './plan-mover.mjs'
+import {every} from '../core/clock.mjs'
+import {ease01} from '../core/math.mjs'
 const CREAM='#fff1d6',INK='#22123a',LOOP=36,G=.1
 const TURN=3.0                                               // they wave to the door first, then to the bench
 const SH=.4                                                  // how high the arms begin

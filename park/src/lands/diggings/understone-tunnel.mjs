@@ -9,7 +9,7 @@
 // Group 'cave0' by day; 'night0' (shared with the other level 0 seats) for the warm lamps shown with the Night button.
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
-import {slateWall} from '../switchyard/painted-surfaces.mjs'
+import {slateWall} from '../../building/dig-paintings.mjs'
 import basaltModUrl from '../../../assets/materials/fossil-dig/m04-understone-basalt-mod-512.webp?inline'
 import basaltNormalUrl from '../../../assets/materials/fossil-dig/m04-understone-basalt-normal-gl-512.png?inline'
 import basaltRoughUrl from '../../../assets/materials/fossil-dig/m04-understone-basalt-roughness-512.webp?inline'

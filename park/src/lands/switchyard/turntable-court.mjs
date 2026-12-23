@@ -1,17 +1,10 @@
 // The Switchyard: the robot arch of Relay Works, the turntable court with its engine, and the tower clock.
 import {LANDS} from '../../style/lands.mjs'
-import * as T from 'three'
-import {builder,lit,solid as mat,glass,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,lean} from '../../core/lean-builder-flat.mjs'
+import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
+import {hero} from '../../core/lean-builder-flat.mjs'
 import {every} from '../../core/clock.mjs'
-import {ctx} from '../../core/scene-context.mjs'
+import {mover} from '../../motion/plan-mover.mjs'
 const [GOLD,GOLD2]=LANDS.yard.metal,BOT='#f0b02e',BOT2='#b06a1c',BLUE='#2f55c4',BLUE2='#1b2f7c',PINK='#f0469c',LIME='#d6f04a',STEEL='#8a83a8',DARK='#2a2440',MAG='#ff5fc4',CREAM='#fff0c8'
-/** A model that moves: its own group at a plan position. Returns the group; draw round 0,0,0. */
-export function mover(name,group,x,y,z,ang,build){
- const b=lean(builder());build(b);const out=b.done(false),o=new T.Group();o.name=name;o.position.set(x,y,-z);o.rotation.y=ang
- for(const [k,m] of [['solid',mat],['glow',lit],['glass',glass]])if(out[k]){const q=new T.Mesh(out[k],m);q.name=name+' '+k;q.userData.moving=true;q.userData.plan=true;o.add(q)}
- o.userData.plan=true;ctx.group(group).add(o);return o
-}
 const plate=(b,w,h,d,x,y,z,o={})=>b.chamfer(w,h,d,x,y,z,{r:Math.min(w,h,d)*.22,c:[BOT2,BOT],...o})
 function joint(b,x,y,z,r,o={}){b.cyl(r,r*1.1,x,y,z,{c:DARK,n:10,rx:PI/2,...o});b.cyl(r*.72,r*1.25,x,y,z,{c:STEEL,n:10,rx:PI/2,...o});b.cyl(r*.4,r*1.36,x,y,z,{c:PINK,n:8,rx:PI/2,glow:true,...o})}
 // Thick armoured limb from p to q in the arch's plane.
