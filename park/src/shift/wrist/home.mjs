@@ -24,8 +24,14 @@ export function createHome(kit) {
       away()
       suit(kit.settings)
       giveVoice((n, o) => kit.parts?.sound?.play?.(n, o))
-      const next = s.letGo ? 'Be rehired on Monday' : s.weekday >= 4 ? 'On to the next week' : 'Clock in tomorrow'
-      shown = openResult(s, [{label: next, icon: 'week', press: go('start:day')}, {label: 'Home', icon: 'home', press: go('choose')}])
+      const friday = s.weekday >= 4 && !s.letGo,
+        next = s.letGo ? 'Be rehired on Monday' : friday ? 'On to the next week' : 'Clock in tomorrow'
+      // Friday ends with the carts: the spree comes first, the next week waits.
+      shown = openResult(s, [
+        ...(friday ? [{label: 'To the carts', icon: 'spree', press: go('start:spree')}] : []),
+        {label: next, icon: 'week', press: go('start:day')},
+        {label: 'Home', icon: 'home', press: go('choose')},
+      ])
     },
     clear() {
       away()
