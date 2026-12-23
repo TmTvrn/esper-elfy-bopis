@@ -59,6 +59,10 @@ export class Spree extends Day {
   guide() {
     return {idle: true, path: null}
   }
+  // not the morning, or the crew would call the roll in the middle of a run
+  get phaseId() {
+    return 'spree'
+  }
   get phase() {
     return 'Spree'
   }

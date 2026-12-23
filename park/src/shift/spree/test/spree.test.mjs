@@ -67,3 +67,10 @@ test('the hidden and giant things are somewhere the floor reaches', () => {
     assert.ok(W.nav[giant.l].stand(giant.x, giant.z, 0.5))
   }
 })
+
+test('a spree is never taken for the morning, so nobody calls the roll during one', () => {
+  const s = spree()
+  for (let i = 0; i < 600; i++) s.step(1 / 60, {x: 0, z: 0, yaw: s.me.yaw, pitch: 0})
+  assert.equal(s.phaseId, 'spree')
+  assert.ok(!s.events.some(e => e.kind === 'clockIn'))
+})
