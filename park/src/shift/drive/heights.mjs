@@ -10,11 +10,25 @@ export function alongRamp(world, me) {
     up = Math.cos(ride.way + a) >= 0,
     along = up ? -a : Math.PI - a,
     out = Math.PI / 2 - a,
-    end = world.landings.at(-1).s,
     side = Math.sign(wrap(out - along)),
-    last = up ? me.ramp.s > end - 0.7 : me.ramp.s < 0.7,
-    aim = last || ride.steer * side > 0.35 ? out : along + clamp((12.5 - me.ramp.r) * 0.5, -0.4, 0.4) * side
+    stops = world.landings,
+    last = up ? stops.at(-1).s - me.ramp.s : me.ramp.s - stops[0].s
+  if (last < 6) ride.speed = Math.min(ride.speed, 2.6 + Math.max(0, last)) // it runs out at the end
+  // Turning off aims at the middle of the landing.
+  const at = stops.reduce((a, b) => (Math.abs(b.s - me.ramp.s) < Math.abs(a.s - me.ramp.s) ? b : a)),
+    aim =
+      last < 0.5 || ride.steer * side > 0.35
+        ? out + clamp((at.s - me.ramp.s) * 0.9, -0.7, 0.7) * (up ? -side : side)
+        : along + clamp((12.5 - me.ramp.r) * 0.5, -0.4, 0.4) * side
   return clamp(wrap(aim - ride.way) * 2.4, -2.2, 2.2)
+}
+
+/** At a landing the nose may already hang over the ramp. */
+export function atLanding(world, me) {
+  const dx = me.x - world.eye.x,
+    dz = me.z - world.eye.z
+  if (Math.hypot(dx, dz) > world.eye.r + 1.5 || me.vx * dx + me.vz * dz >= 0) return false
+  return world.landings.some(q => q.l === me.l && Math.abs(turn(q.a, Math.atan2(dz, dx))) * world.eye.r < 0.7)
 }
 
 export function rideRamp(world, me, dt) {

@@ -83,7 +83,7 @@ export const LINE = {
   square: 0.75, // and only when travelling this nearly along it
   pull: 4.5, // how hard the travel is turned to the line
   most: 0.8, // rad/s the magnet may turn you by itself
-  hold: 0.62, // share of a drift's turning that follows the line
+  hold: 0.74, // share of a drift's turning that follows the line
   grace: 0.22, // seconds off the line before the charge fires
   look: 0.08, // seconds it looks ahead
 }

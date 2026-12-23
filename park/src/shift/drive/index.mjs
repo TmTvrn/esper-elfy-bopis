@@ -6,7 +6,7 @@ import {freshRide, roll, numbers, endDrift, wrap, clamp} from './ride.mjs'
 import {createLineFinder} from './lines.mjs'
 import {createFloors, fit} from './body.mjs'
 import {createContacts} from './contacts.mjs'
-import {alongRamp, rideRamp, follow} from './heights.mjs'
+import {alongRamp, atLanding, rideRamp, follow} from './heights.mjs'
 
 export function createDriver(world) {
   const floors = createFloors(world),
@@ -154,6 +154,7 @@ export function createDriver(world) {
   function travel(me, ride, n, dt, contacts) {
     const parts = Math.max(1, Math.ceil((Math.hypot(me.vx, me.vz) * dt) / 0.09)),
       pose = {x: me.x, z: me.z, heading: ride.heading}
+    const body = atLanding(world, me) || ride.jam > 0.3 ? [[0, 0.25]] : n.body // wedged in, it squeezes out
     let hit = null
     for (let i = 0; i < parts; i++) {
       const {x, z, heading} = pose
@@ -162,15 +163,15 @@ export function createDriver(world) {
       me.x = pose.x
       me.z = pose.z
       if (enterRamp(world, me)) return
-      const q = fit(grids[me.l], pose, n.body)
-      if (q === false) {
-        // No room: stay where it last fitted.
-        Object.assign(pose, {x, z, heading: ride.was.heading})
-        if (fit(grids[me.l], pose, n.body) === false) Object.assign(pose, {x, z, heading})
+      const q = fit(grids[me.l], pose, body)
+      if (q === false || Math.hypot(pose.x - x, pose.z - z) > 0.3) {
+        // No room: stay where it last fitted, turned as it was.
+        Object.assign(pose, {x, z, heading: i ? heading : ride.was.heading})
         const s = Math.sin(ride.way),
           c = Math.cos(ride.way)
         hit ??= {nx: -s, nz: -c, x: x + s * n.body[0][0], z: z + c * n.body[0][0]}
         hit.stuck = true
+        ride.jam += dt
         break
       }
       if (!q) continue
@@ -184,6 +185,8 @@ export function createDriver(world) {
     }
     me.x = pose.x
     me.z = pose.z
+    if (ride.jam && !hit?.stuck && fit(grids[me.l], {...pose}, n.body) !== false) ride.jam = 0
+    ride.pressed = !!hit && Math.abs(ride.speed) < 1.6
     if (!hit) return
     ride.heading = wrap(pose.heading)
     ride.slip = wrap(ride.heading - ride.way)

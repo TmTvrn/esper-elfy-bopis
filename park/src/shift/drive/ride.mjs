@@ -50,6 +50,8 @@ export const freshRide = (vehicle = 'foot', heading = 0) => ({
   land: 0,
   bumpy: 0,
   carried: 0, // how far the ride turned the view in this step
+  pressed: false, // nose against something, nearly standing
+  jam: 0, // seconds without room to move
   from: null,
   was: {heading, slip: 0, lean: 0, height: 0},
 })
@@ -176,16 +178,15 @@ export function roll(ride, input, yaw, dt, ctx, tell) {
   } else {
     const most = n.turn + (n.turnTop - n.turn) * clamp((v0 - 2.5) / (n.top - 2.5), 0, 1),
       hold = (n.grip * grip) / Math.max(1, v0) // more than the wheels can hold, and it runs wide
-    turning = clamp(ride.steer * most * clamp(Math.abs(v0) / 1.6, 0, 1), -hold, hold) * (v0 < -0.05 ? -1 : 1)
+    turning = clamp(ride.steer * most * clamp(Math.abs(v0) / 1.6, ride.pressed ? 0.6 : 0, 1), -hold, hold) * (v0 < -0.05 ? -1 : 1)
     slipTo = ride.steer * n.lean * fast * (1.4 - 0.4 * grip)
   }
   // The line draws the travel along itself: gently in a plain ride, and firmly in a drift, so a held slide follows the bend.
   if (line && v0 > 1.5) {
     const ideal = line.bend * v0 + LINE.pull * clamp(wrap(line.way - Math.atan(line.off * 1.5) - ride.way), -0.5, 0.5),
-      close = 1 - (line.off / LINE.feel) ** 2
-    if (s) {
-      if (ideal * s > -0.35) turning += (ideal - turning) * LINE.hold * close * (1 - 0.45 * Math.abs(inward))
-    } else turning += clamp(ideal, -LINE.most, LINE.most) * close * (1 - Math.min(1, Math.abs(want) * 1.1))
+      close = 1 - (line.off / LINE.feel) ** 4
+    if (s) turning += (Math.max(-0.6, ideal * s) * s - turning) * LINE.hold * close * (1 - 0.15 * Math.abs(inward))
+    else turning += clamp(ideal, -LINE.most, LINE.most) * close * (1 - Math.min(1, Math.abs(want) * 1.1))
     held = Math.abs(line.off) < LINE.wheel
   }
   if (ctx.whisker) turning += ctx.whisker * WALLS.nudge * (input.assist ? 1.8 : 1) * clamp(v0 / 5, 0, 1)

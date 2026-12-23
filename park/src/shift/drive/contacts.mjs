@@ -37,13 +37,13 @@ export function createContacts(floors, tell) {
     const kx = s + hit.nx * into,
       kz = c + hit.nz * into,
       along = Math.hypot(kx, kz) * Math.max(0.55, 1 - WALLS.scrape * into),
-      headOn = hit.stuck || along < 0.9 || into > along * 1.9
+      headOn = hit.stuck || into > along * 1.9
     if (into > 1.5) {
       knock[0] = hit.nx * into * WALLS.bounce * (headOn ? 1.6 : 1)
       knock[1] = hit.nz * into * WALLS.bounce * (headOn ? 1.6 : 1)
     }
     if (headOn) {
-      ride.speed = Math.min(along, 1.2)
+      ride.speed = Math.sign(v) * Math.min(along, 1.2)
       return
     }
     ride.speed = v < 0 ? -along : along
