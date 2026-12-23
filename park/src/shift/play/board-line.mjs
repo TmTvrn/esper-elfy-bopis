@@ -1,6 +1,5 @@
 // The hoverboard line: round the Station floor under the lands, up the spring's ramp, and home round the Loop.
 // Plan meters. A gate is [x, z, x to, z to]: it stands at the first pair and faces the second.
-import {RAIL} from './tuning.mjs'
 import {RAMP} from '../sim/work-floor.mjs'
 
 const floor = (l, [x, z, tx, tz], half = 1.3) => ({l, x, z, yaw: Math.atan2(tx - x, tz - z), half})
@@ -81,26 +80,18 @@ export const BOARD = {
   kickers: [{l: '1', x: -2.4, z: 11.5, yaw: 1.71, long: 2.2, half: 0.9, high: 0.42}],
 }
 
-/** How high a kicker lifts whoever is on it: it climbs the way it faces and ends in a drop. */
+/** How high a kicker lifts whoever is on it: up the way it faces, then a short steep back, which is what throws you. */
 export function kickerAt(k, x, z) {
   const fx = Math.sin(k.yaw),
     fz = Math.cos(k.yaw),
     along = (x - k.x) * fx + (z - k.z) * fz,
     across = (x - k.x) * fz - (z - k.z) * fx
-  return Math.abs(across) <= k.half && along >= 0 && along <= k.long ? (k.high * along) / k.long : 0
+  if (Math.abs(across) > k.half || along < 0 || along > k.long + BACK) return 0
+  return k.high * (along <= k.long ? along / k.long : 1 - (along - k.long) / BACK)
 }
-export function boardGround(l, x, z) {
-  let h = 0
-  for (const r of BOARD.rails) {
-    if (r.l !== l) continue
-    const dx = r.b[0] - r.a[0],
-      dz = r.b[1] - r.a[1],
-      t = ((x - r.a[0]) * dx + (z - r.a[1]) * dz) / (dx * dx + dz * dz)
-    if (t >= 0 && t <= 1 && Math.hypot(x - r.a[0] - dx * t, z - r.a[1] - dz * t) <= RAIL.half) h = RAIL.height
-  }
-  for (const k of BOARD.kickers) if (k.l === l) h = Math.max(h, kickerAt(k, x, z))
-  return h
-}
+const BACK = 0.5
+/** What the floor does under a board on this line. The rails are flush enough to ride on and off. */
+export const boardGround = (l, x, z) => BOARD.kickers.reduce((h, k) => (k.l === l ? Math.max(h, kickerAt(k, x, z)) : h), 0)
 
 /** The foot of the ramp takes a rider who comes close, and the top puts them off again, so nobody has to thread it. */
 export function helpRamp(world, me, next) {
@@ -110,13 +101,22 @@ export function helpRamp(world, me, next) {
     const mouth = world.landings[0]
     if (Math.hypot(me.x - mouth.x, me.z - mouth.z) > 1.7) return false
     me.ramp = {s: 0.05, r: RAMP.mid}
+    carry(me, me.yaw)
     return true
   }
   if (me.ramp && gate.s == null && me.ramp.s >= TOP - 0.4) {
     Object.assign(me, {ramp: null, l: BOARD.exit.l, x: BOARD.exit.x, z: BOARD.exit.z, y: world.levels['1']})
     me.yaw = BOARD.exit.yaw
-    if (me.ride) me.ride.heading = BOARD.exit.yaw
+    carry(me, BOARD.exit.yaw)
     return true
   }
   return false
+}
+
+/** Keeps the speed through a move the driver did not make: it takes a jump it was not told of for a new start. */
+function carry(me, yaw) {
+  const ride = me.ride
+  if (!ride) return
+  ride.heading = ride.way = yaw
+  ride.from = [me.x, me.z, me.l]
 }

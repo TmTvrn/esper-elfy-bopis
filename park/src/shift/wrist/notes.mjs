@@ -1,0 +1,63 @@
+// What people say while you work: a bubble that comes, waits and goes. A flash order comes louder.
+// It never needs an answer here; the cuff keeps everything.
+import {make, dress, icon} from './kit.mjs'
+
+const STAY = 6.5, // seconds
+  MOST = 2
+export function createNotes({keyFor}) {
+  const el = make('div', 'notes'),
+    up = []
+  el.setAttribute('role', 'status')
+  const add = (node, stay, cls) => {
+    node.className = 'note ' + cls
+    dress(node, {shape: cls === 'flash' ? 'pod' : 'dropRight'})
+    el.append(node)
+    requestAnimationFrame(() => node.classList.add('on'))
+    up.push({node, left: stay})
+    while (up.length > MOST) go(up.shift())
+  }
+  const go = n => {
+    n.node.classList.remove('on')
+    setTimeout(() => n.node.remove(), 350)
+  }
+  return {
+    el,
+    event(e) {
+      if (e.kind === 'message')
+        add(
+          make('div', '', [
+            e.from && make('small', '', e.from),
+            make('p', '', e.text),
+            e.reply?.length && make('div', 'hint', [make('span', 'dw-key', keyFor('cuff')), ' answer']),
+          ]),
+          STAY,
+          'talk',
+        )
+      if (e.kind === 'say' || (!e.kind && e.text && !/^(ride|arrive|end|beep|task|tap|scan)$/.test(e.tone || '')))
+        add(make('div', '', make('p', '', e.text)), 3.6, 'plain ' + (e.tone || ''))
+      if (e.kind === 'flash') {
+        const o = e.order || {},
+          n = o.lines?.length || 1
+        add(
+          make('div', '', [
+            {html: icon('flash')},
+            make('div', '', [
+              make('b', '', `Flash order: ${o.guest || 'a guest'}`),
+              make('p', '', `${n} ${n > 1 ? 'things' : 'thing'}, double pay`),
+            ]),
+            make('span', 'dw-key', keyFor('cuff')),
+          ]),
+          8,
+          'flash',
+        )
+      }
+    },
+    frame(dt) {
+      for (const n of [...up])
+        if ((n.left -= dt) <= 0) {
+          up.splice(up.indexOf(n), 1)
+          go(n)
+        }
+    },
+  }
+}

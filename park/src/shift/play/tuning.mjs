@@ -6,6 +6,6 @@ export const RUN = {
   ghostStep: 0.2, // seconds between the ghost's footprints
   count: 2.2, // the three lights before the start
 }
-export const RAIL = {half: 0.42, height: 0.16, speed: 2.5, worth: 0.4} // worth: seconds off for each second ground
+export const RAIL = {half: 0.42, height: 0.07, speed: 2.5, worth: 0.4} // worth: seconds off for each second ground
 export const BOARD_STAMP = 45 // beat this many seconds on the board run for its stamp
 export const RADBUG = {laps: 2, stamp: 70, barrel: 0.5}
