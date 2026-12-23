@@ -9,7 +9,7 @@ export const FALL = {
   over: 1.05, // until it leans this far, in radians, and is left to itself
   back: 0.24, // a shelf on a wall first knocks against it for so long, then comes down on you
   toss: 0.34, // the share of the cart's speed that packs take with them
-  late: [0.5, 1.1], // seconds of silence before the last pack, which had held on, lets go
+  late: [0.35, 0.75], // seconds of silence before the last pack, which had held on, lets go
   arc: 0.85, // seconds it takes to hop to the middle of your view ...
   ahead: 3, // ... which is so many meters before you
 }

@@ -8,7 +8,7 @@ import spots from '../../../data/fallback-job-spots.json'
 import D from '../../../data/modelled-rooms.json'
 import {ctx, openContext} from '../../core/scene-context.mjs'
 import {setRegions, moveObjects, moveRows} from '../../core/relocation.mjs'
-import {place, finishProps} from '../../core/prop-kit.mjs'
+import {place, defined, finishProps} from '../../core/prop-kit.mjs'
 import '../../building/streets.mjs' // every prop the plan may name
 import {stockShelves} from '../../merchandise/shelf-fill.mjs'
 import {shelve} from '../../building/fittings/shelf-runs.mjs'
@@ -52,8 +52,10 @@ const mine = layout.items.filter(q => q.k === 'run' && q.p === room),
   cx = mine.reduce((a, q) => a + q.b[0] + q.b[2] / 2, 0) / mine.length,
   cz = mine.reduce((a, q) => a + q.b[1] + q.b[3] / 2, 0) / mine.length
 ctx.plan = true
+const known = new Set(defined())
 layout.props.forEach(p => {
-  if (String(p[1]) === l && Math.hypot(p[2] - cx, p[3] - cz) < 26 && !/^pendant/.test(p[0]))
+  // props that belong to a land come with that land, which is not here
+  if (String(p[1]) === l && known.has(p[0]) && Math.hypot(p[2] - cx, p[3] - cz) < 26 && !/^pendant/.test(p[0]))
     place(p[0], l, p[2], y + 0.08 + p[5], p[3], p[4], p[6])
 })
 finishProps()
