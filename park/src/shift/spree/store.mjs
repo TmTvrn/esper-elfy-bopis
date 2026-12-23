@@ -1,5 +1,6 @@
 // The shelves of the spree as something to reach into: what is near, what is in front, and what an arm can get at.
 import {SPREE} from './plan.mjs'
+import {wrapAngle} from '../../core/math.mjs'
 
 const CELL = 2,
   A = SPREE.arm
@@ -50,7 +51,7 @@ export function createStore() {
       // Only from the side the pack faces: no reaching through the back of a shelf.
       if (!it.loose && dx * Math.sin(it.ang) - dz * Math.cos(it.ang) > 0.05) continue
       const turn = Math.atan2(dx, dz) - me.yaw,
-        yaw = Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))),
+        yaw = Math.abs(wrapAngle(turn)),
         pitch = Math.atan2(it.y + it.h / 2 - (me.y + SPREE.eye), Math.max(0.3, d)) - (me.pitch || 0)
       // Up and down is forgiven more than side to side: a sweep takes the shelf it is on.
       let s = Math.hypot(yaw, pitch * 0.6)

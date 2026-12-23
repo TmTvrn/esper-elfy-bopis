@@ -1,4 +1,5 @@
 // What the lessons look at: a few plain facts about the day as it stands.
+import {wrapAngle} from '../../core/math.mjs'
 
 const open = line => line.state === 'open' && line.got < line.qty
 
@@ -19,7 +20,7 @@ export function createObserver() {
         me = day.me,
         target = day.target?.(),
         near = target && target.l === me.l ? Math.hypot(target.x - me.x, target.z - me.z) : 99,
-        rate = yaw == null || !dt ? 0 : Math.abs(Math.atan2(Math.sin(me.yaw - yaw), Math.cos(me.yaw - yaw))) / dt,
+        rate = yaw == null || !dt ? 0 : Math.abs(wrapAngle(me.yaw - yaw)) / dt,
         lines = v.orders.filter(o => o.state === 'carted').flatMap(o => o.lines)
       yaw = me.yaw
       far = near > 12 && lines.some(open) ? far + dt : 0

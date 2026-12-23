@@ -1,7 +1,7 @@
 // Finds the line under a wheel. The lines are cut into short samples once and sorted into square meters, so asking costs nothing.
+import {wrapAngle} from '../../core/math.mjs'
 const EVERY = 0.25,
   CORNER = 1.7 // a hard corner in the plan is ridden as a bend this wide
-const wrap = a => Math.atan2(Math.sin(a), Math.cos(a))
 
 /** A path with its hard corners rounded off and a point every quarter meter. Drawing a line from this shows what is ridden. */
 export function smoothLine(path, closed) {
@@ -17,7 +17,7 @@ export function smoothLine(path, closed) {
       b = path[i < n - 1 ? i + 1 : closed ? 0 : i],
       la = Math.hypot(a[0] - p[0], a[1] - p[1]),
       lb = Math.hypot(b[0] - p[0], b[1] - p[1])
-    const bend = la && lb ? Math.abs(wrap(Math.atan2(b[0] - p[0], b[1] - p[1]) - Math.atan2(p[0] - a[0], p[1] - a[1]))) : 0
+    const bend = la && lb ? Math.abs(wrapAngle(Math.atan2(b[0] - p[0], b[1] - p[1]) - Math.atan2(p[0] - a[0], p[1] - a[1]))) : 0
     if (bend < 0.3) {
       put(...p)
       continue
@@ -55,7 +55,14 @@ export function createLineFinder(lines) {
       way = i => Math.atan2(at(i + 1)[0] - at(i - 1)[0], at(i + 1)[1] - at(i - 1)[1]),
       floor = (floors[line.l] ??= {cells: new Map(), all: []})
     pts.forEach(([x, z], i) => {
-      const s = {line, x, z, way: way(i), bend: wrap(way(i + 2) - way(i - 2)) / (4 * EVERY), end: !line.closed && (i < 2 || i > n - 3)},
+      const s = {
+          line,
+          x,
+          z,
+          way: way(i),
+          bend: wrapAngle(way(i + 2) - way(i - 2)) / (4 * EVERY),
+          end: !line.closed && (i < 2 || i > n - 3),
+        },
         key = Math.floor(x) * 4096 + Math.floor(z)
       let list = floor.cells.get(key)
       if (!list) floor.cells.set(key, (list = []))
@@ -87,7 +94,7 @@ export function createLineFinder(lines) {
         }
       if (!best) return null
       const with_ = Math.cos(best.way - way) >= 0,
-        w = with_ ? best.way : wrap(best.way + Math.PI),
+        w = with_ ? best.way : wrapAngle(best.way + Math.PI),
         off = (x - best.x) * Math.cos(w) - (z - best.z) * Math.sin(w)
       return {id: best.line.id, kind: best.line.kind, off, way: w, bend: with_ ? best.bend : -best.bend, end: best.end}
     },

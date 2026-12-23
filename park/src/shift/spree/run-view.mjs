@@ -9,6 +9,7 @@ import {createReach} from './view/reach.mjs'
 import {SPREE} from './plan.mjs'
 import {openSave} from '../day/save.mjs'
 import {drawnRide} from '../drive/view/pose.mjs'
+import {wrapAngle} from '../../core/math.mjs'
 
 const CROWDS = /^(people|walkers|friends)/
 
@@ -72,7 +73,7 @@ export function createRunView(kit, spree) {
         turn = Math.atan2(g.x - spree.me.x, g.z - spree.me.z) - eye.yaw
       hud.frame(spree, t, dt, {
         aimed,
-        bearing: Math.atan2(Math.sin(turn), Math.cos(turn)),
+        bearing: wrapAngle(turn),
         distance: away,
         showHome: spree.state === 'go' && !spree.inGate(spree.me) && (spree.left <= 30 || spree.pile.wobble > 0.3),
       })

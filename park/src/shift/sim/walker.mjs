@@ -1,13 +1,14 @@
 // The walker: one body, an optional cart held in front, and the ways to change level.
 import {RAMP, rampY, rampAngle} from './work-floor.mjs'
 import {PLAYER} from '../../../../game/src/game/player-state.js'
+import {wrapAngle} from '../../core/math.mjs'
 export const BODY = 0.25,
   CART = 0.32,
   REACH = 0.82
 export const SPEED = {walk: PLAYER.walkSpeed, run: PLAYER.runSpeed * 0.82, slow: PLAYER.precisionSpeed, cart: 0.86, glide: 1.35}
 const ACCEL = 16
 export const dir = yaw => [Math.sin(yaw), Math.cos(yaw)]
-export const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a))
+export const turn = (a, b) => wrapAngle(b - a)
 /** The cart rides ahead of its pusher but swings a little to follow a wall or round a corner. */
 export const cartAt = me => {
   const [x, z] = dir(me.yaw + (me.swing || 0))

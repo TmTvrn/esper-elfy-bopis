@@ -1,8 +1,7 @@
 // How things roll. The travel has a direction and a speed; the nose points a little or a lot inside it. Plain bends keep the two
 // together. A drift lets the nose hang out at an angle you hold and steer, and everything else (weight, lines, boosts) bends those numbers.
 import {VEHICLES, LOAD, DRIFT, LINE, CHARGE, BOOST, WALLS, GRAVITY} from './tuning.mjs'
-export const wrap = a => Math.atan2(Math.sin(a), Math.cos(a))
-export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v)
+import {clamp, wrapAngle} from '../../core/math.mjs'
 const toward = (v, to, by) => (v < to ? Math.min(to, v + by) : Math.max(to, v - by))
 const ease = (v, to, time, dt) => to + (v - to) * Math.exp(-dt / time)
 
@@ -161,7 +160,7 @@ export function roll(ride, input, yaw, dt, ctx, tell) {
   // ---- hands ----
   // Keys turn the vehicle and take the view along. The mouse turns the view, and the vehicle comes after it.
   const middle = ride.way + ride.slip * 0.45,
-    look = clamp(wrap(yaw - middle) * 3.4, -1, 1),
+    look = clamp(wrapAngle(yaw - middle) * 3.4, -1, 1),
     keys = clamp(input.x || 0, -1, 1),
     want = clamp(keys + look, -1, 1),
     byMouse = keys || look ? Math.abs(look) / (Math.abs(keys) + Math.abs(look)) : 0,
@@ -195,7 +194,7 @@ export function roll(ride, input, yaw, dt, ctx, tell) {
   }
   // The line draws the travel along itself: gently in a plain ride, and firmly in a drift, so a held slide follows the bend.
   if (line && v0 > 1.5) {
-    const ideal = line.bend * v0 + LINE.pull * clamp(wrap(line.way - Math.atan(line.off * 1.5) - ride.way), -0.5, 0.5),
+    const ideal = line.bend * v0 + LINE.pull * clamp(wrapAngle(line.way - Math.atan(line.off * 1.5) - ride.way), -0.5, 0.5),
       close = 1 - (line.off / LINE.feel) ** 4
     if (s) turning += (Math.max(-0.6, ideal * s) * s - turning) * LINE.hold * close * (1 - 0.15 * Math.abs(inward))
     else turning += clamp(ideal, -LINE.most, LINE.most) * close * (1 - Math.min(1, Math.abs(want) * 1.1))
@@ -220,10 +219,10 @@ export function roll(ride, input, yaw, dt, ctx, tell) {
   const seen = way - ride.way + (slip - ride.slip) * 0.45,
     chasing = !s && seen * look > 0 ? byMouse : 0
   ride.carried = seen * (1 - chasing)
-  if (s && !keys) ride.carried -= clamp(wrap(yaw - middle), -0.5, 0.5) * Math.min(1, dt * 1.2)
-  ride.way = wrap(way)
+  if (s && !keys) ride.carried -= clamp(wrapAngle(yaw - middle), -0.5, 0.5) * Math.min(1, dt * 1.2)
+  ride.way = wrapAngle(way)
   ride.slip = slip
-  ride.heading = wrap(way + slip)
+  ride.heading = wrapAngle(way + slip)
   ride.drift = ease(ride.drift, s ? s * clamp(0.55 + 0.45 * inward, 0.2, 1) : 0, 0.09, dt)
 
   // ---- speed ----

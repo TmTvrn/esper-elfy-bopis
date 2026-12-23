@@ -7,6 +7,7 @@ import {createCarView} from './car-view.mjs'
 import {createHandoff} from './handoff.mjs'
 import {lookOf} from './looks.mjs'
 import {ease} from '../stage/stage-kit.mjs'
+import {wrapAngle} from '../../core/math.mjs'
 
 const BESIDE = 1.1 // meters along the curb from the bay's middle, clear of its post
 const START = 26 // meters up or down the road where a car shows
@@ -60,7 +61,7 @@ export function createVisit(c, {parent, floor, lot, still, id, from, say, emotes
   function meet(dt, eye, reach) {
     const by = eye && Math.hypot(eye.x - window[0], eye.z - window[1]) < reach,
       want = by ? Math.atan2(eye.x - window[0], window[1] - eye.z) : Math.PI / 2,
-      off = Math.atan2(Math.sin(want - G.rotation.y), Math.cos(want - G.rotation.y))
+      off = wrapAngle(want - G.rotation.y)
     place(window)
     G.rotation.y += off * Math.min(1, dt * 9)
   }

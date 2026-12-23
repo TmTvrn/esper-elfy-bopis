@@ -6,6 +6,7 @@ import {BEATS, MORNING} from './spots.mjs'
 import {REMARKS, BUMPED} from './lines-crew.mjs'
 import {smooth} from '../sim/routes.mjs'
 import {makeRng} from '../../../../game/src/core/rng.js'
+import {wrapAngle} from '../../core/math.mjs'
 
 const TUNE = {near: 3.2, facing: 0.9, quiet: 22, again: 70, far: 46, pace: 1.15, body: 0.36, down: 4.2}
 const PACE = {gutter: 0.75, pim: 2.1, pell: 1.5, ottaline: 1, desk: 0.7, brightly: 0.95}
@@ -154,7 +155,7 @@ export function createCrew({scene, world, still, layout, talk, crash}) {
         const dx = day.me.x - f.at.x,
           dz = day.me.z - f.at.z,
           d = Math.hypot(dx, dz),
-          facing = Math.abs(Math.atan2(Math.sin(Math.atan2(-dx, -dz) - day.me.yaw), Math.cos(Math.atan2(-dx, -dz) - day.me.yaw)))
+          facing = Math.abs(wrapAngle(Math.atan2(-dx, -dz) - day.me.yaw))
         if (seen && d < TUNE.near && facing < TUNE.facing && !morning && day.me.l === level) {
           if (!m.greeted && m.warm >= 0.36) {
             m.greeted = true
@@ -209,7 +210,13 @@ export function createCrew({scene, world, still, layout, talk, crash}) {
       m.figure.walk([], 1)
       m.figure.frame(0.25) // the face first
       // the real thing, as for any guest; without the engine, or with less motion, they only keel over
-      if (!still) m.flight = crash?.()?.tumble(m.figure.group, {x: Math.sin(m.fall) * speed, z: Math.cos(m.fall) * speed}, {tall: m.figure.height, done: () => landed(m)}) ?? null
+      if (!still)
+        m.flight =
+          crash?.()?.tumble(
+            m.figure.group,
+            {x: Math.sin(m.fall) * speed, z: Math.cos(m.fall) * speed},
+            {tall: m.figure.height, done: () => landed(m)},
+          ) ?? null
       return true
     },
     /** Over they go, stars round the head, and up again furious. */

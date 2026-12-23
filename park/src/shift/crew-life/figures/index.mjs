@@ -6,9 +6,10 @@ import {pell} from './pell.mjs'
 import {desk} from './desk.mjs'
 import {brightly} from './brightly.mjs'
 import {medic} from './medic.mjs'
+import {wrapAngle} from '../../../core/math.mjs'
 
 const MAKERS = {ottaline, pim, gutter, pell, desk, brightly, medic}
-const turnTo = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from))
+const turnTo = (from, to) => wrapAngle(to - from)
 
 export function createFigure(id, {still = false, seed = 0} = {}) {
   const f = MAKERS[id](seed),

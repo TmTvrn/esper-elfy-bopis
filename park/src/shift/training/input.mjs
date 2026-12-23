@@ -3,6 +3,7 @@ import {ACTIONS, canBind, keysFor, labelFor} from './bindings.mjs'
 import {PAD, readPad} from './gamepad.mjs'
 import {readSettings} from './settings.mjs'
 import {steerFocus} from './focus.mjs'
+import {clamp} from '../../core/math.mjs'
 
 const NAV = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', Escape: 'back', Backspace: 'back'}
 const PAD_NAV = {0: 'ok', 1: 'back', 12: 'up', 13: 'down', 14: 'left', 15: 'right'}
@@ -20,7 +21,6 @@ const OLD = {
   pause: 'releaseMouse',
 }
 const STICK_REPEAT = [0.38, 0.14]
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 const actionOfButton = (kind, button) => Object.keys(ACTIONS).find(id => ACTIONS[id][kind]?.includes(button))
 
 // screen(): the focus of whatever screen is up (the wrist's), which the pad must be able to work.

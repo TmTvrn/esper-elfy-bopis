@@ -4,11 +4,11 @@ import {createPuppet} from './puppet.mjs'
 import {oneDraw, oneMaterial} from './one-draw.mjs'
 import {POSES} from './poses.mjs'
 import {balloon, moodBadge, drop, fitWords} from './balloons.mjs'
+import {wrapAngle} from '../../core/math.mjs'
 
 const NEAR = 9, // meters within which words are worth reading
   FACE_ENOUGH = 3.2, // and nearer than this the face says it all
   FACE_PARTS = 12 // beyond this the lids and mouths are too small to see, and the badge says the mood
-const angle = a => Math.atan2(Math.sin(a), Math.cos(a))
 const hand = new T.Vector3()
 
 const paint = oneMaterial({roughness: 0.6})
@@ -106,7 +106,7 @@ export function createGuest({species, tint, still = false}) {
       if (gaze) {
         const dx = gaze.x - group.position.x,
           dz = gaze.z - group.position.z,
-          a = angle(Math.atan2(dx, dz) - group.rotation.y)
+          a = wrapAngle(Math.atan2(dx, dz) - group.rotation.y)
         if (Math.abs(a) < 2) {
           turn = Math.max(-1.1, Math.min(1.1, a))
           nod = Math.max(-0.4, Math.min(0.4, Math.atan2(group.position.y + B.hy - gaze.y, Math.hypot(dx, dz))))
