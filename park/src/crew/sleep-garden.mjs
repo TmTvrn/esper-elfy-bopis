@@ -6,7 +6,6 @@ import m16UpholsteryUrl from '../../assets/materials/crew-lounge/m16-crew-uphols
 import m16BoucleUrl from '../../assets/materials/crew-lounge/m16-boucle-field-256.webp?inline'
 import {requestRedraw} from '../core/redraw.mjs'
 import {Y, AMBERL, PEACH} from './campus-kit.mjs'
-import {Y, AMBERL, PEACH} from './campus-kit.mjs'
 import {createSleepPainter} from './sleep-garden-paint.mjs'
 import {buildSleepingPods} from './sleeping-pods.mjs'
 import {buildAlcoveArchAndShelves} from './sleep-garden-arch.mjs'

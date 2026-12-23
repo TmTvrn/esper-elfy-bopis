@@ -3,7 +3,6 @@
 import {ctx} from '../core/scene-context.mjs'
 import {randomAt} from '../core/random.mjs'
 import {Y, CEIL, WOOD, BARK, AMBER, AMBERL, LEAF, INK, CREAM, IVORY} from './campus-kit.mjs'
-import {Y, CEIL, WOOD, BARK, AMBER, AMBERL, LEAF, INK, CREAM, IVORY} from './campus-kit.mjs'
 
 export function buildCafe(kit) {
   const {put, box, beam, sign, group, rect, cone, planter, bush, tree, lantern, well, fig} = kit

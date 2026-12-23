@@ -3,7 +3,6 @@
 import {ctx, cos, sin} from '../core/scene-context.mjs'
 import {randomAt} from '../core/random.mjs'
 import {Y, CEIL, TAU, WOOD, BARK, AMBER, INK, IVORY} from './campus-kit.mjs'
-import {Y, CEIL, TAU, WOOD, BARK, AMBER, INK, IVORY} from './campus-kit.mjs'
 
 export function buildPlayRoom(kit) {
   const {put, box, beam, sign, group, rect, slats, planter, tree, lantern, well, fig} = kit

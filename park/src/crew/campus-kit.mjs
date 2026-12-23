@@ -2,7 +2,6 @@
 import * as T from 'three'
 import {V, ctx, cos, sin} from '../core/scene-context.mjs'
 import {randomAt} from '../core/random.mjs'
-import {Y, CEIL, TAU, WOOD, BARK, AMBER, AMBERL, LEAF, INK} from './campus-kit.mjs'
 export const Y = 6.08,
   CEIL = Y + 5.1,
   TAU = Math.PI * 2

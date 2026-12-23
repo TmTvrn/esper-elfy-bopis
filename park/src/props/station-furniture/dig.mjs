@@ -1,7 +1,7 @@
 // Street furniture of the Diggings at station level: bins, seats, lights, planting, rails, queue posts and the vendor cart, in that
 // land's own silhouettes and colours (L is its entry in style/lands.mjs).
 import {shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
-import {HOLE, HOLE, disc, flat, rod, curl, crystal, leaf, openFlap, sorting, cartBase} from './kit.mjs'
+import {HOLE, disc, flat, rod, curl, crystal, leaf, openFlap, sorting, cartBase} from './kit.mjs'
 
 export function digFurniture(L) {
   const [bz, bzd] = L.metal,

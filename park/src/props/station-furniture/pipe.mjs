@@ -1,7 +1,7 @@
 // Street furniture of Pipe Row at station level: bins, seats, lights, planting, rails, queue posts and the vendor cart, in that
 // land's own silhouettes and colours (L is its entry in style/lands.mjs).
 import {mix, shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
-import {HOLE, HOLE, disc, flat, rod, curl, gem, leaf, vault, openFlap, sorting, cartBase} from './kit.mjs'
+import {HOLE, disc, flat, rod, curl, gem, leaf, vault, openFlap, sorting, cartBase} from './kit.mjs'
 
 export function pipeFurniture(L) {
   const [cop, dk2] = L.metal,

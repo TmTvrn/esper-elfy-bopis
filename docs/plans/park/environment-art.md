@@ -118,7 +118,7 @@ Use inexpensive transparent geometry wherever the light has something to catch. 
 - Reuse the room's show or daylight control for the effect when switches arrive. A sleeping projector casts no beam. Test a still version first. Add a slow scrolling breakup mask only where mist or dust needs it.
 - Compare with shafts hidden at the same resolution. Count transparent screen coverage and check GPU time on the target device. A few broad overlapping sheets can cost more than hundreds of small opaque triangles. Trim the volume, reduce overlaps or drop the distant effect before adding more layers.
 
-The [shared shaft mesh](../../../park/src/render/light-shafts.mjs) supplements existing bespoke stage and cave effects. It contributes no illumination to solid objects. Keep the [night light selection](../../../park/src/render/nearby-lights.mjs) and the scenic geometry independently testable.
+The [shared shaft mesh](../../../park/src/render/light-shafts.mjs) supplements existing bespoke stage and cave effects. It contributes no illumination to solid objects. Keep the [night light selection](../../../park/src/render/night-lights.mjs) and the scenic geometry independently testable.
 
 ## Lighting as gameplay across a shift
 
