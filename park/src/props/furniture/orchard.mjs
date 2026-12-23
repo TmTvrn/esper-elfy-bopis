@@ -1,7 +1,7 @@
 // Street furniture of the Orchard Trail: bins, seats, lamps, planter, tree, rails, queue post and stall, defined as '<name>_orchard' models.
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
-import {mix, shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {sunlit, shaded, shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {define, poly, ch, disc, steps, leaf, bloom, swag, openings, HOLE} from './kit.mjs'
 import {LANDS} from '../../core/lands.mjs'
 
@@ -62,7 +62,7 @@ import {LANDS} from '../../core/lands.mjs'
       [0.4, 0.12, 0.19, stone],
     ])
       rock(b, x, 0.08, z, r, c, 0.6, x * 4)
-    for (let i = 0; i < 10; i++) b.box(0.135, 0.6, 0.44, -0.63 + i * 0.14, 0.43, 0, {c: i % 2 ? wd : mix(wd, '#000000', 0.14)})
+    for (let i = 0; i < 10; i++) b.box(0.135, 0.6, 0.44, -0.63 + i * 0.14, 0.43, 0, {c: i % 2 ? wd : shaded(wd, 0.14)})
     for (const y of [0.2, 0.68]) ch(b, 1.46, 0.055, 0.49, 0, y, 0, 0.012, {c: br})
     ch(b, 1.5, 0.07, 0.55, 0, 0.755, 0, 0.025, {c: wdd})
     ch(b, 1.42, 0.37, 0.42, 0, 0.965, 0.02, 0.07, {c: pale})
@@ -81,7 +81,7 @@ import {LANDS} from '../../core/lands.mjs'
       const a = (tau * i) / 3 + PI
       rock(b, sin(a) * 0.13, 0.045, cos(a) * 0.13, 0.13, i % 2 ? stone : stoneD, 0.5, a)
     }
-    b.lathe([[0.1, 0.05], [0.23, 0.18], [0.27, 0.42], [0.23, 0.66], [0.18, 0.75]], 0, 0, 0, {c: [wdd, mix(wd, '#ffffff', 0.14)], n: 10})
+    b.lathe([[0.1, 0.05], [0.23, 0.18], [0.27, 0.42], [0.23, 0.66], [0.18, 0.75]], 0, 0, 0, {c: [wdd, sunlit(wd, 0.14)], n: 10})
     b.around(
       4,
       () =>
@@ -104,7 +104,7 @@ import {LANDS} from '../../core/lands.mjs'
       rock(b, x + 0.05, 0.25, 0, 0.17, stoneD, 0.62, x * 3)
     }
     for (let i = 0; i < 3; i++)
-      ch(b, 2.14, 0.085, 0.17, 0, 0.405, -0.2 + i * 0.18, 0.03, {c: i % 2 ? mix(wd, '#ffffff', 0.12) : mix(wd, '#ffffff', 0.28)})
+      ch(b, 2.14, 0.085, 0.17, 0, 0.405, -0.2 + i * 0.18, 0.03, {c: i % 2 ? sunlit(wd, 0.12) : sunlit(wd, 0.28)})
     for (const x of [-0.66, 0, 0.66]) {
       b.slab(
         [[-0.29, 0], [0.29, 0], [0.31, 0.14], [0.2, 0.26], [0, 0.33], [-0.2, 0.26], [-0.31, 0.14]],
@@ -185,7 +185,7 @@ import {LANDS} from '../../core/lands.mjs'
         [0.4 + cos(a + q) * 0.24, 2.725, sin(a + q) * 0.24],
         [0.4 + cos(a - q) * 0.24, 2.725, sin(a - q) * 0.24],
         [0.4 + c * 0.34, 2.63, d * 0.34],
-        {c: mix(bl, '#ffffff', 0.3)},
+        {c: sunlit(bl, 0.3)},
       )
     }
     leaf(b, [0, 2.7, 0], [-0.4, 2.95, 0.05], 0.11, lf, 0.12)
@@ -290,8 +290,8 @@ import {LANDS} from '../../core/lands.mjs'
     // canopy: dense clumps under great faceted leaves
     for (const [x, y, z, r, c] of [
       [0, 3.02, 0, 0.6, lf],
-      [-0.55, 2.72, 0.12, 0.42, mix(lf, '#000000', 0.15)],
-      [0.58, 2.76, -0.1, 0.44, mix(lf, '#000000', 0.15)],
+      [-0.55, 2.72, 0.12, 0.42, shaded(lf, 0.15)],
+      [0.58, 2.76, -0.1, 0.44, shaded(lf, 0.15)],
       [0.08, 2.74, -0.52, 0.4, lf],
       [-0.05, 2.78, 0.55, 0.4, lf],
       [0.1, 3.38, 0.05, 0.4, lf2],
@@ -300,7 +300,7 @@ import {LANDS} from '../../core/lands.mjs'
     const crown = (y, n, len, up, w, from, c) => {
       for (let i = 0; i < n; i++) {
         const a = from + (tau * i) / n
-        leaf(b, [sin(a) * 0.12, y, cos(a) * 0.12], [sin(a) * len, y + up, cos(a) * len], w, i % 2 ? c : mix(c, '#000000', 0.18), 0.3, 0.05)
+        leaf(b, [sin(a) * 0.12, y, cos(a) * 0.12], [sin(a) * len, y + up, cos(a) * len], w, i % 2 ? c : shaded(c, 0.18), 0.3, 0.05)
       }
     }
     crown(2.55, 7, 1.15, -0.12, 0.3, 0.2, lf)
@@ -359,7 +359,7 @@ import {LANDS} from '../../core/lands.mjs'
       for (let i = 0; i < 3; i++) b.box(0.06, 0.54, 0.06, x, 0.35, 0.14, {c: wd, rx: (i * PI) / 3})
       disc(b, 0.09, 0.14, x, 0.35, 0.14, {c: br, ry: PI / 2}, 8)
     }
-    for (let i = 0; i < 13; i++) b.box(0.165, 0.56, 0.72, -1.02 + i * 0.17, 0.55, 0.14, {c: i % 2 ? wd : mix(wd, '#000000', 0.14)})
+    for (let i = 0; i < 13; i++) b.box(0.165, 0.56, 0.72, -1.02 + i * 0.17, 0.55, 0.14, {c: i % 2 ? wd : shaded(wd, 0.14)})
     for (const y of [0.34, 0.76]) b.box(2.23, 0.045, 0.75, 0, y, 0.14, {c: br})
     ch(b, 2.32, 0.07, 0.86, 0, 0.865, 0.12, 0.025, {c: wdd})
     ch(b, 2.2, 0.03, 0.76, 0, 0.91, 0.12, 0.01, {c: pale})

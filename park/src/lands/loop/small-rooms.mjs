@@ -1,7 +1,7 @@
 // The Loop's smaller places: portholes in the Goo Sluice, the wind-up table on Clockwork Row, the Figure Nook, the stage
 // crew's room behind the band, and the closed-up slot behind the Canteen.
 import * as T from 'three'
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, shaded, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {
   gatherStillModel,
   gatherMovingModel,
@@ -243,7 +243,7 @@ function nook(b) {
           {c: BR, n: 5, smooth: false},
         )
         b.box(0.62, 0.045, 0.3, x, y - 0.01, -1.56, {c: BR2})
-        const k = mix(['#62d8c0', '#ffd15a', '#ff7fa8', '#a48bff', '#ff9a5c'][(i + r) % 5], '#ffffff', 0.25)
+        const k = sunlit(['#62d8c0', '#ffd15a', '#ff7fa8', '#a48bff', '#ff9a5c'][(i + r) % 5], 0.25)
         b.lathe(
           [[0.07, 0], [0.09, 0.05], [0.06, 0.18], [0.1, 0.26], [0.08, 0.36], [0.02, 0.4]],
           x,
@@ -303,7 +303,7 @@ function backstage(b) {
   })
   // instrument cases on wheels, in two stacks
   const box = (x, y, z, w, h, d, c) => {
-    b.chamfer(w, h, d, x, TOP + y + h / 2, z, {c: [mix(c, '#000000', 0.35), c], r: 0.03})
+    b.chamfer(w, h, d, x, TOP + y + h / 2, z, {c: [shaded(c, 0.35), c], r: 0.03})
     for (const s of [-1, 1]) {
       b.box(0.05, h + 0.02, d + 0.02, x + s * (w / 2 - 0.05), TOP + y + h / 2, z, {c: '#c9c2dd'})
       b.box(0.12, 0.07, 0.03, x + s * w * 0.2, TOP + y + h * 0.62, z - d / 2 - 0.01, {c: BR})

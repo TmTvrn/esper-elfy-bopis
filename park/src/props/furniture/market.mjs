@@ -1,7 +1,7 @@
 // Street furniture of the Canopy Market: bins, seats, lamps, planter, tree, rails, queue post and stall, defined as '<name>_market' models.
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
-import {mix, shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, shade, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {define, valance, fan, ch, disc, steps, hull, leaf, sprig, bloom, swag, openings, rail2, HOLE} from './kit.mjs'
 import {LANDS} from '../../core/lands.mjs'
 
@@ -52,7 +52,7 @@ import {LANDS} from '../../core/lands.mjs'
         0.23,
         {c: sea, bevel: 0.022, rx: -0.1},
       )
-      for (const d of [-0.11, 0.11]) b.box(0.03, 0.3, 0.02, x + d, 0.64, 0.155, {c: mix(sea, '#ffffff', 0.22), rx: -0.1})
+      for (const d of [-0.11, 0.11]) b.box(0.03, 0.3, 0.02, x + d, 0.64, 0.155, {c: sunlit(sea, 0.22), rx: -0.1})
     }
     ch(b, 2.14, 0.07, 0.14, 0, 0.88, 0.265, 0.025, {c: br})
     // arm at the west end: a brass-capped post with a fruit slice facing the street
@@ -148,7 +148,7 @@ import {LANDS} from '../../core/lands.mjs'
         {c: [mix(c, L.wall[0], 0.3), c], n: 14},
       )
       b.around(11, (i, a) => b.at(x, 0, z, 0, () => b.ball(R * 0.17, 0, y + 0.025, R * 0.94, {c, detail: 0, s: [1, 0.55, 1]})))
-      b.lathe([[0, -0.09], [R * 0.45, -0.06], [R * 0.5, -0.02]], x, y, z, {c: mix(c, '#ffffff', 0.35), n: 10})
+      b.lathe([[0, -0.09], [R * 0.45, -0.06], [R * 0.5, -0.02]], x, y, z, {c: sunlit(c, 0.35), n: 10})
     }
     tier(2.32, 0.82, w1, 0.03, 0)
     tier(2.86, 0.64, lf2, -0.05, 0.03)

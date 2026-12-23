@@ -1,7 +1,7 @@
 // Street furniture of the Collectors' Quarter: bins, seats, lamps, planter, tree, rails, queue post and stall, defined as '<name>_collect' models.
 // Rails run from x=-1 to x=1 with their post at the west end; 'railpost_' closes a run at x=+1. A queue post's rope runs 1.5 m
 // east. Stalls sell from the south side.
-import {mix, shade, PI, sin, cos} from '../../core/prop-kit.mjs'
+import {sunlit, shaded, shade, PI, sin, cos} from '../../core/prop-kit.mjs'
 import {define, oct, poly, valance, fan, ch, disc, steps, band, sprig, swag, openings, rail2, HOLE} from './kit.mjs'
 import {LANDS} from '../../core/lands.mjs'
 
@@ -78,7 +78,7 @@ import {LANDS} from '../../core/lands.mjs'
       0,
       0,
       0,
-      {c: [redd, mix(red, '#ffffff', 0.1)], n: 12},
+      {c: [redd, sunlit(red, 0.1)], n: 12},
     )
     for (const [r, y] of [[0.262, 0.44], [0.165, 0.735]])
       band(b, r, y, br, 0.02, 10)
@@ -211,7 +211,7 @@ import {LANDS} from '../../core/lands.mjs'
     b.lathe([[0.68, 0.39], [0.75, 0.42], [0.74, 0.47], [0.6, 0.48], [0.55, 0.38]], 0, 0, 0, {c: br, n: 14})
     b.lathe([[0.56, 0.39], [0, 0.45]], 0, 0, 0, {c: '#1c1208', n: 10})
     sprig(b, 0, 0.45, 0, 8, 0.5, 0.3, lf, 0.13)
-    b.lathe([[0.19, 0.42], [0.11, 0.75], [0.08, 1.6], [0.075, 2.2], [0.14, 2.55]], 0, 0, 0, {c: [mix(gr0, '#000000', 0.15), gr1], n: 8})
+    b.lathe([[0.19, 0.42], [0.11, 0.75], [0.08, 1.6], [0.075, 2.2], [0.14, 2.55]], 0, 0, 0, {c: [shaded(gr0, 0.15), gr1], n: 8})
     b.ring(0.11, 0.025, 0, 1.3, 0, {c: br, rx: PI / 2, m: 4, n: 8})
     // lattice vault crown: ribs that bloom out and curl, webbed with rings
     b.around(6, i => {

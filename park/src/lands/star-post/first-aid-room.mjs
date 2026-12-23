@@ -1,7 +1,7 @@
 // First aid: a small warm room where a frightened child calms down. A low bed under a slow mobile, a painted friend with the
 // same patch, a chair for whoever came along, and everything the crew needs along the two side walls.
 // The room is x 14.12 to 17.68, z 2.62 to 7.55; the door is in the middle of the north side.
-import {mix, PI, tau, sin, cos, place} from '../../core/prop-kit.mjs'
+import {sunlit, PI, tau, sin, cos, place} from '../../core/prop-kit.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {INK, TEAL, DEEP, CREAM, WARM, GOLD, DIM} from './palette.mjs'
 import {addStillModel, addMovingModel} from '../../core/place-model.mjs'
@@ -199,7 +199,7 @@ function bed(b) {
     for (let i = 0; i < 7; i++)
       for (const v of [-0.24, 0.02, 0.28])
         if ((i + (v > 0)) % 2 === 0) starPlate(b, 0.055, -0.93 + i * 0.17, 0.509, v, {c: i % 4 ? CREAM : WARM, rx: -PI / 2, d: 0.006})
-    b.chamfer(0.42, 0.13, 0.62, 0.78, 0.54, 0.02, {c: [mix(PEACH, '#ffffff', 0.3), '#fff0e0'], r: 0.06})
+    b.chamfer(0.42, 0.13, 0.62, 0.78, 0.54, 0.02, {c: [sunlit(PEACH, 0.3), '#fff0e0'], r: 0.06})
     b.chamfer(0.3, 0.1, 0.42, 0.76, 0.63, 0.06, {c: ROSE, r: 0.05, rz: 0.12})
     for (const s of [-1, 1]) {
       b.chamfer(0.08, s > 0 ? 0.95 : 0.55, 0.92, s * 1.08, s > 0 ? 0.47 : 0.28, 0, {c: WOOD, r: 0.03})
@@ -329,11 +329,11 @@ function east(b) {
             u,
             0.995 + r * 0.42,
             -0.17,
-            {c: [c, mix(c, '#ffffff', 0.4)], n: 10},
+            {c: [c, sunlit(c, 0.4)], n: 10},
           )
           b.cyl(0.055, 0.05, u, 1.22 + r * 0.42, -0.17, {c: CREAM, n: 10})
         } else {
-          b.chamfer(0.19, h, 0.2, u, 0.995 + r * 0.42 + h / 2, -0.16, {c: [c, mix(c, '#ffffff', 0.25)], r: 0.012})
+          b.chamfer(0.19, h, 0.2, u, 0.995 + r * 0.42 + h / 2, -0.16, {c: [c, sunlit(c, 0.25)], r: 0.012})
           b.box(0.13, 0.1, 0.008, u, 0.995 + r * 0.42 + h / 2, -0.265, {c: CREAM})
           if (i % 2) drop(b, 0.036, u, 1 + r * 0.42 + h / 2, -0.272, {c, d: 0.008})
           else starPlate(b, 0.04, u, 0.995 + r * 0.42 + h / 2, -0.272, {c, d: 0.008})

@@ -3,7 +3,7 @@
 // through all of them. Drawn in plan metres: x east, y up, z north. It ends short of the fire lane (z -9 to 0), whose crossing is flush.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {define, place, mix, clamp, PI, tau, sin, cos, NORTH, EAST, WEST} from '../core/prop-kit.mjs'
+import {define, place, mix, sunlit, clamp, PI, tau, sin, cos, NORTH, EAST, WEST} from '../core/prop-kit.mjs'
 import {RIDGE, mass} from '../core/rock-geometry.mjs'
 import {board} from '../style/signage.mjs'
 import {time} from '../core/clock.mjs'
@@ -603,7 +603,7 @@ function floor(b) {
       w = 0.19,
       [p, q, r, s, m] = [at(0.62, a), at(1.25, a - w), at(1.76, a), at(1.25, a + w), at(1.2, a)]
     flat([p, q, m], 0.012, L.glow)
-    flat([q, r, m], 0.012, mix(L.pop, '#ffffff', 0.12))
+    flat([q, r, m], 0.012, sunlit(L.pop, 0.12))
     flat([r, s, m], 0.012, mix(L.pop, INK, 0.18))
     flat([s, p, m], 0.012, mix(L.glow, L.metal[0], 0.7))
     flat(

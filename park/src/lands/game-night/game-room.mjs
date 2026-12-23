@@ -1,5 +1,5 @@
 // Game Night: a six-sided table under a lamp crown, a wall of puzzle pieces, and the dice that keep the door.
-import {mix, PI, tau, sin, cos, define, place} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos, define, place} from '../../core/prop-kit.mjs'
 import {hero, lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {LANDS} from '../../core/lands.mjs'
@@ -106,7 +106,7 @@ function wall(b) {
           continue
         }
         b.chamfer(S * 0.95, S * 0.95, d, x, y, -d / 2, {c: [mix(c, '#1a0a2c', 0.2), c], r: 0.03})
-        if (i < 8) b.cyl(0.09, d + 0.02, x + S * 0.52, y, -d / 2, {c: mix(c, '#ffffff', 0.08), n: 8, rx: PI / 2})
+        if (i < 8) b.cyl(0.09, d + 0.02, x + S * 0.52, y, -d / 2, {c: sunlit(c, 0.08), n: 8, rx: PI / 2})
         if (j < 5) b.cyl(0.09, d + 0.02, x, y + S * 0.52, -d / 2, {c: mix(c, '#1a0a2c', 0.12), n: 8, rx: PI / 2})
       }
     for (const s of [-1, 1]) b.box(0.1, 4.3, 0.22, s * 2.85, 2.2, -0.02, {c: BRASS})

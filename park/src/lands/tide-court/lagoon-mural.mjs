@@ -1,6 +1,6 @@
 // North wall of the Agate Lagoon paint shop: a mural of the lagoon at sunrise, drips running down to the skirting, brush marks at
 // the ends, and a last patch that is only drawn, with the ladder still in front of it.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {addStillModel} from '../../core/place-model.mjs'
 const X0 = -35.35,
   X1 = -26.05,
@@ -75,7 +75,7 @@ function mural(b) {
             L[k][0],
             L[k][1] - 0.16,
             -0.108 - i * 0.012,
-            {c: mix(c, '#ffffff', 0.45)},
+            {c: sunlit(c, 0.45)},
           )
       })
     // a long-necked lagoon creature with crystal fins, painted across the swells

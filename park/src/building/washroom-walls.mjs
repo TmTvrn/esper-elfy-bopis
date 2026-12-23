@@ -4,7 +4,7 @@
 // Station is pink and aqua, Loop has brass reeds, and orchard roots hang through the water in the Attic.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {addStillModel} from '../core/place-model.mjs'
 
 const LONG = 6,
@@ -463,7 +463,7 @@ export function buildWashroomWalls() {
           // Model space: the wall looks along -z and x runs to the guest's right.
           if (kind === 'sink') {
             b.box(len, 0.03, 0.03, 0, h - 0.02, -0.02, {c: L.metal})
-            b.box(len - 0.12, 0.016, 0.018, 0, h - 0.045, -0.03, {c: mix(L.sun, '#ffffff', 0.25), glow: true})
+            b.box(len - 0.12, 0.016, 0.018, 0, h - 0.045, -0.03, {c: sunlit(L.sun, 0.25), glow: true})
             return
           }
           if (kind === 'sill') {
@@ -475,10 +475,10 @@ export function buildWashroomWalls() {
             b.box(len + 0.05, 0.13, 0.05, 0, 0.065, -0.02, {c: L.trim})
             b.box(len + 0.06, 0.018, 0.062, 0, 0.137, -0.022, {c: L.metal})
             b.box(len + 0.05, 0.05, 0.04, 0, BAND + 0.01, -0.018, {c: L.metal, bevel: 0.01})
-            b.box(len + 0.05, 0.018, 0.05, 0, BAND + 0.045, -0.018, {c: mix(L.metal, '#ffffff', 0.45)})
+            b.box(len + 0.05, 0.018, 0.05, 0, BAND + 0.045, -0.018, {c: sunlit(L.metal, 0.45)})
             b.box(len + 0.07, 0.075, 0.11, 0, h + 0.02, 0.01, {c: L.trim, bevel: 0.015})
             b.box(len + 0.08, 0.02, 0.125, 0, h + 0.066, 0.008, {c: L.metal})
-            b.box(len - 0.12, 0.018, 0.02, 0, h - 0.03, -0.03, {c: mix(L.sun, '#ffffff', 0.25), glow: true})
+            b.box(len - 0.12, 0.018, 0.02, 0, h - 0.03, -0.03, {c: sunlit(L.sun, 0.25), glow: true})
             const q = kind === 'end' ? 0.095 : 0.034
             for (const s of [-1, 1]) {
               b.cyl(q, h, (s * len) / 2, h / 2, kind === 'end' ? 0.08 : -0.004, {c: [L.trim, mix(L.trim, L.tile[1], 0.4)], n: 8})
@@ -520,7 +520,7 @@ export function buildWashroomWalls() {
               for (const u of [0.42, -0.64]) b.box(0.09, 2.28, 0.16, u, 1.14, 0, {c: L.metal, bevel: 0.02})
               b.box(1.16, 0.1, 0.16, -0.11, 2.27, 0, {c: L.metal, bevel: 0.02})
               b.box(1.0, 0.22, 0.1, -0.11, 2.42, 0, {c: L.trim})
-              b.box(0.94, 0.02, 0.03, -0.11, 2.2, -0.07, {c: mix(L.sun, '#ffffff', 0.25), glow: true})
+              b.box(0.94, 0.02, 0.03, -0.11, 2.2, -0.07, {c: sunlit(L.sun, 0.25), glow: true})
             }
             b.at(open ? 0.98 : 0, 0, open ? -0.03 : 0, 0, () => {
               b.box(1.52, 2.3, 0.05, 0.1, 1.15, -0.03, {c: L.metal, bevel: 0.015})

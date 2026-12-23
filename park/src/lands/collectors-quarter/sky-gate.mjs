@@ -1,7 +1,7 @@
 // Sky Gate: the Loop's front door for everyone who comes by train. Two enamel piers carry a name beam; on it stands a brass
 // ring as tall as the roof is high, with a slow wheel of six lanterns turning in it. A fan of coloured glass opens from each
 // pier over the benches, and a bell hangs from each pier and rings when a train is due.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {
   gatherStillModel,
   gatherMovingModel,
@@ -172,7 +172,7 @@ const wheel = b => {
       0,
       0,
       0,
-      {c: i % 2 ? [NIGHT2, '#7d6cf2'] : [FAN[(i / 2) % 5], mix(FAN[(i / 2) % 5], '#ffffff', 0.35)], glass: !(i % 2)},
+      {c: i % 2 ? [NIGHT2, '#7d6cf2'] : [FAN[(i / 2) % 5], sunlit(FAN[(i / 2) % 5], 0.35)], glass: !(i % 2)},
     )
     if (i % 2) b.ball(0.05, ...p(1.45, 0), 0, {c: CREAM, glow: true, gem: true})
   }
@@ -220,8 +220,8 @@ function wing(b, s) {
         q = g(U[k]),
         r = g(U[k + 1]),
         t = f(U[k + 1])
-      b.tri(p, q, r, {c: mix(c, '#ffffff', 0.1 + 0.1 * k), glass: true})
-      b.tri(p, r, t, {c: mix(c, '#ffffff', 0.1 + 0.1 * k), glass: true})
+      b.tri(p, q, r, {c: sunlit(c, 0.1 + 0.1 * k), glass: true})
+      b.tri(p, r, t, {c: sunlit(c, 0.1 + 0.1 * k), glass: true})
     }
     const p = f(1),
       q = g(1),

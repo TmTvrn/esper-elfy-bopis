@@ -3,7 +3,7 @@
 // of records in the Listening Room, and the Grin's stage smile, which grows a lower jaw and opens its six eyes one by one.
 import {addTouchable} from '../../core/touchables.mjs'
 import * as T from 'three'
-import {shade, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {shade, mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {chime, CHIME, chimes, strike as ring} from '../../motion/chime-post.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {
@@ -100,7 +100,7 @@ function strike(b) {
 const jack = (b, c, i) => {
   b.cyl(0.13, 0.03, 0, 0.015, 0, {c: BR, n: 10})
   b.lathe([[0.12, 0.03], [0.15, 0.12], [0.1, 0.3], [0.06, 0.36]], 0, 0, 0, {n: 9, c: [mix(c, '#1a1030', 0.45), c]})
-  b.ball(0.12, 0, 0.45, 0, {c: mix(c, '#ffffff', 0.25), s: i % 2 ? [1.25, 0.9, 1] : [0.95, 1.15, 1]})
+  b.ball(0.12, 0, 0.45, 0, {c: sunlit(c, 0.25), s: i % 2 ? [1.25, 0.9, 1] : [0.95, 1.15, 1]})
   for (const s of i === 2 ? [0] : [-1, 1]) {
     b.ball(i === 2 ? 0.05 : 0.032, s * 0.05, 0.47, -0.105, {c: CREAM, glow: true, detail: 0})
     b.ball(0.02, s * 0.05, 0.47, -0.145, {c: '#1a1030', detail: 0})
@@ -211,7 +211,7 @@ const TX = -13,
 // Five hang one above the other: ribbed shells and wide-mouthed bells by turns.
 const disc = (b, c, i) => {
   if (i % 2) {
-    b.lathe([[0.4, -0.07], [0.33, -0.04], [0.23, 0.03], [0.17, 0.07], [0.04, 0.1]], 0, 0, 0, {n: 16, c: [mix(c, '#ffffff', 0.15), c]})
+    b.lathe([[0.4, -0.07], [0.33, -0.04], [0.23, 0.03], [0.17, 0.07], [0.04, 0.1]], 0, 0, 0, {n: 16, c: [sunlit(c, 0.15), c]})
     b.ring(0.4, 0.018, 0, -0.07, 0, {c: CREAM, glow: true, rx: PI / 2, n: 20, m: 4})
     b.ball(0.07, 0, -0.09, 0, {c: CREAM, glow: true, detail: 0})
     return
@@ -221,7 +221,7 @@ const disc = (b, c, i) => {
     0,
     0,
     0,
-    {n: 11, c: [mix(c, '#ffffff', 0.35), mix(c, '#3a1a50', 0.25)]},
+    {n: 11, c: [sunlit(c, 0.35), mix(c, '#3a1a50', 0.25)]},
   )
   for (let k = 0; k < 11; k++) {
     const a = (k * tau) / 11

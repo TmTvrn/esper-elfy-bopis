@@ -1,6 +1,6 @@
 // The Listening Room's ceiling listens: ripples run out from the lamp over the Pulse Garden, felt shells ride on them and grow on
 // the way, and at the north end a great ear trumpet hangs with its mouth towards the harp.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel, setLandMetal, BR, BR2} from '../../motion/merged-models.mjs'
 const CX = -14,
   CZ = 66.4,
@@ -68,8 +68,8 @@ export function buildListeningCeiling() {
             e = P(i + 1)
           down(b, [H, p, m], mix(c, d, 0.25))
           down(b, [H, m, e], mix(c, d, 0.6))
-          b.tri(p, m, [m[0], -0.0, m[2] * 0.8], {c: mix(d, '#ffffff', 0.25)})
-          b.tri(m, e, [m[0], -0.0, m[2] * 0.8], {c: mix(d, '#ffffff', 0.25)})
+          b.tri(p, m, [m[0], -0.0, m[2] * 0.8], {c: sunlit(d, 0.25)})
+          b.tri(m, e, [m[0], -0.0, m[2] * 0.8], {c: sunlit(d, 0.25)})
         }
         b.ball(0.07, 0, -0.07, -0.18, {c: BR, gem: true})
       },

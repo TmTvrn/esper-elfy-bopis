@@ -1,5 +1,5 @@
 // Outdoor planting: trees, shrubs, hedges, beds, reeds and lily pads.
-import {define, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {define, mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {OUT} from '../../style/outdoor-colors.mjs'
 import {rng, hring, rod, curl, gem, crystal, two, leaf} from './shapes.mjs'
 import {LANDS} from '../../core/lands.mjs'
@@ -122,7 +122,7 @@ define('otree_d', b => {
       mz = sin(a) * r * 0.55,
       my = top[1] + (up ? 1.7 : 0.9),
       end = [top[0] + cos(a) * r, top[1] + (up ? 1.6 : -0.7), sin(a) * r],
-      c = i % 3 === 0 ? B : i % 3 === 1 ? A : mix(A, '#ffffff', 0.3)
+      c = i % 3 === 0 ? B : i % 3 === 1 ? A : sunlit(A, 0.3)
     rod(b, top, [mx, my, mz], 0.04, c, 3)
     leaf(b, top, [mx, my + 0.05, mz], 0.2, c, 0.1)
     leaf(b, [mx, my, mz], end, 0.3, c, 0.22)

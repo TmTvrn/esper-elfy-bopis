@@ -1,5 +1,5 @@
 // Small things on wall shelves and in wall planters.
-import {tau, mix, sin, PI} from '../../core/prop-kit.mjs'
+import {tau, sunlit, shaded, sin, PI} from '../../core/prop-kit.mjs'
 import {leaf, crystal} from './ornaments.mjs'
 
 // ------------------------------------------------------------------ toys (stand on y, about .2-.34 tall)
@@ -131,7 +131,7 @@ export function plant(b, c, R, x, y, how, col) {
           px,
           py,
           q,
-          {c: k % 2 ? col : mix(col, '#000000', 0.18), rz: (R() - 0.5) * 1.6, rx: -0.3},
+          {c: k % 2 ? col : shaded(col, 0.18), rz: (R() - 0.5) * 1.6, rx: -0.3},
         )
       }
       break
@@ -150,7 +150,7 @@ export function plant(b, c, R, x, y, how, col) {
             qy = (1 - t) * (1 - t) * (y - 0.08) + 2 * (1 - t) * t * my + t * t * ey,
             a = Math.atan2(qx - px, qy - py),
             len = 0.15 - t * 0.07
-          for (const s of [-1, 1]) leaf(b, qx, qy, z - 0.02, len, a + s * 1.1, s < 0 ? col : mix(col, '#000000', 0.15), 0.16, 0.02)
+          for (const s of [-1, 1]) leaf(b, qx, qy, z - 0.02, len, a + s * 1.1, s < 0 ? col : shaded(col, 0.15), 0.16, 0.02)
           px = qx
           py = qy
         }
@@ -164,14 +164,14 @@ export function plant(b, c, R, x, y, how, col) {
         let py = y + 0.14
         for (let i = 0; i < n; i++) {
           const px = sx + sin(i * 1.7 + k) * 0.035
-          leaf(b, px, py, z - 0.01 * k, 0.11 - 0.008 * i, PI + (i % 2 ? 0.8 : -0.8), i % 2 ? col : mix(col, '#ffffff', 0.14), 0.26, 0.02)
+          leaf(b, px, py, z - 0.01 * k, 0.11 - 0.008 * i, PI + (i % 2 ? 0.8 : -0.8), i % 2 ? col : sunlit(col, 0.14), 0.26, 0.02)
           py -= 0.075
         }
       }
       break
     case 'rosette':
-      for (let k = 0; k < 6; k++) leaf(b, x, y, z, 0.19, (k * tau) / 6 + 0.2, k % 2 ? col : mix(col, '#ffffff', 0.16), 0.2, 0.07)
-      for (let k = 0; k < 4; k++) leaf(b, x, y, z - 0.05, 0.11, (k * tau) / 4, mix(col, '#ffffff', 0.28), 0.2, 0.07)
+      for (let k = 0; k < 6; k++) leaf(b, x, y, z, 0.19, (k * tau) / 6 + 0.2, k % 2 ? col : sunlit(col, 0.16), 0.2, 0.07)
+      for (let k = 0; k < 4; k++) leaf(b, x, y, z - 0.05, 0.11, (k * tau) / 4, sunlit(col, 0.28), 0.2, 0.07)
       break
     case 'blade':
       for (let k = 0; k < 5; k++)
@@ -182,7 +182,7 @@ export function plant(b, c, R, x, y, how, col) {
           z - (k % 2) * 0.02,
           0.3 + R() * 0.18,
           (k - 2.5) * 0.16 + (R() - 0.5) * 0.2,
-          k % 2 ? col : mix(col, '#000000', 0.2),
+          k % 2 ? col : shaded(col, 0.2),
           0.07,
           0.03,
         )
@@ -202,6 +202,6 @@ export function plant(b, c, R, x, y, how, col) {
       break
     default:
       for (const [dx, dy, r] of [[0, 0, 0.13], [-0.13, -0.04, 0.09], [0.13, -0.03, 0.1], [0.04, 0.09, 0.08]])
-        b.ball(r, x + dx, y + dy, z + 0.03, {c: dy > 0 ? c.bloom : mix(col, '#ffffff', 0.2), detail: 1, s: [1, 0.85, 0.55]})
+        b.ball(r, x + dx, y + dy, z + 0.03, {c: dy > 0 ? c.bloom : sunlit(col, 0.2), detail: 1, s: [1, 0.85, 0.55]})
   }
 }

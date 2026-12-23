@@ -2,7 +2,7 @@
 // and the frosted window that closes the Pond's wash hall from the road.
 import * as T from 'three'
 import {every} from '../../core/clock.mjs'
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {ctx, V} from '../../core/scene-context.mjs'
 import {INK, TEAL, DEEP, CREAM, WARM, GOLD, DIM} from './palette.mjs'
@@ -29,7 +29,7 @@ const LOST = [
     b.ball(0.13, 0, 0.13, 0, {c, detail: 1, s: [1, 1, 0.85]})
     b.ball(0.1, 0, 0.3, 0, {c, detail: 1})
     for (const s of [-1, 1]) {
-      b.ball(0.045, s * 0.08, 0.39, 0, {c: mix(c, '#ffffff', 0.3), detail: 1})
+      b.ball(0.045, s * 0.08, 0.39, 0, {c: sunlit(c, 0.3), detail: 1})
       b.ball(0.05, s * 0.13, 0.16, -0.03, {c, detail: 1})
     }
     eyes(b, 0, 0.31, -0.095, 0.026, 0.036)
@@ -53,7 +53,7 @@ const LOST = [
   },
   (b, c) => {
     b.ring(0.1, 0.03, 0, 0.03, 0, {c, rx: PI / 2, n: 14, m: 6})
-    b.ring(0.085, 0.03, 0.02, 0.08, 0, {c: mix(c, '#ffffff', 0.3), rx: PI / 2, n: 14, m: 6})
+    b.ring(0.085, 0.03, 0.02, 0.08, 0, {c: sunlit(c, 0.3), rx: PI / 2, n: 14, m: 6})
     b.box(0.06, 0.02, 0.16, 0.14, 0.02, -0.03, {c, ry: 0.5})
   },
   (b, c) => {
@@ -126,7 +126,7 @@ function store(b) {
         }
         if (i === 0)
           for (const s of [-1, 1])
-            b.slab([[0, 0], [0.1, 0.12], [0.03, -0.05]], 0.015, s > 0 ? 0.07 : -0.17, 0.12, -0.05, {c: mix(skin, '#ffffff', 0.25)})
+            b.slab([[0, 0], [0.1, 0.12], [0.03, -0.05]], 0.015, s > 0 ? 0.07 : -0.17, 0.12, -0.05, {c: sunlit(skin, 0.25)})
         if (i === 1)
           b.lathe([[0.14, 0.14], [0.09, 0.16], [0.08, 0.25], [0.01, 0.26]], 0, 0, -0.05, {c: INK, n: 10, s: [1, 1, 0.4]})
         if (i === 2)
@@ -175,7 +175,7 @@ function sluiceEnd(b) {
   const CU = LANDS.pipe.metal[0],
     IRON = '#2c2838',
     GOO = '#b4f53a',
-    BRASS = mix(CU, '#ffffff', 0.18)
+    BRASS = sunlit(CU, 0.18)
   b.at(-34.95, Y, 39.86, 0, () => {
     b.box(3.6, 0.55, 0.1, 0, 0.28, -0.03, {c: IRON, bevel: 0.03})
     b.box(3.6, 0.07, 0.16, 0, 0.58, -0.05, {c: BRASS, bevel: 0.02})
@@ -323,7 +323,7 @@ function window(b, x0, x1, seed) {
       ;[[a, c, d], [c, e, d]].forEach((t, k) => {
         const q = ((j + k * 0.5) / m) * 3,
           f = Math.min(2, Math.floor(q))
-        b.slab(t, 0.02, 0, 0, z, {c: mix(mix(WATER[f], WATER[f + 1], q - f), '#ffffff', 0.05 * ((i * 3 + j * 5 + k) % 4))})
+        b.slab(t, 0.02, 0, 0, z, {c: sunlit(mix(WATER[f], WATER[f + 1], q - f), 0.05 * ((i * 3 + j * 5 + k) % 4))})
       })
     }
   for (let i = 0; i < w / 0.3; i++) {

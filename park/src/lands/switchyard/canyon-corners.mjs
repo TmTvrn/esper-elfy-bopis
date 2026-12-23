@@ -1,6 +1,6 @@
 // Things to stop at in the north-east: the moon photo spot, the pin cart, a loot wagon by the exit, a nest on the canyon
 // ledge, and the painted back of the skiff rack.
-import {mix, PI, tau, sin, cos, define, place} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos, define, place} from '../../core/prop-kit.mjs'
 import {hero, lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
@@ -606,7 +606,7 @@ function laps(b) {
         const [x, y] = P(u, o),
           [x2, y2] = P(u + 0.03, o),
           a = Math.atan2(y2 - y, x2 - x)
-        b.chamfer(0.5, 0.17, 0.16, x, y + 0.17, -0.2, {c: [mix(c, '#ffffff', 0.1), mix(c, '#ffffff', 0.35)], rz: a, r: 0.05})
+        b.chamfer(0.5, 0.17, 0.16, x, y + 0.17, -0.2, {c: [sunlit(c, 0.1), sunlit(c, 0.35)], rz: a, r: 0.05})
         b.ball(0.09, x - 0.03, y + 0.29, -0.2, {c: AQ, detail: 1})
         for (const s of [-1, 1])
           b.cyl(0.075, 0.2, x + s * 0.16 * cos(a), y + 0.09 + s * 0.16 * Math.sin(a), -0.2, {c: '#1a1230', n: 10, rx: PI / 2})
@@ -713,7 +713,7 @@ function longgame(b) {
         -0.12,
         {c: [mix(c, '#1a1238', 0.35), c]},
       )
-      b.ball(0.2 * s, x, y + 0.86 * s, -0.13, {c: [mix(c, '#1a1238', 0.2), mix(c, '#ffffff', 0.18)], detail: 1, s: [1, 1, 0.5]})
+      b.ball(0.2 * s, x, y + 0.86 * s, -0.13, {c: [mix(c, '#1a1238', 0.2), sunlit(c, 0.18)], detail: 1, s: [1, 1, 0.5]})
       if (cap) b.slab(starOutline(0.13 * s), 0.05, x, y + 1.16 * s, -0.14, {c: WARM, glow: true})
     }
     b.slab(
