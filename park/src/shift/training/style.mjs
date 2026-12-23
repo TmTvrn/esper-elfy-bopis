@@ -39,7 +39,7 @@ const CSS = `
 .tr-page .scroll{max-height:56vh;overflow:auto;padding-right:.5em;margin-top:.4em}
 #shift .panel>.card:has(.tr-page){border-radius:28px 12px 28px 12px;background:var(--tr-glass,linear-gradient(165deg,#24506cf5,#14233ffa 60%));border-color:#bff5ec66}
 .tr-thumbs{position:fixed;inset:0;z-index:11;pointer-events:none;user-select:none;-webkit-user-select:none}
-.tr-thumbs button{position:absolute;pointer-events:auto;touch-action:none;border:1.5px solid #dffcf6aa;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff55,#2a6a80cc 55%,#14233fdd);color:var(--ink);font:800 .95em ui-rounded,system-ui,sans-serif;box-shadow:0 .25em .7em #0006;transition:transform .08s}
+.tr-thumbs button{position:absolute;padding:0;display:grid;place-items:center;pointer-events:auto;touch-action:none;border:1.5px solid #dffcf6aa;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff55,#2a6a80cc 55%,#14233fdd);color:var(--ink);font:800 .95em ui-rounded,system-ui,sans-serif;box-shadow:0 .25em .7em #0006;transition:transform .08s}
 .tr-thumbs button.down{transform:scale(.9);background:var(--mint);color:#0f2339}
 .tr-thumbs .big{width:4.6em;height:4.6em}
 .tr-thumbs .small{width:3.2em;height:3.2em;font-size:.82em}

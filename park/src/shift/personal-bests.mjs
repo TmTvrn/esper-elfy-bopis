@@ -8,13 +8,17 @@ export const best = () => {
   }
 }
 
+// Kinds of play that are scored; the others are timed.
+const SCORED = ['shift', 'day']
+
 /** r: a finished shift's summary. Returns {old,better}. */
 export function keep(r) {
   const b = best(),
     k = r.mode,
-    v = k === 'shift' ? r.score : r.seconds,
+    scored = SCORED.includes(k),
+    v = scored ? r.score : r.seconds,
     old = b[k],
-    better = old == null || (k === 'shift' ? v > old : v < old)
+    better = old == null || (scored ? v > old : v < old)
   if (better && (k !== '4471' || r.onTime)) {
     b[k] = v
     try {
