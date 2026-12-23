@@ -101,8 +101,7 @@ export function fit(g, pose, circles) {
       z = pose.z + Math.cos(pose.heading) * ahead
     if (!g.free(x, z)) return false
     // never with a thin wall between the two
-    if (ahead)
-      for (const f of [0.25, 0.5, 0.75]) if (!g.free(pose.x + (x - pose.x) * f, pose.z + (z - pose.z) * f)) return false
+    if (ahead) for (const f of [0.25, 0.5, 0.75]) if (!g.free(pose.x + (x - pose.x) * f, pose.z + (z - pose.z) * f)) return false
   }
   if (!at) return null
   const m = Math.hypot(px, pz) || 1,

@@ -9,6 +9,10 @@ export class Day extends Shift {
     super(world, {...options, mode: 'day'})
     this.vehicle = this.cart.held ? 'cart' : 'foot'
     this.driver = createDriver(world)
+    this.driver.reset(this.me, this.vehicle)
+    this.load = 0 // how full and heavy the cart is, 0..1
+    this.damage = null // {front, left, right, wheel}, 0..1 each
+    this.bodies = null // (l, x, z, r) => people near there
   }
   /** Something happened. Every part hears of it. */
   tell(kind, data = {}) {
@@ -16,7 +20,10 @@ export class Day extends Shift {
   }
   /** One step of the feet, or of what they stand on. */
   move(input, dt) {
-    const contacts = this.driver.step(this.me, input, dt, {vehicle: this.cart.held ? 'cart' : this.vehicle, load: 0, damage: null})
+    const {load, damage, bodies} = this,
+      vehicle = this.cart.held ? 'cart' : this.vehicle === 'cart' ? 'foot' : this.vehicle
+    const contacts = this.driver.step(this.me, input, dt, {vehicle, load, damage, bodies, lines: this.world.lines})
+    for (const [kind, data] of this.driver.news()) this.tell(kind, data)
     for (const c of contacts) this.hit(c)
   }
   /** The driving model touched something. The rules say what it costs, the pictures what it looks like. */

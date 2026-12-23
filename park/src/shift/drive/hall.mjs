@@ -21,7 +21,13 @@ export const LINES = [
     l: '0',
     kind: 'brass',
     closed: true,
-    path: [...arc(14, 12, 6, Math.PI, 1.5 * Math.PI), ...arc(36, 10, 4, -Math.PI / 2, 0), ...arc(36, 20, 4, 0, Math.PI / 2), ...arc(20, 27, 3, -Math.PI / 2, -Math.PI, -1), ...arc(14, 28, 3, 0, Math.PI)],
+    path: [
+      ...arc(14, 12, 6, Math.PI, 1.5 * Math.PI),
+      ...arc(36, 10, 4, -Math.PI / 2, 0),
+      ...arc(36, 20, 4, 0, Math.PI / 2),
+      ...arc(20, 27, 3, -Math.PI / 2, -Math.PI, -1),
+      ...arc(14, 28, 3, 0, Math.PI),
+    ],
   },
   {id: 'lane', l: '0', kind: 'lane', closed: false, path: [[52, 4], [52, 26], [60, 26], [60, 40]]},
 ]
@@ -35,7 +41,8 @@ function arc(x, z, r, a, b) {
 export function createHall(blocks = WALLS) {
   const grid = new Grid('0', 0, 0, 0, HALL.w, HALL.d)
   grid.open.fill(1)
-  for (const b of [[0, 0, HALL.w, 0.4], [0, 0, 0.4, HALL.d], [0, HALL.d - 0.4, HALL.w, 0.4], [HALL.w - 0.4, 0, 0.4, HALL.d], ...blocks]) grid.rect(b, 0)
+  for (const b of [[0, 0, HALL.w, 0.4], [0, 0, 0.4, HALL.d], [0, HALL.d - 0.4, HALL.w, 0.4], [HALL.w - 0.4, 0, 0.4, HALL.d], ...blocks])
+    grid.rect(b, 0)
   return {levels: {0: 0}, grids: {0: grid}, landings: [], eye: {x: -99, z: -99, r: 1}, breakables: []}
 }
 export const newcomer = (x = 5, z = 5, yaw = 0) => ({l: '0', x, z, y: 0, yaw, pitch: 0, vx: 0, vz: 0, walked: 0, ramp: null})

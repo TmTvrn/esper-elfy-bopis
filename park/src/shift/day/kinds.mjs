@@ -28,6 +28,7 @@ export const KINDS = {
   drift: 'drift', // {on, side}
   line: 'line', // {on, id} a wheel is on a line, or has left it
   boost: 'boost', // {power: 0..1}
+  tier: 'tier', // {tier: 1..3} the charge reached the next step
   bell: 'bell', // {}
   // trouble
   hit: 'hit', // {contact, force: 'brush'|'knock'|'crash'}

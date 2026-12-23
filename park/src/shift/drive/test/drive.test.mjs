@@ -95,7 +95,10 @@ test('a wild rider in the park is never inside a wall, never stuck, and does the
       still = Math.hypot(me.x - x, me.z - z) < 0.004 ? still + STEP : 0
       assert.ok(still < 6, `${vehicle} ${seed}: stuck at ${me.l} ${me.x.toFixed(2)}, ${me.z.toFixed(2)}`)
       if (!me.ramp) assert.ok(park.grids[me.l].free(me.x, me.z), `${vehicle} ${seed}: in a wall at ${me.l} ${me.x}, ${me.z}`)
-      assert.ok(was || me.ramp || Math.hypot(me.x - x, me.z - z) < 0.5, `${vehicle} ${seed}: leapt ${Math.hypot(me.x - x, me.z - z)} at ${me.l} ${me.x}, ${me.z}`)
+      assert.ok(
+        was || me.ramp || Math.hypot(me.x - x, me.z - z) < 0.5,
+        `${vehicle} ${seed}: leapt ${Math.hypot(me.x - x, me.z - z)} at ${me.l} ${me.x}, ${me.z}`,
+      )
     }
     return [me.l, me.x, me.z, me.yaw, me.walked]
   }

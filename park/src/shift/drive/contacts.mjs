@@ -23,6 +23,7 @@ export function createContacts(floors, tell) {
         at = turn(ride.heading, Math.atan2(hit.x - me.x, hit.z - me.z))
       list.push({what: thing?.what || 'wall', id: thing?.id ?? null, l: me.l, x: hit.x, z: hit.z, nx: hit.nx, nz: hit.nz, speed: into, at})
       last = into
+      free = 0
       if (thing && into >= thing.tips) {
         ride.speed *= WALLS.through
         return

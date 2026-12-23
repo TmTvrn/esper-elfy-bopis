@@ -39,7 +39,7 @@
  * @property {OrderView[]} offers     waiting to be taken
  * @property {{held:boolean,l:string,x:number,z:number,place:string,fill:number,weight:number,damage:{front:number,left:number,right:number,wheel:number}}} cart
  * @property {{ready:number,until:number,line:LineView|null}} ping   ready 0..1
- * @property {{vehicle:string,speed:number,top:number,charge:number,boost:number,line:boolean,drift:number}} drive
+ * @property {{vehicle:string,on:boolean,speed:number,top:number,charge:number,tier:0|1|2|3,boost:number,line:boolean,drift:number}} drive   on: riding, not pushing or walking
  * @property {number} smile           0..100
  * @property {number} writeUps        0..3
  * @property {number} sorries         "five more minutes" left today
@@ -62,7 +62,7 @@ export function viewOf(day) {
     offers: [],
     cart: {held: c.held, l: c.l, x: c.x, z: c.z, place: '', fill: 0, weight: 0, damage: blank},
     ping: {ready: 1, until: 0, line: null},
-    drive: {vehicle: day.vehicle, speed: Math.hypot(day.me.vx, day.me.vz), top: 9, charge: 0, boost: 0, line: false, drift: 0},
+    drive: driveOf(day),
     smile: 70,
     writeUps: 0,
     sorries: 3,
@@ -72,3 +72,14 @@ export function viewOf(day) {
     prompt: null,
   }
 }
+const driveOf = ({me: {ride: r}}) => ({
+  vehicle: r.vehicle,
+  on: r.on,
+  speed: Math.abs(r.speed),
+  top: r.top,
+  charge: r.charge,
+  tier: r.tier,
+  boost: r.boost,
+  line: r.onLine,
+  drift: r.drift,
+})
