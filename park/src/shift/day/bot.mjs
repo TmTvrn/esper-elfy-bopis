@@ -199,8 +199,15 @@ export class DayBot {
       if (close < 0.5 || (close < arm + 0.4 && this.stuck > 10) || (close < arm && !goal.line)) return true
     }
     if (!this.path || d.n - this.pathAt > 18 || this.pathL !== me.l || this.pathCart !== cart) {
-      const {routes} = d.world,
-        way = routes.from(routes.to({l: at.l, x: at.stand[0], z: at.stand[1]}, cart), me, cart)
+      const {routes, nav} = d.world,
+        route = wide => routes.from(routes.to({l: at.l, x: at.stand[0], z: at.stand[1]}, wide), me, wide)
+      let way = route(cart)
+      // Hands drive where the route grid sees no room for a cart: then it goes as on foot, or steps back onto open floor.
+      if (!way.path.length && cart) way = route(false)
+      if (!way.path.length) {
+        const out = nav[me.l].stand(me.x, me.z, 4)
+        if (out) way = {path: [out]}
+      }
       this.path = way.path
       this.link = way.link
       this.pathAt = d.n
