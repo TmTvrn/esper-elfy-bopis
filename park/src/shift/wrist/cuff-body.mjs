@@ -9,8 +9,8 @@ const CORNERS = [0.2, 0.15, 0.27, 0.19],
   // Lobes: where along the outline (0 to 1 on a side: top, right, bottom, left), how wide in pixels of the kit, how far out.
   LOBES = [
     ['top', 0.26, 250, 27],
-    ['top', 0.62, 90, -13],
-    ['top', 0.86, 120, 19],
+    ['top', 0.55, 50, -9],
+    ['top', 0.79, 230, 25], // under the numbers and the clock
     ['right', 0.3, 110, -9],
     ['right', 0.68, 130, 14],
     ['bottom', 0.22, 150, 13],
