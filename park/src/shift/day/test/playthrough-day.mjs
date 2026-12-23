@@ -17,7 +17,7 @@ export default async function wholeDay(player, {day = 0, stunts = true}) {
     office = 0
   for (let i = 0; i < 400; i++) {
     const kinds = MOMENTS.filter(k => !seen.has(k))
-    const got = await player.advance({kinds, seconds: 45, test: did ? null : "day.phaseId === 'midday'"})
+    const got = await player.advance({kinds, seconds: 45, test: did ? null : "day.phaseId === 'morning' && day.t > 14"})
     if (got.why === 'done') break
     if (got.why === 'stopped') {
       const buttons = await player.buttons()

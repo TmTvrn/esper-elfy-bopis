@@ -31,12 +31,20 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     run()
   }
 }
-/** Memory the machine still has and the largest page on it, in MB. */
+/** Memory the machine still has, and what this visit's own browser processes hold, in MB. */
 const memory = () => {
   try {
-    const free = +/MemAvailable:\s+(\d+)/.exec(readFileSync('/proc/meminfo', 'utf8'))[1],
-      pages = execSync('ps -eo rss,args | grep -- --type=renderer | grep -v grep || true').toString().split('\n').map(l => parseInt(l) || 0)
-    return `free ${Math.round(free / 1024)} largest page ${Math.round(Math.max(...pages) / 1024)}`
+    const free = +/MemAvailable:\s+(\d+)/.exec(readFileSync('/proc/meminfo', 'utf8'))[1] / 1024,
+      all = execSync('ps -eo pid=,ppid=,rss=,args=', {maxBuffer: 1e7})
+        .toString()
+        .split('\n')
+        .map(l => /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$/.exec(l))
+        .filter(Boolean),
+      own = new Set([String(process.pid)])
+    for (let i = 0; i < 4; i++) for (const [, pid, ppid] of all) if (own.has(ppid)) own.add(pid)
+    const sum = type =>
+      Math.round(all.reduce((n, [, pid, , rss, args]) => n + (own.has(pid) && args.includes('--type=' + type) ? +rss : 0), 0) / 1024)
+    return `free ${Math.round(free)} page ${sum('renderer')} gpu ${sum('gpu-process')}`
   } catch {
     return ''
   }
@@ -118,6 +126,27 @@ async function install(skill) {
   return true
 }
 
+/** Where the player is and what it is at, for reading a picture afterwards. */
+function state() {
+  const day = study.work.shift,
+    bot = window.__p?.bot
+  if (!day?.me) return ''
+  const {me, cart, choice} = day,
+    n = v => +v.toFixed(1)
+  return JSON.stringify({
+    clock: day.clock?.(),
+    at: [me.l, n(me.x), n(me.z), n(me.yaw)],
+    on: study.work.on,
+    ride: !!me.ride?.on,
+    lift: !!day.ride,
+    busy: !!day.busy,
+    cart: [cart.held, cart.l, n(cart.x), n(cart.z)],
+    choice: choice?.title,
+    goal: bot?.key,
+    want: day.want?.()?.verb,
+  })
+}
+
 /** Steps the game without drawing until one of `kinds` is told (from now), test says so, a screen stops the clock, or time runs out. */
 function advance({kinds = [], test, seconds = 30}) {
   const p = window.__p,
@@ -157,6 +186,8 @@ export async function playerFor(page, {out, skill = 'ordinary'}) {
   const size = page.viewportSize(),
     shots = []
   const ev = (fn, arg) => page.evaluate(fn, arg)
+  // performance.memory is coarse and seldom refreshed, so the heap is asked of the debugger, after a collection.
+  const cdp = await page.context().newCDPSession(page)
   await ev(install, skill)
   const player = {
     page,
@@ -172,10 +203,12 @@ export async function playerFor(page, {out, skill = 'ordinary'}) {
       const path = join(out, String(shots.length).padStart(2, '0') + '-' + name + '.jpg')
       await page.screenshot({path, type: 'jpeg', quality: 80, timeout: 120e3})
       shots.push(path)
-      console.log('shot', path, memory(), await page.evaluate(() => 'heap ' + Math.round(performance.memory?.usedJSHeapSize / 1e6)))
+      console.log('shot', path, memory(), await ev(state))
       return path
     },
     advance: o => ev(advance, o),
+    state: () => ev(state),
+    mine: memory,
     hold: () => ev(() => window.__p.hold()),
     key: async (code, ms = 80) => {
       await page.keyboard.down(code)
@@ -217,10 +250,11 @@ export async function playerFor(page, {out, skill = 'ordinary'}) {
     },
     /** Script heap, what the renderer holds and the size of the page, in one line under `label`. */
     async mem(label) {
-      const m = await ev(() => {
-        const {geometries, textures} = study.renderer.info.memory
-        return {heapMB: Math.round(performance.memory.usedJSHeapSize / 1e6), geometries, textures}
-      })
+      await cdp.send('HeapProfiler.collectGarbage')
+      const use = await cdp.send('Runtime.getHeapUsage'),
+        mb = n => Math.round((n || 0) / 1e6),
+        m = {heapMB: mb(use.usedSize), arraysMB: mb(use.backingStorageSize), domMB: mb(use.embedderHeapUsedSize)}
+      Object.assign(m, await ev(() => ({...study.renderer.info.memory})))
       console.log('MEMORY', label, JSON.stringify(m), memory())
     },
     report(extra = {}) {
