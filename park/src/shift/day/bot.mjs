@@ -206,9 +206,10 @@ export class DayBot {
   steer(left) {
     const {me} = this.day,
       v = me.ride.speed,
-      p = this.path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > 1 + v * 0.22) || this.path.at(-1),
-      by = turn(me.ride.way, Math.atan2(p[0] - me.x, p[1] - me.z)),
-      most = Math.min(Math.sqrt(Math.max(0, left - 1.2) * 14), 9 - 7 * Math.min(1, Math.abs(by) * 1.1))
+      p = this.path.find(q => Math.hypot(q[0] - me.x, q[1] - me.z) > 1 + v * 0.22) || this.path.at(-1)
+    if (!p) return {x: 0, z: -1, yaw: me.yaw, pitch: 0}
+    const by = turn(me.ride.way, Math.atan2(p[0] - me.x, p[1] - me.z)),
+      most = Math.min(Math.sqrt(Math.max(0, left - 0.9) * 15), 9 - 6.4 * Math.min(1, Math.abs(by) * 1.1))
     return {x: Math.max(-1, Math.min(1, by * 3)), z: v > most ? -1 : 1, yaw: me.yaw, pitch: 0, run: most > 5}
   }
   /** At the spot: look at the thing, then E. */

@@ -66,19 +66,22 @@ export function createDriver(world) {
   function footOnTheRail(me, input, ride) {
     const forward = (input.z || 0) > 0.3 || input.gas > 0.3
     if (!ride.on) {
-      if (!input.run || input.slow || !forward) return
       const v = Math.hypot(me.vx, me.vz)
+      if (!forward || v > 0.9) ride.balked = false
+      if (!input.run || input.slow || !forward || ride.balked) return
       ride.on = true
       ride.heading = ride.way = wrap(me.yaw + (me.swing || 0))
       ride.slip = ride.steer = ride.turning = 0
       ride.speed = Math.max(v, numbers('cart', ride.load).kick * (0.6 + 0.4 * Math.min(1, v / 3)))
       ride.squeeze = -0.6
-    } else if (ride.speed < STEP_OFF && (input.slow || !forward)) {
+    } else if (ride.speed < STEP_OFF && (input.slow || !forward || ride.stopped > 0.18)) {
+      // Stopped by a shelf, feet get a cart round better than wheels. The next push off waits until there is room to move.
+      const balked = ride.stopped > 0.18
       ride.on = false
       endDrift(ride, tell)
       if (ride.onLine) tell('line', {on: false, id: ride.lineId})
       const {heading, load, wheel, from, was, at0, carried} = ride
-      Object.assign(ride, freshRide('cart', heading), {load, wheel, from, was, at0, carried})
+      Object.assign(ride, freshRide('cart', heading), {load, wheel, from, was, at0, carried, balked})
       me.swing = clamp(turn(me.yaw, heading), -0.9, 0.9)
     }
   }
@@ -199,6 +202,7 @@ export function createDriver(world) {
       if (fit(grids[me.l], q, n.body) !== false && Math.hypot(q.x - pose.x, q.z - pose.z) < 0.03) ride.jam = 0
     }
     ride.pressed = !!hit && Math.abs(ride.speed) < 1.6
+    ride.stopped = ride.pressed ? ride.stopped + dt : 0
     if (!hit) return
     ride.heading = wrap(pose.heading)
     ride.slip = wrap(ride.heading - ride.way)
