@@ -22,7 +22,9 @@ export function createFront(kit, pages = {}) {
     hum = null // keeps the music going while no day does
   const action = a => kit.action(a),
     sounds = theSound()
-  const save = openSave()
+  const save = openSave(),
+    asked = DAYS.findIndex(d => d.toLowerCase() === new URLSearchParams(location.search).get('day')?.toLowerCase())
+  if (asked >= 0) save.week = {...save.week, day: asked} // ?day=friday goes there at once, to try one day
   const start = how => {
     me.hide()
     action('start:' + how)

@@ -2,7 +2,7 @@
 const CSS = `
 .cl{font:600 15px/1.35 system-ui,sans-serif;color:#1d1440;box-sizing:border-box}
 .cl *{box-sizing:border-box}
-.cl-glass{background:linear-gradient(170deg,rgba(255,253,244,.97),rgba(232,224,255,.95));border-radius:22px;
+.cl-glass{color:#1d1440;background:linear-gradient(170deg,rgba(255,253,244,.97),rgba(232,224,255,.95));border-radius:22px;
   box-shadow:0 12px 34px rgba(20,8,50,.42),inset 0 2px 0 #fff,inset 0 -8px 18px rgba(130,100,220,.14);border:1.5px solid rgba(255,255,255,.85)}
 .cl-bubble{position:fixed;z-index:21;left:0;top:0;max-width:250px;padding:9px 15px 11px;border-radius:20px 20px 20px 6px;pointer-events:none;
   transform-origin:12% 100%;animation:cl-pop .32s cubic-bezier(.3,1.7,.5,1) both}
