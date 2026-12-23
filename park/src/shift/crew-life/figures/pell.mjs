@@ -1,4 +1,5 @@
-// Pell-Pell, replenishment: stilt legs, two ribbon arms, a small head a long way up.
+// Pell-Pell, replenishment: stilt legs, two ribbon arms, a small head a long way up, and always one trip's worth too many:
+// a frame of parcels on their back that stands over the head and follows a beat late.
 import {figureMaker, INK, WHITE} from './rig.mjs'
 import {face, emote} from './face.mjs'
 import {swing, breathe, ease, nowAndThen} from './motion.mjs'
@@ -42,6 +43,25 @@ export function pell() {
     b.box(0.06, 0.12, 0.09, 0.21, 1.27, -0.05, {c: GOLD, bevel: 0.012, rz: 0.2})
     b.cyl(0.03, 0.06, 0.225, 1.34, -0.09, {c: INK, rx: Math.PI / 2})
   })
+  F.bone('stack', 'body', [0, 1.4, 0.2])
+  F.draw('stack', b => {
+    for (const s of [-1, 1])
+      b.bar([[s * 0.13, 1.34, 0.19], [s * 0.15, 2.5, 0.3]], 0.02, {c: GOLD, n: 6})
+    b.chamfer(0.36, 0.05, 0.24, 0, 1.36, 0.28, {c: GOLD, r: 0.015})
+    let y = 1.39
+    for (const [w, h, d, turn, paint, band] of [
+      [0.46, 0.34, 0.3, 0.06, '#7b5cd6', GOLD],
+      [0.56, 0.3, 0.32, -0.12, '#ffb02e', WHITE],
+      [0.4, 0.3, 0.28, 0.2, '#3fbf8a', '#ff5f8a'],
+      [0.28, 0.22, 0.22, -0.3, '#ff5f8a', GOLD],
+    ]) {
+      b.chamfer(w, h, d, 0, y + h / 2, 0.36, {c: paint, r: 0.03, ry: turn})
+      b.box(0.06, h + 0.012, d + 0.012, 0, y + h / 2, 0.36, {c: band, ry: turn})
+      y += h
+    }
+    b.ring(0.06, 0.018, -0.03, y + 0.04, 0.36, {c: GOLD, n: 14})
+    b.ring(0.06, 0.018, 0.05, y + 0.04, 0.36, {c: GOLD, ry: 0.8, n: 14})
+  })
   F.bone('head', 'body', [0, 1.68, 0])
   F.draw('head', b => {
     b.bar([[0, 1.62, 0], [0.03, 1.73, 0.02], [0, 1.84, 0]], 0.04, {c: SKIN, n: 8})
@@ -84,7 +104,7 @@ export function pell() {
     keep = {}
   return {
     ...fig,
-    height: 2.55,
+    height: 2.75,
     face: 1.98,
     pose(dt, s) {
       const w = swing(s, 0.8)
@@ -94,6 +114,15 @@ export function pell() {
       B.legR2.rotation.x = Math.max(0, w) * 0.7
       B.body.position.y = fig.rest.body.y - Math.abs(w) * 0.06 + breathe(s, 1.6)
       B.body.rotation.z = s.still ? 0 : Math.sin(s.t * 1.3) * 0.035
+      // the load leans out of each step, late
+      ease(
+        B.stack.rotation,
+        'z',
+        s.still ? 0 : -Math.sin(s.dist * 3.4 - 1.1) * Math.min(1, s.speed) * 0.09 + Math.sin(s.t * 1.3 - 0.8) * 0.02,
+        dt,
+        6,
+      )
+      ease(B.stack.rotation, 'x', s.still ? 0 : Math.min(1, s.speed) * 0.07, dt, 4)
       ease(B.head.rotation, 'y', s.look * 0.9, dt, 8)
       B.head.rotation.z = s.still ? 0 : Math.sin(s.t * (s.talk ? 4.5 : 1.1)) * 0.09
       const reach = s.act === 'work' ? 1 : 0,

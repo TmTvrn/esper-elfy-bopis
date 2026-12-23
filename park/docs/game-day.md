@@ -100,7 +100,7 @@ The mess stays until crew clear it. It is in the way, and it is on your bill. Bi
 
 ## Being good at it, being bad at it
 
-- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 75, a careful one around 80, a careless one far below 30.
+- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 80, a careful one a little higher, a careless one near nothing. A light knock with the cart only rattles; real speed dents it and throws boxes off.
 - **What the crew thinks of you** is never shown as a number. You notice: someone holds the lift, covers a car, leaves you a doughnut. Or the lift closes in your face. They write to the cuff, sometimes ask a favor, and remember the answer.
 - **Write-ups:** a day under 50, or one big crash, is a write-up: verbal, written, final, then you are let go. A day over 80 takes one off. The fourth lets you go. Being let go ends the week, not the game: you are rehired on Monday, and what *you* know stays with you.
 - **Rewards:** seconds for Friday's spree, keys, tools, gifts from guests, and time in the park.

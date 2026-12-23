@@ -75,15 +75,16 @@ export const TROUBLE = {
   crash: 7.2,
   again: 1.6, // the same thing twice within this many seconds is one accident
   person: {brush: [0, 0], knock: [-4, 15], crash: [-10, 120]}, // smile, bill
-  shelf: {brush: [0, 0], knock: [-1, 10], crash: [-4, 80]},
-  display: {brush: [0, 0], knock: [-1, 15], crash: [-3, 60]},
+  shelf: {brush: [0, 0], knock: [0, 10], crash: [-4, 80]},
+  display: {brush: [0, 0], knock: [0, 15], crash: [-3, 60]},
   prop: {brush: [0, 0], knock: [0, 5], crash: [-1, 25]},
   cart: {brush: [0, 0], knock: [0, 5], crash: [-1, 20]},
   wall: {brush: [0, 0], knock: [0, 0], crash: [0, 10]},
   mood: {brush: -0.02, knock: -0.16, crash: -0.4},
-  dent: 0.07, // damage for each unit of force past a knock
+  dents: 5.2, // a knock softer than this only rattles: no dent, and nothing comes off the cart
+  dent: 0.07, // damage for each unit of force past that
   wheel: 0.3,
-  falls: 0.55, // how often a loose box comes off in a knock
+  falls: 0.35, // how often a loose box comes off in a knock
 }
 
 /** The people you work with. Who they are is in crew-life/people.mjs; here is only what the rules need. */

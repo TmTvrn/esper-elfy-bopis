@@ -51,6 +51,8 @@ export const freshRide = (vehicle = 'foot', heading = 0) => ({
   bumpy: 0,
   carried: 0, // how far the ride turned the view in this step
   pressed: false, // nose against something, nearly standing
+  stopped: 0, // seconds of that
+  balked: false, // stepped off because something was in the way
   jam: 0, // seconds without room to move
   from: null,
   was: {heading, slip: 0, lean: 0}, // the step before, for drawing in between

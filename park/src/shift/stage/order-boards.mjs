@@ -112,6 +112,8 @@ export class OrderBoards {
       note(o.counter)
       note(o.guest)
       note(o.code)
+      note(o.car?.state)
+      note(o.said)
     }
     if (seen.length !== n) {
       seen.length = n
@@ -119,8 +121,17 @@ export class OrderBoards {
     }
     return news
   }
-  writeBoard(s) {
-    if (!this.boards.length || !this.changed(s.orders)) return
+  /** The same three columns from a day's picture, where a car has a mood and an order may still be on the cart. */
+  dayColumns(s) {
+    const all = s.view().orders,
+      waiting = all.filter(o => !o.car && o.state !== 'walking')
+    return [
+      ['To pick', MINT, waiting.filter(o => o.state !== 'staged' && !o.theirs).map(o => [o.guest, o.promised])],
+      ['On the shelf', GOLD, waiting.filter(o => o.state === 'staged').map(o => [o.guest, o.code])],
+      ['Here now', CORAL, all.filter(o => o.car).map(o => [o.guest, 'Bay ' + o.car.bay])],
+    ]
+  }
+  shiftColumns(s) {
     const live = s.orders.filter(o => !['done', 'missed', 'returned'].includes(o.state)).sort((a, b) => a.due - b.due),
       due = o => (o.due < Infinity ? s.clock(o.due) : '')
     const cols = [
@@ -128,7 +139,12 @@ export class OrderBoards {
       ['On the shelf', GOLD, live.filter(o => !o.bay && o.state === 'staged').map(o => [o.guest, o.code])],
       ['Here now', CORAL, live.filter(o => o.bay).map(o => [o.guest, o.counter ? 'Counter' : 'Bay ' + o.bay.tag])],
     ]
-    const text = JSON.stringify(cols)
+    return cols
+  }
+  writeBoard(s) {
+    if (!this.boards.length || !this.changed(s.orders)) return
+    const cols = s.options.mode === 'day' ? this.dayColumns(s) : this.shiftColumns(s),
+      text = JSON.stringify(cols)
     if (text === this.boardText) return
     this.boardText = text
     for (const g of this.boards.slice(0, 1))

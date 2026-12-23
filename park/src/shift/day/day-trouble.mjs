@@ -95,7 +95,7 @@ export class DayTrouble extends DayGuests {
     else if (force === 'crash')
       this.remember(what === 'wall' ? 2 : 4, `You met ${NAMES[what] || NAMES.prop} at speed. It lost, and so did you`)
     if (force !== 'brush') {
-      if (this.riding !== 'cart') return
+      if (this.riding !== 'cart' || power < TROUBLE.dents) return
       this.dent(contact, power)
       this.shake(contact, force)
     }
@@ -119,7 +119,7 @@ export class DayTrouble extends DayGuests {
   dent({nx = 0, nz = 0}, power) {
     const side = turn(this.me.yaw, Math.atan2(-nx, -nz)),
       part = Math.abs(side) < 0.7 ? 'front' : side > 0 ? 'right' : 'left',
-      by = (power - TROUBLE.knock) * TROUBLE.dent + 0.05,
+      by = (power - TROUBLE.dents) * TROUBLE.dent + 0.05,
       d = this.damage
     d[part] = clamp(d[part] + by)
     this.tell('damage', {part, level: d[part]})

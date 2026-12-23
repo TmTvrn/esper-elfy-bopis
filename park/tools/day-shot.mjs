@@ -1,4 +1,4 @@
-// A look at a day at work, or at one lab, without a window. Three may run at once; the next one waits its turn.
+// A look at a day at work, or at one lab, without a window. Two parks and two labs may run at once; the next one waits its turn.
 //   node tools/day-shot.mjs out.jpg                              the start of a day in the whole park (about a minute)
 //   node tools/day-shot.mjs out.jpg --lab wrist                  src/shift/wrist/lab.mjs alone (seconds)
 //   --do "js"      runs in the page first; w is study.work, day the running day. May be async. Its result is printed.
@@ -11,7 +11,8 @@ import {pathToFileURL} from 'node:url'
 import {inPark} from './lib/browser.mjs'
 const [out, ...rest] = process.argv.slice(2),
   opt = (name, other) => (rest.includes('--' + name) ? rest[rest.indexOf('--' + name) + 1] : other)
-const slots = [0, 1, 2].map(i => join(tmpdir(), 'park-browser-' + i)),
+// The whole park takes about 4.5 GB, a lab next to nothing: two of each.
+const slots = [0, 1].map(i => join(tmpdir(), (opt('lab') ? 'lab-browser-' : 'park-browser-') + i)),
   wait = ms => new Promise(done => setTimeout(done, ms))
 async function slot() {
   for (;;) {
