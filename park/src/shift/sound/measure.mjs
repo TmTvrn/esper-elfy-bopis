@@ -218,12 +218,15 @@ export async function measure(sheet, only = null) {
   return rows.join('\n')
 }
 
-/** Each layer of a mood alone, for the balance of the band. */
+// the planned loudness of each layer alone, in LUFS at default settings
+const PLAN = {pad: -39, bass: -39, pluck: -40, lead: -37, bell: -39, reed: -39, kick: -42, shake: -50, tok: -49}
+
+/** Each layer of a mood alone against the plan: mood, layer, measured, planned, difference, peak. */
 export async function layers(mood, names) {
   const rows = []
   for (const layer of names) {
     const a = analyse(await renderMusic(mood, {tension: mood === 'rush' ? 1 : 0}, 20, layer))
-    rows.push(`${mood}\t${layer}\t${a.mean.toFixed(1)}\t${a.peak.toFixed(1)}`)
+    rows.push([mood, layer, a.mean.toFixed(1), PLAN[layer], (a.mean - PLAN[layer]).toFixed(1), a.peak.toFixed(1)].join('\t'))
   }
   return rows.join('\n')
 }

@@ -6,7 +6,7 @@ import {filter, gain, glass, hiss, tone} from './synth.mjs'
 
 const AHEAD = 0.35
 // trims that bring each layer to its planned loudness; measure.mjs holds the plan and checks it
-export const TRIM = {pad: 1, bass: 1, pluck: 1, lead: 1, bell: 1, reed: 1, kick: 1, shake: 1, tok: 1}
+export const TRIM = {pad: 0.95, bass: 1.05, pluck: 1.75, lead: 1.2, bell: 1.7, reed: 1.6, kick: 1.05, shake: 2.45, tok: 2.4}
 
 const PLAY = {
   pad(ac, out, t, f, len) {
