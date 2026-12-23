@@ -158,6 +158,7 @@ export function createDriver(world) {
   /** Moves a hand's width at a time, so nothing thin is ever jumped. */
   function travel(me, ride, n, dt, contacts) {
     const parts = Math.max(1, Math.ceil((Math.hypot(me.vx, me.vz) * dt) / 0.09)),
+      from = [me.x, me.z],
       pose = {x: me.x, z: me.z, heading: ride.heading}
     const body = atLanding(world, me) || ride.jam > 0.3 ? [[0, 0.25]] : n.body // wedged in, it squeezes out
     let hit = null
@@ -190,7 +191,9 @@ export function createDriver(world) {
     }
     me.x = pose.x
     me.z = pose.z
-    if (ride.jam && !hit?.stuck) {
+    // Going nowhere for a while counts as wedged in, until there is room for the whole vehicle again.
+    if (hit && Math.hypot(me.x - from[0], me.z - from[1]) < 0.004) ride.jam += dt * 0.4
+    else if (ride.jam && !hit?.stuck) {
       const q = {...pose}
       if (fit(grids[me.l], q, n.body) !== false && Math.hypot(q.x - pose.x, q.z - pose.z) < 0.03) ride.jam = 0
     }
