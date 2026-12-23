@@ -1,5 +1,6 @@
 // What there is to do on a break, and where each one waits. l, x, z and yaw are where you stand to start it.
 import {BOARD} from './board-line.mjs'
+import {RADBUG_COURSE} from './radbug-course.mjs'
 
 export const SPOTS = [
   {
@@ -9,6 +10,16 @@ export const SPOTS = [
     ...BOARD.start,
     stand: 1.5,
     verb: 'Ride the board',
+    unit: 's',
+    better: 'less',
+  },
+  {
+    id: 'radbug',
+    name: 'Radbug',
+    where: 'South meadow, two laps',
+    ...RADBUG_COURSE.start,
+    stand: 0, // out of walking reach: chosen from the list
+    verb: 'Drive the course',
     unit: 's',
     better: 'less',
   },

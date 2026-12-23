@@ -318,7 +318,9 @@ export class DayGuests extends DayBench {
     if (!o.theirs) this.stats.mine++
     const tip = +(
       o.theirs
-        ? share * PLAN.pay.order * 0.5
+        ? by === 'you' && perfect
+          ? PLAN.pay.carried
+          : 0
         : (this.pay(o) + (perfect ? PLAN.pay.perfect + PLAN.pay.together * o.together : 0)) * (wrong.length ? 0.5 : 1)
     ).toFixed(1)
     this.spree += tip

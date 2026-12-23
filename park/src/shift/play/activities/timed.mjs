@@ -52,6 +52,7 @@ export function createTimedActivity(env, {course, vehicle, stampAt, seal, ground
     }
     if (e.kind === 'missed') card.say(`Missed ${e.n === 1 ? 'a gate' : e.n + ' gates'}: +${3 * e.n} s`, 2)
     if (e.kind === 'lap') {
+      extra?.lap?.()
       card.flash(`Lap ${e.lap}`)
       env.cue('lap')
     }
@@ -63,7 +64,8 @@ export function createTimedActivity(env, {course, vehicle, stampAt, seal, ground
       kept = keepResult(day, course.id, time, {stamp, ghost: run.trail})
       env.cue(kept.isBest ? 'best' : 'finish')
       const lines = [kept.isBest ? (old.best == null ? 'First time round' : 'New best!') : `Best ${seconds(kept.record.best)}`]
-      if (run.penalty) lines.push(`${run.penalty} s for missed gates`)
+      if (extra?.tally) lines.push(extra.tally(run))
+      else if (run.penalty) lines.push(`${run.penalty} s for missed gates`)
       if (run.ground > 0.2) lines.push(`${run.bonus.toFixed(1)} s back off the rails`)
       if (!stamp && !kept.record.stamp) lines.push(`Under ${seconds(stampAt)} earns a stamp`)
       env.result({title: course.name, big: seconds(time), lines, seal: kept.newStamp ? seal : null, cheer: kept.isBest})
@@ -95,6 +97,7 @@ export function createTimedActivity(env, {course, vehicle, stampAt, seal, ground
       mount(day, 'foot')
       world.groundAt = world.surfaceAt = undefined
       run.reset()
+      extra?.end?.()
       gap = null
       card.lights(0)
       card.run(null)
