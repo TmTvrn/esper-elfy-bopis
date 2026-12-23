@@ -16,7 +16,9 @@ export const glanceCss = `
 /* time that is left: a small pill, so that nobody takes it for the clock */
 .due{display:inline-block;flex:none;font:var(--f-small);font-variant-numeric:tabular-nums;line-height:1;min-width:2.9em;text-align:center;white-space:nowrap;padding:.28em .5em .32em;border-radius:1em .9em 1em .85em;background:color-mix(in srgb,var(--well) 80%,transparent);color:var(--ink);transition:background var(--slow)}
 .due[class*=t-]{background:var(--b);box-shadow:0 0 0 1.5px var(--rim-b)}.due.bold{background:var(--c)}
-.due .dw-num{line-height:inherit}
+
+.dw-glance.touch .car .due{font:var(--f-key);min-width:2.7em}
+.dw-glance.touch .car .name{line-height:1}.dw-glance.touch .car .line{line-height:1.1}.dw-glance.touch .car:not(.calm,.more){padding-bottom:calc(var(--s-12) + var(--sink))}
 
 .dw-glance .sun{position:relative;margin-top:calc(-1*var(--s-2));width:calc(440*var(--u));max-width:100%;flex:none;text-align:center}
 .sun svg{display:block;width:100%;overflow:visible}
@@ -88,7 +90,7 @@ export const glanceCss = `
 .car[hidden]{display:none}.car.off{transform:translateX(120%);opacity:0;transition:transform var(--close),opacity var(--fade)}
 @keyframes dwslide{from{transform:translateX(120%) scaleX(1.2)}to{transform:none}}
 .car .bay{font:var(--f-head);line-height:1;text-align:center}.car .bay .dw-icon{font-size:calc(18*var(--u)) /* own: a drawing */;color:var(--dim)}
-.car .name{font:var(--f-label);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.car .line{font:var(--f-note);line-height:1.25;color:var(--dim);white-space:nowrap}
+.car .name{font:var(--f-label);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.car .line{font:var(--f-note);line-height:1.25;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.car .words{min-width:0}
 .car .pic{position:relative;width:calc(48*var(--u));height:calc(48*var(--u))}.car .pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.car .pic .dw-face{inset:14%;width:72%;height:72%}
 .car .groove{fill:none;stroke:var(--deep);stroke-opacity:.22;stroke-width:5}.car .level{fill:none;stroke:var(--good);stroke-width:5;stroke-linecap:round}
 .car.coming .level{stroke:var(--focus)}.car.m2 .level,.car.m3 .level{stroke:var(--rim-b)}
@@ -100,7 +102,8 @@ export const glanceCss = `
 
 .dw-glance .charge{position:relative;flex:none;width:calc(460*var(--u));max-width:100%;height:calc(150*var(--u));margin-top:calc(-18*var(--u)) /* own: the canvas has air on top */}
 .dw-glance :is(.prompt,.answer){flex:none;box-sizing:border-box;max-width:100%;display:flex;align-items:center;gap:var(--s-8);padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));font:var(--f-label);opacity:0;transform:translateY(calc(8*var(--u))) scale(.9);transition:opacity var(--quick),transform var(--pop)}
-.dw-glance .prompt:has(.dw-key){padding-left:var(--s-12)}.dw-glance.touch .prompt{padding-left:var(--s-20)}
+.dw-glance .prompt:has(.dw-key){padding-left:var(--s-12)}
+.dw-glance.touch :is(.prompt,.option){padding-inline:calc(18*var(--t)) /* own: no key stands between these words and the rim */}
 .dw-glance :is(.prompt,.answer).on{opacity:1;transform:none}.prompt .rest{color:var(--dim)}
 .prompt .spot{flex:none;padding-right:var(--s-12);margin-right:var(--s-4);border-right:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent)}.prompt .spot:empty{display:none}
 .prompt .dw-key{background:linear-gradient(var(--sap-a),var(--sap));color:var(--on);box-shadow:inset 0 -1.5px 0 var(--edge),0 0 0 1px var(--edge);--on:#3d1e00;--edge:#b0690a}
@@ -140,7 +143,8 @@ export const glanceCss = `
 .palm .ask{display:none;flex-direction:column;align-items:center;gap:var(--s-12)}.palm .ask.on{display:flex}
 .ask .title{font:var(--f-title);text-align:center}
 .ask .options{display:flex;gap:var(--s-16) var(--s-12);flex-wrap:wrap;justify-content:center;max-width:100%}
-.dew .option{pointer-events:auto;display:flex;align-items:center;gap:var(--s-8);min-height:max(44px,46*var(--u));padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink)) var(--s-12);font:var(--f-label);animation:dwin var(--pop) both;animation-delay:calc(var(--i)*35ms) /* own: one after the other */}
+.dw-glance .option{pointer-events:auto;display:flex;align-items:center;gap:var(--s-8);min-height:max(44px,46*var(--u));padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink)) var(--s-12);font:var(--f-label);animation:dwin var(--pop) both;animation-delay:calc(var(--i)*35ms) /* own: one after the other */}
+.dw-glance.touch .ask{gap:var(--s-4)}.dw-glance.touch .ask .option{font:var(--f-small);padding-inline:calc(14*var(--t)) /* own: as in the prompt */}.dw-glance.touch .ask .options{gap:var(--s-12) var(--s-8)}
 .dw-glance:has(.ask.on) .prompt{display:none}
 .dw-glance.dw-still .sun .seed{transition:none}
 `

@@ -565,6 +565,7 @@ export function showMore(e) {
     e.style.setProperty('--below', Math.min(24, Math.max(0, below - 1)) + 'px')
   }
   e.addEventListener('scroll', look, {passive: true})
+  e.addEventListener('animationend', look) // what arrives from below makes the page longer until it is there
   if (typeof ResizeObserver !== 'undefined') {
     const o = new ResizeObserver(look)
     o.observe(e)

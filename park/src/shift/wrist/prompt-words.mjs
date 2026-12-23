@@ -4,11 +4,11 @@ export function promptWords({verb, text = ''}) {
   if (!text || text.startsWith(verb)) return {spot: '', verb: text || verb, rest: ''}
   for (const [find, spot, rest] of [
     [/^from (shelf|bin) (.+)$/, m => (m[1] === 'bin' ? 'Bin ' : 'Shelf ') + m[2], () => ''],
-    [/^tote (\d)(?:, (.+))?$/, m => `Tote ${m[1]}`, m => m[2] && `for ${m[2]}`],
+    [/^tote (\d)(?:, (.+))?$/, m => `Tote ${m[1]}${m[2] ? ', ' + m[2] : ''}`, () => ''],
     [/^(.+), bay (\S+)( .+)?$/, m => `Bay ${m[2]}`, m => m[1] + (m[3] || '')],
   ]) {
     const m = find.exec(text)
-    if (m) return {spot: spot(m), verb, rest: rest(m) || ''}
+    if (m) return {spot: spot(m), verb, rest: rest(m)}
   }
   return {spot: '', verb, rest: text}
 }

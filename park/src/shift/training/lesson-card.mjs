@@ -12,6 +12,7 @@ const CSS = `
 .dw-glance:not([data-loud]) .lesson:not(.done) .dw-key{animation:dwpress 1.5s ease-in-out infinite}
 @keyframes dwpress{0%,68%,100%{transform:none}80%{transform:translateY(calc(3*var(--u))) scale(.94)}}
 .dw-glance.touch .lesson{width:max-content;padding-block:var(--s-8) calc(var(--s-8) + var(--sink))}
+.dw-glance.touch .lesson p{font:var(--f-small)}
 .dw-glance.touch .lesson .words{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-16);align-items:center}.dw-glance.touch .lesson .press{grid-column:2;grid-row:1/3;margin:0}
 `
 /** label(action): what to press. face(id): the picture of a colleague, if there is one. */
