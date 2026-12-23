@@ -111,7 +111,7 @@ window.lab = {
     const v = fakeView(mood),
       c = createCuff({
         hour,
-        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || a},
+        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || ''},
         map: {
           ctx: {D: layout, P: layout, groups: {}},
           where: () => ({l: '0', x: -18, z: 12, yaw: 0.7}),
@@ -149,7 +149,8 @@ window.lab = {
     const s = openSettings({hour})
     shown.push(() => s.close())
   },
-  result(hour = 19.4, score = 84) {
+  /** extra: parts of the summary to set, for example {letGo: true}. */
+  result(hour = 19.4, score = 84, extra = {}, friday = false) {
     clean()
     const s = {
         name: 'Tuesday',
@@ -175,8 +176,10 @@ window.lab = {
         earned: {kind: 'key', name: 'the key to the Underway'},
         writeUp: score < 50 ? {step: 2, name: 'Written warning', why: `A Smile Score of ${score}`} : null,
         best: {old: 60, better: score > 60},
+        ...extra,
       },
-      r = openResult(s, [{label: 'Clock in tomorrow', icon: 'week'}, {label: 'Home', icon: 'home'}], {hour})
+      next = friday ? [{label: 'To the carts', icon: 'spree'}, {label: 'On to the next week', icon: 'week'}] : [{label: 'Clock in tomorrow', icon: 'week'}],
+      r = openResult(s, [...next, {label: 'Home', icon: 'home'}], {hour})
     shown.push(() => r.close())
   },
 }

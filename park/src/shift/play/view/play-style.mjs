@@ -1,40 +1,45 @@
-// How a break's own glass looks: a slip in the corner, the clock of a run, and the little screens.
+// How a break looks, for all its games at once: one plate for the clock, the score and the result, and the words that are shouted.
+// The slip lies among the cuff's places; everything else stands on a surface of its own.
+import {addCss} from '../../wrist/kit.mjs'
+
 const CSS = `
-.pl{position:fixed;z-index:30;font:600 15px/1.35 system-ui,sans-serif;color:#142039;pointer-events:none;user-select:none}
-.pl button{font:inherit;color:inherit;pointer-events:auto;cursor:pointer}
-.pl-card{background:linear-gradient(180deg,rgba(255,252,244,.95),rgba(230,250,246,.9));border:1.5px solid #fff;
-  border-radius:22px 22px 22px 8px;box-shadow:0 10px 30px rgba(20,32,57,.28),inset 0 1px 0 #fff;backdrop-filter:blur(8px)}
-.pl.pl-break{position:static;width:292px;max-width:100%;padding:12px 12px 10px}
-.pl-break h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-size:19px;font-weight:800}
-.pl-break h3 b{font-variant-numeric:tabular-nums;color:#0e7f74}
-.pl-break h3 b.soon{color:#d9462a}
-.pl-bar{height:6px;border-radius:9px;background:#d5e8e6;overflow:hidden;margin:7px 0 9px}
-.pl-bar i{display:block;height:100%;background:linear-gradient(90deg,#53e0c4,#ffd45a);border-radius:9px}
-.pl .pl-row{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:0;background:rgba(255,255,255,.72);
-  border-radius:13px;padding:7px 9px;margin-top:5px;box-shadow:0 1px 3px rgba(20,32,57,.14)}
-.pl .pl-row:hover{background:#fff}
-.pl-row span{flex:1}
-.pl-row small{display:block;font-weight:500;color:#52627f;font-size:12.5px}
-.pl-row em{font-style:normal;font-size:13px;color:#0e7f74;font-variant-numeric:tabular-nums}
-.pl kbd{display:inline-block;min-width:21px;text-align:center;border-radius:7px;background:#142039;color:#fff8e8;font:700 12px/21px system-ui;padding:0 3px}
-.pl-stamp{color:#e0532f;font-size:15px}
-.pl .pl-back{background:transparent;box-shadow:none}
-.pl.pl-say{position:static;padding:9px 18px;white-space:nowrap;border-radius:30px}
-.pl-flash{left:50%;top:31%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;color:#fff8e8;white-space:nowrap;
-  text-shadow:0 3px 0 #142039,0 0 18px rgba(20,32,57,.6);animation:pl-pop .9s ease-out forwards}
-.pl-lights{left:50%;top:30%;transform:translate(-50%,-50%);display:flex;gap:14px;padding:14px 18px;border-radius:40px;background:#142039}
-.pl-lights i{width:30px;height:30px;border-radius:50%;background:#33436b}
-.pl-lights i.on{background:#ffd45a;box-shadow:0 0 18px #ffd45a}
-@keyframes pl-pop{0%{opacity:0;scale:1.6}18%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0;translate:0 -18px}}
-@keyframes pl-shake{50%{translate:3px 0}}
-@keyframes pl-fade{from{opacity:1}to{opacity:0}}
-@media (max-width:640px){.pl.pl-break{width:230px}.pl-break small{display:none}}
-@media (prefers-reduced-motion:reduce){.pl *,.pl{animation-duration:.01s!important}.pl-flash{animation-duration:.9s!important}.pl-gauge.strain{animation:none}}
+.pl-layer{position:fixed;inset:0;z-index:var(--l-cuff);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;
+  padding:var(--s-16) calc(var(--s-16) + env(safe-area-inset-right)) calc(var(--s-16) + env(safe-area-inset-bottom)) calc(var(--s-16) + env(safe-area-inset-left))}
+.pl-layer.top{justify-content:flex-start;gap:var(--s-16)}
+.pl-layer.low{justify-content:flex-end;padding-bottom:var(--s-32)}
+/* the one plate: what it is, the number, what belongs to it, what to do */
+.pl-plate{display:flex;flex-direction:column;align-items:center;gap:var(--s-8);padding:var(--s-20) var(--s-32) var(--s-24);max-width:100%;text-align:center;pointer-events:auto}
+.pl-plate h2{font:var(--f-title)}
+.pl-plate .big,.pl-plate .big .dw-num{font:var(--f-giant);line-height:1.05;font-variant-numeric:tabular-nums}
+.pl-plate .big{display:flex;justify-content:center}
+.pl-plate .dw-button{min-width:calc(150*var(--u))}
+.pl-plate .do{display:flex;gap:var(--s-16);margin-top:var(--s-16);white-space:nowrap}
+/* the slip of the break */
+.pl-slip{width:max(calc(312*var(--u)),calc(150*var(--t) + 76px));margin-right:var(--s-16);padding:var(--s-20) var(--s-16) var(--s-16);pointer-events:auto}
+.pl-slip .head{display:flex;justify-content:space-between;align-items:center;padding:0 var(--s-12)}
+.pl-slip .head h3{font:var(--f-title)}
+.pl-slip .clock{padding:var(--s-2) var(--s-12);margin-right:calc(-1*var(--s-12))}
+.pl-slip .clock:not(.bold)>.dw-skin{opacity:0}
+.pl-slip .clock .dw-num{font:var(--f-head);line-height:1.1}
+.pl-slip .dw-meter{margin:var(--s-8) var(--s-12) var(--s-12)}
+.pl-slip .dw-list{gap:var(--s-8)}
+.pl-slip .dw-row{padding-inline:var(--s-12);min-height:calc(max(var(--touch),54*var(--u)))}
+.pl-slip .dw-row .end{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:var(--s-6)}
+.pl-slip .dw-row .end small{grid-column:1/-1}
+.pl-slip .dw-row .dw-dim{text-wrap:balance}
+.pl-slip .dw-row .end b{grid-column:2}
+.pl-slip .dw-row .end .dw-icon{grid-column:1;width:1.2em;height:1.2em;vertical-align:0}
+.pl-say{display:flex;align-items:center;gap:var(--s-8);font:var(--f-label);white-space:nowrap}
+/* the start: three drops that fill */
+.pl-lights{display:flex;gap:var(--s-16);padding:var(--s-16) var(--s-24)}
+.pl-lights i{width:calc(36*var(--u));height:calc(36*var(--u));border-radius:50%;background:var(--well);box-shadow:inset 0 0 0 2px var(--rim-b)}
+.pl-lights i.on{background:var(--sap);box-shadow:inset 0 0 0 2px #fff,0 0 calc(18*var(--u)) var(--sap);animation:pl-lit var(--jelly)}
+.pl-flash{position:absolute;left:0;right:0;top:31%;text-align:center;font:var(--f-giant);color:#fff;-webkit-text-stroke:calc(6*var(--u)) var(--deep);paint-order:stroke fill;animation:pl-shout .9s ease-out forwards} /* own: as long as a word takes to read */
+.pl-fade{position:absolute;inset:0;background:var(--a);animation:pl-fade .45s ease-out forwards} /* own: the blink of being taken somewhere */
+@keyframes pl-lit{from{scale:1.35}}
+@keyframes pl-shout{0%{opacity:0;scale:1.5}18%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0}}
+@keyframes pl-fade{from{opacity:.85}to{opacity:0}}
+@media (max-height:500px){.pl-plate .big,.pl-plate .big .dw-num{font:var(--f-sign)}.pl-slip .dw-key,.pl-slip .dw-row .dw-dim{display:none}.pl-slip .dw-row .end small{display:none}.pl-slip{padding-inline:var(--s-12)}.pl-slip .dw-row{padding-inline:var(--s-16);gap:var(--s-4)}.pl-slip .head{padding:0 var(--s-16)}
+.pl-slip .head h3{font:var(--f-label)}.pl-slip .clock .dw-num{font:var(--f-title)}.pl-slip .dw-list{gap:var(--s-4)}}
 `
-export function addPlayStyle() {
-  if (document.getElementById('pl-style')) return
-  const s = document.createElement('style')
-  s.id = 'pl-style'
-  s.textContent = CSS
-  document.head.append(s)
-}
+export const addPlayStyle = () => addCss('pl-style', CSS)

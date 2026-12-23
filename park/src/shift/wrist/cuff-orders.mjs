@@ -1,11 +1,28 @@
 // The Orders page. Everything that wants something from you is a pod on the vine to the left, most urgent first. One of them is open:
 // its toys as they look, and in the biggest letters where they stand.
-import {createFace, everyFrame, make, pod, button, badge, toy, landMark, icon, toteMark, numeral, escapeHtml} from './kit.mjs'
-import {STAGGER} from './tokens.mjs'
+import {
+  createFace,
+  everyFrame,
+  calm,
+  make,
+  pod,
+  button,
+  badge,
+  toy,
+  landMark,
+  icon,
+  toteMark,
+  numeral,
+  nothing,
+  showMore,
+  escapeHtml,
+} from './kit.mjs'
 import {mmss} from './tote-pods.mjs'
 
 const TEMP = {chilled: ['cool', 'Cold'], frozen: ['frost', 'Frozen']}
 const DONE = {got: 'In the tote', out: 'Left out', swapped: 'Swapped', dropped: 'Fell off the cart'}
+const BOX = {S: 'Small box', M: 'Medium box', L: 'Large box'}
+const GLOW = 2600 // milliseconds a new order glows
 const kindOf = o => (o.car ? 'car' : o.tote >= 0 ? 'cart' : o.near != null ? 'coming' : o.state === 'offered' ? 'offer' : 'rest')
 const secondsOf = o => (o.car ? o.car.left : o.near != null && o.tote < 0 ? o.near : o.left)
 
@@ -13,22 +30,17 @@ const BENCH = {level: '0', land: 'crew', title: 'The packing bench'}
 /** ask: {act(name, value), keyFor(action), light(element)}. Returns {el, read(view), pick(i)}: pick answers the number keys. */
 export function createOrdersPage(ask) {
   const vine = make('div', 'o-vine'),
-    rail = make('div', 'o-rail dw-scroll', vine),
-    sheet = make('div', 'o-open dw-scroll'),
+    rail = showMore(make('div', 'o-rail', vine)),
+    sheet = showMore(make('div', 'o-open')),
     el = make('div', 'page orders', [rail, sheet])
-  const clocks = new Map() // numeral -> number of the order it counts for
+  const buds = new Map(), // number of an order -> {el, clock, key}
+    title = make('div', 'o-new dw-dim', 'New orders')
   let rows = '',
     body = '',
     chosen = null, // the order that is open
     more = null, // the line whose choices are shown
     view = null
   const everything = v => [...v.orders.filter(o => kindOf(o) !== 'rest'), ...v.offers]
-  const tick = o => {
-    const n = numeral('0:00')
-    n.classList.add('left')
-    clocks.set(n, o.no)
-    return n
-  }
   const act = (name, value) => () => {
     more = null
     ask.act(name, value)
@@ -37,6 +49,7 @@ export function createOrdersPage(ask) {
   // ---- the vine ----
   function bud(o, i, offer) {
     const kind = kindOf(o),
+      clock = numeral('0:00'),
       got = o.lines.filter(l => l.state !== 'open').length,
       e = pod(
         [
@@ -68,10 +81,11 @@ export function createOrdersPage(ask) {
             ),
           ]),
           offer != null && offer < 4 && make('span', 'dw-key', String(offer + 1)),
-          tick(o),
+          clock,
         ],
-        {tag: 'button', shape: i % 2 ? 'bean' : 'pod', cls: `o-bud ${kind} ${o.flash ? 'hot' : ''} m${o.car?.mood ?? 0}`},
+        {tag: 'button', shape: i % 2 ? 'bean' : 'pod', cls: `o-bud ${kind} ${o.car?.mood > 1 ? 't-alarm' : ''}`},
       )
+    clock.classList.add('left')
     e.type = 'button'
     e.dataset.id = 'o' + o.no
     e.style.setProperty('--i', i)
@@ -82,7 +96,57 @@ export function createOrdersPage(ask) {
       const first = sheet.querySelector('button')
       if (first) ask.light(first)
     })
-    return e
+    return {el: e, clock}
+  }
+  /** The pods, in their order. Only what changed is made again; a new one glows for a moment and the others move over. */
+  function hang(all, offers) {
+    const arrive = !buds.size,
+      was = new Map([...buds].map(([no, b]) => [no, b.el.offsetTop])),
+      from = all.length - offers
+    for (const [no, b] of buds)
+      if (!all.some(o => o.no === no)) {
+        b.el.remove()
+        buds.delete(no)
+      }
+    let last = null
+    const put = e => {
+      if ((last ? last.nextSibling : vine.firstChild) !== e) vine.insertBefore(e, last ? last.nextSibling : vine.firstChild)
+      last = e
+    }
+    all.forEach((o, i) => {
+      const n = i - from,
+        key = JSON.stringify([
+          kindOf(o),
+          o.state,
+          o.tote,
+          o.flash,
+          o.car?.who,
+          o.car?.bay,
+          o.car?.mood,
+          n >= 0 && n,
+          o.lines.map(l => l.state),
+        ]),
+        old = buds.get(o.no)
+      if (old?.key !== key) {
+        const b = {...bud(o, i, n >= 0 ? n : null), key}
+        old?.el.replaceWith(b.el)
+        buds.set(o.no, b)
+        if (!old && !arrive) {
+          b.el.classList.add('fresh')
+          setTimeout(() => b.el.classList.remove('fresh'), GLOW)
+        }
+      }
+      if (n === 0) put(title)
+      put(buds.get(o.no).el)
+    })
+    if (!offers) title.remove()
+    vine.classList.toggle('new', arrive)
+    if (arrive || calm()) return
+    for (const [no, top] of was) {
+      const e = buds.get(no)?.el,
+        d = e && top - e.offsetTop
+      if (d) e.animate([{transform: `translateY(${d}px)`}, {transform: 'none'}], {duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)'})
+    }
   }
   function choose(no) {
     if (chosen === no) return
@@ -103,16 +167,17 @@ export function createOrdersPage(ask) {
             make('div', 'land', l.landName),
             make('div', 'thing', l.name + (l.qty > 1 ? ` × ${l.qty}` : '')),
             make('div', 'tags', [
-              make('span', 'size', l.size),
-              TEMP[l.temp] && {html: `<span class="temp ${l.temp}">${icon(TEMP[l.temp][0])}${TEMP[l.temp][1]}</span>`},
-              !offered && make('span', l.believed ? 'dw-dim' : 'none', l.believed ? `${l.believed} there, I think` : 'None there, I think'),
+              make('span', 'dw-dim', BOX[l.size]),
+              !offered && l.believed > 0 && make('span', 'dw-dim', `${l.believed} there, I think`),
+              !offered && !l.believed && badge('None there, I think', 'alarm'),
+              TEMP[l.temp] && badge(TEMP[l.temp][1], 'frost', TEMP[l.temp][0]),
             ]),
           ]),
         ],
         {
           tag: offered ? 'div' : 'button',
           shape: ['drop', 'pane', 'pod'][i % 3],
-          cls: `o-line ${l.now && !offered ? 'now' : ''}`,
+          cls: `o-line ${l.now && !offered ? 'now t-sap' : ''}`,
           flat: !l.now,
         },
       )
@@ -127,7 +192,7 @@ export function createOrdersPage(ask) {
       page.read(view)
     })
     if (more !== id) return e
-    const say = (label, i, name) => button({label, icon: i, press: act(name, {no: o.no, key: l.key})})
+    const say = (label, i, name) => button({label, icon: i, small: true, press: act(name, {no: o.no, key: l.key})})
     return [
       e,
       make('div', 'o-more', [
@@ -187,13 +252,16 @@ export function createOrdersPage(ask) {
         make(
           'div',
           'o-past',
-          past.map(l =>
-            make('span', `gone ${l.state}`, [
-              toy(l.key),
-              {html: icon(l.state === 'got' ? 'check' : 'cross')},
-              make('small', '', DONE[l.state]),
-            ]),
-          ),
+          Object.keys(DONE)
+            .map(k => [k, past.filter(l => l.state === k)])
+            .filter(([, l]) => l.length)
+            .map(([k, l]) =>
+              make('span', `gone ${k}`, [
+                {html: icon(k === 'got' ? 'check' : 'cross')},
+                make('small', '', DONE[k]),
+                ...l.map(l => toy(l.key)),
+              ]),
+            ),
         ),
     ].filter(Boolean)
   }
@@ -224,7 +292,8 @@ export function createOrdersPage(ask) {
     /** The page is shown: the pods arrive again. */
     opened() {
       rows = body = ''
-      vine.style.setProperty('--gap', STAGGER + 's')
+      buds.clear()
+      vine.replaceChildren()
     },
     read(v) {
       view = v
@@ -244,24 +313,14 @@ export function createOrdersPage(ask) {
             ),
           )
       if (list !== rows || now !== body) {
-        if (list !== rows) {
-          const nOffer = all.length - v.offers.length
-          clocks.clear()
-          vine.classList.toggle('new', !rows)
-          vine.replaceChildren(...all.map((o, i) => bud(o, i, i >= nOffer ? i - nOffer : null)))
+        if (list !== rows) hang(all, v.offers.length)
+        for (const [no, b] of buds) {
+          b.el.classList.toggle('open', no === chosen)
+          b.el.classList.toggle('dw-chosen', no === chosen)
         }
-        for (const b of vine.children) b.classList.toggle('open', b.dataset.id === 'o' + chosen)
         if (now !== body) {
           sheet.replaceChildren(
-            ...(o
-              ? inside(o, v)
-              : [
-                  make('div', 'o-none', [
-                    idle(),
-                    make('h2', '', 'Nobody wants anything'),
-                    make('p', 'dw-dim', 'Enjoy it. It never lasts.'),
-                  ]),
-                ]),
+            ...(o ? inside(o, v) : [nothing({art: idle(), title: 'Nobody wants anything', line: 'Enjoy it. It never lasts.'})]),
           )
           el.classList.toggle('no-orders', !o)
           const n = o ? o.lines.filter(l => l.state === 'open').length : 0
@@ -278,12 +337,11 @@ export function createOrdersPage(ask) {
       }
       const line = way?.el.isConnected && wayTo(all.find(o => o.no === chosen))
       if (line) way.read(line)
-      for (const [n, no] of clocks) {
-        const o = all.find(o => o.no === no)
-        if (!o) continue
-        const s = secondsOf(o)
+      for (const o of all) {
+        const n = buds.get(o.no).clock,
+          s = secondsOf(o)
         n.dw.set(mmss(s))
-        n.classList.toggle('soon', s < 60)
+        n.classList.toggle('soon', s < 60 && s >= 25)
         n.classList.toggle('late', s < 25)
       }
     },

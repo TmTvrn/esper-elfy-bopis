@@ -15,8 +15,8 @@ export function createParkMap({park, ctx, plan, views, levels, signs, shore, whe
   map.innerHTML = `<div class="head"><h2>Park map</h2><div role="tablist" aria-label="Floors">${FLOORS.filter(l => l in Y)
     .map(l => `<button role="tab" data-level="${l}">${escapeHtml(levels[l])}</button>`)
     .join('')}<button role="tab" data-level="out">Outside</button></div>
- <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="x" data-close aria-label="Close map">×</button></div>
- <div class="jobs" hidden></div><div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="legend"></div>`
+ <div class="zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="1" aria-label="Zoom in">+</button></div></div>
+ <div class="jobs" hidden></div><div class="sheet" tabindex="0" aria-label="Map. Choose a room, land or stop to go there."></div><div class="foot"><button class="back" data-close>Back</button><div class="legend"></div></div>`
   const sheet = map.querySelector('.sheet'),
     jobs = map.querySelector('.jobs')
   let tab = '0',

@@ -23,6 +23,7 @@ export const kitCss = () => `
 ${scaleVars()}
 --sink:calc(1*var(--u)); /* light pools at the bottom of the glass, so words look centered when they sit this much higher */
 --inset:var(--s-20); /* where the words of every row begin and end, so that a list has one edge */
+--veil:color-mix(in srgb,var(--deep) 42%,transparent); /* what lies behind a page steps back */
 --touch:44px;
 --between:max(8px,var(--s-8)); /* two things a finger must tell apart */
 --off:max(12px,var(--s-12));--off-side:max(16px,var(--s-16)); /* a page of glass and the edge of the window */

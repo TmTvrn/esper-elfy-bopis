@@ -1,24 +1,40 @@
 // The playfield of Moon Marbles, painted on a canvas in the cabinet's own colors.
-import {badge, addCss} from '../../wrist/kit.mjs'
+import {numeral, addCss} from '../../wrist/kit.mjs'
 import {FIELD, CUPS, LIPS} from '../moon-marbles.mjs'
-import {createGlass, words as write, make} from './glass.mjs'
+import {createGlass, make} from './glass.mjs'
 
-const S = 4 // canvas dots for one unit of the field
+const S = 8 // canvas dots for one unit of the field
 const CSS = `
-.pl-marbles canvas{display:block;width:min(calc(380*var(--u)),44vh);min-width:230px;height:auto;border-radius:18px;touch-action:none;
-  box-shadow:0 0 0 2px var(--rim-b),0 4px 14px #0b244055}
-.pl-marbles .top{display:flex;gap:calc(12*var(--u));align-items:center}
-.pl-marbles small{max-width:calc(390*var(--u));text-align:center}
+.pl-marbles .pl-plate{flex-direction:row;align-items:stretch;gap:var(--s-24);padding:var(--s-24) var(--s-32) var(--s-24) var(--s-24)}
+.pl-marbles canvas{display:block;height:min(calc(100dvh - 112*var(--u)),calc(620*var(--u)));width:auto;aspect-ratio:${FIELD.w}/${FIELD.h};border-radius:calc(24*var(--u));touch-action:none;box-shadow:0 0 0 2px var(--rim-b)}
+.pl-marbles .side{width:calc(236*var(--u));display:flex;flex-direction:column;gap:var(--s-8);text-align:left;padding-top:var(--s-12)}
+.pl-marbles .fact{color:var(--dim)}
+.pl-marbles .big{justify-content:flex-start;color:var(--ink)}
+.pl-marbles .left{display:flex;gap:var(--s-8);margin-top:var(--s-6)}
+.pl-marbles .left i{width:calc(24*var(--u));height:calc(24*var(--u));border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 24%,var(--frost));box-shadow:0 0 0 1.5px var(--rim-b)}
+.pl-marbles .left i.gone{background:var(--well);opacity:.6}
+.pl-marbles .side p:last-of-type{margin-top:auto;text-wrap:pretty}
+.pl-marbles .side .dw-button{margin-top:var(--s-8)}
+@media (max-height:500px){.pl-marbles .side{width:calc(212*var(--t));padding-top:0}.pl-marbles h2{font:var(--f-label)}.pl-marbles .fact{display:flex;justify-content:space-between;align-items:center}.pl-marbles .left{margin:0}.pl-marbles .big .dw-num{font:var(--f-hero)}}
+@media (max-aspect-ratio:4/5){.pl-marbles .pl-plate{flex-direction:column;padding:var(--s-24)}.pl-marbles canvas{height:auto;width:min(80vw,56dvh)}.pl-marbles .side{width:auto}}
 `
 
 export function createMarblesScreen(on) {
-  addCss('pl-marbles-css', CSS)
   const canvas = Object.assign(make('canvas'), {width: FIELD.w * S, height: FIELD.h * S}),
-    score = make('span'),
-    left = make('span'),
-    hint = make('small'),
-    top = make('div', 'top', [badge([score], 'sap'), make('h3', '', 'Moon Marbles'), badge([left], 'frost')]),
-    glass = createGlass({where: 'mid', inside: [top, canvas, hint], word: 'Drop', key: 'E', press: () => on('press')})
+    score = numeral('0'),
+    beads = Array.from({length: FIELD.marbles}, () => make('i')),
+    left = make('div', 'left', beads),
+    hint = make('p', 'dw-dim', 'Drop when the chute is where you want it. Light all three stars to double up.'),
+    glass = createGlass({
+      where: 'mid',
+      field: canvas,
+      inside: [make('h2', '', 'Moon Marbles'), make('div', 'fact', ['Score', make('div', 'big', score)]), make('div', 'fact', ['Marbles', left]), hint],
+      word: 'Drop',
+      key: 'E',
+      press: () => on('press'),
+    })
+  addCss('pl-marbles-css', CSS)
+  left.setAttribute('role', 'img')
   glass.root.classList.add('pl-marbles')
   const x = canvas.getContext('2d'),
     sparks = [],
@@ -40,7 +56,7 @@ export function createMarblesScreen(on) {
   }
   const text = (t, cx, cy, size, c) => {
     x.fillStyle = c
-    x.font = `900 ${size * S}px system-ui`
+    x.font = `600 ${size * S}px Fredoka,system-ui`
     x.textAlign = 'center'
     x.textBaseline = 'middle'
     x.fillText(t, cx * S, cy * S)
@@ -70,7 +86,7 @@ export function createMarblesScreen(on) {
         x.beginPath()
         x.roundRect((a + 0.6) * S, (FIELD.h - 12) * S, (w - 1.2) * S, 14 * S, 3 * S)
         x.fill()
-        text(String(points), a + w / 2, FIELD.h - 6, points >= 100 ? 3.6 : 4.4, lit ? '#142039' : '#fff8e8')
+        text(String(points), a + w / 2, FIELD.h - 6, points >= 100 ? 4.4 : 5.6, lit ? '#142039' : '#fff8e8')
       })
       for (const lip of LIPS.slice(1, -1)) dot(lip, FIELD.h - 12, 0.9, '#ffd45a')
       game.pegs.forEach((p, i) => {
@@ -113,9 +129,13 @@ export function createMarblesScreen(on) {
       }
       while (sparks[0]?.age > 0.5) sparks.shift()
       while (words[0]?.age > 0.9) words.shift()
-      write(score, `Score ${game.score}`)
-      write(left, `Marbles ${game.left}`)
-      write(hint, game.done ? '' : 'Drop when the chute is where you want it. Light all three stars to double up.')
+      score.dw.set(game.score)
+      if (left.dataset.n !== String(game.left)) {
+        left.dataset.n = game.left
+        left.setAttribute('aria-label', `${game.left} left`)
+        beads.forEach((b, i) => b.classList.toggle('gone', i >= game.left))
+      }
+      hint.style.visibility = game.done ? 'hidden' : ''
       glass.button({word: 'Drop', key: keys.use, hidden: game.done})
     },
     remove: glass.remove,
