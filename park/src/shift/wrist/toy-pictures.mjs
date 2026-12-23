@@ -9,7 +9,8 @@ let maker = null,
 
 /** hold(key): a mesh of a pack with its feet on 0, or null (ctx.stock.hold). The pictures are taken one at a time, between frames. */
 export function picturesFrom({renderer, hold}) {
-  maker = {renderer, hold, ...studio()}
+  // One studio for the whole visit: a new one each day would never be freed.
+  maker = maker?.renderer === renderer ? {...maker, hold} : {renderer, hold, ...studio()}
   work()
 }
 /** Calls done(url) now or later; url is '' if no picture can be made. */
