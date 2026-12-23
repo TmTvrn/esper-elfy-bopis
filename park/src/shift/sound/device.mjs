@@ -164,9 +164,9 @@ export function createSound({haptics = createHaptics()} = {}) {
     unlock,
     play,
     hold,
-    /** A mood over whatever the day plays ('menu', 'office', null for silence); undefined hands it back. */
+    /** A mood over whatever the day plays ('menu', 'office'); null hands it back. */
     mood(name) {
-      forced = name
+      forced = name ?? undefined
     },
     /** What the day says should be playing: a mood, and {tension, lift}. */
     scene(name, options = {}) {

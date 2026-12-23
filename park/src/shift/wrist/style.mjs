@@ -32,7 +32,7 @@ color:var(--ink);font:500 calc(15*var(--t))/1.35 system-ui,sans-serif;-webkit-us
 .dw-skin.flat .rim{stroke-width:1.2;stroke-opacity:.8}
 
 .dw-icon{width:1.5em;height:1.5em;flex:none;overflow:visible;vertical-align:-.36em}
-.dw-icon .b{fill:currentColor;fill-opacity:.24}.dw-icon .l{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.dw-icon circle{fill:var(--spark,var(--sap));stroke:currentColor;stroke-width:.9}
+.dw-icon .b{fill:currentColor;fill-opacity:.42}.dw-icon .l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dw-icon circle{fill:var(--spark,var(--sap));stroke:currentColor;stroke-width:.9}
 .dw-tote{width:2em;height:2em;flex:none;overflow:visible}.dw-tote text{font:700 10px Fredoka,system-ui;text-anchor:middle;fill:#1c1430}
 
 .dew :where(button){all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:relative;color:var(--ink);min-height:0;background:none;border:0}

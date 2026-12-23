@@ -33,6 +33,8 @@ export function createTrainingPart(kit) {
     settings = kit.settings, // one live object for the whole visit; a relaxed day's line on the floor is the rules' own
     standing = kit.eyeHeight || STANDING
   input.use(settings)
+  // No camera motion is reduced motion for every part, and this one is made first.
+  kit.still ||= settings.motion === 'none'
   kit.eyeHeight = settings.seated ? Math.min(1.05, standing) : standing
   let day = null,
     card = null,
@@ -67,11 +69,6 @@ export function createTrainingPart(kit) {
     card?.refresh()
   }
   function action(a) {
-    if (pause.open) {
-      if (a !== 'pause') return false
-      pause.carryOn()
-      return true
-    }
     if (TO_DAY.has(a)) day.act(a)
     return false
   }
@@ -105,10 +102,9 @@ export function createTrainingPart(kit) {
       lessons = createLessons({learned: monday ? readLearned() : LESSONS.map(l => l.id), keep: keepLearned, show: card.show})
       observer = createObserver()
       pause = createPauseScreen({
-        hud: kit.hud,
         input,
         settings,
-        still: kit.still,
+        action: kit.action,
         changed,
         lessons: () => (lessons.finished ? null : lessons),
       })

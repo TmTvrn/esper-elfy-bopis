@@ -14,6 +14,7 @@ import {createBoardView} from './view/boards.mjs'
 export function createWaysPart(kit) {
   let lines = null,
     lineView = null,
+    found = null,
     open = [], // what changed the day's floor, to be put back
     seen = [] // what draws: {frame(day, dt, now), event?, dispose()}
   const shown = new Set()
@@ -26,9 +27,10 @@ export function createWaysPart(kit) {
     const glow = createLineGlow(kit.scene, world, lines, {still: kit.still})
     const tube = openTube(day, lines),
       dock = openDock(day, lines),
-      found = openDiscoveries(day, lines),
+      boards = openDiscoveries(day, lines),
       locks = lockDoors(world, day.keys)
     lockedSpots(day, locks.locked)
+    found = boards
     open = [tube, dock, found, locks].filter(Boolean)
     seen = [
       lineView,
@@ -64,7 +66,7 @@ export function createWaysPart(kit) {
     for (const o of open.reverse()) o.close?.()
     seen = []
     open = []
-    lines = lineView = null
+    lines = lineView = found = null
   }
-  return {name: 'ways', begin, frame, event, end, lines: () => lines}
+  return {name: 'ways', begin, frame, event, end, lines: () => lines, found: () => found}
 }

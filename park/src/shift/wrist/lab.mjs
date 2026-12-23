@@ -9,6 +9,7 @@ import {fakeView} from './fake-day.mjs'
 import {createGlance} from './glance.mjs'
 import {createCuff} from './cuff.mjs'
 import {createHome} from './home/home.mjs'
+import {openCatalog} from './catalog.mjs'
 import {openResult} from './result.mjs'
 import {openSettings} from './settings-screen.mjs'
 import {everyFrame} from './motion.mjs'
@@ -85,6 +86,11 @@ window.lab = {
     shown.push(() => h.close())
     window.lab.now = h
   },
+  catalog(hour = 11) {
+    clean()
+    const s = openCatalog({hour})
+    shown.push(() => s.close())
+  },
   settings(hour = 11) {
     clean()
     const s = openSettings({hour})
@@ -106,6 +112,11 @@ window.lab = {
         bill: 41,
         spree: 23.5,
         metres: 4120,
+        moments: [
+          {clock: '9:12', text: 'Hesper’s order, from your cuff to the shelf in 74 seconds'},
+          {clock: '13:40', text: 'You met a pyramid of tins at full speed'},
+          {clock: '17:05', text: 'Little Onk drew a picture of you. The cart is very good'},
+        ],
         gifts: [{name: 'a shell that hums'}],
         cleared: score > 80,
         earned: {kind: 'key', name: 'the key to the Underway'},
