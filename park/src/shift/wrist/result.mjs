@@ -1,27 +1,51 @@
-// After a day: the creature waits for the number with you, the number rolls up, and then the facts come one by one, good ones first.
-import {openScreen, make, pane, pod, button, createFace, numeral, icon, badge, voice, addCss, calm, everyFrame} from './kit.mjs'
+// After a day: the creature waits for the number with you, the number rolls up, and what the day means stands beside it at once.
+// Then whatever has a consequence, the facts, the moments and the gifts. All of it is there after two seconds; any key or tap ends the wait.
+import {openScreen, make, pane, pod, button, createFace, numeral, meter, icon, badge, voice, addCss, calm, everyFrame, showMore} from './kit.mjs'
 import {gift} from '../guests/gifts.mjs'
 
+const FAIL = 50, // the rule of the week (day-plan.mjs): under this a write-up, over GREAT one is torn up
+  GREAT = 80
 const css = `
-.dw-result{display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 34% 40%,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--deep) 74%,transparent) 78%)}
-.dw-result .sheet{width:min(calc(1010*var(--u)),100%);display:grid;grid-template-columns:calc(330*var(--u)) 1fr;gap:calc(10*var(--u)) calc(34*var(--u));padding:calc(28*var(--u)) calc(36*var(--u)) calc(26*var(--u));animation:dwin var(--open) both}
-.dw-result .left{text-align:center;display:grid;align-content:start;justify-items:center;gap:calc(4*var(--u))}
-.dw-result .left .dw-face{width:calc(230*var(--u));height:calc(230*var(--u));filter:drop-shadow(0 calc(8*var(--u)) calc(9*var(--u)) color-mix(in srgb,var(--deep) 40%,transparent))}
-.dw-result .big{font-size:calc(78*var(--t));line-height:1}.dw-result .big+small{font-size:calc(15*var(--t))}
-.dw-result .dw-actions{grid-column:2;margin-top:0}.dw-result h1{margin-bottom:calc(4*var(--u))}.dw-result .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(26*var(--u));margin:calc(14*var(--u)) 0 calc(10*var(--u))}
-.dw-result .moments{display:grid;gap:calc(9*var(--u));margin-top:calc(12*var(--u))}.dw-result .moment{display:flex;align-items:center;gap:calc(14*var(--u));padding:calc(10*var(--u)) calc(20*var(--u)) calc(11*var(--u)) calc(15*var(--u));font:600 calc(17*var(--t))/1.25 Fredoka,system-ui;animation:dwin var(--pop) both;animation-delay:calc(var(--i)*380ms + 1.5s)}.dw-result .moment .dw-num{font-size:calc(17*var(--t));color:var(--dim);min-width:2.7em}.dw-result .moment:nth-child(2){margin-left:calc(22*var(--u))}.dw-result .moment:nth-child(3){margin-left:calc(8*var(--u))}
-.dw-result .fact{display:flex;align-items:center;gap:calc(12*var(--u));padding:calc(7*var(--u)) calc(4*var(--u));border-bottom:1.5px solid color-mix(in srgb,var(--rim-b) 38%,transparent);animation:dwin var(--pop) both;animation-delay:calc(var(--i)*110ms + 2.7s)}
-.dw-result .fact span{flex:1}.dw-result .fact b{font-size:calc(19*var(--t))}
-.dw-result .notes{display:grid;gap:calc(7*var(--u))}.dw-result .notes>div{display:flex;gap:calc(10*var(--u));align-items:center;animation:dwin var(--pop) both;animation-delay:calc(var(--i)*110ms + 2.7s)}
-.dw-result .slip{--a:#ffe9e2;--b:#ffc2b2;--c:#ff9480;--rim-b:#c23a2b;--ink:#470b05;--dim:#7a2115;--deep:#5e0f0a;padding:calc(10*var(--u)) calc(18*var(--u))}
-.dw-result .tide{position:absolute;inset:0;overflow:hidden;pointer-events:none}.dw-result .tide i{position:absolute;bottom:-60px;width:calc(var(--s)*var(--u));height:calc(var(--s)*var(--u));border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,#fff0 16%),radial-gradient(circle,#fff0 58%,#ffffff9c 70%,#ffffff30);animation:rise var(--d) linear var(--w) infinite}
+.dw-result{display:grid;place-items:center;padding:var(--s-16);background:radial-gradient(circle at 34% 40%,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--deep) 74%,transparent) 78%)}
+.dw-result .sheet{width:min(calc(1010*var(--u)),100%);max-height:calc(100dvh - 2*var(--s-16));display:grid;grid-template:minmax(0,1fr) auto/calc(270*var(--u)) minmax(0,1fr);gap:var(--s-24) var(--s-48);padding:var(--s-32) var(--s-40);animation:dwin var(--open) both}
+.dw-result .left{grid-row:1/3;display:grid;align-content:center;justify-items:center;gap:var(--s-8);text-align:center}
+.dw-result .left .dw-face{width:calc(190*var(--u));height:calc(190*var(--u));filter:drop-shadow(0 calc(8*var(--u)) calc(9*var(--u)) color-mix(in srgb,var(--deep) 40%,transparent))}
+.dw-result .count{font:var(--f-giant)}.dw-result .what{font:var(--f-label);color:var(--dim)}
+.dw-result .gauge{width:calc(230*var(--u));margin-top:var(--s-8);position:relative}
+.dw-result .gauge .ends{position:relative;height:1.35em;font:var(--f-key);color:var(--dim)}
+.dw-result .gauge .ends i{position:absolute;left:calc(var(--at)*1%);translate:-50%;font-style:normal;padding-top:var(--s-4)}
+.dw-result .gauge .ends i:before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:calc(18*var(--u));translate:-50%;background:var(--ink)}
+.dw-result .rule{font:var(--f-note);color:var(--dim)}.dw-result .rule span{display:block}
+.dw-result .left .dw-badge{margin-top:var(--s-8)}
+/* The glass of a slip reaches out by --inset, so its words begin on the same line as all the others. */
+.dw-result .right{display:grid;align-content:start;gap:var(--s-24);margin:0 calc(-1*var(--inset));padding:0 var(--inset)}
+.dw-result .head{display:grid;gap:var(--s-2)}.dw-result .day{font:var(--f-body);color:var(--dim)}
+.dw-result .slip{display:flex;align-items:center;gap:var(--s-12);margin:calc(-1*var(--s-8)) calc(-1*var(--inset)) 0;padding:var(--s-12) var(--inset) calc(var(--s-12) + var(--sink))}
+.dw-result .slip>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-16)}.dw-result .slip p{font:var(--f-body)}.dw-result h1{text-wrap:balance}
+.dw-result .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(225*var(--t))),1fr));gap:0 var(--s-32)}
+.dw-result .fact,.dw-result .moment,.dw-result .gifts>div{display:flex;align-items:center;gap:var(--s-12)}
+.dw-result .fact{padding:var(--s-6) 0;border-bottom:1.5px solid color-mix(in srgb,var(--rim-b) 38%,transparent)}
+.dw-result .fact span{flex:1;color:var(--dim)}.dw-result .fact b{font:var(--f-label);font-variant-numeric:tabular-nums}
+.dw-result .dw-icon{width:calc(22*var(--t));height:calc(22*var(--t))}
+/* The moments hang on one stem, a bead for each. */
+.dw-result .moments,.dw-result .gifts{display:grid;gap:var(--s-8)}
+.dw-result .moment{position:relative;align-items:baseline;font:var(--f-label)}
+.dw-result .moment:before{content:"";flex:none;align-self:center;width:calc(22*var(--t));height:calc(14*var(--u));background:radial-gradient(circle closest-side,var(--b) 58%,var(--rim-b) 66% 94%,transparent)}
+.dw-result .moment:not(:last-child):after{content:"";position:absolute;left:calc(11*var(--t) - 1.5px);top:calc(50% + 7*var(--u));height:calc(100% + var(--s-8) - 14*var(--u));width:3px;background:color-mix(in srgb,var(--rim-b) 55%,transparent)}
+.dw-result .moment time{flex:none;width:2.8em;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.dw-result .gifts b{font:var(--f-label)}
+.dw-result .dw-actions{grid-column:2;margin-top:0}
+.dw-result .in{animation:dwin var(--pop) both;animation-delay:calc(var(--when)*1s)} /* own: --when is counted in the code */
+.dw-result .all .in{animation-delay:0s;animation-duration:.01s} /* own: at once */
+.dw-result .tide{position:absolute;inset:0;overflow:hidden;pointer-events:none}.dw-result .tide i{position:absolute;bottom:calc(-60*var(--u));width:calc(var(--s)*var(--u));height:calc(var(--s)*var(--u));border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,#fff0 16%),radial-gradient(circle,#fff0 58%,#ffffff9c 70%,#ffffff30);animation:rise var(--d) linear var(--w) both}
 @keyframes rise{to{transform:translateY(-115vh) translateX(30px)}}
-@media(max-height:520px){.dw-result .sheet{grid-template-columns:auto 1fr;padding:14px 20px}.dw-result{padding:6px}.dw-result .left .dw-face{width:96px;height:96px}.dw-result .fact{padding:3px 2px}.dw-result .big{font-size:44px}.dw-result h1{font-size:22px}.dw-result .facts{gap:0 18px;margin:4px 0}.dw-result .moments{gap:4px;margin-top:4px}.dw-result .moment{padding:4px 14px 5px;font-size:14px}.dw-result .sheet{grid-template-columns:150px 1fr;padding:12px 20px}.dw-result .notes{grid-template-columns:1fr 1fr;gap:2px 18px}.dw-result .notes b,.dw-result .fact b{font-size:15px}.dw-result .right{grid-row:1/3;grid-column:2;overflow-y:auto;max-height:calc(100dvh - 40px);scrollbar-width:thin}.dw-result .dw-actions{grid-column:1;flex-direction:column;align-items:stretch;gap:7px}.dw-result .dw-actions .dw-button{padding:8px 10px;font-size:14px}.dw-result .left .dw-badge{font-size:12px}}
+@media(max-height:520px){.dw-result{padding:var(--s-12)}.dw-result .sheet{width:min(780px,100%);max-height:calc(100dvh - 2*var(--s-12));grid-template-columns:calc(90px + 80px*var(--size)) minmax(0,1fr);gap:var(--s-20) var(--s-40);padding:var(--s-24) var(--s-32)}
+.dw-result .left{gap:var(--s-4)}.dw-result .left .dw-face{width:calc(140*var(--u));height:calc(140*var(--u))}.dw-result .count{font:var(--f-sign)}.dw-result .gauge{width:140px}.dw-result h1{font:var(--f-head)}.dw-result .right{gap:var(--s-20)}.dw-result .dw-button:not(.action) .dw-icon{display:none}}
 `
 const COUNT = 1.1 // seconds the number takes to roll up
 const say = s =>
   s.letGo
-    ? 'You have been let go. See you Monday.'
+    ? 'You have been let\u00a0go. See\u00a0you\u00a0Monday.'
     : s.score >= 90
       ? 'They will talk about today'
       : s.score >= 80
@@ -49,62 +73,78 @@ export function openResult(s, choices, {hour = 19.3} = {}) {
       s.spree != null && !s.relaxed ? ['spree', 'Earned for the spree', `+${s.spree} s`] : null,
     ].filter(Boolean),
     notes = [
-      s.earned && {html: `${icon(s.earned.kind === 'key' ? 'key' : 'gift')}<b>You earned ${s.earned.name || 'something'}</b>`},
-      ...(s.gifts || []).map(g => ({html: `${icon('gift')}<span></span>`, words: `A present: ${gift(g)?.name || 'something nice'}`})),
-      s.cleared && {html: `${icon('star')}<span>One write-up torn up. Well earned.</span>`},
+      s.earned && {icon: s.earned.kind === 'key' ? 'key' : 'gift', words: `You earned ${s.earned.name || 'something'}`, big: true},
+      ...(s.gifts || []).map(g => ({icon: 'gift', words: `A present: ${gift(g)?.name || 'something nice'}`})),
     ].filter(Boolean)
-  const moments = (s.moments || []).map((m, i) => {
-    const e = pod([numeral(m.clock), make('span', '', m.text)], {shape: i % 2 ? 'bean' : 'drop', cls: 'moment', flat: true})
-    e.style.setProperty('--i', i)
-    return e
-  })
-  let i = 0
-  const lines = facts.map(([ic, words, end]) => {
-    const e = make('div', 'fact', [{html: icon(ic)}, make('span', '', words), make('b', '', end)])
-    e.style.setProperty('--i', i++)
-    return e
-  })
-  const extra = notes.map(q => {
-    const e = make('div', '', {html: q.html})
-    if (q.words) e.querySelector('span').textContent = q.words
-    e.style.setProperty('--i', i++)
-    return e
-  })
-  const slip =
-    s.writeUp &&
-    pane(
-      [
-        make('h3', '', s.writeUp.name || 'A write-up'),
-        make('p', 'dw-dim', s.writeUp.why ? `${s.writeUp.why}. ` + (s.letGo ? '' : `${4 - s.writeUp.step} more and you are out.`) : ''),
-      ],
-      'slip',
+  /** What arrives, and when: seconds after the screen opens. */
+  const at = (e, when, i = 0) => (e.classList.add('in'), e.style.setProperty('--when', (when + i * 0.045).toFixed(3)), e)
+  const group = (cls, list) => list.length > 0 && make('div', cls, list)
+  const slips = [
+    s.writeUp && {
+      tone: s.letGo ? 't-alarm bold' : 't-alarm',
+      icon: 'alert',
+      title: s.writeUp.name || 'A write-up',
+      text: s.writeUp.why ? `${s.writeUp.why}. ` + (s.letGo ? '' : `${4 - s.writeUp.step} more and you are out.`) : '',
+    },
+    s.cleared && {tone: 't-good', icon: 'star', title: 'One write-up torn up', text: 'Well earned.'},
+  ]
+    .filter(Boolean)
+    .map(q =>
+      at(
+        pod([{html: icon(q.icon)}, make('div', '', [make('h3', '', q.title), q.text && make('p', 'dw-dim', q.text)])], {
+          shape: 'slab',
+          cls: 'slip ' + q.tone,
+        }),
+        0.7,
+      ),
     )
-  const buttons = choices.map((c, j) => button({tone: j ? 'plain' : 'action', ...c}))
-  const tide = make(
-    'div',
-    'tide',
-    Array.from({length: 14}, (_, j) => {
-      const b = make('i')
-      b.style.cssText = `left:${(j * 37) % 100}%;--s:${14 + ((j * 23) % 46)};--d:${9 + ((j * 7) % 11)}s;--w:${-((j * 5) % 13)}s`
-      return b
-    }),
+  const lines = facts.map(([ic, words, end], i) =>
+    at(make('div', 'fact', [{html: icon(ic)}, make('span', '', words), make('b', '', end)]), 0.95, i),
   )
+  const moments = (s.moments || []).map((m, i) => at(make('div', 'moment', [make('time', '', m.clock), make('span', '', m.text)]), 1.35, i * 2))
+  const gifts = notes.map((q, i) => at(make('div', '', [{html: icon(q.icon)}, make(q.big ? 'b' : 'span', '', q.words)]), 1.65, i))
+  const buttons = choices.map((c, j) => button({tone: j ? 'plain' : 'action', big: !j, ...c}))
+  // a good day lets bubbles go, once
+  const tide =
+    s.score >= 65 &&
+    !s.letGo &&
+    make(
+      'div',
+      'tide',
+      Array.from({length: 14}, (_, j) => {
+        const b = make('i')
+        b.style.cssText = `left:${(j * 37) % 100}%;--s:${14 + ((j * 23) % 46)};--d:${6 + ((j * 7) % 8)}s;--w:${1.3 + ((j * 5) % 13) * 0.2}s`
+        return b
+      }),
+    )
+  const gauge = meter({value: 0, label: 'Smile Score'})
+  const mark = v => {
+    const i = make('i', '', String(v))
+    i.style.setProperty('--at', v)
+    return i
+  }
   const sheet = pane(
     [
-      make('div', 'left', [
-        face.el,
-        make('div', 'big', n),
-        make('small', '', 'Smile Score'),
-        kept && badge(`Your best ${s.name}`, 'good', 'star'),
-      ]),
-      make('div', 'right', [
-        make('small', '', `${s.name || 'Today'}${s.relaxed ? ', relaxed' : ''}`),
-        make('h1', '', say(s)),
-        moments.length && make('div', 'moments', moments),
-        make('div', 'facts', lines),
-        make('div', 'notes', extra),
-        slip,
-      ]),
+      showMore(
+        make('div', 'left', [
+          face.el,
+          make('div', 'count', n),
+          make('div', 'what', 'Smile Score'),
+          make('div', 'gauge', [gauge, !s.relaxed && make('div', 'ends', [mark(FAIL), mark(GREAT)])]),
+          // the numbers have a consequence, so they say which
+          !s.relaxed && make('p', 'rule', [make('span', '', `Under ${FAIL} is a write\u2011up.`), ' ', make('span', '', `Over ${GREAT} tears one up.`)]),
+          kept && badge(`Your best ${s.name}`, 'good', 'star'),
+        ]),
+      ),
+      showMore(
+        make('div', 'right', [
+          make('div', 'head', [make('div', 'day', `${s.name || 'Today'}${s.relaxed ? ', relaxed' : ''}`), make('h1', '', say(s))]),
+          ...slips,
+          group('facts', lines),
+          group('moments', moments),
+          group('gifts', gifts),
+        ]),
+      ),
       make('div', 'dw-actions', buttons),
     ],
     'sheet',
@@ -113,6 +153,15 @@ export function openResult(s, choices, {hour = 19.3} = {}) {
   let t = 0,
     shown = 0,
     said = false
+  /** Any key, tap or pad button ends the count. A button that was meant still does what it says. */
+  const hurry = () => {
+    t = Math.max(t, 0.35 + COUNT)
+    sheet.classList.add('all')
+  }
+  const act = screen.focus.act
+  screen.focus.act = a => (hurry(), act(a))
+  addEventListener('keydown', hurry, true)
+  screen.el.addEventListener('pointerdown', hurry, true)
   const stop = everyFrame(dt => {
     t += dt
     const k = calm() ? 1 : Math.min(1, Math.max(0, t - 0.35) / COUNT),
@@ -120,11 +169,13 @@ export function openResult(s, choices, {hour = 19.3} = {}) {
     if (v !== shown) {
       if (Math.floor(v / 8) !== Math.floor(shown / 8)) voice('coin', {at: v / 100})
       n.dw.set((shown = v))
+      gauge.dw.set(v / 100, v > GREAT ? 'good' : '')
       face.set(v)
     }
     if (k === 1 && !said) {
       said = true
-      face.start(s.score >= 50 ? 'joy' : 'hurt')
+      if (s.score < FAIL && !s.relaxed) gauge.dw.set(s.score / 100, 'alarm')
+      face.start(s.score >= FAIL ? 'joy' : 'hurt')
       voice('stamp')
     }
     face.step(dt)
@@ -133,6 +184,7 @@ export function openResult(s, choices, {hour = 19.3} = {}) {
     ...screen,
     close() {
       stop()
+      removeEventListener('keydown', hurry, true)
       screen.close()
     },
   }
