@@ -11,7 +11,7 @@ const KX=1.1,PITCH=3.4,R0=4,TURNS=1.4,END=TURNS*tau,TAIL=.7,LAST=END+TAIL,MOUTH=
 
 const TIDES=[['#35c9c2','#a8f4e6'],['#a46be0','#dcbcff'],['#ff6f7f','#ffc2b4'],['#ffc832','#fff0a0']]
 
-export function spiral(){
+export function buildSpiralGarden(){
  hero('Spiral Garden','Site',b=>{
   const [cx,cz]=EYE
   const at=(t,o,y)=>{const r=R0+PITCH*t/tau+o+.75*Math.max(0,t-END)**2,a=MOUTH+LAST-t;return[cx+cos(a)*r*KX,y,cz+sin(a)*r]}
@@ -57,3 +57,4 @@ export function spiral(){
    b.box(.34,.42,.09,cx+cos(a+PI*.02)*2.33,.82,cz+sin(a+PI*.02)*2.33,{c:'#ff8f7a',ry:a+PI/2+PI*.02,bevel:.03})}
  },true)
 }
+export {buildSpiralGarden as spiral} // forward

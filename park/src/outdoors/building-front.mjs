@@ -222,7 +222,7 @@ function seed(b){
  })
 }
 
-export function palace(){
+export function buildBuildingFront(){
  hero('Summit · seed lantern','Facade',seed)
  hero('Great door · stone fan','Facade',fan)
  for(const s of[-1,1])hero('Great door · pier '+(s<0?'west':'east'),'Facade',b=>b.at(s*6.32,0,0,0,()=>pier(b,s)),true)
@@ -245,3 +245,4 @@ export function palace(){
  const hands=(name,len,w,turn)=>mover(name,'Facade',[X+.33,6.42,DOOR],b=>{b.slab([[-w,-.1],[w,-.1],[w*.6,len],[0,len+.06],[-w*.6,len]],.02,0,0,0,{c:INK});b.cyl(.05,.03,0,0,-.01,{c:GOLD,rx:PI/2,n:10})},(o,t)=>{const d=new Date(),s=t?d.getHours()*3600+d.getMinutes()*60+d.getSeconds():36480;o.rotation.set(0,EAST,0);o.rotateZ(-turn(s))})
  hands('Rail clock · hours',.3,.035,s=>s/43200*tau);hands('Rail clock · minutes',.47,.025,s=>s/3600*tau)
 }
+export {buildBuildingFront as palace} // forward

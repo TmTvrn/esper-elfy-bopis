@@ -8,7 +8,7 @@ import m15PetalNormUrl from '../../../assets/materials/drifting-terrace/m15-peta
 import m15SageBaseUrl from '../../../assets/materials/drifting-terrace/m15-sage-tile-256.webp?inline'
 
 export function cladTerraceTiles({XW,zc,add,gaps,flag,caps}){
- // M15 (#150) Drifting Terrace terracotta petal brick cladding (+1 draw call in landscape2).
+ // M15 Drifting Terrace terracotta petal brick cladding (+1 draw call in landscape2).
  // Unwraps the curved/stepped planter base strictly by cumulative physical arc length along U (zero end-stretching)
  // and physical height along V (TILE_H=0.814m -> 2 exact brick courses per 0.407m riser). The closed outer perimeter
  // join (U=0 === U=N) sits strictly at the rear Northwest corner (7.348, 52.044), 171.6 deg away from artPlazaTerrace
@@ -95,7 +95,7 @@ export function cladTerraceTiles({XW,zc,add,gaps,flag,caps}){
   petalMesh.name='Drifting Terrace · terracotta petal brick'
   add('landscape2',petalMesh)
 
-  // M15F (#158) Drifting Terrace sage planter tile companion field (+1 draw call in landscape2).
+  // M15F Drifting Terrace sage planter tile companion field (+1 draw call in landscape2).
   // Pairs receding satin-glazed vertical sage finger tiles (256px albedo-only, 8x2 power-of-2 col lock)
   // behind the M15 terracotta petal brick foreground: upper Tier 1 & Tier 2 curved risers (exact physical
   // arc length along U, TILE_W=0.36187m / TILE_H=0.407m -> 2 exact tile rows, zero end-stretching) plus

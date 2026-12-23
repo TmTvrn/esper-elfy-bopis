@@ -6,12 +6,12 @@ import loamlightBadge from '../../../assets/logos/loamlight-badge.png?inline'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 098-099, 103  PLANT SECTION in A4's open west half: Rootlight bloom bench, leaf-badge placeholder, frond spiral planter.
-//   polish2: bench centre (28.6, 40.2), spiral planter r 0.85 at (27.2, 40.2), badge pole at (28.6, 41.35) (were inside the lamp alcove).
+//   bench centre (28.6, 40.2), spiral planter r 0.85 at (27.2, 40.2), badge pole at (28.6, 41.35) (were inside the lamp alcove).
 //   Complements the garden seat's tall Rootlight glass case in the north bay (34.0, 50.5): that is one retail unit, this is
 //   a bed of blooms; and its Stillgrove brass inlay passes 0.85 m clear to the south (z <= 42.2).
 // ---------------------------------------------------------------------------------------------------------------------
 export function plants(){
- // polish2: the whole section moved out of the lamp alcove to the south side of the threshold corridor. Each piece is authored at its
+ // the whole section moved out of the lamp alcove to the south side of the threshold corridor. Each piece is authored at its
  // old spot and shifted: the spiral planter to (27.2, 40.2), the bench to (28.6, 40.2) and the badge pole to (28.6, 41.35).
  let DX=0,DZ=0
  const sh=p=>[p[0]+DX,p[1],p[2]+DZ]

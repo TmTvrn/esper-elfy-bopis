@@ -3,7 +3,7 @@ import {ctx} from '../core/scene-context.mjs'
 import {AMBER} from '../lands/orchard-trail/terrace-palette.mjs'
 
 export function buildPlatformEdges({put}){
- // 0. TRAIN PLATFORM EDGES (rotation 2, C13). The three station pads are tan and so are the car roofs and flanks, and nothing marks the
+ // 0. TRAIN PLATFORM EDGES. The three station pads are tan and so are the car roofs and flanks, and nothing marks the
  //    0.35 m step between pad and car, least of all at night. A dark safety band runs the whole track-side edge, with warm studs along it
  //    (lit, so the edge still reads in the dark). Pads and cars are untouched; the band sits 0.04 m proud of the pad inside its footprint.
  for(const [k,[x0,x1,z0,z1]] of Object.entries(ctx.D.platforms)){

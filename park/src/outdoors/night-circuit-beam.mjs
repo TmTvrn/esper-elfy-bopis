@@ -70,4 +70,5 @@ function reeds(){
     if(wet)b.ring(1.05,.05,0,.05,0,{...flat,n:16,m:3,c:'#ffffff'})})}
  },true)
 }
-export function line(){girder();reeds();piers()}
+export function buildNightCircuitBeam(){girder();reeds();piers()}
+export {buildNightCircuitBeam as line} // forward

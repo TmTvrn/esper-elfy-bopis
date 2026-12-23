@@ -77,4 +77,5 @@ function viaduct(){
    b.box(2.4,.7,L+.2,x,y,z,{ry,c:[c,l]});b.box(2.8,.25,L+.2,x,y+.45,z,{ry,c:l});b.box(1.7,p[1]+2,1.5,p[0],(p[1]-2)/2,p[2],{ry,c:[mix(c,'#4a3a80',.5),l]})
    b.bar(Array.from({length:9},(_,k)=>{const a=PI*k/8,t=(1-cos(a))/2;return[p[0]+(q[0]-p[0])*t,y-3.2+sin(a)*2.9,p[2]+(q[2]-p[2])*t]}),.42,{c,n:5,smooth:false});b.ball(.3,x,y+.9,z,{detail:0,c:'#ffd98a',glow:true})}})
 }
-export function hills(){islands();ridge();viaduct()}
+export function buildBayIslands(){islands();ridge();viaduct()}
+export {buildBayIslands as hills} // forward

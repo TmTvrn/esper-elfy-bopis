@@ -15,7 +15,7 @@ import {addScaled} from '../core/points.mjs'
 import {gold,honey,light,bronze,deep,teal,pearl,diff,up,seams} from './front-walk-palette.mjs'
 
 export function layFrontWalkPaving({tone,quad,site,tri,cutBox,shadowPos,shadowColor,rgb}){
- // A flush ceramic path running inside the arch (z in [-15, 0]); the outer promenade segment (z in [-36, -15]) uses L00 paving, border, and rail (#106).
+ // A flush ceramic path running inside the arch (z in [-15, 0]); the outer promenade segment (z in [-36, -15]) uses L00 paving, border, and rail.
  // The new plan carries the L00 paving all the way to the doors instead, through the geode of park/geode.mjs.
  const cut=!!ctx.P.streets
  if(!cut)for(let j=14;j<24;j++){
@@ -32,7 +32,7 @@ export function layFrontWalkPaving({tone,quad,site,tri,cutBox,shadowPos,shadowCo
    quad([-8,-.001,z-.018],[8,-.001,z-.018],[8,-.001,z+.018],[-8,-.001,z+.018],'#cf8668','#d89274','#d89274','#cf8668')
  }
  {
-   // L01 (#106): Outer arrival promenade segment (planZ in [-36, -15], 21 m long) in direct Three.js world coordinates (worldZ = -planZ, scale = +1).
+   // L01: Outer arrival promenade segment (planZ in [-36, -15], 21 m long) in direct Three.js world coordinates (worldZ = -planZ, scale = +1).
    const loader=new T.TextureLoader()
    const l00Tex=(url,srgb,wrapT)=>{
      const t=loader.load(url,requestRedraw)

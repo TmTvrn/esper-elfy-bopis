@@ -7,8 +7,8 @@ import m06CeramicRoughUrl from '../../../assets/materials/dirt-angel-pit/m06-pit
 import m06CeramicNormUrl from '../../../assets/materials/dirt-angel-pit/m06-pit-ceramic-normal-gl-256.png?inline'
 import m06ScuffDecalUrl from '../../../assets/materials/dirt-angel-pit/m06-pit-scuff-decal-256.webp?inline'
 
-// ===== R1 · Dirt Angel (Studio #133 rework, Vehicles #13-15) ======================================================================
-// Rework: alien girl rider on a hover dirt bike, VEYR-style pads in place of the Earth wheels and skis, the original logo (#15)
+// ===== R1 · Dirt Angel (rework, ) ======================================================================
+// Rework: alien girl rider on a hover dirt bike, VEYR-style pads in place of the Earth wheels and skis, the original logo
 // on a backdrop and on the plinth. The silhouette cues of #13 stay: long low seat, pink fender, number plate 14, checker band,
 // pink and chrome, a clear canopy.
 // Near side-on hero (nose to screen left, a little toward the guest) so the motorcycle profile reads.

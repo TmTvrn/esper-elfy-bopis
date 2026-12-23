@@ -2,7 +2,7 @@
 import {FY,STONE,BRASS,PI} from './terrace-palette.mjs'
 
 export function buildSeedDutyNursery({shade,put,loft,gold,sun,terraPot,line,beam,sign,bean,gem,green,glow}){
- // 4. SEED DUTY (#139): a nursery table in front of the lowest terrace. A shield-shaped green sign with a brass sprout roundel and
+ // 4. SEED DUTY: a nursery table in front of the lowest terrace. A shield-shaped green sign with a brass sprout roundel and
  //    a red "Seed duty" ribbon; terracotta pots with colorful alien seedlings; stacked spare pots; painted floor contact shadow;
  //    and a faceted Pod Guard seed sprite on the run (merged into grove to save 4 tube draw calls).
  //    The armoured Pod Guard himself stands in the A4 north bay (art-garden.mjs); this piece carries the rest of the scene.

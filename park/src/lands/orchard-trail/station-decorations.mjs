@@ -3,7 +3,7 @@ import {sin} from '../../core/scene-context.mjs'
 import * as T from 'three'
 
 export function decorateStation({quad,gem,box,rod,brass,postX,line,orb,pos,rgb,site,tpos,trgb}){
- // ---- C3 PASS: PLUM ENAMEL CAR SKIN, LUGGAGE, SPARKLES & LANTERN SWAGS ----
+ // ---- PLUM ENAMEL CAR SKIN, LUGGAGE, SPARKLES & LANTERN SWAGS ----
  // Glossy plum enamel panels laid just proud of the buttercream wall between the doors, with a gold pinstripe and a teal glint.
  {
    const zf=58.322

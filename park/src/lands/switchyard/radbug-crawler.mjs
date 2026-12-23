@@ -8,7 +8,7 @@ import m05TrimBaseUrl from '../../../assets/materials/crawler-canyon/m05-tread-t
 import m05TrimNormUrl from '../../../assets/materials/crawler-canyon/m05-tread-trim-normal-gl-256x64.png?inline'
 import radbugMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__radbug-remote-runner/mark.webp?inline'
 
-// ===== R2 · Radbug articulated rock crawler (Vehicles #6) ===============================================================================
+// ===== R2 · Radbug articulated rock crawler ===============================================================================
 // Ride-in interpretation of the approved #6 buggy on the existing rock terrace.
 export function radbug(g){
  const BL='#2349e8', LIME='#b8ff2a', OR='#ff8a1c', RED='#e8212a'

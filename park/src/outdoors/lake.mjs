@@ -276,4 +276,5 @@ function landing(){
   edge(X0-.13,-36.4,X0-.13,Z1);edge(X0,Z1+.13,X1,Z1+.13);edge(X1+.13,Z0,X1+.13,-32.4);edge(X1+.13,-29,X1+.13,Z1)
  },true)
 }
-export function lake(){comforts();landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}
+export function buildLake(){comforts();landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}
+export {buildLake as lake} // forward

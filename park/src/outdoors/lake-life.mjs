@@ -6,7 +6,7 @@ import {crowd} from '../people/travellers.mjs'
 import {lawn,WALK} from './shore.mjs'
 import {randomAt2} from '../core/random.mjs'
 
-const G=OUT.gold,PLUM='#432a66',CREAM='#ffeecf',CORAL='#ff7a70',ICE='#8ff6fa',WARM='#ffd98a',MINT='#57e0c0'
+const G=OUT.gold,PLUM='#432a66',CREAM='#ffeecf',CORAL='#ff7a70',ICE='#8ff6fa',WARM='#ffd98a'
 
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)}
 const two=(b,p,q,r,o)=>{b.tri(p,q,r,o);b.tri(r,q,p,o)}
@@ -87,4 +87,5 @@ function along(){
  for(const [n,k,o,a] of [['map_tide',.02,-2.0,EAST],['water_tide',.55,-2.1,EAST],['buoypost_out',.17,1.75,EAST],['buoypost_out',.72,1.75,EAST]]){const [x,y,z]=step(k,o);place(n,'out',x,y,z,a)}
  place('map_tide','out',6.0,.16,-90.6,EAST);place('buoypost_out','out',40.6,lawn(40.6,-30.6),-30.6,SOUTH);place('water_tide','out',38.9,lawn(38.9,-23.2)-.02,-23.2,EAST)
 }
-export function lakelife(){murmur();bobbins();lanterns();along()}
+export function buildLakeLife(){murmur();bobbins();lanterns();along()}
+export {buildLakeLife as lakelife} // forward

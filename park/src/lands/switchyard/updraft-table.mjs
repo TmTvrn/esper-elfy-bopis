@@ -17,7 +17,7 @@ export function updraft(f,g){
  }
  for(const [r,y] of prof)K('band',0,y,0,r,r,r,'#b6e4f8',false,PI/2)
  K('spire',0,.62,0,.14,.64,.14,'#b6ff9a',true,PI)
- // floating pieces inside (Studio #145: explore floating pieces): three knots of interlocked rings at different heights
+ // floating pieces inside (explore floating pieces): three knots of interlocked rings at different heights
  for(const [x,y,z,col] of [[.14,.86,.05,'#e0409a'],[-.15,.66,.12,'#25b8c8'],[.05,.46,-.14,'#f2b630']]){
   ringOf(f,x,y,z,.13,12,col,0,0,.04);ringOf(f,x,y,z,.13,12,col,PI/2.3,.6,.04)
  }

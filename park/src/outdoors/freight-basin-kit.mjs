@@ -99,7 +99,7 @@ export function sculptTube(pts,rfn,cfn,seg=6,smooth=true,draw=tint){
    draw([p0,p1,p2,p3],[c0,c1,c2,c3])
  }
 }
-// Chunky spiral mooring rope coil seated flush on deck (0 extra draw calls).
+// Chunky spiral mooring rope coil seated flush on deck.
 export function ropeCoil(x,y,z,rOuter=.36,turns=3.5,rTube=.042,colA='#ffd469',colB='#c77c30'){
  shade(x,y+.006,z,rOuter+.06,rOuter+.06,'#322347')
  for(let layer=0;layer<2;layer++){
@@ -111,13 +111,13 @@ export function ropeCoil(x,y,z,rOuter=.36,turns=3.5,rTube=.042,colA='#ffd469',co
    sculptTube(pts,rTube,(s,k,ny)=>((Math.floor(s*turns*12)+k)%2)?(ny>0?colA:colB):(ny>0?'#ffea9e':'#a86424'),5,true)
  }
 }
-// Bulged low-poly wooden harbor barrel with brass hoops (0 extra draw calls).
+// Bulged low-poly wooden harbor barrel with brass hoops.
 export function barrel(x,y,z,r=.28,h=.68,body='#8c4e3c',hoop=GOLD,lid='#c99062'){
  shade(x,y+.008,z,r*1.16,r*1.16,'#342449')
  const dk='#5a312c',md='#a56348'
  turn(x,y,z,[[0,0,dk],[0,r*.84,dk],[.08*h,r*.92,body],[.13*h,r*.96,hoop],[.19*h,r*.96,BRONZE],[.48*h,r*1.04,md],[.54*h,r*1.06,hoop],[.60*h,r*1.04,body],[.84*h,r*.93,hoop],[.90*h,r*.88,dk],[h,r*.86,body],[h,r*.75,dk],[.94*h,r*.74,lid],[.94*h,0,lid]],9)
 }
-// Low sculpted plum-and-brass harbor lantern bollard (0 extra draw calls).
+// Low sculpted plum-and-brass harbor lantern bollard.
 export function lanternBollard(x,y,z,glowCol=MINT){
  shade(x,y+.008,z,.32,.32,'#342449')
  turn(x,y,z,[[0,.24,INK],[.11,.22,BRONZE],[.16,.18,GOLD],[.22,.14,PLUM],[.56,.13,PLUM],[.62,.19,BRONZE],[.67,.2,GOLD],[.69,.15,INK]],8)

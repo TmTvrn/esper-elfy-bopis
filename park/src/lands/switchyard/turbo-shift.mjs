@@ -3,7 +3,7 @@ import {rig,drum,PI,GUN,canyonMark} from './toy-display-kit.mjs'
 import {cos,sin,ctx} from '../../core/scene-context.mjs'
 import shiftMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/gear__turbo-fern-identity/mark.webp?inline'
 
-// ===== R2 · Turbo Shift (Vehicles #27-28, rework of Turbo Fern) =========================================================================
+// ===== R2 · Turbo Shift (, rework of Turbo Fern) =========================================================================
 // Kid-ergonomic hover trike: compact stubby delta stance (1 front steering pad + 2 wide rear stability pads), low hover clearance,
 // wide bouncy padded bumper ring bolted to the deck, low wide bucket seat with curved backrest & child grab bar, and low swept steering yoke.
 export function turboShift(g){
@@ -84,7 +84,7 @@ export function turboShift(g){
  bd.K('box',0,2.2,0,2.9,1.2,.08,'#08070c')
  for(const sx of [-1,1])bd.K('post',sx*1.35,1.1,0,.06,2.2,.06,GUN)
  canyonMark(g,bd,shiftMark,2.20,-.068,2.56)
- // the speed badge (#27): faceted chunky lime octagonal bezel framing the three glowing chevrons
+ // the speed badge: faceted chunky lime octagonal bezel framing the three glowing chevrons
  const bg=rig(25.1,0,80.3,0,1)
  const BY=3.45
  bg.K('post',0,BY,0,.62,.06,.62,'#08070c',false,PI/2);bg.K('post',0,BY,-.02,.68,.04,.68,LIME,false,PI/2)

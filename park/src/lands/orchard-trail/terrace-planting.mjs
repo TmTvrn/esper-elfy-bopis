@@ -5,7 +5,7 @@ import {PI,FY} from './terrace-palette.mjs'
 import * as T from 'three'
 
 export function plantTerrace({shade,tri,cushion,starBloom,local,rod,line,gem,sun,tuft,tree,loft,blade,eye,ink,rose,chip,gold,glow,xyz,rgb,add}){
- // ---- Pass 3: planting clusters, grounded roots, three small designed creatures --------------------------------------
+ // ---- planting clusters, grounded roots, three small designed creatures --------------------------------------
  // Local clusters replace the long straight rows: each patch has one big, one mid and one small plant, a painted moss pad and a
  // different mix, so the terraces read as planted by hand.
  function patch(x,y,z,sd,mix){

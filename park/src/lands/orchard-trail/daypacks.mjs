@@ -9,7 +9,7 @@ import {ctx,sin} from '../../core/scene-context.mjs'
 //   on the lower step. The pack front keeps #134's signature: a cobalt river that is also the zipper, from a dark arch to the pull.
 //   The ZipZap fold-out campsite hangs on the east face of the Ridge screen (x 21.3, z 37.0-38.4, y +1.1..+2.0), facing east.
 // ---------------------------------------------------------------------------------------------------------------------
-// The #134 Ravine Club daypack, shared with the garden seat's trail-wall camp (polish3): body, lower pocket, olive base, handle, straps,
+// The #134 Ravine Club daypack, shared with the garden seat's trail-wall camp: body, lower pocket, olive base, handle, straps,
 // side pockets, strata ridges, the cobalt river that is also the zipper (dark arch to pull) and the little river patch. s scales the pack;
 // a is the plan yaw as sign() uses it (PI faces north, -PI/2 faces west).
 export function daypack(x,y,z,s,c1,c2,c3,A=PI){
@@ -59,7 +59,7 @@ export function packs(){
  put('box',...F(0,.225,1.01),1.42,.03,.03,GOLD,0,A,0)
  daypack(...F(0,.44,.3),1.0,OR,RUST,OLIVE)
  daypack(...F(-.46,.22,.72),.55,RUST,'#7a2a1c',OLIVE)
- // Packier P pack (#126): a cobalt P with a black outline, lime patch, orange strap and buckled pouch
+ // Packier P pack: a cobalt P with a black outline, lime patch, orange strap and buckled pouch
  const P=frame(22.15-.42,FY+.22,36.5+.72,A),sc=.85,[px,,pz]=P(0,0,0)
  const Po=[[-.3,0],[-.02,0],[-.02,.3],[.12,.3],[.27,.38],[.32,.55],[.27,.72],[.12,.8],[-.22,.8],[-.3,.74]].map(([u,v])=>[u*sc,v*sc])
  const Ph=[[-.02,.47],[.08,.47],[.14,.55],[.08,.63],[-.02,.63]].map(([u,v])=>[u*sc,v*sc])
@@ -76,7 +76,7 @@ export function packs(){
  // ---- #153-154 ZipZap fold-out campsite: a navy pouch opened flat like a book, with a zip border, olive carry loops,
  //      a quilted tent, orange sleeping bag, olive bottle, brass compass, three stitched trails, ring trees, a stone arch and pods.
  const Z=frame(21.3,FY+1.55,37.7,PI/2),ZA=PI/2,Zp=(k,u,v,w,rx,ry,rz,c,lit=false,rot=0)=>put(k,...Z(u,v,w),rx,ry,rz,c,0,ZA,rot,lit)
- Zp('box',0,0,.005,1.62,1.12,.02,'#efe3c4')                                                                                  // polish3: cream mat behind the navy pouch (grayscale edge)
+ Zp('box',0,0,.005,1.62,1.12,.02,'#efe3c4')                                                                                  // cream mat behind the navy pouch (grayscale edge)
  Zp('box',0,0,.02,1.5,1.0,.04,'#1b2a4a')
  for(const [u,v,w,h] of [[-.7,0,.02,.9],[.7,0,.02,.9]])Zp('box',u,v,.04,.025,h,.01,'#efe3c4')
  beam(Z(-.72,.46,.045),Z(.72,.46,.045),.008,'#efe3c4');beam(Z(-.72,-.46,.045),Z(.72,-.46,.045),.008,'#efe3c4');Zp('box',0,0,.045,.012,.9,.01,'#efe3c4')   // zip border in cream (was near-black)

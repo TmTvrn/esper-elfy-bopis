@@ -12,7 +12,7 @@ export const puffBurst=(g,w,h)=>{
  }
  g.fill()
 }
-// ===== R2 · Turbo Puff, Pitlane Puff (Vehicles #2) ==================================================================================
+// ===== R2 · Turbo Puff, Pitlane Puff ==================================================================================
 export function turboPuff(g,face){
  const OR='#ff8a1c', RED='#d4202a', CREAM='#fff0d0'
  const f=rig(28.8,0,78.3,0,1)

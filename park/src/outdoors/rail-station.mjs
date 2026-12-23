@@ -13,7 +13,7 @@ export const DOORS=[-8.8,-5.2,-1.8,1.8,5.2,8.8].map(u=>18+u)
 const pick=(list,a,b)=>list[Math.floor(randomAt2(a,b)*list.length)]
 const EAST=Math.PI/2
 
-export function rail(){
+export function buildRailStation(){
  const {put,box,beam,group}=ctx
  group('Site')
  const slab=(x0,x1,z0,z1,y0,y1,c,lit=false)=>box((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,x1-x0,y1-y0,z1-z0,c,0,0,0,lit)
@@ -215,3 +215,4 @@ export function rail(){
  for(let x=43;x<60;x+=1.9)place(pick(['shrub_a','shrub_b','boulder_b'],x,11),'out',x,0,52.8+randomAt2(x)*1.6,randomAt2(x,12)*6,.7+randomAt2(x,13)*.5)
  for(const z of [23,27.5,39.5,47.5])place('tuft','out',59.2+randomAt2(z)*.4,0,z,z,1.2)
 }
+export {buildRailStation as rail} // forward

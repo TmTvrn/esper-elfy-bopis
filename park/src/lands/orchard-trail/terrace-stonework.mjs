@@ -6,7 +6,7 @@ import {randomAt} from '../../core/random.mjs'
 
 export function buildTerraceStonework({group,box,put}){
  // =====================================================================================================================
- // 2. DRIFTING TERRACE (#121-122), the Attic plaza's north nook, x 7.6-13.6, z 47.5-51.95, behind the ridge screen (x 6.8-12.8, z 45).
+ // 2. DRIFTING TERRACE, the Attic plaza's north nook, x 7.6-13.6, z 47.5-51.95, behind the ridge screen (x 6.8-12.8, z 45).
  //    Three stepped, curving stone terraces (0.5 m a tier) with a zig-zag path of steps, mossy shrubs, grass tufts, walnut niches
  //    and the #122 broad twisted tree on the top bed. The Noah's Ark hull, post and lettering are left behind.
  // =====================================================================================================================

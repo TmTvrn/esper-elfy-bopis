@@ -123,7 +123,7 @@ export function skiff(x,z,rot,col=MINT){
    put('round',...at(.11,1.2,.06),.09,.09,.09,CORAL)
    const side=(d,h,u)=>at(u,h,-d)
    badge(side,.848,.354,-.08,.305)
-   // Braided golden mooring line arcing smoothly from Quib's bow cleat to the quay bollard at 84.5 (0 extra draw calls).
+   // Braided golden mooring line arcing smoothly from Quib's bow cleat to the quay bollard at 84.5.
    sculptTube([at(1.2,.82,-.52),[-117.1,-.30,84.6],[-115.45,-.16,84.55],[-114.32,.34,84.5]],.040,(t,k,ny)=>((Math.floor(t*22)+k)%2)?(ny>0?'#ffdd78':'#be742c'):(ny>0?'#ffb842':'#9a5820'),5,true)
  }else{
    box(...at(-.41,.95),.73,.4,.89,PLUM,0,rot)

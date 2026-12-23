@@ -17,7 +17,7 @@ import {spiral} from './spiral-garden.mjs'
 import {paths} from './garden-paths.mjs'
 import './landscape-kit.mjs'
 import './story-props.mjs'
-export function landOut(){
+export function buildOutdoors(){
  mountain()
  shelfwalk()
  railscreen()
@@ -34,3 +34,4 @@ export function landOut(){
  line()
  hills()
 }
+export {buildOutdoors as landOut} // forward

@@ -534,7 +534,7 @@ export function fuzzwick(){
  // ---- camp pantry table: 2.6 m long, wood top, dark body, back board on two posts
  const A=PI,T0=frame(30.6,FY,38.4,A),TB=(k,u,v,w,rx,ry,rz,c,lit=false)=>put(k,...T0(u,v,w),rx,ry,rz,c,0,A,0,lit)
  TB('box',0,.4,0,2.5,.8,.8,'#3b2a33');TB('box',0,.83,0,2.6,.06,.9,WOOD)
- // Two-faced board (polish3): the plate material is double sided, so the single plane showed mirrored text to anyone south of the table
+ // Two-faced board: the plate material is double sided, so the single plane showed mirrored text to anyone south of the table
  // (the official High Orchard view stands south of it). Each face is its own plane, 3 cm apart, turned to read from its own side.
  const board=(key,dw,yaw)=>plate(key,1024,300,(a,w,h)=>{
    a.fillStyle='#1d1a1a';a.fillRect(0,0,w,h);a.strokeStyle='#e5472b';a.lineWidth=10;a.strokeRect(14,14,w-28,h-28);a.strokeStyle=GOLD;a.lineWidth=4;a.strokeRect(30,30,w-60,h-60)

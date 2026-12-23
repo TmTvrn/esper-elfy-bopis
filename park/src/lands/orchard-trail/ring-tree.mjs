@@ -4,7 +4,7 @@ import {FY,STONE,PI,MOSS,BARK,BARKD,LEAFG,C,BRASS} from './terrace-palette.mjs'
 
 export function buildRingTree({put,tube,beam,glow}){
  // =====================================================================================================================
- // 6. YARD SOLUTIONS tree silhouette (#152): a tall slender tree as the focal point of a small seating ring at the west end of the nook,
+ // 6. YARD SOLUTIONS tree silhouette: a tall slender tree as the focal point of a small seating ring at the west end of the nook,
  //    x 4.3-7.4. Buttressed root flare, a long clean trunk, one broad flat canopy. Branding, chainsaw, cut log and lettering are left out.
  // =====================================================================================================================
  {
