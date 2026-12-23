@@ -12,7 +12,7 @@ export const PILE = {
 }
 const DT = 1 / 60,
   UP = new Vector3(0, 1, 0),
-  ONE = new Vector3(1, 1, 1)
+  S = new Vector3(1, 1, 1)
 // who meets whom: standing things 1, loose things 2, the cart 4, loose limbs 8, the ground 16, walls 32
 const mask = (is, meets) => (is << 16) | meets
 export const GROUPS = {
@@ -23,6 +23,7 @@ export const GROUPS = {
   cart: mask(4, 10),
   limb: mask(8, 51),
   slip: mask(2, 50), // something that got stuck passes by what stands, for a moment
+  burst: mask(2, 48), // crates that fly apart pass by each other too, or they would share one speed and land as a stack
 }
 
 export async function loadEngine() {
@@ -190,6 +191,8 @@ export function createPile(R, {levels, grids, breakables}) {
       rb,
       wear,
       tag,
+      shapes,
+      size: 1, // as drawn: near-eye.mjs makes it smaller
       born: age++,
       p0: at.clone(),
       p1: at.clone(),
@@ -205,6 +208,13 @@ export function createPile(R, {levels, grids, breakables}) {
   pile.drop = b => {
     if (!bodies.delete(b)) return
     world.removeRigidBody(b.rb)
+  }
+  pile.gravity = -PILE.gravity
+  /** How far the floor is open straight ahead of the eye (scene meters), up to `most`. */
+  pile.clearAhead = (l, eye, most) => {
+    let far = 0.9
+    while (far < most && grids[l].free(eye.x + Math.sin(eye.yaw) * (far + 0.3), -eye.z + Math.cos(eye.yaw) * (far + 0.3))) far += 0.15
+    return far
   }
   /** Changes what a body meets. */
   pile.meet = (b, group) => {
@@ -278,9 +288,15 @@ export function createPile(R, {levels, grids, breakables}) {
       oldest.frozen = true
       oldest.p0.copy(oldest.p1)
       oldest.q0.copy(oldest.q1)
-      oldest.wear?.(M.compose(oldest.p1, oldest.q1, ONE), oldest)
+      show(oldest, 1)
     }
     pile.awake = awake
+  }
+  const show = (b, k) => b.wear?.(M.compose(P.lerpVectors(b.p0, b.p1, k), Q.slerpQuaternions(b.q0, b.q1, k), S.setScalar(b.size)), b)
+  /** Draws a body smaller or in full size again; only looks. */
+  pile.resize = (b, size) => {
+    b.size = size
+    show(b, b.k ?? 1)
   }
   /** True while something moves. */
   pile.run = dt => {
@@ -300,7 +316,7 @@ export function createPile(R, {levels, grids, breakables}) {
       if (b.frozen || b.still === 2) continue
       b.k = k
       if (b.still === 1) b.still = 2 // one last time, where it came to rest
-      b.wear?.(M.compose(P.lerpVectors(b.p0, b.p1, k), Q.slerpQuaternions(b.q0, b.q1, k), ONE), b)
+      show(b, k)
     }
     pile.ms += (performance.now() - t - pile.ms) * 0.2
     return true

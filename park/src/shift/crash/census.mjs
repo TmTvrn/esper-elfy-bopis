@@ -57,7 +57,7 @@ export function createCensus({scene, ctx, list, levels}) {
 
   // A copy belongs where its middle stands, if it does not reach far out of the box. Boards longer than a section belong to
   // the whole run and are cut when one of its sections falls.
-  function copy(o, i, box) {
+  function copy(o, i, box, model) {
     let x0 = Infinity,
       x1 = -Infinity,
       y0 = Infinity,
@@ -82,6 +82,7 @@ export function createCensus({scene, ctx, list, levels}) {
         room = 0.09
       for (const b of at(map, x, z)) {
         if (y0 > map.y + b.h + 0.5 || y1 > map.y + b.h + 1.4) continue
+        if (model && b.what === 'prop') continue // settled above
         const out = offset(b, x, z).out
         if (out < room) {
           best = b
@@ -95,14 +96,24 @@ export function createCensus({scene, ctx, list, levels}) {
       return
     }
   }
+  /** A prop is exactly its own model: the same name at the same spot, on a lawn or a step as well as on the floor. */
+  function own(o, i) {
+    const [x, y, z] = [m.elements[12], m.elements[13], -m.elements[14]]
+    for (const map of maps) {
+      if (Math.abs(y - map.y) > 1.5) continue
+      const b = at(map, x, z).find(b => b.what === 'prop' && b.name === o.name && Math.hypot(x - b.x, z - b.z) < 0.3)
+      if (b) return found.get(b).copies.push([o, i])
+    }
+  }
   function* copies(o) {
     o.geometry.boundingBox || o.geometry.computeBoundingBox()
+    const model = /^props/.test(names.get(o.parent) || '')
     for (let i = 0; i < o.count; i++) {
       if ((i & 63) === 0) yield
       o.getMatrixAt(i, m)
       if (!m.elements[0] && !m.elements[1] && !m.elements[2]) continue
       m.premultiply(o.matrixWorld)
-      copy(o, i, o.geometry.boundingBox)
+      if (!model || !own(o, i)) copy(o, i, o.geometry.boundingBox, model)
     }
   }
   function* faces(o) {
@@ -190,6 +201,9 @@ export function createCensus({scene, ctx, list, levels}) {
       let now = t
       while (now - t < budget) {
         if (work.next().done) {
+          // half a million triangle numbers: kept as plain ints
+          for (const {faces} of [...found.values(), ...runs.values()]) for (const [o, list] of faces) faces.set(o, Int32Array.from(list))
+          maps.length = 0
           census.done = true
           break
         }

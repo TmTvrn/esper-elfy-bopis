@@ -64,7 +64,7 @@ export function createFolding() {
       return flat(mesh, list, scene)
     }
     if (ix) {
-      const was = list.map(t => [ix.getX(3 * t), ix.getX(3 * t + 1), ix.getX(3 * t + 2)])
+      const was = Array.from(list, t => [ix.getX(3 * t), ix.getX(3 * t + 1), ix.getX(3 * t + 2)])
       for (const t of list) ix.setXYZ(3 * t, 0, 0, 0)
       send(ix, list, 3)
       return () => {
@@ -73,7 +73,7 @@ export function createFolding() {
       }
     }
     const n = pos.itemSize,
-      was = list.map(t => pos.array.slice(3 * n * t, 3 * n * (t + 1)))
+      was = Array.from(list, t => pos.array.slice(3 * n * t, 3 * n * (t + 1)))
     for (const t of list) for (let k = 1; k < 3; k++) pos.setXYZ(3 * t + k, pos.getX(3 * t), pos.getY(3 * t), pos.getZ(3 * t))
     send(pos, list, 3 * n)
     return () => {

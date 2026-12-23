@@ -27,7 +27,7 @@ test('a cart that meets the rim of a shelf meets the shelf, and rides on once it
     me.l = b.l
     let first = null,
       far = -9
-    for (let i = 0; i < 110; i++) {
+    for (let i = 0; i < 190; i++) {
       for (const c of driver.step(me, {z: 1, run: true, yaw: a}, 1 / 60, {vehicle: 'cart'})) {
         first ??= c
         if (c.id) park.breakables.knock(c)

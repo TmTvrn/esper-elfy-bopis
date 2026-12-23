@@ -116,6 +116,7 @@ export function createWristPart(kit) {
     /** Clears the glass for a scene of another part, and brings it back. */
     hide(on = true) {
       hidden = on
+      if (glance) glance.root.hidden = on // now: a scene may end the day before the next frame
       if (on) cuff?.lower()
     },
   }

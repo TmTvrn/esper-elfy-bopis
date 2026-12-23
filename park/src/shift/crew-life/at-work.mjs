@@ -10,7 +10,7 @@ import {makeRng} from '../../../../game/src/core/rng.js'
 const TUNE = {near: 3.2, facing: 0.9, quiet: 22, again: 70, far: 46, pace: 1.15, body: 0.36, down: 4.2}
 const PACE = {gutter: 0.75, pim: 2.1, pell: 1.5, ottaline: 1, desk: 0.7, brightly: 0.95}
 
-export function createCrew({scene, world, still, layout, talk}) {
+export function createCrew({scene, world, still, layout, talk, crash}) {
   const level = '0',
     floor = world.levels[level] + 0.05,
     nav = world.nav[level],
@@ -50,6 +50,7 @@ export function createCrew({scene, world, still, layout, talk}) {
       moodFor: 0,
       cool: 0,
       down: 0,
+      flight: null, // the crash part's, while it has this one in the air
       greeted: false,
       block: {id, l: level, x: 0, z: 0, r: TUNE.body},
     }
@@ -123,6 +124,13 @@ export function createCrew({scene, world, still, layout, talk}) {
         const seen = present(m) && day.me.l === level && Math.hypot(f.at.x - day.me.x, f.at.z - day.me.z) < TUNE.far
         f.group.visible = seen
         if (!present(m)) {
+          ground(m)
+          block(day, m)
+          continue
+        }
+        if (m.flight) {
+          f.at.x = m.flight.x
+          f.at.z = -m.flight.z
           block(day, m)
           continue
         }
@@ -186,7 +194,7 @@ export function createCrew({scene, world, still, layout, talk}) {
       if (m && present(m)) m.figure.say(seconds)
     },
     /** A cart or a runner met one of them. */
-    bumped(day, id, force) {
+    bumped(day, id, force, speed = 5) {
       const m = members.get(id)
       if (!m || !present(m)) return false
       if (force === 'brush') {
@@ -199,6 +207,9 @@ export function createCrew({scene, world, still, layout, talk}) {
       m.fall = Math.atan2(dx, dz)
       m.figure.set({mood: 'shock', act: 'idle'})
       m.figure.walk([], 1)
+      m.figure.frame(0.25) // the face first
+      // the real thing, as for any guest; without the engine, or with less motion, they only keel over
+      if (!still) m.flight = crash?.()?.tumble(m.figure.group, {x: Math.sin(m.fall) * speed, z: Math.cos(m.fall) * speed}, {tall: m.figure.height, done: () => landed(m)}) ?? null
       return true
     },
     /** Over they go, stars round the head, and up again furious. */
@@ -214,10 +225,7 @@ export function createCrew({scene, world, still, layout, talk}) {
       f.group.position.y = floor + Math.sin(Math.min(1, t / 0.5) * Math.PI) * (still ? 0.1 : 0.5) + 0.15 * flat
       if (m.down <= 0) {
         f.group.rotation.set(0, Math.PI - f.at.yaw, 0)
-        speak(m, pick(BUMPED[m.id]), 'cross')
-        m.moodFor = 8
-        m.wait = 1.5
-        m.warm = Math.max(0, m.warm - 0.06)
+        upAgain(m)
       }
     },
     /** Gutter goes to where the mess is, sweeps, and goes back to the round. */
@@ -239,12 +247,36 @@ export function createCrew({scene, world, still, layout, talk}) {
     },
     end(day) {
       for (const m of members.values()) {
+        ground(m)
         const i = day?.standing?.indexOf(m.block) ?? -1
         if (i >= 0) day.standing.splice(i, 1)
         m.figure.dispose()
       }
       members.clear()
     },
+  }
+  function upAgain(m) {
+    speak(m, pick(BUMPED[m.id]), 'cross')
+    m.moodFor = 8
+    m.wait = 1.5
+    m.warm = Math.max(0, m.warm - 0.06)
+  }
+  /** On its feet again, where it came down. */
+  function landed(m) {
+    if (!m.flight) return
+    const [x, z] = floorSpot(m.flight.x, -m.flight.z)
+    m.flight = null
+    m.down = 0
+    m.figure.place(x, z, m.fall + Math.PI, floor)
+    upAgain(m)
+  }
+  /** Taken out of the air: the ambulance has them, or the day is over. */
+  function ground(m) {
+    const {flight} = m
+    if (!flight) return
+    m.flight = null
+    m.down = 0
+    flight.end()
   }
   function pick(list) {
     return list[Math.floor(rng.next() * list.length)]

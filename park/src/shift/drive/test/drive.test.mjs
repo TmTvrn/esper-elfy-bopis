@@ -67,7 +67,7 @@ test('a door as wide as a person lets a cart through', () => {
   for (const x of [29.75, 29.95, 30.15]) assert.ok(drive({start: [x, 10, 0], seconds: 4, input: () => flat, world}).me.z > 25, 'from ' + x)
 })
 
-test('people are hit once, and something that tips lets you through', () => {
+test('people are hit once; what tips throws you back a step, and then lets you through', () => {
   const bodies = () => [{id: 'guest', x: 30, z: 20, r: 0.25, vx: 0, vz: 0}]
   const {contacts} = drive({start: [30, 10, 0], seconds: 2.4, input: () => flat, bodies})
   assert.equal(contacts.length, 1)
@@ -76,7 +76,7 @@ test('people are hit once, and something that tips lets you through', () => {
   world.breakables = [{id: 'rack', what: 'shelf', l: '0', x: 30, z: 20.3, w: 2, d: 0.6, h: 2, turn: 0, tips: 4}]
   const me = newcomer(30, 12, 0),
     driver = createDriver(world)
-  for (let i = 0; i < 150; i++)
+  for (let i = 0; i < 220; i++)
     for (const c of driver.step(me, {...flat, yaw: me.yaw}, STEP, {vehicle: 'cart'})) if (c.id === 'rack') world.breakables[0].down = true
   assert.ok(world.breakables[0].down)
   assert.ok(me.z > 23)

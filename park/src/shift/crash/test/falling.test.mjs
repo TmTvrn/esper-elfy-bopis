@@ -14,6 +14,7 @@ const T = await import('three'),
   {createPile} = await import('../pile.mjs'),
   {createFalling} = await import('../falling.mjs'),
   {piecesOf} = await import('../pieces.mjs'),
+  {keepClear} = await import('../near-eye.mjs'),
   {createFolding} = await import('../folding.mjs'),
   {Grid} = await import('../../sim/floor-grid.mjs'),
   {default: R} = await import(pathToFileURL(join(MODULES, '@dimforge/rapier3d-compat/dist/rapier.mjs')))
@@ -116,4 +117,18 @@ test('a table and two chairs drawn as one model fall as three', () => {
     [0.9, 0.9],
   )
   assert.equal(p.frame.length, 2)
+})
+
+test('what has fallen shrinks away from the eye, and is back when you have gone', () => {
+  const {b, list, pile, falling, run} = room('tips')
+  b.down = true
+  falling.fall(b, list, blow)
+  run(3)
+  const frame = [...pile.bodies][0],
+    look = eye => {
+      for (let i = 0; i < 120; i++) keepClear(pile, new T.Vector3(...eye), 1 / 60)
+      return frame.size
+    }
+  assert.ok(look([frame.p1.x, 0.9, frame.p1.z]) < 0.4)
+  assert.equal(look([frame.p1.x, 1.1, frame.p1.z + 4.5]), 1)
 })

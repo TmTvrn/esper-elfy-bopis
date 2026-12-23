@@ -116,6 +116,55 @@ export function shapesOf(object) {
   })
   return {shapes, tint}
 }
+/**
+ * The same doll made of a jointed figure of somebody else's: it rides along as itself, and free() puts it back where it was.
+ * Whatever hangs from its body are arms here and whatever stands on the ground are legs, be it a wheel or a dozen feet.
+ */
+export function rideFigure(object, tall) {
+  const root = new T.Group(),
+    soft = new T.Group(),
+    half = tall * 0.45,
+    {parent} = object,
+    was = [object.position.clone(), object.quaternion.clone()],
+    limbs = {},
+    joints = []
+  object.traverse(o => {
+    const up = o.isBone && o.parent?.name
+    if (up !== 'root' && up !== 'body') return
+    if (o.name === 'body') return
+    const kind = o.name === 'head' ? 'head' : (up === 'root' ? 'leg' : 'arm') + (o.position.x < 0 ? 'L' : 'R')
+    joints.push([o, o.quaternion.clone()])
+    // one in the middle carries the rest, and would leave the others behind
+    const share = kind === 'head' ? 1 : o.position.x ? 0.75 : 0.2
+    ;(limbs[kind] ??= []).push([o, o.rotation.clone(), share])
+  })
+  for (const k in limbs) {
+    const list = limbs[k]
+    limbs[k] = {rotation: {set: (x, y, z) => list.forEach(([o, r, s]) => o.rotation.set(r.x + x * s, r.y + y * s, r.z + z * s))}}
+  }
+  root.name = 'tumbling'
+  root.userData.moving = true
+  root.add(soft)
+  soft.add(object)
+  object.position.set(0, -half, 0)
+  object.quaternion.identity()
+  return {
+    root,
+    limbs,
+    half,
+    tall,
+    squash(k) {
+      const wide = 1 / Math.sqrt(k)
+      soft.scale.set(wide, k, wide)
+    },
+    free() {
+      parent?.add(object)
+      object.position.copy(was[0])
+      object.quaternion.copy(was[1])
+      for (const [o, q] of joints) o.quaternion.copy(q)
+    },
+  }
+}
 export function forgetFigures() {
   for (const {parts} of cuts.values()) for (const {g} of Object.values(parts)) g.dispose()
   cuts.clear()

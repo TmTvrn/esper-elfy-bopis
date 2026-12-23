@@ -9,6 +9,7 @@ export function createContacts(floors, tell) {
     last = 0
   const met = new Map(),
     knock = [0, 0] // the recoil of a hard stop
+  let reel = null // bouncing back from something big that falls: {nx, nz, far, t}
   let now = 0
 
   /** What a wall does: it takes the speed into it and turns the rest along it. */
@@ -26,7 +27,13 @@ export function createContacts(floors, tell) {
       last = into
       free = 0
       if (thing && into >= thing.tips) {
-        ride.speed *= WALLS.through
+        if (thing.what === 'prop' && !(thing.mass >= WALLS.heavy)) ride.speed *= WALLS.through
+        else {
+          const [least, more, most] = WALLS.reel
+          reel = {nx: hit.nx, nz: hit.nz, far: Math.min(most, least + more * into), t: 0}
+          endDrift(ride, tell)
+          ride.speed = ride.charge = ride.tier = ride.left = ride.boost = 0
+        }
         return
       }
       if (into > 3) {
@@ -158,7 +165,28 @@ export function createContacts(floors, tell) {
       knock[0] *= fade
       knock[1] *= fade
     },
+    /** True while the bounce lasts: it moves you, and the wheels and feet have to wait. A wall behind you ends it. */
+    reel(me, grid, dt) {
+      if (!reel) return false
+      const circles = VEHICLES[me.ride.vehicle]?.body || [[0, 0.25]],
+        q = Math.min(1, (reel.t += dt) / WALLS.reeling),
+        v = ((2 * reel.far) / WALLS.reeling) * (1 - q),
+        pose = {x: me.x + reel.nx * v * dt, z: me.z + reel.nz * v * dt, heading: me.ride.heading},
+        held = fit(grid, pose, circles)
+      if (held !== false) {
+        me.x = pose.x
+        me.z = pose.z
+      }
+      me.vx = held === false ? 0 : reel.nx * v
+      me.vz = held === false ? 0 : reel.nz * v
+      if (q === 1 || held === false) {
+        reel = null
+        me.vx = me.vz = 0
+      }
+      return true
+    },
     still() {
+      reel = null
       knock[0] = knock[1] = 0
     },
   }

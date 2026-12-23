@@ -9,11 +9,14 @@ import {createFalling} from './falling.mjs'
 import {createFolding, createSight} from './folding.mjs'
 import {createCartDamage} from './cart-damage.mjs'
 import {createPeople} from './people.mjs'
+import {keepClear} from './near-eye.mjs'
 import {createStars} from './stars.mjs'
 import {createCameraShake} from './camera-shake.mjs'
 
 export const CRASH = {
-  read: 2.5, // milliseconds a frame spent on finding out what belongs to what, until that is done
+  read: 2.5, // milliseconds a frame, at least, spent on finding out what belongs to what, until that is done ...
+  share: 0.12, // ... and this share of a slow frame, so that it takes as long on any machine
+  hurry: 60, // milliseconds a frame when something has been hit before it is done
   ahead: 9, // meters: what is nearer than this is made ready to fall
   slow: 0.28, // the pace of the pile right after the biggest hits
   back: 1.6, // how fast it gets back to normal, a second
@@ -32,17 +35,18 @@ export function createCrashPart(kit) {
     damage = null,
     me = {x: 0, z: 0},
     floor = '0', // where you are
-    over = false,
+    today = 0, // counts the days begun and ended: an engine that comes in late belongs to one that is over
     pace = 1,
     heard = 0
 
   const sound = (name, o) => kit.parts?.sound?.play?.(name, o)
   /** The engine comes in the background. Until then a hit counts, and is seen as soon as it can be. */
   function start() {
+    const mine = ++today
     census = createCensus({scene: kit.scene, ctx: kit.ctx, list, levels})
     loadEngine()
       .then(R => {
-        if (over) return
+        if (mine !== today) return
         pile = createPile(R, {levels, grids: kit.world.grids, breakables: list})
         const {scene, ctx, still} = kit,
           folding = createFolding()
@@ -61,7 +65,7 @@ export function createCrashPart(kit) {
         damage = createCartDamage({kit, pile, stars})
         pile.onLand = land
       })
-      .catch(error => console.warn('Things will not fall over today:', error))
+      .catch(error => console.error('Things will not fall over today:', error))
   }
   // A dozen packs land in one frame; a few of them are enough to hear.
   function land(body, speed) {
@@ -162,7 +166,8 @@ export function createCrashPart(kit) {
       if (!census) return
       heard = 0
       pace += (1 - pace) * Math.min(1, dt * CRASH.back)
-      if (!census.done) census.read(CRASH.read)
+      // somebody who crashes in the first seconds waits a moment, not until it is done at leisure
+      if (!census.done) census.read(list.fallen.size ? CRASH.hurry : Math.max(CRASH.read, Math.min(40, dt * 1000 * CRASH.share)))
       else if (falling) {
         ahead(day)
         follow(day, dt)
@@ -176,8 +181,10 @@ export function createCrashPart(kit) {
           d: v ? 1.1 : 0.4,
         })
         pile.pace = pace
+        pile.eye = kit.cam ? {x: kit.cam.position.x, y: kit.cam.position.y, z: kit.cam.position.z, yaw: eye.yaw} : null
         pile.run(dt)
         falling.frame(dt, list)
+        if (pile.eye) keepClear(pile, pile.eye, dt)
         me = {x: eye.x, z: -eye.z}
         floor = day.me.l
         people.frame(dt * pace, day.me.l)
@@ -187,7 +194,8 @@ export function createCrashPart(kit) {
       shake.frame(dt, eye)
     },
     end() {
-      over = true
+      today++
+      waiting.clear()
       damage?.end()
       people?.end()
       stars?.end()

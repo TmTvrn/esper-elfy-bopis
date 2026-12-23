@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {strolling, letStroll} from '../../people/walking-crowds.mjs'
 import {geometry, solid} from '../../core/prop-kit.mjs'
-import {createFigure, shapesOf, forgetFigures} from './figure.mjs'
+import {createFigure, rideFigure, shapesOf, forgetFigures} from './figure.mjs'
 import {tumble} from './tumble.mjs'
 
 export const PEOPLE = {
@@ -130,11 +130,14 @@ export function createPeople({scene, ctx, levels, folding, pile, stars, sound, s
       }
       return false
     },
-    /** Any figure of the stage, made of the park's people. It is not hidden: that is for its owner, until done(). */
-    tumble(object, push, {home = () => null, done = () => {}} = {}) {
+    /**
+     * Any figure of the stage. One made of the park's people is copied, and hiding it until done() is for its owner. A jointed
+     * one of another part flies itself and needs its height, `tall`. done() hears the end, also when the day is over.
+     */
+    tumble(object, push, {home = () => null, done = () => {}, tall = 0} = {}) {
       object.updateWorldMatrix(true, true)
       const {shapes: list, tint} = shapesOf(object)
-      if (!list.length) return null
+      if (!list.length && !tall) return null
       const p = new T.Vector3().setFromMatrixPosition(object.matrixWorld),
         e = object.matrixWorld.elements,
         l = Object.keys(levels).reduce((a, b) => (Math.abs(levels[b] - p.y) < Math.abs(levels[a] - p.y) ? b : a)),
@@ -142,11 +145,12 @@ export function createPeople({scene, ctx, levels, folding, pile, stars, sound, s
           const h = home()
           return h && {x: h.x, z: -h.z, yaw: h.yaw ?? 0}
         }
+      const from = {x: p.x, y: p.y, z: p.z, yaw: Math.atan2(e[8], e[10])}
       return fly({
-        figure: createFigure(list, tint, Math.hypot(e[0], e[1], e[2])),
+        figure: tall ? rideFigure(object, tall) : createFigure(list, tint, Math.hypot(e[0], e[1], e[2])),
         l,
         name: object.name,
-        from: {x: p.x, y: p.y, z: p.z, yaw: Math.atan2(e[8], e[10])},
+        from,
         push,
         home: plan,
         done,

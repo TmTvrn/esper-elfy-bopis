@@ -49,8 +49,10 @@ export function createDriver(world) {
     ride.was = {heading: ride.heading, slip: ride.slip, lean: ride.lean}
     ride.at0 = [me.x, me.z]
     if (input.bell) tell('bell', {})
-    if (VEHICLES[vehicle]?.pushed) footOnTheRail(me, input, ride)
-    if (ride.on) go(me, input, dt, ctx, contacts)
+    const reeling = !me.ramp && touch.reel(me, grids[me.l], dt)
+    if (!reeling && VEHICLES[vehicle]?.pushed) footOnTheRail(me, input, ride)
+    if (reeling) ride.speed = 0
+    else if (ride.on) go(me, input, dt, ctx, contacts)
     else {
       const pushing = vehicle === 'cart'
       walk(ground, me, pushing ? {...input, run: false} : input, dt, pushing)
