@@ -107,7 +107,7 @@
 <rect x="819.0" y="497.7" width="56.0" height="12.6" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
 <rect x="928.2" y="535.5" width="8.4" height="28.0" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
 <rect x="1547.7" y="854.0" width="8.4" height="182.0" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
-<rect x="1441.4" y="856.1" width="98.0" height="12.6" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
+<rect x="1441.4" y="849.8" width="98.0" height="12.6" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
 <rect x="1397.2" y="840.0" width="28.0" height="8.4" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
 <rect x="514.5" y="669.9" width="112.0" height="8.4" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
 <rect x="542.5" y="728.7" width="56.0" height="12.6" rx="1.5" fill="#fff6df" stroke="#1c1433" stroke-width="0.8" opacity=".85"/>
@@ -449,7 +449,7 @@
 <circle cx="1332.8" cy="668.5" r="3.9" fill="#ff5868" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1315.3" cy="667.8" r="4.2" fill="#62d6ff" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1356.6" cy="768.6" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
-<circle cx="951.3" cy="260.4" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
+<circle cx="951.3" cy="253.4" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1401.4" cy="879.2" r="4.2" fill="#ffe7b0" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1373.4" cy="982.8" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
 <circle cx="1492.4" cy="925.4" r="3.1" fill="#ff9361" stroke="#1c1433" stroke-width=".8"/>
