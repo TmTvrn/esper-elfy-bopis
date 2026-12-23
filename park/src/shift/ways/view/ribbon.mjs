@@ -62,7 +62,13 @@ export function createStrips() {
     g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
     g.setAttribute('color', new T.Float32BufferAttribute(col, 3))
     // Flat on the floor: every normal looks up.
-    g.setAttribute('normal', new T.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3))
+    g.setAttribute(
+      'normal',
+      new T.Float32BufferAttribute(
+        pos.map((_, i) => (i % 3 === 1 ? 1 : 0)),
+        3,
+      ),
+    )
     g.setIndex(ix)
     g.computeBoundingSphere()
     return g

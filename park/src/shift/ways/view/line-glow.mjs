@@ -29,7 +29,14 @@ export function createLineGlow(root, world, lines, {still = false} = {}) {
   g.setAttribute('color', new T.BufferAttribute(col, 3).setUsage(T.DynamicDrawUsage))
   g.setIndex(ix)
   const mat = lifted(
-      new T.MeshBasicMaterial({vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, toneMapped: false}),
+      new T.MeshBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        blending: T.AdditiveBlending,
+        depthWrite: false,
+        side: T.DoubleSide,
+        toneMapped: false,
+      }),
       0.965,
     ),
     mesh = new T.Mesh(g, mat)
