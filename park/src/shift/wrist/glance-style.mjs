@@ -1,7 +1,7 @@
 // Where the little that is always on glass sits, and how it moves.
 export const glanceCss = `
 .dw-glance{position:fixed;inset:0;pointer-events:none;z-index:20;contain:layout style;overflow:hidden;transition:opacity .2s}
-.dw-glance>*{position:absolute}
+.dw-glance.dw-glance>*{position:absolute}
 .dw-glance.behind>.totes,.dw-glance.behind>.prompt,.dw-glance.behind>.pinger,.dw-glance.behind>.notes{opacity:0;transition:opacity .15s}
 .dw-glance .sun{left:50%;top:calc(-2*var(--u));width:calc(440*var(--u));transform:translateX(-50%);text-align:center}
 .sun svg{display:block;width:100%;overflow:visible}
@@ -80,7 +80,7 @@ export const glanceCss = `
 .pinger.again{animation:dwpop .5s var(--pop)}@keyframes dwpop{0%{transform:scale(.8)}35%{transform:scale(1.18)}100%{transform:none}}
 
 .dw-glance .notes{right:calc(26*var(--u));bottom:calc(104*var(--u));display:flex;flex-direction:column;align-items:flex-end;gap:calc(9*var(--u))}
-.note{max-width:calc(330*var(--u));padding:calc(10*var(--u)) calc(18*var(--u)) calc(11*var(--u));opacity:0;transform:translateX(30px) scale(.7);transform-origin:100% 100%;transition:transform var(--pop),opacity .18s}
+.dew .note{max-width:calc(340*var(--u));padding:calc(12*var(--u)) calc(20*var(--u)) calc(14*var(--u));opacity:0;transform:translateX(30px) scale(.7);transform-origin:100% 100%;transition:transform var(--pop),opacity .18s}
 .note.on{opacity:1;transform:none}.note p{font-size:calc(15.5*var(--t));line-height:1.3}.dew .note small{font:600 calc(13.5*var(--t)) Fredoka,system-ui;display:block}
 .note .hint{margin-top:calc(5*var(--u));font-size:calc(13.5*var(--t));color:var(--dim)}
 .note.flash{--a:#fff6d4;--b:#ffd566;--c:#ff9d2a;--rim-b:#d9780c;--ink:#3d1e00;--dim:#6b3a00;--deep:#6b3500;--spark:#fff;--body:1;display:flex}.note.flash>div{display:flex;align-items:center;gap:calc(12*var(--u))}.note.flash .dw-icon{font-size:calc(24*var(--u))}.note.flash b{font-size:calc(18*var(--t))}

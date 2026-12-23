@@ -26,7 +26,7 @@ export function createNotes({keyFor}) {
       if (e.kind === 'message')
         add(
           make('div', '', [
-            e.from && make('small', '', e.from),
+            e.from && make('small', '', e.name || e.from),
             make('p', '', e.text),
             e.reply?.length && make('div', 'hint', [make('span', 'dw-key', keyFor('cuff')), ' answer']),
           ]),

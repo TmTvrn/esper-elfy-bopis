@@ -56,14 +56,20 @@ export function wayOut(x, z, to) {
   return {back: path(back), on: path([[road, end], [road, z + to * DRIVE.from]])}
 }
 
+const BITE = 1 / 60
+
 /** A damped spring toward a target: the whole feel of the body is in these. */
 export function spring(k, damp) {
   const s = {
     x: 0,
     v: 0,
     step(target, dt) {
-      s.v += ((target - s.x) * k - s.v * damp) * dt
-      s.x += s.v * dt
+      // in small bites: one long frame on a busy machine would otherwise throw the body into the sky
+      for (let left = Math.min(dt, 0.25); left > 0; left -= BITE) {
+        const h = Math.min(left, BITE)
+        s.v += ((target - s.x) * k - s.v * damp) * h
+        s.x += s.v * h
+      }
       return s.x
     },
   }
@@ -132,7 +138,8 @@ function blocked(car, others, people) {
 }
 
 export function stepCar(car, dt, others = [], people = []) {
-  if (car.stage === 'gone') return
+  // the park runs a frame of no length while paused: 0 / 0 would stay in the body springs for good
+  if (car.stage === 'gone' || !(dt > 0)) return
   const reversing = car.stage === 'back',
     moving = car.stage !== 'parked'
   let want = 0,

@@ -3,7 +3,7 @@ import {Shift} from '../sim/shift.mjs'
 import {Ledger} from '../sim/stock-ledger.mjs'
 import {LETTERS, near} from '../sim/work-terms.mjs'
 import {OTHERS, REGULARS} from '../guests/regulars.mjs'
-import {PLAN} from './day-plan.mjs'
+import {PLAN, WEEK} from './day-plan.mjs'
 import {nameShelves} from './shelf-signs.mjs'
 
 const TEMPS = ['frozen', 'chilled', 'ambient'],
@@ -15,6 +15,7 @@ export const sizeOf = a => {
     {small, big, long} = PLAN.sizes
   return v >= big || Math.max(...a.size) / LONGEST > long ? 'L' : v < small ? 'S' : 'M'
 }
+const FIRST = new Set(WEEK.flatMap(d => d.first || [])) // never missing, or the lesson is lost
 export const ready = o => o.state === 'staged',
   ended = o => o.state === 'done' || o.state === 'missed'
 
@@ -26,7 +27,7 @@ export class DayOrders extends Shift {
       ledger = new Ledger(stocked, options)
     this.believed = new Map(stocked.map(a => [a.key, a.facings + a.behind]))
     for (const a of addresses)
-      if (this.rng.next() < ghosts) {
+      if (this.rng.next() < ghosts && !FIRST.has(a.key)) {
         const r = ledger.of(a.key)
         r.front = r.behind = 0
         r.opened = ledger.total(r)
@@ -130,18 +131,26 @@ export class DayOrders extends Shift {
     const {order, perUnit, flash} = PLAN.pay
     return +((order + perUnit * this.units(o)) * (o.flash ? flash : 1)).toFixed(1)
   }
+  /** Monday begins with an order made for learning: the second thing on it has a neighbor that looks much the same. */
+  firstOrder() {
+    const keys = !this.lastOffer && this.plan.first
+    if (!keys || keys.some(k => this.ledger.shelf(k) < 1)) return null
+    return keys.map(k => this.by.get(k))
+  }
   /** A new order comes to the cuff. Two in a row often lie in the same corner of the park, so taking both is tempting. */
   offer(flash = false) {
     const {plan, rng} = this,
       by = this.lastOffer && rng.next() < 0.55 ? this.by.get(this.lastOffer) : null,
       [least, most] = plan.lines,
-      list = this.choose({
-        levels: plan.levels[this.phaseId] || '012',
-        count: flash ? rng.int(1, 2) : rng.int(least, most),
-        cold: flash ? 0 : plan.cold,
-        small: flash,
-        by,
-      })
+      list =
+        this.firstOrder() ||
+        this.choose({
+          levels: plan.levels[this.phaseId] || '012',
+          count: flash ? rng.int(1, 2) : rng.int(least, most),
+          cold: flash ? 0 : plan.cold,
+          small: flash,
+          by,
+        })
     if (!list.length) return null
     const o = this.make(list, {flash}),
       p = PLAN.promise,
