@@ -30,5 +30,6 @@ park/node_modules/
 archive/*/node_modules/
 archive/*/dist/
 
-# Design Kit, refreshed by tools/refresh-design-kit.mjs
+# Shared kits refreshed by tools/refresh-kits.mjs
 /kits/design-kit/
+/kits/agent-kit/
