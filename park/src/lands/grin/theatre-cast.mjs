@@ -12,7 +12,7 @@ import {liningCounter} from './madam-lining.mjs'
 import {grinCounter} from './split-grins-stand.mjs'
 
 // ================================================================================================================
-// DEEP GLOW (Studio 8-10): original mineral creatures. Dame Clast is grouped with the crystal creatures (#9 spoken note).
+// DEEP GLOW (Studio 8-10): original mineral creatures. Dame Clast is grouped with the crystal creatures.
 // ================================================================================================================
 
 // ================================================================================================================
@@ -33,7 +33,7 @@ export default function buildTheatreCast(){
  // ---- GOO SLUICE (level 0): east wall, x -29.0..-28.15 ---------------------------------------------------------------
  ctx.group('details0')
  {
-  const f=frame(-28.18,L0,34.5,0,1)      // polish2 had moved this to z 40.1 to dodge the old Mondomold island; goo2 has since moved Mondomold away and put the foam blaster at z 38.75..39.55
+  const f=frame(-28.18,L0,34.5,0,1)
   mutation(f)
   // Goo Crew / Gloop Lab stand
   const nz=37.5, ex=-28.18
@@ -50,7 +50,7 @@ export default function buildTheatreCast(){
  // ---- UNDERSTONE: Deep Glow cradle in the south-east pocket (aisle to S5/I stays 4 m, S5/E gap 0.3 m) ----------------
  {
   const x0=2.1, x1=5.4, z0=57.5, cx=(x0+x1)/2
-  ctx.put('box',cx,L0+1.2,z0+.04,x1-x0,2.2,.06,'#4d4290',0,0,0,true)      // polish2: lit violet backdrop, the granite Vug and the cloaked figures read against it
+  ctx.put('box',cx,L0+1.2,z0+.04,x1-x0,2.2,.06,'#4d4290',0,0,0,true)      // lit violet backdrop, so the granite Vug and the cloaked figures read against it
   ctx.sign('Deep Glow',cx,L0+2.05,z0+.09,2.2,.4,'#3a2370',PI,'#ffe14a')
   // rock cradle: dark base slab, rough boulders on the rim, crystal clusters at both ends
   plinth(cx,L0,z0+.7,x1-x0,1.2,.22,'#2b2540','#6a4ac0')
@@ -74,7 +74,7 @@ export default function buildTheatreCast(){
   for(const dz of [-1,1]) ctx.put('box',nx-.02,L0+.9,nz+dz*.76,.5,1.8,.06,wl,0,0,0,false)  // sides
   ctx.put('box',nx-.02,L0+1.83,nz,.56,.06,1.62,wl,0,0,0,false)
   ctx.put('box',nx-.02,L0+.04,nz,.5,.08,1.5,wl,0,0,0,false)
-  ctx.put('box',nx-.245,L0+.92,nz,.012,1.7,1.4,'#3d6a85',0,0,0,true)             // polish2: lit lagoon-blue back so periwinkle Sniffle and the pearls read
+  ctx.put('box',nx-.245,L0+.92,nz,.012,1.7,1.4,'#3d6a85',0,0,0,true)             // lit lagoon-blue back so periwinkle Sniffle and the pearls read
   for(let i=0;i<7;i++){const a=-PI*.4+i*PI*.8/6;ctx.put('seed',nx-.05,L0+1.7-.2*Math.cos(a*1.4)+.08,nz+.6*Math.sin(a),.022,.022,.022,'#f4f0e8',0,0,0,true);   // pearl chimes
    ctx.beam([nx-.05,L0+1.78,nz+.6*Math.sin(a)],[nx-.05,L0+1.55-.1*Math.cos(a*1.4),nz+.6*Math.sin(a)],.004,'#d8d0c0')}
   const f=frame(nx,L0+.08,nz,PI,1.3); sniffle(f)

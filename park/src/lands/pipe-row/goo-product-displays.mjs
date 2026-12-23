@@ -9,7 +9,7 @@ import gunkPortholeUrl from '../../../assets/logos/gunkworks-porthole.png?inline
 
 export function buildGooProductDisplays({group,put,G,env,std,cube,gooM,sph,chromeM,ooze,M,glint,CHROME,dome}){
   // ======================================================================================================
-  // goo2 seat, Products #158-176 (new verdicts). Rough blocking, same 'goo0' group.
+  // Products #158-176, rough blocking, same 'goo0' group.
   //   #158-159 Black Lagoon tin (look kept, radio retired): entrance pocket of the Sluice, beside the Nightsilk header.
   //   #160 Blue Basin: Agate Lagoon (S7), east side, beside the S7/I island (home of its stock).
   //   #169-170 Foam blaster (F badge only): exit pocket on the Sluice east wall.

@@ -62,7 +62,7 @@ export function drip(a,x,y,len,w,col){
   a.beginPath();a.arc(x,y+len,w*.85,0,PI*2);a.fill()
 }
 // #158 logo LOOK (cream drippy capitals with teal lower halves and drips, an orange sun, ripples on black), drawn on a round slip cover.
-// The two words are one constant so the name can be swapped back in one line: ['BLACK','LAGOON'] is the original, see applied/goo2.md.
+// The two words are one constant so the name can be swapped back in one line: ['BLACK','LAGOON'] is the original.
 export const TIN_WORDS=['NIGHT','SILK']
 export function tinLid(a,cw,ch){
   const R=cw/2,rand=rng(158)

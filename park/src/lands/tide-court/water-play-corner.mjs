@@ -1,7 +1,7 @@
 // Water play corner of the Agate Lagoon (S7, level 0), along the west wall facing east: Splash Targets (z 44.35..46.75) and
 // Triple Spray blasters over the Puddlepuff tub (z 49.2..50.9), with the Sniffle cabinet between them, and the Slime Division
 // bench on the east wall by the Goo Sluice exit (x -27.5..-26.62, z 45.65..47.85).
-// Products 181-197 "Slime and water toys" (Steven, Products 181-209 notes). Presentation only: no stock or schedule rows.
+// Products 181-197 "Slime and water toys". Presentation only: no stock or schedule rows.
 // Original names and art only: no playing cards, no Earth animals, no real marks.
 
 // Original names and art only: no playing cards, no Earth animals, no real marks. "Three Aces" is replaced by "Drop Trio";
@@ -264,7 +264,7 @@ export default function buildWaterPlayCorner(){
 
  // =====================================================================================================================
  //  SLIME DIVISION stretch lab and the Sludge Wink placeholder: S7 east wall, just outside the Goo Sluice exit
- //  (the sluice interior is full after goo2). Authored in bench-local coordinates (x along the bench, z toward the wall,
+ //  (the sluice interior is full). Authored in bench-local coordinates (x along the bench, z toward the wall,
  //  front faces -z) and rotated 90 degrees onto the east wall: it faces west into the aisle.
  // =====================================================================================================================
  const XW=-26.62, ZB=46.75, XB=-38.5, ZBK=39.84                       // wall face, bench centre along the wall, authoring origin
