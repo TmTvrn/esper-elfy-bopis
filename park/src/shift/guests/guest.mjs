@@ -146,6 +146,7 @@ export function createGuest({species, tint, still = false}) {
         const g = words.born,
           s = still ? 1 : g < 0.22 ? 1 + 0.25 * Math.sin((g / 0.22) * Math.PI) - (1 - g / 0.22) ** 2 : 1
         words.visible = !moody || far < NEAR
+        words.material.depthTest = far > NEAR // up close, no lamp or beam may run through the words
         words.scale.set(512 * 0.0031 * s * size, words.tall * s * size, 1)
         words.position.y = puppet.top + 0.14
         if (wordsFor <= 0) guest.say(null)
