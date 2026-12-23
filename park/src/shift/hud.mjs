@@ -4,7 +4,6 @@ import {escapeHtml} from '../guest/html.mjs'
 import {CSS} from './hud-styles.mjs'
 import {mmss, introScreen, pauseScreen, summaryScreen} from './hud-screens.mjs'
 import {createSmallPlay} from './hud-small-play.mjs'
-import {createFront} from './wrist/front.mjs'
 
 const el = (tag, cls, html = '') => {
   const e = document.createElement(tag)
@@ -131,24 +130,13 @@ export class Hud {
     this.root.classList.toggle('on-the-wrist', on)
   }
   screen(html) {
-    this.front?.hide()
     this.panel.hidden = !html
     document.body.classList.toggle('paused', !!html)
     this.panel.innerHTML = html ? `<div class="card">${html}</div>` : ''
     if (html) this.panel.querySelector('.first')?.focus({preventScroll: true})
   }
-  /** The way into the game: the cuff's own menu, or the plain card if the menu cannot be drawn. */
   intro(ready, best) {
-    try {
-      this.front ??= createFront({action: this.on.action})
-      if (!this.front.open) this.screen('')
-      this.front.show({ready, best})
-      document.body.classList.add('paused')
-    } catch (error) {
-      console.error('The front menu stopped:', error)
-      this.front = {hide() {}}
-      this.screen(introScreen({touch: this.touch, ready, best}))
-    }
+    this.screen(introScreen({touch: this.touch, ready, best}))
   }
   stroll(on) {
     this.rideCard.classList.remove('lift')

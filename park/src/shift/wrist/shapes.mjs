@@ -60,16 +60,24 @@ export function ring(w, h, shape = 'pod', pad = 0) {
   return out
 }
 const n1 = v => Math.round(v * 10) / 10
-/** A closed smooth line through points. */
-export function smooth(P, pull = 1 / 6) {
-  const n = P.length
+/** A closed smooth line through points. Each handle is a third of its own piece, so a long side never overshoots into a short corner. */
+export function smooth(P) {
+  const n = P.length,
+    gap = P.map((b, i) => Math.hypot(P[(i + 1) % n][0] - b[0], P[(i + 1) % n][1] - b[1])),
+    lean = P.map((b, i) => {
+      const h = (i + n - 1) % n,
+        x = P[(i + 1) % n][0] - P[h][0],
+        y = P[(i + 1) % n][1] - P[h][1],
+        d = Math.hypot(x, y) || 1
+      return [x / d / 3, y / d / 3]
+    })
   let d = `M${n1(P[0][0])} ${n1(P[0][1])}`
   for (let i = 0; i < n; i++) {
-    const a = P[(i + n - 1) % n],
-      b = P[i],
-      c = P[(i + 1) % n],
-      e = P[(i + 2) % n]
-    d += `C${n1(b[0] + (c[0] - a[0]) * pull)} ${n1(b[1] + (c[1] - a[1]) * pull)} ${n1(c[0] - (e[0] - b[0]) * pull)} ${n1(c[1] - (e[1] - b[1]) * pull)} ${n1(c[0])} ${n1(c[1])}`
+    const c = P[(i + 1) % n],
+      g = gap[i],
+      [bx, by] = lean[i],
+      [cx, cy] = lean[(i + 1) % n]
+    d += `C${n1(P[i][0] + bx * g)} ${n1(P[i][1] + by * g)} ${n1(c[0] - cx * g)} ${n1(c[1] - cy * g)} ${n1(c[0])} ${n1(c[1])}`
   }
   return d + 'Z'
 }

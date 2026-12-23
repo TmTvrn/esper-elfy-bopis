@@ -28,7 +28,11 @@ export function pick({label, text, value, choices, change}) {
     }),
     show = v => set.forEach((b, i) => b.setAttribute('aria-checked', choices[i][0] === v))
   show(value)
-  const e = pod([make('b', '', label), text && make('div', 'dw-dim', text), make('div', 'set', set)], {shape: 'slab', cls: 'dw-pick', flat: true})
+  const e = pod([make('b', '', label), text && make('div', 'dw-dim', text), make('div', 'set', set)], {
+    shape: 'slab',
+    cls: 'dw-pick',
+    flat: true,
+  })
   e.setAttribute('role', 'radiogroup')
   e.setAttribute('aria-label', label)
   return e
@@ -43,7 +47,15 @@ export function control(id, settings, changed) {
   if (s.choices) return pick({label: s.name, text: s.note, value: settings[id], choices: s.choices, change: put})
   if (s.range) {
     const [min, max, step] = s.range
-    return slider({label: s.name, value: settings[id], min, max, step, show: v => (s.percent ? Math.round(v * 100) + '%' : String(+v.toFixed(2))), change: put})
+    return slider({
+      label: s.name,
+      value: settings[id],
+      min,
+      max,
+      step,
+      show: v => (s.percent ? Math.round(v * 100) + '%' : String(+v.toFixed(2))),
+      change: put,
+    })
   }
   return toggle({label: s.name, text: s.note, value: settings[id], change: put})
 }
@@ -67,13 +79,19 @@ export function openSettings({settings = loadSettings(), changed, back, more = [
       screen.close()
       back?.()
     },
-    bar = tabs(groups.map(g => ({id: g, label: g})), {change: show}),
+    bar = tabs(
+      groups.map(g => ({id: g, label: g})),
+      {change: show},
+    ),
     screen = openScreen({
       cls: 'dw-settings',
       hour,
       first: bar.children[1],
       back: () => (voice('back'), close(), true),
-      inside: make('div', 'box', [bar, pane([list, make('div', 'dw-actions', [button({label: 'Back', icon: 'back', sound: 'back', press: close}), ...more])])]),
+      inside: make('div', 'box', [
+        bar,
+        pane([list, make('div', 'dw-actions', [button({label: 'Back', icon: 'back', sound: 'back', press: close}), ...more])]),
+      ]),
     })
   show(groups[0])
   return screen

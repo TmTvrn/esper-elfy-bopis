@@ -1,6 +1,6 @@
 // Every screen of the device, without the park.
 //   node tools/day-shot.mjs out.jpg --lab wrist --do "lab.cuff(20)"
-// lab.kit(hour) · play(hour, 'calm' | 'rush') · cuff(hour, page) · home(hour) · result(hour) · pause(hour) · behind(url): a picture to lay it on
+// lab.kit(hour) · play(hour, 'calm' | 'rush') · cuff(hour, page) · home(hour) · settings(hour) · result(hour, score) · behind(url): a picture to lay it on
 import layout from '../../../data/layout.json'
 import {lettering} from '../../style/lettering.mjs'
 import {labPieces} from './lab-pieces.mjs'
@@ -35,12 +35,15 @@ window.lab = {
     clean()
     shown.push(labPieces(hour))
   },
-  play(hour = 11, mood = 'rush') {
+  /** extra: parts of the view to set, for example {hand: {...}}. */
+  play(hour = 11, mood = 'rush', extra) {
     clean()
     const d = day(mood),
+      seen = d.view,
       g = createGlance({keyFor: a => CAP[a] || a, hour, sonar: {}}),
       stop = everyFrame((dt, now) => {
         d.t += dt
+        d.view = () => ({...seen.call(d), ...extra})
         g.frame(d, dt, now)
       })
     shown.push(() => {

@@ -259,16 +259,16 @@ export function buildScenes(env) {
   }
   // ---- practice: one pack, one tote, again and again ----
   {
-    const S = stage({ground: '#a4e06a', back: '#d4f5a0', at: [0, 1.7, 5], to: [0, 0.72, 0], fov: 27}),
+    const S = stage({ground: '#a4e06a', back: '#d4f5a0', at: [0, 1.9, 5.6], to: [0, 0.74, 0], fov: 27}),
       tote = new T.Group(),
       toy = pack(0, 0.4, 0.46, 0.26),
-      ringed = put(S.scene, torus(0.62, 0.035), glow('#ffffff', 0.8), 0.5, 0.03, 0, {r: [PI / 2, 0, 0], shade: false})
+      ringed = put(S.scene, torus(0.62, 0.035), glow('#ffffff', 0.8), 0.22, 0.03, 0, {r: [PI / 2, 0, 0], shade: false})
     const side = gloss(TOTE[1].color)
     for (const [w, d, x, z] of [[1.06, 0.06, 0, 0.36], [1.06, 0.06, 0, -0.36], [0.06, 0.72, 0.52, 0], [0.06, 0.72, -0.52, 0]])
       put(tote, soft(w, 0.56, d, 0.028), side, x, 0.29, z)
     put(tote, soft(1.06, 0.05, 0.74, 0.02), side, 0, 0.03, 0)
     put(tote, soft(1.16, 0.08, 0.1, 0.035), gloss('#fff8e6'), 0, 0.58, 0.38)
-    tote.position.set(0.5, 0, 0)
+    tote.position.set(0.22, 0, 0)
     toy.children.forEach(m => (m.castShadow = true))
     S.scene.add(tote, toy)
     out.practice = {
@@ -278,7 +278,7 @@ export function buildScenes(env) {
           f = k < 0.42 ? ease(k / 0.42) : 1,
           land = max(0, 1 - abs(k - 0.45) * 14),
           away = k > 0.86 ? ease((k - 0.86) / 0.14) : 0
-        toy.position.set(-1.15 + 1.65 * f, 0.02 + sin(PI * f) * 1.25 + f * 0.1 - away * 0.2, 0)
+        toy.position.set(-0.95 + 1.17 * f, 0.02 + sin(PI * f) * 1.25 + f * 0.1 - away * 0.2, 0)
         toy.rotation.set(0, f * PI * 2, sin(PI * f) * -0.5)
         toy.scale.setScalar(k < 0.05 ? ease(k / 0.05) : 1 - away)
         tote.scale.set(1 + land * 0.07, 1 - land * 0.13, 1 + land * 0.07)
@@ -483,7 +483,7 @@ export function buildScenes(env) {
   {
     const S = stage({ground: '#8fa9d8', back: '#c9dbf7', at: [0, 1.9, 4.8], to: [0, 0.66, 0], fov: 27}),
       board = new T.Group()
-    put(board, soft(2.1, 1.42, 0.2, 0.3), gloss('#ffffff'), 0, 0, 0)
+    put(board, soft(2.1, 1.42, 0.2, 0.3), gloss('#6f86e8'), 0, 0, 0)
     const knobs = [['#ff8a4c', -0.55, 0.28], ['#34c9c2', 0.1, 0.28]].map(([c, x, y]) => {
       const k = new T.Group()
       put(k, disc(0.25, 0.16, 0.22), gloss(c), 0, 0, 0.08, {r: [PI / 2, 0, 0]})
@@ -492,8 +492,8 @@ export function buildScenes(env) {
       board.add(k)
       return k
     })
-    put(board, soft(1.3, 0.13, 0.05, 0.06), gloss('#4a5f94'), -0.22, -0.34, 0.11)
-    const bead = put(board, ball(0.15), gloss('#8f7bff'), 0, -0.34, 0.2),
+    put(board, soft(1.3, 0.13, 0.05, 0.06), gloss('#33437f'), -0.22, -0.34, 0.11)
+    const bead = put(board, ball(0.15), gloss('#ffd34d'), 0, -0.34, 0.2),
       lever = new T.Group()
     put(lever, disc(0.035, 0.46, 0.03, 14), gloss('#5a6fa8'), 0, 0.23, 0)
     put(lever, ball(0.12), gloss('#ff6f91'), 0, 0.48, 0)
@@ -504,6 +504,7 @@ export function buildScenes(env) {
     )
     board.position.set(0, 0.86, 0)
     board.rotation.x = -0.35
+    board.scale.setScalar(0.78)
     S.scene.add(board)
     out.settings = {
       ...S,

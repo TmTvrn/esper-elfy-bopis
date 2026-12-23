@@ -103,6 +103,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
   }
   const mouse = e => {
     if (!document.pointerLockElement || !focus) return
+    e.stopImmediatePropagation() // the head holds still
     dx += e.movementX
     dy += e.movementY
     if (Math.hypot(dx, dy) < MOUSE_STEP) return

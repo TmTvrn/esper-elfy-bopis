@@ -39,6 +39,7 @@ color:var(--ink);font:500 calc(15*var(--t))/1.35 system-ui,sans-serif;-webkit-us
 .dew button:hover,.dew button[aria-selected=true]{background:none}.dew button:focus-visible{outline:none}
 .dew button[disabled]{cursor:default;opacity:.5}
 .dew .dw-button,.dew .dw-tab{color:var(--ink)}
+:where(.dew .dw-dressed){color:var(--ink)}
 .dew.dw-plainfocus :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:14px}
 .dw-button{display:inline-flex;align-items:center;justify-content:center;gap:calc(9*var(--u));padding:calc(10*var(--u)) calc(20*var(--u)) calc(11*var(--u));min-height:calc(max(40px,44*var(--u)));font:600 calc(16.5*var(--t))/1.1 Fredoka,system-ui,sans-serif;transition:transform var(--press);isolation:isolate}
 .dw-button:active,.dw-squeeze{transform:scale(.965,.93)}

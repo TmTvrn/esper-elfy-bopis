@@ -8,15 +8,23 @@ import {createTotePods} from './tote-pods.mjs'
 import {createCurb} from './curb.mjs'
 import {createChargeTube} from './charge-tube.mjs'
 import {createNotes} from './notes.mjs'
+import {createPalm} from './palm.mjs'
 import {createSonar} from './sonar.mjs'
 import {icon} from './icons.mjs'
 
 const READ_EVERY = 0.1 // seconds between two looks at the day
-/** keyFor(action): what to press, for the device last used. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
-export function createGlance({keyFor, still, sonar, hour}) {
+/** keyFor(action): what to press, for the device last used. act(name, value): to the day. sonar: {scene, cam, spotOf(line), level()} or nothing without a park. */
+export function createGlance({keyFor, still, sonar, hour, act = () => {}}) {
   addCss('dw-glance-css', glanceCss)
   const root = createSurface({cls: 'dw-glance', hour}),
-    pieces = [createSunArc(), createScore(), createTotePods({still}), createCurb({still}), createNotes({keyFor})],
+    pieces = [
+      createSunArc(),
+      createScore(),
+      createTotePods({still}),
+      createCurb({still}),
+      createNotes({keyFor}),
+      createPalm({act, keyFor}),
+    ],
     tube = createChargeTube({still}),
     ping = createSonar({...sonar, root, still}),
     prompt = make('div', 'prompt', [make('span', 'dw-key'), make('b')]),

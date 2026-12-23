@@ -33,7 +33,7 @@ function podOf(i) {
     get order() {
       return order
     },
-    read(o) {
+    read(o, lit) {
       if ((o?.no ?? null) !== (order?.no ?? null)) {
         size.v = o ? 5 : -3
         level.jump(0)
@@ -45,7 +45,7 @@ function podOf(i) {
       const late = o && o.left < LAST,
         soon = o && o.left < SOON
       size.to = !o ? 0.62 : late ? 1.12 : 1
-      const cls = `tote ${o ? 'full' : 'empty'} ${soon ? 'soon' : ''} ${late ? 'late' : ''} ${o?.flash ? 'flash' : ''} ${o?.melt > 0.72 ? 'melt drip' : o?.melt > 0.38 ? 'melt' : ''} ${got === want && o ? 'whole' : ''}`
+      const cls = `tote ${o ? 'full' : 'empty'} ${soon ? 'soon' : ''} ${late ? 'late' : ''} ${o?.flash ? 'flash' : ''} ${o?.melt > 0.72 ? 'melt drip' : o?.melt > 0.38 ? 'melt' : ''} ${got === want && o ? 'whole' : ''} ${lit ? 'lit' : ''}`
       if (el.className !== cls) el.className = cls
       const t = soon ? mmss(o.left) : ''
       if (left.textContent !== t) left.textContent = t
@@ -91,7 +91,7 @@ export function createTotePods() {
     el,
     read(v) {
       const on = v.orders.filter(o => o.tote >= 0)
-      for (let i = 0; i < 4; i++) pods[i].read(on.find(o => o.tote === i) || null)
+      for (let i = 0; i < 4; i++) pods[i].read(on.find(o => o.tote === i) || null, v.hand?.kind === 'pack' && v.cart.lit === i)
       // The next thing: the line the player chose, else the first open line of the most urgent order.
       const o = on.find(o => o.lines.some(l => l.now && l.state === 'open')) || on.find(o => o.lines.some(l => l.state === 'open')),
         l = o && (o.lines.find(l => l.now && l.state === 'open') || o.lines.find(l => l.state === 'open')),

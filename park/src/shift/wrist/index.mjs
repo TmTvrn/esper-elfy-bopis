@@ -1,9 +1,8 @@
-// The cuff during a day: what is on glass while you work, the device itself when you raise it, and the result when the lights go down.
-// kit.parts.wrist gives other parts: up (is the cuff raised), raise(page), lower(), hide(on) for a scene of their own, result(summary).
+// The cuff during a day: what is on glass while you work, and the device itself when you raise it.
+// kit.parts.wrist gives other parts: up (is the cuff raised), raise(page), lower() and hide(on) for a scene of their own.
 import {giveVoice, suit} from './kit.mjs'
 import {createGlance} from './glance.mjs'
 import {createCuff} from './cuff.mjs'
-import {openResult} from './result.mjs'
 import {picturesFrom} from './toy-pictures.mjs'
 import {remember} from './catalog.mjs'
 
@@ -14,7 +13,6 @@ export function createWristPart(kit) {
     cuff = null,
     now = null, // the running day
     off = null,
-    result = null,
     hidden = false,
     dressed = ''
   const input = kit.controls?.input,
@@ -31,20 +29,21 @@ export function createWristPart(kit) {
   }
   const act = (name, value) => now?.act(name, value)
   function listen(a) {
-    if (!now || result) return false
+    if (!now || hidden || now.ownsScreen) return false
     if (a === 'cuff') {
       part.up ? cuff.lower() : part.raise()
       return true
     }
     return cuff.act(a)
   }
-  /** Without the training part's input, Tab and Q are ours. */
+  /** Q turns the page, and the numbers choose, also when the training part's input is off. */
   function keys(e) {
-    if (e.code === 'Tab' && !e.repeat) {
-      e.preventDefault()
-      e.stopImmediatePropagation()
-      listen('cuff')
-    } else if (cuff?.up && (e.code === 'KeyQ' || /^Digit\d$/.test(e.code)) && listen(e.code === 'KeyQ' ? 'next' : 'choice' + e.code[5])) {
+    if (
+      !e.defaultPrevented &&
+      cuff?.up &&
+      (e.code === 'KeyQ' || /^Digit\d$/.test(e.code)) &&
+      listen(e.code === 'KeyQ' ? 'next' : 'choice' + e.code[5])
+    ) {
       e.preventDefault()
       e.stopImmediatePropagation()
     }
@@ -73,32 +72,32 @@ export function createWristPart(kit) {
       addEventListener('keydown', keys, true)
     },
     frame(day, eye, dt, t) {
+      if (!glance) return
+      // A spree draws its own screen.
+      if (glance.root.hidden !== (hidden || day.done || !!day.ownsScreen)) glance.root.hidden = !glance.root.hidden
+      if (day.ownsScreen) return cuff.up && cuff.lower()
       const s = [kit.settings.textSize, kit.settings.contrast].join()
       if (s !== dressed) {
         dressed = s
         suit(kit.settings)
       }
-      if (hidden || result) return
+      if (hidden) return
       glance.frame(day, dt, t)
       cuff.frame(dt, glance.view)
     },
     event(e, day) {
-      if (e.kind === 'dayOver') {
-        cuff?.lower()
-        // The crew part may have a scene in the office first; it then calls result() itself.
-        if (!kit.parts.crew?.hasOffice) part.result(e.summary)
-        return
-      }
+      if (e.kind === 'dayOver') return cuff?.lower()
       if (e.kind === 'picked' && e.key) remember(e.key)
       if (!hidden) glance?.event(e, day)
     },
+    /** The same from the shift's own keys: Tab is still called by its old name there. */
+    action: a => listen(a === 'toggleView' ? 'cuff' : a),
     end() {
       off?.()
       removeEventListener('keydown', keys, true)
-      result?.close()
       cuff?.end()
       glance?.end()
-      glance = cuff = now = off = result = null
+      glance = cuff = now = off = null
     },
     get up() {
       return !!cuff?.up
@@ -111,29 +110,6 @@ export function createWristPart(kit) {
     hide(on = true) {
       hidden = on
       if (on) cuff?.lower()
-      if (glance) glance.root.hidden = on
-    },
-    /** The result of the day. choices: other buttons than the usual ones. */
-    result(summary = now?.summary(), choices) {
-      if (result || !now) return
-      glance.root.hidden = true
-      const go = a => () => {
-        result?.close()
-        result = null
-        kit.action(a)
-      }
-      result = openResult(
-        summary,
-        choices || [
-          {
-            label: summary.letGo ? 'Be rehired on Monday' : summary.weekday >= 4 ? 'On to the next week' : 'Clock in tomorrow',
-            icon: 'week',
-            press: go('restart'),
-          },
-          {label: 'Home', icon: 'home', press: go('choose')},
-        ],
-      )
-      return result
     },
   }
   return part

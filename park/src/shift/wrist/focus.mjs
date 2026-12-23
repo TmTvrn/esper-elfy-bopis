@@ -157,7 +157,8 @@ if (typeof window !== 'undefined')
     e => {
       const f = topFocus(),
         a = KEYS[e.code]
-      if (!f?.keys || !a || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return
+      if (e.defaultPrevented || !f?.keys || !a || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
+        return
       if (e.repeat && (a === 'ok' || a === 'back')) return e.preventDefault()
       if (f.act(a)) {
         e.preventDefault()

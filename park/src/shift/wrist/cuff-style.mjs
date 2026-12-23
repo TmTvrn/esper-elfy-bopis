@@ -58,7 +58,7 @@ export const cuffCss = `
 .m-stage{position:relative;min-width:0;min-height:0}.m-sheet{position:absolute;inset:0;cursor:crosshair}.m-sheet>svg{width:100%;height:100%;overflow:visible}
 .m-sheet .slabs rect{fill:var(--well);stroke:var(--rim-b);stroke-opacity:.35;stroke-width:.4}
 .m-sheet .land{fill:var(--l);stroke:#fff;stroke-width:.7;stroke-opacity:.85;filter:drop-shadow(0 .5px 0 var(--e))}
-.m-name{display:flex;flex-direction:column;align-items:center;gap:.1em;font-family:Fredoka,system-ui;font-weight:600;line-height:1.05;text-align:center;color:#10203a;-webkit-text-stroke:.3em #ffffffe0;paint-order:stroke fill}.m-name .dw-land{font-size:.86em;box-shadow:inset 0 0 0 .1em #ffffff8c,0 0 0 .1em var(--w1)}
+.m-name{display:flex;flex-direction:column;align-items:center;gap:.1em;font-family:Fredoka,system-ui;font-weight:600;line-height:1.05;text-align:center;color:#10203a;-webkit-text-stroke:.3em #ffffffe0;paint-order:stroke fill}.m-name.mark span{display:none}.m-name .dw-land{font-size:.86em;box-shadow:inset 0 0 0 .1em #ffffff8c,0 0 0 .1em var(--w1)}
 .m-sheet .baypin{fill:#ffcf5c;stroke:#6b3500;stroke-width:1.6}.m-sheet text{font:700 15px Fredoka,system-ui;text-anchor:middle;fill:#3d1e00}
 .m-sheet .cartpin circle{fill:#fff;stroke:#0f324d;stroke-width:2}.m-sheet .cartpin{color:#0f324d}
 .m-sheet .you path{fill:#ff5d8f;stroke:#fff;stroke-width:2.4}.m-sheet .you circle{fill:#fff}.m-sheet .you .pulse{fill:#ff5d8f;fill-opacity:.3;animation:dwbreathe 1.6s ease-in-out infinite}

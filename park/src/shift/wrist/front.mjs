@@ -1,39 +1,44 @@
 // The way into the game. The shift asks for its front card; this shows the menu instead, and hands the choice back as the same actions.
 import {createHome} from './home/home.mjs'
-import {giveVoice, make, modal, suit, toggle} from './kit.mjs'
+import {everyFrame, giveVoice, make, modal, suit, toggle} from './kit.mjs'
 import {openCatalog, found} from './catalog.mjs'
 import {picturesFrom} from './toy-pictures.mjs'
 import {openSettings} from './settings-screen.mjs'
 import {openSave} from '../day/save.mjs'
-import {loadSettings, saveSettings} from '../training/settings.mjs'
+import {saveSettings} from '../training/settings.mjs'
+import {theSound} from '../sound/device.mjs'
+import {padKeys} from './pad-keys.mjs'
 import {mmss} from './tote-pods.mjs'
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 let woken = false // the cuff wakes up once a visit
 
-/**
- * action(name): the shift's own actions, 'start:day' and so on. pages: {id: ({back}) => screen}, for what opens
- * above the menu instead of leaving it. sounds: what theSound() gives, if there is any.
- */
-export function createFront({action, pages = {}, sounds}) {
+/** kit: what the shift gives its parts. pages: {id: ({back}) => screen}, for what opens above the menu instead of leaving it. */
+export function createFront(kit, pages = {}) {
   let home = null,
     ready = false,
-    best = {}
+    best = {},
+    pad = null,
+    hum = null // keeps the music going while no day does
+  const action = a => kit.action(a),
+    sounds = theSound()
   const save = openSave()
-  const start = (how, then) => {
-    then?.()
+  const start = how => {
     me.hide()
     action('start:' + how)
   }
   function weekPage() {
     const w = save.week,
-      settings = loadSettings()
+      settings = kit.settings
     home.above(true)
     const relaxed = toggle({
       label: 'Relaxed day',
       text: 'Patient guests, a line on the floor, no write-ups',
       value: settings.relaxed,
-      change: v => saveSettings({...settings, relaxed: v}),
+      change: v => {
+        settings.relaxed = v
+        saveSettings(settings)
+      },
     })
     modal({
       title: `${DAYS[w.day]}, week ${w.number}`,
@@ -69,7 +74,7 @@ export function createFront({action, pages = {}, sounds}) {
     if (page) {
       home.above(true)
       const back = () => home?.above(false)
-      if (page({back, start: how => start(how)}) === null) back()
+      page({back, settings: kit.settings})
       return 'above'
     }
     if (peek) return
@@ -77,23 +82,22 @@ export function createFront({action, pages = {}, sounds}) {
     me.hide()
     action('room')
   }
+  const unlock = () => sounds.unlock()
   const me = {
     get open() {
       return !!home
     },
-    show(state = {}) {
-      ready = state.ready ?? ready
-      best = state.best ?? best
-      const s = window.study
-      if (ready && s?.ctx?.stock?.hold) picturesFrom({renderer: s.renderer, hold: s.ctx.stock.hold})
+    show(isReady, bests) {
+      ready = isReady
+      best = bests || {}
+      const hold = kit.ctx?.stock?.hold
+      if (ready && hold) picturesFrom({renderer: kit.renderer, hold})
       if (home) return home.refresh()
-      suit(loadSettings())
-      if (sounds) {
-        giveVoice((n, o) => sounds.play(n, o))
-        sounds.mood?.('menu')
-        addEventListener('pointerdown', () => sounds.unlock?.(), {once: true})
-        addEventListener('keydown', () => sounds.unlock?.(), {once: true})
-      }
+      suit(kit.settings)
+      giveVoice((n, o) => sounds.play(n, o))
+      sounds.mood('menu')
+      addEventListener('pointerdown', unlock, {once: true})
+      addEventListener('keydown', unlock, {once: true})
       home = createHome({
         open,
         boot: !woken,
@@ -112,11 +116,15 @@ export function createFront({action, pages = {}, sounds}) {
         }),
       })
       woken = true
+      pad ??= padKeys()
+      hum ??= everyFrame(dt => sounds.tick(dt))
     },
     hide() {
-      sounds?.mood?.(null)
+      if (home) sounds.mood(null)
       home?.close()
-      home = null
+      pad?.()
+      hum?.()
+      home = pad = hum = null
     },
   }
   return me

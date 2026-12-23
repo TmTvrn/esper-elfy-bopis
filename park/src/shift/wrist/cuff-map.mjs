@@ -1,7 +1,7 @@
 // The Map page: the park's plan drawn as ponds of light. It shows the lands, the bays, the cart, you, and the flags you set yourself.
 // It does not show the way, and it does not say which land to go to. That is what you are here for.
 import {make, button, icon, landMark} from './kit.mjs'
-import {lively, mixHex} from './mix.mjs'
+import {mixHex} from './mix.mjs'
 import {LANDS} from '../../core/lands.mjs'
 import {createParkPlan, heart} from '../../guest/park-plan.mjs'
 import {LEVEL} from '../sim/work-terms.mjs'
@@ -60,18 +60,26 @@ export function createMapPage({ctx, where, bays = []}) {
       z0 = Math.min(...zs) - 4,
       z1 = Math.max(...zs) + 4,
       px = Math.max((x1 - x0) / 760, (z1 - z0) / 400) // meters in one of the kit's pixels, about
-    const named = new Set(),
+    const seen = new Set(),
       sorted = [...lands].sort((a, b) => heart(b.outline).r - heart(a.outline).r)
     let shapes = '',
       marks = ''
+    // Names must not lie on each other: the smaller land keeps only its mark.
+    const taken = [],
+      free = (x, y, w) => {
+        if (taken.some(t => Math.abs(t.x - x) < (t.w + w) / 2 && Math.abs(t.y - y) < 46 * px)) return false
+        taken.push({x, y, w})
+        return true
+      }
     for (const a of sorted) {
       const c = LANDS[a.land],
-        tint = lively(a.land === 'crew' ? '#8fa9bd' : mixHex(c.wall[1], c.wall[2], 0.5))
+        tint = mixHex(a.land === 'crew' ? '#8fa9bd' : mixHex(c.wall[1], c.wall[2], 0.5), '#e9fbff', 0.3)
       shapes += `<path class="land ${a.land}" d="${soft(a.outline)}" style="--l:${tint};--e:${mixHex(tint, '#0b2440', 0.45)}"/>`
       const h = heart(a.outline)
-      if (!named.has(a.land) && h.r > 3) {
-        named.add(a.land)
-        marks += `<foreignObject x="${n1(h.x - 60 * px)}" y="${n1(-h.z - 19 * px)}" width="${n1(120 * px)}" height="${n1(52 * px)}" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="m-name" data-land="${a.land}" style="font-size:${px * 13.5}px"></div></foreignObject>`
+      if (!seen.has(a.land) && h.r > 3) {
+        seen.add(a.land)
+        const named = free(h.x, -h.z, (LANDS[a.land].name.length * 7.4 + 8) * px)
+        marks += `<foreignObject x="${n1(h.x - 60 * px)}" y="${n1(-h.z - 19 * px)}" width="${n1(120 * px)}" height="${n1(52 * px)}" style="overflow:visible"><div xmlns="http://www.w3.org/1999/xhtml" class="m-name${named ? '' : ' mark'}" title="${LANDS[a.land].name}" data-land="${a.land}" style="font-size:${px * 13.5}px"></div></foreignObject>`
       }
     }
     const s = `<svg viewBox="${n1(x0)} ${n1(-z1)} ${n1(x1 - x0)} ${n1(z1 - z0)}" preserveAspectRatio="xMidYMid meet"><g class="slabs">${slabs.map(([x, z, w, d]) => `<rect x="${x}" y="${-z - d}" width="${w}" height="${d}" rx="2.5"/>`).join('')}</g>${shapes}<g class="marks">${near.map((b, i) => `<g transform="translate(${b.x - (i % 2) * 24 * px} ${-b.z}) scale(${px * 0.86})"><path class="baypin" d="M0-13C9-13 13-7 13-1 13 8 5 11 0 11S-13 8-13-1C-13-7-9-13 0-13Z"/><text y="5">${b.tag}</text></g>`).join('')}</g>${marks}<g class="flags"></g><g class="cartpin" style="display:none"><g transform="scale(${px})"><circle r="15"/><g transform="translate(-10 -10) scale(.84)">${icon('cart')}</g></g></g><g class="you" style="display:none"><g transform="scale(${px})"><circle class="pulse" r="20"/><path d="M0-15C5-8 10 0 10 6A10 10 0 0 1-10 6C-10 0-5-8 0-15Z"/><circle r="3" cy="5"/></g></g></svg>`
