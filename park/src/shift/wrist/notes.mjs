@@ -1,44 +1,72 @@
-// What people say while you work: a bubble that comes, waits and goes. A flash order comes louder. The newest two are read out in full;
-// an older one draws in to the face that said it. It never needs an answer here; the cuff keeps everything.
+// What people say while you work. At most two voices speak at a time: a lesson and the loudspeaker count, and while the
+// loudspeaker talks nobody else does. The others wait their turn; one that waited too long, or was talked over, is only the
+// little face of who said it. Nothing is lost: the cuff keeps every message.
 import {make, dress, icon, whoFace} from './kit.mjs'
 
-const STAY = 6.5, // seconds
-  MOST = 2, // bubbles in full; one on a small screen
-  SHORT = 520, // pixels of height
-  DOTS = 3
+const STAY = 6.5, // seconds a bubble is up
+  READ = 3, // at least this long before another may take its place
+  WAIT = 14, // after this a waiting message is only a face
+  VOICES = 2,
+  SHORT = 520, // pixels of height: one voice less
+  DOTS = 3,
+  LOOK_EVERY = 0.2
 /** face(id): the picture of a colleague, if there is one. */
 export function createNotes({keyFor, face}) {
   const dots = make('div', 'dots'),
-    el = make('div', 'notes', dots),
-    up = []
+    el = make('div', 'notes', dots)
   el.setAttribute('role', 'status')
-  function add(node, stay, cls) {
-    node.className = 'note ' + cls
-    dress(node, {shape: cls === 'flash' ? 'pod' : 'dropRight'})
-    el.append(node)
-    requestAnimationFrame(() => node.classList.add('on'))
-    up.push({node, left: stay})
-    const most = el.closest('.touch') || innerHeight < SHORT ? 1 : MOST
-    for (const old of up.slice(0, -most))
-      if (old.node.parentNode !== dots)
-        if (old.node.querySelector('.dw-who')) {
-          old.node.classList.add('dot')
-          dots.append(old.node)
-        } else go(old)
-    if (dots.children.length > DOTS) go(up.find(n => n.node === dots.firstChild))
+  let up = [], // bubbles, the oldest first: {node, left, age, who}
+    faces = [],
+    queue = [],
+    look = 0
+  const beside = q => el.closest('.dw-glance')?.querySelector(q)
+  /** How many bubbles there is room for now. */
+  function room() {
+    if (beside('.banner-at>:not([hidden],.out)')) return 0
+    const small = innerHeight < SHORT || beside('.dw-places')?.parentNode.classList.contains('touch')
+    return Math.max(0, VOICES - (beside('.lesson.on') ? 1 : 0) - (small ? 1 : 0))
   }
-  const go = n => {
-    if (up.includes(n)) up.splice(up.indexOf(n), 1)
+  function fade(n) {
     n.node.classList.remove('on')
     n.node.classList.add('gone')
     setTimeout(() => n.node.remove(), 220)
+  }
+  function show(n) {
+    n.node.className = 'note ' + n.cls
+    dress(n.node, {shape: n.cls === 'flash' ? 'pod' : 'dropRight'})
+    el.append(n.node)
+    requestAnimationFrame(() => n.node.classList.add('on'))
+    n.age = 0
+    up.push(n)
+  }
+  function toFace(n) {
+    if (!n.who) return n.node.parentNode && fade(n)
+    if (!n.node.classList.contains('note')) {
+      n.node.className = 'note ' + n.cls
+      dress(n.node, {shape: 'dropRight'})
+    }
+    n.node.classList.add('dot', 'on')
+    n.left = STAY
+    dots.append(n.node)
+    faces.push(n)
+    if (faces.length > DOTS) fade(faces.shift())
+  }
+  const say = n => (n.now ? (show(n), turns()) : queue.push({...n, waited: 0}))
+  function turns() {
+    const most = room()
+    // What answers your own hand is shown at once and pushes the oldest aside.
+    while (up.length > Math.max(most, up.at(-1)?.now ? 1 : 0)) toFace(up.shift())
+    if (!queue.length || !most) return
+    if (up.length === most && up[0].age < READ) return
+    if (up.length === most) toFace(up.shift())
+    show(queue.shift())
   }
   return {
     el,
     event(e) {
       if (e.kind === 'message')
-        add(
-          make('div', '', [
+        say({
+          node: make('div', '', [
             whoFace(e.name || e.from || '?', face?.(e.from)),
             make('div', 'said', [
               e.from && make('small', '', e.name || e.from),
@@ -46,16 +74,17 @@ export function createNotes({keyFor, face}) {
               e.reply?.length && make('div', 'hint', [make('span', 'dw-key', keyFor('cuff')), ' answer']),
             ]),
           ]),
-          STAY,
-          'talk',
-        )
+          left: STAY,
+          cls: 'talk',
+          who: e.from || '?',
+        })
       if (e.kind === 'say' || (!e.kind && e.text && !/^(ride|arrive|end|beep|task|tap|scan)$/.test(e.tone || '')))
-        add(make('div', '', make('p', '', e.text)), 3.6, 'plain ' + (e.tone || ''))
+        say({node: make('div', '', make('p', '', e.text)), left: 3.6, cls: 'plain ' + (e.tone || ''), now: true})
       if (e.kind === 'flash') {
         const o = e.order || {},
           n = o.lines?.length || 1
-        add(
-          make('div', '', [
+        say({
+          node: make('div', '', [
             {html: icon('flash')},
             make('div', '', [
               make('b', '', `Flash order: ${o.guest || 'a guest'}`),
@@ -63,13 +92,23 @@ export function createNotes({keyFor, face}) {
             ]),
             make('span', 'dw-key', keyFor('cuff')),
           ]),
-          8,
-          'flash',
-        )
+          left: 8,
+          cls: 'flash',
+          now: true,
+        })
       }
     },
     frame(dt) {
-      for (const n of [...up]) if ((n.left -= dt) <= 0) go(n)
+      const live = n => ((n.age += dt), (n.left -= dt) > 0 || (fade(n), false))
+      up = up.filter(live)
+      faces = faces.filter(live)
+      if ((look -= dt) > 0) return
+      look = LOOK_EVERY
+      for (const n of queue) n.waited += LOOK_EVERY
+      const late = queue.filter(n => n.waited > WAIT)
+      queue = queue.filter(n => n.waited <= WAIT)
+      late.forEach(toFace)
+      turns()
     },
   }
 }

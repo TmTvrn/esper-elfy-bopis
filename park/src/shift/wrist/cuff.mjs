@@ -36,15 +36,21 @@ export function createCuff({ask, map, arm, hour, changed}) {
       const f = focus
       if (f) requestAnimationFrame(() => f === focus && f.to(e || first(), {silent: true}))
     }
-    pages = {orders: createOrdersPage(ask), messages: createMessagesPage(ask), crew: createCrewPage(ask), map: createMapPage(map)}
+    const plan = createMapPage(map)
+    pages = {
+      orders: createOrdersPage({...ask, slice: plan.slice, light: e => ask.light(e)}),
+      messages: createMessagesPage(ask),
+      crew: createCrewPage(ask),
+      map: plan,
+    }
     bar = tabs(PAGES, {value: last, change: show})
     parts = {clock: numeral('0:00'), spree: make('b'), late: make('b'), ping: dial({size: 54})}
     const pinger = make('button', 'c-ping', [parts.ping, {html: icon('ping')}, make('span', '', 'Ping')])
     pinger.type = 'button'
     pinger.addEventListener('click', () => ask.act('ping'))
     const facts = make('div', 'c-facts', [
-        make('span', 'fact', [{html: icon('spree')}, parts.spree]),
-        make('span', 'fact', [{html: icon('hourglass')}, parts.late]),
+        make('span', 'fact', [{html: icon('spree')}, parts.spree, make('small', '', 'for the spree')]),
+        make('span', 'fact', [{html: icon('hourglass')}, parts.late, make('small', '', 'sorries left')]),
         parts.clock,
       ]),
       page = make('div', 'c-body')
