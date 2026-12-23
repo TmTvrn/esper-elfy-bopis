@@ -109,7 +109,7 @@ export function createHaulView({scene, shelf, still}) {
   function drop(id) {
     const rec = lying.get(id)
     if (!rec) return
-    rec.handle.remove()
+    rec.handle?.remove() // the golden pack is still the shelf's own: only its light to put out
     for (const s of rec.sprites || []) s.removeFromParent()
     lying.delete(id)
   }
