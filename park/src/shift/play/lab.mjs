@@ -3,6 +3,7 @@
 import {makeRng} from '../../../../game/src/core/rng.js'
 import {MoonMarbles} from './moon-marbles.mjs'
 import {createMarblesScreen} from './view/marbles-screen.mjs'
+import {createEndCard} from './view/end-card.mjs'
 import {createWindupGauge} from './view/windup-gauge.mjs'
 import {addPlayStyle} from './view/play-style.mjs'
 
@@ -19,6 +20,19 @@ window.lab = {
     game.drop()
     for (let i = 0; i < 50; i++) game.step(1 / 60)
     screen.draw(game, 1 / 60, {use: 'E'}, false)
+  },
+  end() {
+    clean()
+    const card = createEndCard(() => {})
+    card.set({
+      title: 'Radbug Meadow',
+      big: '41.8',
+      lines: ['New best!', '3 barrels sent flying, 0.5 s each'],
+      seal: 'Meadow Cup',
+      again: 'E',
+      done: 'F',
+    })
+    shown = card
   },
   windup(tension = 0.62) {
     clean()
