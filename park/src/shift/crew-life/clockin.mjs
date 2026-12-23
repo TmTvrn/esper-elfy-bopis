@@ -5,10 +5,10 @@ import {PEOPLE, IDS} from './people.mjs'
 import {BRIEF} from './lines-manager.mjs'
 import {AWAY, CARTS, ROSTER} from './lines-clockin.mjs'
 import {portraits} from './portraits.mjs'
-import {hold} from './scene.mjs'
+import {hold, fit} from './scene.mjs'
 
 const CSS = `
-.dew .cl-roster{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:min(440px,48vw);max-height:calc(100vh - 24px);overflow:auto;padding:18px 22px}
+.dew .cl-roster{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:min(440px,48vw);padding:18px 22px}
 .cl-roster h2{margin:0}
 .cl-people{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}
 .cl-who{display:flex;gap:8px;align-items:center;position:relative;min-width:0;text-align:left}
@@ -23,9 +23,9 @@ const CSS = `
 .cl-carts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0}
 .cl-carts .dw-button{padding:6px 4px;min-width:0;font-size:13px;justify-content:center}
 .cl-carts .dw-button[aria-pressed=true]{border-radius:999px;box-shadow:0 0 0 3px #ffb02e,0 0 14px #ffb02e99}
-.cl-cartnote{font-size:13px;min-height:18px;opacity:.8;margin:0 0 6px}
+.cl-cartnote{font-size:13px;line-height:18px;min-height:18px;opacity:.8;margin:5px 0 14px;text-align:center}
 .cl-roster .dw-button.action{width:100%;justify-content:center}
-@media(max-width:700px){.dew .cl-roster{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none;max-height:62vh}}
+@media(max-width:700px){.dew .cl-roster{right:8px;left:8px;width:auto;top:auto;bottom:8px;translate:none}}
 `
 const EYE = {x: -50.2, y: 1.85, z: 25.4},
   LOOK = {x: -49.2, y: 1.15, z: 31.6}
@@ -148,10 +148,22 @@ export function createClockIn({kit, crew}) {
       'cl-roster',
     )
     const screen = openScreen({inside: panel, first: go, back: () => (done(day, cart), true)})
+    fit(panel)
     const prop = stand(),
       at = new T.Vector3()
     kit.parts.wrist?.hide?.(true)
+    // Ottaline says her two lines while you read them, one after the other
+    const lines = [...two]
+    let next = 0.8
     const release = hold(kit, (dt, t) => {
+      // clocked in some other way (E at the machine, a bot): the roster gets out of the way
+      if (day.phaseId !== 'clockin') return close()
+      if (lines.length && t >= next) {
+        const text = lines.shift(),
+          secs = kit.parts.sound?.play('speak', {who: 'ottaline', text, mood: 'flat'}) || 0.6 + text.length * 0.04
+        crew.talk('ottaline', secs)
+        next = t + secs + 0.3
+      }
       const k = kit.still ? 1 : Math.min(1, t / 2.6),
         e = 1 - (1 - k) ** 3,
         drift = kit.still ? 0 : Math.sin(t * 0.23) * 0.25,
@@ -164,8 +176,6 @@ export function createClockIn({kit, crew}) {
       prop.spin(t)
       kit.draw()
     })
-    // Ottaline says her two lines while you read them
-    crew.talk('ottaline', 6)
     live = {screen, prop, release}
   }
 
