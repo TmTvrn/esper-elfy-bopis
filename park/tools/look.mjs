@@ -26,7 +26,7 @@ const walk = d => {
   for (const f of readdirSync(d)) {
     const p = d + f
     if (statSync(p).isDirectory()) f === 'test' || walk(p + '/')
-    else if (/\.mjs$/.test(f) && !/lab/.test(f)) files.push(p)
+    else if (/\.(mjs|css)$/.test(f) && !/lab/.test(f)) files.push(p)
   }
 }
 walk(ROOT + 'src/')

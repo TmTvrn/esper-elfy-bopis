@@ -25,10 +25,10 @@ export function createLandBanner({where, landAt, busy, beforeCheck}) {
       const name = placeName(land, w.level),
         v = voice(land, name)
       banner.style.setProperty('--accent', c.glow)
-      banner.innerHTML = `<b${v ? ` style="${v.css};font-size:${Math.round((24 * 0.7) / v.cap + 4)}px"` : ''}>${escapeHtml(name)}</b><span>${escapeHtml(STORIES[land] || '')}</span>`
+      banner.innerHTML = `<b${v ? ` style="${v.css};font-size:${Math.round((28 * 0.7) / v.cap + 4)}px"` : ''}>${escapeHtml(name)}</b><span>${escapeHtml(STORIES[land] || '')}</span>`
       banner.classList.add('on')
       clearTimeout(fade)
-      fade = setTimeout(() => banner.classList.remove('on'), 2000)
+      fade = setTimeout(() => banner.classList.remove('on'), 2200 + 30 * (STORIES[land] || '').length)
     }
     if (land || last === undefined) last = land
   }, 200)
