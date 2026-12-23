@@ -1,6 +1,6 @@
 // The Phase Core dial controller at the east end of the Relay Works north wall. Product sheets #380-381.
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
-import {word,rr,rig,lamp,pool} from '../../props/toy-display-kit.mjs'
+import {word,rr,rig,lamp,pool} from '../../props/posed-display-kit.mjs'
 
 const PI=Math.PI
 const F0=ctx.D.levels['0']+.08

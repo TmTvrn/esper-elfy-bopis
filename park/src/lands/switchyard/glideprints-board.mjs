@@ -1,6 +1,6 @@
 // The Glideprints hoverboard over its print backdrop on the Skiff Works hover gear stage. Product sheet #386.
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
-import {word,rr,BLACK,FONT,rig,lamp,pool} from '../../props/toy-display-kit.mjs'
+import {word,rr,BLACK,FONT,rig,lamp,pool} from '../../props/posed-display-kit.mjs'
 import gpArt from '../../../assets/logos/prevn46-glideprints-backdrop.jpg?inline'
 
 const PI=Math.PI

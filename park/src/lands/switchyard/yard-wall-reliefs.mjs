@@ -3,7 +3,7 @@
 import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
-import {mover} from './turntable-court.mjs'
+import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {fall,pool} from '../../render/water.mjs'
 import {ctx} from '../../core/scene-context.mjs'
@@ -78,7 +78,7 @@ function mapWords(){
 }
 
 // ---------- Three lit boxes behind the round openings of the canyon's east cliff. u is minus z, front is -z. ----------
-export const BOXES=[[-61.6,6.4,2.5,1.75],[-66.8,6.9,1.5,1.25],[-80.4,5.6,2.3,2.3]]
+const BOXES=[[-61.6,6.4,2.5,1.75],[-66.8,6.9,1.5,1.25],[-80.4,5.6,2.3,2.3]]
 const FRONT=-.95,BACK=.13
 // An opaque bowl: a ring of wall running back from the collar, and a back plate with a coloured sky.
 function shell(b,a,h,side,back){

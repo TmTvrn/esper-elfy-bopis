@@ -49,12 +49,12 @@ import artCloud from './lands/cloud-garden/cloud-room.mjs'
 import artSkyway from './lands/switchyard/skyway-racer-loop.mjs'
 import artClock from './lands/clockwork-garden/clock-garden.mjs'
 import artStarpost from './lands/star-post/capsule-wall.mjs'
-import artToys3 from './lands/game-night/ghoul-patrol-displays.mjs'
+import buildSmallToyDisplays from './lands/small-toy-displays.mjs'
 import artLagoon from './lands/tide-court/little-lagoon-table.mjs'
 import artMidway from './lands/midway/clockwork-quintet.mjs'
 import artVolcano from './lands/orchard-trail/ember-peak.mjs'
 import artArt3 from './lands/ink-arcade/print-counter.mjs'
-import artToys4 from './lands/switchyard/relay-works.mjs'
+import buildLargeToyDisplays from './lands/large-toy-displays.mjs'
 import artCandy from './lands/canopy-market/sugar-comets-endcap.mjs'
 import artCave from './lands/diggings/understone-tunnel.mjs'
 import {backstage} from './lands/grin/stage-crossover.mjs'
@@ -89,7 +89,7 @@ export const PHASES=[
  {say:'Furnishing the rooms',steps:{
    fit,basin,dock,tanglefin,underway,crew,crewfit,artCrew,artParking,artGarden,artProducts,artBurger,artJewelry,artSnacks,artOutdoor,artCast,artGoo,
    artCurio,artSound,artWorkshop,artVehicles,artGarden2,artStaff2,artLandscape,artJewelry2,artLogos,artWater,artWands,artCloud,artSkyway,artClock,
-   artStarpost,artToys3,artLagoon,artMidway,artVolcano,artArt3,artToys4,artCandy,artCave,bohlook,
+   artStarpost,artToys3:buildSmallToyDisplays,artLagoon,artMidway,artVolcano,artArt3,artToys4:buildLargeToyDisplays,artCandy,artCave,bohlook,
    backstage,sniffle,crewFeast,shiftBriefing,stockControl,canopyDining,arrivalDock,seedCourt,brightBypass,tideWay,scenicTrim,worldSurfaces,nightRig,
  }},
  {say:'Laying out the lands and streets',present:true,steps:{landFront,landNorth,landLoop,landAttic,landCrew,landOut,washrooms}},

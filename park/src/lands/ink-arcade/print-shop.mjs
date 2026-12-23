@@ -2,7 +2,7 @@
 import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
-import {mover} from '../switchyard/turntable-court.mjs'
+import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {randomAt2} from '../../core/random.mjs'
 const PAPER='#f6e5c0',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',[BRASS,BRASS2]=LANDS.paper.metal,WOOD='#2b2456',WOOD2='#4a3f8c',TEAL='#1f8f8c',TEAL2='#11575c',INK='#191426'

@@ -7,7 +7,7 @@ import {buildPhaseCore} from './switchyard/phase-core.mjs'
 import {buildGlideprintsBoard} from './switchyard/glideprints-board.mjs'
 import {buildTuggleToy} from './orchard-trail/tuggle-toy.mjs'
 
-export default function buildToyDisplays(){
+export default function buildLargeToyDisplays(){
  buildAisleSigns()
  buildGyrewayGate()
  buildMoterayRaygun()

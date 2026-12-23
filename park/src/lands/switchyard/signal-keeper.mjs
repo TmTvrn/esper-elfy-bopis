@@ -7,7 +7,6 @@ import {ctx} from '../../core/scene-context.mjs'
 import {define,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
 const PAPER='#fbeccb',PAPER2='#d9ba86',RED='#d8362c',RED2='#7a1a26',TEAL='#1f8f8c',NAVY='#1c1f4a',INK='#10143c',BLUE='#2a35b8',CREAM='#fff3d8',GOLD='#ffc936',[STEEL,STEEL2]=LANDS.yard.metal,WOOD='#a8683c',WOOD2='#6a3a28'
-const circle=(r,n=20,x=0,y=0)=>Array.from({length:n},(_,i)=>[x+r*cos(i*tau/n),y+r*sin(i*tau/n)])
 const star=(r,k=.46,n=5)=>Array.from({length:n*2},(_,i)=>{const t=PI/2+i*PI/n,q=i%2?r*k:r;return [q*cos(t),q*sin(t)]})
 
 // ---------- Ink Arcade: the drop at the moment it lands, before a moon of paper. Faces the street and the room.

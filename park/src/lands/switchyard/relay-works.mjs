@@ -1,11 +1,10 @@
 // The Relay Works robot bay: the suspended builder, assembly benches, the island playscape and control consoles. Product sheets #371-400.
-export {default} from '../toy-displays.mjs' // forward
 import * as T from 'three'
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {thin} from '../../core/thin-mesh.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {addScaled} from '../../core/points.mjs'
-import {canvasMat,star} from '../../props/toy-display-kit.mjs'
+import {canvasMat,star} from '../../props/posed-display-kit.mjs'
 
 const PI=Math.PI
 const F0=ctx.D.levels['0']+.08

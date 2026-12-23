@@ -3,7 +3,7 @@ import {LANDS} from '../../style/lands.mjs'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {define,place} from '../../core/prop-kit.mjs'
 import {hero,lean} from '../../core/lean-builder-flat.mjs'
-import {mover} from '../switchyard/turntable-court.mjs'
+import {mover} from '../../motion/plan-mover.mjs'
 const VIO='#6c1f7d',VIO2='#2a0f3d',PINK='#f0469c',AQ='#5ff0e0',GOLD='#ffc23a',LIME='#c9ff4a',BRASS=LANDS.midway.metal[0],CREAM='#fff0d0',COL=[PINK,AQ,GOLD,LIME,'#8a5bff','#ff8a3c']
 const hex=(r,a=0)=>Array.from({length:6},(_,i)=>[r*cos(a+i*tau/6),r*sin(a+i*tau/6)])
 const pawn=(b,x,y,z,s,c)=>b.lathe([[.1,0],[.1,.03],[.05,.07],[.04,.17],[.07,.2],[.05,.24],[.08,.31],[.05,.4],[.001,.42]],x,y,z,{c:[mix(c,'#1a0a2c',.35),c],n:8,s})

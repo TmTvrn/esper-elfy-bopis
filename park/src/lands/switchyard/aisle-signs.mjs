@@ -1,7 +1,7 @@
 // Plain name plates that tell the Relay Works, Game Night, Cycles and Crawler Canyon aisles apart from the lane.
 import * as T from 'three'
 import {V,ctx} from '../../core/scene-context.mjs'
-import {canvasMat,word,FONT,geoPlane} from '../../props/toy-display-kit.mjs'
+import {canvasMat,word,FONT,geoPlane} from '../../props/posed-display-kit.mjs'
 
 const PI=Math.PI
 // The four aisles on the z 70 front read by room name only ("Relay Works", "Game Night", "Cycles", "Crawler Canyon") and the two ride-on

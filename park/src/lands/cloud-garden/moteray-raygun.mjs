@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
-import {word,rr,FONT,glow,geoSph,geoDisc,rig,lamp,pool} from '../../props/toy-display-kit.mjs'
+import {word,rr,FONT,glow,geoSph,geoDisc,rig,lamp,pool} from '../../props/posed-display-kit.mjs'
 import moteArt from '../../../assets/logos/prevn47-moteray-wave.jpg?inline'
 
 const PI=Math.PI

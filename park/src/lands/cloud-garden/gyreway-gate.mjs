@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
-import {word,BLACK,rig,lamp,pool} from '../../props/toy-display-kit.mjs'
+import {word,BLACK,rig,lamp,pool} from '../../props/posed-display-kit.mjs'
 
 const PI=Math.PI
 const F2=ctx.D.levels['2']+.08

@@ -3,7 +3,7 @@ import * as T from 'three'
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
-import {imgLoader,word,star,rr,BLACK,FONT,glow,rig,lamp,pool} from '../../props/toy-display-kit.mjs'
+import {imgLoader,word,star,rr,BLACK,FONT,glow,rig,lamp,pool} from '../../props/posed-display-kit.mjs'
 import tuggleRimTex from '../../../assets/materials/skyway/m09-tuggle-rim-padded-256x32.webp?inline'
 
 const PI=Math.PI
