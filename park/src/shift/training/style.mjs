@@ -1,38 +1,19 @@
-// The look of what training puts on the screen: the lines of the keys page, the thumb buttons.
+// The look of what training puts on the screen while you work: the thumb buttons and the few words at the top.
+import {addCss} from '../wrist/kit.mjs'
 
+// --k is one pixel of a thumb button. A finger does not grow with the window, so it is a real one on every phone, and larger only on large glass.
+// For large text the words grow by a fifth and the disc by a little: more would reach the cars that arrive above.
 const CSS = `
-.tr{--ink:#eafcf6;--dim:#a9cbd0;--glass:linear-gradient(165deg,#24506cf2,#14233ff5 60%);--mint:#7ff0d2;--gold:#ffd27a;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:var(--ink);font-size:calc(15px*var(--tr-size,1))}
-.tr.still,.tr.still *{transition:none!important;animation:none!important}
-.tr.contrast{--glass:#000;--ink:#fff;--dim:#fff;--mint:#8effe0}
-.tr-keys{display:grid;grid-template-columns:1fr auto auto;gap:.35em 1em;align-items:center;text-align:left}
-.tr-keys .dw-button{min-width:6.5em;min-height:2.3em;padding:.3em .9em}
-.tr-scroll{max-height:52vh;overflow:auto;padding:.3em .6em;display:flex;flex-direction:column;gap:.7em;align-items:center}
-.tr-scroll .tr-keys{align-self:stretch}
-.tr-thumbs{position:fixed;inset:0;z-index:11;pointer-events:none;font-size:calc(15px*var(--tr-size,1))!important;--body:.9}
-.tr-thumbs .th{position:absolute;padding:0;margin:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05em;pointer-events:auto;touch-action:none;color:var(--ink);font:600 .92em/1 Fredoka,system-ui,sans-serif;filter:drop-shadow(0 .22em .4em #04203a66);transition:transform .08s,filter .08s}
-.tr-thumbs .th .dw-icon{font-size:1.75em}
-.tr-thumbs .th.down{transform:scale(.88);filter:brightness(1.12) drop-shadow(0 .1em .2em #04203a66)}
-.tr-thumbs .main{--a:#fffdf0;--b:#ffe08c;--c:#ffb02e;--rim-b:#c97a10;--ink:#3a2200;--deep:#7a4a00}
-.tr-thumbs .big{width:4.7em;height:4.7em}
-.tr-thumbs .small{width:3.6em;height:3.6em;font-size:.82em}.tr-thumbs .small .dw-icon{font-size:1.55em}
-.tr-note{padding:.6em 1.1em;border-radius:1.4em;background:var(--glass);border:1px solid #bff5ec66;font-weight:800;pointer-events:none;width:max-content;max-width:88vw;text-align:center}
-#shift.tr-day .pad .cartb{display:none!important}
-@media(max-height:520px){.tr-thumbs{font-size:13px}}
-`
+.tr-thumbs{position:fixed;inset:0;z-index:var(--l-thumbs);pointer-events:none;--k:max(1px,var(--u));--disc:min(var(--size,1),1.08);--words:min(var(--size,1),1.2);--body:.9}
+.tr-thumbs .th{--d:66;position:absolute;width:calc(var(--d)*var(--k)*var(--disc));height:calc(var(--d)*var(--k)*var(--disc));right:calc((var(--x) - var(--d)/2)*var(--k)*var(--disc) + env(safe-area-inset-right));bottom:calc((var(--y) - var(--d)/2)*var(--k)*var(--disc) + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;font:600 calc(14*var(--k)*var(--words))/1 Fredoka,system-ui,sans-serif /* own: words inside a disc grow with the disc */;transition:transform var(--press)}
+.tr-thumbs .th .dw-icon{font-size:calc(21*var(--k)*var(--disc))} /* own: the picture belongs to the disc */
+.tr-thumbs .small{--d:48;font-size:calc(13*var(--k)*var(--words))} /* own: as above */
+.tr-thumbs .small .dw-icon{font-size:calc(17*var(--k)*var(--disc))} /* own: as above */
+.tr-thumbs .main{--d:72}
+/* The thumb covers the button, so the light that answers it stands around the thumb. */
+.tr-thumbs .th:before{content:"";position:absolute;inset:calc(-13*var(--k));border-radius:50%;background:radial-gradient(closest-side,transparent 70%,color-mix(in srgb,var(--focus-a) 85%,transparent) 76%,color-mix(in srgb,var(--focus) 80%,transparent) 84%,transparent);opacity:0;transform:scale(.72);transition:transform var(--jelly),opacity var(--slow)}
+.tr-thumbs .down{transform:scale(.93)}.tr-thumbs .down:before{opacity:1;transform:none;transition:transform var(--jelly),opacity 0s}
+.tr-note{padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));width:max-content;max-width:88vw;text-align:center;font:var(--f-label)}
+#shift.tr-day .pad .cartb{display:none!important}`
 
-export function addStyle() {
-  if (document.getElementById('training-css')) return
-  const s = document.createElement('style')
-  s.id = 'training-css'
-  s.textContent = CSS
-  document.head.append(s)
-}
-
-/** An element of the training layer, wearing the player's choices. */
-export function dress(el, settings, still) {
-  el.classList.add('tr')
-  el.classList.toggle('contrast', !!settings.contrast)
-  el.classList.toggle('still', still || settings.motion === 'none')
-  el.style.setProperty('--tr-size', settings.textSize)
-  return el
-}
+export const addStyle = () => addCss('training-css', CSS)

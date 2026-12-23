@@ -9,7 +9,7 @@ export function createPalm({act, keyFor}) {
     ask = make('div', 'ask', [make('b', 'title'), make('div', 'options')]),
     title = ask.firstChild,
     options = ask.lastChild
-  dress(hand, {shape: 'pod'})
+  dress(hand, {shape: 'pod', lift: 2})
   el.append(ask, hand)
   let held = '',
     asked = ''
@@ -26,19 +26,23 @@ export function createPalm({act, keyFor}) {
         if (h) {
           const words =
             h.kind === 'bags'
-              ? make('div', '', {html: `<small>Bags for</small> ${letters(h.codes)}`})
+              ? make('div', '', {html: `<small>${h.codes.length > 1 ? 'Bags' : 'Bag'} for</small><div class="codes">${letters(h.codes)}</div>`})
               : make('div', '', [
                   make('b', '', h.name),
                   make(
                     'small',
                     '',
-                    h.scanned ? (h.right ? 'Scanned. It belongs to you' : 'Not on any of your lists') : `${keyFor('scan')} to scan it`,
+                    h.scanned
+                      ? h.right
+                        ? 'Scanned. It belongs to you'
+                        : 'Not on any of your lists'
+                      : [make('span', 'dw-key', keyFor('scan')), 'Scan it'],
                   ),
                 ])
           hand.querySelector('.in')?.remove()
           hand.append(make('div', 'in', [h.kind === 'bags' ? make('span', 'bag', {html: icon('orders')}) : toy(h.key), words]))
-          hand.classList.toggle('good', h.right === true)
-          hand.classList.toggle('bad', h.right === false)
+          hand.classList.toggle('t-good', h.right === true)
+          hand.classList.toggle('t-alarm', h.right === false)
         }
       }
       if (q !== asked) {
@@ -59,7 +63,7 @@ export function createPalm({act, keyFor}) {
               return b
             }),
           )
-          for (const b of options.children) dress(b, {shape: i4(b)})
+          for (const b of options.children) dress(b, {shape: i4(b), lift: 2})
         }
       }
     },

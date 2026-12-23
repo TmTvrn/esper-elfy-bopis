@@ -3,18 +3,19 @@ import {meter, addCss} from '../../wrist/kit.mjs'
 import {createGlass, words, make} from './glass.mjs'
 
 const CSS = `
-.pl-gauge{position:relative;width:min(calc(380*var(--u)),76vw)}
-.pl-gauge .dw-meter{width:100%}
-.pl-gauge s{position:absolute;top:25%;bottom:25%;width:2px;background:var(--rim-b);opacity:.6}
+.pl-gauge{position:relative;width:min(calc(440*var(--u)),76vw);margin:var(--s-4) 0 var(--s-8)}
+.pl-gauge .dw-meter{height:calc(30*var(--u))}
+.pl-gauge s{position:absolute;top:20%;bottom:20%;width:2px;border-radius:2px;background:var(--ink);opacity:.45}
 .pl-gauge.strain{animation:pl-shake .12s linear infinite}
+@keyframes pl-shake{50%{translate:3px 0}}
 `
 export function createWindupGauge(press) {
-  addCss('pl-gauge-css', CSS)
-  const title = make('h3'),
+  const title = make('h2'),
     spring = meter({tone: 'sap', label: 'How tight the spring is'}),
     marks = [25, 50, 75].map(p => Object.assign(make('s'), {style: `left:${p}%`})),
     gauge = make('div', 'pl-gauge', [spring, ...marks]),
     glass = createGlass({where: 'low', inside: [title, gauge], word: 'Wind', key: 'E', press})
+  addCss('pl-gauge-css', CSS)
   return {
     /** v: {title, tension 0..1, winding, can, key} */
     set({title: text, tension, winding, can, key}) {

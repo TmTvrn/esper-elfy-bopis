@@ -1,7 +1,7 @@
 // The choices a player makes about how to play. Plain data with limits, kept on the device.
 
 export const KEY = 'park.day.settings'
-// [first value, ...choices]. A pair of numbers in `range` makes a slider instead.
+// first: the usual value. choices: one of a few. range: [least, most, step] makes a slider, and ends says what its two ends mean.
 export const SETTINGS = {
   relaxed: {
     group: 'Your day',
@@ -9,23 +9,79 @@ export const SETTINGS = {
     note: 'Patient guests, a line on the floor, ping always ready, no write-ups.',
     first: false,
   },
-  pace: {group: 'Your day', name: 'Clock speed', note: 'How fast the working day passes.', first: 1, range: [0.6, 1.2, 0.1], percent: true},
+  pace: {
+    group: 'Your day',
+    name: 'Clock speed',
+    note: 'How fast the working day passes.',
+    first: 1,
+    range: [0.6, 1.2, 0.1],
+    percent: true,
+    ends: ['Slower', 'Faster'],
+  },
   assist: {group: 'Your day', name: 'Steering help', note: 'The cart straightens itself out of walls and corners.', first: false},
   seated: {group: 'Your day', name: 'Seated view', note: 'Look from the height of a wheelchair.', first: false},
-  motion: {group: 'Comfort', name: 'Camera motion', first: 'full', choices: [['full', 'Full'], ['calm', 'Calm'], ['none', 'None']]},
-  fov: {group: 'Comfort', name: 'Field of view', first: 68, range: [55, 95, 1]},
-  vibration: {group: 'Comfort', name: 'Vibration', first: true},
-  look: {group: 'Controls', name: 'Mouse and drag speed', first: 1, range: [0.3, 2.5, 0.05], percent: true},
-  stickLook: {group: 'Controls', name: 'Stick look speed', first: 1, range: [0.4, 2, 0.05], percent: true},
-  invertY: {group: 'Controls', name: 'Invert up and down', first: false},
-  toggleRun: {group: 'Controls', name: 'Run and ride', first: false, choices: [[false, 'Hold'], [true, 'Toggle']]},
-  toggleDrift: {group: 'Controls', name: 'Drift', first: false, choices: [[false, 'Hold'], [true, 'Toggle']]},
-  textSize: {group: 'Seeing', name: 'Text size', first: 1, choices: [[1, 'Normal'], [1.2, 'Large'], [1.4, 'Largest']]},
-  contrast: {group: 'Seeing', name: 'High contrast', first: false},
+  motion: {
+    group: 'Comfort',
+    name: 'Camera motion',
+    note: 'How much the picture sways, shakes and swings. None stills the glass too.',
+    first: 'full',
+    choices: [['full', 'Full'], ['calm', 'Calm'], ['none', 'None']],
+  },
+  fov: {
+    group: 'Comfort',
+    name: 'Field of view',
+    note: 'How much of the park you see at once.',
+    first: 68,
+    range: [55, 95, 1],
+    ends: ['Closer', 'Wider'],
+    unit: '°',
+  },
+  vibration: {group: 'Comfort', name: 'Vibration', note: 'The gamepad feels what the cart feels.', first: true},
+  look: {
+    group: 'Controls',
+    name: 'Mouse and drag speed',
+    note: 'How far you turn for the same move.',
+    first: 1,
+    range: [0.3, 2.5, 0.05],
+    percent: true,
+    ends: ['Slower', 'Faster'],
+  },
+  stickLook: {
+    group: 'Controls',
+    name: 'Stick look speed',
+    note: 'The same for the right stick.',
+    first: 1,
+    range: [0.4, 2, 0.05],
+    percent: true,
+    ends: ['Slower', 'Faster'],
+  },
+  invertY: {group: 'Controls', name: 'Invert up and down', note: 'Push forward to look down.', first: false},
+  toggleRun: {
+    group: 'Controls',
+    name: 'Run and ride',
+    note: 'Keep the key down, or press once to start and once to stop.',
+    first: false,
+    choices: [[false, 'Hold'], [true, 'Toggle']],
+  },
+  toggleDrift: {
+    group: 'Controls',
+    name: 'Drift',
+    note: 'The same for drifting.',
+    first: false,
+    choices: [[false, 'Hold'], [true, 'Toggle']],
+  },
+  textSize: {
+    group: 'Seeing',
+    name: 'Text size',
+    note: 'For everything written on glass.',
+    first: 1,
+    choices: [[1, 'Normal'], [1.2, 'Large'], [1.4, 'Largest']],
+  },
+  contrast: {group: 'Seeing', name: 'High contrast', note: 'Solid glass, darker words, thicker edges.', first: false},
   music: {group: 'Sound', name: 'Music', first: 0.6, range: [0, 1, 0.05], percent: true},
   effects: {group: 'Sound', name: 'Effects', first: 0.8, range: [0, 1, 0.05], percent: true},
   voices: {group: 'Sound', name: 'Voices', first: 0.8, range: [0, 1, 0.05], percent: true},
-  muted: {group: 'Sound', name: 'Mute everything', first: false},
+  muted: {group: 'Sound', name: 'Mute everything', note: 'Silence, until you switch it off.', first: false},
 }
 
 /** A value put inside its limits; anything that makes no sense becomes the first value. */

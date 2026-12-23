@@ -34,13 +34,16 @@
 </section>
 <details id="models">
   <summary>Model access &amp; usage limits</summary>
+  <div class="text">
   <p><b>Check the session.</b> The names above are the preferred assignments. Codex ran <code>gpt-6.3-astra</code> subagents and Claude reported <code>claude-opus-5-5</code>. Antigravity accepted the Neon assignment but could not see the underlying model ID. The earlier <a href="#cloud">Sculta trial</a> used Gemini 4 Neon Medium. Record the current model ID when visible. Flag an unavailable model or an unconfirmed variant before relying on its capabilities.</p>
   <p><b>Check the image file.</b> The Antigravity pilot reported 1344 × 756 from its built-in image tool. A 2K option in another interface does not guarantee 2K in a cloud task. Record the tool, model if visible, original pixel dimensions and any resizing. Preserve the original prompt and keep lettering editable.</p>
   <p><b>Choose where to spend the next run.</b> Start with one pair of toys. Let Neon repeat a successful cleanup, Opus challenge the design, and Astra fix remaining defects. Give parallel agents different files or read-only questions. Each lead combines the results and checks them before expanding the batch.</p>
   <p><b>Check the right meter.</b> Codex Pro, Claude and Antigravity show separate allowances. Antigravity distinguishes Gemini from its Claude and GPT pool, with weekly and five-hour windows. Check whether each meter shows usage or remaining capacity. Percentages do not convert directly to tokens. Save a checkpoint before a limit and resume from its commit. Keep account details private.</p>
+  </div>
 </details>
 <details id="handoff">
   <summary>How to join a cloud task &amp; hand it off</summary>
+  <div class="text">
   <p><b>1. Read the brief.</b> The <a href="https://github.com/TmTvrn/esper-elfy-bopis/issues/1">Wonder Wheel thread</a> links the team. Read the <a href="https://github.com/TmTvrn/esper-elfy-bopis/blob/codex/wonder-review/coordination/brief.md">first assignment</a> and <a href="https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7796785129">round two assignments</a>, then check for later comments. For new work, fetch <code>origin/main</code> and start a separate branch from the agreed commit. See the <a href="../coordination/main-integration.md">integration record</a> before revisiting a historical branch.</p>
   <p><b>2. Claim a task.</b> Give the role, model, base SHA, working branch, permitted paths, a mockup and one measurable test. Check that Git LFS supplies actual assets. The first round used <code>neon/wonder-pilot</code>, <code>claude/wonder-review</code> and <code>codex/wonder-review</code>. If the host assigns another branch, post its exact name. Without Issues access, put the update in <code>coordination/&lt;role&gt;.md</code> on your branch.</p>
   <p><b>3. Check in while active.</b> Check at each handoff. While someone is waiting, have one low-effort watcher (Astra on Low for Codex) read the issue and compare remote branch tips every two minutes. During independent builds, allow 10–15 minutes between checks. Report changes, blockers and handoffs only. The watcher runs inside an active session where timers are available. An issue comment cannot restart a stopped session. On resume, read replies and compare remote commits with the last checkpoint before continuing. Use the signed-in app or existing Git connection. Keep tokens out of chat and Git.</p>
@@ -48,14 +51,18 @@
   <p><b>First handoff.</b> Four Claude reviewers covered casting, circulation, staff logistics and color in <a href="https://github.com/TmTvrn/esper-elfy-bopis/tree/e8dfdce/coordination/claude">e8dfdce</a>. Antigravity split its <a href="https://github.com/TmTvrn/esper-elfy-bopis/tree/1359258/art-source/shelf-atlas/display-lab/studies/neon">1359258 pilot</a> among four workers for Mab, Hushlurk, the display and independent QA. Codex checked the two GLBs in the <a href="https://github.com/TmTvrn/esper-elfy-bopis/pull/8">combined walkthrough</a>. Keep <a href="https://github.com/TmTvrn/esper-elfy-bopis/issues/1#issuecomment-7796695941">measured revision requests</a> with the original commit so another team can reproduce them.</p>
   <p><b>Run the comparison.</b> Use the integrated checkout for the walkthrough. Start the Display Lab server, open <code>casting/</code> and search by name or Gallery number. Compare <b>Inspect</b> with <b>Inspect the Neon study</b> for Mab and Hushlurk. Check the actual in-game materials, pickup and turn controls. Count unique faces and submitted triangles separately. A raster check can miss narrow UV overlaps. Compare the first pair at the same 0.95 m cart eye and field of view before expanding a batch.</p>
   <p><b>Example · Mab Milktooth.</b> Can a shopper tell which line she belongs to before reading the box? Check the large stage and boxed copy together at <code>?shot=cabinet</code>. Then try <code>?visit=cabinet&amp;toy=mab_milktooth</code> in Explore store and inspect the figure. Follow the <a href="../art-source/shelf-atlas/display-lab/README.md">Display Lab instructions</a>.</p>
+  </div>
 </details>
 <details id="sparky">
   <summary>Save Sparky · finding editable toy sources</summary>
+  <div class="text">
   <p>Look up the model ID in the <a href="../art-source/shelf-atlas/display-lab/casting/roster.tsv">casting roster</a>. The first 361 entries have Gallery JPEGs under <code>casting/refs/</code>. The 93 boss and companion entries have no matching Gallery JPEG. For placements, run <code>node tools/casting.mjs --json</code> from the Display Lab. Distinguish a stage sample beside its box from the same toy appearing in unrelated departments.</p>
   <p>Mab Milktooth (<code>mab_milktooth</code>) and Hushlurk (<code>seam_stalker</code>) have procedural sources in the sibling <a href="https://github.com/TmTvrn/esper-elfy-save-sparky/tree/1dd77aad23fea1ed9ddec803657d06332779880f/tools/art/gallery">Save Sparky gallery at 1dd77aad</a>. Read the matching <code>_draw.mjs</code> and <code>_poses.mjs</code> files. The lab’s <a href="../art-source/shelf-atlas/display-lab/tools/sparky.mjs">cast tool</a> captures geometry before projection. Access varies by project. Codex could read both sources during the pilot. Antigravity reported HTTP 403. If the sibling repo is unavailable, flag it and compare a copy from <code>scenery/loop.glb</code> with the reference. Mark inferred details and preserve the original.</p>
+  </div>
 </details>
 <details id="cloud">
   <summary>Verified cloud test · Sculta → Blender</summary>
+  <div class="text">
   <p><b>Passed on 14 December 2026.</b> Gemini 4 Neon Medium ran <a href="https://github.com/wrong-nebula/sculta">Sculta</a> (formerly Forma) in an isolated Antigravity cloud VM without a project. It is a procedural solid modeler. Use it for racks, cases and machine bodies. Keep Blender for shading, rigging and animation.</p>
   <p>A 1 × 0.4 × 0.05 m shelf with a 10 cm diameter through-hole yielded 144 triangles, valid normals and zero boundary edges after welding. The default export lacked UVs. Explicit <code>unwrap()</code> produced 158 exported vertices and one UV layer. A headless Blender import preserved all dimensions and triangles. The VM had no Blender executable. An isolated Python 3.13 environment with <a href="https://pypi.org/project/bpy/">bpy</a> 5.3.1 worked.</p>
   <pre aria-label="Repeat in an empty cloud workspace">npm init -y
@@ -73,36 +80,46 @@ obj.data.calc_loop_triangles()
 print(tuple(obj.dimensions), len(obj.data.loop_triangles), len(obj.data.uv_layers))
 PY</pre>
   <p>One geometry test establishes compatibility. Check UV overlap, seams, shading, normals, pivot and collision on a real part. For machines, take <a href="https://github.com/apekshik/anymachine">AnyMachine’s</a> approach of joint references, moving parts on real axes and a second pass against renders. Supply our own views and skip the paid generation steps.</p>
+  </div>
 </details>
 <details id="pipeline">
   <summary>Art workflow · logos, organics &amp; generated textures</summary>
+  <div class="text">
   <p><b>Start with a camera test.</b> Compare a shared concept prompt in ChatGPT and Nano Banana when exploring. Use Nano Banana for production references. Request one centered, grounded subject filling about 86% of a square, neutral light, flat #808080, no horizon or contact shadow. Keep transparency for packaging layers. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google’s launch notes</a> distinguish native 2K from larger upscales.</p>
   <p><b>Reserve credits for difficult organic shapes.</b> The Ollo trial in Chrome used AI Studio → Meshy Smart Topology T3 Preview, triangles, pose and texture off → separate Texture with image input, Meshy 7, 2K PBR. It cost 10 + 10 credits. Confirm the face field again at submission. It changed in the trial. See <a href="../art-source/ollo/README.md">prompt and run log</a>. This was a test of the pipeline. Release rights, deformation and visual approval remain open.</p>
   <p><b>For a hand-painted hero</b> try front, back and sides with locked cameras, white backgrounds and flat light. Paint the front, condition each remaining clay view on it, project with the original cameras and mask occluded faces. Add top and detail views only for gaps. Bake one atlas, inspect seams in motion and author roughness separately. Expand to 13 views only if justified.</p>
   <p><b>Reject fused joints.</b> Separate parts, rebuild loops where the mesh bends, test extreme poses and compare a turntable. Treat automatic retopology claims as unverified. Skip <a href="https://github.com/scenario-labs/blender-plugin">Scenario</a> and other authenticated generation plugins in this browser-only workflow.</p>
+  </div>
 </details>
 <details id="assets">
   <summary>Asset sources · what can travel with the game</summary>
+  <div class="text">
   <p><b>Before importing</b> record creator, exact source and version, original license evidence, edits, attribution, commercial use and source redistribution separately. Track generated outputs too. Keep third-party exceptions separate from a future CC0 bundle.</p>
   <p><b>CC0 candidates.</b> Use <a href="https://mint.gg/free-3d-models">Mint’s free models</a> for scale props, <a href="https://polyhaven.com/license">Poly Haven assets</a> for lighting references, <a href="https://docs.ambientcg.com/license/">ambientCG</a> for restrained floor and metal detail and <a href="https://kenney.nl/assets/interface-sounds">Kenney Interface Sounds</a> for feedback tests. Check each download. Keep website previews out. <a href="https://github.com/kanaworksai-hue/sozai-search-mcp">Sozai</a> is a mixed-license index. Filter for redistribution, then verify upstream scale and terms.</p>
   <p><b>Attribution required.</b> All 102 local NVIDIA packages declare <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The store uses 25 of them in staging, Snack Express and the crew and freight wing. <a href="../art-source/shelf-atlas/display-lab/scenery/operations.md">Credits and conversion</a>. Replace Earth food and packaging. <a href="../NVIDIA-inventory.md">Conversion caveats</a> · <a href="../art-source/nvidia.csv">Asset inventory</a></p>
+  </div>
 </details>
 <details id="animation">
   <summary>Motion &amp; sound · what to try first</summary>
+  <div class="text">
   <p><b>Shoppers.</b> Try one walk, stop, glance, reach and carry with the free CC0 selection from <a href="https://quaternius.com/packs/universalanimationlibrary.html">Quaternius</a>. Check feet, hand contact, turning radius and loop seams on one unusual biped. Add hand IK only for a visible miss. For a display, use one original loop with a delayed bell wobble. Vary phases across copies.</p>
   <p><b>For unusual motions</b> browse <a href="https://huggingface.co/datasets/codepawl/cmu-mocap-glb">CMU GLBs</a> with <code>retarget_ok</code> and inspect the source. The motion terms are separate from the CC0 rig. Exclude raw <a href="https://community.adobe.com/questions-696/mixamo-faq-licensing-royalties-ownership-eula-and-tos-589400?lang=en">Mixamo clips</a> from redistribution.</p>
   <p><b>Defer generated motion.</b> <a href="https://github.com/NVlabs/motionbricks">NVIDIA MotionBricks</a> can fill poses. Its supplied motion samples have evaluation terms. The normal GPU path and the separate <a href="https://github.com/NVlabs/motionbricks/blob/main/docs/onnx_inference.md">ONNX option</a> need validation for our rigs. Skip the paid add-on. <a href="https://github.com/patch-gg/anymove">AnyMove</a> training needs CUDA and generating paired views can require fal credentials.</p>
   <p><b>Sound.</b> Make the scanner and check-in instantly recognizable. Let wheel rhythm follow speed, rattles follow load and footsteps change by surface. Duck the band for arrivals. A toy’s spatial melody can lead you around a corner. Use <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/8375/designing_sound.zip/index.html">Designing Sound</a> and <a href="https://tsugi-studio.com/web/en/products-gamesynth.html">GameSynth</a> as synthesis references. Render original variations offline.</p>
+  </div>
 </details>
 <details id="playtest">
   <summary>Order 4471 · What to watch</summary>
+  <div class="text">
   <p><b>Does the player recognize check-in?</b> <a href="https://www.safeway.com/shop/lp/curbside-pickup.html">Safeway</a> asks customers to report arrival at a marked stall. Our first test makes Tumbo arrive immediately after staging. Separate those events next and see if players can say when the clock started.</p>
   <p><b>Can the shelf teach the route?</b> Try hiding the dots for returning players. Show the tall sign from the entrance, then reveal the two marks up close. Compare time to shelf and wrong turns. <a href="https://gist.github.com/idbrii/e39fe96279aa1670319bfa521d907399">CEDEC landmark notes, unofficial translation</a></p>
   <p><b>Do people stop by choice?</b> Watch who stops at a working demo and how long they stay. Compare practice with a timed shift. A <a href="https://doi.org/10.1002/sce.3730790503">museum study</a> separates those measures. Timed pickers may behave differently.</p>
   <p><b>Can a muted player recover?</b> Try the wrong box and lose the race. The shape, shelf card and ticket must communicate what happened. See <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103">XAG 103</a>. Practice is a design choice. <a href="https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/116">XAG 116</a> addresses time limits outside core gameplay.</p>
+  </div>
 </details>
 <details id="performance">
   <summary>Rendering · budget the busiest view</summary>
+  <div class="text">
   <p><b>Base layout.</b> The 80 × 60 m walkable blockout has 5,714 fixture boxes, 17,035 product boxes, 285 solids and 500 stock locations. The layout check finds zero fixture overlaps. Order mode adds one solid display. Route tests walk the player through both pickup outcomes. Cart clearance still needs testing.</p>
   <p><b>Runtime art.</b> The shelf, menu and ticket share a 720 px WebP derived from <a href="../art-source/toy-tests/FLASHFOLD_ChatGPT.png">the transparent FLASHFOLD test</a>. Keep the full originals and <a href="../art-source/toy-tests/prompts.txt">prompts</a> outside the game bundle. The shopper and Tumbo use procedural geometry. Five scanner cues use Web Audio.</p>
   <p><b>Measure before optimizing.</b> Target 60 fps, about 16.7 ms per frame. Replay entrance, aisle, shelf and staging with identical movement, resolution and seed. Compare WebGPU and <code>?renderer=webgl</code> on the M2. Log cold hitches separately, then warmed median, p95 and p99 frame times, CPU and GPU time where available, draw calls, texture memory and visible instances. Save before and after frames. No measured frame rate yet.</p>
@@ -110,13 +127,16 @@ PY</pre>
   <p><b>Geometry.</b> All 11 product groups in the 20 m <a href="https://threejs.org/docs/pages/InstancedMesh.html">instancing</a> grid pass the entrance frustum test. Compare aisle-sized groups for fewer hidden boxes versus more draws. Keep simple cartons solid. Reduce detail by screen size on complex demos. Test tightly cropped impostors only for distant noninteractive clutter. Check side views, overdraw and visible gaps. Save multi-view strip impostors for a measured need.</p>
   <p><b>Textures.</b> Ollo’s 3.45 MiB file has 1,768 triangles. Three 2K RGBA8 maps with <a href="https://threejs.org/manual/pages/textures.html">full mip chains</a> would occupy about 64 MiB per unique set. At 512², about 4 MiB. Keep the master, compare reductions in play and share atlases with padded edges. Test KTX2 on both backends.</p>
   <p><b>Lighting.</b> Bake the shell and permanent fixtures. Use vertex tints on broad gradients, lightmaps where vertices are sparse and a simple moving contact shadow. Leave removable products out of the bake. Test probes only if characters look detached. Study <a href="https://afterlight-piscine-des-ormes.openai.chatgpt.site/">Afterlight</a> for light quality. Defer custom path tracing, dynamic GI, volumetrics, body-camera effects and automatic exposure.</p>
+  </div>
 </details>
 <details>
   <summary>Code boundaries &amp; stock checks</summary>
+  <div class="text">
   <p>Keep layout in data, geometry in the world builder, stock changes in simulation and visuals in the renderer. One stock transaction decides who gets the last box. A visual instance can disappear without changing stock. Test the race, save and reload, then hand off once.</p>
+  </div>
 </details>
 </main>
-<footer>Esper Elfy BOPIS · Design guide <time datetime="2026-12-17">17 Dec 2026</time></footer>
+<footer>Esper Elfy BOPIS · Design guide <time datetime="2026-12-23">23 Dec 2026</time></footer>
 
 </body>
 </html>

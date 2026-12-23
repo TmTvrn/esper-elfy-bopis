@@ -23,8 +23,8 @@ function ringPicture() {
 export function createSonar({root, scene, cam, spotOf, still}) {
   const tag = make('div', 'pinned'),
     arrow = make('i', 'way'),
-    words = make('b')
-  dress(tag, {shape: 'pod'})
+    words = make('small')
+  dress(tag, {shape: 'pod', lift: 2})
   root.append(tag)
   let rings = null,
     until = 0,
@@ -70,7 +70,7 @@ export function createSonar({root, scene, cam, spotOf, still}) {
       group.visible = true
       group.position.set(spot.x, spot.y, -spot.z)
       const t = toy(line.key)
-      tag.replaceChildren(tag.querySelector('.dw-skin'), t, make('div', '', [words, make('small', '', line.shelf || '')]), arrow)
+      tag.replaceChildren(tag.querySelector('.dw-skin'), t, make('div', '', [line.shelf && make('b', '', line.shelf), words]), arrow)
       said = ''
       tag.classList.add('on')
     },

@@ -3,7 +3,7 @@ import * as T from 'three'
 import {createSet, paint, solid} from './stage-set.mjs'
 import {createCountShow, turns} from './count-show.mjs'
 import {CSS} from './screen-style.mjs'
-import {createSurface, pane, button, make, addCss, createFocus, voice} from '../../wrist/kit.mjs'
+import {createSurface, pane, pod, button, numeral, make, dress as glaze, addCss, showMore, createFocus, voice} from '../../wrist/kit.mjs'
 import {person} from '../../stage/stage-kit.mjs'
 import {board} from '../record.mjs'
 import {SPREE} from '../plan.mjs'
@@ -66,27 +66,27 @@ function dress(set) {
  * Returns {close(), skip(), set}.
  */
 export function openCount(kit, {summary, filed, seen, on}) {
-  addCss('spc-css', CSS)
   const set = createSet(kit, {sky: '#141a44', fov: 46, packs: 110}),
     crew = dress(set)
-  const root = createSurface({cls: 'dw-screen spc', hour: 21}),
-    total = make('b', '', '0'),
+  const root = createSurface({cls: 'dw-screen spc', hour: 21})
+  addCss('spc-css', CSS) // after the kit's own rules, which it adds to
+  const total = numeral('0'),
     sub = make('div', 'dw-dim', 'Tipping it out...'),
-    lines = make('div'),
-    scores = make('div'),
-    buttons = make('div', 'spc-buttons')
-  const head = pane([total, sub], 'spc-total'),
-    left = pane([make('h3', '', 'The haul'), lines], 'spc-lines')
-  // the kit's glass is a child too, so the two lines are held by name
-  const tagName = make('b'),
-    tagWorth = make('span'),
+    lines = showMore(make('div')),
+    scores = showMore(make('div', 'dw-arrive')),
+    buttons = make('div', 'spc-go'),
+    head = pane([total, sub], 'spc-total'),
+    left = pane([make('h2', '', 'The haul'), lines], 'spc-lines'),
+    // the kit's glass is a child too, so the two lines are held by name
+    tagName = make('b'),
+    tagWorth = make('div', 'worth'),
     tag = pane([tagName, tagWorth], 'spc-tag'),
-    shade = make('div', 'spc-shade')
-  root.append(shade, head, left, tag, buttons)
+    shade = make('div', 'spc-shade'),
+    frame = make('div', 'spc-frame spc-count', [left, head, buttons])
+  root.append(shade, tag, frame)
   left.hidden = true
   tag.hidden = true
-  const skipHint = button({label: 'Skip', key: 'E', tone: 'quiet', press: () => skip()})
-  buttons.append(skipHint)
+  buttons.append(button({label: 'Skip', key: kit.touch ? '' : 'Any key', tone: 'quiet', press: () => skip()}))
 
   const items = summary.haul
   let wait = 0.6,
@@ -98,12 +98,12 @@ export function openCount(kit, {summary, filed, seen, on}) {
     shown = 0
 
   const beat = () => {
-    total.classList.remove('beat')
-    void total.offsetWidth
-    total.classList.add('beat')
+    head.classList.remove('beat')
+    void head.offsetWidth
+    head.classList.add('beat')
   }
   const pop = words => {
-    const p = make('div', 'spc-pop', words)
+    const p = pod(make('span', '', words), {shape: 'drop', cls: 'spc-pop', lift: 2})
     root.append(p)
     setTimeout(() => p.remove(), 1150)
   }
@@ -115,7 +115,7 @@ export function openCount(kit, {summary, filed, seen, on}) {
           worth = turn.items.reduce((a, q) => a + q.value, 0),
           what = it.special === 'golden' ? 'The golden pack' : it.special === 'giant' ? 'The giant thing' : it.name
         tag.hidden = false
-        tag.classList.toggle('star', !!turn.star)
+        for (const c of ['star', 't-sap', 'bold']) tag.classList.toggle(c, !!turn.star)
         tagName.textContent = turn.items.length > 1 ? `${what}  \u00d7${turn.items.length}` : what
         tagWorth.textContent = turn.star ? `Best find of the night  +${worth}` : `+${worth}`
         tag.classList.remove('in')
@@ -139,7 +139,10 @@ export function openCount(kit, {summary, filed, seen, on}) {
       },
     },
   })
-  const line = (words, points, cls = '') => lines.append(make('div', 'spc-line ' + cls, [make('span', '', words), make('b', '', points)]))
+  const line = (words, points, cls = '') => {
+    lines.append(make('div', 'spc-line ' + cls, [make('span', '', words), make('b', '', points)]))
+    lines.scrollTop = lines.scrollHeight
+  }
 
   /** After the things: the list, what was lost, the best thing, then the scores. */
   function tally() {
@@ -147,7 +150,7 @@ export function openCount(kit, {summary, filed, seen, on}) {
     const rows = [
       () => line(`${items.length} thing${items.length === 1 ? '' : 's'} brought home`, String(summary.things)),
       ...summary.list.map(q => () => {
-        line(q.name, q.got ? `+${SPREE.list.each}` : 'not found', q.got ? '' : 'miss')
+        line(q.name, q.got ? `+${SPREE.list.each}` : 'not found', q.got ? 'list' : 'list miss')
         if (q.got) {
           counted += SPREE.list.each
           voice('confirm')
@@ -159,8 +162,8 @@ export function openCount(kit, {summary, filed, seen, on}) {
           counted += SPREE.list.all
           cheer = 1
         }),
-      summary.lost.count && (() => line(`Left on the cart: ${summary.lost.count}`, `-${summary.lost.value}`, 'miss')),
-      summary.best && (() => line('Best find', summary.best.name)),
+      summary.lost.count && (() => line(`Left on the cart: ${summary.lost.count}`, `\u2212${summary.lost.value}`, 'miss')),
+      summary.best && (() => line('Best find', summary.best.name, 'best')),
     ].filter(Boolean)
     return rows
   }
@@ -177,23 +180,35 @@ export function openCount(kit, {summary, filed, seen, on}) {
         : filed.beaten.length
           ? `You beat ${filed.beaten.map(c => c.who).join(' and ')}.`
           : 'Counted and yours.'
-    const list = board(filed.record, filed.n).slice(0, 9)
-    for (const s of list)
-      scores.append(
-        make('div', `spc-score ${s.you ? 'you' : ''} ${s.latest ? 'latest' : ''}`, [
-          make('b', '', s.who),
-          make('b', '', String(s.score)),
-          make('small', '', s.note),
-        ]),
-      )
-    root.append(pane([make('h3', '', 'Spree board'), scores], 'spc-board'))
+    // The best nine, and your own run in the last line if it stands further down.
+    const all = board(filed.record, filed.n).map((s, i) => ({...s, at: i + 1})),
+      mine = all.find(s => s.latest),
+      list = mine && mine.at > 9 ? [...all.slice(0, 8), mine] : all.slice(0, 9)
+    let own = null
+    list.forEach((s, i) => {
+      const e = make('div', 'spc-score', [
+        make('span', 'at', String(s.at)),
+        make('b', 'who', s.who),
+        make('b', '', String(s.score)),
+        make('small', '', s.note),
+      ])
+      e.style.setProperty('--i', i)
+      if (s.latest) {
+        glaze((own = e), {shape: 'slab', flat: true})
+        e.classList.add('latest', 'dw-chosen')
+      }
+      scores.append(e)
+    })
+    frame.append(pane([make('h2', '', 'Spree board'), scores], 'spc-board'))
+    // your line is in view, also where the board has to scroll
+    if (own) scores.scrollTop = own.offsetTop - scores.offsetTop - scores.clientHeight / 2 + own.offsetHeight / 2
     buttons.textContent = ''
     buttons.append(
-      button({label: 'Your room', tone: 'action', big: true, press: () => on.room()}),
+      button({label: 'Your room', tone: 'action', press: () => on.room()}),
       button({label: 'Run it again', press: () => on.again()}),
-      button({label: 'Done', tone: 'quiet', press: () => on.done()}),
+      button({label: 'Leave', tone: 'quiet', press: () => on.done()}),
     )
-    focus.refresh?.()
+    focus.keys = true
     buttons.firstChild.focus()
   }
   function skip() {
@@ -201,13 +216,20 @@ export function openCount(kit, {summary, filed, seen, on}) {
     hurry = true
     show.rush()
   }
-  const focus = createFocus(root, {back: () => (stage === 'done' ? on.done() : skip()), keys: true}),
-    keys = e => e.code === 'KeyE' && !e.repeat && stage !== 'done' && skip()
-  addEventListener('keydown', keys)
+  // Until everything is counted any key, or a tap anywhere, hurries it; after that the keys move the focus.
+  const focus = createFocus(root, {back: () => (stage === 'done' ? on.done() : skip()), keys: false, first: buttons.firstChild}),
+    keys = e => {
+      if (stage === 'done' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(Shift|Control|Alt|Meta|F\d+)$/.test(e.key)) return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      skip()
+    }
+  addEventListener('keydown', keys, true)
+  root.addEventListener('pointerdown', skip)
 
   if (seen) skip()
 
-  function frame(t, dt) {
+  function draw(t, dt) {
     show.step(dt, t)
     if (stage === 'count' && show.done) {
       stage = 'bonus'
@@ -226,7 +248,7 @@ export function openCount(kit, {summary, filed, seen, on}) {
       }
     }
     shown += (counted - shown) * Math.min(1, dt * 14)
-    total.textContent = Math.round(Math.abs(counted - shown) < 1 ? counted : shown)
+    total.dw.set(Math.round(Math.abs(counted - shown) < 1 ? counted : shown))
     cheer = Math.max(0, cheer - dt * 0.5)
     for (const p of crew) {
       p.position.y = kit.still ? 0 : Math.abs(Math.sin(t * 6.5 + p.base.phase)) * 0.16 * cheer
@@ -237,13 +259,13 @@ export function openCount(kit, {summary, filed, seen, on}) {
     set.camera.position.set(sway, 2.15 * a, 3.5 * a)
     set.camera.lookAt(0, 0.62, -0.25)
   }
-  set.run(frame)
+  set.run(draw)
 
   return {
     set,
     skip,
     close() {
-      removeEventListener('keydown', keys)
+      removeEventListener('keydown', keys, true)
       focus.end()
       root.dw.end()
       for (const p of crew) p.removeFromParent()
