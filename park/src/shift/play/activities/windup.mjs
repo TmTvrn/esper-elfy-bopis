@@ -17,7 +17,7 @@ export function createWindupActivity(env) {
   function begin() {
     card.end(null)
     goTo(day, {...spot, y: undefined})
-    env.face(spot.yaw, -0.55)
+    env.face(spot.yaw, -0.62)
     game = new WindUp(env.rng())
     held = false
     wait = 0

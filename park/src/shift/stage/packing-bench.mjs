@@ -18,7 +18,7 @@ export class PackingBench {
   }
   frame(s, t, move) {
     const B = s.toy?.kind === 'pack' && s.toy,
-      pack = B ? s.trip.find(o => o.state === 'carted') : null,
+      pack = B ? B.order || s.trip.find(o => o.state === 'carted') : null,
       G = this.table
     if (!pack) {
       if (this.packing) {

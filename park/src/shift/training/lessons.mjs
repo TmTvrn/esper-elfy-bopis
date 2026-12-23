@@ -9,7 +9,7 @@ export const LESSONS = [
     id: 'cuff',
     who: 'Ottaline',
     say: 'New face! Good.',
-    text: 'Put your cuff on at the lockers.',
+    text: 'Clock in at the machine to get your cuff.',
     action: 'use',
     when: s => !s.clocked,
     done: (s, e) => e?.kind === 'clockIn',
@@ -62,7 +62,7 @@ export const LESSONS = [
   {
     id: 'scan',
     who: 'Ottaline',
-    say: 'Those two look alike. They are not.',
+    say: 'Colors can fool you here.',
     text: 'Scan the pack before you drop it in.',
     action: 'scan',
     when: s => s.hand && s.picks > 0,

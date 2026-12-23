@@ -88,6 +88,12 @@ export class Ledger {
     r.held -= n
     r.handed += n
   }
+  /** Held units that nobody can use any more. */
+  spoil(key, n) {
+    const r = this.of(key)
+    r.held -= n
+    r.aside += n
+  }
   receive(key, n, good) {
     const r = this.of(key)
     r.received += n
