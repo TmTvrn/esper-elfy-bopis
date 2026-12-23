@@ -1,8 +1,9 @@
-// Nothing that has fallen may lie in your face. A piece that has come to within arm's length of the eye shrinks away, and is
-// back in full size when you have moved on. What is still flying past in the first moment may come as close as it likes.
+// Nothing that has fallen may hang in your face; what lies at your feet is a meter away and stays. A piece closer than that to
+// the eye shrinks away, and is back in full size when you have moved on. What is still flying past in the first moment may come
+// as close as it likes.
 import {Quaternion, Vector3} from 'three'
 
-export const NEAR = {gone: 0.75, full: 1.35, fresh: 0.7, fast: 7} // meters, meters, seconds, and the share it changes each second
+export const NEAR = {gone: 0.4, full: 0.85, fresh: 0.7, fast: 7} // meters, meters, seconds, and the share it changes each second
 const P = new Vector3(),
   Q = new Quaternion()
 
