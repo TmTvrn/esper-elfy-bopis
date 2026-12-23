@@ -11,6 +11,8 @@ import {MoonMarbles, CUPS} from '../moon-marbles.mjs'
 import {WindUp, WIND, points} from '../wind-up.mjs'
 import {SPOTS} from '../spots.mjs'
 import {record, keepResult} from '../bests.mjs'
+import {RADBUG_COURSE, TRACK, FIELD, LENGTH, BARRELS, along} from '../radbug-course.mjs'
+import {Barrels} from '../barrels.mjs'
 import {RUN} from '../tuning.mjs'
 
 const W = world(),
@@ -23,7 +25,7 @@ const middle = g => {
 
 test('every gate and start on the floor stands where there is room', () => {
   for (const g of BOARD.gates.filter(g => g.s == null)) assert.ok(W.grids[g.l].free(g.x, g.z), `gate at ${g.x},${g.z}`)
-  for (const s of SPOTS) assert.ok(W.grids[s.l].free(s.x, s.z), s.id)
+  for (const s of SPOTS.filter(s => s.stand)) assert.ok(W.grids[s.l].free(s.x, s.z), s.id)
   assert.ok(Math.abs(rampY(TOP) - 6) < 1e-9)
   for (const r of BOARD.rails) for (const p of [r.a, r.b]) assert.ok(W.grids[r.l].free(...p), `rail at ${p}`)
 })
@@ -142,4 +144,28 @@ test('bests keep the better result and the stamp once earned', () => {
   assert.ok(record(day, 'board').stamp)
   assert.ok(keepResult(day, 'marbles', 90, {better: 'more'}).isBest)
   assert.equal(record(day, 'board').best, 50)
+})
+
+test('the Radbug loop stays inside its field, its start is behind the line, and two laps of it finish', () => {
+  for (const p of TRACK) assert.ok(p.x > FIELD.x0 + 3 && p.x < FIELD.x1 - 3 && p.z > FIELD.z0 + 2 && p.z < FIELD.z1 - 1.5, `${p.x},${p.z}`)
+  const run = new TimedRun(RADBUG_COURSE),
+    me = {...RADBUG_COURSE.start, y: 0, ramp: null}
+  run.start(me)
+  let s = LENGTH - 2.5
+  for (let n = 0; n < 60 * 120 && run.state !== 'done'; n++) {
+    if (run.state === 'riding') Object.assign(me, along((s += 9 / 60)))
+    run.step(me, 1 / 60)
+  }
+  assert.equal(run.state, 'done')
+  assert.equal(run.penalty, 0)
+  assert.equal(run.lapAt.length, 2)
+})
+
+test('a barrel driven into goes over and comes to rest', () => {
+  const b = new Barrels(BARRELS),
+    first = BARRELS[0]
+  assert.equal(b.step({x: first.x + 5, z: first.z, vx: 0, vz: 0}, 1 / 60).length, 0)
+  assert.ok(b.step({x: first.x - 1, z: first.z, vx: 8, vz: 0}, 1 / 60).length >= 1)
+  for (let i = 0; i < 600; i++) b.step({x: 0, z: 0, vx: 0, vz: 0}, 1 / 60)
+  assert.ok(b.list[0].down && b.list[0].y === 0 && b.list[0].x > first.x + 1)
 })

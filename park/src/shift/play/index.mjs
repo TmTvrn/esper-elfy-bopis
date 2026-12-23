@@ -11,6 +11,7 @@ import {buildBoardScene, gatePlace} from './view/board-scene.mjs'
 import {createPlayCard} from './view/play-card.mjs'
 import {createCompany} from './view/company.mjs'
 import {createTimedActivity} from './activities/timed.mjs'
+import {createRadbugActivity} from './activities/radbug.mjs'
 import {createMarblesActivity} from './activities/marbles.mjs'
 import {createWindupActivity} from './activities/windup.mjs'
 
@@ -118,6 +119,7 @@ export function createPlayPart(kit) {
         ground: boardGround,
         scene: board,
       })
+    if (id === 'radbug') return createRadbugActivity(env)
     if (id === 'marbles') return createMarblesActivity(env)
     return createWindupActivity(env)
   }

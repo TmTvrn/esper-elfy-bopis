@@ -8,4 +8,4 @@ export const RUN = {
 }
 export const RAIL = {half: 0.42, height: 0.07, speed: 2.5, worth: 0.4} // worth: seconds off for each second ground
 export const BOARD_STAMP = 45 // beat this many seconds on the board run for its stamp
-export const RADBUG = {laps: 2, stamp: 70, barrel: 0.5}
+export const RADBUG = {stamp: 45, barrel: 0.5} // barrel: seconds added for each one sent flying
