@@ -22,7 +22,7 @@ export function createFloors(world) {
       for (const b of list) if (b.down && b.l === l) n++
       if (!n) return g
       let q = cleared[l]
-      if (q?.n !== n || q.from !== list) {
+      if (q?.n !== n || q.from !== list || q.of !== g) {
         const open = g.open.slice()
         for (const b of list) {
           if (!b.down || b.l !== l) continue
@@ -33,7 +33,7 @@ export function createFloors(world) {
               if (c >= 0 && inside(b, x, z, CELL * 0.8)) open[c] = 1
             }
         }
-        q = cleared[l] = {n, from: list, grid: Object.create(g, {open: {value: open}})}
+        q = cleared[l] = {n, from: list, of: g, grid: Object.create(g, {open: {value: open}})}
       }
       return q.grid
     },

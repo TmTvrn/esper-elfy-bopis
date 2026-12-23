@@ -20,10 +20,6 @@ const CSS = `
 .pl-stamp{color:#e0532f;font-size:15px}
 .pl-back{background:transparent;box-shadow:none}
 .pl-say{left:50%;bottom:104px;transform:translateX(-50%);padding:9px 18px;white-space:nowrap;border-radius:30px}
-.pl-run{left:50%;top:14px;transform:translateX(-50%);text-align:center;padding:6px 24px 8px;min-width:190px}
-.pl-run .t{font-size:38px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1.1}
-.pl-run .sub{display:flex;gap:12px;justify-content:center;font-size:13px;color:#52627f}
-.pl-run .d{font-weight:800}.pl-run .d.good{color:#0e8f62}.pl-run .d.bad{color:#d9462a}
 .pl-flash{left:50%;top:31%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;color:#fff8e8;white-space:nowrap;
   text-shadow:0 3px 0 #142039,0 0 18px rgba(20,32,57,.6);animation:pl-pop .9s ease-out forwards}
 .pl-lights{left:50%;top:30%;transform:translate(-50%,-50%);display:flex;gap:14px;padding:14px 18px;border-radius:40px;background:#142039}

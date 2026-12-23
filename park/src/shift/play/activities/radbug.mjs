@@ -39,7 +39,6 @@ export function createRadbugActivity(env) {
       },
       step(dt, run) {
         const me = day.me
-        me.y = world.levels['0'] + ground(me.x, me.z) // the plain walker knows no hills
         for (const {speed} of barrels.step(me, dt)) {
           flown++
           if (run.state === 'riding') run.penalty += RADBUG.barrel

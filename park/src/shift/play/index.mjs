@@ -22,8 +22,7 @@ export function createPlayPart(kit) {
     card = null,
     company = null,
     board = null,
-    input = null,
-    off = null
+    input = null
   let open = false, // the break is on, or something begun in it still is
     over = false, // the break ended while you were still busy
     buzzed = false,
@@ -218,12 +217,12 @@ export function createPlayPart(kit) {
 
   return {
     name: 'play',
+    action,
     begin(d) {
       day = d
       card = createPlayCard(choose)
       company = createCompany(kit.scene, kit.world, kit.still)
       input = kit.controls?.input || null
-      off = input?.on(action)
       if (!input) addEventListener('keydown', keydown)
     },
     fixed(d, dt) {
@@ -257,7 +256,6 @@ export function createPlayPart(kit) {
     },
     end() {
       close()
-      off?.()
       removeEventListener('keydown', keydown)
       card?.remove()
       card = null
