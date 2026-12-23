@@ -190,6 +190,9 @@ export function createCensus({scene, ctx, list, levels}) {
       let now = t
       while (now - t < budget) {
         if (work.next().done) {
+          // half a million triangle numbers: kept as plain ints
+          for (const {faces} of [...found.values(), ...runs.values()]) for (const [o, list] of faces) faces.set(o, Int32Array.from(list))
+          maps.length = 0
           census.done = true
           break
         }
