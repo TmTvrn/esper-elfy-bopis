@@ -58,7 +58,13 @@ export default async function rulesMoments(player) {
       a = day.hand?.p?.a
     if (!a) return null
     const yaw = Math.atan2(a.x - a.stand[0], a.z - a.stand[1])
-    return {l: a.l, x: a.stand[0], z: a.stand[1], yaw, pitch: Math.atan2(a.y - day.options.eye, Math.hypot(a.x - a.stand[0], a.z - a.stand[1]))}
+    return {
+      l: a.l,
+      x: a.stand[0],
+      z: a.stand[1],
+      yaw,
+      pitch: Math.atan2(a.y - day.options.eye, Math.hypot(a.x - a.stand[0], a.z - a.stand[1])),
+    }
   })
   if (!shelf) return console.log('E took nothing', await player.state())
   await put(player, shelf)

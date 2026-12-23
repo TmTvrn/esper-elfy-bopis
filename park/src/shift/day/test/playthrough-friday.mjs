@@ -33,7 +33,17 @@ export async function spree(player) {
       bot = createSpreeBot(s, 'ace')
     window.__p.drive = dt => bot.input(dt)
   })
-  console.log('spree', JSON.stringify(await player.ev(() => ({mode: study.work.shift.mode, state: study.work.shift.state, secs: study.work.shift.left, earned: study.work.shift.earned}))))
+  console.log(
+    'spree',
+    JSON.stringify(
+      await player.ev(() => ({
+        mode: study.work.shift.mode,
+        state: study.work.shift.state,
+        secs: study.work.shift.left,
+        earned: study.work.shift.earned,
+      })),
+    ),
+  )
   await player.shot('spree-ready', 1)
   await player.advance({seconds: 12})
   await player.shot('spree-go', 1)
@@ -48,21 +58,26 @@ export async function spree(player) {
   await player.ev(() => (window.__p.drive = null))
   await player.shot('count', 3)
   await player.shot('count-later', 8)
-  const buttons = await player.buttons()
-  console.log('count buttons', JSON.stringify(buttons))
-  if (await player.press('room')) {
+  for (let i = 0; i < 6 && !(await player.buttons()).some(t => /Your room/.test(t)); i++) {
+    await player.press('^Skip')
+    await player.wait(1.5)
+  }
+  await player.shot('count-done', 2)
+  console.log('count buttons', JSON.stringify(await player.buttons()))
+  if (await player.press('^Your room')) {
     await player.shot('room', 4)
     console.log('room buttons', JSON.stringify(await player.buttons()))
-    await player.press('^Back|^Done')
+    await player.press('^Leave')
     await player.shot('count-again', 2)
+    console.log('after the room', JSON.stringify(await player.buttons()))
   }
-  console.log('after the room', JSON.stringify(await player.buttons()))
-  await player.press('^Done|^Home|^Back to the park|^Leave')
-  await player.wait(1)
+  await player.press('^Done')
+  await player.wait(2)
+  await player.shot('after-done', 2)
   await player.menu()
   await player.press('^My room')
   await player.shot('my-room', 5)
   console.log('my room buttons', JSON.stringify(await player.buttons()))
-  await player.press('^Back|^Done')
+  await player.press('^Leave')
   await player.shot('menu-after-room', 3)
 }

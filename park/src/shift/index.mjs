@@ -196,7 +196,8 @@ export function workShift(view) {
     setTimeout(
       () => {
         if (!camera.taken || shift) return
-        prepare()
+        // The menu stands before the old shift, as on the first visit: a spree or a day behind it would show its own glass.
+        prepare({mode: 'shift'})
         if (running) return
         menu(true)
       },
@@ -308,6 +309,7 @@ export function workShift(view) {
     if (!raf) raf = requestAnimationFrame(tick)
   }
   function close() {
+    if (!camera.taken) return
     alone()
     running = false
     bot = null

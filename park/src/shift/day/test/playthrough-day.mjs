@@ -2,8 +2,31 @@
 import {fromMenu, put, drive} from './playthrough-kit.mjs'
 
 const MOMENTS = [
-  'offer', 'flash', 'taken', 'hand', 'picked', 'scanned', 'empty', 'packing', 'packed', 'staged', 'nearby', 'arrived', 'bag',
-  'handed', 'refuse', 'swapped', 'runner', 'hit', 'incident', 'dropped', 'soft', 'message', 'phase', 'lost', 'gift',
+  'offer',
+  'flash',
+  'taken',
+  'hand',
+  'picked',
+  'scanned',
+  'empty',
+  'packing',
+  'packed',
+  'staged',
+  'nearby',
+  'arrived',
+  'bag',
+  'handed',
+  'refuse',
+  'swapped',
+  'runner',
+  'hit',
+  'incident',
+  'dropped',
+  'soft',
+  'message',
+  'phase',
+  'lost',
+  'gift',
 ]
 // Seconds of game to let pass before the picture, so that what the moment shows has arrived on screen.
 const AFTER = {offer: 1, flash: 1, handed: 1.2, arrived: 3, incident: 5, phase: 3, hit: 0.5, packing: 0.4}
@@ -66,7 +89,12 @@ export default async function wholeDay(player, options) {
     }
   }
   console.log('timeline', JSON.stringify(timeline))
-  console.log('smile', JSON.stringify(await player.ev(() => window.__p.log.filter(e => e.kind === 'smile').map(e => [Math.round(e.t), +e.data.by.toFixed(1), e.data.why]))))
+  console.log(
+    'smile',
+    JSON.stringify(
+      await player.ev(() => window.__p.log.filter(e => e.kind === 'smile').map(e => [Math.round(e.t), +e.data.by.toFixed(1), e.data.why])),
+    ),
+  )
   await player.shot('result', 6)
   console.log('buttons', JSON.stringify(await player.buttons()))
   console.log('summary', JSON.stringify(await player.ev(() => study.work.shift?.summary())))
@@ -123,7 +151,8 @@ export async function stuntsNow(player) {
   const who = await player.ev(() => {
     const day = study.work.shift,
       near = []
-    for (const [x, z] of [[0, 0], [0, 30], [30, 0], [-30, 0], [0, -20], [20, 20]]) near.push(...(day.bodies?.('0', x, z, 20) || []))
+    for (const [x, z] of [[0, 0], [0, 30], [30, 0], [-30, 0], [0, -20], [20, 20]])
+      near.push(...(day.bodies?.('0', x, z, 20) || []))
     const b = near.find(b => !b.down)
     return b && {x: b.x, z: b.z, id: b.id, n: near.length}
   })

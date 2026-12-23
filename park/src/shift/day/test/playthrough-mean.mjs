@@ -95,7 +95,10 @@ export default async function mean(player) {
   await player.hold()
   await player.advance({seconds: 2})
   await player.shot('restarted', 3)
-  console.log('restarted', JSON.stringify(await player.ev(() => ({phase: study.work.shift?.phaseId, t: study.work.shift?.t, on: study.work.on}))))
+  console.log(
+    'restarted',
+    JSON.stringify(await player.ev(() => ({phase: study.work.shift?.phaseId, t: study.work.shift?.t, on: study.work.on}))),
+  )
   await player.press('^Clock in')
   await player.advance({seconds: 8})
   // the cart left in the car lane, then in a lift
