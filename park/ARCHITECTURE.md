@@ -22,6 +22,9 @@ A file under `src/` imports only from its own folder and from rows above it, and
 | `src/outdoors` | Lake, beach, train, car park, cliff and the way in |
 | `src/guest` | The page around the picture: views, map, passport, tour, touching things |
 | `src/shift` | The pickup shift. `sim/` is the whole job as plain data and runs without a page |
+| `src/assembly` | What is built, and in which order: one list for the whole park, and one for each level or group of displays |
+| `src/frame` | One frame after another: the clock, the picture, and `window.study` for the console |
+| `src/main.mjs` | The page: builds the park, puts a camera and a light in it, starts the frames |
 | `plan` | The floor plan. `areas/` lays out each part of the park, `checks/` walks it |
 | `data` | `layout.json` and `stock.json` are the plan; the rest are tables and results of bakes |
 | `tools` | `dev`, `build` and `check`; `bakes/` write pictures and tables that are kept; `lib/` is the one server and browser they share |
@@ -42,9 +45,9 @@ A file under `src/` imports only from its own folder and from rows above it, and
 
 **A prop.** Call `define('mushroom_lamp', b => ...)` from `src/core/prop-kit.mjs` in `src/props`, or in the land's folder if only that land has it. The front looks along -z. Place it from the plan with `put('mushroom_lamp', '', '1', x, z, turn)`; a third part in the name, as in `bench_market`, is the land's own version. Give its footprint in `data/prop-sizes.json`, width then depth, or `null` if it hangs. Then run `npm run plan` and `npm run check`.
 
-**A land room.** Add the room in the land's file in `plan/areas/` with `new_room`, and what blocks the way with `new_solid`. Draw it in a file of its own in `src/lands/<land>/` and call that from the land's entry file. Draw in the present plan's coordinates; new work is not carried.
+**A land room.** Add the room in the land's file in `plan/areas/` with `new_room`, and what blocks the way with `new_solid`. Draw it in a file of its own in `src/lands/<land>/` that exports one `buildSomething()`, and add that to its level's list in `src/assembly/`. Draw in the present plan's coordinates; new work is not carried.
 
-**Something to touch.** A prop answers when its name belongs to a family in `src/guest/touch.mjs`. Anything else says so itself while it is built: `ctx.touchable({name, verb, level, x, y, z, r, h, mesh, act})`, where `act` returns `{title, text}`.
+**Something to touch.** A prop answers when its name belongs to a family in `src/guest/touch.mjs`. Anything else says so itself while it is built: `addTouchable({name, verb, level, x, y, z, r, h, mesh, act})` from `src/core/touchables.mjs`, where `act` returns `{title, text}`.
 
 **Something that moves.** Use `every(fn)` from `src/core/clock.mjs`. At time 0 it stands in its still pose, so `?still` pictures always match. For a show on the hour, `since(x, z)` gives the seconds since the wave from the spring passed that spot, or -1.
 
@@ -78,3 +81,10 @@ The models and portraits are read from `art-source/`, fetched with `git lfs pull
 - **The game is a neighbor.** Order 4471 in the shift uses the rules in `game/src`, and Vite and three.js come from `game/node_modules`.
 
 A change that should not alter the picture must leave `git diff data` empty after `npm run check`, and must look the same at `?still`.
+
+## How the code is written
+
+- A file is named after what stands there: `lands/switchyard/turbo-puff.mjs`. When several files make one thing they share a folder, and `index.mjs` is where to start.
+- `buildSomething()` draws, `runSomething()` keeps something moving, `createSomething()` returns an object to use.
+- Export only what another file needs. Look in `src/core` before writing a small helper: random numbers, colors, curves, polygons, canvas pictures and textures are there.
+- Prettier with `.prettierrc.json`. Short lists of points may stay on one line, as a table reads better than a column. `git config blame.ignoreRevsFile .git-blame-ignore-revs` keeps the big formatting commit out of `git blame`.

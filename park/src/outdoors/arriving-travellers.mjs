@@ -1,7 +1,7 @@
 // Front walk: the travellers heading for the doors.
 import {cos, sin, ctx} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'
-import {pi, gold, honey, light, bronze, ink, teal, mint, pearl, mid, up, seams} from './front-walk-palette.mjs'
+import {pi, gold, honey, light, bronze, ink, teal, mint, pearl, mid, up, seams} from './front-walk/palette.mjs'
 
 export function buildArrivingTravellers({
   shade,

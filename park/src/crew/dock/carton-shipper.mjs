@@ -1,6 +1,6 @@
 // Window cartons of a toy lift truck on a floor shipper beside the Skyway wall run.
 import {ctx} from '../../core/scene-context.mjs'
-import {N, PI} from './floor-care-kit.mjs'
+import {N, PI} from './floor-care/kit.mjs'
 
 export function buildCartonShipper({canvasMat, use, frame}) {
   // =======================================================================================================

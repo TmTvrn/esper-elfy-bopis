@@ -5,7 +5,7 @@ import {buildStaffDoor, buildLiftHatchRoom, buildPartition} from './staff-doors.
 import {buildWasteYard, buildDockOffice, buildYardSigns, buildBayLamps} from './dock/waste-yard.mjs'
 import {buildGooPlantGallery} from './underway/goo-plant-gallery.mjs'
 import {buildBoardLettering} from './board-lettering.mjs'
-import {buildAllLandsPowerBoard} from './all-lands-power-board.mjs'
+import {buildAllLandsPowerBoard} from './show-control/all-lands-power-board.mjs'
 import {buildSortingHall, buildHallMap} from './dock/sorting-hall.mjs'
 import {buildPackRoom} from './dock/pack-room.mjs'
 import {buildRoofGarden, buildGardenWall, buildSpyglass, buildLayby} from './roof-garden.mjs'
@@ -21,8 +21,8 @@ import {buildPumpWhistle, buildDockHorn, buildMountainYawn, buildFlipClock, buil
 import {buildGroundWallBacks, buildUpperWallBacks, buildOrderBoard, buildRoofSupperTerrace} from './wall-backs.mjs'
 import {buildWorksStreet, buildRootCorner} from './underway/works-street.mjs'
 import {buildSouthFront, buildKitchenBayWindow, buildBayNumberTops} from './south-front.mjs'
-import {buildStockPickFaces} from './stock-pick-faces.mjs'
-import {buildStockRackGoods} from './stock-rack-goods.mjs'
+import {buildStockPickFaces} from './stock-control/pick-faces.mjs'
+import {buildStockRackGoods} from './stock-control/rack-goods.mjs'
 import {
   buildClockInPorch,
   buildPhotoWall,
@@ -38,7 +38,7 @@ import {
 import {buildLinenCloset, buildDaylightWells, buildLandNamesOverDoors, buildPassedByWalls, buildSupperTables} from './quiet-corners.mjs'
 import {buildUnderwayLaundryLine} from './underway/laundry.mjs'
 import {buildRepairWorkshop} from './underway/repair-workshop.mjs'
-import {buildShowControlWall} from './show-control-wall.mjs'
+import {buildShowControlWall} from './show-control/wall.mjs'
 import {buildPaintedSurfaces} from './painted-surfaces.mjs'
 import {buildMendedPlaces} from '../props/mended-places.mjs'
 const MAKE = {

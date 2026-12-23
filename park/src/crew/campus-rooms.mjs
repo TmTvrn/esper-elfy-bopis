@@ -2,7 +2,7 @@
 // One thread runs through them: a timber-planted lantern tree, warm timber slats and one amber glow.
 // Coordinates are x, height, north (plan metres).
 import {createCampusKit} from './campus-kit.mjs'
-import {buildSleepGarden} from './sleep-garden.mjs'
+import {buildSleepGarden} from './sleep-garden/index.mjs'
 import {buildPlayRoom} from './play-room.mjs'
 import {buildCafe} from './cafe.mjs'
 

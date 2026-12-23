@@ -1,6 +1,6 @@
 // The tall slender tree in its seating ring at the west end of the terrace nook (x 4.3-7.4).
 import {cos, sin} from '../../core/scene-context.mjs'
-import {FY, STONE, PI, MOSS, BARK, BARKD, LEAFG, C, BRASS} from './terrace-palette.mjs'
+import {FY, STONE, PI, MOSS, BARK, BARKD, LEAFG, C, BRASS} from './terrace/palette.mjs'
 import {tau} from '../../core/math.mjs'
 
 export function buildRingTree({put, tube, beam, glow}) {

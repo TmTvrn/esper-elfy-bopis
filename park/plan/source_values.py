@@ -1,10 +1,10 @@
 """Values the park's code owns and the plan's tools need, read from src/ so that no number is kept twice."""
-import json,subprocess
+import json,re,subprocess
 from .paths import SRC
 
 def file_exporting(name,file='*.mjs'):
-    """The one file under src/ that says `export const <name>=`, in whatever folder it lives. `file` narrows the search to a file name."""
-    found=[f for f in sorted(SRC.rglob(file)) if f'export const {name}=' in f.read_text(encoding='utf8')]
+    """The one file under src/ that says `export const <name> =`, in whatever folder it lives. `file` narrows the search to a file name."""
+    found=[f for f in sorted(SRC.rglob(file)) if re.search(rf'^export const {name} *=',f.read_text(encoding='utf8'),re.M)]
     assert len(found)==1,(name,'is exported by',found)
     return found[0]
 def exported_value(name,file='*.mjs'):

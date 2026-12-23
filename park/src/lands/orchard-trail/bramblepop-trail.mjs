@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {ctx, cos, sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
-import {FY} from './lava-kit.mjs'
+import {FY} from './ember-peak/kit.mjs'
 import {tau} from '../../core/math.mjs'
 
 export function buildBramblepopTrail() {

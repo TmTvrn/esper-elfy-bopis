@@ -10,9 +10,9 @@ from ..shapes import box_round, box_shape
 def same_anchors():
     """The freight craft are drawn round the ANCHOR numbers in src/, which must be the plan's."""
     text=file_exporting('ANCHOR').read_text(encoding='utf8')
-    text=text[text.index('export const ANCHOR='):];found=0
+    text=text[re.search(r'export const ANCHOR *=',text).start():];found=0
     for k,v in BACK_OF_HOUSE.items():
-        m=re.search(k+r':\[([^\]]*)\]',text)
+        m=re.search(k+r': *\[([^\]]*)\]',text)
         if m:found+=1;assert [float(x) for x in m.group(1).split(',')]==[float(x) for x in v],('ANCHOR differs from the plan',k)
     assert found,'ANCHOR has none of the numbers of the plan'
 def check_back_of_house():

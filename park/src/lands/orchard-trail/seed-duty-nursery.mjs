@@ -1,5 +1,5 @@
 // The Seed Duty nursery table in front of the lowest terrace.
-import {FY, STONE, BRASS, PI} from './terrace-palette.mjs'
+import {FY, STONE, BRASS, PI} from './terrace/palette.mjs'
 
 export function buildSeedDutyNursery({shade, put, loft, gold, sun, terraPot, line, beam, sign, bean, gem, green, glow}) {
   // 4. SEED DUTY: a nursery table in front of the lowest terrace. A shield-shaped green sign with a brass sprout roundel and

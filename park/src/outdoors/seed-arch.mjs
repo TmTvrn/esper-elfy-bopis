@@ -1,7 +1,7 @@
 // Front walk: the split-seed arch, its rock tunnel, glass petals, geodes and hanging gardens.
 import {cos, sin, ctx} from '../core/scene-context.mjs'
 import {addScaled} from '../core/points.mjs'
-import {pi, gold, honey, light, bronze, ink, deep, teal, mint, pearl, diff, mid, seams} from './front-walk-palette.mjs'
+import {pi, gold, honey, light, bronze, ink, deep, teal, mint, pearl, diff, mid, seams} from './front-walk/palette.mjs'
 
 export function buildSeedArch({tuft, quad, jewel, cutBox, cut, lathe, pipe, rocketToy, oval, blade, tri, tone, crystal, shade, garland}) {
   // Recessed tunnel ribs. Several arcs recede through the last pair of rock piers.

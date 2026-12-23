@@ -10,7 +10,7 @@ import {runClock, runClockStrike} from '../lands/clockwork-garden/clock-machines
 import {runMidway} from '../lands/midway/midway-machines.mjs'
 import {runStarPost} from '../lands/star-post/star-post-machines.mjs'
 import {runGooSluice} from '../lands/pipe-row/goo-machines.mjs'
-import {runSkyway} from '../lands/switchyard/skyway-racers-motion.mjs'
+import {runSkyway} from '../lands/switchyard/skyway/racers-motion.mjs'
 import {runChoir, runMoonLanterns} from '../lands/cloud-garden/choir-and-moon-lanterns.mjs'
 import {runGrinEyes} from '../lands/grin/blinking-eyes.mjs'
 import {runTuggers} from '../crew/machines/tote-tuggers.mjs'

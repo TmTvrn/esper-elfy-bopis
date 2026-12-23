@@ -15,7 +15,7 @@ import {buildCarPark} from './car-park.mjs'
 import {buildBuildingFront} from './building-front.mjs'
 import {buildSpiralGarden} from './spiral-garden.mjs'
 import {buildGardenPaths} from './garden-paths.mjs'
-import './landscape-kit.mjs'
+import './landscape/kit.mjs'
 import './story-props.mjs'
 
 export function buildOutdoors() {

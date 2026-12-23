@@ -1,5 +1,5 @@
 // The dock hall: floor zones, quarantine cage, receiving doors, intake tables, tugger rank and overhead runs.
-import {buildReceivingBay} from './receiving-bay.mjs'
+import {buildReceivingBay} from './receiving/index.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 
 // ======================================================================================================

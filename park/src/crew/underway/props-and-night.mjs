@@ -21,7 +21,7 @@ import {
 } from './sectors-and-lanes.mjs'
 import {ctx, cos, sin} from '../../core/scene-context.mjs'
 import {bench, mirror, tugger, PORTALS} from './niches-and-signs.mjs'
-import {shiftChange} from './spine-junction.mjs'
+import {shiftChange} from './junction/index.mjs'
 import {CURBS, EDGES, runs} from './walls-and-lanes.mjs'
 import {plant} from '../../core/planting.mjs'
 
