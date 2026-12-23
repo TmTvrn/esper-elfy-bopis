@@ -82,8 +82,7 @@ export function createCensus({scene, ctx, list, levels}) {
         room = 0.09
       for (const b of at(map, x, z)) {
         if (y0 > map.y + b.h + 0.5 || y1 > map.y + b.h + 1.4) continue
-        // a stack among other props is only its own model, which stands exactly where it does
-        if (model && b.what === 'prop' && (o.name !== b.name || Math.hypot(m.elements[12] - b.x, -m.elements[14] - b.z) > 0.3)) continue
+        if (model && b.what === 'prop') continue // settled above
         const out = offset(b, x, z).out
         if (out < room) {
           best = b
@@ -97,6 +96,15 @@ export function createCensus({scene, ctx, list, levels}) {
       return
     }
   }
+  /** A prop is exactly its own model: the same name at the same spot, on a lawn or a step as well as on the floor. */
+  function own(o, i) {
+    const [x, y, z] = [m.elements[12], m.elements[13], -m.elements[14]]
+    for (const map of maps) {
+      if (Math.abs(y - map.y) > 1.5) continue
+      const b = at(map, x, z).find(b => b.what === 'prop' && b.name === o.name && Math.hypot(x - b.x, z - b.z) < 0.3)
+      if (b) return found.get(b).copies.push([o, i])
+    }
+  }
   function* copies(o) {
     o.geometry.boundingBox || o.geometry.computeBoundingBox()
     const model = /^props/.test(names.get(o.parent) || '')
@@ -105,7 +113,7 @@ export function createCensus({scene, ctx, list, levels}) {
       o.getMatrixAt(i, m)
       if (!m.elements[0] && !m.elements[1] && !m.elements[2]) continue
       m.premultiply(o.matrixWorld)
-      copy(o, i, o.geometry.boundingBox, model)
+      if (!model || !own(o, i)) copy(o, i, o.geometry.boundingBox, model)
     }
   }
   function* faces(o) {
