@@ -5,7 +5,7 @@ import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
 import {randomAt2} from '../../core/random.mjs'
-export const SAGE=['#4f7a58','#78a878','#a3c790','#d0e3b2'],CORAL=['#b84f4c','#e87a64','#ffa884'],BUTTER=['#c98a2e','#efb347','#ffd37d'],CREAM='#fbe9c8'
+const SAGE=['#4f7a58','#78a878','#a3c790','#d0e3b2'],CORAL=['#b84f4c','#e87a64','#ffa884'],BUTTER=['#c98a2e','#efb347','#ffd37d'],CREAM='#fbe9c8'
 
 function floor(b){
  // Jittered cells, each a pillow with a cream seam round it.

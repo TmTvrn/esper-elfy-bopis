@@ -37,7 +37,7 @@ const B=[[0,29.62,G,31.9],[2,30.12,.39,31.66,'climb'],[4,30.6,.69,31.4,'climb'],
 const near=(a,b)=>a+Math.atan2(sin(b-a),cos(b-a))
 const dir=(p,q)=>Math.atan2(q[1]-p[1],-(q[3]-p[3]))
 /** Place, turn, lean and arms at second u of a way. `face` is where to look at the top, `sit` where to look while resting. */
-export function pose(W,u,face,sit){
+function pose(W,u,face,sit){
  let i=1;while(i<W.length-1&&u>=W[i][0])i++;const p=W[i-1],q=W[i],how=q[4],f=(u-p[0])/(q[0]-p[0]),turnOf=j=>{const h=W[j][4];return h==='look'?face+(j===i&&how==='look'?0:TURN):h==='rest'?sit:h==='bump'?near(0,dir(W[j-1],W[j])):dir(W[j-1],W[j])}
  const last=i>1?turnOf(i-1):turnOf(W.length-1),k=how==='slide'||how==='climb'?ease01(f*4):ease01(f*2.5),o={x:0,y:0,z:0,ang:last+(near(last,turnOf(i))-last)*k,lean:0,roll:0,sq:1,l:.25,r:.25,spread:.3}
  const at=(a,b)=>{o.x=p[1]+(q[1]-p[1])*a;o.z=p[3]+(q[3]-p[3])*a;o.y=p[2]+(q[2]-p[2])*b}

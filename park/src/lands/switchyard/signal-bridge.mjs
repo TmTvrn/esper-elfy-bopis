@@ -21,7 +21,7 @@ const NAVY='#1a2150',NAVY2='#2f3a80',CREAM='#fff0d0',ORANGE='#ff7a3c',RED='#ff4f
 const two=(b,p,q,r,c)=>{b.tri(p,q,r,{c});b.tri(p,r,q,{c})}
 
 /** 0 by day, 1 at night, in between at dusk and dawn. Read it while drawing, so a still page is right too. */
-export const eve=()=>light.uPkEve.value
+const eve=()=>light.uPkEve.value
 
 // ---------------------------------------------------------------- the signal bridge over the lane
 // Letters as strokes in a box of one by one: right, up.
@@ -242,7 +242,7 @@ function nook(b){
  })
 }
 // The way through for carts, a step beside the way home.
-export const VIO=[[-25.6,53.55],[9.7,53.55],[9.7,71.1],[38.4,71.1]]
+const VIO=[[-25.6,53.55],[9.7,53.55],[9.7,71.1],[38.4,71.1]]
 const LEN=VIO.slice(1).map((p,i)=>Math.hypot(p[0]-VIO[i][0],p[1]-VIO[i][1])),ALL=LEN.reduce((a,c)=>a+c)
 const along=s=>{let i=0;while(i<LEN.length-1&&s>LEN[i])s-=LEN[i++];const a=VIO[i],c=VIO[i+1],f=Math.min(1,s/LEN[i]);return [a[0]+(c[0]-a[0])*f,a[1]+(c[1]-a[1])*f,Math.atan2(c[0]-a[0],-(c[1]-a[1]))]}
 const nearest=(x,z)=>{let d=1e9,s=0,k=0;LEN.forEach((l,i)=>{const a=VIO[i],c=VIO[i+1],f=Math.min(1,Math.max(0,((x-a[0])*(c[0]-a[0])+(z-a[1])*(c[1]-a[1]))/l/l)),e=Math.hypot(a[0]+(c[0]-a[0])*f-x,a[1]+(c[1]-a[1])*f-z);if(e<d){d=e;s=k+f*l}k+=l});return [d,s]}
