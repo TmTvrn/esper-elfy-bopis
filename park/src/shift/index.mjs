@@ -439,9 +439,13 @@ export function workShift(view) {
       prepare({mode})
       return begin()
     }
-    if (a === 'choose') return menu(true)
+    if (a === 'choose') {
+      hud.root.hidden = false
+      return menu(true)
+    }
     if (a === 'room') {
       hud.screen('')
+      hud.root.hidden = true // the backdrop shift's own glass would lie over the room
       home?.clear?.()
       return openRoom(kit())
     }
