@@ -88,7 +88,7 @@ export function createCrewLifePart(kit) {
         office.close()
         incidents.end(day)
         // a day that ends without an office phase still gets its talk, then hands the result to the cuff
-        if (!held && !auto)
+        if (!held && !auto && !day.ownsScreen)
           office.open(day, e.summary, summary => {
             if (kit.parts.wrist?.result) kit.parts.wrist.result(summary)
             else kit.action('leave')

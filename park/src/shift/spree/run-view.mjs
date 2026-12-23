@@ -8,6 +8,7 @@ import {createSpreeHud} from './view/hud.mjs'
 import {createReach} from './view/reach.mjs'
 import {SPREE} from './plan.mjs'
 import {openSave} from '../day/save.mjs'
+import {drawnRide} from '../drive/view/pose.mjs'
 
 const CROWDS = /^(people|walkers|friends)/
 
@@ -34,17 +35,16 @@ export function createRunView(kit, spree) {
     at.set(x, y, -z).project(cam)
     return at.z < 1 ? {x: ((at.x + 1) / 2) * innerWidth, y: ((1 - at.y) / 2) * innerHeight} : null
   }
-  /** The cart drive draws; until it places it itself, it is put a step ahead of you. */
+  /** The cart drive draws. The shift's stage places it in a day; a spree runs without the stage, so it is placed here. */
   function cart(eye) {
     const q = kit.stage?.player?.cart
     if (!q) return null
-    const yaw = eye.yaw + (spree.me.swing || 0)
-    if (!q.userData.load) {
-      q.position.set(eye.x + Math.sin(yaw) * 0.82, eye.y, -(eye.z + Math.cos(yaw) * 0.82))
-      q.rotation.y = -yaw
-      q.visible = true
-      for (const tote of kit.stage.player.totes) tote.visible = false
-    } else kit.stage.player.showTotes?.(false)
+    const p = spree.me.ride?.on ? drawnRide(spree.me, eye) : eye,
+      yaw = spree.me.ride?.on ? p.heading : eye.yaw + (spree.me.swing || 0)
+    q.position.set(p.x + Math.sin(yaw) * 0.82, p.y, -(p.z + Math.cos(yaw) * 0.82))
+    q.rotation.y = -yaw
+    q.visible = true
+    kit.stage.player.showTotes?.(false)
     q.updateMatrixWorld(true)
     return q
   }
