@@ -5,8 +5,8 @@ export const CSS = `
 .cl-wall.dark{background:#0d0822} /* own: a dark room */
 .cl-wall .dw-bubble{position:absolute;left:var(--s-48);bottom:var(--s-40);max-width:min(calc(440*var(--u)),46vw);transform-origin:80% 0;animation:dwin var(--pop) both}
 .cl-wall .dw-bubble p{font:var(--f-label);text-wrap:balance}
-.cl-office{position:absolute;right:max(var(--s-16),3.5vw);inset-block:var(--s-16);margin-block:auto;width:min(max(400px,calc(450*var(--u))),48vw);height:fit-content;max-height:calc(100dvh - 2*var(--s-16));display:flex;flex-direction:column;animation:dwin var(--open) both}
-.cl-office.receipt{width:min(max(330px,calc(380*var(--u))),46vw)}
+.cl-office{position:absolute;right:max(var(--s-16),3.5vw);inset-block:var(--s-16);margin-block:auto;width:min(max(calc(400px*var(--size)),calc(450*var(--u))),calc(34vw + 14vw*var(--size)));height:fit-content;max-height:calc(100dvh - 2*var(--s-16));display:flex;flex-direction:column;animation:dwin var(--open) both}
+.cl-office.receipt{width:min(max(calc(330px*var(--size)),calc(380*var(--u))),46vw)}
 .cl-office .dw-actions{flex-direction:column}
 .cl-office.printed .dw-actions{margin-top:var(--s-20)}
 .cl-middle{min-height:0;margin:0 calc(-1*var(--s-6));display:grid;gap:var(--s-16)}
@@ -37,7 +37,7 @@ export const CSS = `
 .cl-excuses>:last-child{border-bottom:1px solid var(--rule)}
 .cl-box{flex:none;width:calc(22*var(--t));height:calc(22*var(--t));border:2px solid var(--ink);border-radius:2px;background:#fff}
 .cl-box path{fill:none;stroke:var(--stamp);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset var(--slow)}
-.cl-excuse[data-lit] .cl-box path{stroke-dashoffset:0;stroke:var(--rule)}.cl-answer .cl-box path{stroke-dashoffset:0}
+.cl-excuse[data-lit] .cl-box path{stroke-dashoffset:0;stroke:var(--dim);stroke-opacity:.35}.cl-answer .cl-box path{stroke-dashoffset:0}
 .cl-box{overflow:visible}
 .cl-stamp{justify-self:end;color:var(--stamp);border:4px solid;border-radius:8px;padding:var(--s-4) var(--s-16);rotate:-8deg;margin:0 var(--s-8) var(--s-8);font:var(--f-head);mix-blend-mode:multiply;animation:cl-stamp var(--jelly) .25s both} /* own: it falls after his answer has begun */
 @keyframes cl-stamp{from{scale:2.6;opacity:0}}
