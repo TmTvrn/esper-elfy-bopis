@@ -21,7 +21,7 @@ export function createEndCard(on) {
     return b
   }
   return {
-    /** v: null, or {title, big, lines:[], seal, again, done}: the first line says what the number means; again and done are the keys. */
+    /** v: null, or {title, big, unit, lines:[], seal, again, done}: the first line says what the number means; again and done are the keys. */
     set(v) {
       gone()
       if (!v) return
@@ -33,7 +33,7 @@ export function createEndCard(on) {
         pane(
           [
             make('h2', '', v.title),
-            make('div', 'big', v.big),
+            make('div', 'big', [make('span', '', v.big), v.unit && make('span', 'unit', v.unit)]),
             means && make('div', 'means', means),
             why.map(line => make('p', 'dw-dim', line)),
             v.seal && badge(v.seal, 'sap stamp', 'star'),
