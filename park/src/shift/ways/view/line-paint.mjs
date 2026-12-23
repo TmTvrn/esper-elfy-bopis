@@ -83,6 +83,14 @@ export const laneMaterial = (map, glow) =>
         // Marking paint keeps a little of its own color in the dark, which makes the Underway lanes readable.
         side: T.DoubleSide,
       }),
-      {key: 'lane' + glow, patch: s => (s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*${glow.toFixed(3)};`)), glow: 1},
+      {
+        key: 'lane' + glow,
+        patch: s =>
+          (s.fragmentShader = s.fragmentShader.replace(
+            '#include <emissivemap_fragment>',
+            `#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*${glow.toFixed(3)};`,
+          )),
+        glow: 1,
+      },
     ),
   )
