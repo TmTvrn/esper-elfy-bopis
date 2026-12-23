@@ -2,10 +2,10 @@
 // on the stand in the shell niche. Everything hangs under the same lattice vault as the street outside.
 import * as T from 'three'
 import {geometry,solid,lit,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {gatherStillModel,BR,BR2,setLandMetal} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {every} from '../../core/clock.mjs'
-import {TOP} from '../../core/hero-models.mjs'
+import {TOP} from '../../core/place-model.mjs'
 const PLUM='#5a1a3a',WINE='#8f2742',GREEN='#2c6b4c',WARM='#ffe0a0',ROSE='#ff7f9c',TEAL='#62e6d2'
 const W0=-2.2,W1=5.86,ZB=63.12,ZF=64.3,FL=TOP+.5     // the window: from, to, back wall, glass; stage floor
 function windowStage(b){
@@ -73,9 +73,9 @@ function banners(b){
  })
  cloth(6.86,75.15,-PI/2,WINE,true);cloth(-2.28,65.4,PI/2,GREEN,false);cloth(-1.55,76.0,0,'#5b3b9c',true);cloth(6.3,76.0,0,GREEN,false);cloth(2.85,76.0,0,WINE,true)
 }
-export function loopParade(){metal('collect');
- hero('Cast Parade · window stage','props1',windowStage)
- hero('Cast Parade · room','props1',b=>{niche(b);garlands(b);banners(b)})
+export function buildCastParade(){setLandMetal('collect');
+ gatherStillModel('Cast Parade · window stage','props1',windowStage)
+ gatherStillModel('Cast Parade · room','props1',b=>{niche(b);garlands(b);banners(b)})
  const g=geometry('fig_snorkmaw'),o=new T.Group();o.position.set(-.72,TOP+.34,-73.85);o.userData.plan=true;o.name='Cast Parade · Snorkmaw'
  for(const [k,m] of [['solid',solid],['glow',lit]])if(g[k]){const q=new T.Mesh(g[k],m);q.userData.plan=true;q.name=o.name;o.add(q)}
  ctx.group('props1').add(o);every(t=>o.rotation.y=.9+.75*sin(t*.22))

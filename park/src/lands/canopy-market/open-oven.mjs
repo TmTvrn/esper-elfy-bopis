@@ -4,8 +4,8 @@
 import {board} from '../../style/signage.mjs'
 import {allergenCard,allergenRow} from '../../merchandise/allergen-friends.mjs'
 import {mix,PI,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,flock,act,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
-import {TOP} from '../../core/hero-models.mjs'
+import {gatherStillModel,gatherMovingModel,gatherMovingCopies,hourActStrength,hourActSeconds,BR,BR2,setLandMetal} from '../../motion/merged-models.mjs'
+import {TOP} from '../../core/place-model.mjs'
 const X=-17.45,Z=12.1,W=3.1,BW=2.8,BX=-.15   // the back wall stops short, so the crew can walk round it
 const DEEP='#4a1a2c',WINE='#6e2838',RED='#d2573a',PEACH='#f7a35c',CREAM='#fff0d0',TEAL='#1f8f86',MINT='#56d6b4',WARM='#ffd993',PINK='#ff4fa8',LIME='#c9f23c'
 const loaf=(b,x,y,z,s=1,c='#e8a04a',plain)=>{b.ball(.13*s,x,y+.07*s,z,{c:[mix(c,'#7a3a14',.35),mix(c,'#fff0c0',.25)],s:[1.25,.75,.85],detail:1});if(!plain)for(const k of [-1,0,1])b.bar([[x+k*.07*s-.02,y+.145*s,z-.05*s],[x+k*.07*s+.02,y+.155*s,z+.05*s]],.012*s,{c:CREAM,n:3})}
@@ -85,22 +85,22 @@ function pans(b){
  b.box(3.1,.04,.2,0,.72,-.09,{c:[BR2,WARM]});for(let i=0;i<7;i++)b.ball(.105,-1.3+i*.43,.79,-.09,{c:i%3?['#c98336','#f2c27a']:['#9c5526','#d99a58'],s:[1.25,.75,.85],detail:0})
 }
 const lunch=b=>b.at(1.02,.9,-.26,0,()=>{b.box(.62,.38,.03,0,0,0,{c:[BR2,BR]});b.bar([[0,-.1,.02],[0,-.2,.16]],.012,{c:BR2,n:4})})
-export function loopKitchen(){metal('market');
- hero('Canteen · pans by the kitchen door','props1',b=>b.at(-14.9,TOP,.17,PI,()=>pans(b)))
- hero('Canteen · open oven','props1',b=>b.at(X,TOP,Z,PI,()=>{street(b);kitchen(b);lunch(b)}))
+export function buildOpenOven(){setLandMetal('market');
+ gatherStillModel('Canteen · pans by the kitchen door','props1',b=>b.at(-14.9,TOP,.17,PI,()=>pans(b)))
+ gatherStillModel('Canteen · open oven','props1',b=>b.at(X,TOP,Z,PI,()=>{street(b);kitchen(b);lunch(b)}))
  // what is in the loaves, on a small slate on the sill; and the card that introduces all six, at a child's height under "Ask about ingredients"
  board({key:'loaves',level:'1',x:X-1.02,y:TOP+.9,z:Z+.275,ang:PI,p:{x:0,y:0,w:.56,h:.32,z:-.02},bg:'#2b1f3a',px:460,draw:(g,W,H,L)=>{L(g,'IN OUR LOAVES',W/2,H*.2,H*.2,W*.9,'#fff0d0','#2b1f3a','#2b1f3a');allergenRow(g,['gluten','milk','egg','sesame'],W*.07,H*.64,W*.092)}})
  for(const s of [-1,1])board({key:'allergens',level:'1',x:-15+s*.335,y:TOP+.42,z:2.0,ang:s*PI/2,p:{x:0,y:0,w:.84,h:.62,z:-.012},bg:'#fff3dc',px:560,draw:allergenCard})
- const w=(lx,y,lz)=>[X-lx,TOP+y,Z-lz],h=()=>clock(X,Z,12),k=()=>act(X,Z,12)
+ const w=(lx,y,lz)=>[X-lx,TOP+y,Z-lz],h=()=>hourActSeconds(X,Z,12),k=()=>hourActStrength(X,Z,12)
  // fire behind the oven door: nine tongues that lean and breathe
- for(const [c,s,d] of [[['#ff4a1a','#ff9a2a'],1,0],[['#ffa52a','#fff0a0'],.6,.012]])flock('Canteen · fire','props1',9,b=>b.slab([[-.07,0],[.07,0],[.055,.12],[.02,.2],[0,.34],[-.03,.2],[-.06,.1]],.008,0,0,0,{c,glow:true}),(o,t,i)=>{const [x,y,z]=w(.05+(i-4)*.105,.72,.255-d),f=.75+.28*sin(t*1.6)+.22*sin(t*7+i*1.9)+.9*k();o.position.set(x,y,-z);o.rotation.set(0,PI,.18*sin(t*4+i*1.3));o.scale.set(s*1.15,Math.max(.2,f)*s*(1-.05*Math.abs(i-4)),1)})
+ for(const [c,s,d] of [[['#ff4a1a','#ff9a2a'],1,0],[['#ffa52a','#fff0a0'],.6,.012]])gatherMovingCopies('Canteen · fire','props1',9,b=>b.slab([[-.07,0],[.07,0],[.055,.12],[.02,.2],[0,.34],[-.03,.2],[-.06,.1]],.008,0,0,0,{c,glow:true}),(o,t,i)=>{const [x,y,z]=w(.05+(i-4)*.105,.72,.255-d),f=.75+.28*sin(t*1.6)+.22*sin(t*7+i*1.9)+.9*k();o.position.set(x,y,-z);o.rotation.set(0,PI,.18*sin(t*4+i*1.3));o.scale.set(s*1.15,Math.max(.2,f)*s*(1-.05*Math.abs(i-4)),1)})
  // steam from the open pot
- flock('Canteen · steam','props1',9,b=>b.ball(.12,0,0,0,{c:'#fff4e6',glass:true,detail:1}),(o,t,i)=>{const u=(t*.22+i/9)%1,a=i*2.4,[x,y,z]=w(-.4+.09*sin(a+t)*(1+u),2.05+.62*u*(1+.4*k()),.72+.07*cos(a+t));o.position.set(x,y,-z);o.scale.setScalar(.35+1.1*Math.sin(u*PI)*(1+.6*k()));o.rotation.y=a})
+ gatherMovingCopies('Canteen · steam','props1',9,b=>b.ball(.12,0,0,0,{c:'#fff4e6',glass:true,detail:1}),(o,t,i)=>{const u=(t*.22+i/9)%1,a=i*2.4,[x,y,z]=w(-.4+.09*sin(a+t)*(1+u),2.05+.62*u*(1+.4*k()),.72+.07*cos(a+t));o.position.set(x,y,-z);o.scale.setScalar(.35+1.1*Math.sin(u*PI)*(1+.6*k()));o.rotation.y=a})
  // loaves on the sill: they jump in turn on the hour
- flock('Canteen · loaves','props1',6,b=>loaf(b,0,0,0,1.05),(o,t,i)=>{const s=h(),[x,y,z]=w(-.92+i*.3,.71,.27),j=s<0?0:Math.max(0,sin(s*4.2-i*.7))*act(X,Z,12);o.position.set(x,y+.42*j,-z);o.rotation.set(0,.4*sin(i*2),j*1.2)})
+ gatherMovingCopies('Canteen · loaves','props1',6,b=>loaf(b,0,0,0,1.05),(o,t,i)=>{const s=h(),[x,y,z]=w(-.92+i*.3,.71,.27),j=s<0?0:Math.max(0,sin(s*4.2-i*.7))*hourActStrength(X,Z,12);o.position.set(x,y+.42*j,-z);o.rotation.set(0,.4*sin(i*2),j*1.2)})
  // Crumb kneads with the lower pair of hands, waves with one of the upper, and looks over the sill now and then
  const CR=[X+1,Z-1.18]
- mover('Canteen · Crumb','props1',[CR[0],TOP,CR[1]],b=>{b.at(0,.18,0,PI,()=>crumb(b));b.cyl(.17,.18,0,.09,0,{n:10,c:'#17635f'})},(o,t)=>{o.position.y=TOP+.03*Math.abs(sin(t*2.6));o.rotation.set(0,.32*sin(t*.7),.05*sin(t*2.6))})
- mover('Canteen · dough','props1',[CR[0],TOP+.735,Z-1.42],b=>{b.ball(.085,0,.04,0,{detail:1,s:[1.5,.62,.9],c:['#e8c890','#fff2d0']});for(const s of[-1,1])b.bar([[s*.15,-.1,.14],[s*.17,.02,.09],[s*.1,.1,.01]],.028,{c:'#a98af0',n:5,seg:4})},(o,t)=>{const k=sin(t*2.6);o.scale.set(1+.14*k,1-.2*k,1)})
- mover('Canteen · bell','props1',w(-1.42,2.98,-.45),b=>b.lathe([[.02,0],[.06,-.03],[.09,-.15],[.15,-.26],[.14,-.29],[.02,-.26]],0,0,0,{n:10,c:[BR,'#fff0b8']}),(o,t)=>{const s=h();o.rotation.z=s<0?.04*sin(t):.6*k()*sin(s*6)})
+ gatherMovingModel('Canteen · Crumb','props1',[CR[0],TOP,CR[1]],b=>{b.at(0,.18,0,PI,()=>crumb(b));b.cyl(.17,.18,0,.09,0,{n:10,c:'#17635f'})},(o,t)=>{o.position.y=TOP+.03*Math.abs(sin(t*2.6));o.rotation.set(0,.32*sin(t*.7),.05*sin(t*2.6))})
+ gatherMovingModel('Canteen · dough','props1',[CR[0],TOP+.735,Z-1.42],b=>{b.ball(.085,0,.04,0,{detail:1,s:[1.5,.62,.9],c:['#e8c890','#fff2d0']});for(const s of[-1,1])b.bar([[s*.15,-.1,.14],[s*.17,.02,.09],[s*.1,.1,.01]],.028,{c:'#a98af0',n:5,seg:4})},(o,t)=>{const k=sin(t*2.6);o.scale.set(1+.14*k,1-.2*k,1)})
+ gatherMovingModel('Canteen · bell','props1',w(-1.42,2.98,-.45),b=>b.lathe([[.02,0],[.06,-.03],[.09,-.15],[.15,-.26],[.14,-.29],[.02,-.26]],0,0,0,{n:10,c:[BR,'#fff0b8']}),(o,t)=>{const s=h();o.rotation.z=s<0?.04*sin(t):.6*k()*sin(s*6)})
 }

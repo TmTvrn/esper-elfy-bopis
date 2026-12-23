@@ -415,7 +415,7 @@ function sparkTwist(F,B){
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-export default function build(){
+export default function buildPantrySnacks(){
  const {group,beam,sign,put,box}=ctx
  group('details1')
  const NX=-22.65, NZ=18.75, L=5.1, D=.5, B=Y1

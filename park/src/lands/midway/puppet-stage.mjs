@@ -1,9 +1,9 @@
 // The puppet stage by the south-east stair plays The Moon Who Lost Her Hat, a one-minute show for three puppets of our own:
 // Lady Crescent, Bramble (all eyes and tufts) and the Gulp, who has the hat. On the hour all three come out and dance.
 import {PI,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,clock,BR,metal} from '../../motion/merged-models.mjs'
+import {gatherStillModel,gatherMovingModel,hourActSeconds,BR,setLandMetal} from '../../motion/merged-models.mjs'
 import {smoothstep} from '../../core/math.mjs'
-import {TOP} from '../../core/hero-models.mjs'
+import {TOP} from '../../core/place-model.mjs'
 const SX=38.75,SZ=15.3,DECK=TOP+.31,CREAM='#fff0d0'
 const eye=(b,x,y,z,r)=>{b.ball(r,x,y,z,{c:CREAM,detail:1});b.ball(r*.5,x,y,z-r*.75,{c:'#1a1030',detail:0})}
 const strings=(b,p)=>{for(const [x,y] of p)b.bar([[x,y,0],[x*.7,1.32,0]],.004,{c:'#e9e2ff',n:3})}
@@ -24,23 +24,23 @@ const hat=b=>{b.lathe([[.15,0],[.14,.015],[.08,.02],[.07,.13],[.0,.15]],0,0,0,{n
 // where each one is at second u of the show: [across, height, turn, tilt, jaw]
 
 const pose=(t,k)=>{
- const h=clock(SX,SZ,15),u=(t+12)%60
+ const h=hourActSeconds(SX,SZ,15),u=(t+12)%60
  if(h>=0){const a=h*2.6+k*2.1;return [.62*cos(a)*.9,.07*Math.abs(sin(h*6+k)),h*3*(k===1?-1:1),.15*sin(h*6),k===2?.5+.5*sin(h*9):0,.22*sin(a)]}
  const hop=.05*Math.abs(sin(t*5)),L=-.5+.25*sin(u*.5)
  if(k===0)return [L,hop*(sin(u*.5)>0?1:.3),.35*sin(u*.8),.12*sin(t*2.2),0,0]
  if(k===1)return [.62-.75*smoothstep(18,22,u)+.75*smoothstep(44,48,u),hop*.8,-.4+.6*sin(u*.7),.1*sin(t*3),0,-.12]
  return [.55-.45*smoothstep(26,29,u)+.45*smoothstep(52,56,u),-.62+.62*smoothstep(24,27,u)-.62*smoothstep(54,58,u),.2*sin(t),.05*sin(t*2),(u>26&&u<54)?.5+.5*sin(t*5):0,.12]
 }
-export function loopPuppets(){metal('midway');
+export function buildPuppetStage(){setLandMetal('midway');
  // across the stage is north-south; the front looks west
  const put=(o,[a,y,r,q,,d=0])=>{o.position.set(SX+.22-d,DECK+y,-(SZ-a));o.rotation.y=-PI/2+r;o.rotation.z=q;o.visible=y>-.6}
- mover('Puppets · Lady Crescent','props1',[SX,DECK,SZ],lady,(o,t)=>put(o,pose(t,0)))
- mover('Puppets · Bramble','props1',[SX,DECK,SZ],bramble,(o,t)=>put(o,pose(t,1)))
- mover('Puppets · the Gulp','props1',[SX,DECK,SZ],gulp,(o,t)=>put(o,pose(t,2)))
- mover('Puppets · the Gulp','props1',[SX,DECK,SZ],gulpTop,(o,t)=>{const p=pose(t,2);put(o,p);o.position.y+=.27+.12*p[4]})
+ gatherMovingModel('Puppets · Lady Crescent','props1',[SX,DECK,SZ],lady,(o,t)=>put(o,pose(t,0)))
+ gatherMovingModel('Puppets · Bramble','props1',[SX,DECK,SZ],bramble,(o,t)=>put(o,pose(t,1)))
+ gatherMovingModel('Puppets · the Gulp','props1',[SX,DECK,SZ],gulp,(o,t)=>put(o,pose(t,2)))
+ gatherMovingModel('Puppets · the Gulp','props1',[SX,DECK,SZ],gulpTop,(o,t)=>{const p=pose(t,2);put(o,p);o.position.y+=.27+.12*p[4]})
  // the hat rides in the Gulp's mouth, and goes back to the Lady near the end
- mover('Puppets · hat','props1',[SX,DECK,SZ],hat,(o,t)=>{const u=(t+12)%60,g=pose(t,2),l=pose(t,0),q=clock(SX,SZ,15)>=0?1:smoothstep(46,49,u)*(1-smoothstep(57,59.5,u));put(o,g);const y=DECK+Math.max(-.6,g[1])+.3;o.visible=q>0||g[1]>-.55;o.position.y=y+(DECK+l[1]+.8-y)*q+.4*sin(q*PI);o.position.z+=(-(SZ-l[0])-o.position.z)*q})
- hero('Puppets · house','props1',b=>{
+ gatherMovingModel('Puppets · hat','props1',[SX,DECK,SZ],hat,(o,t)=>{const u=(t+12)%60,g=pose(t,2),l=pose(t,0),q=hourActSeconds(SX,SZ,15)>=0?1:smoothstep(46,49,u)*(1-smoothstep(57,59.5,u));put(o,g);const y=DECK+Math.max(-.6,g[1])+.3;o.visible=q>0||g[1]>-.55;o.position.y=y+(DECK+l[1]+.8-y)*q+.4*sin(q*PI);o.position.z+=(-(SZ-l[0])-o.position.z)*q})
+ gatherStillModel('Puppets · house','props1',b=>{
   // painted cloth at the back, footlights, seven floor cushions, and the board with the next show
   b.at(SX,DECK,SZ,-PI/2,()=>{for(let i=0;i<9;i++)b.ball(.035,-.72+i*.18,.03,-.98+.0*i+.16*Math.abs((i-4)/4)**2,{c:i%2?'#ffd9a0':'#5ff0e0',glow:true,detail:0});b.slab([[-.75,0],[-.75,.45],[-.4,.32],[-.1,.55],[.25,.3],[.55,.5],[.75,.35],[.75,0]],.03,0,0,.62,{c:['#2a4a9a','#6f5fd0']});b.cyl(.13,.02,-.42,.78,.66,{c:'#fff0b0',glow:true,rx:PI/2,n:14});b.bar([[-.95,1.05,-.05],[.95,1.05,-.05]],.018,{c:BR,n:5});b.box(1.5,.03,.16,0,1.2,-.12,{c:'#ffe2ae',glow:true})})
   for(const [x,z,c] of [[35.34,14.4,0]])   // along the lift: the way to the stair runs between them and the stage

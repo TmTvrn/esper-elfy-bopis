@@ -178,7 +178,7 @@ function endcap(F,B){
  for(const [z,y] of [[.42,.08],[-.42,.1],[.34,.3]])spark(F,-.16,T0+y,z,.05)
 }
 
-export default function build(){
+export default function buildSugarComets(){
  ctx.group('details1')
  endcap(frame(-25.95,16.25,NORTH),Y1)
  amenities()

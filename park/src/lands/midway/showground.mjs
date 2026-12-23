@@ -4,9 +4,9 @@ import {every} from '../../core/clock.mjs'
 import {setPower,powerAt} from '../../render/power.mjs'
 import * as T from 'three'
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,mover,flock,act,spin,clock,BR,BR2,metal} from '../../motion/merged-models.mjs'
+import {gatherStillModel,gatherMovingModel,gatherMovingCopies,hourActStrength,hourActTurn,hourActSeconds,BR,BR2,setLandMetal} from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
-import {swarm,stats,TOP} from '../../core/hero-models.mjs'
+import {addInstancedModel,TOP} from '../../core/place-model.mjs'
 const PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#e8509a',PINK2='#8a2560',TEAL='#5ff0e0',LIME='#c9ff4a',WARM='#ffd9a0',CREAM='#ffeccb',ORANGE='#ff9a3d',SKY='#4aa8ff'
 const PARTY=[PINK,ORANGE,'#ffd23f','#3fd8a4',SKY,'#a46bff']
 const star=(n,R,r)=>Array.from({length:n*2},(_,i)=>[sin(i*PI/n)*(i%2?r:R),cos(i*PI/n)*(i%2?r:R)])
@@ -131,7 +131,7 @@ function atlas(){
 }
 const spots=()=>{const out=[];for(const s of [-1,1])for(let i=0;i<ROW.n;i++)out.push([ROW.x0+i*ROW.pitch,ROW.z+s*.47,s<0?0:PI,(i+(s>0?3:0))%6]);return out}
 function games(){
- hero('Pulse Arcade · cabinets','props1',b=>{
+ gatherStillModel('Pulse Arcade · cabinets','props1',b=>{
   for(const [x,z,a,i] of spots())b.at(x,TOP,z,a,()=>cabinet(b,i))
   // a comet arch over the row: two hoops at the ends, five neon lines swept between them
   const x0=ROW.x0-1.05,x1=ROW.x0+(ROW.n-1)*ROW.pitch+1.05,y=TOP
@@ -146,7 +146,7 @@ function games(){
  }
  for(const [x,z,a,i] of spots()){face(x,z,a,.74,.24,1.9,-.345,-.1,i,.245,.005);face(x,z,a,.68,.46,1.4,.0,.17,i,.995,.255)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2))
- const m=new T.Mesh(g,new T.MeshBasicMaterial({map:atlas(),side:T.DoubleSide}));m.name='Pulse Arcade · screens';m.userData.plan=true;ctx.group('props1').add(m);stats[m.name]=P.length/9
+ const m=new T.Mesh(g,new T.MeshBasicMaterial({map:atlas(),side:T.DoubleSide}));m.name='Pulse Arcade · screens';m.userData.plan=true;ctx.group('props1').add(m)
 }
 export const HOUSE={x:31.4,z:39.1,rows:[[3.75,.35,1.14],[5.0,.3,1.12]]}
 function house(b){
@@ -175,20 +175,20 @@ function tables(b){
 // Everything within reach of the stage stays lit. If the crew has the land's lights off, nothing here touches them.
 function houseLights(){
  const {x,z}=HOUSE,stage=(a,c)=>Math.hypot(a-x,c-(z+2.8))<4.4||a>26&&a<35.4&&c>43,house=(a,c)=>!stage(a,c);let down=false
- every(()=>{const h=clock(x,z,17),on=h>=0&&h<15.5
+ every(()=>{const h=hourActSeconds(x,z,17),on=h>=0&&h<15.5
   if(on&&!down&&powerAt('1',x,z-7)>.97){down=true;setPower('midway1',.2,{from:[x,z-14],speed:9,only:house})}
   else if(!on&&down){down=false;if(powerAt('1',x,z-7)>.12)setPower('midway1',1,{from:[x,z],speed:7})}})
 }
-export function loopShow(){metal('midway');
+export function buildShowground(){setLandMetal('midway');
  houseLights()
- hero('Showground · islands','props1',b=>{carouselStill(b);stalls(b);sweetcart(b);house(b);tables(b)})
+ gatherStillModel('Showground · islands','props1',b=>{carouselStill(b);stalls(b);sweetcart(b);house(b);tables(b)})
  const [X,Z]=CAROUSEL,w=t=>t*.42
- mover('Carousel · crown','props1',[X,TOP,Z],carouselTurn,(o,t)=>o.rotation.y=w(t)+spin(X,Z,1,14))
- swarm('Carousel · boats','props1',10,toyboat,(i,t)=>{const a=w(t)+i*tau/10+spin(X,Z,1,14),k=.2+.025*sin(t*1.3+i)+.3*act(X,Z,14);return [X+1.98*cos(a),TOP+3.12,Z+1.98*sin(a),a,k]})
+ gatherMovingModel('Carousel · crown','props1',[X,TOP,Z],carouselTurn,(o,t)=>o.rotation.y=w(t)+hourActTurn(X,Z,1,14))
+ addInstancedModel('Carousel · boats','props1',10,toyboat,(i,t)=>{const a=w(t)+i*tau/10+hourActTurn(X,Z,1,14),k=.2+.025*sin(t*1.3+i)+.3*hourActStrength(X,Z,14);return [X+1.98*cos(a),TOP+3.12,Z+1.98*sin(a),a,k]})
  // thirty lamps under the tent: steady most of the time, chasing each other on the hour
- flock('Carousel · lamp chase','props1',30,b=>b.ball(.055,0,0,0,{c:CREAM,glow:true,detail:0}),(o,t,i)=>{const a=i*tau/30,k=act(X,Z,14);o.position.set(X+2.37*cos(a),TOP+3.12,-Z-2.37*sin(a));o.scale.setScalar(1+k*2.2*Math.max(0,sin(t*9-i*tau/5))-k*.4)})
+ gatherMovingCopies('Carousel · lamp chase','props1',30,b=>b.ball(.055,0,0,0,{c:CREAM,glow:true,detail:0}),(o,t,i)=>{const a=i*tau/30,k=hourActStrength(X,Z,14);o.position.set(X+2.37*cos(a),TOP+3.12,-Z-2.37*sin(a));o.scale.setScalar(1+k*2.2*Math.max(0,sin(t*9-i*tau/5))-k*.4)})
  games()
  // twice a minute a comet runs the length of the arcade and back
  const x0=ROW.x0-1,x1=ROW.x0+(ROW.n-1)*ROW.pitch+1
- mover('Pulse Arcade · comet','props1',[x0,TOP+3.05,ROW.z],b=>{b.slab(star(5,.2,.09),.07,0,0,0,{c:'#fff6c0',glow:true});for(let k=0;k<4;k++)b.ball(.07-.014*k,-.24-.17*k,0,0,{c:[WARM,ORANGE,PINK,'#a46bff'][k],glow:true,detail:0})},(o,t)=>{const h=clock(32,26.6,12),u=h>=0?h%4:(t+20)%30,k=u<4?u/4:0,q=k<.5?k*2:2-k*2;o.position.set(x0+(x1-x0)*q,TOP+3.05+.5*sin(q*PI),-ROW.z);o.rotation.y=k<.5?0:PI;o.visible=u<4})
+ gatherMovingModel('Pulse Arcade · comet','props1',[x0,TOP+3.05,ROW.z],b=>{b.slab(star(5,.2,.09),.07,0,0,0,{c:'#fff6c0',glow:true});for(let k=0;k<4;k++)b.ball(.07-.014*k,-.24-.17*k,0,0,{c:[WARM,ORANGE,PINK,'#a46bff'][k],glow:true,detail:0})},(o,t)=>{const h=hourActSeconds(32,26.6,12),u=h>=0?h%4:(t+20)%30,k=u<4?u/4:0,q=k<.5?k*2:2-k*2;o.position.set(x0+(x1-x0)*q,TOP+3.05+.5*sin(q*PI),-ROW.z);o.rotation.y=k<.5?0:PI;o.visible=u<4})
 }

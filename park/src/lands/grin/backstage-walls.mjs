@@ -1,7 +1,7 @@
 // What the show remembers, on the three bare walls backstage of Grin: a hundred nights of bills pasted over each other at
 // the street end, the cast's height chart opposite the costumes, and the back of the great moon flat at the north end.
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
-import {hero,BR,metal} from '../../motion/merged-models.mjs'
+import {gatherStillModel,BR,setLandMetal} from '../../motion/merged-models.mjs'
 import {board} from '../../style/signage.mjs'
 const G=1.52,INK='#22103a',WOOD='#c98f56',WOOD2='#7d5232',CREAM='#fff0d0',WARM='#ffdf9c'
 const rnd=n=>{const s=Math.sin(n*91.7+13.1)*43758.5453;return s-Math.floor(s)}
@@ -36,7 +36,7 @@ function person(b,h,c,k){
  if(k===4){b.slab([[-.3,-.12],[-.1,.02],[.1,.02],[.3,-.12],[.26,.12],[.1,.24],[-.1,.24],[-.26,.12]],.04,0,hy+.02,.02,{c:['#e88a3a','#ffd27a']})}
  if(k===5)for(const s of[-1,1])b.slab([[0,0],[.1,0],[.24,.2],[.2,.4],[.12,.2]].map(([x,y])=>[s*x,y]),.04,s*.06,hy+hr*.8,0,{c:['#b3203f',BR]})
 }
-export function loopMemory(){metal('midway');
+export function buildBackstageWalls(){setLandMetal('midway');
  // the street end
  board({key:'bills',level:'G',x:-41.93,y:G,z:55.93,ang:PI,p:{x:0,y:1.5,w:3.16,h:2.72,z:-.05},bg:'#2b1838',px:230,draw:(g,W,H,L)=>{g.fillStyle='#3a2246';g.fillRect(0,0,W,H);for(let i=0;i<60;i++){g.fillStyle=['#e8d9b8','#c4633f','#8a6fb0'][i%3];g.globalAlpha=.5;g.fillRect(W*rnd(i),H*rnd(i+90),W*.05*rnd(i+30),H*.03)}g.globalAlpha=1;PASTE.forEach(([x,y,w,h,a,k],n)=>bill(g,L,W,H,x,y,w,h,a,k,n))}})
  // the long wall
@@ -46,7 +46,7 @@ export function loopMemory(){metal('midway');
  board({key:'moonflat',level:'G',x:-42.2,y:G,z:84.0,ang:0,p:{x:0,y:1.62,w:2.9,h:3.5,z:-.06},bg:'#d9c8a6',px:170,draw:(g,W,H,L)=>{g.fillStyle='#d9c8a6';g.fillRect(0,0,W,H);for(let i=0;i<40;i++){g.fillStyle=i%2?'rgba(150,110,80,.13)':'rgba(255,248,225,.2)';g.fillRect(W*rnd(i),0,W*.05*rnd(i+9),H)}
   g.globalAlpha=.38;g.fillStyle='#5b3f98';g.fillRect(0,0,W,H*.8);g.fillStyle='#ffdf8a';g.beginPath();g.arc(W*.5,H*.4,W*.37,0,tau);g.fill();g.fillStyle='#5b3f98';g.beginPath();g.arc(W*.64,H*.35,W*.29,0,tau);g.fill();g.fillStyle='#2a8a86';g.beginPath();g.moveTo(0,H*.82);g.quadraticCurveTo(W*.3,H*.66,W*.55,H*.8);g.quadraticCurveTo(W*.8,H*.9,W,H*.72);g.lineTo(W,H);g.lineTo(0,H);g.fill();g.globalAlpha=1
   L(g,'7',W*.29,H*.46,H*.34,W*.4,'#3a1a2c','#a08f94','#a08f94');L(g,'GRIN · MOON',W*.5,H*.735,H*.075,W*.8,'#3a1a2c','#b7a69c','#b7a69c');L(g,'THIS SIDE BACK',W*.5,H*.93,H*.05,W*.6,'#fff0c8','#5f7f74','#5f7f74')}})
- hero('Grin · what the show remembers','propsG',b=>{
+ gatherStillModel('Grin · what the show remembers','propsG',b=>{
   b.at(-41.93,G,55.93,PI,()=>{ // a batten above and below, a lamp on two arms, the paste pot on its hook
    for(const h of[.12,2.88])b.box(3.26,.09,.09,0,h,-.05,{c:[WOOD2,WOOD],bevel:.012});for(const s of[-1,1])b.box(.09,2.85,.09,s*1.6,1.5,-.05,{c:[WOOD2,WOOD],bevel:.012})
    for(const s of[-1,1]){b.bar([[s*.9,2.9,-.06],[s*.9,3.1,-.22],[s*.9,2.98,-.42]],.018,{c:BR,n:5,seg:5});b.lathe([[.16,0],[.12,.09],[.03,.15]],s*.9,2.88,-.44,{n:10,c:['#8f1a36',BR]});b.ball(.075,s*.9,2.87,-.44,{c:WARM,glow:true,detail:1})}
