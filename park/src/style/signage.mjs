@@ -19,7 +19,7 @@ import * as K from '../core/prop-kit.mjs'
 import {define,geometry,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../core/lands.mjs'
 import {lightness} from '../core/colors.mjs'
-import {crest,MAP_PANEL,shade} from './land-crests.mjs'
+import {crest,MAP_PANEL,shade} from './crests.mjs'
 import {voice} from './land-letters.mjs'
 
 export const LEVELS={B:'Underway',0:'Station',1:'Loop',2:'Attic'}
