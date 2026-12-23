@@ -13,6 +13,7 @@ export const FALL = {
   arc: 0.85, // seconds it takes to hop to the middle of your view ...
   ahead: 3, // ... which is so many meters before you
 }
+const LOOSE = new Set(['bursts', 'slides', 'bounces'])
 const UP = new T.Vector3(0, 1, 0),
   ONE = new T.Vector3(1, 1, 1),
   A = new T.Vector3(),
@@ -28,7 +29,7 @@ export function createLauncher({pile, dress, levels, still}) {
     const b = state.b,
       p = state.pieces,
       y = levels[b.l]
-    const push = new T.Vector3(blow.dx, 0, -blow.dz),
+    const push = LOOSE.has(b.how) ? open(b, blow, state.pieces.place) : new T.Vector3(blow.dx, 0, -blow.dz),
       front = new T.Vector3(0, 0, 1).applyQuaternion(Q.setFromAxisAngle(UP, b.turn)),
       // a shelf on a wall can only come down on you
       way = b.wall ? front.clone().addScaledVector(push, 0.12).normalize() : push.clone(),
@@ -75,14 +76,9 @@ export function createLauncher({pile, dress, levels, still}) {
       body.take = d.take
       body.home = p.place
       if (b.how === 'tips') tip(body, b, p, way, lean)
-      else if (b.how === 'slides' || b.how === 'bounces') {
-        pile.meet(body, GROUPS.slip)
-        let t = 0
-        body.think = () => {
-          t += 1 / 60
-          if (t > 0.25) pile.solidify(body)
-        }
-      } else if (b.how === 'floats') {
+      else if (b.how === 'slides' || b.how === 'bounces' || b.how === 'bursts')
+        slipBy(body, b.how === 'bursts' ? GROUPS.burst : GROUPS.slip)
+      else if (b.how === 'floats') {
         const top = y + 4.6
         body.think = () => {
           const r = body.rb,
@@ -103,15 +99,19 @@ export function createLauncher({pile, dress, levels, still}) {
         burst = b.how === 'bursts'
       const v = throwIt(at)
       if (burst) {
-        v[0] += push.x * hard * 0.3
-        v[2] += push.z * hard * 0.3
+        // each goes its own way, the top ones farthest: together they would land as the same stack
+        const fan = rnd(-0.9, 0.9),
+          k = hard * rnd(0.1, 0.4) * (0.6 + (0.8 * g.at.y) / Math.max(0.5, b.h))
+        v[0] += (push.x * Math.cos(fan) - push.z * Math.sin(fan)) * k
+        v[1] += rnd(0.4, 1.8)
+        v[2] += (push.z * Math.cos(fan) + push.x * Math.sin(fan)) * k
       }
       const body = add({
         shapes: [g.round ? {ball: Math.min(g.size.x, g.size.y, g.size.z) / 2} : {box: g.size.toArray().map(s => Math.max(0.03, s * 0.94))}],
         at: at.clone(),
         turn,
         v,
-        spin: [rnd(-3, 3), rnd(-3, 3), rnd(-3, 3)],
+        spin: burst ? [rnd(-8, 8), rnd(-4, 4), rnd(-8, 8)] : [rnd(-3, 3), rnd(-3, 3), rnd(-3, 3)],
         mass: Math.max(0.2, Math.min(14, g.size.x * g.size.y * g.size.z * 160)),
         bounce: g.round ? 0.66 : 0.34,
         grip: 0.5,
@@ -120,6 +120,7 @@ export function createLauncher({pile, dress, levels, still}) {
       })
       body.take = d.take
       body.home = new T.Matrix4().compose(at, turn, ONE)
+      if (burst) slipBy(body, GROUPS.burst)
     }
     // ---- its packs ----
     const last = p.packs.length > 6 ? p.packs[(Math.random() * p.packs.length) | 0] : null
@@ -146,6 +147,27 @@ export function createLauncher({pile, dress, levels, still}) {
       hang(body, p, state)
     }
     if (!still) spill(state, way, hard)
+  }
+  /** Loose things fly where you push them, or past the wall that stands there: a stack must not land as the same stack. */
+  function open(b, blow, place) {
+    const from = new T.Vector3().setFromMatrixPosition(place),
+      yaw = Math.atan2(blow.dx, blow.dz),
+      side = Math.random() < 0.5 ? 1 : -1,
+      ways = [0, 0.7 * side, -0.7 * side, 1.4 * side, -1.4 * side].map(a => ({
+        yaw: yaw + a,
+        far: pile.clearAhead(b.l, {x: from.x, z: from.z, yaw: yaw + a}, 2.6),
+      })),
+      best = ways.reduce((p, q) => (q.far > p.far + 0.5 ? q : p))
+    return new T.Vector3(Math.sin(best.yaw), 0, -Math.cos(best.yaw))
+  }
+  /** Slips by what stands around it at first, or a bench next to a stack would hold the whole stack in place. */
+  function slipBy(body, group = GROUPS.slip) {
+    pile.meet(body, group)
+    let t = 0
+    body.think = () => {
+      t += 1 / 60
+      if (t > 0.25) pile.solidify(body)
+    }
   }
   /**
    * Helps a body over its lower edge. Boards wedged between boards and a hundred packs would hold a real shelf up; this one

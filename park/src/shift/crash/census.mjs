@@ -57,7 +57,7 @@ export function createCensus({scene, ctx, list, levels}) {
 
   // A copy belongs where its middle stands, if it does not reach far out of the box. Boards longer than a section belong to
   // the whole run and are cut when one of its sections falls.
-  function copy(o, i, box) {
+  function copy(o, i, box, model) {
     let x0 = Infinity,
       x1 = -Infinity,
       y0 = Infinity,
@@ -82,6 +82,8 @@ export function createCensus({scene, ctx, list, levels}) {
         room = 0.09
       for (const b of at(map, x, z)) {
         if (y0 > map.y + b.h + 0.5 || y1 > map.y + b.h + 1.4) continue
+        // a stack among other props is only its own model, which stands exactly where it does
+        if (model && b.what === 'prop' && (o.name !== b.name || Math.hypot(m.elements[12] - b.x, -m.elements[14] - b.z) > 0.3)) continue
         const out = offset(b, x, z).out
         if (out < room) {
           best = b
@@ -97,12 +99,13 @@ export function createCensus({scene, ctx, list, levels}) {
   }
   function* copies(o) {
     o.geometry.boundingBox || o.geometry.computeBoundingBox()
+    const model = /^props/.test(names.get(o.parent) || '')
     for (let i = 0; i < o.count; i++) {
       if ((i & 63) === 0) yield
       o.getMatrixAt(i, m)
       if (!m.elements[0] && !m.elements[1] && !m.elements[2]) continue
       m.premultiply(o.matrixWorld)
-      copy(o, i, o.geometry.boundingBox)
+      copy(o, i, o.geometry.boundingBox, model)
     }
   }
   function* faces(o) {

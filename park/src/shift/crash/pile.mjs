@@ -23,6 +23,7 @@ export const GROUPS = {
   cart: mask(4, 10),
   limb: mask(8, 51),
   slip: mask(2, 50), // something that got stuck passes by what stands, for a moment
+  burst: mask(2, 48), // crates that fly apart pass by each other too, or they would share one speed and land as a stack
 }
 
 export async function loadEngine() {
