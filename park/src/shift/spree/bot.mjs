@@ -50,6 +50,8 @@ export function createSpreeBot(spree, skill = 'ace', seed = spree.options.seed) 
         count++
       }
       for (const key of wanted) if (g.items.some(it => it.key === key)) value += SPREE.list.each * 2
+      // the two prizes are worth going out of the way for
+      if (K.choosy && g.items.some(it => it.special)) value += SPREE.golden.value
       if (value) open.push({g, d, score: value / (d / speed + 1.5 + count * 0.13 + liters / 300)})
     }
     if (!open.length) return home()

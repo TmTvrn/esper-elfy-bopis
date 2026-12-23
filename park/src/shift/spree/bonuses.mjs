@@ -8,7 +8,11 @@ export const front = (it, world) => {
     nz = -Math.cos(it.ang)
   return world.nav[it.l]?.easy(it.x + nx * 0.9, it.z + nz * 0.9, 0.7, (X, Z) => (X - it.x) * nx + (Z - it.z) * nz > 0.2)
 }
-const far = (it, gate, least) => it.l === gate.l && Math.hypot(it.x - gate.x, it.z - gate.z) > least
+/** Whether a pack is between these distances from the gate, on its floor: out of the way, but there and back in time. */
+const within = (it, gate, [least, most]) => {
+  const d = Math.hypot(it.x - gate.x, it.z - gate.z)
+  return it.l === gate.l && d > least && d < most
+}
 
 /** Marks the golden pack among `items` and returns {golden, giant, list}. */
 export function chooseBonuses(items, world, gate, rng) {
@@ -22,14 +26,14 @@ export function chooseBonuses(items, world, gate, rng) {
   const room = it => world.rooms[world.roomAt(it.l, it.x, it.z)]?.name || 'the shop floor'
   // Golden: one pack far from the gate turns to gold.
   const golden = pick(
-    items.filter(it => far(it, gate, 22) && it.liters < 25),
+    items.filter(it => within(it, gate, SPREE.golden.reach) && it.liters < 25),
     it => front(it, world),
   )
   if (golden) Object.assign(golden, {special: 'golden', value: SPREE.golden.value, where: room(golden)})
   // Giant: a huge boxed thing standing by itself on the floor.
   const model = pick(items.filter(it => it.liters > 90))
   const spot = pick(
-    items.filter(it => far(it, gate, 14) && it !== golden),
+    items.filter(it => within(it, gate, SPREE.giant.reach) && it !== golden),
     it => front(it, world),
   )
   let giant = null

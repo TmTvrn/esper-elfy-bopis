@@ -17,7 +17,7 @@ export function createRunView(kit, spree) {
     shelf = ctx.stock
   spree.save ??= openSave()
   const week = spree.save.week
-  spree.earn(week.saved ?? week.spree ?? 0)
+  spree.earn(week.saved || 0) // what the week put by for this
   spree.fill(price(itemsFromShelves(shelf, shelves.products), shelves.products, world.levels))
 
   const arena = createArena({scene, world, gate: spree.gate, still}),
@@ -97,6 +97,8 @@ export function createRunView(kit, spree) {
         if (e.state === 'ready') hud.shout(String(e.left))
         else if (e.state === 'go') {
           if (e.left === spree.options.length) {
+            // the week's seconds are spent once the run is under way
+            if (spree.earned) spree.save.week = {...spree.save.week, saved: 0}
             hud.shout('GO!')
             arena.cheer(1)
             arena.burst(0.6)

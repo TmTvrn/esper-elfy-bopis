@@ -1,7 +1,9 @@
-// The run's own screen: the clock, what is banked and what is at risk, the list, and the way home.
+// The run's own screen, built from the device's glass: the clock, what is banked and what is at risk, the list, and
+// the way home.
 import {CSS} from './hud-style.mjs'
 import {fillOf} from './haul.mjs'
 import {escapeHtml} from '../../../guest/html.mjs'
+import {createSurface, pod, pane, button, meter, numeral, toy, badge, make as piece, addCss} from '../../wrist/kit.mjs'
 
 const make = (tag, cls, parent, html = '') => {
   const e = document.createElement(tag)
@@ -13,45 +15,44 @@ const make = (tag, cls, parent, html = '') => {
 const ARROW = '<svg viewBox="-12 -12 24 24"><path d="M0-11 9 8 0 3.5-9 8Z" fill="#fff6dc" stroke="#142a4a" stroke-width="1.6"/></svg>'
 
 export function createSpreeHud({touch, reach}) {
-  const style = make('style', '', document.head)
-  style.textContent = CSS
-  const root = make('div', 'spr' + (touch ? ' touch' : ''), document.body),
-    flash = make('div', 'spr-flash', root),
-    clock = make('div', 'spr-clock glass', root, '<small>CLOSING TIME</small><span></span>'),
-    bank = make(
-      'div',
-      'spr-bank glass',
-      root,
-      '<div class="row"><span>Banked</span><b class="in">0</b></div><div class="row cart"><span>On the cart</span><b>0</b></div><div class="spr-fill"><i></i><u></u></div><div class="spr-note"></div>',
+  addCss('spr-css', CSS)
+  const root = createSurface({cls: 'spr' + (touch ? ' touch' : '')})
+  const flash = make('div', 'spr-flash', root),
+    time = numeral('0:00'),
+    clock = pod([piece('small', '', 'CLOSING TIME'), time], {cls: 'spr-clock'}),
+    banked = numeral('0'),
+    cart = numeral('0'),
+    fill = meter({label: 'How full the cart is', tone: 'good'}),
+    rim = piece('u'),
+    note = piece('div', 'spr-note'),
+    bank = pane(
+      [
+        piece('div', 'line', [piece('span', '', 'Banked'), banked]),
+        piece('div', 'line', [piece('span', '', 'On the cart'), cart]),
+        fill,
+        note,
+      ],
+      'spr-bank',
     ),
-    list = make('div', 'spr-list glass', root, '<ul></ul>'),
-    big = make('div', 'spr-big', root),
+    items = piece('ul'),
+    list = pane(items, 'spr-list'),
+    away = piece('span'),
+    home = pod([piece('i', '', {html: ARROW}), away], {cls: 'spr-home'}),
+    hint = pod(piece('p', '', {html: 'Hold <b>E</b> or the mouse to sweep a shelf, tap for one. Drive through the gate to bank.'}), {
+      cls: 'spr-hint',
+    }),
+    grab = button({label: 'Grab', tone: 'action', big: true, press: () => {}, sound: '', cls: 'spr-grab'})
+  fill.append(rim)
+  root.append(clock, bank, list, home, hint, grab)
+  const big = make('div', 'spr-big', root),
     aim = make('div', 'spr-aim', root, '<b></b>'),
-    combo = make('div', 'spr-combo', root),
-    home = make('div', 'spr-home glass', root, ARROW + '<span></span>'),
-    hint = make(
-      'div',
-      'spr-hint glass',
-      root,
-      'Hold <kbd>E</kbd> or the mouse to sweep a shelf, tap for one. Drive through the gate to bank.',
-    ),
-    grab = make('button', 'spr-grab glass', root, 'GRAB')
-  grab.type = 'button'
+    combo = make('div', 'spr-combo', root)
   for (const [name, on] of [['pointerdown', true], ['pointerup', false], ['pointercancel', false], ['pointerleave', false]])
     grab.addEventListener(name, ev => {
       ev.preventDefault()
       reach(on)
     })
-  const time = clock.querySelector('span'),
-    banked = bank.querySelector('.in'),
-    cart = bank.querySelector('.cart b'),
-    fill = bank.querySelector('.spr-fill'),
-    bar = fill.querySelector('i'),
-    rim = fill.querySelector('u'),
-    note = bank.querySelector('.spr-note'),
-    items = list.querySelector('ul'),
-    arrow = home.querySelector('svg'),
-    away = home.querySelector('span')
+  const arrow = home.querySelector('svg')
   const was = {}
   const set = (key, value, write) => {
     if (was[key] !== value) write((was[key] = value))
@@ -71,18 +72,22 @@ export function createSpreeHud({touch, reach}) {
     const B = spree.bonus
     if (!rows) {
       const things = [
-        ...B.list.map(q => ({name: q.name, where: q.where, at: q, is: it => it.key === q.key})),
+        ...B.list.map(q => ({name: q.name, key: q.key, where: q.where, at: q, is: it => it.key === q.key})),
         ...[B.golden, B.giant].filter(Boolean).map(p => ({
-          name: p.special === 'golden' ? 'The golden pack' : 'The giant thing',
+          name: p.special === 'golden' ? 'Golden pack' : 'Giant thing',
+          key: p.key,
           where: p.where,
           at: p,
-          gold: true,
+          gold: p.special === 'golden',
           is: it => it.special === p.special,
         })),
       ]
       rows = things.map(q => {
-        const li = make('li', q.gold ? 'gold' : '', items, `<i></i><span>${escapeHtml(q.name)}<small></small></span>`)
-        return {...q, li, where: q.where, small: li.querySelector('small'), got: false}
+        const small = piece('small'),
+          words = q.gold ? badge(q.name, 'sap') : piece('b', '', q.name),
+          li = piece('li', '', [toy(q.key), piece('span', '', [words, small])])
+        items.append(li)
+        return {...q, li, small, got: false}
       })
     }
     let near = null,
@@ -135,16 +140,15 @@ export function createSpreeHud({touch, reach}) {
     },
     /** aimed: {x,y,name,value} in pixels, or null. bearing: to the gate, radians from straight ahead. */
     frame(spree, t, dt, {aimed, bearing, distance, showHome}) {
-      set('time', spree.clock(), v => (time.textContent = v))
+      time.dw.set(spree.clock())
       set('low', spree.left <= 10, v => clock.classList.toggle('low', v))
       shown += (spree.total - shown) * Math.min(1, dt * 7)
       if (Math.abs(spree.total - shown) < 1) shown = spree.total
-      set('banked', Math.round(shown), v => (banked.textContent = v))
-      set('cart', spree.carried, v => (cart.textContent = v))
+      banked.dw.set(Math.round(shown))
+      cart.dw.set(spree.carried)
       const f = fillOf(spree)
-      set('fill', f.at.toFixed(3), () => (bar.style.width = f.at * 100 + '%'))
+      set('fill', f.at.toFixed(3) + (spree.pile.liters > 250), () => fill.dw.set(f.at, spree.pile.liters > 250 ? 'sap' : 'good'))
       set('rim', f.rim, () => (rim.style.left = f.rim * 100 + '%'))
-      set('tall', spree.pile.liters > 250, v => fill.classList.toggle('tall', v))
       if (t > noteUntil) set('note', spree.pile.wobble > 0.55 ? 'Piled high. Easy on the corners.' : '', v => (note.textContent = v))
       else was.note = null
       if (spree.bonus) tickOff(spree)
@@ -163,8 +167,7 @@ export function createSpreeHud({touch, reach}) {
       set('hint', spree.state === 'ready' || (spree.options.length - spree.left < 6 && !spree.banks), v => (hint.style.opacity = v ? 1 : 0))
     },
     dispose() {
-      root.remove()
-      style.remove()
+      root.dw.end()
     },
   }
 }
