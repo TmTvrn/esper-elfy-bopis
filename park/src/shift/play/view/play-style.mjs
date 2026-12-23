@@ -41,10 +41,12 @@ const CSS = `
 .pl-screen{left:50%;top:50%;transform:translate(-50%,-50%);padding:14px;text-align:center;border-radius:26px;
   background:linear-gradient(180deg,#e07a2a,#a5500f);border:3px solid #ffd45a;box-shadow:0 18px 60px rgba(0,0,0,.45);color:#fff8e8;pointer-events:auto}
 .pl-screen h2{margin:0 0 8px;font:900 21px system-ui;letter-spacing:2px;color:#ffd45a}
-.pl-screen canvas{display:block;border-radius:14px;border:4px solid #150d24;width:min(360px,80vw,52vh);height:auto;touch-action:none}
+.pl-screen canvas{display:block;margin:0 auto;border-radius:14px;border:4px solid #150d24;width:min(360px,80vw,52vh);height:auto;touch-action:none}
 .pl-screen .hint{margin-top:9px;font-size:13.5px}
-.pl-screen button{margin-top:8px;border:0;border-radius:14px;padding:9px 30px;background:#fff8e8}
+.pl.pl-screen button{margin-top:8px;border:0;border-radius:14px;padding:9px 34px;background:#fff8e8;color:#142039;font-weight:800}
 .pl-wind{left:50%;bottom:30px;transform:translateX(-50%);padding:11px 18px 10px;width:min(420px,90vw);text-align:center}
+.pl.pl-wind button{border:0;border-radius:14px;padding:9px 30px;background:#142039;color:#fff8e8;font-weight:800}
+.pl.pl-wind button:disabled{opacity:.35}
 .pl-spring{position:relative;height:20px;border-radius:12px;background:#d5e8e6;overflow:hidden;margin:7px 0}
 .pl-spring i{display:block;height:100%;background:linear-gradient(90deg,#53e0c4,#ffd45a 70%,#ff7a59)}
 .pl-spring.strain{animation:pl-shake .12s linear infinite}

@@ -18,6 +18,8 @@ import {ARM} from './sim/work-terms.mjs'
 import {Race} from './sim/flashfold-race.mjs'
 import {Day} from './day/day.mjs'
 import {createParts} from './day/parts.mjs'
+import {createHome} from './wrist/home.mjs'
+import {loadSettings} from './training/settings.mjs'
 import {Spree} from './spree/spree-rules.mjs'
 import {openRoom} from './spree/index.mjs'
 import {Bot} from './sim/bot.mjs'
@@ -71,6 +73,7 @@ export function workShift(view) {
     stage = null,
     bot = null,
     parts = null, // what draws, sounds and shows a day at work
+    home = null, // the cuff outside a day: its menu, pause and result, where it has them
     mode = 'shift' // a shift
   let roam = null,
     resting = false,
@@ -106,11 +109,12 @@ export function workShift(view) {
       },
       touch,
     )
+    home = createHome(kit())
     bus.on('action', action)
     bus.on('control:active', on => {
       if (!on && running && !bot && !roam) {
         running = false
-        hud.pause()
+        pause()
       }
     })
     loop = new FixedLoop().add({fixedUpdate, frame})
@@ -187,13 +191,13 @@ export function workShift(view) {
     if (camera.taken) return
     enter()
     hud.show(true)
-    hud.intro(!!world, best())
+    menu(!!world)
     setTimeout(
       () => {
         if (!camera.taken || shift) return
         prepare()
         if (running) return
-        hud.intro(true, best())
+        menu(true)
       },
       world ? 0 : 60,
     )
@@ -232,6 +236,19 @@ export function workShift(view) {
     place(1)
     frame(1, 0, performance.now())
   }
+  // The cuff shows these when it can; the cards of the old shift stand in for what it lacks.
+  function menu(ready) {
+    if (!home?.menu) return hud.intro(ready, best())
+    hud.screen('')
+    home.menu(ready, best())
+  }
+  const pause = () => (parts && home?.pause ? home.pause(shift) : hud.pause())
+  const result = r => (parts && home?.result ? home.result(r, shift) : hud.summary(r, keep(r)))
+  function clear() {
+    hud.screen('')
+    home?.clear?.()
+  }
+  const settings = loadSettings() // one object for the whole visit; what changes in it counts at once
   /** What the parts of a day may use. docs/game-day.md says how they meet. */
   const kit = () => ({
     scene,
@@ -239,10 +256,18 @@ export function workShift(view) {
     renderer,
     canvas,
     ctx,
-    world,
-    goods,
-    stage,
-    lot,
+    get world() {
+      return world
+    },
+    get goods() {
+      return goods
+    },
+    get stage() {
+      return stage
+    },
+    get lot() {
+      return lot
+    },
     hud,
     head,
     park,
@@ -253,7 +278,7 @@ export function workShift(view) {
     audio,
     controls,
     eyeHeight: EYE,
-    settings: {},
+    settings,
     draw: view.draw,
     action,
     /** Holds the clock, for a screen that needs the mouse; the returned function lets it go on. */
@@ -274,7 +299,7 @@ export function workShift(view) {
     if (shift.done) prepare()
     look.enabled = true
     feel.unlock()
-    hud.screen('')
+    clear()
     running = true
     audio.unlock()
     loop.reset()
@@ -296,7 +321,7 @@ export function workShift(view) {
     stage?.dispose()
     stage = null
     shift = null
-    hud.screen('')
+    clear()
     hud.show(false)
     camera.release()
     view.back()
@@ -411,9 +436,10 @@ export function workShift(view) {
       prepare({mode})
       return begin()
     }
-    if (a === 'choose') return hud.intro(true, best())
+    if (a === 'choose') return menu(true)
     if (a === 'room') {
       hud.screen('')
+      home?.clear?.()
       return openRoom(kit())
     }
     if (a === 'leave') return close()
@@ -454,6 +480,7 @@ export function workShift(view) {
                 : /^n\d$/.test(a)
                   ? roam.choose(+a[1] - 1)
                   : void 0
+    if (parts?.action(a, shift)) return
     if (a === 'scan') shift.act('use')
     else if (a === 'cart') shift.act('cart')
     else if (a === 'level') head.pitch = 0
@@ -464,7 +491,7 @@ export function workShift(view) {
       if (j.length > 1) shift.pin(j[(j.findIndex(q => q.id === shift.job?.id) + 1) % j.length].id)
     } else if (a === 'releaseMouse' && bot) {
       running = false
-      hud.pause()
+      pause()
     } else if (/^n\d$/.test(a)) {
       const i = +a[1] - 1
       shift.act('choose', i)
@@ -505,8 +532,8 @@ export function workShift(view) {
       running = false
       look.release()
       const r = shift.summary()
-      if (parts) return parts.event({kind: 'dayOver', t: shift.t, summary: r}, shift)
-      hud.summary(r, keep(r))
+      parts?.event({kind: 'dayOver', t: shift.t, summary: r}, shift)
+      if (!shift.ownsScreen) result(r)
     }
   }
   const UNSAID = new Set(['ride', 'arrive', 'end', 'beep', 'task'])

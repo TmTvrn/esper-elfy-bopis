@@ -53,6 +53,11 @@ export function createPlayPart(kit) {
       kit.head.yaw = day.me.yaw = yaw
       kit.head.pitch = day.me.pitch = pitch
     },
+    /** Work's own glass is put away while you play. */
+    quiet(on) {
+      kit.parts?.wrist?.hide?.(on)
+      if (kit.hud?.root) kit.hud.root.style.visibility = on ? 'hidden' : ''
+    },
     /** A sound, for whoever makes them. */
     cue: (cue, value) => day.tell('play', {cue, value}),
     result(v) {
@@ -133,12 +138,14 @@ export function createPlayPart(kit) {
       env.face(spot.yaw, -0.2)
       card.blink()
     }
+    env.quiet(true)
     doing.begin()
     if (doing.menu) menu(true)
   }
   function stopDoing() {
     menu(false)
     doing.end()
+    env.quiet(false)
     doing = result = null
     day.playing = false
     card.end(null)
