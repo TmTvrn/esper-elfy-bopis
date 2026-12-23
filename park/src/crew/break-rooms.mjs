@@ -39,7 +39,7 @@ const pendant=(b,x,h,z,c,top,s=1)=>{b.cyl(.012,top-h-.3,x,(top+h+.3)/2,z,{c:INK,
 
 // ---- the games room ---------------------------------------------------------------------------------------------------
 const NAMES=[['Pikka',31],['Oomlo',28],['Vrill',27],['Tazzle',22],['Big Nob',19],['Sissel',14],['Wen & Wen',9],['The new one',1]]
-export function crewGames({level='1',y=0}){
+export function buildGamesRoom({level='1',y=0}){
  const HX=-60.6,HZ=39.25
  fit('games|front',b=>{
   // glide table: a lit field under a round rim, goals at both ends
@@ -108,7 +108,7 @@ export function crewGames({level='1',y=0}){
 const BEANS=[[-61.75,48.25,-1.95],[-61.35,49.3,-1.6],[-61.75,50.4,-1.2],[-62.6,47.35,-2.3]]
 
 // ---- the tea kitchen --------------------------------------------------------------------------------------------------
-export function crewTea({level='1',y=0}){
+export function buildTeaKitchen({level='1',y=0}){
  teaTiles({level,y})
  fit('tea|kitchen',b=>{
   b.at(-47.85,0,11.95,PI,()=>{ // front looks north; u runs west
@@ -226,4 +226,4 @@ function parlor({level='B',y=0,x:X,z:Z}){
  board({key:'brk3',level,x:X-.35,y,z:Z+4.12,ang:0,p:{x:0,y:2.74,w:1.5,h:.105,z:-.01},bg:'#3a2c66',px:420,draw:(g,W,H)=>drawText(g,'Your move',W/2,H*.55,H*.86,MINT,'center')})
 }
 const STOOLS=[[-.1,1.32,PI],[.88,2.3,W_],[-1.08,2.3,E_],[-.1,3.28,0]]
-export function breakCorners(q){for(const [f,x,z] of[[lagoon,3,18.2],[postcards,-11,57.2],[parlor,27,57.2]])f({level:q.level,y:q.y,x,z})}
+export function buildBreakCorners(q){for(const [f,x,z] of[[lagoon,3,18.2],[postcards,-11,57.2],[parlor,27,57.2]])f({level:q.level,y:q.y,x,z})}

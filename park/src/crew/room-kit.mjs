@@ -12,7 +12,7 @@ export const PI=Math.PI
 
 export const SLATE='#2c3550', STEELD='#8a96a8', FIREQ='#d9433f', FIREQD='#9a2a28', WATER='#2f78e6', PAPER='#eef3f2'
 
-export function roomKit(){
+export function createRoomKit(){
  const {put,box}=ctx
  // extents box: x0..x1, y0..y1, z0..z1 (absolute), optional lit and yaw
  const bx=(x0,x1,y0,y1,z0,z1,c,lit=false,ry=0)=>box((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,x1-x0,y1-y0,z1-z0,c,0,ry,0,lit)

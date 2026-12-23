@@ -3,7 +3,7 @@ import {INK,rnd,WARM,NAVY,WOOD2,WOOD,CREAM,ORANGE,STEEL,POP,E_,RED,STEEL2} from 
 import {PI,mix} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 
-export function spurEnd({level='B',y=0}){
+export function buildSpurEnd({level='B',y=0}){
  fit('spur|end',b=>{b.at(11,0,86.86,0,()=>{
    b.box(5.8,2.4,.1,0,1.2,.04,{c:['#141a3a','#4a3f9a']});for(const s of[-1,1])b.box(.26,2.4,.4,s*2.86,1.2,-.08,{c:[INK,'#6b43a5'],bevel:.04});b.box(6,.12,.3,0,2.28,-.12,{c:['#6b43a5','#b078e6'],bevel:.05});for(let i=0;i<24;i++)b.ball(.03+.02*(i%3),-2.5+5*rnd(i),1.5+.6*rnd(i*3+2),-.03,{c:WARM,glow:true,detail:0})
    b.at(0,-.62,0,0,()=>{
@@ -19,7 +19,7 @@ export function spurEnd({level='B',y=0}){
  board({key:'spurplat',level,x:11,y,z:82.93,ang:0,p:{x:0,y:2.7,w:4.7,h:.44,z:-.08},bg:'#1a1440',px:170,draw:(g,W,H,L)=>L(g,'Night Circuit platform · take the lift behind you',W/2,H/2,H*.5,W*.96,'#ffe9a8','#1a1440','#1a1440')})
 }
 // ---- The parts rack of the workshop: every bin says what is in it by its shape. Seen from both sides.
-export function partsRack({level='B',y=0}){
+export function buildPartsRack({level='B',y=0}){
  fit('mt|parts',b=>{for(let s=0;s<3;s++)for(let i=0;i<5;i++){const z=36.5+i*.92,h=.45+s*.7,k=(i*2+s*3)%5,c=[ORANGE,POP,'#4cb6b0','#8b6fd6','#86c95d'][(i+s)%5];b.at(-59.1,h,z,E_,()=>{
    if(k===0){b.chamfer(.74,.4,.5,0,.2,0,{c:[mix(c,INK,.4),c],r:.04});b.box(.8,.06,.56,0,.4,0,{c:mix(c,CREAM,.3),bevel:.02});for(const q of[-1,1]){b.box(.3,.16,.02,0,.22,q*.26,{c:CREAM});b.box(.18,.03,.03,0,.24,q*.265,{c:INK})}}
    else if(k===1){b.cyl(.23,.5,0,.24,0,{c:'#c79a66',rx:PI/2,n:12});for(const q of[-1,1])b.cyl(.27,.05,0,.27,q*.24,{c,rx:PI/2,n:14});for(let m=0;m<4;m++)b.ring(.235,.03,0,.25,-.15+m*.1,{c:RED,n:12,m:4})}

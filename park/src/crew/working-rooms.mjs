@@ -4,7 +4,7 @@
 // show control, hazard yellow and ink maintenance. The crew side is square and stepped, with one round form
 // per room to say where to look first. Coordinates are x, height, north (plan metres).
 import {ctx} from '../core/scene-context.mjs'
-import {roomKit} from './room-kit.mjs'
+import {createRoomKit} from './room-kit.mjs'
 import {buildClockInRoom} from './clock-in-room.mjs'
 import {buildSwitchgear,buildSwitchgearFeeds} from './switchgear-room.mjs'
 import {buildLockerRoom} from './locker-room.mjs'
@@ -20,7 +20,7 @@ import {buildRoomNightLights} from './room-night-lights.mjs'
 
 export default function buildWorkingRooms(){
  const {put,box,beam,tube,sign,group}=ctx
- const {bx,cyl,dot,discX,discZ,chevron,rect,mirror,mirrorX}=roomKit()
+ const {bx,cyl,dot,discX,discZ,chevron,rect,mirror,mirrorX}=createRoomKit()
  buildClockInRoom({group,bx,sign,box,put,discX,beam,rect,chevron})
  buildSwitchgear({bx,dot,put,rect,tube,sign})
  const {Y}=buildLockerRoom({group,bx,sign,box,beam,rect,mirror,discZ,dot})

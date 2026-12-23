@@ -63,7 +63,7 @@ function noticeWall(level,y){
    g.save();g.translate(W*.81,H*.59);g.rotate(.025);const a=W*.33,q=H*.72;g.fillStyle='#8a5b3a';g.fillRect(-a/2-8,-q/2-8,a+16,q+16);g.fillStyle='#22332f';g.fillRect(-a/2,-q/2,a,q);const D=[['Today',.1,.15,'#ffd54a'],['160 orders today',.27,.08,CREAM],['Ice goes last',.41,.085,'#9fe8ff'],['Train at ten past',.55,.085,CREAM],['Cake at four',.69,.085,'#ffb0c4'],['Whose glove?',.86,.09,'#ffd54a']];for(const [t,v,s,c] of D)drawText(g,t,-a*.44,-q/2+q*v,q*s*1.05,c,'left','700')
    g.strokeStyle='#ffd54a';g.lineWidth=4;g.beginPath();g.moveTo(-a*.44,-q/2+q*.185);g.quadraticCurveTo(-a*.2,-q/2+q*.21,a*.02,-q/2+q*.18);g.stroke();g.restore()}})
 }
-export function backsGround({level='0',y=0}){
+export function buildGroundWallBacks({level='0',y=0}){
  noticeWall(level,y);freezers(level,y)
  // How an order moves, painted by whoever explains it most often: over the breakers
  fit('bk|flow',b=>{b.chamfer(3.5,1.5,.1,0,0,0,{c:[INK,NAVY],r:.04});b.box(3.56,.08,.16,0,.77,-.02,{c:ORANGE});for(const s of[-1,1])b.bar([[s*1.2,.75,-.03],[s*1.2,.98,-.12],[s*1.2,1.0,-.34]],.025,{c:INK,n:5});b.box(2.8,.05,.09,0,.98,-.34,{c:WARM,glow:true})},'crew',level,-62.6,y+3.08,25.34,0,false)
@@ -89,7 +89,7 @@ export function backsGround({level='0',y=0}){
 }
 
 /** Level 1: the north wall of the sleep garden, the ends of the costume cupboards. */
-export function backsLoop({level='1',y=0}){
+export function buildUpperWallBacks({level='1',y=0}){
  fit('bk|sleep',b=>{const W=5.95 // slats in a slow wave, a moss picture of three moons, a shelf of borrowed pillows
    b.box(W,4.7,.05,0,2.38,.02,{c:['#241a3a','#3f2a56']});for(let i=0;i<30;i++){const u=-W/2+.1+i*(W-.2)/29,h=4.0+.45*sin(i*.42),lo=.5+.16*sin(i*.6+1);if(Math.abs(u+1.35)<1.25&&0)continue;b.box(.075,h-lo,.07,u,(h+lo)/2,-.05,{c:[i%2?WOOD2:'#9c6a44',i%2?WOOD:'#d8a868']})}
    b.box(W,.34,.4,0,.17,-.14,{c:[WOOD2,WOOD],bevel:.03});b.box(W-.12,.04,.3,0,.36,-.14,{c:'#4b3340'});for(let i=0;i<14;i++){const u=-W/2+.25+i*.42;b.ball(.17+.08*randomAt(i),u,.44,-.16,{c:LEAF[i%5],detail:0,s:[1.1,.9,.8]});if(i%3===1)b.ball(.05,u+.1,.62,-.24,{c:BLOOM[i%5],gem:1})}
@@ -112,7 +112,7 @@ export function backsLoop({level='1',y=0}){
 
 // ---- Underway: today's orders by dock door, on the corner everybody passes
 const DOORS=[['Door 1','Drive Up','#2fd6c4',[['4471','Packed',.8],['4468','Checking',.6],['4470','Gift wrap',.5],['4475','Picking',.3]]],['Door 2','Counter','#ffb845',[['4466','Ready',1],['4472','Packed',.8],['4474','Picking',.35],['4479','New',.1]]],['Door 3','Home run','#ff7f9f',[['4459','On the train',1],['4463','Checking',.6],['4476','Picking',.4],['4480','New',.1]]]]
-export function ordersWall({level='B',y=0}){
+export function buildOrderBoard({level='B',y=0}){
  const X=-38.09,Z=23.2,W=9.0
  fit('bk|orders',b=>{b.box(W,3.05,.06,0,1.58,0,{c:['#16243a','#24405a']});b.box(W,.5,.1,0,.27,-.01,{c:[INK,NAVY]});b.box(W,.07,.14,0,.55,-.02,{c:ORANGE});b.box(W,.09,.16,0,3.1,-.02,{c:ORANGE});b.box(W-.4,.04,.08,0,2.98,-.08,{c:WARM,glow:true})
    b.chamfer(6.1,2.06,.12,0,1.78,-.07,{c:[INK,NAVY],r:.05})
@@ -131,7 +131,7 @@ export function ordersWall({level='B',y=0}){
 }
 
 /** The north end of the roof: a terrace where the crew grows supper for the Free Kitchen and dries its aprons. */
-export function supperTerrace({level='2',y=0}){
+export function buildRoofSupperTerrace({level='2',y=0}){
  fit('bk|terrace',b=>{
    for(const [z0,z1] of[[47.0,49.45],[52.75,55.2]])for(let i=0;i<Math.round((z1-z0)/.27);i++)b.box(9.1,.05,.25,-60.05,.03,z0+.13+i*.27,{c:['#9c6f4c','#b98a62','#a87a54'][(i*2+(z0>50?1:0))%3]})
    const crop=(x,z,k,s=1)=>{if(k===0){b.ball(.17*s,x,.62,z,{c:['#4f9f6a','#c9f08a'],detail:1,s:[1,.85,1]});for(let i=0;i<4;i++)b.ball(.11*s,x+.15*cos(i*1.57),.56,z+.15*sin(i*1.57),{c:LEAF[1],detail:0,s:[1,.5,1]})}

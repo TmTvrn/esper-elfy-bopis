@@ -27,7 +27,7 @@ define('swimmer',b=>{
  for(let i=0;i<3;i++)b.box(.4-.07*i,.022,.03,0,-.15-.045*i,-.085+.022*i,{c:'#9a9a9a'})
 },{ground:false})
 
-export function eastStreet({level='B',y=0,names=TOP}){
+export function buildEastStreet({level='B',y=0,names=TOP}){
  fit('east|street',b=>{
    b.box(2.5,.012,23.6,35.95,.012,30,{c:'#3d4666'});b.box(1.95,.014,23.6,38.3,.014,30,{c:'#a99a96'});for(let i=0;i<12;i++)b.box(.09,.006,1.0,35.95,.022,19.2+i*2,{c:CREAM});for(const x of[34.74,37.16])b.box(.09,.006,23.6,x,.022,30,{c:'#ffc93f'});for(let i=0;i<30;i++)b.box(.16,.07,.76,37.28,.04,18.6+i*.79,{c:i%2?'#ffc93f':INK})
    for(let i=0;i<6;i++){const z=20.4+i*4;for(const s of[-1,1]){b.cyl(.085,.006,38.3+s*.14,.024,z+s*.16,{c:'#7a6a72',n:7,s:[.8,1,1.6]});for(let k=-1;k<2;k++)b.cyl(.03,.006,38.3+s*.14+k*.05,.024,z+s*.16+.17,{c:'#7a6a72',n:5})}}
@@ -54,7 +54,7 @@ export function eastStreet({level='B',y=0,names=TOP}){
  // the sleeper opens one eye when nobody expects it
  const g=geometry('lid_pair'),m=new T.Mesh(g.solid,solid);m.name='sleeper';m.userData.plan=true;m.position.copy(V(34.24+.44,y+1.06,24));m.rotation.y=E_;ctx.group('walls'+level).add(m);every(t=>{const q=t%19,s=since(34,24),wake=s<0||s>13?0:Math.min(1,s*1.4,(13-s)*.8),o=Math.max(q<1.6?.72*sin(q/1.6*PI):0,wake*(s>5&&s<5.35?.2:.98));m.rotation.x=0;m.scale.set(1,1-o,1);m.position.y=y+1.06+.17*o})(3)
 }
-export function tideEnd({level='B',y=0}){
+export function buildTideEnd({level='B',y=0}){
  // everything up here hangs from the inside of the pointed vault, so each strip follows its slope
  const N=22,zs=Array.from({length:N+1},(_,j)=>9.5+j*8/N),wav=(x,a)=>z=>x+.7*sin(z*1.3+a)+.3*sin(z*3.1+a)
  {const e=wav(8.2,.4),p=[],q=[],ed=[],sp=[],at=(x,z,k)=>{const o=V(x,y+vy(z)-.1,z);p.push(o.x,o.y,o.z);q.push(x,z);ed.push(k);sp.push(.3)}
@@ -77,7 +77,7 @@ export function tideEnd({level='B',y=0}){
    b.bar([[27.4,3.7,12.6],[27.5,3.2,12.7],[27.45,2.98,12.7]],.02,{c:'#e8d9b8',n:4});b.at(27.45,2.75,12.7,.3,()=>{b.box(.06,.5,.06,0,.0,0,{c:STEEL2});b.bar([[-.22,-.08,0],[-.12,-.25,0],[0,-.29,0],[.12,-.25,0],[.22,-.08,0]],.035,{c:STEEL2,n:5});b.box(.3,.05,.05,0,.17,0,{c:STEEL2})})
  },'under',level,0,y,0,0,false)
 }
-export function portholes({level='B',y=0}){
+export function buildLagoonPortholes({level='B',y=0}){
  const p=[],q=[],e=[],s=[]
  fit('pg|ports',b=>HOLES.forEach(([x,z,a,r,h],i)=>b.at(x,h,z,a,()=>{
    b.cyl(r+.2,.1,0,0,-.02,{c:[INK,'#4a6478'],rx:PI/2,n:20});b.ring(r+.06,.085,0,0,-.09,{c:'#ffb845',n:20,m:4});b.ring(r-.05,.02,0,0,-.12,{c:'#a6fff2',glow:true,n:20,m:3});for(let k=0;k<8;k++){const t=k*PI/4;b.ball(.045,(r+.14)*cos(t),(r+.14)*sin(t),-.08,{c:STEEL,gem:true})}
@@ -92,7 +92,7 @@ export function portholes({level='B',y=0}){
  every(t=>{HOLES.forEach(([x,z,a,r,h],i)=>{const T0=9+i%4*2.3,k=((t+i*3.7)%T0)/T0*2,dir=k<1?1:-1,u=(k<1?k:2-k)*2-1,g=Math.sqrt(Math.max(0,1-u*u)),sz=r*.78*Math.min(1,g*1.25),lx=u*r*.8,ly=r*.24*sin(t*.5+i);const f=V(x,y+h,z);o.position.set(f.x+lx*cos(a)+.16*sin(a),f.y+ly,f.z-lx*sin(a)+.16*cos(a));o.rotation.set(0,a,.12*sin(t*1.3+i));o.scale.set(dir*sz+1e-4,sz+1e-4,Math.max(.2,sz));o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.instanceMatrix.needsUpdate=true})(0)
 }
 // ---- Backs of the dock lifts on the lower floor, and the end of the Seed Spur.
-export function liftBacks({level='B',y=0}){
+export function buildLiftBacks({level='B',y=0}){
  const face=(x,z,a,w,k)=>fit('lb|'+k,b=>{b.box(w,3.3,.08,0,1.68,0,{c:[['#26364e','#3f6a86'],['#3a2a22','#8a5b3a'],['#1f4a4f','#2f8a86'],['#4a2347','#a8446a']][k]});for(const s of[-1,1])b.box(.2,3.4,.24,s*(w/2-.1),1.7,-.06,{c:[INK,NAVY],bevel:.03});b.box(w,.2,.3,0,3.36,-.08,{c:'#ffc93f',bevel:.04});b.box(w-.5,.04,.06,0,3.18,-.12,{c:WARM,glow:true})
    if(k===0){for(let r=0;r<3;r++){b.box(w-.5,.07,.44,0,.42+r*.62,-.2,{c:STEEL2});for(let i=0;i<4;i++){const u=-w/2+.68+i*.68;b.box(.5,.42,.36,u,.68+r*.62,-.22,{c:[INK,['#ffb52e','#4cb6b0'][(i+r)%2]],bevel:.03});b.box(.3,.06,.02,u,.76+r*.62,-.41,{c:(i*3+r)%4?'#7dff9a':'#ff9a52',glow:true});for(const s of[-1,1])b.cyl(.03,.06,u+s*.12,.92+r*.62,-.22,{c:STEEL,n:6})}}b.bar([[-1.2,2.3,-.12],[-.5,2.7,-.14],[.4,2.45,-.12],[1.2,2.75,-.12]],.035,{c:RED,n:5});b.slab([[.1,.4],[-.18,-.05],[0,-.05],[-.1,-.4],[.2,.08],[.02,.08]],.05,0,2.72,-.1,{c:POP})}
    else if(k===1){for(let i=0;i<6;i++){const u=-w/2+.6+i*.45,c=[ORANGE,POP,'#4cb6b0'][i%3];b.box(.36,.9,.02,u,2.25,-.05,{c:'#c79a66'});if(i%3===0){b.box(.07,.6,.05,u,2.15,-.1,{c:WOOD});b.box(.28,.14,.1,u,2.5,-.1,{c:STEEL})}else if(i%3===1){b.box(.06,.75,.04,u,2.22,-.1,{c:STEEL});b.ring(.1,.03,u,2.58,-.1,{c:STEEL,n:9,m:4})}else{b.cyl(.13,.1,u,2.4,-.12,{c,rx:PI/2,n:12});b.box(.09,.5,.05,u,2.1,-.1,{c})}}

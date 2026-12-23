@@ -24,10 +24,10 @@ function crate(b,i,L=5.9){
  for(const s of[-1,1])b.box(L,.07,.16,0,H+.03,s*(W/2-.1),{c:d});for(const u of[-L/2+.1,-L/4,L/4,L/2-.1])b.box(.16,.07,W,u,H+.03,0,{c:d});b.cyl(.55,.05,0,H+.03,0,{c:CREAM,n:12});b.cyl(.3,.06,0,H+.04,0,{c:d,n:i%2?3:6})
 }
 /** Stacks in the yard. list: [x,z,turn,[bottom,…,top]] */
-export function crateStacks({level='0',y=0,at=[]}){
+export function buildCrateStacks({level='0',y=0,at=[]}){
  at.forEach(([x,z,a,list],n)=>fit('top|stack'+n,b=>list.forEach((c,k)=>b.at((randomAt(n*5+k)-.5)*.18,.05+k*2.45,(randomAt(n*3+k)-.5)*.1,(randomAt(n+k*7)-.5)*.03,()=>crate(b,c))),'crew',level,x,y,z,a,false))
 }
-export function dockTops(){
+export function buildDockRooftops(){
  // ---- the canopy: one colour, one number for each berth, read from the west like the boards that hang below it
  const RX=-78.6,W=[-85.2,7.9],E=[-70.6,8.2],K=[['#b52f68','#e8558a','1'],['#c98a1c','#ffcf5a',''],['#17645f','#2fa89a','2'],['#1f7a5a','#46bd86','3']]
  hero('Dock · canopy paint','roof',b=>{

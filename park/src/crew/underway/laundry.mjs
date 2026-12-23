@@ -7,7 +7,7 @@ import {LANDS} from '../../style/lands.mjs'
 import {builder,solid,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
-import {costume} from '../costume-wardrobe.mjs'
+import {buildCostume} from '../costume-wardrobe.mjs'
 import {drawText} from '../../core/canvas.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#ffe4a6',CREAM='#fff4da',WOOD='#e0a868',WOOD2='#a8703f',TEAL='#4cb6b0',TEAL2='#1f6a6f',PINK='#ff7583',LILAC='#8b6fd6',BRASS='#e2b45c',MINT='#7dffc0',ROSE='#a8446a'
 const SET=[TEAL,PINK,POP,LILAC,ORANGE,'#86c95d',CREAM,'#5a7af0'],W_=-PI/2,E_=PI/2
@@ -30,7 +30,7 @@ function front(b,q,i){
  for(let k=0;k<3;k++)b.ball(.024,.36+k*.075,.535,-.1,{c:k<=i%3?(q.wet?MINT:'#ffcf6a'):'#4a5568',glow:k<=i%3,gem:1})
 }
 const folded=(b,x,y,z,n,s,seed)=>{for(let i=0;i<n;i++){const c=SET[Math.floor(rnd(seed+i*3)*8)];b.chamfer(.42*s,.075,.34*s,x+.015*sin(i*2+seed),y+.04+i*.08,z,{c:[mix(c,INK,.22),c],r:.03,ry:.05*sin(seed+i)});b.box(.06,.078,.345*s,x+.1*s,y+.041+i*.08,z-.002,{c:mix(c,'#ffffff',.55)})}}
-export function laundry({level='B',y=0}){
+export function buildUnderwayLaundryLine({level='B',y=0}){
  // ---- floor: aqua tiles, the dirty way in lilac dots, the clean way in mint arrows
  fit('laun|floor',b=>{b.box(6.4,.05,10,-66.8,F-.025,36,{c:'#5fa0a6'})
    for(let i=0;i<8;i++)for(let j=0;j<13;j++)if((i+j)%2)b.box(.76,.006,.74,-69.6+i*.8,F+.004,31.4+j*.767,{c:(i*7+j*3)%5?'#6fb0b4':'#7dbdbd'})
@@ -90,7 +90,7 @@ export function laundry({level='B',y=0}){
      for(let i=0;i<3;i++)b.lathe([[.16,0],[.17,.02],[.17,.2],[.18,.21],[.001,.24]],-.95+i*.5,2.17,0,{c:[[ROSE,PINK],[TEAL2,TEAL],['#a8742f',POP]][i],n:12})
      b.lathe([[.14,0],[.18,.12],[.15,.24]],.95,2.17,0,{c:CREAM,n:10});for(let i=0;i<9;i++){const a=i*2.4;b.slab([[0,0],[.06,.16],[0,.36],[-.05,.16]],.012,.95+.08*cos(a),2.36,.08*sin(a),{c:['#2f8a5a','#86c95d'][i%2],ry:a,rx:.5})}})
    b.at(-63.5,F,32.85,W_,()=>{b.box(1.8,.05,.5,0,.14,0,{c:STEEL2});for(const s of[-1,1]){b.bar([[s*.86,.14,0],[s*.86,1.86,0]],.03,{c:BRASS,n:7});for(const t of[-1,1])b.ball(.07,s*.78,.08,t*.19,{c:INK,detail:1})}b.bar([[-.86,1.86,0],[.86,1.86,0]],.03,{c:BRASS,n:7})
-     for(let i=0;i<6;i++)b.at(-.64+i*.255,1.83,0,E_+.12*sin(i*3),()=>costume(b,LANDS[['tide','orchard','dig','collect','cloud','pipe'][i]],i%3,i))})
+     for(let i=0;i<6;i++)b.at(-.64+i*.255,1.83,0,E_+.12*sin(i*3),()=>buildCostume(b,LANDS[['tide','orchard','dig','collect','cloud','pipe'][i]],i%3,i))})
  },'under',level,0,y,0,0,false)
  N.forEach((row,r)=>{for(const [s,a] of[[1,W_],[-1,E_]])board({key:'launname'+r+s,level,x:-63.55,y:y+F,z:36.75,ang:a,p:{x:0,y:.12+(2-r)*.6,w:2.7,h:.09,z:-.275},bg:NAVY,px:300,draw:(g,W,H)=>(s>0?row:[...row].reverse()).forEach((t,k)=>{g.fillStyle=CREAM;g.fillRect(W*(k+.5)/4-W*.075,H*.1,W*.15,H*.8);drawText(g,t,W*(k+.5)/4,H*.55,H*.7,INK,'center')})})})
  for(const [a,z] of[[0,31.05],[PI,31.05]])board({key:'launsign'+(a?1:0),level,x:-66.4,y,z,ang:a,p:{x:0,y:3.05,w:2.6,h:.42,z:-.04},bg:TEAL2,px:200,draw:(g,W,H)=>{drawText(g,a?'Clean goes up':'Laundry',W*.56,H*.54,H*.62,CREAM,'center');for(let i=0;i<3;i++){g.strokeStyle=['#9ff3f0','#ffd54a','#ff9ab0'][i];g.lineWidth=H*.07;g.beginPath();g.arc(W*(.07+i*.055),H*(.62-.2*(i%2)),H*.16,0,tau);g.stroke()}}})
@@ -108,7 +108,7 @@ export function laundry({level='B',y=0}){
  const cloth=(C,seed)=>shape(b=>{for(let i=0;i<8;i++){const a=PI*(1.02+.96*rnd(seed+i))+.0,r=.2+.17*rnd(seed+i*3);b.ball(.15,r*cos(a),r*sin(a),-.02+.06*rnd(i),{c:C[i%C.length],detail:1,s:[1.35,.75,.55],rz:a})}for(let i=0;i<4;i++){const a=PI*(1.1+.27*i);b.slab([[-.07,0],[.08,.02],[.1,.3],[.02,.25],[-.06,.33]],.03,.2*cos(a),.2*sin(a),-.1,{c:C[(i+2)%C.length],rz:.5-i*.4})}})
  const wet=add(new T.InstancedMesh(cloth(['#ff7583','#5a7af0','#ffd54a','#8b6fd6','#fff4da'],3),solid,4),'washer drums'),dry=add(new T.InstancedMesh(cloth(['#c94a5e','#2f8a86','#fff4da','#e0893a','#6b4fb8'],13),solid,4),'dryer drums')
  const nb=56,suds=add(new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:'#f2fdff'}),nb),'suds'),nq=14,puff=add(new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshBasicMaterial({color:'#eafffb',transparent:true,opacity:.35,depthWrite:false}),nq),'press steam')
- const LK=['tide','orchard','clock','midway','market','dig'],kinds=LK.map((k,i)=>add(new T.InstancedMesh(shape(b=>costume(b,LANDS[k],i%3,i)),solid,3),'costume track '+k)),NG=18
+ const LK=['tide','orchard','clock','midway','market','dig'],kinds=LK.map((k,i)=>add(new T.InstancedMesh(shape(b=>buildCostume(b,LANDS[k],i%3,i)),solid,3),'costume track '+k)),NG=18
  const wd=doors.filter(d=>d.wet),dd=doors.filter(d=>!d.wet)
  every((t,dt,view)=>{const c=view?.cam?.position;if(c&&dt&&(c.y>1||Math.hypot(c.x+66.5,-c.z-35)>34))return
    const spin=(m,L,v)=>{L.forEach((d,i)=>{o.position.copy(V(d.x,y+d.h,MZ-.2));o.rotation.set(0,0,.7*(i-1.5)+(i%2?1:-1)*t*v*(1+.13*i)+.18*sin(t*2.1+i));o.scale.setScalar(1);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.instanceMatrix.needsUpdate=true};spin(wet,wd,1.5);spin(dry,dd,2.3)

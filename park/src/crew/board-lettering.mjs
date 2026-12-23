@@ -31,7 +31,7 @@ const FILL={
  timeclock:()=>[[C.TIMECLOCK_PANEL,'clock',word('Clock in'),NAVY,900],[{x:-.06,y:1.45,w:.3,h:.2,z:-.062},'clockface',(g,W,H,L)=>{L(g,'Welcome',W/2,H*.34,H*.24,W*.86,CREAM,'#0d2c3a','#0d2c3a');bar(g,W*.06,H*.6,W*.88,H*.28,GO);L(g,'Clock in',W/2,H*.745,H*.2,W*.8,NAVY,GO,GO)},'#0d2c3a',900]],whiteboard:()=>[[C.WHITEBOARD_PANEL,'shift',plan,'#e8f1f2']],
  vending:()=>[[C.VENDING_PANEL,'vend',word('Crew snacks')]]
 }
-export function crewBoards(top){
+export function buildBoardLettering(top){
  for(const q of ctx.P.props||[]){const f=FILL[q[0]];if(!f)continue
    const s=Array.isArray(q[6])?q[6]:[q[6]??1,q[6]??1,q[6]??1]
    for(const [p,key,draw,bg,px] of f(q))board({key,level:q[1],x:q[2],y:top(q[1])+(q[5]||0),z:q[3],ang:q[4]||0,p,s,draw,bg:bg||NAVY,px:px||200})}

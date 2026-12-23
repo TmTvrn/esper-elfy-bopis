@@ -2,7 +2,7 @@ import {PI,cos,sin,mix,tau} from '../core/prop-kit.mjs'
 import {fit} from '../style/walls.mjs'
 import {POP,ORANGE,CREAM,E_,WOOD2,WOOD,INK,STEEL,W_,NAVY,STEEL2} from './street-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
-import {costume} from './costume-wardrobe.mjs'
+import {buildCostume} from './costume-wardrobe.mjs'
 import {board} from '../style/signage.mjs'
 
 // One pair of wind-up jaws: gums, a row of teeth above and below, brass key, two flat feet.
@@ -10,7 +10,7 @@ function jaws(b,r,gap){
  for(const s of[-1,1]){b.bar(Array.from({length:7},(_,k)=>{const a=PI*k/6;return[-r*cos(a),s*r*.42,-r*.8*sin(a)*.6]}),r*.2,{c:s>0?'#ff7f8f':'#e2556e',n:6,smooth:false});for(let k=0;k<6;k++){if(gap&&s>0&&k===3)continue;const a=PI*(k+.5)/6;b.box(r*.29,r*.34,r*.14,-r*.95*cos(a),s*r*.2,-r*.8*sin(a)*.6-r*.04,{c:'#fff4e0',ry:(k-2.5)*.18,bevel:r*.03})}}
  b.ball(r*.16,-r*1.05,0,.0,{c:'#e0a040',detail:1});b.ball(r*.16,r*1.05,0,0,{c:'#e0a040',detail:1});b.bar([[r*1.1,0,0],[r*1.42,0,0]],r*.05,{c:'#e0a040',n:5});for(const s of[-1,1])b.ring(r*.15,r*.05,r*1.55,s*r*.15,0,{c:'#e0a040',n:9,m:4});for(const s of[-1,1])b.box(r*.5,r*.16,r*.6,s*r*.42,-r*.85,-r*.25,{c:'#b3203f',bevel:r*.05})
 }
-export function backstage({level='0',y=0}){
+export function buildGrinBackstage({level='0',y=0}){
  fit('stage|room',b=>{
    for(let i=0;i<14;i++)b.box(.27,.02,25.6,-43.76+i*.275,.036,69.1,{c:['#6b4a48','#7a5650','#5f4042'][i%3]})
    for(const [x,z,c,a] of[[-43,60,'#ff5fa8',.4],[-42.6,64.6,POP,0],[-43,68.4,'#7ef3ff',.7],[-42.7,73.4,ORANGE,.2],[-43.1,78,'#b4f53a',.5]])for(const s of[-1,1])b.box(.5,.008,.07,x,.05,z,{c,ry:a+s*PI/4})
@@ -36,7 +36,7 @@ export function backstage({level='0',y=0}){
    b.at(-40.35,0,79.5,W_,()=>{for(const q of[-1,1]){b.box(.24,3.3,.34,q*1.62,1.65,0,{c:['#8d5a2b','#e0a040'],bevel:.04});for(let k=0;k<4;k++)b.bar([[q*(1.42-k*.1),3.1,-.05],[q*(1.4-k*.09),1.9,-.1],[q*(1.5-k*.02),1.25,-.1],[q*(1.42-k*.05),.1,-.08]],t=>.1-.05*Math.exp(-((t-.55)**2)*60),{c:['#6e1428','#c42a48'],n:6});b.ring(.15,.035,q*1.47,1.27,-.1,{c:'#ffcf82',rx:PI/2,n:10,m:4})}b.box(3.5,.66,.4,0,3.45,0,{c:['#8d5a2b','#e0a040'],bevel:.05});b.box(1.9,.46,.1,0,3.45,-.18,{c:INK});for(const q of[-1,1])b.ball(.12,q*1.25,3.45,-.24,{c:q<0?'#ff3a4a':'#2f7a4c',glow:q<0,detail:1})})
    // Devoura's quick change: four plum gowns, her other head of horns, and a mirror with bulbs
    const GOWN={wall:['#24102c','#4a0f28','#5a2a6e'],metal:['#e0a040','#8d5a2b'],seat:['#4a0f28','#24102c'],glow:'#ffcf82',pop:'#b3203f'}
-   b.at(-40.95,0,66.1,W_,()=>{b.cyl(.03,2.1,0,1.86,0,{c:'#e0a040',rz:PI/2,n:8});for(const s of[-1,1]){b.cyl(.032,1.8,s*1.02,.96,0,{c:'#e0a040',n:7});b.box(.08,.06,.7,s*1.02,.09,0,{c:'#8d5a2b'});for(const q of[-1,1])b.cyl(.05,.05,s*1.02,.05,q*.3,{c:INK,rz:PI/2,n:7})}for(let i=0;i<4;i++)b.at(-.75+i*.5,1.84,0,.3*(i%2?1:-1),()=>costume(b,{...GOWN,wall:[GOWN.wall[0],GOWN.wall[1],['#5a2a6e','#6e2f7e','#4a2360','#7a3a86'][i]]},1,i))})
+   b.at(-40.95,0,66.1,W_,()=>{b.cyl(.03,2.1,0,1.86,0,{c:'#e0a040',rz:PI/2,n:8});for(const s of[-1,1]){b.cyl(.032,1.8,s*1.02,.96,0,{c:'#e0a040',n:7});b.box(.08,.06,.7,s*1.02,.09,0,{c:'#8d5a2b'});for(const q of[-1,1])b.cyl(.05,.05,s*1.02,.05,q*.3,{c:INK,rz:PI/2,n:7})}for(let i=0;i<4;i++)b.at(-.75+i*.5,1.84,0,.3*(i%2?1:-1),()=>buildCostume(b,{...GOWN,wall:[GOWN.wall[0],GOWN.wall[1],['#5a2a6e','#6e2f7e','#4a2360','#7a3a86'][i]]},1,i))})
    b.at(-40.8,0,64.6,W_,()=>{b.lathe([[.2,0],[.17,.05],[.035,.1],[.03,1.2]],0,0,0,{c:['#8d5a2b','#e0a040'],n:9});b.lathe([[.08,0],[.16,.14],[.17,.3],[.001,.42]],0,1.2,0,{c:'#e6c9a8',n:9});b.ball(.23,0,1.52,.03,{c:['#24102c','#5a2a6e'],detail:1,s:[1.1,.8,1]});for(const u of[-.16,0,.16]){b.bar([[u,1.64,0],[u*1.5,1.86,.02],[u*1.35,2.05+(u?0:.12),-.03]],t=>.05*(1-t*.85),{c:['#b3203f','#ffcf82'],n:6})}})
    b.at(-40.52,0,68.1,W_,()=>{b.box(.95,1.6,.07,0,1.7,0,{c:['#8d5a2b','#e0a040'],bevel:.02});b.box(.72,1.36,.03,0,1.7,-.04,{c:['#5a4a7a','#cfdcf4']});b.slab([[-.2,-.5],[-.1,-.5],[.24,.5],[.14,.5]],.01,0,1.7,-.06,{c:'#f4f8ff'});for(let k=0;k<6;k++)for(const s of[-1,1])b.ball(.045,s*.42,1.05+k*.26,-.06,{c:'#ffcf82',glow:true,gem:1});for(let k=0;k<3;k++)b.ball(.045,-.25+k*.25,2.44,-.06,{c:'#ffcf82',glow:true,gem:1});b.box(1.0,.05,.3,0,.84,-.14,{c:WOOD});for(const [u,c] of[[-.3,'#b3203f'],[-.14,'#ffcf82'],[.2,'#5a2a6e']])b.cyl(.04,.1,u,.91,-.16,{c,n:7})})
    // the giant head: half still in primer, half already someone

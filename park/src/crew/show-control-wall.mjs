@@ -140,7 +140,7 @@ function front(b){
  for(const s of[-1,1])b.bar([[s*2.0,3.55,MZ+2.6*cos(.88)],[s*2.0,4.4,MZ+2.6*cos(.88)]],.012,{c:INK,n:4})
 }
 
-export function cueRoom({level='1',x,z,y=0,ang=0}){
+export function buildShowControlWall({level='1',x,z,y=0,ang=0}){
  fit('cue|wall',wall,'crew',level,x,y,z,ang);fit('cue|behind',behind,'crew',level,x,y,z,ang);fit('cue|props',props,'crew',level,x,y,z,ang);fit('cue|desk',b=>{desk(b);chairs(b)},'crew',level,x,y,z,ang);fit('cue|front',front,'crew',level,x,y,z,ang)
  // local to park metres
  const out=(u,v)=>[x+u*cos(ang)-v*sin(ang),z+u*sin(ang)+v*cos(ang)],on=(f,r,u,v)=>out(r*sin(f)+u*cos(f)+v*sin(f),MZ+r*cos(f)-u*sin(f)+v*cos(f)),group='props'+level

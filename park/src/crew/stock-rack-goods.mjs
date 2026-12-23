@@ -7,7 +7,7 @@ import {REAL} from '../props/back-of-house.mjs'
 import catalogue from '../../data/shelf-fill.json'
 const GOODS=['foamline','plushtosh-mint','arc-forge','geode-corona','tide-racer','riftwick-box','rooms-on-a-reel','nibbin-letter-board','mutation-station','tide-spray','glass-grove-grove','fuzzy-lime','junk-ops-rock-drop','sector-13-puzzle-vault','renewal-portal','minnow-gold','gunkworks-kit','rift-drums','calyx-tide','mobile-mechanic','peppermoon-tide','drop-wall','snugbug-nook','geode-mosswink','tide-triple','vibrance-balance-tree','bloblight-lamp-pair','foamline-grape','sludge-wink','calyx-dawn','matts-latch-hideout','tide-stencil','bramblepop','riftwick-frost','echo-pulse','pond-drip_harpist','crown-chimes','hanson-field-cart','mondomold','foamline-surf','geode-nightnub','plushtosh-pillow-wrap','tide-racer-violet','noahs-ark-terrace','precision-finish-craft-paints','junk-ops-cloud-stack','calyx-moss','fern-spiral-grove','relax-ripple','baby-muscles-grip-rattle','yard-solutions-turning-tree','geode-peachfuss','spartan-pod-guard']
 /** Fill the open cases of every rack_full prop on this level. */
-export function stockCases({level='0',y=0}){
+export function buildStockRackGoods({level='0',y=0}){
  const out=[];let k=0
  for(const [name,l,x,z,ang=0,dy=0,s=1] of ctx.P.props){
    if(l!==level||!REAL[name])continue

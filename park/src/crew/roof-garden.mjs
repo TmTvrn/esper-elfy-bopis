@@ -43,7 +43,7 @@ function toolCorner(b){b.at(-52.6,0,52.2,0,()=>{
  b.at(1.95,0,-.1,0,()=>{b.lathe([[.36,0],[.45,.25],[.48,.5],[.45,.78],[.38,1.02]],0,.1,0,{c:[WOOD2,WOOD],n:14});for(const [h,r] of[[.22,.43],[.6,.5],[1.0,.42]])b.ring(r,.028,0,h,0,{c:NAVY,rx:PI/2,n:16,m:4});b.cyl(.36,.02,0,1.08,0,{c:'#3fb6d0',n:14});b.cyl(.13,.02,.08,1.1,.05,{c:LEAF[1],n:8});b.ball(.05,.1,1.14,.05,{c:BLOOM[0],gem:1});b.cyl(.03,.16,0,.36,-.5,{c:'#e2b45c',rx:PI/2,n:6});b.box(.1,.03,.03,0,.44,-.52,{c:'#e2b45c'});for(const s of[-1,1])b.box(.7,.1,.14,0,.05,s*.2,{c:WOOD2})
    b.bar([[-.4,2.12,-.42],[-.12,2.05,-.36],[0,1.7,-.1],[0,1.3,0]],.04,{c:ORANGE,n:6})})
 })}
-export function roofGarden({level='2',y=0}){
+export function buildRoofGarden({level='2',y=0}){
  fit('roof|garden',b=>{
    // mown bands and round lawns break the flat green
    for(let i=0;i<26;i++)b.box(11.9,.014,1.98,-48.05,.084,3.0+i*2,{c:i%2?'#7dbd70':'#6dac69'})
@@ -82,7 +82,7 @@ export function roofGarden({level='2',y=0}){
 }
 // The long wall beside the walk: raised beds, wires with climbers, three trained trees, and above them the crew's own mural:
 // the ridge as it looks at the end of a double shift, with the night team pushing one last cart up it.
-export function gardenWall({level='2',y=0}){
+export function buildGardenWall({level='2',y=0}){
  fit('roof|wall',b=>{
    const X=-40.52,bed=(z0,z1)=>{b.chamfer(.66,.56,z1-z0,X,.28,(z0+z1)/2,{c:[WOOD2,WOOD],r:.05});b.box(.72,.06,z1-z0+.06,X,.56,(z0+z1)/2,{c:ORANGE});b.box(.54,.04,z1-z0-.12,X,.6,(z0+z1)/2,{c:SOIL});for(let z=z0+.3;z<z1-.2;z+=.62){const k=Math.round(z*3);randomAt(k)<.5?mound(b,X-.04,.6,z,.42+.16*randomAt(k+1),k%5):randomAt(k)<.85?tuft(b,X,.6,z,.6,k%5):lantern(b,X,.6,z,.62,k%5)}}
    for(const [a,c] of[[21.6,31.8],[33.0,43.6]]){bed(a,c)
@@ -123,7 +123,7 @@ export function gardenWall({level='2',y=0}){
  },'crew',level,-59,y,6.05,0)
 }
 // Late-order lay-by: when a car misses its slot the runner waits here, under a small folded roof, with the order still cold.
-export function layby({level='0',x,z,y=0,ang=0}){
+export function buildLayby({level='0',x,z,y=0,ang=0}){
  fit('layby',b=>{
    b.box(5.2,.1,2.1,0,.05,.1,{c:'#4b5f70'});b.box(5.2,.02,.12,0,.11,-.86,{c:POP});
    for(const s of[-1,1]){b.chamfer(.34,.5,.34,s*2.2,.32,.7,{c:[INK,NAVY],r:.05});b.bar([[s*2.2,.5,.7],[s*2.2,2.2,.7],[s*1.9,2.8,.3]],.075,{c:ORANGE,n:6})}
@@ -136,6 +136,6 @@ export function layby({level='0',x,z,y=0,ang=0}){
  },'crew',level,x,y,z,ang)
 }
 // Window walk: one spotting scope between the seats.
-export function scope({level='1',x,z,y=0,ang=0}){
+export function buildSpyglass({level='1',x,z,y=0,ang=0}){
  fit('scope',b=>{b.lathe([[.3,0],[.24,.08],[.07,.16],[.055,1.02],[.12,1.1]],0,0,0,{c:[INK,NAVY],n:8});b.at(0,1.24,0,0,()=>{b.cyl(.11,.7,0,.03,-.12,{c:[ORANGE,'#ffb56e'],rx:PI/2-.12,n:12});b.cyl(.14,.12,0,.08,-.5,{c:NAVY,rx:PI/2-.12,n:12});b.cyl(.11,.02,0,.09,-.57,{c:'#9eeee4',glow:true,rx:PI/2-.12,n:12});b.cyl(.06,.14,0,-.02,.28,{c:INK,rx:PI/2-.12,n:8});for(const s of[-1,1])b.ball(.055,s*.16,0,0,{c:POP,detail:0})})},'crew',level,x,y,z,ang,false)
 }

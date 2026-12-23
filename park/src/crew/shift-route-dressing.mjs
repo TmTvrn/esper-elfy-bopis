@@ -3,7 +3,7 @@
 import {fit} from '../style/walls.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {board,emblem} from '../style/signage.mjs'
-import {curtains} from './painted-surfaces.mjs'
+import {buildCurtains} from './painted-surfaces.mjs'
 import {crewFace as face} from './wall-backs.mjs'
 import {drawText,drawDisc} from '../core/canvas.mjs'
 const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',TEAL='#1f6a6f',TEAL2='#4cb6b0',PINK='#ff7f9f',VIOLET='#8b6fd6',GREEN='#7fc58a',SKY='#6fa8ff'
@@ -19,7 +19,7 @@ function mug(b,x,y,z,c){b.cyl(.052,.11,x,y+.055,z,{c,n:7});b.box(.05,.06,.015,x+
 function lampArm(b,x,y,z,c){b.cyl(.1,.03,x,y+.015,z,{c:INK,n:8});b.bar([[x,y+.02,z],[x+.08,y+.3,z+.03],[x-.08,y+.5,z-.05]],.014,{c:STEEL,n:4,smooth:false});b.lathe([[.11,0],[.04,.1]],x-.11,y+.42,z-.09,{c,n:8});b.cyl(.085,.015,x-.11,y+.42,z-.09,{c:WARM,glow:true,n:8})}
 
 // The porch is two solid cheeks, x -70 to -67.4, with the clock between them.
-export function porch({level='0',y=0}){
+export function buildClockInPorch({level='0',y=0}){
  const X=-68.62
  // South cheek, inside: good morning.
  fit('wel|board',b=>{b.box(2.44,2.5,.05,0,1.42,0,{c:[TEAL,'#2d8284']});b.box(2.56,.1,.13,0,2.7,-.03,{c:POP});b.box(2.5,.34,.1,0,.3,-.02,{c:[NAVY,'#3f6a86']})
@@ -68,7 +68,7 @@ export function porch({level='0',y=0}){
 }
 
 // The wall behind the briefing screen: a year of crew photographs, hung by three different people.
-export function photoWall({level='0',y=0,x,z,w=3.3}){
+export function buildPhotoWall({level='0',y=0,x,z,w=3.3}){
  const n=Math.round(w/.55)
  fit('wel|photos',b=>{b.box(w+.1,1.72,.04,0,1.72,0,{c:['#c98f55','#e0a868']});b.box(w+.2,.08,.1,0,2.6,-.02,{c:ORANGE});b.box(w+.2,.08,.1,0,.84,-.02,{c:ORANGE});b.bar(Array.from({length:7},(_,i)=>[-w/2+w*i/6,2.52-.1*(i%2),-.1]),.01,{c:INK,n:3});for(let i=0;i<9;i++)b.ball(.04,-w/2+.2+i*(w-.4)/8,2.45-.03*(i%2),-.11,{c:SET[i%6],glow:i%2===0,gem:1})
    b.box(w,.05,.16,0,.95,-.1,{c:[WOOD2,WOOD]});for(let i=0;i<5;i++)b.lathe([[.05,0],[.035,.09],[.05,.13],[.001,.18]],-w*.36+i*w*.18,.975,-.11,{c:SET[(i+2)%6],n:6})},'crew',level,x,y,z,0,false)
@@ -78,7 +78,7 @@ export function photoWall({level='0',y=0,x,z,w=3.3}){
 }
 
 // Drive Up's base desk. Screens show the bays, the packing line and who is walking; the rest is what a desk collects.
-export function baseDesk({level='0',y=0}){
+export function buildDriveUpDesk({level='0',y=0}){
  fit('base|desk',b=>{
    // front: a kick plate, five drawers in crew colours, stickers
    b.box(5.42,.12,.04,0,.08,-.5,{c:INK});b.box(5.5,.07,.05,0,.9,-.51,{c:ORANGE});for(let i=0;i<5;i++){const u=-2.16+i*1.08;for(const [h,q] of[[.3,.28],[.63,.28]]){b.box(1.0,q,.04,u,h,-.5,{c:[[NAVY,'#3f6a86'],[TEAL,TEAL2],['#5a3f86',VIOLET]][(i+(h>.5?1:0))%3]});b.box(.3,.04,.05,u,h+.06,-.54,{c:POP})}}
@@ -99,7 +99,7 @@ export function baseDesk({level='0',y=0}){
 }
 
 // The street side of the receiving counters: deep bins in the kick, and over each a big stamp sheet of where things came from.
-export function receivingBacks({level='0',y=0}){
+export function buildReceivingCounterBacks({level='0',y=0}){
  const D=[['Where today came from',-60.1],['Open it like a present',-55.5]]
  D.forEach(([t,x],k)=>{
   fit('recv|back'+k,b0=>b0.at(0,0,0,0,b=>{b.box(4.36,.14,.05,0,.1,-.02,{c:INK});b.box(4.5,.07,.06,0,.94,-.12,{c:POP})
@@ -119,7 +119,7 @@ export function receivingBacks({level='0',y=0}){
 }
 
 // Floor one: both sides of the folding screens, the wash-room wall, the ends of the reading nooks.
-export function screens({level='1',y=0}){
+export function buildScreenBacks({level='1',y=0}){
  for(const [i,[x,z]] of [[-46.2,33.2],[-45.6,33.55],[-45.0,33.2]].entries())fit('scr|'+i,b=>{for(const s of[0,PI])b.at(0,0,0,s,()=>{const c=[['#ffb0c4','#a8446a'],['#4cd6c5','#5a2a6e'],['#ffd08a','#a8446a']][i];b.box(.5,1.66,.02,0,1.0,-.035,{c:c[1]});for(let r=0;r<5;r++)for(let k=0;k<2;k++){const u=-.125+k*.25,h=.36+r*.32;b.slab([[0,-.14],[.1,0],[0,.14],[-.1,0]],.012,u,h,-.05,{c:(r+k)%2?c[0]:CREAM});b.ball(.022,u,h,-.065,{c:'#e2b45c',gem:1})}})
    // a scarf and a feather thing thrown over the top
    if(i!==1){b.box(.26,.05,.13,-.06,1.99,0,{c:SET[i]});for(const s of[-1,1])b.box(.26,.44-.1*(s>0),.015,-.06,1.78,s*.07,{c:[mix(SET[i],INK,.25),SET[i]]})}else for(let k=0;k<6;k++)b.ball(.07,-.24+k*.095,2.0+.03*(k%2),0,{c:k%2?PINK:'#ffd0dc',gem:1})},'crew',level,x,y,z,i%2?-.5:.5,false)
@@ -128,7 +128,7 @@ export function screens({level='1',y=0}){
 const bobbler=(b,u,y,z,c)=>{b.ball(.09,u,y+.075,z,{c,detail:0,s:[1.05,.85,1]})
  for(const k of[-1,0,1]){b.ball(.024,u+k*.045,y+.095+(k?0:.02),z-.075,{c:CREAM,detail:0});b.ball(.011,u+k*.045,y+.095+(k?0:.02),z-.096,{c:INK,detail:0})}
  for(const k of[-1,1]){b.bar([[u+k*.03,y+.14,z],[u+k*.06,y+.2,z]],.007,{c:INK,n:3});b.ball(.022,u+k*.06,y+.21,z,{c:CREAM,gem:1})}}
-export function washWall({level='1',y=0}){
+export function buildWashWall({level='1',y=0}){
  const X=-46.1
  fit('wash|wall',b=>{b.box(7.7,.5,.05,0,.3,0,{c:['#1c5b62',TEAL2]});b.box(7.76,.07,.09,0,.58,-.02,{c:CREAM});b.box(7.7,.1,.1,0,2.62,-.03,{c:ORANGE})
    // towels on pegs, no two alike, a shelf of soap bobblers with three eyes, a hanging fern
@@ -142,8 +142,8 @@ export function washWall({level='1',y=0}){
    for(let i=0;i<26;i++){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.beginPath();g.arc(W*rnd(i*3),H*(.08+.3*rnd(i+9)),H*(.02+.045*rnd(i*7)),0,tau);g.stroke()}drawText(g,'Warm water, all day',W*.985,H*.14,H*.15,CREAM,'right')}})
 }
 // The shower room itself: the screen inside the door, the drawn curtain, and what people leave on the bench.
-export function showers({level='1',y=0}){
- curtains({level,y})
+export function buildShowerDressing({level='1',y=0}){
+ buildCurtains({level,y})
  // a printed cloth: every fold shows its own strip of the picture. top(x) and foot(x) bound the colour.
  const strip=(b,x0,x1,foot,top,z,c)=>{if(Math.max(top(x0)-foot(x0),top(x1)-foot(x1))<.015)return;const a=[[x0,foot(x0)],[x1,foot(x1)],[x1,Math.max(foot(x1)+.002,top(x1))],[x0,Math.max(foot(x0)+.002,top(x0))]];b.slab(a,.004,0,0,z,{c})}
  fit('shower|screen',b=>{
@@ -171,7 +171,7 @@ export function showers({level='1',y=0}){
    bobbler(b,.75,.455,-.05,POP);b.ball(.05,1.15,.49,.02,{c:TEAL2,detail:1});b.box(.16,.05,.1,1.36,.48,-.03,{c:'#ffd9f0',bevel:.02})
  },'crew',level,-45.8,y,25.15,0,false)
 }
-export function nookBacks({level='1',y=0,at=[]}){
+export function buildNookBacks({level='1',y=0,at=[]}){
  at.forEach(([x,z],k)=>fit('nook|back'+k%2,b=>{b.box(1.84,1.46,.03,0,1.34,0,{c:k%2?['#2a5a58','#4c9a8c']:['#5a3a6e','#8a6ab0']});b.box(1.94,.07,.08,0,2.1,-.01,{c:[WOOD2,WOOD]});b.box(1.94,.07,.08,0,.6,-.01,{c:[WOOD2,WOOD]})
    // pressed leaves, a postcard line, and a reading lamp for whoever sits on this side
    for(let i=0;i<6;i++){const u=-.72+i*.29,h=1.62+.14*(i%2);b.slab([[0,-.17],[.1,0],[0,.2],[-.1,0]],.012,u,h,-.03,{c:LEAF[(i+k)%5],rz:(i%3-1)*.4});b.box(.012,.34,.014,u,h,-.04,{c:CREAM,rz:(i%3-1)*.4})}
@@ -220,7 +220,7 @@ const PIC={
   for(let i=0;i<3;i++){const x=u-H*.18+i*H*.17,y=H*(.5+i*.1);for(let k=0;k<7;k++)line(g,[[x,y],[x+H*.07*cos(k*.9+i),y+H*.07*sin(k*.9+i)]],3,'#3a2350');drawDisc(g,x,y,H*.025,'#3a2350')}
   drawText(g,'Short cut',W*.53,H*.28,H*.19,INK);drawText(g,'Painted. We have all tried it.',W*.53,H*.47,H*.075,INK,'left','700');drawText(g,'Tuk: 4 times    Bo: 3    You: ?',W*.53,H*.6,H*.075,'#a8261c');face(g,W*.62,H*.82,H*.14,6,'rgba(0,0,0,0)');line(g,[[W*.62-H*.1,H*.71],[W*.62+H*.1,H*.75]],H*.035,CREAM);face(g,W*.75,H*.83,H*.13,11,'rgba(0,0,0,0)');face(g,W*.88,H*.83,H*.13,20,'rgba(0,0,0,0)')},
 }
-export function murals({level='B',y=0,at=[]}){for(const [key,x,z,ang,w,h,v,bg,c] of at){frame(key,level,x,y,z,ang,w,h,v,c);board({key:'mural'+key,level,x,y,z,ang,p:{x:0,y:v,w,h,z:-.03},bg,px:key==='cut'?150:185,draw:PIC[key]})}}
+export function buildMurals({level='B',y=0,at=[]}){for(const [key,x,z,ang,w,h,v,bg,c] of at){frame(key,level,x,y,z,ang,w,h,v,c);board({key:'mural'+key,level,x,y,z,ang,p:{x:0,y:v,w,h,z:-.03},bg,px:key==='cut'?150:185,draw:PIC[key]})}}
 
 // More plain backs on the way to work, each with one plain-spoken board in a timber frame.
 const rim=(key,level,x,y,z,ang,w,h,v,c)=>fit('wel|rim'+key,b=>{b.box(w+.08,h+.08,.03,0,v,.01,{c:INK});for(const s of[-1,1]){b.box(w+.18,.07,.07,0,v+s*(h/2+.03),-.02,{c});b.box(.07,h+.1,.07,s*(w/2+.035),v,-.02,{c})}},'crew',level,x,y,z,ang,false)
@@ -246,4 +246,4 @@ const SHOW={
  lockers:[.92,1.55,1.15,'#1f6a6f',220,POP,(g,W,H)=>{drawText(g,'Lockers',W*.5,H*.1,H*.085,CREAM,'center');for(let i=0;i<12;i++){const x=W*(.08+(i%4)*.215),y=H*(.19+(i/4|0)*.17);rr(g,x,y,W*.19,H*.15,5,i===6?POP:['#4cb6b0','#3a8f96'][i%2]);drawDisc(g,x+W*.15,y+H*.075,W*.014,INK);if(i===6)for(const s of[-1,1])drawDisc(g,x+W*(.075+s*.03),y+H*.055,W*.022,INK)}drawText(g,'Number 7 is asleep.',W*.5,H*.78,H*.055,CREAM,'center','700');drawText(g,'Please close it gently.',W*.5,H*.86,H*.055,CREAM,'center','700')}],
  row:[.4,1.5,1.15,'#ffb845',200,CREAM,(g,W,H)=>{drawText(g,'1',W*.5,H*.22,H*.2,INK,'center');drawText(g,'to',W*.5,H*.4,H*.09,INK,'center');drawText(g,'24',W*.5,H*.58,H*.17,INK,'center');drawDisc(g,W*.5,H*.83,W*.28,INK);face(g,W*.5,H*.83,W*.22,8,'rgba(0,0,0,0)')}],
 }
-export function shows({level='0',y=0,at=[]}){for(const [k,x,z,ang] of at){const [w,h,v,bg,px,c,draw]=SHOW[k];rim(k,level,x,y,z,ang,w,h,v,c);board({key:'show'+k,level,x,y,z,ang,p:{x:0,y:v,w,h,z:-.012},bg,px,draw})}}
+export function buildPosters({level='0',y=0,at=[]}){for(const [k,x,z,ang] of at){const [w,h,v,bg,px,c,draw]=SHOW[k];rim(k,level,x,y,z,ang,w,h,v,c);board({key:'show'+k,level,x,y,z,ang,p:{x:0,y:v,w,h,z:-.012},bg,px,draw})}}

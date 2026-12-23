@@ -12,7 +12,7 @@ const CAST=[
  b=>{b.lathe([[.36,0],[.4,.4],[.34,.95],[.22,1.15]],0,0,0,{c:['#0f5f68','#2fb8b0'],n:10});for(let i=0;i<4;i++)b.ring(.4-.03*i,.03,0,.25+i*.22,0,{c:POP,rx:PI/2,n:12,m:4});b.ball(.42,0,1.5,0,{c:'#a6f4ee',glass:true,detail:2});b.ball(.28,0,1.46,0,{c:['#ff7583','#ffb08a'],detail:1});for(const s of[-1,1]){eye(b,s*.12,1.54,-.23,.09,'#0f3f48');b.bar([[s*.34,.95,0],[s*.52,.6,-.05],[s*.44,.3,-.1]],.08,{c:'#1f8f90',n:6})}b.ring(.36,.06,0,1.18,0,{c:ORANGE,rx:PI/2,n:14});for(const k of[-1,0,1])b.slab([[-.05,0],[.05,0],[0,.26]],.05,k*.12,1.88,0,{c:'#ff7583',rz:-k*.4})},
  b=>{b.chamfer(.72,.86,.5,0,.5,0,{c:['#7a3d2a','#d2693f'],r:.1});b.cyl(.2,.06,0,.56,-.27,{c:POP,rx:PI/2,n:8});b.chamfer(.6,.44,.46,0,1.36,0,{c:['#c9a25a','#ffe0a0'],r:.1});for(const s of[-1,1]){eye(b,s*.14,1.4,-.24,.1);b.bar([[s*.36,.8,0],[s*.56,.62,-.06],[s*.5,.36,-.12]],.07,{c:PALE,n:6});b.cyl(.09,.06,s*.32,1.36,0,{c:ORANGE,rz:PI/2,n:8})}b.lathe([[.26,0],[.28,.1],[.4,.26],[.34,.42],[.001,.46]],0,1.58,0,{c:'#fff4ec',n:9});b.box(.3,.04,.03,0,1.2,-.24,{c:INK})},
  b=>{b.lathe([[.44,0],[.3,.55],[.24,1.05]],0,0,0,{c:['#1f2d6a','#5a7af0'],n:8});for(let i=0;i<9;i++)b.ball(.035,.3*cos(i*2.4),.2+i*.09,-.3+.02*i,{c:WARM,glow:true,gem:1});b.ball(.34,0,1.42,0,{c:['#ffb845','#fff0b0'],detail:1});for(let i=0;i<7;i++){const a=(i-3)*.42;b.slab([[-.1,.24],[.1,.24],[0,.78]],.06,0,1.42,.06,{c:i%2?ORANGE:'#ffd98a',rz:-a})}for(const s of[-1,1])eye(b,s*.14,1.46,-.28,.1,'#1f2d6a');b.slab([[-.5,-.9],[.5,-.9],[.24,0],[-.24,0]],.04,0,1.1,.2,{c:['#ff7583','#ffd08a']})}]
-export function costumeWall({level='1',x,z,y=0,ang=0,W=9.4,H=5.2}){
+export function buildCostumeAlcoves({level='1',x,z,y=0,ang=0,W=9.4,H=5.2}){
  fit('costume|'+W,b=>{
    const n=4,bw=W/n
    b.box(W,H,.14,0,H/2,.12,{c:[PLUM,'#6e3a68']});b.chamfer(W,.42,.95,0,.21,-.3,{c:[INK,PLUM],r:.05});b.box(W,.06,1.0,0,.44,-.3,{c:ORANGE})
@@ -33,7 +33,7 @@ export function costumeWall({level='1',x,z,y=0,ang=0,W=9.4,H=5.2}){
 // ---- The wardrobe: every land's costumes on the rails, each land under its own sign, and the table where they are made.
 const RAILS=[[44,['star','tide','pipe','dig']],[45.8,['yard','orchard','market','clock']],[47.6,['collect','midway','paper','cloud']]]
 // One costume on a hanger. The rail is at 0 and everything hangs below it. cut 0 long coat, 1 bell dress, 2 cape and tunic.
-export function costume(b,L,cut,n){
+export function buildCostume(b,L,cut,n){
  const M=L.metal[0],A=cut===1?L.wall[2]:cut?L.seat[0]:L.wall[1],D=mix(A,INK,.45),T=n%2?L.glow:L.pop,sleeve=(s,p,r,c,q)=>{b.bar(p.map(([x,y,z])=>[s*x,y,z]),r,{c,n:5,smooth:false});b.cyl(r*1.25,.06,s*p.at(-1)[0],p.at(-1)[1]+.02,p.at(-1)[2],{c:q,n:7})}
  b.bar([[0,.03,0],[.03,-.02,0],[0,-.07,0]],.012,{c:'#d9c08a',n:4});b.bar([[-.19,-.15,0],[0,-.07,0],[.19,-.15,0]],.018,{c:'#a8703f',n:4,smooth:false})
  if(cut===0){
@@ -52,12 +52,12 @@ export function costume(b,L,cut,n){
  }
 }
 const hat=(b,x,y,z,k,c,t)=>{if(k===0){b.lathe([[.2,0],[.2,.025],[.11,.04],[.12,.2],[.001,.21]],x,y,z,{c,n:10});b.ring(.115,.02,x,y+.06,z,{c:t,rx:PI/2,n:10,m:4})}else if(k===1){b.lathe([[.17,0],[.15,.05],[.03,.36],[.001,.4]],x,y,z,{c,n:9,rz:.12});b.ball(.045,x-.04,y+.4,z,{c:t,detail:0})}else if(k===2){b.lathe([[.15,0],[.17,.08],[.12,.17],[.001,.2]],x,y,z,{c,n:9});for(let i=0;i<5;i++)b.slab([[-.03,0],[.03,0],[0,.18]],.03,x+(i-2)*.055,y+.15,z,{c:t,rz:(2-i)*.25})}else{b.ball(.15,x,y+.1,z,{c,detail:1,s:[1.15,.9,1.1]});for(const s of[-1,1])b.ball(.09,x+s*.14,y+.05,z,{c:t,detail:0})}}
-export function wardrobe({level='1',y=0}){
+export function buildCostumeRails({level='1',y=0}){
  fit('wardrobe|rails',b=>{RAILS.forEach(([z,keys],r)=>{
    b.cyl(.032,6.9,-49.9,1.86,z,{c:'#e2b45c',rz:PI/2,n:8});for(const x of[-53.3,-49.9,-46.5]){b.cyl(.036,1.86,x,.93,z,{c:['#a8742f','#e2b45c'],n:8});b.box(.7,.05,.09,x,.05,z,{c:'#a8742f',ry:PI/2})}
    b.box(6.6,.05,.4,-49.9,.12,z,{c:[ '#6b3f5c','#8d5577']})
    keys.forEach((k,i)=>{const L=LANDS[k],x0=-53.15+i*1.66
-     for(let j=0;j<2;j++)b.at(x0+.3+j*.74,1.84,z,(j-.5)*.24+(r%2?PI:0)+.28,()=>costume(b,L,(j+i+r)%3,i+j))
+     for(let j=0;j<2;j++)b.at(x0+.3+j*.74,1.84,z,(j-.5)*.24+(r%2?PI:0)+.28,()=>buildCostume(b,L,(j+i+r)%3,i+j))
      // the land's own sign stands on the rail; shoe boxes or boots below
      b.at(x0+.78,2.16,z,0,()=>{b.box(.05,.3,.04,0,-.16,0,{c:L.metal[1]});for(const f of[0,PI])b.at(0,.08,f?.03:-.03,f,()=>{b.cyl(.25,.05,0,0,0,{c:L.metal[0],rx:PI/2,n:16});b.cyl(.215,.06,0,0,0,{c:L.wall[0],rx:PI/2,n:12});if(!f===!(r%2))b.at(0,0,-.03,0,()=>crest(b,k,0,-.03,0,.72))})})
      for(let j=0;j<2;j++)if((i+j+r)%3){b.box(.36,.17,.28,x0+.3+j*.74,.235,z,{c:j%2?L.wall[1]:L.seat[0]});b.box(.37,.04,.29,x0+.3+j*.74,.32,z,{c:L.metal[0]})}else for(const s of[-1,1]){b.box(.09,.2,.1,x0+.3+j*.74+s*.08,.26,z+.03,{c:L.wall[0]});b.box(.1,.08,.2,x0+.3+j*.74+s*.08,.19,z-.03,{c:L.metal[1]})}
@@ -84,7 +84,7 @@ export function wardrobe({level='1',y=0}){
    b.box(W,.1,.24,0,2.62,-.05,{c:'#77818e'});for(const [k,c] of[ORANGE,'#7ef3ff',POP,'#86c95d'].entries())b.cyl(.026,W,0,2.69,-.13+k*.055,{c,rz:PI/2,n:5});for(const u of[-2.6,0,2.6])b.box(.06,.4,.06,u,2.46,0,{c:INK})
    // cork board with the running order, coats on hooks, folded stage maps in a pocket
    b.box(1.14,1.0,.04,-1.9,1.35,-.03,{c:'#b98a5a'});for(let k=0;k<9;k++)b.box(.26,.2+.05*(k%2),.012,-2.28+.36*(k%3),1.66-.3*(k/3|0),-.06,{c:['#fff4da','#ffd54a','#9fe8e0','#ffb0c4'][k%4],rz:(k%3-1)*.06});for(let k=0;k<9;k++)b.ball(.02,-2.28+.36*(k%3),1.75-.3*(k/3|0),-.075,{c:'#ff5f6e',gem:1})
-   b.box(2.35,.1,.04,.55,1.92,-.03,{c:'#e0a868'});[['star',0],['paper',2],['orchard',0],['midway',1]].forEach(([k,c],i)=>{b.bar([[-.3+i*.56,1.92,-.05],[-.3+i*.56,1.94,-.16]],.018,{c:'#e2b45c',n:4});b.at(-.3+i*.56,1.9,-.17,(i-1.5)*.1,()=>costume(b,LANDS[k],c,i))})
+   b.box(2.35,.1,.04,.55,1.92,-.03,{c:'#e0a868'});[['star',0],['paper',2],['orchard',0],['midway',1]].forEach(([k,c],i)=>{b.bar([[-.3+i*.56,1.92,-.05],[-.3+i*.56,1.94,-.16]],.018,{c:'#e2b45c',n:4});b.at(-.3+i*.56,1.9,-.17,(i-1.5)*.1,()=>buildCostume(b,LANDS[k],c,i))})
    b.box(1.05,.5,.16,2.52,.95,-.06,{c:['#1f6a6f','#4cb6b0'],bevel:.03});for(let k=0;k<5;k++)b.cyl(.04,.6,2.16+k*.18,1.24,-.06,{c:['#fff4da','#ffd9a0'][k%2],n:7,rz:(k-2)*.04});b.box(.96,.6,.04,2.52,1.86,-.03,{c:['#8a5b3a','#c79a66'],bevel:.01});for(let k=0;k<5;k++)b.box(.13,.2+.05*(k%2),.02,2.16+k*.18,1.88,-.06,{c:['#fff4da','#ff9ac0','#7ee0d4',POP,'#c98bff'][k],rz:.07*(k%3-1)});b.box(.8,.03,.05,2.52,2.2,-.06,{c:WARM,glow:true})
  },'crew',level,-53.03,y,39.2,-PI/2)
 }

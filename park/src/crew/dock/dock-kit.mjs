@@ -24,7 +24,7 @@ export const outline=(e,x,z,w,d,top,col,th=.1)=>{
 }
 
 // The dock's drawing helpers. Parts receive them together as one object, `e`.
-export function dockKit(){
+export function createDockKit(){
  const {put,box,pad,beam,tube,sign,group}=ctx
  const H=ANCHOR.hover
  let G

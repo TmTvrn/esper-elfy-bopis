@@ -4,7 +4,7 @@ import {cos,PI,sin,mix} from '../core/prop-kit.mjs'
 import {board} from '../style/signage.mjs'
 
 // ---- Fire pump room: the west side had no wall. Riser, a red reel, spare hose and the zone plan of the building.
-export function pumpRoom({level='0',y=0}){
+export function buildPumpRoom({level='0',y=0}){
  fit('fire|west',b=>b.at(-49.36,0,5.5,E_,()=>{
    b.box(10.9,5.3,.1,0,2.65,.06,{c:['#34414f','#5f7484']});b.box(10.9,1.1,.13,0,.55,.04,{c:[RED2,RED]});b.box(10.9,.09,.16,0,1.14,.02,{c:POP});for(const u of[-5.35,-3.1,-.85,2.35,5.35])b.box(.2,5.3,.24,u,2.65,-.02,{c:[INK,NAVY],bevel:.03})
    // sprinkler riser with branches, check valve and gauges
@@ -22,7 +22,7 @@ export function pumpRoom({level='0',y=0}){
  board({key:'zones',level,x:-49.36,y,z:5.5,ang:E_,p:{x:.75,y:2.3,w:2.7,h:1.9,z:-.08},bg:'#0f2436',px:170,draw:(g,W,H,L)=>{const C=['#ff7583','#ffd54a','#4cb6b0','#8b6fd6','#ff9a52','#86c95d'],cw=W*.2,ch=H*.2,X=i=>W*.1+i*cw,Z=j=>H*.6-j*ch;L(g,'Sprinkler zones',W/2,H*.1,H*.11,W*.9,'#fff4da','#0f2436','#0f2436');for(let i=0;i<4;i++)for(let j=0;j<3;j++){g.fillStyle=C[(i+j*2)%6];g.fillRect(X(i)+W*.006,Z(j)+H*.008,cw-W*.012,ch-H*.016);L(g,String(i*3+j+1),X(i)+cw*.5,Z(j)+ch*.52,H*.12,cw*.6,'#0f2436',C[(i+j*2)%6],C[(i+j*2)%6])}g.fillStyle='#ff2a3a';g.beginPath();g.arc(X(0)+cw*.82,Z(0)+ch*.3,H*.03,0,7);g.fill();L(g,'you are here · keep valve 4 OPEN',W/2,H*.94,H*.075,W*.9,'#ffd54a','#0f2436','#0f2436')}})
 }
 // Two proper pumps in the open middle of the pump room, where a visitor on the walk can see them working.
-export function pumpPair({level='0',y=0}){
+export function buildPumpPair({level='0',y=0}){
  fit('fire|pair',b=>{for(const [i,z] of[2.6,6.2].entries())b.at(-45.9,0,z,W_,()=>{b.chamfer(2.3,.22,1.15,0,.11,0,{c:[INK,NAVY],r:.04});for(const u of[-.9,.9])b.box(.16,.3,.9,u,.32,0,{c:INK})
    // motor with fins
    b.cyl(.4,1.0,-.5,.75,0,{c:[RED2,RED],rz:PI/2,n:14});for(let k=0;k<6;k++)b.cyl(.45,.05,-.92+k*.17,.75,0,{c:RED2,rz:PI/2,n:14});b.cyl(.3,.14,-1.08,.75,0,{c:INK,rz:PI/2,n:12});b.box(.4,.2,.3,-.5,1.2,0,{c:'#e0a040',bevel:.03})

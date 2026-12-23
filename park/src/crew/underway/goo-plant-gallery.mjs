@@ -21,7 +21,7 @@ function stand(level,tone,x,z,y,R=2.07,y0=.62,y1=2.9){
  const w=new T.Mesh(G,liquid(tone));w.name='water';w.userData.plan=true;ctx.group('water'+level).add(w)
  ring({level,y:y+y1,at:[x,z],r0:0,r1:R,speed:.35,tone,foam:.4})
 }
-export function plantGallery({level='B',y=0}){
+export function buildGooPlantGallery({level='B',y=0}){
  // origin at x -23, z 18: x runs -15..15, z back to 10
  const O=-23
  fit('pg|shell',b=>{

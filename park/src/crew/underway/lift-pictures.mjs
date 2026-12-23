@@ -18,7 +18,7 @@ const PICS={
 }
 // [picture, x, z, way the street sees it]: at the corner of each lift, out of the walking line
 const POSTS=[['suit',-59.2,30.55,PI/2],['box',-40.0,39.9,0],['box',-44.6,45.1,0],['wheel',-44.4,16.1,0],['pot',-35.0,12.55,PI/2],['wave',-31.3,12.55,PI/2],['sun',35.5,12.4,PI/2],['gem',-13.95,47.6,PI/2],['rail',16.2,47.6,PI/2],['leaf',4.35,77.8,0],['dock',-52.2,55.8,PI/2],['dock',-44.1,55.8,PI/2]]
-export function liftPictures({level='B',y=0}){
+export function buildLiftPictures({level='B',y=0}){
  for(const [k,x,z,a] of POSTS){const [c,draw]=PICS[k]
    fit('lp|'+k,b=>{b.lathe([[.17,0],[.13,.08],[.055,.14],[.05,2.0]],0,0,0,{c:[INK,NAVY],n:8});b.box(.13,.1,.13,0,.62,0,{c:AMBER});b.box(.13,.1,.13,0,.82,0,{c:INK})
      b.cyl(.8,.12,0,2.82,0,{c:[INK,NAVY],rx:PI/2,n:16});b.ring(.79,.055,0,2.82,0,{c:AMBER,n:16,m:3});b.cyl(.7,.15,0,2.82,0,{c:[mix(c,INK,.35),c],rx:PI/2,n:16});b.ring(.71,.022,0,2.82,-.08,{c:WARM,glow:true,n:16,m:3});b.ring(.71,.022,0,2.82,.08,{c:WARM,glow:true,n:16,m:3})
@@ -26,7 +26,7 @@ export function liftPictures({level='B',y=0}){
 }
 const rnd=n=>{const s=sin(n*91.7+17.3)*4758.5453;return s-Math.floor(s)}
 // Three root knots: a burst in the vault, thick limbs along the ribs, thin ends with seed lamps that hang clear of heads.
-export function rootsBelow({level='B',y=0}){
+export function buildRootsBelow({level='B',y=0}){
  for(const [n,[x,z]] of[[14.6,13.9],[24.6,13.4]].entries())fit('roots|'+n,b=>{const H=3.86,BARK=['#6b4a3a','#8f6449'],TIP='#d9a066'
    b.slab(Array.from({length:11},(_,i)=>{const r=1.1+.45*rnd(i+n*9);return[r*cos(i*tau/11),r*.8*sin(i*tau/11)]}),.1,0,H-.03,0,{c:'#241a26',rx:PI/2})
    for(let i=0;i<9;i++){const a=i*tau/9+rnd(i+n)*.5,r=1.15+.3*rnd(i);b.ball(.2+.1*rnd(i+3),r*cos(a),H-.04,r*.8*sin(a),{c:['#7a6a72','#94828a'][i%2],detail:0,s:[1,.5,1]})}

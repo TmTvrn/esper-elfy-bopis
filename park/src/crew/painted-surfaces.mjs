@@ -17,7 +17,7 @@ function bumpers(){
    s.sheet((u,v)=>[(u-.5)*W,Y0+v*H,-.008-deep(u)],{nu:14,nv:6,U:.5,V:1.5,u0:.225,v0:.28,shade:(u,v)=>(1.35+.75*v)*(.55+.45*deep(u)/D)}))})
 }
 /** Woven waves on three rails of the shower passage (crewfit.mjs draws rail, stalls and rings): A half drawn, the third stall closed, the last one gathered. */
-export function curtains({level='1',y=0}){
+export function buildCurtains({level='1',y=0}){
  const Y=y-.05,top=Y+2.045,L=[[-49.88,-48.88,Y+.18,6,.045,1.3],[-45.82,-44.23,Y+.24,9,.042,2.0],[-42.86,-42.5,Y+.24,4,.065,1.1]],zc=27.48
  const f=([x0,x1,foot,n,a],u,v,k=1)=>{const loose=.75+.25*(1-v),w=u*n*2*PI;return[x0+(x1-x0)*u+.012*sin(w*2)*k,foot+(top-foot)*v-.02*Math.pow(Math.abs(sin(u*n*PI)),2)*Math.pow(v,8),zc+a*loose*sin(w)+a*.35*(1-v)*sin(w*.37+1)]}
  fit('skin|rings',b=>{for(const c of L){const [x0,x1,,n]=c
@@ -68,4 +68,4 @@ function ventLid(){
  fit('skin|vent',b=>b.at(x,y,z,0,()=>{for(const s of[-1,1])b.bar(Array.from({length:13},(_,i)=>p(PI-t0-(PI-2*t0)*i/12,.012,s*W/2)),.014,{c:YEL,n:5,smooth:false});for(const t of[t0,PI-t0])b.bar([p(t,.012,-W/2-.01),p(t,.012,W/2+.01)],.014,{c:YEL,n:5,smooth:false});for(const s of[-1,1])for(const t of[t0+.0,PI-t0])b.ball(.02,...p(t,.016,s*W/2),{c:STEEL,gem:1})}),'crew','0',0,0,0,0,false)
  return skin('06-08',{name:'SweepVolt caddy, vent panel',level:'0',x,y,z},s=>s.sheet((u,v)=>p(PI-t0-(PI-2*t0)*u,.012,(v-.5)*W),{nu:16,U:1.75,V:.75,u0:.365,v0:.385,shade:u=>1.5+.7*sin(PI*u)}))
 }
-export function crewSkins(){for(const f of[bumpers,briefingCork,counterDoors,liftArch,ventLid])f()}
+export function buildPaintedSurfaces(){for(const f of[bumpers,briefingCork,counterDoors,liftArch,ventLid])f()}
