@@ -56,6 +56,16 @@ export default async function wholeDay(player, {day = 0, stunts = true}) {
   console.log('buttons', JSON.stringify(await player.buttons()))
   console.log('summary', JSON.stringify(await player.ev(() => study.work.shift?.summary())))
   console.log('stats', JSON.stringify(await player.stats()))
+  await player.mem('end of the day')
+  // tomorrow, from the result's own button
+  await player.press('^Clock in tomorrow|^On to the next')
+  await player.wait(1)
+  await player.hold()
+  await player.advance({seconds: 2})
+  await player.press('^Clock in')
+  await player.advance({seconds: 40})
+  await player.mem('second day, 40 s in')
+  await player.shot('second-day')
 }
 
 /** What a player does that the bot never does: the cuff, the ping, the pause, a drift, a crash. */

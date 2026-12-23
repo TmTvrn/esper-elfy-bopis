@@ -215,6 +215,14 @@ export async function playerFor(page, {out, skill = 'ordinary'}) {
       })
       await page.waitForTimeout(2500)
     },
+    /** Script heap, what the renderer holds and the size of the page, in one line under `label`. */
+    async mem(label) {
+      const m = await ev(() => {
+        const {geometries, textures} = study.renderer.info.memory
+        return {heapMB: Math.round(performance.memory.usedJSHeapSize / 1e6), geometries, textures}
+      })
+      console.log('MEMORY', label, JSON.stringify(m), memory())
+    },
     report(extra = {}) {
       writeFileSync(join(out, 'report.json'), JSON.stringify({errors, shots, ...extra}, null, 1))
     },

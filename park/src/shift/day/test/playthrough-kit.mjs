@@ -8,6 +8,7 @@ export async function fromMenu(player, weekday = 0, {pictures = true} = {}) {
     save.week = {...save.week, day: d}
   }, weekday)
   await player.menu()
+  await player.mem('park, before this day')
   if (pictures) await player.shot('menu', 3)
   await player.press('^The week')
   if (pictures) await player.shot('week')
@@ -18,6 +19,7 @@ export async function fromMenu(player, weekday = 0, {pictures = true} = {}) {
   if (pictures) await player.shot('clockin', 4)
   await player.press('^Clock in')
   await player.wait(0.5)
+  await player.mem('after clock-in')
 }
 
 /** Puts the player somewhere, standing still, looking `yaw`. */
