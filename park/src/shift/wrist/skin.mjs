@@ -1,6 +1,6 @@
 // The glass itself. dress(element) lays a drawn pane behind the element's content and keeps it the element's size.
 // Nothing here blurs what is behind it: over a moving scene that costs too much. Depth, inner light and rim are painted.
-import {ring, smooth, SHAPES} from './shapes.mjs'
+import {corners, ring, smooth, SHAPES} from './shapes.mjs'
 import {everyFrame, calm, Spring} from './motion.mjs'
 
 const NS = 'http://www.w3.org/2000/svg'
@@ -115,16 +115,16 @@ export const skinOf = el => skins.get(el)
 function light(w, h, shape) {
   const least = Math.min(w, h),
     S = SHAPES[shape] || shape,
-    corner = v => Math.min(least * 0.5, v > 2 ? v : v * least),
-    l = corner(S.r[0]),
-    r = corner(S.r[1]),
+    [l, r] = corners(S, least).map(v => Math.min(least * 0.5, v)),
     g = Math.min(5, least * 0.07), // the gap between edge and reflection
     deep = Math.min(least * 0.4, 30),
     x0 = l * 0.42 + g,
     x1 = w - r * 0.5 - g
   const gleam = `M${x0} ${g + l * 0.24}C${l * 0.7 + g} ${g + 1} ${l + g} ${g} ${l + w * 0.12} ${g}L${w - r - g} ${g}C${w - r * 0.7} ${g} ${x1} ${g + r * 0.1} ${x1} ${g + r * 0.26}C${w * 0.8} ${deep * 0.62} ${w * 0.45} ${deep * 0.55} ${l * 0.8 + g} ${deep * 0.95}C${x0 + l * 0.1} ${deep} ${x0 - 2} ${deep * 0.8} ${x0} ${g + l * 0.24}Z`
-  const y = h - Math.min(13, least * 0.17),
-    a = Math.min(3.5, least * 0.04)
+  // The ripple keeps in the empty strip under the last line. Low glass and round buttons have no such strip.
+  if (h < 48 || (h < 160 && w < h * 1.5)) return [gleam, '']
+  const y = h - Math.min(S.bow ?? 0, least * 0.08) - Math.max(2.5, Math.min(5, least * 0.02)),
+    a = Math.min(2.4, least * 0.018)
   let c = `M${w * 0.16} ${y}`
   const n = Math.max(2, Math.round((w * 0.62) / 46)),
     step = (w * 0.62) / n
