@@ -96,7 +96,7 @@ Anything in the way can be hit, and **anyone**. Guests, crew, the manager. It is
 | Hit a display | Each kind fails in its own way: pyramids burst, balls roll away, balloons float off, signs swing and drop |
 | Hit a wall | The cart crumples where it was hit. A bent wheel pulls to one side and squeaks. A crushed corner holds less. Swap it at the cart bay, if you have the time |
 
-The mess stays until crew clear it. It is in the way, and it is on your bill. Bills come out of Friday's spree: one second for every 60.
+The mess stays until crew clear it. It is in the way, and it is on your bill. Bills come out of Friday's spree: one second for every 120. A good week earns about 50 seconds.
 
 ## Being good at it, being bad at it
 

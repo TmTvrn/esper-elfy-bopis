@@ -57,8 +57,8 @@ export const PLAN = {
     lateBack: -1,
   },
   lateBack: {every: 12, most: 6},
-  // Seconds of Friday's spree.
-  pay: {order: 1, perUnit: 0.25, flash: 2, perfect: 0.5, goodDay: 6, billPerSecond: 60},
+  // Seconds of Friday's spree, on top of its 90: a good week earns about 50.
+  pay: {order: 0.4, perUnit: 0.1, flash: 1, perfect: 0.2, goodDay: 2.5, billPerSecond: 120},
   writeUp: {under: 50, over: 80, last: 4},
   closing: {overtime: 55},
 }
