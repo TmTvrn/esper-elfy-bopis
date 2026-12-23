@@ -59,7 +59,7 @@ The plan and its checks need Python 3 with numpy, scipy and shapely; the picture
 
 The [design guide](../docs/plans/park/theme-park-visual-design.md) leads. [Environment art and day/night lighting](../docs/plans/park/environment-art.md) comes next.
 
-Handy in the address bar: `?still` stops all motion, `?near=x,z,r` draws only what stands near a spot, `?eye=1.05` walks at seated height, `?shift=bot&seed=3` plays a shift by itself, `?guest` hides what is only for design review: map jumps, the list of views, cutaways and studio looks.
+Handy in the address bar: `?still` stops all motion, `?near=x,z,r` draws only what stands near a spot, `?eye=1.05` walks at seated height, `?shift=bot&seed=3` plays a shift by itself, `?day=friday` opens the week of [a day at work](docs/game-day.md) on that day, `?guest` hides what is only for design review: map jumps, the list of views, cutaways and studio looks.
 
 ## Open for Steven
 
