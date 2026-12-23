@@ -14,10 +14,10 @@ export const CSS = `
 .cl-stat{flex:1;border-radius:16px;background:rgba(124,92,201,.16);padding:6px 2px}
 .cl-stat b{display:block;font-size:24px}
 .cl-stat span{font-size:13px}
-.cl-sub{font-size:13px;opacity:.75;margin:2px 0 8px}
+.dew .cl-office .cl-sub{font-size:13px;opacity:.75;margin:2px 0 8px}
 .cl-excuses{display:flex;flex-direction:column;gap:7px;margin:8px 0}
 .cl-excuses .dw-button{justify-content:flex-start;text-align:left;white-space:normal;font-size:15px;line-height:1.3;padding:10px 16px;font-family:system-ui;width:100%}
-.cl-quote{font-style:italic;font-size:17px;margin:8px 0}
+.dew .cl-office .cl-quote{font-style:italic;font-size:17px;margin:8px 0}
 .cl-stamp{display:inline-block;font:900 26px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#d0245c;border:4px solid #d0245c;border-radius:10px;padding:2px 14px;rotate:-9deg;margin:6px 0 10px;animation:cl-stamp .3s cubic-bezier(.5,0,.3,1.6) both}
 @keyframes cl-stamp{from{scale:2.6;opacity:0}}
 .cl-change b.up{color:#d0245c}.cl-change b.down{color:#127a55}
