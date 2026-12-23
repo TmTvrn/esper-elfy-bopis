@@ -1,7 +1,7 @@
 // Drifting Terrace: three stepped stone terraces with steps, niches and pools under them, and the painted-mesh helpers the planting uses.
 import {cos,sin,tau} from '../../core/scene-context.mjs'
 import * as T from 'three'
-import {C,FY,QY,QZ,PI,AMBER} from './terrace-palette.mjs'
+import {FY,QY,QZ,PI,AMBER} from './terrace-palette.mjs'
 import {randomAt} from '../../core/random.mjs'
 
 export function buildTerraceStonework({group,box,put}){

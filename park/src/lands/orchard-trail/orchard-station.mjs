@@ -1,7 +1,7 @@
 // The Orchard station in the Attic: the six-door train (its cars stay hollow) and gantries dressed as an orchard.
 // Coordinates: x, height, north (plan metres). Holds the painted-mesh helpers the station parts share.
 import * as T from 'three'
-import {ctx,cos,sin,tau} from '../../core/scene-context.mjs'
+import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {addScaled,cross} from '../../core/points.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
 import {decorateStation} from './station-decorations.mjs'
