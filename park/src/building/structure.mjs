@@ -127,7 +127,7 @@ export function structure(){
    if(k==='lift'||k==='stair'){
       pad(b,y,h,k==='stair'?'#416d75':c)
       for(let j=0;j<3;j++)pad([x-.04,z-.04,w+.08,d+.08],y+.3+j*1.37,.09,f,true)
-      // South cores sign their north face so the floor, not the facade glass, can read them (flow seat).
+      // South cores sign their north face so the floor, not the facade glass, can read them.
       if(k==='stair'&&z+d/2<20)sign(tag,x+w/2,y+2.3,z+d+.07,Math.min(3,w),.69,undefined,Math.PI)
       else sign(tag,x+w/2,y+2.3,z-.07,Math.min(3,w),.69)
       if(k==='lift'){

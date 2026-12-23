@@ -124,7 +124,7 @@ export function skyline(){
    for(let j=0;j<4;j++){const P=k=>{const t=k*Math.PI/8;return [12.05*cos(t)*cos(a),R+1.6+4.85*sin(t),28+12.05*cos(t)*sin(a)]};beam(P(j),P(j+1),.11,C[6])}}
   for(const t of [.02,Math.PI/8,Math.PI/4])for(let i=0;i<16;i++){const P=k=>[12.1*cos(t)*cos(tau*k/16),R+1.6+4.86*sin(t),28+12.1*cos(t)*sin(tau*k/16)];beam(P(i),P(i+1),.13,C[6])}}
  put('post',0,R+6.7,28,2,1.6,2,C[3]);put('spire',0,R+8.3,28,2.4,1.7,2.4,C[1])
- // Five seed pods stay dark; only the sixth berth is lit (story seat).
+ // Five seed pods stay dark; only the sixth berth is lit.
  for(let i=0;i<6;i++){const a=tau*i/6,lit=i==5;put('seed',3*cos(a),R+6.3,28+3*sin(a),.9,.8,.9,lit?C[6]:C[7],0,0,0,lit)}
  // The skylight becomes a pitched glass lantern: a lit landmark from outside and a bright volume inside.
  {const g=new T.Mesh(prism([[-.5,0],[.5,0],[0,1]]),new T.MeshBasicMaterial({color:'#c7fff3',transparent:true,opacity:.28,depthWrite:false,side:T.DoubleSide}))

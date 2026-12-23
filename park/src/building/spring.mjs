@@ -40,7 +40,6 @@ function basin(){
  for(const d of [48,132]){const a=rad(d);fall({...W,from:at(a,6.98,3.2),to:at(a,6.5,.82),w:1.2,speed:3})}
 }
 
- // park/moves-small.mjs rocks these in the air
 
 export function hub(){
  const was=ctx.plan;ctx.plan=true
