@@ -203,7 +203,7 @@ define('songstone',b=>{
  point(b,0,.52,0,.78,.15,['#157a8c','#eafffa'],{glow:true});for(let i=0;i<5;i++){const a=i*tau/5;point(b,.15*cos(a),.52,.15*sin(a),.26+.1*(i%2),.06,['#5a2aa6','#e6ccff'],{rz:-.22*cos(a),rx:.22*sin(a)});b.bar([[.21*cos(a+.6),.54,.21*sin(a+.6)],[.24*cos(a+.6),.68,.24*sin(a+.6)],[.17*cos(a+.6),.8,.17*sin(a+.6)]],.016,{c:BR,n:4,seg:4})}
 })
 
-export function geode(){
+export function buildGeodeGate(){
  const c=cutter();crystals(c);faces(c);const m=c.mesh(crystalMaterial(),'Gate · crystal');ctx.group('Site').add(m)
  hero('Gate · rind','Site',b=>{rock(b);flanks(b);ends(b)});hero('Gate · brass','Site',brass);hero('Gate · vines','Site',vines);hero('Gate · crossing','Site',floor)
  mover('Gate · seed','Site',SEED,seed,(o,t)=>{o.rotation.y=.2+t*.1})
@@ -211,3 +211,4 @@ export function geode(){
  for(const s of [-1,1]){place('shrub_a','0',s*10.6,-.02,-9.75,s,.8);place('tuft','0',s*9.75,-.02,-9.55,2+s,1.1);place('shrub_c','0',s*12.3,-.02,-10.1,s*2,.7);place('tuft','0',s*11.6,-.02,-9.6,s*3,1.3)}
  for(const [n,x,z,s] of [['shrub_b',-4.6,-10.9,.7],['tuft',-2.2,-10.4,1],['shrub_a',1.8,-11,.6],['tuft',3.6,-10.1,1.1],['shrub_b',5.3,-11.1,.75],['tuft',-6.2,-10.2,1]]){const a=Math.acos(clamp(x/9.3,-1,1));place(n,'0',x,rind(.6,a)[1]-.18,z,x*2,s)}
 }
+export {buildGeodeGate as geode} // forward

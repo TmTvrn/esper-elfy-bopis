@@ -4,7 +4,7 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {onWay} from './garden-paths.mjs'
 import {define,place,PI,sin,cos} from '../core/prop-kit.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {lawn} from './shore.mjs'
 import {totems} from './hour-show.mjs'
 import {randomAt2} from '../core/random.mjs'
@@ -50,7 +50,7 @@ function comet(){
  m.position.set((X0+X1)/2,.004,-(Z0+Z1)/2);m.name='Comet paint';m.userData.plan=m.userData.settled=true;ctx.group('Site').add(m)
 }
 
-export function carpark(){
+export function buildCarPark(){
  const {box,beam,put,group}=ctx
  group('Site')
  const slab=(x0,x1,z0,z1,y0,y1,c,lit=false)=>box((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,x1-x0,y1-y0,z1-z0,c,0,0,0,lit)
@@ -118,3 +118,4 @@ export function carpark(){
  for(let x=-146,i=0;x<-64;x+=13,i++)for(const [z,d] of [[-31.6,0],[-18.2,4.5]]){const px=x+d,y=Math.max(0,lawn(px,z))
   place(i%2?'otree_e':'otree_c','out',px,y-.05,z,i*1.7+d,.55+randomAt2(px,z)*.25);place('tuft','out',px+.9,y,z+.5,i,1.6)}
 }
+export {buildCarPark as carpark} // forward

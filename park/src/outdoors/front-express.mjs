@@ -4,7 +4,7 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {SPECIES} from '../people/travellers.mjs'
 
-export function skyCoach(){
+export function buildFrontExpress(){
  const {D,group}=ctx,front=group('Facade'),P=[],C=[],colors=new Map()
  const berry='#4a214a',ink='#241432',gilt='#ed8b32',sun='#ffd770',lit='#fff2b0',bronze='#97364a',teal='#17dcca'
  function vertex(v,c){
@@ -449,3 +449,4 @@ export function skyCoach(){
  obj.userData.train={cars,joins,railY}
  front.add(obj)
 }
+export {buildFrontExpress as skyCoach} // forward

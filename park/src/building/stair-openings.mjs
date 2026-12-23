@@ -60,7 +60,7 @@ function acrobat(b,H,s,k){const [a,d,trim]=[['#5cbf6a','#ffb0d0','#a3c088'],['#f
  })
 }
 const star=(b,r,x,y,z)=>b.slab(Array.from({length:10},(_,i)=>{const a=PI/2+i*PI/5,q=i%2?r*.45:r;return [q*cos(a),q*sin(a)]}),.03,x,y,z,{c:'#fff2c0'})
-export function stairChain(){const H=(ctx.P?.parts||[]).find(q=>q.kind==='opening');if(!H)return
+export function buildStairOpenings(){const H=(ctx.P?.parts||[]).find(q=>q.kind==='opening');if(!H)return
  const h=H.b,x=h[0]+h[2]/2,z=h[1]+h[3]/2,TOP=19.3
  hero('Stair openings · Loop','props1',b=>{rim(b,h,6.08,5.6,'midway','star');railing(b,h,6.08,'midway')})
  hero('Stair openings · Attic','props2',b=>{rim(b,h,12.08,11.62,'orchard','midway');railing(b,h,12.08,'orchard')})
@@ -71,3 +71,4 @@ export function stairChain(){const H=(ctx.P?.parts||[]).find(q=>q.kind==='openin
   G.forEach(([Y,s],k)=>b.at(0,Y,0,k%2?.25:-.2,()=>acrobat(b,0,s,k),s))
  },(o,t)=>{o.rotation.set(.007*sin(t*.55),-PI/2+.75*sin(t*.12),.008*sin(t*.43+1),'YXZ')})
 }
+export {buildStairOpenings as stairChain} // forward

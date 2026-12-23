@@ -3,7 +3,7 @@ import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,lit,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {lawn} from './shore.mjs'
 
 const G=OUT.gold,PLUM='#432a66',ICE='#8ff6fa',flat={rx:PI/2}
@@ -70,4 +70,5 @@ function reeds(){
     if(wet)b.ring(1.05,.05,0,.05,0,{...flat,n:16,m:3,c:'#ffffff'})})}
  },true)
 }
-export function line(){girder();reeds();piers()}
+export function buildNightCircuitBeam(){girder();reeds();piers()}
+export {buildNightCircuitBeam as line} // forward

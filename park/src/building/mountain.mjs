@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
 import {solid,place,geometry,mix,clamp,PI,tau,sin,cos} from '../core/prop-kit.mjs'
-import {OUT} from '../outdoors/landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {ribbon} from '../render/water.mjs'
 import {ledges,BEHIND_DOCK,FAR} from './mountain-ledges.mjs'
 
@@ -206,7 +206,7 @@ function sods(){
  m.mesh('Mountain · crew roofs')
 }
 export let rockTop
-export function mountain(){
+export function buildMountain(){
  const xs=lines(-92,98,2.3,[-58,-40.3,-20.3,-8.6,8.6,40.3,45]),zs=lines(-6,134,2.3,[-2.6,0,11.5,55.4,82.2,85,86.7])
  const fixedX=new Set([-58,-40.3,-20.3,40.3,45]),fixedZ=new Set([-2.6,0,11.5,55.4,82.2,85,86.7])
  const V=xs.map((x,i)=>zs.map((z,j)=>{
@@ -306,3 +306,4 @@ function dress(cells,xs,zs){
  }
  for(const [n,x,z,a,s] of [['crag_l_b',-36,85.6,PI,1],['crag_l_a',-23,85.4,PI,.9]])P(n,x,-.3,z,a,s)
 }
+export {buildMountain as mountain} // forward

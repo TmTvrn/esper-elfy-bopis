@@ -4,7 +4,7 @@
 import {define,place,PI,sin,cos,mix} from '../core/prop-kit.mjs'
 import {hero} from '../core/hero-models.mjs'
 import {crowd} from '../people/travellers.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {board} from '../style/signage.mjs'
 
 const FACE=-2.6, SILL=17.95, DECK=20.15, BACK='#2a1a47', WOOD='#c9885a', RAIL='#35215a', GILT='#f0bd55'
@@ -55,7 +55,7 @@ function ledge(b){
  for(let x=X0+3.4;x<X1;x+=6.2){b.cyl(.035,1.5,x,DECK+.75,FACE-.1,{c:RAIL,n:5});b.ball(.12,x,DECK+1.55,FACE-.14,{c:'#ffdf9a',glow:true,detail:0})}
 }
 
-export function shelfwalk(){
+export function buildCliffRooms(){
  rooms()
  hero('Cliff walk','Site',ledge,false)
  hero('Cliff walk · steps','Site',steps,false)
@@ -92,3 +92,4 @@ function steps(b){
  b.bar([[-36.58,DECK+.12,-2.75],[-36.53,DECK+.34,-2.8]],.018,{c:'#86c95d',n:4,seg:1,smooth:false});b.ball(.055,-36.53,DECK+.37,-2.8,{c:'#86c95d',detail:1});b.ball(.022,-36.53,DECK+.38,-2.85,{c:'#160d28',detail:0})
 
 }
+export {buildCliffRooms as shelfwalk} // forward

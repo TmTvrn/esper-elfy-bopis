@@ -5,7 +5,7 @@ import {ctx} from '../core/scene-context.mjs'
 import {solid,place,define,mix,clamp,tau,sin,cos} from '../core/prop-kit.mjs'
 import {pool,ribbon,fall,between} from '../render/water.mjs'
 import {hero} from '../core/hero-models.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {rockTop} from '../building/mountain.mjs'
 import {onWay} from './garden-paths.mjs'
 import {insidePolygon} from '../core/polygon.mjs'
@@ -142,7 +142,7 @@ function meadow(){
   if((i+j)%2){tri(q[0],q[1],q[2],k);tri(q[0],q[2],q[3],k+.5)}else{tri(q[0],q[1],q[3],k);tri(q[1],q[2],q[3],k+.5)}
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals()
- const m=new T.Mesh(g,solid);m.name='Meadow';m.userData.settled=m.userData.plan=true;ctx.group('Site').add(m);shore.tris=pos.length/9
+ const m=new T.Mesh(g,solid);m.name='Meadow';m.userData.settled=m.userData.plan=true;ctx.group('Site').add(m);buildShore.tris=pos.length/9
 }
 
 // ---------- the water ----------
@@ -200,8 +200,6 @@ function stones(){
  })
 }
 
-// ---------- growing things ----------
-const LEAF=['#3f9b73','#6cc07a','#a9d66a','#2f8a86']
 define('meadowgrass',b=>{for(let i=0;i<7;i++){const a=i*2.4,r=.12+(i%4)*.13,h=.34+(i%3)*.16,x=cos(a)*r,z=sin(a)*r,t=a*1.7,w=.05
  b.tri([x-cos(t)*w,0,z-sin(t)*w],[x+cos(t)*w,0,z+sin(t)*w],[x+cos(a)*.2,h,z+sin(a)*.2],{c:['#4f9f62','#b4dc72']});b.tri([x+cos(t)*w,0,z+sin(t)*w],[x-cos(t)*w,0,z-sin(t)*w],[x+cos(a)*.2,h,z+sin(a)*.2],{c:['#4f9f62','#b4dc72']})}},{ground:false})
 // A drift of star flowers. The tint colours the petals, so one model serves every bed.
@@ -255,4 +253,5 @@ function strip(){
  const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(pos,3));q.setAttribute('normal',new T.Float32BufferAttribute(nor,3));q.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
  const m=new T.Mesh(q,new T.MeshStandardMaterial({map,roughness:.86,metalness:0}));m.name='Grass-paved strip';m.userData.plan=m.userData.settled=true;ctx.group('Site').add(m)
 }
-export function shore(){meadow();water();stones();plant();strip()}
+export function buildShore(){meadow();water();stones();plant();strip()}
+export {buildShore as shore} // forward

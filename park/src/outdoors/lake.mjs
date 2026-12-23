@@ -4,7 +4,7 @@ import {place,define,mix,PI,tau,sin,cos,NORTH,SOUTH,EAST,WEST} from '../core/pro
 import {fall,ring as swirl} from '../render/water.mjs'
 import {hero,mover} from '../core/hero-models.mjs'
 import {wakeInlay} from './painted-finishes.mjs'
-import {OUT} from './landscape-kit.mjs'
+import {OUT} from '../style/outdoor-colors.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {sign} from '../style/signage.mjs'
 import {lawn,WALK} from './shore.mjs'
@@ -276,4 +276,5 @@ function landing(){
   edge(X0-.13,-36.4,X0-.13,Z1);edge(X0,Z1+.13,X1,Z1+.13);edge(X1+.13,Z0,X1+.13,-32.4);edge(X1+.13,-29,X1+.13,Z1)
  },true)
 }
-export function lake(){comforts();landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}
+export function buildLake(){comforts();landing();tideRing();greatWheel();pier();beach();lookout();picnic();edges();headland()}
+export {buildLake as lake} // forward

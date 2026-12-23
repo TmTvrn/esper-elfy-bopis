@@ -17,7 +17,7 @@ function run(step=3.3){
  return pts
 }
 
-export function railscreen(){
+export function buildYardScreen(){
  const P=run()
  hero('Rail screen · yard side','Site',b=>{
   for(let i=0;i+1<P.length;i++){
@@ -66,3 +66,4 @@ function cloth(b,w,i){
   for(let k=0;k<4;k++){const a=-hw+2*hw*k/4,c=-hw+2*hw*(k+1)/4,m=a+(c-a)*(.3+.4*randomAt2(i+shift*9,k));tri([a,y0],[c,y0],[m,y0+H*top*(.75+.45*randomAt2(k,i+dz*100))],col,dz)}
  b.cyl(.22,.02,hw*(randomAt2(i)-.5),y0+H*.82,z-.008,{c:'#ffe3a1',rx:PI/2,n:10})
 }
+export {buildYardScreen as railscreen} // forward

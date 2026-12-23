@@ -7,13 +7,13 @@ import {aroundCircle} from '../core/lists.mjs'
 const pi=Math.PI, sides=[-1,1], up=[0,1,0]
 const navy='#26183f',ink='#17112e',plum='#55284e',violet='#583687',mulberry='#7f1e5a',crimson='#c82055',rose='#df245e',peach='#ff9575'
 const brass='#ac5027',gold='#ffac35',amber='#ffc94d',sun='#fff685',cream='#fff4bc',white='#ffffff'
-const petrol='#144363',teal='#009298',aqua='#1de4dc',cerulean='#1b7fd4',ice='#4bf9ed',mint='#acffe4'
+const petrol='#144363',teal='#009298',aqua='#1de4dc',ice='#4bf9ed',mint='#acffe4'
 const sub=(p,q)=>addScaled(p,q,-1),mix=(p,q,s)=>addScaled(p,sub(q,p),s)
 const unit=p=>p.map(x=>x/(Math.hypot(...p)||1))
 
 const noise=i=>.5+.5*sin(17.61*i+cos(4.53*i))
 
-export function arrivalDock(){
+export function buildFerryLanding(){
  const site=ctx.group('Site'), people=ctx.group('peopleSite')
  const palette=new Map(),rgb=c=>{
    if(typeof c!=='string')return c
@@ -780,3 +780,4 @@ export function arrivalDock(){
  flush(people,'The first holiday · lantern exchange')
  ctx.group('Site')
 }
+export {buildFerryLanding as arrivalDock} // forward
