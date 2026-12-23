@@ -37,10 +37,10 @@ A day is about 13 minutes. Every number lives in `day/day-plan.mjs`.
 
 ## An order
 
-1. **Offered.** Orders arrive on the cuff with a promise: "ready by 10:15". You choose which to put on the cart, four at most, one per tote. More orders is more reward and a worse cart.
-2. **Pick.** Each line names a land, a shelf and a tote. Take any pack from a shelf; nothing stops you taking the wrong color. **Scanning is optional**: it takes a moment and catches a wrong pack. Skipping saves time, and the mistake comes out at the car window.
+1. **Offered.** Orders arrive on the cuff with a promise: "ready by 10:15". You choose which to put on the cart, four at most, one per tote. More orders is more reward and a worse cart. An offer waits 55 s, a flash order 24 s; then a colleague takes it, or nobody does, and either way it costs you a little.
+2. **Pick.** Each line names a land, a shelf sign (`B 3`) and a tote. E takes the pack you look at, E again puts it in the tote that is lit; 1 to 4 choose another. A tote holds 80 liters, and three big boxes ride loose on top. Nothing stops you taking the pack beside the right one, or using the wrong tote, and nothing tells you. **Scanning is optional**: it takes half a second, catches a wrong pack and lights the right tote. Skipping saves time, and the mistake comes out at the car window.
 3. **Stock is a belief.** The cuff says how many the computer *thinks* are there. Sometimes the shelf is empty: look in the next bay, in stock control, offer a swap, or leave it out.
-4. **Pack and stage** at the crew bench, by temperature. Frozen things warm up on the cart: the tote sweats, then drips, then the ice pop is soup.
+4. **Pack and stage** at the crew bench, by temperature. Frozen things last 130 s on the cart, chilled ones 230 s: the tote sweats, then drips, then the ice pop is soup.
 5. **Handoff.** The guest pulls in. A runner takes it out, if there is one free. Otherwise it is you.
 
 **Flash orders** pay double, are due in a few minutes and jump the line. Two a day, more in the rush. You may say no.
@@ -51,9 +51,10 @@ A day is about 13 minutes. Every number lives in `day/day-plan.mjs`.
 
 A guest says "on my way" (**Nearby**, about 40 s of warning), then pulls into a bay. From then a clock runs: smile at first, tapping at 60 s, leaving at 150 s.
 
-- **Runner free:** they take it. One car at a time, about 50 s for the round trip.
+- **Runner free:** they take it. One car at a time, about 40 s for the round trip. If all are out, you may ask a colleague who likes you.
 - **Runner busy or nobody on the roster:** it is yours. Leave the cart where it is (remember where), fetch the bags, bring them to the bay, come back to a cart that kept warming up.
 - **Running late:** send "five more minutes" from the cuff. It buys 45 s of patience. Three a day.
+- **The bags have codes.** You carry two. Give somebody the wrong one and most of them notice; the others find out at home.
 - **Very late orders drop off** by themselves with a complaint. A bad minute must not ruin the day.
 
 On an awful day, the win is choosing well who to disappoint.
@@ -95,13 +96,13 @@ Anything in the way can be hit, and **anyone**. Guests, crew, the manager. It is
 | Hit a display | Each kind fails in its own way: pyramids burst, balls roll away, balloons float off, signs swing and drop |
 | Hit a wall | The cart crumples where it was hit. A bent wheel pulls to one side and squeaks. A crushed corner holds less. Swap it at the cart bay, if you have the time |
 
-The mess stays until crew clear it. It is in the way, and it is on your bill.
+The mess stays until crew clear it. It is in the way, and it is on your bill. Bills come out of Friday's spree: one second for every 120. A good week earns about 50 seconds.
 
 ## Being good at it, being bad at it
 
-- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it.
-- **What the crew thinks of you** is never shown as a number. You notice: someone holds the lift, covers a car, leaves you a doughnut. Or the lift closes in your face.
-- **Write-ups:** a day under 50, or one big crash, is a write-up: verbal, written, final, then you are let go. A day over 80 takes one off. Being let go ends the week, not the game: you are rehired on Monday, and what *you* know stays with you.
+- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 75, a careful one around 90, a careless one around 25.
+- **What the crew thinks of you** is never shown as a number. You notice: someone holds the lift, covers a car, leaves you a doughnut. Or the lift closes in your face. They write to the cuff, sometimes ask a favor, and remember the answer.
+- **Write-ups:** a day under 50, or one big crash, is a write-up: verbal, written, final, then you are let go. A day over 80 takes one off. The fourth lets you go. Being let go ends the week, not the game: you are rehired on Monday, and what *you* know stays with you.
 - **Rewards:** seconds for Friday's spree, keys, tools, gifts from guests, and time in the park.
 - **Relaxed** is the same day with patient guests, the line on the floor, a ping that is always ready, and no write-ups.
 
@@ -143,13 +144,16 @@ Everything is in `src/shift/`. A day is one more kind of shift: plain rules that
 
 ## How the parts meet
 
-- **`day/parts.mjs`** lists the parts. A part is `createSomethingPart(kit)` returning any of `{name, begin(day), fixed(day, dt), frame(day, eye, dt, now), event(e, day), end(day)}`. `src/shift/index.mjs` makes them when a day starts, calls them in order and ends them. **Do not edit `index.mjs`;** ask the director for a socket if you need one.
+- **`day/parts.mjs`** lists the parts. A part is `createSomethingPart(kit)` returning any of `{name, begin(day), fixed(day, dt), frame(day, eye, dt, now), event(e, day), action(id, day), end(day)}`. `action` returns true when it has dealt with a key or button. `src/shift/index.mjs` makes them when a day starts, calls them in order and ends them. **Do not edit `index.mjs`;** ask the director for a socket if you need one.
 - **`kit`** holds what a part may use: `{scene, cam, renderer, canvas, ctx, world, goods, stage, lot, hud, head, park, layout, still, touch, feel, audio, eyeHeight, settings, parts, draw, action}`. `kit.parts.crash`, `kit.parts.wrist` and so on are the other parts, by name. They may be missing or late: write `kit.parts.crash?.shake?.(0.4)`.
 - **Things happen as events.** Rules call `day.tell(kind, data)`; every part gets it in `event(e, day)`. `e.kind` is one of the kinds in `day/kinds.mjs`. Add a kind there, with its data in the comment, when you need one.
+- **Outside a day** there are no parts. `wrist/home.mjs` shows the menu, the pause and the result. `kit.settings` is one live object for the whole visit.
+- **The end of a day.** The office is the last phase, so `day.done` comes after it. Then the result shows. A set of rules with `ownsScreen` shows its own ending.
 - **Pictures ask the rules, never the other way round.** A part changes the day only through `day.act(name, value)`, `day.hit(contact)` and the methods the day documents.
 - **The device reads `day.view()`**, a plain picture of the day described in `day/view.mjs`. The rules own its shape. Need a field? Ask the day's owner.
 - **Contacts.** The driving model reports what it touched: `{what: 'person'|'shelf'|'display'|'prop'|'wall'|'cart', id, l, x, z, nx, nz, speed, at}`. `Day.hit` decides what it costs. `crash/` decides what it looks like.
 - **Plan and scene coordinates.** Rules use park meters: x east, z north, yaw 0 looks north. Three.js uses z south: `scene z = -z`.
+- **What a hand can do** is one list: the top of `day/day.mjs`. The bot in `day/bot.mjs` plays through it with a person's inputs and a set skill, which is how the numbers are balanced.
 - **Same seed, same day.** Rules use `this.rng`, never `Math.random`. Physics is picture only: a day played without it ends the same.
 
 ## Budget
