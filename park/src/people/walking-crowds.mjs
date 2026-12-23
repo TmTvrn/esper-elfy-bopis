@@ -9,7 +9,10 @@ import {ctx} from '../core/scene-context.mjs'
 import {geometry,define,place,PI,sin,cos,clamp} from '../core/prop-kit.mjs'
 import {every} from '../core/clock.mjs'
 import {passing} from '../motion/lantern-march.mjs'
-import {TINTS,STRIDE,walkerMaterial,rand,dresser,crowd,group} from './travellers.mjs'
+import {dresser,crowd,group} from './travellers.mjs'
+import {TINTS,STRIDE} from './traveller-figures.mjs'
+import {walkerMaterial} from './person-shaders.mjs'
+import {seededRandom} from '../core/random.mjs'
 
 const DT=1/30,STEP=.1,MAXSTEPS=5400
 const sims=[],pools=new Map(),holds=new Map()
@@ -119,7 +122,7 @@ const CARRY=['finn','frill','trine'],PUSH=['shell','pod','plume'],LOOKERS=['finn
 // path: [[x,z],...] centre line of the street. width: metres between the two streams' centres, roughly.
 export function walkers({level='0',y=0,path,closed=true,n=20,seed=1,width=1.2,crew=false,speed=.95,live=true}){
  level=String(level)
- const rnd=rand(seed),dress=dresser(rnd),d=Math.max(.72,width/2+.12),L=lanes(path,closed,d)
+ const rnd=seededRandom(seed),dress=dresser(rnd),d=Math.max(.72,width/2+.12),L=lanes(path,closed,d)
  const sim={level,y,lanes:L,t:0,prevT:0,steps:0,groups:[],people:[],speed,frozen:!live,asked:n}
  const person=(G,lat,back,child,mode,sp,tint)=>{
    const s=mode==='push'?1:.96+rnd()*.06,m={lat,back,child,mode,s,phase:rnd(),prevPhase:0}
@@ -139,7 +142,7 @@ export function walkers({level='0',y=0,path,closed=true,n=20,seed=1,width=1.2,cr
  let left=n
  while(left>0){
    const r=rnd(),kind=left>=3&&r<(crew?0:.14)?'family':left>=2&&r<(crew?.3:.46)?'pair':'single'
-   const G={members:[],kind,pref:speed*(.86+rnd()*.24),v:0,s:0,prev:0,turn:0,prevTurn:0,head:0,prevHead:0,amp:1,prevAmp:1,side:0,prevSide:0,stopped:false,rnd:rand(seed*977+sim.groups.length+1)}
+   const G={members:[],kind,pref:speed*(.86+rnd()*.24),v:0,s:0,prev:0,turn:0,prevTurn:0,head:0,prevHead:0,amp:1,prevAmp:1,side:0,prevSide:0,stopped:false,rnd:seededRandom(seed*977+sim.groups.length+1)}
    // species, age and tint first, so neighbours in the queue differ
    const who=child=>dress(sim.groups.length*1.3,0,child?G.sp:undefined,undefined)
    if(kind==='single'){const [sp,tint]=who(),push=crew?rnd()<.35:PUSH.includes(sp)&&rnd()<.3,mode=push?'push':!crew&&CARRY.includes(sp)&&rnd()<.45?'carry':'stand';person(G,(rnd()-.5)*.16,0,false,mode,sp,tint)}
@@ -168,7 +171,7 @@ export function walkers({level='0',y=0,path,closed=true,n=20,seed=1,width=1.2,cr
    }
  }
  for(const m of sim.people){m.phase0=m.phase;if(m.hidden)hideAll(m)}
- sim.groups.forEach((g,i)=>{g.seed=seed*977+i+5003;g.rnd=rand(g.seed);const {s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look}=g;g.start={s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look,watch:false}})
+ sim.groups.forEach((g,i)=>{g.seed=seed*977+i+5003;g.rnd=seededRandom(g.seed);const {s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look}=g;g.start={s,prev,v,turn,prevTurn,head,prevHead,amp,prevAmp,side,prevSide,stopped,next,until,look,watch:false}})
  sims.push(sim);write(sim,1)
  return sim
 }
@@ -268,7 +271,7 @@ export function update(sim,t){
 }
 function reset(sim){
  sim.steps=0
- for(const g of sim.groups){Object.assign(g,g.start,{rnd:rand(g.seed)})}
+ for(const g of sim.groups){Object.assign(g,g.start,{rnd:seededRandom(g.seed)})}
  for(const m of sim.people){m.phase=m.prevPhase=m.phase0}
 }
 every(t=>{let any=false;for(const s of sims)if(!s.frozen){update(s,t);any=true}if(any)flush()})

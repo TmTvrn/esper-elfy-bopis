@@ -2,14 +2,15 @@
 // All original little aliens.
 import * as T from 'three'
 import {ctx,V} from '../core/scene-context.mjs'
-import {builder,solid,lit,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
+import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
-import {machine} from '../motion/land-machines.mjs'
+import {runNearCamera} from '../motion/near-camera.mjs'
+import {model} from '../motion/machine-kit.mjs'
 import {cue} from '../sound/index.mjs'
 import {ease01} from '../core/math.mjs'
+import {addTouchable} from '../core/touchables.mjs'
 
 const INK='#171522'
-const model=fn=>{const b=builder();fn(b);const geo=b.done(false),g=new T.Group();if(geo.solid)g.add(new T.Mesh(geo.solid,solid));if(geo.glow)g.add(new T.Mesh(geo.glow,lit));return g}
 
 
 // [land, level, x, north, way they look (0 south), kind, name, line]
@@ -95,7 +96,7 @@ const STEPS={fitter:0,keeper:.7,steward:.5,usher:.6,appraiser:.35,folder:0,garde
 
 export function hosts(){
  const water=new T.InstancedMesh(new T.IcosahedronGeometry(.022,0),new T.MeshBasicMaterial({color:'#9fe4ff'}),8)
- HOSTS.forEach(([land,level,x,z,way,kind,name,line],n)=>machine('host '+kind,level,()=>{
+ HOSTS.forEach(([land,level,x,z,way,kind,name,line],n)=>runNearCamera('host '+kind,level,()=>{
    const L=LANDS[land],y=ctx.D.levels[level]+.05,face=way*PI/2,G=new T.Group(),f=figure(kind,L),me=new T.Group()
    f.head.position.y=.98;f.left.position.set(-.21,.86,0);f.right.position.set(.21,.86,0)
    me.add(f.body,f.head,f.left,f.right);G.add(me);const s0=stall(kind,L);if(s0)G.add(s0)
@@ -104,9 +105,9 @@ export function hosts(){
    let drops=null
    if(kind==='gardener'){drops=water.clone();drops.userData.moving=true;drops.frustumCulled=false;me.add(drops)}
    let hello=-9,now=0
-   ;(ctx.touchables??=[]).push({name,verb:'Say hello',level,x,y,z,r:.9,h:1.6,mesh:G,act:()=>{hello=now;return {title:name,text:line}}})
+   addTouchable({name,verb:'Say hello',level,x,y,z,r:.9,h:1.6,mesh:G,act:()=>{hello=now;return {title:name,text:line}}})
    // the bell beside them: ring it and they answer
-   if(kind==='porter')ctx.touchables.push({name:'Platform bell',verb:'Ring it',level,x:x-.0,y,z:z-.62,r:.35,h:1.5,mesh:G,act:()=>{hello=now;cue('bell');return {title:'Platform bell',text:'Ting! The porter looks round and waves.'}}})
+   if(kind==='porter')addTouchable({name:'Platform bell',verb:'Ring it',level,x:x-.0,y,z:z-.62,r:.35,h:1.5,mesh:G,act:()=>{hello=now;cue('bell');return {title:'Platform bell',text:'Ting! The porter looks round and waves.'}}})
    const M=new T.Matrix4(),walk=STEPS[kind]
    return (t,view)=>{
      now=t;const s=t+n*3.7,wave=t-hello<2.6&&t>=hello
