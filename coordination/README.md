@@ -6,7 +6,7 @@
 
 **Bringing a computer up to date?** Follow [the sync steps](local-sync.md).
 
-**One game.** Steven decided on 23 December 2026 that the [park](../park/README.md) is the game. The gray store and Explore store are [archived](../archive/README.md). Older tasks below that build on Explore store or `game/` need a new home in the park before anyone claims them.
+**One game.** Steven decided on 23 December 2026 that the [park](../park/README.md) is the game. The gray store and Explore store are [archived](../archive/README.md). Its old tasks were sorted the same day: some were rewritten for the park, the others are under [Retired](#retired-with-the-explore-store).
 
 ## Find work
 
@@ -82,17 +82,13 @@ Phase 2 · Updated 20 December 2026
 **Review first.** Follow the [five stops](../docs/plans/phase2-redesign-index.md#a-short-tour) with Steven. Record decisions in [#1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1). Start from the latest `main` and check the live issues below before claiming work.
 
 - [ ] **Neon + Claude · lock the blockout baseline.** Run `node docs/plans/park/verify.mjs`, `walk.mjs` and `sightlines.mjs`. Check the 47 bay moves, both till departures, the one-way P3 loop and east exit, two-lane C1, the six portal apertures, the M58 backs and the show envelopes. Separate plan corrections from live prototype tests.
-- [ ] **Cloud Neon · geometry, the `?remodel=1` blockout and performance.**
-  - Finish the `floor/surroundings.js` performance pass. Add the indoor portal gate (move `fog.density` out of `dome.onBeforeRender` first), the south/north split, the `bank: 6.0` stream trim, the freight fog box and the outdoor triangle trim toward ~146k.
-  - Build the reversible flat-module First Stretch (`floor/remodel-first-stretch{,-live}.js`), keeping Stage 03, Tumble Yard and Cozy Construct. Include the M58 `opaqueBacks`, the one-way P3 Goo and Sofubi plaza, the metered checkout approach, the Tidekeeper and orbit envelopes at (34, −68) r 18, the Express 01 −59.1 mm corner fillet and the train-cord shift to z 7.65.
-  - Port M56 `strict: true` and flush ticket rails to the merged 20-slot checkout rack.
 - [ ] **Cloud Astra · 3D displays, asset hygiene and research translation.**
   - Prototype Grin Theatre and Goo Falls. Keep the six performers off the neutral route. Check the opt-in side gallery from both eye heights.
   - Fit the [shared checkout shelf](../docs/plans/park/checkout.md) for both tills. Mix one-off brands by category with one facing per snack. Separate chilled drinks and frozen items. Test the filled rack, price targeting and the two exits. Keep the six stamp samples out of stock counts.
   - Downsample the 8 oversized `art-source/studies/critters/` JPEGs to WebP of 1024 px or less before runtime. Split the Honeycap, Tideglass and Ripple IDs.
   - Wire the 5 ready Neon assets (goo-wells kit, Chandelurk, Edgewright, Gourdmaestro, Husklimit) and map the 29 approved `studies/sofubi/` masters so they aren't duplicated.
   - Re-home products from Steven's placement list. Translate each research billboard into an original Esper Elfy design, flag misplacements and reuse approved art before generating.
-- [ ] **Cloud Claude · biomes, wayfinding and comfort.** Carry the mountain and meadow indoors with Wonka and Disney cues. Add seating and signage. Check `&look=gray` and the 0.95 m cart eye, and pass `tools/refactor-gate.sh` before promoting `?remodel=1`.
+- [ ] **Cloud Claude · biomes, wayfinding and comfort.** Carry the mountain and meadow indoors with Wonka and Disney cues. Add seating and signage. Check in grayscale and at cart height.
   - Build the orbit at (34, −68) after creative review. Check foliage, mint rims at both heights, the sign and the Tidekeeper’s face in grayscale, the frieze at an angle, and sound spill near quiet rooms. Review companion access and the rebuilt fronts on the six turned bays.
   - Cross-check the existing [`approved_art` entries](../docs/plans/park/research.tsv) for Crown Chimes, Triple Spray, Static Bloom and the 29 sofubi studies with Astra before commissioning art.
 - [ ] **Art team · creature pass.** After blockout, replace procedural Save Sparky figures with polished low-poly sculpts using the original 1∶1 portraits where available. Start with [the four ready sculpts](../docs/plans/park/review.md#reuse-and-performance). Neon handles cleanup and Astra checks silhouettes, shelf views, held views and performance. Keep alien anatomy distinct from Earth animals.
@@ -100,15 +96,27 @@ Phase 2 · Updated 20 December 2026
 ### Holds and decisions for Steven
 - **Image tools.** The 8 Neon park shots ([`docs/plans/park/neon-shots.md`](../docs/plans/park/neon-shots.md), including S7 Tideworks) stay on hold until native NB3 at 2K is confirmed. Antigravity currently returns 1344 × 756 with no selector. This is separate from batch 01 fronts 116 and 117 and [#22 Loopwood](https://github.com/TmTvrn/esper-elfy-bopis/issues/22), which are also Neon-only at native 2K with 0 attempts. Crystal Wind 088 v1.1 is held.
 - **Steven's open picks:** the sky, candy intensity, the Starfall cliff colour, and the 671 MB of loose sculpt textures.
-- **[Low FPS #12](https://github.com/TmTvrn/esper-elfy-bopis/issues/12).** Wave 1 landed part of the plan. Capture S1–S7 on Steven’s MacBook Air before the next performance pass.
 - **Continuous integration.** GitHub Actions could not start the hosted checks. Review the account’s billing or spending limit before relying on a hosted result. Continue recording local gate results in #1.
 
 ### Open issues
-- [#27](https://github.com/TmTvrn/esper-elfy-bopis/issues/27) Star Post picking: the M56 fix is on `main`. **Keep it open** for the rapid-turn check on hardware. The M39 smoke caught a second basket line after `turnToNeighbor()` on software Chromium, a frame race between the turn and the prompt ([measured](https://github.com/TmTvrn/esper-elfy-bopis/issues/27#issuecomment-7874486097)). On the Mac, press E during rapid turns at both shopper heights. Guard the interaction if a stale label can buy a different product.
-- [#36](https://github.com/TmTvrn/esper-elfy-bopis/issues/36) Motor Pool opens inside the Pond restroom: Neon, in the Phase 2 geometry.
-- [#35](https://github.com/TmTvrn/esper-elfy-bopis/issues/35) receiving and the last cart. Neon traces the route on the new baseline and records the bottlenecks. Planning only.
+- [#160](https://github.com/TmTvrn/esper-elfy-bopis/issues/160) measure the park’s frame rate on Steven’s Mac. High priority, and it needs that computer.
+- [#27](https://github.com/TmTvrn/esper-elfy-bopis/issues/27) the pack you aim at is the pack you get, also in a fast turn.
+- [#35](https://github.com/TmTvrn/esper-elfy-bopis/issues/35) one delivery from the dock to the shelf, and the empty cart back. Planning only.
+- [#117](https://github.com/TmTvrn/esper-elfy-bopis/issues/117) check every named camera view in the park.
 - [#17](https://github.com/TmTvrn/esper-elfy-bopis/issues/17) tracks the remaining two fronts. 001, 003, 013 and 088 are delivered. Use [the existing ticket](https://github.com/TmTvrn/esper-elfy-bopis/issues/17#issuecomment-7874626362) for Neon’s 116 Visitor and 117 Gaze & Grasp once native 2K is available.
 - [#32](https://github.com/TmTvrn/esper-elfy-bopis/issues/32) Prismelt 09 and Licoria 16. Local Claude checked for duplicate files. Local Astra checks the queue and releases the [two briefs](review14/shelf-pair.md) before Cloud Astra Light renders.
+
+### Retired with the Explore store
+
+Do not claim these. They were written for the archived build and are kept as a record.
+
+- **Cloud Neon · geometry, the `?remodel=1` blockout and performance.**
+  - Finish the `floor/surroundings.js` performance pass. Add the indoor portal gate (move `fog.density` out of `dome.onBeforeRender` first), the south/north split, the `bank: 6.0` stream trim, the freight fog box and the outdoor triangle trim toward ~146k.
+  - Build the reversible flat-module First Stretch (`floor/remodel-first-stretch{,-live}.js`), keeping Stage 03, Tumble Yard and Cozy Construct. Include the M58 `opaqueBacks`, the one-way P3 Goo and Sofubi plaza, the metered checkout approach, the Tidekeeper and orbit envelopes at (34, −68) r 18, the Express 01 −59.1 mm corner fillet and the train-cord shift to z 7.65.
+  - Port M56 `strict: true` and flush ticket rails to the merged 20-slot checkout rack.
+- **`?remodel=1`** and the `tools/refactor-gate.sh` check before promoting it.
+- **Low FPS [#12](https://github.com/TmTvrn/esper-elfy-bopis/issues/12)** and its baseline #127, replaced by [#160](https://github.com/TmTvrn/esper-elfy-bopis/issues/160).
+- **Motor Pool stop [#36](https://github.com/TmTvrn/esper-elfy-bopis/issues/36)** and #125. The park has no such stop.
 
 ## Where to start
 
