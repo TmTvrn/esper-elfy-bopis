@@ -13,9 +13,16 @@ export const PILE = {
 const DT = 1 / 60,
   UP = new Vector3(0, 1, 0),
   ONE = new Vector3(1, 1, 1)
-// who meets whom: the ground and walls 1, things 2, the cart 4, loose limbs 8
+// who meets whom: walls and standing things 1, things 2, the cart 4, loose limbs 8, the ground 16
 const mask = (is, meets) => (is << 16) | meets
-export const GROUPS = {still: mask(1, 14), thing: mask(2, 15), cart: mask(4, 10), limb: mask(8, 3)}
+export const GROUPS = {
+  still: mask(1, 14),
+  ground: mask(16, 14),
+  thing: mask(2, 31),
+  cart: mask(4, 10),
+  limb: mask(8, 19),
+  slip: mask(2, 18), // something that got stuck passes by what stands, for a moment
+}
 
 export async function loadEngine() {
   const {default: R} = await import('./engine.mjs')
@@ -61,7 +68,7 @@ export function createPile(R, {levels, grids, breakables}) {
       R.ColliderDesc.cuboid(wide / 2 + 20, 0.5, wide / 2 + 20)
         .setTranslation(g.x0 + (g.w * CELL) / 2, levels[l] + 0.08 - 0.5, -(g.z0 + (g.h * CELL) / 2))
         .setFriction(0.8)
-        .setCollisionGroups(GROUPS.still),
+        .setCollisionGroups(GROUPS.ground),
     )
   }
   /** Walls of one tile, as few boxes as rows of blocked cells need. Cells under something that can fall are left open. */
@@ -196,6 +203,10 @@ export function createPile(R, {levels, grids, breakables}) {
   pile.drop = b => {
     if (!bodies.delete(b)) return
     world.removeRigidBody(b.rb)
+  }
+  /** Changes what a body meets. */
+  pile.meet = (b, group) => {
+    for (let i = 0; i < b.rb.numColliders(); i++) b.rb.collider(i).setCollisionGroups(group)
   }
   /** Something the game moves, which shoves what lies in its way. */
   pile.push = (id, spec) => {

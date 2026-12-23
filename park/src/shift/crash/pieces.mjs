@@ -137,13 +137,38 @@ function plates(frame, b) {
   }
   if (!list.length) return [{box: [b.w * 0.8, b.h * 0.2, b.d * 0.8], at: [0, b.h * 0.1, 0]}]
   if (b.what === 'prop' || list.length < 4) {
-    all.getSize(size)
-    all.getCenter(at)
-    // a narrower box at the foot lets a lamp or a sign go over the way it would
-    return [{box: [size.x * 0.92, size.y * 0.98, size.z * 0.92], at: at.toArray()}]
+    return slabs(frame, all)
   }
   return list
     .filter(p => Math.max(...p.box) > 0.25)
     .sort((m, n) => n.area - m.area)
     .slice(0, PLATES)
+}
+
+/** One model as three boxes over each other, each as wide as what is drawn at that height: a tree gets a pot, a stem and a crown. */
+function slabs(frame, all) {
+  const n = 3,
+    boxes = Array.from({length: n}, () => new T.Box3()),
+    v = new T.Vector3(),
+    tall = all.max.y - all.min.y || 1,
+    size = new T.Vector3(),
+    at = new T.Vector3()
+  for (const p of frame) {
+    const pos = p.geometry.attributes.position,
+      each = Math.max(1, Math.floor(pos.count / 1500))
+    for (let i = 0; i < pos.count; i += each) {
+      v.fromBufferAttribute(pos, i)
+      if (p.matrix) v.applyMatrix4(p.matrix)
+      boxes[Math.min(n - 1, Math.floor(((v.y - all.min.y) / tall) * n))].expandByPoint(v)
+    }
+  }
+  const out = []
+  boxes.forEach((b, i) => {
+    if (b.isEmpty()) return
+    b.getSize(size)
+    b.getCenter(at)
+    const low = all.min.y + (tall * i) / n
+    out.push({box: [Math.max(0.05, size.x * 0.88), (tall / n) * 0.98, Math.max(0.05, size.z * 0.88)], at: [at.x, low + tall / n / 2, at.z]})
+  })
+  return out
 }

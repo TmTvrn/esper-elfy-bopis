@@ -17,6 +17,7 @@ export function cutFaces(mesh, list, into, clip) {
     m = new T.Matrix4().multiplyMatrices(into, mesh.matrixWorld),
     out = []
   n3.getNormalMatrix(m)
+  if (!clip) return whole(names, attrs, ix, list, m)
   const corner = i => {
     const row = new Float32Array(size)
     let k = 0
@@ -46,7 +47,7 @@ export function cutFaces(mesh, list, into, clip) {
   }
   for (const t of list) {
     let poly = [0, 1, 2].map(k => corner(ix ? ix.getX(3 * t + k) : 3 * t + k))
-    if (clip) poly = side(side(poly, 1, clip[0]), -1, clip[1])
+    poly = side(side(poly, 1, clip[0]), -1, clip[1])
     for (let i = 2; i < poly.length; i++) out.push(poly[0], poly[i - 1], poly[i])
   }
   if (!out.length) return null
@@ -60,6 +61,29 @@ export function cutFaces(mesh, list, into, clip) {
     })
     cut.setAttribute(name, new T.BufferAttribute(array, w))
     k += w
+  })
+  cut.computeBoundingBox()
+  cut.computeBoundingSphere()
+  return cut
+}
+
+/** The same with nothing to clip: straight from one array into the other, for models of ten thousand triangles. */
+function whole(names, attrs, ix, list, m) {
+  if (!list.length) return null
+  const cut = new T.BufferGeometry()
+  names.forEach((name, a) => {
+    const q = attrs[a],
+      w = q.itemSize,
+      array = new Float32Array(list.length * 3 * w)
+    let o = 0
+    for (const t of list)
+      for (let k = 0; k < 3; k++, o += w) {
+        const i = ix ? ix.getX(3 * t + k) : 3 * t + k
+        if (name === 'position') v.fromBufferAttribute(q, i).applyMatrix4(m).toArray(array, o)
+        else if (name === 'normal') v.fromBufferAttribute(q, i).applyMatrix3(n3).normalize().toArray(array, o)
+        else for (let c = 0; c < w; c++) array[o + c] = q.getComponent(i, c)
+      }
+    cut.setAttribute(name, new T.BufferAttribute(array, w))
   })
   cut.computeBoundingBox()
   cut.computeBoundingSphere()

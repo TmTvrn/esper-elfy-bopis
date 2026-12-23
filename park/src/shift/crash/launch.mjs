@@ -73,7 +73,16 @@ export function createLauncher({pile, dress, levels, still}) {
       body.take = d.take
       body.home = p.place
       if (b.how === 'tips') tip(body, b, p, way, lean)
-      else if (b.how === 'floats') {
+      else if (b.how === 'slides' || b.how === 'bounces') {
+        pile.meet(body, GROUPS.slip)
+        let t = 0
+        body.think = () => {
+          t += 1 / 60
+          if (t < 0.25) return
+          pile.meet(body, GROUPS.thing)
+          body.think = null
+        }
+      } else if (b.how === 'floats') {
         const top = y + 4.6
         body.think = () => {
           const r = body.rb,
@@ -148,14 +157,22 @@ export function createLauncher({pile, dress, levels, still}) {
       deep =
         Math.abs(way.x * Math.cos(b.turn) - way.z * Math.sin(b.turn)) * (b.w / 2) +
         Math.abs(way.x * Math.sin(b.turn) + way.z * Math.cos(b.turn)) * (b.d / 2)
+    const first = body.p1.clone()
     let t = 0,
-      first = body.p1.clone()
+      slips = false
     foot.copy(first).addScaledVector(way, deep)
     body.think = () => {
       t += 1 / 60
       if (t < wait) return
       const tilt = Math.acos(Math.min(1, B.copy(UP).applyQuaternion(body.q1).y))
-      if (tilt > FALL.over || t > 2.4) return (body.think = null)
+      if (tilt > FALL.over || t > 2.4) {
+        if (slips) pile.meet(body, GROUPS.thing)
+        return (body.think = null)
+      }
+      if (!slips && t - wait > 0.3 && tilt < 0.2) {
+        slips = true
+        pile.meet(body, GROUPS.slip)
+      }
       const w = body.rb.angvel(),
         have = w.x * lean.x + w.z * lean.z,
         want = FALL.lean[0] + FALL.lean[1] * (t - wait)

@@ -111,6 +111,7 @@ export function createCrashPart(kit) {
     near.sort((a, b) => Math.hypot(a.x - me.x, a.z - me.z) - Math.hypot(b.x - me.x, b.z - me.z))
     const next = near.find(b => !b.down && !falling.ready(b))
     if (next) falling.prepare(next)
+    else pile.around(me.l, me.x + (me.vx / v) * 3.5, me.z + (me.vz / v) * 3.5, 6)
   }
 
   return {
