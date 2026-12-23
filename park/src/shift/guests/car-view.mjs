@@ -2,6 +2,7 @@
 import * as T from 'three'
 import {buildVehicle} from './vehicles.mjs'
 import {stepCar} from './car-motion.mjs'
+import {oneDraw, oneMaterial} from './one-draw.mjs'
 
 const lamp = color => new T.MeshBasicMaterial({color, toneMapped: false, fog: false})
 const LAMPS = {head: lamp('#fff3c4'), tail: lamp('#8c1f36'), stop: lamp('#ff3355'), amber: lamp('#ffb02e'), off: lamp('#5a3a1a')}
@@ -102,6 +103,8 @@ export function createDust(parent, n = 36) {
   }
 }
 
+const coat = oneMaterial({roughness: 0.36, metalness: 0.12})
+
 /** model: a car from car-motion.mjs. floor: the height of the bay's level. */
 export function createCarView(parent, model, {kind, color, lot, pick, floor = 0, still = false}) {
   const v = buildVehicle(kind, color, lot, pick),
@@ -137,6 +140,7 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
     root.add(pool)
   }
   parent.add(root)
+  const one = oneDraw(root, coat, 6)
   let t = model.id * 1.7,
     dustIn = 0,
     lampsOn = 1
@@ -202,6 +206,7 @@ export function createCarView(parent, model, {kind, color, lot, pick, floor = 0,
     },
     free() {
       root.removeFromParent()
+      one.free()
       under.geometry.dispose()
       pool?.geometry.dispose()
       light.geometry.dispose()
