@@ -2,7 +2,7 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../core/scene-context.mjs'
 import {randomAt} from '../core/random.mjs'
-import {Y,CEIL,TAU,WOOD,BARK,AMBER,AMBERL,PEACH,LEAF,INK,CREAM,IVORY} from './campus-kit.mjs'
+import {Y,CEIL,TAU,WOOD,BARK,AMBER,AMBERL,LEAF,INK} from './campus-kit.mjs'
 export const Y=6.08, CEIL=Y+5.1, TAU=Math.PI*2
 // Shared crew-campus palette
 export const WOOD=['#b9824f','#d19a62','#9a6a41'], BARK='#6e4630', AMBER='#ff964d', AMBERL='#ffb15c', PEACH='#ffc58a'

@@ -4,7 +4,7 @@ import {fit} from '../../style/walls.mjs'
 import {mix,PI} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 const NAVY='#2c4560',BLUE='#5d7f9a',PALE='#c9dde0',ORANGE='#ff9a52',INK='#1c1826',POP='#ffd54a',GO='#7dff9a',STEEL='#b7bfc7',STEEL2='#77818e',GREEN='#34564a',GREEN2='#4a6e5a'
-export const STREAMS=[['Card','#c79a66'],['Film','#7ef3ff'],['Food','#86c95d'],['Glass','#4cb6b0'],['Goo','#b4f53a'],['Broken toys','#ff7583']]
+const STREAMS=[['Card','#c79a66'],['Film','#7ef3ff'],['Food','#86c95d'],['Glass','#4cb6b0'],['Goo','#b4f53a'],['Broken toys','#ff7583']]
 export function wasteYard({level='0',x=-70,z=85,y=0}){
  // origin at the south-west corner; x right to 13, z back to 5.4
  fit('yard|waste',b=>{

@@ -7,7 +7,7 @@ import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {every} from '../../core/clock.mjs'
 import {board} from '../../style/signage.mjs'
 import {liquid,ring} from '../../render/water.mjs'
-const NAVY='#2b3558',INK='#1b1a2a',SLATE='#4b5a66',PALE='#b9c7bd',AMBER='#ffb845',POP='#ff7583',STEEL='#aeb8c4',STEEL2='#6d7a88',WARM='#ffe4a6'
+const NAVY='#2b3558',INK='#1b1a2a',SLATE='#4b5a66',AMBER='#ffb845',POP='#ff7583',STEEL='#aeb8c4',STEEL2='#6d7a88',WARM='#ffe4a6'
 export const TANKS=[[-33.4,'#1fd6c4','#0b6f78','#a6fff2'],[-23.2,'#ff9f2e','#a34a12','#ffe39a'],[-13.4,'#56b8ff','#1f5aa8','#d4f3ff']]
 const pipe=(b,pts,r,c)=>{b.bar(pts,r,{c,n:7,smooth:false});for(const p of pts.slice(1,-1))b.ball(r*1.3,...p,{c:mix(c,INK,.25),detail:0})}
 const valve=(b,x,y,z,r,c)=>{b.ring(r,r*.16,x,y,z,{c,n:12});for(let i=0;i<3;i++)b.box(r*.12,r*1.9,.04,x,y,z,{c,rz:i*PI/3});b.cyl(.05,.2,x,y,z+.1,{c:STEEL,rx:PI/2,n:6})}

@@ -17,7 +17,7 @@ const PICS={
  leaf:['#57a860',b=>{for(const s of[-1,1])b.slab([[0,-.4],[s*.4,-.02],[s*.34,.4],[s*.04,.1]],.06,0,0,0,{c:s<0?CREAM:'#d9f5c4'});b.box(.06,.5,.08,0,-.38,0,{c:CREAM})}]
 }
 // [picture, x, z, way the street sees it]: at the corner of each lift, out of the walking line
-export const POSTS=[['suit',-59.2,30.55,PI/2],['box',-40.0,39.9,0],['box',-44.6,45.1,0],['wheel',-44.4,16.1,0],['pot',-35.0,12.55,PI/2],['wave',-31.3,12.55,PI/2],['sun',35.5,12.4,PI/2],['gem',-13.95,47.6,PI/2],['rail',16.2,47.6,PI/2],['leaf',4.35,77.8,0],['dock',-52.2,55.8,PI/2],['dock',-44.1,55.8,PI/2]]
+const POSTS=[['suit',-59.2,30.55,PI/2],['box',-40.0,39.9,0],['box',-44.6,45.1,0],['wheel',-44.4,16.1,0],['pot',-35.0,12.55,PI/2],['wave',-31.3,12.55,PI/2],['sun',35.5,12.4,PI/2],['gem',-13.95,47.6,PI/2],['rail',16.2,47.6,PI/2],['leaf',4.35,77.8,0],['dock',-52.2,55.8,PI/2],['dock',-44.1,55.8,PI/2]]
 export function liftPictures({level='B',y=0}){
  for(const [k,x,z,a] of POSTS){const [c,draw]=PICS[k]
    fit('lp|'+k,b=>{b.lathe([[.17,0],[.13,.08],[.055,.14],[.05,2.0]],0,0,0,{c:[INK,NAVY],n:8});b.box(.13,.1,.13,0,.62,0,{c:AMBER});b.box(.13,.1,.13,0,.82,0,{c:INK})

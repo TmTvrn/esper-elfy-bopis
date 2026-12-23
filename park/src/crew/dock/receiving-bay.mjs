@@ -1,8 +1,3 @@
-import * as T from 'three'
-import {addScaled,cross} from '../../core/points.mjs'
-import {cos,tau,sin,ctx} from '../../core/scene-context.mjs'
-import {requestRedraw} from '../../core/redraw.mjs'
-import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
 import {createReceivingPaint} from './receiving-paint.mjs'
 import {buildGantryCrane} from './receiving-crane.mjs'
 import {buildReceivingPallets} from './receiving-pallets.mjs'

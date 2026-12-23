@@ -1,4 +1,4 @@
-import {K,TOP,disc,outline} from './dock-kit.mjs'
+import {disc,outline} from './dock-kit.mjs'
 import {tau,cos,sin,V,ctx,plant} from '../../core/scene-context.mjs'
 import * as T from 'three'
 

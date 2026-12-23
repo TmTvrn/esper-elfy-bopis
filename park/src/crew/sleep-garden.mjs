@@ -1,13 +1,12 @@
 // The sleep garden of the crew campus on the west Loop: three pods under timber and sage canopies,
 // privacy coves, a quiet lounge and a reflecting pool. Dusk indigo and moss green with a peach glow.
 import * as T from 'three'
-import {ctx,cos,sin} from '../core/scene-context.mjs'
+import {ctx,sin} from '../core/scene-context.mjs'
 import m16UpholsteryUrl from '../../assets/materials/crew-lounge/m16-crew-upholstery-base-256.webp?inline'
 import m16BoucleUrl from '../../assets/materials/crew-lounge/m16-boucle-field-256.webp?inline'
-import {randomAt} from '../core/random.mjs'
 import {requestRedraw} from '../core/redraw.mjs'
-import {Y,CEIL,TAU,WOOD,BARK,AMBER,AMBERL,PEACH,LEAF,INK} from './campus-kit.mjs'
-import {Y,CEIL,TAU,WOOD,BARK,AMBER,AMBERL,PEACH,LEAF,INK} from './campus-kit.mjs'
+import {Y,AMBERL,PEACH} from './campus-kit.mjs'
+import {Y,AMBERL,PEACH} from './campus-kit.mjs'
 import {createSleepPainter} from './sleep-garden-paint.mjs'
 import {buildSleepingPods} from './sleeping-pods.mjs'
 import {buildAlcoveArchAndShelves} from './sleep-garden-arch.mjs'

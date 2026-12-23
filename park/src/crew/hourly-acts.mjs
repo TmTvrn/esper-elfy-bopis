@@ -9,7 +9,7 @@ import {every} from '../core/clock.mjs'
 import {since} from '../motion/turn-of-the-tide.mjs'
 import {TANKS} from './underway/goo-plant-gallery.mjs'
 import {smoothstep} from '../core/math.mjs'
-const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',BRASS='#e2b45c'
+const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',BRASS='#e2b45c'
 
 const bump=(s,a,b,c,d)=>s<0?0:smoothstep(a,b,s)*(1-smoothstep(c,d,s))
 const flat=(c,o={})=>new T.MeshBasicMaterial({color:c,...o})
@@ -66,7 +66,7 @@ export function mountainWakes({level='2',y=0}){
 const PLACES=[];let tex=null,shown='',face=null
 const two=n=>String(n).padStart(2,'0')
 /** Park time: it is always on the hour when the tide turns, every four minutes, first at 45 s. */
-export const parkTime=t=>{const u=(t-45)/240,h=Math.floor(u),m=Math.floor((u-h)*60);return two(((h+16)%24+24)%24)+':'+two(m)}
+const parkTime=t=>{const u=(t-45)/240,h=Math.floor(u),m=Math.floor((u-h)*60);return two(((h+16)%24+24)%24)+':'+two(m)}
 function paint(text){
  if(shown===text)return;shown=text
  // lean.mjs empties every canvas once the card has it; this one is painted again, so it takes its size back

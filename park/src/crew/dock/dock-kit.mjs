@@ -6,17 +6,17 @@ import {randomAt as rnd} from '../../core/random.mjs'
 import {ANCHOR} from '../../build-steps.mjs'
 
 // One working palette. Dark violet ground is the 60, freight colours are the 30, hazard and quarantine are the 10.
-export const K={
+const K={
  ink:'#221d3a',ink2:'#332c55',slate:'#575c7e',slateD:'#434766',conc:'#8b92a4',concL:'#b4b9c9',cream:'#fff1c4',paper:'#f4ead2',
  teal:'#2fc4b2',tealD:'#1b7f8a',tealX:'#145a66',sky:'#5aa9ff',skyD:'#2d63b8',amber:'#ffb845',amberD:'#c78417',orange:'#ff8a3d',
  mag:'#ff3d85',magD:'#b3185c',magX:'#6e1040',lime:'#a6e05b',limeD:'#5d9e3a',ice:'#8fdcff',frost:'#7b6cff',frostD:'#4a3fb8',
  brown:'#b9773f',brownD:'#6b4a2d',card:'#d9a468',wood:'#8a6a52',steel:'#9aa3b8',steelD:'#6a7390',red:'#ff5a4a',green:'#44d08a',coral:'#ff7583'
 }
 // Temperature classes carry one colour from the pallet tape to the Drive Up staging wall.
-export const CLS={amb:K.amber,chill:K.ice,froz:K.frost}
-export const SKIN=['#55babb','#b58cf0','#8fd36a','#f08aa8','#f2c35e']
+const CLS={amb:K.amber,chill:K.ice,froz:K.frost}
+const SKIN=['#55babb','#b58cf0','#8fd36a','#f08aa8','#f2c35e']
 // Layer tops. Spacing is at least 25 mm so the 24-bit depth buffer holds at yard distances.
-export const TOP={A:.04,Z1:.065,Z2:.09,Z3:.115, B1:.08,B2:.105,B3:.13, I1:.105,I2:.13,I3:.155}
+const TOP={A:.04,Z1:.065,Z2:.09,Z3:.115, B1:.08,B2:.105,B3:.13, I1:.105,I2:.13,I3:.155}
 export const disc=(e,x,z,r,top,col,t=.025)=>e.put('post',x,top-t/2,z,r,t,r,col)
 export const outline=(e,x,z,w,d,top,col,th=.1)=>{
  const {slab}=e

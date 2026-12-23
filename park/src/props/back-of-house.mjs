@@ -6,7 +6,7 @@ import {define,place,mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {LANDS} from '../style/lands.mjs'
 
 const CR=LANDS.crew, UN=LANDS.under
-const DARK='#1c1826', BASE='#342d44', STEEL='#b7bfc7', STEEL2='#77818e', WHITE='#f7f5ee', IVORY='#e9e1d0', RED='#d2363c', RED2='#8f1f2b', GREEN='#2f9d5d'
+const DARK='#1c1826',STEEL='#b7bfc7',STEEL2='#77818e',WHITE='#f7f5ee',IVORY='#e9e1d0',RED='#d2363c',RED2='#8f1f2b',GREEN='#2f9d5d'
 const ORANGE=CR.seat[0], ORANGE2=CR.seat[1], BLUE=CR.metal[1], NAVY=CR.wall[0], MIDBLUE=CR.wall[1], PALE=CR.wall[2], GLOW=CR.glow, POP=CR.pop
 const YELLOW=UN.floor[3], AMBER=UN.metal[0], TEAL=UN.seat[0], TEAL2=UN.seat[1], SLATE=UN.floor[0], SLATE2=UN.floor[2], PINK=UN.pop, VIOLET=UN.leaf[2]
 const CARD='#c79a66', CARD2='#a87c4e', TAPE='#e8d3a6', WOOD='#c4935c', WOOD2='#8a6440', LEAF=CR.leaf, BLANK='#eef2ea'

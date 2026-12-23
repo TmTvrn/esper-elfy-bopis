@@ -2,9 +2,6 @@
 // Heights are relative to the finished floor. A folded leaf recurs at three scales, from the split seed
 // to the soup garnish.
 import * as T from 'three'
-import {ctx, tau, sin, cos} from '../core/scene-context.mjs'
-import {seats} from '../building/fittings.mjs'
-import {addScaled,mixPoints} from '../core/points.mjs'
 import {createKitchenPainter} from './kitchen-paint.mjs'
 import {buildLanternWall} from './kitchen-lantern-wall.mjs'
 import {buildKitchenFloor,buildKitchenWindows} from './kitchen-floor-and-windows.mjs'

@@ -10,7 +10,7 @@ import {crest} from '../../props/guest-amenities.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
-const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#c9dde0',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8',GREEN='#2f5146',GREEN2='#47705f',WOOD='#c4935c'
+const NAVY='#2c4560',BLUE='#5d7f9a',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',STEEL='#b7bfc7',STEEL2='#77818e',WARM='#fff0c8'
 const ORDER=['star','tide','pipe','dig','yard','orchard','market','clock','collect','midway','paper','cloud']
 const HUB=[-46.95,8.05,76],R=3.45
 const arrow=(b,x,z,a,y,s,c)=>b.at(x,y,z,a,()=>{const P=[[0,s],[s*.8,-s*.5],[0,-s*.12],[-s*.8,-s*.5]];b.slab(P,.012,0,0,0,{c,rx:-PI/2})})

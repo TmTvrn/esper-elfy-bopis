@@ -6,7 +6,7 @@ import {costume} from './costume-wardrobe.mjs'
 import {board} from '../style/signage.mjs'
 
 // One pair of wind-up jaws: gums, a row of teeth above and below, brass key, two flat feet.
-export function jaws(b,r,gap){
+function jaws(b,r,gap){
  for(const s of[-1,1]){b.bar(Array.from({length:7},(_,k)=>{const a=PI*k/6;return[-r*cos(a),s*r*.42,-r*.8*sin(a)*.6]}),r*.2,{c:s>0?'#ff7f8f':'#e2556e',n:6,smooth:false});for(let k=0;k<6;k++){if(gap&&s>0&&k===3)continue;const a=PI*(k+.5)/6;b.box(r*.29,r*.34,r*.14,-r*.95*cos(a),s*r*.2,-r*.8*sin(a)*.6-r*.04,{c:'#fff4e0',ry:(k-2.5)*.18,bevel:r*.03})}}
  b.ball(r*.16,-r*1.05,0,.0,{c:'#e0a040',detail:1});b.ball(r*.16,r*1.05,0,0,{c:'#e0a040',detail:1});b.bar([[r*1.1,0,0],[r*1.42,0,0]],r*.05,{c:'#e0a040',n:5});for(const s of[-1,1])b.ring(r*.15,r*.05,r*1.55,s*r*.15,0,{c:'#e0a040',n:9,m:4});for(const s of[-1,1])b.box(r*.5,r*.16,r*.6,s*r*.42,-r*.85,-r*.25,{c:'#b3203f',bevel:r*.05})
 }

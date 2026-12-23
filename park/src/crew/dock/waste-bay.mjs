@@ -1,4 +1,3 @@
-import {K,TOP} from './dock-kit.mjs'
 
 // ======================================================================================================
 // WASTE BAY. SWV holds the compactor (a plan fixture); Berth 2 in front of it carries the stream bins,

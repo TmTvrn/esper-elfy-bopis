@@ -1,11 +1,6 @@
 // The changing hall upstairs (x -70..-42, z 19.6..31): lockers in three sizes and the walk between them.
-import {INDIGO,INDIGO2,INDIGOD,TEAL,TEAL2,TEALD,SKY,SKY2,SKYD,INK,AMBER,STEEL,PI,SIG,mixc,IVORY,GOLD,BRASS,WHITE,AQUA2,AQUA,SUN,RUST,BUTTER,PLUMD,GREEN,CORAL,JEWEL,RED,AQUAD,BLUE,PLUM,MIST} from './room-kit.mjs'
+import {INDIGO,INDIGO2,INDIGOD,TEAL,TEAL2,TEALD,SKY,SKY2,SKYD,INK,AMBER,STEEL,PI,SIG} from './room-kit.mjs'
 import * as T from 'three'
-import {times} from '../core/lists.mjs'
-import {sin,cos,V} from '../core/scene-context.mjs'
-import {requestRedraw} from '../core/redraw.mjs'
-import bathBrigade from '../../../art-source/shelf-atlas/display-lab/prints/logos/bath-brigade.webp?url&inline'
-import {randomAt} from '../core/random.mjs'
 import {createHallPainter} from './locker-paint.mjs'
 import {buildLockerBanks} from './locker-banks.mjs'
 import {buildLockerBenches} from './locker-benches.mjs'

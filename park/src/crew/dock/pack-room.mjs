@@ -68,7 +68,7 @@ export function packRoom({level='0',y=0}){
 }
 // The four steps, left to right as you come in from the clock: one long beam with a panel each, and the same number, colour
 // and lamp again over the place itself and on its floor.
-export const STEPS=[['1','Stage','#ffb52e',-56.6,-57.2,13],['2','Pack','#ff7f9f',-59.35,-61,12.55],['3','Check','#5fe0ff',-62.1,-64.1,8.6],['4','Hand off','#7dff9a',-64.75,-64.55,11.75]]
+const STEPS=[['1','Stage','#ffb52e',-56.6,-57.2,13],['2','Pack','#ff7f9f',-59.35,-61,12.55],['3','Check','#5fe0ff',-62.1,-64.1,8.6],['4','Hand off','#7dff9a',-64.75,-64.55,11.75]]
 function stations({level,y}){
  const Z=21.2,H=3.2
  fit('pack|beam',b=>{b.box(11.3,.16,.2,-60.7,H+.58,Z,{c:[NAVY,BLUE],bevel:.04});for(const x of[-65.7,-61.4,-57.4])b.cyl(.03,.9,x,H+1.1,Z,{c:INK,n:5});STEPS.forEach(([,,c,x],i)=>{const w=i>2?2.05:2.5;b.slab([[-w/2,-.42],[w/2-.18,-.42],[w/2,0],[w/2-.18,.42],[-w/2,.42]].map(([u,v])=>[-u,v]),.12,x,H,Z,{c:[INK,NAVY]});b.box(w-.24,.05,.18,x,H-.47,Z,{c,glow:true});for(const s of[-1,1])b.box(.07,.2,.07,x+s*w*.35,H+.47,Z,{c:ORANGE})})},'crew',level,0,y,0,0,false)

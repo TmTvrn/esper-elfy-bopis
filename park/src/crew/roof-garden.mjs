@@ -3,7 +3,7 @@
 import {fit} from '../style/walls.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {randomAt} from '../core/random.mjs'
-const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',PALE='#e3d4c2',WARM='#ffe4a6',STONE=['#c9b8a8','#b7a6a0','#d8c9b4','#a99a9c'],SOIL='#4b3340',WOOD='#c08a5a',WOOD2='#8a5b3a'
+const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',STONE=['#c9b8a8','#b7a6a0','#d8c9b4','#a99a9c'],SOIL='#4b3340',WOOD='#c08a5a',WOOD2='#8a5b3a'
 const LEAF=['#2f7565','#4f9f6a','#7fc58a','#3b8a78','#9ad07a'],BLOOM=['#ff7f9f','#ffd08a','#8b6fd6','#ff9a52','#7ef3ff']
 
 // a tuft of blades, a leafy mound with blossom, or a tall seed-lantern plant

@@ -7,7 +7,7 @@ import {hero,mover,swarm} from '../../core/hero-models.mjs'
 import {crowd} from '../../people/travellers.mjs'
 import {SEG,BAR} from '../south-front.mjs'
 import {randomAt} from '../../core/random.mjs'
-const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',WARM='#ffe4a6',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',PINK='#ff7f9f',TEAL='#1f6a6f',TEAL2='#4cb6b0',GREEN='#34564a',GREEN2='#4a6e5a',VIOLET='#8b6fd6'
+const NAVY='#2c4560',INK='#1c1826',ORANGE='#ff9a52',POP='#ffd54a',CREAM='#fff4da',STEEL='#aeb8c4',WOOD='#c4935c',WOOD2='#8a5b3a',PINK='#ff7f9f',TEAL='#1f6a6f',TEAL2='#4cb6b0',VIOLET='#8b6fd6'
 const LEAF=['#4f9f6a','#7fc58a','#3b8a78','#9ad07a','#c9d86a']
 
 // Land colours of the containers, front to back.

@@ -28,7 +28,7 @@ const SECT={clock:from(UW.CREW),spine:from(UW.SPINE),tide:from(UW.TIDE),orchard:
  dock:from(UW.DOCK),seed:from(UW.SEED),coral:{c:'#ff6f61',shape:'cross',name:'Waste and returns'}}
 const KEY={CREW:'clock',SPINE:'spine',TIDE:'tide',WORKS:'works',DOCK:'dock',SEED:'seed'}
 const sector=(x,z)=>KEY[uwSec(x,z).name]
-const WARM='#ffb35c', LAMP='#ffd9a0', COOL='#d8ecff', TIDE='#8fe3cf', ACID='#cdf26a'
+const WARM='#ffb35c',COOL='#d8ecff'
 const hash=(a,b=0)=>{const v=Math.sin(a*127.1+b*311.7+17.3)*43758.5453;return v-Math.floor(v)}
 const col=(c,k)=>new T.Color(c).multiplyScalar(k)
 
@@ -204,9 +204,6 @@ function chevrons(pts,every,c,y=.05,size=1){
  }
 }
 // A flat painted ring: a torus laid on its side, squashed to paint thickness.
-function ring(x,z,r,c,y=.05,thin=.3){
- ctx.put('band',x,y,z,r,r,thin,c,Math.PI/2,0,0)
-}
 
 // ---------------------------------------------------------------------------------------------
 // The Tanglefin's lit round windows, in world coordinates. Mirrors the hull ellipsoids and pose maths in

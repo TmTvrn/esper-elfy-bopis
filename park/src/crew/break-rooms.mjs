@@ -105,7 +105,7 @@ export function crewGames({level='1',y=0}){
  every(t=>{o.position.copy(V(HX+puckX(t),y+.915,HZ+puckZ(t)));o.scale.set(.075,.02,.075);o.updateMatrix();m.setMatrixAt(0,o.matrix)
   for(let i=1;i<19;i++){const n=i%9,s=((t*.32+rnd(i))%1+1)%1,u=(n-4)/4;o.position.copy(V(-65.25+.62+.12*sin(t+i),y+.28+2.0+.62*(1-Math.abs(u))+s*.95,49.2+u*1.12+.08*sin(t*1.4+i)));o.scale.setScalar(.055*sin(PI*s));o.updateMatrix();m.setMatrixAt(i,o.matrix)}m.instanceMatrix.needsUpdate=true})(0)
 }
-export const BEANS=[[-61.75,48.25,-1.95],[-61.35,49.3,-1.6],[-61.75,50.4,-1.2],[-62.6,47.35,-2.3]]
+const BEANS=[[-61.75,48.25,-1.95],[-61.35,49.3,-1.6],[-61.75,50.4,-1.2],[-62.6,47.35,-2.3]]
 
 // ---- the tea kitchen --------------------------------------------------------------------------------------------------
 export function crewTea({level='1',y=0}){
@@ -225,5 +225,5 @@ function parlor({level='B',y=0,x:X,z:Z}){
  },'under',level,X,y,Z,0,false)
  board({key:'brk3',level,x:X-.35,y,z:Z+4.12,ang:0,p:{x:0,y:2.74,w:1.5,h:.105,z:-.01},bg:'#3a2c66',px:420,draw:(g,W,H)=>drawText(g,'Your move',W/2,H*.55,H*.86,MINT,'center')})
 }
-export const STOOLS=[[-.1,1.32,PI],[.88,2.3,W_],[-1.08,2.3,E_],[-.1,3.28,0]]
+const STOOLS=[[-.1,1.32,PI],[.88,2.3,W_],[-1.08,2.3,E_],[-.1,3.28,0]]
 export function breakCorners(q){for(const [f,x,z] of[[lagoon,3,18.2],[postcards,-11,57.2],[parlor,27,57.2]])f({level:q.level,y:q.y,x,z})}
