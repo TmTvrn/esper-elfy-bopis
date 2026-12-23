@@ -4,20 +4,12 @@ import * as T from 'three'
 import {createBag} from './bag.mjs'
 import {codeCard, drop} from './balloons.mjs'
 import {buildGift} from './gift-models.mjs'
+import {verdict} from './verdict.mjs'
 import {ease} from '../stage/stage-kit.mjs'
 
 /** Seconds into the scene. */
 export const BEATS = {code: 0.15, bag: 1.0, peek: 1.55, hush: 2.5, face: 3.1, gift: 4.7, bye: 5.7, walk: 6.4}
 
-/** What the bag turns out to be, by what was wrong with it and how long they waited. */
-export function verdict({wrong = [], mood = 0, onTime = true}) {
-  const why = wrong.map(w => w.why)
-  if (why.includes('melted')) return 'melted'
-  if (why.includes('wrong') || why.includes('extra')) return 'wrong'
-  if (why.includes('short')) return 'short'
-  if (mood >= 2) return 'late'
-  return mood === 0 && onTime ? 'right' : 'fine'
-}
 /** The face stays unchanged, and nothing moves or sounds, for this long after the look into the bag. */
 const HUSH = 0.6
 const REACT = {
@@ -27,6 +19,7 @@ const REACT = {
   wrong: {face: 'aghast', pose: 'cheeks', then: 'shrug', sound: 'gasp', emotes: [['?', 2]]},
   short: {face: 'unsure', pose: 'peek', then: 'shrug', sound: 'gasp', emotes: [['?', 1]]},
   melted: {face: 'aghast', pose: 'cheeks', then: 'droop', sound: 'gasp', emotes: [['drop', 2], ['cloud', 1]]},
+  dented: {face: 'sad', pose: 'peek', then: 'droop', sound: 'gasp', emotes: [['drop', 2]]},
   furious: {face: 'furious', pose: 'fist', then: 'cross', sound: 'gasp', emotes: [['vein', 2], ['steam', 2]]},
 }
 
@@ -73,7 +66,11 @@ export function createHandoff({guest, order, event, say, emotes, sound, from, pa
         emotes.crown(icons, face(), side(), {size: kind === 'right' ? 0.36 : 0.3})
       },
     ],
-    [BEATS.face + 1.0, () => guest.do(act.then)],
+    [
+      BEATS.face + 1.0,
+      // a dented thing they will not have is shaken off and handed back
+      () => (event.dented?.some(d => d.refused) ? (guest.do('no'), sound('wrong')) : guest.do(act.then)),
+    ],
     [
       BEATS.gift,
       () => {
@@ -114,6 +111,11 @@ export function createHandoff({guest, order, event, say, emotes, sound, from, pa
       bag.group.position.lerpVectors(start, held, k)
       bag.group.position.y += Math.sin(k * Math.PI) * 0.25
       bag.group.rotation.y = G.rotation.y
+      if (kind === 'dented') {
+        // it has visibly been through things
+        bag.group.scale.set(1.08, 0.8, 1)
+        bag.group.rotation.z = 0.13
+      }
       if (kind === 'melted' && t > BEATS.bag && (drip -= dt) < 0) {
         drip = 0.35
         emotes.burst('drop', bag.group.position, 1, {size: 0.09, rise: -0.1, spread: 0, gravity: 2.4, life: 0.5})

@@ -69,19 +69,69 @@ function scooterBars(b) {
     b.bar([[s * 0.275, 0.755, -0.323], [s * 0.4, 0.74, -0.4]], 0.0245, {c: BLUE, n: 12, smooth: false})
     b.ring(0.026, 0.006, s * 0.275, 0.755, -0.323, {c: CYAN, glow: true, ry: s * 1.02, n: 16})
     b.ball(0.029, s * 0.405, 0.739, -0.404, {c: ORANGE, n: 12})
-    // mirror stalks
-    curve(b, [[s * 0.2, 0.75, -0.295], [s * 0.26, 0.86, -0.27], [s * 0.3, 0.91, -0.26]], 0.007, STEEL)
-    b.ball(0.055, s * 0.325, 0.935, -0.255, {c: [HULL, BLUE], n: 16, s: [1.25, 0.85, 0.4]})
+    // the mirrors sit on stout arms that grow out of the shield
+    curve(b, [[s * 0.15, 0.845, -0.16], [s * 0.23, 0.885, -0.175], [s * 0.305, 0.93, -0.235]], 0.014, HULL)
+    b.ball(0.022, s * 0.305, 0.93, -0.237, {c: ORANGE, n: 12})
+    b.ball(0.062, s * 0.338, 0.95, -0.25, {c: [HULL, BLUE], n: 20, s: [1.25, 0.85, 0.42]})
+    b.ring(0.056, 0.006, s * 0.338, 0.95, -0.281, {c: ORANGE, n: 24, m: 6, s: [1.25, 0.85, 1]})
     // brake lever
     curve(b, [[s * 0.24, 0.745, -0.29], [s * 0.3, 0.735, -0.285], [s * 0.38, 0.72, -0.335]], 0.006, STEEL, {n: 6})
   }
-  // dash
-  b.chamfer(0.17, 0.05, 0.1, 0, 0.765, -0.275, {c: [INK, HULL], r: 0.018, rx: 0.55})
-  b.chamfer(0.03, 0.09, 0.03, 0, 0.72, -0.25, {c: EDGE, r: 0.01})
+  // the dash: a rounded cowl with a lit lip, a round dial each side, and a dome in the middle for its passenger
+  b.lathe(
+    [[0.001, -0.03], [0.1, -0.03], [0.155, -0.005], [0.17, 0.035], [0.155, 0.06], [0.06, 0.066], [0.001, 0.066]],
+    0,
+    0.765,
+    -0.235,
+    {c: [INK, HULL], n: 28, rx: -0.42, s: [1.15, 1, 0.72]},
+  )
+  b.ring(0.158, 0.0075, 0, 0.82, -0.26, {c: ORANGE, n: 34, m: 6, rx: PI / 2 - 0.42, s: [1.15, 0.72, 1]})
+  for (const s of [-1, 1]) {
+    b.cyl(0.036, 0.012, s * 0.118, 0.831, -0.262, {c: CREAM, rx: -0.42, n: 22})
+    b.ring(0.036, 0.005, s * 0.118, 0.836, -0.264, {c: STEEL, rx: PI / 2 - 0.42, n: 22, m: 5})
+    for (let i = -2; i <= 2; i++)
+      b.box(
+        0.003,
+        0.003,
+        0.01,
+        s * 0.118 + Math.sin(i * 0.8) * 0.026,
+        0.8385 + Math.cos(i * 0.8) * 0.011,
+        -0.265 + Math.cos(i * 0.8) * 0.024,
+        {c: INK, rx: -0.42, ry: i * 0.8},
+      )
+  }
+  b.cyl(0.056, 0.02, 0, 0.834, -0.265, {c: EDGE, n: 24, rx: -0.42})
+  b.ring(0.055, 0.006, 0, 0.845, -0.27, {c: STEEL, n: 24, m: 6, rx: PI / 2 - 0.42})
+  // front shield: a bent frame, clear in the middle
+  const F = [
+    [-0.19, 0.78, -0.13],
+    [-0.2, 0.93, -0.14],
+    [-0.15, 1.05, -0.17],
+    [0, 1.09, -0.17],
+    [0.15, 1.05, -0.17],
+    [0.2, 0.93, -0.14],
+    [0.19, 0.78, -0.13],
+  ]
+  curve(b, F, 0.0095, ORANGE, {n: 8})
+  b.chamfer(0.34, 0.09, 0.035, 0, 0.775, -0.115, {c: [HULL, BLUE], r: 0.014, rx: -0.1})
+  for (let i = 0; i < F.length - 1; i++) {
+    const [p, q] = [F[i], F[i + 1]],
+      m = [0, 0.85, -0.085]
+    b.tri(p, q, m, {c: '#9fe4f5', glass: true})
+  }
+  // the lamp, on the other side of the glass
+  b.lathe(
+    [[0.001, -0.07], [0.04, -0.06], [0.062, -0.02], [0.066, 0.02], [0.058, 0.03]],
+    0,
+    0.845,
+    -0.04,
+    {c: [ORANGE, AMBER], n: 22, rx: PI / 2 - 0.12},
+  )
+  b.cyl(0.055, 0.012, 0, 0.843, -0.014, {c: '#fffcc7', rx: PI / 2 - 0.12, n: 22, glow: true})
+  b.chamfer(0.05, 0.1, 0.045, 0, 0.715, -0.24, {c: EDGE, r: 0.012})
 }
 define_('ride_scooter_deck', scooterDeck)
 define_('ride_scooter_bars', scooterBars)
-define_('ride_scooter_mirror', b => b.cyl(0.046, 0.004, 0, 0, 0, {c: '#ffffff', rx: PI / 2, n: 20, glow: true, s: [1.25, 1, 0.85]}))
 define('ride_scooter', b => {
   scooterDeck(b)
   b.at(0, 0.3, 0.42, 0, scooterBars)
@@ -144,7 +194,7 @@ const COBALT = '#2349e8',
 /** The hood and what sits on it, hinged at the dash so it can shake. Origin on the hinge. */
 function hood(b) {
   // a wedge that falls away to the nose, with a raised center and two slots
-  const top = z => 0 - 0.3 * z,
+  const top = z => 0 - 0.21 * z,
     side = (x0, x1, z0, z1, h, c, lift = 0) => {
       const at = (x, z, d) => [x, top(z) + lift - d, z]
       const q = (p, r, s, t, col) => {
@@ -162,9 +212,9 @@ function hood(b) {
   side(0.33, 0.4, 0, 0.34, 0.14, COBALT)
   side(0.4, 0.2, 0.34, 0.76, 0.14, COBALT_LIT)
   side(0.17, 0.13, 0.08, 0.6, 0.05, COBALT_LIT, 0.035)
-  for (const z of [0.2, 0.34, 0.48]) b.box(0.2, 0.012, 0.05, 0, top(z) + 0.036, z, {c: BLACK, rx: 0.29})
+  for (const z of [0.2, 0.34, 0.48]) b.box(0.2, 0.012, 0.05, 0, top(z) + 0.036, z, {c: BLACK, rx: 0.205})
   for (const s of [-1, 1]) {
-    b.box(0.03, 0.01, 0.5, s * 0.29, top(0.28) + 0.004, 0.28, {c: LIME, rx: 0.29, ry: s * 0.06})
+    b.box(0.03, 0.01, 0.5, s * 0.29, top(0.28) + 0.004, 0.28, {c: LIME, rx: 0.205, ry: s * 0.06})
     b.cyl(0.018, 0.02, s * 0.27, top(0.06) + 0.012, 0.06, {c: '#ffb52e', n: 10})
   }
   // the little antenna with a flag of its own color
@@ -216,8 +266,8 @@ function shell(b) {
   curve(b, [[-0.32, 1.645, -0.42], [0.32, 1.645, -0.42]], 0.024, GUN)
   b.chamfer(0.6, 0.04, 0.42, 0, 1.7, -0.2, {c: [LIME_DARK, LIME], r: 0.02})
   for (const s of [-1, 1]) {
-    b.cyl(0.062, 0.07, s * 0.15, 1.6, 0.07, {c: BLACK, rx: PI / 2, n: 14})
-    b.cyl(0.05, 0.012, s * 0.15, 1.6, 0.108, {c: '#ffb52e', rx: PI / 2, n: 14, glow: true})
+    b.cyl(0.062, 0.07, s * 0.15, 1.775, 0.0, {c: BLACK, rx: PI / 2, n: 14})
+    b.cyl(0.05, 0.012, s * 0.15, 1.775, 0.038, {c: '#ffb52e', rx: PI / 2, n: 14, glow: true})
   }
   // nose: grille and the lime lip
   b.chamfer(0.42, 0.22, 0.2, 0, 0.66, 0.98, {c: [BLACK, GUN], r: 0.04})
@@ -286,10 +336,10 @@ define_('radbug_spring', spring)
 export const RADBUG = {
   wheels: [[-0.62, 0.4, 0.72], [0.62, 0.4, 0.72], [-0.62, 0.4, -0.74], [0.62, 0.4, -0.74]],
   hood: [0, 0.98, 0.34],
-  dash: [0, 0.9, 0.24],
-  steering: [0, 0.99, 0.12],
+  dash: [0, 0.86, 0.24],
+  steering: [0, 0.98, 0.12],
 }
-export const SCOOTER = {stem: [0, 0.3, 0.42], mirrors: [0.325, 0.935, -0.232]}
+export const SCOOTER = {stem: [0, 0.3, 0.42], mirrors: [0.338, 0.95, -0.2815], dome: [0, 0.845, -0.27]}
 define('ride_radbug', b => {
   shell(b)
   b.at(...RADBUG.hood, 0, hood)

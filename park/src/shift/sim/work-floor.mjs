@@ -485,7 +485,10 @@ export function buildWorld({layout: D, stock, products, spots, burn, sizes = {}}
     levels: D.levels,
     grids,
     breakables: breakables({layout: D, stock}),
-    lines: rideLines(D),
+    /** The lines to ride, laid out the first time somebody rides. */
+    get lines() {
+      return rideLines(D, world)
+    },
     nav,
     links,
     landings,

@@ -5,6 +5,7 @@ import {piece} from '../../stage/stage-kit.mjs'
 import {RADBUG, SCOOTER} from './vehicle-models.mjs'
 import {createSpring} from './spring.mjs'
 import {drawnRide} from './pose.mjs'
+import {createPassenger} from './passenger.mjs'
 
 const at = (o, [x, y, z]) => {
   o.position.set(x, y, -z) // the models look along +z in the kit, and -z in the scene
@@ -51,23 +52,57 @@ const MAKE = {
     for (const s of [-1, 1]) {
       const m = new T.Mesh(new T.CircleGeometry(0.046, 24), glass)
       m.scale.set(1.25, 0.85, 1)
-      m.position.set(s * SCOOTER.mirrors[0], SCOOTER.mirrors[1], 0.281)
-      m.rotation.set(-0.06, s * -0.16, 0)
+      m.position.set(s * SCOOTER.mirrors[0], SCOOTER.mirrors[1], -SCOOTER.mirrors[2])
+      m.rotation.set(-0.06, s * -0.1, 0)
       m.userData.own = true
       stem.add(m)
     }
-    root.add(deck, stem)
+    const passenger = createPassenger()
+    at(passenger.root, SCOOTER.dome)
+    passenger.root.rotation.x = 0.42
+    passenger.root.scale.setScalar(1.3)
+    stem.add(passenger.root)
+    // Its lamp on the floor ahead.
+    const beam = new T.Mesh(
+      new T.PlaneGeometry(2.6, 4.2).rotateX(-Math.PI / 2),
+      new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: T.AdditiveBlending,
+        vertexShader:
+          'varying vec2 u;void main(){u=uv;vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;vec4 near=projectionMatrix*vec4(v.xyz*.95,1.);gl_Position.z=near.z/near.w*gl_Position.w;}',
+        fragmentShader:
+          'varying vec2 u;void main(){float w=.16+.84*u.y,x=abs(u.x-.5)*2./w;gl_FragColor=vec4(vec3(1.,.86,.55)*.17*smoothstep(1.,.2,x)*smoothstep(0.,.2,u.y)*smoothstep(1.,.35,u.y),1.);}',
+      }),
+    )
+    beam.position.set(0, 0.03, -3.1)
+    beam.userData.own = true
+    root.add(deck, stem, beam)
     return {
       root,
       shift: 0.34,
+      glow: [-1, 1].map(s => [[s * 0.03, 0.4, -1.03], [s * 0.2, 0.32, -0.8], [s * 0.222, 0.3, -0.3], [s * 0.222, 0.3, 0.45]]),
+      stemGlow: [
+        stem,
+        [-1, 1].map(s => [
+          [s * 0.03, 0.08, -0.03],
+          [s * 0.034, 0.4, 0.09],
+          [s * 0.034, 0.73, 0.22],
+          [s * 0.12, 0.765, 0.262],
+          [s * 0.26, 0.78, 0.31],
+        ]),
+      ],
       frame(ride, dt, now, share) {
         stem.rotation.y = -steer.step(ride.steer * 0.3, dt)
         root.position.y = 0.03 + (Math.sin(now * 2.6) * 0.012 + Math.sin(now * 19) * 0.0015 * ride.throttle) * share
+        passenger.frame(ride, dt, now, share)
         picture.offset.x = (picture.offset.x + ride.turning * dt * 0.12 + 1) % 1
       },
       end() {
+        passenger.end()
         picture.dispose()
         glass.dispose()
+        beam.material.dispose()
       },
     }
   },
@@ -77,7 +112,14 @@ const MAKE = {
     root.add(plank)
     return {
       root,
-      shift: 0.42,
+      shift: 0.6,
+      glow: [-1, 1].map(s => [
+        [0, 0.246, -0.6],
+        [s * 0.1, 0.245, -0.49],
+        [s * 0.165, 0.243, -0.1],
+        [s * 0.18, 0.243, 0.2],
+        [s * 0.15, 0.243, 0.46],
+      ]),
       frame(ride, dt, now, share) {
         root.position.y = 0.03 + Math.sin(now * 2.1) * 0.014 * share
         plank.rotation.z = -ride.lean * 0.75
@@ -105,13 +147,22 @@ const MAKE = {
       })
     column.rotation.x = -0.5
     column.add(disc)
-    grips(disc, [[-0.128, 0.03, 0.01, 0.2, 1.1], [0.128, 0.03, 0.01, -0.2, -1.1]])
+    grips(disc, [[-0.105, 0.088, 0.012, 0.25], [0.105, 0.088, 0.012, -0.25]])
     body.add(piece('radbug_shell'), hood, dash, column)
     root.add(body)
     let was = 0
     return {
       root,
       shift: 0.25,
+      glow: [-1, 1].map(s => [
+        [0, 0.972, -0.29],
+        [s * 0.29, 0.972, -0.29],
+        [s * 0.33, 1.1, -0.225],
+        [s * 0.318, 1.3, -0.13],
+        [s * 0.296, 1.57, 0.012],
+          [s * 0.15, 1.612, 0.012],
+          [0, 1.615, 0.01],
+      ]),
       frame(ride, dt, now, share) {
         disc.rotation.z = -steer.step(ride.steer * 1.5, dt)
         const jump = ride.vy - was
@@ -145,7 +196,8 @@ const MAKE = {
   },
 }
 
-export function createVehicleView(scene) {
+/** strips(root, paths) lays the tubes that show the charge. */
+export function createVehicleView(scene, strips) {
   const made = {}
   let shown = null
   const heading = new T.Group()
@@ -160,7 +212,9 @@ export function createVehicleView(scene) {
         if (shown) made[shown].root.removeFromParent()
         if (v) {
           if (!made[v]) {
-            made[v] = MAKE[v]()
+            const q = (made[v] = MAKE[v]())
+            strips(q.root, q.glow, v === 'radbug' ? 0.0105 : 0.0065)
+            if (q.stemGlow) strips(...q.stemGlow, 0.008)
             wireLight(made[v].root)
           }
           heading.add(made[v].root)

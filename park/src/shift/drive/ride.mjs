@@ -49,6 +49,7 @@ export const freshRide = (vehicle = 'foot', heading = 0) => ({
   under: null,
   land: 0,
   bumpy: 0,
+  debris: 0, // how deep in fallen things, 0..1
   carried: 0, // how far the ride turned the view in this step
   pressed: false, // nose against something, nearly standing
   stopped: 0, // seconds of that
@@ -62,12 +63,14 @@ export const freshRide = (vehicle = 'foot', heading = 0) => ({
 /** The vehicle's numbers with this load on it, worked out once for each load. */
 const worn = new Map()
 export function numbers(vehicle, load) {
+  // From the rounded load, so the numbers never depend on who asked first.
   const v = VEHICLES[vehicle],
-    key = vehicle + Math.round(load * 50)
+    step = Math.round(load * 50) / 50,
+    key = vehicle + step
   let n = worn.get(key)
   if (!n) {
     n = {...v}
-    for (const k in LOAD) n[k] = v[k] * (1 + LOAD[k] * load)
+    for (const k in LOAD) n[k] = v[k] * (1 + LOAD[k] * step)
     worn.set(key, n)
   }
   return n
