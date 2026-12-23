@@ -1,5 +1,5 @@
 // The stories themselves, land by land.
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {
   INK,
   flat,
@@ -356,7 +356,7 @@ S.collect = [
       x - 0.06,
       y0,
       -0.11,
-      {n: 10, c: [mix(K, INK, 0.3), mix(K, '#ffffff', 0.15)], s: [1, 1, 0.12]},
+      {n: 10, c: [mix(K, INK, 0.3), sunlit(K, 0.15)], s: [1, 1, 0.12]},
     )
     flat(b, disc(0.36, 18), -0.18, '#fffbe8', x, Y, 0, false)
     flat(b, disc(0.24, 16), -0.19, [I, J], x + 0.03, Y - 0.05, 0, false)
@@ -369,7 +369,7 @@ S.collect = [
         return [0.37 * cos(a), 0.37 * sin(a)]
       }).map(([u, v], i) => [u, v - 0.24]),
       -0.212,
-      mix(K, '#ffffff', 0.3),
+      sunlit(K, 0.3),
       x,
       Y + 0.24,
       0,
@@ -380,7 +380,7 @@ S.collect = [
     b.bar(
       [[x - 0.8, y0 + 0.1, -0.17], [x - 0.78, y0 + 0.28, -0.2], [x - 0.52, Y - 0.58, -0.23]],
       0.075,
-      {c: mix(K, '#ffffff', 0.18), n: 5, seg: 4},
+      {c: sunlit(K, 0.18), n: 5, seg: 4},
     )
     for (let i = 0; i < 5; i++)
       b.slab(leafP(0.2, 0.05), 0.03, x - 0.24 + 0.12 * i, Y + 0.38 - 0.03 * (i - 2) ** 2, -0.12, {c: i % 2 ? I : J, rz: 0.35 - 0.17 * i})
@@ -501,7 +501,7 @@ S.collect = [
             0,
             0,
             0,
-            {n: 10, c: [c, mix(c, '#ffffff', 0.25)], s: [1, 1, 0.45]},
+            {n: 10, c: [c, sunlit(c, 0.25)], s: [1, 1, 0.45]},
           )
           b.ring(r * 0.98, r * 0.05, 0, 0, 0, {c: '#fff0b8', rx: PI / 2, n: 10, m: 3, s: [1, 0.45, 1]})
           for (const s of [-1, 1]) {
@@ -706,7 +706,7 @@ S.clock = [
     const bloom = (x, y, r, a, d, n = 8, z = -0.19) => {
       for (let i = 0; i < n; i++)
         b.slab(leafP(r, r * 0.3), 0.02, x, y, z + 0.008 * (i % 2), {
-          c: i % 2 ? [mix(a, INK, 0.2), a] : [a, mix(a, '#ffffff', 0.35)],
+          c: i % 2 ? [mix(a, INK, 0.2), a] : [a, sunlit(a, 0.35)],
           rz: (i * tau) / n,
         })
       flat(b, gearP(r * 0.42, 8), z - 0.034, ['#c98a2f', '#ffe9a0'], x, y, 0, false)
@@ -793,7 +793,7 @@ S.cloud = [
     )
     b.ball(0.17, hw * 0.62, y0 + 0.22, -0.17, {c: [mix(Y1, INK, 0.15), Y1], detail: 1, s: [1, 1, 0.6]})
     for (let i = 0; i < 3; i++)
-      b.ring(0.172, 0.012, hw * 0.62, y0 + 0.22, -0.17, {c: mix(Y1, '#ffffff', 0.4), n: 14, m: 3, rz: i, ry: 0.5 * i, s: [1, 1, 0.62]})
+      b.ring(0.172, 0.012, hw * 0.62, y0 + 0.22, -0.17, {c: sunlit(Y1, 0.4), n: 14, m: 3, rz: i, ry: 0.5 * i, s: [1, 1, 0.62]})
     // a tall stool of cushions with the knitter on it
     for (let i = 0; i < 3; i++)
       b.ball(0.24 - 0.02 * i, -hw * 0.55, y0 + 0.12 + 0.13 * i, -0.17, {
@@ -936,7 +936,7 @@ S.cloud = [
           const q = (a, d) => P((i + a) / 4, (j + d) / 4),
             c = Q[(i * 2 + j * 3 + k) % 6]
           b.tri(q(0, 1), q(1, 1), q(1, 0), {c})
-          b.tri(q(0, 1), q(1, 0), q(0, 0), {c: mix(c, '#ffffff', 0.18)})
+          b.tri(q(0, 1), q(1, 0), q(0, 0), {c: sunlit(c, 0.18)})
         }
       b.slab(
         [[0, 0], [m * -0.26, 0.05], [0, 0.12]].sort((p, q) => p[0] - q[0] || p[1] - q[1]),
@@ -1000,7 +1000,7 @@ S.dig = [
         [0.86, '#7a5a4a'],
         [0.79, '#f7ecd2'],
         [0.74, mix(A, INK, 0.25)],
-        [0.68, mix(B, '#ffffff', 0.2)],
+        [0.68, sunlit(B, 0.2)],
         [0.63, A],
         [0.57, mix(A, INK, 0.55)],
       ].forEach(([r, c], i) => flat(b, rough(r, 0.09), -0.1 - 0.01 * i, c, 0, Y, 0, i > 2))
@@ -1270,7 +1270,7 @@ S.market = [
         [-0.46, 0.24, 0.06, '#8a4fe0'],
         [0.48, 0.28, 0.065, '#ff4f7a'],
       ].forEach(([x, y, r, c]) => {
-        q.ball(r, x, y, 0, {c: [mix(c, INK, 0.3), mix(c, '#ffffff', 0.2)], detail: 1, s: [1, 1, 0.6]})
+        q.ball(r, x, y, 0, {c: [mix(c, INK, 0.3), sunlit(c, 0.2)], detail: 1, s: [1, 1, 0.6]})
         q.slab([[-0.02, 0], [0.03, 0.02], [0.05, 0.09]], 0.012, x, y + r * 0.8, 0, {c: '#86c95d'})
       })
     }

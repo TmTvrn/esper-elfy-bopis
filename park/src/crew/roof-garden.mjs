@@ -1,7 +1,7 @@
 // Roof garden: a winding stone walk, raised beds with real planting, vines and lamps on the pergola, and a round lookout
 // at the south end where the crew can see the whole car park, the harbour and the train line.
 import {fit} from '../style/walls.mjs'
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {randomAt} from '../core/random.mjs'
 const NAVY = '#2c4560',
   INK = '#1c1826',
@@ -550,7 +550,7 @@ export function buildGardenWall({level = '2', y = 0}) {
         )
         const body = (u, h, c, l) => {
           b.slab([[-0.2, 0], [0.2, 0], [0.13, 0.55], [-0.13, 0.55]], 0.05, u, h, -0.12, {c, rz: l})
-          b.ball(0.2, u - l * 0.6, h + 0.7, -0.12, {c: mix(c, '#ffffff', 0.3), detail: 1, s: [1, 0.9, 0.35]})
+          b.ball(0.2, u - l * 0.6, h + 0.7, -0.12, {c: sunlit(c, 0.3), detail: 1, s: [1, 0.9, 0.35]})
           for (const s of [-1, 1]) {
             b.bar([[u - l * 0.6 + s * 0.07, h + 0.85, -0.12], [u - l * 0.6 + s * 0.17, h + 1.08, -0.12]], 0.02, {c: INK, n: 4})
             b.ball(0.045, u - l * 0.6 + s * 0.17, h + 1.1, -0.12, {c: POP, gem: 1})

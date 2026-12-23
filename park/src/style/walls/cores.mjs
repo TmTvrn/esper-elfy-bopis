@@ -1,5 +1,5 @@
 // Lift and stair towers: their doors, faces and crowns.
-import {mix, PI, cos, sin, tau} from '../../core/prop-kit.mjs'
+import {mix, sunlit, shaded, PI, cos, sin, tau} from '../../core/prop-kit.mjs'
 import {head, trim, crest, spandrel} from './mouldings.mjs'
 import {picture} from './pictures.mjs'
 import {star8, gear, moon, star5, crystal, leaf} from './ornaments.mjs'
@@ -33,7 +33,7 @@ function face(b, c, L, h, kind, dw, seed) {
   const freight = kind === 'freight' && (!!dw || ['crew', 'under'].includes(c.k)),
     body = freight ? '#2c4560' : c.body,
     frameCol = freight ? '#5d7f9a' : c.frame
-  b.box(L, h, PROUD, 0, h / 2, -PROUD / 2, {c: [body, mix(body, '#000000', 0.18)]})
+  b.box(L, h, PROUD, 0, h / 2, -PROUD / 2, {c: [body, shaded(body, 0.18)]})
   // base and cornice
   b.box(L + 0.08, 0.34, 0.17, 0, 0.17, -0.085, {c: freight ? '#1d2a3c' : c.deep, bevel: 0.025})
   b.box(L + 0.08, 0.06, 0.19, 0, 0.37, -0.095, {c: freight ? '#ff9a52' : c.metal})
@@ -452,7 +452,7 @@ function disguise(b, c, L, h, how, seed) {
     for (let i = 0; i < n; i++) {
       const w = L / n
       b.cyl(w * 0.54, h - 0.5, -L / 2 + w * (i + 0.5), 0.25 + (h - 0.5) / 2, -0.01, {
-        c: i % 2 ? col : mix(col, '#ffffff', 0.13),
+        c: i % 2 ? col : sunlit(col, 0.13),
         n: 8,
         s: [1, 1, 0.3],
       })
@@ -570,7 +570,7 @@ function disguise(b, c, L, h, how, seed) {
           a = y + 0.06,
           t = a + hh
         b.tri([x, a, f], [x + w, a, f], [x + w, t, f], [x, a, f], [x + w, t, f], [x, t, f], {c: col})
-        b.tri([x, t, f], [x + w, t, f], [x + w, t, -0.04], [x, t, f], [x + w, t, -0.04], [x, t, -0.04], {c: mix(col, '#000000', 0.3)})
+        b.tri([x, t, f], [x + w, t, f], [x + w, t, -0.04], [x, t, f], [x + w, t, -0.04], [x, t, -0.04], {c: shaded(col, 0.3)})
         x += w + 0.014
       }
     }
@@ -584,7 +584,7 @@ function disguise(b, c, L, h, how, seed) {
       y = h - 0.3 - r
     b.box(L - 0.04, 2 * r + 0.2, 0.07, 0, y, -0.07, {c: c.deep})
     b.ring(r, 0.07, 0, y, -0.13, {c: c.metal, n: 24, m: 5})
-    b.cyl(r, 0.05, 0, y, -0.105, {c: mix(c.glow, '#ffffff', 0.3), glow: true, rx: PI / 2, n: 24})
+    b.cyl(r, 0.05, 0, y, -0.105, {c: sunlit(c.glow, 0.3), glow: true, rx: PI / 2, n: 24})
     for (let i = 0; i < 12; i++) {
       const a = (i * PI) / 6
       b.box(0.04, i % 3 ? 0.08 : 0.15, 0.015, r * 0.8 * cos(a), y + r * 0.8 * sin(a), -0.14, {c: c.deep, rz: a - PI / 2})

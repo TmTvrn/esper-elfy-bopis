@@ -3,7 +3,7 @@
 import {every} from '../../core/clock.mjs'
 import {setPower, powerAt} from '../../render/power.mjs'
 import * as T from 'three'
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, shaded, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {
   gatherStillModel,
   gatherMovingModel,
@@ -272,7 +272,7 @@ function sweetcart(b) {
     for (let i = 0; i < 6; i++) {
       const x = -0.68 + i * 0.27,
         c = PARTY[i]
-      b.lathe([[0.09, 0], [0.105, 0.04], [0.1, 0.2], [0.07, 0.24]], x, 1.09, -0.2, {n: 8, c: [c, mix(c, '#ffffff', 0.4)]})
+      b.lathe([[0.09, 0], [0.105, 0.04], [0.1, 0.2], [0.07, 0.24]], x, 1.09, -0.2, {n: 8, c: [c, sunlit(c, 0.4)]})
       b.cyl(0.075, 0.04, x, 1.35, -0.2, {c: BR, n: 8})
       b.ball(0.03, x, 1.39, -0.2, {c: PINK, detail: 0})
     }
@@ -342,7 +342,7 @@ function cabinet(b, i) {
         [s * 0.43, 2.06, -0.3],
       ],
       0.016,
-      {c: mix(c, '#ffffff', 0.55), glow: true, n: 4, smooth: false},
+      {c: sunlit(c, 0.55), glow: true, n: 4, smooth: false},
     )
   }
   b.box(0.76, 0.62, 0.74, 0, 0.31, 0.02, {c: ['#170a26', PLUM]})
@@ -359,7 +359,7 @@ function cabinet(b, i) {
       n: 8,
       rx: 0.42,
     })
-  b.box(0.72, 0.02, 0.7, 0, 0.012, -0.02, {c: mix(c, '#000000', 0.4)})
+  b.box(0.72, 0.02, 0.7, 0, 0.012, -0.02, {c: shaded(c, 0.4)})
 }
 
 function atlas() {
@@ -375,7 +375,7 @@ function atlas() {
     // marquee, 512 x 128
     const m = g.createLinearGradient(0, 0, 512, 0)
     m.addColorStop(0, c)
-    m.addColorStop(0.5, mix(c, '#ffffff', 0.35))
+    m.addColorStop(0.5, sunlit(c, 0.35))
     m.addColorStop(1, c)
     g.fillStyle = m
     g.fillRect(0, 0, 512, 128)
@@ -413,7 +413,7 @@ function atlas() {
       px(4.5, 11.6, 0.7, 0.7, '#fff')
       px(16, 5, 2, 3, c)
       px(26, 3, 2, 5, c)
-      px(16.5, 8, 1, 3, mix(c, '#ffffff', 0.4))
+      px(16.5, 8, 1, 3, sunlit(c, 0.4))
     }
     if (i === 2) {
       for (let k = 0; k < 8; k++) px(k * 4.3, 20 - ((k * 5) % 7) * 0.8, 4.2, 6, '#5a3a8e')

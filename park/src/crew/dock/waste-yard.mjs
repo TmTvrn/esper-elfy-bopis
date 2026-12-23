@@ -1,7 +1,7 @@
 // The waste yard behind the dock hall: a walled court with a compactor, a baler and six sorting chutes under one low roof.
 // Everything the park throws away ends here, so each stream has its own colour from the hatch rooms to the truck.
 import {fit} from '../../style/walls.mjs'
-import {mix, PI} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 const NAVY = '#2c4560',
   BLUE = '#5d7f9a',
@@ -159,7 +159,7 @@ export function buildWasteYard({level = '0', x = -70, z = 85, y = 0}) {
       ]
       STREAMS.forEach(([, c], i) =>
         b.at(8.15 + i * 0.78, 0, D - 0.75, 0, () => {
-          const L = mix(c, '#ffffff', 0.22),
+          const L = sunlit(c, 0.22),
             Q = mix(c, INK, 0.45)
           b.lathe([[0.27, 0], [0.35, 0.12], [0.36, 0.86], [0.3, 1.02]], 0, 0.02, 0, {c: [Q, c], n: i % 2 ? 6 : 12, s: [1, 1, 0.94]})
           b.cyl(0.36, 0.07, 0, 1.02, 0, {c: INK, n: i % 2 ? 6 : 12})

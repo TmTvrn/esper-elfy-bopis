@@ -3,7 +3,7 @@
 import {onTrack} from '../shift/play/radbug-course.mjs'
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {solid, place, define, mix, clamp, tau, sin, cos} from '../core/prop-kit.mjs'
+import {solid, place, define, mix, sunlit, clamp, tau, sin, cos} from '../core/prop-kit.mjs'
 import {pool, ribbon, fall, between} from '../render/water.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {rockTop} from '../building/mountain.mjs'
@@ -677,7 +677,7 @@ define('ftree_c', b => {
       e = [cos(a) * R, 4.35 + (i % 3) * 0.12, sin(a) * R],
       t = [0, 4.75, 0]
     b.tri(t, p, e, {c})
-    b.tri(t, e, q, {c: mix(c, '#fff', 0.2)})
+    b.tri(t, e, q, {c: sunlit(c, 0.2)})
     b.tri(t, e, p, {c: mix(c, '#6a3f86', 0.3)})
     b.tri(t, q, e, {c: mix(c, '#6a3f86', 0.35)})
   }

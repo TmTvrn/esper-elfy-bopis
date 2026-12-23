@@ -1,5 +1,5 @@
 // Who lives on the lake, and the small things people leave along it. Drawn from park/land-out.mjs after the lake itself.
-import {place, define, mix, clamp, PI, tau, sin, cos, SOUTH, EAST} from '../core/prop-kit.mjs'
+import {place, define, mix, sunlit, clamp, PI, tau, sin, cos, SOUTH, EAST} from '../core/prop-kit.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {lawn, WALK} from './shore.mjs'
@@ -289,7 +289,7 @@ define('willow_out', b => {
       ux = -sin(a) * w,
       uz = cos(a) * w,
       c = ['#6cc07a', '#a9d66a', '#4fae7c'][i % 3]
-    two(b, [x - ux, 5.05, z - uz], [x + ux, 5.05, z + uz], [x * 1.05, h, -1.6 + (z + 1.6) * 1.05], {c: [c, mix(c, '#ffffff', 0.18)]})
+    two(b, [x - ux, 5.05, z - uz], [x + ux, 5.05, z + uz], [x * 1.05, h, -1.6 + (z + 1.6) * 1.05], {c: [c, sunlit(c, 0.18)]})
     if (i % 6 === 0) b.ball(0.1, x * 1.05, h - 0.05, -1.6 + (z + 1.6) * 1.05, {detail: 0, c: i % 4 ? WARM : '#ff9fbf', glow: true})
   }
 })

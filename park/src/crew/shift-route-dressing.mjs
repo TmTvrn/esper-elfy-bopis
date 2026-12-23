@@ -1,7 +1,7 @@
 // The plain faces along a shift: the clock-in porch, the base desk at Drive Up, the receiving counters, the backs of the
 // wardrobe screens and the wash-room wall. Each gets something the crew made, used or left there.
 import {fit} from '../style/walls.mjs'
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {board} from '../style/signage.mjs'
 import {buildCurtains} from './painted-surfaces.mjs'
 import {crewFace} from './wall-backs.mjs'
@@ -694,7 +694,7 @@ export function buildReceivingCounterBacks({level = '0', y = 0}) {
             g.fillStyle = '#5a3a6e'
             for (let j = 0; j < 11; j++) for (const s of [-1, 1]) drawDisc(g, -w / 2 + (w * j) / 10, (s * h) / 2, h * 0.035, '#5a3a6e')
             for (let j = 0; j < 7; j++) for (const s of [-1, 1]) drawDisc(g, (s * w) / 2, -h / 2 + (h * j) / 6, h * 0.035, '#5a3a6e')
-            g.fillStyle = mix(c, '#ffffff', 0.25)
+            g.fillStyle = sunlit(c, 0.25)
             g.fillRect(-w * 0.42, -h * 0.38, w * 0.84, h * 0.56)
             g.save()
             g.beginPath()
@@ -1086,7 +1086,7 @@ const frame = (key, level, x, y, z, ang, w, h, v, c) =>
   )
 const cart = (g, x, y, s, c) => {
   rr(g, x - s, y - s * 0.62, s * 2, s * 0.5, s * 0.1, c)
-  rr(g, x + s * 0.45, y - s * 1.15, s * 0.5, s * 0.6, s * 0.1, mix(c, '#ffffff', 0.3))
+  rr(g, x + s * 0.45, y - s * 1.15, s * 0.5, s * 0.6, s * 0.1, sunlit(c, 0.3))
   for (const q of [-0.6, 0.6]) {
     drawDisc(g, x + q * s, y, s * 0.22, INK)
     drawDisc(g, x + q * s, y, s * 0.09, CREAM)
@@ -1205,7 +1205,7 @@ const PIC = {
       g.translate(u, v)
       g.rotate((rnd(i + 3) - 0.5) * 0.05)
       rr(g, -r * 1.12, -r * 1.12, r * 2.24, r * 2.24, 8, '#e2b45c')
-      rr(g, -r, -r, 2 * r, 2 * r, 4, mix(c, '#ffffff', 0.45))
+      rr(g, -r, -r, 2 * r, 2 * r, 4, sunlit(c, 0.45))
       if (i === 0) {
         for (const s of [-1, 1]) {
           g.save()

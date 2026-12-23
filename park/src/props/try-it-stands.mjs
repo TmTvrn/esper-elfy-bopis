@@ -3,7 +3,7 @@
 // sides for whoever is waiting. The body is a plan prop (try_<key>, solid); what moves and the answer to E are made
 // here. The bathrooms use their own basins.
 import * as T from 'three'
-import {builder, define, solid, lit, glass, mix, PI, sin, cos} from '../core/prop-kit.mjs'
+import {builder, define, solid, lit, glass, mix, sunlit, PI, sin, cos} from '../core/prop-kit.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {every} from '../core/clock.mjs'
 import {cue} from '../sound/index.mjs'
@@ -125,7 +125,7 @@ const GRIP = {
 const MAT = {r: 0.72, z: -0.14}
 
 function mat(b, L) {
-  const floor = mix(L.floor[1], '#ffffff', 0.22),
+  const floor = sunlit(L.floor[1], 0.22),
     print = L.floor[2],
     edge = mix(L.glow, L.floor[1], 0.2),
     {r: R, z: Z} = MAT

@@ -1,6 +1,6 @@
 // What the show remembers, on the three bare walls backstage of Grin: a hundred nights of bills pasted over each other at
 // the street end, the cast's height chart opposite the costumes, and the back of the great moon flat at the north end.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel, BR, setLandMetal} from '../../motion/merged-models.mjs'
 import {board} from '../../style/signage.mjs'
 const G = 1.52,
@@ -252,7 +252,7 @@ function person(b, h, c, k) {
     const a = (i * tau) / 12
     q.push([hr * cos(a) * (k === 1 ? 1.25 : 1), hr * sin(a)])
   }
-  b.slab(q, 0.055, 0, hy, -0.005, {c: [c, mix(c, '#ffffff', 0.3)]})
+  b.slab(q, 0.055, 0, hy, -0.005, {c: [c, sunlit(c, 0.3)]})
   pair(0, hy + 0.02, hr * 0.28)
   b.bar(
     [[-hr * 0.45, hy - hr * 0.38, -0.045], [0, hy - hr * 0.62, -0.045], [hr * 0.45, hy - hr * 0.38, -0.045]],

@@ -2,7 +2,7 @@
 // the fire pumps stand behind a louvred door; the crew have a door and a lamp of their own; the kitchen upstairs has a bay
 // window with somebody always at it. Two signs only: Drive Up and Crew.
 import {fit} from '../style/walls.mjs'
-import {mix, PI, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, sin, cos} from '../core/prop-kit.mjs'
 import {board} from '../style/signage.mjs'
 import {randomAt} from '../core/random.mjs'
 const NAVY = '#2c4560',
@@ -309,7 +309,7 @@ export function buildKitchenBayWindow({level = '1', y = 0}) {
         }
         // the three at the glass: one eats, one waves, one is asleep on its hand
         const who = (x, c, k) => {
-          const L = mix(c, '#ffffff', 0.25)
+          const L = sunlit(c, 0.25)
           b.lathe(
             [[0.34, 0], [0.4, 0.3], [0.3, 0.72], [0.16, 0.86]],
             x,

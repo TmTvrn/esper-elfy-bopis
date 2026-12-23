@@ -2,7 +2,7 @@
 // All original little aliens.
 import * as T from 'three'
 import {ctx, V} from '../core/scene-context.mjs'
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {runNearCamera} from '../motion/near-camera.mjs'
 import {model} from '../motion/machine-kit.mjs'
 import {cue} from '../sound/index.mjs'
@@ -40,7 +40,7 @@ function figure(kind, L) {
     coat = L.wall[2],
     dark = mix(coat, INK, 0.35),
     trim = L.metal[0],
-    apron = mix(L.wall[0], '#ffffff', 0.55)
+    apron = sunlit(L.wall[0], 0.55)
   const body = model(b => {
     for (const x of [-0.14, 0.14]) {
       b.ball(0.11, x, 0.07, 0.03, {c: dark, s: [1, 0.65, 1.35], detail: 1})

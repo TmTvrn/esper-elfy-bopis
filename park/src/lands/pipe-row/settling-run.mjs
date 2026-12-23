@@ -1,6 +1,6 @@
 // Pipe Row and the Lagoon: the settling run, the filter wheel that turns, and the pool of clean water.
 import * as T from 'three'
-import {builder, solid, lit, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {builder, solid, lit, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {ribbon, pool, fall} from '../../render/water.mjs'
 import {every} from '../../core/clock.mjs'
 import {since} from '../../motion/turn-of-the-tide.mjs'
@@ -11,7 +11,7 @@ const Y = 0.08,
   [CU, DK] = LANDS.pipe.metal,
   IRON = '#34303f',
   GOO = '#b4f53a',
-  BRASS = mix(CU, '#ffffff', 0.18),
+  BRASS = sunlit(CU, 0.18),
   JADE = '#3fd6a4'
 
 function run(b) {

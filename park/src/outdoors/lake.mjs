@@ -1,6 +1,6 @@
 // On and around the lake: the two rides, the pier and its sky ferry, the beach, the lookout, and places to sit and watch.
 // Park metres: x east, y up, z north. The land and the water itself are in park/shore.mjs.
-import {place, define, mix, PI, tau, sin, cos, NORTH, SOUTH, EAST, WEST} from '../core/prop-kit.mjs'
+import {place, define, mix, sunlit, PI, tau, sin, cos, NORTH, SOUTH, EAST, WEST} from '../core/prop-kit.mjs'
 import {fall, ring} from '../render/water.mjs'
 import {wakeInlay} from './painted-finishes.mjs'
 import {OUT} from '../style/outdoor-colors.mjs'
@@ -332,7 +332,7 @@ function pier() {
           const z = (-L * (i + 0.5)) / n,
             y = Math.min(DECK, 0.12 + -z * 0.045)
           b.box(2.5, 0.09, L / n - 0.03, 0, y - 0.045, z, {
-            c: mix(['#c98f6a', '#b67d62', '#d9a37a', '#a8705c'][Math.floor(randomAt2(i) * 4)], '#fff', randomAt2(i, 2) * 0.1),
+            c: sunlit(['#c98f6a', '#b67d62', '#d9a37a', '#a8705c'][Math.floor(randomAt2(i) * 4)], randomAt2(i, 2) * 0.1),
           })
         }
         for (const s of [-1, 1]) {

@@ -3,7 +3,7 @@
 // (the Switchyard). And upstairs in the Collectors' Quarter, a collectible that has outgrown its box. Also the type cabinet behind the press, and the three plants to remember. Places stand in plan_north.py.
 import * as T from 'three'
 import {ctx} from '../../core/scene-context.mjs'
-import {define, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {define, mix, shaded, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {hero, lean} from '../../core/lean-builder-flat.mjs'
 import {LANDS} from '../../core/lands.mjs'
 const PAPER = '#fbeccb',
@@ -293,7 +293,7 @@ function outgrown(b, x, z, ang, out, k = 1) {
       // plinth, back, sides with a round hole, and pearl posts
       b.chamfer(W + 0.24, 0.2, D + 0.24, 0, 0.1, 0, {c: [RUBY2, RUBY], r: 0.04})
       b.box(W + 0.1, 0.05, D + 0.1, 0, 0.22, 0, {c: PEARL})
-      b.box(W - 0.1, H - 0.24, 0.06, 0, 0.24 + (H - 0.24) / 2, D / 2 - 0.05, {c: [mix(BOX, '#000000', 0.4), BOX]})
+      b.box(W - 0.1, H - 0.24, 0.06, 0, 0.24 + (H - 0.24) / 2, D / 2 - 0.05, {c: [shaded(BOX, 0.4), BOX]})
       for (const s of [-1, 1]) {
         b.box(0.06, H - 0.24, D - 0.1, s * (W / 2 - 0.05), 0.24 + (H - 0.24) / 2, 0, {c: [BOX, '#3b8a62']})
         for (const d of [-1, 1])
@@ -475,7 +475,7 @@ function keeper(b) {
     b.box(3.0, 0.14, 0.3, 0, 5.1 + DROP, 0, {c: [STEEL2, STEEL]})
     for (const s of [-1, 1])
       b.bar([[s * 0.42, 5.05 + DROP, 0], [s * 0.42, 4.3, 0]], 0.05, {c: [STEEL2, STEEL], n: 6})
-    b.chamfer(1.25, 1.45, 0.66, 0, 3.62, 0, {c: [mix(NAVY, '#000000', 0.3), '#4a4fae'], r: 0.1, top: [1.25, 1]})
+    b.chamfer(1.25, 1.45, 0.66, 0, 3.62, 0, {c: [shaded(NAVY, 0.3), '#4a4fae'], r: 0.1, top: [1.25, 1]})
     b.box(0.12, 1.3, 0.7, 0, 3.62, 0, {c: GOLD})
     // head: two lamps under a flat cap
     b.chamfer(1.12, 0.5, 0.56, 0, 4.56, 0, {c: [NAVY, '#3a3f92'], r: 0.08})

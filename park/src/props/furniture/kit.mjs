@@ -1,6 +1,6 @@
 // Shared shapes and small parts of the street furniture: thinned builders that keep the set inside its triangle budgets, flat
 // outlines, leaves and blooms, and the three waste openings that look the same in every land.
-import {define as defineProp, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {define as defineProp, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 
 // The three waste openings keep one colour and one shape in every land, so nobody has to relearn them.
 export const BOTTLE = '#62e2ee',
@@ -139,7 +139,7 @@ export const sprig = (b, x, y, z, n, len, up, c, w = 0.09, from = 0) => {
       [x, y, z],
       [x + sin(a) * l, y + up * (1 - (i % 2) * 0.35), z + cos(a) * l],
       w,
-      i % 2 ? c : mix(c, '#ffffff', 0.12),
+      i % 2 ? c : sunlit(c, 0.12),
       up * 0.45 + 0.04,
     )
   }

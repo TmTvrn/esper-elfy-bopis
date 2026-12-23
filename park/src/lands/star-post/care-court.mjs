@@ -1,5 +1,5 @@
 // The care court: fronts for First aid and the Calm room, and the meeting star that everyone can find.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {sunlit, shaded, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {INK, TEAL, DEEP, CREAM, WARM, GOLD, DIM} from './palette.mjs'
@@ -29,7 +29,7 @@ function porthole(b, x, y, r, glow, cloth) {
           s * u,
           0,
           -0.06,
-          {c: mix(cloth, '#ffffff', (i % 2) * 0.16), n: 5},
+          {c: sunlit(cloth, (i % 2) * 0.16), n: 5},
         )
       }
     b.box(r * 1.7, 0.03, 0.03, 0, r * 0.62, -0.1, {c: GOLD})
@@ -44,9 +44,9 @@ function front(b, x0, x1, door, A, B, acc, glow, cloth) {
   const slab = (u0, u1, y0, y1, z, d, o) => b.box(u1 - u0, y1 - y0, d, (u0 + u1) / 2, Y + (y0 + y1) / 2, Z + z, o)
   for (const [u, v] of [[x0, door - dw / 2], [door + dw / 2, x1]]) {
     slab(u, v, 0, H, 0.07, 0.14, {c: [A, B]})
-    slab(u, v, 0, 0.42, 0.13, 0.22, {c: mix(A, '#000000', 0.35), bevel: 0.03})
+    slab(u, v, 0, 0.42, 0.13, 0.22, {c: shaded(A, 0.35), bevel: 0.03})
     slab(u, v, 0.42, 0.48, 0.15, 0.24, {c: GOLD})
-    slab(u, v, 1.0, 1.05, 0.15, 0.06, {c: mix(B, '#ffffff', 0.2)})
+    slab(u, v, 1.0, 1.05, 0.15, 0.06, {c: sunlit(B, 0.2)})
   }
   slab(door - dw / 2, door + dw / 2, dh, H, 0.07, 0.14, {c: [A, B]})
   // door frame: two posts, a round head with a lit fan, a mat of light
@@ -64,7 +64,7 @@ function front(b, x0, x1, door, A, B, acc, glow, cloth) {
         [0.12 * cos(a - e), 0.1 + 0.12 * sin(a - e), -0.08],
         [0.12 * cos(a + e), 0.1 + 0.12 * sin(a + e), -0.08],
         [0.66 * cos(a), 0.1 + 0.66 * sin(a), -0.08],
-        {c: i % 2 ? acc : mix(acc, '#ffffff', 0.5), glow: true},
+        {c: i % 2 ? acc : sunlit(acc, 0.5), glow: true},
       )
       b.tri(
         [0.12 * cos(a + e), 0.1 + 0.12 * sin(a + e), -0.08],
@@ -78,12 +78,12 @@ function front(b, x0, x1, door, A, B, acc, glow, cloth) {
   })
   // cornice, frieze of stars, corner posts
   slab(x0 - 0.02, x1 + 0.02, 3.92, 4.04, 0.17, 0.34, {c: GOLD, bevel: 0.03})
-  slab(x0, x1, 4.04, H, 0.13, 0.2, {c: mix(A, '#000000', 0.15)})
+  slab(x0, x1, 4.04, H, 0.13, 0.2, {c: shaded(A, 0.15)})
   slab(x0 - 0.02, x1 + 0.02, H - 0.12, H, 0.18, 0.38, {c: DIM, bevel: 0.03})
   for (let i = 0, n = Math.round(w / 0.62); i < n; i++)
     starPlate(b, i % 2 ? 0.15 : 0.21, x0 + (w * (i + 0.5)) / n, Y + 4.46, Z + 0.25, {c: i % 2 ? acc : GOLD, ry: PI})
   for (const x of [x0 + 0.09, x1 - 0.09]) {
-    b.chamfer(0.2, H, 0.32, x, Y + H / 2, Z + 0.14, {c: [mix(A, '#000000', 0.2), B], r: 0.05})
+    b.chamfer(0.2, H, 0.32, x, Y + H / 2, Z + 0.14, {c: [shaded(A, 0.2), B], r: 0.05})
     for (const y of [0.5, 1.05, 3.98]) b.chamfer(0.27, 0.08, 0.38, x, Y + y, Z + 0.15, {c: GOLD, r: 0.02})
   }
 }
@@ -115,7 +115,7 @@ function rooms(b) {
       x,
       Y + 2.55,
       Z + 0.46,
-      {c: [mix(c, '#ffffff', 0.2), '#fff8e6'], n: 7, glow: true},
+      {c: [sunlit(c, 0.2), '#fff8e6'], n: 7, glow: true},
     )
     b.cyl(0.1, 0.05, x, Y + 2.69, Z + 0.46, {c: GOLD, n: 7, r2: 0.04})
   }

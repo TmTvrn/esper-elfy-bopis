@@ -1,5 +1,5 @@
 // Paper cuts for the shop windows: flat shapes, hills, frames, light and stars, and the small somebody in every story.
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 
 export const INK = '#1d1230',
   CREAM = '#fff0cf',
@@ -47,7 +47,7 @@ export const moonP = (r, n = 11, open = 0.5) => {
 }
 
 // a strip of paper across the window whose upper edge follows f(u), u from -1 to 1, with a pale cut edge
-export function hill(b, w, z, f, c, edge = mix(Array.isArray(c) ? c[1] : c, '#ffffff', 0.3), n = 16) {
+export function hill(b, w, z, f, c, edge = sunlit(Array.isArray(c) ? c[1] : c, 0.3), n = 16) {
   const {hw, y0} = w,
     at = i => -1 + (2 * i) / n,
     low = [],
@@ -68,7 +68,7 @@ export function hill(b, w, z, f, c, edge = mix(Array.isArray(c) ? c[1] : c, '#ff
 export function frame(b, w, f, c, z = -0.255) {
   const {hw, y0, top} = w,
     n = 9,
-    e = mix(c, '#ffffff', 0.22),
+    e = sunlit(c, 0.22),
     q = (a, p, r, s, k, g = true) => {
       b.tri(a, p, r, {c: k, glow: g})
       b.tri(a, r, s, {c: k, glow: g})
@@ -156,7 +156,7 @@ export function pip(
     () => {
       b.lathe([[0.1, 0], [0.23, 0.06], [0.26, 0.2], [0.19, 0.4], [0.1, 0.5]], 0, sit ? 0 : 0.06, 0, {n: 7, c: [mix(a, INK, 0.3), a]})
       if (!sit) for (const k of [-1, 1]) b.ball(0.085, k * 0.12, 0.05, -0.05, {c: mix(a, INK, 0.35), detail: 0, s: [1, 0.7, 1.3]})
-      b.ball(0.25, 0, 0.68, 0, {c: [a, mix(a, '#ffffff', 0.25)], n: 7, s: [1.15, 0.9, 1]})
+      b.ball(0.25, 0, 0.68, 0, {c: [a, sunlit(a, 0.25)], n: 7, s: [1.15, 0.9, 1]})
       const E =
         eyes === 1
           ? [[0, 0.11]]

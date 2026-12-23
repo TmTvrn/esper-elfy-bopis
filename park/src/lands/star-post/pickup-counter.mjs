@@ -1,7 +1,7 @@
 // The Pickup counter, seen by a guest: a rail and a number to wait by, a bench, a table to try things on, a low ledge for
 // small guests, a bell to call with; on top the card, stickers and ribbon; behind it an alcove for each size of order.
 // Also the seat corner by the door arch, and the picture on the back of the first toy shelf.
-import {mix, PI, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, sin, cos} from '../../core/prop-kit.mjs'
 import {starPlate} from '../../core/star-plate.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {INK, TEAL, DEEP, CREAM, WARM, GOLD, DIM} from './palette.mjs'
@@ -102,7 +102,7 @@ function counter(b) {
       b.bar(
         [[x, 0.21, 0.03], [x + 0.01, 0.1, 0.07], [x - 0.015, 0.03, 0.05 + 0.02 * (i % 2)]],
         0.016,
-        {c: mix(GIFT[i], '#ffffff', 0.2), n: 4, seg: 6},
+        {c: sunlit(GIFT[i], 0.2), n: 4, seg: 6},
       )
     }
   })
@@ -233,7 +233,7 @@ function corner(b) {
           })
         for (const [x, h, c] of [[-0.44, 0.42, '#2fd6c4'], [-0.2, 0.28, '#ffcf3a']]) {
           b.lathe([[(0.11 * h) / 0.4, 0], [(0.08 * h) / 0.4, h * 0.5], [0.03, h * 0.66]], x, 1.82, -0.14, {c, n: 8, s: [1, 1, 0.4]})
-          b.ball((0.075 * h) / 0.4, x, 1.82 + h * 0.78, -0.14, {c: mix(c, '#ffffff', 0.2), detail: 1, s: [1, 1, 0.5]})
+          b.ball((0.075 * h) / 0.4, x, 1.82 + h * 0.78, -0.14, {c: sunlit(c, 0.2), detail: 1, s: [1, 1, 0.5]})
         }
         b.box(0.12, 0.09, 0.05, -0.32, 2.0, -0.17, {c: ROSE})
         b.box(0.02, 0.095, 0.052, -0.32, 2.0, -0.17, {c: CREAM})

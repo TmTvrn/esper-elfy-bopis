@@ -1,5 +1,5 @@
 // Flat outlines and small shapes that every land's walls are decorated with.
-import {shade, tau, PI, cos, sin, mix} from '../../core/prop-kit.mjs'
+import {shade, tau, PI, cos, sin, sunlit, shaded} from '../../core/prop-kit.mjs'
 
 // A small shade on a wall or a post: the light falls down, nobody looks into it.
 export const cup = (b, c, x, y, z, R = 0.12, col = c.metal, n = 6) =>
@@ -53,8 +53,8 @@ export function leaf(b, x, y, z, len, a, col, wid = 0.12, lift = 0.05) {
     r = p(0.45, 0.5),
     m = p(0.5, 0, lift),
     e = p(1, 0)
-  const L = mix(col, '#ffffff', 0.16),
-    R = mix(col, '#000000', 0.14)
+  const L = sunlit(col, 0.16),
+    R = shaded(col, 0.14)
   b.tri(o, m, l, {c: L})
   b.tri(l, m, e, {c: L})
   b.tri(o, r, m, {c: R})

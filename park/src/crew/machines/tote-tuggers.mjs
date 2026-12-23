@@ -1,7 +1,7 @@
 // Tote trains in the Underway: two tuggers with three cars each.
 import * as T from 'three'
 import {ctx} from '../../core/scene-context.mjs'
-import {mix, PI} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI} from '../../core/prop-kit.mjs'
 import {pathRoute} from '../../core/path-route.mjs'
 import {runNearCamera} from '../../motion/near-camera.mjs'
 import {add, glowing, model} from '../../motion/machine-kit.mjs'
@@ -72,7 +72,7 @@ export function runTuggers(moves) {
               x = i < 2 ? -0.2 : 0.2,
               y = i % 2 ? 0.72 : 0.46
             b.chamfer(0.38, 0.24, 0.56, x, y, 0, {c: [mix(c, '#171522', 0.3), c], r: 0.025})
-            b.box(0.4, 0.035, 0.6, x, y + 0.13, 0, {c: mix(c, '#ffffff', 0.35)})
+            b.box(0.4, 0.035, 0.6, x, y + 0.13, 0, {c: sunlit(c, 0.35)})
             b.box(0.16, 0.05, 0.02, x, y, -0.29, {c: '#fff4da'})
             b.box(0.16, 0.05, 0.02, x, y, 0.29, {c: '#fff4da'})
           }
