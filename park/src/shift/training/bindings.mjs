@@ -31,7 +31,17 @@ export const ACTIONS = {
 }
 export const DEVICES = ['keys', 'pad', 'touch']
 
-const PAD_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Start', 'L3', 'R3', 'D-up', 'D-down', 'D-left', 'D-right']
+// What is written on each pad, by family; '' is any other pad, whose four buttons are shown by where they lie. pad-marks.mjs draws the signs.
+const CROSS = ['⇡', '⇣', '⇠', '⇢'],
+  PAD_NAMES = {
+    xbox: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'LS', 'RS', ...CROSS],
+    playstation: ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'Create', 'Options', 'L3', 'R3', ...CROSS],
+    nintendo: ['B', 'A', 'Y', 'X', 'L', 'R', 'ZL', 'ZR', '-', '+', 'LS', 'RS', ...CROSS],
+    '': ['◒', '◑', '◐', '◓', 'LB', 'RB', 'LT', 'RT', 'Select', 'Start', 'LS', 'RS', ...CROSS],
+  }
+export const padMark = (button, family = '') => (PAD_NAMES[family] || PAD_NAMES[''])[button] || ''
+// The shoulders turn pages while a screen is up. They cannot be changed, so they are no actions; on the keyboard the ping key goes on.
+const TURNS = {prev: 4, next: 5}
 const KEY_NAMES = {
   Space: 'Space',
   Tab: 'Tab',
@@ -87,8 +97,12 @@ export function rebind(own, action, code) {
 
 const MOVE = {keys: 'W A S D', pad: 'Left stick', touch: 'Stick'}
 const LOOK = {keys: 'Mouse', pad: 'Right stick', touch: 'Drag'}
-/** What a prompt writes for an action on the device last touched: 'E', 'A' or 'Use'. */
-export function labelFor(action, device = 'keys', own = {}) {
+/** What a prompt writes for an action on the device last touched: 'E', 'A' or 'Use'. family: whose pad it is. */
+export function labelFor(action, device = 'keys', own = {}, family = 'xbox') {
+  if (action in TURNS) {
+    if (device === 'pad') return padMark(TURNS[action], family)
+    return device === 'keys' && action === 'next' ? labelFor('ping', device, own) : ''
+  }
   if (action === 'look') return LOOK[device]
   if (action === 'move') {
     if (device !== 'keys') return MOVE[device]
@@ -98,8 +112,8 @@ export function labelFor(action, device = 'keys', own = {}) {
   const a = ACTIONS[action]
   if (!a) return ''
   if (device === 'pad') {
-    if (action === 'run') return 'RT'
-    return a.pad ? PAD_NAMES[a.pad[0]] : ''
+    if (action === 'run') return padMark(7, family)
+    return a.pad ? padMark(a.pad[0], family) : ''
   }
   if (device === 'touch') return a.touch || ''
   const code = keysFor(own)[action]?.[0]

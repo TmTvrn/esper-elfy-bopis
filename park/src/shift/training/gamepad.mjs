@@ -13,6 +13,16 @@ export const PAD = {
   boostAfter: 0.22,
 }
 
+/** Whose pad it is, by what it calls itself; '' when nobody knows. Only the marks on the screen depend on it. */
+export const padFamily = (id = '') =>
+  /xbox|xinput|045e/i.test(id)
+    ? 'xbox'
+    : /054c|dualsense|dualshock|playstation|wireless controller/i.test(id)
+      ? 'playstation'
+      : /057e|nintendo|switch|joy-?con/i.test(id)
+        ? 'nintendo'
+        : ''
+
 /** A stick as {x, y}: the dead zone is a circle, and what is left is stretched back to 0..1 and curved. */
 export function shape(x = 0, y = 0, dead = PAD.dead, curve = PAD.curve) {
   const r = Math.hypot(x, y)
