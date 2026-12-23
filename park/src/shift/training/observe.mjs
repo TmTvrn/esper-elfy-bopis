@@ -32,7 +32,7 @@ export function createObserver() {
         held: v.cart.held,
         riding: !!me.ride?.on,
         turning: rate > 0.6,
-        hand: !!day.hand,
+        hand: day.hand?.type === 'item',
         picks: v.orders.reduce((n, o) => n + o.lines.reduce((m, l) => m + l.got, 0), 0),
         open: lines.some(open),
         near,
