@@ -160,6 +160,8 @@ export function createCrew({scene, world, still, layout, talk}) {
             }
           }
         }
+        // had enough of you: their back, while you are near
+        if (warmth(m) === 'cool' && m.moodFor <= 0 && !f.walking && d < TUNE.near && !morning) f.turn(Math.atan2(-dx, -dz))
         if (seen) {
           f.set({mood: m.moodFor > 0 ? m.mood : warmth(m) === 'cool' ? 'flat' : warmth(m) === 'warm' ? 'happy' : 'calm'})
           if (m.id === 'desk') f.set({who: m.who ?? (m.who = 0)})

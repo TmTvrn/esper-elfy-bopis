@@ -52,7 +52,12 @@ const night = x => {
   }
 }
 
-const chart = x => {
+/** The graph on the wall goes where today's score went: up off the paper, or down off it. */
+const chart = score => x => {
+  const up = score >= 60,
+    end = Math.min(1, Math.max(0, score / 100)),
+    ink = up ? '#2faa72' : '#ff5f8a',
+    at = [0, 0.12, 0.06, 0.45, 0.36, 1].map((k, i) => [36 + i * 63, 200 - (end - 0.5) * 290 * k + (i === 0 ? 0 : i % 2 ? -8 : 8)])
   x.fillStyle = '#fff6dc'
   x.fillRect(0, 0, 384, 288)
   x.fillStyle = '#2a1650'
@@ -62,27 +67,24 @@ const chart = x => {
   x.strokeStyle = '#c9b9e8'
   x.lineWidth = 2
   for (let y = 80; y < 270; y += 38) x.strokeRect(30, y, 324, 0)
-  // the line leaves the paper
-  x.strokeStyle = '#ff5f8a'
+  x.strokeStyle = x.fillStyle = ink
   x.lineWidth = 10
   x.lineJoin = 'round'
   x.beginPath()
-  x.moveTo(36, 250)
-  x.lineTo(100, 228)
-  x.lineTo(150, 240)
-  x.lineTo(220, 170)
-  x.lineTo(270, 184)
-  x.lineTo(350, 58)
+  for (const [i, p] of at.entries()) x[i ? 'lineTo' : 'moveTo'](...p)
   x.stroke()
-  x.fillStyle = '#ff5f8a'
+  const [a, b] = at.slice(-2),
+    way = Math.atan2(b[1] - a[1], b[0] - a[0])
+  x.translate(...b)
+  x.rotate(way)
   x.beginPath()
-  x.moveTo(372, 30)
-  x.lineTo(362, 76)
-  x.lineTo(330, 52)
+  x.moveTo(26, 0)
+  x.lineTo(-10, -20)
+  x.lineTo(-10, 20)
   x.fill()
 }
 
-export function createOffice({still, portrait}) {
+export function createOffice({still, portrait, score}) {
   const scene = new T.Scene()
   scene.background = new T.Color('#1d1238')
   const cam = new T.PerspectiveCamera(40, 16 / 9, 0.1, 30),
@@ -158,7 +160,7 @@ export function createOffice({still, portrait}) {
   }
   // the kit's z runs the other way, so the wall is at negative z here
   hang(picture(512, 384, night), 1.4, 1.04, -1.55, 1.95, -1.435)
-  hang(picture(384, 288, chart), 0.94, 0.7, 1.2, 2.05, -1.44)
+  hang(picture(384, 288, chart(score)), 0.94, 0.7, 1.2, 2.05, -1.44)
   const self = new T.TextureLoader().load(portrait)
   self.colorSpace = T.SRGBColorSpace
   hang(

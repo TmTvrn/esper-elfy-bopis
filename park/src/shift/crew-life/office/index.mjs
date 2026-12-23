@@ -212,7 +212,7 @@ export function createOfficeScreen({kit}) {
   function open(day, summary, done) {
     close()
     addCss('cl-office-css', CSS)
-    const room = createOffice({still: kit.still, portrait: portraits().brightly}),
+    const room = createOffice({still: kit.still, portrait: portraits().brightly, score: summary.score}),
       said = make('div', 'cl-said'),
       wall = make('div', 'cl-wall', [said])
     document.body.append(wall)
