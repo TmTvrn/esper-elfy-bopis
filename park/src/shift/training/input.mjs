@@ -139,8 +139,15 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
     }
     repeat.way = way
   }
+  // Before and after a day the pad still works the cards of the shift, so a day can be started from the sofa.
+  function panel() {
+    const card = document.querySelector('#shift:not([hidden]) .panel:not([hidden])')
+    if (card) menus.set('card', {root: card})
+    else menus.delete('card')
+  }
   function poll() {
     raf = requestAnimationFrame(poll)
+    if (!on) panel()
     const found = [...(navigator.getGamepads?.() || [])].filter(p => p?.connected),
       // The one in use, or else whichever is being touched.
       p = found.find(p => p.id === padId) || found.find(p => readPad(p).used) || found[0]
@@ -161,7 +168,7 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
   }
 
   /** The feet and hands for one step of the game. */
-  function steer(dt, intent) {
+  function steer(dt) {
     const any = id => keys[id].some(c => down.has(c)) || held.has(id),
       padHeld = id => !!ACTIONS[id].pad?.some(i => pad?.buttons[i])
     let x = Number(any('right')) - Number(any('left')),
@@ -198,7 +205,7 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
         brake,
         drift,
         bell: rung,
-        slow: any('slow') || !!intent?.precise,
+        slow: any('slow'),
         assist: settings.assist,
         yaw: head.yaw,
         pitch: head.pitch,
@@ -207,6 +214,11 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
     rung = false
     return input
   }
+
+  window.addEventListener('gamepadconnected', () => {
+    cancelAnimationFrame(raf)
+    poll()
+  })
 
   const LISTEN = [['keydown', keydown, true], ['keyup', keyup], ['blur', release], ['pointerdown', pointerdown, true]]
   return {
@@ -220,12 +232,13 @@ export function createDayInput({bus, look, head, stick, canvas, touch}) {
       canvas[way]('mousedown', mousedown)
       canvas[way]('contextmenu', contextmenu)
       release()
+      menus.clear()
       cancelAnimationFrame(raf)
       if (yes) return poll()
-      menus.clear()
+      if (padId != null) raf = requestAnimationFrame(poll)
       listeners.length = 0
       watchers.clear()
-      pad = padId = capture = null
+      pad = capture = null
     },
     get active() {
       return on
