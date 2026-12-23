@@ -6,6 +6,7 @@ import {glanceCss} from './glance-style.mjs'
 import {createSunArc} from './sun-arc.mjs'
 import {createScore} from './score.mjs'
 import {createTotePods} from './tote-pods.mjs'
+import {createOffers} from './offers.mjs'
 import {createCurb} from './curb.mjs'
 import {createChargeTube} from './charge-tube.mjs'
 import {createNotes} from './notes.mjs'
@@ -20,6 +21,7 @@ export function createGlance({keyFor, still, sonar, hour, face, touch = () => fa
   const inPlace = {
       sun: createSunArc(),
       score: createScore(),
+      offer: createOffers({keyFor}),
       shelf: createTotePods({still}),
       arrivals: createCurb({still}),
       talk: createNotes({keyFor, face}),

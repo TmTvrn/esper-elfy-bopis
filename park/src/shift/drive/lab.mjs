@@ -102,7 +102,7 @@ const world = createHall(),
   driver = createDriver(world),
   me = newcomer(14, 4.6, Math.PI / 2),
   head = {yaw: me.yaw, pitch: 0},
-  day = {me, cart: {held: true}, vehicle: 'cart', load: 0, damage: null},
+  day = {me, cart: {held: true, totes: []}, vehicle: 'cart', load: 0, damage: null},
   root = new T.Group(),
   player = {
     dayCart(to) {

@@ -19,3 +19,10 @@ export function hold(kit, step) {
     resume?.()
   }
 }
+
+/** A short screen: the whole card shrinks to fit. It must not scroll, or what it says leaves its glass. */
+export function fit(panel, spare = 16) {
+  panel.style.zoom = 1
+  const k = Math.min(1, (innerHeight - spare) / panel.offsetHeight)
+  panel.style.zoom = k.toFixed(3)
+}

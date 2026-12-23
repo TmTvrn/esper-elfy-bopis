@@ -2,7 +2,7 @@
 
 ![The way in at dusk: the lit Wonder Wheel sign over a tunnel that ends at the blue spring](docs/views/park-front.webp)
 
-A toy store inside a mountain, on a bay with a lake, a beach and a train that runs through the roof. Three floors of shops, food and rides turn round a spring where a water keeper holds up a small boat. Underneath lies the Underway, where the crew moves everything. You can walk all of it, watch a day pass, take the guided tour or work a pickup shift.
+A toy store inside a mountain, on a bay with a lake, a beach and a train that runs through the roof. Three floors of shops, food and rides turn round a spring where a water keeper holds up a small boat. Underneath lies the Underway, where the crew moves everything. You can walk all of it, watch a day pass, take the guided tour or work a day at the pickup counter.
 
 **Open it.** Save the raw [Sixth-Berth.html](Sixth-Berth.html) and open it in a desktop browser. It is a big scene, so give it up to a minute. That file is rebuilt when work reaches `main`, so on a branch it can be older than the source. To build the park as it stands, install the game's dependencies once and run this here:
 ```sh
@@ -50,6 +50,7 @@ The plan and its checks need Python 3 with numpy, scipy and shapely; the picture
 |---|---|
 | [The lands](docs/lands.md) | One filled worksheet per area: story, landmark, light, sound, little things, what is still missing |
 | [Things to find](docs/things-to-find.md) | The small secrets, and where they are |
+| [A day at work](docs/game-day.md) | The full pickup game: a week, a cart you ride, a crew, a manager and a spree. How it plays and how it is built. [Driving](docs/driving.md) has the numbers |
 | [Work a shift](docs/shift.md) | The pickup game in the park, and [what it reads from the plan](docs/shift-data.md) |
 | [Checked against the guide](docs/guide-check.md) | Every rule of the design guide, with the place in the park that meets it or still falls short |
 | [Service tests](docs/service.md) | Lifts, doors, checkout, meals and pickup at the busiest hour |

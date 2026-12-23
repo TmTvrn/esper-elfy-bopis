@@ -49,6 +49,7 @@ export function createVisit(c, {parent, floor, lot, still, id, from, say, emotes
     mood = 0,
     greeted = false,
     honk = 0,
+    honked = 0, // seconds before the horn may sound again for a bump
     gift = null,
     pending = null
   const place = (p, faceX, faceZ) => {
@@ -137,6 +138,35 @@ export function createVisit(c, {parent, floor, lot, still, id, from, say, emotes
       guest.do('fist', 'cross')
       actFor = 1.6
     },
+    /** Something solid met the car (the driving model says how fast, m/s): it stops dead, dips and honks. */
+    touched(speed) {
+      const moving = model.stage === 'in' || model.stage === 'back'
+      if (honked > 0 || (!moving && speed < 0.8)) return
+      honked = 1.5
+      model.speed = 0
+      model.pitch.v += moving ? 0.5 : 0.1
+      model.roll.v += Math.min(0.5, speed * 0.12)
+      model.heave.v -= 0.15
+      emotes.burst('!', head.set(model.x, floor + 2.2, -model.z), 1, {size: 0.4})
+      sound('horn')
+    },
+    /** The car as a box for the driving model: plan meters, yaw 0 north. */
+    solid() {
+      if (model.stage === 'gone') return null
+      const v = model.stage === 'back' ? -model.speed : model.speed
+      return {
+        id: 'guest-car:' + id,
+        what: 'car',
+        x: model.x,
+        z: model.z,
+        hx: car.size.width * 0.46,
+        hz: car.size.length * 0.48,
+        yaw: model.heading,
+        vx: Math.sin(model.heading) * v,
+        vz: Math.cos(model.heading) * v,
+        touched: speed => visit.touched(speed),
+      }
+    },
     /** They give up. */
     leave() {
       if (stage === 'scene' || stage === 'leave' || stage === 'gone') return
@@ -153,6 +183,7 @@ export function createVisit(c, {parent, floor, lot, still, id, from, say, emotes
     frame(dt, dust, cars, eye, wait) {
       t += dt
       car.frame(dt, dust, cars, people)
+      honked -= dt
       const near = eye ? Math.hypot(eye.x - G.position.x, eye.z + G.position.z) : 99
       let walked = 0,
         gaze = eye && near < 9 ? head.set(eye.x, eye.y + 1.5, -eye.z).clone() : null
