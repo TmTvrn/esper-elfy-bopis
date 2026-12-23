@@ -69,7 +69,10 @@ ${tones}
 .dw-tote{width:2em;height:2em;flex:none;overflow:visible}.dw-tote text{font:700 10px Fredoka,system-ui;text-anchor:middle;fill:#1c1430}
 
 .dew :where(button){all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:relative;color:var(--ink);min-height:0;background:none;border:0}
-.dew button:hover,.dew button[aria-selected=true]{background:none}.dew button:focus-visible{outline:none}
+.dew button:hover{background:none}
+/* The page around the game dresses every pressed button and open tab it finds; not those on the glass. */
+.dew.dew button:is([aria-selected=true],[aria-pressed=true]){background:none;border:0}
+.dew button:focus-visible{outline:none}
 .dew button[disabled]{cursor:default;opacity:.5}
 .dew .dw-button,.dew .dw-tab{color:var(--ink)}
 :where(.dew .dw-dressed){color:var(--ink)}

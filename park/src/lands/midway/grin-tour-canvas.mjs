@@ -1,6 +1,6 @@
 // The Grin on tour: a painted canvas in relief along the north edge of the Showground, lit from below, with two torn openings
 // where the canyon rock shows. And the dressing of the crew's room behind the band: mirrors, headdresses, ropes, a booth.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel, gatherMovingCopies, hourActStrength, BR, BR2, setLandMetal} from '../../motion/merged-models.mjs'
 import {TOP} from '../../core/place-model.mjs'
 const WARM = '#ffdf9c',
@@ -72,7 +72,7 @@ function player(b, x, h, w, k, c, d) {
       -0.15,
       {c: mix(c, d, 0.35)},
     )
-  b.slab(disc(r * (k === 1 ? 1.35 : 1), r * (k === 2 ? 1.3 : 1), 12), 0.16, x, hy, -0.2, {c: [mix(c, d, 0.2), mix(c, '#ffffff', 0.25)]})
+  b.slab(disc(r * (k === 1 ? 1.35 : 1), r * (k === 2 ? 1.3 : 1), 12), 0.16, x, hy, -0.2, {c: [mix(c, d, 0.2), sunlit(c, 0.25)]})
   if (k === 1) {
     b.slab(disc(r * 0.55, r * 0.55, 10), 0.03, x, hy + 0.06, -0.3, {c: CREAM})
     b.slab(disc(r * 0.24, r * 0.4, 8), 0.03, x, hy + 0.06, -0.325, {c: INK})

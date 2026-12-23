@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {ctx, V} from '../../core/scene-context.mjs'
 import {fit} from '../../style/walls.mjs'
-import {builder, solid, mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {builder, solid, mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {every} from '../../core/clock.mjs'
 import {buildCostume} from '../costume-wardrobe.mjs'
@@ -80,7 +80,7 @@ const folded = (b, x, y, z, n, s, seed) => {
       r: 0.03,
       ry: 0.05 * sin(seed + i),
     })
-    b.box(0.06, 0.078, 0.345 * s, x + 0.1 * s, y + 0.041 + i * 0.08, z - 0.002, {c: mix(c, '#ffffff', 0.55)})
+    b.box(0.06, 0.078, 0.345 * s, x + 0.1 * s, y + 0.041 + i * 0.08, z - 0.002, {c: sunlit(c, 0.55)})
   }
 }
 
@@ -236,7 +236,7 @@ export function buildUnderwayLaundryLine({level = 'B', y = 0}) {
           const u = -1.16 + (i % 7) * 0.385 + (i > 6 ? 0.18 : 0),
             h = i > 6 ? 1.82 : 2.22,
             c = SET[(i * 3 + 1) % 8],
-            d = mix(c, '#ffffff', 0.6)
+            d = sunlit(c, 0.6)
           b.at(u, h, -0.08, 0, () => {
             b.box(0.04, 0.06, 0.03, 0, 0.01, -0.01, {c: WOOD})
             if (i % 4 === 2)

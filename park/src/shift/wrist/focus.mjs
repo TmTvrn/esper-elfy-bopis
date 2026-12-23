@@ -228,8 +228,9 @@ function drawRing(root) {
     box = null
   const aim = () => {
     if (!target?.isConnected) return false
-    const r = target.getBoundingClientRect(),
-      key = [r.x, r.y, r.width, r.height].map(v => Math.round(v * 2)).join() + skinOf(target)?.name
+    const r = target.getBoundingClientRect()
+    if (!r.width || !r.height) return true // its screen is not open yet: wait for it
+    const key = [r.x, r.y, r.width, r.height].map(v => Math.round(v * 2)).join() + skinOf(target)?.name
     if (key === box) return true
     box = key
     // Fixed children of a transformed parent count from that parent.
@@ -246,12 +247,23 @@ function drawRing(root) {
     const d = smooth(pts.map(([x, y]) => [x.at, y.at]))
     for (const l of lines) l.setAttribute('d', d)
   }
+  /** Stands on its target at once, without running there. */
+  function land() {
+    for (const p of pts) for (const c of p) c.jump(c.to)
+    placed = true
+    paint()
+    s.style.opacity = shown ? 1 : 0
+  }
   function follow() {
     stop ??= everyFrame(dt => {
       if (!aim()) {
         s.style.opacity = 0
         stop = null
         return false
+      }
+      if (!placed) {
+        if (box) land()
+        return
       }
       let moving = false
       for (const [x, y] of pts) moving = x.step(dt) | y.step(dt) || moving
@@ -265,8 +277,8 @@ function drawRing(root) {
       form = f
       box = null
       if (!e || !aim()) return
-      const jump = !placed || calm()
-      if (jump) for (const p of pts) for (const c of p) c.jump(c.to)
+      if (!box) return follow()
+      if (!placed || calm()) land()
       else {
         let dx = 0,
           dy = 0
@@ -286,7 +298,6 @@ function drawRing(root) {
       }
       // One glint runs round it and rests at the upper left, where the light comes from.
       if (!calm() && shown) lines[4].animate?.([{strokeDashoffset: 0}, {strokeDashoffset: -100}], {duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)'})
-      placed = true
       paint()
       s.style.opacity = shown ? 1 : 0
       follow()

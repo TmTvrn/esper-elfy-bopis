@@ -1,5 +1,5 @@
 // Road front on level 0: shop windows between the facade columns, toys standing in them, and the pay doors.
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {LANDS} from '../core/lands.mjs'
 import {addStillModel} from '../core/place-model.mjs'
@@ -24,7 +24,7 @@ const TOY = [
   },
   (b, c) => {
     b.ball(0.2, 0, 0.22, 0, {c, n: 10})
-    b.ball(0.13, 0, 0.5, 0, {c: mix(c, '#ffffff', 0.25), n: 8})
+    b.ball(0.13, 0, 0.5, 0, {c: sunlit(c, 0.25), n: 8})
     for (const s of [-1, 1]) {
       b.ball(0.045, s * 0.055, 0.53, -0.11, {c: '#fffbe8', n: 6})
       b.ball(0.022, s * 0.055, 0.53, -0.15, {c: INK, detail: 0})
@@ -34,13 +34,13 @@ const TOY = [
   (b, c) => {
     b.box(0.34, 0.24, 0.24, 0, 0.12, 0, {c, bevel: 0.02})
     b.box(0.05, 0.25, 0.25, 0, 0.12, 0, {c: CREAM})
-    b.box(0.26, 0.2, 0.2, 0.01, 0.34, 0, {c: mix(c, '#ffffff', 0.35), bevel: 0.02})
+    b.box(0.26, 0.2, 0.2, 0.01, 0.34, 0, {c: sunlit(c, 0.35), bevel: 0.02})
     b.box(0.27, 0.04, 0.21, 0.01, 0.34, 0, {c: GOLD})
     for (const s of [-1, 1]) b.ring(0.06, 0.022, s * 0.06, 0.48, 0, {c: GOLD, n: 8, m: 4, ry: s * 0.5})
   },
   (b, c) => {
     b.cyl(0.2, 0.06, 0, 0.03, 0, {c: GOLD, n: 12})
-    b.lathe([[0.03, 0.06], [0.03, 0.24], [0.2, 0.42], [0.03, 0.6]], 0, 0, 0, {c: [c, mix(c, '#ffffff', 0.4)], n: 10})
+    b.lathe([[0.03, 0.06], [0.03, 0.24], [0.2, 0.42], [0.03, 0.6]], 0, 0, 0, {c: [c, sunlit(c, 0.4)], n: 10})
     b.cyl(0.02, 0.2, 0, 0.68, 0, {c: GOLD, n: 5})
     b.ball(0.05, 0, 0.8, 0, {c: WARM, glow: true})
   },

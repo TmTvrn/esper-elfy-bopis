@@ -1,7 +1,7 @@
 // The pack room. Three benches at hand height, each with paper, tape, labels, a scale and a parcel chute; tubes carry the
 // finished parcels over the room to the ready shelves beside the gate, where every order has a numbered place.
 import {fit} from '../../style/walls.mjs'
-import {define, place, mix, PI, sin, cos} from '../../core/prop-kit.mjs'
+import {define, place, mix, sunlit, PI, sin, cos} from '../../core/prop-kit.mjs'
 import {board} from '../../style/signage.mjs'
 import {TUBES} from '../../props/pack-room-tubes.mjs'
 const NAVY = '#2c4560',
@@ -100,7 +100,7 @@ define('bench_pack', b => {
       x = -2.2 + i * 0.55
     b.box(0.42, 0.5, 0.02, x, 1.6, 0.515, {c: [mix(c, INK, 0.2), c]})
     b.box(0.44, 0.03, 0.05, x, 1.87, 0.52, {c: ORANGE})
-    for (let k = 0; k < 3; k++) b.box(0.42, 0.035, 0.024, x, 1.45 + k * 0.14, 0.518, {c: mix(c, '#ffffff', 0.35), rz: 0.18})
+    for (let k = 0; k < 3; k++) b.box(0.42, 0.035, 0.024, x, 1.45 + k * 0.14, 0.518, {c: sunlit(c, 0.35), rz: 0.18})
   }
   // parcel chute: a round mouth with a sprung flap at the right end
   b.chamfer(0.86, 0.94, 0.62, 2.2, 1.44, 0.18, {c: [NAVY, BLUE], r: 0.08})
@@ -135,7 +135,7 @@ define('ready_shelf', b => {
         x = -0.99 + k * 0.66,
         y = 0.24 + r * 0.64
       b.chamfer(0.52, 0.32, 0.48, x, y + 0.17, -0.02, {c: [mix(c, INK, 0.35), c], r: 0.03})
-      b.box(0.55, 0.04, 0.51, x, y + 0.32, -0.02, {c: mix(c, '#ffffff', 0.25)})
+      b.box(0.55, 0.04, 0.51, x, y + 0.32, -0.02, {c: sunlit(c, 0.25)})
       b.box(0.2, 0.12, 0.18, x - 0.08, y + 0.4, 0, {c: KRAFT, ry: 0.3})
       if ((r + k) % 2) b.ball(0.08, x + 0.12, y + 0.4, -0.04, {c: PINK, gem: 1})
       b.box(0.16, 0.05, 0.02, x, y + 0.2, -0.27, {c: INK})
@@ -306,7 +306,7 @@ function stations({level, y}) {
         b.cyl(0.022, 1.0, 0, 0.8, 0, {c: INK, n: 5})
         b.lathe([[0.07, 0.36], [0.2, 0.3], [0.4, 0.05], [0.46, 0]], 0, 0, 0, {c, n: 14})
         b.lathe([[0.07, 0.36], [0.2, 0.3], [0.4, 0.05], [0.46, 0]], 0, -0.012, 0, {c: mix(c, INK, 0.3), n: 14})
-        b.cyl(0.36, 0.05, 0, 0.02, 0, {c: mix(c, '#ffffff', 0.35), glow: true, n: 12})
+        b.cyl(0.36, 0.05, 0, 0.02, 0, {c: sunlit(c, 0.35), glow: true, n: 12})
         b.ring(0.46, 0.03, 0, 0, 0, {c, glow: true, rx: PI / 2, n: 16, m: 4})
       },
       'crew',

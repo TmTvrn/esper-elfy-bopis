@@ -1,5 +1,5 @@
 // Two wall pieces for shopfronts: the frieze that closes the gap up to the street ceiling, and the plain inner face of a kit wall.
-import {shade, mix, PI} from '../core/prop-kit.mjs'
+import {shade, mix, shaded, PI} from '../core/prop-kit.mjs'
 import {TOP} from '../core/place-model.mjs'
 import {LANDS} from '../core/lands.mjs'
 
@@ -40,10 +40,10 @@ export function buildWallLining(b, a, c, h, cols = ['#3a2a52', '#5e4379', LANDS.
     ang = Math.atan2(c[1] - a[1], c[0] - a[0]),
     n = Math.max(1, Math.round(len / 1.5))
   b.at((a[0] + c[0]) / 2, y, (a[1] + c[1]) / 2, ang, () => {
-    b.box(len, h, 0.08, 0, h / 2, 0.05, {c: [mix(cols[0], '#000000', 0.25), cols[0]]})
+    b.box(len, h, 0.08, 0, h / 2, 0.05, {c: [shaded(cols[0], 0.25), cols[0]]})
     b.box(len, 0.9, 0.05, 0, 0.5, 0.12, {c: cols[1]})
     b.box(len, 0.05, 0.09, 0, 0.97, 0.13, {c: cols[2]})
-    b.box(len, 0.16, 0.09, 0, 0.08, 0.13, {c: mix(cols[0], '#000000', 0.4)})
+    b.box(len, 0.16, 0.09, 0, 0.08, 0.13, {c: shaded(cols[0], 0.4)})
     for (let i = 0; i < n; i++)
       b.box(len / n - 0.3, h - 1.7, 0.03, -len / 2 + (len * (i + 0.5)) / n, 1.15 + (h - 1.7) / 2, 0.1, {c: mix(cols[0], cols[1], 0.4)})
   })

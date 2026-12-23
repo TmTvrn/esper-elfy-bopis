@@ -1,7 +1,7 @@
 // One thing to look up at in each land: melon balloons sailing down the Canopy Market, a brass orrery over the wind-up
 // table, a ring of surprise capsules at the gate of the Collectors' Quarter, and a sleepy moon on a swing over the Showground.
 // All of them hang at least 2.6 m above the floor.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {gatherMovingModel, hourActStrength, hourActTurn, BR, BR2, setLandMetal} from '../../motion/merged-models.mjs'
 import {TOP} from '../../core/place-model.mjs'
 const WARM = '#ffdf9c',
@@ -23,7 +23,7 @@ function balloon(b, [dark, light, trim]) {
       0,
       1.35,
       0,
-      {n: 1, arc: (tau / n) * 1.02, c: i % 2 ? [dark, mix(dark, light, 0.35)] : [light, mix(light, '#ffffff', 0.35)], ry: a},
+      {n: 1, arc: (tau / n) * 1.02, c: i % 2 ? [dark, mix(dark, light, 0.35)] : [light, sunlit(light, 0.35)], ry: a},
     )
   }
   for (let i = 0; i < 6; i++) {
@@ -87,7 +87,7 @@ function cog(b, r, tube, c) {
 
 function planet(b, x, z, r, c, k) {
   setLandMetal('clock')
-  b.ball(r, x, 0, z, {c: [mix(c, INK, 0.45), mix(c, '#ffffff', 0.25)], n: 12})
+  b.ball(r, x, 0, z, {c: [mix(c, INK, 0.45), sunlit(c, 0.25)], n: 12})
   b.cyl(0.014, 0.22, x, -r - 0.1, z, {c: BR, n: 5})
   if (k === 1) b.ring(r * 1.55, 0.028, x, 0, z, {c: [BR, CREAM], rx: PI / 2 - 0.35, n: 20, m: 4})
   if (k === 2)
@@ -155,7 +155,7 @@ function capsule(b, x, y, z, ry, i) {
     d = FRIEND[(i + 3) % 8]
   b.at(x, y, z, ry, () => {
     b.lathe([[0.02, -0.24], [0.14, -0.21], [0.23, -0.1], [0.25, 0], [0.235, 0], [0.2, -0.09]], 0, 0, 0, {n: 9, c: [mix(c, INK, 0.4), c]})
-    b.lathe([[0.25, 0.03], [0.23, 0.12], [0.14, 0.22], [0.02, 0.25]], 0, 0, 0, {n: 9, c: [c, mix(c, '#ffffff', 0.45)]})
+    b.lathe([[0.25, 0.03], [0.23, 0.12], [0.14, 0.22], [0.02, 0.25]], 0, 0, 0, {n: 9, c: [c, sunlit(c, 0.45)]})
     b.ring(0.25, 0.022, 0, 0.015, 0, {c: BR, rx: PI / 2, n: 10, m: 4})
     b.ring(0.05, 0.012, 0, 0.27, 0, {c: BR, n: 8, m: 4})
     b.cyl(0.13, 0.03, 0, 0.02, -0.2, {c: CREAM, n: 10, rx: PI / 2})

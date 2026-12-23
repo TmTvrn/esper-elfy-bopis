@@ -1,6 +1,6 @@
 // Understone: a giant mech asleep along the back wall. Its shell plates are the shelf alcoves, its raised hand points a soft
 // green light at the build table. Coordinates are the plan's.
-import {mix, PI, sin, cos, define, place} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, sin, cos, define, place} from '../../core/prop-kit.mjs'
 import {hero, lean} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
@@ -229,7 +229,7 @@ define('north_buildtable', b => {
       }
       for (const v of [-0.14, 0.14]) b.box(0.36, 0.02, 0.012, 0, 0.01, v, {c})
       for (const [u, v] of [[-0.09, 0.06], [0.08, -0.06], [0.09, 0.08], [-0.08, -0.07]])
-        b.box(0.07, 0.03, 0.06, u, 0.015, v, {c: mix(c, '#ffffff', 0.2), ry: u * 9})
+        b.box(0.07, 0.03, 0.06, u, 0.015, v, {c: sunlit(c, 0.2), ry: u * 9})
     })
   for (const [x, z] of [[0.1, 0.75], [-0.3, 0.7]]) {
     b.cyl(0.09, 0.14, x, 0.93, z, {c: [BRASS2, BRASS], n: 8})

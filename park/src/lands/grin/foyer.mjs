@@ -1,5 +1,5 @@
 // The Grin's foyer on the Clockwork Garden walk (ticket desk under the sign, three playbills, a coat rail), and brass telescopes at the rails.
-import {mix, PI, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, sin, cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel, BR, BR2, setLandMetal} from '../../motion/merged-models.mjs'
 import {TOP} from '../../core/place-model.mjs'
 const PLUM = '#2a0f3d',
@@ -138,7 +138,7 @@ function coats(b) {
         l = [0.95, 0.8, 1.02, 0.7, 0.88][i]
       b.bar([[x, 1.5, 0], [x, 1.42, 0]], 0.01, {c: '#d8d2e6', n: 3})
       b.lathe([[0.19, -l], [0.15, -0.4], [0.13, -0.12], [0.05, 0]], x, 1.42, 0, {n: 8, c: [mix(c, '#1a1030', 0.45), c], s: [0.55, 1, 1.25]})
-      b.bar([[x - 0.0, 1.34, -0.17], [x - 0.02, 1.42 - l * 0.72, -0.22]], 0.02, {c: mix(c, '#ffffff', 0.35), n: 4})
+      b.bar([[x - 0.0, 1.34, -0.17], [x - 0.02, 1.42 - l * 0.72, -0.22]], 0.02, {c: sunlit(c, 0.35), n: 4})
     })
     // hats above, forgotten boots below, a ticket on a string
     b.lathe([[0.2, 0], [0.19, 0.02], [0.1, 0.03], [0.09, 0.14], [0.0, 0.17]], -0.4, 1.7, 0.05, {n: 10, c: [WINE, '#ff8fb0']})

@@ -1,7 +1,7 @@
 // The dig crew's survey of the sleeping machine in Understone, drawn life size on six dark boards across from the real one.
 // Same shapes and metres as mech() in north-under.mjs, 0.3 m lower so the back fits. Chalk is flat strips, no pictures.
 // Color: found. Dots: still missing. Red: drawn wrong first.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, shaded, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {LANDS} from '../../core/lands.mjs'
@@ -323,7 +323,7 @@ function survey(b) {
     for (let i = 0; i < 6; i++) {
       const x = -4.375 + i * 1.75,
         d = [0, 0.012, -0.006, 0.01, 0, 0.008][i]
-      b.box(1.738, 4.5, 0.03, x, 2.34 + d, 0, {c: [mix(BOARD, '#000000', 0.12), mix(BOARD, '#5a3a5e', 0.12 + 0.05 * (i % 3))]})
+      b.box(1.738, 4.5, 0.03, x, 2.34 + d, 0, {c: [shaded(BOARD, 0.12), mix(BOARD, '#5a3a5e', 0.12 + 0.05 * (i % 3))]})
       for (const s of [-1, 1]) for (const y of [0.42, 4.3]) b.cyl(0.026, 0.02, x + s * 0.78, y + d, -0.024, {c: BRASS, n: 7, rx: PI / 2})
     }
     drawing(b)

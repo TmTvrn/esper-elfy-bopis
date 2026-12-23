@@ -2,6 +2,7 @@
 // Coordinates are park metres: x east, y up, z north. `ang` turns the front of a prop: 0 faces south, Math.PI/2 faces east,
 // Math.PI faces north, -Math.PI/2 faces west. Inside a model the front looks along -z (south) and +x is to the right as seen from behind.
 import * as T from 'three'
+import {towardLight} from './ten-steps.mjs'
 import {ctx, V} from './scene-context.mjs'
 export const PI = Math.PI,
   tau = PI * 2,
@@ -31,6 +32,15 @@ const hex = new Map(),
     return hex.get(c)
   }
 export const mix = (a, b, t) => '#' + new T.Color(a).lerp(new T.Color(b), t).getHexString()
+// Light and shade of a color. As bright as a mix with white or black, but turned a little toward the sun or toward the night.
+const turned = new Map(),
+  turn = (c, end, t) => {
+    const key = `${c?.getHexString ? c.getHexString() : c} ${end} ${t}`
+    if (!turned.has(key)) turned.set(key, towardLight('#' + new T.Color(c).getHexString(), mix(c, end, t), t))
+    return turned.get(key)
+  }
+export const sunlit = (c, t) => turn(c, '#ffffff', t)
+export const shaded = (c, t) => turn(c, '#000000', t)
 
 // The builder. Every call takes an options object: c colour, or [bottom, top] for a vertical fade; glow or glass to pick the
 // material; rx ry rz turn (radians, in that order about the primitive's own centre); s or [sx,sy,sz] scale.

@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {ctx, V} from '../core/scene-context.mjs'
 import {fit} from '../style/walls.mjs'
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {board} from '../style/signage.mjs'
 import {every} from '../core/clock.mjs'
 import {randomAt} from '../core/random.mjs'
@@ -36,7 +36,7 @@ function face(g, x, y, s, k, bg) {
   g.clip()
   const c = SKIN[k % 8],
     n = 1 + ((k * 3) % 4),
-    l = mix(c, '#ffffff', 0.35)
+    l = sunlit(c, 0.35)
   g.strokeStyle = l
   g.lineWidth = s * 0.09
   for (const q of [-1, 1]) {
@@ -659,7 +659,7 @@ export function buildUpperWallBacks({level = '1', y = 0}) {
         g.closePath()
         g.fill()
         g.stroke()
-        g.fillStyle = mix(c, '#ffffff', 0.55)
+        g.fillStyle = sunlit(c, 0.55)
         g.fillRect(-w * 0.32, H * 0.02, w * 0.64, H * 0.03)
         for (let k = 0; k < 3; k++) {
           g.beginPath()
@@ -785,7 +785,7 @@ export function buildOrderBoard({level = 'B', y = 0}) {
       // crew in relief: on the left one leans into a cart, on the right one waves the next tug in
       const body = (u, h, c, coat, l, n) => {
         b.slab([[-0.32, 0], [0.32, 0], [0.2, 0.95], [-0.2, 0.95]], 0.1, u, h, -0.07, {c: [mix(coat, INK, 0.35), coat], rz: l})
-        b.ball(0.33, u - l * 1.15, h + 1.2, -0.08, {c: [c, mix(c, '#ffffff', 0.3)], detail: 1, s: [1.05, 0.92, 0.4]})
+        b.ball(0.33, u - l * 1.15, h + 1.2, -0.08, {c: [c, sunlit(c, 0.3)], detail: 1, s: [1.05, 0.92, 0.4]})
         for (let i = 0; i < n; i++) {
           const e = u - l * 1.15 + (i - (n - 1) / 2) * 0.22
           b.ball(0.095, e, h + 1.25, -0.2, {c: CREAM, detail: 1, s: [1, 1, 0.5]})

@@ -1,6 +1,6 @@
 // Walls that used to be blank: the wheel bench in Crawler Canyon, the departures wall of Relay Works, the lit passage by
 // the freight lift, and the big wheel at the back of Cycles.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {strata} from '../../building/rock-strata.mjs'
@@ -38,7 +38,7 @@ function wheel(b, x, y, z, r, c, turn = 0) {
         [x + r * 0.74 * cos(t + 0.2), y + r * 0.74 * sin(t + 0.2), z - r * 0.12],
       ],
       r * 0.07,
-      {c: [mix(c, '#1a1230', 0.2), mix(c, '#ffffff', 0.2)], n: 5},
+      {c: [mix(c, '#1a1230', 0.2), sunlit(c, 0.2)], n: 5},
     )
   }
   b.cyl(r * 0.2, r * 0.3, x, y, z - r * 0.12, {c: [GO2, GO], n: 10, rx: PI / 2})

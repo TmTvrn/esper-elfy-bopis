@@ -3,7 +3,7 @@
 // Also three plain backs that guests walk past: the fly of the Ravine Club tent, the end of the Paper Lane gate and the back of
 // Pantry Row. Local frame as for every sign: x along the board, front towards -z.
 import {ctx} from '../core/scene-context.mjs'
-import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
+import {mix, shaded, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {fit} from './walls.mjs'
 import {board} from './signage.mjs'
 import {voice} from './land-letters.mjs'
@@ -61,7 +61,7 @@ const DRAW = {
       0,
       0,
       0,
-      {c: [mix(HULL, '#000000', 0.25), HULL]},
+      {c: [shaded(HULL, 0.25), HULL]},
     )
     for (const s of [-1, 1])
       b.bar([[-1.0, 0.36, s * 0.13], [0.86, 0.29, s * 0.13], [1.38, 0.43, s * 0.05]], 0.035, {c: YARD.seat[0], n: 5, seg: 6})
@@ -84,7 +84,7 @@ const DRAW = {
       0,
       0,
       0,
-      {c: [mix(CUP, '#000000', 0.2), CUP]},
+      {c: [shaded(CUP, 0.2), CUP]},
     )
     b.box(1.94, 0.07, 0.4, 0, 0.35, 0, {c: MARKET.metal[0]})
     b.box(1.0, 0.06, 0.34, 0, -0.43, 0, {c: MARKET.metal[1]})
@@ -141,7 +141,7 @@ const DRAW = {
   oven(b, up) {
     const out = [...arc(0, 0.22, 0.84, 0.86, 0, PI, 12)],
       inn = arc(0, 0.22, 0.56, 0.56, PI, 0, 10)
-    b.box(1.72, 0.46, 0.44, 0, 0, 0, {c: [mix(HEARTH, '#000000', 0.2), HEARTH]})
+    b.box(1.72, 0.46, 0.44, 0, 0, 0, {c: [shaded(HEARTH, 0.2), HEARTH]})
     for (const y of [-0.24, 0.24]) b.box(1.78, 0.05, 0.5, 0, y, 0, {c: MARKET.metal[1]})
     b.slab([...out, ...inn], 0.36, 0, 0, 0, {c: [MARKET.wall[1], MARKET.wall[2]]})
     for (let i = 1; i < 8; i++) {
@@ -162,7 +162,7 @@ const DRAW = {
   },
   // a crescent holding a hoop, and the ball on its way in
   moon(b, up) {
-    b.box(1.6, 0.44, 0.12, 0, 0, 0, {c: [mix(DUSK, '#000000', 0.2), DUSK]})
+    b.box(1.6, 0.44, 0.12, 0, 0, 0, {c: [shaded(DUSK, 0.2), DUSK]})
     for (const y of [-0.23, 0.23]) b.box(1.66, 0.04, 0.16, 0, y, 0, {c: NIGHT.pop, glow: true})
     const a0 = 0.75,
       P = arc(-0.18, 0.82, 0.58, 0.58, a0, tau - a0, 18),

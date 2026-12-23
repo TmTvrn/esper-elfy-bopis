@@ -82,6 +82,25 @@ Whole fonts, not sizes: `font:var(--f-body)`. Fredoka for names, numbers and but
 | Alarm | Late, wrong or about to be lost | `t-alarm`; a button with `tone: 'danger'` |
 | Frost | Cold, or simply new | `t-frost` |
 
+**Ten steps of one color.** Everything else that needs a color takes one of ten steps of it, from [`ten-steps.mjs`](../src/core/ten-steps.mjs). Step 6 is the color itself. Each lighter step turns a little toward the sun, each darker one a little toward the night, because that is how light and shade look. White makes chalk, black makes mud.
+
+| Step | On a screen | In the park |
+|---|---|---|
+| 1 | Paper, the floor of a page | A ceiling in lamplight |
+| 2 | Soft glass | Plaster near a lamp |
+| 3 | A calm land on the map | A top edge that catches light |
+| 4 | An edge | The face toward the lamp |
+| 5 | Brighter, under your finger | Highlights on props |
+| **6** | **The color** | **The material** |
+| 7 | Pressed, a strong edge | The face turned away |
+| 8 | Icons, large words | Under a shelf |
+| 9 | Quiet words | Joints and gaps |
+| 10 | Words | Lettering on it |
+
+![Every land in ten steps, by day and at night](views/ten-steps.webp)
+
+At night the jobs keep their numbers and only the direction turns: `tenAtNight(color, ground)` starts just above the ground and ends in pale words. Say "step 3 of Tide Court" and it is right at noon and at midnight. A test holds step 10 to 7 to 1 on steps 1 to 3 by day and 4.5 to 1 at night, for every land.
+
 - **Chosen** is `dw-chosen`: brighter glass, a thicker aqua edge. Open orders, picked settings, the floor you look at.
 - News that is not an emergency is not red. Two new offers are frost.
 - Color never stands alone. Add a shape, a mark or a word; add two where a mistake costs something. A switch says On or Off.
@@ -197,4 +216,4 @@ Six public guidelines, read in December 2026. We took ideas and compared numbers
 | [Microsoft, Fluent 2](https://fluent2.microsoft.design/layout): layout, typography, material, elevation, motion | A ramp of space in steps of four, few heights with two-part shadows, glass for what comes and goes, order of messages |
 | [IBM, Carbon](https://carbondesignsystem.com/building-blocks/foundations/spacing/overview): spacing, type sets, motion, status, empty states, data | The scale from 2 to 64, at least two signs for a state, empty places that help, grouping status lights, the worst spot of a gradient counts |
 | [Atlassian](https://atlassian.design/foundations/spacing/): spacing, tokens, typography, color roles, messages, writing | Whole styles instead of sizes, colors as sets with a meaning, one place for numbers and a test that guards it, "over five times a day is plain" |
-| [Ant Design](https://ant.design/docs/spec/layout/): layout, proximity, alignment, contrast, repetition, result and empty pages | 8, 16, 24; one start line; if things differ, let them differ clearly; the order of a result page |
+| [Ant Design](https://ant.design/docs/spec/layout/): layout, proximity, alignment, contrast, repetition, result and empty pages | 8, 16, 24; one start line; if things differ, let them differ clearly; the order of a result page; [one color as ten steps](https://ant.design/docs/spec/dark), each with a job, and the same ten turned round for the dark |

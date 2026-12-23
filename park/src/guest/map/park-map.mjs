@@ -8,7 +8,7 @@ import {createFloorSheet, youAreHere} from './floor-sheet.mjs'
 import {createGrounds} from './grounds.mjs'
 
 const YOU =
-  '<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg><span>You<i>, and the way you face</i></span></span>'
+  '<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><g class="you"><path d="M0-8 6 6 0 3-6 6Z"/></g></svg><b>You<i>, and the way you face</i></b></span>'
 
 export function createParkMap({park, ctx, plan, views, levels, signs, shore, where, travel, guest, dialogs: {dialog, show}}) {
   const {P, D, Y, rooms} = plan,

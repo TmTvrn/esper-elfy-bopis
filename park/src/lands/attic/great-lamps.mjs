@@ -1,7 +1,7 @@
 // One great lamp for each Attic land, large enough to be read from the other side of the spring: a sleeping moon for the Cloud Garden,
 // a folded lantern dragonet for Paper Lane, an open blossom for the Orchard Trail. And in each land one small thing at knee height.
 import {ctx} from '../../core/scene-context.mjs'
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, sunlit, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {builder} from '../../core/lean-builder.mjs'
 import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {randomAt2Offset} from '../../core/random.mjs'
@@ -358,7 +358,7 @@ function burrow(b) {
     b.ball(0.04, 0, 0.63, 0.02, {c: '#fff0a8', glow: true, detail: 0})
     for (const [x, h, c] of [[-0.62, 0.2, '#ff7f8f'], [-0.74, 0.13, '#ffb35c'], [0.6, 0.16, '#ffb35c'], [0.72, 0.24, '#ff7f8f']]) {
       b.cyl(0.025, h, x, h / 2, -0.06, {c: '#ffe9cc', n: 5})
-      b.lathe([[0.0, -0.01], [0.1, 0], [0.07, 0.06], [0, 0.09]], x, h, -0.06, {n: 7, c: [mix(c, '#fff', 0.4), c], glow: h > 0.18})
+      b.lathe([[0.0, -0.01], [0.1, 0], [0.07, 0.06], [0, 0.09]], x, h, -0.06, {n: 7, c: [sunlit(c, 0.4), c], glow: h > 0.18})
     }
   })
 }

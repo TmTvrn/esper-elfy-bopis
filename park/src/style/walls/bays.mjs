@@ -1,6 +1,6 @@
 // The kinds of wall bay, such as niche, shop window or green wall, and how they follow each other along a wall.
 import {LANDS} from '../../core/lands.mjs'
-import {mix, clamp, PI, tau, cos, sin, builder} from '../../core/prop-kit.mjs'
+import {mix, sunlit, clamp, PI, tau, cos, sin, builder} from '../../core/prop-kit.mjs'
 import {cornice, head, trim, crest, spandrel, post} from './mouldings.mjs'
 import {rng, trimHidden, stamp, pal, frame, part} from './stamping.mjs'
 import * as T from 'three'
@@ -198,7 +198,7 @@ function living(b, c, W, h, v) {
       const x = x0 + dx * (i + 0.5 + (j % 2 ? 0.2 : -0.2)) + (R() - 0.5) * 0.14,
         y = y0 + dy * (j + 0.5) + (R() - 0.5) * 0.14,
         pick = (R() * 5) | 0
-      const col = [c.leaf, c.leaf2, mix(c.leaf, c.leaf2, 0.5), c.leaf2, mix(c.leaf2, '#ffffff', 0.18)][(R() * 5) | 0]
+      const col = [c.leaf, c.leaf2, mix(c.leaf, c.leaf2, 0.5), c.leaf2, sunlit(c.leaf2, 0.18)][(R() * 5) | 0]
       b.at(x, y, 0, 0, () => plant(b, c, R, 0, 0, PLANTS[c.k][pick % 3], col), 1.45)
       if ((i * 3 + j * 2 + v) % 6 === 0) {
         const fx = x + (R() - 0.5) * 0.2,

@@ -111,18 +111,18 @@ export const cuffCss = `
 .m-floor.here span:after{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--you);box-shadow:0 0 0 2px #fff;margin-left:var(--s-8)}
 .m-floor span{white-space:nowrap}
 .m-word{margin-top:var(--s-24);color:var(--dim);font:var(--f-note);max-width:14em}
-.page.map,.o-way{--you:#f03a78;--ground:var(--well);--shore:#ffffff;--bright:.85;--deepen:52%}
-.dw-night .page.map,.dw-night .o-way{--you:#ff6f9e;--ground:color-mix(in srgb,var(--well) 28%,var(--b));--shore:var(--rim-b);--bright:.3;--deepen:32%}
+.page.map,.o-way{--you:#f03a78;--ground:var(--well)}
+.dw-night .page.map,.dw-night .o-way{--you:#ff6f9e;--ground:color-mix(in srgb,var(--well) 28%,var(--b))}
 .m-stage{position:relative;min-width:0;margin-block:calc(-1*var(--s-12))}.m-sheet{position:absolute;inset:0;cursor:crosshair}.m-sheet>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .m-sheet .slabs rect{fill:var(--ground)}
-.m-sheet .land{fill:color-mix(in srgb,var(--l) var(--deepen),var(--b));stroke:var(--shore);stroke-width:.7;stroke-opacity:var(--bright);transition:fill var(--slow)}
-.m-sheet .land.want{fill:color-mix(in srgb,var(--l) 82%,var(--b));stroke:var(--e);stroke-width:.9;stroke-opacity:1}.dw-night .m-sheet .land.want:not(.next){fill:color-mix(in srgb,var(--l) 46%,var(--b));stroke:color-mix(in srgb,var(--l) 72%,var(--b))}
-.m-sheet .land.next{fill:#ffcf5c;stroke:#e57d0c;stroke-width:.8;stroke-opacity:1;animation:mapglow 1.6s ease-in-out infinite} /* own: bold sap, as a land */
+.m-sheet .land{fill:var(--calm);stroke:var(--shore);stroke-width:.7;transition:fill var(--slow)}
+.m-sheet .land.want{fill:var(--lit);stroke:var(--edge);stroke-width:.9}
+.m-sheet .land.next{fill:#ffcf5c;stroke:#e57d0c;stroke-width:.8;animation:mapglow 1.6s ease-in-out infinite} /* own: bold sap, as a land */
 @keyframes mapglow{50%{stroke:var(--sap-a);stroke-width:1.4}}
 .pin{transform:scale(var(--pin,1))}
 .m-over{position:absolute;inset:0;pointer-events:none}.m-over>*{position:absolute;left:0;top:0;will-change:transform}.m-over .off{visibility:hidden}
 .m-over .dw-land,.m-slice>.dw-land{font-size:max(9.5px,calc(12*var(--u))) /* own: a drawing */;box-shadow:inset 0 0 0 1.5px #ffffff8c,0 0 0 1.5px var(--w1)}
-.dew .m-name{font:var(--f-key);line-height:1.1;white-space:nowrap;color:var(--dim);-webkit-text-stroke:.34em color-mix(in srgb,var(--b) 88%,transparent);paint-order:stroke fill}
+.dew .m-name{font:var(--f-key);line-height:1.1;white-space:nowrap;color:var(--word,var(--dim));-webkit-text-stroke:.34em color-mix(in srgb,var(--b) 88%,transparent);paint-order:stroke fill}
 .dew .m-name:is(.want,.m-you){color:var(--ink)}
 .dew .m-name.next{font:var(--f-small);color:#3d1e00;-webkit-text-stroke:.34em #ffe7a6} /* own: words on the amber land */
 .m-over .dw-land.next{box-shadow:0 0 0 .14em #fff,0 0 0 .3em var(--sap)}

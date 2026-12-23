@@ -1,5 +1,5 @@
 // Ink Arcade: a press as tall as the room, its ribbon of folded paper, a mountain cut from paper and the spirit that paints it.
-import {mix, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
+import {mix, shaded, PI, tau, sin, cos} from '../../core/prop-kit.mjs'
 import {hero} from '../../core/lean-builder-flat.mjs'
 import {mover} from '../../motion/plan-mover.mjs'
 import {every} from '../../core/clock.mjs'
@@ -46,7 +46,7 @@ function press(b) {
       X + 0.15,
       0.08,
       z,
-      {c: [mix(WOOD, '#000000', 0.2), WOOD2], bevel: 0.03},
+      {c: [shaded(WOOD, 0.2), WOOD2], bevel: 0.03},
     )
     b.chamfer(1.4, 0.3, 0.5, X + 0.15, 0.23, z, {c: [BRASS2, BRASS]})
     b.chamfer(1.0, 0.2, 0.42, X + 0.1, 6.9, z, {c: [BRASS2, BRASS]})
@@ -211,7 +211,7 @@ function mountain(b) {
           r = pts[j + 1] || pts[j],
           q = (v, k) => [px + (v[0] - px) * k, py + (v[1] - py) * k, z - 0.02]
         two(b, [px, py, z - 0.02], q(l, 0.75), [px - 0.1, py * 0.62, z - 0.02], {c: [TEAL2, TEAL]})
-        two(b, [px, py, z - 0.02], q(r, 0.75), [px - 0.1, py * 0.62, z - 0.02], {c: [TEAL2, mix(TEAL, '#000000', 0.2)]})
+        two(b, [px, py, z - 0.02], q(r, 0.75), [px - 0.1, py * 0.62, z - 0.02], {c: [TEAL2, shaded(TEAL, 0.2)]})
       }
       b.bar([[x0, y0, z - 0.01], [x1, y1, z - 0.01]], 0.018, {c: BRASS, n: 4, smooth: false})
     }

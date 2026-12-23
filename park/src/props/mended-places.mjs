@@ -4,7 +4,7 @@
 // that guests can reach sew the last patch into the star quilt in Tumble Grove (north-tumble.mjs). The two crew ones are extra.
 import * as T from 'three'
 import {fit} from '../style/walls.mjs'
-import {PI, tau, sin, cos, mix, builder, solid} from '../core/prop-kit.mjs'
+import {PI, tau, sin, cos, mix, sunlit, shaded, builder, solid} from '../core/prop-kit.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {every} from '../core/clock.mjs'
 import {cue} from '../sound/index.mjs'
@@ -90,7 +90,7 @@ function lace(b, P, z, at, c, o = {}) {
 // the mender's button
 function button(b, x, y, z, c, thread) {
   b.cyl(0.115, 0.035, x, y, z - 0.018, {c, rx: PI / 2, n: 12})
-  b.ring(0.1, 0.016, x, y, z - 0.036, {c: mix(c, '#ffffff', 0.35), n: 12, m: 4})
+  b.ring(0.1, 0.016, x, y, z - 0.036, {c: sunlit(c, 0.35), n: 12, m: 4})
   for (const r of [PI / 4, -PI / 4]) b.box(0.125, 0.02, 0.014, x, y, z - 0.044, {c: thread, rz: r})
 }
 const plate = (w, h, cut) => [
@@ -104,7 +104,7 @@ const plate = (w, h, cut) => [
   [-w / 2, -h / 2 + cut],
 ]
 const rope = (b, x, y, z, w, d, c, n = 4) => {
-  for (let i = 0; i < n; i++) b.box(w, 0.032, d, x, y + (i - (n - 1) / 2) * 0.037, z, {c: i % 2 ? c : mix(c, '#000000', 0.18), rz: 0.05})
+  for (let i = 0; i < n; i++) b.box(w, 0.032, d, x, y + (i - (n - 1) / 2) * 0.037, z, {c: i % 2 ? c : shaded(c, 0.18), rz: 0.05})
 }
 
 const SET = {
