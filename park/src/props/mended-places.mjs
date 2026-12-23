@@ -8,6 +8,7 @@ import {PI,tau,sin,cos,mix,builder,solid} from '../core/prop-kit.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {every} from '../core/clock.mjs'
 import {cue} from '../sound/index.mjs'
+import {addTouchable} from '../core/touchables.mjs'
 const E_=PI/2,W_=-PI/2,N_=PI,GOLD='#ffcf6a',CREAM='#fff1d2',DARK='#120d1c',STEEL='#b9c3d2',STEEL2='#7d889c',WOOD='#b98350',WOOD2='#7c5233'
 
 // a broken line: P [[x,y,half width]..] at depth z, a dark gap between two light lips
@@ -229,7 +230,7 @@ export function mended(Y){
    const A=g.solid.attributes,P=A.position.array
    L.P.push(P);L.N.push(A.normal.array);L.C.push(A.color.array);own.push({from:L.n,P,N:A.normal.array,motion,p});L.n+=P.length;tally[key]+=P.length/9;n+=P.length/9}
   const act={own,place,since:-9};L.acts.push(act)
-  ;(ctx.touchables??=[]).push({name,verb:'Press the button',level:l,x:x+spot[0]*cos(a)+.3*sin(a),y:ctx.P.levels[l]+.05,z:z+spot[0]*sin(a)-.3*cos(a),r:.4,h:1.7,mesh:{parent:ctx.group('moves'+l)},
+  addTouchable({name,verb:'Press the button',level:l,x:x+spot[0]*cos(a)+.3*sin(a),y:ctx.P.levels[l]+.05,z:z+spot[0]*sin(a)-.3*cos(a),r:.4,h:1.7,mesh:{parent:ctx.group('moves'+l)},
    act:()=>{act.since=L.now??0;cue(sound);const book=globalThis.study?.passport,fresh=book?.add('button',key);return {title:name,text:fresh&&complete()&&!B.crew?'That was the last one. In Tumble Grove somebody is threading a needle.':text}}})
  })
  for(const l in levels){const L=levels[l],join=k=>{const o=new Float32Array(L.n);let i=0;for(const a of L[k]){o.set(a,i);i+=a.length}return o}

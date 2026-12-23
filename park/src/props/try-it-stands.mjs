@@ -10,6 +10,7 @@ import {every} from '../core/clock.mjs'
 import {cue} from '../sound/index.mjs'
 import {board} from '../style/signage.mjs'
 import {voice} from '../style/land-letters.mjs'
+import {addTouchable} from '../core/touchables.mjs'
 
 const INK='#2b2740',CREAM='#fff1cc',WHITE='#fff8ee',WOOD='#9a6a45'
 const ball=(b,r,x,y,z,c,o={})=>b.ball(r,x,y,z,{c,detail:r>.13?1:0,...o})
@@ -217,7 +218,7 @@ export function tryIt(){
   // the plate, lettered the way the land letters its names
   const [py,pz]=t.plate,v=voice(t.land,t.verb),bg=mix(L.wall[0],'#05060a',.45),w=top?.46:.57
   board({key:'try'+key,level,x,y,z,ang:a,p:{x:0,y:py,w,h:.13,z:pz},bg,px:460,draw:(g,W,H,letters)=>letters(g,v?v.say(t.verb):t.verb,W/2,H/2,H*.56,W*.93,CREAM,bg,bg,'center',v)})
-  ;(ctx.touchables??=[]).push({name:t.name,verb:t.verb,level,x,y,z,r:.45,h:1.6,mesh:first,act:()=>{from=now;cue(t.cue);return {title:t.name,text:t.say}}})
+  addTouchable({name:t.name,verb:t.verb,level,x,y,z,r:.45,h:1.6,mesh:first,act:()=>{from=now;cue(t.cue);return {title:t.name,text:t.say}}})
  }
  // the bathrooms: their basins, already built, four taps along each run
  const water=new T.MeshBasicMaterial({color:'#aee6ff'}),bead=new T.IcosahedronGeometry(.018,0)
@@ -229,7 +230,7 @@ export function tryIt(){
    let from=-9,now=0
    every(s=>{now=s;const t=s-from;drops.visible=t>=0&&t<2.8;if(!drops.visible)return
     for(let k=0;k<7;k++){const u=(t*2.4+k/7)%1;m.makeTranslation(x+sin(k*9)*.012,y+1.14-u*u*.28,-z);drops.setMatrixAt(k,m)}drops.instanceMatrix.needsUpdate=true})
-   ;(ctx.touchables??=[]).push({name:'Washbasin',verb:'Wash your hands',level,x,y,z,r:.45,h:1.3,mesh:drops,act:()=>{from=now;cue('tap_foam');return {title:'Washbasin',text:'Soap, water, shake. Fresh hands.'}}})
+   addTouchable({name:'Washbasin',verb:'Wash your hands',level,x,y,z,r:.45,h:1.3,mesh:drops,act:()=>{from=now;cue('tap_foam');return {title:'Washbasin',text:'Soap, water, shake. Fresh hands.'}}})
   }
  }
 }
