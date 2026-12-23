@@ -1,7 +1,7 @@
 // The cuff, raised. The wrist comes up from below, the glass unfolds from it on a stem of water, and the world goes on behind.
 // Tab opens and shuts it. The key that pings in play goes to the next page here, 1 to 4 take an offer, arrows and E do the rest.
 // Pages turn both ways: step(-1 | 1), also as the actions 'prev' and 'next', and with Page Up and Page Down.
-import {createSurface, createFocus, button, make, tabs, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
+import {createSurface, createFocus, button, make, slideIn, tabs, icon, dial, numeral, addCss, voice, calm} from './kit.mjs'
 import {cuffCss} from './cuff-style.mjs'
 import {createOrdersPage} from './cuff-orders.mjs'
 import {createMessagesPage, createCrewPage} from './cuff-people.mjs'
@@ -49,6 +49,12 @@ export function createCuff({ask, map, arm, hour, changed}) {
       map: plan,
     }
     bar = tabs(PAGES, {value: last, change: show})
+    // Past the last page comes the first: which way it went is known only here.
+    const turn = bar.dw.step
+    bar.dw.step = d => {
+      way = d
+      turn(d)
+    }
     parts = {clock: numeral('0:00'), spree: make('b'), late: make('b'), ping: dial({size: 54})}
     const pinger = make('button', 'c-ping', [parts.ping, {html: icon('ping')}, make('span', '', 'Ping')])
     pinger.type = 'button'
@@ -120,11 +126,11 @@ export function createCuff({ask, map, arm, hour, changed}) {
     parts.pinger
   function show(id) {
     way ||= Math.sign(PAGES.findIndex(p => p.id === id) - PAGES.findIndex(p => p.id === last))
-    parts.body.style.setProperty('--way', way)
-    if (way) parts.skin.turn(way)
-    way = 0
     last = el.dataset.page = id
     parts.body.replaceChildren(pages[id].el)
+    if (way) parts.skin.turn(way)
+    slideIn(pages[id].el, way)
+    way = 0
     pages[id].opened?.()
     update()
     ask.light?.(null)
@@ -167,13 +173,6 @@ export function createCuff({ask, map, arm, hour, changed}) {
     e.stopImmediatePropagation()
     focus.act('ok')
   }
-  const turned = e => {
-    const d = {PageUp: -1, PageDown: 1}[e.code]
-    if (!d) return
-    e.preventDefault()
-    e.stopImmediatePropagation()
-    me.step(d)
-  }
   const me = {
     get up() {
       return !!focus
@@ -194,7 +193,6 @@ export function createCuff({ask, map, arm, hour, changed}) {
       show(last)
       arm?.raise(true)
       addEventListener('mousemove', mouse, true)
-      addEventListener('keydown', turned, true)
       addEventListener('mousedown', press, true)
       voice('open')
       changed?.(true)
@@ -209,16 +207,13 @@ export function createCuff({ask, map, arm, hour, changed}) {
       removeEventListener('resize', fit)
       parts.skin.lean(null)
       removeEventListener('mousemove', mouse, true)
-      removeEventListener('keydown', turned, true)
       removeEventListener('mousedown', press, true)
       voice('close')
       changed?.(false)
     },
     /** To the next page (1) or the one before (-1), round and round. */
     step(d) {
-      if (!focus) return
-      way = Math.sign(d)
-      bar.dw.step(way)
+      focus?.act(d < 0 ? 'prev' : 'next')
     },
     /** An action from the keys or the pad; true when the cuff took it. */
     act(a) {

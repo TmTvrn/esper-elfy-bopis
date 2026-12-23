@@ -15,6 +15,10 @@ import {openResult} from './result.mjs'
 import {openSettings} from './settings-screen.mjs'
 import {everyFrame} from './motion.mjs'
 
+// Portraits come as the addresses of pictures, as in the park; the others have none.
+const drawn = color =>
+    `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><rect width='90' height='90' fill='%23314a86'/><ellipse cx='45' cy='58' rx='32' ry='38' fill='%23${color}'/><circle cx='35' cy='44' r='6'/><circle cx='56' cy='44' r='6'/></svg>`,
+  FACES = {ona: drawn('62d6b4'), prell: drawn('f08a5c')}
 const CAP = {use: 'E', cuff: 'Tab', ping: 'F'}
 const page = document.body.style
 page.background = 'linear-gradient(#8fc4d8,#5b8fa8)'
@@ -106,18 +110,19 @@ window.lab = {
     })
     return bad
   },
-  cuff(hour = 11, at = 'orders', mood = 'calm') {
+  cuff(hour = 11, at = 'orders', mood = 'calm', touch = false) {
     clean()
     const v = fakeView(mood),
       c = createCuff({
         hour,
-        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || ''},
+        ask: {act: (...a) => console.info('act', ...a), keyFor: a => CAP[a] || '', touch: () => touch, portrait: id => FACES[id]},
         map: {
           ctx: {D: layout, P: layout, groups: {}},
           where: () => ({l: '0', x: -18, z: 12, yaw: 0.7}),
           bays: layout.jobs.filter(j => j.kind === 'bay').map((j, i) => ({tag: 'ABCDEFGH'[i], l: '0', x: j.x, z: j.z})),
         },
       })
+    v.cart = {...v.cart, held: false, l: '0', x: 12, z: 30} // left somewhere, so that its pin shows
     c.raise(v, at)
     const stop = everyFrame(dt => c.frame(dt, v))
     shown.push(() => {

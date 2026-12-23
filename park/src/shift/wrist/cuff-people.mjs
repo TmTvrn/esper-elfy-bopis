@@ -64,8 +64,7 @@ export function createCrewPage(ask) {
       was = key
       box.classList.toggle('dw-arrive', first)
       const cards = v.crew.map((c, i) => {
-        const own = ask.portrait?.(c.id),
-          face = make('div', 'who', own || make('b', '', c.name[0])),
+        const face = whoFace(c.name, ask.portrait?.(c.id)),
           e = pod(
             [
               face,

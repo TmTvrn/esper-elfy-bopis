@@ -36,12 +36,11 @@ export const cuffCss = `
 .dw-cuff :is(.dw-tab,.o-bud) .caustic{display:none}
 .c-facts{display:flex;align-items:center;gap:var(--s-16);flex:none}.c-facts .dw-num{font:var(--f-head)}.c-facts b{font:var(--f-label)}.c-facts .fact{display:flex;align-items:center;gap:var(--s-4);white-space:nowrap}.c-facts .fact .dw-icon{color:var(--dim)}
 .c-top:not([data-room="0"]) .fact small,.c-top[data-room="2"] .dw-tab:not([aria-selected=true]) .dw-icon,.c-top[data-room="3"] .dw-tab:not([aria-selected=true])>span:not(.count){display:none}
-.c-body{flex:1;min-height:0;position:relative}.c-body>.page{position:absolute;inset:0;animation:cuffslide var(--settle),cufffade var(--fade)}
-@keyframes cuffslide{from{transform:translateX(calc(var(--way,0)*32*var(--u)))}}@keyframes cufffade{from{opacity:0}}
+.c-body{flex:1;min-height:0;position:relative}.c-body>.page{position:absolute;inset:0}
 .c-body .dw-scroll{margin:calc(-1*var(--s-6))}
 .c-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-16);min-height:calc(max(44px,56*var(--u)));margin-top:var(--s-12)}
 .c-hints{display:flex;gap:var(--s-20);font:var(--f-note)}.dew .c-hints{color:var(--ink)}.c-hints>span{display:flex;align-items:center;gap:var(--s-6)}
-.dew .c-ping{display:flex;align-items:center;gap:var(--s-8);font:var(--f-label);min-height:44px;padding-right:var(--s-16);color:var(--dim)}.dew .c-ping.full{color:var(--ink)}.c-ping .dw-dial{--d:50!important}
+.dew .c-ping{display:flex;align-items:center;gap:var(--s-8);font:var(--f-label);min-height:44px;padding-right:var(--s-16);color:color-mix(in srgb,var(--ink) 60%,var(--dim))}.dew .c-ping.full{color:var(--ink)}.c-ping .dw-dial{--d:50!important}
 .c-ping>.dw-icon{position:absolute;left:calc(25*var(--u));transform:translateX(-50%);font-size:calc(17*var(--u)) /* own: a drawing in the ring */}
 
 /* ---- orders ---- */
@@ -80,13 +79,13 @@ export const cuffCss = `
 /* ---- people ---- */
 .talks{display:grid;gap:var(--s-16)}.talks.new .talk{animation:dwin var(--pop) both;animation-delay:calc(min(var(--i),8)*.035s) /* own: STAGGER */}
 .talk{display:grid;grid-template-columns:auto minmax(0,calc(180*var(--u) + 460*var(--t)));gap:var(--s-12);align-items:start;justify-content:start}
-.dew .talk .dw-bubble{max-width:none;padding:var(--s-12) calc(8*var(--u) + 20*var(--t)) calc(var(--s-16) + var(--sink)) max(18px,var(--s-20))} /* own: the round end of the bubble keeps its size on a phone */.talk .by{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-16)}.talk .by small{font-variant-numeric:tabular-nums}
+.dew .talk .dw-bubble{max-width:none;padding:var(--s-12) calc(8*var(--u) + 20*var(--t)) calc(8*var(--u) + 12*var(--t) + var(--sink)) max(18px,var(--s-20))} /* own: the round end of the bubble keeps its size on a phone */.talk .by{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-16)}.talk .by small{font-variant-numeric:tabular-nums}
 .talk.fresh .by small:before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:var(--s-6);border-radius:50%;background:var(--line)}
 .talk.asks .dw-bubble>.dw-skin .gb{stop-color:color-mix(in srgb,var(--sap-a) var(--warm),var(--a))}.talk.asks .dw-bubble>.dw-skin .gc{stop-color:color-mix(in srgb,var(--sap-a) var(--warm),var(--b))}.talk.asks .dw-bubble>.dw-skin .rim{stroke:color-mix(in srgb,var(--sap) 80%,var(--ink));stroke-width:2.2}.talk{--warm:48%}.dw-night .talk{--warm:9%}
 .crewlist{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-16)}
 .crewcard{display:flex;align-items:center;gap:var(--s-12);padding:var(--s-12) var(--s-20) calc(var(--s-12) + var(--sink)) var(--s-16);min-height:calc(88*var(--u))}.crewcard .grow{flex:1;min-width:0}.crewcard small b{font:var(--f-small)}.crewcard .doing{font:var(--f-label);margin-top:var(--s-2)}
-.crewcard .who{width:calc(60*var(--u));height:calc(60*var(--u));flex:none;border-radius:55% 45% 52% 48%/58% 52% 48% 42%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#ffffffd0,#fff0 46%),radial-gradient(circle at 50% 115%,#fff,transparent 62%),var(--hue);box-shadow:inset 0 0 0 2px #ffffffb8,0 1px 0 1px var(--rim-b);color:var(--on-hue)}.crewcard{--on-hue:#1c1430}.crewcard .who b{font-size:calc(28*var(--u)) /* own: an initial instead of a portrait */}.crewcard .who>*{max-width:100%;max-height:100%}
-.crewcard.away .who{filter:grayscale(.85)}.crewcard.away .dw-skin .body{fill-opacity:.35}.dew .crewcard.away .doing{color:var(--dim)}
+.crewcard .dw-who{width:calc(60*var(--u));height:calc(60*var(--u));font-size:calc(28*var(--u)) /* own: an initial instead of a portrait */;background:linear-gradient(#ffffffd0,#fff0 46%),radial-gradient(circle at 50% 115%,#fff,transparent 62%),var(--hue)}
+.crewcard.away .dw-who{filter:grayscale(.85)}.crewcard.away .dw-skin .body{fill-opacity:.35}.dew .crewcard.away .doing{color:var(--dim)}
 
 /* ---- map ---- */
 .page.map{display:grid;grid-template-columns:calc(var(--rail) - 32*var(--u)) minmax(0,1fr);gap:var(--s-16)}
@@ -117,7 +116,7 @@ export const cuffCss = `
 .m-over .dw-land.next{box-shadow:0 0 0 .14em #fff,0 0 0 .3em var(--sap)}
 .m-bay{display:grid;place-items:center;font:var(--f-key);width:max(19px,calc(19*var(--u)));height:max(19px,calc(19*var(--u)));border-radius:50% 46% 52% 48%;color:var(--ink);background:linear-gradient(var(--a),var(--b));box-shadow:0 0 0 1.4px var(--rim-b),0 1px 3px color-mix(in srgb,var(--deep) 40%,transparent)}
 .m-bay.waits{box-shadow:0 0 0 2.4px var(--line),0 0 0 5px color-mix(in srgb,var(--focus) 40%,transparent)}
-.m-sheet .cartpin{color:var(--ink)}.m-sheet .cartpin path:first-child{fill:var(--a)}.m-sheet .cartpin .bob>path{fill:var(--line);stroke:#fff;stroke-width:3}.m-sheet .cartpin circle{fill:var(--a)}.m-sheet .cartpin ellipse{fill:var(--deep);fill-opacity:.35}
+.m-sheet .cartpin{color:var(--ink)}.m-sheet .cartpin .bob>path{fill:var(--line);stroke:#fff;stroke-width:3}.m-sheet .cartpin .bob>circle{fill:var(--a)}.m-sheet .cartpin ellipse{fill:var(--deep);fill-opacity:.35}
 .m-sheet .you path{fill:var(--you);stroke:#fff;stroke-width:2.4}.m-sheet .you circle{fill:#fff}.m-sheet .you .pulse{fill:var(--you);fill-opacity:.24}.m-sheet:not(.m-slice) .you .pulse{animation:dwbreathe 1.6s ease-in-out infinite}@keyframes dwbreathe{50%{transform:scale(1.25);opacity:.6}}
 .m-sheet .flag{fill:var(--focus);stroke:var(--deep);stroke-width:1.4}.m-sheet .pole{stroke:var(--deep);stroke-width:2.6;stroke-linecap:round}.m-sheet .flags ellipse{fill:var(--deep);opacity:.4}
 /* The piece beside an order: map and words lie in one glass, and the map fades out under the words. */
