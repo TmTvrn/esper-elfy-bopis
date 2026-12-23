@@ -2,7 +2,8 @@
 
 // kinds that are one sound each, whatever their data
 const PLAIN = {
-  phase: 'phase',
+  hand: 'grab',
+  putBack: 'back',
   clockIn: 'confirm',
   offer: 'message',
   flash: 'flash',
@@ -14,15 +15,50 @@ const PLAIN = {
   arrived: 'arrived',
   sorry: 'confirm',
   lost: 'lost',
-  gift: 'gift',
   bell: 'bell',
-  message: 'message',
+  refuse: 'deny',
+}
+// the phases the loudspeaker calls out, and what it says
+const CALLS = {break: 'Break time, everybody', rush: 'All hands, here comes the rush', closing: 'The park is closing soon'}
+// what something on a break asks for, in our sounds
+const PLAYED = {
+  coin: 'coin',
+  drop: 'bounce',
+  peg: 'tick',
+  wall: 'bounce',
+  star: 'tier',
+  cup: 'coin',
+  wind: 'tick',
+  strain: 'creak',
+  go: 'count',
+  sproing: 'balloon',
+  light: 'count',
+  gate: 'grab',
+  lap: 'confirm',
+  grind: 'rattle',
+  buzz: 'runningOut',
 }
 
 /** [[name, options], ...] for one event. `me` is where the player is; addressOf(key) finds a shelf. */
 export function cuesFor(e, {me = null, addressOf = () => null} = {}) {
   if (PLAIN[e.kind]) return [[PLAIN[e.kind], {}]]
   switch (e.kind) {
+    case 'phase':
+      return CALLS[e.id] ? [['speak', {who: 'tannoy', text: CALLS[e.id], speaker: true}]] : [['phase', {}]]
+    case 'message':
+      // the chime, and then whoever wrote it, murmuring
+      return [['message', {}], ['speak', {who: String(e.from || 'crew'), text: e.text || '', delay: 0.5}]]
+    case 'bag':
+      return [['land', {size: 'S'}]]
+    case 'waiting':
+      return e.mood >= 3 ? [['runningOut', {}]] : []
+    case 'say':
+      return e.tone === 'warn' ? [['runningOut', {}]] : []
+    case 'play': {
+      const name = PLAYED[e.cue],
+        step = typeof e.value === 'number' ? e.value : 0
+      return name ? [[name, {at: Math.min(1, step / 8), tier: Math.min(3, step), go: e.cue === 'go'}]] : []
+    }
     case 'picked':
       return [['grab', {at: Math.min(1, (e.line?.got || 1) / 4)}]]
     case 'scanned':
@@ -31,8 +67,6 @@ export function cuesFor(e, {me = null, addressOf = () => null} = {}) {
       return [[e.melt >= 0.75 ? 'runningOut' : 'bounce', {}]]
     case 'runner':
       return e.state === 'called' ? [['confirm', {}]] : e.state === 'back' ? [['coin', {at: 0.5}]] : []
-    case 'handed':
-      return [['stamp', {}], ['handed', {mood: e.wrong?.length ? 2 : e.mood || 0, delay: 0.15}]]
     case 'vehicle':
       return [['toggle', {on: e.id !== 'foot'}]]
     case 'tier':

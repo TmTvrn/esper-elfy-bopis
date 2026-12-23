@@ -1,6 +1,35 @@
-// The cuff outside a day. createHome(kit) returns any of {menu(ready, best), pause(day), result(summary, day), clear()}; the old
-// cards stand in for what is missing. Its buttons call kit.action: 'start:day', 'begin' to carry on, 'restart', 'choose', 'leave'.
-// kit has no goods, world, stage or day before the first shift is made; ask for them when needed, not once.
-export function createHome() {
-  return null
+// The cuff outside a day: the front menu, and the result when the lights go down. It lives as long as the visit.
+// The pause screen is the training part's, which puts it in the HUD's place while a day runs.
+import {createFront} from './front.mjs'
+import {openResult} from './result.mjs'
+import {giveVoice, suit} from './kit.mjs'
+
+export function createHome(kit) {
+  const front = createFront(kit)
+  let shown = null
+  const away = () => {
+    shown?.close()
+    shown = null
+  }
+  const go = a => () => {
+    away()
+    kit.action(a)
+  }
+  return {
+    menu(ready, best) {
+      away()
+      front.show(ready, best)
+    },
+    result(s) {
+      away()
+      suit(kit.settings)
+      giveVoice((n, o) => kit.parts?.sound?.play?.(n, o))
+      const next = s.letGo ? 'Be rehired on Monday' : s.weekday >= 4 ? 'On to the next week' : 'Clock in tomorrow'
+      shown = openResult(s, [{label: next, icon: 'week', press: go('start:day')}, {label: 'Home', icon: 'home', press: go('choose')}])
+    },
+    clear() {
+      away()
+      front.hide()
+    },
+  }
 }

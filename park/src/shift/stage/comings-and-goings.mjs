@@ -105,7 +105,8 @@ export class ComingsAndGoings {
   frame(s, taking, eye, t, move) {
     const lv = this.world.levels
     for (const q of this.things.values()) q.seen = false
-    this.guests(s, lv, eye, t, move)
+    // At a day at work the guests, their cars and the windows are guests/'s to draw.
+    if (s.options?.mode !== 'day') this.guests(s, lv, eye, t, move)
     this.parcels(s, lv)
     this.race(s, lv, move, taking)
     this.queue(s, lv)
@@ -276,7 +277,8 @@ export class ComingsAndGoings {
   }
   crew(s, lv, eye, t, move) {
     // The first face of the day: a crew host beyond the clock-in machine, who waves you in.
-    if (!s.race && (!s.clocked || s.t < 60)) {
+    // (A day at work has its own crew standing there.)
+    if (!s.race && s.options.mode !== 'day' && (!s.clocked || s.t < 60)) {
       const S = s.site,
         h = (this.host ??= (() => {
           const dx = S.x - s.me.x,

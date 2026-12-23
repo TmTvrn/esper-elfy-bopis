@@ -22,7 +22,6 @@ export const SETTINGS = {
   toggleDrift: {group: 'Controls', name: 'Drift', first: false, choices: [[false, 'Hold'], [true, 'Toggle']]},
   textSize: {group: 'Seeing', name: 'Text size', first: 1, choices: [[1, 'Normal'], [1.2, 'Large'], [1.4, 'Largest']]},
   contrast: {group: 'Seeing', name: 'High contrast', first: false},
-  shapes: {group: 'Seeing', name: 'Tote shapes', note: 'Each tote has a shape as well as a color.', first: false},
   music: {group: 'Sound', name: 'Music', first: 0.6, range: [0, 1, 0.05], percent: true},
   effects: {group: 'Sound', name: 'Effects', first: 0.8, range: [0, 1, 0.05], percent: true},
   voices: {group: 'Sound', name: 'Voices', first: 0.8, range: [0, 1, 0.05], percent: true},

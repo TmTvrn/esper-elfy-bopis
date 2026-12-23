@@ -1,15 +1,18 @@
 // Monday morning teaches by doing: one sentence and one key, when it is needed, gone once done, and remembered.
 
-const TUNE = {linger: 1.4, praise: 1, gap: 0.7, lost: 6}
+// linger: a card can be read before its moment passing takes it away. rest and tries: a lesson not taken up is offered
+// again only after a while, and not for ever.
+const TUNE = {linger: 4, praise: 1, gap: 0.7, lost: 6, rest: 30, tries: 3}
 
 // when(s): the moment has come. done(s, e): it has been done, asked for or not. The first that wants to speak does.
+// stay: it keeps its place while this holds, when the moment itself is brief. soft: a tip that gives way to real work.
 // s: {clocked, offers, orders, held, riding, turning, hand, picks, open, near, far, ready, staged, coming, waiting}
 export const LESSONS = [
   {
     id: 'cuff',
     who: 'Ottaline',
     say: 'New face! Good.',
-    text: 'Put your cuff on at the lockers.',
+    text: 'Clock in at the machine to get your cuff.',
     action: 'use',
     when: s => !s.clocked,
     done: (s, e) => e?.kind === 'clockIn',
@@ -34,6 +37,7 @@ export const LESSONS = [
   },
   {
     id: 'kick',
+    soft: true,
     who: 'Pim',
     say: 'Do not push it. Ride it.',
     text: 'On a straight, kick off and hold on.',
@@ -43,6 +47,8 @@ export const LESSONS = [
   },
   {
     id: 'drift',
+    soft: true,
+    stay: s => s.riding,
     who: 'Pim',
     say: 'Corner coming.',
     text: 'Hold drift into the bend, then let go.',
@@ -52,6 +58,8 @@ export const LESSONS = [
   },
   {
     id: 'bell',
+    soft: true,
+    stay: s => s.riding,
     who: 'Pim',
     say: 'They love a warning.',
     text: 'Ring the bell and most guests move.',
@@ -62,7 +70,7 @@ export const LESSONS = [
   {
     id: 'scan',
     who: 'Ottaline',
-    say: 'Those two look alike. They are not.',
+    say: 'Colors can fool you here.',
     text: 'Scan the pack before you drop it in.',
     action: 'scan',
     when: s => s.hand && s.picks > 0,
@@ -88,6 +96,7 @@ export const LESSONS = [
   },
   {
     id: 'ping',
+    soft: true,
     who: 'Ottaline',
     say: 'Lost already? Everybody is.',
     text: 'Ping the shelf and it shows through the walls.',
@@ -120,7 +129,7 @@ export const LESSONS = [
     text: 'Take the bags to the window.',
     action: 'use',
     when: s => s.waiting,
-    done: (s, e) => e?.kind === 'handed',
+    done: (s, e) => e?.kind === 'handed' && e.by === 'you',
   },
 ]
 
@@ -130,7 +139,20 @@ export function createLessons({learned = [], keep = () => {}, show = () => {}} =
   let current = null,
     age = 0,
     closing = 0,
-    gap = 0
+    gap = 0,
+    clock = 0
+  const offered = new Map() // id -> {times, at}
+
+  const ready = l => {
+    const o = offered.get(l.id)
+    return !known.has(l.id) && (!o || (o.times < TUNE.tries && clock - o.at > TUNE.rest))
+  }
+  function put(lesson) {
+    offered.set(current.id, {times: (offered.get(current.id)?.times || 0) + 1, at: clock})
+    current = lesson
+    gap = TUNE.gap
+    show(null)
+  }
 
   function learn(id) {
     if (known.has(id)) return
@@ -159,6 +181,7 @@ export function createLessons({learned = [], keep = () => {}, show = () => {}} =
       show(null)
     },
     update(s, dt) {
+      clock += dt
       check(s)
       if (closing > 0) {
         closing -= dt
@@ -169,16 +192,14 @@ export function createLessons({learned = [], keep = () => {}, show = () => {}} =
       }
       if (current) {
         age += dt
-        // The moment has passed without it: put the card away, and offer it again next time.
-        if (age > TUNE.linger && !current.when(s)) {
-          current = null
-          gap = TUNE.gap
-          show(null)
-        }
-        return
+        const work = current.soft && LESSONS.find(l => !l.soft && ready(l) && l.when(s))
+        // Put away unfinished: its moment has passed, or there is real work to talk about.
+        if (work || (age > TUNE.linger && !(current.stay || current.when)(s))) put(null)
+        if (!work) return
+        gap = 0
       }
       if ((gap -= dt) > 0) return
-      current = LESSONS.find(l => !known.has(l.id) && l.when(s)) || null
+      current = LESSONS.find(l => ready(l) && l.when(s)) || null
       age = 0
       if (current) show(current)
     },

@@ -1,11 +1,10 @@
 // The first morning, and the choices a player makes about how to play.
-import {loadSettings, saveSettings} from './settings.mjs'
+import {saveSettings} from './settings.mjs'
 import {LESSONS, createLessons} from './lessons.mjs'
 import {createObserver} from './observe.mjs'
 import {createLessonCard} from './lesson-card.mjs'
 import {createPauseScreen} from './pause-screen.mjs'
 import {createThumbs} from './thumbs.mjs'
-import {createFloorLine} from './floor-line.mjs'
 import {addStyle} from './style.mjs'
 
 const LEARNED = 'park.day.lessons'
@@ -31,9 +30,11 @@ const keepLearned = ids => {
 
 export function createTrainingPart(kit) {
   const input = kit.controls.input,
-    settings = Object.assign(kit.settings, loadSettings()),
+    settings = kit.settings, // one live object for the whole visit; a relaxed day's line on the floor is the rules' own
     standing = kit.eyeHeight || STANDING
   input.use(settings)
+  // No camera motion is reduced motion for every part, and this one is made first.
+  kit.still ||= settings.motion === 'none'
   kit.eyeHeight = settings.seated ? Math.min(1.05, standing) : standing
   let day = null,
     card = null,
@@ -41,7 +42,6 @@ export function createTrainingPart(kit) {
     observer = null,
     pause = null,
     thumbs = null,
-    line = null,
     hudPause = null,
     note = null,
     noteTimer = 0,
@@ -69,11 +69,6 @@ export function createTrainingPart(kit) {
     card?.refresh()
   }
   function action(a) {
-    if (pause.open) {
-      if (a !== 'pause') return false
-      pause.carryOn()
-      return true
-    }
     if (TO_DAY.has(a)) day.act(a)
     return false
   }
@@ -107,16 +102,14 @@ export function createTrainingPart(kit) {
       lessons = createLessons({learned: monday ? readLearned() : LESSONS.map(l => l.id), keep: keepLearned, show: card.show})
       observer = createObserver()
       pause = createPauseScreen({
-        hud: kit.hud,
         input,
         settings,
-        still: kit.still,
+        action: kit.action,
         changed,
         lessons: () => (lessons.finished ? null : lessons),
       })
       thumbs = createThumbs({input, settings, still: kit.still})
       thumbs.wear()
-      line = createFloorLine(kit.scene, kit.world)
       kit.hud.root.classList.add('tr-day')
       hudPause = kit.hud.pause
       kit.hud.pause = text => {
@@ -128,11 +121,10 @@ export function createTrainingPart(kit) {
       turned()
       tellRules()
     },
-    frame(d, eye, dt, now) {
+    frame(d, eye, dt) {
       pause.close() // frames only come while the day runs
       if (kit.eyeHeight < standing) kit.cam.position.y -= standing - kit.eyeHeight
       thumbs.frame(!!day.me.ride?.on, true)
-      line.frame(day, now, settings.relaxed)
       // The facts are read a few times a second; a lesson does not need more.
       look += dt
       if (look < 0.2 || lessons.finished) return
@@ -147,7 +139,6 @@ export function createTrainingPart(kit) {
       if (e.kind === 'dayOver') {
         card.show(null)
         thumbs.frame(false, false)
-        line.frame(day, 0, false)
       }
     },
     end() {
@@ -158,7 +149,6 @@ export function createTrainingPart(kit) {
       kit.hud.root.classList.remove('tr-day')
       card?.remove()
       thumbs?.remove()
-      line?.remove()
       note?.remove()
       input.day(false)
     },

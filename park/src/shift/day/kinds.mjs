@@ -36,6 +36,7 @@ export const KINDS = {
   drift: 'drift', // {on, side}
   line: 'line', // {on, id} a wheel is on a line, or has left it
   boost: 'boost', // {power: 0..1}
+  tier: 'tier', // {tier: 1..3} the charge reached the next step
   bell: 'bell', // {}
   // trouble
   hit: 'hit', // {contact, force: 'brush'|'knock'|'crash', power, bill, falls: [ids that come down], rattles}
@@ -46,7 +47,7 @@ export const KINDS = {
   smile: 'smile', // {score, by, why}
   crew: 'crew', // {who, mood, why}
   writeUp: 'writeUp', // {step: 1..4, why}
-  message: 'message', // {from, text, t, id?, reply?: [{id, label}]} from: a crew id, or a guest's name
+  message: 'message', // {from, name, text, t, id?, reply?: [{id, label}]} from: a crew id, or a guest's name
   // ways
   door: 'door', // {id, open}
   tube: 'tube', // {line, order, state: 'sent'|'there'}

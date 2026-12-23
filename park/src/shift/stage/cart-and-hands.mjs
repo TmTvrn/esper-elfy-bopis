@@ -3,7 +3,9 @@ import * as T from 'three'
 import {TOTES} from '../work-tools.mjs'
 import {drop} from '../order-packs.mjs'
 import {wireLight} from '../../render/light.mjs'
-import {V, CREAM, plate, piece, parcel, ease} from './stage-kit.mjs'
+import {V, CREAM, plate, piece, parcel, ease, free} from './stage-kit.mjs'
+import {buildCart, buildTotes} from '../drive/view/cart-model.mjs'
+import {drawnRide} from '../drive/view/pose.mjs'
 
 export class CartAndHands {
   constructor(root, world, cam, goods) {
@@ -36,6 +38,25 @@ export class CartAndHands {
     })
     return g
   }
+  /**
+   * A day at work rides, so it gets a cart that can be ridden, dented and heaped. Its named parts are in cart.userData:
+   * corners {fl, fr, bl, br}, wheels, load (a group on the basket floor), bar, bell, lamps. drive/view moves them.
+   */
+  dayCart(root) {
+    for (const t of this.totes) for (const m of [...t.items]) drop(m)
+    root.remove(this.cart)
+    free(this.cart)
+    this.cart = buildCart()
+    this.totes = buildTotes(this.cart.userData.load)
+    this.grips = this.cart.userData.grips
+    wireLight(this.cart)
+    root.add(this.cart)
+    return this.cart
+  }
+  /** Without its totes the cart is one open basket. */
+  showTotes(on) {
+    for (const t of this.totes) t.visible = on
+  }
   /** Two hands in view: the scanner on the right, whatever is carried on the left or between both. */
   hands() {
     const H = this.hold
@@ -61,7 +82,12 @@ export class CartAndHands {
       since = Math.min(0.1, t - (this.cartAt ?? t))
     this.cartAt = t
     this.aside = move ? (this.aside || 0) + (side - (this.aside || 0)) * (1 - Math.exp(-7 * since)) : side
-    if (c.held) {
+    if (c.held && s.me.ride?.on) {
+      const p = drawnRide(s.me, eye)
+      q.position.set(p.x + Math.sin(p.heading) * 0.82, p.y, -(p.z + Math.cos(p.heading) * 0.82))
+      q.rotation.y = -p.heading
+      this.aside = 0
+    } else if (c.held) {
       const yw = eye.yaw + (s.me.swing || 0) + this.aside
       q.position.set(eye.x + Math.sin(yw) * 0.82, eye.y, -(eye.z + Math.cos(yw) * 0.82))
       q.rotation.y = -yw
@@ -192,7 +218,8 @@ export class CartAndHands {
     const busy = !!s.busy || !!s.ride
     H.visible = !s.ride
     H.position.set(bx, by - (busy && !h ? 0.12 : 0), 0)
-    this.gun.visible = !both && !(s.cart.held && !h)
+    // At work the cuff does the scanning.
+    this.gun.visible = s.options.mode !== 'day' && !both && !(s.cart.held && !h)
     this.palm.visible = h?.type === 'item'
     this.left.visible = this.right.visible = !!both
     const aim = scanning ? 0.018 : 0

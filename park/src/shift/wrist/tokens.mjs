@@ -30,9 +30,9 @@ const NOON = {
   GOLD = {
     ink: '#3a2440',
     dim: '#694c66',
-    a: '#fffaf0',
-    b: '#fbe6d8',
-    c: '#ffc59a',
+    a: '#fff8ea',
+    b: '#ffe3cc',
+    c: '#ffb886',
     rimA: '#ffffff',
     rimB: '#e58f6e',
     deep: '#5a2440',
@@ -67,9 +67,12 @@ const HOURS = [
   [6.5, DUSK],
   [6.501, GOLD],
   [8.5, NOON],
-  [15, NOON],
+  // Blue and peach make mud halfway, so the glass turns quickly.
+  [16.1, NOON],
+  [16.7, GOLD],
   [18.4, GOLD],
-  [18.5, DUSK],
+  // Dark words on light glass and light words on dark glass have nothing readable between them: it turns at once.
+  [18.401, DUSK],
   [20.5, NIGHT],
   [24, NIGHT],
 ]

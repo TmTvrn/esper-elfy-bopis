@@ -61,7 +61,14 @@ function inlay(S, {path, closed}, y) {
   S.strip(path, closed, y + RISE.bead, -0.022, 0.022, bead)
   for (const side of [-1, 1]) S.strip(path, closed, y + RISE.brass, side * 0.155, side * 0.18, brass)
   along(path, closed, 2.2, (x, z, way) => {
-    S.mark(x, z, y + RISE.bead + 0.002, way, DIAMOND.map(([a, o]) => [a * 1.35, o * 2.1]), groove)
+    S.mark(
+      x,
+      z,
+      y + RISE.bead + 0.002,
+      way,
+      DIAMOND.map(([a, o]) => [a * 1.35, o * 2.1]),
+      groove,
+    )
     S.mark(x, z, y + RISE.bead + 0.004, way, DIAMOND, bead)
   })
   if (!closed)
