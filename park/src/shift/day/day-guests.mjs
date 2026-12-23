@@ -210,7 +210,7 @@ export class DayGuests extends DayOrders {
   // ---- words ----
   /** reply: [{id, label, mood?, smile?, then?, does?}] what it changes, what they say back, what it sets off. */
   hear(from, text, reply) {
-    const m = {from, text, t: this.t, ...(reply && {reply, id: ++this.said})}
+    const m = {from, name: this.person(from)?.name || from, text, t: this.t, ...(reply && {reply, id: ++this.said})}
     this.messages.unshift(m)
     this.messages.length = Math.min(12, this.messages.length)
     this.tell('message', m)

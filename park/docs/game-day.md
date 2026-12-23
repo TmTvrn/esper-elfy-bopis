@@ -31,7 +31,7 @@ If a feature does not serve one of these, leave it out. Small chores (mopping, b
 | The office | after | untimed | The result, what the crew says, a write-up if you earned one. |
 | Spree | after | 90 s | On the last day of the week. Also from the menu, for the score. |
 
-A day is about 13 minutes. Every number lives in `day/day-plan.mjs`.
+A day is about 13 minutes. Every number lives in `day/day-plan.mjs`. The light follows the work: sunny from the first minute, golden in the rush, dusk when the gates shut. Cars pull in at least 8 s apart, and what asks something of you waits a moment for the last thing that did.
 
 **The week.** Five days, told by who turns up: Monday full crew, Tuesday one runner, Wednesday *you* are the runner, Thursday short-staffed, Friday everything and the spree. Monday must be complete and polished; the others are the same systems with other settings.
 
@@ -100,7 +100,7 @@ The mess stays until crew clear it. It is in the way, and it is on your bill. Bi
 
 ## Being good at it, being bad at it
 
-- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 75, a careful one around 90, a careless one around 25.
+- **Smile Score**, 0 to 100, is management's number, on your cuff all day. Late, wrong, melted and crashed lower it. On time, right and complete raise it, by less the higher it is. An ordinary Monday ends around 75, a careful one around 80, a careless one far below 30.
 - **What the crew thinks of you** is never shown as a number. You notice: someone holds the lift, covers a car, leaves you a doughnut. Or the lift closes in your face. They write to the cuff, sometimes ask a favor, and remember the answer.
 - **Write-ups:** a day under 50, or one big crash, is a write-up: verbal, written, final, then you are let go. A day over 80 takes one off. The fourth lets you go. Being let go ends the week, not the game: you are rehired on Monday, and what *you* know stays with you.
 - **Rewards:** seconds for Friday's spree, keys, tools, gifts from guests, and time in the park.

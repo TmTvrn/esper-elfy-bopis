@@ -119,3 +119,22 @@ test('Monday begins with the order made for learning', () => {
     d.plan.first,
   )
 })
+// Careful and ordinary lie close together and swap places from seed to seed; carelessness never does.
+test('carelessness costs a day, and an ordinary Monday is a decent one', () => {
+  const [careful, ordinary, careless] = ['careful', 'ordinary', 'careless'].map(skill => playDay(day({weekday: 0, seed: 1}), skill).score),
+    all = `careful ${careful}, ordinary ${ordinary}, careless ${careless}`
+  assert.ok(Math.min(careful, ordinary) > careless + 30, all)
+  assert.ok(ordinary > 50 && ordinary < 95, all)
+})
+test('on a break things cost nothing, people still do', () => {
+  const d = quiet(),
+    at = {l: '0', x: 0, z: 0, nx: 0, nz: 1, speed: 9}
+  d.playing = true
+  d.hit({what: 'wall', id: 'a', ...at})
+  assert.equal(d.bills.length, 0)
+  d.hit({what: 'person', id: 'pim', ...at})
+  assert.deepEqual(
+    d.bills.map(b => b.what),
+    ['person'],
+  )
+})

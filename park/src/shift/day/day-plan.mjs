@@ -178,7 +178,7 @@ export const WEEK = [
     cold: 0.18,
     offers: {morning: [2, 30, 62, 110, 122, 168], midday: [6, 18, 60, 100], rush: [4, 14, 50, 96, 108, 158], closing: []},
     flash: {morning: [140], midday: [40], rush: [30, 120]},
-    theirs: {morning: [80], midday: [70], rush: [58, 128], closing: []},
+    theirs: {morning: [80], midday: [70], rush: [58, 128, 172, 208], closing: [10]},
     notes: [
       ['morning', 1, 'brightly', 'Just a few of us today. Think of it as an intimate team!'],
       ['midday', 12, 'desk', 'You cannot save them all. We voted. Save the ones who are here.'],
