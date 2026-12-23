@@ -10,7 +10,8 @@ import {glanceCss} from '../wrist/glance-style.mjs'
 import {addCss, suit, topFocus} from '../wrist/kit.mjs'
 import {usePad} from '../wrist/pad-hand.mjs'
 import {padFamily} from './gamepad.mjs'
-import {touchPlaces} from '../wrist/places.mjs'
+import {place, touchPlaces} from '../wrist/places.mjs'
+import {createSunArc} from '../wrist/sun-arc.mjs'
 
 /** ?pad=dualsense shows the marks of that pad, ?motion=none and ?contrast the choices of the same name, ?down=use a pressed thumb button. */
 export function createScreens(query) {
@@ -28,6 +29,11 @@ export function createScreens(query) {
   document.body.style.cssText = 'margin:0;min-height:100vh;background:linear-gradient(160deg,#bfe7e2,#7fb7c9 40%,#c99d6d)'
   const card = createLessonCard({label: input.label})
   card.show(LESSONS.find(l => l.id === query.get('card')) || (query.has('page') ? null : LESSONS[4]))
+  if (!query.has('page')) {
+    const sun = createSunArc() // as in the shift, where a lesson hangs under it
+    place('sun', sun.el)
+    sun.read({clock: '8:03', phase: {name: 'Morning'}, sun: 0.03})
+  }
   touchPlaces(device === 'touch')
   if (query.has('thumbs')) {
     createThumbs({input}).frame(false, true, query.has('waiting'))
