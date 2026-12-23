@@ -277,7 +277,8 @@ export class ComingsAndGoings {
   }
   crew(s, lv, eye, t, move) {
     // The first face of the day: a crew host beyond the clock-in machine, who waves you in.
-    if (!s.race && (!s.clocked || s.t < 60)) {
+    // (A day at work has its own crew standing there.)
+    if (!s.race && s.options.mode !== 'day' && (!s.clocked || s.t < 60)) {
       const S = s.site,
         h = (this.host ??= (() => {
           const dx = S.x - s.me.x,
