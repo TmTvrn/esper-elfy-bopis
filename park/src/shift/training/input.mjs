@@ -1,12 +1,13 @@
 // Keys, mouse, touch and gamepad become the same actions in a day at work. The game never asks which one it was.
-import {ACTIONS, canBind, keysFor, labelFor} from './bindings.mjs'
-import {PAD, readPad} from './gamepad.mjs'
+import {ACTIONS, keysFor, labelFor} from './bindings.mjs'
+import {PAD, padFamily, readPad} from './gamepad.mjs'
+import {usePad} from '../wrist/pad-hand.mjs'
 import {readSettings} from './settings.mjs'
 import {steerFocus} from './focus.mjs'
 import {clamp} from '../../core/math.mjs'
 
 const NAV = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', Escape: 'back', Backspace: 'back'}
-const PAD_NAV = {0: 'ok', 1: 'back', 12: 'up', 13: 'down', 14: 'left', 15: 'right'}
+const PAD_NAV = {0: 'ok', 1: 'back', 4: 'prev', 5: 'next', 12: 'up', 13: 'down', 14: 'left', 15: 'right'}
 // What the shift's own handler already answers to; the others are passed on by the training part.
 const OLD = {
   use: 'scan',
@@ -35,7 +36,6 @@ export function createDayInput({bus, look, head, stick, canvas, touch, screen = 
     pad = null, // the last reading
     padId = null,
     raf = 0,
-    capture = null,
     settings = readSettings(),
     runOn = false,
     driftOn = false,
@@ -80,6 +80,7 @@ export function createDayInput({bus, look, head, stick, canvas, touch, screen = 
     if (offer(way)) return
     const m = top()
     if (!m) return void screen()?.act(way)
+    if (way === 'prev' || way === 'next') return // no pages here
     if (way !== 'back') return steerFocus(way, m.root || document.body)
     // The press that opened a screen must not shut it again.
     if (performance.now() - openedAt > 300) m.back?.()
@@ -87,13 +88,6 @@ export function createDayInput({bus, look, head, stick, canvas, touch, screen = 
 
   function keydown(e) {
     if (!on) return
-    if (capture) {
-      e.preventDefault()
-      e.stopImmediatePropagation()
-      const done = capture
-      capture = null
-      return done.fn(e.code !== 'Escape' && canBind(done.action, e.code) ? e.code : null)
-    }
     if (e.metaKey || e.altKey || e.ctrlKey) return
     use('keys')
     const action = actionOf(e.code)
@@ -166,7 +160,10 @@ export function createDayInput({bus, look, head, stick, canvas, touch, screen = 
     // A trigger counts as pressed for the toggle, like its key.
     if (settings.toggleRun && now.gas > 0.5 && !(pad?.gas > 0.5) && !inMenu()) runOn = !runOn
     pad = now
-    if (now.used) use('pad')
+    if (now.used) {
+      use('pad')
+      usePad(p.id)
+    }
     padButtons(now)
   }
 
@@ -241,7 +238,7 @@ export function createDayInput({bus, look, head, stick, canvas, touch, screen = 
       if (padId != null) raf = requestAnimationFrame(poll)
       listeners.length = 0
       watchers.clear()
-      pad = capture = null
+      pad = null
     },
     get active() {
       return on
@@ -281,17 +278,13 @@ export function createDayInput({bus, look, head, stick, canvas, touch, screen = 
       held.add(action)
       fire(action)
     },
-    /** The next key pressed goes to fn(code), or null if it may not be used. */
-    capture(action, fn) {
-      capture = {action, fn}
-    },
     get device() {
       return device
     },
     get pad() {
       return pad
     },
-    label: (action, which = device) => labelFor(action, which, settings.keys),
+    label: (action, which = device) => labelFor(action, which, settings.keys, padId == null ? '' : padFamily(padId)),
     rumble(strength = 0.5, ms = 120) {
       if (!settings.vibration || padId == null || device !== 'pad') return
       const p = [...navigator.getGamepads()].find(p => p?.id === padId)

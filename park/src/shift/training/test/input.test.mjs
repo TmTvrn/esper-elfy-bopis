@@ -1,7 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {ACTIONS, canBind, keysFor, labelFor, rebind} from '../bindings.mjs'
-import {readPad, shape} from '../gamepad.mjs'
+import {ACTIONS, canBind, keysFor, labelFor, padMark, rebind} from '../bindings.mjs'
+import {padFamily, readPad, shape} from '../gamepad.mjs'
+import {marksFont} from '../../wrist/pad-marks.mjs'
+import {BUTTONS, DISC} from '../thumb-places.mjs'
 import {SETTINGS, fit, loadSettings, readSettings, saveSettings} from '../settings.mjs'
 
 test('no key, mouse button or pad button does two things', () => {
@@ -52,4 +54,39 @@ test('settings stay inside their limits and survive saving', () => {
   assert.ok(back.relaxed)
   assert.equal(back.keys.use, 'KeyK')
   assert.equal(loadSettings({getItem: () => '{broken'}).fov, 68)
+})
+test('marks are those of the pad in the hand', () => {
+  const hand = {
+    'Xbox 360 Controller (XInput STANDARD GAMEPAD)': ['A', 'LB', 'RB'],
+    'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)': ['✕', 'L1', 'R1'],
+    'Pro Controller (STANDARD GAMEPAD Vendor: 057e Product: 2009)': ['B', 'L', 'R'],
+    'Some Pad (Vendor: 1234)': ['◒', 'LB', 'RB'],
+  }
+  for (const [id, marks] of Object.entries(hand))
+    assert.deepEqual(
+      ['use', 'prev', 'next'].map(a => labelFor(a, 'pad', {}, padFamily(id))),
+      marks,
+      id,
+    )
+  assert.equal(padMark(99), '')
+})
+test('the key that pings also goes to the next page', () => {
+  assert.equal(labelFor('next', 'keys'), 'Q')
+  assert.equal(labelFor('next', 'keys', {ping: 'KeyT'}), 'T')
+  assert.equal(labelFor('prev', 'keys') + labelFor('next', 'touch'), '')
+})
+test('the font of marks is a whole number of words and says how long its parts are', () => {
+  const f = marksFont(),
+    v = new DataView(f.buffer)
+  assert.equal(v.getUint32(0), 0x10000)
+  for (let i = 0; i < v.getUint16(4); i++) assert.ok(v.getUint32(12 + 16 * i + 8) + v.getUint32(12 + 16 * i + 12) <= f.length)
+})
+test('thumb buttons are 44 or more, 8 apart, and leave the upper corner to the cars', () => {
+  for (const [a, , size, x, y] of BUTTONS) {
+    const r = DISC[size] / 2
+    assert.ok(DISC[size] >= 44)
+    assert.ok(x - r >= 8 && y - r >= 8 && y + r <= 260, a)
+    for (const [b, , other, x2, y2] of BUTTONS)
+      if (b !== a) assert.ok(Math.hypot(x - x2, y - y2) - r - DISC[other] / 2 >= 7.9, `${a} and ${b}`)
+  }
 })
