@@ -76,7 +76,7 @@ export function createTotePods() {
     time = numeral('0:00'),
     pic = make('div', 'pic'),
     where = make('div', 'where'),
-    card = make('div', 'next', [pic, where, make('div', 'time', [time])]),
+    card = make('div', 'next', [pic, where, make('div', 'clock', [make('div', 'time', [time]), make('small', '', 'next')])]),
     neck = svg('svg', {class: 'neck'})
   vine.innerHTML = `<path class="line" d="M-12 6C40 22 80 2 130 12S240 22 ${4 * (W + GAP)} 8c10-4 14-8 10-12"/><path class="shine" d="M-12 5C40 21 80 1 130 11S240 21 ${4 * (W + GAP)} 7"/>${pods.map((_, i) => `<path class="bulb" d="M${i * (W + GAP) + W / 2 - 7} ${[13, 9, 14, 13][i]}q5 10 3 20h8q-2-10 3-20Z"/>`).join('')}`
   neck.innerHTML = '<path/>'
