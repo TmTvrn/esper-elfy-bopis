@@ -4,12 +4,12 @@ import {PI} from './bolt-crew-kit.mjs'
 import {cos,sin} from '../../core/scene-context.mjs'
 
 // ---- canvas logos -------------------------------------------------------------------------------------------------------
-export function hazard(a,x,y,w,h,step=34){
+function hazard(a,x,y,w,h,step=34){
  a.save();a.beginPath();a.rect(x,y,w,h);a.clip();a.fillStyle='#f4b81f';a.fillRect(x,y,w,h);a.fillStyle='#17181c'
  for(let i=-h;i<w+h;i+=step*2){a.beginPath();a.moveTo(x+i,y+h);a.lineTo(x+i+step,y+h);a.lineTo(x+i+step+h,y);a.lineTo(x+i+h,y);a.closePath();a.fill()}
  a.restore()
 }
-export function gear(a,x,y,r,col){
+function gear(a,x,y,r,col){
  a.fillStyle=col;a.beginPath()
  for(let i=0;i<16;i++){const t=i*PI/8,rr=i%2?r*.82:r;a.lineTo(x+cos(t)*rr,y+sin(t)*rr)}
  a.closePath();a.fill();a.fillStyle='#163a86';a.beginPath();a.arc(x,y,r*.35,0,PI*2);a.fill()

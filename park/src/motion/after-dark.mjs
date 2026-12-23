@@ -6,11 +6,12 @@ import {ctx,V} from '../core/scene-context.mjs'
 import {PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {every} from '../core/clock.mjs'
 import {dayAt} from '../render/sky.mjs'
+import {parkHour} from '../core/park-hour.mjs'
 import {clamp} from '../core/math.mjs'
 import {insidePolygon,polygonArea} from '../core/polygon.mjs'
 
 const hash=n=>{const s=Math.sin(n*91.7+17.3)*4758.5453;return s-Math.floor(s)}
-const eveNow=()=>{const h=window.study?.hour?.();return h==null?0:dayAt(h).eve??0}
+const eveNow=()=>{const h=parkHour();return h==null?0:dayAt(h).eve??0}
 
 // ---- the twelve things: shape, colours, how many round each lamp, and how one moves (p is its offset from the lamp) ----
 const drop=()=>new T.SphereGeometry(.06,8,6).scale(1,1.5,1)
@@ -41,7 +42,7 @@ const PER_LAND=10
 
 function landAt(x,z,level){let best=null,a=1e12;for(const l of ctx.P.lands||[])if(String(l.level)===level&&l.outline&&insidePolygon(l.outline,x,z)){const s=polygonArea(l.outline);if(s<a){a=s;best=l.land}}return best}
 
-export const report={land:{},curls:0}
+const report={land:{},curls:0}
 function afterDark(){
  // lamps by name, wherever the plan hung them
  const found={},M=new T.Matrix4(),p=new T.Vector3()

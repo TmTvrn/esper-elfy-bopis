@@ -12,7 +12,7 @@ import {ctx} from '../core/scene-context.mjs'
 import {time} from '../core/clock.mjs'
 import {light} from './light.mjs'
 
-export const TONES={ // deep, shallow, web of light, foam, how much it glows by itself, web size in metres, thickness, how much web in open water
+const TONES={ // deep, shallow, web of light, foam, how much it glows by itself, web size in metres, thickness, how much web in open water
  tide:['#0a4a86','#1fb4d8','#8ff6fa','#eaffff',.95,.34,0],
  spring:['#0b3f86','#16a3c4','#7af0ea','#f2fff4',.9,.62,0],
  lagoon:['#127f8c','#36cdb8','#b9fff0','#fffdf0',.75,.5,0],

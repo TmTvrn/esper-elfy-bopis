@@ -3,7 +3,7 @@ import {fire,gold,C,mint,sun,ink,berry,pear,steel,frame,PI} from './bolt-crew-ki
 import {cos,sin} from '../../core/scene-context.mjs'
 
 // Helper for collectible low-poly mini-bots displayed inside the rear glowing showcase cubbies.
-export function showcaseBot(R,x,y,z,style){
+function showcaseBot(R,x,y,z,style){
  const pal=[
   [fire,gold,C.ivo,mint],[C.cyan,C.bl,C.ivo,sun],[C.red,gold,ink,mint],
   [berry,C.pink,C.cyan,sun],[C.brz,C.lime,C.ivo,pear],[C.teal,C.org,steel,mint],

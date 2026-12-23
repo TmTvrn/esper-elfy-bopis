@@ -194,7 +194,7 @@ const SET={
  }
 }
 /** key, land, level, x, z, facing, lift, name, what happens, cue, button color, thread */
-export const PLACES=[
+const PLACES=[
  ['tide','tide','0',22.4,24.6,0,0,'Split shell','It takes one deep breath, and then another.','shell'],
  ['star','star','0',-35.5,10.91,E_,0,'Dented shield','The dent takes a bow. The hammer applauds.','bell'],
  ['pipe','pipe','0',-16.75,15.3,N_,0,'Swollen pipe','Burp. It says it feels much better.','tap_thud'],
@@ -212,7 +212,7 @@ export const PLACES=[
 /** What the passport needs: the color fills in while the walls are drawn, so read it when the page opens. */
 export const BUTTONS=PLACES.map(([key,land,,,,,,name])=>({key,land,name,crew:land==='crew',c:'#ffffff',thread:'#241242'}))
 const HIGH=1.3 // a child's reach; a button above it gets a cord with a small button on its end
-export const tally={}
+const tally={}
 export function buildMendedPlaces(Y){
  const levels={},ease=k=>k*k*(3-2*k)
  let n=0

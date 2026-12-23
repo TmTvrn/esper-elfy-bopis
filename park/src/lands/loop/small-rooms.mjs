@@ -6,14 +6,15 @@ import {gatherStillModel,gatherMovingModel,gatherMovingCopies,hourActSeconds,BR,
 import {liquid} from '../../render/water.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {addInstancedModel,TOP} from '../../core/place-model.mjs'
+import {ngon} from '../../core/solid-shapes.mjs'
 const WARM='#ffdf9c',CREAM='#fff0cc',GOO='#b4f53a',DEEP='#173f39',MID='#2b6c5e',LEAF='#6fb39a',ROSE='#ff8fb0',WINE='#8f2742'
-const poly=(n,r,a0=0)=>Array.from({length:n},(_,i)=>[r*cos(a0+i*tau/n),r*sin(a0+i*tau/n)])
+
 // ---- Sluice portholes: [x, z, way it faces]
 const HOLES=[...[21.33,24,26.67,29.33,32,34.67].map(z=>[-30.72,z,PI/2]),[-35.5,19.72,0],[-32.5,19.72,0],[-35.5,36.28,PI],[-32.5,36.28,PI],[-37.3,34.67,-PI/2],[-37.3,24,-PI/2]]
 function portholes(){
  const R=.92,Y=2.05,p=[],u=[],e=[],s=[]
  gatherStillModel('Goo Sluice · portholes','props1',b=>{for(const [x,z,a] of HOLES)b.at(x,TOP+Y,z,a,()=>{
-  b.slab(poly(8,1.24,PI/8),.12,0,0,.0,{c:['#5d463d','#9a5634']});b.ring(1.0,.1,0,0,-.1,{c:BR,n:16,m:4});b.ring(.88,.035,0,0,-.17,{c:BR2,n:16,m:3})
+  b.slab(ngon(8,1.24,PI/8),.12,0,0,.0,{c:['#5d463d','#9a5634']});b.ring(1.0,.1,0,0,-.1,{c:BR,n:16,m:4});b.ring(.88,.035,0,0,-.17,{c:BR2,n:16,m:3})
   for(let i=0;i<8;i++){const t=PI/8+i*PI/4;b.box(.09,.09,.07,1.08*cos(t),1.08*sin(t),-.12,{c:'#ffce7a',rz:t,bevel:0})}
   // hinge, latch and a gauge that shows how full the drum is
   b.box(.16,.3,.12,-1.12,0,-.1,{c:BR2,bevel:0});b.bar([[1.02,-.16,-.18],[1.2,.05,-.24],[1.02,.22,-.18]],.035,{c:BR,n:5})
@@ -86,7 +87,7 @@ function backstage(b){setLandMetal('midway');
  const box=(x,y,z,w,h,d,c)=>{b.chamfer(w,h,d,x,TOP+y+h/2,z,{c:[mix(c,'#000000',.35),c],r:.03});for(const s of [-1,1]){b.box(.05,h+.02,d+.02,x+s*(w/2-.05),TOP+y+h/2,z,{c:'#c9c2dd'});b.box(.12,.07,.03,x+s*w*.2,TOP+y+h*.62,z-d/2-.01,{c:BR})}b.box(w,.03,d+.02,x,TOP+y+h*.72,z,{c:'#c9c2dd'})}
  box(33.6,.1,50.9,1.3,.7,.7,'#6c1f7d');box(33.6,.8,50.9,1.2,.5,.65,'#1f8f86');box(34.6,.1,49.4,.7,1.0,1.2,'#c22a5c');box(32.2,.1,51.1,.8,.95,.6,'#c98a3f')
  // spare drum, a horn on its stand, coils of cable
- b.at(27.2,TOP,51.0,.4,()=>{b.cyl(.55,.42,0,.62,0,{c:[WINE,'#ff7f8c'],n:18,rx:PI/2});for(const s of [-1,1])b.ring(.55,.04,0,.62,s*.21,{c:BR,n:20,m:5});b.cyl(.52,.02,0,.62,-.22,{c:CREAM,n:18,rx:PI/2});b.slab(poly(6,.2),.02,0,.62,-.24,{c:ROSE})})
+ b.at(27.2,TOP,51.0,.4,()=>{b.cyl(.55,.42,0,.62,0,{c:[WINE,'#ff7f8c'],n:18,rx:PI/2});for(const s of [-1,1])b.ring(.55,.04,0,.62,s*.21,{c:BR,n:20,m:5});b.cyl(.52,.02,0,.62,-.22,{c:CREAM,n:18,rx:PI/2});b.slab(ngon(6,.2),.02,0,.62,-.24,{c:ROSE})})
  b.at(34.7,TOP,44.6,-.6,()=>{b.lathe([[.05,0],[.07,.5],[.16,.85],[.45,1.15]],0,.75,0,{n:12,c:[BR2,BR],rx:-.5});b.bar([[0,0,0],[0,.8,0]],.03,{c:BR2,n:5});for(let i=0;i<3;i++)b.bar([[0,.35,0],[.3*cos(i*2.1),0,.3*sin(i*2.1)]],.02,{c:BR2,n:4})})
  for(let k=0;k<4;k++)b.ring(.24-.02*k,.03,31,TOP+.04+.05*k,44.0,{c:['#ff9a52','#3a2a52'][k%2],rx:PI/2,n:16,m:5})
  // stage-door star over the opening on the street side, with a working light

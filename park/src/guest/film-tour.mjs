@@ -47,7 +47,7 @@ const SHOTS=[
  ['tide','Closing time','See you at the Sixth Berth.','all',[13,16,-84],[10,24,-108],[5,27,0],[4,34,0],60,14],
 ]
 const ends=[];SHOTS.reduce((s,q,i)=>ends[i]=s+q[9],0)
-export const LENGTH=ends.at(-1)
+const LENGTH=ends.at(-1)
 const CSS=`#film{position:fixed;inset:0;z-index:8;pointer-events:none;color:#fff8e6;font-family:system-ui,sans-serif}#film[hidden]{display:none}
 #film>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}#film>canvas.out{transition:opacity 1s linear}
 #film .shade{position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0d061fb8)}

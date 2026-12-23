@@ -5,7 +5,6 @@
 //   case_<land>               glass cabinet 1.1 x 0.8 x 2.1 m    shelves at y=.55, 1.05, 1.55; 0.42 m clear above each
 //   dome_<land>               glass dome on a stand              one small piece at y=.93, up to 0.42 m
 //   podium_<land> (podium)    2.4 m across with a step and rail  set the figure at y=.4
-// A figure's scale is the last number of the placement: fit('fig_ollo','case') gives the scale that fits a shelf.
 // name_plate('Ollo',...) writes on the plate every stand carries.
 import * as T from 'three'
 import {define,alias,PI,tau,sin,cos} from '../core/prop-kit.mjs'
@@ -33,10 +32,6 @@ for(const f of FIGURES){
  for(const land of Object.keys(LANDS))alias(`${name}_${land}`,name)
 }
 
-// The scale at which a figure fits a stand: on a shelf, under a dome, or as it is.
-const ROOM={case:[.9,.42,.62],dome:[.46,.42,.46],plinth:[1.6,9,1.6],podium:[2.1,9,2.1]}
-export function fit(name,stand){const f=byName[name],[w,h,d]=ROOM[stand];return +Math.min(1,w/f.w,h/f.h,d/f.d).toFixed(3)}
-export const TOP={plinth:.45,case:[.55,1.05,1.55],dome:.93,podium:.4}
 
 // ---- stands. The shape of each land's foot, then the four pieces. ----
 // sides of the turned body, and what is fixed round it

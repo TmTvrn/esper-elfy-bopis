@@ -3,7 +3,7 @@
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel,setLandMetal,BR,BR2} from '../../motion/merged-models.mjs'
 const CX=-14,CZ=66.4,Y=9.19,ROOM=[-18.75,-7.25,60.4,78.9]
-const INK='#2a1650',INKS=['#5b2f86','#7a3f96','#2f7f8c','#4a2a78','#a8527e','#2f8f8a','#6a3a92','#b86a6a']
+const INKS=['#5b2f86','#7a3f96','#2f7f8c','#4a2a78','#a8527e','#2f8f8a','#6a3a92','#b86a6a']
 const inside=(x,z)=>x>ROOM[0]&&x<ROOM[1]&&z>ROOM[2]&&z<ROOM[3]
 const down=(b,p,c)=>{const [A,B,C]=p,up=(B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2]);up>0?b.tri(A,B,C,{c}):b.tri(A,C,B,{c})}   // a flat piece that is seen from below
 export function buildListeningCeiling(){setLandMetal('collect')

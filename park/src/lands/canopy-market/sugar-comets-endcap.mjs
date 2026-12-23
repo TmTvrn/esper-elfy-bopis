@@ -8,7 +8,7 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import cartonArt from '../../../assets/logos/sugar-comets-face.png?inline'
-import {requestRedraw} from '../../core/redraw.mjs'
+import {colorTexture} from '../../core/textures.mjs'
 
 const PI=Math.PI, NORTH=-PI/2, W=-PI/2
 const Y1=ctx.D.levels['1']+.08
@@ -18,14 +18,7 @@ const CARTON_ASPECT=512/334                                  // the face art, na
 // the printed window of the face (comet-shaped cut-out in the art's alpha), as fractions of the face: x 0.0385..0.965, y 0.332..0.973
 const WIN={x0:.0385,x1:.965,y0:.3324,y1:.9732}
 
-const loader=new T.TextureLoader(), textures=new Map()
-function texture(url){                                      // decoding is asynchronous: ask the viewer for another frame on arrival
- if(!textures.has(url)){
-  const t=loader.load(url,requestRedraw)
-  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)
- }
- return textures.get(url)
-}
+
 
 // A frame places geometry authored around a local origin (front faces -x, back +x, lz across; viewer's left is +lz when the
 // unit faces north) at plan (nx, nz) turned phi radians anticlockwise seen from above.
@@ -42,7 +35,7 @@ function frame(nx,nz,phi){
  const beam=(a,b,r,col,lit=false)=>{const [x1,z1]=P(a[0],a[2]),[x2,z2]=P(b[0],b[2]);ctx.beam([x1,a[1],z1],[x2,b[1],z2],r,col,lit)}
  // the carton art, a flat plane on the front (natural aspect: pass the width, the height follows)
  const face=(x,y,z,w)=>{
-  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,w/CARTON_ASPECT),new T.MeshBasicMaterial({map:texture(cartonArt),transparent:true,alphaTest:.5}))
+  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,w/CARTON_ASPECT),new T.MeshBasicMaterial({map:colorTexture(cartonArt),transparent:true,alphaTest:.5}))
   o.position.copy(V(X,y,Z));o.rotation.y=W+phi;ctx.groups.details1.add(o)
  }
  return {put,box,sign,face,beam}

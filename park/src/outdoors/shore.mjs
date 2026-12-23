@@ -9,13 +9,12 @@ import {rockTop} from '../building/mountain.mjs'
 import {onWay} from './garden-paths.mjs'
 import {insidePolygon} from '../core/polygon.mjs'
 import {addStillModel} from '../core/place-model.mjs'
+import {randomAt2,valueNoise} from '../core/random.mjs'
 
-const hash=(i,j)=>{const v=sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
-const noise=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j,s=u*u*(3-2*u),t=v*v*(3-2*v)
- return (hash(i,j)*(1-s)+hash(i+1,j)*s)*(1-t)+(hash(i,j+1)*(1-s)+hash(i+1,j+1)*s)*t}
+
 const step=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
 /** Even points about d metres apart along a soft curve through plan points. */
-export function curve(pts,d=1.5){
+function curve(pts,d=1.5){
  const c=new T.CatmullRomCurve3(pts.map(([x,z])=>new T.Vector3(x,0,z)),false,'centripetal')
  return c.getSpacedPoints(Math.max(2,Math.round(c.getLength()/d))).map(p=>[p.x,p.z])
 }
@@ -39,7 +38,7 @@ const QUAY=[[-8,-36.3],[8,-36.3],[8,-34.5],[20.38,-41.15],[20.92,-40.08],[38.02,
 const BANK=curve([[38.05,-35.2],[40.5,-32.4],[44.5,-31.2],[49,-31.6],[53.5,-31.4],[57,-29.6],[60.5,-28.8],[65,-30.4],[70,-32.2],[75,-30.2],[80,-28],[85,-29.4],[89.5,-33.5],[95,-35.5],[99.5,-40.5],
  [100.8,-48],[98.5,-55],[96,-62],[92.5,-69],[87,-75],[80,-79.5],[71,-83],[61,-86.5],[50,-89.2],[39,-91],[29,-90],[20,-87.2],[11.5,-83],[4,-77.5],[-1,-70.5],[-4.2,-64],[-7.5,-58.5],[-11.2,-53],[-13.2,-47.5],[-12.4,-42.5],[-10.4,-39],[-8,-36.3]],1.6)
 export const LAKE=[...QUAY,...BANK]
-export const WATER=.03
+const WATER=.03
 const STREAM=curve([[47.2,-12.6],[48.8,-15.6],[47.4,-19],[48.3,-22.4],[51.6,-25],[55.6,-26.6],[58.7,-29.4],[59.6,-32]],.9), STREAM_W=2.3
 export const WALK=curve([[-8.3,-34],[-12.8,-36],[-16.6,-41.2],[-17.4,-48.5],[-15.3,-55.2],[-11.8,-61],[-8.8,-66.8],[-5.8,-72.8],[-1.2,-79.2],[4.4,-85],[9.4,-88.8]],1.1)
 const POOL=curve([[45,-6.9],[48.2,-7.6],[49.6,-10],[48,-12.6],[45,-13.4],[41.9,-12.4],[40.8,-9.8],[42.2,-7.4],[45,-6.9]],1).slice(0,-1)
@@ -68,15 +67,15 @@ let rail
 function ground(x,z){
  rail??=ctx.D.track.filter((_,i)=>i%8===0)
  let a=1;for(const r of LEVEL)a=Math.min(a,step(.8,8.5,gap(r,x,z)))
- let h=(.12+noise(x*.045+3,z*.045)*1.5+noise(x*.12,z*.12+9)*.5)*a
- for(const [ax,az,bx,bz,H,w] of BERMS){const d=near([[ax,az],[bx,bz]],x,z)[0]/w;if(d<1)h+=H*(1-d*d)**1.5*a*(.75+.5*noise(x*.09,z*.09))}
+ let h=(.12+valueNoise(x*.045+3,z*.045)*1.5+valueNoise(x*.12,z*.12+9)*.5)*a
+ for(const [ax,az,bx,bz,H,w] of BERMS){const d=near([[ax,az],[bx,bz]],x,z)[0]/w;if(d<1)h+=H*(1-d*d)**1.5*a*(.75+.5*valueNoise(x*.09,z*.09))}
  const [w]=near(WALK,x,z);h=mixed(.12,h,step(1.5,5.5,w))
  const [s]=near(STREAM,x,z);h=Math.min(h,s<STREAM_W?-.05:-.05+(s-STREAM_W)*.32)
  let d=near(LAKE,x,z,true)[0];if(insidePolygon(LAKE,x,z))d=-d
  const b=sandy(x,z);h=Math.min(h,d<0?d*.35:mixed(d<1.6?d*.09:.14+(d-1.6)*.3,d*.085,b))
  for(const [u,v,t] of rail){const e=Math.hypot(x-u,z-v);if(e<6)h=Math.min(h,Math.max(-1.25,t-1.55)+Math.max(0,e-1.5)*.52)}
  // The coast: past an uneven rim the land drops into the far water.
- const c=1-(Math.abs((x+15)/152)**2.8+Math.abs((z-24)/124)**2.8)+(noise(x*.05+20,z*.05)-.5)*.12
+ const c=1-(Math.abs((x+15)/152)**2.8+Math.abs((z-24)/124)**2.8)+(valueNoise(x*.05+20,z*.05)-.5)*.12
  if(c<.05)h=mixed(-3,h,step(-.05,.05,c))
  return h-.05
 }
@@ -93,7 +92,7 @@ function grid(){
  const xs=lines([-170,-96,5.2],[-96,-60,4],[-60,-20,3.2],[-20,76,2],[76,104,2.5],[104,142,5]), zs=lines([-104,-93,3.6],[-93,-24,2],[-24,0,2.4],[0,92,5],[92,146,5])
  const V=xs.map((x,i)=>zs.map((z,j)=>{
   const sx=Math.min(x-(xs[i-1]??x-3),(xs[i+1]??x+3)-x),sz=Math.min(z-(zs[j-1]??z-3),(zs[j+1]??z+3)-z)
-  let u=x+(hash(i,j)-.5)*sx*(mown(x,z)?.06:.5),v=z+(hash(j,i+31)-.5)*sz*.5
+  let u=x+(randomAt2(i,j)-.5)*sx*(mown(x,z)?.06:.5),v=z+(randomAt2(j,i+31)-.5)*sz*.5
   const [d,px,pz]=near(LAKE,u,v,true);let edge=false
   if(d<1.12&&u>-20&&u<104&&v>-94){u=px;v=pz;edge=true}
   return {x:u,z:v,y:edge?-.05+.02*sandy(u,v):ground(u,v),edge,in:!edge&&insidePolygon(LAKE,u,v)}}))
@@ -110,17 +109,17 @@ function meadow(){
  const hidden=q=>[[-172,-149,-44,77],[-71,40,0,81.5],[-111,-71,57,83],[-93,-71,0,31.5],[-149,-95,24,29],[-149,-95,2,7],[-149,-71,34,54],[-149,-113,66,79],[-149,-115,81,111],[-57,-9,-36,-16],[-7,7,-35.5,-1],[21,37,-39,-28],[-39,39,-8.3,-.5]].some(([a,c,b,d])=>q.every(p=>p.x>a&&p.x<c&&p.z>b&&p.z<d))||q.every(p=>p.x>-125.5&&p.x<-115.5&&p.z>110&&p.z<140)
  const tone=(x,y,z,flat,r)=>{
   const s=sandy(x,z),d=near(LAKE,x,z,true)[0]
-  if(s>.5||d<1&&y<.2&&s>.1)return d<1.1?'#d79a70':mix('#f0bd8a','#ffe0b0',r*.8+.2*noise(x,z))
+  if(s>.5||d<1&&y<.2&&s>.1)return d<1.1?'#d79a70':mix('#f0bd8a','#ffe0b0',r*.8+.2*valueNoise(x,z))
   if(y<-.9)return mix('#8a6a86','#d8a27c',r)
   const w=near(WALK,x,z)[0]
-  let c=mix(OUT.moss,OUT.moss2,clamp(noise(x*.09,z*.09)*1.15-.08+r*.22))
-  c=mix(c,'#b9d86a',step(.52,.86,noise(x*.06+40,z*.06))*.62);c=mix(c,'#2c7f74',step(.55,.9,noise(x*.05,z*.05+60))*.55)
+  let c=mix(OUT.moss,OUT.moss2,clamp(valueNoise(x*.09,z*.09)*1.15-.08+r*.22))
+  c=mix(c,'#b9d86a',step(.52,.86,valueNoise(x*.06+40,z*.06))*.62);c=mix(c,'#2c7f74',step(.55,.9,valueNoise(x*.05,z*.05+60))*.55)
   if(w<2.6)c=mix(c,'#c9b46f',.35*(1-w/2.6))
   const f=near(TROD,x,z)[0];if(f<1.5)c=mix(c,'#cfa777',.72*(1-f/1.5)**.6)
   if(mown(x,z)&&flat>.95&&w>2){const k=Math.floor((x+z*.5+200)/5.2)%2;c=k?mix(c,'#d3ea8c',.3):mix(c,'#2a7565',.22)}
   // toward the rocks: long olive grass
   const far=Math.max(step(-70,-84,z),step(-96,-118,x),step(80,100,x))
-  if(far>0)c=mix(c,'#8a9a4a',far*(.36+.2*noise(x*.2,z*.2)))   // flower colour comes from the flowers alone
+  if(far>0)c=mix(c,'#8a9a4a',far*(.36+.2*valueNoise(x*.2,z*.2)))   // flower colour comes from the flowers alone
   for(const [u,v] of FORKS){const e=Math.hypot(x-u,z-v);if(e<4.6)c=mix(c,'#cfa777',.8*(1-e/4.6)**.5)}
   if(flat<.86)c=mix(c,'#6d8f5a',.4)
   if(d<3)c=mix('#8f9a5e',c,step(.5,3,d))
@@ -129,7 +128,7 @@ function meadow(){
  const tri=(a,b,c,k)=>{
   const ux=b.x-a.x,uy=b.y-a.y,uz=b.z-a.z,vx=c.x-a.x,vy=c.y-a.y,vz=c.z-a.z,nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz);if(l<1e-4)return
   const x=(a.x+b.x+c.x)/3,y=(a.y+b.y+c.y)/3,z=(a.z+b.z+c.z)/3
-  C.set(tone(x,y,z,Math.abs(ny)/l,hash(k,3)))
+  C.set(tone(x,y,z,Math.abs(ny)/l,randomAt2(k,3)))
   for(const p of ny<0?[a,b,c]:[a,c,b]){pos.push(p.x,p.y,-p.z);col.push(C.r,C.g,C.b)}
  }
  for(let i=0;i+1<xs.length;i++)for(let j=0;j+1<zs.length;j++){
@@ -169,10 +168,10 @@ function water(){
 // A bank of stones along a line: inner edge in the water, crest, then down into the grass. o: how far out, how high.
 function bank(b,L,{closed=false,skip=()=>false,k=1,flip=1,seed=1,y=0}={}){
  const n=L.length,P=[[-.32,-.12],[.05,.12],[.42,.24],[1.15,.02]]
- const ring=i=>{const p=L[(i+n)%n],[nx,nz]=sideways(L,(i+n)%n,closed);return P.map(([o,h],j)=>{const r=(hash(i+seed,j)-.5);return[p[0]+nx*flip*(o+r*.22*(j>1?1.4:.6))*k,y+(h+(j===1||j===2?r*.13:0))*k,p[1]+nz*flip*(o+r*.22)*k]})}
+ const ring=i=>{const p=L[(i+n)%n],[nx,nz]=sideways(L,(i+n)%n,closed);return P.map(([o,h],j)=>{const r=(randomAt2(i+seed,j)-.5);return[p[0]+nx*flip*(o+r*.22*(j>1?1.4:.6))*k,y+(h+(j===1||j===2?r*.13:0))*k,p[1]+nz*flip*(o+r*.22)*k]})}
  for(let i=0;i<n-(closed?0:1);i++){if(skip(L[i],i))continue
   const A=ring(i),B=ring(i+1===n&&closed?0:i+1)
-  for(let j=0;j<3;j++){const c=mix(['#6a5a8a','#a78fae','#d3a58a','#8f7aa6','#c4b2c0'][Math.floor(hash(i*3+seed,j)*5)],j===2?'#7f9a5a':'#fff',j===2?.35:.08+hash(i,j+9)*.18)
+  for(let j=0;j<3;j++){const c=mix(['#6a5a8a','#a78fae','#d3a58a','#8f7aa6','#c4b2c0'][Math.floor(randomAt2(i*3+seed,j)*5)],j===2?'#7f9a5a':'#fff',j===2?.35:.08+randomAt2(i,j+9)*.18)
    if(flip>0){b.tri(A[j],B[j],B[j+1],{c});b.tri(A[j],B[j+1],A[j+1],{c:mix(c,'#2a1a40',.1)})}else{b.tri(A[j],B[j+1],B[j],{c});b.tri(A[j],A[j+1],B[j+1],{c:mix(c,'#2a1a40',.1)})}}
  }
 }
@@ -193,7 +192,7 @@ function stones(){
    const [nx,nz]=sideways(WALK,i),[mx,mz]=sideways(WALK,i+1),p=WALK[i],q=WALK[i+1],Y=(v,k)=>Math.min(Math.max(.1,lawn(...v)+.06),.005+.045*Math.min(Math.hypot(v[0]-WALK[0][0],v[1]-WALK[0][1]),Math.hypot(v[0]-WALK.at(-1)[0],v[1]-WALK.at(-1)[1])+1.4)),ya=Y(p),yb=Y(q)
    const at=(s,o)=>s?[q[0]+mx*o,yb,q[1]+mz*o]:[p[0]+nx*o,ya,p[1]+nz*o]
    const cut=[-1.25,-.42+(i%2?.24:-.1),.45+(i%3?.12:-.2),1.25]
-   for(let j=0;j<3;j++){const c=mix(['#e2a987','#c98f86','#eec09a','#b98a9a'][Math.floor(hash(i,j)*4)],'#fff1dc',hash(j,i)*.2),e=.035
+   for(let j=0;j<3;j++){const c=mix(['#e2a987','#c98f86','#eec09a','#b98a9a'][Math.floor(randomAt2(i,j)*4)],'#fff1dc',randomAt2(j,i)*.2),e=.035
     b.tri(at(0,cut[j]+e),at(1,cut[j+1]-e),at(0,cut[j+1]-e),{c});b.tri(at(0,cut[j]+e),at(1,cut[j]+e),at(1,cut[j+1]-e),{c})}
    for(const s of [-1,1]){const u=at(0,s*1.38),v=at(1,s*1.38),l=Math.hypot(v[0]-u[0],v[2]-u[2]);if(onWay((u[0]+v[0])/2,(u[2]+v[2])/2))continue;b.box(.24,.2,l*.94,(u[0]+v[0])/2,(ya+yb)/2-.015,(u[2]+v[2])/2,{c:i%2?'#6a5490':'#856cab',ry:Math.atan2(v[0]-u[0],-(v[2]-u[2])),bevel:.03})}
    run+=Math.hypot(q[0]-p[0],q[1]-p[1])}
@@ -223,17 +222,17 @@ function plant(){
  const clear=(x,z,y,r,h)=>!ctx.D.track.some(([u,v,t],i)=>i%6===0&&Math.hypot(x-u,z-v)<r+2.6&&y+h>t-1.6)
  let k=0
  for(const [gx,gz,rx,rz,n,kinds] of GROVES)for(let i=0,made=0;made<n&&i<n*8;i++){k++
-  const x=gx+(hash(k,1)*2-1)*rx,z=gz+(hash(k,2)*2-1)*rz,y=lawn(x,z),s=.85+hash(k,4)*.75;if(y<-.4||!free(x,z,2.4)||!clear(x,z,y,2*s,6.8*s)||rockTop?.(x,z)>y+.6)continue
-  made++;place('ftree_'+kinds[Math.floor(hash(k,5)*kinds.length)],'out',x,y-.1,z,hash(k,6)*tau,s,['#ffffff','#fff0e0','#e6fff2','#f2e6ff'][k%4])}
+  const x=gx+(randomAt2(k,1)*2-1)*rx,z=gz+(randomAt2(k,2)*2-1)*rz,y=lawn(x,z),s=.85+randomAt2(k,4)*.75;if(y<-.4||!free(x,z,2.4)||!clear(x,z,y,2*s,6.8*s)||rockTop?.(x,z)>y+.6)continue
+  made++;place('ftree_'+kinds[Math.floor(randomAt2(k,5)*kinds.length)],'out',x,y-.1,z,randomAt2(k,6)*tau,s,['#ffffff','#fff0e0','#e6fff2','#f2e6ff'][k%4])}
  // Grass and flower drifts, thick where people walk and thin farther out.
  for(let i=0,g=0,f=0;i<5200&&(g<1100||f<230);i++){
-  const close=i%3,x=close?-34+hash(i,11)*104:-120+hash(i,11)*225,z=close?-93+hash(i,12)*92:-96+hash(i,12)*100
+  const close=i%3,x=close?-34+randomAt2(i,11)*104:-120+randomAt2(i,11)*225,z=close?-93+randomAt2(i,12)*92:-96+randomAt2(i,12)*100
   if(!free(x,z,1.7))continue;const y=lawn(x,z);if(y<-.2||rockTop?.(x,z)>y+.3)continue
-  const patch=noise(x*.11+70,z*.11)
-  if(patch>.62&&f<230){f++;place('drift','out',x,y-.02,z,i,1.1+hash(i,13)*.8,['#ff7fae','#ffd257','#fff3dc','#ff9a6a','#b48aff'][Math.floor(noise(x*.05,z*.05+30)*5)])}
-  else if(g<1100){g++;place('meadowgrass','out',x,y-.03,z,i,1+hash(i,14)*1.1)}}
+  const patch=valueNoise(x*.11+70,z*.11)
+  if(patch>.62&&f<230){f++;place('drift','out',x,y-.02,z,i,1.1+randomAt2(i,13)*.8,['#ff7fae','#ffd257','#fff3dc','#ff9a6a','#b48aff'][Math.floor(valueNoise(x*.05,z*.05+30)*5)])}
+  else if(g<1100){g++;place('meadowgrass','out',x,y-.03,z,i,1+randomAt2(i,14)*1.1)}}
  // Reeds, pads and boulders in the quiet stretches of the shore.
- BANK.forEach(([x,z],i)=>{const s=sandy(x,z),[nx,nz]=sideways(BANK,i),r=hash(i,40);if(s>.05||x>-12&&x<9&&z>-39||Math.hypot(x-59.5,z+29.5)<3||Math.hypot(x-9.6,z+82)<8.5)return
+ BANK.forEach(([x,z],i)=>{const s=sandy(x,z),[nx,nz]=sideways(BANK,i),r=randomAt2(i,40);if(s>.05||x>-12&&x<9&&z>-39||Math.hypot(x-59.5,z+29.5)<3||Math.hypot(x-9.6,z+82)<8.5)return
   const quiet=z<-52&&x<52||x>66
   if(quiet&&r<.55){place('reed','out',x-nx*.35,-.1,z-nz*.35,i*1.7,1.05+r);if(r<.3)place('reed','out',x-nx*1.1+.5,-.1,z-nz*1.1,i*2.9,.9+r)}
   if(quiet&&r>.42&&r<.6)place('lilypad','out',x-nx*2.6,WATER-.01,z-nz*2.6,i,1.5+r)
@@ -246,8 +245,8 @@ function plant(){
 // The fire engine's way along the front stays nine metres wide and flat, but it is grass with stone let into it.
 function strip(){
  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),R=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
- g.fillStyle='#4f9a63';g.fillRect(0,0,512,512);for(let i=0;i<900;i++){g.fillStyle=['#5fb06a','#3f8a5a','#7cc774'][i%3];g.fillRect(hash(i,1)*512,hash(i,2)*512,3,7)}
- for(let r=0;r<8;r++)for(let k=-1;k<4;k++){const x=k*170.67+(r%2)*85.3+5,y=r*64+6,t=hash(((k+3)%3)*7+r,5);g.fillStyle='rgba(40,24,60,.35)';R(x+2,y+4,160,52,14);g.fillStyle=['#b9a2c6','#d3b2b4','#a894bd','#e2c0a8'][Math.floor(t*4)];R(x,y,160,52,14);g.fillStyle='rgba(255,245,230,.22)';R(x+6,y+4,148,12,8)}
+ g.fillStyle='#4f9a63';g.fillRect(0,0,512,512);for(let i=0;i<900;i++){g.fillStyle=['#5fb06a','#3f8a5a','#7cc774'][i%3];g.fillRect(randomAt2(i,1)*512,randomAt2(i,2)*512,3,7)}
+ for(let r=0;r<8;r++)for(let k=-1;k<4;k++){const x=k*170.67+(r%2)*85.3+5,y=r*64+6,t=randomAt2(((k+3)%3)*7+r,5);g.fillStyle='rgba(40,24,60,.35)';R(x+2,y+4,160,52,14);g.fillStyle=['#b9a2c6','#d3b2b4','#a894bd','#e2c0a8'][Math.floor(t*4)];R(x,y,160,52,14);g.fillStyle='rgba(255,245,230,.22)';R(x+6,y+4,148,12,8)}
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8
  const pos=[],uv=[],nor=[];for(const [a,b] of [[-40,-8],[8,40.6]])for(const [x,z] of [[a,-9],[b,-9],[b,0],[a,-9],[b,0],[a,0]]){pos.push(x,-.005,-z);uv.push(x/3,z/3);nor.push(0,1,0)}
  const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(pos,3));q.setAttribute('normal',new T.Float32BufferAttribute(nor,3));q.setAttribute('uv',new T.Float32BufferAttribute(uv,2))

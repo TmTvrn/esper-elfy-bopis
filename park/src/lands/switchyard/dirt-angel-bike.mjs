@@ -3,7 +3,7 @@ import {PI,word,rig,STEEL} from './toy-display-kit.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {DIRT_PR,angelPit,DIRT_X,DIRT_A,DIRT_S,DIRT_H} from './dirt-angel-pit.mjs'
 
-export const logoNum=(g,w,h)=>{
+const logoNum=(g,w,h)=>{
  g.fillStyle='#1c1a24';g.fillRect(0,0,w,h)
  g.fillStyle='#f6f3ec';g.fillRect(10,10,w-20,h-20)
  g.strokeStyle='#cfd5e2';g.lineWidth=6;g.strokeRect(14,14,w-28,h-28)

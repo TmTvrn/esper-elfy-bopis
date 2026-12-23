@@ -15,7 +15,7 @@ const flat={rx:PI/2}
 // ---------- Murmur, the old one under the lake ----------
 // It comes up beside the promenade for forty seconds out of every two and a half minutes, looks round the shore, and sinks again.
 const EVERY=150,UP=40
-export const surfaced=t=>{const u=((t+12)%EVERY+EVERY)%EVERY;return ease(u/4.5)*(1-ease((u-UP)/5))}
+const surfaced=t=>{const u=((t+12)%EVERY+EVERY)%EVERY;return ease(u/4.5)*(1-ease((u-UP)/5))}
 function murmur(){
  const B='#3f97b8',V='#4a3a86',spot=(b,x,y,z,r=.12)=>b.ball(r,x,y,z,{detail:0,c:ICE,glow:true}),MX=-1.5,MZ=-57,TURN=-.62
  // Three humps behind, each with its own row of fins. They stay put while the neck looks round.

@@ -6,7 +6,7 @@ import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import charmstormPromo from '../../../assets/logos/charmstorm-promo.png?inline'
 import deadbatteryLogo from '../../../assets/logos/deadbattery-logo.png?inline'
 import {turnY} from '../../core/quaternions.mjs'
-import {requestRedraw} from '../../core/redraw.mjs'
+import {colorTexture} from '../../core/textures.mjs'
 const PI=Math.PI
 const FY=12.08
 const PLUM='#3b1f55',PLUM2='#2a1540',COPPER='#c8764a',COPPER2='#e3a173',CREAM='#f3e9d2',PEARL='#f6ead8',GOLD='#d9a63a',MINT='#cdeee0'
@@ -56,10 +56,10 @@ export function buildWandsAndCurios(){
  },x,y,z,w,h,ry)
  // textured plane from an inlined PNG (same method as the logo planes): natural aspect, sRGB, MeshBasicMaterial, transparent where the PNG is
  const loader=new T.TextureLoader(),texs=new Map()
- const tex=url=>{if(!texs.has(url)){const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;texs.set(url,t)}return texs.get(url)}
+ 
  function imgPlate(url,aspect,x,y,z,w,h,ry=WEST){
   if(Math.abs(w/h-aspect)>.01)throw Error('imgPlate would stretch '+url.slice(0,20))
-  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex(url),transparent:true,alphaTest:.02}))
+  const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:colorTexture(url),transparent:true,alphaTest:.02}))
   m.position.copy(V(...tp(x,y,z)));m.rotation.y=ry+(TF?TF.th:0);own().add(m);return m
  }
  // pleated lathe (gown): profile [[height above y0, radius],...] from the hem up; alternate sides sink/rise by pl for velvet pleats

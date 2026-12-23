@@ -3,7 +3,7 @@
 import {mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel,BR,setLandMetal} from '../../motion/merged-models.mjs'
 import {board} from '../../style/signage.mjs'
-const G=1.52,INK='#22103a',WOOD='#c98f56',WOOD2='#7d5232',CREAM='#fff0d0',WARM='#ffdf9c'
+const G=1.52,INK='#22103a',WOOD='#c98f56',WOOD2='#7d5232',WARM='#ffdf9c'
 const rnd=n=>{const s=Math.sin(n*91.7+13.1)*43758.5453;return s-Math.floor(s)}
 // ---- painted bills. Each one is a small poster of its own, then all are pasted at a slant, oldest at the bottom.
 const grin=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x-r,y-r*.25);g.quadraticCurveTo(x,y+r*.35,x+r,y-r*.25);g.quadraticCurveTo(x,y+r*1.35,x-r,y-r*.25);g.fill();g.fillStyle='#fff6e0';for(let i=0;i<7;i++){const t=(i+.5)/7,u=x-r*.86+t*r*1.72,k=1-Math.abs(t-.5)*1.5;g.beginPath();g.moveTo(u-r*.11,y-r*.14+r*.22*k);g.lineTo(u+r*.11,y-r*.14+r*.22*k);g.lineTo(u,y-r*.1+r*.62*k);g.fill()}}

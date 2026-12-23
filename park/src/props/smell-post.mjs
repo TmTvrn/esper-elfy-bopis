@@ -3,7 +3,7 @@ import {define} from '../core/prop-kit.mjs'
 import {board} from '../style/signage.mjs'
 import {voice} from '../style/land-letters.mjs'
 
-export const POST=[3.2,13.2]
+const POST=[3.2,13.2]
 define('smell_post',b=>{
  b.cyl(.13,.05,0,.025,0,{c:'#2c2348',n:10});b.cyl(.035,1.0,0,.52,0,{c:'#f0bd55',n:6})
  b.box(.66,.36,.05,0,1.17,0,{c:'#1f6a6f',bevel:.015})

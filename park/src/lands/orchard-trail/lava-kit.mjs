@@ -3,6 +3,7 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {tau} from '../../core/math.mjs'
+import {lightPoolMaterial} from '../../core/light-pool.mjs'
 
 export const FY=12.08
 
@@ -11,18 +12,9 @@ export const LAVA='#ff7a1f', HOT='#ffb52e', CORE='#ffe27a', SEAM='#e8421b', MIST
 export const add=(n,m)=>ctx.groups[n].add(m)
 
 // Soft additive pool of coloured light (floor disc).
-const poolMats={}
-function poolMat(rgb){
- if(poolMats[rgb])return poolMats[rgb]
- const cv=document.createElement('canvas');cv.width=cv.height=128
- const a=cv.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64)
- g.addColorStop(0,`rgba(${rgb},0.8)`);g.addColorStop(.5,`rgba(${rgb},0.3)`);g.addColorStop(1,`rgba(${rgb},0)`)
- a.fillStyle=g;a.fillRect(0,0,128,128)
- const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
- return poolMats[rgb]=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
-}
+
 const disc=new T.CircleGeometry(1,24)
-export function pool(x,z,r,rgb='255,110,40',y=FY+.03){const m=new T.Mesh(disc,poolMat(rgb));m.position.copy(V(x,y,z));m.rotation.x=-Math.PI/2;m.scale.setScalar(r);add('night2',m)}
+export function pool(x,z,r,rgb='255,110,40',y=FY+.03){const m=new T.Mesh(disc,lightPoolMaterial(rgb));m.position.copy(V(x,y,z));m.rotation.x=-Math.PI/2;m.scale.setScalar(r);add('night2',m)}
 export function light(x,y,z,power,dist,color='#ff8a3c'){const p=new T.PointLight(color,power,dist,2);p.position.copy(V(x,y,z));add('night2',p)}
 // Open additive column (a faint beam of heat and light, Night only).
 export function column(x,y0,z,r0,r1,h,op,color='#ff9a50'){

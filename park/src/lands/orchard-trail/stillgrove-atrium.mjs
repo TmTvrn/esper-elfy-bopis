@@ -2,10 +2,11 @@
 // shafts and the north-bay displays. Studio sheets #062-068. Planting goes landform, canopy, middle, ground, edge, hero, air.
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
-import {FY,STONE,MOSS,orient,shaft,addContactShadows,addSunDapples,glow,can,blk,scrollPlant,BRASS,DKGREEN,LEAF,LEAF2,COPPER,AMBER} from './stillgrove-kit.mjs'
+import {FY,STONE,MOSS,shaft,addContactShadows,addSunDapples,glow,can,blk,scrollPlant,BRASS,DKGREEN,LEAF,LEAF2,COPPER,AMBER} from './stillgrove-kit.mjs'
 import {buildFieldKits} from './stillgrove-field-kits.mjs'
 import {tau} from '../../core/math.mjs'
 import {daypack} from './daypacks.mjs'
+import {orientation} from '../../core/orientation.mjs'
 
 export function buildAtrium(){
  const {put,box,beam,tube,sign}=ctx
@@ -136,7 +137,7 @@ export function buildAtrium(){
    // blossom: a ring of petals facing south-west, black centre
    const c=[bx-.3,Y+3.7,bz-.5],n=[-.55,.2,-.8]
    const ux=[-n[2],0,n[0]],q=(a,r)=>[c[0]+ux[0]*cos(a)*r,c[1]+sin(a)*r*.9,c[2]+ux[2]*cos(a)*r]
-   for(let p=0;p<9;p++){const a=p*tau/9,pos=q(a,.52);put('round',...pos,.58,.2,.26,p%2?'#f7cf2a':'#f2bf1a',orient([pos[0]-c[0],pos[1]-c[1],pos[2]-c[2]],n))}
+   for(let p=0;p<9;p++){const a=p*tau/9,pos=q(a,.52);put('round',...pos,.58,.2,.26,p%2?'#f7cf2a':'#f2bf1a',orientation([pos[0]-c[0],pos[1]-c[1],pos[2]-c[2]],n))}
    put('round',...c,.24,.24,.24,'#241a1a')
    put('seed',...c,.12,.12,.12,'#ffb845',0,0,0,true)
  }

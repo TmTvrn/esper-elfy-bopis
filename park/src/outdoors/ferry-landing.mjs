@@ -4,6 +4,7 @@ import {ctx,cos,sin} from '../core/scene-context.mjs'
 import {addScaled,cross} from '../core/points.mjs'
 import {aroundCircle} from '../core/lists.mjs'
 import {tau} from '../core/math.mjs'
+import {cachedTriple} from '../core/colors.mjs'
 
 const pi=Math.PI, sides=[-1,1], up=[0,1,0]
 const navy='#26183f',ink='#17112e',plum='#55284e',violet='#583687',mulberry='#7f1e5a',crimson='#c82055',rose='#df245e',peach='#ff9575'
@@ -16,12 +17,8 @@ const noise=i=>.5+.5*sin(17.61*i+cos(4.53*i))
 
 export function buildFerryLanding(){
  const site=ctx.group('Site'), people=ctx.group('peopleSite')
- const palette=new Map(),rgb=c=>{
-   if(typeof c!=='string')return c
-   if(!palette.has(c))palette.set(c,new T.Color(c).toArray())
-   return palette.get(c)
- }
- const shade=(c,m)=>rgb(c).map(v=>Math.min(1,v*m))
+ const palette=new Map()
+ const shade=(c,m)=>cachedTriple(c).map(v=>Math.min(1,v*m))
  const pos=[],color=[],glass=[],translucent=[]
  let world=p=>p
  function at(x,y,z,angle,s,fn){
@@ -32,7 +29,7 @@ export function buildFerryLanding(){
  }
  function tri(a,b,c,A,B=A,C=A){
    pos.push(...world(a),...world(b),...world(c))
-   color.push(...rgb(A),...rgb(B),...rgb(C))
+   color.push(...cachedTriple(A),...cachedTriple(B),...cachedTriple(C))
  }
  function quad(a,b,c,d,A,B=A,C=A,D=A){tri(a,b,c,A,B,C);tri(c,d,a,C,D,A)}
  function filter(a,b,c,A,B=A,C=A){
@@ -54,12 +51,12 @@ export function buildFerryLanding(){
  }
  function shadow(x,y,z,w,d,o=.6,c=navy){
    const ring=aroundCircle(12,a=>[x+cos(a)*w,y,z+sin(a)*d])
-   ring.forEach((p,i)=>filter([x,y,z],p,ring[(i+1)%12],[...rgb(c),o],[...rgb(c),0],[...rgb(c),0]))
+   ring.forEach((p,i)=>filter([x,y,z],p,ring[(i+1)%12],[...cachedTriple(c),o],[...cachedTriple(c),0],[...cachedTriple(c),0]))
  }
  // Soft radial translucent pool for cyan hover-drive reflections and warm lantern spill.
  function glowDisc(x,y,z,w,d,cIn,cOut,aIn,aOut=0,n=12){
    const ring=aroundCircle(n,a=>[x+cos(a)*w,y,z+sin(a)*d])
-   const ci=[...rgb(cIn),aIn],co=[...rgb(cOut),aOut]
+   const ci=[...cachedTriple(cIn),aIn],co=[...cachedTriple(cOut),aOut]
    ring.forEach((p,i)=>filter([x,y,z],p,ring[(i+1)%n],ci,co,co))
  }
  function belt(a,b,c,d=c){
@@ -122,7 +119,7 @@ export function buildFerryLanding(){
      gem([0,-.59,0],.085,.135,.085,gold,white,5)
      if(halo){
        const ring=aroundCircle(6,a=>[cos(a)*.86,.04,sin(a)*.86])
-       const hi=[...rgb(sun),.24],lo=[...rgb(gold),0]
+       const hi=[...cachedTriple(sun),.24],lo=[...cachedTriple(gold),0]
        ring.forEach((pt,i)=>{
          const nx=ring[(i+1)%6]
          filter([0,.56,0],pt,nx,lo,hi,hi)
@@ -392,9 +389,9 @@ export function buildFerryLanding(){
        const a=i*tau/8,b=a+tau/8
        const p0=[.05+1.16*cos(a),.54,.62*sin(a)],p1=[.05+1.16*cos(b),.54,.62*sin(b)]
        const q0=[.05+.72*cos(a),1.06,.38*sin(a)],q1=[.05+.72*cos(b),1.06,.38*sin(b)]
-       const cA=[...rgb('#42b8ff'),.52],cB=[...rgb(ice),.35]
+       const cA=[...cachedTriple('#42b8ff'),.52],cB=[...cachedTriple(ice),.35]
        filter(p0,p1,q1,cA,cB,cB);filter(q1,q0,p0,cB,cA,cA)
-       filter(q0,q1,[.05,1.22,0],cB,cA,[...rgb(white),.55])
+       filter(q0,q1,[.05,1.22,0],cB,cA,[...cachedTriple(white),.55])
      }
      wire([[-1.6,.46,0],[-1.88,.84,0],[-1.72,1.04,0]],.06,gold,5)
      gem([-1.72,1.04,0],.08,.09,.08,sun,white,4)
@@ -560,7 +557,7 @@ export function buildFerryLanding(){
        path.push(p)
        if(i&&j){
          const a=canopy(t-.1,v-.25),b=canopy(t-.1,v),c=canopy(t,v-.25)
-         const l=[...rgb(j%3?'#35b8ff':'#8a63f8'),.50],k=[...rgb(ice),.28],f=[...rgb(white),.56]
+         const l=[...cachedTriple(j%3?'#35b8ff':'#8a63f8'),.50],k=[...cachedTriple(ice),.28],f=[...cachedTriple(white),.56]
          filter(a,b,p,l,k,i===10?f:l);filter(p,c,a,k,i===7?f:l,k)
        }
      }

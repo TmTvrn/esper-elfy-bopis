@@ -5,7 +5,7 @@ import {OUT} from '../style/outdoor-colors.mjs'
 import {randomAt2} from '../core/random.mjs'
 import {addStillModel} from '../core/place-model.mjs'
 
-export const EYE=[-49,-50]
+const EYE=[-49,-50]
 // The walk is 2.4 m wide from its mouth on the north side to the pavilion, so a chair goes all the way in.
 const KX=1.1,PITCH=3.4,R0=4,TURNS=1.4,END=TURNS*tau,TAIL=.7,LAST=END+TAIL,MOUTH=1.72
 

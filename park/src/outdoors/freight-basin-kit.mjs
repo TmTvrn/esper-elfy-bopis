@@ -19,7 +19,7 @@ export const R=()=>randomAt(++k+907)
 export const OFX=-106.4,OFZ=97.5, LHX=-125.7, LHZ=Z1+2
 export const pick=a=>a[Math.floor(R()*a.length)]
 export const lean=(m,a)=>[-m*sin(a),-m*cos(a)]
-export const grp=n=>ctx.groups[n]||ctx.group(n)
+const grp=n=>ctx.groups[n]||ctx.group(n)
 export const mesh=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,mat);o.position.copy(V(x,y,z));o.rotation.set(rx,ry,rz);grp('Basin').add(o);return o}
 // Baked enamel panels, fabric and ripples share two draws. All coordinates are plan metres.
 export const GOLD='#ffbd39', SUN='#ffe580', BRONZE='#b5602b', INK='#291f46', PLUM='#5a3b76', BLUE='#146182', TEAL='#08ceca'
@@ -28,7 +28,7 @@ export function startBasin(){;({put,box,pad,beam,tube,sign}=ctx);k=0}
 // While the basin is drawn, put() makes the low-sided parts; the two batches hold the painted faces.
 export function openBatches(){tint=surfaces('Harbour enamel');fire=surfaces('Glints and beacons',true);put=reduced}
 export function closeBatches(){tint.flush();fire.flush();put=ctx.put}
-export function surfaces(name,lit=false){
+function surfaces(name,lit=false){
  const pos=[],col=[],idx=[]
  function panel(pts,ink){
    const base=pos.length/3
@@ -130,7 +130,7 @@ export function lanternBollard(x,y,z,glowCol=MINT){
  turn(x,y,z,[[.97,.21,GOLD],[1.02,.23,CORAL],[1.14,.14,CORAL],[1.19,0,SUN]],8)
 }
 // Small markers use five-sided cut glass instead of full UV spheres.
-export function reduced(kind,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false){
+function reduced(kind,x,y,z,w,h,d,c,rx=0,ry=0,rz=0,lit=false){
  if(kind==='seed'&&w<=.26)return jewel(x,y,z,w,h,c,lit)
  if(kind==='band'&&rx===Math.PI/2)return band(x,y,z,w,Math.max(.028,.033*d),c)
  if(kind==='dome'&&w<=.8&&!rx&&!rz){

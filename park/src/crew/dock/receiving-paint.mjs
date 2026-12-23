@@ -4,23 +4,20 @@ import * as T from 'three'
 import {addScaled,cross} from '../../core/points.mjs'
 import {cos,sin,ctx} from '../../core/scene-context.mjs'
 import {tau} from '../../core/math.mjs'
+import {cachedTriple} from '../../core/colors.mjs'
 
 export function createReceivingPaint({e,G}){
  const {sign,TOP:{I1}}=e
  const ink='#201833',navy='#25225a',plum='#7c3264',rose='#fa3974',gold='#ffaf19',sun='#ffe66c',orange='#ef6624',cream='#fff5cc',mint='#96ffdf',aqua='#1dcabb',ocean='#106084',steel='#939ddd',paper='#fff1da',cobalt='#2464cc',sky='#6fd6ff',lime='#b8f542'
  const both=[-1,1],verts=[],colors=[],wash=[],tints=[],palette=new Map()
- function rgb(c){
-   if(typeof c!=='string')return c
-   if(!palette.has(c))palette.set(c,new T.Color(c).toArray())
-   return palette.get(c)
- }
- const tone=(c,k)=>rgb(c).map(v=>Math.min(1,v*k))
+ 
+ const tone=(c,k)=>cachedTriple(c).map(v=>Math.min(1,v*k))
  
  const mix=(a,b,t)=>addScaled(a,addScaled(b,a,-1),t)
  const norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
  
  function tri(a,b,c,A,B=A,C=A){
-   verts.push(...a,...b,...c);colors.push(...rgb(A),...rgb(B),...rgb(C))
+   verts.push(...a,...b,...c);colors.push(...cachedTriple(A),...cachedTriple(B),...cachedTriple(C))
  }
  function quad(a,b,c,d,A,B=A,C=A,D=A){tri(a,b,c,A,B,C);tri(a,c,d,A,C,D)}
  // First axis is the axis of extrusion. A front facing east uses the other two in z,y order.
@@ -91,7 +88,7 @@ export function createReceivingPaint({e,G}){
  }
  function overlay(pts,c,alpha){
    for(let i=2;i<pts.length;i++)for(const j of [0,i-1,i]){
-     wash.push(...pts[j]);tints.push(...rgb(c),Array.isArray(alpha)?alpha[j]:alpha)
+     wash.push(...pts[j]);tints.push(...cachedTriple(c),Array.isArray(alpha)?alpha[j]:alpha)
    }
  }
  function shade(x,z,w,d,y=I1+.006,c='#170b31',a=.78){

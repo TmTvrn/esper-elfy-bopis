@@ -1,4 +1,5 @@
 import {insidePolygon} from '../../core/polygon.mjs'
+import {randomAt2} from '../../core/random.mjs'
 // The park map's drawings: the Outside sheet as a souvenir map, and the pictograms and land crests the signs use.
 // Everything is drawn here in SVG (and, for the pictograms, by the sign painter's own strokes). Map units are metres,
 // x east, z north; a point goes on the sheet at (x-B.x0, B.z1-z).
@@ -19,7 +20,7 @@ export function emblems(painter,lands){
 }
 export const mix=(a,b,k)=>{const n=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),p=n(a),q=n(b);return '#'+p.map((v,i)=>Math.round(v+(q[i]-v)*k).toString(16).padStart(2,'0')).join('')}
 
-const rnd=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)}
+
 
 const near=(line,x,z,d)=>line.some((b,i)=>{if(!i)return false;const a=line[i-1],dx=b[0]-a[0],dz=b[1]-a[1],u=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a[0]-u*dx,z-a[1]-u*dz)<d})
 const hits=(a,b,gap=0)=>a[0]<b[0]+b[2]+gap&&b[0]<a[0]+a[2]+gap&&a[1]<b[1]+b[3]+gap&&b[1]<a[1]+a[3]+gap
@@ -44,7 +45,7 @@ export function outsideSheet({B,ppm,D,P,shore,spots,named,esc}){
 
   // ---- the ground: three greens ----
   let ground=`<rect width="${f(B.w)}" height="${f(B.h)}" fill="#3f7a56"/>`
-  for(let i=0;i<70;i++){const x=B.x0+rnd(i,1)*B.w,z=B.z0+rnd(i,2)*B.h;ground+=oval(x,z,6+rnd(i,3)*12,4+rnd(i,4)*6,rnd(i,5)<.5?'#4a8b5c':'#356a4e')}
+  for(let i=0;i<70;i++){const x=B.x0+randomAt2(i,1)*B.w,z=B.z0+randomAt2(i,2)*B.h;ground+=oval(x,z,6+randomAt2(i,3)*12,4+randomAt2(i,4)*6,randomAt2(i,5)<.5?'#4a8b5c':'#356a4e')}
 
   // ---- paving, roads, water ----
   const flat=[]
@@ -52,12 +53,12 @@ export function outsideSheet({B,ppm,D,P,shore,spots,named,esc}){
   ground+=lay(S.Motor,'#6a6086',2)+lay(S.Drop,'#6a6086',2)+lay(S.Road,'#6f6488',.5)+lay(S.Taxi,'#6f6488',.5)+lay(S.Walk,'#b79bb8')+lay(S.Dock,'#b79bb8')+lay([-41,41,-14,-1],'#b79bb8')
   for(const r of [S.Road,S.Taxi])if(r)ground+=line([[r[0]+1,(r[2]+r[3])/2],[r[1]-1,(r[2]+r[3])/2]],CREAM,.45,'stroke-dasharray="2.4 2"')
   if(S.Motor){const [x0,x1,z0,z1]=S.Motor,paint=['#ff7a70','#39d8e6','#ffd24a','#b48aff']
-    for(let j=0;j<2;j++)for(let i=0;i*6+x0+4<x1-2;i++){if(rnd(i,j+7)<.3)continue;const x=x0+4+i*6,z=z0+5+j*12
+    for(let j=0;j<2;j++)for(let i=0;i*6+x0+4<x1-2;i++){if(randomAt2(i,j+7)<.3)continue;const x=x0+4+i*6,z=z0+5+j*12
       ground+=box([x-1.5,x+1.5,z-2.6,z+2.6],paint[(i+j*2)%4],1.2)+box([x-1,x+1,z-.6,z+1.2],'#eafcff',.6)}}
   const garden=rail&&[rail[0]-9,rail[1]+6,rail[2]-4,rail[3]+4]
   if(garden){flat.push(garden);ground+=box(garden,'#58a467',5,'stroke="#e9d9b4" stroke-width=".35"')
-    for(let i=0;i<26;i++)ground+=circle(garden[0]+2+rnd(i,11)*(garden[1]-garden[0]-4),garden[2]+2+rnd(i,12)*(garden[3]-garden[2]-4),.55,['#ff9ac0','#ffd24a',CREAM][i%3])}
-  for(let i=0;i<30;i++)ground+=circle(8+rnd(i,21)*11,-31+rnd(i,22)*14,.6,['#ff9ac0','#ffd24a',CREAM][i%3]) // the front garden's flowers
+    for(let i=0;i<26;i++)ground+=circle(garden[0]+2+randomAt2(i,11)*(garden[1]-garden[0]-4),garden[2]+2+randomAt2(i,12)*(garden[3]-garden[2]-4),.55,['#ff9ac0','#ffd24a',CREAM][i%3])}
+  for(let i=0;i<30;i++)ground+=circle(8+randomAt2(i,21)*11,-31+randomAt2(i,22)*14,.6,['#ff9ac0','#ffd24a',CREAM][i%3]) // the front garden's flowers
   const icons=[],art=[] // boxes the names keep off, in metres [x,z,w,h]
   const keep=(x,z,w,h)=>icons.push([x-w/2,z-h/2,w,h])
   let water=''
@@ -153,9 +154,9 @@ export function outsideSheet({B,ppm,D,P,shore,spots,named,esc}){
     &&![...icons,...taken].some(q=>hits([x-1.6,z-1,3.2,4],q))&&x>B.x0+4&&x<B.x1-4&&z>B.z0+4&&z<B.z1-6
   const hue=[['#39b8a8','#7fe0cf'],['#d9608a','#ff9ac0'],['#7a5cc8','#b48aff'],['#4fa862','#a9d66a']]
   for(let j=0,z=B.z1-6;z>B.z0+3;z-=6.4,j++)for(let i=0,x=B.x0+5+(j%2)*3.6;x<B.x1-3;x+=7.2,i++){
-    if(rnd(i,j)<.42)continue
-    const kind=Math.floor(rnd(i+3,j+5)*4),n=2+Math.floor(rnd(i,j+9)*2)
-    for(let k=0;k<n;k++){const u=x+(k-(n-1)/2)*2.1+rnd(i,k+j*7)-.5,v=z+(k%2?1.3:0)+rnd(k,i+j*3)-.5,h=2.4+rnd(i+k,j)*1.5
+    if(randomAt2(i,j)<.42)continue
+    const kind=Math.floor(randomAt2(i+3,j+5)*4),n=2+Math.floor(randomAt2(i,j+9)*2)
+    for(let k=0;k<n;k++){const u=x+(k-(n-1)/2)*2.1+randomAt2(i,k+j*7)-.5,v=z+(k%2?1.3:0)+randomAt2(k,i+j*3)-.5,h=2.4+randomAt2(i+k,j)*1.5
       if(!clear(u,v))continue
       const [dark,light]=hue[(kind+(k===2))%4]
       trees+=oval(u,v-.2,1.3,.55,'#24503a')+line([[u,v],[u,v+1]],'#6d4a32',.35)+poly([[u,v+h+.8],[u+1.15,v+1.6],[u,v+.6],[u-1.15,v+1.6]],dark)+poly([[u,v+h+.8],[u,v+.6],[u-1.15,v+1.6]],light)}

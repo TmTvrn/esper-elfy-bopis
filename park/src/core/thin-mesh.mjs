@@ -2,7 +2,7 @@
 // `piece` metres has its corners gathered on a grid a fifth of its own size (never more than `cell`), and triangles that
 // close up are dropped; crumbs under `crumb` metres go. Colours are baked into the corners, so the painting stays.
 import * as T from 'three'
-export const thinned={}
+const thinned={}
 export function thin(mesh,{piece=.5,cell=.02,crumb=.009}={}){
  const g=mesh.geometry,p=g.attributes.position.array,n=p.length/3,ix=g.index?g.index.array:Uint32Array.from({length:n},(_,i)=>i),at=new Map(),id=new Uint32Array(n),up=[]
  const root=i=>{while(up[i]!==i)i=up[i]=up[up[i]];return i}

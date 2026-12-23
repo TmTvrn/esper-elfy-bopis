@@ -1,16 +1,13 @@
 // Canvas and image plates of the Goo Sluice, its small sky reflection map, and sluice-local coordinates (L).
 import * as T from 'three'
-import {requestRedraw} from '../../core/redraw.mjs'
+import {colorTexture} from '../../core/textures.mjs'
 
 export const L=(x,y,z)=>[x-34,y,z+18]
-const imgLoader=new T.TextureLoader(), imgTexs=new Map(), imgMats=new Map()
-function imgTex(url){
-  if(!imgTexs.has(url)){const t=imgLoader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
-  return imgTexs.get(url)
-}
+const imgMats=new Map()
+
 export function imgMat(url,side=T.DoubleSide,alphaTest=0){
   const k=url+'|'+side+'|'+alphaTest
-  if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:imgTex(url),transparent:alphaTest>0,alphaTest,side}))
+  if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:colorTexture(url),transparent:alphaTest>0,alphaTest,side}))
   return imgMats.get(k)
 }
 // A small sky/softbox cube map so glossy black and chrome have something to reflect. Dark, with bright strips,

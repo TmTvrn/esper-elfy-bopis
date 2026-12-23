@@ -28,7 +28,7 @@ const MACHINES=[runTrains,runSpringBoats,
  runHosts,runSwayAndSteam,runAfterDark,buildHourlyActs]
 
 /** What runs, for window.study and the checks: the trains, the freight, the tuggers and which machines found their parts. */
-export const moves={machines:report}
+const moves={machines:report}
 export function startMoves(){
  for(const start of MACHINES)start(moves)
  return moves

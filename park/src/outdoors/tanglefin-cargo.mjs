@@ -141,7 +141,7 @@ export function carry(P,root,h,i){
    for(const f of [.49,.78])ctx.put('round',...at(k*w2*f,.27,d*.14),.3,.26,.28,'#ffdcac')
  }
 }
-export let shadowTex
+let shadowTex
 export function shadow(grp,x,z,rx,rz,yaw,y=.07,op=.5){
  if(!shadowTex){
    const cv=document.createElement('canvas');cv.width=cv.height=128

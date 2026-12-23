@@ -7,7 +7,7 @@ import {tau} from '../core/math.mjs'
 
 // Sweep a rolled hoop over the two intersecting lobes. The tapered sidewalls
 // follow the actual hull at each station, including the join below the bow.
-export function harness(P,x,width,brass){
+function harness(P,x,width,brass){
  const profile=[[-.62,-.08,K.keel],[-.58,.12,K.brassD],[-.42,.25,K.brass],[.4,.26,'#ffd663'],[.58,.12,K.brassD],[.62,-.08,K.keel]]
  const edge=(x,a,d)=>{
    let r=0
@@ -33,7 +33,7 @@ export function harness(P,x,width,brass){
  }
 }
 // Longitudinal riveted brass chine strakes linking the main hoops along both hull flanks.
-export function strakes(P){
+function strakes(P){
  for(const side of [-1,1]){
    const prof=[[-.24,-.04,K.keel],[-.16,.11,K.brassD],[0,.19,K.brassL],[.16,.11,K.brassD],[.24,-.04,K.keel]]
    const pts=[]
@@ -54,7 +54,7 @@ export function strakes(P){
    }
  }
 }
-export function port(P,x,y,side,r,core=true){
+function port(P,x,y,side,r,core=true){
  const s=surf(x,y,side);if(!s)return
  const at=d=>[x+s.n[0]*d,y+s.n[1]*d,s.z+s.n[2]*d]
  const n=core?[s.n[0]-.24,s.n[1]*.55,s.n[2]]:s.n,nq=faceQ(n)
@@ -87,7 +87,7 @@ export function port(P,x,y,side,r,core=true){
  })
  for(const k of [-1,1])P.put('round',hoodPts(k*.86,.94,1.16),[.14*r,.14*r,.14*r],K.iron)
 }
-export function flipper(P,side,droop){
+function flipper(P,side,droop){
  const tip=(u,v)=>{
    const bend=sin(v*Math.PI),w=(5.6+2.2*bend)*(1-v**2.3)+.25
    return [-2.3-3*v+u*w,-2.24+droop*v*6+.63*bend+.34*(1-u*u)*(1-v)+(droop<0?3.3*v*v:0),side*(4.05+10.8*v)]
@@ -126,7 +126,7 @@ export function flipper(P,side,droop){
 }
 // The paddle shaft sits diagonally across the stern so both the slipway
 // and the apron see through its spokes. All dimensions refer to that shaft.
-export function paddle(P){
+function paddle(P){
  const a=-.85,R=3.56,Ri=1.92,angle=q_(0,a,0)
  const loc=(x,y,z)=>[-11.7+x*cos(a)-z*sin(a),8.25+y,1.85+x*sin(a)+z*cos(a)]
  const spoke=(t,r,z)=>loc(cos(t)*r,sin(t)*r,z)
@@ -176,7 +176,7 @@ export function paddle(P){
  }
  P.put('post',loc(0,0,0),[.51,3.35,.51],K.brass,axle)
 }
-export function bridge(P,X,y){
+function bridge(P,X,y){
  // Two rails around the bridge, with a ladder down the port side and brass cleats.
  for(let i=0;i<14;i++){
    const t=i/14*tau,at=(a,h)=>[X+3.62*cos(a),y+h,3.62*sin(a)]
@@ -203,7 +203,7 @@ export function bridge(P,X,y){
  // Tiny companion crewmate peeking over the starboard bridge rail facing the apron
  deckhand(P,X-1.65,y+.05,-2.68)
 }
-export function deckhand(P,bx,by,bz){
+function deckhand(P,bx,by,bz){
  const at=(u,h,d=0)=>[bx+u,by+h,bz+d]
  // Teal mini-hatchling deckhand in a golden safety vest waving down from the gallery
  P.beam(at(-.18,.08,0),at(-.16,.55,0),.1,'#33265c')
@@ -227,7 +227,7 @@ export function deckhand(P,bx,by,bz){
  P.beam(at(-.22,1.02,-.06),at(-.58,1.52,-.24),.085,'#1b7e8e')
  P.put('round',at(-.62,1.58,-.26),[.12,.13,.11],'#44dec9')
 }
-export function eye(P,c,r,look,iris=K.orange,rim=null){
+function eye(P,c,r,look,iris=K.orange,rim=null){
  const l=Math.hypot(...look),d=look.map(v=>v/l)
  if(rim){
    P.put('round',c.map((v,i)=>v-d[i]*r*.18),[r*1.16,r*1.16,r*1.16],rim[0])
@@ -408,7 +408,7 @@ export function hull(P,o={}){
 }
 // ---- the lookout: an original 3-eyed alien hatchling on a spring neck, tripod legs, nautical vest & pennant ----
 // CRITICAL: Keep all three golden-ringed hatchling eyes completely exposed and unobstructed from bohTanglefinHover!
-export function lookout(P){
+function lookout(P){
  const S=1.48,bx=-6.2,bz=-.1,by=7.3
  P.put('post',[bx,by-.16,bz],[1.87,.38,1.87],K.iron)
  P.put('band',[bx,by+.02,bz],[1.88,1.88,18],K.brass,[Math.PI/2,0,0])

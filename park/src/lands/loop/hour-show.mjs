@@ -1,6 +1,7 @@
 // The Loop on the hour, and the works that carry it: the Strike over the benches of Clockwork Row (a lit dial, a gallery and
 // five jacks that walk round when the wave arrives), the marble run along the same wall, lamps for the dark green walls, a tree
 // of records in the Listening Room, and the Grin's stage smile, which grows a lower jaw and opens its six eyes one by one.
+import {addTouchable} from '../../core/touchables.mjs'
 import * as T from 'three'
 import {shade,mix,PI,tau,sin,cos} from '../../core/prop-kit.mjs'
 import {chime,CHIME,chimes,strike as ring} from '../../motion/chime-post.mjs'
@@ -76,7 +77,7 @@ export function buildHourShows(){setLandMetal('clock');
  // E at the chime post: a brass handle on a cord shows where to pull, and it swings after a pull
  gatherStillModel('Clock Garden · pull arm','props1',b=>{const [x,z]=CHIME,y=TOP+1.72;b.bar([[x+.05,y-.16,z],[x+.2,y-.02,z],[x+.42,y+.02,z]],.024,{c:BR,n:6});b.ball(.045,x+.42,y+.02,z,{c:ROSE,detail:0})})
  const bell=gatherMovingModel('Clock Garden · pull','props1',[CHIME[0]+.42,TOP+1.62,CHIME[1]],b=>{b.bar([[0,0,0],[0,-.42,0]],.012,{c:CREAM,n:4});b.lathe([[.01,-.62],[.05,-.6],[.055,-.52],[.02,-.43],[.03,-.41]],0,0,0,{n:7,c:[ROSE,CREAM]});b.ring(.05,.012,0,0,0,{c:BR,n:8,m:4})},(o,t)=>{const u=chime.at<0?9:t-chime.at;o.position.y=TOP+1.62-.12*Math.max(0,1-u*2.2);o.rotation.z=.3*Math.exp(-u*.9)*sin(u*6)})
- ;(ctx.touchables??=[]).push({name:'Chime post',verb:'Strike the note',level:'1',x:CHIME[0]+.2,y:TOP,z:CHIME[1],r:.45,h:2,mesh:{parent:ctx.group('props1')},act:()=>ring()?{title:'Chime post',text:'One note. Three marbles go to carry it up the shelf.'}:{title:'Chime post',text:'Let the marbles come home first.'}})
+ ;addTouchable({name:'Chime post',verb:'Strike the note',level:'1',x:CHIME[0]+.2,y:TOP,z:CHIME[1],r:.45,h:2,mesh:{parent:ctx.group('props1')},act:()=>ring()?{title:'Chime post',text:'One note. Three marbles go to carry it up the shelf.'}:{title:'Chime post',text:'Let the marbles come home first.'}})
  gatherStillModel('Loop · the Strike and its row','props1',b=>{strike(b);marbles(b);lamps(b);tree(b)})
  const A=()=>hourActStrength(SX,SZ,14),H=()=>hourActSeconds(SX,SZ,14)
  // hands: a full turn of the long hand is one hour of the spring, four minutes long

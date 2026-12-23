@@ -104,7 +104,7 @@ export function receiving(){
  dispatch(-53.3,-1,'#bb5eec','#7537af',true)
  dispatch(-57.52,1,'#41daca','#197d8d',false)
 }
-export function dispatch(x,f,skin,shadow,wave){
+function dispatch(x,f,skin,shadow,wave){
  // The two dockhands face one another, their fin crests swept back.
  const {put,beam}=ctx
  const pt=(u,h,d=0)=>[x+f*u,13.69+h,83.36+d]

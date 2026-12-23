@@ -1,10 +1,11 @@
 // Pantry Row's cookie bay: Quantum Cookies and Solarchew cartons, pastries and the sweet wall (#59-79).
 import {sin,cos} from '../../core/scene-context.mjs'
-import {PI,canvasMat,W,Y1,frame,enamelShop,texture,ICE,COPPER,PLUM} from '../../merchandise/pack-printing.mjs'
+import {PI,canvasMat,W,Y1,frame,enamelShop,ICE,COPPER,PLUM} from '../../merchandise/pack-printing.mjs'
 import * as T from 'three'
 import {cabinet} from './pantry-drinks-bay.mjs'
 import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
 import {tau} from '../../core/math.mjs'
+import {colorTexture} from '../../core/textures.mjs'
 
 // ---- Solarchew (Products #65; #66 retired): sugar-coated cubes with green gel centres and starry eyes --------------------
 // The pack keeps the starry eyes, the sugar-coated cubes with green centres and a bitten cube, with
@@ -323,7 +324,7 @@ export function bay2(F,B){
  const {plate,bar,quad,tri,star,relief,curl}=P
  const {lathe,hose,gem}=S
  const gild='#ffb238',cream='#fff5cc',cherry='#531b3c',aqua='#42f5cb',sea='#05797b',navy='#14123e'
- const print=new T.MeshBasicMaterial({map:texture(quantumCarton),side:T.DoubleSide,alphaTest:.38})
+ const print=new T.MeshBasicMaterial({map:colorTexture(quantumCarton),side:T.DoubleSide,alphaTest:.38})
  const C=cartonBatch(F,B,print)
  const top=1.445,mid=.865,base=.465
  function shade(u,y,d,w,l){

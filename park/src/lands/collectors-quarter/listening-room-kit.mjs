@@ -2,17 +2,14 @@
 import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import {turnY,turnX} from '../../core/quaternions.mjs'
-import {requestRedraw} from '../../core/redraw.mjs'
 import {turnedFrame} from '../../props/turned-frame.mjs'
+import {colorTexture} from '../../core/textures.mjs'
 const PI=Math.PI
 const imgLoader=new T.TextureLoader(),imgTexs=new Map(),imgMats=new Map()
-function imgTex(url){
- if(!imgTexs.has(url)){const t=imgLoader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
- return imgTexs.get(url)
-}
+
 function imgMat(url,side=T.FrontSide){
  const k=url+side
- if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:imgTex(url),transparent:true,alphaTest:.02,side}))
+ if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:colorTexture(url),transparent:true,alphaTest:.02,side}))
  return imgMats.get(k)
 }
 export function listeningRoomKit(){
@@ -283,5 +280,5 @@ export function listeningRoomKit(){
   m.quaternion.copy(turnY(f.ry).multiply(turnX(tilt)));G1.add(m)
  }
  // ECHO PULSE as redrawn from Local Astra's B4 master (imgB45): a carved copper-wood rim with the ECHO PULSE lettering and cream rope lashings,
- return {put,sign,group,tube,beam,frame,G1,Y1,FL,tau,LIME,AMETH,COB,TAN,PINK,YEL,AQUA,VIO,CORAL,mats,plate,carved,spiralInk,spiralShell,GX,GZ,baked,lightWash,dyes,tint,pt,face,join,radial,turned,wire,gold,silver,pool,WOOD,inkPulse,brassPulse,ivoryPulse,sequence,press,enamel,phones,headSet,sampleShelf,PAL8,tplate,cardBack,lightRing,iplate,PI,imgLoader,imgTexs,imgMats,imgTex,imgMat}
+ return {put,sign,group,tube,beam,frame,G1,Y1,FL,tau,LIME,AMETH,COB,TAN,PINK,YEL,AQUA,VIO,CORAL,mats,plate,carved,spiralInk,spiralShell,GX,GZ,baked,lightWash,dyes,tint,pt,face,join,radial,turned,wire,gold,silver,pool,WOOD,inkPulse,brassPulse,ivoryPulse,sequence,press,enamel,phones,headSet,sampleShelf,PAL8,tplate,cardBack,lightRing,iplate,PI,imgLoader,imgTexs,imgMats,imgTex:colorTexture,imgMat}
 }

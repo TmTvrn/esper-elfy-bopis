@@ -2,7 +2,7 @@
 import {bronze,sides,gold,cream,tau,shift,dark,ink,violet,steel,pewter,gun,rig} from './guest-car-models.mjs'
 import {cos,sin} from '../core/scene-context.mjs'
 
-export function suitcase(f,x,y,z,s=1){
+function suitcase(f,x,y,z,s=1){
  const {hull,rod,line,jewel}=f,P=(u,h,d)=>[x+u*s,y+h*s,z+d*s]
  hull([[y,x,.184*s,.334*s,'#8d2040',z],[y+.049*s,x,.222*s,.372*s,'#d6454d',z],
    [y+.394*s,x,.222*s,.372*s,'#ff7652',z],[y+.448*s,x,.166*s,.322*s,'#ffb280',z]])
@@ -23,7 +23,7 @@ export function suitcase(f,x,y,z,s=1){
  }
 }
 // Fin tips, cheek spots and the little forehead gem run in the family.
-export function traveller(f,p,s,a,magenta=false,joy=false){
+function traveller(f,p,s,a,magenta=false,joy=false){
  const {turn,jewel,rod,line}=f,sea=magenta?'#dc489c':'#38dcd0',mint=magenta?'#ff9ce4':'#a6fff3',deep=magenta?'#8a2368':'#20788c'
  const P=(u,y,v)=>shift(p,(u*cos(a)+v*sin(a))*s,y*s,(u*sin(a)-v*cos(a))*s)
  turn(p,[[-.268,0,deep],[-.212,.192,sea],[-.069,.298,sea],[.092,.268,mint],[.234,.152,mint],[.252,0,'#e8fffb']].map(([h,r,c])=>[h*s,r*s,c]),10)

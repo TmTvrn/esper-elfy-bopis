@@ -4,6 +4,8 @@ import * as T from 'three'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {tau} from '../../core/math.mjs'
+import {orientation} from '../../core/orientation.mjs'
+import {lightPoolMaterial} from '../../core/light-pool.mjs'
 
 const FY=12.08                                       // Attic floor finish
 
@@ -14,25 +16,12 @@ const add=(name,m)=>ctx.groups[name].add(m)
 const blk=(x,y0,z,w,h,d,c,ry=0)=>ctx.put('box',x,y0+h/2,z,w,h,d,c,0,ry,0)
 
 // Orientation from two plan-space directions (local X, local Y); the third axis follows the right-hand rule.
-function orient(ax,ay){
- const X=V(...ax).normalize(),Y=V(...ay).normalize(),Z=new T.Vector3().crossVectors(X,Y).normalize()
- Y.crossVectors(Z,X)
- return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(X,Y,Z))
-}
+
 // Soft additive pool of coloured light; rotY turns a flat disc to face a wall (0 = floor when up is set).
-const poolMats={}
-function poolMat(rgb){
- if(poolMats[rgb])return poolMats[rgb]
- const cv=document.createElement('canvas');cv.width=cv.height=128
- const a=cv.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64)
- g.addColorStop(0,`rgba(${rgb},0.8)`);g.addColorStop(.5,`rgba(${rgb},0.3)`);g.addColorStop(1,`rgba(${rgb},0)`)
- a.fillStyle=g;a.fillRect(0,0,128,128)
- const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
- return poolMats[rgb]=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
-}
+
 const disc=new T.CircleGeometry(1,24)
 function pool(x,y,z,r,rgb,wallY){          // wallY undefined: lies on the floor; otherwise a wall disc turned by wallY about the up axis
- const m=new T.Mesh(disc,poolMat(rgb));m.position.copy(V(x,y,z));m.scale.setScalar(r)
+ const m=new T.Mesh(disc,lightPoolMaterial(rgb));m.position.copy(V(x,y,z));m.scale.setScalar(r)
  if(wallY===undefined)m.rotation.x=-Math.PI/2;else m.rotation.y=wallY
  add('night2',m)
 }
@@ -184,7 +173,7 @@ export function buildLampStudioAndBonsai(){
      for(let k=0;k<n;k++){
        const a0=k*tau/n,a1=(k+1)*tau/n,pa=[hx+dx,cy+sin(a0)*R,cz+cos(a0)*R],pb=[hx+dx,cy+sin(a1)*R,cz+cos(a1)*R]
        const t=[0,pb[1]-pa[1],pb[2]-pa[2]],len=Math.hypot(t[1],t[2]),rad=[0,sin(a0+Math.PI/n),cos(a0+Math.PI/n)]
-       ctx.put('box',hx+dx,(pa[1]+pb[1])/2,(pa[2]+pb[2])/2,len*1.2,.02,.15,col,orient(t,rad),0,0,true)
+       ctx.put('box',hx+dx,(pa[1]+pb[1])/2,(pa[2]+pb[2])/2,len*1.2,.02,.15,col,orientation(t,rad),0,0,true)
      }
    }
    const cy=hy+.74,R=.3

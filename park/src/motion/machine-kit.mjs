@@ -8,7 +8,7 @@ import {lift} from './detach-parts.mjs'
 export const plain=(color,o={})=>new T.MeshBasicMaterial({color,...o})
 export const soft=(color,o={})=>new T.MeshStandardMaterial({color,roughness:.45,flatShading:true,...o})
 export const mark=(o,name)=>{o.name=name;o.userData.moving=true;return o}
-export const moving=o=>{o.traverse(m=>{m.userData.moving=true});return o}
+const moving=o=>{o.traverse(m=>{m.userData.moving=true});return o}
 /** Adds a machine's part to its floor. */
 export const add=(level,o,name=o.name)=>{o.name=name;ctx.group('moves'+level).add(moving(o));return o}
 export const glowing=(color,o={})=>new T.MeshBasicMaterial({color,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,...o})

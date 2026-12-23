@@ -4,12 +4,12 @@ import {randomAt} from '../core/random.mjs'
 import {buoy} from './freight-basin-boats.mjs'
 
 // ---------------------------------------------------------------- sparkle, bunting, spare buoys, sister carrier (all in the two shared draws)
-export function star(x,z,r,col,y=WY+.05){
+function star(x,z,r,col,y=WY+.05){
  const q=(a,b)=>[x+a,y,z+b]
  fire([q(-r,0),q(0,r*.22),q(r,0),q(0,-r*.22)],col)
  fire([q(0,-r*.7),q(r*.2,0),q(0,r*.7),q(-r*.2,0)],col)
 }
-export function bunting(a,b,n,sag=.55){
+function bunting(a,b,n,sag=.55){
  const p=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-sag*4*t*(1-t),a[2]+(b[2]-a[2])*t]
  sculptTube([p(0),p(.25),p(.5),p(.75),p(1)],.02,INK,4,true)
  const cols=[CORAL,MINT,AMB,'#b78cf0','#fff1c4']
@@ -18,7 +18,7 @@ export function bunting(a,b,n,sag=.55){
    tint([P0,P1,[Pm[0],Pm[1]-.42,Pm[2]]],cols[i%5])
  }
 }
-export function sister(x,y,z){ // a small airborne sister carrier far off, trailing pink tendrils
+function sister(x,y,z){ // a small airborne sister carrier far off, trailing pink tendrils
  turn(x,y,z,[[-.9,0,'#2d6a58'],[-.6,1.8,'#2f8f7c'],[0,3.2,'#4fc7a0'],[.7,2.4,'#8fe6b8'],[1.1,0,'#d9ffd0']],9,tint)
  turn(x,y,z,[[-.2,3.22,GOLD],[-.1,3.28,BRONZE],[.02,3.2,GOLD]],9)
  for(let i=0;i<4;i++){

@@ -298,8 +298,8 @@ export function launchPits(g){
  nightCoat(mesh,(x,y,z)=>y>4.27&&z>81.6?(y-4.28)/3.95:null,(x,y,z)=>y>4.3&&z>81.0,starfield(23.2,39.8,5.3,8.15,81.6))
 }
 // A cabinet inside the existing R2/I table. The ten west-facing cast cards and their shelf stay clear.
-export const PIT_DX=.3, PIT_DZ=1.62
-export function pitStation(face0,xy0){
+const PIT_DX=.3, PIT_DZ=1.62
+function pitStation(face0,xy0){
  const mv=p=>[p[0]+PIT_DX,p[1],p[2]+PIT_DZ]
  const face=(pts,...c)=>face0(pts.map(mv),...c)
  const xy=(x,y,z,...r)=>xy0(x+PIT_DX,y,z+PIT_DZ,...r)

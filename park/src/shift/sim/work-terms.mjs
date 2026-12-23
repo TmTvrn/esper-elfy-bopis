@@ -23,7 +23,7 @@ export const WORK={fill:['Fill it',2.2],face:['Face it up',2],mop:['Mop',2.6],wi
 // Jobs with their own small play. Any other word is a short wait.
 export const PLAY={mop:'strokes',wipe:'strokes',wind:'ring',valve:'ring',face:'nudge',fill:'nudge',return:'sort',dirty:'sort',tray:'sort',collect:'sort',till:'belt',pack:'pack'}
 export const BINS=['▲ Teal','● Gold','■ Coral']
-export const HAND=1.35 // metres from the marked place to stand
+const HAND=1.35 // metres from the marked place to stand
 /** A cart is long: with one you may call the lift from a little further back. */
 export const CALL=cart=>cart?2.1:HAND
 /** The same at a shelf: with the cart in front you still reach the product. */

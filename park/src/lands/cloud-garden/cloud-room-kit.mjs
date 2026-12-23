@@ -6,6 +6,7 @@ import {randomAt} from '../../core/random.mjs'
 import {times} from '../../core/lists.mjs'
 import {mixPoints,addScaled} from '../../core/points.mjs'
 import {tau} from '../../core/math.mjs'
+import {lightPoolMaterial} from '../../core/light-pool.mjs'
 
 export const FY=12.08
 export const PI=Math.PI
@@ -21,19 +22,10 @@ export const y0=r=>FY+r
 export const put=(...a)=>ctx.put(...a)
 export const blob=(x,y,z,rx,ry,rz,c,lit=false,kind='seed')=>put(kind,x,y,z,rx,ry,rz,c,0,0,0,lit)
 // ---- night helpers ---------------------------------------------------------------------------------------------------
-const poolMats={}
-function poolMat(rgb){
- if(poolMats[rgb])return poolMats[rgb]
- const cv=document.createElement('canvas');cv.width=cv.height=128
- const a=cv.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64)
- g.addColorStop(0,`rgba(${rgb},0.8)`);g.addColorStop(.5,`rgba(${rgb},0.3)`);g.addColorStop(1,`rgba(${rgb},0)`)
- a.fillStyle=g;a.fillRect(0,0,128,128)
- const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
- return poolMats[rgb]=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
-}
+
 const disc=new T.CircleGeometry(1,24)
 export function pool(x,y,z,rx,rz,rgb='255,190,110',wallY){
- const m=new T.Mesh(disc,poolMat(rgb));m.position.copy(V(x,y,z))
+ const m=new T.Mesh(disc,lightPoolMaterial(rgb));m.position.copy(V(x,y,z))
  if(wallY===undefined){m.rotation.x=-PI/2;m.scale.set(rx,rz,1)}else{m.rotation.y=wallY;m.scale.set(rx,rz,1)}
  add('night2',m)
 }

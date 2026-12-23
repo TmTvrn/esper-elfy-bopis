@@ -2,6 +2,7 @@
 // glass, added light) and the small toy frame the playsets are built in. The cool underside of each face gives way to a
 // hot upper edge; no light or shadow passes.
 import * as T from 'three'
+import {canvasMaterials} from '../../core/canvas-material.mjs'
 import {thin} from '../../core/thin-mesh.mjs'
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 
@@ -16,14 +17,14 @@ export const TOP=.78
 // Bake the workshop into indexed faceted enamel and a separate sheet of tinted glass.
 // In each face the cool underside gives way to a hot upper edge. No light or shadow passes.
 export const gold='#ffb628',sun='#fff083',ink='#201733',mint='#6effe5',steel='#d4e1fc',fire='#ff531c',pear='#c6fa20',berry='#de46fc',neonPink='#ff3ec8'
-export let enamel,glass,glow
+let enamel,glass,glow
 // The three sheets one build draws into: opaque enamel, tinted glass and added light.
 export function openSheets(){enamel=batch();glass=batch();glow=batch()}
 export function closeSheets(){
  enamel.finish();glass.finish(.19);glow.finish(.44,true)
  enamel=glass=glow=null
 }
-export function batch(){
+function batch(){
  const xyz=[],rgb=[],idx=[],cache=new Map()
  function vertex(p,c,k=1){
   if(!cache.has(c))cache.set(c,new T.Color(c))
@@ -66,14 +67,14 @@ export function batch(){
  }
  return {solid,face,finish}
 }
-export const shapes={
+const shapes={
  box:new T.BoxGeometry(),post:new T.CylinderGeometry(1,1,1,8),rod:new T.CylinderGeometry(1,1,1,5),
  stone:new T.IcosahedronGeometry(1),round:new T.DodecahedronGeometry(1),
  seed:new T.OctahedronGeometry(1),dome:new T.SphereGeometry(1,9,4,0,2*PI,0,PI/2),
  band:new T.TorusGeometry(1,.092,4,10),flute:new T.CylinderGeometry(.66,1,1,8),
  tip:new T.CylinderGeometry(.53,1,1,6),gem:new T.ConeGeometry(1,1,5)
 }
-export const up=new T.Vector3(0,1,0)
+const up=new T.Vector3(0,1,0)
 // ---- a toy frame: local lx runs to the viewer's right, ly up, lz towards the viewer. th is the plan heading of lz (0 = east).
 export function frame(nx,y0,nz,th=0,scale=1){
  const ry=th+PI/2, qY=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),ry), c=cos(th), s=sin(th)
@@ -104,13 +105,4 @@ export function frame(nx,y0,nz,th=0,scale=1){
  }
  return {put,box,cyl,ball,beam,sign,plate,P,face,shadow}
 }
-export const mats=new Map()
-export function canvasMat(key,cw,ch,draw){
- if(!mats.has(key)){
-  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-  draw(cv.getContext('2d'),cw,ch)
-  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t}))
- }
- return mats.get(key)
-}
+const canvasMat=canvasMaterials()

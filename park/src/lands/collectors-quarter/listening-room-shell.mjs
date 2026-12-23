@@ -2,6 +2,7 @@
 import * as T from 'three'
 import {V,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {lightPoolMaterial} from '../../core/light-pool.mjs'
 export function buildRoomShell(kit){
  const {put,FL,tau,GX,GZ,pt,face,join,radial,turned,pool,WOOD,PI}=kit
  for(let i=0;i<20;i++){
@@ -274,17 +275,10 @@ export function buildRoomLight(kit){
  // three soft lamps. Shown with the Night button only (group night1).
  {
   const pm={}
-  const pmat=rgb=>pm[rgb]??=(()=>{
-   const cv=document.createElement('canvas');cv.width=cv.height=128
-   const a=cv.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64)
-   g.addColorStop(0,`rgba(${rgb},0.8)`);g.addColorStop(.5,`rgba(${rgb},0.3)`);g.addColorStop(1,`rgba(${rgb},0)`)
-   a.fillStyle=g;a.fillRect(0,0,128,128)
-   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
-   return new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
-  })()
+  
   const disc=new T.CircleGeometry(1,24)
   const N=group('night1')
-  const pool=(x,z,r,rgb)=>{const m=new T.Mesh(disc,pmat(rgb));m.position.copy(V(x,FL+.03,z));m.rotation.x=-PI/2;m.scale.setScalar(r);N.add(m)}
+  const pool=(x,z,r,rgb)=>{const m=new T.Mesh(disc,lightPoolMaterial(rgb));m.position.copy(V(x,FL+.03,z));m.rotation.x=-PI/2;m.scale.setScalar(r);N.add(m)}
   const lamp=(x,y,z,col,pw,range)=>{const l=new T.PointLight(col,pw,range,2);l.position.copy(V(x,y,z));N.add(l)}
   pool(GX,GZ,3.4,'255,120,90');pool(GX,GZ,2.2,'110,230,230')
   for(const [x,rgb] of [[-17.0,'255,95,184'],[-13.4,'182,255,31'],[-9.8,'42,107,255']])pool(x,61.5,1.9,rgb)

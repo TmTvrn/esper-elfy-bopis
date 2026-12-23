@@ -124,7 +124,7 @@ export function angel(K,p,road=false){
 }
 // ---- collectible shelf racers: each has its own silhouette and palette (body, accent) ---------------------------------------------
 // Wedge dragster: long needle nose, oversize rear slicks, tall split wing.
-export function wedge(K,c,a){
+function wedge(K,c,a){
  K('box',0,.05,0,.46,.03,.12,C.ink)
  K('box',-.02,.098,0,.4,.07,.15,c,false,0,0,-.06)
  K('spire',.255,.09,0,.1,.26,.1,c,false,0,0,-PI/2)
@@ -135,7 +135,7 @@ export function wedge(K,c,a){
  for(const z of [-.085,.085])K('post',.17,.04,z,.08,.04,.08,C.ink,false,PI/2)
 }
 // Bubble bug: round shell with two dome headlight eyes, spots, antennae and four chunky wheels.
-export function bug(K,c,a){
+function bug(K,c,a){
  K('round',0,.115,0,.36,.22,.24,c)
  K('round',.06,.17,0,.2,.12,.2,'#bff6ff')
  for(const z of [-1,1]){K('dome',.17,.16,z*.07,.09,.07,.09,C.cream,false);K('seed',.205,.16,z*.07,.03,.04,.04,C.ink)}
@@ -145,7 +145,7 @@ export function bug(K,c,a){
  K('box',0,.035,0,.34,.03,.18,a)
 }
 // Rocket sled: striped cylinder body, nose cone, three tail fins, exposed side wheels, flame tail.
-export function sled(K,c,a){
+function sled(K,c,a){
  K('post',0,.115,0,.14,.4,.14,c,false,0,0,PI/2)
  K('post',-.04,.115,0,.145,.07,.145,a,false,0,0,PI/2)
  K('post',.07,.115,0,.145,.05,.145,C.white,false,0,0,PI/2)
@@ -156,7 +156,7 @@ export function sled(K,c,a){
  for(const z of [-.11,.11])for(const x of [-.1,.12])K('post',x,.06,z,.1,.03,.1,C.ink,false,PI/2)
 }
 // Cab-over coupe (the original shelf racer): body, glass canopy, swept fin.
-export function coupe(K,c,a){
+function coupe(K,c,a){
  K('box',0,.048,0,.42,.034,.175,C.ink)
  K('round',0,.09,0,.47,.148,.204,c)
  K('box',.205,.058,0,.055,.022,.192,C.ink)

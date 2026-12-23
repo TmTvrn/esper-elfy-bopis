@@ -72,7 +72,7 @@ function window(b){
  })
 }
 // ---- seen or not: the turn only happens while the window is out of sight
-export const tessel=ctx.tessel={turned:false}
+const tessel=ctx.tessel={turned:false}
 const watch=(()=>{let seen=0,away=0;return (dt,cam)=>{
  if(!cam?.matrixWorld)return
  const e=cam.matrixWorld.elements,dx=X-e[12],dy=Y+1.6-e[13],dz=-Z-e[14],d=Math.hypot(dx,dy,dz)

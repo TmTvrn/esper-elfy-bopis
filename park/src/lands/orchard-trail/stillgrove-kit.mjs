@@ -12,11 +12,6 @@ export const CLAY=['#8fb035','#e0566a','#3d5fd0','#f0962a','#8a56c0','#35b8b0','
 export const BRICK=['#e0a96a','#c9854a','#d9b47c','#b8693a','#ecc48b']
 
 // Orientation from two plan-space directions (local X, local Y); the third axis follows the right-hand rule.
-export function orient(ax,ay){
- const X=V(...ax).normalize(),Y=V(...ay).normalize(),Z=new T.Vector3().crossVectors(X,Y).normalize()
- Y.crossVectors(Z,X)
- return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(X,Y,Z))
-}
 export const add=(name,m)=>ctx.groups[name].add(m)
 // Translucent light volume between two plan points; a is the wide end.
 export function shaft(name,a,b,r1,r2,c,op){

@@ -5,9 +5,9 @@ import {randomAt2} from '../core/random.mjs'
 import {addStillModel} from '../core/place-model.mjs'
 
 
-export const HALF=1.2
+const HALF=1.2
 // [x, y, z] along each way. Heights ramp no steeper than 1 in 20.
-export const WAYS={
+const WAYS={
  // from the green walk's zebra, through the empty bay G08
  lot:[[-35.5,.012,-29],[-35.5,.03,-31],[-35.5,.03,-36.5],[-35.5,.02,-39.5],[-35.6,.02,-42.6]],
  // to the pavilion's walk

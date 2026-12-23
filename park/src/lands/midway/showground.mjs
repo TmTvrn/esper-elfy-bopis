@@ -10,7 +10,7 @@ import {addInstancedModel,TOP} from '../../core/place-model.mjs'
 const PLUM='#2a0f3d',VIO='#6c1f7d',PINK='#e8509a',PINK2='#8a2560',TEAL='#5ff0e0',LIME='#c9ff4a',WARM='#ffd9a0',CREAM='#ffeccb',ORANGE='#ff9a3d',SKY='#4aa8ff'
 const PARTY=[PINK,ORANGE,'#ffd23f','#3fd8a4',SKY,'#a46bff']
 const star=(n,R,r)=>Array.from({length:n*2},(_,i)=>[sin(i*PI/n)*(i%2?r:R),cos(i*PI/n)*(i%2?r:R)])
-export const CAROUSEL=[22.6,18.7]
+const CAROUSEL=[22.6,18.7]
 // striped tent roof: n gores from a rim to a crown, with a scalloped skirt
 function tent(b,r,y,h,n,c1,c2,skirt=.3){
  const p=(i,R,Y)=>[R*cos(i*tau/n),Y,R*sin(i*tau/n)]
@@ -99,7 +99,7 @@ function sweetcart(b){
 }
 // ---- games ------------------------------------------------------------------------------------------------------------
 const GAMES=[['MOON MOTH','#7a5cff'],['GOO RUSH','#49e06a'],['STAR SKIFF','#ff9a3d'],['GEAR LOOP','#ffd23f'],['TIDE HOP','#37c8ff'],['COMET TOSS','#ff5fa0']]
-export const ROW={x0:28.75,z:26.65,n:6,pitch:1.13}
+const ROW={x0:28.75,z:26.65,n:6,pitch:1.13}
 function cabinet(b,i){
  const c=GAMES[i%6][1],d=mix(c,PLUM,.62)
  const side=[[-.42,0],[.42,0],[.42,1.98],[-.3,2.06],[-.36,1.72],[-.02,1.62],[.06,1.16],[-.34,.98],[-.36,.72],[-.42,.62]]
@@ -148,7 +148,7 @@ function games(){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2))
  const m=new T.Mesh(g,new T.MeshBasicMaterial({map:atlas(),side:T.DoubleSide}));m.name='Pulse Arcade · screens';m.userData.plan=true;ctx.group('props1').add(m)
 }
-export const HOUSE={x:31.4,z:39.1,rows:[[3.75,.35,1.14],[5.0,.3,1.12]]}
+const HOUSE={x:31.4,z:39.1,rows:[[3.75,.35,1.14],[5.0,.3,1.12]]}
 function house(b){
  // two rows of curved benches with an aisle down the middle, places for wheelchairs at the inner ends, inlaid footlight arc
  for(const [r,a0,a1] of HOUSE.rows)for(const s of [-1,1]){

@@ -31,7 +31,7 @@ export const sky=(b,w,lo,hi)=>b.box(2*w.hw,w.top-w.y0,.012,0,(w.y0+w.top)/2,-.05
 let edge={hw:1,top:3}
 /** w: the window about to be drawn, {hw,top}. */
 export const cutAt=w=>{edge=w}
-export const inside=([x,y])=>[Math.max(-edge.hw,Math.min(edge.hw,x)),Math.min(edge.top,y)]
+const inside=([x,y])=>[Math.max(-edge.hw,Math.min(edge.hw,x)),Math.min(edge.top,y)]
 export const halo=(b,x,y,r,c,n=20)=>c.forEach((k,i)=>flat(b,disc(r*(1-i/c.length),n).map(([u,v])=>{const p=inside([x+u,y+v]);return[p[0]-x,p[1]-y]}),-.062-.008*i,k,x,y))
 export const rays=(b,x,y,r0,r1,n,c,z=-.06)=>{for(let i=0;i<n;i++){const a=(i+.5)*tau/n,d=PI/n*.5,far=(r,a)=>Math.min(r,(edge.hw-Math.sign(cos(a))*x)/Math.abs(cos(a)||1e-6),sin(a)>0?(edge.top-y)/sin(a):r),p=(r,a)=>{const q=far(r,a);return[x+q*cos(a),y+q*sin(a),z]};b.tri(p(r0,a-d*.5),p(r1,a-d),p(r1,a+d),{c,glow:true});b.tri(p(r0,a-d*.5),p(r1,a+d),p(r0,a+d*.5),{c,glow:true})}}
 export const stars=(b,w,n,c,k=0,y=.45)=>{for(let i=0;i<n;i++)flat(b,starP(.018+.02*rnd(i+k),4,.3),-.066,c,(rnd(i*3+k)*2-1)*w.hw*.9,w.y0+(w.top-w.y0)*(y+(.95-y)*rnd(i*5+k+1)))}

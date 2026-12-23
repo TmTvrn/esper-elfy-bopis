@@ -6,7 +6,7 @@ import {ctx} from '../core/scene-context.mjs'
 import {part,regionById,levelOf} from '../core/relocation.mjs'
 
 const M=new T.Matrix4(),v=new T.Vector3(),c=new T.Vector3(),zero=new T.Matrix4().makeScale(0,0,0)
-export const report={lifts:0,instances:0,triangles:0,empty:[]}
+const report={lifts:0,instances:0,triangles:0,empty:[]}
 
 // Three.js test boxes for one lift.
 function regions({box,boxes,y,from}){

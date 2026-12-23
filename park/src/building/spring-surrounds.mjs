@@ -94,6 +94,6 @@ function arch(b,seed,wd=1.2,H=2.5,k=1){
  const s=seed%2?1:-1;for(let i=0;i<7;i++)b.ball(.055-.004*i,s*(w+.02),sp+.5-i*.13,.08*sin(i),{c:i%3===2?'#ff8fbe':'#2a8f74',s:[1.15,1.6,1],gem:true})
 }
 // Angle round the spring and side of the column. The lift doors, the stream, the two landings and the view from the gate stay open.
-export const ARCHES={0:[[7,1],[33,-1],[33,1],[67,-1],[67,1],[97,1],[127,-1],[127,1],[162,-1],[162,1],[187,1],[217,-1],[217,1],[337,-1],[337,1]],1:[[33,-1],[67,1],[127,-1],[162,-1],[217,1],[244,-1],[307,1],[337,-1]]}
+const ARCHES={0:[[7,1],[33,-1],[33,1],[67,-1],[67,1],[97,1],[127,-1],[127,1],[162,-1],[162,1],[187,1],[217,-1],[217,1],[337,-1],[337,1]],1:[[33,-1],[67,1],[127,-1],[162,-1],[217,1],[244,-1],[307,1],[337,-1]]}
 function arches(){for(const l of ['0','1']){const b=builder();ARCHES[l].forEach(([d,s],i)=>{const a=rad(d+s*3.7),r=l==='1'?14.66:14.75;b.at(r*cos(a),l==='1'?6.08:.08,CZ+r*sin(a),PI/2+a,()=>arch(b,i+(l==='1'?40:3),l==='1'?1.04:1.2,l==='1'?2.2:2.5,l==='1'?.72:1))});put(b,'display-arches','trail'+l)}}
 export function buildSpringSurrounds(){fallsTable();arches()}

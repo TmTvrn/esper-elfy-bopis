@@ -8,7 +8,7 @@ import {ribbon,fall} from '../render/water.mjs'
 import {crowd} from '../people/travellers.mjs'
 import {randomAt2} from '../core/random.mjs'
 
-export const DOORS=[-8.8,-5.2,-1.8,1.8,5.2,8.8].map(u=>18+u)
+const DOORS=[-8.8,-5.2,-1.8,1.8,5.2,8.8].map(u=>18+u)
 
 const pick=(list,a,b)=>list[Math.floor(randomAt2(a,b)*list.length)]
 const EAST=Math.PI/2

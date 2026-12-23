@@ -39,7 +39,7 @@ export function builder(){
 const two=(m,name)=>{const c=m.clone();c.side=T.DoubleSide;c.shadowSide=T.BackSide;c.name=name;return c}
 let mats
 // Sheets drawn once for each face keep one copy: the merged mesh shows both sides.
-export function single(P,C){
+function single(P,C){
  const seen=new Map(),p=[],c=[],K=i=>Math.round(P[i]*2e3)+','+Math.round(P[i+1]*2e3)+','+Math.round(P[i+2]*2e3)
  for(let i=0;i<P.length;i+=9){const a=K(i),b=K(i+3),d=K(i+6);if(a===b||b===d||a===d)continue
    const key=[a,b,d].sort().join('|');if(seen.has(key))continue

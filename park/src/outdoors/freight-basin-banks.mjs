@@ -26,7 +26,7 @@ export function rock(x,z,rx,rz,h,o={}){
    put('stone',x+rx*cos(a)*(1.05+r*.2),sy,z+rz*sin(a)*(1.05+r*.2),rx*.3*r+.2,hy,rz*.28*r+.2,ST[1+i%3],R(),R(),R())
  }
 }
-export function tuft(x,z,n,hmin,hmax,spread,hue=0,y=WY,glow=.2){
+function tuft(x,z,n,hmin,hmax,spread,hue=0,y=WY,glow=.2){
  for(let i=0;i<n;i++){
    const a=R()*tau,r=Math.sqrt(R())*spread,px=x+r*cos(a),pz=z+r*sin(a),h=hmin+R()*(hmax-hmin)
    reed(px,pz,h,hue,y,glow)
@@ -37,7 +37,7 @@ export function reed(x,z,h,hue,y,glow){
  put('spire',x+h/2*m*cos(a),y+h/2,z+h/2*m*sin(a),w,h,w,col,rx,0,rz)
  if(R()<glow)put('seed',x+h*m*cos(a),y+h,z+h*m*sin(a),.1,.14,.1,pick([CORAL,AMB,MINT]),0,0,0,true)
 }
-export function bush(x,z,r,hue,y=0){
+function bush(x,z,r,hue,y=0){
  const c=LEAF[hue]
  for(let i=0;i<4;i++){
    const a=i*1.7+x,d=i?r*.55:0
@@ -45,7 +45,7 @@ export function bush(x,z,r,hue,y=0){
  }
  if(R()<.8)put('seed',x+r*.3,y+r*.92,z-r*.2,.16,.16,.16,pick([CORAL,AMB]),0,0,0,true)
 }
-export function parasol(x,z,h,hue,y=0){
+function parasol(x,z,h,hue,y=0){
  const rose=hue===2,lo=hue===1?'#434782':rose?'#983864':'#095879'
  const cloth=hue===1?'#9c8bed':rose?'#ff597c':'#10bfba',hi=rose?'#ffc388':'#7dffdc'
  const r=h*.505,top=y+h-.32
@@ -74,7 +74,7 @@ export function parasol(x,z,h,hue,y=0){
  turn(x,top,z,[[.31*r,.32*r,lo],[.419*r,.19*r,cloth],[.442*r,0,hi]],12)
  jewel(x,top+.46*r,z,.143,.26,SUN)
 }
-export function spray(x,z,h,hue,y=0){ // spray-palm: grounded trunk with arching fronds, tipped in colour
+function spray(x,z,h,hue,y=0){ // spray-palm: grounded trunk with arching fronds, tipped in colour
  const c=LEAF[hue],a0=R()*tau
  beam([x,-.45,z],[x,y+h,z],.12,'#6b4a52')
  put('flute',x,-.15,z,.28,.65,.28,'#593d45')
@@ -85,7 +85,7 @@ export function spray(x,z,h,hue,y=0){ // spray-palm: grounded trunk with arching
    put('stone',x+L*.95*cos(a),y+h-L*.14,z+L*.95*sin(a),.28,.12,.4,c[2],0,a)
  }
 }
-export function berm(x,z,rx,rz,h,tiers=3,hue=0){
+function berm(x,z,rx,rz,h,tiers=3,hue=0){
  // Level earth base skirt ensures zero floating edges above the -0.15 ground plate
  put('flute',x,-.45,z,rx*1.08,.85,rz*1.08,'#285e58')
  for(let i=0;i<tiers;i++){
@@ -128,7 +128,7 @@ export function bank(){
  for(let x=X0-2;x<X0+2;x+=2)bush(x,Z0-4,1.5,[0,2][H(x,2)],-.1)
  parasol(X0-1.5,Z0-5,7,0,.2);spray(X0-3,Z0-2,3.4,2,.2)
 }
-export function hero(x,z){
+function hero(x,z){
  rock(x,z,2.3,2.3,1.0,{y0:-.55,n:3,moss:true})
  const pts=[[x,-.45,z],[x+.8,3,z-.5],[x+.2,6.4,z+.2],[x-1.2,9.5,z+.8]]
  tube(pts,.22,'#6b4a52',false,true)

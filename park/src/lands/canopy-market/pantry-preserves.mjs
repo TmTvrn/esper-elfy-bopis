@@ -1,12 +1,13 @@
 // Pantry Row's Chromabyte platform display (product sheet #7) and the snack and jam gondola.
 import {sin,cos} from '../../core/scene-context.mjs'
-import {packPrint,canvasMat,enamelShop,PI,ICE,BRASS,COPPER,INK,TEAL,texture,frame,W,IVORY} from '../../merchandise/pack-printing.mjs'
+import {packPrint,canvasMat,enamelShop,PI,ICE,BRASS,COPPER,INK,TEAL,frame,W,IVORY} from '../../merchandise/pack-printing.mjs'
 import chromaPrint from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__chromabyte-kiosk/face-512.webp?inline'
 import * as T from 'three'
 import {pastry,gondolaCarton} from './pantry-sweets.mjs'
 import {coldCase,BC,blueberry} from './pantry-coolers.mjs'
 import quantumCarton from '../../../assets/logos/quantum-carton.png?inline'
 import {tau} from '../../core/math.mjs'
+import {colorTexture} from '../../core/textures.mjs'
 
 // ---- Chromabyte platform display (Products #7) --------------------------------------------------------------------
 // One small print sheet for the gussets, the fascia and both jam bands. The chips
@@ -332,7 +333,7 @@ export function gondola(F,B){
  }
  divider(.042,high)
  // Cartons carry the original C2 foil print and real coils in each window.
- const cartonInk=new T.MeshBasicMaterial({map:texture(quantumCarton),side:T.DoubleSide,alphaTest:.38})
+ const cartonInk=new T.MeshBasicMaterial({map:colorTexture(quantumCarton),side:T.DoubleSide,alphaTest:.38})
  for(const u of [-.788,-.485]){
   shade(u,mid,.154,.122)
   gondolaCarton(F,P,cartonInk,u,mid,.198,.285,.419)

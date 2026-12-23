@@ -1,6 +1,7 @@
 // What every toy vehicle display shares: the local frame of a tilted toy (rig), plinths, printed plates and logo lettering.
 import {ctx,cos,sin,V} from '../../core/scene-context.mjs'
 import * as T from 'three'
+import {canvasMaterials} from '../../core/canvas-material.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
 
 export const PI=Math.PI, INK='#14121c', STEEL='#cfd5e2', GUN='#2c2b36'
@@ -36,16 +37,7 @@ export function rig(cx,y0,cz,a=0,s=1,o={}){
  return {K,M,TU,S,PL,P,W}
 }
 // ---- canvas plates: logos with more than one colour, cached like sign() does -----------------------------------------------
-export const mats=new Map()
-export function plateMat(key,cw,ch,draw){
- if(!mats.has(key)){
-  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-  draw(cv.getContext('2d'),cw,ch)
-  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t}))
- }
- return mats.get(key)
-}
+const plateMat=canvasMaterials()
 export const FONT='"Trebuchet MS","Arial Black",Verdana,sans-serif'
 export function word(g,str,x,y,size,fill,stroke,lw,style='italic 900'){
  g.font=`${style} ${size}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round'
@@ -56,7 +48,7 @@ export function star(g,x,y,r,col,pts=4,inner=.35){
  for(let i=0;i<pts*2;i++){const rr=i%2?r*inner:r,t=-PI/2+i*PI/pts;g.lineTo(x+cos(t)*rr,y+sin(t)*rr)}
  g.closePath();g.fill()
 }
-export const matTexLoader=new T.TextureLoader()
+const matTexLoader=new T.TextureLoader()
 export function matTex(url,{srgb=true,wrapS=T.RepeatWrapping,wrapT=T.RepeatWrapping}={}){
  const t=matTexLoader.load(url,requestRedraw)
  t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace

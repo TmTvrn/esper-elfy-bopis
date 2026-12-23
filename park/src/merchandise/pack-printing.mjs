@@ -4,6 +4,7 @@ import {ctx,cos,sin,V} from '../core/scene-context.mjs'
 import * as T from 'three'
 import {requestRedraw} from '../core/redraw.mjs'
 import {tau} from '../core/math.mjs'
+import {colorTexture} from '../core/textures.mjs'
 
 export const PI=Math.PI, INK='#231d40', IVORY='#fff2cd', PLUM='#9b4964', TEAL='#36ae97', ORANGE='#ff964d'
 export const Y1=ctx.D.levels['1']+.08
@@ -31,7 +32,7 @@ export function frame(nx,nz,phi){
  }
  // A flat image face (transparent PNG, ?inline data URI, natural aspect) on a pack, facing the authored front like plate().
  const face=(url,x,y,z,w,h)=>{
-  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:texture(url),transparent:true,alphaTest:.02}))
+  const [X,Z]=P(x,z), o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:colorTexture(url),transparent:true,alphaTest:.02}))
   o.position.copy(V(X,y,Z));o.rotation.y=W+phi;ctx.groups.details1.add(o)
  }
  // a smooth tube through local points [x, y, z]
@@ -45,14 +46,6 @@ export function frame(nx,nz,phi){
 }
 export const W=-PI/2
 // Image faces load asynchronously, so ask the viewer for another frame when one arrives.
-const loader=new T.TextureLoader(), textures=new Map()
-export function texture(url){
- if(!textures.has(url)){
-  const t=loader.load(url,requestRedraw)
-  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)
- }
- return textures.get(url)
-}
 // ---- canvas plates: logos with a different colour per letter, cached like sign() does ---------------------------------
 const mats=new Map()
 export function canvasMat(key,cw,ch,draw){

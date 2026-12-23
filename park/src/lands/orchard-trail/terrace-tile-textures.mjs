@@ -2,8 +2,8 @@
 import * as T from 'three'
 import {requestRedraw} from '../../core/redraw.mjs'
 
-export let m15Loader
-export const m15TexCache=new Map()
+let m15Loader
+const m15TexCache=new Map()
 export function loadM15Tex(url,srgb,wrapS=T.RepeatWrapping,wrapT=T.RepeatWrapping){
  const key=`${url}|${+srgb}|${wrapS}|${wrapT}`
  if(m15TexCache.has(key))return m15TexCache.get(key)

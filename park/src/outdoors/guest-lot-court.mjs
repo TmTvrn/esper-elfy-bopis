@@ -7,7 +7,7 @@ import {BAY} from './guest-lot-plan.mjs'
 // Violet slate, countersunk docking studs, paired guide lamps, curb planters and flush bay seams.
 // Colour-coded bay markings: a lit dash line down both stall edges and a lane-end plaque with the stall number.
 // Painted flat on the slate; nothing rises above 0.1 m, so lanes, crossing and walks stay clear.
-export function bayMarks(f,key,x,X,z,Z,south){
+function bayMarks(f,key,x,X,z,Z,south){
  const {face,tri,line}=f, w=BAY[key]||{body:'#575a8c',trim:'#ffc75a',glow:'#ffefb8'}
  const d=south?-1:1, e=south?Z:z
  for(const u of [x+.2,X-.2])for(let t=.95;t<5.2;t+=.85){
@@ -110,8 +110,8 @@ export function verge(art,D){
  // The islands and the ridge beyond the car park are in park/hills.mjs.
 }
 // Painted wayfinding on the lot lane. Flat shapes lie on the ground; dir is radians in plan (0 east, pi/2 north).
-export const qx=new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,0))
-export function flat(kind,x,top,z,w,len,c,dir=0,lit=false,t=.012){
+const qx=new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,0))
+function flat(kind,x,top,z,w,len,c,dir=0,lit=false,t=.012){
  const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),dir-Math.PI/2).multiply(qx)
  ctx.put(kind,x,top-t/2,z,w,len,t,c,q,0,0,lit)
 }

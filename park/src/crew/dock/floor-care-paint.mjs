@@ -4,6 +4,7 @@ import {cos,sin} from '../../core/scene-context.mjs'
 import {aroundCircle} from '../../core/lists.mjs'
 import {addScaled} from '../../core/points.mjs'
 import {PI,QX,QY} from './floor-care-kit.mjs'
+import {cachedTriple} from '../../core/colors.mjs'
 
 export function createFloorCarePaint({canvasMat,frame,top}){
   // of the basement caddies in their parked configuration. Datum is the
@@ -17,17 +18,13 @@ export function createFloorCarePaint({canvasMat,frame,top}){
   const hard={p:[],c:[]},people={p:[],c:[]},soft={p:[],c:[]},colors=new Map()
   let solid=hard
   const paintOn=batch=>{solid=batch}
-  function color(c){
-   if(typeof c!=='string')return c
-   if(!colors.has(c))colors.set(c,new T.Color(c).toArray())
-   return colors.get(c)
-  }
-  const tint=(c,k)=>color(c).map(v=>v*k)
+  
+  const tint=(c,k)=>cachedTriple(c).map(v=>v*k)
   
   function face(p,c,opacity){
    const b=opacity?soft:solid
    for(let i=2;i<p.length;i++)for(const j of [0,i-1,i]){
-    b.p.push(p[j][0],p[j][1],-p[j][2]);b.c.push(...color(c[j]||c[0]))
+    b.p.push(p[j][0],p[j][1],-p[j][2]);b.c.push(...cachedTriple(c[j]||c[0]))
     if(opacity)b.c.push(opacity[j]??opacity[0])
    }
   }

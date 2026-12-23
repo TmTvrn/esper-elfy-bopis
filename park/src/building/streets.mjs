@@ -29,7 +29,7 @@ import {core} from '../style/walls/cores.mjs'
 import {finishWalls} from '../style/walls/stamping.mjs'
 
 // Floor finish stands 8 cm above the slab everywhere, level with the room floors.
-export const FLOOR=.08
+const FLOOR=.08
 const top=l=>ctx.P.levels[l]+FLOOR
 const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])
 

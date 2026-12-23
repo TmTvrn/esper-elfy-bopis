@@ -6,7 +6,7 @@ import {gatherMovingModel,hourActStrength,hourActTurn,BR,BR2,setLandMetal} from 
 import {TOP} from '../../core/place-model.mjs'
 const WARM='#ffdf9c',CREAM='#fff0cc',INK='#22103a'
 const MELON=[['#2f9e5b','#8fe07a','#ff5f7a'],['#e2632c','#ffc04a','#7a2a8c'],['#8a2f8f','#ff8ac0','#36c8b4']]
-export const BOATS=[[9.2,10.3],[2.4,11],[-4.6,10.5]],ORRERY=[-21.2,34.9],CAPSULES=[-4.7,57.3],MOON=[23,36.3]
+const BOATS=[[9.2,10.3],[2.4,11],[-4.6,10.5]],ORRERY=[-21.2,34.9],CAPSULES=[-4.7,57.3],MOON=[23,36.3]
 
 // a ribbed melon for a balloon, a leaf crown, ropes, and a basket of fruit with two small passengers
 function balloon(b,[dark,light,trim]){

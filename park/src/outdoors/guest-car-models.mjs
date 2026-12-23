@@ -91,7 +91,7 @@ export function rig(art,cx,cz,a=0,s=1,hero=false){
  return {P,tri,face,loft,turn,hull,jewel,rod,line,pool,hero}
 }
 // Tiny italic inlaid lettering and plaza stencils. Paths are in the plane of each panel.
-export const type={
+const type={
  V:['00264660'],E:['60000666','0353'],Y:['003360','3336'],R:['06005061532356'],
  S:['600003636606'],C:['60000666'],O:['105061655616050110'],U:['000516566560'],T:['0060','3036'],
  G:['60501001051656656333'],0:['105061655616050110'],7:['006026'],
@@ -109,7 +109,7 @@ export function inlay(f,word,point,size,col,slant=.24){
  }
 }
 // VEYR magnetic foot. Reduced side counts away from G07 replace the old stack of domes, spheres and cylinders.
-export function hoverPad(f,x,z,w){
+function hoverPad(f,x,z,w){
  const {hero,turn,rod,pool,face,tri}=f,t=Math.sign(z),p=[x,.4,z],hot=w.glow
  const rings=[[-.208,0,'#fff9db'],[-.182,.202,cream],[-.114,.308,hot],[-.096,.394,'#6b3528'],[-.022,.444,ink],
    [-.016,.462,w.trim],[.028,.462,hot],[.042,.432,ink],[.092,.362,hero?'#8eb8e0':gun],[.118,.312,hero?pewter:gun],[.128,.172,dark],[.128,0,ink]]
@@ -147,7 +147,7 @@ export function hoverPad(f,x,z,w){
    pool(x,z,.22,.22,cream,hot,.08)
  }
 }
-export function lamp(f,z,w,sharp){
+function lamp(f,z,w,sharp){
  const {hero,turn,jewel,face,tri,pool}=f,pos=[0,.84,z]
  const A=w.glow,B=w.trim,H=hero?'#ff6e14':A
  const r=[[1.09,.24,gun],[1.42,.394,w.body],[1.62,.425,hero?'#8ebde4':w.body],[1.745,.398,hero?pewter:gun],

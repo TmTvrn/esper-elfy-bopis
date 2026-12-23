@@ -5,6 +5,7 @@ import m07LipRoughUrl from '../../../assets/materials/clock-garden/m07-brass-lip
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import {mixPoints} from '../../core/points.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
+import {orientation} from '../../core/orientation.mjs'
 const FL=6.08                                   // level-1 floor finish
 const PI=Math.PI
 const BR='#e6b64a', BR2='#b98524', TIM='#8a5530', TIM2='#c48a52', PLUM='#2b1636', PLUM2='#55306a'
@@ -13,16 +14,12 @@ const Y=h=>FL+h
 const add=(name,m)=>ctx.groups[name].add(m)
 const vec=a=>new T.Vector3(a[0],a[1],a[2])
 // Orientation from two plan-space axis directions (local X, local Y); local Z follows the right-hand rule in scene space.
-function qOrient(X,Y){
- const x=V(...X).normalize(),y=V(...Y).normalize(),z=new T.Vector3().crossVectors(x,y).normalize()
- y.crossVectors(z,x)
- return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))
-}
+
 // A flat disc of radius r and thickness t whose face looks along the plan-space normal n.
 function disc(x,y,z,r,t,n,c,lit=false,kind='post'){
  const N=vec(n).normalize(),p=new T.Vector3().crossVectors(N,new T.Vector3(0,1,0))
  if(p.lengthSq()<1e-4)p.set(1,0,0)
- ctx.put(kind,x,y,z,r,t,r,c,qOrient(p.toArray(),N.toArray()),0,0,lit)
+ ctx.put(kind,x,y,z,r,t,r,c,orientation(p.toArray(),N.toArray()),0,0,lit)
 }
 // A single baked mesh for the foundry, with height in metres above the finish.
 // All curves are strips with counted sides, including little clock keys and coils.
@@ -401,5 +398,5 @@ export function clockGardenKit(){
    orb(plus(p,[0,r,0]),r,c,s)
   }
  }
- return {put,box,beam,sign,group,texLoader,loadTex,brassLip,TOP,metal,aura,tri,quad,lathe,line,rod,blade,gem,block,foot,hoop,face,dial,key,orb,bloom,wheel,escWheel,archPanel,brassKey,shadowPatch,CX,CZ,WX,NZ,jewel,ring,run,FL,PI,BR,BR2,TIM,TIM2,PLUM,PLUM2,TEAL,CORAL,CREAM,AMB,GLASS,Y,add,vec,qOrient,disc,TAU,ink,gold,hot,ivory,wine,jade,plus,polar,sample,foundry,glow,gearMat,gearLight,plane,shadow,marbleRuns}
+ return {put,box,beam,sign,group,texLoader,loadTex,brassLip,TOP,metal,aura,tri,quad,lathe,line,rod,blade,gem,block,foot,hoop,face,dial,key,orb,bloom,wheel,escWheel,archPanel,brassKey,shadowPatch,CX,CZ,WX,NZ,jewel,ring,run,FL,PI,BR,BR2,TIM,TIM2,PLUM,PLUM2,TEAL,CORAL,CREAM,AMB,GLASS,Y,add,vec,qOrient:orientation,disc,TAU,ink,gold,hot,ivory,wine,jade,plus,polar,sample,foundry,glow,gearMat,gearLight,plane,shadow,marbleRuns}
 }

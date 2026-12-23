@@ -3,7 +3,7 @@
 // Floor paint and anything that hangs above head height stay.
 const FLOOR={B:-4.5,'0':0,'1':6}
 // [level, x from, x to, z from, z to, longest side that may go (3.2 m), and up to what height (2.2 m)]
-export const WAYS=[
+const WAYS=[
  ['0',-57.3,-50.9,54.55,55.1,7],        // stock control to the dock hall
  ['0',-59,-51.9,24.9,25.75,7],['0',-55.95,-54.45,42.75,43.6],          // Drive Up and the pack room to stock control
  ['0',-69.8,-65,26.8,28.1],             // the side way to bay 1

@@ -389,9 +389,9 @@ const STAY={midway:2.1,paper:.74,cloud:.6,orchard:.46,market:.46,clock:.42,colle
 // and the Diggings are bright, Tide Court lies between, Pipe Row and the Switchyard are deep. On the Loop the Collectors' Quarter is
 // the bright gallery between two darker streets; upstairs the Cloud Garden is light and Orchard Trail lies in leaf shade.
 // 1 is "as painted". A room can have a key of its own. Printed goods, signs and hung pictures are left alone, so they stand out.
-export const KEY={'0':{tide:1.55,star:1.6,dig:3.1,pipe:.26,yard:.26,midway:2,paper:1.2,orchard:2.2,L1:.9},'1':{market:1.2,clock:.76,collect:1.6,midway:.82,L1:.9},'2':{paper:.42,cloud:2.3,orchard:.62}}
+const KEY={'0':{tide:1.55,star:1.6,dig:3.1,pipe:.26,yard:.26,midway:2,paper:1.2,orchard:2.2,L1:.9},'1':{market:1.2,clock:.76,collect:1.6,midway:.82,L1:.9},'2':{paper:.42,cloud:2.3,orchard:.62}}
 /** Fill the keys, softened over about four metres where two lands meet. `more` changes some of them for a trial: {'0':{pipe:.6}} */
-export function keyed(more={}){
+function keyed(more={}){
  const d=keys.image.data
  ;['B','0','1','2'].forEach((l,q)=>{const K={...KEY[l],...more[l]};let a=new Float32Array(NX*NZ)
    for(let z=0;z<NZ;z++)for(let x=0;x<NX;x++){const X=X0+x+.5,Z=Z0+z+.5;a[x+z*NX]=K[regionAt(l,X,Z)]??K[landAt(l,X,Z).land]??1}
@@ -406,7 +406,7 @@ const dayside=new Uint16Array(N*3),nightside=new Uint16Array(N*3)
 let mixed=-1
 /** Turn the field from its day setting (0) to its evening one (1). Half floats lie close to a logarithmic scale, so mixing
  *  their bits gives an even fade. Takes a few milliseconds, and nothing when the step is too small to see. */
-export function evening(k){
+function evening(k){
  k=Math.round(k*24)/24;if(mixed<0||k===mixed)return
  mixed=k;const d=field.image.data
  for(let c=0,i=0,j=0;c<N;c++,i+=4,j+=3){d[i]=dayside[j]+(nightside[j]-dayside[j])*k;d[i+1]=dayside[j+1]+(nightside[j+1]-dayside[j+1])*k;d[i+2]=dayside[j+2]+(nightside[j+2]-dayside[j+2])*k}

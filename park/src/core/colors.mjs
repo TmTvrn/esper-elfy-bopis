@@ -11,8 +11,6 @@ export const ramp=(list,t)=>{t=clamp(t,0,.9999)*(list.length-1);const i=Math.flo
 const channels=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),hex=v=>'#'+v.map(n=>Math.round(n).toString(16).padStart(2,'0')).join('')
 /** '#rrggbb' between p and q, t of the way. */
 export const mixHex=(p,q,t)=>{const b=channels(q);return hex(channels(p).map((v,i)=>v*(1-t)+b[i]*t))}
-/** The dark side of a painted frame: 72 % of the color. */
-export const frameShade=c=>hex(channels(c).map(v=>v*.72))
 /** CIE L* of an sRGB color (D65). */
 export function lightness(c){
  const v=channels(c).map(i=>{const c=i/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4})

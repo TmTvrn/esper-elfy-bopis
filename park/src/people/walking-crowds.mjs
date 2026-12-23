@@ -261,7 +261,7 @@ function write(sim,k){
 }
 function flush(){for(const p of pools.values())if(p.mesh){p.mesh.instanceMatrix.needsUpdate=true;p.mesh.geometry.attributes.aGait.needsUpdate=true}}
 // Bring one crowd to time t (seconds). The clock does this for live crowds.
-export function update(sim,t){
+function update(sim,t){
  const f=Math.max(0,t)/DT
  let want=Math.floor(f+1e-6)+1 // one step ahead, so that drawing sits between two states
  if(want<sim.steps-1){reset(sim)}

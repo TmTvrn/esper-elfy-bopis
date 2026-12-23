@@ -20,8 +20,8 @@ let ac=null,eng=null,vol=.7,on=false,travel={},button=null,slider=null
 const recall=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.vol==='number')vol=clamp(s.vol)}catch{}}
 const remember=()=>{try{localStorage.setItem(KEY,JSON.stringify({vol,muted:!on}))}catch{}}
 const loudnessOf=v=>v*v*1.6
-export function volume(v){vol=clamp(v);if(eng)eng.master.gain.setTargetAtTime(on?loudnessOf(vol):0,ac.currentTime,.05);remember()}
-export function toggle(want=!on){
+function volume(v){vol=clamp(v);if(eng)eng.master.gain.setTargetAtTime(on?loudnessOf(vol):0,ac.currentTime,.05);remember()}
+function toggle(want=!on){
  const AC=globalThis.AudioContext||globalThis.webkitAudioContext;if(!AC)return false
  on=!!want
  if(on){

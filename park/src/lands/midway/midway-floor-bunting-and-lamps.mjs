@@ -2,6 +2,7 @@
 import * as T from 'three'
 import {V} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {lightPoolMaterial} from '../../core/light-pool.mjs'
 export function buildMidwayFloor(kit){
  const {put,FL,LIME,PINK,YEL,AQUA,VIO,CORAL}=kit
  // =====================================================================================================
@@ -47,17 +48,10 @@ export function buildMidwayNightLamps(kit){
  // =====================================================================================================
  {
   const pm={}
-  const pmat=rgb=>pm[rgb]??=(()=>{
-   const cv=document.createElement('canvas');cv.width=cv.height=128
-   const a=cv.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64)
-   g.addColorStop(0,`rgba(${rgb},0.8)`);g.addColorStop(.5,`rgba(${rgb},0.3)`);g.addColorStop(1,`rgba(${rgb},0)`)
-   a.fillStyle=g;a.fillRect(0,0,128,128)
-   const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace
-   return new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-2})
-  })()
+  
   const disc=new T.CircleGeometry(1,24)
   const N=group('night1')
-  const pool=(x,z,r,rgb,y=FL)=>{const m=new T.Mesh(disc,pmat(rgb));m.position.copy(V(x,y+.03,z));m.rotation.x=-PI/2;m.scale.setScalar(r);N.add(m)}
+  const pool=(x,z,r,rgb,y=FL)=>{const m=new T.Mesh(disc,lightPoolMaterial(rgb));m.position.copy(V(x,y+.03,z));m.rotation.x=-PI/2;m.scale.setScalar(r);N.add(m)}
   const lamp=(x,y,z,col,pw,range)=>{const l=new T.PointLight(col,pw,range,2);l.position.copy(V(x,y,z));N.add(l)}
   // stage: front pool on the floor, a warm spot over the bandleader, cool and warm side lights
   pool(31.4,30.3,3.0,'255,190,100');pool(28.9,30.6,1.8,'255,95,184');pool(33.9,30.6,1.8,'42,200,255')

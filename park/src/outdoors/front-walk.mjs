@@ -10,19 +10,16 @@ import {buildSeedArch} from './seed-arch.mjs'
 import {layFrontWalkPaving} from './front-walk-paving.mjs'
 import {pi,gold,honey,light,bronze,ink,teal,mint,pearl,unit,diff,mid,up} from './front-walk-palette.mjs'
 import {tau} from '../core/math.mjs'
+import {cachedTriple} from '../core/colors.mjs'
 
 export function buildFrontWalk(){
  const site=ctx.group('Site')
- const colors=new Map(), rgb=c=>{
-   if(typeof c!=='string')return c
-   if(!colors.has(c))colors.set(c,new T.Color(c).toArray())
-   return colors.get(c)
- }
- const tone=(c,k)=>rgb(c).map(ch=>ch*k)
+ const colors=new Map()
+ const tone=(c,k)=>cachedTriple(c).map(ch=>ch*k)
  // One baked colour stream per visibility group. Narrow piping uses open-ended polygon sweeps.
  const xyz=[], tints=[], shadowPos=[], shadowColor=[]
  function tri(a,b,c,A,B=A,C=A){
-   xyz.push(...a,...b,...c);tints.push(...rgb(A),...rgb(B),...rgb(C))
+   xyz.push(...a,...b,...c);tints.push(...cachedTriple(A),...cachedTriple(B),...cachedTriple(C))
  }
  function quad(a,b,c,d,A,B=A,C=A,D=A){tri(a,b,c,A,B,C);tri(c,d,a,C,D,A)}
  function flush(group,name){
@@ -38,7 +35,7 @@ export function buildFrontWalk(){
    const ring=aroundCircle(12,a=>[x+w*cos(a),y,z+d*sin(a)])
    for(let i=0;i<12;i++){
      shadowPos.push(x,y,z,...ring[i],...ring[(i+1)%12])
-     shadowColor.push(...rgb(col),opacity,...rgb(col),0,...rgb(col),0)
+     shadowColor.push(...cachedTriple(col),opacity,...cachedTriple(col),0,...cachedTriple(col),0)
    }
  }
  function skin(a,b,c,d=c,rim=true){
@@ -157,7 +154,7 @@ export function buildFrontWalk(){
      blade([x,y,z],[x+b*cos(a),y+H,z+b*sin(a)],[-.2*r*sin(a),.045*r,.2*r*cos(a)],shadeCol,tip,[0,.15*r,0])
    }
  }
- const {cut}=layFrontWalkPaving({tone,quad,site,tri,cutBox,shadowPos,shadowColor,rgb})
+ const {cut}=layFrontWalkPaving({tone,quad,site,tri,cutBox,shadowPos,shadowColor,rgb:cachedTriple})
  buildSeedArch({tuft,quad,jewel,cutBox,cut,lathe,pipe,rocketToy,oval,blade,tri,tone,crystal,shade,garland})
  const {engine,parcel}=buildFrontWalkWindows({oval,blade,pipe,cutBox,quad,lantern,tone,tri,boxSet,jewel,rocketToy,eye,lathe})
  buildFrontWalkGarden({tuft,blade,pipe,lathe,jewel,oval,crystal,shade,eye})

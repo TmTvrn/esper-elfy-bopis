@@ -6,6 +6,7 @@ import {define,place} from '../../core/prop-kit.mjs'
 import {randomAt2} from '../../core/random.mjs'
 import {strata,CLAY} from '../../building/rock-strata.mjs'
 import {SKY} from '../../building/canyon-skylights.mjs'
+import {mixPoints} from '../../core/points.mjs'
 const TEAL='#179a9c',TEAL2='#0d5b62',BONE='#f1dfc0'
 const oval=(u,y,a,h)=>v=>{const t=(v-y)/h;return Math.abs(t)>=1?null:[u-a*Math.sqrt(1-t*t),u+a*Math.sqrt(1-t*t)]}
 const arch=(u,w,h)=>v=>{const s=h*.52;if(v>=h)return null;if(v<=s)return [u-w/2,u+w/2];const t=(v-s)/(h-s),r=w/2*Math.sqrt(1-t*t);return [u-r,u+r]}
@@ -77,8 +78,8 @@ function archway(b,x,w,h,seed){
 function pennants(b,p,q,sag,n){
  const at=t=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t-sag*4*t*(1-t),p[2]+(q[2]-p[2])*t]
  b.bar(Array.from({length:13},(_,i)=>at(i/12)),.022,{c:'#3a2028',n:4,smooth:false})
- for(let i=0;i<n;i++){const a=at((i+.12)/n),c=at((i+.88)/n),m=[(a[0]+c[0])/2,(a[1]+c[1])/2-.52,(a[2]+c[2])/2],mid=(u,v,t)=>u.map((k,j)=>k+(v[j]-k)*t)
-  const top=mid(a,c,.5),l=mid(a,m,.5),r=mid(c,m,.5),A=i%3?BONE:'#d6f04a',B=i%3?'#2a1c2c':TEAL
+ for(let i=0;i<n;i++){const a=at((i+.12)/n),c=at((i+.88)/n),m=[(a[0]+c[0])/2,(a[1]+c[1])/2-.52,(a[2]+c[2])/2]
+  const top=mixPoints(a,c,.5),l=mixPoints(a,m,.5),r=mixPoints(c,m,.5),A=i%3?BONE:'#d6f04a',B=i%3?'#2a1c2c':TEAL
   for(const [f,g] of [[[a,top,l],A],[[top,c,r],A],[[l,top,r],B],[[l,r,m],A]]){b.tri(...f,{c:g});b.tri(f[0],f[2],f[1],{c:g})}}
 }
 define('north_agave',b=>{lean(b);for(let r=0;r<2;r++)for(let i=0;i<7;i++){const t=i*tau/7+r*.45,l=r?.34:.52,h=r?.5:.3,u=[cos(t),sin(t)],w=.09,p=[-u[1]*w,u[0]*w]

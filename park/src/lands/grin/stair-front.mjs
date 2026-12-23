@@ -8,6 +8,7 @@ import {plum,dark,velvet,berry,rose,hot,navy,sea,jade,copper,brass,gold,lemon,iv
 import {buildBrightArcade} from './bright-arcade.mjs'
 import {buildStairUsherAndLanterns} from './stair-usher-and-lanterns.mjs'
 import {tau} from '../../core/math.mjs'
+import {cachedTriple} from '../../core/colors.mjs'
 
 
 
@@ -15,12 +16,8 @@ import {tau} from '../../core/math.mjs'
 export function buildGrinStairFront(){
  const shell=ctx.group('shellG'),doors=ctx.group('doorsG'),fit=ctx.group('fit0')
  const pos=[],col=[],palette=new Map()
- function color(c){
-   if(typeof c!=='string')return c
-   if(!palette.has(c))palette.set(c,new T.Color(c).toArray())
-   return palette.get(c)
- }
- const shade=(c,k)=>color(c).map(v=>v*k),blend=(a,b,t)=>mix(color(a),color(b),t)
+ 
+ const shade=(c,k)=>cachedTriple(c).map(v=>v*k),blend=(a,b,t)=>mix(cachedTriple(a),cachedTriple(b),t)
  // Folded paper, lamp filaments, velvet and enamel use the same baked paint.
  const paint=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
  let transform=p=>p
@@ -32,7 +29,7 @@ export function buildGrinStairFront(){
  }
  function tri(a,b,c,A,B=A,C=A){
    pos.push(...transform(a),...transform(b),...transform(c))
-   col.push(...color(A),...color(B),...color(C))
+   col.push(...cachedTriple(A),...cachedTriple(B),...cachedTriple(C))
  }
  function quad(a,b,c,d,A,B=A,C=A,D=A){tri(a,b,c,A,B,C);tri(a,c,d,A,C,D)}
  function flush(group,name){

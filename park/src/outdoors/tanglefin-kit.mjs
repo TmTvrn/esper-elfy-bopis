@@ -11,7 +11,7 @@ export const K={hull:'#137061',hullD:'#103e48',hullL:'#48a882',keel:'#132b3a',br
 export const q_=(rx=0,ry=0,rz=0)=>new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'XYZ'))
 export const faceQ=n=>new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(n[0],n[1],-n[2]).normalize())
 // ---- one merged, vertex-coloured mesh per pose for every tentacle and stalk ---------------------
-export const mesher=()=>({pos:[],col:[],idx:[],n:0})
+const mesher=()=>({pos:[],col:[],idx:[],n:0})
 export function addTube(M,pts,rfn,cfn,{seg=8,flat=1,step=.7}={}){
  const curve=new T.CatmullRomCurve3(pts.map(p=>V(...p)),false,'centripetal')
  const N=Math.max(8,Math.ceil(curve.getLength()/step)),base=M.n
@@ -37,7 +37,7 @@ export function addTube(M,pts,rfn,cfn,{seg=8,flat=1,step=.7}={}){
 }
 export const ramp=(a,b,p=1.6)=>{const A=new T.Color(a),B=new T.Color(b);return s=>A.clone().lerp(B,Math.pow(s,p))}
 export const taper=(r,k=.8)=>s=>r*Math.pow(1-s,k)+.05
-export const wormMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide,emissive:'#10282a'})
+const wormMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.DoubleSide,emissive:'#10282a'})
 // A tentacle tube with a small lit bulb at the tip: reads as a sucker pad by day and a glow-tip at night.
 export function limb(M,pts,rfn,cfn,opt,bulb=.22){
  addTube(M,pts,rfn,cfn,opt)
@@ -49,7 +49,7 @@ export function flush(P){
  g.setIndex(M.idx);g.computeVertexNormals()
  const m=new T.Mesh(g,wormMat);m.name='tentacles';ctx.group(P.name).add(m)
 }
-export const rimMat=new T.MeshBasicMaterial({vertexColors:true})
+const rimMat=new T.MeshBasicMaterial({vertexColors:true})
 export function nightRim(P,n){
  const M=mesher(),c=new T.Color('#ffe9ae')
  // the fin rims plus one painted line along each side of the belly

@@ -3,7 +3,7 @@ const TAU=Math.PI*2
 function biquad(type,f,q,gain,fs){const A=Math.pow(10,gain/40),w=TAU*f/fs,c=Math.cos(w),al=Math.sin(w)/(2*q),s=2*Math.sqrt(A)*al
  const [b0,b1,b2,a0,a1,a2]=type==='high'?[A*(A+1+(A-1)*c+s),-2*A*(A-1+(A+1)*c),A*(A+1+(A-1)*c-s),A+1-(A-1)*c+s,2*(A-1-(A+1)*c),A+1-(A-1)*c-s]:[(1+c)/2,-(1+c),(1+c)/2,1+al,-2*c,1-al]
  return [b0/a0,b1/a0,b2/a0,a1/a0,a2/a0]}
-export function loudness(channels,fs){
+function loudness(channels,fs){
  const win=Math.round(fs*.4),hop=win>>2,n=channels[0].length,power=new Float64Array(Math.max(1,Math.floor((n-win)/hop)+1))
  for(const data of channels){const y=Float64Array.from(data)
    for(const [b0,b1,b2,a1,a2] of [biquad('high',1682,.707,4,fs),biquad('pass',38,.5,0,fs)]){let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<n;i++){const x=y[i],v=b0*x+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=v;y[i]=v}}

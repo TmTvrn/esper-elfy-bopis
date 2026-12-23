@@ -6,7 +6,7 @@ import {ctx} from './scene-context.mjs'
 
 // A region is one authored box and its new place. to:[level,x,z,turn] gives the new south-west corner; turn counts quarter
 // turns anticlockwise seen from above (a south front turned once faces east, twice north, three times west). to:null drops it.
-export function region({id,l,b,to,y,cluster}){
+function region({id,l,b,to,y,cluster}){
  const [x,z,w,d]=b, Y=ctx.D.levels, r={id,l,b,y,cluster,drop:to===null}
  if(r.drop){r.key='drop';return r}
  const [tl,tx,tz,turn=0]=to??[l,x,z,0], [tw,td]=turn%2?[d,w]:[w,d]
@@ -22,7 +22,7 @@ const PAD=.6, CORE=.3
 const inset=([x,z,w,d],u,v)=>Math.min(u-x,x+w-u,v-z,z+d-v)
 export const levelOf=name=>/([012BG])$/.exec(name)?.[1]
 let table=[], byId={}, still=true
-export const report={moved:0,dropped:0,loose:new Map(),split:0,left:new Map()}
+const report={moved:0,dropped:0,loose:new Map(),split:0,left:new Map()}
 // Things inside a cluster's box, but so near its edge that the room round it kept them: [count, x0, z0, x1, z1, y0, y1, sources].
 const left=(r,e)=>{const v=report.left.get(r.id)||[0,1/0,1/0,-1/0,-1/0,1/0,-1/0,{}];v[0]++;v[1]=Math.min(v[1],e.x);v[2]=Math.min(v[2],e.z);v[3]=Math.max(v[3],e.x);v[4]=Math.max(v[4],e.z);v[5]=Math.min(v[5],e.y);v[6]=Math.max(v[6],e.y);const k=e.src||e.o?.name||'mesh part';v[7][k]=(v[7][k]||0)+1;report.left.set(r.id,v)}
 export function setRegions(list){

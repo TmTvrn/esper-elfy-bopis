@@ -10,7 +10,7 @@ import {totems} from './hour-show.mjs'
 import {randomAt2} from '../core/random.mjs'
 
 
-export const CORAL='#ff7a70',LAGOON='#39d8e6'
+const CORAL='#ff7a70',LAGOON='#39d8e6'
 
 // a small hover pod for the bays the showpiece cars leave free; white body so each takes its own tint
 define('pod_out',b=>{

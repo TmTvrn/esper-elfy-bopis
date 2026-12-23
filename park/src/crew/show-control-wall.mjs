@@ -2,12 +2,13 @@
 // The half ring runs from sunrise to midnight, and a sun on a long arm stands at the park's own hour. Round it every land has a
 // window of its own. Below the horizon hang the cues: done, now, next. The GO button on the desk starts the Turn of the Tide.
 // Local frame: the wall stands at z 0, x runs along it, the room lies in front (minus z) and opens onto the crew street.
+import {parkHour} from '../core/park-hour.mjs'
+import {addTouchable} from '../core/touchables.mjs'
 import {fit} from '../style/walls.mjs'
 import {mix,PI,tau,sin,cos} from '../core/prop-kit.mjs'
 import {board} from '../style/signage.mjs'
 import {turn,turnOn} from '../motion/turn-of-the-tide.mjs'
 import {cue} from '../sound/index.mjs'
-import {ctx} from '../core/scene-context.mjs'
 import {LANDS} from '../core/lands.mjs'
 import {crest} from '../style/crests.mjs'
 import {addMovingModel,addInstancedModel} from '../core/place-model.mjs'
@@ -144,7 +145,7 @@ export function buildShowControlWall({level='1',x,z,y=0,ang=0}){
  fit('cue|wall',wall,'crew',level,x,y,z,ang);fit('cue|behind',behind,'crew',level,x,y,z,ang);fit('cue|props',props,'crew',level,x,y,z,ang);fit('cue|desk',b=>{desk(b);chairs(b)},'crew',level,x,y,z,ang);fit('cue|front',front,'crew',level,x,y,z,ang)
  // local to park metres
  const out=(u,v)=>[x+u*cos(ang)-v*sin(ang),z+u*sin(ang)+v*cos(ang)],on=(f,r,u,v)=>out(r*sin(f)+u*cos(f)+v*sin(f),MZ+r*cos(f)-u*sin(f)+v*cos(f)),group='props'+level
- const hour=()=>window.study?.hour?.()??19.3
+ const hour=()=>parkHour()??19.3
  // the arm: a sun in front, a moon that pulls the other way
  const [ax,az]=out(0,-.2)
  addMovingModel('Show control · hour hand',group,[ax,y+CY+F,az],b=>{
@@ -158,7 +159,7 @@ export function buildShowControlWall({level='1',x,z,y=0,ang=0}){
  addInstancedModel('Show control · faders',group,20,b=>{b.chamfer(.055,.045,.085,0,.02,0,{c:[VIOLET,CREAM],r:.012,rx:SL});b.box(.056,.006,.012,0,.044,-.012,{c:ROSE,rx:SL})},(i,t)=>{const s=i<10?-1:1,k=i%10,v=-.07+.13*sin(t*.32*(1+.3*(k%3))+k*1.7+s),[u,w]=on(s*.4,2.95,-.45+k*.1,v);return [u,y+F+top(v)+.018,w,ang-s*.4,0,1]})
  // the button
  const [gx,gz]=on(0,2.95,.22,-.1),G=addMovingModel('Show control · go',group,[gx,y+F+top(-.1)+.035,gz],b=>{b.lathe([[.125,0],[.125,.045],[.1,.085],[.05,.105],[.001,.11]],0,0,0,{c:['#1fae5c','#8dffb0'],glow:true,n:16,rx:SL})},(o,t)=>{o.rotation.y=ang;o.scale.set(1,turnOn()?.45:1+.08*Math.max(0,sin(t*2.4)),1)})
- ;(ctx.touchables??=[]).push({name:'The GO button',verb:'Press it',level,x:gx,y:y+.7,z:gz,r:.32,h:.6,mesh:G,act:()=>{if(turnOn()){cue('bell');return {title:'Show control',text:'One show at a time. This one is still running.'}}turn();cue('bell');return {title:'Go!',text:'Down at the spring the water stands up. Its light runs through every land.'}}})
+ ;addTouchable({name:'The GO button',verb:'Press it',level,x:gx,y:y+.7,z:gz,r:.32,h:.6,mesh:G,act:()=>{if(turnOn()){cue('bell');return {title:'Show control',text:'One show at a time. This one is still running.'}}turn();cue('bell');return {title:'Go!',text:'Down at the spring the water stands up. Its light runs through every land.'}}})
  const [lx,lz]=out(-2.86,-3.52);addMovingModel('Show control · show lamp',group,[lx,y+2.68+F,lz],b=>b.ball(.085,0,.04,0,{c:'#ff5a6e',glow:true,gem:1}),(o,t)=>o.scale.setScalar(turnOn()?1.15+.2*sin(t*7):.55))
  // words
  const say=(key,text,p,fg,bg,k=.58,turned=0)=>{const [u,v]=out(p.x,p.z);board({key:'cue|'+key,level,x:u,y,z:v,ang:ang+turned,p:{...p,x:0,z:0},bg,px:320,draw:(g,W,H,L)=>L(g,text,W/2,H/2,H*k,W*.92,fg,bg,bg)})}

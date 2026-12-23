@@ -2,8 +2,9 @@
 // canvas plates. Used by the ink counter, its stencil kits, the Riftwick stand and the Rotten Glitch figure.
 import {cos,sin,ctx,V} from '../core/scene-context.mjs'
 import * as T from 'three'
+import {canvasMaterials} from '../core/canvas-material.mjs'
 import {PI} from '../core/math.mjs'
-import {requestRedraw} from '../core/redraw.mjs'
+import {colorTexture} from '../core/textures.mjs'
 
 // A frame places geometry authored around a local origin (front faces -x, lz across) at plan (nx, nz) on floor height y0,
 // turned phi radians: 0 faces west, PI/2 south, PI east, -PI/2 north.
@@ -38,16 +39,7 @@ export function frame(nx,y0,nz,phi,s=1,grp='art30'){
  }
  return {put,B,R,S,L,C,D,F,K,ring,path,sign,plane,P,y0,s,phi,grp}
 }
-const mats=new Map()
-export function canvasMat(key,cw,ch,draw){
- if(!mats.has(key)){
-  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-  draw(cv.getContext('2d'),cw,ch)
-  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t}))
- }
- return mats.get(key)
-}
+export const canvasMat=canvasMaterials()
 // Extruded slabs for stencil rings, cases, gel pods and trays.
 // Materials are shared by colour. A slab is an extruded 2D outline given in frame-local (lx, lz); yb is its bottom, h its height, bv a rounded bevel.
 const smat=new Map()
@@ -81,14 +73,10 @@ export function plate(f,lxFront,yb,lz,pts,t,col,{holes=[],lit=false,bv=0}={}){
 }
 // a decal on an upright face
 export function decal(f,url,aspect,lxFront,y,lz,w,col=null){
- const [X,Z]=f.P(lxFront,lz), o=new T.Mesh(new T.PlaneGeometry(w*f.s,w/aspect*f.s),new T.MeshBasicMaterial({map:texture(url),transparent:true,alphaTest:.02,side:T.FrontSide}))
+ const [X,Z]=f.P(lxFront,lz), o=new T.Mesh(new T.PlaneGeometry(w*f.s,w/aspect*f.s),new T.MeshBasicMaterial({map:colorTexture(url),transparent:true,alphaTest:.02,side:T.FrontSide}))
  o.position.copy(V(X,f.y0+y*f.s,Z));o.rotation.y=-PI/2+f.phi;ctx.group(f.grp);ctx.groups[f.grp].add(o);return o
 }
-const loader=new T.TextureLoader(), textures=new Map()
-function texture(url){
- if(!textures.has(url)){const t=loader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.set(url,t)}
- return textures.get(url)
-}
+
 
 export const rrect=(x0,x1,z0,z1,r=.02)=>{const pts=[];for(const [cx,cz,a] of [[x1-r,z1-r,0],[x0+r,z1-r,PI/2],[x0+r,z0+r,PI],[x1-r,z0+r,PI*1.5]])for(let k=0;k<=4;k++){const t=a+k*PI/8;pts.push([cx+r*cos(t),cz+r*sin(t)])}return pts}
 export const tint=(hex,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*(1-t)+255*t).toString(16).padStart(2,'0')).join('')

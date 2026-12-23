@@ -1,7 +1,6 @@
 // The jewelry counter on the east wall of the Opal Atelier (A1, level 2), facing west: Glass Grove light tree, Virelight brooch
 // and the Calyx Crystal Cradle (product sheets #111, #146). Counter x 39.1-40.0, z 28.9-33.4; 2.1 m of aisle to the charm row.
-import {ctx,cos,sin} from '../../core/scene-context.mjs'
-import {turnY,turnZ,turnX} from '../../core/quaternions.mjs'
+import {ctx} from '../../core/scene-context.mjs'
 import {turnedFrame} from '../../props/turned-frame.mjs'
 import {buildShowcase} from './atelier-showcase.mjs'
 import {buildTideformTable} from './atelier-tideform.mjs'

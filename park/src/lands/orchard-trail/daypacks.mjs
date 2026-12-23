@@ -1,6 +1,7 @@
 // The backpack nook on the Attic plaza (Ravine Club, Packier, ZipZap camp goods), and the daypack the orchard atrium shares.
-import {PI,frame,FY,slab,plate,GOLD,orient,AMB} from './camp-kit.mjs'
+import {PI,frame,FY,slab,plate,GOLD,AMB} from './camp-kit.mjs'
 import {ctx,sin} from '../../core/scene-context.mjs'
+import {orientation} from '../../core/orientation.mjs'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 126-128 PACKIER and 134-136 RAVINE CLUB daypack line, 153-154 ZIPZAP CAMP GOODS. A backpack nook on the Attic plaza just
@@ -84,7 +85,7 @@ export function packs(){
  Zp('round',-.5,.04,.08,.1,.25,.05,'#f0742a',false,-.55);Zp('round',-.62,.22,.09,.075,.08,.045,'#2a62d0')                              // sleeping bag and blue hood
  Zp('tri',-.2,.12,.12,.34,.24,.24,'#1f3f8a');Zp('tri',-.2,.12,.2,.22,.17,.02,'#efe3c4')                                                  // tent: navy roof, cream front
  Zp('post',-.66,-.12,.08,.045,.2,.045,'#6b7f2a');Zp('box',-.66,-.14,.12,.04,.05,.01,'#ff7a1a')                                         // bottle
- const disc=orient([0,0,1],[1,0,0])                                                                                       // discs standing on the board, facing east
+ const disc=orientation([0,0,1],[1,0,0])                                                                                       // discs standing on the board, facing east
  put('post',...Z(-.42,-.3,.07),.09,.02,.09,'#d9a93c',disc);put('post',...Z(-.42,-.3,.082),.075,.012,.075,'#efe3c4',disc);Zp('box',-.42,-.3,.09,.012,.07,.01,'#d93a2a',false,.6)   // compass
  tube([Z(-.5,-.38,.07),Z(-.56,-.46,.08),Z(-.62,-.42,.08)],.01,'#ff7a1a',false,true)
  for(const [c,pts] of [['#f7c21e',[[-.36,-.28],[-.2,-.2],[-.05,-.12],[.1,.05],[.26,.18]]],['#2a7fd6',[[-.34,-.31],[-.1,-.28],[.05,-.2],[.2,-.08],[.42,.0]]],['#ff7a1a',[[-.34,-.34],[-.1,-.36],[.1,-.3],[.28,-.22],[.4,-.2]]]])

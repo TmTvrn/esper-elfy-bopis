@@ -1,9 +1,10 @@
 // The planting of the High Orchard camp: the Rootlight bloom bench, the Loamlight leaf badge pole and the frond spiral planter.
 import {ctx,cos,sin,V} from '../../core/scene-context.mjs'
-import {slab,PI,FY,frame,imgMat,GN,orient} from './camp-kit.mjs'
+import {slab,PI,FY,frame,imgMat,GN} from './camp-kit.mjs'
 import * as T from 'three'
 import loamlightBadge from '../../../assets/logos/loamlight-badge.png?inline'
 import {tau} from '../../core/math.mjs'
+import {orientation} from '../../core/orientation.mjs'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 098-099, 103  PLANT SECTION in A4's open west half: Rootlight bloom bench, leaf-badge placeholder, frond spiral planter.
@@ -63,7 +64,7 @@ export function plants(){
  const at=(a1,b1,h=0)=>[cx+a1*e1[0]+h*nn[0],lc[1]+a1*e1[1]+h*nn[1],cz+b1]
  put('post',cx,FY+.31,cz,.45,.62,.45,'#6b4a2e')
  for(let k=0;k<8;k++)put('stone',cx+cos(k*.785)*.44,FY+.12+.2*(k%2),cz+sin(k*.785)*.44,.12,.12,.1,'#7a5636',0,k)
- const lid=orient(e1,nn)
+ const lid=orientation(e1,nn)
  put('post',...lc,.82,.07,.82,'#6b4a2e',lid);put('post',...at(0,0,.04),.76,.03,.76,'#3d281a',lid)
  const GR=['#e8c53a','#b9c83a','#7fb53a','#4b9a3a','#2f7d3f'],pts=[]
  for(let i=0;i<40;i++){
@@ -72,11 +73,11 @@ export function plants(){
    for(const side of [-1,1]){
      const d=ph+side*1.0,L=.08+.3*r,da=cos(d),db=sin(d)
      const dir=[da*e1[0]+.2*nn[0],da*e1[1]+.2*nn[1],db],ax=[-db*e1[0],-db*e1[1],da]
-     put('tri',...at(a1,b1,.075+.012*side),.12,L,.012,col,orient(ax,dir))
+     put('tri',...at(a1,b1,.075+.012*side),.12,L,.012,col,orientation(ax,dir))
    }
  }
  tube(pts,.014,'#6f9a2f',false,true)
  put('seed',...at(0,0,.1),.09,.05,.09,'#ffb845',lid,0,0,true)
  sign('Spiral fern · working name',27.33,FY+.28,cz,.8,.15,'#3a2a1a',A,'#ffe9a8')
 }
-export const AMB_ROOT='#f2b36a'
+const AMB_ROOT='#f2b36a'

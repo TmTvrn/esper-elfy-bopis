@@ -1,32 +1,23 @@
 // Shared by the High Orchard camp displays (level 2, Attic floor y 12.08): the palette, the local frame, printed plates and cut slabs.
 // Flat colours and simple primitives, all in group "outdoor2", a level-2 group, so deck cuts keep it.
 import * as T from 'three'
-import {requestRedraw} from '../../core/redraw.mjs'
 import {sin,cos,V,ctx} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
+import {colorTexture} from '../../core/textures.mjs'
 
 export const FY=12.08, PI=Math.PI, GN='outdoor2'
 export const PLUM='#2a1a3d', PLUM_N14='#2e192c', GOLD='#d9a93c', CREAM='#e8d6a8', IRON='#1f2024', WOOD='#c79a62'
-export const imgLoader=new T.TextureLoader(),imgTexs=new Map(),imgMats=new Map()
-export function imgTex(url){
- if(!imgTexs.has(url)){const t=imgLoader.load(url,requestRedraw);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;imgTexs.set(url,t)}
- return imgTexs.get(url)
-}
+export const imgMats=new Map()
 export function imgMat(url,side=T.FrontSide,alphaTest=.02){
  const k=url+'|'+side+'|'+alphaTest
- if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:imgTex(url),transparent:alphaTest>0,alphaTest,side}))
+ if(!imgMats.has(k))imgMats.set(k,new T.MeshBasicMaterial({map:colorTexture(url),transparent:alphaTest>0,alphaTest,side}))
  return imgMats.get(k)
 }
 // Local frame at plan point (x,y,z), yaw a as sign() uses it: faces plan (sin a, -cos a), local right (cos a, sin a).
 export const frame=(x,y,z,a)=>{const s=sin(a),c=cos(a);return (u,v=0,w=0)=>[x+u*c+w*s,y+v,z+u*s-w*c]}
 // Quaternion from two plan-space directions (local X, local Y).
-export function orient(ax,ay){
- const X=V(...ax).normalize(),Y=V(...ay).normalize(),Z=new T.Vector3().crossVectors(X,Y).normalize()
- Y.crossVectors(Z,X)
- return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(X,Y,Z))
-}
-export const mats=new Map()
-export function mat(c,lit=false){
+const mats=new Map()
+function mat(c,lit=false){
  const k=c+lit
  if(!mats.has(k))mats.set(k,lit?new T.MeshBasicMaterial({color:c,side:T.DoubleSide}):new T.MeshStandardMaterial({color:c,roughness:.89,flatShading:true,side:T.DoubleSide}))
  return mats.get(k)
@@ -38,7 +29,7 @@ export function slab(pts,d,c,x,y,z,a,hole=null,lit=false){
  const m=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false}),mat(c,lit))
  m.position.copy(V(x,y,z));m.rotation.y=a;ctx.groups[GN].add(m)
 }
-export const plates=new Map()
+const plates=new Map()
 // Canvas plate (logos, covers, painted scenes): cw x ch pixels drawn by draw(ctx2d,w,h), w x h metres. alpha uses cut-outs.
 export function plate(key,cw,ch,draw,x,y,z,w,h,a,tilt=0,alpha=false){
  if(!plates.has(key)){

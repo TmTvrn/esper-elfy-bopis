@@ -3,7 +3,7 @@ import {PI,rig,slab,STEEL,GUN,INK,canyonMark} from './toy-display-kit.mjs'
 import {cos,sin,ctx} from '../../core/scene-context.mjs'
 import puffMark from '../../../../art-source/shelf-atlas/display-lab/studies/claude/vendor-production/derivatives/game/faces/retail__turbo-slug-pocket-racer/mark.webp?inline'
 
-export const puffBurst=(g,w,h)=>{
+const puffBurst=(g,w,h)=>{
  g.fillStyle='#c4151c';g.fillRect(0,0,w,h)
  g.fillStyle='#ffe9b8';g.beginPath()
  for(let i=0;i<28;i++){

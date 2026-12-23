@@ -3,6 +3,7 @@ import * as T from 'three'
 import {ctx,cos,sin} from '../../core/scene-context.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {word,BLACK,rig,lamp,pool} from '../../props/posed-display-kit.mjs'
+import {cachedColor} from '../../core/colors.mjs'
 
 const PI=Math.PI
 const F2=ctx.D.levels['2']+.08
@@ -42,13 +43,13 @@ export function buildGyrewayGate(){
   //  3: people2 opaque  4: people2 RGBA transparent  (toggles cleanly with People button)
   const batches=[0,1,2,3,4].map(()=>({p:[],c:[],i:[]})),colors=new Map()
   let peopleMode=false
-  const getColor=key=>{if(!colors.has(key))colors.set(key,new T.Color(key));return colors.get(key)}
+  
   const face=(pts,col,k=1,alpha)=>{
    const bi=peopleMode?(alpha==null?3:4):(alpha==null?0:1)
    const {p,c,i}=batches[bi],j=p.length/3
    pts.forEach(([x,y,z],h)=>{
     const key=Array.isArray(col)?col[h]:col,f=Array.isArray(k)?k[h]:k
-    const rgb=getColor(key)
+    const rgb=cachedColor(key)
     p.push(z,y,-x);c.push(rgb.r*f,rgb.g*f,rgb.b*(.12+.88*f)+.013*Math.max(0,1-f))
     if(alpha!=null)c.push(Array.isArray(alpha)?alpha[h]:alpha)
     if(h>1)i.push(j,j+h-1,j+h)
@@ -58,7 +59,7 @@ export function buildGyrewayGate(){
    const {p,c,i}=batches[2],j=p.length/3
    pts.forEach(([x,y,z],h)=>{
     const key=Array.isArray(col)?col[h]:col,f=Array.isArray(k)?k[h]:k
-    const rgb=getColor(key)
+    const rgb=cachedColor(key)
     p.push(z,y,-x);c.push(rgb.r*f,rgb.g*f,rgb.b*f)
     if(h>1)i.push(j,j+h-1,j+h)
    })

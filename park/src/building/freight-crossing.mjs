@@ -35,7 +35,7 @@ export function dropLamps(){
 // ---- when the line may come down
 const FROM=172,TO=336     // the stretch of track within 30 m of the hatch, in meters along the line
 const HALF=10.4           // half a train, buffers included
-export const DROP=32,SURE=3   // seconds from letting go of the brake to the empty hook back up; how long the track must have been clear
+const DROP=32,SURE=3   // seconds from letting go of the brake to the empty hook back up; how long the track must have been clear
 /** The clear gaps, read off the running trains once: they come round every lap. at(t) gives the seconds since the last drop began,
  *  whether the lamp stands, 0 to 1, and whether a coach is on the stretch right now. */
 export function clearance(trains){

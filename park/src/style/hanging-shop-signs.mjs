@@ -68,7 +68,7 @@ const DRAW={
   rods(b,[-.7,.7],.22,up,NIGHT.metal[1])}
 }
 // kind, land, level, x, height, z, angle, name, color, name board w x h and its distance from the middle, ceiling above the floor
-export const FIGURE_SIGNS=[
+const FIGURE_SIGNS=[
  ['skiff','yard','0',31.75,3.1,46.5,-PI/4,'Skiff Works',HULL,1.42,.36,-.155,5.6],
  ['cup','market','1',-26.7,3.1,20.2,-PI/4,'Sky Canteen',CUP,1.36,.4,-.19,5.3],
  ['oven','market','1',-15.4,3.1,18.8,PI/4,'Open Oven',HEARTH,1.56,.36,-.26,5.3],

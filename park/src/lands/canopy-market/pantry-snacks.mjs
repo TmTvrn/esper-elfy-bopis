@@ -3,6 +3,7 @@
 // Clearances: the lane stays 1.9 m wide, the lintel over it starts 3.15 m above the floor, and every piece is more than
 // 21 m from the spring.
 import * as T from 'three'
+import {canvasMaterials} from '../../core/canvas-material.mjs'
 import {V,ctx,cos,sin} from '../../core/scene-context.mjs'
 import curlLabelArt from '../../../assets/logos/curlcrop-label.png?inline'
 import voidOnion from '../../../assets/logos/voidsnacks-onion.png?inline'
@@ -50,16 +51,7 @@ function frame(nx,nz,phi){
 }
 
 // ---- canvas plates ----------------------------------------------------------------------------------------------
-const mats=new Map()
-function canvasMat(key,cw,ch,draw){
- if(!mats.has(key)){
-  const cv=document.createElement('canvas');cv.width=cw;cv.height=ch
-  draw(cv.getContext('2d'),cw,ch)
-  const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4
-  mats.set(key,new T.MeshBasicMaterial({map:t}))
- }
- return mats.get(key)
-}
+const canvasMat=canvasMaterials()
 // F1 / F2 preview art (astra/art-room-45-proofs, reversible test): downscaled cut-outs, never stretched
 const texCache=new Map()
 function artTex(url){
@@ -233,7 +225,7 @@ function voidSnacks(F,lz0,lz1,B){
 // ---- Zoomchews (Products #85 design, #86 mouth, #87 foil wrappers) ---------------------------------------------------
 // The lower jaw is the display rail: a heavy lime smile-curve with ten foil candies hanging in a row from it. The upper lip,
 // white teeth and a swirl eye frame it from behind, a pink tongue lolls on the counter.
-const LIME='#8ee02a', MAGENTA='#a3235f', PINK='#ff6fb0', FOIL='#d6dde8', FOIL2='#f4f8ff', PURP='#5b1f9e'
+const LIME='#8ee02a', MAGENTA='#a3235f', PINK='#ff6fb0', FOIL='#d6dde8', PURP='#5b1f9e'
 // atlas of the ten wrappers, left to right on the master; candy k hangs at the k-th lz from the east, so master index = 9 - k
 const ZW_SIZE=[780,148], ZW_M=.2/144   // atlas px -> metres: a 144 px wrapper is the 0.2 m candy
 const ZW_CELLS=[[1,1,76,146],[80,2,74,144],[158,3,73,141],[236,4,73,140],[314,4,74,139],[392,4,74,139],[470,4,74,140],[548,2,74,143],[626,3,73,141],[704,2,74,144]].reverse()

@@ -5,6 +5,7 @@ import {mixPoints} from '../../core/points.mjs'
 import {frame,PI,IRON,FY,WOOD,plate,GOLD,GN,AMB} from './camp-kit.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {tau} from '../../core/math.mjs'
+import {cachedTriple} from '../../core/colors.mjs'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 090–094  FUZZWICK PROVISIONS. Cook, pantry and the little expedition sharing the threshold stone.
@@ -16,17 +17,13 @@ export function fuzzwick(){
  const solid=[[],[]],glass=[[],[]],colors=new Map()
  let local,batch=solid
  
- function col(c){
-   if(typeof c!=='string')return c
-   if(!colors.has(c))colors.set(c,new T.Color(c).toArray())
-   return colors.get(c)
- }
+ 
  function tri(a,b,c,i,j=i,k=i){
    for(const p of [a,b,c]){
      const [x,y,z]=local(...p)
      batch[0].push(x,y,-z)
    }
-   batch[1].push(...col(i),...col(j),...col(k))
+   batch[1].push(...cachedTriple(i),...cachedTriple(j),...cachedTriple(k))
  }
  function patch(a,b,c,d,i,j=i,k=i,l=i){tri(a,b,c,i,j,k);tri(a,c,d,i,k,l)}
  function rod(a,b,r,c,q=r,n=5){
@@ -34,7 +31,7 @@ export function fuzzwick(){
    const u=new T.Vector3(Math.abs(t.y)>.9?1:0,Math.abs(t.y)>.9?0:1,0).cross(t).normalize(),v=t.clone().cross(u)
    function end(p,R,j){return p.map((x,i)=>x+R*(cos(j*tau/n)*u.getComponent(i)+sin(j*tau/n)*v.getComponent(i)))}
    for(let j=0;j<n;j++){
-     const shade=col(c).map(x=>x*(.77+.26*cos(j*tau/n)))
+     const shade=cachedTriple(c).map(x=>x*(.77+.26*cos(j*tau/n)))
      patch(end(a,r,j),end(a,r,j+1),end(b,q,j+1),end(b,q,j),shade)
    }
  }
@@ -48,7 +45,7 @@ export function fuzzwick(){
    for(const [h,w,d,c,dx=0,dz=0] of profile){
      const ring=Array.from({length:n},(_,i)=>{
        const a=tau*i/n,k=1+(i%2)*flute
-       return [[x+dx+sin(a)*k*w,y+h,z+dz+cos(a)*k*d],col(c).map(v=>v*(.82+.18*cos(a+.78)+.025*sin(a*3)))]
+       return [[x+dx+sin(a)*k*w,y+h,z+dz+cos(a)*k*d],cachedTriple(c).map(v=>v*(.82+.18*cos(a+.78)+.025*sin(a*3)))]
      })
      if(last)for(let i=0;i<n;i++){
        const j=(i+1)%n,[a,A]=last[i],[b,B]=last[j],[p,P]=ring[i],[q,Q]=ring[j]
@@ -59,13 +56,13 @@ export function fuzzwick(){
    }
  }
  function bean(x,y,z,w,h,d,c,n=8){
-   const lo=mixPoints(col(c).map(t=>t*.48),col(ink),.24),hi=mixPoints(col(c),col(ivory),.13)
+   const lo=mixPoints(cachedTriple(c).map(t=>t*.48),cachedTriple(ink),.24),hi=mixPoints(cachedTriple(c),cachedTriple(ivory),.13)
    if(Math.max(w,h,d)<.038)return shape(x,y,z,[[-h,0,0,lo],[-h*.27,w,d,c],[.62*h,.79*w,.79*d,c],[h,0,0,hi]],5)
    shape(x,y,z,[[-h,0,0,lo],[-h*.53,.88*w,.88*d,lo],[h*.16,w,d,c],[h*.77,w*.7,d*.7,c],[h,0,0,hi]],n)
  }
  function jewel(x,y,z,r,h,c,tip=glint){
    if(r<.04)return shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[h,0,0,tip]],5)
-   shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[.63*h,.74*r,.74*r,mixPoints(col(c),col(tip),.48)],[h,0,0,c]],6)
+   shape(x,y,z,[[-h,0,0,tip],[.16*h,r,r,c],[.63*h,.74*r,.74*r,mixPoints(cachedTriple(c),cachedTriple(tip),.48)],[h,0,0,c]],6)
  }
  function oval(x,y,z,w,h,c,up=false,n=12){
    const point=a=>up?[x+w*cos(a),y,z+h*sin(a)]:[x+w*cos(a),y+h*sin(a),z]
@@ -147,7 +144,7 @@ export function fuzzwick(){
  const rugBands=['#9e3b2e','#d97f36','#1e6a73','#e7c17a','#8f333a','#2a7b82','#e29a48','#a83f2f']
  for(let b=0;b<rugBands.length;b++){
    const z0=-.43+b*.085,z1=z0+.085,base=rugBands[b]
-   const lit=b>=4&&b<=6?mixPoints(col(base),col('#36e6ee'),.32):base
+   const lit=b>=4&&b<=6?mixPoints(cachedTriple(base),cachedTriple('#36e6ee'),.32):base
    patch([-.56,.0025,z0],[.56,.0025,z0],[.56,.0025,z1],[-.56,.0025,z1],base,base,lit,lit)
    if(b%2===1)for(let k=-4;k<=4;k++){
      const x=k*.115,zc=(z0+z1)*.5

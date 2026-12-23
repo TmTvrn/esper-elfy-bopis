@@ -23,7 +23,7 @@ export function badge(at,u,h,v,s,colour=SUN){
  }
  for(const [x,y] of [[0,.11],[-.13,-.29],[.13,-.29]])fire([p(x,y+.21),p(x+.105,y),p(x,y-.17),p(x-.11,y)],colour)
 }
-export function pilot(x,z){
+function pilot(x,z){
  const y=.24
  // Quib's six stubby arms/legs, riveted brass dome collar, ballast bottles & lavender diamond head.
  for(let i=0;i<6;i++){
