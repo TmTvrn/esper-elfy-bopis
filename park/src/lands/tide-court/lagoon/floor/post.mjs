@@ -1,24 +1,24 @@
 // The post where the lagoon begins. Its face toward the lagoon (-x) is what a guest sees. Turnaround, as built:
-//   front  upright tarred-blue boards with cut edges, a pale worn batten down the far corner, held by brass nails. Top down: the thick
-//          rope that crosses into one knot, goes once round the post and ends in a bound tail; an oval brass porthole, a drum with two
+//   front  upright tarred-blue boards with cut edges, a pale weathered batten down the far corner, held by brass nails. Top down: the thick
+//          ropes that cross into one knot and end in one straight bound tail; an oval brass porthole, a drum with two
 //          steps, 12 rivets and 6 turned handles, behind its glass a little tank with sand, two branching growths and bubbles; two brass
 //          eyes with a slack line; a swim ring of 4 red and 4 cream parts in two rope loops with a knotted tail; a green glass float in
 //          a net on a braided strop; cup growths with warm hearts; a heavy teal plinth with moss on its ledge.
 //   sides  the drum stands 9 cm off the boards, the ring 9 cm, the float at most 18 cm. Ends and back are boards like the front.
 import {T, block, hull, turned, tube, ring, ball, TAU} from '../../../../style/pbr/kit.mjs'
-import {TEAL} from './shared.mjs'
+import {CURB, SEAL, STONE} from './shared.mjs'
 
 const FACE = 2.35, // the boards
   FAR = -2.04,
   NEAR = -0.2
-const BOARD = {b: '#9a7a5e', k: [0], along: 'y', wear: 0.5},
-  DARK = {a: '#726e86', c: '#646078', ...BOARD},
-  LIGHT = {a: '#9c98aa', c: '#88849a', ...BOARD},
-  PLINTH = {a: '#3c6e6c', b: '#b89070', c: '#30585a', k: [0], along: 'z', wear: 0.6},
-  BRASS = {smooth: 40},
+const BOARD = {b: '#7d6652', k: [0], along: 'y', wear: 0.3},
+  LIGHT = {a: '#6c789a', c: '#667192', ...BOARD},
+  DARK = {a: '#5d6888', c: '#576180', ...BOARD},
+  PLINTH = {a: '#5f9490', b: '#b89070', c: '#4e807e', k: [0], along: 'z', wear: 0.6},
+  BRASS = {smooth: 60},
   ROPE = {a: '#b88248', b: '#5a3218', c: '#d8ae70', smooth: 70},
   CREAM = {a: '#dcc4a0', b: '#8a6a4c', c: '#f6e8cc', rough: 0.34, smooth: 50},
-  RED = {a: '#c63c06', b: '#6a1808', c: '#f4a060', rough: 0.3},
+  RED = {a: '#b5281f', b: '#6a1410', c: '#ee8a70', rough: 0.3},
   GROWTH = {a: '#f26a74', b: '#a8323c', c: '#ffd0c8', k: [0], wear: 0.1, smooth: 70}
 
 export function post(s) {
@@ -31,14 +31,14 @@ export function post(s) {
 }
 
 function boards(s) {
-  s.add('paintedWood', block(0.3, 4.9, 1.8, 0.01), {at: [2.52, 2.45, -1.12], ...PLINTH})
+  s.add('ceramic', block(0.3, 4.9, 1.8, 0.01), {at: [2.52, 2.45, -1.12], ...SEAL}) // shows in the gaps
   const tone = i => ((i * 5) % 7 < 3 ? LIGHT : DARK)
   const wide = (NEAR - FAR) / 13
   for (const [x, lean] of [[FACE + 0.012, 0], [2.678, 5]])
     for (let i = 0; i < 13; i++) s.add('paintedWood', block(0.026, 4.9 - ((i * 3) % 4) * 0.01, wide - 0.012, 0.011), {at: [x + ((i * 7) % 3) * 0.004, 2.45, FAR + (i + 0.5) * wide], ...tone(i + lean)})
   for (const z of [FAR + 0.012, NEAR - 0.012]) for (let i = 0; i < 2; i++) s.add('paintedWood', block(0.147, 4.9, 0.026, 0.007), {at: [2.4455 + i * 0.149, 2.45, z], ...tone(i)})
   // the batten on the far corner, pale where hands and water have been, nailed on
-  s.add('wood', block(0.05, 4.9, 0.052, 0.012), {at: [FACE - 0.002, 2.45, FAR + 0.02], a: '#b7a794', b: '#5e4a44', c: '#8c90a0', along: 'y', wear: 0.6})
+  s.add('wood', block(0.05, 4.9, 0.052, 0.012), {at: [FACE - 0.002, 2.45, FAR + 0.02], a: '#8e8078', b: '#4a3c3a', c: '#6e7484', along: 'y', wear: 0.6})
   for (let y = 0.4; y < 4.6; y += 0.55) s.add('brass', turned([[0.011, 0], [0.01, 0.004], [0.005, 0.008], [0, 0.009]], 6), {at: [FACE - 0.026, y, FAR + 0.02], turn: [0, 0, TAU / 4], ...BRASS})
   // plinth and its ledge
   s.add('paintedWood', block(0.38, 0.19, 1.88, 0.022), {at: [2.5, 0.095, -1.12], ...PLINTH})
@@ -54,7 +54,7 @@ function boards(s) {
 }
 
 /** A cross-section carried round an upright oval on the face. profile: [inset from the oval, height off the boards]. */
-function oval(cy, cz, high, wide, profile, n = 36) {
+function oval(cy, cz, high, wide, profile, n = 48) {
   const at = ([inset, out], a) => [FACE - out, cy + (high - inset) * Math.sin(a), cz + (wide - inset) * Math.cos(a)],
     p = []
   for (let i = 0; i < n; i++) {
@@ -84,21 +84,21 @@ function porthole(s) {
     s.add('brass', turned([[0.02, 0], [0.013, 0.012], [0.013, 0.032], [0.02, 0.038], [0.02, 0.044], [0.012, 0.048], [0.022, 0.064], [0.022, 0.076], [0.012, 0.088], [0, 0.09]], 8), {at: [FACE - 0.028, y + (high - 0.008) * dy, z + (wide - 0.008) * dz], turn: [Math.atan2(dz, dy), 0, 0], ...BRASS})
   }
   // the little tank behind the glass
-  s.add('ceramic', oval(y, z, high - 0.085, wide - 0.085, [[0, 0.006], [0.06, 0.009], [0.12, 0.01]]), TEAL)
+  s.add('ceramic', oval(y, z, high - 0.085, wide - 0.085, [[0, 0.006], [0.06, 0.009], [0.12, 0.01]]), CURB)
   const low = y - high + 0.094
   for (let i = 0; i < 9; i++) {
     const r = 0.018 + 0.012 * ((i * 0.618) % 1)
-    s.add('stone', hull([[0, -r, -r], [-r, -r, 0], [0, -r, r], [0, r * 0.4, 0], [-r * 0.7, 0, r * 0.3], [0, 0, -r * 0.8]]), {at: [FACE - 0.012, low + 0.018 + Math.abs(i - 4) * 0.008, z + (i - 4) * 0.022], a: '#e2c8ae', b: '#80604e', c: '#f6e2ca', wear: 0.35})
+    s.add('stone', hull([[0, -r, -r], [-r, -r, 0], [0, -r, r], [0, r * 0.4, 0], [-r * 0.7, 0, r * 0.3], [0, 0, -r * 0.8]]), {at: [FACE - 0.012, low + 0.018 + Math.abs(i - 4) * 0.008, z + (i - 4) * 0.022], ...STONE})
   }
-  // two branching growths: a thick foot that forks twice, round buds at every tip. [from dy, dz, to dy, dz]
-  const LIMBS = [[0, 0, 0.055, 0.002], [0.055, 0.002, 0.115, -0.028], [0.115, -0.028, 0.17, -0.034], [0.115, -0.028, 0.14, -0.064], [0.055, 0.002, 0.11, 0.03], [0.11, 0.03, 0.165, 0.024], [0.11, 0.03, 0.13, 0.064], [0.03, 0.001, 0.07, -0.05], [0.04, 0.001, 0.068, 0.048], [0.085, -0.012, 0.135, 0]]
-  for (const [bz, size, x] of [[z - 0.035, 1.12, FACE - 0.04], [z + 0.062, 0.82, FACE - 0.056]]) {
+  // two branching growths: a thick foot, one fork and a side arm, round at every end. [from dy, dz, to dy, dz]
+  const LIMBS = [[0, 0, 0.06, 0.002], [0.06, 0.002, 0.155, -0.03], [0.06, 0.002, 0.13, 0.038], [0.03, 0.001, 0.078, -0.058], [0.092, 0.018, 0.17, 0.012]]
+  for (const [bz, size, x] of [[z - 0.032, 1, FACE - 0.04], [z + 0.058, 0.72, FACE - 0.056]]) {
     const at = (dy, dz, dx) => [x + dx, low + 0.02 + dy * size, bz + dz * size]
     LIMBS.forEach(([y0, z0, y1, z1], i) => {
-      const thick = (i ? 0.0085 : 0.013) * size,
+      const [foot, tip] = [(i ? 0.015 : 0.017) * size, 0.013 * size],
         to = at(y1, z1, ((i % 3) - 1) * 0.008)
-      s.add('ceramic', tube([at(y0, z0, ((i % 2) - 0.5) * 0.004), at((y0 + y1) / 2 - 0.006, (z0 + z1) / 2 + (z1 - z0) * 0.2, 0), to], k => thick * (1 - 0.3 * k), {n: 5, steps: 4}), GROWTH)
-      if (i > 1) s.add('ceramic', ball(thick * 1.15, 0), {at: to, ...GROWTH})
+      s.add('ceramic', tube([at(y0, z0, 0), at((y0 + y1) / 2 - 0.006, (z0 + z1) / 2 + (z1 - z0) * 0.2, 0), to], k => foot + (tip - foot) * k, {n: 7, steps: 5}), GROWTH)
+      if (i) s.add('ceramic', ball(tip, 1), {at: to, ...GROWTH})
     })
   }
   for (const [dy, dz, r] of [[0.14, -0.05, 0.016], [0.17, -0.035, 0.008], [0.09, -0.065, 0.007], [0.19, 0.035, 0.006], [0.05, 0.07, 0.008]])
@@ -131,11 +131,10 @@ function ropes(s) {
   eye(s, 3.25, -1.4)
   rope(s, [[x, 3.41, -1.7], [x - 0.004, 2.98, -1.87], [x, 2.66, -1.95], [x - 0.012, 2.42, -1.985]])
   rope(s, [[x, 3.24, -1.4], [x - 0.004, 2.78, -1.63], [x - 0.008, 2.55, -1.84], [x - 0.012, 2.39, -1.985]])
-  whip(s, [x - 0.012, 2.39, -1.975], 'y', 0.034, 0.014, 3)
-  rope(s, [[x - 0.01, 2.39, -1.98], [x - 0.02, 2.33, -2.03], [x - 0.004, 2.27, -2.01]], 0.02)
-  // on down, once round the post, and a bound end lying on the boards
-  rope(s, [[x - 0.008, 2.39, -1.95], [x, 2.22, -1.94], [x - 0.004, 2.12, -1.99], [x + 0.02, 2.11, -2.07], [2.53, 2.11, -2.072], [2.705, 2.11, -2.065], [2.712, 2.11, -1.6], [2.712, 2.11, -0.7], [2.712, 2.11, -0.19], [2.53, 2.11, -0.172], [x - 0.004, 2.11, -0.19], [x, 2.115, -0.8], [x - 0.004, 2.13, -1.5], [x - 0.012, 2.14, -1.92], [x - 0.006, 2.06, -1.985], [x, 1.94, -1.99]], 0.019, 56)
-  whip(s, [x, 1.955, -1.99], 'y', 0.021, 0.0065, 4)
+  whip(s, [x - 0.012, 2.4, -1.985], 'y', 0.034, 0.014, 2)
+  // one straight tail, its end bound
+  rope(s, [[x - 0.012, 2.4, -1.99], [x - 0.008, 2.17, -2.008], [x, 1.95, -2.02]], 0.019, 8)
+  whip(s, [x, 1.965, -2.019], 'y', 0.021, 0.0065, 4)
   // the slack line below the porthole
   eye(s, 1.385, -1.9)
   eye(s, 1.45, -1.3)
@@ -170,7 +169,7 @@ function swimRing(s) {
 function float(s) {
   const c = [FACE - 0.098, 0.71, -1.69],
     R = 0.092
-  s.add('ceramic', ball(R, 3), {at: c, ...TEAL})
+  s.add('ceramic', ball(R, 3), {at: c, ...CURB})
   const at = (lat, lon, k = 1.045) => [c[0] + R * k * Math.cos(lat) * Math.sin(lon), c[1] + R * k * Math.sin(lat), c[2] + R * k * Math.cos(lat) * Math.cos(lon)]
   for (let i = 0; i < 6; i++)
     for (const way of [-1, 1])
