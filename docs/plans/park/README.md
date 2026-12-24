@@ -2,6 +2,8 @@
 
 **P0 · [Environment art and day/night lighting](environment-art.md)** — Read alongside the park brief before the next scene pass.
 
+**[Final low-poly pass · nine agent plans](final-models/README.md)** — which characters and objects still need a finished model, and who makes each.
+
 [Theme Park Visual Design · next pass](theme-park-visual-design.md)
 
 [Scene gallery](gallery.md) · [The sixth boat](show.md) · [3D model and tour](study/README.md) · [Review decisions](review.md) · [Orbit survey](orbit-survey.md) · [47 bay destinations](bays.tsv) · [All 204 stock items](products.tsv) · [Research replacements](research.md)

@@ -1,15 +1,18 @@
 // Bakes modelled characters into assets/figures.bin.mjs: a few thousand flat one-colour triangles each.
 //   node tools/bakes/figures.mjs            all of LIST
+//   node tools/bakes/figures.mjs brine vug  only these; the others stay as they are
 //   FIG_SRC=<folder>  where the LFS files have been fetched, laid out like the repository (default: the repository)
 // To add a figure, add a row to LIST, fetch its file (git lfs pull --include=<path>) and run this again.
+// A finished low-poly model takes over from the row's source: put it at art-source/final-models/<slug>.glb, one flat color a
+// triangle (material color or vertex color, emissive for glow). It keeps every triangle, up to the number in MOST.
 // Left out on looking: patchgrowl (reads as a cat), globule (reads as a person), scenery/fort (studded bricks, another maker's),
 // hatch (a dragon), spume (reads as a bear), groundkeep (chest marks read as letters).
 // A row: slug, name, source (.glb or a cast module#export), height in metres, triangles, and extras
 // { w: widest it may be, turn: quarter turns to bring its front to the south }.
-import {writeFileSync} from 'node:fs'
+import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {bakeFigures, saveFigures} from '../lib/bake-figures.mjs'
-import {PARK} from '../lib/paths.mjs'
+import {PARK, REPO} from '../lib/paths.mjs'
 
 const LAB = 'art-source/shelf-atlas/display-lab/',
   N = LAB + 'studies/neon/'
@@ -75,9 +78,25 @@ const LIST = [
   ['ollo', 'Ollo', 'art-source/ollo/ollo.glb', 1.5, G],
 ]
 
-const figures = await bakeFigures(LIST)
-if (figures.length < LIST.length)
-  throw Error(`${LIST.length - figures.length} sources are missing, so nothing was written. Fetch them with git lfs pull, or set FIG_SRC.`)
+// the most triangles a finished model may have, by the budget its row had for a thinned one
+const MOST = {[C]: 2400, [G]: 2600, 2400: 2800, [H]: 4000, 5000: 5000}
+const rows = LIST.map(row => {
+  const [slug, name, , height, budget, extras] = row,
+    done = `art-source/final-models/${slug}.glb`
+  return existsSync(resolve(REPO, done)) ? [slug, name, resolve(REPO, done), height, MOST[budget], {...extras, turn: 0, made: true}] : row
+})
+const only = process.argv.slice(2),
+  strange = only.filter(s => !LIST.some(([slug]) => slug === s))
+if (strange.length) throw Error(`not in LIST: ${strange.join(', ')}`)
+const chosen = only.length ? rows.filter(([slug]) => only.includes(slug)) : rows,
+  baked = await bakeFigures(chosen)
+if (baked.length < chosen.length)
+  throw Error(`${chosen.length - baked.length} sources are missing, so nothing was written. Fetch them with git lfs pull, or set FIG_SRC.`)
+// the figures not asked for keep the line they had
+const before = only.length
+  ? readFileSync(resolve(PARK, 'assets/figures.bin.mjs'), 'utf8').split('\n').filter(l => l.startsWith('{')).map(l => JSON.parse(l.replace(/,$/, '')))
+  : []
+const figures = LIST.map(([slug]) => [...baked, ...before].find(f => f.slug === slug))
 saveFigures('assets/figures.bin.mjs', 'FIGURES', 'tools/bakes/figures.mjs', figures)
 // floor sizes for the walking checks of the plan
 writeFileSync(

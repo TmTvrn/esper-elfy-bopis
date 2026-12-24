@@ -302,7 +302,7 @@ export async function bake([slug, name, path, height, budget, opt = {}], root) {
     return best?.c || [0.5, 0.5, 0.5, 0]
   }
 
-  // weld, thin, then split where one colour is not enough to tell the story
+  // weld, thin, then split where one colour is not enough to tell the story. A finished model (made) is taken as it is.
   const V = [],
     ids = new Map(),
     weld = p => {
@@ -313,7 +313,14 @@ export async function bake([slug, name, path, height, budget, opt = {}], root) {
       }
       return ids.get(k)
     }
-  let F = tris.map(t => t.p.map(weld)).filter(f => f[0] !== f[1] && f[1] !== f[2] && f[0] !== f[2])
+  const flat = f => f[0] === f[1] || f[1] === f[2] || f[0] === f[2],
+    see = x => [srgb(x[0]), srgb(x[1]), srgb(x[2])]
+  const asMade = () => {
+    const kept = tris.map(t => ({f: t.p.map(weld), c: t.col([1 / 3, 1 / 3, 1 / 3])})).filter(t => !flat(t.f))
+    if (kept.length > budget) throw Error(`${slug}: ${kept.length} triangles, and ${budget} is the most it may have`)
+    return new Set(kept.map(({f, c}) => ({f, col: see(c), glow: c[3] > 0})))
+  }
+  let F = opt.made ? [] : tris.map(t => t.p.map(weld)).filter(f => !flat(f))
   F = collapse(V, F, Math.round(budget * 0.62))
   const PTS = [
     [1 / 3, 1 / 3, 1 / 3],
@@ -337,8 +344,7 @@ export async function bake([slug, name, path, height, budget, opt = {}], root) {
           [0, 1, 2].map(k => w[0] * a[k] + w[1] * b[k] + w[2] * c[k]),
           u,
         ),
-      ),
-      see = x => [srgb(x[0]), srgb(x[1]), srgb(x[2])]
+      )
     const S = got.map(see),
       mean = [0, 1, 2].map(k => S.reduce((t, x) => t + x[k], 0) / S.length)
     const dist = x => (x[0] - mean[0]) ** 2 + (x[1] - mean[1]) ** 2 + (x[2] - mean[2]) ** 2
@@ -350,7 +356,7 @@ export async function bake([slug, name, path, height, budget, opt = {}], root) {
     return {f, col: S[best], glow: got.filter(x => x[3]).length > 5, err: spread * Math.sqrt(l / 2)}
   }
   const ek = (a, b) => (a < b ? a * 1e6 + b : b * 1e6 + a)
-  let faces = new Set(F.map(paint))
+  const faces = opt.made ? asMade() : new Set(F.map(paint))
   const at = new Map()
   const link = x => {
     for (let i = 0; i < 3; i++) {
@@ -364,7 +370,7 @@ export async function bake([slug, name, path, height, budget, opt = {}], root) {
     faces.delete(x)
   }
   faces.forEach(link)
-  while (faces.size < budget - 1) {
+  while (!opt.made && faces.size < budget - 1) {
     const want = [...faces].sort((a, b) => b.err - a.err).slice(0, Math.max(1, Math.min(80, (budget - faces.size) >> 2)))
     let did = 0
     for (const x of want) {
