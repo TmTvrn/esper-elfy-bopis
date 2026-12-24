@@ -20,12 +20,12 @@
 | 16 | GPT Image | 1672 × 941 | 1 | The foreground audience takes up more space on both sides. | Line up tiny shoes at the reading rug. Shelter a sleeping creature under an open book. |
 | 17 | GPT Image | 1672 × 941 | 1 | The enlarged FINDERS AND KEEPERS board occupies more of the center path. | Match the crystal colors to a curved tile strip. Use a velvet tuning fork display to explain the theme. |
 | 18 | GPT Image | 1672 × 941 | 1 | The volcano fills more of the view and tightens the passage by the tent. | Expose the crank-driven lift behind a window and place marshmallow forks beside the lava. |
-| 19 |  |  |  |  |  |
-| 20 |  |  |  |  |  |
-| 21 |  |  |  |  |  |
-| 22 |  |  |  |  |  |
-| 23 |  |  |  |  |  |
-| 24 |  |  |  |  |  |
-| 25 |  |  |  |  |  |
-| 26 |  |  |  |  |  |
-| 27 |  |  |  |  |  |
+| 19 | GPT Image | 1672 × 941 | 1 | Adds a readable Tumble Yard sign despite the no-text request. | Wrap the padded steps with a clear marble run and add small handprints to the climbing wall. |
+| 20 | GPT Image | 1672 × 941 | 1 | SALVAGE TRUCK ends in a malformed letter. LINK KIT repeats on the right. Some small map labels are garbled. | Place a tiny welding robot behind a transparent shield and repeat its face on the tool jar. |
+| 21 | GPT Image | 1672 × 941 | 1 | All five signs match. The bench and players narrow the aisle. | Connect cabinet colors to the overhead light trails and drape a ticket strip over the bench. |
+| 22 | GPT Image | 1672 × 941 | 1 | SKY GATE uses decorative small capitals. The wheel extends past the top edge. | Use a stained-glass wheel hub and chalk drawings beside the busker to frame the clear route. |
+| 23 | GPT Image | 1672 × 941 | 1 | The guest fills more of the right side. The second JEWELRY sign is partly cropped. | Hang rings on crystal branches and leave a loupe and setting tools beside the centerpiece. |
+| 24 | GPT Image | 1672 × 941 | 1 | The arch is tighter in frame. The game table sits closer to the entrance. | Build the arch from bent playing cards and pin a score sheet to one die with a dart. |
+| 25 | GPT Image | 1672 × 941 | 1 | All status words match. The foreground bench obscures part of the lowest row number. | Let a transformation diagram unroll down the shelf and tuck a sleeping operator inside the crane. |
+| 26 | GPT Image | 1672 × 941 | 1 | All three names match. The hanging beads are larger and the right speaker fills more of the view. | Put footprint pads around the crystal and repeat the waveform motif on the mixing desks. |
+| 27 | GPT Image | 1672 × 941 | 1 | The extra guests and driftwood reduce the open sand. No readable text. | Build a pictorial tide board and shelter a three-eyed crab under the driftwood. |
