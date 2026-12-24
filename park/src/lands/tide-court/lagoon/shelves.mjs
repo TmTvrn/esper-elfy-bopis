@@ -17,11 +17,7 @@ function board(s, x0, x1, top, z, deep, n, front = 1) {
     x = (x0 + x1) / 2,
     edge = z + (front * deep) / 2
   s.add('wood', block(w - 0.008, 0.03, deep, 0.008), {at: [x, top - 0.015, z], ...(n % 3 === 1 ? LOOK.woodDark : LOOK.wood)})
-  s.add('wood', block(w - 0.03, 0.046, 0.022, 0.008), {at: [x, top - 0.025, edge + front * 0.004], ...(n % 3 === 1 ? LOOK.wood : LOOK.woodPale)})
-  if (n % 2) return
-  const cx = x + (((n * 7) % 5) - 2) * 0.11 * w * 0.5
-  s.add('brass', block(0.13, 0.042, 0.006, 0.002), {at: [cx, top - 0.028, edge + front * 0.018], ...LOOK.brass})
-  s.add('vinyl', block(0.108, 0.028, 0.004, 0.001), {at: [cx, top - 0.028, edge + front * 0.022], ...LOOK.pale})
+  s.add('wood', block(w - 0.03, 0.062, 0.022, 0.008), {at: [x, top - 0.032, edge + front * 0.004], ...(n % 3 === 1 ? LOOK.wood : LOOK.woodPale)})
 }
 
 function wallCase(s) {
@@ -51,7 +47,7 @@ function wallCase(s) {
   const line = []
   for (let i = 0; i < 4; i++)
     for (let k = i ? 1 : 0; k <= 6; k++) line.push([ends[i] + ((ends[i + 1] - ends[i]) * k) / 6, 2.1 - 0.016 * Math.sin((k / 6) * PI)])
-  s.add('wood', slab([...line, ...line.map(([x, y]) => [x, y - 0.066]).reverse()], 0.6, 0.014), {at: [0, 0, -11.65], ...LOOK.woodPale})
+  s.add('wood', slab([...line, ...line.map(([x, y]) => [x, y - 0.095]).reverse()], 0.6, 0.014), {at: [0, 0, -11.65], ...LOOK.woodPale})
 }
 
 function island(s) {

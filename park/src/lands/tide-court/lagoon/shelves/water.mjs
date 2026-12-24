@@ -13,10 +13,11 @@ export function waterLight(s) {
         uniforms: {uTime: time},
         vertexShader: 'varying vec2 vAt;void main(){vec4 w=modelMatrix*vec4(position,1.);vAt=position.xy;gl_Position=projectionMatrix*viewMatrix*w;}',
         fragmentShader: `varying vec2 vAt;uniform float uTime;${NOISE}
+          float soft(vec2 u,float t){vec2 i=floor(u),f=fract(u);float a=9.,b=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),o=.5+.42*sin(t+6.2831*vec2(h31(vec3(i+g,1.)),h31(vec3(i+g,2.))));float d=length(g+o-f);if(d<a){b=a;a=d;}else b=min(b,d);}return 1.-smoothstep(0.,.32,b-a);}
           void main(){
-            vec2 bend=vec2(n3(vec3(vAt*2.3,uTime*.2)),n3(vec3(vAt*2.3+7.,uTime*.2)))-.5,u=vAt*vec2(2.1,1.7)+bend*.9;
-            float lines=net(u,uTime*.5)+.55*net(u*1.63+4.2,uTime*.4+2.)+.35*smoothstep(.45,.8,n3(vec3(u*1.3,uTime*.2))),patchy=.35+.9*smoothstep(.3,.75,n3(vec3(vAt*.9,3.)));
-            gl_FragColor=vec4(vec3(.36,.86,.82)*lines*patchy*.24,1.);
+            vec2 bend=vec2(n3(vec3(vAt*2.3,uTime*.2)),n3(vec3(vAt*2.3+7.,uTime*.2)))-.5,u=vAt*vec2(1.05,1.25)+bend*1.1;
+            float a=soft(u,uTime*.5),b=soft(u*1.5+4.2,uTime*.4+2.),lines=a*a*.75+b*b*.45+1.6*a*b,patchy=.15+1.1*smoothstep(.35,.75,n3(vec3(vAt*.8,3.)));
+            gl_FragColor=vec4(vec3(.36,.86,.82)*lines*patchy*.3,1.);
           }`,
       }),
     )

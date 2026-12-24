@@ -137,10 +137,10 @@ export const RECIPES = {
   },
   // A wet eye: clean, clear, with a window in it. Use one material for the white, the iris and the pupil, each with its own `a`.
   eye: {
-    a: '#fbf6ea', b: '#c9b8c0', c: '#ffffff', k: [0, 0, 0, 0], rough: 0.08, wear: 0, coat: 1,
+    a: '#fbf6ea', b: '#c9b8c0', c: '#ffffff', k: [0, 0, 0, 0], rough: 0.08, wear: 0, coat: 0.25,
     high: 'return 0.;',
     paint: `col=mix(uA,uB,smoothstep(.35,.95,(1.-open)*.5+nook*.3)*.4);vec3 back=reflect(normalize(vP-cameraPosition),n);
-      glow=uC*.8*smoothstep(.93,.95,dot(back,normalize(vec3(-.45,.62,.64))));`,
+      glow=uC*.8*smoothstep(.98,.988,dot(back,normalize(vec3(-.45,.62,.64))));`,
   },
   // Leaves: a rib and veins when the shape has uv (x across from -1 to 1, y along), waxy on top, light coming through.
   leaf: {

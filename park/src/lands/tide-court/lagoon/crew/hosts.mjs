@@ -50,16 +50,16 @@ const cap = (r, open, n = 16) => {
 const band = (r, open, to, n = 16) => turned([open, (open + to) / 2, to].map(a => [r * Math.sin(a), r * Math.cos(a)]), n).rotateX(Math.PI / 2)
 
 /** One eye in head space: ball, iris, pupil and the rim of skin. gaze is in head space. */
-export function eye(b, part, M, c, r, gaze, {iris, edge, irisAngle, pupilAngle, tone, thick = 0.14, wide = 0.985}) {
+export function eye(b, part, M, c, r, gaze, {iris, edge, irisAngle, pupilAngle, tone, thick = 0.14, wide = 0.985, back = 0.2}) {
   const at = V(c),
     put = (kind, geo, color, m) => b.add(part, kind, geo, color, {matrix: M.clone().multiply(m)})
   const look = facing(at, V(gaze).normalize())
-  put('eye', new T.IcosahedronGeometry(r, 3), '#fbf6ea', new T.Matrix4().setPosition(at))
+  put('eye', new T.IcosahedronGeometry(r, 3), '#d8d0c4', new T.Matrix4().setPosition(at))
   put('eye', band(r * 1.02, irisAngle, irisAngle * 0.8), edge, look)
   put('eye', cap(r * 1.02, irisAngle * 0.8), iris, look)
   put('eye', cap(r * 1.045, pupilAngle), '#150f22', look)
   // the rim of skin the ball sits in
-  put('skin', new T.TorusGeometry(r * wide, r * thick, 6, 22), tone, new T.Matrix4().setPosition(at.clone().add(V(0, 0, -r * 0.2))))
+  put('skin', new T.TorusGeometry(r * wide, r * thick, 6, 22), tone, new T.Matrix4().setPosition(at.clone().add(V(0, 0, -r * back))))
 }
 /** The upper lid of one eye, its edge resting `rest` radians above the middle: a deep cap tipped back, so that it can roll shut without a gap. */
 export function lid(b, part, M, c, r, rest, tone, tilt = 0) {
@@ -186,7 +186,7 @@ export function skirt(b, rows, yaw, green, wet) {
   return high
 }
 /** A short sleeve that flares from the shoulder, with a cuff rolled twice. */
-export function sleeve(b, part, shoulder, elbow, shirt, {till = 0.7} = {}) {
+export function sleeve(b, part, shoulder, elbow, shirt, {till = 0.82} = {}) {
   const S = V(shoulder),
     E = V(elbow),
     axis = E.clone().sub(S).normalize(),
@@ -194,8 +194,8 @@ export function sleeve(b, part, shoulder, elbow, shirt, {till = 0.7} = {}) {
     end = S.clone().lerp(E, till),
     row = (p, r) => ({p: p.toArray(), rx: r, rz: r}),
     on = d => end.clone().addScaledVector(axis, d)
-  b.add(part, 'cloth', loft([row(S.clone().lerp(E, -0.14), 0.05), row(S.clone(), 0.068), row(S.clone().lerp(end, 0.55), 0.074), row(on(-0.035), 0.088)], {n: 10, side}), shirt)
-  for (const d of [-0.045, -0.019]) b.add(part, 'cloth', loft([row(on(d), 0.082), row(on(d + 0.005), 0.101), row(on(d + 0.021), 0.099), row(on(d + 0.025), 0.078)], {n: 10, side}), '#e6d3ac')
+  b.add(part, 'cloth', loft([row(S.clone().lerp(E, -0.14), 0.05), row(S.clone(), 0.068), row(S.clone().lerp(end, 0.55), 0.074), row(on(-0.035), 0.077)], {n: 10, side}), shirt)
+  for (const d of [-0.045, -0.019]) b.add(part, 'cloth', loft([row(on(d), 0.072), row(on(d + 0.005), 0.09), row(on(d + 0.021), 0.088), row(on(d + 0.025), 0.068)], {n: 10, side}), '#cdb284')
 }
 
 /** Creases in the shirt: three under each arm, two at the waist. */

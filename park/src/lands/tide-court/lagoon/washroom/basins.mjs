@@ -213,8 +213,8 @@ function mat(s) {
 
 /** The toilet stalls are the old ones; only the wall a guest sees gets the blue boards, a rail on top and a damp foot. */
 function stallWall(s) {
-  for (let i = 0; i < 18; i++) s.add('paintedWood', block(0.03, 1.92, 0.127, 0.007), {at: [4.782 - (i % 3) * 0.003, 0.99, -4.587 + i * 0.133], ...BLUE})
-  s.add('wood', block(0.07, 0.08, 2.42, 0.016), {at: [4.775, 1.99, -3.455], ...PALE})
+  for (let i = 0; i < 18; i++) s.add('paintedWood', block(0.03, 2.24, 0.127, 0.007), {at: [4.782 - (i % 3) * 0.003, 1.15, -4.587 + i * 0.133], ...BLUE})
+  s.add('wood', block(0.12, 0.08, 2.46, 0.016), {at: [4.775, 2.31, -3.455], ...PALE})
   s.add('moss', block(0.06, 0.1, 2.42, 0.016), {at: [4.775, 0.05, -3.455], ...FOOT})
 }
 

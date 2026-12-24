@@ -93,19 +93,29 @@ function float(s, x, y, glass) {
   s.add('brass', turned([[0.07, 0], [0.06, 0.015], [0.03, 0.025], [0, 0.027]], 10), {at: [x, top + 0.07, -11.55], turn: [PI / 2, 0, 0], ...LOOK.brass})
 }
 
-/** A hollow arm from a to b by way of m, ending in a flared cup with a little light in it. */
-function arm(s, a, m, b, r) {
-  s.add('vinyl', tube([a, m, b], t => r * (1.4 - 0.55 * t), {n: 7, steps: 7}), ARM)
-  const dir = V(b).sub(V(m)).normalize(),
-    q = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), dir),
-    k = r / 0.04,
-    cup = (profile, material, look) => {
-      const g = turned(profile.map(([u, v]) => [u * k, v * k]), 9)
-      g.applyQuaternion(q)
-      s.add(material, g, {at: b, ...look})
+/** One stalk of tide fern: a ribbon that twists once on its way from a over m to b and ends in a glass bead. */
+function stalk(s, a, m, b, wide) {
+  const path = new T.CatmullRomCurve3([V(a), V(m), V(b)]),
+    N = 10,
+    rows = []
+  for (let i = 0; i <= N; i++) {
+    const t = i / N,
+      p = path.getPoint(t),
+      up = path.getTangent(t),
+      side = V(1, 0, 0).applyAxisAngle(V(0, 1, 0), 0.35 + t * PI),
+      flat = side.clone().cross(up).normalize(),
+      w = wide * (0.75 + 0.9 * Math.sin(PI * Math.min(1, t * 0.8 + 0.12))) * (1 - 0.5 * t),
+      thick = 0.028
+    rows.push([[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([u, v]) => p.clone().addScaledVector(side, u * w).addScaledVector(flat, v * thick)))
+  }
+  const pos = []
+  for (let i = 0; i < N; i++)
+    for (let k = 0; k < 4; k++) {
+      const n = (k + 1) % 4
+      for (const q of [rows[i][k], rows[i + 1][n], rows[i][n], rows[i][k], rows[i + 1][k], rows[i + 1][n]]) pos.push(q.x, q.y, q.z)
     }
-  cup([[0.03, -0.025], [0.052, 0.012], [0.074, 0.058], [0.068, 0.075], [0.052, 0.068], [0.034, 0.022], [0, 0.016]], 'vinyl', ARM)
-  cup([[0.037, 0.028], [0, 0.036]], 'lamp', GLOW)
+  s.add('vinyl', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...ARM})
+  s.add('lamp', ball(wide * 0.7, 2), {at: [b[0], b[1] + wide * 0.55, b[2]], smooth: 60, ...GLOW})
 }
 
 /** A squat jar of bath salts with a knobbed lid. */
@@ -122,29 +132,9 @@ function pots(s) {
   }
   pot(-3.8, Z - 0.03, [[0, ROOF], [0.2, ROOF], [0.23, 2.125], [0.21, 2.14], [0.29, 2.18], [0.305, 2.24], [0.285, 2.252], [0.305, 2.265], [0.27, 2.34], [0.3, 2.365], [0.285, 2.39], [0.23, 2.39], [0.21, 2.36], [0, 2.36]], TEAL)
   pot(3.25, Z - 0.02, [[0, ROOF], [0.25, ROOF], [0.29, 2.135], [0.26, 2.165], [0.37, 2.23], [0.415, 2.33], [0.39, 2.35], [0.415, 2.375], [0.4, 2.47], [0.33, 2.54], [0.365, 2.57], [0.35, 2.6], [0.29, 2.6], [0.27, 2.565], [0, 2.565]], LOOK.field)
-  // left: seven mouths
-  let x = -3.8,
-    z = Z - 0.03
-  const L = (dx, y, dz = 0) => [x + dx, y, z + dz]
-  arm(s, L(0, 2.33), L(0.03, 2.75), L(0, 3.18), 0.055)
-  arm(s, L(-0.02, 2.45), L(-0.2, 2.62, 0.05), L(-0.34, 2.82, 0.07), 0.042)
-  arm(s, L(0.02, 2.5), L(0.2, 2.66, 0.04), L(0.33, 2.9, 0.05), 0.042)
-  arm(s, L(0, 2.7), L(-0.16, 2.9, -0.04), L(-0.24, 3.12, -0.05), 0.037)
-  arm(s, L(0.02, 2.8), L(0.17, 2.95), L(0.21, 3.14, 0.02), 0.035)
-  arm(s, L(-0.03, 2.36), L(-0.15, 2.45, 0.1), L(-0.2, 2.54, 0.14), 0.033)
-  arm(s, L(0.03, 2.36), L(0.12, 2.48, 0.09), L(0.13, 2.62, 0.12), 0.032)
-  // right: nine mouths
-  x = 3.25
-  z = Z - 0.02
-  arm(s, L(0, 2.52), L(-0.04, 3.05), L(0.02, 3.54), 0.072)
-  arm(s, L(-0.03, 2.65), L(-0.27, 2.82, 0.06), L(-0.47, 3.04, 0.08), 0.054)
-  arm(s, L(0.03, 2.7), L(0.28, 2.86, 0.05), L(0.46, 3.1, 0.07), 0.054)
-  arm(s, L(-0.02, 2.95), L(-0.22, 3.13, -0.05), L(-0.36, 3.38, -0.06), 0.048)
-  arm(s, L(0, 3.05), L(0.2, 3.22, -0.03), L(0.32, 3.45, -0.03), 0.047)
-  arm(s, L(0, 3.2), L(-0.11, 3.36, 0.06), L(-0.15, 3.55, 0.1), 0.038)
-  arm(s, L(-0.05, 2.54), L(-0.23, 2.64, 0.1), L(-0.35, 2.72, 0.13), 0.042)
-  arm(s, L(0.05, 2.54), L(0.21, 2.66, 0.1), L(0.32, 2.77, 0.14), 0.04)
-  arm(s, L(0.01, 2.86), L(0.06, 2.98, 0.14), L(0.1, 3.08, 0.2), 0.042)
+  const fern = (x, z, list) => list.forEach(([foot, y, mx, my, tx, ty, w, dz = 0]) => stalk(s, [x + foot, y, z], [x + mx, my, z + dz], [x + tx, ty, z + dz * 1.4], w))
+  fern(-3.8, Z - 0.03, [[0, 2.33, 0.05, 2.75, -0.02, 3.17, 0.1], [-0.08, 2.33, -0.27, 2.6, -0.33, 2.94, 0.085, 0.05], [0.08, 2.33, 0.28, 2.62, 0.33, 3.0, 0.085, 0.05], [-0.04, 2.33, -0.13, 2.5, -0.2, 2.68, 0.07, 0.12]])
+  fern(3.25, Z - 0.02, [[0, 2.55, -0.06, 3.02, 0.02, 3.52, 0.125], [-0.1, 2.55, -0.37, 2.86, -0.47, 3.24, 0.105, 0.05], [0.1, 2.55, 0.35, 2.9, 0.46, 3.32, 0.105, 0.05], [-0.06, 2.55, -0.18, 2.78, -0.28, 2.98, 0.085, 0.13], [0.06, 2.55, 0.2, 2.74, 0.27, 2.92, 0.085, 0.13]])
 }
 
 // middle and radius of each hoop of the chain, left to right

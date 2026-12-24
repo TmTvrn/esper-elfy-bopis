@@ -1,6 +1,6 @@
 // The end of the towel shelf: blue boards with a lit porthole, the arched cap, and on top the net with its glass floats.
 import {T, V, block, hull, turned, slab, tube, rope, ring, ball} from '../../../../style/pbr/kit.mjs'
-import {BLUE, TEAL, DECK, PALE, DARK, FOOT, FLOAT, DEEP, AMBER, PORT, PANE, CORD, SOAP, GOLD, CREAM, WAVE, PLUM, across, drape, ribbon, border, stud, TAU, PI} from './common.mjs'
+import {BLUE, TEAL, DECK, PALE, DARK, FOOT, FLOAT, DEEP, AMBER, PORT, CORD, SOAP, GOLD, CREAM, WAVE, PLUM, across, drape, ribbon, border, stud, TAU, PI} from './common.mjs'
 
 const Z0 = -3.52,
   Z1 = -5.48
@@ -37,10 +37,12 @@ function carcass(s) {
   s.add('paintedWood', block(0.5, 0.085, 0.04, 0.008), {at: [2.25, 1.752, Z0 + 0.004], ...TEAL})
   // the plinth: old wood all around with moss creeping up it, held by brass
   for (const [w2, d, x, z] of [[0.66, 0.06, 2.25, Z0 + 0.01], [0.66, 0.06, 2.25, Z1 - 0.01], [0.06, 1.96, 1.95, -4.5], [0.06, 1.96, 2.55, -4.5]]) {
-    s.add('moss', block(w2, 0.085, d, 0.016), {at: [x, 0.0425, z], ...FOOT})
+    s.add('wood', block(w2, 0.1, d, 0.016), {at: [x, 0.05, z], ...PALE})
+    s.add('moss', block(w2 + 0.012, 0.03, d + 0.012, 0.01), {at: [x, 0.015, z], ...FOOT})
   }
   // the back of the front bay: packs begin behind it
-  s.add('paintedWood', block(0.54, 1.72, 0.02, 0.004), {at: [2.25, 0.92, -3.855], ...DARK})
+  s.add('paintedWood', block(0.6, 1.72, 0.02, 0.004), {at: [2.26, 0.92, -3.855], ...DARK})
+  s.add('paintedWood', block(0.02, 1.64, 0.34, 0.004), {at: [2.548, 0.91, -3.7], ...DARK})
   for (const [x, z] of [[1.95, Z0 + 0.04], [2.55, Z0 + 0.04], [2.05, Z0 + 0.04], [2.45, Z0 + 0.04]]) s.add('brass', stud(0.012), {at: [x, 0.045, z], turn: [PI / 2, 0, 0], ...GOLD})
   for (const z of zs(Z0 - 0.06, Z1 + 0.06, 6)) s.add('brass', stud(0.012), {at: [1.92, 0.045, z], turn: [0, 0, PI / 2], ...GOLD})
 
@@ -55,12 +57,11 @@ function porthole(s) {
     face = [PI / 2, -PI / 2, 0],
     at = (a, r, x = 0) => [c[0] - x, c[1] + r * Math.sin(a), c[2] + r * Math.cos(a)]
   s.add('brass', turned([[0.305, 0], [0.305, 0.03], [0.285, 0.056], [0.224, 0.066], [0.2, 0.05], [0.192, 0.006]], 20), {at: c, turn: face, ...GOLD})
-  s.add('lamp', new T.CircleGeometry(0.197, 20), {at: [1.944, c[1], c[2]], turn: [0, -PI / 2, 0], ...PORT})
+  s.add('ceramic', new T.CircleGeometry(0.197, 20), {at: [1.944, c[1], c[2]], turn: [0, -PI / 2, 0], ...PORT})
   for (let i = 0; i < 8; i++) {
     const a = ((i + 0.5) / 8) * TAU
     s.add('brass', stud(0.019, 0.02), {at: at(a, 0.276, 0.05), turn: [0, 0, PI / 2], ...GOLD})
   }
-  s.add('glass', turned([[0.2, 0], [0.17, 0.028], [0.1, 0.046], [0, 0.052]], 20), {at: [1.943, c[1], c[2]], turn: [0, 0, PI / 2], ...PANE})
   // two hinge knuckles on one side, the latch dog on the other
   for (const dy of [-0.07, 0.07]) s.add('brass', turned([[0, -0.028], [0.022, -0.024], [0.022, 0.024], [0, 0.028]], 8), {at: [1.912, c[1] + dy, c[2] - 0.312], ...GOLD})
   s.add('brass', block(0.03, 0.04, 0.085, 0.008), {at: [1.915, c[1], c[2] + 0.315], ...GOLD})
@@ -245,7 +246,7 @@ function crown(s) {
   s.add('rope', rope(TR, [2.75, 2.82, -3.64], 0, 0.012), {...CORD})
   // the net gathers into one thick rope that ends in a big knot on the near left corner of the cap
   const knot = [2.02, 1.95, -3.56]
-  s.add('rope', rope(knot, TR, 0.035, 0.035), {...CORD})
+  s.add('rope', rope(knot, TR, 0.035, 0.024), {...CORD})
   for (const [dy, turn] of [[0, [PI / 2, 0, 0]], [0.012, [0.2, 0.5, 0]], [0.014, [0.1, -1, 0.3]]]) s.add('rope', ring(0.045, 0.026, {n: 10, m: 5}), {at: [knot[0], knot[1] + dy, knot[2]], turn, ...CORD})
   s.add('rope', rope(knot, [1.9, 1.7, -3.55], -0.02, 0.016), {...CORD})
   s.add('rope', ball(0.034, 0), {at: [1.9, 1.69, -3.55], ...CORD})

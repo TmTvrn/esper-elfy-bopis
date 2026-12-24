@@ -14,7 +14,7 @@ const LOOKS = {
   metal: ['brass', {rough: 0.31, wear: 0.45}, 45],
   eye: ['eye', {a: '#ffffff', b: '#ece6ee', c: '#ffffff'}, 50],
 }
-const SHIRT = '#d8c29a',
+const SHIRT = '#b99c70',
   SHIRT_DARK = '#b29872',
   GREEN = '#1d5456',
   WET = '#0f3038',
@@ -53,8 +53,8 @@ function skull(radius) {
 const egg = (x, y, z, a, b, c) => 1 / Math.hypot(x / a, y / b, z / c)
 
 function keeper(b) {
-  const tone = skinTone('#86a2c0', '#6884a4'),
-    face = skinTone('#8daac8', '#708cab'),
+  const tone = skinTone('#6c8cb4', '#4f6e98'),
+    face = skinTone('#7093bc', '#5577a2'),
     yaw = 0.7
   b.zoom = 4.25 / 4.6
   // trunk: pelvis to the top of the shoulders, leaning toward the table
@@ -112,12 +112,15 @@ function keeper(b) {
       0.016,
       {nu: 10, nv: 44, wave: (u, v) => 0.01 * Math.sin(u * 11) * v},
     ),
-    (x, y) => {
-      const d = y - 0.455 - 0.016 * Math.sin(x * 95)
-      return col(Math.abs(d) < 0.017 || Math.abs(d + 0.04) < 0.007 ? '#3f6ea8' : '#d8c3a0')
-    },
+    '#c4ad86',
     {raw: true},
   )
+  // its border: one wave between two lines, as bands of their own so the edges stay clean
+  const across = V(0.954, 0, 0.3)
+  for (const [y, wide, wave] of [[0.485, 0.008, 0], [0.45, 0.015, 0.012], [0.415, 0.008, 0]]) {
+    const line = Array.from({length: 17}, (_, i) => hang(y + wave * Math.sin((i / 16) * 3 * TAU), 0.036).addScaledVector(across, (i / 16 - 0.5) * 0.15))
+    b.add(null, 'cloth', ribbon(line, line.map(() => n), wide, 0.004, {nu: 1, nv: 24}), '#3f6ea8', {raw: true})
+  }
   // the loop of belt it hangs from
   b.add(null, 'cloth', ribbon([b.near(surf(0.69, -0.75, 0.045)), hang(0.775, -0.03)], [normal(0.69, -0.75), V(0, 1, 0.3)], 0.07, 0.012, {nu: 2, nv: 6}), LEATHER, {raw: true})
   // pouch at the hip, with a Plip riding in it
@@ -150,7 +153,7 @@ function keeper(b) {
   b.add('kHead', 'skin', head.geometry, face, {matrix: M})
   // wide-set eyes, looking past the guest toward the Plip
   const inv = M.clone().invert()
-  const R = 0.082,
+  const R = 0.072,
     eyes = [-1, 1].map(e => {
       const x = e * 0.082,
         y = 0.038
@@ -161,7 +164,7 @@ function keeper(b) {
     c.z = zz
     const to = V(0.93, 1.3, -5.3).applyMatrix4(inv).sub(c).normalize(),
       gaze = V(0, 0, 1).addScaledVector(to, 0.38).normalize()
-    eye(b, 'kHead', M, c.toArray(), R, gaze.toArray(), {iris: '#d0953a', edge: '#7a4a1c', irisAngle: 0.62, pupilAngle: 0.4, thick: 0.2, tone: '#34495e'})
+    eye(b, 'kHead', M, c.toArray(), R, gaze.toArray(), {iris: '#d0953a', edge: '#7a4a1c', irisAngle: 0.62, pupilAngle: 0.46, thick: 0.17, wide: 1.0, back: -0.1, tone: '#141f38'})
   }
   b.part('kLids', V(0, 0.038, zz).applyMatrix4(M).toArray(), 'kHead')
   eyes.forEach((c, i) => lid(b, 'kLids', M, c.toArray(), R, 1.2, '#7491b2', i ? -0.07 : 0.07))
@@ -182,8 +185,8 @@ function keeper(b) {
 
   // --- arms: both hands lie on the rim of the table (its left edge is x -1.30, its back z -4.16, its top y 0.83)
   const arms = [
-    ['kArmR', [-1.655, 1.14, -4.49], b.far([-1.7, 1.02, -3.92]), b.far([-1.32, 0.864, -3.625]), [0.97, -0.02, 0.1]],
-    ['kArmL', [-1.41, 1.135, -4.7], b.far([-1.08, 1.035, -4.37]), b.far([-0.975, 0.864, -4.165]), [0.45, -0.02, 0.9]],
+    ['kArmR', [-1.655, 1.14, -4.49], b.far([-1.62, 1.0, -3.9]), b.far([-1.31, 0.864, -3.78]), [0.97, -0.02, 0.1]],
+    ['kArmL', [-1.41, 1.135, -4.7], b.far([-1.08, 1.035, -4.37]), b.far([-0.975, 0.864, -4.165]), [0.95, -0.02, 0.3]],
   ]
   for (const [name, s, e, w, along] of arms) {
     b.part(name, s)
@@ -286,7 +289,7 @@ function partner(b) {
     c.z = zz
     const to = V(-1.33, 1.42, -4.45).applyMatrix4(inv).sub(c).normalize(),
       gaze = V(0, -0.03, 1).addScaledVector(to, 0.25).normalize()
-    eye(b, 'hHead', M, c.toArray(), R, gaze.toArray(), {iris: '#d9700f', edge: '#6e2205', irisAngle: 1.2, pupilAngle: 0.5, thick: 0.13, wide: 1.075, tone: '#1c566c'})
+    eye(b, 'hHead', M, c.toArray(), R, gaze.toArray(), {iris: '#e88a08', edge: '#4a1604', irisAngle: 1.4, pupilAngle: 0.55, thick: 0.13, wide: 1.075, tone: '#0f3346'})
   }
   b.part('hLids', V(0, 0.045, zz).applyMatrix4(M).toArray(), 'hHead')
   eyes.forEach((c, i) => lid(b, 'hLids', M, c.toArray(), R, 1.15, '#1d5a70', i ? -0.02 : 0.12))
