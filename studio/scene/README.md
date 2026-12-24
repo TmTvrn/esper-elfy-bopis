@@ -59,11 +59,13 @@ export function build() {
 
 **The frame.** Meters. 0 is on the floor under the camera, x runs right, y up, **away from you is −z**. The camera stands at `[0, 1.57, 0]`. It is the camera of the picture, so what you put in the right place also lands on the right pixel.
 
-**Where is that?** Points of the picture count from the left and from the top, 0 to 1. This prints what stands there today and its place in meters:
+**Where is that?** Spots of the picture count from the left and from the top, 0 to 1. The first form gives the point behind a spot at a depth z you choose, the second the spot where a point of the room lands:
 
 ```bash
-node studio/scene/at.mjs .5,.3 .62,.4
+node studio/scene/at.mjs .5,.3@-4.2 0.2,0.85,-3.2
 ```
+
+A spot without `@` prints what stands there **today**. The old room is not where the picture has it, so do not copy those numbers. Your reviewer has posted measured places on your issue. Start from those.
 
 **Work from large to small.** First rough boxes for the whole piece until their outlines lie on the picture. If the boxes miss, nothing after them will fit. Then the real shapes with cut edges. Then materials. Then the small things that tell a story.
 

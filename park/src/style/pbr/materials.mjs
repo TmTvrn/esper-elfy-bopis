@@ -56,7 +56,7 @@ export function mat(name, o = {}) {
     uScale: {value: 1 / (o.scale ?? 1)},
   }
   m.userData.uniforms = own
-  if (name === 'resin') m.defines = {...m.defines, PARK_GLOSS: ''} // the lens mirrors the room in it
+  if (name === 'resin') m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
   if (o.stuck) m.defines = {...m.defines, STUCK: ''}
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, own, room)
@@ -123,10 +123,23 @@ export function mat(name, o = {}) {
           '#include <lights_fragment_begin>',
           `#include <lights_fragment_begin>
           {IncidentLight lit;lit.visible=true;vec3 nw=normalize(vN);float open=gOpen.r;
+          #ifdef STREAKS
+          // On a wet floor a lamp is no round spot but a tall broken streak: small ripples tip its mirror picture toward you, hardly ever sideways.
+          vec3 coat0=clearcoatSpecularDirect;float rough0=material.roughness;material.roughness=max(rough0,.5);
+          vec3 eye=vP-cameraPosition;float run=length(eye.xz);vec2 to=eye.xz/run;
+          vec2 wave=vec2(n3(vec3(vP.xz*vec2(9.,30.),1.+uTime*.2)),n3(vec3(vP.xz*vec2(16.,55.),7.+uTime*.3)))-.5;
+          for(int i=0;i<${LAMPS};i++){vec3 d=vec3(uLampAt[i].x,2.*vP.y-uLampAt[i].y,uLampAt[i].z)-cameraPosition;float far=length(d.xz),side=(d.x*to.y-d.z*to.x)/far,down=-d.y/far+eye.y/run;
+            if(dot(d.xz,to)<=0.)continue;
+            float wide=.007+uLampAt[i].w/far*.5,k=exp(-pow((side+wave.x*.030+wave.y*.022)/wide,2.))*exp(-pow(abs(down+.03)/.2,3.))*(.06+smoothstep(-.12,.3,wave.y+wave.x*.7));
+            reflectedLight.directSpecular+=uLampC[i]*k*4.*gC*mix(.5,1.,open)/(1.+.10*far*far);}
+          #endif
           for(int i=0;i<${LAMPS};i++){vec3 d=uLampAt[i].xyz-vP;float l=length(d);if(l>5.5||uLampC[i].r+uLampC[i].g+uLampC[i].b<.001)continue;
             float fall=1./(l*l+uLampAt[i].w*uLampAt[i].w+.02);fall*=pow(max(0.,1.-pow(l/5.5,4.)),2.);
             lit.color=uLampC[i]*fall*mix(open,1.,.25);lit.direction=normalize((viewMatrix*vec4(d/l,0.)).xyz);
             RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
+          #ifdef STREAKS
+          clearcoatSpecularDirect=coat0;material.roughness=rough0;
+          #endif
           {vec3 e=normalize(vP-cameraPosition),m=reflect(e,normalize(normal*mat3(viewMatrix))),at=uDome.xyz;
             if(m.y>.02){vec3 h=vP+m*((uDome.y-vP.y)/m.y)-uDome.xyz;h.y=0.;at+=h*min(1.,uDome.w/max(length(h),1e-3))*(1.-gR);}
             vec3 d=at-vP;float l=length(d),down=clamp(d.y/l,0.,1.);

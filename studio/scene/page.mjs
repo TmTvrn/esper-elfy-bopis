@@ -14,7 +14,7 @@ const name = location.pathname.split('/').pop(),
   here = import.meta.url,
   base = here.slice(0, here.lastIndexOf('/') + 1) + name + '/',
   q = new URLSearchParams(location.search),
-  {REGIONS} = await import(/* @vite-ignore */ base + 'regions.mjs'),
+  {REGIONS, GUESTS} = await import(/* @vite-ignore */ base + 'regions.mjs'),
   json = f => fetch(base + f).then(r => r.json())
 const picture = src =>
   new Promise((done, no) => {
@@ -45,7 +45,7 @@ async function oldRoom(gone) {
       return x
     }),
   )
-  const rules = gone.flatMap(g => REGIONS[g].replaces),
+  const rules = [GUESTS, ...gone.flatMap(g => REGIONS[g].replaces)],
     k = head.size / 32767
   const hidden = (x, y, z, say) =>
     rules.some(({box: b, only, not}) => (!b || (x > b[0] && y > b[1] && z > b[2] && x < b[3] && y < b[4] && z < b[5])) && (!only || only.test(say)) && !not?.test(say))
@@ -130,6 +130,7 @@ const lens = makeLens(renderer),
 setSky(day, {sun, sky, world})
 mood({day, cut: false, plain: false, sun, lens})
 sun.intensity = 0 // under a roof
+lens.look.wear.value.set(0, 0) // the materials of the finished pieces do their own edges
 lagoon.userData.tick(0)
 lightLagoon(renderer, world, lagoon, old.children.filter(m => !m.material.transparent))
 const draw = () => lens.draw(() => renderer.render(world, cam), cam)
@@ -331,6 +332,17 @@ window.at = (u, v) => {
   r.setFromCamera(new T.Vector2(2 * u - 1, 1 - 2 * v), cam)
   const h = r.intersectObjects([old, lagoon], true).find(x => !x.object.material.transparent)
   return h && [h.object.name, ...h.point.sub(new T.Vector3(...ORIGIN)).toArray().map(x => +x.toFixed(2))]
+}
+/** The spot of the picture where a point of the room lands. */
+window.spot = p => {
+  const v = new T.Vector3(...p).add(new T.Vector3(...ORIGIN)).project(cam)
+  return [+(v.x / 2 + 0.5).toFixed(3), +(0.5 - v.y / 2).toFixed(3)]
+}
+/** The point of the room behind a spot of the picture, at depth z. */
+window.deep = (u, v, z) => {
+  const o = new T.Vector3(...ORIGIN),
+    d = new T.Vector3(2 * u - 1, 1 - 2 * v, 0.5).unproject(cam).sub(cam.position)
+  return cam.position.clone().sub(o).addScaledVector(d, (z - cam.position.z + o.z) / d.z).toArray().map(x => +x.toFixed(2))
 }
 if (save) window.sheet = piece === 'materials' ? await materials() : await sheet()
 else {

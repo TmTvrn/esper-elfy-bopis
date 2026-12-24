@@ -42,12 +42,12 @@ export const RECIPES = {
   },
   // Cast brass: bright where hands touch it, brown in the hollows, a breath of green where water stood.
   brass: {
-    a: '#e0a040', b: '#5e381a', c: '#3f8f80', k: [0, 0, 0, 0], rough: 0.3, wear: 0.5, coat: 0, metal: 1,
+    a: '#f29a4c', b: '#6b3517', c: '#4f9a86', k: [0, 0, 0, 0], rough: 0.3, wear: 0.5, coat: 0, metal: 1,
     high: 'return (fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012;',
     paint: `float old=smoothstep(.28,.85,(1.-open)*.75+nook*.55+fbm(p*7.)*.55-.12);
-      col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.32+.04,rim*.8);
+      col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.25+.03,rim*.8);metal=.88;
       float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
-      metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;`,
+      metal=.88-.7*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;`,
   },
   // Brushed or turned steel, tin and pewter. q.x runs along the brushing.
   steel: {
@@ -94,7 +94,7 @@ export const RECIPES = {
     paint: `vec3 e=normalize(vP-cameraPosition);float deep=0.,k=1.;vec3 r=refract(e,n,.68);
       for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.86,1.,plane)+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
       float face=pow(1.-abs(dot(e,n)),2.5);col=mix(uB,uA,clamp(.25+deep*.55+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
-      float frost=smoothstep(.35,.8,rim*.7+fbm(q*24.)*.5-.1);col=mix(col,mix(uA,vec3(1.),.62),frost*.6);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
+      float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.35),frost*.42);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
       glow=mix(uA,uC,clamp(deep*.5,0.,1.))*(deep*.30+face*.22)*uK.x*(.45+.55*open);`,
   },
   // Three-ply rope. The kit's rope() gives it uv: along, and around.
@@ -121,7 +121,7 @@ export const RECIPES = {
   // Living skin of the crew: small pores, a second tone in drifts, a wet sheen. uB drifts, uC where blood is near.
   skin: {
     a: '#6f9fc4', b: '#48708f', c: '#b58fc0', k: [0, 0, 0, 0], rough: 0.46, wear: 0, coat: 0.25,
-    high: 'return (fbm(q*70.)-.5)*.0011*uNear+(n3(q*15.)-.5)*.0014;',
+    high: 'return (n3(q*110.)-.5)*.0006*uNear+(n3(q*15.)-.5)*.0014;',
     paint: `col=mix(mix(uA,uB,.35),uA,smoothstep(.25,.75,fbm(q*6.)));col=mix(col,uC,smoothstep(.5,1.,rim*.4+mid*.6)*.3);col*=.9+.2*fine;col=mix(col,uB*.7,(1.-open)*.5);
       float thin=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),2.5);col+=uC*thin*.18;rough=uRough+.16*(fine-.5);`,
   },
@@ -140,10 +140,11 @@ export const RECIPES = {
   },
   // Clear glass: portholes, bulbs, floats, bubbles. uA the tint, uK.x how much of it you see. Needs {transparent: true}, which mat() sets.
   glass: {
-    a: '#bfeef2', b: '#4f9fb0', c: '#ffffff', k: [0.12, 0, 0, 0], rough: 0.05, wear: 0.2, coat: 0, clear: true,
+    a: '#bfeef2', b: '#4f9fb0', c: '#ffffff', k: [0.08, 0, 0, 0], rough: 0.05, wear: 0.2, coat: 1, clear: true,
     high: 'return (n3(q*9.)-.5)*.0010;',
     paint: `float face=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col=mix(uA,uC,face*.5);float seeds=smoothstep(.78,.84,n3(q*60.))*uNear;
-      diffuseColor.a=clamp(uK.x+face*.6+seeds*.2+.10*smoothstep(.55,.8,fbm(q*8.))*wear,0.,1.);rough=uRough+.25*smoothstep(.6,.85,fbm(q*8.))*wear;`,
+      vec3 back=reflect(normalize(vP-cameraPosition),n);float pane=smoothstep(.55,.62,back.y)*smoothstep(-.35,-.28,back.x)*(1.-smoothstep(.1,.17,back.x));
+      glow=uC*pane*.55*open;diffuseColor.a=clamp(uK.x+face*.7+pane*.5+seeds*.2+.08*smoothstep(.55,.8,fbm(q*8.))*wear,0.,1.);rough=uRough+.25*smoothstep(.6,.85,fbm(q*8.))*wear;`,
   },
   // Shallow water that moves. uA shallow, uB deep, uC foam. uK.x how clear it is.
   water: {
