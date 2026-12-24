@@ -11,6 +11,7 @@ import {board} from '../style/signage.mjs'
 import {voice} from '../style/land-letters.mjs'
 import {addTouchable} from '../core/touchables.mjs'
 import {LANDS} from '../core/lands.mjs'
+import {CREATURES} from './try-it-creatures.mjs'
 
 const INK = '#2b2740',
   CREAM = '#fff1cc',
@@ -1072,13 +1073,16 @@ const TOYS = {
 
 for (const [key, t] of Object.entries(TOYS)) {
   const L = LANDS[t.land],
-    [py, pz] = t.plate
+    [py, pz] = t.plate,
+    c = CREATURES[key]
   define('try_' + key, b => {
     mat(b, L)
-    t.body(b, L)
+    ;(c ? c.body : t.body)(b, L)
     rail(b, L)
-    for (const [, gx, gy, gz] of t.grips)
-      rod(b, [[gx * 0.25, gy - 0.12, 0.03], [gx * 0.9, gy - 0.04, gz + 0.07], [gx, gy, gz]], 0.028, L.metal[0], 4)
+    if (!c) {
+      for (const [, gx, gy, gz] of t.grips)
+        rod(b, [[gx * 0.25, gy - 0.12, 0.03], [gx * 0.9, gy - 0.04, gz + 0.07], [gx, gy, gz]], 0.028, L.metal[0], 4)
+    }
     b.chamfer(0.62, 0.17, 0.05, 0, py, pz + 0.035, {c: L.metal[0], r: 0.02})
     for (const s of [-1, 1]) ball(b, 0.028, s * 0.33, py, pz + 0.02, L.pop)
     rod(b, [[0, py, pz + 0.05], [0, py, 0]], 0.03, L.metal[1])
@@ -1126,13 +1130,17 @@ const HELP = {
 define('trytop_help', b => {
   const L = LANDS.star
   mat(b, L)
-  rod(b, [[0, 0.8, 0.08], [0, 1.24, 0.05]], 0.04, L.metal[0])
-  disc(b, 0.2, 0.04, 0, 0.82, 0.04, L.wall[1])
-  b.ball(0.1, 0, 1.5, 0.08, {c: L.wall[2], detail: 1})
-  eyes(b, [[-0.04, 1.52, 0], [0.04, 1.52, 0]], 0.042)
-  for (const s of [-1, 1]) {
-    b.slab([[0, 0], [s * 0.2, 0.12], [s * 0.36, 0.1], [s * 0.24, -0.02]], 0.03, s * 0.08, 1.46, 0.11, {c: L.pop})
-    rod(b, [[s * 0.07, 1.42, 0.1], [s * 0.34, 1.3, 0.02], [s * 0.31, 1.2, -0.05]], 0.028, L.wall[2])
+  if (CREATURES.help) {
+    CREATURES.help.body(b, L)
+  } else {
+    rod(b, [[0, 0.8, 0.08], [0, 1.24, 0.05]], 0.04, L.metal[0])
+    disc(b, 0.2, 0.04, 0, 0.82, 0.04, L.wall[1])
+    b.ball(0.1, 0, 1.5, 0.08, {c: L.wall[2], detail: 1})
+    eyes(b, [[-0.04, 1.52, 0], [0.04, 1.52, 0]], 0.042)
+    for (const s of [-1, 1]) {
+      b.slab([[0, 0], [s * 0.2, 0.12], [s * 0.36, 0.1], [s * 0.24, -0.02]], 0.03, s * 0.08, 1.46, 0.11, {c: L.pop})
+      rod(b, [[s * 0.07, 1.42, 0.1], [s * 0.34, 1.3, 0.02], [s * 0.31, 1.2, -0.05]], 0.028, L.wall[2])
+    }
   }
   b.chamfer(0.5, 0.14, 0.05, 0, 0.9, -0.2, {c: L.metal[0], r: 0.02})
   rod(b, [[0, 0.9, -0.18], [0, 0.9, 0.06]], 0.024, L.metal[1])
@@ -1185,7 +1193,8 @@ export function tryIt() {
       })
       movers.at(-1).motion = motion
     }
-    t.move.forEach(add)
+    const cm = CREATURES[key]?.moveParts
+    t.move.forEach(([pivot, build, motion], n) => add([pivot, cm?.[n] || build, motion], n))
     t.grips.forEach(([kind, gx, gy, gz], n) => add([[gx, gy, gz], GRIP[kind].build, GRIP[kind].move], 'grip' + n))
     const pose = s => {
       const u = s < 0 ? 0 : Math.min(1, s / 2.4),
