@@ -130,11 +130,11 @@ export function mat(name, o = {}) {
           // On a wet floor a lamp is no round spot but a tall broken streak: small ripples tip its mirror picture toward you, hardly ever sideways.
           vec3 coat0=clearcoatSpecularDirect;float rough0=material.roughness;material.roughness=max(rough0,.5);
           vec3 eye=vP-cameraPosition;float run=length(eye.xz);vec2 to=eye.xz/run;
-          vec2 wave=vec2(n3(vec3(vP.xz*vec2(9.,30.),1.+uTime*.2)),n3(vec3(vP.xz*vec2(16.,55.),7.+uTime*.3)))-.5;
+          vec2 wave=vec2(n3(vec3(vP.xz*vec2(7.,22.),1.+uTime*.2)),n3(vec3(vP.xz*vec2(26.,38.),7.+uTime*.3)))-.5;
           for(int i=0;i<${LAMPS};i++){vec3 d=vec3(uLampAt[i].x,2.*vP.y-uLampAt[i].y,uLampAt[i].z)-cameraPosition;float far=length(d.xz),side=(d.x*to.y-d.z*to.x)/far,down=-d.y/far+eye.y/run;
             if(dot(d.xz,to)<=0.)continue;
-            float wide=.007+uLampAt[i].w/far*.5,k=exp(-pow((side+wave.x*.030+wave.y*.022)/wide,2.))*exp(-pow(abs(down+.03)/.2,3.))*(.06+smoothstep(-.12,.3,wave.y+wave.x*.7));
-            reflectedLight.directSpecular+=uLampC[i]*k*4.*gC*mix(.5,1.,open)/(1.+.10*far*far);}
+            float wide=.007+uLampAt[i].w/far*.5,k=exp(-pow((side+wave.x*.018+wave.y*.016)/wide,2.))*exp(-pow(abs(down+.03)/.2,3.))*(.22+smoothstep(-.25,.4,wave.y+wave.x*.7));
+            reflectedLight.directSpecular+=uLampC[i]*k*8.5*gC*mix(.5,1.,open)/(1.+.10*far*far);}
           #endif
           for(int i=0;i<${LAMPS};i++){vec3 d=uLampAt[i].xyz-vP;float l=length(d);if(l>5.5||uLampC[i].r+uLampC[i].g+uLampC[i].b<.001)continue;
             float fall=1./(l*l+uLampAt[i].w*uLampAt[i].w+.02);fall*=pow(max(0.,1.-pow(l/5.5,4.)),2.);
@@ -146,7 +146,9 @@ export function mat(name, o = {}) {
           {vec3 e=normalize(vP-cameraPosition),m=reflect(e,normalize(normal*mat3(viewMatrix))),at=uDome.xyz;
             if(m.y>.02){vec3 h=vP+m*((uDome.y-vP.y)/m.y)-uDome.xyz;h.y=0.;at+=h*min(1.,uDome.w/max(length(h),1e-3))*(1.-gR);}
             vec3 d=at-vP;float l=length(d),down=clamp(d.y/l,0.,1.);
-            float water=1.;if(uCaustic>0.){vec3 s=vP+d*.12;vec2 flow=s.xz+s.y*vec2(.55,.9);float k=net(flow*(SHIMMER>1.5?1.05:1.7)+.25*vec2(n3(vec3(s.xz*2.,uTime*.25)),n3(vec3(s.zx*2.,uTime*.25+5.))),uTime*.55);water=1.+uCaustic*SHIMMER*(k*2.6-.55);
+            float water=1.;if(uCaustic>0.){vec3 s=vP+d*.12;vec2 flow=s.xz+s.y*vec2(.55,.9);float k=net(flow*(SHIMMER>1.5?1.5:1.7)+(SHIMMER>1.5?.62:.25)*vec2(n3(vec3(s.xz*2.,uTime*.25)),n3(vec3(s.zx*2.,uTime*.25+5.))),uTime*.55);
+              if(SHIMMER>1.5){float gap=smoothstep(.42,.68,fbm(vec3(s.xz*1.6,4.+uTime*.05))+.04);reflectedLight.directSpecular+=uDomeC*(pow(k,3.)+k*.15)*gap*down*.085*gOpen.r;k=k*.3*gap;} // on the floor: thin bright lines that break off, with a faint glow
+              water=1.+uCaustic*SHIMMER*(k*2.6-.55);
               reflectedLight.indirectDiffuse+=uDomeC*uCaustic*SHIMMER*k*k*.36*gOpen.r*(.35+.65*down)*BRDF_Lambert(material.diffuseColor);} // the shimmer that reaches the far walls
             lit.color=uDomeC*(uDome.w*uDome.w)/(l*l+uDome.w*uDome.w)*(.25+.75*down)*gOpen.g*max(water,0.);lit.direction=normalize((viewMatrix*vec4(d/l,0.)).xyz);
             RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}`,
