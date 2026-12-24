@@ -68,16 +68,16 @@ function desk(b) {
   })
 }
 
-// three playbills in brass frames: the Lantern Opera, Mab's Moon, the Night of Masks
+// three playbills in brass frames, two in the first arch and one in the next: the Lantern Opera, Mab's Moon, the Night of Masks
 function bills(b) {
-  const sheets = [[-22.95, 'lantern-opera'], [-21.75, 'mabs-moon'], [-20.55, 'night-of-masks']]
-  hangPrints('props1', 'Grin playbills', sheets.map(([x, k]) => ({key: 'bill-' + k, w: 0.84, h: 1.22, on: facing([x, TOP + 2.05, 59.822], [0, -1])})), {plan: true})
+  const sheets = [[-23.38, 'lantern-opera'], [-22.52, 'mabs-moon'], [-20.45, 'night-of-masks']]
+  hangPrints('props1', 'Grin playbills', sheets.map(([x, k]) => ({key: 'bill-' + k, w: 0.7, h: 1.02, on: facing([x, TOP + 1.92, 59.822], [0, -1])})), {plan: true})
   for (const [x] of sheets)
-    b.at(x, TOP + 2.05, 59.86, 0, () => {
-      b.box(0.98, 1.36, 0.06, 0, 0, 0, {c: [BR2, BR], bevel: 0.02})
-      b.bar([[0, 0.68, 0], [0, 0.84, -0.16]], 0.018, {c: BR, n: 5})
-      b.box(0.4, 0.05, 0.1, 0, 0.82, -0.19, {c: [BR2, BR], bevel: 0.015})
-      b.box(0.34, 0.012, 0.07, 0, 0.79, -0.19, {c: CREAM, glow: true})
+    b.at(x, TOP + 1.92, 59.86, 0, () => {
+      b.box(0.8, 1.12, 0.06, 0, 0, 0, {c: [BR2, BR], bevel: 0.02})
+      b.bar([[0, 0.55, 0], [0, 0.7, -0.16]], 0.018, {c: BR, n: 5})
+      b.box(0.4, 0.05, 0.1, 0, 0.68, -0.19, {c: [BR2, BR], bevel: 0.015})
+      b.box(0.34, 0.012, 0.07, 0, 0.65, -0.19, {c: CREAM, glow: true})
     })
 }
 

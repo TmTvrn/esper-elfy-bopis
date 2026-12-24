@@ -101,7 +101,7 @@ export function buildClockCounters(kit) {
       }
     label(logo(windwonder), 1.168, 0.389, -30.249, 0.891, z, 'Windwonder')
     // Each boxed figure occupies a different window with an individualized silhouette:
-    // 0: Emerald Surveyor Bot, 1: Crimson Pagoda Bell Automaton, 2: Cobalt Tripod Observatory Bot.
+    // 0: Emerald Surveyor Bot, 1: Ding, the bell on legs, 2: Cobalt Tripod Observatory Bot.
     for (let i = 0; i < 3; i++) {
       const zz = z + 0.566 * (i - 1),
         c = ['#0fa286', '#dd3f35', '#525be1'][i]
@@ -145,29 +145,31 @@ export function buildClockCounters(kit) {
         }
         brassKey((u, v, d = 0) => f(0.13 + u, 0.22 + v, 0.03 + d), 0.042, -0.18)
       } else if (i === 1) {
-        // Crimson Pagoda Bell Automaton: tall stepped red cone bell, golden porthole eye, pointed spire finial & key
+        // Ding: one smooth red bell with a flared brass lip, a clapper below, a round eye, a brass knob & key
         lathe(
           f(-0.02, 0.02),
           [
-            [0.042, 0.118, gold],
-            [0.065, 0.112, '#f2433c'],
-            [0.135, 0.094, '#ff5648'],
-            [0.152, 0.102, hot],
-            [0.228, 0.062, '#dd3530'],
-            [0.252, 0.068, gold],
-            [0.308, 0.024, hot],
-            [0.342, 0, ivory],
+            [0.05, 0.136, gold],
+            [0.072, 0.128, hot],
+            [0.1, 0.106, '#f2433c'],
+            [0.16, 0.094, '#ff5648'],
+            [0.222, 0.086, '#f2433c'],
+            [0.262, 0.062, '#dd3530'],
+            [0.284, 0.022, gold],
+            [0.296, 0, gold],
           ],
           9,
         )
         for (const s of [-1, 1]) gem(f(-0.02 + 0.062 * s, 0.036), 0.032, 0.024, 0.034, hot)
-        const ph = (u, v, d = 0) => f(-0.02 + u, 0.162 + v, 0.088 + d)
+        jewel(f(-0.02, 0.048, 0.02), 0.028, gold)
+        jewel(f(-0.02, 0.312), 0.02, ivory)
+        const ph = (u, v, d = 0) => f(-0.02 + u, 0.172 + v, 0.092 + d)
         hoop(ph, 0.044, 0.014, hot, 10)
         hoop((u, v) => ph(u, v, -0.004), 0.034, 0.032, ink, 10)
         jewel(ph(0.006, 0.008, 0.01), 0.015, ivory)
         brassKey((u, v, d = 0) => f(0.125 + u, 0.225 + v, 0.035 + d), 0.043, 0.15)
       } else {
-        // Cobalt Tripod Observatory Bot: fluted saucer parasol skirt, 3 spring tripod legs, big twin brass owl goggles
+        // Cobalt Tripod Observatory Bot: fluted saucer parasol skirt, 3 spring tripod legs, big twin brass goggles
         lathe(
           f(-0.02, 0.02),
           [[0.115, 0.134, hot], [0.132, 0.138, '#7b74f0'], [0.182, 0.102, '#9c93ff'], [0.218, 0.048, gold], [0.232, 0, hot]],
@@ -367,7 +369,7 @@ export function buildClockCounters(kit) {
     else block(-35.113, h, 47.41, 0.546, 0.054, 8.706, wine)
   }
   const packs = [],
-    TICKWORKS = ['windup-tick-top', 'windup-cog-strider', 'windup-gear-bloom', 'windup-snail', 'windup-hopper', 'automata-surveyor', 'automata-pagoda', 'automata-observatory', 'windup-capsule-bots', 'windup-tick-top']
+    TICKWORKS = ['windup-tick-top', 'windup-cog-strider', 'windup-gear-bloom', 'windup-snail', 'windup-hopper', 'automata-surveyor', 'automata-ding', 'automata-observatory', 'windup-capsule-bots', 'windup-tick-top']
   for (let j = 0; j < 8; j++) {
     const z = 43.646 + j * 1.074
     block(-34.887, 0.521, z, 0.031, 0.693, 1.014, '#251632')

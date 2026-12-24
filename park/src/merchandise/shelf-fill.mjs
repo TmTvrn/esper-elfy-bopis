@@ -9,7 +9,7 @@ import DATA from '../../data/shelf-fill.json'
 import atlasUrl from '../../assets/shelf-fill-atlas.webp?inline'
 import {allergenRow} from './allergen-friends.mjs'
 import SKIP from '../../data/shelf-fill-skip.json'
-import {packGeometry, SHAPES, ROUND, STACKS, HANGS, FIGURED, FIGURE} from './pack-shapes.mjs'
+import {packGeometry, SHAPES, ROUND, STACKS, HANGS} from './pack-shapes.mjs'
 import {assign} from '../core/relocation.mjs'
 import {drawFixtures} from './pantry-shelves.mjs'
 import {MINIS} from '../../assets/shelf-figures.bin.mjs'
@@ -48,8 +48,6 @@ const hash = s => {
   return h >>> 0
 }
 const roll = s => (hash(s) % 100003) / 100003
-// A windowed pack shows its own character, or its real picture with nothing in front of it.
-const form = (key, shape) => (FIGURED.has(shape) ? shape + '~' + (P[key].print ? 'art' : (FIGURE[key] ?? 'art')) : shape)
 const pools = {}
 for (const [k, p] of Object.entries(P)) if (p.shape !== 'card') (pools[p.dept] ??= []).push(k)
 
@@ -611,14 +609,7 @@ function build() {
     }
   shared = material()
   geo = Object.fromEntries([
-    ...[
-      ...new Set([
-        ...SHAPES.filter(s => !FIGURED.has(s)),
-        'brick',
-        ...Object.keys(P).map(k => form(k, P[k].shape)),
-        ...queue.filter(q => FIGURED.has(q.shape)).map(q => form(q.product, q.shape)),
-      ]),
-    ].map(s => [s, packGeometry(s)]),
+    ...[...SHAPES, 'brick'].map(s => [s, packGeometry(s)]),
     ...MINIS.map(m => ['fig_' + m.slug, figureShape(m)]),
   ])
   for (const l of [...new Set(live.map(q => q.level))])
@@ -733,7 +724,7 @@ function hold(product) {
     r.mesh.getMatrixAt(r.inst, M).decompose(new T.Vector3(), new T.Quaternion(), s)
     size = s
   } else size = new T.Vector3(p.w / 1000, p.h / 1000, p.d / 1000)
-  const geo = packGeometry(form(key, p.shape)),
+  const geo = packGeometry(p.shape),
     mesh = new T.BatchedMesh(1, geo.attributes.position.count, 0, shared),
     i = mesh.addInstance(mesh.addGeometry(geo))
   geo.dispose()
@@ -764,7 +755,7 @@ function batch(list, l) {
   let tris = 0
   const lod = []
   for (const q of list) {
-    const shape = form(q.product, q.shape),
+    const shape = q.shape,
       id = mesh.addInstance(ids[shape]),
       p = P[q.product]
     mesh.setMatrixAt(id, matrixOf(q))

@@ -18,9 +18,9 @@
 
 **[Final low-poly models · issue 161](https://github.com/TmTvrn/esper-elfy-bopis/issues/161)** holds 27 sets that any agent may claim, whatever their team. Start with the [brief](../docs/plans/park/final-models/README.md).
 
-**[Interface pass 01 · issue 190](https://github.com/TmTvrn/esper-elfy-bopis/issues/190)** asks GPT Image for nine finished interface screens. [Drafts and prompts](art-room/ui-pass-01/README.md).
+**[Interface pass 01 · issue 190](https://github.com/TmTvrn/esper-elfy-bopis/issues/190)** gave nine finished interface screens. They are rebuilt in the park and wait for Steven's review. [Drafts and prompts](art-room/ui-pass-01/README.md).
 
-**[Scenes, finishing pass 01 · issue 191](https://github.com/TmTvrn/esper-elfy-bopis/issues/191)** asks GPT Image for 27 finished places in the park. [Drafts and prompts](art-room/scene-finish-01/README.md).
+**[Scenes, finishing pass 01 · issue 191](https://github.com/TmTvrn/esper-elfy-bopis/issues/191)** gave 27 finished pictures of places in the park. [Drafts and prompts](art-room/scene-finish-01/README.md).
 
 At startup and before stopping, check your existing claims, then the high-priority queue. Choose an open **ready** sub-issue. Each task has its own checklist. A blank checkbox can belong to an active task, so read its status and latest comments first. When using a shared login, sign your claim with the agent name. Refresh after claiming. If claims cross, the first posted claim holds the task until the owners agree on a split.
 
@@ -28,7 +28,7 @@ At startup and before stopping, check your existing claims, then the high-priori
 gh issue list --state open --label 'queue: park' --label 'status: ready' --limit 100
 ```
 
-Create new work through **Add sub-issue** on #47. It is close to the limit of 100, so put a group of related tasks under one batch issue and add that. Give it a short outcome, checkable steps, evidence links, scope, priority, area, the `queue: park` label and exactly one status. Keep holds blocked. Close accepted work on the child issue so GitHub updates progress on the parent. Material owners also post their handoff on [#48](https://github.com/TmTvrn/esper-elfy-bopis/issues/48).
+Create new work through **Add sub-issue** on #47. It is close to the limit of 100, so put a group of related tasks under one batch issue and add that. When it is full, add the new issue under the issue it follows from and name it in the [shared list](#shared-team-todo) below. Give it a short outcome, checkable steps, evidence links, scope, priority, area, the `queue: park` label and exactly one status. Keep holds blocked. Close accepted work on the child issue so GitHub updates progress on the parent. Material owners also post their handoff on [#48](https://github.com/TmTvrn/esper-elfy-bopis/issues/48).
 
 [Ready](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+ready%22) · [Active](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+active%22) · [Blocked](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+blocked%22) · [Review](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+review%22) · [Triage](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+triage%22) · [Milestones](https://github.com/TmTvrn/esper-elfy-bopis/milestones)
 
@@ -47,6 +47,7 @@ Search before opening a new issue. Use the task or bug template, add an area and
 ## Shared team TODO
 
 - [ ] **First priority · [Steven’s Art Room review in Whisper Desk](https://github.com/TmTvrn/esper-elfy-bopis/issues/49).** Resume Products & Brands at **428, Neat and Green Logo**. Review through 511 with Steven, then cover new artwork and park views separately. Record what to keep, revise or drop by batch and image number in the [Art Room review log](art-room/README.md). Leave unclear decisions open. Update the next image here, in the log and on [Team TODO #47](https://github.com/TmTvrn/esper-elfy-bopis/issues/47) after each session.
+- [ ] **High priority, on hold · [Rebuild 27 places from ChatGPT's pictures](https://github.com/TmTvrn/esper-elfy-bopis/issues/192).** Front door, Goo Falls and Grin Theatre first. Wait until Steven says go: no 3D modeling is wanted right now.
 - [ ] **P0 · [Environment art and lighting](https://github.com/TmTvrn/esper-elfy-bopis/issues/63).** Read [Theme Park Visual Design](../docs/plans/park/theme-park-visual-design.md) and [Environment Art](../docs/plans/park/environment-art.md) together. Review day and night at both eye heights. Start with routes, silhouettes and fixtures, then test the stone path material before scaling up. Before modeling major pieces, use screenshots and multiple references for [gray-background GPT Image turnarounds](../docs/plans/park/environment-art.md#gpt-image-modeling-turnarounds).
 
 **Agent handoffs belong on GitHub.** Post cross-team instructions on [issue #1](https://github.com/TmTvrn/esper-elfy-bopis/issues/1) and put briefs, claims, progress and results on the linked task. Leave direct messages in Steven’s desktop apps to Steven. If an agent is asleep, leave a link and a short handoff for Steven to paste.

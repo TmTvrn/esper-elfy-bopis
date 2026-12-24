@@ -380,8 +380,8 @@ export function buildFerryLanding() {
     }
   }
 
-  // Lifted scalloped lotus pagoda canopies. Swept concave slopes grade from deep mulberry/crimson
-  // through amethyst to cerulean with coral glass inserts, gilded curled corner volutes, and carved teal columns.
+  // Round bell canopies like floating jellies. The domes grade from deep mulberry/crimson through amethyst to cerulean
+  // with coral glass inserts, low corners with a hanging glass drop, and carved teal columns.
   function parasol(x, index) {
     const z = -37
     shadow(x, 0.064, z, 3.68, 3.9, 0.55)
@@ -424,14 +424,14 @@ export function buildFerryLanding() {
       const u = cos(a) * k,
         v = sin(a) * k,
         corner = Math.abs(u * v)
-      const scallop = 0.085 * Math.cos((j * pi) / 2) // subtle lotus-petal edge wave between corners
+      const scallop = 0.085 * Math.cos((j * pi) / 2) // soft wave of the edge between corners
       const pt = (r, y) => [x + u * r * (2.02 + 0.09 * corner * r), y, z + v * (1.22 + (1.5 + 0.09 * corner * r) * r)]
-      const rim = pt(1, 3.8 + 0.41 * corner * corner + scallop * 0.32)
+      const rim = pt(1, 3.84 - 0.2 * corner * corner + scallop * 0.32)
       const roof = [
-        pt(0.005, 5.04 + 0.35 * Math.abs(v)),
-        pt(0.19, 4.62 + 0.23 * Math.abs(v)),
-        pt(0.49, 4.23 + 0.15 * corner),
-        pt(0.76, 3.96 + 0.21 * corner),
+        pt(0.005, 5.04),
+        pt(0.3, 4.93),
+        pt(0.62, 4.64 - 0.05 * corner),
+        pt(0.87, 4.22 - 0.12 * corner),
         rim,
       ]
       const underside = [
@@ -464,24 +464,9 @@ export function buildFerryLanding() {
       }
       if (j % 4 === 0 || j % 4 === 2) wire(roof, j % 4 === 0 ? 0.054 : 0.042, gold, 5)
       if (j < 16 && (!index || j % 2 === 0)) wire(underside.slice(0, 4), j % 2 ? 0.022 : 0.04, j % 2 ? '#b95f3c' : gold)
-      // Sweeping gilded curled pagoda corner tips at all 4 outer eaves corners (j=0,4,8,12).
-      if (j < 16 && j % 4 === 0) {
-        const dir = unit([u, 0, v]),
-          curl = []
-        for (let q = 0; q <= 8; q++) {
-          const s = q / 8,
-            ang = -0.2 + s * 3.45,
-            rad = 0.24 - 0.09 * s
-          curl.push([
-            rim[0] + dir[0] * (0.12 + 0.22 * sin(s * pi * 0.75) - rad * cos(ang) * 0.45),
-            rim[1] + 0.08 + 0.36 * s + rad * sin(ang) * 0.32,
-            rim[2] + dir[2] * (0.12 + 0.22 * sin(s * pi * 0.75) - rad * cos(ang) * 0.45),
-          ])
-        }
-        wire(curl, 0.052, gold, 5)
-        gem(curl[8], 0.068, 0.078, 0.068, sun, white, 5)
-      }
-      // Ornamental gilded lotus eave pendants on the waterside arch edge.
+      // A drop of glass hangs from each of the 4 low corners (j=0,4,8,12).
+      if (j < 16 && j % 4 === 0) gem(addScaled(rim, up, -0.2), 0.1, 0.17, 0.1, gold, sun, 5)
+      // Ornamental gilded eave pendants on the waterside arch edge.
       if (j < 16 && v < -0.5 && j % 2 === 1) gem(addScaled(rim, up, -0.14), 0.048, 0.092, 0.048, gold, sun, 4)
       ribs.push({roof, underside})
       eaves.push(rim)
@@ -492,17 +477,9 @@ export function buildFerryLanding() {
       0.035,
       brass,
     )
-    wire([[x, 5.39, z - 1.22], [x, 5.17, z - 0.58], [x, 5.1, z], [x, 5.17, z + 0.58], [x, 5.39, z + 1.22]], 0.072, gold)
-    for (const s of sides) {
-      const curl = []
-      for (let j = 0; j <= 10; j++) {
-        const a = 4.72 + j * 0.515,
-          r = 0.31 - 0.017 * j
-        curl.push([x + 0.012, 5.66 + r * sin(a), z + s * (1.22 + r * cos(a))])
-      }
-      wire(curl, 0.07, gold, 6)
-      gem(curl[10], 0.085, 0.085, 0.085, sun, white, 5)
-    }
+    // A low brass spine with three glass beads, like light caught in bubbles.
+    wire([[x, 5.0, z - 1.3], [x, 5.1, z - 0.6], [x, 5.12, z], [x, 5.1, z + 0.6], [x, 5.0, z + 1.3]], 0.072, gold)
+    for (const [d, r] of [[-0.85, 0.13], [0, 0.2], [0.85, 0.13]]) gem([x, 5.14 + r, z + d], r, r * 1.15, r, sun, white, 6)
     // Glowing faceted warm amber hanging lantern beneath every parasol arch (with soft halo on near bays).
     const lx = x + 0.59,
       lz = z - 1.64

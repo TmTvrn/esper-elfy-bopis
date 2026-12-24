@@ -32,13 +32,13 @@ export function buildLagoonBoatsAndToys({put, face, quad, beam, ripple, shelfBou
       px = -fz,
       pz = fx
     const pt3 = (f, s, yy) => [x + f * fx + s * px, y + yy, z + f * fz + s * pz]
-    // kind: sloop (two-panel sail + jib), cat (twin hulls, wing sail), shell (clam-fan sail), junk (battened lug sail), schooner (two small masts), pod (wide drum hull, lantern mast)
+    // kind: sloop (two-panel sail + jib), cat (twin hulls, wing sail), shell (clam-fan sail), kite (striped kite sail), schooner (two small masts), pod (wide drum hull, lantern mast)
     const HL =
       kind === 'cat'
         ? [[-0.07, '#7ce9cf', 0.8, 0.5], [0.07, PINK, 0.8, 0.5]]
         : kind === 'pod'
           ? [[0, c, 0.8, 1.35]]
-          : kind === 'junk'
+          : kind === 'kite'
             ? [[0, c, 1.05, 1.1]]
             : [[0, c, 1, 1]]
     for (const [lat, c, fs, ws] of HL) {
@@ -124,24 +124,15 @@ export function buildLagoonBoatsAndToys({put, face, quad, beam, ripple, shelfBou
         )
       }
     }
-    if (kind === 'junk') {
-      // battened lug sail: three stacked coloured panels
-      const mt = pt3(0.005, 0, 0.27)
-      beam(pt3(0.0, 0, 0.034), mt, 0.006, INDIGO)
+    if (kind === 'kite') {
+      // one tall kite of three stripes, the mast through its middle
+      beam(pt3(0.0, 0, 0.034), pt3(0.0, 0, 0.27), 0.006, INDIGO)
+      const wide = [0.02, 0.088, 0.066, 0.004]
       for (let k = 0; k < 3; k++) {
         const y0 = 0.07 + k * 0.065,
-          y1 = y0 + 0.062,
-          w0 = 0.092 - k * 0.018,
-          w1 = 0.092 - (k + 1) * 0.018
-        quad(
-          pt3(0.0, 0.004, y0),
-          pt3((-0.095 * w0) / 0.092, 0.004, y0),
-          pt3((-0.095 * w1) / 0.092, 0.004, y1),
-          pt3(0.0, 0.004, y1),
-          ['#ff5266', '#ffe278', '#7ce9cf'][k],
-          1.05,
-        )
-        beam(pt3((-0.095 * w1) / 0.092, 0.004, y1), pt3(0.0, 0.004, y1), 0.004, '#5e3b5c')
+          y1 = y0 + 0.065,
+          [a, b] = [wide[k], wide[k + 1]]
+        quad(pt3(a, 0.004, y0), pt3(-a, 0.004, y0), pt3(-b, 0.004, y1), pt3(b, 0.004, y1), ['#ff5266', '#ffe278', '#7ce9cf'][k], 1.05)
       }
     }
     if (kind === 'cat') {
@@ -186,7 +177,7 @@ export function buildLagoonBoatsAndToys({put, face, quad, beam, ripple, shelfBou
     }
     ripple(x, y + 0.012, z, 0.146, 0.01, PEARL, h)
     if (kind === 'sloop') put('seed', x + fx * 0.005, y + 0.254, z + fz * 0.005, 0.03, 0.03, 0.03, AMBER, 0, 0, 0, true) // masthead seed finial
-    if (kind === 'junk') put('seed', x + fx * 0.005, y + 0.275, z + fz * 0.005, 0.03, 0.03, 0.03, CORAL, 0, 0, 0, true)
+    if (kind === 'kite') put('seed', x + fx * 0.005, y + 0.275, z + fz * 0.005, 0.03, 0.03, 0.03, CORAL, 0, 0, 0, true)
     if (lantern) put('seed', x - cos(h) * 0.085, y + 0.058, z - sin(h) * 0.085, 0.04, 0.045, 0.04, AMBER, 0, 0, 0, true)
     // Directional bow-wave foam strips, diverging Kelvin V-wake arms & nested stern chevrons (N06b)
     // Shelf WATER pad top is WHI+.006 (glow WHI+.010); Lagoon WATER pad top is WLO+.002 (glow WLO+.010)
@@ -219,7 +210,7 @@ export function buildLagoonBoatsAndToys({put, face, quad, beam, ripple, shelfBou
     for (const r of [0.24, 0.31]) ripple(x, WHI + 0.012, z, r, 0.018, '#f2fffc', x)
   }
   boat(-30.55, WHI, 43.92, 0.3, PINK, '#ff5266') // shelf: easy reach for the wheelchair side
-  boat(-29.68, WHI, 43.98, -0.4, AMBER, '#ffe278', true, 'junk')
+  boat(-29.68, WHI, 43.98, -0.4, AMBER, '#ffe278', true, 'kite')
   boat(-31.3, WLO, 44.9, 0.7, CORAL, '#fff0d8', true, 'shell')
   boat(-29.25, WLO, 44.4, -0.8, PEACH, PINK, true, 'cat')
   boat(-30.7, WLO, 44.52, 1.9, '#c8b3ff', '#fff0d8', true, 'schooner')

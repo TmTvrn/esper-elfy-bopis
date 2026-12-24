@@ -1,6 +1,6 @@
 # The print shop
 
-83 labels, boxes, marquees and posters for things in the park that had no logo or packaging picture to go by. All of it is SVG written in code, with the lettering turned into outlines, so any design can be printed at any size. It is original work, public and CC0.
+192 labels, boxes, marquees and posters for the park. All of it is SVG written in code, with the lettering turned into outlines, so any design can be printed at any size. Files `01` to `05` are things that had no logo or packaging picture to go by. Files `11` to `19` are shelf products; where a brand already had an approved logo or picture, its idea was redrawn. It is original work, public and CC0.
 
 | Folder or file | What it is |
 |---|---|
@@ -26,6 +26,26 @@
 | Vesperine, Pinheads | Atelier label and doll box, enamel pins | Copper engraving on dark green; gold-edged enamel |
 | The Grin, the Midway | Three playbills, nine arcade marquees | Two inks and the paper; one idea in each name |
 
+## The shelf products
+
+| File | Brands |
+|---|---|
+| `11-curios` | Calyx Orbit, Riftwick, Finders and Keepers, Tallymark Press, Glowcurl, Chimepuff, Garden Haven, Clearspace |
+| `12-glow` | Deep Glow, Glass Grove, Plume Shard, Pulse Garden, Virelight |
+| `13-monsters` | Split Grins, Sludge Wink, Parasite Picnic, Phantom Picnic, Ghoul Patrol |
+| `14-sips` | SipZip, Daily Pour, Sporesip, Crown Chimes |
+| `15-coolers` | Tideglass, Prismmilk, Bloom Tonic, Cap Fizz, Ghost Cream |
+| `16-gear` | Odd Orchid, Velvet Zip, Packier, Campoodle, Flipstone, Coat Field, Chrome Fang, Common Scent, Bohemian Blends, Twinmoon Ridge, Precision Finish |
+| `17-toys` | Fuzzy Theory, Plushtosh, Drop Trio, Stillgrove, Veyr, Snugbug, Pogoform, Root & Rising |
+| `18-street-food` | Sprout Riot, Jelly Milk, Melt House, Curlcrop |
+| `19-pantry` | Wildcell, Icespore, Moonmilk, Embercup, Petalwhip, Rare Candy, Zoomchews, Bluebellion, Citralore, Fireroot, Rootkind, Sapstone |
+
+## Rules
+
+- Nothing from Earth: no buildings, symbols or holidays of its cultures, no animals, people or real brands. Look twice at stepped roofs, flowers on water, branched lamps, small trees in pots and round clouds on a stem: each has slipped in once.
+- The name reads at shelf size, 110 pixels high. A round pack shows the whole front narrowed onto its label, so keep the name in the middle 80%.
+- One maker keeps one logo and one layout. Two makers never look like one studio.
+
 ## Change one
 
 ```bash
@@ -40,6 +60,6 @@ node studio/print-shop/print.mjs sheet sheet.jpg windup relay
 node studio/print-shop/print.mjs build
 ```
 
-`build` writes `park/assets/studio-prints.webp` with `park/data/studio-prints.json`, and the seven fronts of `park/tools/bakes/shelf_fill/prints/`. After changing one of those seven, bake the shelves again (see [the park's bakes](../../park/ARCHITECTURE.md)). In the park, `park/src/merchandise/studio-prints.mjs` hangs a print on a wall, a box or a disc.
+`--file=12` before the names reads only that design file. `build` writes `park/assets/studio-prints.webp` with `park/data/studio-prints.json`. A design named after a product in `park/data/shelf-fill.json` becomes that product's front instead, in `park/tools/bakes/shelf_fill/prints/`. After changing one of those, bake the shelves again (see [the park's bakes](../../park/ARCHITECTURE.md)). In the park, `park/src/merchandise/studio-prints.mjs` hangs a print on a wall, a box or a disc.
 
 The typefaces come from npm through Fontsource, all under the SIL Open Font License. Only their outlines are in the drawings; no font file is stored here or shipped with the game.
