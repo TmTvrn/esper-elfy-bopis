@@ -20,32 +20,39 @@ const BOX = {x: 218, y: 30, w: 1022, h: 656},
   WAVE = 300, // length of a wave in the pool
   POOL = 612 // where its surface lies
 
-// Where light catches the edge: [from, to along the outline, distance from the edge, width, color]. W white, A aqua, V violet, P pink, G gold.
-const TINT = {W: '#ffffff', A: '#8ff6ff', V: '#a9b2ff', P: '#ffc3e8', G: '#ffe2ae', B: '#4d9fe8'},
-  GLINTS = [
-    [[189, 128], [262, 44], 7, 6, 'W'], [[186, 170], [205, 92], 15, 3, 'W'], [[214, 82], [300, 30], 17, 5, 'A'], [[196, 105], [225, 70], 24, 9, 'W'],
-    [[250, 50], [420, 16], 5, 4.5, 'W'], [[330, 26], [560, 18], 14, 7, 'A'], [[380, 19], [640, 26], 9, 2.4, 'W'], [[520, 16], [800, 30], 6, 4, 'W'],
-    [[600, 22], [900, 20], 15, 5, 'A'], [[700, 31], [1000, 16], 11, 2, 'W'], [[860, 22], [1120, 24], 5, 4, 'W'], [[980, 16], [1180, 38], 13, 6, 'A'],
-    [[1090, 20], [1236, 86], 8, 6, 'W'], [[1170, 36], [1249, 130], 11, 4, 'W'], [[1215, 58], [1246, 110], 15, 6, 'A'],
-    [[1244, 105], [1246, 220], 6, 4, 'W'], [[1250, 140], [1236, 300], 12, 2.4, 'W'], [[1246, 200], [1234, 345], 5, 5, 'A'], [[1239, 270], [1240, 400], 9, 3, 'W'],
-    [[1233, 340], [1254, 500], 6, 3.6, 'W'], [[1240, 400], [1254, 560], 14, 8, 'W'], [[1254, 520], [1228, 640], 7, 5, 'W'],
-    [[1252, 570], [1190, 672], 14, 7, 'G'], [[1236, 625], [1140, 682], 6, 5, 'W'],
-    [[1120, 685], [900, 693], 8, 4, 'W'], [[1060, 689], [820, 692], 16, 3, 'A'], [[960, 692], [690, 686], 6, 3, 'W'], [[840, 692], [600, 685], 17, 3.4, 'W'],
-    [[700, 687], [480, 693], 7, 4, 'A'], [[600, 685], [430, 694], 14, 3, 'W'], [[500, 691], [330, 678], 7, 4, 'W'], [[440, 694], [290, 650], 15, 4, 'A'], [[340, 682], [262, 640], 6, 3, 'W'],
-    [[219, 470], [229, 400], 6, 4, 'W'], [[205, 495], [227, 385], 14, 7, 'A'], [[229, 430], [220, 345], 9, 7, 'W'], [[227, 385], [208, 290], 5, 3, 'W'],
-    [[222, 355], [200, 255], 14, 6, 'W'], [[212, 310], [190, 210], 6, 4, 'A'], [[202, 265], [186, 160], 13, 6, 'W'], [[194, 230], [187, 140], 6, 3.4, 'W'],
+// Light in the edge. The glass bends in long folds, so its light lies in lines that run beside each other, come close and part again.
+const TINT = {W: '#ffffff', A: '#8ff6ff', V: '#a9b2ff', P: '#ffc3e8', G: '#ffe2ae', O: '#ffa56e'},
+  // Lines all around: [distance from the edge, how far it wanders, its folds, where they begin, width, how much of the way it shows, strength].
+  LINES = [
+    [6.5, 2.4, 9, 0.4, 2, 0.55, 1], [11, 4.2, 7, 2.1, 1.5, 0.5, 0.8], [17, 4.6, 8, 4.4, 2.3, 0.45, 0.95], [23, 4, 6, 1.2, 1.1, 0.75, 0.75],
   ],
-  // Colors as on a soap bubble, wider and softer.
+  // Where the glass is fullest it carries a thick light: [from, to along the outline, distance from the edge, width].
+  GLEAMS = [
+    [[190, 132], [246, 52], 9, 8], [[192, 118], [214, 84], 19, 9], [[262, 44], [420, 16], 6, 5], [[560, 18], [700, 25], 13, 5], [[840, 22], [1090, 20], 7, 5],
+    [[1150, 30], [1246, 120], 7, 8], [[1244, 105], [1244, 240], 13, 5], [[1236, 290], [1238, 400], 6, 5], [[1238, 380], [1253, 490], 15, 8], [[1255, 551], [1190, 672], 9, 9],
+    [[1176, 679], [960, 692], 7, 5], [[900, 693], [690, 686], 14, 5], [[640, 685], [430, 695], 7, 5], [[394, 697], [270, 655], 9, 6],
+    [[219, 470], [226, 385], 9, 8], [[227, 385], [208, 290], 13, 6], [[205, 285], [188, 180], 7, 7],
+  ],
+  // Colors as on a soap bubble, wide and soft: [from, to, distance from the edge, width, color, strength].
   FILM = [
-    [[186, 190], [232, 62], 11, 14, 'P'], [[205, 90], [340, 23], 19, 13, 'V'], [[300, 30], [520, 16], 8, 11, 'V'], [[480, 15], [700, 31], 14, 11, 'P'],
-    [[720, 31], [940, 18], 9, 11, 'V'], [[930, 18], [1140, 28], 16, 10, 'P'], [[1120, 25], [1244, 105], 13, 13, 'V'], [[1230, 80], [1246, 230], 14, 10, 'P'],
-    [[1245, 200], [1234, 350], 15, 10, 'V'], [[1236, 370], [1255, 530], 12, 13, 'G'], [[1250, 480], [1240, 620], 20, 10, 'P'], [[1240, 610], [1080, 689], 9, 10, 'G'],
-    [[1000, 690], [700, 688], 5, 7, 'V'], [[640, 685], [380, 692], 4, 7, 'V'], [[400, 694], [290, 650], 5, 8, 'P'], [[229, 420], [205, 285], 18, 10, 'P'], [[215, 325], [187, 170], 16, 14, 'V'],
+    [[186, 200], [226, 68], 13, 17, 'V', 0.6], [[192, 122], [250, 50], 23, 9, 'P', 0.5], [[262, 44], [470, 15], 12, 14, 'V', 0.6], [[440, 15], [660, 23], 15, 11, 'P', 0.55],
+    [[640, 22], [900, 19], 9, 13, 'V', 0.55], [[880, 20], [1110, 22], 16, 11, 'P', 0.5], [[1100, 20], [1243, 100], 14, 16, 'V', 0.65], [[1180, 38], [1249, 150], 4, 5, 'O', 0.9],
+    [[1236, 90], [1246, 230], 15, 12, 'P', 0.55], [[1248, 180], [1234, 330], 12, 12, 'V', 0.6], [[1234, 320], [1247, 450], 14, 10, 'A', 0.6], [[1243, 455], [1255, 545], 15, 7, 'O', 0.8],
+    [[1254, 500], [1245, 607], 9, 10, 'P', 0.6], [[1250, 590], [1160, 682], 9, 7, 'G', 0.9], [[1080, 688], [860, 693], 3, 4, 'O', 0.6], [[900, 692], [700, 688], 4, 4, 'V', 0.5],
+    [[560, 685], [350, 692], 3.5, 5, 'V', 0.6], [[370, 694], [290, 650], 4, 6, 'P', 0.5], [[229, 420], [205, 285], 16, 12, 'V', 0.5], [[214, 320], [196, 235], 8, 9, 'O', 0.6], [[200, 262], [186, 160], 15, 13, 'P', 0.6],
   ],
+  // Warm light that spills over the edge: [x, y, along, across, strength, turn].
+  SPILL = [[282, 30, 58, 13, 0.75, -0.42], [1214, 50, 62, 17, 0.85, 0.72], [1248, 150, 14, 60, 0.6, 0], [204, 268, 9, 52, 0.45, -0.18], [1214, 660, 70, 15, 0.7, -0.75], [1252, 500, 9, 54, 0.4, 0]],
   // Veils of brighter water, from the hand into the sheet: [points, width, strength].
   GAUZE = [
     [[[205, 560], [240, 520], [272, 474], [292, 420], [298, 350]], 44, 0.6], [[[220, 575], [270, 540], [320, 500], [366, 452]], 48, 0.55], [[[236, 592], [300, 566], [370, 536], [440, 480], [500, 420]], 56, 0.5],
     [[[240, 602], [310, 588], [390, 580], [480, 584]], 40, 0.55], [[[222, 480], [236, 420], [234, 350], [218, 280]], 22, 0.5],
+  ],
+  // Folds of the water from the hand: [points, how far the fold reaches to its side, strength].
+  FOLDS = [
+    [[[196, 556], [240, 520], [268, 462], [276, 390], [262, 300]], 34, 0.34], [[[206, 566], [262, 532], [312, 480], [340, 410], [342, 340]], -46, 0.3],
+    [[[222, 585], [290, 552], [362, 500], [418, 430], [448, 350]], -58, 0.26], [[[236, 602], [310, 574], [372, 560], [408, 530], [412, 494]], -30, 0.4],
+    [[[236, 604], [300, 588], [380, 592], [470, 600], [590, 596]], -26, 0.4], [[[200, 540], [228, 490], [240, 420], [234, 330], [214, 230]], 20, 0.36],
   ],
   // Threads of light in the water, from the hand into the sheet: [points, width, strength].
   THREADS = [
@@ -64,7 +71,7 @@ const TINT = {W: '#ffffff', A: '#8ff6ff', V: '#a9b2ff', P: '#ffc3e8', G: '#ffe2a
     [[[930, 679], [1040, 670], [1120, 676], [1190, 661], [1226, 612]], 2, 0.55],
     [[[1200, 650], [1226, 592], [1233, 520], [1227, 450]], 2, 0.5],
   ],
-  LAMPS = [[424, 676, 26, 9], [560, 671, 30, 8], [715, 679, 34, 8], [905, 672, 30, 9], [1108, 670, 34, 10], [1222, 634, 9, 18], [1240, 468, 9, 34], [1238, 590, 9, 20], [203, 104, 9, 24], [226, 405, 6, 30], [211, 300, 5, 24], [197, 226, 5, 18], [256, 52, 24, 8], [1212, 58, 18, 8], [1240, 260, 6, 26]],
+  LAMPS = [[424, 672, 30, 5], [418, 677, 60, 3], [560, 669, 38, 4.5], [582, 672, 90, 2.6], [715, 677, 40, 5], [905, 670, 34, 5], [890, 674, 90, 2.6], [1108, 668, 40, 6], [1130, 674, 70, 3], [1222, 634, 6, 20], [1240, 468, 5, 34], [1238, 590, 5, 22], [203, 104, 7, 24], [226, 405, 5, 30], [211, 300, 4, 24], [197, 226, 4, 18], [256, 52, 24, 5], [1212, 58, 18, 6], [1240, 260, 5, 26]],
   AIR = [
     [225, 153, 5], [222, 131, 2], [224, 122, 1.4], [272, 401, 10.5], [258, 419, 3], [252, 459, 6.5], [243, 477, 2.4], [248, 523, 6.4], [243, 552, 6.8], [236, 535, 2.2], [262, 540, 1.3],
     [1214, 109, 7.2], [1205, 163, 7.2], [1204, 189, 1.8], [1231, 532, 6], [1215, 567, 9.6], [1201, 586, 2.4], [1222, 545, 1.8],
@@ -139,9 +146,9 @@ export function createCuffBody(arm) {
         soft(6 * u, g => {
           trace(g)
           g.strokeStyle = fade(g, 0, y0, 0, y1, [0, mixHex(rimB, '#bfd4ff', 0.6)], [0.5, mixHex(rimB, '#9fe8ff', 0.6)], [1, mixHex(rimB, '#38f0ff', 0.6)])
-          g.lineWidth = 9 * u
+          g.lineWidth = 8 * u
           g.stroke()
-        }, 0.5)
+        }, 0.38)
       trace(g)
       g.fillStyle = fade(g, box.x, y0, box.x + 90 * u, y1, [0, cool(mixHex(a, b, 0.7), 0.12)], [0.3, cool(mixHex(b, deep, 0.08), 0.16)], [0.62, cool(mixHex(b, deep, 0.13), 0.3)], [1, cool(mixHex(b, deep, 0.1), 0.26)])
       g.globalAlpha = strong ? 1 : 0.985
@@ -263,41 +270,75 @@ export function createCuffBody(arm) {
       g.fillStyle = fade(g, 0, y0, 0, y1, ...(night ? [[0, '#22306e'], [1, '#0f4f7c']] : day ? [[0, '#4a86d6'], [0.45, '#3f94d0'], [1, '#12a2c8']] : [[0, mixHex(rimB, deep, 0.25)], [1, '#3fb0bc']]))
       ribbon(g, L, k => (6 + 3.4 * Math.sin(k * 29 + 1)) * u, k => (8.5 + 2.6 * Math.sin(k * 53)) * u)
     }, 0.62)
-    soft(3.2 * u, g => {
-      for (const [a, b, off, w, t] of FILM) {
-        g.fillStyle = rgba(TINT[t], night ? 0.42 : 0.5)
+    soft(3.4 * u, g => {
+      for (const [a, b, off, w, t, o] of FILM) {
+        g.fillStyle = rgba(TINT[t], o * (night ? 0.6 : 1))
         ribbon(g, piece(a, b), w * u, () => off * u)
       }
-    }, 0.8)
-    // The inner wall of the glass: a thin line all around, now near, now far.
-    // It keeps close to the edge beside the clock.
+    }, 0.85)
+    // The lines keep close to the edge beside the clock.
     const [cx, cy] = at([1190, 60]),
-      rove = k => {
-        const p = L[Math.round(k * (L.length - 1))],
-          near = Math.exp(-((p.x - cx) ** 2 + (p.y - cy) ** 2) / (110 * u) ** 2)
-        return (20 + 4 * Math.sin(k * 31) + 2 * Math.sin(k * 67 + 2)) * (1 - 0.5 * near) * u
+      dim = night ? 0.55 : 1,
+      palm = arm.at([206, 556]),
+      // No line where the outline hides behind the hand.
+      dry = k => {
+        const p = L[Math.round(k * (L.length - 1))]
+        return Math.max(0, Math.min(1, (Math.hypot(p.x - palm[0], p.y - palm[1]) - 74 * u) / (40 * u)))
+      },
+      lineOf = ([off, sway, n, from, w, shows]) => ({
+        off: k => {
+          const p = L[Math.round(k * (L.length - 1))],
+            near = Math.exp(-((p.x - cx) ** 2 + (p.y - cy) ** 2) / (110 * u) ** 2)
+          return (off + sway * Math.sin(k * n * Math.PI * 2 + from) + sway * 0.4 * Math.sin(k * (n * 2 + 3) * Math.PI * 2 + from * 3)) * (1 - 0.4 * near) * u
+        },
+        // It swells and thins out slowly and is gone for a while: streaks of any length, none like the next.
+        wide: k => dry(k) * Math.max(0, shows - 0.5 + 0.7 * Math.sin(k * (n + 4) * Math.PI * 2 + from * 5) + 0.45 * Math.sin(k * (n * 2 + 1) * Math.PI * 2 + from)) * w * u,
+      }),
+      lines = LINES.map(l => [lineOf(l), l[6]])
+    // Between two lines the glass is deeper, which makes them shine.
+    soft(1.6 * u, g => {
+      g.fillStyle = night ? '#1b2f70' : fade(g, 0, y0, 0, y1, [0, '#3f7fd8'], [0.5, '#3c97d2'], [1, '#0c93bd'])
+      for (const [{off, wide}, o] of lines) {
+        g.globalAlpha = 0.6 * o
+        ribbon(g, L, k => wide(k) * 1.5, k => off(k) + 3 * u)
+        ribbon(g, L, k => wide(k) * 0.8, k => off(k) - 2.2 * u)
       }
-    soft(3 * u, g => {
-      g.fillStyle = rgba(night ? rimB : '#d9fbff', 0.6 * (night ? 0.5 : 1))
-      ribbon(g, L, k => (3.5 + 3 * Math.sin(k * 43)) * u, rove)
     })
-    g.fillStyle = rgba('#ffffff', 0.62 * (night ? 0.45 : 1))
-    ribbon(g, L, k => (0.8 + 0.7 * Math.sin(k * 43)) * u, rove)
-    // What catches the light.
-    // It runs from the inner wall to the edge or back, so that the streaks cross.
-    const run = (off, i) => k => (off * (i % 2 ? 1.5 - k : 0.55 + k * 0.95) + Math.sin(k * 9 + off) * 1.2) * u
-    soft(3 * u, g =>
-      GLINTS.forEach(([a, b, off, w, t], i) => {
-        g.fillStyle = rgba(TINT[t], 0.36 * (night ? 0.6 : 1))
-        ribbon(g, piece(a, b), w * 1.8 * u, run(off, i))
-      }),
-    )
-    soft(1.2 * u, g =>
-      GLINTS.forEach(([a, b, off, w, t], i) => {
-        g.fillStyle = rgba(TINT[t], (t === 'W' ? 1 : 0.5) * (night ? 0.6 : 1))
-        ribbon(g, piece(a, b), w * (off > 16 ? 0.24 : 0.5) * u, run(off, i))
-      }),
-    )
+    soft(3 * u, g => {
+      for (const [{off, wide}, o] of lines) {
+        g.fillStyle = rgba(night ? rimB : '#c9fbff', 0.42 * o * dim)
+        ribbon(g, L, k => wide(k) * 2.6, off)
+      }
+      for (const [a, b, off, w] of GLEAMS) {
+        g.fillStyle = rgba('#ffffff', 0.34 * dim)
+        ribbon(g, piece(a, b), w * 1.5 * u, () => (off + 1) * u)
+      }
+    })
+    soft(1.05 * u, g => {
+      for (const [{off, wide}, o] of lines) {
+        g.fillStyle = rgba('#ffffff', o * dim)
+        ribbon(g, L, wide, off)
+      }
+      // A thick light lies against the outer line and thins out along it.
+      GLEAMS.forEach(([a, b, off, w], i) => {
+        g.fillStyle = rgba('#ffffff', 0.95 * dim)
+        ribbon(g, piece(a, b), k => w * 0.62 * Math.sin(Math.PI * k ** (i % 2 ? 0.7 : 1.4)) ** 1.6 * u, k => (off + 2.4 * Math.sin(k * 3 + i)) * u)
+      })
+    })
+    // Folds of water: a wide veil that is bright along one side and gone at the other, as light through a curtain.
+    const veils = soft =>
+      soft(2.2 * u, g => {
+        for (const [P, w, s] of FOLDS) {
+          const C = curve(P.map(hang), {step: 6})
+          for (let i = 0; i < 9; i++) {
+            const t = i / 8
+            const [p, q] = [C[0], C.at(-1)],
+              full = s * (1 - t) ** 1.6 * (night ? 0.4 : 1)
+            g.fillStyle = fade(g, p.x, p.y, q.x, q.y, [0, rgba('#d8ffff', full)], [0.55, rgba('#e6fdff', full * 0.62)], [1, rgba('#eefcff', 0)])
+            ribbon(g, C, k => (w / 8) * 1.3 * Math.sin(Math.PI * Math.min(1, k + 0.08)) ** 0.6 * u, k => t * w * Math.sin(Math.PI * Math.min(1, k * 0.8 + 0.06)) * u)
+          }
+        }
+      })
     // The threads and where they meet.
     const quick = k => Math.min(1, k * 9) * (1 - k) ** 0.75 // it leaves the hand at once and thins out slowly
     const threads = (g, wide, o) => {
@@ -311,9 +352,10 @@ export function createCuffBody(arm) {
         ribbon(g, C, near ? k => w * wide * quick(k) * u : w * wide * u)
       }
     }
-    soft(5 * u, g => threads(g, 5, 0.42))
-    soft(2 * u, g => threads(g, 1.9, 0.7))
-    soft(1.1 * u, g => threads(g, 0.75, 0.95))
+    veils(soft)
+    soft(6 * u, g => threads(g, 8, 0.3))
+    soft(2.4 * u, g => threads(g, 2.6, 0.5))
+    soft(1.1 * u, g => threads(g, 0.8, 0.62))
     soft(4 * u, g => {
       for (const [x, y, rx, ry] of LAMPS) {
         const [X, Y] = at([x, y])
@@ -332,6 +374,18 @@ export function createCuffBody(arm) {
     g.stroke()
     g.fillStyle = rgba('#ffffff', night ? 0.8 : 1)
     ribbon(g, L, k => (1.2 + 0.8 * Math.sin(k * 37) + 0.6 * Math.sin(k * 83 + 1)) * u, () => 0.6 * u)
+    // Warm light sits on the edge in a few places and spills over it.
+    if (!night)
+      soft(3 * u, g => {
+        for (const [x, y, rx, ry, o, turn] of SPILL) {
+          g.save()
+          g.translate(...at([x, y]))
+          g.rotate(turn)
+          g.scale(rx * u, ry * u)
+          lamp(g, 0, 0, 1, [0, rgba('#ffd9a8', o)], [0.35, rgba('#ff9d62', o * 0.6)], [1, '#ff8a5a00'])
+          g.restore()
+        }
+      })
     for (const [x, y, r] of AIR) bubble(g, ...(x < 290 && y > 380 ? hang([x, y]) : at([x, y])), r * u)
   }
   /** Threads begin at the hand and end in the sheet: a point follows the one or the other by how far it is from the hand. */

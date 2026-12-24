@@ -53,9 +53,17 @@ export function createMessagesPage(ask) {
     },
   }
 }
+// Light on the water under the cards: threads that cross, and a warm star where two of them meet.
+const LIGHT = [
+  ['M-10 30C70 8 120 14 190 26S330 52 410 38 560 14 640 30 800 58 880 40 960 14 1012 22', 2.4],
+  ['M-10 46C60 30 130 34 205 40S350 26 430 34 590 50 670 38 790 20 860 32 970 52 1012 44', 1.8],
+  ['M150 60C200 34 262 20 330 30S470 58 545 46M600 60C680 44 730 24 812 26S930 40 1012 8', 1.2],
+],
+  STARS = [[84, 22, 56], [214, 36, 40], [418, 37, 48], [655, 35, 38], [850, 34, 64], [940, 28, 30]]
+const crewLight = `<svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="cl-star"><stop stop-color="#fff"/><stop offset=".3" stop-color="#fffbe8" stop-opacity=".9"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/></radialGradient></defs>${LIGHT.map(([d, w]) => [[9, 0.1], [4.5, 0.14], [2.2, 0.3], [1, 0.85]].map(([k, o]) => `<path d="${d}" stroke-width="${(w * k).toFixed(1)}" stroke-opacity="${o}"/>`).join('')).join('')}${STARS.map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r * 0.3).toFixed(1)}"/><ellipse cx="${x}" cy="${y}" rx="${(r * 0.36).toFixed(1)}" ry="${(r * 0.36).toFixed(1)}"/>`).join('')}</svg>`
 export function createCrewPage(ask) {
   const box = make('div', 'crewlist'),
-    el = showMore(make('div', 'page crew', box))
+    el = showMore(make('div', 'page crew', [box, make('i', 'crew-light', {html: crewLight})]))
   let was = ''
   return {
     el,

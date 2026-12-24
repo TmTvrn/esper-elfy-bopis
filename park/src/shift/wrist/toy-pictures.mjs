@@ -49,20 +49,21 @@ function studio(end = SIZE) {
     small = document.createElement('canvas'),
     scene = new T.Scene(),
     cam = new T.PerspectiveCamera(22, 1, 0.01, 40),
-    sun = new T.DirectionalLight('#fff4dc', 3.4),
-    cool = new T.DirectionalLight('#9fe4ff', 1.5)
+    sun = new T.DirectionalLight('#fff1d6', 2.9),
+    cool = new T.DirectionalLight('#9fe4ff', 1.9)
   sun.position.set(-2, 4, 5)
   cool.position.set(4, 1, -2)
-  scene.add(sun, cool, new T.HemisphereLight('#ffffff', '#b9d4ee', 1.7))
+  scene.add(sun, cool, new T.HemisphereLight('#f6f9ff', '#8fa9d6', 1.25))
   const target = new T.WebGLRenderTarget(size, size, {type: T.HalfFloatType, samples: 4}),
     page = document.createElement('canvas')
   page.width = page.height = size
   small.width = small.height = end
   return {size, small, scene, cam, target, page, pixels: new Uint16Array(size * size * 4)}
 }
-// from the renderer's light to the page's colors
+// From the renderer's light to the page's colors. Above KNEE the light is held back softly, so white boxes keep their edges.
+const KNEE = 0.6
 const print = v => {
-  const c = Math.min(1, Math.max(0, v))
+  const c = v < KNEE ? Math.max(0, v) : KNEE + (1 - KNEE) * (1 - Math.exp((KNEE - v) / (1 - KNEE)))
   return 255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055)
 }
 function take(name) {

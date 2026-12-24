@@ -36,15 +36,15 @@ void main(){
  for(int i=0;i<4;i++){float f=float(i);
   float y=line+.13+.135*f+(mod(f,2.)*2.-1.)*p.x*(.07+.02*f)+.035*sin(p.x*(1.3+.3*f)+uT*(.05+.015*f)+f*1.9);
   float e=p.y-y;float sheet=smoothstep(-.2,0.,e)*step(e,0.),run=.45+.55*sin(p.x*1.7+f*2.4+uT*.11);
-  sky+=vec3(.8,.9,1.)*sheet*sheet*.055+vec3(.86,.93,1.)*(exp(-abs(e)*520.)*.36+exp(-abs(e)*70.)*.07)*run;}
+  sky+=vec3(.8,.9,1.)*sheet*sheet*.055+vec3(.86,.93,1.)*(exp(-abs(e)*480.)*.42+exp(-abs(e)*70.)*.09)*run;}
  // where clock and date hang, the sky keeps still enough to be read
  sky=mix(sky,uVeil.rgb,uVeil.a*smoothstep(.72,.86,p.y));
  vec3 c=sky,haze=mix(uLow,uMid,.55);
  // hills in the haze, and the park's islands at both ends
  float far=line+.012+.017*vn(vec2(p.x*5.+3.,1.))+.008*vn(vec2(p.x*17.,4.));
  c=mix(c,mix(haze,uSea,.22),smoothstep(.003,-.003,p.y-far)*.75);
- if(p.y>line-.002&&abs(p.x)>side-.26){vec2 q=vec2(p.x<0.?-p.x-side:p.x-side,p.y-line)*.86;vec2 k=isle(q);
-  c=mix(c,mix(uMid*vec3(.8,.62,.78),uSea,.25),k.x*.88);c=mix(c,mix(uLow,uSun,.5),k.y*smoothstep(-.03,.1,q.y)*.55);
+ if(p.y>line-.002&&abs(p.x)>side-.26){vec2 q=vec2(p.x<0.?-p.x-side:p.x-side,p.y-line)*1.16;vec2 k=isle(q);
+  c=mix(c,mix(uMid*vec3(.86,.56,.7),uSea,.16),k.x*.9);c=mix(c,mix(uLow,uSun,.5),k.y*smoothstep(-.03,.1,q.y)*.55);
   c+=uSun*.7*exp(-length((q-vec2(0.,.045))*vec2(1.,1.6))*26.);}
  // the sea takes the sky near the horizon and its own color further down
  if(p.y<line){float y=line-p.y,k=y/line,z=1./(y+.035);
@@ -61,14 +61,14 @@ void main(){
   float words=smoothstep(uFoot+.03,uFoot-.02,p.y)*smoothstep(.2*uFoot,.42*uFoot,p.y); // quiet behind the lowest lines
   // what the pods throw on it: a sheen, broken into flakes by the ripples
   for(int i=0;i<8;i++){vec4 b=uPool[i];float dx=(p.x-b.x)/b.z,dy=(b.y-p.y);if(abs(dx)>2.4||dy<-.03)continue;
-   float g=exp(-dx*dx*1.5)*smoothstep(-.03,.025,dy)*exp(-max(0.,dy)*15.)*b.w*(1.-words*.65);
+   float g=exp(-dx*dx*1.15)*smoothstep(-.03,.025,dy)*exp(-max(0.,dy)*11.)*b.w*(1.-words*.65);
    float core=exp(-dx*dx*5.);
-   c=mix(c,uPoolC[i]*1.1+.06,min(.92,g*(.3+1.6*flake)));c+=mix(uPoolC[i],vec3(1.,.85,.62),.4)*g*core*flake*flake*.7;}
+   c=mix(c,uPoolC[i]*1.05+.04,min(.9,g*(.62+1.2*flake)));c+=mix(uPoolC[i],vec3(1.,.8,.72),.45)*g*core*(.14+flake*flake*1.5);}
   // the lines that light draws on shallow waves
   float zz=1./(y+.12);vec2 v=vec2(p.x*(3.+zz*.7),zz*6.-uT*.06);v+=.35*vec2(vn(v*1.7+uT*.1),vn(v*1.5-uT*.08));
   float lines=thread(vn(v*1.3))+.7*thread(vn(v*2.3+7.));
   c+=mix(uMid,vec3(.55,.9,1.),.55)*lines*.16*smoothstep(.1,.4,k)*(1.-words*.72);
-  c+=uLow*smoothstep(.006,0.,y)*.35;}
+  c+=uLow*smoothstep(.02,0.,y)*.12;}
  float under=smoothstep(uFoot+.02,uFoot-.03,p.y);
  // bubbles, thin as breath
  for(int i=0;i<12;i++){float f=float(i);float r=.008+.034*pow(h21(vec2(f,3.)),2.);
@@ -83,13 +83,17 @@ void main(){
  c=mix(c,vec3(.94,.99,1.),uLeave);
  c+=(h21(gl_FragCoord.xy+fract(uT))-.5)/160.;
  gl_FragColor=vec4(c,1.);}`
-const POD = `precision highp float;varying vec2 vUv;uniform sampler2D tIn;uniform vec2 uSize,uBox;uniform vec4 uR;uniform float uT,uU,uLit,uGo,uOpen,uDay;uniform vec2 uLook;uniform vec3 uTint,uTouch;
+const POD = `precision highp float;varying vec2 vUv;uniform sampler2D tIn;uniform vec2 uSize,uBox;uniform vec4 uR;uniform float uT,uU,uLit,uGo,uOpen,uDay,uRound;uniform vec2 uLook;uniform vec3 uTint,uTouch;
 ${PRINT}
 ${NOISE}
 float sd(vec2 p,vec2 b,vec4 r){float k=p.x>0.?(p.y>0.?r.y:r.z):(p.y>0.?r.x:r.w);vec2 q=abs(p)-b+k;return min(max(q.x,q.y),0.)+length(max(q,0.))-k;}
 float field(vec2 p){ // the sides swell and breathe a little
  float s=sin(uT*.9+uSize.x)*1.2*uU;vec2 b=uBox;float bow=.045*min(b.x,b.y);
- b.y-=bow*(p.x*p.x)/(b.x*b.x)-s*.4;b.x-=bow*(p.y*p.y)/(b.y*b.y)+s*.4;return sd(p,b,uR);}
+ b.y-=bow*(p.x*p.x)/(b.x*b.x)-s*.4;b.x-=bow*(p.y*p.y)/(b.y*b.y)+s*.4;
+ float box=sd(p,b,uR);if(uRound<.01)return box;
+ // the small ones are blown rounder: a full oval without a flat side
+ vec2 e=uBox+vec2(-s,s)*.4,q=abs(p)/e+1e-4,z=pow(q,vec2(2.1));float f=pow(z.x+z.y,1./2.1);
+ vec2 gr=pow(q,vec2(1.1))/e*pow(f,-1.1);return mix(box,(f-1.)/length(gr),uRound);}
 float arc(float a,float at,float w){return smoothstep(w,0.,abs(mod(a-at+3.1416,6.2832)-3.1416));}
 float band(float v,float at,float w){v=(v-at)/w;return exp(-v*v);}
 void main(){
@@ -108,9 +112,9 @@ void main(){
  vec2 away=p-uTouch.xy;float far=length(away),age=uTouch.z,run=age*(uBox.x+uBox.y)*1.5;
  float wave=age<1.?sin((far-run)*.13)*exp(-abs(far-run)*.05)*(1.-age):0.;q-=away/max(far,1.)*wave*15.;
  vec2 uv=q/(uBox*2.)*.95+.5+uLook*.022*(1.-lens); // the small world lies behind the glass, so it moves against the pointer
- vec3 c;float ca=.009*lens,soft=lens*3.;c.r=texture2D(tIn,uv+n*ca,soft).r;c.g=texture2D(tIn,uv,soft).g;c.b=texture2D(tIn,uv-n*ca,soft).b;
- vec3 far1=texture2D(tIn,uv,4.).rgb;c+=max(vec3(0.),far1-.55)*.32; // lamps bloom
- c=page(film(c*.64));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.14);
+ vec3 c;float ca=.009*lens,soft=lens*2.4-.2;c.r=texture2D(tIn,uv+n*ca,soft).r;c.g=texture2D(tIn,uv,soft).g;c.b=texture2D(tIn,uv-n*ca,soft).b;
+ vec3 far1=texture2D(tIn,uv,4.).rgb;c+=max(vec3(0.),far1-.8)*.3; // lamps bloom
+ c=page(film(c*.67));c=mix(c,c*c*(3.-2.*c),.34);c=max(vec3(0.),mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.1));
  // still wrapped: milk in the glass, which clears from the middle
  if(uOpen<.999){float turn=net(p/uU*.022+uTint.xy*4.,uT*.55);vec3 milk=mix(uTint,vec3(1.),.34+.3*p.y/uBox.y)+turn*turn*.3;
   float clear=smoothstep(0.,.3,uOpen*1.5-length(g)*.8-.18*sin(ang*3.+uTint.z*9.)*(1.-uOpen));
@@ -118,21 +122,28 @@ void main(){
  vec3 iris=.5+.5*cos(ang*2.+vec3(.4,2.5,4.4)+g.x*1.5),pale=mix(mix(uTint,vec3(1.),.42),iris,.3); // a soap skin: its color turns with the edge
  // the wall of the bubble: a milky band, darker just inside it, so that the world looks deep
  c*=1.-.18*band(in1,.2,.12)*(.4+.6*smoothstep(-.6,.6,g.y));
- c=mix(c,pale,clamp(lens*.52+.05*s,0.,.8));
+ c=mix(c,pale,clamp(lens*.3,0.,.5));
  c+=vec3(1.)*max(0.,wave)*.22;
  // light pools at the bottom, and water plays in it
  float low=smoothstep(-.35,-1.,g.y);c+=mix(uTint,vec3(1.),.35)*low*(.05+.26*band(in1,.05,.09));
  if(g.y<-.4){float ny=net(p/uU*.03+vec2(0.,uT*.1),uT*.7);c+=vec3(1.)*ny*ny*.3*smoothstep(-.4,-1.,g.y);}
  // reflections: a long window at the upper left, a short one at the right, a warm one below
+ // a broad sheen over the upper left, as on a blown ball
+ c+=vec3(.75,.88,1.)*.13*smoothstep(.95,.35,length(g-vec2(-.34,.42)))*smoothstep(.12,.3,in1)*smoothstep(.2,.55,length(g-vec2(-.06,.1)));
  float h1=arc(ang,2.35,.95),h2=arc(ang,.72,.5),h3=arc(ang,-.72,.75),h4=arc(ang,-2.3,.6);
- c+=vec3(1.)*(h1*h1*.62*band(in1,.115,.036)+arc(ang,2.2,.3)*.5*band(in1,.2,.02)+h1*.2*smoothstep(.42,.1,in1)*smoothstep(.0,.1,in1)+arc(ang,.8,.16)*.6*band(in1,.15,.028));
+ c+=vec3(1.)*(h1*h1*.62*band(in1,.115,.036)+arc(ang,2.2,.3)*.5*band(in1,.2,.02)+h1*.13*smoothstep(.42,.1,in1)*smoothstep(.0,.1,in1)+arc(ang,.8,.16)*.6*band(in1,.15,.028));
  c+=mix(vec3(1.),pale,.3)*(h2*.7*band(in1,.085,.026)+h3*.55*band(in1,.075,.03)+h4*.42*band(in1,.08,.022));
+ // and thin bright threads that follow the wall, broken where the skin folds
+ float fold=vn(vec2(ang*3.2+uTint.x*20.,in1*7.));
+ c+=mix(vec3(1.),iris,.35)*(band(in1,.165+.03*sin(ang*2.+uTint.y*9.),.011)*smoothstep(.35,.95,fold)*.3+band(in1,.05,.012)*(.25+.5*smoothstep(.35,.75,vn(vec2(ang*2.3+4.,1.)))));
+ vec2 dot1=vec2(.06*sin(uTint.x*31.),.07*sin(uTint.z*47.));
+ c+=vec3(1.)*(smoothstep(.055,.015,length((g-vec2(-.6,.5)-dot1)*mat2(.75,.66,-1.5,1.7)))*.7+smoothstep(.028,.006,length(g-vec2(.68,.38)-dot1.yx*1.6))*.55);
  // two edges, as every bubble has
- float rim=smoothstep(2.5,1.1,abs(px+2.)),rim2=smoothstep(1.5,.2,abs(px+R/uU*.055+3.5));
- vec3 edge=mix(mix(pale,vec3(1.),.62),iris*1.15,.22);
- c=mix(c,edge,rim*(.8+.2*max(h1,h3)));c=mix(c,edge,rim2*(.1+.34*max(h1,max(h2,h3))));
+ float rim=smoothstep(2.4,.8,abs(px+1.7)),rim2=smoothstep(1.5,.2,abs(px+R/uU*.055+3.5));
+ vec3 edge=mix(mix(pale,vec3(1.),.72),iris*1.15,.2);
+ c=mix(c,edge,rim*.62);c=mix(c,vec3(1.),smoothstep(1.35,.35,abs(px+1.5))*(.55+.45*max(h1,h3))*(1.-uDay*.4));c=mix(c,edge,rim2*(.1+.34*max(h1,max(h2,h3))));
  // chosen: the wall itself is lit
- c=mix(c,mark,clamp(uLit*exp(px*.1)*.72,0.,1.));c=mix(c,mix(vec3(.88,1.,1.),mark,uDay*.5),uLit*(smoothstep(2.6,.5,abs(px+2.4))*.95+.55*rim2));
+ c=mix(c,mark,clamp(uLit*exp(px*.1)*.72,0.,1.));c=mix(c,mix(vec3(.88,1.,1.),mark,uDay*.5),uLit*(smoothstep(2.9,.7,abs(px+2.4))+.55*rim2));
  c=mix(c,mix(mix(uTint*.5,vec3(.1,.16,.36),.4),mark*.7,uLit),smoothstep(1.3,0.,abs(px))*.4*uDay);
  float a=smoothstep(1.,-.5,px);
  a+=(1.-a)*halo.a*step(-.6,px);gl_FragColor=vec4(px>-.6?mix(halo.rgb,c,smoothstep(1.,-.5,px)):c,a*(1.-smoothstep(.75,1.,uGo)));}`
@@ -195,7 +206,7 @@ export function createHomeGlass(canvas, {hour = 9} = {}) {
      * Where a pod is now: its middle and size in pixels of the page. rest: its size when nothing happens. radii: from the top left, clockwise.
      * open: 0 still wrapped, 1 clear. look: where the pointer is, -1 to 1 each way. unit: a pixel of the drawing. pool: the height on the page where its light meets the water. touch: [x, y, seconds] of the last press, from the middle.
      */
-    place(id, {x, y, w, h, rest, radii, lit = 0, go = 0, open = 1, look = [0, 0], unit = 1, pool, touch = [0, 0, 9], tint, lamp = tint}) {
+    place(id, {x, y, w, h, rest, radii, lit = 0, go = 0, open = 1, look = [0, 0], unit = 1, pool, touch = [0, 0, 9], tint, lamp = tint, round = 0}) {
       let p = pods.get(id)
       if (!p) {
         const mat = new T.ShaderMaterial({
@@ -212,6 +223,7 @@ export function createHomeGlass(canvas, {hour = 9} = {}) {
             uLook: {value: new T.Vector2()},
             uTouch: {value: new T.Vector3(0, 0, 9)},
             uGo: {value: 0},
+            uRound: {value: 0},
             uTint: {value: new T.Vector3()},
           },
           vertexShader: 'varying vec2 vUv;uniform vec4 uAt;void main(){vUv=uv;gl_Position=vec4(uAt.xy+position.xy*uAt.zw,0.,1.);}',
@@ -240,6 +252,7 @@ export function createHomeGlass(canvas, {hour = 9} = {}) {
       U.uLook.value.set(...look)
       U.uTouch.value.set(...touch)
       U.uGo.value = go
+      U.uRound.value = round * (1 - Math.min(1, go * 3))
       U.uTint.value.copy(raw(tint))
       p.mesh.visible = w > 4
       p.mesh.renderOrder = go > 0 ? 99 : p.order
@@ -249,11 +262,12 @@ export function createHomeGlass(canvas, {hour = 9} = {}) {
       if (light) {
         light.set((x - W / 2) / H, 1 - pool / H, (w * 0.36) / H, (go ? 0 : 0.85 + 0.3 * lit) * Math.min(1, w / rest[0]))
         const pure = u.uPoolC.value[p.order].copy(raw(lamp))
-        pure.multiply(pure).lerp(AQUA, lit * 0.8)
+        pure.lerp(pure.clone().multiply(pure), 0.45).lerp(AQUA, lit * 0.8)
       }
       if (!go) {
         // The texture keeps the size of the pod at rest while the pod swells and shrinks.
-        p.want = [Math.max(8, Math.round(rest[0] * ratio)), Math.max(8, Math.round(rest[1] * ratio))]
+        const fine = ratio > 1.2 ? 1.25 : 1.6 // on a coarse screen the edges need more
+        p.want = [Math.max(8, Math.round(rest[0] * ratio * fine)), Math.max(8, Math.round(rest[1] * ratio * fine))]
       }
     },
     draw(t, boot, leave) {

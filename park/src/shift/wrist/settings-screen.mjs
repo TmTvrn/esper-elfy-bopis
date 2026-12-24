@@ -11,11 +11,12 @@ import {openScreen, skinOf, make, pane, tabs, toggle, slider, pick, button, show
 const css = `
 .dw-settings .dw-tabs{padding:var(--s-4) var(--s-32) 0;gap:max(8px,var(--s-12));z-index:1;flex-wrap:wrap} /* own: two targets are never nearer */
 .dw-settings .dw-tabs>.vine{display:none}
-.dw-settings .dw-pane{margin-top:var(--s-20)}
+.dw-settings .dw-pane{margin-top:var(--s-20);padding-top:var(--s-8);padding-bottom:var(--s-16)}
 .dw-settings h2{font:var(--f-hero);margin-bottom:var(--s-2)}
 @media(max-height:520px){.dw-settings h2{font:var(--f-title);margin-bottom:0}.dw-settings .dw-tabs{padding-top:0}}`
 // Rounder than the kit's pods: buds, buttons and the open drop are as smooth as in water.
 const DROP = {r: [0.5, 0.5, 0.5, 0.5], bow: 0}
+const BUD = {r: [0.47, 0.47, 0.47, 0.47], bow: 1.3}
 const smooth = e => {
   for (const b of [e, ...e.querySelectorAll('.dw-button')]) if (b.matches('.dw-button')) skinOf(b)?.shape(DROP)
   return e
@@ -136,7 +137,7 @@ export function openSettings({settings = loadSettings(), changed, back, more = [
   // the kit's tabs turn from bud to pod; these keep one round shape and only fill with light
   bar.dw.set = id => {
     choose(id)
-    for (const b of bar.querySelectorAll('.dw-tab')) skinOf(b).shape(DROP)
+    for (const b of bar.querySelectorAll('.dw-tab')) skinOf(b).shape(BUD)
   }
   bar.dw.set(last)
   show(last)

@@ -14,14 +14,14 @@ const css = `
 /* What the wet glass is made of. The gold of its edge is light, not a sign: nothing here is filled with amber. */
 .dw-page{--steel:color-mix(in srgb,var(--line) 66%,#8db4c6);--gilt:var(--rim-b);--gilt-low:var(--rim-b);--gilt-a:#fff} /* page-glass.mjs sets the last three for the hour */
 .dw-page.wet{background:none}
-.dw-page.wet>.box{position:relative;isolation:isolate;--edge:var(--s-48);width:min(max(700px,calc(904*var(--u))),100%)}
+.dw-page.wet>.box{margin-top:calc(-7*var(--u));position:relative;isolation:isolate;--edge:var(--s-48);width:min(max(700px,calc(904*var(--u))),100%)}
 .page-glass{position:absolute;z-index:-1;pointer-events:none}
 .dw-pane.painted>.dw-skin{display:none}
-.dw-page.wet:not(.dw-night)>.box{--name:color-mix(in srgb,var(--ink) 72%,#1a0630);color:var(--name)}.dw-page.wet:not(.dw-night)>.box :is(.dw-dressed,b,.said,.value){color:var(--name)}
-.dw-page.wet:not(.dw-night) .dw-pane{--dim:color-mix(in srgb,var(--ink) 92%,var(--rim-b))}
+.dw-page.wet:not(.dw-night)>.box{--name:color-mix(in srgb,var(--ink) 45%,#1a0630);color:var(--name)}.dw-page.wet:not(.dw-night)>.box :is(.dw-dressed,b,.said,.value){color:var(--name)}
+.dw-page.wet:not(.dw-night) .dw-pane{--dim:color-mix(in srgb,var(--ink) 62%,#1a0630)}
 .dw-page.wet :is(.dw-tab:not([aria-selected=true]),.dw-button:not(.action,.danger))>.dw-skin .gf{stop-color:color-mix(in srgb,var(--b) 55%,var(--gilt-a));stop-opacity:.85}
 /* tabs: buds of the same sap; the open one is a drop of bright water */
-.dw-page.wet .dw-tab{font:var(--f-label);line-height:1;color:var(--ink);padding-inline:var(--s-16);min-height:calc(max(40px,42*var(--u)))}
+.dw-page.wet .dw-tab{font:var(--f-label);line-height:1;color:var(--ink);padding-inline:calc(var(--s-12) + var(--s-2));min-height:calc(max(40px,42*var(--u)))}
 .dw-page.wet .dw-tab .dw-skin{opacity:1}
 .dw-page.wet :is(.dw-tab,.dw-button:not(.action,.danger))>.dw-skin{--wall:1;filter:drop-shadow(0 0 calc(3*var(--u)) color-mix(in srgb,var(--gilt) 62%,transparent)) drop-shadow(0 calc(3*var(--u)) calc(3*var(--u)) color-mix(in srgb,var(--deep) 34%,transparent))}
 .dw-page.wet :is(.dw-tab,.dw-button:not(.action,.danger))>.dw-skin .ra{stop-color:var(--gilt-a)}
@@ -40,12 +40,12 @@ const css = `
 .dw-page.wet .dw-tab[aria-selected=true] .dw-skin .gleam{fill-opacity:.8}
 /* lines */
 .dw-page.wet .dw-lines{gap:0}
-.dw-page.wet .dw-lines>*{padding-block:var(--s-12)}
-.dw-page.wet .dw-lines :is(.dw-row,.dw-toggle,.dw-slider,.dw-pick){min-height:calc(max(56px,72*var(--u)))}
-.dw-page.wet .dw-lines>*+*:before{top:-1px;height:2px;background:linear-gradient(color-mix(in srgb,var(--rim-b) 60%,var(--gilt)) 50%,color-mix(in srgb,#fff 60%,transparent) 50%);opacity:1}
+.dw-page.wet .dw-lines>*{padding-block:var(--s-6)}
+.dw-page.wet .dw-lines :is(.dw-row,.dw-toggle,.dw-slider,.dw-pick){min-height:calc(max(56px,60*var(--u)))}
+.dw-page.wet .dw-lines>*+*:before{top:-1px;height:2px;background:linear-gradient(color-mix(in srgb,var(--gilt) 62%,color-mix(in srgb,var(--deep) 40%,var(--b))) 50%,color-mix(in srgb,#fff 45%,transparent) 50%);opacity:1}
 .dw-night.wet .dw-lines>*+*:before{background:linear-gradient(var(--rim-b) 50%,transparent 50%)!important;opacity:.6!important}
 .dw-page.wet .dw-lines :is(b,.value){font:var(--f-title)}
-.dw-page.wet .dw-lines .dw-dim{font:var(--f-body);line-height:1.3}
+.dw-page.wet .dw-lines .dw-dim{font:var(--f-body);line-height:1.15}.dw-page.wet .dw-lines b{line-height:1.12}
 .dw-page.wet .dw-lines .said{font:var(--f-label);color:var(--ink)}
 .dw-page.wet .dw-lines .dw-toggle{gap:var(--s-16)}
 .dw-page.wet .dw-lines .ends{font:var(--f-body);color:var(--dim);line-height:1.2}
@@ -53,7 +53,7 @@ const css = `
 /* The ring says where you are; the browser's own line around a slider would show behind it. */
 :where(.dw-page) .dw-slider:focus-visible{outline:none}
 /* slider: glowing water in a tube, and a bead of it to hold */
-.dw-page.wet .dw-slider .track{height:calc(max(30px,35*var(--u)));--bead:calc(max(30px,35*var(--u)))}
+.dw-page.wet .dw-slider .track{height:calc(max(30px,35*var(--u)));--bead:calc(max(27px,29*var(--u)))}
 .dw-page.wet .dw-slider .dw-tube{inset:22% 0;overflow:visible;background:color-mix(in srgb,var(--well) 76%,transparent);box-shadow:inset 0 calc(2.5*var(--u)) calc(4*var(--u)) color-mix(in srgb,var(--deep) 42%,transparent),inset 0 0 0 calc(1.6*var(--u)) color-mix(in srgb,var(--steel) 66%,transparent),0 calc(1.6*var(--u)) 0 #ffffffb0}
 .dw-page.wet .dw-slider .dw-tube:before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--bead)/2 + (100% - var(--bead))*var(--p,0));border-radius:99px;box-shadow:0 0 calc(8*var(--u)) #2fd8f4c0,0 0 calc(2*var(--u)) #7ff3ff;background:
 radial-gradient(circle at 13% 62%,#ffffffd0 0 calc(1.3*var(--u)),#fff0 calc(2*var(--u))),radial-gradient(circle at 34% 70%,#ffffffa0 0 calc(1*var(--u)),#fff0 calc(1.7*var(--u))),radial-gradient(circle at 62% 60%,#ffffffc0 0 calc(1.6*var(--u)),#fff0 calc(2.3*var(--u))),radial-gradient(circle at 80% 72%,#ffffff90 0 calc(.9*var(--u)),#fff0 calc(1.6*var(--u))),
@@ -63,10 +63,10 @@ linear-gradient(#fff0 8%,#ffffffd8 13% 21%,#ffffff20 34%,#fff0 62%,#b7fbff 84%,#
 .dw-page.wet .dw-slider .bead>.dw-skin{display:none}
 .dw-page.wet .dw-slider .bead{border-radius:50%;background:radial-gradient(circle at 36% 26%,#fff 0 9%,#fff0 17%),radial-gradient(circle at 70% 76%,#fff 0 4%,#fff0 9%),radial-gradient(circle at 60% 90%,#e4ffffd8,#fff0 36%),radial-gradient(circle at 40% 32%,#e6faff,#a3e0f4 40%,#58b9db 76%,#2787ad);box-shadow:0 0 0 calc(1.8*var(--u)) #1d86a6,0 0 0 calc(3*var(--u)) #a6f3ffd0,0 calc(4*var(--u)) calc(6*var(--u)) calc(2*var(--u)) color-mix(in srgb,var(--deep) 42%,transparent),inset 0 0 calc(5*var(--u)) #ffffff90} /* own: as above */
 .dw-page.wet .dw-slider .usual{height:16%;top:-2%;width:3px;opacity:.85}
-@container (min-width:34em){.dw-page.wet .dw-lines .dw-slider{grid-template-columns:minmax(0,1fr) calc(max(200px,268*var(--u))) 3.2em;min-height:calc(max(60px,78*var(--u)));row-gap:var(--s-2)}.dw-page.wet .dw-lines .dw-slider>.value{justify-self:end}}
+@container (min-width:34em){.dw-page.wet .dw-lines .dw-slider{grid-template-columns:minmax(0,1fr) calc(max(200px,268*var(--u))) 3.2em;min-height:calc(max(60px,66*var(--u)));row-gap:var(--s-2)}.dw-page.wet .dw-lines .dw-slider>.value{justify-self:end}}
 /* the great button at the foot */
 .dw-page.wet .dw-actions .dw-icon circle{display:none}
-.dw-page.wet .dw-actions{margin-top:var(--s-12)}
+.dw-page.wet .dw-actions{margin-top:var(--s-6)}
 .dw-page.wet .dw-actions .dw-button{font:var(--f-title);padding:var(--s-12) var(--s-24) calc(var(--s-12) + var(--sink));gap:var(--s-12)}
 .dw-page.dw-strong{--steel:var(--ink)}
 .dw-page.dw-strong .dw-pane{--dim:var(--ink)}

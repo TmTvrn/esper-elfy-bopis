@@ -1,14 +1,15 @@
 // Seven thirty in the crew hall: who is in and who is not, Ottaline's two lines, the cuff on its stand, a cart to choose.
 import * as T from 'three'
 import {openScreen, pod, make, button, badge, drop, dress, skinOf, voice, showMore, addCss} from '../wrist/kit.mjs'
-import {thicken, orb, sheet} from '../wrist/thick-glass.mjs'
+import {thicken, orb} from '../wrist/thick-glass.mjs'
 import {PEOPLE, IDS} from './people.mjs'
 import {BRIEF} from './lines-manager.mjs'
 import {AWAY, CARTS, ROSTER} from './lines-clockin.mjs'
 import {portraits} from './portraits.mjs'
+import {polish} from './figures/polish.mjs'
 import {hold} from './scene.mjs'
 import {CART_MARKS} from './cart-marks.mjs'
-import {CSS, water, shine} from './clockin-look.mjs'
+import {CSS, card, water, shine} from './clockin-look.mjs'
 
 const LONG = {r: [0.5, 0.5, 0.5, 0.5], bow: 0} // a long pod with round ends
 const EYE = {x: -50.2, y: 1.85, z: 25.4},
@@ -76,6 +77,7 @@ export function createClockIn({kit, crew}) {
     live = null
     s.screen.close()
     s.prop.end()
+    for (const off of s.skins) off()
     kit.parts.wrist?.hide?.(false)
     s.release()
   }
@@ -140,11 +142,12 @@ export function createClockIn({kit, crew}) {
         ),
       make('div', 'dw-actions', go),
     ])
-    thicken(panel, {path: sheet, within: water, over: shine})
+    thicken(panel, {path: card, within: water, over: shine})
     skinOf(go).shape(LONG)
     thicken(go)
     const screen = openScreen({inside: panel, first: go, back: () => (done(day, cart), true)})
-    const prop = stand(),
+    const skins = [...crew.members.values()].filter(m => m.figure).map(m => polish(m.figure.group)), // they stand close to the lens here
+      prop = stand(),
       at = new T.Vector3()
     kit.parts.wrist?.hide?.(true)
     // Ottaline says her two lines while you read them, one after the other
@@ -171,7 +174,7 @@ export function createClockIn({kit, crew}) {
       prop.spin(t)
       kit.draw()
     })
-    live = {screen, prop, release}
+    live = {screen, prop, skins, release}
   }
 
   return {

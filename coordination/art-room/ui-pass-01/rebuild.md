@@ -34,4 +34,4 @@ The finished pictures are in [targets/](targets/). The screens stay live: real t
 
 ## Built
 
-All nine screens are rebuilt. `built/` shows them: 01 to 07 as they look in the running park, 08 and 09 on the test page. Still open: the lettering, which waits for Steven's own alphabet, the smoothness on a real graphics card, and whether the five glass painters named in the [wrist notes](../../../park/src/shift/wrist/README.md) can become fewer.
+All nine screens are rebuilt. Two more rounds then brought each one closer to its target. `built/` shows them: 05 in the running park, the others on the test page. Still open: the lettering, which waits for Steven's own alphabet, the smoothness on a real graphics card, and whether the five glass painters named in the [wrist notes](../../../park/src/shift/wrist/README.md) can become fewer.

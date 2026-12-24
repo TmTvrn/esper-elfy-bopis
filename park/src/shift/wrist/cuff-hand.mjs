@@ -100,7 +100,7 @@ export function lamp(g, x, y, r, ...stops) {
 }
 /** A still bubble: a bright rim, a window at the upper left, light gathered at the lower right. */
 export function bubble(g, x, y, r) {
-  lamp(g, x, y, r, [0, '#bfeaff20'], [0.6, '#7fc4e638'], [0.84, '#e8fbffa0'], [0.94, '#ffffffc0'], [1, '#ffffff00'])
+  lamp(g, x, y, r, [0, '#d9f4ff30'], [0.55, '#6fb6dc50'], [0.78, '#5aa6d078'], [0.88, '#e8fbffc0'], [0.95, '#ffffffd0'], [1, '#ffffff00'])
   g.strokeStyle = '#fffffff0'
   g.lineWidth = Math.max(0.7, r * 0.085)
   g.beginPath()
@@ -114,11 +114,16 @@ export function bubble(g, x, y, r) {
   if (r < 3) return
   g.fillStyle = '#ffffffee'
   g.beginPath()
-  g.ellipse(x - r * 0.33, y - r * 0.38, r * 0.27, r * 0.16, -0.75, 0, Math.PI * 2)
+  g.ellipse(x - r * 0.34, y - r * 0.38, r * 0.32, r * 0.19, -0.75, 0, Math.PI * 2)
   g.fill()
   g.beginPath()
   g.arc(x + r * 0.42, y + r * 0.42, r * 0.1, 0, Math.PI * 2)
   g.fill()
+  g.strokeStyle = '#e4fdffc0'
+  g.lineWidth = r * 0.16
+  g.beginPath()
+  g.arc(x, y, r * 0.6, 0.35, Math.PI * 0.6)
+  g.stroke()
 }
 
 // ---- the arm ----

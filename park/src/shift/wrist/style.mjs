@@ -67,7 +67,7 @@ ${tones}
 
 .dw-icon{width:1.5em;height:1.5em;flex:none;overflow:visible;vertical-align:-.36em}
 .dw-icon .b{fill:currentColor;fill-opacity:.56}.dw-icon .l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dw-icon circle{fill:var(--spark,var(--sap));stroke:currentColor;stroke-width:.9}
-.dw-tote{width:2em;height:2em;flex:none;overflow:visible}.dw-tote text{font:700 10px Elfy Name,system-ui;text-anchor:middle;fill:#1c1430}
+.dw-tote{width:2em;height:2em;flex:none;overflow:visible}.dw-tote text{font:700 11.5px Elfy Name,system-ui;text-anchor:middle;fill:#1c1430}
 
 .dew :where(button){all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:relative;color:var(--ink);min-height:0;background:none;border:0}
 .dew button:hover{background:none}

@@ -6,7 +6,7 @@ import {mixHex} from './mix.mjs'
 
 const INK = '#1d1446',
   GOLD = '#f2b84b',
-  WARM = '#ffca57',
+  WARM = '#ffc04a',
   COPPER = '#c97a45',
   WOOD = '#a5683f',
   STONE = '#8b8fb8',
@@ -16,8 +16,10 @@ const INK = '#1d1446',
 /** A soft light. */
 export function spill(g, x, y, r, color, strong = 1) {
   const c = g.createRadialGradient(x, y, 0, x, y, r)
-  c.addColorStop(0, color)
-  c.addColorStop(0.35, color + '88')
+  c.addColorStop(0, mixHex(color, PAPER, 0.75))
+  c.addColorStop(0.12, mixHex(color, PAPER, 0.3) + 'e0')
+  c.addColorStop(0.34, color + '70')
+  c.addColorStop(0.66, color + '22')
   c.addColorStop(1, color + '00')
   g.globalAlpha = strong
   g.fillStyle = c
@@ -26,20 +28,43 @@ export function spill(g, x, y, r, color, strong = 1) {
   g.fill()
   g.globalAlpha = 1
 }
-/** The brushes: every body is lit from above, darker toward its foot, with a thin edge of its own shade. */
+/**
+ * The brushes: every body is a little solid thing in the light from the upper left. It is darker toward its foot and its right side,
+ * a soft band of light runs along its lit edge and a cool one of shade along the other, and its outline is its own shade.
+ */
 function brushes(g) {
   const dress = (color, y0, y1, lift = 0.46) => {
     const c = g.createLinearGradient(0, y0, 5, y1)
     c.addColorStop(0, mixHex(color, '#fff6e0', lift))
     c.addColorStop(0.42, color)
-    c.addColorStop(1, mixHex(color, '#2b1c6b', 0.4))
+    c.addColorStop(0.72, mixHex(color, '#3a2380', 0.14))
+    c.addColorStop(1, mixHex(color, '#34207a', 0.38))
     return c
   }
   const paint = (p, color, y0, y1, edge = 0.75) => {
     g.fillStyle = dress(color, y0, y1)
     g.fill(p)
     if (!edge) return
-    g.strokeStyle = mixHex(color, INK, 0.5) + 'a0'
+    const t = Math.min(5, Math.abs(y1 - y0) * 0.2) // how far light and shade reach in
+    if (t > 0.4) {
+      g.save()
+      g.clip(p)
+      // What lies outside the same shape moved a little is a crescent: light at the upper left, shade at the lower right.
+      for (const [tint, way, reach, a] of [
+        [mixHex(color, '#2a1a78', 0.6), -1, 1.15, '30'],
+        [mixHex(color, '#2a1a78', 0.66), -1, 0.5, '44'],
+        [mixHex(color, '#ffe9b0', 0.62), 1, 0.85, '58'],
+        [mixHex(color, '#fffbe6', 0.82), 1, 0.3, 'c8'],
+      ]) {
+        const out = new Path2D()
+        out.rect(-400, -400, 800, 800)
+        out.addPath(p, new DOMMatrix([1, 0, 0, 1, way * t * reach * 0.8, way * t * reach]))
+        g.fillStyle = tint + a
+        g.fill(out, 'evenodd')
+      }
+      g.restore()
+    }
+    g.strokeStyle = mixHex(color, INK, 0.58) + 'd0'
     g.lineWidth = edge
     g.stroke(p)
   }
@@ -79,10 +104,11 @@ function brushes(g) {
     /** What stands somewhere darkens the ground around its foot. */
     foot(rx, ry = rx * 0.3, x = 0, y = 0) {
       g.save()
-      g.translate(x + 2, y + 1.5)
+      g.translate(x + 3.5, y + 2)
       g.scale(1, ry / rx)
-      const c = g.createRadialGradient(0, 0, rx * 0.4, 0, 0, rx * 1.15)
-      c.addColorStop(0, '#120c4096')
+      const c = g.createRadialGradient(0, 0, rx * 0.3, 0, 0, rx * 1.15)
+      c.addColorStop(0, '#1b1a5ca8')
+      c.addColorStop(0.6, '#1b1a5c50')
       c.addColorStop(1, '#120c4000')
       g.fillStyle = c
       g.beginPath()
@@ -93,6 +119,25 @@ function brushes(g) {
     shine: (d, a = 0.55) => {
       g.fillStyle = `rgba(255,255,255,${a})`
       g.fill(new Path2D(d))
+    },
+    /** One flat face of a thing with edges. */
+    face(color, d, a = 1) {
+      g.globalAlpha = a
+      g.fillStyle = color
+      g.fill(new Path2D(d))
+      g.globalAlpha = 1
+    },
+    /** A window with light behind it: hottest in the middle of its foot. */
+    lit(d, x, y, r) {
+      const c = g.createRadialGradient(x, y, 0, x, y, r)
+      c.addColorStop(0, '#fffbd6')
+      c.addColorStop(0.45, '#ffd25a')
+      c.addColorStop(1, '#f08a1e')
+      g.fillStyle = c
+      g.fill(new Path2D(d))
+      g.strokeStyle = '#7a3a24'
+      g.lineWidth = 0.8
+      g.stroke(new Path2D(d))
     },
     /** The same again somewhere else, and smaller or turned round. */
     at(x, y, s, draw) {
@@ -111,19 +156,32 @@ const thing = draw => (g, lamp) => {
 }
 
 // ---- things that stand in many places ----
-const LEAF = ['#3f9b56', '#58b567']
-/** Three clouds of leaves, each with its own light. fruit: what hangs in it. */
+const LEAF = ['#1f7043', '#4aa63f']
+/** A clump of leaves: a round shape with a scalloped edge. */
+function clump(b, color, x, y, rx, ry, turn = 0, edge = 0.4) {
+  let d = ''
+  const n = 7
+  for (let i = 0; i <= n; i++) {
+    const a = turn + (i / n) * Math.PI * 2,
+      m = a - Math.PI / n,
+      p = [x + rx * 0.9 * Math.cos(a), y + ry * 0.9 * Math.sin(a)].map(v => v.toFixed(2))
+    d += i ? `Q${(x + rx * 1.24 * Math.cos(m)).toFixed(2)} ${(y + ry * 1.24 * Math.sin(m)).toFixed(2)} ${p}` : `M${p}`
+  }
+  b.body(color, d + 'Z', y - ry, y + ry, edge)
+}
+/** Clouds of leaves, dark ones behind and at the foot, bright ones toward the light. fruit: what hangs in it. */
 function crown(b, y, r, [dark, light], fruit) {
-  b.ball(dark, -r * 0.62, y + r * 0.3, r * 0.66, r * 0.58)
-  b.ball(dark, r * 0.62, y + r * 0.34, r * 0.62, r * 0.54)
-  b.ball(light, 0, y - r * 0.18, r * 0.82, r * 0.74)
-  for (const [x, dy, s] of [
-    [-0.35, -0.42, 0.3],
-    [0.3, -0.2, 0.24],
-    [-0.7, 0.12, 0.22],
-    [0.62, 0.16, 0.2],
-  ])
-    b.ball(mixHex(light, '#f4ffb8', 0.4), x * r, y + dy * r, s * r, s * r * 0.7, 0)
+  const deep = mixHex(dark, '#0f2f5c', 0.42),
+    sun = mixHex(light, '#e8f56a', 0.34)
+  clump(b, deep, r * 0.1, y + r * 0.5, r * 0.94, r * 0.46)
+  clump(b, dark, -r * 0.64, y + r * 0.22, r * 0.6, r * 0.52, 0.4)
+  clump(b, dark, r * 0.66, y + r * 0.24, r * 0.58, r * 0.52, 0.9)
+  clump(b, mixHex(dark, light, 0.5), r * 0.3, y - r * 0.3, r * 0.6, r * 0.54, 0.2)
+  clump(b, light, -r * 0.2, y - r * 0.38, r * 0.62, r * 0.56, 0.7)
+  clump(b, light, r * 0.02, y + r * 0.2, r * 0.56, r * 0.42, 0.1)
+  clump(b, sun, -r * 0.36, y - r * 0.56, r * 0.34, r * 0.28, 0, 0)
+  clump(b, sun, -r * 0.72, y + r * 0.02, r * 0.26, r * 0.2, 0, 0)
+  clump(b, sun, r * 0.36, y - r * 0.12, r * 0.24, r * 0.18, 0, 0)
   if (fruit)
     for (const [x, dy] of [
       [-0.6, 0.45],
@@ -131,14 +189,23 @@ function crown(b, y, r, [dark, light], fruit) {
       [0.55, 0.5],
       [0.3, -0.5],
       [-0.4, -0.15],
+      [0.78, 0.05],
     ])
-      b.ball(fruit, x * r, y + dy * r, r * 0.14, r * 0.14, 0.5)
+      b.ball(fruit, x * r, y + dy * r, r * 0.17, r * 0.17, 0.5)
 }
 const tree = (leaf = LEAF, fruit) =>
   thing(b => {
     b.foot(10)
     b.body(WOOD, 'M-2 1C-1.5-3-1.5-6-2-10H2C1.5-6 1.5-3 3 1Z', -9, 2)
     crown(b, -15, 9, leaf, fruit)
+  })
+/** A bed of green with one side in bloom, where a corner is empty. */
+const bed = (bloom = '#9560dc', leaf = LEAF) =>
+  thing(b => {
+    b.foot(17, 6)
+    crown(b, -9, 9, leaf)
+    b.at(-9, 2, 0.75, b => crown(b, -5, 9, leaf))
+    b.at(10, 3, 0.82, b => crown(b, -6, 9, [mixHex(bloom, '#3a1f8c', 0.42), bloom], mixHex(bloom, PAPER, 0.5)))
   })
 const bush = (leaf = LEAF, bloom) =>
   thing(b => {
@@ -147,24 +214,26 @@ const bush = (leaf = LEAF, bloom) =>
   })
 const lantern = (color = '#5a4a8c') =>
   thing((b, lamp) => {
-    b.foot(5)
+    b.foot(8, 3)
+    lamp(0, 0, 15, '#ffb84d', 0.42)
     b.box(color, -3, -2.5, 6, 3.5, 1.2)
     b.bar(color, 1.8, 'M0-2V-20')
-    b.body(WARM, 'M-3-21L-3.8-28Q0-32 3.8-28L3-21Z', -31, -14)
+    b.body(WARM, 'M-3.4-20.5L-4.4-28Q0-33 4.4-28L3.4-20.5Z', -31, -14)
+    b.ball('#fffbe0', 0, -25, 2.2, 3, 0)
     b.line(mixHex(color, INK, 0.3), 1.3, 'M-4-28Q0-32.5 4-28M-3.2-21H3.2')
-    lamp(0, -25, 19, WARM, 1)
+    lamp(0, -25, 24, '#ffb43a', 1)
   })
 const crystal = (b, x, y, h, w, color) => {
-  b.body(
-    color,
-    `M${x - w} ${y}L${x - w * 0.8} ${y - h * 0.7}L${x} ${y - h}L${x + w * 0.9} ${y - h * 0.72}L${x + w} ${y}Q${x} ${y + 2} ${x - w} ${y}Z`,
-    y - h,
-    y,
-  )
-  b.shine(
-    `M${x - w * 0.8} ${y - h * 0.68}L${x} ${y - h}L${x - w * 0.1} ${y - h * 0.62}L${x - w * 0.2} ${y - 1}L${x - w * 0.8} ${y - 1}Z`,
-    0.42,
-  )
+  const top = [x + w * 0.12, y - h],
+    left = [x - w * 0.86, y - h * 0.7],
+    mid = [x - w * 0.14, y - h * 0.6],
+    right = [x + w * 0.92, y - h * 0.74]
+  b.body(color, `M${x - w * 0.8} ${y}L${left}L${top}L${right}L${x + w * 0.86} ${y}Q${x} ${y + 2} ${x - w * 0.8} ${y}Z`, y - h, y, 0.5)
+  b.face(mixHex(color, PAPER, 0.62), `M${left}L${top}L${mid}Z`, 0.95)
+  b.face(mixHex(color, PAPER, 0.34), `M${left}L${mid}L${x - w * 0.1} ${y + 1}L${x - w * 0.8} ${y}Z`, 0.8)
+  b.face(mixHex(color, '#2c0f8a', 0.5), `M${top}L${right}L${x + w * 0.86} ${y}L${x + w * 0.34} ${y + 1}L${x + w * 0.4} ${y - h * 0.6}Z`, 0.55)
+  b.face('#dff4ff', `M${x - w * 0.5} ${y - h * 0.42}L${x + w * 0.3} ${y - h * 0.5}L${x + w * 0.3} ${y}H${x - w * 0.5}Z`, 0.3)
+  b.line('#ffffffe0', 0.7, `M${left}L${top}L${mid}V${y - h * 0.3}`)
 }
 const crystals = (color, other) =>
   thing((b, lamp) => {
@@ -246,28 +315,48 @@ const keeper = thing((b, lamp) => {
   lamp(31, -44, 13, WARM, 0.45)
 })
 /** The crew's front on the arrival road: steel windows with packing light, a round gate, a balcony of blossom trees. */
-const crewFront = thing((b, lamp) => {
+const crewFront = thing((b, lamp, g) => {
   b.foot(42, 9)
-  b.body('#c9d3ee', 'M-12 1H14L19 14H-19Z', 0, 26, 0)
-  for (const x of [-29, 27])
-    b.at(x, -30, 0.7, b => {
+  // Light falls out of the gate onto the path.
+  const way = g.createLinearGradient(0, 0, 0, 27)
+  way.addColorStop(0, '#ffdf9a')
+  way.addColorStop(0.5, '#f6d9c4d0')
+  way.addColorStop(1, '#dfe4f800')
+  g.fillStyle = way
+  g.fill(new Path2D('M-11 1H12L19 27H-20Z'))
+  b.line('#b9826a70', 0.8, 'M-13 8H14M-15 14.500H16M-17 21H17.500M-4 1L-5 8M5 1L6 8M-8 8L-10 14.500M1 8V14.500M9 8L11 14.500M-3 14.500L-4 21M8 14.500L10 21')
+  for (const x of [-31, 29])
+    b.at(x, -29, 0.7, b => {
       b.bar(WOOD, 2, 'M0 2V-6')
-      crown(b, -10, 8, ['#d9689f', '#ff9ec7'])
+      crown(b, -10, 8, ['#c04a90', '#ff8cc4'])
     })
-  b.box('#7f93c4', -40, -27, 80, 28, 3)
-  b.box('#a9badf', -43, -32, 86, 7, 3)
-  for (const x of [-37, -26, 17, 28]) {
-    b.box(WARM, x, -21, 9, 13, 1)
-    b.line('#5a5f9a', 1, `M${x + 4.5}-21V-8M${x}-14.5H${x + 9}`)
+  b.body('#7d84c0', 'M-42 1V-20Q-42-29-33-29H33Q42-29 42-20V1Z', -29, 2)
+  b.face('#3a3a86', 'M22-29H33Q42-29 42-20V1H22Z', 0.22)
+  b.line('#565a9c70', 0.7, 'M-41-9H-14M-41-17H-14M14-9H41M14-17H41M-33-17V-9M-22-9V0M22-17V-9M33-9V0')
+  b.body('#b9c0ea', 'M-45-27Q-45-33-38-33H38Q45-33 45-27L43-24H-43Z', -34, -23)
+  b.line('#f3f5ff', 1, 'M-43-29Q-42-32-37-32H8')
+  for (const x of [-38, -27, 18, 29]) {
+    b.lit(`M${x} -8V-17Q${x + 4.5}-22 ${x + 9}-17V-8Z`, x + 4.5, -10, 10)
+    b.line('#8a4426', 0.9, `M${x + 4.5}-19.500V-8M${x}-13.500H${x + 9}`)
   }
-  b.body('#8f7fd0', 'M-15 1V-26A15 15 0 0 1 15-26V1Z', -42, 6)
-  b.body('#5f4aa6', 'M-10.5 1V-24A10.5 10.5 0 0 1 10.5-24V1Z', -36, 4)
-  b.body(WARM, 'M-8.5 1V-17H8.5V1Z', -19, 8)
-  b.line('#9a5a2a', 1.2, 'M0 1V-17M-8.5-9H8.5')
-  b.body(GOLD, 'M0-33L1.8-29L6-28.5L3-25.5L3.7-21.5L0-23.5L-3.7-21.5L-3-25.5L-6-28.5L-1.8-29Z', -33, -20)
-  lamp(0, -5, 22, WARM, 0.75)
-  lamp(-27, -13, 13, WARM, 0.45)
-  lamp(27, -13, 13, WARM, 0.45)
+  b.body('#8d78d8', 'M-17 1V-26A17 17 0 0 1 17-26V1Z', -44, 6)
+  // The stones of the arch.
+  for (let i = 0; i <= 8; i++) {
+    const a = Math.PI * (1 + i / 8)
+    b.line('#4c3a9a90', 0.8, `M${(11.5 * Math.cos(a)).toFixed(1)} ${(-26 + 11.5 * Math.sin(a)).toFixed(1)}L${(16.6 * Math.cos(a)).toFixed(1)} ${(-26 + 16.6 * Math.sin(a)).toFixed(1)}`)
+  }
+  b.line('#efe6ff', 1.3, 'M-16 0V-26A16 16 0 0 1 6-40.800')
+  b.body('#4a3796', 'M-11.500 1V-25A11.500 11.500 0 0 1 11.500-25V1Z', -37, 6)
+  b.lit('M-9 1V-17H9V1Z', 0, -4, 15)
+  b.line('#a85a24', 1, 'M0 1V-17M-9-8.500H9M-4.500-17V1M4.500-17V1')
+  b.body(GOLD, 'M0-34L1.8-30L6-29.500L3-26.500L3.700-22.500L0-24.500L-3.700-22.500L-3-26.500L-6-29.500L-1.800-30Z', -34, -21)
+  // The flag of the crew.
+  b.bar('#4c3f78', 1.6, 'M-22-32V-57')
+  b.body('#6a3fd0', 'M-21-56C-16-58-12-53-6-55V-41C-12-39-16-44-21-42Z', -57, -39)
+  b.body('#ffd75e', 'M-13.500-53L-12.400-50.400L-9.800-50L-11.700-48.200L-11.200-45.600L-13.500-46.900L-15.800-45.600L-15.300-48.200L-17.200-50L-14.600-50.400Z', -53, -45, 0)
+  lamp(0, -3, 24, WARM, 0.8)
+  lamp(0, 9, 16, '#ffb84d', 0.4)
+  for (const x of [-33.5, -22.5, 22.5, 33.5]) lamp(x, -12, 9, WARM, 0.5)
 })
 /** The sorting wheel of the dock: twelve baskets in the colors of the lands. */
 const sortingWheel = thing((b, lamp) => {
@@ -308,21 +397,30 @@ const fossil = thing((b, lamp) => {
 })
 /** The robot arch of Relay Works. */
 const relayArch = thing((b, lamp) => {
-  b.foot(25, 6)
-  b.box('#c4633f', -25, -24, 12, 25, 3)
-  b.box('#c4633f', 13, -24, 12, 25, 3)
-  b.box('#b4c2cf', -23, -12, 8, 5, 1.5)
-  b.box('#b4c2cf', 15, -12, 8, 5, 1.5)
-  b.body(WARM, 'M-13 1V-20H13V1Z', -20, 10, 0)
-  b.line('#a5563a', 1.3, 'M-13-7H13M-4 1V-20M4 1V-20')
-  b.body('#eb9360', 'M-27-22C-24-37-10-42 0-42S24-37 27-22L14-20C9-27-9-27-14-20Z', -42, -16)
-  b.ball('#2b3a48', -6, -34, 4.2, 4.6)
-  b.ball('#2b3a48', 6, -34, 4.2, 4.6)
-  b.ball('#8ffcff', -6, -34, 2.3, 2.7, 0)
-  b.ball('#8ffcff', 6, -34, 2.3, 2.7, 0)
-  b.bar('#b4c2cf', 1.5, 'M0-42V-48')
-  b.ball('#ff9238', 0, -49, 2.2)
-  lamp(0, -8, 17, WARM, 0.7)
+  b.foot(27, 7)
+  for (const x of [-26, 13]) {
+    b.box('#b9512f', x, -24, 13, 25, 3)
+    b.box('#b4c2cf', x + 2.5, -15, 8, 5, 1.5)
+    b.line('#6a2a1c90', 0.8, `M${x + 1}-7H${x + 12}M${x + 1}-18H${x + 12}`)
+    b.box('#7a3324', x - 1.5, -2, 16, 4, 1.4)
+  }
+  b.lit('M-13 1V-22H13V1Z', 0, -5, 21)
+  b.line('#a5562a', 1.1, 'M-13-7.500H13M-13-15H13M-6.500 1V-22M0 1V-22M6.500 1V-22')
+  b.body('#e8804a', 'M-28-21C-25-38-11-43 0-43S25-38 28-21L14-19C9-27-9-27-14-19Z', -43, -15)
+  b.face('#7a2418', 'M0-43C11-43 25-38 28-21L14-19C12-24 6-26 0-26Z', 0.16)
+  b.line('#8a3a22a0', 0.8, 'M-22-33L-13-25M22-33L13-25M0-43V-39')
+  b.line('#ffe3c0', 1.3, 'M-26-24C-23-37-12-41 0-41.500')
+  for (const x of [-6.5, 6.5]) {
+    b.ball('#7a3a2c', x, -33.500, 5.2)
+    b.ball('#22344a', x, -33.500, 4.1, 4.1, 0)
+    b.ball('#64ecff', x, -33.500, 2.900, 2.900, 0)
+    b.ball(PAPER, x - 1, -34.700, 1, 1, 0)
+    lamp(x, -33.5, 7, '#7df0ff', 0.6)
+  }
+  b.bar('#b4c2cf', 1.5, 'M0-43V-49')
+  b.ball('#ff9238', 0, -50, 2.4)
+  lamp(0, -7, 20, WARM, 0.75)
+  lamp(0, -50, 7, '#ff9a4a', 0.8)
 })
 const dice = thing((b, lamp, g) => {
   const die = (x, y, s, c, spots) => {
@@ -361,20 +459,25 @@ const engine = thing((b, lamp) => {
 })
 /** Crawler Canyon: a red arch, the ride's loop and a crawler on it. */
 const canyon = thing((b, lamp) => {
-  b.foot(38, 9)
-  b.body(
-    '#c4633f',
-    'M-38 2C-40-12-34-22-30-30C-24-38-14-36-8-33C4-40 20-38 26-28C34-24 38-10 37 2L18 4C19-9 13-18 3-18S-14-9-13 4Z',
-    -38,
-    8,
-  )
-  b.line('#f3a578', 1.7, 'M-34-14C-27-19-20-20-14-21M-31-24C-24-29-16-28-10-26M12-25C20-27 27-22 31-15M22-14C28-15 33-10 35-5')
-  b.bar('#b4c2cf', 2.6, 'M-22 4C-6 4 4 2 5-6C5-13-6-13-6-6C-5 2 8 4 24 4')
-  b.box('#5fd07a', 13, -5, 13, 7, 2.5)
-  b.ball('#2b3a48', 16, 3, 3.2)
-  b.ball('#2b3a48', 23, 3, 3.2)
-  b.box(CREAM, 18, -9, 6, 5, 1.5)
-  lamp(0, -8, 12, WARM, 0.55)
+  b.foot(39, 10)
+  b.body('#b4502c', 'M-40 2C-41-10-36-19-33-27C-29-33-25-31-22-36C-16-41-10-34-4-37C4-42 9-37 14-37C22-38 25-32 29-28C36-24 40-12 38 2Z', -41, 8)
+  b.face('#6a1f1c', 'M14-37C22-38 25-32 29-28C36-24 40-12 38 2H20C24-10 22-26 14-37Z', 0.26)
+  // Layers of the rock.
+  b.line('#ffb98a', 1.5, 'M-32-25C-26-31-24-29-21-33C-15-37-10-31-4-34C2-38 8-34 13-34')
+  b.line('#7a2a1ec0', 1.1, 'M-36-17C-30-22-24-19-18-22M-38-8C-32-12-27-10-20-12M20-24C26-24 30-20 34-14M22-14C28-15 33-10 37-5M-12-32C-8-29-3-31 1-30')
+  b.line('#f08a5a', 1, 'M-36-15.500C-30-20.500-24-17.500-18-20.500M-38-6.500C-32-10.500-27-8.500-20-10.500M20-22.500C26-22.500 30-18.500 34-12.500')
+  // The cave, with light in it.
+  b.body('#4a1426', 'M-15 3C-17-12-11-23 2-23S20-12 18 3Z', -23, 4)
+  b.lit('M-10 3C-11-8-7-16 2-16S14-8 13 3Z', 2, -2, 15)
+  b.bar('#dfe6f2', 2.4, 'M-26 5C-8 5 4 2 6-5C7-12-4-12-4-5C-3 3 10 5 28 5')
+  b.box('#4fc46c', 15, -4, 14, 7, 2.5)
+  b.box('#bff4ff', 19, -8.500, 7, 5.500, 1.8)
+  b.ball('#2b3a48', 18.500, 4, 3.2)
+  b.ball('#2b3a48', 26, 4, 3.2)
+  b.ball('#8fa2b4', 18.500, 4, 1.300, 1.300, 0)
+  b.ball('#8fa2b4', 26, 4, 1.300, 1.300, 0)
+  b.at(-31, 3, 0.55, b => crown(b, -5, 8, LEAF))
+  lamp(2, -4, 19, WARM, 0.8)
 })
 const bike = thing((b, lamp) => {
   b.foot(16, 4)
@@ -742,17 +845,28 @@ const rack = thing(b => {
 })
 /** The Grin Theatre, half a floor up: the smile round the stage. */
 const grin = thing((b, lamp) => {
-  b.foot(40, 9)
-  b.body('#8f1f4a', 'M-40 4C-46-20-34-40 0-42C34-40 46-20 40 4C22 10-22 10-40 4Z', -42, 10)
-  b.body('#2a0f3d', 'M-32-14C-24-23-12-27 0-27S24-23 32-14C28-1 16 4 0 4S-28-1-32-14Z', -27, 6)
-  for (let i = -3; i <= 3; i++) {
-    const x = i * 7.5,
-      y = -25 + Math.abs(i) * 2.3
-    b.box(CREAM, x - 3.3, y, 6.6, 8, 2.2, 0.6)
-    b.box(CREAM, x - 3.3, -6.5 - Math.abs(i) * 1.6, 6.6, 7, 2.2, 0.6)
+  b.foot(42, 10)
+  b.body('#a01c50', 'M-41 4C-47-20-35-41 0-43C35-41 47-20 41 4C22 11-22 11-41 4Z', -43, 11)
+  b.face('#4a0838', 'M16-41C40-36 46-18 41 4C35 6 28 8 22 8.500C36-6 34-28 16-41Z', 0.3)
+  b.line('#ff9cbc', 1.6, 'M-39-8C-39-26-26-37-6-39.500')
+  b.body('#1f0b36', 'M-33-14C-24-24-12-28 0-28S24-24 33-14C29 0 16 5 0 5S-29 0-33-14Z', -28, 6)
+  // The stage behind the teeth is lit.
+  b.lit('M-22-11C-14-17 14-17 22-11C16-3 8-1 0-1S-16-3-22-11Z', 0, -8, 21)
+  b.face('#e8407a', 'M-13-3.500C-6-7 6-7 13-3.500C8-0.500 4 0 0 0S-8-0.500-13-3.500Z', 0.9)
+  for (let i = -4; i <= 4; i++) {
+    const x = i * 6.6,
+      y = -26.5 + Math.abs(i) ** 1.5 * 1.25
+    b.box('#fff3dc', x - 3.1, y, 6.2, 7.6 - Math.abs(i) * 0.4, 2.3, 0.5)
+    if (Math.abs(i) < 4) b.box('#fff3dc', x - 3.1, -4.500 - Math.abs(i) ** 1.5 * 0.9, 6.2, 6.800, 2.3, 0.5)
   }
-  b.body(GOLD, 'M-40-28C-34-46 34-46 40-28C28-39-28-39-40-28Z', -44, -26)
-  lamp(0, -9, 24, '#ff9ecb', 0.6)
+  b.body(GOLD, 'M-42-27C-36-48 36-48 42-27C30-40-30-40-42-27Z', -47, -26)
+  b.line('#fff3c4', 1, 'M-37-32.500C-26-42.500-8-44 6-43.500')
+  for (let i = -4; i <= 4; i++) {
+    const [x, y] = [i * 8.4, -40.2 + i * i * 0.52]
+    b.ball('#fffbe0', x, y, 1.5, 1.5, 0)
+    lamp(x, y, 6, WARM, 0.75)
+  }
+  lamp(0, -8, 24, '#ffb46a', 0.6)
 })
 const nap = thing((b, lamp) => {
   b.foot(23, 5)
@@ -1045,6 +1159,9 @@ const PLACES = {
     [-34.5, 34.5, pipes, 1.12],
     [-33, 53.2, crystals('#a870f5', '#5cc8ff'), 1],
     [-30, 65, grin, 0.9],
+    [33.4, 17.6, tree(LEAF, '#ff8a3c'), 1.25],
+    [27.6, 20.4, tree(LEAF, '#ff8a3c'), 1.05],
+    [-13.6, 7.6, bush(LEAF, '#ffd0e4'), 1.1],
   ],
   1: [
     [0, 26, keeper, 1.12],
@@ -1132,6 +1249,14 @@ export function landmarks({P, D}, level, tight = []) {
       s,
       draw: kind === 'lamp' ? lantern(LANDS[land]?.wall[0]) : (kind === 'tree' ? tree : bush)(leaf && [leaf[0], leaf[1]], leaf?.[2]),
     })
+  }
+  // The upper corners of the larger rooms are green.
+  let n = 0
+  for (const r of P.rooms || []) {
+    const [x, z, w, d] = r.b || []
+    if (String(r.l ?? r.level) !== level || !(w * d > 60)) continue
+    for (const [px, pz] of [[x + 3.6, z + d - 4.4], [x + w - 3.6, z + 2.4]])
+      if (clear(px, pz, 2)) out.push({x: px, z: pz, s: 1.02, draw: bed(['#a06be8', '#a06be8', '#f07fc0'][n++ % 3])})
   }
   return out.sort((a, b) => b.z - a.z)
 }

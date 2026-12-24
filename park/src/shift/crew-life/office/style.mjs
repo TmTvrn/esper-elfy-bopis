@@ -17,21 +17,22 @@ export const CSS = `
 .cl-paper{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:var(--s-16);padding:var(--s-24) var(--s-32)}
 .cl-paper h2{color:var(--ink)}
 /* The day goes into a folder, and its name onto the tab. folder.mjs draws the card, the sheets in it and the clip. */
-.cl-office.folder{width:min(max(calc(400px*var(--size)),calc(478*var(--u))),calc(34vw + 14vw*var(--size)))}
+.cl-office.folder{translate:0 calc(9*var(--u));width:min(max(calc(400px*var(--size)),calc(478*var(--u))),calc(34vw + 14vw*var(--size)))}
 .cl-folder{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}.folder .cl-lift{position:relative;isolation:isolate}
 .cl-clip{position:absolute;right:calc(70*var(--u));top:calc(24*var(--u));width:calc(29*var(--u));height:calc(66*var(--u));rotate:14deg;overflow:visible}
-.cl-paper.filed{--dim:#4a2a58;background:none;padding:var(--s-8) var(--s-32) var(--s-24);gap:var(--s-8)} /* own: ink on buff */
+.cl-paper.filed{--dim:#4a2a58;background:none;padding:var(--s-6) var(--s-32) var(--s-20);gap:var(--s-6)} /* own: ink on buff */
 .cl-paper.filed .cl-top{justify-content:flex-start;align-items:flex-end;border-bottom:0;position:relative;padding-bottom:var(--s-16)}.cl-paper.filed .cl-top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(4*var(--u));border-radius:9px;background:var(--ink)}
 .cl-paper.filed .cl-count{font-size:calc(124*var(--u));line-height:.8;margin-left:calc(-5*var(--u))}.cl-paper.filed .cl-count .dw-num>span{width:.54em}.cl-paper.filed .cl-count{margin-block:calc(-10*var(--u)) calc(-15*var(--u))}.cl-paper.filed .cl-count.full{font-size:calc(92*var(--u))}.cl-paper.filed .cl-what{font:var(--f-title);color:var(--ink);padding-bottom:var(--s-4)} /* own: the one number of the day */
 .cl-grin{position:absolute;right:calc(-14*var(--u));bottom:var(--s-16);width:calc(116*var(--u));color:#c4452c;opacity:.6;mix-blend-mode:multiply} /* own: his stamp, nearly dry */
 .cl-paper.filed .cl-fields{grid-template-columns:repeat(4,1fr);gap:0;margin-inline:calc(-1*var(--s-16))}.cl-paper.filed .cl-field{text-align:center;padding-inline:var(--s-8)}.cl-paper.filed .cl-field+.cl-field{border-left:1.5px solid #8a5a3080}.cl-paper.filed .cl-field small{font:var(--f-label);color:var(--ink)}.cl-paper.filed .cl-field b{font:var(--f-head);font-size:calc(34*var(--t));line-height:1} /* own: a pencil line */
 .dew .cl-tab{align-self:flex-start;color:#2a1650;font-size:calc(31*var(--t));padding:var(--s-12) var(--s-24) var(--s-2) calc(38*var(--u))} /* own: the same ink */
 /* Honey in blue glass; it stands clear of the paper. */
-.dew :is(.cl-office,.cl-story) .dw-button.action{min-height:calc(max(48px,70*var(--u)));font:var(--f-head);font-size:calc(17*var(--u) + 17*var(--t));gap:var(--s-12);--wall-w:6.5;--thread:2.2;--lit:#fff6da}.dew :is(.cl-office,.cl-story) .action .dw-key{font:var(--f-label);padding:.36em .6em .4em;background:#fff1cd} /* own: a key of horn, and the word as large as the button wants */
+.dew :is(.cl-office,.cl-story) .dw-button.action{min-height:calc(max(48px,70*var(--u)));font:var(--f-head);font-size:calc(17*var(--u) + 17*var(--t));gap:var(--s-12);--wall-w:6.5;--thread:2.2;--lit:#fff6da}.dew :is(.cl-office,.cl-story) .action .dw-key{font:var(--f-label);font-size:calc(20*var(--t));padding:.36em .6em .4em;background:#fff1cd} /* own: a key of horn, and the word as large as the button wants */
 :is(.cl-office,.cl-story) .action>.tg-skin{--thick:#2cb6ea;filter:drop-shadow(0 0 calc(6*var(--u)) #35c9ff) drop-shadow(calc(2*var(--u)) calc(6*var(--u)) calc(7*var(--u)) #0a0420a0)} /* own: light, not a surface */
-:is(.cl-office,.cl-story) .action>.tg-skin .a{stop-color:#ffd565}:is(.cl-office,.cl-story) .action>.tg-skin .b{stop-color:#ffb82c}:is(.cl-office,.cl-story) .action>.tg-skin .c{stop-color:#ff9d0a} /* own: honey */
+:is(.cl-office,.cl-story) .action>.tg-skin .a{stop-color:#ffe184}:is(.cl-office,.cl-story) .action>.tg-skin .b{stop-color:#ffb526}:is(.cl-office,.cl-story) .action>.tg-skin .c{stop-color:#f59200} /* own: honey */
 :is(.cl-office,.cl-story) .action>.tg-skin .edge{stroke:#d5f8ff} /* own: the same light */
-.cl-wall.cl-wall .dw-bubble{--a:#4668c4;--b:#2c3f96;--c:#285fae;--rim-b:#4fd2ff;padding:var(--s-16) var(--s-32) calc(var(--s-16) + var(--sink));--wall-w:5} /* own: night in a glass */
+.cl-wall.cl-wall .dw-bubble{--a:#3f62b8;--b:#23357f;--c:#1f6fb4;--rim-b:#35c4f6;padding:var(--s-16) var(--s-32) calc(var(--s-16) + var(--sink));--wall-w:5} /* own: night in a glass */
+.gleam.white{fill:#fff;fill-opacity:.92}.gleam.blue{fill:#6fe3ff;fill-opacity:.9}.gleam.gold{fill:#fff0a8;fill-opacity:.9} /* own: light on glass */
 /* A form is punched for the file. */
 .cl-paper.punched{padding-left:var(--s-48);border-radius:2px;--hole:radial-gradient(circle calc(7*var(--u)) at calc(22*var(--u)) 50%,#0000 94%,#000);mask:var(--hole) 0 0/100% 50%}
 .cl-top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-16);padding-bottom:var(--s-12);border-bottom:3px solid var(--ink)}
@@ -84,5 +85,5 @@ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/
 @media(pointer:coarse){.cl-office .dw-key,.cl-story .dw-key{display:none}}
 @media(max-height:520px){.cl-office .dw-actions,.cl-office.printed .dw-actions{margin-top:var(--s-16)}.cl-count{font:var(--f-sign)}.cl-paper{gap:var(--s-12);padding-block:var(--s-20)}.cl-letter{gap:var(--s-12)}.cl-bars{display:none}.cl-paper.roll{padding-block:var(--s-20);gap:var(--s-6)}.cl-line{padding:var(--s-2) 0}.cl-roll-top{display:flex;justify-content:space-between;align-items:baseline}.cl-code{font:var(--f-hero);line-height:.76}.cl-wall .dw-bubble p{font:var(--f-body)}.cl-wall .dw-bubble{left:var(--s-24);bottom:var(--s-24)}}
 @media(max-height:520px){.cl-paper.filed .cl-count,.cl-paper.filed .cl-count.full{font-size:calc(68*var(--u))}.cl-paper.filed .cl-count.cl-count{margin-block:0 calc(-4*var(--u))}.cl-grin{width:calc(88*var(--u));right:calc(64*var(--u))}} /* own: the same number and stamp on a phone */
-@media(max-width:700px){.cl-office,.cl-office.receipt{inset:auto var(--s-8) var(--s-8);width:auto;max-height:62dvh}.cl-wall .dw-bubble{inset:var(--s-8) auto auto var(--s-8);max-width:calc(100vw - 2*var(--s-8))}}
+@media(max-width:700px){.cl-office,.cl-office.folder,.cl-office.receipt{inset:auto var(--s-8) var(--s-8);width:auto;max-height:62dvh}.cl-wall .dw-bubble{inset:var(--s-8) auto auto var(--s-8);max-width:calc(100vw - 2*var(--s-8))}}
 `

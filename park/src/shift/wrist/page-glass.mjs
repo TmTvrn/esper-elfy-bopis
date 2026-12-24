@@ -5,7 +5,7 @@ import {mixHex} from './mix.mjs'
 // line: the outer edge. hot: its brightest. haze: what soaks into the glass from the wall. pool: the water under the wave of light, gold: its glow.
 const LOOKS = {
   noon: {line: '#1fa9cc', hot: '#f2feff', haze: '#8fb4f2', cyan: '#7feaff', pink: '#c3c6ff', lilac: '#9cc0ff', pool: '#63cfe9', gold: '#6ff0ff', core: '#ffffff', vine: '#22a8c9', sap: '#86e4f4'},
-  gold: {line: '#ff9a62', hot: '#fff4e0', haze: '#b98ae0', cyan: '#9fe9ff', pink: '#ff9fce', lilac: '#c9a2f2', pool: '#ef9668', gold: '#ffc95e', core: '#fffbdc', vine: '#e0733c', sap: '#ffb78c'},
+  gold: {line: '#ff8a4a', hot: '#fff0d2', haze: '#b98ae0', cyan: '#9fe9ff', pink: '#ff9fce', lilac: '#c9a2f2', pool: '#ea8a66', gold: '#ffc450', core: '#fff8d0', vine: '#e0733c', sap: '#ffb78c'},
   dusk: {line: '#ff8fb4', hot: '#ffe9f4', haze: '#8f6df0', cyan: '#8fd8ff', pink: '#ff94d0', lilac: '#b795ff', pool: '#a84f86', gold: '#ff9c7a', core: '#fff3d6', vine: '#e0679a', sap: '#ffb3cf'},
   night: {line: '#43cfe2', hot: '#e6feff', haze: '#5b6ee6', cyan: '#8ff4ff', pink: '#b79dff', lilac: '#8f9bff', pool: '#1c7f9e', gold: '#4fe9f2', core: '#e9ffff', vine: '#239bb8', sap: '#7fe3ee'},
 }
@@ -62,7 +62,7 @@ function edge(w, h, u, vine) {
     const i = x / w,
       j = y / h
     return [
-      x + u * 7 * sin(PI * j) ** 2 * (1 - i) - u * 9 * sin(PI * j) ** 2 * i + u * 2.5 * sin(TURN * 1.5 * j) * (1 - 2 * i),
+      x + u * 7 * sin(PI * j) ** 2 * (1 - i) - u * 12 * sin(PI * j) ** 2 * i + u * 2.5 * sin(TURN * 1.5 * j) * (1 - 2 * i),
       y - sway * (4 * sin(PI * i) + 3.6 * sin(TURN * 2.3 * i + 0.6)) * (1 - j) + u * 1.8 * sin(TURN * 2.2 * i + 1) * j,
     ]
   })
@@ -156,13 +156,13 @@ function paint(g, {w, h, u, ratio, vineY, buds, body, L, night, strong}) {
   glow(fade(body.deep, 0.62), 46, () => g.fill(outer), 4, 16)
   if (!strong) {
     glow(fade(L.line, night ? 0.5 : 0.7), 24, () => g.fill(outer))
-    glow(fade(L.gold, 0.5), 7, () => g.fill(outer))
+    glow(fade(L.sap, 0.6), 7, () => g.fill(outer))
   }
   const down = g.createLinearGradient(0, 0, w * 0.06, h)
-  down.addColorStop(0, strong ? body.b : mixHex(body.b, L.lilac, night ? 0.16 : 0.32))
-  down.addColorStop(0.13, strong ? body.b : mixHex(mixHex(body.a, body.b, night ? 0.35 : 0.72), L.lilac, 0.07))
-  down.addColorStop(0.45, body.b)
-  down.addColorStop(1, mixHex(body.b, body.c, night ? 0.3 : 0.62))
+  down.addColorStop(0, strong ? body.b : mixHex(body.b, L.lilac, night ? 0.16 : 0.42))
+  down.addColorStop(0.13, strong ? body.b : mixHex(mixHex(body.a, body.b, night ? 0.35 : 0.6), L.lilac, 0.12))
+  down.addColorStop(0.5, night ? body.b : mixHex(body.b, L.pink, 0.12))
+  down.addColorStop(1, mixHex(body.b, body.c, night ? 0.3 : 0.5))
   g.fillStyle = down
   g.fill(outer)
   const vine = () => drawVine(g, {w, h, u, Q, E, L, buds, vineY, glow, path, strong})
@@ -199,7 +199,7 @@ function paint(g, {w, h, u, ratio, vineY, buds, body, L, night, strong}) {
           e = f * f * (3 - 2 * f)
         return [x * w, h - (y0 + (y1 - y0) * e) * u + drop]
       }),
-    A = [[0.17, 9], [0.335, 40], [0.475, 15], [0.64, 50], [0.76, 30], [0.93, 40], [0.99, 78]],
+    A = [[0.17, 9], [0.335, 40], [0.475, 15], [0.6, 40], [0.76, 24], [0.9, 38], [0.99, 22]],
     B = [[0.24, 16], [0.4, 60], [0.54, 32], [0.66, 14], [0.82, 38], [0.99, 18]]
   const front = wave(A),
     back = wave(B)
@@ -235,7 +235,7 @@ function paint(g, {w, h, u, ratio, vineY, buds, body, L, night, strong}) {
   const yAt = (P, k) => P[round((k * w - P[0][0]) / ((P.at(-1)[0] - P[0][0]) / 59))]?.[1] ?? h
   const sun = (x, y, s, up) => {
     const lay = (a, b, stops) => spot(x, y, ...(up ? [b, a] : [a, b]).map(v => v * s * u), stops)
-    lay(84, 40, [[0, fade(L.gold, 0.8)], [0.25, fade(L.gold, 0.46)], [0.6, fade(L.gold, 0.13)], [1, fade(L.gold, 0)]])
+    lay(92, 44, [[0, fade(L.gold, 1)], [0.22, fade(L.gold, 0.66)], [0.55, fade(L.gold, 0.2)], [1, fade(L.gold, 0)]])
     lay(46, 7, [[0, fade(L.core, 1)], [0.3, fade(L.core, 0.75)], [1, fade(L.core, 0)]])
     lay(15, 7.5, [[0, '#ffffff'], [0.45, '#ffffffe0'], [1, '#ffffff00']])
   }
@@ -249,7 +249,7 @@ function paint(g, {w, h, u, ratio, vineY, buds, body, L, night, strong}) {
   // ---- the wall itself ----
   const around = conic(g, w, h),
     C = [L.lilac, L.cyan, L.lilac, L.pink, L.sap, L.cyan, L.pink, L.lilac, L.cyan, L.lilac, L.pink, L.sap, L.sap, L.pink, L.cyan, L.lilac, L.pink, L.sap, L.lilac]
-  C.forEach((c, i) => around.addColorStop(i / (C.length - 1), fade(c, night ? 0.4 : 0.62)))
+  C.forEach((c, i) => around.addColorStop(i / (C.length - 1), fade(c, night ? 0.4 : 0.46)))
   const band = new Path2D()
   band.addPath(outer)
   band.addPath(inner)
@@ -267,15 +267,18 @@ function paint(g, {w, h, u, ratio, vineY, buds, body, L, night, strong}) {
   g.stroke(inner)
   // Reflections lie in the corners and run along the sides.
   const lit = (a, b, d, t, c, s) => streak(a, b, d, t, c, s)
-  lit(at('left', 0.86), at('tl', 0.98), 11, 11, fade(L.cyan, 0.75), 5)
-  lit(at('left', 0.97), at('tl', 0.85), 9, 6, '#ffffffee', 5)
-  lit(at('tr', 0.05), at('right', 0.09), 13, 10, fade(L.cyan, 0.75), 5)
-  lit(at('tr', 0.2), at('tr', 0.95), 10, 5.5, '#ffffffee', 5)
-  lit(at('br', 0.15), at('br', 1.1), 12, 9, fade(L.cyan, 0.7), 5)
+  lit(at('left', 0.93), at('tl', 0.9), 11, 8, fade(L.cyan, 0.5), 5)
+  lit(at('tl', 0.05), at('tl', 0.8), 9, 4.5, '#ffffffee', 5)
+  lit(at('left', 0.76), at('left', 0.97), 6, 3, fade(L.sap, 0.9), 5)
+  lit(at('tr', 0.1), at('right', 0.05), 13, 7, fade(L.pink, 0.75), 5)
+  lit(at('tr', 0.25), at('tr', 0.9), 10, 4, '#ffffffee', 5)
+  lit(at('right', 0.03), at('right', 0.2), 6, 3, fade(L.sap, 0.9), 5)
+  lit(at('br', 0.15), at('br', 1.1), 12, 6, fade(L.cyan, 0.6), 5)
   lit(at('br', 0.35), at('br', 1.0), 11, 5, '#ffffffee', 5)
-  lit(at('bottom', 0.95), at('left', 0.04), 12, 9, fade(L.hot, 0.85), 6)
+  lit(at('bottom', 0.97), at('left', 0.03), 12, 6, fade(L.hot, 0.7), 6)
   lit(at('bl', 0.1), at('bl', 0.75), 10, 5, '#ffffffe8', 5)
-  lit(at('right', 0.2), at('right', 0.52), 8, 5, fade(L.cyan, 0.85), 4)
+  lit(at('right', 0.26), at('right', 0.5), 9, 3, fade(L.cyan, 0.5), 4)
+  lit(at('right', 0.3), at('right', 0.62), 4, 2.6, '#ffffffc0', 5)
   lit(at('right', 0.55), at('right', 0.88), 7, 4, fade(L.lilac, 0.9), 4)
   lit(at('left', 0.52), at('left', 0.72), 8, 5, fade(L.core, 0.95), 7)
   lit(at('left', 0.18), at('left', 0.44), 7, 4, fade(L.pink, 0.9), 4)
@@ -294,11 +297,19 @@ function paint(g, {w, h, u, ratio, vineY, buds, body, L, night, strong}) {
     D = [L.hot, L.hot, L.sap, L.hot, L.sap, L.hot, L.pink, L.hot, L.hot, L.sap, L.hot, L.gold, L.hot, L.sap, L.hot, L.hot, L.pink, L.hot]
   D.forEach((c, i) => rim.addColorStop(i / (D.length - 1), c))
   g.strokeStyle = L.line
-  g.lineWidth = 3 * u
+  g.lineWidth = 3.8 * u
   g.stroke(outer)
   g.strokeStyle = rim
-  g.lineWidth = 1.7 * u
+  g.lineWidth = 1.4 * u
   g.stroke(outer)
+  // where the sun catches the edge it burns
+  for (const [side, k, s] of [['left', 0.62, 1], ['left', 0.3, 0.7], ['left', 0.86, 0.6], ['right', 0.14, 0.8], ['right', 0.48, 0.6], ['right', 0.78, 0.8], ['bottom', 0.18, 0.7], ['bottom', 0.4, 0.9], ['bottom', 0.62, 0.8], ['bottom', 0.86, 0.9]]) {
+    const i = round(at(side, k)) % n,
+      up = side === 'bottom',
+      r = 30 * s * u,
+      f = 3.6 * s * u
+    spot(...Q[i], up ? r : f, up ? f : r, [[0, fade(L.core, 1)], [0.3, fade(L.gold, 0.85)], [1, fade(L.gold, 0)]])
+  }
   // and inside it a second line, of the same gold, close to the first
   g.save()
   g.clip(outer)

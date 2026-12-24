@@ -58,7 +58,7 @@ export function face(F, head, at, o = {}) {
       z - 0.01,
       {c: WHITE, glow: true},
     )
-    for (let i = -3; i <= 3; i++) b.box(0.006, w * 0.34, 0.006, x + i * w * 0.22, my + w * 0.04, z - 0.02, {c: '#b9b0cf'})
+    for (let i = -3; i <= 3; i++) b.box(0.006, w * (0.36 - Math.abs(i) * 0.055), 0.006, x + i * w * 0.22, my + w * (0.03 + Math.abs(i) * 0.03), z - 0.02, {c: '#b9b0cf'})
     b.bar(lip(0.34, -0.24, 0.02), t * 0.9, {c: ink, n: 5, seg: 12})
   })
   F.bone(p + 'frown', head, [x, my, z])

@@ -36,7 +36,7 @@ export const thickCss = `
 .dew .tg-orb{--ring:calc(2.4*var(--u));border-radius:50%;position:relative;overflow:visible;background:radial-gradient(circle at 34% 22%,color-mix(in srgb,var(--hue) 55%,#fff) 0,transparent 58%),radial-gradient(circle at 60% 105%,color-mix(in srgb,var(--hue) 66%,#fff),transparent 46%),var(--hue);
 box-shadow:0 0 0 var(--ring) #fff,0 0 calc(1.5*var(--u)) calc(var(--ring) + .8*var(--u)) color-mix(in srgb,var(--rim-b) 65%,transparent),0 0 calc(9*var(--u)) calc(4*var(--u)) #ffffffd8,calc(1*var(--u)) calc(5*var(--u)) calc(7*var(--u)) calc(1*var(--u)) color-mix(in srgb,var(--deep) 42%,transparent)}
 .dew .tg-orb img{border-radius:50%;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.dew .tg-orb:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset calc(3*var(--u)) calc(4*var(--u)) calc(5*var(--u)) #ffffff8c,inset calc(-1*var(--u)) calc(-3*var(--u)) calc(6*var(--u)) color-mix(in srgb,var(--hue) 60%,transparent)}
+.dew .tg-orb:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset calc(1.5*var(--u)) calc(2*var(--u)) calc(3*var(--u)) #ffffff80,inset calc(-1*var(--u)) calc(-3*var(--u)) calc(6*var(--u)) color-mix(in srgb,var(--hue) 45%,transparent)}
 .dw-night .tg-orb{box-shadow:0 0 0 var(--ring) color-mix(in srgb,var(--rim-b) 35%,#fff),0 0 calc(10*var(--u)) calc(3*var(--u)) color-mix(in srgb,var(--rim-b) 60%,transparent),0 calc(5*var(--u)) calc(7*var(--u)) var(--deep)}
 .dw-strong .tg-orb{box-shadow:0 0 0 calc(3*var(--u)) var(--line)}
 `
@@ -113,8 +113,10 @@ const LOBES = [
   [0.84, 0.05, -4],
   [0.93, 0.04, 3],
 ]
-/** A sheet of standing water: a pane whose sides were never quite straight. turn: 0 is the sheet; other numbers sway otherwise, for the streams inside its wall. */
-export function sheet(w, h, u, turn = 0) {
+/** A sheet of standing water: a pane whose sides were never quite straight. waist: how far its long sides draw in. turn: 0 is the sheet; other numbers sway otherwise, for the streams inside its wall. */
+export const sheet = (...a) => smooth(sheetPoints(...a))
+/** The same as points. */
+export function sheetPoints(w, h, u, turn = 0, waist = 0) {
   const R = Math.min(76 * u, w * 0.17, h * 0.2),
     round = 2 * (w + h - 4 * R) + 2 * Math.PI * R,
     P = []
@@ -143,9 +145,12 @@ export function sheet(w, h, u, turn = 0) {
       const a = a0 + (j * Math.PI) / 12
       put(cx + Math.cos(a) * R, cy + Math.sin(a) * R, Math.cos(a), Math.sin(a))
     }
-    for (let j = 0; j < steps; j++, gone += long / steps) put(x + (tx * long * j) / steps, y + (ty * long * j) / steps, ty, -tx)
+    for (let j = 0; j < steps; j++, gone += long / steps) {
+      const inward = ty ? waist * u * Math.sin((Math.PI * j) / steps) ** 2 : 0
+      put(x + (tx * long * j) / steps - ty * inward, y + (ty * long * j) / steps, ty, -tx)
+    }
   })
-  return smooth(P)
+  return P
 }
 /** Bubbles in the glass. list: [x, y, radius] in pixels. */
 export const bubbles = list =>

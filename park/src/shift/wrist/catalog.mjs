@@ -119,7 +119,7 @@ export function openCatalog({back, hour, where = () => null, start} = {}) {
     now = make('div', 'now'),
     tiles = list.map(p => {
       const n = seen[p.key],
-        e = make('button', 'c-toy ' + (n ? 'has' : 'new'), n > 1 && make('span', 'times', '×' + n))
+        e = make('button', 'c-toy ' + (n ? 'has' : 'new'), n > 1 && make('span', 'times', 'x' + n))
       e.type = 'button'
       e.dataset.key = p.key
       e.dwShape = ROUND

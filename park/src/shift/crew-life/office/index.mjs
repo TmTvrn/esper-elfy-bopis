@@ -3,16 +3,20 @@ import {openScreen, createSurface, make, button, bubble, skinOf, numeral, showMo
 import {TALK, WRITE_UP, WHY_EXTRA, INCIDENT_FORM, BILL_NOTES, BILL_TITLES, LET_GO, REHIRE} from '../lines-office.mjs'
 import {threeExcuses, reactionTo} from '../excuses.mjs'
 import {createOffice} from './set.mjs'
-import {portraits} from '../portraits.mjs'
 import {hold} from '../scene.mjs'
 import {makeRng} from '../../../core/seeded-rng.mjs'
 import {CSS} from './style.mjs'
 import {folder, STAMP} from './folder.mjs'
 import {thicken, bubbles} from '../../wrist/thick-glass.mjs'
+import {ribbon, ring} from '../../wrist/shapes.mjs'
 
 const HOUR = 19.3, // the day is over, whatever the park's clock says; the result that follows has the same light
-  HIS = {r: [0.5, 5, 0.5, 0.5], bow: 0}, // a drop whose corner points up at him; two lines never touch its edge
   LONG = {r: [0.5, 0.5, 0.5, 0.5], bow: 0},
+  // Light runs along the wall of a long glass in a few streaks, and one large glint sits at its upper left: [how far in, width, from, how long, color]
+  streaks = list => (w, h, u) =>
+    list.map(([deep, wide, from, long, c]) => `<path class="gleam ${c}" d="${ribbon(ring(w, h, LONG, -deep * u), ring(w, h, LONG, -(deep + 8) * u), wide * u, from, long)}"/>`).join('') + `<ellipse class="gleam white" rx="${8 * u}" ry="${4.6 * u}" transform="translate(${h * 0.146 + 9 * u} ${h * 0.146 + 6 * u}) rotate(-38)"/>`,
+  WET = streaks([[4, 5, 0.03, 0.2, 'blue'], [4, 5, 0.52, 0.26, 'blue'], [3, 2.6, 0.95, 0.24, 'white'], [5, 2.6, 0.3, 0.1, 'white'], [3, 3.2, 0.44, 0.12, 'white'], [7, 2.2, 0.62, 0.2, 'white'], [8, 2, 0.1, 0.16, 'white'], [5, 3, 0.86, 0.08, 'white']]),
+  HONEY = streaks([[10, 3.4, 0.05, 0.3, 'white'], [11, 3, 0.55, 0.2, 'gold'], [10, 3.4, 0.8, 0.1, 'white'], [14, 2.4, 0.4, 0.12, 'gold']]),
   // a little air in both ends of the glass
   drops = (w, h, u) => bubbles([[w - h * 0.42, h * 0.3, 4 * u], [w - h * 0.27, h * 0.42, 2.4 * u], [w - h * 0.36, h * 0.72, 3.4 * u], [h * 0.36, h * 0.7, 3 * u]]),
   air = (w, h, u) => bubbles([[w - 24 * u, h * 0.36, 3.4 * u], [w - 16 * u, h * 0.52, 2 * u], [w - 21 * u, h * 0.72, 2.8 * u]]),
@@ -52,8 +56,8 @@ export function createOfficeScreen({kit}) {
     s.act = act
     s.said?.remove()
     s.said = bubble({text, right: true})
-    skinOf(s.said).shape(HIS)
-    thicken(s.said, {within: air})
+    skinOf(s.said).shape(LONG)
+    thicken(s.said, {within: air, over: WET})
     s.wall.append(s.said)
     if (punch) kit.parts.sound?.play('hush', {seconds: 1.4})
     const secs = kit.parts.sound?.play('speak', {
@@ -67,7 +71,7 @@ export function createOfficeScreen({kit}) {
   /** The one button under the paper: honey in a wall of blue glass. */
   const onward = (label, press) => {
     const b = button({label, key: 'Enter', tone: 'action', big: true, press, shape: LONG})
-    return thicken(b, {within: drops})
+    return thicken(b, {within: drops, over: HONEY})
   }
   const next = label => onward(label, () => live?.steps.shift()?.())
   /** What the button under a filed form leads to. Its bill always follows the last one. */
@@ -288,14 +292,14 @@ export function createOfficeScreen({kit}) {
   function open(day, summary, done) {
     close()
     addCss('cl-office-css', CSS)
-    const room = createOffice({still: kit.still, portrait: portraits().brightly, score: summary.score}),
+    const room = createOffice({still: kit.still, score: summary.score}),
       wall = createSurface({cls: 'cl-wall', hour: HOUR})
     kit.parts.wrist?.hide?.(true)
     live = {day, summary, room, wall, said: null, mood: 'glad', act: 'wave', rng: makeRng((day.options.seed || 1) * 31 + 5), steps: []}
     live.release = hold(kit, dt => {
       if (!live) return
       const narrow = innerWidth < innerHeight
-      room.frame(dt, {mood: live.mood, act: live.act, aside: narrow ? 0 : 0.95})
+      room.frame(dt, {mood: live.mood, act: live.act, aside: narrow ? 0 : 0.88})
       kit.renderer.render(room.scene, room.cam)
     })
     kit.parts.sound?.mood?.('office')

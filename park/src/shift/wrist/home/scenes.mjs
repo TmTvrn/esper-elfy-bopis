@@ -25,9 +25,9 @@ export function buildScenes(env) {
             color,
             roughness: 0.34,
             clearcoat: 1,
-            clearcoatRoughness: 0.12,
+            clearcoatRoughness: 0.05,
             envMap: env,
-            envMapIntensity: 0.8,
+            envMapIntensity: 1.15,
             ...o,
           }),
         ),
@@ -86,7 +86,7 @@ export function buildScenes(env) {
   function stage({ground, back, sun = '#fff1d6', at = [0, 1.5, 6], to = [0, 0.75, 0], fov = 28}) {
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(fov, 1, 0.1, 60),
-      key = new T.DirectionalLight(sun, 3.1)
+      key = new T.DirectionalLight(sun, 4)
     // The air of the small world is deep above and lit near the ground.
     const [high, low] = back.map(c => new T.Color(c)),
       air = new T.Mesh(
@@ -104,7 +104,8 @@ export function buildScenes(env) {
     air.frustumCulled = false
     air.renderOrder = -1
     scene.add(air)
-    scene.fog = new T.Fog(low, 8, 16)
+    const away = Math.hypot(...at.map((v, i) => v - to[i]))
+    scene.fog = new T.Fog(low, away * 1.1, away * 1.36)
     key.position.set(-3, 6, 4)
     key.castShadow = true
     key.shadow.mapSize.set(512, 512)
@@ -112,9 +113,9 @@ export function buildScenes(env) {
     Object.assign(key.shadow.camera, {left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 14})
     key.shadow.bias = -0.0008
     key.shadow.normalBias = 0.03
-    const rim = new T.DirectionalLight('#9fe9ff', 1.2)
+    const rim = new T.DirectionalLight('#9fe9ff', 2.2)
     rim.position.set(4, 2, -4)
-    scene.add(key, rim, new T.HemisphereLight('#ffffff', ground, 1.25))
+    scene.add(key, rim, new T.HemisphereLight('#e6ecff', ground, 0.7))
     // The ground swells up in the middle, as if it were the inside of the pod.
     put(
       scene,
@@ -158,36 +159,63 @@ export function buildScenes(env) {
   const out = {}
   // ---- the week: the park on its hill, with a sun and a moon that go round it ----
   {
-    const S = stage({ground: '#48bfae', back: ['#35699f', '#7dbde2'], at: [0, 1.75, 7.6], to: [0.12, 1.02, 0], fov: 29}),
+    const S = stage({ground: '#48bfae', back: ['#35699f', '#7dbde2'], at: [0, 2.2, 8.1], to: [0.1, 1.03, 0], fov: 29}),
       hill = new T.Group(),
       windows = [],
       frames = [],
+      spills = [],
       panes = [[], [], []] // three choirs of lamps, which breathe in turn
-    const stone = ['#7a5cc8', '#8f6cd6', '#a583e2']
+    const stone = ['#7350c4', '#8160cc', '#9172d6']
     for (let i = 0; i < 3; i++) {
       const r = 1.5 - i * 0.36,
         y = i * 0.56
-      put(hill, turned([[0, 0], [r, 0], [r + 0.06, 0.05], [r, 0.42], [r - 0.08, 0.5], [0, 0.52]]), gloss(stone[i]), 0, y, 0)
-      put(hill, torus(r - 0.02, 0.035), gloss('#ffd27a', {metalness: 0.7, roughness: 0.25}), 0, y + 0.47, 0, {r: [PI / 2, 0, 0]})
+      put(hill, turned([[0, 0], [r, 0], [r + 0.06, 0.05], [r, 0.42], [r - 0.08, 0.5], [0, 0.52]]), gloss(stone[i], {roughness: 0.2, envMapIntensity: 0.95}), 0, y, 0)
+      put(hill, torus(r - 0.005, 0.034, 72), gloss('#f0b04a', {metalness: 0.85, roughness: 0.2, envMapIntensity: 1.3}), 0, y + 0.47, 0, {r: [PI / 2, 0, 0]})
       const n = 9 - i * 2
       for (let j = 0; j < n; j++) {
         const a = -1.25 + (2.5 * j) / (n - 1),
           at = (g, out) => g.rotateY(a).translate(sin(a) * (r + out), y + 0.23, cos(a) * (r + out))
-        frames.push(at(soft(0.21, 0.3, 0.05, 0.1), 0.005))
-        panes[j % 3].push(at(soft(0.145, 0.235, 0.05, 0.07), 0.055))
+        frames.push(at(soft(0.194, 0.3, 0.045, 0.096), 0.004))
+        panes[j % 3].push(at(soft(0.166, 0.274, 0.05, 0.082), 0.02))
+        // What a lamp throws on the shiny roof below it.
+        if (i) spills.push(new T.PlaneGeometry(0.42, 0.4).rotateX(-PI / 2).translate(0, 0, r + 0.2).rotateY(a).translate(0, y - 0.034, 0))
       }
     }
-    put(hill, joined(frames), gloss('#f2a03c', {emissive: '#ff8a1e', emissiveIntensity: 0.12}), 0, 0, 0, {shade: false})
-    for (const p of panes) windows.push(put(hill, joined(p), keep(glow('#ffd68c', 1).clone()), 0, 0, 0, {shade: false}))
+    put(hill, joined(frames), gloss('#ffae58', {emissive: '#ff8a2c', emissiveIntensity: 0.2}), 0, 0, 0, {shade: false})
+    // Behind each pane burns a lamp: pale in the middle, amber toward the frame.
+    const page = Object.assign(document.createElement('canvas'), {width: 32, height: 64}),
+      ink = page.getContext('2d'),
+      shine = ink.createRadialGradient(16, 34, 2, 16, 32, 33)
+    for (const [k, c] of [[0, '#ffe08c'], [0.5, '#ffd06a'], [0.85, '#ffb445'], [1, '#ff9a30']]) shine.addColorStop(k, c)
+    ink.fillStyle = shine
+    ink.fillRect(0, 0, 32, 64)
+    const lampLight = keep(new T.CanvasTexture(page))
+    lampLight.colorSpace = T.SRGBColorSpace
+    lampLight.repeat.set(1 / 0.16, 1 / 0.275)
+    lampLight.offset.set(0.5, 0.5)
+    for (const p of panes)
+      windows.push(put(hill, joined(p), keep(new T.MeshPhysicalMaterial({color: '#332010', emissive: '#ffffff', emissiveMap: lampLight, roughness: 0.3, envMap: env, envMapIntensity: 0.4})), 0, 0, 0, {shade: false}))
+    const pool = Object.assign(document.createElement('canvas'), {width: 32, height: 32}),
+      pen = pool.getContext('2d'),
+      fall = pen.createRadialGradient(16, 13, 0, 16, 16, 16)
+    fall.addColorStop(0, '#ff9d8a')
+    fall.addColorStop(0.4, '#b04e7c90')
+    fall.addColorStop(1, '#00000000')
+    pen.fillStyle = fall
+    pen.fillRect(0, 0, 32, 32)
+    const onRoof = keep(new T.CanvasTexture(pool))
+    onRoof.colorSpace = T.SRGBColorSpace
+    put(hill, joined(spills), keep(new T.MeshBasicMaterial({map: onRoof, transparent: true, blending: T.AdditiveBlending, depthWrite: false})), 0, 0, 0, {shade: false})
     put(hill, ball(0.62), gloss('#bfe6ff', {transparent: true, opacity: 0.1, roughness: 0.04, envMapIntensity: 1.2, depthWrite: false}), 0, 1.68, 0, {
       s: [1, 0.92, 1],
       shade: false,
     })
-    put(hill, joined([torus(0.61, 0.022).rotateX(PI / 2), torus(0.615, 0.013, 40, PI).scale(1, 0.92, 1)]), glow('#bff0ff', 0.7), 0, 1.7, 0, {shade: false})
-    const gem = put(hill, joined([new T.CylinderGeometry(0.21, 0.34, 0.2, 6).translate(0, -0.13, 0), new T.CylinderGeometry(0, 0.21, 0.27, 6).rotateY(PI / 6).translate(0, 0.105, 0)]), gloss('#ff86c4', {emissive: '#ff5aa8', emissiveIntensity: 0.16, flatShading: true, envMapIntensity: 0.7, clearcoat: 0.3}), 0, 1.96, 0)
+    put(hill, joined([torus(0.61, 0.016, 64).rotateX(PI / 2), torus(0.615, 0.009, 64, PI).scale(1, 0.92, 1)]), glow('#bff0ff', 0.7), 0, 1.7, 0, {shade: false})
+    const cut = [[0, 0.36], [0.2, 0.13], [0.34, -0.17], [0.24, -0.25], [0, -0.26]].map(p => new T.Vector2(...p)).reverse(),
+      gem = put(hill, new T.LatheGeometry(cut, 6), gloss('#ff7cc6', {emissive: '#ff5ab0', emissiveIntensity: 0.12, flatShading: true, envMapIntensity: 1.1, roughness: 0.16, clearcoat: 0.6}), 0, 1.9, 0, {s: 0.86})
     const wheel = new T.Group()
     const spoke = i => new T.CylinderGeometry(0.016, 0.016, 0.76, 8).rotateZ((i / 8) * PI * 2 - PI / 2).translate(cos((i / 8) * PI * 2) * 0.39, sin((i / 8) * PI * 2) * 0.39, 0)
-    put(wheel, joined([torus(0.78, 0.045), ball(0.09, 16), ...Array.from({length: 8}, (_, i) => spoke(i))]), gloss('#fff4da'))
+    put(wheel, joined([torus(0.78, 0.045), ball(0.09, 16), ...Array.from({length: 8}, (_, i) => spoke(i))]), gloss('#fff0d2', {roughness: 0.25}))
     put(wheel, torus(0.6, 0.02), gloss('#ffcf5c'))
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * PI * 2
@@ -206,24 +234,24 @@ export function buildScenes(env) {
       [-2.6, -0.4, 0.3, '#ff9fc0'],
     ])
       put(S.scene, turned([[0, 0], [0.7, 0.12], [0.86, 0.6], [0.5, 1.3], [0.12, 1.9], [0, 2]]), gloss(c), x, -0.05, z, {s})
-    const sun = put(S.scene, ball(0.27), glow('#ff9a22', 2), 0, 0, 0, {shade: false}),
+    const sun = put(S.scene, ball(0.33), glow('#ffb52e', 1.5), 0, 0, 0, {shade: false}),
       moon = put(S.scene, ball(0.2), glow('#dfe6ff', 1.2), 0, 0, 0, {shade: false}),
       // [high, low] of the air, by day, at the two ends of it and at night
       day = ['#2f639c', '#74b4dc'].map(c => new T.Color(c)),
       dusk = ['#4458b8', '#ff9f86'].map(c => new T.Color(c)),
       night = ['#10195c', '#4a5cc4'].map(c => new T.Color(c)),
-      puff = [[0, 0, 0.2], [0.24, -0.04, 0.16], [-0.24, -0.05, 0.15], [0.42, -0.09, 0.09], [-0.42, -0.1, 0.08]].map(([x, y, r]) =>
+      puff = [[0.02, 0.06, 0.23], [0.25, -0.02, 0.17], [-0.23, -0.02, 0.16], [0.42, -0.08, 0.1], [-0.4, -0.08, 0.1], [0.1, -0.09, 0.12], [-0.1, -0.09, 0.12]].map(([x, y, r]) =>
         ball(r, 16).scale(1, 0.8, 0.6).translate(x, y, 0),
       ),
       cloud = joined(puff),
-      vapor = gloss('#aeb4f4', {emissive: '#6f78d8', emissiveIntensity: 0.35, clearcoat: 0, roughness: 0.8, envMapIntensity: 0.3}),
-      clouds = [[-1.5, 2.1, 1.05], [-1.95, 1.25, 0.95]].map(([x, y, s]) => put(S.scene, cloud, vapor, x, y, -1.5, {s, shade: false}))
+      vapor = gloss('#8f98ee', {emissive: '#5560d0', emissiveIntensity: 0.4, clearcoat: 0, roughness: 0.8, envMapIntensity: 0.3}),
+      clouds = [[-1.5, 2.2, 1], [-1.95, 1.45, 0.95]].map(([x, y, s]) => put(S.scene, cloud, vapor, x, y, -1.5, {s, shade: false}))
     out.week = {
       ...S,
       step(t, lit) {
         const a = wrap(t * 0.035 + 0.18) * PI * 2, // one day in about half a minute
           h = sin(a)
-        sun.position.set(-cos(a) * 3, 0.6 + h * 2.1, -1.8)
+        sun.position.set(-cos(a) * 3, 0.6 + h * 2.25, -1.8)
         moon.position.set(cos(a) * 3, 0.6 - h * 2.1, -1.8)
         const light = ease(min(1, max(0, (h + 0.25) / 0.7))),
           red = max(0, 1 - abs(h - 0.12) * 2.6)
@@ -233,7 +261,7 @@ export function buildScenes(env) {
         clouds.forEach((c, i) => (c.position.x = [-1.5, -1.95][i] + sin(t * 0.13 + i * 2) * 0.12))
         S.key.intensity = 0.7 + 2.6 * light
         S.key.position.x = -cos(a) * 4
-        for (const [i, w] of windows.entries()) w.material.emissiveIntensity = 0.5 + (1 - light) * (0.9 + sin(t * 2 + i * 2.3) * 0.25)
+        for (const [i, w] of windows.entries()) w.material.emissiveIntensity = 1.3 + (1 - light) * (0.6 + sin(t * 2 + i * 2.3) * 0.25)
         wheel.rotation.z = t * 0.22
         S.sway(t, lit, 0.35)
       },
@@ -263,26 +291,27 @@ export function buildScenes(env) {
   }
   // ---- the spree: a cart that has no intention of slowing down ----
   {
-    const S = stage({ground: '#ff9a3d', back: ['#7d4f8c', '#f58a86'], at: [2.6, 1.65, 4.6], to: [0.1, 1.0, 0], fov: 33}),
+    const S = stage({ground: '#ff9a3d', back: ['#84509a', '#f88a86'], at: [2.6, 1.65, 4.6], to: [0.1, 1.0, 0], fov: 33}),
       c = cart(),
       load = new T.Group(),
       streaks = []
-    c.scale.setScalar(1.25)
+    c.scale.setScalar(1.14)
     S.scene.add(c)
     c.add(load)
     for (let i = 0; i < 6; i++) {
-      const p = pack(i, 0.3, 0.32, 0.24)
-      p.userData = {x: ((i % 2) - 0.5) * 0.28, y: 0.72 + floor(i / 2) * 0.3, z: ((i * 7) % 3) * 0.12 - 0.12, i}
+      const p = i < 2 ? pack([3, 1][i], 0.32, 0.3, 0.3) : new T.Group()
+      if (i > 1) put(p, soft(0.34, 0.3, 0.32, 0.06), gloss(['#ff9a2e', '#9a7dff', '#ff9a2e', '#3fb968'][i - 2]), 0, 0.15, 0)
+      p.userData = {x: ((i % 2) - 0.5) * 0.34, y: 0.72 + floor(i / 2) * 0.305, z: [0.04, 0.06, 0, 0.02, 0.03, -0.02][i], i}
       load.add(p)
     }
-    for (let i = 0; i < 16; i++)
+    for (let i = 0; i < 8; i++)
       streaks.push(
         put(
           S.scene,
-          soft(0.024, 0.024, 1, 0.011),
+          soft(0.036, 0.036, 0.75, 0.017),
           glow(i % 3 ? '#fff3d0' : '#7ef0ff', 0.9),
-          ((i * 2.37) % 5) - 2.5,
-          0.02 + ((i * 0.77) % 2.3),
+          0.75 + ((i * 0.37) % 0.9),
+          0.1 + ((i * 0.77) % 1.7),
           0,
           {shade: false},
         ),
@@ -291,22 +320,22 @@ export function buildScenes(env) {
       ...S,
       step(t, lit) {
         const sl = sin(t * 1.7)
-        c.rotation.set(0, 0.5 + sl * 0.42, sl * 0.07)
-        c.position.set(sl * 0.4, abs(sin(t * 9)) * 0.02, 0)
+        c.rotation.set(0, 0.62 + sl * 0.3, sl * 0.05)
+        c.position.set(sl * 0.28 - 0.05, abs(sin(t * 9)) * 0.02, 0)
         for (const p of load.children) {
           const {x, y, z, i} = p.userData,
             hop = max(0, sin(t * 3.4 - i * 0.5)) * 0.045 * (i + 1) * (0.5 + lit * 0.6)
           p.position.set(x + sl * -0.035 * i, y + hop, z)
-          p.rotation.set(0, i, sl * 0.05 * i)
+          p.rotation.set(0, [0, 0.06, -0.08, 0.1, 0.05, -0.16][i], sl * 0.03 * i)
         }
-        streaks.forEach((s, i) => (s.position.z = 2 - wrap(t * (0.9 + (i % 4) * 0.2) + i * 0.37) * 7))
+        streaks.forEach((s, i) => (s.position.z = 1.4 - wrap(t * (1.1 + (i % 4) * 0.25) + i * 0.37) * 5))
         S.sway(t, lit, 0.3)
       },
     }
   }
   // ---- practice: one pack, one tote, again and again ----
   {
-    const S = stage({ground: '#7fd05a', back: ['#38807e', '#a3d676'], at: [0, 1.9, 5.6], to: [0.1, 0.62, 0], fov: 30}),
+    const S = stage({ground: '#7fd05a', back: ['#2f7884', '#8fd968'], at: [0, 1.9, 5.3], to: [0.18, 0.62, 0], fov: 28}),
       tote = new T.Group(),
       toy = pack(0, 0.4, 0.46, 0.26),
       ringed = put(S.scene, torus(0.62, 0.035), glow('#ffffff', 0.8), 0.22, 0.03, 0, {r: [PI / 2, 0, 0], shade: false})
@@ -375,7 +404,7 @@ export function buildScenes(env) {
   }
   // ---- order 4471: the last one on the stand, and somebody else has seen it ----
   {
-    const S = stage({ground: '#5b3fb0', back: ['#5a3bb6', '#a583ee'], sun: '#ffe2c4', at: [0, 1.25, 5], to: [0, 0.96, 0], fov: 29.5})
+    const S = stage({ground: '#6a45c8', back: ['#4a25ae', '#a477f2'], sun: '#ffe2c4', at: [0, 1.25, 5], to: [0, 0.96, 0], fov: 29.5})
     put(
       S.scene,
       turned([[0, 0], [0.62, 0], [0.66, 0.06], [0.42, 0.16], [0.34, 0.6], [0.5, 0.68], [0.52, 0.76], [0, 0.78]]),
@@ -386,14 +415,14 @@ export function buildScenes(env) {
     )
     const gem = put(
         S.scene,
-        new T.OctahedronGeometry(0.46, 0),
+        new T.LatheGeometry([[0, -0.52], [0.36, 0.06], [0.2, 0.3], [0, 0.46]].map(p => new T.Vector2(...p)), 8),
         gloss('#ff5f92', {emissive: '#ff2f72', emissiveIntensity: 0.35, flatShading: true, envMapIntensity: 1.6}),
         0,
         1.42,
         0.3,
-        {s: [0.82, 1.1, 0.5]},
+        {s: [0.9, 1.08, 0.8]},
       ),
-      halo = put(S.scene, torus(0.72, 0.02), glow('#ffe08a', 1.4), 0, 1.42, 0.3, {shade: false})
+      halo = put(S.scene, torus(0.72, 0.02), glow('#ffd878', 0.8), 0, 1.42, 0.3, {shade: false})
     const eyes = [-1, 1].map(s => {
       const e = new T.Group()
       put(e, ball(0.21, 28), gloss('#ffffff', {emissive: '#ffe9a0', emissiveIntensity: 0.35}), 0, 0, 0, {s: [1, 1.12, 0.7]})
@@ -411,7 +440,7 @@ export function buildScenes(env) {
       step(t, lit) {
         gem.rotation.y = t * (0.9 + lit)
         gem.position.y = 1.42 + sin(t * 1.8) * 0.05
-        halo.rotation.set(1.2 + sin(t) * 0.2, t * 0.7, 0)
+        halo.rotation.set(1.32 + sin(t) * 0.08, -0.3 + sin(t * 0.6) * 0.15, 0)
         const peek = ease(min(1, max(0, sin(t * 0.7) * 1.8 + 0.4))),
           blink = wrap(t * 0.31) < 0.03 ? 0.1 : 1
         eyes.forEach((e, i) => {
@@ -430,23 +459,24 @@ export function buildScenes(env) {
     put(
       S.scene,
       new T.SphereGeometry(1.75, 40, 24, 0, PI * 2, 0, PI * 0.62),
-      gloss('#8f7be0', {side: T.BackSide, clearcoat: 0.3}),
+      gloss('#6d4fc8', {side: T.BackSide, clearcoat: 0.3, envMapIntensity: 0.35}),
       0,
       0.25,
       -0.1,
       {shade: false},
     )
-    put(S.scene, disc(1.35, 0.06), gloss('#b88ae0'), 0, 0.03, 0)
-    put(S.scene, disc(0.7, 0.05), gloss('#f57aa8'), 0.1, 0.075, 0.35)
-    put(S.scene, disc(0.52, 0.05), gloss('#ffa6c6'), 0.1, 0.09, 0.35)
+    put(S.scene, disc(1.35, 0.06), gloss('#8f5fd0'), 0, 0.03, 0)
+    put(S.scene, disc(0.7, 0.05), gloss('#f0609c'), 0.1, 0.075, 0.35)
+    put(S.scene, disc(0.52, 0.05), gloss('#ff8fbe'), 0.1, 0.09, 0.35)
     put(S.scene, star(0.26, 0.02), gloss('#fff0cf'), 0.1, 0.115, 0.35, {r: [-PI / 2, 0, 0]})
     const bed = new T.Group()
     put(bed, soft(1.0, 0.28, 0.6, 0.12), gloss('#36c5c0'), 0, 0.2, 0)
     put(bed, soft(0.92, 0.16, 0.54, 0.07), gloss('#fff8ea'), 0.02, 0.38, 0)
     put(bed, ball(0.18), gloss('#ffd257'), -0.33, 0.5, 0, {s: [1, 0.6, 1.3]})
-    bed.position.set(-0.62, 0, -0.35)
+    bed.scale.setScalar(1.22)
+    bed.position.set(-0.6, 0, -0.35)
     bed.rotation.y = 0.35
-    put(S.scene, soft(0.95, 0.06, 0.26, 0.025), gloss('#fff0cf'), 0.72, 1.18, -0.75, {r: [0, -0.35, 0]})
+    put(S.scene, soft(0.95, 0.06, 0.26, 0.025), gloss('#f3b878'), 0.72, 1.18, -0.75, {r: [0, -0.35, 0]})
     const onShelf = [0, 2].map((c, i) => {
       const p = pack(c, 0.22, 0.28, 0.16)
       p.position.set(0.52 + i * 0.32, 1.21, -0.82 + i * 0.12)
@@ -460,13 +490,13 @@ export function buildScenes(env) {
       shine = new T.PointLight('#ffce7a', 5, 4)
     shine.position.set(0.95, 0.9, 0.3)
     put(S.scene, disc(0.34, 0.03), glow('#9be9ff', 0.8), -0.62, 1.36, -1.28, {r: [PI / 2, 0, 0.1], shade: false})
-    put(S.scene, torus(0.35, 0.05), gloss('#fff0cf'), -0.62, 1.36, -1.25)
+    put(S.scene, torus(0.35, 0.05), gloss('#f3b878'), -0.62, 1.36, -1.25)
     S.scene.add(bed, shine)
     out.room = {
       ...S,
       step(t, lit) {
-        lamp.material.emissiveIntensity = 1.3 + sin(t * 1.3) * 0.2 + lit * 0.7
-        shine.intensity = 4 + lit * 4
+        lamp.material.emissiveIntensity = 0.9 + sin(t * 1.3) * 0.2 + lit * 0.7
+        shine.intensity = 2.6 + lit * 3
         onShelf.forEach((p, i) => (p.position.y = 1.21 + max(0, sin(t * 2.4 + i * 1.7)) * 0.07 * (0.3 + lit)))
         S.sway(t, lit, 0.5)
       },
@@ -480,13 +510,13 @@ export function buildScenes(env) {
     put(S.scene, torus(1.5, 0.045), gloss('#ff8a4c'), 0, 0.15, 0, {r: [PI / 2, 0, 0]})
     const things = [
       p =>
-        ['#ff6f91', '#ffc33d', '#34c9c2', '#8f7bff'].forEach((c, i) =>
+        (['#ff6f91', '#ffc33d', '#34c9c2', '#8f7bff'].forEach((c, i) =>
           put(p, torus(0.25 - i * 0.045, 0.085), gloss(c), 0, 0.09 + i * 0.14, 0, {r: [PI / 2, 0, 0]}),
         ),
+        put(p, ball(0.085), gloss('#2fc0a8'), 0, 0.68, 0)),
       p => {
         put(p, ball(0.32), gloss('#4aa8ff'), 0, 0.32, 0)
-        put(p, torus(0.322, 0.03), gloss('#fff8e6'), 0, 0.32, 0, {r: [0.6, 0.3, 0]})
-        for (const a of [0.4, 2.5, 4.6]) put(p, star(0.1, 0.02), gloss('#fff8e6'), sin(a) * 0.31, 0.38, cos(a) * 0.31, {r: [0, a, 0]})
+        for (const a of [0.4, 1.7, 2.9, 4.1, 5.3]) put(p, star(0.075, 0.012), gloss('#fff8e6'), sin(a) * 0.303, 0.36, cos(a) * 0.303, {r: [-0.12, a, 0, 'YXZ']})
       },
       p => p.add(pack(4, 0.44, 0.5, 0.26)),
       p => {
@@ -521,7 +551,7 @@ export function buildScenes(env) {
           const a = p.userData.a + t * 0.25
           p.position.set(sin(a) * 0.98, max(0, sin(t * 2.6 + i * 1.3)) * 0.16 * (0.25 + lit), cos(a) * 0.98)
           p.rotation.y = -t * 0.5 + i
-          p.scale.setScalar(1.12 + max(0, cos(a)) * 0.2)
+          p.scale.setScalar(1.24 + max(0, cos(a)) * 0.2)
         }
         S.sway(t, lit, 0.3)
       },
@@ -531,7 +561,8 @@ export function buildScenes(env) {
   {
     const S = stage({ground: '#8fa9d8', back: ['#4f78d0', '#c4dcfa'], at: [0, 1.9, 4.8], to: [0, 0.66, 0], fov: 27}),
       board = new T.Group()
-    put(board, soft(2.1, 1.42, 0.2, 0.3), gloss('#6f86e8'), 0, 0, 0)
+    put(board, soft(2.1, 1.42, 0.2, 0.3), gloss('#5470dc'), 0, 0, 0)
+    put(board, soft(2.3, 0.2, 0.42, 0.09), gloss('#6d88ea'), 0, -0.66, 0.14)
     const knobs = [['#ff8a4c', -0.55, 0.28], ['#34c9c2', 0.1, 0.28]].map(([c, x, y]) => {
       const k = new T.Group()
       put(k, disc(0.25, 0.16, 0.22), gloss(c), 0, 0, 0.08, {r: [PI / 2, 0, 0]})
@@ -548,11 +579,11 @@ export function buildScenes(env) {
     lever.position.set(0.74, 0.12, 0.12)
     board.add(lever)
     const lights = [0, 1, 2].map(i =>
-      put(board, ball(0.055, 14), keep(glow('#58c96e', 1).clone()), 0.6 + i * 0.16, -0.34, 0.12, {shade: false}),
+      put(board, ball(0.075, 16), keep(glow('#58c96e', 1).clone()), 0.6 + i * 0.16, -0.34, 0.12, {shade: false}),
     )
     board.position.set(0, 0.86, 0)
     board.rotation.x = -0.35
-    board.scale.setScalar(0.78)
+    board.scale.setScalar(0.92)
     S.scene.add(board)
     out.settings = {
       ...S,
@@ -586,7 +617,7 @@ export function studioLight(renderer) {
         side: T.BackSide,
         vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
         fragmentShader:
-          'varying vec3 p;void main(){float h=p.y/10.;vec3 c=mix(vec3(.75,.55,.42),vec3(.55,.8,.95),smoothstep(-.4,.5,h));gl_FragColor=vec4(c*mix(.5,1.1,smoothstep(-1.,1.,h)),1.);}',
+          'varying vec3 p;void main(){float h=p.y/10.;vec3 c=mix(vec3(.75,.55,.42),vec3(.55,.8,.95),smoothstep(-.4,.5,h));gl_FragColor=vec4(c*mix(.22,.72,smoothstep(-1.,1.,h)),1.);}',
       }),
     )
   room.add(wall)

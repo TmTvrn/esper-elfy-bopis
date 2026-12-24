@@ -13,14 +13,14 @@ export const homeCss = `
 .h-pod{position:absolute!important}
 /* The names hang on their pods like the tags on presents. In the dark they are plum with light in the edge, by day the glass of the hour. */
 .h-names{position:absolute;inset:0;pointer-events:none;z-index:calc(var(--l-ring) + 1)}
-.dew .h-name{position:absolute;padding:var(--s-8) var(--s-20) calc(var(--s-8) + var(--sink));font:var(--f-title);white-space:nowrap;transform-origin:50% -40%}
+.dew .h-name{position:absolute;padding:var(--s-8) var(--s-24) calc(var(--s-8) + var(--sink));font:var(--f-title);white-space:nowrap;transform-origin:50% -40%}
 /* A thin dark wall: the words get the room. */
-.dw-night .h-name .dw-skin .depth{stroke-opacity:.16}.dw-night .h-name{--b:#33235f;--c:color-mix(in srgb,var(--rim-b) 28%,#4a2a78);--gleam:.14}
+.dw-night .h-name .dw-skin .depth{stroke-opacity:.16}.dw-night .h-name{--b:#291b55;--rim-b:#ff9ce4;--c:color-mix(in srgb,var(--rim-b) 34%,#3f2270);--gleam:.2}.dw-night .h-name .dw-skin .rim{stroke-opacity:1;stroke-width:2.2}
 .h-tag{position:absolute}
 /* So small a glass has no room for the thread of light under its words. */
 .h-name:not(:has(.h-days)) .caustic,.h-tag .caustic{display:none}
-.h-name.off{color:var(--dim)}.h-name.lit .dw-skin .rim{stroke:var(--focus);stroke-width:2.6;stroke-opacity:1}
-.h-name:before{content:"";position:absolute;inset:calc(9*var(--u));z-index:-2;border-radius:calc(20*var(--u));opacity:0;transition:opacity var(--slow);box-shadow:0 0 calc(18*var(--u)) calc(11*var(--u)) color-mix(in srgb,var(--focus) 60%,transparent)}.h-name.lit:before{opacity:1}.dw-strong .h-name:before{display:none} /* own: under the skin of the glass, which lies at -1 */
+.h-name.off{color:var(--dim)}.dw-home .h-name.lit .dw-skin .rim{stroke:color-mix(in srgb,var(--focus) 35%,#fff);stroke-width:2.8;stroke-opacity:1}
+.h-name:before{content:"";position:absolute;inset:calc(9*var(--u));z-index:-2;border-radius:calc(20*var(--u));opacity:0;transition:opacity var(--slow);box-shadow:0 0 calc(18*var(--u)) calc(11*var(--u)) color-mix(in srgb,var(--focus) 85%,transparent)}.h-name.lit:before{opacity:1}.dw-strong .h-name:before{display:none} /* own: under the skin of the glass, which lies at -1 */
 .dew .h-pod[disabled]{opacity:1}
 .dew .h-name:has(.h-days){display:grid;justify-items:center;gap:var(--s-4);padding:var(--s-8) var(--s-32) var(--s-12)}.h-name:has(.h-days)>span{font:var(--f-title)}
 .h-name b{font:var(--f-hero);font-size:calc(42*var(--t)) /* own: the one title of this screen */}

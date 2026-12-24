@@ -27,7 +27,7 @@ const PODS = [
     id: 'week',
     name: 'The week',
     text: 'Five days of pickup orders. Then you get the carts to yourself.',
-    at: [274, 316, 470, 418],
+    at: [274, 308, 466, 404],
     hang: 0,
     r: [0.43, 0.41, 0.45, 0.44],
     tint: '#7fdcff',
@@ -36,7 +36,7 @@ const PODS = [
     id: 'spree',
     name: 'Spree',
     text: 'Ninety seconds, one cart, an empty park.',
-    at: [660, 223, 268, 222],
+    at: [660, 220, 268, 216],
     hang: -0.02,
     r: [0.52, 0.5, 0.54, 0.5],
     tint: '#ff9fb8',
@@ -45,7 +45,7 @@ const PODS = [
     id: 'practice',
     name: 'Practice',
     text: 'One order, no clock, every step explained.',
-    at: [918, 214, 198, 186],
+    at: [918, 207, 198, 172],
     hang: 0.03,
     r: [0.5, 0.52, 0.5, 0.52],
     tint: '#b6f59a',
@@ -54,7 +54,7 @@ const PODS = [
     id: '4471',
     name: 'Order 4471',
     text: 'One ◆ Flashfold is left. A guest has seen it too.',
-    at: [1140, 242, 196, 190],
+    at: [1140, 238, 196, 184],
     hang: 0,
     r: [0.52, 0.5, 0.5, 0.52],
     tint: '#c0a2ff',
@@ -103,7 +103,7 @@ const PODS = [
 // Names lie on smooth lozenges, hardly crooked, so that the words in them stand straight.
 const GLAD = '<svg class="h-glad" viewBox="0 0 40 40" aria-hidden="true"><path d="M31 13L26 4M21 19L12 12M15 29L5 27"/></svg>' // three strokes of joy beside its feeler
 const TAG = {r: [0.5, 0.47, 0.5, 0.48], bow: 1.5},
-  SIGN = {r: [0.37, 0.34, 0.38, 0.35], bow: 5}
+  SIGN = {r: [0.38, 0.36, 0.38, 0.37], bow: 2}
 const WAIT = 'The shelves are still being stocked. The shifts unwrap in a moment.'
 const HELLO = {
   morning: ['Good morning. You are almost on time.', 'The fountain is on. Management is not up yet.', 'New day. Same socks?'],
@@ -267,7 +267,8 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
         width: p.box.w + 'px',
         height: p.box.h + 'px',
       })
-      p.e.dwShape = {r: p.radii, bow: Math.min(p.box.w, p.box.h) * 0.0225} // as much as the glass itself swells
+      const small = Math.min(p.box.w, p.box.h)
+      p.e.dwShape = p.i ? {r: p.radii.map(() => small * 0.45), bow: small * 0.055} : {r: p.radii, bow: small * 0.0225} // as much as the glass itself swells
     }
     hang()
   }
@@ -423,6 +424,7 @@ export function createHome({open, leave, week = () => ({day: 0}), tags = () => (
         touch: p.touch,
         tint: p.tint,
         lamp: p.lamp,
+        round: p.i ? 1 : 0,
       })
     }
     if (going) {

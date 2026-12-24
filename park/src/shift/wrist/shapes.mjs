@@ -6,6 +6,7 @@ export const POINTS = 4 * (ARC + SIDE)
 /**
  * r: the four corners from the top left, clockwise, as parts of the shorter side (0 to 1) or, above 2, in pixels.
  * full: corners in pixels are drawn at full size from this shorter side on, and tighter in smaller glass, so a title keeps clear of the bend.
+ * tail: how far the left end is pulled down into a tail, as a part of the height.
  * bow: how far the sides swell, in pixels. dent: [side 0..3, pixels] presses one side in.
  */
 export const SHAPES = {
@@ -65,6 +66,11 @@ export function ring(w, h, shape = 'pod', pad = 0) {
       out.push([from[0] + (to[0] - from[0]) * k + nx * out2, from[1] + (to[1] - from[1]) * k + ny * out2])
     }
   }
+  if (S.tail)
+    for (const p of out) {
+      const t = Math.max(0, 1 - p[0] / (h * 1.5))
+      p[1] += t * t * h * S.tail
+    }
   return out
 }
 const n1 = v => Math.round(v * 10) / 10
@@ -130,4 +136,34 @@ export function stem([x0, y0], [x1, y1], w0 = 10, w1 = 6, bend = 0) {
     thin = Math.min(w0, w1) * 0.42,
     p = (x, y, s, along = 0) => `${n1(x + nx * s + ux * along)} ${n1(y + ny * s + uy * along)}`
   return `M${p(x0, y0, w0)}C${p(x0, y0, thin, d * 0.12)} ${p(mx, my, thin, -d * 0.16)} ${p(mx, my, thin)}S${p(x1, y1, thin, -d * 0.12)} ${p(x1, y1, w1)}L${p(x1, y1, -w1)}C${p(x1, y1, -thin, -d * 0.12)} ${p(mx, my, -thin, d * 0.16)} ${p(mx, my, -thin)}S${p(x0, y0, -thin, d * 0.12)} ${p(x0, y0, -w0)}Z`
+}
+
+/**
+ * A streak along a closed outline, thick in the middle and gone at both ends. P: its points; Q: the same points a little further in.
+ * from and long are parts of the way round, 0 to 1.
+ */
+export function ribbon(P, Q, wide, from, long) {
+  const way = [0],
+    N = P.length
+  for (let i = 1; i <= N; i++) way.push(way[i - 1] + Math.hypot(P[i % N][0] - P[i - 1][0], P[i % N][1] - P[i - 1][1]))
+  const at = k => {
+      const d = (((k % 1) + 1) % 1) * way[N]
+      let i = 1
+      while (i < N && way[i] < d) i++
+      const f = (d - way[i - 1]) / (way[i] - way[i - 1] || 1),
+        mid = L => [0, 1].map(j => L[i - 1][j] + (L[i % N][j] - L[i - 1][j]) * f),
+        [p, q] = [mid(P), mid(Q)],
+        far = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
+      return [...p, (q[0] - p[0]) / far, (q[1] - p[1]) / far]
+    },
+    one = [],
+    two = [],
+    n = Math.max(6, Math.round(long * 420))
+  for (let i = 0; i <= n; i++) {
+    const [x, y, nx, ny] = at(from + (long * i) / n),
+      t = (wide / 2) * Math.max(0, Math.sin((Math.PI * i) / n)) ** 0.7
+    one.push([x - nx * t, y - ny * t])
+    two.unshift([x + nx * t, y + ny * t])
+  }
+  return 'M' + [...one, ...two].map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z'
 }

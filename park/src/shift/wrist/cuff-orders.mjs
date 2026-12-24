@@ -29,7 +29,7 @@ const secondsOf = o => (o.car ? o.car.left : o.near != null && o.tote < 0 ? o.ne
 
 // Shapes of this page: a row, the row that is open, the cards one after the other, and the piece of the map.
 const BUD = {r: [0.5, 0.46, 0.5, 0.48], bow: 0.5},
-  OPEN = {r: [0.8, 0.46, 0.5, 0.2], bow: 1},
+  OPEN = {r: [0.86, 0.46, 0.5, 0.13], bow: 0.5, tail: 0.24},
   CARD = [{r: [0.22, 0.42, 0.44, 0.32], bow: 1}, {r: [0.15, 0.17, 0.15, 0.17], bow: 1.5}, {r: [0.3, 0.2, 0.26, 0.2], bow: 2}],
   MAP = {r: [0.15, 0.17, 0.16, 0.18], bow: 1.5}
 const BENCH = {level: '0', land: 'crew', title: 'The packing bench'}

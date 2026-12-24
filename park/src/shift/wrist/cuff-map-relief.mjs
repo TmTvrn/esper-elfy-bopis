@@ -10,17 +10,18 @@ import {landmarks, ROOM_OF, spill} from './cuff-map-landmarks.mjs'
 export const AIR = 40 // units around the drawing: slabs have thickness, shadows and tall things standing on them
 const NIGHTFALL = '#141a52',
   PAPER = '#ffffff',
-  AMBER = {rim: '#ffd34d', top: '#ffbf30', side: '#d97f06', room: '#eaa01f'},
-  TRAY = {rim: '#bcd8f6', top: '#95c0ec', low: '#70a4dd', side: '#5a8ccb'},
+  SUN = '#fff6d6',
+  AMBER = {rim: '#ffd95c', top: '#ffc83c', side: '#e08c10', room: '#f2ae2c'},
+  TRAY = {rim: '#a9cdf0', top: '#8fc3ec', low: '#69a6de', side: '#4c80c4'},
   // Which step of its own color a land wears: Pipe Row is a dark place, paper and crew are quiet ones.
-  STEP = {pipe: [6, 7, 9], paper: [4, 5, 7], cloud: [3, 4, 6], star: [3, 5, 7], tide: [4, 5, 7], orchard: [4, 5, 7]},
+  STEP = {pipe: [5, 7, 9], paper: [4, 5, 7], cloud: [3, 4, 6], star: [3, 4, 6], tide: [4, 5, 7], orchard: [3, 4, 6], yard: [6, 6, 8]},
   // The crew's wing is the plain part of the building, a shade nearer than its floor.
-  CREW = {rim: '#cddaf8', top: '#9cb5e4', side: '#6880c0', room: '#8fb0dc'},
+  CREW = {rim: '#b6cbe8', top: '#a2bcdf', side: '#5677b0', room: '#7db4df'},
   LEAST = 14 // square meters: smaller pieces are service lifts and slivers
 /** The same color with more of itself: paint in the sun, not on glass. */
 function rich(hex) {
   const [L, a, b] = toLab(hex)
-  return toHex([L, a * 1.32, b * 1.32])
+  return toHex([Math.min(0.97, L * 1.045), a * 1.26, b * 1.3])
 }
 const looks = new Map()
 function lookOf(land) {
@@ -29,10 +30,10 @@ function lookOf(land) {
     const ten = tenSteps(LANDS[land]?.wall[1] || '#5d7f9a'),
       [rim, top, side] = STEP[land] || [4, 5, 7]
     looks.set(land, {
-      rim: rich(ten[rim - 1]),
-      top: rich(mixHex(ten[top - 1], ten[rim - 1], 0.25)),
+      rim: rich(mixHex(ten[top - 1], ten[rim - 1], 0.45)),
+      top: rich(mixHex(ten[top - 1], ten[rim - 1], 0.15)),
       side: rich(ten[side - 1]),
-      room: rich(mixHex(ten[Math.min(7, side - 1)], ten[top - 1], 0.45)),
+      room: rich(mixHex(ten[Math.min(7, side - 1)], ten[top - 1], 0.6)),
     })
   }
   return looks.get(land)
@@ -76,12 +77,12 @@ export function reliefOf(plan, level, order, tight) {
     lanes: (D.items || []).filter(i => String(i.l) === level && i.k === 'lane'),
     medals: (D.medals || []).filter(m => String(m.level) === level),
     streams: (D.streams || []).filter(m => String(m.level) === level),
-    things: landmarks(plan, level, tight),
+    things: landmarks({...plan, P: {...plan.P, rooms: plan.rooms}}, level, tight),
   }
 }
 /**
  * f: {k, x, y, w, h, u}: k pixels to a meter, the meter point at the upper left corner of the canvas, its size in pixels, the unit of the styles.
- * look: {night, tint, strong, next, want: Set}
+ * look: {night, tint, strong, next, want: Set, plain}. plain: only the slabs, the other lands quiet as glass, for the small piece beside an order.
  */
 export function paintRelief(canvas, R, f, look) {
   const dpr = Math.min(2, window.devicePixelRatio || 1),
@@ -122,11 +123,11 @@ export function paintRelief(canvas, R, f, look) {
   g.lineJoin = g.lineCap = 'round'
 
   /** A slab with a rounded rim: its shadow, its side, the bright rim and the floor a little lower inside it. */
-  function slab(s, c, {high = 9, rim = 5, tiles = 0.2, low} = {}) {
+  function slab(s, c, {high = 10, rim = 5, tiles = 0.2, low} = {}) {
     const p = path(s)
     g.save()
     g.translate(0, high * u)
-    shade('#0b1f5a99', 10, 4)
+    shade('#0b1f5ab8', 12, 6)
     g.fillStyle = c.side
     g.fill(p)
     clear()
@@ -142,7 +143,10 @@ export function paintRelief(canvas, R, f, look) {
     g.clip(p)
     g.fillStyle = down(s, mixHex(c.top, PAPER, 0.16), low || mixHex(c.top, c.side, 0.2))
     g.fill(p)
-    if (tiles) tile(s, tiles)
+    if (tiles) {
+      tile(s, tiles)
+      stars(s)
+    }
     // Light falls in from the upper left.
     const sun = g.createRadialGradient(
       X(s.x0 + (s.x1 - s.x0) * 0.3),
@@ -166,11 +170,33 @@ export function paintRelief(canvas, R, f, look) {
     shade(mixHex(c.side, NIGHTFALL, 0.4) + 'e8', 7, 4)
     line(p, c.rim, rim * 2)
     clear()
-    line(p, mixHex(c.side, c.rim, 0.35), rim * 2 + 1.6)
-    line(p, mixHex(c.rim, PAPER, 0.62), rim * 2)
-    line(p, down(s, mixHex(c.rim, PAPER, 0.08), mixHex(c.rim, c.top, 0.5)), rim * 2 - 2.2)
-    line(p, down(s, mixHex(c.rim, PAPER, 0.3), c.rim), rim * 1.1)
-    line(p, mixHex(c.rim, PAPER, 0.8), 3)
+    // A round bar of its own color: dark where it meets the floor, a soft light along its back.
+    line(p, mixHex(c.side, c.rim, 0.15), rim * 2 + 1.8)
+    // A crisp light on its inner and on its outer edge; between them it is plain and clean.
+    line(p, down(s, mixHex(c.rim, SUN, 0.62), mixHex(c.rim, SUN, 0.32)), rim * 2)
+    line(p, down(s, mixHex(c.rim, c.side, 0.08), mixHex(c.rim, c.side, 0.22)), rim * 2 - 1.7)
+    line(p, down(s, mixHex(c.rim, SUN, 0.14), mixHex(c.rim, c.side, 0.04)), rim * 1.25)
+    line(p, down(s, mixHex(c.rim, SUN, 0.68), mixHex(c.rim, SUN, 0.34)), 3.2)
+    line(p, mixHex(c.rim, SUN, 0.06), 1.3)
+  }
+  /** A land as a flat sweet: an edge of its own color, a line of light in it, and a floor that is brightest in the middle. */
+  function jelly(s, next) {
+    const p = path(s),
+      c = next ? AMBER : lookOf(s.land),
+      top = next ? '#ffb52e' : mixHex(c.top, '#dfeaf3', s.land === 'pipe' ? 0.7 : 0.5),
+      edge = next ? '#ea8a0c' : mixHex(c.side, '#8fa9c2', 0.36)
+    g.save()
+    shade('#0b2c5a70', 5, 3)
+    line(p, edge, 3.4)
+    clear()
+    g.clip(p)
+    g.fillStyle = down(s, mixHex(top, PAPER, next ? 0.2 : 0.34), top)
+    g.fill(p)
+    for (const w of [15, 11, 8]) line(p, mixHex(top, edge, 0.5) + '2c', w)
+    line(p, next ? '#ffe9a6' : mixHex(top, PAPER, 0.72), 5.6)
+    line(p, edge, 2.6)
+    g.restore()
+    line(p, edge, 1.5)
   }
   /** Joints between floor tiles, every 3.5 meters, in rows that do not quite meet. */
   function tile(s, strength) {
@@ -204,6 +230,29 @@ export function paintRelief(canvas, R, f, look) {
     g.translate(0, -u)
     g.lineCap = 'round'
   }
+  /** Small warm stars of light on the floor, where the lamps of the park reach it. */
+  function stars(s) {
+    const step = 8
+    for (let j = Math.floor(s.y0 / step); j * step < s.y1; j++)
+      for (let i = Math.floor(s.x0 / step); i * step < s.x1; i++) {
+        const v = randomAt2(i + 311, j + 97)
+        if (v < 0.45) continue
+        const x = ((i + 0.2 + 0.6 * randomAt2(i, j + 5)) * step - f.x) * k,
+          y = ((j + 0.2 + 0.6 * randomAt2(i + 9, j)) * step - f.y) * k,
+          q = (v > 0.86 ? 2 : 0.85) * k
+        if (v > 0.86) spill(g, x, y, q * 1.7, '#ffc65a', 0.5)
+        g.fillStyle = v > 0.86 ? '#ffe9a6f0' : '#ffeebe9c'
+        g.beginPath()
+        for (let n = 0; n < 5; n++) {
+          const a = 0.2 + v * 3 + (n * Math.PI * 2) / 5,
+            m = a + Math.PI / 5
+          g.lineTo(x + q * Math.cos(a), y + q * 0.8 * Math.sin(a))
+          g.quadraticCurveTo(x + q * 0.4 * Math.cos(a), y + q * 0.32 * Math.sin(a), x + q * 0.42 * Math.cos(m), y + q * 0.34 * Math.sin(m))
+        }
+        g.closePath()
+        g.fill()
+      }
+  }
   /** Something let into the floor: a room without a land of its own around it, or a well. */
   function sunk(s, a, b, tiles = 0.14) {
     const p = path(s)
@@ -211,8 +260,11 @@ export function paintRelief(canvas, R, f, look) {
     g.clip(p)
     g.fillStyle = down(s, a, b)
     g.fill(p)
-    if (tiles) tile(s, tiles)
-    shade('#0a1250d8', 9, 5)
+    if (tiles) {
+      tile(s, tiles)
+      stars(s)
+    }
+    shade('#0a1250b0', 9, 5)
     line(p, a, 1.6)
     line(p, a, 1.6)
     line(p, a, 1.6)
@@ -221,21 +273,22 @@ export function paintRelief(canvas, R, f, look) {
     line(p, mixHex(a, PAPER, 0.45) + 'b0', 1.2)
   }
 
-  const tray = seen(R.tray) && slab(R.tray, TRAY, {high: 9, rim: 6, tiles: 0.3, low: TRAY.low})
+  const plain = look.plain
+  const tray = !plain && seen(R.tray) && slab(R.tray, TRAY, {high: 9, rim: 6, tiles: 0.3, low: TRAY.low})
   for (const r of R.rooms) {
-    if (!seen(r)) continue
+    if (plain || !seen(r)) continue
     const c = r.land === look.next ? AMBER : r.land && lookOf(r.land)
-    if (c) sunk(r, mixHex(c.room, NIGHTFALL, 0.3), mixHex(c.room, c.top, 0.3))
+    if (c) sunk(r, mixHex(c.room, NIGHTFALL, 0.2), mixHex(c.room, c.top, 0.45))
     else sunk(r, mixHex(TRAY.low, NIGHTFALL, 0.07), mixHex(TRAY.top, PAPER, 0.12), 0.24)
   }
-  for (const w of R.wells) if (seen(w)) sunk(w, '#4b57a4', '#7d92d6', 0.08)
+  for (const w of R.wells) if (!plain && seen(w)) sunk(w, '#5f92d6', '#93c6f0', 0.2)
   if (tray) {
     g.save()
     g.clip(tray)
     rimOf(R.tray, tray, TRAY, 6)
     g.restore()
   }
-  for (const i of R.lanes) {
+  for (const i of plain ? [] : R.lanes) {
     const [x, z, w, d] = i.b,
       walkway = /walk/i.test(i.tag)
     g.fillStyle = walkway ? '#dff0ff80' : '#5f7fb0a0'
@@ -251,9 +304,13 @@ export function paintRelief(canvas, R, f, look) {
     g.setLineDash([])
   }
   const spring = {x: 0, z: 28, r: 12.2}
-  if (R.level !== 'B') pool(spring)
-  for (const s of R.lands) {
+  if (R.level !== 'B' && !plain) pool(spring)
+  for (const s of plain ? [...R.lands].sort((a, b) => (a.land === look.next) - (b.land === look.next)) : R.lands) {
     if (!seen(s)) continue
+    if (plain) {
+      jelly(s, s.land === look.next)
+      continue
+    }
     const next = s.land === look.next,
       c = next ? AMBER : lookOf(s.land),
       want = look.want?.has(s.land)
@@ -283,9 +340,9 @@ export function paintRelief(canvas, R, f, look) {
       }
     if (cx + q < 0 || cy + q < 0 || cx - q > f.w || cy - q > f.h) return
     const c = g.createRadialGradient(cx, cy + q * 0.1, q * 0.1, cx, cy, q)
-    c.addColorStop(0, '#7df0ff')
-    c.addColorStop(0.45, '#28bfe8')
-    c.addColorStop(1, '#0f6fc0')
+    c.addColorStop(0, '#a6f8ff')
+    c.addColorStop(0.45, '#38cbf0')
+    c.addColorStop(1, '#1680d2')
     g.save()
     disc(q)
     g.clip()
@@ -321,13 +378,14 @@ export function paintRelief(canvas, R, f, look) {
     line(null, '#fff3cf', 1.6)
     g.restore()
   }
-  for (const s of R.streams) {
+  for (const s of plain ? [] : R.streams) {
     g.beginPath()
     for (const [x, z] of s.path) g.lineTo(X(x), Y(z))
-    line(null, '#e6fbff', 5)
-    line(null, '#22b5e2', 3)
+    line(null, '#b9781e90', 5)
+    line(null, '#5ccbe8', 3)
+    line(null, '#d8fbff90', 0.9)
   }
-  for (const m of R.medals) {
+  for (const m of plain ? [] : R.medals) {
     g.beginPath()
     for (let i = 0; i < 10; i++) {
       const a = (i * Math.PI) / 5 - Math.PI / 2,
@@ -341,7 +399,7 @@ export function paintRelief(canvas, R, f, look) {
   // What stands farther north stands behind.
   const size = k / 4.7,
     lights = []
-  for (const t of R.things) {
+  for (const t of plain ? [] : R.things) {
     const x = X(t.x),
       y = Y(t.z)
     if (x < -90 * size || y < -20 * size || x > f.w + 90 * size || y > f.h + 90 * size) continue
@@ -368,7 +426,7 @@ export function paintRelief(canvas, R, f, look) {
     g.drawImage(c, 0, 0)
     g.restore()
   }
-  g.globalCompositeOperation = look.night ? 'lighter' : 'source-over'
+  g.globalCompositeOperation = look.night ? 'lighter' : 'screen'
   const amber = look.night && R.lands.find(s => s.land === look.next)
   if (amber && seen(amber)) {
     // The next land shines by itself.
@@ -377,6 +435,13 @@ export function paintRelief(canvas, R, f, look) {
     g.fill(path(amber))
     g.globalAlpha = 1
   }
-  for (const [x, y, r, color, strong] of lights) spill(g, x, y, r * (look.night ? 1.5 : 1), color, strong * 0.8)
+  // By day a lamp first warms the air around it, or nobody would see it burn.
+  if (!look.night)
+    for (const [x, y, r, color, strong] of lights) {
+      g.globalCompositeOperation = 'source-over'
+      spill(g, x, y, r, mixHex(color, '#ff9a2a', 0.45), strong * 0.75)
+      g.globalCompositeOperation = 'screen'
+    }
+  for (const [x, y, r, color, strong] of lights) spill(g, x, y, r * (look.night ? 1.15 : 1), color, strong * (look.night ? 0.62 : 1))
   g.globalCompositeOperation = 'source-over'
 }

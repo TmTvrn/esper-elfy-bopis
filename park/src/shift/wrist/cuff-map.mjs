@@ -190,9 +190,9 @@ export function createMapPage({ctx, where, bays = []}) {
       const place = (e, x, y, r, must, of) => {
         const [bw, bh] = [e.offsetWidth, e.offsetHeight],
           to = [
-            [Math.min(x, box.clientWidth + 10 * f.u - bw / 2), y + r * (of ? 0.62 : 1.1) + bh / 2], // the plate holds the emblem
-            ...(of ? [-0.28, 0.28, -0.42, 0.42].map(k => [x + k * bw, y + r * 0.68 + bh / 2]) : []),
-            ...(of ? [[x, y - r * 0.68 - bh / 2]] : []),
+            [Math.min(x, box.clientWidth + 10 * f.u - bw / 2), y + r * (of ? 0.84 : 1.1) + bh / 2], // the plate holds the emblem
+            ...(of ? [-0.28, 0.28, -0.42, 0.42].map(k => [x + k * bw, y + r * 0.84 + bh / 2]) : []),
+            ...(of ? [[x, y - r * 1.02 - bh / 2]] : []),
             [x + r + gap + bw / 2, y],
             [x - r - gap - bw / 2, y],
             [x, y - r - gap - bh / 2],
@@ -252,7 +252,7 @@ export function createMapPage({ctx, where, bays = []}) {
     const lay = () => {
       const f = relief && frameOf(picture.querySelector('svg'), picture)
       if (!f) return
-      paintAt(art, relief, f, picture.clientWidth, picture.clientHeight, {...hourOf(box), next: land})
+      paintAt(art, relief, f, picture.clientWidth, picture.clientHeight, {...hourOf(box), next: land, plain: true})
       if (!mark) return
       const [x, y] = f.to(spot.x, -spot.z)
       mark.style.transform = `translate(-50%,-50%) translate(${n1(x)}px,${n1(y)}px)`

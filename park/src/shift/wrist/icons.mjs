@@ -126,5 +126,5 @@ export const iconNames = Object.keys(ICONS)
 /** The mark of a tote, 0 to 3: its shape in its color, with its number. */
 export const toteMark = (i, cls = '') =>
   TOTE[i]
-    ? `<svg class="dw-tote ${cls}" viewBox="0 0 24 24" role="img" aria-label="Tote ${i + 1}, ${TOTE[i].name}"><path d="${TOTE[i].mark}" fill="${TOTE[i].color}" stroke="${TOTE[i].deep}" stroke-width="1.3"/><path d="${TOTE[i].mark}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1" transform="translate(12 12) scale(.78) translate(-12 -12)" stroke-dasharray="9 60" stroke-dashoffset="-42" stroke-linecap="round"/><text x="${[12, 12, 12.8, 9.3][i]}" y="${[18, 16.5, 15.8, 16][i]}">${i + 1}</text></svg>`
+    ? `<svg class="dw-tote ${cls}" viewBox="0 0 24 24" role="img" aria-label="Tote ${i + 1}, ${TOTE[i].name}"><path d="${TOTE[i].mark}" fill="${TOTE[i].color}" stroke="${TOTE[i].deep}" stroke-width="1.9" stroke-linejoin="round"/><path d="${TOTE[i].mark}" fill="#fff" fill-opacity=".3" transform="translate(11.4 10.6) scale(.7) translate(-12 -12)"/><path d="${TOTE[i].mark}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.3" transform="translate(12 12) scale(.76) translate(-12 -12)" stroke-dasharray="9 60" stroke-dashoffset="-42" stroke-linecap="round"/><text x="${[12, 12, 12.8, 9.3][i]}" y="${[18, 16.5, 15.8, 16][i]}">${i + 1}</text></svg>`
     : ''
