@@ -88,6 +88,8 @@ Keep what you made and move over:
 
 Status and owner are on the issue, not here.
 
+Sets 1 to 9 are in the park since 24 December 2026. For them, "before" in the studio still shows the model they replaced.
+
 **Leave alone, they hold up:** benches, bins, lamps, clocks, signs, crags, ride vehicles, trains and ferry outside, VEYR cars, the Quintet, Gyreway, Ghoul Patrol, Mothgoo, Gloxnor, Devoura, Twinmoon steed, Madam Lining, Tanglefin, Dirt Angel and the small figures in the Vault.
 
 ## Prompt for an agent
