@@ -1,11 +1,14 @@
 // Looks that the ground and the post share (each look is one mesh), and small shapes of this piece.
 import {T} from '../../../../style/pbr/kit.mjs'
 
-export const CURB = {a: '#5f9dab', b: '#2f6577', c: '#b9dcdc', rough: 0.2, k: [0]}
-export const TEAL = {a: '#2f7f78', b: '#154a52', c: '#8fd0c4', rough: 0.1, k: [0], wear: 0.2, smooth: 60}
-export const BEAD = {a: '#bfe4ea', b: '#6fa8bc', c: '#ffffff', rough: 0.08, k: [0], wear: 0}
-const ring = a => ({a, b: a, c: '#d8fbf6', rough: 0.2, k: [0], wear: 0})
-export const RING = [ring('#76f4ec'), ring('#66ccf4'), ring('#d29aee')]
+export const CURB = {a: '#4f9ca8', b: '#2f6577', c: '#4f9ca8', rough: 0.35, k: [0], wear: 0, smooth: 60}
+// dark and wet: the seal round a stone, the joints of the strip, what shows between the boards of the post
+export const SEAL = {a: '#232b3f', b: '#151a28', c: '#232b3f', rough: 0.25, k: [0], wear: 0}
+// pale and weathered: the stones, the sand in the porthole, the batten of the post
+export const STONE = {a: '#dccbbb', b: '#80675a', c: '#eaddcd', wear: 0.35}
+export const BEAD = {a: '#8fb8c4', b: '#5f8c9c', c: '#8fb8c4', rough: 0.08, k: [0], wear: 0}
+const ring = a => ({a, b: a, c: a, rough: 0.2, k: [0], wear: 0})
+export const RING = [ring('#5cdcda'), ring('#56b4e4'), ring('#bc8ee0')]
 
 /** Triangles from a list of corners. Faces turn up, away from the floor. */
 export function sheet(tris) {
@@ -25,16 +28,22 @@ export function band(inner, outer, y) {
   }
   return sheet(t)
 }
-/** The foot of the crew that lives here: a soft pad and three round toes, each apart. Four closed outlines [x, z], `long` meters in all,
- *  toes toward `head` (radians, 0 = away from you). */
-export function print(cx, cz, long, head, n = 16) {
-  const [c, q] = [Math.cos(head), Math.sin(head)],
-    blob = (bx, bf, rx, rf) =>
-      Array.from({length: n + 1}, (_, i) => {
-        const t = ((i % n) / n) * 2 * Math.PI,
-          x = bx + rx * long * Math.sin(t),
-          f = bf + rf * long * Math.cos(t)
-        return [cx + x * c + f * q, cz + x * q - f * c]
-      })
-  return [blob(0, -0.19 * long, 0.27, 0.25), ...[-0.8, 0, 0.8].map(a => blob(Math.sin(a) * 0.4 * long, -0.08 * long + Math.cos(a) * 0.4 * long, 0.135, 0.155))]
+/** The foot of the crew that lives here: three equal round toes side by side in a slight arc and nothing else, 16 by 8 cm, one closed
+ *  outline [x, z]. Toes toward `head` (radians, 0 = away from you). */
+export function print(cx, cz, head, n = 48) {
+  const R = 0.0295,
+    toes = [[-0.052, -0.008], [0, 0.008], [0.052, -0.008]],
+    [c, q] = [Math.cos(head), Math.sin(head)]
+  return Array.from({length: n + 1}, (_, i) => {
+    const t = ((i % n) / n) * 2 * Math.PI,
+      [dx, dz] = [Math.sin(t), Math.cos(t)]
+    let r = 0
+    for (const [x, f] of toes) {
+      const along = x * dx + (f + 0.008) * dz,
+        off = x * x + (f + 0.008) ** 2 - along * along
+      if (off < R * R) r = Math.max(r, along + Math.sqrt(R * R - off))
+    }
+    const [x, f] = [r * dx, r * dz - 0.008]
+    return [cx + x * c + f * q, cz + x * q - f * c]
+  })
 }
