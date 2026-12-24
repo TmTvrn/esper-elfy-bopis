@@ -1,6 +1,6 @@
 // The end of the towel shelf: blue boards with a lit porthole, the arched cap, and on top the net with its glass floats.
 import {T, V, block, hull, turned, slab, tube, rope, ring, ball} from '../../../../style/pbr/kit.mjs'
-import {BLUE, TEAL, DECK, PALE, DAMP, FLOAT, DEEP, PORT, PANE, CORD, SOAP, GOLD, CREAM, WAVE, PLUM, across, drape, ribbon, waves, stud, TAU, PI} from './common.mjs'
+import {BLUE, TEAL, DECK, PALE, DARK, FOOT, FLOAT, DEEP, AMBER, PORT, PANE, CORD, SOAP, GOLD, CREAM, WAVE, PLUM, across, drape, ribbon, border, stud, TAU, PI} from './common.mjs'
 
 const Z0 = -3.52,
   Z1 = -5.48
@@ -35,21 +35,19 @@ function carcass(s) {
   }
   // a header rail under the cap, and over the closed side the arched board
   s.add('paintedWood', block(0.5, 0.085, 0.04, 0.008), {at: [2.25, 1.752, Z0 + 0.004], ...TEAL})
-  // the plinth: damp wood all around, mitred corners held by brass
+  // the plinth: old wood all around with moss creeping up it, held by brass
   for (const [w2, d, x, z] of [[0.66, 0.06, 2.25, Z0 + 0.01], [0.66, 0.06, 2.25, Z1 - 0.01], [0.06, 1.96, 1.95, -4.5], [0.06, 1.96, 2.55, -4.5]]) {
-    s.add('wood', block(w2, 0.085, d, 0.016), {at: [x, 0.0425, z], ...DAMP})
+    s.add('moss', block(w2, 0.085, d, 0.016), {at: [x, 0.0425, z], ...FOOT})
   }
+  // the back of the front bay: packs begin behind it
+  s.add('paintedWood', block(0.54, 1.72, 0.02, 0.004), {at: [2.25, 0.92, -3.855], ...DARK})
   for (const [x, z] of [[1.95, Z0 + 0.04], [2.55, Z0 + 0.04], [2.05, Z0 + 0.04], [2.45, Z0 + 0.04]]) s.add('brass', stud(0.012), {at: [x, 0.045, z], turn: [PI / 2, 0, 0], ...GOLD})
   for (const z of zs(Z0 - 0.06, Z1 + 0.06, 6)) s.add('brass', stud(0.012), {at: [1.92, 0.045, z], turn: [0, 0, PI / 2], ...GOLD})
 
-  // the arched cap: a thick pale plank with a raised lip along the side
+  // the arched cap: one bold pale plank
   const line = zs(Z1 - 0.06, Z0 + 0.055, 18),
-    band = (lo, hi) => [...line.map(z => [z, 1.79 + arch(z) + lo]), ...[...line].reverse().map(z => [z, 1.79 + arch(z) + hi])]
-  s.add('wood', across(band(0, 0.062), 0.66, 0.014), {at: [1.93, 0, 0], ...PALE})
-  s.add('wood', across(band(-0.008, 0.078), 0.045, 0.012), {at: [1.89, 0, 0], ...PALE})
-  for (const z of zs(Z0 - 0.02, Z1 + 0.02, 7)) s.add('brass', stud(0.014), {at: [1.89, 1.825 + arch(z), z], turn: [0, 0, PI / 2], ...GOLD})
-  for (const z of [Z0 + 0.06, Z1 - 0.065])
-    for (const x of [1.96, 2.53]) s.add('brass', block(0.05, 0.075, 0.014, 0.004), {at: [x, 1.822 + arch(z), z], ...GOLD})
+    band = [...line.map(z => [z, 1.79 + arch(z)]), ...[...line].reverse().map(z => [z, 1.89 + arch(z)])]
+  s.add('wood', across(band, 0.71, 0.02), {at: [1.89, 0, 0], ...PALE})
 }
 
 function porthole(s) {
@@ -104,7 +102,7 @@ function hooks(s) {
   const spin = new T.Matrix4().makeRotationY(-PI / 2).setPosition(1.915, 0.915, -4.62),
     t = drape({x: 0, y: 0, z: 0, wide: 0.25, front: 0.48, back: 0.38, r: 0.028, t: 0.028, fold: 0.012, lean: 0.05, seed: 2})
   s.add('cloth', t.cloth, {...CREAM, matrix: spin})
-  for (const g of waves((u, v) => t.on(u, 0.37 - v), {swells: 2})) s.add('cloth', g, {...WAVE, matrix: spin})
+  for (const g of border((u, v) => t.on(u, 0.36 - v), {swells: 2, high: 0.032, wide: 0.016})) s.add('cloth', g, {...WAVE, matrix: spin})
 }
 function lumps(x, y, z, seed) {
   const pts = []
@@ -119,50 +117,86 @@ function lumps(x, y, z, seed) {
   return pts
 }
 
-/** A towel folded once, seen from the fold's end: two soft layers that meet at one side. */
-function folded(s, x, y, w, h, look, {into, flip = 1, z = -3.68, deep = 0.29, stripe = false} = {}) {
+/** A towel folded once, seen from the fold's end: two soft layers that meet at one side. tilt: how crooked it lies. */
+function folded(s, x, y, w, h, look, {into, flip = 1, z = -3.68, deep = 0.29, stripe = false, tilt = 0} = {}) {
   const r = h / 2,
     o = []
   // round at the fold, squarer at the open side, with the slit between the layers
   for (let i = 0; i <= 5; i++) {
     const a = PI / 2 + (i / 5) * PI
-    o.push([-w / 2 + r + r * Math.cos(a), r + r * Math.sin(a)])
+    o.push([-w / 2 + r + r * Math.cos(a), r * Math.sin(a)])
   }
-  o.push([w / 2 - 0.02, 0], [w / 2, h * 0.14], [w / 2, h * 0.38], [w / 2 - 0.022, h * 0.47], [-w * 0.18, h * 0.5], [w / 2 - 0.035, h * 0.55], [w / 2 - 0.008, h * 0.66], [w / 2 - 0.01, h * 0.88], [w / 2 - 0.045, h])
-  const outline = flip > 0 ? o : o.map(([a, b]) => [-a, b]).reverse()
-  s.add('cloth', slab(outline, deep, Math.min(0.022, h * 0.2)), {at: [x, y, z - deep / 2], into, ...look})
-  if (stripe) for (const band of waves((u, v) => [x + (u - 0.5) * w * 0.86, y + h * 0.66 + v, z + deep / 2 + 0.002], {swells: 3, high: h * 0.16, wide: h * 0.11})) s.add('cloth', band, {into, ...WAVE})
+  o.push([w / 2 - 0.02, -r], [w / 2, -h * 0.36], [w / 2, -h * 0.12], [w / 2 - 0.022, -h * 0.03], [-w * 0.18, 0], [w / 2 - 0.035, h * 0.05], [w / 2 - 0.008, h * 0.16], [w / 2 - 0.01, h * 0.38], [w / 2 - 0.045, r])
+  const outline = flip > 0 ? o : o.map(([a, b]) => [-a, b]).reverse(),
+    cy = y + r + Math.abs(Math.sin(tilt)) * w * 0.25
+  s.add('cloth', slab(outline, deep, Math.min(0.022, h * 0.2)), {at: [x, cy, z - deep / 2], turn: [0, 0, tilt], into, ...look})
+  if (stripe) {
+    const put = (u, v) => {
+      const a = (u - 0.5) * w * 0.86,
+        b = h * 0.2 + v
+      return [x + a * Math.cos(tilt) - b * Math.sin(tilt), cy + a * Math.sin(tilt) + b * Math.cos(tilt), z + deep / 2 + 0.002]
+    }
+    for (const g of border(put, {swells: 4, high: h * 0.15, wide: h * 0.085})) s.add('cloth', g, {into, ...WAVE})
+  }
 }
 
-/** The folded towels at the front end of the boards, a part of their own that the game keeps packs away from. */
+/** A woven basket: rounded corners, hoops of reed, a thick rim and upright staves. */
+function basket(s, bx, by, bz, rx, rz, high) {
+  const square = (h, k) =>
+    Array.from({length: 16}, (_, i) => {
+      const a = (i / 16) * TAU,
+        c = Math.cos(a),
+        d = Math.sin(a)
+      return [bx + rx * k * Math.sign(c) * Math.abs(c) ** 0.45, by + h, bz + rz * k * Math.sign(d) * Math.abs(d) ** 0.45]
+    })
+  const n = 6,
+    step = (high - 0.035) / n
+  for (let i = 0; i < n; i++) s.add('rope', tube(square(step * (i + 0.55), 0.84 + i * 0.028), step * 0.56, {n: 4, closed: true, steps: 16}), {...CORD})
+  s.add('rope', tube(square(high - 0.022, 1.03), 0.022, {n: 5, closed: true, steps: 16}), {...CORD})
+  for (const [i, p] of square(0, 0.9).entries()) if (i % 2 === 0) s.add('wood', tube([p, [bx + (p[0] - bx) * 1.16, by + high - 0.02, bz + (p[2] - bz) * 1.16]], 0.008, {n: 4, straight: true}), {...PALE})
+}
+
+/** A pump bottle, `high` to the top of its pump. */
+function pump(s, [x, y, z], high, r, material, look) {
+  const k = high - 0.075
+  s.add(material, turned([[0, 0], [r * 0.85, 0.004], [r, 0.025], [r, k * 0.74], [r * 0.72, k * 0.9], [r * 0.36, k * 0.96], [r * 0.36, k], [0, k]], 8, {start: PI / 8}), {at: [x, y, z], ...look})
+  s.add('wood', turned([[r * 1.01, k * 0.3], [r * 1.05, k * 0.33], [r * 1.05, k * 0.55], [r * 1.01, k * 0.58]], 8, {start: PI / 8}), {at: [x, y, z], ...PALE})
+  s.add('brass', turned([[r * 0.5, 0], [r * 0.5, 0.022], [0.009, 0.028], [0.008, 0.052], [0.022, 0.056], [0.022, 0.073], [0, 0.075]], 8), {at: [x, y + k - 0.004, z], ...GOLD})
+  s.add('brass', tube([[x, y + high - 0.01, z], [x - 0.035, y + high - 0.008, z + 0.012], [x - 0.048, y + high - 0.026, z + 0.017]], 0.007, {n: 5, steps: 5}), {...GOLD})
+}
+
+/** The front bay: a story on each board. Only the folded cloth is the part the game keeps packs away from. */
 function towels(s) {
   s.part('towels')
-  const into = 'towels'
-  // lowest board: three plum and three cream
+  const into = 'towels',
+    lean = PI / 60
+  // lowest board: a low blue box, three plum and three cream on it
+  s.add('paintedWood', block(0.49, 0.07, 0.3, 0.012), {at: [2.25, 0.137, -3.69], ...BLUE})
+  s.add('wood', block(0.5, 0.016, 0.31, 0.005), {at: [2.25, 0.168, -3.69], ...PALE})
+  s.add('brass', stud(0.014), {at: [2.25, 0.135, -3.54], turn: [PI / 2, 0, 0], ...GOLD})
   for (let i = 0; i < 3; i++) {
-    folded(s, 2.135 + [0, 0.006, -0.004][i], 0.102 + i * 0.094, 0.225, 0.092, PLUM, {into})
-    folded(s, 2.378 + [0, -0.007, 0.003][i], 0.102 + i * 0.094, 0.235, 0.092, CREAM, {into, flip: -1, stripe: i === 0})
+    folded(s, 2.137 + [0, 0.006, -0.002][i], 0.176 + i * 0.086, 0.215, 0.084, PLUM, {into, tilt: i === 2 ? lean : 0})
+    folded(s, 2.367 + [0, -0.006, 0.002][i], 0.176 + i * 0.086, 0.225, 0.084, CREAM, {into, flip: -1, stripe: i === 0, tilt: i === 2 ? -lean : 0})
   }
-  folded(s, 2.29, 0.502, 0.4, 0.085, CREAM, {into, flip: -1})
-  folded(s, 2.285, 0.589, 0.385, 0.085, CREAM, {into, stripe: true})
-  folded(s, 2.27, 0.676, 0.42, 0.11, CREAM, {into})
-  // two rolled washcloths and a stack
-  for (const [x, y, look] of [[2.12, 0.967, PLUM], [2.255, 0.967, CREAM], [2.19, 1.08, CREAM]]) roll(s, x, y, 0.065, look, into)
-  folded(s, 2.42, 0.902, 0.17, 0.08, PLUM, {into, flip: -1})
-  folded(s, 2.42, 0.984, 0.17, 0.08, CREAM, {into, flip: -1})
-  folded(s, 2.28, 1.302, 0.4, 0.1, CREAM, {into, stripe: true})
-  folded(s, 2.25, 1.404, 0.36, 0.1, PLUM, {into, flip: -1})
-  folded(s, 2.27, 1.506, 0.33, 0.09, CREAM, {into})
-}
-/** A rolled cloth, its spiral toward the guest. */
-function roll(s, x, y, r, look, into) {
-  s.add('cloth', turned([[r * 0.86, 0], [r, 0.02], [r, 0.27], [r * 0.86, 0.29], [0, 0.29]], 12), {at: [x, y, -3.83], turn: [PI / 2, 0, 0], into, ...look})
-  const line = Array.from({length: 30}, (_, i) => {
-    const a = i * 0.42,
-      k = r * (0.12 + (0.64 * i) / 29)
-    return [x + k * Math.cos(a), y + k * Math.sin(a), -3.537]
-  })
-  s.add('cloth', ribbon(line, 0.008), {into, ...(look === PLUM ? CREAM : WAVE)})
+  // second board: a basket with a blue cloth over its rim, a sponge before it
+  basket(s, 2.34, 0.502, -3.7, 0.145, 0.11, 0.24)
+  const over = drape({x: 2.34, y: 0.743, z: -3.585, wide: 0.15, front: 0.12, back: 0.09, r: 0.026, t: 0.016, fold: 0.008, lean: 0.06, seed: 5})
+  s.add('cloth', over.cloth, {...WAVE})
+  s.add('cloth', turned([[0.04, 0], [0.05, 0.02], [0.05, 0.2], [0.04, 0.22], [0, 0.22]], 10), {at: [2.23, 0.71, -3.72], turn: [0, 0, -PI / 2], ...CREAM})
+  s.add('vinyl', hull(lumps(0.09, 0.065, 0.06, 2)), {at: [2.12, 0.567, -3.575], turn: [0, 0.15, 0], a: '#ffc531', smooth: 40})
+  // third board: a small woven box at the left, two thick towels at the right
+  const [bx, by] = [2.13, 0.902]
+  s.add('wood', block(0.14, 0.11, 0.2, 0.012), {at: [bx, by + 0.057, -3.66], ...PALE})
+  for (let i = 0; i < 4; i++)
+    s.add('rope', tube([[-1, -1], [0, -1.04], [1, -1], [1.03, 0], [1, 1], [0, 1.04], [-1, 1], [-1.03, 0]].map(([a, b]) => [bx + 0.072 * a, by + 0.018 + i * 0.026, -3.66 + 0.102 * b]), 0.013, {n: 4, closed: true, steps: 16}), {...CORD})
+  s.add('wood', block(0.17, 0.025, 0.23, 0.008), {at: [bx, by + 0.124, -3.66], ...PALE})
+  s.add('brass', stud(0.012), {at: [bx, by + 0.105, -3.543], turn: [PI / 2, 0, 0], ...GOLD})
+  folded(s, 2.375, 0.902, 0.29, 0.105, CREAM, {into, flip: -1, stripe: true})
+  folded(s, 2.37, 1.009, 0.27, 0.105, CREAM, {into, flip: -1, tilt: lean})
+  // top board: three bottles with pumps
+  pump(s, [2.12, 1.302, -3.62], 0.27, 0.058, 'glass', FLOAT)
+  pump(s, [2.27, 1.302, -3.66], 0.35, 0.065, 'glass', DEEP)
+  pump(s, [2.43, 1.302, -3.6], 0.22, 0.058, 'ceramic', AMBER)
 }
 
 /** A glass float in a knotted rope cage. */
@@ -179,45 +213,42 @@ function float(s, c, r, look, lean = 0) {
       for (const k of i % 2 ? [j, j + 1] : [j, j - 1]) {
         const [a, b] = [node(i, j), node(i + 1, k)],
           m = a.clone().add(b).multiplyScalar(0.5).sub(V(c)).setLength(r * 1.045).add(V(c))
-        s.add('rope', tube([a.toArray(), m.toArray(), b.toArray()], cord, {n: 4, steps: 3}), {...CORD})
+        s.add('rope', tube([a.toArray(), m.toArray(), b.toArray()], cord, {n: 4, steps: 2}), {...CORD})
       }
-  for (let i = 1; i < 3; i++) for (let j = 0; j < N; j++) s.add('rope', ball(cord * 1.9, 0), {at: node(i, j).toArray(), ...CORD})
+  for (let j = 0; j < N; j++) for (const i of [1]) s.add('rope', ball(cord * 1.9, 0), {at: node(i, j).toArray(), ...CORD})
   s.add('rope', tube(Array.from({length: N}, (_, j) => node(0, j).toArray()), cord * 1.4, {n: 5, closed: true, steps: N * 3}), {...CORD})
   s.add('rope', ring(r * 0.14, cord * 1.6, {n: 10, m: 5}), {at: on(PI / 2, 0).add(V(0, r * 0.11, 0).applyQuaternion(q)).toArray(), turn: [lean, 0.5, lean * 0.6], ...CORD})
 }
 
 function crown(s) {
-  float(s, [2.27, 2.08, -4.14], 0.205, FLOAT, 0.25)
-  float(s, [2.11, 2.02, -4.52], 0.16, DEEP, -0.2)
-  float(s, [2.36, 2.015, -3.76], 0.15, FLOAT, 0.15)
-  // two spars: one leaning over the far end, one climbing from the near corner, both with a knob at each end
+  float(s, [2.27, 2.165, -4.14], 0.205, FLOAT, 0.25)
+  float(s, [2.11, 2.09, -4.52], 0.16, DEEP, -0.2)
+  float(s, [2.36, 2.08, -3.76], 0.15, FLOAT, 0.15)
+  // one spar over the far end and a short log at the right
   const spar = (a, b, r) => {
     const d = V(b).sub(V(a)),
       q = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d.clone().normalize()),
       e = new T.Euler().setFromQuaternion(q, 'YXZ'),
       L = d.length()
     s.add('wood', turned([[0, -0.03], [r * 1.5, -0.01], [r * 1.5, 0.03], [r, 0.05], [r * 0.82, L - 0.05], [r * 1.35, L - 0.03], [r * 1.35, L + 0.02], [0, L + 0.04]], 8), {at: a, turn: [e.x, e.y, e.z], ...PALE})
-    for (const t of [0.2, 0.75]) {
-      for (let k = -1; k <= 1; k += 2) {
-        const p = V(a).addScaledVector(d, t + (k * 0.019) / L)
-        s.add('rope', ring(r * 1.08, 0.01, {n: 8, m: 4}).rotateX(PI / 2), {at: p.toArray(), turn: [e.x, e.y, e.z], ...CORD})
-      }
-    }
+    for (const t of [0.2, 0.75]) s.add('rope', ring(r * 1.08, 0.011, {n: 8, m: 4}).rotateX(PI / 2), {at: V(a).addScaledVector(d, t).toArray(), turn: [e.x, e.y, e.z], ...CORD})
   }
   const TL = [2.42, 2.66, -5.22],
     TR = [2.6, 2.6, -3.63],
-    BR = [2.55, 1.93, -3.62],
-    BL = [2.5, 1.9, -4.9]
-  spar([2.25, 1.83, -4.84], [2.43, 2.74, -5.28], 0.028)
-  spar([2.03, 1.86, -3.56], [2.64, 2.63, -3.64], 0.033)
-  spar([2.56, 1.83, -3.7], [2.6, 2.68, -3.62], 0.022)
-  spar([2.16, 1.9, -3.5], [2.68, 2.07, -3.58], 0.02)
+    BR = [2.55, 1.98, -3.62],
+    BL = [2.5, 1.95, -4.9]
+  spar([2.25, 1.87, -4.84], [2.43, 2.74, -5.28], 0.03)
+  spar([2.33, 1.965, -3.55], [2.71, 2.08, -3.6], 0.034)
   s.add('rope', rope(TL, TR, 0.07, 0.022), {...CORD})
-  s.add('rope', rope([2.04, 1.87, -3.57], TL, 0.2, 0.017), {...CORD})
-  // the lashing where the spar meets the cap
-  for (let i = 0; i < 4; i++) s.add('rope', ring(0.052 - i * 0.003, 0.012, {n: 10, m: 4}), {at: [2.03 + i * 0.022, 1.86 + i * 0.026, -3.565], turn: [0.9, 0.9, 0], ...CORD})
-  s.add('rope', rope([2.0, 1.85, -3.55], [1.9, 1.62, -3.56], -0.01, 0.014), {...CORD})
-  s.add('rope', ball(0.03, 0), {at: [1.9, 1.61, -3.56], ...CORD})
+  s.add('rope', rope(TR, BR, -0.01, 0.018), {...CORD})
+  // a short tie to the star branch above
+  s.add('rope', rope(TR, [2.75, 2.82, -3.64], 0, 0.012), {...CORD})
+  // the net gathers into one thick rope that ends in a big knot on the near left corner of the cap
+  const knot = [2.02, 1.95, -3.56]
+  s.add('rope', rope(knot, TR, 0.035, 0.035), {...CORD})
+  for (const [dy, turn] of [[0, [PI / 2, 0, 0]], [0.012, [0.2, 0.5, 0]], [0.014, [0.1, -1, 0.3]]]) s.add('rope', ring(0.045, 0.026, {n: 10, m: 5}), {at: [knot[0], knot[1] + dy, knot[2]], turn, ...CORD})
+  s.add('rope', rope(knot, [1.9, 1.7, -3.55], -0.02, 0.016), {...CORD})
+  s.add('rope', ball(0.034, 0), {at: [1.9, 1.69, -3.55], ...CORD})
   // the net: diamonds, sagging in the middle
   const P = (u, v) => {
     const top = V(TL).lerp(V(TR), u),
@@ -236,27 +267,23 @@ function crown(s) {
         const i = dir > 0 ? k + j : k + NV - j
         if (i >= 0 && i <= NU) pts.push(P(i / NU, j / NV).toArray())
       }
-      if (pts.length > 1) s.add('rope', tube(pts, 0.009, {n: 4, steps: (pts.length - 1) * 2}), {...CORD})
+      if (pts.length > 1) s.add('rope', tube(pts, 0.009, {n: 4, steps: Math.ceil((pts.length - 1) * 1.2)}), {...CORD})
     }
+  // the lower meshes run together into the thick rope
+  for (const [u, v, k] of [[1, 0.66, 0.82], [1, 0.33, 0.66], [1, 0, 0.52], [0.875, 0, 0.4], [0.75, 0, 0.29], [0.625, 0, 0.18]]) {
+    const on = V(2.02, 1.95, -3.56).lerp(V(TR), k)
+    on.y -= 0.035 * Math.sin(k * PI)
+    s.add('rope', tube([P(u, v).toArray(), on.toArray()], 0.009, {n: 4, straight: true}), {...CORD})
+  }
   for (let j = 1; j < NV; j++) for (let i = j % 2; i <= NU; i += 2) s.add('rope', ball(0.014, 0), {at: P(i / NU, j / NV).toArray(), ...CORD})
 }
 
 /** On the cap, behind the floats: a woven basket with rolled cloths, a stack of towels, a sponge, two bottles. */
 function topStuff(s) {
-  const y = z => 1.852 + arch(z)
-  // the basket
+  const y = z => 1.89 + arch(z)
   const [bx, bz] = [2.19, -5.27],
-    by = y(bz)
-  const square = (h, k) =>
-    Array.from({length: 16}, (_, i) => {
-      const a = (i / 16) * TAU,
-        c = Math.cos(a),
-        d = Math.sin(a)
-      return [bx + 0.13 * k * Math.sign(c) * Math.abs(c) ** 0.5, by + h, bz + 0.17 * k * Math.sign(d) * Math.abs(d) ** 0.5]
-    })
-  for (let i = 0; i < 6; i++) s.add('rope', tube(square(0.015 + i * 0.03, 0.82 + i * 0.033), 0.017, {n: 4, closed: true, steps: 20}), {...CORD})
-  s.add('rope', tube(square(0.2, 1.05), 0.026, {n: 5, closed: true, steps: 20}), {...CORD})
-  for (const [i, p] of square(0, 0.87).entries()) if (i % 2 === 0) s.add('wood', tube([p, [bx + (p[0] - bx) * 1.19, by + 0.2, bz + (p[2] - bz) * 1.19]], 0.008, {n: 4, straight: true}), {...PALE})
+    by = y(bz) - 0.01
+  basket(s, bx, by, bz, 0.13, 0.17, 0.22)
   for (const [dx, dz, look] of [[-0.05, -0.05, WAVE], [0.05, 0.01, CREAM], [-0.03, 0.08, CREAM]])
     s.add('cloth', turned([[0.045, 0], [0.055, 0.03], [0.055, 0.2], [0.045, 0.22], [0, 0.22]], 10), {at: [bx + dx, by + 0.05, bz + dz], turn: [0.12, 0, dx], ...look})
   // stack

@@ -2,26 +2,29 @@
 import {T, V, turned, slab, TAU, PI} from '../../../../style/pbr/kit.mjs'
 
 // one set of options is one mesh, so every color of the piece is named once, here
-export const BLUE = {a: '#68798f', c: '#54657b', b: '#b79a74', k: [0], along: 'y', wear: 0.16}
-export const TEAL = {a: '#67a8a2', c: '#538f91', b: '#c2a87c', k: [0], along: 'y', wear: 0.16}
-export const DECK = {a: '#9bb0a4', c: '#829a93', b: '#cbb088', k: [0], along: 'z', wear: 0.4}
-export const PALE = {a: '#d8a86c', b: '#8a6540', c: '#d3c5a8', along: 'z', wear: 0.3}
-export const DAMP = {a: '#bd9358', b: '#66502e', c: '#7c976c', along: 'x', wear: 0.55}
-export const STONE = {a: '#cbb594', b: '#7e6e5e', c: '#e6d6b8', wear: 0.45}
-export const GOLD = {a: '#e8b260', b: '#704522'}
-export const CORD = {a: '#dcb57e', b: '#806038', c: '#f4deb4'}
+export const BLUE = {a: '#4c596e', c: '#3e495d', b: '#a89070', k: [0], along: 'y', wear: 0.2}
+export const TEAL = {a: '#3f7f7e', c: '#336b70', b: '#b09468', k: [0], along: 'y', wear: 0.2}
+export const DECK = {a: '#7d8f88', c: '#667a76', b: '#bda277', k: [0], along: 'z', wear: 0.4}
+export const PALE = {a: '#b98a58', b: '#6d4c30', c: '#bcae92', along: 'z', wear: 0.35}
+export const DARK = {a: '#2c4a52', c: '#233d45', b: '#7d6a50', k: [0.14], along: 'y', wear: 0.15}
+export const FOOT = {a: '#76893a', b: '#27301d', c: '#8a6a44', k: [0.07, 0.6]}
+export const STONE = {a: '#a38a70', b: '#55463c', c: '#c4ab8a', wear: 0.45}
+export const GOLD = {a: '#b87a30', b: '#3c220e'}
+export const CORD = {a: '#b8905c', b: '#634628', c: '#d8bc8c'}
 export const PANE = {a: '#d8fbff', k: [0.05], smooth: 50}
-export const FLOAT = {a: '#1f9a8e', c: '#9df0e2', k: [0.72], smooth: 35}
-export const DEEP = {a: '#2668a8', c: '#8fd0f0', k: [0.76], smooth: 35}
-export const MIRROR = {a: '#ffffff', b: '#d5e6ea', rough: 0.05, wear: 0}
+export const FLOAT = {a: '#2f9c8a', c: '#9df0e2', k: [0.78], smooth: 35}
+export const DEEP = {a: '#27628c', c: '#8fd0f0', k: [0.82], smooth: 35}
+export const AMBER = {a: '#c08a5a', b: '#7a4a30', c: '#ecd2ac', k: [0]}
+export const MIRROR = {a: '#5f7785', b: '#3c505e', rough: 0.05, wear: 0}
+export const GLINT = {a: '#8fa3ae', b: '#6c808c', rough: 0.3, wear: 0}
 export const FOG = {a: '#d8e8ea', b: '#bfd2d6', rough: 0.55, wear: 0}
-export const WARM = {a: '#ffb448', b: '#d08a2a', c: '#ffefc0', k: [3.4]}
-export const PORT = {a: '#27a9cc', b: '#247f98', c: '#c8f8ff', k: [2.6]}
-export const SOAP = {a: '#e6edc6', b: '#829a78', c: '#fbf6dc', k: [0]}
+export const WARM = {a: '#ff8a1e', b: '#b0601a', c: '#ffc766', k: [1.6]}
+export const PORT = {a: '#27a9cc', b: '#1c6578', c: '#c8f8ff', k: [1.4]}
+export const SOAP = {a: '#b9c9a4', b: '#71886a', c: '#e8e4c4', k: [0]}
 export const CREAM = {a: '#d9c3a0', b: '#9a8462', c: '#f3e3c4', k: [220, 1]}
-export const WAVE = {a: '#3f72a6', b: '#2a4a72', c: '#8fb4cc', k: [220, 0.4]}
-export const PLUM = {a: '#85629f', b: '#4c3766', c: '#bb98de', k: [220, 1]}
-export const MAT = {a: '#4fa89a', b: '#2f6e66', c: '#8ccfbd', k: [120, 1]}
+export const WAVE = {a: '#3f6f9c', b: '#2a4a72', c: '#7fa4c0', k: [220, 0.4]}
+export const PLUM = {a: '#75588f', b: '#46325c', c: '#a88cc4', k: [220, 1]}
+export const MAT = {a: '#4f9c92', b: '#2f6e66', c: '#8ccfbd', k: [120, 1]}
 
 /** A flat outline [[z, y], …] in the room, thick along x from x0 to x0 + wide. */
 export const across = (outline, wide, bevel = 0.01) => {
@@ -83,14 +86,17 @@ export function ribbon(points, wide, up = [0, 0, 1]) {
     quad(pos, P[i].clone().sub(side[i]), P[i + 1].clone().sub(side[i + 1]), P[i + 1].clone().add(side[i + 1]), P[i].clone().add(side[i]), n)
   return soup(pos)
 }
-/** The blue wave of the towels, two swells and a line under them. put(u, v) gives the point on the cloth: u across, v up in meters. */
-export function waves(put, {swells = 3, high = 0.022, wide = 0.014} = {}) {
-  const line = (lift, amp) =>
-    Array.from({length: swells * 8 + 1}, (_, i) => {
-      const u = 0.03 + (0.94 * i) / (swells * 8)
-      return put(u, lift + amp * Math.abs(Math.sin((i / 8) * PI)) ** 0.7)
-    })
-  return [ribbon(line(0, high), wide), ribbon(line(-wide * 1.7, high * 0.25), wide * 0.55)]
+/** The blue border of the towels: one unbroken wave between two straight lines, a ring in every second swell. put(u, v): u across, v up in meters. */
+export function border(put, {swells = 4, high = 0.04, wide = 0.02} = {}) {
+  const N = swells * 12,
+    line = (w, f) => ribbon(Array.from({length: N + 1}, (_, i) => put(0.03 + (0.94 * i) / N, f(i / N))), w)
+  const out = [line(wide, t => high * 0.5 * Math.sin(t * swells * TAU))]
+  for (const e of [-1, 1]) out.push(line(wide * 0.45, () => e * (high * 0.5 + wide * 1.15)))
+  for (let k = 0; k < swells; k += 2) {
+    const u = 0.03 + (0.94 * (k + 0.75)) / swells
+    out.push(ribbon(Array.from({length: 9}, (_, i) => put(u + (0.2 / swells) * Math.cos((i / 8) * TAU), high * 0.08 + high * 0.28 * Math.sin((i / 8) * TAU))), wide * 0.4))
+  }
+  return out
 }
 /** A bolt or knob: a low six-sided dome that faces +y until turned. */
 export const stud = (r, h = r * 0.8, n = 6) => turned([[r, 0], [r, h * 0.4], [r * 0.6, h], [0, h]], n)

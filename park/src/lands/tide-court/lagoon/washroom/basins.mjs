@@ -1,7 +1,7 @@
 // The washroom behind the shelf: three oval mirrors with their lamps, the stone counter with three bowls, and the mat before it.
 import {T, V, block, turned, slab, tube, rope, ring, ball} from '../../../../style/pbr/kit.mjs'
 import {plip} from '../plip.mjs'
-import {BLUE, TEAL, PALE, DAMP, STONE, CORD, GOLD, FLOAT, DEEP, MIRROR, FOG, WARM, SOAP, CREAM, WAVE, MAT, drape, ribbon, waves, stud, TAU, PI} from './common.mjs'
+import {BLUE, TEAL, PALE, FOOT, STONE, CORD, GOLD, FLOAT, DEEP, MIRROR, GLINT, FOG, WARM, SOAP, CREAM, WAVE, MAT, drape, ribbon, border, stud, TAU, PI} from './common.mjs'
 import {bottle} from './shelf.mjs'
 
 const X = [5.95, 7.02, 8.08],
@@ -30,6 +30,7 @@ function mirror(s, x, y, w, h, i) {
   }
   const glass = ZW + 0.046
   if (i === 0) fogged(s, x, y, w, h, glass)
+  else streak(s, x, y, w, h, glass + 0.001)
   // drops that run on the glass
   const rnd = n => Math.abs(Math.sin(n * 127.1 + i * 311.7) * 43758.5453) % 1
   for (let k = 0; k < 22; k++) {
@@ -37,8 +38,27 @@ function mirror(s, x, y, w, h, i) {
       r = 0.34 * Math.sqrt(rnd(k + 40)),
       [px, py] = [x + r * w * Math.cos(a), y + r * h * Math.sin(a)]
     if (i === 0 && py < y + h * 0.14) continue
-    s.add('steel', ball(0.006 + 0.008 * rnd(k + 80), 0), {at: [px, py, glass + 0.001], size: [1, 1.4, 0.45], ...MIRROR})
+    s.add('steel', ball(0.006 + 0.008 * rnd(k + 80), 0), {at: [px, py, glass + 0.001], size: [1, 1.4, 0.45], ...GLINT})
   }
+}
+/** One band of light across the glass, leaning 35 degrees: without it a mirror does not read as glass from afar. */
+function streak(s, x, y, w, h, z) {
+  let pts = Array.from({length: 40}, (_, i) => [0.372 * w * Math.cos((i / 40) * TAU), 0.372 * h * Math.sin((i / 40) * TAU)])
+  const c = Math.cos((35 * PI) / 180),
+    d = Math.sin((35 * PI) / 180)
+  // cut the oval down to the band: keep what lies within 8 cm of the leaning line
+  for (const e of [1, -1]) {
+    const far = p => e * (c * (p[0] - 0.07 * w) - d * p[1]) - 0.08,
+      out = []
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length],
+        [a, b] = [far(p), far(q)]
+      if (a <= 0) out.push(p)
+      if (a * b < 0) out.push([p[0] + ((q[0] - p[0]) * a) / (a - b), p[1] + ((q[1] - p[1]) * a) / (a - b)])
+    })
+    pts = out
+  }
+  s.add('steel', new T.ShapeGeometry(new T.Shape(pts.map(p => new T.Vector2(...p)))), {at: [x, y, z], ...GLINT})
 }
 /** Steam on the lower two thirds, and somebody has drawn a Plip in it with a finger. */
 function fogged(s, x, y, w, h, z) {
@@ -86,8 +106,8 @@ function lamp(s, x, y, tall) {
   } else {
     s.add('brass', turned([[0.19, -0.015], [0.205, 0.0], [0.19, 0.025], [0.155, 0.075], [0.085, 0.115], [0.03, 0.125], [0.025, 0.145], [0.042, 0.163], [0, 0.185]], 12), {at: [x, y, z], ...GOLD})
     s.add('brass', turned([[0.175, 0], [0.19, -0.015]], 12), {at: [x, y, z], ...GOLD})
-    s.add('lamp', turned([[0, -0.125], [0.075, -0.11], [0.135, -0.06], [0.155, 0], [0.1, 0.02]], 12), {at: [x, y, z], ...WARM})
-    s.add('brass', stud(0.022, 0.03, 8), {at: [x, y - 0.118, z], turn: [PI, 0, 0], ...GOLD})
+    s.add('lamp', turned([[0, -0.175], [0.08, -0.16], [0.135, -0.11], [0.155, 0], [0.1, 0.02]], 12), {at: [x, y, z], ...WARM})
+    s.add('brass', stud(0.022, 0.03, 8), {at: [x, y - 0.168, z], turn: [PI, 0, 0], ...GOLD})
   }
 }
 
@@ -130,9 +150,9 @@ function counter(s) {
   for (let i = 0; i < 30; i++) s.add('paintedWood', block(0.127, 0.55, 0.035, 0.007), {at: [5.07 + i * 0.1331, 0.365, -6.86 - (i % 3) * 0.003], ...BLUE})
   for (let i = 0; i < 4; i++) s.add('paintedWood', block(0.035, 0.55, 0.15, 0.007), {at: [5.02, 0.365, -6.95 - i * 0.156], ...BLUE})
   for (const x of [5.02, 8.98]) s.add('paintedWood', block(0.07, 0.57, 0.07, 0.012), {at: [x, 0.365, -6.855], ...TEAL})
-  s.add('wood', block(4.02, 0.12, 0.07, 0.02), {at: [7, 0.06, -6.845], ...DAMP})
+  s.add('moss', block(4.02, 0.12, 0.07, 0.02), {at: [7, 0.06, -6.845], ...FOOT})
   s.add('brass', block(4.03, 0.022, 0.082, 0.007), {at: [7, 0.125, -6.845], ...GOLD})
-  s.add('wood', block(0.07, 0.1, 0.66, 0.018), {at: [5.01, 0.05, -7.17], ...DAMP})
+  s.add('moss', block(0.07, 0.1, 0.66, 0.018), {at: [5.01, 0.05, -7.17], ...FOOT})
   for (let i = 0; i < 9; i++) s.add('brass', stud(0.014), {at: [5.1 + i * 0.475, 0.05, -6.81], turn: [PI / 2, 0, 0], ...GOLD})
 }
 
@@ -147,8 +167,7 @@ function rail(s, x, {lean = 0, seed = 1, off = 0} = {}) {
   }
   const t = drape({x: x + off, y, z, wide: 0.46, front: 0.43, back: 0.26, r: 0.031, t: 0.024, fold: 0.011, lean, seed})
   s.add('cloth', t.cloth, {...CREAM})
-  for (const g of waves((u, v) => t.on(u, 0.32 - v), {swells: 3, high: 0.04, wide: 0.022})) s.add('cloth', g, {...WAVE})
-  for (const d of [0.385, 0.055]) s.add('cloth', ribbon(Array.from({length: 11}, (_, i) => t.on(i / 10, d)), 0.012), {...WAVE})
+  for (const g of border((u, v) => t.on(u, 0.31 - v), {swells: 3, high: 0.048, wide: 0.02})) s.add('cloth', g, {...WAVE})
 }
 
 function counterThings(s) {
@@ -196,7 +215,7 @@ function mat(s) {
 function stallWall(s) {
   for (let i = 0; i < 18; i++) s.add('paintedWood', block(0.03, 1.92, 0.127, 0.007), {at: [4.782 - (i % 3) * 0.003, 0.99, -4.587 + i * 0.133], ...BLUE})
   s.add('wood', block(0.07, 0.08, 2.42, 0.016), {at: [4.775, 1.99, -3.455], ...PALE})
-  s.add('wood', block(0.06, 0.1, 2.42, 0.016), {at: [4.775, 0.05, -3.455], ...DAMP})
+  s.add('moss', block(0.06, 0.1, 2.42, 0.016), {at: [4.775, 0.05, -3.455], ...FOOT})
 }
 
 export function basins(s) {
