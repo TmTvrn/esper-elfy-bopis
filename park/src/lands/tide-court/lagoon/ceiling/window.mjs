@@ -44,9 +44,9 @@ export function frame(s) {
     s.add('wood', beam(i, 0.035, 0.075, -0.082, -0.05, 0.01, 0.06), {...WOOD[(i + 1) % 2], wear: 0.3, rough: 0.55, k: [0]})
     s.add('wood', beam(i, 0.138, 0.212, -0.046, 0.04, 0.015), {a: '#d79a5c', b: '#7a4a24', c: '#e3c29a', wear: 0.45})
   }
-  // ---- corners: a bent brass plate across both beams, four domed bolts
-  const BRASS = {a: '#dfa05a', b: '#4a2a14', c: '#4f8a72', wear: 0.6, rough: 0.26, smooth: 40}
-  const out = inset(-0.014), mid = inset(0.15)
+  // ---- corners: a short bent brass plate across both beams, one domed bolt on each arm
+  const BRASS = {a: '#b87a38', b: '#35190a', smooth: 40}
+  const out = inset(-0.012), mid = inset(0.15)
   for (let i = 0; i < 6; i++) {
     const along = (ring, j, far) => {
       const a = ring[i], b = ring[j], l = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -54,23 +54,13 @@ export function frame(s) {
     }
     for (const j of [(i + 1) % 6, (i + 5) % 6]) {
       // each arm ends in a point
-      const q = [out[i], along(out, j, 0.2), along(inset(0.066), j, 0.27), along(mid, j, 0.2), mid[i]]
+      const q = [out[i], along(out, j, 0.085), along(inset(0.066), j, 0.125), along(mid, j, 0.085), mid[i]]
       const c = q.reduce((a, p) => [a[0] + p[0] / q.length, a[1] + p[1] / q.length], [0, 0])
       const pts = []
-      for (const [n, k] of [[-0.093, 0.94], [-0.086, 1], [-0.064, 1]]) for (const p of q) pts.push(P(c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k, n))
-      // the short edge between both arms is cut back a little, so the plate reads as two straps
+      for (const [n, k] of [[-0.093, 0.92], [-0.086, 1], [-0.064, 1]]) for (const p of q) pts.push(P(c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k, n))
       s.add('brass', hull(pts), BRASS)
-      // a raised rib down the middle of the strap
-      const r0 = along(inset(0.066), j, 0.015), r1 = along(inset(0.066), j, 0.235), rib = []
-      for (const p of [r0, r1]) for (const [dn, dw] of [[-0.091, 0.014], [-0.102, 0.006]]) {
-        const l = Math.hypot(r1[0] - r0[0], r1[1] - r0[1]), ux = (r1[0] - r0[0]) / l, uy = (r1[1] - r0[1]) / l
-        rib.push(P(p[0] - uy * dw, p[1] + ux * dw, dn), P(p[0] + uy * dw, p[1] - ux * dw, dn))
-      }
-      s.add('brass', hull(rib), BRASS)
-      for (const far of [0.07, 0.2]) {
-        const a = along(inset(0.03), j, far)
-        s.add('brass', bolt(0.019, 8).rotateX(Math.PI / 2 + -TILT), {at: P(a[0], a[1], -0.092), ...BRASS})
-      }
+      const a = along(inset(0.04), j, 0.07)
+      s.add('brass', bolt(0.015, 8).rotateX(Math.PI / 2 + -TILT), {at: P(a[0], a[1], -0.092), ...BRASS})
     }
   }
 }
@@ -85,17 +75,17 @@ export function water() {
   const col = h => ({value: new T.Color(h)})
   const m = new T.ShaderMaterial({
     side: T.DoubleSide,
-    uniforms: {uTime: room.uTime, uDeep: col('#127f98'), uMid: col('#32b8c4'), uCrest: col('#b4f2ec'), uLight: col('#e8fffa')},
-    vertexShader: `attribute vec2 st;varying vec2 vS;varying vec3 vP;
-      void main(){vS=st;vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
-    fragmentShader: `uniform float uTime;uniform vec3 uDeep,uMid,uCrest,uLight;varying vec2 vS;varying vec3 vP;
+    uniforms: {uTime: room.uTime, uDeep: col('#0c6f88'), uMid: col('#2ab4c2'), uCrest: col('#a6eee9'), uLight: col('#e8fffa')},
+    vertexShader: `attribute vec2 st;varying vec2 vS;varying vec3 vL,vEye;
+      void main(){vS=st;vL=position;vEye=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: `uniform float uTime;uniform vec3 uDeep,uMid,uCrest,uLight;varying vec2 vS;varying vec3 vL,vEye;
       float h31(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
       float n2(vec2 p,float z){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h31(vec3(i,z)),h31(vec3(i+vec2(1,0),z)),f.x),mix(h31(vec3(i+vec2(0,1),z)),h31(vec3(i+vec2(1,1),z)),f.x),f.y);}
       // the soft shadow of a round swimmer: a belly and two feet with three round toes
       float blob(vec2 p,vec2 c,vec2 r){return 1.-smoothstep(.65,1.35,length((p-c)/r));}
       float swimmer(vec2 p){
         float tt=mod(uTime,40.);if(tt<20.||tt>26.)return 0.;
-        float k=(tt-20.)/6.;vec2 c=vec2(mix(-2.5,2.5,k),-.34+.07*sin(k*9.));p-=c;
+        float k=(tt-20.)/6.;vec2 c=vec2(mix(-2.5,2.5,k),.36+.07*sin(k*9.));p-=c;
         float a=blob(p,vec2(0.),vec2(.45,.27));a=max(a,blob(p,vec2(.42,.01),vec2(.19,.17)));
         for(float side=-1.;side<2.;side+=2.){
           float kick=sin(uTime*7.+side*1.57);vec2 f=vec2(-.54-.09*kick,side*(.2+.04*kick));
@@ -104,55 +94,55 @@ export function water() {
         }
         return a;
       }
-      // height of the water at p, and its slope, as sums of round ridges that travel outward
+      // height of the water at p and its slope: nine round ridges that travel outward, light and dark in turn
       vec3 rings(vec2 p){
         float r=length(p);
-        r+=.012*(n2(p*3.,1.)-.5)+.006*sin(atan(p.y,p.x)*3.+r*4.);
+        r+=.03*(n2(p*2.6,1.)-.5)+.008*sin(atan(p.y,p.x)*3.+r*4.);
         float h=0.,d=0.,run=uTime*.11;
-        float at[7]=float[7](.17,.29,.62,.88,1.15,1.45,1.8);
-        float wide[7]=float[7](.026,.032,.042,.047,.06,.07,.08);
-        float tall[7]=float[7](1.,.9,1.,.85,.45,.34,.26);
-        for(int i=0;i<7;i++){
-          float a=mod(at[i]+run-.05,1.95)+.05,x=(r-a)/wide[i],fade=smoothstep(.05,.14,a)*(1.-smoothstep(1.7,2.,a));
-          float e=exp(-x*x)*tall[i]*fade,back=exp(-(x+1.7)*(x+1.7))*tall[i]*fade*.65,fore=exp(-(x-1.7)*(x-1.7))*tall[i]*fade*.3;
+        float at[9]=float[9](.17,.29,.45,.62,.88,1.1,1.36,1.66,2.02);
+        float wide[9]=float[9](.028,.032,.034,.042,.048,.052,.056,.06,.065);
+        float tall[9]=float[9](1.,.95,.7,1.,.9,.7,.66,.55,.45);
+        for(int i=0;i<9;i++){
+          float a=mod(at[i]+run-.05,2.3)+.05,x=(r-a)/wide[i],fade=smoothstep(.05,.14,a)*(1.-smoothstep(2.05,2.35,a));
+          float e=exp(-x*x)*tall[i]*fade,back=exp(-(x+1.7)*(x+1.7))*tall[i]*fade*.7,fore=exp(-(x-1.7)*(x-1.7))*tall[i]*fade*.3;
           h+=e-back-fore;d+=(-2.*x*e+2.*(x+1.7)*back+2.*(x-1.7)*fore)/wide[i]*.04;
         }
         return vec3(h,p/max(length(p),1e-4)*d);
       }
+      // thin lines where two drifting noises agree
+      float thread(vec2 u,float z,float t){return pow(max(0.,1.-abs(n2(u+vec2(t,-t*.6),z)-n2(u*1.13-vec2(t*.7,t),z+6.))),22.);}
       void main(){
-        vec2 p=vS;
+        // the glass is only the window: the water itself lies level above it, so follow the view up to it
+        vec3 ray=vL-vEye,hit=vL+ray*(3.68-vL.y)/max(ray.y,.02);
+        vec2 p=(hit.xz-vec2(.33,-5.45))*.8;p.y=-p.y;
         float shadow=swimmer(p);
         p+=shadow*.035*normalize(p+1e-4);
         vec3 w=rings(p);
-        vec2 slope=w.yz+.32*(vec2(n2(p*2.6+uTime*.14,3.),n2(p*2.6-uTime*.12,7.))-.5);
-        // what lies beyond the glass, bent by the slope of the water
-        vec2 b=p+slope*.11;
-        float far=n2(b*1.5+vec2(uTime*.05,0.),11.),streak=n2(vec2(b.x*3.+b.y*2.,b.y*8.-b.x*2.)+uTime*.1,17.);
-        float near_=exp(-dot(p*vec2(.85,1.15),p*vec2(.85,1.15))*1.1);
-        vec3 c=mix(uDeep,uMid,smoothstep(.1,.75,near_*.85+far*.45));
-        c+=uMid*.22*smoothstep(.55,.85,streak);
-        c=mix(c,uDeep*.72,clamp(-w.x*.85+max(-slope.y,0.)*.12,0.,.8));
-        float crest=smoothstep(.22,.95,w.x);
-        c=mix(c,uCrest,crest*(.6+.4*near_));
-        c+=uLight*(pow(crest,4.)*.34+exp(-dot(p,p)*55.)*.55+near_*.05);
+        vec2 slope=w.yz+.45*(vec2(n2(p*2.6+uTime*.14,3.),n2(p*2.6-uTime*.12,7.))-.5);
+        // what lies beyond, bent by the slope of the water
+        vec2 b=p+slope*.13;
+        float far=n2(b*1.5+vec2(uTime*.05,0.),11.),streak=n2(vec2(b.x*1.8+b.y*.6,b.y*5.5-b.x)+uTime*.1,17.);
+        float near_=exp(-dot(p,p)*.9),r=length(p);
+        vec3 c=mix(uDeep,uMid,smoothstep(.1,.72,near_*.6+far*.62));
+        c+=uMid*.3*smoothstep(.52,.82,streak);
+        c=mix(c,uDeep*.75,clamp(-w.x*.95,0.,.85));
+        float crest=smoothstep(.16,.8,w.x),broken=smoothstep(.2,.6,n2(p*3.4+vec2(uTime*.1,0.),59.));
+        c=mix(c,uCrest,crest*(.45+.4*broken+.15*near_));
+        c+=uLight*(pow(crest,3.)*broken*.4+exp(-dot(p,p)*45.)*.6+near_*.06);
+        // many bright, thin, broken lines, lying flat and bent by the ripples
+        float l1=thread(vec2(b.x*3.,b.y*7.5),31.,uTime*.12),l2=thread(vec2(b.x*5.+b.y*2.,b.y*11.-b.x*2.),37.,-uTime*.1);
+        float wide_=smoothstep(.2,.55,n2(b*2.+uTime*.05,61.));
+        c=mix(c,uLight,clamp(l1*wide_*.95+l2*(1.-.5*wide_)*.6,0.,1.)*smoothstep(.1,.45,r));
+        float arcs=pow(.5+.5*sin(r*46.-uTime*3.+n2(p*2.2,43.)*6.),12.)*smoothstep(.45,.72,n2(p*vec2(3.,5.)+uTime*.07,47.));
+        c=mix(c,uLight,arcs*.55*smoothstep(.1,.4,r));
+        float bright=smoothstep(.64,.84,n2(vec2(b.x*1.5+uTime*.08,b.y*8.+b.x*1.5),53.));
+        c=mix(c,uCrest,bright*.55);
         // thick glass: a slow broad sheen across it and a few glints
         float sheen=smoothstep(.55,.9,n2(vec2(vS.x*1.3-vS.y*1.8,vS.x*.35+vS.y*.4),23.));
         c=mix(c,uCrest,sheen*.2);
-        float glint=smoothstep(.86,.97,n2(b*vec2(11.,26.)+uTime*.3,29.))*smoothstep(.2,.8,far);
-        c+=uLight*glint*.22;
-        // light broken by the moving surface: a loose net of bright threads, calm near the drop
-        float out_=smoothstep(.3,1.1,length(p));
-        float n1=n2(b*vec2(3.2,5.5)+vec2(uTime*.12,-uTime*.07),31.),n3_=n2(b*vec2(5.5,3.4)-vec2(uTime*.09,uTime*.11),37.);
-        float thread=pow(1.-abs(n1-n3_),14.);
-        c+=uCrest*thread*(.10+.30*out_)*smoothstep(.25,.8,far+.25);
-        // thin broken lines between the strong rings, and long streaks of light lying flat across the glass
-        float fine=pow(.5+.5*sin(length(p*vec2(1.,1.08))*31.-uTime*3.4+n2(p*2.2,43.)*4.),10.)*smoothstep(.45,.75,n2(p*vec2(2.,4.)+uTime*.07,47.));
-        c+=uCrest*fine*.2*smoothstep(.15,.5,length(p))*(1.-.5*smoothstep(1.2,1.9,length(p)));
-        float bright=smoothstep(.62,.86,n2(vec2(b.x*1.7+uTime*.08,b.y*9.+b.x*1.5),53.));
-        c+=uCrest*bright*.16;
-        float small=sin(length(p)*48.-uTime*3.+n2(p*4.,41.)*5.);
-        c+=uCrest*max(small,0.)*.07*(1.-out_);
-        c*=1.-.6*shadow*(1.-.4*crest);
+        float glint=smoothstep(.84,.97,n2(b*vec2(11.,26.)+uTime*.3,29.))*smoothstep(.2,.8,far);
+        c+=uLight*glint*.35;
+        c=mix(c,uDeep*.3,shadow*(.8-.2*crest));
         gl_FragColor=vec4(c,1.);
       }`,
   })
