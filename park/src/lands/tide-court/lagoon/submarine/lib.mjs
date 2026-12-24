@@ -3,19 +3,21 @@ import {T, turned, PI} from '../../../../style/pbr/kit.mjs'
 
 export const BRASS = ['brass', {smooth: 38}]
 export const CAGE = ['brass', {a: '#8a5524', b: '#3a1c0c', smooth: 38}]
-export const RED = ['enamel', {a: '#ee4010', c: '#ae2408', wear: 0.16}]
-export const RED2 = ['enamel', {a: '#da350c', c: '#9c1e08', wear: 0.2}]
+export const RED = ['enamel', {a: '#d01e20', c: '#8c1216', wear: 0.16}]
+export const RED2 = ['enamel', {a: '#c41a1c', c: '#820f14', wear: 0.2}]
 export const SKIN = ['skin', {a: '#7fa51c', b: '#4d7414', c: '#cfd94c', smooth: 55}]
+export const EYE = ['eye', {a: '#fbf6ea', smooth: 60}]
+export const PUPIL = ['eye', {a: '#2a2140', smooth: 60}]
 export const WHITE = ['vinyl', {a: '#fdf7e8', smooth: 60}]
-export const BLACK = ['vinyl', {a: '#2a2140', smooth: 60}]
-export const CREAM = ['cloth', {a: '#e4dcbc', b: '#a59a78', smooth: 50, wear: 0.2}]
-export const SEA = ['cloth', {a: '#4fa49c', b: '#2f7072', c: '#a8ddd2', k: [240, 0.5], smooth: 50}]
-export const ORANGE = ['cloth', {a: '#e2702c', b: '#9a4418', c: '#ffb060', k: [240, 0.4], smooth: 50}]
-export const CRIMSON = ['cloth', {a: '#cc2410', b: '#7c1208', c: '#f26a40', k: [240, 0.4], smooth: 50}]
-export const LAMP = ['lamp', {a: '#ff9a14', c: '#ffe27a', k: [2.1], smooth: 60}]
-export const STEP = ['paintedWood', {a: '#c04a30', c: '#a03824', b: '#c99a6a', k: [0], wear: 0.55}]
-export const DEEP = ['ceramic', {a: '#1c559a', b: '#0b2250', c: '#5aa8e0', smooth: 50}]
-export const PANE = ['glass', {a: '#3f8fd8', b: '#1c4f9a', k: [0.14], smooth: 60}]
+export const CREAM = ['cloth', {a: '#d8cfae', b: '#a59a78', smooth: 50, wear: 0.2}]
+export const SEA = ['cloth', {a: '#3f8581', b: '#24575a', c: '#8fc8c0', k: [240, 0.5], smooth: 50}]
+export const ORANGE = ['cloth', {a: '#d9682c', b: '#9a4418', c: '#ffb060', k: [240, 0.4], smooth: 50}]
+export const CRIMSON = ['cloth', {a: '#b51d26', b: '#74101c', c: '#e0505a', k: [240, 0.4], smooth: 50}]
+// the panes, from the dark edge to the lighter middle
+export const PANES = ['#0b2250', '#1b4480', '#2f6fb0'].map(a => ['ceramic', {a, b: '#0b2250', c: a, k: [0], rough: 0.08, wear: 0, smooth: 50}])
+export const LAMP = ['lamp', {a: '#ff8a12', c: '#ffc650', k: [1.6], smooth: 60}]
+export const STEP = ['paintedWood', {a: '#a8443c', c: '#86322e', b: '#c99a6a', k: [0], wear: 0.55}]
+export const MOSS = ['moss', {a: '#66763a', b: '#3c3820', c: '#8a7a4a', k: [0.1, 0.62]}]
 
 /** Adds a shape in the frame M, with a material from the list above. */
 export const put = (s, M, [material, look], geometry, o = {}) => s.add(material, geometry, {...look, ...o, matrix: M})
