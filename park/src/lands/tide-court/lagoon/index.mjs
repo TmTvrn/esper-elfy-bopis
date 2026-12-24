@@ -1,7 +1,7 @@
 // The finished Little Lagoon, one file for each set piece. Everything is built in the room's own frame: 0 is on the floor under the camera
 // of view `artLagoon`, x runs right, y up, -z away from you, in meters. studio/scene/README.md says how to work on it.
 import * as T from 'three'
-import {lightRoom, shadeRoom, mirrorRoom, room} from '../../../style/pbr/room-light.mjs'
+import {lightRoom, shadeRoom, mirrorRoom, halos, room} from '../../../style/pbr/room-light.mjs'
 import {reflect} from '../../../style/pbr/materials.mjs'
 import * as floor from './floor.mjs'
 import * as ceiling from './ceiling.mjs'
@@ -46,4 +46,7 @@ export function lightLagoon(renderer, world, group, around = []) {
   group.traverse(m => m.isMesh && !m.material.transparent && !m.userData.moving && meshes.push(m))
   shadeRoom(meshes, BOX.map((v, i) => v + ORIGIN[i % 3]))
   reflect(mirrorRoom(renderer, world, new T.Vector3(0.1, 1.5, -2.6).add(new T.Vector3(...ORIGIN))))
+  const old = group.getObjectByName('halos')
+  if (old) (old.removeFromParent(), old.geometry.dispose(), old.material.dispose())
+  group.add(halos(group, m => m.name === 'pbr lamp'))
 }

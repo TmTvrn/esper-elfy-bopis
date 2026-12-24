@@ -93,9 +93,9 @@ export const RECIPES = {
     high: 'return (n3(q*vec3(2.,2.,2.))-.5)*.004+smoothstep(.62,.66,n3(q*vec3(3.,18.,3.)))*.0008;',
     paint: `vec3 e=normalize(vP-cameraPosition);float deep=0.,k=1.;vec3 r=refract(e,n,.68);
       for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.9,1.,plane)*step(.35,n3(s*5.))+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
-      float face=pow(1.-abs(dot(e,n)),2.5);col=mix(uB,uA,clamp(.25+deep*.55+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
+      float cut=h31(floor(n*4.+9.5)),face=pow(1.-abs(dot(e,n)),2.5);deep+=(cut-.35)*.9*smoothstep(.2,.7,fbm(q*2.3+cut*9.));deep=max(deep,0.);col=mix(uB,uA,clamp(.4+deep*.6+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
       float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.45),frost*.7);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
-      glow=mix(uA,uC,clamp(deep*.7+face*.5,0.,1.))*(.05+deep*deep*.5+face*.35+frost*.25)*uK.x*(.5+.5*open);`,
+      glow=mix(uA,uC,clamp(deep*.7+face*.5,0.,1.))*(.2+deep*deep*1.1+face*.55+frost*.3)*1.5*uK.x*(.5+.5*open);`,
   },
   // Three-ply rope. The kit's rope() gives it uv: along, and around.
   rope: {
@@ -174,6 +174,6 @@ export const RECIPES = {
   lamp: {
     a: '#ff9a2e', b: '#c96a1c', c: '#ffe3a0', k: [1.5, 0, 0, 0], rough: 0.3, wear: 0, coat: 0.4,
     high: 'return (n3(q*18.)-.5)*.0010;',
-    paint: `float hot=pow(abs(dot(normalize(cameraPosition-vP),n)),3.);col=uB*.4;glow=mix(uA,mix(uA,uC,.55)*1.5,hot)*(.85+.75*hot)*min(uK.x,2.2)*.8*(.9+.2*mid)*(1.-.35*nook);`,
+    paint: `float hot=pow(abs(dot(normalize(cameraPosition-vP),n)),3.);col=uB*.4;glow=mix(uA*vec3(1.,.82,.6),mix(uA,uC,.6)*1.7,hot)*(.9+.9*hot)*clamp(uK.x,1.2,2.2)*.85*(.9+.2*mid)*(1.-.35*nook);`,
   },
 }

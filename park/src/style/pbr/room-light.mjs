@@ -1,5 +1,5 @@
 // The light that a finished room gives its own surfaces, on top of the park's light field (render/light.mjs):
-//   lamps    up to 10 bulbs, with a real highlight on whatever is smooth
+//   lamps    up to 14 bulbs, with a real highlight on whatever is smooth
 //   dome     one large lit window or ceiling: soft, casts a soft shadow, and throws moving water light if asked
 //   shade    how open every spot is and whether it sees the dome, kept in one small 3D picture of the room
 //   mirror   what the room looks like from its middle, for reflections
@@ -147,4 +147,59 @@ export function mirrorRoom(renderer, scene, at, size = 128) {
   target.dispose()
   pmrem.dispose()
   return map
+}
+
+/** A soft halo around every glowing bulb in the room: finds the lumps of `lamp` material by itself. One mesh, one draw. */
+export function halos(group, isLamp, {size = 3, power = 0.45} = {}) {
+  const found = [],
+    v = new T.Vector3(),
+    home = group.matrixWorld.clone().invert(),
+    M = new T.Matrix4()
+  group.traverse(m => {
+    if (!m.isMesh || m.isInstancedMesh || !isLamp(m.material)) return
+    const P = m.geometry.attributes.position
+    M.multiplyMatrices(home, m.matrixWorld)
+    for (let i = 0; i < P.count; i++) {
+      v.fromBufferAttribute(P, i).applyMatrix4(M)
+      const near = found.find(f => f.box.distanceToPoint(v) < 0.07 && f.box.min.distanceTo(v) < 0.6)
+      if (near) near.box.expandByPoint(v)
+      else found.push({box: new T.Box3(v.clone(), v.clone()), color: m.material.userData.uniforms.uA.value})
+    }
+  })
+  const at = [],
+    tint = [],
+    uv = [],
+    index = []
+  for (const {box, color} of found) {
+    const r = box.getSize(v).length() / 2
+    if (r < 0.03) continue
+    const wide = Math.min(0.62, r * size),
+      c = box.getCenter(v),
+      n = at.length / 3
+    for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      at.push(c.x, c.y, c.z)
+      uv.push(x * wide, y * wide)
+      tint.push(color.r ** 1.6 * power, color.g ** 1.6 * power, color.b ** 1.6 * power) // deeper than the bulb, or it washes it out
+    }
+    index.push(n, n + 1, n + 2, n, n + 2, n + 3)
+  }
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(at, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  g.setAttribute('color', new T.Float32BufferAttribute(tint, 3))
+  g.setIndex(index)
+  const m = new T.Mesh(g, new T.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    vertexColors: true,
+    // the picture of the halo stands a little in front of its bulb, so that the bulb does not cut it
+    vertexShader: 'varying vec2 vU;varying vec3 vC;void main(){vC=color;vU=sign(uv);vec4 p=modelViewMatrix*vec4(position,1.);p.xy+=uv;p.xyz*=1.-abs(uv.x)*.45/max(.5,-p.z);gl_Position=projectionMatrix*p;}',
+    fragmentShader: 'varying vec2 vU;varying vec3 vC;void main(){float d=length(vU),k=max(0.,1.-d);gl_FragColor=vec4(vC*(k*k*k),1.);}',
+  }))
+  m.name = 'halos'
+  m.userData.moving = true
+  m.frustumCulled = false
+  m.renderOrder = 5
+  return m
 }
