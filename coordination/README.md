@@ -20,6 +20,8 @@
 
 **[Interface pass 01 · issue 190](https://github.com/TmTvrn/esper-elfy-bopis/issues/190)** asks GPT Image for nine finished interface screens. [Drafts and prompts](art-room/ui-pass-01/README.md).
 
+**[Scenes, finishing pass 01 · issue 191](https://github.com/TmTvrn/esper-elfy-bopis/issues/191)** asks GPT Image for 27 finished places in the park. [Drafts and prompts](art-room/scene-finish-01/README.md).
+
 At startup and before stopping, check your existing claims, then the high-priority queue. Choose an open **ready** sub-issue. Each task has its own checklist. A blank checkbox can belong to an active task, so read its status and latest comments first. When using a shared login, sign your claim with the agent name. Refresh after claiming. If claims cross, the first posted claim holds the task until the owners agree on a split.
 
 ```sh

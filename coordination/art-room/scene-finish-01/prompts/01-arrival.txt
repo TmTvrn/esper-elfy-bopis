@@ -1,0 +1,48 @@
+The attached screenshot is a rough blockout from our game, an early prototype of one place. Redraw it as the final, shipped version: a screenshot from the finished, released AAA game, made by a world-class environment art team. Right now the shapes are plain and the surfaces are bare. It must become premium, charming and rich, a place people stop to look at.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. The mood is warm, odd, funny and full of wonder.
+
+THE STYLE: stylish low poly with photoreal materials. Keep clear, chunky, faceted silhouettes with a designed edge, like beautifully sculpted toys. Put real-world surfaces on them: true wood grain, cast and brushed metal, glazed ceramic, stitched cloth, thick glass, damp stone. Low poly in the shapes, photoreal in texture, light and polish. Never smooth it into generic realism, and never leave a big flat empty facet.
+
+THIS PLACE: Under the viaduct, the front door of the park. The first thing every guest sees. A train viaduct crosses in front of a purple mountain with shops cut into it, and an arched tunnel leads straight to the glowing spring inside.
+
+EVERYTHING IN THE PICTURE, AND WHAT IT NEEDS
+- WONDER WHEEL sign: a plain dark board. Make it a grand enamel and brass marquee with real bulbs, turquoise jewels set in claws, and the spoked wheel behind it as cast ironwork with rivets.
+- Crimson and orange train at the upper right: smooth capsules. Give it lacquered panels, brass window frames, warm lit cabins with silhouettes of passengers, a shell-shaped tail and soot by the vents.
+- Viaduct with purple tree-shaped pillars: make them grown wood wrapped in riveted iron bands, with moss in the forks, cables, drip stains and rows of small bulbs along the beam.
+- Lotus arch over the tunnel: stained glass petals lit from inside, leaded seams, carved stone ribs behind.
+- Two market stalls left and right with a green toy face and a red one: striped cloth awnings with sag and stitching, crates, hanging toys, hand-painted price cards.
+- Cobbled floor: hexagonal stones, each a little different, worn smooth in the middle, damp joints and tiny plants at the edges.
+- Thin blue water channel that guides guests: real moving water in a brass-edged groove, with caustics and a few coins.
+- Guests: a small coral traveler pulling a floating cart of presents, a green child in a red skirt pointing, a tall lilac parent with a crest and golden tail feathers. Real fabric, bags, buckles and badges.
+- Foreground crystal flowers and pale rock: waxy leaves with veins, frosted crystal buds, lichen on the rock.
+
+EXTRA TOUCHES THAT MAKE IT SPECIAL
+- Luggage waiting by the wall, a dropped park map, a paper lantern half repaired.
+- Tiny lit windows in the mountain with someone waving from one.
+- Birds that are clearly not from Earth sitting on the viaduct.
+
+LIGHT AND MOOD
+Late golden sun from the left, long warm shadows, cool violet shade under the viaduct and a turquoise glow pulling the eye through the tunnel.
+
+LETTERING
+Only the sign "WONDER WHEEL". Spell every word correctly, in lettering designed for this place, and add no other readable words.
+
+SURFACES: FULL PBR LAYERS, LIVED IN
+- Every material shows all its layers: base color with small variation, roughness that changes across a surface, metal where it is metal, fine normal detail, soft dark contact in every joint.
+- Every edge has a bevel that catches light. Paint is worn through at corners and handles. Brass is bright where hands touch it and dark in the recesses.
+- Tell the story of use: scuff marks at shoe and cart height, wheel tracks, polished paths where crowds walk, dust on top of high things, drips under pipes, fingerprints on glass, faded patches, small repairs, a sticker somebody left. Grime sits where it would really collect.
+- It is loved and well kept, not ruined. About a tenth of it is worn, the rest is cared for.
+
+KEEP
+- The same place, camera height and main composition, so that we recognize it at once. The big landmark stays where it is, and the walking path stays wide and clear.
+- The color identity of the place, and which characters are there: same species, colors and clothes, but properly sculpted, with expressive eyes, real cloth and a pose that tells something. No humans.
+
+CHANGE FREELY
+- It does not have to stay exactly the same. Redesign plain props into more interesting ones, add layers in front and behind, break up straight lines and empty walls, floors and ceilings, and enrich silhouettes.
+- Everything must look as if it could be modeled in low poly and run in real time. Details are separate, readable objects, not noise.
+
+FINISH
+- Strong focal point, clear light and dark, calm areas between busy ones. Real global illumination, soft shadows, reflections that match the material, a little haze for depth, gentle bloom only on real light sources.
+- A clean in-game screenshot. No interface, no text beyond the signs listed, no watermark, no real brands, no frame.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, extend the scene above and below. Do not crop anything.

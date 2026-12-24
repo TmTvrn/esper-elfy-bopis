@@ -1,0 +1,49 @@
+The attached screenshot is a rough blockout from our game, an early prototype of one place. Redraw it as the final, shipped version: a screenshot from the finished, released AAA game, made by a world-class environment art team. Right now the shapes are plain and the surfaces are bare. It must become premium, charming and rich, a place people stop to look at.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. The mood is warm, odd, funny and full of wonder.
+
+THE STYLE: stylish low poly with photoreal materials. Keep clear, chunky, faceted silhouettes with a designed edge, like beautifully sculpted toys. Put real-world surfaces on them: true wood grain, cast and brushed metal, glazed ceramic, stitched cloth, thick glass, damp stone. Low poly in the shapes, photoreal in texture, light and polish. Never smooth it into generic realism, and never leave a big flat empty facet.
+
+THIS PLACE: Nightsilk. A shop for black goo. A shining black wave rises from a long trough beside glowing vending cabinets.
+
+EVERYTHING IN THE PICTURE, AND WHAT IT NEEDS
+- Black wave: the hero. Liquid like oil and glass, with rainbow bands, sharp reflections of the lamps, a pulled drop at the tip and a small turquoise lamp eye.
+- Trough with pool: slow folds in the goo, black bubbles with shy glowing eyes, a green and a violet ring floating.
+- Front of the trough with small windows: thick glass, brushed steel, teal and orange lit samples, drips and wiped smears.
+- NIGHTSILK sign: dripping chrome letters, real neon, a small orange sunset lamp, black goo running over one corner.
+- Red vending cabinets with goo animals in pink, teal and orange: vinyl toys under spotlights, coin slots, worn buttons, dented trays.
+- White buckets and tubs of MONDOMOLD and GUNKWORKS KIT: plastic with printed labels, scuffs, goo under the lids.
+- Yellow toy figure at the wave's foot, a small bear with a flag.
+- Ceiling: black drops on long threads, round amber lamps, pipes, green blobs.
+- Floor: steel grating with amber blocks, and a small bridge with a ladder pattern at the right. Boot marks, black drips.
+- Second station far left with a black horn and a colored "MUTATION STATION" board.
+
+EXTRA TOUCHES THAT MAKE IT SPECIAL
+- Handprints of a three-fingered visitor in dried goo.
+- A rubber duck that is now completely black.
+- A squeegee on a hook.
+
+LIGHT AND MOOD
+Almost dark. Light comes from the cabinets and signs and slides along the black goo: teal, orange, magenta.
+
+LETTERING
+"NIGHTSILK", "MUTATION STATION", "MONDOMOLD", "GUNKWORKS KIT". Spell every word correctly, in lettering designed for this place, and add no other readable words.
+
+SURFACES: FULL PBR LAYERS, LIVED IN
+- Every material shows all its layers: base color with small variation, roughness that changes across a surface, metal where it is metal, fine normal detail, soft dark contact in every joint.
+- Every edge has a bevel that catches light. Paint is worn through at corners and handles. Brass is bright where hands touch it and dark in the recesses.
+- Tell the story of use: scuff marks at shoe and cart height, wheel tracks, polished paths where crowds walk, dust on top of high things, drips under pipes, fingerprints on glass, faded patches, small repairs, a sticker somebody left. Grime sits where it would really collect.
+- It is loved and well kept, not ruined. About a tenth of it is worn, the rest is cared for.
+
+KEEP
+- The same place, camera height and main composition, so that we recognize it at once. The big landmark stays where it is, and the walking path stays wide and clear.
+- The color identity of the place, and which characters are there: same species, colors and clothes, but properly sculpted, with expressive eyes, real cloth and a pose that tells something. No humans.
+
+CHANGE FREELY
+- It does not have to stay exactly the same. Redesign plain props into more interesting ones, add layers in front and behind, break up straight lines and empty walls, floors and ceilings, and enrich silhouettes.
+- Everything must look as if it could be modeled in low poly and run in real time. Details are separate, readable objects, not noise.
+
+FINISH
+- Strong focal point, clear light and dark, calm areas between busy ones. Real global illumination, soft shadows, reflections that match the material, a little haze for depth, gentle bloom only on real light sources.
+- A clean in-game screenshot. No interface, no text beyond the signs listed, no watermark, no real brands, no frame.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, extend the scene above and below. Do not crop anything.

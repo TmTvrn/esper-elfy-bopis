@@ -1,0 +1,47 @@
+The attached screenshot is a rough blockout from our game, an early prototype of one place. Redraw it as the final, shipped version: a screenshot from the finished, released AAA game, made by a world-class environment art team. Right now the shapes are plain and the surfaces are bare. It must become premium, charming and rich, a place people stop to look at.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. The mood is warm, odd, funny and full of wonder.
+
+THE STYLE: stylish low poly with photoreal materials. Keep clear, chunky, faceted silhouettes with a designed edge, like beautifully sculpted toys. Put real-world surfaces on them: true wood grain, cast and brushed metal, glazed ceramic, stitched cloth, thick glass, damp stone. Low poly in the shapes, photoreal in texture, light and polish. Never smooth it into generic realism, and never leave a big flat empty facet.
+
+THIS PLACE: Figure Vault. A treasury for collectible toys. Seven star figures pose under an octopus-like chandelier, above two rows of golden display boxes.
+
+EVERYTHING IN THE PICTURE, AND WHAT IT NEEDS
+- Emerald ceiling with glowing spiral tentacles: carved and lacquered, suction cups as frosted lamps, brass beams between them.
+- FIGURE VAULT sign on a round chandelier: enamel letters, a gold eye with a keyhole, pipes that run like arms down to each figure.
+- Seven large figures from left to right: black scribble monster, orange round robot with goggles, pale blue spiky star creature, red one-eyed monster with teeth and open arms in the center, purple and yellow many-eyed one, a red one with a hat, a lilac twin-headed one. Finish them as luxury vinyl and resin collectibles with seams, glossy and matte parts, painted details and small bases.
+- Round red vault wheel in front: machined steel and brass, worn handle, engraved ticks.
+- Two rows of golden boxes with windows, each with the small version of a figure: clear plastic with reflections, foil edges, lock-shaped badges, slightly different poses, one empty space.
+- Shelf structure: gold-trimmed cabinet with key emblems, scratches around the locks.
+- Left: green arches and a glass bottle display. Right: a wall with large statues in shadow.
+- Floor: dark green and violet marble with inlaid lines, polished, reflecting the case.
+
+EXTRA TOUCHES THAT MAKE IT SPECIAL
+- A velvet rope and a tiny ladder for tiny collectors.
+- A white glove left on the case.
+- One little figure that has turned its head.
+
+LIGHT AND MOOD
+Jewel-like: warm light inside the cases, green glow from the ceiling, dark room around it. The red monster is the focus.
+
+LETTERING
+"FIGURE VAULT" on the sign. Box labels stay tiny and unreadable. Spell every word correctly, in lettering designed for this place, and add no other readable words.
+
+SURFACES: FULL PBR LAYERS, LIVED IN
+- Every material shows all its layers: base color with small variation, roughness that changes across a surface, metal where it is metal, fine normal detail, soft dark contact in every joint.
+- Every edge has a bevel that catches light. Paint is worn through at corners and handles. Brass is bright where hands touch it and dark in the recesses.
+- Tell the story of use: scuff marks at shoe and cart height, wheel tracks, polished paths where crowds walk, dust on top of high things, drips under pipes, fingerprints on glass, faded patches, small repairs, a sticker somebody left. Grime sits where it would really collect.
+- It is loved and well kept, not ruined. About a tenth of it is worn, the rest is cared for.
+
+KEEP
+- The same place, camera height and main composition, so that we recognize it at once. The big landmark stays where it is, and the walking path stays wide and clear.
+- The color identity of the place, and which characters are there: same species, colors and clothes, but properly sculpted, with expressive eyes, real cloth and a pose that tells something. No humans.
+
+CHANGE FREELY
+- It does not have to stay exactly the same. Redesign plain props into more interesting ones, add layers in front and behind, break up straight lines and empty walls, floors and ceilings, and enrich silhouettes.
+- Everything must look as if it could be modeled in low poly and run in real time. Details are separate, readable objects, not noise.
+
+FINISH
+- Strong focal point, clear light and dark, calm areas between busy ones. Real global illumination, soft shadows, reflections that match the material, a little haze for depth, gentle bloom only on real light sources.
+- A clean in-game screenshot. No interface, no text beyond the signs listed, no watermark, no real brands, no frame.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, extend the scene above and below. Do not crop anything.
