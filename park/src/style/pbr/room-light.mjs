@@ -17,6 +17,8 @@ export const room = {
   uDomeC: {value: new T.Color(0, 0, 0)},
   uCaustic: {value: 0},
   uSkyFill: {value: new T.Color(0, 0, 0)}, // soft light from above and from below, where a spot is open
+  uFront: {value: new T.Color(0, 0, 0)}, // broad soft light from where the guest comes in
+  uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
   uLowFill: {value: new T.Color(0, 0, 0)},
   uShade: {value: blank},
   uShadeLo: {value: new T.Vector3(-1e4, -1e4, -1e4)},
@@ -24,8 +26,8 @@ export const room = {
   uShadeStep: {value: 0.1},
 }
 
-/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}. Places are in the frame of `group`. */
-export function lightRoom(group, {lamps = [], dome, fill}) {
+/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}. Places are in the frame of `group`. */
+export function lightRoom(group, {lamps = [], dome, fill, front}) {
   group.updateWorldMatrix(true, false)
   const at = new T.Vector3()
   room.uLampC.value.forEach((c, i) => {
@@ -35,6 +37,10 @@ export function lightRoom(group, {lamps = [], dome, fill}) {
     room.uLampAt.value[i].set(at.x, at.y, at.z, l.size ?? 0.05)
     c.set(l.color ?? '#ffc070').multiplyScalar(l.power ?? 1)
   })
+  if (front) {
+    room.uFront.value.set(front.color).multiplyScalar(front.power)
+    room.uFrontAt.value.set(...front.from).normalize()
+  }
   if (fill) {
     room.uSkyFill.value.set(fill.above).multiplyScalar(fill.power)
     room.uLowFill.value.set(fill.below).multiplyScalar(fill.power)

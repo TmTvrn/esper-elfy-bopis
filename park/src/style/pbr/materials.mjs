@@ -80,7 +80,7 @@ export function mat(name, o = {}) {
     s.fragmentShader =
       `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
       uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uRough,uMetal,uWear,uCoat,uScale,uTime,uCaustic,uShadeStep;uniform int uAlong;
-      uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
+      uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uFront,uFrontAt,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
       float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
       vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
       vec3 grainwise(vec3 v){return uAlong==3?vec3(vUvS.y,vUvS.x,0.)*uScale:turned(v);}
@@ -149,7 +149,7 @@ export function mat(name, o = {}) {
         )
         .replace(
           '#include <aomap_fragment>',
-          `{float open=clamp(gOpen.r,0.,1.),o=mix(.12,1.,open);reflectedLight.indirectDiffuse+=mix(uLowFill,uSkyFill,normalize(vN).y*.5+.5)*BRDF_Lambert(material.diffuseColor);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,.25);
+          `{float open=clamp(gOpen.r,0.,1.),o=mix(.12,1.,open);float lee=max(0.,dot(normalize(vN),uFrontAt)*.8+.2);reflectedLight.indirectDiffuse+=(mix(uLowFill,uSkyFill,normalize(vN).y*.5+.5)+uFront*lee*lee)*BRDF_Lambert(material.diffuseColor);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,.25);
           #ifdef USE_CLEARCOAT
           clearcoatSpecularIndirect*=mix(o,1.,.25);
           #endif
