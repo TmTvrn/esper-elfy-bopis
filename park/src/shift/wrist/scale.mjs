@@ -5,12 +5,12 @@
 export const SPACE = [2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64]
 
 // Dewmarks holds only the marks of gamepad buttons: pad-marks.mjs
-const NAME = 'Dewmarks,Fredoka,system-ui,sans-serif',
-  TEXT = 'Dewmarks,system-ui,sans-serif'
+const NAME = 'Dewmarks,Elfy Name,Fredoka,system-ui,sans-serif',
+  TEXT = 'Dewmarks,Elfy Text,system-ui,sans-serif'
 /** Type, as --f-note and so on: a whole font, for `font:var(--f-note)`. [size, line height, weight, face]. Eight sizes; neighbors differ clearly. */
 export const TYPE = {
-  note: [13, 1.35, 500, TEXT], // the quiet second line, help, a time stamp
-  body: [15, 1.42, 500, TEXT], // sentences: what somebody says, what a setting does
+  note: [14, 1.35, 500, TEXT], // the quiet second line, help, a time stamp
+  body: [16, 1.42, 500, TEXT], // sentences: what somebody says, what a setting does
   key: [13, 1, 600, NAME], // key caps, counts, chips
   small: [15, 1.2, 600, NAME], // tabs, replies, small buttons
   label: [17, 1.2, 600, NAME], // names, buttons, prompts, times in a list

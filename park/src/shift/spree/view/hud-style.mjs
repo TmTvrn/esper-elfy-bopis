@@ -43,7 +43,7 @@ body:has(.spr,.spc) #shift>:is(.hand,.do,.side,.dot,.toasts,.ride),body:has(.spr
 .spr-home i svg{width:calc(28*var(--u));height:calc(28*var(--u));fill:currentColor}
 /* Lettering without glass is only for what is shouted, thrown or gone in a second: white with a dark edge reads on any shelf. */
 .spr-big,.spr-plus{color:#fff;-webkit-text-stroke:calc(6*var(--u)) var(--deep);paint-order:stroke fill;font-variant-numeric:tabular-nums}
-.spr-big{position:absolute;left:0;right:0;top:33%;text-align:center;font:600 calc(140*var(--u))/1 Fredoka,system-ui,sans-serif;opacity:0} /* own: a shout across the whole park, larger than any word on glass */
+.spr-big{position:absolute;left:0;right:0;top:33%;text-align:center;font:600 calc(140*var(--u))/1 Elfy Name,system-ui,sans-serif;opacity:0} /* own: a shout across the whole park, larger than any word on glass */
 .spr-big span{display:block;color:#fff;font:var(--f-hero)}
 .spr-big.show{animation:spr-big .95s ease-out forwards} /* own: as long as a word takes to read */
 .spr-big.hold{animation:spr-pop var(--jelly) forwards;opacity:1}

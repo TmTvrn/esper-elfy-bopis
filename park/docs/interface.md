@@ -44,20 +44,20 @@ One scale, counted at 1280 x 720: **2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64**
 
 ## Type
 
-Whole fonts, not sizes: `font:var(--f-body)`. Fredoka for names, numbers and buttons, the system's own face for sentences.
+Whole fonts, not sizes: `font:var(--f-body)`. `Elfy Name` for names, numbers and buttons, `Elfy Text` for sentences. Both names are ours; `src/style/type-faces.mjs` says which open-licensed faces stand behind them until our own alphabet is drawn.
 
 | Name | Size and line | For |
 |---|---|---|
-| `note` | 13 / 1.35 | The quiet second line, help, a time stamp |
-| `body` | 15 / 1.42 | Sentences: what somebody says, what a setting does |
-| `key` | 13 / 1, Fredoka | Key caps, counts, chips |
-| `small` | 15 / 1.2, Fredoka | Tabs, replies, small buttons |
-| `label` | 17 / 1.2, Fredoka | Names, buttons, prompts, times in a list |
-| `title` | 21 / 1.15, Fredoka | A land, a card, the big button |
-| `head` | 28 / 1.1, Fredoka | The title of a page or a question, the clock |
-| `hero` | 38 / 1.08, Fredoka | The title of a whole screen |
-| `sign` | 56 / 1, Fredoka | A shelf's sign, readable from a moving cart |
-| `giant` | 78 / 1, Fredoka | The one number of a screen |
+| `note` | 14 / 1.35 | The quiet second line, help, a time stamp |
+| `body` | 16 / 1.42 | Sentences: what somebody says, what a setting does |
+| `key` | 13 / 1, Name | Key caps, counts, chips |
+| `small` | 15 / 1.2, Name | Tabs, replies, small buttons |
+| `label` | 17 / 1.2, Name | Names, buttons, prompts, times in a list |
+| `title` | 21 / 1.15, Name | A land, a card, the big button |
+| `head` | 28 / 1.1, Name | The title of a page or a question, the clock |
+| `hero` | 38 / 1.08, Name | The title of a whole screen |
+| `sign` | 56 / 1, Name | A shelf's sign, readable from a moving cart |
+| `giant` | 78 / 1, Name | The one number of a screen |
 
 - The most important word on a screen is the largest. In play that is the next shelf, not the score.
 - At most five sizes on one screen, six where there is a shelf sign. "B 3" at 56 beside 21 beside 13 is the best lettering we have. Be that brave elsewhere.

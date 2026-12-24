@@ -36,14 +36,15 @@ export function dress(el, {shape = 'pod', flat = false, lift = 1} = {}) {
   }<linearGradient id="${id}r" x1=".1" y1="0" x2=".3" y2="1"><stop offset="0" class="ra"/><stop offset=".45" class="rm"/><stop offset="1" class="rb"/></linearGradient><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ha"/><stop offset="1" class="hb"/></linearGradient><clipPath id="${id}c"><path/></clipPath></defs><path class="body" fill="url(#${id}b)"/>${
     flat
       ? ''
-      : `<g clip-path="url(#${id}c)"><path class="floor" fill="url(#${id}f)"/><path class="depth"/><path class="gleam" fill="url(#${id}h)"/><path class="caustic"/></g>`
+      : `<g clip-path="url(#${id}c)"><path class="floor" fill="url(#${id}f)"/><path class="depth"/><path class="wall"/><path class="gleam" fill="url(#${id}h)"/><path class="caustic"/></g>`
   }<path class="rim" stroke="url(#${id}r)"/>`
   el.classList.add('dw-dressed')
   el.prepend(s)
   const all = [...s.querySelectorAll('path')],
     [clip, body] = all,
     q = n => s.querySelector('.' + n),
-    parts = {floor: q('floor'), depth: q('depth'), rim: q('rim'), gleam: q('gleam'), caustic: q('caustic')}
+    parts = {floor: q('floor'), depth: q('depth'),
+      wall: q('wall'), rim: q('rim'), gleam: q('gleam'), caustic: q('caustic')}
   let w = 0,
     h = 0,
     flow = null // {from, rim, k}: on the way from another shape
@@ -57,7 +58,7 @@ export function dress(el, {shape = 'pod', flat = false, lift = 1} = {}) {
         flow.now = [out, rim]
       }
       const d = (skin.path = smooth(out))
-      for (const p of [clip, body, parts.depth, parts.floor]) p?.setAttribute('d', d)
+      for (const p of [clip, body, parts.depth, parts.wall, parts.floor]) p?.setAttribute('d', d)
       parts.rim.setAttribute('d', smooth(rim))
       skin.painted?.(d)
     }

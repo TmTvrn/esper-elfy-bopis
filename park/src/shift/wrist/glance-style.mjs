@@ -57,7 +57,7 @@ export const glanceCss = `
 .tote .gleam{fill:#fff;fill-opacity:.62}
 /* The water is still until something is poured. */
 .tote.pour .wave{animation:dwwave 1.1s linear 2 /* own: two waves pass and are gone */}@keyframes dwwave{to{transform:translateX(-66px)}}
-.tote .tag path{fill:#fff;fill-opacity:.94;stroke:var(--mark);stroke-width:1.1}.tote .tag text{font:700 10.5px Fredoka,system-ui /* own: a digit in a drawing, 12 px or more on every screen */;text-anchor:middle;fill:var(--mark)}
+.tote .tag path{fill:#fff;fill-opacity:.94;stroke:var(--mark);stroke-width:1.1}.tote .tag text{font:700 10.5px Elfy Name,system-ui /* own: a digit in a drawing, 12 px or more on every screen */;text-anchor:middle;fill:var(--mark)}
 .tote{--mark:#1c1430}.tote.empty .tag{opacity:.6}.tote.empty .tag text{display:none}
 .tote .sweat{opacity:0;fill:#fff;fill-opacity:.9;stroke:var(--frost);stroke-width:.8;transition:opacity var(--slow)}.tote.melt .sweat{opacity:1}
 .tote .drip{fill:var(--frost);stroke:#fff;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:50% 0}.tote.drip .drip{opacity:1;animation:dwdrip 1.4s ease-in infinite /* own: a slow tap */}

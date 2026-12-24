@@ -8,7 +8,7 @@ The cuff is an instrument grown on another world by people with a sense of humor
 2. **Nothing is a rectangle.** Every shape is one ring of 40 points with four different corners and slightly swollen sides (`shapes.mjs`), so any shape can turn into any other. Related things hang from one stem.
 3. **Glass is thick.** Lit from the upper left, bright rim, light pooled on its floor, one gleam. It is painted, never `backdrop-filter`: blurring a moving park costs too much.
 4. **One bright thing.** One amber `action` button on a screen. Accents keep their meaning all day: amber *do it*, aqua *you are here*, green *good*, coral *now or never*, ice blue *cold or new*. What is only chosen gets brighter glass and an aqua edge (`dw-chosen`), never amber.
-5. **Words are short and kind of funny.** Fredoka for names, numbers and buttons; the system's own face for sentences. Nothing under 13 px at 1280 x 720.
+5. **Words are short and kind of funny.** Elfy Name for names, numbers and buttons; Elfy Text for sentences (`src/style/type-faces.mjs`). Nothing under 13 px at 1280 x 720.
 
 **The hour.** Glass takes its colors from the park's clock: white and aqua at noon, peach in the evening, violet at dusk, deep blue with lit edges at night. Use the CSS variables `--ink --dim --a --b --c --well --rim-b --deep`, never your own grays, and it follows.
 

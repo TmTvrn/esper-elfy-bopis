@@ -37,11 +37,11 @@ color:var(--ink);font:var(--f-body);-webkit-user-select:none;user-select:none;te
 .dew *{box-sizing:border-box}.dew [hidden]{display:none!important}
 .dew h1,.dew h2,.dew h3,.dew p,.dew ul,.dew ol{margin:0;padding:0;list-style:none}
 .dew h1{font:var(--f-hero)}.dew h2{font:var(--f-head)}.dew h3{font:var(--f-label)}
-.dew b,.dew strong,.dw-num,.dw-title{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+.dew b,.dew strong,.dw-num,.dw-title{font-family:Elfy Name,system-ui,sans-serif;font-weight:600}
 .dew small,.dw-dim{color:var(--dim);font:var(--f-note)}
 .dw-dressed{position:relative;isolation:isolate}
 .dew button.dw-dressed{isolation:isolate}
-.dw-skin{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none;filter:drop-shadow(calc(.5*var(--u)) calc(2*var(--u)) calc(2*var(--u)) color-mix(in srgb,var(--deep) 32%,transparent))}
+.dw-skin{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 calc(2.5*var(--u)) color-mix(in srgb,var(--rim-b) 55%,transparent)) drop-shadow(calc(.5*var(--u)) calc(2*var(--u)) calc(2*var(--u)) color-mix(in srgb,var(--deep) 32%,transparent))}
 .dw-skin.lift2{filter:drop-shadow(0 0 calc(1.5*var(--u)) color-mix(in srgb,var(--deep) 26%,transparent)) drop-shadow(calc(1.5*var(--u)) calc(6*var(--u)) calc(7*var(--u)) color-mix(in srgb,var(--deep) 34%,transparent))}
 .dw-skin.lift3{filter:drop-shadow(0 0 calc(3*var(--u)) color-mix(in srgb,var(--deep) 30%,transparent)) drop-shadow(calc(4*var(--u)) calc(14*var(--u)) calc(18*var(--u)) color-mix(in srgb,var(--deep) 42%,transparent))}
 .dw-skin.flat{filter:none}
@@ -49,16 +49,17 @@ color:var(--ink);font:var(--f-body);-webkit-user-select:none;user-select:none;te
 .dw-skin .ga{stop-color:var(--a)}.dw-skin .gb{stop-color:var(--b)}.dw-skin .gc{stop-color:color-mix(in srgb,var(--b) 45%,var(--c))}
 .dw-skin .gf{stop-color:var(--c);stop-opacity:.95}.dw-skin .gf0{stop-color:var(--c);stop-opacity:0}
 .dw-skin .ra{stop-color:var(--rim-a)}.dw-skin .rm{stop-color:var(--rim-b);stop-opacity:.55}.dw-skin .rb{stop-color:var(--rim-b)}
-.dw-skin .ha{stop-color:#fff;stop-opacity:var(--gleam,.92)}.dw-skin .hb{stop-color:#fff;stop-opacity:0}
-.dw-skin .rim{fill:none;stroke-width:1.7}.dw-skin .depth{fill:none;stroke:var(--rim-b);stroke-width:9;stroke-opacity:.17}
-.dw-night .dw-skin .depth{stroke-width:7;stroke-opacity:.3}
+.dw-skin .ha{stop-color:#fff;stop-opacity:var(--gleam,.7)}.dw-skin .hb{stop-color:#fff;stop-opacity:0}
+/* A wall as thick as a tumbler's: a colored edge, a white line of light inside it, and color that soaks inward. */
+.dw-skin .rim{fill:none;stroke-width:2.2}.dw-skin .depth{fill:none;stroke:var(--rim-b);stroke-width:18;stroke-opacity:.2}.dw-skin .wall{fill:none;stroke:#fff;stroke-width:7;stroke-opacity:var(--wall,.9)}
+.dw-night{--wall:.2}.dw-night .dw-skin .depth{stroke-width:14;stroke-opacity:.3}
 .dw-skin .gleam{transform:translate(var(--lx,0px),var(--ly,0px))}
 .dw-skin .caustic{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-opacity:.5}
 .dw-night .dw-skin .caustic{stroke:var(--rim-b);stroke-opacity:.6}.dw-night{--gleam:.26}
 .dw-skin.flat .rim{stroke-width:1.2;stroke-opacity:.8}
 /* In the dark, what lies nearer is lighter. */
 .dw-night .dw-dressed .dw-dressed:not([class*=t-],.action,.danger,.dw-badge)>.dw-skin .ga{stop-color:color-mix(in srgb,var(--a) 92%,#fff)}
-.dw-strong .dw-skin .caustic,.dw-strong .dw-skin .depth{display:none}.dw-strong .dw-skin .rim{stroke-width:2.4;stroke-opacity:1}
+.dw-strong .dw-skin .caustic,.dw-strong .dw-skin :is(.depth,.wall){display:none}.dw-strong .dw-skin .rim{stroke-width:2.4;stroke-opacity:1}
 /* Chosen, or open: brighter glass with an aqua edge. Amber is only for what to do next, the ring only for where you are. */
 :is(.dw-chosen,.dw-tab[aria-selected=true])>.dw-skin .ga{stop-color:color-mix(in srgb,var(--a) 88%,#fff)}:is(.dw-chosen,.dw-tab[aria-selected=true])>.dw-skin .gb{stop-color:color-mix(in srgb,var(--b) 88%,var(--focus-a))}
 :is(.dw-chosen,.dw-tab[aria-selected=true])>.dw-skin .rim{stroke:color-mix(in srgb,var(--line) 70%,var(--focus));stroke-width:2.4;stroke-opacity:1}.dw-chosen{font-weight:600}
@@ -66,7 +67,7 @@ ${tones}
 
 .dw-icon{width:1.5em;height:1.5em;flex:none;overflow:visible;vertical-align:-.36em}
 .dw-icon .b{fill:currentColor;fill-opacity:.56}.dw-icon .l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dw-icon circle{fill:var(--spark,var(--sap));stroke:currentColor;stroke-width:.9}
-.dw-tote{width:2em;height:2em;flex:none;overflow:visible}.dw-tote text{font:700 10px Fredoka,system-ui;text-anchor:middle;fill:#1c1430}
+.dw-tote{width:2em;height:2em;flex:none;overflow:visible}.dw-tote text{font:700 10px Elfy Name,system-ui;text-anchor:middle;fill:#1c1430}
 
 .dew :where(button){all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;position:relative;color:var(--ink);min-height:0;background:none;border:0}
 .dew button:hover{background:none}
@@ -140,7 +141,7 @@ button.dw-row{min-height:calc(max(44px,50*var(--u)))}
 .dw-dial .shine{fill:none;stroke:#fff;stroke-opacity:.65;stroke-width:2.2;stroke-linecap:round;transition:stroke-dashoffset var(--settle)}
 .dw-dial .in{position:relative;text-align:center;line-height:1}.dw-dial .in b{display:block;font-size:calc(var(--d,96)*.3*var(--u))}
 .dw-num{display:inline-flex;font-variant-numeric:tabular-nums;line-height:1.1;overflow:hidden;vertical-align:-.22em}
-.dw-num>span{display:inline-block;width:.61em;height:1.1em;overflow:hidden;text-align:center}.dw-num>span.sep{width:.3em}
+.dw-num>span{display:inline-block;width:.57em;height:1.1em;overflow:hidden;text-align:center}.dw-num>span.sep{width:.3em}
 .dw-num>span>i{display:block;font-style:normal;transition:transform var(--settle);will-change:transform}.dw-num>span>i>em{display:block;height:1.1em;font-style:normal}
 .dw-badge{display:inline-flex;align-items:center;gap:var(--s-4);padding:var(--s-4) var(--s-12);font:var(--f-key);white-space:nowrap}
 .dw-land{width:2.1em;height:2.1em;flex:none;border-radius:50%;display:inline-block;position:relative;background:radial-gradient(circle at 50% 108%,var(--glow),transparent 58%),linear-gradient(var(--w2),var(--w1));box-shadow:inset 0 0 0 1.5px #ffffff8c,0 0 0 1.5px var(--w1),0 2px 4px #0004}
@@ -164,7 +165,7 @@ button.dw-row{min-height:calc(max(44px,50*var(--u)))}
 .dw-tab .count{min-width:1.6em;padding:.22em .4em .26em;border-radius:1em;background:${TONE.frost.bold.b};color:${TONE.frost.bold.ink};box-shadow:0 0 0 1.5px ${TONE.frost.bold.rimB};font:var(--f-key);text-align:center}
 .dw-tab .count:empty{display:none}
 .dw-tabs .turn{align-self:center;display:none}.dw-by-pad .dw-tabs .turn{display:block}
-.dw-who{flex:none;width:calc(46*var(--u));height:calc(46*var(--u));border-radius:55% 45% 52% 48%/58% 52% 48% 42%;overflow:hidden;display:grid;place-items:center;font:700 calc(22*var(--u)) Fredoka,system-ui;color:#1c1430;background:linear-gradient(#ffffffd0,#fff0 46%),#ffd069;box-shadow:inset 0 0 0 2px #ffffffb8,0 0 0 1px var(--rim-b)}.dw-who img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.dw-who{flex:none;width:calc(46*var(--u));height:calc(46*var(--u));border-radius:55% 45% 52% 48%/58% 52% 48% 42%;overflow:hidden;display:grid;place-items:center;font:700 calc(22*var(--u)) Elfy Name,system-ui;color:#1c1430;background:linear-gradient(#ffffffd0,#fff0 46%),#ffd069;box-shadow:inset 0 0 0 2px #ffffffb8,0 0 0 1px var(--rim-b)}.dw-who img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 
 .dw-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:var(--s-20)}
 .dw-tile{display:block;aspect-ratio:var(--ratio,1.28);transition:transform var(--pop)}
