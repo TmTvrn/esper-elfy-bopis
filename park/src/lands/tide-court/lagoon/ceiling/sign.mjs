@@ -1,5 +1,6 @@
 // The LITTLE LAGOON sign. Drawn in "sign units": u to the right of its middle, v down, traced from the picture, and turned into meters
 // on a plane in front of the camera, so what is drawn here lands on the same pixel there.
+import {emblem} from '../emblem.mjs'
 import {T, slab, tube, ring, ball} from '../../../../style/pbr/kit.mjs'
 import {deep, bar, smooth, bolt, block, turned} from './shapes.mjs'
 
@@ -11,11 +12,11 @@ const xy = (pts, z) => pts.map(([u, v]) => at(u, v, z).toArray().slice(0, 2))
 const M = 1 / 795 // meters in one sign unit, near enough for thicknesses
 
 // glaze without a clear coat: the shared enamel always lacquers fully and turns this deep blue gray in the front light
-const ENAMEL = {a: '#035a72', b: '#3a4a50', c: '#024258', k: [0], wear: 0.3, rough: 0.6, coat: 0, smooth: 40}
+const ENAMEL = {a: '#02626a', b: '#3a4a50', c: '#024a54', k: [0], wear: 0.3, rough: 0.6, coat: 0, smooth: 40}
 const SHADE = {a: '#041a24', b: '#0a1a20', c: '#03141c', k: [0], wear: 0, coat: 0, rough: 0.9, smooth: 40}
 // the shared brass, a tone down: as it comes, the front light blows it out and its glow grays the board
 const BRASS = {a: '#b87a38', b: '#35190a', smooth: 40}
-const CREAM = {a: '#b7a488', b: '#7a5a3c', c: '#d9ccb4', wear: 0.3, coat: 0, rough: 0.6, k: [0], smooth: 40}
+const CREAM = {a: '#c2a47c', b: '#7a5a3c', c: '#e2cca6', wear: 0.3, coat: 0, rough: 0.6, k: [0], smooth: 40}
 
 // right half of the frame's middle line, from the middle outward; the left half is its mirror picture
 const TOP = [[0, 72], [170, 80], [300, 93], [440, 111], [560, 132], [640, 153], [692, 170]]
@@ -61,15 +62,16 @@ export function sign(s) {
   const both = pts => [...mirror(pts, -1).reverse().slice(0, -1), ...pts]
   const flat = (pts, w, z0, z1, cut, per, dv = 0) => bar(xy(smooth(both(pts), per).map(([u, v]) => [u, v + dv]), z1), w, z0, z1, {cut})
   const ends = (w0, w1) => t => (w0 + ((w1 - w0) * Math.max(0, Math.abs(t - 0.5) * 2 - 0.55)) / 0.45) * M
-  for (const [pts, w, dv] of [[TOP, 50, 7], [BOTTOM.slice(0, 9), 46, -6]]) s.add('paintedWood', flat(pts, w * M, ZB - 0.02, ZB + 0.006, 0.004, 4, dv), SHADE)
-  s.add('brass', flat(TOP, 36 * M, ZB - 0.052, ZB + 0.036, 0.009, 4), BRASS)
+  for (const [pts, w, dv] of [[BOTTOM.slice(0, 9), 46, -6]]) s.add('paintedWood', flat(pts, w * M, ZB - 0.02, ZB + 0.006, 0.004, 4, dv), SHADE)
   s.add('brass', flat(BOTTOM, ends(38, 17), ZB - 0.052, ZB + 0.036, 0.009, 4), BRASS)
-  for (const pts of [TOP, BOTTOM.slice(0, 9)]) s.add('brass', tube(xy(smooth(both(pts), 4), ZB + 0.036).map(p => [...p, ZB + 0.036]), 7 * M, {n: 6, straight: true}), BRASS)
+  for (const pts of [BOTTOM.slice(0, 9)]) s.add('brass', tube(xy(smooth(both(pts), 4), ZB + 0.036).map(p => [...p, ZB + 0.036]), 7 * M, {n: 6, straight: true}), BRASS)
 
   for (const side of [1, -1]) {
     const run = (pts, per, w, z0, z1) => s.add('brass', bar(xy(smooth(mirror(pts, side), per), z1), w, z0, z1, {cut: 0.009}), BRASS)
     const bead = (pts, per, r, z) => s.add('brass', tube(xy(smooth(mirror(pts, side), per), z).map(p => [...p, z]), r, {n: 6, straight: true}), BRASS)
     s.add('paintedWood', bar(xy(smooth(mirror(LOOP, side), 4), ZB), 28 * M, ZB - 0.02, ZB + 0.006, {cut: 0.004}), SHADE)
+    run([[158, 79], ...TOP.slice(1)], 4, 36 * M, ZB - 0.052, ZB + 0.036) // the top rail ends at the crest
+    bead([[158, 79], ...TOP.slice(1)], 4, 7 * M, ZB + 0.036)
     run(CURL, 4, width(32, 17), ZB - 0.048, ZB + 0.042)
     run(LOOP, 4, 28 * M, ZB - 0.046, ZB + 0.028)
     bead(LOOP, 4, 5.5 * M, ZB + 0.028)
@@ -121,19 +123,8 @@ export function sign(s) {
   s.add('brass', slab(xy([...cup, [104, 96], [60, 126], [0, 150], [-60, 126], [-104, 96]]), 0.035, 0.008), {at: [0, 0, ZB - 0.03], ...SHADE})
   s.add('brass', bar(xy(smooth([[-172, 90], ...cup.filter((_, i) => i % 2 === 0), [172, 90]], 3), ZB + 0.03), 22 * M, ZB - 0.02, ZB + 0.03), BRASS)
   for (const side of [1, -1]) s.add('brass', bar(xy(smooth(mirror([[172, 90], [150, 104], [122, 94], [128, 76], [144, 82]], side), 4), ZB + 0.03), 18 * M, ZB - 0.01, ZB + 0.032), BRASS)
-  const HEART = 138, LONG = 130
-  for (const k of [-3, 3, -2, 2, -1, 1, 0]) {
-    const a = (k * 23 * Math.PI) / 180,
-      lift = (3 - Math.abs(k)) * 0.006,
-      N = 7,
-      line = Array.from({length: N + 1}, (_, i) => [Math.sin(a) * LONG * 1.13 * (i / N), HEART - Math.cos(a) * LONG * (i / N)])
-    const w = t => 52 * M * (t < 0.74 ? 0.26 + 0.74 * Math.sin((t / 0.74) * Math.PI * 0.5) : Math.sqrt(Math.max(0.14, 1 - ((t - 0.74) / 0.28) ** 2)))
-    s.add('paintedWood', bar(xy(line, ZB + 0.02), t => w(t) + 0.008, ZB - 0.012, ZB + 0.008 + lift * 0.6, {cut: 0.002, z: t => 0.028 * t ** 4}), SHADE)
-    s.add('ceramic', bar(xy(line, ZB + 0.04), w, ZB - 0.004, ZB + 0.028 + lift, {cut: 0.011, z: t => 0.03 * t ** 4 - 0.002}), CREAM)
-    s.add('brass', tube(line.slice(1, N - 1).map((p, i) => [...at(p[0], p[1], ZB + 0.04).toArray().slice(0, 2), ZB + 0.029 + lift + 0.03 * ((i + 1) / N) ** 4]), t => 0.0032 - 0.0018 * t, {n: 5, straight: true}), BRASS)
-  }
-  // the drop they rise from
-  const heart = at(0, HEART - 4, ZB + 0.06)
-  s.add('brass', ring(17 * M, 6 * M, {n: 14, m: 6}), {at: heart.toArray(), ...BRASS})
-  s.add('ceramic', ball(14 * M, 1), {at: heart.toArray(), size: [1, 1, 0.8], ...CREAM})
+  // the sign of the lagoon stands in the cup: both in cream
+  const {drop, ripples} = emblem(),
+    foot = {at: at(0, 176, ZB + 0.012).toArray(), size: [0.31, 0.225, 0.3]}
+  for (const g of [drop, ripples]) s.add('ceramic', g, {...foot, ...CREAM})
 }

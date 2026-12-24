@@ -147,9 +147,9 @@ export function mat(name, o = {}) {
             if(m.y>.02){vec3 h=vP+m*((uDome.y-vP.y)/m.y)-uDome.xyz;h.y=0.;at+=h*min(1.,uDome.w/max(length(h),1e-3))*(1.-gR);}
             vec3 d=at-vP;float l=length(d),down=clamp(d.y/l,0.,1.);
             float water=1.;if(uCaustic>0.){vec3 s=vP+d*.12;vec2 flow=s.xz+s.y*vec2(.55,.9);float k=net(flow*(SHIMMER>1.5?1.5:1.7)+(SHIMMER>1.5?.62:.25)*vec2(n3(vec3(s.xz*2.,uTime*.25)),n3(vec3(s.zx*2.,uTime*.25+5.))),uTime*.55);
-              if(SHIMMER>1.5){float gap=smoothstep(.42,.68,fbm(vec3(s.xz*1.6,4.+uTime*.05))+.04);reflectedLight.directSpecular+=uDomeC*(pow(k,3.)+k*.15)*gap*down*.085*gOpen.r;k=k*.3*gap;} // on the floor: thin bright lines that break off, with a faint glow
+              if(SHIMMER>1.5){float gap=smoothstep(.42,.68,fbm(vec3(s.xz*1.6,4.+uTime*.05))+.04);reflectedLight.directSpecular+=uDomeC*(pow(k,5.)+k*.08)*gap*down*.055*gOpen.r;k=k*.3*gap;} // on the floor: thin bright lines that break off, with a faint glow
               water=1.+uCaustic*SHIMMER*(k*2.6-.55);
-              reflectedLight.indirectDiffuse+=uDomeC*uCaustic*SHIMMER*k*k*.36*gOpen.r*(.35+.65*down)*BRDF_Lambert(material.diffuseColor);} // the shimmer that reaches the far walls
+              reflectedLight.indirectDiffuse+=uDomeC*uCaustic*SHIMMER*k*k*(SHIMMER>1.5?.12:.36)*gOpen.r*(.35+.65*down)*BRDF_Lambert(material.diffuseColor);} // the shimmer that reaches the far walls
             lit.color=uDomeC*(uDome.w*uDome.w)/(l*l+uDome.w*uDome.w)*(.25+.75*down)*gOpen.g*max(water,0.);lit.direction=normalize((viewMatrix*vec4(d/l,0.)).xyz);
             RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}`,
         )

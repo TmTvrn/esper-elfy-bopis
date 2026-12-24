@@ -94,7 +94,7 @@ export const RECIPES = {
     paint: `vec3 e=normalize(vP-cameraPosition);float deep=0.,k=1.;vec3 r=refract(e,n,.68);
       for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.9,1.,plane)*step(.35,n3(s*5.))+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
       float cut=h31(floor(n*4.+9.5)),face=pow(1.-abs(dot(e,n)),2.5);deep+=(cut-.35)*.9*smoothstep(.2,.7,fbm(q*2.3+cut*9.));deep=max(deep,0.);col=mix(uB,uA,clamp(.4+deep*.6+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
-      float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.35),frost*.42);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
+      float blush=smoothstep(.42,.72,fbm(q*1.5+3.)),crack=pow(net(q.xy*2.6+q.z*1.9+.6*n3(q*3.),0.),6.)*smoothstep(.4,.7,n3(q*2.1));col=mix(col,uC,blush*.45+crack*.35);deep+=blush*.35+crack*.5;float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.35),frost*.42);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
       glow=mix(uA,uC,clamp(deep*.7+face*.5,0.,1.))*(.2+deep*deep*1.1+face*.55+frost*.3)*1.5*uK.x*(.5+.5*open);`,
   },
   // Three-ply rope. The kit's rope() gives it uv: along, and around.

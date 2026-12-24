@@ -169,7 +169,7 @@ function swimRing(s) {
 function float(s) {
   const c = [FACE - 0.098, 0.71, -1.69],
     R = 0.092
-  s.add('ceramic', ball(R, 3), {at: c, ...CURB})
+  s.add('ceramic', ball(R, 3), {at: c, ...CURB, a: '#3f9a98', b: '#24666c', c: '#3f9a98'})
   const at = (lat, lon, k = 1.045) => [c[0] + R * k * Math.cos(lat) * Math.sin(lon), c[1] + R * k * Math.sin(lat), c[2] + R * k * Math.cos(lat) * Math.cos(lon)]
   for (let i = 0; i < 6; i++)
     for (const way of [-1, 1])

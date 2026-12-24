@@ -8,18 +8,18 @@ export const ready = true
 
 // One look for each family of crystal. Every look is one mesh.
 const GEM = {
-  pink: {a: '#dc74c8', b: '#6c2884', c: '#ffd4f0', k: [1.4, 1]},
-  mid: {a: '#9c48bc', b: '#441a6c', c: '#f4b0e4', k: [1.1, 1]},
-  deep: {a: '#5a2478', b: '#1f0c3c', c: '#c884d8', k: [1, 1]},
-  dark: {a: '#3c1a60', b: '#180a30', c: '#8c58b8', k: [0.6, 1]},
-  edge: {a: '#e8c4f4', b: '#9060b4', c: '#ffffff', k: [0.45, 1]},
+  pink: {a: '#f08cc8', b: '#a04aa0', c: '#ffdcea', k: [1.7, 1]},
+  mid: {a: '#b858c0', b: '#5c2482', c: '#ffbce0', k: [1.4, 1]},
+  deep: {a: '#742c98', b: '#30104e', c: '#ff9cd8', k: [1.1, 1]},
+  dark: {a: '#6a2c86', b: '#341250', c: '#e088c0', k: [1.1, 1]},
+  edge: {a: '#dc98dc', b: '#a868c0', c: '#f8c8ec', k: [0.9, 1]},
 }
 // the faces turned to the lagoon's light and the faces turned away: neighbors differ
 const TONES = {pink: ['mid', 'pink'], deep: ['deep', 'mid'], dark: ['dark', 'deep']}
 const BRANCH = {a: '#b87434', b: '#5a3014', coat: 0.4, along: 'x', wear: 0.3}
 const ROPE = {a: '#c9a36a', b: '#6f4a28', c: '#efd9ab', wear: 0.2}
 const WARM = {a: '#ffe4a8', b: '#c89048', c: '#fff2cc', k: [0.02], coat: 0.2, rough: 0.3}
-const LIT = {a: '#ffbe3c', b: '#a85c00', c: '#fff2b4', k: [1.05]}
+const LIT = {a: '#ff9a20', b: '#a85c00', c: '#fff0a8', k: [1.2]}
 
 export function build() {
   const s = new Set3('crystals')
@@ -142,26 +142,30 @@ export function build() {
       yaw = Math.atan2(-x, -z),
       p = line.reduce((a, q) => (Math.hypot(q.x - x, q.z - z) < Math.hypot(a.x - x, a.z - z) ? q : a)),
       top = y + R
-    s.add('glass', star(R, 0.065), {at: [x, y, z], turn: [0, yaw, 0], ...WARM, wear: 0.05})
-    s.add('lamp', star(R * 0.86, 0.048, 0.008), {at: [x, y, z], turn: [0, yaw, 0], ...LIT})
+    // each of the five ridges has a light and a deeper side, so that the star keeps its form while it glows
+    const P = star(R, 0.062, 0.014).attributes.position.array
+    for (const odd of [0, 1]) {
+      const side = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(P.filter((_, i) => Math.floor(i / 36) % 2 === odd), 3))
+      s.add('lamp', side, {at: [x, y, z], turn: [0, yaw, 0], ...LIT, ...(odd ? {a: '#ffb020', c: '#ffd24c'} : {a: '#ffd040', c: '#ffee9c'})})
+    }
     // the round core that glows hottest in the middle
-    s.add('lamp', ball(R * 0.3, 2), {at: [x, y, z], turn: [0, yaw, 0], size: [1, 1, 0.056 / (R * 0.3)], smooth: 60, ...LIT, a: '#ffc840', c: '#fff0b8'})
-    brass(turned([[0, -0.045], [0.04, -0.038], [0.048, -0.012], [0.03, 0.012], [0.01, 0.026], [0, 0.028]], 8), {at: [x, top, z]})
+    s.add('lamp', ball(R * 0.3, 2), {at: [x, y, z], turn: [0, yaw, 0], size: [1, 1, 0.056 / (R * 0.3)], smooth: 60, ...LIT, a: '#ffe890', c: '#ffffff'})
+    brass(turned([[0, -0.03], [0.026, -0.026], [0.032, -0.008], [0.02, 0.012], [0.008, 0.026], [0, 0.028]], 8), {at: [x, top, z]})
     brass(ring(0.016, 0.004, {n: 10, m: 5}), {at: [x, top + 0.035, z], turn: [0, yaw, 0]})
     brass(ring(0.037, 0.009, {n: 12, m: 5}), {at: [p.x, p.y, p.z], turn: [0, PI / 2, 0]})
     cord([[x, top + 0.045, z], [p.x, p.y - 0.025, p.z]], 0.012)
   }
-  lamp([-2.8, 2.13, -3.0], 0.3, left)
-  lamp([-2.28, 2.39, -3.1], 0.27, left)
-  lamp([-1.96, 2.69, -3.8], 0.24, left)
-  lamp([2.59, 2.8, -4.3], 0.28, right)
-  lamp([2.82, 2.45, -3.4], 0.33, right)
-  lamp([3.73, 2.3, -3.56], 0.26, right)
+  lamp([-2.8, 2.13, -3.0], 0.23, left)
+  lamp([-2.28, 2.39, -3.1], 0.2, left)
+  lamp([-1.96, 2.69, -3.8], 0.18, left)
+  lamp([2.59, 2.8, -4.3], 0.21, right)
+  lamp([2.82, 2.45, -3.4], 0.24, right)
+  lamp([3.73, 2.3, -3.56], 0.19, right)
 
   // ── vines in front of the crystals: a thick stem, few large folded leaves, two or three pods that glow ─────────
-  const LONG = {a: '#66721c', b: '#343f0e', c: '#8a9426', wear: 0}
-  const LEAF = [LONG, {a: '#98a626', b: '#566414', c: '#c8c62e', wear: 0}]
-  const leafAt = (p, yaw, tilt, roll, long, wide, tone) => s.add('leaf', frond(long, wide, 0.016, 0.55), {at: p, turn: [PI - tilt, yaw, roll], ...tone, side: 'both', smooth: 50})
+  const LONG = {a: '#86982a', b: '#4a5a14', c: '#aab838', wear: 0}
+  const LEAF = [LONG, {a: '#c4d034', b: '#7c8c1c', c: '#e8ec5c', wear: 0}]
+  const leafAt = (p, yaw, tilt, roll, long, wide, tone) => s.add('leaf', frond(long, wide, 0.012, 0.4), {at: p, turn: [PI - tilt, yaw, roll], ...tone, side: 'both', smooth: 50})
   const vine = (top, low, n, spread, seed0, pods = 0) => {
     const rnd = chance(seed0),
       [x, y, z] = top,
@@ -180,9 +184,9 @@ export function build() {
         p = curve.getPointAt(Math.min(1, t)),
         out = spread * (0.18 + 0.34 * rnd()) * side,
         q = [p.x + Math.cos(yaw) * out, p.y - 0.025 * rnd(), p.z - Math.sin(yaw) * out + 0.05 * rnd()],
-        long = 0.14 + 0.07 * rnd() * (1.3 - t)
+        long = 0.1 + 0.05 * rnd() * (1.3 - t)
       s.add('leaf', tube([p.toArray(), [(p.x + q[0]) / 2, p.y + 0.015, (p.z + q[2]) / 2], q], 0.006, {n: 4, steps: 4}), stem)
-      leafAt(q, yaw + (rnd() - 0.5) * 0.8, 0.1 + 0.35 * rnd(), -side * (0.3 + 0.6 * rnd()), long, long * 0.74, LEAF[i % 5 === 1 || i % 5 === 3 ? 0 : 1])
+      leafAt(q, yaw + (rnd() - 0.5) * 0.8, 0.1 + 0.35 * rnd(), -side * (0.3 + 0.6 * rnd()), long * (i % 3 ? 1 : 1.35), long * (i % 3 ? 0.72 : 0.95), LEAF[i % 4 === 1 ? 0 : 1])
     }
     for (let i = 0; i < n / 3; i++) {
       const p = curve.getPointAt(0.08 + 0.3 * rnd())
@@ -197,9 +201,9 @@ export function build() {
       brass(turned([[0.026, -0.012], [0.022, 0.004], [0.008, 0.016], [0, 0.018]], 6), {at: a})
     }
   }
-  vine([-2.95, 3.6, -3.05], [-2.82, 2.37, -2.93], 13, 0.19, 5, 3)
-  vine([-2.18, 3.65, -3.3], [-2.13, 3.1, -3.25], 7, 0.15, 12)
-  vine([2.45, 3.7, -3.2], [2.43, 3.0, -3.15], 10, 0.2, 23)
+  vine([-2.95, 3.6, -3.05], [-2.82, 2.37, -2.93], 26, 0.26, 5, 3)
+  vine([-2.18, 3.65, -3.3], [-2.13, 3.1, -3.25], 14, 0.22, 12)
+  vine([2.45, 3.7, -3.2], [2.43, 3.0, -3.15], 18, 0.26, 23)
   vine([3.55, 3.5, -2.9], [3.62, 3.02, -2.75], 6, 0.14, 29, 1)
 
   // strands of long leaves behind the branches, hung from the roof, the leaves in pairs like roof tiles
@@ -217,7 +221,7 @@ export function build() {
       for (let k = 0; k < pairs; k++)
         for (const side of [-1, 1]) {
           const y = top - long + 0.12 + ((pairs - 1 - k) * (long - 0.14)) / pairs
-          leafAt([sx + side * 0.008 * across[0], y, sz + side * 0.008 * across[1]], yaw + side * 0.25, 0.08, -side * (0.34 + 0.1 * rnd()), 0.13, 0.05, LEAF[(j + k) % 5 < 2 ? 0 : 1])
+          leafAt([sx + side * 0.008 * across[0], y, sz + side * 0.008 * across[1]], yaw + side * 0.25 + (rnd() - 0.5) * 0.7, 0.08 + 0.25 * rnd(), -side * (0.1 + 0.5 * rnd()), 0.13 + 0.06 * rnd(), 0.07, LEAF[(j + k) % 5 < 2 ? 0 : 1])
         }
     }
   }
@@ -289,8 +293,8 @@ function ceiling(s) {
         paint(hull([...c, ...c.map(p => [p[0], top, p[2]]), mid]))
       }
   }
-  for (const [xs, salt] of [[[-5.6, -4.6, -3.7, -2.8, -1.9], 101], [[2.35, 3.2, 4.2, 5.2, 6.1, 7.0], 202]]) {
-    fill(xs, [-1.9, -2.9, -4.15], [3.95, 3.68, 3.4], violet, salt)
+  for (const [xs, salt] of [[[-5.6, -4.6, -3.7, -2.8, -1.9, -1.2], 101], [[1.8, 2.5, 3.2, 4.2, 5.2, 6.1, 7.0], 202]]) {
+    fill(xs, [-1.9, -2.9, -4.15], [3.95, 3.66, 3.3], violet, salt)
     fill(xs, [-5.15, -6.4, -7.7], [2.96, 3.12, 3.32], slate, salt + 1)
   }
   // the left side in front, down to the floor
@@ -305,7 +309,7 @@ function ceiling(s) {
         paint(hull([...c, ...c.map(p => [x - inward * 0.2, p[1], p[2]]), mid]))
       }
   }
-  wall(-5.3, 1, [-1.9, -2.7, -3.5, -4.2], [-0.1, 0.8, 1.7, 2.6, 3.4, 4.2], 303, violet)
+  wall(-5.3, 1, [-1.9, -2.7, -3.5, -4.2, -5.0], [-0.1, 0.8, 1.7, 2.6, 3.4, 4.2], 303, violet)
   // above the mirrors the sky is open: one strip up to the roof
   const rnd = chance(707)
   for (let i = 0; i < 5; i++) {

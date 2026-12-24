@@ -83,12 +83,12 @@ export function star(R, deep, rim = deep * 0.4) {
 
 /** A thick leaf folded along the middle, with a pointed tip. Grows along +y from 0, face to +z. */
 export function frond(long, wide, thick = 0.012, fold = 0.35, bend = 0.25) {
-  const rows = [[0, 0.05], [0.16, 0.66], [0.38, 1], [0.62, 0.86], [0.84, 0.5], [1.04, 0]],
+  const rows = [[0, 0.2], [0.1, 0.8], [0.28, 1], [0.52, 0.8], [0.78, 0.36], [1.04, 0]],
     pos = [],
     uv = [],
     at = (i, s, side) => {
       const [t, w] = rows[i],
-        y = i === rows.length - 1 && !s ? 0.82 : t,
+        y = t,
         x = (s * w * wide) / 2
       return [[x, long * y, Math.abs(x) * fold + long * bend * y * y + (s ? 0 : (side * thick * Math.min(1, w * 1.6)) / 2)], [s, y]]
     }

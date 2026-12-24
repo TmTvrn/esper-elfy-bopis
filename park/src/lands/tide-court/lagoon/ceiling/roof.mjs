@@ -101,7 +101,7 @@ export function roof(s) {
   wet.length = 0
   const TEAL = ['ceramic', {a: '#52c8cc', b: '#1d6876', c: '#a9ebe8', k: [0], wear: 0.3, rough: 0.14}]
   // ---- three long glossy layers from the window down to the dark edge, each with a soft wavy lip
-  for (const [z0, z1, n] of [[-3.6, -4.42, 1], [-4.34, -4.84, 2], [-4.76, -5.2, 3]]) {
+  for (const [z0, z1, n] of [[-4.02, -4.42, 1], [-4.34, -4.84, 2], [-4.76, -5.2, 3]]) {
     const g = layer(z0, z1, n)
     wet.push(g)
     s.add(TEAL[0], g, {...TEAL[1], smooth: 38})
@@ -111,7 +111,7 @@ export function roof(s) {
     const [a, b] = [EDGE[i], EDGE[i + 1]],
       l = Math.hypot(b[0] - a[0], b[1] - a[1]),
       turn = [0, -Math.atan2(b[1] - a[1], b[0] - a[0]), 0]
-    s.add('paintedWood', block(l - 0.008, 0.1, 0.11, 0.022), {at: [(a[0] + b[0]) / 2, 2.87, (a[1] + b[1]) / 2], turn, a: '#234c58', b: '#8a6a48', c: '#163842', k: [0], wear: 0.22})
+    s.add('paintedWood', block(l - 0.008, 0.12, 0.11, 0.022), {at: [(a[0] + b[0]) / 2, 2.8, (a[1] + b[1]) / 2], turn, a: '#234c58', b: '#8a6a48', c: '#163842', k: [0], wear: 0.22})
   }
   // ---- large facets behind, up to the back wall
   const FAR = ['ceramic', {a: '#35a9bc', b: '#1a6a7e', c: '#a9ebe8', k: [0], wear: 0.3}]

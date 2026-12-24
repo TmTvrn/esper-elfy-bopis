@@ -32,22 +32,22 @@ export function ground(s) {
       chips = 5 + (i % 3), // 5 to 7 in the cut edge
       pts = [],
       seal = [[], []]
-    for (let j = 0; j <= 20; j++) {
-      const a = ((j % 20) / 20) * TAU + 0.07 * Math.sin(i * 7 + (j % 20) * 2.3),
-        k = 1 + 0.025 * Math.sin(i * 3.1 + (j % 20) * 4.7),
+    for (let j = 0; j <= 32; j++) {
+      const a = ((j % 32) / 32) * TAU + 0.03 * Math.sin(i * 7 + (j % 32) * 2.3),
+        k = 1 + 0.008 * Math.sin(i * 3.1 + (j % 32) * 4.7),
         at = (inset, y) => [x + (rx * k - inset) * Math.cos(a), y, z + (rz * k - inset) * Math.sin(a)]
-      seal[0].push([x + (rx * k - 0.012) * Math.cos(a), z + (rz * k - 0.012) * Math.sin(a)])
-      seal[1].push([x + (rx * k + 0.012) * Math.cos(a), z + (rz * k + 0.012) * Math.sin(a)])
-      if (j === 20) break
-      const chip = ((j * chips + i * 7) % 20) < chips
-      pts.push(at(0.006, -0.002), at(0, 0.01), chip ? at(0.013, 0.014) : at(0.002, 0.019), at(chip ? 0.033 : 0.025, 0.03))
+      seal[0].push([x + (rx * k - 0.006) * Math.cos(a), z + (rz * k - 0.006) * Math.sin(a)])
+      seal[1].push([x + (rx * k + 0.006) * Math.cos(a), z + (rz * k + 0.006) * Math.sin(a)])
+      if (j === 32) break
+      const chip = ((j * chips + i * 7) % 32) < chips
+      pts.push(at(0.006, -0.002), at(0, 0.01), chip ? at(0.007, 0.014) : at(0.002, 0.019), at(chip ? 0.027 : 0.022, 0.034))
     }
     s.add('stone', hull(pts), STONE)
     s.add('ceramic', band(seal[0], seal[1], 0.0012), SEAL)
 
     // no line comes closer than 2 cm to a stone, nor inside the middle ring of a neighbor
-    const hidden = ([u, v]) => v > STRIP || STONES.some(([sx, sz, sw, sR], j) => ((u - sx) / (sw / 2 + 0.025)) ** 2 + ((v - sz) / (0.375 * sw + 0.025)) ** 2 < 1 || (j !== i && Math.hypot(u - sx, v - sz) < 0.7 * sR))
-    for (const [k, wide, c, when] of [[0.5, 0.01, 0, 0], [0.7, 0.01, 1, 0.25], [1, 0.012, 2, 0.5]]) {
+    const hidden = ([u, v]) => v > STRIP || STONES.some(([sx, sz, sw, sR], j) => ((u - sx) / (sw / 2 + 0.025)) ** 2 + ((v - sz) / (0.375 * sw + 0.025)) ** 2 < 1 || (j > i && Math.hypot(u - sx, v - sz) < 0.5 * sR))
+    for (const [k, wide, c, when] of [[0.5, 0.013, 0, 0], [0.7, 0.013, 1, 0.25], [1, 0.015, 2, 0.5]]) {
       const y = 0.0062 + i * 0.0002 + k * 0.0001
       for (const arc of arcs(x, z, R * k, wide, i * 1.7 + k * 4, hidden)) {
         s.add('ceramic', band(arc.inner, arc.outer, y), RING[c])

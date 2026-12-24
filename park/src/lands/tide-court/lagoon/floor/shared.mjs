@@ -1,14 +1,14 @@
 // Looks that the ground and the post share (each look is one mesh), and small shapes of this piece.
 import {T} from '../../../../style/pbr/kit.mjs'
 
-export const CURB = {a: '#4f9ca8', b: '#2f6577', c: '#4f9ca8', rough: 0.35, k: [0], wear: 0, smooth: 60}
+export const CURB = {a: '#4c8090', b: '#2f5868', c: '#4c8090', rough: 0.35, k: [0], wear: 0, smooth: 60}
 // dark and wet: the seal round a stone, the joints of the strip, what shows between the boards of the post
 export const SEAL = {a: '#232b3f', b: '#151a28', c: '#232b3f', rough: 0.25, k: [0], wear: 0}
 // pale and weathered: the stones, the sand in the porthole, the batten of the post
-export const STONE = {a: '#dccbbb', b: '#80675a', c: '#eaddcd', wear: 0.35}
-export const BEAD = {a: '#8fb8c4', b: '#5f8c9c', c: '#8fb8c4', rough: 0.08, k: [0], wear: 0}
+export const STONE = {a: '#c4b09c', b: '#66503f', c: '#dac8b6', wear: 0.35}
+export const BEAD = {a: '#c4e4ec', b: '#8fb8c4', c: '#c4e4ec', rough: 0.08, k: [0], wear: 0}
 const ring = a => ({a, b: a, c: a, rough: 0.2, k: [0], wear: 0})
-export const RING = [ring('#5cdcda'), ring('#56b4e4'), ring('#bc8ee0')]
+export const RING = [ring('#90fff8'), ring('#80d8ff'), ring('#e0acff')]
 
 /** Triangles from a list of corners. Faces turn up, away from the floor. */
 export function sheet(tris) {
