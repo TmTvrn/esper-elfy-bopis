@@ -1,61 +1,70 @@
 // The blue wall, the shelf with its bath toys, the crates and the mat.
-import {T, block, hull, turned, slab, ball, ring, PI, TAU} from '../../../../style/pbr/kit.mjs'
+import {T, block, hull, turned, slab, tube, ball, ring, PI, TAU} from '../../../../style/pbr/kit.mjs'
 import {plip} from '../plip.mjs'
-import {BRASS, WOOD, CREAM, crate} from './looks.mjs'
+import {BRASS, WOOD, PALE, INK, toy, crate} from './looks.mjs'
 
-const WALL = {a: '#2f5878', b: '#1c3654', c: '#4f86a8', rough: 0.5, wear: 0.25}
+const WALL = {a: '#4a82a8', b: '#244a6c', c: '#7ab8d0', rough: 0.5, wear: 0.25}
 const rnd = (i, j = 0) => ((Math.sin(i * 127.1 + j * 311.7) * 43758.5453) % 1 + 1) % 1
 
-/** Broad facets: a jittered grid pushed out up to 0.10, flatter behind the shelf. */
-function wallPatch(s, z0, z1, y0, y1, cols, rows, seed) {
-  const P = []
-  for (let j = 0; j <= rows; j++)
-    for (let i = 0; i <= cols; i++) {
-      const edgeZ = i === 0 || i === cols,
-        edgeY = j === 0 || j === rows
-      const z = z0 + ((z1 - z0) * (i + (edgeZ ? 0 : (rnd(i, j + seed) - 0.5) * 0.7))) / cols,
-        y = y0 + ((y1 - y0) * (j + (edgeY ? 0 : (rnd(j, i + seed + 5) - 0.5) * 0.7))) / rows,
-        flat = z > -6.4 && y < 2.4
-      P.push([flat ? -4.79 + 0.04 * rnd(i + seed, j) : -4.8 + 0.085 * ((i + j) % 2) + 0.04 * rnd(i + seed, j), y, z])
-    }
+/** The flat stretch behind the shelf: low facets. */
+function flatWall(s) {
   const pos = [],
-    at = (i, j) => P[j * (cols + 1) + i]
+    cols = 3,
+    rows = 3,
+    at = (i, j) => {
+      const inner = i && j && i < cols && j < rows
+      return [-4.79 + 0.035 * rnd(i, j), (2.4 * (j + (inner ? (rnd(j, i + 5) - 0.5) * 0.6 : 0))) / rows, -4.2 - (2.2 * (i + (inner ? (rnd(i, j + 3) - 0.5) * 0.6 : 0))) / cols]
+    }
   for (let j = 0; j < rows; j++)
     for (let i = 0; i < cols; i++) {
-      const q = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)],
-        tris = (i + j) % 2 ? [[0, 1, 2], [0, 2, 3]] : [[0, 1, 3], [1, 2, 3]]
-      for (const t of tris) for (const k of t) pos.push(...q[k])
+      const q = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]
+      for (const k of (i + j) % 2 ? [0, 1, 2, 0, 2, 3] : [0, 1, 3, 1, 2, 3]) pos.push(...q[k])
     }
   s.add('stone', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), WALL)
 }
+/** Large cut planes, each its own tilt, up to 0.22 proud, with a cut crease around every one. */
+function plates(s, z0, z1, y0, y1, cols, rows, seed) {
+  const at = (i, j) => [y0 + ((y1 - y0) * (j + (j && j < rows ? (rnd(j + seed, i) - 0.5) * 0.55 : 0))) / rows, z0 + ((z1 - z0) * (i + (i && i < cols ? (rnd(i, j + seed) - 0.5) * 0.55 : 0))) / cols]
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++) {
+      const q = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)],
+        cy = q.reduce((a, p) => a + p[0], 0) / 4,
+        cz = q.reduce((a, p) => a + p[1], 0) / 4,
+        pts = []
+      q.forEach(([y, z], k) => {
+        const x = -4.8 + 0.22 * rnd(seed + i * 3 + k, j * 5 + k),
+          inward = (v, c) => v + Math.sign(c - v) * Math.min(0.05, Math.abs(c - v))
+        pts.push([-4.9, y, z], [x - 0.05, y, z], [x, inward(y, cy), inward(z, cz)])
+      })
+      s.add('stone', hull(pts), WALL)
+    }
+}
 export function wall(s) {
-  // the grid runs toward -z, so faces look into the room
-  wallPatch(s, -4.2, -7.4, 0, 4.2, 4, 5, 0)
-  wallPatch(s, -8.7, -12, 0, 4.2, 4, 5, 0)
-  wallPatch(s, -7.4, -8.7, 2.4, 4.2, 2, 2, 0)
-  // the ends and top closed back, so no sky shows past them
-  s.add('stone', block(0.5, 4.2, 0.12, 0.02), {at: [-5.02, 2.1, -4.26], ...WALL})
-  s.add('stone', block(0.5, 4.2, 0.12, 0.02), {at: [-5.02, 2.1, -11.94], ...WALL})
+  flatWall(s)
+  plates(s, -4.2, -7.3, 2.4, 4.2, 2, 2, 1)
+  plates(s, -6.4, -7.4, 0, 2.4, 1, 1, 7)
+  plates(s, -7.3, -8.75, 2.4, 4.2, 2, 1, 13)
+  plates(s, -8.75, -12, 0, 4.2, 2, 2, 23)
 }
 
 const wood = (s, g, o = {}) => s.add('wood', g, {...WOOD, ...o})
 const paint = (s, color, g, o) => s.add('paintedWood', g, {...crate(color), ...o})
-const vinyl = (s, color, g, o) => s.add('vinyl', g, {a: color, smooth: 40, ...o})
-const BROWN = '#85563a',
-  RED = '#a8474d',
-  GOLD = '#c9852f'
+const vinyl = (s, color, g, o) => s.add('vinyl', g, {...toy(color), ...o})
+const BROWN = '#96643c',
+  RED = '#b84a38',
+  GOLD = '#d08a34'
+// the five colors of the Plips on these boards
 const RUST = '#c8502e',
   VIOLET = '#8a6cc8',
   AQUA = '#7fc0c4',
   ROSE = '#d8487a',
   YELLOW = '#f2b52a'
 const FACE = 0.85 // toys look toward the guest
-const INK = {a: '#2a2140', smooth: 60} // the Plips' pupils, the hand holes and the marks
 
 /** A tin or a box: body, lid with a lip, a label. */
 function tin(s, color, x, y, z, w, h, d) {
   vinyl(s, color, block(d, h - 0.035, w, 0.014), {at: [x, y + (h - 0.035) / 2, z]})
-  s.add('vinyl', block(d + 0.02, 0.04, w + 0.02, 0.01), {at: [x, y + h - 0.02, z], ...CREAM})
+  s.add('vinyl', block(d + 0.02, 0.04, w + 0.02, 0.01), {at: [x, y + h - 0.02, z], ...PALE})
   s.add('paper', block(0.006, h * 0.36, w * 0.55, 0.002), {at: [x + d / 2 + 0.002, y + h * 0.4, z], a: '#eadcb4', wear: 0})
 }
 function box(s, color, x, y, z, w, h, d) {
@@ -69,15 +78,15 @@ const cups = (s, x, y, z, n = 4) => {
     const r = 0.085 - i * 0.012
     vinyl(s, colors[i], turned([[r * 0.95, 0], [r, 0.008], [r * 0.84, 0.052], [r * 0.9, 0.056], [r * 0.9, 0.066], [0, 0.066]], 10), {at: [x, y + i * 0.064, z]})
   }
-  s.add('vinyl', ball(0.028, 1), {at: [x, y + n * 0.064 + 0.02, z], ...CREAM})
+  s.add('vinyl', ball(0.028, 1), {at: [x, y + n * 0.064 + 0.02, z], ...PALE})
 }
 const pod = (s, color, x, y, z) => {
   vinyl(s, color, turned([[0, 0], [0.055, 0.008], [0.085, 0.06], [0.07, 0.12], [0.03, 0.152], [0.022, 0.175], [0.032, 0.185], [0.012, 0.215], [0, 0.217]], 10), {at: [x, y, z]})
-  s.add('vinyl', ring(0.082, 0.011, {n: 10, m: 5}), {at: [x, y + 0.064, z], turn: [PI / 2, 0, 0], ...CREAM})
+  s.add('vinyl', ring(0.082, 0.011, {n: 10, m: 5}), {at: [x, y + 0.064, z], turn: [PI / 2, 0, 0], ...PALE})
 }
 const float = (s, color, x, y, z) => {
   vinyl(s, color, hull([[0, 0, 0.17], [0.07, 0.01, 0.05], [-0.07, 0.01, 0.05], [0.06, 0.01, -0.11], [-0.06, 0.01, -0.11], [0, 0.08, 0.2], [0.095, 0.085, 0.05], [-0.095, 0.085, 0.05], [0.08, 0.085, -0.13], [-0.08, 0.085, -0.13]]), {at: [x, y, z], turn: [0, 0.5, 0]})
-  s.add('vinyl', turned([[0.055, 0], [0.055, 0.03], [0.04, 0.065], [0, 0.08]], 10), {at: [x, y + 0.08, z], ...CREAM})
+  s.add('vinyl', turned([[0.055, 0], [0.055, 0.03], [0.04, 0.065], [0, 0.08]], 10), {at: [x, y + 0.08, z], ...PALE})
   s.add('brass', ring(0.03, 0.009, {n: 10, m: 5}), {at: [x + 0.02, y + 0.19, z - 0.02], turn: [0, 0.9, 0], ...BRASS})
   s.add('brass', turned([[0.008, 0], [0.008, 0.05]], 6), {at: [x + 0.02, y + 0.14, z - 0.02], ...BRASS})
 }
@@ -119,7 +128,7 @@ export function shelf(s) {
   box(s, RED, -4.55, T3, -5.05, 0.17, 0.33, 0.2)
   // the jar, with a wide lid and a knob
   vinyl(s, YELLOW, turned([[0, 0], [0.085, 0.005], [0.105, 0.05], [0.1, 0.17], [0.065, 0.21], [0.065, 0.225]], 10), {at: [-4.55, T3, -5.45]})
-  s.add('vinyl', turned([[0.08, 0.225], [0.08, 0.255], [0.03, 0.27], [0.03, 0.295], [0, 0.3]], 10), {at: [-4.55, T3, -5.45], ...CREAM})
+  s.add('vinyl', turned([[0.08, 0.225], [0.08, 0.255], [0.03, 0.27], [0.03, 0.295], [0, 0.3]], 10), {at: [-4.55, T3, -5.45], ...PALE})
   box(s, GOLD, -4.57, T3, -5.72, 0.25, 0.19, 0.25)
   plip(s, [-4.52, T3 + 0.19, -5.72], {color: VIOLET, high: 0.14, turn: FACE})
   pod(s, RUST, -4.56, T3, -6.02)
@@ -139,14 +148,16 @@ export function crates(s) {
     for (const e of [-1, 1])
       for (const f of [-1, 1]) {
         paint(s, color, block(0.06, body, 0.06, 0.018), {...o, at: [e * (hx - 0.04), body / 2, f * (hz - 0.04)]})
-        for (const at of [0.025, body - 0.022]) s.add('brass', block(0.07, 0.038, 0.07, 0.012), {...o, at: [e * (hx - 0.04), at, f * (hz - 0.04)], ...BRASS})
+        s.add('brass', block(0.07, 0.038, 0.07, 0.012), {...o, at: [e * (hx - 0.04), 0.025, f * (hz - 0.04)], ...BRASS})
       }
-    // hand holes on the two seen sides: a dark slot in a raised rim
-    for (const [p, turn] of [[[hx - 0.027, body * 0.64, 0], PI / 2], [[0, body * 0.64, hz - 0.027], 0]]) {
-      const oval = (a, b) => Array.from({length: 12}, (_, k) => [a * Math.sign(Math.cos((k / 12) * TAU)) * Math.abs(Math.cos((k / 12) * TAU)) ** 0.6, b * Math.sin((k / 12) * TAU)])
-      paint(s, color, slab(oval(0.095, 0.046), 0.022, 0.007, {holes: [oval(0.068, 0.024)]}), {...o, at: p, turn: [0, turn, 0]})
-      s.add('vinyl', slab(oval(0.07, 0.026), 0.008, 0), {...o, at: p, turn: [0, turn, 0], ...INK})
-    }
+    // a hand hole on the side to the room: a dark slot in a raised rim
+    const oval = (a, b) => Array.from({length: 12}, (_, k) => [a * Math.sign(Math.cos((k / 12) * TAU)) * Math.abs(Math.cos((k / 12) * TAU)) ** 0.6, b * Math.sin((k / 12) * TAU)]),
+      hole = {...o, at: [hx - 0.027, body * 0.64, 0], turn: [0, PI / 2, 0]}
+    paint(s, color, slab(oval(0.095, 0.046), 0.022, 0.007, {holes: [oval(0.068, 0.024)]}), hole)
+    s.add('vinyl', slab(oval(0.07, 0.026), 0.008, 0), {...hole, ...INK})
+    // a brass pull on the side to the guest
+    for (const e of [-1, 1]) s.add('brass', block(0.022, 0.034, 0.03, 0.007), {...o, at: [e * 0.05, body * 0.56, hz - 0.014], ...BRASS})
+    s.add('brass', tube([[-0.05, body * 0.56, hz], [-0.04, body * 0.53, hz + 0.022], [0.04, body * 0.53, hz + 0.022], [0.05, body * 0.56, hz]], 0.011, {n: 6, straight: true}), {...o, ...BRASS})
     // a paper tag on the front, with one mark
     const tag = [hx - 0.021, body * 0.36, i % 2 ? -0.09 : 0.1],
       tilt = i % 2 ? 0.09 : -0.07
@@ -167,8 +178,8 @@ export function mat(s) {
     s.add(material, g, {turn: [q, 0, 0], matrix: M, ...look})
   }
   flat(slab(rect(0.82, 0.65, 0.09), 0.012, 0.004), 'cloth', {a: '#2f7f84', b: '#1c5058', c: '#bfe6da', k: [130, 1], wear: 0.2}, 0)
-  flat(slab(rect(0.68, 0.51, 0.07), 0.005, 0, {holes: [rect(0.62, 0.45, 0.05)]}), 'vinyl', CREAM, 0.011)
-  const oval = (a, b) => Array.from({length: 20}, (_, k) => [a * Math.cos((k / 20) * TAU), b * Math.sin((k / 20) * TAU)])
-  flat(slab(oval(0.17, 0.13), 0.005, 0, {holes: [oval(0.13, 0.095)]}), 'vinyl', CREAM, 0.011)
-  flat(slab(oval(0.055, 0.04), 0.005, 0), 'vinyl', CREAM, 0.011)
+  const oval = (a, b) => Array.from({length: 24}, (_, k) => [a * Math.cos((k / 24) * TAU), b * Math.sin((k / 24) * TAU)])
+  // one broad cream ring, 0.03 wide, and a dot
+  flat(slab(oval(0.25, 0.18), 0.005, 0, {holes: [oval(0.22, 0.15)]}), 'vinyl', PALE, 0.011)
+  flat(slab(oval(0.06, 0.045), 0.005, 0), 'vinyl', PALE, 0.011)
 }

@@ -12,17 +12,18 @@ export function doorPart(s, name, p = [0, 0, 0]) {
   return g
 }
 
-// the sign: its middle line arches, 0.14 higher in the middle than at the ends
+// the sign: its middle line arches, 0.14 higher in the middle than at the ends. It hangs a little crooked: the far end is up.
+export const SIGN = {y: 2.5, z: 0.07, tilt: (4 * PI) / 180}
 const HALF = 1.0,
-  signY = x => 2.47 - 0.14 * (x / HALF) ** 2
+  signY = x => SIGN.y - 0.14 * (x / HALF) ** 2
 const signOutline = (grow = 0) => {
   const top = [],
     bottom = [],
     n = 16
   for (let i = 0; i <= n; i++) {
     const x = -HALF + (2 * HALF * i) / n,
-      // the board swells toward both ends, like the cheeks of the shell
-      h = 0.19 + 0.04 * Math.abs(x / HALF) ** 6 + grow
+      // the board swells in the middle like a lens
+      h = 0.28 - 0.08 * (x / HALF) ** 2 + grow
     top.push([x, signY(x) + h])
     bottom.unshift([x, signY(x) - h])
   }
@@ -32,18 +33,18 @@ const signOutline = (grow = 0) => {
 
 export function door(s) {
   const d = {matrix: D}
-  // ---- the two pilasters: stepped foot, shaft with two raised fillets and a band, double cap
+  // ---- two tall worn slabs, wide at the foot, cut in a few uneven planes, each on one plain foot block
   for (const e of [-1, 1]) {
-    const x = e * 0.72
-    const put = (w, h, dep, y, z = -0.15, bev = 0.03, look = WARM) => s.add('stone', block(w, h, dep, bev), {...d, at: [x, y, z], ...look})
-    put(0.44, 0.13, 0.42, 0.065)
-    put(0.39, 0.09, 0.38, 0.17, -0.15, 0.025)
-    put(0.31, 1.62, 0.3, 1.02)
-    for (const f of [-0.075, 0.075]) s.add('stone', block(0.07, 1.52, 0.04, 0.017), {...d, at: [x + f, 1.03, 0.005], ...RIB})
-    put(0.37, 0.09, 0.37, 1.36, -0.15, 0.025, RIB)
-    put(0.36, 0.08, 0.36, 1.86, -0.15, 0.025)
-    put(0.43, 0.13, 0.42, 1.965)
-    put(0.34, 0.62, 0.32, 2.33, -0.16)
+    const x = e * 0.735,
+      pts = []
+    // height, half width, front, and how far the two front corners are cut back
+    for (const [y, half, front, l, r] of [[0.14, 0.19, 0.0, 0.035, 0.05], [0.72, 0.188, 0.04, 0.07, 0.025], [1.45, 0.178, 0.052, 0.025, 0.075], [2.45, 0.165, 0.04, 0.05, 0.03]]) {
+      const u = e > 0 ? l : r,
+        v = e > 0 ? r : l
+      pts.push([x - half, y, -0.3], [x + half, y, -0.3], [x - half, y, front - u], [x - half + u, y, front], [x + half - v, y, front], [x + half, y, front - v])
+    }
+    s.add('stone', hull(pts), {...d, ...WARM})
+    s.add('stone', block(0.46, 0.16, 0.44, 0.04), {...d, at: [x, 0.08, -0.13], ...WARM})
     // the cheek that runs back to the wall, closing the frame from the side
     s.add('stone', block(0.28, 2.66, 0.54, 0.02), {...d, at: [e * 0.72, 1.33, -0.56], ...WARM})
   }
@@ -98,56 +99,70 @@ export function door(s) {
   nose(s)
 }
 
-/** The scallop: nine fat folds in two halves, so it can draw breath. */
+/** One soft lobe of the scallop, pointing up from the hinge: round in section, its end a half circle. */
+function lobe(R, wide) {
+  const half = wide / 2,
+    turnAt = R - half,
+    // along: distance from the hinge, half width, height of the ridge
+    rows = [[0.07, 0.035, -0.07], [0.27 * R, 0.3 * half + 0.01, -0.03], [0.5 * R, 0.62 * half, 0.02], [turnAt * 0.8, 0.9 * half, 0.06], [turnAt, half, 0.075], ...[35, 62, 84].map((deg, i) => [turnAt + half * Math.sin((deg * PI) / 180), half * Math.cos((deg * PI) / 180), 0.06 - 0.035 * i])],
+    across = [-1, -0.86, -0.55, 0, 0.55, 0.86, 1],
+    // the front is a half round; 0.14 from the ridge down to the edge
+    front = rows.map(([r, h, z]) => across.map(u => [u * h, r, z - 0.14 * (1 - Math.sqrt(1 - u * u))])),
+    pos = [],
+    quad = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d),
+    back = p => [p[0], p[1], -0.25]
+  for (let j = 0; j < rows.length - 1; j++) {
+    for (let i = 0; i < 6; i++) quad(front[j][i], front[j][i + 1], front[j + 1][i + 1], front[j + 1][i])
+    const [a, b, c, e] = [front[j][0], front[j + 1][0], front[j][6], front[j + 1][6]]
+    quad(back(a), a, b, back(b))
+    quad(c, back(c), back(e), e)
+    quad(back(c), back(a), back(b), back(e))
+  }
+  for (const [row, flip] of [[front[0], false], [front.at(-1), true]])
+    for (let i = 0; i < 6; i++) {
+      const q = [back(row[i]), back(row[i + 1]), row[i + 1], row[i]]
+      quad(...(flip ? q.reverse() : q))
+    }
+  return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+}
+/** The scallop: nine fat lobes in two halves, so it can draw breath. It leans after the sign, half as far. */
 function fan(s) {
   const P = [-0.05, 2.6, 0]
   for (const [name, list] of [['fanL', [0, 1, 2, 3]], ['fanR', [4, 5, 6, 7, 8]]]) {
-    doorPart(s, name, P)
+    doorPart(s, name, P).rotateZ(SIGN.tilt / 2)
     for (const i of list) {
-      const th = ((i - 4) * 19.6 * PI) / 180,
-        R = 1 / Math.hypot(Math.sin(th) / 0.95, Math.cos(th) / 0.9),
-        lift = i % 2 ? -0.03 : 0.02,
-        pts = []
-      // cross sections from the hinge to the rounded lip: angle half width, ridge height
-      for (const [f, half, zr, ze] of [[0.06, 8, -0.09, -0.14], [0.45, 9.4, -0.01, -0.17], [0.76, 10.4, 0.075, -0.14], [0.93, 9.3, 0.085, -0.12], [1.0, 4.5, 0.035, -0.13]]) {
-        const r = f * R
-        for (const [u, z] of [[-1, ze], [-0.55, (zr + ze) / 2 + 0.035], [0, zr], [0.55, (zr + ze) / 2 + 0.035], [1, ze]]) {
-          const a = th + (u * half * PI) / 180,
-            rr = r * (1 - (f > 0.9 ? 0.05 * u * u : 0))
-          pts.push([rr * Math.sin(a), rr * Math.cos(a), z + lift])
-          if (u === -1 || u === 1 || u === 0) pts.push([rr * Math.sin(a), rr * Math.cos(a), -0.25])
-        }
-      }
-      s.add('stone', hull(pts), {into: name, ...RIB})
+      const th = ((i - 4) * 16 * PI) / 180,
+        R = 1 / Math.hypot(Math.sin(th) / 1.0, Math.cos(th) / 1.12)
+      s.add('stone', lobe(R, 0.3 - 0.008 * Math.abs(i - 4)), {into: name, at: [0, 0, i % 2 ? -0.035 : 0], turn: [0, 0, -th], smooth: 50, ...(i % 2 ? WARM : RIB)})
     }
   }
 }
 
 function sign(s) {
-  doorPart(s, 'sign')
-  const o = {into: 'sign'}
-  s.add('enamel', slab(signOutline(), 0.11, 0.012), {at: [0, 0, -0.03], a: '#a62c06', b: '#3a2320', c: '#7c1c04', wear: 0.25, ...o})
+  doorPart(s, 'sign', [0, SIGN.y, SIGN.z]).rotateZ(SIGN.tilt)
+  const o = {into: 'sign'},
+    mid = [0, -SIGN.y, 0]
+  s.add('enamel', slab(signOutline(), 0.11, 0.012), {at: [0, -SIGN.y, -0.03], a: '#8a3010', b: '#3a2320', c: '#64200a', wear: 0.25, ...o})
   const edge = signOutline(0.012).map(([x, y]) => [x, y, 0.085])
-  s.add('stone', tube([...edge, edge[0]], 0.042, {n: 6, straight: true}), {...RIB, ...o})
-  // knobs where the frame turns, and a clasp over the top
+  s.add('stone', tube([...edge, edge[0]], 0.055, {n: 8, straight: true}), {at: mid, smooth: 50, ...RIB, ...o})
+  // knobs where the frame turns
   for (const e of [-1, 1]) {
-    for (const k of [-1, 1]) s.add('stone', ball(0.048, 1), {at: [e * (HALF + 0.06), signY(HALF) + k * 0.135, 0.08], ...RIB, ...o})
-    s.add('stone', turned([[0.028, 0], [0.028, 0.012], [0.016, 0.024], [0, 0.027]], 8), {at: [e * 0.89, signY(0.89), 0.078], turn: [PI / 2, 0, 0], ...RIB, ...o})
+    for (const k of [-1, 1]) s.add('stone', ball(0.062, 1), {at: [e * (HALF + 0.055), signY(HALF) - SIGN.y + k * 0.12, 0.08], ...RIB, ...o})
+    s.add('stone', turned([[0.03, 0], [0.03, 0.012], [0.017, 0.026], [0, 0.029]], 8), {at: [e * 0.88, signY(0.88) - SIGN.y, 0.078], turn: [PI / 2, 0, 0], ...RIB, ...o})
   }
-  s.add('stone', hull([[-0.13, 2.66, 0.04], [0.13, 2.66, 0.04], [-0.07, 2.76, 0.04], [0.07, 2.76, 0.04], [-0.1, 2.68, 0.13], [0.1, 2.68, 0.13], [0, 2.75, 0.13], [0, 2.62, 0.11]]), {...RIB, ...o})
   // the letters, each set square to the arch
   const gap = 0.052,
-    H = 0.25,
+    H = 0.29,
     word = [...'SNIFFLE'].map(c => LETTERS[c]),
     total = word.reduce((a, l) => a + l.w * H, gap * 6),
-    k = 1.42 / total
-  let x = -0.71
+    k = 1.54 / total
+  let x = -0.77
   for (const l of word) {
     const w = l.w * H * k,
       cx = x + w / 2,
       tilt = Math.atan((-0.28 * cx) / HALF ** 2),
       pts = l.pts.map(([u, v]) => [(u - l.w / 2) * H * k, (v - 0.5) * H])
-    s.add('paintedWood', slab(pts, 0.04, 0.009), {at: [cx, signY(cx) - 0.005, 0.072], turn: [0, 0, tilt], a: '#f6e4ba', b: '#c29a68', c: '#efd9a8', k: [0], wear: 0, ...o})
+    s.add('paintedWood', slab(pts, 0.04, 0.009), {at: [cx, signY(cx) - SIGN.y - 0.005, 0.072], turn: [0, 0, tilt], a: '#f6e4ba', b: '#c29a68', c: '#efd9a8', k: [0], wear: 0, ...o})
     x += w + gap * k
   }
 }
@@ -155,8 +170,8 @@ function sign(s) {
 /** The keystone is a small round nose. */
 function nose(s) {
   const d = {matrix: D}
-  s.add('stone', hull([[-0.1, 2.35, -0.3], [0.1, 2.35, -0.3], [-0.08, 2.19, -0.3], [0.08, 2.19, -0.3], [-0.085, 2.32, 0.03], [0.085, 2.32, 0.03], [-0.065, 2.2, 0.05], [0.065, 2.2, 0.05]]), {...d, ...RIB})
-  s.add('stone', ball(0.095, 1), {...d, at: [0, 2.215, 0.075], size: [1, 0.82, 0.95], ...RIB})
-  for (const e of [-1, 1]) s.add('stone', ball(0.05, 1), {...d, at: [e * 0.08, 2.195, 0.065], ...RIB})
-  s.add('vinyl', ball(0.056, 2), {...d, at: [0, 2.19, 0.152], size: [1, 0.85, 0.82], ...PINK})
+  s.add('stone', hull([[-0.1, 2.33, -0.3], [0.1, 2.33, -0.3], [-0.075, 2.13, -0.3], [0.075, 2.13, -0.3], [-0.08, 2.28, 0.03], [0.08, 2.28, 0.03], [-0.06, 2.11, 0.12], [0.06, 2.11, 0.12]]), {...d, ...RIB})
+  s.add('stone', ball(0.095, 1), {...d, at: [0, 2.105, 0.14], size: [1, 0.82, 0.95], ...RIB})
+  for (const e of [-1, 1]) s.add('stone', ball(0.05, 1), {...d, at: [e * 0.08, 2.09, 0.13], ...RIB})
+  s.add('vinyl', ball(0.072, 2), {...d, at: [0, 2.085, 0.222], size: [1, 0.85, 0.82], ...PINK})
 }
