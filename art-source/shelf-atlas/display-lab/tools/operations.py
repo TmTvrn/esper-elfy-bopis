@@ -169,10 +169,14 @@ def build(key, folder, tmp):
 def chunk(tag,b):
     return struct.pack('<I',len(b))+tag+b
 
-with TemporaryDirectory(prefix='bopis-usd-') as work:
-    for key,folder in models.items():
-        build(key,folder,Path(work))
-doc['buffers']=[dict(byteLength=len(blob))]
-meta=json.dumps(doc,separators=(',',':')).encode()
-chunks=chunk(b'JSON',meta+b' '*(-len(meta)%4))+chunk(b'BIN\0',blob)
-(lab/'scenery/operations.glb').write_bytes(b'glTF'+struct.pack('<II',2,len(chunks)+12)+chunks)
+def save(path):
+    doc['buffers']=[dict(byteLength=len(blob))]
+    meta=json.dumps(doc,separators=(',',':')).encode()
+    chunks=chunk(b'JSON',meta+b' '*(-len(meta)%4))+chunk(b'BIN\0',blob)
+    path.write_bytes(b'glTF'+struct.pack('<II',2,len(chunks)+12)+chunks)
+
+if __name__ == '__main__':
+    with TemporaryDirectory(prefix='bopis-usd-') as work:
+        for key,folder in models.items():
+            build(key,folder,Path(work))
+    save(lab/'scenery/operations.glb')
