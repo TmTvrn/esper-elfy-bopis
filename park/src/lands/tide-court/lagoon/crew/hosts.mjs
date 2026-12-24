@@ -43,24 +43,23 @@ export const facing = (p, n, up = UP) => {
 
 /** A cap of a ball: from angle `open` around the axis down to the pole, the pole toward +z. */
 const cap = (r, open, n = 16) => {
-  const rows = Array.from({length: 5}, (_, i) => open * (1 - i / 4)).map(a => [Math.max(0, r * Math.sin(a)), r * Math.cos(a)])
+  const rows = Array.from({length: 6}, (_, i) => open * (1 - i / 5)).map(a => [Math.max(0, r * Math.sin(a)), r * Math.cos(a)])
   return turned(rows, n).rotateX(Math.PI / 2)
 }
+/** The outer ring of the same surface, from angle `open` in to angle `to`. */
+const band = (r, open, to, n = 16) => turned([open, (open + to) / 2, to].map(a => [r * Math.sin(a), r * Math.cos(a)]), n).rotateX(Math.PI / 2)
 
-/** One eye in head space: ball, iris, pupil, two catchlights and the rim of skin. gaze is in head space. */
-export function eye(b, part, M, c, r, gaze, {iris, edge, irisAngle, pupilAngle, tone}) {
+/** One eye in head space: ball, iris, pupil and the rim of skin. gaze is in head space. */
+export function eye(b, part, M, c, r, gaze, {iris, edge, irisAngle, pupilAngle, tone, thick = 0.14, wide = 0.985}) {
   const at = V(c),
-    g = V(gaze).normalize(),
     put = (kind, geo, color, m) => b.add(part, kind, geo, color, {matrix: M.clone().multiply(m)})
-  const look = facing(at, g)
-  put('gloss', new T.IcosahedronGeometry(r, 3), '#f2ead9', new T.Matrix4().setPosition(at))
-  put('gloss', cap(r * 1.008, irisAngle), edge, look)
-  put('gloss', cap(r * 1.024, irisAngle * 0.82), iris, look)
-  put('gloss', cap(r * 1.04, pupilAngle), '#150f22', look)
-  put('gloss', cap(r * 1.052, 0.13, 8), '#ffffff', facing(at, g.clone().add(V(-0.22, 0.26, 0)).normalize()))
-  put('gloss', cap(r * 1.052, 0.06, 6), '#ffffff', facing(at, g.clone().add(V(0.14, -0.17, 0)).normalize()))
+  const look = facing(at, V(gaze).normalize())
+  put('eye', new T.IcosahedronGeometry(r, 3), '#fbf6ea', new T.Matrix4().setPosition(at))
+  put('eye', band(r * 1.02, irisAngle, irisAngle * 0.8), edge, look)
+  put('eye', cap(r * 1.02, irisAngle * 0.8), iris, look)
+  put('eye', cap(r * 1.045, pupilAngle), '#150f22', look)
   // the rim of skin the ball sits in
-  put('skin', new T.TorusGeometry(r * 0.985, r * 0.14, 6, 20), tone, new T.Matrix4().setPosition(at.clone().add(V(0, 0, -r * 0.2))))
+  put('skin', new T.TorusGeometry(r * wide, r * thick, 6, 22), tone, new T.Matrix4().setPosition(at.clone().add(V(0, 0, -r * 0.2))))
 }
 /** The upper lid of one eye, its edge resting `rest` radians above the middle: a deep cap tipped back, so that it can roll shut without a gap. */
 export function lid(b, part, M, c, r, rest, tone, tilt = 0) {
@@ -186,12 +185,34 @@ export function skirt(b, rows, yaw, green, wet) {
   )
   return high
 }
-/** A sleeve from the shoulder down the upper arm, rolled up thick at its end. */
-export function sleeve(b, part, shoulder, elbow, shirt, {r = 0.07, till = 0.72} = {}) {
+/** A short sleeve that flares from the shoulder, with a cuff rolled twice. */
+export function sleeve(b, part, shoulder, elbow, shirt, {till = 0.7} = {}) {
   const S = V(shoulder),
     E = V(elbow),
-    at = t => S.clone().lerp(E, t).toArray()
-  b.add(part, 'cloth', limb([at(-0.12), at(0.15), at(till)], [r * 0.82, r, r * 0.76], {n: 10, steps: 7}), shirt)
-  for (const [t, k, w] of [[till - 0.04, 0.82, 0.13], [till + 0.07, 0.72, 0.09]]) b.add(part, 'cloth', limb([at(t - w / 2), at(t), at(t + w / 2)], [r * k * 0.86, r * k * 1.08, r * k * 0.86], {n: 10, steps: 4}), shirt)
+    axis = E.clone().sub(S).normalize(),
+    side = V(0, 0, 1).cross(axis).normalize().toArray(),
+    end = S.clone().lerp(E, till),
+    row = (p, r) => ({p: p.toArray(), rx: r, rz: r}),
+    on = d => end.clone().addScaledVector(axis, d)
+  b.add(part, 'cloth', loft([row(S.clone().lerp(E, -0.14), 0.05), row(S.clone(), 0.068), row(S.clone().lerp(end, 0.55), 0.074), row(on(-0.035), 0.088)], {n: 10, side}), shirt)
+  for (const d of [-0.045, -0.019]) b.add(part, 'cloth', loft([row(on(d), 0.082), row(on(d + 0.005), 0.101), row(on(d + 0.021), 0.099), row(on(d + 0.025), 0.078)], {n: 10, side}), '#e6d3ac')
+}
+
+/** Creases in the shirt: three under each arm, two at the waist. */
+export function creases(b, {surf}, top, waist, shirt) {
+  const crease = (y0, y1, from, to) =>
+    b.add(null, 'cloth', tube(Array.from({length: 6}, (_, i) => surf(y0 + ((y1 - y0) * i) / 5 + 0.008 * Math.sin((i / 5) * Math.PI), from + ((to - from) * i) / 5, 0.001).toArray()), k => 0.002 + 0.011 * Math.sin(Math.PI * k), {n: 5, steps: 10}), shirt)
+  for (const e of [-1, 1]) for (const [dy, out, dip] of [[0, 2.15, 0.05], [-0.035, 2.0, 0.035], [-0.068, 1.85, 0.018]]) crease(top + dy, top + dy - dip, e * 1.25, e * out)
+  crease(waist, waist + 0.02, 1.2, 2.8)
+  crease(waist + 0.045, waist + 0.02, -2.8, -1.25)
+}
+
+/** An open neck: a V of skin and two flat collar flaps that lie on the shirt. */
+export function collar(b, {surf, normal}, top, low, tone, shirt) {
+  b.add(null, 'skin', shell((u, v) => surf(low + 0.012 + (top - low - 0.012) * v, (u * 2 - 1) * (0.04 + 0.65 * v), 0.007).toArray(), 6, 5, 0.006), (x, y, z) => blend(tone(x, y, z), '#2c4560', 0.3))
+  for (const e of [-1, 1]) {
+    const path = [[top + 0.008, e * 2.0, 0.018], [top + 0.004, e * 1.15, 0.022], [top - 0.02, e * 0.66, 0.022], [low, e * 0.1, 0.02]]
+    b.add(null, 'cloth', ribbon(path.map(([y, f, o]) => surf(y, f, o)), path.map(([y, f]) => normal(y, f).add(V(0, 0.7, 0))), 0.058, 0.01, {nu: 2, nv: 14}), shirt)
+  }
 }
 export {T, V, TAU, loft, limb, shell, ribbon, tube, ball, turned, warp, blend, smooth01}

@@ -3,7 +3,7 @@
 import {Set3} from '../../../style/pbr/kit.mjs'
 import {plip} from './plip.mjs'
 import {Bag, loft, col} from './crew/shapes.mjs'
-import {T, V, TAU, limb, tube, ball, turned, shell, ribbon, warp, blend, smooth01, trunk, facing, eye, lid, hand, foot, badge, apron, skirt, sleeve, skinTone} from './crew/hosts.mjs'
+import {T, V, TAU, limb, tube, ball, turned, shell, ribbon, warp, blend, smooth01, trunk, facing, eye, lid, hand, foot, badge, apron, skirt, sleeve, creases, collar, skinTone} from './crew/hosts.mjs'
 
 export const ready = true
 
@@ -12,6 +12,7 @@ const LOOKS = {
   cloth: ['cloth', {a: '#ffffff', b: '#a9a297', c: '#ffffff', k: [430, 0.45, 0, 0]}, 40],
   gloss: ['vinyl', {a: '#ffffff', b: '#8d8794', c: '#ffffff', rough: 0.16, coat: 0.9, wear: 0.2}, 50],
   metal: ['brass', {rough: 0.31, wear: 0.45}, 45],
+  eye: ['eye', {a: '#ffffff', b: '#ece6ee', c: '#ffffff'}, 50],
 }
 const SHIRT = '#d8c29a',
   SHIRT_DARK = '#b29872',
@@ -52,8 +53,8 @@ function skull(radius) {
 const egg = (x, y, z, a, b, c) => 1 / Math.hypot(x / a, y / b, z / c)
 
 function keeper(b) {
-  const tone = skinTone('#66839f', '#455d7a'),
-    face = skinTone('#6e8ca9', '#546f8d'),
+  const tone = skinTone('#86a2c0', '#6884a4'),
+    face = skinTone('#8daac8', '#708cab'),
     yaw = 0.7
   b.zoom = 4.25 / 4.6
   // trunk: pelvis to the top of the shoulders, leaning toward the table
@@ -73,9 +74,8 @@ function keeper(b) {
   const {L, F, surf, normal} = body
   b.add(null, 'cloth', body.skin(2), (x, y, z) => blend(SHIRT_DARK, SHIRT, smooth01(0.72, 0.92, y + 0.02 * Math.sin(x * 50 + z * 30))))
   b.add(null, 'cloth', body.skin(0, 3), GREEN)
-  // one fold at the neck opening, one at the waist
-  b.add(null, 'cloth', tube(Array.from({length: 14}, (_, i) => surf(1.19 - 0.05 * Math.max(0, Math.cos((i / 14) * TAU)) ** 3, (i / 14) * TAU, 0.003).toArray()), 0.012, {closed: true, n: 6, steps: 28}), SHIRT)
-  for (const [y, from, to] of [[0.775, 0.9, 2.9], [0.8, -2.8, -1.0]]) b.add(null, 'cloth', tube(Array.from({length: 7}, (_, i) => surf(y + 0.025 * Math.sin(i), from + ((to - from) * i) / 6, 0.004).toArray()), k => 0.004 + 0.012 * Math.sin(Math.PI * k), {n: 6}), SHIRT)
+  collar(b, body, 1.205, 1.085, face, SHIRT)
+  creases(b, body, 1.085, 0.775, SHIRT)
 
   apron(b, body, {from: 0.66, to: 1.055, wide: 1.45, narrow: 0.68, green: GREEN, strap: STRAP, leather: LEATHER})
   badge(b, null, surf(0.905, 0.04, 0.043), normal(0.905, 0.04), 0.052)
@@ -99,38 +99,27 @@ function keeper(b) {
   }
   // legs and feet, the one nearer to the guest half a step ahead
   for (const [e, ahead] of [[-1, 0.09], [1, -0.05]]) legs(b, tone, V(-1.8, 0.58, -4.6).addScaledVector(L, e * 0.075), V(-1.8, 0.07, -4.6).addScaledVector(L, e * 0.095).addScaledVector(F, ahead), yaw + e * 0.12, L, F, [0.062, 0.044, 0.048, 0.036, 0.031])
-  // the towel over the near shoulder
-  const towel = [
-    [0.8, -2.25, 0.055],
-    [1.0, -2.1, 0.05],
-    [1.19, -1.62, 0.062],
-    [1.21, -1.2, 0.06],
-    [1.09, -0.92, 0.058],
-    [0.93, -0.95, 0.062],
-    [0.82, -0.95, 0.075],
-  ]
-  const ends = [surf(0.82, -0.95, 0.075), surf(0.8, -2.25, 0.055)],
-    stripes = (x, y, z) => {
-      const d = Math.min(...ends.map(e => e.distanceTo(V(x, y, z))))
-      return col((d > 0.04 && d < 0.085) || (d > 0.105 && d < 0.125) ? '#23879a' : '#e9e4d8')
-    }
+  // a towel over the belt
+  const n = V(-0.3, 0, 0.954),
+    hang = (y, out) => V(-1.72, y, -4.05).addScaledVector(n, out)
   b.add(
     null,
     'cloth',
     ribbon(
-      towel.map(([y, f, o]) => surf(y, f, o)),
-      towel.map(([y, f]) => normal(y, f).add(V(0, y > 1.15 ? 1.4 : 0, 0))),
-      0.165,
-      0.024,
-      {nu: 8, nv: 40, wave: (u, v) => 0.006 * Math.sin(u * 13 + v * 3)},
+      [hang(0.64, -0.075), hang(0.74, -0.045), hang(0.765, -0.012), hang(0.72, 0.012), hang(0.56, 0.015), hang(0.385, 0.02)],
+      [n.clone().negate(), n.clone().negate(), V(0, 1, 0), n, n, n],
+      0.16,
+      0.016,
+      {nu: 10, nv: 44, wave: (u, v) => 0.01 * Math.sin(u * 11) * v},
     ),
-    stripes,
+    (x, y) => {
+      const d = y - 0.455 - 0.016 * Math.sin(x * 95)
+      return col(Math.abs(d) < 0.017 || Math.abs(d + 0.04) < 0.007 ? '#3f6ea8' : '#d8c3a0')
+    },
+    {raw: true},
   )
-  // its fringe
-  for (let i = 0; i < 7; i++) {
-    const p = ends[0].clone().addScaledVector(L, (i / 6 - 0.5) * 0.14)
-    b.add(null, 'cloth', tube([p.toArray(), p.clone().add(V(0, -0.04, 0.004)).toArray()], 0.006, {n: 4, steps: 2}), '#e9e4d8')
-  }
+  // the loop of belt it hangs from
+  b.add(null, 'cloth', ribbon([b.near(surf(0.69, -0.75, 0.045)), hang(0.775, -0.03)], [normal(0.69, -0.75), V(0, 1, 0.3)], 0.07, 0.012, {nu: 2, nv: 6}), LEATHER, {raw: true})
   // pouch at the hip, with a Plip riding in it
   const P = V(-1.885, 0.655, -4.47),
     PM = facing(P, V(-0.35, 0, 1))
@@ -141,7 +130,7 @@ function keeper(b) {
   b.add(null, 'metal', turned([[0.015, 0], [0.012, 0.008], [0, 0.01]], 10).rotateX(Math.PI / 2), '#ffffff', {matrix: PM.clone().multiply(new T.Matrix4().makeTranslation(0, 0.01, 0.05))})
   b.add(null, 'cloth', ribbon([surf(0.69, -1.6, 0.04), P.clone().add(V(0.01, 0.07, -0.03))], [normal(0.69, -1.6), V(-1, 0, 0.3)], 0.045, 0.012, {nu: 2, nv: 6}), LEATHER)
   // a scrub brush pushed under the belt
-  const BM = facing(surf(0.71, -0.95, 0.075), normal(0.71, -0.95)).multiply(new T.Matrix4().makeRotationZ(-0.35))
+  const BM = facing(surf(0.71, 0.85, 0.07), normal(0.71, 0.85)).multiply(new T.Matrix4().makeRotationZ(-0.35))
   b.add(null, 'cloth', limb([[0, -0.09, 0], [0, 0, 0.008], [0, 0.085, 0]], [0.016, 0.02, 0.015], {n: 7, steps: 6}), '#b98a52', {matrix: BM})
   b.add(null, 'cloth', limb([[0, 0.07, 0], [0, 0.13, 0]], [0.03, 0.036], {n: 8, steps: 3, squash: 0.55, side: [1, 0, 0]}), '#efe3c0', {matrix: BM})
   plip({add: (m, g, {at, turn, size, a}) => b.add(null, 'gloss', g, a, {matrix: new T.Matrix4().compose(V(at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), V(size, size, size))})}, [P.x, P.y + 0.025, P.z], {high: 0.14, turn: 0.95})
@@ -161,7 +150,7 @@ function keeper(b) {
   b.add('kHead', 'skin', head.geometry, face, {matrix: M})
   // wide-set eyes, looking past the guest toward the Plip
   const inv = M.clone().invert()
-  const R = 0.074,
+  const R = 0.082,
     eyes = [-1, 1].map(e => {
       const x = e * 0.082,
         y = 0.038
@@ -171,11 +160,11 @@ function keeper(b) {
   for (const c of eyes) {
     c.z = zz
     const to = V(0.93, 1.3, -5.3).applyMatrix4(inv).sub(c).normalize(),
-      gaze = V(0, 0, 1).addScaledVector(to, 0.62).normalize()
-    eye(b, 'kHead', M, c.toArray(), R, gaze.toArray(), {iris: '#d0953a', edge: '#7a4a1c', irisAngle: 0.55, pupilAngle: 0.3, tone: blend('#5f7b98', '#4b647f', 0.4)})
+      gaze = V(0, 0, 1).addScaledVector(to, 0.38).normalize()
+    eye(b, 'kHead', M, c.toArray(), R, gaze.toArray(), {iris: '#d0953a', edge: '#7a4a1c', irisAngle: 0.62, pupilAngle: 0.4, thick: 0.2, tone: '#34495e'})
   }
   b.part('kLids', V(0, 0.038, zz).applyMatrix4(M).toArray(), 'kHead')
-  eyes.forEach((c, i) => lid(b, 'kLids', M, c.toArray(), R, 0.74, '#587594', i ? -0.07 : 0.07))
+  eyes.forEach((c, i) => lid(b, 'kLids', M, c.toArray(), R, 1.2, '#7491b2', i ? -0.07 : 0.07))
   // a small mouth that lifts at one end, with a lower lip
   const on = (x, y, o = 0.003) => [x, y, head.front(x, y) + o]
   const mouth = (dy, k) => Array.from({length: 13}, (_, i) => {
@@ -193,14 +182,14 @@ function keeper(b) {
 
   // --- arms: both hands lie on the rim of the table (its left edge is x -1.30, its back z -4.16, its top y 0.83)
   const arms = [
-    ['kArmR', [-1.655, 1.14, -4.49], b.far([-1.66, 0.98, -3.95]), b.far([-1.33, 0.862, -3.82]), [0.95, -0.05, 0.2]],
-    ['kArmL', [-1.41, 1.135, -4.7], b.far([-1.43, 0.975, -4.34]), b.far([-1.3, 0.862, -4.12]), [0.8, -0.05, 0.5]],
+    ['kArmR', [-1.655, 1.14, -4.49], b.far([-1.7, 1.02, -3.92]), b.far([-1.32, 0.864, -3.625]), [0.97, -0.02, 0.1]],
+    ['kArmL', [-1.41, 1.135, -4.7], b.far([-1.08, 1.035, -4.37]), b.far([-0.975, 0.864, -4.165]), [0.45, -0.02, 0.9]],
   ]
   for (const [name, s, e, w, along] of arms) {
     b.part(name, s)
-    b.add(name, 'skin', limb([s, e, w], [0.05, 0.039, 0.033, 0.043, 0.033, 0.026], {n: 9, steps: 22}), tone)
-    sleeve(b, name, s, e, SHIRT, {r: 0.068})
-    hand(b, name, w, along, [0, 1, 0], tone, {curl: -0.016})
+    b.add(name, 'skin', limb([s, e, w], [0.05, 0.041, 0.036, 0.035, 0.048, 0.042, 0.033], {n: 9, steps: 24}), tone)
+    sleeve(b, name, s, e, SHIRT)
+    hand(b, name, w, along, [0, 1, 0], tone, {curl: -0.042})
   }
   return {center, eyeAxis: V(1, 0, 0).applyEuler(new T.Euler(0.04, 0.3, -0.02, 'YXZ'))}
 }
@@ -208,7 +197,7 @@ const loftRows = rows => loft(rows, {n: 9})
 
 /** The keeper's straw hat: a wide brim that droops at the sides, a dented crown, a teal band. */
 function hat(b) {
-  const M = new T.Matrix4().compose(V(-1.385, 1.532, -4.585), new T.Quaternion().setFromEuler(new T.Euler(-0.14, 0.3, 0.2, 'YXZ')), V(1, 1, 1))
+  const M = new T.Matrix4().compose(V(-1.385, 1.482, -4.585), new T.Quaternion().setFromEuler(new T.Euler(-0.14, 0.3, 0.2, 'YXZ')), V(1, 1, 1))
   const wave = g => warp(g, (x, y, z) => {
     const r = Math.hypot(x, z),
       a = Math.atan2(x, z),
@@ -252,7 +241,8 @@ function partner(b) {
   const {L, F, surf, normal} = body
   b.add(null, 'cloth', body.skin(2), (x, y, z) => blend(SHIRT_DARK, SHIRT, smooth01(0.72, 0.92, y + 0.02 * Math.sin(x * 50 + z * 30))))
   b.add(null, 'cloth', body.skin(0, 3), GREEN)
-  b.add(null, 'cloth', tube(Array.from({length: 14}, (_, i) => surf(1.105 - 0.055 * Math.max(0, Math.cos((i / 14) * TAU)) ** 3, (i / 14) * TAU, 0.004).toArray()), 0.014, {closed: true, n: 6, steps: 28}), SHIRT)
+  collar(b, body, 1.11, 1.035, tone, SHIRT)
+  creases(b, body, 1.0, 0.775, SHIRT)
   apron(b, body, {from: 0.68, to: 1.01, wide: 1.35, narrow: 0.62, green: GREEN, strap: STRAP, leather: LEATHER})
   badge(b, null, surf(0.945, 0.03, 0.043), normal(0.945, 0.03), 0.052)
   skirt(
@@ -282,8 +272,9 @@ function partner(b) {
     M = new T.Matrix4().compose(center, new T.Quaternion().setFromEuler(turn), V(1, 1, 1))
   const head = skull((x, y, z) => {
     let r = egg(x, y, z, 0.262, 0.238, 0.222)
-    r *= 1 + 0.045 * Math.exp(-(((y + 0.3) / 0.35) ** 2)) * Math.abs(x) // cheeks
-    r *= 1 - 0.07 * smooth01(0.55, 1, -y)
+    r *= 1 + 0.075 * Math.exp(-(((y - 0.4) / 0.35) ** 2)) * Math.abs(x) // widest above the eyes
+    r *= 1 - 0.25 * smooth01(0.05, 0.85, -y) * Math.abs(x) // toward a narrow chin
+    r *= 1 - 0.05 * smooth01(0.55, 1, -y)
     return r
   })
   b.add('hHead', 'skin', head.geometry, (x, y, z) => blend(tone(x, y, z), '#10364f', smooth01(1.47, 1.57, y) * 0.55), {matrix: M})
@@ -294,11 +285,11 @@ function partner(b) {
   for (const c of eyes) {
     c.z = zz
     const to = V(-1.33, 1.42, -4.45).applyMatrix4(inv).sub(c).normalize(),
-      gaze = V(0, -0.03, 1).addScaledVector(to, 0.5).normalize()
-    eye(b, 'hHead', M, c.toArray(), R, gaze.toArray(), {iris: '#f59a1e', edge: '#c4451a', irisAngle: 0.92, pupilAngle: 0.43, tone: '#1c566c'})
+      gaze = V(0, -0.03, 1).addScaledVector(to, 0.25).normalize()
+    eye(b, 'hHead', M, c.toArray(), R, gaze.toArray(), {iris: '#d9700f', edge: '#6e2205', irisAngle: 1.2, pupilAngle: 0.5, thick: 0.13, wide: 1.075, tone: '#1c566c'})
   }
   b.part('hLids', V(0, 0.045, zz).applyMatrix4(M).toArray(), 'hHead')
-  eyes.forEach((c, i) => lid(b, 'hLids', M, c.toArray(), R, 0.8, '#1d5a70', i ? -0.02 : 0.12))
+  eyes.forEach((c, i) => lid(b, 'hLids', M, c.toArray(), R, 1.15, '#1d5a70', i ? -0.02 : 0.12))
   // the open grin: the dark inside, a ridge of gum above, the tongue below, lips around
   const W = 0.108,
     top = u => -0.082 + 0.028 * u * u,
@@ -328,8 +319,6 @@ function partner(b) {
     b.add('hHead', 'skin', tube([p(-0.008, 0.022), p(0.008, 0.002), p(0.004, -0.022)], k => 0.002 + 0.008 * Math.sin(Math.PI * k), {n: 6}), '#1b556c', {matrix: M})
     b.add('hHead', 'gloss', tube([p(-0.0, 0.004), p(-0.008, 0.0)], 0.008, {n: 6}), '#3a0a14', {matrix: M})
   }
-  // pale freckles over the brow
-  for (const [x, y, r] of [[-0.02, 0.165, 0.014], [0.028, 0.185, 0.009], [0.012, 0.135, 0.007], [-0.2, -0.05, 0.01], [0.2, -0.045, 0.012], [0.182, -0.085, 0.007]]) b.add('hHead', 'skin', ball(r, 0), '#3f8c99', {matrix: M.clone().multiply(new T.Matrix4().compose(V(x, y, head.front(x, y) - r * 0.45), new T.Quaternion(), V(1, 1, 0.7)))})
 
   // feelers
   const feelers = [['feelerL', [1.5, 1.545, -5.41], [1.515, 1.69, -5.4], [1.565, 1.79, -5.38]], ['feelerR', [1.655, 1.495, -5.43], [1.72, 1.61, -5.42], [1.805, 1.655, -5.4]]]
@@ -345,13 +334,13 @@ function partner(b) {
   const up = ['hArmR', [1.25, 1.045, -5.42], [1.08, 0.985, -5.33], [0.975, 1.165, -5.3]]
   b.part(up[0], up[1])
   b.add(up[0], 'skin', limb([up[1], up[2], up[3]], [0.053, 0.042, 0.036, 0.045, 0.033, 0.027], {n: 9, steps: 22}), tone)
-  sleeve(b, up[0], up[1], up[2], SHIRT, {r: 0.072, till: 0.62})
-  hand(b, up[0], up[3], [-0.85, 0.25, 0.3], [0.2, -1, 0], tone, {curl: -0.055, spread: 0.6})
-  plip({add: (m, g, {at, turn, size, a}) => b.add(up[0], 'gloss', g, a, {matrix: new T.Matrix4().compose(V(at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), V(size, size, size))})}, [0.915, 1.205, -5.29], {high: 0.235, turn: -0.5})
+  sleeve(b, up[0], up[1], up[2], SHIRT, {till: 0.7})
+  hand(b, up[0], up[3], [-0.85, 0.25, 0.3], [0.2, -1, 0], tone, {curl: -0.015, spread: 0.6})
+  plip({add: (m, g, {at, turn, size, a}) => b.add(up[0], 'gloss', g, a, {matrix: new T.Matrix4().compose(V(at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), V(size, size, size))})}, [0.915, 1.205, -5.29], {high: 0.235, turn: -0.2})
   const rest = ['hArmL', [1.66, 1.02, -5.37], b.far([1.66, 0.93, -4.4]), b.far([1.47, 0.862, -4.16])]
   b.part(rest[0], rest[1])
   b.add(rest[0], 'skin', limb([rest[1], rest[2], rest[3]], [0.053, 0.042, 0.034, 0.043, 0.033, 0.027], {n: 9, steps: 18}), tone)
-  sleeve(b, rest[0], rest[1], rest[2], SHIRT, {r: 0.072, till: 0.7})
+  sleeve(b, rest[0], rest[1], rest[2], SHIRT, {till: 0.45})
   hand(b, rest[0], rest[3], [-0.4, -0.05, 0.9], [0, 1, 0], tone, {curl: -0.012})
   return {eyeAxis: V(1, 0, 0).applyEuler(turn)}
 }
@@ -376,7 +365,7 @@ export function build() {
     })
     lids.forEach(([o, axis], i) => {
       const p = (t + i * 1.9) % 4.3
-      o.quaternion.setFromAxisAngle(axis, p > 4 ? Math.sin((Math.PI * (p - 4)) / 0.3) * (i ? 1.75 : 1.5) : 0)
+      o.quaternion.setFromAxisAngle(axis, p > 4 ? Math.sin((Math.PI * (p - 4)) / 0.3) * 1.95 : 0)
     })
     feelers.forEach((o, i) => o.rotation.set(0.05 * Math.sin(t * 1.9 + i) - 0.05 * Math.sin(i), 0, 0.07 * Math.sin(t * (2.3 + i * 0.4))))
     raised.rotation.z = 0.025 * Math.sin(t * 1.4)
