@@ -12,88 +12,194 @@ const CREAM = '#fff1d6',
 const TURN = 3.0 // they wave to the door first, then to the bench
 const SH = 0.4 // how high the arms begin
 
-function bop(b) {
-  // round, mint, two great eyes that touch, a sprout of three leaves
-  b.lathe(
-    [
-      [0.001, 0.03],
-      [0.15, 0.04],
-      [0.235, 0.13],
-      [0.25, 0.25],
-      [0.225, 0.37],
-      [0.235, 0.46],
-      [0.235, 0.56],
-      [0.19, 0.67],
-      [0.1, 0.735],
-      [0.001, 0.75],
-    ],
-    0,
-    0,
-    0,
-    {c: ['#138a86', '#7ff0d0'], n: 13},
-  )
-  b.ball(0.185, 0, 0.25, -0.13, {c: ['#ffd98a', CREAM], detail: 1, s: [1, 1, 0.82]})
-  for (const s of [-1, 1]) {
-    b.ball(0.075, s * 0.12, 0.04, -0.09, {c: '#ff9a4a', detail: 1, s: [1, 0.62, 1.45]})
-    b.ball(0.112, s * 0.1, 0.56, -0.175, {c: '#fffaf0', detail: 1, s: [1, 1.12, 0.7]})
-    b.ball(0.06, s * 0.085, 0.555, -0.243, {c: INK, detail: 1, s: [1, 1.25, 0.5]})
-    b.ball(0.02, s * 0.085 - 0.02, 0.59, -0.275, {c: '#ffffff', detail: 0})
-    b.ball(0.04, s * 0.19, 0.44, -0.17, {c: '#ff8f9a', detail: 0, s: [1.2, 0.75, 0.6]})
+// Shared outward-wound loft helper for rings in (cos a, y, +sin a) with prop-kit z-mirroring
+function loftRings(b, rings, colFn, capBot, capTop) {
+  const n = rings[0].length
+  for (let r = 0; r < rings.length - 1; r++) {
+    const A0 = rings[r],
+      B0 = rings[r + 1]
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n,
+        c = colFn(r, i, n)
+      b.tri(A0[i], A0[j], B0[j], {c})
+      b.tri(A0[i], B0[j], B0[i], {c})
+    }
   }
-  b.bar([[-0.07, 0.43, -0.225], [0, 0.405, -0.235], [0.07, 0.43, -0.225]], 0.014, {c: INK, n: 4})
-  for (const [a, l] of [[-0.6, 0.15], [0, 0.2], [0.6, 0.15]])
-    b.bar(
-      [[0, 0.73, 0], [sin(a) * l * 0.6, 0.73 + l * 0.7, 0], [sin(a) * l * 1.3, 0.73 + l, -0.01]],
-      t => 0.012 + 0.03 * sin(t * 2.7),
-      {c: ['#5a9a24', '#d8f05a'], n: 5, seg: 4},
-    )
+  if (capBot) {
+    const R0 = rings[0],
+      y = R0[0][1]
+    for (let i = 0; i < n; i++) b.tri([0, y, 0], R0[(i + 1) % n], R0[i], {c: capBot})
+  }
+  if (capTop) {
+    const R1 = rings.at(-1),
+      y = R1[0][1]
+    for (let i = 0; i < n; i++) b.tri([0, y, 0], R1[i], R1[(i + 1) % n], {c: capTop})
+  }
+}
+
+function bop(b) {
+  // Stout, low-centered mint slider: wide hips, cream belly patch, orange slide-bumper pad on back, touching eyes, 3-leaf sprout.
+  const M_DK = '#107676',
+    M_MD = '#24aa9e',
+    M_HI = '#6ee8ca',
+    M_LT = '#9df8dc',
+    ORG = '#ff9442',
+    ORG_DK = '#d46624',
+    BEL = '#ffe4a8',
+    LEAF_DK = '#5a9a24',
+    LEAF_HI = '#cef056'
+
+  const N = 10
+  const spec = [
+    [0.04, 0.16, 0.15, 0],
+    [0.12, 0.255, 0.245, -0.01], // stout low-centered slide base
+    [0.24, 0.275, 0.260, -0.015], // wide belly & hip cushion
+    [0.36, 0.252, 0.238, -0.01],
+    [0.48, 0.240, 0.228, 0],
+    [0.60, 0.224, 0.214, 0],
+    [0.70, 0.145, 0.140, 0],
+    [0.74, 0.055, 0.055, 0],
+  ]
+  const rings = spec.map(([y, rx, rz, zs]) =>
+    Array.from({length: N}, (_, i) => {
+      const a = -PI / 2 - PI / N + (i * tau) / N // center facet 0 directly forward (-z)
+      return [rx * cos(a), y, zs + rz * sin(a)]
+    }),
+  )
+  loftRings(
+    b,
+    rings,
+    (r, i) => {
+      const isFront = i === 0 || i === 1 || i === N - 1,
+        isBack = i === 4 || i === 5 || i === 6
+      if (isFront && r >= 1 && r <= 2) return r === 2 ? CREAM : BEL // clean integrated cream belly shield
+      if (isBack && r >= 1 && r <= 2) return r === 1 ? ORG_DK : ORG // built-in orange slide bumper cushion on back
+      if (r === 0) return M_DK
+      if (r >= 5) return M_LT
+      if (r >= 3) return isFront ? M_HI : M_MD
+      return M_MD
+    },
+    M_DK,
+    M_LT,
+  )
+
+  // Sturdy padded orange sliding feet with soft rounded toes
+  for (const s of [-1, 1])
+    b.ball(0.076, s * 0.125, 0.042, -0.068, {c: [ORG_DK, ORG], detail: 1, s: [0.96, 0.58, 1.36]})
+
+  // Two large expressive touching eyes with glints, brows, blush & joyful smile
+  for (const s of [-1, 1]) {
+    b.ball(0.108, s * 0.095, 0.555, -0.185, {c: '#fffaf0', detail: 1, s: [1, 1.12, 0.65]})
+    b.ball(0.058, s * 0.082, 0.550, -0.246, {c: INK, detail: 0, s: [1, 1.22, 0.45]})
+    b.ball(0.022, s * 0.082 - 0.02, 0.582, -0.272, {c: '#ffffff', detail: 0})
+    b.box(0.095, 0.024, 0.028, s * 0.10, 0.665, -0.19, {c: M_DK, rz: -s * 0.18})
+    b.ball(0.036, s * 0.182, 0.455, -0.17, {c: '#ff8a96', detail: 0, s: [1.2, 0.72, 0.5]})
+  }
+  b.bar([[-0.075, 0.435, -0.228], [0, 0.402, -0.240], [0.075, 0.435, -0.228]], 0.015, {c: INK, n: 4, seg: 3})
+
+  // Crisp faceted 3-leaf sprout on crown (outward-wound 3D diamond blades fanned slightly in Z)
+  b.bar([[0, 0.73, 0], [0, 0.79, 0]], 0.018, {c: LEAF_DK, n: 4, smooth: false})
+  for (const [ang, len, w, zTilt] of [[-0.68, 0.17, 0.058, 0.03], [0, 0.22, 0.068, -0.03], [0.68, 0.17, 0.058, 0.03]]) {
+    const base = [0, 0.775, 0],
+      tip = [sin(ang) * len * 1.15, 0.775 + cos(ang) * len, zTilt],
+      mid = [sin(ang) * len * 0.55, 0.775 + cos(ang) * len * 0.52, zTilt * 0.45],
+      l = [mid[0] - cos(ang) * w, mid[1] + sin(ang) * w, mid[2] + 0.018],
+      r = [mid[0] + cos(ang) * w, mid[1] - sin(ang) * w, mid[2] + 0.018],
+      f = [mid[0], mid[1], mid[2] - 0.024]
+    // Outward faces (z-mirrored in prop-kit)
+    b.tri(base, f, l, {c: LEAF_HI})
+    b.tri(base, r, f, {c: LEAF_HI})
+    b.tri(l, f, tip, {c: LEAF_HI})
+    b.tri(f, r, tip, {c: LEAF_HI})
+    b.tri(base, l, r, {c: LEAF_DK})
+    b.tri(l, tip, r, {c: LEAF_DK})
+  }
 }
 
 function lully(b) {
-  // tall pear, violet to rose, three eyes in a row, two long soft ears with a stripe
-  b.lathe(
-    [
-      [0.001, 0.03],
-      [0.17, 0.04],
-      [0.245, 0.12],
-      [0.25, 0.22],
-      [0.2, 0.38],
-      [0.185, 0.47],
-      [0.215, 0.56],
-      [0.205, 0.66],
-      [0.13, 0.75],
-      [0.001, 0.78],
-    ],
-    0,
-    0,
-    0,
-    {c: ['#7a3fc0', '#ffa6cf'], n: 13},
+  // Nimble tall pear climber: violet-to-rose body with clean integrated gold stripes, 3 eyes in a row, swept alien crest-ribbons.
+  const V_DK = '#5e2ca4',
+    V_MD = '#8a48c8',
+    R_MD = '#d474c4',
+    R_HI = '#ffa6cf',
+    GOLD = '#ffd24a',
+    GOLD_DK = '#d99e26'
+
+  const N = 10
+  const spec = [
+    [0.04, 0.165, 0.155],
+    [0.12, 0.245, 0.235], // cushioned bumpy seat
+    [0.18, 0.252, 0.242], // gold stripe 1
+    [0.24, 0.240, 0.230],
+    [0.30, 0.218, 0.208], // gold stripe 2
+    [0.39, 0.198, 0.182], // nimble chest seated cleanly to arm pivots at x = +-0.205
+    [0.49, 0.194, 0.186],
+    [0.60, 0.214, 0.204], // expressive head
+    [0.71, 0.155, 0.148],
+    [0.78, 0.055, 0.055],
+  ]
+  const rings = spec.map(([y, rx, rz]) =>
+    Array.from({length: N}, (_, i) => {
+      const a = -PI / 2 - PI / N + (i * tau) / N
+      return [rx * cos(a), y, rz * sin(a)]
+    }),
   )
-  for (let i = 0; i < 3; i++) b.ring(0.252 - 0.018 * i, 0.014, 0, 0.17 + 0.075 * i, 0, {c: '#ffd24a', n: 13, m: 4, rx: PI / 2})
-  for (const s of [-1, 1]) {
-    b.ball(0.075, s * 0.12, 0.04, -0.09, {c: '#ffd24a', detail: 1, s: [1, 0.62, 1.45]})
-    b.ball(0.072, s * 0.14, 0.6, -0.14, {c: '#fffaf0', detail: 1, s: [1, 1.1, 0.7]})
-    b.ball(0.038, s * 0.135, 0.598, -0.187, {c: INK, detail: 0, s: [1, 1.25, 0.5]})
-    b.bar(
-      [[s * 0.1, 0.74, 0.02], [s * 0.25, 0.8, 0.03], [s * 0.36, 0.64, 0.02], [s * 0.37, 0.45, 0]],
-      t => 0.035 + 0.045 * sin(t * 2.4),
-      {c: ['#ffa6cf', '#a05ad8'], n: 6, seg: 6},
-    )
-    b.ball(0.05, s * 0.37, 0.44, 0, {c: '#ffd24a', detail: 0})
-    b.ball(0.036, s * 0.17, 0.5, -0.12, {c: '#ff6f9a', detail: 0, s: [1.2, 0.75, 0.6]})
+  loftRings(
+    b,
+    rings,
+    (r, i) => {
+      const isBack = i === 5
+      if (r === 1 || r === 3) return isBack ? GOLD_DK : GOLD
+      if (r === 0) return V_DK
+      if (r <= 2) return V_MD
+      if (r <= 5) return isBack ? V_MD : R_MD
+      return R_HI
+    },
+    V_DK,
+    R_HI,
+  )
+
+  // Soft padded gold climbing feet
+  for (const s of [-1, 1])
+    b.ball(0.068, s * 0.12, 0.04, -0.072, {c: [GOLD_DK, GOLD], detail: 0, s: [0.98, 0.62, 1.42]})
+
+  // Three expressive eyes in a row with pupils & glints, cheeks & cute open mouth
+  for (const [ex, ey, ez, er] of [
+    [-0.125, 0.60, -0.155, 0.068],
+    [0, 0.625, -0.182, 0.086],
+    [0.125, 0.60, -0.155, 0.068],
+  ]) {
+    b.ball(er, ex, ey, ez, {c: '#fffaf0', detail: 1, s: [1, 1.1, 0.65]})
+    b.ball(er * 0.56, ex * 0.96, ey - 0.002, ez - er * 0.58, {c: INK, detail: 0, s: [1, 1.2, 0.45]})
+    b.ball(er * 0.22, ex * 0.96 - er * 0.22, ey + er * 0.28, ez - er * 0.85, {c: '#ffffff', detail: 0})
   }
-  b.ball(0.092, 0, 0.62, -0.17, {c: '#fffaf0', detail: 1, s: [1, 1.12, 0.7]})
-  b.ball(0.05, 0, 0.617, -0.226, {c: INK, detail: 1, s: [1, 1.25, 0.5]})
-  b.ball(0.018, -0.018, 0.645, -0.252, {c: '#ffffff', detail: 0})
-  b.ball(0.035, 0, 0.49, -0.2, {c: INK, detail: 0, s: [1, 0.8, 0.5]})
+  for (const s of [-1, 1]) b.ball(0.032, s * 0.155, 0.515, -0.13, {c: '#ff6f9a', detail: 0, s: [1.2, 0.72, 0.5]})
+  b.ball(0.032, 0, 0.50, -0.196, {c: INK, detail: 0, s: [1.1, 0.85, 0.45]})
+
+  // Alien swept striped crest-ribbons growing from temples and flowing back & down (NOT rabbit ears!)
+  for (const s of [-1, 1]) {
+    const pts = [
+      [s * 0.14, 0.69, 0.02],
+      [s * 0.24, 0.71, 0.13],
+      [s * 0.26, 0.56, 0.23],
+      [s * 0.22, 0.39, 0.25],
+    ]
+    b.bar(pts, t => 0.032 + 0.026 * sin(t * PI), {c: [R_HI, V_MD], n: 5, seg: 4})
+    b.ball(0.044, ...pts.at(-1), {c: GOLD, detail: 0})
+  }
 }
-const arm = (s, c, hand) => b => {
+
+const arm = (s, c, hand, len = 0.21) => b => {
+  const long = len > 0.26
+  b.ball(long ? 0.045 : 0.048, -s * 0.015, 0, 0, {c: c[1], detail: 0})
   b.bar(
-    [[0, 0, 0], [s * 0.05, -0.09, -0.01], [s * 0.045, -0.19, -0.03]],
-    t => 0.042 - 0.008 * t,
-    {c, n: 6, seg: 4},
+    [[-s * 0.015, 0, 0], [s * (long ? 0.07 : 0.05), -len * 0.48, long ? -0.04 : -0.015], [s * 0.045, -len, long ? -0.075 : -0.035]],
+    t => (long ? 0.040 - 0.009 * t : 0.048 - 0.008 * t),
+    {c, n: 5, seg: 4},
   )
-  b.ball(0.055, s * 0.045, -0.22, -0.035, {c: hand, detail: 1})
+  // Padded climbing/sliding hand with thumb bump
+  b.ball(long ? 0.062 : 0.056, s * 0.045, -len - 0.028, long ? -0.08 : -0.04, {c: hand, detail: 1, s: [1.05, 0.92, 1.15]})
+  b.ball(0.028, s * 0.01, -len - 0.012, long ? -0.11 : -0.065, {c: hand, detail: 0})
 }
 // ---- the ways. [second, x, height, z, how to get here]
 const A = [
@@ -223,11 +329,11 @@ function pose(W, u, face, sit) {
 }
 
 export function climbers() {
-  const make = (name, body, c, hand, W, face, sit, start, size) => {
+  const make = (name, body, c, hand, W, face, sit, start, size, armLen = 0.21) => {
     const g = mover('Tumble Grove · ' + name, 'shell0', 0, 0, 0, 0, body)
     g.rotation.order = 'YXZ'
     const arms = [-1, 1].map(s => {
-      const o = mover('Tumble Grove · ' + name + ' arm', 'shell0', 0, 0, 0, 0, arm(s, c, hand))
+      const o = mover('Tumble Grove · ' + name + ' arm', 'shell0', 0, 0, 0, 0, arm(s, c, hand, armLen))
       o.position.set(s * 0.205, SH, 0.03)
       g.add(o)
       return o
@@ -242,8 +348,8 @@ export function climbers() {
     }
   }
   const go = [
-    make('small climber Bop', bop, ['#138a86', '#4fd0b8'], '#ff9a4a', A, -0.65, 0.35, 10.2, 1),
-    make('small climber Lully', lully, ['#8a48c8', '#d078d0'], '#ffd24a', B, -0.65, 2.3, 19.6, 1),
+    make('small climber Bop', bop, ['#138a86', '#4fd0b8'], '#ff9a4a', A, -0.65, 0.35, 10.2, 1, 0.20),
+    make('small climber Lully', lully, ['#8a48c8', '#d078d0'], '#ffd24a', B, -0.65, 2.3, 19.6, 1, 0.34),
   ]
   const step = t => go.forEach(f => f(t))
   step(0)
