@@ -29,7 +29,7 @@ export function shard(root, mid, len, r, seed, sides = 6) {
       for (let i = 0; i < sides; i++) {
         const R = r * scale * k[i],
           cut = chip.includes(i) ? 0.82 : 1
-        for (const d of [-0.075, 0.075]) {
+        for (const d of [-0.009 / R, 0.009 / R]) { // a cut 1.8 cm wide along every long edge
           const a = turn + (i / sides) * TAU + d
           pts.push([R * cut * Math.cos(a), y - (1 - cut) * tip * 1.6, R * cut * Math.sin(a)])
         }
@@ -39,12 +39,6 @@ export function shard(root, mid, len, r, seed, sides = 6) {
   ringAt(0, 0.62, [])
   ringAt(Math.max(total * 0.3, reach - len * 0.2), 1, [])
   ringAt(total - tip, 0.9, [c1, (c1 + 3) % sides])
-  // broken planes: a low point on every side splits the face into a few cuts
-  for (let i = 0; i < sides; i++) {
-    const a = turn + ((i + 0.3 + 0.4 * rnd()) / sides) * TAU,
-      R = r * 0.94 * Math.cos(Math.PI / sides) * ((k[i] + k[(i + 1) % sides]) / 2) * (1.03 + 0.05 * rnd())
-    pts.push([R * Math.cos(a), total * (0.25 + 0.55 * rnd()), R * Math.sin(a)])
-  }
   const lean = (rnd() - 0.5) * r * 0.5
   for (const s of [-1, 1]) pts.push([lean + s * r * 0.28 * Math.cos(turn), total - (s > 0 ? tip * 0.12 : 0), lean + s * r * 0.28 * Math.sin(turn)])
   return aim(hull(pts), root, dir.toArray())
@@ -64,18 +58,20 @@ export function rock(at, rx, ry, rz, seed, n = 14) {
   )
 }
 
-/** A star of five points in the xy plane, ridged front and back with a cut rim. R across the points, deep at the middle. */
-export function star(R, deep, rim = deep * 0.34) {
-  const out = Array.from({length: 10}, (_, i) => {
-      const a = Math.PI / 2 + (i / 10) * TAU,
-        k = i % 2 ? R * 0.5 : R
-      return [k * Math.cos(a), k * Math.sin(a)]
-    }),
-    pos = [],
+/** A plump star of five points in the xy plane, tips cut to 2 cm, ridged front and back. R across the points, deep at the middle. */
+export function star(R, deep, rim = deep * 0.4) {
+  const out = []
+  for (let i = 0; i < 5; i++) {
+    const a = Math.PI / 2 + (i / 5) * TAU,
+      [c, n] = [Math.cos(a), Math.sin(a)],
+      half = 0.01
+    out.push([R * c + half * n, R * n - half * c], [R * c - half * n, R * n + half * c], [R * 0.6 * Math.cos(a + TAU / 10), R * 0.6 * Math.sin(a + TAU / 10)])
+  }
+  const pos = [],
     mid = [0, 0, deep],
     back = [0, 0, -deep]
-  for (let i = 0; i < 10; i++) {
-    const [p, q] = [out[i], out[(i + 1) % 10]],
+  for (let i = 0; i < out.length; i++) {
+    const [p, q] = [out[i], out[(i + 1) % out.length]],
       pf = [...p, rim],
       qf = [...q, rim],
       pb = [...p, -rim],
@@ -85,9 +81,9 @@ export function star(R, deep, rim = deep * 0.34) {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
 }
 
-/** A thick leaf folded along the middle, with a notch at the tip. Grows along +y from 0, face to +z. */
+/** A thick leaf folded along the middle, with a pointed tip. Grows along +y from 0, face to +z. */
 export function frond(long, wide, thick = 0.012, fold = 0.35, bend = 0.25) {
-  const rows = [[0, 0.05], [0.16, 0.66], [0.38, 1], [0.64, 0.88], [0.86, 0.6], [1.04, 0.3]],
+  const rows = [[0, 0.05], [0.16, 0.66], [0.38, 1], [0.62, 0.86], [0.84, 0.5], [1.04, 0]],
     pos = [],
     uv = [],
     at = (i, s, side) => {
@@ -108,10 +104,10 @@ export function frond(long, wide, thick = 0.012, fold = 0.35, bend = 0.25) {
 /** A faceted drop hanging from 0 downward: short crown, long point. */
 export const drop = (r, long, n = 6) => turned([[0, -long], [r * 0.55, -long * 0.72], [r, -long * 0.34], [r * 0.78, -long * 0.12], [r * 0.3, 0], [0, 0]], n)
 
-/** The triangles of a shape in two heaps: 0 the plain faces, 1 the narrow cuts and the faces turned to the light below. */
-export function split(g, light = V(-0.1, -0.55, 0.8).normalize()) {
+/** The triangles of a shape in three heaps: 0 faces turned from the light, 1 faces turned to it, 2 the narrow cuts. */
+export function split(g, light = V(-0.55, -0.45, 0.7).normalize()) {
   const P = g.attributes.position.array,
-    out = [[], []],
+    out = [[], [], []],
     a = V(0, 0, 0),
     b = V(0, 0, 0),
     c = V(0, 0, 0)
@@ -122,7 +118,7 @@ export function split(g, light = V(-0.1, -0.55, 0.8).normalize()) {
     const n = b.clone().sub(a).cross(c.clone().sub(a)),
       longest = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)),
       thin = n.length() / (longest || 1)
-    out[thin < 0.045 || n.normalize().dot(light) > 0.8 ? 1 : 0].push(...P.slice(i, i + 9))
+    out[thin < 0.027 ? 2 : n.normalize().dot(light) > 0.45 ? 1 : 0].push(...P.slice(i, i + 9))
   }
   return out.map((list, i) => [i, list]).filter(([, list]) => list.length).map(([i, list]) => [i, new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(list, 3))])
 }
