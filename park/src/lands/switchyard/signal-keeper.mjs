@@ -193,80 +193,187 @@ function typeCabinet(b) {
   })
 }
 // ---------- Game Night: the big piece. It has waited long enough and leans in to throw.
-const PIECE = (() => {
-  const h = [
-      [0.27, 0],
-      [0.68, 0],
-      [0.72, 0.12],
-      [0.52, 1.35],
-      [0.55, 1.62],
-      [1.02, 1.78],
-      [1.14, 2.0],
-      [1.1, 2.26],
-      [0.92, 2.42],
-      [0.5, 2.6],
-      [0.36, 2.76],
-    ],
-    head = Array.from({length: 9}, (_, i) => {
-      const t = -1.02 + (i * (PI / 2 + 1.02)) / 8
-      return [0.52 * cos(t), 3.24 + 0.52 * sin(t)]
-    })
-  const r = [...h, ...head]
-  return [
-    [0, 0.72],
-    ...r,
-    ...r.slice(0, -1).reverse()
-      .map(([x, y]) => [-x, y]),
-  ]
-})()
-
 function piece(b) {
   b.at(2.62, 0.08, 78.75, -1.2, () => {
     const A = 0.15,
       K = 1.09,
       P = (x, y, d) => [x * K, y * K * cos(A) - d * sin(A), -(y * K * sin(A) + d * cos(A))],
-      W = '#a2d236',
-      EDGE = '#24501e'
-    b.slab(
-      PIECE.map(([x, y]) => [x * K, y * K]),
-      0.5,
-      0,
-      0,
-      0,
-      {c: [mix(W, '#5a1a4a', 0.3), W], rx: A, bevel: 0.03},
-    )
-    const inner = PIECE.map(([x, y]) => {
-      const cy = y < 2.7 ? 1.62 : 3.24,
-        cx = 0
-      return [(cx + (x - cx) * 0.88) * K, (cy + (y - cy) * (y < 2.7 ? 0.95 : 0.86)) * K]
-    })
-    b.slab(inner, 0.6, 0, 0, 0, {c: ['#a4d832', '#e6ff7a'], rx: A})
-    for (const s of [-1, 1]) b.chamfer(0.5, 0.1, 0.62, s * 0.52, 0.04, 0, {c: [W, '#c9f04a'], r: 0.03})
-    // two eyes on the table, one brow up
-    for (const s of [-1, 1]) {
-      b.ball(0.085, ...P(s * 0.17, 3.2, 0.33), {c: '#2a0f3d', detail: 1, s: [1, 1.35, 0.5]})
-      b.ball(0.026, ...P(s * 0.17 - 0.03, 3.25, 0.375), {c: CREAM, detail: 0})
-      b.bar([P(s * 0.17 - 0.1, 3.38 + (s > 0 ? 0.05 : 0), 0.33), P(s * 0.17 + 0.1, 3.38 + (s > 0 ? 0.09 : -0.02), 0.33)], 0.022, {
-        c: EDGE,
-        n: 4,
-      })
+      WOOD_LT = '#dcf866',
+      WOOD_FR = '#b8e63e',
+      WOOD_MD = '#8ec22a',
+      WOOD_SD = '#62901f',
+      WOOD_DK = '#3f6418',
+      WOOD_FT = '#2c4814',
+      RIM_C = '#76ac28',
+      FELT = '#3e1638',
+      FELT_HI = '#5e2250',
+      EDGE = '#1d3c14',
+      EYE_DK = '#210c34',
+      SCORE_C = '#4c741a',
+      cl01 = v => Math.min(1, Math.max(0, v))
+
+    // Helper: loft closed rings with outward winding (prop-kit mirrors z -> -z, so reverse ring order for outward normals)
+    const loft = (rings, colorFn, capBot = null, capTop = null) => {
+      const n = rings[0].length
+      for (let r = 0; r < rings.length - 1; r++) {
+        const A0 = rings[r],
+          B0 = rings[r + 1]
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n,
+            c = colorFn(r, i, n)
+          b.tri(A0[i], B0[j], A0[j], {c})
+          b.tri(A0[i], B0[i], B0[j], {c})
+        }
+      }
+      if (capBot) {
+        const R0 = rings[0],
+          mid = R0.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map(v => v / n)
+        for (let i = 0; i < n; i++) b.tri(mid, R0[i], R0[(i + 1) % n], {c: capBot})
+      }
+      if (capTop) {
+        const R1 = rings.at(-1),
+          mid = R1.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map(v => v / n)
+        for (let i = 0; i < n; i++) b.tri(mid, R1[(i + 1) % n], R1[i], {c: capTop})
+      }
     }
-    b.ball(0.07, ...P(0, 3.47, 0.33), {c: '#2a0f3d', detail: 1, s: [1.3, 1, 0.5]})
-    b.ball(0.022, ...P(-0.03, 3.5, 0.37), {c: CREAM, detail: 0}) // and a third, for the rules
-    b.bar([P(-0.13, 2.99, 0.32), P(0, 2.95, 0.33), P(0.14, 3.01, 0.32)], 0.018, {c: EDGE, n: 4})
-    // the throwing arm, and a die on the flat of the hand
-    const [sx, sy, sz] = P(-0.72, 2.12, 0.2)
-    b.bar(
-      [[sx, sy, sz], [sx + 0.04, sy + 0.02, sz - 0.32], [sx + 0.1, sy + 0.16, sz - 0.6]],
-      t => 0.24 - 0.07 * t,
-      {c: ['#8cc428', '#d2f552'], n: 8, seg: 8},
-    )
-    b.cyl(0.24, 0.09, sx + 0.11, sy + 0.26, sz - 0.66, {c: '#d2f552', n: 10})
-    b.at(sx + 0.11, sy + 0.54, sz - 0.66, 0.5, () => {
-      b.chamfer(0.44, 0.44, 0.44, 0, 0, 0, {c: ['#c8c0f0', '#ffffff'], r: 0.05})
+
+    // Ring helper around (cx, y, cz) with turned-wood side bevel ridge at cos(a) = +-1
+    const woodRing = (cx, y, cz, rx, rz, n = 12, rim = 0.03) =>
+      Array.from({length: n}, (_, i) => {
+        const a = (i * tau) / n,
+          ca = cos(a),
+          sa = sin(a),
+          ridge = rim * Math.pow(Math.abs(ca), 6)
+        return P(cx + (rx + ridge) * ca, y, cz + rz * sa)
+      })
+
+    // Shade wooden facets: worn lighter chartreuse front (sa > 0), olive side rim (|ca| > 0.85), deeper stained foot & back
+    const woodCol = (yNorm, i, n, groove = false) => {
+      if (groove) return WOOD_DK
+      const a = ((i + 0.5) * tau) / n,
+        front = sin(a),
+        side = Math.abs(cos(a))
+      if (yNorm < 0.14) return front > 0.2 ? WOOD_DK : WOOD_FT
+      if (side > 0.84) return mix(WOOD_DK, RIM_C, cl01(0.15 + yNorm * 0.95))
+      if (front > 0.32) return mix(WOOD_MD, WOOD_LT, cl01(0.28 + yNorm * 0.72))
+      if (front > -0.25) return mix(WOOD_SD, WOOD_FR, cl01(0.18 + yNorm * 0.65))
+      return mix(WOOD_DK, WOOD_MD, cl01(0.2 + yNorm * 0.65))
+    }
+
+    // 1. Two sturdy turned wooden legs + plum felt soles resting flat on floor
+    for (const s of [-1, 1]) {
+      const legSpec = [
+        [0.08, 0.48, 0.02, 0.25, 0.27],
+        [0.44, 0.44, 0.0, 0.22, 0.23],
+        [0.86, 0.38, 0.0, 0.24, 0.24],
+        [1.14, 0.33, 0.0, 0.28, 0.26],
+      ]
+      const legRings = legSpec.map(([y, cx, cz, rx, rz]) => woodRing(s * cx, y, cz, rx, rz, 8, 0.02))
+      loft(legRings, (r, i, n) => woodCol(legSpec[r][0] / 3.2, i, n), FELT, WOOD_SD)
+      // Plum felt sole pad + dark turned wooden foot rim resting squarely on y=0
+      b.cyl(0.29 * K, 0.065, s * 0.49 * K, 0.032, 0, {c: [FELT, FELT_HI], n: 8, s: [1.02, 1, 1.12]})
+      b.cyl(0.275 * K, 0.08, s * 0.49 * K, 0.095, -0.01, {c: [WOOD_FT, WOOD_DK], n: 8, s: [1.0, 1, 1.08]})
+    }
+
+    // 2. Full round sculpted torso: pelvis -> turned waist groove -> broad rounded shoulders -> turned neck collar
+    const torsoSpec = [
+      [0.86, 0.56, 0.29, 0.01, false],
+      [1.08, 0.61, 0.32, 0.02, false],
+      [1.40, 0.52, 0.29, 0.035, true], // turned-wood waist groove
+      [1.52, 0.55, 0.31, 0.035, false],
+      [1.86, 0.88, 0.36, 0.05, false],
+      [2.12, 1.00, 0.39, 0.055, false],
+      [2.36, 0.90, 0.36, 0.045, false],
+      [2.56, 0.58, 0.32, 0.03, true], // turned-wood neck collar groove
+      [2.68, 0.38, 0.28, 0.02, false],
+      [2.80, 0.34, 0.26, 0.01, false],
+    ]
+    const torsoRings = torsoSpec.map(([y, rx, rz, rim]) => woodRing(0, y, 0, rx, rz, 12, rim))
+    loft(torsoRings, (r, i, n) => woodCol(torsoSpec[r][0] / 3.4, i, n, torsoSpec[r][4]), WOOD_DK, WOOD_MD)
+
+    // 3. Full round turned-wood pawn head (ellipsoidal lathe along leaning spine + turned finial crown)
+    const headSpec = [
+      [2.76, 0.33, 0.28],
+      [2.92, 0.46, 0.39],
+      [3.12, 0.54, 0.45],
+      [3.32, 0.55, 0.46],
+      [3.52, 0.47, 0.40],
+      [3.68, 0.31, 0.27],
+      [3.76, 0.10, 0.10],
+    ]
+    const headRings = headSpec.map(([y, rx, rz]) => woodRing(0, y, 0.01, rx, rz, 12, 0.025))
+    loft(headRings, (r, i, n) => woodCol(0.68 + r * 0.05, i, n), WOOD_SD, WOOD_LT)
+    b.ball(0.105, ...P(0, 3.77, 0.01), {c: [WOOD_FR, WOOD_LT], detail: 0, s: [1.3, 0.55, 1.1]})
+
+    // 4. Expressive face: three large recessed eyes with glints, cocked brow, carved crooked smile
+    const eyeAt = (ex, ey, er, tilt = 0) => {
+      const dSurf = 0.46 * Math.sqrt(Math.max(0.1, 1 - (ex / 0.55) ** 2 - ((ey - 3.24) / 0.52) ** 2))
+      b.ball(er * 1.32, ...P(ex, ey, dSurf - 0.01), {c: EDGE, n: 8, s: [1.05, 1.18, 0.42], rz: tilt})
+      b.ball(er, ...P(ex, ey, dSurf + 0.02), {c: EYE_DK, n: 8, s: [1.0, 1.22, 0.45], rz: tilt})
+      b.ball(er * 0.34, ...P(ex - er * 0.28, ey + er * 0.32, dSurf + 0.062), {c: CREAM, detail: 0})
+    }
+    eyeAt(-0.20, 3.21, 0.108, 0.06)
+    eyeAt(0.20, 3.21, 0.108, -0.06)
+    eyeAt(0, 3.48, 0.09, 0) // third eye, for the rules
+
+    // Raised playful right brow, steady left brow
+    b.bar([P(-0.33, 3.38, 0.39), P(-0.20, 3.40, 0.44), P(-0.08, 3.37, 0.45)], 0.032, {c: EDGE, n: 4, seg: 3})
+    b.bar([P(0.08, 3.41, 0.44), P(0.21, 3.48, 0.43), P(0.34, 3.45, 0.37)], 0.032, {c: EDGE, n: 4, seg: 3})
+
+    // Carved crooked smile with dark recessed mouth & upturned corner dimple
+    b.bar([P(-0.19, 3.00, 0.39), P(-0.06, 2.94, 0.43), P(0.08, 2.96, 0.43), P(0.22, 3.04, 0.38)], 0.03, {c: EYE_DK, n: 4, seg: 5})
+    b.bar([P(0.20, 3.07, 0.37), P(0.26, 3.01, 0.35)], 0.018, {c: EDGE, n: 4})
+
+    // 5. Back storytelling: maker's felt medallion with gold star, plus carved tally/score marks in the wood
+    const starPts = star(0.22, 0.46, 5)
+    b.at(...P(0, 2.12, -0.395), PI, () => {
+      b.cyl(0.32, 0.035, 0, 0, 0, {c: [FELT, FELT_HI], n: 10, rx: PI / 2 - A})
+      b.slab(starPts, 0.03, 0, 0, -0.025, {c: GOLD, rx: -A})
+    })
+    // Old score marks (two five-tally groups) carved into the lower back wood
+    for (const [gx, gy] of [[-0.22, 1.48], [0.18, 1.38]]) {
+      for (let i = 0; i < 4; i++) {
+        const ox = gx + (i - 1.5) * 0.062
+        b.bar([P(ox, gy - 0.11, -0.315), P(ox, gy + 0.11, -0.315)], 0.014, {c: EDGE, n: 4, smooth: false})
+      }
+      b.bar([P(gx - 0.14, gy - 0.09, -0.322), P(gx + 0.14, gy + 0.09, -0.322)], 0.015, {c: SCORE_C, n: 4, smooth: false})
+    }
+
+    // 6. Real throwing arm (-x): shoulder joint -> bent elbow -> forearm -> flat open hand holding the die
+    const shL = P(-0.88, 2.20, 0.06),
+      elL = P(-1.02, 1.94, 0.38),
+      wrL = P(-0.74, 2.08, 0.88)
+    b.ball(0.24, ...shL, {c: [WOOD_SD, WOOD_FR], detail: 1})
+    b.bar([shL, elL, wrL], t => 0.21 - 0.055 * t, {c: [WOOD_MD, WOOD_LT], n: 7, seg: 5})
+    b.ball(0.185, ...elL, {c: [WOOD_SD, WOOD_MD], detail: 0})
+    const palmX = wrL[0] + 0.08,
+      palmY = wrL[1] + 0.10,
+      palmZ = wrL[2] - 0.14
+    b.cyl(0.25, 0.09, palmX, palmY, palmZ, {c: [WOOD_FR, WOOD_LT], n: 8})
+    for (const [fx, fz, ang] of [[-0.17, -0.15, -0.4], [0, -0.22, 0], [0.17, -0.15, 0.4]])
+      b.box(0.085, 0.075, 0.15, palmX + fx, palmY + 0.02, palmZ + fz, {c: WOOD_LT, ry: ang, rx: -0.2})
+    b.box(0.095, 0.075, 0.13, palmX + 0.23, palmY + 0.03, palmZ + 0.04, {c: WOOD_FR, ry: -0.9})
+    // The big die resting on the flat palm
+    b.at(palmX, palmY + 0.27, palmZ, 0.5, () => {
+      b.chamfer(0.44, 0.44, 0.44, 0, 0, 0, {c: ['#cfc6f2', '#ffffff'], r: 0.05})
       for (const [u, v] of [[-0.11, -0.11], [0.11, 0.11], [0, 0], [-0.11, 0.11], [0.11, -0.11]])
-        for (const s of [-1, 1]) b.cyl(0.036, 0.01, u, v, s * 0.223, {c: '#c2277a', n: 8, rx: PI / 2})
-      for (const s of [-1, 1]) for (const u of [-0.1, 0.1]) b.cyl(0.036, 0.01, s * 0.223, u, u, {c: '#c2277a', n: 8, rz: PI / 2})
+        for (const s of [-1, 1]) b.cyl(0.036, 0.012, u, v, s * 0.223, {c: '#c2277a', n: 5, rx: PI / 2})
+      for (const s of [-1, 1]) for (const u of [-0.1, 0.1]) b.cyl(0.036, 0.012, s * 0.223, u, u, {c: '#c2277a', n: 5, rz: PI / 2})
+    })
+
+    // 7. Real second arm (+x): bent gracefully down to rest its flat wooden hand on the hex table rim
+    const shR = P(0.88, 2.20, 0.06),
+      elR = [1.06, 1.72, -0.90],
+      wrR = [0.22, 0.94, -1.49],
+      handR = [0.14, 0.90, -1.55]
+    b.ball(0.24, ...shR, {c: [WOOD_SD, WOOD_FR], detail: 1})
+    b.bar([shR, elR, wrR], t => 0.21 - 0.06 * t, {c: [WOOD_SD, WOOD_FR], n: 7, seg: 5})
+    b.ball(0.18, ...elR, {c: [WOOD_SD, WOOD_MD], detail: 0})
+    b.ball(0.135, ...wrR, {c: [WOOD_FR, WOOD_LT], detail: 0})
+    b.at(handR[0], handR[1], handR[2], 0.55, () => {
+      b.chamfer(0.30, 0.09, 0.28, 0, 0, 0, {c: [WOOD_FR, WOOD_LT], r: 0.025})
+      for (const fx of [-0.095, 0, 0.095]) b.box(0.075, 0.07, 0.14, fx, -0.01, -0.17, {c: WOOD_LT, rx: 0.2})
+      b.box(0.085, 0.07, 0.13, -0.18, 0, -0.04, {c: WOOD_FR, ry: 0.6})
     })
   })
 }
@@ -472,48 +579,265 @@ function plate(b) {
 
 function keeper(b) {
   b.at(12.7, -DROP, 67, -0.38, () => {
-    b.box(3.0, 0.14, 0.3, 0, 5.1 + DROP, 0, {c: [STEEL2, STEEL]})
-    for (const s of [-1, 1])
-      b.bar([[s * 0.42, 5.05 + DROP, 0], [s * 0.42, 4.3, 0]], 0.05, {c: [STEEL2, STEEL], n: 6})
-    b.chamfer(1.25, 1.45, 0.66, 0, 3.62, 0, {c: [shaded(NAVY, 0.3), '#4a4fae'], r: 0.1, top: [1.25, 1]})
-    b.box(0.12, 1.3, 0.7, 0, 3.62, 0, {c: GOLD})
-    // head: two lamps under a flat cap
-    b.chamfer(1.12, 0.5, 0.56, 0, 4.56, 0, {c: [NAVY, '#3a3f92'], r: 0.08})
-    b.cyl(0.6, 0.09, 0, 4.85, 0, {c: [RED2, RED], n: 14, s: [1, 1, 0.72]})
-    b.cyl(0.44, 0.17, 0, 4.96, 0, {c: RED, n: 14, s: [1, 1, 0.75]})
-    for (const f of [-1, 1]) {
-      for (const [s, c] of [[-1, '#ff4a3a'], [1, '#8dff5a']]) {
-        b.cyl(0.215, 0.06, s * f * 0.27, 4.56, f * 0.3, {c: '#0e1030', n: 14, rx: PI / 2})
-        b.cyl(0.155, 0.05, s * f * 0.27, 4.55, f * 0.33, {c, n: 12, rx: PI / 2, glow: true})
-        b.bar(
-          [[s * f * 0.27 - 0.21, 4.6, f * 0.33], [s * f * 0.27, 4.79, f * 0.36], [s * f * 0.27 + 0.21, 4.6, f * 0.33]],
-          0.03,
-          {c: GOLD, n: 4, seg: 6},
-        )
-      }
-      // two arms, striped, one laid over the other
-      for (const s of [-1, 1]) {
-        const p = [s * 1.02, 4.16],
-          q = [-s * 1.38, 2.98],
-          z = f * (s * f > 0 ? 0.46 : 0.62),
-          dx = q[0] - p[0],
-          dy = q[1] - p[1],
-          L = Math.hypot(dx, dy),
-          a = Math.atan2(dy, dx),
-          N = 7
-        b.cyl(0.31, 0.16, p[0], p[1], z, {c: ['#20263a', STEEL2], n: 14, rx: PI / 2})
-        b.cyl(0.13, 0.2, p[0], p[1], z, {c: GOLD, n: 8, rx: PI / 2})
-        for (let i = 0; i < N; i++) {
-          const t = (i + 0.5) / N
-          b.box(L / N + 0.002, 0.36 + 0.05 * t, 0.1, p[0] + dx * t, p[1] + dy * t, z, {c: i % 2 ? '#8e1f26' : '#141736', rz: a})
+    const COAT_DK = '#101432',
+      COAT_MD = '#1c2254',
+      COAT_HI = '#2d377a',
+      LAPEL = '#151942',
+      CAP_DK = '#6e1620',
+      CAP_MD = '#b82824',
+      CAP_HI = '#de3c30',
+      VISOR_DK = '#0d1024',
+      IRON = '#22283d',
+      IRON_LT = '#3c4560',
+      STRIPE_R = '#941c24',
+      STRIPE_N = '#141736',
+      GLOVE_DK = '#141730',
+      GLOVE_HI = '#2c3352'
+
+    // Helper: loft closed octangular/rounded-rect rings symmetrically for two-sided railway sculpture
+    const coatRing = (y, rx, rz, bevel = 0.28) => {
+      const bx = rx * (1 - bevel),
+        bz = rz * (1 - bevel)
+      return [
+        [bx, y, rz],
+        [rx, y, bz],
+        [rx, y, -bz],
+        [bx, y, -rz],
+        [-bx, y, -rz],
+        [-rx, y, -bz],
+        [-rx, y, bz],
+        [-bx, y, rz],
+      ]
+    }
+    const loftCoat = (rings, colFn, capBot, capTop) => {
+      const n = rings[0].length
+      for (let r = 0; r < rings.length - 1; r++) {
+        const A0 = rings[r],
+          B0 = rings[r + 1]
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n,
+            c = colFn(r, i)
+          b.tri(A0[i], A0[j], B0[j], {c})
+          b.tri(A0[i], B0[j], B0[i], {c})
         }
-        b.slab([[-0.1, -0.21], [0.2, -0.21], [0.06, 0], [0.2, 0.21], [-0.1, 0.21]], 0.1, q[0], q[1], z, {c: '#141736', rz: a})
+      }
+      if (capBot) {
+        const R0 = rings[0],
+          y = R0[0][1]
+        for (let i = 0; i < n; i++) b.tri([0, y, 0], R0[(i + 1) % n], R0[i], {c: capBot})
+      }
+      if (capTop) {
+        const R1 = rings.at(-1),
+          y = R1[0][1]
+        for (let i = 0; i < n; i++) b.tri([0, y, 0], R1[i], R1[(i + 1) % n], {c: capTop})
       }
     }
-    // a lantern held over the engine
-    b.bar([[0, 3.0, 0], [0, 2.94, 0]], 0.03, {c: STEEL, n: 5})
-    b.lathe([[0.2, 0], [0.13, 0.13], [0.04, 0.17]], 0, 2.8, 0, {c: [RED2, RED], n: 10})
-    b.ball(0.09, 0, 2.8, 0, {c: '#ffe39a', glow: true, detail: 1})
+
+    // 1. Overhead roof truss mount & twin bolted suspension struts
+    b.chamfer(3.04, 0.14, 0.3, 0, 5.1 + DROP, 0, {c: [STEEL2, STEEL], r: 0.02})
+    for (const s of [-1, 1]) {
+      b.bar([[s * 0.44, 5.05 + DROP, 0], [s * 0.44, 4.35, 0]], 0.05, {c: [STEEL2, STEEL], n: 6})
+      b.chamfer(0.18, 0.12, 0.22, s * 0.44, 5.0 + DROP, 0, {c: IRON, r: 0.02})
+    }
+
+    // 2. Tailored double-breasted railway greatcoat: flared hem -> cinched waist -> broad structured shoulders
+    const coatSpec = [
+      [2.94, 0.72, 0.34, 0.22],
+      [3.24, 0.68, 0.35, 0.24],
+      [3.48, 0.60, 0.33, 0.26], // cinched waist
+      [3.66, 0.66, 0.36, 0.26],
+      [3.98, 0.78, 0.38, 0.24], // broad chest
+      [4.24, 0.86, 0.35, 0.24], // wide structured shoulders
+      [4.34, 0.64, 0.31, 0.28], // shoulder slope into collar
+    ]
+    const coatRings = coatSpec.map(([y, rx, rz, bv]) => coatRing(y, rx, rz, bv))
+    loftCoat(
+      coatRings,
+      (r, i) => {
+        const side = i === 1 || i === 5
+        if (r === 0) return side ? COAT_DK : mix(COAT_DK, COAT_MD, 0.6)
+        if (r >= 4) return side ? COAT_MD : COAT_HI
+        return side ? COAT_DK : COAT_MD
+      },
+      COAT_DK,
+      COAT_HI,
+    )
+    // Waist belt with brass buckle on both fronts
+    loftCoat(
+      [coatRing(3.43, 0.635, 0.355, 0.26), coatRing(3.56, 0.645, 0.362, 0.26)],
+      () => VISOR_DK,
+      VISOR_DK,
+      VISOR_DK,
+    )
+    // High turned-up railway collar + gold-trimmed epaulettes on shoulders
+    loftCoat(
+      [coatRing(4.28, 0.50, 0.30, 0.30), coatRing(4.44, 0.56, 0.33, 0.28)],
+      (r, i) => (i === 0 || i === 4 ? LAPEL : COAT_HI),
+      COAT_DK,
+      COAT_MD,
+    )
+    for (const s of [-1, 1]) {
+      b.chamfer(0.32, 0.06, 0.34, s * 0.72, 4.30, 0, {c: [COAT_DK, COAT_HI], r: 0.02, rz: -s * 0.14})
+      b.box(0.28, 0.025, 0.36, s * 0.72, 4.335, 0, {c: GOLD, rz: -s * 0.14})
+    }
+
+    // 3. Sculpted iron-navy railway head (tapered cheeks & jaw, NOT a plain box)
+    const headRings = [
+      coatRing(4.36, 0.44, 0.27, 0.30),
+      coatRing(4.48, 0.54, 0.30, 0.28),
+      coatRing(4.68, 0.58, 0.31, 0.26),
+      coatRing(4.82, 0.52, 0.29, 0.28),
+    ]
+    loftCoat(headRings, (r, i) => (i === 1 || i === 5 ? COAT_DK : r >= 2 ? COAT_HI : COAT_MD), COAT_DK, COAT_MD)
+
+    // 4. Railway conductor's cap: navy hatband, gold braid, flared red crown, curved peaks & brass badges on both fronts
+    b.cyl(0.55, 0.09, 0, 4.86, 0, {c: [VISOR_DK, COAT_MD], n: 12, s: [1.04, 1, 0.62]})
+    b.cyl(0.56, 0.028, 0, 4.91, 0, {c: GOLD, n: 12, s: [1.04, 1, 0.62]})
+    b.lathe(
+      [[0.52, 4.90], [0.60, 5.04], [0.56, 5.10], [0.36, 5.14], [0.01, 5.15]],
+      0,
+      0,
+      0,
+      {c: [CAP_DK, CAP_HI], n: 12, s: [1.04, 1, 0.66]},
+    )
+
+    // Helper: tapered semaphore blade segment between 2D points A -> B with optional outer end caps
+    const bladeSeg = (ax, ay, bx, by, wA, wB, z, halfD, col, capA = false, capB = false) => {
+      const dx = bx - ax,
+        dy = by - ay,
+        L = Math.hypot(dx, dy) || 1,
+        nx = -dy / L,
+        ny = dx / L
+      const q = (x, y, w, dz) => [x + nx * w, y + ny * w, z + dz]
+      const a0 = q(ax, ay, -wA, -halfD),
+        a1 = q(ax, ay, wA, -halfD),
+        a2 = q(ax, ay, wA, halfD),
+        a3 = q(ax, ay, -wA, halfD)
+      const b0 = q(bx, by, -wB, -halfD),
+        b1 = q(bx, by, wB, -halfD),
+        b2 = q(bx, by, wB, halfD),
+        b3 = q(bx, by, -wB, halfD)
+      const F = [a0, a1, a2, a3],
+        G = [b0, b1, b2, b3]
+      for (let i = 0; i < 4; i++) {
+        const j = (i + 1) % 4
+        b.tri(F[i], F[j], G[j], {c: col})
+        b.tri(F[i], G[j], G[i], {c: col})
+      }
+      if (capA) {
+        b.tri(a0, a2, a1, {c: col})
+        b.tri(a0, a3, a2, {c: col})
+      }
+      if (capB) {
+        b.tri(b0, b1, b2, {c: col})
+        b.tri(b0, b2, b3, {c: col})
+      }
+    }
+
+    // 5. Two identical fronts (f = -1 south, f = +1 north)
+    for (const f of [-1, 1]) {
+      // Double-breasted lapels, center placket seam, belt buckle & two rows of brass buttons
+      b.box(0.05, 1.32, 0.04, 0, 3.60, f * 0.365, {c: VISOR_DK})
+      b.box(0.20, 0.14, 0.05, 0, 3.495, f * 0.375, {c: GOLD})
+      b.box(0.10, 0.07, 0.056, 0, 3.495, f * 0.382, {c: VISOR_DK})
+      for (const s of [-1, 1]) {
+        // Folded lapel wing
+        b.tri([0, 3.74, f * 0.372], [s * 0.38, 4.24, f * 0.365], [s * 0.16, 4.26, f * 0.368], {c: LAPEL})
+        b.tri([0, 3.74, f * 0.372], [s * 0.16, 4.26, f * 0.368], [s * 0.38, 4.24, f * 0.365], {c: LAPEL})
+        // Two rows of gleaming brass coat buttons (4 per side)
+        for (let k = 0; k < 4; k++) {
+          const by = 3.12 + k * 0.28 + (k >= 2 ? 0.14 : 0),
+            bx = s * (0.21 + (k >= 2 ? 0.05 : 0))
+          b.box(0.095, 0.095, 0.036, bx, by, f * 0.372, {c: GOLD, rz: PI / 4})
+        }
+      }
+
+      // Unified heavy overhanging iron brow visor across BOTH lamps so they read as expressive eyes
+      b.chamfer(1.06, 0.11, 0.20, 0, 4.74, f * 0.35, {c: [VISOR_DK, IRON], r: 0.025})
+      b.box(1.08, 0.026, 0.04, 0, 4.71, f * 0.445, {c: GOLD})
+
+      // Red and green signal eyes under the heavy brow (exact colors & order preserved)
+      for (const [s, c] of [[-1, '#ff4a3a'], [1, '#8dff5a']]) {
+        const ex = s * f * 0.265
+        b.cyl(0.215, 0.12, ex, 4.56, f * 0.32, {c: VISOR_DK, n: 10, rx: PI / 2})
+        b.ring(0.195, 0.025, ex, 4.56, f * 0.375, {c: GOLD, n: 10, m: 3})
+        b.cyl(0.162, 0.05, ex, 4.555, f * 0.365, {c, n: 10, rx: PI / 2, glow: true})
+        b.ball(0.042, ex - s * f * 0.045, 4.60, f * 0.395, {c: CREAM, detail: 0, glow: true})
+      }
+
+      // Sculpted chin guard / louvered railway mouth grille beneath the eyes
+      b.box(0.54, 0.11, 0.11, 0, 4.39, f * 0.31, {c: [VISOR_DK, IRON]})
+      for (const gy of [4.37, 4.415]) b.box(0.42, 0.018, 0.04, 0, gy, f * 0.365, {c: GOLD})
+
+      // Cap peak (projecting curved brim) & brass winged-star conductor badge
+      b.box(0.84, 0.05, 0.28, 0, 4.825, f * 0.38, {c: VISOR_DK, rx: f * 0.18})
+      b.cyl(0.105, 0.03, 0, 4.99, f * 0.37, {c: GOLD, n: 8, rx: PI / 2})
+      for (const s of [-1, 1]) b.box(0.13, 0.04, 0.022, s * 0.14, 4.99, f * 0.365, {c: GOLD, rz: s * 0.15})
+
+      // Jointed signal arms: round shoulder plates -> upper arm -> outer elbow joint -> tapered striped blade -> gloved hand
+      for (const s of [-1, 1]) {
+        const p = [s * 0.96, 4.18],
+          elbow = [s * 0.62, 3.74],
+          wrist = [-s * 1.12, 3.10],
+          z = f * (s * f > 0 ? 0.45 : 0.62)
+
+        // Multi-tiered round bolted shoulder plate
+        b.cyl(0.32, 0.14, p[0], p[1], z, {c: [VISOR_DK, IRON_LT], n: 10, rx: PI / 2})
+        b.cyl(0.25, 0.17, p[0], p[1], z, {c: [STEEL2, STEEL], n: 10, rx: PI / 2})
+        b.cyl(0.13, 0.21, p[0], p[1], z, {c: GOLD, n: 7, rx: PI / 2})
+
+        // Upper arm segment (shoulder -> elbow)
+        bladeSeg(p[0], p[1], elbow[0], elbow[1], 0.175, 0.16, z, 0.055, STRIPE_N, true, false)
+        // Round jointed elbow pivot housing
+        b.cyl(0.20, 0.15, elbow[0], elbow[1], z, {c: [VISOR_DK, IRON], n: 8, rx: PI / 2})
+        b.cyl(0.088, 0.185, elbow[0], elbow[1], z, {c: GOLD, n: 6, rx: PI / 2})
+
+        // Tapered striped semaphore blade (elbow -> wrist) in 6 clean alternating crimson/navy bands
+        const N = 6,
+          dx = wrist[0] - elbow[0],
+          dy = wrist[1] - elbow[1],
+          ang = Math.atan2(dy, dx)
+        for (let i = 0; i < N; i++) {
+          const t0 = i / N,
+            t1 = (i + 1) / N,
+            w0 = 0.15 + 0.068 * t0,
+            w1 = 0.15 + 0.068 * t1
+          bladeSeg(
+            elbow[0] + dx * t0,
+            elbow[1] + dy * t0,
+            elbow[0] + dx * t1,
+            elbow[1] + dy * t1,
+            w0,
+            w1,
+            z,
+            0.052,
+            i % 2 ? STRIPE_R : STRIPE_N,
+            false,
+            i === N - 1,
+          )
+        }
+        // Gloved end: gold-trimmed gauntlet cuff + broad railway signal-mitten hand with thumb
+        const L = Math.hypot(dx, dy),
+          ux = dx / L,
+          uy = dy / L,
+          px = -uy,
+          py = ux
+        b.box(0.11, 0.44, 0.14, wrist[0] + ux * 0.04, wrist[1] + uy * 0.04, z, {c: GOLD, rz: ang})
+        bladeSeg(wrist[0] + ux * 0.08, wrist[1] + uy * 0.08, wrist[0] + ux * 0.35, wrist[1] + uy * 0.35, 0.21, 0.16, z, 0.068, GLOVE_DK, true, false)
+        bladeSeg(wrist[0] + ux * 0.35, wrist[1] + uy * 0.35, wrist[0] + ux * 0.46, wrist[1] + uy * 0.46, 0.16, 0.09, z, 0.055, GLOVE_HI, false, true)
+        const thDir = s > 0 ? -1 : 1
+        b.box(0.18, 0.10, 0.11, wrist[0] + ux * 0.22 + px * thDir * 0.21, wrist[1] + uy * 0.22 + py * thDir * 0.21, z, {
+          c: GLOVE_HI,
+          rz: ang + thDir * 0.55,
+        })
+      }
+    }
+
+    // 6. Hanging railway lantern over the engine
+    b.bar([[0, 3.0, 0], [0, 2.93, 0]], 0.032, {c: STEEL, n: 5})
+    b.lathe([[0.21, 0], [0.14, 0.13], [0.045, 0.17]], 0, 2.79, 0, {c: [CAP_DK, CAP_HI], n: 8})
+    b.ring(0.14, 0.018, 0, 2.77, 0, {c: GOLD, n: 8, m: 3, rx: PI / 2})
+    b.ball(0.095, 0, 2.79, 0, {c: '#ffe39a', glow: true, detail: 0})
   })
 }
 // ---------- The plants to remember. Leaves and fruit are the land's own idea.
