@@ -1,16 +1,16 @@
 // SNIFFLE: the doorway with a cold, the blue wall, the shelf of bath toys, the crates and the mat. Parts are in sniffle/.
-import {Set3, T, turned, ring, PI} from '../../../style/pbr/kit.mjs'
-import {door, doorPart} from './sniffle/door.mjs'
+import {Set3, T, turned, ring, ball, PI} from '../../../style/pbr/kit.mjs'
+import {D, door, doorPart} from './sniffle/door.mjs'
 import {lanterns} from './sniffle/lanterns.mjs'
 import {wall, shelf, crates, mat} from './sniffle/left.mjs'
 
 export const ready = true
 
-// The falling drops: across, height at t = 0, width. They hang 0.2 behind the front of the doorway.
-const DROPS = [[-0.25, 1.77, 0.05], [-0.08, 1.74, 0.05], [0.17, 1.57, 0.04], [0.31, 1.3, 0.045], [-0.22, 1.08, 0.035], [0.14, 0.85, 0.04], [-0.04, 0.4, 0.03]]
-const WET = {a: '#6fd0ff', b: '#1c6fd0', c: '#eaffff', k: [0.62], rough: 0.04, smooth: 70}
-// a drop: a round belly drawn up to a point. Its middle is at the belly, height 1 wide 1 at size 1.
-const DROP = () => turned([[0, -0.55], [0.3, -0.48], [0.48, -0.25], [0.5, 0], [0.4, 0.28], [0.22, 0.62], [0.09, 0.95], [0.025, 1.4], [0, 1.6]], 9)
+// The falling drops: across, height at t = 0, width. They hang 0.2 behind the front of the doorway, the three large ones close under the arch.
+const DROPS = [[-0.29, 1.85, 0.13], [-0.08, 1.8, 0.13], [0.27, 1.55, 0.13], [0.1, 1.28, 0.085], [-0.24, 1.08, 0.075], [0.22, 0.82, 0.075], [-0.04, 0.45, 0.06]]
+const WET = {a: '#2f8fe0', b: '#0c3f9a', c: '#ffffff', smooth: 70}
+// a drop: a round belly drawn up to a slim point, 2.6 times as high as wide. Its middle is at the belly, width 1 at size 1.
+const DROP = () => turned([[0, -0.55], [0.3, -0.48], [0.48, -0.25], [0.5, 0], [0.4, 0.32], [0.23, 0.7], [0.11, 1.15], [0.04, 1.65], [0, 2.05]], 10)
 const CYCLE = 6,
   LOW = 0.3,
   SPAN = 1.65
@@ -26,10 +26,16 @@ export function build() {
   // all drops in one mesh; the last one is the drop on the nose
   doorPart(s, 'drops')
   const shape = DROP(),
-    all = [...DROPS.map(([x, y, w]) => ({x, y, z: -0.2, w: w * 3})), {x: 0, y: 2.0, z: 0.165, w: 0.125}]
-  for (const d of all) s.add('glass', shape, {at: [d.x, d.y, d.z], size: d.w, into: 'drops', ...WET})
+    all = [...DROPS.map(([x, y, w]) => ({x, y, z: -0.2, w})), {x: 0, y: 1.78, z: 0.232, w: 0.12}]
+  for (const d of all) s.add('eye', shape, {at: [d.x, d.y, d.z], size: d.w, into: 'drops', ...WET})
   doorPart(s, 'ripple', [0, 0.052, -0.05])
-  s.add('glass', ring(0.3, 0.008, {n: 28, m: 4}), {turn: [PI / 2, 0, 0], into: 'ripple', ...WET})
+  const film = {a: '#9fd8ff', b: '#4f9fd0', k: [0.3]}
+  s.add('glass', ring(0.3, 0.008, {n: 28, m: 4}), {turn: [PI / 2, 0, 0], into: 'ripple', ...film})
+  // the floor under the nose stays wet: a thin ring
+  s.add('glass', ring(0.27, 0.007, {n: 28, m: 4}), {matrix: D, at: [0, 0.047, -0.05], turn: [PI / 2, 0, 0], size: [1.25, 0.72, 1], ...film})
+  // specks of light in the niche, most of them low: spray from the drops
+  const rnd = i => ((Math.sin(i * 91.7) * 4375.85) % 1 + 1) % 1
+  for (let i = 0; i < 28; i++) s.add('lamp', ball(0.012 + 0.012 * rnd(i + 40), 0), {matrix: D, at: [-0.5 + rnd(i) * 1.0, i < 20 ? 0.06 + 0.45 * rnd(i + 9) ** 1.4 : 0.55 + 1.4 * rnd(i + 9), -0.82 - 0.02 * rnd(i + 3)], a: '#9fd0ff', b: '#4060c0', c: '#ffffff', k: [1.6]})
   const group = s.finish()
 
   const part = n => group.getObjectByName(n),
@@ -69,7 +75,7 @@ export function build() {
     } else {
       // the neck stays at the nose while the belly grows
       const k = 0.3 + 0.7 * swell
-      put(nose, all[nose].y + 1.6 * all[nose].w * (1 - k), k)
+      put(nose, all[nose].y + 2.05 * all[nose].w * (1 - k), k)
     }
     P.needsUpdate = true
     const run = (u - 4.62) / 0.9
