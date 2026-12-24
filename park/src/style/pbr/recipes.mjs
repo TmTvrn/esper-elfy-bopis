@@ -92,7 +92,7 @@ export const RECIPES = {
     a: '#7a35c8', b: '#2a0f63', c: '#ff9df0', k: [0.55, 1, 0, 0], rough: 0.12, wear: 0.35, coat: 1,
     high: 'return (n3(q*vec3(2.,2.,2.))-.5)*.004+smoothstep(.62,.66,n3(q*vec3(3.,18.,3.)))*.0008;',
     paint: `vec3 e=normalize(vP-cameraPosition);float deep=0.,k=1.;vec3 r=refract(e,n,.68);
-      for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.86,1.,plane)+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
+      for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.9,1.,plane)*step(.35,n3(s*5.))+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
       float face=pow(1.-abs(dot(e,n)),2.5);col=mix(uB,uA,clamp(.25+deep*.55+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
       float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.45),frost*.7);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
       glow=mix(uA,uC,clamp(deep*.7+face*.5,0.,1.))*(.05+deep*deep*.5+face*.35+frost*.25)*uK.x*(.5+.5*open);`,
@@ -124,6 +124,16 @@ export const RECIPES = {
     high: 'return (n3(q*110.)-.5)*.0006*uNear+(n3(q*15.)-.5)*.0014;',
     paint: `col=mix(mix(uA,uB,.22),uA,smoothstep(.2,.8,fbm(q*4.)));col=mix(col,uC,smoothstep(.5,1.,rim*.4+mid*.6)*.3);col*=.9+.2*fine;col=mix(col,uB*.7,(1.-open)*.5);
       float thin=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),2.5);col+=uC*thin*.18;col*=1.12;rough=uRough+.1*(fine-.5);`,
+  },
+  // Old damp wood or stone with moss growing up it: feet of tables and posts. uA moss, uB wet dark, uC what is under it.
+  // uK.x height in the room up to which it grows thick, uK.y how patchy (0 to 1).
+  moss: {
+    a: '#7f8f3a', b: '#27301d', c: '#8a6a48', k: [0.1, 0.6, 0, 0], rough: 0.85, wear: 0.4, coat: 0,
+    head: 'float grown(vec3 p){float up=(vP.y-.08)/max(uK.x,.01);return smoothstep(.42,.62,fbm(p*vec3(9.,13.,9.))*uK.y*1.1+(1.-uK.y)*.55+.62-up*.62+(n3(p*60.)-.5)*.18);}',
+    high: 'float g=grown(p);return g*(.004+(fbm(p*85.)-.4)*.007)+(1.-g)*(fbm(q*vec3(3.,30.,30.))-.5)*.002;',
+    paint: `float g=grown(p),tuft=fbm(p*85.),grain=fbm(q*vec3(3.,30.,30.));vec3 under=uC*(.55+.7*grain);under=mix(under,uB,smoothstep(.3,1.,nook*.6+(1.-open)*.6+(1.-smoothstep(0.,uK.x*1.4,vP.y-.08))*.4)*.7);
+      vec3 green=mix(uB,uA,smoothstep(.25,.7,tuft))*(.75+.5*big);green=mix(green,uA*vec3(1.35,1.25,.8),smoothstep(.62,.8,tuft)*.6);
+      col=mix(under,green,g);col=mix(col,under*1.3,rim*(1.-g)*.5);rough=mix(.45+.3*grain,.95,g);coat=(1.-g)*.35;`,
   },
   // A wet eye: clean, clear, with a window in it. Use one material for the white, the iris and the pupil, each with its own `a`.
   eye: {
@@ -164,6 +174,6 @@ export const RECIPES = {
   lamp: {
     a: '#ff9a2e', b: '#c96a1c', c: '#ffe3a0', k: [1.5, 0, 0, 0], rough: 0.3, wear: 0, coat: 0.4,
     high: 'return (n3(q*18.)-.5)*.0010;',
-    paint: `float hot=pow(abs(dot(normalize(cameraPosition-vP),n)),3.);col=uB*.4;glow=mix(uA*.8,uC*1.5,hot*.9)*(.5+1.5*hot)*uK.x*(.9+.2*mid)*(1.-.35*nook);`,
+    paint: `float hot=pow(abs(dot(normalize(cameraPosition-vP),n)),3.);col=uB*.4;glow=mix(uA,mix(uA,uC,.55)*1.5,hot)*(.85+.75*hot)*min(uK.x,2.2)*.8*(.9+.2*mid)*(1.-.35*nook);`,
   },
 }

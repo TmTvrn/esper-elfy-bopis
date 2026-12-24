@@ -5,17 +5,19 @@ export const LIGHT = {
   // what bounces around the room
   fill: {above: '#c4d6d6', below: '#a9a6b4', power: 3.6},
   // daylight and lamps of the way outside, from behind the guest
-  front: {from: [-0.3, 0.1, 1], color: '#ffe0bc', power: 6.5},
+  front: {from: [-0.3, 0.1, 1], color: '#ffe3c4', power: 5.2},
   lamps: [
     {at: [0.28, 2.87, -4.22], color: '#ffd9a0', power: 1.5, size: 0.06}, // bulb over the table
     {at: [-2.2, 0.33, -2.68], color: '#ffb050', power: 0.55, size: 0.07}, // round lamp of the stage, middle
     {at: [-2.89, 0.31, -2.68], color: '#ffb050', power: 0.4, size: 0.07}, // left
-    {at: [-1.62, 0.31, -2.95], color: '#ffb050', power: 0.4, size: 0.07}, // right
+    {at: [-1.62, 0.31, -2.79], color: '#ffb050', power: 0.4, size: 0.07}, // right
     {at: [-4.4, 1.75, -7.0], color: '#ffb050', power: 1.1, size: 0.08}, // lantern left of SNIFFLE
     {at: [-4.0, 1.75, -9.1], color: '#ffb050', power: 1.1, size: 0.08}, // lantern right of SNIFFLE
     {at: [-2.28, 2.44, -3.1], color: '#ffc061', power: 0.9, size: 0.12}, // star lamps, left branch
     {at: [2.82, 2.5, -3.4], color: '#ffc061', power: 0.9, size: 0.12}, // star lamps, right branch
-    {at: [5.2, 2.15, -6.9], color: '#ffc061', power: 1.4, size: 0.08}, // over the mirrors
+    {at: [5.89, 2.52, -7.05], color: '#ffc061', power: 0.75, size: 0.07}, // over the mirrors
+    {at: [6.87, 2.52, -7.05], color: '#ffc061', power: 0.75, size: 0.07}, // over the mirrors
+    {at: [7.9, 2.52, -7.05], color: '#ffc061', power: 0.75, size: 0.07}, // over the mirrors
     {at: [0.3, 2.2, -8.2], color: '#ffe0b0', power: 1.6, size: 0.3}, // soft light on the shelves
     {at: [-2.55, 0.86, -3.0], color: '#ffb45e', power: 0.35, size: 0.06}, // in the door of the red house
   ],

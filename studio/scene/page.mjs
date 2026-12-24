@@ -272,7 +272,8 @@ async function sheet() {
   const scores = parts.flatMap(p => p.scores).sort((p, q) => q[1] - p[1])
   let faces = 0,
     meshes = 0
-  lagoon.children.find(c => c.name === piece || piece === 'all')?.traverse(m => m.isMesh && (meshes++, (faces += ((m.geometry.index?.count || m.geometry.attributes.position.count) / 3) * (m.isInstancedMesh ? m.count : 1))))
+  const whole = piece === 'all' ? lagoon : lagoon.children.find(c => c.name === piece)
+  whole?.traverse(m => m.isMesh && (meshes++, (faces += ((m.geometry.index?.count || m.geometry.attributes.position.count) / 3) * (m.isInstancedMesh ? m.count : 1))))
   const total = scores.reduce((s, x) => s + x[1], 0) / scores.length
   return {
     picture: out.toDataURL('image/webp', 0.86),
@@ -286,12 +287,12 @@ function materials() {
   const names = Object.keys(RECIPES),
     g = new T.Group(),
     W = 1800,
-    H = 1020
+    H = 1370
   return import('/src/style/pbr/kit.mjs').then(({Set3, block, turned, rope, leaf}) => {
     const s = new Set3('materials')
     names.forEach((n, i) => {
       const x = (i % 6) * 1.1 - 2.75,
-        y = -Math.floor(i / 6) * 1.12 + 1.15
+        y = -Math.floor(i / 6) * 1.12 + 1.7
       if (n === 'rope') s.add(n, rope([x - 0.4, y + 0.2, 0], [x + 0.4, y + 0.2, 0], 0.3, 0.05))
       else if (n === 'leaf') for (const a of [-0.6, 0, 0.6]) s.add(n, leaf(0.7, 0.3, 0.5), {at: [x, y - 0.35, 0], turn: [0, 0, a]})
       else {
@@ -309,7 +310,7 @@ function materials() {
     world.background = new T.Color('#6a6c70')
     renderer.setSize(W, H)
     cam.aspect = W / H
-    cam.fov = 34
+    cam.fov = 45
     cam.position.set(ORIGIN[0], ORIGIN[1] + 1.65, ORIGIN[2] + 2.0)
     cam.lookAt(ORIGIN[0], ORIGIN[1] + 1.5, ORIGIN[2] - 4)
     cam.updateProjectionMatrix()
@@ -322,7 +323,7 @@ function materials() {
     o.font = '600 20px system-ui'
     const v = new T.Vector3()
     names.forEach((n, i) => {
-      v.set((i % 6) * 1.1 - 2.75, -Math.floor(i / 6) * 1.12 + 1.15 - 0.47, 0).add(g.position).project(cam)
+      v.set((i % 6) * 1.1 - 2.75, -Math.floor(i / 6) * 1.12 + 1.7 - 0.47, 0).add(g.position).project(cam)
       o.fillText(n, (v.x * 0.5 + 0.5) * W - 40, (0.5 - v.y * 0.5) * H)
     })
     return {picture: c.toDataURL('image/webp', 0.9), lines: names}

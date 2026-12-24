@@ -6,7 +6,7 @@
 // All of it is read only by the materials of materials.mjs, so the rest of the park does not get slower.
 import * as T from 'three'
 
-export const LAMPS = 12
+export const LAMPS = 14
 const blank = new T.Data3DTexture(new Uint8Array([255, 255]), 1, 1, 1)
 Object.assign(blank, {format: T.RGFormat, unpackAlignment: 1, needsUpdate: true})
 export const room = {
@@ -16,6 +16,7 @@ export const room = {
   uDome: {value: new T.Vector4(0, 99, 0, 1)}, // place in the world and radius
   uDomeC: {value: new T.Color(0, 0, 0)},
   uCaustic: {value: 0},
+  uHome: {value: new T.Vector3()}, // where the room begins. Patterns are counted from here: far from 0 their numbers get too big and break up
   uSkyFill: {value: new T.Color(0, 0, 0)}, // soft light from above and from below, where a spot is open
   uFront: {value: new T.Color(0, 0, 0)}, // broad soft light from where the guest comes in
   uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
@@ -30,6 +31,7 @@ export const room = {
 export function lightRoom(group, {lamps = [], dome, fill, front}) {
   group.updateWorldMatrix(true, false)
   const at = new T.Vector3()
+  room.uHome.value.setFromMatrixPosition(group.matrixWorld)
   room.uLampC.value.forEach((c, i) => {
     const l = lamps[i]
     if (!l) return c.setRGB(0, 0, 0)

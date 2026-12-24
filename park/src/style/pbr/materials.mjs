@@ -61,7 +61,7 @@ export function mat(name, o = {}) {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, own, room)
     s.vertexShader =
-      'attribute vec3 rim3,nook3;varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;\n' +
+      'uniform vec3 uHome;attribute vec3 rim3,nook3;varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;\n' +
       s.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
@@ -73,7 +73,7 @@ export function mat(name, o = {}) {
         #ifdef STUCK
         vAt=position;
         #else
-        vAt=vP;
+        vAt=vP-uHome;
         #endif
         }`,
       )
@@ -147,7 +147,7 @@ export function mat(name, o = {}) {
             if(m.y>.02){vec3 h=vP+m*((uDome.y-vP.y)/m.y)-uDome.xyz;h.y=0.;at+=h*min(1.,uDome.w/max(length(h),1e-3))*(1.-gR);}
             vec3 d=at-vP;float l=length(d),down=clamp(d.y/l,0.,1.);
             float water=1.;if(uCaustic>0.){vec3 s=vP+d*.12;vec2 flow=s.xz+s.y*vec2(.55,.9);float k=net(flow*(SHIMMER>1.5?1.05:1.7)+.25*vec2(n3(vec3(s.xz*2.,uTime*.25)),n3(vec3(s.zx*2.,uTime*.25+5.))),uTime*.55);water=1.+uCaustic*SHIMMER*(k*2.6-.55);
-              reflectedLight.indirectDiffuse+=uDomeC*uCaustic*SHIMMER*k*k*.11*gOpen.r*(.35+.65*down)*BRDF_Lambert(material.diffuseColor);} // the shimmer that reaches the far walls
+              reflectedLight.indirectDiffuse+=uDomeC*uCaustic*SHIMMER*k*k*.36*gOpen.r*(.35+.65*down)*BRDF_Lambert(material.diffuseColor);} // the shimmer that reaches the far walls
             lit.color=uDomeC*(uDome.w*uDome.w)/(l*l+uDome.w*uDome.w)*(.25+.75*down)*gOpen.g*max(water,0.);lit.direction=normalize((viewMatrix*vec4(d/l,0.)).xyz);
             RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}`,
         )
@@ -157,7 +157,7 @@ export function mat(name, o = {}) {
           #if defined(RE_IndirectSpecular)&&!defined(STREAKS)
           {// polished things live from contrast: deepen the room in the mirror, and let the bright way in stand in it as two tall panes
           vec3 e=normalize(vP-cameraPosition),m=reflect(e,normalize(normal*mat3(viewMatrix)));float soft=.05+gR*.55,turn=atan(m.x,m.z);
-          float pane=smoothstep(-soft,soft,.16-abs(abs(turn+.45)-.24))*smoothstep(-soft,soft,.36-abs(m.y-.3))*step(0.,m.z);
+          float pane=smoothstep(-soft,soft,.16-abs(abs(turn+.45)-.24))*smoothstep(-soft,soft,.36-abs(m.y-.3))*step(0.,m.z)*smoothstep(.0,.03,length(fwidth(m))); // flat panes would turn white all over
           float lum=dot(radiance,vec3(.3,.59,.11));radiance*=mix(.32,1.5,smoothstep(.04,.5,lum));radiance+=uFront*pane*.26*(1.-.6*gR);
           #ifdef USE_CLEARCOAT
           clearcoatRadiance+=uFront*pane*.24;
