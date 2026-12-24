@@ -1,8 +1,9 @@
 // Small pictures of the toys, taken once each from the park's own packs and kept. The shelf is far; the picture is what you look for.
 import * as T from 'three'
 
-const SIZE = 192,
-  LARGE = 480 // for the page of one toy
+const SIZE = 224,
+  LARGE = 640, // for the page of one toy
+  FINE = 2 // each picture is drawn this much larger and shrunk: smooth edges and lettering
 const kept = new Map(), // key -> url, or '' when there is nothing to show
   wanted = new Map() // key -> [callbacks]
 let maker = null,
@@ -43,8 +44,10 @@ function work() {
     work()
   }, 30)
 }
-function studio(size = SIZE) {
-  const scene = new T.Scene(),
+function studio(end = SIZE) {
+  const size = end * FINE,
+    small = document.createElement('canvas'),
+    scene = new T.Scene(),
     cam = new T.PerspectiveCamera(22, 1, 0.01, 40),
     sun = new T.DirectionalLight('#fff4dc', 3.4),
     cool = new T.DirectionalLight('#9fe4ff', 1.5)
@@ -54,7 +57,8 @@ function studio(size = SIZE) {
   const target = new T.WebGLRenderTarget(size, size, {type: T.HalfFloatType, samples: 4}),
     page = document.createElement('canvas')
   page.width = page.height = size
-  return {size, scene, cam, target, page, pixels: new Uint16Array(size * size * 4)}
+  small.width = small.height = end
+  return {size, small, scene, cam, target, page, pixels: new Uint16Array(size * size * 4)}
 }
 // from the renderer's light to the page's colors
 const print = v => {
@@ -65,7 +69,7 @@ function take(name) {
   const large = name.endsWith('@'),
     key = large ? name.slice(0, -1) : name,
     {renderer, hold} = maker,
-    {size, scene, cam, target, page, pixels} = large ? (maker.large ??= studio(LARGE)) : maker,
+    {size, small, scene, cam, target, page, pixels} = large ? (maker.large ??= studio(LARGE)) : maker,
     m = hold(key)
   if (!m) return ''
   const turn = new T.Group()
@@ -114,5 +118,9 @@ function take(name) {
     }
   if (!some) return ''
   g.putImageData(out, 0, 0)
-  return page.toDataURL()
+  const s = small.getContext('2d')
+  s.imageSmoothingQuality = 'high'
+  s.clearRect(0, 0, small.width, small.width)
+  s.drawImage(page, 0, 0, small.width, small.width)
+  return small.toDataURL()
 }

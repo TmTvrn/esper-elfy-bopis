@@ -75,4 +75,7 @@ Leave `position`, `top` and `left` out of your own styles; width comes from the 
 - `glance.mjs` is what is on glass in play, with one file for each instrument: `sun-arc score tote-pods curb charge-tube palm notes sonar`. At speed the middle stays empty.
 - `cuff.mjs` is the device raised, `cuff-body.mjs` its skin (lobes, stem and lean are a table at the top), and `cuff-orders`, `cuff-map` and `cuff-people` its pages.
 - `home.mjs` is the cuff outside a day: `front.mjs` with `home/` is the menu, `result.mjs` the end of a day. `settings-screen.mjs` and `catalog.mjs` open above the menu; settings and keys share `page-style.mjs`.
+- The wet glass is painted in five places, each for its own screens: `glance-glass.mjs` (in play), `cuff-hand.mjs` and `cuff-body.mjs` (the hand, the water and the sheet), `thick-glass.mjs` (crew, messages, clock-in, office), `page-glass.mjs` with `page-sky.mjs` and `page-pieces.mjs` (settings) and `catalog-style.mjs`. Reuse one of them before painting a sixth.
+- `cuff-map.mjs` has its picture in `cuff-map-shapes`, `-relief`, `-landmarks` and `-floors`. `result.mjs` has its room in `result-scene.mjs` and its folder in `result-style.mjs`.
+- The hand is a picture, `assets/interface/cuff-hand.webp`. `studio/cuff-hand/` renders it again.
 - `pad-hand.mjs` knows which gamepad is in the hand, `pad-keys.mjs` reads it outside a day.

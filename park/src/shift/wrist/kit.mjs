@@ -391,8 +391,10 @@ export function numeral(value = '0') {
       }
       was = v
       ;[...v].forEach((c, i) => {
-        if (/\d/.test(c)) e.children[i].firstChild.style.transform = `translateY(-${c * 10}%)`
-        else e.children[i].textContent = c
+        if (/\d/.test(c)) {
+          e.children[i].firstChild.style.transform = `translateY(-${c * 10}%)`
+          e.children[i].classList.toggle('one', c === '1')
+        } else e.children[i].textContent = c
       })
       e.setAttribute('aria-label', v)
     },

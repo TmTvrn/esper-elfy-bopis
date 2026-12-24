@@ -3,7 +3,7 @@ import * as T from 'three'
 import {createFigure} from './figures/index.mjs'
 import {PEOPLE} from './people.mjs'
 
-const SIZE = 160
+const SIZE = 320
 // where the lens looks, and how much it takes in, for each body
 const FRAME = {ottaline: [1.8, 0.95], pim: [1.3, 0.85], pell: [2.02, 0.85], gutter: [0.55, 1.05], desk: [0.95, 1.15], brightly: [1.55, 1]}
 let cache = null

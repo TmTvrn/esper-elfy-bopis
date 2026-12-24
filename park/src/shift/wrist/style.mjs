@@ -142,6 +142,8 @@ button.dw-row{min-height:calc(max(44px,50*var(--u)))}
 .dw-dial .in{position:relative;text-align:center;line-height:1}.dw-dial .in b{display:block;font-size:calc(var(--d,96)*.3*var(--u))}
 .dw-num{display:inline-flex;font-variant-numeric:tabular-nums;line-height:1.1;overflow:hidden;vertical-align:-.22em}
 .dw-num>span{display:inline-block;width:.57em;height:1.1em;overflow:hidden;text-align:center}.dw-num>span.sep{width:.3em}
+/* A 1 is narrow. Where numbers change slowly it takes only its own room; a countdown keeps even cells, or it would wobble. */
+:is(.time,.fact,.score,.count,.cl-count) .dw-num>span.one{width:.43em}:is(.time,.fact,.score,.count,.cl-count) .dw-num>span.one em{margin-inline:-.1em}
 .dw-num>span>i{display:block;font-style:normal;transition:transform var(--settle);will-change:transform}.dw-num>span>i>em{display:block;height:1.1em;font-style:normal}
 .dw-badge{display:inline-flex;align-items:center;gap:var(--s-4);padding:var(--s-4) var(--s-12);font:var(--f-key);white-space:nowrap}
 .dw-land{width:2.1em;height:2.1em;flex:none;border-radius:50%;display:inline-block;position:relative;background:radial-gradient(circle at 50% 108%,var(--glow),transparent 58%),linear-gradient(var(--w2),var(--w1));box-shadow:inset 0 0 0 1.5px #ffffff8c,0 0 0 1.5px var(--w1),0 2px 4px #0004}

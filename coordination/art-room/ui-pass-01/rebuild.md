@@ -31,3 +31,7 @@ The finished pictures are in [targets/](targets/). The screens stay live: real t
 - Words 4.5 to 1 at every hour, targets 44 px, text at 140 % still fits, reduced motion and high contrast still work. Amber means only "do this next".
 - Glass is painted. No `backdrop-filter`, no blur or filter that is redrawn every frame. Move with `transform` and `opacity`.
 - The target pictures, and pieces cut from them, never go into the game. Draw it (SVG, CSS, canvas) or render our own model.
+
+## Built
+
+All nine screens are rebuilt. `built/` shows them: 01 to 07 as they look in the running park, 08 and 09 on the test page. Still open: the lettering, which waits for Steven's own alphabet, the smoothness on a real graphics card, and whether the five glass painters named in the [wrist notes](../../../park/src/shift/wrist/README.md) can become fewer.
