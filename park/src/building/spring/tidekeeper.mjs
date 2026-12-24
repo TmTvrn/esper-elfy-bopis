@@ -267,11 +267,13 @@ export function tidekeeper() {
   }
 
   // Head: one cut sapphire, wider than tall, drawn to a point at each cheek.
+  // Front half is untouched; the back flows into a calm, folding wave crest and a sculpted neck.
   const H = nest('tide-head'),
     hg = new Gem(),
     ico = new T.IcosahedronGeometry(1, 3),
     P = ico.attributes.position,
-    vv = []
+    vv = [],
+    vz = []
   for (let i = 0; i < P.count; i++) {
     let x = P.getX(i),
       y = P.getY(i),
@@ -279,16 +281,168 @@ export function tidekeeper() {
     const ax = Math.abs(x),
       h = randomAt2Offset(Math.round(x * 50) + 91 * Math.round(y * 50), Math.round(z * 50)) - 0.5
     const pinch = 1 - 0.5 * Math.pow(ax, 2.6)
+    // Keep front & cheek vertices (z >= -0.08) identical; recess rear sphere smoothly behind the sculpted crest & whirlpool basin
+    const back = clamp((-z - 0.08) / 0.92)
+    const backScale = 1 - 0.16 * back * back
     vv.push([
-      4.45 * Math.sign(x) * Math.pow(ax, 0.94) * (1 + h * 0.03),
+      4.45 * Math.sign(x) * Math.pow(ax, 0.94) * (1 + h * 0.03) * (1 - 0.06 * back),
       8.62 + (y > 0 ? 2.75 : 2.5) * y * pinch * (1 + h * 0.06) + 0.35 * ax * ax,
-      27.75 - (z > 0 ? 2.98 : 3.2) * z * (1 - 0.32 * ax * ax) * (1 + h * 0.05),
+      27.75 - (z > 0 ? 2.98 : 3.2 * backScale) * z * (1 - 0.32 * ax * ax) * (1 + h * 0.05),
     ])
+    vz.push(z)
   }
-  for (let i = 0; i < vv.length; i += 3)
+  const sapphire = (n, p, h, calm = 0.08) =>
+    ramp(COBALT, 0.22 + 0.34 * Math.max(0, n.dot(LIGHT)) + 0.14 * Math.max(0, n.y) + (h - 0.5) * calm + (p.y < 7.4 ? -0.1 : 0))
+  for (let i = 0; i < vv.length; i += 3) {
+    // Keep all front & cheek facets intact; drop tiny dense rear facets replaced by calm broad wave-crest planes
+    const mz = (vz[i] + vz[i + 1] + vz[i + 2]) / 3
+    if (mz < -0.22) continue
     hg.tri(vv[i], vv[i + 1], vv[i + 2], (n, p, h) =>
       ramp(COBALT, 0.2 + 0.34 * Math.max(0, n.dot(LIGHT)) + 0.12 * Math.max(0, n.y) + (h - 0.5) * 0.24 + (p.y < 7.4 ? -0.1 : 0)),
     )
+  }
+  // Calm, architectural sapphire back shell framing a recessed whirlpool basin at (0, 8.55, 30.35)
+  {
+    const rings = [
+      // [rx, ry, zOuter, zScale] from head equator back into the sunken whirlpool basin
+      [4.35, 2.58, 28.05, 0.0],
+      [4.12, 2.52, 29.25, 0.2],
+      [3.52, 2.30, 30.35, 0.3],
+      [2.60, 1.88, 30.92, 0.0], // raised whirlpool rim
+      [2.18, 1.56, 30.65, -0.2], // recessed basin wall
+      [1.30, 0.96, 30.32, -0.3], // deep basin floor
+      [0.45, 0.35, 30.18, -0.4], // pearl socket center
+    ]
+    const N = 16
+    const grid = rings.map(([rx, ry, z0, lift]) =>
+      Array.from({length: N}, (_, j) => {
+        const a = (j * tau) / N,
+          ca = cos(a),
+          sa = sin(a),
+          // sweep upper crown slightly upward & back so it blends cleanly into the curling wave crest
+          crownLift = Math.max(0, sa) * lift * 0.55
+        return [rx * ca, 8.58 + ry * sa + crownLift, z0 + 0.22 * (1 - ca * ca) * (lift >= 0 ? 1 : 0.4)]
+      }),
+    )
+    for (let r = 0; r < grid.length - 1; r++) {
+      const A0 = grid[r],
+        B0 = grid[r + 1],
+        inBasin = r >= 3
+      for (let j = 0; j < N; j++) {
+        const k = (j + 1) % N
+        hg.quad(A0[j], A0[k], B0[k], B0[j], (n, p, h) =>
+          inBasin
+            ? ramp(COBALT, 0.08 + 0.22 * Math.max(0, n.dot(LIGHT)) + (r === 3 ? 0.14 : -0.04) + (h - 0.5) * 0.05)
+            : sapphire(n, p, h, 0.07),
+        )
+      }
+    }
+    const core = [0, 8.58, 30.12]
+    const last = grid.at(-1)
+    for (let j = 0; j < N; j++) hg.tri(core, last[j], last[(j + 1) % N], () => cachedColor(COBALT[0]))
+  }
+  // Grand folding sapphire wave crest: sweeps back from the crown & temples and curls gracefully over the recessed whirlpool
+  {
+    const W = 10, // across the crest (left to right)
+      S = 7 // along the curling wave profile from front crown -> high arch -> curling lip -> under-curl
+    // Profile along wave curl: [yCenter, zCenter, halfSpanX, archHeight, thickness]
+    const waveProf = [
+      [10.45, 27.35, 3.05, 0.78, 0.48], // anchors smoothly into head crown
+      [11.18, 28.42, 3.50, 0.96, 0.56], // rising calm sapphire sweep
+      [11.62, 29.58, 3.55, 1.04, 0.54], // tall calm crest apex (clears halo r=5.55 at z=29.9)
+      [11.55, 30.68, 3.18, 0.88, 0.44], // rolling over
+      [11.02, 31.46, 2.55, 0.62, 0.30], // curling wave lip framing top of whirlpool
+      [10.42, 31.56, 1.85, 0.34, 0.18], // folded scroll tip above whirlpool rim
+      [10.18, 31.12, 1.15, 0.16, 0.08], // tucked under-curl edge
+    ]
+    const topGrid = [],
+      botGrid = []
+    for (let i = 0; i < S; i++) {
+      const [yc, zc, hx, ah, th] = waveProf[i],
+        tRow = [],
+        bRow = []
+      for (let j = 0; j <= W; j++) {
+        const u = (j / W) * 2 - 1,
+          dome = Math.cos((u * PI) / 2),
+          x = hx * u,
+          y = yc + ah * dome - 0.42 * u * u,
+          z = zc - 0.68 * u * u
+        tRow.push([x, y, z])
+        bRow.push([x * 0.95, y - th * (0.45 + 0.55 * dome), z - th * (0.35 * (i / (S - 1)))])
+      }
+      topGrid.push(tRow)
+      botGrid.push(bRow)
+    }
+    for (let i = 0; i < S - 1; i++) {
+      for (let j = 0; j < W; j++) {
+        const lipGlow = i >= 3 ? 0.16 : 0.04
+        hg.quad(topGrid[i][j], topGrid[i][j + 1], topGrid[i + 1][j + 1], topGrid[i + 1][j], (n, p, h) =>
+          ramp(COBALT, 0.28 + lipGlow + 0.32 * Math.max(0, n.dot(LIGHT)) + 0.16 * Math.max(0, n.y) + (h - 0.5) * 0.05),
+        )
+        hg.quad(botGrid[i][j], botGrid[i + 1][j], botGrid[i + 1][j + 1], botGrid[i][j + 1], (n, p, h) =>
+          ramp(COBALT, 0.07 + 0.18 * Math.max(0, n.dot(LIGHT)) + (h - 0.5) * 0.04),
+        )
+      }
+      hg.quad(topGrid[i][0], topGrid[i + 1][0], botGrid[i + 1][0], botGrid[i][0], (n, p, h) => sapphire(n, p, h, 0.05))
+      hg.quad(topGrid[i][W], botGrid[i][W], botGrid[i + 1][W], topGrid[i + 1][W], (n, p, h) => sapphire(n, p, h, 0.05))
+    }
+    for (let j = 0; j < W; j++) {
+      hg.quad(topGrid[0][j], botGrid[0][j], botGrid[0][j + 1], topGrid[0][j + 1], (n, p, h) => sapphire(n, p, h, 0.05))
+      hg.quad(topGrid[S - 1][j], topGrid[S - 1][j + 1], botGrid[S - 1][j + 1], botGrid[S - 1][j], (n, p, h) =>
+        ramp(COBALT, 0.72 + 0.2 * Math.max(0, n.dot(LIGHT))),
+      )
+    }
+    // Flanking sleek tapered sapphire cheek-sweeps curving back smoothly into the whirlpool rim
+    for (const s of [-1, 1]) {
+      const fin = [
+        [s * 3.65, 8.85, 27.65, 0.80, 0.28],
+        [s * 4.18, 8.70, 28.65, 0.86, 0.24],
+        [s * 3.82, 8.56, 29.78, 0.62, 0.16],
+        [s * 2.72, 8.50, 30.72, 0.20, 0.05],
+      ]
+      for (let i = 0; i < fin.length - 1; i++) {
+        const A0 = fin[i],
+          B0 = fin[i + 1],
+          q = (F, dy) => [F[0], F[1] + dy, F[2]]
+        const aTop = q(A0, A0[3]),
+          aBot = q(A0, -A0[3]),
+          aOut = [A0[0] + s * A0[4], A0[1], A0[2] + 0.14]
+        const bTop = q(B0, B0[3]),
+          bBot = q(B0, -B0[3]),
+          bOut = [B0[0] + s * B0[4], B0[1], B0[2] + 0.14]
+        hg.quad(aTop, aOut, bOut, bTop, (n, p, h) => sapphire(n, p, h, 0.05))
+        hg.quad(aOut, aBot, bBot, bOut, (n, p, h) => ramp(COBALT, 0.16 + 0.25 * Math.max(0, n.dot(LIGHT))))
+        hg.quad(aBot, aTop, bTop, bBot, (n, p, h) => ramp(COBALT, 0.12 + 0.2 * Math.max(0, n.dot(LIGHT))))
+      }
+    }
+  }
+  // Sculpted fluted sapphire neck: clear architectural transition connecting head base cleanly down into tide-body ribbons
+  {
+    const neckSpec = [
+      [5.35, 1.66, 1.54, 27.60], // seats deeply inside upper crossing water ribbons
+      [6.02, 1.24, 1.18, 27.68], // slender sculpted throat waist
+      [6.65, 1.40, 1.34, 27.78], // flares into jaw & nape
+      [7.28, 2.00, 1.84, 27.92], // seats cleanly into base of skull & back basin
+    ]
+    const NN = 12
+    const nRings = neckSpec.map(([y, rx, rz, zc], r) =>
+      Array.from({length: NN}, (_, j) => {
+        const a = (j * tau) / NN,
+          flute = r === 1 ? (j % 2 ? 0.94 : 1.05) : 1.0
+        return [rx * flute * cos(a), y, zc + rz * flute * sin(a)]
+      }),
+    )
+    for (let r = 0; r < nRings.length - 1; r++) {
+      for (let j = 0; j < NN; j++) {
+        const k = (j + 1) % NN
+        hg.quad(nRings[r][j], nRings[r][k], nRings[r + 1][k], nRings[r + 1][j], (n, p, h) =>
+          ramp(COBALT, 0.18 + 0.32 * Math.max(0, n.dot(LIGHT)) + (r === 1 ? 0.08 : 0) + (h - 0.5) * 0.05),
+        )
+      }
+    }
+    const nBot = nRings[0]
+    for (let j = 0; j < NN; j++) hg.tri([0, 5.35, 27.60], nBot[(j + 1) % NN], nBot[j], () => cachedColor(COBALT[0]))
+  }
   H.add(hg.mesh(crystal, 'crystal'))
   const b = builder()
   for (const s of [-1, 1]) {
@@ -400,37 +554,50 @@ export function tidekeeper() {
       z,
       {n: 5, c: [mix(c, '#1d1f9a', 0.5), c], glow: true, rz: -x * 0.28},
     )
-  // From the north balconies the back of the head shows a whirlpool: three arms of light turning into a pearl.
+  // From the north balconies the back of the head shows a larger, recessed whirlpool: three arms of light spiraling into a jewel-cut pearl.
   {
-    const on = (x, y, o = 0.05) => [x, y, 27.75 + 3.2 * Math.sqrt(Math.max(0.02, 1 - (x / 4.25) ** 2 - ((y - 8.62) / 2.6) ** 2)) + o]
+    const basin = (rNorm, a, o = 0.0) => {
+      // Follows the recessed whirlpool basin wall (rNorm=0 at center pearl z=30.22 -> rNorm=1 at raised rim z=30.92)
+      const z = 30.22 + 0.72 * Math.pow(rNorm, 1.35) + o
+      return [2.52 * rNorm * cos(a), 8.58 + 1.82 * rNorm * sin(a), z]
+    }
+    // Outer gilded rim framing the recessed whirlpool amphitheater
+    b.bar(
+      Array.from({length: 24}, (_, i) => basin(1.0, (i * tau) / 24, 0.04)),
+      0.075,
+      {c: GOLD, n: 5, closed: true, smooth: false},
+    )
+    // Three luminous spiral arms sweeping from the raised rim down into the recessed pearl core
     for (let k = 0; k < 3; k++) {
       const P = Array.from({length: 16}, (_, i) => {
         const t = i / 15,
-          r = 0.42 + 1.75 * t,
-          a = (k * tau) / 3 + t * 4.4
-        return on(r * 1.3 * cos(a), 8.72 + r * 0.92 * sin(a))
+          r = 0.24 + 0.74 * t,
+          a = (k * tau) / 3 + t * 4.5
+        return basin(r, a, 0.08)
       })
-      b.bar(P, t => 0.13 - 0.09 * t, {c: ['#7ff0ea', '#e9b85c', '#58b4ff'][k], n: 5, seg: 30, glow: k !== 1})
-      for (const i of [5, 8, 11, 14])
-        b.ball(0.1, ...on(P[i][0] * 1.12, 8.72 + (P[i][1] - 8.72) * 1.12), {c: '#ffe9a8', gem: true, glow: true})
-    }
-    b.ball(0.34, ...on(0, 8.72, -0.02), {c: '#eafffb', glow: true, gem: true})
-    b.bar(
-      Array.from({length: 17}, (_, i) => on(0.48 * cos((i * PI) / 8), 8.72 + 0.46 * sin((i * PI) / 8))),
-      0.05,
-      {c: GOLD, n: 5, seg: 24},
-    )
-    for (const s of [-1, 1])
-      for (let i = 0; i < 5; i++) {
-        const x = s * (1.5 + i * 0.45),
-          p = on(x, 10.2 - i * 0.42),
-          q = on(x + s * 0.5, 9.35 - i * 0.36, 0.42)
-        b.bar([p, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2 + 0.12, (p[2] + q[2]) / 2 + 0.25], q], t => 0.13 - 0.1 * t, {
-          c: i % 2 ? '#49b8f5' : '#2f7be0',
-          n: 5,
-          seg: 6,
+      b.bar(P, t => 0.165 - 0.105 * t, {c: ['#7ff0ea', '#e9b85c', '#58b4ff'][k], n: 5, seg: 24, glow: k !== 1})
+      for (const i of [4, 8, 12, 15])
+        b.ball(0.115, ...basin(0.24 + 0.74 * (i / 15), (k * tau) / 3 + (i / 15) * 4.5 + 0.18, 0.12), {
+          c: '#ffe9a8',
+          gem: true,
+          glow: true,
         })
-      }
+    }
+    // Larger recessed pearl heart & gold lotus ring at the whirlpool center
+    b.ball(0.52, 0, 8.58, 30.26, {c: '#eafffb', glow: true, gem: true})
+    b.ring(0.68, 0.065, 0, 8.58, 30.36, {c: GOLD, n: 16, m: 4})
+    // Luminous ice-aqua lip rim tracing the folding wave-crest edge
+    b.bar(
+      Array.from({length: 11}, (_, j) => {
+        const u = (j / 10) * 2 - 1,
+          dome = Math.cos((u * PI) / 2)
+        return [1.85 * u, 10.42 + 0.34 * dome - 0.42 * u * u, 31.60 - 0.68 * u * u]
+      }),
+      0.06,
+      {c: '#9ceeff', glow: true, n: 4, seg: 16},
+    )
+    // Gold throat collar band anchoring the sculpted neck visually above the rising water body
+    b.ring(1.30, 0.06, 0, 6.22, 27.70, {c: GOLD, n: 18, m: 4, rx: PI / 2})
   }
   put(H, b, {name: 'face'})
   const E = nest('tide-pupils'),
@@ -442,19 +609,20 @@ export function tidekeeper() {
     e.ball(0.1, x - 0.28, 8.2, 23.9, {c: '#ffe3a0', n: 8, glow: true})
   }
   put(E, e, {name: 'pupils'})
-  // Fronds of sheer water sweep back from the crown.
+  // Fronds of sheer water grow directly out of the folding sapphire wave crest.
   const fr = new Gem()
   for (const s of [-1, 1])
     for (let i = 0; i < 4; i++) {
-      const p0 = [s * (1.6 + i * 0.55), 10.7 - i * 0.55, 28.6],
-        l = 3.4 - i * 0.35,
-        a = rad(62 - i * 24),
+      // Root each frond directly along the sweeping sapphire crest ridge so they emerge organically from the head
+      const p0 = [s * (1.25 + i * 0.68), 11.45 - i * 0.68, 29.15 - i * 0.22],
+        l = 3.5 - i * 0.32,
+        a = rad(64 - i * 24),
         p = smoothPoints(
           [
             p0,
-            [p0[0] + s * cos(a) * l * 0.4, p0[1] + sin(a) * l * 0.42, 29.3 + i * 0.1],
-            [p0[0] + s * cos(a - 0.3) * l * 0.95, p0[1] + sin(a - 0.3) * l * 0.86, 29.7],
-            [p0[0] + s * cos(a - 0.7) * l * 1.35, p0[1] + sin(a - 0.75) * l * 1.05 - 0.1, 29.6],
+            [p0[0] + s * cos(a) * l * 0.42, p0[1] + sin(a) * l * 0.44, p0[2] + 0.55 + i * 0.08],
+            [p0[0] + s * cos(a - 0.3) * l * 0.96, p0[1] + sin(a - 0.3) * l * 0.84, p0[2] + 0.85],
+            [p0[0] + s * cos(a - 0.72) * l * 1.35, p0[1] + sin(a - 0.75) * l * 1.02 - 0.1, p0[2] + 0.72],
           ],
           9,
         )
@@ -462,8 +630,8 @@ export function tidekeeper() {
         fr,
         p.map((q, j) => ({
           p: q,
-          w: key([[0, 0.3], [0.45, 1.25 - i * 0.1], [0.8, 0.8], [1, 0.05]], j / 9),
-          th: 0.1,
+          w: key([[0, 0.52], [0.45, 1.32 - i * 0.1], [0.8, 0.82], [1, 0.05]], j / 9),
+          th: 0.11,
           side: [-sin(a) * s, cos(a), 0.15],
         })),
         {seed: 30 + i + s, tone: t => 0.4 + 0.4 * t + (i % 2) * 0.06},
