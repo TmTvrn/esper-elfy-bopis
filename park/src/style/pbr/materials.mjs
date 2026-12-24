@@ -143,13 +143,21 @@ export function mat(name, o = {}) {
           {vec3 e=normalize(vP-cameraPosition),m=reflect(e,normalize(normal*mat3(viewMatrix))),at=uDome.xyz;
             if(m.y>.02){vec3 h=vP+m*((uDome.y-vP.y)/m.y)-uDome.xyz;h.y=0.;at+=h*min(1.,uDome.w/max(length(h),1e-3))*(1.-gR);}
             vec3 d=at-vP;float l=length(d),down=clamp(d.y/l,0.,1.);
-            float water=1.;if(uCaustic>0.){vec3 s=vP+d*.12;float k=net(s.xz*1.7+.25*vec2(n3(vec3(s.xz*2.,uTime*.25)),n3(vec3(s.zx*2.,uTime*.25+5.))),uTime*.55);water=1.+uCaustic*(k*2.6-.55);}
+            float water=1.;if(uCaustic>0.){vec3 s=vP+d*.12;vec2 flow=s.xz+s.y*vec2(.55,.9);float k=net(flow*1.7+.25*vec2(n3(vec3(s.xz*2.,uTime*.25)),n3(vec3(s.zx*2.,uTime*.25+5.))),uTime*.55);water=1.+uCaustic*(k*2.6-.55);
+              reflectedLight.indirectDiffuse+=uDomeC*uCaustic*k*k*.11*gOpen.r*(.35+.65*down)*BRDF_Lambert(material.diffuseColor);} // the shimmer that reaches the far walls
             lit.color=uDomeC*(uDome.w*uDome.w)/(l*l+uDome.w*uDome.w)*(.25+.75*down)*gOpen.g*max(water,0.);lit.direction=normalize((viewMatrix*vec4(d/l,0.)).xyz);
             RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}`,
         )
         .replace(
           '#include <aomap_fragment>',
-          `{float open=clamp(gOpen.r,0.,1.),o=mix(.12,1.,open);float lee=max(0.,dot(normalize(vN),uFrontAt)*.8+.2);reflectedLight.indirectDiffuse+=(mix(uLowFill,uSkyFill,normalize(vN).y*.5+.5)+uFront*lee*lee)*BRDF_Lambert(material.diffuseColor);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,.25);
+          `{float open=clamp(gOpen.r,0.,1.),o=mix(.12,1.,open);
+          #ifdef STREAKS
+          reflectedLight.indirectSpecular*=.45; // the lens already mirrors the room in this floor
+          #ifdef USE_CLEARCOAT
+          clearcoatSpecularIndirect*=.45;
+          #endif
+          #endif
+float lee=max(0.,dot(normalize(vN),uFrontAt)*.8+.2);reflectedLight.indirectDiffuse+=(mix(uLowFill,uSkyFill,normalize(vN).y*.5+.5)+uFront*lee*lee)*BRDF_Lambert(material.diffuseColor);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,.25);
           #ifdef USE_CLEARCOAT
           clearcoatSpecularIndirect*=mix(o,1.,.25);
           #endif

@@ -70,7 +70,7 @@ export const RECIPES = {
     a: '#17587c', b: '#0b3050', c: '#3aa7b8', k: [1, 0, 0, 0], rough: 0.2, wear: 0.35, coat: 1,
     high: 'return (n3(q*vec3(3.,3.,3.))-.5)*.0016;',
     paint: `float swirl=fbm(p*.7+2.*vec3(n3(p*.6),0.,n3(p*.6+9.)));col=mix(uB,uA,smoothstep(.25,.75,swirl))*(.9+.2*mid);
-      float veins=net(p.xz*.55+swirl*.5,0.);col=mix(col,uC,veins*.30*uK.x);
+      col*=.55;float veins=net(p.xz*.55+swirl*.9+.35*vec2(n3(p*1.3),n3(p*1.3+7.)),0.);col=mix(col,uC,veins*.22*uK.x*big*1.4);
       float foot=smoothstep(.55,.85,fbm(p*vec3(1.1,1.,1.1)+20.))*wear;rough=uRough+.22*foot+.07*(fine-.5);coat=1.-.4*foot;col=mix(col,col*1.12+.012,foot);`,
   },
   // Pale stone, plaster, shell and dried salt: soft edges, pores, darker where it is damp. uA stone, uB damp, uC a second mineral.
@@ -94,8 +94,8 @@ export const RECIPES = {
     paint: `vec3 e=normalize(vP-cameraPosition);float deep=0.,k=1.;vec3 r=refract(e,n,.68);
       for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.86,1.,plane)+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
       float face=pow(1.-abs(dot(e,n)),2.5);col=mix(uB,uA,clamp(.25+deep*.55+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
-      float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.35),frost*.42);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
-      glow=mix(uA,uC,clamp(deep*.5,0.,1.))*(deep*.30+face*.22)*uK.x*(.45+.55*open);`,
+      float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.45),frost*.7);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
+      glow=mix(uA,uC,clamp(deep*.7+face*.5,0.,1.))*(.05+deep*deep*.5+face*.35+frost*.25)*uK.x*(.5+.5*open);`,
   },
   // Three-ply rope. The kit's rope() gives it uv: along, and around.
   rope: {

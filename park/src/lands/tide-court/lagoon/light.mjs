@@ -1,11 +1,11 @@
 // Where the light of the lagoon comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
 export const LIGHT = {
   // the ripple window in the ceiling: the main light, with moving water in it
-  dome: {at: [0.22, 3.25, -3.95], radius: 1.35, color: '#a8f4ec', power: 15, caustic: 0.7},
+  dome: {at: [0.22, 3.25, -3.95], radius: 1.35, color: '#a8f4ec', power: 17, caustic: 0.9},
   // what bounces around the room
-  fill: {above: '#c4d6d6', below: '#a39a94', power: 3.2},
+  fill: {above: '#c4d6d6', below: '#a9a6b4', power: 3.6},
   // daylight and lamps of the way outside, from behind the guest
-  front: {from: [-0.25, 0.45, 1], color: '#ffe2bd', power: 7},
+  front: {from: [-0.3, 0.1, 1], color: '#ffe0bc', power: 6.5},
   lamps: [
     {at: [0.28, 2.87, -4.22], color: '#ffd9a0', power: 1.5, size: 0.06}, // bulb over the table
     {at: [-2.2, 0.33, -2.68], color: '#ffb050', power: 0.55, size: 0.07}, // round lamp of the stage, middle
