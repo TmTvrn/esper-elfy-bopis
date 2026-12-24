@@ -6,6 +6,19 @@ Rebuild one real place of the park so that it looks like its finished picture: s
 
 [The finished picture](little-lagoon/target.webp) decides shape, place, color and mood. Your issue lists what to **keep**, what to **change** and what to **leave out**, and wins over the picture. The picture was made by a model that did not know the place.
 
+## Where it stands
+
+**All nine pieces are built once and in the room.** You take over a piece that already works and carry it to finished. Keep what is good, do not start again. Your list is the **newest comment of your reviewer** on the issue, called round 2. It beats the older text of the issue.
+
+Your best tools here are your eyes and Nano Banana. Draw the turnaround of the weakest object on the list first (step 2), then rebuild that object after it. Everything else on the list follows.
+
+The owner's latest words, for every piece:
+
+- **Nothing from Earth's animals, on land or in the sea**, also not as cushion, carving, plant or crust: no whale, duck, crab, starfish, octopus, shell, snail, barnacle or coral. The picture is full of them. Take their place, size and color, not their shape.
+- **No lighthouse.** The lantern keeper on the island is liked and stays.
+- **The sailboats should look more alien:** grown, not built.
+- One sign for the whole lagoon where the picture has shells: `emblem()` from [emblem.mjs](../../park/src/lands/tide-court/lagoon/emblem.mjs), a drop landing in three ripples. Use it, do not draw another.
+
 ## 1 · Set up and claim
 
 ```bash
@@ -44,7 +57,7 @@ If you have no image tool, say so on the issue and build from the picture.
 
 ## 3 · Build
 
-You own one file, `park/src/lands/tide-court/lagoon/<piece>.mjs`. If it grows past 400 lines, put helpers beside it in `lagoon/<piece>/`. [floor.mjs](../../park/src/lands/tide-court/lagoon/floor.mjs) is a first draft that shows how a piece is written.
+You own one file, `park/src/lands/tide-court/lagoon/<piece>.mjs`, and its helpers in the folder `lagoon/<piece>/`. Read them first. This is how a piece is written:
 
 ```js
 import {Set3, block, turned, rope} from '../../../style/pbr/kit.mjs'
@@ -59,7 +72,7 @@ export function build() {
 
 **The frame.** Meters. 0 is on the floor under the camera, x runs right, y up, **away from you is −z**. The camera stands at `[0, 1.57, 0]`. It is the camera of the picture, so what you put in the right place also lands on the right pixel.
 
-**Where is that?** Spots of the picture count from the left and from the top, 0 to 1. The first form gives the point behind a spot at a depth z you choose, the second the spot where a point of the room lands:
+**Where is that?** Spots of the picture count from the left and from the top, 0 to 1. The first form gives the point behind a spot at a depth z you choose, the second gives the spot where a point of the room lands:
 
 ```bash
 node studio/scene/at.mjs .5,.3@-4.2 0.2,0.85,-3.2
@@ -79,8 +92,8 @@ node studio/scene/look.mjs materials
 
 | | |
 | --- | --- |
-| Hard | `paintedWood` `wood` `brass` `steel` `enamel` `stone` `ceramic` `resin` `crystal` `paper` |
-| Soft | `rope` `cloth` `vinyl` `skin` `leaf` |
+| Hard | `paintedWood` `wood` `brass` `steel` `enamel` `stone` `ceramic` `resin` `crystal` `paper` `moss` (feet that stand in the wet) |
+| Soft | `rope` `cloth` `vinyl` `skin` `leaf` `eye` |
 | Clear and lit | `glass` `water` `lamp` |
 
 [recipes.mjs](../../park/src/style/pbr/recipes.mjs) says what the colors `a b c` and the numbers `k` do, [materials.mjs](../../park/src/style/pbr/materials.mjs) lists the options. Each has color, relief, roughness, metal and lacquer that agree with each other. Outer edges wear, inner corners gather dirt, corners darken and water light plays over everything **by itself**. Do not paint shadows or worn edges into your colors. What you decide is where the edges are, how worn a thing is (`wear`) and which way its grain runs (`along`).
@@ -130,7 +143,7 @@ The reviewer merges approved pieces into `claude/sweet-euler-0zipa8`. When you a
 - **Used, not ruined.** About a tenth is worn, where hands, feet and water really go.
 - **Solid from every side a guest can reach.** Nothing floats, flickers or passes through something else.
 - **The way stays free.** Stay inside the footprint in your issue. Nothing new on the floor outside it that a cart could hit.
-- **Alien.** No Earth animals, buildings, signs or people. Bath toys are little creatures of this world.
+- **Alien.** No Earth animals, sea creatures, shells, corals, buildings, signs or people. Bath toys are little creatures of this world.
 - **Inside the budget** of triangles and meshes in your issue. Every different material or color set is one mesh, so reuse them.
 
 ## For the lead
