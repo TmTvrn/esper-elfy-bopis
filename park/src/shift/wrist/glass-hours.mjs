@@ -75,7 +75,7 @@ export function glassAt(hour) {
     [h0, p] = HOURS[i - 1],
     [h1, q] = HOURS[i],
     k = (h - h0) / (h1 - h0 || 1)
-  return {night: h < 6.501 || h >= 18.45, ...Object.fromEntries(Object.keys(NOON).map(n => [n, mixHex(p[n], q[n], k)]))}
+  return {night: h < 6.501 || h > 18.4, ...Object.fromEntries(Object.keys(NOON).map(n => [n, mixHex(p[n], q[n], k)]))}
 }
 
 /** The few accents. They stay the same all day, so that a color always means one thing. */

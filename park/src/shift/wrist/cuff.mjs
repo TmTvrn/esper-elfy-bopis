@@ -7,6 +7,7 @@ import {createOrdersPage} from './cuff-orders.mjs'
 import {createMessagesPage, createCrewPage} from './cuff-people.mjs'
 import {createMapPage} from './cuff-map.mjs'
 import {createCuffBody} from './cuff-body.mjs'
+import {ARM, createArm} from './cuff-hand.mjs'
 
 const PAGES = [
     {id: 'orders', label: 'Orders', icon: 'orders'},
@@ -66,23 +67,16 @@ export function createCuff({ask, map, arm, hour, changed}) {
       ]),
       page = make('div', 'c-body')
     parts.body = page
-    parts.skin = createCuffBody()
+    parts.arm = createArm()
+    parts.skin = createCuffBody(parts.arm)
     parts.sheet = make('div', 'c-sheet', [
       (parts.top = make('div', 'c-top', [bar, facts])),
       page,
       make('div', 'c-foot', [pinger, (parts.hints = make('div', 'c-hints dw-dim'))]),
     ])
-    const wrist = make('div', 'c-wrist', {
-      html: `<svg viewBox="0 0 260 220"><defs><linearGradient id="dwarm" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#b9cbff"/><stop offset=".5" stop-color="#7f9ff0"/><stop offset="1" stop-color="#4a63b8"/></linearGradient><linearGradient id="dwband" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe0a0"/><stop offset="1" stop-color="#c97a1e"/></linearGradient><radialGradient id="dwdome" cx=".38" cy=".28" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#b8f4ff"/><stop offset=".75" stop-color="#19b3d2"/><stop offset="1" stop-color="#075c78"/></radialGradient></defs>
-<path d="M-34 240C-26 196 0 158 40 124C58 108 82 100 106 108C130 118 140 142 126 164C104 200 82 220 66 250Z" fill="url(#dwarm)" stroke="#2c3f86" stroke-width="3"/>
-<path d="M104 112C108 78 136 52 172 48C196 46 216 58 220 78C226 104 208 130 178 142C158 150 138 152 122 160Z" fill="url(#dwarm)" stroke="#2c3f86" stroke-width="3" stroke-linejoin="round"/><path d="M170 50C186 58 192 72 188 88M194 54C208 64 212 78 206 96M146 58C162 62 172 76 168 94" fill="none" stroke="#2c3f86" stroke-width="2.6" stroke-linecap="round"/><path d="M122 92C132 74 152 66 164 74C174 82 164 96 150 98C140 100 134 106 130 112" fill="#a9bdfb" stroke="#2c3f86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M38 122C62 98 96 92 118 104C140 116 144 142 128 166L104 196C112 168 104 146 84 138C66 130 44 134 22 150Z" fill="url(#dwband)" stroke="#7a4510" stroke-width="3" stroke-linejoin="round"/>
-<path class="glow" d="M82 176C44 170 30 138 48 112C66 86 106 86 120 112C132 136 118 182 82 176Z" fill="#7ef0ff" opacity=".35"/>
-<ellipse cx="82" cy="132" rx="33" ry="31" fill="url(#dwdome)" stroke="#063b4e" stroke-width="3" transform="rotate(-32 82 132)"/><path d="M60 124C62 108 78 102 92 106C78 110 70 118 68 130C66 138 59 134 60 124Z" fill="#fff" opacity=".9"/><circle cx="98" cy="146" r="3.5" fill="#fff" opacity=".9"/></svg>`,
-    })
     parts.open = make('div', 'c-open', [parts.skin.el, parts.sheet])
-    parts.wrist = wrist
-    el.append(parts.open, wrist)
+    parts.pour = make('div', 'c-open c-pour', parts.arm.stream)
+    el.append(parts.open, parts.arm.el, parts.pour)
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => focus && fit()).observe(parts.sheet)
     // The skin leans toward what has the focus, once that has come to rest.
     el.addEventListener('dw:lit', e => requestAnimationFrame(() => focus && parts.skin.lean(e.target.getBoundingClientRect())))
@@ -112,13 +106,22 @@ export function createCuff({ask, map, arm, hour, changed}) {
       if (top.scrollWidth <= top.clientWidth + 1) break
     }
   }
-  /** The skin fits the room there is, and starts from where the dome is. */
+  /** The glass fits the room there is and the hour, and grows out of the lens on the wrist. */
   function fit() {
-    const {sheet, wrist, open} = parts,
+    const {sheet, arm: hand, open, pour} = parts,
       u = Math.max(0.62, Math.min(innerWidth / 1280, innerHeight / 720)), // as --u in the styles
-      dome = [wrist.offsetLeft + (82 / 260) * wrist.offsetWidth, wrist.offsetTop + (132 / 220) * wrist.offsetHeight]
-    open.style.transformOrigin = `${dome[0]}px ${dome[1]}px`
-    parts.skin.fit({x: sheet.offsetLeft, y: sheet.offsetTop, w: sheet.offsetWidth, h: sheet.offsetHeight}, dome, u)
+      color = n => el.style.getPropertyValue('--' + n)
+    hand.pour()
+    pour.style.transformOrigin = open.style.transformOrigin = hand
+      .at(ARM.dome)
+      .map(v => v + 'px')
+      .join(' ')
+    parts.skin.fit({x: sheet.offsetLeft, y: sheet.offsetTop, w: sheet.offsetWidth, h: sheet.offsetHeight}, u, {
+      ...Object.fromEntries(['a', 'b', 'c', 'deep'].map(n => [n, color(n)])),
+      rimB: color('rim-b'),
+      night: el.classList.contains('dw-night'),
+      strong: el.classList.contains('dw-strong'),
+    })
   }
   const first = () =>
     parts.body.querySelector('.open,.now,.action,.m-floor[aria-pressed=true]') ||
@@ -157,6 +160,7 @@ export function createCuff({ask, map, arm, hour, changed}) {
     bar.dw.count('messages', unread(view))
     bar.dw.count('orders', view.offers.length)
     headroom()
+    fit() // it paints only when the room or the hour has changed
   }
   const mouse = e => {
     if (!document.pointerLockElement || !focus) return

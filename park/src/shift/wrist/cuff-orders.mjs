@@ -5,6 +5,7 @@ import {
   everyFrame,
   calm,
   make,
+  skinOf,
   pod,
   button,
   badge,
@@ -26,6 +27,11 @@ const GLOW = 2600 // milliseconds a new order glows
 const kindOf = o => (o.car ? 'car' : o.tote >= 0 ? 'cart' : o.near != null ? 'coming' : o.state === 'offered' ? 'offer' : 'rest')
 const secondsOf = o => (o.car ? o.car.left : o.near != null && o.tote < 0 ? o.near : o.left)
 
+// Shapes of this page: a row, the row that is open, the cards one after the other, and the piece of the map.
+const BUD = {r: [0.5, 0.46, 0.5, 0.48], bow: 0.5},
+  OPEN = {r: [0.8, 0.46, 0.5, 0.2], bow: 1},
+  CARD = [{r: [0.22, 0.42, 0.44, 0.32], bow: 1}, {r: [0.15, 0.17, 0.15, 0.17], bow: 1.5}, {r: [0.3, 0.2, 0.26, 0.2], bow: 2}],
+  MAP = {r: [0.15, 0.17, 0.16, 0.18], bow: 1.5}
 const BENCH = {level: '0', land: 'crew', title: 'The packing bench'}
 /** ask: {act(name, value), keyFor(action), light(element)}. Returns {el, read(view), pick(i)}: pick answers the number keys. */
 export function createOrdersPage(ask) {
@@ -83,7 +89,7 @@ export function createOrdersPage(ask) {
           offer != null && offer < 4 && make('span', 'dw-key', String(offer + 1)),
           clock,
         ],
-        {tag: 'button', shape: i % 2 ? 'bean' : 'pod', cls: `o-bud ${kind} ${o.car?.mood > 1 ? 't-alarm' : ''}`},
+        {tag: 'button', shape: BUD, cls: `o-bud ${kind} ${o.car?.mood > 1 ? 't-alarm' : ''}`},
       )
     clock.classList.add('left')
     e.type = 'button'
@@ -176,9 +182,8 @@ export function createOrdersPage(ask) {
         ],
         {
           tag: offered ? 'div' : 'button',
-          shape: ['drop', 'pane', 'pod'][i % 3],
+          shape: CARD[i % 3],
           cls: `o-line ${l.now && !offered ? 'now t-sap' : ''}`,
-          flat: !l.now,
         },
       )
     e.style.setProperty('--i', i)
@@ -280,6 +285,7 @@ export function createOrdersPage(ask) {
   }
 
   const way = ask.slice?.()
+  if (way) skinOf(way.el)?.shape(MAP)
   /** The line the slice of the map is about: the one you are on, else the first that is still open. */
   const wayTo = o => {
     const live = o.lines.filter(l => l.state === 'open')
@@ -317,6 +323,7 @@ export function createOrdersPage(ask) {
         for (const [no, b] of buds) {
           b.el.classList.toggle('open', no === chosen)
           b.el.classList.toggle('dw-chosen', no === chosen)
+          skinOf(b.el).morph(no === chosen ? OPEN : BUD, 'pop')
         }
         if (now !== body) {
           sheet.replaceChildren(
