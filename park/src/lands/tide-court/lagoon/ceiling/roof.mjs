@@ -114,7 +114,7 @@ export function roof(s) {
     s.add('paintedWood', block(l - 0.008, 0.1, 0.11, 0.022), {at: [(a[0] + b[0]) / 2, 2.87, (a[1] + b[1]) / 2], turn, a: '#234c58', b: '#8a6a48', c: '#163842', k: [0], wear: 0.22})
   }
   // ---- large facets behind, up to the back wall
-  const FAR = ['ceramic', {a: '#35a9bc', b: '#1a6a7e', c: '#a9ebe8', k: [0], wear: 0.3}, {a: '#2c8b98', b: '#175260', c: '#8fd6d2', k: [0], wear: 0.2}]
+  const FAR = ['ceramic', {a: '#35a9bc', b: '#1a6a7e', c: '#a9ebe8', k: [0], wear: 0.3}]
   const back = z => lerp(2.9, 4.5, (z + 5.45) / (-11.65 + 5.45))
   tiles(
     s,
