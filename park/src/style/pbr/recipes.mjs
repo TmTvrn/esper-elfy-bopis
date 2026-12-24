@@ -1,0 +1,161 @@
+// What each material is, as formulas of its place in the room. Nothing here is a picture: go as close as you like and it stays sharp.
+// Adapted from the hero of Blockhead Bullies (studies/common/pbr.js and studies/hero-v2/skin), which is Steven's own work.
+//
+// A recipe has two pieces of GLSL:
+//   high   float high(vec3 q): the relief in meters. It is asked three times a pixel, so keep it short.
+//   paint  changes col, rough, metal, coat (clear lacquer 0..1), glow. It may read:
+//            q      the place in meters, turned so that q.x runs along the grain     p  the same, not turned
+//            n      which way the surface faces in the room      vUvS  the uv of the shape, in meters where the kit made it
+//            big mid fine   soft noise 0..1: patches as wide as a table, as a hand, as a grain of sand (fades with distance)
+//            rim    0..1, how close to a sharp outer edge         nook  0..1, how close to an inner corner
+//            open   0..1, how much open air is around this spot   uA uB uC  the three colors     uK  four numbers of the recipe's own
+//            wear   0..1, how used the thing is
+import {NOISE} from './noise.mjs'
+export {NOISE}
+
+const PLANKS = `
+// Boards uK.x wide, side by side across the grain. Gives the distance to the gap (x), the number of the board (y).
+vec2 board(vec3 q){if(uK.x<.002)return vec2(1.,0.);float w=uK.x,v=abs(turned(normalize(vN)).y)>.6?q.z:q.y,i=floor(v/w);return vec2((.5-abs(fract(v/w)-.5))*w,i);}
+float figure(vec3 q,float i){vec3 g=vec3(q.x*1.2+i*7.3,q.y*26.+i*3.1,q.z*26.);float k=n3(vec3(q.x*1.4+i*5.,q.y*5.,q.z*5.+i));return fbm(g+vec3(0.,k*2.,k*2.));}
+`
+
+export const RECIPES = {
+  // Boards with paint on them, rubbed through to the wood at the edges and low down. uA paint, uB wood, uC a second tone of the paint.
+  paintedWood: {
+    a: '#2b7f7c', b: '#b98f62', c: '#1d5f66', k: [0.14, 0, 0, 0], rough: 0.5, wear: 0.5, coat: 0.25,
+    head: PLANKS,
+    high: 'vec2 b=board(q);return -.004*(1.-smoothstep(0.,.006,b.x))*step(.002,uK.x)+figure(q,b.y)*.0011;',
+    paint: `vec2 b=board(q);float f=figure(q,b.y),gap=(1.-smoothstep(0.,.007,b.x))*step(.002,uK.x);
+      vec3 paint_=mix(uA,uC,smoothstep(.25,.75,h31(vec3(b.y,3.,1.))*.6+big*.6))*(.82+.32*f);
+      float chips=smoothstep(.0,.10,rim*.55+wear*.5+fbm(q*vec3(9.,34.,34.))*.62+big*.22-1.12+.10*fine+gap*.10);
+      vec3 bare=uB*(.55+.75*f);bare=mix(bare,bare*vec3(.62,.55,.5),smoothstep(.55,.8,fbm(q*vec3(2.,30.,30.)+4.)));
+      col=mix(paint_,bare,chips);rough=mix(uRough+.12*(mid-.5),.78,chips);coat*=1.-chips;col*=1.-.72*gap;`,
+  },
+  // Bare wood that has seen water: silver on top, honey in the scratches. uA light, uB dark.
+  wood: {
+    a: '#c79a66', b: '#6d4a30', c: '#b9b0a0', k: [0, 0, 0, 0], rough: 0.66, wear: 0.4, coat: 0,
+    head: PLANKS,
+    high: 'vec2 b=board(q);return -.004*(1.-smoothstep(0.,.006,b.x))*step(.002,uK.x)+figure(q,b.y)*.0022;',
+    paint: `vec2 b=board(q);float f=figure(q,b.y),gap=(1.-smoothstep(0.,.007,b.x))*step(.002,uK.x);
+      col=mix(mix(uB,uA,.3),uA,smoothstep(.15,.8,f))*(.88+.24*h31(vec3(b.y,9.,2.)));col=mix(col,uC*(.7+.5*f),smoothstep(.35,.9,wear*.8+big*.5-.25)*.55);
+      col=mix(col,uA*1.25,rim*.45*smoothstep(.3,.7,mid));rough=uRough+.18*(f-.5);col*=1.-.75*gap;`,
+  },
+  // Cast brass: bright where hands touch it, brown in the hollows, a breath of green where water stood.
+  brass: {
+    a: '#e0a040', b: '#5e381a', c: '#3f8f80', k: [0, 0, 0, 0], rough: 0.3, wear: 0.5, coat: 0, metal: 1,
+    high: 'return (fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012;',
+    paint: `float old=smoothstep(.28,.85,(1.-open)*.75+nook*.55+fbm(p*7.)*.55-.12);
+      col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.32+.04,rim*.8);
+      float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
+      metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;`,
+  },
+  // Brushed or turned steel, tin and pewter. q.x runs along the brushing.
+  steel: {
+    a: '#b9c2c8', b: '#4b5560', c: '#7a4a2c', k: [0, 0, 0, 0], rough: 0.34, wear: 0.4, coat: 0, metal: 1,
+    high: 'return n3(q*vec3(6.,420.,420.))*.00025*uNear+(n3(q*11.)-.5)*.0010;',
+    paint: `float hair=n3(q*vec3(7.,380.,380.));col=mix(uB,uA,.55+.3*mid+.25*(hair-.5))*(1.-.35*nook);col=mix(col,uA*1.2,rim*.6);
+      float rust=smoothstep(.66,.9,nook*.55+fbm(p*9.)*.6+(1.-open)*.25)*wear;col=mix(col,uC*(.6+.7*fine),rust);metal=1.-.85*rust;rough=uRough+.2*(hair-.5)+.45*rust;`,
+  },
+  // Thick glossy enamel on metal, chipped at the edges down to dark primer and steel. uA enamel, uB primer.
+  enamel: {
+    a: '#c8202e', b: '#3a2320', c: '#8f1220', k: [0, 0, 0, 0], rough: 0.24, wear: 0.4, coat: 1,
+    high: 'return (n3(q*5.)-.5)*.0022+(n3(q*60.)-.5)*.00012;',
+    paint: `col=mix(uA,uC,smoothstep(.35,.95,(1.-open)*.7+big*.5))*(.92+.16*mid);
+      float chip=smoothstep(.0,.05,rim*.55+wear*.42+fbm(p*17.)*.72-1.03),deep=smoothstep(.10,.16,rim*.55+wear*.42+fbm(p*17.)*.72-1.03);
+      col=mix(col,uB,chip);col=mix(col,vec3(.55,.52,.5),deep);metal=deep;rough=mix(uRough+.1*(mid-.5),.5,chip);coat=1.-chip;
+      float scuff=smoothstep(.66,.8,n3(q*vec3(5.,70.,70.))*n3(p*3.)*1.6)*wear;coat*=1.-.5*scuff;rough+=.18*scuff;col=mix(col,col*1.18+.02,scuff*.5);`,
+  },
+  // Poured resin: deep, glassy, with slow swirls and lines of light in it. For the floor.
+  resin: {
+    a: '#17587c', b: '#0b3050', c: '#3aa7b8', k: [1, 0, 0, 0], rough: 0.2, wear: 0.35, coat: 1,
+    high: 'return (n3(q*vec3(3.,3.,3.))-.5)*.0016;',
+    paint: `float swirl=fbm(p*.7+2.*vec3(n3(p*.6),0.,n3(p*.6+9.)));col=mix(uB,uA,smoothstep(.25,.75,swirl))*(.9+.2*mid);
+      float veins=net(p.xz*.55+swirl*.5,0.);col=mix(col,uC,veins*.30*uK.x);
+      float foot=smoothstep(.55,.85,fbm(p*vec3(1.1,1.,1.1)+20.))*wear;rough=uRough+.22*foot+.07*(fine-.5);coat=1.-.4*foot;col=mix(col,col*1.12+.012,foot);`,
+  },
+  // Pale stone, plaster, shell and dried salt: soft edges, pores, darker where it is damp. uA stone, uB damp, uC a second mineral.
+  stone: {
+    a: '#e2d9c4', b: '#8f8a78', c: '#f4ead8', k: [0, 0, 0, 0], rough: 0.72, wear: 0.4, coat: 0,
+    high: 'float g=fbm(q*22.);return (g-.5)*.0042-.0022*smoothstep(.76,.92,n3(q*46.))+(n3(q*6.)-.5)*.004;',
+    paint: `float g=fbm(q*22.);col=mix(uA,uC,smoothstep(.35,.7,big))*(.80+.36*g);col=mix(col,uB,smoothstep(.45,1.,nook*.6+(1.-open)*.7+.25*mid)*.75);
+      col=mix(col,uC*1.06,rim*.5);col*=1.-.22*smoothstep(.76,.92,n3(q*46.));rough=uRough+.2*(g-.5);`,
+  },
+  // Glazed ceramic: the glaze pools dark in the hollows and breaks pale over the edges; a fine crackle shows up close.
+  ceramic: {
+    a: '#2f9aa0', b: '#125a6c', c: '#e9dcc0', k: [1, 0, 0, 0], rough: 0.14, wear: 0.3, coat: 1,
+    high: 'return (n3(q*8.)-.5)*.0020;',
+    paint: `float pool=smoothstep(.2,.95,nook*.7+(1.-open)*.6+big*.35);col=mix(uA,uB,pool)*(.9+.2*mid);col=mix(col,uC,rim*.72*smoothstep(.25,.6,mid+.2));
+      float crack=net(q.xy*34.+q.z*21.,1.)*uNear*uK.x;col*=1.-.32*crack;col=mix(col,col*.72,smoothstep(.72,.8,n3(q*70.))*.5*uNear);rough=uRough+.1*(mid-.5);`,
+  },
+  // Amethyst: bands and broken planes inside, seen shifting as you move, frosted at the broken edges, lit from within. uC the light inside.
+  crystal: {
+    a: '#7a35c8', b: '#2a0f63', c: '#ff9df0', k: [0.55, 1, 0, 0], rough: 0.12, wear: 0.35, coat: 1,
+    high: 'return (n3(q*vec3(2.,2.,2.))-.5)*.004+smoothstep(.62,.66,n3(q*vec3(3.,18.,3.)))*.0008;',
+    paint: `vec3 e=normalize(vP-cameraPosition);float deep=0.,k=1.;vec3 r=refract(e,n,.68);
+      for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.86,1.,plane)+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
+      float face=pow(1.-abs(dot(e,n)),2.5);col=mix(uB,uA,clamp(.25+deep*.55+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
+      float frost=smoothstep(.35,.8,rim*.7+fbm(q*24.)*.5-.1);col=mix(col,mix(uA,vec3(1.),.62),frost*.6);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
+      glow=mix(uA,uC,clamp(deep*.5,0.,1.))*(deep*.30+face*.22)*uK.x*(.45+.55*open);`,
+  },
+  // Three-ply rope. The kit's rope() gives it uv: along, and around.
+  rope: {
+    a: '#c9a36a', b: '#6f4a28', c: '#efd9ab', k: [0, 0, 0, 0], rough: 0.88, wear: 0.4, coat: 0,
+    head: 'float ply(vec2 u){return abs(fract(u.x*18.+u.y*3.)-.5)*2.;}',
+    high: 'float s=ply(vUvS);return sqrt(max(0.,1.-s*s))*.0055+n3(vec3(vUvS.x*160.+vUvS.y*20.,vUvS.y*40.,1.))*.0009*uNear;',
+    paint: `float s=ply(vUvS),hair=n3(vec3(vUvS.x*150.+vUvS.y*26.,vUvS.y*46.,3.));col=mix(uA,uB,smoothstep(.55,1.,s)*.85)*(.72+.5*hair);col=mix(col,uC,smoothstep(.55,.85,mid)*.35);rough=.9;`,
+  },
+  // Woven cloth: towels, sails, aprons, mats. uK.x threads per meter, uK.y soft pile. uC tints the hem and folds.
+  cloth: {
+    a: '#efe6d4', b: '#a8987e', c: '#ffffff', k: [260, 0, 0, 0], rough: 0.92, wear: 0.4, coat: 0,
+    head: 'float weave(vec3 q){vec2 u=q.xy*uK.x*3.1416+q.z*uK.x*1.7;return sin(u.x)*sin(u.y);}',
+    high: 'return weave(q)*.00035*uNear+(fbm(q*vec3(30.))-.5)*.0030*uK.y+(n3(q*9.)-.5)*.0025;',
+    paint: `float w=weave(q)*uNear;col=mix(uB,uA,.62+.2*w+.28*mid)*(.9+.2*fine);col=mix(col,uB*.8,smoothstep(.5,1.,(1.-open)*.8+nook*.4)*.6);col=mix(col,uC,rim*.25);
+      float fuzz=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col+=uA*fuzz*.22;rough=.93;`,
+  },
+  // Soft vinyl and rubber: bath toys, seals, cushions. A mold line of dust, thumb-shine, faint speckle.
+  vinyl: {
+    a: '#f2b52a', b: '#a8661a', c: '#fff2c4', k: [0, 0, 0, 0], rough: 0.42, wear: 0.35, coat: 0.35,
+    high: 'return (n3(q*140.)-.5)*.00022*uNear+(n3(q*7.)-.5)*.0016;',
+    paint: `col=mix(uA,uB,smoothstep(.4,1.,(1.-open)*.7+nook*.5)*.75)*(.92+.16*mid);col=mix(col,uC,rim*.22);rough=uRough+.2*(mid-.5)+.1*fine;col*=1.-.12*smoothstep(.7,.8,n3(q*90.))*uNear;`,
+  },
+  // Living skin of the crew: small pores, a second tone in drifts, a wet sheen. uB drifts, uC where blood is near.
+  skin: {
+    a: '#6f9fc4', b: '#48708f', c: '#b58fc0', k: [0, 0, 0, 0], rough: 0.46, wear: 0, coat: 0.25,
+    high: 'return (fbm(q*70.)-.5)*.0011*uNear+(n3(q*15.)-.5)*.0014;',
+    paint: `col=mix(mix(uA,uB,.35),uA,smoothstep(.25,.75,fbm(q*6.)));col=mix(col,uC,smoothstep(.5,1.,rim*.4+mid*.6)*.3);col*=.9+.2*fine;col=mix(col,uB*.7,(1.-open)*.5);
+      float thin=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),2.5);col+=uC*thin*.18;rough=uRough+.16*(fine-.5);`,
+  },
+  // Leaves: a rib and veins when the shape has uv (x across from -1 to 1, y along), waxy on top, light coming through.
+  leaf: {
+    a: '#3f8f3a', b: '#1c5334', c: '#c4ea5e', k: [0, 0, 0, 0], rough: 0.42, wear: 0.2, coat: 0.3,
+    high: 'float x=abs(vUvS.x);return -.0012*(1.-smoothstep(0.,.10,x))-.0006*(1.-smoothstep(0.,.18,abs(fract(vUvS.y*7.-x*1.4)-.5)));',
+    paint: `float x=abs(vUvS.x),rib=1.-smoothstep(0.,.09,x),vein=1.-smoothstep(0.,.12,abs(fract(vUvS.y*7.-x*1.4)-.5));col=mix(uB,uA,.3+.7*mid);col=mix(col,uC,max(rib*.75,vein*.32));col*=.85+.3*fine;
+      glow=uC*.10*open;rough=uRough+.2*(mid-.5);`,
+  },
+  // Printed card and paper: boxes, tins with a paper label.
+  paper: {
+    a: '#d9b56f', b: '#8a6a3a', c: '#f6ead0', k: [0, 0, 0, 0], rough: 0.8, wear: 0.4, coat: 0,
+    high: 'return (fbm(q*120.)-.5)*.0003*uNear+(n3(q*6.)-.5)*.0015;',
+    paint: 'col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,uC,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);',
+  },
+  // Clear glass: portholes, bulbs, floats, bubbles. uA the tint, uK.x how much of it you see. Needs {transparent: true}, which mat() sets.
+  glass: {
+    a: '#bfeef2', b: '#4f9fb0', c: '#ffffff', k: [0.12, 0, 0, 0], rough: 0.05, wear: 0.2, coat: 0, clear: true,
+    high: 'return (n3(q*9.)-.5)*.0010;',
+    paint: `float face=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col=mix(uA,uC,face*.5);float seeds=smoothstep(.78,.84,n3(q*60.))*uNear;
+      diffuseColor.a=clamp(uK.x+face*.6+seeds*.2+.10*smoothstep(.55,.8,fbm(q*8.))*wear,0.,1.);rough=uRough+.25*smoothstep(.6,.85,fbm(q*8.))*wear;`,
+  },
+  // Shallow water that moves. uA shallow, uB deep, uC foam. uK.x how clear it is.
+  water: {
+    a: '#4fd0c4', b: '#0f6f86', c: '#eafffa', k: [0.62, 0, 0, 0], rough: 0.06, wear: 0, coat: 0, clear: true,
+    high: 'vec2 w=p.xz;float t=uTime;return (n3(vec3(w*5.+t*.25,t*.35))+.6*n3(vec3(w*11.-t*.3,t*.5+4.))-.8)*.016;',
+    paint: `float light=net(p.xz*2.2+.2*n3(vec3(p.xz*3.,uTime*.3)),uTime*.35);col=mix(uB,uA,.35+.65*big);col+=uC*light*.35;
+      float face=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);diffuseColor.a=clamp(uK.x+face*.4+light*.25,0.,1.);`,
+  },
+  // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
+  lamp: {
+    a: '#ff9a2e', b: '#c96a1c', c: '#ffe3a0', k: [1.5, 0, 0, 0], rough: 0.3, wear: 0, coat: 0.4,
+    high: 'return (n3(q*18.)-.5)*.0010;',
+    paint: `float hot=pow(abs(dot(normalize(cameraPosition-vP),n)),3.);col=uB*.4;glow=mix(uA*.75,uC,hot*.8)*(.5+.6*hot)*uK.x*(.9+.2*mid)*(1.-.35*nook);`,
+  },
+}

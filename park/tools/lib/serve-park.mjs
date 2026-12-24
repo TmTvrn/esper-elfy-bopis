@@ -1,6 +1,6 @@
 // One Vite server for the park, shared by the dev page and every tool that needs a browser.
 import {createServer} from 'vite'
-import {PARK, threeAlias} from './paths.mjs'
+import {PARK, REPO, threeAlias} from './paths.mjs'
 import {pageShell} from './page-shell.mjs'
 import {enginePack} from './engine-pack.mjs'
 
@@ -14,6 +14,10 @@ const BLANK = '<!doctype html><title>bake</title>'
 /** /lab/drive opens src/shift/drive/lab.mjs on an empty page: a small room to try one part of the game without the park. */
 const lab = name =>
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${name} lab</title><style>html,body{margin:0;height:100%;overflow:hidden}</style><script type="module" src="/src/shift/${name}/lab.mjs"></script>`
+
+/** /scene/little-lagoon opens one room alone on the workbench of studio/scene. */
+const scene = () =>
+  `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Workbench</title><script type="module" src="/@fs${REPO}/studio/scene/page.mjs"></script>`
 
 /** Serves the park at / and an empty page at /blank. With `watch` the page reloads when a file changes. */
 export async function servePark({port = 0, watch = false, cacheDir} = {}) {
@@ -41,6 +45,8 @@ export async function servePark({port = 0, watch = false, cacheDir} = {}) {
                     ? await s.transformIndexHtml(request.url, page('src/guest/lab.mjs'))
                   : /^\/lab\/[\w-]+$/.test(path)
                     ? await s.transformIndexHtml(request.url, lab(path.slice(5)))
+                    : /^\/scene\/[\w-]+$/.test(path)
+                      ? await s.transformIndexHtml(request.url, scene())
                     : path === '/' || path === '/index.html'
                       ? await s.transformIndexHtml(request.url, page())
                       : null

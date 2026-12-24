@@ -1,0 +1,149 @@
+// The finished materials of the park, all made by code. One recipe is one shader program, however many colors it comes in.
+//
+//   mat('brass')                                  as it is
+//   mat('paintedWood', {a: '#2b7f7c', along: 'y', k: [0.12]})   other colors, boards standing up, 12 cm wide
+//
+// Options: a b c   the three colors of the recipe (recipes.mjs says what each is for)
+//          k       up to four numbers of the recipe's own
+//          rough   0 mirror to 1 chalk        wear   0 new to 1 battered; stay between 0.2 and 0.6, and take 0 for anything thinner than 3 cm
+//          coat    0 to 1 clear lacquer       along  which way grain and boards run: 'x', 'y', 'z', or 'uv' for the kit's turned shapes
+//          scale   1 is true size             stuck  true for a thing that moves, so the pattern moves with it
+import * as T from 'three'
+import {RECIPES, NOISE} from './recipes.mjs'
+import {LAMPS, room} from './room-light.mjs'
+
+const made = new Map(),
+  ALONG = {x: 0, y: 1, z: 2, uv: 3}
+let mirror = null
+/** Give every material, made already or later, this picture of the room to reflect. */
+export function reflect(map) {
+  mirror = map
+  for (const m of made.values()) {
+    const first = !m.envMap
+    m.envMap = map
+    if (first) m.needsUpdate = true
+  }
+}
+
+export function mat(name, o = {}) {
+  const r = RECIPES[name]
+  if (!r) throw Error(`no material ${name}. There are: ${Object.keys(RECIPES).join(', ')}`)
+  const key = name + JSON.stringify(o)
+  if (made.has(key)) return made.get(key)
+  const color = c => new T.Color(c),
+    clear = !!r.clear,
+    lacquer = (o.coat ?? r.coat) > 0 || r.coat > 0
+  const m = new T.MeshPhysicalMaterial({
+    name: 'pbr ' + name,
+    transparent: clear,
+    depthWrite: !clear,
+    side: o.side === 'both' || name === 'leaf' ? T.DoubleSide : T.FrontSide,
+    clearcoat: lacquer ? 1 : 0,
+    clearcoatRoughness: 0.08,
+    envMap: mirror,
+    envMapIntensity: 1,
+  })
+  const own = {
+    uA: {value: color(o.a ?? r.a)},
+    uB: {value: color(o.b ?? r.b)},
+    uC: {value: color(o.c ?? r.c)},
+    uK: {value: new T.Vector4(...[0, 1, 2, 3].map(i => (o.k?.[i] ?? r.k[i])))},
+    uRough: {value: o.rough ?? r.rough},
+    uMetal: {value: r.metal ?? 0},
+    uWear: {value: o.wear ?? r.wear},
+    uCoat: {value: o.coat ?? r.coat},
+    uAlong: {value: ALONG[o.along ?? 'x']},
+    uScale: {value: 1 / (o.scale ?? 1)},
+  }
+  m.userData.uniforms = own
+  if (name === 'resin') m.defines = {...m.defines, PARK_GLOSS: ''} // the lens mirrors the room in it
+  if (o.stuck) m.defines = {...m.defines, STUCK: ''}
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, own, room)
+    s.vertexShader =
+      'attribute vec3 rim3,nook3;varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;\n' +
+      s.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        vRim=rim3;vNook=nook3;vUvS=uv;{vec4 q=vec4(position,1.),w=vec4(normal,0.);
+        #ifdef USE_INSTANCING
+        q=instanceMatrix*q;w=instanceMatrix*w;
+        #endif
+        vP=(modelMatrix*q).xyz;vN=(modelMatrix*w).xyz;
+        #ifdef STUCK
+        vAt=position;
+        #else
+        vAt=vP;
+        #endif
+        }`,
+      )
+    s.fragmentShader =
+      `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
+      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uRough,uMetal,uWear,uCoat,uScale,uTime,uCaustic,uShadeStep;uniform int uAlong;
+      uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
+      float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
+      vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
+      vec3 grainwise(vec3 v){return uAlong==3?vec3(vUvS.y,vUvS.x,0.)*uScale:turned(v);}
+      ${NOISE}${r.head ?? ''}
+      float high_(vec3 p,vec3 q){${r.high}}
+      ` +
+      s.fragmentShader
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+          vec3 p=vAt*uScale,q=grainwise(p),n=normalize(vN);float wear=uWear;
+          float pixel=length(fwidth(vAt));uNear=1.-smoothstep(.0012,.0055,pixel);
+          float big=fbm(p*.9),mid=fbm(p*7.+4.),fine=mix(.5,n3(p*160.)*.6+n3(p*430.)*.4,uNear);
+          gOpen=texture(uShade,(vP+n*uShadeStep*1.15-uShadeLo)/uShadeSize).rg;float open=gOpen.r;
+          // distance in meters to the nearest sharp edge of this face, roughened, never thinner than a pixel
+          float e1=min(vRim.x,min(vRim.y,vRim.z)),e2=min(vNook.x,min(vNook.y,vNook.z)),wide=.004+.026*mid;
+          float rim=(1.-smoothstep(wide*.25,wide+pixel,e1+(n3(p*90.)-.5)*.008))*(.25+.75*smoothstep(.32,.62,n3(p*13.+2.)*.6+mid*.4))*smoothstep(0.,.2,uWear),nook=1.-smoothstep(0.,.05+.05*mid,e2);
+          vec3 col=uA,glow=vec3(0.);float rough=uRough,metal=uMetal,coat=uCoat;
+          ${r.paint}
+          gR=rough;gM=metal;gC=clamp(coat,0.,1.);gG=glow;diffuseColor.rgb*=max(col,0.);`,
+        )
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(gR,.04,1.);')
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=clamp(gM,0.,1.);')
+        .replace(
+          '#include <normal_fragment_maps>',
+          `{vec3 a=dFdx(p),b=dFdy(p),qa=dFdx(q),qb=dFdy(q);float h=high_(p,q),hx=high_(p+a,q+qa)-h,hy=high_(p+b,q+qb)-h;
+          vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);
+          vec3 g=sign(det)*(hx*r1+hy*r2);normal=normalize(abs(det)*normal-g*(1.-smoothstep(.004,.02,pixel)));}`,
+        )
+        .replace('#include <clearcoat_normal_fragment_maps>', '#ifdef USE_CLEARCOAT\nclearcoatNormal=normalize(mix(clearcoatNormal,normal,.45));\n#endif')
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gG;')
+        .replace(
+          '#include <lights_physical_fragment>',
+          `#include <lights_physical_fragment>
+          #ifdef USE_CLEARCOAT
+          material.clearcoat=gC;material.clearcoatRoughness=clamp(.05+gR*.35,.04,1.);
+          #endif`,
+        )
+        .replace(
+          '#include <lights_fragment_begin>',
+          `#include <lights_fragment_begin>
+          {IncidentLight lit;lit.visible=true;vec3 nw=normalize(vN);float open=gOpen.r;
+          for(int i=0;i<${LAMPS};i++){vec3 d=uLampAt[i].xyz-vP;float l=length(d);if(l>5.5||uLampC[i].r+uLampC[i].g+uLampC[i].b<.001)continue;
+            float fall=1./(l*l+uLampAt[i].w*uLampAt[i].w+.02);fall*=pow(max(0.,1.-pow(l/5.5,4.)),2.);
+            lit.color=uLampC[i]*fall*mix(open,1.,.25);lit.direction=normalize((viewMatrix*vec4(d/l,0.)).xyz);
+            RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
+          {vec3 e=normalize(vP-cameraPosition),m=reflect(e,normalize(normal*mat3(viewMatrix))),at=uDome.xyz;
+            if(m.y>.02){vec3 h=vP+m*((uDome.y-vP.y)/m.y)-uDome.xyz;h.y=0.;at+=h*min(1.,uDome.w/max(length(h),1e-3))*(1.-gR);}
+            vec3 d=at-vP;float l=length(d),down=clamp(d.y/l,0.,1.);
+            float water=1.;if(uCaustic>0.){vec3 s=vP+d*.12;float k=net(s.xz*1.7+.25*vec2(n3(vec3(s.xz*2.,uTime*.25)),n3(vec3(s.zx*2.,uTime*.25+5.))),uTime*.55);water=1.+uCaustic*(k*2.6-.55);}
+            lit.color=uDomeC*(uDome.w*uDome.w)/(l*l+uDome.w*uDome.w)*(.25+.75*down)*gOpen.g*max(water,0.);lit.direction=normalize((viewMatrix*vec4(d/l,0.)).xyz);
+            RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}`,
+        )
+        .replace(
+          '#include <aomap_fragment>',
+          `{float open=clamp(gOpen.r,0.,1.),o=mix(.12,1.,open);reflectedLight.indirectDiffuse+=mix(uLowFill,uSkyFill,normalize(vN).y*.5+.5)*BRDF_Lambert(material.diffuseColor);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(o,1.,.25);
+          #ifdef USE_CLEARCOAT
+          clearcoatSpecularIndirect*=mix(o,1.,.25);
+          #endif
+          }`,
+        )
+  }
+  m.customProgramCacheKey = () => 'pbr ' + name
+  made.set(key, m)
+  return m
+}

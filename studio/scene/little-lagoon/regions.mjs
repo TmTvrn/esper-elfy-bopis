@@ -1,0 +1,18 @@
+// Which part of the picture each piece is responsible for, and what it takes away from the old room as soon as it is `ready`.
+//   crop      parts of the picture, [left, top, right, bottom] from 0 to 1. The first is the main one.
+//   replaces  boxes [x0, y0, z0, x1, y1, z1] in the room's frame. `only` and `not` choose by the name of the old thing.
+const LIVING = /host |people|fig_|jelly/
+export const REGIONS = {
+  floor: {crop: [[0, 0.66, 1, 1], [0.86, 0, 1, 1]], replaces: [{box: [-7, -0.3, -18, 9, 0.06, 0.6]}, {box: [2.2, -0.3, -2.4, 9, 5.2, 0.6]}]},
+  ceiling: {crop: [[0.27, 0, 0.77, 0.32]], replaces: [{box: [-1.9, 2.2, -6.5, 2.35, 5.2, 0.6]}, {box: [-5.6, 2.9, -12, 3.2, 5.2, -6.5]}, {only: /ripplePanel|lagoonShaft|lagoonLightPool/}]},
+  crystals: {
+    crop: [[0, 0, 0.36, 0.36], [0.66, 0, 0.95, 0.36]],
+    replaces: [{box: [-7, 0.06, -4.2, -3.55, 5.2, 0.6], not: LIVING}, {box: [-7, 1.95, -6.5, -1.9, 5.2, 0.6]}, {box: [2.35, 2.1, -6.5, 9, 5.2, -2.4]}, {box: [3.1, 0.06, -4.2, 9, 5.2, -2.4], not: LIVING}, {only: /cut agate arch/}],
+  },
+  submarine: {crop: [[0, 0.38, 0.34, 0.86]], replaces: [{box: [-4.1, 0.06, -4.3, -1.1, 1.95, -2.4], not: LIVING}]},
+  table: {crop: [[0.3, 0.46, 0.72, 0.8]], replaces: [{box: [-1.6, 0.06, -5.25, 1.66, 1.75, -2.6], not: LIVING}]},
+  sniffle: {crop: [[0.02, 0.22, 0.33, 0.62]], replaces: [{box: [-5.8, 0.06, -12, -2.6, 2.95, -4.2], not: /people|fig_/}]},
+  shelves: {crop: [[0.31, 0.24, 0.65, 0.56]], replaces: [{box: [-2.6, 0.06, -18, 3.2, 4, -6.6], not: /people|fig_/}, {box: [-2.6, 0.06, -6.6, 1.6, 4, -5.25], not: LIVING}]},
+  washroom: {crop: [[0.63, 0.24, 0.94, 0.76]], replaces: [{box: [1.6, 0.06, -6.6, 3.2, 3, -3.2], not: LIVING}, {box: [3.2, 0.06, -12, 9, 3.2, -4.2], not: LIVING}]},
+  crew: {crop: [[0.29, 0.38, 0.65, 0.76]], replaces: [{box: [-2.4, 0.06, -6.6, 1.6, 2.2, -3], only: LIVING}]},
+}

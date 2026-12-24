@@ -1,0 +1,7 @@
+{
+  "title": "Little Lagoon",
+  "view": "artLagoon",
+  "origin": [-30.5, 0.08, -40],
+  "box": [-7, -0.3, -18, 9, 5.2, 0.6],
+  "camera": {"at": [0, 1.57, 0], "look": [0.2, 1.1, -5], "fov": 70}
+}

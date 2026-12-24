@@ -1,0 +1,37 @@
+// Draws one piece beside the finished picture:   node studio/scene/look.mjs table
+//   all          the whole room          materials    every shared material
+// Writes little-lagoon/sheets/<piece>.webp: picture and ours, outlines on each other, differences with cells, then the piece alone from four sides.
+import {mkdirSync, writeFileSync} from 'node:fs'
+import {dirname, join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {inPark} from '../../park/tools/lib/browser.mjs'
+import {takeTurn} from '../../park/tools/lib/turns.mjs'
+
+const here = dirname(fileURLToPath(import.meta.url)),
+  room = 'little-lagoon',
+  piece = process.argv[2]
+if (!piece) throw Error('node studio/scene/look.mjs <piece>, for example table')
+const end = await takeTurn('lab')
+let bad = ''
+try {
+  await inPark(`/scene/${room}?save&piece=${piece}${process.argv[3] || ''}`, async page => {
+    page.on('pageerror', e => (bad ||= e.message))
+    page.on('response', r => r.status() >= 500 && (bad ||= 'did not load: ' + r.url()))
+    page.on('console', m => (m.type() === 'error' || /THREE|shader/i.test(m.text())) && !/favicon|404/.test(m.text()) && console.error(m.text().slice(0, 1500)))
+    const stop = Date.now() + 75e3
+    while (!bad && Date.now() < stop && !(await page.evaluate(() => !!window.sheet).catch(() => false))) await new Promise(r => setTimeout(r, 200))
+    if (bad) throw Error(bad)
+    const s = await page.evaluate(() => window.sheet)
+    if (!s) throw Error('the page did not finish')
+    const put = (f, d) => writeFileSync(join(here, room, 'sheets', f), Buffer.from(d.split(',')[1], 'base64'))
+    mkdirSync(join(here, room, 'sheets'), {recursive: true})
+    put(piece + '.webp', s.picture)
+    if (piece === 'all') put('view.webp', s.view)
+    console.log(s.lines.join('\n') + `\npicture: studio/scene/${room}/sheets/${piece}.webp`)
+  }, {viewport: {width: 1672, height: 941}})
+} catch (e) {
+  console.error(e.message)
+  process.exitCode = 1
+} finally {
+  end()
+}
