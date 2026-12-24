@@ -3,7 +3,7 @@
 import {Set3, T, block, turned, slab, tube, ball, TAU, PI} from '../../../style/pbr/kit.mjs'
 import {plip} from './plip.mjs'
 import {BACK, WATER, LOOK, put, rnd, prism, ribbon, circle, quad, skin} from './table/shapes.mjs'
-import {boat} from './table/boats.mjs'
+import {BOATS, boats, ripple} from './table/fleet.mjs'
 import {beacon, float, pebble} from './table/beacon.mjs'
 import {bucket, net, handle, towel} from './table/things.mjs'
 
@@ -134,12 +134,6 @@ function carving(s) {
   put(s, 'cream', slab(ribbon(wave, t => 0.012 + 0.024 * Math.sin(PI * t), 36), 0.05, 0.01), {at})
 }
 
-/** An oval ripple lying on water or floor. */
-function ripple(s, x, y, z, rx, rz, turn = 0, thick = 0.006) {
-  const pts = Array.from({length: 28}, (_, i) => [rx * Math.cos((i / 28) * TAU), 0, rz * Math.sin((i / 28) * TAU)])
-  put(s, 'foam', tube(pts, thick, {n: 4, closed: true, steps: 40}), {at: [x, y, z], turn: [0, turn, 0], size: [1, 0.35, 1]})
-}
-
 function water(s) {
   put(s, 'water', new T.PlaneGeometry(2.93, 0.76, 1, 1).rotateX(-PI / 2), {at: [0.265, WATER, -3.68]})
   const thread = (pts, r) => put(s, 'foam', tube(pts, t => r * (1 - 0.3 * t + 0.2 * Math.sin(t * 19)), {n: 5}))
@@ -154,56 +148,6 @@ function water(s) {
   for (const [x, y, r] of [[-0.47, 0.52, 0.007], [-0.474, 0.41, 0.0055], [-0.466, 0.24, 0.0045], [1.065, 0.2, 0.006], [1.008, 0.4, 0.0055], [1.095, 0.3, 0.0045]]) drop(x, y, r)
   for (const [r, t] of [[0.05, 0.007], [0.11, 0.0055], [0.18, 0.004]]) ripple(s, 1.05, 0.004, -3.15, r, r * 0.55, 0, t)
   for (let i = 0; i < 7; i++) put(s, 'foam', ball(0.011 - 0.001 * i, 0), {at: [1.05 + 0.05 * Math.cos(i * 2.4), 0.012 + 0.008 * (i % 3), -3.16 + 0.03 * Math.sin(i * 2.4)]})
-}
-
-/** A ripple broken into arcs. */
-function arcs(s, x, y, z, rx, rz, turn, thick, list) {
-  for (const [from, to] of list) {
-    const pts = Array.from({length: 9}, (_, i) => {
-      const a = (from + ((to - from) * i) / 8) * TAU
-      return [rx * Math.cos(a), 0, rz * Math.sin(a)]
-    })
-    put(s, 'foam', tube(pts, t => thick * (0.35 + 0.65 * Math.sin(PI * t)), {n: 4}), {at: [x, y, z], turn: [0, turn, 0], size: [1, 0.35, 1]})
-  }
-}
-
-const BOATS = [
-  // name, middle, yaw, how fast it bobs
-  {name: 'blue', at: [-0.69, WATER - 0.022, -3.57], yaw: -0.14, beat: 1.7},
-  {name: 'red', at: [-0.38, WATER - 0.03, -3.9], yaw: -0.2, beat: 1.25},
-  {name: 'cream', at: [1.33, WATER - 0.026, -3.59], yaw: PI + 0.56, beat: 1.45},
-]
-const hullWood = (a, b) => ['wood', {a, b, c: a, along: 'x', wear: 0.3, rough: 0.34, coat: 0.6}]
-const sailCloth = a => ['cloth', {a, b: a, c: '#fff3dc', k: [220, 0.3], wear: 0, side: 'both'}]
-
-function boats(s) {
-  const cream = sailCloth('#f2ddb4')
-  const plans = {
-    blue: {L: 0.33, tall: 0.385, cols: {wood: hullWood('#f0782a', '#c04e18'), pale: cream, blue: sailCloth('#3f78d4')}, big: {reach: 0.42, high: 1, bands: ['blue', 'pale', 'blue', 'pale', 'blue']}, small: {reach: -0.34, high: 0.86, color: 'pale'}},
-    red: {L: 0.54, tall: 0.68, cols: {wood: hullWood('#f2a628', '#c87a14'), pale: sailCloth('#efcfa4'), red: sailCloth('#d3262c')}, big: {reach: 0.46, high: 1, color: 'red'}, small: {reach: -0.4, high: 0.92, color: 'pale'}, mark: {name: 'drop', color: 'pale'}},
-    cream: {L: 0.43, tall: 0.59, cols: {wood: hullWood('#ea7024', '#b84816'), pale: cream}, big: {reach: -0.46, high: 1, color: 'pale'}, small: {reach: 0.41, high: 0.9, color: 'pale'}, mark: {name: 'ring', color: 'wood'}},
-  }
-  // the cream boat is turned about, so its sails are planned mirrored
-  plans.cream.big.reach *= -1
-  plans.cream.small.reach *= -1
-  // the striped boat has its waves on the small cream sail
-  plans.blue.mark = {name: 'wave', color: 'blue'}
-  plans.blue.markOn = 'small'
-  for (const b of BOATS) {
-    s.part(b.name, b.at)
-    const p = plans[b.name]
-    boat(s, {...p, into: b.name, yaw: b.yaw})
-    arcs(s, b.at[0], WATER + 0.003, b.at[2], p.L * 0.6, p.L * 0.29, b.yaw, 0.019, [[0.03, 0.27], [0.32, 0.49], [0.55, 0.8], [0.85, 0.97]])
-    ripple(s, b.at[0] + 0.01, WATER + 0.002, b.at[2], p.L * 0.82, p.L * 0.42, b.yaw, 0.012)
-  }
-  // the little one on the floor stays still
-  boat(s, {
-    L: 0.28, tall: 0.34, H: 0.072, at: [0.05, -0.012, -3.05], yaw: 0.12,
-    cols: {wood: LOOK.gloss, pale: LOOK.linen, mast: LOOK.bamboo, deck: LOOK.bamboo},
-    big: {reach: 0.4, high: 1, color: 'pale'}, small: {reach: -0.33, high: 0.82, color: 'pale'},
-  })
-  for (const [r, t] of [[0.18, 0.005], [0.25, 0.0035]]) ripple(s, 0.05, 0.003, -3.05, r, r * 0.45, 0.12, t)
-  for (const [x, z, rx] of [[-0.81, -3.04, 0.19], [-0.45, -3.05, 0.17]]) ripple(s, x, 0.002, z, rx, rx * 0.6, 0, 0.0025)
 }
 
 export function build() {

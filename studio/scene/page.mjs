@@ -46,7 +46,7 @@ async function oldRoom(gone) {
       return x
     }),
   )
-  const rules = [GUESTS, ...gone.flatMap(g => REGIONS[g].replaces)],
+  const rules = [GUESTS, ...gone.flatMap(g => REGIONS[g].replaces || [])],
     k = head.size / 32767
   const hidden = (x, y, z, say) =>
     rules.some(({box: b, only, not}) => (!b || (x > b[0] && y > b[1] && z > b[2] && x < b[3] && y < b[4] && z < b[5])) && (!only || only.test(say)) && !not?.test(say))
@@ -119,8 +119,8 @@ const home = () => {
 }
 home()
 const all = Object.keys(PIECES).filter(p => PIECES[p].ready),
-  unknown = piece && piece !== 'all' && piece !== 'materials' && !PIECES[piece]
-if (unknown) throw Error(`no piece ${piece}. There are: ${Object.keys(PIECES).join(', ')}`)
+  unknown = piece && piece !== 'all' && piece !== 'materials' && !REGIONS[piece]
+if (unknown) throw Error(`no piece ${piece}. There are: ${Object.keys(REGIONS).join(', ')}`)
 const old = q.has('bare') ? new T.Group() : await oldRoom(q.has('gone') ? Object.keys(REGIONS) : all)
 world.add(old)
 const lagoon = buildLagoon()
@@ -210,7 +210,7 @@ const crop = (img, [x0, y0, x1, y1], w) => {
 }
 /** The piece alone on gray, from four sides. */
 function around(name, w, h) {
-  const g = lagoon.children.find(c => c.name === name),
+  const g = lagoon.children.find(c => c.name === (REGIONS[name].of || name)),
     [out, o] = page(4 * w, h)
   if (!g) return out
   const f = REGIONS[name].focus,
@@ -272,7 +272,7 @@ async function sheet() {
   const scores = parts.flatMap(p => p.scores).sort((p, q) => q[1] - p[1])
   let faces = 0,
     meshes = 0
-  const whole = piece === 'all' ? lagoon : lagoon.children.find(c => c.name === piece)
+  const whole = piece === 'all' ? lagoon : lagoon.children.find(c => c.name === (REGIONS[piece].of || piece))
   whole?.traverse(m => m.isMesh && (meshes++, (faces += ((m.geometry.index?.count || m.geometry.attributes.position.count) / 3) * (m.isInstancedMesh ? m.count : 1))))
   const total = scores.reduce((s, x) => s + x[1], 0) / scores.length
   return {
