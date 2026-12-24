@@ -150,7 +150,7 @@ export function mirrorRoom(renderer, scene, at, size = 128) {
 }
 
 /** A soft halo around every glowing bulb in the room: finds the lumps of `lamp` material by itself. One mesh, one draw. */
-export function halos(group, isLamp, {size = 3, power = 0.45} = {}) {
+export function halos(group, isLamp, {size = 3, power = 0.24} = {}) {
   const found = [],
     v = new T.Vector3(),
     home = group.matrixWorld.clone().invert(),
@@ -179,7 +179,7 @@ export function halos(group, isLamp, {size = 3, power = 0.45} = {}) {
     for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
       at.push(c.x, c.y, c.z)
       uv.push(x * wide, y * wide)
-      tint.push(color.r ** 1.6 * power, color.g ** 1.6 * power, color.b ** 1.6 * power) // deeper than the bulb, or it washes it out
+      tint.push(power, power * (0.3 + 0.45 * color.g), power * 0.35 * color.b) // yellower than the bulb: light added to orange turns pink
     }
     index.push(n, n + 1, n + 2, n, n + 2, n + 3)
   }

@@ -19,7 +19,7 @@ const TONES = {pink: ['mid', 'pink'], deep: ['deep', 'mid'], dark: ['dark', 'dee
 const BRANCH = {a: '#b87434', b: '#5a3014', coat: 0.4, along: 'x', wear: 0.3}
 const ROPE = {a: '#c9a36a', b: '#6f4a28', c: '#efd9ab', wear: 0.2}
 const WARM = {a: '#ffe4a8', b: '#c89048', c: '#fff2cc', k: [0.02], coat: 0.2, rough: 0.3}
-const LIT = {a: '#ff8c04', b: '#a85c00', c: '#ffd058', k: [1.05]}
+const LIT = {a: '#ffbe3c', b: '#a85c00', c: '#fff2b4', k: [1.05]}
 
 export function build() {
   const s = new Set3('crystals')

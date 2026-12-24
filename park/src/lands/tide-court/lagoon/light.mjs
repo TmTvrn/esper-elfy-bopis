@@ -3,9 +3,9 @@ export const LIGHT = {
   // the ripple window in the ceiling: the main light, with moving water in it
   dome: {at: [0.22, 3.25, -3.95], radius: 1.35, color: '#a8f4ec', power: 17, caustic: 0.9},
   // what bounces around the room
-  fill: {above: '#c4d6d6', below: '#a9a6b4', power: 3.6},
+  fill: {above: '#c4d6d6', below: '#a9a6b4', power: 4},
   // daylight and lamps of the way outside, from behind the guest
-  front: {from: [-0.3, 0.1, 1], color: '#ffe3c4', power: 5.2},
+  front: {from: [-0.3, 0.1, 1], color: '#ffe3c4', power: 3.9},
   lamps: [
     {at: [0.28, 2.87, -4.22], color: '#ffd9a0', power: 1.5, size: 0.06}, // bulb over the table
     {at: [-2.2, 0.33, -2.68], color: '#ffb050', power: 0.55, size: 0.07}, // round lamp of the stage, middle
