@@ -1,14 +1,17 @@
 # NVIDIA SimReady placeholders
 
-[102 local packages](art-source/nvidia.csv) selected from 884 on 14 Dec 2026. The internal copy is in `~/Desktop/Technomancy Tavern/BOPIS sources/NVIDIA` outside Git. All 3,042 source files copied from the selected folders matched SHA-256, excluding macOS sidecars. The local `SHA256SUMS` covers 8,280,874,131 bytes. The CSV has exact USD paths, package IDs and licenses.
+For ready-to-use props, fetch the Git LFS files [operations.glb](art-source/shelf-atlas/display-lab/scenery/operations.glb) (25) and [reserve.glb](art-source/shelf-atlas/display-lab/scenery/reserve.glb) (77). See the [prop guide](art-source/shelf-atlas/display-lab/scenery/operations.md) for scale and node names.
+
+For editable USD sources, cloud agents can run `python3 tools/fetch-nvidia.py` from the repo root with Python 3 and network access. No GitHub login is required. It downloads the [416 MiB release](https://github.com/TmTvrn/esper-elfy-bopis/releases/tag/bopis-nvidia-lean-v1), verifies SHA-256 and installs the library without overwriting an existing copy. Allow 1.6 GiB free during extraction.
+
+[102 local packages](art-source/nvidia.csv) selected from 884 on 14 Dec 2026. The conversion tool reads the Git-ignored folder `art-source/simready/NVIDIA/` by default. Open `Models.html` there to browse the models. The CSV records USD paths, package IDs and licenses. Original sizes and counts in the CSV describe the vendor packages. Each local entry now holds one flattened USD model. Shared color and emissive PNGs in `Textures/` are capped at 512 px. `textures.json` maps original names to shared files. Physics variants, MDL, normal and roughness maps, vendor reports and full-resolution originals were removed. Keep `LICENSE.txt` and the package IDs for attribution.
 
 All 102 packaging manifests say **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**. Keep credits and changes with any used files. Exclude them from the CC0 set. The archive includes groceries, art supplies and maintenance props as temporary stand-ins.
 
 ## Conversion checks
 
-- Each package contains a geometry payload. Keep its textures and directory structure. Test one rack for scale, Z-up orientation, pivots, appearance and simplified collision before repeating it.
-- The source drive already lacked some vendor files listed in the original manifests. Text USD layers reference missing OmniPBR and OmniGlass MDL shaders. Check the preview material or rebuild it from the maps. The waste bin also references a missing glossy-metal ORM map. Use a constant roughness there. Preserve the numbered UDIM tiles on the magazines, kiosk, forklift and second basic shelf.
-- The [Wonder Wheel store](art-source/shelf-atlas/display-lab/scenery/operations.md) uses a reduced GLB from 25 packages. Its racks, cartons and carts share geometry. The remaining packages have only had a file and reference audit.
+- All 102 models reopened with matching mesh counts. The 25-prop converter rebuilt successfully. The USD models retain source geometry for simplification at export. Preserve numbered UDIM tiles. The cleaning caddy color map is available separately for manual use.
+- The [Wonder Wheel store](art-source/shelf-atlas/display-lab/scenery/operations.md) uses a reduced GLB from 25 packages. Its racks, cartons and carts share geometry. The other 77 models are available in the reserve pack and have not been placed in the game.
 
 ## Initial shortlist
 

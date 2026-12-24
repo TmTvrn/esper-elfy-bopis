@@ -33,3 +33,6 @@ archive/*/dist/
 # Shared kits refreshed by tools/refresh-kits.mjs
 /kits/design-kit/
 /kits/agent-kit/
+
+# Local NVIDIA CC BY 4.0 source packages and reports
+/art-source/simready/

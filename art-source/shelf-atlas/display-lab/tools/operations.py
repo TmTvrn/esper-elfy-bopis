@@ -15,7 +15,9 @@ from pxr import Usd, UsdGeom
 
 lab = Path(__file__).resolve().parents[1]
 repo = lab.parents[2]
-sources = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home()/'Desktop/Technomancy Tavern/BOPIS sources/NVIDIA'
+sources = Path(sys.argv[1]) if len(sys.argv) > 1 else repo/'art-source/simready/NVIDIA'
+map_index = sources/'textures.json'
+shared_maps = json.loads(map_index.read_text()) if map_index.exists() else {}
 entries = {r['folder']:r for r in csv.DictReader((repo/'art-source/nvidia.csv').open())}
 models = dict(re.findall(r'^\| `(\w+)` \| `(\w+)` \|$', (lab/'scenery/operations.md').read_text(), re.M))
 
@@ -146,7 +148,11 @@ def build(key, folder, tmp):
                COLOR_0=attr(np.rint(color*255).astype('B'),'VEC4',normalized=True))
     pbr=dict(metallicFactor=0,roughnessFactor=.83)
     if key in textures:
-        image=next(f for f in sorted((entry.parent/'Textures').iterdir()) if '_alb' in f.name.lower())
+        if folder in shared_maps:
+            maps = shared_maps[folder]
+            image = sources/'Textures'/maps[next(n for n in sorted(maps) if '_alb' in n.lower())]
+        else:
+            image=next(f for f in sorted((entry.parent/'Textures').iterdir()) if '_alb' in f.name.lower())
         size=textures[key]
         jpeg=subprocess.check_output(['ffmpeg','-loglevel','error','-threads','1','-i',str(image),'-vf',f'scale={size}:{size}:flags=lanczos','-pix_fmt','yuvj444p','-q:v','3','-frames:v','1','-f','image2pipe','-c:v','mjpeg','-'])
         attrs['TEXCOORD_0']=attr(data[keep,3:],'VEC2')
@@ -163,10 +169,14 @@ def build(key, folder, tmp):
 def chunk(tag,b):
     return struct.pack('<I',len(b))+tag+b
 
-with TemporaryDirectory(prefix='bopis-usd-') as work:
-    for key,folder in models.items():
-        build(key,folder,Path(work))
-doc['buffers']=[dict(byteLength=len(blob))]
-meta=json.dumps(doc,separators=(',',':')).encode()
-chunks=chunk(b'JSON',meta+b' '*(-len(meta)%4))+chunk(b'BIN\0',blob)
-(lab/'scenery/operations.glb').write_bytes(b'glTF'+struct.pack('<II',2,len(chunks)+12)+chunks)
+def save(path):
+    doc['buffers']=[dict(byteLength=len(blob))]
+    meta=json.dumps(doc,separators=(',',':')).encode()
+    chunks=chunk(b'JSON',meta+b' '*(-len(meta)%4))+chunk(b'BIN\0',blob)
+    path.write_bytes(b'glTF'+struct.pack('<II',2,len(chunks)+12)+chunks)
+
+if __name__ == '__main__':
+    with TemporaryDirectory(prefix='bopis-usd-') as work:
+        for key,folder in models.items():
+            build(key,folder,Path(work))
+    save(lab/'scenery/operations.glb')
