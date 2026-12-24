@@ -174,12 +174,12 @@ const BUILD = {
   },
   window: m => m.chamfer(-0.5, 0.5, 0, 1, -0.5, 0.5, 0.035, 0.028, 0.08),
   blister: m => {
-    // the card stands at the front; the clear cover is only its rim, so the picture stays open
+    // the card stands at the front; the clear cover is only a low rim at the edge, so the picture stays open
     m.box(-0.5, 0.5, 0, 0.93, -0.02, 0.2, PRINT, tint(0.8), tint(0.8), tint(0.8), tint(0.8), CARD)
     m.slab([[-0.2, 0.93], [0.2, 0.93], [0.13, 1], [-0.13, 1]], -0.02, 0.2, tint(1), tint(0.8), null)
     m.quad([-0.06, 0.945, 0.21], [0.06, 0.945, 0.21], [0.06, 0.975, 0.21], [-0.06, 0.975, 0.21], INK)
-    for (const [x0, x1, y0, y1] of [[-0.475, -0.455, 0.38, 0.83], [0.455, 0.475, 0.38, 0.83], [-0.475, 0.475, 0.83, 0.843]])
-      m.box(x0, x1, y0, y1, 0.2, 0.5, METAL, METAL, METAL, null, null)
+    for (const [x0, x1, y0, y1] of [[-0.49, -0.47, 0.01, 0.92], [0.47, 0.49, 0.01, 0.92], [-0.49, 0.49, 0.905, 0.92]])
+      m.box(x0, x1, y0, y1, 0.2, 0.3, METAL, METAL, METAL, null, null)
   },
   card: m => {
     m.box(-0.5, 0.5, 0, 0.95, -0.5, 0.5, PRINT, tint(0.85))
@@ -199,7 +199,7 @@ const BUILD = {
       tint(0.7),
     )
     m.box(-0.46, 0.46, 0.8, 1, -0.07, 0.07, PRINT, tint(0.9), tint(1), tint(0.8), null, v => [v[0] + 0.5, v[1]])
-    m.quad([-0.07, 0.93, 0.08], [0.07, 0.93, 0.08], [0.07, 0.965, 0.08], [-0.07, 0.965, 0.08], INK)
+    m.quad([-0.07, 0.965, 0.08], [0.07, 0.965, 0.08], [0.07, 0.99, 0.08], [-0.07, 0.99, 0.08], INK)
   },
   pouch: m => {
     m.loft(

@@ -353,7 +353,7 @@ const CONTAINS = {
   'express-sun': ['milk'],
 }
 
-/** Print the marks into the label band of each food pack's own picture, so they cost no extra draw. */
+/** Print the marks into the corner of each food pack's own picture, so they cost no extra draw. */
 function marked(image) {
   const c = document.createElement('canvas')
   c.width = image.width
@@ -364,23 +364,19 @@ function marked(image) {
   for (const [key, list] of Object.entries(CONTAINS)) {
     const p = P[key]
     if (!p) continue
-    // the cell is the front squeezed square, so the marks are squeezed the same way; they sit just above the name
+    // the cell is the front squeezed square, so the marks are squeezed the same way; they stand in a strip at the lower left
     const a = Math.max(0.5, Math.min(2.2, p.w / p.h)),
-      lines = p.name.split(' ').length < 2 || (a > 1.25 && p.name.length < 16) ? 1 : 2
-    const r = size * 0.068,
+      r = size * 0.05,
       step = 2.4 * r,
-      wide = step * list.length + r * 0.4
+      tall = step * list.length + r * 0.4
     g.save()
-    g.translate(
-      (p.cell % DATA.grid) * size + size / 2,
-      Math.floor(p.cell / DATA.grid) * size + size * (lines < 2 ? 0.705 : 0.615) - r * 1.15,
-    )
+    g.translate((p.cell % DATA.grid) * size + size * 0.04, (Math.floor(p.cell / DATA.grid) + 0.96) * size)
     g.scale(Math.min(1, 1 / a), Math.min(1, a))
     g.fillStyle = '#fffaf0'
     g.beginPath()
-    g.roundRect(-wide / 2, -r * 1.3, wide, r * 2.6, r * 1.2)
+    g.roundRect(0, -tall, r * 2.6, tall, r * 1.2)
     g.fill()
-    allergenRow(g, list, (-step * list.length) / 2 + r * 0.2, 0, r)
+    list.forEach((what, i) => allergenRow(g, [what], r * 0.1, -r * 1.4 - step * i, r))
     g.restore()
   }
   return c

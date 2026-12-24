@@ -1,6 +1,7 @@
 // node print.mjs sheet out.jpg [names...]   a contact sheet, large and at shelf size
 //   --file=12 before the names reads only the design files that start with 12
 // node print.mjs build                      SVGs, the park's picture sheet, and the shelf fronts
+import {dirname} from 'node:path'
 import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {launchBrowser} from '../../park/tools/lib/browser.mjs'
@@ -88,7 +89,7 @@ if (job === 'build') {
       },
       {list, w, h, quality},
     )
-  const save = async (path, ...a) => writeFileSync(here(path), Buffer.from(await webp(...a), 'base64'))
+  const save = async (path, ...a) => (mkdirSync(dirname(here(path)), {recursive: true}), writeFileSync(here(path), Buffer.from(await webp(...a), 'base64')))
   await save('../../park/assets/studio-prints.webp', items.map(q => ({...q, src: src(q.k)})), SIZE, height, 0.88)
   const table = Object.fromEntries(items.map(q => [q.k, [q.x, q.y, q.w, q.h]]).sort())
   writeFileSync(here('../../park/data/studio-prints.json'), JSON.stringify({size: [SIZE, height], prints: table}).replace(/\],/g, '],\n') + '\n')
@@ -96,7 +97,7 @@ if (job === 'build') {
   for (const k of Object.keys(all).filter(k => shelf(k)))
     await save(`../../park/tools/bakes/shelf_fill/prints/${k}.webp`, [{src: src(k), x: 0, y: 0, w: 512, h: 512}], 512, 512, 0.95)
   mkdirSync(here('svg'), {recursive: true})
-  for (const k of Object.keys(all)) writeFileSync(here(`svg/${k}.svg`), draw(k))
+  for (const k of Object.keys(all)) writeFileSync(here(`svg/${k.replace('/', '__')}.svg`), draw(k))
   console.log(Object.keys(all).length, 'designs, sheet', SIZE, 'x', height)
 }
 await browser.close()

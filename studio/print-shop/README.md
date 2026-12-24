@@ -1,6 +1,6 @@
 # The print shop
 
-192 labels, boxes, marquees and posters for the park. All of it is SVG written in code, with the lettering turned into outlines, so any design can be printed at any size. Files `01` to `05` are things that had no logo or packaging picture to go by. Files `11` to `19` are shelf products; where a brand already had an approved logo or picture, its idea was redrawn. It is original work, public and CC0.
+285 labels, boxes, marquees and posters for the park. All of it is SVG written in code, with the lettering turned into outlines, so any design can be printed at any size. Files `01` to `05` are things that had no logo or packaging picture to go by. Files `11` to `29` are the fronts of every shelf product; where a brand already had an approved logo or picture, its idea was redrawn. It is original work, public and CC0.
 
 | Folder or file | What it is |
 |---|---|
@@ -39,6 +39,15 @@
 | `17-toys` | Fuzzy Theory, Plushtosh, Drop Trio, Stillgrove, Veyr, Snugbug, Pogoform, Root & Rising |
 | `18-street-food` | Sprout Riot, Jelly Milk, Melt House, Curlcrop |
 | `19-pantry` | Wildcell, Icespore, Moonmilk, Embercup, Petalwhip, Rare Candy, Zoomchews, Bluebellion, Citralore, Fireroot, Rootkind, Sapstone |
+| `21-pocket` | Sunpogo, Mintkind, Solarchew, Void Snacks, Licoria, Chromabyte, Quantum Cookies |
+| `22-treats` | Solthread, Solghee, Sweet Mycelia, Prismelt, Asphalt Jelly, Mondomold, Mutation Station, Gunkworks, Paintpuddle, Scribblepop |
+| `23-scent` | Bad Apple, Dead Battery Society, Velvet Chainsaw, Velvet Comet, Static Bloom, Windveil, Hazard Pulse, Crush Protocol, Charmstorm, blinkcase |
+| `24-worn` | Basement UFO, Cloudberry Rain, Ravine Club, ZipZap, Bunker Boy, Nightcrawler Club, GlowClip, Wingman, Pod Guard, Sector 13 |
+| `25-wheels` | Dirt Angel, Radbug, Zoomkin, Foamline, Break Form, Bolt Crew, Arc Forge |
+| `26-home` | Ember Glass, Loamlight, BlobLight, Peppermoon, Kiln and Line, Wildflower Frequency, Vibrance, Echo Pulse, Plant Room |
+| `27-garden` | Stillgrove, Mudberry Garden Club, Gyreway, Think Drip, Tideform, Archways |
+| `28-water` | Blue Basin, Blueberry Current, Tumbletub, Sunclub, Pop Ops, Updraft, Fix Flow, RIFT |
+| `29-play` | Baby Muscles, Nibbin, Oddbean, Bramblepop, Clickle Lab, Doodlevolt, Latch, Cryptid Department, Rotten Cherry Arcade, Taffy Circuit |
 
 ## Rules
 
@@ -60,6 +69,6 @@ node studio/print-shop/print.mjs sheet sheet.jpg windup relay
 node studio/print-shop/print.mjs build
 ```
 
-`--file=12` before the names reads only that design file. `build` writes `park/assets/studio-prints.webp` with `park/data/studio-prints.json`. A design named after a product in `park/data/shelf-fill.json` becomes that product's front instead, in `park/tools/bakes/shelf_fill/prints/`. After changing one of those, bake the shelves again (see [the park's bakes](../../park/ARCHITECTURE.md)). In the park, `park/src/merchandise/studio-prints.mjs` hangs a print on a wall, a box or a disc.
+`--file=12` before the names reads only that design file. `build` writes `park/assets/studio-prints.webp` with `park/data/studio-prints.json`. Every shelf product needs one: the bake has no other source of fronts. A design named after a product in `park/data/shelf-fill.json` becomes that product's front instead, in `park/tools/bakes/shelf_fill/prints/`. After changing one of those, bake the shelves again (see [the park's bakes](../../park/ARCHITECTURE.md)). In the park, `park/src/merchandise/studio-prints.mjs` hangs a print on a wall, a box or a disc.
 
 The typefaces come from npm through Fontsource, all under the SIL Open Font License. Only their outlines are in the drawings; no font file is stored here or shipped with the game.

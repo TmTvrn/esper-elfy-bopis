@@ -7,7 +7,6 @@ PRICE={r['id']:int(r['price']) for r in read_tsv(ROOT/'coordination/vendor/stock
 PROD={r['id']:r for r in read_tsv(DATA/'shelf-fill-products.tsv')}
 FILL=read_tsv(DATA/'shelf-fill-plan.tsv')
 GRID=16; CELL=4096//GRID
-GRID=16; CELL=4096//GRID
 # ---------- pack shape per product (names match src/merchandise/pack-shapes.mjs)
 SHAPE={}
 for shape,ids in {
@@ -54,27 +53,6 @@ NAME={'garden-eden':'Garden Haven'}
 MAKER.update({'tom-neff-tile-mist-alcove':'Stillgrove','elk-and-bear-garden-kit':'Stillgrove','yard-solutions-turning-tree':'Stillgrove','noahs-ark-terrace':'Stillgrove',
  'fuzion-core':'Veyr','jireh-updraft':'Updraft','lk-link-kit':'Bolt Crew','matts-latch-hideout':'Latch'})
 NAME.update({'jireh-updraft':'Sky Seeds','matts-latch-hideout':'Pocket Hideout'})
-# ---------- hand palettes (ground, ink-accent) and motifs for lines with no usable approved print
-DRAWN={
- 'express-corn':('#c9262e','#ffe27a','puffs'),'express-puff':('#4a2f8f','#ffb8e6','puffs'),'express-curl':('#1f7a5c','#d9ff8a','swirl'),
- 'sip-blue':('#1c43c9','#7fe4ff','cup'),'sip-pink':('#c51f7f','#ffd1ee','cup'),'sip-lime':('#3f8f1d','#e8ff6a','cup'),
- 'pond-dewdrop_minnow':('#0f6e8c','#9bf6e4','blob'),'pond-drip_harpist':('#31508f','#b9c8ff','harp'),'pond-drowned_bather_3d':('#1c5a55','#c6f26b','bather'),
- 'calyx-dawn':('#b4492f','#ffd9a0','prism'),'calyx-tide':('#136a86','#a8f4ff','prism'),'calyx-dusk':('#4b2a7a','#ffb0d8','prism'),
- 'geode-gazestone':('#39235f','#6ff2ff','geode'),'geode-quakebelly':('#6a2a1e','#ffb14a','geode'),'geode-corona':('#8a1f5c','#ffe866','geode'),'geode-sulkstone':('#243a4f','#b497ff','geode'),
- 'grins-frill_gulper':('#3b1030','#9dfc5c','grin'),'grins-maw_maiden':('#5a0f22','#ff9ad1','grin'),'grins-ribcage_brute':('#1f1a35','#ffb63d','grin'),
- 'grins-seam_stalker':('#12302f','#7ff7d4','grin'),'grins-mab_milktooth':('#3a1c52','#fff0a8','grin'),'grins-apron_ghoul':('#43210f','#c8e85a','grin'),
- 'riftwick-box':('#261a63','#ff8a3d','rift'),'finders-and-keepers':('#14594a','#ffcf4d','keys'),'rooms-on-a-reel':('#7a2448','#ffe3b0','reel'),
- 'odd-orchid-apparel-sorbet':('#e2627b','#fff0c2','garment'),'odd-orchid-apparel-heart':('#7c3fa8','#ffc2d8','garment'),
- 'packier-expedition-pack':('#2f5d3a','#ffb347','pack'),'sludge-wink':('#4a1d6b','#9dff3f','blob'),
- 'night-wildcell-brightseed':('#b8321f','#ffe9a6','puffs'),
- # their old prints carry the retired names
- 'garden-eden':('#2f6b3a','#ffd86b','swirl'),'tide-spray':('#1565a8','#ffd34a','cup'),'tide-triple':('#0f7f86','#ffe27a','puffs'),
-}
-# Rejected art: draw these instead of loading the print (stock.md, products.tsv art_flag).
-MOTIF_FALLBACK={'field-office-press-pocket-guide':('#1f4f6b','#f4d27a','keys'),'buck-wild-camp-kitchen':('#7a4a18','#ffd98a','pan'),
- 'campoodle-nesting-flask':('#2c5c4a','#ffc56b','cup'),'coat-field-folding-room':('#43557f','#ff8f5c','prism'),'common-scent-gift-set':('#8a5a1c','#ffe1a8','prism'),
- 'velvet-zip-letter-pockets':('#5b2a6e','#8ff0d0','garment'),'phantom-picnic-pouch':('#24305e','#c9a6ff','blob'),'fuzzy-theory-plush-and-clip':('#b8436a','#ffe0ea','blob'),
- 'plushtosh-pillow-wrap':('#6a4bb0','#ffd0f0','blob'),'fern-spiral-grove':('#1d6a50','#c8ff9a','swirl'),'nightcrawler-field-lamp':('#2b1550','#b6ff4d','lamp')}
 DEPT={ # back panel, shelf board, front lip, price rail
  'S1':('#2f5d9e','#e9d9b0','#ffc84d','#f2ead2'),'S2':('#d4533f','#f3e6c8','#2fc3c9','#fff3d6'),'S3':('#3f7d34','#d7c9a2','#b6f23c','#efe9cf'),
  'S4':('#5a3f9a','#eadfc0','#ff9e57','#f6ecd4'),'S5':('#4b3a6e','#d8c6a4','#f6c552','#efe4cc'),'SD':('#8c3f2a','#e5c89b','#36c9b0','#f4e3c0'),
@@ -85,12 +63,9 @@ DEPT={ # back panel, shelf board, front lip, price rail
  'L5':('#343c78','#e6dcc8','#ff8f6b','#f4eee0'),'L6':('#8a1f4a','#eed6a6','#ffd766','#fbecc8'),'A1':('#2b2a6b','#e8d6e8','#f6b8ff','#f8eefa'),
  'A2':('#0f5f70','#e2dcc0','#ffd866','#f2efd8'),'A3':('#6e4a86','#f1e2d4','#ffc1a1','#fbf0e6'),'A3S':('#8e3046','#f0dcb8','#c9ef6a','#fbeecf'),
  'A4':('#1f6b3f','#dcc596','#ffd25a','#f1e7c4'),'PR':('#c4572b','#efe2c2','#45c7b8','#fff2d4')}
-def hexrgb(h):return tuple(int(h[i:i+2],16) for i in (1,3,5))
 def rgbhex(c):return '#%02x%02x%02x'%tuple(max(0,min(255,int(v))) for v in c)
-def mix(a,b,t):return tuple(int(a[i]*(1-t)+b[i]*t) for i in range(3))
 def lum(c):return .299*c[0]+.587*c[1]+.114*c[2]
 def contrast_ink(bg):return (255,247,222) if lum(bg)<150 else (32,24,58)
-def title(s):return ' '.join(w if not w else w[0].upper()+w[1:] for w in s.replace('__',' ').replace('-',' ').replace('_',' ').split())
 def info(k):
     if k.startswith('vendor/'):
         name={'vendor/toys__dirt-angel-trail-racer':('Trail Racer','Dirt Angel'),'vendor/gear__radbug-remote-runner':('Radbug Runner','Radbug')}[k]
