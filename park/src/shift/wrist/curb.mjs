@@ -2,6 +2,7 @@
 // will wait and how they feel. The two most urgent are written out. The rest is one small pod that wears the worst mood it hides.
 import {make, dress, createFace, icon} from './kit.mjs'
 import {duePill} from './tote-pods.mjs'
+import {PILL} from './glance-glass.mjs'
 
 const FEEL = [96, 62, 34, 6], // moods 0 to 3 as the face shows them
   PATIENCE = 150, // seconds a guest waits at the most; only the ring needs it
@@ -22,13 +23,13 @@ function row(cls) {
     due = duePill(),
     ring = make('div', 'pic', [
       {
-        html: `<svg viewBox="0 0 60 60"><path class="groove" d="${ROUND}"/><path class="level" d="${ROUND}" pathLength="100" stroke-dasharray="100 200"/></svg>`,
+        html: `<svg viewBox="0 0 60 60"><circle class="bed" cx="30" cy="30" r="26"/><path class="groove" d="${ROUND}"/><path class="level" d="${ROUND}" pathLength="100" stroke-dasharray="100 200"/></svg>`,
       },
       face.el,
     ]),
     el = make('div', cls, [bay, make('div', 'words', [name, line]), due.el, ring]),
     level = ring.querySelector('.level')
-  dress(el, {shape: 'bean', lift: 2})
+  dress(el, {shape: PILL, lift: 2})
   let mood = null
   return {
     el,

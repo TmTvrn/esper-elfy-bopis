@@ -3,6 +3,7 @@
 import * as T from 'three'
 import {make, dress, toy} from './kit.mjs'
 import {LEVEL} from '../sim/work-terms.mjs'
+import {PILL} from './glance-glass.mjs'
 
 const ORDER = ['B', '0', '1', '2']
 function ringPicture() {
@@ -24,7 +25,7 @@ export function createSonar({root, scene, cam, spotOf, still}) {
   const tag = make('div', 'pinned'),
     arrow = make('i', 'way'),
     words = make('small')
-  dress(tag, {shape: 'pod', lift: 2})
+  dress(tag, {shape: PILL, lift: 2})
   root.append(tag)
   let rings = null,
     until = 0,

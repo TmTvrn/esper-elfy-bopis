@@ -1,5 +1,6 @@
 // What is in your hand, and what you are asked to choose from. Both sit low in the middle, where the hands are.
 import {make, dress, toy, icon, voice} from './kit.mjs'
+import {PILL} from './glance-glass.mjs'
 
 const letters = codes => codes.map(c => `<b class="code">${c}</b>`).join('')
 /** act(name, value) goes to the day. keyFor(action): what to press for it. */
@@ -9,7 +10,7 @@ export function createPalm({act, keyFor}) {
     ask = make('div', 'ask', [make('b', 'title'), make('div', 'options')]),
     title = ask.firstChild,
     options = ask.lastChild
-  dress(hand, {shape: 'pod', lift: 2})
+  dress(hand, {shape: PILL, lift: 2})
   el.append(ask, hand)
   let held = '',
     asked = ''
@@ -63,11 +64,9 @@ export function createPalm({act, keyFor}) {
               return b
             }),
           )
-          for (const b of options.children) dress(b, {shape: i4(b), lift: 2})
+          for (const b of options.children) dress(b, {shape: PILL, lift: 2})
         }
       }
     },
   }
 }
-/** Every option its own drop: the outer ones lean outward. */
-const i4 = b => (b === b.parentNode.firstChild ? 'bean' : 'pod')

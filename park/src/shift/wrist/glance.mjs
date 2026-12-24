@@ -14,6 +14,7 @@ import {createPalm} from './palm.mjs'
 import {createSonar} from './sonar.mjs'
 import {icon} from './icons.mjs'
 import {promptWords} from './prompt-words.mjs'
+import {PILL, sameGlass} from './glance-glass.mjs'
 
 const READ_EVERY = 0.1, // seconds between two looks at the day
   FAST = 2.2 // at this speed the middle of the picture belongs to the road
@@ -33,16 +34,16 @@ export function createGlance({keyFor, still, sonar, hour, face, touch = () => fa
     tube = createChargeTube({still}),
     prompt = make('div', 'prompt', [make('span', 'dw-key'), make('b', 'spot'), make('span', 'what', [make('b'), make('span', 'rest')])]),
     pinger = make('div', 'pinger', {
-      html: `<svg viewBox="0 0 60 60"><circle class="groove" cx="30" cy="30" r="25"/><circle class="level" cx="30" cy="30" r="25" pathLength="100" stroke-dasharray="100 200" transform="rotate(-90 30 30)"/></svg>${icon('ping')}<span class="dw-key"></span>`,
+      html: `<svg viewBox="0 0 60 60"><defs><radialGradient id="dwlens" cx=".4" cy=".25" r=".85"><stop offset="0" class="p0"/><stop offset=".55" class="p1"/><stop offset="1" class="p2"/></radialGradient></defs><circle class="groove" cx="30" cy="30" r="25.2"/><circle class="level" cx="30" cy="30" r="25.2" pathLength="100" stroke-dasharray="100.5 200" transform="rotate(-90 30 30)"/><circle class="lens" cx="30" cy="30" r="22" fill="url(#dwlens)"/><path class="gleam" d="M11.5 25C13 15.5 21 10.5 30 10.5S47 15.5 48.5 23C41 17 19 17 11.5 25Z"/></svg>${icon('ping')}<span class="dw-key"></span>`,
     })
-  dress(prompt, {shape: 'pod', lift: 2})
+  dress(prompt, {shape: PILL, lift: 2})
   dress(pinger, {shape: 'bead', lift: 2})
-  inPlace.offer.el.classList.add('t-frost') // new, not an emergency
   const spots = {...Object.fromEntries(Object.entries(inPlace).map(([k, p]) => [k, p.el])), charge: tube.el, ping: pinger, prompt},
     away = Object.entries(spots).map(([name, el]) => place(name, el, {hour})).concat(place('prompt', inPlace.talk.answer, {hour})),
     root = placesRoot(),
     ping = createSonar({...sonar, root, still})
   touchPlaces(!!touch())
+  const unwatch = sameGlass(...root.querySelectorAll('.lesson-at,.banner-at,.offer-at'))
   const level = pinger.querySelector('.level'),
     pingKey = pinger.querySelector('.dw-key'),
     [capKey, spot, what, rest] = ['.dw-key', '.spot', '.what b', '.rest'].map(q => prompt.querySelector(q))
@@ -81,7 +82,7 @@ export function createGlance({keyFor, still, sonar, hour, face, touch = () => fa
     }
     const r = Math.round(view.ping.ready * 50) / 50
     if (r !== ready) {
-      level.style.strokeDashoffset = 100 * (1 - r)
+      level.style.strokeDashoffset = 100.5 * (1 - r)
       pinger.classList.toggle('full', r >= 1)
       if (r >= 1 && ready != null) {
         pinger.classList.remove('again')
@@ -118,6 +119,7 @@ export function createGlance({keyFor, still, sonar, hour, face, touch = () => fa
     },
     end() {
       ping.end()
+      unwatch()
       root.classList.remove('behind')
       root.hidden = false
       for (const go of away) go()

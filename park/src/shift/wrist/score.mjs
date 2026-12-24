@@ -2,6 +2,7 @@
 // A change starts where your hands are, says why, and swims up to the number.
 import {make, numeral, createFace, dress, calm} from './kit.mjs'
 import {createReasons} from './score-reasons.mjs'
+import {PILL} from './glance-glass.mjs'
 
 const STAY = 4, // seconds the reason is up
   FAST = 2.2 // at this speed the middle of the picture belongs to the road
@@ -10,7 +11,7 @@ export function createScore() {
     num = numeral('70'),
     note = make('div', 'why'),
     el = make('div', 'score', [face.el, make('div', 'n', num), note])
-  dress(note, {shape: 'pod', lift: 2})
+  dress(note, {shape: PILL, lift: 2})
   let was = null,
     gaze = 0,
     hide = 0
@@ -31,7 +32,7 @@ export function createScore() {
     const root = el.closest('.dw-glance'),
       drop = make('div', 'news', words(d, why))
     if (!root) return tell(d, why)
-    dress(drop, {shape: 'pod', lift: 2})
+    dress(drop, {shape: PILL, lift: 2})
     tone(drop, d)
     root.append(drop)
     const a = drop.getBoundingClientRect(),

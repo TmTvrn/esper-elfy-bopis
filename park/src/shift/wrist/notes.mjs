@@ -4,6 +4,7 @@
 // What answers your own hand stands beside it, under the prompt.
 import {make, dress, icon, whoFace} from './kit.mjs'
 import {taps} from './taps.mjs'
+import {PILL} from './glance-glass.mjs'
 
 const STAY = [5, 9], // seconds a bubble is up: at least, and at most
   LETTERS = 13, // read in a second, by somebody who is also pushing a cart
@@ -27,7 +28,7 @@ export function createNotes({keyFor, face, raise}) {
     answer = make('div', 'answer'),
     said = make('span')
   answer.append(said)
-  dress(answer, {shape: 'pod', lift: 2})
+  dress(answer, {shape: PILL, lift: 2})
   for (const e of [el, answer]) e.setAttribute('role', 'status')
   let up = [], // bubbles, the oldest first: {node, left, age, who}
     faces = [],
@@ -51,7 +52,7 @@ export function createNotes({keyFor, face, raise}) {
   }
   function wear(n) {
     n.node.className = `note ${n.cls} ${TONE[n.tone] || ''} ${n.node.classList.contains('taps') ? 'taps' : ''}`
-    dress(n.node, {shape: n.cls === 'flash' ? 'pod' : 'dropRight', lift: 2})
+    dress(n.node, {shape: PILL, lift: 2})
   }
   function show(n) {
     wear(n)
