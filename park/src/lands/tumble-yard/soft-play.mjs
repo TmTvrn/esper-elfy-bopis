@@ -288,84 +288,279 @@ function walls(b) {
 }
 
 function keeper(b) {
-  // Mendmoss: cream bark skin, a moss hood, a crown of cut fruit, a warm glow under the ribs. It holds the wedge a child just missed.
+  // Mendmoss: cream bark skin with hips & soft belly, thick layered moss cloak & hood, cut-fruit crown,
+  // warm segmented glow under the ribs, and padded hands holding the keystone wedge.
   const BK = '#eadcc0',
-    BK2 = '#a8906e',
+    BK_HI = '#f7ebd4',
+    BK_MD = '#cbb894',
+    BK2 = '#9c8462',
     MS = '#7f9a34',
-    MS2 = '#4d6420',
-    PK = '#ff7fa6'
-  b.lathe(
-    [[0.35, 0], [0.62, 0.16], [0.8, 0.5], [0.78, 0.86], [0.56, 1.18], [0.3, 1.32]],
-    0,
-    0.1,
-    0,
-    {c: [BK2, BK], n: 11, s: [1.05, 1, 0.92]},
-  )
-  for (const s of [-1, 1]) {
-    b.chamfer(0.36, 0.3, 0.5, s * 0.4, 0.17, -0.2, {c: [BK2, BK], r: 0.1})
-    b.bar(
-      [[s * 0.6, 1.12, -0.1], [s * 0.92, 0.92, -0.42], [s * 0.62, 0.86, -0.86]],
-      t => 0.17 - 0.05 * t,
-      {c: [MS2, MS], n: 7},
-    )
-    b.ball(0.15, s * 0.56, 0.86, -0.92, {c: BK, detail: 1})
-    for (const k of [-0.09, 0.03, 0.13]) b.ball(0.055, s * 0.5 + k * 0.4, 0.93, -1.0 + 0.02 * k, {c: BK, detail: 0, s: [1, 1, 1.6]})
-  }
-  for (let i = 0; i < 9; i++) {
-    const t = -PI * 0.86 + (i * PI * 0.72) / 8 - 0.0,
-      r = 0.79
-    b.slab(
-      [[-0.2, 0.2], [0.2, 0.2], [0.12, -0.42], [-0.02, -0.55], [-0.14, -0.36]],
-      0.06,
-      r * cos(t + PI * 0.5) * 0 + 0.8 * sin((i - 4) * 0.62),
-      0.86,
-      0.18 + 0.62 * Math.abs(cos((i - 4) * 0.62)),
-      {c: [MS2, MS], ry: -(i - 4) * 0.62},
-    )
-  }
-  for (const [x, y, r] of [[0, 0.62, 0.17], [-0.3, 0.7, 0.14], [0.3, 0.7, 0.14], [-0.17, 0.42, 0.13], [0.17, 0.42, 0.13], [0, 0.86, 0.13]])
-    b.ball(r, x, y, -0.74 + 0.12 * Math.abs(x) * 2, {c: [PK, '#ffc0d0'], glow: true, detail: 1, s: [1, 1, 0.35]})
-  b.ring(0.44, 0.17, 0, 1.34, 0, {c: [MS2, MS], n: 12, rx: PI / 2, m: 6, s: [1.1, 0.95, 1]})
-  b.at(0, 1.74, -0.02, 0, () => {
-    b.ball(0.56, 0, 0, 0, {c: [BK2, BK], detail: 2, s: [1.12, 0.84, 0.95]})
-    for (const s of [-1, 1]) {
-      b.bar([[s * 0.4, 0.1, -0.44], [s * 0.25, 0.03, -0.54], [s * 0.1, 0.07, -0.56]], 0.034, {c: '#8a3450', n: 5})
-      for (const [u, v] of [[0.5, 0.02], [0.55, -0.12], [0.44, -0.17]])
-        b.ball(0.035, s * u, v, -0.27 + 0.02 * u, {c: BK2, detail: 0})
+    MS_HI = '#a4bd48',
+    MS_MD = '#647d28',
+    MS2 = '#43581c',
+    PK = '#ff7fa6',
+    PK_DK = '#d64874',
+    PK_LT = '#ffc4d4',
+    PLUM = '#7a2b48',
+    DOT = '#5e4c36'
+
+  // Outward-wound loft helper for rings in (cos a, y, +sin a) with prop-kit z-mirroring
+  const loft = (rings, colFn, capBot = null, capTop = null) => {
+    const n = rings[0].length
+    for (let r = 0; r < rings.length - 1; r++) {
+      const A0 = rings[r],
+        B0 = rings[r + 1]
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n,
+          c = colFn(r, i, n)
+        b.tri(A0[i], A0[j], B0[j], {c})
+        b.tri(A0[i], B0[j], B0[i], {c})
+      }
     }
-    b.bar([[-0.14, -0.15, -0.54], [0, -0.2, -0.56], [0.14, -0.15, -0.54]], 0.02, {c: '#8a3450', n: 5})
-    for (let i = 0; i < 11; i++) {
-      const t = (i * tau) / 11
+    if (capBot) {
+      const R0 = rings[0],
+        mid = R0.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map(v => v / n)
+      for (let i = 0; i < n; i++) b.tri(mid, R0[(i + 1) % n], R0[i], {c: capBot})
+    }
+    if (capTop) {
+      const R1 = rings.at(-1),
+        mid = R1.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]).map(v => v / n)
+      for (let i = 0; i < n; i++) b.tri(mid, R1[i], R1[(i + 1) % n], {c: capTop})
+    }
+  }
+
+  // 1. Sturdy stubby mossy-bark legs & feet planted squarely on the floor
+  for (const s of [-1, 1]) {
+    const footRings = [
+      [0.0, 0.24, 0.30, -0.14],
+      [0.10, 0.25, 0.31, -0.13],
+      [0.24, 0.22, 0.24, -0.06],
+      [0.40, 0.24, 0.24, -0.02],
+    ].map(([y, rx, rz, cz]) =>
+      Array.from({length: 8}, (_, i) => {
+        const a = (i * tau) / 8
+        return [s * 0.43 + rx * cos(a), y, cz + rz * sin(a)]
+      }),
+    )
+    loft(footRings, r => (r === 0 ? BK2 : r === 1 ? BK_MD : MS_MD), BK2, MS2)
+  }
+
+  // 2. Organic sculpted torso: wide hips, soft forward belly, subtle vertical bark folds & mossy lower body
+  const bodySpec = [
+    // [y, rx, rz, zShift, foldAmp]
+    [0.22, 0.62, 0.56, -0.04, 0.02],
+    [0.42, 0.84, 0.74, -0.08, 0.04], // rounded hips
+    [0.68, 0.88, 0.80, -0.12, 0.045], // soft forward belly
+    [0.96, 0.80, 0.74, -0.08, 0.04], // mid ribs
+    [1.20, 0.64, 0.60, -0.04, 0.03], // chest under moss yoke
+    [1.38, 0.46, 0.44, -0.02, 0.015], // neck seat
+  ]
+  const BN = 12
+  const bodyRings = bodySpec.map(([y, rx, rz, zs, fa]) =>
+    Array.from({length: BN}, (_, i) => {
+      const a = (i * tau) / BN,
+        // subtle vertical bark ribs/folds on sides & back, smooth soft belly in front
+        fold = 1 + fa * (i % 2 ? 1 : -1) * (sin(a) > -0.3 ? 1 : 0.35)
+      return [rx * fold * cos(a), y, zs + rz * fold * sin(a)]
+    }),
+  )
+  loft(
+    bodyRings,
+    (r, i) => {
+      const a = ((i + 0.5) * tau) / BN,
+        front = -sin(a) // sin(a) < 0 is front (-z)
+      if (r <= 1) return front > 0.35 ? MS_MD : MS2
+      if (r === 2) return front > 0.45 ? MS : i % 2 ? MS_MD : MS2
+      return front > 0.35 ? (i % 2 ? BK : BK_MD) : i % 2 ? BK_MD : BK2
+    },
+    MS2,
+    BK2,
+  )
+
+  // 3. Warm glowing segmented pink fruit-belly nestled under a sculpted mossy rib-rim
+  // Recessed glowing fruit pods on the soft belly (y 0.42..0.88, z ~ -0.82..-0.92)
+  const podSpec = [
+    [0, 0.66, 0.19, -0.88],
+    [-0.24, 0.72, 0.15, -0.82],
+    [0.24, 0.72, 0.15, -0.82],
+    [-0.20, 0.48, 0.145, -0.78],
+    [0.20, 0.48, 0.145, -0.78],
+    [0, 0.44, 0.14, -0.82],
+    [0, 0.86, 0.135, -0.84],
+  ]
+  for (const [px, py, pr, pz] of podSpec)
+    b.ball(pr, px, py, pz, {c: [PK_DK, PK_LT], glow: true, detail: 1, s: [1.05, 0.92, 0.42]})
+  // Sculpted mossy rib-arch bordering the glowing belly fruit
+  b.bar(
+    [
+      [-0.44, 0.52, -0.74],
+      [-0.42, 0.82, -0.78],
+      [-0.18, 0.98, -0.82],
+      [0.18, 0.98, -0.82],
+      [0.42, 0.82, -0.78],
+      [0.44, 0.52, -0.74],
+    ],
+    t => 0.085 - 0.015 * Math.abs(t - 0.5),
+    {c: [MS2, MS_HI], n: 5, seg: 8},
+  )
+
+  // 4. Thick layered scalloped moss shawl/cloak hanging in plump tufts around shoulders, sides, and back
+  // Sculpted upper moss yoke wrapping shoulders
+  b.lathe(
+    [[0.48, 1.38], [0.68, 1.32], [0.84, 1.18], [0.76, 1.06], [0.58, 1.12]],
+    0,
+    0,
+    -0.02,
+    {c: [MS2, MS_HI], n: 12, s: [1.06, 1, 0.96]},
+  )
+  // Helper: plump 3D pointed moss tuft (diamond-section sculpted leaf drape, zero flat paper slabs!)
+  const mossTuft = (ang, yTop, len, w, rTop, rBot, thick, cTop, cBot) => {
+    const ca = cos(ang),
+      sa = sin(ang),
+      tx = -sa,
+      tz = ca
+    const topC = [rTop * ca, yTop, rTop * sa],
+      midL = [rBot * ca - tx * w, yTop - len * 0.52, rBot * sa - tz * w],
+      midR = [rBot * ca + tx * w, yTop - len * 0.52, rBot * sa + tz * w],
+      midO = [(rBot + thick) * ca, yTop - len * 0.46, (rBot + thick) * sa],
+      midI = [(rBot - thick * 0.35) * ca, yTop - len * 0.46, (rBot - thick * 0.35) * sa],
+      tip = [(rBot + thick * 0.35) * ca, yTop - len, (rBot + thick * 0.35) * sa]
+    // Upper outer facets
+    b.tri(topC, midO, midL, {c: cTop})
+    b.tri(topC, midR, midO, {c: cTop})
+    // Lower outer facets tapering to pointed moss tip
+    b.tri(midL, midO, tip, {c: cBot})
+    b.tri(midO, midR, tip, {c: cBot})
+    // Inner faces closing the tuft cleanly
+    b.tri(topC, midL, midI, {c: MS2})
+    b.tri(topC, midI, midR, {c: MS2})
+    b.tri(midL, tip, midI, {c: MS2})
+    b.tri(midI, tip, midR, {c: MS2})
+  }
+  // Two overlapping tiers of thick moss tufts draping around the sides & back (leaving front belly open!)
+  for (let i = 0; i < 9; i++) {
+    const ang = -0.25 + (i * (PI + 0.5)) / 8 // wraps from right shoulder around back to left shoulder
+    mossTuft(ang, 1.24, 0.64 + 0.1 * (i % 2), 0.24, 0.72, 0.88, 0.14, MS_HI, MS)
+  }
+  for (let i = 0; i < 7; i++) {
+    const ang = 0.05 + (i * (PI - 0.1)) / 6 // lower scalloped tier peeking underneath on the back & hips
+    mossTuft(ang, 0.94, 0.56 + 0.08 * ((i + 1) % 2), 0.22, 0.82, 0.92, 0.12, MS, MS2)
+  }
+
+  // 5. Broad, kind cream-bark face under sculpted moss hood (seen from child height, aligned to wake eye at (0.26, 1.80, -0.50))
+  b.at(0, 1.74, -0.02, 0, () => {
+    // Broad, warm rounded bark head with full gentle cheeks
+    const headSpec = [
+      [-0.38, 0.44, 0.40],
+      [-0.22, 0.58, 0.50],
+      [0.02, 0.64, 0.53], // broad cheeks (front surface at z ~ -0.53 -> matches wake eye!)
+      [0.24, 0.56, 0.48],
+      [0.39, 0.38, 0.34],
+      [0.44, 0.14, 0.14],
+    ]
+    const HN = 12
+    const headRings = headSpec.map(([y, rx, rz]) =>
+      Array.from({length: HN}, (_, i) => {
+        const a = (i * tau) / HN
+        return [rx * cos(a), y, rz * sin(a)]
+      }),
+    )
+    loft(
+      headRings,
+      (r, i) => {
+        const a = ((i + 0.5) * tau) / HN,
+          front = -sin(a)
+        if (r >= 3) return front > 0.2 ? MS : MS2 // upper crown transitions into moss hood
+        return front > 0.35 ? (r === 1 ? BK_HI : BK) : BK_MD
+      },
+      BK2,
+      MS_HI,
+    )
+
+    // Kind sleeping eyes (wide, gentle downward-curved arches readable from child height at 4 m)
+    for (const s of [-1, 1]) {
       b.bar(
-        [[0.46 * sin(t), 0.3, -0.42 * cos(t)], [0.6 * sin(t), 0.12, -0.54 * cos(t)], [0.6 * sin(t), -0.02 - 0.1 * (i % 3), -0.55 * cos(t)]],
-        t2 => 0.1 * (1 - t2 * 0.7),
-        {c: [MS, MS2], n: 5, seg: 3},
+        [[s * 0.41, 0.08, -0.44], [s * 0.26, 0.03, -0.53], [s * 0.11, 0.07, -0.54]],
+        0.034,
+        {c: PLUM, n: 5, seg: 4},
+      )
+      // Soft cream brow/eyelid cushion above each eye
+      b.bar([[s * 0.38, 0.14, -0.43], [s * 0.25, 0.12, -0.51], [s * 0.13, 0.13, -0.52]], 0.022, {c: BK_MD, n: 4, seg: 3})
+      // Clustered bark freckles on the broad cheeks (signature Mendmoss mark)
+      for (const [u, v, r] of [[0.47, 0.01, 0.038], [0.54, -0.09, 0.032], [0.43, -0.13, 0.028]])
+        b.ball(r, s * u, v, -0.34 + 0.08 * u, {c: DOT, detail: 0})
+    }
+    // Warm, calm gentle smile
+    b.bar([[-0.15, -0.14, -0.52], [0, -0.19, -0.545], [0.15, -0.14, -0.52]], 0.024, {c: PLUM, n: 5, seg: 4})
+
+    // Thick sculpted moss hood cap + hanging scalloped moss bangs & back hood tufts
+    b.lathe(
+      [[0.58, 0.20], [0.57, 0.31], [0.47, 0.42], [0.28, 0.47], [0.01, 0.46]],
+      0,
+      0,
+      0.01,
+      {c: [MS2, MS_HI], n: 12, s: [1.06, 1, 0.94]},
+    )
+    for (let i = 0; i < 10; i++) {
+      const ang = (i * tau) / 10 + 0.15,
+        isFront = sin(ang) < -0.35
+      mossTuft(
+        ang,
+        0.34,
+        isFront ? 0.22 + 0.05 * (i % 2) : 0.44 + 0.08 * (i % 2),
+        isFront ? 0.13 : 0.18,
+        0.48,
+        isFront ? 0.55 : 0.61,
+        0.085,
+        MS_HI,
+        isFront ? MS : MS2,
       )
     }
-    for (let i = 0; i < 6; i++) {
-      const t = (i * tau) / 6 + 0.3
-      b.at(0.3 * sin(t), 0.34, -0.28 * cos(t), -t, () => {
+
+    // Porous cut-fruit flower crown blossoming from the top of the moss hood (5 rich scalloped petals with dark seeds)
+    for (let i = 0; i < 5; i++) {
+      const t = (i * tau) / 5 + 0.32
+      b.at(0.24 * sin(t), 0.39, -0.22 * cos(t), -t, () => {
         b.slab(
-          [[-0.17, 0], [0.17, 0], [0.26, 0.3], [0.12, 0.46], [-0.12, 0.46], [-0.26, 0.3]],
-          0.07,
+          [[-0.17, 0], [0.17, 0], [0.25, 0.28], [0.11, 0.44], [-0.11, 0.44], [-0.25, 0.28]],
+          0.075,
           0,
           0,
           0,
-          {c: [BK, '#c8d47a'], rx: -0.42, bevel: 0.01},
+          {c: [MS, '#d2dc84'], rx: -0.44, bevel: 0.015},
         )
         b.slab(
-          [[-0.11, 0.06], [0.11, 0.06], [0.17, 0.28], [0.07, 0.38], [-0.07, 0.38], [-0.17, 0.28]],
+          [[-0.11, 0.05], [0.11, 0.05], [0.17, 0.26], [0.07, 0.36], [-0.07, 0.36], [-0.17, 0.26]],
           0.04,
           0,
           0,
-          -0.05,
-          {c: ['#d64a72', '#ff9ab4'], rx: -0.42},
+          -0.052,
+          {c: [PK_DK, PK_LT], rx: -0.44},
         )
-        for (const [u, v] of [[-0.06, 0.18], [0.06, 0.24], [0.0, 0.3]])
-          b.ball(0.025, u, v, -0.1 - 0.42 * v * 0.0 + v * 0.0, {c: '#8a2a4a', detail: 0})
+        for (const [u, v] of [[-0.065, 0.16], [0.065, 0.22], [0.0, 0.29]])
+          b.ball(0.024, u, v * cos(0.44) + 0.02, -0.068 + v * sin(0.44), {c: '#5c1c34', detail: 0})
       })
     }
   })
+
+  // 6. Real arms with bent elbows, mossy cuffs, and wide padded cream hands cradling the keystone wedge
+  for (const s of [-1, 1]) {
+    const sh = [s * 0.64, 1.20, -0.06],
+      el = [s * 0.94, 0.96, -0.46],
+      wr = [s * 0.68, 0.94, -0.96]
+    b.bar([sh, el], t => 0.19 - 0.02 * t, {c: [MS2, MS], n: 7, seg: 3})
+    b.ball(0.18, ...el, {c: [MS2, MS_HI], detail: 0})
+    b.bar([el, wr], t => 0.165 - 0.03 * t, {c: [MS, MS_HI], n: 7, seg: 3})
+    // Wide padded cream-bark hands wrapping around the sides & bottom of the keystone wedge (ends at x = +-0.58, z = -1.10)
+    b.at(s * 0.60, 0.94, -1.06, -s * 0.25, () => {
+      b.chamfer(0.16, 0.22, 0.26, 0, 0, 0, {c: [BK_MD, BK_HI], r: 0.05})
+      // Broad thumb pressing on top edge & curved fingers cradling underneath
+      b.box(0.12, 0.075, 0.18, -s * 0.06, 0.11, -0.04, {c: BK_HI, rz: s * 0.2})
+      b.box(0.14, 0.08, 0.20, -s * 0.08, -0.11, -0.03, {c: BK, rz: -s * 0.15})
+    })
+  }
+
+  // 7. Butter-yellow keystone wedge with coral center stripe & stitched cream seam held cleanly in both hands
   b.at(
     0,
     0.98,
@@ -377,7 +572,7 @@ function keeper(b) {
       b.bar(
         [[-0.84, 0.12, -0.3], [0.76, 0.28, -0.3], [0.86, -0.06, -0.3], [0.62, -0.26, -0.3], [-0.76, -0.21, -0.3]],
         0.022,
-        {c: CREAM, n: 5, closed: true, smooth: false},
+        {c: CREAM, n: 4, closed: true, smooth: false},
       )
     },
     0.74,
@@ -661,35 +856,141 @@ function sewing(b) {
   })
 }
 
-// Pinnow: a round cushion that walked off its shelf. It keeps the pins in its back and holds the thread for whoever sews next.
+// Pinnow: a round cushion that walked off its shelf. Six sewn segments with a top button, sturdy small feet,
+// large-headed pins in its back, and a face pressed gently into the front cloth.
 function pinnow(b) {
   const P = '#e8648c',
-    P2 = '#ffabc0',
-    INK = '#472a58'
-  b.ball(0.15, 0, 0.15, 0, {c: [P, P2], detail: 2, s: [1.12, 0.92, 1]})
-  for (let i = 0; i < 6; i++) {
-    const a = (i * tau) / 6
-    b.bar([[0.165 * sin(a), 0.15, 0.15 * cos(a)], [0.12 * sin(a), 0.255, 0.11 * cos(a)], [0, 0.29, 0]], 0.007, {c: CREAM, n: 4, seg: 4})
+    P_LT = '#ffaec4',
+    P_MD = '#d9537e',
+    P_DK = '#a6345c',
+    SEAM = '#7c2246',
+    INK = '#3c1e4f',
+    FOOT = '#b83c66',
+    SOLE = '#4a2144',
+    STEEL = '#eef4ff'
+
+  // 1. Six sewn tufted cloth segments (24 angular steps = 6 plump lobes x 4 facets, pinched cleanly at the 6 seams)
+  const N = 24,
+    prof = [
+      // [y, rx, rz, lobeDepth]
+      [0.048, 0.085, 0.078, 0.04],
+      [0.088, 0.155, 0.142, 0.11],
+      [0.150, 0.184, 0.168, 0.14], // widest tufted belly
+      [0.218, 0.162, 0.148, 0.13],
+      [0.268, 0.105, 0.096, 0.09],
+      [0.284, 0.042, 0.040, 0.02], // button dimple rim
+    ]
+  const rings = prof.map(([y, rx, rz, pinch], ri) =>
+    Array.from({length: N}, (_, i) => {
+      // Shift by -PI/2 + PI/6 so a full plump lobe faces directly front (-z, a = -PI/2) and seams sit at +-30, +-90, +-150 deg!
+      const a = -PI / 2 - PI / 6 + (i * tau) / N,
+        seg = i % 4,
+        // seg === 0 is the deeply tucked seam valley; seg === 2 is the plump lobe crest
+        lobe = seg === 0 ? 1 - pinch : seg === 2 ? 1 + pinch * 0.42 : 1 + pinch * 0.12
+      let px = rx * lobe * cos(a),
+        pz = rz * lobe * sin(a),
+        py = y
+      // Gently press the front lobe (facing -z) slightly inward so the face sits pressed into the plush cloth
+      if (pz < -0.06 && ri >= 1 && ri <= 3) {
+        const facePress = Math.max(0, 1 - (px / 0.11) ** 2) * (ri === 2 ? 0.022 : 0.012)
+        pz += facePress
+      }
+      return [px, py, pz]
+    }),
+  )
+  // Outward-wound loft for the 6-segment pincushion (cos a, y, +sin a with prop-kit z-mirroring)
+  for (let r = 0; r < rings.length - 1; r++) {
+    const A0 = rings[r],
+      B0 = rings[r + 1]
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N,
+        seg = i % 4,
+        inValley = seg === 0 || seg === 3,
+        lobeIdx = Math.floor(i / 4)
+      let c
+      if (inValley && r >= 1 && r <= 3) c = r === 1 ? SEAM : P_DK
+      else if (r === 0) c = P_DK
+      else if (r >= 4) c = P_LT
+      else c = lobeIdx % 2 === 0 ? (r === 3 ? P_LT : P) : r === 3 ? P : P_MD
+      b.tri(A0[i], A0[j], B0[j], {c})
+      b.tri(A0[i], B0[j], B0[i], {c})
+    }
   }
+  // Close bottom & recessed button socket at top
+  for (let i = 0; i < N; i++) {
+    const j = (i + 1) % N
+    b.tri([0, 0.042, 0], rings[0][j], rings[0][i], {c: SEAM})
+    b.tri([0, 0.264, 0], rings.at(-1)[i], rings.at(-1)[j], {c: SEAM})
+  }
+  // Crisp cream running-stitch seam cords tucked into all 6 valleys
+  for (let k = 0; k < 6; k++) {
+    const idx = k * 4,
+      pts = [1, 2, 3, 4, 5].map(r => {
+        const p = rings[r][idx]
+        return [p[0] * 1.02, p[1], p[2] * 1.02]
+      })
+    b.bar(pts, 0.0045, {c: CREAM, n: 3, seg: 4})
+  }
+
+  // 2. Recessed plump wooden sewing button on top with 4 thread holes & crossed thread
+  b.cyl(0.044, 0.018, 0, 0.282, 0, {c: [B1, CREAM], n: 10})
+  b.ring(0.038, 0.007, 0, 0.291, 0, {c: C1, n: 10, m: 3, rx: PI / 2})
+  for (const [hx, hz] of [[-0.013, -0.013], [0.013, -0.013], [-0.013, 0.013], [0.013, 0.013]])
+    b.box(0.007, 0.005, 0.007, hx, 0.293, hz, {c: INK})
+  b.bar([[-0.013, 0.296, -0.013], [0.013, 0.296, 0.013]], 0.004, {c: C1, n: 3, smooth: false})
+  b.bar([[-0.013, 0.296, 0.013], [0.013, 0.296, -0.013]], 0.004, {c: C1, n: 3, smooth: false})
+
+  // 3. Sturdy small stitched feet with flat dark soles planted firmly on the shelf
   for (const s of [-1, 1]) {
-    b.ball(0.05, s * 0.08, 0.02, -0.07, {c: P, detail: 1, s: [1, 0.7, 1.4]})
-    b.bar([[s * 0.15, 0.15, -0.05], [s * 0.21, 0.19, -0.13], [s * 0.13, 0.17, -0.19]], 0.022, {c: P, n: 5, seg: 4})
+    b.cyl(0.048, 0.018, s * 0.082, 0.009, -0.032, {c: SOLE, n: 8, s: [0.95, 1, 1.38]})
+    b.ball(0.048, s * 0.082, 0.034, -0.035, {c: [P_DK, FOOT], detail: 1, s: [0.95, 0.72, 1.36]})
+    // Little cream ankle/toe stitch accent
+    b.box(0.036, 0.007, 0.008, s * 0.082, 0.038, -0.098, {c: CREAM})
   }
-  for (const [x, y] of [[-0.065, 0.17], [0.065, 0.17], [0, 0.225]]) {
-    b.ball(0.032, x, y, -0.135 + 0.02 * (y > 0.2), {c: '#fff7e6', detail: 1})
-    b.ball(0.017, x, y - 0.003, -0.163 + 0.02 * (y > 0.2), {c: INK, detail: 1})
+
+  // 4. Padded plush cloth arms curving softly forward low enough to keep the face completely clear
+  for (const s of [-1, 1]) {
+    b.bar(
+      [[s * 0.155, 0.128, -0.035], [s * 0.185, 0.124, -0.135], [s * 0.042, 0.118, -0.198]],
+      t => 0.025 - 0.005 * t,
+      {c: [P_DK, P_LT], n: 5, seg: 4},
+    )
+    b.ball(0.023, s * 0.030, 0.118, -0.20, {c: P_LT, detail: 0})
   }
-  b.bar([[-0.035, 0.115, -0.147], [0, 0.1, -0.152], [0.035, 0.115, -0.147]], 0.007, {c: INK, n: 4, seg: 4})
-  for (let i = 0; i < 8; i++) {
-    const a = i * 2.4,
-      q = 0.09 * Math.sqrt((i + 0.4) / 8) * 1.15,
-      p = [q * cos(a), 0.27 - 0.3 * q, 0.03 + q * sin(a) * 0.8],
-      o = [p[0] * 1.75, p[1] + 0.13, p[2] * 1.7]
-    b.bar([p, o], 0.005, {c: '#eef4ff', n: 4, smooth: false})
-    b.ball(0.02, ...o, {c: [B1, '#6fd8cf', LAV2][i % 3], detail: 1, glow: true})
+
+  // 5. Expressive 3-eyed face pressed into the front cloth dimple (pupils, glints, blush, stitched smile)
+  for (const [x, y, z, r] of [
+    [-0.058, 0.182, -0.154, 0.028],
+    [0.058, 0.182, -0.154, 0.028],
+    [0, 0.228, -0.138, 0.025],
+  ]) {
+    b.ball(r * 1.18, x, y, z + 0.008, {c: SEAM, detail: 0, s: [1, 1.05, 0.45]})
+    b.ball(r, x, y, z, {c: '#fff7e6', detail: 1, s: [1, 1.08, 0.58]})
+    b.ball(r * 0.58, x, y - 0.002, z - r * 0.48, {c: INK, detail: 0, s: [1, 1.15, 0.48]})
+    b.ball(r * 0.22, x - r * 0.25, y + r * 0.28, z - r * 0.72, {c: '#ffffff', detail: 0})
   }
-  b.bar([[0.0, 0.12, -0.2], [0.0, 0.36, -0.19]], 0.007, {c: '#eef4ff', n: 4, smooth: false})
-  b.bar([[0, 0.35, -0.19], [-0.1, 0.42, -0.2], [-0.24, 0.3, -0.19], [-0.36, 0.36, -0.17]], 0.006, {c: C1, n: 4, seg: 9})
+  for (const s of [-1, 1]) b.ball(0.02, s * 0.092, 0.152, -0.142, {c: '#ff7898', detail: 0, s: [1.2, 0.75, 0.45]})
+  b.bar([[-0.036, 0.144, -0.158], [0, 0.128, -0.164], [0.036, 0.144, -0.158]], 0.0065, {c: INK, n: 4, seg: 3})
+
+  // 6. Large-headed glass sewing pins emerging cleanly from the upper back & side segments
+  const pins = [
+    [0.0, 0.255, 0.085, 0.0, 0.405, 0.155, B1],
+    [-0.088, 0.242, 0.068, -0.168, 0.378, 0.138, '#6fd8cf'],
+    [0.092, 0.240, 0.062, 0.172, 0.374, 0.128, LAV2],
+    [-0.122, 0.212, -0.015, -0.215, 0.335, -0.025, C1],
+    [0.122, 0.212, -0.015, 0.215, 0.335, -0.025, B2],
+    [-0.065, 0.220, 0.125, -0.125, 0.325, 0.228, '#ff90b4'],
+    [0.068, 0.218, 0.122, 0.132, 0.322, 0.224, '#6fd8cf'],
+  ]
+  for (const [px, py, pz, ox, oy, oz, col] of pins) {
+    b.bar([[px, py, pz], [ox, oy, oz]], 0.005, {c: STEEL, n: 4, smooth: false})
+    b.ball(0.026, ox, oy, oz, {c: col, detail: 1, glow: true})
+  }
+
+  // 7. Upright silver sewing needle with eye & flowing coral thread held in front
+  b.bar([[0.0, 0.105, -0.205], [0.0, 0.355, -0.195]], 0.007, {c: STEEL, n: 4, smooth: false})
+  b.ring(0.014, 0.004, 0.0, 0.365, -0.195, {c: STEEL, n: 6, m: 3})
+  b.bar([[0, 0.365, -0.195], [-0.1, 0.425, -0.205], [-0.24, 0.305, -0.195], [-0.36, 0.365, -0.175]], 0.006, {c: C1, n: 4, seg: 8})
 }
 
 export function buildSoftPlay() {
