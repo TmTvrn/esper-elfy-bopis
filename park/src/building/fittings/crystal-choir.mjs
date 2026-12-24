@@ -2,6 +2,7 @@ import {ctx, cos, sin} from '../../core/scene-context.mjs'
 import * as THREE from 'three'
 import {tau} from '../../core/math.mjs'
 import {mixHex} from '../../core/colors.mjs'
+import {addChimeKeeperMeshes} from './chime-keeper.mjs'
 
 // Long notes descend from the wave, with a second, quieter brass line above.
 // The longest pipe ends at or above 15.52, 3.44 m clear of the finished floor.
@@ -226,45 +227,9 @@ export function choir() {
     box(X, Y - 0.037, 46.24, 0.86, 0.074, 2.994, violet)
     box(X, Y - 0.008, 46.24, 0.83, 0.016, 2.95, '#64216a')
     for (const x of [X - 0.43, X + 0.43]) box(x, Y - 0.034, 46.24, 0.01, 0.017, 2.984, brass, 0, 0, 0, true)
-    // An inverted bell with two pearl lenses, three crystal horns and a held mallet.
-    box(X, Y + 0.03, Z, 0.62, 0.06, 0.62, '#211336')
-    box(X, Y + 0.075, Z, 0.5, 0.03, 0.5, brass, 0, 0.4)
-    put('flute', X, Y + 0.36, Z, 0.285, 0.546, 0.306, '#19b4a3')
-    put('flute', X, Y + 0.153, Z, 0.313, 0.121, 0.332, '#ff8a1f')
-    put('post', X, Y + 0.112, Z, 0.321, 0.034, 0.337, brass)
-    put('stone', X, Y + 0.781, Z, 0.27, 0.26, 0.3, '#58e0cf', 0, 0.3, 0)
-    for (const s of [-1, 1]) {
-      const z = Z + s * 0.11
-      put('round', X + 0.218, Y + 0.8, z, 0.064, 0.113, 0.1, '#2e1247')
-      put('round', X + 0.258, Y + 0.811, z, 0.045, 0.078, 0.07, lamp, 0, 0, 0, true)
-      put('round', X + 0.295, Y + 0.817, z - 0.012, 0.014, 0.04, 0.033, '#571155')
-      put('spire', X - 0.02, Y + 1.028, Z + s * 0.15, 0.07, 0.3, 0.07, '#ffc21a', s * 0.39, 0, 0, true)
-      beam([X, Y + 0.46, Z + s * 0.181], [X + 0.227, Y + 0.5, Z + s * 0.34], 0.043, '#0f8f85')
-      put('stone', X + 0.224, Y + 0.496, Z + s * 0.34, 0.056, 0.054, 0.053, lamp)
-      for (let j = 0; j < 3; j++) box(X + 0.225, Y + 0.265 + 0.013 * j, Z + s * (0.042 + 0.055 * j), 0.02, 0.1 + 0.047 * j, 0.026, violet)
-    }
-    put('spire', X - 0.02, Y + 1.096, Z, 0.08, 0.42, 0.08, '#ff4f8b', 0, 0, 0, true)
-    beam([X + 0.22, Y + 0.28, Z + 0.34], [X + 0.22, Y + 0.72, Z + 0.34], 0.026, brass)
-    put('stone', X + 0.22, Y + 0.76, Z + 0.34, 0.09, 0.09, 0.09, '#a05cff', 0, 0, 0, true)
-    // The eight notes have individual pitches, timbres and lit faces.
-    const shapes = ['spire', 'flute', 'stone', 'half'],
-      heights = [0.34, 0.3, 0.24, 0.2, 0.4, 0.34, 0.26, 0.22]
-    heights.forEach((h, j) => {
-      const z = j < 4 ? 44.98 + 0.22 * j : 47 + 0.202 * (j - 4),
-        x = j % 2 ? X - 0.195 : X + 0.195,
-        k = shapes[j % 4]
-      put('post', x, Y + 0.015, z, 0.104, 0.03, 0.104, brass)
-      const stone = k === 'stone',
-        half = k === 'half',
-        height = stone ? h * 0.52 : h
-      put(k, x, Y + 0.03 + (half ? 0 : h * 0.5), z, half ? 0.18 : 0.091, height, half ? 0.14 : 0.086, gems[j], 0, half ? Math.PI / 2 : 0, 0)
-      const ey = Y + 0.03 + (half ? 0.25 : 0.43) * h
-      for (const side of [-1, 1]) {
-        const ex = x + (k === 'spire' ? 0.051 : half ? 0.071 : 0.075)
-        put('stone', ex, ey, z + side * 0.027, 0.018, 0.022, 0.017, violet)
-        put('stone', ex + 0.012, ey + 0.008, z + side * 0.027, 0.009, 0.009, 0.009, lamp, 0, 0, 0, true)
-      }
-    })
+    // Sculpted bell keeper (flared lip, clapper feet, 3 crystal horns, lidded eyes, singing mouth, mallet & gold-mended back)
+    // and its eight distinct crystal singing notes in their exact positions, heights and colors.
+    addChimeKeeperMeshes(ctx.groups.details2 || ctx.group('details2'), X, Y, Z)
   }
   cm.name = 'crystals'
   cm.frustumCulled = false
