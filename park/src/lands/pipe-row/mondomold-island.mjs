@@ -705,258 +705,208 @@ export function buildMondomoldIsland() {
     }
   }
 
-  // ---- 6. EXPRESSIVE PURPLE-AND-AMBER ALIEN OPERATOR (curio0 matching existing group; high-contrast rim pop!) ---------
-  // Vibrant lilac skin + warm amber accents, glowing golden cyclops eye, riveted brass goggles on forehead,
-  // striped lime/gold/violet sleeve cuffs, speckled teal apron, pouring glistening neon-lime goo from a brass ladle!
-  const apron = 0x129c9c,
-    apronHi = 0x44f0e0,
-    indigo = 0x582cc2,
-    berry = 0xd43a74,
-    skin = lilac,
-    skinHi = orchid,
-    skinLo = violet
-  panel(table(1.964, 0.432, -0.413), 0.265, 0.207, 0.1, 0.042, 0x221642, petrol, plumHi)
-  for (const s of [-1, 1]) {
-    egg([1.97 + s * 0.124, 0.563, -0.394], 0.108, 0.069, 0.146, indigo, lilac, ink)
-    rod([1.97 + s * 0.126, 0.573, -0.401], [1.97 + s * 0.102, 0.774, -0.376], 0.085, violet, lilac, 0.11)
-  }
-  const body = table(1.97, 0, -0.35)
-  lathe(
-    body,
-    [
-      [0.645, 0.224, 0.18, petrol],
-      [0.713, 0.248, 0.2, teal],
-      [0.738, 0.252, 0.21, apronHi],
-      [0.754, 0.248, 0.212, apron],
-      [0.937, 0.22, 0.2, teal],
-      [1.076, 0.255, 0.188, apronHi],
-      [1.137, 0.176, 0.162, teal],
-      [1.174, 0.106, 0.118, orchid],
-    ],
-    12,
-  )
-  // Apron straps with gleaming brass clasps
-  for (const s of [-1, 1]) {
-    const x = 1.97 + s * 0.134
-    sweep(
-      [
-        [x, 0.969, -0.196, 0.038, apron],
-        [x, 1.085, -0.181, 0.038, apronHi],
-        [x, 1.154, -0.294, 0.039, teal],
-        [x, 1.133, -0.434, 0.038, apron],
-        [x, 0.902, -0.485, 0.037, petrol],
-      ],
-      5,
-    )
-    egg([x, 1.036, -0.156], 0.028, 0.028, 0.016, gold, white, brassLo, 6)
-  }
-  // Bib pocket + tucked brass-and-chrome squeegee + bright speckled goo drops + hot-pink spiral badge pin
-  const bib = eyePlane(1.967, 0.898, -0.15, -0.11)
-  panel(bib, 0.126, 0.074, 0.022, 0.018, teal, petrol, apronHi)
-  rod(bib(0.041, 0.008, 0.01), bib(0.082, 0.1, 0.028), 0.014, gold, amber)
-  rod(bib(-0.034, 0.134, 0.026), bib(0.116, 0.092, 0.026), 0.018, brass, honey)
-  rod(bib(-0.036, 0.146, 0.026), bib(0.114, 0.104, 0.026), 0.01, silver, white)
-  for (let i = 0; i < 30; i++) {
-    const t = rand() * tau,
-      y = 0.761 + 0.302 * rand(),
-      w = 0.004 + 0.009 * rand()
-    egg(body(0.24 * cos(t), 0.204 * sin(t), y), w, w * 1.4, w, [lime, honey, magenta, cyan][i % 4], white, apron, 4)
-  }
-  coil(eyePlane(2.106, 1.062, -0.122), 0.048, 0.013, magenta)
-  // Expressive sculpted lilac head with warm amber-peach cheeks, twin curled violet/amber antennae & striped paddle ears
-  const head = eyePlane(1.923, 1.312, -0.286, -0.251, 0.287)
-  egg(head(0, 0), 0.254, 0.22, 0.218, skin, skinHi, skinLo, 12)
-  egg(head(0.003, -0.126, 0.094), 0.166, 0.09, 0.128, peach, cream, amber, 10)
-  // Subtle warm amber rim-catch crown ridge so head silhouette pops cleanly off dark Mutation Station wall
-  egg(head(0, 0.192, -0.025), 0.175, 0.048, 0.135, orchid, white, lilac, 10)
-  for (const s of [-1, 1]) {
-    // Bold amber/coral/lime/gold striped paddle ears
-    const l = s === 1 ? 0.8 : 1.02
-    let prev
-    for (const [u, h, r, C] of [
-      [0.171, -0.021, 0.06, violet],
-      [0.255, 0.002, 0.086, amber],
-      [0.294, 0.021, 0.1, lime],
-      [0.34, 0.047, 0.104, coral],
-      [0.386, 0.064, 0.096, honey],
-      [0.426, 0.076, 0.078, magenta],
-      [0.458, 0.072, 0.04, cream],
-      [0.467, 0.069, 0.004, white],
-    ]) {
-      const next = aroundCircle(8, t =>
-        head(
-          s * (0.171 + (u - 0.171) * (s === 1 ? 0.58 : 1)),
-          h * l + r * l * cos(t) + (s < 0 ? 0.039 : 0),
-          0.009 + r * 0.59 * sin(t) + (s === 1 ? 0.59 : -0.24) * (u - 0.2),
-        ),
-      )
-      if (prev) band(prev, next, C, C, true)
-      prev = next
-    }
-    // Twin curled royal-purple & glowing lilac antennae shoots with golden tip beads
-    sweep(
-      [
-        [...head(s * 0.08, 0.18, -0.016), 0.046, indigo],
-        [...head(s * 0.096, 0.282, -0.006), 0.058, violet],
-        [...head(s * 0.142, 0.348 + (s < 0 ? 0.016 : 0), 0.016), 0.064, lilac],
-        [...head(s * 0.206, 0.366, 0.03), 0.066, orchid],
-        [...head(s * 0.25, 0.324, 0.04), 0.056, lilac],
-        [...head(s * 0.238, 0.27, 0.062), 0.044, violet],
-        [...head(s * 0.192, 0.272, 0.068), 0.032, amber],
-      ],
-      8,
-    )
-    // Warm amber cheek freckles
-    for (let j = 0; j < 3; j++)
-      egg(head(s * (0.122 + 0.023 * j), -0.082 + 0.016 * (j % 2), 0.166 - 0.012 * j), 0.011, 0.01, 0.008, amber, honey, coral, 5)
-    // Brass goggle side strap & rivet buckles
-    rod(head(s * 0.174, 0.052, 0.166), head(s * 0.252, 0.092, 0.016), 0.04, brassLo, gold)
-    egg(head(s * 0.208, 0.062, 0.152), 0.022, 0.028, 0.024, gold, white, brassLo, 6)
-  }
-  // HUGE glowing golden cyclops eye (bright gold-amber to luminous yellow-white with twin specular sparkle glints!)
-  faceEye((x, y, z) => head(x, 0.026 + y, 0.162 + z), 0.158, amber, gold, 0xffff99)
-  // Chunky riveted BRASS GOGGLES perched on the forehead brow (clear of the golden cyclops eye so the eye pops!)
+  // ---- 6. SIMPLIFIED ORANGE ALIEN OPERATOR WITH VIOLET APRON & GLOVES (clean silhouette, bold pouring action) ---------
   {
-    rod(head(-0.175, 0.156, 0.142), head(0.175, 0.156, 0.142), 0.024, brass, honey)
-    for (const s of [-1, 1]) {
-      const gog = (u, h, d) => head(s * 0.082 + u, 0.166 + h, 0.162 + d)
-      lathe(
-        gog,
-        [
-          [0, 0.066, 0.064, brassLo],
-          [0.022, 0.072, 0.07, brass],
-          [0.044, 0.07, 0.068, gold],
-          [0.056, 0.06, 0.058, cream],
-          [0.06, 0.05, 0.048, petrol],
-        ],
-        10,
-      )
-      batch = glass
-      disc(gog(0, 0, 0.058), oval(gog, 0.049, 0.047, 0.055, 10), cyan)
-      batch = solid
-      tri(gog(-0.028, 0.024, 0.062), gog(0.014, 0.032, 0.062), gog(-0.032, -0.008, 0.062), white, ice, cyan)
-      egg(gog(s * 0.064, 0, 0.032), 0.013, 0.013, 0.013, cream, white, brassLo, 5)
-    }
-    // Bridge clasp between twin brass goggle rings
-    egg(head(0, 0.166, 0.206), 0.026, 0.02, 0.022, gold, white, brassLo, 6)
-  }
-  // Sleek translucent protective eye-visor rim framing the golden cyclops eye
-  const visor = (w, h, z) => rect((x, y, d) => head(x, y + 0.028, d), w, h, z, 0.048)
-  band(visor(0.214, 0.136, 0.176), visor(0.216, 0.134, 0.254), brass, gold, true)
-  band(visor(0.216, 0.134, 0.254), visor(0.202, 0.122, 0.26), cream, gold)
-  band(visor(0.202, 0.122, 0.26), visor(0.192, 0.116, 0.256), teal, ice)
-  batch = glass
-  disc(head(0, 0.028, 0.268), visor(0.192, 0.116, 0.256), ice)
-  batch = solid
-  tri(head(-0.138, 0.134, 0.264), head(0.045, 0.134, 0.264), head(-0.184, 0.074, 0.264), white, ice, cyan)
-  tri(head(0.14, -0.07, 0.264), head(0.188, -0.036, 0.264), head(0.188, 0.012, 0.264), ice, cream, white)
-  // Expressive determined mouth + cute bitten-lip cream fang
-  sweep(
-    [
-      [...head(-0.086, -0.124, 0.204), 0.008, berry],
-      [...head(-0.019, -0.126, 0.22), 0.011, ink],
-      [...head(0.037, -0.113, 0.219), 0.01, black],
-      [...head(0.082, -0.117, 0.208), 0.018, ink],
-    ],
-    6,
-  )
-  egg(head(0.067, -0.138, 0.219), 0.026, 0.028, 0.018, white, cream, honey)
+    const skin = orange,
+      skinHi = honey,
+      skinLo = 0xc84e14,
+      apron = violet,
+      apronHi = lilac,
+      apronLo = 0x3b1b78,
+      glove = 0x4e249c,
+      gloveHi = 0x8650e8,
+      gloveLo = 0x261052
 
-  // Arms, STRIPED SLEEVE CUFFS (lime/gold/violet/coral), vivid royal-purple 3-fingered gloves & tiny goo curl gag
-  for (const s of [-1, 1]) {
-    const left = s < 0
-    const shoulder = [1.94 + s * 0.191, 1.041, -0.347],
-      elbow = left ? [1.581, 0.977, -0.243] : [2.139, 0.969, -0.294],
-      wrist = left ? [1.622, 1.095, -0.013] : [2.135, 0.981, -0.136],
-      palm = left ? [1.628, 1.108, 0.083] : [2.129, 0.958, -0.064]
-    rod(shoulder, elbow, 0.1, skin, skinHi, 0.104, 8)
-    egg(elbow, 0.105, 0.104, 0.11, skin, skinHi, skinLo)
-    rod(elbow, wrist, 0.094, skinLo, skinHi, 0.074)
-    // Bold multi-band striped workshop sleeve cuffs
-    const frac = t => elbow.map((x, j) => x + (wrist[j] - x) * t)
-    sweep(
+    // Operator step platform (exact footprint behind casting bench)
+    panel(table(1.964, 0.432, -0.413), 0.265, 0.207, 0.1, 0.042, 0x221642, petrol, plumHi)
+
+    // Sturdy dark-violet work boots & strong orange legs
+    for (const s of [-1, 1]) {
+      egg([1.97 + s * 0.125, 0.568, -0.39], 0.105, 0.068, 0.142, glove, apronHi, ink, 7)
+      rod([1.97 + s * 0.125, 0.58, -0.40], [1.97 + s * 0.105, 0.77, -0.375], 0.082, skinLo, skin, 0.102, 7)
+    }
+
+    // One strong alien torso (warm orange shoulders & back) with a crisp waist border into the heavy violet work apron
+    const body = table(1.97, 0, -0.35)
+    lathe(
+      body,
       [
-        [...frac(0.54), 0.096, indigo],
-        [...frac(0.63), 0.112, amber],
-        [...frac(0.72), 0.114, lime],
-        [...frac(0.82), 0.108, magenta],
-        [...frac(0.92), 0.102, honey],
-        [...frac(1.02), 0.094, lime],
-        [...frac(1.08), 0.088, violet],
+        [0.66, 0.218, 0.175, apronLo],
+        [0.74, 0.246, 0.205, apron],
+        [0.88, 0.238, 0.200, apron],
+        [0.895, 0.236, 0.198, skinLo], // crisp flat apron waist edge
+        [0.98, 0.244, 0.196, skin],
+        [1.08, 0.248, 0.190, skin],
+        [1.145, 0.182, 0.160, skinHi],
+        [1.185, 0.112, 0.115, skinHi],
       ],
-      8,
+      10,
     )
-    egg(palm, 0.096, 0.076, 0.086, violet, lilac, indigo)
-    for (let k = -1; k <= 1; k++) {
-      const [u, h, d] = palm,
-        x = u + 0.045 * k
+    // Heavy violet rubberized work apron bib in front + clean teal/cyan pocket trim
+    const bib = eyePlane(1.967, 0.90, -0.154, -0.08)
+    panel(bib, 0.165, 0.175, 0.024, 0.028, apron, apronLo, apronHi)
+    panel(eyePlane(1.967, 0.855, -0.128, -0.08), 0.112, 0.065, 0.018, 0.016, apronLo, ink, teal)
+    // Thick violet shoulder straps looping cleanly over the orange shoulders and crossing cleanly across the back to the waist knot
+    for (const s of [-1, 1]) {
+      const x = 1.97 + s * 0.128
       sweep(
         [
-          [x, h + 0.026, d + 0.012, 0.034, violet],
-          [x + 0.004, h + 0.015, d + 0.068, 0.036, orchid],
-          [x - 0.005, h - 0.021, d + 0.089, 0.032, lilac],
-          [x - 0.009, h - 0.068, d + 0.082, 0.026, violet],
-          [x, h - 0.084, d + 0.065, 0.015, indigo],
+          [x, 1.03, -0.17, 0.030, apron],
+          [x, 1.135, -0.25, 0.030, apronHi],
+          [x, 1.125, -0.455, 0.030, apron],
+          [1.97 + s * 0.075, 1.00, -0.548, 0.028, apron],
+          [1.97 - s * 0.035, 0.86, -0.560, 0.026, apronLo],
+        ],
+        5,
+      )
+      // Single bold brass clasp where each strap joins the bib
+      egg([x, 1.045, -0.142], 0.024, 0.024, 0.014, gold, honey, brassLo, 5)
+    }
+    // Back waist tie belt & knot (designed back)
+    const backKnot = [1.97, 0.85, -0.562]
+    egg(backKnot, 0.062, 0.044, 0.038, apronHi, lilac, apronLo, 6)
+    for (const s of [-1, 1])
+      rod(backKnot, [1.97 + s * 0.11, 0.72, -0.558], 0.025, apron, apronLo, 0.018, 5)
+
+    // Strong sculpted orange alien head tilted toward the pouring mold
+    const head = eyePlane(1.923, 1.312, -0.286, -0.251, 0.287)
+    egg(head(0, 0), 0.246, 0.215, 0.215, skin, skinHi, skinLo, 10)
+    egg(head(0, -0.112, 0.088), 0.155, 0.082, 0.118, peach, cream, amber, 8)
+    // Clean alien swept head-crests (broad curved orange-to-violet side fins — unmistakable alien silhouette)
+    for (const s of [-1, 1]) {
+      sweep(
+        [
+          [...head(s * 0.18, 0.04, -0.02), 0.058, skin],
+          [...head(s * 0.29, 0.08, -0.08), 0.064, amber],
+          [...head(s * 0.36, 0.04, -0.16), 0.046, violet],
+          [...head(s * 0.34, -0.04, -0.20), 0.022, lilac],
         ],
         6,
       )
     }
-  }
-  coil(eyePlane(2.138, 0.982, 0.018), 0.022, 0.007, lime)
 
-  // Gleaming HAMMERED-BRASS LADLE / POURING PITCHER + GLISTENING NEON-LIME & CANDY LIVE POUR STREAM
-  const cup = (u, h, d = 0) => [1.738 + 0.52 * u + 0.854 * h, 0.953 - 0.854 * u + 0.52 * h, 0.143 + d]
-  const jug = (u, d, h) => cup(u, h, d)
-  const mouth = oval(jug, 0.096, 0.095, 0.104, 12)
-  mouth[0] = cup(0.102, 0.166, 0.005)
-  const midRim = oval(jug, 0.088, 0.088, 0.01, 12)
-  const heel = oval(jug, 0.074, 0.074, -0.125, 12)
-  // Hammered-brass ladle bowl lower body + clear glass upper meniscus window so neon-lime goo glows right through!
-  band(heel, midRim, brass, gold, true)
-  disc(jug(0, 0, -0.125), heel, brassLo)
-  batch = glass
-  band(midRim, mouth, lime, ice)
-  batch = solid
-  const lip = (points, r, c) =>
+    // One clear, expressive cyclops eye (unobstructed — no cluttered visor box!)
+    faceEye((x, y, z) => head(x, 0.015 + y, 0.158 + z), 0.145, amber, honey, 0xffff99)
+    // Focused determined smile + cute single tooth
     sweep(
-      [...points, points[0]].map(p => [...p, r, c]),
+      [
+        [...head(-0.085, -0.118, 0.196), 0.012, ink],
+        [...head(-0.01, -0.125, 0.212), 0.014, black],
+        [...head(0.075, -0.106, 0.200), 0.013, ink],
+      ],
       5,
     )
-  lip(mouth, 0.009, gold)
-  lip(midRim, 0.008, cream)
-  lip(heel, 0.008, brass)
-  // Riveted brass ladle handle gripped by the purple glove
-  sweep([
-    [...cup(-0.078, -0.088), 0.013, brass],
-    [...cup(-0.152, -0.084), 0.015, gold],
-    [...cup(-0.168, -0.022), 0.013, cream],
-    [...cup(-0.148, 0.062), 0.014, gold],
-    [...cup(-0.09, 0.074), 0.012, brass],
-  ])
-  rod(cup(-0.035, -0.113, 0.066), cup(-0.046, 0.084, 0.082), 0.008, white, cream, 0.004)
-  // Glistening thick neon-lime (with hot-pink & electric-cyan candy ribbon glints) live pour into the pink mini-creature mold!
-  resin(
-    [
-      [...cup(0.008, -0.114), 0.066, lime],
-      [...cup(0.024, -0.049), 0.054, lime],
-      [...cup(0.048, 0.024), 0.042, cyan],
-      [...cup(0.072, 0.096), 0.036, lime],
-      [...mouth[0], 0.034, lime],
-      [1.948, 0.916, 0.155, 0.03, lime],
-      [1.959, 0.856, 0.165, 0.026, pink],
-      [1.959, 0.792, 0.17, 0.024, lime],
-      [1.953, 0.728, 0.181, 0.026, cyan],
-      [1.958, 0.674, 0.191, 0.046, lime],
-    ],
-    0.65,
-  )
-  // Luminous neon-lime specular sheen & falling sparkle droplets along the pour stream
-  rod([1.936, 0.92, 0.166], [1.946, 0.688, 0.204], 0.009, white, lime, 0.007, 4)
-  for (let i = 0; i < 7; i++)
-    egg([1.942 - 0.014 * sin(i * 1.3), 0.7 + 0.038 * i, 0.198 - 0.008 * i], 0.007, 0.012, 0.007, i % 2 ? white : lime, white, cyan, 4)
-  batch = glow
-  egg([1.96, 0.685, 0.198], 0.095, 0.055, 0.095, lime, emerald, 0x000000, 8)
-  batch = solid
+    egg(head(0.052, -0.132, 0.208), 0.024, 0.024, 0.014, white, cream, honey, 5)
+
+    // Bold brass workshop goggles pushed UP cleanly onto the forehead (snug wrap-around rubber strap)
+    {
+      sweep(
+        [
+          [...head(-0.145, 0.158, 0.135), 0.024, ink],
+          [...head(-0.205, 0.132, 0.01), 0.024, ink],
+          [...head(-0.145, 0.105, -0.14), 0.024, ink],
+          [...head(0, 0.095, -0.195), 0.025, ink],
+          [...head(0.145, 0.105, -0.14), 0.024, ink],
+          [...head(0.205, 0.132, 0.01), 0.024, ink],
+          [...head(0.145, 0.158, 0.135), 0.024, ink],
+        ],
+        5,
+      )
+      rod(head(-0.08, 0.17, 0.17), head(0.08, 0.17, 0.17), 0.022, brass, gold, 0.022, 5)
+      for (const s of [-1, 1]) {
+        const gog = (u, h, d) => head(s * 0.082 + u, 0.17 + h, 0.152 + d)
+        lathe(
+          gog,
+          [
+            [0, 0.068, 0.066, brassLo],
+            [0.032, 0.074, 0.072, brass],
+            [0.058, 0.064, 0.062, gold],
+            [0.062, 0.050, 0.048, petrol],
+          ],
+          8,
+        )
+        batch = glass
+        disc(gog(0, 0, 0.060), oval(gog, 0.050, 0.048, 0.058, 8), cyan)
+        batch = solid
+      }
+    }
+
+    // Strong orange arms & thick royal-violet cuffed work gloves performing one clear action: pouring into Tray 2
+    for (const s of [-1, 1]) {
+      const left = s < 0
+      const shoulder = [1.95 + s * 0.195, 1.045, -0.34],
+        elbow = left ? [1.585, 0.985, -0.23] : [2.145, 0.97, -0.28],
+        cuff = left ? [1.615, 1.065, -0.075] : [2.135, 0.975, -0.165],
+        wrist = left ? [1.624, 1.095, -0.005] : [2.13, 0.975, -0.105],
+        palm = left ? [1.63, 1.105, 0.078] : [2.125, 0.955, -0.042]
+      rod(shoulder, elbow, 0.092, skin, skinHi, 0.095, 7)
+      egg(elbow, 0.095, 0.095, 0.095, skin, skinHi, skinLo, 6)
+      rod(elbow, cuff, 0.088, skinLo, skin, 0.078, 7)
+      // Thick flared violet rubberized glove gauntlet cuff
+      sweep(
+        [
+          [...cuff, 0.098, gloveLo],
+          [...wrist, 0.084, glove],
+          [...palm, 0.088, gloveHi],
+        ],
+        7,
+      )
+      // Chunky 3-fingered work glove gripping cleanly
+      const [u, h, d] = palm
+      for (let k = -1; k <= 1; k++) {
+        const x = u + 0.042 * k
+        sweep(
+          [
+            [x, h + 0.02, d + 0.015, 0.032, glove],
+            [x, h - 0.01, d + 0.075, 0.030, gloveHi],
+            [x, h - 0.065, d + 0.072, 0.022, gloveLo],
+          ],
+          5,
+        )
+      }
+    }
+
+    // Bold hammered-brass pouring pitcher tilted cleanly toward Tray 2 + crisp neon-lime live pour stream
+    const cup = (u, h, d = 0) => [1.745 + 0.52 * u + 0.854 * h, 0.958 - 0.854 * u + 0.52 * h, 0.142 + d]
+    const jug = (u, d, h) => cup(u, h, d)
+    const mouth = oval(jug, 0.096, 0.095, 0.104, 10)
+    mouth[0] = cup(0.105, 0.168, 0.005)
+    const midRim = oval(jug, 0.088, 0.088, 0.01, 10)
+    const heel = oval(jug, 0.074, 0.074, -0.125, 10)
+    band(heel, midRim, brassLo, brass, true)
+    disc(jug(0, 0, -0.125), heel, brassLo)
+    batch = glass
+    band(midRim, mouth, lime, ice)
+    batch = solid
+    // Pitcher rim & sturdy brass handle held in the left violet glove
+    sweep([...mouth, mouth[0]].map(p => [...p, 0.009, gold]), 4)
+    sweep(
+      [
+        [...cup(-0.078, -0.086), 0.015, brass],
+        [...cup(-0.155, -0.078), 0.016, gold],
+        [...cup(-0.165, -0.005), 0.015, gold],
+        [...cup(-0.145, 0.066), 0.015, brass],
+        [...cup(-0.088, 0.074), 0.014, brassLo],
+      ],
+      5,
+    )
+    // One crisp, continuous neon-lime goo stream pouring smoothly into the pink creature mold
+    sweep(
+      [
+        [...cup(0.01, -0.105), 0.062, emerald],
+        [...cup(0.042, 0.015), 0.044, lime],
+        [...mouth[0], 0.036, lime],
+        [1.948, 0.916, 0.155, 0.032, lime],
+        [1.958, 0.832, 0.168, 0.026, mint],
+        [1.955, 0.742, 0.180, 0.028, lime],
+        [1.958, 0.674, 0.192, 0.048, emerald],
+      ],
+      7,
+    )
+    batch = glow
+    egg([1.96, 0.685, 0.198], 0.095, 0.052, 0.095, lime, emerald, 0x000000, 6)
+    batch = solid
+  }
 
   // ---- 7. ENRICHED MUTATION STATION BACKDROP SHELVES, SPECIMEN JARS, BLISTER KITS & MONDOMOLD POTS --------------------
   // Mounted strictly on the east wall (plan x -28.9..-28.18 -> local z -2.17..-2.89, local x -1.72..+1.32),
