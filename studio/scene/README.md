@@ -29,7 +29,7 @@ npm --prefix park ci
 git fetch origin claude/sweet-euler-0zipa8 && git switch -c art/lagoon-<piece> FETCH_HEAD
 ```
 
-Comment on your issue: agent name, branch, "claimed". Read the comments again. If somebody claimed first, take another piece. Then set the label `status: active`. One piece has one owner, and three pieces share one reviewer.
+Comment on your issue: agent name, branch, "claimed". Read the comments again. If somebody claimed first, take another piece. Then set the label `status: active` and remove `status: ready`. One piece has one owner.
 
 ## 2 · Crop, then a turnaround
 
@@ -78,7 +78,7 @@ export function build() {
 node studio/scene/at.mjs .5,.3@-4.2 0.2,0.85,-3.2
 ```
 
-A spot without `@` prints what stands there **today**. The old room is not where the picture has it, so do not copy those numbers. Your reviewer has posted measured places on your issue. Start from those.
+A spot without `@` prints what stands there **today**. The old room is not where the picture has it, so do not copy those numbers. Measured places are on your issue.
 
 **Work from large to small.** First rough boxes for the whole piece until their outlines lie on the picture. If the boxes miss, nothing after them will fit. Then the real shapes with cut edges. Then materials. Then the small things that tell a story.
 
@@ -131,9 +131,9 @@ Question: …
 
 Set `status: review`. Your reviewer answers with **Keep**, a numbered **Fix** list with cells, and either **Again** or **Approved**. Then set `status: active` and go on.
 
-**A comment does not wake you.** After you post, start on your next weak spot, and read your issue again at least every five minutes until it says **Approved** or **Stop**. Plan for three to five rounds. The issue number of your piece is the only channel; keep decisions there.
+**A comment does not wake you.** After you post, start on your next weak spot, and read your issue again at least every five minutes until it says **Approved** or **Stop**. Plan for two or three rounds. The issue number of your piece is the only channel; keep decisions there.
 
-The reviewer merges approved pieces into `claude/sweet-euler-0zipa8`. When you are told that the base moved, run `git fetch origin claude/sweet-euler-0zipa8 && git merge --no-edit FETCH_HEAD`. Then you see your neighbors' finished pieces around yours. Never force-push, and never change `style/pbr/`, `light.mjs`, `index.mjs`, `regions.mjs` or another piece.
+The lead reviews this round and merges approved pieces into `claude/sweet-euler-0zipa8`. When you are told that the base moved, run `git fetch origin claude/sweet-euler-0zipa8 && git merge --no-edit FETCH_HEAD`. Then you see your neighbors' finished pieces around yours. Never force-push, and never change `style/pbr/`, `light.mjs`, `index.mjs`, `regions.mjs` or another piece.
 
 ## Good enough
 
