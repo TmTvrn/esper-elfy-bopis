@@ -2,23 +2,31 @@
 import {T, V, hull, TAU} from '../../../../style/pbr/kit.mjs'
 
 export const BACK = -4.16
-export const WATER = 0.785
+export const WATER = 0.806
 
+const painted = (a, c) => ['paintedWood', {a, b: '#a08a6e', c, along: 'y', k: [0], wear: 0.24, rough: 0.5, coat: 0.3}]
 export const LOOK = {
-  teal: ['paintedWood', {a: '#62a696', b: '#c2a67e', c: '#44857a', along: 'y', k: [0.14], wear: 0.36, rough: 0.42, coat: 0.4}],
-  pale: ['wood', {a: '#e6d4b0', b: '#94785a', c: '#d8cdb4', along: 'x', wear: 0.5, rough: 0.5}],
-  wet: ['wood', {a: '#93a04a', b: '#48542a', c: '#6f9456', along: 'x', wear: 0.55, rough: 0.4}],
-  cream: ['stone', {a: '#e4c49c', b: '#96805f', c: '#f2ddbb', wear: 0.35}],
-  rock: ['stone', {a: '#b7946e', b: '#66503c', c: '#d0b58e', wear: 0.4}],
-  red: ['stone', {a: '#bc2a2c', b: '#5e1a1c', c: '#d2483c', wear: 0.4, rough: 0.55}],
+  teal: painted('#50897c', '#437a70'),
+  teal2: painted('#5a9486', '#4a8478'),
+  teal3: painted('#467c72', '#3b6d66'),
+  pale: ['wood', {a: '#c8ae8c', b: '#5e4a38', c: '#a2967e', along: 'x', wear: 0.7, rough: 0.72}],
+  // moss: patchy on the foot itself, solid on the clumps that sit on it
+  foot: ['moss', {a: '#858c3c', b: '#38381f', c: '#8a8048', k: [0.075, 0.95], along: 'x'}],
+  tuft: ['moss', {a: '#8a8c40', b: '#3c4222', c: '#6c7a3c', k: [0.45, 0.2], along: 'x'}],
+  cream: ['stone', {a: '#c9b08e', b: '#6e5a46', c: '#dcc6a4', wear: 0.35}],
+  rock: ['stone', {a: '#8a6c52', b: '#46362a', c: '#a68a6a', wear: 0.4}],
+  // old red paint on stone, worn through at the edges
+  red: ['paintedWood', {a: '#b8262a', b: '#c9b08e', c: '#98222a', k: [0], wear: 0.4, rough: 0.6, coat: 0.1}],
   brass: ['brass', {smooth: 40}],
-  tin: ['steel', {a: '#e6eaea', b: '#98a2a8', rough: 0.4, wear: 0.3}],
-  water: ['water', {a: '#66ccd0', b: '#197a90', k: [0.55]}],
-  foam: ['water', {a: '#f0ffff', b: '#c8f2f2', c: '#ffffff', k: [0.66]}],
+  tin: ['steel', {a: '#a4aaac', b: '#4b5256', wear: 0.3}],
+  water: ['water', {a: '#2fa7b5', b: '#0e5a72', k: [0.8]}],
+  foam: ['water', {a: '#f0ffff', b: '#c8f2f2', c: '#ffffff', k: [0.8]}],
   linen: ['cloth', {a: '#f6e6c8', b: '#c4ac8a', k: [260, 1], wear: 0.3, side: 'both'}],
   blue: ['cloth', {a: '#3f6ea8', b: '#24406a', k: [260, 0.4], wear: 0.2}],
   bamboo: ['wood', {a: '#d2933c', b: '#845420', c: '#c9a874', along: 'x', wear: 0.3, rough: 0.45, smooth: 50}],
-  lamp: ['lamp', {a: '#ffbc48', b: '#d88a28', c: '#fff6d0', k: [2.6]}],
+  lamp: ['lamp', {a: '#ff8c1c', b: '#c96a1c', c: '#ffd070', k: [1.8]}],
+  // the same dark as the Plip's pupils, so it shares their mesh
+  dark: ['vinyl', {a: '#2a2140', smooth: 60}],
   gloss: ['enamel', {a: '#e2281f', c: '#a81a14', wear: 0.25, smooth: 40}],
 }
 /** Add with one of the looks above. */

@@ -1,14 +1,14 @@
 // Beside and on the front of the table: bucket, landing net, brass rings and the towel.
-import {T, V, turned, slab, tube, ring, ball, join, TAU, PI} from '../../../../style/pbr/kit.mjs'
-import {put, sheet, ribbon} from './shapes.mjs'
+import {T, V, turned, tube, ring, TAU, PI} from '../../../../style/pbr/kit.mjs'
+import {put, sheet} from './shapes.mjs'
 
 export function bucket(s, x, z) {
   const at = [x, 0.004, z],
     o = {at}
-  put(s, 'tin', turned([[0, 0], [0.118, 0], [0.128, 0.012], [0.124, 0.024], [0.154, 0.286], [0.165, 0.29], [0.167, 0.302], [0.16, 0.31], [0.149, 0.305], [0.144, 0.29], [0.117, 0.04], [0, 0.04]], 14), o)
+  put(s, 'tin', turned([[0, 0], [0.118, 0], [0.128, 0.012], [0.124, 0.024], [0.154, 0.286], [0.165, 0.29], [0.167, 0.302], [0.16, 0.31], [0.149, 0.305], [0.144, 0.29], [0.117, 0.04], [0, 0.04]], 20), o)
   const R = y => 0.124 + ((y - 0.024) / 0.262) * 0.03
-  for (const y of [0.07, 0.235]) put(s, 'tin', turned([[R(y) - 0.002, y - 0.012], [R(y) + 0.008, y - 0.007], [R(y + 0.01) + 0.008, y + 0.007], [R(y) - 0.002, y + 0.014]], 14), o)
-  put(s, 'water', new T.CircleGeometry(0.142, 14).rotateX(-PI / 2), {at: [x, 0.262, z]})
+  for (const y of [0.065, 0.205]) put(s, 'tin', turned([[R(y) - 0.002, y - 0.012], [R(y) + 0.008, y - 0.007], [R(y + 0.01) + 0.008, y + 0.007], [R(y) - 0.002, y + 0.014]], 20), o)
+  put(s, 'water', new T.CircleGeometry(0.142, 20).rotateX(-PI / 2), {at: [x, 0.262, z]})
   // the wave mark, wrapped round the front
   const wrap = (a, y, out = 0.004) => [(R(y) + out) * Math.sin(a), y, (R(y) + out) * Math.cos(a)]
   for (const [line, w] of [[[[-0.68, 0.125], [-0.33, 0.19], [0, 0.145], [0.32, 0.18], [0.52, 0.212], [0.68, 0.18], [0.52, 0.158]], 0.018], [[[-0.5, 0.096], [-0.1, 0.126], [0.25, 0.103], [0.62, 0.13]], 0.01]])
@@ -30,36 +30,27 @@ export function net(s) {
     at = (u, v, d = 0) => [C.x + u * Math.cos(lean) - v * Math.sin(lean), C.y + u * Math.sin(lean) + v * Math.cos(lean), C.z - d],
     top = V(at(0, ry))
   put(s, 'bamboo', tube([grip.toArray(), top.toArray()], 0.017, {n: 9, straight: true}))
-  for (const t of [0.02, 0.36, 0.66]) {
-    const p = grip.clone().lerp(top, t),
-      q = grip.clone().lerp(top, t + 0.025)
-    put(s, 'brass', tube([p.toArray(), q.toArray()], 0.022, {n: 9, straight: true}))
+  put(s, 'brass', tube([grip.clone().lerp(top, 0.91).toArray(), grip.clone().lerp(top, 1.02).toArray()], 0.022, {n: 9, straight: true}))
+  put(s, 'bamboo', tube(Array.from({length: 24}, (_, i) => at(rx * Math.cos((i / 24) * TAU), ry * Math.sin((i / 24) * TAU))), 0.011, {n: 8, closed: true, steps: 48}))
+  // the bag hangs by its weight: cords on the slant, diamonds of 35 mm, resting on the floor where it reaches it
+  const point = (u, v) => {
+    const sag = 0.17 * Math.max(0, 1 - (u / rx) ** 2 - (v / ry) ** 2) ** 0.6,
+      [x, y, z] = at(u, v, sag * 0.75)
+    return [x, Math.max(0.006, y - sag * 0.55), z]
   }
-  for (let i = 0; i < 9; i++) {
-    const p = grip.clone().lerp(top, 0.055 + i * 0.017),
-      q = grip.clone().lerp(top, 0.067 + i * 0.017)
-    put(s, 'linen', tube([p.toArray(), q.toArray()], 0.021, {n: 8, straight: true}))
-  }
-  put(s, 'brass', ball(0.026, 1), {at: grip.toArray()})
-  put(s, 'brass', tube([grip.clone().lerp(top, 0.91).toArray(), grip.clone().lerp(top, 1.02).toArray()], 0.025, {n: 9, straight: true}))
-  put(s, 'bamboo', tube(Array.from({length: 24}, (_, i) => at(rx * Math.cos((i / 24) * TAU), ry * Math.sin((i / 24) * TAU))), 0.018, {n: 8, closed: true, steps: 48}))
-  // knotted mesh: two sets of slanting cords, sagging to the back
-  const sag = (u, v) => 0.082 * Math.max(0, 1 - (u / rx) ** 2 - (v / ry) ** 2) ** 0.7
   for (const e of [-1, 1])
-    for (let i = -3; i <= 3; i++) {
-      // the cord u - e v = c inside the unit circle
-      const c = i / 2.7,
-        span = Math.sqrt(Math.max(0, 2 - c * c))
-      if (!span) continue
-      const pts = Array.from({length: 11}, (_, j) => {
-        const w = -span + (2 * span * j) / 10,
-          k = 0.065 * Math.sin(j * 2.6 + i * 1.7 + e) * (j % 10 ? 1 : 0),
-          u = ((c + w) / 2 + k) * rx,
-          v = ((e * (w - c)) / 2 + k * e) * ry
-        return at(u, v, sag(u, v) + 0.003 * e)
+    for (let c = -0.196; c < 0.2; c += 0.049) {
+      // the line v = e * u + c, cut to the hoop
+      const a = 1 / rx ** 2 + 1 / ry ** 2,
+        b = (2 * e * c) / ry ** 2,
+        d = b * b - 4 * a * ((c / ry) ** 2 - 1)
+      if (d <= 0) continue
+      const [from, to] = [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)]
+      const pts = Array.from({length: 13}, (_, j) => {
+        const u = from + ((to - from) * j) / 12
+        return point(u, e * u + c)
       })
-      put(s, 'linen', tube(pts, 0.005, {n: 4, straight: true}))
-      for (let j = 2; j < 10; j += 3) put(s, 'linen', ball(0.0095, 0), {at: pts[j].slice()})
+      put(s, 'linen', tube(pts, 0.0021, {n: 4, straight: true}))
     }
 }
 
