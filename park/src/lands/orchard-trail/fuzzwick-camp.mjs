@@ -6,6 +6,7 @@ import {frame, PI, IRON, FY, WOOD, plate, GOLD, GN, AMB} from './camp-kit.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {tau} from '../../core/math.mjs'
 import {cachedTriple} from '../../core/colors.mjs'
+import {buildFuzzwickCookMeshes} from './fuzzwick-cook.mjs'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 090–094  FUZZWICK PROVISIONS. Cook, pantry and the little expedition sharing the threshold stone.
@@ -638,154 +639,14 @@ export function fuzzwick() {
       true,
     )
   // Fuzzwick fluffy cream-wool explorer host turns toward the camp, holding tasting spoon & trail-treat tray.
-  local = frame(28.95, FY, 38.4, PI + 1.07)
-  const felt = '#ffe1af',
-    hem = '#dca575',
-    russet = '#ae3517'
-  oval(0, 0.009, 0, 0.45, 0.37, '#38233a', true)
-  shape(
-    0,
-    0,
-    0,
-    [
-      [0.065, 0, 0, ink],
-      [0.09, 0.414, 0.343, '#965938'],
-      [0.15, 0.456, 0.369, ivory],
-      [0.194, 0.442, 0.36, hem],
-      [0.23, 0.461, 0.38, ivory],
-      [0.69, 0.321, 0.279, hem],
-      [0.89, 0.336, 0.324, felt],
-      [1.175, 0.187, 0.17, ivory],
-      [1.18, 0, 0, hem],
-    ],
-    18,
-    0.083,
-  )
-  hoop(0, 0.155, 0, 0.458, 0.372, 0.012, jade, true, 18) // teal stitched hem piping
-  for (const s of [-1, 1]) {
-    bean(0.216 * s, 0.083, 0.129, 0.158, 0.082, 0.202, felt)
-    rod([s * 0.231, 0.943, 0], [s * 0.418, 0.807, 0.196], 0.144, felt, 0.116, 8)
-    rod([s * 0.418, 0.807, 0.196], [s * 0.342, 0.94, 0.355], 0.119, felt, 0.105, 8)
-    rod([s * 0.367, 0.905, 0.329], [s * 0.342, 0.94, 0.355], 0.116, hem, 0.12, 8)
-    hoop(s * 0.352, 0.925, 0.342, 0.112, 0.112, 0.009, jade, false, 10)
-    bean(s * 0.337, 0.971, 0.385, 0.104, 0.112, 0.095, ivory)
-    bean(s * 0.27, 0.991, 0.414, 0.058, 0.061, 0.049, felt)
-  }
-  // Embroidered stitched 3-leaf botanical apron, laced belt & gleaming copper ladle clasp.
-  patch([-0.247, 0.307, 0.399], [0.248, 0.307, 0.399], [0.196, 0.685, 0.342], [-0.196, 0.685, 0.342], russet, copper, hem, gold)
-  patch([-0.213, 0.335, 0.407], [0.222, 0.335, 0.407], [0.184, 0.681, 0.351], [-0.172, 0.681, 0.351], '#f1b85f', '#ffe3ad', felt, hem)
-  stitch([-0.202, 0.356, 0.414], [0.207, 0.356, 0.414], 9, russet, 0.009)
-  stitch([-0.176, 0.655, 0.364], [0.182, 0.655, 0.364], 8, gold, 0.007)
-  for (const s of [-1, 1]) {
-    stitch([0.2 * s, 0.36, 0.414], [0.171 * s, 0.65, 0.369], 7, copper, 0.006)
-    tri([0, 0.453, 0.406], [0.114 * s, 0.559, 0.387], [0.04 * s, 0.538, 0.393], jade, '#8fba33', '#438029')
-    tri([0, 0.495, 0.402], [0.082 * s, 0.595, 0.382], [0.025 * s, 0.572, 0.387], '#438029', '#b8de4e', jade)
-  }
-  tri([0, 0.535, 0.394], [-0.036, 0.618, 0.379], [0.036, 0.618, 0.379], jade, '#b8de4e', '#8fba33') // center crown leaf
-  rod([0, 0.426, 0.41], [0.003, 0.605, 0.382], 0.009, jade)
-  hoop(0, 0.698, 0, 0.369, 0.371, 0.039, russet, true, 16)
-  hoop(0, 0.712, 0, 0.376, 0.383, 0.009, gold, true, 16)
-  rod([-0.15, 0.691, 0.394], [-0.193, 0.461, 0.453], 0.02, copper)
-  bean(-0.197, 0.476, 0.463, 0.074, 0.072, 0.033, copper)
-  hoop(-0.197, 0.476, 0.487, 0.065, 0.066, 0.009, gold)
-  spark(-0.176, 0.5, 0.501, 0.025, glint)
-  // Stepped wool cheek fans folded over the shoulders + fluffy crown puffs; mint feelers clear of sign.
-  bean(0, 1.347, 0, 0.405, 0.343, 0.325, felt, 12)
-  for (let i = -2; i <= 2; i++)
-    bean(i * 0.115, 1.59 - 0.018 * i * i, 0.16 - 0.02 * Math.abs(i), 0.095, 0.075, 0.085, i % 2 ? ivory : felt, 7)
-  for (const s of [-1, 1]) {
-    for (let j = 0; j < 3; j++) {
-      const x = s * (0.314 + j * 0.053),
-        y = 1.474 - j * 0.124,
-        z = 0.018 + j * 0.025
-      shape(
-        x,
-        y,
-        z,
-        [
-          [-0.143, 0, 0, hem],
-          [-0.081, 0.118, 0.148, jade, 0.036 * s],
-          [-0.061, 0.128, 0.154, '#62b8a5', 0.043 * s],
-          [0.016, 0.146, 0.146, ivory],
-          [0.12, 0.068, 0.098, felt, -0.038 * s],
-          [0.133, 0, 0, ivory, -0.038 * s],
-        ],
-        8,
-      )
-    }
-    // The near feeler leans forward over the brow so the pantry name reads from the aisle.
-    const tip = s < 0 ? [-0.204, 2.127, 0.158] : [0.461, 2.127, 0.011]
-    cord(
-      s < 0
-        ? [[-0.184, 1.53, 0.138], [-0.234, 1.764, 0.165], [-0.238, 2.007, 0.16], tip]
-        : [[0.186, 1.53, -0.031], [0.282, 1.776, -0.023], [0.435, 2.009, -0.01], tip],
-      0.041,
-      felt,
-      7,
-    )
-    bean(...tip, 0.082, 0.088, 0.082, '#63ffcc')
-    spark(tip[0] - 0.012, 2.152, tip[2] + 0.085, 0.03, '#f4ffe3')
-  }
-  bean(0, 1.321, 0.139, 0.357, 0.252, 0.21, ivory, 12)
-  for (const s of [-1, 1]) {
-    bean(s * 0.129, 1.395, 0.305, 0.079, 0.082, 0.044, '#d79859')
-    bean(s * 0.12, 1.398, 0.329, 0.07, 0.076, 0.043, '#fff8e6')
-    bean(s * 0.096, 1.384, 0.361, 0.059, 0.065, 0.044, ink)
-    oval(s * 0.098 - 0.012, 1.412, 0.408, 0.015, 0.018, '#fff')
-    oval(s * 0.098 + 0.015, 1.375, 0.405, 0.006, 0.007, '#aefcff')
-    for (let i = 0; i < 3; i++) oval(s * (0.19 + 0.025 * i), 1.306, 0.327 - 0.01 * i, 0.011, 0.006, '#ed7e66')
-  }
-  jewel(0, 1.307, 0.396, 0.079, 0.081, '#ff9a0e')
-  spark(-0.022, 1.328, 0.471, 0.024, ivory)
-  cord([[-0.114, 1.255, 0.344], [-0.063, 1.213, 0.354], [0.05, 1.209, 0.354], [0.108, 1.241, 0.337]], 0.011, '#6a291d')
-  rod([-0.465, 1.171, 0.404], [0.37, 1.258, 0.388], 0.014, '#76371e', 0.02, 7)
-  spoon(0.426, 1.267, 0.391, 1.08)
-  // Drawstring sack, brass toggles, tasting dish & little wooden tray of glowing trail treats.
-  shape(
-    0,
-    1.713,
-    0,
-    [
-      [-0.122, 0, 0, hem],
-      [-0.069, 0.192, 0.151, hem],
-      [0.026, 0.189, 0.157, felt],
-      [0.186, 0.054, 0.062, hem],
-      [0.249, 0.105, 0.084, ivory],
-      [0.253, 0, 0, hem],
-    ],
-    12,
-    0.23,
-  )
-  hoop(0, 1.883, 0, 0.087, 0.077, 0.016, russet, true)
-  for (const s of [-1, 1]) {
-    const end = [s * 0.079, 1.77 + 0.023 * s, 0.167]
-    rod([0, 1.881, 0.079], end, 0.011, russet)
-    jewel(...end, 0.027, 0.038, gold)
-  }
-  spoon(0.397, 1.054, 0.479, 1.03)
-  // Little carved wooden tray of glowing ember-bean trail treats in the left mitten.
-  shape(
-    -0.31,
-    1.028,
-    0.475,
-    [
-      [0, 0, 0, '#5c2d17'],
-      [0.01, 0.165, 0.125, '#8d4c24'],
-      [0.032, 0.182, 0.138, '#c78446'],
-      [0.036, 0.155, 0.115, '#6b3519'],
-      [0.028, 0, 0, '#8d4c24'],
-    ],
-    10,
-  )
-  hoop(-0.31, 1.062, 0.475, 0.176, 0.134, 0.009, gold, true, 12)
-  for (const [tx, tz, tc] of [
-    [-0.07, 0.02, '#ff9a14'],
-    [0.01, 0.045, '#ffe14a'],
-    [0.075, 0.01, '#ff6624'],
-    [-0.02, -0.038, '#ffbc2e'],
-    [0.04, -0.04, '#ff8238'],
-  ]) {
-    jewel(-0.31 + tx, 1.092, 0.475 + tz, 0.033, 0.046, tc, glint)
+  // Built on lit MeshStandardMaterial (not the unlit camp batch) so the warm mid-cream wool never blows out to white.
+  {
+    const cookGroup = new T.Group()
+    cookGroup.name = 'Fuzzwick · cook'
+    cookGroup.position.set(28.95, FY, -38.4)
+    cookGroup.rotation.y = PI + 1.07
+    for (const m of buildFuzzwickCookMeshes()) cookGroup.add(m)
+    ctx.groups[GN].add(cookGroup)
   }
   // Overhanging living chandelier canopy (upper-left): gnarled boughs, emerald/jade leaves,
   // glowing peach/coral/amber teardrop fruit lanterns, star blossoms & glass dewdrops.

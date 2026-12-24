@@ -9,6 +9,7 @@ import {addTopFloorMeshes, WEAVER} from '../../building/top-floor-groups.mjs'
 import {Gem} from '../../building/spring/crystal.mjs'
 import {randomAt2Offset} from '../../core/random.mjs'
 import {lerp, smoothPoints} from '../../core/curves.mjs'
+import {sculptHand, buildConductorFigure, buildWeaverFigure} from './choir-figures-sculpt.mjs'
 const F = 12.08,
   GOLD = '#e8ae48',
   BONE = '#efe6d2'
@@ -165,19 +166,7 @@ function choirFloor() {
 const limb = (b, p, r, c) => b.bar(p, r, {c, n: 7, seg: 10})
 
 function hand(b, [x, y, z], c, s = 1, up = 1) {
-  b.ball(0.05 * s, x, y, z, {c, s: [1, 0.7, 1]})
-  for (let i = 0; i < 4; i++) {
-    const a = -0.9 + i * 0.6
-    b.bar(
-      [
-        [x, y, z],
-        [x + 0.07 * s * sin(a), y + 0.05 * s * up, z - 0.06 * s * cos(a)],
-        [x + 0.09 * s * sin(a), y + 0.12 * s * up, z - 0.075 * s * cos(a)],
-      ],
-      t => 0.016 * s * (1 - 0.5 * t),
-      {c, n: 4, seg: 4},
-    )
-  }
+  return sculptHand(b, [x, y, z], c, s, up)
 }
 const CONDUCT = [-33.5, 40.65, -0.86]
 
@@ -275,104 +264,8 @@ function conductor() {
         gl.lathe([[0.05, 4.1], [0.2, 0]], u, 0.94, z, {n: 10, c, glass: true}),
       )
     }
-    // the conductor, 2.8 m tall, in a long pale coat with one red line
-    b.at(-0.28, 0, 1.28, 0, () => {
-      const S = '#a58a9c',
-        S2 = '#c9b0bd',
-        C = '#e8dcc6',
-        R = '#d23a3a'
-      for (const s of [-1, 1]) {
-        limb(b, [[s * 0.13, 0.06, 0], [s * 0.12, 0.6, -0.02], [s * 0.1, 1.2, 0]], 0.085, ['#17131f', '#312b3a'])
-        b.ball(0.1, s * 0.14, 0.05, -0.06, {c: '#17131f', s: [0.8, 0.55, 1.5]})
-        for (let i = 0; i < 4; i++) b.ball(0.014, s * 0.2, 0.35 + i * 0.16, -0.05, {c: '#d8c9a8', detail: 0})
-      }
-      b.lathe(
-        [
-          [0.4, 0.62],
-          [0.34, 0.95],
-          [0.2, 1.38],
-          [0.19, 1.5],
-          [0.285, 1.8],
-          [0.27, 1.94],
-          [0.15, 2.03],
-          [0.125, 2.06],
-          [0.15, 2.24],
-          [0.12, 2.24],
-        ],
-        0,
-        0,
-        0,
-        {n: 12, c: ['#b9a88f', C], s: [1, 1, 0.8]},
-      )
-      for (const s of [-1, 1]) {
-        const p = [[s * 0.12, 1.3, 0.16], [s * 0.36, 1.1, 0.24], [s * 0.56, 0.3, 0.5], [s * 0.3, 0.12, 0.52], [s * 0.1, 0.62, 0.36]]
-        for (let i = 1; i < 4; i++) {
-          const q = [p[0], p[i], p[i + 1]]
-          b.tri(...q, {c: C})
-          b.tri(q[0], q[2], q[1], {c: '#8a2f3a'})
-        }
-        b.bar([p[0], p[1], p[2], p[3]], 0.014, {c: R, n: 4, seg: 12})
-      }
-      b.slab([[-0.11, 0.6], [0.12, 0.6], [0.05, 1.3], [-0.02, 1.3]], 0.02, 0, 0, -0.262, {c: '#211c29', rx: -0.13})
-      b.bar(
-        [
-          [0.06, 2.2, -0.115],
-          [0.07, 1.95, -0.2],
-          [-0.03, 1.84, -0.235],
-          [0.03, 1.62, -0.2],
-          [0, 1.4, -0.165],
-          [-0.07, 1, -0.265],
-          [-0.13, 0.62, -0.32],
-        ],
-        0.014,
-        {c: R, n: 4, seg: 22},
-      )
-      b.bar(
-        Array.from({length: 13}, (_, i) => [0.15 * cos((tau * i) / 12), 2.245, 0.12 * sin((tau * i) / 12)]),
-        0.012,
-        {c: R, n: 4, seg: 20},
-      )
-      for (let i = 0; i < 4; i++) b.ring(0.077, 0.014, 0, 2.27 + i * 0.045, 0, {c: S, rx: PI / 2, n: 10})
-      b.cyl(0.07, 0.24, 0, 2.33, 0, {c: S, n: 9})
-      b.ball(0.2, 0, 2.63, 0.06, {c: [S, S2], detail: 3, s: [0.92, 0.82, 1.75], rx: 0.32})
-      b.ball(0.13, 0, 2.5, -0.13, {c: [S, S2], detail: 2, s: [0.85, 1.05, 0.95]})
-      b.ball(0.03, 0, 2.52, -0.262, {c: S2, s: [0.7, 1.6, 0.8]})
-      for (const s of [-1, 1]) {
-        b.ball(0.062, s * 0.085, 2.585, -0.225, {c: '#1a1426', detail: 2, s: [1.35, 0.62, 0.5], rz: s * 0.32})
-        b.ball(0.042, s * 0.08, 2.582, -0.25, {c: '#5fd0dc', glow: true, s: [1.1, 0.7, 0.4], rz: s * 0.32})
-        b.ball(0.014, s * 0.076, 2.585, -0.27, {c: '#120c1c'})
-        b.bar([[s * 0.02, 2.6, -0.255], [s * 0.085, 2.635, -0.25], [s * 0.16, 2.64, -0.19]], 0.014, {c: S, n: 4, seg: 5})
-      }
-      b.bar([[-0.045, 2.435, -0.245], [0, 2.43, -0.255], [0.045, 2.435, -0.245]], 0.009, {c: '#6a4a5c', n: 4, seg: 3})
-      limb(
-        b,
-        [[-0.24, 1.86, 0], [-0.46, 1.52, -0.04], [-0.6, 1.62, -0.36]],
-        t => 0.095 - 0.03 * t,
-        C,
-      )
-      limb(b, [[-0.56, 1.6, -0.28], [-0.66, 1.76, -0.48]], 0.05, S)
-      b.ring(0.075, 0.018, -0.59, 1.63, -0.34, {c: R, n: 10, rx: 0.7})
-      hand(b, [-0.68, 1.82, -0.52], S2, 1.35, 1)
-      limb(
-        b,
-        [[0.24, 1.86, 0], [0.5, 1.56, 0.1], [0.25, 1.36, -0.08]],
-        t => 0.095 - 0.03 * t,
-        C,
-      )
-      hand(b, [0.22, 1.34, -0.12], S2, 1, -0.4)
-      // the red wire cube with its black bead
-      b.at(-0.7, 2.2, -0.55, 0.5, () => {
-        const r = 0.2
-        for (const u of [-r, r])
-          for (const v of [-r, r]) {
-            for (const p of [[[u, v, -r], [u, v, r]], [[u, -r, v], [u, r, v]], [[-r, u, v], [r, u, v]]])
-              b.bar(p, 0.011, {c: '#ff4a4a', glow: true, n: 4, seg: 2})
-            for (const w of [-r, r]) b.ball(0.022, u, v, w, {c: '#ff9a8a', glow: true, detail: 0})
-          }
-        b.ball(0.065, 0, 0, 0, {c: '#17101f', detail: 2})
-        b.ball(0.015, -0.02, 0.03, -0.055, {c: '#ffffff', glow: true})
-      })
-    })
+    // the conductor, 2.8 m tall, in a tailored pale maestro coat with red lining, tuning-fork crest and seven-crystal spine
+    b.at(-0.28, 0, 1.28, 0, () => buildConductorFigure(b))
   })
   addTopFloorMeshes(b, 'choir conductor')
   addTopFloorMeshes(gl, 'choir light')
@@ -405,116 +298,7 @@ function weaver() {
         0.02,
         {c: GOLD, n: 5, seg: 48},
       )
-      b.at(0, 0.38, 0.2, 0, () => {
-        b.lathe(
-          [
-            [0.62, 0],
-            [0.55, 0.06],
-            [0.3, 0.4],
-            [0.2, 0.85],
-            [0.19, 1.05],
-            [0.26, 1.45],
-            [0.25, 1.58],
-            [0.12, 1.72],
-            [0.075, 1.8],
-            [0.07, 1.96],
-          ],
-          0,
-          0,
-          0,
-          {n: 14, c: [D, D2]},
-        )
-        b.ball(0.17, 0, 2.1, -0.01, {c: [D, D2], detail: 3, s: [0.86, 1.1, 0.95]})
-        b.ball(0.03, 0, 2.05, -0.17, {c: D2, s: [0.7, 1.6, 0.8]})
-        // pale silk wound round the body and over one shoulder
-        for (let i = 0; i < 5; i++) {
-          const y = 0.5 + i * 0.21
-          b.bar(
-            Array.from({length: 12}, (_, k) => {
-              const a = (k * tau) / 11 + i,
-                r = lerp(0.29, 0.215, Math.min(1, i / 2.5)) + 0.035 * (i === 4)
-              return [r * cos(a), y + (0.2 * k) / 11, r * sin(a)]
-            }),
-            0.075,
-            {c: [mix(BONE, '#b79fb8', 0.35), BONE], n: 5, seg: 22},
-          )
-        }
-        b.bar(
-          [[-0.22, 1.35, -0.18], [0, 1.5, -0.24], [0.2, 1.68, -0.12], [0.22, 1.7, 0.08], [0.1, 1.5, 0.24]],
-          0.07,
-          {c: BONE, n: 6, seg: 14},
-        )
-        for (let i = 0; i < 4; i++)
-          b.bar(
-            [[0.2, 0.9, 0.16], [0.32 + 0.05 * i, 0.5, 0.28 + 0.06 * i], [0.3 + 0.12 * i, 0.06, 0.4 + 0.05 * i]],
-            t => 0.05 + 0.04 * t,
-            {c: i % 2 ? BONE : '#d9cbd6', n: 4, seg: 8},
-          )
-        // tall crown, veil and the band of pearls that covers the eyes
-        b.lathe(
-          [[0.17, 2.14], [0.165, 2.28], [0.2, 2.44], [0.27, 2.6], [0.25, 2.63], [0, 2.58]],
-          0,
-          0,
-          0,
-          {n: 10, c: [mix(BONE, '#b79fb8', 0.3), '#fffaf0']},
-        )
-        for (const y of [2.2, 2.235]) b.ring(0.176, 0.018, 0, y, 0, {c: '#2a2036', rx: PI / 2, n: 12})
-        for (const s of [-1, 0, 1])
-          b.bar(
-            [[s * 0.14, 2.2, 0.1], [s * 0.2, 1.95, 0.17], [s * 0.26, 1.62, 0.24]],
-            t => 0.09,
-            {c: mix(BONE, '#d9b9dc', 0.3), n: 4, seg: 6},
-          )
-        for (let i = 0; i < 7; i++) {
-          const a = -PI / 2 + (i - 3) * 0.27
-          b.ball(0.02, 0.158 * cos(a), 2.11, 0.168 * sin(a) - 0.01, {c: '#fff3dc', glow: true, detail: 1})
-        }
-        // loom board held low by two hands; the four others draw the threads
-        const E = (u, v, h = 0) => [u, 1.05 - v * 0.32 + h, -0.5 - v * 0.62]
-        b.tri(E(-0.62, -0.35), E(-0.62, 0.45), E(0.62, 0.45), {c: BONE})
-        b.tri(E(-0.62, -0.35), E(0.62, 0.45), E(0.62, -0.35), {c: BONE})
-        b.tri(E(-0.62, -0.35), E(0.62, 0.45), E(-0.62, 0.45), {c: BONE})
-        b.tri(E(-0.62, -0.35), E(0.62, -0.35), E(0.62, 0.45), {c: BONE})
-        for (const q of [
-          [E(-0.62, -0.35, 0.03), E(0.62, -0.35, 0.03)],
-          [E(-0.62, 0.45, 0.03), E(0.62, 0.45, 0.03)],
-          [E(-0.62, -0.35, 0.03), E(-0.62, 0.45, 0.03)],
-          [E(0.62, -0.35, 0.03), E(0.62, 0.45, 0.03)],
-        ])
-          b.bar(q, 0.035, {c: ['#c79b5a', '#f2d9a4'], n: 5, seg: 2})
-        const hue = ['#ff4f6a', '#ff8a3a', '#ffd23a', '#8fe05a', '#3fd8c0', '#4f9aff', '#9a6aff', '#e26ad8'],
-          hands = [[-0.98, 1.95, -0.5], [-0.95, 1.42, -0.62], [0.98, 2.05, -0.42], [1.02, 1.5, -0.6]]
-        for (let i = 0; i < 24; i++) {
-          const u = lerp(-0.57, 0.57, i / 23),
-            c = hue[(((i % 24) * 8) / 24) | 0]
-          b.bar([E(u, -0.33, 0.05), E(u, 0.43, 0.05)], 0.008, {c, glow: true, n: 3, seg: 2})
-          for (const v of [-0.35, 0.45]) b.ball(0.014, ...E(u, v, 0.07), {c: GOLD, detail: 0})
-          const h = hands[i < 6 ? 0 : i < 12 ? 1 : i < 18 ? 3 : 2]
-          b.bar([E(u, ((i % 3) - 1) * 0.25, 0.05), h], 0.0045, {c, glow: true, n: 3, seg: 2})
-        }
-        hands.forEach(([x, y, z], i) => {
-          const s = Math.sign(x),
-            sy = 1.62 - 0.12 * (i % 2)
-          limb(
-            b,
-            [[s * 0.2, sy, 0], [s * 0.62, sy + 0.02 + (i % 2 ? -0.1 : 0.1), 0.05], [x, y, z]],
-            t => 0.062 - 0.028 * t,
-            [D, D2],
-          )
-          hand(b, [x, y, z], D2, 1.15, 1)
-          b.ring(0.058, 0.018, lerp(s * 0.62, x, 0.75), lerp(sy, y, 0.75), lerp(0.05, z, 0.75), {c: BONE, n: 9, ry: s * 1.1})
-        })
-        for (const s of [-1, 1]) {
-          limb(
-            b,
-            [[s * 0.2, 1.42, -0.03], [s * 0.52, 1.12, -0.05], [s * 0.6, 0.98, -0.42]],
-            t => 0.06 - 0.025 * t,
-            [D, D2],
-          )
-          hand(b, [s * 0.62, 0.96, -0.46], D2, 1.1, 0.6)
-          b.ring(0.055, 0.018, s * 0.57, 1.03, -0.28, {c: BONE, n: 9, rx: 0.4})
-        }
-      })
+      b.at(0, 0.38, 0.2, 0, () => buildWeaverFigure(b))
       // finished cloth runs off the loom and over the step
       const n = 14
       for (let i = 0; i < n; i++)
