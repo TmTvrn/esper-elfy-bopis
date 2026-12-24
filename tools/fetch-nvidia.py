@@ -1,26 +1,26 @@
-"""Fetch the private BOPIS model library with an authenticated GitHub CLI."""
+"""Fetch the public BOPIS model library without credentials."""
 import hashlib
 from pathlib import Path
-import subprocess
+import urllib.request
 import tempfile
 import zipfile
 
 root = Path(__file__).resolve().parents[1] / "art-source/simready"
 target = root / "NVIDIA"
 tag = "bopis-nvidia-lean-v1"
-digest = "f9aacadbd08f2d8982b755202e5d046a0d5d852c02907ff8ffb65685042363da"
+digest = "a9f3baa1a8057a31989293337e0f8d2280801589f7b578706af0674449fcdc61"
 
 if target.exists():
     raise SystemExit(f"Already present, leaving untouched: {target}")
 root.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory(dir=root) as work:
     archive = Path(work) / (tag + ".zip")
-    subprocess.run(["gh", "release", "download", tag, "--repo", "TmTvrn/esper-elfy-bopis",
-                    "--pattern", archive.name, "--dir", work], check=True)
+    url = f"https://github.com/TmTvrn/esper-elfy-bopis/releases/download/{tag}/{archive.name}"
     sha = hashlib.sha256()
-    with archive.open("rb") as stream:
+    with urllib.request.urlopen(url, timeout=120) as stream, archive.open("wb") as output:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             sha.update(block)
+            output.write(block)
     if sha.hexdigest() != digest:
         raise SystemExit("NVIDIA archive checksum mismatch")
     with zipfile.ZipFile(archive) as library:

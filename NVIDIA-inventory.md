@@ -1,6 +1,6 @@
 # NVIDIA SimReady placeholders
 
-Cloud agents can run `python3 tools/fetch-nvidia.py` from the repo root with GitHub CLI authenticated for read access to this private repo. It downloads the [409 MiB release](https://github.com/TmTvrn/esper-elfy-bopis/releases/tag/bopis-nvidia-lean-v1), verifies SHA-256 and installs the library without overwriting an existing copy. Allow 1.6 GiB free during extraction.
+Cloud agents can run `python3 tools/fetch-nvidia.py` from the repo root with Python 3 and network access. No GitHub login is required. It downloads the [416 MiB release](https://github.com/TmTvrn/esper-elfy-bopis/releases/tag/bopis-nvidia-lean-v1), verifies SHA-256 and installs the library without overwriting an existing copy. Allow 1.6 GiB free during extraction.
 
 [102 local packages](art-source/nvidia.csv) selected from 884 on 14 Dec 2026. The conversion tool reads the Git-ignored folder `art-source/simready/NVIDIA/` by default. Open `Models.html` there to browse the models. The CSV records USD paths, package IDs and licenses. Original sizes and counts in the CSV describe the vendor packages. Each local entry now holds one flattened USD model. Shared color and emissive PNGs in `Textures/` are capped at 512 px. `textures.json` maps original names to shared files. Physics variants, MDL, normal and roughness maps, vendor reports and full-resolution originals were removed. Keep `LICENSE.txt` and the package IDs for attribution.
 
