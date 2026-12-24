@@ -6,8 +6,8 @@ import {LOOK} from './looks.mjs'
 
 const ROOF = 2.095,
   Z = -11.31
-const CORAL = {a: '#ff8d5c', b: '#b4583c', c: '#e06a42', wear: 0.18},
-  RED = {a: '#f2604a', b: '#a83c30', c: '#c4402f', wear: 0.18},
+const CORAL = {a: '#e8743f', b: '#8f4228', c: '#c4582c', wear: 0.18},
+  RED = {a: '#d8472f', b: '#80281c', c: '#ac3020', wear: 0.18},
   TEAL = {a: '#52c4bc', b: '#24808a', c: '#c4efe6', wear: 0.15},
   ARM = {a: '#f4705c', smooth: 40, wear: 0, scale: 0.45}, // the same as the coral Plip, so they are one mesh
   GLOW = {a: '#ff7a58', b: '#a83c30', c: '#ffc9a0', k: [0.45]}
@@ -16,12 +16,11 @@ function tower(s) {
   const x = -1.35,
     put = (material, look, profile, n = 16) => s.add(material, turned(profile, n), {at: [x, 0, Z - 0.02], size: [1, 1, 0.42], ...look})
   put('enamel', CORAL, [[0, ROOF], [0.55, ROOF], [0.6, 2.135], [0.6, 2.23], [0.56, 2.275], [0, 2.28]])
-  put('ceramic', TEAL, [[0, 2.27], [0.38, 2.275], [0.42, 2.31], [0.39, 2.34], [0.49, 2.43], [0.515, 2.52], [0.5, 2.6], [0.43, 2.71], [0.35, 2.745], [0.38, 2.79], [0, 2.79]])
-  put('enamel', CORAL, [[0, 2.775], [0.45, 2.775], [0.515, 2.82], [0.515, 2.9], [0.47, 2.95], [0, 2.95]])
-  put('enamel', RED, [[0, 2.94], [0.33, 2.945], [0.37, 2.985], [0.34, 3.015], [0.385, 3.07], [0.385, 3.19], [0.34, 3.24], [0.37, 3.27], [0.33, 3.305], [0, 3.305]])
-  put('enamel', CORAL, [[0, 3.295], [0.36, 3.295], [0.405, 3.34], [0.405, 3.4], [0.365, 3.445], [0, 3.445]])
+  put('ceramic', TEAL, [[0, 2.27], [0.38, 2.275], [0.42, 2.31], [0.39, 2.34], [0.49, 2.43], [0.515, 2.52], [0.5, 2.6], [0.43, 2.71], [0.37, 2.745], [0.31, 2.75], [0.31, 2.785], [0, 2.785]])
+  put('enamel', CORAL, [[0, 2.78], [0.5, 2.78], [0.565, 2.825], [0.565, 2.905], [0.515, 2.955], [0, 2.955]])
+  put('enamel', RED, [[0, 2.945], [0.33, 2.95], [0.37, 2.99], [0.34, 3.02], [0.385, 3.07], [0.385, 3.18], [0.34, 3.23], [0.37, 3.255], [0.29, 3.265], [0.29, 3.3], [0, 3.3]])
+  put('enamel', CORAL, [[0, 3.295], [0.4, 3.295], [0.45, 3.34], [0.45, 3.4], [0.405, 3.445], [0, 3.445]])
   put('ceramic', TEAL, [[0, 3.435], [0.23, 3.44], [0.27, 3.475], [0.245, 3.505], [0.27, 3.535], [0.27, 3.615], [0.23, 3.66], [0, 3.66]], 12)
-  for (const e of [-1, 1]) s.add('enamel', turned([[0.05, 0], [0.06, 0.05], [0.04, 0.095], [0, 0.11]], 8), {at: [x + e * 0.21, 3.645, Z - 0.02], ...RED})
   // the maker's mark on the big cup: one drop
   s.add('vinyl', slab([[0, 0.12], [0.035, 0.05], [0.068, -0.015], [0.052, -0.065], [0, -0.09], [-0.052, -0.065], [-0.068, -0.015], [-0.035, 0.05]], 0.03, 0.01), {at: [x, 2.52, Z - 0.02 + 0.21 - 0.012], ...LOOK.pale})
   // the tip is not a tip
@@ -32,7 +31,8 @@ function sign(s) {
   const c = [0.29, 2.74, Z],
     face = [PI / 2, 0, 0]
   s.add('ceramic', turned([[0, 0], [0.6, 0], [0.62, 0.03], [0.6, 0.06], [0, 0.066]], 28), {at: [c[0], c[1], Z - 0.07], turn: face, ...LOOK.field})
-  s.add('brass', ring(0.59, 0.062, {n: 28, m: 8}), {at: c, smooth: 50, ...LOOK.brass})
+  // a flat band with two cut edges, so one shines while the other stays dark
+  s.add('brass', turned([[0.66, 0], [0.66, 0.072], [0.635, 0.1], [0.545, 0.1], [0.52, 0.072], [0.52, 0]], 28), {at: [c[0], c[1], Z - 0.05], turn: face, ...LOOK.brass})
   for (let i = 0; i < 8; i++) {
     const a = ((i + 0.5) / 8) * TAU
     s.add('brass', turned([[0.028, 0], [0.022, 0.018], [0, 0.026]], 8), {at: [c[0] + 0.59 * Math.cos(a), c[1] + 0.59 * Math.sin(a), Z + 0.052], turn: face, ...LOOK.brass})
@@ -41,13 +41,15 @@ function sign(s) {
     back = []
   for (let i = 0; i <= 56; i++) {
     const t = i / 56,
-      a = 0.6 * PI - t * 2.25 * TAU,
-      r = 0.03 + 0.43 * t,
-      w = (0.018 + 0.05 * t) * Math.min(1, (1 - t) * 6 + 0.25)
-    out.push([(r + w) * Math.cos(a), (r + w) * Math.sin(a)])
-    back.push([Math.max(0.004, r - w) * Math.cos(a), Math.max(0.004, r - w) * Math.sin(a)])
+      a = 0.6 * PI - t * 2 * TAU,
+      r = 0.03 + 0.48 * t,
+      w = 0.02 + 0.075 * t,
+      wide = Math.min(0.55, r + w), // the outer end runs in under the rim
+      near = Math.max(0.004, r - w)
+    out.push([wide * Math.cos(a), wide * Math.sin(a)])
+    back.push([near * Math.cos(a), near * Math.sin(a)])
   }
-  s.add('wood', slab([...out, ...back.reverse()], 0.055, 0.016), {at: [c[0], c[1], Z - 0.015], ...LOOK.woodPale})
+  s.add('ceramic', slab([...out, ...back.reverse()], 0.055, 0.016), {at: [c[0], c[1], Z - 0.015], a: '#efd29c', b: '#b08a54', c: '#fff0d0', k: [0.3], rough: 0.35, wear: 0.2})
   // its cradle: a foot plank, two chocks cut to the curve, and a strap back to the wall
   s.add('wood', block(1.06, 0.035, 0.3, 0.01), {at: [c[0], ROOF + 0.012, Z - 0.03], ...LOOK.woodDark})
   for (const e of [-1, 1]) {
@@ -63,30 +65,30 @@ function float(s, x, y, glass) {
     R = 0.38,
     c = [x, y, Z],
     on = (up, around, r = R + 0.012) => [x + r * Math.sin(up) * Math.sin(around), y + r * Math.cos(up), Z + r * Math.sin(up) * Math.cos(around)]
-  s.add('glass', ball(R - 0.004, 3), {at: c, smooth: 60, a: glass, b: '#1c6c80', k: [0.88]})
-  for (let j = 0; j < 5; j++)
+  s.add('glass', ball(R - 0.004, 3), {at: c, smooth: 60, a: glass, b: '#1c6c80', k: [0.85]})
+  // seven cords each way; they cross on six rows, with a knot at every crossing
+  const first = 0.17 * PI,
+    row = 0.14 * PI,
+    twist = PI / 7 / row
+  for (let j = 0; j < 7; j++)
     for (const way of [-1, 1]) {
-      const line = Array.from({length: 11}, (_, i) => {
-        const up = PI * (0.13 + (0.82 * i) / 10)
-        return on(up, (j / 5) * TAU + way * (up - 0.4) * 0.9)
+      const line = Array.from({length: 12}, (_, i) => {
+        const up = first + (i / 11) * 5.7 * row
+        return on(up, (j / 7) * TAU + way * (up - first) * twist)
       })
-      s.add('rope', tube(line, 0.017, {n: 4, steps: 14}), LOOK.rope)
+      s.add('rope', tube(line, 0.013, {n: 4, steps: 11, straight: true}), LOOK.rope)
     }
-  s.add('rope', tube(Array.from({length: 24}, (_, i) => [x + (R + 0.016) * Math.cos((i / 24) * TAU), y + (R + 0.016) * Math.sin((i / 24) * TAU), Z]), 0.016, {n: 5, steps: 36, closed: true}), LOOK.rope)
-  s.add('rope', tube(Array.from({length: 12}, (_, i) => on(PI * 0.14, (i / 12) * TAU)), 0.018, {n: 5, steps: 18, closed: true}), LOOK.rope)
-  // two ropes twisted round each other up to the hook
-  const top = 3.79
-  for (const e of [-1, 1]) {
-    const line = Array.from({length: 9}, (_, i) => {
-      const t = i / 8,
-        wide = 0.14 * (1 - t) ** 1.5 + 0.03 * Math.sin(PI * t)
-      return [x + e * wide * Math.cos(t * 2.5 * PI), y + 0.35 + (top - y - 0.35) * t, Z + e * 0.03 * Math.sin(t * 2.5 * PI)]
-    })
-    s.add('rope', tube(line, 0.016, {n: 5, steps: 20}), LOOK.rope)
-  }
+  for (let n = 0; n < 6; n++)
+    for (let j = 0; j < 7; j++) s.add('rope', new T.OctahedronGeometry(0.027), {at: on(first + n * row, (j / 7) * TAU + (n * PI) / 7, R + 0.016), ...LOOK.rope})
+  s.add('rope', tube(Array.from({length: 14}, (_, i) => on(first, (i / 14) * TAU)), 0.019, {n: 5, steps: 21, closed: true}), LOOK.rope)
   s.add('rope', ball(0.045, 1), {at: on(PI, 0, R + 0.02), ...LOOK.rope})
-  // the glass blower's seal
-  s.add('brass', turned([[0.075, 0], [0.062, 0.02], [0, 0.028]], 10), {at: on(PI * 0.7, 0, R - 0.012), turn: [PI * 0.7, 0, 0], ...LOOK.brass})
+  // two ropes from the collar, drawn together and up to the hook
+  const top = 3.79,
+    half = R * Math.sin(first),
+    neck = y + R * Math.cos(first)
+  for (const e of [-1, 1])
+    s.add('rope', tube([[x + e * half, neck, Z], [x + e * half * 0.45, y + R + 0.07, Z], [x + e * 0.018, y + R + 0.15, Z], [x + e * 0.018, top, Z]], 0.017, {n: 5, straight: true}), LOOK.rope)
+  s.add('rope', tube([[x, y + R + 0.14, Z], [x, y + R + 0.2, Z]], 0.045, {n: 6, straight: true}), LOOK.rope)
   s.add('brass', tube([[x, top + 0.07, -11.55], [x, top + 0.08, -11.26], [x, top + 0.04, Z + 0.04], [x, top - 0.02, Z + 0.04], [x, top - 0.03, Z]], 0.016, {n: 6}), LOOK.brass)
   s.add('brass', turned([[0.07, 0], [0.06, 0.015], [0.03, 0.025], [0, 0.027]], 10), {at: [x, top + 0.07, -11.55], turn: [PI / 2, 0, 0], ...LOOK.brass})
 }
@@ -164,10 +166,10 @@ function chain(s) {
     }
   }
   HOOPS.forEach(([x, y, r], i) => {
-    const g = warp(ring(r, 0.03, {n: 48, m: 6}), (px, py, pz) => {
+    const g = warp(ring(r, 0.036, {n: 48, m: 6}), (px, py, pz) => {
       const a = Math.atan2(py, px)
       let dz = 0
-      for (const [at, way] of bumps[i]) dz += way * 0.03 * Math.exp(-((Math.atan2(Math.sin(a - at), Math.cos(a - at)) / 0.17) ** 2))
+      for (const [at, way] of bumps[i]) dz += way * 0.038 * Math.exp(-((Math.atan2(Math.sin(a - at), Math.cos(a - at)) / 0.17) ** 2))
       return [px, py, pz + dz]
     })
     s.add('brass', g, {at: [x, y, -11.5], smooth: 50, ...LOOK.brass})
