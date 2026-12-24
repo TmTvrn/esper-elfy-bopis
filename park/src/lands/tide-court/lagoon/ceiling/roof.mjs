@@ -17,14 +17,14 @@ function along(line, x) {
   const [a, b] = [line[i], line[i + 1]]
   return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0]))
 }
-const EDGE = [[-1.99, -5.05], [-0.78, -5.5], [1.0, -5.45], [2.06, -5.15]]
-/** Is (x, z) under the window? Then the roof there must stay above the glass. */
+const EDGE = [[-1.99, -5.19], [-0.78, -5.31], [1.0, -5.3], [2.06, -5.2]]
+/** How far (x, z) lies under the glass, in meters; 0 or less outside. */
 function glazed(x, z) {
   const t = (z + 3.95) / Math.cos(Math.atan(0.376))
-  return HEX.every((a, i) => {
+  return Math.min(...HEX.map((a, i) => {
     const b = HEX[(i + 1) % 6]
-    return (b[0] - a[0]) * (t - a[1]) - (b[1] - a[1]) * (x - a[0]) > -0.12
-  })
+    return ((b[0] - a[0]) * (t - a[1]) - (b[1] - a[1]) * (x - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1])
+  })) + 0.02
 }
 
 const wet = []
@@ -48,31 +48,64 @@ function tiles(s, cols, rows, at, look, {bulge = 0.04, joint = 0.008, thick = 0.
       }
       const n = Math.floor((noise(i, j, seed + 9) + 1) * 1.5),
         g = hull(pts)
-      wet.push(g)
+      // the water light lies only on the faces seen from below: the first five of the eight around
+    const all = g.attributes.position.array
+    wet.push(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(all.slice(0, 50 * 8 * 18).filter((_, i) => Math.floor(i / 18) % 8 < 5), 3)))
       s.add(look[0], g, look[1 + Math.min(n, look.length - 2)])
     }
 }
 
+/** Height of the band's slope at depth z. */
+const slope = z => 3.28 + ((z + 4) * (3.28 - 2.87)) / 1.2
+/** One long layer of the band, unbroken from side to side: from z0 (near) to z1 (far), where its edge hangs 5.5 cm low and waves. */
+function layer(z0, z1, n) {
+  // the wave: a point every half meter, smooth between them
+  const knots = Array.from({length: 27}, (_, i) => [noise(i, n, 1), noise(i, n, 2)])
+  const wave = (x, k) => {
+    const u = (x + 5.5) / 0.5, i = Math.max(0, Math.min(24, Math.floor(u))), f = u - i, e = f * f * (3 - 2 * f)
+    return lerp(knots[i][k], knots[i + 1][k], e)
+  }
+  const STEP = 0.25, cols = Math.round(12.5 / STEP)
+  const ring = x => {
+    const dy = 0.045 * wave(x, 0), dz = 0.06 * wave(x, 1),
+      // behind the glass the layer keeps above it
+      over = z => 0.13 * Math.max(0, Math.min(1, glazed(x, z) / 0.18)),
+      at = (z, y) => [x, y + over(z), z],
+      mid = (z0 + z1 + dz) / 2
+    return [
+      at(z0, slope(z0) + 0.025),
+      at(lerp(z0, mid, 0.6), slope(lerp(z0, mid, 0.6)) - 0.008 + 0.015 * wave(x + 0.2, 1)),
+      at(mid, slope(mid) - 0.035 + 0.02 * wave(x + 0.3, 0)),
+      at(z1 + dz + 0.09, slope(z1 + 0.09) - 0.04 + dy * 0.7),
+      at(z1 + dz + 0.025, slope(z1) - 0.062 + dy),
+      at(z1 + dz, slope(z1) - 0.045 + dy),
+      at(z1 + dz + 0.01, slope(z1) + 0.03 + dy),
+      at(z0, slope(z0) + 0.1),
+    ]
+  }
+  const pos = [], rings = Array.from({length: cols + 1}, (_, i) => ring(-5.5 + i * STEP))
+  for (let i = 0; i < cols; i++)
+    for (let j = 0; j < 8; j++) {
+      const k = (j + 1) % 8, [a, b, c, d] = [rings[i][j], rings[i][k], rings[i + 1][k], rings[i + 1][j]]
+      pos.push(...a, ...b, ...c, ...a, ...c, ...d)
+    }
+  for (const [i, flip] of [[0, false], [cols, true]])
+    for (let j = 1; j < 7; j++) {
+      const [a, b, c] = [rings[i][0], rings[i][j], rings[i][j + 1]]
+      pos.push(...a, ...(flip ? b : c), ...(flip ? c : b))
+    }
+  return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+}
+
 export function roof(s) {
   wet.length = 0
-  const TEAL = ['ceramic', {a: '#4cc6cc', b: '#23808e', c: '#c5f6ee', k: [0], wear: 0.3}, {a: '#35a9bc', b: '#1a6a7e', c: '#a9ebe8', k: [0], wear: 0.3}, {a: '#74d8d0', b: '#2f909a', c: '#e0fff4', k: [0], wear: 0.3}]
-  // ---- the sloping band from the window down to the dark edge
-  tiles(
-    s,
-    8,
-    4,
-    (i, j) => {
-      const inner = i > 0 && i < 8,
-        x = lerp(-1.95, 2.3, i / 8) + (inner ? 0.14 * noise(i, j, 1) : 0),
-        ex = Math.max(-1.99, Math.min(2.06, x)),
-        k = j / 4 + (j > 0 && j < 4 ? 0.07 * noise(i, j, 2) : 0),
-        z = lerp(-3.55, along(EDGE, ex), k),
-        base = z > -4 ? 3.28 + (z + 4) * 0.42 : lerp(2.9, 3.28, (z - along(EDGE, ex)) / (-4 - along(EDGE, ex)))
-      // strata: every row lies a step below the one behind it
-      return [x, base + (glazed(x, z) ? 0.13 : 0.01) + (j < 4 ? 0.035 * noise(i, j, 3) : -0.01), z]
-    },
-    TEAL,
-  )
+  const TEAL = ['ceramic', {a: '#52c8cc', b: '#1d6876', c: '#a9ebe8', k: [0], wear: 0.3, rough: 0.14}]
+  // ---- three long glossy layers from the window down to the dark edge, each with a soft wavy lip
+  for (const [z0, z1, n] of [[-3.6, -4.42, 1], [-4.34, -4.84, 2], [-4.76, -5.2, 3]]) {
+    const g = layer(z0, z1, n)
+    wet.push(g)
+    s.add(TEAL[0], g, {...TEAL[1], smooth: 38})
+  }
   // ---- the dark edge board, three lengths
   for (let i = 0; i < 3; i++) {
     const [a, b] = [EDGE[i], EDGE[i + 1]],
@@ -81,7 +114,7 @@ export function roof(s) {
     s.add('paintedWood', block(l - 0.008, 0.1, 0.11, 0.022), {at: [(a[0] + b[0]) / 2, 2.87, (a[1] + b[1]) / 2], turn, a: '#234c58', b: '#8a6a48', c: '#163842', k: [0], wear: 0.22})
   }
   // ---- large facets behind, up to the back wall
-  const FAR = ['ceramic', TEAL[1], TEAL[2], TEAL[2]]
+  const FAR = ['ceramic', {a: '#35a9bc', b: '#1a6a7e', c: '#a9ebe8', k: [0], wear: 0.3}, {a: '#2c8b98', b: '#175260', c: '#8fd6d2', k: [0], wear: 0.2}]
   const back = z => lerp(2.9, 4.5, (z + 5.45) / (-11.65 + 5.45))
   tiles(
     s,
@@ -100,7 +133,7 @@ export function roof(s) {
     {bulge: 0.09, joint: 0.012, thick: 0.12, seed: 4},
   )
   // ---- amethyst beside the frame: big cut stones, points toward the floor
-  const VIOLET = [{a: '#c466e8', b: '#56219a', c: '#ffc2ee', k: [1.5]}, {a: '#9e46c4', b: '#43187a', c: '#f494cc', k: [1.3]}]
+  const VIOLET = [{a: '#9a48c4', b: '#3a1668', c: '#f09ad8', k: [0.8]}, {a: '#7a2e94', b: '#2c1140', c: '#d878ac', k: [0.7]}]
   const gem = (x, y, z, rx, ry, rz, n) => {
     const pts = []
     for (let i = 0; i < 7; i++) {
@@ -147,12 +180,12 @@ function waterLight(list) {
     fragmentShader: `uniform float uTime;uniform vec3 uInk;varying vec3 vP,vL;
       ${NOISE}
       void main(){
-        vec2 u=vL.xz*vec2(1.7,5.2)+vec2(n3(vL*2.2+uTime*.12),n3(vL*2.2-uTime*.1))*1.5;
-        float line=net(u,uTime*.6),soft=n3(vec3(u*.6,uTime*.2));
-        vec3 n=normalize(cross(dFdx(vL),dFdy(vL)));
-        float near_=exp(-length((vL.xz-vec2(.22,-4.4))*vec2(.55,.8)));
-        float face=.55+.45*abs(n.x+n.z*.6);
-        gl_FragColor=vec4(uInk*(line*line*(.2+.8*soft)+.05*soft*face+.3*smoothstep(.66,.9,n3(vec3(vL.x*1.3+uTime*.1,vL.z*11.,vL.y*6.)))*(1.-.5*face*soft))*(.35+near_),1.);
+        // broad streaks lying along x, drifting
+        float warp=n3(vL*vec3(1.1,3.,2.)+uTime*.1)*1.6;
+        float a=n3(vec3(vL.x*.9+uTime*.08,vL.z*11.+warp,vL.y*5.)),b=n3(vec3(vL.x*1.7-uTime*.11,vL.z*19.+warp*1.7,3.));
+        float wide=smoothstep(.52,.85,a),thin=pow(max(0.,1.-abs(b-.5)*2.),10.)*smoothstep(.35,.7,n3(vL*1.9));
+        float near_=exp(-length((vL.xz-vec2(.22,-4.4))*vec2(.4,.6)));
+        gl_FragColor=vec4(uInk*(wide*.3+thin*.6+wide*thin*.35)*(.55+near_),1.);
       }`,
   })
   const mesh = new T.Mesh(join(list), m)

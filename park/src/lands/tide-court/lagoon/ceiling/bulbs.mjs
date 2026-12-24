@@ -2,13 +2,14 @@
 import {turned, ring} from '../../../../style/pbr/kit.mjs'
 import {bolt, block} from './shapes.mjs'
 
-const BRASS = {a: '#dfa05a', b: '#4a2a14', c: '#4f8a72', wear: 0.6, rough: 0.26, smooth: 40}
+const BRASS = {a: '#b87a38', b: '#35190a', smooth: 40}
+const SMALL = {k: 3.5, a: '#ffc46a', clear: 0.06}
 /** at: middle of the glass. h: height of the glass. top: where the rod is fixed. */
-function bulb(s, [x, y, z], h, top) {
+function bulb(s, [x, y, z], h, top, {k = 1.5, a = '#ffb24a', clear = 0.16} = {}) {
   const w = h * 0.78, foot = y - h / 2, neck = y + h / 2
   const pear = (k, lift) => [[0, 0], [0.22, 0.02], [0.4, 0.1], [0.5, 0.27], [0.49, 0.42], [0.41, 0.58], [0.28, 0.74], [0.19, 0.87], [0.17, 1]].map(([r, v]) => [r * w * k, lift + v * h * k])
-  s.add('lamp', turned(pear(0.86, h * 0.07), 14), {at: [x, foot, z], k: [1.9], a: '#ffb24a', b: '#d98428', c: '#fff0c4', smooth: 60})
-  s.add('glass', turned(pear(1, 0), 14), {at: [x, foot, z], a: '#ffe9bc', b: '#d9a860', c: '#fffaf0', k: [0.16], smooth: 60})
+  s.add('lamp', turned(pear(0.86, h * 0.07), 11), {at: [x, foot, z], k: [k], a, b: '#d98428', c: '#fff0c4', smooth: 60})
+  s.add('glass', turned(pear(1, 0), 11), {at: [x, foot, z], a: '#ffe9bc', b: '#d9a860', c: '#fffaf0', k: [clear], smooth: 60})
   const r = w * 0.2, c = h * 0.36
   s.add('brass', turned([[r * 0.92, -0.008], [r * 1.22, 0], [r * 1.22, c * 0.16], [r, c * 0.2], [r * 0.96, c * 0.62], [r * 1.05, c * 0.68], [r * 0.62, c * 0.96], [r * 0.3, c], [0, c * 1.02]], 10), {at: [x, neck - 0.008, z], ...BRASS})
   for (let i = 0; i < 6; i++) {
@@ -29,9 +30,9 @@ export function bulbs(s) {
     s.add('brass', bolt(0.011).rotateX(Math.PI / 2), {at: [0.28 + 0.078 * Math.sin(a), 3.162 + 0.027 * Math.cos(a), -4.22 + 0.073 * Math.cos(a)], turn: tilt, ...BRASS})
   }
   // left one: from the roof
-  bulb(s, [-1.44, 2.86, -4.6], 0.19, 3.2)
+  bulb(s, [-1.44, 2.86, -4.6], 0.19, 3.2, SMALL)
   s.add('brass', turned([[0, -0.03], [0.04, -0.02], [0.06, 0], [0.05, 0.02]], 12), {at: [-1.44, 3.19, -4.6], ...BRASS})
   // far one: on a bracket behind the far beam
-  bulb(s, [0.5, 2.73, -5.04], 0.18, 2.93)
+  bulb(s, [0.5, 2.73, -5.04], 0.18, 2.93, SMALL)
   s.add('brass', block(0.07, 0.03, 0.15, 0.008), {at: [0.5, 2.935, -4.985], ...BRASS})
 }
