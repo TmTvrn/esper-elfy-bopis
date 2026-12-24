@@ -111,7 +111,7 @@ export function roof(s) {
     const [a, b] = [EDGE[i], EDGE[i + 1]],
       l = Math.hypot(b[0] - a[0], b[1] - a[1]),
       turn = [0, -Math.atan2(b[1] - a[1], b[0] - a[0]), 0]
-    s.add('paintedWood', block(l - 0.008, 0.12, 0.11, 0.022), {at: [(a[0] + b[0]) / 2, 2.8, (a[1] + b[1]) / 2], turn, a: '#234c58', b: '#8a6a48', c: '#163842', k: [0], wear: 0.22})
+    s.add('paintedWood', block(l - 0.008, 0.12, 0.11, 0.022), {at: [(a[0] + b[0]) / 2, 2.8, (a[1] + b[1]) / 2], turn, a: '#2f8488', b: '#8a6a48', c: '#1f5a62', k: [0], wear: 0.22})
   }
   // ---- large facets behind, up to the back wall
   const FAR = ['ceramic', {a: '#35a9bc', b: '#1a6a7e', c: '#a9ebe8', k: [0], wear: 0.3}]

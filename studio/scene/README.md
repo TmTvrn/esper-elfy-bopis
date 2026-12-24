@@ -8,7 +8,7 @@ Rebuild one real place of the park so that it looks like its finished picture: s
 
 ## Where it stands
 
-**All nine pieces are built once and in the room.** You take over a piece that already works and carry it to finished. Keep what is good, do not start again. Your list is the **newest comment of your reviewer** on the issue, called round 2. It beats the older text of the issue.
+**The whole room is built once.** You take over a piece that already works and carry it to finished. Keep what is good, do not start again. The **top text of your issue is the whole job**, with your files, the fixes and the commands. Older comments below it are history. [The twelve jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/193).
 
 Your best tools here are your eyes and Nano Banana. Draw the turnaround of the weakest object on the list first (step 2), then rebuild that object after it. Everything else on the list follows.
 
@@ -57,7 +57,7 @@ If you have no image tool, say so on the issue and build from the picture.
 
 ## 3 · Build
 
-You own one file, `park/src/lands/tide-court/lagoon/<piece>.mjs`, and its helpers in the folder `lagoon/<piece>/`. Read them first. This is how a piece is written:
+You own only the files your issue names, all in `park/src/lands/tide-court/lagoon/`. Read them first. This is how a piece is written:
 
 ```js
 import {Set3, block, turned, rope} from '../../../style/pbr/kit.mjs'
