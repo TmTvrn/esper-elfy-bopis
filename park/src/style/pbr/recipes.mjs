@@ -100,9 +100,9 @@ export const RECIPES = {
   // Three-ply rope. The kit's rope() gives it uv: along, and around.
   rope: {
     a: '#c9a36a', b: '#6f4a28', c: '#efd9ab', k: [0, 0, 0, 0], rough: 0.88, wear: 0.4, coat: 0,
-    head: 'float ply(vec2 u){return abs(fract(u.x*24.+u.y*8.)-.5)*2.;}',
-    high: 'float s=ply(vUvS);return sqrt(max(0.,1.-s*s))*.0055+n3(vec3(vUvS.x*160.+vUvS.y*20.,vUvS.y*40.,1.))*.0009*uNear;',
-    paint: `float s=ply(vUvS),hair=n3(vec3(vUvS.x*150.+vUvS.y*26.,vUvS.y*46.,3.));col=mix(uA,uB,smoothstep(.62,1.,s)*.6)*(.72+.5*hair);col=mix(col,uC,smoothstep(.55,.85,mid)*.35);rough=.9;`,
+    head: 'float ply(vec2 u){return abs(fract(3.*(u.x*.8+u.y))-.5)*2.;}',
+    high: 'float s=ply(vUvS);return sqrt(max(0.,1.-s*s))*.0042+n3(vec3((vUvS.x-vUvS.y)*22.,(vUvS.x+vUvS.y)*5.,1.))*.0008*uNear;',
+    paint: `float s=ply(vUvS),hair=n3(vec3((vUvS.x-vUvS.y)*20.,(vUvS.x+vUvS.y)*4.,3.));col=mix(uA,uB,smoothstep(.6,1.,s)*.75)*(.74+.46*hair);col=mix(col,uC,smoothstep(.55,.85,mid)*.35);rough=.9;`,
   },
   // Woven cloth: towels, sails, aprons, mats. uK.x threads per meter, uK.y soft pile. uC tints the hem and folds.
   cloth: {

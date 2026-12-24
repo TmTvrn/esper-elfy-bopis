@@ -1,13 +1,15 @@
 // Which part of the picture each piece is responsible for, and what it takes away from the old room as soon as it is `ready`.
 //   crop      parts of the picture, [left, top, right, bottom] from 0 to 1. The first is the main one.
+//   focus     a box to look at in the four small views, when the whole piece would be too small, and `from`: where from, turn and height
 //   replaces  boxes [x0, y0, z0, x1, y1, z1] in the room's frame. `only` and `not` choose by the name of the old thing.
 const LIVING = /host |people|fig_|jelly/
 // Guests of the park who happened to stand here when the room was frozen. They walk on in the game.
 export const GUESTS = {only: /fig_|people/, not: /host /}
 export const REGIONS = {
-  floor: {crop: [[0, 0.66, 1, 1], [0.86, 0, 1, 1]], replaces: [{box: [-7, -0.3, -18, 9, 0.06, 0.6]}, {box: [2.2, -0.3, -2.4, 9, 5.2, 0.6]}]},
-  ceiling: {crop: [[0.27, 0, 0.77, 0.32]], replaces: [{box: [-1.9, 2.2, -6.5, 2.35, 5.2, 0.6]}, {box: [-5.6, 2.9, -12, 3.2, 5.2, -6.5]}, {only: /ripplePanel|lagoonShaft|lagoonLightPool/}]},
+  floor: {focus: [1.6, 0, -2, 2.9, 2.6, 0], from: [[-1.2, 0.1], [-0.5, 0.3], [-1.9, 0.2], [0.1, 0.1]], crop: [[0, 0.66, 1, 1], [0.86, 0, 1, 1]], replaces: [{box: [-7, -0.3, -18, 9, 0.06, 0.6]}, {box: [2.2, -0.3, -2.4, 9, 5.2, 0.6]}]},
+  ceiling: {focus: [-1.4, 2.4, -5.2, 1.8, 4, -2.2], from: [[0, -0.3], [0.7, -0.5], [-0.7, -0.5], [0, -1.3]], crop: [[0.27, 0, 0.77, 0.32]], replaces: [{box: [-1.9, 2.2, -6.5, 2.35, 5.2, 0.6]}, {box: [-5.6, 2.9, -12, 3.2, 5.2, -6.5]}, {only: /ripplePanel|lagoonShaft|lagoonLightPool/}]},
   crystals: {
+    focus: [-4, 1.6, -4.4, -1.6, 3.6, -2.2], from: [[0, 0], [0.7, -0.3], [-0.5, -0.4], [0, -1.2]],
     crop: [[0, 0, 0.36, 0.36], [0.66, 0, 0.95, 0.36]],
     replaces: [{box: [-7, 0.06, -4.2, -3.55, 5.2, 0.6], not: LIVING}, {box: [-7, 1.95, -6.5, -1.9, 5.2, 0.6]}, {box: [2.35, 2.1, -6.5, 9, 5.2, -2.4]}, {box: [3.1, 0.06, -4.2, 9, 5.2, -2.4], only: /lagoon0/}, {only: /cut agate arch/}],
   },

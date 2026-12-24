@@ -123,7 +123,9 @@ export function tube(points, r = 0.02, {n = 8, steps = 0, closed = false, straig
         pos.push(...at[q], ...(dir ? b : a), ...(dir ? a : b))
         uv.push(len[q], 0, len[q], 0, len[q], 0)
       }
-  return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)).setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  const out = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)).setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  out.userData.round = k0
+  return out
 }
 /** A rope hanging from a to b, sagging by `sag`. Use it with the material 'rope'. */
 export const rope = (a, b, sag = 0.1, r = 0.018, o = {}) =>
@@ -239,7 +241,10 @@ export class Set3 {
   /** material: a name from recipes.mjs. o: where it goes (at, turn [x, y, z] in radians, size) and the options of mat(). smooth: 0 facets, or the crease angle in degrees. */
   add(material, geometry, {at = [0, 0, 0], turn = [0, 0, 0], size = 1, matrix, smooth = 0, into, ...look} = {}) {
     const g = plain(geometry),
+      round = geometry.userData.round || geometry.parameters?.tube || 0.02,
       s = Array.isArray(size) ? V(size) : V(size, size, size)
+    // a rope is laid by its own thickness: uv counts turns around, and lengths of one turn along
+    if (material === 'rope') for (let i = 0, U = g.attributes.uv.array; i < U.length; i++) U[i] /= TAU * round
     g.applyMatrix4(new T.Matrix4().compose(V(at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), s))
     if (matrix) g.applyMatrix4(matrix)
     if (s.x * s.y * s.z < 0) {

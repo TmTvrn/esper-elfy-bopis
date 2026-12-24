@@ -213,7 +213,8 @@ function around(name, w, h) {
   const g = lagoon.children.find(c => c.name === name),
     [out, o] = page(4 * w, h)
   if (!g) return out
-  const box = new T.Box3().setFromObject(g),
+  const f = REGIONS[name].focus,
+    box = f ? new T.Box3(new T.Vector3(...f.slice(0, 3)), new T.Vector3(...f.slice(3))).translate(new T.Vector3(...ORIGIN)) : new T.Box3().setFromObject(g),
     mid = box.getCenter(new T.Vector3()),
     r = box.getSize(new T.Vector3()).length() / 2,
     eye = new T.PerspectiveCamera(28, w / h, 0.05, 200),
@@ -226,7 +227,7 @@ function around(name, w, h) {
   world.background = new T.Color('#808080')
   world.fog = null
   renderer.setSize(w, h)
-  ;[[0.0, 0.15], [0.85, 0.35], [-0.85, 0.35], [Math.PI, 0.2]].forEach(([a, up], i) => {
+  ;(REGIONS[name].from || [[0, 0.15], [0.85, 0.35], [-0.85, 0.35], [Math.PI, 0.2]]).forEach(([a, up], i) => {
     const far = r / Math.sin((14 * Math.PI) / 180)
     eye.position.set(mid.x + far * Math.sin(a) * Math.cos(up), mid.y + far * Math.sin(up), mid.z + far * Math.cos(a) * Math.cos(up))
     eye.lookAt(mid)
