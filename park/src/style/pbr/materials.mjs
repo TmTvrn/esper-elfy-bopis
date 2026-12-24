@@ -117,6 +117,9 @@ export function mat(name, o = {}) {
           `#include <lights_physical_fragment>
           #ifdef USE_CLEARCOAT
           material.clearcoat=gC;material.clearcoatRoughness=clamp(.05+gR*.35,.04,1.);
+          #ifdef STREAKS
+          roughnessFactor=mix(gR,1.,.42); // how strongly the lens mirrors the room in it
+          #endif
           #endif`,
         )
         .replace(
@@ -155,9 +158,9 @@ export function mat(name, o = {}) {
           {// polished things live from contrast: deepen the room in the mirror, and let the bright way in stand in it as two tall panes
           vec3 e=normalize(vP-cameraPosition),m=reflect(e,normalize(normal*mat3(viewMatrix)));float soft=.05+gR*.55,turn=atan(m.x,m.z);
           float pane=smoothstep(-soft,soft,.16-abs(abs(turn+.45)-.24))*smoothstep(-soft,soft,.36-abs(m.y-.3))*step(0.,m.z);
-          float lum=dot(radiance,vec3(.3,.59,.11));radiance*=mix(.32,1.5,smoothstep(.04,.5,lum));radiance+=uFront*pane*.42*(1.-.6*gR);
+          float lum=dot(radiance,vec3(.3,.59,.11));radiance*=mix(.32,1.5,smoothstep(.04,.5,lum));radiance+=uFront*pane*.26*(1.-.6*gR);
           #ifdef USE_CLEARCOAT
-          clearcoatRadiance+=uFront*pane*.30;
+          clearcoatRadiance+=uFront*pane*.24;
           #endif
           }
           #endif`,

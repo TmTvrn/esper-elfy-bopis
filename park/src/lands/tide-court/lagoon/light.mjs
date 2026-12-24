@@ -20,3 +20,5 @@ export const LIGHT = {
     {at: [-2.55, 0.86, -3.0], color: '#ffb45e', power: 0.35, size: 0.06}, // in the door of the red house
   ],
 }
+/** How the lens looks at this room: no drawn edges, because the materials wear by themselves, clear air, deeper color. */
+export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.03, 0.0008], sat: 0.98, expose: 1.05}

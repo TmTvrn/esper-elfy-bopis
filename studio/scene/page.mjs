@@ -6,6 +6,7 @@ import {light, wireLight, mood} from '/src/render/light.mjs'
 import {makeLens} from '/src/render/lens.mjs'
 import {dayAt, setSky, HOURS} from '/src/render/sky.mjs'
 import {buildLagoon, lightLagoon, ORIGIN, PIECES} from '/src/lands/tide-court/lagoon/index.mjs'
+import {LENS} from '/src/lands/tide-court/lagoon/light.mjs'
 import {mat} from '/src/style/pbr/materials.mjs'
 import {RECIPES} from '/src/style/pbr/recipes.mjs'
 import {room} from '/src/style/pbr/room-light.mjs'
@@ -130,7 +131,7 @@ const lens = makeLens(renderer),
 setSky(day, {sun, sky, world})
 mood({day, cut: false, plain: false, sun, lens})
 sun.intensity = 0 // under a roof
-lens.look.wear.value.set(0, 0) // the materials of the finished pieces do their own edges
+for (const [k, v] of Object.entries(LENS)) lens.look[k].value.set ? lens.look[k].value.set(...v) : (lens.look[k].value = v)
 lagoon.userData.tick(0)
 lightLagoon(renderer, world, lagoon, old.children.filter(m => !m.material.transparent))
 const draw = () => lens.draw(() => renderer.render(world, cam), cam)
