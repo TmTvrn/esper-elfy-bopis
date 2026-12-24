@@ -29,36 +29,221 @@ const HOLES = [
   ...[19.9, 22.4, 24.9].map(z => [-37.82, z, E_, 0.86, 1.75]),
   ...[19.9, 22.4, 24.9].map(z => [-8.18, z, W_, 0.86, 1.75]),
 ]
-// Bobblers: a round body with a rolled cap, three eyes in a row, two mitten paddles and one curl of a tail.
+// Bobblers: one continuous pure-gray swimming shape (body, rolled cap and sweeping bobble-tail joined),
+// chunky angled airfoil paddles with crisp edges, and three expressive eyes set in a rounded brow band.
 define(
   'swimmer',
   b => {
-    b.lathe(
-      [[0, -0.3], [0.17, -0.25], [0.27, -0.08], [0.28, 0.07], [0.2, 0.2], [0.09, 0.27]],
-      0,
-      0,
-      0,
-      {c: ['#a8a8a8', '#ffffff'], n: 10, s: [1, 1, 0.42]},
-    )
-    b.ring(0.19, 0.055, 0, 0.17, 0, {c: '#cfcfcf', rx: PI / 2, n: 10, m: 4})
-    b.bar([[0, 0.24, 0], [-0.06, 0.38, 0], [0.05, 0.46, 0], [0.13, 0.4, 0]], 0.035, {c: '#e6e6e6', n: 5})
-    b.ball(0.055, 0.14, 0.38, 0, {c: '#fff3b0', gem: 1})
-    for (let i = 0; i < 3; i++) {
-      const u = -0.02 + i * 0.12
-      b.ball(0.058, u, 0.03 + 0.02 * (i % 2), -0.115 + 0.01 * i, {c: '#fffaf0', detail: 0})
-      b.ball(0.03, u + 0.015, 0.03 + 0.02 * (i % 2), -0.16 + 0.01 * i, {c: INK, detail: 0})
+    const G0 = '#ffffff', // glints, sclera, luminous pearl tip
+      G1 = '#eeeeee', // crown, dorsal highlight, paddle top
+      G2 = '#d8d8d8', // main body
+      G3 = '#bcbcbc', // rolled cap shade, paddle edge
+      G4 = '#9a9a9a', // underside & crease shadow
+      G5 = '#747474', // brow ridge overhang & deep gill recess
+      G6 = '#242424', // dark brow visor recess & smile
+      G7 = '#121212' // crisp pupils
+    const outTri = (p, q, r, out, c) => {
+      const ax = q[0] - p[0],
+        ay = q[1] - p[1],
+        az = -(q[2] - p[2]),
+        bx = r[0] - p[0],
+        by = r[1] - p[1],
+        bz = -(r[2] - p[2])
+      if ((ay * bz - az * by) * out[0] + (az * bx - ax * bz) * out[1] + (ax * by - ay * bx) * -out[2] >= 0) b.tri(p, q, r, {c})
+      else b.tri(p, r, q, {c})
     }
-    b.slab([[-0.05, -0.07], [0.09, -0.11], [0.2, -0.07], [0.09, -0.13]], 0.02, 0.04, 0, -0.13, {c: INK})
-    for (const u of [-0.27, 0.26])
-      b.slab(
-        [[0, 0.07], [u * 0.75, 0.02], [u * 0.95, -0.1], [u * 0.6, -0.17], [0, -0.06]],
-        0.05,
-        u,
-        -0.02,
-        -0.03,
-        {c: '#d6d6d6', bevel: 0.015},
-      )
-    for (let i = 0; i < 3; i++) b.box(0.4 - 0.07 * i, 0.022, 0.03, 0, -0.15 - 0.045 * i, -0.085 + 0.022 * i, {c: '#9a9a9a'})
+    const quad = (p, q, r, s, out, c) => {
+      outTri(p, q, r, out, c)
+      outTri(p, r, s, out, c)
+    }
+    const loft = (rings, colFn, {capA, capB} = {}) => {
+      const m = rings[0].length
+      for (let i = 0; i < rings.length - 1; i++) {
+        const A = rings[i],
+          B = rings[i + 1]
+        let cx = 0,
+          cy = 0,
+          cz = 0
+        for (let j = 0; j < m; j++) {
+          cx += A[j][0] + B[j][0]
+          cy += A[j][1] + B[j][1]
+          cz += A[j][2] + B[j][2]
+        }
+        cx /= 2 * m
+        cy /= 2 * m
+        cz /= 2 * m
+        for (let j = 0; j < m; j++) {
+          const k = (j + 1) % m
+          const mx = (A[j][0] + A[k][0] + B[j][0] + B[k][0]) * 0.25 - cx,
+            my = (A[j][1] + A[k][1] + B[j][1] + B[k][1]) * 0.25 - cy,
+            mz = (A[j][2] + A[k][2] + B[j][2] + B[k][2]) * 0.25 - cz
+          quad(A[j], A[k], B[k], B[j], [mx, my, mz], colFn(i, j, m))
+        }
+      }
+      if (capA) {
+        const R = rings[0]
+        for (let j = 0; j < m; j++) outTri(capA.p, R[(j + 1) % m], R[j], capA.out, capA.c)
+      }
+      if (capB) {
+        const R = rings.at(-1)
+        for (let j = 0; j < m; j++) outTri(capB.p, R[j], R[(j + 1) % m], capB.out, capB.c)
+      }
+    }
+
+    // 1. One continuous sculpted swimming shape: ventral keel -> plump torso -> rolled cap rim -> dome -> tail root
+    const N = 14
+    const bodyProf = [
+      // [y, rx, rz, xOff, zOff, c]
+      [-0.275, 0.1, 0.062, -0.02, 0.0, G4],
+      [-0.215, 0.22, 0.122, -0.01, 0.0, G3],
+      [-0.1, 0.285, 0.162, 0.0, -0.005, G2],
+      [0.035, 0.295, 0.172, 0.01, -0.008, G1],
+      [0.135, 0.255, 0.148, 0.0, -0.004, G3], // soft tucked crease under cap
+      [0.168, 0.308, 0.178, -0.005, 0.0, G2], // plump rolled cap lower swell
+      [0.215, 0.298, 0.172, -0.01, 0.0, G1], // rolled cap upper swell
+      [0.268, 0.195, 0.118, -0.022, 0.0, G1], // domed crown
+      [0.312, 0.088, 0.062, -0.036, 0.0, G2], // seamless flared tail root
+    ]
+    const bodyRings = bodyProf.map(([y, rx, rz, xo, zo]) =>
+      Array.from({length: N}, (_, j) => {
+        const a = (tau * j) / N,
+          sa = sin(a),
+          ca = cos(a)
+        return [xo + ca * rx, y, zo + sa * rz * (sa < 0 ? 1.06 : 0.95)]
+      }),
+    )
+    loft(
+      bodyRings,
+      (seg, j, m) => {
+        const c = bodyProf[seg][5],
+          a = (tau * (j + 0.5)) / m
+        if (seg === 1 && sin(a) < -0.2) return G2
+        if (seg === 2 && sin(a) < -0.3) return G1
+        if (seg === 4) return G4
+        return c
+      },
+      {
+        capA: {p: [-0.02, -0.3, 0], out: [0, -1, 0], c: G4},
+        capB: {p: [-0.036, 0.325, 0], out: [0, 1, 0], c: G2},
+      },
+    )
+
+    // Joined sweeping bobble-tail arching out of the cap crown into a smooth teardrop pearl
+    const tailPts = [
+      [-0.036, 0.295, 0, 0.08],
+      [-0.068, 0.378, 0, 0.056],
+      [-0.018, 0.452, 0, 0.044],
+      [0.072, 0.456, 0, 0.036],
+      [0.136, 0.414, 0, 0.028],
+      [0.15, 0.376, 0, 0.022],
+    ]
+    const tailRings = tailPts.map(([tx, ty, tz, r], idx) => {
+      const prev = tailPts[Math.max(0, idx - 1)],
+        next = tailPts[Math.min(tailPts.length - 1, idx + 1)]
+      const dx = next[0] - prev[0],
+        dy = next[1] - prev[1],
+        L = Math.hypot(dx, dy) || 1
+      const nx = -dy / L,
+        ny = dx / L
+      return Array.from({length: 7}, (_, j) => {
+        const a = (tau * j) / 7
+        return [tx + nx * cos(a) * r, ty + ny * cos(a) * r, tz + sin(a) * r * 0.88]
+      })
+    })
+    loft(tailRings, seg => (seg < 2 ? G2 : G1), {
+      capB: {p: [0.154, 0.36, 0], out: [0.2, -1, 0], c: G0},
+    })
+    b.lathe([[0.001, -0.062], [0.048, -0.022], [0.044, 0.016], [0.02, 0.046], [0.001, 0.052]], 0.156, 0.355, 0, {c: G0, n: 8})
+
+    // Subtle dorsal spine ridge along the back (+z) so the rear silhouette is equally finished
+    for (let i = 0; i < 3; i++) {
+      const y0 = 0.08 - i * 0.1,
+        y1 = y0 - 0.08,
+        z0 = 0.155 - i * 0.022,
+        h = 0.045 - i * 0.008
+      outTri([0, y0, z0], [0, y1, z0 - 0.01], [0, (y0 + y1) * 0.5, z0 + h], [1, 0, 0], G3)
+      outTri([0, y0, z0], [0, (y0 + y1) * 0.5, z0 + h], [0, y1, z0 - 0.01], [-1, 0, 0], G2)
+    }
+
+    // 2. Rounded sculpted brow band with three expressive 3D eyes built to read clearly through thick glass
+    const browX = [-0.215, -0.17, -0.075, 0.025, 0.125, 0.215, 0.245]
+    const browHalf = [0.014, 0.046, 0.052, 0.054, 0.052, 0.044, 0.012]
+    const faceZ = x => -0.184 * Math.sqrt(Math.max(0.16, 1 - (x / 0.305) ** 2)) - 0.012
+    for (let i = 0; i < browX.length - 1; i++) {
+      const x0 = browX[i],
+        x1 = browX[i + 1],
+        h0 = browHalf[i],
+        h1 = browHalf[i + 1],
+        z0 = faceZ(x0),
+        z1 = faceZ(x1),
+        cy = 0.042
+      // Sculpted overhanging upper brow ridge
+      quad([x0, cy + h0, z0 - 0.014], [x1, cy + h1, z1 - 0.014], [x1, cy + h1 + 0.028, z1 + 0.01], [x0, cy + h0 + 0.028, z0 + 0.01], [0, 0.3, -1], G3)
+      quad([x0, cy + h0 - 0.008, z0 - 0.005], [x1, cy + h1 - 0.008, z1 - 0.005], [x1, cy + h1, z1 - 0.014], [x0, cy + h0, z0 - 0.014], [0, -0.7, -1], G5)
+      // Recessed dark pill-shaped brow visor framing all three eyes
+      quad([x0, cy - h0, z0 - 0.005], [x1, cy - h1, z1 - 0.005], [x1, cy + h1 - 0.006, z1 - 0.005], [x0, cy + h0 - 0.006, z0 - 0.005], [0, 0, -1], G6)
+      // Soft lower cheek lip beneath the brow band
+      quad([x0, cy - h0 - 0.018, z0 + 0.008], [x1, cy - h1 - 0.018, z1 + 0.008], [x1, cy - h1, z1 - 0.005], [x0, cy - h0, z0 - 0.005], [0, -0.4, -1], G3)
+    }
+    // Three protruding 3D eyes with white domed sclera, crisp dark pupil and bright catchlight glint
+    const eyeDisc = (ex, ey, ez, r, c, n = 8) => {
+      const mid = [ex, ey, ez]
+      for (let i = 0; i < n; i++) {
+        const a0 = (tau * i) / n,
+          a1 = (tau * (i + 1)) / n
+        outTri(mid, [ex + r * cos(a0), ey + r * sin(a0), ez], [ex + r * cos(a1), ey + r * sin(a1), ez], [0, 0, -1], c)
+      }
+    }
+    for (const [ex, ey, r] of [[-0.11, 0.04, 0.043], [0.015, 0.046, 0.049], [0.14, 0.04, 0.042]]) {
+      const ez = faceZ(ex) - 0.008
+      b.cyl(r, 0.016, ex, ey, ez - 0.004, {c: G2, n: 8, rx: PI / 2, open: true})
+      eyeDisc(ex, ey, ez - 0.013, r, G0, 8)
+      eyeDisc(ex + 0.007, ey - 0.002, ez - 0.018, r * 0.55, G7, 7)
+      eyeDisc(ex - 0.009, ey + 0.012, ez - 0.022, r * 0.25, G0, 5)
+    }
+    // Cheerful curved smile beneath the brow band
+    const sm = [[-0.075, -0.07], [0.015, -0.102], [0.11, -0.072]]
+    for (let i = 0; i < 2; i++) {
+      const [x0, y0] = sm[i],
+        [x1, y1] = sm[i + 1],
+        z0 = faceZ(x0) - 0.002,
+        z1 = faceZ(x1) - 0.002
+      quad([x0, y0 - 0.019, z0], [x1, y1 - 0.019, z1], [x1, y1, z1], [x0, y0, z0], [0, 0, -1], G6)
+    }
+
+    // 3. Two chunky sculpted swimming paddles: real airfoil thickness, pitched forward so sunlit camber faces viewer
+    for (const s of [-1, 1]) {
+      const stations = [
+        [s * 0.23, -0.02, 0.0, 0.125, 0.056, -0.42],
+        [s * 0.34, -0.055, 0.012, 0.175, 0.048, -0.58],
+        [s * 0.445, -0.105, 0.028, 0.155, 0.032, -0.68],
+        [s * 0.51, -0.145, 0.042, 0.088, 0.016, -0.72],
+      ]
+      const pRings = stations.map(([px, py, pz, ch, th, ti]) => {
+        const ct = cos(ti),
+          st = sin(ti)
+        const pt = (u, v) => [px, py + v * ct - u * st, pz + u * ct + v * st]
+        return [
+          pt(-ch * 0.5, th * 0.06), // sharp leading edge
+          pt(-ch * 0.15, th * 0.62), // upper camber front
+          pt(ch * 0.22, th * 0.5), // upper camber rear
+          pt(ch * 0.52, -th * 0.04), // crisp trailing edge
+          pt(ch * 0.18, -th * 0.44), // lower rear
+          pt(-ch * 0.18, -th * 0.46), // lower front
+        ]
+      })
+      loft(pRings, (seg, j) => (j === 0 || j === 1 ? G1 : j === 2 ? G2 : j === 3 ? G3 : G4), {
+        capB: {p: [s * 0.535, -0.16, 0.048], out: [s, -0.4, 0.2], c: G2},
+      })
+    }
+
+    // Subtle ventral gill pleats across lower belly
+    for (let i = 0; i < 2; i++) {
+      const y = -0.16 - i * 0.044,
+        w = 0.125 - i * 0.028,
+        z = -0.142 + i * 0.024
+      quad([-w, y - 0.01, z], [w, y - 0.01, z], [w, y + 0.008, z], [-w, y + 0.008, z], [0, -0.3, -1], G4)
+    }
   },
   {ground: false},
 )

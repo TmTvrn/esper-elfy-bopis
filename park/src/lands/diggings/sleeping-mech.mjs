@@ -185,57 +185,229 @@ function mech(b) {
       {c: k % 2 ? BRASS : BRASS2, n: 5},
     )
 }
-// Round table for trying kits: agate ring, lit windows round the drum, parts trays, two half-built robots.
+// Round table for trying kits: agate ring, lit windows round the drum, organized kit trays, tool cups and two half-built Bolt Crew robots.
 define('north_buildtable', b => {
   lean(b)
+  const INK = '#231b32',
+    STEEL = '#c2ccd6',
+    STEEL2 = '#7e8a98',
+    BLUE = '#336fc4',
+    BLUE2 = '#1d3f7a',
+    GOLD = '#f4be42',
+    T = 0.875
   b.lathe(
     [[1.0, 0], [1.12, 0.06], [1.05, 0.14], [0.98, 0.62], [1.2, 0.74], [1.24, 0.8], [1.2, 0.84], [0.001, 0.84]],
     0,
     0,
     0,
-    {c: [BRASS2, '#8a5a78'], n: 24},
+    {c: [BRASS2, '#8a5a78'], n: 20},
   )
-  b.ring(1.22, 0.035, 0, 0.8, 0, {c: BRASS, n: 28, rx: PI / 2})
-  b.cyl(1.08, 0.02, 0, 0.85, 0, {c: '#d9b8c4', n: 24})
-  b.cyl(0.55, 0.02, 0, 0.865, 0, {c: '#a97fc0', n: 18})
+  b.ring(1.23, 0.035, 0, 0.8, 0, {c: BRASS, n: 28, rx: PI / 2})
+  b.cyl(1.08, 0.02, 0, 0.85, 0, {c: '#d9b8c4', n: 20})
+  b.cyl(0.55, 0.02, 0, 0.865, 0, {c: '#a97fc0', n: 14})
   b.around(10, () => {
-    b.slab([[-0.2, 0.2], [0.2, 0.2], [0.24, 0.5], [0, 0.62], [-0.24, 0.5]], 0.05, 0, 0, -1.03, {c: '#ffb24a', glow: true})
-    b.bar([[-0.29, 0.12, -1.06], [-0.27, 0.6, -1.04]], 0.025, {c: BRASS, n: 5, smooth: false})
+    const z = -1.055
+    b.tri([-0.2, 0.2, z], [0.2, 0.2, z], [0.24, 0.5, z], {c: '#ffb24a', glow: true})
+    b.tri([-0.2, 0.2, z], [0.24, 0.5, z], [0, 0.62, z], {c: '#ffb24a', glow: true})
+    b.tri([-0.2, 0.2, z], [0, 0.62, z], [-0.24, 0.5, z], {c: '#ffb24a', glow: true})
+    b.bar([[-0.29, 0.12, -1.06], [-0.27, 0.6, -1.04]], 0.025, {c: BRASS, n: 4, smooth: false})
   })
-  const bot = (x, z, a, k, c) =>
-    b.at(
-      x,
-      0.86,
-      z,
-      a,
-      () => {
-        for (const s of [-1, 1]) {
-          b.chamfer(0.09, 0.16, 0.13, s * 0.07, 0.08, 0, {c: [mix(c, '#3a1826', 0.4), c]})
-          b.chamfer(0.09, 0.2, 0.1, s * 0.19, 0.29, -0.01, {c: BONE, rz: s * 0.3})
-        }
-        b.chamfer(0.24, 0.2, 0.17, 0, 0.28, 0, {c: [mix(c, '#3a1826', 0.35), c]})
-        b.box(0.07, 0.07, 0.02, 0, 0.3, -0.095, {c: JADE, glow: true, rz: PI / 4})
-        b.chamfer(0.15, 0.12, 0.13, 0, 0.44, 0, {c: BONE})
-        for (const s of [-1, 1]) b.box(0.03, 0.03, 0.02, s * 0.035, 0.45, -0.07, {c: JADE, glow: true})
-      },
-      k,
-    )
-  bot(0, 0.05, 0.2, 1.25, RED)
-  bot(0.62, 0.4, -0.6, 0.8, '#4a86c8')
-  for (const [x, z, a, c] of [[-0.45, -0.62, 0.2, RED], [0.5, -0.6, -0.25, '#ffb24a'], [-0.75, 0.25, 1.2, '#7d62ad']])
-    b.at(x, 0.87, z, a, () => {
-      for (const u of [-0.17, 0, 0.17]) {
-        b.box(0.012, 0.02, 0.3, u, 0.01, 0, {c})
-      }
-      for (const v of [-0.14, 0.14]) b.box(0.36, 0.02, 0.012, 0, 0.01, v, {c})
-      for (const [u, v] of [[-0.09, 0.06], [0.08, -0.06], [0.09, 0.08], [-0.08, -0.07]])
-        b.box(0.07, 0.03, 0.06, u, 0.015, v, {c: sunlit(c, 0.2), ry: u * 9})
-    })
-  for (const [x, z] of [[0.1, 0.75], [-0.3, 0.7]]) {
-    b.cyl(0.09, 0.14, x, 0.93, z, {c: [BRASS2, BRASS], n: 8})
-    for (let i = 0; i < 3; i++)
-      b.bar([[x, 1, z], [x + 0.05 * (i - 1), 1.2, z + 0.03 * i]], 0.01, {c: ['#ff8a5c', '#58d6ff', BONE][i], n: 4, smooth: false})
+
+  // Lean front-facing toothed gear wheel (12 tris) or flat horizontal gear (12 tris)
+  const gearFace = (x, y, z, r, c, flat = false) => {
+    const N = 12,
+      cPt = [x, y, z]
+    for (let i = 0; i < N; i++) {
+      const a0 = (i * PI) / 6,
+        a1 = ((i + 1) * PI) / 6,
+        r0 = i % 2 ? r : r * 0.64,
+        r1 = (i + 1) % 2 ? r : r * 0.64
+      const p0 = flat ? [x + r0 * cos(a0), y, z - r0 * sin(a0)] : [x + r0 * cos(a0), y + r0 * sin(a0), z]
+      const p1 = flat ? [x + r1 * cos(a1), y, z - r1 * sin(a1)] : [x + r1 * cos(a1), y + r1 * sin(a1), z]
+      b.tri(cPt, p0, p1, {c})
+    }
   }
+  const discFace = (x, y, z, r, c, o = {}) => {
+    const N = o.n || 8,
+      cPt = [x, y, z]
+    for (let i = 0; i < N; i++) {
+      const a0 = (i * 2 * PI) / N,
+        a1 = ((i + 1) * 2 * PI) / N
+      if (o.flat) b.tri(cPt, [x + r * cos(a0), y, z - r * sin(a0)], [x + r * cos(a1), y, z - r * sin(a1)], {c, ...o})
+      else b.tri(cPt, [x + r * cos(a0), y + r * sin(a0), z], [x + r * cos(a1), y + r * sin(a1), z], {c, ...o})
+    }
+  }
+  const qFace = (p, q, r, s, c) => {
+    b.tri(p, q, r, {c})
+    b.tri(p, r, s, {c})
+  }
+
+  // Articulated Bolt Crew arm: rounded pauldron dome, charcoal strut, brass elbow & two-prong pincer claw
+  const clawArm = (x, y, z, c, pose, n = 6) => {
+    b.at(x, y, z, 0, () => {
+      if (pose === 'on') {
+        b.lathe([[0.048, 0], [0.042, 0.036], [0.001, 0.056]], 0, -0.02, 0, {c, n, rz: 0.45})
+        b.bar([[0, 0, 0], [-0.055, -0.055, -0.015], [-0.045, -0.105, -0.088]], 0.016, {c: INK, n: 3, smooth: false})
+        b.box(0.038, 0.036, 0.036, -0.055, -0.055, -0.015, {c: BRASS})
+        b.box(0.036, 0.032, 0.028, -0.045, -0.105, -0.096, {c: BRASS})
+        for (const p of [-1, 1])
+          b.bar(
+            [[-0.045 + p * 0.012, -0.105, -0.105], [-0.045 + p * 0.025, -0.105, -0.138], [-0.045 + p * 0.013, -0.105, -0.158]],
+            0.0085,
+            {c: STEEL, n: 3, smooth: false},
+          )
+      } else {
+        b.lathe([[0.046, 0], [0.04, 0.032], [0.001, 0.05]], -0.06, 0.022, 0.04, {c, n, rz: -PI / 2})
+        b.box(0.026, 0.026, 0.026, -0.072, 0.022, 0.04, {c: BRASS})
+        b.bar([[-0.035, 0.022, 0.035], [0.025, 0.02, -0.01], [0.07, 0.02, -0.072]], 0.015, {c: INK, n: 3, smooth: false})
+        b.box(0.034, 0.034, 0.034, 0.025, 0.022, -0.01, {c: BRASS})
+        b.box(0.034, 0.028, 0.024, 0.076, 0.02, -0.078, {c: BRASS})
+        for (const p of [-1, 1])
+          b.bar(
+            [[0.076 + p * 0.011, 0.02, -0.088], [0.082 + p * 0.024, 0.02, -0.118], [0.078 + p * 0.012, 0.02, -0.138]],
+            0.008,
+            {c: STEEL, n: 3, smooth: false},
+          )
+      }
+    })
+  }
+
+  // Half-built Bolt Crew robot: rounded shell torso, open chest with visible gears & jade core,
+  // domed single-lens Bolt Crew head, domed boots, one arm fitted and one waiting beside it.
+  const boltBot = (x, z, ry, s, shell, shell2, trim, wide = 1, n = 8) =>
+    b.at(x, T, z, ry, () => {
+      for (const side of [-1, 1]) {
+        const lx = side * 0.082 * wide
+        b.lathe([[0.058, 0], [0.048, 0.042], [0.001, 0.064]], lx, 0, -0.012, {
+          c: [shell2, shell],
+          n: Math.max(5, n - 2),
+          s: [0.95, 1, 1.3],
+        })
+        b.bar([[lx, 0.052, 0], [lx * 0.92, 0.125, 0.012], [lx * 0.8, 0.19, 0]], 0.021, {c: INK, n: 3, smooth: false})
+        b.box(0.046, 0.034, 0.034, lx * 0.92, 0.125, 0.012, {c: BRASS})
+      }
+      // Hip drum & rounded egg/barrel Bolt Crew body shell with waist belt
+      b.cyl(0.105 * wide, 0.038, 0, 0.195, 0, {c: INK, n: 6, open: true})
+      b.lathe(
+        [[0.078, 0.19], [0.155, 0.245], [0.166, 0.335], [0.14, 0.415], [0.001, 0.455]],
+        0,
+        0,
+        0,
+        {c: [shell2, shell], n, s: [wide, 1, 0.92]},
+      )
+      b.cyl(0.162 * wide, 0.026, 0, 0.255, 0, {c: trim, n, open: true, s: [1, 1, 0.92]})
+      // Open recessed chest bay facing -z, framed in brass, revealing interlocking gears & glowing jade core
+      const fz = -0.145
+      b.box(0.188 * wide, 0.165, 0.026, 0, 0.332, fz + 0.018, {c: trim})
+      qFace(
+        [-0.078 * wide, 0.264, fz - 0.002],
+        [0.078 * wide, 0.264, fz - 0.002],
+        [0.078 * wide, 0.4, fz - 0.002],
+        [-0.078 * wide, 0.4, fz - 0.002],
+        INK,
+      )
+      gearFace(-0.032 * wide, 0.348, fz - 0.007, 0.046, GOLD)
+      gearFace(0.036 * wide, 0.308, fz - 0.007, 0.038, STEEL)
+      discFace(-0.032 * wide, 0.348, fz - 0.011, 0.019, JADE, {n: 6, glow: true})
+      discFace(0.036 * wide, 0.308, fz - 0.011, 0.014, BRASS2, {n: 5})
+      // Hinged chest hatch door swung open to the left side
+      b.box(0.095, 0.125, 0.016, -0.122 * wide, 0.332, fz - 0.036, {c: BONE, ry: -0.95})
+      // Exposed empty right-side shoulder snap-socket (matching the waiting arm beside it)
+      b.cyl(0.036, 0.028, 0.155 * wide, 0.355, 0, {c: trim, n: 6, rz: PI / 2, open: true})
+      b.box(0.016, 0.044, 0.044, 0.166 * wide, 0.355, 0, {c: INK})
+      // Domed Bolt Crew head with dorsal crest, brass side bolts, and signature glowing lens eye
+      b.cyl(0.056, 0.034, 0, 0.455, 0, {c: INK, n: 6, open: true})
+      b.lathe(
+        [[0.068, 0.465], [0.112, 0.52], [0.106, 0.59], [0.052, 0.638], [0.001, 0.648]],
+        0,
+        0,
+        0,
+        {c: [BONE2, BONE], n, s: [1.02, 1, 0.96]},
+      )
+      b.box(0.028, 0.052, 0.105, 0, 0.642, 0.01, {c: shell})
+      for (const side of [-1, 1]) b.box(0.026, 0.042, 0.042, side * 0.11, 0.555, 0, {c: trim})
+      // Circular Bolt Crew eye housing + glowing jade iris + bright catchlight
+      b.cyl(0.056, 0.028, 0, 0.555, -0.098, {c: INK, n: 8, rx: PI / 2, open: true})
+      discFace(0, 0.555, -0.112, 0.056, INK, {n: 8})
+      discFace(0, 0.555, -0.115, 0.042, JADE, {n: 8, glow: true})
+      b.tri([-0.022, 0.57, -0.119], [-0.006, 0.57, -0.119], [-0.014, 0.582, -0.119], {c: '#ffffff', glow: true})
+      b.tri([-0.022, 0.57, -0.119], [-0.014, 0.558, -0.119], [-0.006, 0.57, -0.119], {c: '#ffffff', glow: true})
+      // Left arm fitted on shoulder; right arm lying on the tabletop beside it
+      clawArm(-0.155 * wide, 0.365, 0, shell, 'on', Math.max(5, n - 2))
+      clawArm(0.28 * wide, 0, -0.04, shell, 'wait', Math.max(5, n - 2))
+    }, s)
+
+  boltBot(-0.04, 0.06, 0.25, 0.94, RED, RED2, BRASS, 1.0, 8)
+  boltBot(0.56, 0.38, -0.62, 0.68, BLUE, BLUE2, GOLD, 1.15, 6)
+
+  // Three low-poly compartmentalized kit trays with real Bolt Crew parts laid out cleanly
+  const tray = (x, z, ry, rim, fn) =>
+    b.at(x, T, z, ry, () => {
+      const w = 0.18,
+        d = 0.14,
+        h = 0.026
+      b.box(w * 2, h, d * 2, 0, h / 2, 0, {c: rim})
+      qFace([-w + 0.014, h + 0.002, -d + 0.014], [w - 0.014, h + 0.002, -d + 0.014], [w - 0.014, h + 0.002, d - 0.014], [-w + 0.014, h + 0.002, d - 0.014], '#352748')
+      b.box(0.012, 0.01, d * 1.85, 0, h + 0.004, 0, {c: rim})
+      fn()
+    })
+  // Tray 1 (front-left): sprue runner with snap domes + spare brass gear & bolts
+  tray(-0.46, -0.58, 0.22, RED, () => {
+    for (const u of [-0.12, -0.05]) b.box(0.01, 0.008, 0.19, u, 0.032, 0, {c: sunlit(RED, 0.18)})
+    for (const v of [-0.045, 0.045]) {
+      b.box(0.08, 0.008, 0.01, -0.085, 0.032, v, {c: sunlit(RED, 0.18)})
+      b.lathe([[0.032, 0], [0.001, 0.028]], -0.085, 0.028, v, {c: RED, n: 5})
+    }
+    gearFace(0.085, 0.032, -0.04, 0.048, GOLD, true)
+    for (const u of [0.055, 0.115]) b.box(0.028, 0.02, 0.028, u, 0.036, 0.065, {c: STEEL})
+  })
+  // Tray 2 (front-right): spare eye lens cap, twin brass nuts & spare claw arm part
+  tray(0.48, -0.56, -0.28, GOLD, () => {
+    b.cyl(0.044, 0.018, -0.085, 0.036, -0.025, {c: INK, n: 6, open: true})
+    discFace(-0.085, 0.046, -0.025, 0.044, INK, {n: 6, flat: true})
+    discFace(-0.085, 0.048, -0.025, 0.028, JADE, {n: 6, flat: true, glow: true})
+    for (let i = 0; i < 3; i++) b.box(0.026, 0.016, 0.026, -0.13 + i * 0.045, 0.034, 0.07, {c: BRASS})
+    b.bar([[0.055, 0.034, -0.07], [0.095, 0.034, -0.02], [0.07, 0.034, 0.05]], 0.012, {c: BLUE, n: 3, smooth: false})
+    b.box(0.034, 0.018, 0.034, 0.11, 0.035, 0.065, {c: BONE})
+  })
+  // Tray 3 (left): spare leg struts, curved hatch plate & glowing power cell
+  tray(-0.72, 0.24, 1.18, '#7d62ad', () => {
+    for (const v of [-0.045, 0.045]) b.bar([[-0.13, 0.036, v], [-0.035, 0.036, v]], 0.012, {c: INK, n: 3, smooth: false})
+    b.box(0.095, 0.014, 0.11, 0.085, 0.034, -0.03, {c: BONE})
+    b.box(0.08, 0.024, 0.026, 0.085, 0.038, 0.07, {c: JADE, glow: true})
+  })
+
+  // Two turned brass tool cups holding recognizable workshop tools (wrench, screwdriver, hex key, mallet, pliers, stylus)
+  const cup = (x, z) => {
+    b.lathe([[0.072, 0], [0.082, 0.135], [0.068, 0.138]], x, T, z, {c: [BRASS2, BRASS], n: 7})
+    discFace(x, T + 0.132, z, 0.068, INK, {n: 7, flat: true})
+  }
+  cup(0.12, 0.72)
+  b.at(0.12, T + 0.1, 0.72, 0.2, () => {
+    // Open-jaw wrench
+    b.box(0.018, 0.19, 0.008, -0.022, 0.095, 0, {c: STEEL, rz: 0.18})
+    b.box(0.056, 0.018, 0.01, -0.038, 0.188, 0, {c: STEEL, rz: 0.18})
+    for (const s of [-1, 1]) b.box(0.016, 0.034, 0.01, -0.041 + s * 0.02, 0.208 + s * 0.004, 0, {c: STEEL, rz: 0.18})
+    // Orange-handled screwdriver
+    b.cyl(0.018, 0.085, 0.028, 0.155, 0.012, {c: '#ff7a3a', n: 5, rz: -0.2})
+    b.bar([[0.012, 0.04, 0.012], [0.022, 0.12, 0.012]], 0.006, {c: STEEL2, n: 3, smooth: false})
+    // L-shaped hex key
+    b.bar([[0.0, 0.04, -0.025], [-0.005, 0.175, -0.032], [0.042, 0.182, -0.032]], 0.0065, {c: GOLD, n: 3, smooth: false})
+  })
+  cup(-0.32, 0.68)
+  b.at(-0.32, T + 0.1, 0.68, -0.35, () => {
+    // Precision brass-head mallet
+    b.bar([[-0.015, 0.03, 0], [-0.032, 0.185, 0]], 0.0085, {c: BONE, n: 3, smooth: false})
+    b.cyl(0.024, 0.088, -0.034, 0.19, 0, {c: BRASS, n: 5, rz: PI / 2 + 0.12})
+    // Twin-handle pliers
+    for (const s of [-1, 1]) {
+      b.bar([[0.022 + s * 0.012, 0.04, 0.01], [0.032 + s * 0.005, 0.135, 0.018]], 0.009, {c: '#3fb8d0', n: 3, smooth: false})
+      b.bar([[0.032 + s * 0.005, 0.135, 0.018], [0.038 + s * 0.008, 0.195, 0.022]], 0.0065, {c: STEEL, n: 3, smooth: false})
+    }
+    // Detail brush / stylus
+    b.bar([[0.005, 0.04, -0.025], [0.018, 0.175, -0.038]], 0.007, {c: RED, n: 3, smooth: false})
+    b.lathe([[0.011, 0], [0.001, 0.042]], 0.019, 0.175, -0.039, {c: BONE, n: 4, rz: -0.1})
+  })
 })
 define('north_stool', b => {
   lean(b)

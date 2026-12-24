@@ -166,18 +166,88 @@ define('otree_e', b => {
 })
 
 define('shrub_a', b => {
-  const c = [O.leaf[0], O.leaf[1], Td.leaf[1]]
-  for (const [x, y, z, r, i] of [
-    [0, 0.45, 0, 0.55, 1],
-    [-0.5, 0.3, 0.1, 0.38, 0],
-    [0.5, 0.32, -0.05, 0.4, 2],
-    [0.05, 0.28, -0.42, 0.34, 0],
-  ])
-    b.ball(r, x, y, z, {c: [mix(c[i], OUT.dark, 0.35), c[i]], s: [1, 0.85, 1]})
-  for (let i = 0; i < 11; i++) {
-    const a = i * 2.4,
-      r = 0.25 + (i % 3) * 0.17
-    gem(b, 0.075, 0.09, cos(a) * r, 0.86 - r * 0.55 + (i % 2) * 0.06, sin(a) * r - 0.08, {
+  const c = [O.leaf[0], O.leaf[1], Td.leaf[1]],
+    dk = c.map(col => mix(col, OUT.dark, 0.58)),
+    mid = c.map(col => mix(col, OUT.dark, 0.28)),
+    stem = mix(O.leaf[0], OUT.dark, 0.35),
+    mounds = [
+      [0, 0.34, 0, 0.56, 0.46, 1, 7, 15],
+      [-0.48, 0.23, 0.1, 0.38, 0.32, 0, 5, 9],
+      [0.48, 0.25, -0.05, 0.4, 0.34, 2, 5, 9],
+      [0.05, 0.22, -0.38, 0.34, 0.28, 0, 4, 7],
+    ]
+  for (const [cx, cy, cz, rx, ry, ci, nLow, nTop] of mounds) {
+    // Tucked dark shaded core underneath so leaf overlaps show real interior shadow
+    b.lathe(
+      [[0, -ry * 0.42], [rx * 0.56, -ry * 0.2], [rx * 0.52, ry * 0.25], [0, ry * 0.52]],
+      cx,
+      cy,
+      cz,
+      {n: 5, c: [dk[ci], mid[ci]]},
+    )
+    // Lower dark-green underside skirt curving close to the ground
+    for (let i = 0; i < nLow; i++) {
+      const a = (i * tau) / nLow + cx * 1.9 + cz * 1.3,
+        ca = cos(a),
+        sa = sin(a)
+      leaf(
+        b,
+        [cx + ca * rx * 0.22, cy - ry * 0.08, cz + sa * rx * 0.22],
+        [cx + ca * rx * 1.05, cy - ry * 0.32 + (i % 2) * 0.06, cz + sa * rx * 1.05],
+        rx * 0.44,
+        i % 2 ? dk[ci] : mid[ci],
+        0.13,
+      )
+    }
+    // Lush overlapping broad-leaf cushions arching out from crown to shoulder in three greens
+    const nMid = Math.ceil(nTop * 0.6),
+      nCrown = nTop - nMid
+    for (let i = 0; i < nMid; i++) {
+      const a = (i * tau) / nMid + cx * 2.3 + 0.35,
+        ca = cos(a),
+        sa = sin(a),
+        r1 = rx * (0.96 + (i % 2) * 0.08),
+        col = c[(ci + i) % 3]
+      leaf(
+        b,
+        [cx + ca * rx * 0.14, cy + ry * 0.38, cz + sa * rx * 0.14],
+        [cx + ca * r1, cy + ry * (0.04 + (i % 2) * 0.14), cz + sa * r1],
+        rx * 0.42,
+        col,
+        0.14,
+      )
+    }
+    for (let i = 0; i < nCrown; i++) {
+      const a = (i * tau) / nCrown + cx * 1.7 + 0.9,
+        ca = cos(a),
+        sa = sin(a),
+        r1 = rx * (0.58 + (i % 2) * 0.12),
+        col = i % 2 ? sunlit(c[(ci + i) % 3], 0.1) : c[(ci + i + 1) % 3]
+      leaf(
+        b,
+        [cx + ca * rx * 0.05, cy + ry * 0.5, cz + sa * rx * 0.05],
+        [cx + ca * r1, cy + ry * (0.62 + (i % 2) * 0.16), cz + sa * r1],
+        rx * 0.34,
+        col,
+        0.1,
+      )
+    }
+  }
+  // Pink and white buds growing on natural arching stems out of the leaf cushions
+  const buds = [
+    [0.02, 0.52, 0.02, 0.06, 0.84, 0.05],
+    [-0.18, 0.48, 0.14, -0.32, 0.74, 0.24],
+    [0.2, 0.5, 0.12, 0.34, 0.76, 0.2],
+    [-0.16, 0.46, -0.18, -0.26, 0.72, -0.3],
+    [0.18, 0.48, -0.16, 0.3, 0.74, -0.26],
+    [-0.46, 0.32, 0.1, -0.62, 0.56, 0.18],
+    [0.46, 0.34, -0.04, 0.62, 0.58, -0.1],
+    [0.05, 0.3, -0.36, 0.08, 0.54, -0.5],
+  ]
+  for (let i = 0; i < buds.length; i++) {
+    const [bx, by, bz, tx, ty, tz] = buds[i]
+    rod(b, [bx, by, bz], [tx, ty, tz], 0.015, stem, 3)
+    gem(b, 0.068, 0.088, tx, ty + 0.04, tz, {
       c: i % 3 ? OUT.pink : OUT.white,
       glow: i % 4 === 0,
     })
@@ -220,14 +290,109 @@ define('shrub_c', b => {
   }
 })
 define('hedge', b => {
+  const c0 = O.leaf[0],
+    c1 = O.leaf[1],
+    c2 = Td.leaf[1],
+    dk = mix(c0, OUT.dark, 0.56),
+    mid = mix(c0, OUT.dark, 0.28),
+    lit = sunlit(c1, 0.14)
+
+  // Stone kerb base tiling cleanly at x = -1.0 .. +1.0
   b.box(2, 0.12, 0.6, 0, 0.06, 0, {c: OUT.stone})
-  b.box(2, 0.62, 0.52, 0, 0.42, 0, {c: [mix(O.leaf[0], OUT.dark, 0.3), O.leaf[0]]})
-  for (let i = 0; i < 5; i++)
-    b.lathe([[0.2, 0], [0.19, 0.11], [0.11, 0.19], [0, 0.21]], -0.8 + i * 0.4, 0.73, 0, {n: 8, c: O.leaf[1], s: [1, 1, 1.3]})
-  for (let i = 0; i < 9; i++) {
-    const x = -0.86 + i * 0.215
-    leaf(b, [x, 0.3 + (i % 3) * 0.13, -0.26], [x + 0.14, 0.45 + (i % 3) * 0.13, -0.33], 0.07, O.leaf[1], 0.02)
-    if (i % 2) gem(b, 0.05, 0.06, x, 0.62 - (i % 3) * 0.1, -0.29, {c: OUT.pink})
+
+  // Outward-facing quad helper (accounting for prop-kit's Z mirror) for the sculpted dark inner foliage core
+  const outTri = (p, q, r, out, col) => {
+    const ax = q[0] - p[0],
+      ay = q[1] - p[1],
+      az = p[2] - q[2],
+      bx = r[0] - p[0],
+      by = r[1] - p[1],
+      bz = p[2] - r[2]
+    const dot = (ay * bz - az * by) * out[0] + (az * bx - ax * bz) * out[1] + (ax * by - ay * bx) * -out[2]
+    if (dot < 0) b.tri(p, r, q, {c: col})
+    else b.tri(p, q, r, {c: col})
+  }
+  const outQuad = (p, q, r, s, out, col) => {
+    outTri(p, q, r, out, col)
+    outTri(p, r, s, out, col)
+  }
+
+  // Wavy sculpted dark inner core: identical end sections at x = -1.0 and +1.0 so hedges meet seamlessly every 2.0 m
+  const xs = [-1.0, -0.6, -0.2, 0.2, 0.6, 1.0],
+    topY = [0.76, 0.85, 0.74, 0.87, 0.78, 0.76],
+    halfZ = [0.2, 0.23, 0.19, 0.23, 0.21, 0.2],
+    rings = xs.map((x, i) => {
+      const z = halfZ[i],
+        yt = topY[i]
+      return [
+        [x, 0.11, -z * 0.94],
+        [x, 0.46, -z],
+        [x, yt - 0.08, -z * 0.62],
+        [x, yt, 0],
+        [x, yt - 0.08, z * 0.62],
+        [x, 0.46, z],
+        [x, 0.11, z * 0.94],
+      ]
+    })
+  const coreCols = [dk, dk, mid, mid, dk, dk],
+    coreOut = [
+      [0, -0.2, -1],
+      [0, 0.3, -1],
+      [0, 1, -0.4],
+      [0, 1, 0.4],
+      [0, 0.3, 1],
+      [0, -0.2, 1],
+    ]
+  for (let i = 0; i < rings.length - 1; i++) {
+    for (let j = 0; j < 6; j++) outQuad(rings[i][j], rings[i][j + 1], rings[i + 1][j + 1], rings[i + 1][j], coreOut[j], coreCols[j])
+  }
+  // End caps at x = -1.0 and +1.0 so exposed row ends stay completely closed
+  for (const [idx, dir] of [[0, -1], [rings.length - 1, 1]]) {
+    const r = rings[idx],
+      cx = [xs[idx], 0.44, 0]
+    for (let j = 0; j < 6; j++) outTri(cx, r[j], r[j + 1], [dir, 0, 0], dk)
+    outTri(cx, r[6], r[0], [dir, 0, 0], dk)
+  }
+
+  // Broad overlapping alien leaf shingles finished identically on BOTH long sides (-z and +z)
+  const greens = [c0, c1, c2, lit]
+  for (const s of [-1, 1]) {
+    // Lower shingle row (10 broad overlapping leaves standing proud of the dark core)
+    for (let i = 0; i < 10; i++) {
+      const x = -0.9 + i * 0.2,
+        yb = 0.14 + ((i + (s > 0 ? 1 : 0)) % 2) * 0.06,
+        skew = ((i % 3) - 1) * 0.035
+      leaf(b, [x - skew, yb, s * 0.22], [x + skew, yb + 0.3, s * 0.33], 0.16, i % 3 === 0 ? mid : i % 3 === 1 ? c0 : c1, 0.035)
+    }
+    // Upper shingle row staggered half-pitch, overlapping the lower row in three rich alien greens
+    for (let i = 0; i < 10; i++) {
+      const x = -0.92 + i * 0.205,
+        yb = 0.43 + ((i + (s > 0 ? 2 : 0)) % 3) * 0.045,
+        skew = (((i + 1) % 3) - 1) * 0.04
+      leaf(b, [x - skew, yb, s * 0.21], [x + skew, yb + 0.31, s * 0.34], 0.165, greens[(i + (s > 0 ? 1 : 0)) % 3], 0.04)
+    }
+    // Alien buds tucked into both long faces
+    for (let i = 0; i < 4; i++) {
+      const x = -0.74 + i * 0.49 + (s > 0 ? 0.12 : 0),
+        y = 0.5 + ((i + (s > 0 ? 1 : 0)) % 2) * 0.15
+      gem(b, 0.048, 0.06, x, y, s * 0.34, {c: i % 3 ? OUT.pink : OUT.white})
+    }
+  }
+
+  // Wavy clipped alien leaf crest hugging the undulating top ridge seamlessly from x = -0.92 to +0.92
+  for (let i = 0; i < 18; i++) {
+    const x = -0.92 + i * (1.84 / 17),
+      t = (x + 1) * 0.5,
+      wave = 0.76 + 0.095 * sin(t * PI * 3.0) + (i % 2) * 0.02,
+      side = i % 2 ? 1 : -1
+    leaf(
+      b,
+      [x - 0.04, wave - 0.02, -side * 0.06],
+      [x + 0.05, wave + 0.02, side * 0.28],
+      0.165,
+      greens[(i + 1) % 4],
+      0.075,
+    )
   }
 })
 define('bed', b => {

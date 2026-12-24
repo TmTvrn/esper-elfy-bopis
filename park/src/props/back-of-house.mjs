@@ -99,41 +99,92 @@ function carton(b, w, h, d, x, y, z, c = CARD, o = {}) {
   if (o.label !== false) face(b, w * 0.3, h * 0.22, x - w * 0.2, y + h * 0.35, f, WHITE)
 }
 
-// An alien soft toy: squat body, big eyes, pale belly and two long club ears. Faces south, stands on y.
+// Three alien soft toys chosen by k: 0 three-legged button-eyed blob, 1 long one with curled tail, 2 round one with fan crest.
+// Faces south (-z), stands on y, <= 90 triangles each.
 function toy(b, x, y, z, r, c, k = 0, n = 6) {
-  b.lathe(
-    [[r * 0.55, 0], [r, r * 0.55], [r * 0.86, r * 1.2], [r * 0.4, r * 1.55], [0.001, r * 1.62]],
-    x,
-    y,
-    z,
-    {c: [mix(c, DARK, 0.18), mix(c, WHITE, 0.22)], n},
-  )
-  for (const s of [-1, 1]) {
-    const lean = r * (0.5 + (k % 2) * 0.25),
-      p = [x + s * r * 0.22, y + r * 1.42, z],
-      q = [x + s * r * 0.66, y + r * 1.3, z],
-      t = [x + s * lean, y + r * 2.25, z],
-      u = [x + s * (lean + r * 0.34), y + r * 2.12, z]
-    both(b, p, q, u, t, mix(c, DARK, 0.12))
-    both(b, t, u, [u[0], u[1] + r * 0.22, z - 0.004], [t[0], t[1] + r * 0.22, z - 0.004], POP)
-    const ex = x + s * r * 0.34,
-      ey = y + r * 0.98,
-      ez = z - r * 0.99,
-      dot = (rr, c2, dz) => {
-        b.tri([ex - rr, ey, ez - dz], [ex + rr, ey, ez - dz], [ex, ey + rr, ez - dz], {c: c2})
-        b.tri([ex - rr, ey, ez - dz], [ex, ey - rr, ez - dz], [ex + rr, ey, ez - dz], {c: c2})
-      }
-    dot(r * 0.24, WHITE, 0)
-    dot(r * 0.12, DARK, 0.004)
+  const kind = ((k % 3) + 3) % 3,
+    dk = mix(c, DARK, 0.24),
+    lt = mix(c, WHITE, 0.26),
+    belly = mix(c, WHITE, 0.56),
+    accent = mix(c, POP, 0.52)
+  const eye = (ex, ey, ez, er) => {
+    b.tri([ex - er, ey, ez], [ex + er, ey, ez], [ex, ey + er, ez], {c: WHITE})
+    b.tri([ex - er, ey, ez], [ex, ey - er, ez], [ex + er, ey, ez], {c: WHITE})
+    const pr = er * 0.52,
+      pz = ez - 0.004
+    b.tri([ex - pr, ey, pz], [ex + pr, ey, pz], [ex, ey + pr, pz], {c: DARK})
+    b.tri([ex - pr, ey, pz], [ex, ey - pr, pz], [ex + pr, ey, pz], {c: DARK})
   }
-  face(b, r * 0.6, r * 0.3, x, y + r * 0.42, z - r * 0.93, mix(c, WHITE, 0.55))
+  if (kind === 0) {
+    // 0: Three-legged button-eyed blob (closed underside, 3 stubby legs, oversized button eyes)
+    b.lathe(
+      [[0.001, r * 0.22], [r * 0.62, r * 0.3], [r * 1.0, r * 0.68], [r * 0.86, r * 1.2], [r * 0.4, r * 1.54], [0.001, r * 1.62]],
+      x,
+      y,
+      z,
+      {c: [dk, lt], n: Math.min(n, 5)},
+    )
+    for (const [lx, lz] of [[-r * 0.52, -r * 0.34], [r * 0.52, -r * 0.34], [0, r * 0.54]])
+      b.cyl(r * 0.23, r * 0.36, x + lx, y + r * 0.18, z + lz, {c: dk, r2: r * 0.17, n: 4, open: true})
+    for (const s of [-1, 1]) eye(x + s * r * 0.38, y + r * 1.04, z - r * 0.94, r * 0.3)
+    face(b, r * 0.54, r * 0.28, x, y + r * 0.56, z - r * 0.92, belly)
+  } else if (kind === 1) {
+    // 1: Long plush with an upturned curled tail
+    b.lathe(
+      [[r * 0.45, 0], [r * 0.9, r * 0.34], [r * 0.84, r * 0.86], [r * 0.46, r * 1.18], [0.001, r * 1.24]],
+      x - r * 0.14,
+      y,
+      z,
+      {c: [dk, lt], n: 5, s: [1.26, 1, 0.76]},
+    )
+    b.bar(
+      [
+        [x + r * 0.54, y + r * 0.32, z + r * 0.12],
+        [x + r * 0.96, y + r * 0.66, z + r * 0.14],
+        [x + r * 0.86, y + r * 1.48, z + r * 0.06],
+        [x + r * 0.38, y + r * 1.88, z],
+        [x + r * 0.14, y + r * 1.62, z - r * 0.02],
+      ],
+      t => r * (0.25 - 0.08 * t),
+      {c: accent, n: 4, seg: 4, smooth: false},
+    )
+    for (const s of [-1, 1]) eye(x - r * 0.16 + s * r * 0.35, y + r * 0.74, z - r * 0.7, r * 0.25)
+    face(b, r * 0.72, r * 0.25, x - r * 0.14, y + r * 0.3, z - r * 0.69, belly)
+  } else {
+    // 2: Round plush with a bold scalloped radial fan crest
+    b.lathe(
+      [[r * 0.5, 0], [r * 1.0, r * 0.48], [r * 0.94, r * 1.04], [r * 0.52, r * 1.44], [0.001, r * 1.52]],
+      x,
+      y,
+      z,
+      {c: [dk, lt], n: 5},
+    )
+    const cy = y + r * 1.32
+    for (let i = 0; i < 5; i++) {
+      const a0 = -1.1 + i * 0.44,
+        a1 = a0 + 0.44,
+        R0 = r * (i === 2 ? 0.92 : i === 1 || i === 3 ? 0.82 : 0.68),
+        R1 = r * (i === 1 ? 0.92 : i === 0 || i === 2 ? 0.82 : 0.68),
+        fc = i % 2 ? POP : accent
+      both(
+        b,
+        [x + sin(a0) * r * 0.26, cy, z],
+        [x + sin(a1) * r * 0.26, cy, z],
+        [x + sin(a1) * R1, cy + cos(a1) * R1, z - r * 0.03],
+        [x + sin(a0) * R0, cy + cos(a0) * R0, z - r * 0.03],
+        fc,
+      )
+    }
+    for (const s of [-1, 1]) eye(x + s * r * 0.35, y + r * 0.92, z - r * 0.95, r * 0.27)
+    face(b, r * 0.56, r * 0.28, x, y + r * 0.44, z - r * 0.94, belly)
+  }
 }
 
-// the same toy standing in a clear sack with its neck tied, ears out of the top
-function sack(b, x, y, z, r, c, k = 0) {
-  toy(b, x, y + 0.01, z, r * 0.9, c, k, 5)
-  b.lathe([[r * 1.1, 0], [r * 1.12, r * 0.9], [r * 0.5, r * 1.55], [r * 0.72, r * 1.75]], x, y, z, {c: '#dcf2ff', glass: true, n: 6})
-  b.cyl(r * 0.56, r * 0.13, x, y + r * 1.55, z, {c: ORANGE, n: 6, open: true})
+// the same alien plush standing in a clear sack with its neck tied and its crest showing out of the top
+function sack(b, x, y, z, r, c, k = 2) {
+  toy(b, x, y + 0.01, z, r * 0.92, c, k, 5)
+  b.lathe([[r * 1.08, 0], [r * 1.1, r * 0.86], [r * 0.46, r * 1.4], [r * 0.72, r * 1.62]], x, y, z, {c: '#dcf2ff', glass: true, n: 6})
+  b.cyl(r * 0.52, r * 0.13, x, y + r * 1.4, z, {c: ORANGE, n: 6, open: true})
 }
 const cheapPallet = (b, x, y, z, w = 1.1, d = 0.95) => {
   box(b, w, 0.035, d, x, y + 0.12, z, WOOD)

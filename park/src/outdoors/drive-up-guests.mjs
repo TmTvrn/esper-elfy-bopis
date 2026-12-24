@@ -5,6 +5,7 @@ import {starPlate} from '../core/star-plate.mjs'
 import {ctx} from '../core/scene-context.mjs'
 import {LANDS} from '../core/lands.mjs'
 import {addStillModel, addInstancedModel} from '../core/place-model.mjs'
+import {outQuad, loftZ, carSection, hoverPad, insetLamp, carSeat} from './car-parts.mjs'
 const Y = 0.02,
   INK = '#1b1633',
   NAVY = '#1d3550',
@@ -40,159 +41,437 @@ const pads = (b, x, zs, r, c) => {
     }
 }
 
-// Bay 3: the family bubble. Round, two colors, one big gate that swings up.
+// Bay 3: the family bubble. Round two-tone coral/cream family hover-wagon with one big rear liftgate swung up.
 function bubble(b) {
   const A = '#ff7f6e',
-    L = '#ffc2a0'
-  pads(b, 0.74, [-0.95, 0.95], 0.34, MINT)
-  hull(b, [[0.02, -1.72], [0.42, -1.62], [0.74, -1.3], [0.93, -0.7], [0.98, 0], [0.96, 0.7]], 0.66, 1, 0.42, [A, L], 22)
-  b.chamfer(1.9, 0.14, 3.0, 0, 0.4, -0.05, {c: [INK, '#3a3060'], r: 0.05})
-  b.ball(1, 0, 0.98, -0.22, {c: ['#1d3a66', '#5f9fc8'], n: 20, s: [0.76, 0.62, 1.02]})
-  b.bar([[0, 1.03, -1.24], [0, 1.44, -0.8], [0, 1.625, -0.2], [0, 1.5, 0.45], [0, 1.36, 0.78]], 0.05, {c: CREAM, n: 6})
-  b.ring(0.79, 0.045, 0, 1.0, -0.1, {c: CREAM, n: 26, m: 6, rx: PI / 2, s: [1, 1.28, 1]})
-  for (const s of [-1, 1]) {
-    b.bar([[s * 0.3, 1.5, -0.62], [s * 0.42, 1.3, -0.92]], 0.018, {c: '#dff6ff', n: 4})
-    b.lathe([[0.001, -0.1], [0.15, -0.06], [0.17, 0], [0.13, 0.05]], s * 0.48, 0.72, -1.48, {c: CREAM, n: 14, rx: PI / 2})
-    b.cyl(0.12, 0.03, s * 0.48, 0.72, -1.57, {c: '#fff3cf', glow: true, n: 14, rx: PI / 2})
-    b.chamfer(0.09, 0.52, 0.95, s * 0.9, 0.84, 1.12, {c: [A, L], r: 0.03})
-    b.lathe([[0.001, -0.26], [0.13, -0.1], [0.15, 0.1], [0.001, 0.3]], s * 0.92, 1.12, 1.3, {c: ROSE, n: 9, rx: PI / 2})
-    b.cyl(0.075, 0.04, s * 0.86, 0.92, 1.61, {c: '#ff4f5e', glow: true, n: 10, rx: PI / 2})
-    b.chamfer(0.05, 0.05, 0.24, s * 0.99, 0.92, -0.1, {c: GOLD, r: 0.015})
+    A2 = '#d95b4f',
+    L = '#ffc8a8',
+    SLATE = '#342c54',
+    GLASS = '#5f9fc8',
+    SEAT = '#4ec4bc'
+
+  // 1. Four real hover pads with sculpted skirts, trim collars, mint emitters & angled struts
+  for (const s of [-1, 1])
+    for (const z of [-0.95, 0.95])
+      hoverPad(b, s * 0.74, z, 0.32, {
+        yBase: 0.18,
+        dark: INK,
+        skirt: SLATE,
+        shroud: '#584e82',
+        trim: CREAM,
+        glow: MINT,
+        attachX: s * 0.44,
+        attachY: 0.44,
+        n: 7,
+        detail: true,
+      })
+
+  // 2. Continuous sculpted multi-panel rounded family hull (nose z=-1.72 to cabin bulkhead z=0.72)
+  const S = [
+    carSection({z: -1.72, keelY: 0.48, rockerY: 0.52, fenderY: 0.62, beltY: 0.72, deckY: 0.75, wKeel: 0.3, wRocker: 0.56, wFender: 0.64, wBelt: 0.56, wDeck: 0.44}),
+    carSection({z: -1.32, keelY: 0.36, rockerY: 0.43, fenderY: 0.66, beltY: 0.88, deckY: 0.94, wKeel: 0.52, wRocker: 0.84, wFender: 0.96, wBelt: 0.88, wDeck: 0.68}),
+    carSection({z: -0.68, keelY: 0.31, rockerY: 0.39, fenderY: 0.68, beltY: 0.94, deckY: 0.98, wKeel: 0.58, wRocker: 0.9, wFender: 1.0, wBelt: 0.93, wDeck: 0.76}),
+    carSection({z: 0.15, keelY: 0.31, rockerY: 0.39, fenderY: 0.68, beltY: 0.95, deckY: 0.99, wKeel: 0.58, wRocker: 0.9, wFender: 1.0, wBelt: 0.93, wDeck: 0.76}),
+    carSection({z: 0.72, keelY: 0.33, rockerY: 0.41, fenderY: 0.68, beltY: 0.95, deckY: 0.99, wKeel: 0.56, wRocker: 0.88, wFender: 0.98, wBelt: 0.91, wDeck: 0.75}),
+  ]
+  loftZ(
+    b,
+    S,
+    (seg, j) => {
+      if (j === 0 || j === 10) return INK
+      if (j === 1 || j === 9) return SLATE
+      if (j === 2 || j === 8) return A2
+      if (j === 3 || j === 7) return A
+      if (j === 5 && seg >= 2) return INK
+      return CREAM
+    },
+    {capFront: {p: [0, 0.62, -1.78], c: SLATE}},
+  )
+
+  // Seamless sculpted rear cargo bay flanks & contoured underbody sweeping cleanly from z=0.72 to z=1.60
+  const Q = [
+    [0.72, 0.33, 0.41, 0.68, 0.95, 1.06, 0.56, 0.88, 0.98, 0.91, 0.86],
+    [1.22, 0.36, 0.44, 0.7, 0.97, 1.08, 0.54, 0.86, 0.97, 0.9, 0.85],
+    [1.6, 0.44, 0.5, 0.72, 0.96, 1.04, 0.46, 0.78, 0.9, 0.85, 0.81],
+  ]
+  for (let i = 0; i < Q.length - 1; i++) {
+    const a = Q[i],
+      c = Q[i + 1]
+    // Underbody keel + rear diffuser (between left/right rockers)
+    outQuad(b, [-a[6], a[1], a[0]], [a[6], a[1], a[0]], [c[6], c[1], c[0]], [-c[6], c[1], c[0]], [0, -1, 0], INK)
+    for (const s of [-1, 1]) {
+      const pA = [
+        [s * a[6], a[1], a[0]],
+        [s * a[7], a[2], a[0]],
+        [s * a[8], a[3], a[0]],
+        [s * a[9], a[4], a[0]],
+        [s * a[10], a[5], a[0]],
+      ]
+      const pC = [
+        [s * c[6], c[1], c[0]],
+        [s * c[7], c[2], c[0]],
+        [s * c[8], c[3], c[0]],
+        [s * c[9], c[4], c[0]],
+        [s * c[10], c[5], c[0]],
+      ]
+      const cols = [SLATE, A2, A, CREAM]
+      for (let k = 0; k < 4; k++) {
+        outQuad(b, pA[k], pA[k + 1], pC[k + 1], pC[k], [s, k === 0 ? -0.5 : k === 3 ? 0.45 : 0.1, 0.1], cols[k])
+      }
+      // Inner cargo wall lining
+      outQuad(b, [s * (a[10] - 0.08), 0.6, a[0]], [s * (a[10] - 0.08), a[5], a[0]], [s * (c[10] - 0.08), c[5], c[0]], [s * (c[10] - 0.08), 0.6, c[0]], [-s, 0.1, 0], SLATE)
+      outQuad(b, [s * a[10], a[5], a[0]], [s * (a[10] - 0.08), a[5], a[0]], [s * (c[10] - 0.08), c[5], c[0]], [s * c[10], c[5], c[0]], [0, 1, 0], L)
+    }
   }
-  b.bar([[-0.5, 0.52, -1.6], [0, 0.44, -1.76], [0.5, 0.52, -1.6]], 0.05, {c: CREAM, n: 6})
-  b.chamfer(1.86, 0.12, 0.16, 0, 0.5, 1.62, {c: CREAM, r: 0.04})
-  // the load bay, lit from above, and the open gate
-  b.box(1.74, 0.06, 0.95, 0, 0.6, 1.12, {c: '#4b4270'})
-  b.box(1.7, 0.66, 0.05, 0, 0.92, 0.68, {c: [INK, '#4b4270']})
-  b.box(1.5, 0.03, 0.05, 0, 1.24, 0.72, {c: WARM, glow: true})
+  // Cargo floor at exact y = 0.60..0.63, bulkhead & rear bumper sill
+  b.box(1.56, 0.06, 0.9, 0, 0.6, 1.14, {c: SLATE})
+  b.box(1.56, 0.62, 0.06, 0, 0.91, 0.71, {c: [INK, SLATE]})
+  b.box(1.4, 0.03, 0.045, 0, 1.22, 0.75, {c: WARM, glow: true})
+  b.box(1.66, 0.12, 0.14, 0, 0.54, 1.59, {c: CREAM})
+  b.box(1.38, 0.05, 0.06, 0, 0.45, 1.61, {c: INK})
+  for (const s of [-1, 1]) {
+    // Rear tail shoulder cap, vertical taillamps & crisp front headlamps
+    b.box(0.11, 0.36, 0.08, s * 0.82, 0.85, 1.59, {c: A2})
+    insetLamp(b, s * 0.82, 0.9, 1.62, 0.13, 0.16, 0.06, INK, '#ff4f5e', {dir: 1})
+    insetLamp(b, s * 0.5, 0.72, -1.62, 0.3, 0.15, 0.13, INK, '#fff7dc', {ry: s * -0.34, dir: -1})
+    b.box(0.05, 0.05, 0.22, s * 0.99, 0.92, -0.06, {c: GOLD})
+  }
+  // Front recessed intake grille & curved cream bumper bar
+  b.box(0.68, 0.13, 0.09, 0, 0.57, -1.73, {c: INK})
+  b.box(0.56, 0.032, 0.1, 0, 0.57, -1.74, {c: GOLD})
+  b.bar([[-0.54, 0.5, -1.64], [0, 0.44, -1.8], [0.54, 0.5, -1.64]], 0.042, {c: CREAM, n: 5, smooth: false})
+
+  // 3. Framed translucent glass greenhouse with A/B/C pillars, sculpted roof & visible interior seats
+  b.box(1.24, 0.12, 0.28, 0, 0.98, -0.78, {c: INK})
+  b.ring(0.15, 0.018, 0.34, 1.13, -0.62, {c: SLATE, n: 8, m: 3, rx: 0.45})
+  for (const s of [-1, 1]) carSeat(b, s * 0.34, 0.88, -0.18, SEAT, CREAM, {scale: 0.95, lean: 0.18})
+
+  const wb = [
+    [-0.66, 0.96, -0.96],
+    [0.66, 0.96, -0.96],
+    [0.75, 0.97, -0.15],
+    [0.72, 0.97, 0.68],
+    [-0.72, 0.97, 0.68],
+    [-0.75, 0.97, -0.15],
+  ]
+  const wt = [
+    [-0.5, 1.5, -0.42],
+    [0.5, 1.5, -0.42],
+    [0.56, 1.54, 0.12],
+    [0.54, 1.49, 0.72],
+    [-0.54, 1.49, 0.72],
+    [-0.56, 1.54, 0.12],
+  ]
+  for (let i = 0; i < 6; i++) {
+    const j = (i + 1) % 6
+    const mx = (wb[i][0] + wb[j][0] + wt[i][0] + wt[j][0]) * 0.25
+    const mz = (wb[i][2] + wb[j][2] + wt[i][2] + wt[j][2]) * 0.25
+    if (i !== 3) outQuad(b, wb[i], wb[j], wt[j], wt[i], [mx, 0.35, mz], GLASS, {glass: true})
+    b.bar([wb[i], wt[i]], 0.028, {c: CREAM, n: 4, smooth: false})
+  }
+  // Sculpted two-tone family roof cap + roof rails + warm roof beacon
+  b.box(1.12, 0.08, 1.24, 0, 1.53, 0.18, {c: CREAM})
+  b.box(0.92, 0.05, 1.0, 0, 1.59, 0.16, {c: L})
+  for (const s of [-1, 1]) b.bar([[s * 0.48, 1.58, -0.34], [s * 0.48, 1.63, -0.2], [s * 0.48, 1.63, 0.62], [s * 0.48, 1.58, 0.74]], 0.018, {c: GOLD, n: 4, smooth: false})
+  b.ball(0.055, 0, 1.66, -0.18, {c: WARM, glow: true, detail: 0})
+
+  // 4. Open rear liftgate pivoted at exact (0, 1.42, 0.86) with roof hinges, framed glass, brake bar & gold struts
   b.at(0, 1.42, 0.86, 0, () => {
-    b.chamfer(1.7, 0.07, 1.0, 0, 0.26, 0.42, {c: [A, L], r: 0.03, rx: 0.5})
-    b.chamfer(1.3, 0.03, 0.6, 0, 0.25, 0.46, {c: '#5f9fc8', r: 0.01, rx: 0.5})
-    b.box(0.8, 0.02, 0.03, 0, 0.42, 0.83, {c: '#ff4f5e', glow: true})
-    for (const s of [-1, 1])
-      b.bar([[s * 0.8, -0.3, 0.2], [s * 0.78, 0.3, 0.55]], 0.018, {c: GOLD, n: 5})
+    b.box(1.62, 0.075, 1.0, 0, 0.26, 0.4, {c: [A, L], rx: 0.5})
+    b.box(1.24, 0.04, 0.56, 0, 0.25, 0.44, {c: GLASS, glass: true, rx: 0.5})
+    b.box(1.16, 0.06, 0.14, 0, 0.1, -0.05, {c: CREAM, rx: 0.3})
+    b.box(0.84, 0.025, 0.035, 0, 0.43, 0.82, {c: '#ff4f5e', glow: true})
+    for (const s of [-1, 1]) b.bar([[s * 0.76, -0.34, 0.18], [s * 0.74, 0.3, 0.52]], 0.018, {c: GOLD, n: 4, smooth: false})
   })
+  // Parcels & bags in exact loading bay at y = 0.63
   parcel(b, -0.5, 0.63, 1.08, 0.5, 0.36, 0.4, GIFT[3])
   parcel(b, -0.52, 1.0, 1.06, 0.34, 0.22, 0.3, GIFT[1], ROSE)
   bag(b, 0.05, 0.63, 1.2, GIFT[2])
   bag(b, 0.42, 0.63, 1.02, ORANGE)
-  b.ball(0.07, 0, 1.7, -0.2, {c: WARM, glow: true, detail: 1})
 }
 
-// Bay 5: the long skiff. Open to the sky, pointed like a boat, a flat deck with a tailgate that lets down.
+// Bay 5: the long skiff. Open to the sky, pointed sculpted boat hull, flat slatted deck with lowered tailgate.
 function skiff(b) {
   const A = '#2a6fd0',
-    L = '#7fd0ff'
-  const plan = (w, k) =>
-    [[-w, 1.8], [w, 1.8], [w * 1.02, -0.3], [w * 0.72, -1.2], [0.12, -2.05 * k], [-0.12, -2.05 * k], [-w * 0.72, -1.2], [-w * 1.02, -0.3]]
-      .map(([x, z]) => [x, -z])
-      .reverse()
-  b.slab(plan(0.8, 0.96), 0.18, 0, 0.42, 0, {c: [INK, '#3a3060'], rx: -PI / 2})
-  b.slab(plan(0.93, 1), 0.3, 0, 0.62, 0, {c: A, rx: -PI / 2, bevel: 0.05})
-  b.slab(plan(0.97, 1.02), 0.05, 0, 0.8, 0, {c: CREAM, rx: -PI / 2})
-  b.slab(plan(0.8, 0.9), 0.03, 0, 0.832, 0, {c: WARM, rx: -PI / 2})
-  for (let i = 0; i < 6; i++) b.box(1.5, 0.012, 0.02, 0, 0.852, -0.9 + 0.52 * i, {c: '#c98b4a'})
+    A2 = '#1b4a94',
+    L = '#7fd0ff',
+    SLATE = '#2c294c',
+    GLASS = '#8fd8f2',
+    WOOD = '#d6a468',
+    WOOD2 = '#a87640'
+
+  // 1. Sculpted multi-chine pointed boat hull with real V-keel belly (not flat!)
+  const H = [
+    carSection({z: -2.06, keelY: 0.56, rockerY: 0.62, fenderY: 0.7, beltY: 0.78, deckY: 0.81, wKeel: 0.04, wRocker: 0.1, wFender: 0.14, wBelt: 0.13, wDeck: 0.1}),
+    carSection({z: -1.3, keelY: 0.31, rockerY: 0.42, fenderY: 0.62, beltY: 0.79, deckY: 0.83, wKeel: 0.34, wRocker: 0.62, wFender: 0.76, wBelt: 0.74, wDeck: 0.62}),
+    carSection({z: -0.3, keelY: 0.25, rockerY: 0.38, fenderY: 0.6, beltY: 0.8, deckY: 0.84, wKeel: 0.54, wRocker: 0.86, wFender: 0.99, wBelt: 0.96, wDeck: 0.84}),
+    carSection({z: 0.95, keelY: 0.27, rockerY: 0.4, fenderY: 0.61, beltY: 0.8, deckY: 0.84, wKeel: 0.56, wRocker: 0.86, wFender: 0.98, wBelt: 0.95, wDeck: 0.83}),
+    carSection({z: 1.82, keelY: 0.36, rockerY: 0.46, fenderY: 0.64, beltY: 0.8, deckY: 0.84, wKeel: 0.5, wRocker: 0.82, wFender: 0.94, wBelt: 0.92, wDeck: 0.81}),
+  ]
+  loftZ(
+    b,
+    H,
+    (seg, j) => {
+      if (j === 0 || j === 10) return INK
+      if (j === 1 || j === 9) return SLATE
+      if (j === 2 || j === 8) return A2
+      if (j === 3 || j === 7) return A
+      if (j === 4 || j === 6) return CREAM
+      return WOOD
+    },
+    {
+      capFront: {p: [0, 0.68, -2.12], c: CREAM},
+      capRear: {p: [0, 0.6, 1.84], c: SLATE},
+    },
+  )
+  // Slatted cargo deck trim strips at y = 0.845 & tucked ventral keel emitter
+  for (let i = 0; i < 4; i++) b.box(1.52, 0.012, 0.03, 0, 0.848, -0.7 + 0.74 * i, {c: WOOD2})
+  b.box(0.14, 0.024, 1.9, 0, 0.24, 0.15, {c: MINT, glow: true})
+
+  // 2. Four real hover pads (2 front tucked under bow + 2 rear twin-nacelle hover pods with fins & exhausts)
   for (const s of [-1, 1]) {
-    const x = s * 1.02
-    b.lathe([[0.001, -0.7], [0.16, -0.5], [0.2, 0.1], [0.17, 0.62], [0.1, 0.72]], x, 0.42, 0.95, {c: [A, L], n: 12, rx: PI / 2})
-    b.cyl(0.09, 0.04, x, 0.42, 1.69, {c: MINT, glow: true, n: 12, rx: PI / 2})
-    b.slab([[-0.5, 0], [0.42, 0], [0.62, 0.62], [0.36, 0.56]], 0.05, x, 0.56, 1.05, {c: [A, L], ry: -PI / 2})
-    b.ball(0.05, x, 1.2, 1.66, {c: '#ff4f5e', glow: true, detail: 1})
-    b.bar([[s * 0.9, 0.84, 0.1], [s * 0.9, 1.06, 0.2], [s * 0.9, 1.06, 1.55], [s * 0.9, 0.84, 1.7]], 0.024, {c: GOLD, n: 6, smooth: false})
-    b.cyl(0.1, 0.04, s * 0.34, 0.68, -1.72, {c: '#fff3cf', glow: true, n: 12, rx: PI / 2, ry: s * -0.5})
-    // seats
-    b.chamfer(0.52, 0.14, 0.5, s * 0.36, 0.92, -0.45, {c: [ROSE, '#ff9fb8'], r: 0.05})
-    b.chamfer(0.52, 0.56, 0.13, s * 0.36, 1.2, -0.18, {c: [ROSE, '#ff9fb8'], r: 0.05, rx: -0.14})
+    hoverPad(b, s * 0.66, -1.1, 0.26, {
+      yBase: 0.16,
+      dark: INK,
+      skirt: SLATE,
+      shroud: A2,
+      trim: CREAM,
+      glow: MINT,
+      attachX: s * 0.36,
+      attachY: 0.42,
+      n: 6,
+      detail: false,
+    })
+    hoverPad(b, s * 0.98, 1.05, 0.3, {
+      yBase: 0.18,
+      dark: INK,
+      skirt: SLATE,
+      shroud: A,
+      trim: L,
+      glow: MINT,
+      attachX: s * 0.68,
+      attachY: 0.5,
+      n: 6,
+      detail: true,
+    })
+    // Tapered rear thruster nacelle + canted aero tail fin + tail beacon
+    b.slab([[-0.64, -0.1], [0.52, -0.12], [0.56, 0.12], [-0.28, 0.12]], 0.26, s * 1.02, 0.54, 1.08, {c: [A2, A], ry: -PI / 2})
+    b.box(0.18, 0.15, 0.05, s * 1.02, 0.54, 1.64, {c: MINT, glow: true})
+    b.slab([[-0.42, 0], [0.4, 0], [0.56, 0.54], [0.3, 0.48]], 0.045, s * 1.04, 0.64, 1.12, {c: [A, L], ry: -PI / 2})
+    b.box(0.08, 0.12, 0.08, s * 1.04, 1.14, 1.6, {c: INK})
+    b.box(0.05, 0.08, 0.04, s * 1.04, 1.14, 1.64, {c: '#ff4f5e', glow: true})
+    // Cargo deck side rails & recessed bow headlamps
+    b.bar([[s * 0.9, 0.84, 0.1], [s * 0.9, 1.06, 0.2], [s * 0.9, 1.06, 1.55], [s * 0.9, 0.84, 1.7]], 0.022, {c: GOLD, n: 4, smooth: false})
+    insetLamp(b, s * 0.36, 0.7, -1.72, 0.22, 0.11, 0.1, INK, '#fff3cf', {ry: s * -0.48, dir: -1})
+    // Sculpted cockpit bucket seats
+    carSeat(b, s * 0.36, 0.84, -0.45, ROSE, CREAM, {scale: 1.0, lean: 0.18})
   }
-  b.lathe([[0.001, -0.9], [0.24, -0.6], [0.32, 0.2], [0.24, 0.9], [0.001, 1.0]], 0, 0.36, -0.25, {c: [INK, '#4b4270'], n: 12, rx: PI / 2})
-  b.box(0.14, 0.02, 2.6, 0, 0.12, 0, {c: MINT, glow: true})
-  b.slab([[-0.72, 0], [0.72, 0], [0.56, 0.46], [-0.56, 0.46]], 0.03, 0, 0.84, -1.0, {c: '#9fe0f5', rx: -0.5})
-  b.bar([[-0.74, 0.84, -1.0], [-0.58, 1.26, -0.76], [0.58, 1.26, -0.76], [0.74, 0.84, -1.0]], 0.026, {c: GOLD, n: 6, smooth: false})
-  b.ring(0.17, 0.02, 0.36, 1.14, -0.8, {c: INK, n: 14, m: 5, rx: 0.5})
-  b.bar([[-0.86, 0.84, 0.08], [-0.78, 1.5, 0.06], [0.78, 1.5, 0.06], [0.86, 0.84, 0.08]], 0.04, {c: CREAM, n: 7, smooth: false})
+
+  // 3. Framed wrap-around windscreen with A-pillars, center mullion, cockpit dashboard & steering wheel
+  b.box(1.26, 0.14, 0.32, 0, 0.92, -0.96, {c: INK})
+  b.box(0.46, 0.06, 0.04, 0.22, 1.0, -0.82, {c: MINT, glow: true, rx: -0.4})
+  b.ring(0.16, 0.02, 0.36, 1.14, -0.8, {c: INK, n: 8, m: 3, rx: 0.5})
+  const wsB = [[-0.78, 0.84, -0.64], [-0.58, 0.84, -1.12], [0, 0.84, -1.24], [0.58, 0.84, -1.12], [0.78, 0.84, -0.64]]
+  const wsT = [[-0.68, 1.24, -0.48], [-0.48, 1.26, -0.88], [0, 1.28, -0.96], [0.48, 1.26, -0.88], [0.68, 1.24, -0.48]]
   for (let i = 0; i < 4; i++) {
-    b.lathe([[0.05, 0], [0.085, 0.07]], -0.48 + 0.32 * i, 1.55, -0.02, {c: INK, n: 9, rx: PI / 2})
-    b.cyl(0.07, 0.02, -0.48 + 0.32 * i, 1.55, -0.1, {c: WARM, glow: true, n: 10, rx: PI / 2})
+    outQuad(b, wsB[i], wsB[i + 1], wsT[i + 1], wsT[i], [0, 0.4, -1], GLASS, {glass: true})
+    b.bar([wsT[i], wsT[i + 1]], 0.022, {c: GOLD, n: 4, smooth: false})
   }
+  for (const idx of [0, 1, 2, 3, 4]) b.bar([wsB[idx], wsT[idx]], idx === 2 ? 0.016 : 0.024, {c: GOLD, n: 3, smooth: false})
+
+  // Rollbar & 4 compact hooded roof spotlights
+  b.bar([[-0.86, 0.84, 0.08], [-0.78, 1.5, 0.06], [0.78, 1.5, 0.06], [0.86, 0.84, 0.08]], 0.036, {c: CREAM, n: 4, smooth: false})
+  for (let i = 0; i < 4; i++) {
+    const lx = -0.48 + 0.32 * i
+    b.box(0.14, 0.11, 0.1, lx, 1.56, 0.02, {c: INK})
+    b.box(0.1, 0.07, 0.03, lx, 1.56, -0.035, {c: WARM, glow: true})
+  }
+
+  // 4. Lowered tailgate at exact pivot (0, 0.78, 1.84) with gold stay cables & star emblem
   b.at(0, 0.78, 1.84, 0, () => {
-    b.chamfer(1.6, 0.06, 0.52, 0, -0.1, 0.24, {c: [A, L], r: 0.02, rx: 0.35})
-    for (const s of [-1, 1])
-      b.bar([[s * 0.8, 0.24, -0.1], [s * 0.78, -0.16, 0.42]], 0.012, {c: GOLD, n: 4})
+    b.box(1.62, 0.065, 0.52, 0, -0.1, 0.24, {c: [A, L], rx: 0.35})
+    b.box(1.62, 0.025, 0.04, 0, -0.18, 0.49, {c: CREAM, rx: 0.35})
+    for (const s of [-1, 1]) b.bar([[s * 0.8, 0.24, -0.1], [s * 0.78, -0.16, 0.42]], 0.012, {c: GOLD, n: 3, smooth: false})
     starPlate(b, 0.14, 0, -0.05, 0.25, {c: CREAM, rx: -PI / 2 + 0.35, d: 0.02})
   })
+  // Exact cargo load on the flat deck at y = 0.85
   parcel(b, -0.4, 0.85, 0.78, 0.62, 0.52, 0.62, GIFT[4])
   parcel(b, 0.42, 0.85, 0.7, 0.5, 0.34, 0.5, GIFT[2], ROSE)
   parcel(b, 0.4, 1.2, 0.72, 0.34, 0.26, 0.34, GIFT[1])
   parcel(b, 0.1, 0.85, 1.4, 0.46, 0.24, 0.36, GIFT[0])
   bag(b, 0.58, 0.85, 1.36, GIFT[3])
-  // a long roll strapped across the bar
-  b.cyl(0.09, 1.9, -0.62, 1.28, 0.95, {c: ['#7a5cff', '#b7a4ff'], n: 12, rx: PI / 2 + 0.14})
-  for (const z of [0.4, 1.35]) b.ring(0.095, 0.02, -0.62, 1.28 + (0.95 - z) * 0.14, z, {c: CREAM, n: 12, m: 4})
+  b.cyl(0.09, 1.9, -0.62, 1.28, 0.95, {c: ['#7a5cff', '#b7a4ff'], n: 6, rx: PI / 2 + 0.14})
+  for (const z of [0.4, 1.35]) b.box(0.21, 0.21, 0.045, -0.62, 1.28 + (0.95 - z) * 0.14, z, {c: CREAM})
 }
 
-// Bay 8: the shell camper. Tall and round, a spiral on each side, two doors that open like a cupboard.
+// Bay 8: the shell camper. Tall rounded violet/gold shell with side spirals, framed glass cab, interior seats & open rear cupboard doors.
 function camper(b) {
   const A = '#6a4fc4',
+    A2 = '#4d359a',
     L = '#b79cff',
-    R = '#ffcf5a'
-  pads(b, 0.78, [-1.05, 0.95], 0.32, '#ffb0f0')
-  b.chamfer(1.84, 0.2, 3.5, 0, 0.44, -0.02, {c: [INK, '#3a3060'], r: 0.06})
-  b.chamfer(1.8, 0.62, 3.36, 0, 0.8, -0.04, {c: [R, '#ffe9a8'], r: 0.16})
-  b.box(1.83, 0.05, 3.2, 0, 0.86, -0.04, {c: CREAM})
-  hull(b, [[0.5, -0.98], [0.82, -0.86], [0.95, -0.4], [0.98, 0.3], [0.95, 1.0], [0.9, 1.42]], 1.38, 1, 0.98, [A, L], 22)
+    R = '#ffcf5a',
+    R2 = '#d99e32',
+    SLATE = '#342c54',
+    GLASS = '#6fb4d8'
+
+  // 1. Four real hover pads with sculpted skirts, gold trim collars, pink emitters & struts
   for (const s of [-1, 1])
-    b.at(s * 0.95, 1.5, 0.3, (s * PI) / 2, () => {
+    for (const z of [-1.05, 0.95])
+      hoverPad(b, s * 0.78, z, 0.31, {
+        yBase: 0.18,
+        dark: INK,
+        skirt: SLATE,
+        shroud: A2,
+        trim: R,
+        glow: '#ffb0f0',
+        attachX: s * 0.48,
+        attachY: 0.46,
+        n: 6,
+        detail: false,
+      })
+
+  // 2. Sculpted non-flat V-keel lower touring body with dark rocker skirt, gold body panels & cream beltline
+  const B = [
+    carSection({z: -1.76, keelY: 0.46, rockerY: 0.52, fenderY: 0.72, beltY: 0.98, deckY: 1.06, wKeel: 0.46, wRocker: 0.74, wFender: 0.84, wBelt: 0.78, wDeck: 0.66}),
+    carSection({z: -1.25, keelY: 0.34, rockerY: 0.44, fenderY: 0.72, beltY: 1.04, deckY: 1.1, wKeel: 0.58, wRocker: 0.88, wFender: 0.95, wBelt: 0.91, wDeck: 0.8}),
+    carSection({z: 0.2, keelY: 0.32, rockerY: 0.42, fenderY: 0.72, beltY: 1.04, deckY: 1.08, wKeel: 0.58, wRocker: 0.9, wFender: 0.96, wBelt: 0.92, wDeck: 0.82}),
+    carSection({z: 1.48, keelY: 0.36, rockerY: 0.46, fenderY: 0.72, beltY: 1.0, deckY: 1.04, wKeel: 0.54, wRocker: 0.86, wFender: 0.94, wBelt: 0.9, wDeck: 0.8}),
+  ]
+  loftZ(
+    b,
+    B,
+    (seg, j) => {
+      if (j === 0 || j === 10) return INK
+      if (j === 1 || j === 9) return SLATE
+      if (j === 2 || j === 8) return R2
+      if (j === 3 || j === 7) return R
+      if (j === 4 || j === 6) return CREAM
+      return SLATE
+    },
+    {
+      capFront: {p: [0, 0.74, -1.82], c: R2},
+      capRear: {p: [0, 0.68, 1.54], c: SLATE},
+    },
+  )
+
+  // Sculpted tall domed violet camper shell (from behind the cab windshield z = -0.68 back to rear doors z = 1.44)
+  const shellPts = [
+    [-0.7, 0.88, 1.12],
+    [-0.36, 0.96, 1.38],
+    [0.28, 0.99, 1.42],
+    [0.96, 0.97, 1.4],
+    [1.44, 0.92, 1.34],
+  ]
+  const archN = 8
+  const archRings = shellPts.map(([z, rx, ry]) =>
+    Array.from({length: archN + 1}, (_, i) => {
+      const a = (PI * i) / archN
+      return [cos(a) * rx, 1.02 + sin(a) * ry * 0.95, z]
+    }),
+  )
+  for (let i = 0; i < archRings.length - 1; i++) {
+    const Ra = archRings[i],
+      Rb = archRings[i + 1]
+    for (let j = 0; j < archN; j++) {
+      const mx = (Ra[j][0] + Ra[j + 1][0] + Rb[j][0] + Rb[j + 1][0]) * 0.25,
+        my = (Ra[j][1] + Ra[j + 1][1] + Rb[j][1] + Rb[j + 1][1]) * 0.25 - 1.02
+      const col = j === 0 || j === archN - 1 ? A2 : j >= 2 && j <= 5 ? L : A
+      outQuad(b, Ra[j], Ra[j + 1], Rb[j + 1], Rb[j], [mx, my, 0], col)
+    }
+  }
+  // Close front dome bulkhead cleanly behind cab roof so there is zero gap
+  for (let j = 0; j < archN; j++) {
+    outQuad(b, archRings[0][j], archRings[0][j + 1], [0, 1.02, -0.7], [0, 1.02, -0.7], [0, 0, -1], A2)
+  }
+  // Structural gold ribs over the arched camper shell & iconic side spirals
+  for (let i = 0; i < 3; i++) {
+    const z = -0.22 + i * 0.62,
+      pts = Array.from({length: 7}, (_, k) => {
+        const a = (PI * k) / 6
+        return [cos(a) * 0.99, 1.02 + sin(a) * 1.35, z]
+      })
+    b.bar(pts, 0.028, {c: R, n: 3, smooth: false})
+  }
+  for (const s of [-1, 1])
+    b.at(s * 0.96, 1.54, 0.34, (s * PI) / 2, () => {
       const P = []
-      for (let i = 0; i <= 34; i++) {
-        const a = i * 0.42,
-          r = 0.09 + 0.0135 * i
-        P.push([r * cos(a), r * sin(a), -0.09 + 0.0025 * i])
+      for (let i = 0; i <= 14; i++) {
+        const a = i * 0.94,
+          r = 0.08 + 0.032 * i
+        P.push([r * cos(a), r * sin(a), -0.07 + 0.003 * i])
       }
-      b.bar(P, t => 0.028 + 0.03 * t, {c: R, n: 6, seg: 52})
-      b.cyl(0.075, 0.05, 0, 0, -0.08, {c: CREAM, n: 12, rx: PI / 2})
+      b.bar(P, t => 0.028 + 0.024 * t, {c: R, n: 3, seg: 14, smooth: false})
+      b.cyl(0.07, 0.04, 0, 0, -0.06, {c: CREAM, n: 6, rx: PI / 2})
     })
-  for (let i = 0; i < 4; i++) {
-    const z = -0.55 + i * 0.55
-    b.ring(0.985, 0.035, 0, 1.38, z, {c: R, n: 26, m: 5, arc: PI, s: [1, 0.99, 1]})
+
+  // 3. Framed panoramic cab window with A/B pillars, brow visor, dashboard & two visible sculpted front seats
+  b.box(1.36, 0.14, 0.3, 0, 1.14, -1.42, {c: INK})
+  b.ring(0.15, 0.02, 0.36, 1.32, -1.25, {c: SLATE, n: 8, m: 3, rx: 0.45})
+  for (const s of [-1, 1]) carSeat(b, s * 0.36, 1.06, -0.96, ROSE, CREAM, {scale: 0.96, lean: 0.16})
+
+  const cbB = [[-0.84, 1.06, -0.68], [-0.74, 1.06, -1.62], [0.74, 1.06, -1.62], [0.84, 1.06, -0.68]]
+  const cbT = [[-0.68, 1.88, -0.66], [-0.56, 1.82, -1.22], [0.56, 1.82, -1.22], [0.68, 1.88, -0.66]]
+  for (let i = 0; i < 3; i++) {
+    outQuad(b, cbB[i], cbB[i + 1], cbT[i + 1], cbT[i], [i === 1 ? 0 : i === 0 ? -1 : 1, 0.35, -0.8], GLASS, {glass: true})
   }
-  // cab: a round window with a brow, lamps, a small nose
-  b.ball(1, 0, 1.42, -0.82, {c: ['#1d3a66', '#6fb4d8'], n: 18, s: [0.7, 0.5, 0.62]})
-  b.ring(0.7, 0.05, 0, 1.38, -1.06, {c: CREAM, n: 24, m: 6, s: [1, 0.72, 1]})
-  b.ball(0.13, 0, 1.0, -1.74, {c: ROSE, detail: 2})
+  for (let i = 0; i < 4; i++) b.bar([cbB[i], cbT[i]], 0.032, {c: CREAM, n: 3, smooth: false})
+  b.bar([cbT[0], cbT[1], cbT[2], cbT[3]], 0.036, {c: CREAM, n: 3, smooth: false})
+  // Overhanging cab sun-visor roof bridging smoothly into the violet shell
+  b.box(1.36, 0.1, 0.76, 0, 1.9, -0.96, {c: [A, L]})
+  b.box(1.22, 0.05, 0.16, 0, 1.86, -1.34, {c: R, rx: 0.2})
+
+  // Front grille, set-in headlamps, nose emblem, antennae & rear taillamps
+  b.box(0.7, 0.14, 0.08, 0, 0.68, -1.78, {c: INK})
+  b.box(0.56, 0.035, 0.09, 0, 0.68, -1.79, {c: CREAM})
+  b.box(0.18, 0.12, 0.08, 0, 0.92, -1.78, {c: ROSE})
   for (const s of [-1, 1]) {
-    b.cyl(0.17, 0.07, s * 0.56, 0.92, -1.72, {c: CREAM, n: 16, rx: PI / 2})
-    b.cyl(0.13, 0.03, s * 0.56, 0.92, -1.77, {c: '#fff3cf', glow: true, n: 16, rx: PI / 2})
-    b.bar([[s * 0.3, 2.2, -0.55], [s * 0.44, 2.44, -0.72]], 0.02, {c: R, n: 5})
-    b.ball(0.055, s * 0.46, 2.48, -0.75, {c: WARM, glow: true, detail: 1})
-    b.cyl(0.07, 0.04, s * 0.8, 1.0, 1.65, {c: '#ff4f5e', glow: true, n: 10, rx: PI / 2})
+    insetLamp(b, s * 0.54, 0.88, -1.75, 0.24, 0.15, 0.1, CREAM, '#fff3cf', {dir: -1})
+    b.bar([[s * 0.3, 2.24, -0.55], [s * 0.44, 2.48, -0.72]], 0.018, {c: R, n: 3, smooth: false})
+    b.ball(0.05, s * 0.46, 2.52, -0.75, {c: WARM, glow: true, detail: 0})
+    b.box(0.14, 0.15, 0.06, s * 0.78, 0.94, 1.54, {c: INK})
+    b.box(0.1, 0.1, 0.03, s * 0.78, 0.94, 1.58, {c: '#ff4f5e', glow: true})
   }
-  // roof: a rolled tent, a lantern and a chimney
-  b.box(1.0, 0.05, 1.2, 0, 2.36, 0.5, {c: GOLD})
-  for (let i = 0; i < 8; i++) b.cyl(0.13, 0.15, -0.525 + i * 0.15, 2.5, 0.3, {c: i % 2 ? CREAM : ROSE, n: 12, rz: PI / 2})
-  b.chamfer(0.5, 0.22, 0.4, 0.1, 2.49, 0.8, {c: ['#2fa59a', '#7fe0cc'], r: 0.05})
-  b.lathe([[0.06, 0], [0.06, 0.2], [0.1, 0.22], [0.03, 0.32]], -0.4, 2.36, 0.85, {c: [INK, BLUE], n: 9})
-  // inside: shelf, lamp, a corner with cushions; doors stand open
-  b.box(1.5, 1.3, 0.04, 0, 1.42, 1.43, {c: ['#ffcf8a', '#ffe9b8'], glow: true})
-  b.ring(0.92, 0.06, 0, 1.38, 1.44, {c: CREAM, n: 26, m: 6, s: [1, 0.95, 1]})
-  b.box(1.5, 0.05, 0.3, 0, 0.86, 1.55, {c: DIM})
-  b.box(1.5, 0.04, 0.12, 0, 1.42, 1.5, {c: DIM})
+
+  // 4. Roof gear: rack, striped rolled tent (clean cylinder + stripe bands), turquoise cargo box & chimney
+  b.box(1.0, 0.05, 1.18, 0, 2.36, 0.48, {c: GOLD})
+  b.cyl(0.12, 1.14, 0, 2.5, 0.26, {c: CREAM, n: 7, rz: PI / 2})
+  for (const x of [-0.38, 0, 0.38]) b.cyl(0.128, 0.19, x, 2.5, 0.26, {c: ROSE, n: 7, rz: PI / 2, open: true})
+  b.box(0.52, 0.22, 0.4, 0.1, 2.49, 0.8, {c: ['#2fa59a', '#7fe0cc']})
+  b.lathe([[0.06, 0], [0.06, 0.2], [0.095, 0.22], [0.03, 0.32]], -0.4, 2.36, 0.85, {c: [INK, BLUE], n: 6})
+
+  // 5. Rear open interior bay (exact loading height y=0.86..0.89), shelf, backlit wall & twin cupboard doors at exact pivots
+  b.box(1.44, 1.16, 0.04, 0, 1.46, 1.43, {c: ['#ffcf8a', '#ffe9b8'], glow: true})
+  b.box(1.52, 0.05, 0.32, 0, 0.86, 1.55, {c: DIM})
+  b.box(1.48, 0.04, 0.12, 0, 1.42, 1.5, {c: DIM})
+  // Arched rear doorway molding
+  b.bar(
+    Array.from({length: 7}, (_, k) => {
+      const a = (PI * k) / 6
+      return [cos(a) * 0.92, 1.06 + sin(a) * 1.24, 1.45]
+    }),
+    0.042,
+    {c: CREAM, n: 3, smooth: false},
+  )
   for (const x of [-0.4, 0.1, 0.45])
-    b.chamfer(0.22, 0.16 + 0.05 * (x > 0), 0.1, x, 1.53, 1.5, {c: GIFT[x > 0.3 ? 0 : x > 0 ? 3 : 2], r: 0.02})
+    b.box(0.22, 0.16 + 0.05 * (x > 0), 0.1, x, 1.53, 1.5, {c: GIFT[x > 0.3 ? 0 : x > 0 ? 3 : 2]})
+  // Two rounded cupboard doors pivoted at exact (s * 0.92, 1.36, 1.46) swung open (s * 1.9)
   for (const s of [-1, 1])
     b.at(s * 0.92, 1.36, 1.46, s * 1.9, () => {
       b.slab(
-        Array.from({length: 14}, (_, i) => {
-          const a = -PI / 2 + (PI * i) / 13
+        Array.from({length: 7}, (_, i) => {
+          const a = -PI / 2 + (PI * i) / 6
           return [-(0.84 * cos(a)), 0.84 * sin(a)]
         }).reverse(),
-        0.06,
+        0.055,
         s < 0 ? 0.84 : 0,
         0,
         0,
         {c: A},
       )
-      b.cyl(0.2, 0.08, s < 0 ? 0.5 : -0.34, 0.2, 0, {c: '#6fb4d8', n: 14, rx: PI / 2})
+      b.cyl(0.2, 0.075, s < 0 ? 0.5 : -0.34, 0.2, 0, {c: GLASS, n: 6, rx: PI / 2})
+      b.box(0.05, 0.14, 0.08, s < 0 ? 0.14 : -0.7, -0.06, 0, {c: GOLD})
     })
+  // Exact parcels & bags on rear floor at y = 0.89
   parcel(b, -0.42, 0.89, 1.56, 0.42, 0.34, 0.3, GIFT[5])
   bag(b, 0.08, 0.89, 1.58, GIFT[0])
   bag(b, 0.46, 0.89, 1.56, GIFT[2])

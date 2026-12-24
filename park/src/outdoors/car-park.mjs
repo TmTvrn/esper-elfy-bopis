@@ -8,27 +8,116 @@ import {OUT} from '../style/outdoor-colors.mjs'
 import {lawn} from './shore.mjs'
 import {totems} from './hour-show.mjs'
 import {randomAt2} from '../core/random.mjs'
+import {outQuad, loftZ, carSection, hoverPad, insetLamp} from './car-parts.mjs'
 
 const CORAL = '#ff7a70',
   LAGOON = '#39d8e6'
 
 // a small hover pod for the bays the showpiece cars leave free; white body so each takes its own tint
 define('pod_out', b => {
-  b.ball(1, 0, 0.56, 0, {c: '#ffffff', detail: 1, s: [0.8, 0.33, 1.28]})
-  b.ball(0.62, 0, 0.82, -0.08, {c: '#2b3560', detail: 1, s: [0.92, 0.72, 1.18]})
-  b.box(0.09, 0.05, 1.1, 0, 1.25, -0.05, {c: '#e9e2f4'})
-  b.ball(1, 0, 0.45, 0, {c: '#3a3150', detail: 1, s: [0.84, 0.1, 1.32]})
-  for (const x of [-0.6, 0.6]) {
-    b.slab([[-0.3, 0], [0.3, 0], [0.34, 0.38], [0.14, 0.36]], 0.07, x, 0.66, 0.92, {c: '#ffffff', ry: -PI / 2})
-    for (const z of [-0.66, 0.66]) {
-      b.cyl(0.27, 0.14, x * 1.12, 0.3, z, {n: 8, c: '#3a3150'})
-      b.cyl(0.2, 0.04, x * 1.12, 0.21, z, {n: 8, c: OUT.cyan, glow: true})
-    }
+  const W = '#ffffff',
+    W2 = '#e4e7f0',
+    W3 = '#c5cad6',
+    DARK = '#242038',
+    SLATE = '#3b3656',
+    TRIM = '#585374',
+    GLASS = '#6fa2cc',
+    SEAT = '#e6e0d6'
+
+  // 1. Sculpted multi-panel body with non-flat V-keel belly, flared fenders & beltline crease
+  const S = [
+    carSection({z: -1.27, keelY: 0.44, rockerY: 0.48, fenderY: 0.56, beltY: 0.62, deckY: 0.64, wKeel: 0.24, wRocker: 0.44, wFender: 0.5, wBelt: 0.44, wDeck: 0.34}),
+    carSection({z: -0.92, keelY: 0.34, rockerY: 0.41, fenderY: 0.58, beltY: 0.72, deckY: 0.76, wKeel: 0.42, wRocker: 0.72, wFender: 0.81, wBelt: 0.75, wDeck: 0.56}),
+    carSection({z: -0.35, keelY: 0.3, rockerY: 0.38, fenderY: 0.58, beltY: 0.76, deckY: 0.78, wKeel: 0.46, wRocker: 0.76, wFender: 0.85, wBelt: 0.78, wDeck: 0.62}),
+    carSection({z: 0.42, keelY: 0.3, rockerY: 0.38, fenderY: 0.58, beltY: 0.77, deckY: 0.79, wKeel: 0.46, wRocker: 0.76, wFender: 0.85, wBelt: 0.78, wDeck: 0.62}),
+    carSection({z: 0.96, keelY: 0.36, rockerY: 0.43, fenderY: 0.6, beltY: 0.75, deckY: 0.78, wKeel: 0.4, wRocker: 0.68, wFender: 0.78, wBelt: 0.72, wDeck: 0.54}),
+    carSection({z: 1.26, keelY: 0.46, rockerY: 0.5, fenderY: 0.6, beltY: 0.69, deckY: 0.71, wKeel: 0.26, wRocker: 0.48, wFender: 0.56, wBelt: 0.5, wDeck: 0.38}),
+  ]
+  loftZ(
+    b,
+    S,
+    (seg, j) => {
+      // j=0,10 belly keel; j=1,9 lower rocker; j=2,8 lower fender flank; j=3,7 beltline shoulder; j=4,6 upper deck lip; j=5 center deck
+      if (j === 0 || j === 10) return DARK
+      if (j === 1 || j === 9) return SLATE
+      if (j === 2 || j === 8) return seg === 2 ? W3 : W2
+      if (j === 3 || j === 7) return W
+      if (j === 5 && seg === 2) return DARK // dark cockpit floor recess
+      return W2
+    },
+    {
+      capFront: {p: [0, 0.54, -1.3], c: SLATE},
+      capRear: {p: [0, 0.6, 1.29], c: SLATE},
+    },
+  )
+
+  // Front nose intake grille & chin splitter + rear fascia diffuser
+  b.box(0.62, 0.11, 0.08, 0, 0.52, -1.26, {c: DARK})
+  b.box(0.5, 0.03, 0.09, 0, 0.52, -1.27, {c: TRIM})
+  b.box(0.76, 0.14, 0.06, 0, 0.63, 1.25, {c: DARK})
+
+  // 2. Cabin: visible interior seats + dash + A/B/C pillars + translucent tinted glass + sculpted roof cap
+  // Two sculpted seats inside the cabin (read clearly through the glass canopy!)
+  for (const s of [-1, 1]) {
+    b.box(0.32, 0.08, 0.34, s * 0.24, 0.76, 0.04, {c: SLATE})
+    b.box(0.3, 0.28, 0.08, s * 0.24, 0.9, 0.19, {c: SEAT, rx: 0.2})
+    b.box(0.18, 0.09, 0.06, s * 0.24, 1.07, 0.23, {c: W3, rx: 0.1})
   }
-  for (const x of [-0.42, 0.42]) {
-    b.ball(0.11, x, 0.6, -1.19, {c: OUT.glow, glow: true, detail: 0})
-    b.box(0.24, 0.07, 0.05, x, 0.62, 1.2, {c: OUT.coral, glow: true})
+  b.box(0.92, 0.11, 0.24, 0, 0.81, -0.36, {c: DARK}) // dashboard cowl
+
+  // Cabin window geometry (glass: true) + matching crisp A, B, C pillars
+  const wb = [
+    [-0.56, 0.77, -0.52],
+    [0.56, 0.77, -0.52],
+    [0.62, 0.78, 0.04],
+    [0.54, 0.78, 0.6],
+    [-0.54, 0.78, 0.6],
+    [-0.62, 0.78, 0.04],
+  ]
+  const wt = [
+    [-0.4, 1.13, -0.18],
+    [0.4, 1.13, -0.18],
+    [0.44, 1.15, 0.08],
+    [0.39, 1.13, 0.44],
+    [-0.39, 1.13, 0.44],
+    [-0.44, 1.15, 0.08],
+  ]
+  for (let i = 0; i < 6; i++) {
+    const j = (i + 1) % 6
+    const mx = (wb[i][0] + wb[j][0] + wt[i][0] + wt[j][0]) * 0.25
+    const mz = (wb[i][2] + wb[j][2] + wt[i][2] + wt[j][2]) * 0.25
+    outQuad(b, wb[i], wb[j], wt[j], wt[i], [mx, 0.35, mz], GLASS, {glass: true})
+    // Crisp dark A, B, C pillars along every corner
+    b.bar([wb[i], wt[i]], 0.022, {c: DARK, n: 4, smooth: false})
   }
+  // Sculpted painted roof cap with neat dorsal fin (no overhang over glass)
+  b.box(0.84, 0.055, 0.66, 0, 1.16, 0.13, {c: W})
+  b.box(0.72, 0.028, 0.56, 0, 1.195, 0.13, {c: W2})
+  b.box(0.07, 0.038, 0.58, 0, 1.215, 0.15, {c: W})
+
+  // 3. Recessed set-in front headlamps, rear taillamps, and swept rear aero fins
+  for (const s of [-1, 1]) {
+    insetLamp(b, s * 0.43, 0.6, -1.21, 0.25, 0.105, 0.1, DARK, OUT.glow, {ry: s * -0.34, dir: -1})
+    insetLamp(b, s * 0.34, 0.64, 1.26, 0.24, 0.085, 0.06, DARK, OUT.coral, {dir: 1})
+    // Sleek sculpted side rear fins
+    b.slab([[-0.22, 0], [0.22, 0], [0.26, 0.24], [0.06, 0.22]], 0.045, s * 0.66, 0.76, 0.94, {c: W, ry: -PI / 2})
+  }
+
+  // 4. Four real hover pads with sculpted skirts, cyan thruster emitters & angled suspension struts
+  for (const s of [-1, 1])
+    for (const z of [-0.68, 0.66])
+      hoverPad(b, s * 0.66, z, 0.255, {
+        yBase: 0.18,
+        dark: DARK,
+        skirt: SLATE,
+        shroud: TRIM,
+        trim: W2,
+        glow: OUT.cyan,
+        attachX: s * 0.38,
+        attachY: 0.44,
+        n: 7,
+        detail: false,
+      })
 })
 
 // A comet painted across the drive lane, its orbit lines running on towards the arch; the wheel tracks have worn it.

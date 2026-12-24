@@ -6,7 +6,7 @@
 // 1/30 s and drawn in between, so the result does not depend on the frame rate.
 import * as T from 'three'
 import {ctx} from '../core/scene-context.mjs'
-import {geometry, define, PI, sin, cos, clamp} from '../core/prop-kit.mjs'
+import {geometry, define, mix, PI, sin, cos, clamp} from '../core/prop-kit.mjs'
 import {every} from '../core/clock.mjs'
 import {passing} from '../motion/lantern-march.mjs'
 import {dresser} from './travellers.mjs'
@@ -173,24 +173,124 @@ const peopleGeo = name => geometry(name).solid
 // A small market trolley; its handle sits where the push pose puts the hands (y 1.0, 0.42 m ahead).
 function cartModel(name, body, trim) {
   define(name, b => {
-    const box = (w, h, d, x, y, f, c, o = {}) => b.box(w, h, d, x, y, -f, {c, ...o})
-    b.bar([[-0.27, 1, -0.42], [0.27, 1, -0.42]], 0.022, {c: trim, n: 5, smooth: false})
-    for (const x of [-0.25, 0.25]) {
-      b.bar([[x, 1, -0.42], [x, 0.72, -0.55], [x, 0.26, -0.58]], 0.018, {c: trim, n: 4, smooth: false})
-      b.bar([[x, 0.26, -0.52], [x, 0.26, -1.02]], 0.02, {c: trim, n: 4, smooth: false})
-      for (const f of [0.56, 0.98]) b.cyl(0.085, 0.06, x * 1.12, 0.085, -f, {c: '#241636', n: 8, rz: PI / 2})
-      for (const f of [0.56, 0.98])
-        b.bar([[x, 0.085, -f], [x, 0.27, -f]], 0.016, {c: trim, n: 4})
+    const dark = '#241636',
+      steel = '#9aa6b8',
+      bodyDark = mix(body, dark, 0.32),
+      bodyInner = mix(body, dark, 0.48),
+      bodyHi = mix(body, '#ffffff', 0.16),
+      trimDark = mix(trim, dark, 0.25)
+    // Outward-facing quad helper (park coords, accounting for prop-kit z flip)
+    const outTri = (p, q, r, out, c) => {
+      const ax = q[0] - p[0],
+        ay = q[1] - p[1],
+        az = -(q[2] - p[2]),
+        bx = r[0] - p[0],
+        by = r[1] - p[1],
+        bz = -(r[2] - p[2])
+      if ((ay * bz - az * by) * out[0] + (az * bx - ax * bz) * out[1] + (ax * by - ay * bx) * -out[2] >= 0) b.tri(p, q, r, {c})
+      else b.tri(p, r, q, {c})
     }
-    box(0.5, 0.05, 0.5, 0, 0.46, 0.77, body)
-    for (const f of [0.53, 1.01]) box(0.56, 0.32, 0.035, 0, 0.63, f, body)
-    for (const x of [-0.27, 0.27]) box(0.035, 0.32, 0.46, x, 0.63, 0.77, body)
-    for (const x of [-0.29, 0.29]) box(0.04, 0.045, 0.54, x, 0.805, 0.77, trim)
-    box(0.58, 0.045, 0.04, 0, 0.805, 1.02, trim)
-    box(0.2, 0.24, 0.2, -0.11, 0.66, 0.68, '#c98a4a', {bevel: 0.02})
-    box(0.18, 0.3, 0.16, 0.12, 0.69, 0.86, '#5fe0e8', {bevel: 0.02, ry: 0.35})
-    b.ball(0.1, 0.1, 0.82, -0.66, {c: '#ff77a8', detail: 0})
-    b.ball(0.09, -0.12, 0.84, -0.9, {c: '#ffd94a', detail: 0})
+    const quad = (p, q, r, s, out, c) => {
+      outTri(p, q, r, out, c)
+      outTri(p, r, s, out, c)
+    }
+    // 8-corner rounded tapered basket loop at height y, rear z0, front z1, rear half-width w0, front half-width w1
+    const loop = (y, w0, w1, z0, z1, cr = 0.085, liftRear = 0) => [
+      [-w0 + cr, y + liftRear, z0],
+      [w0 - cr, y + liftRear, z0],
+      [w0, y + liftRear * 0.65, z0 - cr],
+      [w1, y, z1 + cr],
+      [w1 - cr, y, z1],
+      [-w1 + cr, y, z1],
+      [-w1, y, z1 + cr],
+      [-w0, y + liftRear * 0.65, z0 - cr],
+    ]
+    const loft = (A, B, col, inward = false) => {
+      const m = A.length,
+        cz = -0.78,
+        cy = (A[0][1] + B[0][1]) * 0.5
+      for (let i = 0; i < m; i++) {
+        const j = (i + 1) % m,
+          mx = (A[i][0] + A[j][0] + B[i][0] + B[j][0]) * 0.25,
+          my = (A[i][1] + A[j][1] + B[i][1] + B[j][1]) * 0.25,
+          mz = (A[i][2] + A[j][2] + B[i][2] + B[j][2]) * 0.25
+        const out = inward ? [-mx, cy - my, cz - mz] : [mx, (my - cy) * 0.15, mz - cz]
+        quad(A[i], A[j], B[j], B[i], out, typeof col === 'function' ? col(i) : col)
+      }
+    }
+    const cap = (R, yDir, c) => {
+      let cx = 0,
+        cy = 0,
+        cz = 0
+      for (const p of R) {
+        cx += p[0]
+        cy += p[1]
+        cz += p[2]
+      }
+      const mid = [cx / R.length, cy / R.length, cz / R.length]
+      for (let i = 0; i < R.length; i++) outTri(mid, R[i], R[(i + 1) % R.length], [0, yDir, 0], c)
+    }
+
+    // 1. Curved double-walled shell basket with contrasting rolled trim rim
+    const r0 = loop(0.45, 0.21, 0.185, -0.56, -0.97, 0.065, 0)
+    const r1 = loop(0.58, 0.268, 0.238, -0.525, -1.015, 0.08, 0.016)
+    const r2 = loop(0.775, 0.286, 0.256, -0.51, -1.035, 0.085, 0.05)
+    const r3 = loop(0.815, 0.296, 0.266, -0.502, -1.042, 0.088, 0.052)
+    const ri2 = loop(0.805, 0.256, 0.23, -0.532, -1.008, 0.074, 0.046)
+    const ri0 = loop(0.495, 0.195, 0.172, -0.575, -0.955, 0.06, 0)
+    loft(r0, r1, bodyDark)
+    loft(r1, r2, i => (i === 0 || i === 4 ? bodyHi : body))
+    loft(r2, r3, trim)
+    for (let i = 0; i < r3.length; i++) {
+      const j = (i + 1) % r3.length
+      quad(r3[i], r3[j], ri2[j], ri2[i], [0, 1, 0], trim)
+    }
+    loft(ri2, ri0, bodyInner, true)
+    cap(r0, -1, bodyDark)
+    cap(ri0, 1, bodyInner)
+
+    // 2. Handle at y=1.0, z=-0.42 (0.42 m ahead of pusher) with ergonomic grips & end collars
+    b.bar([[-0.265, 1.0, -0.42], [0.265, 1.0, -0.42]], 0.015, {c: steel, n: 6, smooth: false})
+    for (const x of [-0.155, 0.155]) {
+      b.cyl(0.025, 0.165, x, 1.0, -0.42, {c: trim, n: 6, rz: PI / 2})
+      b.box(0.018, 0.052, 0.052, x + (x < 0 ? -0.088 : 0.088), 1.0, -0.42, {c: dark})
+    }
+
+    // 3. Tubular frame sweeping from handle down to chassis, front supports tucked cleanly into basket belly
+    for (const x of [-0.255, 0.255]) {
+      b.bar(
+        [[x, 1.0, -0.42], [x, 0.81, -0.505], [x, 0.48, -0.55], [x, 0.23, -0.56], [x, 0.23, -1.0], [x * 0.72, 0.49, -0.93]],
+        0.016,
+        {c: steel, n: 4, smooth: false},
+      )
+    }
+    b.bar([[-0.255, 0.23, -0.56], [0.255, 0.23, -0.56]], 0.015, {c: steel, n: 4, smooth: false})
+    b.bar([[-0.255, 0.23, -1.0], [0.255, 0.23, -1.0]], 0.017, {c: trimDark, n: 4, smooth: false})
+    // Low shelf deck with raised front bumper lip
+    b.box(0.47, 0.024, 0.41, 0, 0.238, -0.78, {c: bodyDark})
+    b.box(0.49, 0.036, 0.025, 0, 0.255, -0.985, {c: trim})
+
+    // 4. Four casters with fork cheeks, swivel plate, bright hub caps, and wheels touching y = 0
+    for (const x of [-0.24, 0.24])
+      for (const f of [0.57, 0.97]) {
+        const r = 0.068
+        b.cyl(r, 0.036, x, r, -f, {c: dark, n: 8, rz: PI / 2})
+        // Compact 4-tri diamond hub caps on outer & inner wheel faces
+        for (const s of [-1, 1]) {
+          const hx = x + s * 0.02,
+            hr = 0.032
+          quad([hx, r - hr, -f], [hx, r, -f + hr], [hx, r + hr, -f], [hx, r, -f - hr], [s, 0, 0], trim)
+        }
+        for (const s of [-1, 1]) b.box(0.009, 0.135, 0.038, x + s * 0.025, 0.138, -f, {c: steel})
+        b.box(0.06, 0.022, 0.06, x, 0.208, -f, {c: trimDark})
+      }
+
+    // 5. Crisp goods nestled in the basket
+    b.box(0.2, 0.24, 0.19, -0.1, 0.66, -0.68, {c: '#c98a4a'})
+    b.box(0.038, 0.244, 0.194, -0.1, 0.66, -0.68, {c: '#f0d8a8'})
+    b.box(0.17, 0.3, 0.15, 0.1, 0.69, -0.84, {c: '#5fe0e8', ry: 0.3})
+    b.ball(0.09, 0.09, 0.81, -0.66, {c: '#ff77a8', detail: 0})
+    b.ball(0.08, -0.1, 0.82, -0.88, {c: '#ffd94a', detail: 0})
   })
   const g = geometry(name).solid,
     n = g.attributes.position.count,

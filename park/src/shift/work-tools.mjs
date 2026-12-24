@@ -2,6 +2,7 @@
 // Same kit as the park. The side the player sees is south (-z), so the cart's handle is there and hands reach in from there.
 import {define, mix, PI} from '../core/prop-kit.mjs'
 import {LANDS} from '../core/lands.mjs'
+import {buildDigit, buildPalm, buildSleeve} from './hand-mesh.mjs'
 const CR = LANDS.crew,
   DARK = '#1c1826',
   SLATE = '#33425e',
@@ -107,38 +108,65 @@ TOTES.forEach((c, i) =>
     for (const x of [-0.06, 0.06]) b.box(0.012, 0.07, 0.01, x, 0.265, -0.166, {c: DARK})
   }),
 )
-// ---- hands. Three fingers and a thumb, crew cuff. Origin is the middle of the grip.
-const finger = (b, pts, r = 0.0165) => {
-  b.bar(pts, t => r * (1 - 0.22 * t), {c: SKIN, n: 7, seg: 8})
-  const e = pts.at(-1)
-  b.ball(r * 0.86, ...e, {c: PALM, n: 8})
-}
-const arm = (b, from, to) => {
-  // cuff and sleeve
-  b.bar([from, to], t => 0.027 + 0.014 * t, {c: SKIN, n: 9, seg: 5})
-  const u = [0, 1, 2].map(i => from[i] + (to[i] - from[i]) * 0.42),
-    e = [0, 1, 2].map(i => from[i] + (to[i] - from[i]) * 1.6)
-  b.bar([u, e], t => 0.05 + 0.02 * t, {c: '#a9cbe0', n: 10, seg: 3})
-  b.bar([u, [0, 1, 2].map(i => u[i] + (to[i] - from[i]) * 0.12)], 0.056, {c: ORANGE, n: 10, seg: 1})
-}
+// ---- hands. Continuous gloved Finback crew hands: sculpted palm, thumb base, knuckles,
+// three thick two-bend fingers and thumb with soft pale tips, thick seamed cuff, wrist folds and closed sleeve end.
+// Origin is the middle of the grip / top of the palm.
 define(
   'hand_scan',
   b => {
-    // The scanner: a rounded pistol with a lit window, a trigger and a status light the holder can see.
+    // The scanner: a rounded pistol with a lit window, a trigger, sculpted pommel and a status light the holder can see.
     b.chamfer(0.074, 0.058, 0.17, 0, 0.045, 0.045, {c: SLATE, r: 0.018, rx: 0.0})
+    b.chamfer(0.078, 0.022, 0.145, 0, 0.022, 0.042, {c: DARK, r: 0.008})
     b.chamfer(0.082, 0.066, 0.03, 0, 0.045, 0.132, {c: ORANGE, r: 0.014})
     b.box(0.056, 0.03, 0.004, 0, 0.046, 0.149, {c: '#ff6b55', glow: true})
     b.chamfer(0.058, 0.006, 0.075, 0, 0.077, -0.005, {c: DARK})
     b.box(0.046, 0.003, 0.058, 0, 0.081, -0.005, {c: CYAN, glow: true})
     b.ball(0.008, 0, 0.078, 0.075, {c: GO, n: 6, glow: true})
     b.chamfer(0.044, 0.15, 0.052, 0, -0.045, -0.01, {c: DARK, r: 0.014, rx: -0.2})
-    b.chamfer(0.014, 0.03, 0.02, 0, 0.0, 0.03, {c: ORANGE, r: 0.005})
-    finger(b, [[0.028, -0.02, -0.02], [0.036, -0.012, 0.025], [0.006, -0.004, 0.046], [-0.022, -0.006, 0.03]])
-    finger(b, [[0.028, -0.055, -0.026], [0.036, -0.05, 0.018], [0.004, -0.046, 0.036], [-0.024, -0.048, 0.018]])
-    finger(b, [[0.026, -0.088, -0.032], [0.034, -0.086, 0.008], [0.004, -0.084, 0.024], [-0.022, -0.086, 0.008]], 0.015)
-    finger(b, [[0.02, -0.01, -0.045], [-0.02, 0.008, -0.05], [-0.036, 0.014, -0.018], [-0.032, 0.018, 0.012]], 0.0165)
-    b.ball(0.038, 0.018, -0.052, -0.05, {c: SKIN, n: 12, s: [0.85, 1.25, 0.72]})
-    arm(b, [0.03, -0.08, -0.075], [0.075, -0.17, -0.24])
+    b.chamfer(0.05, 0.024, 0.058, 0, -0.118, -0.025, {c: SLATE, r: 0.009, rx: -0.2})
+    b.chamfer(0.016, 0.032, 0.022, 0, 0.0, 0.03, {c: ORANGE, r: 0.005})
+    buildPalm(b, {
+      wrist: [0.032, -0.078, -0.076],
+      knuckle: [0.024, -0.048, -0.018],
+      right: [0, 1, 0],
+      dorsal: [0.74, -0.08, -0.66],
+      width: 0.102,
+      thick: 0.044,
+      thumbSign: 1,
+      curl: 0.006,
+    })
+    // Index finger hooked directly on the orange trigger
+    buildDigit(
+      b,
+      [[0.024, -0.018, -0.022], [0.035, -0.007, 0.02], [0.008, -0.001, 0.04], [-0.012, -0.002, 0.036]],
+      0.0165,
+      [0.65, 0.25, 0.7],
+      {sides: 7},
+    )
+    // Middle and ring fingers wrapped snugly round the grip
+    buildDigit(
+      b,
+      [[0.024, -0.052, -0.026], [0.036, -0.048, 0.016], [0.004, -0.046, 0.035], [-0.022, -0.048, 0.016]],
+      0.0168,
+      [0.65, 0, 0.76],
+      {sides: 7},
+    )
+    buildDigit(
+      b,
+      [[0.022, -0.084, -0.032], [0.034, -0.082, 0.008], [0.004, -0.08, 0.024], [-0.02, -0.082, 0.008]],
+      0.0155,
+      [0.65, -0.1, 0.75],
+      {sides: 7},
+    )
+    // Thumb braced opposite on the upper left side of the grip
+    buildDigit(
+      b,
+      [[0.018, -0.014, -0.048], [-0.018, 0.006, -0.048], [-0.036, 0.014, -0.016], [-0.03, 0.017, 0.012]],
+      0.0165,
+      [-0.2, 0.85, -0.45],
+      {sides: 7, thumb: true},
+    )
+    buildSleeve(b, [0.03, -0.08, -0.075], [0.075, -0.17, -0.24], [0.6, 0.48, -0.62], ORANGE, ORANGE2)
   },
   {ground: false},
 )
@@ -146,11 +174,37 @@ define(
   'hand_hold',
   b => {
     // palm up, under whatever it carries; the top of the palm is y 0
-    b.ball(0.055, 0, -0.03, -0.005, {c: [SKIN, PALM], n: 14, s: [1, 0.5, 1]})
-    for (const [x, l] of [[-0.045, 0.062], [0, 0.074], [0.043, 0.064]])
-      finger(b, [[x * 0.7, -0.022, 0.03], [x, -0.016, 0.03 + l * 0.6], [x * 1.05, 0.012, 0.03 + l]])
-    finger(b, [[-0.04, -0.02, -0.02], [-0.082, -0.004, 0.0], [-0.092, 0.024, 0.024]])
-    arm(b, [0.012, -0.04, -0.045], [0.04, -0.12, -0.22])
+    buildPalm(b, {
+      wrist: [0.01, -0.034, -0.052],
+      knuckle: [0, -0.022, 0.034],
+      right: [1, 0, 0],
+      dorsal: [0, -1, 0],
+      width: 0.11,
+      thick: 0.046,
+      thumbSign: -1,
+      curl: -0.004,
+    })
+    for (const [x0, x1, l, r] of [[-0.033, -0.044, 0.064, 0.017], [0, 0, 0.076, 0.018], [0.033, 0.043, 0.066, 0.0165]])
+      buildDigit(
+        b,
+        [
+          [x0, -0.023, 0.022],
+          [x0 + (x1 - x0) * 0.65, -0.019, 0.026 + l * 0.48],
+          [x1, -0.006, 0.026 + l * 0.8],
+          [x1 * 1.03, 0.011, 0.026 + l],
+        ],
+        r,
+        [0, -1, 0],
+        {sides: 8},
+      )
+    buildDigit(
+      b,
+      [[-0.034, -0.022, -0.024], [-0.068, -0.012, -0.008], [-0.086, 0.006, 0.01], [-0.09, 0.023, 0.025]],
+      0.0172,
+      [-0.45, -0.85, -0.2],
+      {sides: 8, thumb: true},
+    )
+    buildSleeve(b, [0.012, -0.038, -0.048], [0.04, -0.12, -0.22], [0, -1, 0], ORANGE, ORANGE2)
   },
   {ground: false},
 )
@@ -158,11 +212,37 @@ define(
   'hand_side',
   b => {
     // flat against the left side of a box; the palm faces +x
-    b.ball(0.05, -0.022, 0, 0, {c: SKIN, n: 12, s: [0.5, 1, 1]})
-    for (const [y, l] of [[0.036, 0.062], [0.004, 0.076], [-0.028, 0.066]])
-      finger(b, [[-0.018, y, 0.03], [-0.015, y + 0.004, 0.03 + l * 0.6], [-0.008, y + 0.004, 0.03 + l]])
-    finger(b, [[-0.018, 0.035, -0.018], [-0.014, 0.075, 0.0], [-0.006, 0.098, 0.012]])
-    arm(b, [-0.026, -0.012, -0.045], [-0.09, -0.1, -0.22])
+    buildPalm(b, {
+      wrist: [-0.026, -0.01, -0.05],
+      knuckle: [-0.022, 0.004, 0.034],
+      right: [0, 1, 0],
+      dorsal: [-1, 0, 0],
+      width: 0.106,
+      thick: 0.044,
+      thumbSign: 1,
+      curl: -0.004,
+    })
+    for (const [y0, y1, l, r] of [[0.034, 0.038, 0.064, 0.0165], [0.002, 0.006, 0.076, 0.0175], [-0.03, -0.026, 0.066, 0.016]])
+      buildDigit(
+        b,
+        [
+          [-0.02, y0, 0.022],
+          [-0.018, y0 + (y1 - y0) * 0.5, 0.026 + l * 0.48],
+          [-0.014, y1, 0.026 + l * 0.8],
+          [-0.008, y1, 0.026 + l],
+        ],
+        r,
+        [-1, 0, 0],
+        {sides: 8},
+      )
+    buildDigit(
+      b,
+      [[-0.022, 0.028, -0.024], [-0.018, 0.06, -0.008], [-0.012, 0.082, 0.004], [-0.007, 0.097, 0.014]],
+      0.0168,
+      [-0.85, 0.2, -0.45],
+      {sides: 8, thumb: true},
+    )
+    buildSleeve(b, [-0.026, -0.012, -0.048], [-0.09, -0.1, -0.22], [-0.85, 0.45, -0.2], ORANGE, ORANGE2)
   },
   {ground: false},
 )
@@ -170,11 +250,32 @@ define(
   'hand_bar',
   b => {
     // round a cart handle that runs along x; origin on the bar
-    for (const [x, l] of [[-0.036, 1], [0, 1.05], [0.036, 1]])
-      finger(b, [[x, 0.026, -0.026], [x, 0.036 * l, 0.012], [x, 0.008, 0.038], [x, -0.024, 0.024]], 0.0155)
-    finger(b, [[-0.042, -0.006, -0.036], [-0.03, -0.034, -0.016], [-0.006, -0.036, 0.008]], 0.015)
-    b.ball(0.045, 0, 0.004, -0.045, {c: SKIN, n: 12, s: [1.15, 0.75, 0.8]})
-    arm(b, [0, -0.004, -0.07], [0, -0.07, -0.26])
+    buildPalm(b, {
+      wrist: [0, -0.004, -0.076],
+      knuckle: [0, 0.022, -0.024],
+      right: [1, 0, 0],
+      dorsal: [0, 0.9, -0.42],
+      width: 0.108,
+      thick: 0.044,
+      thumbSign: -1,
+      curl: 0.008,
+    })
+    for (const [x, l, r] of [[-0.036, 1.0, 0.0168], [0, 1.05, 0.0175], [0.036, 1.0, 0.0162]])
+      buildDigit(
+        b,
+        [[x, 0.023, -0.03], [x, 0.039 * l, 0.008], [x, 0.012, 0.04], [x, -0.022, 0.025]],
+        r,
+        [0, 0.85, 0.5],
+        {sides: 8},
+      )
+    buildDigit(
+      b,
+      [[-0.04, -0.006, -0.042], [-0.038, -0.03, -0.022], [-0.02, -0.037, -0.002], [0.002, -0.035, 0.014]],
+      0.0165,
+      [-0.5, -0.8, -0.3],
+      {sides: 8, thumb: true},
+    )
+    buildSleeve(b, [0, -0.004, -0.072], [0, -0.07, -0.26], [0, 0.95, -0.3], ORANGE, ORANGE2)
   },
   {ground: false},
 )
