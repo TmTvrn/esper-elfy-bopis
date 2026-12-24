@@ -5,10 +5,10 @@
 // Star cushion: five plump arms, piping round the middle, seams to the tips, a button, leaning on the house.
 // Red fellow: one round body and one face: two stalk eyes, a stitched smile, two mittens resting in front, a patch at the back.
 import {T, turned, tube, ball, ring, PI, TAU} from '../../../../style/pbr/kit.mjs'
-import {SKIN, WHITE, BLACK, CREAM, SEA, ORANGE, CRIMSON, frame, put, blob, AXIS} from './lib.mjs'
+import {SKIN, WHITE, EYE, PUPIL, CREAM, SEA, ORANGE, CRIMSON, frame, put, blob, AXIS} from './lib.mjs'
 
 export function creature(s) {
-  const at = [-2.625, 1.36, -3.37],
+  const at = [-2.625, 1.338, -3.37],
     M = frame(at, 38).scale(new T.Vector3(1.07, 1.07, 1.07))
   // what of him is squeezed into the hatch
   put(s, M, SKIN, turned([[0.17, 0.03], [0.187, 0.09], [0.18, 0.125], [0.15, 0.15], [0.1, 0.165], [0, 0.17]], 20))
@@ -27,14 +27,13 @@ export function creature(s) {
   const e = [0.0, 0.232, 0.076],
     re = 0.082
   put(s, M, SKIN, ring(re * 0.98, 0.016, {n: 20, m: 6}), {at: [e[0], e[1], e[2] + 0.02]})
-  put(s, M, WHITE, ball(re, 3), {at: e})
+  put(s, M, EYE, ball(re, 3), {at: e})
   const world = new T.Vector3(...e).applyMatrix4(M)
   s.part('eye', world.toArray())
   const Q = frame([0, 0, 0], 38).scale(new T.Vector3(1.07, 1.07, 1.07)),
     look = (material, g, o) => put(s, Q, material, g, {into: 'eye', ...o})
-  look(['vinyl', {a: '#7a3fd0', smooth: 60}], turned([[0.043, 0.071], [0.036, 0.08], [0.025, 0.0865], [0.012, 0.09], [0, 0.091]], 20), {turn: AXIS})
-  look(BLACK, ball(0.02, 2), {at: [0, 0, 0.084], size: [1.35, 0.85, 0.45]})
-  put(s, M, WHITE, ball(0.007, 1), {at: [e[0] - 0.015, e[1] + 0.018, e[2] + 0.092], size: [1, 1, 0.5]})
+  look(['eye', {a: '#7a3fd0', smooth: 60}], turned([[0.043, 0.071], [0.036, 0.08], [0.025, 0.0865], [0.012, 0.09], [0, 0.091]], 20), {turn: AXIS})
+  look(PUPIL, ball(0.02, 2), {at: [0, 0, 0.084], size: [1.35, 0.85, 0.45]})
   // the heavy lid: a cap over the eye, tipped forward, with its fold
   const cap = [[0.99, 0.4], [0.94, 0.53], [0.82, 0.69], [0.62, 0.84], [0.36, 0.95], [0, 1.0]].map(([r, y]) => [r * re * 1.1, y * re * 1.1])
   const L = frame(e, 0, 5).premultiply(M)
@@ -43,7 +42,7 @@ export function creature(s) {
   // hands on the rim
   for (const a of [-52, 42]) {
     const rad = (a * PI) / 180 + (38 * PI) / 180,
-      H = frame([-2.63 + 0.2 * Math.sin(rad), 1.515, -3.38 + 0.2 * Math.cos(rad)], (rad * 180) / PI)
+      H = frame([-2.63 + 0.2 * Math.sin(rad), 1.493, -3.38 + 0.2 * Math.cos(rad)], (rad * 180) / PI)
     put(s, H, SKIN, ball(0.043, 2), {at: [0, 0, -0.012], size: [1.15, 0.6, 1]})
     for (const i of [-1, 0, 1]) {
       const x = i * 0.031
@@ -57,7 +56,7 @@ export function creature(s) {
 const seam = (fn, r, n = 36) => tube(Array.from({length: n}, (_, i) => fn(i / n)), r, {n: 5, closed: true, steps: n})
 
 function pebble(s) {
-  const M = frame([-3.085, 0.616, -2.96], -14, -10, 4).scale(new T.Vector3(1.04, 1.04, 1.04))
+  const M = frame([-3.04, 0.616, -2.99], -14, -10, 4).scale(new T.Vector3(1.04, 1.04, 1.04))
   const P = (u, v) => {
     const a = u * TAU,
       t = (v - 0.5) * PI,
@@ -89,7 +88,7 @@ function pebble(s) {
 
 function star(s) {
   const M = frame([-2.06, 0.62, -2.97], 10, -38, -6)
-  const arm = a => 0.56 + 0.44 * Math.pow(0.5 + 0.5 * Math.cos(5 * (a + PI / 2 - 0.2)), 1.1)
+  const arm = a => 0.72 + 0.28 * Math.pow(0.5 + 0.5 * Math.cos(5 * (a + PI / 2 - 0.2)), 1.1)
   const P = (u, v) => {
     const a = u * TAU,
       t = (v - 0.5) * PI,
@@ -103,7 +102,6 @@ function star(s) {
   for (let i = 0; i < 5; i++) {
     const u = (-PI / 2 + 0.2 + (i * TAU) / 5 + TAU) % TAU / TAU
     put(s, M, ORANGE, tube([0.97, 0.9, 0.82, 0.74, 0.66, 0.57].map(v => P(u, v).map((c, k) => c * (k === 1 ? 1.03 : 1.008))), 0.004, {n: 5}))
-    for (const [du, v, r] of [[0.012, 0.72, 0.023], [-0.014, 0.66, 0.016]]) if (i % 2 === 0) put(s, M, CREAM, ball(r, 2), {at: P(u + du, v), size: [1, 0.3, 1]})
   }
   put(s, M, CRIMSON, ball(0.026, 2), {at: [0, 0.106, 0], size: [1, 0.45, 1]})
 }
@@ -122,9 +120,8 @@ function redFellow(s) {
   for (const e of [-1, 1]) {
     const x = e * 0.06
     put(s, M, CRIMSON, tube([[x, 0.19, 0.06], [x * 1.1, 0.24, 0.083], [x * 1.15, 0.27, 0.09]], t => 0.03 - 0.006 * t, {n: 8}))
-    put(s, M, WHITE, ball(0.035, 2), {at: [x * 1.16, 0.288, 0.094]})
-    put(s, M, BLACK, ball(0.016, 2), {at: [x * 1.16 - e * 0.005, 0.286, 0.125], size: [1, 1, 0.55]})
-    put(s, M, WHITE, ball(0.005, 1), {at: [x * 1.16 - e * 0.005 - 0.006, 0.293, 0.134]})
+    put(s, M, EYE, ball(0.035, 2), {at: [x * 1.16, 0.288, 0.094]})
+    put(s, M, PUPIL, ball(0.016, 2), {at: [x * 1.16 - e * 0.005, 0.286, 0.125], size: [1, 1, 0.55]})
     put(s, M, CRIMSON, turned([[0.038, 0.004], [0.034, 0.022], [0.022, 0.033], [0, 0.038]], 14), {at: [x * 1.16, 0.29, 0.092], turn: [-0.35, 0, e * -0.2]})
     // a mitten with its thumb and cuff, resting in front
     const H = frame([e * 0.14, 0.07, 0.135], e * 18, -12, e * -12).premultiply(M)
