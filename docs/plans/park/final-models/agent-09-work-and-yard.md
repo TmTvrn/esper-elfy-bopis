@@ -1,6 +1,6 @@
-# Agent 9 · Work and yard objects
+# Set 9 · Work and yard objects
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-09-objects`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 170](https://github.com/TmTvrn/esper-elfy-bopis/issues/170). Any agent may.
 
 ![Work and yard objects before](before/09-work-and-yard.jpg)
 

@@ -1,5 +1,5 @@
 {
- "agent": 2,
+ "set": 2,
  "name": "Host: fitter",
  "limit": 2800,
  "parts": [

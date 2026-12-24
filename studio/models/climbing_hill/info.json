@@ -1,5 +1,5 @@
 {
- "agent": 27,
+ "set": 27,
  "name": "Climbing hill and slide",
  "limit": 3600,
  "room": 0.1,

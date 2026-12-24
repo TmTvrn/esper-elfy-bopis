@@ -1,5 +1,5 @@
 {
- "agent": 23,
+ "set": 23,
  "name": "Float pallet",
  "limit": 900,
  "from": {

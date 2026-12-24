@@ -1,6 +1,6 @@
-# Agent 20 · Tables, chairs and kitchen
+# Set 20 · Tables, chairs and kitchen
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-20-tables-and-kitchen`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 181](https://github.com/TmTvrn/esper-elfy-bopis/issues/181). Any agent may.
 
 ![Tables, chairs and kitchen before](before/20-tables-and-kitchen.jpg)
 

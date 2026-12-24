@@ -1,5 +1,5 @@
 {
- "agent": 10,
+ "set": 10,
  "name": "The medic",
  "limit": 2600,
  "parts": [

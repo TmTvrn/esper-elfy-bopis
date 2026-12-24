@@ -1,6 +1,6 @@
-# Agent 7 · Ground-floor giants and friends
+# Set 7 · Ground-floor giants and friends
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-07-ground`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 168](https://github.com/TmTvrn/esper-elfy-bopis/issues/168). Any agent may.
 
 ![Ground-floor characters before](before/07-ground-floor-giants.jpg)
 

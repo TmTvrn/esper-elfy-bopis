@@ -1,6 +1,6 @@
-# Agent 27 · Play places
+# Set 27 · Play places
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-27-play-places`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 188](https://github.com/TmTvrn/esper-elfy-bopis/issues/188). Any agent may.
 
 ![Play places before](before/27-play-places.jpg)
 

@@ -1,6 +1,6 @@
-# Agent 3 · Water and goo figures
+# Set 3 · Water and goo figures
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-03-water`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 164](https://github.com/TmTvrn/esper-elfy-bopis/issues/164). Any agent may.
 
 ![Water and goo figures before](before/03-water-and-goo.jpg)
 

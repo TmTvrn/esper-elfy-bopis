@@ -39,7 +39,7 @@ export async function drawSheet({info, refs, before, after, report}) {
     pen.drawImage(draw.domElement, x, y, w, h)
     pen.filter = 'none'
   }
-  text(`${info.name} (${info.slug}, agent ${info.agent})   ${report.lines.join('   ')}`, 0, 0)
+  text(`${info.name} (${info.slug}, set ${info.set})   ${report.lines.join('   ')}`, 0, 0)
   text(report.problems.length ? 'FIX  ' + report.problems.join('   ') : 'checks pass', 0, LINE, report.problems.length ? '#9c1526' : '#1c5a34')
   let y = LINE * 2
   if (top) {

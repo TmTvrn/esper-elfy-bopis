@@ -1,6 +1,6 @@
-# Agent 21 · Beach and lawn
+# Set 21 · Beach and lawn
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-21-beach-and-lawn`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 182](https://github.com/TmTvrn/esper-elfy-bopis/issues/182). Any agent may.
 
 ![Beach and lawn before](before/21-beach-and-lawn.jpg)
 

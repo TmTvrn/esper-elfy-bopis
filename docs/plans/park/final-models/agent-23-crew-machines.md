@@ -1,6 +1,6 @@
-# Agent 23 · Crew machines
+# Set 23 · Crew machines
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-23-crew-machines`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 184](https://github.com/TmTvrn/esper-elfy-bopis/issues/184). Any agent may.
 
 ![Crew machines before](before/23-crew-machines.jpg)
 

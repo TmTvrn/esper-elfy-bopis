@@ -1,6 +1,6 @@
-# Agent 12 · Big toys and sleepers
+# Set 12 · Big toys and sleepers
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-12-big-toys-and-sleepers`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 173](https://github.com/TmTvrn/esper-elfy-bopis/issues/173). Any agent may.
 
 ![Big toys and sleepers before](before/12-big-toys-and-sleepers.jpg)
 

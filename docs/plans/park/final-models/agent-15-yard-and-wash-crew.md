@@ -1,6 +1,6 @@
-# Agent 15 · Yard and wash crew
+# Set 15 · Yard and wash crew
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-15-yard-and-wash-crew`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 176](https://github.com/TmTvrn/esper-elfy-bopis/issues/176). Any agent may.
 
 ![Yard and wash crew before](before/15-yard-and-wash-crew.jpg)
 

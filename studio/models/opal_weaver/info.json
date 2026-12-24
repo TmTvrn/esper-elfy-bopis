@@ -1,5 +1,5 @@
 {
- "agent": 8,
+ "set": 8,
  "name": "The weaver",
  "limit": 4200,
  "from": {

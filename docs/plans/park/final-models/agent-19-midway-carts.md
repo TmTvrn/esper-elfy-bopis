@@ -1,6 +1,6 @@
-# Agent 19 · Midway stalls and carts
+# Set 19 · Midway stalls and carts
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-19-midway-carts`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 180](https://github.com/TmTvrn/esper-elfy-bopis/issues/180). Any agent may.
 
 ![Midway stalls and carts before](before/19-midway-carts.jpg)
 

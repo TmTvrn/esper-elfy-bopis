@@ -1,5 +1,5 @@
 {
- "agent": 6,
+ "set": 6,
  "name": "Try-it: Pie spinner",
  "limit": 3200,
  "parts": [

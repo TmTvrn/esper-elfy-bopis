@@ -1,6 +1,6 @@
-# Agent 13 · Show creatures
+# Set 13 · Show creatures
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-13-show-creatures`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 174](https://github.com/TmTvrn/esper-elfy-bopis/issues/174). Any agent may.
 
 ![Show creatures before](before/13-show-creatures.jpg)
 

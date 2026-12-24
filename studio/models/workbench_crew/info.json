@@ -1,5 +1,5 @@
 {
- "agent": 25,
+ "set": 25,
  "name": "Workbench",
  "limit": 1300,
  "from": {

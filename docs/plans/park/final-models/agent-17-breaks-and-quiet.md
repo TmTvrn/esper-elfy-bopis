@@ -1,6 +1,6 @@
-# Agent 17 · Breaks and quiet
+# Set 17 · Breaks and quiet
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-17-breaks-and-quiet`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 178](https://github.com/TmTvrn/esper-elfy-bopis/issues/178). Any agent may.
 
 ![Breaks and quiet before](before/17-breaks-and-quiet.jpg)
 

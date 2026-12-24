@@ -1,6 +1,6 @@
-# Agent 8 · Attic keepers
+# Set 8 · Attic keepers
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-08-attic`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 169](https://github.com/TmTvrn/esper-elfy-bopis/issues/169). Any agent may.
 
 ![Attic keepers before](before/08-attic-keepers.jpg)
 

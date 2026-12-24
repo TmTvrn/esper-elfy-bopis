@@ -1,5 +1,5 @@
 {
- "agent": 24,
+ "set": 24,
  "name": "Stock tote",
  "limit": 160,
  "from": {

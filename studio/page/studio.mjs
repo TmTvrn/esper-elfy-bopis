@@ -28,7 +28,7 @@ async function open(slug, keepView) {
   models = await (await fetch('/models.json')).json()
   now = models.find(m => m.slug === slug) || models[0]
   if (!now) return
-  $('pick').replaceChildren(...models.map(m => new Option(`${m.agent} · ${m.name}${m.files.some(f => /^model\./.test(f)) ? ' ✓' : ''}`, m.slug, false, m === now)))
+  $('pick').replaceChildren(...models.map(m => new Option(`${m.set} · ${m.name}${m.files.some(f => /^model\./.test(f)) ? ' ✓' : ''}`, m.slug, false, m === now)))
   history.replaceState(null, '', `?model=${now.slug}`)
   const at = `/studio/models/${now.slug}/`,
     before = await readBefore(at + 'before.bin')

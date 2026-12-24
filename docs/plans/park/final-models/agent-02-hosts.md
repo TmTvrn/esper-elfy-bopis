@@ -1,6 +1,6 @@
-# Agent 2 · Hosts
+# Set 2 · Hosts
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-02-hosts`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 163](https://github.com/TmTvrn/esper-elfy-bopis/issues/163). Any agent may.
 
 ![Hosts before](before/02-hosts.jpg)
 

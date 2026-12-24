@@ -1,5 +1,5 @@
 {
- "agent": 19,
+ "set": 19,
  "name": "Loot wagon",
  "limit": 2600,
  "from": {

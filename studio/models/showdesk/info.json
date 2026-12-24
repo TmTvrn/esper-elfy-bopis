@@ -1,5 +1,5 @@
 {
- "agent": 25,
+ "set": 25,
  "name": "Show desk",
  "limit": 1000,
  "from": {

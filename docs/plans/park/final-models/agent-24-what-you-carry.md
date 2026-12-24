@@ -1,6 +1,6 @@
-# Agent 24 · What you carry
+# Set 24 · What you carry
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-24-what-you-carry`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 185](https://github.com/TmTvrn/esper-elfy-bopis/issues/185). Any agent may.
 
 ![What you carry before](before/24-what-you-carry.jpg)
 

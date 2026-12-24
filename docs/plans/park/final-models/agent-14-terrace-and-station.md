@@ -1,6 +1,6 @@
-# Agent 14 · Terrace and station travellers
+# Set 14 · Terrace and station travellers
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-14-terrace-and-station`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 175](https://github.com/TmTvrn/esper-elfy-bopis/issues/175). Any agent may.
 
 ![Terrace and station travellers before](before/14-terrace-and-station.jpg)
 

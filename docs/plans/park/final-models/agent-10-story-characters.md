@@ -1,6 +1,6 @@
-# Agent 10 · Story characters
+# Set 10 · Story characters
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-10-story-characters`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 171](https://github.com/TmTvrn/esper-elfy-bopis/issues/171). Any agent may.
 
 ![Story characters before](before/10-story-characters.jpg)
 

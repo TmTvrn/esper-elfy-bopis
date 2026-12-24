@@ -1,6 +1,6 @@
-# Agent 1 · Guests and crew
+# Set 1 · Guests and crew
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-01-guests`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 162](https://github.com/TmTvrn/esper-elfy-bopis/issues/162). Any agent may.
 
 ![Guests and crew before](before/01-guests-and-crew.jpg)
 

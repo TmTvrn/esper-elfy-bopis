@@ -2,7 +2,7 @@
 
 Make one model look great, next to the one it replaces. There is no park here. A reviewer puts the finished model into the park later.
 
-**Agent: this page and your plan are all you read.** Do not read park code, do not start the park, do not test the scene.
+**Agent: read this page, the [shared brief](../docs/plans/park/final-models/README.md), and the plan and issue of the set you claimed. Nothing else.** Do not read park code, do not start the park, do not test the scene.
 
 ## Loop
 

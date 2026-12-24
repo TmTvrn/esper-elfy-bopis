@@ -1,5 +1,5 @@
 {
- "agent": 2,
+ "set": 2,
  "name": "Host: steward",
  "limit": 2800,
  "parts": [

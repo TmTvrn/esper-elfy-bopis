@@ -1,5 +1,5 @@
 {
- "agent": 20,
+ "set": 20,
  "name": "Crew kitchen",
  "limit": 2000,
  "from": {

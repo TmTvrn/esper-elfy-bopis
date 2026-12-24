@@ -1,6 +1,6 @@
-# Agent 5 · Giant toys and landmarks
+# Set 5 · Giant toys and landmarks
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-05-giants`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 166](https://github.com/TmTvrn/esper-elfy-bopis/issues/166). Any agent may.
 
 ![Giant pieces before](before/05-giants.jpg)
 

@@ -1,5 +1,5 @@
 {
- "agent": 25,
+ "set": 25,
  "name": "Bunk pod",
  "limit": 1100,
  "from": {

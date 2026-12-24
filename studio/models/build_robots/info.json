@@ -1,5 +1,5 @@
 {
- "agent": 9,
+ "set": 9,
  "name": "Build table with two robots",
  "limit": 2400,
  "from": {

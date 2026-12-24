@@ -1,6 +1,6 @@
-# Agent 4 · Night gallery figures
+# Set 4 · Night gallery figures
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-04-gallery`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 165](https://github.com/TmTvrn/esper-elfy-bopis/issues/165). Any agent may.
 
 ![Night gallery figures before](before/04-night-gallery.jpg)
 

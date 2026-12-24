@@ -1,6 +1,6 @@
-# Agent 26 · Stops and posts
+# Set 26 · Stops and posts
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-26-stops-and-posts`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 187](https://github.com/TmTvrn/esper-elfy-bopis/issues/187). Any agent may.
 
 ![Stops and posts before](before/26-stops-and-posts.jpg)
 

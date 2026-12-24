@@ -1,6 +1,6 @@
-# Agent 22 · Trees and rocks
+# Set 22 · Trees and rocks
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-22-trees-and-rocks`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 183](https://github.com/TmTvrn/esper-elfy-bopis/issues/183). Any agent may.
 
 ![Trees and rocks before](before/22-trees-and-rocks.jpg)
 

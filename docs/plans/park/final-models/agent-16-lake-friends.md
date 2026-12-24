@@ -1,6 +1,6 @@
-# Agent 16 · Lake friends
+# Set 16 · Lake friends
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-16-lake-friends`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 177](https://github.com/TmTvrn/esper-elfy-bopis/issues/177). Any agent may.
 
 ![Lake friends before](before/16-lake-friends.jpg)
 

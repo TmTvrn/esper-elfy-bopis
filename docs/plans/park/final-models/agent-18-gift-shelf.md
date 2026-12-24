@@ -1,6 +1,6 @@
-# Agent 18 · Gift shelf
+# Set 18 · Gift shelf
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-18-gift-shelf`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 179](https://github.com/TmTvrn/esper-elfy-bopis/issues/179). Any agent may.
 
 ![Gift shelf before](before/18-gift-shelf.jpg)
 

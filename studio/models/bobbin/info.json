@@ -1,5 +1,5 @@
 {
- "agent": 16,
+ "set": 16,
  "name": "Bobbin",
  "limit": 700,
  "room": 0.12,

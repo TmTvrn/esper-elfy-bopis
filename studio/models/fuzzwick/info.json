@@ -1,5 +1,5 @@
 {
- "agent": 8,
+ "set": 8,
  "name": "Fuzzwick",
  "limit": 3200,
  "from": {

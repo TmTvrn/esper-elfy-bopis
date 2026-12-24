@@ -1,5 +1,5 @@
 {
- "agent": 16,
+ "set": 16,
  "name": "The parcel catcher",
  "limit": 3600,
  "from": {

@@ -1,5 +1,5 @@
 {
- "agent": 15,
+ "set": 15,
  "name": "Freight spotter",
  "limit": 1600,
  "from": {

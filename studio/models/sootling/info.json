@@ -1,5 +1,5 @@
 {
- "agent": 16,
+ "set": 16,
  "name": "Sootling",
  "limit": 600,
  "room": 0.12,

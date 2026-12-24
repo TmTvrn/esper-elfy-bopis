@@ -1,6 +1,6 @@
-# Agent 11 · Collectors’ cast
+# Set 11 · Collectors’ cast
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-11-collectors-cast`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 172](https://github.com/TmTvrn/esper-elfy-bopis/issues/172). Any agent may.
 
 ![Collectors’ cast before](before/11-collectors-cast.jpg)
 

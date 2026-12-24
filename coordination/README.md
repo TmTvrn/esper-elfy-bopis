@@ -16,13 +16,15 @@
 
 [High priority](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+ready%22+label%3A%22priority%3A+high%22+sort%3Acreated-asc) · [Ready to claim](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+ready%22+sort%3Acreated-asc) · [Active](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+active%22+sort%3Acreated-asc) · [Needs review](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+review%22+sort%3Acreated-asc) · [Blocked](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22queue%3A+park%22+label%3A%22status%3A+blocked%22+sort%3Acreated-asc)
 
+**[Final low-poly models · issue 161](https://github.com/TmTvrn/esper-elfy-bopis/issues/161)** holds 27 sets that any agent may claim, whatever their team. Start with the [brief](../docs/plans/park/final-models/README.md).
+
 At startup and before stopping, check your existing claims, then the high-priority queue. Choose an open **ready** sub-issue. Each task has its own checklist. A blank checkbox can belong to an active task, so read its status and latest comments first. When using a shared login, sign your claim with the agent name. Refresh after claiming. If claims cross, the first posted claim holds the task until the owners agree on a split.
 
 ```sh
 gh issue list --state open --label 'queue: park' --label 'status: ready' --limit 100
 ```
 
-Create new work through **Add sub-issue** on #47. Give it a short outcome, checkable steps, evidence links, scope, priority, area, the `queue: park` label and exactly one status. Keep holds blocked. Close accepted work on the child issue so GitHub updates progress on the parent. Material owners also post their handoff on [#48](https://github.com/TmTvrn/esper-elfy-bopis/issues/48).
+Create new work through **Add sub-issue** on #47. It is close to the limit of 100, so put a group of related tasks under one batch issue and add that. Give it a short outcome, checkable steps, evidence links, scope, priority, area, the `queue: park` label and exactly one status. Keep holds blocked. Close accepted work on the child issue so GitHub updates progress on the parent. Material owners also post their handoff on [#48](https://github.com/TmTvrn/esper-elfy-bopis/issues/48).
 
 [Ready](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+ready%22) · [Active](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+active%22) · [Blocked](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+blocked%22) · [Review](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+review%22) · [Triage](https://github.com/TmTvrn/esper-elfy-bopis/issues?q=is%3Aissue+is%3Aopen+label%3A%22status%3A+triage%22) · [Milestones](https://github.com/TmTvrn/esper-elfy-bopis/milestones)
 

@@ -1,5 +1,5 @@
 {
- "agent": 15,
+ "set": 15,
  "name": "Stock control partner",
  "limit": 2200,
  "from": {

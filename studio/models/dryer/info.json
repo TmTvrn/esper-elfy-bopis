@@ -1,5 +1,5 @@
 {
- "agent": 25,
+ "set": 25,
  "name": "Dryer",
  "limit": 800,
  "from": {

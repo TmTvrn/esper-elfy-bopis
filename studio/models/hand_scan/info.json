@@ -1,5 +1,5 @@
 {
- "agent": 9,
+ "set": 9,
  "name": "Hand: scan",
  "limit": 1600,
  "room": 0.1,

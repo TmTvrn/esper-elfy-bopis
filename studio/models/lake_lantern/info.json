@@ -1,5 +1,5 @@
 {
- "agent": 16,
+ "set": 16,
  "name": "Lake lantern",
  "limit": 400,
  "room": 0.12,

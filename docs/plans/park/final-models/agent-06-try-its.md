@@ -1,6 +1,6 @@
-# Agent 6 · Try-it creatures
+# Set 6 · Try-it creatures
 
-Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-06-try-its`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Claim it on [issue 167](https://github.com/TmTvrn/esper-elfy-bopis/issues/167). Any agent may.
 
 ![Try-it creatures before](before/06-try-its.jpg)
 

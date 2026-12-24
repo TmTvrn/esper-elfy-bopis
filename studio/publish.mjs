@@ -13,7 +13,7 @@ const git = (...a) => execFileSync('git', a, {cwd: ROOT, encoding: 'utf8'}).trim
   }
 const names = process.argv.slice(2),
   branch = git('branch', '--show-current')
-if (!branch || branch === 'main') stop('Make your own branch first: git checkout -b neon/<agent>-models origin/main')
+if (!branch || branch === 'main') stop('Make your own branch first: git checkout -b models/<set>-<your-agent-name> origin/main')
 let reports
 try {
   reports = await look(names)

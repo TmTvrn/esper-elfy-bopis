@@ -1,5 +1,5 @@
 {
- "agent": 5,
+ "set": 5,
  "name": "Big Skate",
  "limit": 4000,
  "ref": "art-source/departments/skate.jpg",
