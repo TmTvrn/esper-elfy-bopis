@@ -118,3 +118,5 @@ Fewer models that are finished beat many that are not.
 ## For the reviewer
 
 `studio/tools/capture.mjs` freezes an old model out of the park from the `from` entry in `info.json`. Publishing changes nothing in the park. Take a model over by moving its functions into `park/src/`, where `'kit'` is `core/model-builder.mjs` and `'parts'` is `core/model-parts.mjs`, or by handing its GLB to the figure bake.
+
+Flat work, such as a label, a box or a marquee, is drawn in the [print shop](print-shop/README.md).

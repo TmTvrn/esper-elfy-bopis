@@ -2,6 +2,7 @@
 import {mix, sunlit, PI, sin, cos} from '../../core/prop-kit.mjs'
 import {gatherStillModel, BR, BR2, setLandMetal} from '../../motion/merged-models.mjs'
 import {TOP} from '../../core/place-model.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 const PLUM = '#2a0f3d',
   VIO = '#6c1f7d',
   WINE = '#7a1f3a',
@@ -9,11 +10,6 @@ const PLUM = '#2a0f3d',
   CREAM = '#fff0d0',
   WARM = '#ffd9a0',
   TEAL = '#5ff0e0'
-const cup = (x, r, y0) =>
-  Array.from({length: 13}, (_, i) => {
-    const a = PI + (PI * i) / 12
-    return [x + r * cos(a), y0 + r * 0.62 * sin(a)]
-  })
 
 function desk(b) {
   b.at(-28.8, TOP, 58.5, 0, () => {
@@ -74,49 +70,11 @@ function desk(b) {
 
 // three playbills in brass frames: the Lantern Opera, Mab's Moon, the Night of Masks
 function bills(b) {
-  for (const [x, k] of [[-22.95, 0], [-21.75, 1], [-20.55, 2]])
+  const sheets = [[-22.95, 'lantern-opera'], [-21.75, 'mabs-moon'], [-20.55, 'night-of-masks']]
+  hangPrints('props1', 'Grin playbills', sheets.map(([x, k]) => ({key: 'bill-' + k, w: 0.84, h: 1.22, on: facing([x, TOP + 2.05, 59.822], [0, -1])})), {plan: true})
+  for (const [x] of sheets)
     b.at(x, TOP + 2.05, 59.86, 0, () => {
       b.box(0.98, 1.36, 0.06, 0, 0, 0, {c: [BR2, BR], bevel: 0.02})
-      b.box(0.84, 1.22, 0.02, 0, 0, -0.04, {c: [['#1c3f8a', '#58b8d8'], ['#5a1a6a', '#ff7fa8'], ['#c8501e', '#ffd15a']][k]})
-      if (k === 0) {
-        for (let i = 0; i < 3; i++) {
-          const X = -0.24 + i * 0.24,
-            Y = 0.28 - 0.12 * (i % 2)
-          b.bar([[X, 0.58, -0.055], [X, Y + 0.14, -0.055]], 0.006, {c: CREAM, n: 3})
-          b.lathe([[0.03, -0.12], [0.09, -0.03], [0.09, 0.06], [0.03, 0.13]], X, Y, -0.06, {n: 7, c: ['#ff9a3c', CREAM], s: [1, 1, 0.3]})
-        }
-        b.slab(cup(0, 0.3, -0.12), 0.015, 0, 0, -0.06, {c: PLUM})
-        for (const s of [-1, 1]) b.ball(0.035, s * 0.1, -0.17, -0.075, {c: TEAL, detail: 0})
-      }
-      if (k === 1) {
-        b.cyl(0.26, 0.02, 0, 0.2, -0.055, {c: CREAM, n: 20, rx: PI / 2})
-        b.cyl(0.21, 0.02, 0.1, 0.26, -0.062, {c: '#a8408a', n: 20, rx: PI / 2})
-        b.lathe([[0.18, 0], [0.1, 0.18], [0.05, 0.3], [0.0, 0.31]], 0, -0.38, -0.06, {n: 9, c: [PLUM, '#7a4bd8'], s: [1, 1, 0.3]})
-        b.ball(0.075, 0, -0.03, -0.065, {c: '#ffd6e4', s: [1.1, 0.9, 0.4]})
-        for (const s of [-1, 1])
-          b.bar([[s * 0.04, 0.02, -0.07], [s * 0.13, 0.13, -0.07]], 0.01, {c: '#ffd6e4', n: 3})
-      }
-      if (k === 2)
-        for (const [X, Y, c, r] of [[-0.17, 0.24, CREAM, -0.2], [0.17, 0.0, PLUM, 0.2]]) {
-          b.slab([[-0.17, 0.12], [0, 0.17], [0.17, 0.12], [0.14, -0.1], [0, -0.22], [-0.14, -0.1]], 0.02, X, Y, -0.06, {c, rz: r})
-          for (const s of [-1, 1])
-            b.slab(
-              [[-0.05, 0], [0, 0.03], [0.05, 0], [0, -0.025]],
-              0.01,
-              X + s * 0.075,
-              Y + 0.02,
-              -0.076,
-              {c: c === PLUM ? '#ffd15a' : PLUM},
-            )
-          b.bar(
-            [[X - 0.07, Y - 0.1, -0.075], [X, Y - 0.13 + (c === PLUM ? 0.05 : 0), -0.08], [X + 0.07, Y - 0.1, -0.075]],
-            0.011,
-            {c: RED, n: 4},
-          )
-        }
-      // lines of lettering kept as plain bars, and a picture lamp
-      b.box(0.66, 0.1, 0.012, 0, -0.42, -0.055, {c: CREAM})
-      b.box(0.4, 0.045, 0.012, 0, -0.53, -0.055, {c: WARM})
       b.bar([[0, 0.68, 0], [0, 0.84, -0.16]], 0.018, {c: BR, n: 5})
       b.box(0.4, 0.05, 0.1, 0, 0.82, -0.19, {c: [BR2, BR], bevel: 0.015})
       b.box(0.34, 0.012, 0.07, 0, 0.79, -0.19, {c: CREAM, glow: true})

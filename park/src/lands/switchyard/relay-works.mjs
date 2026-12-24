@@ -5,6 +5,7 @@ import {thin} from '../../core/thin-mesh.mjs'
 import {randomAt} from '../../core/random.mjs'
 import {addScaled} from '../../core/points.mjs'
 import {canvasMat, star} from '../../props/posed-display-kit.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 
 const PI = Math.PI
 const F0 = ctx.D.levels['0'] + 0.08
@@ -251,7 +252,9 @@ export function buildRelayWorks() {
     }
   }
   // Miniature paint pot / spray can on shelf or workbench.
+  const boxes = []
   function paintPot(x, y, z, r, h, bodyCol, capCol) {
+    boxes.push({key: 'relay-paints', w: r * 1.3, h: h * 0.72, on: facing([x + r + 0.004, y + h * 0.4, z], [1, 0])})
     cylY(x, y + h * 0.42, z, r, h * 0.84, bodyCol, 8)
     cylY(x, y + h * 0.88, z, r * 0.78, h * 0.14, snow, 8)
     cylY(x, y + h * 0.98, z, r * 0.88, h * 0.14, capCol, 8)
@@ -1236,72 +1239,6 @@ export function buildRelayWorks() {
         for (let k = 0; k < 3; k++) star(a, ox + 156 + k * 26, oy + 85, 11, 6, 7, k, [c2, snow, c3][k])
       }
     })
-    // (0,720..1024,1024): 16 Tall Model-Kit Carton Wraps (128x152 each)
-    const labels = [
-      'ROVER KIT',
-      'STRIKER',
-      'ADD-ONS',
-      'TURBOBOT',
-      'BUDDY',
-      'ROBO',
-      'BUBBLE',
-      'GOLDEN',
-      'DUEL',
-      'PIXEL',
-      'MOONCHI',
-      'PALS',
-      'ORBIT',
-      'CHROME',
-      'PAINT',
-      'BOLT CREW',
-    ]
-    for (let i = 0; i < 16; i++) {
-      a.save()
-      a.translate((i % 8) * 128, 720 + 152 * Math.floor(i / 8))
-      const c = [pink, mint, red, azure, gold, lilac, rose, blue][i % 8],
-        b = [gold, blue, mint, rose][(i * 3) % 4]
-      fill(0, 0, 128, 152, c)
-      fill(6, 6, 116, 140, navy)
-      a.fillStyle = c
-      a.beginPath()
-      a.moveTo(6, 122)
-      a.lineTo(122, 30)
-      a.lineTo(122, 122)
-      a.fill()
-      fill(5, 8, 118, 26, ink)
-      a.fillStyle = snow
-      a.font = 'italic 900 17px sans-serif'
-      a.textAlign = 'center'
-      a.fillText(labels[i], 64, 26, 112)
-      if (i % 4 === 2) {
-        // Blister window showing colorful snap-fit plastic sprue runner frame!
-        fill(14, 40, 100, 76, ink)
-        fill(18, 44, 92, 68, '#1b295e')
-        a.strokeStyle = b
-        a.lineWidth = 4
-        a.strokeRect(26, 52, 76, 52)
-        fill(26, 76, 76, 4, b)
-        fill(62, 52, 4, 52, b)
-        for (const dx of [44, 84]) for (const dy of [64, 90]) star(a, dx, dy, 11, 7, 6, i, c)
-      } else {
-        for (const j of [-1, 1]) {
-          fill(54 + 28 * j, 92, 20, 24, ink)
-          fill(50 + 32 * j, 110, 28, 10, b)
-          fill(56 + 38 * j, 62 + (j < 0 ? (i % 3) * 8 : 0), 14, 28, b)
-        }
-        fill(34, 64, 60, 34, ink)
-        fill(40, 68, 48, 26, c)
-        star(a, 64, 81, 15, 8, 6, 0.78, b)
-        fill(60, 36, 8, 16, b)
-        fill(28, 44, 72, 28, b)
-        fill(34, 48, 60, 20, ink)
-        if (i % 3 === 0) star(a, 64, 58, 11, 7, 6, 0, mint)
-        else for (const j of [-1, 1]) fill(58 + 16 * j, 52, 12, 12, i % 2 ? ice : lemon)
-      }
-      fill(8, 124, 112, 20, ink)
-      for (let j = 0; j < 3; j++) star(a, 28 + 36 * j, 134, 9, 5, 7, i + j, [gold, c, snow][j])
-      a.restore()
-    }
   })
   paper.transparent = false
   const print = [],
@@ -1349,10 +1286,11 @@ export function buildRelayWorks() {
   label(-14, 1.425, 71.971, 3.435, 0.772, 2, 162, 1020, 252)
   // Front pitches on G1/I (atlas + feature kits), twin paint assortments & 30 boxed walker kits on G1/W.
   // Keep cast tabs clear!
+  const KITS = ['rover-kit', 'titan', 'striker', 'buddy', 'addons', 'cyclops', 'dozer', 'skykite'].map(k => 'relay-' + k)
   for (let i = 4; i < 11; i++) {
     // the west end stays open for the model paints
     const x = -13.52 + i * 0.4
-    label(x, 0.71, 75.551, 0.344, 0.44, 128 * (i % 8) + 2, 722 + 152 * Math.floor(i / 8), 124, 148)
+    boxes.push({key: KITS[(i + 3) % 8], w: 0.344, h: 0.44, on: facing([x, 0.76, 75.551], [0, -1])})
     if (i % 3 === 1)
       path(
         [[x - 0.077, 0.927, 75.628], [x - 0.06, 0.982, 75.628], [x + 0.06, 0.982, 75.628], [x + 0.077, 0.927, 75.628]],
@@ -1364,8 +1302,9 @@ export function buildRelayWorks() {
   for (let i = 0; i < 15; i++)
     for (let j = 0; j < 2; j++) {
       const k = (Math.floor(i / 2) + j * 5) % 16
-      label(-12.8 + i * 0.4, 0.68 + 0.6 * j, 81.05, 0.328, 0.474, 128 * (k % 8) + 2, 722 + 152 * Math.floor(k / 8), 124, 148)
+      boxes.push({key: KITS[k % 8], w: 0.35, h: 0.474, on: facing([-12.8 + i * 0.4, j ? 1.33 : 0.7, 81.05], [0, -1])})
     }
+  hangPrints(group, 'Relay Works', boxes)
   // Four merged draw calls total (+2 delta): opaque enamel, shared 1024px print sheet, additive glow & soft floor AO.
   const mkGeo = (P, R, I) => {
     const g = new T.BufferGeometry()

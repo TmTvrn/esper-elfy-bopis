@@ -5,6 +5,7 @@ import {V, cos, sin} from '../../core/scene-context.mjs'
 import charmInset from '../../../assets/logos/prevn37-charmstorm-inset.jpg?inline'
 import {PI} from '../../core/math.mjs'
 import {displayGroup, frame, ped, riser, FY, SOUTH, SILVER, STEEL, GOLD, GOLD2, tex} from '../../props/product-display.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 
 export function buildCharmRow() {
   const f = frame(29.25, FY, 31.3, SOUTH)
@@ -1146,6 +1147,8 @@ export function buildCharmRow() {
       }
     }
   }
+  // Their box stands between them.
+  hangPrints(displayGroup(), 'Vesperine dolls', [{key: 'doll-box', w: 0.33, h: 0.55, deep: 0.16, on: facing([29.88, FY + 2.14, 29.24], [-0.35, -0.94])}])
   // Two distinct, adorable sparkling alien fashion dolls on stepped gold turntable stands
   for (let i = 0; i < 2; i++) {
     const opal = i === 1,

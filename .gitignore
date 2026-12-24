@@ -27,6 +27,7 @@ venv/
 
 # Packages and builds
 park/node_modules/
+studio/print-shop/node_modules/
 archive/*/node_modules/
 archive/*/dist/
 

@@ -28,6 +28,7 @@ import {
 } from './sectors-and-lanes.mjs'
 import {ctx, cos, sin} from '../../core/scene-context.mjs'
 import {plant} from '../../core/planting.mjs'
+import {hangPrints} from '../../merchandise/studio-prints.mjs'
 
 // ---- Niches: break rooms with a water station, and wardrobe / prop carts parked in recesses ----------------------
 let nicheN = 0
@@ -128,10 +129,20 @@ export function niche(q) {
     fr.k('dome', -0.75, 1.55, -Dp + 0.2, 0.2, 0.18, 0.2, '#ffc83a')
     fr.b(-0.6, 0.95, -Dp + 0.16, 0.2, 0.25, 0.1, '#ad73db')
     // vending cabinet with a lit window
+    const snacks = []
     fr.b(W / 2 - 0.55, 0.95, -Dp + 0.45, 0.75, 1.9, 0.6, mix(S.c, INK, 0.35))
     fr.b(W / 2 - 0.55, 1.25, -Dp + 0.76, 0.5, 1.0, 0.02, '#ffe9b0', true)
     for (let i = 0; i < 4; i++)
-      fr.b(W / 2 - 0.7 + 0.12 * (i % 2), 0.95 + 0.28 * Math.floor(i / 2) * 1, -Dp + 0.77, 0.09, 0.18, 0.01, JEWEL[(i + k) % 7])
+      snacks.push({
+        key: 'snack-' + ['krunkle', 'moonpuff', 'brinetwig', 'fizzwell'][(i + k) % 4],
+        w: 0.2,
+        h: 0.32,
+        on: (a, b, o) => {
+          const [X, Z] = fr.loc(W / 2 - 0.66 + 0.22 * (i % 2) + a, -Dp + 0.776 + o)
+          return [X, ctx.D.levels.B + 1.02 + 0.4 * Math.floor(i / 2) + b, Z]
+        },
+      })
+    hangPrints('shellB', 'Off Shift', snacks, {lit: true})
     // the story: a mascot head left on the bench beside a half-eaten lunch
     const hx = (k % 2 ? 1 : -1) * (W / 2 - 1.5)
     fr.ball(hx, 0.95, -Dp + 0.55, 0.3, '#7ad6c4')

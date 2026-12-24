@@ -8,6 +8,7 @@ import {every} from '../core/clock.mjs'
 import {mix, PI, tau, sin, cos} from '../core/prop-kit.mjs'
 import {drawText, drawDisc} from '../core/canvas.mjs'
 import {addMovingModel} from '../core/place-model.mjs'
+import {facing, hangPrints} from '../merchandise/studio-prints.mjs'
 const E_ = PI / 2,
   W_ = -PI / 2,
   INK = '#1c1826',
@@ -193,6 +194,7 @@ const NAMES = [
 ]
 
 export function buildGamesRoom({level = '1', y = 0}) {
+  const snacks = []
   const HX = -60.6,
     HZ = 39.25
   fit(
@@ -270,7 +272,15 @@ export function buildGamesRoom({level = '1', y = 0}) {
               b.cyl(0.09, 0.045, u, h + 0.285, 0, {c: WOOD2, n: 10})
             } else {
               b.chamfer(0.2, 0.28, 0.13, u, h + 0.17, 0, {c: [mix(c, INK, 0.25), c], r: 0.03, top: [1, 0.5]})
-              b.box(0.13, 0.08, 0.012, u, h + 0.17, -0.062, {c: CREAM})
+              for (const s of [-1, 1]) {
+                const n = [s * sin(E_), -s * cos(E_)]
+                snacks.push({
+                  key: 'snack-' + ['krunkle', 'brinetwig', 'moonpuff', 'fizzwell'][k % 4],
+                  w: 0.16,
+                  h: 0.25,
+                  on: facing([-65 + u * cos(E_) + 0.068 * n[0], y + h + 0.17, 39.95 + u * sin(E_) + 0.068 * n[1]], n),
+                })
+              }
             }
           }
         }
@@ -500,6 +510,7 @@ export function buildGamesRoom({level = '1', y = 0}) {
   m.frustumCulled = false
   for (let i = 0; i < 19; i++) m.setColorAt(i, q.set(i ? SET[i % 8] : '#ff4f7a'))
   ctx.group('walls' + level).add(m)
+  hangPrints('walls' + level, 'Off Shift', snacks, {plan: m.userData.plan})
   // the two strikers slide over to where the puck arrives, so it turns on them and never runs through
   const puckX = t => 0.74 * tri(t + 0.7, 1.15),
     puckZ = t => 0.42 * tri(t + 0.3, 0.83)

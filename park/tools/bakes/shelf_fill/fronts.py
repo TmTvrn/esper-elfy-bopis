@@ -167,7 +167,14 @@ def lines_for(name,wide):
     if len(words)<2 or (wide and len(name)<16):return [name]
     best=min(range(1,len(words)),key=lambda i:max(len(' '.join(words[:i])),len(' '.join(words[i:]))))
     return [' '.join(words[:best]),' '.join(words[best:])]
+def studio(k):
+    """The print-shop front of this line, if it has one (studio/print-shop, node print.mjs build)."""
+    path=os.path.join(os.path.dirname(__file__),'prints',k+'.webp')
+    if not os.path.exists(path):return None
+    im=Image.open(path).convert('RGB').resize((CELL,CELL),Image.LANCZOS)
+    return (im,*palette_from(im),True)
 def front(k,p,shape):
+    if done:=studio(k):return done
     base,by=(EDITION[k][0],EDITION[k][2]) if k in EDITION else (k,0)
     seed=zlib.crc32(k.encode());rng=random.Random(seed);rng.key=k
     grins=sorted(q for q in PROD if q.startswith('grins-'));rng.gv=grins.index(k)%6 if k in grins else seed%6

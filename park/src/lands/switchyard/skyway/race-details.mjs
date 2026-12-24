@@ -5,6 +5,7 @@ import {place, C} from './track.mjs'
 import {arrows, deckChevrons, RACERS, puff, angel} from './racers.mjs'
 import {PI, v3, UP, X0, LD, YB, R, Z0, norm} from '../../../motion/skyway-circuit.mjs'
 import * as T from 'three'
+import {facing, hangPrints} from '../../../merchandise/studio-prints.mjs'
 
 export const CEIL = 4.42
 
@@ -211,19 +212,20 @@ export function raceDetails(F, S, at, paint) {
   // West rail carries a second run plus colorful lit upper starter-pack shelf. Vary height and leave one open peg.
   box(30.44, 1.05, 47.78, 0.28, 0.044, 2.56, '#622973')
   box(30.296, 1.05, 47.78, 0.016, 0.022, 2.52, C.amber, 0, 0, 0, true)
+  const packs = []
   for (let j = 0; j < 6; j++) {
     const z = 46.715 + 0.425 * j,
       h = 0.71 + 0.035 * (j % 3)
     box(30.511, 0.606, z, 0.052, 0.745, 0.424, '#442350')
     rod([30.518, h + 0.202, z], [30.312, h + 0.202, z], 0.01, C.silver)
     if (j !== 4) blister(30.418, h, z, true, j)
-    // Upper west market shelf: colorful boxed miniature starter sets with visible faceted cars & glowing price tabs
-    const boxCol = ['#ff6a18', '#1d59f0', '#e62e8a', '#30b898', '#ff9b1c', '#7a3be6'][j]
-    box(30.44, 1.22, z, 0.21, 0.28, 0.34, boxCol)
-    box(30.33, 1.21, z, 0.018, 0.18, 0.26, C.ink)
-    orb(30.365, 1.19, z, 0.032, 0.042, 0.088, ['#ffd028', '#28ecff', '#ff5aa0', '#ff8424', '#c8f232', '#ff6028'][j], C.cream, 6)
+    // Upper west shelf: the four racers in their boxes, a starter set at each end.
+    const key = ['starter', 'wedge', 'bubble-bug', 'rocket-sled', 'cab-over', 'starter'][j],
+      [w, tall] = key === 'starter' ? [0.216, 0.27] : [0.36, 0.252]
+    packs.push({key: 'skyway-' + key, w, h: tall, deep: 0.2, on: facing([30.33, 1.073 + tall / 2, z], [-1, 0])})
     box(30.296, 1.045, z, 0.02, 0.034, 0.11, C.cream, 0, 0, 0, true)
   }
+  hangPrints('skyway0', 'Skyway racers', packs)
   // Splayed crawler wheels, twin-stick handset and coil-over springs in a cutaway box.
   plate(ix, 1.102, 46.403, 0.802, 0.423, 0.069, '#151423')
   plate(ix, 1.478, 46.274, 0.783, 0.213, 0.107, '#181021', 0.061)

@@ -5,6 +5,7 @@ import {PI, rig, STEEL, INK, GUN} from './toy-display-kit.mjs'
 import {canyonAwning} from './painted-surfaces.mjs'
 import {nightCoat, starfield} from './signal-bridge.mjs'
 import {turboPuff} from './turbo-puff.mjs'
+import {hangPrints} from '../../merchandise/studio-prints.mjs'
 
 // ===== R2 · the launch pits ===========================================================================================================
 // Static painted light: the scenery, the floor, and the little stamped parts on the buggy share one draw.
@@ -753,9 +754,11 @@ function pitStation(face0, xy0) {
   }
 
   // ---- Tiny readable shelf story 5: Six crisp miniature retail toy cartons on Tier 2 & workbench north ----
-  const toyCarton = (x, y, z, w, h, d, body, band, win, yaw) => {
+  const printed = []
+  const toyCarton = (x, y, z, w, h, d, body, band, win, yaw, key) => {
     const c = prig(x, y, z, yaw, 1),
       {K: CK} = c
+    if (key) return printed.push({key, w, h, deep: d, on: (a, b, o) => c.W(a, h / 2 + b, -d / 2 - o)})
     CK('box', 0, h / 2, 0, w, h, d, body)
     CK('box', 0, h * 0.82, -d / 2 - 0.003, w * 0.92, h * 0.22, 0.008, band) // crisp brand header banner
     CK('box', 0, h * 0.38, -d / 2 - 0.003, w * 0.78, h * 0.48, 0.008, win, true) // window-box display pane
@@ -768,8 +771,10 @@ function pitStation(face0, xy0) {
   toyCarton(31.76, 1.682, 77.82, 0.16, 0.18, 0.11, '#171720', '#2349e8', '#b8ff2a', -0.52) // Radbug mini carton
   toyCarton(31.77, 1.862, 77.82, 0.13, 0.15, 0.09, '#1d2f5e', '#8ee32e', '#ff9a2a', -0.42) // Stacked Pop Ops mini carton
   // Merchandising cluster B on Tier 2 north & workbench north-east: Hover-Pad Refill & Pit-Crew 2-Pack cartons!
-  toyCarton(31.76, 1.682, 78.64, 0.14, 0.17, 0.1, '#1a7488', '#ff3fa4', '#7cf6ff', -0.58) // Hover-Pad Refill carton
-  toyCarton(31.76, 1.682, 78.88, 0.14, 0.19, 0.1, '#3b1f54', '#ffad3e', '#79ec90', -0.5) // Pit-Crew 2-Pack carton
+  toyCarton(31.76, 1.682, 78.64, 0.14, 0.171, 0.1, '', '', '', -0.58, 'canyon-hover-pads') // Hover-Pad Refill carton
+  toyCarton(31.76, 1.682, 78.88, 0.14, 0.19, 0.1, '', '', '', -0.5, 'canyon-pit-crew') // Pit-Crew 2-Pack carton
+  toyCarton(31.8, 1.682, 77.12, 0.15, 0.188, 0.1, '', '', '', -0.6, 'canyon-gears-beeps') // Gears & Beeps, beside the pair themselves
+  hangPrints('vehicles0', 'Canyon Pit', printed)
   toyCarton(31.56, 1.352, 79.34, 0.18, 0.21, 0.13, '#c4151c', '#ff8a1c', '#ffe9b8', -0.35) // Bonus workbench Turbo Puff gift box
 
   // A little three-eyed pit attendant, peeking over the near edge (now holding a tiny silver pit wrench!).

@@ -8,6 +8,7 @@ import {pool, fall} from '../../render/water.mjs'
 import {starOutline} from '../../core/outlines.mjs'
 import {randomAt2} from '../../core/random.mjs'
 import {LANDS} from '../../core/lands.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 const TE = '#157a80',
   TE1 = '#0d4a54',
   TE3 = '#4db3b0',
@@ -149,24 +150,19 @@ define('north_pincart', b => {
   for (const s of [-1, 1])
     b.at(0, 1.52, s * 0.17, s > 0 ? PI : 0, () => {
       b.chamfer(1.5, 0.92, 0.05, 0, 0, 0, {c: ['#2b1a48', '#3f2a66'], r: 0.02, rx: 0.12})
-      for (let j = 0; j < 4; j++)
-        for (let i = 0; i < 7; i++) {
-          const x = -0.6 + i * 0.2,
-            y = 0.32 - j * 0.21,
-            z = -0.05 - -y * 0.12 - 0.01,
-            c = ['#ff7a9a', '#ffd24a', TE3, '#b49ae0', CORAL, '#8ee05a', CREAM][(i * 3 + j * 2) % 7],
-            k = (i + j * 3) % 4
-          if (k === 0) b.slab(starOutline(0.06), 0.02, x, y, z, {c})
-          else if (k === 1) b.cyl(0.052, 0.02, x, y, z, {c, n: 10, rx: PI / 2})
-          else if (k === 2) {
-            b.ball(0.05, x, y, z, {c, detail: 0, s: [1, 1.2, 0.4]})
-          } else b.chamfer(0.09, 0.09, 0.02, x, y, z, {c, rz: PI / 4, r: 0.01})
-        }
     })
   b.box(0.34, 0.02, 0.24, -0.5, 1.01, -0.3, {c: CREAM})
   b.ball(0.12, 0.6, 1.08, -0.28, {c: ['#7a5fae', '#c9a8ff'], detail: 1, s: [1, 0.8, 1]})
   for (const x of [-0.5, 0.5]) b.ball(0.05, x, 2.0, -0.1, {c: WARM, glow: true, detail: 1})
 })
+// Parcels on the prize wagon: x, y, z, width, height, depth, color, turn.
+const PARCELS = [
+  [-0.45, 0.72, -0.12, 0.5, 0.36, 0.42, '#2f8f94', 0.1],
+  [0.12, 0.72, 0.1, 0.48, 0.5, 0.46, '#7a5fae', -0.12],
+  [0.52, 0.72, -0.18, 0.34, 0.28, 0.36, '#ffd24a', 0.2],
+  [-0.42, 1.08, -0.05, 0.38, 0.26, 0.36, CORAL, -0.2],
+  [0.12, 1.22, 0.06, 0.36, 0.22, 0.34, CREAM, 0.3],
+]
 define('north_lootwagon', b => {
   const [GO, GO2] = LANDS.star.metal
   lean(b) // what a good day looks like, packed high
@@ -175,14 +171,7 @@ define('north_lootwagon', b => {
   for (const x of [-0.5, 0.5]) for (const z of [-0.42, 0.42]) wheel(b, x, 0.27, z, 0.27)
   b.bar([[-0.75, 0.45, 0], [-1.15, 0.5, 0], [-1.42, 0.92, 0]], 0.03, {c: GO, n: 6})
   b.bar([[-1.42, 0.92, -0.16], [-1.42, 0.92, 0.16]], 0.035, {c: PLUM, n: 6})
-  const P = [
-    [-0.45, 0.72, -0.12, 0.5, 0.36, 0.42, '#2f8f94', 0.1],
-    [0.12, 0.72, 0.1, 0.48, 0.5, 0.46, '#7a5fae', -0.12],
-    [0.52, 0.72, -0.18, 0.34, 0.28, 0.36, '#ffd24a', 0.2],
-    [-0.42, 1.08, -0.05, 0.38, 0.26, 0.36, CORAL, -0.2],
-    [0.12, 1.22, 0.06, 0.36, 0.22, 0.34, CREAM, 0.3],
-  ]
-  for (const [x, y, z, w, h, d, c, r] of P)
+  for (const [x, y, z, w, h, d, c, r] of PARCELS)
     b.at(x, y, z, r, () => {
       b.chamfer(w, h, d, 0, h / 2, 0, {c: [mix(c, '#2a1838', 0.3), c], r: 0.02})
       b.box(w + 0.01, h + 0.005, d * 0.16, 0, h / 2, 0, {c: GO})
@@ -767,7 +756,29 @@ export function buildCanyonCorners() {
   place('north_moonspot', '0', 21.3, 0.08, 15.3, -PI * 0.75)
   place('north_snapper', '0', 19.35, 0.08, 17.25, PI * 0.25)
   place('north_pincart', '0', 31, 0.08, 23.05, 0)
+  hangPrints(
+    'props0',
+    'Pinheads',
+    [-1, 1].map(s => ({key: 'pin-sheet', w: 1.44, h: 0.883, on: facing([31, 1.6, 23.05 + s * 0.203], [0, s], 0.12)})),
+    {plan: true},
+  )
   place('north_lootwagon', '0', 37.0, 0.08, 14.15, PI)
+  hangPrints(
+    'props0',
+    'Prize wrap',
+    PARCELS.flatMap(([x, y, , w, h, d, , r], i) =>
+      [-1, 1].map(s => {
+        const z = PARCELS[i][2]
+        return {
+          key: 'prize-wrap',
+          w: w - 0.03,
+          h: h - 0.03,
+          on: facing([37 - x + s * (d / 2 + 0.003) * sin(r), 0.08 + y + h / 2, 14.15 - z - s * (d / 2 + 0.003) * cos(r)], [s * sin(r), -s * cos(r)]),
+        }
+      }),
+    ),
+    {plan: true},
+  )
   hero('Canyon · ledge nest', 'shell0', nest)
   hero('Skiff Works · painted rack back', 'shell0', skiffback)
   hero('Canyon · pit wall', 'shell0', pit)

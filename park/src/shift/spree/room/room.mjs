@@ -6,6 +6,7 @@ import {CSS} from './screen-style.mjs'
 import {createSurface, pane, button, make, nothing, icon, addCss, createFocus, voice} from '../../wrist/kit.mjs'
 import {buildGift} from '../../guests/gift-models.mjs'
 import {moveThing, unpackGifts} from '../record.mjs'
+import {facing, hangPrints} from '../../../merchandise/studio-prints.mjs'
 
 // The two middle shelves fill first, then the others, scattered the way things get put down.
 const ORDER = [[1, 2], [0, 3]].flatMap(rows =>
@@ -38,6 +39,8 @@ export function openRoom(kit, {save, back}) {
       const t = {item, turn: untidy(item.slot, 3) * 0.42, spin: 0, lift: 0}
       if (item.kind === 'gift') {
         t.object = buildGift(item.key)
+        // it came in a box, and the box stands behind it
+        hangPrints(t.object, item.key, [{key: 'gift_' + item.key, w: 0.176, h: 0.22, deep: 0.03, on: facing([-0.05, 0.11, 0.085], [0, -1])}])
         t.height = 0.2
         scene.add(t.object)
       } else {

@@ -4,6 +4,7 @@ import windwonder from '../../../assets/brands/windwonder.webp?inline'
 import falls from '../../../assets/brands/marble-falls.webp?inline'
 import {V, cos, sin} from '../../core/scene-context.mjs'
 import {requestRedraw} from '../../core/redraw.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 
 export function buildClockCounters(kit) {
   const {
@@ -365,6 +366,8 @@ export function buildClockCounters(kit) {
     if (h === 1.005 || h === 0.141) brassLip.rail(-35.113, h, 47.41, 0.546, 0.054, 8.706)
     else block(-35.113, h, 47.41, 0.546, 0.054, 8.706, wine)
   }
+  const packs = [],
+    TICKWORKS = ['windup-tick-top', 'windup-cog-strider', 'windup-gear-bloom', 'windup-snail', 'windup-hopper', 'automata-surveyor', 'automata-pagoda', 'automata-observatory', 'windup-capsule-bots', 'windup-tick-top']
   for (let j = 0; j < 8; j++) {
     const z = 43.646 + j * 1.074
     block(-34.887, 0.521, z, 0.031, 0.693, 1.014, '#251632')
@@ -395,6 +398,7 @@ export function buildClockCounters(kit) {
         lathe([-34.818, 0.173, zz], [[0, 0.071], [0.052, 0.078, gold], [r, 0.078, c], [r + 0.045, 0.072, hot], [r + 0.075, 0.052, TIM2]], 7)
         for (let k = 0; k < 4; k++) jewel([-34.765, 0.245 + 0.095 * k, zz + (k % 2 ? 1 : -1) * 0.018], 0.052, k === 2 ? ivory : c)
         rod([-34.736, 0.23, zz - 0.042], [-34.736, r + 0.145, zz - 0.042], 0.007, ivory)
+        packs.push({key: 'clock-marble-jars', w: 0.115, h: 0.144, on: facing([-34.69, Y(0.345), zz], [1, 0])})
       }
     } else if (j === 2) {
       // Cubby 2 (below left MARBLE FALLS): stacked miniature curved crimson-and-brass starter track bridges
@@ -429,18 +433,11 @@ export function buildClockCounters(kit) {
         brassKey((u, v, d = 0) => [-34.77 + d, 0.42 + v, zz + 0.06 + u], 0.026, 0.2)
       }
     } else if (j === 5) {
-      // Cubby 5: stacked brass-cornered collector cases & rolled cream/teal clockwork blueprint scrolls
-      for (const s of [-1, 1]) {
-        const cz = z + 0.22 * s
-        for (let k = 0; k < 2; k++) {
-          const h0 = 0.24 + 0.19 * k
-          block(-34.81, h0, cz, 0.12, 0.15, 0.36, k === 0 ? '#6a2a4c' : '#1a6a68')
-          block(-34.748, h0 + 0.055, cz, 0.014, 0.024, 0.36, hot)
-          jewel([-34.742, h0, cz], 0.024, gold)
-        }
-      }
-      for (let k = 0; k < 3; k++)
-        rod([-34.82, 0.56 + 0.045 * k, z - 0.35], [-34.77, 0.56 + 0.045 * k, z + 0.35], 0.022, k === 1 ? TEAL : ivory)
+      // Cubby 5: the whole Tickworks line in its boxes, two shelves of five
+      block(-34.81, 0.4, z, 0.13, 0.016, 0.9, hot)
+      TICKWORKS.forEach((k, i) =>
+        packs.push({key: k, w: 0.166, h: 0.2075, deep: 0.1, on: facing([-34.755, Y(0.279 + 0.233 * Math.floor(i / 5)), z + 0.178 * ((i % 5) - 2)], [1, 0])}),
+      )
     } else if (j === 6) {
       // Cubby 6: miniature brass balance scale flanked by coiled mainsprings & marble specimen tubes
       rod([-34.8, 0.173, z], [-34.8, 0.58, z], 0.016, gold)
@@ -523,5 +520,6 @@ export function buildClockCounters(kit) {
     }
     jewel(crest(0, 0.05, 0.045), 0.055, ivory)
   }
+  hangPrints('clock1', 'Tickworks', packs)
   // Pocket gardens at the ends of the run and the foot of the seed clock.
 }

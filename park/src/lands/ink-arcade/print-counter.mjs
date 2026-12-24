@@ -7,6 +7,7 @@ import ppLogo from '../../../assets/logos/paintpuddle-logo.png?inline'
 import {PI, tau} from '../../core/math.mjs'
 import {frame, canvasMat, decal} from '../../props/shop-frame.mjs'
 import {PP, ppWall, paintpuddle, scribblepop} from './stencil-kits.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 const L0 = ctx.D.levels['0'] + 0.08
 
 // arc radius, sweep (radians either side of its spoke), half width
@@ -309,10 +310,11 @@ export function buildPrintCounter() {
     gem(px + 0.026, 0.855, pz, 0.01, 0.014, 0.014, '#dffaf8', true) // clear snap clip nub
   }
   // ---- Cluster of 3 colorful glass ink bottles (west rear counter corner, clear of wedge & Doodlevolt) ----
-  for (const [bx, bz, ic, ih, h] of [
-    [-1.53, 0.72, berry, '#ff8ab8', 0.115],
-    [-1.41, 0.76, '#f7b818', '#fff38a', 0.132],
-    [-1.31, 0.69, aqua, '#a2fff7', 0.105],
+  const labels = []
+  for (const [bx, bz, ic, ih, h, name] of [
+    [-1.53, 0.72, '#ff3d2e', '#ff8ab8', 0.115, 'ink-magma'],
+    [-1.41, 0.76, '#5a2cff', '#b9a4ff', 0.132, 'ink-squid'],
+    [-1.31, 0.69, '#10c98a', '#a2fff7', 0.105, 'ink-moss'],
   ]) {
     box(bx, 0.82 + h / 2, bz, 0.078, h, 0.078, ic, true)
     box(bx, 0.82 + h * 0.82, bz, 0.082, h * 0.36, 0.082, '#5e4976') // shaded glass shoulder
@@ -324,6 +326,7 @@ export function buildPrintCounter() {
       ih,
       '#ffffff',
     )
+    labels.push({key: name, w: 0.07, h: 0.07, on: facing([X + bx, L0 + 0.82 + h * 0.45, Z + bz - 0.0425], [0, -1])})
     jar(bx, 0.82 + h + 0.022, bz, 0.026, 0.036, gold, true) // fluted brass screw cap
     jar(bx, 0.82 + h + 0.043, bz, 0.028, 0.009, lemon, true)
   }
@@ -763,6 +766,9 @@ export function buildPrintCounter() {
   jar(tx, 0.946, 0.218, 0.168, 0.22, '#c81349')
   for (const y of [0.846, 1.05]) jar(tx, y, 0.218, 0.178, 0.024, gold, true)
   jar(tx, 1.065, 0.218, 0.157, 0.01, wine)
+  labels.push({key: 'ink-splat-tin', w: 0.2, h: 0.2, on: facing([X + tx, L0 + 0.944, Z + 0.036], [0, -1]), round: true})
+  labels.push({key: 'ink-mini-drops', w: 0.2, h: 0.25, deep: 0.08, on: facing([X - 1.0, L0 + 0.945, Z + 0.3], [-0.25, -1])})
+  hangPrints(grp, 'Wet Ink', labels)
   // Properly sculpted propped-open circular red ink tin lid with gold beveled rim & brass hinge
   const lx = 1.592,
     ly = 1.08,

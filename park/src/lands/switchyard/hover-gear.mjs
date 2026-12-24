@@ -6,6 +6,7 @@ import {skiffDeck} from './painted-surfaces.mjs'
 import cloudRacersMark from '../../../assets/brands/cloud-racers.webp?inline'
 import {requestRedraw} from '../../core/redraw.mjs'
 import {thin} from '../../core/thin-mesh.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 
 const logoArcForge = (g, w, h) => {
   g.fillStyle = '#16161c'
@@ -1046,6 +1047,8 @@ export function hoverGear(g) {
     bar(P(0.19, 0, 0), P(0.23, 0, 0), 0.044, c2, 0.04, 8)
     for (const s of sides) quad(P(-0.12, 0, s * 0.07), P(0.06, 0, s * 0.16), P(0.12, 0, s * 0.14), P(0.02, 0, s * 0.06), c2, cream, c1, c1)
   }
+  const DECKS = ['tiger', 'orbit', 'slug'],
+    decks = []
   for (const s of sides) {
     const west = s < 0,
       x = west ? 27.166 : 39.388,
@@ -1111,6 +1114,7 @@ export function hoverGear(g) {
         const [a, b, c] = wall(-1.42 + j * 0.55, 2.3, 0.28)
         bar([a, 2.18, c], [a, 2.28, c], 0.032, CHINE, 0.026, 6)
         helmet(rig(a, b, c, 1.18, 0.44).W, hCols[j], hVis[j])
+        decks.push({key: 'hover-tag', w: 0.12, h: 0.2, on: (a, b, o) => wall(-1.42 + j * 0.55 + a, 1.98 + b, 0.5 + o)})
       }
       // Spare twin-thruster booster pods & wing kit nestled between upper-shelf miniature race skiffs.
       for (let j = 0; j < 3; j++) {
@@ -1121,10 +1125,8 @@ export function hoverGear(g) {
       bar(wall(0.96, 1.38, 0.48), wall(1.74, 1.38, 0.48), 0.026, CHINE, 0.026, 5)
       for (let j = 0; j < 4; j++) {
         const p = (u, h, d) => wall(1.413 + 0.06 * j + 0.314 * u - 0.201 * j * h, 1.078 + h * (1.062 + 0.13 * j), 0.23 + j * 0.119 + d)
-        const a = coats[j + 1]
-        quad(p(-0.29, 0, 0), p(0.25, 0, 0), p(0.29, 0.79, 0), p(-0.347, 0.9, 0), a, material, a, a)
-        face([p(-0.347, 0.9, 0), p(-0.194, 1.05, 0), p(0.29, 0.79, 0)], a, cream, a)
-        starlet((u, v, h) => p(0.245 * u, 0.69 + v * 0.104, 0.018 + h * 0.043), 4, lemon)
+        const deck = DECKS[j % 3]
+        decks.push({key: 'hover-deck-' + deck, w: 0.27, h: 1.08, deep: 0.03, on: (a, b, o) => p(a / 0.314, (b + 0.54) / (1.062 + 0.13 * j), o)})
       }
       // Glowing coral-pink alien crystal/succulent bloom on the sunlit front-left sandstone ledge.
       {
@@ -1220,17 +1222,8 @@ export function hoverGear(g) {
       goggles(rig(39.12, 2.39, 62.94, -1.45, 1.12).W, gold, orange)
       // Near-right vertical kickboard display tucked cleanly beside the lower shelves.
       for (let j = 0; j < 3; j++) {
-        const pz = 60.56 + j * 0.26
-        quad(
-          [39.26, 1.12, pz - 0.09],
-          [39.26, 1.12, pz + 0.09],
-          [39.18, 1.88, pz + 0.08],
-          [39.18, 1.88, pz - 0.08],
-          [mint, lemon, violet][j],
-          material,
-          [mint, lemon, violet][j],
-          cream,
-        )
+        const pz = 60.13 + j * 0.18
+        decks.push({key: 'hover-deck-' + DECKS[j], w: 0.115, h: 0.46, deep: 0.025, on: facing([39.2, 1.345, pz], [-1, 0], -0.1)})
       }
       // Glowing tool & flight-medal pegboard wall rack behind the counter characters (z = 63.6..65.4, y = 1.64..2.52).
       cuboid(world, 39.32, 2.08, 64.52, 0.07, 0.86, 1.84, CHINE, '#353d64', ink)
@@ -1433,6 +1426,7 @@ export function hoverGear(g) {
   mesh.name = 'R3 · Skiff Works · banking school'
   thin(mesh)
   g.add(mesh)
+  hangPrints(g, 'Lowgrav', decks)
   {
     const ggeo = new T.BufferGeometry()
     ggeo.setAttribute('position', new T.Float32BufferAttribute(gp, 3))

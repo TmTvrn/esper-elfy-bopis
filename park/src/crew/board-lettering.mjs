@@ -2,6 +2,7 @@
 import {ctx} from '../core/scene-context.mjs'
 import {board} from '../style/signage.mjs'
 import * as C from '../props/back-of-house.mjs'
+import {facing, hangPrints} from '../merchandise/studio-prints.mjs'
 const NAVY = '#16283b',
   CREAM = '#fff4da',
   ORANGE = '#ff9a52',
@@ -75,10 +76,30 @@ const FILL = {
   vending: () => [[C.VENDING_PANEL, 'vend', word('Crew snacks')]],
 }
 
+// The crew machine: four drinks and snacks of Off Shift on each of its four shelves.
+function snacks(q, y) {
+  const c = Math.cos(q[4] || 0),
+    s = Math.sin(q[4] || 0),
+    list = []
+  for (let j = 0; j < 4; j++)
+    for (let i = 0; i < 4; i++) {
+      const x = -0.38 + i * 0.16,
+        z = -0.332
+      list.push({
+        key: 'snack-' + ['krunkle', 'fizzwell', 'moonpuff', 'brinetwig'][(i + j) % 4],
+        w: 0.13,
+        h: 0.2,
+        on: facing([q[2] + x * c - z * s, y + 0.68 + j * 0.3, q[3] + x * s + z * c], [s, -c]),
+      })
+    }
+  hangPrints('props' + q[1], 'Off Shift', list, {plan: true, lit: true})
+}
+
 export function buildBoardLettering(top) {
   for (const q of ctx.P.props || []) {
     const f = FILL[q[0]]
     if (!f) continue
+    if (q[0] === 'vending') snacks(q, top(q[1]) + (q[5] || 0))
     const s = Array.isArray(q[6]) ? q[6] : [q[6] ?? 1, q[6] ?? 1, q[6] ?? 1]
     for (const [p, key, draw, bg, px] of f(q))
       board({key, level: q[1], x: q[2], y: top(q[1]) + (q[5] || 0), z: q[3], ang: q[4] || 0, p, s, draw, bg: bg || NAVY, px: px || 200})

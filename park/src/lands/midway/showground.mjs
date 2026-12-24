@@ -17,6 +17,7 @@ import {
 } from '../../motion/merged-models.mjs'
 import {ctx} from '../../core/scene-context.mjs'
 import {addInstancedModel, TOP} from '../../core/place-model.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 const PLUM = '#2a0f3d',
   VIO = '#6c1f7d',
   PINK = '#e8509a',
@@ -256,11 +257,22 @@ function stalls(b) {
 }
 
 function sweetcart(b) {
+  // the cart looks along its own -z, which a quarter turn sends east or west
+  const on = (x, y, z, back) => {
+    const a = -PI / 2,
+      n = back ? [-sin(a), cos(a)] : [sin(a), -cos(a)]
+    return facing([28.3 + x * cos(a) - z * sin(a), TOP + y, 31.5 + x * sin(a) + z * cos(a)], n)
+  }
+  const list = [{key: 'sweet-jar-label', w: 0.52, h: 0.52, on: on(0, 0.68, -0.455), round: true}]
+  for (let i = 0; i < 6; i++) list.push({key: 'sweet-jar-label', w: 0.12, h: 0.12, on: on(-0.68 + i * 0.27, 1.2, -0.312), round: true})
+  for (let i = 0; i < 5; i++)
+    for (const back of [false, true])
+      list.push({key: 'sweet-lolly', w: 0.25, h: 0.25, on: on(-0.6 + i * 0.3, 1.48, back ? 0.243 : 0.197, back), round: true})
+  hangPrints('props1', 'Sugar Tide', list, {plan: true})
   b.at(28.3, TOP, 31.5, -PI / 2, () => {
     b.box(1.9, 0.72, 0.86, 0, 0.66, 0, {c: [TEAL, '#1f8f86'].reverse(), bevel: 0.06})
     b.box(2.02, 0.07, 1, 0, 1.05, 0, {c: CREAM, bevel: 0.025})
     for (let i = 0; i < 9; i++) b.box(0.1, 0.56, 0.02, -0.8 + i * 0.2, 0.66, -0.44, {c: i % 2 ? CREAM : PINK})
-    b.slab(star(8, 0.2, 0.1), 0.03, 0, 0.68, -0.46, {c: BR})
     for (const s of [-1, 1]) {
       b.ring(0.34, 0.045, s * 0.62, 0.36, -0.5, {c: BR, n: 16, m: 5})
       b.cyl(0.08, 0.08, s * 0.62, 0.36, -0.5, {c: PINK, n: 8, rx: PI / 2})
@@ -280,7 +292,6 @@ function sweetcart(b) {
       const x = -0.6 + i * 0.3
       b.cyl(0.012, 0.34, x, 1.24, 0.22, {c: CREAM, n: 4})
       b.cyl(0.13, 0.04, x, 1.48, 0.22, {c: PARTY[(i * 2) % 6], n: 14, rx: PI / 2})
-      b.ring(0.075, 0.018, x, 1.48, 0.195, {c: CREAM, n: 12, m: 4})
     }
     for (let i = 0; i < 8; i++) {
       const x = -1.05 + i * 0.3
@@ -305,6 +316,7 @@ function sweetcart(b) {
   })
 }
 // ---- games ------------------------------------------------------------------------------------------------------------
+const MARQUEES = ['moon-moth', 'goo-rush', 'star-skiff', 'gear-loop', 'tide-hop', 'comet-toss']
 const GAMES = [
   ['MOON MOTH', '#7a5cff'],
   ['GOO RUSH', '#49e06a'],
@@ -367,23 +379,11 @@ function atlas() {
   cv.width = 1536
   cv.height = 1024
   const g = cv.getContext('2d')
-  GAMES.forEach(([name, c], i) => {
+  GAMES.forEach(([, c], i) => {
     const x = (i % 3) * 512,
       y = (i > 2 ? 1 : 0) * 512
     g.save()
     g.translate(x, y)
-    // marquee, 512 x 128
-    const m = g.createLinearGradient(0, 0, 512, 0)
-    m.addColorStop(0, c)
-    m.addColorStop(0.5, sunlit(c, 0.35))
-    m.addColorStop(1, c)
-    g.fillStyle = m
-    g.fillRect(0, 0, 512, 128)
-    g.fillStyle = '#1a0b2c'
-    g.font = '900 74px "DM Sans",Arial,sans-serif'
-    g.textAlign = 'center'
-    g.textBaseline = 'middle'
-    g.fillText(name, 256, 68, 470)
     // screen, 512 x 384: a small picture of play, drawn in blocks
     g.translate(0, 128)
     g.fillStyle = '#0d0820'
@@ -503,7 +503,8 @@ function games() {
     )
     b.box(x1 - x0, 0.03, 0.05, (x0 + x1) / 2, y + 2.14, ROW.z, {c: BR})
   })
-  const P = [],
+  const signs = [],
+    P = [],
     U = [],
     face = (x, z, a, w, h, y, v, tilt, i, v0, v1) => {
       const c = cos(tilt),
@@ -523,7 +524,8 @@ function games() {
       }
     }
   for (const [x, z, a, i] of spots()) {
-    face(x, z, a, 0.74, 0.24, 1.9, -0.345, -0.1, i, 0.245, 0.005)
+    const n = [sin(a), -cos(a)]
+    signs.push({key: 'game-' + MARQUEES[i], w: 0.74, h: 0.244, on: facing([x + 0.35 * n[0], TOP + 1.9, z + 0.35 * n[1]], n, 0.1)})
     face(x, z, a, 0.68, 0.46, 1.4, 0.0, 0.17, i, 0.995, 0.255)
   }
   const g = new T.BufferGeometry()
@@ -531,6 +533,7 @@ function games() {
   g.setAttribute('uv', new T.Float32BufferAttribute(U, 2))
   const m = new T.Mesh(g, new T.MeshBasicMaterial({map: atlas(), side: T.DoubleSide}))
   m.name = 'Pulse Arcade · screens'
+  hangPrints('props1', 'Pulse Arcade', signs, {plan: true, lit: true})
   m.userData.plan = true
   ctx.group('props1').add(m)
 }

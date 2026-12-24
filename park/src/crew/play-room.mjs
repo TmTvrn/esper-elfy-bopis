@@ -3,6 +3,7 @@
 import {ctx, cos, sin} from '../core/scene-context.mjs'
 import {randomAt} from '../core/random.mjs'
 import {Y, CEIL, TAU, WOOD, BARK, AMBER, INK, IVORY} from './campus-kit.mjs'
+import {facing, hangPrints} from '../merchandise/studio-prints.mjs'
 
 export function buildPlayRoom(kit) {
   const {put, box, beam, sign, group, rect, slats, planter, tree, lantern, well, fig} = kit
@@ -114,11 +115,14 @@ export function buildPlayRoom(kit) {
     fig(x + 0.2, z - 1.15, 1.2, AMBER, 1)
     fig(x - 1.1, z + 0.3, 0, '#c8527a', 1)
   }
+  const GAMES = ['queue', 'smug-moon', 'tentacles', 'little-taxes', 'orbit-club'],
+    games = []
   for (let j = 0; j < 3; j++) {
     rect(-54.85, 48.1 + j * 0.01, -54.6, 51.3, Y + 1.0 + j * 0.55, 0.05, WOOD[1])
     for (let k = 0; k < 5; k++)
-      box(-54.72, Y + 1.2 + j * 0.55, 48.5 + k * 0.55, 0.14, 0.34, 0.4, [ORG, PLUM2, MINT, PINK, TEAL][(j + k) % 5])
+      games.push({key: 'game-' + GAMES[(j * 2 + k) % 5], w: 0.4, h: 0.4, deep: 0.13, on: facing([-54.79, Y + 1.23 + j * 0.55, 48.5 + k * 0.55], [-1, 0])})
   }
+  hangPrints('crew1', 'Long Break games', games)
   // bean seats around a round rug, plus a standing lantern cloud
   if (!ctx.P?.streets) {
     // the new plan has a stage here (park/loop-crew.mjs)

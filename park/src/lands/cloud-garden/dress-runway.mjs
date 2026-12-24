@@ -10,6 +10,7 @@ import {addTopFloorMeshes} from '../../building/top-floor-groups.mjs'
 import {lerp} from '../../core/curves.mjs'
 import {leafBlade} from '../../building/spring/plants.mjs'
 import {LANDS} from '../../core/lands.mjs'
+import {facing, hangPrints} from '../../merchandise/studio-prints.mjs'
 const F = 12.08,
   X = -14.9,
   Z = 14.1,
@@ -242,6 +243,7 @@ export function buildDressRunway() {
       }
   })
   addTopFloorMeshes(b, 'dress runway')
+  hangPrints('trail2', 'Vesperine', [-1, 1].map(s => ({key: 'couture-label', w: 0.6, h: 0.3, on: facing([X, F + 0.2, Z + s * 1.02], [0, s])})), {plan: true})
   ctx.sign?.('Next out: comet silk', X + A + 1.03, F + 0.2, Z, 0.9, 0.11, '#3d1f5e', PI / 2, '#ffe8b0')
   // slats and stands ride together
   const G = ctx.group('trail2'),

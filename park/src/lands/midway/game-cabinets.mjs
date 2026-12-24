@@ -1,8 +1,9 @@
 // Three original game cabinets against the east glass of the Midway.
 import {cos, sin} from '../../core/scene-context.mjs'
+import {hangPrints} from '../../merchandise/studio-prints.mjs'
 
 export function buildGameCabinets(kit) {
-  const {frame, FL, LIME, TAN, PINK, YEL, AQUA, VIO, CORAL, BRASS2, facePlate, marquee, ppl, ink, key, PI, tau} = kit
+  const {frame, FL, LIME, PINK, YEL, AQUA, VIO, CORAL, BRASS2, ppl, PI, tau} = kit
 
   // =====================================================================================================
   // THREE ORIGINAL GAME CABINETS against the east glass (back at x 39.94, facing west). Frame fc: u runs south, v runs west (toward the player).
@@ -61,6 +62,7 @@ export function buildGameCabinets(kit) {
       a.fill()
     },
   }
+  const signs = []
   function cab(cz, o) {
     const f = frame(39.94, FL, cz, PI),
       W = 1.1,
@@ -102,33 +104,19 @@ export function buildGameCabinets(kit) {
     const sc = f.plane(0, 1.58, Dp * 0.55, -0.2)
     sc.p('box', 0, 0, 0, W - 0.06, 0.78, 0.09, '#150d24')
     ppl(f, sc, -0.2, 0, 0, 0.06, 0.84, 0.62, 'scr-' + o.key, screenPaint[o.key])
-    // speaker grille louver slits beneath marquee
-    for (let i = 0; i < 3; i++) f.part('box', 0, 1.96 + i * 0.032, 0.56, W - 0.32, 0.012, 0.02, '#140a24')
+    // speaker grille louver slits beneath marquee; a round one reaches down over them
+    for (let i = 0; i < (o.round ? 0 : 3); i++) f.part('box', 0, 1.96 + i * 0.032, 0.56, W - 0.32, 0.012, 0.02, '#140a24')
     // marquee on top
     if (o.round) {
       f.part('post', 0, 2.28, 0.5, 0.58, 0.05, 0.58, o.c2, 0, PI / 2)
-      facePlate(f, 0, 2.28, 0.54, 1.12, 1.12, 'mq-' + o.key, (a, w, h) => {
-        a.fillStyle = o.mbg
-        a.beginPath()
-        a.arc(w / 2, h / 2, w / 2 - 4, 0, 7)
-        a.fill()
-        a.strokeStyle = o.rule
-        a.lineWidth = 14
-        a.stroke()
-        a.fillStyle = o.ink
-        a.font = `900 ${Math.round(h * 0.2)}px sans-serif`
-        a.textAlign = 'center'
-        a.textBaseline = 'middle'
-        a.fillText(o.l1, w / 2, h * 0.4, w * 0.7)
-        a.fillText(o.l2, w / 2, h * 0.62, w * 0.7)
-      })
+      signs.push({key: o.print, w: 1.12, h: 1.12, on: (a, b, c) => f.at(a, 2.28 + b, 0.54 + c), round: true})
       for (let i = 0; i < 16; i++) {
         const a = (i * tau) / 16
         f.part('seed', 0.56 * cos(a), 2.28 + 0.56 * sin(a), 0.55, 0.03, 0.03, 0.03, [YEL, PINK, AQUA][i % 3], 0, 0, true)
       }
     } else {
       f.part('box', 0, 2.28, 0.45, W, 0.42, 0.3, o.c2)
-      facePlate(f, 0, 2.28, 0.605, W - 0.12, 0.34, 'mq-' + o.key, marquee(o.l1 + ' ' + o.l2, o.mbg, o.ink, o.rule))
+      signs.push({key: o.print, w: W - 0.12, h: 0.34, on: (a, b, c) => f.at(a, 2.28 + b, 0.605 + c)})
       for (let i = 0; i < 9; i++) {
         f.part('seed', -0.5 + i * 0.125, 2.51, 0.61, 0.03, 0.03, 0.03, [YEL, PINK, AQUA][i % 3], 0, 0, true)
         f.part('seed', -0.5 + i * 0.125, 2.05, 0.61, 0.03, 0.03, 0.03, [AQUA, YEL, PINK][i % 3], 0, 0, true)
@@ -143,11 +131,7 @@ export function buildGameCabinets(kit) {
     c: '#157f7a',
     c2: '#0d5654',
     stripe: LIME,
-    mbg: '#0d3a3a',
-    ink: '#ffd43a',
-    rule: LIME,
-    l1: 'SPORE',
-    l2: 'SPRINT',
+    print: 'game-spore-sprint',
     top: f => {
       f.part('half', 0, 2.5, 0.45, 0.7, 0.34, 0.3, LIME)
       for (const s of [-1, 1]) f.part('seed', s * 0.3, 2.78, 0.45, 0.05, 0.05, 0.05, PINK, 0, 0, true)
@@ -158,11 +142,7 @@ export function buildGameCabinets(kit) {
     c: '#5a2a9c',
     c2: '#3a1766',
     stripe: PINK,
-    mbg: '#2a0d4a',
-    ink: '#b6ff1f',
-    rule: PINK,
-    l1: 'GLOOP',
-    l2: 'DROP',
+    print: 'game-gloop-drop',
     round: true,
     top: f => {
       f.part('dome', 0, 2.86, 0.5, 0.35, 0.3, 0.35, PINK)
@@ -186,7 +166,7 @@ export function buildGameCabinets(kit) {
       pf.p('seed', a, b, 0.07, 0.08, 0.08, 0.05, CORAL, 0, false)
     f.part('box', 0, 1.7, 0.1, W, 1.35, 0.3, '#8f420e')
     f.part('box', 0, 2.0, 0.26, W - 0.1, 0.5, 0.04, '#150d24')
-    facePlate(f, 0, 2.05, 0.285, W - 0.16, 0.38, 'mq-moon', marquee('MOON MARBLES', '#16165a', '#ffd43a', TAN))
+    signs.push({key: 'game-moon-marbles', w: W - 0.16, h: 0.38, on: (a, b, c) => f.at(a, 2.05 + b, 0.285 + c)})
     for (let i = 0; i < 9; i++) {
       f.part('seed', -0.5 + i * 0.125, 2.29, 0.29, 0.03, 0.03, 0.03, [YEL, PINK, AQUA][i % 3], 0, 0, true)
       f.part('seed', -0.5 + i * 0.125, 1.81, 0.29, 0.03, 0.03, 0.03, [AQUA, YEL, PINK][i % 3], 0, 0, true)
@@ -200,5 +180,5 @@ export function buildGameCabinets(kit) {
     }
   }
 
-  // =====================================================================================================
+  hangPrints('midway1', 'Midway marquees', signs, {lit: true})
 }

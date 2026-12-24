@@ -15,7 +15,7 @@ A file under `src/` imports only from its own folder and from rows above it, and
 | `src/building` | The mountain, the slabs, towers, stairs, streets, the spring and the room fittings |
 | `src/props` | Furniture and small things that more than one land uses |
 | `src/people` | Figures, friends, hosts and walking crowds |
-| `src/merchandise` | Packs, full shelves, shelf light, logos |
+| `src/merchandise` | Packs, full shelves, shelf light, logos, and the prints of the [print shop](../studio/print-shop/README.md) |
 | `src/motion` | What moves by itself, and the shows on the hour |
 | `src/lands` | One folder for each land, holding what only that land has |
 | `src/crew` | The crew's side and the Underway |
@@ -67,6 +67,7 @@ Run from `park/`. All of them overwrite their results.
 | After a change of | Run |
 |---|---|
 | the plan | `python3 -B -m tools.bakes.worn_floor` and `python3 -B -m tools.draw_floor_plans` |
+| a label, box, marquee or poster drawn in `studio/print-shop` | `node studio/print-shop/print.mjs build` from the project root |
 | a shelf, a display or the shelf fill tables | `python3 -B -m tools.bakes.shelf_fill`, then `node tools/bakes/shelf-fill-skip.mjs` |
 | a character model | `node tools/bakes/figures.mjs` or `node tools/bakes/shelf-figures.mjs` |
 | the sculpts or the friends' portraits | `python3 -B -m tools.bakes.cast_models`, `python3 -B -m tools.bakes.friends_album` |
