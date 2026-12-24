@@ -3,13 +3,23 @@ import {SETTINGS, fit, loadSettings, saveSettings} from '../training/settings.mj
 import {askForTips} from '../training/learned.mjs'
 import {openKeys} from '../training/keys-page.mjs'
 import {addPageCss} from './page-style.mjs'
-import {openScreen, make, pane, tabs, toggle, slider, pick, button, showMore, slideIn, suit, voice, addCss, calm} from './kit.mjs'
+import {pageGlass} from './page-glass.mjs'
+import {pageSky} from './page-sky.mjs'
+import {glossy} from './page-pieces.mjs'
+import {openScreen, skinOf, make, pane, tabs, toggle, slider, pick, button, showMore, slideIn, suit, voice, addCss, calm} from './kit.mjs'
 
 const css = `
-.dw-settings .dw-tabs{padding:0 var(--edge) var(--s-4);z-index:1;flex-wrap:wrap}
-.dw-settings .dw-pane{margin-top:calc(-1*var(--s-4))}
-.dw-settings h2{margin-bottom:var(--s-8)}
-@media(max-height:520px){.dw-settings h2{font:var(--f-title);margin-bottom:0}}`
+.dw-settings .dw-tabs{padding:var(--s-4) var(--s-32) 0;gap:max(8px,var(--s-12));z-index:1;flex-wrap:wrap} /* own: two targets are never nearer */
+.dw-settings .dw-tabs>.vine{display:none}
+.dw-settings .dw-pane{margin-top:var(--s-20)}
+.dw-settings h2{font:var(--f-hero);margin-bottom:var(--s-2)}
+@media(max-height:520px){.dw-settings h2{font:var(--f-title);margin-bottom:0}.dw-settings .dw-tabs{padding-top:0}}`
+// Rounder than the kit's pods: buds, buttons and the open drop are as smooth as in water.
+const DROP = {r: [0.5, 0.5, 0.5, 0.5], bow: 0}
+const smooth = e => {
+  for (const b of [e, ...e.querySelectorAll('.dw-button')]) if (b.matches('.dw-button')) skinOf(b)?.shape(DROP)
+  return e
+}
 /** The control for one line of SETTINGS. */
 export function control(id, settings, changed) {
   const s = SETTINGS[id],
@@ -31,7 +41,7 @@ export function control(id, settings, changed) {
       show: v => (s.percent ? Math.round(v * 100) + '%' : +v.toFixed(2) + (s.unit || '')),
     })
   }
-  return toggle(its)
+  return glossy(toggle(its))
 }
 /** A line whose control is a button. */
 const doing = (title, text, act) =>
@@ -41,12 +51,12 @@ const doing = (title, text, act) =>
 function fullScreen() {
   const root = document.documentElement
   if (!document.fullscreenEnabled || !root.requestFullscreen) return null
-  const line = toggle({
+  const line = glossy(toggle({
       label: 'Full screen',
       text: 'The park and nothing around it.',
       value: !!document.fullscreenElement,
       change: on => (on ? root.requestFullscreen() : document.exitFullscreen()).catch(look),
-    }),
+    })),
     look = () => {
       if (!line.isConnected) return document.removeEventListener('fullscreenchange', look)
       line.dw.set(!!document.fullscreenElement)
@@ -103,7 +113,7 @@ export function openSettings({settings = loadSettings(), changed, back, more = [
           .filter(id => SETTINGS[id].group === g)
           .map(id => control(id, settings, tell)),
         EXTRA[g]?.(),
-      ].filter(Boolean),
+      ].filter(Boolean).map(smooth),
     )
     list.scrollTop = 0
     if (!was) return
@@ -121,14 +131,23 @@ export function openSettings({settings = loadSettings(), changed, back, more = [
       groups.map(g => ({id: g, label: g})),
       {value: last, change: show, shoulders: true},
     ),
-    glass = pane([make('h2', '', 'Settings'), list, make('div', 'dw-actions', [button({label: 'Back', icon: 'back', sound: 'back', press: close}), ...more])])
+    glass = pane([make('h2', '', 'Settings'), list, smooth(make('div', 'dw-actions', [button({label: 'Back', icon: 'back', sound: 'back', press: close}), ...more]))]),
+    choose = bar.dw.set
+  // the kit's tabs turn from bud to pod; these keep one round shape and only fill with light
+  bar.dw.set = id => {
+    choose(id)
+    for (const b of bar.querySelectorAll('.dw-tab')) skinOf(b).shape(DROP)
+  }
+  bar.dw.set(last)
   show(last)
+  const box = make('div', 'box', [bar, glass])
   const screen = openScreen({
-    cls: 'dw-page dw-settings',
+    cls: 'dw-page wet dw-settings',
     hour,
     first: bar.querySelector('[aria-selected=true]'),
     back: () => (voice('back'), close(), true),
-    inside: make('div', 'box', [bar, glass]),
+    inside: [pageSky(), box],
   })
+  pageGlass(box, glass, bar)
   return screen
 }
