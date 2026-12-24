@@ -1,0 +1,9 @@
+{
+ "agent": 7,
+ "name": "Pinnow",
+ "limit": 1400,
+ "from": {
+  "object": "Tumble Grove · pin cushion",
+  "keep": true
+ }
+}

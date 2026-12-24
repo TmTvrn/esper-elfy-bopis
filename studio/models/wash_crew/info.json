@@ -1,0 +1,19 @@
+{
+ "agent": 15,
+ "name": "Wash bay crew",
+ "limit": 1800,
+ "from": {
+  "at": [
+   -66.9,
+   0.1,
+   83.2
+  ],
+  "turn": 0,
+  "box": [
+   1.3,
+   1.9,
+   0.9
+  ],
+  "only": "SweepVolt . crew"
+ }
+}

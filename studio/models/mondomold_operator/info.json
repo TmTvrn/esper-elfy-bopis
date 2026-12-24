@@ -1,0 +1,21 @@
+{
+ "agent": 7,
+ "name": "Mondomold operator",
+ "limit": 2400,
+ "from": {
+  "at": [
+   -30.95,
+   0.03,
+   32.2
+  ],
+  "turn": 0,
+  "face": 180,
+  "low": 0.3,
+  "box": [
+   1.05,
+   2.4,
+   1.25
+  ],
+  "only": "Mondomold . live pour"
+ }
+}

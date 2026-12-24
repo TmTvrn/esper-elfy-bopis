@@ -1,16 +1,14 @@
 # Agent 6 · Try-it creatures
 
-Read the [shared brief](README.md) first. Branch: `neon/final-06-try-its`.
+Work in the [gray work area](../../../../studio/README.md), after the [shared brief](README.md). Branch: `neon/final-06-try-its`.
 
 ![Try-it creatures before](before/06-try-its.jpg)
 
-Every room has one stand where a guest turns, pulls or pushes something. **The creature is the toy.** The idea is strong, but most are still a ball, a cone and two stuck-on eyes. Several have no body you can name. The sheet leaves out the part that moves, so look at each one in the park too.
-
-**Yours:** `park/src/props/try-it-stands.mjs`. You may move the creatures into files beside it, such as `try-it-creatures.mjs`.
+Every room has one stand where a guest turns, pulls or pushes something. **The creature is the toy.** The idea is strong, but most are still a ball, a cone and two stuck-on eyes. Several have no body you can name.
 
 ## The creatures
 
-Keep each toy's action, land colors, name, words and sound. Improve who does it.
+Models are `try_<key>`. Keep each toy's action and colors. Improve who does it.
 
 | Key | Toy | Final design |
 | --- | --- | --- |
@@ -34,7 +32,7 @@ Keep each toy's action, land colors, name, words and sound. Improve who does it.
 | `nook` | Flip book | Reader with folded legs and a tray. Its head floats now, so give it a neck. |
 | `stage` | Toy stage | A puppet theater on legs with curtains for hair and a small actor inside. |
 | `quiet` | Pebble bowl | Calm seated creature of smooth stacked forms, the bowl in its lap. |
-| `trytop_help` | Welcome wheel | Small star creature that holds up its wheel. It is `HELP` in the file. |
+| `help` | Welcome wheel | Small star creature that holds up its wheel. |
 
 Rules for all:
 
@@ -44,24 +42,11 @@ Rules for all:
 - The face looks at the guest at the front of the stand. The back is seen from the aisle, so finish it as well.
 - A child of 1.1 m must see the face. Keep one eye or the mouth below 1.2 m where you can.
 
-## Keep exactly
+## Parts and places
 
-- Keys, prop names, `land`, `name`, `verb`, `say` and `cue`.
-- `grips`: kind and position. The high one is at 0.93 m and the low one near 0.68 m. Hands in the game reach for these points.
-- `plate` and its size, since lettering is drawn there. Nothing may cover it.
-- `move`: the pivot and motion. At rest it must look right, because still pictures show it there. Follow the full motion and check that nothing cuts through the body.
-- The mat, the two footprints and the rail. All fit in 1.44 × 1.44 m and stay under 1.6 m. Only change the rail if a creature needs a joint to it.
+- What turns, pulls or slides goes into the part `move`, with its pivot where the old one turns. The sheet shows it moved. At rest it must look right too.
+- Grips stay where they are now, near 0.93 m and 0.68 m high. Hands in the game reach for these points.
+- The sign plate stays in place and nothing covers it. So do the mat, the two footprints and the rail.
+- 3,200 triangles with everything, 1,400 for `try_help`.
 
-## Limits
-
-3,200 triangles for each stand with everything that moves. The standing part alone is 1,444 to 2,470 now, and the moving parts and grips add 300 to 1,400. The sheet counts only the standing part.
-
-## Look
-
-```bash
-node park/tools/model-sheet.mjs /tmp/try.jpg src/props/try-it-stands.mjs try_post try_collect
-```
-
-Places are in `park/data/layout.json`, in rows that start with `try`: name, level, x, north, turn. Make a camera as shown under Look in [plan 2](agent-02-hosts.md#look). Without `?still`, walk up to each stand and press E.
-
-**Order:** the ones with no body or face first: `cycle`, `ink`, `canyon`, `vault`, `opal`, `nook`, `skyway`. Then `skiff`, `post`, `collect`, `listen`, `canteen`, `dining`, `game`, `cove`, `orchard`, `quiet`, `grin`, `stage`, `midway`, `trytop_help`.
+**Order:** the ones with no body or face first: `cycle`, `ink`, `canyon`, `vault`, `opal`, `nook`, `skyway`. Then `skiff`, `post`, `collect`, `listen`, `canteen`, `dining`, `game`, `cove`, `orchard`, `quiet`, `grin`, `stage`, `midway`, `help`.

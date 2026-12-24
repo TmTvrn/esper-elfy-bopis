@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Hushery",
+ "limit": 5000,
+ "ref": "art-source/landmarks/hushery.jpg",
+ "from": {
+  "props": [
+   "fig_hushery"
+  ]
+ }
+}

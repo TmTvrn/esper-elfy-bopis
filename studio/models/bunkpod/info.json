@@ -1,0 +1,10 @@
+{
+ "agent": 25,
+ "name": "Bunk pod",
+ "limit": 1100,
+ "from": {
+  "props": [
+   "bunkpod"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "agent": 9,
+ "name": "Stockroom soft toy",
+ "limit": 90,
+ "room": 0.15,
+ "from": {
+  "props": [
+   "quarantine"
+  ],
+  "box": [
+   0.42,
+   1.4,
+   0.42
+  ],
+  "shift": [
+   0.45,
+   0
+  ],
+  "low": 0.93,
+  "center": true
+ }
+}

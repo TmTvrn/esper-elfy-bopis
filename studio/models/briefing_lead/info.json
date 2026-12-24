@@ -1,0 +1,19 @@
+{
+ "agent": 17,
+ "name": "Briefing lead",
+ "limit": 2200,
+ "from": {
+  "at": [
+   -58.1,
+   0.06,
+   47.5
+  ],
+  "turn": 0,
+  "box": [
+   2.2,
+   2.1,
+   1.4
+  ],
+  "only": "peopleBriefing0"
+ }
+}

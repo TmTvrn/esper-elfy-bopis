@@ -1,0 +1,19 @@
+{
+ "agent": 19,
+ "name": "Arcade cabinet",
+ "limit": 900,
+ "from": {
+  "at": [
+   28.75,
+   6.03,
+   26.18
+  ],
+  "turn": 0,
+  "box": [
+   1.05,
+   2.05,
+   1.1
+  ],
+  "only": "Loop . east|Arcade"
+ }
+}

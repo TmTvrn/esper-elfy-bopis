@@ -1,0 +1,19 @@
+{
+ "agent": 17,
+ "name": "Briefing newcomer",
+ "limit": 2000,
+ "from": {
+  "at": [
+   -62.95,
+   0.06,
+   51.05
+  ],
+  "turn": 0,
+  "box": [
+   1.2,
+   2.2,
+   1.1
+  ],
+  "only": "peopleBriefing0"
+ }
+}

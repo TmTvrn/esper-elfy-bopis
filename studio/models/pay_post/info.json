@@ -1,0 +1,10 @@
+{
+ "agent": 26,
+ "name": "Pay post",
+ "limit": 340,
+ "from": {
+  "props": [
+   "paypost_out"
+  ]
+ }
+}

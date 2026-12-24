@@ -1,0 +1,19 @@
+{
+ "agent": 13,
+ "name": "Umbrella guest",
+ "limit": 2200,
+ "from": {
+  "at": [
+   -35,
+   0.08,
+   50.2
+  ],
+  "turn": 0,
+  "box": [
+   1.6,
+   2.2,
+   2
+  ],
+  "only": "umbrella guest"
+ }
+}

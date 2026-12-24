@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Stock tote",
+ "limit": 160,
+ "from": {
+  "props": [
+   "tote"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "agent": 23,
+ "name": "Roll cage",
+ "limit": 900,
+ "from": {
+  "props": [
+   "rollcage"
+  ]
+ }
+}

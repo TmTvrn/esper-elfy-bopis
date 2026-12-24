@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Parcel",
+ "limit": 150,
+ "from": {
+  "props": [
+   "parcel_ambient"
+  ]
+ }
+}

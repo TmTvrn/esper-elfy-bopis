@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Litter bag",
+ "limit": 300,
+ "from": {
+  "props": [
+   "bag_litter"
+  ]
+ }
+}

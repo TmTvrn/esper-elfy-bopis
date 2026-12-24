@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Beach towel",
+ "limit": 160,
+ "from": {
+  "props": [
+   "towel_out"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "agent": 3,
+ "name": "Plasmo",
+ "limit": 2400,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/plasmo.jpg",
+ "from": {
+  "props": [
+   "fig_plasmo"
+  ]
+ }
+}

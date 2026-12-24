@@ -1,0 +1,14 @@
+{
+ "agent": 18,
+ "name": "Gift: Spring hopper",
+ "limit": 1200,
+ "room": 0.15,
+ "from": {
+  "module": "/src/shift/guests/gift-models.mjs",
+  "make": "buildGift",
+  "args": [
+   "spring_hopper"
+  ],
+  "keep": true
+ }
+}

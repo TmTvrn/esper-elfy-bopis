@@ -1,0 +1,19 @@
+{
+ "agent": 17,
+ "name": "Briefing listener",
+ "limit": 2000,
+ "from": {
+  "at": [
+   -64.1,
+   0.06,
+   46.6
+  ],
+  "turn": 0,
+  "box": [
+   1.2,
+   2.2,
+   1
+  ],
+  "only": "peopleBriefing0"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "agent": 9,
+ "name": "Drive-up car: skiff",
+ "limit": 2400,
+ "from": {
+  "at": [
+   -77.95,
+   0,
+   18
+  ],
+  "turn": -1.5707963267948966,
+  "box": [
+   3.6,
+   3.2,
+   5
+  ],
+  "only": "Drive Up · cars"
+ }
+}

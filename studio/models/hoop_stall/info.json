@@ -1,0 +1,19 @@
+{
+ "agent": 19,
+ "name": "Moon Hoops stall",
+ "limit": 6500,
+ "from": {
+  "at": [
+   33.3,
+   6.03,
+   21.35
+  ],
+  "turn": 0,
+  "box": [
+   6.2,
+   4.6,
+   3.6
+  ],
+  "only": "Loop . east"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "agent": 1,
+ "name": "Crew: Clerk",
+ "limit": 900,
+ "parts": [
+  "head",
+  "arm_left",
+  "fore_left",
+  "arm_right",
+  "fore_right",
+  "leg_left",
+  "shin_left",
+  "leg_right",
+  "shin_right"
+ ],
+ "from": {
+  "props": [
+   "crew_clerk_stand"
+  ]
+ }
+}

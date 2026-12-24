@@ -1,0 +1,10 @@
+{
+ "agent": 7,
+ "name": "Tidekeeper, the head",
+ "limit": 8600,
+ "room": 0.15,
+ "from": {
+  "object": "tide-head",
+  "keep": true
+ }
+}

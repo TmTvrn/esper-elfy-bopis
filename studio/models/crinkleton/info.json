@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Crinkleton",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/crinkleton.jpg",
+ "from": {
+  "props": [
+   "fig_crinkleton"
+  ]
+ }
+}

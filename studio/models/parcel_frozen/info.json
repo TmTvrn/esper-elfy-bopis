@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Frozen parcel",
+ "limit": 170,
+ "from": {
+  "props": [
+   "parcel_frozen"
+  ]
+ }
+}

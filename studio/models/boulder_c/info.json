@@ -1,0 +1,10 @@
+{
+ "agent": 22,
+ "name": "Boulder C",
+ "limit": 260,
+ "from": {
+  "props": [
+   "boulder_c"
+  ]
+ }
+}

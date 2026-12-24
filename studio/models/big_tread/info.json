@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Big Tread",
+ "limit": 4000,
+ "ref": "art-source/departments/tread.jpg",
+ "from": {
+  "props": [
+   "fig_big_tread"
+  ]
+ }
+}

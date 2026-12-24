@@ -1,0 +1,10 @@
+{
+ "agent": 19,
+ "name": "Loot wagon",
+ "limit": 2600,
+ "from": {
+  "props": [
+   "north_lootwagon"
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "agent": 10,
+ "name": "Pim",
+ "limit": 3600,
+ "parts": [
+  "head"
+ ],
+ "from": {
+  "module": "/src/shift/crew-life/figures/index.mjs",
+  "make": "createFigure",
+  "args": [
+   "pim",
+   {
+    "still": true
+   }
+  ]
+ }
+}

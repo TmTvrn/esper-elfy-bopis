@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Big Windup",
+ "limit": 4000,
+ "ref": "art-source/departments/windup.jpg",
+ "from": {
+  "props": [
+   "fig_big_windup"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "agent": 6,
+ "name": "Try-it: Thunder sheet",
+ "limit": 3200,
+ "parts": [
+  "move"
+ ],
+ "from": {
+  "place": "try_grin",
+  "box": [
+   1.7,
+   2.4,
+   1.7
+  ],
+  "only": "try"
+ }
+}

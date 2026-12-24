@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Buoy post",
+ "limit": 640,
+ "from": {
+  "props": [
+   "buoypost_out"
+  ]
+ }
+}

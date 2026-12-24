@@ -1,0 +1,10 @@
+{
+ "agent": 20,
+ "name": "Crew kitchen",
+ "limit": 2000,
+ "from": {
+  "props": [
+   "kitchen"
+  ]
+ }
+}

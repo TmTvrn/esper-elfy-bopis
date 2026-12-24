@@ -1,0 +1,10 @@
+{
+ "agent": 26,
+ "name": "Capsule dock",
+ "limit": 650,
+ "from": {
+  "props": [
+   "ways_dock"
+  ]
+ }
+}

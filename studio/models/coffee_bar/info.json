@@ -1,0 +1,10 @@
+{
+ "agent": 20,
+ "name": "Coffee bar",
+ "limit": 1600,
+ "from": {
+  "props": [
+   "coffeebar"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "agent": 17,
+ "name": "First to clock in",
+ "limit": 2000,
+ "from": {
+  "at": [
+   -73.7,
+   0,
+   29.6
+  ],
+  "turn": 0,
+  "box": [
+   1.6,
+   2.5,
+   1.2
+  ],
+  "only": "Clock in . first shift",
+  "face": 195
+ }
+}

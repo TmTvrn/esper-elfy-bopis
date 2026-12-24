@@ -1,0 +1,10 @@
+{
+ "agent": 22,
+ "name": "Shore tree B",
+ "limit": 420,
+ "from": {
+  "props": [
+   "ftree_b"
+  ]
+ }
+}

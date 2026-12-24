@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Garden cart",
+ "limit": 620,
+ "from": {
+  "props": [
+   "gcart_out"
+  ]
+ }
+}

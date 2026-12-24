@@ -1,0 +1,11 @@
+{
+ "agent": 5,
+ "name": "Big Rail",
+ "limit": 3200,
+ "ref": "art-source/departments/rail.jpg",
+ "from": {
+  "props": [
+   "fig_big_rail"
+  ]
+ }
+}

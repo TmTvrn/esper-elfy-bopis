@@ -1,0 +1,19 @@
+{
+ "agent": 16,
+ "name": "The parcel catcher",
+ "limit": 3600,
+ "from": {
+  "at": [
+   -75,
+   -0.05,
+   69.3
+  ],
+  "turn": 0,
+  "box": [
+   3.2,
+   2.4,
+   3
+  ],
+  "only": "parcel catcher"
+ }
+}

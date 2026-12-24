@@ -1,0 +1,21 @@
+{
+ "agent": 14,
+ "name": "Tally Bloom, the petal piper",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/petal_piper.jpg",
+ "from": {
+  "at": [
+   10.45,
+   13.45,
+   50.33
+  ],
+  "turn": 0,
+  "box": [
+   0.85,
+   1.6,
+   0.85
+  ],
+  "only": "Drifting Terrace",
+  "face": 0
+ }
+}

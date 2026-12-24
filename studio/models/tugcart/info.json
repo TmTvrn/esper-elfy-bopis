@@ -1,0 +1,10 @@
+{
+ "agent": 23,
+ "name": "Tug cart",
+ "limit": 900,
+ "from": {
+  "props": [
+   "tugcart"
+  ]
+ }
+}

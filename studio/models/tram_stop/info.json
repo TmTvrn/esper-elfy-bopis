@@ -1,0 +1,10 @@
+{
+ "agent": 26,
+ "name": "Tram stop",
+ "limit": 1700,
+ "from": {
+  "props": [
+   "tramstop_out"
+  ]
+ }
+}

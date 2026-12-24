@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Stack of cartons",
+ "limit": 420,
+ "from": {
+  "props": [
+   "cartonstack"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "agent": 16,
+ "name": "Lake lantern",
+ "limit": 400,
+ "room": 0.12,
+ "from": {
+  "mesh": "Lake lanterns"
+ }
+}

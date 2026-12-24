@@ -1,0 +1,10 @@
+{
+ "agent": 9,
+ "name": "Shrub",
+ "limit": 480,
+ "from": {
+  "props": [
+   "shrub_a"
+  ]
+ }
+}

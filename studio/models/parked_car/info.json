@@ -1,0 +1,10 @@
+{
+ "agent": 9,
+ "name": "Parked car",
+ "limit": 900,
+ "from": {
+  "props": [
+   "pod_out"
+  ]
+ }
+}

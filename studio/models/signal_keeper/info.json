@@ -1,0 +1,19 @@
+{
+ "agent": 7,
+ "name": "The signal keeper",
+ "limit": 3200,
+ "from": {
+  "at": [
+   12.7,
+   0,
+   67
+  ],
+  "turn": 0,
+  "box": [
+   5,
+   7,
+   4
+  ],
+  "only": "Switchyard · the keeper"
+ }
+}

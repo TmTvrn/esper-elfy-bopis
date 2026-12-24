@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Boggleflop",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/boggleflop.jpg",
+ "from": {
+  "props": [
+   "fig_boggleflop"
+  ]
+ }
+}

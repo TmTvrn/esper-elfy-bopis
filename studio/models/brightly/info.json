@@ -1,0 +1,18 @@
+{
+ "agent": 10,
+ "name": "Brightly",
+ "limit": 4200,
+ "parts": [
+  "head"
+ ],
+ "from": {
+  "module": "/src/shift/crew-life/figures/index.mjs",
+  "make": "createFigure",
+  "args": [
+   "brightly",
+   {
+    "still": true
+   }
+  ]
+ }
+}

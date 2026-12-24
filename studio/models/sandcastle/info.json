@@ -1,0 +1,19 @@
+{
+ "agent": 21,
+ "name": "Sandcastle",
+ "limit": 1500,
+ "from": {
+  "at": [
+   47.27,
+   0,
+   -25.4
+  ],
+  "turn": 0,
+  "box": [
+   4.2,
+   2.6,
+   4
+  ],
+  "only": "castle, guard"
+ }
+}

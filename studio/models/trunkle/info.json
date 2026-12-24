@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Trunkle",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/maw_chest.jpg",
+ "from": {
+  "props": [
+   "fig_trunkle"
+  ]
+ }
+}

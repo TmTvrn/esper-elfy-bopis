@@ -1,0 +1,10 @@
+{
+ "agent": 19,
+ "name": "Pin cart",
+ "limit": 2800,
+ "from": {
+  "props": [
+   "north_pincart"
+  ]
+ }
+}

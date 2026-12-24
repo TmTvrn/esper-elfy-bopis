@@ -1,0 +1,18 @@
+{
+ "agent": 10,
+ "name": "Ottaline",
+ "limit": 4800,
+ "parts": [
+  "head"
+ ],
+ "from": {
+  "module": "/src/shift/crew-life/figures/index.mjs",
+  "make": "createFigure",
+  "args": [
+   "ottaline",
+   {
+    "still": true
+   }
+  ]
+ }
+}

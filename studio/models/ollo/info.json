@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Ollo",
+ "limit": 2600,
+ "ref": "art-source/ollo/reference.jpg",
+ "from": {
+  "props": [
+   "fig_ollo"
+  ]
+ }
+}

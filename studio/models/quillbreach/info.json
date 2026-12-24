@@ -1,0 +1,11 @@
+{
+ "agent": 4,
+ "name": "Quillbreach",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/quillbreach.jpg",
+ "from": {
+  "props": [
+   "fig_quillbreach"
+  ]
+ }
+}

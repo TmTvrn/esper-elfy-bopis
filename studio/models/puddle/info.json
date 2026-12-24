@@ -1,0 +1,11 @@
+{
+ "agent": 3,
+ "name": "Puddle",
+ "limit": 2400,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/puddle.jpg",
+ "from": {
+  "props": [
+   "fig_puddle"
+  ]
+ }
+}

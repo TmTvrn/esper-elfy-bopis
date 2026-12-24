@@ -1,0 +1,20 @@
+{
+ "agent": 27,
+ "name": "Game Night table",
+ "limit": 2200,
+ "room": 0.1,
+ "from": {
+  "at": [
+   0.2,
+   0.02,
+   78.6
+  ],
+  "turn": 0,
+  "box": [
+   3,
+   2.2,
+   3
+  ],
+  "only": "Game Night · table"
+ }
+}

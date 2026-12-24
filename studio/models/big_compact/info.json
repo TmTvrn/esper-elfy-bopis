@@ -1,0 +1,11 @@
+{
+ "agent": 5,
+ "name": "Big Compact",
+ "limit": 4000,
+ "ref": "art-source/departments/compact.jpg",
+ "from": {
+  "props": [
+   "fig_big_compact"
+  ]
+ }
+}

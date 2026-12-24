@@ -1,0 +1,11 @@
+{
+ "agent": 5,
+ "name": "Big Gloop",
+ "limit": 4000,
+ "ref": "art-source/departments/gloop.jpg",
+ "from": {
+  "props": [
+   "fig_big_gloop"
+  ]
+ }
+}

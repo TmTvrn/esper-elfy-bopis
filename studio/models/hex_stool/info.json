@@ -1,0 +1,10 @@
+{
+ "agent": 20,
+ "name": "Hex stool",
+ "limit": 200,
+ "from": {
+  "props": [
+   "north_hexstool"
+  ]
+ }
+}

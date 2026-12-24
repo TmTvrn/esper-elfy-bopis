@@ -1,0 +1,17 @@
+{
+ "agent": 6,
+ "name": "Try-it: Spice mill",
+ "limit": 3200,
+ "parts": [
+  "move"
+ ],
+ "from": {
+  "place": "try_dining",
+  "box": [
+   1.7,
+   2.4,
+   1.7
+  ],
+  "only": "try"
+ }
+}

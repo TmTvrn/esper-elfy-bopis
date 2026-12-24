@@ -1,0 +1,18 @@
+{
+ "agent": 2,
+ "name": "Host: usher",
+ "limit": 2800,
+ "parts": [
+  "head",
+  "left",
+  "right"
+ ],
+ "from": {
+  "object": "host usher",
+  "box": [
+   2.6,
+   1.85,
+   1.3
+  ]
+ }
+}

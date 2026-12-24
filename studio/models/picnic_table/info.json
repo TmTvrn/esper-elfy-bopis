@@ -1,0 +1,10 @@
+{
+ "agent": 20,
+ "name": "Picnic table",
+ "limit": 1100,
+ "from": {
+  "props": [
+   "picnic_out"
+  ]
+ }
+}

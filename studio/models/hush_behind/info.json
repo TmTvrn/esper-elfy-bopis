@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Hush Behind",
+ "limit": 2800,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/hush_behind.jpg",
+ "from": {
+  "props": [
+   "fig_hush_behind"
+  ]
+ }
+}

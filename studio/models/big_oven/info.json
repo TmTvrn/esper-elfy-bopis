@@ -1,0 +1,11 @@
+{
+ "agent": 5,
+ "name": "Big Oven",
+ "limit": 3600,
+ "ref": "art-source/departments/oven.jpg",
+ "from": {
+  "props": [
+   "fig_big_oven"
+  ]
+ }
+}

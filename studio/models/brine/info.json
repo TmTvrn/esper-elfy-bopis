@@ -1,0 +1,11 @@
+{
+ "agent": 3,
+ "name": "Brine",
+ "limit": 2400,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/brine.jpg",
+ "from": {
+  "props": [
+   "fig_brine"
+  ]
+ }
+}

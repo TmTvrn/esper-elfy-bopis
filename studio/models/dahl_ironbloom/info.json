@@ -1,0 +1,11 @@
+{
+ "agent": 4,
+ "name": "Dahl Ironbloom",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/jet_knuckle.jpg",
+ "from": {
+  "props": [
+   "fig_dahl_ironbloom"
+  ]
+ }
+}

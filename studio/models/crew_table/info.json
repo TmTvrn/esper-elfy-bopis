@@ -1,0 +1,10 @@
+{
+ "agent": 20,
+ "name": "Crew table with seats",
+ "limit": 1800,
+ "from": {
+  "props": [
+   "crewtable"
+  ]
+ }
+}

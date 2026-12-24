@@ -1,0 +1,17 @@
+{
+ "agent": 6,
+ "name": "Try-it: Parcel scale",
+ "limit": 3200,
+ "parts": [
+  "move"
+ ],
+ "from": {
+  "place": "try_post",
+  "box": [
+   1.7,
+   2.4,
+   1.7
+  ],
+  "only": "try"
+ }
+}

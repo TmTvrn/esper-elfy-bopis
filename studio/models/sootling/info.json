@@ -1,0 +1,9 @@
+{
+ "agent": 16,
+ "name": "Sootling",
+ "limit": 600,
+ "room": 0.12,
+ "from": {
+  "mesh": "Sootlings"
+ }
+}

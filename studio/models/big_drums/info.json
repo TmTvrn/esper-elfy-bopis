@@ -1,0 +1,11 @@
+{
+ "agent": 5,
+ "name": "Big Drums",
+ "limit": 4000,
+ "ref": "art-source/departments/drums.jpg",
+ "from": {
+  "props": [
+   "fig_big_drums"
+  ]
+ }
+}

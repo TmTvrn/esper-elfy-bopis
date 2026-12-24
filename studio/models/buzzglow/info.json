@@ -1,0 +1,11 @@
+{
+ "agent": 4,
+ "name": "Buzzglow",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/neon_box.jpg",
+ "from": {
+  "props": [
+   "fig_buzzglow"
+  ]
+ }
+}

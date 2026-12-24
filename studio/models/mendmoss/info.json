@@ -1,0 +1,10 @@
+{
+ "agent": 7,
+ "name": "Mendmoss",
+ "limit": 2800,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/mendmoss.jpg",
+ "from": {
+  "object": "Tumble Grove · keeper",
+  "keep": true
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "agent": 18,
+ "name": "Gift: Shell horn",
+ "limit": 900,
+ "room": 0.15,
+ "from": {
+  "module": "/src/shift/guests/gift-models.mjs",
+  "make": "buildGift",
+  "args": [
+   "shell_horn"
+  ],
+  "keep": true
+ }
+}

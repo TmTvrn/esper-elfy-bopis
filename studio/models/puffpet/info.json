@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Puffpet",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/gem_grinner.jpg",
+ "from": {
+  "props": [
+   "fig_puffpet"
+  ]
+ }
+}

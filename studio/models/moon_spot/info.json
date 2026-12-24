@@ -1,0 +1,10 @@
+{
+ "agent": 19,
+ "name": "Moon photo spot",
+ "limit": 2600,
+ "from": {
+  "props": [
+   "north_moonspot"
+  ]
+ }
+}

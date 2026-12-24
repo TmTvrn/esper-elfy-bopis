@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Vitreel",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/vitreel.jpg",
+ "from": {
+  "props": [
+   "fig_vitreel"
+  ]
+ }
+}

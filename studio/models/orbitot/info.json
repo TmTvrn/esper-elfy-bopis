@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Orbitot",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/orbitot.jpg",
+ "from": {
+  "props": [
+   "fig_orbitot"
+  ]
+ }
+}

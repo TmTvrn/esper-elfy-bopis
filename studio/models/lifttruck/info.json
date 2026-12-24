@@ -1,0 +1,10 @@
+{
+ "agent": 23,
+ "name": "Lift truck",
+ "limit": 1700,
+ "from": {
+  "props": [
+   "lifttruck"
+  ]
+ }
+}

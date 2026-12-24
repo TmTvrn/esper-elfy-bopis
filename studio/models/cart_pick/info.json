@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Your picking cart",
+ "limit": 2300,
+ "from": {
+  "props": [
+   "cart_pick"
+  ]
+ }
+}

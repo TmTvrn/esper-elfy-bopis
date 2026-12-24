@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Sighing Arch",
+ "limit": 5000,
+ "ref": "art-source/landmarks/sighing-arch.jpg",
+ "from": {
+  "props": [
+   "fig_sighing_arch"
+  ]
+ }
+}

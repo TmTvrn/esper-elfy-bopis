@@ -1,0 +1,10 @@
+{
+ "agent": 25,
+ "name": "Workbench",
+ "limit": 1300,
+ "from": {
+  "props": [
+   "workbench_crew"
+  ]
+ }
+}

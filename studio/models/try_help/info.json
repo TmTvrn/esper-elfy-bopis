@@ -1,0 +1,17 @@
+{
+ "agent": 6,
+ "name": "Try-it: Welcome wheel",
+ "limit": 1400,
+ "parts": [
+  "move"
+ ],
+ "from": {
+  "place": "trytop_help",
+  "box": [
+   1.7,
+   2.4,
+   1.7
+  ],
+  "only": "try"
+ }
+}

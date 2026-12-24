@@ -1,0 +1,14 @@
+{
+ "agent": 20,
+ "name": "Jade dining chair",
+ "limit": 300,
+ "from": {
+  "mesh": "Dining / jade chairs",
+  "box": [
+   0.7,
+   8,
+   0.7
+  ],
+  "center": true
+ }
+}

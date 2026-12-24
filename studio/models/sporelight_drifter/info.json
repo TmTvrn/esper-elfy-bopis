@@ -1,0 +1,11 @@
+{
+ "agent": 12,
+ "name": "Sporelight Drifter",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/sporelight_drifter.jpg",
+ "from": {
+  "props": [
+   "fig_sporelight_drifter"
+  ]
+ }
+}

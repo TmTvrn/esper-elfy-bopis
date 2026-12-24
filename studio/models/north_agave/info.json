@@ -1,0 +1,10 @@
+{
+ "agent": 22,
+ "name": "Agave",
+ "limit": 140,
+ "from": {
+  "props": [
+   "north_agave"
+  ]
+ }
+}

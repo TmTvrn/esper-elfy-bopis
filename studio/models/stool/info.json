@@ -1,0 +1,10 @@
+{
+ "agent": 20,
+ "name": "Stool",
+ "limit": 240,
+ "from": {
+  "props": [
+   "north_stool"
+  ]
+ }
+}

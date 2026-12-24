@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Beach lounger",
+ "limit": 520,
+ "from": {
+  "props": [
+   "lounger_out"
+  ]
+ }
+}

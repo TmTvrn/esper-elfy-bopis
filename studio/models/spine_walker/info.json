@@ -1,0 +1,20 @@
+{
+ "agent": 15,
+ "name": "Spine Street crew member",
+ "limit": 1600,
+ "from": {
+  "at": [
+   -37.2,
+   -4.45,
+   24.85
+  ],
+  "turn": 0,
+  "box": [
+   1.2,
+   2.3,
+   1.3
+  ],
+  "only": "peopleB",
+  "face": 60
+ }
+}

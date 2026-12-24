@@ -1,0 +1,11 @@
+{
+ "agent": 9,
+ "name": "Hand: hold",
+ "limit": 1300,
+ "room": 0.1,
+ "from": {
+  "props": [
+   "hand_hold"
+  ]
+ }
+}

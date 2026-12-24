@@ -1,0 +1,19 @@
+{
+ "agent": 13,
+ "name": "Scarfling",
+ "limit": 3600,
+ "from": {
+  "at": [
+   -20.2,
+   0.08,
+   14.3
+  ],
+  "turn": 0.74,
+  "box": [
+   3,
+   3,
+   3
+  ],
+  "only": "mascot0"
+ }
+}

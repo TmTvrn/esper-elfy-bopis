@@ -1,0 +1,11 @@
+{
+ "agent": 5,
+ "name": "Wander Stage",
+ "limit": 5000,
+ "ref": "art-source/landmarks/wander-stage.jpg",
+ "from": {
+  "props": [
+   "fig_wander_stage"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "agent": 26,
+ "name": "Trolley shelter",
+ "limit": 2300,
+ "from": {
+  "props": [
+   "trolleys_out"
+  ]
+ }
+}

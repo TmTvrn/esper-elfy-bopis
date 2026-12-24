@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Balloon weight",
+ "limit": 260,
+ "from": {
+  "props": [
+   "balloon_out"
+  ]
+ }
+}

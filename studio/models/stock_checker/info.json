@@ -1,0 +1,20 @@
+{
+ "agent": 15,
+ "name": "Stock checker",
+ "limit": 2200,
+ "from": {
+  "at": [
+   -50.7,
+   0.06,
+   38.7
+  ],
+  "turn": 0,
+  "box": [
+   1.2,
+   2.6,
+   1.3
+  ],
+  "only": "peopleStock0",
+  "face": 90
+ }
+}

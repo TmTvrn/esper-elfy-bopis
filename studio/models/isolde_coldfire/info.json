@@ -1,0 +1,11 @@
+{
+ "agent": 3,
+ "name": "Isolde Coldfire",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/frost_puff.jpg",
+ "from": {
+  "props": [
+   "fig_isolde_coldfire"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Pluvia Grey",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/rain_belle.jpg",
+ "from": {
+  "props": [
+   "fig_pluvia_grey"
+  ]
+ }
+}

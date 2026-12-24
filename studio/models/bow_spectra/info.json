@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Bow Spectra",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/prism_titan.jpg",
+ "from": {
+  "props": [
+   "fig_bow_spectra"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "agent": 26,
+ "name": "Song stone",
+ "limit": 700,
+ "from": {
+  "props": [
+   "songstone"
+  ]
+ }
+}

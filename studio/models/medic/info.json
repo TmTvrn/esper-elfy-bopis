@@ -1,0 +1,18 @@
+{
+ "agent": 10,
+ "name": "The medic",
+ "limit": 2600,
+ "parts": [
+  "head"
+ ],
+ "from": {
+  "module": "/src/shift/crew-life/figures/index.mjs",
+  "make": "createFigure",
+  "args": [
+   "medic",
+   {
+    "still": true
+   }
+  ]
+ }
+}

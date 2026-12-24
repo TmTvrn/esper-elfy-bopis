@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Order tote",
+ "limit": 320,
+ "from": {
+  "props": [
+   "tote_pick_0"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "agent": 3,
+ "name": "Wrack",
+ "limit": 2400,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/wrack.jpg",
+ "from": {
+  "props": [
+   "fig_wrack"
+  ]
+ }
+}

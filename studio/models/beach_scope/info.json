@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Telescope",
+ "limit": 620,
+ "from": {
+  "props": [
+   "scope_out"
+  ]
+ }
+}

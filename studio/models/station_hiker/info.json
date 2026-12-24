@@ -1,0 +1,20 @@
+{
+ "agent": 14,
+ "name": "Leaf-crested hiker",
+ "limit": 1800,
+ "from": {
+  "at": [
+   8.15,
+   12.02,
+   55.35
+  ],
+  "turn": 0,
+  "box": [
+   1.2,
+   2.2,
+   0.9
+  ],
+  "only": "TREE / canopy",
+  "face": 90
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "agent": 16,
+ "name": "Murmur, neck and head",
+ "limit": 4200,
+ "room": 0.12,
+ "from": {
+  "object": "Murmur",
+  "keep": true
+ }
+}

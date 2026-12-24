@@ -1,0 +1,11 @@
+{
+ "agent": 4,
+ "name": "Lullabane",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/moon_harlequin.jpg",
+ "from": {
+  "props": [
+   "fig_lullabane"
+  ]
+ }
+}

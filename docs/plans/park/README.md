@@ -2,7 +2,7 @@
 
 **P0 · [Environment art and day/night lighting](environment-art.md)** — Read alongside the park brief before the next scene pass.
 
-**[Final low-poly pass · nine agent plans](final-models/README.md)** — which characters and objects still need a finished model, and who makes each.
+**[Final low-poly models · three rounds of nine agent plans](final-models/README.md)** — which characters and objects still need a finished model, and who makes each.
 
 [Theme Park Visual Design · next pass](theme-park-visual-design.md)
 

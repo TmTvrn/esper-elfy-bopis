@@ -1,0 +1,10 @@
+{
+ "agent": 25,
+ "name": "Crew sofa",
+ "limit": 900,
+ "from": {
+  "props": [
+   "sofa_crew"
+  ]
+ }
+}

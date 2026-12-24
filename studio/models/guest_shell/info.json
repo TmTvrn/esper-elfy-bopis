@@ -1,0 +1,21 @@
+{
+ "agent": 1,
+ "name": "Shellback",
+ "limit": 900,
+ "parts": [
+  "head",
+  "arm_left",
+  "fore_left",
+  "arm_right",
+  "fore_right",
+  "leg_left",
+  "shin_left",
+  "leg_right",
+  "shin_right"
+ ],
+ "from": {
+  "props": [
+   "guest_shell_adult_stand"
+  ]
+ }
+}

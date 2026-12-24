@@ -1,0 +1,12 @@
+{
+ "agent": 7,
+ "name": "Lully",
+ "limit": 900,
+ "parts": [
+  "arm"
+ ],
+ "from": {
+  "object": "Tumble Grove · small climber Lully",
+  "keep": true
+ }
+}

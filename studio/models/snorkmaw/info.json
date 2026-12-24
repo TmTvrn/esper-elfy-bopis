@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Snorkmaw",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/hazard_ogre.jpg",
+ "from": {
+  "props": [
+   "fig_snorkmaw"
+  ]
+ }
+}

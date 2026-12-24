@@ -1,0 +1,10 @@
+{
+ "agent": 9,
+ "name": "Shopping trolley",
+ "limit": 700,
+ "from": {
+  "props": [
+   "walk_cart"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Chilled parcel",
+ "limit": 170,
+ "from": {
+  "props": [
+   "parcel_chilled"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "agent": 8,
+ "name": "The chime keeper",
+ "limit": 1800,
+ "from": {
+  "at": [
+   -30.89,
+   13.4,
+   46.1
+  ],
+  "turn": 1.5708,
+  "box": [
+   0.9,
+   1.9,
+   0.75
+  ],
+  "only": "details2.*(flute|post|stone|round|spire|box)"
+ }
+}

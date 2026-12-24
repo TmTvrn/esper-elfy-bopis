@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Beach parasol",
+ "limit": 420,
+ "from": {
+  "props": [
+   "parasol_out"
+  ]
+ }
+}

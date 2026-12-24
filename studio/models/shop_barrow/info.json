@@ -1,0 +1,10 @@
+{
+ "agent": 19,
+ "name": "Barrow",
+ "limit": 700,
+ "from": {
+  "props": [
+   "barrow_out"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "agent": 26,
+ "name": "Rack for hover bikes",
+ "limit": 1700,
+ "from": {
+  "props": [
+   "rack_out"
+  ]
+ }
+}

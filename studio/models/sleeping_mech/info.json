@@ -1,0 +1,19 @@
+{
+ "agent": 13,
+ "name": "The sleeping mech",
+ "limit": 7000,
+ "from": {
+  "at": [
+   1.6,
+   0,
+   66.5
+  ],
+  "turn": 0,
+  "box": [
+   13,
+   6,
+   8
+  ],
+  "only": "Understone · sleeping mech"
+ }
+}

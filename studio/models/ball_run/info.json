@@ -1,0 +1,21 @@
+{
+ "agent": 27,
+ "name": "Ball run",
+ "limit": 2200,
+ "room": 0.1,
+ "from": {
+  "at": [
+   27.4,
+   0.02,
+   33.3
+  ],
+  "turn": 0,
+  "box": [
+   4,
+   3,
+   7
+  ],
+  "only": "ball run",
+  "face": 90
+ }
+}

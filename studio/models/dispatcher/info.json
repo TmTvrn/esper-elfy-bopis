@@ -1,0 +1,19 @@
+{
+ "agent": 15,
+ "name": "Dispatcher",
+ "limit": 2200,
+ "from": {
+  "at": [
+   -28,
+   -4.45,
+   13.2
+  ],
+  "turn": 0,
+  "box": [
+   1.5,
+   2.1,
+   1.6
+  ],
+  "only": "peopleB"
+ }
+}

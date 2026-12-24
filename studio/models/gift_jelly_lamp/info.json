@@ -1,0 +1,14 @@
+{
+ "agent": 18,
+ "name": "Gift: Jelly lamp",
+ "limit": 1200,
+ "room": 0.15,
+ "from": {
+  "module": "/src/shift/guests/gift-models.mjs",
+  "make": "buildGift",
+  "args": [
+   "jelly_lamp"
+  ],
+  "keep": true
+ }
+}

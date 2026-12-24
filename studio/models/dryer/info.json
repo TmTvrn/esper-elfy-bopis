@@ -1,0 +1,10 @@
+{
+ "agent": 25,
+ "name": "Dryer",
+ "limit": 800,
+ "from": {
+  "props": [
+   "dryer"
+  ]
+ }
+}

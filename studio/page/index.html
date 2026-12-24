@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Model studio</title>
+<link rel="icon" href="data:," />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr auto; background: #84878c; color: #16181c; font: 15px/1.4 system-ui, sans-serif; }
+  header, footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: #c9ccd1; }
+  select, button { font: inherit; min-height: 34px; padding: 4px 12px; border: 1px solid #6a6e75; border-radius: 6px; background: #f3f4f6; color: inherit; cursor: pointer; }
+  button[aria-pressed='true'] { background: #24324a; color: #fff; }
+  main { position: relative; display: grid; grid-template-columns: repeat(var(--panes, 3), minmax(0, 1fr)); min-height: 0; }
+  main > div { position: relative; z-index: 1; pointer-events: none; min-width: 0; border-right: 1px solid #6f7278; }
+  main span { position: absolute; left: 10px; top: 8px; font-weight: 600; background: #c9ccd1; padding: 1px 8px; border-radius: 4px; }
+  main img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  #stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  footer { white-space: pre-wrap; min-height: 44px; }
+  .bad { color: #9c1526; font-weight: 600; }
+</style>
+<header>
+  <select id="pick" aria-label="Model"></select>
+  <span id="views"></span>
+  <button id="color">Color</button><button id="gray">Gray</button><button id="black">Black</button><button id="wire">Lines</button>
+  <button id="move">Move parts</button><button id="spin">Turn</button><button id="save">Save sheet</button>
+</header>
+<main id="panes">
+  <canvas id="stage"></canvas>
+</main>
+<footer id="notes"></footer>
+<script type="importmap">
+  {"imports": {"three": "/park/node_modules/three/build/three.module.js", "three/addons/": "/park/node_modules/three/examples/jsm/", "kit": "/park/src/core/model-builder.mjs", "parts": "/park/src/core/model-parts.mjs"}}
+</script>
+<script type="module" src="/studio/page/studio.mjs"></script>
+</html>

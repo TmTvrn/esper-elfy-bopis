@@ -1,0 +1,20 @@
+{
+ "agent": 27,
+ "name": "Climbing hill and slide",
+ "limit": 3600,
+ "room": 0.1,
+ "from": {
+  "at": [
+   31.7,
+   0.02,
+   31.8
+  ],
+  "turn": 0,
+  "box": [
+   6,
+   4,
+   8
+  ],
+  "only": "climbing hill"
+ }
+}

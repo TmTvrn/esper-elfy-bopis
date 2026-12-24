@@ -1,0 +1,10 @@
+{
+ "agent": 23,
+ "name": "Baler",
+ "limit": 1000,
+ "from": {
+  "props": [
+   "baler"
+  ]
+ }
+}

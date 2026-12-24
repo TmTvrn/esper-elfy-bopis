@@ -1,0 +1,11 @@
+{
+ "agent": 3,
+ "name": "Drainspout",
+ "limit": 2400,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/wave_sprite.jpg",
+ "from": {
+  "props": [
+   "fig_drainspout"
+  ]
+ }
+}

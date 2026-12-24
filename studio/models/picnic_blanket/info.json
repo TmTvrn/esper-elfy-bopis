@@ -1,0 +1,10 @@
+{
+ "agent": 21,
+ "name": "Picnic blanket",
+ "limit": 1100,
+ "from": {
+  "props": [
+   "blanket_out"
+  ]
+ }
+}

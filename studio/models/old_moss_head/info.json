@@ -1,0 +1,10 @@
+{
+ "agent": 16,
+ "name": "Old Moss, the head",
+ "limit": 4200,
+ "room": 0.12,
+ "from": {
+  "object": "Old Moss · head",
+  "keep": true
+ }
+}

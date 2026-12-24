@@ -1,0 +1,11 @@
+{
+ "agent": 11,
+ "name": "Periscout",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/goggle_strider.jpg",
+ "from": {
+  "props": [
+   "fig_periscout"
+  ]
+ }
+}

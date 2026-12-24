@@ -1,0 +1,19 @@
+{
+ "agent": 15,
+ "name": "Freight spotter",
+ "limit": 1600,
+ "from": {
+  "at": [
+   -86.25,
+   0.03,
+   64.55
+  ],
+  "turn": 0,
+  "box": [
+   1.6,
+   2.2,
+   1.3
+  ],
+  "only": "freight spotter"
+ }
+}

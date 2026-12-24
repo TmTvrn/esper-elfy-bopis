@@ -1,0 +1,10 @@
+{
+ "agent": 9,
+ "name": "Hedge",
+ "limit": 420,
+ "from": {
+  "props": [
+   "hedge"
+  ]
+ }
+}

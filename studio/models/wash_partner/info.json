@@ -1,0 +1,19 @@
+{
+ "agent": 15,
+ "name": "Wash bay partner",
+ "limit": 1800,
+ "from": {
+  "at": [
+   -63.5,
+   0.1,
+   83.5
+  ],
+  "turn": 0,
+  "box": [
+   1.3,
+   1.9,
+   1.2
+  ],
+  "only": "SweepVolt . crew"
+ }
+}

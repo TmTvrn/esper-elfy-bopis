@@ -1,0 +1,10 @@
+{
+ "agent": 26,
+ "name": "Pod charger",
+ "limit": 560,
+ "from": {
+  "props": [
+   "charger_out"
+  ]
+ }
+}

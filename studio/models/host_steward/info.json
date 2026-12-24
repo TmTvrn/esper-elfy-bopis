@@ -1,0 +1,18 @@
+{
+ "agent": 2,
+ "name": "Host: steward",
+ "limit": 2800,
+ "parts": [
+  "head",
+  "left",
+  "right"
+ ],
+ "from": {
+  "object": "host steward",
+  "box": [
+   2.6,
+   1.85,
+   1.3
+  ]
+ }
+}

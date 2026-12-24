@@ -1,0 +1,18 @@
+{
+ "agent": 10,
+ "name": "Pell",
+ "limit": 4400,
+ "parts": [
+  "head"
+ ],
+ "from": {
+  "module": "/src/shift/crew-life/figures/index.mjs",
+  "make": "createFigure",
+  "args": [
+   "pell",
+   {
+    "still": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "agent": 4,
+ "name": "Scoreblaze",
+ "limit": 2600,
+ "ref": "art-source/shelf-atlas/display-lab/casting/refs/scoreblaze.jpg",
+ "from": {
+  "props": [
+   "fig_scoreblaze"
+  ]
+ }
+}

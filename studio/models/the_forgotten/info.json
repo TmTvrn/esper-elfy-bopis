@@ -1,0 +1,11 @@
+{
+ "agent": 5,
+ "name": "The Forgotten",
+ "limit": 5000,
+ "ref": "art-source/landmarks/the-forgotten.jpg",
+ "from": {
+  "props": [
+   "fig_the_forgotten"
+  ]
+ }
+}

@@ -5,6 +5,7 @@ Where things live. The [design guide](docs/index.html) holds the decisions; this
 | Folder | Purpose |
 | --- | --- |
 | [`park/`](park/README.md) | **The game.** The Wonder Wheel park: `src/` the code by land and by job, `plan/` the floor plan in Python, `data/` what the plan writes, `assets/` pictures and models, `tools/` build, bakes and checks, `docs/` its own documents. [ARCHITECTURE.md](park/ARCHITECTURE.md) says how they fit together. |
+| [`studio/`](studio/README.md) | The gray work area. Agents make one model at a time beside the old one and its reference, then publish it for review. `models/` has a folder for each. |
 | [`archive/`](archive/README.md) | Retired builds, still runnable. `gray-store/` is the old `game/` (order 4471). |
 | [`art-source/shelf-atlas/display-lab/`](art-source/shelf-atlas/display-lab/README.md) | Archived build, living art source: Display Lab and the **Explore store**. The park's figures and logos are made from its originals. `floor/` is the walkable store (`play.js`), `lab/` the bay renderer, `tools/` its server (`serve.mjs`), tests and print scripts, `studies/` per-seat art work. |
 | [`art-source/`](art-source/) | Other art sources and their license records: departments, landmarks, prompts, toy tests and the shelf atlas pages. |

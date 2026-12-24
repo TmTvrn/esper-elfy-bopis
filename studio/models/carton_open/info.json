@@ -1,0 +1,10 @@
+{
+ "agent": 24,
+ "name": "Open carton",
+ "limit": 160,
+ "from": {
+  "props": [
+   "carton_open"
+  ]
+ }
+}

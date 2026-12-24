@@ -1,0 +1,20 @@
+{
+ "agent": 15,
+ "name": "Cargo hand",
+ "limit": 2200,
+ "from": {
+  "at": [
+   -27.25,
+   -4.45,
+   8.4
+  ],
+  "turn": 0,
+  "box": [
+   1.3,
+   2.1,
+   1.3
+  ],
+  "only": "peopleB",
+  "face": 180
+ }
+}
