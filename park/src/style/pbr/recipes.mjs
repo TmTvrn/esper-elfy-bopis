@@ -42,12 +42,12 @@ export const RECIPES = {
   },
   // Cast brass: bright where hands touch it, brown in the hollows, a breath of green where water stood.
   brass: {
-    a: '#f29a4c', b: '#6b3517', c: '#4f9a86', k: [0, 0, 0, 0], rough: 0.3, wear: 0.5, coat: 0, metal: 1,
+    a: '#eda052', b: '#5a3016', c: '#4f9a86', k: [0, 0, 0, 0], rough: 0.24, wear: 0.5, coat: 0, metal: 1,
     high: 'return (fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012;',
-    paint: `float old=smoothstep(.28,.85,(1.-open)*.75+nook*.55+fbm(p*7.)*.55-.12);
-      col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.25+.03,rim*.8);metal=.88;
+    paint: `float old=smoothstep(.22,.8,(1.-open)*.7+nook*.7+fbm(p*7.)*.62-.1);
+      col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.25+.03,rim*.8);
       float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
-      metal=.88-.7*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;`,
+      metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;`,
   },
   // Brushed or turned steel, tin and pewter. q.x runs along the brushing.
   steel: {
@@ -100,9 +100,9 @@ export const RECIPES = {
   // Three-ply rope. The kit's rope() gives it uv: along, and around.
   rope: {
     a: '#c9a36a', b: '#6f4a28', c: '#efd9ab', k: [0, 0, 0, 0], rough: 0.88, wear: 0.4, coat: 0,
-    head: 'float ply(vec2 u){return abs(fract(u.x*18.+u.y*3.)-.5)*2.;}',
+    head: 'float ply(vec2 u){return abs(fract(u.x*24.+u.y*8.)-.5)*2.;}',
     high: 'float s=ply(vUvS);return sqrt(max(0.,1.-s*s))*.0055+n3(vec3(vUvS.x*160.+vUvS.y*20.,vUvS.y*40.,1.))*.0009*uNear;',
-    paint: `float s=ply(vUvS),hair=n3(vec3(vUvS.x*150.+vUvS.y*26.,vUvS.y*46.,3.));col=mix(uA,uB,smoothstep(.55,1.,s)*.85)*(.72+.5*hair);col=mix(col,uC,smoothstep(.55,.85,mid)*.35);rough=.9;`,
+    paint: `float s=ply(vUvS),hair=n3(vec3(vUvS.x*150.+vUvS.y*26.,vUvS.y*46.,3.));col=mix(uA,uB,smoothstep(.62,1.,s)*.6)*(.72+.5*hair);col=mix(col,uC,smoothstep(.55,.85,mid)*.35);rough=.9;`,
   },
   // Woven cloth: towels, sails, aprons, mats. uK.x threads per meter, uK.y soft pile. uC tints the hem and folds.
   cloth: {
@@ -157,6 +157,6 @@ export const RECIPES = {
   lamp: {
     a: '#ff9a2e', b: '#c96a1c', c: '#ffe3a0', k: [1.5, 0, 0, 0], rough: 0.3, wear: 0, coat: 0.4,
     high: 'return (n3(q*18.)-.5)*.0010;',
-    paint: `float hot=pow(abs(dot(normalize(cameraPosition-vP),n)),3.);col=uB*.4;glow=mix(uA*.75,uC,hot*.8)*(.5+.6*hot)*uK.x*(.9+.2*mid)*(1.-.35*nook);`,
+    paint: `float hot=pow(abs(dot(normalize(cameraPosition-vP),n)),3.);col=uB*.4;glow=mix(uA*.8,uC*1.5,hot*.9)*(.5+1.5*hot)*uK.x*(.9+.2*mid)*(1.-.35*nook);`,
   },
 }

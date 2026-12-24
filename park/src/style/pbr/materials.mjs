@@ -149,6 +149,20 @@ export function mat(name, o = {}) {
             RE_Direct(lit,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}}`,
         )
         .replace(
+          '#include <lights_fragment_maps>',
+          `#include <lights_fragment_maps>
+          #if defined(RE_IndirectSpecular)&&!defined(STREAKS)
+          {// polished things live from contrast: deepen the room in the mirror, and let the bright way in stand in it as two tall panes
+          vec3 e=normalize(vP-cameraPosition),m=reflect(e,normalize(normal*mat3(viewMatrix)));float soft=.05+gR*.55,turn=atan(m.x,m.z);
+          float pane=smoothstep(-soft,soft,.16-abs(abs(turn+.45)-.24))*smoothstep(-soft,soft,.36-abs(m.y-.3))*step(0.,m.z);
+          float lum=dot(radiance,vec3(.3,.59,.11));radiance*=mix(.32,1.5,smoothstep(.04,.5,lum));radiance+=uFront*pane*.42*(1.-.6*gR);
+          #ifdef USE_CLEARCOAT
+          clearcoatRadiance+=uFront*pane*.30;
+          #endif
+          }
+          #endif`,
+        )
+        .replace(
           '#include <aomap_fragment>',
           `{float open=clamp(gOpen.r,0.,1.),o=mix(.12,1.,open);
           #ifdef STREAKS

@@ -17,5 +17,6 @@ export const LIGHT = {
     {at: [2.82, 2.5, -3.4], color: '#ffc061', power: 0.9, size: 0.12}, // star lamps, right branch
     {at: [5.2, 2.15, -6.9], color: '#ffc061', power: 1.4, size: 0.08}, // over the mirrors
     {at: [0.3, 2.2, -8.2], color: '#ffe0b0', power: 1.6, size: 0.3}, // soft light on the shelves
+    {at: [-2.55, 0.86, -3.0], color: '#ffb45e', power: 0.35, size: 0.06}, // in the door of the red house
   ],
 }

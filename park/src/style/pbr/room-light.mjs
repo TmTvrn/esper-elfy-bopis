@@ -6,7 +6,7 @@
 // All of it is read only by the materials of materials.mjs, so the rest of the park does not get slower.
 import * as T from 'three'
 
-export const LAMPS = 10
+export const LAMPS = 12
 const blank = new T.Data3DTexture(new Uint8Array([255, 255]), 1, 1, 1)
 Object.assign(blank, {format: T.RGFormat, unpackAlignment: 1, needsUpdate: true})
 export const room = {
