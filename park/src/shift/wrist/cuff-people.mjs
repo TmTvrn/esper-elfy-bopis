@@ -1,5 +1,6 @@
 // Two pages about people: what they wrote, and who is here today.
-import {make, pod, button, bubble, createFace, nothing, showMore, whoFace} from './kit.mjs'
+import {make, button, bubble, createFace, nothing, showMore, whoFace} from './kit.mjs'
+import {thicken, faced, orb, HUE} from './thick-glass.mjs'
 
 /** A face that looks to the side, for a page with nobody on it. */
 const somebody = smile => {
@@ -8,6 +9,9 @@ const somebody = smile => {
   f.step(0.4)
   return f.el
 }
+const HUES = ['#ff8f7a', '#7fd6ff', '#c7a4ff', '#ffd25e', '#7fe3b4', '#ff9fcb', '#9fb4ff']
+/** The crew have their own colors; a stranger's comes from the name, the same every time. */
+const hueOf = (id, name) => HUE[id] || HUES[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % HUES.length]
 /** ask: {act, portrait(id), when(message): what the clock said, fresh(message): not seen until now}. */
 export function createMessagesPage(ask) {
   const box = make('div', 'talks'),
@@ -21,7 +25,10 @@ export function createMessagesPage(ask) {
         replies: m.reply,
         answer: id => ask.act('reply', m.id != null ? {message: m.id, id} : id),
       }),
-      e = make('div', `talk ${m.reply?.length ? 'asks' : ''} ${ask.fresh?.(m) ? 'fresh' : ''}`, [whoFace(name, ask.portrait?.(m.from)), b])
+      e = make('div', `talk ${m.reply?.length ? 'asks' : ''} ${ask.fresh?.(m) ? 'fresh' : ''}`, [
+        orb(whoFace(name, ask.portrait?.(m.from)), hueOf(m.from, name)),
+        thicken(b),
+      ])
     b.querySelector('p').before(make('div', 'by', [make('b', '', name), make('small', '', ask.when?.(m) || '')]))
     e.style.setProperty('--i', i)
     return e
@@ -46,7 +53,6 @@ export function createMessagesPage(ask) {
     },
   }
 }
-const HUES = ['#ff8f7a', '#7fd6ff', '#c7a4ff', '#ffd25e', '#7fe3b4', '#ff9fcb', '#9fb4ff']
 export function createCrewPage(ask) {
   const box = make('div', 'crewlist'),
     el = showMore(make('div', 'page crew', box))
@@ -64,22 +70,20 @@ export function createCrewPage(ask) {
       was = key
       box.classList.toggle('dw-arrive', first)
       const cards = v.crew.map((c, i) => {
-        const face = whoFace(c.name, ask.portrait?.(c.id)),
-          e = pod(
-            [
-              face,
-              make('div', 'grow', [
-                make('small', '', [make('b', '', c.name), c.role && `, ${c.role.toLowerCase()}`]),
-                make('div', 'doing', c.doing),
-              ]),
-              c.here &&
-                /runner/i.test(c.role) &&
-                waiting &&
-                button({label: `Bay ${waiting.car.bay}, please`, icon: 'runner', small: true, press: () => ask.act('runner', waiting.no)}),
-            ],
-            {shape: i % 2 ? 'pod' : 'bean', cls: 'crewcard ' + (c.here ? '' : 'away'), flat: true},
-          )
-        face.style.setProperty('--hue', HUES[i % HUES.length])
+        const e = make('div', 'crewcard ' + (c.here ? '' : 'away'), [
+          orb(whoFace(c.name, ask.portrait?.(c.id)), hueOf(c.id, c.name)),
+          make('div', 'grow', [
+            make('div', 'words', [
+              make('small', '', [make('b', '', c.role ? c.name + ',' : c.name), c.role && ` ${c.role.toLowerCase()}`]),
+              make('div', 'doing', c.doing),
+            ]),
+            c.here &&
+              /runner/i.test(c.role) &&
+              waiting &&
+              button({label: `Bay ${waiting.car.bay}, please`, icon: 'runner', small: true, press: () => ask.act('runner', waiting.no)}),
+          ]),
+        ])
+        thicken(e, {path: faced})
         e.style.setProperty('--i', i)
         return [!c.here, e]
       })

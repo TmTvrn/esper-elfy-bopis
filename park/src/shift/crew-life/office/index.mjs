@@ -7,9 +7,15 @@ import {portraits} from '../portraits.mjs'
 import {hold} from '../scene.mjs'
 import {makeRng} from '../../../core/seeded-rng.mjs'
 import {CSS} from './style.mjs'
+import {folder, STAMP} from './folder.mjs'
+import {thicken, bubbles} from '../../wrist/thick-glass.mjs'
 
 const HOUR = 19.3, // the day is over, whatever the park's clock says; the result that follows has the same light
-  HIS = {r: [22, 5, 26, 18], bow: 2}, // a drop whose corner points up at him; two lines never touch its edge
+  HIS = {r: [0.5, 5, 0.5, 0.5], bow: 0}, // a drop whose corner points up at him; two lines never touch its edge
+  LONG = {r: [0.5, 0.5, 0.5, 0.5], bow: 0},
+  // a little air in both ends of the glass
+  drops = (w, h, u) => bubbles([[w - h * 0.42, h * 0.3, 4 * u], [w - h * 0.27, h * 0.42, 2.4 * u], [w - h * 0.36, h * 0.72, 3.4 * u], [h * 0.36, h * 0.7, 3 * u]]),
+  air = (w, h, u) => bubbles([[w - 24 * u, h * 0.36, 3.4 * u], [w - 16 * u, h * 0.52, 2 * u], [w - 21 * u, h * 0.72, 2.8 * u]]),
   TICK = '<svg class="cl-box" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.500 9.500 17.500C11.500 11 16 4 23 -1"/></svg>',
   STAR = '<svg class="cl-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.200 14.900 8.600 21.900 9.400 16.700 14.100 18.100 21 12 17.500 5.900 21 7.300 14.100 2.100 9.400 9.100 8.600Z"/></svg>'
 
@@ -47,6 +53,7 @@ export function createOfficeScreen({kit}) {
     s.said?.remove()
     s.said = bubble({text, right: true})
     skinOf(s.said).shape(HIS)
+    thicken(s.said, {within: air})
     s.wall.append(s.said)
     if (punch) kit.parts.sound?.play('hush', {seconds: 1.4})
     const secs = kit.parts.sound?.play('speak', {
@@ -57,7 +64,12 @@ export function createOfficeScreen({kit}) {
     s.room.boss.say(secs || Math.min(4, 0.4 + text.length * 0.035))
   }
 
-  const next = label => button({label, key: 'Enter', tone: 'action', big: true, press: () => live?.steps.shift()?.()})
+  /** The one button under the paper: honey in a wall of blue glass. */
+  const onward = (label, press) => {
+    const b = button({label, key: 'Enter', tone: 'action', big: true, press, shape: LONG})
+    return thicken(b, {within: drops})
+  }
+  const next = label => onward(label, () => live?.steps.shift()?.())
   /** What the button under a filed form leads to. Its bill always follows the last one. */
   const ahead = () => (live.steps[0]?.form ? 'Next form' : 'See the bill')
   const pick = list => list[Math.floor(live.rng.next() * list.length)]
@@ -69,16 +81,15 @@ export function createOfficeScreen({kit}) {
     say(pick(TALK[kind]).replace('{n}', crash), crash || kind === 'poor' ? 'flat' : 'glad', kind === 'great' ? 'cheer' : 'idle')
     const field = (name, value) => make('div', 'cl-field', [make('small', '', name), make('b', '', String(value))])
     const go = next('Carry on')
-    card(
-      printed('filed', {
-        cls: 'folder',
-        tab: `${r.name}, filed`,
-        top: make('div', 'cl-top', [make('div', 'cl-count', numeral(r.score)), make('b', 'cl-what', 'Smile Score')]),
-        middle: make('div', 'cl-middle', make('div', 'cl-fields', [field('On time', r.onTime), field('Late', r.late), field('Lost', r.lost), field('Wrong', r.wrong)])),
-        actions: go,
-      }),
-      go,
-    )
+    const e = printed('filed', {
+      cls: 'folder',
+      tab: `${r.name}, filed`,
+      top: make('div', 'cl-top', [make('div', 'cl-count' + (r.score > 99 ? ' full' : ''), numeral(r.score)), make('b', 'cl-what', 'Smile Score'), {html: STAMP}]),
+      middle: make('div', 'cl-middle', make('div', 'cl-fields', [field('On time', r.onTime), field('Late', r.late), field('Lost', r.lost), field('Wrong', r.wrong)])),
+      actions: go,
+    })
+    folder(e.querySelector('.cl-lift'), e.querySelector('.cl-tab'))
+    card(e, go)
   }
 
   /** The head of form 7-B: its name, and its number set as large as the numbers of forms are. */
@@ -259,7 +270,7 @@ export function createOfficeScreen({kit}) {
         })
       })
     }
-    const go = button({label: 'Hand back the cuff', key: 'Enter', tone: 'action', big: true, press: gone})
+    const go = onward('Hand back the cuff', gone)
     letter(WRITE_UP[4], 4, '', go)
     function story(lines, label, then) {
       s.screen.close()
@@ -269,7 +280,7 @@ export function createOfficeScreen({kit}) {
         p.style.setProperty('--i', i)
         return p
       })
-      const btn = button({label, key: 'Enter', tone: 'action', big: true, press: then})
+      const btn = onward(label, then)
       s.screen = openScreen({inside: make('div', 'cl-story', [...ps, btn]), first: btn, back: () => true, hour: HOUR})
     }
   }
