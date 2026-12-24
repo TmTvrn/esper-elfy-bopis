@@ -62,6 +62,7 @@ export function boat(s, {L, tall, cols, big, small, mark, markOn = 'big', mast =
     top = tall - 0.035
   add('wood', h.wood)
   add(cols.deck ? 'deck' : 'pale', h.deck)
+  const face = Math.sign(Math.cos(yaw)) || 1
   const mk = cols.mast ? 'mast' : 'wood'
   add(mk, turned([[L * 0.022, H * 0.5], [L * 0.02, tall - 0.03], [0, tall - 0.028]], 8).translate(mx, 0, 0))
   add('wood', join([ball(L * 0.035, 1).translate(mx, tall - 0.012, 0), new T.BoxGeometry(L * 0.1, L * 0.03, L * 0.06).translate(mx - L * 0.1, H * 0.86, 0)]))
@@ -72,7 +73,7 @@ export function boat(s, {L, tall, cols, big, small, mark, markOn = 'big', mast =
       from = [mx + Math.sign(plan.reach) * L * 0.028, foot, 0],
       f = sailPoint(from, head, clew, L * 0.09),
       bands = plan.bands || [plan.color]
-    bands.forEach((color, i) => add(color, sheet((u, v) => f(plan.reach > 0 ? u : 1 - u, (i + v) / bands.length), 6, bands.length > 1 ? 2 : 7)))
+    bands.forEach((color, i) => add(color, sheet((u, v) => f(plan.reach * face > 0 ? u : 1 - u, (i + v) / bands.length), 6, bands.length > 1 ? 2 : 7)))
     const line = (g, n = 10) => Array.from({length: n + 1}, (_, i) => f(...g(i / n)))
     for (const g of [t => [0, t], t => [1, t], t => [t, 0]]) add('pale', tube(line(g), L * 0.01, {n: 5, straight: true}))
     // boom under the foot of the sail
@@ -80,7 +81,7 @@ export function boat(s, {L, tall, cols, big, small, mark, markOn = 'big', mast =
     add('pale', ball(L * 0.025, 0).translate(clew[0] + Math.sign(plan.reach) * L * 0.045, foot - 0.006, 0))
     // a stay from the masthead to the end of the deck
     add('wood', tube([[mx, tall - 0.04, 0], [Math.sign(plan.reach) * L * 0.49, H * 1.1, 0]], 0.0022, {n: 4, straight: true}))
-    if (which === markOn && mark) for (const m of MARKS[mark.name]) add(mark.color, tube(m.map(([u, v]) => f(u, v, 0.006)), L * 0.021, {n: 5, straight: true}))
+    if (which === markOn && mark) for (const m of MARKS[mark.name]) add(mark.color, tube(m.map(([u, v]) => f(u, v, 0.006 * face)), L * 0.021, {n: 5, straight: true}))
   }
   // pennant
   add(big.color ?? big.bands[0], slab([[0, 0], [-L * 0.17, L * 0.025], [-L * 0.11, L * 0.045], [-L * 0.17, L * 0.072], [0, L * 0.085]], 0.005, 0).translate(mx, tall - L * 0.11, -0.0025))

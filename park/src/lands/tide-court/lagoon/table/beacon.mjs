@@ -29,40 +29,30 @@ export function beacon(s) {
   // the landing step, toward the Plip and the guest
   put(s, 'cream', prism([[0.2, -3.66], [0.31, -3.685], [0.34, -3.57], [0.235, -3.55]], WATER - 0.04, WATER + 0.024, 0.01))
   put(s, 'cream', prism([[0.3, -3.67], [0.39, -3.69], [0.4, -3.6], [0.33, -3.59]], WATER - 0.02, WATER + 0.046, 0.01))
-  // the keeper: he leans a little toward the step and lifts the lantern over his head
-  const at = (dx, y, dz = 0) => ({at: [X + dx, y, Z + dz]})
-  const stack = (look, size, seed, dx, y, dz, tip) => put(s, look, pebble(...size, seed, 8), {at: [X + dx, y, Z + dz], turn: [0.06, seed, tip]})
-  for (const e of [-1, 1]) stack('rock', [0.04, 0.03, 0.055], 3 + e, e * 0.047, 0.866, 0.045, 0)
-  // belly, chest, head
-  stack('red', [0.088, 0.068, 0.078], 21, 0.004, 0.928, 0, 0.1)
-  stack('cream', [0.07, 0.048, 0.062], 22, -0.006, 1.02, 0.008, -0.1)
-  stack('cream', [0.062, 0.05, 0.055], 24, 0.002, 1.098, 0.026, 0.05)
-  for (const e of [-1, 1]) {
-    put(s, 'wet', ball(0.0135, 1), at(e * 0.023, 1.102, 0.075))
-    put(s, 'cream', ball(0.0045, 0), at(e * 0.019, 1.108, 0.088))
-  }
-  // a small cape of old red paint and the flat hat stone
-  put(s, 'red', turned([[0.08, 0], [0.076, 0.02], [0.044, 0.048], [0.02, 0.052]], 9), at(-0.003, 1.024, 0.008))
-  stack('red', [0.072, 0.022, 0.064], 26, 0, 1.146, 0.02, 0.08)
-  // arms: two long stones each, from the shoulders up to the dish
-  for (const e of [-1, 1]) {
-    put(s, 'rock', tube([[e * 0.058, 1.035, 0.008], [e * 0.108, 1.085, 0.018], [e * 0.112, 1.11, 0.022]], t => 0.022 + 0.005 * Math.sin(t * Math.PI), {n: 7}), at(0, 0))
-    put(s, 'rock', tube([[e * 0.112, 1.11, 0.022], [e * 0.094, 1.165, 0.03], [e * 0.042, 1.196, 0.034]], t => 0.021 - 0.005 * t, {n: 7}), at(0, 0))
-    put(s, 'cream', pebble(0.027, 0.025, 0.025, 40 + e, 6), at(e * 0.112, 1.11, 0.022))
-    put(s, 'cream', pebble(0.022, 0.018, 0.02, 44 + e, 6), at(e * 0.042, 1.196, 0.034))
-  }
-  // the lantern: a brass dish, four posts, a red roof and a knob
-  const lz = 0.03,
-    y = 1.2
-  put(s, 'brass', turned([[0, 0], [0.03, 0], [0.056, 0.014], [0.056, 0.022], [0, 0.022]], 8), at(0, y, lz))
-  put(s, 'lamp', turned([[0.03, 0], [0.038, 0.018], [0.036, 0.055], [0.022, 0.068]], 8), at(0, y + 0.022, lz))
+  // the keeper: four flat sea-worn stones, each a little smaller, set off and tilted
+  const flat = (look, w, h, seed, dx, y, dz, tip, lean) => put(s, look, pebble(w * 0.53, h / 2, w * 0.42, seed, 9), {at: [X + dx, y, Z + dz], turn: [lean, 0.3 * Math.sin(seed), tip]})
+  flat('cream', 0.172, 0.09, 21, 0.008, 0.915, 0, 0.07, 0.02)
+  flat('red', 0.152, 0.082, 25, -0.008, 0.993, 0.006, -0.09, 0.03)
+  flat('cream', 0.122, 0.088, 24, 0.004, 1.07, 0.012, 0.06, 0.04)
+  flat('red', 0.102, 0.07, 26, -0.006, 1.14, 0.014, -0.1, -0.02)
+  // his face: two dents in the third stone
+  for (const e of [-1, 1]) put(s, 'dark', ball(0.012, 1), {at: [X + 0.004 + e * 0.022, 1.072, Z + 0.052], size: [1, 1.25, 0.55]})
+  // one arm: a long bent stone from the shoulder that holds the lamp out over the step
+  const reach = [[X - 0.052, 1.0, Z + 0.01], [X - 0.11, 1.075, Z + 0.035], [X - 0.116, 1.2, Z + 0.06], [X - 0.14, 1.262, Z + 0.075], [X - 0.18, 1.268, Z + 0.09]]
+  put(s, 'rock', tube(reach, t => 0.031 - 0.017 * t, {n: 5, straight: true}))
+  put(s, 'cream', pebble(0.03, 0.028, 0.03, 41, 7), {at: [X - 0.052, 1.004, Z + 0.012]})
+  // the lantern hangs from it: brass dish and roof, the warm body between four posts
+  const [lx, ly, lz] = [X - 0.182, 1.13, Z + 0.092]
+  const at = y => ({at: [lx, ly + y, lz]})
+  put(s, 'brass', ring(0.012, 0.004, {n: 10, m: 5}), at(0.128))
+  put(s, 'brass', turned([[0, 0], [0.028, 0], [0.05, 0.012], [0.05, 0.018], [0, 0.018]], 8), at(0))
+  put(s, 'lamp', turned([[0.033, 0], [0.046, 0.018], [0.045, 0.05], [0.03, 0.072]], 8), at(0.018))
   for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * TAU + 0.55
-    put(s, 'brass', tube([[0.045 * Math.cos(a), 0, 0.045 * Math.sin(a)], [0.045 * Math.cos(a), 0.072, 0.045 * Math.sin(a)]], 0.0055, {n: 5, straight: true}), at(0, y + 0.02, lz))
+    const a = (i / 4) * TAU + 0.55,
+      [u, v] = [0.047 * Math.cos(a), 0.047 * Math.sin(a)]
+    put(s, 'brass', tube([[u, 0, v], [u, 0.072, v]], 0.004, {n: 5, straight: true}), at(0.016))
   }
-  put(s, 'red', turned([[0.052, 0], [0.068, 0.006], [0.064, 0.016], [0.024, 0.046], [0, 0.05]], 8), at(0, y + 0.09, lz))
-  put(s, 'brass', ball(0.012, 1), at(0, y + 0.148, lz))
-  put(s, 'brass', ring(0.012, 0.0035, {n: 10, m: 5}), at(0, y + 0.168, lz))
+  put(s, 'brass', turned([[0.052, 0], [0.056, 0.006], [0.022, 0.028], [0, 0.032]], 8), at(0.088))
 }
 /** A mooring float with a ring, where the cream boat is tied. */
 export function float(s, x, z) {
