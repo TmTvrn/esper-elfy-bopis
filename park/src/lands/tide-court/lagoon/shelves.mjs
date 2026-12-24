@@ -4,6 +4,7 @@
 import {Set3, block, turned, slab, tube, ring, PI} from '../../../style/pbr/kit.mjs'
 import {dress} from './shelves/top.mjs'
 import {LOOK} from './shelves/looks.mjs'
+import {waterLight} from './shelves/water.mjs'
 
 export const ready = true
 
@@ -30,15 +31,16 @@ function wallCase(s) {
     s.add('paintedWood', block(w - 0.016, 4.7, 0.1, 0.018), {at: [-4.85 + (i + 0.5) * w, 2.35, -11.6], ...(i % 2 ? LOOK.wallB : LOOK.wallA)})
   }
   s.add('paintedWood', block(9.3, 4.7, 0.02, 0), {at: [-0.2, 2.35, -11.66], ...LOOK.wallB}) // so no gap looks through
+  s.add('paintedWood', block(7.9, 1.98, 0.02, 0), {at: [-0.25, 1.05, -11.535], ...LOOK.back}) // the wall shelf's own back, or it reads as a wire rack
   const posts = [-4.22, -1.9, 0.14, 2.2, 3.72],
     ends = [-4.25, -1.9, 0.14, 2.2, 3.75]
   for (const x of posts) {
-    for (const z of [-11.075, -11.51]) {
-      s.add('paintedWood', block(0.062, 2.05, 0.062, 0.012), {at: [x, 1.025, z], ...LOOK.post})
-      s.add('paintedWood', block(0.092, 0.06, 0.092, 0.016), {at: [x, 0.03, z], ...LOOK.dark})
+    for (const [z, wide] of [[-11.075, 0.09], [-11.51, 0.062]]) {
+      s.add('paintedWood', block(wide, 2.05, 0.062, 0.012), {at: [x, 1.025, z], ...LOOK.post})
+      s.add('paintedWood', block(wide + 0.03, 0.06, 0.092, 0.016), {at: [x, 0.03, z], ...LOOK.dark})
     }
     // a collar and a head block where the roof rests
-    s.add('paintedWood', block(0.1, 0.05, 0.11, 0.014), {at: [x, 2.02, -11.09], ...LOOK.dark})
+    s.add('paintedWood', block(0.125, 0.05, 0.11, 0.014), {at: [x, 2.02, -11.09], ...LOOK.dark})
     for (const top of [0.55, 1.0, 1.6, 2.04]) s.add('wood', wedge, {at: [x - 0.014, top - (top > 2 ? 0.02 : 0.03), -11.11], turn: [0, PI / 2, 0], ...LOOK.woodDark})
     s.add('brass', turned([[0.02, 0], [0.018, 0.008], [0.008, 0.015], [0, 0.016]], 8), {at: [x, 2.07, -11.05], turn: [PI / 2, 0, 0], ...LOOK.brass})
   }
@@ -90,5 +92,6 @@ export function build() {
   wallCase(s)
   island(s)
   dress(s)
-  return {group: s.finish()}
+  const tick = waterLight(s)
+  return {group: s.finish(), tick}
 }
