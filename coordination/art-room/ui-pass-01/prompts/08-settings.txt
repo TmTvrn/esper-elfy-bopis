@@ -1,0 +1,39 @@
+The attached screenshot is a rough blockout from our game, an early draft of one screen. Redraw it as the final, shipped version: the finished, released screen of a AAA game, refined by a world-class UI art team.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. You ride a cart through glowing lands, pick orders and hand them to alien guests. The mood is warm, odd, funny and premium.
+
+The second attached image is the finished "Wrist device: orders" screen from this same set. Match its typefaces, glass, icon style and finish. Take the layout and content only from the first image.
+
+THIS SCREEN: Settings. A calm page of switches and a slider.
+
+KEEP FROM THE DRAFT
+- The composition and camera. Every panel, button, icon and picture stays in the same place at about the same size.
+- The typography is already in the correct spot. Keep every word, number and line break where it is, spelled exactly as listed below. Add no words and leave none out.
+- The meaning of the colors: amber marks the one thing to do next, aqua marks what is selected, coral red means late or wrong, green means good.
+- The characters' identities: same species, colors, faces and clothes. No humans.
+
+UPDATE THE FONTS
+- The current lettering is a stand-in. Replace it with custom typefaces drawn for this game that match its look: a characterful display face for names, numbers, titles and buttons, and a calm companion face for sentences.
+- Numbers must be instantly readable at a glance. Small text stays crisp, high in contrast and correctly spelled.
+- Use the same two typefaces on every screen of this set.
+
+THE MATERIAL
+- One sheet of thick alien water-glass in warm evening peach, hanging with its five tabs from one thin living stem, over the dimmed front menu. Bright rim, light pooled along the bottom. Keep the area under the words calm and nearly solid.
+- Switches and slider are small, touchable glass instruments with a drop of water inside that moves.
+
+WHAT MATTERS MOST HERE
+Clarity comes first here: generous spacing, straight text edges, thin dividers. On and off must be obvious without color. Everything the other settings pages need could be built from these parts.
+
+EXACT WORDS ON THE SCREEN (the slashes and notes in brackets are not part of the text)
+Tabs: "Your day" (selected), "Comfort", "Controls", "Seeing", "Sound". Title: "Settings".
+"Relaxed day / Patient guests, a line on the floor, ping always ready, no write-ups. / Off"
+"Clock speed / How fast the working day passes. / Slower / Faster / 100%"
+"Steering help / The cart straightens itself out of walls and corners. / Off"
+"Seated view / Look from the height of a wheelchair. / Off"
+"Tips / Ottaline and the others explain everything once more. / Show again"
+Button: "Back".
+
+FINISH
+- One coherent art direction, confident hierarchy, richer materials, refined icons drawn as one family, precise edges and purposeful light. Beautiful without getting busier.
+- It has to look like a real in-game screen that could be built: a straight-on, full-screen capture. No mockup frame, no device around it, no annotations, no watermark, no logos of real brands.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, show the whole screen and extend the background above and below. Do not crop anything.

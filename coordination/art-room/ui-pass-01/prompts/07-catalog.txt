@@ -1,0 +1,36 @@
+The attached screenshot is a rough blockout from our game, an early draft of one screen. Redraw it as the final, shipped version: the finished, released screen of a AAA game, refined by a world-class UI art team.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. You ride a cart through glowing lands, pick orders and hand them to alien guests. The mood is warm, odd, funny and premium.
+
+The second attached image is the finished "Wrist device: orders" screen from this same set. Match its typefaces, glass, icon style and finish. Take the layout and content only from the first image.
+
+THIS SCREEN: Catalog. The collection of every toy the player has ever picked.
+
+KEEP FROM THE DRAFT
+- The composition and camera. Every panel, button, icon and picture stays in the same place at about the same size.
+- The typography is already in the correct spot. Keep every word, number and line break where it is, spelled exactly as listed below. Add no words and leave none out.
+- The meaning of the colors: amber marks the one thing to do next, aqua marks what is selected, coral red means late or wrong, green means good.
+- The characters' identities: same species, colors, faces and clothes. No humans.
+
+UPDATE THE FONTS
+- The current lettering is a stand-in. Replace it with custom typefaces drawn for this game that match its look: a characterful display face for names, numbers, titles and buttons, and a calm companion face for sentences.
+- Numbers must be instantly readable at a glance. Small text stays crisp, high in contrast and correctly spelled.
+- Use the same two typefaces on every screen of this set.
+
+THE MATERIAL
+- One large sheet of thick alien water-glass in warm evening peach, over a calm sea at dusk. Bright rim, light pooled along the bottom. Keep the area under the words calm.
+- Each toy sits in its own shallow glass dimple like a jewel in a tray. Empty dimples look inviting, not broken.
+
+WHAT MATTERS MOST HERE
+The joy of collecting is the point. The nine toys keep their shapes, colors and pack designs and look like finished products. The selected pack at the right is presented like a trophy. The two dark outlines hint at toys not found yet.
+
+EXACT WORDS ON THE SCREEN (the slashes and notes in brackets are not part of the text)
+Title: "Catalog", "Every toy you have ever picked", "9 of 152".
+Counts on two toys: "x2" and "x2".
+Detail at the right: "Fireroot Fire Ribbons", "Canopy Market", "Shelf A 8", "You have picked it once".
+Button: "Back".
+
+FINISH
+- One coherent art direction, confident hierarchy, richer materials, refined icons drawn as one family, precise edges and purposeful light. Beautiful without getting busier.
+- It has to look like a real in-game screen that could be built: a straight-on, full-screen capture. No mockup frame, no device around it, no annotations, no watermark, no logos of real brands.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, show the whole screen and extend the background above and below. Do not crop anything.

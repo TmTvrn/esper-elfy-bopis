@@ -1,0 +1,37 @@
+The attached screenshot is a rough blockout from our game, an early draft of one screen. Redraw it as the final, shipped version: the finished, released screen of a AAA game, refined by a world-class UI art team.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. You ride a cart through glowing lands, pick orders and hand them to alien guests. The mood is warm, odd, funny and premium.
+
+The second attached image is the finished "Wrist device: orders" screen from this same set. Match its typefaces, glass, icon style and finish. Take the layout and content only from the first image.
+
+THIS SCREEN: Wrist device: map. The whole park floor by floor, with the player's position and the next stop.
+
+KEEP FROM THE DRAFT
+- The composition and camera. Every panel, button, icon and picture stays in the same place at about the same size.
+- The typography is already in the correct spot. Keep every word, number and line break where it is, spelled exactly as listed below. Add no words and leave none out.
+- The meaning of the colors: amber marks the one thing to do next, aqua marks what is selected, coral red means late or wrong, green means good.
+- The characters' identities: same species, colors, faces and clothes. No humans.
+
+UPDATE THE FONTS
+- The current lettering is a stand-in. Replace it with custom typefaces drawn for this game that match its look: a characterful display face for names, numbers, titles and buttons, and a calm companion face for sentences.
+- Numbers must be instantly readable at a glance. Small text stays crisp, high in contrast and correctly spelled.
+- Use the same two typefaces on every screen of this set.
+
+THE MATERIAL
+- The big panel is a living sheet of thick alien water-glass that unfolds from a device on the player's wrist. Give it real depth: a bright refracting rim, light pooling along the bottom, fine caustics, tiny bubbles, soft shadows on the world behind. Keep the area under the words calm and nearly solid.
+- The hand and wrist device at the lower left are a flat drawing now. Turn them into a beautifully modeled small blue-violet alien hand with a brass and glass wrist device, and let the panel visibly pour out of its round lens.
+- The softly dimmed store stays behind the panel.
+
+WHAT MATTERS MOST HERE
+Turn the flat color shapes into a gorgeous crafted theme park map: low relief, inlaid materials, a hint of each land's character, the round spring at the center of Tide Court. Keep the outline, position and color family of each area, so that it stays a true map. The four floor diamonds become stacked glass floor plates.
+
+EXACT WORDS ON THE SCREEN (the slashes and notes in brackets are not part of the text)
+Tabs: "Orders 2", "Map", "Messages 4", "Crew". Top right: "0 s for the spree", "3 sorries left", "8:52". Bottom: "Ping", "Q next page", "E choose", "Tab put away". Behind the panel: score "65", "2 new orders Tab".
+Floors: "Attic", "Loop", "Station 4" (selected), "Underway". Hint: "Press the map to set a flag".
+Places: "The Midway", "The Diggings", "Paper Lane", "The Switchyard", "Tide Court", "Pipe Row", "Orchard Trail", "Star Post", "Crew campus", "You".
+Eight round bay markers, zigzagging: "8 7 6 5 4 3 2 1".
+
+FINISH
+- One coherent art direction, confident hierarchy, richer materials, refined icons drawn as one family, precise edges and purposeful light. Beautiful without getting busier.
+- It has to look like a real in-game screen that could be built: a straight-on, full-screen capture. No mockup frame, no device around it, no annotations, no watermark, no logos of real brands.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, show the whole screen and extend the background above and below. Do not crop anything.

@@ -1,0 +1,38 @@
+The attached screenshot is a rough blockout from our game, an early draft of one screen. Redraw it as the final, shipped version: the finished, released screen of a AAA game, refined by a world-class UI art team.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. You ride a cart through glowing lands, pick orders and hand them to alien guests. The mood is warm, odd, funny and premium.
+
+The second attached image is the finished "Wrist device: orders" screen from this same set. Match its typefaces, glass, icon style and finish. Take the layout and content only from the first image.
+
+THIS SCREEN: Clock-in card. The start of the day: who is here, and which cart you take.
+
+KEEP FROM THE DRAFT
+- The composition and camera. Every panel, button, icon and picture stays in the same place at about the same size.
+- The typography is already in the correct spot. Keep every word, number and line break where it is, spelled exactly as listed below. Add no words and leave none out.
+- The meaning of the colors: amber marks the one thing to do next, aqua marks what is selected, coral red means late or wrong, green means good.
+- The characters' identities: same species, colors, faces and clothes. No humans.
+
+UPDATE THE FONTS
+- The current lettering is a stand-in. Replace it with custom typefaces drawn for this game that match its look: a characterful display face for names, numbers, titles and buttons, and a calm companion face for sentences.
+- Numbers must be instantly readable at a glance. Small text stays crisp, high in contrast and correctly spelled.
+- Use the same two typefaces on every screen of this set.
+
+THE MATERIAL
+- The card is a sheet of thick alien water-glass: bright rim, light pooled along the bottom, fine caustics. Keep the area under the words calm and nearly solid.
+- The crew room behind it stays the same place with the same camera, finished to the same level: notice board, clock-in post, rows of carts, yellow light tubes.
+
+WHAT MATTERS MOST HERE
+The four carts are the choice on this screen, so give each a small mark or picture that shows its personality, inside the same button. "Clock in" is the one bright amber thing.
+
+EXACT WORDS ON THE SCREEN (the slashes and notes in brackets are not part of the text)
+Card title: "Monday. Who turned up".
+Crew: "Ottaline / Shift lead", "Pim / Runner, trainee", "Pell-Pell / Second runner", "Gutter / Picker and custodian", "The Desk / Packing bench", "Mr. Brightly / Shift manager".
+Note: "Full crew. Enjoy it. It is the only one. Frozen last, heavy low. Go."
+"Pick a cart": "Old Reliable / Squeaks on principle." (selected), "The Lemon / Fine. Mostly fine.", "Sticker Wagon / Somebody loved it.", "New One / Still smells of box."
+Button: "Clock in Enter".
+Notice board: "On today", "swap with a friend", "Today", "160 orders today", "Ice goes last", "Train at ten past", "Cake at four", "Whose glove?" Post: "Clock in", "7:30".
+
+FINISH
+- One coherent art direction, confident hierarchy, richer materials, refined icons drawn as one family, precise edges and purposeful light. Beautiful without getting busier.
+- It has to look like a real in-game screen that could be built: a straight-on, full-screen capture. No mockup frame, no device around it, no annotations, no watermark, no logos of real brands.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, show the whole screen and extend the background above and below. Do not crop anything.

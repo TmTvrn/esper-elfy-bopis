@@ -1,0 +1,36 @@
+The attached screenshot is a rough blockout from our game, an early draft of one screen. Redraw it as the final, shipped version: the finished, released screen of a AAA game, refined by a world-class UI art team.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. You ride a cart through glowing lands, pick orders and hand them to alien guests. The mood is warm, odd, funny and premium.
+
+The second attached image is the finished "Wrist device: orders" screen from this same set. Match its typefaces, glass, icon style and finish. Take the layout and content only from the first image.
+
+THIS SCREEN: End of the day. The manager files your day and shows the score.
+
+KEEP FROM THE DRAFT
+- The composition and camera. Every panel, button, icon and picture stays in the same place at about the same size.
+- The typography is already in the correct spot. Keep every word, number and line break where it is, spelled exactly as listed below. Add no words and leave none out.
+- The meaning of the colors: amber marks the one thing to do next, aqua marks what is selected, coral red means late or wrong, green means good.
+- The characters' identities: same species, colors, faces and clothes. No humans.
+
+UPDATE THE FONTS
+- The current lettering is a stand-in. Replace it with custom typefaces drawn for this game that match its look: a characterful display face for names, numbers, titles and buttons, and a calm companion face for sentences.
+- Numbers must be instantly readable at a glance. Small text stays crisp, high in contrast and correctly spelled.
+- Use the same two typefaces on every screen of this set.
+
+THE MATERIAL
+- The score is printed matter: a real manila folder with a tab, paper fibers, ink rules, a paper clip or stamp mark without words. The button and speech plate are thick alien water-glass.
+- The office stays the same place with the same camera, finished to the same level: evening window with a Ferris wheel, wooden desk, green lamp, chart, potted plant.
+
+WHAT MATTERS MOST HERE
+Mr. Brightly, the round coral-orange manager in the yellow vest, is the comedy: a huge smile that does not reach the eyes. The number 46 is the largest word on the screen. The small speech bubble half hidden behind the folder is a mistake in the draft. Remove it.
+
+EXACT WORDS ON THE SCREEN (the slashes and notes in brackets are not part of the text)
+Folder: "Monday, filed", "46", "Smile Score", "On time 12", "Late 1", "Lost 3", "Wrong 0".
+Button: "Carry on Enter".
+Speech: "I am not angry. I am smiling. Those are different."
+In the room: "SMILES PER MINUTE", "MR. BRIGHTLY".
+
+FINISH
+- One coherent art direction, confident hierarchy, richer materials, refined icons drawn as one family, precise edges and purposeful light. Beautiful without getting busier.
+- It has to look like a real in-game screen that could be built: a straight-on, full-screen capture. No mockup frame, no device around it, no annotations, no watermark, no logos of real brands.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, show the whole screen and extend the background above and below. Do not crop anything.

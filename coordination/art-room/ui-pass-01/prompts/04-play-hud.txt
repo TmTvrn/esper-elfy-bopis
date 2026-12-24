@@ -1,0 +1,39 @@
+The attached screenshot is a rough blockout from our game, an early draft of one screen. Redraw it as the final, shipped version: the finished, released screen of a AAA game, refined by a world-class UI art team.
+
+THE GAME: Wonder Wheel, a first-person comedy about working a shift in a toy store inside an alien theme park. You ride a cart through glowing lands, pick orders and hand them to alien guests. The mood is warm, odd, funny and premium.
+
+The second attached image is the finished "Wrist device: orders" screen from this same set. Match its typefaces, glass, icon style and finish. Take the layout and content only from the first image.
+
+THIS SCREEN: On the glass while playing. The busiest moment of play: riding the cart with four orders, two waiting guests and a flash order.
+
+KEEP FROM THE DRAFT
+- The composition and camera. Every panel, button, icon and picture stays in the same place at about the same size.
+- The typography is already in the correct spot. Keep every word, number and line break where it is, spelled exactly as listed below. Add no words and leave none out.
+- The meaning of the colors: amber marks the one thing to do next, aqua marks what is selected, coral red means late or wrong, green means good.
+- The characters' identities: same species, colors, faces and clothes. No humans.
+
+UPDATE THE FONTS
+- The current lettering is a stand-in. Replace it with custom typefaces drawn for this game that match its look: a characterful display face for names, numbers, titles and buttons, and a calm companion face for sentences.
+- Numbers must be instantly readable at a glance. Small text stays crisp, high in contrast and correctly spelled.
+- Use the same two typefaces on every screen of this set.
+
+THE MATERIAL
+- The small floating pieces are thick alien water-glass on the inside of the player's view: bright rims, light pooled at the bottom, soft shadows. Related pieces hang from one thin stem, as the four tote drops do at the lower left.
+- The middle of the screen stays open, so that the player can see where the cart is going.
+- Finish the 3D world behind it to the same level, with the same place, camera, cart and guests. The interface must still win against it.
+
+WHAT MATTERS MOST HERE
+Rank the pieces so the eye finds the next shelf "B 1" first, then the two late totes in coral, then the waiting guests. Everything else is quieter. The arc at the top is the working day with a small sun on it. The arc over the cart shows a drift charging.
+
+EXACT WORDS ON THE SCREEN (the slashes and notes in brackets are not part of the text)
+Upper left: "52", "-1 Gutter took what you left". Below: "All there. Nicely done.", "Pack it at the crew bench.", "E".
+Top center: "11:50 Midday", then "Mr. Brightly, all speakers", "Halfway, friends! Some of you are less than halfway. You know who."
+Upper right: "1 Ozzil Waiting 1:20", "6 Ruz Waiting 2:15", "+1 more 0:31".
+Lower left: "2 new orders Tab", "B 1", "Paper Lane", "3:02". Drops: "1" with "-1:06", "2" with "-0:30", "3", and an empty one with a moon.
+Lower right: "Flash order: Kesh", "1 thing, double pay", "Tab", "Q".
+Signs in the world: "Star Post", "Way out". Totes on the cart: "1 2 3 4".
+
+FINISH
+- One coherent art direction, confident hierarchy, richer materials, refined icons drawn as one family, precise edges and purposeful light. Beautiful without getting busier.
+- It has to look like a real in-game screen that could be built: a straight-on, full-screen capture. No mockup frame, no device around it, no annotations, no watermark, no logos of real brands.
+- Landscape 16:9, at the largest size available. If only 3:2 is available, show the whole screen and extend the background above and below. Do not crop anything.
