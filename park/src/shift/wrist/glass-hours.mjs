@@ -55,8 +55,9 @@ const HOURS = [
   [5.8, NIGHT],
   [6.5, DUSK],
   [6.501, GOLD],
-  [8.5, NOON],
-  // Blue and peach make mud halfway, so the glass turns quickly.
+  // Blue and peach make mud halfway, so the glass turns quickly, morning and afternoon.
+  [6.9, GOLD],
+  [7.4, NOON],
   [16.1, NOON],
   [16.7, GOLD],
   [18.4, GOLD],

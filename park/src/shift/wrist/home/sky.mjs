@@ -4,6 +4,7 @@
 const HOURS = [
   [0, '#0b1140', '#273a86', '#5a6cc0', '#0d2a63', '#8fa8ff'],
   [5.5, '#22306e', '#7b6bb8', '#ffb0a0', '#234a86', '#ffb27a'],
+  [6.45, '#0d3a80', '#8d86d4', '#ffb798', '#1d4f92', '#ffb887'],
   [8, '#58b7ea', '#a9e0f6', '#fff1dc', '#2fa9c4', '#fff0c0'],
   [13, '#3fa9ea', '#9adcf8', '#eefbff', '#1fa3c4', '#fffbe8'],
   [17, '#6aa6e6', '#ffd9b0', '#fff0c8', '#3b9dba', '#ffdf98'],
@@ -19,6 +20,7 @@ export const contrast = (a, b) => {
   const [x, y] = [light(a), light(b)].sort((p, q) => q - p)
   return (x + 0.05) / (y + 0.05)
 }
+const LINE = 0.06 // what the lines of light on the water add behind words
 const DAY = parts('#0f324d'),
   WHITE = [1, 1, 1],
   GLINT = 0.42 // the most that a ribbon of light adds to the sky
@@ -26,6 +28,7 @@ const DAY = parts('#0f324d'),
 /**
  * top, mid, low, sea, sun: the colors, each three numbers from 0 to 1.
  * deep: the dark water under the lowest lines. Words on it are white.
+ * day: 0 at night to 1 at noon, for edges that need a darker line on a pale sky.
  * words: the color of the clock, dark or white; veil: what the top of the sky is mixed with, and how much, until the clock can be read
  * wherever the ribbons of light happen to be.
  */
@@ -47,6 +50,9 @@ export function skyAt(hour) {
     dark = light(grounds[0]) + light(grounds[2]) > 0.52,
     words = dark ? DAY : WHITE,
     to = dark ? WHITE : top.map(v => v * 0.35)
+  // Words on the deep water are white. It is as blue as they allow, with a line of light behind them.
+  let deep = sea.map((v, i) => v * [0.5, 0.82, 0.92][i])
+  while (contrast(WHITE, deep.map(v => v + LINE)) < 6.6) deep = deep.map(v => v * 0.96)
   let much = 0
   while (much < 0.95 && grounds.some(g => contrast(words, mix(g, to, much)) < 5)) much += 0.02
   return {
@@ -55,7 +61,8 @@ export function skyAt(hour) {
     low,
     sea,
     sun,
-    deep: sea.map((v, i) => v * [0.3, 0.46, 0.56][i]),
+    deep,
+    day: Math.min(1, Math.max(0, (light(mid) - 0.35) / 0.3)),
     words,
     veil: [...to, much],
     grounds: grounds.map(g => mix(g, to, much)),
