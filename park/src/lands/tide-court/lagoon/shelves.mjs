@@ -11,13 +11,13 @@ export const ready = true
 /** A wall bracket: a wedge under a board, its long side along the board's depth, reaching back from the front. */
 const wedge = slab([[0, 0], [0.15, 0], [0.15, -0.025], [0.115, -0.04], [0.05, -0.06], [0.028, -0.13], [0, -0.14]], 0.028, 0.006)
 
-/** One run of boards with a lip at the front and, here and there, a card holder. front: +1 the lip looks at the guest, -1 away. */
+/** One run of boards with a worn pale lip at the front. front: +1 the lip looks at the guest, -1 away. */
 function board(s, x0, x1, top, z, deep, n, front = 1) {
   const w = x1 - x0,
     x = (x0 + x1) / 2,
     edge = z + (front * deep) / 2
   s.add('wood', block(w - 0.008, 0.03, deep, 0.008), {at: [x, top - 0.015, z], ...(n % 3 === 1 ? LOOK.woodDark : LOOK.wood)})
-  s.add('wood', block(w - 0.03, 0.062, 0.022, 0.008), {at: [x, top - 0.032, edge + front * 0.004], ...(n % 3 === 1 ? LOOK.wood : LOOK.woodPale)})
+  s.add('wood', block(w - 0.024, 0.064, 0.026, 0.009), {at: [x, top - 0.031, edge + front * 0.005], ...LOOK.woodPale})
 }
 
 function wallCase(s) {
@@ -27,13 +27,16 @@ function wallCase(s) {
     s.add('paintedWood', block(w - 0.016, 4.7, 0.1, 0.018), {at: [-4.85 + (i + 0.5) * w, 2.35, -11.6], ...(i % 2 ? LOOK.wallB : LOOK.wallA)})
   }
   s.add('paintedWood', block(9.3, 4.7, 0.02, 0), {at: [-0.2, 2.35, -11.66], ...LOOK.wallB}) // so no gap looks through
-  s.add('paintedWood', block(7.9, 1.98, 0.02, 0), {at: [-0.25, 1.05, -11.535], ...LOOK.back}) // the wall shelf's own back, or it reads as a wire rack
+  s.add('paintedWood', block(7.9, 1.98, 0.02, 0), {at: [-0.25, 1.05, -11.535], ...LOOK.back}) // deep teal wood back with narrow joints
   const posts = [-4.22, -1.9, 0.14, 2.2, 3.72],
     ends = [-4.25, -1.9, 0.14, 2.2, 3.75]
   for (const x of posts) {
     for (const [z, wide] of [[-11.075, 0.09], [-11.51, 0.062]]) {
       s.add('paintedWood', block(wide, 2.05, 0.062, 0.012), {at: [x, 1.025, z], ...LOOK.post})
-      s.add('paintedWood', block(wide + 0.03, 0.06, 0.092, 0.016), {at: [x, 0.03, z], ...LOOK.dark})
+      // small carved stepped foot with beveled base and ankle collar
+      s.add('paintedWood', block(wide + 0.044, 0.045, 0.108, 0.014), {at: [x, 0.0225, z], ...LOOK.dark})
+      s.add('paintedWood', block(wide + 0.026, 0.042, 0.088, 0.012), {at: [x, 0.062, z], ...LOOK.dark})
+      s.add('paintedWood', block(wide + 0.016, 0.022, 0.076, 0.008), {at: [x, 0.092, z], ...LOOK.post})
     }
     // a collar and a head block where the roof rests
     s.add('paintedWood', block(0.125, 0.05, 0.11, 0.014), {at: [x, 2.02, -11.09], ...LOOK.dark})
