@@ -6,9 +6,13 @@ export const CURB = {a: '#4c8090', b: '#2f5868', c: '#4c8090', rough: 0.35, k: [
 export const SEAL = {a: '#232b3f', b: '#151a28', c: '#232b3f', rough: 0.25, k: [0], wear: 0}
 // pale and weathered: the stones, the sand in the porthole, the batten of the post
 export const STONE = {a: '#c4b09c', b: '#66503f', c: '#dac8b6', wear: 0.35}
-export const BEAD = {a: '#c4e4ec', b: '#8fb8c4', c: '#c4e4ec', rough: 0.08, k: [0], wear: 0}
-const ring = a => ({a, b: a, c: a, rough: 0.2, k: [0], wear: 0})
-export const RING = [ring('#90fff8'), ring('#80d8ff'), ring('#e0acff')]
+export const BEAD = {a: '#d8f4fc', b: '#9cc8d8', c: '#f0fcff', rough: 0.06, k: [0], wear: 0}
+const ring = (a, b = a, c = a, rough = 0.2) => ({a, b, c, rough, k: [0], wear: 0})
+export const RING = [
+  ring('#b8fffc', '#8af2ee', '#ebffff', 0.16), // pale turquoise core
+  ring('#3ca2be', '#22728e', '#68cce0', 0.22), // darker turquoise edge
+  ring('#9864cc', '#522c84', '#e0b8ff', 0.12), // rich wet violet: outer ring, puddle & chips
+]
 
 /** Triangles from a list of corners. Faces turn up, away from the floor. */
 export function sheet(tris) {
@@ -28,22 +32,34 @@ export function band(inner, outer, y) {
   }
   return sheet(t)
 }
-/** The foot of the crew that lives here: three equal round toes side by side in a slight arc and nothing else, 16 by 8 cm, one closed
- *  outline [x, z]. Toes toward `head` (radians, 0 = away from you). */
-export function print(cx, cz, head, n = 48) {
-  const R = 0.0295,
-    toes = [[-0.052, -0.008], [0, 0.008], [0.052, -0.008]],
-    [c, q] = [Math.cos(head), Math.sin(head)]
+/** The foot of the crew that lives here: three joined elongated toes, no pad, 16 cm long, one closed outline [x, z].
+ *  Toes toward `head` (radians, 0 = away from you). */
+export function print(cx, cz, head, n = 42) {
+  // Three overlapping elongated oval toes joined at the base, total length ~16 cm, no heel pad
+  const toes = [
+    [-0.031, -0.008, 0.022, 0.068],
+    [0, 0.006, 0.023, 0.074],
+    [0.031, -0.008, 0.022, 0.068],
+  ]
+  const [c, q] = [Math.cos(head), Math.sin(head)],
+    oy = -0.02
   return Array.from({length: n + 1}, (_, i) => {
     const t = ((i % n) / n) * 2 * Math.PI,
       [dx, dz] = [Math.sin(t), Math.cos(t)]
     let r = 0
-    for (const [x, f] of toes) {
-      const along = x * dx + (f + 0.008) * dz,
-        off = x * x + (f + 0.008) ** 2 - along * along
-      if (off < R * R) r = Math.max(r, along + Math.sqrt(R * R - off))
+    for (const [tx, tf, rx, rf] of toes) {
+      const ox = -tx,
+        of = oy - tf,
+        A = (dx / rx) ** 2 + (dz / rf) ** 2,
+        B = 2 * ((ox * dx) / (rx * rx) + (of * dz) / (rf * rf)),
+        C = (ox / rx) ** 2 + (of / rf) ** 2 - 1,
+        D = B * B - 4 * A * C
+      if (D > 0) {
+        const hit = (-B + Math.sqrt(D)) / (2 * A)
+        if (hit > r) r = hit
+      }
     }
-    const [x, f] = [r * dx, r * dz - 0.008]
+    const [x, f] = [r * dx, oy + r * dz]
     return [cx + x * c + f * q, cz + x * q - f * c]
   })
 }
