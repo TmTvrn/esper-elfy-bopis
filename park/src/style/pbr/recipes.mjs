@@ -88,6 +88,7 @@ export const RECIPES = {
       float crack=net(q.xy*34.+q.z*21.,1.)*uNear*uK.x;col*=1.-.32*crack;col=mix(col,col*.72,smoothstep(.72,.8,n3(q*70.))*.5*uNear);rough=uRough+.1*(mid-.5);`,
   },
   // Amethyst: bands and broken planes inside, seen shifting as you move, frosted at the broken edges, lit from within. uC the light inside.
+  // uK.x how strongly it glows, uK.z at 1 a cut gem instead: every facet one calm tone from uB to uA, with sparks deep inside.
   crystal: {
     a: '#7a35c8', b: '#2a0f63', c: '#ff9df0', k: [0.55, 1, 0, 0], rough: 0.12, wear: 0.35, coat: 1,
     high: 'return (n3(q*vec3(2.,2.,2.))-.5)*.004+smoothstep(.62,.66,n3(q*vec3(3.,18.,3.)))*.0008;',
@@ -95,7 +96,11 @@ export const RECIPES = {
       for(int i=1;i<4;i++){vec3 s=q+r*float(i)*.07;float plane=abs(fract(dot(s,vec3(1.7,2.3,1.1))+n3(s*3.)*.8)-.5)*2.;deep+=k*(.55*smoothstep(.9,1.,plane)*step(.35,n3(s*5.))+.7*smoothstep(.45,.8,fbm(s*vec3(4.,1.6,4.))));k*=.62;}
       float cut=h31(floor(n*4.+9.5)),face=pow(1.-abs(dot(e,n)),2.5);deep+=(cut-.35)*.9*smoothstep(.2,.7,fbm(q*2.3+cut*9.));deep=max(deep,0.);col=mix(uB,uA,clamp(.4+deep*.6+.25*mid,0.,1.));col=mix(col,uC,clamp(face*.55+deep*.16,0.,.7));
       float blush=smoothstep(.42,.72,fbm(q*1.5+3.)),crack=pow(net(q.xy*2.6+q.z*1.9+.6*n3(q*3.),0.),6.)*smoothstep(.4,.7,n3(q*2.1));col=mix(col,uC,blush*.45+crack*.35);deep+=blush*.35+crack*.5;float frost=rim*rim*smoothstep(.3,.75,fbm(q*31.)*.8+fine*.2);col=mix(col,mix(uC,vec3(1.),.35),frost*.42);rough=uRough+.5*frost+.08*fine;coat=1.-.7*frost;
-      glow=mix(uA,uC,clamp(deep*.7+face*.5,0.,1.))*(.2+deep*deep*1.1+face*.55+frost*.3)*1.5*uK.x*(.5+.5*open);`,
+      glow=mix(uA,uC,clamp(deep*.7+face*.5,0.,1.))*(.2+deep*deep*1.1+face*.55+frost*.3)*1.5*uK.x*(.5+.5*open);
+      if(uK.z>0.){vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));float tone=h31(floor(f*3.+7.3)),up=.5+.5*f.y,mist=fbm(q*5.+r*.3);
+        vec3 gem=mix(uB,uA,clamp(tone*.75+up*.35+.35*(mist-.5),0.,1.));gem=mix(gem,uC,smoothstep(.72,1.,tone*.6+up*.5)*.45+smoothstep(.48,.75,mist)*.3);
+        vec3 c=q*38.+r*1.5,i=floor(c);float spark=smoothstep(.24,.03,length(fract(c)-.5))*step(.86,h31(i))*(.3+.7*h31(i+9.));
+        col=mix(col,gem,uK.z);rough=mix(rough,uRough,uK.z);coat=mix(coat,1.,uK.z);glow=mix(glow,gem*.22*uK.x+uC*spark*1.6*uK.x+uC*face*.10*uK.x,uK.z);}`,
   },
   // Three-ply rope. The kit's rope() gives it uv: along, and around.
   rope: {

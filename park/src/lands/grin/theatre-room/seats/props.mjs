@@ -6,11 +6,10 @@
 import {T, block, turned, tube, ring, ball, PI, TAU} from '../../../../style/pbr/kit.mjs'
 import {GOLD, DARK_GOLD, VELVET, VIOLET} from '../looks.mjs'
 
-const CRYSTAL_HEAD = {a: '#1d2a6e', b: '#090e32', c: '#9ac0ff', k: [0.14], rough: 0.08, wear: 0.08}
-const CRYSTAL_EDGE = {a: '#88b4ff', c: '#dcecff', k: [0.28]}
-const CRYSTAL_SPARK = {a: '#d8eaff', c: '#ffffff', k: [0.95]}
+const CRYSTAL_HEAD = {a: '#5a6cd0', b: '#1a1650', c: '#a9c4ff', k: [0.8, 1, 1], rough: 0.08, wear: 0}
+const CRYSTAL_EDGE = {a: '#c4d6ff', b: '#7f9cf0', c: '#e6eeff', k: [0.8, 1, 1], rough: 0.2, wear: 0}
 const PLUM_SPIKE = {a: '#6b2254', b: '#2a0c22', c: '#a04a84', wear: 0.2}
-const COAT_VIOLET = {a: '#4a4a8c', b: '#222048', c: '#8a8ac8', k: [240, 0.2], wear: 0.22}
+const COAT_VIOLET = {a: '#625d94', b: '#302c50', c: '#a09cc8', k: [240, 0.2], wear: 0.22}
 const HAND_GLOW = {a: '#ffba44', c: '#fff0b8', k: [1.15]}
 const GOLD_CORD = {a: '#e2a846', b: '#6b4214', c: '#f6d27a'}
 
@@ -81,19 +80,14 @@ function crystalPrism(r, h, tipH) {
   )
 }
 
-/** Build an irregular, 25% larger faceted crystal cranium with flat planes (no smooth shading). */
+/** One angular block of crystal, broad above the neck: seven uneven sides, no two facets alike. */
 function makeCrystalCranium(r) {
-  const g = ball(r, 1)
-  const p = g.attributes.position
+  const g = turned([[0, -0.95], [0.6, -0.9], [1, -0.2], [0.94, 0.28], [0.5, 0.86], [0, 0.98]].map(([x, y]) => [x * r, y * r]), 7),
+    p = g.attributes.position,
+    odd = (x, y, z, n) => Math.sin(Math.round((x / r) * 50) * 12.99 + Math.round((y / r) * 50) * 78.23 + Math.round((z / r) * 50) * 37.7 + n * 4.1)
   for (let i = 0; i < p.count; i++) {
-    let vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i)
-    // Broad irregular faceted mass: fuller on the lower-left and upper-right, tapered to neck
-    const asym = 1 + 0.14 * Math.sin(vx * 7.5 + vy * 5.2) + 0.08 * Math.cos(vz * 8.1 - vy * 4.0)
-    const neckTaper = vy < 0 ? 1 + vy * 0.35 : 1 - vy * 0.18
-    vx *= 1.06 * asym * neckTaper
-    vy *= 1.10 * (1 + 0.08 * Math.sin(vx * 6.0))
-    vz *= 0.94 * asym
-    p.setXYZ(i, vx, vy, vz)
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i)
+    p.setXYZ(i, x * (1 + 0.12 * odd(x, y, z, 1)), y * 0.86 + r * 0.13 * odd(x, y, z, 2), z * (0.95 + 0.12 * odd(x, y, z, 3)))
   }
   return flatFacets(g)
 }
@@ -237,10 +231,10 @@ export function addCrystalGuest(s, {shouldersAt, tipY = 2.02, turnY = 0, scale =
 
   // 3. Large (~25% bigger), irregular flat-faceted dark navy/violet crystal head with thin bright edge bevels
   const headBaseY = sy + 0.37 * scale
-  const cranium = makeCrystalCranium(0.285 * scale)
+  const cranium = makeCrystalCranium(0.262 * scale)
   const craniumTurn = [0.06, turnY + 0.35 + seed, -0.06]
   s.add('crystal', cranium, {at: [sx, headBaseY, sz], turn: craniumTurn, smooth: 0, ...CRYSTAL_HEAD})
-  s.add('lamp', makeEdgeBevels(cranium, 0.0042 * scale, 18), {
+  s.add('crystal', makeEdgeBevels(cranium, 0.0026 * scale, 18), {
     at: [sx, headBaseY, sz],
     turn: craniumTurn,
     ...CRYSTAL_EDGE,
@@ -249,35 +243,18 @@ export function addCrystalGuest(s, {shouldersAt, tipY = 2.02, turnY = 0, scale =
   // One tall prominent spire growing out of the RIGHT half of the irregular crystal head block
   const spireStartY = sy + 0.34 * scale
   const totalSpireH = Math.max(0.46, (tipY - spireStartY) / scale)
-  const spireGeo = crystalPrism(0.145 * scale, totalSpireH * 0.66 * scale, totalSpireH * 0.34 * scale)
-  const spirePos = W(0.065, 0.34, -0.01)
+  const spireGeo = crystalPrism(0.128 * scale, totalSpireH * 0.66 * scale, totalSpireH * 0.34 * scale)
+  const spirePos = W(0.05, 0.34, 0.09)
   const spireTurn = [-0.04, turnY + 0.2, 0.06]
   s.add('crystal', spireGeo, {at: spirePos, turn: spireTurn, smooth: 0, ...CRYSTAL_HEAD})
-  s.add('lamp', makeEdgeBevels(spireGeo, 0.0040 * scale, 18), {at: spirePos, turn: spireTurn, ...CRYSTAL_EDGE})
+  s.add('crystal', makeEdgeBevels(spireGeo, 0.0026 * scale, 18), {at: spirePos, turn: spireTurn, ...CRYSTAL_EDGE})
 
-  // One subtle lower faceted crystal shoulder tucked into the lower-left (NOT a symmetric crown!)
-  const sideGeo = crystalPrism(0.105 * scale, 0.16 * scale, 0.09 * scale)
-  const sidePos = W(-0.15, 0.31, 0.03)
-  const sideTurn = [0.08, turnY - 0.3, 0.24]
+  // A slimmer, lower one leans against it
+  const sideGeo = crystalPrism(0.085 * scale, totalSpireH * 0.52 * scale, totalSpireH * 0.24 * scale)
+  const sidePos = W(0.165, 0.32, 0.1)
+  const sideTurn = [0.02, turnY - 0.3, -0.1]
   s.add('crystal', sideGeo, {at: sidePos, turn: sideTurn, smooth: 0, ...CRYSTAL_HEAD})
-  s.add('lamp', makeEdgeBevels(sideGeo, 0.0036 * scale, 18), {at: sidePos, turn: sideTurn, ...CRYSTAL_EDGE})
-
-  // Tiny sparkling stars shimmering inside and near the facets of the dark crystal head
-  const innerStars = [
-    [0.05, 0.46, 0.22],
-    [-0.10, 0.42, 0.24],
-    [0.14, 0.40, 0.20],
-    [0.06, 0.62, 0.12],
-    [-0.03, 0.33, 0.25],
-    [0.11, 0.54, 0.15],
-    [-0.14, 0.36, 0.18],
-    [0.02, 0.50, 0.22],
-    [0.09, 0.70, 0.07],
-    [-0.06, 0.49, 0.21],
-  ]
-  for (const [ix, iy, iz] of innerStars) {
-    s.add('lamp', ball(0.0075 * scale, 0), {at: W(ix, iy, iz), ...CRYSTAL_SPARK})
-  }
+  s.add('crystal', makeEdgeBevels(sideGeo, 0.0024 * scale, 18), {at: sidePos, turn: sideTurn, ...CRYSTAL_EDGE})
 
   // 4. Thin pointed plum crystal spikes fanning out at each side of the lower head
   for (const side of [-1, 1]) {
