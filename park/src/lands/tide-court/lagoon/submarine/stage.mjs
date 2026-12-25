@@ -4,11 +4,11 @@
 import {T, block, hull, turned, tube, ring, ball, PI, TAU} from '../../../../style/pbr/kit.mjs'
 import {BRASS, CAGE, LAMP, STEP, MOSS, frame, put, rivet, AXIS} from './lib.mjs'
 
-const CX = -2.55,
-  CZ = -3.36,
-  AX = 1.13,
-  AZ = 0.68,
-  ROT = -0.17 // turned about its middle so that it lies level to the guest
+const CX = -2.53,
+  CZ = -3.29,
+  AX = 1.15,
+  AZ = 0.6,
+  ROT = -0.2 // turned about its middle so that it lies level to the guest
 const M0 = new T.Matrix4().makeRotationY(ROT).setPosition(CX, 0, CZ)
 /** A spot of the oval wall, in the room. */
 const on = (t, out = 0) => {

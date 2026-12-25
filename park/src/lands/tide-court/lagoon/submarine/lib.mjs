@@ -15,8 +15,8 @@ export const ORANGE = ['cloth', {a: '#d9682c', b: '#9a4418', c: '#ffb060', k: [2
 export const CRIMSON = ['cloth', {a: '#b51d26', b: '#74101c', c: '#e0505a', k: [240, 0.4], smooth: 50}]
 // the panes, from the dark edge to the lighter middle
 export const PANES = ['#0b2250', '#1b4480', '#2f6fb0'].map(a => ['ceramic', {a, b: '#0b2250', c: a, k: [0], rough: 0.08, wear: 0, smooth: 50}])
-export const LAMP = ['lamp', {a: '#ff8a12', c: '#ffc650', k: [1.6], smooth: 60}]
-export const STEP = ['paintedWood', {a: '#a8443c', c: '#86322e', b: '#c99a6a', k: [0], wear: 0.55}]
+export const LAMP = ['lamp', {a: '#ffb400', c: '#ffe04a', k: [1.2], smooth: 60}]
+export const STEP = ['paintedWood', {a: '#bc4632', c: '#8e3222', b: '#c99a6a', k: [0], wear: 0.25}]
 export const MOSS = ['moss', {a: '#66763a', b: '#3c3820', c: '#8a7a4a', k: [0.1, 0.62]}]
 
 /** Adds a shape in the frame M, with a material from the list above. */
