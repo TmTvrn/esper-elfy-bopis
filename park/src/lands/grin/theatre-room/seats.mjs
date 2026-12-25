@@ -7,8 +7,6 @@ import {addCrystalGuest, addBarrelAndHand, addStoolAndOperaGlasses} from './seat
 
 export const ready = true
 
-const GOLD_WORN = {...GOLD, a: '#f7c868', wear: 0.72}
-
 /**
  * Sample points along the rounded arched backrest frame of one theatre chair (in local chair space).
  * Local origin is on the floor under the center of the chair; front faces -z (toward the stage),
@@ -115,25 +113,17 @@ export function chair(s, [x, y, z], turn = 0) {
   const W = (lx, ly, lz) => [x + lx * c + lz * sn, y + ly, z - lx * sn + lz * c]
   const ptsW = list => list.map(([lx, ly, lz]) => W(lx, ly, lz))
 
-  // 1. Thick carved antique gold arched backrest frame (top reaches y = 1.15!)
+  // 1. Continuous carved antique gold arched backrest frame (top reaches y = 1.15, no color step)
   const archPts = backArchPoints(0.34, 0.45, 0.78, 0.34, 20)
-  s.add('brass', tube(ptsW(archPts), 0.052, {n: 9, steps: 28}), {smooth: 60, ...GOLD})
+  s.add('brass', tube(ptsW(archPts), 0.048, {n: 9, steps: 28}), {smooth: 60, ...GOLD})
   // Inner decorative stepped gold bead molding
   const innerArch = backArchPoints(0.295, 0.48, 0.78, 0.295, 18)
-  s.add('brass', tube(ptsW(innerArch), 0.020, {n: 6, steps: 24}), {smooth: 60, ...GOLD})
-
-  // Bright hand-rubbed gold grip sleeve at the very top crown of the backrest
-  const crownPts = []
-  for (let i = 0; i <= 8; i++) {
-    const a = PI * 0.34 + (i / 8) * (PI * 0.32)
-    crownPts.push(W(Math.cos(a) * 0.34, 0.78 + Math.sin(a) * 0.34, 0.22 + 0.03 * Math.sin(a) + 0.005))
-  }
-  s.add('brass', tube(crownPts, 0.054, {n: 8, steps: 10}), {smooth: 60, ...GOLD_WORN})
+  s.add('brass', tube(ptsW(innerArch), 0.018, {n: 6, steps: 24}), {smooth: 60, ...GOLD})
 
   // 2. Plump rounded crimson velvet backrest pad (smooth: 80)
   s.add('velvet', BACK_PAD_GEO, {at: [x, y, z], turn: [0, turn, 0], smooth: 80, ...VELVET})
 
-  // 3. Row of 24 real domed round brass upholstery studs around the velvet back perimeter!
+  // 3. Row of 24 real domed round brass upholstery studs around the velvet back perimeter (uniform size)
   const nStuds = 24
   for (let i = 0; i < nStuds; i++) {
     // 3 studs up left side, 18 around top arch, 3 down right side
@@ -141,19 +131,19 @@ export function chair(s, [x, y, z], turn = 0) {
     if (i < 3) {
       lx = -0.285
       ly = 0.54 + i * 0.085
-      lz = 0.272
+      lz = 0.268
     } else if (i >= nStuds - 3) {
       lx = 0.285
       ly = 0.54 + (nStuds - 1 - i) * 0.085
-      lz = 0.272
+      lz = 0.268
     } else {
       const t = (i - 3) / (nStuds - 7)
       const a = PI - t * PI
       lx = Math.cos(a) * 0.285
       ly = 0.78 + Math.sin(a) * 0.285
-      lz = 0.272 + 0.03 * Math.sin(a)
+      lz = 0.268 + 0.03 * Math.sin(a)
     }
-    s.add('brass', ball(0.020, 1), {at: W(lx, ly, lz), ...GOLD_WORN})
+    s.add('brass', ball(0.0145, 1), {at: W(lx, ly, lz), ...GOLD})
   }
 
   // 4. Curved brass armrests + side posts + folding velvet seat cushion on brass hinge brackets
@@ -222,7 +212,7 @@ export function build() {
   addBarrelAndHand(s, [-5.1, 0, -7.4])
 
   // 4. Two seated blue-crystal guests seen from behind
-  addCrystalGuest(s, {shouldersAt: [0.96, 1.18, -2.6], tipY: 1.95, turnY: -0.16, scale: 1.0, seed: 0.4})
+  addCrystalGuest(s, {shouldersAt: [0.96, 1.18, -2.6], tipY: 1.93, turnY: -0.16, scale: 1.0, seed: 0.4})
   addCrystalGuest(s, {shouldersAt: [2.15, 1.14, -2.8], tipY: 1.88, turnY: -0.28, scale: 0.90, seed: 2.1})
 
   return {group: s.finish()}

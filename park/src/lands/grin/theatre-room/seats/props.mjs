@@ -6,30 +6,160 @@
 import {T, block, turned, tube, ring, ball, PI, TAU} from '../../../../style/pbr/kit.mjs'
 import {GOLD, DARK_GOLD, VELVET, VIOLET} from '../looks.mjs'
 
-const CRYSTAL_HEAD = {a: '#3a4ac8', b: '#12164a', c: '#9ab8ff', k: [0.4]}
+const CRYSTAL_HEAD = {a: '#1d2a6e', b: '#090e32', c: '#9ac0ff', k: [0.14], rough: 0.08, wear: 0.08}
+const CRYSTAL_EDGE = {a: '#88b4ff', c: '#dcecff', k: [0.28]}
+const CRYSTAL_SPARK = {a: '#d8eaff', c: '#ffffff', k: [0.95]}
 const PLUM_SPIKE = {a: '#6b2254', b: '#2a0c22', c: '#a04a84', wear: 0.2}
-const COAT_VIOLET = {...VIOLET, a: '#5a4a8a', b: '#261c42', wear: 0.35}
+const COAT_VIOLET = {a: '#4a4a8c', b: '#222048', c: '#8a8ac8', k: [240, 0.2], wear: 0.22}
 const HAND_GLOW = {a: '#ffba44', c: '#fff0b8', k: [1.15]}
 const GOLD_CORD = {a: '#e2a846', b: '#6b4214', c: '#f6d27a'}
 
-/** Build a pointed hexagonal crystal prism (sharp facets, smooth: 0). */
+/** Convert any BufferGeometry to flat-shaded non-indexed facets so each crystal plane is one crisp tone. */
+function flatFacets(geo) {
+  const g = geo.index ? geo.toNonIndexed() : geo.clone()
+  g.computeVertexNormals()
+  return g
+}
+
+/** Build thin bright edge bevel strips along sharp facet edges of a crystal geometry (in local space). */
+function makeEdgeBevels(geo, radius = 0.0042, angleDeg = 20) {
+  const eg = new T.EdgesGeometry(geo, angleDeg)
+  const arr = eg.attributes.position.array
+  const pos = [], uv = []
+  const a = new T.Vector3(), b = new T.Vector3(), d = new T.Vector3()
+  const u = new T.Vector3(), v = new T.Vector3(), ref = new T.Vector3()
+  const pushTri = (p0, p1, p2) => {
+    pos.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z)
+    uv.push(0, 0, 1, 0, 0.5, 1)
+  }
+  const c0 = new T.Vector3(), c1 = new T.Vector3(), c2 = new T.Vector3(), c3 = new T.Vector3()
+  const d0 = new T.Vector3(), d1 = new T.Vector3(), d2 = new T.Vector3(), d3 = new T.Vector3()
+  for (let i = 0; i < arr.length; i += 6) {
+    a.set(arr[i], arr[i + 1], arr[i + 2])
+    b.set(arr[i + 3], arr[i + 4], arr[i + 5])
+    d.subVectors(b, a)
+    if (d.lengthSq() < 1e-6) continue
+    d.normalize()
+    ref.set(Math.abs(d.y) < 0.9 ? 0 : 1, Math.abs(d.y) < 0.9 ? 1 : 0, 0)
+    u.crossVectors(d, ref).normalize().multiplyScalar(radius)
+    v.crossVectors(d, u).normalize().multiplyScalar(radius)
+    c0.copy(a).add(u)
+    c1.copy(a).add(v)
+    c2.copy(a).sub(u)
+    c3.copy(a).sub(v)
+    d0.copy(b).add(u)
+    d1.copy(b).add(v)
+    d2.copy(b).sub(u)
+    d3.copy(b).sub(v)
+    const A = [c0, c1, c2, c3], B = [d0, d1, d2, d3]
+    for (let k = 0; k < 4; k++) {
+      const kn = (k + 1) % 4
+      pushTri(A[k], B[k], B[kn])
+      pushTri(A[k], B[kn], A[kn])
+    }
+  }
+  const out = new T.BufferGeometry()
+  out.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  out.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  out.computeVertexNormals()
+  return out
+}
+
+/** Build a pointed hexagonal crystal prism with flat facets. */
 function crystalPrism(r, h, tipH) {
-  return turned(
-    [
-      [0.0, 0.0],
-      [r * 0.92, 0.0],
-      [r, h * 0.55],
-      [r * 0.86, h],
-      [0.0, h + tipH],
-    ],
-    6,
+  return flatFacets(
+    turned(
+      [
+        [0.0, 0.0],
+        [r * 0.92, 0.0],
+        [r, h * 0.55],
+        [r * 0.86, h],
+        [0.0, h + tipH],
+      ],
+      6,
+    ),
   )
 }
 
+/** Build an irregular, 25% larger faceted crystal cranium with flat planes (no smooth shading). */
+function makeCrystalCranium(r) {
+  const g = ball(r, 1)
+  const p = g.attributes.position
+  for (let i = 0; i < p.count; i++) {
+    let vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i)
+    // Broad irregular faceted mass: fuller on the lower-left and upper-right, tapered to neck
+    const asym = 1 + 0.14 * Math.sin(vx * 7.5 + vy * 5.2) + 0.08 * Math.cos(vz * 8.1 - vy * 4.0)
+    const neckTaper = vy < 0 ? 1 + vy * 0.35 : 1 - vy * 0.18
+    vx *= 1.06 * asym * neckTaper
+    vy *= 1.10 * (1 + 0.08 * Math.sin(vx * 6.0))
+    vz *= 0.94 * asym
+    p.setXYZ(i, vx, vy, vz)
+  }
+  return flatFacets(g)
+}
+
+/** Build a softly rounded, sloping-shoulder woven cloth coat with vertical back drape folds. */
+function makeSlopingCoatGeo(scale) {
+  const segU = 28, segV = 14
+  const nu = segU + 1, nv = segV + 1
+  const verts = [], uvs = []
+  // Profile from hem (-0.74) up through waist & sloping rounded shoulders to neck (0.16)
+  const prof = [
+    [-0.74, 0.34, 0.22],
+    [-0.54, 0.33, 0.215],
+    [-0.32, 0.31, 0.21],
+    [-0.12, 0.30, 0.205],
+    [-0.01, 0.285, 0.195], // gentle rounded upper back
+    [0.06, 0.235, 0.175],  // smooth sloping shoulders (zero square corner!)
+    [0.12, 0.165, 0.145],
+    [0.16, 0.125, 0.12],
+  ]
+  const sampleProf = t => {
+    const f = t * (prof.length - 1)
+    const i0 = Math.min(prof.length - 2, Math.floor(f))
+    const a = f - i0
+    const p0 = prof[i0], p1 = prof[i0 + 1]
+    return [p0[0] + (p1[0] - p0[0]) * a, p0[1] + (p1[1] - p0[1]) * a, p0[2] + (p1[2] - p0[2]) * a]
+  }
+  for (let iv = 0; iv < nv; iv++) {
+    const v = iv / segV
+    const [y, rx, rz] = sampleProf(v)
+    // Vertical drape folds strongest across the back (+z) and below the shoulders
+    const foldEnv = Math.sin(Math.max(0, Math.min(1, v * 1.15)) * PI) * (1 - v * 0.45)
+    for (let iu = 0; iu < nu; iu++) {
+      const u = iu / segU
+      const ang = u * TAU
+      const backMask = Math.max(0, Math.cos(ang)) // +z is back toward camera (ang = 0)
+      const fold = (0.016 * Math.sin(ang * 5.0) + 0.009 * Math.cos(ang * 9.0)) * foldEnv * backMask
+      const x = Math.sin(ang) * (rx + fold * 0.5) * scale
+      const z = Math.cos(ang) * (rz + fold) * scale
+      verts.push(x, y * scale, z)
+      uvs.push(u, v)
+    }
+  }
+  const pos = [], uv = []
+  const pt = i => [verts[i * 3], verts[i * 3 + 1], verts[i * 3 + 2]]
+  const ut = i => [uvs[i * 2], uvs[i * 2 + 1]]
+  for (let iv = 0; iv < segV; iv++) {
+    for (let iu = 0; iu < segU; iu++) {
+      const i00 = iv * nu + iu, i10 = i00 + 1, i01 = i00 + nu, i11 = i01 + 1
+      const p00 = pt(i00), p10 = pt(i10), p01 = pt(i01), p11 = pt(i11)
+      const u00 = ut(i00), u10 = ut(i10), u01 = ut(i01), u11 = ut(i11)
+      pos.push(...p00, ...p10, ...p11, ...p00, ...p11, ...p01)
+      uv.push(...u00, ...u10, ...u11, ...u00, ...u11, ...u01)
+    }
+  }
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  g.computeVertexNormals()
+  return g
+}
+
 /** Add one small embroidered 6-pointed gold star motif flush on the coat back. */
-function addEmbroideredStar(s, at, turn = [0, 0, 0], size = 0.036) {
+function addEmbroideredStar(s, at, turn = [0, 0, 0], size = 0.032) {
   for (let i = 0; i < 3; i++) {
-    s.add('brass', block(size * 2, 0.006, 0.006, 0.001), {
+    s.add('brass', block(size * 2, 0.0055, 0.0055, 0.001), {
       at,
       turn: [turn[0], turn[1], turn[2] + (i * PI) / 3],
       ...DARK_GOLD,
@@ -39,41 +169,25 @@ function addEmbroideredStar(s, at, turn = [0, 0, 0], size = 0.036) {
 
 /**
  * Add one seated blue-crystal theatre guest seen from behind.
- * shouldersAt: [x, y, z] (e.g. [0.96, 1.18, -2.6]), tipY: ~1.95.
+ * shouldersAt: [x, y, z] (e.g. [0.96, 1.18, -2.6]), tipY: ~2.02.
  */
-export function addCrystalGuest(s, {shouldersAt, tipY = 1.95, turnY = 0, scale = 1, seed = 0}) {
+export function addCrystalGuest(s, {shouldersAt, tipY = 2.02, turnY = 0, scale = 1, seed = 0}) {
   const [sx, sy, sz] = shouldersAt
   const c = Math.cos(turnY), sn = Math.sin(turnY)
   const W = (lx, ly, lz) => [sx + (lx * c + lz * sn) * scale, sy + ly * scale, sz + (-lx * sn + lz * c) * scale]
 
-  // 1. Seated violet cloth coat torso, slender structured shoulders, sleeves & center back seam
-  const torso = turned(
-    [
-      [0.0, -0.74],
-      [0.33, -0.72],
-      [0.31, -0.40],
-      [0.28, -0.12],
-      [0.32, 0.04],
-      [0.21, 0.14],
-      [0.12, 0.16],
-      [0.0, 0.16],
-    ],
-    14,
-  )
-  torso.scale(0.86 * scale, scale, 0.64 * scale)
-  s.add('cloth', torso, {at: [sx, sy, sz], turn: [0, turnY, 0], smooth: 80, ...COAT_VIOLET})
+  // 1. Sloping-shoulder woven dusty blue-violet cloth coat with back folds & center seam
+  s.add('cloth', makeSlopingCoatGeo(scale), {at: [sx, sy, sz], turn: [0, turnY, 0], smooth: 80, ...COAT_VIOLET})
 
-  // Structured shoulder caps & arms resting down into the chair
+  // Gently draped sleeves continuing smoothly off the sloping shoulders (no square shoulder balls!)
   for (const side of [-1, 1]) {
-    const sh = ball(0.115 * scale, 2)
-    sh.scale(1.05, 0.85, 0.90)
-    s.add('cloth', sh, {at: W(side * 0.27, 0.01, -0.02), turn: [0, turnY, 0], smooth: 80, ...COAT_VIOLET})
     s.add(
       'cloth',
-      tube([W(side * 0.29, -0.02, -0.02), W(side * 0.34, -0.32, 0.03), W(side * 0.29, -0.58, 0.14)], 0.086 * scale, {
-        n: 8,
-        steps: 6,
-      }),
+      tube(
+        [W(side * 0.22, 0.01, -0.02), W(side * 0.30, -0.18, 0.01), W(side * 0.32, -0.44, 0.07), W(side * 0.28, -0.64, 0.15)],
+        0.078 * scale,
+        {n: 9, steps: 8},
+      ),
       {smooth: 80, ...COAT_VIOLET},
     )
   }
@@ -81,95 +195,102 @@ export function addCrystalGuest(s, {shouldersAt, tipY = 1.95, turnY = 0, scale =
   // Crisp center vertical back seam
   s.add(
     'cloth',
-    tube([W(0, 0.10, 0.175), W(0, -0.16, 0.195), W(0, -0.46, 0.205)], 0.010 * scale, {n: 5, steps: 5}),
+    tube([W(0, 0.11, 0.16), W(0, -0.14, 0.21), W(0, -0.46, 0.22)], 0.009 * scale, {n: 5, steps: 6}),
     {smooth: 80, ...COAT_VIOLET},
   )
 
-  // Delicate embroidered antique gold star motifs scattered across the coat back & shoulders
+  // Delicate embroidered antique gold star motifs scattered across the draped coat back
   const starSpots = [
-    [-0.14, -0.04, 0.195, 0.036],
-    [0.14, -0.02, 0.195, 0.034],
-    [-0.19, -0.22, 0.195, 0.032],
-    [0.18, -0.24, 0.195, 0.034],
-    [-0.08, -0.28, 0.202, 0.030],
-    [0.09, -0.16, 0.200, 0.031],
-    [-0.23, 0.01, 0.12, 0.028],
-    [0.23, 0.01, 0.12, 0.028],
+    [-0.13, -0.05, 0.205, 0.032],
+    [0.13, -0.03, 0.205, 0.030],
+    [-0.18, -0.22, 0.208, 0.029],
+    [0.17, -0.24, 0.208, 0.031],
+    [-0.07, -0.28, 0.215, 0.027],
+    [0.08, -0.16, 0.212, 0.028],
+    [-0.21, -0.04, 0.13, 0.025],
+    [0.21, -0.04, 0.13, 0.025],
   ]
   for (let i = 0; i < starSpots.length; i++) {
     const [lx, ly, lz, st] = starSpots[i]
     addEmbroideredStar(s, W(lx, ly, lz), [0, turnY, 0.2 * i + seed], st * scale)
   }
 
-  // 2. Stand-up theatrical collar in dark red velvet with an antique gold edge
+  // 2. Narrow, snug folded dark-red velvet collar around the neck (replaces wide bowl)
   const collar = turned(
     [
-      [0.13, 0.07],
-      [0.18, 0.11],
-      [0.22, 0.19],
-      [0.235, 0.23],
-      [0.21, 0.24],
-      [0.16, 0.16],
-      [0.12, 0.10],
+      [0.125, 0.10],
+      [0.155, 0.12],
+      [0.175, 0.17],
+      [0.185, 0.195],
+      [0.172, 0.205],
+      [0.150, 0.195],
+      [0.130, 0.14],
     ],
     16,
   )
-  collar.scale(1.04 * scale, scale, 0.90 * scale)
-  s.add('velvet', collar, {at: [sx, sy, sz], turn: [0.06, turnY, 0], smooth: 60, ...VELVET})
-  // Crisp gold braid edge around top of stand-up collar
-  const collarRim = ring(0.226 * scale, 0.013 * scale, {n: 18, m: 6})
-  collarRim.scale(1.04, 0.90, 1)
-  s.add('brass', collarRim, {at: W(0, 0.23, -0.01), turn: [PI / 2 + 0.06, turnY, 0], smooth: 60, ...GOLD})
+  collar.scale(1.04 * scale, scale, 0.92 * scale)
+  s.add('velvet', collar, {at: [sx, sy, sz], turn: [0.05, turnY, 0], smooth: 60, ...VELVET})
+  // Thin gold piping edge along the folded collar lip
+  const collarRim = ring(0.178 * scale, 0.009 * scale, {n: 18, m: 6})
+  collarRim.scale(1.04, 0.92, 1)
+  s.add('brass', collarRim, {at: W(0, 0.20, -0.005), turn: [PI / 2 + 0.05, turnY, 0], smooth: 60, ...GOLD})
 
-  // 3. Faceted blue-violet crystal head (base lump + 1 tall central spire + 2 lower stepped prisms)
-  const headBaseY = sy + 0.32 * scale
-  const lump = ball(0.21 * scale, 1) // low-poly faceted crystal cranium
-  lump.scale(0.96, 1.06, 0.92)
-  s.add('crystal', lump, {at: [sx, headBaseY, sz], turn: [0.06, turnY + 0.25 + seed, -0.04], ...CRYSTAL_HEAD})
-
-  // One unmistakable tall central pointed hexagonal crystal prism rising cleanly to tipY (~1.95)
-  const spireStartY = sy + 0.31 * scale
-  const totalSpireH = Math.max(0.36, (tipY - spireStartY) / scale)
-  s.add('crystal', crystalPrism(0.125 * scale, totalSpireH * 0.66 * scale, totalSpireH * 0.34 * scale), {
-    at: W(0.01, 0.31, -0.01),
-    turn: [-0.04, turnY + 0.15, -0.05],
-    ...CRYSTAL_HEAD,
-  })
-  // Two lower asymmetric stepped shoulder-prisms nestled tightly against the central spire
-  s.add('crystal', crystalPrism(0.082 * scale, 0.17 * scale, 0.10 * scale), {
-    at: W(-0.105, 0.29, 0.03),
-    turn: [0.08, turnY - 0.2, 0.20],
-    ...CRYSTAL_HEAD,
-  })
-  s.add('crystal', crystalPrism(0.076 * scale, 0.14 * scale, 0.09 * scale), {
-    at: W(0.11, 0.28, 0.04),
-    turn: [0.06, turnY + 0.3, -0.18],
-    ...CRYSTAL_HEAD,
+  // 3. Large (~25% bigger), irregular flat-faceted dark navy/violet crystal head with thin bright edge bevels
+  const headBaseY = sy + 0.37 * scale
+  const cranium = makeCrystalCranium(0.285 * scale)
+  const craniumTurn = [0.06, turnY + 0.35 + seed, -0.06]
+  s.add('crystal', cranium, {at: [sx, headBaseY, sz], turn: craniumTurn, smooth: 0, ...CRYSTAL_HEAD})
+  s.add('lamp', makeEdgeBevels(cranium, 0.0042 * scale, 18), {
+    at: [sx, headBaseY, sz],
+    turn: craniumTurn,
+    ...CRYSTAL_EDGE,
   })
 
-  // Tiny sparkling stars shimmering inside the translucent crystal head & spire
+  // One tall prominent spire growing out of the RIGHT half of the irregular crystal head block
+  const spireStartY = sy + 0.34 * scale
+  const totalSpireH = Math.max(0.46, (tipY - spireStartY) / scale)
+  const spireGeo = crystalPrism(0.145 * scale, totalSpireH * 0.66 * scale, totalSpireH * 0.34 * scale)
+  const spirePos = W(0.065, 0.34, -0.01)
+  const spireTurn = [-0.04, turnY + 0.2, 0.06]
+  s.add('crystal', spireGeo, {at: spirePos, turn: spireTurn, smooth: 0, ...CRYSTAL_HEAD})
+  s.add('lamp', makeEdgeBevels(spireGeo, 0.0040 * scale, 18), {at: spirePos, turn: spireTurn, ...CRYSTAL_EDGE})
+
+  // One subtle lower faceted crystal shoulder tucked into the lower-left (NOT a symmetric crown!)
+  const sideGeo = crystalPrism(0.105 * scale, 0.16 * scale, 0.09 * scale)
+  const sidePos = W(-0.15, 0.31, 0.03)
+  const sideTurn = [0.08, turnY - 0.3, 0.24]
+  s.add('crystal', sideGeo, {at: sidePos, turn: sideTurn, smooth: 0, ...CRYSTAL_HEAD})
+  s.add('lamp', makeEdgeBevels(sideGeo, 0.0036 * scale, 18), {at: sidePos, turn: sideTurn, ...CRYSTAL_EDGE})
+
+  // Tiny sparkling stars shimmering inside and near the facets of the dark crystal head
   const innerStars = [
-    [0.01, 0.44, 0.02],
-    [-0.07, 0.36, 0.04],
-    [0.07, 0.38, -0.03],
-    [0.02, 0.58, 0.0],
-    [-0.03, 0.30, -0.04],
+    [0.05, 0.46, 0.22],
+    [-0.10, 0.42, 0.24],
+    [0.14, 0.40, 0.20],
+    [0.06, 0.62, 0.12],
+    [-0.03, 0.33, 0.25],
+    [0.11, 0.54, 0.15],
+    [-0.14, 0.36, 0.18],
+    [0.02, 0.50, 0.22],
+    [0.09, 0.70, 0.07],
+    [-0.06, 0.49, 0.21],
   ]
   for (const [ix, iy, iz] of innerStars) {
-    s.add('lamp', ball(0.011 * scale, 0), {at: W(ix, iy, iz), ...HAND_GLOW})
+    s.add('lamp', ball(0.0075 * scale, 0), {at: W(ix, iy, iz), ...CRYSTAL_SPARK})
   }
 
   // 4. Thin pointed plum crystal spikes fanning out at each side of the lower head
   for (const side of [-1, 1]) {
     for (const [angZ, len] of [
-      [0.14, 0.17],
-      [-0.12, 0.20],
-      [-0.40, 0.15],
+      [0.14, 0.18],
+      [-0.12, 0.22],
+      [-0.40, 0.16],
     ]) {
-      const sp = turned([[0, 0], [0.021 * scale, 0], [0.013 * scale, len * 0.5 * scale], [0, len * scale]], 5)
+      const sp = flatFacets(turned([[0, 0], [0.022 * scale, 0], [0.013 * scale, len * 0.5 * scale], [0, len * scale]], 5))
       s.add('enamel', sp, {
-        at: W(side * 0.18, 0.28, 0.0),
+        at: W(side * 0.24, 0.30, 0.0),
         turn: [0, turnY, side * (-PI / 2 + angZ)],
+        smooth: 0,
         ...PLUM_SPIKE,
       })
     }
@@ -315,48 +436,61 @@ export function addStoolAndOperaGlasses(s, at = [-2.29, 0, -3.8]) {
     s.add('brass', ball(0.028, 1), {at: legPts[2], ...GOLD})
   }
 
-  // 2. Three-lens opera glasses resting on the stool top (for guests with three eyes!)
-  const gx = x + 0.04, gy = y + 0.715, gz = z + 0.05
-  const rotY = 0.45
+  // 2. Three-lens brass opera glasses standing proudly on the stool top, angled so brass barrels & bells read clearly!
+  const gx = x + 0.02, gy = y + 0.72, gz = z + 0.03
+  const rotY = -0.55 // angles barrels across the stool so the viewer sees full gleaming brass tubes + front lenses
   const c = Math.cos(rotY), sn = Math.sin(rotY)
   const GW = (lx, ly, lz) => [gx + lx * c + lz * sn, gy + ly, gz - lx * sn + lz * c]
 
+  // Long stepped antique brass opera-glass barrel with eyepiece cuff, middle knurl & flared bell
   const barrel = turned(
     [
-      [0.0, -0.085],
-      [0.028, -0.085],
-      [0.032, -0.06],
-      [0.036, 0.01],
-      [0.052, 0.075],
-      [0.056, 0.09],
-      [0.048, 0.09],
-      [0.044, 0.075],
-      [0.0, 0.075],
+      [0.0, -0.135],
+      [0.032, -0.135],
+      [0.038, -0.125],
+      [0.036, -0.10],
+      [0.044, -0.02],
+      [0.049, 0.00],
+      [0.045, 0.018],
+      [0.060, 0.105],
+      [0.068, 0.130],
+      [0.058, 0.138],
+      [0.048, 0.126],
+      [0.044, 0.105],
+      [0.0, 0.105],
     ],
-    14,
+    16,
   )
-  // Three brass barrels (left, right, and slightly raised center third-eye barrel!)
+  // Three brass barrels (two lower side-by-side + one elevated center third-eye barrel!)
   const barrelOffsets = [
-    [-0.062, 0.0, 0],
-    [0.062, 0.0, 0],
-    [0.0, 0.058, 0.006],
+    [-0.074, 0.0, 0],
+    [0.074, 0.0, 0],
+    [0.0, 0.070, 0.008],
   ]
   for (const [bx, by, bz] of barrelOffsets) {
-    s.add('brass', barrel, {at: GW(bx, by, bz), turn: [PI / 2, rotY, 0], smooth: 60, ...GOLD})
-    // Violet glass objective lens inside each front bell
-    const lens = ball(0.042, 1)
-    lens.scale(1, 1, 0.3)
-    s.add('enamel', lens, {at: GW(bx, by, bz + 0.078), turn: [0, rotY, 0], smooth: 60, ...VIOLET})
+    s.add('brass', barrel, {at: GW(bx, by, bz), turn: [PI / 2 - 0.12, rotY, 0], smooth: 60, ...GOLD})
+    // Decorative dark-gold grip ring around mid-barrel
+    s.add('brass', ring(0.050, 0.010, {n: 16, m: 6}), {
+      at: GW(bx, by, bz - 0.005),
+      turn: [0, rotY, 0],
+      smooth: 60,
+      ...DARK_GOLD,
+    })
+    // Recessed dark violet glass objective lens inside each front bell
+    const lens = ball(0.048, 1)
+    lens.scale(1, 1, 0.25)
+    s.add('enamel', lens, {at: GW(bx, by + 0.012, bz + 0.112), turn: [-0.12, rotY, 0], smooth: 60, ...VIOLET})
   }
-  // Central brass bridge, focus wheel & worn dark-gold side grip handle
-  s.add('brass', block(0.14, 0.022, 0.036, 0.005), {at: GW(0, 0.01, -0.02), turn: [0, rotY, 0], ...GOLD})
-  s.add('brass', turned([[0, 0], [0.022, 0], [0.022, 0.035], [0, 0.035]], 10), {
-    at: GW(0, 0.01, -0.055),
-    turn: [PI / 2, rotY, 0],
+  // Prominent central brass bridge, upper crossbar, knurled focus wheel & lorgnette handle
+  s.add('brass', block(0.165, 0.025, 0.042, 0.005), {at: GW(0, 0.005, -0.025), turn: [-0.12, rotY, 0], ...GOLD})
+  s.add('brass', block(0.092, 0.020, 0.034, 0.004), {at: GW(0, 0.058, -0.015), turn: [-0.12, rotY, 0], ...GOLD})
+  s.add('brass', turned([[0, 0], [0.028, 0], [0.028, 0.048], [0, 0.048]], 12), {
+    at: GW(0, 0.016, -0.075),
+    turn: [PI / 2 - 0.12, rotY, 0],
     ...GOLD,
   })
-  // Worn side grip handle extending to the left
-  s.add('brass', tube([GW(-0.08, -0.01, -0.02), GW(-0.22, -0.03, -0.06)], 0.015, {n: 6, steps: 3}), {
+  // Worn dark-gold side grip handle extending cleanly to the left
+  s.add('brass', tube([GW(-0.09, -0.01, -0.02), GW(-0.25, -0.035, -0.06)], 0.016, {n: 7, steps: 4}), {
     smooth: 60,
     ...DARK_GOLD,
   })
