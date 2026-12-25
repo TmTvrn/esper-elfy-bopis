@@ -129,7 +129,7 @@ export const RECIPES = {
     head: 'float split(vec3 q){vec3 s=q+.09*(fbm(q*5.)-.5);return pow(net(s.xy*2.4+s.z*1.7,2.),9.)*smoothstep(.45,.62,n3(q*1.9+7.));}',
     high: 'return (n3(q*vec3(60.,7.,60.))-.5)*.0007+(n3(q*6.)-.5)*.004-split(q)*uK.x*.004;',
     paint: `float crack=split(q)*uK.x,line=n3(q*vec3(52.,5.,52.)),stain=smoothstep(.35,.95,nook*.7+(1.-open)*.75+fbm(q*vec3(5.,2.2,5.))*.55*uK.y);
-      col=mix(uA,uC,smoothstep(.3,.75,big))*(.88+.16*line);if(uK.z>0.)stain=max(stain,1.-smoothstep(uK.z*.25,uK.z,vUvS.y+(fbm(p*vec3(6.))-.5)*.22+(line-.5)*.05));col=mix(col,uB,stain*.8);col=mix(col,uB*.35,smoothstep(.15,.7,crack));col=mix(col,uC,rim*.4);
+      col=mix(uA,uC,smoothstep(.3,.75,big))*(.88+.16*line);col=mix(col,uB,stain*.8);if(uK.z>0.){float root=1.-smoothstep(uK.z*.3,uK.z,vUvS.y+(fbm(p*6.)-.5)*.3+(line-.5)*.12);col=mix(col,mix(uA*uB*2.2,uB*.8,root),root*.95);}col=mix(col,uB*.35,smoothstep(.15,.7,crack));col=mix(col,uC,rim*.4);
       float thin=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),2.5);col+=uA*thin*.14;rough=uRough+.12*(mid-.5)+.5*crack;coat*=1.-crack;`,
   },
   // Soft vinyl and rubber: bath toys, seals, cushions. A mold line of dust, thumb-shine, faint speckle.
