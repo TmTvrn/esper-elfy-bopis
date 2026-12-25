@@ -70,11 +70,11 @@ function addSwag(s, opts) {
 }
 
 /** Add three ragged moth holes' loose threads + a hand-sewn patch with big cream-gold stitches. */
-function addMothWear(s, holes, {x0, x1, y0, y1, z0, amp, seed}) {
+function addMothWear(s, holes, {x0, x1, y0, y1, z0, amp, folds, seed}) {
   const sampleZ = (x, y) => {
     const u = Math.max(0, Math.min(1, (x - x0) / (x1 - x0)))
     const v = Math.max(0, Math.min(1, (y - y0) / (y1 - y0)))
-    return z0 + curtainFoldZ(u, v, {amp, seed}) + 0.016
+    return z0 + curtainFoldZ(u, v, {amp, folds, seed}) + 0.016
   }
 
   // Loose frayed threads hanging across and from the bottom of each ragged moth hole
@@ -164,7 +164,7 @@ function makeBackLightPool() {
 export function build() {
   const s = new Set3('curtains')
 
-  const hemH = 0.28 // paler dusty bottom hem height
+  const hemH = 0.15 // paler dusty look kept strictly to the lowest 0.15 m
 
   // 1. Back curtain behind the star (z = -12.4, y = 0.65..8.4, x = -5.6..7.0)
   // Darker (#5a1010) and almost calm so her pale head stands out; extends behind upper swags to seal sky gaps.
@@ -179,8 +179,8 @@ export function build() {
       y0: backSplit,
       y1: backY1,
       z0: -12.4,
-      cols: 46,
-      rows: 14,
+      cols: 42,
+      rows: 12,
       amp: 0.065,
       seed: 0.4,
       calm: true,
@@ -190,7 +190,6 @@ export function build() {
     }),
     BACK_VELVET,
   )
-  // Dusty hem of back curtain
   s.add(
     'velvet',
     drapeSheet({
@@ -199,8 +198,8 @@ export function build() {
       y0: backY0,
       y1: backSplit,
       z0: -12.4,
-      cols: 46,
-      rows: 2,
+      cols: 42,
+      rows: 1,
       amp: 0.065,
       seed: 0.4,
       calm: true,
@@ -210,12 +209,11 @@ export function build() {
     }),
     DUSTY_HEM,
   )
-  // Soft pool of warm light lying on the back curtain behind the star
   s.own(makeBackLightPool())
 
   // 2. Inner left curtain behind the left teeth (z = -12.02, x = -4.65..-3.2, y = 0.65..6.8)
-  // Keeps mouth opening x in [-3.2, 4.0] completely free in front of z = -12!
-  // Features the three ragged moth holes near [-3.2, 2.5], loose threads, sewn patch, and dusty hem.
+  // Keeps mouth opening x in [-3.2, 4.0] completely free in front of z = -12.
+  // Features deep vertical folds, three ragged moth holes near [-3.2, 2.5], loose threads, sewn patch, and 0.15m dusty hem.
   const mothHoles = [
     {x: -3.40, y: 2.48, rx: 0.14, ry: 0.19, seed: 1.1},
     {x: -3.62, y: 2.68, rx: 0.075, ry: 0.095, seed: 3.4},
@@ -223,15 +221,15 @@ export function build() {
   ]
   const inY0 = 0.65, inY1 = 6.8, inSplit = inY0 + hemH
   const inSplitV = (inSplit - inY0) / (inY1 - inY0)
-  const inOpts = {x0: -4.65, x1: -3.2, y0: inY0, y1: inY1, z0: -12.02, amp: 0.18, seed: 1.9}
+  const inOpts = {x0: -4.65, x1: -3.2, y0: inY0, y1: inY1, z0: -12.02, amp: 0.15, folds: 6, seed: 1.9}
   s.add(
     'velvet',
     drapeSheet({
       ...inOpts,
       y0: inSplit,
       y1: inY1,
-      cols: 28,
-      rows: 24,
+      cols: 34,
+      rows: 22,
       thick: 0.022,
       holes: mothHoles,
       vMin: inSplitV,
@@ -245,8 +243,8 @@ export function build() {
       ...inOpts,
       y0: inY0,
       y1: inSplit,
-      cols: 28,
-      rows: 2,
+      cols: 34,
+      rows: 1,
       thick: 0.024,
       vMin: 0,
       vMax: inSplitV,
@@ -256,6 +254,7 @@ export function build() {
   addMothWear(s, mothHoles, inOpts)
 
   // 3. Left outer side curtain (z = -10.6, x = -6.3..-4.0, y = 0.65..7.6)
+  // 9 deep uneven vertical folds (0.16 m deep) over plain VELVET, dusty only in lowest 0.15 m.
   const sideY0 = 0.65, sideY1 = 7.6, sideSplit = sideY0 + hemH
   const sideSplitV = (sideSplit - sideY0) / (sideY1 - sideY0)
   s.add(
@@ -266,9 +265,10 @@ export function build() {
       y0: sideSplit,
       y1: sideY1,
       z0: -10.6,
-      cols: 28,
-      rows: 16,
-      amp: 0.17,
+      cols: 54,
+      rows: 12,
+      amp: 0.16,
+      folds: 9,
       seed: 0.8,
       thick: 0.024,
       flare: -0.18,
@@ -285,9 +285,10 @@ export function build() {
       y0: sideY0,
       y1: sideSplit,
       z0: -10.6,
-      cols: 28,
-      rows: 2,
-      amp: 0.17,
+      cols: 54,
+      rows: 1,
+      amp: 0.16,
+      folds: 9,
       seed: 0.8,
       thick: 0.026,
       flare: -0.18,
@@ -298,6 +299,7 @@ export function build() {
   )
 
   // 4. Right outer side curtain (z = -10.6, x = 5.0..8.0, y = 0.65..7.8)
+  // 10 deep uneven vertical folds (0.17 m deep) over plain VELVET, dusty only in lowest 0.15 m.
   const rSideY1 = 7.8
   const rSideSplitV = (sideSplit - sideY0) / (rSideY1 - sideY0)
   s.add(
@@ -308,9 +310,10 @@ export function build() {
       y0: sideSplit,
       y1: rSideY1,
       z0: -10.6,
-      cols: 34,
-      rows: 16,
-      amp: 0.18,
+      cols: 60,
+      rows: 12,
+      amp: 0.17,
+      folds: 10,
       seed: 2.7,
       thick: 0.024,
       flare: 0.22,
@@ -327,9 +330,10 @@ export function build() {
       y0: sideY0,
       y1: sideSplit,
       z0: -10.6,
-      cols: 34,
-      rows: 2,
-      amp: 0.18,
+      cols: 60,
+      rows: 1,
+      amp: 0.17,
+      folds: 10,
       seed: 2.7,
       thick: 0.026,
       flare: 0.22,
@@ -376,37 +380,79 @@ export function build() {
   // Right-center swag 2
   addSwag(s, {
     p0: [3.80, 8.08, -9.9],
-    p1: [5.85, 7.92, -9.9],
-    sag: 1.22,
-    topSag: 0.24,
-    folds: 6,
+    p1: [5.25, 7.95, -9.55],
+    sag: 1.15,
+    topSag: 0.22,
+    folds: 5,
     foldDepth: 0.13,
     fringeLen: 0.16,
     seed: 3.8,
   })
-  // Far-right diagonal sweeping swag down toward the big tassel
+
+  // Big sweeping upper-right swag under the gears down to the right edge (4 heavy deep folds + full fringe)
+  // Sweeps right through [5.5, 5.55, -8.62] so the big tassel rope hangs directly from its gathered end!
   addSwag(s, {
-    p0: [5.85, 7.92, -9.55],
-    p1: [7.55, 4.95, -9.05],
-    sag: 1.45,
-    topSag: 0.32,
-    folds: 6,
-    foldDepth: 0.14,
-    fringeLen: 0.19,
+    p0: [4.60, 8.05, -9.05],
+    p1: [7.45, 5.85, -8.50],
+    sag: 2.45,
+    topSag: 0.16,
+    folds: 4,
+    foldDepth: 0.18,
+    cols: 26,
+    rows: 14,
+    fringeLen: 0.21,
     seed: 5.1,
   })
 
-  // Small gold cord tassels hanging from the swag gathered points
-  addTassel(s, {at: [-1.32, 7.45, -9.75], scale: 0.34, cordTop: [-1.25, 8.20, -9.85], seed: 1.2})
-  addTassel(s, {at: [-1.14, 7.55, -9.72], scale: 0.3, cordTop: [-1.25, 8.20, -9.85], seed: 2.6})
-  addTassel(s, {at: [3.78, 7.12, -9.75], scale: 0.32, cordTop: [3.80, 8.02, -9.85], seed: 4.1})
-  addTassel(s, {at: [5.82, 6.90, -9.50], scale: 0.36, cordTop: [5.85, 7.88, -9.55], seed: 5.5})
+  // Torn crimson velvet curtain end (cascade) hanging directly below the upper-right swag behind the tassel rope
+  s.add(
+    'velvet',
+    drapeSheet({
+      x0: 4.95,
+      x1: 6.18,
+      y0: 4.10,
+      y1: 6.20,
+      z0: -8.72,
+      cols: 22,
+      rows: 8,
+      amp: 0.14,
+      folds: 4,
+      seed: 4.4,
+      thick: 0.022,
+      bottomFn: u =>
+        4.10 +
+        0.55 * u +
+        0.18 * Math.sin(u * 13.0 + 1.2) +
+        0.09 * Math.cos(u * 23.0 - 0.5),
+    }),
+    VELVET,
+  )
 
-  // 6. The big tassel at the right: [5.6, 3.3, -8.6] on a rope from [5.5, 5.2, -8.6]
+  // Small gold cord tassels at the top middle (2x larger so they read clearly) and right swag joints
+  addTassel(s, {at: [-1.36, 7.22, -9.68], scale: 0.66, cordTop: [-1.25, 8.24, -9.82], seed: 1.2})
+  addTassel(s, {at: [-1.04, 7.38, -9.64], scale: 0.58, cordTop: [-1.25, 8.24, -9.82], seed: 2.6})
+  addTassel(s, {at: [3.78, 7.12, -9.72], scale: 0.44, cordTop: [3.80, 8.04, -9.85], seed: 4.1})
+  addTassel(s, {at: [5.18, 6.92, -9.35], scale: 0.48, cordTop: [5.22, 7.92, -9.50], seed: 5.5})
+
+  // 6. The big tassel at the right: [5.6, 3.3, -8.6] anchored directly into the gathered end of the upper-right swag
+  s.add(
+    'brass',
+    turned(
+      [
+        [0.02, -0.05],
+        [0.085, -0.03],
+        [0.10, 0.02],
+        [0.07, 0.06],
+        [0.0, 0.07],
+      ],
+      12,
+    ),
+    {at: [5.5, 5.55, -8.62], ...GOLD},
+  )
   addTassel(s, {
     at: [5.6, 3.3, -8.6],
     scale: 1.25,
-    cordTop: [5.5, 5.2, -8.6],
+    cordTop: [5.5, 5.55, -8.62],
     seed: 0.9,
   })
 
