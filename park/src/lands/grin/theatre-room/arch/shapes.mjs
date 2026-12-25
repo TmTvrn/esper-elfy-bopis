@@ -1,27 +1,26 @@
 // Procedural geometry builders for the Grin Theatre laughing-mouth arch:
-// sculpted scalloped gum rolls, chunky faceted ivory teeth, and cast-brass mends.
+// smooth wet sculpted gum rolls, plump ivory teeth with UV root-to-tip gradient,
+// and cast-brass mends.
 import {T, PI, TAU, turned, tube, ball, block} from '../../../../style/pbr/kit.mjs'
 
 /**
- * Build a sculpted gum roll swept along a 3D CatmullRomCurve3.
- * Swells plumply around each tooth root (`rootUs`) and dips in valleys between them.
+ * Build a thick, smoothly shaded wet gum roll swept along a 3D CatmullRomCurve3.
+ * Round cross-section that swells plumply over every tooth root and dips between teeth.
  */
 export function buildGumRoll(curve, {
   steps = 104,
-  ringSegs = 10,
-  radiusXY = 0.23,
-  radiusZ = 0.25,
+  ringSegs = 16,
+  radiusXY = 0.35,
+  radiusZ = 0.37,
   rootUs = [],
-  swell = 0.34,
-  inwardFlare = 0.28,
-  dip = 0.14,
-  minY = 0.97,
+  swell = 0.36,
+  inwardFlare = 0.34,
+  dip = 0.18,
+  minY = 0.96,
   zBias = 0,
 } = {}) {
   const pos = []
   const idx = []
-
-  // Precompute frame along curve (curve lies roughly in XY plane, +Z toward camera)
   const zAxis = new T.Vector3(0, 0, 1)
   const rings = []
 
@@ -29,54 +28,40 @@ export function buildGumRoll(curve, {
     const u = i / steps
     const c = curve.getPoint(u)
     const tan = curve.getTangent(u).normalize()
-    // Outward normal in XY: if curve goes left->top->right (clockwise in XY),
-    // tan × +Z points outward from the mouth center!
     const out = new T.Vector3().crossVectors(tan, zAxis).normalize()
-    // Re-orthogonalize B so out × B = tan
-    const b = new T.Vector3().crossVectors(tan, out).normalize() // ≈ -Z
-    // Flip b to point toward +Z, and adjust sign of out so out × b = tan
-    // Check: tan × (+Z) = out => (+Z) × tan = -out => out × (+Z) = -tan.
-    // Let's keep N = out, B = zAxis, so N × B = -tan (i.e. B × N = tan).
-    // We'll compute winding directly from outward check below.
-    void b
 
-    // Modulate radius by proximity to tooth roots (strong plump swells + deep valleys)
+    // Plump swell over every tooth root, dipping into valleys between teeth
     let rootPeak = 0
     for (let k = 0; k < rootUs.length; k++) {
-      const du = (u - rootUs[k]) / 0.028
+      const du = (u - rootUs[k]) / 0.030
       const bump = Math.exp(-(du * du))
       if (bump > rootPeak) rootPeak = bump
     }
-    // Taper gently at the very ends so the gum feet sit cleanly above y = 0.95
-    const endTaper = Math.min(1, Math.min(u, 1 - u) / 0.04)
-    const endScale = 0.72 + 0.28 * endTaper
+    const endTaper = Math.min(1, Math.min(u, 1 - u) / 0.045)
+    const endScale = 0.70 + 0.30 * endTaper
 
     const rBase = (1 - dip + (swell + dip) * rootPeak) * endScale
     const rN = radiusXY * rBase
-    const rB = radiusZ * (0.90 + 0.28 * rootPeak) * endScale
+    const rB = radiusZ * (0.92 + 0.24 * rootPeak) * endScale
 
     const ring = []
     for (let j = 0; j < ringSegs; j++) {
       const phi = (j / ringSegs) * TAU
-      const cp = Math.cos(phi) // +1 = outward (away from mouth), -1 = inward (toward teeth)
-      const sp = Math.sin(phi) // +1 = +Z (toward camera), -1 = -Z (toward curtain)
+      const cp = Math.cos(phi) // +1 = outward, -1 = inward toward teeth
+      const sp = Math.sin(phi) // +1 = +Z (camera), -1 = -Z (curtain)
 
-      // Flare the inner side (-out) strongly around each tooth root so the gum hugs the tooth
       let localN = cp * rN
       if (cp < 0) {
         localN *= 1 + inwardFlare * rootPeak * (-cp)
       }
-      // Subtle organic facet ripple on the front face
-      const ripple = 1 + 0.04 * Math.sin(u * TAU * 14 + phi * 2)
-      const px = c.x + out.x * localN * ripple
-      const py = Math.max(minY, c.y + out.y * localN * ripple)
-      const pz = c.z + zBias + sp * rB * ripple
+      const px = c.x + out.x * localN
+      const py = Math.max(minY, c.y + out.y * localN)
+      const pz = c.z + zBias + sp * rB
       ring.push([px, py, pz])
     }
     rings.push({center: [c.x, Math.max(minY, c.y), c.z + zBias], ring})
   }
 
-  // Push ring vertices
   for (let i = 0; i <= steps; i++) {
     for (let j = 0; j < ringSegs; j++) {
       const p = rings[i].ring[j]
@@ -113,47 +98,46 @@ export function buildGumRoll(curve, {
     idx.push(endCenterIdx, base + j, base + jn)
   }
 
+  // Keep indexed so vertex normals are smooth and light draws thin wet lines along the roll
   const g = new T.BufferGeometry()
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
   g.setIndex(idx)
-  const faceted = g.toNonIndexed()
-  faceted.computeVertexNormals()
-  g.dispose()
-  return faceted
+  g.computeVertexNormals()
+  return g
 }
 
 /**
- * Build a plump scalloped gum cuff that wraps tightly around the root of one tooth
- * (local space: tooth root at y = 0, tooth grows along +Y).
+ * Build a smooth plump scalloped gum cuff hugging the base of one tooth.
  */
-export function buildGumCuff({width = 0.58, depthRatio = 0.80} = {}) {
-  const rx = width * 0.56
-  const rz = width * 0.56 * depthRatio
-  const segs = 10
-  // Plump crescent collar around y = 0.04..0.22
+export function buildGumCuff({width = 0.72, depthRatio = 0.80} = {}) {
+  const rx = width * 0.54
+  const rz = width * 0.54 * depthRatio
+  const segs = 12
   const pts = []
   for (let i = 0; i <= segs; i++) {
     const th = (i / segs) * TAU
-    // Dip slightly lower on the sides (x) and arch slightly higher on front/back (z)
-    const yDip = 0.14 - 0.04 * Math.abs(Math.sin(th))
+    const yDip = 0.16 - 0.05 * Math.abs(Math.sin(th))
     pts.push([Math.cos(th) * rx, yDip, Math.sin(th) * rz])
   }
-  return tube(pts, 0.085, {n: 6, steps: 14, closed: true})
+  const g = tube(pts, 0.105, {n: 10, steps: 16, closed: true})
+  g.computeVertexNormals()
+  return g
 }
 
 /**
- * Build one chunky faceted conical ivory tooth in local space:
- * root at y = 0 (buried in gum), tip at y = length (pointing along +Y).
- * x is along the arch tangent, z is front-to-back (+z toward camera).
+ * Build one plump conical ivory tooth in local space:
+ * root at y = 0 (v = 0), tip at y = length (v = 1, pointing along +Y).
+ * Smoothly shaded across 12–14 sides with 1–2 subtle carved accent facets on the front,
+ * and `uv.y` running 0..1 from root to tip so the ivory shader stains the root softly.
  */
 export function buildTooth({
-  width = 0.58,
-  length = 1.05,
+  width = 0.72,
+  length = 1.24,
   depthRatio = 0.82,
-  sides = 8,
+  sides = 14,
   bendX = 0,
-  bendZ = 0.045,
-  twist = 0.07,
+  bendZ = 0.05,
+  twist = 0.06,
   seed = 1,
   chipped = false,
 } = {}) {
@@ -162,35 +146,33 @@ export function buildTooth({
     return x - Math.floor(x)
   }
 
-  // Slightly irregular facet angles for hand-carved look
+  // Evenly spaced angles with subtle organic variation
   const angles = []
-  let sum = 0
-  const weights = []
   for (let j = 0; j < sides; j++) {
-    const w = 0.84 + 0.32 * rnd(j + 1)
-    weights.push(w)
-    sum += w
-  }
-  let acc = rnd(99) * 0.35
-  for (let j = 0; j < sides; j++) {
-    angles.push(acc)
-    acc += (weights[j] / sum) * TAU
+    angles.push((j / sides) * TAU + (rnd(j + 1) - 0.5) * 0.08)
   }
 
-  // Fat, plump, chunky conical profile: broad shoulders right outside the gum cuff, curving smoothly to a bold tip
+  // Pick 1–2 front-facing accent angles to carve into subtle flat facets
+  const accentA = 1.15 + (rnd(41) - 0.5) * 0.35
+  const accentB = 2.05 + (rnd(42) - 0.5) * 0.35
+
+  // Plump cone profile: widest around v = 0.32 (about a third of the length), tapering smoothly to a bold tip
   const stations = [
-    [0.00, 0.80, 0.78],
-    [0.10, 0.98, 0.95],
-    [0.24, 1.08, 1.04],
-    [0.46, 1.02, 0.98],
-    [0.68, 0.80, 0.77],
-    [0.85, 0.48, 0.46],
-    [0.95, 0.20, 0.19],
+    [0.00, 0.82, 0.80],
+    [0.10, 0.98, 0.96],
+    [0.22, 1.08, 1.04],
+    [0.34, 1.12, 1.07],
+    [0.50, 1.03, 0.99],
+    [0.66, 0.84, 0.81],
+    [0.80, 0.58, 0.56],
+    [0.91, 0.30, 0.29],
+    [0.97, 0.12, 0.12],
   ]
 
   const rx0 = width * 0.5
   const rz0 = width * 0.5 * depthRatio
   const pos = []
+  const uv = []
   const idx = []
 
   const ringCount = stations.length
@@ -203,10 +185,21 @@ export function buildTooth({
 
     for (let j = 0; j < sides; j++) {
       const th = angles[j] + tw
-      const facetVar = 0.95 + 0.10 * rnd(j * 7 + i * 3)
-      let x = Math.cos(th) * rx0 * sx * facetVar + bx
-      let z = Math.sin(th) * rz0 * sz * facetVar + bz
+      let x = Math.cos(th) * rx0 * sx + bx
+      let z = Math.sin(th) * rz0 * sz + bz
       let py = y
+
+      // Subtle hand-carved cut-facet accent on 1–2 front planes (v = 0.25..0.85)
+      if (v > 0.22 && v < 0.88) {
+        const dA = Math.abs(Math.atan2(Math.sin(th - accentA), Math.cos(th - accentA)))
+        const dB = Math.abs(Math.atan2(Math.sin(th - accentB), Math.cos(th - accentB)))
+        const flat = Math.max(
+          dA < 0.38 ? (1 - dA / 0.38) * 0.08 : 0,
+          dB < 0.34 ? (1 - dB / 0.34) * 0.065 : 0,
+        ) * Math.sin(((v - 0.22) / 0.66) * PI)
+        x *= 1 - flat
+        z *= 1 - flat
+      }
 
       // Chipped tip: bold diagonal fracture cut on the +x/+z side near the tip
       if (chipped && v >= 0.62) {
@@ -218,6 +211,7 @@ export function buildTooth({
         }
       }
       pos.push(x, py, z)
+      uv.push(j / sides, v)
     }
   }
 
@@ -238,6 +232,7 @@ export function buildTooth({
   const tipY = chipped ? length * 0.87 : length
   const tipX = bendX + (chipped ? -width * 0.10 : 0)
   pos.push(tipX, tipY, 0)
+  uv.push(0.5, 1)
   const topBase = (ringCount - 1) * sides
   for (let j = 0; j < sides; j++) {
     const jn = (j + 1) % sides
@@ -247,110 +242,33 @@ export function buildTooth({
   // Root cap (faces -Y)
   const rootIdx = pos.length / 3
   pos.push(0, 0, 0)
+  uv.push(0.5, 0)
   for (let j = 0; j < sides; j++) {
     const jn = (j + 1) % sides
     idx.push(rootIdx, j, jn)
   }
 
+  // Keep indexed so sides shade softly across the 12–14 facets
   const g = new T.BufferGeometry()
   g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
   g.setIndex(idx)
-  const faceted = g.toNonIndexed()
-  faceted.computeVertexNormals()
-  g.dispose()
-  return faceted
-}
-
-/**
- * Build a thin organic tea-stained enamel root sleeve wrapping the lower third of a tooth
- * (tapers flush into the tooth at its undulating upper edge so there is no hard shelf).
- */
-export function buildRootStain({
-  width = 0.60,
-  length = 1.15,
-  depthRatio = 0.82,
-  sides = 8,
-  bendX = 0,
-  bendZ = 0.045,
-  twist = 0.07,
-  seed = 1,
-} = {}) {
-  const rnd = n => {
-    const x = Math.sin(seed * 127.1 + n * 311.7) * 43758.5453
-    return x - Math.floor(x)
-  }
-  const angles = []
-  let sum = 0
-  const weights = []
-  for (let j = 0; j < sides; j++) {
-    const w = 0.84 + 0.32 * rnd(j + 1)
-    weights.push(w)
-    sum += w
-  }
-  let acc = rnd(99) * 0.35
-  for (let j = 0; j < sides; j++) {
-    angles.push(acc)
-    acc += (weights[j] / sum) * TAU
-  }
-
-  // 3 rings from gumline up to undulating tea-stain edge, tapering flush at top ring
-  const stations = [
-    [0.08, 0.99, 0.96, 0.010],
-    [0.22, 1.08, 1.04, 0.008],
-    [0.36, 1.05, 1.01, -0.003],
-  ]
-  const rx0 = width * 0.5
-  const rz0 = width * 0.5 * depthRatio
-  const pos = []
-  const idx = []
-
-  for (let i = 0; i < stations.length; i++) {
-    const [vBase, sx, sz, outset] = stations[i]
-    for (let j = 0; j < sides; j++) {
-      // Undulate the upper tea-stain boundary organically per facet
-      const v = i === 2 ? vBase + (rnd(j * 13 + 5) - 0.5) * 0.11 : vBase
-      const y = v * length
-      const bx = bendX * v * v
-      const bz = bendZ * Math.sin(v * PI)
-      const th = angles[j] + twist * v
-      const facetVar = 0.95 + 0.10 * rnd(j * 7 + (i + 1) * 3)
-      const x = Math.cos(th) * (rx0 * sx * facetVar + outset) + bx
-      const z = Math.sin(th) * (rz0 * sz * facetVar + outset) + bz
-      pos.push(x, y, z)
-    }
-  }
-
-  for (let i = 0; i < stations.length - 1; i++) {
-    for (let j = 0; j < sides; j++) {
-      const jn = (j + 1) % sides
-      const a = i * sides + j
-      const b = (i + 1) * sides + j
-      const c = (i + 1) * sides + jn
-      const d = i * sides + jn
-      idx.push(a, b, c, a, c, d)
-    }
-  }
-
-  const g = new T.BufferGeometry()
-  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
-  g.setIndex(idx)
-  const faceted = g.toNonIndexed()
-  faceted.computeVertexNormals()
-  g.dispose()
-  return faceted
+  g.computeVertexNormals()
+  return g
 }
 
 /**
  * Evaluate a tooth's local cross-section point at height fraction `v` and angle `th`.
- * Used to hug mends (band, staple, gold filling, scroll) tightly to the tooth surface.
+ * Matches the plumper profile so mends hug the tooth surface cleanly.
  */
 export function toothSurfacePoint(spec, v, th, outset = 0.015) {
-  const {width = 0.60, length = 1.15, depthRatio = 0.82, bendX = 0, bendZ = 0.045} = spec
+  const {width = 0.72, length = 1.24, depthRatio = 0.82, bendX = 0, bendZ = 0.05} = spec
   let s
-  if (v < 0.24) s = 0.90 + (v / 0.24) * 0.18
-  else if (v < 0.46) s = 1.08 - ((v - 0.24) / 0.22) * 0.06
-  else if (v < 0.68) s = 1.02 - ((v - 0.46) / 0.22) * 0.22
-  else s = Math.max(0.20, 0.80 - ((v - 0.68) / 0.27) * 0.60)
+  if (v < 0.22) s = 0.90 + (v / 0.22) * 0.18
+  else if (v < 0.34) s = 1.08 + ((v - 0.22) / 0.12) * 0.04
+  else if (v < 0.50) s = 1.12 - ((v - 0.34) / 0.16) * 0.09
+  else if (v < 0.66) s = 1.03 - ((v - 0.50) / 0.16) * 0.19
+  else s = Math.max(0.12, 0.84 - ((v - 0.66) / 0.31) * 0.72)
 
   const rx = width * 0.5 * s + outset
   const rz = width * 0.5 * depthRatio * s + outset
@@ -392,14 +310,13 @@ export function buildToothStory(spec) {
   const iron = []
 
   if (spec.story === 'band') {
-    // Riveted cast-brass band wrapping around the tooth waist (v = 0.48)
     const v = 0.48
     const pts = []
-    const segs = 14
+    const segs = 16
     for (let i = 0; i <= segs; i++) {
       const th = (i / segs) * TAU
       const vLocal = v + 0.025 * Math.sin(th)
-      pts.push(toothSurfacePoint(spec, vLocal, th, 0.024))
+      pts.push(toothSurfacePoint(spec, vLocal, th, 0.022))
     }
     gold.push(tube(pts, 0.038, {n: 6, steps: 20, closed: true}))
     const topPts = pts.map(p => [p[0], p[1] + 0.030, p[2]])
@@ -407,13 +324,12 @@ export function buildToothStory(spec) {
     dark.push(tube(topPts, 0.013, {n: 5, steps: 18, closed: true}))
     dark.push(tube(botPts, 0.013, {n: 5, steps: 18, closed: true}))
     for (const th of [0.55, 1.05, 1.57, 2.09, 2.59]) {
-      const p = toothSurfacePoint(spec, v + 0.025 * Math.sin(th), th, 0.060)
+      const p = toothSurfacePoint(spec, v + 0.025 * Math.sin(th), th, 0.058)
       const riv = ball(0.024, 0)
       riv.translate(p[0], p[1], p[2])
       gold.push(riv)
     }
   } else if (spec.story === 'staple') {
-    // Crack across the front face + chunky cast-brass butterfly/bow-tie staple
     const crackPts = [
       toothSurfacePoint(spec, 0.34, 0.95, 0.008),
       toothSurfacePoint(spec, 0.40, 1.30, 0.010),
@@ -422,20 +338,19 @@ export function buildToothStory(spec) {
       toothSurfacePoint(spec, 0.56, 2.25, 0.008),
     ]
     iron.push(tube(crackPts, 0.015, {n: 5, steps: 10}))
-    const pA = toothSurfacePoint(spec, 0.38, 1.50, 0.028)
-    const pMid = toothSurfacePoint(spec, 0.45, 1.62, 0.038)
-    const pB = toothSurfacePoint(spec, 0.52, 1.74, 0.028)
+    const pA = toothSurfacePoint(spec, 0.38, 1.50, 0.026)
+    const pMid = toothSurfacePoint(spec, 0.45, 1.62, 0.036)
+    const pB = toothSurfacePoint(spec, 0.52, 1.74, 0.026)
     gold.push(tube([pA, pMid, pB], 0.028, {n: 6, steps: 6}))
     for (const p of [pA, pB]) {
       const pin = block(0.068, 0.044, 0.040, 0.010)
       pin.translate(p[0], p[1], p[2])
       gold.push(pin)
     }
-    const qA = toothSurfacePoint(spec, 0.36, 1.24, 0.022)
-    const qB = toothSurfacePoint(spec, 0.46, 1.38, 0.022)
+    const qA = toothSurfacePoint(spec, 0.36, 1.24, 0.020)
+    const qB = toothSurfacePoint(spec, 0.46, 1.38, 0.020)
     dark.push(tube([qA, qB], 0.016, {n: 5, steps: 4}))
   } else if (spec.story === 'filling') {
-    // Diagonal jagged crack with molten gold filling poured into it (kintsugi)
     const mainCrack = [
       toothSurfacePoint(spec, 0.28, 0.85, 0.014),
       toothSurfacePoint(spec, 0.38, 1.22, 0.018),
@@ -444,43 +359,39 @@ export function buildToothStory(spec) {
       toothSurfacePoint(spec, 0.64, 2.30, 0.014),
     ]
     gold.push(tube(mainCrack, 0.024, {n: 6, steps: 12}))
-    // Secondary branch of gold filling
     const branch = [
       toothSurfacePoint(spec, 0.45, 1.58, 0.018),
       toothSurfacePoint(spec, 0.54, 1.42, 0.016),
       toothSurfacePoint(spec, 0.63, 1.28, 0.012),
     ]
     gold.push(tube(branch, 0.016, {n: 5, steps: 6}))
-    // Dark seam border right under the gold filling
     const seam = mainCrack.map(p => [p[0], p[1] - 0.014, p[2] - 0.004])
     iron.push(tube(seam, 0.012, {n: 4, steps: 8}))
   } else if (spec.story === 'scroll') {
-    // Ornate carved cast-brass C-scroll flourish near the tooth root (v = 0.18..0.38)
     const leftCurl = [
-      toothSurfacePoint(spec, 0.20, 1.57, 0.024),
-      toothSurfacePoint(spec, 0.16, 1.25, 0.026),
-      toothSurfacePoint(spec, 0.24, 1.00, 0.026),
-      toothSurfacePoint(spec, 0.34, 1.15, 0.024),
-      toothSurfacePoint(spec, 0.30, 1.36, 0.022),
+      toothSurfacePoint(spec, 0.22, 1.57, 0.024),
+      toothSurfacePoint(spec, 0.18, 1.25, 0.026),
+      toothSurfacePoint(spec, 0.26, 1.00, 0.026),
+      toothSurfacePoint(spec, 0.36, 1.15, 0.024),
+      toothSurfacePoint(spec, 0.32, 1.36, 0.022),
     ]
     const rightCurl = [
-      toothSurfacePoint(spec, 0.20, 1.57, 0.024),
-      toothSurfacePoint(spec, 0.16, 1.89, 0.026),
-      toothSurfacePoint(spec, 0.24, 2.14, 0.026),
-      toothSurfacePoint(spec, 0.34, 1.99, 0.024),
-      toothSurfacePoint(spec, 0.30, 1.78, 0.022),
+      toothSurfacePoint(spec, 0.22, 1.57, 0.024),
+      toothSurfacePoint(spec, 0.18, 1.89, 0.026),
+      toothSurfacePoint(spec, 0.26, 2.14, 0.026),
+      toothSurfacePoint(spec, 0.36, 1.99, 0.024),
+      toothSurfacePoint(spec, 0.32, 1.78, 0.022),
     ]
     gold.push(tube(leftCurl, 0.024, {n: 6, steps: 12}))
     gold.push(tube(rightCurl, 0.024, {n: 6, steps: 12}))
-    // Center drop crest jewel / boss
     const crest = [
-      toothSurfacePoint(spec, 0.15, 1.57, 0.028),
-      toothSurfacePoint(spec, 0.27, 1.57, 0.032),
-      toothSurfacePoint(spec, 0.38, 1.57, 0.022),
+      toothSurfacePoint(spec, 0.17, 1.57, 0.028),
+      toothSurfacePoint(spec, 0.29, 1.57, 0.032),
+      toothSurfacePoint(spec, 0.40, 1.57, 0.022),
     ]
     gold.push(tube(crest, 0.022, {n: 6, steps: 6}))
     const boss = ball(0.032, 0)
-    const bp = toothSurfacePoint(spec, 0.23, 1.57, 0.034)
+    const bp = toothSurfacePoint(spec, 0.25, 1.57, 0.034)
     boss.translate(bp[0], bp[1], bp[2])
     gold.push(boss)
   }
