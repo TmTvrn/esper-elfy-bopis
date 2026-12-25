@@ -25,4 +25,4 @@ export const LIGHT = {
 /** How the lens looks at this room: no drawn edges, because the materials wear by themselves, clear air, deeper color. */
 export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.03, 0.0008], sat: 0.98, expose: 1.2}
 /** How light the park keeps this land (render/light.mjs, 80 is as painted). The workbench picture was tuned at this one. */
-export const KEY = {storey: 1, key: 24}
+export const KEY = {storeys: [1], key: 24}

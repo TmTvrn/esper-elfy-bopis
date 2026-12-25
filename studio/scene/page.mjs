@@ -16,7 +16,7 @@ const name = location.pathname.split('/').pop(),
   {REGIONS, GUESTS} = await import(/* @vite-ignore */ base + 'regions.mjs'),
   json = f => fetch(base + f).then(r => r.json()),
   info = await json('room.json'),
-  {build, light: lightUp, ORIGIN, PIECES, LENS} = await import(/* @vite-ignore */ info.module)
+  {build, light: lightUp, ORIGIN, PIECES, LENS, KEY} = await import(/* @vite-ignore */ info.module)
 const picture = src =>
   new Promise((done, no) => {
     const i = new Image()
@@ -93,7 +93,7 @@ async function oldRoom(gone) {
     for (let z = F.lo[2]; z < F.hi[2]; z++) for (let x = F.lo[0]; x < F.hi[0]; x++) for (let c = 0; c < 4; c++) f.data[4 * (x + f.width * (z + f.height * y)) + c] = data[i++]
   light.uPkField.value.needsUpdate = true
   const keys = light.uPkTone.value
-  for (let j = 0; j < keys.image.data.length; j++) keys.image.data[j] = F.key[j % 4]
+  for (let j = 0; j < keys.image.data.length; j++) keys.image.data[j] = KEY.storeys.includes(j % 4) ? KEY.key : F.key[j % 4]
   keys.needsUpdate = true
   group.position.set(...ORIGIN)
   return group

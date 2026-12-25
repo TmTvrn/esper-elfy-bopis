@@ -2,7 +2,7 @@
 export const GOLD = {a: '#e9ae4c', b: '#4a2810', c: '#7d6a3a', wear: 0.35} // brass
 export const DARK_GOLD = {a: '#a8742c', b: '#2e180a', c: '#5a4a2a', wear: 0.4} // brass, pipes and backs
 export const IRON = {a: '#4a4044', b: '#1c1518', c: '#6a3a20', wear: 0.4} // steel
-export const VELVET = {a: '#8e1426', b: '#23040d', c: '#ff6a62', k: [1]} // velvet, curtains and seats
+export const VELVET = {a: '#8c1230', b: '#23040d', c: '#ff6a62', k: [1]} // velvet, curtains and seats
 export const GUM = {a: '#8a1222', b: '#4a0812', c: '#c8303c', wear: 0.2} // enamel, wet and dark red
 export const TOOTH = {a: '#ecd3a0', b: '#7a4a22', c: '#fff2d6', k: [0.6, 0.5]} // ivory
 export const BULB = {a: '#ffb23c', c: '#ffe9b0', k: [1.4]} // lamp

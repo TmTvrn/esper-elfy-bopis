@@ -2,8 +2,8 @@
 export const LIGHT = {
   // the spotlight over the star
   dome: {at: [-1, 7, -9.6], radius: 0.7, color: '#ffd79a', power: 14},
-  fill: {above: '#7a5648', below: '#8a5e3c', power: 1.5},
-  front: {from: [-0.3, 0.35, 1], color: '#ffd2a0', power: 1},
+  fill: {above: '#7a5648', below: '#8a5e3c', power: 2.6},
+  front: {from: [-0.3, 0.35, 1], color: '#ffd2a0', power: 2},
   lamps: [
     {at: [-3.23, 6.22, -9.3], color: '#ffb24e', power: 1.3, size: 0.09}, // lantern left
     {at: [3.57, 5.9, -9.3], color: '#ffb24e', power: 1.3, size: 0.09}, // lantern right
@@ -21,5 +21,7 @@ export const LIGHT = {
     {at: [-1, 5.4, -6.5], color: '#ffcf9a', power: 0.5, size: 0.4}, // a breath of light for the seats
   ],
 }
-/** How the lens looks at this room: no drawn edges, because the materials wear by themselves, warm and deep. */
-export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.03, 0.0008], sat: 1, expose: 1.2}
+/** How the lens looks at this room: no drawn edges, because the materials wear by themselves, and shade that stays red instead of turning to the blue of the night. */
+export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.03, 0.0008], sat: 1, expose: 1.25, dusk: 0, shade: [1.01, 0.97, 0.96]}
+/** How light the park keeps this hall (render/light.mjs, 80 is as painted). It is two storeys high. */
+export const KEY = {storeys: [1, 2], key: 24}

@@ -25,7 +25,7 @@ export function setFinishedRooms(world) {
     light(renderer) {
       for (const {room, group, inside: b} of list) {
         room.light(renderer, world, group)
-        keyRoom([b[0], b[2], b[3], b[5]], room.KEY.storey, room.KEY.key)
+        keyRoom([b[0], b[2], b[3], b[5]], room.KEY)
       }
     },
     /** Lets the lens look the way the room wants while the camera stands in it. Returns how to put it back. */

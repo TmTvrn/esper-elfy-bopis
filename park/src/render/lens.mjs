@@ -229,6 +229,8 @@ export function makeLens(renderer) {
       sat: pPrint.uniforms.uSat,
       edge: pPrint.uniforms.uEdge,
       wear: pPrint.uniforms.uWear,
+      dusk: pPrint.uniforms.uDusk,
+      shade: pPrint.uniforms.uShade,
       bright: pBright.uniforms.uFloor,
     },
     targets: {main, copy, gather},

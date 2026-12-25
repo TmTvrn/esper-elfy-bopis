@@ -36,9 +36,9 @@ const KEYMAX = 3.2,
   KEYED = 255 / KEYMAX // the brightest key a land can have, and what 1 is in the bytes of the picture that holds them
 const keys = new T.DataTexture(new Uint8Array(NX * NZ * 4).fill(Math.round(KEYED)), NX, NZ)
 Object.assign(keys, {minFilter: T.LinearFilter, magFilter: T.LinearFilter, unpackAlignment: 1, needsUpdate: true})
-/** Keeps one part of a storey at its own key, for a room that was painted for it. box: [x0, z0, x1, z1] in the world, storey: 0 Underway, 1 Station, 2 Loop, 3 Attic. */
-export function keyRoom([x0, z0, x1, z1], storey, key) {
-  for (let z = Math.round(-z1); z < Math.round(-z0); z++) for (let x = Math.round(x0); x < Math.round(x1); x++) keys.image.data[4 * (x - X0 + NX * (z - Z0)) + storey] = key
+/** Keeps one part of a storey at its own key, for a room that was painted for it. box: [x0, z0, x1, z1] in the world, storeys: 0 Underway, 1 Station, 2 Loop, 3 Attic. */
+export function keyRoom([x0, z0, x1, z1], {storeys, key}) {
+  for (let z = Math.round(-z1); z < Math.round(-z0); z++) for (let x = Math.round(x0); x < Math.round(x1); x++) for (const s of storeys) keys.image.data[4 * (x - X0 + NX * (z - Z0)) + s] = key
   keys.needsUpdate = true
 }
 // Shared by every material. lamp: strength of the lamp light. indoor: share of the sky light that is left under a roof.

@@ -13,7 +13,7 @@ import * as mask from './mask.mjs'
 import * as wings from './wings.mjs'
 import * as seats from './seats.mjs'
 import {LIGHT} from './light.mjs'
-export {LENS} from './light.mjs'
+export {LENS, KEY} from './light.mjs'
 
 export const ORIGIN = [-29, 1.52, -65]
 export const PIECES = {shell, curtains, rails, arch, eyes, crown, star, puppet, stage, mask, wings, seats}
