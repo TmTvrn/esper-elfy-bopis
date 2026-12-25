@@ -55,15 +55,16 @@ export function wall(s) {
 }
 
 // Reused material & color sets to hold the shared sniffle mesh count.
-// Weathered blue-gray wood with visible grain (k: [0.08]) and pale worn edges:
-const SHELF_WOOD = {a: '#7890a0', b: '#394b5b', c: '#d0dae0', k: [0.08], rough: 0.62, wear: 0.58, along: 'z'}
+// Pale weathered gray-blue wood with k: [0] (no black plank-joint lines across faces) and a lighter #cfd6d2 front edge:
+const SHELF_WOOD = {a: '#9fb0b8', b: '#62727a', c: '#cfd6d2', k: [0], rough: 0.58, wear: 0.55, along: 'z'}
+const FRONT_EDGE = {a: '#cfd6d2', b: '#8e9ca2', c: '#e4eae8', k: [0], rough: 0.54, wear: 0.35, along: 'z'}
 const wood = (s, g, o = {}) => s.add('wood', g, {...SHELF_WOOD, ...o})
-// Muted, slightly faded box/crate paintedWood sets (reusing 4 slots: OCHER, OLIVE, RUST_RED, DUSTY_ROSE)
-const muted = (a, c) => ({a, b: '#d0b48a', c, k: [0.08], wear: 0.36, rough: 0.54, along: 'z'})
-const OCHER = muted('#d4a454', '#9e763a')
-const OLIVE = muted('#969e68', '#6a7248')
-const RUST_RED = muted('#b65846', '#823a2c')
-const DUSTY_ROSE = muted('#bd7e86', '#905a62')
+// Muted, slightly faded box/crate paintedWood sets, lighter & clearly separated in the shade, with k: [0] (no plank lines)
+const muted = (a, c) => ({a, b: '#d8be96', c, k: [0], wear: 0.34, rough: 0.52, along: 'z'})
+const OCHER = muted('#e8be52', '#c89836')
+const OLIVE = muted('#8ea664', '#687e46')
+const RUST_RED = muted('#c85a44', '#983d2e')
+const DUSTY_ROSE = muted('#cc8a92', '#a2646c')
 const paint = (s, look, g, o) => s.add('paintedWood', g, {...look, ...o})
 const vinyl = (s, color, g, o) => s.add('vinyl', g, {...toy(color), ...o})
 // Reuse Plip's dark vinyl look so crate holes & label marks add 0 extra meshes
@@ -220,9 +221,8 @@ export function shelf(s) {
   for (const top of [1.24, 1.7, 2.08]) {
     // weathered blue-gray wooden boards with visible plank grain
     for (const [z, len] of [[-4.72, 1.04], [-5.72, 0.96]]) wood(s, block(0.35, 0.07, len - 0.008, 0.015), {at: [X, top - 0.035, z]})
-    // front rail + subtle lighter worn front edge bevel catching the key light
-    wood(s, block(0.046, 0.048, 2.0, 0.012), {at: [X + 0.185, top - 0.046, -5.2]})
-    s.add('paper', block(0.009, 0.01, 1.98, 0.003), {at: [X + 0.203, top - 0.024, -5.2], ...PAPER})
+    // front rail in lighter worn #cfd6d2 weathered wood catching the key light
+    s.add('wood', block(0.048, 0.048, 2.0, 0.012), {at: [X + 0.185, top - 0.044, -5.2], ...FRONT_EDGE})
     // carved curved brackets (the right end at -6.12 is slightly deeper and prominent)
     for (const z of top < 1.5 ? [-5.3, -6.12] : [-4.3, -5.3, -6.12]) {
       const thick = z < -6.0 ? 0.072 : 0.058
@@ -320,8 +320,6 @@ export function crates(s) {
       // big wooden drawer: prominent brass pull handle on the front (+x) face AND on the guest-facing (+z) side
       for (const zOff of [-0.07, 0.07]) s.add('brass', block(0.028, 0.036, 0.024, 0.006), {...o, at: [hx - 0.01, body * 0.56, zOff], ...BRASS})
       s.add('brass', tube([[hx, body * 0.56, -0.07], [hx + 0.026, body * 0.52, -0.055], [hx + 0.026, body * 0.52, 0.055], [hx, body * 0.56, 0.07]], 0.012, {n: 6, straight: true}), {...o, ...BRASS})
-      // subtle recessed drawer panel border
-      s.add('vinyl', block(0.006, 0.008, d * 0.72, 0.001), {...o, at: [hx - 0.018, body * 0.22, 0], ...DARK_INK})
     } else {
       // top ocher box: brass clasp & small paper label on the front (+x) face
       s.add('brass', block(0.018, 0.036, 0.09, 0.006), {...o, at: [hx - 0.012, body * 0.64, 0], ...BRASS})
