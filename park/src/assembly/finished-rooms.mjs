@@ -1,0 +1,55 @@
+// Rooms rebuilt after their finished picture (style/pbr/finished-room.mjs). They come last: the park is built as ever, then the old things
+// are taken out of these spots and the new room is set in. Products, guests and whatever the plan decides stay.
+import * as T from 'three'
+import {clearAway} from '../core/clear-away.mjs'
+import {every} from '../core/clock.mjs'
+import {keyRoom} from '../render/light.mjs'
+import * as lagoon from '../lands/tide-court/lagoon/index.mjs'
+
+const ROOMS = [lagoon]
+const inside = new T.Vector3()
+
+/** Swaps the rooms in. Call light() when the park's own light stands, before the pictures are dropped from memory. */
+export function setFinishedRooms(world) {
+  const list = ROOMS.map(room => {
+    const o = room.ORIGIN,
+      put = b => b.map((v, i) => v + o[i % 3])
+    clearAway(world, room.CLEAR.map(r => ({...r, box: put(r.box)})))
+    const group = room.build()
+    world.add(group)
+    every(group.userData.tick)
+    group.userData.tick(0)
+    return {room, group, inside: put(room.INSIDE)}
+  })
+  return {
+    light(renderer) {
+      for (const {room, group, inside: b} of list) {
+        room.light(renderer, world, group)
+        keyRoom([b[0], b[2], b[3], b[5]], room.KEY.storey, room.KEY.key)
+      }
+    },
+    /** Lets the lens look the way the room wants while the camera stands in it. Returns how to put it back. */
+    look(lens, cam) {
+      cam.getWorldPosition(inside)
+      const here = list.find(({inside: b}) => inside.x > b[0] && inside.y > b[1] && inside.z > b[2] && inside.x < b[3] && inside.y < b[4] && inside.z < b[5])
+      if (!here || !lens.quality) return () => {}
+      // over the last meter the look changes little by little
+      const b = here.inside,
+        k = Math.min(1, inside.x - b[0], inside.z - b[2], b[3] - inside.x, b[5] - inside.z),
+        was = []
+      for (const [name, want] of Object.entries(here.room.LENS)) {
+        const u = lens.look[name]
+        if (u.value.toArray) {
+          const old = u.value.toArray()
+          was.push(() => u.value.fromArray(old))
+          u.value.fromArray(old.map((v, i) => v + (want[i] - v) * k))
+        } else {
+          const old = u.value
+          was.push(() => (u.value = old))
+          u.value = old + (want - old) * k
+        }
+      }
+      return () => was.forEach(f => f())
+    },
+  }
+}

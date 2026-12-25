@@ -12,13 +12,11 @@ import * as T from 'three'
 import {RECIPES, NOISE} from './recipes.mjs'
 import {LAMPS, room} from './room-light.mjs'
 
-const made = new Map(),
-  ALONG = {x: 0, y: 1, z: 2, uv: 3}
-let mirror = null
-/** Give every material, made already or later, this picture of the room to reflect. */
+const ALONG = {x: 0, y: 1, z: 2, uv: 3}
+/** Give every material of this room, made already or later, this picture to reflect. */
 export function reflect(map) {
-  mirror = map
-  for (const m of made.values()) {
+  room.mirror = map
+  for (const m of room.made.values()) {
     const first = !m.envMap
     m.envMap = map
     if (first) m.needsUpdate = true
@@ -29,7 +27,7 @@ export function mat(name, o = {}) {
   const r = RECIPES[name]
   if (!r) throw Error(`no material ${name}. There are: ${Object.keys(RECIPES).join(', ')}`)
   const key = name + JSON.stringify(o)
-  if (made.has(key)) return made.get(key)
+  if (room.made.has(key)) return room.made.get(key)
   const color = c => new T.Color(c),
     clear = !!r.clear,
     lacquer = (o.coat ?? r.coat) > 0 || r.coat > 0
@@ -40,10 +38,11 @@ export function mat(name, o = {}) {
     side: o.side === 'both' || name === 'leaf' ? T.DoubleSide : T.FrontSide,
     clearcoat: lacquer ? 1 : 0,
     clearcoatRoughness: 0.08,
-    envMap: mirror,
+    envMap: room.mirror,
     envMapIntensity: 1,
   })
-  const own = {
+  const home = room,
+    own = {
     uA: {value: color(o.a ?? r.a)},
     uB: {value: color(o.b ?? r.b)},
     uC: {value: color(o.c ?? r.c)},
@@ -59,7 +58,7 @@ export function mat(name, o = {}) {
   if (name === 'resin') m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
   if (o.stuck) m.defines = {...m.defines, STUCK: ''}
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, own, room)
+    Object.assign(s.uniforms, own, home)
     s.vertexShader =
       'uniform vec3 uHome;attribute vec3 rim3,nook3;varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;\n' +
       s.vertexShader.replace(
@@ -184,6 +183,6 @@ float lee=max(0.,dot(normalize(vN),uFrontAt)*.8+.2);reflectedLight.indirectDiffu
         )
   }
   m.customProgramCacheKey = () => 'pbr ' + name
-  made.set(key, m)
+  room.made.set(key, m)
   return m
 }

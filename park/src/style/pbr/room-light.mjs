@@ -9,22 +9,35 @@ import * as T from 'three'
 export const LAMPS = 14
 const blank = new T.Data3DTexture(new Uint8Array([255, 255]), 1, 1, 1)
 Object.assign(blank, {format: T.RGFormat, unpackAlignment: 1, needsUpdate: true})
-export const room = {
-  uTime: {value: 0},
-  uLampAt: {value: Array.from({length: LAMPS}, () => new T.Vector4(0, -99, 0, 0.05))},
-  uLampC: {value: Array.from({length: LAMPS}, () => new T.Color(0, 0, 0))},
-  uDome: {value: new T.Vector4(0, 99, 0, 1)}, // place in the world and radius
-  uDomeC: {value: new T.Color(0, 0, 0)},
-  uCaustic: {value: 0},
-  uHome: {value: new T.Vector3()}, // where the room begins. Patterns are counted from here: far from 0 their numbers get too big and break up
-  uSkyFill: {value: new T.Color(0, 0, 0)}, // soft light from above and from below, where a spot is open
-  uFront: {value: new T.Color(0, 0, 0)}, // broad soft light from where the guest comes in
-  uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
-  uLowFill: {value: new T.Color(0, 0, 0)},
-  uShade: {value: blank},
-  uShadeLo: {value: new T.Vector3(-1e4, -1e4, -1e4)},
-  uShadeSize: {value: new T.Vector3(2e4, 2e4, 2e4)},
-  uShadeStep: {value: 0.1},
+const uTime = {value: 0} // one clock for all rooms
+/** What one room gives its materials. `made` keeps its materials, `mirror` its picture for reflections. */
+const empty = () => {
+  const r = {
+    uTime,
+    uLampAt: {value: Array.from({length: LAMPS}, () => new T.Vector4(0, -99, 0, 0.05))},
+    uLampC: {value: Array.from({length: LAMPS}, () => new T.Color(0, 0, 0))},
+    uDome: {value: new T.Vector4(0, 99, 0, 1)}, // place in the world and radius
+    uDomeC: {value: new T.Color(0, 0, 0)},
+    uCaustic: {value: 0},
+    uHome: {value: new T.Vector3()}, // where the room begins. Patterns are counted from here: far from 0 their numbers get too big and break up
+    uSkyFill: {value: new T.Color(0, 0, 0)}, // soft light from above and from below, where a spot is open
+    uFront: {value: new T.Color(0, 0, 0)}, // broad soft light from where the guest comes in
+    uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
+    uLowFill: {value: new T.Color(0, 0, 0)},
+    uShade: {value: blank},
+    uShadeLo: {value: new T.Vector3(-1e4, -1e4, -1e4)},
+    uShadeSize: {value: new T.Vector3(2e4, 2e4, 2e4)},
+    uShadeStep: {value: 0.1},
+  }
+  Object.defineProperties(r, {made: {value: new Map()}, mirror: {value: null, writable: true}}) // not numbers for the shader
+  return r
+}
+/** The room that is being built or lit. Every finished room has its own. */
+export let room = empty()
+/** Starts a new room, or goes back to one. */
+export function openRoom(r = empty()) {
+  room = r
+  return r
 }
 
 /** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}. Places are in the frame of `group`. */

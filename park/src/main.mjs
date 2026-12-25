@@ -15,6 +15,7 @@ import {fastPicture} from './render/fast-picture.mjs'
 import {buildPower} from './render/power.mjs'
 import {HOURS} from './render/sky.mjs'
 import {startMoves} from './assembly/start-motion.mjs'
+import {setFinishedRooms} from './assembly/finished-rooms.mjs'
 import {finale} from './motion/closing-fireworks.mjs'
 import {turn} from './motion/turn-of-the-tide.mjs'
 import {march} from './motion/lantern-march.mjs'
@@ -48,7 +49,10 @@ async function open() {
   let saved
   const ready = park.ready.then(() => {
     startMoves()
+    const rooms = setFinishedRooms(world)
     wireLight(world)
+    rooms.light(renderer)
+    picture.rooms = rooms
     castSun()
     lighting.show()
     if (!FAT) saved = lean(renderer, world)

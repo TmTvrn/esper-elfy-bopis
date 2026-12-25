@@ -24,7 +24,9 @@ export function makePicture({renderer, world, cam, lens}) {
     draw() {
       tune.frame(performance.now())
       cam.updateMatrixWorld()
+      const back = picture.rooms?.look(lens, cam)
       visible(cam, () => lens.draw(paint, cam), canvas.height)
+      back?.()
       picture.dirty = false
     },
     resize() {
