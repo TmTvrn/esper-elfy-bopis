@@ -1,0 +1,8 @@
+{
+  "title": "Grin Theatre",
+  "view": "Devoura",
+  "module": "/src/lands/grin/theatre-room/index.mjs",
+  "origin": [-29, 1.52, -65],
+  "box": [-13, -0.4, -21, 11, 10, 1],
+  "camera": {"at": [0, 1.48, 0], "look": [-1, 3.43, -11], "fov": 50}
+}

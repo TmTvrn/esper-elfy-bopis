@@ -1,6 +1,7 @@
 // Draws one piece beside the finished picture:   node studio/scene/look.mjs table
+//   node studio/scene/look.mjs grin-theatre/arch      in another room. Without a room it is little-lagoon
 //   all          the whole room          materials    every shared material
-// Writes little-lagoon/sheets/<piece>.webp: picture and ours, outlines on each other, differences with cells, then the piece alone from four sides.
+// Writes <room>/sheets/<piece>.webp: picture and ours, outlines on each other, differences with cells, then the piece alone from four sides.
 import {mkdirSync, writeFileSync} from 'node:fs'
 import {dirname, join} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -8,9 +9,8 @@ import {inPark} from '../../park/tools/lib/browser.mjs'
 import {takeTurn} from '../../park/tools/lib/turns.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url)),
-  room = 'little-lagoon',
-  piece = process.argv[2]
-if (!piece) throw Error('node studio/scene/look.mjs <piece>, for example table')
+  [piece, room = 'little-lagoon'] = (process.argv[2] || '').split('/').reverse()
+if (!piece) throw Error('node studio/scene/look.mjs <room>/<piece>, for example grin-theatre/arch')
 const end = await takeTurn('lab')
 let bad = ''
 try {

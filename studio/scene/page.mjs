@@ -5,8 +5,6 @@ import * as T from 'three'
 import {light, wireLight, mood} from '/src/render/light.mjs'
 import {makeLens} from '/src/render/lens.mjs'
 import {dayAt, setSky, HOURS} from '/src/render/sky.mjs'
-import {buildLagoon, lightLagoon, ORIGIN, PIECES} from '/src/lands/tide-court/lagoon/index.mjs'
-import {LENS} from '/src/lands/tide-court/lagoon/light.mjs'
 import {mat} from '/src/style/pbr/materials.mjs'
 import {RECIPES} from '/src/style/pbr/recipes.mjs'
 import {room} from '/src/style/pbr/room-light.mjs'
@@ -16,7 +14,9 @@ const name = location.pathname.split('/').pop(),
   base = here.slice(0, here.lastIndexOf('/') + 1) + name + '/',
   q = new URLSearchParams(location.search),
   {REGIONS, GUESTS} = await import(/* @vite-ignore */ base + 'regions.mjs'),
-  json = f => fetch(base + f).then(r => r.json())
+  json = f => fetch(base + f).then(r => r.json()),
+  info = await json('room.json'),
+  {build, light: lightUp, ORIGIN, PIECES, LENS} = await import(/* @vite-ignore */ info.module)
 const picture = src =>
   new Promise((done, no) => {
     const i = new Image()
@@ -99,8 +99,7 @@ async function oldRoom(gone) {
   return group
 }
 
-const info = await json('room.json'),
-  save = q.has('save'),
+const save = q.has('save'),
   piece = q.get('piece'),
   size = save ? [1672, 941] : [innerWidth, innerHeight],
   canvas = document.body.appendChild(document.createElement('canvas')),
@@ -123,8 +122,8 @@ const all = Object.keys(PIECES).filter(p => PIECES[p].ready),
 if (unknown) throw Error(`no piece ${piece}. There are: ${Object.keys(REGIONS).join(', ')}`)
 const old = q.has('bare') ? new T.Group() : await oldRoom(q.has('gone') ? Object.keys(REGIONS) : all)
 world.add(old)
-const lagoon = buildLagoon()
-world.add(lagoon)
+const ours = build()
+world.add(ours)
 wireLight(world)
 const lens = makeLens(renderer),
   day = dayAt(HOURS.day)
@@ -132,8 +131,8 @@ setSky(day, {sun, sky, world})
 mood({day, cut: false, plain: false, sun, lens})
 sun.intensity = 0 // under a roof
 for (const [k, v] of Object.entries(LENS)) lens.look[k].value.set ? lens.look[k].value.set(...v) : (lens.look[k].value = v)
-lagoon.userData.tick(0)
-lightLagoon(renderer, world, lagoon, old.children.filter(m => !m.material.transparent))
+ours.userData.tick(0)
+lightUp(renderer, world, ours, old.children.filter(m => !m.material.transparent))
 const draw = () => lens.draw(() => renderer.render(world, cam), cam)
 
 // ---------------------------------------------------------------- the sheet
@@ -210,7 +209,7 @@ const crop = (img, [x0, y0, x1, y1], w) => {
 }
 /** The piece alone on gray, from four sides. */
 function around(name, w, h) {
-  const g = lagoon.children.find(c => c.name === (REGIONS[name].of || name)),
+  const g = ours.children.find(c => c.name === (REGIONS[name].of || name)),
     [out, o] = page(4 * w, h)
   if (!g) return out
   const f = REGIONS[name].focus,
@@ -219,7 +218,7 @@ function around(name, w, h) {
     r = box.getSize(new T.Vector3()).length() / 2,
     eye = new T.PerspectiveCamera(28, w / h, 0.05, 200),
     shown = world.children.map(c => [c, c.visible]),
-    parts = lagoon.children.map(c => [c, c.visible]),
+    parts = ours.children.map(c => [c, c.visible]),
     back = world.background,
     fog = world.fog
   old.visible = false
@@ -272,7 +271,7 @@ async function sheet() {
   const scores = parts.flatMap(p => p.scores).sort((p, q) => q[1] - p[1])
   let faces = 0,
     meshes = 0
-  const whole = piece === 'all' ? lagoon : lagoon.children.find(c => c.name === (REGIONS[piece].of || piece))
+  const whole = piece === 'all' ? ours : ours.children.find(c => c.name === (REGIONS[piece].of || piece))
   whole?.traverse(m => m.isMesh && (meshes++, (faces += ((m.geometry.index?.count || m.geometry.attributes.position.count) / 3) * (m.isInstancedMesh ? m.count : 1))))
   const total = scores.reduce((s, x) => s + x[1], 0) / scores.length
   return {
@@ -283,7 +282,7 @@ async function sheet() {
 }
 /** Every material on a ball and a block, to choose from. */
 function materials() {
-  old.visible = lagoon.visible = false
+  old.visible = ours.visible = false
   const names = Object.keys(RECIPES),
     g = new T.Group(),
     W = 1800,
@@ -333,7 +332,7 @@ function materials() {
 window.at = (u, v) => {
   const r = new T.Raycaster()
   r.setFromCamera(new T.Vector2(2 * u - 1, 1 - 2 * v), cam)
-  const h = r.intersectObjects([old, lagoon], true).find(x => !x.object.material.transparent)
+  const h = r.intersectObjects([old, ours], true).find(x => !x.object.material.transparent)
   return h && [h.object.name, ...h.point.sub(new T.Vector3(...ORIGIN)).toArray().map(x => +x.toFixed(2))]
 }
 /** The spot of the picture where a point of the room lands. */
@@ -379,7 +378,7 @@ else {
     const go = new T.Vector3((keys.d ? 1 : 0) - (keys.a ? 1 : 0), 0, (keys.s ? 1 : 0) - (keys.w ? 1 : 0)).applyQuaternion(cam.quaternion).setY(0)
     if (go.lengthSq()) cam.position.addScaledVector(go.normalize(), d)
     cam.updateMatrixWorld()
-    lagoon.userData.tick(t / 1000)
+    ours.userData.tick(t / 1000)
     draw()
   })
 }

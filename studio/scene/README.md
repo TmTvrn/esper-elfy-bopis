@@ -1,23 +1,25 @@
-# Workbench · Little Lagoon
+# Workbench for finished rooms
 
 Rebuild one real place of the park so that it looks like its finished picture: stylish low poly in shape, photoreal in material. The workbench shows only this room, with the park's own lens and light. A picture takes about 15 seconds instead of a minute.
 
 **Builder: read this page and the issue of your piece. Nothing else.** Do not start the park and do not read its code.
 
-[The finished picture](little-lagoon/target.webp) decides shape, place, color and mood. Your issue lists what to **keep**, what to **change** and what to **leave out**, and wins over the picture. The picture was made by a model that did not know the place.
+The finished picture (`<room>/target.webp`: [Little Lagoon](little-lagoon/target.webp), [Grin Theatre](grin-theatre/target.webp)) decides shape, place, color and mood. Your issue lists what to **keep**, what to **change** and what to **leave out**, and wins over the picture. The picture was made by a model that did not know the place.
 
-## Where it stands
+## The rooms
 
-**The whole room is built once.** You take over a piece that already works and carry it to finished. Keep what is good, do not start again. The **top text of your issue is the whole job**, with your files, the fixes and the commands. Older comments below it are history. [The twelve jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/193).
+| Room | Jobs | Code | Commands |
+| --- | --- | --- | --- |
+| Little Lagoon | [last jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/193) | `park/src/lands/tide-court/lagoon/` | `look.mjs table` · `at.mjs .5,.3@-4.2` |
+| Grin Theatre | [twelve jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/207) | `park/src/lands/grin/theatre-room/` | `look.mjs grin-theatre/arch` · `at.mjs grin-theatre .5,.3@-10` |
 
-Your best tools here are your eyes and Nano Banana. Draw the turnaround of the weakest object on the list first (step 2), then rebuild that object after it. Everything else on the list follows.
+The **top text of your issue is the whole job**: your files, the places, the list and the commands. Older comments below it are history. The examples on this page come from the lagoon.
 
-The owner's latest words, for every piece:
+The owner's words, for every room:
 
-- **Nothing from Earth's animals, on land or in the sea**, also not as cushion, carving, plant or crust: no whale, duck, crab, starfish, octopus, shell, snail, barnacle or coral. The picture is full of them. Take their place, size and color, not their shape.
-- **No lighthouse.** The lantern keeper on the island is liked and stays.
-- **The sailboats should look more alien:** grown, not built.
-- One sign for the whole lagoon where the picture has shells: `emblem()` from [emblem.mjs](../../park/src/lands/tide-court/lagoon/emblem.mjs), a drop landing in three ripples. Use it, do not draw another.
+- **Nothing from Earth's animals, on land or in the sea**, also not as cushion, carving, plant or crust. The pictures are full of them. Take their place, size and color, not their shape.
+- **Alien, charming, lived in, premium.** Things look grown or made by hand, never like an ordinary Earth toy or building.
+- In the lagoon, one sign replaces all shells: `emblem()` from [emblem.mjs](../../park/src/lands/tide-court/lagoon/emblem.mjs), a drop landing in three ripples.
 
 ## 1 · Set up and claim
 
@@ -26,7 +28,7 @@ npm --prefix park ci
 ```
 
 ```bash
-git fetch origin claude/sweet-euler-0zipa8 && git switch -c art/lagoon-<piece> FETCH_HEAD
+git fetch origin claude/sweet-euler-0zipa8 && git switch -c art/<room>-<piece> FETCH_HEAD
 ```
 
 Comment on your issue: agent name, branch, "claimed". Read the comments again. If somebody claimed first, take another piece. Then set the label `status: active` and remove `status: ready`. One piece has one owner.
@@ -43,21 +45,21 @@ Image 1 is a small crop from a rough prototype picture of a game. It shows [OBJE
 
 Create one production turnaround sheet on a horizontal 3:2 canvas: the same [OBJECT] three times in a row at identical scale and height. Left is the front view, center is a three-quarter view turned about 45 degrees, right is the back view. Features agree between the views and asymmetric marks stay on the same side.
 
-From top to bottom: [EVERY PART IN ORDER, WITH EXACT COUNTS]. Made of: [FOR EACH PART: MATERIAL, HOW IT IS JOINED, WHERE IT IS RUBBED, CHIPPED OR DAMP]. Style: stylish low poly with photoreal materials, chunky faceted silhouettes with cut edges, like a beautifully made toy. It stands in a bath-toy cove on another world: no Earth animals, no Earth buildings, no humans, no real brands. [WHAT TO CHANGE, FROM THE ISSUE.]
+From top to bottom: [EVERY PART IN ORDER, WITH EXACT COUNTS]. Made of: [FOR EACH PART: MATERIAL, HOW IT IS JOINED, WHERE IT IS RUBBED, CHIPPED OR DAMP]. Style: stylish low poly with photoreal materials, chunky faceted silhouettes with cut edges, like a beautifully made toy. It stands in [THE PLACE, for example a bath-toy cove] on another world: no Earth animals, no Earth buildings, no humans, no real brands. [WHAT TO CHANGE, FROM THE ISSUE.]
 
 Soft, cool key light from the upper left, thin pale rim light, everything in focus. Keep every tip inside the frame. Fill the whole background, including gaps and the space beneath, with one flat opaque gray, #808080. No gradient, floor, horizon, reflection or cast shadow. No labels, lettering, borders or extra props.
 ```
 
 Lettering belongs on an object only where the issue says so. Spell it out in the prompt then.
 
-3. Open the result. Count the parts in all three views and write down what is wrong. Save the original with its prompt as `art-source/lagoon/<piece>/<object>.png` and `.txt`, and a small copy (1200 pixels wide, WebP) as `studio/scene/little-lagoon/refs/<piece>/<object>.webp`.
+3. Open the result. Count the parts in all three views and write down what is wrong. Save the original with its prompt as `art-source/<room>/<piece>/<object>.png` and `.txt`, and a small copy (1200 pixels wide, WebP) as `studio/scene/<room>/refs/<piece>/<object>.webp`.
 4. Push and show it on your issue. Start to build at once. Do not wait for an answer.
 
 If you have no image tool, say so on the issue and build from the picture.
 
 ## 3 · Build
 
-You own only the files your issue names, all in `park/src/lands/tide-court/lagoon/`. Read them first. This is how a piece is written:
+You own only the files your issue names. Read them first. This is how a piece is written:
 
 ```js
 import {Set3, block, turned, rope} from '../../../style/pbr/kit.mjs'
@@ -70,7 +72,7 @@ export function build() {
 }
 ```
 
-**The frame.** Meters. 0 is on the floor under the camera, x runs right, y up, **away from you is −z**. The camera stands at `[0, 1.57, 0]`. It is the camera of the picture, so what you put in the right place also lands on the right pixel.
+**The frame.** Meters. 0 is on the floor under the camera, x runs right, y up, **away from you is −z**. The camera stands at `[0, 1.57, 0]` in the lagoon and `[0, 1.48, 0]` in the theatre. It is the camera of the picture, so what you put in the right place also lands on the right pixel.
 
 **Where is that?** Spots of the picture count from the left and from the top, 0 to 1. The first form gives the point behind a spot at a depth z you choose, the second gives the spot where a point of the room lands:
 
@@ -92,8 +94,8 @@ node studio/scene/look.mjs materials
 
 | | |
 | --- | --- |
-| Hard | `paintedWood` `wood` `brass` `steel` `enamel` `stone` `ceramic` `resin` `crystal` `paper` `moss` (feet that stand in the wet) |
-| Soft | `rope` `cloth` `vinyl` `skin` `leaf` `eye` |
+| Hard | `paintedWood` `wood` `brass` `steel` `enamel` `stone` `ceramic` `resin` `crystal` `ivory` `paper` `moss` (feet that stand in the wet) |
+| Soft | `rope` `cloth` `velvet` `vinyl` `skin` `leaf` `eye` |
 | Clear and lit | `glass` `water` `lamp` |
 
 [recipes.mjs](../../park/src/style/pbr/recipes.mjs) says what the colors `a b c` and the numbers `k` do, [materials.mjs](../../park/src/style/pbr/materials.mjs) lists the options. Each has color, relief, roughness, metal and lacquer that agree with each other. Outer edges wear, inner corners gather dirt, corners darken and water light plays over everything **by itself**. Do not paint shadows or worn edges into your colors. What you decide is where the edges are, how worn a thing is (`wear`) and which way its grain runs (`along`).
@@ -106,7 +108,7 @@ If a material falls short, say so on the issue with a crop. The lead changes the
 node studio/scene/look.mjs table
 ```
 
-This writes `little-lagoon/sheets/table.webp`:
+This writes `<room>/sheets/<piece>.webp`:
 
 1. the picture, and ours
 2. **outlines on each other: the picture red, ours cyan, white where they meet**, and the difference in black and white with a grid of 12 by 8 cells and a score for each
@@ -114,11 +116,11 @@ This writes `little-lagoon/sheets/table.webp`:
 
 **Open the sheet every time.** Go through the cells from the top left to the bottom right. Fix outline and place first, then light and dark, then color, then fine detail. Then take the worst cells again. Say the largest remaining difference in one sentence and fix only that. A low score can hide plastic surfaces, so also compare one part enlarged. A thing the issue tells you to change will never match. That is right.
 
-`node studio/scene/look.mjs all` shows the whole room, and `npm --prefix park run dev` with http://127.0.0.1:5180/scene/little-lagoon lets you walk in it: T lays the picture over it.
+`node studio/scene/look.mjs all` shows the whole room, and `npm --prefix park run dev` with http://127.0.0.1:5180/scene/little-lagoon or `/scene/grin-theatre` lets you walk in it: T lays the picture over it.
 
 ## 5 · Show it, get answers, repeat
 
-After each round, commit only your own files (piece, `refs/<piece>/`, `sheets/<piece>.webp`, `art-source/lagoon/<piece>/`), push, and comment on your issue:
+After each round, commit only your own files (piece, `refs/<piece>/`, `sheets/<piece>.webp`, `art-source/<room>/<piece>/`), push, and comment on your issue:
 
 ```text
 Round 2 · <agent name> · <commit>
@@ -129,9 +131,9 @@ Largest difference left: …
 Question: …
 ```
 
-Set `status: review`. Your reviewer answers with **Keep**, a numbered **Fix** list with cells, and either **Again** or **Approved**. Then set `status: active` and go on.
+Set `status: review`. The lead answers with **Approved** or a short numbered **Fix** list. Then set `status: active` and go on.
 
-**A comment does not wake you.** After you post, start on your next weak spot, and read your issue again at least every five minutes until it says **Approved** or **Stop**. Plan for two or three rounds. The issue number of your piece is the only channel; keep decisions there.
+**A comment does not wake you.** After you post, read your issue again every few minutes until it says **Approved**. The issue of your piece is the only channel; keep decisions there.
 
 The lead reviews this round and merges approved pieces into `claude/sweet-euler-0zipa8`. When you are told that the base moved, run `git fetch origin claude/sweet-euler-0zipa8 && git merge --no-edit FETCH_HEAD`. Then you see your neighbors' finished pieces around yours. Never force-push, and never change `style/pbr/`, `light.mjs`, `index.mjs`, `regions.mjs` or another piece.
 
@@ -148,4 +150,4 @@ The lead reviews this round and merges approved pieces into `claude/sweet-euler-
 
 ## For the lead
 
-`capture.mjs` freezes the old room out of the park, `little-lagoon/regions.mjs` says what each piece replaces, `lagoon/light.mjs` holds all lamps, `lagoon/index.mjs` puts the pieces together. The look comes from the [picture-to-scene pipeline](https://github.com/stevencasteel/design-kit) and from the hero of Blockhead Bullies.
+A room is a folder here with `room.json` (view, origin, box, camera, module), `target.webp` and `regions.mjs` (what each piece replaces), and a folder in the park with `index.mjs`, `light.mjs` and one file for each piece. `capture.mjs <room>` freezes the old room out of the park. [finished-room.mjs](../../park/src/style/pbr/finished-room.mjs) puts the pieces together. The look comes from the [picture-to-scene pipeline](https://github.com/stevencasteel/design-kit) and from the hero of Blockhead Bullies.
