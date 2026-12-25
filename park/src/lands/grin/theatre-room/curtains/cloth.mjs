@@ -4,10 +4,10 @@ import {T, PI} from '../../../../style/pbr/kit.mjs'
 
 /**
  * Uneven curtain fold displacement (meters in +z) for a vertical hanging drape.
- * Depth swings 12–20 cm in wide and narrow folds that drift and merge on the way down,
- * pinched tighter at the top (v = 1) and flaring open toward the bottom hem (v = 0).
+ * Depth swings 12–18 cm in 8–10 uneven vertical folds (wide and narrow, some drifting/merging
+ * on the way down), pressed tighter at the top (v = 1) and open at the hem (v = 0).
  */
-export function curtainFoldZ(u, v, {amp = 0.16, seed = 0, calm = false} = {}) {
+export function curtainFoldZ(u, v, {amp = 0.16, folds = 9, seed = 0, calm = false} = {}) {
   if (calm) {
     // Behind the star: almost calm with gentle, shallow folds so her pale head stands out
     const a = amp * (0.75 + 0.35 * (1 - v))
@@ -15,16 +15,21 @@ export function curtainFoldZ(u, v, {amp = 0.16, seed = 0, calm = false} = {}) {
     const p2 = u * 16.0 - seed * 1.3 + 0.25 * (1 - v)
     return a * (0.65 * Math.sin(p1) + 0.35 * Math.sin(p2))
   }
-  // Uneven spacing: warp u slightly along height so folds widen, narrow, and merge downward
-  const open = 0.48 + 0.68 * Math.pow(Math.max(0, 1 - v), 0.85) // tight at top, open at hem
-  const merge = Math.sin(u * 4.2 + seed) * 0.35 * (1 - v)
-  const w1 = Math.sin(u * 15.5 + seed + merge * 2.1)
-  const w2 = Math.sin(u * 26.3 - seed * 1.7 + 0.65 * (1 - v) * Math.cos(u * 6.0 + seed))
-  const w3 = Math.sin(u * 9.2 + seed * 0.6 - 0.4 * v)
-  const w4 = Math.sin(u * 38.0 + seed * 2.3 + merge * 3.0) * (0.28 * v + 0.06) // extra pinch pleats near top
-  // Sharpen crests slightly for chunky low-poly velvet ridges
-  const raw = 0.46 * w1 + 0.26 * w2 + 0.22 * w3 + 0.14 * w4
-  const shaped = Math.sign(raw) * Math.pow(Math.abs(raw), 0.88)
+  // Non-uniform u warp so fold widths vary naturally and neighboring pleats drift/merge downward
+  const open = 0.62 + 0.48 * Math.pow(Math.max(0, 1 - v), 0.75)
+  const uw =
+    u +
+    0.042 * Math.sin(u * PI * 3.1 + seed) +
+    0.022 * Math.cos(u * PI * 5.7 - seed * 1.4) +
+    0.028 * (1 - v) * Math.sin(u * PI * 4.0 + seed * 0.7)
+  const phi = uw * folds * PI * 2 + seed
+  // Primary deep fold + secondary uneven harmonic + pinch pleat near top
+  const primary = Math.sin(phi)
+  const asym = 0.26 * Math.sin(phi * 0.5 + seed * 1.3 + 0.6 * (1 - v))
+  const pinch = 0.18 * Math.sin(phi * 2.0 + 0.4) * (0.35 * v + 0.08)
+  const raw = 0.74 * primary + asym + pinch
+  // Crisp ridges & deep valleys so velvet sheen catches crests while troughs go nearly black
+  const shaped = Math.sign(raw) * Math.pow(Math.min(1.25, Math.abs(raw)), 0.82)
   return amp * open * shaped
 }
 
@@ -52,6 +57,7 @@ export function inMothHole(x, y, holes) {
  * Build a solid two-sided vertical folded curtain sheet.
  * Spans x in [x0, x1], y in [y0, y1], centered at z0.
  * Optional `holes` punches ragged moth holes cleanly through front and back and bridges their rims.
+ * Optional `bottomFn(u)` overrides bottom y per column (for torn/angled cascades).
  */
 export function drapeSheet({
   x0,
@@ -59,15 +65,17 @@ export function drapeSheet({
   y0,
   y1,
   z0,
-  cols = 32,
-  rows = 18,
+  cols = 48,
+  rows = 16,
   amp = 0.16,
+  folds = 9,
   seed = 0,
   calm = false,
   thick = 0.022,
-  flare = 0, // horizontal flare outward at bottom (positive shifts bottom edge in +x, negative in -x)
-  pull = null, // optional tie-back function (v) => {dx, dz}
+  flare = 0,
+  pull = null,
   holes = null,
+  bottomFn = null,
   vMin = 0,
   vMax = 1,
 }) {
@@ -80,12 +88,13 @@ export function drapeSheet({
   for (let iy = 0; iy < ny; iy++) {
     const ty = iy / rows
     const v = vMin + (vMax - vMin) * ty
-    const y = y0 + (y1 - y0) * ty
     const p = pull ? pull(v) : {dx: 0, dz: 0}
     for (let ix = 0; ix < nx; ix++) {
       const u = ix / cols
+      const yBot = bottomFn ? bottomFn(u) : y0
+      const y = yBot + (y1 - yBot) * ty
       const x = x0 + (x1 - x0) * u + flare * (1 - v) * (u - 0.5) + p.dx * (1 - Math.abs(u - 0.5) * 0.4)
-      const fz = curtainFoldZ(u, v, {amp, seed, calm})
+      const fz = curtainFoldZ(u, v, {amp, folds, seed, calm})
       const z = z0 + fz + p.dz
       const idx = iy * nx + ix
       frontPts[idx * 3] = x
