@@ -11,7 +11,7 @@ const ring = (a, b = a, c = a, rough = 0.2) => ({a, b, c, rough, k: [0], wear: 0
 export const RING = [
   ring('#b8fffc', '#8af2ee', '#ebffff', 0.16), // pale turquoise core
   ring('#3ca2be', '#22728e', '#68cce0', 0.22), // darker turquoise edge
-  ring('#9864cc', '#522c84', '#e0b8ff', 0.12), // rich wet violet: outer ring, puddle & chips
+  ring('#c892f4', '#7e48b8', '#f6e0ff', 0.14), // luminous violet outer ring & chips
 ]
 
 /** Triangles from a list of corners. Faces turn up, away from the floor. */

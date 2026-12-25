@@ -10,7 +10,6 @@ import {CURB, SEAL, BEAD, STONE, RING, sheet, band, print} from './shared.mjs'
 
 // middle and width of each stone, outer radius of its ripples (ordered nearest to farthest)
 const STONES = [[-0.98, -2.125, 0.32, 0.54], [-0.56, -2.21, 0.39, 0.58], [-0.04, -2.41, 0.4, 0.6], [0.45, -2.63, 0.35, 0.56], [0.82, -2.89, 0.29, 0.42]]
-const WATER = {a: '#103c52', b: '#051a28', c: '#d8fbff', k: [0.6]}
 const RIM = {...BEAD, smooth: 60}
 const STRIP = -1.845 // the near edge of the curb: inlays stop here
 const HOP = 12, // seconds between two hops
@@ -44,19 +43,19 @@ export function ground(s) {
           ((u - sx) / (sw / 2 + 0.025)) ** 2 + ((v - sz) / (0.375 * sw + 0.025)) ** 2 < 1 ||
           (j < i && Math.hypot(u - sx, v - sz) < sR + 0.012),
       )
-    // Three evenly spaced turquoise rings + one violet ring outside; 1.6 cm inner to 1.0 cm outer, 2 mm above floor.
+    // Three evenly spaced turquoise rings + one 1.6 cm violet ring outside, 2 mm above floor.
     const rings = [
       [0.46, 0.016, false, 0],
       [0.64, 0.014, false, 0.2],
       [0.82, 0.012, false, 0.4],
-      [1.0, 0.01, true, 0.6],
+      [1.0, 0.016, true, 0.6],
     ]
     rings.forEach(([k, wide, violet, when], rIdx) => {
       const y = 0.002 + i * 0.00004 + rIdx * 0.00001,
         gaps = (i + rIdx) % 2 === 0 ? 1 : 2,
         edgeLook = violet ? RING[2] : RING[1],
         coreLook = violet ? RIM : RING[0]
-      for (const arc of arcs(x, z, R * k, wide, i * 1.7 + rIdx * 2.1, hidden, gaps, 0.045, violet ? 0.14 : 0.25)) {
+      for (const arc of arcs(x, z, R * k, wide, i * 1.7 + rIdx * 2.1, hidden, gaps, 0.045, violet ? 0.2 : 0.25)) {
         s.add('ceramic', band(arc.inner, arc.outer, y), edgeLook)
         s.add('ceramic', band(arc.coreIn, arc.coreOut, y + 0.00025), coreLook)
         const g = band(arc.inner, arc.outer, y + 0.0006).attributes.position.array
@@ -66,7 +65,10 @@ export function ground(s) {
     })
   })
 
-  // Seven damp 3-toe tracks from right front ~(2.1, -2.2) to the washroom at (3.3, -4.8), alternating left and right.
+  // Translucent thin-water films (shared shader mesh: 0 extra meshes over the old water material):
+  //   kind 0: seven damp 3-toe tracks from right front to the washroom (dark wet blue inside, bright thin water rim)
+  //   kind 1: right-front violet puddle + two drops (floor shows through, darker violet rim, lighter middle, broken pale light lines)
+  const wet = {p: [], r: [], a: [], k: []}
   const tracks = [
     [1.92, -2.38, 0.36],
     [2.3, -2.76, 0.5],
@@ -76,21 +78,21 @@ export function ground(s) {
     [3.12, -4.38, 0.51],
     [3.26, -4.78, 0.38],
   ]
-  for (const [x, z, head] of tracks) damp(s, print(x, z, head), 0.0048, 0.0095)
+  tracks.forEach(([x, z, head], i) => addWetFilm(wet, print(x, z, head), 0.0024, 0, i * 1.7))
 
-  // Prominent violet puddle at right front (picture 0.85, 0.89 -> ~2.18, -2.18): ~0.55 x 0.25 m, rounded lobes, pale rim, two small drops.
   const blot = (cx, cz, rx, rz, seed) =>
-    Array.from({length: 29}, (_, i) => {
-      const a = ((i % 28) / 28) * TAU,
+    Array.from({length: 37}, (_, i) => {
+      const a = ((i % 36) / 36) * TAU,
         k = 1 + 0.19 * Math.sin(3 * a + seed) + 0.12 * Math.cos(5 * a + seed * 2.3)
       return [cx + rx * k * Math.cos(a), cz + rz * k * Math.sin(a)]
     })
-  damp(s, blot(2.16, -2.16, 0.255, 0.115, 0.9), 0.0042, 0.011, RING[2])
+  addWetFilm(wet, blot(2.16, -2.16, 0.275, 0.125, 0.9), 0.0026, 1, 0.4)
   for (const [x, z, rx, rz, seed] of [
-    [1.82, -2.14, 0.032, 0.022, 2.1],
-    [2.36, -2.06, 0.024, 0.018, 4.3],
+    [1.82, -2.14, 0.036, 0.025, 2.1],
+    [2.38, -2.06, 0.027, 0.02, 4.3],
   ])
-    damp(s, blot(x, z, rx, rz, seed), 0.0032, 0.006, RING[2])
+    addWetFilm(wet, blot(x, z, rx, rz, seed), 0.0026, 1, seed)
+  s.own(wetFilmMesh(wet))
 
   // small rings where water drips: by the bucket, the little boat and the table's foot
   for (const [x, z, R] of [[-0.62, -3.75, 0.2], [0.02, -3.95, 0.2], [0.86, -4.1, 0.16]])
@@ -239,27 +241,91 @@ function arcs(cx, cz, r, wide, turn, hidden, gaps = 2, open = 0.05, coreHalf = 0
   return out
 }
 
-/** A flat fill of a closed outline around its middle. */
-function film(outline, y) {
-  const n = outline.length - 1,
-    mid = outline.slice(0, n).reduce((a, [x, z]) => [a[0] + x / n, a[1] + z / n], [0, 0])
-  return sheet(Array.from({length: n}, (_, i) => [[mid[0], y, mid[1]], [outline[i][0], y, outline[i][1]], [outline[i + 1][0], y, outline[i + 1][1]]]))
-}
-
-/** Water standing on the floor: a dark (or violet) film and a bright bead round its edge. */
-function damp(s, outline, high, width, fillLook) {
-  if (fillLook) s.add('ceramic', film(outline, high * 0.55), fillLook)
-  else s.add('water', film(outline, high * 0.55), WATER)
+/** Adds a radial thin-water sheet (center + 3 rings) to the shared translucent wet-film buffers. */
+function addWetFilm(buf, outline, y, kind, seed) {
   const n = outline.length - 1,
     mid = outline.slice(0, n).reduce((a, [x, z]) => [a[0] + x / n, a[1] + z / n], [0, 0]),
-    ring = (k, y) =>
-      outline.map(([x, z]) => {
-        const d = Math.hypot(x - mid[0], z - mid[1]) || 1
-        return [x + ((x - mid[0]) / d) * k, y, z + ((z - mid[1]) / d) * k]
-      }),
-    wide = width ?? Math.min(0.008, high * 2),
-    [a, b, c] = [ring(-wide * 0.6, high * 0.55), ring(0, high), ring(wide * 0.6, 0.0006)],
-    t = []
-  for (let i = 0; i < n; i++) for (const [p, q] of [[a, b], [b, c]]) t.push([p[i], p[i + 1], q[i + 1]], [p[i], q[i + 1], q[i]])
-  s.add('ceramic', sheet(t), RIM)
+    scales = kind > 0.5 ? [0.62, 0.9, 1.08] : [0.72, 0.94, 1.08],
+    ring = s => outline.map(([x, z]) => [mid[0] + (x - mid[0]) * s, y, mid[1] + (z - mid[1]) * s]),
+    rings = scales.map(ring),
+    ang = i => (i / n) * TAU + seed,
+    pushTri = (p0, r0, a0, p1, r1, a1, p2, r2, a2) => {
+      const up = (p1[2] - p0[2]) * (p2[0] - p0[0]) - (p1[0] - p0[0]) * (p2[2] - p0[2])
+      if (up > 0) {
+        buf.p.push(...p0, ...p1, ...p2)
+        buf.r.push(r0, r1, r2)
+        buf.a.push(a0, a1, a2)
+      } else {
+        buf.p.push(...p0, ...p2, ...p1)
+        buf.r.push(r0, r2, r1)
+        buf.a.push(a0, a2, a1)
+      }
+      buf.k.push(kind, kind, kind)
+    },
+    c = [mid[0], y, mid[1]]
+  for (let i = 0; i < n; i++) {
+    const a0 = ang(i),
+      a1 = ang(i + 1)
+    pushTri(c, 0, a0, rings[0][i], scales[0], a0, rings[0][i + 1], scales[0], a1)
+    for (let s = 0; s < 2; s++) {
+      const [rA, rB] = [scales[s], scales[s + 1]]
+      pushTri(rings[s][i], rA, a0, rings[s][i + 1], rA, a1, rings[s + 1][i + 1], rB, a1)
+      pushTri(rings[s][i], rA, a0, rings[s + 1][i + 1], rB, a1, rings[s + 1][i], rB, a0)
+    }
+  }
+}
+
+/** Single translucent thin-water mesh for both the violet puddle (floor shows through, darker violet rim, lighter center, broken pale light lines, soft outline) and the 7 dark-blue wet tracks with bright water rims. */
+function wetFilmMesh(buf) {
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(buf.p, 3))
+    .setAttribute('rad', new T.Float32BufferAttribute(buf.r, 1))
+    .setAttribute('ang', new T.Float32BufferAttribute(buf.a, 1))
+    .setAttribute('kind', new T.Float32BufferAttribute(buf.k, 1))
+  const m = new T.Mesh(
+    g,
+    new T.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        attribute float rad; attribute float ang; attribute float kind;
+        varying float vR; varying float vA; varying float vK;
+        void main(){ vR=rad; vA=ang; vK=kind; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }
+      `,
+      fragmentShader: `
+        varying float vR; varying float vA; varying float vK;
+        void main(){
+          if (vK > 0.5) {
+            // Thin violet water: floor shows through, darker violet rim, lighter middle, broken pale light lines, soft outline
+            float edge = smoothstep(1.07, 0.86, vR);
+            if (edge < 0.01) discard;
+            float rimBand = smoothstep(0.42, 0.88, vR);
+            vec3 midCol = vec3(0.68, 0.48, 0.92);
+            vec3 rimCol = vec3(0.30, 0.12, 0.54);
+            vec3 col = mix(midCol, rimCol, rimBand);
+            float alpha = mix(0.28, 0.68, rimBand) * edge;
+            float rimBreak = smoothstep(0.12, 0.52, sin(vA * 3.0 + 0.6) * cos(vA * 2.0 - 0.5) + 0.25);
+            float rimLine = exp(-pow((vR - 0.87) / 0.042, 2.0)) * rimBreak;
+            float innerBreak = smoothstep(0.42, 0.82, sin(vA * 4.0 - 1.1) * cos(vA * 1.5 + 0.4) + 0.15);
+            float innerLine = exp(-pow((vR - 0.50) / 0.038, 2.0)) * innerBreak;
+            float hi = clamp(rimLine * 0.95 + innerLine * 0.52, 0.0, 1.0);
+            col = mix(col, vec3(0.94, 0.88, 1.0), hi);
+            alpha = clamp(alpha + hi * 0.42 * edge, 0.0, 0.9);
+            gl_FragColor = vec4(col, alpha);
+          } else {
+            // Damp 3-toe track: dark wet blue inside, bright thin water rim around
+            float edge = smoothstep(1.06, 0.94, vR);
+            if (edge < 0.01) discard;
+            vec3 waterCol = mix(vec3(0.05, 0.22, 0.34), vec3(0.03, 0.13, 0.23), smoothstep(0.2, 0.85, vR));
+            float rim = exp(-pow((vR - 0.91) / 0.062, 2.0));
+            vec3 col = mix(waterCol, vec3(0.84, 0.96, 1.0), rim * 0.92);
+            float alpha = clamp(mix(0.66, 0.82, smoothstep(0.3, 0.85, vR)) + rim * 0.25, 0.0, 0.94) * edge;
+            gl_FragColor = vec4(col, alpha);
+          }
+        }
+      `,
+    }),
+  )
+  m.name = 'floor wet film'
+  return m
 }
