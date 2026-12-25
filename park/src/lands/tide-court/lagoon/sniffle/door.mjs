@@ -1,5 +1,7 @@
 // The doorway of SNIFFLE: a face with a cold. Built flat in its own frame: x across (near side to far side), y up, z out of the wall.
-import {T, V, block, hull, turned, slab, tube, ball, warp, PI, TAU} from '../../../../style/pbr/kit.mjs'
+// See refs/door/wave-scroll.webp for the carved wave-curl shoulder brackets.
+import {T, V, block, hull, turned, slab, tube, ball, warp, PI} from '../../../../style/pbr/kit.mjs'
+import {emblem} from '../emblem.mjs'
 import {WARM, RIB, DARK, PINK} from './looks.mjs'
 import {LETTERS} from './letters.mjs'
 
@@ -31,20 +33,98 @@ const signOutline = (grow = 0) => {
   return [...top, ...end(1), ...bottom, ...end(-1)]
 }
 
+/** Carved stone wave-curl bracket (3/4 turn, 0.20 m deep from z -0.25 to -0.05, 0.20 wide at root to 0.06 at tip, clean open air inside). */
+function waveCurl(side) {
+  const left = [
+    [-0.75, 2.3],
+    [-1.0, 2.33],
+    [-1.25, 2.42],
+    [-1.36, 2.58],
+    [-1.28, 2.74],
+    [-1.12, 2.74],
+    [-1.08, 2.62],
+  ]
+  const scale = side < 0 ? 1 : 0.85,
+    pts = side < 0 ? left : left.map(([x, y]) => [0.75 + (-x - 0.75) * scale, 2.3 + (y - 2.3) * scale]),
+    curve = new T.CatmullRomCurve3(pts.map(([x, y]) => new T.Vector3(x, y, -0.15))),
+    N = 24,
+    hz = 0.1, // z -0.25 to -0.05 (0.20 m deep)
+    bev = 0.018
+  const samples = Array.from({length: N + 1}, (_, i) => {
+    const t = i / N,
+      pt = curve.getPoint(t),
+      tan = curve.getTangent(t).normalize(),
+      // outward normal in XY plane
+      nrm = new T.Vector3(-tan.y * side, tan.x * side, 0).normalize(),
+      hw = (0.1 * (1 - t) + 0.03 * t) * scale
+    return {pt, nrm, hw}
+  })
+  // 8-corner chamfered rectangular profile around each spine sample: [normalFrac, zOff]
+  const ring = ({pt, nrm, hw}) => {
+    const b = Math.min(bev, hw * 0.45),
+      at = (dn, dz) => [pt.x + nrm.x * dn, pt.y + nrm.y * dn, pt.z + dz]
+    return [
+      at(-hw + b, -hz),
+      at(hw - b, -hz),
+      at(hw, -hz + b),
+      at(hw, hz - b),
+      at(hw - b, hz),
+      at(-hw + b, hz),
+      at(-hw, hz - b),
+      at(-hw, -hz + b),
+    ]
+  }
+  const rings = samples.map(ring),
+    pos = []
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < 8; j++) {
+      const nj = (j + 1) % 8,
+        [a, b, c, d] = [rings[i][j], rings[i + 1][j], rings[i + 1][nj], rings[i][nj]]
+      if (side > 0) pos.push(...a, ...c, ...b, ...a, ...d, ...c)
+      else pos.push(...a, ...b, ...c, ...a, ...c, ...d)
+    }
+  }
+  // cap root and curled tip
+  for (const end of [0, N]) {
+    const c = samples[end].pt.toArray(),
+      flip = (end === 0) !== (side < 0)
+    for (let j = 0; j < 8; j++) {
+      const nj = (j + 1) % 8,
+        [p0, p1] = [rings[end][j], rings[end][nj]]
+      if (flip) pos.push(...c, ...p0, ...p1)
+      else pos.push(...c, ...p1, ...p0)
+    }
+  }
+  const geo = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  geo.computeVertexNormals()
+  return geo
+}
+
 export function door(s) {
   const d = {matrix: D}
-  // ---- two tall worn slabs, wide at the foot, cut in a few uneven planes, each on one plain foot block
+  // ---- two heavy carved stone posts: 3 fat stacked stones each with deep joints, rounded worn corners, damp dark foot, inner ripple line
   for (const e of [-1, 1]) {
-    const x = e * 0.735,
-      pts = []
-    // height, half width, front, and how far the two front corners are cut back
-    for (const [y, half, front, l, r] of [[0.14, 0.19, 0.0, 0.035, 0.05], [0.72, 0.188, 0.04, 0.07, 0.025], [1.45, 0.178, 0.052, 0.025, 0.075], [2.45, 0.165, 0.04, 0.05, 0.03]]) {
-      const u = e > 0 ? l : r,
-        v = e > 0 ? r : l
-      pts.push([x - half, y, -0.3], [x + half, y, -0.3], [x - half, y, front - u], [x - half + u, y, front], [x + half - v, y, front], [x + half, y, front - v])
+    const x = e * 0.735
+    // recessed mortar core behind the deep stone joints
+    s.add('ceramic', block(0.32, 2.34, 0.28, 0.015), {...d, at: [x, 1.33, -0.17], ...DARK})
+    // three fat stacked sandstone blocks with deep 3 cm joints and rounded worn corners
+    const stones = [
+      [0.52, 0.73, 0.41, 0.37, 0.048, -0.095, false],
+      [1.29, 0.73, 0.39, 0.38, 0.048, -0.09, true],
+      [2.07, 0.74, 0.37, 0.36, 0.046, -0.1, false],
+    ]
+    for (const [cy, h, w, dep, bev, cz, alt] of stones) {
+      s.add('stone', block(w, h, dep, bev), {...d, at: [x + e * (alt ? 0.008 : 0), cy, cz], ...(alt ? RIB : WARM)})
     }
-    s.add('stone', hull(pts), {...d, ...WARM})
-    s.add('stone', block(0.46, 0.16, 0.44, 0.04), {...d, at: [x, 0.08, -0.13], ...WARM})
+    // heavy stone foot block + damp dark lower sock where it stands in the wet lagoon
+    s.add('stone', block(0.46, 0.14, 0.44, 0.042), {...d, at: [x, 0.09, -0.13], ...WARM})
+    s.add('ceramic', block(0.475, 0.055, 0.455, 0.018), {...d, at: [x, 0.028, -0.13], ...DARK})
+    // carved ripple line along the inner front edge of each jamb
+    const ripPts = Array.from({length: 19}, (_, i) => {
+      const y = 0.2 + (i / 18) * 1.72
+      return [e * (0.562 + 0.014 * Math.sin(y * 15 + e)), y, 0.075]
+    })
+    s.add('stone', tube(ripPts, 0.016, {n: 6, steps: 18}), {...d, ...RIB})
     // the cheek that runs back to the wall, closing the frame from the side
     s.add('stone', block(0.28, 2.66, 0.54, 0.02), {...d, at: [e * 0.72, 1.33, -0.56], ...WARM})
   }
@@ -66,7 +146,7 @@ export function door(s) {
   }
   // the wall above the arch, behind the sign, back to the wall
   s.add('stone', slab([[-0.9, 1.93], [-0.6, 1.93], ...Array.from({length: 9}, (_, i) => arch(((i + 1) / 10) * PI, 0.14)), [0.6, 1.93], [0.9, 1.93], [0.9, 2.68], [-0.9, 2.68]], 0.68, 0.025), {...d, at: [0, 0, -0.78], ...WARM})
-  // ---- the niche behind: closed, violet, folded at the back
+  // ---- the niche behind: closed, deep violet dusk, folded at the back
   const niche = (w, h, dep, p, bev = 0.015) => s.add('ceramic', block(w, h, dep, bev), {...d, at: p, ...DARK})
   for (const e of [-1, 1]) niche(0.08, 2.32, 0.86, [e * 0.61, 1.16, -0.62])
   niche(1.3, 0.08, 0.86, [0, 2.3, -0.62])
@@ -79,63 +159,20 @@ export function door(s) {
   }
   // ---- threshold, worn low in the middle
   for (const [x, w] of [[-0.62, 0.56], [0, 0.66], [0.62, 0.56]]) s.add('stone', warp(block(w, 0.05, 0.5, 0.016), (px, py, pz) => [px, py > 0 && !x ? py - 0.014 * (1 - Math.abs(px / 0.33)) : py, pz]), {...d, at: [x, 0.02, -0.05], ...WARM})
-  // ---- scrolls: a volute at each shoulder on a short stone bar
-  for (const [x, side] of [[-1.2, -1], [1.0, 1]]) {
-    const y = 2.55
-    s.add('stone', slab(Array.from({length: 14}, (_, i) => [0.215 * Math.cos((i / 14) * TAU), 0.205 * Math.sin((i / 14) * TAU)]), 0.26, 0.04), {...d, at: [x, y, -0.25], ...WARM})
-    s.add('stone', block(0.52, 0.11, 0.3, 0.035), {...d, at: [x - side * 0.1, 2.31, -0.12], turn: [0, 0, side * 0.08], ...RIB})
-    s.add('stone', ball(0.035, 1), {...d, at: [x, y, 0.07], ...RIB})
-    const pts = []
-    for (let i = 0; i <= 34; i++) {
-      const t = i / 34,
-        a = -PI / 2 + t * 2.5 * PI,
-        r = 0.175 * (1 - 0.7 * t)
-      pts.push([x + side * r * Math.cos(a), y + r * Math.sin(a), 0.01 + 0.04 * t])
-    }
-    s.add('stone', tube(pts, t => 0.04 * (1 - 0.45 * t), {n: 6, steps: 34}), {...d, ...RIB})
-  }
-  fan(s)
+  // ---- carved wave-curl shoulder brackets (replaces snail scrolls: no disk, no button, no bar)
+  for (const side of [-1, 1]) s.add('stone', waveCurl(side), {...d, ...RIB})
+  crest(s)
   sign(s)
   nose(s)
 }
 
-/** One soft lobe of the scallop, pointing up from the hinge: round in section, its end a half circle. */
-function lobe(R, wide) {
-  const half = wide / 2,
-    turnAt = R - half,
-    // along: distance from the hinge, half width, height of the ridge
-    rows = [[0.07, 0.035, -0.07], [0.27 * R, 0.3 * half + 0.01, -0.03], [0.5 * R, 0.62 * half, 0.02], [turnAt * 0.8, 0.9 * half, 0.06], [turnAt, half, 0.075], ...[35, 62, 84].map((deg, i) => [turnAt + half * Math.sin((deg * PI) / 180), half * Math.cos((deg * PI) / 180), 0.06 - 0.035 * i])],
-    across = [-1, -0.86, -0.55, 0, 0.55, 0.86, 1],
-    // the front is a half round; 0.14 from the ridge down to the edge
-    front = rows.map(([r, h, z]) => across.map(u => [u * h, r, z - 0.14 * (1 - Math.sqrt(1 - u * u))])),
-    pos = [],
-    quad = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d),
-    back = p => [p[0], p[1], -0.25]
-  for (let j = 0; j < rows.length - 1; j++) {
-    for (let i = 0; i < 6; i++) quad(front[j][i], front[j][i + 1], front[j + 1][i + 1], front[j + 1][i])
-    const [a, b, c, e] = [front[j][0], front[j + 1][0], front[j][6], front[j + 1][6]]
-    quad(back(a), a, b, back(b))
-    quad(c, back(c), back(e), e)
-    quad(back(c), back(a), back(b), back(e))
-  }
-  for (const [row, flip] of [[front[0], false], [front.at(-1), true]])
-    for (let i = 0; i < 6; i++) {
-      const q = [back(row[i]), back(row[i + 1]), row[i + 1], row[i]]
-      quad(...(flip ? q.reverse() : q))
-    }
-  return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
-}
-/** The scallop: nine fat lobes in two halves, so it can draw breath. It leans after the sign, half as far. */
-function fan(s) {
-  const P = [-0.05, 2.6, 0]
-  for (const [name, list] of [['fanL', [0, 1, 2, 3]], ['fanR', [4, 5, 6, 7, 8]]]) {
-    doorPart(s, name, P).rotateZ(SIGN.tilt / 2)
-    for (const i of list) {
-      const th = ((i - 4) * 16 * PI) / 180,
-        R = 1 / Math.hypot(Math.sin(th) / 1.0, Math.cos(th) / 1.12)
-      s.add('stone', lobe(R, 0.3 - 0.008 * Math.abs(i - 4)), {into: name, at: [0, 0, i % 2 ? -0.035 : 0], turn: [0, 0, -th], smooth: 50, ...(i % 2 ? WARM : RIB)})
-    }
-  }
+/** The shared lagoon emblem (fat drop in three ripples) crowning the doorway from y 2.58 to 3.25. */
+function crest(s) {
+  doorPart(s, 'crest', [-0.04, 2.6, -0.02]).rotateZ(SIGN.tilt / 2)
+  const {drop, ripples} = emblem(),
+    size = [0.78, 0.78, 1.56] // 0.78 scale, twice as deep
+  s.add('stone', drop, {into: 'crest', size, ...RIB})
+  s.add('stone', ripples, {into: 'crest', size, ...WARM})
 }
 
 function sign(s) {
