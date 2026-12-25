@@ -15,18 +15,17 @@ export const LOOK = {
   tuft: ['moss', {a: '#8a8c40', b: '#3c4222', c: '#6c7a3c', k: [0.45, 0.2], along: 'x'}],
   cream: ['stone', {a: '#c9b08e', b: '#6e5a46', c: '#dcc6a4', wear: 0.35}],
   rock: ['stone', {a: '#8a6c52', b: '#46362a', c: '#a68a6a', wear: 0.4}],
-  // old red paint on stone, worn through at the edges
-  red: ['paintedWood', {a: '#b8262a', b: '#c9b08e', c: '#98222a', k: [0], wear: 0.4, rough: 0.6, coat: 0.1}],
+  glaze: ['ceramic', {a: '#2bb3b0'}],
   brass: ['brass', {smooth: 40}],
-  tin: ['steel', {a: '#a4aaac', b: '#4b5256', wear: 0.3}],
+  tin: ['steel', {a: '#ccd2d4', b: '#747c80', wear: 0.3}],
   water: ['water', {a: '#2fa7b5', b: '#0e5a72', k: [0.8]}],
   foam: ['water', {a: '#f0ffff', b: '#c8f2f2', c: '#ffffff', k: [0.8]}],
   linen: ['cloth', {a: '#f6e6c8', b: '#c4ac8a', k: [260, 1], wear: 0.3, side: 'both'}],
-  blue: ['cloth', {a: '#3f6ea8', b: '#24406a', k: [260, 0.4], wear: 0.2}],
+  blue: ['cloth', {a: '#3f8fd0', b: '#24588a', k: [260, 0.4], wear: 0.2}],
   bamboo: ['wood', {a: '#d2933c', b: '#845420', c: '#c9a874', along: 'x', wear: 0.3, rough: 0.45, smooth: 50}],
-  lamp: ['lamp', {a: '#ff8c1c', b: '#c96a1c', c: '#ffd070', k: [1.8]}],
-  // the same dark as the Plip's pupils, so it shares their mesh
-  dark: ['vinyl', {a: '#2a2140', smooth: 60}],
+  lamp: ['lamp', {a: '#ffb400', b: '#c96a1c', c: '#ffe04a', k: [1.2]}],
+  // the same dark as the Plip's squirt hole, so it shares its mesh
+  dark: ['vinyl', {a: '#0d0918', smooth: 70}],
   gloss: ['enamel', {a: '#e2281f', c: '#a81a14', wear: 0.25, smooth: 40}],
 }
 /** Add with one of the looks above. */

@@ -1,6 +1,7 @@
-// The water table: boards, a worn rim with two lips where the water runs over, carved waves and a fan of water, four sailboats,
+// The water table: boards, a worn rim with two lips where the water runs over, carved waves and the lagoon emblem, four sailboats,
 // the Tidekeeper on his island, and what stands by its foot. Looks and small shapes are in table/.
 import {Set3, T, block, turned, slab, tube, ball, TAU, PI} from '../../../style/pbr/kit.mjs'
+import {emblem} from './emblem.mjs'
 import {plip} from './plip.mjs'
 import {BACK, WATER, LOOK, put, rnd, prism, ribbon, circle, quad, skin} from './table/shapes.mjs'
 import {BOATS, boats, ripple} from './table/fleet.mjs'
@@ -112,42 +113,56 @@ function carving(s) {
     [[[318, 392], [372, 377], [420, 388], [470, 396]], t => 0.004 + 0.012 * Math.sin(PI * t)],
   ]
   for (const [pts, w] of lines) put(s, 'pale', slab(ribbon(pts.map(m), w, 56), 0.024, 0.006), {at: [0, 0, FACE - 0.002]})
-  // the emblem: a fan of water, seven fat jets that rise from a wave, lean apart and fall over at their tips
-  const at = [0.287, 0.432, FACE - 0.002]
-  for (let i = 0; i < 7; i++) {
-    const k = (i - 3) / 3,
-      long = 0.205 - 0.055 * k * k,
-      // the spine of one jet: out of the middle, then bending away and down
-      spine = t => [0.016 * (i - 3) + k * (0.085 * t + 0.045 * t ** 3), long * (t - 0.14 * Math.abs(k) * t ** 4)],
-      line = Array.from({length: 7}, (_, j) => spine(j / 6))
-    const outline = ribbon(line, t => 0.018 + 0.03 * Math.sin((PI * Math.min(1, t * 0.66 + 0.02)) / 1.0) ** 2, 14)
-    put(s, 'cream', slab(outline, 0.045 - (i % 2) * 0.01, 0.009), {at})
-    const [x, y] = spine(1)
-    put(s, 'cream', slab(circle(0.023, 8, [x, y]), 0.047 - (i % 2) * 0.01, 0.01), {at})
-    // a drop thrown off between two jets
-    if (i < 6) {
-      const q = (i - 2.5) / 3
-      put(s, 'cream', slab(circle(0.01, 6), 0.02, 0.005), {at: [at[0] + q * 0.175, at[1] + 0.228 - 0.085 * q * q, at[2]]})
-    }
-  }
-  const wave = [[-0.14, 0.012], [-0.09, -0.014], [-0.045, 0.006], [0, -0.016], [0.045, 0.006], [0.09, -0.014], [0.14, 0.012]]
-  put(s, 'cream', slab(ribbon(wave, t => 0.012 + 0.024 * Math.sin(PI * t), 36), 0.05, 0.01), {at})
+  // shared lagoon emblem: a fat glazed turquoise drop landing in three cream ripples, 0.30 wide, sitting clear above the wave bands
+  const {drop, ripples} = emblem(),
+    emblemAt = [0.287, 0.404, FACE]
+  put(s, 'cream', ripples, {at: emblemAt, size: 0.3})
+  put(s, 'glaze', drop, {at: emblemAt, size: 0.3})
+}
+
+/** Lightweight surface ripple ring (20 x 4) to keep total triangles well under budget. */
+function waveRing(s, x, y, z, rx, rz, yaw = 0, t = 0.004) {
+  const pts = Array.from({length: 20}, (_, i) => {
+    const a = (i / 20) * TAU,
+      u = rx * Math.cos(a),
+      v = rz * Math.sin(a)
+    return [x + u * Math.cos(yaw) - v * Math.sin(yaw), y, z + u * Math.sin(yaw) + v * Math.cos(yaw)]
+  })
+  put(s, 'foam', tube(pts, t, {n: 4, closed: true, straight: true}))
 }
 
 function water(s) {
   put(s, 'water', new T.PlaneGeometry(2.93, 0.76, 1, 1).rotateX(-PI / 2), {at: [0.265, WATER, -3.68]})
   const thread = (pts, r) => put(s, 'foam', tube(pts, t => r * (1 - 0.3 * t + 0.2 * Math.sin(t * 19)), {n: 5}))
-  // water lies in each dip and bends over its front edge
-  for (const x of [-0.47, 1.05]) put(s, 'water', block(0.15, 0.008, 0.115, 0.003), {at: [x, 0.8045, FRONT - 0.053]})
+  // irregular wet spot outline for the rim beside both spills
+  const wetPatch = (rx, rz, seed) => Array.from({length: 8}, (_, i) => {
+    const a = (i / 8) * TAU,
+      k = 0.78 + 0.35 * Math.abs(Math.sin(i * 2.3 + seed))
+    return [rx * k * Math.cos(a), rz * k * Math.sin(a)]
+  })
+  // water lies in each dip and bends over its front edge, with wet dark spots on the rim beside both spills
+  for (const [idx, x] of [-0.47, 1.05].entries()) {
+    put(s, 'water', block(0.15, 0.008, 0.115, 0.003), {at: [x, 0.8045, FRONT - 0.053]})
+    // organic wet dark patches on the rim top beside each spill
+    for (const [dx, rx, rz, dz, sd] of [[-0.145, 0.06, 0.045, -0.052, 1 + idx], [0.145, 0.055, 0.042, -0.05, 3 + idx], [-0.095, 0.032, 0.025, -0.02, 5 + idx], [0.1, 0.034, 0.024, -0.022, 7 + idx]]) {
+      put(s, 'rock', slab(wetPatch(rx, rz, sd), 0.0025, 0), {at: [x + dx, 0.8315, FRONT + dz], turn: [-PI / 2, 0, 0]})
+    }
+    // small splashes (5 drops) right where the water runs over the front lip
+    for (const [dx, dy, dz, r] of [[-0.048, 0.018, 0.018, 0.006], [-0.018, 0.028, 0.024, 0.007], [0.014, 0.022, 0.028, 0.0065], [0.044, 0.015, 0.02, 0.0055], [0.002, 0.008, 0.034, 0.005]]) {
+      put(s, 'foam', ball(r, 0), {at: [x + dx, 0.804 + dy, FRONT + dz]})
+    }
+  }
   const lip = (x, to) => [[x, 0.806, FRONT - 0.02], [x, 0.801, FRONT + 0.008], [x, 0.77, FRONT + 0.02], [x, (0.77 + to) / 2, FRONT + 0.024], [x, to, FRONT + 0.024]]
   // right: four threads, joined only at the top
   for (const [dx, r, to] of [[-0.042, 0.004, 0.34], [-0.012, 0.006, 0.01], [0.018, 0.0035, 0.01], [0.045, 0.003, 0.52]]) thread(lip(1.05 + dx, to), r)
-  // left: one thread, then only drops
+  // left: one thread, then drops + floor splash
   thread(lip(-0.47, 0.6), 0.004)
-  const drop = (x, y, r) => put(s, 'foam', turned([[0, 0], [r * 0.6, r * 0.25], [r * 0.75, r * 0.8], [r * 0.3, r * 2], [0, r * 3.6]], 8), {at: [x, y, FRONT + 0.024]})
+  const drop = (x, y, r) => put(s, 'foam', turned([[0, 0], [r * 0.6, r * 0.25], [r * 0.75, r * 0.8], [r * 0.3, r * 2], [0, r * 3.6]], 6), {at: [x, y, FRONT + 0.024]})
   for (const [x, y, r] of [[-0.47, 0.52, 0.007], [-0.474, 0.41, 0.0055], [-0.466, 0.24, 0.0045], [1.065, 0.2, 0.006], [1.008, 0.4, 0.0055], [1.095, 0.3, 0.0045]]) drop(x, y, r)
-  for (const [r, t] of [[0.05, 0.007], [0.11, 0.0055], [0.18, 0.004]]) ripple(s, 1.05, 0.004, -3.15, r, r * 0.55, 0, t)
-  for (let i = 0; i < 7; i++) put(s, 'foam', ball(0.011 - 0.001 * i, 0), {at: [1.05 + 0.05 * Math.cos(i * 2.4), 0.012 + 0.008 * (i % 3), -3.16 + 0.03 * Math.sin(i * 2.4)]})
+  for (const [r, t] of [[0.045, 0.0055], [0.095, 0.004]]) waveRing(s, -0.47, 0.004, -3.15, r, r * 0.55, 0, t)
+  for (let i = 0; i < 5; i++) put(s, 'foam', ball(0.008 - 0.0008 * i, 0), {at: [-0.47 + 0.038 * Math.cos(i * 2.1), 0.01 + 0.007 * (i % 3), -3.16 + 0.024 * Math.sin(i * 2.1)]})
+  for (const [r, t] of [[0.05, 0.0065], [0.11, 0.005], [0.18, 0.0038]]) waveRing(s, 1.05, 0.004, -3.15, r, r * 0.55, 0, t)
+  for (let i = 0; i < 6; i++) put(s, 'foam', ball(0.011 - 0.001 * i, 0), {at: [1.05 + 0.05 * Math.cos(i * 2.4), 0.012 + 0.008 * (i % 3), -3.16 + 0.03 * Math.sin(i * 2.4)]})
 }
 
 export function build() {
@@ -160,9 +175,12 @@ export function build() {
   beacon(s)
   float(s, 0.92, -3.6)
   put(s, 'linen', tube([[0.92, WATER + 0.09, -3.6], [1.0, WATER + 0.02, -3.585], [1.07, WATER + 0.015, -3.58], [1.135, WATER + 0.05, -3.59]], 0.005, {n: 5}))
-  ripple(s, 0.92, WATER + 0.002, -3.6, 0.09, 0.07, 0, 0.004)
-  ripple(s, 0.52, WATER + 0.002, -3.71, 0.34, 0.2, 0, 0.006)
-  ripple(s, 0.075, WATER + 0.002, -3.69, 0.1, 0.075, 0, 0.0045)
+  // two or three concentric surface rings around the island, boats, Plip and float
+  for (const [rx, rz, t] of [[0.33, 0.19, 0.005], [0.40, 0.24, 0.004], [0.48, 0.29, 0.0032]]) waveRing(s, 0.52, WATER + 0.002, -3.71, rx, rz, 0, t)
+  for (const [rx, rz, t] of [[0.095, 0.072, 0.004], [0.145, 0.108, 0.0032]]) waveRing(s, 0.075, WATER + 0.002, -3.69, rx, rz, 0, t)
+  for (const [rx, rz, t] of [[0.085, 0.065, 0.0038], [0.13, 0.098, 0.003]]) waveRing(s, 0.92, WATER + 0.002, -3.6, rx, rz, 0, t)
+  // outer surface rings around the three boats in the table
+  for (const [x, z, rx, rz, yaw] of [[-0.64, -3.57, 0.26, 0.13, 0.15], [-0.38, -3.9, 0.35, 0.17, -0.2], [1.14, -3.6, 0.30, 0.15, 0.25]]) waveRing(s, x, WATER + 0.002, z, rx, rz, yaw, 0.0035)
   plip(s, [0.07, 0.791, -3.69], {high: 0.13, turn: -0.3})
   bucket(s, -0.81, -3.04)
   net(s)
