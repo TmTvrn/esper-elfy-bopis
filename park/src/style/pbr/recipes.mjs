@@ -123,12 +123,13 @@ export const RECIPES = {
   },
   // Old ivory and tooth enamel: cream, honey toward the root and in the cracks, wet lacquer on top.
   // uA enamel, uB stain, uC the pale tip. uK.x how cracked (0 to 1), uK.y how stained (0 to 1).
+  // uK.z how far the brown of the root reaches up (0 to 1 of the length; the shape's uv runs from 0 at the root to 1 at the tip).
   ivory: {
     a: '#ecd9b0', b: '#7a4a22', c: '#fff6e0', k: [0.6, 0.5, 0, 0], rough: 0.2, wear: 0.3, coat: 0.9,
     head: 'float split(vec3 q){vec3 s=q+.09*(fbm(q*5.)-.5);return pow(net(s.xy*2.4+s.z*1.7,2.),9.)*smoothstep(.45,.62,n3(q*1.9+7.));}',
     high: 'return (n3(q*vec3(60.,7.,60.))-.5)*.0007+(n3(q*6.)-.5)*.004-split(q)*uK.x*.004;',
     paint: `float crack=split(q)*uK.x,line=n3(q*vec3(52.,5.,52.)),stain=smoothstep(.35,.95,nook*.7+(1.-open)*.75+fbm(q*vec3(5.,2.2,5.))*.55*uK.y);
-      col=mix(uA,uC,smoothstep(.3,.75,big))*(.88+.16*line);col=mix(col,uB,stain*.8);col=mix(col,uB*.35,smoothstep(.15,.7,crack));col=mix(col,uC,rim*.4);
+      col=mix(uA,uC,smoothstep(.3,.75,big))*(.88+.16*line);if(uK.z>0.)stain=max(stain,1.-smoothstep(uK.z*.25,uK.z,vUvS.y+(fbm(p*vec3(6.))-.5)*.22+(line-.5)*.05));col=mix(col,uB,stain*.8);col=mix(col,uB*.35,smoothstep(.15,.7,crack));col=mix(col,uC,rim*.4);
       float thin=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),2.5);col+=uA*thin*.14;rough=uRough+.12*(mid-.5)+.5*crack;coat*=1.-crack;`,
   },
   // Soft vinyl and rubber: bath toys, seals, cushions. A mold line of dust, thumb-shine, faint speckle.
