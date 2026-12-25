@@ -48,17 +48,17 @@ export function halfFaceShell(side = -1, {cols = 18, rows = 20} = {}) {
       const chkD = Math.hypot((u - 0.46) / 0.34, (v - 0.38) / 0.22)
       if (chkD < 1) z += 0.12 * Math.pow(Math.cos(chkD * PI * 0.5), 1.6)
 
-      // Carved recessed almond eye socket
-      const eu = (u - eyeU) / 0.26
-      const ev = (v - eyeV - (side > 0 ? 0.04 * (u - eyeU) : -0.02 * (u - eyeU))) / 0.115
+      // Wide carved recessed almond eye socket (1.7x wider for deep eerie black hollow)
+      const eu = (u - eyeU) / 0.36
+      const ev = (v - eyeV - (side > 0 ? 0.07 * (u - eyeU) : -0.04 * (u - eyeU))) / 0.14
       const ed = Math.hypot(eu, ev)
       if (ed < 1) {
-        const depth = Math.pow(Math.cos(ed * PI * 0.5), 1.4)
-        z -= 0.24 * depth
+        const depth = Math.pow(Math.cos(ed * PI * 0.5), 1.25)
+        z -= 0.28 * depth
       }
 
       // Crisp central split crease along u = 0
-      if (u < 0.08) z -= 0.05 * (1 - u / 0.08)
+      if (u < 0.06) z -= 0.025 * (1 - u / 0.06)
 
       const idx = iy * nx + ix
       front[idx * 3] = x
@@ -130,6 +130,104 @@ export function halfFaceShell(side = -1, {cols = 18, rows = 20} = {}) {
 }
 
 /**
+ * Build a deep, nearly-black slanted almond eye hollow (rx ≈ 0.35, ry ≈ 0.16, depth ≈ 0.09 m)
+ * with a crisp beveled rim and a dark recessed cup behind it so a small glowing eye fills ~1/3 inside.
+ */
+export function eyeHollowCup({rx = 0.35, ry = 0.165, depth = 0.09, segs = 22} = {}) {
+  const pos = []
+  const uv = []
+  const pushTri = (a, b, c) => {
+    pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2])
+    uv.push(0, 0, 1, 0, 1, 1)
+  }
+  const almond = (t, sx, sy, z) => {
+    const a = t * TAU
+    // Pinch corners slightly into a true slanted almond
+    const c = Math.cos(a), s = Math.sin(a)
+    const pinch = 1 - 0.18 * c * c
+    return [c * sx, s * sy * pinch, z]
+  }
+  const backCenter = [0, 0, -depth]
+  for (let i = 0; i < segs; i++) {
+    const t0 = i / segs, t1 = (i + 1) / segs
+    const f0 = almond(t0, rx, ry, 0)
+    const f1 = almond(t1, rx, ry, 0)
+    const b0 = almond(t0, rx * 0.72, ry * 0.68, -depth)
+    const b1 = almond(t1, rx * 0.72, ry * 0.68, -depth)
+    // Inner walls facing inward toward camera
+    pushTri(f0, b0, b1)
+    pushTri(f0, b1, f1)
+    // Dark back floor of hollow
+    pushTri(b0, backCenter, b1)
+  }
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  g.computeVertexNormals()
+  return g
+}
+
+/**
+ * Build a calligraphic tapering gold brushstroke scroll along a 3D Catmull-Rom spline.
+ * Swells wide in the middle (maxR) and tapers to crisp pointed tips (minR), raised 1.5–2 cm proud.
+ */
+export function taperedScroll(points, {maxR = 0.036, minR = 0.007, steps = 20, radial = 6} = {}) {
+  const curve = new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p)))
+  const spine = curve.getPoints(steps)
+  const rings = []
+
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps
+    const p = spine[i]
+    const prev = spine[Math.max(0, i - 1)]
+    const next = spine[Math.min(steps, i + 1)]
+    const Tvec = next.clone().sub(prev).normalize()
+    // Build stable frame using +Z forward as reference
+    const Z = new T.Vector3(0, 0, 1)
+    const Side = new T.Vector3().crossVectors(Z, Tvec)
+    if (Side.lengthSq() < 1e-5) Side.set(1, 0, 0)
+    else Side.normalize()
+    const Out = new T.Vector3().crossVectors(Tvec, Side).normalize()
+
+    // Brushstroke swell: thick in belly, tapering gracefully to fine tips
+    const swell = Math.sin(t * PI)
+    const rW = minR + (maxR - minR) * Math.pow(Math.max(0, swell), 0.75)
+    const rZ = Math.max(0.012, rW * 0.58) // raised 1.5–2 cm proud of cheek
+
+    const ringPts = []
+    for (let j = 0; j < radial; j++) {
+      const a = (j / radial) * TAU
+      const ca = Math.cos(a), sa = Math.sin(a)
+      ringPts.push([
+        p.x + Side.x * ca * rW + Out.x * sa * rZ,
+        p.y + Side.y * ca * rW + Out.y * sa * rZ,
+        p.z + Side.z * ca * rW + Out.z * sa * rZ,
+      ])
+    }
+    rings.push(ringPts)
+  }
+
+  const pos = []
+  const uv = []
+  const pushTri = (a, b, c) => {
+    pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2])
+    uv.push(0, 0, 1, 0, 1, 1)
+  }
+  for (let i = 0; i < steps; i++) {
+    for (let j = 0; j < radial; j++) {
+      const jn = (j + 1) % radial
+      pushTri(rings[i][j], rings[i][jn], rings[i + 1][jn])
+      pushTri(rings[i][j], rings[i + 1][jn], rings[i + 1][j])
+    }
+  }
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
+  g.computeVertexNormals()
+  return g
+}
+
+/**
  * Build a pointed, gracefully curved jester-cap horn (NOT a cat ear!).
  * Sweeps upward from base, arches outward, and curls slightly down to a sharp tip where a gold ball hangs.
  * Returns {geo, tip} in local mask space.
@@ -139,7 +237,6 @@ export function jesterHorn(side = -1, {segs = 12, radial = 7} = {}) {
   const radii = []
   for (let i = 0; i <= segs; i++) {
     const t = i / segs
-    // Start on upper temple, sweep high to y ≈ +1.35 (world ~6.6), then curl outward & slightly down at tip
     const x = side * (0.42 + 0.92 * Math.pow(t, 1.15) + 0.14 * Math.sin(t * PI))
     const y = 0.68 + 0.86 * Math.sin(t * PI * 0.72) - 0.24 * Math.pow(t, 3.2)
     const z = 0.12 - 0.16 * t + 0.10 * Math.sin(t * PI)
@@ -147,7 +244,6 @@ export function jesterHorn(side = -1, {segs = 12, radial = 7} = {}) {
     radii.push(0.29 * Math.pow(Math.max(0.015, 1 - t), 1.05))
   }
 
-  // Build lofted faceted horn tube with custom varying radius
   const rings = []
   for (let i = 0; i <= segs; i++) {
     const p = spine[i]
@@ -156,10 +252,7 @@ export function jesterHorn(side = -1, {segs = 12, radial = 7} = {}) {
     const tx = next[0] - prev[0], ty = next[1] - prev[1], tz = next[2] - prev[2]
     const tl = Math.hypot(tx, ty, tz) || 1
     const Tvec = [tx / tl, ty / tl, tz / tl]
-    // Pick stable binormal along Z
-    let bx = Tvec[1] * 1 - Tvec[2] * 0
-    let by = Tvec[2] * 0 - Tvec[0] * 1
-    let bz = Tvec[0] * 0 - Tvec[1] * 0
+    let bx = Tvec[1], by = -Tvec[0], bz = 0
     const bl = Math.hypot(bx, by, bz) || 1
     const B = [bx / bl, by / bl, bz / bl]
     const N = [
@@ -190,9 +283,8 @@ export function jesterHorn(side = -1, {segs = 12, radial = 7} = {}) {
   for (let i = 0; i < segs; i++) {
     for (let j = 0; j < radial; j++) {
       const jn = (j + 1) % radial
-      const a = rings[i][j], b = rings[i][jn], c = rings[i + 1][jn], d = rings[i + 1][j]
-      pushTri(a, b, c)
-      pushTri(a, c, d)
+      pushTri(rings[i][j], rings[i][jn], rings[i + 1][jn])
+      pushTri(rings[i][j], rings[i + 1][jn], rings[i + 1][j])
     }
   }
   const g = new T.BufferGeometry()
@@ -203,55 +295,58 @@ export function jesterHorn(side = -1, {segs = 12, radial = 7} = {}) {
 }
 
 /**
- * Add one carved violet hand gripping the golden ring at `at` (side = -1 left hand, +1 right hand).
- * Four long sturdy articulated fingers with 3 distinct joints each wrapping over and around the ring.
+ * Add one full, sculptural carved violet hand gripping the golden ring at `at` (side = -1 left, +1 right).
+ * Broad back of hand + four 40%-thicker tapering fingers with prominent knuckles and fingertips pressing onto the ring.
  */
 export function addGrippingHand(s, {at, side = -1, look}) {
   const [hx, hy, hz] = at
-  // Broad sculpted back-of-hand / palm arching over the top of the ring
-  const palm = ball(0.28, 2)
-  palm.scale(1.32, 0.65, 0.96)
-  s.add('enamel', palm, {at: [hx, hy + 0.12, hz - 0.04], turn: [0.32, side * -0.22, side * -0.22], smooth: 80, ...look})
+  // Broader sculpted back-of-hand / palm arching over the top of the ring
+  const palm = ball(0.36, 2)
+  palm.scale(1.42, 0.72, 1.05)
+  s.add('enamel', palm, {at: [hx, hy + 0.14, hz - 0.04], turn: [0.30, side * -0.20, side * -0.22], smooth: 80, ...look})
 
-  // Wrist emerging from behind the ring/mask
+  // Sturdy wrist emerging from behind the ring/mask
   s.add(
     'enamel',
     tube(
       [
-        [hx - side * 0.24, hy + 0.22, hz - 0.44],
-        [hx - side * 0.12, hy + 0.17, hz - 0.22],
-        [hx, hy + 0.12, hz - 0.04],
+        [hx - side * 0.26, hy + 0.24, hz - 0.46],
+        [hx - side * 0.13, hy + 0.19, hz - 0.22],
+        [hx, hy + 0.14, hz - 0.04],
       ],
-      0.16,
+      0.21,
       {n: 8, steps: 6},
     ),
     {smooth: 80, ...look},
   )
 
-  // Four sturdy articulated fingers (3 joints each!) curling forward & down over the 3-tube ring
+  // Four 40%-thicker tapering fingers (3 joints each) with prominent knuckles and fingertips pressing onto the ring
   const fingerSpecs = [
-    {ox: -0.27, len: 0.76, spread: -0.28, r: 0.068},
-    {ox: -0.09, len: 0.88, spread: -0.09, r: 0.074},
-    {ox: 0.10, len: 0.84, spread: 0.09, r: 0.072},
-    {ox: 0.27, len: 0.72, spread: 0.26, r: 0.064},
+    {ox: -0.32, len: 0.80, spread: -0.30, r: 0.095},
+    {ox: -0.11, len: 0.92, spread: -0.10, r: 0.104},
+    {ox: 0.11, len: 0.88, spread: 0.10, r: 0.100},
+    {ox: 0.31, len: 0.75, spread: 0.28, r: 0.090},
   ]
 
   for (const f of fingerSpecs) {
     const sx = side * f.ox
     const ang = side * f.spread
     const L = f.len
-    const j0 = [hx + sx, hy + 0.10, hz - 0.01]
-    const j1 = [j0[0] + Math.sin(ang) * L * 0.34, j0[1] - L * 0.11, j0[2] + 0.25]
-    const j2 = [j1[0] + Math.sin(ang) * L * 0.30, j1[1] - L * 0.35, j1[2] + 0.09]
-    const j3 = [j2[0] + Math.sin(ang) * L * 0.18, j2[1] - L * 0.32, j2[2] - 0.12]
+    const j0 = [hx + sx, hy + 0.11, hz + 0.01]
+    const j1 = [j0[0] + Math.sin(ang) * L * 0.34, j0[1] - L * 0.10, j0[2] + 0.25]
+    const j2 = [j1[0] + Math.sin(ang) * L * 0.28, j1[1] - L * 0.36, j1[2] + 0.07]
+    const j3 = [j2[0] + Math.sin(ang) * L * 0.14, j2[1] - L * 0.30, j2[2] - 0.11]
 
-    s.add('enamel', tube([j0, j1], f.r, {n: 7, steps: 3}), {smooth: 80, ...look})
-    s.add('enamel', tube([j1, j2], f.r * 0.88, {n: 7, steps: 3}), {smooth: 80, ...look})
-    s.add('enamel', tube([j2, j3], f.r * 0.74, {n: 7, steps: 3}), {smooth: 80, ...look})
-    s.add('enamel', ball(f.r * 1.18, 1), {at: j0, smooth: 80, ...look})
-    s.add('enamel', ball(f.r * 1.06, 1), {at: j1, smooth: 80, ...look})
-    s.add('enamel', ball(f.r * 0.94, 1), {at: j2, smooth: 80, ...look})
-    s.add('enamel', ball(f.r * 0.74, 1), {at: j3, smooth: 80, ...look})
+    // Tapering phalanx segments + clear bulbous knuckles + flattened fingertip pad pressing onto ring
+    s.add('enamel', tube([j0, j1], f.r, {n: 8, steps: 3}), {smooth: 80, ...look})
+    s.add('enamel', tube([j1, j2], f.r * 0.84, {n: 8, steps: 3}), {smooth: 80, ...look})
+    s.add('enamel', tube([j2, j3], f.r * 0.68, {n: 8, steps: 3}), {smooth: 80, ...look})
+    s.add('enamel', ball(f.r * 1.22, 1), {at: j0, smooth: 80, ...look})
+    s.add('enamel', ball(f.r * 1.12, 1), {at: j1, smooth: 80, ...look})
+    s.add('enamel', ball(f.r * 0.96, 1), {at: j2, smooth: 80, ...look})
+    const tipPad = ball(f.r * 0.72, 1)
+    tipPad.scale(1.05, 1.15, 0.75)
+    s.add('enamel', tipPad, {at: j3, smooth: 80, ...look})
   }
 }
 
