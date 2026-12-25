@@ -1,6 +1,6 @@
 // The colors every piece of the theatre shares, so that all gold is one gold. Use: s.add('brass', shape, {at: […], ...GOLD}). Only the lead changes this.
-export const GOLD = {a: '#e9ae4c', b: '#4a2810', c: '#7d6a3a', wear: 0.35} // brass
-export const DARK_GOLD = {a: '#a8742c', b: '#2e180a', c: '#5a4a2a', wear: 0.4} // brass, pipes and backs
+export const GOLD = {a: '#f0a04c', b: '#4a2410', c: '#80583a', wear: 0.35} // brass
+export const DARK_GOLD = {a: '#ac6a30', b: '#2e160a', c: '#5a402a', wear: 0.4} // brass, pipes and backs
 export const IRON = {a: '#4a4044', b: '#1c1518', c: '#6a3a20', wear: 0.4} // steel
 export const VELVET = {a: '#8c1230', b: '#23040d', c: '#ff6a62', k: [1]} // velvet, curtains and seats
 export const GUM = {a: '#8a1222', b: '#4a0812', c: '#c8303c', wear: 0.2} // enamel, wet and dark red

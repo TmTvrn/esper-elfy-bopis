@@ -3,7 +3,7 @@
 import * as T from 'three'
 import {clearAway} from '../core/clear-away.mjs'
 import {every} from '../core/clock.mjs'
-import {keyRoom, wireLight} from '../render/light.mjs'
+import {keyRoom, light as park, wireLight} from '../render/light.mjs'
 import * as lagoon from '../lands/tide-court/lagoon/index.mjs'
 
 const ROOMS = [lagoon]
@@ -39,7 +39,9 @@ export async function setFinishedRooms(world, renderer) {
       // over the last meter the look changes little by little
       const b = here.inside,
         k = Math.min(1, inside.x - b[0], inside.z - b[2], b[3] - inside.x, b[5] - inside.z),
-        was = []
+        toned = park.uPkToned.value,
+        was = [() => (park.uPkToned.value = toned)]
+      park.uPkToned.value = toned + (1 - toned) * k // after dark the park grows lighter, a finished room stays as deep as by day
       for (const [name, want] of Object.entries(here.room.LENS)) {
         const u = lens.look[name]
         if (u.value.toArray) {
