@@ -147,7 +147,7 @@ function star(s) {
 
 /** Plump ruby cloth bolster rolled into one breaking-wave curl (replaces crab): flat left lip, 5 cm eye + cream button, cream piping. */
 function redFellow(s) {
-  const M = frame([-1.73, 0.5, -3.17], 22)
+  const M = frame([-1.73, 0.5, -3.17], 232)
   // Wave spine in local (x, y) and half-thickness along normal: flat lip on left -> thick deck pad -> rises right -> curls left
   const ctrl = [
     [-0.19, 0.022, 0.022], // flat left lip so nobody sees a snail
