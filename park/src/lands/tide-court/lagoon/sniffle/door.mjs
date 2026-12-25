@@ -33,35 +33,39 @@ const signOutline = (grow = 0) => {
   return [...top, ...end(1), ...bottom, ...end(-1)]
 }
 
-/** Carved stone wave-curl bracket (3/4 turn, 0.20 m deep from z -0.25 to -0.05, 0.20 wide at root to 0.06 at tip, clean open air inside). */
+const JOINT = {a: '#8c5028', b: '#4e2814', c: '#b4703c', rough: 0.72, wear: 0.25}
+
+/** Carved stone shoulder curl matching refs/door/wave-scroll.webp: grows up out of the post (0.22 m thick at root),
+ *  bends outward only half as far, curls inward and down at the tip, with flat cut faces and a carved front groove. */
 function waveCurl(side) {
   const left = [
-    [-0.75, 2.3],
-    [-1.0, 2.33],
-    [-1.25, 2.42],
-    [-1.36, 2.58],
-    [-1.28, 2.74],
-    [-1.12, 2.74],
-    [-1.08, 2.62],
+    [-0.84, 2.08], // grows out of wall post below
+    [-0.96, 2.26],
+    [-1.12, 2.48], // bends outward (compact, half as far from sign)
+    [-1.15, 2.66],
+    [-1.06, 2.75], // arches over top
+    [-0.94, 2.70],
+    [-0.95, 2.57], // tip curls inward and down
   ]
-  const scale = side < 0 ? 1 : 0.85,
-    pts = side < 0 ? left : left.map(([x, y]) => [0.75 + (-x - 0.75) * scale, 2.3 + (y - 2.3) * scale]),
-    curve = new T.CatmullRomCurve3(pts.map(([x, y]) => new T.Vector3(x, y, -0.15))),
-    N = 24,
-    hz = 0.1, // z -0.25 to -0.05 (0.20 m deep)
-    bev = 0.018
+  const scale = side < 0 ? 1 : 0.82,
+    pts = side < 0 ? left : left.map(([x, y]) => [0.84 + (-x - 0.84) * scale, 2.08 + (y - 2.08) * scale]),
+    curve = new T.CatmullRomCurve3(pts.map(([x, y]) => new T.Vector3(x, y, -0.13))),
+    N = 26,
+    hz = 0.095,
+    bev = 0.015
   const samples = Array.from({length: N + 1}, (_, i) => {
     const t = i / N,
       pt = curve.getPoint(t),
       tan = curve.getTangent(t).normalize(),
-      // outward normal in XY plane
       nrm = new T.Vector3(-tan.y * side, tan.x * side, 0).normalize(),
-      hw = (0.1 * (1 - t) + 0.03 * t) * scale
+      hw = (0.11 * (1 - t) + 0.03 * t) * scale // 0.22 m thick at root -> 0.06 m at tip
     return {pt, nrm, hw}
   })
-  // 8-corner chamfered rectangular profile around each spine sample: [normalFrac, zOff]
+  // 10-corner chamfered cross-section with a carved groove along the front (+z) face
   const ring = ({pt, nrm, hw}) => {
-    const b = Math.min(bev, hw * 0.45),
+    const b = Math.min(bev, hw * 0.4),
+      g = hw * 0.34, // groove half-width
+      gd = 0.024, // carved groove depth
       at = (dn, dz) => [pt.x + nrm.x * dn, pt.y + nrm.y * dn, pt.z + dz]
     return [
       at(-hw + b, -hz),
@@ -69,27 +73,30 @@ function waveCurl(side) {
       at(hw, -hz + b),
       at(hw, hz - b),
       at(hw - b, hz),
+      at(g, hz),
+      at(0, hz - gd), // carved front groove
+      at(-g, hz),
       at(-hw + b, hz),
       at(-hw, hz - b),
       at(-hw, -hz + b),
     ]
   }
   const rings = samples.map(ring),
+    M = rings[0].length,
     pos = []
   for (let i = 0; i < N; i++) {
-    for (let j = 0; j < 8; j++) {
-      const nj = (j + 1) % 8,
+    for (let j = 0; j < M; j++) {
+      const nj = (j + 1) % M,
         [a, b, c, d] = [rings[i][j], rings[i + 1][j], rings[i + 1][nj], rings[i][nj]]
       if (side > 0) pos.push(...a, ...c, ...b, ...a, ...d, ...c)
       else pos.push(...a, ...b, ...c, ...a, ...c, ...d)
     }
   }
-  // cap root and curled tip
   for (const end of [0, N]) {
     const c = samples[end].pt.toArray(),
       flip = (end === 0) !== (side < 0)
-    for (let j = 0; j < 8; j++) {
-      const nj = (j + 1) % 8,
+    for (let j = 0; j < M; j++) {
+      const nj = (j + 1) % M,
         [p0, p1] = [rings[end][j], rings[end][nj]]
       if (flip) pos.push(...c, ...p0, ...p1)
       else pos.push(...c, ...p1, ...p0)
@@ -100,18 +107,72 @@ function waveCurl(side) {
   return geo
 }
 
+/** One broad carved stone sunrise-ripple arch band (9 cm thick band, chamfered cut edge, flat cut ends). */
+function sunriseArc(rx, ry, bandW, depth, zMid) {
+  const N = 18,
+    a0 = 0.07 * PI,
+    a1 = 0.93 * PI,
+    hw = bandW * 0.5,
+    hz = depth * 0.5,
+    bev = 0.014
+  const rings = []
+  for (let i = 0; i <= N; i++) {
+    const a = a0 + (i / N) * (a1 - a0),
+      [ca, sa] = [Math.cos(a), Math.sin(a)],
+      px = -rx * ca,
+      py = ry * sa,
+      // outward normal of ellipse (px, py)
+      nx = -ca / rx,
+      ny = sa / ry,
+      nl = Math.hypot(nx, ny) || 1,
+      [ux, uy] = [nx / nl, ny / nl],
+      at = (dn, dz) => [px + ux * dn, py + uy * dn, zMid + dz]
+    rings.push([
+      at(-hw + bev, -hz),
+      at(hw - bev, -hz),
+      at(hw, -hz + bev),
+      at(hw, hz - bev),
+      at(hw - bev, hz),
+      at(-hw + bev, hz),
+      at(-hw, hz - bev),
+      at(-hw, -hz + bev),
+    ])
+  }
+  const pos = []
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < 8; j++) {
+      const nj = (j + 1) % 8,
+        [a, b, c, d] = [rings[i][j], rings[i + 1][j], rings[i + 1][nj], rings[i][nj]]
+      pos.push(...a, ...c, ...b, ...a, ...d, ...c)
+    }
+  }
+  for (const end of [0, N]) {
+    const a = end === 0 ? a0 : a1,
+      c = [-rx * Math.cos(a), ry * Math.sin(a), zMid]
+    for (let j = 0; j < 8; j++) {
+      const nj = (j + 1) % 8,
+        [p0, p1] = [rings[end][j], rings[end][nj]]
+      if (end === 0) pos.push(...c, ...p0, ...p1)
+      else pos.push(...c, ...p1, ...p0)
+    }
+  }
+  const geo = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  geo.computeVertexNormals()
+  return geo
+}
+
 export function door(s) {
   const d = {matrix: D}
-  // ---- two heavy carved stone posts: 3 fat stacked stones each with deep joints, rounded worn corners, damp dark foot, inner ripple line
+  // ---- two heavy carved stone posts: 3 fat stacked stones with tight 1 cm joints over a solid darker-sandstone core
   for (const e of [-1, 1]) {
     const x = e * 0.735
-    // recessed mortar core behind the deep stone joints
-    s.add('ceramic', block(0.32, 2.34, 0.28, 0.015), {...d, at: [x, 1.33, -0.17], ...DARK})
-    // three fat stacked sandstone blocks with deep 3 cm joints and rounded worn corners
+    // solid darker-sandstone core inside each post, 2 cm smaller than the stones all around (zero see-through gaps)
+    s.add('stone', block(0.35, 2.34, 0.33, 0.015), {...d, at: [x, 1.32, -0.095], ...JOINT})
+    // three fat stacked sandstone blocks with tight 1 cm joints and rounded worn corners
     const stones = [
-      [0.52, 0.73, 0.41, 0.37, 0.048, -0.095, false],
-      [1.29, 0.73, 0.39, 0.38, 0.048, -0.09, true],
-      [2.07, 0.74, 0.37, 0.36, 0.046, -0.1, false],
+      [0.54, 0.76, 0.41, 0.37, 0.036, -0.095, false],
+      [1.31, 0.76, 0.39, 0.38, 0.036, -0.09, true],
+      [2.08, 0.76, 0.37, 0.36, 0.035, -0.1, false],
     ]
     for (const [cy, h, w, dep, bev, cz, alt] of stones) {
       s.add('stone', block(w, h, dep, bev), {...d, at: [x + e * (alt ? 0.008 : 0), cy, cz], ...(alt ? RIB : WARM)})
@@ -159,20 +220,24 @@ export function door(s) {
   }
   // ---- threshold, worn low in the middle
   for (const [x, w] of [[-0.62, 0.56], [0, 0.66], [0.62, 0.56]]) s.add('stone', warp(block(w, 0.05, 0.5, 0.016), (px, py, pz) => [px, py > 0 && !x ? py - 0.014 * (1 - Math.abs(px / 0.33)) : py, pz]), {...d, at: [x, 0.02, -0.05], ...WARM})
-  // ---- carved wave-curl shoulder brackets (replaces snail scrolls: no disk, no button, no bar)
+  // ---- carved sandstone shoulder curls (growing up from the posts, curling inward and down, grooved front face)
   for (const side of [-1, 1]) s.add('stone', waveCurl(side), {...d, ...RIB})
   crest(s)
   sign(s)
   nose(s)
 }
 
-/** The shared lagoon emblem (fat drop in three ripples) crowning the doorway from y 2.58 to 3.25. */
+/** Proud carved crown standing on the upper edge of the SNIFFLE sign: 0.45 m drop in the middle + three stepped 9 cm sunrise ripple arcs up to 1.5 m wide. */
 function crest(s) {
-  doorPart(s, 'crest', [-0.04, 2.6, -0.02]).rotateZ(SIGN.tilt / 2)
-  const {drop, ripples} = emblem(),
-    size = [0.78, 0.78, 1.56] // 0.78 scale, twice as deep
-  s.add('stone', drop, {into: 'crest', size, ...RIB})
-  s.add('stone', ripples, {into: 'crest', size, ...WARM})
+  doorPart(s, 'crest', [-0.02, 2.74, 0.0]).rotateZ(SIGN.tilt / 2)
+  // Center drop (0.45 m tall) from the shared lagoon emblem, standing proud in front
+  const {drop} = emblem()
+  drop.translate(0, -0.3, 0)
+  s.add('stone', drop, {into: 'crest', at: [0, 0.04, 0.03], size: [0.82, 0.81, 1.5], ...RIB})
+  // Three broad 9 cm sunrise ripple arcs fanning up and outward behind the drop, each step lower and further back, outer 1.5 m wide
+  s.add('stone', sunriseArc(0.36, 0.54, 0.09, 0.13, -0.03), {into: 'crest', ...RIB})
+  s.add('stone', sunriseArc(0.55, 0.46, 0.09, 0.13, -0.09), {into: 'crest', ...WARM})
+  s.add('stone', sunriseArc(0.75, 0.37, 0.09, 0.13, -0.15), {into: 'crest', ...RIB})
 }
 
 function sign(s) {
