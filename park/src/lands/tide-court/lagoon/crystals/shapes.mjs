@@ -13,34 +13,38 @@ export function aim(g, from, dir) {
 }
 
 /**
- * A six-sided prism grown from `root` out through `mid`. `len` is the length that shows around mid, `r` the radius there.
- * Every long edge has a narrow cut, two shoulders are chipped, the tip is a chisel.
+ * A thick six-sided gem column grown from `root` out through `mid`. `len` is the length that shows around mid, `r` the radius there.
+ * Every long edge has a 2.5 cm wide flat bevel cut; the tip is a slanted pyramid of 3 to 5 clean flat faces (never a thin paper splinter).
  */
 export function shard(root, mid, len, r, seed, sides = 6) {
   const rnd = chance(seed * 977 + 31),
     dir = V(mid).sub(V(root)),
     reach = dir.length(),
     total = reach + len / 2,
-    tip = Math.min(r * 1.15, total * 0.4),
+    tip = Math.min(r * 1.05, total * 0.36),
     pts = [],
     turn = rnd() * TAU,
-    k = Array.from({length: sides}, () => 0.84 + 0.3 * rnd()),
-    ringAt = (y, scale, chip) => {
+    slantAng = rnd() * TAU,
+    // regular-ish hexagonal column (solid & weighty)
+    k = Array.from({length: sides}, () => 0.92 + 0.16 * rnd()),
+    bevel = Math.min(0.013, r * 0.14), // ~2.5 cm wide cut along every long edge
+    ringAt = (y, scale, slant = 0) => {
       for (let i = 0; i < sides; i++) {
         const R = r * scale * k[i],
-          cut = chip.includes(i) ? 0.82 : 1
-        for (const d of [-0.009 / R, 0.009 / R]) { // a cut 1.8 cm wide along every long edge
+          da = bevel / Math.max(0.04, R),
+          sy = slant * tip * 0.24 * Math.cos((i / sides) * TAU - slantAng)
+        for (const d of [-da, da]) {
           const a = turn + (i / sides) * TAU + d
-          pts.push([R * cut * Math.cos(a), y - (1 - cut) * tip * 1.6, R * cut * Math.sin(a)])
+          pts.push([R * Math.cos(a), y + sy, R * Math.sin(a)])
         }
       }
-    },
-    c1 = Math.floor(rnd() * sides)
-  ringAt(0, 0.62, [])
-  ringAt(Math.max(total * 0.3, reach - len * 0.2), 1, [])
-  ringAt(total - tip, 0.9, [c1, (c1 + 3) % sides])
-  const lean = (rnd() - 0.5) * r * 0.5
-  for (const s of [-1, 1]) pts.push([lean + s * r * 0.28 * Math.cos(turn), total - (s > 0 ? tip * 0.12 : 0), lean + s * r * 0.28 * Math.sin(turn)])
+    }
+  ringAt(0, 0.84, 0)
+  ringAt(Math.max(total * 0.28, reach - len * 0.22), 1.0, 0)
+  ringAt(total - tip, 0.95, 1)
+  // slanted apex offset toward the high side of the bevel so 3–5 broad faces form the tip
+  const lean = r * (0.14 + 0.18 * rnd())
+  pts.push([lean * Math.cos(turn + slantAng), total, lean * Math.sin(turn + slantAng)])
   return aim(hull(pts), root, dir.toArray())
 }
 
@@ -81,16 +85,29 @@ export function star(R, deep, rim = deep * 0.4) {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
 }
 
-/** A thick leaf folded along the middle, with a pointed tip. Grows along +y from 0, face to +z. */
-export function frond(long, wide, thick = 0.012, fold = 0.35, bend = 0.25) {
-  const rows = [[0, 0.2], [0.1, 0.8], [0.28, 1], [0.52, 0.8], [0.78, 0.36], [1.04, 0]],
+/** A heart-shaped leaf with rounded shoulders, a V-fold along the midrib, and a pointed tip bent gently to one side.
+ *  Grows along +y from stem notch 0, face to +z. */
+export function frond(long, wide, thick = 0.008, fold = 0.42, bend = 0.22, skew = 0.22) {
+  // [midribY, edgeY, halfWidthFrac] — heart lobes bulge back behind y=0 at the rounded shoulder, then taper to a pointed tip
+  const rows = [
+      [0.0, -0.09, 0.34],
+      [0.08, 0.05, 0.86],
+      [0.24, 0.22, 1.0],
+      [0.48, 0.46, 0.82],
+      [0.74, 0.73, 0.42],
+      [1.0, 1.0, 0.0],
+    ],
     pos = [],
     uv = [],
     at = (i, s, side) => {
-      const [t, w] = rows[i],
-        y = t,
-        x = (s * w * wide) / 2
-      return [[x, long * y, Math.abs(x) * fold + long * bend * y * y + (s ? 0 : (side * thick * Math.min(1, w * 1.6)) / 2)], [s, y]]
+      const [ym, ye, w] = rows[i],
+        y = s ? ye : ym,
+        t = Math.max(0, y),
+        // pointed tip bends gently to one side
+        skewX = skew * wide * t * t,
+        x = (s * w * wide) / 2 + skewX,
+        z = (s ? (w * wide * 0.5) * fold : (side * thick * Math.min(1, w * 1.4 + 0.25)) / 2) + long * bend * t * t
+      return [[x, long * y, z], [s, t]]
     }
   for (let i = 0; i < rows.length - 1; i++)
     for (const s of [-1, 1])
@@ -104,7 +121,7 @@ export function frond(long, wide, thick = 0.012, fold = 0.35, bend = 0.25) {
 /** A faceted drop hanging from 0 downward: short crown, long point. */
 export const drop = (r, long, n = 6) => turned([[0, -long], [r * 0.55, -long * 0.72], [r, -long * 0.34], [r * 0.78, -long * 0.12], [r * 0.3, 0], [0, 0]], n)
 
-/** The triangles of a shape in three heaps: 0 faces turned from the light, 1 faces turned to it, 2 the narrow cuts. */
+/** The triangles of a shape in three heaps: 0 faces turned from the light, 1 faces turned to it, 2 the narrow edge cuts. */
 export function split(g, light = V(-0.55, -0.45, 0.7).normalize()) {
   const P = g.attributes.position.array,
     out = [[], [], []],
@@ -118,7 +135,7 @@ export function split(g, light = V(-0.55, -0.45, 0.7).normalize()) {
     const n = b.clone().sub(a).cross(c.clone().sub(a)),
       longest = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)),
       thin = n.length() / (longest || 1)
-    out[thin < 0.027 ? 2 : n.normalize().dot(light) > 0.45 ? 1 : 0].push(...P.slice(i, i + 9))
+    out[thin < 0.032 ? 2 : n.normalize().dot(light) > 0.42 ? 1 : 0].push(...P.slice(i, i + 9))
   }
   return out.map((list, i) => [i, list]).filter(([, list]) => list.length).map(([i, list]) => [i, new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(list, 3))])
 }
