@@ -8,7 +8,7 @@ import {GOLD, DARK_GOLD, VELVET, VIOLET} from '../looks.mjs'
 
 const CRYSTAL_HEAD = {a: '#5a6cd0', b: '#1a1650', c: '#a9c4ff', k: [0.8, 1, 1], rough: 0.08, wear: 0}
 const CRYSTAL_EDGE = {a: '#c4d6ff', b: '#7f9cf0', c: '#e6eeff', k: [0.8, 1, 1], rough: 0.2, wear: 0}
-const PLUM_SPIKE = {a: '#6b2254', b: '#2a0c22', c: '#a04a84', wear: 0.2}
+const PLUM_SPIKE = {a: '#a8487e', b: '#571b48', c: '#d88ab4', wear: 0.15}
 const COAT_VIOLET = {a: '#625d94', b: '#302c50', c: '#a09cc8', k: [240, 0.2], wear: 0.22}
 const HAND_GLOW = {a: '#ffba44', c: '#fff0b8', k: [1.15]}
 const GOLD_CORD = {a: '#e2a846', b: '#6b4214', c: '#f6d27a'}
@@ -259,13 +259,13 @@ export function addCrystalGuest(s, {shouldersAt, tipY = 2.02, turnY = 0, scale =
   // 4. Thin pointed plum crystal spikes fanning out at each side of the lower head
   for (const side of [-1, 1]) {
     for (const [angZ, len] of [
-      [0.14, 0.18],
-      [-0.12, 0.22],
-      [-0.40, 0.16],
+      [0.55, 0.17],
+      [0.05, 0.2],
+      [-0.45, 0.15],
     ]) {
       const sp = flatFacets(turned([[0, 0], [0.022 * scale, 0], [0.013 * scale, len * 0.5 * scale], [0, len * scale]], 5))
       s.add('enamel', sp, {
-        at: W(side * 0.24, 0.30, 0.0),
+        at: W(side * 0.2, 0.36, 0.04),
         turn: [0, turnY, side * (-PI / 2 + angZ)],
         smooth: 0,
         ...PLUM_SPIKE,
