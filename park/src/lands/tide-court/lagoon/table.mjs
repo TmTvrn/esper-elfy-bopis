@@ -113,11 +113,11 @@ function carving(s) {
     [[[318, 392], [372, 377], [420, 388], [470, 396]], t => 0.004 + 0.012 * Math.sin(PI * t)],
   ]
   for (const [pts, w] of lines) put(s, 'pale', slab(ribbon(pts.map(m), w, 56), 0.024, 0.006), {at: [0, 0, FACE - 0.002]})
-  // shared lagoon emblem: a fat glazed turquoise drop landing in three cream ripples, 0.30 wide, sitting clear above the wave bands
+  // shared lagoon emblem: a fat glazed turquoise drop landing in three cream ripples, 0.45 wide, centered between the carved waves
   const {drop, ripples} = emblem(),
-    emblemAt = [0.287, 0.404, FACE]
-  put(s, 'cream', ripples, {at: emblemAt, size: 0.3})
-  put(s, 'glaze', drop, {at: emblemAt, size: 0.3})
+    emblemAt = [0.287, 0.388, FACE]
+  put(s, 'cream', ripples, {at: emblemAt, size: 0.45})
+  put(s, 'glaze', drop, {at: emblemAt, size: 0.45})
 }
 
 /** Lightweight surface ripple ring (20 x 4) to keep total triangles well under budget. */
