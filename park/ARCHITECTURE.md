@@ -38,7 +38,8 @@ A file under `src/` imports only from its own folder and from rows above it, and
 4. The page loads both. `src/assembly/build-steps.mjs` lists every building step in order. The finished rooms draw first, at their modelled places. Then each land draws its new work, straight in the present plan. The streets come last, with every prop of the plan.
 5. `src/core/relocation.mjs` carries the finished rooms from the modelled place to the present one.
 6. `ctx.finish()` gathers the boxes and packs into a few large batches. Light, power and motion are wired to what then stands there.
-7. Each frame runs the clock, asks the culling what can be seen, and draws through the lens.
+7. `src/assembly/finished-rooms.mjs` takes the old things out of a room that was rebuilt after its picture and sets the new one in, while the page still loads. The first is the Little Lagoon. Products, guests and names stay as they were.
+8. Each frame runs the clock, asks the culling what can be seen, and draws through the lens.
 
 `data/modelled-rooms.json` is the drawing as it was first modelled. Nothing writes it any more, and nothing should.
 

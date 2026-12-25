@@ -313,7 +313,7 @@ function ceiling(s) {
   }
   for (const [xs, salt] of [[[-5.6, -4.6, -3.7, -2.8, -1.9, -1.2], 101], [[1.8, 2.5, 3.2, 4.2, 5.2, 6.1, 7.0], 202]]) {
     fill(xs, [-1.9, -2.9, -4.15], [3.95, 3.66, 3.3], violet, salt)
-    fill(xs, [-5.15, -6.4, -7.7], [2.96, 3.12, 3.32], slate, salt + 1)
+    fill(xs, [-5.15, -6.4, -7.7], [3.04, 3.38, 3.72], slate, salt + 1) // stays above the tiles at the back
   }
   // the left side in front, down to the floor
   const wall = (x, inward, zs, ys, salt, paint) => {
