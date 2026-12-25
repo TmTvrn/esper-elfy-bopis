@@ -22,7 +22,7 @@ const BOARD = {b: '#7d6652', k: [0], along: 'y', wear: 0.3},
   ROPE = {a: '#b88248', b: '#5a3218', c: '#d8ae70', smooth: 70},
   CREAM = {a: '#d8c29e', b: '#7d6044', c: '#efe2c8', rough: 0.48, wear: 0.55, smooth: 50},
   RED = {a: '#c8382c', b: '#78241c', c: '#d87860', rough: 0.52, wear: 0.55},
-  GROWTH = {a: '#f26a74', b: '#a8323c', c: '#ffd0c8', k: [0], wear: 0.1, smooth: 35},
+  GROWTH = {a: '#ff7a8a', b: '#c43e52', c: '#ffe0e4', k: [0], wear: 0.05, smooth: 35},
   BUD = {a: '#b48cd8', b: '#5a3a8c', c: '#f0d8ff', k: [0.8]}
 
 export function post(s) {
@@ -136,10 +136,10 @@ function portholeFx(cy, cz, high, wide) {
     p = [],
     uv = [],
     kind = []
-  // 1. Back water oval (kind = 0) at x = FACE - 0.010
-  const bh = high - 0.085,
-    bw = wide - 0.085,
-    bx = FACE - 0.01,
+  // 1. Back water oval (kind = 0) cut back 3 mm inside brass inner rim and 4 mm off back wall to avoid z-fighting
+  const bh = high - 0.098,
+    bw = wide - 0.098,
+    bx = FACE - 0.015,
     center = [bx, cy, cz]
   for (let i = 0; i < n; i++) {
     const [a0, a1] = [(i / n) * TAU, ((i + 1) / n) * TAU],
@@ -150,10 +150,10 @@ function portholeFx(cy, cz, high, wide) {
     uv.push(0, 0, Math.cos(a0), Math.sin(a0), Math.cos(a1), Math.sin(a1))
     kind.push(0, 0, 0)
   }
-  // 2. Curved glass reflection overlay (kind = 1) just outside the domed pane
-  const gh = high - 0.092,
-    gw = wide - 0.092
-  const domeX = r => FACE - (0.072 + 0.022 * (1 - r * r))
+  // 2. Curved glass reflection overlay (kind = 1), inset 6 mm inside brass rim and 4 mm proud of glass dome
+  const gh = high - 0.102,
+    gw = wide - 0.102
+  const domeX = r => FACE - (0.078 + 0.019 * (1 - r * r))
   const rSteps = [0, 0.55, 0.85, 1.0]
   for (let ri = 0; ri < 3; ri++) {
     const [r0, r1] = [rSteps[ri], rSteps[ri + 1]],
@@ -232,8 +232,8 @@ function portholeFx(cy, cz, high, wide) {
 
 function porthole(s) {
   const {y, z, high, wide} = EYE
-  // flange, drum, then the second step that holds the glass
-  s.add('brass', oval(y, z, high, wide, [[0, 0], [0, 0.04], [0.012, 0.056], [0.05, 0.058], [0.058, 0.05], [0.058, 0.076], [0.066, 0.094], [0.08, 0.096], [0.09, 0.084], [0.094, 0.056], [0.094, 0.01]]), BRASS)
+  // flange, drum, then the second step that holds the glass (starts 4 mm off boards so outer ring never z-fights planks)
+  s.add('brass', oval(y, z, high, wide, [[0, 0.005], [0, 0.04], [0.012, 0.056], [0.05, 0.058], [0.058, 0.05], [0.058, 0.076], [0.066, 0.094], [0.08, 0.096], [0.09, 0.084], [0.094, 0.056], [0.094, 0.01]]), BRASS)
   for (let i = 0; i < 12; i++) {
     const a = ((i + 0.5) / 12) * TAU
     s.add('brass', turned([[0.015, 0], [0.015, 0.006], [0.01, 0.013], [0, 0.016]], 6), {at: [FACE - 0.056, y + (high - 0.03) * Math.sin(a), z + (wide - 0.03) * Math.cos(a)], turn: [0, 0, TAU / 4], ...BRASS})
@@ -261,34 +261,22 @@ function porthole(s) {
   ])
     s.add('ceramic', ball(r, 0), {at: [FACE + dx, low + dy, z + dz], size: [0.9, 0.55, 1.2], ...(dark ? SEAL : CURB)})
 
-  // Two tufts of tide fern (4 and 3 flat twisted ribbons, 1.6 cm wide, 0.3 cm thick, 9–17 cm high, 180° twist, 0.9 cm glass tip bead)
-  const tufts = [
-    // Far/left tuft: 4 stalks
-    [
-      [FACE - 0.034, low + 0.02, z - 0.048],
-      [
-        [0.165, -0.022, -0.008, 1],
-        [0.14, 0.018, -0.01, -1],
-        [0.115, -0.036, -0.004, -1],
-        [0.095, 0.032, 0.004, 1],
-      ],
-    ],
-    // Near/right tuft: 3 stalks
-    [
-      [FACE - 0.042, low + 0.024, z + 0.054],
-      [
-        [0.135, 0.022, -0.006, -1],
-        [0.11, -0.024, -0.008, 1],
-        [0.09, 0.03, 0.004, 1],
-      ],
-    ],
+  // Two tufts of tide fern: 3 flat twisted ribbons per tuft, side by side with clear separation (no crossings),
+  // 1.6 cm wide, 0.3 cm thick, 9–16 cm high, 180° twist, each ending in a clearly visible 0.9 cm glass bead.
+  const ribbons = [
+    // Left/far tuft (3 side-by-side ribbons fanning gently outward)
+    [[FACE - 0.036, low + 0.024, z - 0.07], 0.11, -0.015, -0.004, 1],
+    [[FACE - 0.038, low + 0.02, z - 0.048], 0.155, -0.004, -0.008, -1],
+    [[FACE - 0.04, low + 0.02, z - 0.024], 0.105, 0.012, -0.004, 1],
+    // Right/near tuft (3 side-by-side ribbons fanning gently outward)
+    [[FACE - 0.044, low + 0.02, z + 0.032], 0.098, -0.01, -0.004, -1],
+    [[FACE - 0.042, low + 0.022, z + 0.054], 0.138, 0.004, -0.007, 1],
+    [[FACE - 0.04, low + 0.026, z + 0.075], 0.092, 0.014, -0.004, -1],
   ]
-  for (const [foot, stalks] of tufts) {
-    for (const [h, bowZ, bowX, twistDir] of stalks) {
-      const {geo, tip} = tideRibbon(foot, h, bowZ, bowX, twistDir)
-      s.add('ceramic', geo, GROWTH)
-      s.add('glass', ball(0.009, 0), {at: tip, ...GLASS})
-    }
+  for (const [foot, h, bowZ, bowX, twistDir] of ribbons) {
+    const {geo, tip} = tideRibbon(foot, h, bowZ, bowX, twistDir)
+    s.add('ceramic', geo, GROWTH)
+    s.add('glass', ball(0.009, 0), {at: tip, ...GLASS})
   }
 
   // A 10 cm Plip floating behind the glass, looking out at the guest
@@ -314,7 +302,8 @@ function porthole(s) {
     [0.175, 0.028, 0.0065, -0.05],
   ]
   for (const [dy, dz, r, dx] of bubbles) s.add('glass', ball(r, r >= 0.011 ? 1 : 0), {at: [FACE + dx, y + dy, z + dz], ...GLASS})
-  s.add('glass', oval(y, z, high - 0.088, wide - 0.088, [[0, 0.07], [0.04, 0.084], [0.085, 0.09], [0.116, 0.092]]), GLASS)
+  // domed glass pane cut back cleanly inside the brass inner seat (0.096 > 0.094) to eliminate any z-fighting
+  s.add('glass', oval(y, z, high - 0.096, wide - 0.096, [[0, 0.072], [0.04, 0.084], [0.085, 0.09], [0.106, 0.092]]), GLASS)
 }
 
 const rope = (s, points, r = 0.022, steps = 0) => s.add('rope', tube(points, r, {n: 6, steps: steps || (points.length - 1) * 4}), ROPE)
@@ -423,32 +412,72 @@ function float(s) {
 }
 
 function growths(s) {
-  // Crust of lilac mineral buds in the same ten places: 3 to 5 six-sided prisms from one foot, leaning apart 10–35°,
-  // 0.5 r wide, 1.2 to 2.2 r long, slanted cut tip, made with hull(). No holes, no lips, no orange lamps.
-  const cups = [[0.03, 0.262, -1.955, 0.036, 0.5], [0.04, 0.275, -1.885, 0.052, 0.55], [0.036, 0.265, -1.805, 0.038, 0.4], [0.03, 0.258, -1.745, 0.027, 0.3], [0.008, 0.335, -1.955, 0.032, 1.2], [0.016, 0.345, -1.897, 0.04, 0.95], [0.012, 0.32, -1.832, 0.03, 1.05], [0.006, 0.4, -1.94, 0.036, 1.3], [0.006, 0.462, -1.952, 0.022, 1.25], [0.004, 0.66, -1.95, 0.026, 1.5]]
-  cups.forEach(([out, y, z, r, lean], i) => {
-    const at = [FACE - out + 0.004, y - r * 0.5, z],
-      count = 3 + (i % 3), // 3 to 5 six-sided prisms per cluster
-      baseQuat = new T.Quaternion().setFromEuler(new T.Euler(((i % 3) - 1) * 0.25, 0, lean, 'YXZ'))
-    for (let p = 0; p < count; p++) {
-      const az = (p / count) * TAU + i * 0.9,
-        spread = ((10 + 25 * ((p + 0.4) / count)) * Math.PI) / 180,
-        len = r * (1.2 + 1.0 * ((i * 0.37 + p * 0.618) % 1)),
-        rad = r * 0.25, // 0.5 r wide
-        slant = az + 0.7,
-        pts = []
+  // Three chunky clusters of lilac mineral crystal buds matching refs/post/lilac-buds.webp:
+  // each has a small dark stone foot, one thick hero prism (5–6 cm wide, 12–16 cm tall), and 2–3 shorter prisms leaning around it.
+  const clusters = [
+    // Main corner cluster on the ledge
+    {
+      at: [FACE - 0.032, 0.238, -1.91],
+      lean: [0.08, 0, 0.34],
+      footR: 0.052,
+      prisms: [
+        [0.029, 0.155, 0, 0, 0], // hero: 5.8 cm wide, 15.5 cm tall
+        [0.021, 0.105, 0.42, 0.8, 0.022],
+        [0.019, 0.095, 0.48, 2.7, 0.02],
+        [0.017, 0.072, 0.38, 4.7, 0.018],
+      ],
+    },
+    // Second cluster beside it on the ledge
+    {
+      at: [FACE - 0.028, 0.238, -1.78],
+      lean: [-0.08, 0, 0.28],
+      footR: 0.044,
+      prisms: [
+        [0.026, 0.13, 0, 0, 0], // hero: 5.2 cm wide, 13 cm tall
+        [0.019, 0.092, 0.45, 1.4, 0.019],
+        [0.017, 0.074, 0.4, 3.8, 0.018],
+      ],
+    },
+    // Third cluster perched just above on the far corner
+    {
+      at: [FACE - 0.012, 0.345, -1.94],
+      lean: [0.1, 0, 0.85],
+      footR: 0.04,
+      prisms: [
+        [0.025, 0.122, 0, 0, 0], // hero: 5.0 cm wide, 12.2 cm tall
+        [0.018, 0.084, 0.42, 0.6, 0.016],
+        [0.016, 0.068, 0.46, 3.2, 0.015],
+      ],
+    },
+  ]
+
+  clusters.forEach(({at, lean, footR, prisms}, cIdx) => {
+    const baseQuat = new T.Quaternion().setFromEuler(new T.Euler(...lean, 'YXZ')),
+      be = new T.Euler().setFromQuaternion(baseQuat, 'YXZ')
+    // small dark faceted stone foot anchoring the crystal cluster
+    const footPts = []
+    for (let k = 0; k < 7; k++) {
+      const a = (k / 7) * TAU,
+        rk = footR * (0.85 + 0.2 * Math.sin(k * 2.3 + cIdx))
+      footPts.push([rk * Math.cos(a), -0.008, rk * Math.sin(a)], [rk * 0.72 * Math.cos(a), 0.022, rk * 0.72 * Math.sin(a)])
+    }
+    s.add('ceramic', hull(footPts), {at, turn: [be.x, be.y, be.z], ...SEAL})
+
+    for (const [rad, len, spread, az, off] of prisms) {
+      // hexagonal shaft + crisp 6-sided pyramidal crystal point
+      const pts = [],
+        shoulder = len * 0.76
       for (let k = 0; k < 6; k++) {
         const a = (k / 6) * TAU,
-          [ca, sa] = [Math.cos(a), Math.sin(a)],
-          cutH = len * (0.78 + 0.18 * Math.cos(a - slant))
-        pts.push([rad * ca, 0, rad * sa], [rad * 0.92 * ca, cutH, rad * 0.92 * sa])
+          [ca, sa] = [Math.cos(a), Math.sin(a)]
+        pts.push([rad * ca, 0, rad * sa], [rad * 0.94 * ca, shoulder, rad * 0.94 * sa])
       }
-      // slanted cut tip apex
-      pts.push([rad * 0.25 * Math.cos(slant), len * 1.04, rad * 0.25 * Math.sin(slant)])
-      const localQuat = new T.Quaternion().setFromEuler(new T.Euler(Math.sin(az) * spread, az, Math.cos(az) * spread, 'YXZ')),
+      pts.push([0, len, 0])
+      const localOff = new T.Vector3(Math.cos(az) * off, 0.008, Math.sin(az) * off).applyQuaternion(baseQuat),
+        localQuat = new T.Quaternion().setFromEuler(new T.Euler(Math.sin(az) * spread, az, Math.cos(az) * spread, 'YXZ')),
         q = baseQuat.clone().multiply(localQuat),
         e = new T.Euler().setFromQuaternion(q, 'YXZ')
-      s.add('crystal', hull(pts), {at, turn: [e.x, e.y, e.z], ...BUD})
+      s.add('crystal', hull(pts), {at: [at[0] + localOff.x, at[1] + localOff.y, at[2] + localOff.z], turn: [e.x, e.y, e.z], ...BUD})
     }
   })
 }
