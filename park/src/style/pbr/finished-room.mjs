@@ -2,7 +2,7 @@
 // Every piece has `ready` and `build()`, which gives {group, tick?}. Everything is built in the room's own frame: 0 is on the floor under
 // the camera of the room's view, x runs right, y up, -z away from you, in meters. studio/scene/README.md says how to work on one.
 import * as T from 'three'
-import {lightRoom, shadeRoom, mirrorRoom, darkMirror, halos, openRoom} from './room-light.mjs'
+import {lightRoom, shadeRoom, mirrorRoom, darkMirror, halos, beam, openRoom} from './room-light.mjs'
 import {reflect} from './materials.mjs'
 import {light as park} from '../../render/light.mjs'
 
@@ -23,6 +23,7 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
       group.add(g)
       if (tick) ticks.push(tick)
     }
+    for (const b of light.beams ?? []) group.add(beam(b))
     group.userData.tick = t => {
       mine.uTime.value = t
       for (const f of ticks) f(t)

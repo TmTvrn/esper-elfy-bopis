@@ -2,6 +2,7 @@
 export const LIGHT = {
   // the spotlight over the star
   dome: {at: [-1, 7, -9.6], radius: 0.7, color: '#ffd79a', power: 14},
+  beams: [{from: [0.25, 6.3, -10.9], to: [0.25, 1.0, -10.9], wide: [0.35, 2.3], deep: 0.3, color: '#ffb066', power: 0.3}],
   fill: {above: '#7a5648', below: '#8a5e3c', power: 2.6},
   front: {from: [-0.3, 0.35, 1], color: '#ffd2a0', power: 2},
   lamps: [
