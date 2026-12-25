@@ -1,30 +1,29 @@
-// Procedural geometry and iris shader builders for Grin Theatre's six watching eyes.
+// Procedural geometry and glowing 3-ring iris shader for Grin Theatre's six watching eyes.
 import {T, PI, TAU, tube, ball, block} from '../../../../style/pbr/kit.mjs'
 
 /**
- * Build a thick cast-brass almond-arched petal eyelid shell (5+ cm thick) wrapping a 0.36 m eyeball.
- * Opens wide in a smooth almond arch at the center (`latArch`) and pinches cleanly to the corners.
+ * Build a smooth, rounded cast-brass almond petal eyelid shell wrapping a wide bulging almond eyeball.
+ * Uses 20 longitude segments so the curve is silky smooth with no visible polygonal corners.
  */
 export function buildLidShell({
-  rInner = 0.382,
-  thickness = 0.058,
-  latArch = 0.72,
+  rx = 0.68,
+  ry = 0.43,
+  rz = 0.35,
+  thickness = 0.055,
+  latArch = 0.62,
   bandWidth = 0.72,
   lonSpan = 1.44,
-  lonSegs = 14,
+  lonSegs = 20,
   latSegs = 4,
-  xScale = 1.56,
-  yScale = 1.14,
   upper = true,
 } = {}) {
-  const rOuter = rInner + thickness
   const sgn = upper ? 1 : -1
   const pos = []
   const idx = []
 
   const stride = (latSegs + 1) * (lonSegs + 1)
   for (let side = 0; side < 2; side++) {
-    const r = side === 0 ? rOuter : rInner
+    const off = side === 0 ? thickness : 0
     for (let i = 0; i <= latSegs; i++) {
       const v = i / latSegs
       for (let j = 0; j <= lonSegs; j++) {
@@ -32,14 +31,14 @@ export function buildLidShell({
         const c = u * 2 - 1 // -1..+1
         const arch = Math.max(0, 1 - c * c)
         const lat0 = sgn * latArch * arch
-        const band = bandWidth * (0.30 + 0.70 * arch)
-        const lat = Math.max(-1.44, Math.min(1.44, lat0 + sgn * band * v))
+        const band = bandWidth * (0.28 + 0.72 * arch)
+        const lat = Math.max(-1.42, Math.min(1.42, lat0 + sgn * band * v))
         const lon = c * lonSpan
         const cl = Math.cos(lat)
         const sl = Math.sin(lat)
-        const x = Math.sin(lon) * cl * r * xScale
-        const y = sl * r * yScale
-        const z = Math.cos(lon) * cl * r
+        const x = Math.sin(lon) * cl * (rx + off)
+        const y = sl * (ry + off)
+        const z = Math.cos(lon) * cl * (rz + off)
         pos.push(x, y, z)
       }
     }
@@ -60,13 +59,11 @@ export function buildLidShell({
     }
   }
 
-  // Front lip rim (i = 0) and outer back rim (i = latSegs)
   for (let j = 0; j < lonSegs; j++) {
     pushQuad(at(0, 0, j), at(1, 0, j), at(1, 0, j + 1), at(0, 0, j + 1), flip)
     pushQuad(at(0, latSegs, j), at(0, latSegs, j + 1), at(1, latSegs, j + 1), at(1, latSegs, j), flip)
   }
 
-  // Corner edges (j = 0 and j = lonSegs)
   for (let i = 0; i < latSegs; i++) {
     pushQuad(at(0, i, 0), at(0, i + 1, 0), at(1, i + 1, 0), at(1, i, 0), flip)
     pushQuad(at(0, i, lonSegs), at(1, i, lonSegs), at(1, i + 1, lonSegs), at(0, i + 1, lonSegs), flip)
@@ -80,184 +77,156 @@ export function buildLidShell({
 }
 
 /**
- * Build the rolled cast-brass lip along the almond arch + outer brow ridge + rivets + corner curls.
+ * Build two smooth rolled brass folds on each lid (an inner thin lip + an outer thick rounded fold),
+ * plus 3–4 domed rivets, corner spiral curls, and the mending screw on the sleepy lower-right eye.
  */
 export function buildLidTrim({
-  r = 0.428,
-  latArch = 0.72,
+  rx = 0.72,
+  ry = 0.47,
+  rz = 0.39,
+  latArch = 0.62,
   bandWidth = 0.72,
-  lonSpan = 1.42,
-  xScale = 1.56,
-  yScale = 1.14,
-  lipRadius = 0.042,
+  lonSpan = 1.44,
+  innerLipRadius = 0.036,
+  outerFoldRadius = 0.068,
   rivetCount = 4,
   upper = true,
   mended = false,
 } = {}) {
   const sgn = upper ? 1 : -1
   const geoms = []
-  const darkGeoms = []
 
   const pt = (u, vFrac, rOff = 0, zOff = 0) => {
     const c = u * 2 - 1
     const arch = Math.max(0, 1 - c * c)
     const lat0 = sgn * latArch * arch
-    const band = bandWidth * (0.30 + 0.70 * arch)
-    const lat = Math.max(-1.42, Math.min(1.42, lat0 + sgn * band * vFrac))
+    const band = bandWidth * (0.28 + 0.72 * arch)
+    const lat = Math.max(-1.40, Math.min(1.40, lat0 + sgn * band * vFrac))
     const lon = c * lonSpan
     const cl = Math.cos(lat)
     const sl = Math.sin(lat)
-    const rr = r + rOff
-    return [Math.sin(lon) * cl * rr * xScale, sl * rr * yScale, Math.cos(lon) * cl * rr + zOff]
+    return [
+      Math.sin(lon) * cl * (rx + rOff),
+      sl * (ry + rOff),
+      Math.cos(lon) * cl * (rz + rOff) + zOff,
+    ]
   }
 
-  // Rolled lip along the open almond edge (vFrac = 0)
-  const lipPts = []
-  for (let i = 0; i <= 12; i++) lipPts.push(pt(i / 12, 0.02, 0.005, 0.015))
-  geoms.push(tube(lipPts, lipRadius, {n: 6, steps: 14}))
+  // 1. Inner thin rolled lip hugging the almond opening
+  const innerPts = []
+  for (let i = 0; i <= 18; i++) innerPts.push(pt(i / 18, 0.02, -0.01, 0.015))
+  geoms.push(tube(innerPts, innerLipRadius, {n: 8, steps: 20}))
 
-  // Outer decorative molding ridge along the outer edge of the lid (vFrac = 0.74)
-  const ridgePts = []
-  for (let i = 0; i <= 10; i++) ridgePts.push(pt(i / 10, 0.74, 0.016, 0.005))
-  geoms.push(tube(ridgePts, 0.026, {n: 5, steps: 10}))
+  // 2. Outer thick rounded fold framing the brow/cheek of the lid
+  const outerPts = []
+  for (let i = 0; i <= 18; i++) outerPts.push(pt(i / 18, 0.68, 0.022, 0.012))
+  geoms.push(tube(outerPts, outerFoldRadius, {n: 8, steps: 20}))
 
-  // 3 or 4 cast-brass rivets centered on the lid crescent (vFrac = 0.40)
+  // 3 or 4 cast-brass rivets nestled cleanly between the inner lip and outer fold
   for (let k = 0; k < rivetCount; k++) {
     const u = 0.16 + ((k + 0.5) / rivetCount) * 0.68
-    const p = pt(u, 0.40, 0.024, 0.010)
+    const p = pt(u, 0.34, 0.024, 0.012)
     const riv = ball(0.026, 0)
     riv.translate(p[0], p[1], p[2])
     geoms.push(riv)
   }
 
-  // Small decorative spiral curls at both left and right almond corners
+  // Small decorative spiral curls at both left and right corners
   for (const sgnX of [-1, 1]) {
-    const base = lipPts[sgnX < 0 ? 0 : lipPts.length - 1]
+    const base = innerPts[sgnX < 0 ? 0 : innerPts.length - 1]
     const curlPts = [
       [base[0], base[1], base[2]],
-      [base[0] + sgnX * 0.08, base[1] + sgn * 0.02, base[2] - 0.01],
-      [base[0] + sgnX * 0.12, base[1] + sgn * 0.08, base[2] - 0.015],
-      [base[0] + sgnX * 0.075, base[1] + sgn * 0.125, base[2] - 0.008],
-      [base[0] + sgnX * 0.032, base[1] + sgn * 0.082, base[2]],
+      [base[0] + sgnX * 0.085, base[1] + sgn * 0.025, base[2] - 0.01],
+      [base[0] + sgnX * 0.130, base[1] + sgn * 0.090, base[2] - 0.015],
+      [base[0] + sgnX * 0.080, base[1] + sgn * 0.140, base[2] - 0.008],
+      [base[0] + sgnX * 0.035, base[1] + sgn * 0.092, base[2]],
     ]
-    geoms.push(tube(curlPts, 0.023, {n: 5, steps: 8}))
+    geoms.push(tube(curlPts, 0.025, {n: 6, steps: 8}))
   }
 
-  // Sleepy lower-right eye mend: riveted brass patch plate + oversized slotted screw on upper lid
+  // Sleepy lower-right eye mend: brass patch plate + oversized slotted screw on upper lid
   if (mended) {
-    const p = pt(0.48, 0.36, 0.026, 0.018)
-    const plate = block(0.22, 0.11, 0.034, 0.008)
+    const p = pt(0.46, 0.36, 0.032, 0.022)
+    const plate = block(0.24, 0.12, 0.036, 0.008)
     plate.rotateZ(-0.14)
     plate.translate(p[0], p[1], p[2])
     geoms.push(plate)
-    const screw = ball(0.042, 0)
+    const screw = ball(0.044, 0)
     screw.scale(1, 1, 0.55)
-    screw.translate(p[0] + 0.01, p[1], p[2] + 0.026)
-    darkGeoms.push(screw)
-    const slot = block(0.068, 0.013, 0.016, 0.002)
+    screw.translate(p[0] + 0.01, p[1], p[2] + 0.028)
+    geoms.push(screw)
+    const slot = block(0.072, 0.014, 0.018, 0.002)
     slot.rotateZ(0.45)
-    slot.translate(p[0] + 0.01, p[1], p[2] + 0.042)
+    slot.translate(p[0] + 0.01, p[1], p[2] + 0.045)
     geoms.push(slot)
   }
 
-  return {geoms, darkGeoms}
+  return geoms
 }
 
 /**
- * Build the static cast-brass back housing bowl + corner hinges + dark recessed corner pockets.
+ * Build the static cast-brass back housing bowl + corner hinge sockets.
  */
-export function buildEyeHousing({r = 0.435, xScale = 1.56, yScale = 1.14} = {}) {
+export function buildEyeHousing({rx = 0.72, ry = 0.47, rz = 0.39} = {}) {
   const gold = []
   const dark = []
 
   // Back hemisphere bowl so the eye is solid from behind and 3/4 views
-  const backBowl = new T.SphereGeometry(r, 10, 6, 0, TAU, 0, PI * 0.56)
+  const backBowl = new T.SphereGeometry(1, 12, 6, 0, TAU, 0, PI * 0.55)
   backBowl.rotateX(-PI / 2)
-  backBowl.scale(xScale * 0.92, yScale, 0.85)
+  backBowl.scale(rx * 0.96, ry * 1.02, rz * 0.90)
   gold.push(backBowl)
 
-  // Corner hinge barrels & dark dirt recesses in the almond corners
+  // Corner hinge barrels on left & right ends
   for (const sgnX of [-1, 1]) {
-    const cx = sgnX * r * xScale * 0.96
-    const hinge = ball(0.072, 0)
+    const cx = sgnX * rx * 1.02
+    const hinge = ball(0.078, 0)
     hinge.scale(0.85, 0.95, 1.05)
     hinge.translate(cx, 0, 0.04)
     dark.push(hinge)
 
-    const cap = ball(0.052, 0)
-    cap.translate(cx + sgnX * 0.05, 0, 0.03)
+    const cap = ball(0.056, 0)
+    cap.translate(cx + sgnX * 0.055, 0, 0.03)
     gold.push(cap)
-
-    // Dark recessed corner shadow behind the sclera edge ("dark dirt in the corners")
-    const nook = ball(0.11, 0)
-    nook.scale(1.1, 1.15, 0.65)
-    nook.translate(sgnX * 0.50, 0, 0.08)
-    dark.push(nook)
   }
 
   return {gold, dark}
 }
 
 /**
- * Build delicate raised crimson veins hugging the outer sclera of the eye.
- * Spooky and cozy, never bloody or gory.
+ * Build a wide, softly bulging almond sclera ellipsoid (1.6x wider than tall)
+ * that fills the lids cleanly from corner to corner with zero dark gaps.
  */
-export function buildEyeVeins(R = 0.366, xStretch = 1.0, seed = 1) {
-  const rnd = n => {
-    const x = Math.sin(seed * 91.3 + n * 217.7) * 43758.5453
-    return x - Math.floor(x)
-  }
-  const geoms = []
-  const sph = (lon, lat) => [
-    Math.sin(lon) * Math.cos(lat) * R * xStretch,
-    Math.sin(lat) * R,
-    Math.cos(lon) * Math.cos(lat) * R,
-  ]
-
-  // 3 fine branching veins on each side (left & right), curving smoothly along the sclera
-  for (const sgn of [-1, 1]) {
-    for (let k = 0; k < 3; k++) {
-      const lat0 = (k - 1) * 0.24 + (rnd(k * 7 + (sgn > 0 ? 10 : 0)) - 0.5) * 0.10
-      const lonStart = sgn * 1.16
-      const lonEnd = sgn * (0.34 + rnd(k * 11 + 3) * 0.14)
-      const pts = []
-      for (let s = 0; s <= 5; s++) {
-        const t = s / 5
-        const lon = lonStart + (lonEnd - lonStart) * t
-        const lat = lat0 + Math.sin(t * PI * 1.5 + k) * 0.06
-        pts.push(sph(lon, lat))
-      }
-      geoms.push(tube(pts, 0.0044, {n: 4, steps: 6}))
-      const forkMid = pts[2]
-      const forkEnd = sph(lonEnd + sgn * 0.05, lat0 + (k % 2 ? 0.12 : -0.12))
-      geoms.push(tube([forkMid, forkEnd], 0.0032, {n: 4, steps: 3}))
-    }
-  }
-  return geoms
+export function buildScleraEllipsoid({rx = 0.65, ry = 0.40, rz = 0.32} = {}) {
+  const g = new T.SphereGeometry(1, 20, 14)
+  g.scale(rx, ry, rz)
+  return g
 }
 
 /**
- * Build a spherical front cap for the moving iris + upright slit pupil (r = 0.369 m, radius ~0.18 m).
+ * Build a clear wet glass cornea dome covering the front of the almond eyeball.
  */
-export function buildIrisCap(R = 0.369, maxAngle = 0.53) {
-  const g = new T.SphereGeometry(R, 20, 8, 0, TAU, 0, maxAngle)
+export function buildCorneaDome({rx = 0.67, ry = 0.42, rz = 0.35} = {}) {
+  const g = new T.SphereGeometry(1, 16, 10, 0, TAU, 0, PI * 0.48)
+  g.rotateX(PI / 2)
+  g.scale(rx, ry, rz)
+  return g
+}
+
+/**
+ * Build a large spherical iris cap (R = 1.05 pivoted at z = -0.72, radius ~0.275 m — 1.5x larger!)
+ * that glides smoothly over the (0.65, 0.40, 0.32) sclera ellipsoid without ever clipping.
+ */
+export function buildIrisCap(R = 1.05, maxAngle = 0.27) {
+  const g = new T.SphereGeometry(R, 24, 8, 0, TAU, 0, maxAngle)
   g.rotateX(PI / 2)
   return g
 }
 
 /**
- * Build a clear wet glass cornea dome covering the front of the eyeball.
- */
-export function buildCorneaDome(R = 0.375, xStretch = 1.04) {
-  const g = new T.SphereGeometry(R, 14, 8, 0, TAU, 0, PI * 0.48)
-  g.rotateX(PI / 2)
-  g.scale(xStretch, 1.0, 1.0)
-  return g
-}
-
-/**
- * Create a procedural 100%-code MeshPhysicalMaterial for the 3-ring iris (amber, orange, dark red)
- * in linear RGB space so it renders rich, fiery, and glowing, with an upright vertical slit pupil.
+ * Create a procedural 100%-code MeshPhysicalMaterial for the large glowing iris:
+ * bright glowing yellow around the upright vertical slit pupil, deep fiery orange outside,
+ * dark crimson limbal ring, and rich internal glow.
  */
 export function makeIrisMaterial() {
   const mat = new T.MeshPhysicalMaterial({
@@ -279,40 +248,40 @@ export function makeIrisMaterial() {
         `#include <color_fragment>
         float rIris = length(vIrisPos.xy);
         float ang = atan(vIrisPos.y, vIrisPos.x);
-        float fib = 0.5 + 0.5 * sin(ang * 32.0 + sin(ang * 7.0 + rIris * 42.0) * 1.6);
-        float fib2 = 0.5 + 0.5 * cos(ang * 19.0 - rIris * 28.0);
-        float tex = 0.74 + 0.26 * (fib * 0.65 + fib2 * 0.35);
+        float fib = 0.5 + 0.5 * sin(ang * 34.0 + sin(ang * 7.0 + rIris * 30.0) * 1.5);
+        float fib2 = 0.5 + 0.5 * cos(ang * 19.0 - rIris * 22.0);
+        float tex = 0.78 + 0.22 * (fib * 0.65 + fib2 * 0.35);
 
-        // Linear-space saturated colors: glowing golden amber -> vivid orange -> deep dark red
-        vec3 cAmber = vec3(1.00, 0.48, 0.02) * tex;
-        vec3 cOrange = vec3(0.90, 0.13, 0.005) * tex;
-        vec3 cDarkRed = vec3(0.24, 0.008, 0.004) * (0.75 + 0.25 * fib);
-        vec3 cRim = vec3(0.05, 0.002, 0.002);
+        // Linear-space rich glowing colors: bright yellow around slit -> deep orange -> dark crimson rim
+        vec3 cYellow = vec3(1.00, 0.76, 0.04) * tex;
+        vec3 cOrange = vec3(0.95, 0.16, 0.005) * tex;
+        vec3 cDarkRed = vec3(0.28, 0.012, 0.004) * (0.75 + 0.25 * fib);
+        vec3 cRim = vec3(0.06, 0.002, 0.002);
 
-        vec3 irisCol = mix(cAmber, cOrange, smoothstep(0.075, 0.112, rIris));
-        irisCol = mix(irisCol, cDarkRed, smoothstep(0.132, 0.162, rIris));
-        irisCol = mix(irisCol, cRim, smoothstep(0.172, 0.188, rIris));
+        vec3 irisCol = mix(cYellow, cOrange, smoothstep(0.105, 0.175, rIris));
+        irisCol = mix(irisCol, cDarkRed, smoothstep(0.205, 0.245, rIris));
+        irisCol = mix(irisCol, cRim, smoothstep(0.255, 0.278, rIris));
 
         // Sharp upright vertical slit pupil
-        float yNorm = clamp(abs(vIrisPos.y) / 0.152, 0.0, 1.0);
-        float slitHalfW = 0.032 * pow(max(0.0, 1.0 - yNorm * yNorm), 0.72);
-        float inY = 1.0 - smoothstep(0.144, 0.156, abs(vIrisPos.y));
-        float pupil = (1.0 - smoothstep(slitHalfW - 0.006, slitHalfW + 0.005, abs(vIrisPos.x))) * inY;
+        float yNorm = clamp(abs(vIrisPos.y) / 0.215, 0.0, 1.0);
+        float slitHalfW = 0.044 * pow(max(0.0, 1.0 - yNorm * yNorm), 0.72);
+        float inY = 1.0 - smoothstep(0.205, 0.220, abs(vIrisPos.y));
+        float pupil = (1.0 - smoothstep(slitHalfW - 0.007, slitHalfW + 0.006, abs(vIrisPos.x))) * inY;
 
-        diffuseColor.rgb = mix(irisCol, vec3(0.005, 0.002, 0.003), pupil);
+        diffuseColor.rgb = mix(irisCol, vec3(0.004, 0.002, 0.003), pupil);
         `,
       )
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        // Rich warm amber-orange inner glow matching target.webp (linear RGB)
+        // Strong warm golden-yellow & deep orange inner glow matching target.webp
         float rEm = length(vIrisPos.xy);
-        float yN = clamp(abs(vIrisPos.y) / 0.152, 0.0, 1.0);
-        float sW = 0.032 * pow(max(0.0, 1.0 - yN * yN), 0.72);
-        float inYE = 1.0 - smoothstep(0.144, 0.156, abs(vIrisPos.y));
-        float pMask = 1.0 - (1.0 - smoothstep(sW - 0.006, sW + 0.005, abs(vIrisPos.x))) * inYE;
-        float glowRing = (1.0 - smoothstep(0.085, 0.172, rEm)) * pMask;
-        totalEmissiveRadiance += mix(vec3(0.95, 0.16, 0.006), vec3(1.40, 0.62, 0.025), 1.0 - smoothstep(0.03, 0.11, rEm)) * glowRing * 1.25;
+        float yN = clamp(abs(vIrisPos.y) / 0.215, 0.0, 1.0);
+        float sW = 0.044 * pow(max(0.0, 1.0 - yN * yN), 0.72);
+        float inYE = 1.0 - smoothstep(0.205, 0.220, abs(vIrisPos.y));
+        float pMask = 1.0 - (1.0 - smoothstep(sW - 0.007, sW + 0.006, abs(vIrisPos.x))) * inYE;
+        float glowRing = (1.0 - smoothstep(0.11, 0.255, rEm)) * pMask;
+        totalEmissiveRadiance += mix(vec3(1.00, 0.20, 0.006), vec3(1.55, 1.00, 0.06), 1.0 - smoothstep(0.04, 0.16, rEm)) * glowRing * 1.45;
         `,
       )
   }
