@@ -43,40 +43,58 @@ function addUpperBow(s, a, b, {sag = 0.56, tassels = 3, seed = 0} = {}) {
   }
 }
 
-/** Add a dark iron lower rail arc with gold clamps, pulleys, and warm small bulbs. */
-function addLowerRail(s, a, b, {sag = 0.28, bulbs = 6, pulleys = 2} = {}) {
-  const pts = bowPoints(a, b, sag, 12)
-  // Dark iron pipe
-  s.add('steel', tube(pts, 0.048, {n: 8, steps: 16}), IRON)
+/**
+ * Add a 12 cm tall bowed gold rail with top and bottom molding edges in front of a straight dark iron pipe.
+ * Warm small bulbs sit along the gold bow; gold clamps, hooks, and pulleys hang from the straight iron pipe.
+ */
+function addLowerRail(s, a, b, {sag = 0.34, bulbs = 5, pulleys = 2} = {}) {
+  // 1. Straight dark iron pipe running behind the gold bow (z - 0.14)
+  const pipeA = [a[0], a[1] + 0.06, a[2] - 0.14]
+  const pipeB = [b[0], b[1] + 0.06, b[2] - 0.14]
+  s.add('steel', tube([pipeA, pipeB], 0.052, {n: 8, steps: 8}), IRON)
 
-  // Gold end caps / clamps
-  for (const p of [a, b]) {
-    s.add('brass', ball(0.076, 2), {at: p, ...GOLD})
-    s.add('brass', ring(0.062, 0.016, {n: 10, m: 5}), {at: p, turn: [0, PI / 2, 0], ...GOLD})
+  // Gold clamps with pulleys & hooks underneath the straight iron pipe
+  for (let i = 0; i < pulleys; i++) {
+    const t = (i + 1) / (pulleys + 1)
+    const px = pipeA[0] + (pipeB[0] - pipeA[0]) * t
+    const py = pipeA[1] + (pipeB[1] - pipeA[1]) * t
+    const pz = pipeA[2] + (pipeB[2] - pipeA[2]) * t
+    addPulleyClamp(s, [px, py, pz])
   }
 
-  // Small warm bulbs in brass sockets along the pipe
+  // 2. Bowed 12 cm tall ornate gold rail in front of the iron pipe (central web + upper & lower edge moldings)
+  const bowMid = bowPoints(a, b, sag, 14)
+  const bowTop = bowMid.map(([x, y, z]) => [x, y + 0.058, z + 0.018])
+  const bowBot = bowMid.map(([x, y, z]) => [x, y - 0.058, z + 0.018])
+  const bowWeb = bowMid.map(([x, y, z]) => [x, y, z])
+
+  // Central gold rail body (flattened vertically to ~10 cm tall) + crisp top & bottom molding rails
+  s.add('brass', tube(bowWeb, 0.048, {n: 6, steps: 16}), GOLD)
+  s.add('brass', tube(bowTop, 0.024, {n: 6, steps: 16}), GOLD)
+  s.add('brass', tube(bowBot, 0.024, {n: 6, steps: 16}), GOLD)
+
+  // Gold end caps / finial balls where bow meets pipe
+  for (const [pBow, pPipe] of [
+    [a, pipeA],
+    [b, pipeB],
+  ]) {
+    s.add('brass', ball(0.088, 2), {at: pBow, ...GOLD})
+    s.add('brass', ring(0.072, 0.018, {n: 10, m: 5}), {at: pBow, turn: [0, PI / 2, 0], ...GOLD})
+    // Connecting gold clamp strut back to the straight iron pipe
+    s.add('brass', tube([pBow, pPipe], 0.024, {n: 6, steps: 2}), GOLD)
+  }
+
+  // Small warm bulbs in brass sockets mounted along the top of the bowed gold rail
   for (let i = 1; i <= bulbs; i++) {
     const t = i / (bulbs + 1)
     const bx = a[0] + (b[0] - a[0]) * t
     const by = a[1] + (b[1] - a[1]) * t - sag * Math.sin(t * PI)
     const bz = a[2] + (b[2] - a[2]) * t
-    // Brass clamp socket
-    s.add('brass', ring(0.054, 0.014, {n: 8, m: 4}), {at: [bx, by, bz], turn: [0, PI / 2, 0], ...GOLD})
-    s.add('brass', turned([[0.0, 0], [0.042, 0], [0.034, 0.045], [0, 0.045]], 8), {
-      at: [bx, by + 0.035, bz + 0.025],
+    s.add('brass', turned([[0.0, 0], [0.046, 0], [0.036, 0.048], [0, 0.048]], 8), {
+      at: [bx, by + 0.058, bz + 0.02],
       ...GOLD,
     })
-    s.add('lamp', ball(0.056, 1), {at: [bx, by + 0.11, bz + 0.03], ...BULB})
-  }
-
-  // Gold clamps with pulleys & hooks underneath
-  for (let i = 0; i < pulleys; i++) {
-    const t = (i + 1) / (pulleys + 1)
-    const px = a[0] + (b[0] - a[0]) * t
-    const py = a[1] + (b[1] - a[1]) * t - sag * Math.sin(t * PI)
-    const pz = a[2] + (b[2] - a[2]) * t
-    addPulleyClamp(s, [px, py, pz])
+    s.add('lamp', ball(0.058, 1), {at: [bx, by + 0.135, bz + 0.024], ...BULB})
   }
 }
 
@@ -135,17 +153,15 @@ export function build() {
     addUpperBow(s, rightNodes[i], rightNodes[i + 1], {sag: 0.56, tassels: 3, seed: 20 + i * 3.7})
   }
 
-  // 3. Meshing gear pairs at z = -8.8 (in front of the upper-right swag and upper-left curtain!)
-  // Left pair: [-5.18, 6.96] & [-4.15, 7.11] (dist = 1.041 m -> pitchR 0.671 + 0.370 = 1.041, 20:11 teeth)
+  // 3. Meshing sturdy gear pairs at z = -8.8 (6 broad straight spokes on large gears, 5 on small)
   const gL1 = s.part('gearL1', [-5.18, 6.96, -8.8])
   const gL2 = s.part('gearL2', [-4.15, 7.11, -8.8])
-  addGear(s, {into: 'gearL1', pitchR: 0.671, teeth: 20, thick: 0.05, spokes: 5})
+  addGear(s, {into: 'gearL1', pitchR: 0.671, teeth: 20, thick: 0.05, spokes: 6})
   addGear(s, {into: 'gearL2', pitchR: 0.370, teeth: 11, thick: 0.05, spokes: 5})
 
-  // Right pair: [5.95, 6.78] & [4.85, 7.04] (dist = 1.130 m -> pitchR 0.729 + 0.401 = 1.130, 20:11 teeth)
   const gR1 = s.part('gearR1', [5.95, 6.78, -8.8])
   const gR2 = s.part('gearR2', [4.85, 7.04, -8.8])
-  addGear(s, {into: 'gearR1', pitchR: 0.729, teeth: 20, thick: 0.05, spokes: 5})
+  addGear(s, {into: 'gearR1', pitchR: 0.729, teeth: 20, thick: 0.05, spokes: 6})
   addGear(s, {into: 'gearR2', pitchR: 0.401, teeth: 11, thick: 0.05, spokes: 5})
 
   // Compute exact initial phase offsets so each gear pair meshes tooth-into-valley at t = 0
@@ -159,11 +175,11 @@ export function build() {
   gR1.rotation.z = 0
   gR2.rotation.z = phaseR2
 
-  // 4. Lower dark iron pipe rail at z = -9.5 with clamps, pulleys, small bulbs, and two large round bulbs
-  addLowerRail(s, [-5.06, 6.24, -9.5], [-1.90, 5.70, -9.5], {sag: 0.24, bulbs: 5, pulleys: 2})
-  addLowerRail(s, [2.80, 5.60, -9.5], [5.54, 6.07, -9.5], {sag: 0.24, bulbs: 5, pulleys: 2})
-  addLargeBulb(s, [-2.65, 5.83, -9.5])
-  addLargeBulb(s, [3.11, 5.84, -9.5])
+  // 4. Lower rail at z = -9.5: straight dark iron pipe behind + 12 cm bowed gold rail in front with bulbs
+  addLowerRail(s, [-5.06, 6.24, -9.46], [-1.90, 5.70, -9.46], {sag: 0.34, bulbs: 5, pulleys: 2})
+  addLowerRail(s, [2.80, 5.60, -9.46], [5.54, 6.07, -9.46], {sag: 0.34, bulbs: 5, pulleys: 2})
+  addLargeBulb(s, [-2.65, 5.83, -9.46])
+  addLargeBulb(s, [3.11, 5.84, -9.46])
 
   // 5. Two large 6-sided hanging lanterns at z = -9.3 (0.95 m high)
   addLantern(s, {at: [-3.23, 6.27, -9.3], chainTopY: 7.36})
