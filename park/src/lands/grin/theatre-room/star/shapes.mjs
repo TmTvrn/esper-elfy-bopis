@@ -1,63 +1,51 @@
 // Procedural geometry & checkered purse shader builders for Grin Theatre's star of the evening.
 import {T, PI, TAU, turned, tube, ball, ring, block} from '../../../../style/pbr/kit.mjs'
 
+/** Helper: evaluate a point on the pear-shaped doll head surface for normalized height v in [0..1] and angle th. */
+export function headSurfacePt(v, th, {height = 1.26, maxR = 0.60, outset = 0} = {}) {
+  const s = Math.sin(v * PI)
+  const bulb = 0.56 + 0.62 * Math.pow(v, 0.70) // wider at top, slender chin
+  const rBase = maxR * Math.pow(Math.max(0.0001, s), 0.72) * bulb
+  const c = Math.cos(th)
+  const sn = Math.sin(th)
+  let py = (v - 0.5) * height
+  if (v > 0.86 && sn > 0.2) {
+    py -= (v - 0.86) * 0.26 * Math.max(0, sn) * Math.exp(-(c * c) * 6)
+  }
+  const rx = rBase * 1.04 + outset
+  const rz = rBase * 0.92 + outset
+  return [c * rx, py, sn * rz]
+}
+
 /**
- * Build the turned pear-shaped porcelain head (1.1 m high, wide above, narrow at chin)
- * with a sculpted vertical mouth recess running down the middle front from brow to chin.
- * Local origin at head center (0, 0, 0) -> chin at y = -0.56, top at y = +0.56.
+ * Build the longer, wider-at-top turned pear porcelain head with a sculpted vertical mouth recess.
  */
-export function buildDollHead({height = 1.12, maxR = 0.49, segs = 28, rings = 20} = {}) {
+export function buildDollHead({height = 1.26, maxR = 0.60, segs = 30, rings = 22} = {}) {
   const pos = []
   const idx = []
 
-  // Pear profile radius(v) for v in [0..1] (0 = chin, 1 = crown)
-  const pearR = v => {
-    // Narrow chin at v=0, full wide forehead around v=0.66, gentle top dome
-    const s = Math.sin(v * PI)
-    const bulb = 0.62 + 0.56 * Math.pow(v, 0.72)
-    return maxR * Math.pow(Math.max(0, s), 0.72) * bulb
-  }
-
   for (let i = 0; i <= rings; i++) {
     const v = i / rings
-    const y = (v - 0.5) * height
-    const rBase = pearR(v)
-
     for (let j = 0; j < segs; j++) {
       const th = (j / segs) * TAU
-      // th = PI/2 is +Z (front center of face)
-      const c = Math.cos(th)
-      const s = Math.sin(th)
-      let rx = rBase * 1.04
-      let rz = rBase * 0.92
-      let py = y
+      const sn = Math.sin(th)
+      let [px, py, pz] = headSurfacePt(v, th, {height, maxR})
 
-      // Gentle subtle heart-dip at the very top-center above the vertical mouth
-      if (v > 0.86 && s > 0.2) {
-        const dFront = Math.max(0, s)
-        py -= (v - 0.86) * 0.28 * dFront * Math.exp(-(c * c) * 6)
-      }
-
-      // Vertical mouth recess along front center (th ≈ PI/2, v in 0.12..0.90)
-      let px = c * rx
-      let pz = s * rz
-      if (s > 0.5 && v > 0.10 && v < 0.92) {
-        const mv = (v - 0.51) / 0.41 // -1..+1
+      // Vertical mouth recess along front center (cleanly above chin so no dark ring at neck)
+      if (sn > 0.5 && v > 0.16 && v < 0.90) {
+        const mv = (v - 0.53) / 0.37
         const mouthOpen = Math.max(0, 1 - mv * mv)
-        const halfW = 0.105 * Math.pow(mouthOpen, 0.75)
+        const halfW = 0.125 * Math.pow(mouthOpen, 0.75)
         const distX = Math.abs(px)
         if (distX < halfW * 1.45) {
           const t = Math.max(0, 1 - distX / (halfW * 1.45))
-          // Indent cleanly into the mouth cavity
-          pz -= t * t * 0.16 * mouthOpen
+          pz -= t * t * 0.18 * mouthOpen
         }
       }
-
       pos.push(px, py, pz)
     }
   }
 
-  // Winding: +Y × +theta = OUTWARD => (a, b, c) and (a, c, d)
   for (let i = 0; i < rings; i++) {
     for (let j = 0; j < segs; j++) {
       const jn = (j + 1) % segs
@@ -77,208 +65,353 @@ export function buildDollHead({height = 1.12, maxR = 0.49, segs = 28, rings = 20
 }
 
 /**
- * Build the dark inner vertical mouth cavity + two neat rows of tiny ivory teeth
- * lining the split head mouth (local head coordinates).
+ * Build a dozen fine branching brown porcelain cracks (4–6 mm thick) hugging the pear head surface.
  */
-export function buildHeadMouth() {
-  // Dark almond backing inside the open mouth slit
-  const cavity = new T.SphereGeometry(1, 14, 14)
-  cavity.scale(0.095, 0.42, 0.08)
-  cavity.translate(0, 0.02, 0.36)
+export function buildHeadCracks({height = 1.26, maxR = 0.60} = {}) {
+  const geoms = []
+  const pt = (v, th) => headSurfacePt(v, th, {height, maxR, outset: 0.002})
 
-  // Raised thin crimson lip border around the vertical mouth
+  // 12 branching hairline porcelain crack paths across forehead, temples, cheeks, and chin
+  const paths = [
+    // Left forehead & temple cracks
+    [[0.86, 1.80], [0.76, 1.92], [0.68, 2.08], [0.58, 2.22]],
+    [[0.76, 1.92], [0.72, 1.76], [0.64, 1.70]],
+    [[0.80, 2.20], [0.70, 2.34], [0.56, 2.46]],
+    // Left cheek & jaw cracks
+    [[0.46, 2.02], [0.36, 2.14], [0.24, 2.20]],
+    [[0.36, 2.14], [0.30, 1.92], [0.22, 1.82]],
+    [[0.52, 2.38], [0.40, 2.44], [0.28, 2.36]],
+    // Right forehead & temple cracks
+    [[0.86, 1.34], [0.75, 1.20], [0.66, 1.04], [0.56, 0.90]],
+    [[0.75, 1.20], [0.70, 1.36], [0.62, 1.42]],
+    [[0.78, 0.94], [0.68, 0.80], [0.54, 0.68]],
+    // Right cheek & jaw cracks
+    [[0.44, 1.12], [0.34, 0.98], [0.22, 0.92]],
+    [[0.34, 0.98], [0.28, 1.20], [0.20, 1.32]],
+    [[0.50, 0.76], [0.38, 0.70], [0.26, 0.80]],
+  ]
+
+  for (const pList of paths) {
+    const pts = pList.map(([v, th]) => pt(v, th))
+    geoms.push(tube(pts, 0.005, {n: 4, steps: 6}))
+  }
+  return geoms
+}
+
+/**
+ * Build the vertical head mouth: dark cavity, wet dark-red gum rim (~3 cm thick),
+ * and two neat rows of large, pointed, bright ivory teeth (2x bigger so they read clearly from the seats).
+ */
+export function buildHeadMouth({height = 1.26, maxR = 0.60} = {}) {
+  const cavity = new T.SphereGeometry(1, 14, 14)
+  cavity.scale(0.115, 0.43, 0.10)
+  cavity.translate(0, 0.04, 0.42)
+
+  // Wet dark-red gum rim ~3 cm thick (r = 0.028) cleanly framing the vertical mouth (above the chin)
   const lipPts = []
-  const steps = 24
+  const steps = 26
   for (let i = 0; i <= steps; i++) {
     const th = (i / steps) * TAU
     const c = Math.cos(th)
     const s = Math.sin(th)
     const pinch = 1 - 0.18 * s * s
-    const lx = c * 0.108 * pinch
-    const ly = 0.02 + s * 0.43
-    // Follow pear head surface Z
-    const v = Math.max(0.08, Math.min(0.94, ly / 1.12 + 0.5))
-    const rBase = 0.49 * Math.pow(Math.max(0.01, Math.sin(v * PI)), 0.72) * (0.62 + 0.56 * Math.pow(v, 0.72))
-    const lz = rBase * 0.90 * Math.sqrt(Math.max(0.2, 1 - (lx / (rBase * 1.04)) ** 2))
+    const lx = c * 0.130 * pinch
+    const ly = 0.04 + s * 0.44
+    const v = Math.max(0.16, Math.min(0.90, ly / height + 0.5))
+    const [, , zCenter] = headSurfacePt(v, PI / 2, {height, maxR})
+    const [xSide] = headSurfacePt(v, 0, {height, maxR})
+    const lz = zCenter * Math.sqrt(Math.max(0.25, 1 - (lx / Math.max(0.15, xSide)) ** 2))
     lipPts.push([lx, ly, lz])
   }
-  const lipRim = tube(lipPts, 0.016, {n: 6, steps: 28, closed: true})
+  const gumRim = tube(lipPts, 0.028, {n: 8, steps: 28, closed: true})
 
-  // Two neat rows of 11 small ivory teeth pointing inward across the vertical mouth
+  // Two neat rows of 9 big, pointed, bright ivory teeth (2x bigger than Round 1!)
   const teeth = []
-  const count = 11
+  const count = 9
   for (let i = 0; i < count; i++) {
-    const u = (i + 0.5) / count // 0..1
-    const mv = u * 2 - 1 // -1..+1
-    const open = Math.max(0.15, 1 - mv * mv)
-    const ly = 0.02 + mv * 0.37
-    const v = Math.max(0.10, Math.min(0.92, ly / 1.12 + 0.5))
-    const rBase = 0.49 * Math.pow(Math.max(0.01, Math.sin(v * PI)), 0.72) * (0.62 + 0.56 * Math.pow(v, 0.72))
-    const lx = 0.098 * Math.pow(open, 0.75)
-    const lz = rBase * 0.89
+    const u = (i + 0.5) / count
+    const mv = u * 2 - 1
+    const open = Math.max(0.22, 1 - mv * mv)
+    const ly = 0.04 + mv * 0.37
+    const v = Math.max(0.18, Math.min(0.88, ly / height + 0.5))
+    const [, , zCenter] = headSurfacePt(v, PI / 2, {height, maxR})
+    const lx = 0.125 * Math.pow(open, 0.72)
 
     for (const sgn of [-1, 1]) {
-      const len = 0.042 + 0.032 * open
-      const rad = 0.018 + 0.008 * open
-      const tGeo = new T.ConeGeometry(rad, len, 6)
-      // Point inward toward x = 0: cone points +Y; rotateZ(sgn * PI/2) points -sgn*X
+      const len = 0.082 + 0.055 * open
+      const rad = 0.028 + 0.014 * open
+      const tGeo = new T.ConeGeometry(rad, len, 7)
       tGeo.rotateZ(sgn * (PI / 2))
-      tGeo.translate(sgn * (lx - len * 0.25), ly, lz)
+      tGeo.translate(sgn * (lx - len * 0.28), ly, zCenter * 0.97)
       teeth.push(tGeo)
     }
   }
 
-  return {cavity, lipRim, teeth}
+  return {cavity, gumRim, teeth}
 }
 
 /**
- * Build one jaunty bunch of flat tapered golden-straw ribbons tied with a wide ribbon bow.
- * `side`: -1 for viewer's left, +1 for viewer's right.
+ * Helper: build a wide, thin wavy cloth ribbon tail (6–9 cm wide) with a frayed/notched tip.
+ */
+function buildWavyRibbonTail(pts, w0, w1, thick = 0.012, flip = false) {
+  const n = pts.length
+  const pos = []
+  const idx = []
+
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1)
+    const w = (w0 + (w1 - w0) * t) * 0.5
+    const [x, y, z] = pts[i]
+    const prev = pts[Math.max(0, i - 1)]
+    const next = pts[Math.min(n - 1, i + 1)]
+    const tx = next[0] - prev[0]
+    const ty = next[1] - prev[1]
+    const len = Math.hypot(tx, ty) || 1
+    const nx = -ty / len
+    const ny = tx / len
+    pos.push(
+      x + nx * w, y + ny * w, z + thick * 0.5,
+      x - nx * w, y - ny * w, z + thick * 0.5,
+      x - nx * w, y - ny * w, z - thick * 0.5,
+      x + nx * w, y + ny * w, z - thick * 0.5,
+    )
+  }
+
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < 4; j++) {
+      const jn = (j + 1) % 4
+      const a = i * 4 + j
+      const b = (i + 1) * 4 + j
+      const c = (i + 1) * 4 + jn
+      const d = i * 4 + jn
+      if (flip) idx.push(a, b, c, a, c, d)
+      else idx.push(a, c, b, a, d, c)
+    }
+  }
+
+  // Frayed swallowtail / notched ribbon tip (two small pointed forks at the end!)
+  const last = pts[n - 1]
+  const prev = pts[n - 2]
+  const tx = last[0] - prev[0]
+  const ty = last[1] - prev[1]
+  const len = Math.hypot(tx, ty) || 1
+  const ux = tx / len
+  const uy = ty / len
+  const nx = -uy
+  const ny = ux
+  const hw = w1 * 0.5
+  const forkLen = 0.075
+  const base = (n - 1) * 4
+
+  const tipA = pos.length / 3
+  pos.push(last[0] + ux * forkLen + nx * hw * 0.7, last[1] + uy * forkLen + ny * hw * 0.7, last[2])
+  const tipB = pos.length / 3
+  pos.push(last[0] + ux * forkLen - nx * hw * 0.7, last[1] + uy * forkLen - ny * hw * 0.7, last[2])
+  const midNotch = pos.length / 3
+  pos.push(last[0] - ux * 0.02, last[1] - uy * 0.02, last[2])
+
+  idx.push(base + 0, tipA, midNotch, base + 1, midNotch, tipB)
+  idx.push(base + 3, midNotch, tipA, base + 2, tipB, midNotch)
+
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  g.setIndex(idx)
+  g.computeVertexNormals()
+  return g
+}
+
+/**
+ * Build one hair bow with two full ribbon loops, a knot, and three wide waving frayed cloth tails (6–9 cm wide).
  */
 export function buildPigtailBunch(side = -1) {
   const geoms = []
 
-  // Helper: build a flat tapered ribbon strip along 3D spine points
-  const ribbonStrip = (pts, w0, w1, thick = 0.014) => {
-    const n = pts.length
-    const pos = []
-    const idx = []
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1)
-      const w = (w0 + (w1 - w0) * t) * 0.5
-      const [x, y, z] = pts[i]
-      const prev = pts[Math.max(0, i - 1)]
-      const next = pts[Math.min(n - 1, i + 1)]
-      const tx = next[0] - prev[0]
-      const ty = next[1] - prev[1]
-      const len = Math.hypot(tx, ty) || 1
-      const nx = -ty / len
-      const ny = tx / len
-      // 4 corners: top-front, bot-front, bot-back, top-back
-      pos.push(
-        x + nx * w, y + ny * w, z + thick * 0.5,
-        x - nx * w, y - ny * w, z + thick * 0.5,
-        x - nx * w, y - ny * w, z - thick * 0.5,
-        x + nx * w, y + ny * w, z - thick * 0.5,
-      )
-    }
-    const flip = side < 0
-    for (let i = 0; i < n - 1; i++) {
-      for (let j = 0; j < 4; j++) {
-        const jn = (j + 1) % 4
-        const a = i * 4 + j
-        const b = (i + 1) * 4 + j
-        const c = (i + 1) * 4 + jn
-        const d = i * 4 + jn
-        if (flip) idx.push(a, b, c, a, c, d)
-        else idx.push(a, c, b, a, d, c)
-      }
-    }
-    const g = new T.BufferGeometry()
-    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
-    g.setIndex(idx)
-    g.computeVertexNormals()
-    return g
-  }
-
-  // Center bow knot
-  const knot = ball(0.058, 1)
-  knot.scale(1.1, 0.9, 0.75)
+  // Central bow knot
+  const knot = ball(0.062, 1)
+  knot.scale(1.15, 0.92, 0.75)
   geoms.push(knot)
 
-  // Two wide flat bow loops above the knot
+  // Two sculpted wide cloth bow loops
   for (const lSgn of [-1, 1]) {
-    const loop = ball(0.095, 1)
-    loop.scale(1.35, 0.72, 0.42)
-    loop.rotateZ(lSgn * -0.35)
-    loop.translate(lSgn * 0.11, 0.08, 0.01)
+    const loop = ball(0.115, 1)
+    loop.scale(1.42, 0.72, 0.42)
+    loop.rotateZ(lSgn * -0.32)
+    loop.translate(lSgn * 0.125, 0.085, 0.01)
     geoms.push(loop)
   }
 
-  // 5 flat tapered golden-straw ribbons fanning outward
-  const ribbons = [
-    {ang: 0.28, len: 0.52, droop: -0.16, z: 0.03, w0: 0.082, w1: 0.035},
-    {ang: 0.06, len: 0.58, droop: -0.24, z: 0.01, w0: 0.088, w1: 0.038},
-    {ang: -0.18, len: 0.55, droop: -0.30, z: -0.01, w0: 0.085, w1: 0.036},
-    {ang: -0.44, len: 0.48, droop: -0.34, z: -0.03, w0: 0.078, w1: 0.032},
-    {ang: -0.72, len: 0.42, droop: -0.32, z: 0.02, w0: 0.070, w1: 0.028},
+  // Three wide, thin waving cloth tails (7–9 cm wide) with frayed swallowtail tips
+  const tails = [
+    {
+      pts: [
+        [0, 0, 0.02],
+        [side * 0.18, 0.04, 0.04],
+        [side * 0.36, -0.04, 0.01],
+        [side * 0.52, -0.16, 0.03],
+        [side * 0.64, -0.26, 0.01],
+      ],
+      w0: 0.075,
+      w1: 0.090,
+    },
+    {
+      pts: [
+        [0, -0.02, 0.00],
+        [side * 0.16, -0.08, -0.02],
+        [side * 0.32, -0.18, 0.02],
+        [side * 0.44, -0.32, -0.01],
+        [side * 0.54, -0.44, 0.02],
+      ],
+      w0: 0.080,
+      w1: 0.095,
+    },
+    {
+      pts: [
+        [0, -0.03, -0.02],
+        [side * 0.12, -0.14, -0.03],
+        [side * 0.24, -0.28, -0.01],
+        [side * 0.34, -0.44, -0.03],
+        [side * 0.40, -0.56, -0.01],
+      ],
+      w0: 0.070,
+      w1: 0.085,
+    },
   ]
-  for (const r of ribbons) {
-    const ca = Math.cos(r.ang)
-    const sa = Math.sin(r.ang)
-    const pts = [
-      [0, 0, r.z * 0.4],
-      [side * ca * r.len * 0.42, sa * r.len * 0.42 + r.droop * 0.25, r.z],
-      [side * ca * r.len * 0.78, sa * r.len * 0.78 + r.droop * 0.72, r.z * 0.8],
-      [side * ca * r.len, sa * r.len + r.droop, r.z * 0.5],
-    ]
-    geoms.push(ribbonStrip(pts, r.w0, r.w1, 0.016))
-  }
 
+  for (const t of tails) {
+    geoms.push(buildWavyRibbonTail(t.pts, t.w0, t.w1, 0.012, side < 0))
+  }
   return geoms
 }
 
 /**
- * Build the wide vintage old-gold silk skirt in 10 deep sculpted folds with a scalloped hem,
- * plus a finely ruffled cream lace petticoat peeking beneath the hem.
+ * Build the 25% narrower, 15% shorter vintage gold-silk skirt in 12 deep soft folds,
+ * with a gold embroidered band above the hem and a scalloped cream-lace hem edge (no white petticoat).
  */
 export function buildFoldedSkirt({
-  folds = 10,
-  rTop = 0.18,
-  rBot = 0.74,
-  height = 0.68,
-  foldAmp = 0.150,
-  scallopAmp = 0.062,
+  folds = 12,
+  rTop = 0.16,
+  rBot = 0.55,
+  height = 0.57,
+  foldAmp = 0.105,
+  scallopAmp = 0.038,
 } = {}) {
-  const segs = folds * 8 // 80 smooth radial steps
+  const segs = folds * 6 // 72 smooth radial steps
   const rows = 7
 
-  const makeSkirtGeo = (rScale, yOff, hScale, fCount, fAmp, scAmp) => {
-    const pos = []
-    const idx = []
-    for (let i = 0; i <= rows; i++) {
-      const v = i / rows
-      const bell = Math.pow(v, 0.76)
-      for (let j = 0; j < segs; j++) {
-        const th = (j / segs) * TAU
-        const wave = Math.cos(th * fCount)
-        const r = (rTop + (rBot * rScale - rTop) * bell) + wave * fAmp * bell * rScale
-        const xFlare = Math.cos(th) < 0 ? 1.15 : 1.0
-        const px = Math.cos(th) * r * xFlare
-        const pz = Math.sin(th) * r * 0.86
-        const py = yOff - v * height * hScale + (v > 0.68 ? Math.abs(wave) * scAmp * ((v - 0.68) / 0.32) : 0)
-        pos.push(px, py, pz)
-      }
-    }
-    for (let i = 0; i < rows; i++) {
-      for (let j = 0; j < segs; j++) {
-        const jn = (j + 1) % segs
-        const a = i * segs + j
-        const b = (i + 1) * segs + j
-        const c = (i + 1) * segs + jn
-        const d = i * segs + jn
-        idx.push(a, c, b, a, d, c)
-      }
-    }
-    const botCenter = pos.length / 3
-    pos.push(0, yOff - height * hScale * 0.75, 0)
-    const botBase = rows * segs
-    for (let j = 0; j < segs; j++) {
-      const jn = (j + 1) % segs
-      idx.push(botCenter, botBase + j, botBase + jn)
-    }
-
-    const g = new T.BufferGeometry()
-    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
-    g.setIndex(idx)
-    g.computeVertexNormals()
-    return g
+  const evalSkirtPt = (v, th, rOff = 0, yOff = 0) => {
+    const bell = Math.pow(v, 0.78)
+    const wave = Math.cos(th * folds)
+    const r = (rTop + (rBot - rTop) * bell) + wave * foldAmp * bell + rOff
+    const xFlare = Math.cos(th) < 0 ? 1.12 : 1.0
+    const px = Math.cos(th) * r * xFlare
+    const pz = Math.sin(th) * r * 0.88
+    const sc = v > 0.72 ? Math.abs(wave) * scallopAmp * ((v - 0.72) / 0.28) : 0
+    const py = -v * height + sc + yOff
+    return [px, py, pz]
   }
 
-  const silkSkirt = makeSkirtGeo(1.0, 0, 1.0, folds, foldAmp, scallopAmp)
-  // Finely ruffled cream lace petticoat tucked inside the skirt folds, peeking only beneath the scalloped hem
-  const laceHem = makeSkirtGeo(0.84, -0.07, 1.04, folds * 2, foldAmp * 0.30, scallopAmp * 0.45)
-  return {silkSkirt, laceHem}
+  // Main 12-fold silk skirt
+  const pos = []
+  const idx = []
+  for (let i = 0; i <= rows; i++) {
+    const v = i / rows
+    for (let j = 0; j < segs; j++) {
+      const th = (j / segs) * TAU
+      pos.push(...evalSkirtPt(v, th))
+    }
+  }
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < segs; j++) {
+      const jn = (j + 1) % segs
+      const a = i * segs + j
+      const b = (i + 1) * segs + j
+      const c = (i + 1) * segs + jn
+      const d = i * segs + jn
+      idx.push(a, c, b, a, d, c)
+    }
+  }
+  const botCenter = pos.length / 3
+  pos.push(0, -height * 0.75, 0)
+  const botBase = rows * segs
+  for (let j = 0; j < segs; j++) {
+    const jn = (j + 1) % segs
+    idx.push(botCenter, botBase + j, botBase + jn)
+  }
+
+  const silkSkirt = new T.BufferGeometry()
+  silkSkirt.setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+  silkSkirt.setIndex(idx)
+  silkSkirt.computeVertexNormals()
+
+  // Gold embroidered band running along the 12 folds ~6 cm above the hem (v = 0.88)
+  const bandPts = []
+  for (let j = 0; j <= segs; j++) {
+    const th = (j / segs) * TAU
+    bandPts.push(evalSkirtPt(0.88, th, 0.012, 0))
+  }
+  const goldBand = tube(bandPts, 0.015, {n: 6, steps: segs, closed: true})
+
+  // Thin scalloped lace edge strip ONLY along the lower hem (v = 0.94..1.08), no full white petticoat!
+  const lPos = []
+  const lIdx = []
+  for (let i = 0; i <= 2; i++) {
+    const v = 0.95 + i * 0.065
+    for (let j = 0; j < segs; j++) {
+      const th = (j / segs) * TAU
+      const scExtra = i === 2 ? -Math.abs(Math.sin(th * folds * 2)) * 0.025 : 0
+      lPos.push(...evalSkirtPt(Math.min(1.0, v), th, -0.008 + i * 0.004, -(i * 0.036) + scExtra))
+    }
+  }
+  for (let i = 0; i < 2; i++) {
+    for (let j = 0; j < segs; j++) {
+      const jn = (j + 1) % segs
+      const a = i * segs + j
+      const b = (i + 1) * segs + j
+      const c = (i + 1) * segs + jn
+      const d = i * segs + jn
+      lIdx.push(a, c, b, a, d, c)
+    }
+  }
+  const laceEdge = new T.BufferGeometry()
+  laceEdge.setAttribute('position', new T.Float32BufferAttribute(lPos, 3))
+  laceEdge.setIndex(lIdx)
+  laceEdge.computeVertexNormals()
+
+  return {silkSkirt, goldBand, laceEdge}
+}
+
+/**
+ * Build the side waist bow with two wide sculpted loops and two wide hanging ribbon tails.
+ */
+export function buildWaistBow() {
+  const geoms = []
+  const knot = ball(0.068, 1)
+  geoms.push(knot)
+
+  // Two plump bow loops at her hip
+  for (const [dy, rz] of [[0.09, 0.35], [-0.05, -0.25]]) {
+    const loop = ball(0.13, 1)
+    loop.scale(1.45, 0.68, 0.45)
+    loop.rotateZ(rz)
+    loop.translate(-0.14, dy, 0.01)
+    geoms.push(loop)
+  }
+
+  // Two wide hanging ribbon tails flowing down her side
+  geoms.push(buildWavyRibbonTail([
+    [0, -0.02, 0.01],
+    [-0.14, -0.16, 0.02],
+    [-0.30, -0.36, -0.01],
+    [-0.44, -0.56, 0.01],
+  ], 0.085, 0.115, 0.014, true))
+  geoms.push(buildWavyRibbonTail([
+    [0, -0.04, 0.03],
+    [-0.10, -0.20, 0.05],
+    [-0.20, -0.42, 0.04],
+    [-0.28, -0.64, 0.03],
+  ], 0.075, 0.105, 0.014, true))
+
+  return geoms
 }
 
 /**
@@ -293,14 +426,12 @@ export function buildArticulatedArm(shoulder, elbow, wrist, {openHand = false, p
   ej.translate(...elbow)
   geoms.push(ej)
 
-  // Palm
   const palm = ball(0.056, 1)
   palm.scale(1.0, 1.1, 0.65)
   palm.translate(...wrist)
   geoms.push(palm)
 
   if (pointUp) {
-    // Index finger pointing straight up to hold the floating ring of teeth + 3 curled fingers
     const [wx, wy, wz] = wrist
     geoms.push(tube([[wx, wy + 0.03, wz], [wx, wy + 0.21, wz]], 0.017, {n: 6, steps: 4}))
     for (let k = 0; k < 3; k++) {
@@ -312,7 +443,6 @@ export function buildArticulatedArm(shoulder, elbow, wrist, {openHand = false, p
       ], 0.015, {n: 5, steps: 4}))
     }
   } else if (openHand) {
-    // Graceful theatrical 4-fingered hand splayed outward-right
     const [wx, wy, wz] = wrist
     const angles = [0.46, 0.14, -0.16, -0.48]
     const lens = [0.16, 0.21, 0.19, 0.15]
@@ -331,31 +461,45 @@ export function buildArticulatedArm(shoulder, elbow, wrist, {openHand = false, p
 }
 
 /**
- * Build a scuffed red Mary-Jane shoe at local origin (sole at y = 0).
+ * Build a 30% larger scuffed red Mary-Jane shoe with flat sole resting solidly at y = 0,
+ * an ankle strap, and a small cast-gold buckle.
  */
 export function buildShoe(turnY = 0) {
-  const g = new T.Group()
-  const parts = []
-  // Rounded toe & heel shoe body
-  const toe = ball(0.11, 1)
-  toe.scale(0.88, 0.65, 1.38)
-  toe.translate(0, 0.072, 0.04)
-  parts.push(toe)
-  // Low heel block
-  const heel = block(0.13, 0.06, 0.12, 0.015)
-  heel.translate(0, 0.03, -0.07)
-  parts.push(heel)
-  // Mary-Jane ankle strap
-  const strap = ring(0.088, 0.016, {n: 10, m: 5})
-  strap.rotateX(PI / 2 - 0.25)
-  strap.translate(0, 0.12, -0.01)
-  parts.push(strap)
+  const red = []
+  const gold = []
+
+  // Flat leather sole sitting flush on y = 0
+  const sole = block(0.24, 0.036, 0.36, 0.012)
+  sole.translate(0, 0.018, 0.04)
+  red.push(sole)
+
+  // Plump rounded red Mary-Jane toe box & upper
+  const toe = ball(0.145, 1)
+  toe.scale(0.88, 0.68, 1.38)
+  toe.translate(0, 0.095, 0.05)
+  red.push(toe)
+
+  // Low heel counter
+  const heel = block(0.17, 0.09, 0.15, 0.02)
+  heel.translate(0, 0.055, -0.08)
+  red.push(heel)
+
+  // Mary-Jane ankle strap across the instep
+  const strap = ring(0.115, 0.020, {n: 12, m: 5})
+  strap.rotateX(PI / 2 - 0.22)
+  strap.translate(0, 0.145, 0.00)
+  red.push(strap)
+
+  // Tiny cast-gold buckle on the outer side of the strap
+  const buckle = block(0.038, 0.046, 0.046, 0.006)
+  buckle.translate(0.115, 0.145, 0.02)
+  gold.push(buckle)
 
   if (turnY) {
-    for (const p of parts) p.rotateY(turnY)
+    for (const p of red) p.rotateY(turnY)
+    for (const p of gold) p.rotateY(turnY)
   }
-  void g
-  return parts
+  return {red, gold}
 }
 
 /**
@@ -376,7 +520,6 @@ export function makeCheckeredPurseMaterial() {
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-        // Crisp diagonal black-and-cream harlequin checkerboard pattern
         vec2 u = vPurseP.xy * 11.5;
         vec2 rot = vec2(u.x + u.y, u.x - u.y);
         float chk = mod(floor(rot.x) + floor(rot.y), 2.0);
@@ -390,22 +533,19 @@ export function makeCheckeredPurseMaterial() {
 }
 
 /**
- * Build the theatrical gold lantern cane:
- * gold rod from bottom `[x0, y0, z]` up to ovoid 8-ribbed lantern at `[x1, y1, z]` with ball under it.
+ * Build the theatrical gold lantern cane.
  */
 export function buildLanternCane({
-  foot = [1.32, 1.06, -10.3],
+  foot = [1.32, 1.05, -10.3],
   lampCenter = [1.37, 2.59, -10.3],
 } = {}) {
   const gold = []
   const [fx, fy, fz] = foot
   const [lx, ly, lz] = lampCenter
 
-  // Slender turned gold shaft from foot up to base of lantern ball
   const ballY = ly - 0.34
   gold.push(tube([[fx, fy, fz], [lx, ballY, lz]], 0.032, {n: 8, steps: 8}))
 
-  // Decorative brass rings along the shaft & ferrule base
   for (const frac of [0.02, 0.35, 0.72, 0.94]) {
     const ry = fy + (ballY - fy) * frac
     const rx = fx + (lx - fx) * frac
@@ -415,7 +555,6 @@ export function buildLanternCane({
     gold.push(r)
   }
 
-  // Sculpted gold ball & calyx collar directly under the lantern
   const underBall = ball(0.072, 1)
   underBall.translate(lx, ballY + 0.04, lz)
   gold.push(underBall)
@@ -429,9 +568,8 @@ export function buildLanternCane({
   cup.translate(lx, ballY + 0.08, lz)
   gold.push(cup)
 
-  // 8 curved cast-gold vertical ribs wrapping around the glowing lantern core
   const ribRx = 0.245
-  const ribRy = 0.275
+  const ribRy = 0.285
   for (let k = 0; k < 8; k++) {
     const th = (k / 8) * TAU
     const c = Math.cos(th)
@@ -446,13 +584,11 @@ export function buildLanternCane({
     gold.push(tube(pts, 0.017, {n: 5, steps: 10}))
   }
 
-  // Equatorial gold hoop around the 8 ribs
   const eq = ring(ribRx, 0.018, {n: 16, m: 6})
   eq.rotateX(PI / 2)
   eq.translate(lx, ly, lz)
   gold.push(eq)
 
-  // Turned gold finial cap on top of the lantern
   const finial = turned([
     [0.13, 0],
     [0.11, 0.03],
@@ -464,7 +600,6 @@ export function buildLanternCane({
   finial.translate(lx, ly + ribRy - 0.02, lz)
   gold.push(finial)
 
-  // Warm pale glowing ovoid lamp core inside the 8 ribs
   const lampCore = ball(1, 2)
   lampCore.scale(ribRx * 0.86, ribRy * 0.88, ribRx * 0.86)
   lampCore.translate(lx, ly, lz)
@@ -473,15 +608,13 @@ export function buildLanternCane({
 }
 
 /**
- * Build the round wooden podium (x from -1.08 to 1.79 -> center x = 0.355, R = 1.435, top y = 1.05, h = 0.35)
- * with a cast-gold rim hoop and vertical side moldings.
+ * Build the round wooden podium (x from -1.08 to 1.79 -> center x = 0.355, R = 1.435, top y = 1.05, h = 0.35).
  */
 export function buildPodium({center = [0.355, 0.70, -10.4], radius = 1.435, height = 0.35} = {}) {
   const [cx, cy, cz] = center
   const wood = []
   const gold = []
 
-  // Turned wooden drum & beveled top deck
   const drum = turned([
     [radius * 1.02, 0],
     [radius * 1.02, 0.05],
@@ -495,7 +628,6 @@ export function buildPodium({center = [0.355, 0.70, -10.4], radius = 1.435, heig
   drum.translate(cx, cy, cz)
   wood.push(drum)
 
-  // Cast-gold hoops around upper & lower rims of the podium
   const topHoop = ring(radius * 1.01, 0.024, {n: 28, m: 6})
   topHoop.rotateX(PI / 2)
   topHoop.translate(cx, cy + height - 0.03, cz)
@@ -506,7 +638,6 @@ export function buildPodium({center = [0.355, 0.70, -10.4], radius = 1.435, heig
   botHoop.translate(cx, cy + 0.03, cz)
   gold.push(botHoop)
 
-  // Subtle decorative vertical brass strips around the front face of the podium drum
   for (let k = 0; k < 12; k++) {
     const th = (k / 12) * TAU
     const bx = cx + Math.cos(th) * (radius * 0.99)
