@@ -20,7 +20,7 @@ export const LOOK = {
   tin: ['steel', {a: '#ccd2d4', b: '#747c80', wear: 0.3}],
   water: ['water', {a: '#2fa7b5', b: '#0e5a72', k: [0.8]}],
   foam: ['water', {a: '#f0ffff', b: '#c8f2f2', c: '#ffffff', k: [0.8]}],
-  linen: ['cloth', {a: '#f6e6c8', b: '#c4ac8a', k: [260, 1], wear: 0.3, side: 'both'}],
+  linen: ['cloth', {a: '#e6dcc0', b: '#bfb294', k: [260, 1], wear: 0.25, side: 'both'}],
   blue: ['cloth', {a: '#3f8fd0', b: '#24588a', k: [260, 0.4], wear: 0.2}],
   bamboo: ['wood', {a: '#d2933c', b: '#845420', c: '#c9a874', along: 'x', wear: 0.3, rough: 0.45, smooth: 50}],
   lamp: ['lamp', {a: '#ffb400', b: '#c96a1c', c: '#ffe04a', k: [1.2]}],
