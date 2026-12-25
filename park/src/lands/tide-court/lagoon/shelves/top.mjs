@@ -6,23 +6,30 @@ import {LOOK} from './looks.mjs'
 
 const ROOF = 2.095,
   Z = -11.31
-const CORAL = {a: '#e8743f', b: '#8f4228', c: '#c4582c', wear: 0.18},
-  RED = {a: '#d8472f', b: '#80281c', c: '#ac3020', wear: 0.18},
-  TEAL = {a: '#52c4bc', b: '#24808a', c: '#c4efe6', wear: 0.15},
-  ARM = {a: '#f4705c', smooth: 40, wear: 0, scale: 0.45}, // the same as the coral Plip, so they are one mesh
-  GLOW = {a: '#ff7a58', b: '#a83c30', c: '#ffc9a0', k: [0.45]}
+const CORAL = {a: '#e8743f', b: '#8f4228', c: '#f4d6b8', k: [0.6], rough: 0.16, wear: 0.22},
+  RED = {a: '#d8472f', b: '#80281c', c: '#f2ccb0', k: [0.6], rough: 0.16, wear: 0.22},
+  TEAL = {a: '#52c4bc', b: '#24808a', c: '#d8f4ec', k: [0.6], rough: 0.16, wear: 0.2},
+  ARM = {a: '#f4705c', smooth: 40, wear: 0, scale: 0.45}, // shares mesh with the coral Plip
+  // matches the coral Plip's worn lighter-peach mesh (0 extra meshes!)
+  ARM_EDGE = {a: '#' + new T.Color('#f4705c').lerp(new T.Color('#fff6dc'), 0.25).getHexString(), smooth: 40, wear: 0, scale: 0.45, rough: 0.8, coat: 0},
+  BEAD_GLASS = {a: '#e8faff', b: '#84c8dc', k: [0.24], smooth: 60}
 
 function tower(s) {
   const x = -1.35,
-    put = (material, look, profile, n = 16) => s.add(material, turned(profile, n), {at: [x, 0, Z - 0.02], size: [1, 1, 0.42], ...look})
-  put('enamel', CORAL, [[0, ROOF], [0.55, ROOF], [0.6, 2.135], [0.6, 2.23], [0.56, 2.275], [0, 2.28]])
-  put('ceramic', TEAL, [[0, 2.27], [0.38, 2.275], [0.42, 2.31], [0.39, 2.34], [0.49, 2.43], [0.515, 2.52], [0.5, 2.6], [0.43, 2.71], [0.37, 2.745], [0.31, 2.75], [0.31, 2.785], [0, 2.785]])
-  put('enamel', CORAL, [[0, 2.78], [0.5, 2.78], [0.565, 2.825], [0.565, 2.905], [0.515, 2.955], [0, 2.955]])
-  put('enamel', RED, [[0, 2.945], [0.33, 2.95], [0.37, 2.99], [0.34, 3.02], [0.385, 3.07], [0.385, 3.18], [0.34, 3.23], [0.37, 3.255], [0.29, 3.265], [0.29, 3.3], [0, 3.3]])
-  put('enamel', CORAL, [[0, 3.295], [0.4, 3.295], [0.45, 3.34], [0.45, 3.4], [0.405, 3.445], [0, 3.445]])
-  put('ceramic', TEAL, [[0, 3.435], [0.23, 3.44], [0.27, 3.475], [0.245, 3.505], [0.27, 3.535], [0.27, 3.615], [0.23, 3.66], [0, 3.66]], 12)
+    put = (material, look, profile, n = 18) => s.add(material, turned(profile, n), {at: [x, 0, Z - 0.02], size: [1, 1, 0.44], ...look})
+  // glazed clay rings with thicker, softer rounded edges
+  put('ceramic', CORAL, [[0, ROOF], [0.54, ROOF], [0.6, 2.125], [0.62, 2.18], [0.605, 2.24], [0.55, 2.278], [0, 2.28]])
+  put('ceramic', TEAL, [[0, 2.27], [0.38, 2.275], [0.43, 2.31], [0.4, 2.345], [0.49, 2.42], [0.525, 2.52], [0.51, 2.61], [0.44, 2.71], [0.37, 2.75], [0.31, 2.755], [0.31, 2.785], [0, 2.785]])
+  put('ceramic', CORAL, [[0, 2.78], [0.49, 2.78], [0.56, 2.815], [0.58, 2.868], [0.565, 2.92], [0.51, 2.955], [0, 2.955]])
+  put('ceramic', RED, [[0, 2.945], [0.33, 2.95], [0.38, 2.99], [0.35, 3.025], [0.395, 3.075], [0.395, 3.18], [0.35, 3.235], [0.375, 3.26], [0.29, 3.27], [0.29, 3.3], [0, 3.3]])
+  put('ceramic', CORAL, [[0, 3.295], [0.39, 3.295], [0.455, 3.33], [0.468, 3.375], [0.45, 3.42], [0.4, 3.448], [0, 3.448]])
+  put('ceramic', TEAL, [[0, 3.435], [0.23, 3.44], [0.275, 3.475], [0.25, 3.505], [0.28, 3.54], [0.28, 3.615], [0.23, 3.66], [0, 3.66]], 14)
+  // small glaze chips here and there showing pale clay underneath
+  for (const [dx, y, r] of [[0.28, 2.22, 0.032], [-0.24, 2.88, 0.028], [0.16, 3.38, 0.024]]) {
+    s.add('wood', block(r, r * 0.65, 0.016, 0.004), {at: [x + dx, y, Z - 0.02 + 0.23], turn: [0, 0, 0.25], ...LOOK.woodPale})
+  }
   // the maker's mark on the big cup: one drop
-  s.add('vinyl', slab([[0, 0.12], [0.035, 0.05], [0.068, -0.015], [0.052, -0.065], [0, -0.09], [-0.052, -0.065], [-0.068, -0.015], [-0.035, 0.05]], 0.03, 0.01), {at: [x, 2.52, Z - 0.02 + 0.21 - 0.012], ...LOOK.pale})
+  s.add('vinyl', slab([[0, 0.12], [0.035, 0.05], [0.068, -0.015], [0.052, -0.065], [0, -0.09], [-0.052, -0.065], [-0.068, -0.015], [-0.035, 0.05]], 0.03, 0.01), {at: [x, 2.52, Z - 0.02 + 0.22 - 0.012], ...LOOK.pale})
   // the tip is not a tip
   plip(s, [x, 3.655, Z - 0.02], {high: 0.36, color: ARM.a})
 }
@@ -30,26 +37,28 @@ function tower(s) {
 function sign(s) {
   const c = [0.29, 2.74, Z],
     face = [PI / 2, 0, 0]
-  s.add('ceramic', turned([[0, 0], [0.6, 0], [0.62, 0.03], [0.6, 0.06], [0, 0.066]], 28), {at: [c[0], c[1], Z - 0.07], turn: face, ...LOOK.field})
-  // a flat band with two cut edges, so one shines while the other stays dark
-  s.add('brass', turned([[0.66, 0], [0.66, 0.072], [0.635, 0.1], [0.545, 0.1], [0.52, 0.072], [0.52, 0]], 28), {at: [c[0], c[1], Z - 0.05], turn: face, ...LOOK.brass})
-  for (let i = 0; i < 8; i++) {
-    const a = ((i + 0.5) / 8) * TAU
-    s.add('brass', turned([[0.028, 0], [0.022, 0.018], [0, 0.026]], 8), {at: [c[0] + 0.59 * Math.cos(a), c[1] + 0.59 * Math.sin(a), Z + 0.052], turn: face, ...LOOK.brass})
+  // two-tone inlaid wood backing (warm dark wood disc) inside a riveted brass ring
+  s.add('wood', turned([[0, 0], [0.6, 0], [0.62, 0.03], [0.6, 0.062], [0, 0.066]], 28), {at: [c[0], c[1], Z - 0.07], turn: face, ...LOOK.woodDark})
+  // brass ring with two cut edges and 12 rivets
+  s.add('brass', turned([[0.66, 0], [0.66, 0.074], [0.635, 0.104], [0.545, 0.104], [0.52, 0.074], [0.52, 0]], 28), {at: [c[0], c[1], Z - 0.05], turn: face, ...LOOK.brass})
+  for (let i = 0; i < 12; i++) {
+    const a = ((i + 0.5) / 12) * TAU
+    s.add('brass', turned([[0.025, 0], [0.02, 0.016], [0, 0.024]], 8), {at: [c[0] + 0.59 * Math.cos(a), c[1] + 0.59 * Math.sin(a), Z + 0.054], turn: face, ...LOOK.brass})
   }
+  // pale inlaid wood spiral rising cleanly from the dark wood disc
   const out = [],
     back = []
   for (let i = 0; i <= 56; i++) {
     const t = i / 56,
       a = 0.6 * PI - t * 2 * TAU,
       r = 0.03 + 0.48 * t,
-      w = 0.02 + 0.075 * t,
+      w = 0.02 + 0.074 * t,
       wide = Math.min(0.55, r + w), // the outer end runs in under the rim
       near = Math.max(0.004, r - w)
     out.push([wide * Math.cos(a), wide * Math.sin(a)])
     back.push([near * Math.cos(a), near * Math.sin(a)])
   }
-  s.add('ceramic', slab([...out, ...back.reverse()], 0.055, 0.016), {at: [c[0], c[1], Z - 0.015], a: '#efd29c', b: '#b08a54', c: '#fff0d0', k: [0.3], rough: 0.35, wear: 0.2})
+  s.add('wood', slab([...out, ...back.reverse()], 0.052, 0.014), {at: [c[0], c[1], Z - 0.014], ...LOOK.woodPale})
   // its cradle: a foot plank, two chocks cut to the curve, and a strap back to the wall
   s.add('wood', block(1.06, 0.035, 0.3, 0.01), {at: [c[0], ROOF + 0.012, Z - 0.03], ...LOOK.woodDark})
   for (const e of [-1, 1]) {
@@ -93,20 +102,28 @@ function float(s, x, y, glass) {
   s.add('brass', turned([[0.07, 0], [0.06, 0.015], [0.03, 0.025], [0, 0.027]], 10), {at: [x, top + 0.07, -11.55], turn: [PI / 2, 0, 0], ...LOOK.brass})
 }
 
-/** One stalk of tide fern: a ribbon that twists once on its way from a over m to b and ends in a glass bead. */
-function stalk(s, a, m, b, wide) {
+/** One stalk of tide fern: a thin flat ribbon (5-6 cm wide, <= 1 cm thick) twisting like a streamer with lighter edges and a 3 cm clear glass tip bead. */
+function stalk(s, a, m, b, spin = 1) {
   const path = new T.CatmullRomCurve3([V(a), V(m), V(b)]),
-    N = 10,
-    rows = []
+    N = 14,
+    rows = [],
+    edgeL = [],
+    edgeR = []
   for (let i = 0; i <= N; i++) {
     const t = i / N,
       p = path.getPoint(t),
-      up = path.getTangent(t),
-      side = V(1, 0, 0).applyAxisAngle(V(0, 1, 0), 0.35 + t * PI),
+      up = path.getTangent(t).normalize(),
+      // twist ~250 deg along the length so front, thin edge, and back show clearly in turn
+      ang = 0.25 + spin * t * 1.4 * PI,
+      ref = V(Math.cos(ang), 0, Math.sin(ang)),
+      side = ref.clone().addScaledVector(up, -ref.dot(up)).normalize(),
       flat = side.clone().cross(up).normalize(),
-      w = wide * (0.75 + 0.9 * Math.sin(PI * Math.min(1, t * 0.8 + 0.12))) * (1 - 0.5 * t),
-      thick = 0.028
-    rows.push([[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([u, v]) => p.clone().addScaledVector(side, u * w).addScaledVector(flat, v * thick)))
+      // 5–6 cm total width (halfW 0.026–0.030), <= 1 cm thick (halfT 0.0045)
+      halfW = 0.028 * (0.85 + 0.22 * Math.sin(PI * t)) * (1 - 0.18 * t),
+      halfT = 0.0042
+    rows.push([[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([u, v]) => p.clone().addScaledVector(side, u * halfW).addScaledVector(flat, v * halfT)))
+    edgeL.push(p.clone().addScaledVector(side, -halfW).toArray())
+    edgeR.push(p.clone().addScaledVector(side, halfW).toArray())
   }
   const pos = []
   for (let i = 0; i < N; i++)
@@ -115,14 +132,18 @@ function stalk(s, a, m, b, wide) {
       for (const q of [rows[i][k], rows[i + 1][n], rows[i][n], rows[i][k], rows[i + 1][k], rows[i + 1][n]]) pos.push(q.x, q.y, q.z)
     }
   s.add('vinyl', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...ARM})
-  s.add('lamp', ball(wide * 0.7, 2), {at: [b[0], b[1] + wide * 0.55, b[2]], smooth: 60, ...GLOW})
+  // lighter edges along both sides of the twisting ribbon
+  for (const edge of [edgeL, edgeR]) s.add('vinyl', tube(edge, 0.0048, {n: 4, straight: true}), {...ARM_EDGE})
+  // clear 3 cm glass bead (radius 0.015 m) perched on the tip
+  const tip = path.getPoint(1).addScaledVector(path.getTangent(1).normalize(), 0.018)
+  s.add('glass', ball(0.016, 1), {at: tip.toArray(), ...BEAD_GLASS})
 }
 
 /** A squat jar of bath salts with a knobbed lid. */
 function jar(s, x, z, k) {
   const put = (material, look, profile) => s.add(material, turned(profile.map(([r, y]) => [r * k, y * k]), 12), {at: [x, ROOF, z], ...look})
   put('ceramic', TEAL, [[0, 0], [0.13, 0], [0.17, 0.04], [0.175, 0.15], [0.14, 0.2], [0, 0.2]])
-  put('enamel', CORAL, [[0, 0.195], [0.155, 0.2], [0.16, 0.235], [0.11, 0.27], [0, 0.275]])
+  put('ceramic', CORAL, [[0, 0.195], [0.155, 0.2], [0.16, 0.235], [0.11, 0.27], [0, 0.275]])
   put('brass', LOOK.brass, [[0.025, 0.27], [0.05, 0.305], [0.035, 0.34], [0, 0.35]])
 }
 
@@ -132,9 +153,10 @@ function pots(s) {
   }
   pot(-3.8, Z - 0.03, [[0, ROOF], [0.2, ROOF], [0.23, 2.125], [0.21, 2.14], [0.29, 2.18], [0.305, 2.24], [0.285, 2.252], [0.305, 2.265], [0.27, 2.34], [0.3, 2.365], [0.285, 2.39], [0.23, 2.39], [0.21, 2.36], [0, 2.36]], TEAL)
   pot(3.25, Z - 0.02, [[0, ROOF], [0.25, ROOF], [0.29, 2.135], [0.26, 2.165], [0.37, 2.23], [0.415, 2.33], [0.39, 2.35], [0.415, 2.375], [0.4, 2.47], [0.33, 2.54], [0.365, 2.57], [0.35, 2.6], [0.29, 2.6], [0.27, 2.565], [0, 2.565]], LOOK.field)
-  const fern = (x, z, list) => list.forEach(([foot, y, mx, my, tx, ty, w, dz = 0]) => stalk(s, [x + foot, y, z], [x + mx, my, z + dz], [x + tx, ty, z + dz * 1.4], w))
-  fern(-3.8, Z - 0.03, [[0, 2.33, 0.05, 2.75, -0.02, 3.17, 0.1], [-0.08, 2.33, -0.27, 2.6, -0.33, 2.94, 0.085, 0.05], [0.08, 2.33, 0.28, 2.62, 0.33, 3.0, 0.085, 0.05], [-0.04, 2.33, -0.13, 2.5, -0.2, 2.68, 0.07, 0.12]])
-  fern(3.25, Z - 0.02, [[0, 2.55, -0.06, 3.02, 0.02, 3.52, 0.125], [-0.1, 2.55, -0.37, 2.86, -0.47, 3.24, 0.105, 0.05], [0.1, 2.55, 0.35, 2.9, 0.46, 3.32, 0.105, 0.05], [-0.06, 2.55, -0.18, 2.78, -0.28, 2.98, 0.085, 0.13], [0.06, 2.55, 0.2, 2.74, 0.27, 2.92, 0.085, 0.13]])
+  const fern = (x, z, list) => list.forEach(([foot, y, mx, my, tx, ty, spin, dz = 0]) => stalk(s, [x + foot, y, z], [x + mx, my, z + dz], [x + tx, ty, z + dz * 1.4], spin))
+  // four twisting ribbon stalks in the left pot, five in the right pot
+  fern(-3.8, Z - 0.03, [[0, 2.33, 0.05, 2.75, -0.02, 3.17, 1], [-0.08, 2.33, -0.27, 2.6, -0.33, 2.94, -1, 0.05], [0.08, 2.33, 0.28, 2.62, 0.33, 3.0, 1, 0.05], [-0.04, 2.33, -0.13, 2.5, -0.2, 2.68, -1, 0.12]])
+  fern(3.25, Z - 0.02, [[0, 2.55, -0.06, 3.02, 0.02, 3.52, 1], [-0.1, 2.55, -0.37, 2.86, -0.47, 3.24, -1, 0.05], [0.1, 2.55, 0.35, 2.9, 0.46, 3.32, 1, 0.05], [-0.06, 2.55, -0.18, 2.78, -0.28, 2.98, -1, 0.13], [0.06, 2.55, 0.2, 2.74, 0.27, 2.92, 1, 0.13]])
 }
 
 // middle and radius of each hoop of the chain, left to right
