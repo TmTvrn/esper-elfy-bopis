@@ -209,7 +209,8 @@ function measure(g, sharp = 24) {
   }
   const rim = new Float32Array(9 * n).fill(FAR),
     nook = new Float32Array(9 * n).fill(FAR),
-    limit = Math.cos((sharp * PI) / 180)
+    limit = Math.cos((sharp * PI) / 180),
+    flat = [] // [triangle, side, neighbor]: sides where the face just goes on
   for (const list of sides.values()) {
     if (list.length < 2) continue
     for (const x of list) {
@@ -218,13 +219,34 @@ function measure(g, sharp = 24) {
       let y = -1
       for (const z of list) if (z !== x) y = z
       const u = (y / 3) | 0
-      if (N[3 * t] * N[3 * u] + N[3 * t + 1] * N[3 * u + 1] + N[3 * t + 2] * N[3 * u + 2] > limit) continue
+      if (N[3 * t] * N[3 * u] + N[3 * t + 1] * N[3 * u + 1] + N[3 * t + 2] * N[3 * u + 2] > limit) {
+        flat.push([t, k, u])
+        continue
+      }
       // is the far corner of the neighbor below this face (outer edge) or above it (inner corner)?
       const f = 3 * (3 * u + (y % 3)),
         o = 3 * (3 * t + ((k + 1) % 3)),
         side = (P[f] - P[o]) * N[3 * t] + (P[f + 1] - P[o + 1]) * N[3 * t + 1] + (P[f + 2] - P[o + 2]) * N[3 * t + 2],
         to = side < 0 ? rim : nook
       for (let q = 0; q < 3; q++) to[9 * t + 3 * q + k] = q === k ? H[3 * t + k] : 0
+    }
+  }
+  // A face is cut into triangles, and the wear must not show it: every triangle also learns the longest sharp edge of the one beside it.
+  for (const own of [rim, nook]) {
+    const before = own.slice()
+    for (const [t, k, u] of flat) {
+      let best = 0
+      for (let e = 0; e < 3; e++) {
+        if (before[9 * u + e] === FAR) continue
+        const i = 9 * u + 3 * ((e + 1) % 3),
+          j = 9 * u + 3 * ((e + 2) % 3)
+        a.fromArray(P, i)
+        b.fromArray(P, j).sub(a)
+        const long = b.length()
+        if (long <= best) continue
+        best = long
+        for (let q = 0; q < 3; q++) own[9 * t + 3 * q + k] = c.fromArray(P, 9 * t + 3 * q).sub(a).cross(b).length() / long
+      }
     }
   }
   g.setAttribute('rim3', new T.BufferAttribute(rim, 3))

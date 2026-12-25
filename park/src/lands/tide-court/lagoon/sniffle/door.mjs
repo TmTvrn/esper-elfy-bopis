@@ -110,8 +110,8 @@ function waveCurl(side) {
 /** One broad carved stone sunrise-ripple arch band (9 cm thick band, chamfered cut edge, flat cut ends). */
 function sunriseArc(rx, ry, bandW, depth, zMid) {
   const N = 18,
-    a0 = 0.07 * PI,
-    a1 = 0.93 * PI,
+    a0 = -0.12 * PI,
+    a1 = 1.12 * PI,
     hw = bandW * 0.5,
     hz = depth * 0.5,
     bev = 0.014
@@ -227,17 +227,17 @@ export function door(s) {
   nose(s)
 }
 
-/** Proud carved crown standing on the upper edge of the SNIFFLE sign: 0.45 m drop in the middle + three stepped 9 cm sunrise ripple arcs up to 1.5 m wide. */
+/** Proud carved crown standing on the upper edge of the SNIFFLE sign: 0.45 m drop in the middle + three broad ripple arcs behind it like a sunrise. */
 function crest(s) {
   doorPart(s, 'crest', [-0.02, 2.74, 0.0]).rotateZ(SIGN.tilt / 2)
   // Center drop (0.45 m tall) from the shared lagoon emblem, standing proud in front
   const {drop} = emblem()
   drop.translate(0, -0.3, 0)
   s.add('stone', drop, {into: 'crest', at: [0, 0.04, 0.03], size: [0.82, 0.81, 1.5], ...RIB})
-  // Three broad 9 cm sunrise ripple arcs fanning up and outward behind the drop, each step lower and further back, outer 1.5 m wide
-  s.add('stone', sunriseArc(0.36, 0.54, 0.09, 0.13, -0.03), {into: 'crest', ...RIB})
-  s.add('stone', sunriseArc(0.55, 0.46, 0.09, 0.13, -0.09), {into: 'crest', ...WARM})
-  s.add('stone', sunriseArc(0.75, 0.37, 0.09, 0.13, -0.15), {into: 'crest', ...RIB})
+  // Three broad 9 cm sunrise ripple arcs fanning up and outward behind the drop, each wider, higher and further back, their feet behind the sign
+  s.add('stone', sunriseArc(0.36, 0.36, 0.13, 0.2, -0.04), {into: 'crest', ...RIB})
+  s.add('stone', sunriseArc(0.56, 0.5, 0.13, 0.2, -0.13), {into: 'crest', ...WARM})
+  s.add('stone', sunriseArc(0.78, 0.64, 0.14, 0.2, -0.22), {into: 'crest', ...RIB})
 }
 
 function sign(s) {

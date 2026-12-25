@@ -102,7 +102,7 @@ function float(s, x, y, glass) {
   s.add('brass', turned([[0.07, 0], [0.06, 0.015], [0.03, 0.025], [0, 0.027]], 10), {at: [x, top + 0.07, -11.55], turn: [PI / 2, 0, 0], ...LOOK.brass})
 }
 
-/** One stalk of tide fern: a thin flat ribbon (5-6 cm wide, <= 1 cm thick) twisting like a streamer with lighter edges and a 3 cm clear glass tip bead. */
+/** One stalk of tide fern: a flat ribbon (13 cm wide, 2 cm thick) twisting like a streamer with lighter edges and a 6 cm clear glass tip bead. */
 function stalk(s, a, m, b, spin = 1) {
   const path = new T.CatmullRomCurve3([V(a), V(m), V(b)]),
     N = 14,
@@ -113,14 +113,13 @@ function stalk(s, a, m, b, spin = 1) {
     const t = i / N,
       p = path.getPoint(t),
       up = path.getTangent(t).normalize(),
-      // twist ~250 deg along the length so front, thin edge, and back show clearly in turn
-      ang = 0.25 + spin * t * 1.4 * PI,
+      // half a turn along the length, so the broad side shows most of the way
+      ang = spin * (t - 0.35) * 0.95 * PI,
       ref = V(Math.cos(ang), 0, Math.sin(ang)),
       side = ref.clone().addScaledVector(up, -ref.dot(up)).normalize(),
       flat = side.clone().cross(up).normalize(),
-      // 5–6 cm total width (halfW 0.026–0.030), <= 1 cm thick (halfT 0.0045)
-      halfW = 0.028 * (0.85 + 0.22 * Math.sin(PI * t)) * (1 - 0.18 * t),
-      halfT = 0.0042
+      halfW = 0.068 * (0.85 + 0.22 * Math.sin(PI * t)) * (1 - 0.18 * t),
+      halfT = 0.01
     rows.push([[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([u, v]) => p.clone().addScaledVector(side, u * halfW).addScaledVector(flat, v * halfT)))
     edgeL.push(p.clone().addScaledVector(side, -halfW).toArray())
     edgeR.push(p.clone().addScaledVector(side, halfW).toArray())
@@ -133,10 +132,10 @@ function stalk(s, a, m, b, spin = 1) {
     }
   s.add('vinyl', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...ARM})
   // lighter edges along both sides of the twisting ribbon
-  for (const edge of [edgeL, edgeR]) s.add('vinyl', tube(edge, 0.0048, {n: 4, straight: true}), {...ARM_EDGE})
-  // clear 3 cm glass bead (radius 0.015 m) perched on the tip
-  const tip = path.getPoint(1).addScaledVector(path.getTangent(1).normalize(), 0.018)
-  s.add('glass', ball(0.016, 1), {at: tip.toArray(), ...BEAD_GLASS})
+  for (const edge of [edgeL, edgeR]) s.add('vinyl', tube(edge, 0.011, {n: 4, straight: true}), {...ARM_EDGE})
+  // clear glass bead perched on the tip
+  const tip = path.getPoint(1).addScaledVector(path.getTangent(1).normalize(), 0.03)
+  s.add('glass', ball(0.032, 1), {at: tip.toArray(), ...BEAD_GLASS})
 }
 
 /** A squat jar of bath salts with a knobbed lid. */
