@@ -1,57 +1,103 @@
 // Beside and on the front of the table: bucket, landing net, brass rings and the towel.
-import {T, V, turned, tube, ring, TAU, PI} from '../../../../style/pbr/kit.mjs'
+import {T, V, block, turned, tube, ball, ring, warp, TAU, PI} from '../../../../style/pbr/kit.mjs'
 import {put, sheet} from './shapes.mjs'
 
 export function bucket(s, x, z) {
   const at = [x, 0.004, z],
     o = {at}
-  put(s, 'tin', turned([[0, 0], [0.118, 0], [0.128, 0.012], [0.124, 0.024], [0.154, 0.286], [0.165, 0.29], [0.167, 0.302], [0.16, 0.31], [0.149, 0.305], [0.144, 0.29], [0.117, 0.04], [0, 0.04]], 20), o)
+  // hammered pale metal body with stepped base chime and thick rolled rim
+  const body = warp(
+    turned([[0, 0], [0.118, 0], [0.128, 0.012], [0.124, 0.024], [0.132, 0.09], [0.14, 0.16], [0.148, 0.23], [0.154, 0.286], [0.166, 0.292], [0.168, 0.304], [0.16, 0.312], [0.149, 0.306], [0.144, 0.29], [0.117, 0.04], [0, 0.04]], 18),
+    (px, py, pz) => {
+      if (py < 0.035 || py > 0.278) return [px, py, pz]
+      const a = Math.atan2(px, pz),
+        dent = 1 + 0.016 * Math.sin(a * 7 + py * 28) * Math.cos(a * 4 - py * 19)
+      return [px * dent, py, pz * dent]
+    },
+  )
+  put(s, 'tin', body, o)
   const R = y => 0.124 + ((y - 0.024) / 0.262) * 0.03
-  for (const y of [0.065, 0.205]) put(s, 'tin', turned([[R(y) - 0.002, y - 0.012], [R(y) + 0.008, y - 0.007], [R(y + 0.01) + 0.008, y + 0.007], [R(y) - 0.002, y + 0.014]], 20), o)
-  put(s, 'water', new T.CircleGeometry(0.142, 20).rotateX(-PI / 2), {at: [x, 0.262, z]})
-  // the wave mark, wrapped round the front
-  const wrap = (a, y, out = 0.004) => [(R(y) + out) * Math.sin(a), y, (R(y) + out) * Math.cos(a)]
-  for (const [line, w] of [[[[-0.68, 0.125], [-0.33, 0.19], [0, 0.145], [0.32, 0.18], [0.52, 0.212], [0.68, 0.18], [0.52, 0.158]], 0.018], [[[-0.5, 0.096], [-0.1, 0.126], [0.25, 0.103], [0.62, 0.13]], 0.01]])
-    put(s, 'blue', tube(line.map(([a, y]) => wrap(a, y)), t => w * (0.35 + 0.65 * Math.sin(PI * (0.08 + 0.84 * t))), {n: 6}), o)
-  // ears, and the handle let down to the front
+  // two subtle reinforcing beads
+  for (const y of [0.068, 0.215]) put(s, 'tin', turned([[R(y) - 0.002, y - 0.009], [R(y) + 0.006, y - 0.004], [R(y + 0.008) + 0.006, y + 0.005], [R(y) - 0.002, y + 0.01]], 18), o)
+  put(s, 'water', new T.CircleGeometry(0.142, 18).rotateX(-PI / 2), {at: [x, 0.262, z]})
+  // clear band of three even waves around the front (0.02 thick, 0.05 high) + thin line below it
+  const wrap = (a, y, out = 0.005) => [(R(y) + out) * Math.sin(a), y, (R(y) + out) * Math.cos(a)]
+  const wavePts = Array.from({length: 31}, (_, i) => {
+    const t = i / 30,
+      a = -1.12 + 2.24 * t,
+      y = 0.155 + 0.025 * Math.sin(t * 3 * TAU)
+    return wrap(a, y, 0.006)
+  })
+  put(s, 'blue', tube(wavePts, 0.01, {n: 6, straight: true}), o)
+  const underPts = Array.from({length: 19}, (_, i) => wrap(-1.1 + (2.2 * i) / 18, 0.106, 0.005))
+  put(s, 'blue', tube(underPts, 0.0045, {n: 5, straight: true}), o)
+  // two riveted brass lug ears + eyelets
   for (const e of [-1, 1]) {
-    put(s, 'brass', turned([[0.022, 0], [0.022, 0.008], [0.012, 0.014], [0, 0.015]], 8), {at: [x + e * 0.151, 0.262, z], turn: [0, 0, -e * PI / 2]})
+    const ex = x + e * 0.152
+    put(s, 'brass', block(0.014, 0.036, 0.042, 0.004), {at: [ex, 0.266, z]})
+    for (const dz of [-0.013, 0.013]) put(s, 'brass', ball(0.0045, 0), {at: [ex + e * 0.007, 0.266, z + dz]})
+    put(s, 'brass', ring(0.013, 0.004, {n: 10, m: 4}), {at: [ex + e * 0.012, 0.266, z], turn: [0, PI / 2, 0]})
   }
-  put(s, 'brass', tube([[-0.165, 0.262, 0], [-0.182, 0.17, 0.07], [-0.122, 0.095, 0.132], [0, 0.07, 0.16], [0.122, 0.095, 0.132], [0.182, 0.17, 0.07], [0.165, 0.262, 0]], 0.0065, {n: 6}), o)
-  put(s, 'bamboo', tube([[-0.04, 0.071, 0.16], [0.04, 0.071, 0.16]], 0.016, {n: 8, straight: true}), o)
+  // wire bail handle resting down across the front + turned wooden grip
+  put(s, 'brass', tube([[-0.165, 0.266, 0], [-0.182, 0.17, 0.07], [-0.122, 0.095, 0.132], [0, 0.071, 0.16], [0.122, 0.095, 0.132], [0.182, 0.17, 0.07], [0.165, 0.266, 0]], 0.0055, {n: 6}), o)
+  put(s, 'bamboo', turned([[0, -0.046], [0.013, -0.046], [0.017, -0.038], [0.014, -0.02], [0.0155, 0], [0.014, 0.02], [0.017, 0.038], [0.013, 0.046], [0, 0.046]], 10), {at: [x, 0.075, z + 0.16], turn: [0, 0, PI / 2]})
 }
 
 export function net(s) {
   const grip = V(-0.815, 0.868, -3.19),
     C = V(-0.455, 0.172, -3.055),
-    [rx, ry] = [0.138, 0.158],
+    R = 0.148, // round hoop
     lean = 0.48,
     // a point of the hoop plane: u across, v along the hoop, d back
     at = (u, v, d = 0) => [C.x + u * Math.cos(lean) - v * Math.sin(lean), C.y + u * Math.sin(lean) + v * Math.cos(lean), C.z - d],
-    top = V(at(0, ry))
-  put(s, 'bamboo', tube([grip.toArray(), top.toArray()], 0.017, {n: 9, straight: true}))
-  put(s, 'brass', tube([grip.clone().lerp(top, 0.91).toArray(), grip.clone().lerp(top, 1.02).toArray()], 0.022, {n: 9, straight: true}))
-  put(s, 'bamboo', tube(Array.from({length: 24}, (_, i) => at(rx * Math.cos((i / 24) * TAU), ry * Math.sin((i / 24) * TAU))), 0.011, {n: 8, closed: true, steps: 48}))
-  // the bag hangs by its weight: cords on the slant, diamonds of 35 mm, resting on the floor where it reaches it
-  const point = (u, v) => {
-    const sag = 0.17 * Math.max(0, 1 - (u / rx) ** 2 - (v / ry) ** 2) ** 0.6,
-      [x, y, z] = at(u, v, sag * 0.75)
-    return [x, Math.max(0.006, y - sag * 0.55), z]
+    top = V(at(0, R)),
+    dir = top.clone().sub(grip).normalize(),
+    qHandle = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), dir),
+    handleM = p => new T.Matrix4().makeRotationFromQuaternion(qHandle).setPosition(p)
+  // bamboo pole handle with three raised node rings and rounded top cap
+  put(s, 'bamboo', tube([grip.toArray(), top.toArray()], t => 0.0165 + 0.002 * (1 - t), {n: 8, straight: true}))
+  put(s, 'bamboo', ball(0.018, 1), {at: grip.toArray()})
+  for (const t of [0.24, 0.54, 0.79]) put(s, 'bamboo', ring(0.0185, 0.0035, {n: 8, m: 3}), {matrix: handleM(grip.clone().lerp(top, t)), turn: [PI / 2, 0, 0]})
+  // cord wound tightly around the neck joint
+  for (let i = 0; i < 6; i++) {
+    const t = 0.89 + i * 0.018
+    put(s, 'linen', ring(0.0205, 0.0044, {n: 8, m: 3}), {matrix: handleM(grip.clone().lerp(top, t)), turn: [PI / 2, 0, 0]})
   }
-  for (const e of [-1, 1])
-    for (let c = -0.196; c < 0.2; c += 0.049) {
-      // the line v = e * u + c, cut to the hoop
-      const a = 1 / rx ** 2 + 1 / ry ** 2,
-        b = (2 * e * c) / ry ** 2,
-        d = b * b - 4 * a * ((c / ry) ** 2 - 1)
-      if (d <= 0) continue
-      const [from, to] = [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)]
-      const pts = Array.from({length: 13}, (_, j) => {
-        const u = from + ((to - from) * j) / 12
-        return point(u, e * u + c)
-      })
-      put(s, 'linen', tube(pts, 0.0021, {n: 4, straight: true}))
+  // round bent-bamboo hoop + cord lashing ties around it
+  const hoopPts = Array.from({length: 18}, (_, i) => at(R * Math.cos((i / 18) * TAU), R * Math.sin((i / 18) * TAU)))
+  put(s, 'bamboo', tube(hoopPts, 0.011, {n: 6, closed: true, steps: 24}))
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU
+    put(s, 'linen', ball(0.014, 0), {at: at(R * Math.cos(a), R * Math.sin(a))})
+  }
+  // real soft knotted-cord net bag hanging ~15 cm deep behind & below the hoop and folding onto the floor
+  const bagPt = (a, v) => {
+    const rad = R * (1 - 0.56 * v ** 1.35),
+      u = rad * Math.cos(a),
+      w = rad * Math.sin(a),
+      depth = 0.165 * Math.sin(v * PI * 0.58),
+      [px, py, pz] = at(u, w, depth * 0.82),
+      // gravity pulls the bag down; bottom folds gently onto the floor
+      dropY = py - 0.115 * v ** 1.25,
+      fold = dropY < 0.014 ? (0.014 - dropY) * 0.45 : 0
+    return [px + fold * 0.35 * Math.cos(a), Math.max(0.008, dropY) + 0.007 * Math.sin(a * 3) * v * (fold > 0 ? 1 : 0.2), pz - fold * 0.6]
+  }
+  // diamond lattice: 8 clockwise + 8 counter-clockwise knotted cords from hoop rim to gathered pouch bottom
+  const N = 8
+  for (const dirSign of [-1, 1])
+    for (let i = 0; i < N; i++) {
+      const a0 = (i / N) * TAU,
+        pts = Array.from({length: 7}, (_, j) => {
+          const v = j / 6
+          return bagPt(a0 + dirSign * v * 1.45, v)
+        })
+      put(s, 'linen', tube(pts, 0.0038, {n: 4, straight: true}))
     }
+  // two soft horizontal gather rings near the sagging pouch bottom
+  for (const v of [0.55, 0.92]) {
+    const ringPts = Array.from({length: 12}, (_, i) => bagPt((i / 12) * TAU, v))
+    put(s, 'linen', tube(ringPts, 0.0038, {n: 4, closed: true, straight: true}))
+  }
 }
 
 /** A brass ring hanging from a boss that is screwed to a corner post. */

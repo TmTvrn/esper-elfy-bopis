@@ -31,16 +31,16 @@ export function beacon(s) {
   put(s, 'cream', prism([[0.3, -3.67], [0.39, -3.69], [0.4, -3.6], [0.33, -3.59]], WATER - 0.02, WATER + 0.046, 0.01))
   // the keeper: four flat sea-worn stones, each a little smaller, set off and tilted
   const flat = (look, w, h, seed, dx, y, dz, tip, lean) => put(s, look, pebble(w * 0.53, h / 2, w * 0.42, seed, 9), {at: [X + dx, y, Z + dz], turn: [lean, 0.3 * Math.sin(seed), tip]})
-  flat('cream', 0.172, 0.09, 21, 0.008, 0.915, 0, 0.07, 0.02)
-  flat('red', 0.152, 0.082, 25, -0.008, 0.993, 0.006, -0.09, 0.03)
-  flat('cream', 0.122, 0.088, 24, 0.004, 1.07, 0.012, 0.06, 0.04)
-  flat('red', 0.102, 0.07, 26, -0.006, 1.14, 0.014, -0.1, -0.02)
+  flat('cream', 0.21, 0.1, 21, 0.008, 0.915, 0, 0.07, 0.02)
+  flat('gloss', 0.2, 0.11, 25, -0.008, 1.005, 0.006, -0.09, 0.03)
+  flat('cream', 0.165, 0.1, 24, 0.004, 1.1, 0.012, 0.06, 0.04)
+  flat('gloss', 0.145, 0.085, 26, -0.006, 1.182, 0.014, -0.1, -0.02)
   // his face: two dents in the third stone
-  for (const e of [-1, 1]) put(s, 'dark', ball(0.012, 1), {at: [X + 0.004 + e * 0.022, 1.072, Z + 0.052], size: [1, 1.25, 0.55]})
+  for (const e of [-1, 1]) put(s, 'dark', ball(0.015, 1), {at: [X + e * 0.03, 1.102, Z + 0.07], size: [1, 1.25, 0.55]})
   // one arm: a long bent stone from the shoulder that holds the lamp out over the step
-  const reach = [[X - 0.052, 1.0, Z + 0.01], [X - 0.11, 1.075, Z + 0.035], [X - 0.116, 1.2, Z + 0.06], [X - 0.14, 1.262, Z + 0.075], [X - 0.18, 1.268, Z + 0.09]]
+  const reach = [[X - 0.07, 1.01, Z + 0.01], [X - 0.11, 1.075, Z + 0.035], [X - 0.116, 1.2, Z + 0.06], [X - 0.14, 1.262, Z + 0.075], [X - 0.18, 1.268, Z + 0.09]]
   put(s, 'rock', tube(reach, t => 0.031 - 0.017 * t, {n: 5, straight: true}))
-  put(s, 'cream', pebble(0.03, 0.028, 0.03, 41, 7), {at: [X - 0.052, 1.004, Z + 0.012]})
+  put(s, 'cream', pebble(0.032, 0.03, 0.032, 41, 7), {at: [X - 0.07, 1.014, Z + 0.012]})
   // the lantern hangs from it: brass dish and roof, the warm body between four posts
   const [lx, ly, lz] = [X - 0.182, 1.13, Z + 0.092]
   const at = y => ({at: [lx, ly + y, lz]})
