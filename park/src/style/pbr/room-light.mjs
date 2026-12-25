@@ -1,12 +1,12 @@
 // The light that a finished room gives its own surfaces, on top of the park's light field (render/light.mjs):
-//   lamps    up to 14 bulbs, with a real highlight on whatever is smooth
+//   lamps    up to 16 bulbs, with a real highlight on whatever is smooth
 //   dome     one large lit window or ceiling: soft, casts a soft shadow, and throws moving water light if asked
 //   shade    how open every spot is and whether it sees the dome, kept in one small 3D picture of the room
 //   mirror   what the room looks like from its middle, for reflections
 // All of it is read only by the materials of materials.mjs, so the rest of the park does not get slower.
 import * as T from 'three'
 
-export const LAMPS = 14
+export const LAMPS = 16
 const blank = new T.Data3DTexture(new Uint8Array([255, 255]), 1, 1, 1)
 Object.assign(blank, {format: T.RGFormat, unpackAlignment: 1, needsUpdate: true})
 const uTime = {value: 0} // one clock for all rooms

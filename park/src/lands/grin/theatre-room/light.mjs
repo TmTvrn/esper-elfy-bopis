@@ -19,6 +19,8 @@ export const LIGHT = {
     {at: [-8.17, 3.35, -12.4], color: '#ffb24e', power: 0.9, size: 0.08},
     {at: [-5.1, 1.15, -7.4], color: '#ffb24e', power: 0.5, size: 0.12}, // the golden hand
     {at: [-1, 5.4, -6.5], color: '#ffcf9a', power: 0.5, size: 0.4}, // a breath of light for the seats
+    {at: [-7, 5.7, -7.5], color: '#ffd9b4', power: 2.2, size: 0.5}, // a soft one for the faces of the guardian
+    {at: [4.6, 4.6, -7.4], color: '#ffd0a0', power: 1.4, size: 0.5}, // and one for the eyes on the right
   ],
 }
 /** How the lens looks at this room: no drawn edges, because the materials wear by themselves, and shade that stays red instead of turning to the blue of the night. */
