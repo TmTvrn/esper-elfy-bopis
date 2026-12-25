@@ -49,8 +49,8 @@ const cap = (r, open, n = 16) => {
 /** The outer ring of the same surface, from angle `open` in to angle `to`. */
 const band = (r, open, to, n = 16) => turned([open, (open + to) / 2, to].map(a => [r * Math.sin(a), r * Math.cos(a)]), n).rotateX(Math.PI / 2)
 
-/** One eye in head space: ball, iris, pupil and the rim of skin. gaze is in head space. */
-export function eye(b, part, M, c, r, gaze, {iris, edge, irisAngle, pupilAngle, tone, thick = 0.14, wide = 0.985, back = 0.2}) {
+/** One eye in head space: ball, iris, pupil, rim/frame, and optional soft lower lid so the eye sits in the head. gaze is in head space. */
+export function eye(b, part, M, c, r, gaze, {iris, edge, irisAngle, pupilAngle, tone, thick = 0.14, wide = 0.985, back = 0.2, lowerLid, happy = 0}) {
   const at = V(c),
     put = (kind, geo, color, m) => b.add(part, kind, geo, color, {matrix: M.clone().multiply(m)})
   const look = facing(at, V(gaze).normalize())
@@ -58,8 +58,17 @@ export function eye(b, part, M, c, r, gaze, {iris, edge, irisAngle, pupilAngle, 
   put('eye', band(r * 1.02, irisAngle, irisAngle * 0.8), edge, look)
   put('eye', cap(r * 1.02, irisAngle * 0.8), iris, look)
   put('eye', cap(r * 1.045, pupilAngle), '#150f22', look)
-  // the rim of skin the ball sits in
+  // the rim or thin round frame around the eye
   put('skin', new T.TorusGeometry(r * wide, r * thick, 6, 22), tone, new T.Matrix4().setPosition(at.clone().add(V(0, 0, -r * back))))
+  // soft lower eyelid curving under the ball so the eye sits in the head (happy > 0 lifts cheek into a beaming smile)
+  if (lowerLid) {
+    const pts = Array.from({length: 9}, (_, i) => {
+      const a = -0.15 - (i / 8) * (Math.PI - 0.3),
+        lift = happy * r * Math.sin((i / 8) * Math.PI)
+      return [at.x + r * 1.03 * Math.cos(a), at.y + r * 0.96 * Math.sin(a) + lift, at.z + r * (0.28 + 0.12 * Math.sin((i / 8) * Math.PI))]
+    })
+    put('skin', tube(pts, t => r * (0.09 + 0.08 * Math.sin(Math.PI * t)), {n: 5, straight: true}), lowerLid, new T.Matrix4())
+  }
 }
 /** The upper lid of one eye, its edge resting `rest` radians above the middle: a deep cap tipped back, so that it can roll shut without a gap. */
 export function lid(b, part, M, c, r, rest, tone, tilt = 0) {
@@ -71,22 +80,22 @@ export function lid(b, part, M, c, r, rest, tone, tilt = 0) {
     .multiply(new T.Matrix4().setPosition(V(c)))
     .multiply(new T.Matrix4().makeRotationZ(tilt))
     .multiply(new T.Matrix4().makeRotationX(-back))
-  b.add(part, 'skin', shell((u, v) => point((u - 0.5) * TAU, half - (half - 0.04) * v), 18, 5, r * 0.06), tone, {matrix: m})
+  b.add(part, 'skin', shell((u, v) => point((u - 0.5) * TAU, half - (half - 0.04) * v), 16, 4, r * 0.06), tone, {matrix: m})
   b.add(
     part,
     'skin',
     tube(
       Array.from({length: 11}, (_, i) => point((i / 10 - 0.5) * 3.6, half, 1.004)),
       r * 0.075,
-      {n: 5, steps: 30},
+      {n: 5, steps: 24},
     ),
     tone,
     {matrix: m},
   )
 }
 
-/** A long hand with three fingers. wrist, where the fingers point, where the back of the hand faces. curl: how far the tips rise. */
-export function hand(b, part, wrist, along, back, tone, {size = 1, curl = 0, spread = 0.42} = {}) {
+/** A slender hand with four long fingers that rests its weight on the rim. */
+export function hand(b, part, wrist, along, back, tone, {size = 1, curl = 0, spread = 0.24} = {}) {
   const W = V(wrist),
     F = V(along).normalize(),
     N = V(back).normalize(),
@@ -97,14 +106,13 @@ export function hand(b, part, wrist, along, back, tone, {size = 1, curl = 0, spr
       .addScaledVector(S, s * size)
       .addScaledVector(N, n * size)
       .toArray()
-  b.add(part, 'skin', limb([at(-0.012, 0, 0), at(0.035, 0, 0.006), at(0.075, 0, 0.002)], [0.033, 0.046, 0.038], {n: 8, steps: 5, side: S.toArray(), squash: 0.55}), tone)
-  for (const e of [-1, 0, 1]) {
+  b.add(part, 'skin', limb([at(-0.012, 0, 0), at(0.032, 0, 0.005), at(0.068, 0, 0.001)], [0.025, 0.042, 0.038], {n: 7, steps: 4, side: S.toArray(), squash: 0.52}), tone)
+  for (const [e, len] of [[-1.35, 0.095], [-0.45, 0.118], [0.45, 0.115], [1.35, 0.092]]) {
     const a = e * spread,
-      long = e ? 0.1 : 0.118,
-      p = (d, n) => at(0.058 + Math.cos(a) * d, e * 0.026 + Math.sin(a) * d, n)
-    const tip = p(long, curl)
-    b.add(part, 'skin', limb([p(0, 0), p(long * 0.4, 0.016 + curl * 0.2), p(long * 0.75, 0.004 + curl * 0.55), tip], [0.021, 0.016, 0.018, 0.013], {n: 6, steps: 7, side: S.toArray()}), tone)
-    b.add(part, 'skin', ball(0.0195 * size, 1), tone, {matrix: new T.Matrix4().compose(V(tip), new T.Quaternion(), V(1, 0.75, 1))})
+      p = (d, n) => at(0.056 + Math.cos(a) * d, e * 0.018 + Math.sin(a) * d, n)
+    const tip = p(len, curl)
+    b.add(part, 'skin', limb([p(0, 0), p(len * 0.42, 0.014 + curl * 0.25), p(len * 0.76, 0.003 + curl * 0.65), tip], [0.016, 0.013, 0.014, 0.01], {n: 5, steps: 5, side: S.toArray()}), tone)
+    b.add(part, 'skin', ball(0.0145 * size, 1), tone, {matrix: new T.Matrix4().compose(V(tip), new T.Quaternion(), V(1, 0.72, 1))})
   }
 }
 
@@ -135,29 +143,30 @@ export function badge(b, part, p, n, r = 0.055) {
   b.add(part, 'metal', new T.TorusGeometry(r * 0.34, r * 0.1, 6, 18), '#ffffff', {matrix: M.clone().multiply(new T.Matrix4().makeTranslation(0, -r * 0.2, 0))})
 }
 
-/** Bib, straps over the shoulders that cross at the back, buckles and belt. */
+/** Bib, straps lying snugly over the shoulders, stitched top hem, buckles and belt. */
 export function apron(b, T3, {from, to, wide, narrow, green, strap, leather}) {
   const {surf, normal} = T3
   b.add(null, 'cloth', shell((u, v) => surf(from + (to - from) * v, (u * 2 - 1) * (wide + (narrow - wide) * smooth01(0.15, 1, v)), 0.028 + 0.006 * Math.sin(u * 9) * (1 - v)).toArray(), 10, 9, 0.011), green)
-  // the seam along the top of the bib and a pocket
+  // stitched top hem along the bib
   b.add(null, 'cloth', tube(Array.from({length: 9}, (_, i) => surf(to, (i / 4 - 1) * narrow, 0.028).toArray()), 0.01, {n: 6}), strap)
+  b.add(null, 'cloth', tube(Array.from({length: 9}, (_, i) => surf(to - 0.015, (i / 4 - 1) * narrow * 0.92, 0.036).toArray()), 0.0032, {n: 4, straight: true}), '#b9a888')
   for (const e of [-1, 1]) {
     const path = [
-      [to - 0.015, e * narrow * 0.86, 0.034],
-      [to + 0.075, e * 0.85, 0.034],
-      [to + 0.12, e * 1.5, 0.03],
-      [to + 0.085, e * 2.35, 0.03],
-      [(from + to) / 2, e * 3.45, 0.032 + 0.006 * e],
-      [from + 0.04, e * 4.1, 0.03],
+      [to - 0.015, e * narrow * 0.86, 0.03],
+      [to + 0.075, e * 0.85, 0.026],
+      [to + 0.115, e * 1.5, 0.022],
+      [to + 0.08, e * 2.35, 0.026],
+      [(from + to) / 2, e * 3.45, 0.028 + 0.005 * e],
+      [from + 0.04, e * 4.1, 0.028],
     ]
-    b.add(null, 'cloth', ribbon(path.map(([y, f, o]) => surf(y, f, o)), path.map(([y, f]) => normal(y, f).add(V(0, y > to + 0.06 ? 0.8 : 0, 0))), 0.034, 0.01, {nu: 2, nv: 30}), strap)
-    b.add(null, 'metal', new T.TorusGeometry(0.019, 0.006, 6, 14), '#ffffff', {matrix: facing(surf(to - 0.012, e * narrow * 0.86, 0.042), normal(to, e * narrow * 0.86))})
+    b.add(null, 'cloth', ribbon(path.map(([y, f, o]) => surf(y, f, o)), path.map(([y, f]) => normal(y, f).add(V(0, y > to + 0.06 ? 0.8 : 0, 0))), 0.034, 0.01, {nu: 2, nv: 26}), strap)
+    b.add(null, 'metal', new T.TorusGeometry(0.019, 0.006, 6, 14), '#ffffff', {matrix: facing(surf(to - 0.012, e * narrow * 0.86, 0.04), normal(to, e * narrow * 0.86))})
   }
   b.add(null, 'cloth', tube(Array.from({length: 20}, (_, i) => surf(from + 0.025, (i / 20) * TAU, 0.034).toArray()), 0.018, {closed: true, n: 6, steps: 32}), leather)
   b.add(null, 'metal', new T.TorusGeometry(0.026, 0.008, 5, 4), '#ffffff', {matrix: facing(surf(from + 0.025, 0.12, 0.055), normal(from, 0.12))})
 }
 
-/** The skirt of the apron: folds that open toward the wet hem. */
+/** The skirt of the apron: folds that open toward the wet stitched hem. */
 export function skirt(b, rows, yaw, green, wet) {
   const L = [Math.cos(yaw), 0, -Math.sin(yaw)],
     fold = (a, t) => 1 + 0.13 * Math.sin(a * 5 + 1) * (1 - t * 0.8)
@@ -165,27 +174,21 @@ export function skirt(b, rows, yaw, green, wet) {
     high = rows.at(-1)[0]
   const tone = (x, y) => blend(wet, green, smooth01(low + 0.035, low + 0.14, y + 0.018 * Math.sin(x * 60)))
   const R = rows.map(([y, x, z, rx, rz]) => ({p: [x, y, z], rx, rz}))
-  b.add(null, 'cloth', loft(R, {n: 30, side: L, fold}), tone)
+  b.add(null, 'cloth', loft(R, {n: 26, side: L, fold}), tone)
   // the hem, turned over and stitched
   const [y0, x0, z0, rx, rz] = rows[0]
   const F = [Math.sin(yaw), 0, Math.cos(yaw)]
-  b.add(
-    null,
-    'cloth',
-    tube(
-      Array.from({length: 40}, (_, i) => {
-        const a = (i / 40) * TAU,
-          k = fold(a, 0)
-        return [x0 + L[0] * rx * k * Math.cos(a) + F[0] * rz * k * Math.sin(a), y0 + 0.006, z0 + L[2] * rx * k * Math.cos(a) + F[2] * rz * k * Math.sin(a)]
-      }),
-      0.012,
-      {closed: true, n: 6, steps: 80},
-    ),
-    wet,
-  )
+  const hemPts = (dy, rScale) =>
+    Array.from({length: 32}, (_, i) => {
+      const a = (i / 32) * TAU,
+        k = fold(a, 0) * rScale
+      return [x0 + L[0] * rx * k * Math.cos(a) + F[0] * rz * k * Math.sin(a), y0 + dy, z0 + L[2] * rx * k * Math.cos(a) + F[2] * rz * k * Math.sin(a)]
+    })
+  b.add(null, 'cloth', tube(hemPts(0.006, 1), 0.012, {closed: true, n: 5, steps: 48}), wet)
+  b.add(null, 'cloth', tube(hemPts(0.024, 1.015), 0.0032, {closed: true, n: 4, straight: true}), '#b9a888')
   return high
 }
-/** A short sleeve that flares from the shoulder, with a cuff rolled twice. */
+/** A short linen sleeve with rolled cuff in two folds and creases at shoulder and elbow. */
 export function sleeve(b, part, shoulder, elbow, shirt, {till = 0.82} = {}) {
   const S = V(shoulder),
     E = V(elbow),
@@ -194,7 +197,12 @@ export function sleeve(b, part, shoulder, elbow, shirt, {till = 0.82} = {}) {
     end = S.clone().lerp(E, till),
     row = (p, r) => ({p: p.toArray(), rx: r, rz: r}),
     on = d => end.clone().addScaledVector(axis, d)
-  b.add(part, 'cloth', loft([row(S.clone().lerp(E, -0.14), 0.05), row(S.clone(), 0.068), row(S.clone().lerp(end, 0.55), 0.074), row(on(-0.035), 0.077)], {n: 10, side}), shirt)
+  b.add(part, 'cloth', loft([row(S.clone().lerp(E, -0.14), 0.05), row(S.clone(), 0.07), row(S.clone().lerp(end, 0.35), 0.068), row(S.clone().lerp(end, 0.65), 0.074), row(on(-0.035), 0.077)], {n: 10, side}), shirt)
+  // creases at shoulder and elbow
+  for (const [f, r] of [[0.18, 0.072], [0.72, 0.078]]) {
+    const c = S.clone().lerp(end, f)
+    b.add(part, 'cloth', loft([row(c.clone().addScaledVector(axis, -0.008), r - 0.004), row(c, r + 0.005), row(c.clone().addScaledVector(axis, 0.008), r - 0.004)], {n: 10, side}), '#a9916a')
+  }
   for (const d of [-0.045, -0.019]) b.add(part, 'cloth', loft([row(on(d), 0.072), row(on(d + 0.005), 0.09), row(on(d + 0.021), 0.088), row(on(d + 0.025), 0.068)], {n: 10, side}), '#cdb284')
 }
 
