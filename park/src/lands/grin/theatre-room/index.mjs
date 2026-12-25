@@ -17,4 +17,4 @@ export {LENS, KEY} from './light.mjs'
 
 export const ORIGIN = [-29, 1.52, -65]
 export const PIECES = {shell, curtains, rails, arch, eyes, crown, star, puppet, stage, mask, wings, seats}
-export const {build, light} = finishedRoom({name: 'Grin Theatre', origin: ORIGIN, shade: [-9, -0.1, -15, 7, 8, 0.4], eye: [-1, 1.8, -5], pieces: PIECES, light: LIGHT})
+export const {build, warm, light} = finishedRoom({name: 'Grin Theatre', origin: ORIGIN, shade: [-9, -0.1, -15, 7, 8, 0.4], eye: [-1, 1.8, -5], pieces: PIECES, light: LIGHT})

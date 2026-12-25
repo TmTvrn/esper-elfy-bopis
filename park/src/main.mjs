@@ -47,9 +47,9 @@ async function open() {
   await say('Wiring the lights')
   lostPicture(canvas)
   let saved
-  const ready = park.ready.then(() => {
+  const ready = park.ready.then(async () => {
     startMoves()
-    const rooms = setFinishedRooms(world)
+    const rooms = await setFinishedRooms(world, renderer)
     wireLight(world)
     rooms.light(renderer)
     picture.rooms = rooms

@@ -148,18 +148,28 @@ export function shadeRoom(meshes, box, step = 0.1) {
   room.uShadeStep.value = step
 }
 
-/** Looks around once from `at` (world) and returns the picture for reflections. Hand it to materials.mjs `reflect()`. */
-export function mirrorRoom(renderer, scene, at, size = 128) {
-  const target = new T.WebGLCubeRenderTarget(size, {type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter}),
-    eye = new T.CubeCamera(0.15, 40, target),
-    pmrem = new T.PMREMGenerator(renderer)
-  eye.position.copy(at)
-  eye.updateMatrixWorld()
-  eye.update(renderer, scene)
-  const map = pmrem.fromCubemap(target.texture).texture
+const cube = size => new T.WebGLCubeRenderTarget(size, {type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter})
+function forReflection(renderer, target) {
+  const pmrem = new T.PMREMGenerator(renderer),
+    map = pmrem.fromCubemap(target.texture).texture
   target.dispose()
   pmrem.dispose()
   return map
+}
+/** Looks around once from `at` (world) and returns the picture for reflections. Hand it to materials.mjs `reflect()`. */
+export function mirrorRoom(renderer, scene, at, size = 128) {
+  const target = cube(size),
+    eye = new T.CubeCamera(0.15, 40, target)
+  eye.position.copy(at)
+  eye.updateMatrixWorld()
+  eye.update(renderer, scene)
+  return forReflection(renderer, target)
+}
+/** A dark picture to reflect until the real one is there. With it every material is prepared once and not twice. */
+export function darkMirror(renderer, size = 128) {
+  const target = cube(size)
+  renderer.initRenderTarget(target)
+  return forReflection(renderer, target)
 }
 
 /** A soft halo around every glowing bulb in the room: finds the lumps of `lamp` material by itself. One mesh, one draw. */

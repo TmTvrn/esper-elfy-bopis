@@ -3,19 +3,22 @@
 import * as T from 'three'
 import {clearAway} from '../core/clear-away.mjs'
 import {every} from '../core/clock.mjs'
-import {keyRoom} from '../render/light.mjs'
+import {keyRoom, wireLight} from '../render/light.mjs'
 import * as lagoon from '../lands/tide-court/lagoon/index.mjs'
 
 const ROOMS = [lagoon]
 const inside = new T.Vector3()
 
-/** Swaps the rooms in. Call light() when the park's own light stands, before the pictures are dropped from memory. */
-export function setFinishedRooms(world) {
-  const list = ROOMS.map(room => {
+/** Builds the rooms and lets their materials get ready, then swaps them in. Call light() when the park's own light stands, before the pictures are dropped from memory. */
+export async function setFinishedRooms(world, renderer) {
+  const built = ROOMS.map(room => room.build())
+  for (const group of built) wireLight(group)
+  await Promise.all(ROOMS.map((room, i) => room.warm(renderer, world, built[i])))
+  const list = ROOMS.map((room, i) => {
     const o = room.ORIGIN,
-      put = b => b.map((v, i) => v + o[i % 3])
+      put = b => b.map((v, i) => v + o[i % 3]),
+      group = built[i]
     clearAway(world, room.CLEAR.map(r => ({...r, box: put(r.box)})))
-    const group = room.build()
     world.add(group)
     every(group.userData.tick)
     group.userData.tick(0)

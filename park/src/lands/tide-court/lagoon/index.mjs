@@ -14,7 +14,7 @@ export {LENS, KEY} from './light.mjs'
 
 export const ORIGIN = [-30.5, 0.08, -40]
 export const PIECES = {floor, ceiling, crystals, submarine, table, sniffle, shelves, washroom, crew}
-export const {build, light} = finishedRoom({name: 'Little Lagoon', origin: ORIGIN, shade: [-6, -0.1, -12, 7, 4.8, 0.4], eye: [0.1, 1.5, -2.6], pieces: PIECES, light: LIGHT})
+export const {build, warm, light} = finishedRoom({name: 'Little Lagoon', origin: ORIGIN, shade: [-6, -0.1, -12, 7, 4.8, 0.4], eye: [0.1, 1.5, -2.6], pieces: PIECES, light: LIGHT})
 
 // What the park takes away here, in the room's own frame, and where the camera has to stand for the room's own lens.
 const STAYS = /people|fig_|walkers|guest_|jelly|packs|logo/

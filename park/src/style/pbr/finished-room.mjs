@@ -2,7 +2,7 @@
 // Every piece has `ready` and `build()`, which gives {group, tick?}. Everything is built in the room's own frame: 0 is on the floor under
 // the camera of the room's view, x runs right, y up, -z away from you, in meters. studio/scene/README.md says how to work on one.
 import * as T from 'three'
-import {lightRoom, shadeRoom, mirrorRoom, halos, openRoom} from './room-light.mjs'
+import {lightRoom, shadeRoom, mirrorRoom, darkMirror, halos, openRoom} from './room-light.mjs'
 import {reflect} from './materials.mjs'
 import {light as park} from '../../render/light.mjs'
 
@@ -29,6 +29,17 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
     }
     return group
   }
+  /** Lets the graphics card prepare the materials in the background. The room need not stand in the world yet. */
+  function warm(renderer, world, group) {
+    openRoom(mine)
+    if (!mine.mirror) reflect(darkMirror(renderer))
+    const was = renderer.getRenderTarget(),
+      like = new T.WebGLRenderTarget(1, 1, {type: T.HalfFloatType}) // the lens and the mirror both draw into one like this
+    renderer.setRenderTarget(like)
+    const done = renderer.compileAsync(group, new T.PerspectiveCamera(), world)
+    renderer.setRenderTarget(was)
+    return done.catch(() => {}).then(() => like.dispose())
+  }
   /** Lamps, soft shade and reflections. `around` is everything else that stands in the room. */
   function lit(renderer, world, group, around = []) {
     openRoom(mine)
@@ -49,5 +60,5 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
     if (old) (old.removeFromParent(), old.geometry.dispose(), old.material.dispose())
     group.add(halos(group, m => m.name === 'pbr lamp'))
   }
-  return {build, light: lit}
+  return {build, warm, light: lit}
 }
