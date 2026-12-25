@@ -1,22 +1,25 @@
-// Ornate hanging WINGS sign with raised serif gold slab letters, curled gold frame,
-// glossy dark red enamel plaque, glowing red indicator lamp on top, and iron hanging chains.
+// Ornate hanging WINGS sign with arched-top dark burgundy enamel plaque (#4a1024),
+// curled gold frame, crisp light-gold (wear: 0) raised serif slab letters,
+// glowing red indicator lamp centered in the arch, and iron hanging chains.
 import {block, slab, tube, ring, turned, ball, PI} from '../../../../style/pbr/kit.mjs'
-import {GOLD, IRON, LACQUER, WOOD} from '../looks.mjs'
+import {GOLD, IRON, WOOD} from '../looks.mjs'
 
 const RED_LAMP = {a: '#e82218', c: '#ff8a66', k: [1.5]}
+const SIGN_PLATE = {a: '#4a1024', b: '#1c050d', wear: 0.12}
+const LETTER_GOLD = {...GOLD, a: '#ffd58a', b: '#8a5a1c', c: '#fff0c4', wear: 0}
 
 /**
- * Add raised 3D serif gold letters spelling "WINGS" built from beveled `slab` outlines,
- * centered at [cx, cy, cz] spanning ~0.92 m wide × 0.28 m tall.
+ * Add raised 3D serif light-gold letters spelling "WINGS" built from beveled `slab` outlines,
+ * wear: 0 so edges stay crisp and clean (~2.2 cm raised).
  */
 function addWingsLetters(s, cx, cy, cz) {
-  const th = 0.038 // raised depth
-  const bev = 0.006
-  const h = 0.29 // letter height
+  const th = 0.022 // ~2 cm raised
+  const bev = 0.0035
+  const h = 0.28
   const hh = h * 0.5
-  const st = 0.044 // bolder stroke thickness
-  const foot = 0.024 // serif foot overhang
-  const footH = 0.025
+  const st = 0.044
+  const foot = 0.024
+  const footH = 0.024
 
   const bar = (x0, y0, x1, y1, w = st) => {
     const dx = x1 - x0, dy = y1 - y0
@@ -28,50 +31,49 @@ function addWingsLetters(s, cx, cy, cz) {
       [x1 + nx, y1 + ny],
       [x1 - nx, y1 - ny],
     ]
-    s.add('brass', slab(pts, th, bev), {at: [cx, cy, cz], ...GOLD})
+    s.add('brass', slab(pts, th, bev), {at: [cx, cy, cz], ...LETTER_GOLD})
   }
   const serif = (x, y, w = st + foot * 2) => {
-    s.add('brass', block(w, footH, th, bev), {at: [cx + x, cy + y, cz], ...GOLD})
+    s.add('brass', block(w, footH, th, bev), {at: [cx + x, cy + y, cz], ...LETTER_GOLD})
   }
 
-  // W (center x = -0.37)
+  // W
   {
     const x = -0.37
     bar(x - 0.11, hh, x - 0.055, -hh, st * 0.92)
     bar(x - 0.055, -hh, x, hh * 0.35, st * 0.85)
     bar(x, hh * 0.35, x + 0.055, -hh, st * 0.85)
     bar(x + 0.055, -hh, x + 0.11, hh, st * 0.92)
-    serif(x - 0.11, hh - footH * 0.3, 0.075)
-    serif(x + 0.11, hh - footH * 0.3, 0.075)
-    serif(x - 0.055, -hh + footH * 0.3, 0.065)
-    serif(x + 0.055, -hh + footH * 0.3, 0.065)
+    serif(x - 0.11, hh - footH * 0.3, 0.078)
+    serif(x + 0.11, hh - footH * 0.3, 0.078)
+    serif(x - 0.055, -hh + footH * 0.3, 0.068)
+    serif(x + 0.055, -hh + footH * 0.3, 0.068)
   }
 
-  // I (center x = -0.175)
+  // I
   {
     const x = -0.175
     bar(x, -hh, x, hh, st)
-    serif(x, hh - footH * 0.3, 0.088)
-    serif(x, -hh + footH * 0.3, 0.088)
+    serif(x, hh - footH * 0.3, 0.092)
+    serif(x, -hh + footH * 0.3, 0.092)
   }
 
-  // N (center x = -0.02)
+  // N
   {
     const x = -0.02
     bar(x - 0.065, -hh, x - 0.065, hh, st * 0.92)
     bar(x - 0.065, hh - 0.01, x + 0.065, -hh + 0.01, st * 0.92)
     bar(x + 0.065, -hh, x + 0.065, hh, st * 0.92)
-    serif(x - 0.065, hh - footH * 0.3, 0.078)
-    serif(x - 0.065, -hh + footH * 0.3, 0.078)
-    serif(x + 0.065, hh - footH * 0.3, 0.078)
-    serif(x + 0.065, -hh + footH * 0.3, 0.078)
+    serif(x - 0.065, hh - footH * 0.3, 0.082)
+    serif(x - 0.065, -hh + footH * 0.3, 0.082)
+    serif(x + 0.065, hh - footH * 0.3, 0.082)
+    serif(x + 0.065, -hh + footH * 0.3, 0.082)
   }
 
-  // G (center x = 0.175)
+  // G
   {
     const x = 0.175
     const rx = 0.072, ry = hh
-    // C-arc from 42 deg around left to -45 deg
     const pts = []
     for (let i = 0; i <= 8; i++) {
       const a = 0.72 + (i / 8) * (PI * 1.54)
@@ -80,14 +82,13 @@ function addWingsLetters(s, cx, cy, cz) {
     for (let i = 0; i < pts.length - 1; i++) {
       bar(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], st * 0.92)
     }
-    // Horizontal G-bar + vertical drop foot
     bar(x + 0.005, -0.015, x + rx + 0.005, -0.015, st * 0.85)
     bar(x + rx, -0.015, x + rx, -hh + 0.03, st * 0.9)
-    serif(x + 0.055, hh - 0.035, 0.055)
-    serif(x + rx, -0.015, 0.062)
+    serif(x + 0.055, hh - 0.035, 0.058)
+    serif(x + rx, -0.015, 0.066)
   }
 
-  // S (center x = 0.365)
+  // S
   {
     const x = 0.365
     const sPts = [
@@ -104,46 +105,58 @@ function addWingsLetters(s, cx, cy, cz) {
     for (let i = 0; i < sPts.length - 1; i++) {
       bar(sPts[i][0], sPts[i][1], sPts[i + 1][0], sPts[i + 1][1], st * 0.92)
     }
-    serif(x + 0.062, hh - 0.032, 0.054)
-    serif(x - 0.065, -hh + 0.032, 0.054)
+    serif(x + 0.062, hh - 0.032, 0.058)
+    serif(x - 0.065, -hh + 0.032, 0.058)
   }
 }
 
+/** Build the arched-top signboard outline (rectangular body + smooth central crest arch for the red lamp). */
+function archedSignOutline(hw, hh, archH = 0.14) {
+  return [
+    [-hw, -hh],
+    [hw, -hh],
+    [hw, hh],
+    [0.24, hh],
+    [0.16, hh + archH * 0.72],
+    [0.08, hh + archH],
+    [-0.08, hh + archH],
+    [-0.16, hh + archH * 0.72],
+    [-0.24, hh],
+    [-hw, hh],
+  ]
+}
+
 /**
- * Add the hanging WINGS sign at `at` (default [-7.88, 2.64, -10.9], 1.3 wide × 0.6 high)
- * suspended from two iron chains reaching up to `ceilY`.
+ * Add the hanging WINGS sign at `at` (1.3 wide × 0.6 high) suspended from two iron chains.
  */
-export function addWingsSign(s, {at = [-7.88, 2.64, -10.9], ceilY = 4.95} = {}) {
+export function addWingsSign(s, {at = [-8.02, 2.64, -10.9], ceilY = 4.95} = {}) {
   const [x, y, z] = at
-  const w = 1.30, h = 0.58
+  const hw = 0.65, hh = 0.27
 
-  // 1. Glossy dark red enamel plaque + dark timber back
-  s.add('enamel', block(w - 0.08, h - 0.08, 0.045, 0.01), {at: [x, y, z], ...LACQUER})
-  s.add('wood', block(w - 0.06, h - 0.06, 0.036, 0.008), {at: [x, y, z - 0.028], along: 'x', ...WOOD})
-
-  // 2. Curled antique gold frame (perimeter rails + arched top crest + 4 corner volute curls)
-  const hw = w * 0.5, hh = h * 0.5
-  s.add('brass', block(w, 0.048, 0.068, 0.012), {at: [x, y - hh + 0.02, z], ...GOLD})
-  s.add('brass', block(w, 0.048, 0.068, 0.012), {at: [x, y + hh - 0.02, z], ...GOLD})
-  s.add('brass', block(0.048, h, 0.068, 0.012), {at: [x - hw + 0.02, y, z], ...GOLD})
-  s.add('brass', block(0.048, h, 0.068, 0.012), {at: [x + hw - 0.02, y, z], ...GOLD})
+  // 1. Arched-top dark burgundy enamel plaque (#4a1024) proud of the gold outer frame + timber back
+  s.add('brass', slab(archedSignOutline(hw, hh, 0.145), 0.056, 0.012), {at: [x, y, z], ...GOLD})
+  s.add('enamel', slab(archedSignOutline(hw - 0.048, hh - 0.044, 0.115), 0.048, 0.008), {
+    at: [x, y, z + 0.018],
+    ...SIGN_PLATE,
+  })
+  s.add('wood', block(hw * 1.9, hh * 1.85, 0.032, 0.008), {at: [x, y, z - 0.018], along: 'x', ...WOOD})
 
   // Corner volute curls & side finials
   for (const sx of [-1, 1]) {
-    s.add('brass', ball(0.032, 1), {at: [x + sx * (hw + 0.025), y, z], ...GOLD})
+    s.add('brass', ball(0.034, 1), {at: [x + sx * (hw + 0.025), y, z + 0.028], ...GOLD})
     for (const sy of [-1, 1]) {
       s.add('brass', ring(0.052, 0.015, {n: 10, m: 5, arc: PI * 1.45}), {
-        at: [x + sx * (hw - 0.055), y + sy * (hh - 0.055), z + 0.026],
+        at: [x + sx * (hw - 0.06), y + sy * (hh - 0.055), z + 0.066],
         turn: [0, 0, sx * sy > 0 ? 0.5 : -2.2],
         ...GOLD,
       })
     }
   }
 
-  // 3. Raised serif gold letters: WINGS (the only word in the room!)
-  addWingsLetters(s, x, y - 0.01, z + 0.032)
+  // 2. Crisp raised light-gold serif letters: WINGS (~2.2 cm proud of dark plate, wear: 0)
+  addWingsLetters(s, x, y - 0.01, z + 0.065)
 
-  // 4. Small round red indicator lamp on top center in a turned brass bezel
+  // 3. Small round red indicator lamp seated right in the middle of the arched top crest
   const lampY = y + hh + 0.045
   s.add(
     'brass',
@@ -158,18 +171,16 @@ export function addWingsSign(s, {at = [-7.88, 2.64, -10.9], ceilY = 4.95} = {}) 
       ],
       14,
     ),
-    {at: [x, lampY, z + 0.01], turn: [PI / 2, 0, 0], ...GOLD},
+    {at: [x, lampY, z + 0.032], turn: [PI / 2, 0, 0], ...GOLD},
   )
-  s.add('lamp', ball(0.068, 2), {at: [x, lampY, z + 0.052], ...RED_LAMP})
+  s.add('lamp', ball(0.068, 2), {at: [x, lampY, z + 0.074], ...RED_LAMP})
 
-  // 5. Iron hanging crossbar + two iron chains rising up to ceiling beam
-  const barY = y + hh + 0.16
+  // 4. Iron hanging crossbar + two iron chains rising up to ceiling beam
+  const barY = y + hh + 0.19
   s.add('steel', tube([[x - 0.56, barY, z], [x + 0.56, barY, z]], 0.022, {n: 6, steps: 2}), IRON)
   for (const sx of [-0.48, 0.48]) {
-    // Vertical brass hanger strut from frame to bar
     s.add('brass', tube([[x + sx, y + hh, z], [x + sx, barY, z]], 0.018, {n: 6, steps: 2}), GOLD)
     s.add('brass', ring(0.036, 0.012, {n: 10, m: 5}), {at: [x + sx, barY + 0.04, z], ...GOLD})
-    // Linked iron chain up to ceiling
     const linkH = 0.085
     const cStart = barY + 0.075
     const links = Math.max(4, Math.round((ceilY - cStart) / linkH))
