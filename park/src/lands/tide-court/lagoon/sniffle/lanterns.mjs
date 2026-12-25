@@ -10,8 +10,8 @@ export function lanterns(s) {
       d = {matrix: D},
       brass = (g, o = {}) => s.add('brass', g, {...d, ...BRASS, ...o}),
       at = (g, p, o) => brass(g, {at: p, ...o})
-    // the glass body, bulging, lit from inside
-    s.add('lamp', turned([[0, -0.21], [0.095, -0.2], [0.15, -0.09], [0.158, 0.02], [0.138, 0.12], [0.12, 0.15]], 6), {...d, at: [x, y, z], k: [1.6]})
+    // the glass body, bulging, lit from inside in hot amber
+    s.add('lamp', turned([[0, -0.21], [0.095, -0.2], [0.15, -0.09], [0.158, 0.02], [0.138, 0.12], [0.12, 0.15]], 6), {...d, at: [x, y, z], a: '#ffb400', c: '#ffe04a', k: [1.2]})
     // six cage bars follow the belly, and rings hold them
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * TAU,

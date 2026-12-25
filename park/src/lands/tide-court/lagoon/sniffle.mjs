@@ -7,8 +7,8 @@ import {wall, shelf, crates, mat} from './sniffle/left.mjs'
 export const ready = true
 
 // The falling drops: across, height at t = 0, width. They hang 0.2 behind the front of the doorway, the three large ones close under the arch.
-const DROPS = [[-0.29, 1.85, 0.13], [-0.08, 1.8, 0.13], [0.27, 1.55, 0.13], [0.1, 1.28, 0.085], [-0.24, 1.08, 0.075], [0.22, 0.82, 0.075], [-0.04, 0.45, 0.06]]
-const WET = {a: '#2f8fe0', b: '#0c3f9a', c: '#ffffff', smooth: 70}
+const DROPS = [[-0.14, 1.62, 0.19], [0.1, 1.72, 0.17], [0.34, 1.5, 0.19], [0.12, 1.15, 0.15], [-0.14, 0.95, 0.12], [0.3, 0.8, 0.13], [0.06, 0.5, 0.1]]
+const WET = {a: '#4db4ff', b: '#1458c8', c: '#ffffff', smooth: 70}
 // a drop: a round belly drawn up to a slim point, 2.6 times as high as wide. Its middle is at the belly, width 1 at size 1.
 const DROP = () => turned([[0, -0.55], [0.3, -0.48], [0.48, -0.25], [0.5, 0], [0.4, 0.32], [0.23, 0.7], [0.11, 1.15], [0.04, 1.65], [0, 2.05]], 10)
 const CYCLE = 6,
@@ -39,18 +39,14 @@ export function build() {
   const group = s.finish()
 
   const part = n => group.getObjectByName(n),
-    fanL = part('fanL'),
-    fanR = part('fanR'),
+    crest = part('crest'),
     sign = part('sign'),
     ripple = part('ripple'),
     mesh = part('drops').children[0],
     P = mesh.geometry.attributes.position,
     base = P.array.slice(),
     each = P.count / all.length,
-    qL = fanL.quaternion.clone(),
-    up = sign.position.y,
-    roll = new T.Quaternion(),
-    Z = new T.Vector3(0, 0, 1)
+    up = sign.position.y
   mesh.frustumCulled = false
   const smooth = x => x * x * (3 - 2 * x)
   /** Moves one drop from where it stands at t = 0 to height y, k times its size; the neck stays with the belly. */
@@ -81,9 +77,8 @@ export function build() {
     const run = (u - 4.62) / 0.9
     ripple.visible = run > 0 && run < 1
     if (ripple.visible) ripple.scale.set(0.25 + run * 1.3, 1 - 0.8 * run, 0.25 + run * 0.9)
-    const breath = (swell * PI) / 180
-    fanL.quaternion.copy(qL).multiply(roll.setFromAxisAngle(Z, breath))
-    fanR.quaternion.copy(qL).multiply(roll.setFromAxisAngle(Z, -breath))
+    const sc = 1 + 0.02 * swell
+    crest.scale.set(sc, sc, 1)
     sign.position.y = up + 0.006 * swell
   }
   tick(0)
