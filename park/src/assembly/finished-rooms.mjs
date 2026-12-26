@@ -13,7 +13,6 @@ import * as vault from '../lands/collectors-quarter/vault-room/index.mjs'
 import * as checkouts from '../lands/star-post/checkouts/index.mjs'
 import * as falls from '../lands/pipe-row/falls-room/index.mjs'
 
-
 const ROOMS = [lagoon, theatre, band, choir, den, vault, checkouts, falls]
 const inside = new T.Vector3()
 
