@@ -75,12 +75,13 @@ export default function build(b) {
     b.chamfer(bedLen + 0.08, 0.055, bedD + 0.08, WX, lipY, 0, { r: 0.022, c: RIM_CREAM });
     b.box(bedLen - 0.08, 0.025, bedD - 0.08, WX, lipY + 0.022, 0, { c: RED_DK });
 
-    // ── 4. Bent Pull Handle (-x end) ──
-    b.box(0.14, 0.05, 0.22, WX - 0.54, 0.36, 0, { c: STEEL_DK });
+    // ── 4. Bent Pull Handle (-x end, solidly attached to bed underside & front bolster) ──
+    b.box(0.16, 0.11, 0.22, WX - 0.54, 0.405, 0, { c: STEEL_DK });
+    b.box(0.24, 0.05, 0.16, WX - 0.44, 0.42, 0, { c: STEEL_DK });
     b.bar([
-      [WX - 0.54, 0.36, 0],
-      [WX - 0.86, 0.36, 0],
-      [WX - 1.06, 0.46, 0],
+      [WX - 0.54, 0.38, 0],
+      [WX - 0.86, 0.38, 0],
+      [WX - 1.06, 0.47, 0],
       [WX - 1.18, 0.70, 0],
       [WX - 1.28, 0.94, 0],
     ], 0.022, { n: 5, seg: 8, c: STEEL });
