@@ -108,17 +108,17 @@ const BACK_PAD_GEO = makeBackPadGeo()
  * - Row of 24 real domed brass upholstery studs
  * - Curved armrests, folding velvet seat on brass hinge brackets, curved cabriole legs
  */
-export function chair(s, [x, y, z], turn = 0) {
+export function chair(s, [x, y, z], turn = 0, plain = false) {
   const c = Math.cos(turn), sn = Math.sin(turn)
   const W = (lx, ly, lz) => [x + lx * c + lz * sn, y + ly, z - lx * sn + lz * c]
   const ptsW = list => list.map(([lx, ly, lz]) => W(lx, ly, lz))
 
   // 1. Continuous carved antique gold arched backrest frame (top reaches y = 1.15, no color step)
   const archPts = backArchPoints(0.34, 0.45, 0.78, 0.34, 20)
-  s.add('brass', tube(ptsW(archPts), 0.048, {n: 9, steps: 28}), {smooth: 60, ...GOLD})
+  s.add('brass', tube(ptsW(archPts), 0.048, {n: plain ? 7 : 9, steps: plain ? 18 : 28}), {smooth: 60, ...GOLD})
   // Inner decorative stepped gold bead molding
   const innerArch = backArchPoints(0.295, 0.48, 0.78, 0.295, 18)
-  s.add('brass', tube(ptsW(innerArch), 0.018, {n: 6, steps: 24}), {smooth: 60, ...GOLD})
+  s.add('brass', tube(ptsW(innerArch), 0.018, {n: plain ? 4 : 6, steps: plain ? 14 : 24}), {smooth: 60, ...GOLD})
 
   // 2. Plump rounded crimson velvet backrest pad (smooth: 80)
   s.add('velvet', BACK_PAD_GEO, {at: [x, y, z], turn: [0, turn, 0], smooth: 80, ...VELVET})
@@ -143,7 +143,7 @@ export function chair(s, [x, y, z], turn = 0) {
       ly = 0.78 + Math.sin(a) * 0.285
       lz = 0.268 + 0.03 * Math.sin(a)
     }
-    s.add('brass', ball(0.0145, 1), {at: W(lx, ly, lz), ...GOLD})
+    s.add('brass', ball(0.0145, plain ? 0 : 1), {at: W(lx, ly, lz), ...GOLD})
   }
 
   // 4. Curved brass armrests + side posts + folding velvet seat cushion on brass hinge brackets
@@ -183,8 +183,8 @@ export function chair(s, [x, y, z], turn = 0) {
   }
 
   // Folding crimson velvet seat cushion (slightly tilted upward toward the back, ready to fold)
-  s.add('velvet', block(0.58, 0.11, 0.46, 0.045), {
-    at: W(0, 0.43, -0.02),
+  s.add('velvet', block(0.58, 0.18, 0.46, 0.045), {
+    at: W(0, 0.465, -0.02),
     turn: [0.06, turn, 0],
     smooth: 80,
     ...VELVET,
@@ -196,24 +196,34 @@ export function chair(s, [x, y, z], turn = 0) {
   })
 }
 
+/** The other chairs of the house, row by row. Rows stand on steps (house.mjs), wheelchair places stay free. */
+const ROWS = [[-4, 0], [-2.5, 0.15], [-1, 0.3], [0.5, 0.45]]
+
 export function build() {
   const s = new Set3('seats')
 
-  // 1. Foreground theatre chairs seen from behind (top y = 1.15)
-  chair(s, [-2.87, 0, -3.6], 0.16)
-  chair(s, [-3.70, 0, -3.6], 0.22)
-  chair(s, [0.79, 0, -2.2], -0.14)
-  chair(s, [1.75, 0, -2.3], -0.22)
+  // 1. Foreground theatre chairs seen from behind
+  chair(s, [-2.9, 0, -3.9], 0.12)
+  chair(s, [-3.7, 0, -3.9], 0.14)
+  chair(s, [0.86, 0.15, -2.4], -0.1)
+  chair(s, [1.72, 0.15, -2.42], -0.16)
+  ROWS.forEach(([z, y], row) => {
+    for (const side of [-1, 1])
+      for (let i = 0; i < 4; i++) {
+        if ((row === 1 && side > 0 && i < 2) || (row === 0 && (side > 0 ? i < 3 : i < 2)) || (row === 3 && side < 0 && !i)) continue
+        chair(s, [-1 + side * (1.9 + 0.8 * i), y, z], 0, true)
+      }
+  })
 
   // 2. Fringed velvet stool with 3-lens opera glasses at [-2.29, 0, -3.8], top y = 0.66
-  addStoolAndOperaGlasses(s, [-2.29, 0, -3.8])
+  addStoolAndOperaGlasses(s, [-2.2, 0, -4.05])
 
   // 3. Barrel table with softly glowing 5-finger golden hand at [-5.1, 0, -7.4]
   addBarrelAndHand(s, [-5.1, 0, -7.4])
 
   // 4. Two seated blue-crystal guests seen from behind
-  addCrystalGuest(s, {shouldersAt: [0.96, 1.18, -2.6], tipY: 1.93, turnY: -0.16, scale: 1.0, seed: 0.4})
-  addCrystalGuest(s, {shouldersAt: [2.15, 1.14, -2.8], tipY: 1.88, turnY: -0.28, scale: 0.90, seed: 2.1})
+  addCrystalGuest(s, {shouldersAt: [0.96, 1.23, -2.75], tipY: 1.93, turnY: -0.16, scale: 1.0, seed: 0.4})
+  addCrystalGuest(s, {shouldersAt: [2.0, 1.2, -2.75], tipY: 1.88, turnY: -0.28, scale: 0.90, seed: 2.1})
 
   return {group: s.finish()}
 }

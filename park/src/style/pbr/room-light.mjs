@@ -23,6 +23,7 @@ const empty = () => {
     uSkyFill: {value: new T.Color(0, 0, 0)}, // soft light from above and from below, where a spot is open
     uFront: {value: new T.Color(0, 0, 0)}, // broad soft light from where the guest comes in
     uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
+    uGlint: {value: new T.Color(0, 0, 0)}, // long bright windows that only metal sees, for rooms full of gold
     uLowFill: {value: new T.Color(0, 0, 0)},
     uShade: {value: blank},
     uShadeLo: {value: new T.Vector3(-1e4, -1e4, -1e4)},
@@ -40,8 +41,8 @@ export function openRoom(r = empty()) {
   return r
 }
 
-/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}. Places are in the frame of `group`. */
-export function lightRoom(group, {lamps = [], dome, fill, front}) {
+/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}, glint: {color, power}. Places are in the frame of `group`. */
+export function lightRoom(group, {lamps = [], dome, fill, front, glint}) {
   group.updateWorldMatrix(true, false)
   const at = new T.Vector3()
   room.uHome.value.setFromMatrixPosition(group.matrixWorld)
@@ -56,6 +57,7 @@ export function lightRoom(group, {lamps = [], dome, fill, front}) {
     room.uFront.value.set(front.color).multiplyScalar(front.power)
     room.uFrontAt.value.set(...front.from).normalize()
   }
+  if (glint) room.uGlint.value.set(glint.color).multiplyScalar(glint.power)
   if (fill) {
     room.uSkyFill.value.set(fill.above).multiplyScalar(fill.power)
     room.uLowFill.value.set(fill.below).multiplyScalar(fill.power)
@@ -172,8 +174,8 @@ export function darkMirror(renderer, size = 128) {
   return forReflection(renderer, target)
 }
 
-/** A soft halo around every glowing bulb in the room: finds the lumps of `lamp` material by itself. One mesh, one draw. */
-export function halos(group, isLamp, {size = 3, power = 0.24} = {}) {
+/** A soft halo around every glowing bulb in the room: finds the lumps of `lamp` material by itself. One mesh, one draw. tint: how much green the light has at least, and how much more with a yellow bulb. */
+export function halos(group, isLamp, {size = 3, power = 0.24, tint: [low, by] = [0.3, 0.45]} = {}) {
   const found = [],
     v = new T.Vector3(),
     home = group.matrixWorld.clone().invert(),
@@ -202,7 +204,7 @@ export function halos(group, isLamp, {size = 3, power = 0.24} = {}) {
     for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
       at.push(c.x, c.y, c.z)
       uv.push(x * wide, y * wide)
-      tint.push(power, power * (0.3 + 0.45 * color.g), power * 0.35 * color.b) // yellower than the bulb: light added to orange turns pink
+      tint.push(power, power * (low + by * color.g), power * 0.35 * color.b) // yellower than the bulb: light added to orange turns pink
     }
     index.push(n, n + 1, n + 2, n, n + 2, n + 3)
   }

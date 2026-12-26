@@ -297,6 +297,17 @@ export class Set3 {
       if (smooth) {
         const {rim3, nook3} = g.attributes
         g = toCreasedNormals(g, (smooth * PI) / 180)
+        // a normal of length 0 gives light that is not a number, and one such spot blackens every reflection in the room
+        const n = g.attributes.normal,
+          p = g.attributes.position
+        for (let i = 0; i < n.count; i++)
+          if (Math.abs(n.getX(i)) + Math.abs(n.getY(i)) + Math.abs(n.getZ(i)) < 0.5) {
+            const f = i - (i % 3),
+              [a, b, c] = [0, 1, 2].map(k => new T.Vector3().fromBufferAttribute(p, f + k)),
+              d = b.sub(a).cross(c.sub(a))
+            if (d.lengthSq() < 1e-20) d.set(0, 1, 0)
+            n.setXYZ(i, ...d.normalize().toArray())
+          }
         g.setAttribute('rim3', rim3)
         g.setAttribute('nook3', nook3)
       } else g.computeVertexNormals()

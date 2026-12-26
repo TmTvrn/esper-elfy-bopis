@@ -268,7 +268,7 @@ export const modelledViews = {
   'roomFruit': ['High Orchard', '2', [28.65, 13.68, 35.7], [29.5, 17.46, 42.4], 78, 'Four boughs reach for the skylight.'],
   'roomBypass': ['Family route', '0', [-29.2, 1.62, 52.64], [-30, 3.52, 60.8], 67, 'Open Grin to check the view from the family route.'],
   'roomVault': ['Figure Vault', '1', [9, 7.65, 48.35], [10, 9.1, 54], 73, 'Seven lunettes mark the collector editions.'],
-  'roomGrin': ['Behind the curtain', 'G', [-38, 3.13, 80.1], [-30, 3.4, 79.2], 67, 'West crossover behind the stage.'],
+  'roomGrin': ['Behind the curtain', 'G', [-37.2, 3.13, 81], [-30, 3.2, 79.4], 67, 'West crossover behind the stage.'],
   'roomGoo': ['Return to the pipe', '0', [-33, 1.68, 36], [-34, 3.25, 24], 73, 'Reverse view along the dry grating.'],
   'roomMarket': [
     'Star Post',
