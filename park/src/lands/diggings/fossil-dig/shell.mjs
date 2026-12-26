@@ -8,7 +8,7 @@ export const ready = true
 /** The middle of the ore-cart track: [how far from x -1.4 to either side, z]. */
 const RAILS = [[3.17, 1.64], [3.17, -3.9], [3.3, -4.5], [3.64, -5.02], [5.3, -6.2], [5.66, -6.64], [5.84, -7.2], [5.84, -8.8]]
 const MUD = {a: '#42211e', b: '#241014', c: '#5c3228', rough: 0.6, wear: 0} // stone: wet clay in the prints
-const MUD_RIM = {a: '#8c5a50', b: '#5a342e', c: '#ac7a68', rough: 0.6, wear: 0} // stone: what the foot pushed up
+const MUD_RIM = {a: '#74443e', b: '#4a2824', c: '#8c5a4c', rough: 0.6, wear: 0} // stone: what the foot pushed up
 const flat = list => new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(list, 3))
 
 /** A flat band beside a path on the floor: d0 and d1 are its edges to the right of the path, y its top. */
@@ -259,7 +259,7 @@ export function build() {
     const [x0, x1, y0, y1] = [-9.9, -4.5, 2.36, 4.78], n = 9, h = (y1 - y0) / n
     for (let i = 0; i < n; i++) s.add('wood', block(x1 - x0 + 0.05 * dice(), h + 0.012, 0.035, 0.008), {at: [(x0 + x1) / 2, y0 + (i + 0.5) * h, -10.07 + 0.016 * (i % 2)], ...DARK_WOOD})
     // and the same boards on behind the finds rack and the helmets, so that lamplight has something to fall on
-    for (const [a, b, from] of [[-4.5, 2.42, 5], [2.42, 5.3, 0]]) for (let i = from; i < n; i++) s.add('wood', block(b - a + 0.05 * dice(), h + 0.012, 0.035, 0.008), {at: [(a + b) / 2, y0 + (i + 0.5) * h, -10.075 + 0.016 * (i % 2)], ...DARK_WOOD})
+    for (const [a, b, from] of [[-4.5, 2.42, -1], [2.42, 5.3, 0]]) for (let i = from; i < n; i++) s.add('wood', block(b - a + 0.05 * dice(), h + 0.012, 0.035, 0.008), {at: [(a + b) / 2, y0 + (i + 0.5) * h, -10.075 + 0.016 * (i % 2)], ...DARK_WOOD})
     for (const [y, a, b] of [[2.52, -7.1, -5.45], [3.12, -6.95, -5.45], [3.12, -9.2, -7.4], [2.52, -9.0, -7.4]]) {
       s.add('wood', block(b - a, 0.04, 0.26, 0.01), {at: [(a + b) / 2, y, -9.92], ...TIMBER})
       s.add('brass', block(b - a, 0.02, 0.012, 0.004), {at: [(a + b) / 2, y, -9.784], ...BRASS})

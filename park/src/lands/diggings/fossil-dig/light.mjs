@@ -1,7 +1,8 @@
 // Where the light of the Fossil Dig comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
 export const LIGHT = {
+  park: 0.7, // the park's own soft light would wash out the reds
   // the sun behind the thin place of the tent, upper left
-  dome: {at: [-4.3, 5.3, -2.85], radius: 1.15, color: '#ffdca0', power: 44},
+  dome: {at: [-4.3, 5.3, -2.85], radius: 1.15, color: '#ffdca0', power: 32},
   beams: [ // they fall behind the spine, so that no bone is veiled
     {from: [-4.9, 5.4, -3.2], to: [-9.6, 2.9, -7.0], wide: [0.2, 0.9], color: '#ffc470', power: 0.6, near: 3},
     {from: [-4.6, 5.4, -3.3], to: [-7.6, 2.4, -7.8], wide: [0.1, 0.42], color: '#ffd080', power: 0.8, near: 3},
@@ -23,12 +24,12 @@ export const LIGHT = {
     {at: [-7.12, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1}, // hoods on the gantry
     {at: [2.32, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1},
     {at: [2.62, 2.32, -9.25], color: '#ffb24e', power: 0.6, size: 0.07}, // round lantern on the counter
-    {at: [-1.3, 2.7, -0.9], color: '#ffdcb0', power: 2.4, size: 0.6}, // a soft one for the dig tray
+    {at: [-1.2, 3.3, -1.2], color: '#ffdcb0', power: 2.0, size: 0.6}, // a soft one for the dig tray
     {at: [2.72, 1.9, -6.2], color: '#ffd8a0', power: 8, size: 0.13}, // the caged bulb inside the slide
     {at: [2.3, 3.2, -4.6], color: '#ffcc98', power: 3.4, size: 0.5}, // a soft one for the slide and the east rocks
     {at: [-7.6, 2.4, -5.4], color: '#ffa860', power: 2.8, size: 0.5}, // and one for the west wall
     {at: [0.6, 2.6, -9.2], color: '#7a9cff', power: 1.6, size: 0.5}, // cool light from the works behind
-    {at: [-3.4, 2.6, -8.6], color: '#7a9cff', power: 1.4, size: 0.5},
+    {at: [-1.4, 3.3, -8.7], color: '#ffae5c', power: 2.6, size: 0.5}, // warm on the finds rack, from its two small lamps
     {at: [-3.4, 4.3, -4.2], color: '#ffbc70', power: 4.2, size: 0.7}, // the sun on the inside of the tent, left
     {at: [1.6, 4.4, -7.4], color: '#ffcf96', power: 2.2, size: 0.7}, // and right, toward the back
   ],
@@ -36,4 +37,4 @@ export const LIGHT = {
 /** How the lens looks at this room: no drawn edges, because the materials wear by themselves, warm shade, a little haze. */
 export const LENS = {wear: [0, 0], air: [0.0012, 0.0006, 0.03, 0.0006], sat: 0.96, expose: 1.8, dusk: 0, snap: 0.22, shade: [1, 0.98, 1.02]}
 /** How light the park keeps this room (render/light.mjs, 80 is as painted). */
-export const KEY = {storeys: [1], key: 24}
+export const KEY = {storeys: [1], key: 20}

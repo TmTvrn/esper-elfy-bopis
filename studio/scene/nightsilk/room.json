@@ -1,0 +1,32 @@
+{
+  "title": "Nightsilk",
+  "view": "artGooNightsilk",
+  "module": "/src/lands/pipe-row/nightsilk-room/index.mjs",
+  "origin": [
+    -33.5,
+    0.08,
+    -22.5
+  ],
+  "box": [
+    -8,
+    -0.5,
+    -16,
+    18,
+    6,
+    8
+  ],
+  "packs": false,
+  "camera": {
+    "at": [
+      0,
+      1.62,
+      0
+    ],
+    "look": [
+      6.456,
+      0.564,
+      -4.608
+    ],
+    "fov": 60
+  }
+}

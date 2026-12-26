@@ -17,7 +17,7 @@ const frame = (t, size = [1, 1, 1], lean = 0) => {
 // where the vertebrae hang along the spine, and how big they are against the joint's r
 const LIST = [[-0.42, 0.42], [0.02, 0.6], [0.5, 0.7], [1.05, 0.78], [1.7, 0.84], [2.5, 0.88], [3.42, 0.9], [4.38, 0.92], [5.4, 0.92], [6.5, 0.95], [7.7, 0.95], [8.88, 0.97], [9.98, 0.97], [11.04, 0.98], [12.05, 1.0]]
 /** One vertebra around 0: about 0.95 high, 1 long. */
-export function vertebra(n, cell = n < 5 ? 0.09 : 0.08) {
+export function vertebra(n, cell = n < 5 ? 0.088 : 0.075) {
   const r = random(n * 131 + 9),
     j = (a, b = 0) => b + (r() - 0.5) * 2 * a
   r()
@@ -53,7 +53,7 @@ function rib(n) {
     beam = [[0.02, -0.16, -0.06], [0.08, -0.34, -0.22], [0.19 + j, -0.54, -0.42], [0.32 + j, -0.74, -0.62], [0.47 + j, -0.93, -0.8]],
     swell = k => (0.105 - 0.062 * Math.sqrt(k) + 0.026 * Math.exp(-(((k - 0.5) / 0.09) ** 2)) + 0.03 * Math.exp(-(((k - 0.93) / 0.06) ** 2)) + 0.004 * Math.sin(k * 31 + n)) * (k > 0.985 ? 0.72 : 1)
   return grained(join([
-    tube(beam, swell, {n: 9, steps: 15}),
+    tube(beam, swell, {n: 8, steps: 12}),
     tube([beam[2], [0.33 + j, -0.56, -0.41], [0.45 + j, -0.5, -0.34], [0.52 + j, -0.4, -0.27]], k => 0.066 - 0.044 * k, {n: 7, steps: 7}),
   ]))
 }
@@ -175,7 +175,7 @@ export function build() {
     }
     for (let i = 0; i < M; i++) {
       const a0 = -0.06, a1 = PI + 0.08 - 0.12 * (i % 2)
-      s.add('bone', grained(tube(Array.from({length: 11}, (_, j) => spot(i, a0 + ((a1 - a0) * j) / 10)), k => (0.045 + 0.03 * Math.sin(PI * k) + 0.007 * Math.sin(k * 23 + i * 2)) * (k > 0.97 ? 0.8 : 1), {n: 9, steps: 16})), {smooth: 50, ...TUSK})
+      s.add('bone', grained(tube(Array.from({length: 11}, (_, j) => spot(i, a0 + ((a1 - a0) * j) / 10)), k => (0.045 + 0.03 * Math.sin(PI * k) + 0.007 * Math.sin(k * 23 + i * 2)) * (k > 0.97 ? 0.8 : 1), {n: 8, steps: 13})), {smooth: 50, ...TUSK})
       if (i % 2 === 0) s.add('bone', grained(tube([spot(i, 2.2), spot(i, 2.42, 0.1), spot(i, 2.68, 0.16)].map((p, q) => [p[0], p[1], p[2] - 0.03 * q]), k => 0.055 - 0.035 * k, {n: 7, steps: 6})), {smooth: 50, ...TUSK})
     }
     for (const a of [0.85, 2.05]) {

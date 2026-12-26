@@ -1,0 +1,9 @@
+{
+  "title": "Canopy Dining",
+  "view": "roomDining",
+  "module": "/src/lands/canopy-market/dining-room/index.mjs",
+  "origin": [-12.8, 6.08, -3.75],
+  "box": [-5, -0.4, -9, 24, 7, 9],
+  "packs": false,
+  "camera": {"at": [0, 1.57, 0], "look": [7.8, 0.89, 0.65], "fov": 68}
+}

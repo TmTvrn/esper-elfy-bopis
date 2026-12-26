@@ -114,7 +114,7 @@ export function cluster(s, at, list, looks, matrix) {
   list.forEach(([x, z, h, r, lx, lz, k = 0], i) => s.add('crystal', shard(h, r, i * 7 + Math.round(h * 100)), {at: [at[0] + x, at[1], at[2] + z], turn: [lz, 0, -lx], matrix, ...looks[k]}))
 }
 /** A seal bone: a three-lobed disc with fine ribs around a ring with a pit. Flat on its back at z 0, it faces +z. r: its radius. */
-export function seal(r, n = 36) {
+export function seal(r, n = 28) {
   const H = [[0, 0.1], [0.13, 0.12], [0.2, 0.3], [0.3, 0.34], [0.38, 0.2], [0.46, 0.18], [0.66, 0.31], [0.86, 0.25], [1, 0.08], [1.0, 0]],
     p = [],
     at = (i, j) => {

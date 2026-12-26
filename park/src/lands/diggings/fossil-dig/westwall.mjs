@@ -58,14 +58,15 @@ export function build() {
     const a = y,
       b = y + (h * 3.68) / total,
       border = q => z => q + wave(z, q) * flat(q)
-    const g = bed({z0: -0.95, z1: -9.55, lo: border(a), hi: border(b), front: z => x + 0.045 * Math.sin(z * 1.7 + j * 2.1), back: -9.98, seed: 20 + j * 3, nose, rough: h < 0.12 ? 0.012 : 0.042, jump: h < 0.12 ? 0.015 : 0.04, long: h < 0.2 ? [0.7, 1.6] : [1.2, 2.6], step: h < 0.2 ? 0.4 : 0.36})
+    const g = bed({z0: -0.95, z1: -9.55, lo: border(a), hi: border(b), front: z => x + 0.045 * Math.sin(z * 1.7 + j * 2.1) - 0.2 * (1 - T.MathUtils.smoothstep(Math.hypot(z - EAR[2], (y + b) / 2 + wave(z, (y + b) / 2) - EAR[1]), 1.45, 1.8)), // they stand back behind the ring around the ear bone
+      back: -9.98, seed: 20 + j * 3, nose, rough: h < 0.12 ? 0.012 : 0.042, jump: h < 0.12 ? 0.015 : 0.04, long: h < 0.2 ? [0.7, 1.6] : [1.2, 2.6], step: h < 0.2 ? 0.4 : 0.36})
     skins.push(g)
     s.add('stone', g, ROCK[color])
     y = b
   })
   s.add('stone', block(0.2, 3.9, 8.3, 0.02), {at: [-9.98, 2.35, -5.25], ...ROCK.violet})
   // the split rock around the ear bone: one more bed, bent into a ring
-  for (const [r0, h, x, look, seed] of [[0.99, 0.46, -9.35, 'plum', 7], [1.42, 0.2, -9.43, 'violet', 9]]) {
+  for (const [r0, h, x, look, seed] of [[0.99, 0.46, -9.35, 'plum', 7], [1.38, 0.3, -9.4, 'violet', 9]]) {
     const g = bed({z0: 1.25 * TAU, z1: 0, lo: () => 0, hi: z => h + 0.07 * Math.sin(z * 3.1 + seed) + 0.05 * Math.sin(z * 1.2), front: z => x + 0.02 * Math.sin(z * 2.3), back: -9.8, seed, nose: 0.12, rough: 0.035, jump: 0.03, long: [0.7, 1.5], step: 0.3})
     const P = g.attributes.position
     for (let i = 0; i < P.count; i++) {
