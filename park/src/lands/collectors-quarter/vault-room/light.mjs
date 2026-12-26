@@ -22,6 +22,6 @@ export const LIGHT = {
   ],
 }
 /** How the lens looks at this room: no drawn edges, dark that stays warm. */
-export const LENS = {wear: [0, 0], air: [0.0008, 0.0004, 0.03, 0.0004], glow: 0.22, sat: 1.03, expose: 1.22, dusk: 0, shade: [0.98, 0.95, 1.24], light: [1.03, 1, 1]}
+export const LENS = {wear: [0, 0], air: [0.0008, 0.0004, 0.03, 0.0004], glow: 0.22, sat: 1.08, expose: 1.22, dusk: 0, shade: [0.98, 0.95, 1.24], light: [1.03, 1.01, 0.95]}
 /** How light the park keeps this land (render/light.mjs, 80 is as painted). */
 export const KEY = {storeys: [1], key: 24}

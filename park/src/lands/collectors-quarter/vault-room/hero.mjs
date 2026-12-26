@@ -117,6 +117,7 @@ export function build() {
   s.add('brass', tube([[t[0] - 0.02, t[1] + 0.22, t[2] - 0.06], [t[0] + 0.02, t[1] + 0.1, t[2] + 0.03], [t[0], t[1], t[2]]], 0.005, {n: 4}), {smooth: 35, ...OLD_BRASS})
   s.add('brass', slab([[-0.045, -0.13], [0.045, -0.13], [0.055, -0.03], [0.02, 0.01], [-0.02, 0.01], [-0.055, -0.03]], 0.01, 0.003), {at: t, turn: [0, 0.1, 0.12], smooth: 35, ...BRASS})
   const group = s.finish()
+  group.userData.moves = true
   return {
     group,
     tick: t => {
