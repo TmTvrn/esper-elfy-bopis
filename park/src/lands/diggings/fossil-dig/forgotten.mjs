@@ -85,28 +85,29 @@ export function build() {
     return new T.Matrix4().makeBasis(x, n.clone().cross(x), n).setPosition(at(f, g).addScaledVector(n, up)).multiply(new T.Matrix4().makeRotationZ(spin))
   }
   // a teal vein that opened over the lip, full of crystal
-  const vein = [[16.7, 0.9], [16.1, 1.9], [15.7, 3.0], [15.0, 4.1], [14.7, 5.2], [14.0, 6.4]]
+  const vein = [[16.4, 0.5], [15.4, 1.6], [14.75, 2.9], [14.65, 4.4], [14.4, 6.3]]
   {
     // one seam with a jagged border, sunk between two raised lips of plum
     const path = new T.CatmullRomCurve3(vein.map(([i, j]) => new T.Vector3(i, j, 0))), n = 26, seam = [], lip = [], rim = []
     for (let q = 0; q <= n; q++) {
-      const {x: i, y: j} = path.getPoint(q / n), w = (0.055 + 0.075 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), v = (0.055 + 0.075 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), a = outside(i, j),
+      const {x: i, y: j} = path.getPoint(q / n), w = (0.07 + 0.12 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), v = (0.07 + 0.1 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), a = outside(i, j),
         put = (y, up) => V(0, y, up).applyMatrix4(a).toArray()
-      rim.push([put(w + 0.05, -0.012), put(w, 0.026), put(w - 0.012, 0.012), put(0, 0.03), put(0.012 - v, 0.012), put(-v, 0.026), put(-v - 0.05, -0.012)])
+      rim.push([put(w + 0.06, -0.02), put(w, 0.062), put(w - 0.012, 0.048), put(0, 0.075), put(0.012 - v, 0.048), put(-v, 0.062), put(-v - 0.06, -0.02)])
     }
     for (let q = 0; q < n; q++) for (let k = 0; k < 6; k++) quad(k > 1 && k < 4 ? seam : lip, rim[q][k], rim[q][k + 1], rim[q + 1][k + 1], rim[q + 1][k])
     for (const [g, look] of [[seam, ROCK.teal], [lip, ROCK.plum]]) s.add('stone', skin(g), {...look, side: 'both'})
     for (let q = 0; q < 34; q++) {
       const {x: i, y: j} = path.getPoint(0.06 + 0.88 * r())
-      s.add('crystal', shard(0.02 + 0.025 * r(), 0.01 + 0.01 * r(), q), {matrix: outside(i, j, 0.015).multiply(new T.Matrix4().makeTranslation(0, (r() - 0.5) * 0.12, 0)).multiply(new T.Matrix4().makeRotationX(PI / 2 - 0.5 + r())), ...(q % 2 ? {...MARROW, wear: 0} : ICE_GEM)})
+      s.add('crystal', shard(0.02 + 0.025 * r(), 0.01 + 0.01 * r(), q), {matrix: outside(i, j, 0.06).multiply(new T.Matrix4().makeTranslation(0, (r() - 0.5) * 0.12, 0)).multiply(new T.Matrix4().makeRotationX(PI / 2 - 0.5 + r())), ...(q % 2 ? {...MARROW, wear: 0} : ICE_GEM)})
     }
   }
   s.add('bone', seal(0.13), {matrix: outside(16.7, 5.3, 0.175, 0.4), smooth: 40, ...OLD_BONE.plain})
   s.add('bone', seal(0.07), {matrix: outside(6.3, 1.4, 0.1, 1.4), smooth: 40, ...OLD_BONE.plain})
   // loose shoulders of rock that break its outline
   for (const [i, j, w, h, d, k, spin, look] of [
-    [13.6, 5.2, 0.62, 0.44, 0.24, 4, 0.12, 'plum'], [12.6, 6.2, 0.6, 0.5, 0.24, 14, 0.3, 'plum'], [11.4, 3.6, 1.0, 0.55, 0.26, 5, -0.2, 'plum'],
+    [11.4, 3.6, 1.0, 0.55, 0.26, 5, -0.2, 'plum'],
     [10.4, 1.1, 0.5, 0.5, 0.2, 6, 0.3, 'plum'], [10.0, 6.1, 0.6, 0.6, 0.26, 7, 0.1, 'violet'], [6.3, 1.4, 0.7, 0.55, 0.22, 8, 0.4, 'plum'], [6.5, 5.3, 0.9, 0.55, 0.26, 9, -0.2, 'violet'], [3.4, 3.2, 1.0, 0.6, 0.22, 10, 0.1, 'plum'], [2.0, 6.0, 0.6, 0.6, 0.2, 11, 0.2, 'plum'], [1.8, 1.0, 0.6, 0.5, 0.2, 12, -0.2, 'violet'],
+    [12.2, 1.6, 0.52, 0.5, 0.24, 21, 0.08, 'plum'], [12.2, 3.8, 0.62, 0.56, 0.28, 22, -0.1, 'violet'], [11.9, 5.9, 0.56, 0.5, 0.26, 23, 0.12, 'plum'], [16.5, 2.7, 0.62, 0.28, 0.17, 24, -0.06, 'plum'], [16.1, 5.1, 0.7, 0.38, 0.2, 25, 0.1, 'plum'],
   ]) s.add('stone', rock(w * 1.12, h * 1.05, d * 0.95, 60 + k, 0.34), {matrix: outside(i, j, -0.02, spin), ...ROCK[look]})
   // the crown
   const crown = outside(8.6, 3.2, -0.02).elements.slice(12, 15)
@@ -153,7 +154,7 @@ export function build() {
     const U = (q, w) => [(w / W) * 1.2, len[q]]
     for (const v of [U(i, j), U(i, j + 1), U(i + 1, j + 1), U(i, j), U(i + 1, j + 1), U(i + 1, j)]) uv.push(...v)
   }
-  s.add('steel', skin(pos).setAttribute('uv', new T.Float32BufferAttribute(uv, 2)), {smooth: 70, tint: (x, y, z) => { // polished where they slide, dark where the lamp does not reach and along the turned-up sides
+  s.add('brass', skin(pos).setAttribute('uv', new T.Float32BufferAttribute(uv, 2)), {smooth: 70, tint: (x, y, z) => { // polished where they slide, dark where the lamp does not reach and along the turned-up sides
     const mid = Math.exp(-(((x - 2.82) / 0.34) ** 2)), deep = T.MathUtils.smoothstep(y, 0.5, 1.9), v = 0.5 + 0.62 * mid * (1 - deep) - 0.16 * deep + 0.1 * Math.sin(x * 23 + z * 2)
     return new T.Color(v, v * 0.98, v * 1.04)
   }, ...SHEET, along: 'uv'})
@@ -161,7 +162,7 @@ export function build() {
   for (let q = 0; q < 22; q++) {
     const t = 0.4 + 3.6 * r(), u = 0.25 + 0.5 * r(), d = 0.15 + 0.4 * r(), w = (r() - 0.5) * 0.12, p = [], on = (tt, uu, e) => { const a = curves[0].getTangent(tt / LAST), o = at(tt, uu); return [o[0] + e, o[1] - a.z * 0.0025, o[2] + a.y * 0.0025] }
     for (let k = 0; k < 3; k++) { const f = e => on(t + (d * e) / 3, u + (w * e) / 3, 0), g = e => on(t + (d * e) / 3, u + (w * e) / 3, 0.0035); quad(p, f(k), g(k), g(k + 1), f(k + 1)) }
-    s.add('steel', skin(p), {tint: '#ffffff', smooth: 70, ...SHEET, along: 'uv'})
+    s.add('brass', skin(p), {tint: '#ffffff', smooth: 70, ...SHEET, along: 'uv'})
   }
   // a bar along the curl: section [[toward the middle, out to the side], …]
   const bar = (mat, side, t0, t1, n, section, o) => {

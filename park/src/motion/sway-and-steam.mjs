@@ -172,6 +172,7 @@ function hanging(report) {
       let moved = false
       for (const l of b.list) {
         if (cam && (l.p.distanceToSquared(cam) > 900 || Math.abs(l.p.y - cam.y) > 9)) continue
+        if (!b.copy.instanceMatrix.array[l.i * 16 + 5]) continue // a finished room took it away (core/clear-away.mjs)
         const f = l.i * 1.7,
           swing = Math.sin(t * (b.flag ? 2.1 : 0.8) + f) - Math.sin(f)
         q.setFromAxisAngle(up, swing * (b.flag ? 0.14 : 0.3)).multiply(l.q)

@@ -14,6 +14,8 @@ The finished picture (`<room>/target.webp`: [Little Lagoon](little-lagoon/target
 | Grin Theatre | finished, [twelve jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/207) | `park/src/lands/grin/theatre-room/` | `look.mjs grin-theatre/arch` · `at.mjs grin-theatre .5,.3@-10` |
 | Midway Band | finished | `park/src/lands/midway/band-room/` | `look.mjs midway-band/horn` |
 | Crystal Choir | finished | `park/src/lands/cloud-garden/choir-room/` | `look.mjs crystal-choir/gate` |
+| Star Post checkouts | finished | `park/src/lands/star-post/checkouts/` | `look.mjs star-post/drum` · `at.mjs star-post .5,.3@7.5` |
+| Pellune's Den | finished | `park/src/lands/cloud-garden/den-room/` | `look.mjs pellune-den/throne` |
 | Figure Vault | finished | `park/src/lands/collectors-quarter/vault-room/` | `look.mjs figure-vault/case` |
 
 Parts that come back in every room (gears, stars, gems, cloth, fringe) are in `park/src/style/pbr/parts.mjs`, cut capitals for signs in `park/src/style/pbr/lettering.mjs`.
