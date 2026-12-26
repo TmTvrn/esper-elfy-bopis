@@ -175,13 +175,14 @@ function fern(s, [x, y, z]) {
     s.add('brass', tube([p(a, 0.09, 0.115), p((a + b) / 2, 0.17, 0.134), p(b, 0.09, 0.115)], 0.004, {n: 4, straight: true}), BRASS)
   }
   const all = [[0.15, 0.6, 0.8], [0.95, 0.66, 0.95], [-0.85, 0.7, 0.9], [1.7, 0.6, 1.1], [-1.6, 0.64, 1.05], [0.5, 0.5, 0.62], [-0.4, 0.54, 0.7], [2.3, 0.5, 0.9], [-2.3, 0.52, 0.85]]
-  all.forEach(([a, l, bend], i) => {
+  all.forEach(([a, l0, bend], i) => {
+    const l = l0 * 1.12
     // a strap: folded along its middle, rising, then falling over
     const n = 7,
       at = (t, q) => {
-        const w = 0.056 * Math.sin(PI * Math.min(1, 0.12 + 0.86 * t)) ** 0.7 * (1 + 0.15 * (i % 3)),
+        const w = 0.066 * Math.sin(PI * Math.min(1, 0.12 + 0.86 * t)) ** 0.7 * (1 + 0.15 * (i % 3)),
           out = l * (0.5 * bend + 0.18) * t ** 1.35,
-          up = l * (1.45 * t - bend * 1.1 * t * t)
+          up = l * (1.75 * t - bend * 1.2 * t * t)
         return [q * w, up + Math.abs(q) * w * 0.5, out]
       },
       pos = [],
