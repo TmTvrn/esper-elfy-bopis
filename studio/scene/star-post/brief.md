@@ -156,3 +156,10 @@ Five, half figures from the counter up, at (desk x, 1.13, 4.43), looking toward 
 - Guests wear woven cloth with stitched seams. `LENS.dress` in `light.mjs` turns it on; other rooms stay as they were.
 - The windows always show evening. Rugs are darker and the brass is older than in round 1, so that the lamps and the sun stay the brightest things.
 - Still open: more than 260,000 triangles, no cart of presents (nothing new may stand on the floor), and guests without bags.
+
+## Moved into the park, round 3
+
+- The room is in `finished-rooms.mjs`. Seen by day and at night from its own view, the far end, both sides, Pipe Row, the street, the floor above and close to the shelves: nothing old shows through.
+- Two **post clocks** (`clocks.mjs`, part of `walls`) replace the park's plain ones in the same spots. Two large lanterns hang where the park had its bells.
+- Sign 1 stands 0.18 m farther into the hall and has fins on one side only, because the wall is right beside it.
+- Now 317,000 triangles and 169 meshes, still over the plan. They are spread over many small parts, so there is no single piece to blame.

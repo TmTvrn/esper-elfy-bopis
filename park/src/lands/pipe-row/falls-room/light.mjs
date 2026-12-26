@@ -33,6 +33,6 @@ export const LIGHT = {
   ],
 }
 /** How the lens looks at this room: no drawn edges, clear and slightly damp air, shade that stays neutral instead of turning blue. */
-export const LENS = {wear: [0, 0], air: [0.0015, 0.0006, 0.011, 0.0004], sat: 1.0, expose: 2.15, snap: 0.26, dusk: 0, shade: [1.0, 0.97, 1.1]}
+export const LENS = {wear: [0, 0], air: [0.0015, 0.0006, 0.011, 0.0004], sat: 1.0, expose: 2.05, snap: 0.3, dusk: 0, shade: [0.98, 0.97, 1.03]}
 /** How light the park keeps this hall (render/light.mjs, 80 is as painted). Only its own floor: the Loop walks past above. */
 export const KEY = {storeys: [1], key: 22}

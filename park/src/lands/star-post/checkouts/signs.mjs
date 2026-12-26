@@ -34,7 +34,7 @@ export function build() {
     boss = turned([[0.06, 0], [0.06, 0.088], [0.049, 0.104], [0.032, 0.1], [0, 0.11]], 8).rotateX(PI / 2),
     fins = [[0.38, 0.16, 0.15], [0.33, 0.005, 0.14], [0.27, -0.14, 0.128]].map(([l, y, h]) => [fin(l, h, {thick: 0.13, lift: 0.26, n: 4}), y])
   DESKS.forEach((x, i) => {
-    const o = [x, SIGN[1], SIGN[2]],
+    const o = [x + (i ? 0 : 0.18), SIGN[1], SIGN[2]], // desk 1 stands at the wall: its sign keeps clear of the letter rack and has no fins there
       put = (mat, g, look, at = [0, 0, 0], turn) => s.add(mat, g, {at: at.map((v, k) => v + o[k]), turn, ...look}),
       G = {...GOLD, ...(i === 3 && {a: '#8e622a', rough: 0.34}), ...SM}, // sign 4 hangs closest to the sun
       D = {...DARK_GOLD, ...SM}
@@ -43,7 +43,7 @@ export function build() {
     put('enamel', inner, PLATE)
     for (const e of [-1, 1]) {
       for (const [u, v] of [[0.352, 0.322], [0.3, -0.322]]) for (const b of [0, PI]) put('brass', boss, G, [e * u, v, 0], [0, b, 0])
-      fins.forEach(([g, y]) => put('brass', g, G, [e * (0.352 + 0.08 * y), y, 0], [0, e < 0 ? PI : 0, 0]))
+      if (i || e > 0) fins.forEach(([g, y]) => put('brass', g, G, [e * (0.352 + 0.08 * y), y, 0], [0, e < 0 ? PI : 0, 0]))
       // the rail that holds the fins
       put('brass', block(0.04, 0.4, 0.11, 0.012), D, [e * 0.378, 0.03, 0], [0, 0, -e * 0.076])
       for (const b of [-1, 1]) for (const [u, v] of [[0.265, 0.235], [0.225, -0.235]]) put('enamel', star(0.022, {n: 4, high: 0.006, waist: 0.4}), {...GILT, ...SM}, [e * u, v, b * 0.051], [0, b < 0 ? PI : 0, 0])

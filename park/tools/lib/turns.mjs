@@ -1,9 +1,9 @@
 // Taking turns with a browser on one machine, first come, first served. The whole park needs up to 7 GB while it is built,
-// so a second one starts only when that much is free; a lab needs next to nothing.
+// more with the finished rooms in it, so a second one starts only when that much is free; a lab needs next to nothing.
 import {mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-const KINDS = {park: {most: 2, needs: 7000}, lab: {most: 2, needs: 900}},
+const KINDS = {park: {most: 2, needs: 10000}, lab: {most: 2, needs: 900}},
   STALE = 40e3, // a turn whose holder has not been heard of for this long is over
   LONGEST = 12 * 60e3 // a visit that takes longer hangs, or wants too much at once
 const freeMB = () => {
