@@ -21,7 +21,7 @@ export function build() {
   // pipes high on the wall, with one that leaks
   pipe(s, [[4.1, 3.98, -5.9], [4.1, 3.98, -9], [4.1, 3.98, -13]], 0.085, CLARET, {n: 14, bands: [0.12, 0.45, 0.8], flanges: [0.3, 0.62], steps: 4})
   pipe(s, [[4.14, 4.24, -5.9], [4.14, 4.24, -9], [4.14, 4.24, -13]], 0.055, PLUM, {n: 12, bands: [0.2, 0.55, 0.9], steps: 4})
-  s.add('goo', smear(0.5, 0.55, 0.05, 5, {gap: 0.2, drop: 0.032}), {at: [4.0, 4.05, -9.7], turn: TOWARD, ...GOO, side: 'both'})
+  s.add('ooze', smear(0.5, 0.55, 0.05, 5, {gap: 0.2, drop: 0.032}), {at: [4.0, 4.05, -9.7], turn: TOWARD, ...GOO, side: 'both'})
   // ---- the claret post between the two dark flags, from the rail up to the roof
   const Z = -7.9
   s.add('enamel', block(0.2, 3.0, 0.3, 0.03), {at: [WALL - 0.09, 3.68, Z], ...CLARET, smooth: 40})
@@ -35,8 +35,8 @@ export function build() {
       s.add('brass', rivet(0.014), {at: [x, 1.935, z], ...GOLD, smooth: 40})
     }
     const out = z > -8 ? 1 : -1
-    iron(slab(roundRect(0.84, 1.42, 0.05), 0.02, 0.007), {at: [3.7, 0.84, z + out * 0.02], a: '#2c1c3e'})
-    s.add('enamel', slab(roundRect(0.6, 1.1, 0.07), 0.018, 0.007), {at: [3.7, 0.86, z + out * 0.034], ...IRON, a: '#432a5e', smooth: 40})
+    iron(slab(roundRect(0.84, 1.42, 0.05), 0.02, 0.007), {at: [3.7, 0.84, z + out * 0.02], a: '#180e24'})
+    s.add('enamel', slab(roundRect(0.6, 1.1, 0.07), 0.018, 0.007), {at: [3.7, 0.86, z + out * 0.034], ...IRON, a: '#2a1640', smooth: 40})
     s.add('brass', splat(0.42, 0.02), {at: [3.7, 0.95, z + out * 0.05], turn: [0, out > 0 ? 0 : PI, 0], ...COPPER, smooth: 40})
     for (const y of [0.42, 1.36]) copper(block(0.5, 0.03, 0.02, 0.006), {at: [3.7, y, z + out * 0.046]})
     copper(join([[-0.36, 0.2], [0.36, 0.2], [-0.36, 1.48], [0.36, 1.48]].map(([x, y]) => put(rivet(0.014), [3.7 + x, y, z + out * 0.03], [(out * PI) / 2, 0, 0]))), GOLD)

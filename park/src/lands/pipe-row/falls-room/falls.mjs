@@ -30,13 +30,13 @@ export function build() {
     const z = k => NEAR + ((FAR - NEAR) * k) / N, [a, b, c, e] = [skin(z(i), rows[j]), skin(z(i), rows[j + 1]), skin(z(i + 1), rows[j + 1]), skin(z(i + 1), rows[j])]
     pos.push(...a, ...c, ...b, ...a, ...e, ...c)
   }
-  s.add('goo', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...GOO_FALL, side: 'both'})
+  s.add('ooze', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...GOO_FALL, side: 'both'})
   // bright strands that ride on the thickest ropes, and a few that hang free
   ropes.forEach((r, i) => {
     if (r.out < 0.11 || niche(r.z) > 0.6) return
     const to = i % 3 === 0 ? d(0.5, 0.8) : 1, from = 0.05
     const line = Array.from({length: 10}, (_, k) => { const v = from + ((to - from) * k) / 9, p = skin(ropeAt(r, v), v); return [p[0] + 0.012, p[1], p[2]] })
-    s.add('goo', tube(line, t => r.wide * (0.62 - 0.3 * Math.sin(Math.min(1, t * 1.15) * PI) + (to < 1 ? 0.5 * Math.exp(-(((t - 0.96) / 0.05) ** 2)) : 0.35 * t ** 6)), {n: 7, steps: 16}), LIT)
+    s.add('ooze', tube(line, t => r.wide * (0.62 - 0.3 * Math.sin(Math.min(1, t * 1.15) * PI) + (to < 1 ? 0.5 * Math.exp(-(((t - 0.96) / 0.05) ** 2)) : 0.35 * t ** 6)), {n: 7, steps: 16}), LIT)
   })
   // lips: thick swells where it leaves the gutter, with webs from one to the next
   const lip = (z, o = 0.1) => [-4.56 + o, gutter(z) + 0.06, z]
@@ -47,14 +47,14 @@ export function build() {
       m.push([[[p[0] - 0.1, p[1] + 0.12, z], 0.1], [[p[0], p[1] - 0.05, z], 0.085], [[p[0] + 0.02, p[1] - 0.24, z], r]], string([p[0] + 0.02, p[1] - 0.2, z], long, r * 1.15, {neck: r * 0.6}))
       if (i) m.push([[lip(z + 0.3, 0.0), 0.09], [[p[0] - 0.01, p[1] - 0.07, z + 0.15], 0.075], [lip(z, 0.0), 0.09]])
     }
-    s.add('goo', melt(m, {cell: 0.058, blend: 0.08}), GOO)
+    s.add('ooze', melt(m, {cell: 0.058, blend: 0.08}), GOO)
   }
   // foam rings and bubbles where it lands behind the rail, a bubble or two that ride down
   const foam = [], ride = []
   for (let i = 0; i < 30; i++) { const z = d(NEAR - 0.1, FAR + 0.1); if (niche(z) < 0.2) foam.push(put(ball(1, 1), [-4.36 + d(-0.14, 0.12), 1.6 + d(-0.03, 0.05), z], [0, 0, 0], d(0.035, 0.105))) }
   for (const [z, v, r] of [[-7.95, 0.52, 0.1], [-8.02, 0.8, 0.07], [-9.3, 0.62, 0.06], [-13.3, 0.45, 0.09], [-14.6, 0.7, 0.07]]) { const p = skin(z, v); ride.push(put(bubble(r), [p[0] - 0.01, p[1], z], [0, PI / 2, 0], [1, 1.2, 0.8])) }
-  s.add('goo', join(foam), FOAM)
-  s.add('goo', join(ride), GOO)
+  s.add('ooze', join(foam), FOAM)
+  s.add('ooze', join(ride), GOO)
   // what Quiver Glop stands on: a copper lid on the tank, with goo that crept over its edge
   s.add('brass', turned([[0, 1.2], [0.66, 1.2], [0.7, 1.24], [0.7, 1.38], [0.64, 1.44], [0, 1.45]], 24), {at: [-4.62, 0, -11.15], ...COPPER, smooth: 40})
   // the gutter

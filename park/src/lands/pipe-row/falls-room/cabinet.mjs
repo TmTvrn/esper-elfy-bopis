@@ -5,7 +5,7 @@ import {CLARET, PLUM, COPPER, GOLD, YELLOW, SOOT, SLOT, BULB, TIMBER} from './lo
 import {aim, bolt, rivet, put, join, roundRect, splat, drip} from './parts.mjs'
 export const ready = true
 const FRONT = new T.Matrix4().makeBasis(V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0)).setPosition(3.345, 0, -4.205), W = 3.13, BAYS = [-0.785, 0.785],
-  CASE = {...CLARET, a: '#7c1c30', b: '#30100c', c: '#8a2a4a', smooth: 40}, EDGE = {...GOLD, smooth: 40}, DARK = {...SOOT, a: '#241318', smooth: 40}, BAR = {...SLOT, a: '#ffae48', c: '#fff0c0', k: [1.7, 0, 0, 1], smooth: 40},
+  CASE = {...CLARET, a: '#8a1238', b: '#2a0a10', c: '#7a1c50', smooth: 40}, EDGE = {...GOLD, smooth: 40}, DARK = {...SOOT, a: '#241318', smooth: 40}, BAR = {...SLOT, a: '#ffae48', c: '#fff0c0', k: [1.7, 0, 0, 1], smooth: 40},
   GEL = {a: '#ffffff', b: '#d8c8e0', c: '#ffffff', wear: 0, rough: 0.12, coat: 1, smooth: 62}, EYE = {a: '#0c0612', b: '#050208', smooth: 62},
   PINK = ['#ff2ca0', '#a80c62', '#ff9ad4'], TEAL = ['#2fdcb2', '#0a6452', '#8af0cc'], AMBER = ['#ffa234', '#a84c12', '#ffd070'], IVORY = '#f4e6c4', BRASS = '#d8963a', INK = '#2a1420', VIOLET = '#6a2ab0', SKY = '#4aa8e8', RED = '#d23a34'
 
@@ -112,7 +112,7 @@ export function build() {
     const my = (y0 + y1) / 2, H = y1 - y0
     wood(slab(cut(w + 0.02, H + 0.02, 0.06), 0.05, 0.014, {holes: [cut(w - 0.08, H - 0.08, 0.05).reverse()]}), at(X, my, -0.012))
     edge(slab(cut(w - 0.07, H - 0.07, 0.05), 0.05, 0.008, {holes: [cut(w - 0.105, H - 0.105, 0.045).reverse()]}), at(X, my, -0.004))
-    s.add('glass', block(w - 0.08, H - 0.08, 0.008, 0.002), {...at(X, my, 0.004), a: '#ffd8c0', b: '#a06a50', c: '#fff4e4', k: [0.02], wear: 0, scale: 0.12, smooth: 0})
+    s.add('glass', block(w - 0.08, H - 0.08, 0.008, 0.002), {...at(X, my, 0.004), a: '#ffd8c0', b: '#a06a50', c: '#fff4e4', k: [0.008], wear: 0, scale: 0.12, smooth: 0})
     // inside: three niches with a warm back, a floor over the shelf below, the middle shelf
     for (const i of [-1, 0, 1]) for (const y of [1.28, 1.88]) s.add('enamel', slab(cut(0.43, 0.52, 0.09), 0.02, 0.008), {...at(X + i * 0.45, y, -0.645), a: '#c4562a', b: '#5a1c1c', c: '#e88a4a', wear: 0.15, rough: 0.3, smooth: 40})
     wood(block(w + 0.1, 0.09, 0.66, 0.012), at(X, 1.03, -0.345))
@@ -145,7 +145,7 @@ export function build() {
   const NESTS = [[0, 2, [3, 4, 5]], [0, 1, [6, 7, 8]], [1, 2, [0, 1, 2]], [1, 1, [9]]], stand = (b, row, i) => [BAYS[b] + (i - 1) * 0.45, row === 2 ? 1.613 : 1.078, -0.29]
   const scout = s.part('scout', V(...stand(0, 2, 0)).applyMatrix4(FRONT).toArray())
   for (const [b, row, list] of NESTS) list.forEach((who, i) => {
-    const [x, y, z] = stand(b, row, i), k = row === 1 ? 0.88 : 1.05, lean = 0.34 * Math.sin(who * 1.7 + 0.6) - 0.3
+    const [x, y, z] = stand(b, row, i), k = row === 1 ? 0.88 : 1.05, lean = 0.22 * Math.sin(who * 1.7 + 0.6) + 0.42
     edge(turned([[0.225, 0], [0.225, 0.008], [0.21, 0.014], [0, 0.014]], 18), at(x, y, z))
     const m = new T.Matrix4().makeRotationY(lean).scale(V(k, k, k)).setPosition(0, 0.014, 0)
     if (who === 3) explorer(s, who, new T.Matrix4().extractRotation(FRONT).multiply(m), 'scout')
