@@ -179,3 +179,45 @@ export function screens(g) {
   m.name = 'post screen'
   return m
 }
+
+/** A raised line with a ridge, for drawings of gold on a flat field. path: [[x, y], …] in the plane, it stands on z 0 and faces +z. */
+export function ridge(path, wide, high, closed = false) {
+  const n = path.length,
+    pos = [],
+    row = path.map((b, i) => {
+      const a = path[i ? i - 1 : closed ? n - 1 : 0],
+        c = path[i < n - 1 ? i + 1 : closed ? 0 : n - 1],
+        dir = ([p, q], [r, s]) => {
+          const l = Math.hypot(r - p, s - q) || 1
+          return [(r - p) / l, (s - q) / l]
+        },
+        u = a === b ? dir(b, c) : dir(a, b),
+        v = c === b ? u : dir(b, c),
+        l = Math.hypot(u[0] + v[0], u[1] + v[1]) || 1,
+        m = [(u[0] + v[0]) / l, (u[1] + v[1]) / l],
+        k = wide / 2 / Math.max(0.35, m[0] * u[0] + m[1] * u[1])
+      return [[b[0] - m[1] * k, b[1] + m[0] * k, 0], [b[0], b[1], high], [b[0] + m[1] * k, b[1] - m[0] * k, 0]]
+    })
+  for (let i = 0; i < n - (closed ? 0 : 1); i++) {
+    const [p, q] = [row[i], row[(i + 1) % n]]
+    for (const j of [0, 1]) pos.push(...p[j], ...p[j + 1], ...q[j + 1], ...p[j], ...q[j + 1], ...q[j])
+  }
+  return geo(pos)
+}
+/** A bar that lies on a wall: w wide, h high, d deep, front edges cut. Its back at z 0 stays open. */
+export function bar(w, h, d, cut = 0.006) {
+  const pos = [],
+    [x, y] = [w / 2, h / 2],
+    at = (u, v, z) => [u, v, z],
+    A = [at(-x, -y, 0), at(x, -y, 0), at(x, y, 0), at(-x, y, 0)],
+    B = [at(-x, -y, d - cut), at(x, -y, d - cut), at(x, y, d - cut), at(-x, y, d - cut)],
+    C = [at(cut - x, cut - y, d), at(x - cut, cut - y, d), at(x - cut, y - cut, d), at(cut - x, y - cut, d)],
+    quad = (a, b, c, e) => pos.push(...a, ...b, ...c, ...a, ...c, ...e)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    quad(A[i], A[j], B[j], B[i])
+    quad(B[i], B[j], C[j], C[i])
+  }
+  quad(...C)
+  return geo(pos)
+}

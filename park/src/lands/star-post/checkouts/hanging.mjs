@@ -178,7 +178,7 @@ export function build() {
       n = Math.round(long * 4),
       open = tube(way.getSpacedPoints(n).map(p => p.toArray()), r, {n: 12, steps: n})
     s.add('glass', open, {a: '#b8a4f0', c: '#e8dcff', k: [0.07], smooth: 60})
-    const collar = turned([[r + 0.003, -0.05], [r + 0.028, -0.044], [r + 0.028, -0.022], [r + 0.014, -0.012], [r + 0.014, 0.012], [r + 0.028, 0.022], [r + 0.028, 0.044], [r + 0.003, 0.05]], 14),
+    const collar = turned([[r + 0.003, -0.05], [r + 0.028, -0.036], [r + 0.012, 0], [r + 0.028, 0.036], [r + 0.003, 0.05]], 12),
       count = Math.max(2, Math.round(long / 0.9))
     for (let i = 0; i <= count; i++) {
       const u = Math.min(0.995, Math.max(0.005, i / count)),

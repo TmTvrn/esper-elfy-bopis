@@ -73,8 +73,8 @@ export function build() {
   let x = MID - 0.28 - sum / 2
   for (const c of word) {
     const w = widthOf(c) * h * 0.86, m = x + w / 2, k = 0.27, o = {turn: [0, side(m), lean(m, 0.5)], size: [0.86, 1, 1]}
-    s.add('brass', letter(c, h * 1.05, 0.05), {at: on(m, k - 0.012, 0.0), ...o, size: [0.92, 1, 1], ...OLD_GOLD})
-    s.add('brass', letter(c, h, 0.07), {at: on(m, k + 0.002, 0.045), ...o, ...RICH})
+    s.add('brass', letter(c, h * 1.05, 0.05), {at: on(m, k - 0.012, 0.0), ...o, size: [0.95, 1, 1], ...OLD_GOLD, a: '#5a3018'})
+    s.add('brass', letter(c, h, 0.07), {at: on(m, k + 0.002, 0.045), ...o, ...RICH, a: '#ffc878', b: '#7a4418'})
     x += w + gap
   }
   const flat = (pts, out) => pts.map(([u, v]) => on(u, v, out))

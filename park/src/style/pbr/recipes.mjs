@@ -51,7 +51,7 @@ export const RECIPES = {
       col*=mix(vec3(1.),mix(vec3(.34,.24,.16),vec3(1.15,1.12,1.),smoothstep(.3,.62,fbm(p*vec3(2.9,1.1,2.9)+7.)*.75+.25*mid)),uK.y*(1.-.6*rim));
       float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
       metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;
-      if(uK.x>0.){float pit=smoothstep(.8,.87,n3(q*31.+7.))*.8,crack=smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.));col=mix(uB,uA,clamp(.5+.8*(fbm(p*6.)-.3)+.3*n.y,0.,1.));col=mix(col,uB*.45,uK.x*max(pit,crack*.6));col*=mix(1.,.62+.5*n.y+.3*sin(n.x*9.+n.y*5.+n.z*4.)+.3,uK.x);col=mix(col,uA*1.35+.05,rim*.75);metal=mix(1.,.4,uK.x);rough=uRough+.22*mid+.25*pit;}`,
+      if(uK.x>0.){float pit=smoothstep(.8,.87,n3(q*31.+7.))*.8,crack=smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.));col=mix(uB,uA,clamp(.5+.8*(fbm(p*6.)-.3)+.3*n.y,0.,1.));col=mix(col,uB*.45,uK.x*max(pit,crack*.6));col*=mix(1.,.62+.5*n.y+.3*sin(n.x*9.+n.y*5.+n.z*4.)+.55,uK.x);col=mix(col,uA*1.7+.1,rim*.8);metal=mix(1.,.4,uK.x);rough=uRough+.22*mid+.25*pit;}`,
   },
   // Brushed or turned steel, tin and pewter. q.x runs along the brushing.
   steel: {
@@ -83,6 +83,22 @@ export const RECIPES = {
     high: 'float g=fbm(q*22.);return (g-.5)*.0042-.0022*smoothstep(.76,.92,n3(q*46.))+(n3(q*6.)-.5)*.004;',
     paint: `float g=fbm(q*22.);col=mix(uA,uC,smoothstep(.35,.7,big))*(.80+.36*g);col=mix(col,uB,smoothstep(.45,1.,nook*.6+(1.-open)*.7+.25*mid)*.75);
       col=mix(col,uC*1.06,rim*.5);col*=1.-.22*smoothstep(.76,.92,n3(q*46.));rough=uRough+.2*(g-.5);`,
+  },
+  // Fossil bone: porous, stained brown in its hollows, rubbed pale on its bulges, with cracks and veins of mineral that grew in them.
+  // uA bone, uB the brown of hollows, uC the mineral. uK.x how cracked, uK.y how many veins, uK.z long grain (ribs, tusks), uK.w 1 for shapes from sculpt.mjs.
+  bone: {
+    a: '#c99f6c', b: '#4a2816', c: '#4fd6cf', k: [0.6, 0, 0, 0], rough: 0.56, wear: 0.4, coat: 0,
+    high: `float c=abs(fbm(q*2.7+9.)-.5);return (fbm(q*17.)-.5)*.007-.0035*smoothstep(.70,.80,n3(q*41.))-.004*smoothstep(.66,.8,n3(q*15.+3.))-.006*uK.x*(1.-smoothstep(.001,.009,c))*smoothstep(.5,.7,n3(q*2.3+5.));`,
+    paint: `float cav=vUvS.x*uK.w,bul=vUvS.y*uK.w,g=fbm(q*15.),c=abs(fbm(q*2.7+9.)-.5),in_=smoothstep(.5,.7,n3(q*2.3+5.));
+      float run=fbm(vec3(q.x*2.2,q.y*24.,q.z*24.));col=mix(uA*.74,uA*1.12,smoothstep(.28,.72,mix(g,run,.6*uK.z)*.6+big*.4));
+      col=mix(col,col*vec3(.84,.64,.48),smoothstep(.5,.75,fbm(p*3.4+2.))*.45);
+      col=mix(col,uB,clamp(smoothstep(.22,1.05,cav+(1.-open)*.2+.4*(mid-.5))*.85,0.,.85));
+      col=mix(col,mix(uA,vec3(1.,.90,.72),.42),clamp(rim*.35+smoothstep(.35,.95,bul+.35*(mid-.5))*.5,0.,.6));
+      col*=1.-(1.-.75*uK.z)*(.5*smoothstep(.70,.80,n3(q*41.))*(.4+.6*uNear)+.26*smoothstep(.66,.8,n3(q*15.+3.)));
+      col*=mix(vec3(.50,.40,.36)+.24*uK.z,vec3(1.06),smoothstep(-1.05,.45,n.y)); // dust has made its upper side pale, damp its lower side brown
+      col=mix(col,uB*.55,uK.x*in_*(1.-smoothstep(.001,.007,c))*(.4+.6*mid)*1.1);
+      float v=uK.y*(1.-smoothstep(.004,.008+.03*mid*mid,abs(fbm(q*2.4+21.)-.5)))*smoothstep(.5,.62,n3(q*2.6+11.));col=mix(col,uC*(.6+.8*g),v);glow=uC*v*.22;
+      rough=uRough+.24*(g-.5)-.35*v-.12*bul;`,
   },
   // Glazed ceramic: the glaze pools dark in the hollows and breaks pale over the edges; a fine crackle shows up close.
   ceramic: {
@@ -204,10 +220,18 @@ export const RECIPES = {
       glow=uC*.10*open;rough=uRough+.2*(mid-.5);`,
   },
   // Printed card and paper: boxes, tins with a paper label.
+  // uK.x above 0: wrapping paper, so many little stars and dots to the meter, in slanting bands, where the shape has uv. uB is then the shade, uC the print.
   paper: {
     a: '#d9b56f', b: '#8a6a3a', c: '#f6ead0', k: [0, 0, 0, 0], rough: 0.8, wear: 0.4, coat: 0,
     high: 'return (fbm(q*120.)-.5)*.0003*uNear+(n3(q*6.)-.5)*.0015;',
-    paint: 'col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,uC,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);',
+    paint: `vec3 tip=uC;if(uK.x>0.&&dot(vUvS,vUvS)>0.){vec3 ink=uC;
+      #ifdef USE_COLOR
+      ink/=max(vColor.rgb,.05);
+      #endif
+      vec2 u=mat2(.82,.57,-.57,.82)*vUvS*uK.x,i=floor(u),f=abs(fract(u)-.5);float px=length(fwidth(u)),row=mod(i.y,4.),near=1.-smoothstep(.35,.9,px);
+      float star=smoothstep(.02+px,-px,min(f.x+2.6*f.y,f.y+2.6*f.x)-.42)*step(row,.5),dot_=smoothstep(.02+px,-px,length(f)-.13)*step(1.5,row)*step(row,2.5),edge=abs(fract(u.y*.25+.125)-.25),line=smoothstep(.012+px*.25,.004,abs(edge-.17));
+      col=uA*(.9+.2*mid)*mix(1.,.72,smoothstep(.17,.18,edge));col=mix(col,ink*(.8+.3*mid),max(star,max(dot_,line*.8))*mix(.25,1.,near));tip=uA*1.3;}
+      else col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,tip,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);`,
   },
   // Clear glass: portholes, bulbs, floats, bubbles. uA the tint, uK.x how much of it you see. Needs {transparent: true}, which mat() sets.
   glass: {
@@ -237,7 +261,7 @@ export const RECIPES = {
       body*=.5;float f=1.-abs(dot(e,n)),edge=smoothstep(.42,.93,f),vein=pow(1.-abs(2.*fbm((p+r*.09)*vec3(4.2,1.1,4.2)+vec3(0.,uTime*.06*uK.z,0.))-1.),7.);
       col=mix(uB*.8,uA,clamp(body*.7+edge*.6,0.,1.))*(.5+.5*open);col=mix(col,uC,clamp(edge*edge*.45+skin*.35,0.,.8));
       vec3 back=reflect(e,n);float pane=smoothstep(.962,.972,dot(back,normalize(vec3(.35,.72,.6))))+.6*smoothstep(.984,.99,dot(back,normalize(vec3(-.55,.35,.75))));
-      glow=(mix(uB,uA,clamp(.1+body*.8+edge*.5,0.,1.))*(.17+.6*body*body+.5*edge+.5*vein)+uC*(edge*edge*.3+vein*.16+skin*.3))*uK.x*(.35+.65*open)+vec3(.95,1.,.8)*pane*.75*uK.w;rough=uRough+.03*mid;`,
+      glow=(mix(uB,uA,clamp(.1+body*.8+edge*.5,0.,1.))*(.12+.5*body*body+.8*edge*edge+.5*vein)+uC*(edge*edge*.3+vein*.16+skin*.3))*uK.x*(.35+.65*open)+vec3(.95,1.,.8)*pane*.75*uK.w;rough=uRough+.03*mid;`,
   },
   // Nightsilk: black goo like liquid night with a film of oil on it, whose colors wander over the folds. Use smooth: 60 or more.
   // uA the black, uB and uC two colors that the film leans to. uK.x how much film (0 to 1), uK.y how tight its bands lie, uK.z how fast they wander.
