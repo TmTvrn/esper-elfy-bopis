@@ -1,0 +1,9 @@
+{
+  "title": "Tumble Yard",
+  "view": "northGrove",
+  "module": "/src/lands/tumble-yard/yard-room/index.mjs",
+  "origin": [31.0, 0.0, 25.8],
+  "box": [-6.5, -0.4, -1.0, 6.5, 6.0, 11.5],
+  "packs": false,
+  "camera": {"at": [0, 1.85, 0], "look": [0.4, 1.85, 7.2], "fov": 76}
+}
