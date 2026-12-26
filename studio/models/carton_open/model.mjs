@@ -18,24 +18,24 @@ export default b => {
   b.box(t, h, d - t * 2, w * 0.5 - t * 0.5, h * 0.5, 0, {c: [shaded(KRAFT, 0.12), shaded(KRAFT, 0.04)]})
 
   // 2. Four THICK flaps hinged cleanly upward & outward at four different angles (48 tris)!
-  // Front flap (-z): splayed open ~52 deg
+  // Front flap (-z): splayed open ~37 deg upward & outward, hinge meets wall top (y 0.23, z -0.138)
   b.at(0, h, -d * 0.5 + t * 0.5, 0, () => {
-    b.box(w - 0.01, 0.012, 0.13, 0, 0.042, -0.052, {rx: -0.65, c: [KRAFT_FLAP, KRAFT_IN]})
+    b.box(w - 0.01, 0.012, 0.13, 0, 0.039, -0.052, {rx: -0.65, c: [KRAFT_FLAP, KRAFT_IN]})
   })
-  // Back flap (+z): lifted steeper ~70 deg
+  // Back flap (+z): lifted steeper ~54 deg upward & outward, hinge meets wall top (y 0.23, z 0.138)
   b.at(0, h, d * 0.5 - t * 0.5, 0, () => {
-    b.box(w - 0.01, 0.012, 0.13, 0, 0.054, 0.038, {rx: 0.95, c: [KRAFT_FLAP, KRAFT_IN]})
+    b.box(w - 0.01, 0.012, 0.13, 0, 0.053, 0.038, {rx: 0.95, c: [KRAFT_FLAP, KRAFT_IN]})
   })
-  // Left flap (-x): wide open ~38 deg
+  // Left flap (-x): wide open ~33 deg
   b.at(-w * 0.5 + t * 0.5, h, 0, 0, () => {
     b.box(0.13, 0.012, d - 0.014, -0.054, 0.036, 0, {rz: -0.58, c: [KRAFT_FLAP, KRAFT_IN]})
   })
-  // Right flap (+x): drooped lower ~24 deg
+  // Right flap (+x): drooped lower ~20 deg
   b.at(w * 0.5 - t * 0.5, h, 0, 0, () => {
     b.box(0.13, 0.012, d - 0.014, 0.058, 0.022, 0, {rz: 0.34, c: [KRAFT_FLAP, KRAFT_IN]})
   })
 
-  // 3. Torn packing-tape remains clinging to front wall & back flap edge (24 tris)
+  // 3. Torn packing-tape remains clinging cleanly to front wall & back flap (24 tris)
   b.box(0.046, 0.068, 0.008, 0.01, 0.19, -d * 0.5 - 0.002, {rz: 0.08, c: TAPE})
-  b.box(0.046, 0.016, 0.058, -0.01, 0.285, d * 0.5 + 0.036, {rx: 0.95, rz: -0.08, c: TAPE})
+  b.box(0.046, 0.016, 0.058, -0.01, h + 0.055, d * 0.5 - t * 0.5 + 0.042, {rx: 0.95, rz: -0.08, c: TAPE})
 }
