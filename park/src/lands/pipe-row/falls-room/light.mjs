@@ -20,7 +20,7 @@ export const LIGHT = {
     {at: [-1.2, 4.1, -11.05], color: AMBER, power: 1.8, size: 0.1}, // 5 over the walkway, farther
     {at: [-1.6, 3.7, -15.2], color: AMBER, power: 1.8, size: 0.12}, // 6 in the gate at the end
     {at: [-3.6, 0.42, -5.15], color: AMBER, power: 0.55, size: 0.12}, // 7 port lamp of the tank, near
-    {at: [-3.3, 0.45, -2.72], color: AMBER, power: 0.45, size: 0.12}, // 8 port lamp in the foot under Geyser
+    {at: [-2.96, 0.26, -2.82], color: AMBER, power: 0.32, size: 0.12}, // 8 port lamp in the foot under Geyser
     {at: [-3.75, 1.75, -4.1], color: GOO, power: 1.3, size: 0.4}, // 9 goo light of the near tank windows, on Geyser and the grating
     {at: [-3.4, 1.6, -7.2], color: GOO, power: 1.5, size: 0.4}, // 10 goo light of the far windows
     {at: [-3.9, 2.9, -9.8], color: GOO, power: 3.0, size: 0.5}, // 11 the curtain, near end
