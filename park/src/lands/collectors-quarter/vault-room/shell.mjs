@@ -61,7 +61,7 @@ const path = (x, z) => Math.abs(z + 1.75) < 0.55 || Math.abs(z + 5.4) < 0.5 || (
 
 function floor(s) {
   const r = dice(11),
-    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#0f251e', rough: 0.24, wear: 0.5}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#22122f', rough: 0.24, wear: 0.5}}
+    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#14302a', rough: 0.24, wear: 0.5}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#3c1c60', rough: 0.24, wear: 0.5}}
   s.add('stone', block(11, 0.05, 8, 0.002), {at: [1.5, TOP - 0.032, -3.65], a: '#14100f', b: '#080606', c: '#1c1614', wear: 0})
   let row = 0
   for (let z = 0.29; z > -7.6; row++) {
@@ -122,7 +122,7 @@ function floor(s) {
 const FRONT = -6.79
 const CORNICE = [[-0.45, -0.1], [0, -0.1], [0.012, -0.085], [0.012, -0.055], [0.03, -0.045], [0.048, -0.02], [0.05, 0.01], [0.075, 0.02], [0.08, 0.05], [0.072, 0.066], [-0.45, 0.07]]
 function wall(s) {
-  s.add('velvet', folds(-2.74, 5.74, 2.26, 3.76, {seed: 5}), {at: [0, 0, -7.19], smooth: 170, along: 'y', ...PLUM, a: '#2e1024', c: '#5c2c46'})
+  s.add('velvet', folds(-2.74, 5.74, 2.26, 3.76, {seed: 5}), {at: [0, 0, -7.19], smooth: 170, along: 'y', ...PLUM, a: '#200b1c', b: '#0a0308', c: '#40203a'})
   s.add('velvet', folds(-4, -2.72, 0.1, 3.4, {seed: 9, rows: 8, wide: [0.1, 0.17], deep: 0.07}), {at: [0, 0, -7.47], smooth: 170, along: 'y', ...PLUM})
   // the curtain hangs from a rail with rings
   s.add('brass', tube([[-2.74, 3.66, -7.09], [5.74, 3.66, -7.09]], 0.016, {n: 8, straight: true}), {...BRASS})
@@ -137,7 +137,7 @@ function wall(s) {
   const wide = 8.44 / 10
   for (let i = 0; i < 10; i++) {
     const x = -2.72 + wide * (i + 0.5)
-    s.add('wood', slab([[-0.36, -0.29], [-0.32, -0.33], [0.32, -0.33], [0.36, -0.29], [0.36, 0.29], [0.32, 0.33], [-0.32, 0.33], [-0.36, 0.29]], 0.05, 0.014), {at: [x, 4.24, FRONT - 0.19], ...TIMBER, a: '#2a140c', b: '#140805', c: '#3a1c10'})
+    s.add('wood', slab([[-0.36, -0.29], [-0.32, -0.33], [0.32, -0.33], [0.36, -0.29], [0.36, 0.29], [0.32, 0.33], [-0.32, 0.33], [-0.36, 0.29]], 0.05, 0.014), {at: [x, 4.24, FRONT - 0.19], ...TIMBER, a: '#2a140c', b: '#140805', c: '#3a1c10', rough: 0.85, gloss: 0.3})
     s.add('brass', slab([[-0.27, 0], [0, -0.23], [0.27, 0], [0, 0.23]], 0.02, 0.006, {holes: [[[-0.24, 0], [0, 0.205], [0.24, 0], [0, -0.205]]]}), {at: [x, 4.24, FRONT - 0.15], ...OLD_BRASS})
     s.add('brass', spark(0.07, 0.016), {at: [x, 4.24, FRONT - 0.15], ...OLD_BRASS})
   }
