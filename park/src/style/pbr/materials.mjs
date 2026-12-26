@@ -10,6 +10,7 @@
 //          scale   1 is true size             stuck  true for a thing that moves, so the pattern moves with it
 //          tinted  true for shapes that bring colors of their own (tint in the kit), which lie over a b c
 //          calm    true for a dry polished floor (resin): the streaks of the lamps are broad and quiet. A number below 1 makes them fainter
+//          veil    how blurred the lens mirrors the room in a polished floor (resin, wet): 0 like dark water, 0.42 without it
 //          wet     true for a polished floor (with coat): lamps draw tall streaks on it and the lens mirrors the room in it, as resin always does
 import * as T from 'three'
 import {RECIPES, NOISE} from './recipes.mjs'
@@ -59,6 +60,7 @@ export function mat(name, o = {}) {
     uAlong: {value: ALONG[o.along ?? 'x']},
     uScale: {value: 1 / (o.scale ?? 1)},
     uCalm: {value: +(o.calm ?? 1)},
+    uVeil: {value: o.veil ?? 0.42},
   }
   m.userData.uniforms = own
   if (name === 'resin' || o.wet) m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
@@ -85,7 +87,7 @@ export function mat(name, o = {}) {
       )
     s.fragmentShader =
       `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
-      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uPark,uPane,uRough,uMetal,uWear,uCoat,uScale,uCalm,uTime,uCaustic,uShadeStep;uniform int uAlong;
+      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uPark,uPane,uRough,uMetal,uWear,uCoat,uScale,uCalm,uVeil,uTime,uCaustic,uShadeStep;uniform int uAlong;
       uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uFront,uFrontAt,uGlint,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
       const float SHIMMER=${{crystal: '.2', resin: '1.8', skin: '.4', eye: '0.', goo: '0.', silk: '0.', ooze: '0.', hide: '.3', nugget: '.4', crag: '.4'}[name] ?? '1.'};float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
       vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
@@ -126,7 +128,7 @@ export function mat(name, o = {}) {
           #ifdef USE_CLEARCOAT
           ${r.high==='return 0.;'?'material.specularColorBlended*=smoothstep(.01,.08,dot(diffuseColor.rgb,vec3(.33)));':''}material.clearcoat=gC*specularIntensity;material.clearcoatRoughness=clamp(.05+gR*.35,.04,1.);
           #ifdef STREAKS
-          roughnessFactor=mix(gR,1.,.42); // how strongly the lens mirrors the room in it
+          roughnessFactor=mix(gR,1.,uVeil); // how strongly the lens mirrors the room in it
           #endif
           #endif`,
         )

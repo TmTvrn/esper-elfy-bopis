@@ -48,7 +48,7 @@ export const light = {
   uPkLamp: {value: 1},
   uPkIndoor: {value: new T.Vector3(0.5, 0.5, 0.5)},
   uPkShine: {value: 1},
-  uPkDress: {value: new T.Vector4()}, // the lamp of a finished room that wants finer cloth on its guests, and how much of it: people/dress.mjs
+  uPkDress: {value: new T.Vector4(0, 0, 0, 0)}, // the lamp of a finished room that wants finer cloth on its guests, and how much of it: people/dress.mjs
   uPkGlow: {value: 0},
   uPkLens: {value: 0},
   uPkOut: {value: 0.3},
