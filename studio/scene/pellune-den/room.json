@@ -1,0 +1,9 @@
+{
+  "title": "Pellune's Den",
+  "view": "artCloudDen",
+  "module": "/src/lands/cloud-garden/den-room/index.mjs",
+  "origin": [-31.5, 12.08, -17.6],
+  "box": [-10, -0.4, -20, 13, 7.5, 6],
+  "packs": true,
+  "camera": {"at": [0, 1.57, 0], "look": [0.94, 1.49, -9.955], "fov": 70}
+}
