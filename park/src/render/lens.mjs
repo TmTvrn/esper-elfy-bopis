@@ -233,6 +233,7 @@ export function makeLens(renderer) {
       dusk: pPrint.uniforms.uDusk,
       snap: pPrint.uniforms.uSnap,
       shade: pPrint.uniforms.uShade,
+      light: pPrint.uniforms.uLight,
       bright: pBright.uniforms.uFloor,
       dress: light.uPkDress, // finer cloth for guests, people/dress.mjs
     },

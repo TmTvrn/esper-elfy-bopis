@@ -36,7 +36,7 @@ export function zippermaw(put, q = 1, {gaze = [-0.12, -0.3], iris, look = 0} = {
   put('gloss', print(trunk, star(12, 0.205, 0.375, 0), {from: [0, y, 1], up: 0.021, cell: 0.075 * q}), '#f08a1c')
   const z = hit(trunk, [0, y, 1], [0, 0, -1]).at[2]
   put('gloss', turned([[0.23, -0.05], [0.235, 0.02], [0.225, 0.04], [0.205, 0.045], [0.195, 0.03]], sides(26, q)).rotateX(PI / 2), RED, {at: [0, y, z]})
-  put('lamp', turned([[0.2, 0], [0.192, 0.05], [0.165, 0.098], [0.12, 0.135], [0.06, 0.158], [0, 0.165]], sides(24, q)).rotateX(PI / 2), {a: '#d84404', c: '#fb9a1c', k: [1.2, 0, 0, 1], smooth: 60, stuck: true}, {at: [0, y, z]})
+  put('lamp', turned([[0.2, 0], [0.192, 0.05], [0.165, 0.098], [0.12, 0.135], [0.06, 0.158], [0, 0.165]], sides(24, q)).rotateX(PI / 2), {a: '#c83400', c: '#ffa41a', k: [1.2, 0, 0, 1], smooth: 60, stuck: true}, {at: [0, y, z]})
   pair(e => {
     // zigzag flank, laid around the hip
     if (fine) {
