@@ -120,6 +120,8 @@ export default b => {
     b.cyl(0.18, 0.055, 0, 0.028, 0, {r2: 0.13, n: 8, c: FOOT_DARK})
     b.cyl(0.036, 0.38, 0, 0.23, 0, {n: 6, c: CHROME_DARK})
     b.ring(0.145, 0.012, 0, 0.17, 0, {n: 8, m: 3, rx: Math.PI / 2, c: CHROME})
+    b.box(0.30, 0.018, 0.020, 0, 0.17, 0, {c: CHROME_DARK})
+    b.box(0.020, 0.018, 0.30, 0, 0.17, 0, {c: CHROME_DARK})
     b.lathe([
       [0.00, 0.40],
       [0.14, 0.40],
