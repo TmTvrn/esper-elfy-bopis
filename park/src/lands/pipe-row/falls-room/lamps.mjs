@@ -35,7 +35,7 @@ function lamp(s, {at: [x, y, z], R, top, n, drops, dents}, i) {
   const ringed = (at, k) => put0('brass', put(turned([[0.9, -0.55], [1.6, -0.5], [1.85, -0.4], [1.85, -0.12], [1.62, 0], [1.62, 0.2], [2.05, 0.3], [2.05, 0.62], [1.7, 0.72], [0.9, 0.75]].map(p => p.map(v => v * k)), m), [0, at, 0]), {...GOLD, smooth: 40})
   ringed(i ? a + (h - a) * 0.5 : 4.5 - y, r)
   put0('brass', turned([[r, h - 0.13], [r * 2.2, h - 0.12], [r * 2.6, h - 0.06], [r * 3.4, h - 0.045], [r * 3.5, h + 0.03]], m), {...COPPER, smooth: 40})
-  for (const [q, long, b] of drops) { const P = [Math.sin(q) * R * 1.02, 0.02, Math.cos(q) * R * 1.02], side = [Math.cos(q), -Math.sin(q)], one = [string(P, long, b, {top: b * 0.9, neck: b * 0.45}), [[[P[0] - side[0] * b * 2.4, 0.03, P[2] - side[1] * b * 2.4], b * 0.35], [P, b * 0.8], [[P[0] + side[0] * b * 2, 0.03, P[2] + side[1] * b * 2], b * 0.35]]]; put0('goo', melt(one, {cell: b * 0.72, blend: b * 1.1}), WARM) }
+  for (const [q, long, b] of drops) { const P = [Math.sin(q) * R * 1.02, 0.02, Math.cos(q) * R * 1.02], side = [Math.cos(q), -Math.sin(q)], one = [string(P, long, b, {top: b * 0.9, neck: b * 0.45}), [[[P[0] - side[0] * b * 2.4, 0.03, P[2] - side[1] * b * 2.4], b * 0.35], [P, b * 0.8], [[P[0] + side[0] * b * 2, 0.03, P[2] + side[1] * b * 2], b * 0.35]]]; put0('ooze', melt(one, {cell: b * 0.72, blend: b * 1.1}), WARM) }
 }
 
 /** The vat. Staves of claret wood in the round, held by two hoops, a cast bottom, two windows and the goo that boils over. */
@@ -67,18 +67,18 @@ function vat(s) {
   for (const [q, r] of [[-0.95, 0.155], [0.95, 0.12]]) {
     const m = eye(q, r, 0.72, 0)
     s.add('brass', turned([[r * 1.36, -0.05], [r * 1.38, 0.03], [r * 1.28, 0.06], [r * 1.12, 0.066], [r * 0.98, 0.04]], 30), {matrix: m, ...GOLD, smooth: 40})
-    s.add('goo', turned([[r, 0.02], [r * 0.7, 0.05], [0, 0.066]], 22), {matrix: m, ...GOO_TANK})
+    s.add('ooze', turned([[r, 0.02], [r * 0.7, 0.05], [0, 0.066]], 22), {matrix: m, ...GOO_TANK})
     s.add('brass', join(Array.from({length: 8}, (_, i) => put(bolt(0.012), [Math.sin((i / 8) * TAU) * r * 1.23, 0.058, Math.cos((i / 8) * TAU) * r * 1.23]))), {matrix: m, ...COPPER, a: '#8a4a24', smooth: 40})
   }
   // it boils over: a thick lip all round, long runs down the front, strings from the foot of the staves
   const run = (q, down, r) => { const p = [], S = SIDE.map(([a, b]) => [a, b]).reverse(); let left = down, last = [0.72, 1.1]; p.push([[Math.sin(q) * 0.69, 1.09, Math.cos(q) * 0.69], r * 1.5]); for (const [R, y] of S) { const l = Math.hypot(R - last[0], y - last[1]), k = Math.min(1, left / l), R1 = last[0] + (R - last[0]) * k, y1 = last[1] + (y - last[1]) * k; p.push([[Math.sin(q) * (R1 + 0.02), y1, Math.cos(q) * (R1 + 0.02)], r * (0.7 + 0.3 * k)]); left -= l; last = [R, y]; if (left <= 0) break } const e = p.at(-1); e[1] = r * 1.25; return p }
   const lip = Array.from({length: 19}, (_, i) => { const a = (i / 18) * TAU; return [[Math.sin(a) * 0.69, 1.09 + 0.015 * Math.sin(i * 5), Math.cos(a) * 0.69], 0.045 + 0.016 * Math.sin(i * 7)] })
-  s.add('goo', melt([lip, ...[[-1.5, 0.35, 0.034], [-0.55, 0.62, 0.036], [-0.3, 0.95, 0.04], [-0.05, 0.7, 0.03], [0.18, 1.08, 0.036], [0.5, 0.5, 0.034], [1.3, 0.75, 0.034], [2.2, 0.6, 0.036], [3.3, 0.8, 0.036], [4.2, 0.5, 0.034]].map(p => run(...p))], {cell: 0.05, blend: 0.05}), {...at, ...GOO})
-  s.add('goo', turned([[0.68, 1.05], [0.5, 1.09], [0, 1.1]], 24), {...at, ...GOO})
-  s.add('goo', melt([string([-0.08, 0.27, 0.56], 0.3, 0.03, {top: 0.024}), string([0.11, 0.3, 0.57], 0.21, 0.021, {top: 0.018})], {cell: 0.02, blend: 0.03}), {...at, ...GOO})
+  s.add('ooze', melt([lip, ...[[-1.5, 0.35, 0.034], [-0.55, 0.62, 0.036], [-0.3, 0.95, 0.04], [-0.05, 0.7, 0.03], [0.18, 1.08, 0.036], [0.5, 0.5, 0.034], [1.3, 0.75, 0.034], [2.2, 0.6, 0.036], [3.3, 0.8, 0.036], [4.2, 0.5, 0.034]].map(p => run(...p))], {cell: 0.05, blend: 0.05}), {...at, ...GOO})
+  s.add('ooze', turned([[0.68, 1.05], [0.5, 1.09], [0, 1.1]], 24), {...at, ...GOO})
+  s.add('ooze', melt([string([-0.08, 0.27, 0.56], 0.3, 0.03, {top: 0.024}), string([0.11, 0.3, 0.57], 0.21, 0.021, {top: 0.018})], {cell: 0.02, blend: 0.03}), {...at, ...GOO})
   // the string that sags from the hoop, with drops along it
   const sag = Array.from({length: 12}, (_, i) => { const t = i / 11; return [[1.63 - 0.4 * t, 3.9 - 0.66 * t ** 0.62 + 0.14 * t * t, -2.98 + 0.02 * t], 0.013 + 0.012 * (1 - t) ** 3] })
-  s.add('goo', melt([sag, [[[1.62, 3.88, -2.98], 0.036]], string(sag[5][0], 0.12, 0.024, {top: 0.014}), string(sag[8][0], 0.08, 0.016, {top: 0.012}), string(sag[11][0], 0.22, 0.03, {top: 0.02})], {cell: 0.022, blend: 0.028}), GOO)
+  s.add('ooze', melt([sag, [[[1.62, 3.88, -2.98], 0.036]], string(sag[5][0], 0.12, 0.024, {top: 0.014}), string(sag[8][0], 0.08, 0.016, {top: 0.012}), string(sag[11][0], 0.22, 0.03, {top: 0.02})], {cell: 0.022, blend: 0.028}), GOO)
 }
 
 /** A second kettle, ribbed and warm from below, half hidden in the roof at the right. */
@@ -91,7 +91,7 @@ function kettle(s) {
   for (let i = 0; i < 10; i++) { const a = (i / 10) * TAU; s.add('brass', bolt(0.012), {matrix: m.clone().multiply(aim([Math.sin(a) * 0.31, -0.03, Math.cos(a) * 0.31], [0, -1, 0])), ...COPPER, a: '#8a4a24', smooth: 40}) }
   const sag = [[2.5, 4.62, -4.3], [2.62, 4.38, -4.32], [2.82, 4.3, -4.35], [3.04, 4.31, -4.38], [3.3, 4.45, -4.4], [3.5, 4.8, -4.42]]
   s.add('brass', tube(sag, 0.02, {n: 7, steps: 30}), {...CABLE, smooth: 40})
-  s.add('goo', melt([[[[2.99, 4.31, -4.36], 0.034], [[3.05, 4.33, -4.36], 0.04], [[3.1, 4.33, -4.37], 0.028]], string([3.03, 4.31, -4.34], 0.26, 0.032, {top: 0.03})], {cell: 0.021, blend: 0.03}), GOO)
+  s.add('ooze', melt([[[[2.99, 4.31, -4.36], 0.034], [[3.05, 4.33, -4.36], 0.04], [[3.1, 4.33, -4.37], 0.028]], string([3.03, 4.31, -4.34], 0.26, 0.032, {top: 0.03})], {cell: 0.021, blend: 0.03}), GOO)
 }
 
 export function build() {

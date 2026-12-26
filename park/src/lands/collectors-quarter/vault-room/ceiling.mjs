@@ -118,7 +118,7 @@ export function build() {
   // fields
   const cuts = [-4, ...BEAMS.flatMap(x => [x - 0.15, x + 0.15]), 7]
   for (let i = 0; i < cuts.length; i += 2)
-    for (const [z0, z1] of [[0.34, -2.43], [-2.442, -4.94], [-4.952, -7.3]]) s.add('enamel', plate(cuts[i], cuts[i + 1], z0, z1), {smooth: 40, ...LACQUER})
+    for (const [z0, z1] of [[0.34, -2.43], [-2.442, -4.94], [-4.952, -7.3]]) s.add('enamel', plate(cuts[i], cuts[i + 1], z0, z1), {smooth: 40, ...LACQUER, k: [0.45]}) // old lacquer: clouds, hairlines, a few flecks of gold
   s.add('enamel', block(11, 0.03, 7.7, 0.004), {at: [1.5, 4.785, -3.5], ...BOTTLE}) // behind the seams
   for (const z of [-2.436, -4.946]) s.add('brass', mold([[-0.02, 0.03], [-0.02, -0.004], [-0.008, -0.012], [0.008, -0.012], [0.02, -0.004], [0.02, 0.03]], [-4, FIELD, z], [7, FIELD, z], [0, 0, 1]), OLD_BRASS)
   // springs

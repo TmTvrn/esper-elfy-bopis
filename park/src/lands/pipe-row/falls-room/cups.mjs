@@ -124,19 +124,19 @@ export function build() {
   // one that fell and spilled
   const lay = new T.Matrix4().compose(V(-2.72, 0.133, -3.12), new T.Quaternion().setFromEuler(new T.Euler(PI / 2 - 0.12, 0.95, 0, 'YXZ')), V(1, 1, 1))
   cup(s, 0.27, 0.07, 0.1, {matrix: lay}, {stripes: 4, turn: 2.2, dents: 0.16, seed: 9, n: 24})
-  s.add('goo', puddle(0.09, 4), {at: [-2.5, 0.041, -2.9], ...GOO})
-  s.add('goo', turned([[0.0, 0.2], [0.07, 0.2], [0.084, 0.255], [0.05, 0.262], [0, 0.262]], 16), {matrix: lay, ...GOO})
+  s.add('ooze', puddle(0.09, 4), {at: [-2.5, 0.041, -2.9], ...GOO})
+  s.add('ooze', turned([[0.0, 0.2], [0.07, 0.2], [0.084, 0.255], [0.05, 0.262], [0, 0.262]], 16), {matrix: lay, ...GOO})
   // goo that slops over the rim of the large cup, and what is left in the little one on the left
   {
     const a = V(spot([298, 850, 0.05])), way = V(spot([288, 602, 0.02])).sub(a), h = way.length(), m = aim(a.toArray(), way.toArray()), RB = 186 * PX, RR = 226 * PX
     const at = (turn, y, o = 0.012) => { const r = RB + ((RR - RB) * y) / h + o; return [Math.sin(turn) * r, y, Math.cos(turn) * r] }
     const down = (turn, long, r) => [[at(turn, h + 0.012, 0.016), r * 1.2], [at(turn, h - 0.05, 0.02), r], [at(turn + 0.02, h - long * 0.6), r * 0.8], [at(turn + 0.02, h - long + r, 0.014), r]]
-    s.add('goo', melt([
+    s.add('ooze', melt([
       [-0.32, -0.18, 0, 0.17, 0.3].map((t, i) => [at(t, h + 0.01, -0.01), 0.016 + 0.009 * (i % 2)]), [-0.2, 0, 0.18].map(t => [at(t, h - 0.03, 0.012), 0.02]), [-0.25, 0.02, 0.22].map(t => [at(t, h - 0.02, -0.06), 0.022]),
       down(-0.27, 0.16, 0.019), down(-0.1, 0.36, 0.028), down(0.07, 0.22, 0.02), down(0.23, 0.29, 0.024),
     ], {cell: 0.015, blend: 0.03}), {matrix: m, ...GOO})
   }
-  s.add('goo', turned([[0, 0.0], [0.175, 0.0], [0.178, 0.012], [0.1, 0.03], [0, 0.034]], 20), {matrix: aim(spot([162, 520, 0]), V(spot([160, 505, 0])).sub(V(spot([172, 640, 0]))).toArray()), ...GOO})
+  s.add('ooze', turned([[0, 0.0], [0.175, 0.0], [0.178, 0.012], [0.1, 0.03], [0, 0.034]], 20), {matrix: aim(spot([162, 520, 0]), V(spot([160, 505, 0])).sub(V(spot([172, 640, 0]))).toArray()), ...GOO})
   // ---- Geyser, a part of his own
   const him = s.part('geyser', spot([432, 392, -0.1]))
   him.rotation.y = 0.66

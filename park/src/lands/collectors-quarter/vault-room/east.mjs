@@ -1,13 +1,13 @@
 // East wall: two arches with the giants, the unpainted first moulds of the cast. Never deeper than 0.25 m at the floor.
 import {Set3, block, turned, tube, slab, hull, ball, warp, T, PI, TAU} from '../../../style/pbr/kit.mjs'
 import * as looks from './looks.mjs'
-import {sweep, mold, arch, folds, stud, spark, lantern, banner} from './parts.mjs'
+import {sweep, mold, arch, folds, stud, spark, keyhole, lantern, banner} from './parts.mjs'
 export const ready = true
 const {WINE, PLUM, MOULD} = looks,
   BRASS = {smooth: 35, ...looks.BRASS},
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   GREEN = {smooth: 35, ...looks.BOTTLE},
-  MOULD2 = {...MOULD, a: '#40565c', b: '#121e24', c: '#567078'},
+  MOULD2 = {...MOULD, a: '#46585a', b: '#121c22', c: '#6a7f7c'},
   HOLLOW = {a: '#1a0e1e', b: '#08040c', c: '#120816', wear: 0, rough: 0.8, gloss: 0.1}, // enamel: the inside of a cast mouth
   THREAD = {a: '#d9a04a', b: '#7a4a1c', c: '#ffdc94', k: [160], wear: 0.1}, // cloth
   VIOLET = {a: '#a83cff', c: '#eac8ff', k: [1.1]} // lamp
@@ -45,6 +45,12 @@ function drum(s, z, r, top, out) {
   s.add('brass', turned([[0, top - 0.33], [0.7, top - 0.32], [0.72, top - 0.28], [0.74, top - 0.22], [0.86, top - 0.13], [0.95, top - 0.1], [0.95, top - 0.085]], 20, {arc: PI, start: PI}), {...o, size: [out * 0.98, 1, r * 1.08], ...OLD_BRASS})
   s.add('enamel', turned([[0.93, top - 0.09], [0.95, top - 0.05], [0.95, top - 0.03]], 20, {arc: PI, start: PI}), {...o, size: [out, 1, r * 1.1], ...WINE, smooth: 35})
   s.add('brass', turned([[0.92, top - 0.04], [0.99, top - 0.036], [1, top - 0.022], [0.99, top - 0.006], [0.96, top], [0, top]], 20, {arc: PI, start: PI}), {...o, size: [out, 1, r * 1.12], ...BRASS})
+  // a plate with a keyhole on its front, as on every drum of the house, and two hoops of wire round its belly
+  const face = [WALL - 0.232 * 0.98, top * 0.36, z]
+  s.add('brass', slab([[-0.085, -0.13], [0.085, -0.13], [0.11, -0.09], [0.11, 0.09], [0.085, 0.13], [-0.085, 0.13], [-0.11, 0.09], [-0.11, -0.09]], 0.024, 0.008), {at: [face[0] + 0.012, face[1], z], turn: [0, -PI / 2, 0], ...BRASS})
+  s.add('brass', turned([[0.075, 0], [0.075, 0.01], [0.055, 0.016], [0.05, 0.006], [0, 0.006]], 14).rotateX(PI / 2), {at: [face[0] - 0.01, face[1], z], turn: [0, -PI / 2, 0], ...OLD_BRASS})
+  s.add('enamel', slab(keyhole(0.08), 0.006, 0.002), {at: [face[0] - 0.016, face[1] - 0.005, z], turn: [0, -PI / 2, 0], ...HOLLOW})
+  for (const y of [top * 0.6, top * 0.7]) s.add('brass', flat(half([[r * 0.89, y], [r * 0.945, y + 0.008], [r * 0.945, y + 0.02], [r * 0.89, y + 0.028]]), k), {...o, ...BRASS})
   for (let i = 1; i < 6; i++) {
     const a = PI + (i / 6) * PI,
       p = y => [WALL + 0.23 * 0.93 * Math.sin(a), y, z + r * 0.93 * Math.cos(a)]
