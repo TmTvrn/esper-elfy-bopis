@@ -59,11 +59,11 @@ export function build() {
     s.add('brass', block(0.75, 0.016, 0.52, 0.005), {at: [x, 0.318, 9.83], ...DARK_GOLD})
     // the lantern on its arm
     const y = 3.45
-    s.add('brass', turned([[0, 0.035], [0.05, 0.03], [0.085, 0.015], [0.095, 0]], 16), {at: [x, y + 0.36, 9.585], turn: [-PI / 2, 0, 0], ...GOLD, smooth: 40})
+    s.add('brass', turned([[0, 0.035], [0.05, 0.03], [0.085, 0.015], [0.095, 0]], 16), {at: [x, y + 0.36, 9.585], turn: [-PI / 2, 0, 0], ...GOLD, smooth: 60})
     s.add('brass', tube([[x, y + 0.36, 9.58], [x, y + 0.43, 9.5], [x, y + 0.5, 9.43], [x, y + 0.57, 9.4], [x, y + 0.545, 9.35]], t => 0.02 - 0.006 * t, {n: 7, steps: 12}), {...GOLD, smooth: 60})
     s.add('brass', tube([[x, y + 0.27, 9.58], [x, y + 0.29, 9.5], [x, y + 0.36, 9.44], [x, y + 0.43, 9.46], [x, y + 0.41, 9.5]], t => 0.013 - 0.006 * t, {n: 6, steps: 14}), {...DARK_GOLD, smooth: 60})
     lantern(s, [x, y - 0.1, 9.395], 0.92, {turn: PI / 6})
-    s.add('brass', turned([[0, 0.025], [0.022, 0.02], [0.03, 0]], 8), {at: [x, y - 0.33, 9.585], turn: [-PI / 2, 0, 0], ...GOLD, smooth: 40})
+    s.add('brass', turned([[0, 0.025], [0.022, 0.02], [0.03, 0]], 8), {at: [x, y - 0.33, 9.585], turn: [-PI / 2, 0, 0], ...GOLD, smooth: 60})
     s.add('brass', tube([[x, y - 0.33, 9.58], [x, y - 0.35, 9.5], [x, y - 0.31, 9.44]], 0.012, {n: 6, steps: 6}), {...DARK_GOLD, smooth: 60})
   }
   // ---- windows

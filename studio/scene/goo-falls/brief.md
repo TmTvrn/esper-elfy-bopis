@@ -2,12 +2,12 @@
 
 Picture: [target.webp](target.webp). Land: `park/src/lands/pipe-row/falls-room/`. All places are `[x, y, z]` in meters in the room's own frame: x right, y up, −z ahead. The camera stands at (0, 1.6, 0) and is the park's own Sluice view, so an outline that lands on the picture is right in the park too. Pixels are those of the 1672 × 941 picture.
 
-Every ready file is a **rough** from the planner. It holds the true places. Keep the places, replace the shapes.
+`cave`, `tank`, `pipes` and `floor` are finished. Every other ready file is a **rough** from the planner: keep its places, replace its shapes. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
 
 ## Rules for this room
 
 - **Words:** `NIGHTSILK` on the cabinet. Nothing else new. The tally board has strokes only. Name plates, logos and packs of the park stay as they are.
-- **Mark of the house:** a goo splat with a round body, six short drips around it, two feelers with balls and two eyes. The same mark goes on banners, cups, bucket, boots, hatches, tank plate and flag. Write one function `splat(size)` in the first piece that needs it (tank) and import it from there.
+- **Mark of the house:** a goo splat with a round body, six short drips around it, two feelers with balls and two eyes. The same mark goes on banners, cups, bucket, boots, hatches, tank plate and flag. It is `splat(size, depth)` in [parts.mjs](../../../park/src/lands/pipe-row/falls-room/parts.mjs), which also holds `drip`, `sagging`, `smear`, `puddle`, `bubble`, `boulder`, `bolt`, `rivet`, `band`, `flange`, `pipe`, `chain`, `portLamp`, `dial`, `steam`, `aim` and `put`. Use these before you write your own.
 - **No Earth animal, plant, building, brand or person.** No blood. Red is paint, gum or paper.
 - Not free to move: people, `fig_*`, stands with name plates, products, shelves, the crossing plates, doors. Nothing new on the grating between x −3.3 and 0.4, nor on the shop floor right of x 2.25.
 - Colors come from `looks.mjs`, lamps from `light.mjs`. A lamp mesh stands exactly at its place in `LIGHT.lamps`.
@@ -35,11 +35,11 @@ Dark, wet and warm. Three light colors tell the places apart: acid green left, a
 
 ## Pieces
 
-Budget for the room: 260,000 triangles, 170 meshes. The numbers below add up to 247,000 and 160.
+Budget for the room: 260,000 triangles, 170 meshes. Finished so far: cave 17,000 and 12, tank 56,000 and 24, pipes 30,000 and 31, floor 13,000 and 12. That is 24,000 triangles more than planned, so the other eight pieces share about 143,000 triangles and 90 meshes. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
 
 ### floor · 18,000 triangles, 10 meshes
 
-- Grating x −3.35…0.15, z −0.4…−16.4, top y 0.04. Light bars at x −3.46 and 0.26, first at z −0.85, then every 0.79. Copper lips x −3.65 and 0.45. Arrow tips at (−1.6, −1.95), (−1.6, −5.25), … every 3.3, arms 1.46 long and 0.26 wide, y at most 0.07.
+- Grating x −3.35…0.15, z −0.4…−16.4, top y 0.04. Light bars at x −3.46 and 0.26, first at z −0.85, then every 0.79. Copper lips x −3.65 and 0.45. Arrow tips at (−1.55, −0.86), (−1.55, −4.1), … every 3.25, measured in the picture, 2.0 wide and 1.5 deep, y at most 0.07.
 - Parts: woven grating with worn bright crossings, dark wet floor below (`resin`) with green puddles that shine through, bolted curb plates with amber bars in frames, seams every 2 m with bolts, scuffed arrows with chipped edges, thin green drips and a few puddles **flat** on the grating (≤ 6 mm).
 - Colors: DARK_IRON, AMBER, SLOT, COPPER, GOO. Moves: nothing. Free: all of it, guests and carts roll here.
 
@@ -56,13 +56,13 @@ Budget for the room: 260,000 triangles, 170 meshes. The numbers below add up to 
 - Return pipe: (0.94, 3.6, −3.2) → (0.55, 3.8, −7.0) → (−2.9, 3.86, −7.82) → (−5.25, 2.6, −7.82). Dial on it at (0.06, 4.24, −7.4), 0.27 radius.
 - Banners: top edge (−2.28, 4.6, −7.4), 0.55 wide, tips y 3.36. Second (0.66, 4.1, −9.9), tips y 3.21.
 - Gate: left foot (−4.05, 0, −16.4), right foot (0.97, 0, −16.4), crown y about 4.6, open width 5.0.
-- Post at the right: (2.61, 1.22…4.2, −6.2), foot on the trough's edge only if it stays off the plates and shelves, otherwise hang it from the beam.
+- Post at the right: (2.61, 1.22…4.2, −6.2), hung from the beam down to y 2.45, because shelves stand below.
 - Parts: riveted flanges, straps, elbows with rings, valves, chipped claret paint, cable loops, goo that has run along the lower sides and drips, purple cloth with gold hem and splat, copper gate with bolts and a lamp in its crown (lamp 6).
 - Colors: CLARET, PLUM, COPPER, GOLD, BANNER, CARD. Moves: needle trembles, banners sway by 2 degrees. Free: nothing below y 3.3 over the walkway.
 
 ### tank · 32,000 triangles, 18 meshes
 
-- Solid x −7.45…−3.7, z −0.4…−16.4. Top rail (−3.8, 1.65), windows y 1.0…1.45, plinth top y 0.75. Copper hoops every 1.94 from z −0.65. Port lamps y 0.42 at z −1.6, −3.55, −5.15, −6.96, −10.86.
+- Solid x −7.45…−3.7, z −0.4…−16.4. Top rail (−3.8, 1.65), windows y 1.0…1.45, plinth top y 0.75. Copper hoops every 1.94 from z −0.65. Port lamps y 0.42 at z −1.6, −3.55, −5.15, −6.96, −9.2, −10.86, −12.9, −14.8. The bay in front of Quiver Glop is only 1.12 high.
 - Upper boiler x −4.3, y 1.9…2.4, from z −2.4 to −3.3 and on toward the viewer. Red hand wheel (−3.7, 1.88, −3.12), radius 0.2. Dial (−4.0, 2.15, −5.18), radius 0.25. Copper pipe (−3.8, 2.11, −2.06). Pipes at the upper left (−4.6, 3.05…3.41, −2.5).
 - Parts: glass windows with copper frames and bright goo with bubbles behind, a dome window in the boiler, cast plinth with rounded panels, rivets, amber warning stripes, plate with the splat at (−3.7, 0.6, −2.3), port lamps with three bars, small steam at the upper left (two or three soft `light` sheets).
 - Colors: IRON, COPPER, GOLD, GOO_TANK, SLOT, PANE, AMBER with SOOT. Moves: bubbles (in the material), the wheel creeps. Free: **Quiver Glop** and its brim at x −5.2…−3.6, z −10.3…−12.1, y 1.2…3.9, its sign at x −3.82. Do not pass x −3.62 toward the walkway.

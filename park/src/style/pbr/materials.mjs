@@ -8,6 +8,7 @@
 //          rough   0 mirror to 1 chalk        wear   0 new to 1 battered; stay between 0.2 and 0.6, and take 0 for anything thinner than 3 cm
 //          coat    0 to 1 clear lacquer       along  which way grain and boards run: 'x', 'y', 'z', or 'uv' for the kit's turned shapes
 //          scale   1 is true size             stuck  true for a thing that moves, so the pattern moves with it
+//          wet     true for a polished floor (with coat): lamps draw tall streaks on it and the lens mirrors the room in it, as resin always does
 import * as T from 'three'
 import {RECIPES, NOISE} from './recipes.mjs'
 import {LAMPS, room} from './room-light.mjs'
@@ -40,6 +41,7 @@ export function mat(name, o = {}) {
     clearcoatRoughness: 0.08,
     envMap: room.mirror,
     envMapIntensity: 1,
+    specularIntensity: o.gloss ?? 1, // below 1 the material and its lacquer shine less, so that a dark wall keeps its color beside a lamp
   })
   const home = room,
     own = {
@@ -55,7 +57,7 @@ export function mat(name, o = {}) {
     uScale: {value: 1 / (o.scale ?? 1)},
   }
   m.userData.uniforms = own
-  if (name === 'resin') m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
+  if (name === 'resin' || o.wet) m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
   if (o.stuck) m.defines = {...m.defines, STUCK: ''}
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, own, home)
@@ -78,7 +80,7 @@ export function mat(name, o = {}) {
       )
     s.fragmentShader =
       `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
-      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uRough,uMetal,uWear,uCoat,uScale,uTime,uCaustic,uShadeStep;uniform int uAlong;
+      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uPark,uRough,uMetal,uWear,uCoat,uScale,uTime,uCaustic,uShadeStep;uniform int uAlong;
       uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uFront,uFrontAt,uGlint,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
       const float SHIMMER=${{crystal: '.2', resin: '1.8', skin: '.4', eye: '0.', goo: '0.', silk: '0.'}[name] ?? '1.'};float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
       vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
@@ -117,7 +119,7 @@ export function mat(name, o = {}) {
           '#include <lights_physical_fragment>',
           `#include <lights_physical_fragment>
           #ifdef USE_CLEARCOAT
-          ${r.high==='return 0.;'?'material.specularColorBlended*=smoothstep(.01,.08,dot(diffuseColor.rgb,vec3(.33)));':''}material.clearcoat=gC;material.clearcoatRoughness=clamp(.05+gR*.35,.04,1.);
+          ${r.high==='return 0.;'?'material.specularColorBlended*=smoothstep(.01,.08,dot(diffuseColor.rgb,vec3(.33)));':''}material.clearcoat=gC*specularIntensity;material.clearcoatRoughness=clamp(.05+gR*.35,.04,1.);
           #ifdef STREAKS
           roughnessFactor=mix(gR,1.,.42); // how strongly the lens mirrors the room in it
           #endif
@@ -126,6 +128,7 @@ export function mat(name, o = {}) {
         .replace(
           '#include <lights_fragment_begin>',
           `#include <lights_fragment_begin>
+          irradiance*=uPark;
           {IncidentLight lit;lit.visible=true;vec3 nw=normalize(vN);float open=gOpen.r;
           #ifdef STREAKS
           // On a wet floor a lamp is no round spot but a tall broken streak: small ripples tip its mirror picture toward you, hardly ever sideways.
@@ -194,7 +197,7 @@ float lee=max(0.,dot(normalize(vN),uFrontAt)*.8+.2);reflectedLight.indirectDiffu
           }`,
         )
   }
-  m.customProgramCacheKey = () => 'pbr ' + name
+  m.customProgramCacheKey = () => 'pbr ' + name + (o.wet ? ' wet' : '')
   room.made.set(key, m)
   return m
 }

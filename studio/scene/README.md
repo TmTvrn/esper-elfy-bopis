@@ -95,7 +95,7 @@ node studio/scene/look.mjs materials
 | | |
 | --- | --- |
 | Hard | `paintedWood` `wood` `brass` `steel` `enamel` `stone` `ceramic` `resin` `crystal` `ivory` `paper` `moss` (feet that stand in the wet) |
-| Soft | `rope` `cloth` `velvet` `vinyl` `skin` `leaf` `eye` |
+| Soft | `rope` `rug` `cloth` `velvet` `vinyl` `skin` `leaf` `eye` |
 | Clear and lit | `glass` `water` `lamp` |
 
 [recipes.mjs](../../park/src/style/pbr/recipes.mjs) says what the colors `a b c` and the numbers `k` do, [materials.mjs](../../park/src/style/pbr/materials.mjs) lists the options. Each has color, relief, roughness, metal and lacquer that agree with each other. Outer edges wear, inner corners gather dirt, corners darken and water light plays over everything **by itself**. Do not paint shadows or worn edges into your colors. What you decide is where the edges are, how worn a thing is (`wear`) and which way its grain runs (`along`).

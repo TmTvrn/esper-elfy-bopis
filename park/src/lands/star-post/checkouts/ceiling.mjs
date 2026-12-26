@@ -3,6 +3,7 @@
 import {Set3, T, block, turned, PI} from '../../../style/pbr/kit.mjs'
 import {TIMBER, NIGHT, GOLD, DARK_GOLD, GREEN, BULB, CARTON, GIFTS} from './looks.mjs'
 import {sparkle} from './walls.mjs'
+import {HUB} from './rings.mjs'
 export const ready = true
 const LID = 4.555
 
@@ -34,6 +35,7 @@ export function build() {
   main.slice(0, 9).forEach((x, i) => {
     for (const [side, x0, x1] of [[0, x + 0.095, x + 1.275], [1, x + 1.725, x + 2.905]])
       Z.forEach(([z0, z1], j) => {
+        if ([x0, x1].every(u => [z0, z1].every(v => Math.hypot((u - HUB[0]) / 3.42, (v - HUB[2]) / 2.05) < 1))) return // above the dial of the planet machine nobody sees it
         const lit = (i + j + side) % 2 === 0 && j > 0 && j < 5,
           e = 0.045,
           m = lit ? 0.14 : 0
@@ -43,10 +45,10 @@ export function build() {
         if (lit) {
           for (const q of [[a, b, a + m, d], [c - m, b, c, d], [a + m, b, c - m, b + m], [a + m, d - m, c - m, d]]) s.add('enamel', board(...q, 4.532, 0.008), MILK)
           const n = Math.max(2, Math.round((d - b) / 0.62))
-          for (const q of [a + m / 2, c - m / 2]) for (let k = 0; k < n; k++) if ((k * 7 + i * 3 + j) % 5) s.add('lamp', board(q - 0.017, b + ((k + 0.5) * (d - b)) / n - 0.017, q + 0.017, b + ((k + 0.5) * (d - b)) / n + 0.017, 4.524, 0.004), SPARK)
+          for (const q of [a + m / 2, c - m / 2]) for (let k = 0; k < n; k++) if ((k * 7 + i * 3 + j) % 5) s.add('lamp', board(q - 0.017, b + ((k + 0.5) * (d - b)) / n - 0.017, q + 0.017, b + ((k + 0.5) * (d - b)) / n + 0.017, 4.524, 0.004, false), SPARK)
         }
         // boards, and a brass line round the field
-        const n = 4,
+        const n = j % 5 ? 4 : 2,
           w = (c - a - 2 * m) / n
         for (let k = 0; k < n; k++) s.add('enamel', board(a + m + k * w, b + m, a + m + (k + 1) * w, d - m, 4.543, 0.007, false), TONES[(k * 5 + i + 2 * j + side) % 3])
         const l = 0.05 + m

@@ -68,7 +68,8 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 - **Leaf lamps** at TREES. In the picture green (.10,.10 to .30), orange (.22,.15 to .34), violet (.30,.17 to .37), dark green (.36,.2 to .36). Brass cap y 3.5 to 3.7, crown y 2.8 to 3.52, radius 0.42: three rows of 9, 8 and 6 broad pointed leaves that overlap like roof tiles, each folded along its middle with a pale vein (LEAVES, `leaf`), a few branches below, trunk TIMBER to y 2.62. The words STAR POST must stay readable from the camera.
 - **Lanterns** at LANTERNS: hexagonal, brass foot and hood, six milky panes, hook. The large one is at (.125,.09). Bulb is `lamp`.
 - **Cable** along CABLE: two steel wires 5 cm apart, carried by brass hangers with small wheels from the ceiling at x −2, 0.14, 5.76.
-- **Parcels** on the cable at x 5.2 (.405,.36), 3.9 (.467,.34), 2.4 (.564,.31): GIFTS with ribbon and bow, 0.3 wide, y 2.7 to 3.0, on a hook and wheel. They swing 2 degrees and travel at most 8 cm to and fro. Free: signs at z 4.6 to 4.85.
+- Crowns use the shared `leaf` with `k: [0.85]`, which darkens a leaf where the next row covers it.
+- **Parcels** on the cable at x 5.2 (.405,.36), 3.9 (.467,.34), 2.4 (.564,.31): GIFTS with ribbon and bow, 0.31 to 0.42 wide, y 2.7 to 3.05, on a hook and wheel. They swing 2 degrees and travel at most 8 cm to and fro. Free: signs at z 4.6 to 4.85.
 - **Glass tubes** (`glass`, very clear, brass collar every 0.9 m) along exactly these lines, because the park's parcels fly inside. Plan points `[x, y, north]`, room x = x + 29.6, y = y − 0.08, z = 10.18 − north:
   - radius 0.2: `[-19.72,4.12,7.62] [-18.4,4.08,7.75] [-16.6,4,8.5] [-14.6,4.02,8.15] [-12.6,4.08,7.1] [-11.2,4.2,7] [-10.2,4.4,7.3] [-10.1,4.6,7.4]`
   - radius 0.17: `[-20.84,4.1,6.78] [-21.55,3.914,6.63] [-22.16,3.81,6.98] [-22.76,4.077,7.19] [-23.38,4.16,7.21]`
@@ -104,7 +105,7 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 - Middle (desk x, 2.49, 4.724), both sides alike. Sign 3 at (.90,.30), 4 at (.61,.38), 5 at (.455,.40), 6 at (.365,.42). Plate INK 0.66 × 0.56, upper edge a little wider than the lower, heavy GOLD frame 8 cm with round corner bosses and screws. Mast to the counter 4 cm, slim, with a collar.
 - **Number** 0.42 high: raised amber channel (enamel or brass, warm) with a row of separate round **bulbs** (`lamp`, radius 1.8 cm) at the places `word().bulbs` gives. The number must be readable, so the channel does not glow itself.
 - Letter fins: three on each side, 0.45, 0.38 and 0.3 long, stacked, curved upward, thick at the root, tips to x ± 0.95. **Emerald** 0.24 high in a six-sided brass setting, middle y 2.98, top 3.12.
-- **EXIT**: middle (7.8, 2.82, 7.48), picture (.44,.42), 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. A small one of the same kind over the doors at (12.6, 2.98, 9.3), 1.0 × 0.3, y never below 2.72.
+- **EXIT**: middle (8.7, 2.82, 7.48), picture (.41,.42), so that it stands free between signs 5 and 6, 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. A small one of the same kind over the doors at (12.6, 2.98, 9.3), 1.0 × 0.3, y never below 2.72.
 
 ---
 

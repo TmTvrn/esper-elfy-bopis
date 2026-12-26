@@ -28,9 +28,16 @@ export const CLEAR = [
   {box: [-7.7, -0.05, -12.3, 0.66, 1.2, -10], only: OLD, not: STAYS}, // Quiver Glop stands on the tank here and stays
   {box: [-7.7, 1.76, -10, 0.66, 5.95, 0.5], only: OLD, not: STAYS}, // monster and hand
   {box: [-7.7, 1.76, -16.6, 0.66, 5.95, -12.3], only: OLD, not: STAYS},
+  {box: [-7.7, 1.2, -12.65, -4.06, 5, -9.8], only: OLD, not: STAYS}, // the old goo round Quiver Glop
+  {box: [-4.07, 1.1, -10.6, -3.5, 5, -9.8], only: OLD, not: STAYS},
+  {box: [-4.07, 1.1, -12.65, -3.5, 5, -11.7], only: OLD, not: STAYS},
+  {box: [-4.07, 1.58, -11.7, -3.5, 5, -10.6], only: OLD, not: STAYS},
+  {box: [-3.79, 1.1, -11.7, -3.5, 1.6, -10.6], only: /artGoo/, not: STAYS},
+  {box: [-4.07, 1.1, -11.7, -3.5, 1.6, -10.6], only: /goo0>(seed|round|band|dome)|moves0|water/, not: STAYS}, // and round its sign, whose board and posts stay
   {box: [-7.7, 1.2, -16.9, 4.4, 10.9, 0.5], only: /sluice0|water/, not: STAYS}, // pipes, lamps, slot
   {box: [0.4, -0.05, -14.3, 3.2, 6.6, -0.4], only: /Nightsilk|goo0|moves0/, not: STAYS}, // trough, wave, vat
   {box: [2.9, -0.05, -5.95, 4.3, 3.75, -2.4], only: /Nightsilk/, not: STAYS}, // cabinet
+  {box: [-3.76, -0.05, -16.4, 0.3, 0.1, 0.5], only: /Mondomold/}, // its painted arrow would shine up through our grating
   {only: /goo jaw|Goo Sluice · lump/},
 ]
 export const INSIDE = [-7.4, 0, -17.5, 4.2, 5.6, 0.2]
