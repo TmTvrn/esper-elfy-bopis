@@ -1,0 +1,9 @@
+{
+  "title": "Guest Lot · VEYR Scouts Lane",
+  "view": "artVeyr",
+  "module": "/src/lands/station-north/veyr-room/index.mjs",
+  "origin": [-33.0, 0, -32.0],
+  "box": [-12, -0.4, -12, 10, 7, 10],
+  "packs": false,
+  "camera": {"at": [3.5, 1.7, 4.2], "look": [0.5, 1.2, 0.1], "fov": 62}
+}

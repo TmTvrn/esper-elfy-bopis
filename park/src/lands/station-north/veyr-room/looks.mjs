@@ -1,0 +1,22 @@
+// Procedural PBR palette for Scene 42 — Guest Lot · VEYR Scouts Lane (twilight retro-futurist arrival court).
+export const ASPHALT_DUSK = {a: '#36324c', b: '#1c182c', c: '#6e6494', rough: 0.28, metal: 0.08}
+export const CURB_STONE = {a: '#b4a6c4', b: '#625674', c: '#ece4f6', rough: 0.62}
+export const STRIPE_CREAM = {a: '#f4ecd8', b: '#a89c84', c: '#ffffff', rough: 0.55}
+export const CAR_MINT = {a: '#6ce8cc', b: '#228a78', c: '#e8fff8', rough: 0.15, metal: 0.24}
+export const CAR_CORAL = {a: '#ff8078', b: '#a8343c', c: '#ffe4e0', rough: 0.15, metal: 0.24}
+export const CAR_BUTTERCUP = {a: '#ffdc64', b: '#b8821c', c: '#fff8d4', rough: 0.15, metal: 0.22}
+export const CAR_PERIWINKLE = {a: '#9aa0ff', b: '#464ca4', c: '#e8ecff', rough: 0.15, metal: 0.24}
+export const ROOF_PEARL = {a: '#f6f2fa', b: '#a49cb8', c: '#ffffff', rough: 0.18, metal: 0.18}
+export const CHROME_PEARL = {a: '#dce4ec', b: '#707c8c', c: '#ffffff', rough: 0.12, metal: 0.92}
+export const GLASS_CANOPY = {a: '#385878', b: '#142438', c: '#b8e8ff', rough: 0.08, metal: 0.45}
+export const PAD_DARK = {a: '#2c2c3c', b: '#12121c', c: '#5c5c78', rough: 0.45, metal: 0.35}
+export const PAD_CYAN = {a: '#68f0ff', b: '#1ca4c8', c: '#ffffff', rough: 0.15, k: [0.92, 0.18, 0, 0]}
+export const HEADLIGHT_WARM = {a: '#fff6d4', b: '#f4c868', c: '#ffffff', rough: 0.12, k: [0.98, 0.16, 0, 0]}
+export const TAILLIGHT_RUBY = {a: '#ff5268', b: '#9c1428', c: '#ffd0d8', rough: 0.16, k: [0.85, 0.14, 0, 0]}
+export const AMBER_LAMP = {a: '#ffdc92', b: '#e89830', c: '#ffffff', rough: 0.18, k: [0.96, 0.15, 0, 0]}
+export const CANOPY_TEAL = {a: '#286c78', b: '#123842', c: '#6ec4cc', rough: 0.32, metal: 0.42}
+export const BOLLARD_SLATE = {a: '#443c60', b: '#1e1830', c: '#867cb0', rough: 0.36, metal: 0.48}
+export const BRASS_TRIM = {a: '#e8ba58', b: '#845814', c: '#fff0b0', rough: 0.22, metal: 0.84}
+export const LEAF_FERN = {a: '#369a7c', b: '#144c44', c: '#88e8bc', rough: 0.78}
+export const BLOSSOM_CORAL = {a: '#ff90b4', b: '#a43462', c: '#ffe0ec', rough: 0.35, k: [0.6, 0.08, 0, 0]}
+export const SKY_TOWER = {a: '#524478', b: '#241c40', c: '#9a8ac8', rough: 0.55}
