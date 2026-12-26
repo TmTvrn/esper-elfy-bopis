@@ -1,0 +1,9 @@
+{
+  "title": "Listening Room · Pulse Garden",
+  "view": "artSoundRoom",
+  "module": "/src/lands/collectors-quarter/listening-room/index.mjs",
+  "origin": [-13.5, 6.08, -63.5],
+  "box": [-6, -0.4, -14, 8, 6, 3],
+  "packs": false,
+  "camera": {"at": [0, 1.57, 0], "look": [2.0, 1.22, -8.5], "fov": 66}
+}
