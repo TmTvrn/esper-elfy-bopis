@@ -1,0 +1,9 @@
+{
+  "title": "Bolt Crew Workshop",
+  "view": "artWorkshop",
+  "module": "/src/lands/diggings/workshop-room/index.mjs",
+  "origin": [-1.8, 0.08, -58.6],
+  "box": [-8, -0.4, -13, 6, 6, 3],
+  "packs": false,
+  "camera": {"at": [0, 1.62, 0], "look": [-1.6, 0.92, -5.9], "fov": 62}
+}

@@ -1,0 +1,22 @@
+// Shared PBR palette for Bolt Crew workshop: night crystal cave, glowing pink quartz, red foundry, blue pegboard, hazard yellow & steel.
+export const CAVE_PURPLE = {a: '#5a2e78', b: '#1c0c2e', c: '#9e62c4', k: [0.45, 0, 0, 0], rough: 0.72, wear: 0.4}
+export const CRYSTAL_PINK = {a: '#ff48d0', b: '#8e1078', c: '#ffd4ff', k: [1.85, 0, 0, 0]}
+export const CORE_CYAN = {a: '#78f4ff', b: '#1c88c4', c: '#ffffff', k: [2.1, 0, 0, 0]}
+export const FLOOR_HEX = {a: '#38364a', b: '#161422', c: '#5c5878', k: [0.28, 0, 0, 0], rough: 0.42, wear: 0.45}
+export const PEGBOARD_BLUE = {a: '#284c82', b: '#102042', c: '#5484c4', rough: 0.54, wear: 0.35}
+export const BENCH_WOOD = {a: '#8c5432', b: '#3e2010', c: '#bc8254', k: [0.14, 0, 0, 0], rough: 0.56, wear: 0.45}
+export const FOUNDRY_RED = {a: '#c8282c', b: '#520a0e', c: '#ff7068', rough: 0.32, wear: 0.4}
+export const STEEL_WORN = {a: '#848ca0', b: '#323846', c: '#b8c0d4', rough: 0.36, wear: 0.48}
+export const BRASS = {a: '#e8aa3e', b: '#5e3210', c: '#488878', rough: 0.24, wear: 0.35}
+export const HAZARD_YELLOW = {a: '#f4bc24', b: '#845208', c: '#fff088', rough: 0.34, wear: 0.38}
+export const ENAMEL_NAVY = {a: '#1c2440', b: '#0c1020', c: '#384674', rough: 0.26, wear: 0.28}
+export const BOT_LIME = {a: '#88d428', b: '#36620a', c: '#d8ff72', rough: 0.24, wear: 0.22}
+export const BOT_ORANGE = {a: '#ec7424', b: '#6e2806', c: '#ffc472', rough: 0.28, wear: 0.3}
+export const BOT_TEAL = {a: '#28b4bc', b: '#0e4c56', c: '#8cf4f4', rough: 0.26, wear: 0.25}
+export const KIT_PURPLE = {a: '#6c3ca8', b: '#2a1252', c: '#b084ea', rough: 0.42, wear: 0.25}
+export const CREAM_LABEL = {a: '#efe2c8', b: '#9a8464', c: '#ffffff', rough: 0.72, wear: 0.25}
+export const LAMP_WHITE = {a: '#fff0c8', b: '#c49e68', c: '#ffffff', k: [1.75, 0, 0, 0]}
+export const LAMP_WARM = {a: '#ffc454', b: '#c26e18', c: '#fff8d0', k: [1.65, 0, 0, 0]}
+export const SKIN_TEAL = {a: '#48c8d4', b: '#186474', c: '#b8f8ff', rough: 0.42, wear: 0.08}
+export const SKIN_PURPLE = {a: '#9856d4', b: '#481c78', c: '#ddb2ff', rough: 0.42, wear: 0.08}
+export const EYE_DARK = {a: '#121420', b: '#06070c', c: '#ffffff', rough: 0.06}
