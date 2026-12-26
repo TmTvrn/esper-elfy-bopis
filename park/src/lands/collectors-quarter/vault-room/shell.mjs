@@ -3,7 +3,7 @@ import {Set3, block, slab, turned, tube, T, PI, TAU} from '../../../style/pbr/ki
 import * as looks from './looks.mjs'
 import {dice, mold, arch, inlay, folds, spark, stud, lantern, keyhole} from './parts.mjs'
 export const ready = true
-const {BOTTLE, LACQUER, PLUM, NIGHT, GREEN_STONE, VIOLET_STONE} = looks,
+const {TIMBER, BOTTLE, LACQUER, PLUM, NIGHT, GREEN_STONE, VIOLET_STONE} = looks,
   BRASS = {smooth: 35, ...looks.BRASS}, // one crease for all brass: one mesh
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS}
 
@@ -122,7 +122,7 @@ function floor(s) {
 const FRONT = -6.79
 const CORNICE = [[-0.45, -0.1], [0, -0.1], [0.012, -0.085], [0.012, -0.055], [0.03, -0.045], [0.048, -0.02], [0.05, 0.01], [0.075, 0.02], [0.08, 0.05], [0.072, 0.066], [-0.45, 0.07]]
 function wall(s) {
-  s.add('velvet', folds(-2.74, 5.74, 2.26, 3.76, {seed: 5}), {at: [0, 0, -7.19], smooth: 170, along: 'y', ...PLUM})
+  s.add('velvet', folds(-2.74, 5.74, 2.26, 3.76, {seed: 5}), {at: [0, 0, -7.19], smooth: 170, along: 'y', ...PLUM, a: '#2e1024', c: '#5c2c46'})
   s.add('velvet', folds(-4, -2.72, 0.1, 3.4, {seed: 9, rows: 8, wide: [0.1, 0.17], deep: 0.07}), {at: [0, 0, -7.47], smooth: 170, along: 'y', ...PLUM})
   // the curtain hangs from a rail with rings
   s.add('brass', tube([[-2.74, 3.66, -7.09], [5.74, 3.66, -7.09]], 0.016, {n: 8, straight: true}), {...BRASS})
@@ -137,7 +137,7 @@ function wall(s) {
   const wide = 8.44 / 10
   for (let i = 0; i < 10; i++) {
     const x = -2.72 + wide * (i + 0.5)
-    s.add('enamel', slab([[-0.36, -0.29], [-0.32, -0.33], [0.32, -0.33], [0.36, -0.29], [0.36, 0.29], [0.32, 0.33], [-0.32, 0.33], [-0.36, 0.29]], 0.05, 0.014), {at: [x, 4.24, FRONT - 0.19], ...LACQUER})
+    s.add('wood', slab([[-0.36, -0.29], [-0.32, -0.33], [0.32, -0.33], [0.36, -0.29], [0.36, 0.29], [0.32, 0.33], [-0.32, 0.33], [-0.36, 0.29]], 0.05, 0.014), {at: [x, 4.24, FRONT - 0.19], ...TIMBER, a: '#2a140c', b: '#140805', c: '#3a1c10'})
     s.add('brass', slab([[-0.27, 0], [0, -0.23], [0.27, 0], [0, 0.23]], 0.02, 0.006, {holes: [[[-0.24, 0], [0, 0.205], [0.24, 0], [0, -0.205]]]}), {at: [x, 4.24, FRONT - 0.15], ...OLD_BRASS})
     s.add('brass', spark(0.07, 0.016), {at: [x, 4.24, FRONT - 0.15], ...OLD_BRASS})
   }

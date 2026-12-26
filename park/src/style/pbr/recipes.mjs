@@ -40,12 +40,14 @@ export const RECIPES = {
       col=mix(mix(uB,uA,.3),uA,smoothstep(.15,.8,f))*(.88+.24*h31(vec3(b.y,9.,2.)));col=mix(col,uC*(.7+.5*f),smoothstep(.35,.9,wear*.8+big*.5-.25)*.55);
       col=mix(col,uA*1.25,rim*.45*smoothstep(.3,.7,mid));rough=uRough+.18*(f-.5);col*=1.-.75*gap;`,
   },
-  // Cast brass: bright where hands touch it, brown in the hollows, a breath of green where water stood.
+  // Cast brass: bright where hands touch it, brown in the hollows, a breath of green where water stood. uK.x (0 to 1): spun and polished instead of cast.
+  // uK.y (0 to 1): clouds of brown tarnish between polished places, for large smooth pieces.
   brass: {
     a: '#eda052', b: '#5a3016', c: '#4f9a86', k: [0, 0, 0, 0], rough: 0.24, wear: 0.5, coat: 0, metal: 1,
-    high: 'return (fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012;',
-    paint: `float old=smoothstep(.22,.8,(1.-open)*.7+nook*.7+fbm(p*7.)*.62-.1);
+    high: 'return ((fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012)*(1.-uK.x);',
+    paint: `float old=smoothstep(.22,.8,(1.-open)*.7+nook*.7+fbm(p*7.)*.62-.1-.22*uK.x);
       col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.25+.03,rim*.8);
+      col*=mix(vec3(1.),mix(vec3(.34,.24,.16),vec3(1.15,1.12,1.),smoothstep(.3,.62,fbm(p*vec3(2.9,1.1,2.9)+7.)*.75+.25*mid)),uK.y*(1.-.6*rim));
       float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
       metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;`,
   },

@@ -8,7 +8,8 @@ export const LIGHT = {
   beams: [{from: [1.5, 4.24, -6.56], to: [1.5, 2.4, -6.7], wide: [0.14, 0.85], deep: 0.5, color: '#ffc27a', power: 0.22}],
   fill: {above: '#2c6252', below: '#5c3468', power: 1.8},
   glint: {color: '#ffdcb0', power: 2.4}, // long bright windows in the brass
-  front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.1},
+  halo: {power: 0.14}, // so many bulbs: each keeps its glow to itself
+  front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.6},
   lamps: [
     {at: [1.5, 3.95, -4.15], color: '#ffdba6', power: 6.8, size: 0.25}, // the faceted lamp of the crown
     ...[-2.25, -1.16, -0.07, 1.5, 3.07, 4.16, 5.25].map((x, i) => ({at: [x, i === 3 ? 4.2 : 3.8, -6.5], color: '#ffdeb0', power: i === 3 ? 4.4 : 2.2, size: 0.12})), // the hoods
