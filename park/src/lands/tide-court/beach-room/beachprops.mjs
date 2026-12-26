@@ -166,10 +166,19 @@ function noticeBoard(s) {
   put('enamel', ball(0.08, 1).scale(1.5, 0.8, 0.2).translate(-0.28, 1.64, 0.11), {a: '#2878b8', b: '#103868', c: '#88d4ff'})
   put('enamel', ball(0.07, 1).scale(1.6, 0.65, 0.2).translate(-0.26, 1.24, 0.11), {a: '#b83884', b: '#581242', c: '#ff90cc'})
 
-  // Stylized origami-faceted alien sky-wader perched on a twig nest atop the notice board roof!
-  put('wood', ring(0.24, 0.075, {n: 14, m: 6}).rotateX(PI / 2).translate(-0.18, 2.38, 0.05), {...BOARDWALK})
-  put('ceramic', ball(0.18, 1).scale(1.35, 0.85, 0.85).translate(0.12, 2.55, 0.05), {a: '#e8e2ec', b: '#6e5888', c: '#ffffff'})
-  put('ceramic', tube([[0.04, 2.62, 0.05], [-0.04, 2.86, 0.08]], 0.055, {n: 6}), {a: '#e8e2ec', b: '#6e5888', c: '#ffffff'})
-  put('ceramic', ball(0.095, 1).translate(-0.04, 2.94, 0.08), {a: '#e8e2ec', b: '#6e5888', c: '#ffffff'})
-  put('enamel', turned([[0.04, 0], [0, 0.22]], 5).rotateZ(PI / 2 + 0.15).translate(-0.12, 2.94, 0.08), {a: '#f49a24', b: '#9a4e08', c: '#ffe078'})
+  // Clearly alien violet & teal faceted crested tide-critter perched atop the notice board roof (twin antennae + 3 eyes, zero bird beak!)
+  put('brass', ring(0.22, 0.05, {n: 12, m: 6}).rotateX(PI / 2).translate(0.02, 2.38, 0.05), {...BRASS})
+  put('enamel', ball(0.2, 0).scale(1.25, 0.88, 0.92).translate(0.02, 2.58, 0.05), {a: '#8458c4', b: '#3c1e74', c: '#d8b4ff'})
+  put('enamel', ball(0.14, 0).scale(1.15, 0.9, 0.95).translate(-0.08, 2.82, 0.08), {a: '#2ea8a0', b: '#0e4c4c', c: '#8cf4ec'})
+  // Faceted dorsal crest & twin glowing gold-tipped antennae
+  put('enamel', block(0.16, 0.14, 0.06, 0.015).rotateZ(0.4).translate(0.1, 2.74, 0.05), {a: '#2ea8a0', b: '#0e4c4c', c: '#8cf4ec'})
+  for (const dz of [-0.06, 0.06]) {
+    put('brass', tube([[-0.08, 2.92, 0.08 + dz], [-0.16, 3.12, 0.08 + dz * 1.9]], 0.018, {n: 5, straight: true}), {...BRIGHT_GOLD})
+    put('lamp', ball(0.036, 0).translate(-0.16, 3.13, 0.08 + dz * 1.9), {...LAMP_WARM})
+  }
+  // Three bright alien eyes across the front of the head
+  for (const [ex, ey, ez] of [[-0.2, 2.84, 0.02], [-0.21, 2.86, 0.08], [-0.2, 2.84, 0.14]]) {
+    put('ceramic', ball(0.032, 0).translate(ex, ey, ez), {...EYE_WHITE})
+    put('enamel', ball(0.016, 0).translate(ex - 0.022, ey, ez), {...EYE_DARK})
+  }
 }
