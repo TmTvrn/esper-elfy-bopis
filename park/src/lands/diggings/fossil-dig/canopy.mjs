@@ -4,7 +4,7 @@ import {Set3, T, tube, block, ring, rope, turned, PI} from '../../../style/pbr/k
 import {CANVAS, CANVAS_DEEP, CANVAS_SUN, PATCH, SUN, ROPE, BRASS, TIMBER, IRON} from './looks.mjs'
 import {random} from './rocks.mjs'
 export const ready = true
-const THREAD = {a: '#e8b050', b: '#8a5620', c: '#ffe0a0', k: [400], wear: 0} // cloth: thick waxed thread
+const THREAD = {a: '#b88644', b: '#6a4018', c: '#e0b878', k: [400], wear: 0} // cloth: thick waxed thread
 const TOP = 5.5
 /** knots: where the row is tied up. z: its rope. long: how far it reaches back. sag: how deep the middle of a bow hangs. */
 const ROWS = [

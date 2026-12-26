@@ -23,11 +23,11 @@ const BEDS = [
   ['violet', 0.24, -9.42, 0.06],
   ['violet', 0.42, -9.47, 0.08],
 ]
-/** One ring of the ear bone, as a skin: three broad lobes, a hollow line along its back, nine deep notches. It looks to +x. */
+/** One ring of the ear bone, as a skin: three broad lobes of nine pillows with deep notches between them. It looks to +x. */
 function earRing(R, wide, high, shift, turn) {
   const n = 99,
     // across the ring, from its inner to its outer foot: [-1..1 of the width, height]
-    P = [[-1, -0.12], [-0.93, 0.55], [-0.6, 0.98], [-0.22, 0.96], [0, 0.8], [0.22, 0.94], [0.6, 0.9], [0.92, 0.5], [1, -0.12]],
+    P = [[-1, -0.12], [-0.92, 0.42], [-0.62, 0.84], [-0.2, 1], [0.24, 0.98], [0.64, 0.8], [0.92, 0.4], [1, -0.12]],
     p = [],
     at = (i, j) => {
       const a = (i / n) * TAU,
@@ -35,7 +35,7 @@ function earRing(R, wide, high, shift, turn) {
         c = ((i + 5) % 11) - 5,
         notch = Math.abs(c) < 1 ? 1 : Math.abs(c) < 2 ? 0.25 : 0,
         r = R * (1 + 0.115 * Math.cos(3 * (a - turn))) + u * wide * (1 + 0.16 * Math.cos(3 * (a - turn))) * (1 - 0.12 * notch),
-        H = high * (h > 0 ? h * (1 - 0.6 * notch) * (1 + 0.1 * Math.cos(3 * (a - turn))) : h)
+        H = high * (h > 0 ? h * (1 - 0.6 * notch) * (1.22 - 0.02 * c * c) * (1 + 0.1 * Math.cos(3 * (a - turn))) : h)
       return [EAR[0] + H, EAR[1] + shift[0] + r * Math.cos(a), EAR[2] + shift[1] + r * Math.sin(a)]
     }
   for (let i = 0; i < n; i++) for (let j = 0; j < P.length - 1; j++) p.push(...at(i, j), ...at(i + 1, j + 1), ...at(i + 1, j), ...at(i, j), ...at(i, j + 1), ...at(i + 1, j + 1))
