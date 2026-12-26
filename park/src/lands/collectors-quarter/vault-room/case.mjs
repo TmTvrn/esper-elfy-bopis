@@ -175,11 +175,11 @@ function littleRope(s) {
 function sticker(s, [x, y, z]) {
   const star = (r, thin = 0.5) => Array.from({length: 10}, (_, i) => [(i % 2 ? r * thin : r) * Math.sin((i / 10) * TAU), (i % 2 ? r * thin : r) * Math.cos((i / 10) * TAU)]),
     tail = (y0, y1, l) => [[0.03, y0], [0.09, y0 + 0.02], [l, y0 + 0.03], [l - 0.012, (y0 + y1) / 2 + 0.031], [l + 0.004, y1 + 0.03], [0.09, y1 + 0.02], [0.03, y1]],
-    o = {turn: [0, 0, 0.12], wear: 0.4}
-  s.add('paper', slab(star(0.068, 0.56), 0.0012, 0.0003), {at: [x, y, z], ...o, a: '#f3ead6'})
-  s.add('paper', slab(tail(-0.036, 0.04, 0.186), 0.0012, 0.0003), {at: [x, y, z], ...o, a: '#f3ead6'})
-  s.add('paper', slab(star(0.054), 0.0012, 0.0003), {at: [x, y, z + 0.0014], ...o, a: '#e88a22'})
-  ;[['#e88a22', -0.027], ['#5a6ac8', -0.007], ['#e88a22', 0.013]].forEach(([a, v]) => s.add('paper', slab(tail(v, v + 0.015, 0.172), 0.001, 0.0002), {at: [x, y, z + 0.0012], ...o, a}))
+    o = {turn: [0, 0, 0.12], size: [1.45, 1.45, 1], wear: 0.15}
+  s.add('paper', slab(star(0.068, 0.56), 0.0012, 0.0003), {at: [x, y, z], ...o, a: '#fff8e8'})
+  s.add('paper', slab(tail(-0.036, 0.04, 0.186), 0.0012, 0.0003), {at: [x, y, z], ...o, a: '#fff8e8'})
+  s.add('paper', slab(star(0.054), 0.0012, 0.0003), {at: [x, y, z + 0.0014], ...o, a: '#ffa030'})
+  ;[['#ffa030', -0.027], ['#6f86f0', -0.007], ['#ffa030', 0.013]].forEach(([a, v]) => s.add('paper', slab(tail(v, v + 0.015, 0.172), 0.001, 0.0002), {at: [x, y, z + 0.0012], ...o, a}))
 }
 
 export function build() {
@@ -192,7 +192,7 @@ export function build() {
   glove(s, 2.9)
   ladder(s, [4.12, 1.7, -3.62], 0.48)
   littleRope(s)
-  sticker(s, [3.0, 0.265, -3.1715])
+  sticker(s, [2.94, 0.265, -3.1715])
   return {
     group: s.finish(),
     // every twenty seconds somebody inside tries the lock: three degrees, and it settles

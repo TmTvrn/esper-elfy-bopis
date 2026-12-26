@@ -57,6 +57,7 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
     if (light.behind) world.background = new T.Color(light.behind) // what a deep room mirrors through its open sides, instead of the bright sky
     park.uPkLens.value = 0 // the picture must hold finished colors, not what the lens gets
     reflect(mirrorRoom(renderer, world, new T.Vector3(...eye).add(new T.Vector3(...origin))))
+    if (light.mirror) for (const m of mine.made.values()) m.envMapIntensity = m.metalness > 0.5 ? light.mirror.metal : light.mirror.rest // a dark room: lacquer and stone mirror less of it than brass
     park.uPkLens.value = lens
     world.background = sky
     for (const c of others) c.visible = true

@@ -50,7 +50,7 @@ function band(s, line) {
   s.add('enamel', lay([[1, 0], [0.98, 0.03], [0.6, 0.046], [-0.6, 0.046], [-0.98, 0.03], [-1, 0]], FIELD - 0.008), {smooth: 30, ...SPIRAL})
   for (const q of [-1, 1]) s.add('brass', lay([[q * 0.86, 0.03], [q * 0.93, 0.052], [q * 1.04, 0.02]], FIELD - 0.008), BRASS)
 }
-/** An opal in its setting: a folded glass star of twelve cuts, a brass ring and four claws. */
+/** An opal in its setting: a folded glass star of twelve cuts, and a brass ring. */
 function jewel(s, x, z, r, y = FIELD - 0.05) {
   const pos = [],
     rim = i => [x + r * 0.9 * Math.cos((i / 12) * TAU), y - (i % 2 ? 0.004 : 0.016), z + r * 0.9 * Math.sin((i / 12) * TAU)]
@@ -58,14 +58,6 @@ function jewel(s, x, z, r, y = FIELD - 0.05) {
   s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), OPAL)
   const n = r > 0.05 ? 10 : 6
   s.add('brass', turned([[r * 1.2, 0], [r * 1.08, 0.022], [r * 0.86, 0.012]], n), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
-  if (r > 0.05) for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * TAU + 0.4,
-      [c, d] = [Math.cos(a), Math.sin(a)],
-      e = r * 0.16,
-      p = (q, h, y1) => [x + c * r * q - d * h, y1, z + d * r * q + c * h],
-      A = p(1.05, -e, y - 0.014), B = p(1.05, e, y - 0.014), C = p(0.6, 0, y - 0.024), D = p(1.0, 0, y - 0.034)
-    s.add('brass', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([A, D, C, D, B, C].flat().concat([B, D, A].flat()), 3)), BRASS)
-  }
 }
 /** Jewels along a band, as far apart as they are large. */
 function jewels(s, line) {
