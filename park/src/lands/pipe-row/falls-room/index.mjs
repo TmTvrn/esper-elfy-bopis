@@ -30,7 +30,7 @@ export const {warm, light} = room
 export const build = (only, apart) => {
   const group = room.build(only)
   if (!!apart) dropUnseen(group, EYES) // a piece drawn alone from behind stays whole
-  return apart ? group : joined(group)
+  return apart ? group : joined(group, {tones: true})
 }
 
 // What the park takes away here, in the room's own frame, and where the camera has to stand for the room's own lens.
@@ -54,6 +54,7 @@ export const CLEAR = [
   {box: [2.9, -0.05, -5.95, 4.3, 3.75, -2.4], only: /Nightsilk/, not: STAYS}, // cabinet
   {box: [-3.76, -0.05, -16.4, 0.3, 0.1, 0.5], only: /Mondomold/}, // its painted arrow would shine up through our grating
   {box: [-7.7, -0.05, -16.6, 0.66, 5.95, 0.5], only: /goo jaw|Goo Sluice · lump/},
+  {box: [3.3, 2.05, -6, 4.1, 2.6, -0.8], only: /fit0>stone/}, // green lumps on the shelf beside the cabinet
   // figures and stands built anew: the picture goes, name plates, touch areas and falls stay
   {box: [-3.8, -0.05, -4.2, -2.4, 3.2, -2.7], only: /fig_geyser/},
   {box: [-3.8, -0.05, -4.2, -2.4, 0.62, -2.7], only: /plinth_/},
