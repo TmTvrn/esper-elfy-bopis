@@ -12,12 +12,14 @@ import * as lamps from './lamps.mjs'
 import * as cabinet from './cabinet.mjs'
 import * as cups from './cups.mjs'
 import * as stories from './stories.mjs'
+import * as gloop from './gloop.mjs'
+import * as aisle from './aisle.mjs'
 import {joined} from '../../../style/pbr/joined.mjs'
 import {LIGHT} from './light.mjs'
 export {LENS, KEY} from './light.mjs'
 
 export const ORIGIN = [-32.4, 0, -19.6]
-export const PIECES = {floor, cave, pipes, monster, hand, tank, falls, nightsilk, lamps, cabinet, cups, stories}
+export const PIECES = {floor, cave, pipes, monster, hand, tank, falls, nightsilk, lamps, cabinet, cups, stories, gloop, aisle}
 const room = finishedRoom({name: 'Goo Falls', origin: ORIGIN, shade: [-7.6, -0.1, -18, 4.4, 8, 1.8], eye: [-1.4, 1.7, -5], pieces: PIECES, light: LIGHT})
 export const {warm, light} = room
 /** apart: leave the pieces whole, for the workbench. */

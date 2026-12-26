@@ -4,7 +4,7 @@ import {DARK_IRON, AMBER, SLOT, GOO, GOO_TANK, COPPER, GOLD} from './looks.mjs'
 import {T, PI, dice, block, slab, roundRect, bolt, rivet, puddle, put, ball, join, turned} from './parts.mjs'
 export const ready = true
 const FLAT = [-PI / 2, 0, 0], // lays a shape of the xy plane on the floor, its +y away from the guest
-  BAR = {...DARK_IRON, a: '#8d867f', b: '#38332e', c: '#7a4526', wear: 0.6, rough: 0.24} // rubbed bright by a thousand carts
+  BAR = {...DARK_IRON, a: '#6e6964', b: '#262320', c: '#6a3a20', wear: 0.6, rough: 0.26, coat: 0.22, wet: true} // rubbed bright by a thousand carts
 /** A flat bar that lies along x, its lower side left out because nobody ever sees it. */
 function flat(w, h, d, b) {
   const [x, y, z] = [w / 2, h / 2, d / 2], rim = [[-y, z], [y - b, z], [y, z - b], [y, b - z], [y - b, -z], [-y, -z]], pos = []
@@ -20,7 +20,7 @@ export function build() {
   {
     // the pool fades out: a dark thin skin around a bright deep middle
     s.add('goo', puddle(r * 1.5, n + 40, 0.004), {at: [x, 0.005, z], ...GOO, a: '#2f6a0c', b: '#0c2404', c: '#5a9a1c', k: [0.5, 0.5, 0]})
-    s.add('goo', puddle(r * 0.86, n, 0.007), {at: [x, 0.0065, z], ...GOO_TANK, k: [1.8, 1, 0]})
+    s.add('goo', puddle(r * 0.86, n, 0.007), {at: [x, 0.0065, z], ...GOO_TANK, k: [1.2, 1, 0]})
   }
   const foam = []
   for (let i = 0; i < 26; i++) foam.push(put(ball(d(0.006, 0.011), 1), [d(-3.1, -0.4), 0.011, d(-2, -9)], [0, 0, 0], [1.6, 0.8, 1.6]))
@@ -28,7 +28,7 @@ export function build() {
   // ---- grating in eight frames of 2 m: flat bars along, twisted bars across, worn at the crossings
   for (let i = 0; i < 115; i++) {
     const z = -0.45 - i * 0.14
-    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.044 : 0.052, 0.007), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#9a928a'})})
+    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.044 : 0.052, 0.007), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#7e7872'})})
   }
   for (let i = 0; i < 25; i++) s.add('steel', flatZ(0.05, 0.026, 16, 0.009), {at: [-3.3 + i * 0.1417, 0.034, -8.4], ...BAR})
   for (let i = 0; i <= 8; i++) {
