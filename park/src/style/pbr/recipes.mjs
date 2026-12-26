@@ -187,10 +187,12 @@ export const RECIPES = {
       glow=uC*.8*smoothstep(.98,.988,dot(back,normalize(vec3(-.45,.62,.64))));`,
   },
   // Leaves: a rib and veins when the shape has uv (x across from -1 to 1, y along), waxy on top, light coming through.
+  // uK.x (0 to 1): leaves that lie on each other in rows, shaded where they go under.
   leaf: {
     a: '#3f8f3a', b: '#1c5334', c: '#c4ea5e', k: [0, 0, 0, 0], rough: 0.42, wear: 0.2, coat: 0.3,
     high: 'float x=abs(vUvS.x);return -.0012*(1.-smoothstep(0.,.10,x))-.0006*(1.-smoothstep(0.,.18,abs(fract(vUvS.y*7.-x*1.4)-.5)));',
-    paint: `float x=abs(vUvS.x),rib=1.-smoothstep(0.,.09,x),vein=1.-smoothstep(0.,.12,abs(fract(vUvS.y*7.-x*1.4)-.5));col=mix(uB,uA,.3+.7*mid);col=mix(col,uC,max(rib*.75,vein*.32));col*=.85+.3*fine;
+    paint: `float x=abs(vUvS.x),rib=1.-smoothstep(0.,.09,x),vein=1.-smoothstep(0.,.12,abs(fract(vUvS.y*7.-x*1.4)-.5));col=mix(uB,uA,.3+.7*mid);col=mix(col,uC,max(rib*.75,vein*.32*(1.-.7*uK.x)));col*=.85+.3*fine;
+      if(uK.x>0.){col*=1.-.72*uK.x*(1.-smoothstep(.05,.62,vUvS.y));col=mix(col,uC,uK.x*.45*smoothstep(.86,1.,x)*vUvS.y);} // leaves laid like tiles: dark where the next row covers them, a pale rim at the tip
       glow=uC*.10*open;rough=uRough+.2*(mid-.5);`,
   },
   // Printed card and paper: boxes, tins with a paper label.
