@@ -21,12 +21,12 @@ function quad(b, p0, p1, p2, p3, c) {
 }
 
 function taperedFork(b, x) {
-  b.box(0.105, 0.44, 0.048, x, 0.40, -0.46, {c: FORK_SH})
-  b.box(0.105, 0.085, 0.095, x, 0.21, -0.50, {c: FORK_SH})
-  const hw = 0.052
-  const z0 = -0.48, z1 = -1.46
-  const yBot = 0.175
-  const yTop0 = 0.228, yTop1 = 0.190
+  b.box(0.13, 0.44, 0.052, x, 0.36, -0.585, {c: FORK_SH})
+  b.box(0.13, 0.13, 0.095, x, 0.175, -0.605, {c: FORK_SH})
+  const hw = 0.065
+  const z0 = -0.605, z1 = -1.555
+  const yBot = 0.11
+  const yTop0 = 0.24, yTop1 = 0.17
   const L0t = [x - hw, yTop0, z0], R0t = [x + hw, yTop0, z0]
   const L1t = [x - hw, yTop1, z1], R1t = [x + hw, yTop1, z1]
   const L0b = [x - hw, yBot, z0], R0b = [x + hw, yBot, z0]
@@ -46,7 +46,7 @@ export default b => {
   }
 
   // === CHASSIS & ROUNDED SHELL COUNTERWEIGHT ===
-  b.box(0.96, 0.16, 1.18, 0, 0.25, 0.34, {c: CHASSIS_DARK})
+  b.box(0.96, 0.16, 1.32, 0, 0.25, 0.27, {c: CHASSIS_DARK})
   b.box(1.04, 0.08, 1.24, 0, 0.21, 0.36, {c: TIRE})
   for (const s of [-1, 1]) {
     b.box(0.18, 0.32, 0.76, s * 0.42, 0.48, 0.16, {c: [BODY_SH, BODY]})
@@ -86,31 +86,37 @@ export default b => {
   b.cyl(0.048, 0.035, 0, 1.93, 0.74, {n: 6, c: TIRE})
   b.cyl(0.040, 0.080, 0, 1.98, 0.74, {r2: 0.030, n: 6, c: BEACON, glow: true})
 
-  // === MAST OF TWO NESTED RAILS WITH LIFT CHAINS, SHEAVES & CYLINDER ===
+  // === MAST OF TWO NESTED RAILS AT OLD PLACE (authoring z = -0.425, span -0.36..-0.49) ===
   for (const s of [-1, 1]) {
-    b.box(0.085, 1.92, 0.11, s * 0.34, 1.15, -0.34, {c: MAST_OUT})
-    b.box(0.062, 1.96, 0.085, s * 0.265, 1.20, -0.36, {c: MAST_IN})
-    b.box(0.024, 1.72, 0.024, s * 0.19, 1.22, -0.36, {c: TIRE})
+    b.box(0.085, 1.92, 0.13, s * 0.34, 1.15, -0.425, {c: MAST_OUT})
+    b.box(0.062, 1.96, 0.095, s * 0.265, 1.20, -0.445, {c: MAST_IN})
+    b.box(0.024, 1.72, 0.024, s * 0.19, 1.22, -0.445, {c: TIRE})
     // Top lift-chain pulley sheave
-    b.cyl(0.048, 0.032, s * 0.19, 2.04, -0.36, {n: 6, c: HUB, rz: Math.PI / 2})
-    b.box(0.055, 0.065, 0.055, s * 0.34, 2.18, -0.34, {c: '#ffd999'})
+    b.cyl(0.048, 0.032, s * 0.19, 2.04, -0.445, {n: 6, c: HUB, rz: Math.PI / 2})
+    b.box(0.055, 0.065, 0.055, s * 0.34, 2.18, -0.425, {c: '#ffd999'})
+    // Hydraulic tilt cylinder linking mast solidly back into side body
+    b.box(0.06, 0.06, 0.28, s * 0.34, 0.48, -0.28, {c: CHASSIS_DARK})
   }
-  b.box(0.76, 0.075, 0.10, 0, 2.13, -0.34, {c: BODY})
-  b.box(0.66, 0.065, 0.075, 0, 1.24, -0.34, {c: MAST_OUT})
-  b.cyl(0.052, 1.28, 0, 0.84, -0.34, {n: 6, c: MAST_OUT})
-  b.cyl(0.034, 0.76, 0, 1.78, -0.34, {n: 6, c: HUB})
+  b.box(0.76, 0.075, 0.11, 0, 2.13, -0.425, {c: BODY})
+  b.box(0.66, 0.065, 0.085, 0, 1.24, -0.425, {c: MAST_OUT})
+  b.cyl(0.052, 1.28, 0, 0.84, -0.425, {n: 6, c: MAST_OUT})
+  b.cyl(0.034, 0.76, 0, 1.78, -0.425, {n: 6, c: HUB})
 
-  // === FORK CARRIAGE, LOAD BACKREST & TWO TAPERED FORKS WITH HEELS ===
-  b.box(0.84, 0.42, 0.07, 0, 0.42, -0.42, {c: MAST_OUT})
+  // === FORK CARRIAGE, LOAD BACKREST & TWO TAPERED FORKS AT OLD PLACE ===
+  // Carriage brackets bridging mast (-0.49) cleanly to carriage plate (-0.56)
+  for (const s of [-1, 1]) {
+    b.box(0.08, 0.36, 0.12, s * 0.32, 0.38, -0.52, {c: MAST_OUT})
+  }
+  b.box(0.84, 0.42, 0.07, 0, 0.38, -0.56, {c: MAST_OUT})
   // Load backrest frame supporting the yellow warning plate
   for (const s of [-1, 1]) {
-    b.box(0.042, 0.36, 0.042, s * 0.36, 0.78, -0.42, {c: MAST_OUT})
+    b.box(0.042, 0.36, 0.042, s * 0.36, 0.74, -0.56, {c: MAST_OUT})
   }
-  b.box(0.76, 0.042, 0.042, 0, 0.94, -0.42, {c: MAST_OUT})
-  b.box(0.76, 0.042, 0.042, 0, 0.74, -0.42, {c: MAST_OUT})
-  b.box(0.32, 0.16, 0.03, 0, 0.83, -0.43, {c: YELLOW})
+  b.box(0.76, 0.042, 0.042, 0, 0.90, -0.56, {c: MAST_OUT})
+  b.box(0.76, 0.042, 0.042, 0, 0.70, -0.56, {c: MAST_OUT})
+  b.box(0.32, 0.16, 0.03, 0, 0.79, -0.57, {c: YELLOW})
   for (const s of [-1, 1]) {
-    b.box(0.07, 0.16, 0.025, s * 0.34, 0.44, -0.46, {c: YELLOW})
-    taperedFork(b, s * 0.22)
+    b.box(0.07, 0.16, 0.025, s * 0.34, 0.40, -0.595, {c: YELLOW})
+    taperedFork(b, s * 0.25)
   }
 }

@@ -57,7 +57,7 @@ export default b => {
   b.cyl(0.078, 0.28, 0, 0.34, 0.56, {r2: 0.068, n: 8, c: BODY})
   b.cyl(0.042, 0.14, 0, 0.53, 0.56, {n: 6, c: STEEL_HI})
   // Pump base clevis connecting steer wheels to pump
-  b.box(0.11, 0.14, 0.12, 0, 0.16, 0.56, {c: STEEL})
+  b.box(0.13, 0.14, 0.12, 0, 0.16, 0.56, {c: STEEL})
 
   // === CAST TILLER HANDLE WITH ERGONOMIC D-LOOP & RELEASE TRIGGER ===
   // Thick cast base bracket tapering smoothly into slanted 6-sided tiller shaft
@@ -72,8 +72,8 @@ export default b => {
     b.box(0.036, 0.17, 0.038, s * 0.135, 1.24, 0.74, {c: GRIP, rx: 0.22})
   }
   b.cyl(0.024, 0.31, 0, 1.325, 0.76, {n: 8, c: GRIP, rz: Math.PI / 2})
-  // Bright yellow hydraulic release trigger inside D-loop!
-  b.box(0.15, 0.028, 0.024, 0, 1.245, 0.74, {c: YELLOW, rx: 0.22})
+  // Bright yellow hydraulic release trigger anchored cleanly into D-loop side posts!
+  b.box(0.29, 0.028, 0.024, 0, 1.245, 0.74, {c: YELLOW, rx: 0.22})
 
   // === TWO TAPERED FORKS WITH LOAD ROLLERS ===
   for (const s of [-1, 1]) {

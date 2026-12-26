@@ -34,7 +34,7 @@ export default b => {
 
   // === FRONT A-FRAME DRAWBAR WITH TOW EYE ===
   for (const s of [-1, 1]) {
-    b.box(0.036, 0.036, 0.34, s * 0.11, 0.23, -0.71, {c: DECK_DARK, ry: s * 0.62, rx: -0.10})
+    b.box(0.036, 0.036, 0.34, s * 0.11, 0.23, -0.71, {c: DECK_DARK, ry: -s * 0.62, rx: -0.10})
   }
   b.cyl(0.064, 0.032, 0, 0.25, -0.89, {n: 6, c: YELLOW})
 
