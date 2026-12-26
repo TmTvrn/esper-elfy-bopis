@@ -35,6 +35,15 @@ Nothing may come from Earth: no animal, no sea, no fossil, no building, no known
 - The park's moving star ring runs at y 3.3 to 3.8, radius 1.5 to 1.9 round x 9.88, z 2.56. Its parcels run inside the three glass tubes. Both stay.
 - What a piece takes away from the old room is in `clear.mjs`. Report it if something old is left over or missing.
 
+## Changed by the art director, round 1
+- **Light**: `expose` 1.18 instead of 1.5 and stronger lamps of our own, so the park's unlit things no longer burn out. `behind` lets the brass mirror dusk instead of a day sky. `KEY` 36. `INSIDE` reaches to x 22.4, so the capsule wall is seen with the same lens.
+- **Floor**: `calm: true` on `resin` (materials.mjs) draws lamps as broad quiet streaks. The second number `k` of `resin` gives stone clouds and cracks. Both are off elsewhere. Plates in the floor are dull, or the sun bleaches them.
+- **Queue posts**: brass with red velvet ropes, in `kiosk.mjs`, in the spots of the park's `queue_star`. Every rope now ends at a post.
+- **Capsule wall** (`capsule-wall.mjs`): its back wall is warm wood instead of glowing white. The frozen room of the workbench has the same colors.
+- **Sign 4** hangs closest to the sun and has a darker brass of its own.
+- **Night**: towers with round lights stand under the bell roofs. No arched windows.
+- Seen in the running park with the room set in for a trial: it looks as in the workbench. It is not in `finished-rooms.mjs` yet.
+
 ## Rules for all pieces
 At most 260,000 triangles and 170 meshes in the whole room. Every new set of options is one more mesh, so vary 3 or 4 tones, not twenty. Round things `smooth: 40` to `80`. Gems use EMERALD's `k`, `smooth: 0`, `wear: 0`. `lamp` has its halo by itself, never use it for thin edges. Faces that lie on each other flicker, so leave 3 mm. Everything is solid from every side a guest can reach, desks and signs from all around. Edges are beveled and a little uneven, brass is worn, nothing is flat plastic. Moving parts: `s.part(name, at)` and `tick(t)`, slow and small, and `tick(0)` is the picture.
 
