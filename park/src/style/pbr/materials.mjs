@@ -111,6 +111,8 @@ export function mat(name, o = {}) {
         )
         .replace('#include <clearcoat_normal_fragment_maps>', '#ifdef USE_CLEARCOAT\nclearcoatNormal=normalize(mix(clearcoatNormal,normal,.45));\n#endif')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gG;')
+        // a lamp in a polished face can grow past what a picture for reflections holds, and one such dot blackens the whole mirror
+        .replace('#include <opaque_fragment>', 'outgoingLight=min(outgoingLight,vec3(300.));\n#include <opaque_fragment>')
         .replace(
           '#include <lights_physical_fragment>',
           `#include <lights_physical_fragment>

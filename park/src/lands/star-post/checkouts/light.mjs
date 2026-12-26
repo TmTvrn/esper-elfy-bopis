@@ -1,0 +1,30 @@
+// Where the light of the Star Post comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
+export const LIGHT = {
+  // the sun of the planet machine: the main light
+  dome: {at: [2.95, 3.5, 2.97], radius: 0.95, color: '#ffd092', power: 17},
+  fill: {above: '#b89ca0', below: '#b8968a', power: 6},
+  // the room behind the guest: warm, so that whatever faces the camera is not black
+  front: {from: [-0.45, 0.35, -1], color: '#ffd8ac', power: 3.8},
+  lamps: [
+    {at: [2.95, 3.6, 2.97], color: '#ffb858', power: 5, size: 0.5}, // the sun itself
+    {at: [1.3, 3.55, 4.2], color: '#58e0d8', power: 0.7, size: 0.35}, // the teal planet, lit from inside
+    {at: [5.7, 2.62, 0.6], color: '#ffb450', power: 1.3, size: 0.1}, // lantern left of the green tree
+    {at: [5.6, 3.12, 3.3], color: '#ffb450', power: 1.2, size: 0.1}, // lantern right of the violet tree
+    {at: [5.25, 3.62, 1], color: '#ffb450', power: 1.2, size: 0.12}, // the large lantern over it
+    {at: [9.6, 2.3, 1.2], color: '#ffc060', power: 2.2, size: 0.25}, // light ring under STAR POST
+    {at: [11.4, 2.45, 3.1], color: '#ffc060', power: 1.8, size: 0.2}, // under the canopy of the kiosk
+    {at: [1.1, 3.1, 9.4], color: '#ffa850', power: 1.8, size: 0.08}, // wall lantern between the windows
+    {at: [5.6, 3.1, 9.4], color: '#ffa850', power: 1.6, size: 0.08}, // the next one
+    {at: [-3.4, 3.1, 9.4], color: '#ffa850', power: 1.6, size: 0.08}, // and the one on the right
+    {at: [-0.45, 2.5, 4.35], color: '#ffb450', power: 0.9, size: 0.2}, // bulbs of sign 3
+    {at: [1.95, 2.5, 4.35], color: '#ffb450', power: 0.9, size: 0.2}, // sign 4
+    {at: [4.35, 2.5, 4.35], color: '#ffb450', power: 0.9, size: 0.2}, // sign 5
+    {at: [6.75, 2.5, 4.35], color: '#ffb450', power: 0.9, size: 0.2}, // sign 6
+    {at: [-1.2, 2.2, 8.2], color: '#8c7cff', power: 1.3, size: 0.8}, // evening through the windows, right
+    {at: [3.4, 2.2, 8.4], color: '#8c7cff', power: 1.3, size: 0.8}, // evening through the windows, middle
+  ],
+}
+/** How the lens looks at this room: no drawn edges, because the materials wear by themselves, warm air, shade that stays violet. */
+export const LENS = {wear: [0, 0], air: [0.004, 0.0012, 0.04, 0.001], sat: 1.04, expose: 1.5}
+/** How light the park keeps this land (render/light.mjs, 80 is as painted). The workbench picture was tuned at this one. */
+export const KEY = {storeys: [1], key: 24}

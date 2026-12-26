@@ -24,6 +24,7 @@ export function createTouchFinder({ctx, cam, world, work, player}) {
   const keys = new Map()
   for (const [k, g] of Object.entries(ctx.groups)) if (!keys.has(g)) keys.set(g, k)
   const levelOf = o => {
+    if (o.userData.level) return o.userData.level // a finished room does not stand in one of the groups
     for (; o; o = o.parent) if (keys.has(o)) return keys.get(o).at(-1)
     return ''
   }
