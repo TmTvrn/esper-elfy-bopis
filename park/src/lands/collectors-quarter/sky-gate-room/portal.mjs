@@ -1,4 +1,4 @@
-// Hero Sky Gate portal: green flower-shaped columns with flame-in-glass niches & leaf capitals, SKY GATE & THE SPRING signs, soaring golden Wonder Wheel with stained-glass hub & cabins, curved golden lamp ribs, and fish weather vane.
+// Hero Sky Gate portal: green flower-shaped columns with flame-in-glass niches & leaf capitals, SKY GATE & THE SPRING signs, soaring golden Wonder Wheel with stained-glass hub & cabins, curved golden lamp ribs, and alien star-vane roof spinner.
 import {Set3, T, block, turned, tube, ring, ball, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {lettering} from '../../../style/pbr/lettering.mjs'
 import {BLOSSOM_PINK, BRASS_GOLD, BULB_CYAN, COAT_ORANGE, COAT_YELLOW, GREEN_DARK, GREEN_ENAMEL, JEWEL_PINK, LAMP_BRIGHT, LAMP_WARM, LEAF_VINE, PLUM_ENAMEL, SKIN_PURPLE} from './looks.mjs'
@@ -13,7 +13,7 @@ export function build() {
   gateColumnsAndArch(s, pm)
   goldenWheel(s, pm)
   curvedLampRibs(s)
-  fishWeatherVane(s)
+  cometSpinnerVane(s)
   return {group: s.finish()}
 }
 
@@ -155,16 +155,20 @@ function curvedLampRibs(s) {
   }
 }
 
-function fishWeatherVane(s) {
-  // Extra touch: charming golden fish-shaped weather vane perched high on the right dome turret (A10)!
+function cometSpinnerVane(s) {
+  // Alien roof spinner: faceted crystal comet & brass star-vane perched high on the right dome turret (A10)!
   const m = frameAt(6.6, 3.7, 5.75, -0.25, 1)
   const put = (k, g, opt = {}) => s.add(k, g.clone().applyMatrix4(m), opt)
-  // Green cupola dome base + brass mast + compass arrow
+  // Green cupola dome base + brass mast + cross-arm
   put('enamel', turned([[0.65, -0.8], [0.58, -0.35], [0.25, 0], [0, 0.08]], 10), {smooth: 35, ...GREEN_ENAMEL})
   put('brass', turned([[0.045, 0], [0.035, 1.05]], 8), {...BRASS_GOLD})
   put('brass', block(0.88, 0.055, 0.055, 0.01).translate(0, 0.56, 0), {...BRASS_GOLD})
-  // Stylized golden fish body + fanned tail fin + eye!
-  put('brass', ball(0.24, 2).scale(1.65, 0.9, 0.55).translate(-0.08, 1.08, 0), {smooth: 40, ...BRASS_GOLD})
-  put('brass', block(0.32, 0.34, 0.08, 0.02).rotateZ(PI / 4).translate(0.42, 1.08, 0), {...BRASS_GOLD})
-  put('enamel', ball(0.055, 1).translate(-0.28, 1.12, 0.12), {...GREEN_DARK})
+  // Faceted crystal comet core + glowing cyan heart + tilted brass orbital ring + 3 star-vane fins
+  put('brass', ball(0.22, 0).scale(1.15, 1.15, 0.72).translate(0, 1.08, 0), {...BRASS_GOLD})
+  put('lamp', ball(0.11, 0).translate(0, 1.08, 0.12), {...BULB_CYAN})
+  put('brass', ring(0.34, 0.032, {n: 12, m: 4}).rotateX(0.55).rotateY(0.35).translate(0, 1.08, 0), {...BRASS_GOLD})
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * TAU + 0.3
+    put('brass', block(0.32, 0.06, 0.04, 0.01).rotateZ(a).translate(cos(a) * 0.28, 1.08 + sin(a) * 0.28, 0), {...BRASS_GOLD})
+  }
 }

@@ -36,17 +36,19 @@ function wetTerraceFloor(s) {
 }
 
 function chalkAndPetals(s) {
-  // Children's chalk drawings (rocket + smiling sun) on the foreground wet tiles!
+  // Alien children's chalk drawings (ringed planet + geometric star-spark comet) on the foreground wet tiles!
   const m = frameAt(2.85, -0.55, 0.012, 0.12, 1)
   const put = (k, g, opt = {}) => s.add(k, g.clone().applyMatrix4(m), opt)
-  // Chalk rocket outline
-  put('lamp', block(0.12, 0.008, 0.34, 0.002).rotateY(0.35).translate(-0.24, 0, 0), {...BLOSSOM_PINK, k: [0.55, 0, 0, 0]})
-  put('lamp', block(0.24, 0.008, 0.06, 0.002).rotateY(0.35).translate(-0.18, 0, -0.14), {...BULB_CYAN, k: [0.5, 0, 0, 0]})
-  // Chalk smiling sun next to the rocket
-  put('lamp', ring(0.15, 0.022, {n: 12, m: 4}).rotateX(PI / 2).translate(0.26, 0.005, 0.06), {...COAT_YELLOW, k: [0.6, 0, 0, 0]})
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * PI * 2
-    put('lamp', block(0.09, 0.008, 0.024, 0.002).rotateY(a).translate(0.26 + Math.cos(a) * 0.22, 0.004, 0.06 + Math.sin(a) * 0.22), {...COAT_YELLOW, k: [0.55, 0, 0, 0]})
+  // Ringed alien planet doodle
+  put('lamp', ring(0.14, 0.02, {n: 12, m: 4}).rotateX(PI / 2).translate(-0.22, 0.005, 0.02), {...BLOSSOM_PINK, k: [0.55, 0, 0, 0]})
+  put('lamp', ring(0.24, 0.014, {n: 14, m: 4}).scale(1.25, 0.55, 1).rotateX(PI / 2).rotateY(0.35).translate(-0.22, 0.006, 0.02), {...BULB_CYAN, k: [0.5, 0, 0, 0]})
+  put('lamp', block(0.045, 0.008, 0.045, 0.002).rotateY(PI / 4).translate(-0.02, 0.005, -0.14), {...COAT_YELLOW, k: [0.55, 0, 0, 0]})
+  // Geometric 4-point star-spark & spiral comet trail
+  put('lamp', block(0.28, 0.008, 0.032, 0.002).rotateY(0.2).translate(0.26, 0.005, 0.06), {...COAT_YELLOW, k: [0.6, 0, 0, 0]})
+  put('lamp', block(0.032, 0.008, 0.28, 0.002).rotateY(0.2).translate(0.26, 0.005, 0.06), {...COAT_YELLOW, k: [0.6, 0, 0, 0]})
+  for (let i = 0; i < 4; i++) {
+    const t = i / 3
+    put('lamp', block(0.05 - t * 0.02, 0.008, 0.05 - t * 0.02, 0.002).rotateY(PI / 4 + i * 0.4).translate(0.42 + t * 0.22, 0.004, -0.04 - t * 0.14), {...BULB_CYAN, k: [0.5, 0, 0, 0]})
   }
   // Scattered fallen pink blossom petals across the wet tiles
   const petals = [

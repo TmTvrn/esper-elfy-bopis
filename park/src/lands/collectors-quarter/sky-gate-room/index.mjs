@@ -18,5 +18,7 @@ export const {build, warm, light} = finishedRoom({
   light: LIGHT,
 })
 
-export const CLEAR = []
+export const CLEAR = [
+  {box: [1, -0.2, 3, 16, 10, 8.5], only: /Sky Gate · (travel pictures|piers and beam|glass fans|wheel|lantern boats|bell)/},
+]
 export const INSIDE = [-10, -1, -4, 18, 12, 20]
