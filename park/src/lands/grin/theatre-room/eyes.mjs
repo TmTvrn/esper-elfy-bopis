@@ -9,7 +9,6 @@ import {
   buildLidTrim,
   buildEyeHousing,
   buildScleraEllipsoid,
-  buildCorneaDome,
   buildIrisCap,
   makeIrisMaterial,
 } from './eyes/shapes.mjs'
@@ -17,8 +16,7 @@ import {
 export const ready = true
 
 // Warm rosy-cream sclera that blushes softly rosy toward both corners (via eye shader nook/open)
-const SCLERA = {a: '#f2cfa8', b: '#c4524a', c: '#ffffff', k: [1]}
-const CORNEA = {a: '#eef6fa', b: '#9ab4c0', c: '#ffffff', k: [0.07]}
+const SCLERA = {a: '#eebf98', b: '#a82c24', c: '#ffffff', k: [1]}
 
 // Six eyes ~20% larger so each nearly kisses the crimson gum arch, tilted away from the mouth.
 // Base gaze (gx, gy) aims inward toward the stage at t = 0 matching target.webp.
@@ -60,7 +58,6 @@ export function build() {
   // Large 1.5x iris cap (R = 1.05 pivoted at local z = -0.70 so it glides smoothly over the 0.31-deep sclera)
   const irisGeo = buildIrisCap(1.05, 0.265)
   const scleraGeo = buildScleraEllipsoid({rx: 0.70, ry: 0.43, rz: 0.31})
-  const corneaGeo = buildCorneaDome({rx: 0.72, ry: 0.45, rz: 0.37})
 
   const irisParts = []
   const lidParts = []
@@ -73,8 +70,6 @@ export function build() {
     // 1. Wide 1.6x bulging almond sclera filling the lids from corner to corner (warm cream + rosy corners)
     s.add('eye', scleraGeo, {at: e.at, turn, smooth: 80, ...SCLERA})
 
-    // 2. Clear wet glass cornea dome over the almond eyeball
-    s.add('glass', corneaGeo, {at: e.at, turn, smooth: 80, ...CORNEA})
 
     // 3. Static lower cast-brass petal lid with two smooth rolled folds (inner thin lip + outer thick fold)
     const lowerShell = buildLidShell({

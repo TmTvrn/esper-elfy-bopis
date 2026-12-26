@@ -167,6 +167,8 @@ export function mat(name, o = {}) {
             radiance=radiance*mix(.45,1.,smoothstep(.1,.6,lum))+uGlint*(high+.5*low)*(1.-.7*gR);}
           #ifdef USE_CLEARCOAT
           clearcoatRadiance+=uFront*pane*.24;
+          // the same window stands small and sharp in lacquer, enamel and glaze
+          clearcoatRadiance+=uGlint*1.6*smoothstep(.02,.45,-dot(e,normalize(normal*mat3(viewMatrix))))*smoothstep(.09+soft,.0,abs(m.y-.46+.12*sin(turn*3.)))*(.5+.5*sin(turn*5.+1.));
           #endif
           }
           #endif`,
