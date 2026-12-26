@@ -19,10 +19,10 @@ export const LIGHT = {
     {at: [-7.12, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1}, // hoods on the gantry
     {at: [2.32, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1},
     {at: [2.62, 2.32, -9.25], color: '#ffb24e', power: 0.6, size: 0.07}, // round lantern on the counter
-    {at: [-1.3, 2.7, -0.9], color: '#ffdcb0', power: 3.0, size: 0.6}, // a soft one for the dig tray
+    {at: [-1.3, 2.7, -0.9], color: '#ffdcb0', power: 2.4, size: 0.6}, // a soft one for the dig tray
     {at: [2.72, 1.9, -6.2], color: '#ffd8a0', power: 5, size: 0.13}, // the caged bulb inside the slide
     {at: [2.3, 3.2, -4.6], color: '#ffcc98', power: 3.4, size: 0.5}, // a soft one for the slide and the east rocks
-    {at: [-7.6, 2.4, -5.4], color: '#ffa860', power: 1.6, size: 0.5}, // and one for the west wall
+    {at: [-7.6, 2.4, -5.4], color: '#ffa860', power: 2.8, size: 0.5}, // and one for the west wall
     {at: [0.6, 2.6, -9.2], color: '#7a9cff', power: 1.6, size: 0.5}, // cool light from the works behind
     {at: [-3.4, 2.6, -8.6], color: '#7a9cff', power: 1.4, size: 0.5},
     {at: [-3.4, 4.3, -4.2], color: '#ffbc70', power: 4.2, size: 0.7}, // the sun on the inside of the tent, left
