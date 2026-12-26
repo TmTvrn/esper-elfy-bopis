@@ -1,0 +1,9 @@
+{
+  "title": "Cloud Garden Quiet Cove & Dress Runway",
+  "view": "artCalm",
+  "module": "/src/lands/cloud-garden/quiet-room/index.mjs",
+  "origin": [-26.0, 12.08, 6.5],
+  "box": [-10, -0.5, -7, 8, 6, 7],
+  "packs": false,
+  "camera": {"at": [5.99, 1.42, 2.92], "look": [1.0, 1.8, 0.1], "fov": 67}
+}
