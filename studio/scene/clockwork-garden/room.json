@@ -1,0 +1,10 @@
+{
+  "title": "Clockwork Garden",
+  "view": "artClock",
+  "module": "/src/lands/clockwork-garden/garden-room/index.mjs",
+  "origin": [-27.4, 6.08, -44.0],
+  "box": [-8.4, -0.4, -8.1, 1.8, 5.0, 5.2],
+  "behind": "#2a1a2e",
+  "packs": false,
+  "camera": {"at": [0, 1.57, 0], "look": [-5.3, 2.02, -1.95], "fov": 74}
+}
