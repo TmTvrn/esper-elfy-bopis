@@ -112,7 +112,11 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 
 # Lot 3: the desks and their people
 
-Lots 1 and 2 use about 221,000 triangles and 136 meshes of the 260,000 and 170. So lot 3 has about 39,000 and 34, or a piece of lot 1 or 2 must give some up first (`hanging` has the most, 39,500).
+All three pieces stand. The whole room has about 292,000 triangles and 156 meshes, so it is over the triangles of its plan (the clerks have 30,000, the desks 28,000, the stories 23,000, `hanging` still has the most, 35,000).
+
+- **One mesh for many colors**: `tint` in the kit lays a color, or a function of the place, over a pale material. `PAPER` with a tint is every letter, gift and roll; `eye` with a tint is every eye, mouth, stamp handle and glaze.
+- **Figures** move by `s.bones([…])` and `{bone: n}`: all five clerks are five meshes together. `gift()`, `printed()`, `bare()`, `ridge()` and `bar()` in `works.mjs` make presents, printed paper, plain paper, gold lines and bars on a wall.
+- As built: the clerks stand at z 4.48, not 4.43, so that parcels fit before them, and each rises out of a brass rim in the counter. The cup stands at (−0.18, 4.285), because the brief's spot lay beside the desk. The scale stands at (1.8, 6.8), the cabinet at (1.97, 6.12). The board is 0.66 wide. The presents on desk 5 are at x 4.575 and 4.11.
 
 `works.mjs` has helpers of lot 2: `screens` (screens with strokes, one mesh for all), `bulbs` (round lights without a halo), `star`, `stud`, `bolt`, `fin`, `strokes`, `glassAlight` and `smoothly` (one `smooth` for a whole set, which saves meshes). `GILT` in `looks.mjs` is the warm yellow of stars and letters. The sun of the planet machine mirrors in brass that faces the camera, so brass on the desks wants `rough` 0.3 or more.
 
