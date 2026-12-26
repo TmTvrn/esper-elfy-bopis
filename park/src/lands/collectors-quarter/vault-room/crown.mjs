@@ -7,7 +7,7 @@ export const ready = true
 const {NIGHT, LACQUER, STEEL, RED, CREAM, MINT, JEWELS, BAYS} = looks,
   BRASS = {smooth: 35, ...looks.BRASS},
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
-  DARK = {smooth: 35, ...NIGHT, gloss: 0.2}, // seen flat from below: with less shine it stays black
+  DARK = {smooth: 35, ...NIGHT, gloss: 0.1}, // seen flat from below: with less shine it stays black
   GLASS = {a: '#ffac38', b: '#b8641c', c: '#fff0b4', k: [1.2]}
 export const MIDDLE = [1.5, -4.15] // x and z of the crown
 /** The mouth of the hood over figure i. */
@@ -142,11 +142,11 @@ function pipework(s, i) {
   // the jewel: a barrel of colored glass between two rolled collars
   const mid = b.clone().addScaledVector(dir, i === 3 ? -0.12 : -0.02),
     J = onto(mid.toArray(), dir.toArray()),
-    l = i === 3 ? 0.085 : 0.165
-  s.add('crystal', turned([[r * 0.9, -l], [r * 1.18, -l * 0.86], [r * 1.24, 0], [r * 1.18, l * 0.86], [r * 0.9, l]], 10), {matrix: J, a: [JEWELS[0], JEWELS[1], JEWELS[2], JEWELS[6], JEWELS[0], JEWELS[5], JEWELS[6]][i], b: ['#6a0612', '#04443a', '#2c0a6a', '#a85a04', '#6a0612', '#0c1a78', '#a85a04'][i], c: ['#ff4a38', '#4ae8c0', '#a85cff', '#ffdc50', '#ff4a38', '#5c8cff', '#ffdc50'][i], k: [5, 1, 1], wear: 0, gloss: 0.6})
+    l = i === 3 ? 0.085 : 0.185
+  s.add('crystal', turned([[r * 0.9, -l], [r * 1.24, -l * 0.84], [r * 1.36, 0], [r * 1.24, l * 0.84], [r * 0.9, l]], 10), {matrix: J, a: [JEWELS[0], JEWELS[1], JEWELS[2], JEWELS[6], JEWELS[0], JEWELS[5], JEWELS[6]][i], b: ['#6a0612', '#04443a', '#2c0a6a', '#a85a04', '#6a0612', '#0c1a78', '#a85a04'][i], c: ['#ff2818', '#18e0a8', '#8a30ff', '#ffc020', '#ff2040', '#2c60ff', '#ffc020'][i], k: [6, 1, 1], wear: 0, gloss: 0.5})
   for (const q of [-1, 1]) {
     s.add('brass', turned([[r, -0.03], [r * 1.42, -0.024], [r * 1.5, -0.01], [r * 1.38, 0.002], [r * 1.5, 0.014], [r * 1.42, 0.026], [r, 0.032]], 14), {matrix: J, at: [0, q * (l + 0.012), 0], ...BRASS})
-    s.add('brass', tube([[r * 1.27 * Math.cos(q), -l, r * 1.27 * Math.sin(q)], [r * 1.27 * Math.cos(q), l, r * 1.27 * Math.sin(q)]], 0.007, {n: 5, straight: true}), {matrix: J, ...OLD_BRASS}) // tie rods
+    s.add('brass', tube([[r * 1.37 * Math.cos(q), -l, r * 1.37 * Math.sin(q)], [r * 1.37 * Math.cos(q), l, r * 1.37 * Math.sin(q)]], 0.007, {n: 5, straight: true}), {matrix: J, ...OLD_BRASS}) // tie rods
   }
   // a flange at the lamp, a joint with bolts on the way, a strap that holds it to the plate
   s.add('brass', flange(r * 1.4, 0.016), {matrix: on(0.1), ...OLD_BRASS})

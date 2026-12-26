@@ -61,7 +61,7 @@ const path = (x, z) => Math.abs(z + 1.75) < 0.55 || Math.abs(z + 5.4) < 0.5 || (
 
 function floor(s) {
   const r = dice(11),
-    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#153a30', rough: 0.1, wear: 0.4}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#3a1c66', rough: 0.1, wear: 0.4}}
+    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#0e2822', rough: 0.1, wear: 0.4}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#2e1454', rough: 0.1, wear: 0.4}}
   s.add('stone', block(11, 0.05, 8, 0.002), {at: [1.5, TOP - 0.032, -3.65], a: '#14100f', b: '#080606', c: '#1c1614', wear: 0})
   let row = 0
   for (let z = 0.29; z > -7.6; row++) {
@@ -155,7 +155,7 @@ function locker(s, x, w) {
   s.add('enamel', block(w, 1.31, 0.52, 0.02), {at: [x, 3.985, z - 0.28], ...BOTTLE})
   for (const [y, h] of [[4.24, 0.62], [3.51, 0.26]])
     for (const q of [-1, 1]) {
-      s.add('enamel', block(w / 2 - 0.1, h, 0.05, 0.016), {at: [x + (q * w) / 4, y, z - 0.012], ...LACQUER})
+      s.add('enamel', block(w / 2 - 0.1, h, 0.05, 0.016), {at: [x + (q * w) / 4, y, z - 0.012], ...BOTTLE})
       s.add('brass', slab([[-w / 4 + 0.09, -h / 2 + 0.04], [w / 4 - 0.09, -h / 2 + 0.04], [w / 4 - 0.09, h / 2 - 0.04], [-w / 4 + 0.09, h / 2 - 0.04]], 0.014, 0.004, {holes: [[[-w / 4 + 0.105, -h / 2 + 0.055], [-w / 4 + 0.105, h / 2 - 0.055], [w / 4 - 0.105, h / 2 - 0.055], [w / 4 - 0.105, -h / 2 + 0.055]]]}), {at: [x + (q * w) / 4, y, z + 0.01], ...OLD_BRASS})
       s.add('brass', slab([[0, 0], [0.13, 0], [0.12, 0.03], [0.03, 0.12], [0, 0.13]], 0.016, 0.005), {at: [x + (q * w) / 2, 3.34, z - 0.015], size: [-q, 1, 1], ...BRASS})
     }

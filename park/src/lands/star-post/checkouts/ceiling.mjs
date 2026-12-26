@@ -8,6 +8,7 @@ export const ready = true
 const LID = 4.555
 
 /** A board under the ceiling, from x to x and z to z: its face at y looks down, its edges are cut and run up into the ceiling. */
+// sides: true for all four, or the number of the one side that can be seen (0 toward -z, 1 +x, 2 +z, 3 -x)
 function board(x0, z0, x1, z1, y, cut = 0.012, sides = true) {
   const o = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([x, z]) => [x, y + cut, z]),
     i = [[x0 + cut, z0 + cut], [x1 - cut, z0 + cut], [x1 - cut, z1 - cut], [x0 + cut, z1 - cut]].map(([x, z]) => [x, y, z]),
@@ -16,7 +17,7 @@ function board(x0, z0, x1, z1, y, cut = 0.012, sides = true) {
   for (let k = 0; k < 4; k++) {
     const j = (k + 1) % 4
     pos.push(...i[k], ...o[k], ...o[j], ...i[k], ...o[j], ...i[j])
-    if (sides) pos.push(...o[k], ...top[k], ...top[j], ...o[k], ...top[j], ...o[j])
+    if (sides === true || sides === k) pos.push(...o[k], ...top[k], ...top[j], ...o[k], ...top[j], ...o[j])
   }
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
 }
@@ -40,7 +41,7 @@ export function build() {
           e = 0.045,
           m = lit ? 0.14 : 0
         // a slim rail all round
-        for (const [a, b, c, d] of [[x0, z0, x0 + e, z1], [x1 - e, z0, x1, z1], [x0 + e, z0, x1 - e, z0 + e], [x0 + e, z1 - e, x1 - e, z1]]) s.add('enamel', board(a, b, c, d, 4.512, 0.01), SLATE)
+        for (const [a, b, c, d, k] of [[x0, z0, x0 + e, z1, 1], [x1 - e, z0, x1, z1, 3], [x0 + e, z0, x1 - e, z0 + e, 2], [x0 + e, z1 - e, x1 - e, z1, 0]]) s.add('enamel', board(a, b, c, d, 4.512, 0.01, k), SLATE)
         const [a, b, c, d] = [x0 + e, z0 + e, x1 - e, z1 - e]
         if (lit) {
           for (const q of [[a, b, a + m, d], [c - m, b, c, d], [a + m, b, c - m, b + m], [a + m, d - m, c - m, d]]) s.add('enamel', board(...q, 4.532, 0.008, false), MILK)

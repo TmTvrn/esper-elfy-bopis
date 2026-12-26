@@ -273,6 +273,58 @@ export const RECIPES = {
         pane=line*.8+smoothstep(.955,.972,dot(back,normalize(vec3(.35,.72,.6))))+.6*smoothstep(.984,.99,dot(back,normalize(vec3(-.55,.35,.75))));
       glow=(mix(uB,uA,lit)*(.05+.9*lit*lit+.3*vein)+uC*(edge*pool*.3+vein*.08+skin*.16))*(1.-.7*rimmed)*uK.x*(.5+.5*open)+vec3(1.,1.,.72)*pane*.8*uK.w;rough=uRough+.03*mid;`,
   },
+  // The hide of a goo monster, cut in planes like a gem: every plane has its own tone, a crisp pale line runs along each cut edge, with fine scratches, pits and flecks of light. Flat faces only (no `smooth`).
+  // uA the lit planes, uB the deep ones, uC edges and scratches. uK.x how bright the edges are, uK.y how scratched, uK.z how far the planes differ (0 to 1).
+  hide: {
+    a: '#6a22b0', b: '#1c0638', c: '#c88cff', k: [1, 1, 1, 0], rough: 0.3, wear: 0.6, coat: 0.6,
+    head: 'float scr(vec3 q){float a=n3(vec3(q.x*9.+q.y*44.,q.y*7.-q.x*30.,q.z*38.)),b=n3(vec3(q.x*60.-q.y*11.,q.y*9.+q.z*8.,q.z*50.+q.x*7.));return max(smoothstep(.80,.88,a),.8*smoothstep(.82,.9,b))*smoothstep(.40,.62,n3(q*3.1+4.));}',
+    high: 'return (fbm(q*7.)-.5)*.014+(fbm(q*34.)-.5)*.0045-.0014*scr(q)-.004*smoothstep(.70,.8,n3(q*24.));',
+    paint: `vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));f*=sign(dot(f,n));float tone=h31(floor(f*2.6+9.)),up=.5+.5*f.y,g=fbm(q*7.),g2=fbm(q*26.),s=scr(q)*uNear,line=smoothstep(.007+pixel*1.1,.001,e1+(n3(p*30.)-.5)*.005);
+      float lit=clamp(.30+.60*up+.55*(tone-.5)*uK.z,0.,1.2);col=mix(uB,uA,lit)*(.66+.76*g)*(.84+.36*g2);col=mix(col,uB*.6,(1.-open)*.35+.35*smoothstep(.74,.82,n3(q*24.)));
+      col=mix(col,uC,clamp(line*uK.x*(.30+.6*up)*(.45+.55*smoothstep(.3,.55,n3(p*8.))),0.,1.));col+=uC*uK.y*(.30*s*(.35+.65*up)+.9*smoothstep(.90,.95,n3(p*52.))*smoothstep(.45,.6,g));
+      float thin=pow(max(0.,1.-abs(dot(normalize(cameraPosition-vP),n))),3.);col+=uA*thin*.35;rough=uRough+.34*(g-.4)+.2*(g2-.5);coat*=.55+.6*g;`,
+  },
+  // Old gold in big nuggets: hammered, pitted, with cracks, glittering grain and bright worn ridges. Flat faces only (no `smooth`).
+  // uA the gold, uB the brown in pits and cracks, uC the pale gold of ridges and of planes that look up at the light.
+  nugget: {
+    a: '#e8982c', b: '#3a1a06', c: '#ffe6a0', k: [1, 0, 0, 0], rough: 0.3, wear: 0.6, coat: 0, metal: 0.75,
+    head: 'float pits(vec3 q){return max(smoothstep(.85,.90,n3(q*30.+7.)),.6*smoothstep(.87,.92,n3(q*64.+2.)));}float crk(vec3 q){return smoothstep(.93,.985,1.-abs(2.*fbm(q*4.2+3.)-1.))*smoothstep(.46,.6,n3(q*4.+1.));}',
+    high: 'return (fbm(q*9.)-.5)*.012+(n3(q*46.)-.5)*.0032+(n3(q*120.)-.5)*.0012-.0055*pits(q)-.005*crk(q);',
+    paint: `vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));f*=sign(dot(f,n));float tone=h31(floor(f*2.6+5.)),g=fbm(q*6.),h=fbm(q*21.),pit=pits(q),cr=crk(q),line=smoothstep(.009+pixel*1.1,.001,e1+(n3(p*26.)-.5)*.006);
+      float lit=clamp(.55+.30*f.y+.40*dot(f,normalize(vec3(-.5,.25,.8)))+.9*(tone-.5)+.6*(g-.5)+.4*(h-.5),0.,1.);
+      col=mix(mix(uB,uA,.22),uA,smoothstep(.05,.6,lit));col=mix(col,uC,smoothstep(.55,1.,lit)*.8);col=mix(col,uB*.6,max(pit*.8,cr*.55));col=mix(col,uC*1.25,line*.85);
+      float spark=smoothstep(.80,.9,n3(p*150.))*uNear*smoothstep(.35,.7,lit);col+=uC*spark*.9;col*=mix(.45,1.,open);
+      metal=.55*(1.-.8*max(pit,cr));rough=uRough+.22*(1.-g)+.3*pit-.12*line;glow=uC*(line*.10+spark*.25)*open;`,
+  },
+  // Broken wet rock, nearly black: splinters and ledges as small as a hand on every plane, with cold wet edges.
+  // uA rock, uB its cracks, uC wet edges. uK.x how fine it breaks (1 is a hand).
+  crag: {
+    a: '#26303a', b: '#07090c', c: '#7f98b4', k: [1, 0, 0, 0], rough: 0.34, wear: 0.5, coat: 0.7,
+    head: `// broken planes: the highest of a few slanted steps. x height, y how near to an edge between two planes, z the tone of the plane
+      vec3 shard(vec3 q){q=q*uK.x+.35*vec3(n3(q*1.7),n3(q*1.7+5.),n3(q*1.7+9.));vec3 i=floor(q*2.6),f=fract(q*2.6);float a=9.,b=9.,t=0.;
+        for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(x,y,z),o=vec3(h31(i+g),h31(i+g+17.),h31(i+g+31.));vec3 r=g+o-f;r.y*=.55;float d=dot(r,r);if(d<a){b=a;a=d;t=h31(i+g+3.);}else b=min(b,d);}
+        return vec3(sqrt(a),sqrt(b)-sqrt(a),t);}`,
+    high: 'vec3 s=shard(q);return -.10*s.x*(.35+.65*s.z)+(fbm(q*14.)-.5)*.018;',
+    paint: `vec3 s=shard(q);float g=fbm(q*18.),crack=1.-smoothstep(.0,.10,s.y),edge=smoothstep(.02,.09,s.y)*(1.-smoothstep(.09,.22,s.y));
+      col=mix(uB,uA,.25+.75*s.z)*(.6+.8*g);col=mix(col,uB*.6,crack*.85);col=mix(col,uC,edge*s.z*.42*smoothstep(.35,.6,n3(p*5.)));col=mix(col,uC,rim*.35);col*=.5+.5*open;
+      rough=uRough+.35*(1.-s.z)*g;coat=uCoat*(.35+.65*smoothstep(.35,.65,fbm(p*3.+2.)))*(1.-.7*crack);`,
+  },
+  // Goo that looks like thick green glass: a deep heart, light that gathers in the lower side and at the edges, few bubbles, and long clean windows of light. Use smooth: 60 or more.
+  // Colors and numbers as in goo.
+  ooze: {
+    a: '#86d400', b: '#173a02', c: '#eaff5a', k: [1, 0.3, 0, 1], rough: 0.05, wear: 0, coat: 0.7,
+    high: 'return (n3(q*vec3(4.,2.4,4.))-.5)*.006;',
+    paint: `vec3 e=normalize(vP-cameraPosition),r=refract(e,n,.72),beside=normalize(cross(e,vec3(0.,1.,0.)));float f=1.-abs(dot(e,n)),sx=dot(n,beside),body=0.,skin=0.,k=1.;
+      for(int i=1;i<4;i++){vec3 s=p+r*float(i)*.055;s.y-=uTime*.05*uK.z;body+=k*smoothstep(.32,.72,fbm(s*vec3(3.4,1.5,3.4)));
+        vec3 c=s*(6.+3.*float(i)),j=floor(c),o=(vec3(h31(j+1.),h31(j+2.),h31(j+3.))-.5)*.3;float h=h31(j+float(i)*17.),R=.10+.26*h31(j+5.),d=length(fract(c)-.5-o),on=step(1.-.4*uK.y,h);
+        skin+=k*on*(smoothstep(R*.62,R*.95,d)*smoothstep(R*1.05,R*.97,d)*(.35+.65*smoothstep(.1,-.5,(fract(c.y)-.5-o.y)/R))+.9*smoothstep(R*.32,R*.12,length(fract(c)-.5-o-vec3(-.3,.45,0.)*R)));k*=.6;}
+      body*=.55;float bent=smoothstep(2.5,9.,length(fwidth(n))/max(pixel,1e-5)),pool=smoothstep(-.15,.8,dot(n,normalize(beside*.5-vec3(0.,.85,0.)))),band=smoothstep(.30,.62,f)*smoothstep(.97,.78,f),line=smoothstep(.84,.98,f);
+      float lit=clamp(.10+.42*body+.55*band*(.45+.55*pool)+.30*pool,0.,1.);
+      vec3 inner=mix(uB,uA,lit);col=inner*(.4+.4*open)*(1.-.7*line);col=mix(col,uC,clamp(skin*.4,0.,.8));coat=1.-.6*line;
+      vec3 back=reflect(e,n);float wob=.05*(n3(p*vec3(2.,4.,2.))-.5),gate=.25+.75*smoothstep(.34,.5,n3(p*vec3(4.,2.4,4.)+4.)),l1=abs(sx+.46+wob),flat_=smoothstep(.95,.6,abs(n.y));
+      float pane=(smoothstep(.085,.03,l1)+.4*smoothstep(.04,.01,abs(sx-.62-wob)))*flat_*gate*bent+smoothstep(.74,.80,back.y)*smoothstep(.97,.92,back.y)*(1.-flat_)*gate*.8+smoothstep(.965,.978,dot(back,normalize(vec3(.35,.72,.6))));
+      glow=(inner*(.10+1.05*lit*lit)+uC*(band*pool*.30+skin*.22))*(1.-.75*line)*uK.x*(.55+.45*open)+vec3(1.,1.,.80)*pane*.85*uK.w;rough=uRough+.03*mid;`,
+  },
   // Nightsilk: black goo like liquid night with a film of oil on it, whose colors wander over the folds. Use smooth: 60 or more.
   // uA the black, uB and uC two colors that the film leans to. uK.x how much film (0 to 1), uK.y how tight its bands lie, uK.z how fast they wander.
   // uK.w above 0: the film runs in long streaks with the flow. The shape brings uv for it: x once around (0 the back, 0.25 the front, 0.5 the hollow, which leans to uC), y along the flow in meters.
@@ -282,13 +334,20 @@ export const RECIPES = {
     paint: `vec3 e=normalize(vP-cameraPosition);float face=max(0.,1.-abs(dot(e,n))),ph=(face*1.5+fbm(p*vec3(.9,.5,.9)+uTime*.05*uK.z)*2.2+n.y*.45)*uK.y;
       vec3 film=.5+.5*cos(6.2832*(ph+vec3(0.,.36,.68)));film=mix(film,mix(uB,uC,smoothstep(.35,.75,fract(ph*.5))),.55);
       float band=smoothstep(.36,.72,n3(vec3(ph*2.6,3.,p.z*.4)))*(.45+.55*face);col=mix(uA,film,clamp(band*uK.x,0.,1.));metal=.9*clamp(band*1.3*uK.x,0.,1.);rough=uRough+.05*mid*band;glow=film*band*band*.32*uK.x*open;
-      if(uK.w>0.){float l=vUvS.y,q=vUvS.x*6.2832+.25*sin(l*1.1);vec2 w=vec2(cos(q),sin(q));float s=n3(vec3(w*4.6,l*.42-uTime*.05*uK.z)),t=n3(vec3(w*13.,l*.6+5.)),hollow=max(smoothstep(.3,.85,-w.x),smoothstep(.72,.97,cos(q-2.38)));
-        // blue and cyan on its back, violet and magenta on its side, fire in the hollow: thin bright threads on black
-        float m=n3(vec3(w*3.,l*.34+9.)),c2=n3(vec3(w*5.,l*.5+20.)),fine2=n3(vec3(w*27.,l*.5+2.));vec3 oil=mix(vec3(.03,.16,1.),uB*1.5,smoothstep(1.,.35,w.x+.8*(m-.5)));
-        oil=mix(oil,vec3(.85,.04,.75),smoothstep(.5,.72,m)*.85);oil=mix(oil,vec3(.05,.75,.85),smoothstep(.6,.76,c2)*.9);oil=mix(oil,mix(uC*vec3(1.,.62,.1),vec3(1.,.08,.35),smoothstep(.66,.9,c2)*.4),hollow*(.5+.5*smoothstep(.3,.6,s)));
-        float line=smoothstep(.52,.76,s*.72+t*.34+hollow*.10),thread=smoothstep(.56,.8,fine2*.6+s*.5+.06*hollow);
-        float a1=abs(q-1.02-.16*sin(l*1.7)),a2=abs(q-2.0-.12*sin(l*2.3+1.)),win=(smoothstep(.06,.0,a1)+.18*smoothstep(.2,.0,a1)+.6*smoothstep(.035,.0,a2))*smoothstep(.36,.66,n3(vec3(l*2.1,q*.7,3.))); // long windows that run with the flow
-        float power=(line*line*1.15+thread*.8)*mix(1.,.22+1.1*smoothstep(.45,.75,fine2*.7+t*.3),hollow);col=mix(uA,oil,.6*line*uK.w);metal=.8*line*uK.w;glow=(oil*power*(.8-.25*hollow)+mix(vec3(.7,.8,1.),oil+.3*(1.-.8*hollow),.4+.5*hollow)*win*.75)*uK.w*(.35+.65*open);}`,
+      if(uK.w>0.){float l=vUvS.y,Q=vUvS.x+.022*sin(l*1.5+.6)+.05*(n3(vec3(l*.7,vUvS.x*3.,2.))-.5);
+        // black, with a few broad liquid reflections that run with the flow: chrome and blue along the back, violet and magenta on the side, molten gold in the hollow
+        float s1=n3(vec3(Q*46.,l*.5,1.)),s2=n3(vec3(Q*120.,l*.7,4.)),silky=.12+1.15*smoothstep(.36,.70,s1*.7+s2*.3);
+        #define G(i,a,b) smoothstep(a,b,n3(vec3(l*1.15+float(i)*3.7,Q*2.,float(i)*5.-uTime*.05*uK.z)))
+        #define B(c,w) exp(-pow((Q-(c))/(w),2.))
+        #define R(c,w,g) (exp(-pow((Q-(c))/((w)*(.25+.75*(g))),2.))*(g)) // a streak that thins out toward its ends
+        float up=smoothstep(.7,1.6,l),low=1.-smoothstep(1.2,2.3,l),end=1.-smoothstep(3.4,4.4,l);
+        float in_=.045*up;
+        vec3 oil=vec3(.6,.8,1.)*.7*R(.030,.005,G(1,0.22,0.58))*1.2+vec3(.04,.22,1.)*R(.062,.013,G(2,0.28,0.68))+vec3(.10,.85,.80)*R(.094,.006,G(3,0.37,0.68))*.9
+          +uB*vec3(1.3,.7,1.)*R(.150,.012,G(4,0.36,0.74))*silky*.9+vec3(.95,.12,.85)*R(.178,.0055,G(5,0.36,0.68))*silky*1.3+uB*R(.205+in_*.4,.009,G(7,0.38,0.74))*silky*.7+vec3(.05,.75,.95)*R(.222+in_*.4,.0045,G(6,0.34,0.68))*(.12+1.1*low)*silky*1.5
+          +(uC*vec3(1.,.50,.07)*B(.274+in_,.017)*1.5+vec3(1.,.74,.26)*B(.279+in_,.0060)*2.*G(8,0.20,0.58)+vec3(.85,.12,.02)*B(.246+in_,.012)*.7)*silky*mix(.45,1.,up)*end+vec3(.80,.07,.60)*R(.318+in_,.010,G(9,0.22,0.63))*silky*(.6+.6*low)+vec3(1.,.8,.5)*B(.342+in_,.004)*.6*G(10,0.27,0.63)
+          +uC*vec3(1.,.4,.06)*B(.44,.045)*.35*silky*end;
+        float win=B(.118,.0045)*G(11,.46,.6)+.8*B(.236+in_*.6,.0035)*G(12,.5,.64)+.8*B(.046,.0035)*G(13,.4,.55);
+        col=mix(uA,oil*.5,.35);metal=.25;rough=uRough;glow=(oil*.95+vec3(.92,.9,1.)*win*1.1+mix(vec3(.55,.68,1.),vec3(1.,.72,.34),smoothstep(-.1,.45,-n.y))*smoothstep(.70,.93,face)*(.25+.75*smoothstep(.35,.6,n3(p*2.6+3.)))*.8)*uK.w*(.4+.6*open);}`,
   },
   // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
   lamp: {

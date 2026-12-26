@@ -61,7 +61,7 @@ export function build() {
   s.part('drop', neck.toArray())
   const shape = new T.SplineCurve([[0, -long], [R * 0.6, -long + R * 0.18], [R, -long + R * 0.95], [R * 0.72, -long + R * 1.9], [R * 0.34, -long + R * 2.8], [0.026, -long * 0.18], [0.034, 0.03]].map(p => new T.Vector2(...p))).getPoints(26).map(p => [Math.max(0, p.x), p.y])
   const drop = turned(shape, 30)
-  drop.setAttribute('uv', new T.Float32BufferAttribute(Array.from({length: drop.attributes.position.count}, (_, i) => [0.37 + 0.12 * Math.sin(Math.atan2(drop.attributes.position.getX(i), drop.attributes.position.getZ(i)) + 4 * drop.attributes.position.getY(i)), drop.attributes.position.getY(i)]).flat(), 2))
+  drop.setAttribute('uv', new T.Float32BufferAttribute(Array.from({length: drop.attributes.position.count}, (_, i) => [0.52 + 0.1 * Math.sin(Math.atan2(drop.attributes.position.getX(i), drop.attributes.position.getZ(i)) + 4 * drop.attributes.position.getY(i)), drop.attributes.position.getY(i)]).flat(), 2))
   s.add('silk', drop, {into: 'drop', ...SILK, k: [1, 0.9, 0.4, 0.9]})
   // the lamp that looks out of the wave
   {

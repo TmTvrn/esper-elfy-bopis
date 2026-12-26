@@ -23,7 +23,7 @@ const SETTING = (grow, hole, d) => {
 export function build() {
   const s = smoothly(new Set3('signs')),
     // the signs hang before the sun of the planet machine: polished like the rest they would only show its glare
-    GOLD = {...SHINY, rough: 0.24, k: [0, 0.35]},
+    GOLD = {...SHINY, a: '#e8c274', rough: 0.2, k: [0, 0.45]},
     DARK_GOLD = {...DARK, rough: 0.27},
     PLATE = {...INK, rough: 0.85, coat: 0},
     lit = [],
