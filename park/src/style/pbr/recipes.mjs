@@ -232,12 +232,14 @@ export const RECIPES = {
   },
   // Leaves: a rib and veins when the shape has uv (x across from -1 to 1, y along), waxy on top, light coming through.
   // uK.x (0 to 1): leaves that lie on each other in rows, shaded where they go under.
+  // uK.y (0 to 1.5): the sun stands behind the leaf and shines through in patches, brightest between the veins.
   leaf: {
     a: '#3f8f3a', b: '#1c5334', c: '#c4ea5e', k: [0, 0, 0, 0], rough: 0.42, wear: 0.2, coat: 0.3,
     high: 'float x=abs(vUvS.x);return -.0012*(1.-smoothstep(0.,.10,x))-.0006*(1.-smoothstep(0.,.18,abs(fract(vUvS.y*7.-x*1.4)-.5)));',
     paint: `float x=abs(vUvS.x),rib=1.-smoothstep(0.,.09,x),vein=1.-smoothstep(0.,.12,abs(fract(vUvS.y*7.-x*1.4)-.5));col=mix(uB,uA,.3+.7*mid);col=mix(col,uC,max(rib*.75,vein*.32*(1.-.7*uK.x)));col*=.85+.3*fine;
       if(uK.x>0.){col*=1.-.72*uK.x*(1.-smoothstep(.05,.62,vUvS.y));col=mix(col,uC,uK.x*.45*smoothstep(.86,1.,x)*vUvS.y);} // leaves laid like tiles: dark where the next row covers them, a pale rim at the tip
-      glow=uC*.10*open;rough=uRough+.2*(mid-.5);`,
+      glow=uC*.10*open;rough=uRough+.2*(mid-.5);
+      if(uK.y>0.){float sun=smoothstep(.44,.66,fbm(vP*vec3(1.1,.7,1.1)+3.)),cells=1.-.35*vein-.45*rib;col=mix(col,uC,.5*smoothstep(.93,1.,x));glow+=(uA*.16+mix(uA*.55,uC*.62,sun)*sun)*cells*uK.y*(.8+.4*fine);}`,
   },
   // Printed card and paper: boxes, tins with a paper label.
   // uK.x above 0: wrapping paper, so many little stars and dots to the meter, in slanting bands, where the shape has uv. uB is then the shade, uC the print.
@@ -297,12 +299,12 @@ export const RECIPES = {
       float thin=pow(max(0.,1.-abs(dot(normalize(cameraPosition-vP),n))),3.);col+=uA*thin*.35;rough=uRough+.34*(g-.4)+.2*(g2-.5);coat*=.55+.6*g;`,
   },
   // Old gold in big nuggets: hammered, pitted, with cracks, glittering grain and bright worn ridges. Flat faces only (no `smooth`).
-  // uA the gold, uB the brown in pits and cracks, uC the pale gold of ridges and of planes that look up at the light.
+  // uA the gold, uB the brown in pits and cracks, uC the pale gold of ridges and of planes that look up at the light. uK.x how pitted, 1 as found.
   nugget: {
     a: '#e8982c', b: '#3a1a06', c: '#ffe6a0', k: [1, 0, 0, 0], rough: 0.3, wear: 0.6, coat: 0, metal: 0.75,
     head: 'float pits(vec3 q){return max(smoothstep(.85,.90,n3(q*30.+7.)),.6*smoothstep(.87,.92,n3(q*64.+2.)));}float crk(vec3 q){return smoothstep(.93,.985,1.-abs(2.*fbm(q*4.2+3.)-1.))*smoothstep(.46,.6,n3(q*4.+1.));}',
     high: 'return (fbm(q*9.)-.5)*.012+(n3(q*46.)-.5)*.0032+(n3(q*120.)-.5)*.0012-.0055*pits(q)-.005*crk(q);',
-    paint: `vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));f*=sign(dot(f,n));float tone=h31(floor(f*2.6+5.)),g=fbm(q*6.),h=fbm(q*21.),pit=pits(q),cr=crk(q),line=smoothstep(.009+pixel*1.1,.001,e1+(n3(p*26.)-.5)*.006);
+    paint: `vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));f*=sign(dot(f,n));float tone=h31(floor(f*2.6+5.)),g=fbm(q*6.),h=fbm(q*21.),pit=pits(q)*uK.x,cr=crk(q)*uK.x,line=smoothstep(.009+pixel*1.1,.001,e1+(n3(p*26.)-.5)*.006);
       float lit=clamp(.55+.30*f.y+.40*dot(f,normalize(vec3(-.5,.25,.8)))+.9*(tone-.5)+.6*(g-.5)+.4*(h-.5),0.,1.);
       col=mix(mix(uB,uA,.22),uA,smoothstep(.05,.6,lit));col=mix(col,uC,smoothstep(.55,1.,lit)*.8);col=mix(col,uB*.6,max(pit*.8,cr*.55));col=mix(col,uC*1.25,line*.85);
       float spark=smoothstep(.80,.9,n3(p*150.))*uNear*smoothstep(.35,.7,lit);col+=uC*spark*.9;col*=mix(.45,1.,open);

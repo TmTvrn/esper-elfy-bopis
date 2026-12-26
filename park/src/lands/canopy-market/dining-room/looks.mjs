@@ -1,0 +1,19 @@
+// The colors every piece of Canopy Dining shares. Use: s.add('brass', shape, {at: […], ...GOLD}).
+export const GOLD = {a: '#bc8438', b: '#301a0c', c: '#5c5434', wear: 0.35} // brass
+export const RICH = {a: '#dca048', b: '#40220c', c: '#7c5c2c', wear: 0.3} // brass, polished
+export const OLD_GOLD = {a: '#8c6636', b: '#2a1a10', c: '#4e5038', wear: 0.4} // brass in the shade
+export const OAK = {a: '#a8683a', b: '#44220f', c: '#d09a60', wear: 0.4} // wood, tables
+export const BARK = {a: '#54303c', b: '#1e1018', c: '#8a5c58', wear: 0.4} // wood, the old trunks
+export const PLUM = {a: '#4a2440', b: '#1c0c1a', c: '#7c4c6c', wear: 0.35} // wood, legs
+export const DOOR = {a: '#1f5a44', b: '#0c2a20', c: '#4c8c6c', wear: 0.35} // painted wood
+export const VELVET = {a: '#46765a', b: '#1c4430', c: '#a4c8a0', k: [1]} // velvet, chairs
+export const WINE = {a: '#7a2440', b: '#2c0a18', c: '#c06078'} // cloth
+export const LINEN = {a: '#f0e4cc', b: '#b09a7c', c: '#fffaf0'} // cloth
+export const LEAF = {a: '#2f7f30', b: '#0c3c24', c: '#c4ec58'} // leaf
+export const DEEP_LEAF = {a: '#1a5834', b: '#08281e', c: '#70b858'}
+export const PETAL = {a: '#b81c38', b: '#6c0c24', c: '#ff9468'} // leaf, the great blossom
+export const BERRY = {a: '#f0387c', b: '#7c0c3c', c: '#ffb0d8', k: [0.8, 1, 1]} // crystal
+export const MINT = {a: '#4fe0c0', b: '#0f6c68', c: '#dcfff4', k: [1, 1, 1]} // crystal
+export const WHITE = {a: '#f4ecdc', b: '#b0a088', c: '#ffffff'} // ceramic
+export const GLOW = {a: '#ffb84c', c: '#fff0c0', k: [0.95]} // lamp
+export const BLACK = {a: '#0e0c12', b: '#050408', wear: 0.2, rough: 0.2} // enamel

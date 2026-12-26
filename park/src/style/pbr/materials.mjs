@@ -11,6 +11,7 @@
 //          tinted  true for shapes that bring colors of their own (tint in the kit), which lie over a b c
 //          calm    true for a dry polished floor (resin): the streaks of the lamps are broad and quiet. A number below 1 makes them fainter
 //          veil    how blurred the lens mirrors the room in a polished floor (resin, wet): 0 like dark water, 0.42 without it
+//          tones   made by oneOf() below: one material that holds the looks of many
 //          wet     true for a polished floor (with coat): lamps draw tall streaks on it and the lens mirrors the room in it, as resin always does
 import * as T from 'three'
 import {RECIPES, NOISE} from './recipes.mjs'
@@ -63,16 +64,21 @@ export function mat(name, o = {}) {
     uVeil: {value: o.veil ?? 0.42},
   }
   m.userData.uniforms = own
+  m.userData.look = {name, o}
+  if (o.tones) m.defines = {...m.defines, TONES: ''}
   if (name === 'resin' || o.wet) m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
   if (o.calm) m.defines = {...m.defines, CALM: ''} // a dry floor: the lamps lie in it as broad soft streaks, not as broken ones
   if (o.stuck) m.defines = {...m.defines, STUCK: ''}
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, own, home)
     s.vertexShader =
-      'uniform vec3 uHome;attribute vec3 rim3,nook3;varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;\n' +
+      '#ifdef TONES\nattribute float tone;flat varying float vTone;\n#endif\nuniform vec3 uHome;attribute vec3 rim3,nook3;varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;\n' +
       s.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
+        #ifdef TONES
+        vTone=tone;
+        #endif
         vRim=rim3;vNook=nook3;vUvS=uv;{vec4 q=vec4(position,1.),w=vec4(normal,0.);
         #ifdef USE_INSTANCING
         q=instanceMatrix*q;w=instanceMatrix*w;
@@ -87,7 +93,13 @@ export function mat(name, o = {}) {
       )
     s.fragmentShader =
       `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
-      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uTop,uPark,uPane,uRough,uMetal,uWear,uCoat,uScale,uCalm,uVeil,uTime,uCaustic,uShadeStep;uniform int uAlong;
+      #ifdef TONES
+      flat varying float vTone;uniform highp sampler2D uTones;vec3 uA,uB,uC;vec4 uK;float uRough,uWear,uCoat;
+      void readTone(){int i=int(vTone+.5);vec4 a=texelFetch(uTones,ivec2(0,i),0),b=texelFetch(uTones,ivec2(1,i),0),c=texelFetch(uTones,ivec2(2,i),0);uA=a.rgb;uRough=a.a;uB=b.rgb;uWear=b.a;uC=c.rgb;uCoat=c.a;uK=texelFetch(uTones,ivec2(3,i),0);}
+      #else
+      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uRough,uWear,uCoat;
+      #endif
+      uniform float uTop,uPark,uPane,uMetal,uScale,uCalm,uVeil,uTime,uCaustic,uShadeStep;uniform int uAlong;
       uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uFront,uFrontAt,uGlint,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
       const float SHIMMER=${{crystal: '.2', resin: '1.8', skin: '.4', eye: '0.', goo: '0.', silk: '0.', ooze: '0.', hide: '.3', nugget: '.4', crag: '.4'}[name] ?? '1.'};float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
       vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
@@ -99,6 +111,9 @@ export function mat(name, o = {}) {
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
+          #ifdef TONES
+          readTone();
+          #endif
           vec3 p=vAt*uScale,q=grainwise(p),n=normalize(vN);float wear=uWear;
           float pixel=length(fwidth(vAt));uNear=1.-smoothstep(.0012,.0055,pixel);
           float big=fbm(p*.9),mid=fbm(p*7.+4.),fine=mix(.5,n3(p*160.)*.6+n3(p*430.)*.4,uNear);
@@ -217,7 +232,29 @@ float lee=max(0.,dot(normalize(vN),uFrontAt)*.8+.2);reflectedLight.indirectDiffu
           }`,
         )
   }
-  m.customProgramCacheKey = () => 'pbr ' + name + (o.wet ? ' wet' : '') + (o.calm ? ' calm' : '')
+  m.customProgramCacheKey = () => 'pbr ' + name + (o.wet ? ' wet' : '') + (o.calm ? ' calm' : '') + (o.tones ? ' tones' : '')
   room.made.set(key, m)
+  return m
+}
+
+/** What two materials must share to become one with oneOf(). Things of glass and lamps stay on their own: clear things are sorted, and the room finds its lamps by their material. */
+export function sameKind(m) {
+  const {name, o} = m.userData.look ?? {}
+  if (!name || o.tones || m.transparent || name === 'lamp') return m.uuid
+  return JSON.stringify([name, o.along, o.scale, o.calm, o.veil, o.wet, o.gloss, o.side, o.tinted, o.stuck, m.clearcoat])
+}
+let made = 0
+/** One material that looks like each of `list` where the shape's number `tone` says so. The list must be of the sameKind. */
+export function oneOf(list) {
+  const {name, o} = list[0].userData.look,
+    data = new Float32Array(16 * list.length)
+  list.forEach(({userData: {uniforms: u}}, i) => {
+    const row = [...u.uA.value.toArray(), u.uRough.value, ...u.uB.value.toArray(), u.uWear.value, ...u.uC.value.toArray(), u.uCoat.value, ...u.uK.value.toArray()]
+    data.set(row, 16 * i)
+  })
+  const m = mat(name, {...o, tones: ++made}),
+    t = new T.DataTexture(data, 4, list.length, T.RGBAFormat, T.FloatType)
+  t.needsUpdate = true
+  m.userData.uniforms.uTones = {value: t}
   return m
 }

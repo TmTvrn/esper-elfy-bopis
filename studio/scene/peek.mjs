@@ -10,7 +10,8 @@ const [room, folder, ...list] = process.argv.slice(2),
 try {
   await inPark(`/scene/${room}?save&peek&piece=all`, async page => {
     page.on('console', m => (m.type() === 'error' || /THREE|shader/i.test(m.text())) && !/favicon|404/.test(m.text()) && console.error(m.text().slice(0, 1500)))
-    const stop = Date.now() + 200e3
+    page.on('pageerror', e => (console.error(e.message), end(), process.exit(1))) // a room that breaks would never be ready
+    const stop = Date.now() + 600e3
     while (Date.now() < stop && !(await page.evaluate(() => !!window.sheet).catch(() => false))) await new Promise(r => setTimeout(r, 200))
     for (const [i, a] of list.entries()) {
       const args = a.includes('>') ? [null, ...a.split('>').map((s, k) => (k < 2 ? s.split(',').map(Number) : +s))] : [a.split(',').map(Number)],

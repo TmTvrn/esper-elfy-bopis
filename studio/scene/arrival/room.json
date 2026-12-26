@@ -1,0 +1,32 @@
+{
+  "title": "Under the viaduct",
+  "view": "Arrival",
+  "module": "/src/outdoors/arrival-room/index.mjs",
+  "origin": [
+    2,
+    0.08,
+    36
+  ],
+  "box": [
+    -26,
+    -1,
+    -46,
+    26,
+    17,
+    5
+  ],
+  "packs": false,
+  "camera": {
+    "at": [
+      0,
+      1.62,
+      0
+    ],
+    "look": [
+      -0.44,
+      2.564,
+      -7.928
+    ],
+    "fov": 60
+  }
+}
