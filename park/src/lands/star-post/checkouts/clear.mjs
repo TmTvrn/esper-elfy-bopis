@@ -14,6 +14,7 @@ export const CLEARS = {
   kiosk: [old([11, 0.02, 2.6, 13.6, 3.5, 5.3], /self pay/), old([8.9, 0.02, 4.2, 9.9, 2.1, 5], /self pay/), ...[[8.8, 0, 0.4, 12.3, 1.3, 1.2], [15.3, 0, 1.8, 15.9, 1.3, 6.8]].map(box => ({box, only: /queue_star/}))] /* the plain queue posts: kiosk.mjs sets brass ones in the same spots */,
   hanging: [
     old([-5.5, 2.2, -1.3, 7.3, 4.6, 9.2], /burger1/),
+    {box: [-1.2, 3.1, -1, 19.6, 4.65, 0.1], only: /pendant_star/}, // the park's plain bells between the leaf lamps
     old([6, 1.4, -2.3, 20.3, 4.65, 9.2], /pneumatic tubes/),
     old([12.5, 3.2, -2.3, 20.3, 4.65, 4.2], /starpost0/), // collars of the tubes to the right
     old([9.4, 3.2, -2.3, 12.6, 4.65, -0.1], /starpost0/),
