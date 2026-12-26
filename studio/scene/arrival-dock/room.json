@@ -1,0 +1,9 @@
+{
+  "title": "Arrival Dock",
+  "view": "roomDock",
+  "module": "/src/lands/station-north/dock-room/index.mjs",
+  "origin": [18, 0, 44],
+  "box": [-10, -2, -30, 40, 18, 12],
+  "packs": false,
+  "camera": {"at": [0, 2.1, 0], "look": [12, 1.2, -10], "fov": 68}
+}
