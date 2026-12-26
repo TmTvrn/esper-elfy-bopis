@@ -54,6 +54,7 @@ for (const k of [-1, 1]) { s.add('brass', flatZ(0.036, 0.02, 0.47, 0.006), {at: 
       for (const k of [-1, 1]) s.add('steel', rivet(0.011), {at: [x + k * 0.115, 0.042, z - 0.395], ...BAR, smooth: 40})
     }
   }
+  s.add('steel', flatZ(0.26, 0.012, 15.95, 0.004), {at: [0.585, 0.008, -8.4], ...DARK_IRON, a: '#3c3a3a', wet: true, coat: 0.2}) // the strip between curb and trough
   // ---- arrows: thick plates, their paint rubbed off where wheels cross them
   const V = (o, w) => [[0, o], [1.0 - o, 1.24 + o * 0.2], [0.76, 1.5 - o * 1.2], [0, 0.47 - o * 1.3], [-0.76, 1.5 - o * 1.2], [-1.0 + o, 1.24 + o * 0.2]]
   for (let i = 0; i < 5; i++) {
