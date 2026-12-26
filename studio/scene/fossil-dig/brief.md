@@ -2,9 +2,11 @@
 
 A field lab under a circus-red tent, where the crew digs a giant out of an alien world and sells the kits for it. Warm sun through worn canvas, cool light from the works behind. Code: `park/src/lands/diggings/fossil-dig/`, one file for each piece. Draw with `node studio/scene/look.mjs fossil-dig/<piece>`.
 
-**Done: canopy, shell, westwall, eastrock, skeleton, skull, tray, counter. The rest (forgotten, table, tools, usher) is still ROUGH.** The large shapes already land on the picture, so keep places and outlines and replace the shapes. `usher` is an empty stub (`ready = false`), the old one still stands there.
+**Done: all twelve pieces.** The room does not stand in the park yet: it still has to be added to `ROOMS` in `park/src/assembly/finished-rooms.mjs`. A trial of that worked, with two things to mend first:
+- Two old bell lamps (`pendant_dig`) hang in front of the west wall again. `CLEAR` takes them away, but `hanging()` in `park/src/motion/sway-and-steam.mjs` sets every lamp anew each frame. It should skip a lamp whose scale is 0.
+- The old painted light `Fossil dust` is now in `CLEAR`. That line and the bigger `INSIDE` were written after the trial; the line has not been seen in the park.
 
-**Sculpting.** Bones, creatures and casts are bodies melted together with `park/src/style/pbr/sculpt.mjs` (`fuse`, `carve`, `hewn`, `bough` …) in the material `bone` (looks `OLD_BONE`, `RIB_BONE`, `TUSK`). Take the same for the usher and the Forgotten. `index.mjs` joins equal materials of all pieces into one mesh, so reuse the looks: a new look costs a mesh, an old one does not. `counter.mjs` exports nothing, but `skeleton.mjs` has `vertebra(n, cell)` and `skull.mjs` has `tooth(w, h, d)`.
+**Sculpting.** Bones, creatures and casts are bodies melted together with `park/src/style/pbr/sculpt.mjs` (`fuse`, `carve`, `hewn`, `bough` …) in the material `bone` (looks `OLD_BONE`, `RIB_BONE`, `TUSK`). `index.mjs` joins equal materials of all pieces into one mesh, so reuse the looks: a new look costs a mesh, an old one does not. `counter.mjs` exports nothing, but `skeleton.mjs` has `vertebra(n, cell)` and `skull.mjs` has `tooth(w, h, d)`.
 
 **Frame.** Meters, 0 on the floor under the camera, x right, y up, -z ahead. World = room + [-9.6, 0.08, -60]. Camera [0, 1.6, 0.15] looks at [-1.27, 2.83, -5.6], 68 degrees. It is the park's own view, 15 cm further back.
 
@@ -30,7 +32,7 @@ A field lab under a circus-red tent, where the crew digs a giant out of an alien
 | tube slide | **the Forgotten** (below): it was always a slide-like wave, and stays a named friend |
 
 ## For every piece
-Budget is triangles / meshes. The room may have 260,000 / 170 together. Used by the finished ones: canopy 46,500 / 21, shell 35,400 / 32, westwall 35,100 / 21, eastrock 9,700 / 18, skeleton 42,000 / 23, skull 16,000 / 13, tray 22,400 / 33, counter 38,700 / 55. Drawn on its own a piece shows more meshes than it costs in the room, where equal materials are joined: the whole room stands at 251,000 / 135 now. Table, tools, Forgotten and usher should stay under 60,000 triangles together. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`.
+Budget is triangles / meshes. The room may have 260,000 / 170 together. It stands at **320,000 / 165**, so it is 60,000 triangles over. Each piece: canopy 40,500, shell 35,400, westwall 33,900, eastrock 9,700, skeleton 41,800, skull 16,000, tray 22,500, counter 39,400, forgotten 11,800, table 28,000, tools 16,600, usher 23,700. Cheapest places to save: the vertebrae (`skeleton.mjs`), the skull's `cell`, the shelves of `counter.mjs`. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`: all 16 are in use, one of them is the caged bulb inside the Forgotten.
 
 ### Lot 1: the building
 **shell** · floor, gantry, posts · 22,000 / 14
@@ -104,7 +106,7 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. Used by 
 - x -3.54 to 0.74, z -3.96 to -3.04, open on both sides, 1.48 high. Board tops y 0.10, 0.45, 0.80 (x -3.4 to 0.6), 1.15 (x -2.3 to 0.6), 0.94 (x -3.4 to -2.3); front edges z -3.04 and -3.96. **Exactly these.**
 - Slanted end cheeks of `FIXTURE` that widen to the foot (0.13 more, not further than x -3.6 and 0.8), brass corner caps, shoes, edge bands worn bright; pale `BOARD` shelves with nosing and small brass label frames; apron y 0.8 to 0.95 with a brass line, nine rivets and the giant's sign in the middle at [-1.4, 0.875, -2.98]. The brass must not mirror one hard spot: rough 0.4.
 - Two teal expedition crates stand as **open cradles** round the red products: x -3.34 to -2.83 and -2.82 to -2.31, y 0.94 to 1.67: lid with straps and buckles on top (y 1.5 up), corner posts, no front.
-- On the apron ledge five flat specimen cases and a small cast: middle x -1.59, -1.19, -0.79, -0.39, 0.01 and 0.42, 0.33 wide, y 0.955 to 1.14, z -2.92 to -3.04. Not higher, the products behind stay visible. Colors red, teal, violet, ochre, wine; brass corners, clasp, handle, one sign each.
+- On the apron ledge five flat specimen cases and a cast: middle x -1.59, -1.19, -0.79, -0.39, 0.01 and 0.425, 0.33 wide, y 0.955 to 1.155, z -2.92 to -3.04. The cases go no higher, the products behind stay visible. The cast is 0.4 high, because no product stands behind it. Colors red, teal, violet, ochre, wine; brass corners, clasp, handle, one sign each.
 - Leather loop with chisel, brush and pouch on the right cheek at [0.8, 0.9, -3.1], at most 0.07 thick.
 
 **tools** · jars, magnifier, brush pot · 16,000 / 14

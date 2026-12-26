@@ -25,8 +25,8 @@ export const LIGHT = {
     {at: [-3.4, 3.3, 9.36], color: '#ff9a44', power: 4.05, size: 0.36}, // and the one on the right
     {at: [-0.45, 2.5, 4.35], color: '#ffb450', power: 0.16, size: 0.3}, // bulbs of sign 3
     {at: [1.95, 2.5, 4.35], color: '#ffb450', power: 0.16, size: 0.3}, // sign 4
-    {at: [4.35, 2.5, 4.35], color: '#ffb450', power: 0.16, size: 0.3}, // sign 5
-    {at: [6.75, 2.5, 4.35], color: '#ffb450', power: 0.16, size: 0.3}, // sign 6
+    {at: [-5.35, 3.2, 0.75], color: '#ff9a44', power: 5.6, size: 0.36}, // lanterns of the wall beside desk 1
+    {at: [-5.35, 3.2, 6.1], color: '#ff9a44', power: 5.6, size: 0.36},
     {at: [-1.2, 2.2, 8.2], color: '#8c7cff', power: 1.76, size: 0.8}, // evening through the windows, right
     {at: [3.4, 2.2, 8.4], color: '#8c7cff', power: 1.76, size: 0.8}, // evening through the windows, middle
   ],

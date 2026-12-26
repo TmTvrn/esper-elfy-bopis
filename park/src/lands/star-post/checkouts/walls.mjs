@@ -3,6 +3,7 @@ import {Set3, T, block, slab, turned, tube, hull, ring, PI} from '../../../style
 import {PLUM as PINK, GOLD, DARK_GOLD, TIMBER, CARTON} from './looks.mjs'
 import {lantern} from './lanterns.mjs'
 import {night} from './night.mjs'
+import {west} from './west.mjs'
 export const ready = true
 export const PIERS = [-3.4, 1.1, 5.6, 10, 14.65, 19.05] // middle of each pier
 export const BAYS = [[-5.9, -3.76], [-3.04, 0.74], [1.46, 5.24], [5.96, 9.64], [15.01, 18.69], [19.41, 22.4]] // windows from x to x
@@ -131,5 +132,6 @@ export function build() {
     for (const e of [-1, 1]) s.add('brass', turned([[0.012, 0], [0.009, 0.007], [0, 0.009]], 8), {at: [x + e * 0.148, 1.42, 9.603], turn: [-PI / 2, 0, 0], ...DARK_GOLD})
     if (letter) s.add('paper', block(0.2, 0.012, 0.13, 0.003), {at: [x + 0.012, 1.417, 9.565], turn: [0.16, 0.09, 0.05], ...CARTON, a: '#ecd8b0', c: '#fff4dc'})
   }
+  west(s, {PLUM, SHADE, FRAME})
   return {group: s.finish()}
 }
