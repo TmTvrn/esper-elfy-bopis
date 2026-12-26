@@ -9,7 +9,7 @@ export const ready = true
 const FLOOR_DARK = {a: '#2a1a1c', b: '#120a0e', c: '#6a4842', rough: 0.14, wear: 0.25}
 const FLOOR_BAND = {a: '#422a30', b: '#1d1016', c: '#946c64', rough: 0.20, wear: 0.38}
 const GROUT_DARK = {a: '#140c0e', b: '#070406', c: '#24161a', wear: 0.5}
-const POP_TOOTH = {...TOOTH, a: '#fff0cc', b: '#c89a58', c: '#fffaf0', k: [0, 0.2]}
+const POP_TOOTH = {...TOOTH, a: '#ffe2a4', b: '#c88a3c', c: '#fff6dc', k: [0, 0.2], rough: 0.5}
 
 /** Distance from (x, z) to the sweeping curved floor band from left-front to stage-center. */
 function distToCurvedBand(x, z) {

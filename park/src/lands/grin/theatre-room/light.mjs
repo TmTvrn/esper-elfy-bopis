@@ -2,11 +2,11 @@
 export const LIGHT = {
   // the spotlight over the star
   dome: {at: [-1, 7, -9.6], radius: 0.7, color: '#ffd79a', power: 14},
-  beams: [{from: [0.25, 6.3, -10.9], to: [0.25, 1.0, -10.9], wide: [0.4, 2.7], deep: 0.3, color: '#ffb878', power: 0.36}],
-  fill: {above: '#7a5a5c', below: '#8a6450', power: 3.6},
-  glint: {color: '#ffdcb0', power: 2},
-  halo: {power: 0.2, tint: [0.18, 0.42]},
-  front: {from: [-0.3, 0.35, 1], color: '#ffd2a0', power: 2},
+  beams: [{from: [0.25, 6.3, -10.9], to: [0.25, 1.0, -10.9], wide: [0.4, 2.7], deep: 0.3, color: '#ffb070', power: 0.27}],
+  fill: {above: '#7a5a5c', below: '#8a6450', power: 2.5},
+  glint: {color: '#ffd29a', power: 2.6},
+  halo: {power: 0.13, size: 0.75, tint: [0.18, 0.42]},
+  front: {from: [-0.3, 0.35, 1], color: '#ffc48a', power: 2.5},
   lamps: [
     {at: [-3.23, 6.22, -9.3], color: '#ffb24e', power: 1.3, size: 0.09}, // lantern left
     {at: [3.57, 5.9, -9.3], color: '#ffb24e', power: 1.3, size: 0.09}, // lantern right
@@ -27,6 +27,6 @@ export const LIGHT = {
   ],
 }
 /** How the lens looks at this room: no drawn edges, because the materials wear by themselves, and shade that stays red instead of turning to the blue of the night. */
-export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.03, 0.0008], sat: 1, expose: 1.5, dusk: 0, shade: [0.99, 0.98, 1.06]}
+export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.03, 0.0008], sat: 1, expose: 1.5, dusk: 0, shade: [1, 0.99, 0.98]}
 /** How light the park keeps this hall (render/light.mjs, 80 is as painted). It is two storeys high. */
 export const KEY = {storeys: [1, 2], key: 24}

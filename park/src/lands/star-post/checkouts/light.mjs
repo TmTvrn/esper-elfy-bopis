@@ -8,14 +8,14 @@ export const LIGHT = {
   lamps: [
     {at: [2.95, 3.6, 2.97], color: '#ffb858', power: 5, size: 0.5}, // the sun itself
     {at: [1.3, 3.55, 4.2], color: '#58e0d8', power: 0.7, size: 0.35}, // the teal planet, lit from inside
-    {at: [5.7, 2.62, 0.6], color: '#ffb450', power: 1.3, size: 0.1}, // lantern left of the green tree
-    {at: [5.6, 3.12, 3.3], color: '#ffb450', power: 1.2, size: 0.1}, // lantern right of the violet tree
-    {at: [5.25, 3.62, 1], color: '#ffb450', power: 1.2, size: 0.12}, // the large lantern over it
+    {at: [5.7, 2.62, 0.6], color: '#ffb450', power: 1.3, size: 0.3}, // lantern left of the green tree
+    {at: [5.6, 3.12, 3.3], color: '#ffb450', power: 1.2, size: 0.3}, // lantern right of the violet tree
+    {at: [5.25, 3.62, 1], color: '#ffb450', power: 1.2, size: 0.34}, // the large lantern over it
     {at: [9.6, 2.3, 1.2], color: '#ffc060', power: 2.2, size: 0.25}, // light ring under STAR POST
     {at: [11.4, 2.45, 3.1], color: '#ffc060', power: 1.8, size: 0.2}, // under the canopy of the kiosk
-    {at: [1.1, 3.1, 9.4], color: '#ffa850', power: 1.8, size: 0.08}, // wall lantern between the windows
-    {at: [5.6, 3.1, 9.4], color: '#ffa850', power: 1.6, size: 0.08}, // the next one
-    {at: [-3.4, 3.1, 9.4], color: '#ffa850', power: 1.6, size: 0.08}, // and the one on the right
+    {at: [1.1, 3.3, 9.36], color: '#ff9a44', power: 3, size: 0.36}, // wall lantern between the windows
+    {at: [5.6, 3.3, 9.36], color: '#ff9a44', power: 3, size: 0.36}, // the next one
+    {at: [-3.4, 3.3, 9.36], color: '#ff9a44', power: 3, size: 0.36}, // and the one on the right
     {at: [-0.45, 2.5, 4.35], color: '#ffb450', power: 0.9, size: 0.2}, // bulbs of sign 3
     {at: [1.95, 2.5, 4.35], color: '#ffb450', power: 0.9, size: 0.2}, // sign 4
     {at: [4.35, 2.5, 4.35], color: '#ffb450', power: 0.9, size: 0.2}, // sign 5

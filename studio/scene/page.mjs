@@ -364,6 +364,22 @@ window.shot = (crop, from, to, fov = 60) => {
   draw()
   return canvas.toDataURL('image/jpeg', 0.9)
 }
+/** The room from any other place: at and look in the room's frame. Returns a picture. For checks from a script. */
+window.snap = (at, look, fov = info.camera.fov) => {
+  const o = new T.Vector3(...ORIGIN),
+    was = cam.fov
+  cam.fov = fov
+  cam.updateProjectionMatrix()
+  cam.position.set(...at).add(o)
+  cam.lookAt(new T.Vector3(...look).add(o))
+  cam.updateMatrixWorld()
+  draw()
+  const d = canvas.toDataURL('image/webp', 0.92)
+  cam.fov = was
+  cam.updateProjectionMatrix()
+  home()
+  return d
+}
 if (save) window.sheet = q.has('peek') ? {} : piece === 'materials' ? await materials() : await sheet()
 else {
   // ---------------------------------------------------------------- by hand

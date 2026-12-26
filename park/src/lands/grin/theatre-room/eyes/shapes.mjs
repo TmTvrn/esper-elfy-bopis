@@ -204,16 +204,6 @@ export function buildScleraEllipsoid({rx = 0.65, ry = 0.40, rz = 0.32} = {}) {
 }
 
 /**
- * Build a clear wet glass cornea dome covering the front of the almond eyeball.
- */
-export function buildCorneaDome({rx = 0.67, ry = 0.42, rz = 0.35} = {}) {
-  const g = new T.SphereGeometry(1, 16, 10, 0, TAU, 0, PI * 0.48)
-  g.rotateX(PI / 2)
-  g.scale(rx, ry, rz)
-  return g
-}
-
-/**
  * Build a large spherical iris cap (R = 1.05 pivoted at z = -0.72, radius ~0.275 m — 1.5x larger!)
  * that glides smoothly over the (0.65, 0.40, 0.32) sclera ellipsoid without ever clipping.
  */
@@ -281,7 +271,7 @@ export function makeIrisMaterial() {
         float inYE = 1.0 - smoothstep(0.205, 0.220, abs(vIrisPos.y));
         float pMask = 1.0 - (1.0 - smoothstep(sW - 0.007, sW + 0.006, abs(vIrisPos.x))) * inYE;
         float glowRing = (1.0 - smoothstep(0.11, 0.255, rEm)) * pMask;
-        totalEmissiveRadiance += mix(vec3(1.00, 0.20, 0.006), vec3(1.55, 1.00, 0.06), 1.0 - smoothstep(0.04, 0.16, rEm)) * glowRing * 1.45;
+        totalEmissiveRadiance += mix(vec3(1.00, 0.20, 0.006), vec3(1.55, 1.00, 0.06), 1.0 - smoothstep(0.04, 0.16, rEm)) * glowRing * 2.4;
         `,
       )
   }

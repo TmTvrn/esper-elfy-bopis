@@ -78,7 +78,7 @@ export function mat(name, o = {}) {
       )
     s.fragmentShader =
       `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
-      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uRough,uMetal,uWear,uCoat,uScale,uTime,uCaustic,uShadeStep;uniform int uAlong;
+      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uPark,uRough,uMetal,uWear,uCoat,uScale,uTime,uCaustic,uShadeStep;uniform int uAlong;
       uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uFront,uFrontAt,uGlint,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
       const float SHIMMER=${{crystal: '.2', resin: '1.8', skin: '.4', eye: '0.', goo: '0.', silk: '0.'}[name] ?? '1.'};float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
       vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
@@ -126,6 +126,7 @@ export function mat(name, o = {}) {
         .replace(
           '#include <lights_fragment_begin>',
           `#include <lights_fragment_begin>
+          irradiance*=uPark;
           {IncidentLight lit;lit.visible=true;vec3 nw=normalize(vN);float open=gOpen.r;
           #ifdef STREAKS
           // On a wet floor a lamp is no round spot but a tall broken streak: small ripples tip its mirror picture toward you, hardly ever sideways.
@@ -167,6 +168,8 @@ export function mat(name, o = {}) {
             radiance=radiance*mix(.45,1.,smoothstep(.1,.6,lum))+uGlint*(high+.5*low)*(1.-.7*gR);}
           #ifdef USE_CLEARCOAT
           clearcoatRadiance+=uFront*pane*.24;
+          // the same window stands small and sharp in lacquer, enamel and glaze
+          clearcoatRadiance+=uGlint*1.6*smoothstep(.02,.45,-dot(e,normalize(normal*mat3(viewMatrix))))*smoothstep(.09+soft,.0,abs(m.y-.46+.12*sin(turn*3.)))*(.5+.5*sin(turn*5.+1.));
           #endif
           }
           #endif`,

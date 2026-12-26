@@ -20,7 +20,7 @@ export function build() {
   const beam = (a, b, r, at, look = CLARET, drops = []) => {
     const A = V(a), B = V(b), dir = B.clone().sub(A), on = t => A.clone().addScaledVector(dir, t).toArray(), n = 7, long = dir.length() / n
     // the beam is made of lengths that meet in a dark seam, each a little out of true
-    for (let i = 0; i < n; i++) s.add('enamel', turned([[0, 0], [r * 0.95, 0], [r, r * 0.05], [r, long - r * 0.05], [r * 0.95, long], [0, long]], 8, {start: PI / 8}), {matrix: aim(on(i / n).map((v, k) => v + (k ? d(-0.008, 0.008) : 0)), dir.toArray()), ...look, ...(i % 3 === 1 ? {a: '#651138'} : {}), along: 'x'})
+    for (let i = 0; i < n; i++) s.add('enamel', turned([[0, 0], [r * 0.95, 0], [r, r * 0.05], [r, long - r * 0.05], [r * 0.95, long], [0, long]], 8, {start: PI / 8}), {matrix: aim(on(i / n).map((v, k) => v + (k ? d(-0.008, 0.008) : 0)), dir.toArray()), ...look, ...(i % 3 === 1 ? {a: '#5a1140'} : {}), along: 'x'})
     for (const t of at) {
       const o = dir.toArray()
       copper(turned([[r * 0.9, -0.085], [r + 0.028, -0.085], [r + 0.036, -0.077], [r + 0.036, 0.077], [r + 0.028, 0.085], [r * 0.9, 0.085]], 8, {start: PI / 8}), {matrix: aim(on(t), o), smooth: 0})
@@ -29,7 +29,7 @@ export function build() {
     }
     for (const [t, l, q] of drops) goo(drip(l, q, {n: 8, wide: 2}), {at: on(t).map((v, k) => (k === 1 ? v - r * 0.9 : v))})
   }
-  beam([-4.5, 5.29, -5.57], [4.25, 3.93, -5.57], 0.25, [0.12, 0.49, 0.765, 0.97], CLARET, [[0.6, 0.3, 0.032], [0.63, 0.16, 0.02], [0.9, 0.34, 0.03]])
+  beam([-4.5, 5.29, -5.57], [4.25, 3.93, -5.57], 0.31, [0.12, 0.49, 0.765, 0.97], CLARET, [[0.6, 0.3, 0.032], [0.63, 0.16, 0.02], [0.9, 0.34, 0.03]])
   beam([-4.7, 4.72, -8.7], [4.25, 4.55, -8.7], 0.19, [0.1, 0.42, 0.7, 0.93], CLARET, [[0.3, 0.3, 0.034], [0.55, 0.2, 0.026]])
   beam([-4.9, 4.5, -11.3], [4.25, 4.5, -11.3], 0.17, [0.14, 0.5, 0.8], {...PLUM}, [[0.38, 0.26, 0.03], [0.74, 0.32, 0.034]])
   beam([-4.9, 4.55, -13.9], [4.25, 4.5, -13.9], 0.16, [0.2, 0.46, 0.76], CLARET, [[0.56, 0.3, 0.036]])
