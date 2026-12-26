@@ -68,7 +68,8 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 - **Leaf lamps** at TREES. In the picture green (.10,.10 to .30), orange (.22,.15 to .34), violet (.30,.17 to .37), dark green (.36,.2 to .36). Brass cap y 3.5 to 3.7, crown y 2.8 to 3.52, radius 0.42: three rows of 9, 8 and 6 broad pointed leaves that overlap like roof tiles, each folded along its middle with a pale vein (LEAVES, `leaf`), a few branches below, trunk TIMBER to y 2.62. The words STAR POST must stay readable from the camera.
 - **Lanterns** at LANTERNS: hexagonal, brass foot and hood, six milky panes, hook. The large one is at (.125,.09). Bulb is `lamp`.
 - **Cable** along CABLE: two steel wires 5 cm apart, carried by brass hangers with small wheels from the ceiling at x −2, 0.14, 5.76.
-- **Parcels** on the cable at x 5.2 (.405,.36), 3.9 (.467,.34), 2.4 (.564,.31): GIFTS with ribbon and bow, 0.3 wide, y 2.7 to 3.0, on a hook and wheel. They swing 2 degrees and travel at most 8 cm to and fro. Free: signs at z 4.6 to 4.85.
+- Crowns use the shared `leaf` with `k: [0.85]`, which darkens a leaf where the next row covers it.
+- **Parcels** on the cable at x 5.2 (.405,.36), 3.9 (.467,.34), 2.4 (.564,.31): GIFTS with ribbon and bow, 0.31 to 0.42 wide, y 2.7 to 3.05, on a hook and wheel. They swing 2 degrees and travel at most 8 cm to and fro. Free: signs at z 4.6 to 4.85.
 - **Glass tubes** (`glass`, very clear, brass collar every 0.9 m) along exactly these lines, because the park's parcels fly inside. Plan points `[x, y, north]`, room x = x + 29.6, y = y − 0.08, z = 10.18 − north:
   - radius 0.2: `[-19.72,4.12,7.62] [-18.4,4.08,7.75] [-16.6,4,8.5] [-14.6,4.02,8.15] [-12.6,4.08,7.1] [-11.2,4.2,7] [-10.2,4.4,7.3] [-10.1,4.6,7.4]`
   - radius 0.17: `[-20.84,4.1,6.78] [-21.55,3.914,6.63] [-22.16,3.81,6.98] [-22.76,4.077,7.19] [-23.38,4.16,7.21]`
