@@ -1,0 +1,9 @@
+{
+  "title": "Receiving Dock · SweepVolt Station",
+  "view": "artDockSweep",
+  "module": "/src/lands/station-north/sweepvolt-room/index.mjs",
+  "origin": [-62.0, 0.105, 83.2],
+  "box": [-3.6, -0.2, -4.5, 5.8, 4.2, 1.2],
+  "packs": false,
+  "camera": {"at": [5.0, 1.595, -3.7], "look": [-0.5, 0.895, 0.1], "fov": 66}
+}
