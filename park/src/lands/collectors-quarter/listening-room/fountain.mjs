@@ -54,19 +54,24 @@ function crystalStem(s, fx, fz) {
   s.add('lamp', turned([
     [0.36, 0.52], [0.3, 0.88], [0.24, 1.38], [0.32, 1.72], [0.22, 2.25], [0.3, 2.75], [0.18, 3.25], [0, 3.52],
   ], 8), {at: [fx, 0, fz], ...CRYSTAL_TEAL})
-  // Patinated bronze rings & gilded lotus petals curving outward at the lower stem
+  // Patinated bronze rings & angular alien starburst crystal-frond collar around the lower stem
   for (const [y, r] of [[0.58, 0.4], [1.18, 0.3], [2.15, 0.27], [3.08, 0.28]]) {
     s.add('brass', ring(r, 0.036, {n: 16, m: 6}).rotateX(PI / 2), {at: [fx, y, fz], smooth: 45, ...BRONZE_PATINA})
   }
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * TAU + 0.25
-    const pts = [
-      [fx + 0.2 * cos(a), 0.72, fz + 0.2 * sin(a)],
-      [fx + 0.45 * cos(a), 1.18, fz + 0.45 * sin(a)],
-      [fx + 0.68 * cos(a), 1.34, fz + 0.68 * sin(a)],
-      [fx + 0.78 * cos(a), 1.16, fz + 0.78 * sin(a)],
+    const strutPts = [
+      [fx + 0.22 * cos(a), 0.66, fz + 0.22 * sin(a)],
+      [fx + 0.56 * cos(a), 1.02, fz + 0.56 * sin(a)],
+      [fx + 0.78 * cos(a), 1.32, fz + 0.78 * sin(a)],
     ]
-    s.add('brass', tube(pts, t => 0.065 * sin(t * PI) + 0.015, {n: 6}), {smooth: 45, ...BRONZE_PATINA})
+    s.add('brass', tube(strutPts, 0.036, {n: 4, straight: true}), {...BRONZE_PATINA})
+    // Sharp faceted bronze starburst crystal-frond tip
+    s.add('brass', gem(0.08, 0.22, 0.08, 4), {
+      at: [fx + 0.80 * cos(a), 1.36, fz + 0.80 * sin(a)],
+      turn: [0.55 * sin(a), -a, -0.55 * cos(a)],
+      ...BRIGHT_GOLD,
+    })
   }
 
   // Two signature gilded diamond crystal frames with glowing amber cores facing the camera!
