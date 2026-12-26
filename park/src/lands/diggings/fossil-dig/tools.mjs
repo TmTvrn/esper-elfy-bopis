@@ -21,7 +21,7 @@ export function build() {
       for (let i = 0; i < N; i++) for (let j = 0; j < 5; j++) { const [A, B, C, D] = [p(i, j), p(i, j + 1), p(i + 1, j + 1), p(i + 1, j)]; sand.push(...A, ...B, ...C); if (j) sand.push(...A, ...C, ...D) }
       s.add('stone', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(sand, 3)), put({turn, smooth: 60, ...SAND}))
       for (let i = 0; i < 12; i++) { const a = i * 2.4, k = 0.18 * Math.sqrt((i + 0.5) / 12), q = 0.007 + 0.011 * r(); s.add('stone', block(q * 2, q * 1.7, q * 1.5, q * 0.6), {matrix: m.clone().multiply(new T.Matrix4().makeRotationY(e > 0 ? 0 : PI)), at: [k * Math.cos(a), k * Math.sin(a), 0.013], turn: [r() * 3, r() * 3, r() * 3], ...SAND}) }
-      s.add('bone', tube([[-0.17, -0.06, 0.004], [-0.08, 0.02, 0.014], [0.03, 0.05, 0.016], [0.15, 0.02, 0.004]], h => 0.03 - 0.008 * Math.sin(h * PI) + 0.014 * Math.exp(-(((h - 0.12) / 0.09) ** 2)), {n: 9, steps: 14}), put({turn, smooth: 50, ...OLD_BONE.plain}))
+      s.add('bone', tube([[-0.17, -0.06, 0.004], [-0.08, 0.02, 0.014], [0.03, 0.05, 0.016], [0.15, 0.02, 0.004]], h => 0.03 - 0.008 * Math.sin(h * PI) + 0.014 * Math.exp(-(((h - 0.12) / 0.09) ** 2)), {n: 8, steps: 10}), put({turn, smooth: 50, ...OLD_BONE.plain}))
       s.add('crystal', shard(0.12, 0.022, 4), {matrix: m.clone().multiply(new T.Matrix4().makeRotationY(e > 0 ? 0 : PI)), at: [0.04, -0.12, 0.012], turn: [0.25, 0, -0.7], ...MARROW, wear: 0})
       s.add('glass', turned([[0.2, 0.004], [0.16, 0.03], [0.1, 0.045], [0.04, 0.052], [0, 0.053]], 32).rotateX(PI / 2), put({turn, smooth: 70, a: '#f0fbff', b: '#90c0d0', k: [0.1, 1], wear: 0.1}))
     }

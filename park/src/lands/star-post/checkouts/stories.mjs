@@ -157,6 +157,19 @@ export function build() {
     z('brass', turned([[0.13, 0], [0.132, 0.016], [0.12, 0.028], [0.07, 0.04], [0.045, 0.062], [0.045, 0.09]], 16), GOLD)
     z('brass', turned([[0.1, -0.05], [0.128, -0.04], [0.134, 0.0], [0.134, 0.03], [0.142, 0.036], [0.142, 0.05], [0.13, 0.058], [0.118, 0.05]], 22), GOLD, undefined, move(0, 0.2, 0).multiply(flat))
     z('brass', turned([[0, -0.052], [0.1, -0.05]], 22), GOLD, undefined, move(0, 0.2, 0).multiply(flat))
+    // its back, which the clerk sees: a stepped rim, a walnut plate held by four screws, a star, and the key that sets the hand to nothing
+    {
+      const b = on => move(0, 0.2, -0.05).multiply(turn(0, PI, 0)).multiply(on)
+      z('brass', turned([[0.128, -0.012], [0.13, 0.004], [0.122, 0.014], [0.108, 0.014], [0.104, 0.004]], 22), GOLD, undefined, b(flat))
+      z('wood', turned([[0.105, 0.0], [0.1, 0.008], [0, 0.009]], 22), WALNUT, undefined, b(flat))
+      z('brass', ridge(Array.from({length: 24}, (_, k) => [0.072 * Math.cos((k / 24) * TAU), 0.072 * Math.sin((k / 24) * TAU)]), 0.007, 0.005, true), GOLD, undefined, b(move(0, 0, 0.008)))
+      for (let k = 0; k < 4; k++) z('brass', stud(0.0095, 7).rotateX(PI / 2), GOLD, undefined, b(move(0.087 * Math.cos(PI / 4 + (k * PI) / 2), 0.087 * Math.sin(PI / 4 + (k * PI) / 2), 0.008)))
+      z('enamel', star(0.06, {n: 8, high: 0.009, waist: 0.36, rays: [1, 0.6]}), GILD, undefined, b(move(0, 0, 0.0085)))
+      z('brass', turned([[0.017, 0.008], [0.017, 0.02], [0.009, 0.024], [0.009, 0.036], [0, 0.038]], 10), GOLD, undefined, b(flat))
+      z('brass', block(0.05, 0.02, 0.009, 0.004), GOLD, undefined, b(move(0, 0, 0.04).multiply(turn(0, 0, 0.5))))
+      // the two arms that carry the pan
+      for (const e of [-1, 1]) z('brass', tube([[e * 0.128, 0.24, 0], [e * 0.15, 0.31, 0], [e * 0.11, 0.37, 0], [e * 0.03, 0.375, 0]], t => 0.011 - 0.004 * t, {n: 6, steps: 10}), GOLD)
+    }
     paper(z, bare(turned([[0.122, 0.046], [0, 0.047]], 22)), '#fbf0dc', move(0, 0.2, 0).multiply(flat), 40)
     paper(z, strokes(Array.from({length: 12}, (_, k) => {
       const a = (k / 12) * TAU,
@@ -261,11 +274,9 @@ export function build() {
     for (let k = 0; k < 11; k++) put('cloth', tube([[(k - 5) * 0.0168, 0.098, 0.034], [(k - 5) * 0.0172, 0.135, 0.044], [(k - 5) * 0.0172, 0.175, 0.034]], 0.0115, {n: 6, steps: 3}), KNIT, undefined, g)
     put('cloth', slab([[-0.09, 0.1], [0.09, 0.1], [0.09, 0.172], [-0.09, 0.172]], 0.05, 0.015), KNIT, undefined, g)
     const wool = list => paper(put, strokes(list), '#fff0dc', g.clone().multiply(move(0, 0, 0.0632)))
-    wool(Array.from({length: 8}, (_, k) => {
-      const a = (k / 8) * TAU + 0.2,
-        r = k % 2 ? 0.042 : 0.058
-      return [0.014 * Math.sin(a), -0.02 + 0.014 * Math.cos(a), r * Math.sin(a), -0.02 + r * Math.cos(a), 0.0115]
-    }))
+    // the star of the post: eight solid points, long and short in turn
+    paper(put, star(0.066, {n: 8, high: 0.007, waist: 0.4, rays: [1, 0.62]}), '#fff0dc', g.clone().multiply(move(0, -0.02, 0.0625)))
+    put('enamel', star(0.024, {n: 4, high: 0.007, waist: 0.45}), GILD, undefined, g.clone().multiply(move(0, -0.02, 0.0675)))
     wool(Array.from({length: 7}, (_, k) => [-0.055 + k * 0.018, -0.108, -0.046 + k * 0.018, -0.108, 0.006]))
   }
 

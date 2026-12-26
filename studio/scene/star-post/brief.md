@@ -16,9 +16,9 @@ Nothing may come from Earth: no animal, no sea, no fossil, no building, no known
 
 | in the picture | here |
 | --- | --- |
-| clerks with the gills of an axolotl (3 and 5) | **Quillows**: round heads with three pleated **paper fans** on each side, folded like letters, with a crease down the middle of each and gold tips. No fringe, no gill stalks, no tail |
+| clerks with the gills of an axolotl (3 and 5) | **Quillows**: round heads with a pleated **paper rosette** on each side: cream heart, colored band, broad gold zigzag rim, gold seal, two ends of ribbon. Three fans on each side still read as gills, so nothing may stand out from the head like a stalk |
 | clerk 4 with ram's horns and a braid | **Curlo**: two hollow brass-colored **spiral tubes** that glow a little inside, and a rope of five soft beads over one shoulder |
-| clerk 6 with cat ears | **Tealo**: two flat folded corners like the corners of an envelope, and one curled feeler |
+| clerk 6 with cat ears | **Tealo**: a small closed **letter** with a red seal on each side of the head, and one curled feeler. Anything pointed there reads as an ear |
 | castle and lamps outside the windows | an evening in the park: round **lantern pods on stalks**, broad bell roofs, two moons, violet hills. No towers with battlements, no spires |
 | teal globe that looks like the Earth | **Post Moon**: teal glass in panels with brass ribs, no continents |
 | round window with a figure, plush animals on the shelves | shelves and capsule wall are products of the park and stay old |
@@ -115,7 +115,7 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 - Middle (desk x, 2.49, 4.724), both sides alike. Sign 3 at (.90,.30), 4 at (.61,.38), 5 at (.455,.40), 6 at (.365,.42). Plate INK 0.66 × 0.56, upper edge a little wider than the lower, heavy GOLD frame 8 cm with round corner bosses and screws. Mast to the counter 4 cm, slim, with a collar.
 - **Number** 0.44 high: raised amber channel (enamel or brass, warm) with a row of separate round **bulbs** (`lamp`, radius 1.8 cm) at the places `word().bulbs` gives. The number must be readable, so the channel does not glow itself.
 - Letter fins: three on each side, 0.47, 0.39 and 0.31 long, stacked, swept upward, thick, with a blunt tip. **Emerald** 0.24 high in a six-sided brass setting, middle y 2.98, top 3.12.
-- **EXIT**: middle (8.7, 2.82, 7.48), picture (.41,.42), so that it stands free between signs 5 and 6, 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. A small one of the same kind over the doors at (12.6, 2.98, 9.3), 1.0 × 0.3, y never below 2.72.
+- **EXIT**: middle (8.7, 2.82, 7.48), picture (.41,.42), so that it stands free between signs 5 and 6, 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. None over the doors: the park's own band says it there, and the sunburst stays free.
 
 ---
 
@@ -139,7 +139,7 @@ All three pieces stand. The whole room has about 292,000 triangles and 156 meshe
 ## clerks (28,000 triangles, 22 meshes)
 Five, half figures from the counter up, at (desk x, 1.13, 4.43), looking toward −z. Big round heads 0.42 wide, middle y 1.72, hats to y 2.1. Heads in the picture: 3 (.90,.46), 4 (.61,.47), 5 (.45,.48), 6 (.39,.49).
 - Uniform NAVY with gold piping, wide lapels, gold buttons, shoulder pieces, cap with a dark peak, gold cord and star. Eyes: large, glossy, dark with two lights (`eye`). Cheeks of a warmer tone. Soft continuous shapes (hull with `smooth: 70`), no visible balls stuck together.
-- Desk 2 **Tealo**, mint, holds a stamp pad. Desk 3 **Quillow**, lemon with violet fans, happy open mouth with two small teeth, turned a little toward −x, holds a violet present 0.25 wide with a gold bow at (.95,.53). Desk 4 **Curlo**, lilac, spiral tubes, bead rope, writes with a pen. Desk 5 **Quillow**, coral with pink fans, laughs with closed eyes, one arm up with a red stamp at (.47,.44). Desk 6 the postmaster **Tealo**, mint, at (6.73, 1.155, 5.18), turned toward −x to the customer, a present at (6.555, 1.2, 4.87).
+- Desk 2 **Tealo**, mint, holds a stamp pad. Desk 3 **Quillow**, lemon with violet rosettes, happy open mouth with two small teeth, turned a little toward −x, holds a violet present 0.25 wide with a gold bow at (.95,.53). Desk 4 **Curlo**, lilac, spiral tubes, bead rope, writes with a pen. Desk 5 **Quillow**, coral with sea-green rosettes (no pink on coral), laughs with closed eyes, one arm up with a red stamp at (.47,.44). Desk 6 the postmaster **Tealo**, mint, at (6.73, 1.155, 5.18), turned toward −x to the customer, a present at (6.555, 1.2, 4.87).
 - They move: breathe, blink every few seconds, tilt the head, the stamp on desk 5 goes down and up. Each sits inside x ± 0.62, z 3.75 to 5.0 and above y 1.12. The sign masts at z 4.724 pass behind them.
 
 ## stories (22,000 triangles, 20 meshes)
@@ -163,3 +163,9 @@ Five, half figures from the counter up, at (desk x, 1.13, 4.43), looking toward 
 - Two **post clocks** (`clocks.mjs`, part of `walls`) replace the park's plain ones in the same spots. Two large lanterns hang where the park had its bells.
 - Sign 1 stands 0.18 m farther into the hall and has fins on one side only, because the wall is right beside it.
 - Now 317,000 triangles and 169 meshes, still over the plan. They are spread over many small parts, so there is no single piece to blame.
+
+## Repaired after the check in the park, round 4
+
+- Clerks without gills and ears (see the table above). The scale on desk 4 has a finished back, the mitten a solid eight-pointed star, the sun has rays on every side.
+- Signs 4 and 5 share the darker brass, because both hang close to the sun. Brass on desks and signs is rougher, so lamps no longer burn out on corners.
+- Left on purpose: windows show evening at every hour, as in the picture. The safety cabinet, the bins and the wall of Pipe Row across the aisle belong to the park and its neighbor.

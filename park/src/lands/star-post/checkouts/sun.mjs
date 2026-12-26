@@ -100,7 +100,15 @@ export function build() {
     ray(e * 1.84, 0.02, 0.93, 0.105, 2)
     ray(e * 2.4, 0.3, 0.72, 0.075, 3)
   }
-  for (let i = 0; i < 6; i++) ray(0.52 + (i * TAU) / 6, 0.95, i % 5 ? 0.78 : 0.62, 0.11, i) // for those who stand behind it
+  // and for those who stand behind it: six round the far side and one straight away. The ball hides them from the entrance
+  for (let i = 0; i < 6; i++) ray(0.52 + (i * TAU) / 6, 1, i % 5 ? 0.88 : 0.76, 0.135, i)
+  ray(0, 1.5, 0.92, 0.14, 2)
+  // a few lean toward the entrance, or the ball is bare from the kiosk
+  for (const e of [-1, 1]) {
+    ray(e * 0.68, -0.55, 0.76, 0.085, 1)
+    ray(e * 1.6, -0.6, 0.78, 0.095, 2)
+    ray(e * 2.35, -0.35, 0.74, 0.085)
+  }
   const spikes = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)).setAttribute('tone', new T.Float32BufferAttribute(tone, 1)).setAttribute('foot', new T.Float32BufferAttribute(foot, 1))
   {
     // the ball and its rays in one mesh, every pane flat
@@ -115,7 +123,7 @@ export function build() {
     m.side = T.DoubleSide
     own(g, m, s.group, SUN)
   }
-  const SEAM = {...GOLD, a: '#b0762c', b: '#5a2e0a', wear: 0.2}
+  const SEAM = {...GOLD, a: '#b0762c', b: '#5a2e0a', wear: 0.2, rough: 0.36}
   s.add('brass', wires(seams, 0.012), {at: SUN, ...SEAM, ...SM})
   s.add('brass', turned([[0, -0.535], [0.018, -0.53], [0.03, -0.51], [0.02, -0.495], [0.035, -0.485], [0.062, -0.475], [0.062, -0.46], [0, -0.455]], 10), {at: SUN, ...GOLD, ...SM})
   s.add('brass', turned([[0.16, 0.42], [0.15, 0.45], [0.09, 0.47], [0.06, 0.5], [0.06, 0.62]], 12), {at: SUN, ...GOLD, ...SM})
