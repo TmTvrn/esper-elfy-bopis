@@ -159,7 +159,7 @@ export function build() {
   const s = new Set3('east')
   for (const z of COLUMNS) column(s, z)
   // hangings in dark folds behind everything
-  s.add('velvet', folds(0, 4.5, 0.1, 4.62, {seed: 21, rows: 7, wide: [0.14, 0.24], deep: 0.06}), {at: [6.985, 0, -7.55], turn: [0, -PI / 2, 0], smooth: 60, along: 'y', ...PLUM})
+  s.add('velvet', folds(0, 4.5, 0.1, 4.62, {seed: 21, rows: 7, wide: [0.14, 0.24], deep: 0.06}), {at: [6.985, 0, -7.55], turn: [0, -PI / 2, 0], smooth: 170, along: 'y', ...PLUM})
   s.add('brass', tube([[6.9, 4.4, -3.2], [6.9, 4.4, -7.4]], 0.018, {n: 7, straight: true}), BRASS)
   bow(s, COLUMNS[0], COLUMNS[1], 3.78, 0.5)
   bow(s, COLUMNS[1], COLUMNS[2], 2.86, 0.72)
