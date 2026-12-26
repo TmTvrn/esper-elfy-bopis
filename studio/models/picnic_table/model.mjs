@@ -24,14 +24,14 @@ const RIB_WOOD = '#6e4526'
 export default b => {
   // 1. Weighted central steel base on y = 0 & central pole up to finial (y = 2.87 m)
   b.cyl(0.24, 0.08, 0, 0.04, 0, {r2: 0.18, n: 8, c: STEEL_DARK})
-  b.cyl(0.065, 0.70, 0, 0.37, 0, {n: 6, c: STEEL_MID})
+  b.cyl(0.065, 0.74, 0, 0.39, 0, {n: 6, c: STEEL_MID})
   b.cyl(0.032, 2.02, 0, 1.73, 0, {n: 6, c: [POLE_DARK, POLE_LIGHT]})
   b.cyl(0.056, 0.10, 0, 2.22, 0, {n: 6, c: STEEL_DARK})
   b.cyl(0.052, 0.06, 0, 2.71, 0, {n: 6, c: STEEL_DARK})
   b.cyl(0.042, 0.14, 0, 2.80, 0, {r2: 0.004, n: 6, c: POLE_LIGHT})
 
-  // 2. Outdoor round tabletop at exact y = 0.74 m: thick cedar planks with crisp visible gaps!
-  b.cyl(0.56, 0.045, 0, 0.695, 0, {n: 8, c: STEEL_DARK})
+  // 2. Outdoor round tabletop at exact y = 0.795 m: thick cedar planks with crisp visible gaps!
+  b.cyl(0.56, 0.045, 0, 0.739, 0, {n: 8, c: STEEL_DARK})
   const plankSpecs = [
     {z: -0.45, len: 0.80, c: WOOD_MID},
     {z: -0.27, len: 1.08, c: WOOD_LIGHT},
@@ -41,13 +41,13 @@ export default b => {
     {z:  0.45, len: 0.80, c: WOOD_DARK},
   ]
   for (const p of plankSpecs) {
-    b.box(p.len, 0.046, 0.155, 0, 0.728, p.z, {c: p.c})
+    b.box(p.len, 0.046, 0.155, 0, 0.772, p.z, {c: p.c})
   }
   for (const s of [-1, 1]) {
-    b.box(0.055, 0.036, 0.96, s * 0.28, 0.695, 0, {c: WOOD_DARK})
+    b.box(0.055, 0.036, 0.96, s * 0.28, 0.739, 0, {c: WOOD_DARK})
   }
 
-  // 3. Three thick seats on graceful bent tubular legs (exact seat height y = 0.46 m)
+  // 3. Three thick seats on graceful bent tubular legs (exact seat height y = 0.490 m)
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2 + 0.15
     const sx = Math.sin(a), sz = Math.cos(a)
@@ -59,20 +59,20 @@ export default b => {
       [sx * 0.08, 0.26, sz * 0.08],
       [sx * 0.44, 0.22, sz * 0.44],
       [sx * 0.80, 0.04, sz * 0.80],
-      [sx * 0.92, 0.18, sz * 0.92],
-      [sx * 0.90, 0.41, sz * 0.90],
+      [sx * 0.92, 0.20, sz * 0.92],
+      [sx * 0.90, 0.432, sz * 0.90],
     ], [0.034, 0.030, 0.030, 0.028, 0.034], {n: 4, c: [STEEL_DARK, STEEL_MID]})
 
     b.cyl(0.095, 0.045, sx * 0.80, 0.022, sz * 0.80, {r2: 0.075, n: 6, c: STEEL_DARK})
 
-    // Thick beveled round bench seat (y = 0.40..0.468 m)
+    // Thick beveled round bench seat (y = 0.422..0.490 m)
     b.lathe([
-      [0.00, 0.400],
-      [0.20, 0.400],
-      [0.24, 0.428],
-      [0.24, 0.456],
-      [0.21, 0.468],
-      [0.00, 0.468],
+      [0.00, 0.422],
+      [0.20, 0.422],
+      [0.24, 0.450],
+      [0.24, 0.478],
+      [0.21, 0.490],
+      [0.00, 0.490],
     ], sx * 0.90, 0, sz * 0.90, {n: 8, c: [sideCol, topCol]})
   }
 

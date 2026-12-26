@@ -35,22 +35,22 @@ export default b => {
     [0.13, 0.46], // carved bead molding
     [0.10, 0.56],
     [0.17, 0.66],
-    [0.28, 0.71], // flared capital supporting tabletop
-    [0.00, 0.71],
+    [0.28, 0.73], // flared capital supporting tabletop
+    [0.00, 0.73],
   ], 0, 0, 0, {n: 12, c: [IRON_DARK, IRON_MID]})
 
   // Brass decorative ring around the carved pedestal waist
   b.cyl(0.142, 0.032, 0, 0.46, 0, {n: 12, c: BRASS})
   b.cyl(0.245, 0.045, 0, 0.14, 0, {n: 12, c: IRON_DARK})
 
-  // 2. Round wooden tabletop with beveled edge and underside apron (exact table height y = 0.75 m)
+  // 2. Round wooden tabletop with beveled edge and underside apron (exact table height y = 0.775 m)
   b.lathe([
-    [0.00, 0.69],
-    [0.54, 0.69],
-    [0.60, 0.71],
-    [0.62, 0.735],
-    [0.60, 0.755],
-    [0.00, 0.755],
+    [0.00, 0.71],
+    [0.54, 0.71],
+    [0.60, 0.73],
+    [0.62, 0.755],
+    [0.60, 0.775],
+    [0.00, 0.775],
   ], 0, 0, 0, {n: 14, c: [WOOD_UNDER, WOOD_TOP]})
 
   // 3. Four stools on pure cantilevered cast-iron arms growing out from the central carved foot (exact seat height y = 0.48 m)
@@ -85,30 +85,30 @@ export default b => {
     ], sx * 0.81, 0, sz * 0.81, {n: 10, c: [sideCol, topCol]})
   }
 
-  // 4. Cups and plates on the tabletop (y = 0.755..0.87 m)
+  // 4. Cups and plates on the tabletop (y = 0.775..0.89 m)
   b.lathe([
-    [0.00, 0.755],
-    [0.14, 0.755],
-    [0.20, 0.780],
-    [0.18, 0.786],
-    [0.12, 0.768],
-    [0.00, 0.768],
+    [0.00, 0.775],
+    [0.14, 0.775],
+    [0.20, 0.800],
+    [0.18, 0.806],
+    [0.12, 0.788],
+    [0.00, 0.788],
   ], 0.02, 0, -0.02, {n: 9, c: [PLATE_GRAY, PLATE_LIGHT]})
 
-  // Three colorful snacks/fruit on the plate (low-poly faceted spheres, reaches y ~ 0.865 m)
-  b.ball(0.048, -0.04, 0.812, -0.04, {detail: 0, c: FRUIT_CORAL})
-  b.ball(0.046,  0.07, 0.810, -0.05, {detail: 0, c: FRUIT_GREEN})
-  b.ball(0.046,  0.02, 0.812,  0.05, {detail: 0, c: FRUIT_GOLD})
+  // Three colorful snacks/fruit on the plate (low-poly faceted spheres, reaches y ~ 0.885 m)
+  b.ball(0.048, -0.04, 0.832, -0.04, {detail: 0, c: FRUIT_CORAL})
+  b.ball(0.046,  0.07, 0.830, -0.05, {detail: 0, c: FRUIT_GREEN})
+  b.ball(0.046,  0.02, 0.832,  0.05, {detail: 0, c: FRUIT_GOLD})
 
   // Coral-pink mug with handle
-  b.at(-0.24, 0.755, -0.18, 0.6, () => {
+  b.at(-0.24, 0.775, -0.18, 0.6, () => {
     b.cyl(0.042, 0.095, 0, 0.048, 0, {n: 7, c: MUG_PINK})
     b.cyl(0.034, 0.015, 0, 0.092, 0, {n: 7, c: '#4a2b1d'})
     b.box(0.014, 0.055, 0.032, 0.048, 0.050, 0, {c: MUG_PINK})
   })
 
   // Sunny-yellow mug with handle
-  b.at(0.26, 0.755, -0.14, -0.8, () => {
+  b.at(0.26, 0.775, -0.14, -0.8, () => {
     b.cyl(0.042, 0.095, 0, 0.048, 0, {n: 7, c: MUG_YELLOW})
     b.cyl(0.034, 0.015, 0, 0.092, 0, {n: 7, c: '#4a2b1d'})
     b.box(0.014, 0.055, 0.032, 0.048, 0.050, 0, {c: MUG_YELLOW})

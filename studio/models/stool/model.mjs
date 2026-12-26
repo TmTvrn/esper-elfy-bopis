@@ -13,17 +13,17 @@ export default b => {
     [0.18, 0.055],
     [0.095, 0.14],
     [0.052, 0.27], // pinched waist
-    [0.155, 0.455], // flared cup under cushion
-    [0.00, 0.455],
+    [0.155, 0.442], // flared cup under cushion
+    [0.00, 0.442],
   ], 0, 0, 0, {n: 8, c: [STEM_DARK, STEM_LIGHT]})
 
-  // 2. Plump upholstered berry-crimson cushioned top (exact seat height y = 0.57 m)
+  // 2. Plump upholstered berry-crimson cushioned top (exact seat height y = 0.557 m)
   b.lathe([
-    [0.155, 0.455],
-    [0.22, 0.495],
-    [0.215, 0.548],
-    [0.16, 0.57],
-    [0.00, 0.57],
+    [0.155, 0.442],
+    [0.22, 0.482],
+    [0.215, 0.535],
+    [0.16, 0.557],
+    [0.00, 0.557],
   ], 0, 0, 0, {n: 8, c: [CUSHION_SIDE, CUSHION_TOP]})
 
   // 3. Sturdy brass foot ring (y = 0.20 m) on 4-way crossed iron spokes
