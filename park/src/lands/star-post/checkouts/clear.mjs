@@ -26,6 +26,8 @@ export const CLEARS = {
     old([6.37, -0.1, 4.1, 7.3, 1.16, 7.3], POST),
     old([6.2, -0.1, 5.05, 6.5, 1.16, 7.3], POST),
     old([6.2, -0.1, 4.1, 6.5, 0.4, 5.1], POST),
+    old([6.34, 0.4, 4.85, 6.5, 1.05, 5.1], POST), // a price board of the old desk beside her
+    old([6.385, 0.4, 4.1, 6.5, 1.16, 5.1], /fit0>box|starpost0>box|surround/),
   ],
   signs: [...[-5.25, -2.85, -0.45, 1.95, 4.35, 6.75].map(x => old([x - 0.85, 2.1, 4.45, x + 0.85, 3.12, 5], POST)), old([6.3, 2.5, 7.3, 9.3, 4.35, 7.7], /starpost0/), old([12.4, 2.6, 7.5, 12.8, 3.4, 10.6], /starpost0/), old([11.2, 3.1, 9, 14, 4, 9.35], /starpost0/)],
   clerks: [

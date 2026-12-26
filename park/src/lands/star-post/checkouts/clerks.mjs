@@ -189,7 +189,7 @@ export function build() {
         arm = on(places[i], c.waves && a ? armBone : root),
         hand = on(places[i], busy),
         way = new T.Vector3(...wrist).sub(new T.Vector3(...elbow)).normalize().toArray()
-      arm('cloth', tube([[e * 0.135, SHOULDER + 0.02, 0], [e * 0.178, SHOULDER - 0.012, 0.004], elbow, wrist], t => 0.05 + 0.012 * Math.sin(PI * Math.min(1, t * 1.3)) - 0.008 * t, {n: 10, steps: 9}), WOOL, NAVY)
+      arm('cloth', tube([[e * 0.135, SHOULDER + 0.02, 0], [e * 0.178, SHOULDER - 0.012, 0.004], elbow, wrist], t => 0.05 + 0.012 * Math.sin(PI * Math.min(1, t * 1.3)) - 0.008 * t, {n: 9, steps: 7}), WOOL, NAVY)
       const cuff = frame(wrist, way, [0.01, 1, 0.3])
       hand('cloth', turned([[0.04, -0.056], [0.054, -0.052], [0.056, 0.0], [0.05, 0.006], [0.03, 0.002]], 12), WOOL, '#1b1c38', cuff)
       for (const y of [-0.05, -0.006]) hand('enamel', ring(0.0545, 0.0042, {n: 12, m: 3}).rotateX(PI / 2), GOLD, undefined, cuff.clone().multiply(move(0, y, 0)))
