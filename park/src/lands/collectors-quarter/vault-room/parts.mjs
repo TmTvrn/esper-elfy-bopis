@@ -186,5 +186,5 @@ export function tassel(s, [x, y, z], high = 0.26, look, into) {
   s.add('cloth', turned([[0, -high], [r * 1.15, -high], [r * 1.02, -high * 0.6], [r * 0.7, -r * 1.9], [0, -r * 1.9]], n).translate(0, 0, 0), {at: [x, y, z], into, ...look})
 }
 /** Rivets or studs: small cut heads at every point, looking along `turn`. */
-export const stud = (r = 0.012, high = 0.007) => turned([[r, 0], [r * 0.86, high * 0.6], [r * 0.45, high], [0, high]], 7)
+export const stud = (r = 0.012, high = 0.007) => turned([[r, 0], [r * 0.72, high * 0.75], [0, high]], 7)
 export {block}

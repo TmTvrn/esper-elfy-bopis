@@ -292,6 +292,7 @@ export class Set3 {
     return thing
   }
   finish() {
+    const done = new Map() // the same material with another crease angle goes into the same mesh
     for (const {material, look, smooth, into, list} of this.heap.values()) {
       let g = measure(mergeGeometries(list), Math.max(24, smooth))
       if (smooth) {
@@ -311,7 +312,12 @@ export class Set3 {
         g.setAttribute('rim3', rim3)
         g.setAttribute('nook3', nook3)
       } else g.computeVertexNormals()
-      const m = new T.Mesh(g, mat(material, into ? {stuck: true, ...look} : look))
+      const key = [into ?? '', material, JSON.stringify(look)].join('|')
+      if (!done.has(key)) done.set(key, {material, look, into, list: []})
+      done.get(key).list.push(g)
+    }
+    for (const {material, look, into, list} of done.values()) {
+      const m = new T.Mesh(list.length > 1 ? mergeGeometries(list) : list[0], mat(material, into ? {stuck: true, ...look} : look))
       m.name = `${this.group.name} ${material}`
       m.userData.moving = !!into
       ;(into ? this.group.getObjectByName(into) : this.group).add(m)

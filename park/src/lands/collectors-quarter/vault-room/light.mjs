@@ -1,12 +1,12 @@
 // Where the light of the vault comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
 export const LIGHT = {
   park: 0.22, // little of the park's soft light, so that the vault lives from its own lamps
-  behind: '#1c1020', // what stands in the mirror beyond the open sides
+  behind: '#2a1646', // what stands in the mirror beyond the open sides
   mirror: {metal: 0.8, rest: 0.16}, // brass mirrors the room, dark lacquer and stone hardly
   // what the crown and the seven hoods throw on the stars
   dome: {at: [1.5, 4.25, -5.1], radius: 0.9, color: '#ffd79a', power: 8},
-  beams: [{from: [1.5, 4.24, -6.56], to: [1.5, 2.4, -6.7], wide: [0.14, 0.85], deep: 0.5, color: '#ffc27a', power: 0.22}],
-  fill: {above: '#2c6252', below: '#5c3468', power: 1.8},
+  beams: [{from: [1.5, 4.24, -6.56], to: [1.5, 2.4, -6.7], wide: [0.14, 0.85], deep: 0.5, color: '#ffc27a', power: 0.12}],
+  fill: {above: '#2c6068', below: '#6a3ca0', power: 1.8},
   glint: {color: '#ffdcb0', power: 2.4}, // long bright windows in the brass
   halo: {power: 0.14}, // so many bulbs: each keeps its glow to itself
   front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.6},
