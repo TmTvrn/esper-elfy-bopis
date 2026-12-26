@@ -80,7 +80,7 @@ export function mat(name, o = {}) {
       `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
       uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uRough,uMetal,uWear,uCoat,uScale,uTime,uCaustic,uShadeStep;uniform int uAlong;
       uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uFront,uFrontAt,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
-      const float SHIMMER=${{crystal: '.2', resin: '1.8', skin: '.4', eye: '0.'}[name] ?? '1.'};float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
+      const float SHIMMER=${{crystal: '.2', resin: '1.8', skin: '.4', eye: '0.', goo: '0.', silk: '0.'}[name] ?? '1.'};float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
       vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
       vec3 grainwise(vec3 v){return uAlong==3?vec3(vUvS.y,vUvS.x,0.)*uScale:turned(v);}
       ${NOISE}${r.head ?? ''}
@@ -107,7 +107,7 @@ export function mat(name, o = {}) {
           '#include <normal_fragment_maps>',
           `{vec3 a=dFdx(p),b=dFdy(p),qa=dFdx(q),qb=dFdy(q);float h=high_(p,q),hx=high_(p+a,q+qa)-h,hy=high_(p+b,q+qb)-h;
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float det=dot(sx,r1);
-          vec3 g=sign(det)*(hx*r1+hy*r2);normal=normalize(abs(det)*normal-g*(1.-smoothstep(.004,.02,pixel)));}`,
+          vec3 g=sign(det)*(hx*r1+hy*r2);if(pixel<.02&&abs(det)>0.)normal=normalize(abs(det)*normal-g*(1.-smoothstep(.004,.02,pixel)));}`,
         )
         .replace('#include <clearcoat_normal_fragment_maps>', '#ifdef USE_CLEARCOAT\nclearcoatNormal=normalize(mix(clearcoatNormal,normal,.45));\n#endif')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gG;')

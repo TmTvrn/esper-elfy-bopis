@@ -195,6 +195,27 @@ export const RECIPES = {
     paint: `float light=net(p.xz*2.2+.2*n3(vec3(p.xz*3.,uTime*.3)),uTime*.35);col=mix(uB,uA,.35+.65*big);col+=uC*light*.35;
       float face=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);diffuseColor.a=clamp(uK.x+face*.4+light*.25,0.,1.);`,
   },
+  // Living goo: thick, wet and lit from within, pale where it is thin, with bubbles that hang at different depths. Use smooth: 60 or more.
+  // uA the goo, uB its deep, uC thin edges and the skin of the bubbles. uK.x how strongly it glows, uK.y how many bubbles (0 to 1), uK.z how fast they rise.
+  goo: {
+    a: '#8fe51c', b: '#1d5a0a', c: '#ecff8a', k: [1, 0.7, 0, 0], rough: 0.07, wear: 0, coat: 1,
+    high: 'return (n3(q*vec3(5.,3.,5.))-.5)*.006;',
+    paint: `vec3 e=normalize(vP-cameraPosition),r=refract(e,n,.72);float face=pow(max(0.,1.-abs(dot(e,n))),1.8),body=0.,skin=0.,k=1.;
+      for(int i=1;i<4;i++){vec3 s=p+r*float(i)*.055;s.y-=uTime*.05*uK.z;body+=k*smoothstep(.3,.75,fbm(s*vec3(3.4,1.3,3.4)));
+        vec3 c=s*(7.+3.*float(i)),j=floor(c);float h=h31(j+float(i)*17.),R=.14+.26*h31(j+5.),d=length(fract(c)-.5-(vec3(h31(j+1.),h31(j+2.),h31(j+3.))-.5)*.3);
+        skin+=k*step(1.-.45*uK.y,h)*(smoothstep(R*.72,R*.94,d)*smoothstep(R*1.04,R*.96,d)+.7*smoothstep(R*.3,R*.1,length(fract(c)-.5-(vec3(h31(j+1.),h31(j+2.),h31(j+3.))-.5)*.3-vec3(-.3,.4,0.)*R)));k*=.66;}
+      body*=.5;col=mix(uB,uA,clamp(body*.75+face*.5,0.,1.))*(.55+.45*open);col=mix(col,uC,clamp(face*.4+skin*.35,0.,.8));
+      glow=(mix(uB,uA,clamp(.25+body*.8,0.,1.))*(.16+.6*body*body)+uC*(face*.22+skin*.3))*uK.x*(.35+.65*open);rough=uRough+.03*mid;`,
+  },
+  // Nightsilk: black goo like liquid night with a film of oil on it, whose colors wander over the folds. Use smooth: 60 or more.
+  // uA the black, uB and uC two colors that the film leans to. uK.x how much film (0 to 1), uK.y how tight its bands lie, uK.z how fast they wander.
+  silk: {
+    a: '#07050f', b: '#6a24d8', c: '#ff9a2e', k: [0.8, 1, 0, 0], rough: 0.05, wear: 0, coat: 1,
+    high: 'return (n3(q*vec3(2.,2.,2.))-.5)*.004;',
+    paint: `vec3 e=normalize(vP-cameraPosition);float face=max(0.,1.-abs(dot(e,n))),ph=(face*1.5+fbm(p*vec3(.9,.5,.9)+uTime*.05*uK.z)*2.2+n.y*.45)*uK.y;
+      vec3 film=.5+.5*cos(6.2832*(ph+vec3(0.,.36,.68)));film=mix(film,mix(uB,uC,smoothstep(.35,.75,fract(ph*.5))),.55);
+      float band=smoothstep(.36,.72,n3(vec3(ph*2.6,3.,p.z*.4)))*(.45+.55*face);col=mix(uA,film,clamp(band*uK.x,0.,1.));metal=.9*clamp(band*1.3*uK.x,0.,1.);rough=uRough+.05*mid*band;glow=film*band*band*.32*uK.x*open;`,
+  },
   // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
   lamp: {
     a: '#ff9a2e', b: '#c96a1c', c: '#ffe3a0', k: [1.5, 0, 0, 0], rough: 0.3, wear: 0, coat: 0.4,
