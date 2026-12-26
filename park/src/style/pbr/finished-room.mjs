@@ -52,10 +52,13 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
     // only the room itself stands in its reflections, not the whole park
     const others = world.children.filter(c => c !== group && !c.isLight && c.visible && !around.some(m => m === c || m.parent === c))
     for (const c of others) c.visible = false
-    const lens = park.uPkLens.value
+    const lens = park.uPkLens.value,
+      sky = world.background
+    if (light.behind) world.background = new T.Color(light.behind) // what a deep room mirrors through its open sides, instead of the bright sky
     park.uPkLens.value = 0 // the picture must hold finished colors, not what the lens gets
     reflect(mirrorRoom(renderer, world, new T.Vector3(...eye).add(new T.Vector3(...origin))))
     park.uPkLens.value = lens
+    world.background = sky
     for (const c of others) c.visible = true
     const old = group.getObjectByName('halos')
     if (old) (old.removeFromParent(), old.geometry.dispose(), old.material.dispose())

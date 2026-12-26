@@ -24,6 +24,7 @@ const empty = () => {
     uFront: {value: new T.Color(0, 0, 0)}, // broad soft light from where the guest comes in
     uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
     uLowFill: {value: new T.Color(0, 0, 0)},
+    uPark: {value: 1}, // how much of the park's own soft lamp light reaches the finished surfaces
     uShade: {value: blank},
     uShadeLo: {value: new T.Vector3(-1e4, -1e4, -1e4)},
     uShadeSize: {value: new T.Vector3(2e4, 2e4, 2e4)},
@@ -40,8 +41,9 @@ export function openRoom(r = empty()) {
   return r
 }
 
-/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}. Places are in the frame of `group`. */
-export function lightRoom(group, {lamps = [], dome, fill, front}) {
+/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}, park: below 1 the room is darker between its own lamps. Places are in the frame of `group`. */
+export function lightRoom(group, {lamps = [], dome, fill, front, park = 1}) {
+  room.uPark.value = park
   group.updateWorldMatrix(true, false)
   const at = new T.Vector3()
   room.uHome.value.setFromMatrixPosition(group.matrixWorld)
