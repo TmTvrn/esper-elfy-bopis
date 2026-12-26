@@ -172,7 +172,8 @@ const plain = g => {
   g.clearGroups()
   return g
 }
-const FAR = 9
+const FAR = 9,
+  BONES = ' bones'
 /** Distance of every corner to the sharp edges of its own face: rim3 to outer edges, nook3 to inner ones. */
 function measure(g, sharp = 24) {
   const P = g.attributes.position.array,
@@ -260,13 +261,30 @@ export class Set3 {
     this.group.name = name
     this.heap = new Map()
   }
-  /** material: a name from recipes.mjs. o: where it goes (at, turn [x, y, z] in radians, size) and the options of mat(). smooth: 0 facets, or the crease angle in degrees. */
-  add(material, geometry, {at = [0, 0, 0], turn = [0, 0, 0], size = 1, matrix, smooth = 0, into, ...look} = {}) {
+  /** material: a name from recipes.mjs. o: where it goes (at, turn [x, y, z] in radians, size) and the options of mat(). smooth: 0 facets, or the crease angle in degrees.
+   * tint: one more color over the material, or a function (x, y, z) of the shape that gives it. Things of any tint share one mesh, so keep a b c pale.
+   * bone: the number of a bone from bones(). Figures move with those, and all of them stay one mesh for each material. */
+  add(material, geometry, {at = [0, 0, 0], turn = [0, 0, 0], size = 1, matrix, smooth = 0, into, tint, bone, ...look} = {}) {
     const g = plain(geometry),
       round = geometry.userData.round || geometry.parameters?.tube || 0.02,
       s = Array.isArray(size) ? V(size) : V(size, size, size)
     // a rope is laid by its own thickness: uv counts turns around, and lengths of one turn along
     if (material === 'rope') for (let i = 0, U = g.attributes.uv.array; i < U.length; i++) U[i] /= TAU * round
+    if (tint) {
+      look.tinted = true
+      const P = g.attributes.position,
+        color = new Float32Array(3 * P.count),
+        c = new T.Color(typeof tint === 'function' ? '#fff' : tint)
+      for (let i = 0; i < P.count; i++) (typeof tint === 'function' ? c.set(tint(P.getX(i), P.getY(i), P.getZ(i))) : c).toArray(color, 3 * i)
+      g.setAttribute('color', new T.BufferAttribute(color, 3))
+    }
+    if (bone !== undefined) {
+      const n = g.attributes.position.count,
+        one = new Float32Array(4 * n)
+      for (let i = 0; i < n; i++) one[4 * i] = 1
+      g.setAttribute('skinIndex', new T.BufferAttribute(new Uint16Array(4 * n).map((_, i) => (i % 4 ? 0 : bone)), 4)).setAttribute('skinWeight', new T.BufferAttribute(one, 4))
+      into = BONES
+    }
     g.applyMatrix4(new T.Matrix4().compose(V(at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), s))
     if (matrix) g.applyMatrix4(matrix)
     if (s.x * s.y * s.z < 0) {
@@ -286,12 +304,26 @@ export class Set3 {
     this.group.add(g)
     return g
   }
+  /** Bones for figures: [{at: [x, y, z], on: number of the bone that carries it}, …]. Gives them back in this order; turn and move those in tick(). */
+  bones(list) {
+    const all = list.map(({at, on}) => {
+      const b = new T.Bone(),
+        up = on === undefined ? [0, 0, 0] : list[on].at
+      b.position.set(at[0] - up[0], at[1] - up[1], at[2] - up[2])
+      return b
+    })
+    list.forEach(({on}, i) => (on === undefined ? this.group : all[on]).add(all[i]))
+    this.group.updateMatrixWorld(true)
+    this.skeleton = new T.Skeleton(all)
+    return all
+  }
   /** Anything of your own: a mesh with its own shader, a light. */
   own(thing) {
     this.group.add(thing)
     return thing
   }
   finish() {
+    const done = new Map() // the same material with another crease angle goes into the same mesh
     for (const {material, look, smooth, into, list} of this.heap.values()) {
       let g = measure(mergeGeometries(list), Math.max(24, smooth))
       if (smooth) {
@@ -311,10 +343,17 @@ export class Set3 {
         g.setAttribute('rim3', rim3)
         g.setAttribute('nook3', nook3)
       } else g.computeVertexNormals()
-      const m = new T.Mesh(g, mat(material, into ? {stuck: true, ...look} : look))
+      const key = [into ?? '', material, JSON.stringify(look)].join('|')
+      if (!done.has(key)) done.set(key, {material, look, into, list: []})
+      done.get(key).list.push(g)
+    }
+    for (const {material, look, into, list} of done.values()) {
+      const skinned = into === BONES,
+        m = new (skinned ? T.SkinnedMesh : T.Mesh)(list.length > 1 ? mergeGeometries(list) : list[0], mat(material, into ? {stuck: true, ...look} : look))
       m.name = `${this.group.name} ${material}`
+      if (skinned) m.bind(this.skeleton, new T.Matrix4())
       m.userData.moving = !!into
-      ;(into ? this.group.getObjectByName(into) : this.group).add(m)
+      ;(into && !skinned ? this.group.getObjectByName(into) : this.group).add(m)
     }
     this.heap.clear()
     return this.group

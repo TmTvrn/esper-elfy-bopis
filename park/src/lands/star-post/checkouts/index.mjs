@@ -24,4 +24,4 @@ export const {build, warm, light} = finishedRoom({name: 'Star Post', origin: ORI
 
 // What the park takes away here, in the room's own frame, and where the camera has to stand for the room's own lens.
 export const CLEAR = Object.values(CLEARS).flat()
-export const INSIDE = [-5.9, 0, -2.3, 16, 4.7, 9.9]
+export const INSIDE = [-5.9, 0, -2.3, 22.4, 4.7, 9.9]

@@ -1,5 +1,5 @@
 // Shapes that the machines and signs of the Star Post share: gears, bolts, stars, letter fins, engraved strokes, and glass with a light inside.
-import {T, turned, slab, join, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {T, turned, slab, join, hull, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {NOISE} from '../../../style/pbr/noise.mjs'
 import {room} from '../../../style/pbr/room-light.mjs'
 
@@ -152,9 +152,9 @@ export function glassAlight({a, b, hot, core = [0, 0, 0], k = [1, 0.2, 1]}) {
         float marble=fbm(vL*8.+vT*20.+.8*vec3(n3(vL*5.))),vein=smoothstep(.42,.5,marble)*smoothstep(.6,.5,marble),face=abs(dot(e,n));
         vec3 c=mix(uB,uA,clamp(.12+.66*vT+mix(.25,.8,uK.w)*(marble-.4)+.3*(face-.5),0.,1.));
         c=mix(c,mix(uA,uHot,.5),vein*.35*uK.w);
-        c*=(.55+.55*face)*(1.-.35*vF);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.6*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
+        c*=(.55+.55*face)*(1.-.35*vF);c+=uA*step(.001,vF)*(.34-.1*vF)*(.2+.8*face);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.6*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
         vec3 r=reflect(e,n);float pane=smoothstep(.5,.56,r.y)*smoothstep(.92,.86,r.y)*smoothstep(.62,.7,sin(atan(r.x,r.z)*3.+.6)),rim=pow(1.-face,3.);
-        c+=(vec3(1.,.9,.8)*pane*.5+vec3(.9,.7,1.)*rim*.28)*uK.z;
+        c+=(vec3(1.,.9,.8)*pane*.5+mix(uHot,vec3(.9,.7,1.),step(.95,uK.z))*rim*.28)*uK.z;
         gl_FragColor=vec4(c*uK.x,1.);}`,
   })
 }
@@ -178,4 +178,104 @@ export function screens(g) {
   }))
   m.name = 'post screen'
   return m
+}
+
+/** A raised line with a ridge, for drawings of gold on a flat field. path: [[x, y], …] in the plane, it stands on z 0 and faces +z. */
+export function ridge(path, wide, high, closed = false) {
+  const n = path.length,
+    pos = [],
+    row = path.map((b, i) => {
+      const a = path[i ? i - 1 : closed ? n - 1 : 0],
+        c = path[i < n - 1 ? i + 1 : closed ? 0 : n - 1],
+        dir = ([p, q], [r, s]) => {
+          const l = Math.hypot(r - p, s - q) || 1
+          return [(r - p) / l, (s - q) / l]
+        },
+        u = a === b ? dir(b, c) : dir(a, b),
+        v = c === b ? u : dir(b, c),
+        l = Math.hypot(u[0] + v[0], u[1] + v[1]) || 1,
+        m = [(u[0] + v[0]) / l, (u[1] + v[1]) / l],
+        k = wide / 2 / Math.max(0.35, m[0] * u[0] + m[1] * u[1])
+      return [[b[0] - m[1] * k, b[1] + m[0] * k, 0], [b[0], b[1], high], [b[0] + m[1] * k, b[1] - m[0] * k, 0]]
+    })
+  for (let i = 0; i < n - (closed ? 0 : 1); i++) {
+    const [p, q] = [row[i], row[(i + 1) % n]]
+    for (const j of [0, 1]) pos.push(...p[j], ...p[j + 1], ...q[j + 1], ...p[j], ...q[j + 1], ...q[j])
+  }
+  return geo(pos)
+}
+/** A bar that lies on a wall: w wide, h high, d deep, front edges cut. Its back at z 0 stays open. */
+export function bar(w, h, d, cut = 0.006) {
+  const pos = [],
+    [x, y] = [w / 2, h / 2],
+    at = (u, v, z) => [u, v, z],
+    A = [at(-x, -y, 0), at(x, -y, 0), at(x, y, 0), at(-x, y, 0)],
+    B = [at(-x, -y, d - cut), at(x, -y, d - cut), at(x, y, d - cut), at(-x, y, d - cut)],
+    C = [at(cut - x, cut - y, d), at(x - cut, cut - y, d), at(x - cut, y - cut, d), at(cut - x, y - cut, d)],
+    quad = (a, b, c, e) => pos.push(...a, ...b, ...c, ...a, ...c, ...e)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    quad(A[i], A[j], B[j], B[i])
+    quad(B[i], B[j], C[j], C[i])
+  }
+  quad(...C)
+  return geo(pos)
+}
+/** Paper without a print: the shape forgets its uv. */
+export const bare = g => (g.deleteAttribute('uv'), g)
+/** Paper with stars on it: every face of a box gets its own uv in meters. */
+export function printed(g) {
+  const P = g.attributes.position,
+    uv = new Float32Array(2 * P.count),
+    [a, b, c, n] = [0, 1, 2, 3].map(() => new T.Vector3())
+  for (let i = 0; i < P.count; i += 3) {
+    a.fromBufferAttribute(P, i)
+    n.crossVectors(b.fromBufferAttribute(P, i + 1).sub(a), c.fromBufferAttribute(P, i + 2).sub(a))
+    const [x, y, z] = n.toArray().map(Math.abs)
+    for (let k = i; k < i + 3; k++) uv.set(x > y && x > z ? [P.getZ(k) + 3, P.getY(k) + 3] : y > z ? [P.getX(k) + 3, P.getZ(k) + 3] : [P.getX(k) + 3, P.getY(k) + 3], 2 * k)
+  }
+  return g.setAttribute('uv', new T.BufferAttribute(uv, 2))
+}
+/** A strip of ribbon along [[x, y, z], …]. across: which way its width lies. Both faces and both edges. */
+export function strip(path, wide, across = [0, 0, 1], thick = 0.004) {
+  const pos = [],
+    A = new T.Vector3(...across).normalize(),
+    v = path.map(p => new T.Vector3(...p)),
+    rows = v.map((p, i) => {
+      const n = v[Math.min(v.length - 1, i + 1)].clone().sub(v[Math.max(0, i - 1)]).cross(A).normalize().multiplyScalar(thick / 2),
+        w = A.clone().multiplyScalar((typeof wide === 'function' ? wide(i / (v.length - 1)) : wide) / 2)
+      return [p.clone().add(n).sub(w), p.clone().add(n).add(w), p.clone().sub(n).add(w), p.clone().sub(n).sub(w)].map(q => q.toArray())
+    })
+  for (let i = 0; i < rows.length - 1; i++)
+    for (let j = 0; j < 4; j++) {
+      const k = (j + 1) % 4,
+        [a, b, c, d] = [rows[i][j], rows[i + 1][j], rows[i + 1][k], rows[i][k]]
+      pos.push(...a, ...b, ...c, ...a, ...c, ...d)
+    }
+  return geo(pos)
+}
+/** A wrapped gift: box, lid, a ribbon both ways and a bow. Its foot is at y 0. Gives [shape, 'paper' or 'band'], … */
+export function gift(w, h, d, {bow = 1, lid = 0.28} = {}) {
+  const box = (x, y, z, up, cut) => {
+      const [a, b, c] = [x / 2, y / 2, z / 2],
+        pts = []
+      for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) pts.push([i * a, j * (b - cut), k * (c - cut)], [i * (a - cut), j * b, k * (c - cut)], [i * (a - cut), j * (b - cut), k * c])
+      return hull(pts).translate(0, up, 0)
+    },
+    out = [[printed(box(w, h * (1 - lid) + 0.01, d, (h * (1 - lid)) / 2, 0.008)), 'paper'], [printed(box(w + 0.016, h * lid, d + 0.016, h * (1 - lid / 2), 0.01)), 'paper'], [box(w + 0.024, h + 0.005, 0.034, h / 2 + 0.002, 0.004), 'band'], [box(0.034, h + 0.006, d + 0.024, h / 2 + 0.0025, 0.004), 'band']],
+    R = 0.085 * bow
+  for (let i = 0; i < 4; i++) {
+    const a = 0.5 + (i * PI) / 2,
+      long = i % 2 ? 0.8 : 1.15,
+      [c, z] = [Math.cos(a), Math.sin(a)]
+    out.push([strip(Array.from({length: 8}, (_, k) => {
+      const t = k / 7,
+        q = 0.62 + 0.62 * Math.cos(t * PI),
+        r = R * long * Math.sin(t * PI) ** 0.75
+      return [c * r * Math.cos(q), h + 0.008 + r * Math.sin(q) * 1.1, z * r * Math.cos(q)]
+    }), 0.036 * bow, [-z, 0, c]), 'band'])
+  }
+  for (const a of [1.2, 4.2]) out.push([strip([[0, h + 0.012, 0], [0.05 * Math.cos(a), h + 0.022, 0.05 * Math.sin(a)], [0.1 * Math.cos(a), h + 0.009, 0.1 * Math.sin(a)], [0.13 * Math.cos(a), h + 0.014, 0.13 * Math.sin(a)]].map(([x, y, z]) => [x * bow, y, z * bow]), 0.024 * bow, [-Math.sin(a), 0, Math.cos(a)]), 'band'])
+  out.push([box(0.032 * bow, 0.03 * bow, 0.032 * bow, h + 0.018, 0.009), 'band'])
+  return out
 }

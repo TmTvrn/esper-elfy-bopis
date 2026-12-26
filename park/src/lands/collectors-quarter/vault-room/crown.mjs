@@ -41,13 +41,12 @@ function bend(points, r, n = 7) {
 const onto = (at, dir) => new T.Matrix4().compose(v(...at), new T.Quaternion().setFromUnitVectors(v(0, 1, 0), v(...dir).normalize()), v(1, 1, 1))
 
 /** A round plate that hangs under the ceiling. `rim` is the look of its outer wall. */
-function plate(s, [x, z], [rx, rz], y, rim, yaw = 0) {
+function plate(s, [x, z], [rx, rz], y, rim, yaw = 0, n = 40) {
   const o = {at: [x, y, z], size: [rx, 1, rz], turn: [0, yaw, 0]},
     put = (a, k, more, h) => {
       const [u, w] = [(rx * k + more) * Math.cos(a), (rz * k + more) * Math.sin(a)]
       return [x + u * Math.cos(yaw) + w * Math.sin(yaw), h, z - u * Math.sin(yaw) + w * Math.cos(yaw)]
-    },
-    n = 56
+    }
   s.add('enamel', turned([[0, 0.012], [0.3, 0.012], [0.31, 0], [0.72, 0], [0.73, 0.014], [0.915, 0.014], [0.93, 0.002], [0.97, 0.004]], n), {...o, ...DARK})
   s.add('enamel', turned([[0.985, 0.02], [0.992, 0.05], [0.985, 0.1], [0.95, 0.125], [0.2, 0.13]], n), {...o, smooth: 35, ...rim})
   const line = (r, h, k) => s.add('brass', sweep([[-k, 0.006], [-k * 0.6, -0.008], [k * 0.6, -0.008], [k, 0.006]], Array.from({length: n}, (_, i) => {
@@ -56,7 +55,7 @@ function plate(s, [x, z], [rx, rz], y, rim, yaw = 0) {
   }), {closed: true, open: true}), BRASS)
   line(0.725, 0, 0.011)
   line(0.92, 0, 0.008)
-  for (const [h, r] of [[0.006, 0.022], [0.106, 0.018]]) s.add('brass', tube(Array.from({length: n + 1}, (_, i) => put((i / n) * TAU, 0.985, 0.004, y + h)), r, {n: 6, straight: true}), BRASS)
+  for (const [h, r] of [[0.006, 0.022], [0.106, 0.018]]) s.add('brass', tube(Array.from({length: n + 1}, (_, i) => put((i / n) * TAU, 0.985, 0.004, y + h)), r, {n: 5, straight: true}), BRASS)
 }
 /** A groove of green light: a crescent let into the plate, between two brass lips. */
 function groove(s, points, y, wide) {
@@ -73,9 +72,9 @@ function lamp(s) {
   const [x, z] = MIDDLE,
     o = {at: [x, 0, z]}
   // two rolled dishes
-  s.add('brass', turned([[0.6, 4.4], [0.66, 4.352], [0.74, 4.334], [0.8, 4.34], [0.826, 4.366], [0.82, 4.4], [0.79, 4.42], [0.8, 4.445], [0.76, 4.47]], 44), {...o, ...BRASS})
-  s.add('brass', turned([[0.52, 4.38], [0.56, 4.33], [0.62, 4.35], [0.62, 4.4]], 36), {...o, ...OLD_BRASS})
-  s.add('brass', turned([[0.44, 4.29], [0.465, 4.262], [0.5, 4.245], [0.55, 4.246], [0.582, 4.266], [0.586, 4.292], [0.565, 4.31], [0.572, 4.33], [0.55, 4.36]], 40), {...o, ...BRASS})
+  s.add('brass', turned([[0.6, 4.4], [0.66, 4.352], [0.74, 4.334], [0.8, 4.34], [0.826, 4.366], [0.82, 4.4], [0.79, 4.42], [0.8, 4.445], [0.76, 4.47]], 40), {...o, ...BRASS})
+  s.add('brass', turned([[0.52, 4.38], [0.56, 4.33], [0.62, 4.35], [0.62, 4.4]], 30), {...o, ...OLD_BRASS})
+  s.add('brass', turned([[0.44, 4.29], [0.465, 4.262], [0.5, 4.245], [0.55, 4.246], [0.582, 4.266], [0.586, 4.292], [0.565, 4.31], [0.572, 4.33], [0.55, 4.36]], 34), {...o, ...BRASS})
   for (let i = 0; i < 12; i++) s.add('brass', stud(0.02, 0.014), {at: [x + 0.74 * Math.sin((i / 12) * TAU), 4.337, z + 0.74 * Math.cos((i / 12) * TAU)], turn: [PI, 0, 0], ...OLD_BRASS})
   // glass: ten folded panes in two rows
   const N = 10,
@@ -133,20 +132,20 @@ function gauge(s, o, r) {
 function pipework(s, i) {
   const r = 0.082,
     P = pipe(i),
-    line = bend(P, 0.2),
+    line = bend(P, 0.2, 5),
     [a, b, c] = P.map(p => v(...p)),
     dir = b.clone().sub(a).normalize(),
     span = a.distanceTo(b),
     on = (t, d = dir, from = a) => onto(from.clone().addScaledVector(d, t).toArray(), d.toArray()),
-    flange = (w, h) => turned([[r, -h - 0.012], [w * 0.9, -h - 0.006], [w, -h + 0.002], [w, h - 0.002], [w * 0.9, h + 0.006], [r, h + 0.012]], 18)
-  s.add('brass', tube(line, r, {n: 14, straight: true}), {along: 'uv', ...BRASS})
+    flange = (w, h) => turned([[r, -h - 0.012], [w * 0.9, -h - 0.006], [w, -h + 0.002], [w, h - 0.002], [w * 0.9, h + 0.006], [r, h + 0.012]], 12)
+  s.add('brass', tube(line, r, {n: 12, straight: true}), {along: 'uv', ...BRASS})
   // the jewel: a barrel of colored glass between two rolled collars
   const mid = b.clone().addScaledVector(dir, i === 3 ? -0.12 : -0.02),
     J = onto(mid.toArray(), dir.toArray()),
     l = i === 3 ? 0.085 : 0.135
-  s.add('crystal', turned([[r * 0.9, -l], [r * 1.18, -l * 0.86], [r * 1.24, 0], [r * 1.18, l * 0.86], [r * 0.9, l]], 10), {matrix: J, a: [JEWELS[0], JEWELS[1], JEWELS[2], JEWELS[6], JEWELS[0], JEWELS[5], JEWELS[6]][i], b: ['#6a0612', '#04443a', '#2c0a6a', '#a85a04', '#6a0612', '#0c1a78', '#a85a04'][i], c: ['#ff9a88', '#9affe0', '#d8a8ff', '#fff0a0', '#ff9a88', '#a8c4ff', '#fff0a0'][i], k: [3, 1, 1], wear: 0})
+  s.add('crystal', turned([[r * 0.9, -l], [r * 1.18, -l * 0.86], [r * 1.24, 0], [r * 1.18, l * 0.86], [r * 0.9, l]], 10), {matrix: J, a: [JEWELS[0], JEWELS[1], JEWELS[2], JEWELS[6], JEWELS[0], JEWELS[5], JEWELS[6]][i], b: ['#6a0612', '#04443a', '#2c0a6a', '#a85a04', '#6a0612', '#0c1a78', '#a85a04'][i], c: ['#ff4a38', '#4ae8c0', '#a85cff', '#ffdc50', '#ff4a38', '#5c8cff', '#ffdc50'][i], k: [3, 1, 1], wear: 0, gloss: 0.6})
   for (const q of [-1, 1]) {
-    s.add('brass', turned([[r, -0.03], [r * 1.42, -0.024], [r * 1.5, -0.01], [r * 1.38, 0.002], [r * 1.5, 0.014], [r * 1.42, 0.026], [r, 0.032]], 18), {matrix: J, at: [0, q * (l + 0.012), 0], ...BRASS})
+    s.add('brass', turned([[r, -0.03], [r * 1.42, -0.024], [r * 1.5, -0.01], [r * 1.38, 0.002], [r * 1.5, 0.014], [r * 1.42, 0.026], [r, 0.032]], 14), {matrix: J, at: [0, q * (l + 0.012), 0], ...BRASS})
     s.add('brass', tube([[r * 1.27 * Math.cos(q), -l, r * 1.27 * Math.sin(q)], [r * 1.27 * Math.cos(q), l, r * 1.27 * Math.sin(q)]], 0.007, {n: 5, straight: true}), {matrix: J, ...OLD_BRASS}) // tie rods
   }
   // a flange at the lamp, a joint with bolts on the way, a strap that holds it to the plate
@@ -158,7 +157,7 @@ function pipework(s, i) {
     const h = a.clone().addScaledVector(dir, span * 0.68),
       yaw = Math.atan2(dir.x, dir.z)
     s.add('brass', block(r * 2.5, 0.09, 0.05, 0.008), {at: [h.x, h.y + 0.085, h.z], turn: [0, yaw, 0], ...OLD_BRASS})
-    s.add('brass', turned([[r * 1.0, -0.025], [r * 1.16, -0.02], [r * 1.16, 0.02], [r * 1.0, 0.025]], 16), {matrix: on(span * 0.68), ...OLD_BRASS})
+    s.add('brass', turned([[r * 1.0, -0.025], [r * 1.16, -0.02], [r * 1.16, 0.02], [r * 1.0, 0.025]], 12), {matrix: on(span * 0.68), ...OLD_BRASS})
   }
   // the thing on the pipe: stands off toward the guest and a little down
   const spot = a.clone().addScaledVector(dir, span * (i === 3 ? 0.42 : [0.84, 0.42, 0.8, 0, 0.4, 0.42, 0.82][i])),
@@ -172,13 +171,13 @@ function pipework(s, i) {
     o = {at: [x, 0, z]}
   if (i !== 3) {
     const knee = c.clone().sub(b).normalize()
-    s.add('brass', turned([[r, -0.02], [r * 1.2, -0.014], [r * 1.24, 0], [r * 1.2, 0.014], [r, 0.02]], 16), {matrix: onto(c.clone().addScaledVector(knee, -0.2).toArray(), knee.toArray()), ...OLD_BRASS})
-    s.add('steel', turned([[0.094, y + 0.14], [0.1, y + 0.15], [0.1, top - 0.012], [0.094, top]], 18), {...o, smooth: 35, along: 'y', ...STEEL, a: '#7c6c98', b: '#2a2038'})
-    s.add('brass', turned([[0.094, top - 0.014], [0.126, top - 0.008], [0.132, top + 0.012], [0.116, top + 0.022], [0.126, top + 0.034], [0.118, top + 0.046], [r, top + 0.052]], 18), {...o, ...BRASS})
+    s.add('brass', turned([[r, -0.02], [r * 1.2, -0.014], [r * 1.24, 0], [r * 1.2, 0.014], [r, 0.02]], 12), {matrix: onto(c.clone().addScaledVector(knee, -0.2).toArray(), knee.toArray()), ...OLD_BRASS})
+    s.add('steel', turned([[0.094, y + 0.14], [0.1, y + 0.15], [0.1, top - 0.012], [0.094, top]], 14), {...o, smooth: 35, along: 'y', ...STEEL, a: '#7c6c98', b: '#2a2038'})
+    s.add('brass', turned([[0.094, top - 0.014], [0.126, top - 0.008], [0.132, top + 0.012], [0.116, top + 0.022], [0.126, top + 0.034], [0.118, top + 0.046], [r, top + 0.052]], 14), {...o, ...BRASS})
   }
   const w = i === 3 ? 0.95 : 1.08
-  s.add('brass', turned([[0.17, 0.028], [0.186, 0.006], [0.212, 0], [0.234, 0.01], [0.238, 0.028], [0.222, 0.046], [0.2, 0.07], [0.16, 0.096], [0.124, 0.112], [0.112, 0.122], [0.124, 0.13], [0.128, 0.148], [0.112, 0.16], [0.09, 0.164]].map(([q, h]) => [q * w, h]), 26), {at: [x, y, z], ...BRASS})
-  s.add('lamp', turned([[0, 0.012], [0.09, 0.016], [0.175, 0.03]].map(([q, h]) => [q * w, h]), 18), {at: [x, y, z], ...GLASS, a: '#ffc874', k: [2]})
+  s.add('brass', turned([[0.17, 0.028], [0.186, 0.006], [0.212, 0], [0.234, 0.01], [0.238, 0.028], [0.222, 0.046], [0.2, 0.07], [0.16, 0.096], [0.124, 0.112], [0.112, 0.122], [0.124, 0.13], [0.128, 0.148], [0.112, 0.16], [0.09, 0.164]].map(([q, h]) => [q * w, h]), 20), {at: [x, y, z], ...BRASS})
+  s.add('lamp', turned([[0, 0.012], [0.09, 0.016], [0.175, 0.03]].map(([q, h]) => [q * w, h]), 18), {at: [x, y, z], ...GLASS, a: '#ffc060', k: [1.3]})
 }
 /** A pinion under the plates. It turns around its own middle. */
 function cog(s, name, [x, z], y, r, teeth) {
@@ -189,9 +188,9 @@ function cog(s, name, [x, z], y, r, teeth) {
         q = i % 4 < 2 ? r : r * 0.84
       return [q * Math.cos(a), q * Math.sin(a)]
     }),
-    holes = Array.from({length: 5}, (_, k) => Array.from({length: 8}, (_, i) => [r * 0.5 * Math.cos((k / 5) * TAU) + r * 0.15 * Math.cos((i / 8) * TAU), r * 0.5 * Math.sin((k / 5) * TAU) + r * 0.15 * Math.sin((i / 8) * TAU)]))
+    holes = Array.from({length: 5}, (_, k) => Array.from({length: 6}, (_, i) => [r * 0.5 * Math.cos((k / 5) * TAU) + r * 0.15 * Math.cos((i / 6) * TAU), r * 0.5 * Math.sin((k / 5) * TAU) + r * 0.15 * Math.sin((i / 6) * TAU)]))
   s.add('brass', slab(outline, 0.03, 0.006, {holes}), {...o, at: [0, 0.015, 0], turn: [PI / 2, 0, 0], ...OLD_BRASS})
-  s.add('brass', turned([[r * 0.28, 0], [r * 0.26, 0.014], [r * 0.14, 0.022], [0, 0.022]], 12), {...o, at: [0, -0.014, 0], turn: [PI, 0, 0], ...BRASS})
+  s.add('brass', turned([[r * 0.28, 0], [r * 0.26, 0.014], [r * 0.14, 0.022], [0, 0.022]], 10), {...o, at: [0, -0.014, 0], turn: [PI, 0, 0], ...OLD_BRASS})
 }
 export function build() {
   const s = new Set3('crown'),
@@ -199,7 +198,7 @@ export function build() {
     high = 4.49
   plate(s, [0, -4.3], [1.4, 1.12], high, LACQUER)
   plate(s, [3.02, -4.4], [1.4, 1.18], high, LACQUER)
-  plate(s, [1.55, -4.12], [2.1, 1.52], low, NIGHT, -0.12)
+  plate(s, [1.55, -4.12], [2.1, 1.52], low, NIGHT, -0.12, 56)
   groove(s, [[-0.45, -3.75], [-0.85, -3.98], [-1.06, -4.3], [-1.02, -4.66], [-0.8, -4.98], [-0.5, -5.2]], high - 0.008, 0.085)
   groove(s, [[0.4, -3.98], [0.08, -4.14], [-0.1, -4.4], [-0.02, -4.7], [0.24, -4.95], [0.55, -5.1]], low - 0.012, 0.11)
   groove(s, [[2.45, -3.22], [2.95, -3.42], [3.25, -3.7], [3.28, -4.1], [3.0, -4.55], [2.55, -4.9]], low - 0.012, 0.13)

@@ -5,7 +5,7 @@ export const LIGHT = {
   // no window here: the dome is the glow of the goo behind the monster, thrown over the left half of the hall
   dome: {at: [-5.4, 4.7, -7.2], radius: 1.1, color: '#8ee02a', power: 3},
   beams: [
-    {from: [2.14, 3.4, -3.9], to: [2.0, 0.6, -3.9], wide: [0.28, 1.0], color: '#ffb45a', power: 0.16},
+    {from: [2.14, 3.4, -3.9], to: [2.0, 0.6, -3.9], wide: [0.28, 1.0], color: '#ffb45a', power: 0.09},
     {from: [1.84, 3.6, -6.4], to: [1.8, 0.8, -6.4], wide: [0.22, 0.9], color: '#ffb45a', power: 0.12},
   ],
   fill: {above: '#43506a', below: '#4d5a2c', power: 2.3},
@@ -20,13 +20,13 @@ export const LIGHT = {
     {at: [-1.2, 4.1, -11.05], color: AMBER, power: 1.8, size: 0.1}, // 5 over the walkway, farther
     {at: [-1.6, 3.7, -15.2], color: AMBER, power: 1.8, size: 0.12}, // 6 in the gate at the end
     {at: [-3.6, 0.42, -5.15], color: AMBER, power: 0.55, size: 0.12}, // 7 port lamp of the tank, near
-    {at: [-3.3, 0.45, -2.72], color: AMBER, power: 0.45, size: 0.12}, // 8 port lamp in the foot under Geyser
+    {at: [-2.96, 0.26, -2.82], color: AMBER, power: 0.32, size: 0.12}, // 8 port lamp in the foot under Geyser
     {at: [-3.75, 1.75, -4.1], color: GOO, power: 1.3, size: 0.4}, // 9 goo light of the near tank windows, on Geyser and the grating
     {at: [-3.4, 1.6, -7.2], color: GOO, power: 1.5, size: 0.4}, // 10 goo light of the far windows
     {at: [-3.9, 2.9, -9.8], color: GOO, power: 3.0, size: 0.5}, // 11 the curtain, near end
     {at: [-3.9, 2.9, -13.4], color: GOO, power: 3.0, size: 0.5}, // 12 the curtain, far end
     {at: [-2.2, 3.6, -3.4], color: GOO, power: 1.4, size: 0.4}, // 13 goo between the claws, light from below on the hand
-    {at: [2.75, 1.9, -4.3], color: '#ff8c5a', power: 1.5, size: 0.4}, // 14 the cabinet, on wave and scout
+    {at: [2.95, 1.95, -4.75], color: '#ffa878', power: 2.9, size: 0.4}, // 14 the cabinet, on wave and scout
     {at: [1.0, 1.2, -4.2], color: '#8a4cff', power: 0.9, size: 0.3}, // 15 violet from the oil film, inside the wave
   ],
 }

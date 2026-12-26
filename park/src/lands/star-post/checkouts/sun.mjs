@@ -58,7 +58,7 @@ export function build() {
   // ---- the sun: a lantern of twelve sides. The big panes below, a zigzag seam round the waist, small panes above
   const R = 0.48,
     LATS = [[0.455, 0.12], [0.36, 0.3], [0.19, 0.445], [0.0, 0.468, 0.055], [-0.22, 0.425], [-0.395, 0.235], [-0.475, 0.055]],
-    AMBER = {a: '#ffab22', b: '#b45a0a', hot: '#ffe48c', core: [-0.04, -0.2, -0.04], k: [1.05, 0.2, 0.6]},
+    AMBER = {a: '#ffa61a', b: '#b05404', hot: '#ffe27a', core: [-0.04, -0.2, -0.04], k: [0.98, 0.25, 0.35]},
     ball = globe(LATS, 12, {seed: 3, per: k => (k < 3 ? 1 : 2)}),
     P = ball.userData.rings,
     seams = []
@@ -142,8 +142,8 @@ export function build() {
   const away = new T.Vector3(TEAL[0], 0, TEAL[2]).normalize(),
     ringM = new T.Matrix4().makeRotationAxis(away, -0.34).setPosition(...TEAL),
     O = {matrix: ringM, ...SM}
-  for (const [a, b] of [[0.565, 0.605], [0.745, 0.785]]) s.add('brass', turned([[a + 0.008, -0.022], [b - 0.008, -0.022], [b, -0.014], [b, 0.014], [b - 0.008, 0.022], [a + 0.008, 0.022], [a, 0.014], [a, -0.014], [a + 0.008, -0.022]], 56), {...O, ...GOLD})
-  s.add('brass', turned([[0.6, -0.009], [0.75, -0.009], [0.75, 0.009], [0.6, 0.009], [0.6, -0.009]], 56), {...O, ...GOLD, a: '#d8a44e', b: '#40240c', rough: 0.2})
+  for (const [a, b] of [[0.565, 0.605], [0.745, 0.785]]) s.add('brass', turned([[a + 0.008, -0.022], [b - 0.008, -0.022], [b, -0.014], [b, 0.014], [b - 0.008, 0.022], [a + 0.008, 0.022], [a, 0.014], [a, -0.014], [a + 0.008, -0.022]], 44), {...O, ...GOLD})
+  s.add('brass', turned([[0.6, -0.009], [0.75, -0.009], [0.75, 0.009], [0.6, 0.009], [0.6, -0.009]], 44), {...O, ...GOLD, a: '#d8a44e', b: '#40240c', rough: 0.2})
   for (const e of [-1, 1])
     for (let k = 0; k < 40; k++) {
       const M = ringM.clone().multiply(new T.Matrix4().makeRotationY((k / 40) * TAU)).multiply(new T.Matrix4().makeTranslation(0, e * 0.0105, 0.675)).multiply(new T.Matrix4().makeRotationX(e > 0 ? -PI / 2 : PI / 2))

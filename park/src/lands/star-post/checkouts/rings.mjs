@@ -74,7 +74,7 @@ export function build() {
       r = [0.045, 0.034, 0.03, 0.026][i], // how wide a rim is
       h = [0.034, 0.028, 0.024, 0.02][i], // half of its height
       k = 0.012,
-      n = [76, 66, 54, 44][i]
+      n = [62, 54, 44, 36][i]
     for (const e of [-1, 1]) {
       const c = e * (w - r / 2)
       s.add('brass', sweep(i, [[c - r / 2, -h + k * 0.6], [c - r / 2 + k, -h], [c + r / 2 - k, -h], [c + r / 2, -h + k * 0.6], [c + r / 2, h], [c - r / 2, h]], LEAN[i], n), {...GOLD, ...SM})

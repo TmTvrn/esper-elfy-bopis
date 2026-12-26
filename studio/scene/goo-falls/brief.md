@@ -2,7 +2,7 @@
 
 Picture: [target.webp](target.webp). Land: `park/src/lands/pipe-row/falls-room/`. All places are `[x, y, z]` in meters in the room's own frame: x right, y up, −z ahead. The camera stands at (0, 1.6, 0) and is the park's own Sluice view, so an outline that lands on the picture is right in the park too. Pixels are those of the 1672 × 941 picture.
 
-`cave`, `tank`, `pipes` and `floor` are finished. Every other ready file is a **rough** from the planner: keep its places, replace its shapes. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
+`cave`, `tank`, `pipes`, `floor`, `monster`, `hand`, `falls` and `cups` are finished. Every other ready file is a **rough** from the planner: keep its places, replace its shapes. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
 
 ## Rules for this room
 
@@ -35,7 +35,9 @@ Dark, wet and warm. Three light colors tell the places apart: acid green left, a
 
 ## Pieces
 
-Budget for the room: 260,000 triangles, 170 meshes. Finished so far: cave 17,000 and 12, tank 56,000 and 24, pipes 30,000 and 31, floor 13,000 and 12. That is 24,000 triangles more than planned, so the other eight pieces share about 143,000 triangles and 90 meshes. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
+Budget for the room: 260,000 triangles, 170 meshes. With eight pieces finished and the roughs of the others the room has 214,000 and 143. Cups 32,000 and 24, falls 24,000 and 7, monster 18,000 and 13, hand 16,000 and 4. The open pieces (`nightsilk`, `lamps`, `cabinet`, `stories`) should share about 60,000 triangles and 40 meshes. If that is too tight, thin the tank (56,000) first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
+
+**Shapes that flow or are cut:** [sculpt.mjs](../../../park/src/lands/pipe-row/falls-room/sculpt.mjs) has `board` (spots read off an enlarged cut of the picture become places on a slanted plane), `gem` (a body cut from corners, all edges planed off) and `melt` (strands of goo that flow into one skin with webs). Use `melt` for any goo larger than a hand.
 
 ### floor · 18,000 triangles, 10 meshes
 
@@ -67,24 +69,23 @@ Budget for the room: 260,000 triangles, 170 meshes. Finished so far: cave 17,000
 - Parts: glass windows with copper frames and bright goo with bubbles behind, a dome window in the boiler, cast plinth with rounded panels, rivets, amber warning stripes, plate with the splat at (−3.7, 0.6, −2.3), port lamps with three bars, small steam at the upper left (two or three soft `light` sheets).
 - Colors: IRON, COPPER, GOLD, GOO_TANK, SLOT, PANE, AMBER with SOOT. Moves: bubbles (in the material), the wheel creeps. Free: **Quiver Glop** and its brim at x −5.2…−3.6, z −10.3…−12.1, y 1.2…3.9, its sign at x −3.82. Do not pass x −3.62 toward the walkway.
 
-### monster · 30,000 triangles, 14 meshes
+### monster · done, 18,000 triangles, 13 meshes
 
-- Head turned 27 degrees toward the way in, center (−4.97, 3.7, −4.96). Eyes (−4.64, 3.58, −4.7) and (−3.95, 3.57, −5.05). In the picture: ear tips at pixels (195, 175) and (505, 235), crown (345, 130), chin (330, 465), upper teeth y 345…380, lower y 390…425.
-- The rough is about a tenth too small and too low at the crown: raise the crown by 0.25 and pull the ears out.
+- Traced from the picture on a plane through (−4.47, 3.49, −4.46) that is turned 27 degrees toward the way in and leans over by 14 degrees (`HEAD`). The crown stays under the rock at y 5.2, for which the cave gives way there. 7 teeth above and 8 below, as in the picture.
 - Parts: planes cut like a gem with bright edges, heavy brow that presses on the eyes, cheek plates, dark gums, 8 + 8 blunt gold teeth of unequal size with pits, goo crown with long tongues over the brow, thick drool out of the mouth into the tank at (−4.8, 1.5, −4.3), shoulder and neck that recede into the dark, a hand on the tank rail with claws, forearm along the wall to z −9.3.
-- The **jaw is a part of its own** named `jaw`, with its pivot at (−4.9, 2.85, −4.75), axis (0.89, 0, −0.45). The park opens it by the hour (`hourly-acts.mjs`): rotate up to 0.3, drop 0.14.
+- The **jaw is a part of its own** named `jaw`, with its pivot at (−4.9, 3.0, −5.0) (`JAW`), axis (0.89, 0, −0.45). The park opens it by the hour (`hourly-acts.mjs`): rotate up to 0.3, drop 0.14.
 - Colors: HIDE, HIDE_DEEP, CLAW, GUM, GOO, BULB with a `#ff6a18` for the eyes. Moves: jaw, eyes glow and fade slowly, a drop falls. Free: the smoke-blue ribbons beside the ear at x −4…−3 stay in the picture and in the room.
 
-### hand · 20,000 triangles, 6 meshes
+### hand · done, 16,000 triangles, 4 meshes
 
 - Claw tips (−3.71, 4.17, −4.33), (−2.56, 4.17, −4.33), (−1.57, 3.94, −4.48), (−0.60, 4.08, −4.89). Claws leave the fingers at y 4.8…5.1. Knuckle tops y 5.7, 6.0, 5.7, 5.5 at z −4.6…−5.
 - Longest goo drops end at pixels (490, 268), (627, 298), (738, 280), (855, 290), that is y 3.45…3.6.
 - Parts: four thick fingers from cut planes (two joints each), claws as long pyramids with a ridge, pits and a worn tip, webs of goo from claw to claw that sag and thin out, with drops, back of the hand and wrist into the dark behind.
 - Colors: HIDE, HIDE_DEEP, CLAW, GOO. Moves: drops stretch a little. Free: **nothing below y 3.36**, guests walk under it.
 
-### falls · 14,000 triangles, 6 meshes
+### falls · done, 24,000 triangles, 7 meshes
 
-- Curtain at x −4.55 from z −7.4 to −15.6, y 1.6 at the bottom, top y 3.75 (near) to 4.36 (far) in the picture. Leave out z −10.1…−12.3 in front of Quiver Glop, or run it behind at x −5.6.
+- Curtain at x −4.55 from z −7.35 to −15.75, from the gutter at y 4.3…4.5 down to the tank. Behind Quiver Glop it draws back to x −5.7. The old goo and the white board behind Quiver Glop are gone, his name sign stays, and he stands on a copper lid.
 - Parts: a broad folded sheet with bright ridges, single strands in front, gaps that show the wall, thick lips where it leaves the pipe, foam rings and bubbles where it lands, mist low down.
 - Colors: GOO with k [1.2, 0.8, 1], CLARET for the pipe above. Moves: slow run downwards (`k` third value). Free: Quiver Glop.
 
@@ -108,9 +109,9 @@ Budget for the room: 260,000 triangles, 170 meshes. Finished so far: cave 17,000
 - Parts: claret case with rounded corners and brass edge, sign board in violet with `NIGHTSILK` in thick ivory-to-teal letters that melt into drops, a glass drop below it, a chain of small amber bulbs along the crown, two bays by two rows with lit back, ten goo explorers (round bodies, feelers, big eyes, in pink, teal and amber, each with its own small thing in hand), glass, light bars under each shelf, six amber hatches below with the explorers' faces and a round lock.
 - Colors: CLARET, PLUM, GOLD, YELLOW, SLOT, PANE, creatures in `slime` or `rubber`. Moves: one explorer looks around, bulbs breathe. Free: the Black Lagoon case (z −0.8…0.3), shelf runs from x 3.4 at z −0.9…−5.9 (`fit0`), front not past x 3.3.
 
-### cups · 17,000 triangles, 16 meshes
+### cups · done, 32,000 triangles, 24 meshes
 
-- Stand x −3.65…−2.64, z −2.89…−3.91, top y 0.54. Stack axis (−3.22, −3.36). Cups y 0.54…1.76, face at y 1.98, lifted cup (−2.87, 1.89, −3.4), fallen cup (−2.87, 0.04, −3.4) close to the stand.
+- Stand x −3.65…−2.64, z −2.89…−3.91, top y 0.54. The tower stands in the middle of the drum and leans as in the picture. The fallen cup lies at (−2.72, 0.13, −3.12), where nobody walks. Lamp 8 now stands at (−2.96, 0.26, −2.82), in front of the drum's port.
 - Parts: the stand as a banded drum with barred port lamp (lamp 8) under the park's name plate `Geyser`, which stays in its place, two large cups and a crooked tower of small ones, striped paper with splat marks and rolled rims, Geyser on top with crest, face and one lifted cup, goo that runs over one rim.
 - Colors: CARD, STRIPE, IRON, COPPER, GOO. Geyser is a part of its own named `geyser`, so that the park can move it along with `fig_geyser_pipe` when a cart knocks it. Moves: he lifts the cup, the crest bobs. Free: the walkway from x −2.6. Cup and plate must not take the clicks: no new touch area.
 
