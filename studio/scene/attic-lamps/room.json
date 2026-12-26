@@ -1,0 +1,9 @@
+{
+  "title": "Attic Great Lamps & Shop Portals",
+  "view": "artAtticLamps",
+  "module": "/src/lands/attic/lamps-room/index.mjs",
+  "origin": [-16.3, 12.08, 12.05],
+  "box": [-7.5, -0.4, -5.0, 7.5, 6.2, 7.5],
+  "packs": false,
+  "camera": {"at": [0, 1.85, 6.2], "look": [0, 2.35, -1.5], "fov": 72}
+}
