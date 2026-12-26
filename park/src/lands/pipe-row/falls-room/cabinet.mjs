@@ -7,10 +7,10 @@ export const ready = true
 const FRONT = new T.Matrix4().makeBasis(V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0)).setPosition(3.345, 0, -4.205), W = 3.13, BAYS = [-0.785, 0.785],
   CASE = {...CLARET, a: '#7c1c30', b: '#30100c', c: '#8a2a4a', smooth: 40}, EDGE = {...GOLD, smooth: 40}, DARK = {...SOOT, a: '#241318', smooth: 40}, BAR = {...SLOT, a: '#ffae48', c: '#fff0c0', k: [1.7, 0, 0, 1], smooth: 40},
   GEL = {a: '#ffffff', b: '#d8c8e0', c: '#ffffff', wear: 0, rough: 0.12, coat: 1, smooth: 62}, EYE = {a: '#0c0612', b: '#050208', smooth: 62},
-  PINK = ['#ff3cac', '#a80c62', '#ff9ad4'], TEAL = ['#2fdcb2', '#0a6452', '#8af0cc'], AMBER = ['#ffa234', '#a84c12', '#ffd070'], IVORY = '#f4e6c4', BRASS = '#d8963a', INK = '#2a1420', VIOLET = '#6a2ab0', SKY = '#4aa8e8', RED = '#d23a34'
+  PINK = ['#ff2ca0', '#a80c62', '#ff9ad4'], TEAL = ['#2fdcb2', '#0a6452', '#8af0cc'], AMBER = ['#ffa234', '#a84c12', '#ffd070'], IVORY = '#f4e6c4', BRASS = '#d8963a', INK = '#2a1420', VIOLET = '#6a2ab0', SKY = '#4aa8e8', RED = '#d23a34'
 
 // ---------------------------------------------------------------- the word. Letters 1 high, as outlines; S and G follow a line whose width swells
-const brush = p => { const c = new T.CatmullRomCurve3(p.map(([x, y]) => V(x, y, 0)), false, 'centripetal'), n = 16, L = [], R = []; for (let i = 0; i <= n; i++) { const t = i / n, a = c.getPoint(t), d = c.getTangent(t), q = t * (p.length - 1), k = Math.min(p.length - 2, Math.floor(q)), w = p[k][2] + (p[k + 1][2] - p[k][2]) * (q - k); L.push([a.x - d.y * w, a.y + d.x * w]), R.push([a.x + d.y * w, a.y - d.x * w]) } return [...L, ...R.reverse()] }
+const brush = p => { const c = new T.CatmullRomCurve3(p.map(([x, y]) => V(x, y, 0)), false, 'centripetal'), n = 11, L = [], R = []; for (let i = 0; i <= n; i++) { const t = i / n, a = c.getPoint(t), d = c.getTangent(t), q = t * (p.length - 1), k = Math.min(p.length - 2, Math.floor(q)), w = p[k][2] + (p[k + 1][2] - p[k][2]) * (q - k); L.push([a.x - d.y * w, a.y + d.x * w]), R.push([a.x + d.y * w, a.y - d.x * w]) } return [...L, ...R.reverse()] }
 const LETTERS = {
   I: [0.5, [[0, 0], [0.5, 0], [0.5, 0.11], [0.38, 0.16], [0.38, 0.84], [0.5, 0.89], [0.5, 1], [0, 1], [0, 0.89], [0.12, 0.84], [0.12, 0.16], [0, 0.11]]],
   H: [0.95, [[0, 0], [0.42, 0], [0.42, 0.11], [0.33, 0.16], [0.33, 0.42], [0.62, 0.42], [0.62, 0.16], [0.53, 0.11], [0.53, 0], [0.95, 0], [0.95, 0.11], [0.86, 0.16], [0.86, 0.84], [0.95, 0.89], [0.95, 1], [0.53, 1], [0.53, 0.89], [0.62, 0.84], [0.62, 0.58], [0.33, 0.58], [0.33, 0.84], [0.42, 0.89], [0.42, 1], [0, 1], [0, 0.89], [0.09, 0.84], [0.09, 0.16], [0, 0.11]]],
@@ -29,7 +29,7 @@ function word(s, text, wide, high, at) {
     const shapes = c === 'G' ? [o, [[0.46, 0.4], [0.9, 0.4], [0.9, 0.52], [0.46, 0.52]]] : [o]
     for (const q of shapes) {
       s.add('enamel', slab(q, 0.03, 0.007), {...lay(0, 0, 0.022), ...GEL, k: [], tint: (a, y) => melt(y)})
-      s.add('enamel', slab(q, 0.03, 0.006), {...lay(-0.008, -0.014, 0.0), ...GEL, tint: '#0c5a5c'})
+      s.add('enamel', slab(q, 0.03, 0), {...lay(-0.008, -0.014, 0.0), ...GEL, tint: '#0c5a5c'})
     }
     // the feet of the letters melt
     const run = {N: [[0.2, 0.16, 1]], I: [[0.25, 0.26, 1.1]], G: [[0.45, 0.13, 0.8]], H: [[0.2, 0.1, 0.8], [0.76, 0.24, 1.1]], T: [[0.42, 0.17, 0.9]], S: [[0.34, 0.27, 1.1]], L: [[0.22, 0.14, 0.9], [0.6, 0.24, 1]], K: [[0.2, 0.2, 1]]}[c]
@@ -39,15 +39,17 @@ function word(s, text, wide, high, at) {
 }
 
 // ---------------------------------------------------------------- the explorers
+// they sit between the light strips of their case, closer than any lamp of the room can reach, so their colors are laid on brighter
+const lit = tint => (typeof tint === 'function' ? (x, y, z) => new T.Color(tint(x, y, z)).multiplyScalar(1.55) : new T.Color(tint).multiplyScalar(1.55))
 const dome = (r, n = 16) => put(turned([[r, -r * 0.5], [r, 0], [r * 0.87, r * 0.5], [r * 0.5, r * 0.87], [0, r]], n), [0, 0, 0], [PI / 2, 0, 0])
 /** One goo explorer, standing at 0 and looking at you. who: which of the ten; into: a part that can move. */
 function explorer(s, who, m, into) {
   const [c, deep, pale] = [PINK, TEAL, AMBER][who % 3], w = [0.185, 0.17, 0.165][who % 3], h = [0.27, 0.3, 0.31][who % 3], f = {matrix: m, into}
-  const gel = (g, tint, o) => s.add('vinyl', g, {...f, ...GEL, tint, ...o}), round = (r, at, tint = c, size = 1, d = 1) => gel(ball(r, d), tint, {at, size}), bar = (p, r, tint, o = {}) => gel(tube(p, r, {n: 6, steps: p.length > 2 ? 10 : 2, ...o}), tint)
+  const gel = (g, tint, o) => s.add('vinyl', g, {...f, ...GEL, tint: lit(tint), ...o}), round = (r, at, tint = c, size = 1, d = 1) => gel(ball(r, r < 0.0135 ? 0 : d), tint, {at, size}), bar = (p, r, tint, o = {}) => gel(tube(p, r, {n: 6, steps: p.length > 2 ? 6 : 1, ...o}), tint)
   const C = new T.Color(c), D = new T.Color(deep), P = new T.Color(pale)
   // the body sits in its own puddle, dark and thick below, thin and pale on the crown
   const side = [[0, 0.004], [1.18, 0.0], [1.26, 0.035], [1.1, 0.07], [0.88, 0.1], [0.92, 0.2], [1.02, 0.36], [1.03, 0.54], [0.93, 0.73], [0.72, 0.89], [0.4, 0.985], [0, 1.01]]
-  gel(warp(turned(side.map(([r, y]) => [r * w, y * h]), 22), (x, y, z) => { const a = Math.atan2(x, z), k = 1 + (y < 0.1 * h ? 0.1 * Math.sin(a * 3 + who) + 0.05 * Math.sin(a * 5 + who * 2) : 0); return [x * k, y, z * k * 0.94] }), (x, y) => (y > 0.55 * h ? C.clone().lerp(P, ((y / h - 0.55) / 0.46) ** 2 * 0.55) : D.clone().lerp(C, Math.min(1, 0.35 + y / h / 0.55 * 0.65))))
+  gel(warp(turned(side.map(([r, y]) => [r * w, y * h]), 20), (x, y, z) => { const a = Math.atan2(x, z), k = 1 + (y < 0.1 * h ? 0.1 * Math.sin(a * 3 + who) + 0.05 * Math.sin(a * 5 + who * 2) : 0); return [x * k, y, z * k * 0.94] }), (x, y) => (y > 0.55 * h ? C.clone().lerp(P, ((y / h - 0.55) / 0.46) ** 2 * 0.55) : D.clone().lerp(C, Math.min(1, 0.35 + y / h / 0.55 * 0.65))))
   for (const e of [-1, 1]) {
     round(0.052, [e * w * 0.58, 0.032, w * 0.92], c, [1.1, 0.75, 1.15]) // feet
     const up = who % 2 ? 0.35 + 0.4 * (e > 0) : 0.3 + 0.12 * e, hand = [e * (w + 0.055), h * up + 0.02, 0.075]
@@ -71,13 +73,13 @@ function explorer(s, who, m, into) {
   if (who === 1) { bar([[w * 0.86, 0.12, 0.08], [w * 1.0, 0.2, 0.09], [w * 1.03, h + 0.07, 0.05], [w * 0.9, h + 0.12, 0.05]], 0.016, VIOLET); round(0.02, [w * 0.88, h + 0.122, 0.05], IVORY); goggles(SKY) } // a snorkel
   if (who === 2) { gel(turned([[0.05, 0], [0.052, 0.022], [0.04, 0.03], [0.036, 0.018], [0, 0.02]], 16), BRASS, {at: [0, h * 0.86, w * 0.74], turn: [PI / 2 - 0.5, 0, 0]}); s.add('lamp', turned([[0.036, 0.018], [0.02, 0.03], [0, 0.033]], 12), {...f, at: [0, h * 0.86, w * 0.74], turn: [PI / 2 - 0.5, 0, 0], ...BAR, smooth: 60}); band2(0.86, 0.83, VIOLET) } // a lamp on a strap
   if (who === 3) { bar([[-w * 0.35, h * 0.6, w * 0.95], [-w * 0.62, h * 0.66, w * 1.4]], 0.03, BRASS), bar([[-w * 0.6, h * 0.655, w * 1.36], [-w * 0.82, h * 0.7, w * 1.75]], 0.038, '#8a3a1c'), bar([[-w * 0.8, h * 0.696, w * 1.7], [-w * 0.86, h * 0.708, w * 1.8]], 0.045, BRASS) } // a spyglass
-  if (who === 4) { const g = ring(w * 1.16, 0.042, {n: 26, m: 9}); gel(g, x => RED, {at: [0, h * 0.27, 0], turn: [PI / 2, 0, 0]}); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU + 0.3; gel(ring(w * 1.16, 0.0435, {n: 4, m: 9, arc: 0.42}), IVORY, {at: [0, h * 0.27, 0], turn: [PI / 2, a, 0]}) } } // a swimming ring
+  if (who === 4) { const g = ring(w * 1.16, 0.042, {n: 22, m: 8}); gel(g, x => RED, {at: [0, h * 0.27, 0], turn: [PI / 2, 0, 0]}); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU + 0.3; gel(ring(w * 1.16, 0.0435, {n: 3, m: 8, arc: 0.42}), IVORY, {at: [0, h * 0.27, 0], turn: [PI / 2, a, 0]}) } } // a swimming ring
   if (who === 5) { round(0.09, [0, h + 0.005, -0.01], SKY, [1.15, 0.62, 1.15], 2); gel(turned([[0.0, 0], [0.13, 0.0], [0.128, 0.012], [0, 0.03]], 18), '#2a62c0', {at: [0, h * 0.95, 0.045]}); round(0.018, [0, h + 0.062, -0.01], IVORY); bar([[w + 0.055, 0.09, 0.075], [w + 0.085, 0.24, 0.1]], 0.009, '#b8c4d0'); gel(turned([[0, -0.02], [0.03, -0.016], [0.042, 0.012], [0.036, 0.012], [0, -0.008]], 14), '#b8c4d0', {at: [w + 0.09, 0.27, 0.105], turn: [0.9, 0, 0]}) } // a pilot with a ladle
   if (who === 6) { for (const e of [-1, 1]) gel(turned([[0, 0.05], [0.04, 0.046], [0.056, 0.026], [0.058, 0], [0, 0]], 16), SKY, {at: [e * w * 0.93, h * 0.62, 0], turn: [0, 0, -e * PI / 2]}); gel(ring(w * 1.08, 0.013, {n: 16, m: 6, arc: PI}), IVORY, {at: [0, h * 0.62, 0], size: [1, 1.02, 1]}) } // it listens to the pipes
   if (who === 7) goggles(BRASS, 0.052)
   if (who === 8) { gel(turned([[0, 0], [w * 1.32, -0.012], [w * 1.36, 0.0], [w * 0.8, 0.014], [w * 0.74, 0.09], [w * 0.6, 0.112], [0, 0.102]], 22), '#c98a3a', {at: [0, h * 0.86, 0], turn: [-0.08, 0, 0.05]}); gel(turned([[w * 0.8, 0.012], [w * 0.83, 0.016], [w * 0.8, 0.042], [w * 0.76, 0.042]], 22), VIOLET, {at: [0, h * 0.86, 0], turn: [-0.08, 0, 0.05]}) } // the one with the hat
   if (who === 9) { bar([[-w * 1.1, 0.1, 0.1], [w * 0.2, h + 0.1, -0.14]], 0.009, '#8a5a30', {straight: true}); round(0.07, [w * 0.3, h + 0.1, -0.16], VIOLET, [1, 0.95, 1], 2); for (const e of [-1, 1]) round(0.026, [w * 0.3 + e * 0.03, h + 0.18, -0.15], '#8a4ad0', [1.3, 0.8, 0.7]) } // off to see the world
-  function goggles(tint, r = 0.055) { for (const e of [-1, 1]) gel(ring(r, 0.009, {n: 18, m: 6}), tint, {at: [e * 0.066, h * 0.6, w * 0.965], turn: [0, e * 0.36, 0]}); bar([[-0.02, h * 0.62, w * 1.02], [0.02, h * 0.62, w * 1.02]], 0.007, tint) }
+  function goggles(tint, r = 0.055) { for (const e of [-1, 1]) gel(ring(r, 0.009, {n: 14, m: 5}), tint, {at: [e * 0.066, h * 0.6, w * 0.965], turn: [0, e * 0.36, 0]}); bar([[-0.02, h * 0.62, w * 1.02], [0.02, h * 0.62, w * 1.02]], 0.007, tint) }
   function band2(y, r, tint) { gel(turned([[w * r, h * y - 0.012], [w * (r + 0.05), h * y - 0.008], [w * (r + 0.02), h * y + 0.012], [w * (r - 0.06), h * y + 0.016]], 20), tint, {turn: [0.05, 0, 0]}) }
 }
 
@@ -144,7 +146,7 @@ export function build() {
   const scout = s.part('scout', V(...stand(0, 2, 0)).applyMatrix4(FRONT).toArray())
   for (const [b, row, list] of NESTS) list.forEach((who, i) => {
     const [x, y, z] = stand(b, row, i), k = row === 1 ? 0.88 : 1.05, lean = 0.34 * Math.sin(who * 1.7 + 0.6) - 0.3
-    edge(turned([[0.225, 0], [0.225, 0.008], [0.21, 0.014], [0, 0.014]], 24), at(x, y, z))
+    edge(turned([[0.225, 0], [0.225, 0.008], [0.21, 0.014], [0, 0.014]], 18), at(x, y, z))
     const m = new T.Matrix4().makeRotationY(lean).scale(V(k, k, k)).setPosition(0, 0.014, 0)
     if (who === 3) explorer(s, who, new T.Matrix4().extractRotation(FRONT).multiply(m), 'scout')
     else explorer(s, who, place(x, y, z).multiply(m))
@@ -170,7 +172,7 @@ export function build() {
   const spot = (x, y, z, i) => { const p = V(x, y, z).applyMatrix4(FRONT), a = 0.25 * Math.sin(i * 2.1), at3 = (q, r, t) => V(q, r, t).applyMatrix4(FRONT).toArray(), end = [x + a * 0.1, y + 0.085, z + 0.1]
     edge(tube([p.toArray(), at3(x, y + 0.07, z + 0.01), at3(x + a * 0.06, y + 0.095, z + 0.05), at3(...end)], 0.0095, {n: 6, steps: 10}))
     edge(turned([[0.026, -0.03], [0.03, 0.0], [0.034, 0.012], [0.024, 0.016]], 12), {matrix: aim(at3(...end), V(a, -0.15, 1).transformDirection(FRONT).toArray())})
-    s.add('lamp', ball(0.032, 2), {at: at3(end[0] + a * 0.03, end[1] - 0.004, end[2] + 0.034), ...BULB, k: [1.8], c: '#fff4d0', smooth: 60}) }
+    s.add('lamp', ball(0.032, 1), {at: at3(end[0] + a * 0.03, end[1] - 0.004, end[2] + 0.034), ...BULB, k: [1.8], c: '#fff4d0', smooth: 60}) }
   ;[-0.62, -0.31, 0, 0.31, 0.62].forEach((x, i) => spot(X + x, 3.0 + 0.075 * (1 - (x / 0.8) ** 2) - 0.012, -0.03, i))
   ;[0.42, 0.88, 1.34].forEach((x, i) => spot(x, 2.545, -0.06, i + 5))
   // a glass drop under the sign, violet with a light in it

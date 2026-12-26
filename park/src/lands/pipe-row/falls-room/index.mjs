@@ -12,12 +12,16 @@ import * as lamps from './lamps.mjs'
 import * as cabinet from './cabinet.mjs'
 import * as cups from './cups.mjs'
 import * as stories from './stories.mjs'
+import {joined} from '../../../style/pbr/joined.mjs'
 import {LIGHT} from './light.mjs'
 export {LENS, KEY} from './light.mjs'
 
 export const ORIGIN = [-32.4, 0, -19.6]
 export const PIECES = {floor, cave, pipes, monster, hand, tank, falls, nightsilk, lamps, cabinet, cups, stories}
-export const {build, warm, light} = finishedRoom({name: 'Goo Falls', origin: ORIGIN, shade: [-7.6, -0.1, -18, 4.4, 8, 1.8], eye: [-1.4, 1.7, -5], pieces: PIECES, light: LIGHT})
+const room = finishedRoom({name: 'Goo Falls', origin: ORIGIN, shade: [-7.6, -0.1, -18, 4.4, 8, 1.8], eye: [-1.4, 1.7, -5], pieces: PIECES, light: LIGHT})
+export const {warm, light} = room
+/** apart: leave the pieces whole, for the workbench. */
+export const build = (only, apart) => (apart ? room.build(only) : joined(room.build(only)))
 
 // What the park takes away here, in the room's own frame, and where the camera has to stand for the room's own lens.
 const STAYS = /people|fig_|walkers|guest_|plinth_|podium_|map_|bin|safety|signs_|perch|fit0|packs|logo|details0|Mondomold|Mothgoo|Quantum|spout_|jelly_|end wall|streets|structure|artToys|toys30|curio0|lagoon0/
