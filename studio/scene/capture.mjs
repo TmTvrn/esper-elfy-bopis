@@ -9,7 +9,7 @@ import {inPark} from '../../park/tools/lib/browser.mjs'
 import {takeTurn} from '../../park/tools/lib/turns.mjs'
 
 /** Runs in the park's page. Points come out in the room's own frame: origin on the floor below the camera, -z ahead. */
-async function freeze({origin, box, textureSize}) {
+async function freeze({origin, box, textureSize, packs}) {
   const {world, lens} = study,
     V3 = world.position.constructor,
     M4 = world.matrix.constructor,
@@ -49,7 +49,33 @@ async function freeze({origin, box, textureSize}) {
   }
   world.updateMatrixWorld(true)
   const inside = ([x, y, z]) => x > box[0] && x < box[3] && y > box[1] && y < box[4] && z > box[2] && z < box[5]
+  // the products on the shelves, in one color each, when room.json asks for them with "packs": true
+  const goods = m => {
+    const P = m.geometry.attributes.position,
+      I = m.geometry.index?.array,
+      tone = {r: 1, g: 1, b: 1, x: 1, y: 1, z: 1, w: 1, isVector4: true, fromArray(a, i = 0) { return Object.assign(this, {x: a[i], y: a[i + 1], z: a[i + 2], w: a[i + 3], r: a[i], g: a[i + 1], b: a[i + 2]}) }}
+    for (let i = 0; i < m.instanceCount; i++) {
+      if (!m.getVisibleAt(i)) continue
+      m.getMatrixAt(i, M).premultiply(m.matrixWorld).premultiply(back)
+      if (!inside([M.elements[12], M.elements[13], M.elements[14]])) continue
+      const g = m.getGeometryRangeAt(m.getGeometryIdAt(i)),
+        from = I ? g.indexStart : g.vertexStart,
+        n = I ? g.indexCount : g.vertexCount
+      m.getColorAt(i, tone)
+      if (!sheets.has('lit|-1|1||')) sheets.set('lit|-1|1||', {p: [], c: [], u: [], n: [], order: 0})
+      const s = sheets.get('lit|-1|1||')
+      let name = names.indexOf('goods:packs')
+      if (name < 0) name = names.push('goods:packs') - 1
+      for (let k = from; k < from + n; k++) {
+        v[0].fromBufferAttribute(P, I ? I[k] : k).applyMatrix4(M)
+        if ((k - from) % 3 === 0) s.n.push(name)
+        s.p.push(v[0].x, v[0].y, v[0].z)
+        s.c.push(...[tone.r, tone.g, tone.b].map(a => Math.min(255, Math.round(255 * Math.sqrt(Math.max(0, a))))))
+      }
+    }
+  }
   world.traverse(m => {
+    if (m.isBatchedMesh) return packs && m.name === 'packs' && goods(m)
     if (!m.isMesh || !m.geometry?.attributes.position) return
     const path = []
     for (let q = m; q && q !== world; q = q.parent) {

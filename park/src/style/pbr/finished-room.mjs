@@ -62,7 +62,7 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
     for (const c of others) c.visible = true
     const old = group.getObjectByName('halos')
     if (old) (old.removeFromParent(), old.geometry.dispose(), old.material.dispose())
-    group.add(halos(group, m => m.name === 'pbr lamp'))
+    group.add(halos(group, m => m.name === 'pbr lamp', light.halo))
   }
   return {build, warm, light: lit}
 }

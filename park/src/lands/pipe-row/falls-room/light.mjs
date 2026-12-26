@@ -1,0 +1,35 @@
+// Where the light of Goo Falls comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
+const AMBER = '#ffae48',
+  GOO = '#a8ff30'
+export const LIGHT = {
+  // no window here: the dome is the glow of the goo behind the monster, thrown over the left half of the hall
+  dome: {at: [-5.4, 4.7, -7.2], radius: 1.1, color: '#8ee02a', power: 3},
+  beams: [
+    {from: [2.14, 3.4, -3.9], to: [2.0, 0.6, -3.9], wide: [0.28, 1.0], color: '#ffb45a', power: 0.16},
+    {from: [1.84, 3.6, -6.4], to: [1.8, 0.8, -6.4], wide: [0.22, 0.9], color: '#ffb45a', power: 0.12},
+  ],
+  fill: {above: '#43506a', below: '#4d5a2c', power: 2.3},
+  front: {from: [0.25, 0.35, 1], color: '#e8b8a0', power: 1.5},
+  lamps: [
+    {at: [2.14, 3.4, -3.9], color: AMBER, power: 3.4, size: 0.12}, // 0 the large yellow lamp, front
+    {at: [1.84, 3.66, -6.4], color: AMBER, power: 2.6, size: 0.1}, // 1 second
+    {at: [1.68, 3.44, -8.9], color: AMBER, power: 2.0, size: 0.1}, // 2 third
+    {at: [1.53, 3.55, -11.4], color: AMBER, power: 1.8, size: 0.1}, // 3 fourth
+    {at: [-1.11, 5.12, -8.3], color: AMBER, power: 1.8, size: 0.1}, // 4 over the walkway, behind the hand
+    {at: [-1.2, 4.1, -11.05], color: AMBER, power: 1.8, size: 0.1}, // 5 over the walkway, farther
+    {at: [-1.6, 3.7, -15.2], color: AMBER, power: 1.8, size: 0.12}, // 6 in the gate at the end
+    {at: [-3.6, 0.42, -5.0], color: AMBER, power: 0.55, size: 0.12}, // 7 port lamp of the tank, near
+    {at: [-3.3, 0.45, -2.72], color: AMBER, power: 0.45, size: 0.12}, // 8 port lamp in the foot under Geyser
+    {at: [-3.75, 1.75, -4.1], color: GOO, power: 1.3, size: 0.4}, // 9 goo light of the near tank windows, on Geyser and the grating
+    {at: [-3.4, 1.6, -7.2], color: GOO, power: 1.5, size: 0.4}, // 10 goo light of the far windows
+    {at: [-3.9, 2.9, -9.8], color: GOO, power: 3.0, size: 0.5}, // 11 the curtain, near end
+    {at: [-3.9, 2.9, -13.4], color: GOO, power: 3.0, size: 0.5}, // 12 the curtain, far end
+    {at: [-2.2, 3.6, -3.4], color: GOO, power: 1.4, size: 0.4}, // 13 goo between the claws, light from below on the hand
+    {at: [2.75, 1.9, -4.3], color: '#ff8c5a', power: 1.5, size: 0.4}, // 14 the cabinet, on wave and scout
+    {at: [1.0, 1.2, -4.2], color: '#8a4cff', power: 0.9, size: 0.3}, // 15 violet from the oil film, inside the wave
+  ],
+}
+/** How the lens looks at this room: no drawn edges, clear and slightly damp air, shade that stays neutral instead of turning blue. */
+export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.03, 0.0008], sat: 1.02, expose: 1.2, dusk: 0, shade: [0.97, 1.0, 0.98]}
+/** How light the park keeps this hall (render/light.mjs, 80 is as painted). Only its own floor: the Loop walks past above. */
+export const KEY = {storeys: [1], key: 22}

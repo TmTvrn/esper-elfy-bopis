@@ -6,9 +6,9 @@ import {buildGumRoll, buildGumCuff, buildTooth, buildSocket, buildBulb, buildToo
 
 export const ready = true
 
-const FRONT_GUM = {...GUM, a: '#a01834', b: '#4a0812', c: '#5c0c1c', wear: 0, rough: 0.2, smooth: 80}
+const FRONT_GUM = {...GUM, a: '#8c0f30', b: '#3c0510', c: '#4a0618', wear: 0, rough: 0.13, smooth: 80}
 const BACK_GUM = {...GUM, a: '#520812', b: '#240308', c: '#3a0610', wear: 0, smooth: 80}
-const STAINED_TOOTH = {...TOOTH, b: '#a0561c', k: [0.6, 0.35, 0.72], rough: 0.14, smooth: 34}
+const STAINED_TOOTH = {...TOOTH, a: '#e6bd78', b: '#94480f', c: '#fbe4b0', k: [0.55, 0.35, 0.66], rough: 0.1, smooth: 34}
 
 // Mouth focal point that the 14 teeth point toward (z = -9.9 plane)
 const MOUTH_CENTER = [0.42, 1.48]
@@ -94,8 +94,8 @@ export function build() {
   const mainGum = buildGumRoll(frontCurve, {
     steps: 108,
     ringSegs: 16,
-    radiusXY: 0.35,
-    radiusZ: 0.38,
+    radiusXY: 0.2,
+    radiusZ: 0.3,
     rootUs,
     swell: 0.34,
     inwardFlare: 0.32,
@@ -116,8 +116,8 @@ export function build() {
   const backGum = buildGumRoll(backCurve, {
     steps: 68,
     ringSegs: 12,
-    radiusXY: 0.22,
-    radiusZ: 0.24,
+    radiusXY: 0.16,
+    radiusZ: 0.2,
     rootUs,
     swell: 0.22,
     inwardFlare: 0.20,
@@ -180,9 +180,9 @@ export function build() {
 
     // Sit cleanly on the outer-front rim of the thicker wet gum roll
     const at = [
-      p.x + out.x * 0.22,
-      Math.max(1.06, p.y + out.y * 0.22),
-      p.z + 0.34,
+      p.x + out.x * 0.1,
+      Math.max(1.06, p.y + out.y * 0.1),
+      p.z + 0.27,
     ]
     const aim = new T.Vector3(out.x * 0.44, out.y * 0.44, 0.90).normalize()
     const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), aim)
