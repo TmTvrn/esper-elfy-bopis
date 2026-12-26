@@ -61,7 +61,7 @@ export function build() {
   const shape = new T.SplineCurve([[0, -long], [R * 0.6, -long + R * 0.18], [R, -long + R * 0.95], [R * 0.72, -long + R * 1.9], [R * 0.34, -long + R * 2.8], [0.026, -long * 0.18], [0.034, 0.03]].map(p => new T.Vector2(...p))).getPoints(26).map(p => [Math.max(0, p.x), p.y])
   const drop = turned(shape, 30)
   drop.setAttribute('uv', new T.Float32BufferAttribute(Array.from({length: drop.attributes.position.count}, (_, i) => [0.24 + 0.1 * Math.sin(Math.atan2(drop.attributes.position.getX(i), drop.attributes.position.getZ(i)) + 4 * drop.attributes.position.getY(i)), drop.attributes.position.getY(i)]).flat(), 2))
-  s.add('silk', drop, {into: 'drop', ...FILM})
+  s.add('silk', drop, {into: 'drop', ...SILK, k: [1, 0.9, 0.4]})
   // the lamp that looks out of the wave
   {
     const p = seen([450, 388], -4.62), z = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => at(PI / 2 - 0.5 + i * 0.2, 0.36)).reduce((a, b) => (Math.abs(a.x - p.x) < Math.abs(b.x - p.x) ? a : b)).z, m = aim([p.x, p.y, z - 0.03], [-0.26, 0.02, 1], [0, 1, 0])

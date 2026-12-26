@@ -75,6 +75,7 @@ export const RECIPES = {
     high: 'return (n3(q*vec3(3.,3.,3.))-.5)*.0016;',
     paint: `float swirl=fbm(p*.7+2.*vec3(n3(p*.6),0.,n3(p*.6+9.)));col=mix(uB,uA,smoothstep(.25,.75,swirl))*(.9+.2*mid);
       col*=vec3(.44,.66,.62);float veins=net(p.xz*.55+swirl*.9+.35*vec2(n3(p*1.3),n3(p*1.3+7.)),0.);col=mix(col,uC,veins*.22*uK.x*big*1.4);
+      if(uK.y>0.){float cloud=fbm(p*9.+2.*swirl)*.65+fbm(p*31.)*.35,grit=n3(p*120.);col*=mix(1.,.62+.76*cloud+.2*(grit-.5)*uNear,uK.y);col=mix(col,uB*.42,uK.y*.55*smoothstep(.055,.0,abs(fbm(p*1.7+11.)-.5))*smoothstep(.35,.65,mid));}
       float foot=smoothstep(.55,.85,fbm(p*vec3(1.1,1.,1.1)+20.))*wear;rough=uRough+.22*foot+.07*(fine-.5);coat=1.-.4*foot;col=mix(col,col*1.12+.012,foot);`,
   },
   // Pale stone, plaster, shell and dried salt: soft edges, pores, darker where it is damp. uA stone, uB damp, uC a second mineral.

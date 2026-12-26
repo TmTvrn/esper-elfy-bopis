@@ -56,8 +56,11 @@ export function night(panes) {
           vec3 dark=k==0?${rgb('#43348c')}:${rgb('#2c2668')},rose=k==0?${rgb('#a8589c')}:${rgb('#7c4490')};
           float rib=abs(fract(q.x/(wide*max(bell(s),.05))*2.5)-.5)*2.;
           c=mix(c,mix(dark,rose,clamp(.55*smoothstep(.2,1.,q.x/wide*-1.)+.3*s+.12*rib,0.,1.)),max(in_,skirt));
-          vec2 w=vec2(q.x*4.6+.5,(rim-q.y)*3.4-.35),wi=floor(w);w=fract(w)-.5;float arch=w.y<-.05?length(w-vec2(0.,-.05)):max(abs(w.x),w.y-.02),lit=smoothstep(.36,.24,arch)*step(wi.y,2.)*step(0.,wi.y);
-          c=mix(c,mix(dark*.8,${rgb('#ffab58')}*(1.05+.5*h31(vec3(wi.x+wi.y*7.,id,2.))),lit*step(.3,h31(vec3(wi.x+wi.y*7.,id,6.)))),room_);
+          // under it a room of paper, lit from inside, between dark ribs
+          float deep=(rim-q.y)/1.15,belly=sqrt(max(.02,1.-pow(abs(min(deep,.45)*2.-.9),2.4)*.75))*wide*.5;room_=smoothstep(aa,-aa,abs(q.x)-belly)*step(q.y,rim)*step(deep,3.);
+          vec2 w=vec2(q.x/belly*2.6,deep*3.4-.35),wi=floor(w);w=(fract(w)-.5)*vec2(1.1,1.);float eye=smoothstep(.26,.17,length(w)),ring_=smoothstep(.34,.29,length(w)),on=step(.4,h31(vec3(wi,id+3.)));
+          vec3 hull=mix(dark*.75,rose*.8,.5-.5*q.x/belly);hull=mix(hull,dark*.4,ring_);
+          c=mix(c,mix(hull,mix(${rgb('#ff8a3c')},${rgb('#ffe0a0')},smoothstep(.3,0.,length(w))),eye*on),room_);
           vec2 b=vec2(fract(q.x*2.6)-.5,(q.y-rim-.03)*2.6);float bulb=exp(-dot(b,b)*26.)*step(abs(q.x),wide);c+=${rgb('#ffb060')}*bulb*1.1;
           c+=${rgb('#ffc878')}*(smoothstep(.12+aa,.12-aa,length(q-vec2(0.,top+.08)))+.35*exp(-length(q-vec2(0.,top+.08))*4.));
           c+=${rgb('#ff8a4a')}*.13*exp(-abs(q.y-rim+.5)*1.1)*exp(-abs(q.x)*.45);
@@ -65,8 +68,8 @@ export function night(panes) {
         // round trees, then stalks with their lantern pods, then the hedge in front
         p=AT(7.);h=1.7+1.5*fbm(vec3(p.x*.33,5.,0.))+.32*abs(sin(p.x*1.7+3.*n3(vec3(p.x*.6,1.,1.))));float leafy=fbm(vec3(p*5.,3.));
         c=mix(c,mix(${rgb('#20244e')},${rgb('#3c4a7c')},smoothstep(.35,.75,leafy)*smoothstep(h-1.4,h,p.y)),smoothstep(px*2.,-px*2.,p.y-h+.12*(leafy-.5)));
-        {vec2 g=p*vec2(1.6,1.9),i=floor(g),o=vec2(h31(vec3(i,1.)),h31(vec3(i,2.)))*.7-.35;float on=step(.6,h31(vec3(i,5.)));c+=${rgb('#ffb468')}*on*(exp(-dot(fract(g)-.5-o,fract(g)-.5-o)*120.)*2.1+.16*exp(-length(fract(g)-.5-o)*7.))*smoothstep(h+.2,h-.3,p.y);}
-        {vec2 g=p*vec2(4.3,4.9)+3.,i=floor(g),o=vec2(h31(vec3(i,11.)),h31(vec3(i,12.)))*.7-.35;float on=step(.62,h31(vec3(i,15.)))*(.4+.6*h31(vec3(i,16.)));c+=${rgb('#ffa050')}*on*exp(-dot(fract(g)-.5-o,fract(g)-.5-o)*110.)*1.5*smoothstep(h+.1,h-.3,p.y)*smoothstep(.9,1.7,p.y);}
+        {vec2 g=p*vec2(1.6,1.9),i=floor(g),o=vec2(h31(vec3(i,1.)),h31(vec3(i,2.)))*.7-.35;float on=step(.6,h31(vec3(i,5.)));c+=${rgb('#ffb468')}*on*(exp(-dot(fract(g)-.5-o,fract(g)-.5-o)*110.)*2.8+.3*exp(-length(fract(g)-.5-o)*7.))*smoothstep(h+.2,h-.3,p.y);}
+        {vec2 g=p*vec2(4.3,4.9)+3.,i=floor(g),o=vec2(h31(vec3(i,11.)),h31(vec3(i,12.)))*.7-.35;float on=step(.62,h31(vec3(i,15.)))*(.4+.6*h31(vec3(i,16.)));c+=${rgb('#ffa050')}*on*exp(-dot(fract(g)-.5-o,fract(g)-.5-o)*110.)*2.6*smoothstep(h+.1,h-.3,p.y)*smoothstep(.9,1.7,p.y);}
         p=AT(4.);
         for(int i=0;i<${PODS.length};i++){
           vec2 q=(p-PODS[i].xy)/PODS[i].z;if(abs(q.x)>2.2)continue;float a=px*1.45;

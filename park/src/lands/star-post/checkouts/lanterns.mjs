@@ -6,7 +6,7 @@ import {DARK_GOLD} from './looks.mjs'
 // So close to the flame brass would shine white, so it is older and darker here than on the signs.
 const GOLD = {...DARK_GOLD, a: '#7c5220', b: '#2e1c0c', rough: 0.17, wear: 0.3},
   HOODS = {...DARK_GOLD, a: '#4a3428', b: '#20160f'},
-  BULB = {a: '#ff8e2c', b: '#c8641c', c: '#ffd284', k: [1.25]}
+  BULB = {a: '#ff8e2c', b: '#c8641c', c: '#ffd284', k: [1.9]}
 
 const hex = (r, y, k) => [r * Math.sin((k * PI) / 3), y, r * Math.cos((k * PI) / 3)]
 const PANES = [[0.17, 0.255], [0.205, 0.3], [0.245, 0.585], [0.225, 0.615]],
