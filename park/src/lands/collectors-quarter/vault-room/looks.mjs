@@ -1,0 +1,36 @@
+// The colors every piece of the vault shares, so that all brass is one brass. Use: s.add('brass', shape, {at: […], ...BRASS}).
+export const BRASS = {a: '#e8a04a', b: '#4a2810', c: '#6a6a4a', wear: 0.35} // brass: rims, frames, letters' edges
+export const OLD_BRASS = {a: '#a07038', b: '#2c1a0a', c: '#4a5a42', wear: 0.4} // brass: beams, pipes, backs, kick plates
+export const STEEL = {a: '#a9a4b0', b: '#3c3844', c: '#6a4a30', wear: 0.35} // steel: collars, axles, casters
+export const LACQUER = {a: '#074a2c', b: '#031a10', c: '#053220', wear: 0.25} // enamel: emerald ceiling fields, columns
+export const SPIRAL = {a: '#43781c', b: '#173610', c: '#6a9c2a', wear: 0.25} // enamel: the raised spiral arms
+export const BOTTLE = {a: '#0c3a22', b: '#041208', c: '#072616', wear: 0.3, rough: 0.4} // enamel: dark green arches and frames
+export const NAVY = {a: '#1b2450', b: '#0b0e22', c: '#141a3c', wear: 0.25} // enamel: band of the sign, dials
+export const WINE = {a: '#521026', b: '#1c050e', c: '#4a1024', wear: 0.3} // enamel: pedestals, counters
+export const RED = {a: '#c0202c', b: '#3a0a10', c: '#8c141e', wear: 0.25} // enamel: spokes and small accents
+export const NIGHT = {a: '#241c30', b: '#0e0a14', c: '#181222', wear: 0.3} // enamel: inside of the case, top board
+export const CREAM = {a: '#f4e6c8', b: '#8a6a40', c: '#fff6e0', wear: 0.2} // enamel: faces of the letters
+export const PLUM = {a: '#54204e', b: '#1a0820', c: '#a8589a', k: [1]} // velvet: curtains and banners
+export const CRIMSON = {a: '#8c1230', b: '#26040e', c: '#ff6a62', k: [1]} // velvet: the rope and the pads
+export const GREEN_STONE = {a: '#143026', b: '#060f0e', c: '#4a7a62', k: [1], rough: 0.14} // resin: floor, green fields
+export const VIOLET_STONE = {a: '#2e1840', b: '#0e0718', c: '#6a4688', k: [1], rough: 0.14} // resin: floor, violet fields
+export const MOULD = {a: '#8a6a94', b: '#3c2c4a', c: '#a88ab0', wear: 0.3} // stone: the giants in the east wall
+export const BULB = {a: '#ffb23c', c: '#ffe9b0', k: [1.3]} // lamp: warm bulbs and hoods
+export const OPAL = {a: '#ffb64a', c: '#fff0c4', k: [0.9]} // lamp: the opals in the spiral arms
+export const MINT = {a: '#1fd6a0', c: '#a8ffe0', k: [0.9]} // lamp: the light grooves of the crown, nothing else
+export const CLEAR = {a: '#ffe9cc', b: '#c98a4a', c: '#ffffff', k: [0.05]} // glass: boxes, flasks, bells
+/** The colored glass collar of each pipe, and the light of its bay, from left to right. */
+export const JEWELS = ['#e0242c', '#12a884', '#7a35d8', '#ffab22', '#e0245c', '#2f5ee8', '#ffc81e']
+/** Where the seven stand: the middle of each bay, on the deck at DECK. The hero stands a step forward. */
+export const BAYS = [-2.25, -1.16, -0.07, 1.5, 3.07, 4.16, 5.25]
+export const DECK = 2.28
+/** Vinyl of the cast. Glossy parts: coat 0.9, rough 0.2. Matte parts: coat 0.1, rough 0.6. */
+export const CAST = {
+  slate: '#2a3346', chalk: '#f2ead8', // Chalkfiend
+  honey: '#e0801c', goggle: '#1fb4a8', bone: '#ecdcc0', // Honeyknuckle
+  ice: '#7cbfe0', cobalt: '#2f4a9c', lilac: '#8c62d0', // Spiral Reef
+  petrol: '#16303a', vermilion: '#d0281e', fang: '#f6e8c8', iris: '#1c9a5c', furnace: '#ff7a1c', // Zippermaw
+  lime: '#8cb81c', grape: '#7a34b8', // Thumbsquish
+  coral: '#c42a2a', ivory: '#eadcc0', // Coralhammer
+  lavender: '#9a62d0', kettle: '#e09a34', // Twinhead Keybot
+}
