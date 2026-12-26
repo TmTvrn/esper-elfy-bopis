@@ -1,5 +1,5 @@
 // The wall beside desk 1, opposite the shelves: plum piers, green panels and two racks of pigeonholes where letters wait for their lane. It is part of
-// the piece `walls`. The clock, the mended dial and the bin before it are the park's. Nothing reaches farther into the way than x -5.46 below y 2.2.
+// the piece `walls`. The clock is in clocks.mjs. The mended dial and the bin before it are the park's. Nothing reaches farther into the way than x -5.46 below y 2.2.
 import {T, block, slab, turned, hull, ring, PI} from '../../../style/pbr/kit.mjs'
 import {GOLD, DARK_GOLD, TIMBER, PAPER, WRAPS} from './looks.mjs'
 import {lantern} from './lanterns.mjs'
