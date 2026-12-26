@@ -72,10 +72,10 @@ export function buildCapsuleWall() {
   // The lit chiller panel and the cans of S1/W are food-era leftovers; this panel stands in front and hides them completely.
   const tiers = [Y, Y + 0.84, Y + 1.68],
     TOP = Y + 2.42
-  const tint = ['#fffaf0', '#f4fff8', '#faf4ff']
+  const tint = ['#7a4428', '#6c3a30', '#744a2c'] // warm wood in lamp light: a white wall would outshine the planet machine
   shadow(metal, XB - 0.32, 6, 0.72, 9.08, 0.11)
   tiers.forEach((yt, t) => P('box', 0.015, yt + 0.42, 6, 0.03, 0.84, 9.0, tint[t], 0, 0, 0, true))
-  P('box', 0.015, TOP + 0.03, 6, 0.03, 0.06, 9.0, '#fffaf0', 0, 0, 0, true)
+  P('box', 0.015, TOP + 0.03, 6, 0.03, 0.06, 9.0, '#7a4428', 0, 0, 0, true)
   // Navy-and-brass floor plinth along the capsule wall toe-kick.
   P('box', 0.26, Y + 0.028, 6, 0.52, 0.056, 9.06, deep)
   P('box', 0.525, Y + 0.032, 6, 0.02, 0.032, 9.08, GOLD, 0, 0, 0, true)

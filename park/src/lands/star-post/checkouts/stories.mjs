@@ -228,7 +228,7 @@ export function build() {
       field = [[-w + 0.055, -h + 0.055], [w - 0.055, -h + 0.055], [w - 0.055, h - 0.055], [-w + 0.055, h - 0.055]]
     put('brass', slab(frame, 0.05, 0.014, {holes: [field.slice().reverse()]}), GOLD)
     put('brass', ridge(frame.map(([a, b]) => [a * 0.965, b * 0.975]), 0.014, 0.012, true), GOLD, undefined, move(0, 0, 0.048))
-    put('cloth', slab(frame.map(([a, b]) => [a * 0.93, b * 0.95]), 0.012, 0), {a: '#6e4a38', b: '#3a241c', c: '#8a6450', k: [420, 0.8]})
+    put('cloth', slab(frame.map(([a, b]) => [a * 0.93, b * 0.95]), 0.012, 0), {a: '#8a6844', b: '#4a3422', c: '#a88a60', k: [420, 0.8]})
     for (const a of [-1, 1]) for (const b of [-1, 1]) put('brass', block(0.085, 0.085, 0.07, 0.014), GOLD, undefined, move(a * (w - 0.026), b * (h - 0.026), 0.028)), put('enamel', stud(0.015, 8).rotateX(PI / 2), GILD, undefined, move(a * (w - 0.026), b * (h - 0.026), 0.063))
     // the crown: two swept bars and the star
     for (const e of [-1, 1]) put('brass', tube([[e * 0.27, h, 0.02], [e * 0.2, h + 0.03, 0.025], [e * 0.13, h + 0.1, 0.028], [e * 0.06, h + 0.115, 0.03], [e * 0.04, h + 0.075, 0.03], [e * 0.075, h + 0.06, 0.03]], t => 0.02 - 0.009 * t, {n: 7, steps: 16}), GOLD)

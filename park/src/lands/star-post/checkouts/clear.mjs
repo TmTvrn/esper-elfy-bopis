@@ -11,7 +11,7 @@ export const CLEARS = {
   rings: [old([-0.95, 3.6, 0.6, 6.75, 4.6, 5.4], /starpost0/), old([-0.5, 3.15, 0.6, 5.6, 3.65, 5.7], /starpost0>Post office . enamel/)] /* the second box: the paper rocket and the lowest bits of the old tracks */,
   sun: [old([1.7, 3.1, 1.7, 4.2, 4.12, 4.2], /starpost0/), old([0.4, 3.05, 3.3, 2.8, 4.1, 5.1], /starpost0/), old([-0.6, 3.3, 2.6, 0.4, 3.95, 3.9], /starpost0/), old([2.8, 3.1, 4, 5, 4.05, 5.6], /starpost0/)],
   drum: [old([7.3, 2.45, -0.1, 12.5, 4.65, 5.2], /starpost0/)],
-  kiosk: [old([11, 0.02, 2.6, 13.6, 3.5, 5.3], /self pay/), old([8.9, 0.02, 4.2, 9.9, 2.1, 5], /self pay/)],
+  kiosk: [old([11, 0.02, 2.6, 13.6, 3.5, 5.3], /self pay/), old([8.9, 0.02, 4.2, 9.9, 2.1, 5], /self pay/), ...[[8.8, 0, 0.4, 12.3, 1.3, 1.2], [15.3, 0, 1.8, 15.9, 1.3, 6.8]].map(box => ({box, only: /queue_star/}))] /* the plain queue posts: kiosk.mjs sets brass ones in the same spots */,
   hanging: [
     old([-5.5, 2.2, -1.3, 7.3, 4.6, 9.2], /burger1/),
     old([6, 1.4, -2.3, 20.3, 4.65, 9.2], /pneumatic tubes/),

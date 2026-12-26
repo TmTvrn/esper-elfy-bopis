@@ -42,7 +42,7 @@ function earRing(R, wide, high, shift, turn) {
 }
 /** One arm of the rib branch, with a knuckle at its root. */
 function arm(s, pts, r0, r1) {
-  s.add('stone', tube(pts, t => r0 + (r1 - r0) * t ** 0.8 + 0.18 * r0 * Math.exp(-(((t - 0.02) / 0.05) ** 2)) + 0.06 * r0 * Math.sin(t * 40), {n: 7, steps: 5 * (pts.length - 1) + 2}), {smooth: 50, ...BONE})
+  s.add('stone', tube(pts, t => r0 + (r1 - r0) * t ** 0.8 + 0.18 * r0 * Math.exp(-(((t - 0.02) / 0.05) ** 2)) + 0.06 * r0 * Math.sin(t * 40), {n: 6, steps: 4 * (pts.length - 1) + 1}), {smooth: 50, ...BONE})
 }
 export function build() {
   const s = new Set3('westwall'),

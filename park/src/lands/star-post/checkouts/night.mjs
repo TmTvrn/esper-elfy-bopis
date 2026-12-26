@@ -60,7 +60,7 @@ export function night(panes) {
           float deep=(rim-q.y)/1.15,belly=sqrt(max(.02,1.-pow(abs(min(deep,.45)*2.-.9),2.4)*.75))*wide*.5;room_=smoothstep(aa,-aa,abs(q.x)-belly)*step(q.y,rim)*step(deep,3.);
           vec2 w=vec2(q.x/belly*2.6,deep*3.4-.35),wi=floor(w);w=(fract(w)-.5)*vec2(1.1,1.);float eye=smoothstep(.26,.17,length(w)),ring_=smoothstep(.34,.29,length(w)),on=step(.4,h31(vec3(wi,id+3.)));
           vec3 hull=mix(dark*.75,rose*.8,.5-.5*q.x/belly);hull=mix(hull,dark*.4,ring_);
-          c=mix(c,mix(hull,mix(${rgb('#ff8a3c')},${rgb('#ffe0a0')},smoothstep(.3,0.,length(w))),eye*on),room_);
+          c=mix(c,mix(hull,mix(${rgb('#e8682c')},${rgb('#ffcc80')},smoothstep(.22,0.,length(w)))*.85,eye*on),room_);
           vec2 b=vec2(fract(q.x*2.6)-.5,(q.y-rim-.03)*2.6);float bulb=exp(-dot(b,b)*26.)*step(abs(q.x),wide);c+=${rgb('#ffb060')}*bulb*1.1;
           c+=${rgb('#ffc878')}*(smoothstep(.12+aa,.12-aa,length(q-vec2(0.,top+.08)))+.35*exp(-length(q-vec2(0.,top+.08))*4.));
           c+=${rgb('#ff8a4a')}*.13*exp(-abs(q.y-rim+.5)*1.1)*exp(-abs(q.x)*.45);
