@@ -106,15 +106,15 @@ function bigFlask(s) {
     P = t => {
       const a = -0.6 + t * 1.75 * TAU,
         r = t < 0.62 ? 0.05 + 0.125 * Math.cos((t / 0.62) * (PI / 2)) : 0.05
-      return [Math.min(r, 0.085) * Math.cos(a), 0.17 + 0.74 * t, r * Math.sin(a)]
+      return [Math.min(r, 0.062) * Math.cos(a), 0.17 + 0.74 * t, r * Math.sin(a)]
     },
     N = 46
-  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.07 - 0.04 * t ** 0.8, {n: 8, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
+  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.084 - 0.045 * t ** 0.8, {n: 8, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
   for (let i = 4; i < 26; i += 1.5) {
     const t = i / 30,
       [x, y, z] = P(t),
       l = Math.hypot(x, z),
-      out = 1 + (0.056 - 0.034 * t ** 0.8) / l
+      out = 1 + (0.068 - 0.038 * t ** 0.8) / l
     s.add('brass', ball(0.0085 - 0.003 * t, 0), {...o, at: [x * out, y, z * out], ...BRASS})
   }
   const tip = P(1)
