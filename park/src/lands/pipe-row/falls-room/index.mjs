@@ -14,21 +14,30 @@ import * as cups from './cups.mjs'
 import * as stories from './stories.mjs'
 import * as gloop from './gloop.mjs'
 import * as aisle from './aisle.mjs'
+import * as friends from './friends.mjs'
 import {joined} from '../../../style/pbr/joined.mjs'
+import {dropUnseen} from '../../../style/pbr/unseen.mjs'
 import {LIGHT} from './light.mjs'
 export {LENS, KEY} from './light.mjs'
 
 export const ORIGIN = [-32.4, 0, -19.6]
-export const PIECES = {floor, cave, pipes, monster, hand, tank, falls, nightsilk, lamps, cabinet, cups, stories, gloop, aisle}
+/** Where the eyes of guests can be, in the room's own frame. */
+const EYES = [-3.6, 0.3, -17.6, 3.3, 2.6, 7]
+export const PIECES = {floor, cave, pipes, monster, hand, tank, falls, nightsilk, lamps, cabinet, cups, stories, gloop, aisle, friends}
 const room = finishedRoom({name: 'Goo Falls', origin: ORIGIN, shade: [-7.6, -0.1, -18, 4.4, 8, 1.8], eye: [-1.4, 1.7, -5], pieces: PIECES, light: LIGHT})
 export const {warm, light} = room
 /** apart: leave the pieces whole, for the workbench. */
-export const build = (only, apart) => (apart ? room.build(only) : joined(room.build(only)))
+export const build = (only, apart) => {
+  const group = room.build(only)
+  if (!!apart) dropUnseen(group, EYES) // a piece drawn alone from behind stays whole
+  return apart ? group : joined(group)
+}
 
 // What the park takes away here, in the room's own frame, and where the camera has to stand for the room's own lens.
 const STAYS = /people|fig_|walkers|guest_|plinth_|podium_|map_|bin|safety|signs_|perch|fit0|packs|logo|details0|Mondomold|Mothgoo|Quantum|spout_|jelly_|end wall|streets|structure|artToys|toys30|curio0|lagoon0/
 const OLD = /sluice0|goo0|moves0|water|glow/
 export const CLEAR = [
+  {box: [-7.7, -0.05, -16.6, 4.4, 10.9, 0.5], only: /Light shafts/}, // a green haze over everything; the room has beams of its own
   {box: [-7.7, -0.05, -10, 0.66, 1.76, 0.5], only: OLD, not: STAYS}, // grating and tank up to the brim of Quiver Glop
   {box: [-7.7, -0.05, -16.6, 0.66, 1.76, -12.3], only: OLD, not: STAYS},
   {box: [-7.7, -0.05, -12.3, 0.66, 1.2, -10], only: OLD, not: STAYS}, // Quiver Glop stands on the tank here and stays
@@ -44,6 +53,12 @@ export const CLEAR = [
   {box: [0.4, -0.05, -14.3, 3.2, 6.6, -0.4], only: /Nightsilk|goo0|moves0/, not: STAYS}, // trough, wave, vat
   {box: [2.9, -0.05, -5.95, 4.3, 3.75, -2.4], only: /Nightsilk/, not: STAYS}, // cabinet
   {box: [-3.76, -0.05, -16.4, 0.3, 0.1, 0.5], only: /Mondomold/}, // its painted arrow would shine up through our grating
-  {only: /goo jaw|Goo Sluice · lump/},
+  {box: [-7.7, -0.05, -16.6, 0.66, 5.95, 0.5], only: /goo jaw|Goo Sluice · lump/},
+  // figures and stands built anew: the picture goes, name plates, touch areas and falls stay
+  {box: [-3.8, -0.05, -4.2, -2.4, 3.2, -2.7], only: /fig_geyser/},
+  {box: [-3.8, -0.05, -4.2, -2.4, 0.62, -2.7], only: /plinth_/},
+  {box: [-3.8, -0.05, -2, -1.195, 2.6, 0.8], only: /podium_pipe|fig_big_gloop/},
+  {box: [-3.8, -0.05, -12.6, -2.66, 0.6, -7], only: /plinth_/},
+  {box: [-3.8, 0.3, -12.6, -2.4, 2.4, -7], only: /fig_(wrack|plasmo)/},
 ]
 export const INSIDE = [-7.4, 0, -17.5, 4.2, 5.6, 0.2]

@@ -16,7 +16,7 @@ const FLOW = [
 const smooth = (a, b, x) => T.MathUtils.smoothstep(x, a, b)
 
 /** The skin of the wave. around, along: how fine. Gives the shape and at(angle, t, out), a place on it. */
-function wave(around = 54, along = 60) {
+function wave(around = 44, along = 48) {
   const line = i => new T.CatmullRomCurve3(FLOW.map(f => (i < 2 ? f[i].length > 2 ? V(f[i]) : seen(f[i], f[2]) : V(f[3], 0, 0))), false, 'centripetal'), back = line(0), hollow = line(1), n = FLOW.length - 1
   const swell = line(2), wide = t => swell.getPoint(t).x
   const at = (a, t, out = 0) => {
@@ -34,7 +34,7 @@ function wave(around = 54, along = 60) {
 }
 /** The pool: nearly flat, with rings where something stands or falls into it. */
 function pool(x0, x1, z0, z1, y) {
-  const n = 14, m = Math.round((z0 - z1) / 0.075), pos = [], uv = [], rings = [[1.76, -4.6, 0.33, 0.011], [1.3, -5.4, 1.35, 0.016], [1.45, -10.1, 0.8, 0.012]]
+  const n = 12, m = Math.round((z0 - z1) / 0.1), pos = [], uv = [], rings = [[1.76, -4.6, 0.33, 0.011], [1.3, -5.4, 1.35, 0.016], [1.45, -10.1, 0.8, 0.012]]
   const spot = (i, j) => {
     const x = x0 + ((x1 - x0) * i) / n, z = z0 + ((z1 - z0) * j) / m
     let h = 0.005 * Math.sin(z * 3.1 + x * 2.2) + 0.003 * Math.sin(z * 7.3 - x * 5)
@@ -55,7 +55,7 @@ export function build() {
   const {geo, at} = wave()
   s.add('silk', geo, FILM)
   const C = V(1.35, 0.4, -5.45), small = new T.Matrix4().compose(V(1.38, 0.4, -10.15), new T.Quaternion(), V(0.72, 0.6, 0.66)).multiply(new T.Matrix4().makeTranslation(-C.x, -C.y, -C.z))
-  s.add('silk', wave(26, 28).geo, {matrix: small, ...FILM})
+  s.add('silk', wave(22, 22).geo, {matrix: small, ...FILM})
   // the drop, on a neck that thins out. It is a part of its own, because it swells
   const neck = at(0, 1).lerp(at(PI, 1), 0.5), tip = seen([946, 664], -4.6), long = neck.y - tip.y, R = 0.104
   s.part('drop', neck.toArray())
