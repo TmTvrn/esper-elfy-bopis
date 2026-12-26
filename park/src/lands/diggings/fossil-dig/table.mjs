@@ -146,9 +146,9 @@ export function build() {
   {
     const x = 0.425, y = 0.955, lie = new T.Matrix4().compose(new T.Vector3(x, y + 0.012, -2.995), new T.Quaternion().setFromEuler(new T.Euler(-0.13, 0, 0.015)), new T.Vector3(1, 1, 1))
     const plate = hewn(0.012, brick([0, 0.205, 0], [0.17, 0.2, 0.038], 0.02), [[[1, 0.9, 0], 0.355], [[-1, 0.5, 0.1], 0.275], [[-0.8, 1.2, 0.2], 0.33], [[1, -0.35, 0], 0.13], [[-1, -0.7, 0], 0.115], [[0.12, 1, 0], 0.398]]),
-      drop = a => { const [c, d] = [Math.sin(a), Math.cos(a)], o = [0.0, 0.215]; return limb([o[0] + c * 0.088, o[1] + d * 0.088, 0.042], [o[0] + c * 0.126, o[1] + d * 0.126, 0.046], 0.028, 0.04) }
-    const print = (a, b, z) => { const d = Math.hypot(Math.hypot(a, b - 0.215) - 0.044, z - 0.034) - 0.024; return d }
-    s.add('stone', sculpt(lumpy(0.002, 0.05, carve(0.005, plate, print, drop(0), drop(2.09), drop(-2.09)), 3), {lo: [-0.18, 0, -0.045], hi: [0.18, 0.41, 0.045], cell: 0.0115}), {matrix: lie, smooth: 38, ...PLASTER})
+      drop = a => { const [c, d] = [Math.sin(a), Math.cos(a)], o = [0.0, 0.215]; return limb([o[0] + c * 0.088, o[1] + d * 0.088, 0.046], [o[0] + c * 0.126, o[1] + d * 0.126, 0.05], 0.028, 0.04) }
+    const print = (a, b, z) => { const d = Math.hypot(Math.hypot(a, b - 0.215) - 0.044, z - 0.038) - 0.022; return d }
+    s.add('stone', sculpt(lumpy(0.002, 0.05, carve(0.005, plate, print, drop(0), drop(2.09), drop(-2.09)), 3), {lo: [-0.18, 0, -0.045], hi: [0.18, 0.41, 0.045], cell: 0.0125}), {matrix: lie, smooth: 38, ...PLASTER})
     // the scribble: one looping line
     s.add('vinyl', tube([[-0.02, 0.05], [0.0, 0.085], [0.018, 0.078], [0.004, 0.045], [0.03, 0.06], [0.04, 0.072], [0.047, 0.055], [0.06, 0.07], [0.068, 0.056], [0.082, 0.07], [0.12, 0.078]].map(([a, b]) => [a + 0.02, b - 0.012, 0.0385]), 0.0024, {n: 4, steps: 40}), {matrix: lie, smooth: 60, ...LEATHER})
     for (const q of [-0.115, 0.115]) {

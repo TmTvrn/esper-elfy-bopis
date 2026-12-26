@@ -58,7 +58,7 @@ export function build() {
   // ---- the sun: a lantern of twelve sides. The big panes below, a zigzag seam round the waist, small panes above
   const R = 0.48,
     LATS = [[0.455, 0.12], [0.36, 0.3], [0.19, 0.445], [0.0, 0.468, 0.055], [-0.22, 0.425], [-0.395, 0.235], [-0.475, 0.055]],
-    AMBER = {a: '#ffa61a', b: '#b05404', hot: '#ffe27a', core: [-0.04, -0.2, -0.04], k: [0.98, 0.25, 0.35]},
+    AMBER = {a: '#ffa61a', b: '#b05404', hot: '#ffe27a', core: [-0.04, -0.2, -0.04], k: [1.08, 0.27, 0.3]},
     ball = globe(LATS, 12, {seed: 3, per: k => (k < 3 ? 1 : 2)}),
     P = ball.userData.rings,
     seams = []
@@ -122,7 +122,7 @@ export function build() {
 
   // ---- the Post Moon, threaded on the second track like a bead
   const post = moon(0.42, 14, 6, 0.0045, 5)
-  own(post.glass, glassAlight({a: '#18b4a8', b: '#06405a', hot: '#7ffff0', core: [0, -0.26, 0], k: [0.95, 0.17, 1.1, 0]}), s.group, TEAL)
+  own(post.glass, glassAlight({a: '#18b4a8', b: '#06405a', hot: '#7ffff0', core: [0, -0.26, 0], k: [0.95, 0.15, 1, 0.75]}), s.group, TEAL)
   s.add('brass', post.ribs, {at: TEAL, ...DARK_GOLD, a: '#c49a58', ...SM})
   s.add('brass', turned([[0, -0.462], [0.03, -0.456], [0.04, -0.44], [0.066, -0.43], [0.074, -0.412], [0.06, -0.4]], 12), {at: TEAL, ...DARK_GOLD, ...SM})
   s.add('brass', turned([[0.085, 0.4], [0.08, 0.425], [0.04, 0.44], [0.018, 0.45], [0.014, 0.6]], 12), {at: TEAL, ...DARK_GOLD, ...SM})

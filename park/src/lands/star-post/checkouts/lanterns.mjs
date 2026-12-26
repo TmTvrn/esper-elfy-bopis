@@ -25,7 +25,7 @@ export function lantern(s, at, size = 0.5, {turn = 0, into, lit = BULB, hook = t
   s.add('brass', SEAT, {...o, ...GOLD}).add('brass', RIM, {...o, ...GOLD})
   s.add('brass', FOOT, {...o, ...GOLD, smooth: 60}).add('brass', CAP, {...o, ...GOLD, smooth: 60})
   s.add('brass', HOOD, {...o, ...HOODS})
-  if (hook) s.add('brass', ring(0.06, 0.016, {n: 12, m: 5}), {...o, at: [0, 0.99, 0], ...GOLD, smooth: 60})
+  if (hook) s.add('brass', ring(0.06, 0.016, {n: 9, m: 4}), {...o, at: [0, 0.99, 0], ...GOLD, smooth: 60})
   return s
 }
 /** Where the hook of such a lantern hangs. */
