@@ -1,7 +1,7 @@
 // Where the light of the Fossil Dig comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
 export const LIGHT = {
   // the sun behind the thin place of the tent, upper left
-  dome: {at: [-3.5, 5.15, -2.7], radius: 1.15, color: '#ffdca8', power: 30},
+  dome: {at: [-3.5, 5.15, -2.7], radius: 1.15, color: '#ffdca0', power: 44},
   beams: [ // they fall behind the spine, so that no bone is veiled
     {from: [-4.5, 5.35, -3.2], to: [-9.6, 2.9, -7.4], wide: [0.2, 1.0], color: '#ffd08a', power: 0.34, near: 3},
     {from: [-4.1, 5.35, -3.3], to: [-8.0, 2.4, -7.8], wide: [0.08, 0.38], color: '#ffd890', power: 0.42, near: 3},
