@@ -19,7 +19,7 @@ const {CAST} = looks,
 const TRUE = [chalkfiend, honeyknuckle, spiralReef, zippermaw, thumbsquish, coralhammer, keybot],
   HIGH = [0.205, 0.205, 0.19, 0.147, 0.2, 0.2, 0.225], // so that each is about 0.27 m
   CARD = ['#e8403c', '#2cb4a8', '#9058e8', '#f08a24', '#a04ae0', '#ffc040', '#38b49c'] // the disc on the card behind each
-const Q = 2.7
+const Q = 3.2
 
 // ---------------------------------------------------------------- the round editions: an egg with a face, tiny hands and feet
 const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
@@ -156,7 +156,7 @@ export function build() {
         none = column === 7
       box(s, x, y, z, who, none)
       const turn = turns[(column + row * 4) % 15],
-        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k * 1.08, size * k * 1.08, size * k * 0.86], crush: k === 1 ? 0.1 : 0.15, least: k === 1 ? 0.08 : 0.13})
+        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k * 1.08, size * k * 1.08, size * k * 0.86], crush: k === 1 ? 0.12 : 0.18, least: k === 1 ? 0.09 : 0.14})
       if (none) {
         s.add('brass', turned([[0.125, 0], [0.13, 0.006], [0.13, 0.022], [0.12, 0.03], [0.112, 0.03]], 24), {at: [x, up, mid], size: [1, 1, 0.66], ...BRASS})
         s.add('vinyl', turned([[0.115, 0.026], [0.1, 0.038], [0.02, 0.034], [0, 0.034]], 20), {at: [x, up, mid], size: [1, 1, 0.66], ...MATTE, tint: '#8c1230'})
@@ -170,7 +170,7 @@ export function build() {
       else if (row) TRUE[who](place(0, 0, 1), Q)
       else {
         // the true one in the middle, on both sides of it the two smallest eggs of the series
-        TRUE[who](place(0, -0.03, 0.96, turn), 3.4)
+        TRUE[who](place(0, -0.03, 0.96, turn), 4)
         for (const e of [-1, 1]) EGGS[who](stage(s, {at: [x + e * 0.1, up, mid + 0.04], turn: [0, -e * 0.35, 0], size: [0.135, 0.135, 0.125], crush: 0.16, least: 0.14}))
       }
     })

@@ -9,7 +9,7 @@ export const LIGHT = {
   fill: {above: '#2c6068', below: '#6a3ca0', power: 1.25},
   glint: {color: '#ffe0a0', power: 3.6}, // long bright windows in the brass
   halo: {power: 0.11}, // so many bulbs: each keeps its glow to itself
-  front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.05, pane: 0.25},
+  front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.35, pane: 0.25},
   lamps: [
     {at: [1.5, 3.95, -4.15], color: '#ffdba6', power: 6.8, size: 0.25}, // the faceted lamp of the crown
     ...[-2.25, -1.16, -0.07, 1.5, 3.07, 4.16, 5.25].map((x, i) => ({at: [x, i === 3 ? 4.2 : 3.8, -6.5], color: '#ffdeb0', power: 3, size: 0.12})), // the hoods

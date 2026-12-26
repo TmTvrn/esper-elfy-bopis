@@ -65,7 +65,7 @@ function jewel(s, x, z, r, y = FIELD - 0.074) {
     }
   }
   s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), OPAL)
-  s.add('brass', turned([[r * 1.24, -0.012], [r * 1.16, 0.016], [r * 1.04, 0.024], [r * 0.92, 0.012]], r > 0.08 ? 16 : big ? 12 : 6), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
+  s.add('brass', turned([[r * 1.22, -0.006], [r * 1.08, 0.024], [r * 0.92, 0.012]], r > 0.08 ? 14 : big ? 10 : 5), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
 }
 /** Jewels along a band, as far apart as they are large. */
 function jewels(s, line) {

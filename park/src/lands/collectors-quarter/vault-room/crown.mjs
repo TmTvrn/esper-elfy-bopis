@@ -130,7 +130,7 @@ function gauge(s, o, r) {
   s.add('enamel', slab([[-0.005, -r * 0.2], [0.005, -r * 0.2], [0.001, r * 0.66], [-0.001, r * 0.66]], 0.004, 0.001), {...o, at: [0, 0.067, 0], turn: [-PI / 2, 0, 0.7], smooth: 35, ...RED})
 }
 function pipework(s, i) {
-  const r = 0.082,
+  const r = 0.09,
     P = pipe(i),
     line = bend(P, 0.2, 5),
     [a, b, c] = P.map(p => v(...p)),
