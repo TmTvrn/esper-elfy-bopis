@@ -84,8 +84,8 @@ export function build() {
   // a teal vein that opened over the lip, full of crystal
   const vein = [[16.35, 0.7], [16.2, 1.3], [16.1, 1.9], [15.9, 2.5], [15.8, 3.1], [15.6, 3.7], [15.45, 4.3], [15.3, 4.9], [15.1, 5.5], [14.95, 6.1], [14.8, 6.7]]
   vein.forEach(([i, j], q) => {
-    s.add('stone', boulder(0.36, 0.12 + 0.05 * (q % 3), 0.13, 30 + q, 13), {matrix: outside(i, j, 0.03, 0.25 + 0.2 * Math.sin(q)), ...ROCK.teal})
-    for (let k = 0; k < 4; k++) s.add('crystal', shard(0.05 + 0.03 * r(), 0.014 + 0.01 * r(), q * 5 + k), {matrix: outside(i + (r() - 0.5) * 0.4, j + (r() - 0.5) * 0.55, 0.075).multiply(new T.Matrix4().makeRotationX(PI / 2 - 0.5 + r())), ...(k % 2 ? {...MARROW, wear: 0} : ICE_GEM)})
+    s.add('stone', boulder(0.46, 0.15 + 0.07 * (q % 3), 0.09, 30 + q, 13), {matrix: outside(i, j, 0.012, 0.12 + 0.12 * Math.sin(q)), ...ROCK.teal})
+    for (let k = 0; k < 4; k++) s.add('crystal', shard(0.022 + 0.02 * r(), 0.012 + 0.008 * r(), q * 5 + k), {matrix: outside(i + (r() - 0.5) * 0.4, j + (r() - 0.5) * 0.55, 0.075).multiply(new T.Matrix4().makeRotationX(PI / 2 - 0.5 + r())), ...(k % 2 ? {...MARROW, wear: 0} : ICE_GEM)})
   })
   s.add('bone', seal(0.13), {matrix: outside(16.7, 5.3, 0.175, 0.4), smooth: 40, ...OLD_BONE.plain})
   s.add('bone', seal(0.07), {matrix: outside(6.3, 1.4, 0.1, 1.4), smooth: 40, ...OLD_BONE.plain})
@@ -136,7 +136,7 @@ export function build() {
   for (let i = 0; i < R; i++) for (let j = 0; j < W; j++) {
     const g = (q, w) => at((q / R) * LAST, w / W), [a, b, c, d] = [g(i, j), g(i, j + 1), g(i + 1, j + 1), g(i + 1, j)]
     quad(pos, a, b, c, d)
-    const U = (q, w) => [len[q], (w / W) * 1.2]
+    const U = (q, w) => [(w / W) * 1.2, len[q]]
     for (const v of [U(i, j), U(i, j + 1), U(i + 1, j + 1), U(i, j), U(i + 1, j + 1), U(i + 1, j)]) uv.push(...v)
   }
   s.add('steel', skin(pos).setAttribute('uv', new T.Float32BufferAttribute(uv, 2)), {smooth: 70, tint: (x, y, z) => { // polished where they slide, dark where the lamp does not reach and along the turned-up sides

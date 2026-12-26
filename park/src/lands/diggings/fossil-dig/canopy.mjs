@@ -107,7 +107,7 @@ export function build() {
   s.add('cloth', block(15.4, 0.02, 13, 0.004), {at: [-2, 5.545, -3.5], ...CANVAS_DEEP, k: [150, 0, 0.25]})
 
   // the sun window: warm sky behind a lattice of old roof laths
-  const W = {x: -3.86, z: -2.62, w: 2.5, d: 1.3}
+  const W = {x: -3.86, z: -2.7, w: 2.9, d: 1.6}
   s.add('lamp', block(W.w, 0.02, W.d, 0.004), {at: [W.x, 5.52, W.z], ...SUN})
   for (let i = 0; i < 9; i++) s.add('wood', block(0.05, 0.045, W.d + 0.1, 0.01), {at: [W.x - W.w / 2 + 0.12 + i * 0.285, 5.475, W.z], turn: [0, 0.5, 0], along: 'z', ...TIMBER, wear: 0.2})
   for (let i = 0; i < 4; i++) s.add('wood', block(W.w + 0.1, 0.05, 0.06, 0.012), {at: [W.x, 5.43, W.z - 0.5 + i * 0.33], turn: [0, 0.03 * (i - 1), 0], ...TIMBER, wear: 0.2})

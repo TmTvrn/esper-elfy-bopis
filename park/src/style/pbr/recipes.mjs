@@ -82,11 +82,15 @@ export const RECIPES = {
       float foot=smoothstep(.55,.85,fbm(p*vec3(1.1,1.,1.1)+20.))*wear;rough=uRough+.22*foot+.07*(fine-.5);coat=1.-.4*foot;col=mix(col,col*1.12+.012,foot);`,
   },
   // Pale stone, plaster, shell and dried salt: soft edges, pores, darker where it is damp. uA stone, uB damp, uC a second mineral.
+  // uK.x (0 to 1): quarried rock with thin beds along q.x, cracks, chisel dents and grains that glitter.
   stone: {
     a: '#e2d9c4', b: '#8f8a78', c: '#f4ead8', k: [0, 0, 0, 0], rough: 0.72, wear: 0.4, coat: 0,
-    high: 'float g=fbm(q*22.);return (g-.5)*.0042-.0022*smoothstep(.76,.92,n3(q*46.))+(n3(q*6.)-.5)*.004;',
+    high: 'float g=fbm(q*22.);float r=0.;if(uK.x>0.)r=uK.x*((fbm(q*vec3(1.6,17.,1.6)+3.)-.5)*.022+(fbm(q*5.+1.)-.5)*.030-.012*(1.-smoothstep(.0,.014,abs(fbm(q*1.9+7.)-.5)))*smoothstep(.42,.6,n3(q*1.7+2.)));return (g-.5)*.0042-.0022*smoothstep(.76,.92,n3(q*46.))+(n3(q*6.)-.5)*.004+r;',
     paint: `float g=fbm(q*22.);col=mix(uA,uC,smoothstep(.35,.7,big))*(.80+.36*g);col=mix(col,uB,smoothstep(.45,1.,nook*.6+(1.-open)*.7+.25*mid)*.75);
-      col=mix(col,uC*1.06,rim*.5);col*=1.-.22*smoothstep(.76,.92,n3(q*46.));rough=uRough+.2*(g-.5);`,
+      col=mix(col,uC*1.06,rim*.5);col*=1.-.22*smoothstep(.76,.92,n3(q*46.));rough=uRough+.2*(g-.5);
+      if(uK.x>0.){float beds=fbm(q*vec3(1.6,17.,1.6)+3.),lump=fbm(q*5.+1.),crack=(1.-smoothstep(.0,.011,abs(fbm(q*1.9+7.)-.5)))*smoothstep(.42,.6,n3(q*1.7+2.));
+        col*=mix(1.,.52+.62*beds+.36*lump,uK.x);col=mix(col,uC,uK.x*.38*smoothstep(.56,.74,beds)*smoothstep(.4,.65,lump));col=mix(col,uB*.55,uK.x*crack*.85);
+        float grit=smoothstep(.8,.9,n3(p*150.))*uNear;col+=uC*grit*.35*uK.x;rough-=uK.x*(.10+.3*grit)*(1.-crack);}`,
   },
   // Fossil bone: porous, stained brown in its hollows, rubbed pale on its bulges, with cracks and veins of mineral that grew in them.
   // uA bone, uB the brown of hollows, uC the mineral. uK.x how cracked, uK.y how many veins, uK.z long grain (ribs, tusks), uK.w 1 for shapes from sculpt.mjs.

@@ -6,7 +6,7 @@ import {TIMBER, FIXTURE, SAND, OLD_BONE, RIB_BONE, TUSK, TOOTH, EYE_GEM, BRASS, 
 import {boulder, random, seal} from './rocks.mjs'
 import {tooth} from './skull.mjs'
 export const ready = true
-const DARK_SAND = {...SAND, a: '#6e4826', c: '#8a5e34'}
+const DARK_SAND = {...SAND, a: '#8a603a', c: '#a87e50'}
 /** The tray's own frame: x to the right, y up the slope, z out of the sand. */
 const TRAY = new T.Matrix4().makeBasis(new T.Vector3(1, 0, 0), new T.Vector3(0, 0.5646, -0.8253), new T.Vector3(0, 0.8253, 0.5646)).setPosition(-2.36, 1.47, -3.06)
 const dice2 = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s) }

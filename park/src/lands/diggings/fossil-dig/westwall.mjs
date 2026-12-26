@@ -1,10 +1,11 @@
 // The west wall: thirteen wavy beds of colored rock behind a blue curb, with what the Giant left in them: its ear bone, a rib that forks and
 // forks again, seal bones. Bell lamps hang from a brass pipe under the beam. A street runs along the wall: rock stays west of x -9.35 below 2.2 m.
 import {Set3, T, block, ring, turned, tube, hull, slab, PI, TAU} from '../../../style/pbr/kit.mjs'
-import {BLUE, HAZARD, BRASS, IRON, ROCK, BONE, MARROW, AMETHYST, ICE_GEM, TIMBER} from './looks.mjs'
+import {BLUE, HAZARD, BRASS, IRON, ROCK, BONE, OLD_BONE, MARROW, AMETHYST, ICE_GEM, TIMBER} from './looks.mjs'
 import {boulder, touch, bed, seal, cluster, shard, random} from './rocks.mjs'
 import {bell} from './lamps.mjs'
 export const ready = true
+const EAR_BONE = {...OLD_BONE.plain, k: [0.7, 0, 0.5, 0]}
 const EAR = [-9.42, 2.42, -4.95]
 /** From the foot up: color, thickness, how far the nose comes out, how much it bulges. */
 const BEDS = [
@@ -87,8 +88,8 @@ export function build() {
 
   // ---------------------------------------------------------------- the ear bone
   s.add('stone', turned([[1.16, 0], [1.1, 0.1], [0, 0.1]], 26), {at: [-9.62, EAR[1], EAR[2]], turn: [0, 0, -PI / 2], smooth: 0, ...ROCK.violet})
-  s.add('stone', earRing(0.87, 0.215, 0.2, [0, 0], 0.5), {smooth: 34, ...BONE})
-  s.add('stone', earRing(0.49, 0.13, 0.25, [-0.03, 0.05], 0.5), {smooth: 34, ...BONE})
+  s.add('bone', earRing(0.87, 0.215, 0.2, [0, 0], 0.5), {smooth: 34, ...EAR_BONE})
+  s.add('bone', earRing(0.49, 0.13, 0.25, [-0.03, 0.05], 0.5), {smooth: 34, ...EAR_BONE})
   // marrow has grown through the notches between the rings
   for (let i = 0; i < 9; i++) {
     const a = ((i * 11 + 6) / 99) * TAU,
@@ -165,7 +166,7 @@ export function build() {
     s.add('steel', block(0.05, 0.1, 0.05, 0.01), {at: [-9.44, 4.07, z], ...IRON})
   }
   for (const z of [-2.6, -4.85, -6.6, -8.4]) {
-    bell(s, [-8.95, 3.82, z], {arm: [[-9.4, 4.03, z + 0.34], [-9.3, 4.0, z + 0.34], [-9.2, 4.1, z + 0.28], [-9.16, 4.27, z + 0.16], [-9.06, 4.31, z + 0.04], [-8.96, 4.3, z]]})
+    bell(s, [-8.95, 3.82, z], {R: 0.36, arm: [[-9.4, 4.03, z + 0.34], [-9.3, 4.0, z + 0.34], [-9.2, 4.1, z + 0.28], [-9.16, 4.27, z + 0.16], [-9.06, 4.31, z + 0.04], [-8.96, 4.3, z]]})
     s.add('brass', turned([[0.05, -0.03], [0.055, 0], [0.05, 0.03]], 10), {at: [-9.4, 4.03, z + 0.34], turn: [PI / 2, 0, 0], smooth: 60, ...BRASS})
   }
   // two hooks between them, with a coil of wire and a brush on a loop

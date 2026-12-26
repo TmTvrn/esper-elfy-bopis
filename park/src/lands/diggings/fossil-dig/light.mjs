@@ -1,15 +1,17 @@
 // Where the light of the Fossil Dig comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
 export const LIGHT = {
   // the sun behind the thin place of the tent, upper left
-  dome: {at: [-3.3, 5.1, -2.2], radius: 1.2, color: '#ffcc88', power: 21},
+  dome: {at: [-3.5, 5.15, -2.7], radius: 1.15, color: '#ffdca8', power: 30},
   beams: [ // they fall behind the spine, so that no bone is veiled
-    {from: [-3.4, 5.25, -5.0], to: [-5.4, 0.4, -7.6], wide: [0.35, 1.5], color: '#ffb866', power: 0.85, near: 6},
-    {from: [-2.5, 5.25, -4.9], to: [-2.9, 0.6, -7.2], wide: [0.2, 0.9], color: '#ffb866', power: 0.36, near: 6},
+    {from: [-4.5, 5.35, -3.2], to: [-9.6, 2.9, -7.4], wide: [0.12, 0.6], color: '#ffc070', power: 0.6, near: 3},
+    {from: [-4.1, 5.35, -3.3], to: [-8.0, 2.4, -7.8], wide: [0.1, 0.45], color: '#ffc070', power: 0.75, near: 3},
+    {from: [-3.6, 5.35, -3.4], to: [-6.2, 1.9, -8.2], wide: [0.16, 0.85], color: '#ffbc6a', power: 0.62, near: 3},
+    {from: [-3.1, 5.35, -3.4], to: [-4.2, 2.0, -8.4], wide: [0.08, 0.4], color: '#ffc070', power: 0.5, near: 3},
     {from: [1.6, 5.3, -8.6], to: [0.4, 0.6, -6.2], wide: [0.2, 0.9], color: '#ffc27a', power: 0.32, near: 6},
   ],
   glint: {color: '#ffe0a8', power: 1.1}, // a window for brass and steel to mirror
-  fill: {above: '#b87e84', below: '#c87a5c', power: 3.3},
-  front: {from: [-0.35, 0.45, 1], color: '#ffd6b0', power: 2.9},
+  fill: {above: '#a08ca8', below: '#c89478', power: 3.0},
+  front: {from: [-0.35, 0.45, 1], color: '#ffe0c4', power: 3.3},
   lamps: [
     {at: [-8.95, 3.82, -4.85], color: '#ffb24e', power: 3.2, size: 0.1}, // bell lamps on the west beam, near to far
     {at: [-8.95, 3.82, -6.6], color: '#ffb24e', power: 3.2, size: 0.1},
@@ -30,6 +32,6 @@ export const LIGHT = {
   ],
 }
 /** How the lens looks at this room: no drawn edges, because the materials wear by themselves, warm shade, a little haze. */
-export const LENS = {wear: [0, 0], air: [0.004, 0.0012, 0.03, 0.0008], sat: 1.02, expose: 1.42, dusk: 0, shade: [1.02, 0.97, 0.98]}
+export const LENS = {wear: [0, 0], air: [0.004, 0.0012, 0.03, 0.0008], sat: 0.96, expose: 1.8, dusk: 0, snap: 0.22, shade: [1, 0.98, 1.02]}
 /** How light the park keeps this room (render/light.mjs, 80 is as painted). */
 export const KEY = {storeys: [1], key: 24}
