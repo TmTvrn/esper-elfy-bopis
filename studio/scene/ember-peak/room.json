@@ -1,0 +1,9 @@
+{
+  "title": "Ember Peak",
+  "view": "artEmberPeak",
+  "module": "/src/lands/orchard-trail/ember-room/index.mjs",
+  "origin": [21.5, 12.08, -19.5],
+  "box": [-18, -0.4, -16, 5, 7.5, 6],
+  "packs": false,
+  "camera": {"at": [0, 1.62, 0], "look": [-4.3, 1.92, -2.5], "fov": 72}
+}
