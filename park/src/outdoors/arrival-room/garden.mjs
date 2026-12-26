@@ -14,7 +14,7 @@ export function blossom(s, o, r, look = BLOOM[0], heart = true) {
 }
 /** A round bush of leaves with a cloud of blossoms: hangs or stands at `at`. */
 export function spray(s, at, r = 0.6, seed = 0, n = 26) {
-  for (let i = 0; i < n * 1.6; i++) { const a = i * 2.4 + seed, y = 1 - (2 * (i + 0.5)) / (n * 1.6), q = Math.sqrt(1 - y * y) * r; s.add('leaf', leaf(r * 0.42, r * 0.2, 0.5, 2), {at: [at[0] + 0.75 * q * sin(a), at[1] + y * r * 0.7, at[2] + 0.45 * q * cos(a)], turn: [0.9 - y, a, 0, 'YXZ'], side: 'both', ...(i % 3 ? DEEP_LEAF : LEAF)}) }
+  for (let i = 0; i < n * 1.6; i++) { const a = i * 2.4 + seed, y = 1 - (2 * (i + 0.5)) / (n * 1.6), q = Math.sqrt(Math.max(0, 1 - y * y)) * r; s.add('leaf', leaf(r * 0.42, r * 0.2, 0.5, 2), {at: [at[0] + 0.75 * q * sin(a), at[1] + y * r * 0.7, at[2] + 0.45 * q * cos(a)], turn: [0.9 - y, a, 0, 'YXZ'], side: 'both', ...(i % 3 ? DEEP_LEAF : LEAF)}) }
   for (let i = 0; i < n; i++) { const a = i * 2.4 + seed + 1, y = 0.95 - 1.3 * ((i + 0.5) / n) * some(i, seed + 1), q = Math.sqrt(Math.max(0, 1 - y * y)) * r; blossom(s, {at: [at[0] + 0.85 * q * sin(a), at[1] + y * r * 0.85, at[2] + 0.2 * r + 0.5 * q * cos(a)], turn: [1.1 - y * 0.8, a * 0.3, 0.5 * sin(a), 'YXZ']}, r * (0.16 + 0.07 * some(i, seed)), BLOOM[i % 3 === 2 ? 1 : 0], i % 2 === 0) }
 }
 /** A long broad leaf that bends over; `long` and `lean` say how far, `a` where to. */
