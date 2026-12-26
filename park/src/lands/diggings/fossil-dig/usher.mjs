@@ -4,18 +4,19 @@ import {Set3, T, V, block, ball, turned, tube, ring, slab, hull, PI, TAU} from '
 import {sculpt, orb, limb, bough, brick, fuse, carve, lumpy} from '../../../style/pbr/sculpt.mjs'
 import {BRASS, GOLD, HIDE, LEATHER, TOOTH, BULB, USHER, SKIN, COAT, MARROW} from './looks.mjs'
 export const ready = true
-const PLACE = [-8.7, 0.02, -7.0], YAW = 0.93
+const PLACE = [-8.7, 0.02, -7.0], YAW = 0.93, TALL = 1.16
 const NECK = [0, 1.0, 0.005], GRIP = [-0.262, 0.575, 0.12]
 const EYE_WHITE = {a: '#ffffff', smooth: 60}
 const lobes = R => Array.from({length: 24}, (_, i) => { const a = (i / 24) * TAU, q = R * (1 + 0.34 * Math.cos(3 * (a - PI / 2))); return [q * Math.cos(a), q * Math.sin(a)] })
 
 export function build() {
   const s = new Set3('usher'),
-    M = new T.Matrix4().makeRotationY(YAW).setPosition(...PLACE),
+    M = new T.Matrix4().makeRotationY(YAW).scale(new T.Vector3(TALL, TALL, TALL)).setPosition(...PLACE),
     on = (mat, g, o = {}) => s.add(mat, g, {...o, matrix: M}),
     room = p => V(p).applyMatrix4(M).toArray(),
     head = s.part('usher head', room(NECK)), lantern = s.part('usher lantern', room(GRIP)), lids = new T.Group()
   head.rotation.y = lantern.rotation.y = YAW
+  for (const p of [head, lantern]) p.scale.setScalar(TALL)
   lids.name = 'usher lids'
   head.add(lids)
   const at = (mat, g, o = {}) => s.add(mat, g, {...o, into: 'usher head'}),

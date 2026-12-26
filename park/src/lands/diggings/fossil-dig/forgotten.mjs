@@ -90,7 +90,7 @@ export function build() {
     // one seam with a jagged border, sunk between two raised lips of plum
     const path = new T.CatmullRomCurve3(vein.map(([i, j]) => new T.Vector3(i, j, 0))), n = 26, seam = [], lip = [], rim = []
     for (let q = 0; q <= n; q++) {
-      const {x: i, y: j} = path.getPoint(q / n), w = (0.07 + 0.12 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), v = (0.07 + 0.1 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), a = outside(i, j),
+      const {x: i, y: j} = path.getPoint(q / n), w = (0.09 + 0.17 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), v = (0.09 + 0.15 * Math.sin((q / n) * PI)) * (0.55 + 0.9 * r()), a = outside(i, j),
         put = (y, up) => V(0, y, up).applyMatrix4(a).toArray()
       rim.push([put(w + 0.06, -0.02), put(w, 0.062), put(w - 0.012, 0.048), put(0, 0.075), put(0.012 - v, 0.048), put(-v, 0.062), put(-v - 0.06, -0.02)])
     }
@@ -155,8 +155,9 @@ export function build() {
     for (const v of [U(i, j), U(i, j + 1), U(i + 1, j + 1), U(i, j), U(i + 1, j + 1), U(i + 1, j)]) uv.push(...v)
   }
   s.add('brass', skin(pos).setAttribute('uv', new T.Float32BufferAttribute(uv, 2)), {smooth: 70, tint: (x, y, z) => { // polished where they slide, dark where the lamp does not reach and along the turned-up sides
-    const mid = Math.exp(-(((x - 2.82) / 0.34) ** 2)), deep = T.MathUtils.smoothstep(y, 0.5, 1.9), v = 0.5 + 0.62 * mid * (1 - deep) - 0.16 * deep + 0.1 * Math.sin(x * 23 + z * 2)
-    return new T.Color(v, v * 0.98, v * 1.04)
+    const run = 0.1 * Math.sin(z * 1.7), g = (c, w) => Math.exp(-(((x - c - run) / w) ** 2)), low = 1 - T.MathUtils.smoothstep(y, 0.45, 1.7), wave = 0.6 + 0.4 * Math.sin(z * 4.1 + x * 2)
+    const gold = (g(2.42, 0.12) * wave + 0.8 * g(3.22, 0.1) * (1.2 - wave)) * (0.25 + 0.75 * low), white = g(2.86, 0.13) * low * (0.55 + 0.45 * Math.sin(z * 3.3 - 1)), blue = g(3.02, 0.2) * Math.exp(-(((y - 0.55) / 0.35) ** 2)), rib = 0.05 * Math.sin(x * 47 + Math.sin(z * 2))
+    return new T.Color(0.2 + rib + 0.85 * gold + 0.75 * white + 0.1 * blue, 0.19 + rib + 0.5 * gold + 0.72 * white + 0.25 * blue, 0.22 + rib + 0.2 * gold + 0.75 * white + 0.6 * blue)
   }, ...SHEET, along: 'uv'})
   // scratches of buttons, buckles and one crown
   for (let q = 0; q < 22; q++) {
@@ -193,10 +194,10 @@ export function build() {
   for (const t of [1.55, 3.3, 5.1, 6.9, 8.6]) {
     const p = [], D = 0.09, up = (tt, u) => { const a = curves[0].getTangent(tt / LAST), q = at(tt, u); return [q[0], q[1] - a.z * 0.004, q[2] + a.y * 0.004] }
     for (let j = 0; j < W; j++) quad(p, up(t, j / W), up(t, (j + 1) / W), up(t + D, (j + 1) / W), up(t + D, j / W))
-    s.add('steel', skin(p), {smooth: 60, ...SLIDE, a: '#8c909c', rough: 0.34, along: 'x'})
+    s.add('brass', skin(p), {smooth: 70, tint: '#6a6672', ...SHEET, along: 'uv'})
   }
   // the foot: a rolled nose of steel, and brass along the floor where shoes and brooms go
-  s.add('steel', tube([[2.17, 0.075, -4.93], [2.8, 0.075, -4.93], [3.43, 0.075, -4.93]], 0.052, {n: 10, steps: 6}), {smooth: 60, ...SLIDE, along: 'x'})
+  s.add('steel', tube([[2.17, 0.085, -4.93], [2.8, 0.085, -4.93], [3.43, 0.085, -4.93]], 0.034, {n: 10, steps: 6}), {smooth: 60, ...GOLD})
   s.add('steel', block(1.26, 0.07, 0.05, 0.01), {at: [2.8, 0.037, -4.94], ...IRON})
   for (const [x, z0, z1] of [[2.155, -5.05, -7.1], [3.445, -5.05, -7.1]]) for (let i = 0; i < 3; i++) brass(block(0.03, 0.05, (z0 - z1) / 3 - 0.01, 0.008), {at: [x, 0.027, z0 + ((z1 - z0) * (i + 0.5)) / 3]})
   // a caged bulb under the roof of the curl, so that nobody slides in the dark
