@@ -101,7 +101,7 @@ export function build() {
     X1 = 22.42,
     Z0 = -2.28,
     Z1 = 9.76,
-    TONES = [SLAB, {...SLAB, a: '#cc88bc', b: '#8c5c8c'}, {...SLAB, a: '#ffb6d0', b: '#c088a4'}, {...SLAB, a: '#dc9cdc', b: '#9470a4', rough: 0.3}]
+    TONES = [SLAB, {...SLAB, a: '#cc88bc', b: '#6c4470'}, {...SLAB, a: '#ffbcd4', b: '#a4708c'}, {...SLAB, a: '#d898d4', b: '#745488', rough: 0.3}]
   s.add('stone', shape([X0, 0, -2.35, X0, 0, Z1, X1, 0, Z1, X0, 0, -2.35, X1, 0, Z1, X1, 0, -2.35]), {a: '#3a2a48', b: '#1c1426', c: '#4a3658', wear: 0})
   const rows = [Z0]
   while (rows.at(-1) < Z1 - 1.7) rows.push(rows.at(-1) + 0.95 + 0.5 * roll())
@@ -163,13 +163,13 @@ export function build() {
     s.add('enamel', word(String(i + 1), {size: 0.46, depth: 0.004, bevel: 0.0012, fat: 1.05}).solid, {at: [x, 0.0165, 0.42], turn: FLAT, ...CREAM})
     for (const e of [-1, 1]) for (const [k, g] of folded([0.05, 0.03, 0.05, 0.03], 0.013, 0.0175, 0.003).entries()) s.add('brass', g, {at: [x + e * 0.29, 0, 0.42], ...(k ? DARK_GOLD : GOLD)})
     s.add('enamel', plate, {at: [x, 0.0095, 1.23], turn: FLAT, ...INK})
-    s.add('brass', rim, {at: [x, 0.0095, 1.23], turn: FLAT, ...GOLD})
+    s.add('brass', rim, {at: [x, 0.0095, 1.23], turn: FLAT, ...BRIGHT, rough: 0.5})
     for (const z of [1.11, 1.37]) s.add('brass', chevron, {at: [x, 0.0185, z], turn: FLAT, ...BRIGHT})
     for (const a of [-1, 1]) for (const b of [-1, 1]) s.add('brass', turned([[0.014, 0.018], [0.012, 0.0225], [0, 0.024]], 8), {at: [x + a * 0.56, 0, 1.23 + b * 0.285], ...DARK_GOLD})
 
     const tilt = [0.012, -0.008, 0.01, -0.012, 0.006, -0.01][i] // nobody lays six rugs in one line
     const m = new T.Matrix4().makeRotationY(tilt).setPosition(x, 0, 2.88)
-    s.add('rug', rug(1.3, 2.5, roll), {matrix: m, ...MUSTARD, k: [62, 0.65, 1.25], a: '#a06c26', b: '#582f18', c: '#c49850', wear: 0.6, smooth: 30})
+    s.add('rug', rug(1.3, 2.5, roll), {matrix: m, ...MUSTARD, k: [48, 0.8, 1.25], a: '#a87a2a', b: '#4e2a16', c: '#cc9e4a', wear: 0.6, smooth: 30})
     for (const [k, g] of folded([0.4, 0.3, 0.4, 0.3], 0.125, 0.0222, 0.0072, 0.12).entries()) s.add('brass', g, {matrix: m, ...(k ? COPPER : BRIGHT)})
     s.add('brass', folded([0.425, 0.32, 0.425, 0.32], 0.134, 0.0215, 0.0035, 0.12)[0], {matrix: m, ...BRIGHT})
     s.add('brass', folded([0.425, 0.32, 0.425, 0.32], 0.134, 0.0215, 0.0035, 0.12)[1], {matrix: m, ...BRIGHT})

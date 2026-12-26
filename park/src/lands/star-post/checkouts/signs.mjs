@@ -23,16 +23,16 @@ const SETTING = (grow, hole, d) => {
 export function build() {
   const s = smoothly(new Set3('signs')),
     // the signs hang before the sun of the planet machine: polished like the rest they would only show its glare
-    GOLD = {...SHINY, rough: 0.36},
-    DARK_GOLD = {...DARK, rough: 0.4},
+    GOLD = {...SHINY, rough: 0.24, k: [0, 0.35]},
+    DARK_GOLD = {...DARK, rough: 0.27},
     PLATE = {...INK, rough: 0.85, coat: 0},
     lit = [],
-    ball = turned([[0.022, 0], [0.017, 0.011], [0, 0.018]], 7).rotateX(PI / 2),
+    ball = turned([[0.0185, 0], [0.014, 0.01], [0, 0.016]], 7).rotateX(PI / 2),
     frame = slab(plate(0.39, 0.335, -0.36, 0.36), 0.15, 0.016, {holes: [plate(0.315, 0.265, -0.285, 0.285).reverse()]}).translate(0, 0, -0.075),
     lip = slab(plate(0.365, 0.312, -0.335, 0.335), 0.186, 0.012, {holes: [plate(0.332, 0.28, -0.302, 0.302).reverse()]}).translate(0, 0, -0.093),
     inner = slab(plate(0.33, 0.278, -0.3, 0.3), 0.1, 0.006).translate(0, 0, -0.05),
     boss = turned([[0.06, 0], [0.06, 0.088], [0.049, 0.104], [0.032, 0.1], [0, 0.11]], 8).rotateX(PI / 2),
-    fins = [[0.47, 0.15, 0.115], [0.39, 0.002, 0.108], [0.31, -0.136, 0.1]].map(([l, y, h]) => [fin(l, h, {thick: 0.1, n: 4}), y])
+    fins = [[0.38, 0.16, 0.15], [0.33, 0.005, 0.14], [0.27, -0.14, 0.128]].map(([l, y, h]) => [fin(l, h, {thick: 0.13, lift: 0.26, n: 4}), y])
   DESKS.forEach((x, i) => {
     const o = [x, SIGN[1], SIGN[2]],
       put = (mat, g, look, at = [0, 0, 0], turn) => s.add(mat, g, {at: at.map((v, k) => v + o[k]), turn, ...look}),
@@ -50,11 +50,11 @@ export function build() {
     }
     // number: a brass channel with a red back, and a round bulb in every place
     const back = word(String(i + 1), {size: 0.44, depth: 0.014, bevel: 0, fat: 1.36}),
-      n = word(String(i + 1), {size: 0.44, depth: 0.026, bevel: 0.008, fat: 1.02, step: 0.165})
+      n = word(String(i + 1), {size: 0.44, depth: 0.026, bevel: 0.008, fat: 1.02, step: 0.118})
     for (const b of [-1, 1]) {
       const turn = [0, b < 0 ? PI : 0, 0]
       put('brass', back.solid, {...GOLD, a: '#8a5220', b: '#3a1c08', ...SM}, [0, 0, b * 0.049], turn)
-      put('enamel', n.solid, {a: '#b86a06', b: '#5a2c06', c: '#a05606', rough: 0.22, wear: 0.15, ...SM}, [0, 0, b * 0.06], turn)
+      put('enamel', n.solid, {a: '#d8860c', b: '#6a3408', c: '#b86c0a', rough: 0.22, wear: 0.15, ...SM}, [0, 0, b * 0.06], turn)
       for (const [u, v] of n.bulbs) lit.push(ball.clone().rotateY(turn[1]).translate(o[0] + u * b, o[1] + v, o[2] + b * 0.084))
     }
     // the gem in its setting, held by two curled leaves of brass
