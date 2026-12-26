@@ -32,7 +32,7 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. All ston
 
 ### Lot 1: the building
 **shell** · floor, gantry, posts · 22,000 / 14
-- Floor: 8 by 8 slabs, 1.75 by 1.63 m, from [-8.4, 3] to [5.6, -10], top at y 0.012 at most. Burnished clay-metal `FLOOR`, a third in `FLOOR_B`; sunk brass seams, a flush rivet in each corner, scuffs. The polished path runs from [-3, 2] past both ends of the table to the slide at [2.8, -4.7]. All flush: carts drive here.
+- Floor: 8 by 8 slabs, 1.75 by 1.63 m, from [-8.4, 3] to [5.6, -10], top at y 0.012 at most. Burnished clay-metal `FLOOR`, a third in `FLOOR_B`; sunk brass seams, a flush rivet in each corner, scuffs. The polished path runs from [-3, 2] past both ends of the table to the slide at [2.8, -4.7]. All flush: carts drive here. The picture's floor is a clear step lighter and glossier than the rough one: long warm mirror streaks of the lamps lie on it.
 - Track: `RAILS` in the file gives the middle of both tracks, gauge 0.38, top at y 0.02, iron strips with brass inner edge, flush wooden sleepers, a flush turntable r 0.56 at [-4.57, 2.2] and [1.77, 2.2].
 - Muddy tracks, flat (3 mm), of six kinds, leading to the slide: [1.6, -4.3], [1.4, -5.2], [1.9, -4.6], [1.6, -6.4], [1.0, -7.4], and left [-5, -4.6], [-6, -5.4], [-6.3, -4.2].
 - Gantry: beam y 4.78 to 5.16, z -9.95, x -8.3 to 5.5: H-beam with flanges, rivets each 0.9 m, three hazard stripes at x -6.6 to -5.9 and 2.75 to 3.45. Teal truss below, y 4.4 to 4.75, real zigzag. Posts at x -7.22, -5.35, 2.55, 3.84, 4.9, z -9.9, with feet and a brass cuff at y 2.3.
