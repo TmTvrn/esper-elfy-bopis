@@ -122,7 +122,7 @@ export function build() {
 
   // ---- the Post Moon, threaded on the second track like a bead
   const post = moon(0.42, 14, 6, 0.0045, 5)
-  own(post.glass, glassAlight({a: '#18b4a8', b: '#06405a', hot: '#7ffff0', core: [0, -0.26, 0], k: [0.95, 0.17, 1.1, 0]}), s.group, TEAL)
+  own(post.glass, glassAlight({a: '#18b4a8', b: '#06405a', hot: '#7ffff0', core: [0, -0.26, 0], k: [0.95, 0.15, 1, 0.75]}), s.group, TEAL)
   s.add('brass', post.ribs, {at: TEAL, ...DARK_GOLD, a: '#c49a58', ...SM})
   s.add('brass', turned([[0, -0.462], [0.03, -0.456], [0.04, -0.44], [0.066, -0.43], [0.074, -0.412], [0.06, -0.4]], 12), {at: TEAL, ...DARK_GOLD, ...SM})
   s.add('brass', turned([[0.085, 0.4], [0.08, 0.425], [0.04, 0.44], [0.018, 0.45], [0.014, 0.6]], 12), {at: TEAL, ...DARK_GOLD, ...SM})

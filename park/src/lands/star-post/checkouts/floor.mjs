@@ -8,6 +8,7 @@ export const QUEUES = [-4.125, -1.725, 0.675, 3.075, 5.475, 7.875] // middle of 
 const TOP = 0.01,
   CREAM = {a: '#e6d2b4', b: '#7c6450', c: '#cfb490', rough: 0.4, coat: 0.5, wear: 0.28},
   BRIGHT = {a: '#ffc648', b: '#7a4a14', c: '#8a6a30', rough: 0.3, wear: 0.4}, // brass that is polished by feet every day
+  MATT = {...INK, a: '#121020', rough: 0.5, coat: 0, gloss: 0.15, wear: 0.35}, // plates in the floor: walked dull, or the sun would bleach them
   COPPER = {a: '#b8743c', b: '#5a3214', c: '#6a5030', wear: 0.3},
   MINT = {a: '#5fd0b4', b: '#1f5c52', c: '#46a894', rough: 0.4, coat: 0.5, wear: 0.5}
 const dice = seed => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
@@ -157,12 +158,12 @@ export function build() {
     chevron = slab([[0, 0.13], [-0.4, -0.09], [-0.4, -0.2], [0, 0.02], [0.4, -0.2], [0.4, -0.09]], 0.008, 0.003),
     FLAT = [-PI / 2, PI, 0] // lies on the ground and reads from the side the guest comes from
   QUEUES.forEach((x, i) => {
-    s.add('enamel', turned([[0.455, 0.004], [0.452, 0.015], [0.445, 0.017], [0, 0.017]], 36), {at: [x, 0, 0.42], ...INK})
+    s.add('enamel', turned([[0.455, 0.004], [0.452, 0.015], [0.445, 0.017], [0, 0.017]], 36), {at: [x, 0, 0.42], ...MATT})
     s.add('enamel', hoop(0.408, 0.424, 0.02, 36), {at: [x, 0, 0.42], ...CREAM})
     s.add('enamel', hoop(0.376, 0.383, 0.02, 36), {at: [x, 0, 0.42], ...CREAM})
     s.add('enamel', word(String(i + 1), {size: 0.46, depth: 0.004, bevel: 0.0012, fat: 1.05}).solid, {at: [x, 0.0165, 0.42], turn: FLAT, ...CREAM})
     for (const e of [-1, 1]) for (const [k, g] of folded([0.05, 0.03, 0.05, 0.03], 0.013, 0.0175, 0.003).entries()) s.add('brass', g, {at: [x + e * 0.29, 0, 0.42], ...(k ? DARK_GOLD : GOLD)})
-    s.add('enamel', plate, {at: [x, 0.0095, 1.23], turn: FLAT, ...INK})
+    s.add('enamel', plate, {at: [x, 0.0095, 1.23], turn: FLAT, ...MATT})
     s.add('brass', rim, {at: [x, 0.0095, 1.23], turn: FLAT, ...BRIGHT, rough: 0.5})
     for (const z of [1.11, 1.37]) s.add('brass', chevron, {at: [x, 0.0185, z], turn: FLAT, ...BRIGHT})
     for (const a of [-1, 1]) for (const b of [-1, 1]) s.add('brass', turned([[0.014, 0.018], [0.012, 0.0225], [0, 0.024]], 8), {at: [x + a * 0.56, 0, 1.23 + b * 0.285], ...DARK_GOLD})

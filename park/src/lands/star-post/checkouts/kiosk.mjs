@@ -1,5 +1,5 @@
 // The green post with four places to pay by yourself, and the helper's post beside it. The four PAY HERE plates on the canopy belong to the park.
-import {Set3, T, turned, tube, block, slab, ring, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {Set3, T, turned, tube, block, slab, ring, rope, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {GOLD, DARK_GOLD, GREEN, INK, BULB, TIMBER, GILT, CARTON, GIFTS, SCREEN} from './looks.mjs'
 import {stud, star, screens, smoothly} from './works.mjs'
 export const ready = true
@@ -171,5 +171,22 @@ export function build() {
   // a rack of folded cards
   help('brass', block(0.24, 0.05, 0.13, 0.01), {...DARK_GOLD, ...SM}, [0.1, 1.02, 0.11])
   for (let k = 0; k < 5; k++) help('paper', block(0.19, 0.13 + 0.012 * (k % 3), 0.012, 0.003), k % 2 ? GIFTS[(k >> 1) % 3] : {...CARTON, a: '#ecdcc0', b: '#a89880', c: '#fff4e0'}, [0.1 + 0.006 * (k % 2), 1.09, 0.065 + 0.024 * k], [0.1, 0, 0])
+
+  // ---- the queue: brass posts with velvet ropes, exactly where the park's plain ones stood. Every rope ends at a post
+  const PLAIN = {...GOLD, ...SM},
+    POST = turned([[0.17, 0], [0.175, 0.012], [0.165, 0.028], [0.115, 0.04], [0.105, 0.058], [0.045, 0.085], [0.03, 0.12], [0.027, 0.16], [0.036, 0.17], [0.036, 0.195], [0.026, 0.205], [0.024, 0.72], [0.036, 0.735], [0.036, 0.76], [0.046, 0.775], [0.046, 0.835], [0.036, 0.85], [0.022, 0.87], [0.022, 0.888], [0.05, 0.905], [0.062, 0.935], [0.055, 0.97], [0.03, 0.99], [0, 0.995]], 10),
+    SPARK = star(0.05, {n: 4, high: 0.014, waist: 0.36, rays: [1.2, 0.8], both: true}).translate(0, 1.035, 0)
+  for (const [posts, turn] of [[[[9, 0.78], [10.5, 0.78], [11.86, 0.78]], PI / 2], [[[15.6, 6.48], [15.6, 4.98], [15.6, 3.48], [15.6, 2.12]], 0]])
+    posts.forEach(([x, z], i) => {
+      s.add('brass', POST, {at: [x, 0.012, z], ...PLAIN})
+      s.add('enamel', SPARK, {at: [x, 0.012, z], turn: [0, turn + PI / 2, 0], ...GILT, ...SM})
+      const to = posts[i + 1]
+      if (!to) return
+      const l = Math.hypot(to[0] - x, to[1] - z),
+        [u, v] = [(to[0] - x) / l, (to[1] - z) / l],
+        [a, b] = [[x + u * 0.1, 0.8, z + v * 0.1], [to[0] - u * 0.1, 0.8, to[1] - v * 0.1]]
+      s.add('velvet', rope(a, b, 0.2, 0.024, {n: 6, steps: 12}), {a: '#9c1830', b: '#3a0614', c: '#ff7a70', ...SM})
+      for (const [p, e] of [[a, 1], [b, -1]]) s.add('brass', turned([[0.014, -0.075], [0.014, -0.045], [0.03, -0.035], [0.032, 0.03], [0.026, 0.04]], 8), {matrix: new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(u * e, -0.38, v * e).normalize())).setPosition(...p), ...PLAIN})
+    })
   return {group: s.finish()}
 }
