@@ -6,8 +6,8 @@
 import {T, block, turned, tube, ring, ball, PI, TAU} from '../../../../style/pbr/kit.mjs'
 import {GOLD, DARK_GOLD, VELVET, VIOLET} from '../looks.mjs'
 
-const CRYSTAL_HEAD = {a: '#5a6cd0', b: '#1a1650', c: '#a9c4ff', k: [0.8, 1, 1], rough: 0.08, wear: 0}
-const CRYSTAL_EDGE = {a: '#c4d6ff', b: '#7f9cf0', c: '#e6eeff', k: [0.8, 1, 1], rough: 0.2, wear: 0}
+const CRYSTAL_HEAD = {a: '#4656b0', b: '#0b0c2e', c: '#a49cff', k: [0.5, 1, 0.5], rough: 0.05, wear: 0.15}
+const CRYSTAL_EDGE = {a: '#aebcf0', b: '#6a78c0', c: '#ffffff', k: [0.5, 1, 1], rough: 0.1}
 const PLUM_SPIKE = {a: '#a8487e', b: '#571b48', c: '#d88ab4', wear: 0.15}
 const COAT_VIOLET = {a: '#625d94', b: '#302c50', c: '#a09cc8', k: [240, 0.2], wear: 0.22}
 const HAND_GLOW = {a: '#ffba44', c: '#fff0b8', k: [1.15]}
@@ -243,14 +243,14 @@ export function addCrystalGuest(s, {shouldersAt, tipY = 2.02, turnY = 0, scale =
   // One tall prominent spire growing out of the RIGHT half of the irregular crystal head block
   const spireStartY = sy + 0.34 * scale
   const totalSpireH = Math.max(0.46, (tipY - spireStartY) / scale)
-  const spireGeo = crystalPrism(0.128 * scale, totalSpireH * 0.66 * scale, totalSpireH * 0.34 * scale)
-  const spirePos = W(0.05, 0.34, 0.09)
+  const spireGeo = crystalPrism(0.158 * scale, totalSpireH * 0.78 * scale, totalSpireH * 0.36 * scale)
+  const spirePos = W(-0.03, 0.34, 0.05)
   const spireTurn = [-0.04, turnY + 0.2, 0.06]
   s.add('crystal', spireGeo, {at: spirePos, turn: spireTurn, smooth: 0, ...CRYSTAL_HEAD})
   s.add('crystal', makeEdgeBevels(spireGeo, 0.0026 * scale, 18), {at: spirePos, turn: spireTurn, ...CRYSTAL_EDGE})
 
   // A slimmer, lower one leans against it
-  const sideGeo = crystalPrism(0.085 * scale, totalSpireH * 0.52 * scale, totalSpireH * 0.24 * scale)
+  const sideGeo = crystalPrism(0.1 * scale, totalSpireH * 0.52 * scale, totalSpireH * 0.24 * scale)
   const sidePos = W(0.165, 0.32, 0.1)
   const sideTurn = [0.02, turnY - 0.3, -0.1]
   s.add('crystal', sideGeo, {at: sidePos, turn: sideTurn, smooth: 0, ...CRYSTAL_HEAD})

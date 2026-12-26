@@ -346,6 +346,22 @@ window.deep = (u, v, z) => {
     d = new T.Vector3(2 * u - 1, 1 - 2 * v, 0.5).unproject(cam).sub(cam.position)
   return cam.position.clone().sub(o).addScaledVector(d, (z - cam.position.z + o.z) / d.z).toArray().map(x => +x.toFixed(2))
 }
+/** The room from any other place: at and look in the room's frame. Returns a picture. For checks from a script. */
+window.snap = (at, look, fov = info.camera.fov) => {
+  const o = new T.Vector3(...ORIGIN),
+    was = cam.fov
+  cam.fov = fov
+  cam.updateProjectionMatrix()
+  cam.position.set(...at).add(o)
+  cam.lookAt(new T.Vector3(...look).add(o))
+  cam.updateMatrixWorld()
+  draw()
+  const d = canvas.toDataURL('image/webp', 0.92)
+  cam.fov = was
+  cam.updateProjectionMatrix()
+  home()
+  return d
+}
 if (save) window.sheet = piece === 'materials' ? await materials() : await sheet()
 else {
   // ---------------------------------------------------------------- by hand

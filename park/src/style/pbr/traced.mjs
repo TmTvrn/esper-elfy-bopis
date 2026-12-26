@@ -18,8 +18,9 @@ export const spline = (pts, n, closed = false) => new T.CatmullRomCurve3(pts.map
 
 /** A smooth dome over a traced outline, for masks, shells, petals, cushions. edge: the outline, seen from every side of `middle`. z: the depth it hangs at,
  * high: how far it stands out, round: 2.3 is a full cheek, 1 a tent. lids: an almond pressed in for an eye, `sink` deep.
+ * back: how far the edge turns back to a wall. behind: for a body that stands free, how far it swells to the back instead.
  * Returns {geo, at(u, v, up) for things that lie on it, lid}. */
-export function relief(spot, {z, high, middle: [mu, mv], edge, lids, sink = 0.1, round = 2.3, back = 0.22, around = 72, rings = 26}) {
+export function relief(spot, {z, high, middle: [mu, mv], edge, lids, sink = 0.1, round = 2.3, back = 0.22, behind = 0, around = 72, rings = 26}) {
   const N = around, R = rings,
     rim = spline(edge, 240, true),
     lid = lids && spline(lids, 90, true)
@@ -67,11 +68,21 @@ export function relief(spot, {z, high, middle: [mu, mv], edge, lids, sink = 0.1,
       if (r) tri(grid[i][r], grid[j][r + 1], grid[j][r])
       tri(grid[i][r], grid[i][r + 1], grid[j][r + 1])
     }
+    if (behind) {
+      const deep = (k, r) => {
+        const q = grid[k][r], t = (r / R) ** 0.8
+        return r === R ? q : new T.Vector3(q.x, q.y, z - behind * Math.sqrt(1 - t ** round))
+      }
+      for (let r = 0; r < R; r++) {
+        if (r) tri(deep(i, r), deep(j, r), deep(j, r + 1))
+        tri(deep(i, r), deep(j, r + 1), deep(i, r + 1))
+      }
+      continue
+    }
     // the edge turns back to the wall
-    const behind = q => new T.Vector3(q.x, q.y, z - back),
-      [a, b] = [grid[i][R], grid[j][R]]
-    tri(a, behind(a), behind(b))
-    tri(a, behind(b), b)
+    const wall = q => new T.Vector3(q.x, q.y, z - back), [a, b] = [grid[i][R], grid[j][R]]
+    tri(a, wall(a), wall(b))
+    tri(a, wall(b), b)
   }
   return {geo: new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), at, lid}
 }

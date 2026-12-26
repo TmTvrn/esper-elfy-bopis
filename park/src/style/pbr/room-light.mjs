@@ -25,6 +25,7 @@ const empty = () => {
     uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
     uGlint: {value: new T.Color(0, 0, 0)}, // long bright windows that only metal sees, for rooms full of gold
     uLowFill: {value: new T.Color(0, 0, 0)},
+    uPark: {value: 1}, // how much of the park's own soft lamp light reaches the finished surfaces
     uShade: {value: blank},
     uShadeLo: {value: new T.Vector3(-1e4, -1e4, -1e4)},
     uShadeSize: {value: new T.Vector3(2e4, 2e4, 2e4)},
@@ -41,8 +42,9 @@ export function openRoom(r = empty()) {
   return r
 }
 
-/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}, glint: {color, power}. Places are in the frame of `group`. */
-export function lightRoom(group, {lamps = [], dome, fill, front, glint}) {
+/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}, glint: {color, power}, park: below 1 the room is darker between its own lamps. Places are in the frame of `group`. */
+export function lightRoom(group, {lamps = [], dome, fill, front, glint, park = 1}) {
+  room.uPark.value = park
   group.updateWorldMatrix(true, false)
   const at = new T.Vector3()
   room.uHome.value.setFromMatrixPosition(group.matrixWorld)
