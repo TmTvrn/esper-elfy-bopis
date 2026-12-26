@@ -1,6 +1,7 @@
 // Plants that grow nowhere on Earth: sprays of violet stars, crystal buds in the front corner, planters, luggage and a dropped map.
 import {Set3} from '../../style/pbr/kit.mjs'
 import {quill} from './figures.mjs'
+import {hull} from '../../style/pbr/kit.mjs'
 import {T, V, some, slab, rivet, lantern, bulb, ball, turned, tube, block, leaf, warpBall, tuft, trail, sheet, star, PI, TAU} from './places.mjs'
 import {LEAF, DEEP_LEAF, GOLD, RICH, OLD_GOLD, PALE, MOSS, ROSE_GEM, VIOLET_GEM, ROCK, OAK, DARK_OAK, IRON, PAVE, GLOW} from './looks.mjs'
 export const ready = true
@@ -27,11 +28,11 @@ function bud(s, foot, at, r, h, look, seed = 0) {
   s.add('crystal', turned([[0, 0], [r * 0.7, h * 0.12], [r, h * 0.42], [r * 0.8, h * 0.66], [0, h]], 6), {at, turn: [0.06 * sin(seed), seed, 0.08 * cos(seed * 2)], ...look})
   for (let i = 0; i < 4; i++) quill(s, 'leaf', [[at[0], at[1] - 0.02, at[2]], [at[0] + r * 1.1 * sin(i * 1.57 + seed), at[1] + 0.05, at[2] + r * 1.1 * cos(i * 1.57 + seed)], [at[0] + r * 1.35 * sin(i * 1.57 + seed), at[1] + h * 0.42, at[2] + r * 1.35 * cos(i * 1.57 + seed)]], r * 0.36, 0.012, LEAF, {up: [sin(i * 1.57 + seed), 0.1, cos(i * 1.57 + seed)], n: 6})
 }
-function boulder(s, at, size, seed, spots = 0) {
-  const g = new T.IcosahedronGeometry(1, 2), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const v = V([P.getX(i), P.getY(i), P.getZ(i)]), k = Math.round(v.x * 1.7 + seed) * 7 + Math.round(v.y * 2.1) * 3 + Math.round(v.z * 1.7); v.multiplyScalar(0.86 + 0.24 * some(k, seed)); P.setXYZ(i, v.x * size[0], Math.max(-0.02 / 1, v.y * size[1]), v.z * size[2]) }
-  s.add('stone', g, {at, a: '#94889c', b: '#4c4458', c: '#c4b4b0', k: [0.4, 0.3], scale: 2.4})
+function boulder(s, at, size, seed) {
+  const pts = Array.from({length: 34}, (_, i) => { const a = i * 2.4 + seed, y = 1 - (i + 0.5) / 34, q = Math.sqrt(1 - y * y), k = 0.86 + 0.22 * some(i, seed); return [size[0] * q * k * sin(a), Math.max(0, size[1] * y * k), size[2] * q * k * cos(a)] })
+  s.add('stone', hull([...pts, ...pts.slice(17).map(p => [p[0], -0.05, p[2]])]), {at, a: '#8c7c88', b: '#443848', c: '#c8b4a4', k: [0.5, 0.35]})
+  for (let i = 0; i < 7; i++) { const p = pts[4 + i * 3]; s.add('moss', warpBall(0.075 * size[0] + 0.02, [0, 0, 0], [1.6, 0.28, 1.2], 1), {at: [at[0] + p[0] * 0.98, at[1] + p[1] * 0.98, at[2] + p[2] * 0.98], turn: [p[2] / size[2], 0, -p[0] / size[0]], smooth: 60, ...(i % 3 === 1 ? {a: '#d07c2c', b: '#7c3c18', c: '#f0b060'} : MOSS)}) }
   for (let i = 0; i < 22; i++) { const a = i * 2.4 + seed, q = 0.95 - 0.5 * some(i, seed); tuft(s, [at[0] + size[0] * q * sin(a), at[1] + 0.02 + size[1] * 0.75 * Math.max(0, 1 - q) * some(i, 4), at[2] + size[2] * q * cos(a)], 0.09, i, 5) }
-  for (let i = 0; i < 12; i++) { const a = i * 2.4 + seed; s.add('moss', warpBall(0.12, [0, 0, 0], [1.5, 0.35, 1.2], 1), {at: [at[0] + size[0] * 0.8 * sin(a), at[1] + size[1] * 0.45, at[2] + size[2] * 0.8 * cos(a)], turn: [0.7 * cos(a), 0, -0.7 * sin(a)], smooth: 60, ...MOSS}) }
 }
 /** A traveling case of leather with brass corners, straps, a handle and a star. */
 function trunk(s, x, y, z, w, h, d, color, turn = 0, crest = true) {

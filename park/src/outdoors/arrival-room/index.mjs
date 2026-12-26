@@ -37,7 +37,7 @@ export const CLEAR = [
   {box: [3.6, 0.02, -19.6, 11.6, 4.6, -15.9], only: /Split seed arch|signs_|Gate · rind|:Site>/},
   {box: [-12, 0, -16, 12, 5, 2], only: /Under the express/},
   {box: [-16.5, -0.3, -19, -9.6, 5.4, 6], only: /Split seed arch|bench_out|bin1|artParking|Meadow|meadowgrass|dapple/},
-  {box: [-10, -0.3, -9.5, 6, 5, 6], only: /Split seed arch|dapple|planter_out/},
+  {box: [-10, -0.3, -15.5, 6, 5, 6], only: /Split seed arch|dapple|planter_out/},
   {box: [5.6, -0.3, -16, 14.4, 5, 6], only: /Split seed arch|meadowgrass|drift|lamp_out|Meadow|dapple/},
   {box: [-10, 3, -16, -4, 5, -12], only: /artParking/},
 ]
