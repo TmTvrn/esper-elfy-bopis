@@ -14,7 +14,7 @@ const on = (a, r, y) => new T.Matrix4().makeRotationY(a).setPosition(DRUM[0] + r
 export function build() {
   const s = smoothly(new Set3('drum')),
     at = DRUM,
-    round = (mat, line, look, n = 64, o) => s.add(mat, turned(line, n, o), {at, ...look, ...SM})
+    round = (mat, line, look, n = 52, o) => s.add(mat, turned(line, n, o), {at, ...look, ...SM})
   // ---- the drum: a green wall between brass rims, a broad flange below, and a lid like a folded paper star
   round('enamel', [[1.93, 3.93], [1.905, 3.97], [1.905, 4.27], [1.93, 4.3]], GREEN)
   round('brass', [[1.93, 4.3], [1.975, 4.3], [1.985, 4.315], [1.985, 4.35], [1.965, 4.365], [1.7, 4.365]], GOLD)
@@ -84,15 +84,15 @@ export function build() {
   // under it the ring of light in its brass channel
   round('brass', [[1.355, 2.485], [1.352, 2.46], [1.36, 2.452], [1.375, 2.455], [1.38, 2.47]], GOLD)
   round('brass', [[1.18, 2.56], [1.17, 2.47], [1.178, 2.452], [1.195, 2.452], [1.202, 2.46], [1.2, 2.485]], GOLD)
-  s.own(bulbs([turned([[1.2, 2.476], [1.24, 2.462], [1.315, 2.462], [1.356, 2.476]], 64).translate(...at)], true))
+  s.own(bulbs([turned([[1.2, 2.476], [1.24, 2.462], [1.315, 2.462], [1.356, 2.476]], 52).translate(...at)], true))
   const w = word('STAR POST', {size: 0.29, depth: 0.022, bevel: 0.006}),
     back = word('STAR POST', {size: 0.29, depth: 0.026, bevel: 0, fat: 1.3}),
     HALF = 0.93
   for (const turn of [FACE, FACE + PI]) {
     const arc = {arc: 2 * HALF, start: turn - HALF},
       P = (x, y, r = 1.47) => on(turn + x / r, r, y)
-    round('enamel', [[1.462, 2.592], [1.47, 2.6], [1.47, 2.91], [1.462, 2.918]], INK, 32, arc)
-    for (const y of [2.612, 2.888]) round('brass', [[1.468, y], [1.479, y + 0.003], [1.468, y + 0.009]], GOLD, 32, arc)
+    round('enamel', [[1.462, 2.592], [1.47, 2.6], [1.47, 2.91], [1.462, 2.918]], INK, 26, arc)
+    for (const y of [2.612, 2.888]) round('brass', [[1.468, y], [1.479, y + 0.003], [1.468, y + 0.009]], GOLD, 26, arc)
     if (turn === FACE) s.add('brass', bend(back.solid, 1.47), {matrix: on(turn, 1.47, 2.75), ...GOLD, a: '#c07c28', b: '#5a2c0c', ...SM})
     s.add('enamel', bend(w.solid, 1.5), {matrix: on(turn, 1.496, 2.75), ...GILT, ...SM})
     // the ends of the plate: a cast post with bolts, and three letter fins that ride on it
@@ -102,7 +102,7 @@ export function build() {
       for (const y of [-0.12, 0.12]) s.add('brass', bolt(0.02).rotateX(PI / 2).translate(0, y, 0.055), {matrix: M, ...DARK_GOLD, ...SM})
       for (let k = 0; k < 3; k++) {
         const long = [0.42, 0.35, 0.27][k]
-        s.add('brass', fin(long, 0.125, {thick: 0.085}), {matrix: P(e * (HALF * 1.47 + 0.045), 2.84 - 0.108 * k, 1.5).multiply(new T.Matrix4().makeRotationY(e < 0 ? PI : 0)).multiply(new T.Matrix4().makeRotationY(-0.06)), ...GOLD, ...SM})
+        s.add('brass', fin(long, 0.125, {thick: 0.085, n: 4}), {matrix: P(e * (HALF * 1.47 + 0.045), 2.84 - 0.108 * k, 1.5).multiply(new T.Matrix4().makeRotationY(e < 0 ? PI : 0)).multiply(new T.Matrix4().makeRotationY(-0.06)), ...GOLD, ...SM})
       }
     }
     // a star over the middle and one below, with a small fin on each side

@@ -42,11 +42,13 @@ export const RECIPES = {
   },
   // Cast brass: bright where hands touch it, brown in the hollows, a breath of green where water stood.
   // uK.x (0 to 1): old gold that was cast rough, with pits, cracks and warm light of its own.
+  // uK.y (0 to 1): clouds of brown tarnish between polished places, for large smooth pieces. uK.z (0 to 1): spun and polished instead of cast.
   brass: {
     a: '#eda052', b: '#5a3016', c: '#4f9a86', k: [0, 0, 0, 0], rough: 0.24, wear: 0.5, coat: 0, metal: 1,
-    high: 'return (fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012-(uK.x>0.?uK.x*(.004*smoothstep(.8,.87,n3(q*31.+7.))+.004*smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.))-.010*n3(q*5.)):0.);',
-    paint: `float old=smoothstep(.22,.8,(1.-open)*.7+nook*.7+fbm(p*7.)*.62-.1);
+    high: 'return ((fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012)*(1.-uK.z)-(uK.x>0.?uK.x*(.004*smoothstep(.8,.87,n3(q*31.+7.))+.004*smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.))-.010*n3(q*5.)):0.);',
+    paint: `float old=smoothstep(.22,.8,(1.-open)*.7+nook*.7+fbm(p*7.)*.62-.1-.22*uK.z);
       col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.25+.03,rim*.8);
+      col*=mix(vec3(1.),mix(vec3(.34,.24,.16),vec3(1.15,1.12,1.),smoothstep(.3,.62,fbm(p*vec3(2.9,1.1,2.9)+7.)*.75+.25*mid)),uK.y*(1.-.6*rim));
       float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
       metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;
       if(uK.x>0.){float pit=smoothstep(.8,.87,n3(q*31.+7.))*.8,crack=smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.));col=mix(uB,uA,clamp(.5+.8*(fbm(p*6.)-.3)+.3*n.y,0.,1.));col=mix(col,uB*.45,uK.x*max(pit,crack*.6));col*=mix(1.,.62+.5*n.y+.3*sin(n.x*9.+n.y*5.+n.z*4.)+.3,uK.x);col=mix(col,uA*1.35+.05,rim*.75);metal=mix(1.,.4,uK.x);rough=uRough+.22*mid+.25*pit;}`,
