@@ -1,0 +1,9 @@
+{
+  "title": "Star Post · Collect (Your Orders)",
+  "view": "frontCollect",
+  "module": "/src/lands/star-post/collect-room/index.mjs",
+  "origin": [8.6, 0.08, 3.7],
+  "box": [-6.5, -0.2, -4.6, 4.0, 4.6, 4.6],
+  "packs": false,
+  "camera": {"at": [-6.0, 1.54, 0.0], "look": [2.4, 2.02, 0.0], "fov": 62}
+}
