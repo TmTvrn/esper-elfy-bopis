@@ -1,6 +1,6 @@
-// The small places of the den: the gold mat at the door, round stands for the figures, a corner for the smallest guests, a star niche, a striped staff.
+// The small places of the den: the gold mat at the door, round stands for the figures, a corner for the smallest guests, a star niche.
 import {Set3, T, slab, turned, tube, ball, block, PI, TAU} from '../../../style/pbr/kit.mjs'
-import {GOLD, RICH, ROPE, OAK, WALNUT, PLUM, WINE_CLOTH, GLOW, PATCH, JADE} from './looks.mjs'
+import {GOLD, RICH, ROPE, OAK, WALNUT, PLUM, WINE_CLOTH, GLOW, PATCH} from './looks.mjs'
 import {WEST, some, sheet, stitches, star, softStar, tassel, crescent, warpBall} from './parts.mjs'
 import {sign} from './stand.mjs'
 
@@ -14,7 +14,6 @@ export function build() {
   block3(s)
   baby(s)
   niche(s)
-  staff(s, [4.72, 0, -2.0])
   prints(s)
   return {group: s.finish()}
 }
@@ -70,20 +69,6 @@ function niche(s) {
     const t = new T.Vector3(d * 0.58, 1.15, 0.24).applyMatrix4(m); tassel(s, {at: t.toArray()}, 0.2)
   }
   s.add('brass', crescent(0.18, 0.06), q({at: [0, 2.6, 0.14], turn: [0, 0, 0.5], smooth: 30, ...RICH, a: '#f0c060'}))
-}
-/** A staff wound with cream and plum, curled at the top like the shoot of a sleep fern. */
-function staff(s, at) {
-  const path = [[0, 0, 0], [0, 1.0, 0], [0, 1.9, 0], [0.02, 2.4, 0]], C = [0.42, 2.55]; for (let i = 0; i <= 22; i++) { const q = i / 22, a = PI + 0.15 - q * TAU * 1.55, r = 0.42 * (1 - 0.8 * q); path.push([C[0] + r * cos(a), C[1] + r * sin(a) + 0.1, 0]) }
-  const c = new T.CatmullRomCurve3(path.map(p => new T.Vector3(...p))), n = 400, fr = c.computeFrenetFrames(n, false), R = q => 0.085 - 0.03 * q
-  for (const w of [0, 1]) {
-    const pos = [], P = (i, j) => { const q = i / n, a = (w * 0.5 + j / 6) * PI * 1 + w * PI * 0.5 + i * 0.16, p = c.getPointAt(q), N = fr.normals[i], B = fr.binormals[i], r = R(q); return [p.x + r * (N.x * cos(a) + B.x * sin(a)), p.y + r * (N.y * cos(a) + B.y * sin(a)), p.z + r * (N.z * cos(a) + B.z * sin(a))] }
-    for (let i = 0; i < n; i += 2) for (let j = 0; j < 6; j++) { const [a, b, d, e] = [P(i, j), P(i + 2, j), P(i + 2, j + 1), P(i, j + 1)]; pos.push(...a, ...d, ...b, ...a, ...e, ...d) }
-    s.add('enamel', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {at, smooth: 60, side: 'both', wear: 0.2, ...(w ? {a: '#6a4490', b: '#2c1648'} : {a: '#ecd8d0', b: '#a88890'})})
-  }
-  s.add('brass', turned([[0.2, 0], [0.21, 0.03], [0.14, 0.06], [0.11, 0.12], [0.12, 0.15], [0.09, 0.17]], 24), {at, smooth: 34, ...RICH})
-  s.add('brass', turned([[0.1, 2.2], [0.12, 2.22], [0.1, 2.25]], 18), {at, smooth: 40, ...RICH})
-  s.add('ceramic', turned([[0, -0.09], [0.06, -0.05], [0.07, 0], [0.04, 0.06], [0, 0.08]], 10), {at: [at[0] + 0.38, at[1] + 2.0, at[2]], smooth: 24, ...JADE})
-  s.add('rope', tube([[0.38, 2.08, 0], [0.38, 2.3, 0]], 0.006, {n: 4, straight: true}), {at, ...ROPE})
 }
 /** Somebody with wide feet went from the door to the throne. */
 function prints(s) {

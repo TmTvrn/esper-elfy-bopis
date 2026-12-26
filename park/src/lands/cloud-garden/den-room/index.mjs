@@ -37,7 +37,7 @@ export const CLEAR = [
   {box: [2.4, 0, -3.2, 3.9, 0.47, -1.6], only: /plinth|cloud2/},
   {box: [2.4, 0, -10.2, 3.9, 0.47, -8.7], only: /plinth/},
   {box: [-7.3, 0.02, -2.4, -4.5, 0.41, -0.9], only: /cloud2>box/},
-  {box: [-8.7, 0.3, -9.1, -7.7, 3, -7.35], only: /cloud2/},
+  {box: [-8.7, 0.3, -10.2, -7.7, 3, -7.35], only: /cloud2/},
   {box: [-8.6, 0.0, -20, -0.2, 2.3, -10.3], only: /cloud2/},
   {box: [-1, 0.0, -14.4, 2.45, 2.2, -10.2], only: /cloud2>(seed|round|post|dome|spire)|quilts/},
   {box: [-7.2, 0.0, -9.8, -5.52, 2.6, -8.2], only: /cloud2/},
