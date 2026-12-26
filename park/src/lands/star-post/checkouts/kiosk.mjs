@@ -1,7 +1,7 @@
 // The green post with four places to pay by yourself, and the helper's post beside it. The four PAY HERE plates on the canopy belong to the park.
 import {Set3, T, turned, tube, block, slab, ring, PI, TAU} from '../../../style/pbr/kit.mjs'
-import {GOLD, DARK_GOLD, GREEN, INK, BULB, TIMBER, CARTON, GIFTS, SCREEN} from './looks.mjs'
-import {bolt, stud, star, screens} from './works.mjs'
+import {GOLD, DARK_GOLD, GREEN, INK, BULB, TIMBER, GILT, CARTON, GIFTS, SCREEN} from './looks.mjs'
+import {stud, star, screens, smoothly} from './works.mjs'
 export const ready = true
 export const KIOSK = [12.3, 0, 3.98]
 const SM = {smooth: 40},
@@ -21,13 +21,13 @@ function fluted(r, high, n, deep = 0.02) {
 }
 
 export function build() {
-  const s = new Set3('kiosk'),
+  const s = smoothly(new Set3('kiosk')),
     at = KIOSK,
     round = (mat, line, look, n = 48) => s.add(mat, turned(line, n), {at, ...look, ...SM}),
     face = [], // the four screens
     faceUv = [],
     DEEP = {...GREEN, a: '#0d4540'},
-    HOUSE = {...TIMBER, a: '#7a4e34', b: '#341c12', c: '#94705a', along: 'y'}
+    HOUSE = {...TIMBER, a: '#6c4e3a', b: '#2e1c14', c: '#8c7060', along: 'y'}
   // ---- the step: brass, rubbed bright by shoes, with a dark ring let in
   round('brass', [[1.02, 0], [1.06, 0.012], [1.06, 0.05], [1.045, 0.068], [1.0, 0.075], [0.985, 0.068]], GOLD)
   round('enamel', [[0.985, 0.068], [0.88, 0.068], [0.87, 0.075]], INK)
@@ -47,11 +47,11 @@ export function build() {
         for (const y of [0.27, 0.745]) s.add('brass', stud(0.016).rotateX(PI / 2).translate(0, y, 0.677), {matrix: M, ...GOLD, ...SM})
       } else {
         s.add('enamel', slab(cut(0.3, 0.46, 0.04), 0.014, 0.005).translate(0, 0.51, 0.655), {matrix: M, ...DEEP})
-        s.add('brass', star(0.075, {n: 4, high: 0.014, waist: 0.3, rays: [1, 0.72]}).translate(0, 0.53, 0.669), {matrix: M, ...GOLD, ...SM})
+        s.add('enamel', star(0.075, {n: 4, high: 0.014, waist: 0.3, rays: [1, 0.72]}).translate(0, 0.53, 0.669), {matrix: M, ...GILT, ...SM})
       }
     }
   // ---- the column
-  s.add('enamel', fluted(0.335, 1.62, 16, 0.016), {at: [at[0], 0.98, at[2]], ...GREEN})
+  s.add('enamel', fluted(0.335, 1.62, 16, 0.016), {at: [at[0], 0.98, at[2]], ...GREEN, wear: 0.1})
   round('brass', [[0.42, 0.965], [0.42, 1.0], [0.385, 1.025], [0.35, 1.035], [0.35, 1.06], [0.33, 1.07]], GOLD)
   round('brass', [[0.33, 1.7], [0.352, 1.705], [0.358, 1.72], [0.352, 1.735], [0.33, 1.74]], GOLD)
   round('brass', [[0.33, 2.545], [0.355, 2.55], [0.36, 2.58], [0.385, 2.6], [0.42, 2.64], [0.42, 2.67], [0.39, 2.69]], GOLD)
@@ -59,7 +59,7 @@ export function build() {
   for (let k = 0; k < 4; k++) {
     const a = cam + (k * PI) / 2,
       M = (y, r = 0.336) => new T.Matrix4().makeRotationY(a).setPosition(at[0] + r * Math.sin(a), y, at[2] + r * Math.cos(a))
-    s.add('brass', star(0.27, {n: 8, high: 0.06, waist: 0.32, rays: [1, 0.56, 0.78, 0.56]}), {matrix: M(2.12), ...GOLD, ...SM})
+    s.add('enamel', star(0.27, {n: 8, high: 0.06, waist: 0.32, rays: [1, 0.56, 0.78, 0.56]}), {matrix: M(2.12), ...GILT, ...SM})
     s.add('brass', block(0.012, 0.75, 0.014, 0.004), {matrix: M(2.13), ...GOLD, ...SM})
     for (const e of [-1, 1]) s.add('brass', tube([[Math.sin(e * 0.62) * 0.335, 1.08, Math.cos(e * 0.62) * 0.335], [Math.sin(e * 0.62) * 0.335, 2.54, Math.cos(e * 0.62) * 0.335]], 0.013, {n: 6, straight: true}), {matrix: new T.Matrix4().makeRotationY(a).setPosition(...at), ...GOLD, ...SM})
   }
@@ -96,7 +96,7 @@ export function build() {
     put('brass', block(0.49, 0.06, 0.4, 0.014), B, [0, 0.13, 0.74])
     put('brass', slab(cut(0.45, h - 0.05, 0.03), 0.024, 0.007, {holes: [cut(0.35, h - 0.15, 0.03).reverse()]}), B, [0, 0.13 + h / 2, 0.918])
     put('enamel', slab(cut(0.33, h - 0.17, 0.03), 0.012, 0.005), DEEP, [0, 0.13 + h / 2, 0.918])
-    put('brass', star(0.085, {n: 4, high: 0.018, waist: 0.28, rays: [1, 0.75]}), B, [0, 0.14 + h / 2, 0.93])
+    put('enamel', star(0.085, {n: 4, high: 0.018, waist: 0.28, rays: [1, 0.75]}), {...GILT, ...SM}, [0, 0.14 + h / 2, 0.93])
     for (const e of [-1, 1]) for (const y of [0.26, top - 0.14]) put('brass', stud(0.014).rotateX(PI / 2), {...DARK_GOLD, ...SM}, [e * 0.198, y, 0.942])
     for (const y of [0.3, top - 0.2]) put('brass', block(0.03, 0.075, 0.022, 0.006), {...DARK_GOLD, ...SM}, [-0.165, y, 0.935])
     put('brass', tube([[0, -0.045, 0], [0, -0.035, 0.022], [0, 0.035, 0.022], [0, 0.045, 0]], 0.007, {n: 6, steps: 8}), B, [0.14, 0.18 + h / 2, 0.932])
@@ -159,7 +159,7 @@ export function build() {
   }
   for (const y of [0.12, 0.86]) help('brass', block(0.445, 0.03, 0.405, 0.008), B, [0, y, 0])
   for (const [t, d] of [[0, 0.19], [PI, 0.19], [PI / 2, 0.21], [-PI / 2, 0.21]]) {
-    help('brass', star(0.1, {n: 8, high: 0.022, waist: 0.34, rays: [1, 0.55]}), B, [Math.sin(t) * d, 0.55, Math.cos(t) * d], [0, t, 0])
+    help('enamel', star(0.1, {n: 8, high: 0.022, waist: 0.34, rays: [1, 0.55]}), {...GILT, ...SM}, [Math.sin(t) * d, 0.55, Math.cos(t) * d], [0, t, 0])
     help('brass', stud(0.014).rotateX(PI / 2), B, [Math.sin(t) * d, 0.36, Math.cos(t) * d], [0, t, 0])
   }
   help('wood', block(0.54, 0.05, 0.48, 0.014), {...HOUSE, along: 'x'}, [0, 0.955, 0])

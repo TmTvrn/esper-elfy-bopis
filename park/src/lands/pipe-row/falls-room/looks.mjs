@@ -1,11 +1,12 @@
 // The colors every piece of Goo Falls shares, so that all copper is one copper. Use: s.add('brass', shape, {at: […], ...COPPER}). The material stands behind each line. Only the lead changes this.
-export const GOO = {a: '#92e61c', b: '#2a6c0a', c: '#eaff86', k: [1.2, 0.7, 0], smooth: 60} // goo: strings, drips, drool, puddles
+export const GOO = {a: '#98e81a', b: '#2f7409', c: '#eaff86', k: [1.35, 0.35, 0], smooth: 60} // goo: strings, drips, drool, puddles
 export const GOO_TANK = {a: '#a2f022', b: '#4d9a10', c: '#f0ff96', k: [3.3, 1, 1], smooth: 60} // goo: behind the tank windows, with rising bubbles. It sits in a dark box, so it shines more than the rest
+export const GOO_FALL = {a: '#8fe21a', b: '#2a6a08', c: '#ecff80', k: [1.7, 0.25, 0.6], smooth: 60} // goo: the broad curtain, darker, so that the bright strands in front stand out
 export const FOAM = {a: '#c4fa48', b: '#6fb81a', c: '#f8ffb8', k: [2.4, 0, 0], smooth: 60} // goo: bubbles and strings right behind the glass, and foam
 export const SILK = {k: [0.8, 1, 0.4], smooth: 60} // silk: wave, trough and drops of Nightsilk
-export const HIDE = {a: '#5a1fa6', b: '#270a52', c: '#c070ff', rough: 0.36, coat: 0.7} // skin: the monster, light planes, facets with cut edges
-export const HIDE_DEEP = {a: '#35106c', b: '#170533', c: '#8a3cd0', rough: 0.4, coat: 0.7} // skin: its shaded planes, sockets, palm
-export const CLAW = {a: '#dc9a38', b: '#5a3210', c: '#8a6a30', wear: 0.6, rough: 0.36} // brass: claws and teeth, pitted old gold
+export const HIDE = {a: '#7029c6', b: '#270a52', c: '#c884ff', rough: 0.36, coat: 0.55, wear: 0.5, k: [1, 0.8, 0.9]} // skin: the monster, light planes, facets with cut edges
+export const HIDE_DEEP = {a: '#3a1470', b: '#170533', c: '#8a3cd0', rough: 0.42, coat: 0.45, wear: 0.5, k: [0.7, 0.8, 0.9]} // skin: its shaded planes, sockets, palm
+export const CLAW = {a: '#ffc64e', b: '#a45c1a', c: '#8a6a30', wear: 0.6, rough: 0.3, k: [1]} // brass: claws and teeth, pitted old gold
 export const GUM = {a: '#7a1024', b: '#3a0410', c: '#c8303c', wear: 0} // enamel: wet gums
 export const IRON = {a: '#3a504b', b: '#6a3a1c', c: '#2c3a3a', wear: 1.3} // enamel: green paint on cast iron, peeled at the edges
 export const DARK_IRON = {a: '#3b3a3c', b: '#17161a', c: '#6a3a20', wear: 0.45, rough: 0.42} // steel: frames, straps, grating

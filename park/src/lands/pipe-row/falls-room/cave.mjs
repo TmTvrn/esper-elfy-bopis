@@ -33,7 +33,10 @@ export function build() {
 
   // slabs: at, size, turn. Every one leans to the same side, as layers of rock do
   let n = 0
-  const slabs = (list, k = 0) => { for (const [at, size, turn = [0, 0, 0]] of list) s.add('stone', boulder(...size, 40 + ++n), {at, turn, ...(at[1] > 5.5 || (at[2] < -9 && at[0] > -4) ? ROCK_DEEP : k || n % 5 === 0 ? ROCK_PALE : ROCK)}) }
+  const slabs = (list, k = 0) => { for (let [at, size, turn = [0, 0, 0]] of list) {
+    if (at[1] > 5.05 && at[1] < 5.35 && at[0] < -3.9 && at[0] > -6.7 && at[2] < -2.9 && at[2] > -5.9) (at = [at[0], 5.36, at[2]]), (size = [size[0], 0.2, size[2]]), (turn = [0, turn[1], 0]) // room for the monster's crown
+    s.add('stone', boulder(...size, 40 + ++n), {at, turn, ...(at[1] > 5.5 || (at[2] < -9 && at[0] > -4) ? ROCK_DEEP : k || n % 5 === 0 ? ROCK_PALE : ROCK)})
+  } }
   const row = (from, to, count, size, turn, wobble = 0.12, k) => {
     for (let i = 0; i < count; i++) {
       const t = (i + 0.5) / count + d(-0.25, 0.25) / count, q = d(0.72, 1.28)
@@ -92,8 +95,7 @@ export function build() {
   goo(sagging(near([-6.44, 5.2, -3.42]), near([-5.95, 4.88, -3.43]), 0.03, 0.05, {thin: 0.7}))
   goo(sagging(near([-6.02, 4.88, -3.42]), near([-5.36, 5.16, -3.42]), 0.09, 0.085, {thin: 0.8, n: 10}))
   // the wide skin of goo behind the crown, held between two slabs
-  goo(smear(1.5, 1.5, 0.12, 4, {gap: 0.42, drop: 0.05}), {at: [-5.3, 5.02, -4.05], turn: [-0.25, 0.2, 0], side: 'both'})
-  goo(smear(0.8, 0.8, 0.07, 9, {gap: 0.36, drop: 0.045}), {at: [-4.6, 5.0, -4.2], turn: [-0.2, 0.1, 0.1], side: 'both'})
+  goo(smear(1.5, 1.5, 0.12, 4, {gap: 0.42, drop: 0.05}), {at: [-5.35, 5.26, -5.0], turn: [-0.1, 0.2, 0], side: 'both'})
   // wet seams down the walls
   for (const [x, y, z, w, l, seed, turn] of [[-7.0, 4.75, -1.9, 0.6, 1.3, 3, PI / 2], [-7.02, 4.9, -9.2, 0.9, 1.7, 6, PI / 2], [1.0, 6.2, -9.1, 0.8, 1.5, 7, -PI / 2], [-3.72, 6.6, -7.4, 0.9, 1.6, 8, PI / 2]])
     goo(smear(w, l, 0.07, seed, {gap: 0.3, drop: 0.05}), {at: [x, y, z], turn: [0, turn, 0], side: 'both'})

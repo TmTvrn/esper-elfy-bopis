@@ -1,6 +1,7 @@
 // The colors every piece of the Star Post shares, so that all brass is one brass. Use: s.add('brass', shape, {at: […], ...GOLD}). Only the lead changes this.
-export const GOLD = {a: '#e2b05a', b: '#4e2e10', c: '#7a6a3c', rough: 0.15, wear: 0.3} // brass, everything a guest sees first
-export const DARK_GOLD = {a: '#ae8444', b: '#33220f', c: '#5c5236', rough: 0.19, wear: 0.4} // brass, backs, brackets, pipes and gears
+export const GOLD = {a: '#e2a848', b: '#4a2a0c', c: '#5e3e16', rough: 0.15, wear: 0.3} // brass, everything a guest sees first
+export const DARK_GOLD = {a: '#a87832', b: '#2c1a0a', c: '#46301a', rough: 0.19, wear: 0.4} // brass, backs, brackets, pipes and gears
+export const GILT = {a: '#e2ae1c', b: '#80480c', c: '#f8d050', rough: 0.22, wear: 0.12} // enamel, gold leaf under lacquer: stars and letters that must shine in any light
 export const LACQUER = {a: '#2a3258', b: '#12142a', c: '#1c2244', wear: 0.35} // enamel, midnight blue: desks, uniforms' buttons, sign plates
 export const GREEN = {a: '#12564c', b: '#0a2420', c: '#0c3c3a', wear: 0.3} // enamel, post office green: drum, kiosk, exit
 export const INK = {a: '#171430', b: '#0a0816', c: '#100e24', wear: 0.25} // enamel, darkest: the plates behind letters

@@ -80,9 +80,10 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 # Lot 2: the machines and signs
 
 ## rings (22,000 triangles, 10 meshes)
+- As built: the tracks run at 1, 0.84, 0.62 and 0.42 of the outer one, the dial lies at y 4.322 and `ceiling.mjs` leaves out the trays above it. `clear.mjs` has a second box for `rings` that takes away the old paper rocket.
 - Middle x 2.95, z 2.97. `track(i, a)` gives the four lines, `band` a flat band along one: keep both functions, `sun.mjs` uses them. Outer band in the picture: left (.15,.03), lowest (.45,.25), right (.75,.05). Nothing below y 3.55 or above 4.53.
 - Outer ring 0.3 wide: rims 2 cm high, between them a sunk field with engraved strokes, small stars, half moons made of dots and one rivet every 15 degrees. Inner rings plainer, with rivets and joints. GOLD in front, DARK_GOLD behind.
-- **Gears** with real teeth lying flat: (4.15, 3.75, 1.85) radius 0.28 at (.27,.08), with a turned shaft up to the ceiling and a drop below; (4.94, 3.75, 3.56) radius 0.2; two small ones near the hub. They turn slowly.
+- **Gears** with real teeth lying flat: (4.22, 3.72, 1.88) radius 0.23 at (.27,.08), with a turned shaft up to the ceiling and a drop below; (4.94, 3.75, 3.56) radius 0.2; two small ones near the hub. They turn slowly.
 - Dial of the night at y 4.4, NIGHT with gold lines and star dots (invented patterns, no real constellation), six arms from the hub, rods to the ceiling at the outer ring.
 
 ## sun (12,000 triangles, 11 meshes)
@@ -103,13 +104,17 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 
 ## signs (20,000 triangles, 10 meshes)
 - Middle (desk x, 2.49, 4.724), both sides alike. Sign 3 at (.90,.30), 4 at (.61,.38), 5 at (.455,.40), 6 at (.365,.42). Plate INK 0.66 × 0.56, upper edge a little wider than the lower, heavy GOLD frame 8 cm with round corner bosses and screws. Mast to the counter 4 cm, slim, with a collar.
-- **Number** 0.42 high: raised amber channel (enamel or brass, warm) with a row of separate round **bulbs** (`lamp`, radius 1.8 cm) at the places `word().bulbs` gives. The number must be readable, so the channel does not glow itself.
-- Letter fins: three on each side, 0.45, 0.38 and 0.3 long, stacked, curved upward, thick at the root, tips to x ± 0.95. **Emerald** 0.24 high in a six-sided brass setting, middle y 2.98, top 3.12.
-- **EXIT**: middle (7.8, 2.82, 7.48), picture (.44,.42), 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. A small one of the same kind over the doors at (12.6, 2.98, 9.3), 1.0 × 0.3, y never below 2.72.
+- **Number** 0.44 high: raised amber channel (enamel or brass, warm) with a row of separate round **bulbs** (`lamp`, radius 1.8 cm) at the places `word().bulbs` gives. The number must be readable, so the channel does not glow itself.
+- Letter fins: three on each side, 0.47, 0.39 and 0.31 long, stacked, swept upward, thick, with a blunt tip. **Emerald** 0.24 high in a six-sided brass setting, middle y 2.98, top 3.12.
+- **EXIT**: middle (8.7, 2.82, 7.48), picture (.41,.42), so that it stands free between signs 5 and 6, 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. A small one of the same kind over the doors at (12.6, 2.98, 9.3), 1.0 × 0.3, y never below 2.72.
 
 ---
 
 # Lot 3: the desks and their people
+
+Lots 1 and 2 use about 221,000 triangles and 136 meshes of the 260,000 and 170. So lot 3 has about 39,000 and 34, or a piece of lot 1 or 2 must give some up first (`hanging` has the most, 39,500).
+
+`works.mjs` has helpers of lot 2: `screens` (screens with strokes, one mesh for all), `bulbs` (round lights without a halo), `star`, `stud`, `bolt`, `fin`, `strokes`, `glassAlight` and `smoothly` (one `smooth` for a whole set, which saves meshes). `GILT` in `looks.mjs` is the warm yellow of stars and letters. The sun of the planet machine mirrors in brass that faces the camera, so brass on the desks wants `rough` 0.3 or more.
 
 ## desks (30,000 triangles, 15 meshes)
 - DESKS x −5.25, −2.85, −0.45, 1.95, 4.35, 6.75, z 4.16 to 7.2, half width 0.36, top y 1.118 exactly. Desk 3: top corners (.99,.62), (.845,.607), (.838,.566). Desk 4: (.629,.584), (.565,.577), (.655,.554).

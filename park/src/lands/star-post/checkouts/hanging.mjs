@@ -112,7 +112,7 @@ export function build() {
     const at = [x, 2.62, z],
       turn = [0, i * 1.7, 0]
     s.add('leaf', CROWNS[(i + k) % 3], {at, turn, ...LEAVES[k], k: [0.85]})
-    s.add('brass', CAP, {at, ...GOLD, a: '#a8642c', b: '#3c1c0c', rough: 0.18, smooth: 60})
+    s.add('brass', CAP, {at, ...GOLD, a: '#c27a34', b: '#3c1c0c', rough: 0.13, smooth: 60})
     s.add('wood', TRUNK, {at, turn, ...TIMBER, along: 'y'})
     s.add('brass', FOOT, {at, ...DARK_GOLD, smooth: 60})
     for (let q = 0; q < 4; q++) {
