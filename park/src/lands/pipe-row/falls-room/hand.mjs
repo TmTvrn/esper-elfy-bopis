@@ -1,5 +1,5 @@
 // Gloxnor's hand over the walkway: four fingers cut like gems, gold claws, and the goo that stretches from claw to claw. Traced from the finished picture. Nothing hangs below y 3.4.
-import {Set3} from '../../../style/pbr/kit.mjs'
+import {Set3, turned} from '../../../style/pbr/kit.mjs'
 import {HIDE, HIDE_DEEP, CLAW, GOO} from './looks.mjs'
 import {board, gem, melt, string} from './sculpt.mjs'
 export const ready = true
@@ -60,5 +60,21 @@ export function build() {
     drop(1072, 570, 0.16, 872, 0.07, {top: 0.05, neck: 0.024}), drop(1048, 560, 0.15, 720, 0.03, {top: 0.035, neck: 0.017}),
     drop(1228, 615, 0.1, 710, 0.05, {top: 0.03, neck: 0.024}),
   ], goo), GOO)
-  return {group: s.finish()}
+  // drops that swell at the ends of the claws, let go and fall into the grating: [x, y, z, where it lands, how early]
+  const falling = [[-3.69, 3.5, -4.33, 0.05, 0], [-2.55, 3.42, -4.33, 0.05, 1.3], [-1.63, 3.45, -4.45, 0.05, 2.9], [-0.72, 3.4, -4.7, 0.05, 4.1]].map(([x, y, z, low, early], i) => {
+    const part = s.part('falling ' + i, [x, y, z])
+    s.add('ooze', turned([[0, -0.05], [0.025, -0.043], [0.036, -0.022], [0.034, 0.002], [0.02, 0.034], [0.008, 0.07], [0, 0.095]], 10), {into: 'falling ' + i, ...GOO})
+    return {part, y, low, early}
+  })
+  return {
+    group: s.finish(),
+    tick: t => {
+      for (const {part, y, low, early} of falling) {
+        const u = (t + early) % 5.6, fall = u - 2.4, down = 4.9 * Math.max(0, fall) ** 2
+        part.visible = u < 0.02 ? false : y - down > low
+        part.scale.set(Math.min(1, u / 2.2), Math.min(1, u / 2.2) * (1 + Math.min(0.5, Math.max(0, fall))), Math.min(1, u / 2.2))
+        part.position.y = y - down
+      }
+    },
+  }
 }

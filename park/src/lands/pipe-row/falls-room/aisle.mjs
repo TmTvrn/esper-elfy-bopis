@@ -36,6 +36,36 @@ function stores(s) {
   }
 }
 
+/** Skins for a shelf run of the park that stands on its own: claret end walls with a plate and the mark of the house, dark tin on the boards, a rail with price holders, a tin roof and a line of light.
+ * The run looks at the walkway. z0 is its near end, z1 the far one, `back` the front face of its back wall, `boards` and `perches` the tops of what goods stand on: [y] and [y, z0, z1]. */
+function dressRun(s, d, {z0, z1, top, back, boards, perches, ends, bar = [3.44, top - 0.05]}) {
+  const claret = (g, o) => s.add('enamel', g, {...CLARET, a: '#7c1c30', smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), tin = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), mid = (z0 + z1) / 2, L = z0 - z1
+  for (const [z, out] of ends) {
+    claret(block(0.64, top - 0.03, 0.078, 0.014), {at: [3.698, top / 2 + 0.015, z]})
+    for (const x of [3.39, 4.005]) { copper(block(0.05, 0.1, 0.1, 0.014), {at: [x, 0.09, z]}); copper(block(0.05, 0.07, 0.1, 0.016), {at: [x, top - 0.05, z]}) }
+    if (!out) continue
+    s.add('enamel', slab(roundRect(0.48, top - 0.42, 0.06), 0.02, 0.007), {at: [3.698, top / 2 + 0.01, z + out * 0.042], ...IRON, a: '#1c1028', wear: 0.1, rough: 0.5, gloss: 0.35})
+    s.add('brass', splat(0.36, 0.02), {at: [3.698, top * 0.56, z + out * 0.058], turn: [0, out > 0 ? 0 : PI, 0], ...COPPER, smooth: 40})
+    for (const y of [0.42, top - 0.42]) copper(block(0.4, 0.026, 0.02, 0.006), {at: [3.698, y, z + out * 0.056]})
+    copper(join([[-0.25, 0.14], [0.25, 0.14], [-0.25, top - 0.14], [0.25, top - 0.14]].map(([x, y]) => put(rivet(0.014), [3.698 + x, y, z + out * 0.038], [(out * PI) / 2, 0, 0]))), GOLD)
+  }
+  tin(block(0.66, 0.024, L + 0.1, 0.006), {at: [3.698, top + 0.014, mid]})
+  claret(block(0.05, 0.06, L, 0.012), {at: [3.39, top - 0.012, mid]})
+  s.add('lamp', block(0.034, 0.03, L - 0.02, 0.006), {at: [...bar, mid], ...SLOT, k: [1.7, 0, 0, 1], smooth: 40})
+  s.add('enamel', new T.PlaneGeometry(L, top - 0.15).rotateY(-PI / 2), {at: [back - 0.003, top / 2 + 0.07, mid], ...PLUM, a: '#24163a', smooth: 40})
+  tin(block(0.03, 0.14, L, 0.006), {at: [3.44, 0.075, mid]})
+  for (const y of boards) {
+    tin(new T.PlaneGeometry(back - 3.4, L).rotateX(-PI / 2), {at: [(back + 3.4) / 2, y + 0.002, mid]})
+    s.add('enamel', block(0.016, 0.074, L, 0.005), {at: [3.387, y - 0.022, mid], ...PLUM, a: '#6a34a0', smooth: 40})
+    copper(block(0.022, 0.014, L, 0.005), {at: [3.386, y + 0.012, mid]})
+    for (let i = 0, n = Math.round(L / 0.55); i < n; i++) copper(block(0.012, 0.042, 0.11, 0.004), {at: [3.376, y - 0.024, z0 - ((i + 0.5) / n) * L + d(-0.06, 0.06)], ...GOLD})
+  }
+  for (const [y, a, b] of perches) {
+    tin(new T.PlaneGeometry(back - 3.43, a - b).rotateX(-PI / 2), {at: [(back + 3.43) / 2, y + 0.002, (a + b) / 2]})
+    copper(block(0.016, 0.034, a - b, 0.005), {at: [3.426, y - 0.01, (a + b) / 2]})
+  }
+}
+
 export function build() {
   const s = new Set3('aisle'), d = dice(12), iron = (g, o) => s.add('enamel', g, {...IRON, a: '#2c403e', smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), dark = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o})
   // ---- the wall from z -6.0 to -13: plates behind the shelves, one plain dark row where the signs hang
@@ -88,6 +118,8 @@ export function build() {
     }
     for (const y of [1.835]) s.add('lamp', block(0.03, 0.014, 2.7, 0.004), {at: [3.7 + e * 0.38, y, -8.4], ...SLOT, k: [1.7, 0, 0, 1], smooth: 40})
   }
+  dressRun(s, d, {z0: -0.968, z1: -2.63, top: 2.2, back: 3.922, boards: [0.18, 0.63, 1.08], perches: [[1.68, -0.968, -1.68]], ends: [[-0.93, 1]], bar: [3.408, 2.04]}) // between the case of tins and the cabinet
+  dressRun(s, d, {z0: -10.955, z1: -12.845, top: 1.89, back: 3.958, boards: [0.18, 0.58, 0.98], perches: [[1.38, -11.46, -12.72], [1.08, -10.955, -11.46]], ends: [[-10.918, 1], [-12.886, -1]]})
   stores(s)
   return {group: s.finish()}
 }
