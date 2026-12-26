@@ -204,10 +204,18 @@ export const RECIPES = {
       glow=uC*.10*open;rough=uRough+.2*(mid-.5);`,
   },
   // Printed card and paper: boxes, tins with a paper label.
+  // uK.x above 0: wrapping paper, so many little stars and dots to the meter, in slanting bands, where the shape has uv. uB is then the shade, uC the print.
   paper: {
     a: '#d9b56f', b: '#8a6a3a', c: '#f6ead0', k: [0, 0, 0, 0], rough: 0.8, wear: 0.4, coat: 0,
     high: 'return (fbm(q*120.)-.5)*.0003*uNear+(n3(q*6.)-.5)*.0015;',
-    paint: 'col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,uC,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);',
+    paint: `vec3 tip=uC;if(uK.x>0.&&dot(vUvS,vUvS)>0.){vec3 ink=uC;
+      #ifdef USE_COLOR
+      ink/=max(vColor.rgb,.05);
+      #endif
+      vec2 u=mat2(.82,.57,-.57,.82)*vUvS*uK.x,i=floor(u),f=abs(fract(u)-.5);float px=length(fwidth(u)),row=mod(i.y,4.),near=1.-smoothstep(.35,.9,px);
+      float star=smoothstep(.02+px,-px,min(f.x+2.6*f.y,f.y+2.6*f.x)-.42)*step(row,.5),dot_=smoothstep(.02+px,-px,length(f)-.13)*step(1.5,row)*step(row,2.5),edge=abs(fract(u.y*.25+.125)-.25),line=smoothstep(.012+px*.25,.004,abs(edge-.17));
+      col=uA*(.9+.2*mid)*mix(1.,.72,smoothstep(.17,.18,edge));col=mix(col,ink*(.8+.3*mid),max(star,max(dot_,line*.8))*mix(.25,1.,near));tip=uA*1.3;}
+      else col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,tip,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);`,
   },
   // Clear glass: portholes, bulbs, floats, bubbles. uA the tint, uK.x how much of it you see. Needs {transparent: true}, which mat() sets.
   glass: {
