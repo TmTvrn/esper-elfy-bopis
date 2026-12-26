@@ -2,7 +2,8 @@
 // It draws back behind Quiver Glop, who stands on the tank between z -10.3 and -12.1.
 import {Set3, tube, T} from '../../../style/pbr/kit.mjs'
 import {GOO, GOO_FALL, FOAM, CLARET, COPPER} from './looks.mjs'
-import {dice, steam, pipe, bubble, put, ball, join, turned, PI} from './parts.mjs'
+import {tracer} from '../../../style/pbr/traced.mjs'
+import {wisp, dice, steam, pipe, bubble, put, ball, join, turned, PI} from './parts.mjs'
 import {melt, string} from './sculpt.mjs'
 export const ready = true
 const LIT = {...GOO, a: '#c2f63c', b: '#6cb814', k: [3.2, 0, 0]} // the strands that shine through the sheet
@@ -61,5 +62,8 @@ export function build() {
   pipe(s, line, 0.2, CLARET, {n: 14, bands: [0.02, 0.33, 0.44, 0.55, 0.98], wide: 0.12})
   for (const z of [-7.3, -9.95, -12.5, -15.9]) s.add('brass', tube([[-5.5, 5.1, z], [-4.9, 4.95, z], [-4.88, gutter(z) + 0.2, z]], 0.028, {n: 7, steps: 10}), {...COPPER, smooth: 40})
   const mist = [[-4.15, 1.5, -8.6, 2.6, 1.3, 0.34], [-4.15, 1.5, -13.6, 3.0, 1.5, 0.4]].map(([x, y, z, w, h, p]) => s.own(steam([x, y, z], w, h, p, '#8fd040')))
+  // warm air winds up beside the monster's ear
+  const seen = tracer({at: [0, 1.6, 0], look: [-2, 3, -8.4], fov: 66}, {left: 0, top: 0, scale: 1})
+  mist.push(s.own(wisp([[572, 556], [590, 522], [572, 500], [586, 488], [606, 474], [590, 452], [558, 430], [552, 408], [576, 390], [598, 366], [586, 338], [548, 322], [508, 334]].map(p => seen(p, -5.0).toArray()))))
   return {group: s.finish(), tick: t => { for (const m of mist) m.material.uniforms.uTime.value = t } }
 }

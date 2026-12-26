@@ -282,7 +282,7 @@ export const RECIPES = {
         float line=smoothstep(.52,.76,s*.72+t*.34+hollow*.10),thread=smoothstep(.56,.8,fine2*.6+s*.5+.06*hollow);
         float a1=abs(q-1.02-.16*sin(l*1.7)),a2=abs(q-2.0-.12*sin(l*2.3+1.)),win=(smoothstep(.06,.0,a1)+.18*smoothstep(.2,.0,a1)+.6*smoothstep(.035,.0,a2))*smoothstep(.36,.66,n3(vec3(l*2.1,q*.7,3.))); // long windows that run with the flow
         
-        float power=line*line*1.15+thread*.8;col=mix(uA,oil,.6*line*uK.w);metal=.8*line*uK.w;glow=(oil*power*(.8-.15*hollow)+mix(vec3(.7,.8,1.),oil+.3,.4)*win*.75)*uK.w*(.35+.65*open);}`,
+        float power=(line*line*1.15+thread*.8)*mix(1.,.22+1.1*smoothstep(.45,.75,fine2*.7+t*.3),hollow);col=mix(uA,oil,.6*line*uK.w);metal=.8*line*uK.w;glow=(oil*power*(.8-.25*hollow)+mix(vec3(.7,.8,1.),oil+.3,.4)*win*.75)*uK.w*(.35+.65*open);}`,
   },
   // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
   lamp: {

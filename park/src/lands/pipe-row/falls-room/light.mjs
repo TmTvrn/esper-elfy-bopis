@@ -10,7 +10,7 @@ export const LIGHT = {
     {from: [1.84, 3.6, -6.4], to: [1.8, 0.8, -6.4], wide: [0.22, 0.9], color: '#ffb45a', power: 0.05},
   ],
   park: 0.4, // little of the park's own even light, so that the lamps of the room draw the shapes
-  fill: {above: '#38456a', below: '#465222', power: 1.5},
+  fill: {above: '#40567a', below: '#4c5e2a', power: 2.3},
   front: {from: [0.25, 0.35, 1], color: '#f0a8b0', power: 1.7},
   glint: {color: '#ffb050', power: 2.0}, // long warm lights that only metal sees: all the copper lives from it
   lamps: [
@@ -27,7 +27,7 @@ export const LIGHT = {
     {at: [-3.4, 1.6, -7.2], color: GOO, power: 0.9, size: 0.4}, // 10 goo light of the far windows
     {at: [-3.9, 2.9, -11.2], color: GOO, power: 2.6, size: 0.5}, // 11 the curtain
     {at: [3.42, 2.08, -4.2], color: '#ffd2b0', power: 0.9, size: 0.2}, // 12 inside the cabinet, on the explorers
-    {at: [-2.2, 3.5, -3.2], color: '#ffccb4', power: 2.0, size: 0.4}, // 13 warm light from below on claws and hand, as if thrown back by the wet grating
+    {at: [-2.2, 3.5, -3.2], color: '#ffdca0', power: 2.0, size: 0.4}, // 13 warm light from below on claws and hand, as if thrown back by the wet grating
     {at: [2.95, 1.95, -4.75], color: '#ffa878', power: 2.9, size: 0.4}, // 14 the cabinet, on wave and scout
     {at: [1.0, 1.2, -4.2], color: '#8a4cff', power: 0.9, size: 0.3}, // 15 violet from the oil film, inside the wave
   ],

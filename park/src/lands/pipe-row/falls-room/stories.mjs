@@ -56,7 +56,7 @@ function pim(s) {
 /** Bucket and mop on a steel tray that lies over the trough. */
 function mop(s) {
   const steel = (g, o) => s.add('steel', g, {...IRON, ...o}), T0 = 0.462
-  s.add('steel', block(1.33, 0.03, 0.72, 0.008), {...IRON, a: '#34302f', b: '#141214', c: '#5a3420', rough: 0.22, coat: 0.7, wet: true, smooth: 40, at: [1.385, T0 - 0.015, -3.55]})
+  s.add('steel', block(1.33, 0.03, 0.72, 0.008), {...IRON, a: '#34302f', b: '#141214', c: '#5a3420', rough: 0.36, coat: 0.3, wet: true, smooth: 40, at: [1.385, T0 - 0.015, -3.55]})
   for (const e of [-1, 1]) steel(block(1.36, 0.045, 0.025, 0.007), {at: [1.385, T0 + 0.001, -3.55 + e * 0.355]}), steel(block(0.025, 0.045, 0.72, 0.007), {at: [1.385 + e * 0.67, T0 + 0.001, -3.55]})
   for (const x of [0.78, 1.99]) for (const z of [-3.27, -3.83]) s.add('brass', bolt(0.014), {at: [x, T0, z], ...EDGE})
   const B = [1.885, T0, -3.6], R = 0.2, r = 0.142, H = 0.39, tin = {a: '#9c948a', b: '#7a4426', c: '#6e6660', wear: 1.1, rough: 0.26, smooth: 40}, st = (g, o) => s.add('enamel', g, {at: B, ...tin, ...o}), side = y => r + ((R - r) * y) / H

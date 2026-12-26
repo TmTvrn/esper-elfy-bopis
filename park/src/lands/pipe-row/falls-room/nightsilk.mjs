@@ -47,7 +47,7 @@ function pool(x0, x1, z0, z1, y) {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)).setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
 }
 
-const WET = {a: '#34302f', b: '#141214', c: '#5a3420', rough: 0.22, coat: 0.7, wet: true}
+const WET = {a: '#34302f', b: '#141214', c: '#5a3420', rough: 0.36, coat: 0.3, wet: true}
 export function build() {
   const s = new Set3('nightsilk'), FILM = {...SILK, k: [0.8, 1, 0.4, 1]}
   const iron = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...BRONZE, smooth: 40, ...o})

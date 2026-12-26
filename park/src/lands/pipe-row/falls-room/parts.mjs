@@ -181,6 +181,19 @@ export function steam(at, wide = 0.9, high = 1.4, power = 0.2, tint = '#9ea899')
   return m
 }
 
+/** A ribbon of warm air that winds up through `points`: only its edges can be seen. It lights nothing. */
+export function wisp(points, r = 0.035, power = 0.5, tint = '#6aa4c4') {
+  const g = tube(points, t => r * (0.35 + 0.65 * Math.sin(Math.PI * t) ** 0.5), {n: 10, steps: 90})
+  g.computeVertexNormals()
+  const m = new T.Mesh(g, new T.ShaderMaterial({
+    name: 'wisp', transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: {uTime: {value: 0}, uTint: {value: new T.Color(tint).multiplyScalar(power)}},
+    vertexShader: `uniform float uTime;varying vec3 vN,vE;varying float vY;void main(){vec3 q=position;vY=q.y;q.x+=.02*sin(q.y*5.+uTime*.8);vec4 w=modelMatrix*vec4(q,1.);vN=mat3(modelMatrix)*normal;vE=cameraPosition-w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader: `uniform float uTime;uniform vec3 uTint;varying vec3 vN,vE;varying float vY;void main(){float f=1.-abs(dot(normalize(vN),normalize(vE)));gl_FragColor=vec4(uTint*(.16+.9*smoothstep(.25,.95,f))*(.6+.4*sin(vY*3.-uTime*.6)),1.);}`,
+  }))
+  m.name = 'wisp', m.userData.moving = true
+  return m
+}
+
 // ---------------------------------------------------------------- the mark of the house
 /** The goo splat: a round body, six short drips around it, two feelers with balls and two eyes. A flat outline with holes for the eyes, `size` high; it stands in the xy plane around 0. */
 export function splat(size = 1, depth = size * 0.04, {eyes = true} = {}) {
