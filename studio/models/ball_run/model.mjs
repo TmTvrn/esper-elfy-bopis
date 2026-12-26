@@ -94,15 +94,15 @@ export default b => {
     [bx, by + 0.66, bz],
     [bx, by + 0.48, bz + 0.24],
     [bx, by + 0.02, bz + 0.28],
-  ], 0.036, {n: 5, seg: 1, c: WOOD_RAIL})
+  ], 0.036, {n: 5, seg: 8, c: WOOD_RAIL})
   b.lathe([
     [0.14, 0],
     [0.11, 0.06],
     [0.09, 0.16],
     [0.04, 0.22],
     [0, 0.23],
-  ], bx, by + 0.36, bz, {n: 8, c: [shaded(BELL_GOLD, 0.14), sunlit(BELL_GOLD, 0.16)]})
-  b.ball(0.035, bx, by + 0.35, bz, {c: shaded(BELL_GOLD, 0.22), detail: 0})
+  ], bx, by + 0.4, bz, {n: 8, c: [shaded(BELL_GOLD, 0.14), sunlit(BELL_GOLD, 0.16)]})
+  b.ball(0.035, bx, by + 0.39, bz, {c: shaded(BELL_GOLD, 0.22), detail: 0})
 
   // 4. Chunky turned wooden catch cup at the right end with 3 bright balls inside
   const cx = 2.08, cz = 0.56
@@ -130,7 +130,7 @@ export default b => {
   }
   // Two friendly expressive eyes above the 9 mouths (front faces -z!)
   for (const s of [-1, 1]) {
-    eye(b, px + s * 0.34, 1.44, pz - 0.1, 0.105, {iris: '#2c6898', turn: PI})
+    eye(b, px + s * 0.34, 1.44, pz - 0.1, 0.105, {iris: '#2c6898'})
   }
   // Cute round nose-bump & 9 round-rimmed "mouths" (3x3 grid: 8 holding bright balls, 1 open!)
   b.ball(0.058, px, 1.32, pz - 0.11, {c: WOOD_RAIL, s: [1.2, 0.9, 0.8], detail: 0})
