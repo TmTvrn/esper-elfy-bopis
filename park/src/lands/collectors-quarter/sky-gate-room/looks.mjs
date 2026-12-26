@@ -1,0 +1,27 @@
+// Sky Gate palette: fresh late-afternoon after rain — deep enamel green, antique brass/gold, plum violet, wet pale limestone tiles, burgundy benches, stained glass, and pink ceramic booth.
+export const GREEN_ENAMEL = {a: '#1a604e', b: '#0d362c', c: '#66b89e', m: [0.34, 0.25, 0.2, 0.08], n: [0.22, 1.4, 0.08, 0.05]}
+export const GREEN_DARK = {a: '#12463a', b: '#09241e', c: '#488c78', m: [0.42, 0.18, 0.16, 0.06], n: [0.24, 1.5, 0.08, 0.05]}
+export const BRASS_GOLD = {a: '#e2b248', b: '#7c5616', c: '#fff0b2', m: [0.22, 0.88, 0.25, 0.12], n: [0.16, 1.8, 0.08, 0.04]}
+export const PLUM_ENAMEL = {a: '#5e3c72', b: '#2e1a3c', c: '#a47ec0', m: [0.36, 0.22, 0.18, 0.06], n: [0.22, 1.5, 0.08, 0.05]}
+export const TILE_WET = {a: '#b6b0c4', b: '#6c667c', c: '#eaf2ff', m: [0.14, 0.14, 0.14, 0.05], n: [0.28, 1.8, 0.12, 0.06]}
+export const STONE_TRIM = {a: '#d8d0c4', b: '#8c8276', c: '#fff6ea', m: [0.58, 0.04, 0.1, 0.04], n: [0.35, 1.6, 0.14, 0.08]}
+export const WOOD_SHOP = {a: '#7c5234', b: '#402614', c: '#c4966e', m: [0.55, 0.05, 0.12, 0.04], n: [0.38, 1.6, 0.15, 0.08]}
+export const BENCH_BURGUNDY = {a: '#7c243e', b: '#3c0e1c', c: '#c86882', m: [0.44, 0.08, 0.14, 0.05], n: [0.32, 1.6, 0.12, 0.06]}
+export const BOOTH_PINK = {a: '#ee7ca4', b: '#a43e66', c: '#ffd0e2', m: [0.22, 0.1, 0.18, 0.08], n: [0.18, 1.4, 0.08, 0.04]}
+export const JEWEL_PINK = {a: '#ff52a4', b: '#b81868', c: '#ffc4e4', k: [1.3, 0, 0, 0]}
+export const LAMP_WARM = {a: '#fff0be', b: '#f4b448', c: '#ffffff', k: [1.55, 0, 0, 0]}
+export const LAMP_BRIGHT = {a: '#fff8dc', b: '#ffe088', c: '#ffffff', k: [1.9, 0, 0, 0]}
+export const BULB_CYAN = {a: '#7cf4ff', b: '#249cb8', c: '#ffffff', k: [1.65, 0, 0, 0]}
+export const MTN_VIOLET = {a: '#7c5896', b: '#422c5c', c: '#c49ce0', m: [0.82, 0.02, 0.06, 0.03], n: [0.45, 1.2, 0.16, 0.08]}
+export const MTN_STRATA = {a: '#b88274', b: '#784c44', c: '#f0c0a8', m: [0.8, 0.02, 0.06, 0.03], n: [0.42, 1.2, 0.14, 0.08]}
+export const WATERFALL = {a: '#dceeff', b: '#94c0e8', c: '#ffffff', k: [0.6, 0, 0, 0]}
+export const BLOSSOM_PINK = {a: '#f48cb4', b: '#b84c78', c: '#ffd4e6', m: [0.68, 0.02, 0.1, 0.04], n: [0.3, 1.5, 0.1, 0.05]}
+export const LEAF_VINE = {a: '#387e4c', b: '#1b4628', c: '#78bc84', m: [0.62, 0.03, 0.1, 0.04], n: [0.32, 1.5, 0.1, 0.05]}
+export const COAT_YELLOW = {a: '#e2a632', b: '#8e5c14', c: '#ffdc7c', m: [0.66, 0.04, 0.1, 0.04], n: [0.34, 1.6, 0.12, 0.06]}
+export const COAT_ORANGE = {a: '#df6c2e', b: '#8a3612', c: '#ffa668', m: [0.66, 0.04, 0.1, 0.04], n: [0.34, 1.6, 0.12, 0.06]}
+export const SKIN_PURPLE = {a: '#9a68c4', b: '#523078', c: '#d8b4f4', m: [0.58, 0.04, 0.12, 0.04], n: [0.24, 1.4, 0.08, 0.04]}
+export const SKIN_LILAC = {a: '#c69ce4', b: '#7c56a0', c: '#f2dcff', m: [0.58, 0.04, 0.12, 0.04], n: [0.24, 1.4, 0.08, 0.04]}
+export const SKIN_GREEN = {a: '#78c456', b: '#3c7828', c: '#b8f094', m: [0.56, 0.04, 0.12, 0.04], n: [0.24, 1.4, 0.08, 0.04]}
+export const CREAM_CLOTH = {a: '#ede2cc', b: '#a89a82', c: '#fffaf0', m: [0.76, 0.02, 0.08, 0.03], n: [0.35, 1.6, 0.12, 0.06]}
+export const BLUE_CLOTH = {a: '#3a5cb8', b: '#1c3270', c: '#7ea2f0', m: [0.7, 0.04, 0.1, 0.04], n: [0.34, 1.6, 0.12, 0.06]}
+export const EYE_DARK = {a: '#1c1828', b: '#08060e', c: '#ffffff', m: [0.1, 0.1, 0.25, 0.08], n: [0.06, 1.0, 0.02, 0.02]}
