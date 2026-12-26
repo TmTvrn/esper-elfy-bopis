@@ -272,6 +272,22 @@ export function addCrystalGuest(s, {shouldersAt, tipY = 2.02, turnY = 0, scale =
       })
     }
   }
+
+  // 5. What the stage sees of them: three wide eyes behind the facets, knees under the coat, hands in the lap and buckled boots
+  for (const [ex, ey, er] of [[-0.105, 0.4, 0.04], [0.105, 0.4, 0.04], [0, 0.5, 0.03]]) {
+    const p = W(ex, ey, ex ? -0.232 : -0.225)
+    s.add('brass', ring(er * 1.3 * scale, 0.009 * scale, {n: 16, m: 5}), {at: p, turn: [0, turnY, 0], smooth: 60, ...GOLD})
+    s.add('lamp', ball(er * scale, 2), {at: p, smooth: 80, a: '#8fe8ff', c: '#eafcff', k: [0.8]})
+    s.add('enamel', ball(er * 0.42 * scale, 1), {at: W(ex, ey, ex ? -0.266 : -0.25), a: '#0c0a20', b: '#05040e'})
+  }
+  const knee = 0.62 - sy // the seat is 0.56 m over its step
+  for (const side of [-1, 1]) {
+    s.add('cloth', tube([W(side * 0.1, knee, 0), W(side * 0.13, knee + 0.02, -0.3), W(side * 0.14, knee - 0.02, -0.42), W(side * 0.14, knee - 0.36, -0.44)], 0.082 * scale, {n: 9, steps: 12}), {smooth: 80, ...COAT_VIOLET})
+    s.add('velvet', turned([[0.001, 0], [0.09, 0.01], [0.085, 0.09], [0.07, 0.17], [0.075, 0.2], [0.001, 0.2]], 12), {at: W(side * 0.14, 0.16 - sy, -0.47), size: [1, 1, 1.45], turn: [0, turnY, 0], smooth: 60, ...VELVET})
+    s.add('brass', ring(0.078, 0.012, {n: 14, m: 5}), {at: W(side * 0.14, 0.33 - sy, -0.46), turn: [PI / 2, 0, 0], ...GOLD})
+    s.add('crystal', turned([[0.001, -0.07], [0.035, -0.03], [0.045, 0.02], [0.02, 0.07], [0.001, 0.08]], 6), {at: W(side * 0.055, knee + 0.13, -0.24), turn: [1.1, turnY, side * 0.5], ...CRYSTAL_HEAD})
+    s.add('cloth', tube([W(side * 0.24, -0.02, -0.04), W(side * 0.27, -0.3, -0.1), W(side * 0.08, knee + 0.14, -0.22)], 0.062 * scale, {n: 8, steps: 10}), {smooth: 80, ...COAT_VIOLET})
+  }
 }
 
 /**
