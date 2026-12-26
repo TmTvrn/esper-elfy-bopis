@@ -1,0 +1,10 @@
+{
+  "title": "Skyway Launch",
+  "view": "artSkywayLaunch",
+  "module": "/src/lands/switchyard/skyway-room/index.mjs",
+  "origin": [30.4, 0.08, -41.51],
+  "behind": "#161028",
+  "box": [-14, -0.4, -22, 10, 7.5, 3],
+  "packs": false,
+  "camera": {"at": [0, 1.14, 0], "look": [-1.7, 2.02, -6.39], "fov": 72}
+}
