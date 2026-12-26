@@ -168,8 +168,8 @@ export function build() {
       [a, b, c] = MID[into],
       at = (y, z = 0) => [p.x - a, p.y + y - b, p.z + z - c]
     parcel(s, {into, at: at(-0.2)}, box, paper, RED, turn)
-    s.add('brass', WHEEL, {into, at: at(0.045), ...GOLD, smooth: 31})
-    s.add('brass', tube([at(0.045, 0.05), at(0.045, -0.035), at(0.0, -0.055), at(-0.07, -0.045), at(-0.12, -0.01), at(-0.155, 0.025), at(-0.19, 0.012), at(-0.18, -0.02)], 0.0095, {n: 12, steps: 14}), {into, ...GOLD, smooth: 31})
+    s.add('brass', WHEEL, {into, at: at(0.045), ...DARK_GOLD, smooth: 31})
+    s.add('brass', tube([at(0.045, 0.05), at(0.045, -0.035), at(0.0, -0.055), at(-0.07, -0.045), at(-0.12, -0.01), at(-0.155, 0.025), at(-0.19, 0.012), at(-0.18, -0.02)], 0.0095, {n: 12, steps: 14}), {into, ...DARK_GOLD, smooth: 31})
   }
   // ---- glass tubes
   for (const [r, pts] of TUBES) {
