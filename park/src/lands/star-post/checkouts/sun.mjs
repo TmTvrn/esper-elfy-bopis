@@ -58,7 +58,7 @@ export function build() {
   // ---- the sun: a lantern of twelve sides. The big panes below, a zigzag seam round the waist, small panes above
   const R = 0.48,
     LATS = [[0.455, 0.12], [0.36, 0.3], [0.19, 0.445], [0.0, 0.468, 0.055], [-0.22, 0.425], [-0.395, 0.235], [-0.475, 0.055]],
-    AMBER = {a: '#ffac30', b: '#a04c08', hot: '#fff0b4', core: [-0.04, -0.2, -0.04], k: [0.92, 0.16, 0.6]},
+    AMBER = {a: '#ffab22', b: '#b45a0a', hot: '#ffe48c', core: [-0.04, -0.2, -0.04], k: [1.05, 0.2, 0.6]},
     ball = globe(LATS, 12, {seed: 3, per: k => (k < 3 ? 1 : 2)}),
     P = ball.userData.rings,
     seams = []
@@ -115,7 +115,7 @@ export function build() {
     m.side = T.DoubleSide
     own(g, m, s.group, SUN)
   }
-  const SEAM = {...GOLD, a: '#9a6420', b: '#4a2408', wear: 0.2}
+  const SEAM = {...GOLD, a: '#b0762c', b: '#5a2e0a', wear: 0.2}
   s.add('brass', wires(seams, 0.012), {at: SUN, ...SEAM, ...SM})
   s.add('brass', turned([[0, -0.535], [0.018, -0.53], [0.03, -0.51], [0.02, -0.495], [0.035, -0.485], [0.062, -0.475], [0.062, -0.46], [0, -0.455]], 10), {at: SUN, ...GOLD, ...SM})
   s.add('brass', turned([[0.16, 0.42], [0.15, 0.45], [0.09, 0.47], [0.06, 0.5], [0.06, 0.62]], 12), {at: SUN, ...GOLD, ...SM})

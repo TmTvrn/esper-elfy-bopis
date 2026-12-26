@@ -105,7 +105,7 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 - Middle (desk x, 2.49, 4.724), both sides alike. Sign 3 at (.90,.30), 4 at (.61,.38), 5 at (.455,.40), 6 at (.365,.42). Plate INK 0.66 × 0.56, upper edge a little wider than the lower, heavy GOLD frame 8 cm with round corner bosses and screws. Mast to the counter 4 cm, slim, with a collar.
 - **Number** 0.42 high: raised amber channel (enamel or brass, warm) with a row of separate round **bulbs** (`lamp`, radius 1.8 cm) at the places `word().bulbs` gives. The number must be readable, so the channel does not glow itself.
 - Letter fins: three on each side, 0.45, 0.38 and 0.3 long, stacked, curved upward, thick at the root, tips to x ± 0.95. **Emerald** 0.24 high in a six-sided brass setting, middle y 2.98, top 3.12.
-- **EXIT**: middle (7.8, 2.82, 7.48), picture (.44,.42), 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. A small one of the same kind over the doors at (12.6, 2.98, 9.3), 1.0 × 0.3, y never below 2.72.
+- **EXIT**: middle (8.7, 2.82, 7.48), picture (.41,.42), so that it stands free between signs 5 and 6, 1.9 × 0.5, faces −z and +z, GREEN with cut-in corners, gold line, brass scroll above and below, `EXIT` 0.26 high in cream between two arrows that point toward +x, rods to the ceiling. A small one of the same kind over the doors at (12.6, 2.98, 9.3), 1.0 × 0.3, y never below 2.72.
 
 ---
 
