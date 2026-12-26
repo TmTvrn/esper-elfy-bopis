@@ -38,7 +38,7 @@ function coach(s, amber) {
     face('lamp', new T.ShapeGeometry(new T.Shape(arch(0.74, 1.05, 1.36).map(p => new T.Vector2(...p)))), 0, 0, 1.548, {...PANE, a: '#a04410', c: '#e08828'})
     face('brass', slab(arch(0.86, 0.2, 1.36), 0.16, 0.03, {holes: [arch(0.765, 0.27, 1.36).reverse()]}), 0, 0, 1.5, GOLD); s.add('brass', block(1.9, 0.09, 0.34, 0.02), {at: [0, 0.2, z * 1.6], ...OLD_GOLD}); s.add('brass', slab([[-0.09, 0], [0.09, 0], [0.12, 0.14], [0, 0.22], [-0.12, 0.14]], 0.07, 0.015), {at: [0, 2.16, z * 1.62 - 0.035], ...RICH})
     // handrails, brass skids over the wheels
-    for (const x of [-1.75, 1.75]) { s.add('brass', tube([[x - 0.75, 0.88, z * 1.6], [x + 0.75, 0.88, z * 1.6]], 0.035, {n: 6, straight: true}), {smooth: 40, ...RICH}); for (const u of [-0.75, 0, 0.75]) s.add('brass', ball(0.065, 1), {at: [x + u, 0.88, z * 1.59], ...RICH}); s.add('brass', block(1.25, 0.3, 0.28, 0.1), {at: [x, 0.32, z * 1.42], smooth: 30, ...AMBER, a: '#d09030', b: '#6c3c14', c: '#8c5420', wear: 0.3}) }
+    for (const x of [-1.75, 1.75]) { s.add('brass', tube([[x - 0.75, 0.88, z * 1.6], [x + 0.75, 0.88, z * 1.6]], 0.035, {n: 6, straight: true}), {smooth: 40, ...RICH}); for (const u of [-0.75, 0, 0.75]) s.add('brass', ball(0.065, 1), {at: [x + u, 0.88, z * 1.59], ...RICH}); s.add('enamel', block(1.25, 0.3, 0.28, 0.1), {at: [x, 0.32, z * 1.42], smooth: 30, ...AMBER, a: '#c08434', b: '#6c3c14', c: '#8c5420', wear: 0.3, rough: 0.45}) }
     for (let i = 0; i < 9; i++) s.add('brass', rivet(0.035), {at: [-2 + i * 0.5, 0.56, z * 1.5], turn: [0, z > 0 ? 0 : PI, 0], ...OLD_GOLD})
   }
   // roof: a long ridge plate, vents, two chimneys

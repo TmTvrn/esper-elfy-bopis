@@ -17,6 +17,7 @@ The finished picture (`<room>/target.webp`: [Little Lagoon](little-lagoon/target
 | Star Post checkouts | finished | `park/src/lands/star-post/checkouts/` | `look.mjs star-post/drum` · `at.mjs star-post .5,.3@7.5` |
 | Pellune's Den | finished | `park/src/lands/cloud-garden/den-room/` | `look.mjs pellune-den/throne` |
 | Fossil Dig | finished | `park/src/lands/diggings/fossil-dig/` | `look.mjs fossil-dig/skull` |
+| Front entrance | finished | `park/src/outdoors/arrival-room/` | `look.mjs arrival/coaches` |
 | Canopy Dining | finished | `park/src/lands/canopy-market/dining-room/` | `look.mjs canopy-dining/blossom` |
 | Figure Vault | finished | `park/src/lands/collectors-quarter/vault-room/` | `look.mjs figure-vault/case` |
 | Goo Falls | finished | `park/src/lands/pipe-row/falls-room/` | `look.mjs goo-falls/monster` · `peek.mjs goo-falls <folder> 0,0,1,1` |

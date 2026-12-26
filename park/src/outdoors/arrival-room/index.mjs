@@ -39,6 +39,7 @@ export const CLEAR = [
   {box: [-16.5, -0.3, -19, -9.6, 5.4, 6], only: /Split seed arch|bench_out|bin1|artParking|Meadow|meadowgrass|dapple/},
   {box: [-10, -0.3, -15.5, 6, 5, 6], only: /Split seed arch|dapple|planter_out/},
   {box: [5.6, -0.3, -16, 14.4, 5, 6], only: /Split seed arch|meadowgrass|drift|lamp_out|Meadow|dapple/},
+  {box: [5.7, -0.4, -15.8, 14.4, 0.4, 1.6], only: />water|banks and paving/},
   {box: [-10, 3, -16, -4, 5, -12], only: /artParking/},
 ]
 export const INSIDE = [-9.6, -0.3, -21, 5.6, 5, 3]

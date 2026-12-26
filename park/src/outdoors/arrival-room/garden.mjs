@@ -46,7 +46,7 @@ function trunk(s, x, y, z, w, h, d, color, turn = 0, crest = true) {
 export function build() {
   const s = new Set3('garden')
   // the ground beside the square: slabs of the same stone, level with the grass around them
-  for (const [x0, x1, z0, z1, seed] of [[-16.2, -9.72, -15.6, 1.5, 1], [5.72, 14.2, -15.6, 1.5, 9]]) for (let i = 0, z = z0; z < z1; z += 1.35, i++) for (let x = x0 + (i % 2) * 0.6, j = 0; x < x1 - 0.2; j++) { const w = Math.min(1.1 + 0.5 * some(i, j + seed), x1 - x); s.add('stone', block(w - 0.03, 0.12, 1.32, 0.03), {at: [x + w / 2, 0.0 + 0.012 * some(j, i + seed), z + 0.67], ...PALE, a: PAVE[(i * 3 + j) % 6], b: '#38263a', c: '#c49c80', rough: -0.1}); x += w }
+  for (const [x0, x1, z0, z1, seed] of [[-16.2, -9.72, -15.6, 1.5, 1], [5.72, 14.2, -15.6, 1.5, 9]]) for (let i = 0, z = z0; z < z1; z += 1.35, i++) for (let x = x0, j = 0; x < x1 - 0.05; j++) { let w = Math.min((j || i % 2 ? 1.1 : 0.6) + 0.5 * some(i, j + seed), x1 - x); if (x1 - x - w < 0.3) w = x1 - x; s.add('stone', block(w - 0.03, 0.12, 1.32, 0.03), {at: [x + w / 2, 0.0 + 0.012 * some(j, i + seed), z + 0.67], ...PALE, a: PAVE[(i * 3 + j) % 6], b: '#38263a', c: '#c49c80', rough: -0.1}); x += w }
   // the corner in front: great leaves, crystal buds, a mossy boulder
   const c = [-2.72, 0, -3.65]
   for (let i = 0; i < 13; i++) blade(s, [c[0] + 0.1 * sin(i), 0, c[2] + 0.1 * cos(i * 2)], i * 2.4 + 0.4, 0.75 + 0.35 * some(i, 1), 0.15 + 0.05 * some(i, 2), 0.72 + 0.3 * some(i, 3), i % 3 ? DEEP_LEAF : LEAF)
