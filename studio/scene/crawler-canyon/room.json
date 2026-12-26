@@ -1,0 +1,32 @@
+{
+  "title": "Crawler Canyon",
+  "view": "artVehCanyon",
+  "module": "/src/lands/switchyard/canyon-room/index.mjs",
+  "origin": [
+    29,
+    0.08,
+    -76.5
+  ],
+  "box": [
+    -12,
+    -0.5,
+    -22,
+    12,
+    8,
+    4
+  ],
+  "packs": false,
+  "camera": {
+    "at": [
+      0,
+      1.62,
+      0
+    ],
+    "look": [
+      0,
+      0.74,
+      -7.952
+    ],
+    "fov": 70
+  }
+}

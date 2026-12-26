@@ -1,0 +1,32 @@
+{
+  "title": "Orchard station",
+  "view": "TREE",
+  "module": "/src/lands/orchard-trail/station-room/index.mjs",
+  "origin": [
+    -12.3,
+    11.84,
+    -52.8
+  ],
+  "box": [
+    -4,
+    -0.6,
+    -16,
+    42,
+    9,
+    12
+  ],
+  "packs": false,
+  "camera": {
+    "at": [
+      0,
+      1.6,
+      0
+    ],
+    "look": [
+      6.96,
+      2.168,
+      -3.88
+    ],
+    "fov": 66
+  }
+}
