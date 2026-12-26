@@ -11,10 +11,10 @@ export const LIGHT = {
   ],
   park: 0.4, // little of the park's own even light, so that the lamps of the room draw the shapes
   fill: {above: '#40567a', below: '#4c5e2a', power: 2.3},
-  front: {from: [0.25, 0.35, 1], color: '#f0a8b0', power: 1.7},
+  front: {from: [0.25, 0.35, 1], color: '#f8bc94', power: 1.8},
   glint: {color: '#ffb050', power: 2.0}, // long warm lights that only metal sees: all the copper lives from it
   lamps: [
-    {at: [2.14, 3.4, -3.9], color: AMBER, power: 4.6, size: 0.12}, // 0 the large yellow lamp, front
+    {at: [2.14, 3.4, -3.9], color: AMBER, power: 6.4, size: 0.12}, // 0 the large yellow lamp, front
     {at: [1.84, 3.66, -6.4], color: AMBER, power: 3.5, size: 0.1}, // 1 second
     {at: [1.68, 3.44, -8.9], color: AMBER, power: 2.7, size: 0.1}, // 2 third
     {at: [1.53, 3.55, -11.4], color: AMBER, power: 2.4, size: 0.1}, // 3 fourth
