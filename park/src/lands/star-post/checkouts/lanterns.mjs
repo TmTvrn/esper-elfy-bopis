@@ -4,9 +4,9 @@ import {T, turned, tube, ring, PI} from '../../../style/pbr/kit.mjs'
 import {DARK_GOLD} from './looks.mjs'
 
 // So close to the flame brass would shine white, so it is older and darker here than on the signs.
-const GOLD = {...DARK_GOLD, a: '#94662c', b: '#3a2410', rough: 0.17, wear: 0.3},
-  HOODS = {...DARK_GOLD, a: '#5a4030', b: '#20160f'},
-  BULB = {a: '#ff8e2c', b: '#c8641c', c: '#ffdc94', k: [1.25]}
+const GOLD = {...DARK_GOLD, a: '#7c5220', b: '#2e1c0c', rough: 0.17, wear: 0.3},
+  HOODS = {...DARK_GOLD, a: '#4a3428', b: '#20160f'},
+  BULB = {a: '#ff8e2c', b: '#c8641c', c: '#ffd284', k: [1.25]}
 
 const hex = (r, y, k) => [r * Math.sin((k * PI) / 3), y, r * Math.cos((k * PI) / 3)]
 const PANES = [[0.17, 0.255], [0.205, 0.3], [0.245, 0.585], [0.225, 0.615]],
@@ -23,7 +23,7 @@ export function lantern(s, at, size = 0.5, {turn = 0, into, lit = BULB, hook = t
   for (let k = 0; k < 6; k++) s.add('brass', tube([hex(0.2, 0.25, k), hex(0.258, 0.62, k)], 0.017, {n: 4, straight: true}), {...o, ...GOLD})
   for (const y of [0.505]) s.add('brass', turned([[0.236, y], [0.25, y + 0.005], [0.252, y + 0.02], [0.24, y + 0.026]], 6), {...o, ...GOLD})
   s.add('brass', SEAT, {...o, ...GOLD}).add('brass', RIM, {...o, ...GOLD})
-  s.add('brass', FOOT, {...o, ...GOLD, smooth: 40}).add('brass', CAP, {...o, ...GOLD, smooth: 40})
+  s.add('brass', FOOT, {...o, ...GOLD, smooth: 60}).add('brass', CAP, {...o, ...GOLD, smooth: 60})
   s.add('brass', HOOD, {...o, ...HOODS})
   if (hook) s.add('brass', ring(0.06, 0.016, {n: 12, m: 5}), {...o, at: [0, 0.99, 0], ...GOLD, smooth: 60})
   return s
