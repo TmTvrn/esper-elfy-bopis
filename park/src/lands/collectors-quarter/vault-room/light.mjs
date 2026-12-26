@@ -13,10 +13,10 @@ export const LIGHT = {
   lamps: [
     {at: [1.5, 3.95, -4.15], color: '#ffdba6', power: 6.8, size: 0.25}, // the faceted lamp of the crown
     ...[-2.25, -1.16, -0.07, 1.5, 3.07, 4.16, 5.25].map((x, i) => ({at: [x, i === 3 ? 4.2 : 3.8, -6.5], color: '#ffdeb0', power: 3, size: 0.12})), // the hoods
-    ...[-0.95, 0.68, 2.32, 3.95].map(x => ({at: [x, 1.25, -2.8], color: '#ffd8a4', power: 2.2, size: 0.55})), // the light strips over the windows, both rows together
+    ...[-0.95, 0.68, 2.32, 3.95].map(x => ({at: [x, 1.25, -2.8], color: '#ffe6c8', power: 2.4, size: 0.55})), // the light strips over the windows, both rows together
     {at: [-3.45, 3.45, -4.1], color: '#ffd08e', power: 1.7, size: 0.1}, // lantern on the west column
     {at: [-3.62, 2.7, -5.16], color: '#ffd08e', power: 1.1, size: 0.08}, // lantern in the bottle arch
-    {at: [6.55, 3.75, -3.75], color: '#c89aff', power: 1.5, size: 0.12}, // over the giants, violet
+    {at: [6.55, 3.75, -3.75], color: '#eeb8e0', power: 1.6, size: 0.12}, // over the giants, violet
     {at: [1.5, 3.02, -6.93], color: '#ffb860', power: 1.6, size: 0.3}, // the ring of light in the sun behind the hero
   ],
 }

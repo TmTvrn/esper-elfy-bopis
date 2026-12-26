@@ -61,7 +61,7 @@ const path = (x, z) => Math.abs(z + 1.75) < 0.55 || Math.abs(z + 5.4) < 0.5 || (
 
 function floor(s) {
   const r = dice(11),
-    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#1e4c40', rough: 0.1, wear: 0.4}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#4e2880', rough: 0.1, wear: 0.4}}
+    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#153a30', rough: 0.1, wear: 0.4}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#3a1c66', rough: 0.1, wear: 0.4}}
   s.add('stone', block(11, 0.05, 8, 0.002), {at: [1.5, TOP - 0.032, -3.65], a: '#14100f', b: '#080606', c: '#1c1614', wear: 0})
   let row = 0
   for (let z = 0.29; z > -7.6; row++) {

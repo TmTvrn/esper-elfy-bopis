@@ -132,8 +132,10 @@ export function box(s, x, y, z, who, bare) {
   for (const e of [-1, 1]) s.add('brass', turned([[0.006, 0], [0, 0.004]], 5), {at: [x + e * 0.112, y + 0.043, z - 0.0085], turn: [PI / 2, 0, 0], ...BRASS})
   for (const [a, w] of [[-0.03, 0.05], [0.04, 0.03]]) s.add('vinyl', new T.PlaneGeometry(w, 0.005).translate(0, 0, 0.0005), {at: [x + a, y + 0.044, z - 0.0085], ...MATTE, tint: '#7a4a1c'})
   // the card behind, with a sun in the color of the figure
-  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffbe70' : '#d88c40', b > 0.3 ? 9 : 4)})
-  if (!bare) s.add('vinyl', turned([[0.118, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: () => lit(new T.Color(CARD[who]).lerp(new T.Color('#ffbe70'), 0.5), 5)})
+  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffc478' : '#c87c3c', b > 0.3 ? 10 : 4)})
+  // its sides, bright under the strip and brown at the foot
+  for (const e of [-1, 1]) s.add('vinyl', new T.PlaneGeometry(0.17, TOP - CUT - 0.08).rotateY((-e * PI) / 2), {at: [x + e * (HALF - 0.004), y + 0.08 + (TOP - CUT - 0.08) / 2, z - 0.115], ...MATTE, tint: (a, b) => lit(b > 0 ? '#ffc070' : '#a85c24', b > 0 ? 5 : 1.6)})
+  if (!bare) s.add('vinyl', turned([[0.118, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: () => lit(new T.Color(CARD[who]).lerp(new T.Color('#ffbe70'), 0.72), 5)})
   // the clear hood with cut corners, its edges bound in foil
   const F = hood.map(q => p(q, front)),
     G = hood.map(([a, b]) => p([a * 0.86, b === 0.075 ? b : b - 0.014], z - 0.002)),
