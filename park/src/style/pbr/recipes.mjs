@@ -117,6 +117,20 @@ export const RECIPES = {
     paint: `float w=weave(q)*uNear;col=mix(uB,uA,.62+.2*w+.28*mid)*(.9+.2*fine);col=mix(col,uB*.8,smoothstep(.5,1.,(1.-open)*.8+nook*.4)*.6);col=mix(col,uC,rim*.25);
       float fuzz=pow(max(0.,1.-abs(dot(normalize(cameraPosition-vP),n))),3.);col+=uA*fuzz*.22;rough=.93;`,
   },
+  // A thick woven rug, its border woven in. uA the wool, uB the brown of border and shade, uC the pale worn wool. The shape's uv counts meters from
+  // the middle of the rug. uK.x stitches per meter, uK.y half its width, uK.z half its length.
+  rug: {
+    a: '#c08a34', b: '#6a4418', c: '#e0b460', k: [42, 0.65, 1.25, 0], rough: 0.95, wear: 0.4, coat: 0,
+    head: `vec4 stitch(vec2 u){u*=uK.x*vec2(.62,1.55);float row=floor(u.y);u.x+=.5*mod(row,2.);vec2 i=floor(vec2(u.x,row)),f=vec2(u.x,u.y)-i-.5;return vec4(i,f);} // number of the stitch, place in it
+      float bump(vec2 f){return sqrt(max(0.,1.-3.*f.x*f.x))*(1.-2.9*f.y*f.y);}`,
+    high: 'vec4 s=stitch(vUvS);return bump(s.zw)*(.0034+.0012*h31(vec3(s.xy,2.)))+(n3(vec3(vUvS*260.,1.))-.5)*.0006*uNear;',
+    paint: `vec4 s=stitch(vUvS);float px=length(fwidth(vUvS))*uK.x,near=1.-smoothstep(.3,1.1,px),h=mix(.62,bump(s.zw),near),tone=mix(.5,h31(vec3(s.xy,5.)),near);
+      vec2 mid2=vec2((s.x+.5-.5*mod(s.y,2.))/uK.x/.62,(s.y+.5)/uK.x/1.55);vec2 to=uK.yz-abs(mix(vUvS,mid2,near));float e=min(to.x,to.y);
+      float line=step(e,.022)+step(.052,e)*step(e,.074)+step(.098,e)*step(e,.12)+step(.17,e)*step(e,.186);
+      float tread=smoothstep(.42,.75,fbm(vec3(vUvS*2.6,4.)))*wear*(1.-smoothstep(.3,.75,length(vUvS/uK.yz)));
+      col=mix(uA,uC,.25*tone+.55*tread)*(.78+.38*tone);col=mix(col,uB*(.62+.5*tone),line*.92);col=mix(uB*.55,col,.55+.45*smoothstep(.1,.6,h));
+      col*=.86+.28*mid;float fuzz=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col+=uA*fuzz*.16;rough=.95;`,
+  },
   // Velvet: dark where you look straight at it, glowing along the folds, brushed in patches, threadbare where it hangs over an edge.
   // uA the pile, uB the deep of the folds, uC the sheen. uK.x how strongly it is brushed.
   velvet: {
@@ -195,6 +209,27 @@ export const RECIPES = {
     high: 'vec2 w=p.xz;float t=uTime;return (n3(vec3(w*5.+t*.25,t*.35))+.6*n3(vec3(w*11.-t*.3,t*.5+4.))-.8)*.016;',
     paint: `float light=net(p.xz*2.2+.2*n3(vec3(p.xz*3.,uTime*.3)),uTime*.35);col=mix(uB,uA,.35+.65*big);col+=uC*light*.35;
       float face=pow(max(0.,1.-abs(dot(normalize(cameraPosition-vP),n))),3.);diffuseColor.a=clamp(uK.x+face*.4+light*.25,0.,1.);`,
+  },
+  // Living goo: thick, wet and lit from within, pale where it is thin, with bubbles that hang at different depths. Use smooth: 60 or more.
+  // uA the goo, uB its deep, uC thin edges and the skin of the bubbles. uK.x how strongly it glows, uK.y how many bubbles (0 to 1), uK.z how fast they rise.
+  goo: {
+    a: '#8fe51c', b: '#1d5a0a', c: '#ecff8a', k: [1, 0.7, 0, 0], rough: 0.07, wear: 0, coat: 1,
+    high: 'return (n3(q*vec3(5.,3.,5.))-.5)*.006;',
+    paint: `vec3 e=normalize(vP-cameraPosition),r=refract(e,n,.72);float face=pow(max(0.,1.-abs(dot(e,n))),1.8),body=0.,skin=0.,k=1.;
+      for(int i=1;i<4;i++){vec3 s=p+r*float(i)*.055;s.y-=uTime*.05*uK.z;body+=k*smoothstep(.3,.75,fbm(s*vec3(3.4,1.3,3.4)));
+        vec3 c=s*(7.+3.*float(i)),j=floor(c);float h=h31(j+float(i)*17.),R=.14+.26*h31(j+5.),d=length(fract(c)-.5-(vec3(h31(j+1.),h31(j+2.),h31(j+3.))-.5)*.3);
+        skin+=k*step(1.-.45*uK.y,h)*(smoothstep(R*.72,R*.94,d)*smoothstep(R*1.04,R*.96,d)+.7*smoothstep(R*.3,R*.1,length(fract(c)-.5-(vec3(h31(j+1.),h31(j+2.),h31(j+3.))-.5)*.3-vec3(-.3,.4,0.)*R)));k*=.66;}
+      body*=.5;col=mix(uB,uA,clamp(body*.75+face*.5,0.,1.))*(.55+.45*open);col=mix(col,uC,clamp(face*.4+skin*.35,0.,.8));
+      glow=(mix(uB,uA,clamp(.25+body*.8,0.,1.))*(.16+.6*body*body)+uC*(face*.22+skin*.3))*uK.x*(.35+.65*open);rough=uRough+.03*mid;`,
+  },
+  // Nightsilk: black goo like liquid night with a film of oil on it, whose colors wander over the folds. Use smooth: 60 or more.
+  // uA the black, uB and uC two colors that the film leans to. uK.x how much film (0 to 1), uK.y how tight its bands lie, uK.z how fast they wander.
+  silk: {
+    a: '#07050f', b: '#6a24d8', c: '#ff9a2e', k: [0.8, 1, 0, 0], rough: 0.05, wear: 0, coat: 1,
+    high: 'return (n3(q*vec3(2.,2.,2.))-.5)*.004;',
+    paint: `vec3 e=normalize(vP-cameraPosition);float face=max(0.,1.-abs(dot(e,n))),ph=(face*1.5+fbm(p*vec3(.9,.5,.9)+uTime*.05*uK.z)*2.2+n.y*.45)*uK.y;
+      vec3 film=.5+.5*cos(6.2832*(ph+vec3(0.,.36,.68)));film=mix(film,mix(uB,uC,smoothstep(.35,.75,fract(ph*.5))),.55);
+      float band=smoothstep(.36,.72,n3(vec3(ph*2.6,3.,p.z*.4)))*(.45+.55*face);col=mix(uA,film,clamp(band*uK.x,0.,1.));metal=.9*clamp(band*1.3*uK.x,0.,1.);rough=uRough+.05*mid*band;glow=film*band*band*.32*uK.x*open;`,
   },
   // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
   lamp: {
