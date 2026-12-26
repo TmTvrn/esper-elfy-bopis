@@ -43,7 +43,7 @@ export function build() {
         for (const [a, b, c, d] of [[x0, z0, x0 + e, z1], [x1 - e, z0, x1, z1], [x0 + e, z0, x1 - e, z0 + e], [x0 + e, z1 - e, x1 - e, z1]]) s.add('enamel', board(a, b, c, d, 4.512, 0.01), SLATE)
         const [a, b, c, d] = [x0 + e, z0 + e, x1 - e, z1 - e]
         if (lit) {
-          for (const q of [[a, b, a + m, d], [c - m, b, c, d], [a + m, b, c - m, b + m], [a + m, d - m, c - m, d]]) s.add('enamel', board(...q, 4.532, 0.008), MILK)
+          for (const q of [[a, b, a + m, d], [c - m, b, c, d], [a + m, b, c - m, b + m], [a + m, d - m, c - m, d]]) s.add('enamel', board(...q, 4.532, 0.008, false), MILK)
           const n = Math.max(2, Math.round((d - b) / 0.62))
           for (const q of [a + m / 2, c - m / 2]) for (let k = 0; k < n; k++) if ((k * 7 + i * 3 + j) % 5) s.add('lamp', board(q - 0.017, b + ((k + 0.5) * (d - b)) / n - 0.017, q + 0.017, b + ((k + 0.5) * (d - b)) / n + 0.017, 4.524, 0.004, false), SPARK)
         }
