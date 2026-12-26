@@ -1,7 +1,7 @@
 // The tent over the dig: eight rows of heavy canvas, each hung like a festoon behind the one before, so that no gap shows the stone slab.
 // Every row has knots where a rope gathers it up. Folds run in bows from knot to knot. At the upper left the old canvas has torn, and the sun falls through the roof laths.
 import {Set3, T, tube, block, ring, rope, turned, PI} from '../../../style/pbr/kit.mjs'
-import {CANVAS, CANVAS_DEEP, CANVAS_SUN, PATCH, SUN, ROPE, BRASS, TIMBER, IRON} from './looks.mjs'
+import {CANVAS, CANVAS_DEEP, CANVAS_SUN, PATCH, SUN, ROPE, BRASS, TIMBER, IRON, DARK_WOOD} from './looks.mjs'
 import {random} from './rocks.mjs'
 export const ready = true
 const THREAD = {a: '#b88644', b: '#6a4018', c: '#e0b878', k: [400], wear: 0} // cloth: thick waxed thread
@@ -112,7 +112,7 @@ export function build() {
       // the knot: canvas gathered through a brass eyelet, rope up to the slab
       if (b && r > 2) {
         const p = cloth(r, b, 0, 1)
-        s.add('brass', ring(0.052, 0.014, {n: 14, m: 6}), {at: [p[0], p[1] - 0.012, p[2]], turn: [0.25, 0.4 * Math.sin(b * 3 + r), 0], smooth: 60, ...BRASS})
+        s.add('brass', ring(0.052, 0.014, {n: 10, m: 5}), {at: [p[0], p[1] - 0.012, p[2]], turn: [0.25, 0.4 * Math.sin(b * 3 + r), 0], smooth: 60, ...BRASS})
         tie(s, [p[0], p[1] + 0.035, p[2] + 0.01], 0.03)
         s.add('rope', rope([p[0], p[1] + 0.03, p[2]], [p[0], TOP + 0.05, p[2] - 0.03], 0, 0.014, {n: 6, steps: 2}), ROPE)
       }
@@ -120,6 +120,7 @@ export function build() {
   })
   // behind everything, so that nothing shows the slab
   s.add('cloth', block(15.4, 0.02, 13, 0.004), {at: [-2, 5.545, -3.5], ...CANVAS_DEEP, k: [150, 0, 0.25]})
+  for (let i = 0; i < 6; i++) s.add('wood', block(0.46, 0.03, 13, 0.006), {at: [5.92 + i * 0.47, 5.54, -3.5], along: 'z', ...DARK_WOOD}) // on over the roof of Understone, where a strip of the slab showed
 
   // the sun window: warm sky behind a lattice of old roof laths
   const W = {x: -4.35, z: -2.7, w: 2.6, d: 1.7}
