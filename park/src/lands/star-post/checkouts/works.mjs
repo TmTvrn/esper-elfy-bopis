@@ -139,7 +139,7 @@ export function globe(lats, n, {seed = 1, per = () => 1} = {}) {
 }
 
 /** Colored glass with a light inside: marbled panes, each with its own tone, brightest where you look at the light, and the lit room in its polish.
- * core: where the light hangs, in the frame of the mesh. a glass, b its deep, hot the light, k: [how strong, how wide the light, how much polish, how marbled: 0 for clear panes]. */
+ * core: where the light hangs, in the frame of the mesh. a glass, b its deep, hot the light, k: [how strong, how wide the light, how much polish, how marbled: 0 for clear panes, 2 for broken crystal]. */
 export function glassAlight({a, b, hot, core = [0, 0, 0], k = [1, 0.2, 1]}) {
   return new T.ShaderMaterial({
     name: 'glass alight',
@@ -150,8 +150,12 @@ export function glassAlight({a, b, hot, core = [0, 0, 0], k = [1, 0.2, 1]}) {
       void main(){vec3 e=normalize(vW-cameraPosition),n=normalize(vN);
         float d=length(cross(vC-vW,e)),core=exp(-d*d/(uK.y*uK.y))*(.94+.06*sin(uTime*1.7+3.*n3(vec3(uTime*.6))));
         float marble=fbm(vL*8.+vT*20.+.8*vec3(n3(vL*5.))),vein=smoothstep(.42,.5,marble)*smoothstep(.6,.5,marble),face=abs(dot(e,n));
-        vec3 c=mix(uB,uA,clamp(.12+.66*vT+mix(.25,.8,uK.w)*(marble-.4)+.3*(face-.5),0.,1.));
-        c=mix(c,mix(uA,uHot,.5),vein*.35*uK.w);
+        float w=min(uK.w,1.),cut=0.;
+        if(uK.w>1.){ // broken crystal in it instead of clouds: flat splinters, each with a tone of its own, bright along their seams
+          vec3 s=(vL+refract(e,n,.7)*.05)*5.+vT*9.,q=vec3(dot(s,vec3(.86,.42,.3)),dot(s,vec3(-.38,.9,.2)),dot(s,vec3(.2,-.34,.92)))+.35*vec3(n3(s*.7),n3(s*.7+4.),n3(s*.7+8.)),f=abs(fract(q)-.5);
+          cut=h31(floor(q)+3.);marble=.15+.75*cut;vein=.75*smoothstep(.455,.495,max(f.x,max(f.y,f.z)));}
+        vec3 c=mix(uB,uA,clamp(.12+.66*vT+mix(.25,.8,w)*(marble-.4)+.3*(face-.5),0.,1.));
+        c=mix(c,mix(uA,uHot,.5),vein*.35*w);c*=1.+.5*(cut-.35);
         c*=(.55+.55*face)*(1.-.35*vF);c+=uA*step(.001,vF)*(.34-.1*vF)*(.2+.8*face);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.6*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
         vec3 r=reflect(e,n);float pane=smoothstep(.5,.56,r.y)*smoothstep(.92,.86,r.y)*smoothstep(.62,.7,sin(atan(r.x,r.z)*3.+.6)),rim=pow(1.-face,3.);
         c+=(vec3(1.,.9,.8)*pane*.5+mix(uHot,vec3(.9,.7,1.),step(.95,uK.z))*rim*.28)*uK.z;
