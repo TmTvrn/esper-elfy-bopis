@@ -265,12 +265,16 @@ export const RECIPES = {
   },
   // Nightsilk: black goo like liquid night with a film of oil on it, whose colors wander over the folds. Use smooth: 60 or more.
   // uA the black, uB and uC two colors that the film leans to. uK.x how much film (0 to 1), uK.y how tight its bands lie, uK.z how fast they wander.
+  // uK.w above 0: the film runs in long streaks with the flow. The shape brings uv for it: x once around (0 the back, 0.25 the front, 0.5 the hollow, which leans to uC), y along the flow in meters.
   silk: {
     a: '#07050f', b: '#6a24d8', c: '#ff9a2e', k: [0.8, 1, 0, 0], rough: 0.05, wear: 0, coat: 1,
     high: 'return (n3(q*vec3(2.,2.,2.))-.5)*.004;',
     paint: `vec3 e=normalize(vP-cameraPosition);float face=max(0.,1.-abs(dot(e,n))),ph=(face*1.5+fbm(p*vec3(.9,.5,.9)+uTime*.05*uK.z)*2.2+n.y*.45)*uK.y;
       vec3 film=.5+.5*cos(6.2832*(ph+vec3(0.,.36,.68)));film=mix(film,mix(uB,uC,smoothstep(.35,.75,fract(ph*.5))),.55);
-      float band=smoothstep(.36,.72,n3(vec3(ph*2.6,3.,p.z*.4)))*(.45+.55*face);col=mix(uA,film,clamp(band*uK.x,0.,1.));metal=.9*clamp(band*1.3*uK.x,0.,1.);rough=uRough+.05*mid*band;glow=film*band*band*.32*uK.x*open;`,
+      float band=smoothstep(.36,.72,n3(vec3(ph*2.6,3.,p.z*.4)))*(.45+.55*face);col=mix(uA,film,clamp(band*uK.x,0.,1.));metal=.9*clamp(band*1.3*uK.x,0.,1.);rough=uRough+.05*mid*band;glow=film*band*band*.32*uK.x*open;
+      if(uK.w>0.){float l=vUvS.y,q=vUvS.x*6.2832+.25*sin(l*1.1);vec2 w=vec2(cos(q),sin(q));float s=n3(vec3(w*4.6,l*.42-uTime*.05*uK.z)),t=n3(vec3(w*13.,l*.6+5.)),hollow=max(smoothstep(.3,.85,-w.x),smoothstep(.72,.97,cos(q-2.38)));
+        vec3 oil=.5+.5*cos(6.2832*(q*.42+l*.16+s*.5+vec3(0.,.36,.68)));oil=mix(oil,uB*1.5,.5);oil=mix(oil,mix(uC,uC*vec3(.62,.4,.35),smoothstep(.35,.7,t)),hollow*(.55+.45*smoothstep(.25,.6,s)));
+        float line=smoothstep(.49,.71,s*.72+t*.34+hollow*.05)*(.35+.65*smoothstep(.3,.62,t));col=mix(uA,oil,line*uK.w);metal=.85*line*uK.w;glow=oil*line*line*(.2+.3*hollow)*uK.w*(.4+.6*open);}`,
   },
   // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
   lamp: {

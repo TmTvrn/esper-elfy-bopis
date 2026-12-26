@@ -1,7 +1,7 @@
 // The six desks: lacquer and worn brass, a wooden top, rolls of wrapping paper in the sides. The front of a desk faces -z, guests pay behind it.
 import {Set3, T, block, turned, slab, hull, PI} from '../../../style/pbr/kit.mjs'
 import {LACQUER as BLUE, GOLD, DARK_GOLD, TOPWOOD, GILT, INK, PAPER, WRAPS} from './looks.mjs'
-import {star, stud, ridge, bar} from './works.mjs'
+import {star, stud, ridge, bar, bare} from './works.mjs'
 export const ready = true
 export const DESKS = [-5.25, -2.85, -0.45, 1.95, 4.35, 6.75] // middle of desk 1 … 6, all from z 4.16 to 7.2
 const SM = {smooth: 31},
@@ -43,10 +43,10 @@ const envelope = (() => {
 export function build() {
   const s = new Set3('desks'),
     LACQUER = {...BLUE, a: '#2b2b40', b: '#101018', c: '#1c1c2c', rough: 0.3, wear: 0.2}, // a tone deeper than the signs, or it would shine like toy blue
-    BRASS = {...GOLD, a: '#dcb064', rough: 0.2, wear: 0.55, k: [0, 0.55], ...SM},
+    BRASS = {...GOLD, a: '#dcb064', rough: 0.28, wear: 0.5, k: [0, 0.22, 0.7], ...SM},
     DIM = {...DARK_GOLD, rough: 0.28, ...SM},
     LINE = {...GILT, ...SM},
-    ROLL = turned([[0.08, -0.245], [0.084, 0], [0.08, 0.245]], 9).rotateX(PI / 2),
+    ROLL = turned([[0.082, -0.245], [0.082, 0.245]], 10).rotateX(PI / 2),
     CAP = turned([[0.056, 0], [0.05, 0.014], [0.02, 0.018], [0, 0.03]], 8).rotateZ(-PI / 2),
     KNOB = star(0.03, {n: 4, high: 0.016, waist: 0.42, turn: 0}),
     POST = bar(0.036, 0.62, 0.05, 0.009),
@@ -88,7 +88,7 @@ export function build() {
       const turn = [0, b > 0 ? 0 : PI, 0],
         face = b * 1.4855
       for (const g of ORNAMENT) put('enamel', g, LINE, [0, 0.577, face], turn)
-      for (const g of envelope) put('paper', g, {...PAPER, tint: '#e8d4b4', ...SM}, [0, 0.572, face], turn)
+      for (const g of envelope) put('paper', bare(g), {...PAPER, tint: '#e8d4b4', ...SM}, [0, 0.572, face], turn)
       put('paper', star(0.022, {n: 6, high: 0.01, waist: 0.66}), {...PAPER, tint: '#d8262c', ...SM}, [0, 0.566, face + b * 0.0118], turn)
     }
     // ---- the long sides
@@ -99,9 +99,9 @@ export function build() {
         for (const y of [0.505, 0.7]) put('brass', CAP, BRASS, [a * 0.322, y, z], [0, a > 0 ? 0 : PI, 0])
         if (k > 4) return
         const m = z + 0.255
-        for (const [y, r] of [[0.505, 0], [0.7, 2]]) put('paper', ROLL, {...PAPER, k: [26], tint: WRAPS[(i * 2 + k * 5 + r + (a > 0 ? 0 : 3)) % WRAPS.length], smooth: 40}, [a * 0.232, y, m])
+        for (const [y, r] of [[0.505, 0], [0.7, 2]]) put('paper', ROLL, {...PAPER, tint: WRAPS[(i * 2 + k * 5 + r + (a > 0 ? 0 : 3)) % WRAPS.length], ...SM}, [a * 0.232, y, m])
         // small loose rolls on the shelf above
-        if ((k + i + (a > 0 ? 1 : 0)) % 2) for (const u of [0, 1]) put('paper', turned([[0.03, -0.2 + 0.03 * u], [0.03, 0.2]], 7).rotateX(PI / 2), {...PAPER, k: [26], tint: WRAPS[(k + u + i) % WRAPS.length], smooth: 40}, [a * (0.19 + 0.062 * u), 0.812, m])
+        if ((k + i + (a > 0 ? 1 : 0)) % 2) for (const u of [0, 1]) put('paper', turned([[0.03, -0.2 + 0.03 * u], [0.03, 0.2]], 7).rotateX(PI / 2), {...PAPER, tint: WRAPS[(k + u + i) % WRAPS.length], ...SM}, [a * (0.19 + 0.062 * u), 0.812, m])
         // a drawer
         put('enamel', bar(0.43, 0.165, 0.016, 0.01), LACQUER, [a * 0.304, 0.245, m], turn)
         put('enamel', ridge([[-0.196, -0.065], [0.196, -0.065], [0.196, 0.065], [-0.196, 0.065]], 0.007, 0.004, true), LINE, [a * 0.3195, 0.245, m], turn)

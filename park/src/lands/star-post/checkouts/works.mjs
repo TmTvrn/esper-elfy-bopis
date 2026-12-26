@@ -1,5 +1,5 @@
 // Shapes that the machines and signs of the Star Post share: gears, bolts, stars, letter fins, engraved strokes, and glass with a light inside.
-import {T, turned, slab, join, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {T, turned, slab, join, hull, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {NOISE} from '../../../style/pbr/noise.mjs'
 import {room} from '../../../style/pbr/room-light.mjs'
 
@@ -220,4 +220,62 @@ export function bar(w, h, d, cut = 0.006) {
   }
   quad(...C)
   return geo(pos)
+}
+/** Paper without a print: the shape forgets its uv. */
+export const bare = g => (g.deleteAttribute('uv'), g)
+/** Paper with stars on it: every face of a box gets its own uv in meters. */
+export function printed(g) {
+  const P = g.attributes.position,
+    uv = new Float32Array(2 * P.count),
+    [a, b, c, n] = [0, 1, 2, 3].map(() => new T.Vector3())
+  for (let i = 0; i < P.count; i += 3) {
+    a.fromBufferAttribute(P, i)
+    n.crossVectors(b.fromBufferAttribute(P, i + 1).sub(a), c.fromBufferAttribute(P, i + 2).sub(a))
+    const [x, y, z] = n.toArray().map(Math.abs)
+    for (let k = i; k < i + 3; k++) uv.set(x > y && x > z ? [P.getZ(k) + 3, P.getY(k) + 3] : y > z ? [P.getX(k) + 3, P.getZ(k) + 3] : [P.getX(k) + 3, P.getY(k) + 3], 2 * k)
+  }
+  return g.setAttribute('uv', new T.BufferAttribute(uv, 2))
+}
+/** A strip of ribbon along [[x, y, z], …]. across: which way its width lies. Both faces and both edges. */
+export function strip(path, wide, across = [0, 0, 1], thick = 0.004) {
+  const pos = [],
+    A = new T.Vector3(...across).normalize(),
+    v = path.map(p => new T.Vector3(...p)),
+    rows = v.map((p, i) => {
+      const n = v[Math.min(v.length - 1, i + 1)].clone().sub(v[Math.max(0, i - 1)]).cross(A).normalize().multiplyScalar(thick / 2),
+        w = A.clone().multiplyScalar((typeof wide === 'function' ? wide(i / (v.length - 1)) : wide) / 2)
+      return [p.clone().add(n).sub(w), p.clone().add(n).add(w), p.clone().sub(n).add(w), p.clone().sub(n).sub(w)].map(q => q.toArray())
+    })
+  for (let i = 0; i < rows.length - 1; i++)
+    for (let j = 0; j < 4; j++) {
+      const k = (j + 1) % 4,
+        [a, b, c, d] = [rows[i][j], rows[i + 1][j], rows[i + 1][k], rows[i][k]]
+      pos.push(...a, ...b, ...c, ...a, ...c, ...d)
+    }
+  return geo(pos)
+}
+/** A wrapped gift: box, lid, a ribbon both ways and a bow. Its foot is at y 0. Gives [shape, 'paper' or 'band'], … */
+export function gift(w, h, d, {bow = 1, lid = 0.28} = {}) {
+  const box = (x, y, z, up, cut) => {
+      const [a, b, c] = [x / 2, y / 2, z / 2],
+        pts = []
+      for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) pts.push([i * a, j * (b - cut), k * (c - cut)], [i * (a - cut), j * b, k * (c - cut)], [i * (a - cut), j * (b - cut), k * c])
+      return hull(pts).translate(0, up, 0)
+    },
+    out = [[printed(box(w, h * (1 - lid) + 0.01, d, (h * (1 - lid)) / 2, 0.008)), 'paper'], [printed(box(w + 0.016, h * lid, d + 0.016, h * (1 - lid / 2), 0.01)), 'paper'], [box(w + 0.024, h + 0.005, 0.034, h / 2 + 0.002, 0.004), 'band'], [box(0.034, h + 0.006, d + 0.024, h / 2 + 0.0025, 0.004), 'band']],
+    R = 0.085 * bow
+  for (let i = 0; i < 4; i++) {
+    const a = 0.5 + (i * PI) / 2,
+      long = i % 2 ? 0.8 : 1.15,
+      [c, z] = [Math.cos(a), Math.sin(a)]
+    out.push([strip(Array.from({length: 8}, (_, k) => {
+      const t = k / 7,
+        q = 0.62 + 0.62 * Math.cos(t * PI),
+        r = R * long * Math.sin(t * PI) ** 0.75
+      return [c * r * Math.cos(q), h + 0.008 + r * Math.sin(q) * 1.1, z * r * Math.cos(q)]
+    }), 0.036 * bow, [-z, 0, c]), 'band'])
+  }
+  for (const a of [1.2, 4.2]) out.push([strip([[0, h + 0.012, 0], [0.05 * Math.cos(a), h + 0.022, 0.05 * Math.sin(a)], [0.1 * Math.cos(a), h + 0.009, 0.1 * Math.sin(a)], [0.13 * Math.cos(a), h + 0.014, 0.13 * Math.sin(a)]].map(([x, y, z]) => [x * bow, y, z * bow]), 0.024 * bow, [-Math.sin(a), 0, Math.cos(a)]), 'band'])
+  out.push([box(0.032 * bow, 0.03 * bow, 0.032 * bow, h + 0.018, 0.009), 'band'])
+  return out
 }

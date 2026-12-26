@@ -5,7 +5,7 @@ export const LIGHT = {
   // no window here: the dome is the glow of the goo behind the monster, thrown over the left half of the hall
   dome: {at: [-5.4, 4.7, -7.2], radius: 1.1, color: '#8ee02a', power: 3},
   beams: [
-    {from: [2.14, 3.4, -3.9], to: [2.0, 0.6, -3.9], wide: [0.28, 1.0], color: '#ffb45a', power: 0.16},
+    {from: [2.14, 3.4, -3.9], to: [2.0, 0.6, -3.9], wide: [0.28, 1.0], color: '#ffb45a', power: 0.09},
     {from: [1.84, 3.6, -6.4], to: [1.8, 0.8, -6.4], wide: [0.22, 0.9], color: '#ffb45a', power: 0.12},
   ],
   fill: {above: '#43506a', below: '#4d5a2c', power: 2.3},

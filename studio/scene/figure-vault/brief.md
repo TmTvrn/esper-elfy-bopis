@@ -49,7 +49,8 @@ The room lives from its own lamps. In `light.mjs`, `park` 0.22 takes away most o
 `parts.mjs` holds shapes for all pieces: `sweep`, `mold`, `arch`, `folds`, `banner`, `lantern`, `spark`, `keyhole`, `stud`. Give all brass `smooth: 35`, then it is one mesh.
 A piece that is not ready is left out and the old thing of the park stands there. To see the rough boxes, set `ready = true` for a while and set it back before you commit.
 The lamps are fixed in `light.mjs` (16, all used). Bulbs: crown (1.5, 3.95, -4.15); hoods at bay x, y 3.8 (hero 4.2), z -6.5; light strips over the windows (-0.5 / 1.5 / 3.5, 1.5, -3.12) and (1.5, 0.92, -3.1); west lanterns (-3.45, 3.45, -4.1) and (-3.62, 2.7, -5.16); violet over the giants (6.55, 3.75, -3.75); way out (6.4, 3.3, -6.6).
-Whole room at most 260,000 triangles, 170 meshes. The first five pieces are built and use 137,700 triangles and 86 meshes. That leaves about 122,000 and 84 for `crown` to `editions`: stay a little under the budgets below.
+Whole room at most 260,000 triangles, 170 meshes. The first eight pieces are built and use 206,000 triangles and 119 meshes. **That leaves 54,000 and 51 for the last four: about 14,000 triangles and 12 meshes each for `hero`, `trio`, `troupe` and `editions`**, less than their old budgets below. Different `smooth` no longer costs a mesh, only a different material or color does.
+Brass: BRASS is polished gold, OLD_BRASS its darker brother. Both have clouds of tarnish (`k`), so large smooth pieces do not look like plastic. A `lamp` whose fourth number `k` is 1 gets no halo (MINT).
 
 ## The pieces
 
@@ -92,19 +93,22 @@ Points are x, y, z in the room. "Spot" is where they lie in the picture, 0 to 1.
 - Bay two: plinth to y 1.5 with the ladle at (6.75, 1.5, -6.3), spot (.82,.55). Banner with three sparks at x 6.66, z -5.5 to -6.05, y 4.5 to 3.35, spot (.83,.42).
 - Hanging violet lamp at (6.55, 3.75, -3.75) and three brass sparks on chains, none below y 3.3.
 
-### 6 `crown` · the clockwork under the ceiling (20,000 tris, 14 meshes)
+### 6 `crown` · the clockwork under the ceiling (built: 31,400 tris, 22 meshes)
+As built: main plate 2.1 x 1.52 at y 4.45, side plates at y 4.49. The light grooves are crescents. Pipes r 0.082, knees at y 4.46, `mouth(i)` gives the mouths of the hoods: y 3.86, z -6.42, hero 4.26. Hoods r 0.25. The numbers below are the first plan.
 - `MIDDLE` (1.5, -4.15). Three plates with undersides at y 4.46 to 4.5, cogged brass rims, NIGHT lacquer with engraved rings, recessed light grooves MINT as arcs of 100 to 140 degrees, not full rings. Large one 2.12 x 1.34, side ones at x 0 and 3. Spots (.33,.25) (.74,.28).
 - Lamp: brass dish (r 0.66 to 0.36, y 4.18 to 4.48), below it twelve glass panes between brass ribs, a drop to y 3.72. Spots (.56,.30) (.56,.355).
 - Seven pipes: `pipe(i)`, r 0.055, knees with bolted flanges, a jewel collar of thick colored glass (`JEWELS`) between two brass rings, steel sleeve, hood with a white-hot glass (r 0.15). Mouths at y 3.86, hero 4.26. Spots (.31,.42) (.37,.425) (.44,.43) (.61,.44) (.665,.445) (.72,.45). Each pipe with one valve wheel or gauge on it, all different.
 - Moves: small cogs at the rims of the side plates, slowly. The dish is steady.
 
-### 7 `sign` · the drum with the name (16,000 tris, 8 meshes)
+### 7 `sign` · the drum with the name (built: 17,400 tris, 11 meshes)
+As built: the band runs from y 3.93 to 4.42 and the lower rim down to 3.75, because the drum of the picture is taller than the first plan. Its oval has the middle (1.6, -4.05), radii 2.22 and 1.78, and is turned by -0.12, so that both ends land on the picture. Emblem at a -0.09, FIGURE from -0.835 to -0.215, VAULT from 0.03 to 0.635. `drum()` gives every place. The numbers below are the first plan.
 - `drum(a, y, out)` gives every place: an oval around the crown, open at the back from 85 degrees on, ends as cast scrolls. Band y 4.02 to 4.50, NAVY with fine sparks; two heavy rolled brass rims with rivets. Spots of the ends (.375,.20) (.745,.20), top of the middle (.56,.10).
 - **FIGURE** between a -0.98 and -0.20, **VAULT** between 0.26 and 0.96. Letters 0.32 high, 3.5 cm deep, drawn as outlines with small wedge feet: brass body, cream enamel face set into it. Each letter turns with the drum. A spark at each end. Write the outlines yourself; the letters must be real shapes with cut edges, with the correct spelling.
 - Emblem at a 0.03, 0.62 wide, 0.72 high, out 0.1: almond eye in cream enamel, amber iris, black pupil, seven-spike brass crown, keyhole escutcheon below. Reaches from y 3.93 to 4.62. The pupil moves a little to left and right, every 9 s.
 - Its back can be seen from the rear aisle: close it with a plain ribbed inside.
 
-### 8 `gallery` · where the seven stand (14,000 tris, 10 meshes)
+### 8 `gallery` · where the seven stand (built: 22,000 tris, 7 meshes)
+As built: the wine drums of the pedestals hang down over the edge of the deck to y 2.10, because only this part shows in the picture. Hoops: ovals 0.86 x 1.24, middle y 3.06, z -7.0. The sun has its middle at (1.5, 3.02, -7.02) and ends below the cornice at y 3.65. Keep figures in front of z -6.96.
 - Deck x -2.78 to 5.78, y 2.12 to 2.28, z -6.55 to -7.28, brass nose, WINE fascia with a row of small brass frames. `stand(i)` gives feet and heights; do not change it, the figures stand on it.
 - Pedestals: turned, three steps, r 0.52 (hero 0.8), flat from front to back (0.75), worn brass cap over a WINE drum with brass beads and a blank plaque. Feet at y 2.46, hero 2.36. Spots (.30,.58) (.365,.58) (.435,.585) (.525,.59) (.665,.59) (.72,.59).
 - A brass hoop behind each figure as a tall oval arch, thin glass in it, behind the hero a sunburst of flat brass rays in two tones, r 0.75, middle (1.5, 3.5, -7.05). Spot (.525,.45).
