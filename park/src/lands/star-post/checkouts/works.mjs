@@ -152,9 +152,9 @@ export function glassAlight({a, b, hot, core = [0, 0, 0], k = [1, 0.2, 1]}) {
         float marble=fbm(vL*8.+vT*20.+.8*vec3(n3(vL*5.))),vein=smoothstep(.42,.5,marble)*smoothstep(.6,.5,marble),face=abs(dot(e,n));
         vec3 c=mix(uB,uA,clamp(.12+.66*vT+mix(.25,.8,uK.w)*(marble-.4)+.3*(face-.5),0.,1.));
         c=mix(c,mix(uA,uHot,.5),vein*.35*uK.w);
-        c*=(.55+.55*face)*(1.-.35*vF);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.6*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
+        c*=(.55+.55*face)*(1.-.35*vF);c+=uA*step(.001,vF)*(.34-.1*vF)*(.2+.8*face);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.6*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
         vec3 r=reflect(e,n);float pane=smoothstep(.5,.56,r.y)*smoothstep(.92,.86,r.y)*smoothstep(.62,.7,sin(atan(r.x,r.z)*3.+.6)),rim=pow(1.-face,3.);
-        c+=(vec3(1.,.9,.8)*pane*.5+vec3(.9,.7,1.)*rim*.28)*uK.z;
+        c+=(vec3(1.,.9,.8)*pane*.5+mix(uHot,vec3(.9,.7,1.),step(.95,uK.z))*rim*.28)*uK.z;
         gl_FragColor=vec4(c*uK.x,1.);}`,
   })
 }

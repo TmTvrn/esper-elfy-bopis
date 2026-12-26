@@ -133,6 +133,7 @@ sun.intensity = 0 // under a roof
 for (const [k, v] of Object.entries(LENS)) lens.look[k].value.set ? lens.look[k].value.set(...v) : (lens.look[k].value = v)
 ours.userData.tick(0)
 lightUp(renderer, world, ours, old.children.filter(m => !m.material.transparent))
+if (info.behind) world.background = new T.Color(info.behind) // what stands beyond the captured box is not there: a dusk instead of the bright day sky
 const draw = () => lens.draw(() => renderer.render(world, cam), cam)
 
 // ---------------------------------------------------------------- the sheet

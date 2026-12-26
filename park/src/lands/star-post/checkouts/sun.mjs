@@ -58,7 +58,7 @@ export function build() {
   // ---- the sun: a lantern of twelve sides. The big panes below, a zigzag seam round the waist, small panes above
   const R = 0.48,
     LATS = [[0.455, 0.12], [0.36, 0.3], [0.19, 0.445], [0.0, 0.468, 0.055], [-0.22, 0.425], [-0.395, 0.235], [-0.475, 0.055]],
-    AMBER = {a: '#ffab22', b: '#b45a0a', hot: '#ffe48c', core: [-0.04, -0.2, -0.04], k: [1.05, 0.2, 0.6]},
+    AMBER = {a: '#ffa61a', b: '#b05404', hot: '#ffe27a', core: [-0.04, -0.2, -0.04], k: [0.98, 0.25, 0.35]},
     ball = globe(LATS, 12, {seed: 3, per: k => (k < 3 ? 1 : 2)}),
     P = ball.userData.rings,
     seams = []
