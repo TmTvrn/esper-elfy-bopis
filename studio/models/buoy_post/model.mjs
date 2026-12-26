@@ -20,10 +20,13 @@ function quad(b, p0, p1, p2, p3, c) {
 }
 
 export default b => {
-  // === WEIGHTED BASE & POST (floor at y = 0.00) ===
+  // === WEIGHTED BASE & POST (floor at y = 0.00, top at y = 2.07 embedded inside wave roof) ===
   b.cyl(0.22, 0.14, 0, 0.07, 0, {r2: 0.15, n: 8, c: [BASE_DARK, BASE]})
   b.cyl(0.11, 0.08, 0, 0.16, 0, {r2: 0.085, n: 8, c: BASE})
-  b.cyl(0.068, 1.72, 0, 1.04, 0, {r2: 0.056, n: 8, c: [TEAL_DARK, TEAL]})
+  b.cyl(0.068, 1.89, 0, 1.125, 0, {r2: 0.056, n: 8, c: [TEAL_DARK, TEAL]})
+  // Two angled structural roof braces connecting post solidly to wave roof underside
+  b.box(0.045, 0.30, 0.045, -0.14, 1.86, 0, {c: TEAL_DARK, rz: 0.72})
+  b.box(0.045, 0.32, 0.045, 0.14, 1.94, 0, {c: TEAL_DARK, rz: -0.62})
 
   // === BOARD WITH A CURVED ARCHED TOP (front & back designed) ===
   b.slab([
@@ -69,10 +72,10 @@ export default b => {
   b.box(0.055, 0.06, 0.09, 0, ry + 0.19, -0.06, {c: TEAL_DARK})
   b.box(0.26, 0.032, 0.07, 0, ry - 0.31, -0.08, {c: TEAL_DARK})
 
-  // === SMALL BRASS RESCUE BELL (mounted on right side of post) ===
+  // === SMALL BRASS RESCUE BELL (mounted on right side of post, top embedded in bracket) ===
   b.box(0.16, 0.026, 0.026, 0.37, 1.06, -0.05, {c: TEAL_DARK})
-  b.cyl(0.072, 0.11, 0.43, 0.99, -0.05, {r2: 0.028, n: 8, c: BRASS})
-  b.cyl(0.014, 0.09, 0.43, 0.90, -0.05, {n: 5, c: ROPE})
+  b.cyl(0.072, 0.11, 0.43, 0.998, -0.05, {r2: 0.028, n: 8, c: BRASS})
+  b.cyl(0.014, 0.09, 0.43, 0.905, -0.05, {n: 5, c: ROPE})
 
   // === ROOF LIKE A CURLING OCEAN WAVE (y = 1.82 to 2.18, wide 0.88, deep 0.84) ===
   const prof = [
