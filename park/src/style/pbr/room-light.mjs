@@ -26,6 +26,7 @@ const empty = () => {
     uPane: {value: 1}, // how clearly the bright way in stands in polished things as two panes (front.pane)
     uGlint: {value: new T.Color(0, 0, 0)}, // long bright windows that only metal sees, for rooms full of gold
     uLowFill: {value: new T.Color(0, 0, 0)},
+    uTop: {value: 300}, // the brightest a highlight may get. Below 300 it keeps its color; above 200 a color channel drops out and gold turns blue (light.top)
     uPark: {value: 1}, // how much of the park's own soft lamp light reaches the finished surfaces
     uShade: {value: blank},
     uShadeLo: {value: new T.Vector3(-1e4, -1e4, -1e4)},
@@ -43,8 +44,9 @@ export function openRoom(r = empty()) {
   return r
 }
 
-/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}, glint: {color, power}, park: below 1 the room is darker between its own lamps. Places are in the frame of `group`. */
-export function lightRoom(group, {lamps = [], dome, fill, front, glint, park = 1}) {
+/** lamps: [{at: [x, y, z], color, power, size}], dome: {at, radius, color, power, caustic}, fill: {above, below, power}, front: {color, power, from}, glint: {color, power}, park: below 1 the room is darker between its own lamps. top: the brightest a highlight may get, for polished gold about 20. Places are in the frame of `group`. */
+export function lightRoom(group, {lamps = [], dome, fill, front, glint, park = 1, top = 300}) {
+  room.uTop.value = top
   room.uPark.value = park
   group.updateWorldMatrix(true, false)
   const at = new T.Vector3()

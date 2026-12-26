@@ -102,6 +102,25 @@ function counter(s) {
   rail([[-0.655, 1.5], [-0.6, 1.5], [-0.592, 1.51], [-0.592, 1.6], [-0.655, 1.6]], 0.01, L - 0.01, BRONZE)
   add('lamp', block(L - 0.1, 0.01, 0.02, 0.003), {at: [L / 2, 1.497, -0.62], ...STRIP})
   rail([[-0.03, 1.555], [0.002, 1.555], [0.01, 1.565], [0.01, 1.6], [0.002, 1.61], [-0.03, 1.612]], 0.01, L - 0.01, BRASS)
+  // the back of the board with the pins, seen from this aisle: five long fields between six bolted stiles
+  for (let i = 0; i < 6; i++) {
+    const u = -0.06 + (6.12 * i) / 5
+    add('brass', block(0.05, 0.2, 0.014, 0.004), {at: [u, 1.82, -0.042], ...BRONZE})
+    for (const y of [1.755, 1.885]) add('brass', stud(0.011, 0.008), {at: [u, y, -0.036], turn: [PI / 2, 0, 0], ...BRASS})
+    if (i === 5) continue
+    const w = 0.54,
+      field = {at: [u + 0.612, 1.82, -0.046]}
+    add('enamel', slab([[-w, -0.07], [w, -0.07], [w, 0.045], [w - 0.03, 0.07], [-w + 0.03, 0.07], [-w, 0.045]], 0.008, 0.002), {...field, ...WINE})
+    add('brass', slab([[-w, -0.07], [w, -0.07], [w, 0.045], [w - 0.03, 0.07], [-w + 0.03, 0.07], [-w, 0.045]], 0.014, 0.004, {holes: [[[-w + 0.012, -0.058], [-w + 0.012, 0.04], [-w + 0.035, 0.058], [w - 0.035, 0.058], [w - 0.012, 0.04], [w - 0.012, -0.058]]]}), {...field, ...OLD_BRASS})
+    add('brass', spark(0.055, 0.016), {...field, ...BRASS})
+  }
+  // both cheeks from inside: a small panel over the ledge, and a cap where the ledge meets them
+  for (const q of [0, 1]) {
+    const side = {turn: [0, q ? -PI / 2 : PI / 2, 0]}
+    panel(add, 0.3, 0.34, {...side, at: [q ? L + 0.001 : -0.001, 1.29, -0.24]}, false)
+    add('brass', spark(0.075, 0.018), {...side, at: [q ? L - 0.006 : 0.006, 1.29, -0.24], ...BRASS})
+    add('brass', block(0.03, 0.06, 0.05, 0.008), {at: [q ? L - 0.012 : 0.012, 1.048, -0.436], ...BRASS})
+  }
   // what carries the board in the middle: a slim turned post
   add('brass', turned([[0.022, 0], [0.022, 0.02], [0.012, 0.03], [0.012, 0.4], [0.02, 0.42], [0.02, 0.44], [0.012, 0.46], [0.012, 0.82], [0.022, 0.84], [0.022, 0.86]], 10), {at: [3, 0.7, -0.03], ...BRASS})
 }

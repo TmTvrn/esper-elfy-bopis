@@ -1,5 +1,6 @@
 // Faces nobody can ever see: the backs of what lies flat on the ceiling, stands before a wall, or stands in a box with a card behind it. Saves a sixth of the triangles.
 import {T} from '../../../style/pbr/kit.mjs'
+import {covered} from './ceiling.mjs'
 
 // which way such a face looks, and how squarely it has to look there
 const AWAY = {
@@ -24,6 +25,7 @@ export function dropUnseen(group) {
         P = g.attributes.position,
         keep = []
       for (let i = 0; i < P.count; i += 3) {
+        if (piece.name === 'ceiling' && [0, 1, 2].every(k => covered(P.getX(i + k), P.getZ(i + k), 0.86))) continue // over the plates of the crown
         a.fromBufferAttribute(P, i)
         b.fromBufferAttribute(P, i + 1).sub(a)
         c.fromBufferAttribute(P, i + 2).sub(a)

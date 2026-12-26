@@ -65,8 +65,10 @@ function jewel(s, x, z, r, y = FIELD - 0.074) {
     }
   }
   s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), OPAL)
-  s.add('brass', turned([[r * 1.22, -0.006], [r * 1.08, 0.024], [r * 0.92, 0.012]], r > 0.08 ? 14 : big ? 10 : 5), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
+  s.add('brass', turned([[r * 1.22, -0.006], [r * 1.08, 0.024], [r * 0.92, 0.012]], r > 0.08 && z > -5 ? 13 : big ? 9 : 5), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
 }
+/** Under the plates of the crown nobody sees the ceiling, and the halo of a jewel up there would shine through them. */
+export const covered = (x, z, k = 0.97) => [[0, -4.3, 1.4, 1.12], [3.02, -4.4, 1.4, 1.18], [1.55, -4.12, 2.08, 1.46]].some(([a, b, rx, rz]) => ((x - a) / rx) ** 2 + ((z - b) / rz) ** 2 < k * k)
 /** Jewels along a band, as far apart as they are large. */
 function jewels(s, line) {
   let gap = 0.1
@@ -77,8 +79,9 @@ function jewels(s, line) {
     let at = gap
     while (at < l) {
       const t = at / l,
-        w = w0 + (w1 - w0) * t
-      if (w > 0.042) jewel(s, x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, w * 0.64)
+        w = w0 + (w1 - w0) * t,
+        [x, z] = [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t]
+      if (w > 0.042 && !covered(x, z)) jewel(s, x, z, w * 0.64)
       at += Math.max(0.135, w * 2.75)
     }
     gap = at - l
@@ -140,7 +143,7 @@ export function build() {
     const ends = [0.33, -7.05].map(z => ({at: [x, 0, z], u: [1, 0, 0], v: [0, 1, 0]}))
     for (const q of [-1, 1]) s.add('brass', sweep(side(q), ends), BRASS)
     s.add('wood', sweep([[-0.11, 4.8], [-0.11, 4.548], [-0.06, 4.548], [-0.052, 4.558], [0.052, 4.558], [0.06, 4.548], [0.11, 4.548], [0.11, 4.8]], ends), {along: 'z', ...TIMBER, gloss: 0.5})
-    for (let z = 0.02; z > -6.8; z -= 0.56) jewel(s, x, z, 0.036, 4.552)
+    for (let z = 0.02; z > -6.8; z -= 0.56) if (!covered(x, z)) jewel(s, x, z, 0.036, 4.552)
     for (const z of [0.16, -2.436, -4.946]) {
       s.add('brass', block(0.44, 0.05, 0.09, 0.014), {at: [x, 4.53, z], ...OLD_BRASS}) // straps with rivets where the beam was joined
       for (const q of [-1, 1]) s.add('brass', stud(0.018, 0.012), {at: [x + q * 0.15, 4.506, z], turn: [PI, 0, 0], ...BRASS})

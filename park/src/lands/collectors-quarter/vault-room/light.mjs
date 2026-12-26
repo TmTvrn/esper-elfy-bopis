@@ -9,6 +9,7 @@ export const LIGHT = {
     ...[-2.25, -1.16, -0.07, 3.07, 4.16, 5.25].map(x => ({from: [x, 3.86, -6.44], to: [x, 2.5, -6.62], wide: [0.17, 0.52], deep: 0.6, color: '#ffc27a', power: 0.022}))],
   fill: {above: '#2c6068', below: '#6a3ca0', power: 1.25},
   glint: {color: '#ffe0a0', power: 3.6}, // long bright windows in the brass
+  top: 14, // the large lamp in polished brass: gold, not white
   halo: {power: 0.11}, // so many bulbs: each keeps its glow to itself
   front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.8, pane: 0.25},
   lamps: [

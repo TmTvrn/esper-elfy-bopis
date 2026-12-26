@@ -87,7 +87,7 @@ export function mat(name, o = {}) {
       )
     s.fragmentShader =
       `varying vec3 vRim,vNook,vP,vN,vAt;varying vec2 vUvS;
-      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uPark,uPane,uRough,uMetal,uWear,uCoat,uScale,uCalm,uVeil,uTime,uCaustic,uShadeStep;uniform int uAlong;
+      uniform vec3 uA,uB,uC;uniform vec4 uK;uniform float uTop,uPark,uPane,uRough,uMetal,uWear,uCoat,uScale,uCalm,uVeil,uTime,uCaustic,uShadeStep;uniform int uAlong;
       uniform vec4 uLampAt[${LAMPS}],uDome;uniform vec3 uLampC[${LAMPS}],uDomeC,uSkyFill,uLowFill,uFront,uFrontAt,uGlint,uShadeLo,uShadeSize;uniform highp sampler3D uShade;
       const float SHIMMER=${{crystal: '.2', resin: '1.8', skin: '.4', eye: '0.', goo: '0.', silk: '0.', ooze: '0.', hide: '.3', nugget: '.4', crag: '.4'}[name] ?? '1.'};float gR,gM,gC,uNear;vec3 gG;vec2 gOpen;
       vec3 turned(vec3 v){return uAlong==1?v.yxz:uAlong==2?v.zyx:uAlong==3?vec3(0.,0.,1.):v;}
@@ -121,7 +121,7 @@ export function mat(name, o = {}) {
         .replace('#include <clearcoat_normal_fragment_maps>', '#ifdef USE_CLEARCOAT\nclearcoatNormal=normalize(mix(clearcoatNormal,normal,.45));\n#endif')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gG;')
         // a lamp in a polished face can grow past what a picture for reflections holds, and one such dot blackens the whole mirror
-        .replace('#include <opaque_fragment>', 'outgoingLight=min(outgoingLight,vec3(300.));\n#include <opaque_fragment>')
+        .replace('#include <opaque_fragment>', 'if(uTop<300.)outgoingLight*=min(1.,uTop/max(1e-3,max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b))));\noutgoingLight=min(outgoingLight,vec3(300.));\n#include <opaque_fragment>')
         .replace(
           '#include <lights_physical_fragment>',
           `#include <lights_physical_fragment>
