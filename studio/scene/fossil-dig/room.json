@@ -1,0 +1,9 @@
+{
+  "title": "Fossil Dig",
+  "view": "roomFossil",
+  "packs": true,
+  "module": "/src/lands/diggings/fossil-dig/index.mjs",
+  "origin": [-9.6, 0.08, -60],
+  "box": [-11, -0.4, -16, 11, 7, 4],
+  "camera": {"at": [0, 1.6, 0.15], "look": [-1.27, 2.83, -5.6], "fov": 68}
+}
