@@ -5,6 +5,7 @@ import {GOO, GOO_FALL, FOAM, CLARET, COPPER} from './looks.mjs'
 import {dice, steam, pipe, bubble, put, ball, join, turned, PI} from './parts.mjs'
 import {melt, string} from './sculpt.mjs'
 export const ready = true
+const LIT = {...GOO, a: '#c2f63c', b: '#6cb814', k: [3.2, 0, 0]} // the strands that shine through the sheet
 const NEAR = -7.35, FAR = -15.75, LOW = 1.42,
   soft = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t) },
   gutter = z => 4.32 + ((z - NEAR) / (FAR - NEAR)) * 0.16, // y of the middle of the gutter
@@ -31,10 +32,10 @@ export function build() {
   s.add('goo', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...GOO_FALL, side: 'both'})
   // bright strands that ride on the thickest ropes, and a few that hang free
   ropes.forEach((r, i) => {
-    if (r.out < 0.1 || niche(r.z) > 0.6) return
+    if (r.out < 0.11 || niche(r.z) > 0.6) return
     const to = i % 3 === 0 ? d(0.5, 0.8) : 1, from = 0.05
     const line = Array.from({length: 10}, (_, k) => { const v = from + ((to - from) * k) / 9, p = skin(ropeAt(r, v), v); return [p[0] + 0.012, p[1], p[2]] })
-    s.add('goo', tube(line, t => r.wide * (0.62 - 0.3 * Math.sin(Math.min(1, t * 1.15) * PI) + (to < 1 ? 0.5 * Math.exp(-(((t - 0.96) / 0.05) ** 2)) : 0.35 * t ** 6)), {n: 7, steps: 16}), GOO)
+    s.add('goo', tube(line, t => r.wide * (0.62 - 0.3 * Math.sin(Math.min(1, t * 1.15) * PI) + (to < 1 ? 0.5 * Math.exp(-(((t - 0.96) / 0.05) ** 2)) : 0.35 * t ** 6)), {n: 7, steps: 16}), LIT)
   })
   // lips: thick swells where it leaves the gutter, with webs from one to the next
   const lip = (z, o = 0.1) => [-4.56 + o, gutter(z) + 0.06, z]

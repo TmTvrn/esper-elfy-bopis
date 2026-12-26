@@ -8,6 +8,7 @@
 //          rough   0 mirror to 1 chalk        wear   0 new to 1 battered; stay between 0.2 and 0.6, and take 0 for anything thinner than 3 cm
 //          coat    0 to 1 clear lacquer       along  which way grain and boards run: 'x', 'y', 'z', or 'uv' for the kit's turned shapes
 //          scale   1 is true size             stuck  true for a thing that moves, so the pattern moves with it
+//          tinted  true for shapes that bring colors of their own (tint in the kit), which lie over a b c
 //          wet     true for a polished floor (with coat): lamps draw tall streaks on it and the lens mirrors the room in it, as resin always does
 import * as T from 'three'
 import {RECIPES, NOISE} from './recipes.mjs'
@@ -43,6 +44,7 @@ export function mat(name, o = {}) {
     envMapIntensity: 1,
     specularIntensity: o.gloss ?? 1, // below 1 the material and its lacquer shine less, so that a dark wall keeps its color beside a lamp
   })
+  if (o.tinted) m.vertexColors = true
   const home = room,
     own = {
     uA: {value: color(o.a ?? r.a)},
