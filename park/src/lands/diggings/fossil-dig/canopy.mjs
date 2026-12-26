@@ -4,7 +4,7 @@ import {Set3, T, tube, block, ring, rope, turned, PI} from '../../../style/pbr/k
 import {CANVAS, CANVAS_DEEP, CANVAS_SUN, PATCH, SUN, ROPE, BRASS, TIMBER, IRON} from './looks.mjs'
 import {random} from './rocks.mjs'
 export const ready = true
-const THREAD = {a: '#e8b050', b: '#8a5620', c: '#ffe0a0', k: [400], wear: 0} // cloth: thick waxed thread
+const THREAD = {a: '#b88644', b: '#6a4018', c: '#e0b878', k: [400], wear: 0} // cloth: thick waxed thread
 const TOP = 5.5
 /** knots: where the row is tied up. z: its rope. long: how far it reaches back. sag: how deep the middle of a bow hangs. */
 const ROWS = [
@@ -80,12 +80,12 @@ export function build() {
         wide = row.knots[b + 1] - row.knots[b],
         n = Math.round(5 + wide * 2.1),
         moving = r === 5 && b === 1 ? {into: 'billow'} : {}
-      s.add('cloth', sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 12 : 17), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
+      s.add('cloth', sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 10 : 16), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
       // the rolled hem and its seam
       const hem = Array.from({length: n + 1}, (_, i) => cloth(r, b, i / n, 1))
       s.add('cloth', tube(hem, 0.017, {n: 4, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
       if (row.seam) {
-        const count = Math.round(wide / 0.105)
+        const count = Math.round(wide / 0.15)
         for (let i = 1; i < count - 1; i++) {
           const at = d => {
             const p = cloth(r, b, (i + d) / count, 0.905)
@@ -107,7 +107,7 @@ export function build() {
   s.add('cloth', block(15.4, 0.02, 13, 0.004), {at: [-2, 5.545, -3.5], ...CANVAS_DEEP, k: [150, 0, 0.25]})
 
   // the sun window: warm sky behind a lattice of old roof laths
-  const W = {x: -3.86, z: -2.62, w: 2.5, d: 1.3}
+  const W = {x: -3.86, z: -2.7, w: 2.9, d: 1.6}
   s.add('lamp', block(W.w, 0.02, W.d, 0.004), {at: [W.x, 5.52, W.z], ...SUN})
   for (let i = 0; i < 9; i++) s.add('wood', block(0.05, 0.045, W.d + 0.1, 0.01), {at: [W.x - W.w / 2 + 0.12 + i * 0.285, 5.475, W.z], turn: [0, 0.5, 0], along: 'z', ...TIMBER, wear: 0.2})
   for (let i = 0; i < 4; i++) s.add('wood', block(W.w + 0.1, 0.05, 0.06, 0.012), {at: [W.x, 5.43, W.z - 0.5 + i * 0.33], turn: [0, 0.03 * (i - 1), 0], ...TIMBER, wear: 0.2})

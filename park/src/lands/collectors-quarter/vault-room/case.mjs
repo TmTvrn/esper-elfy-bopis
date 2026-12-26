@@ -5,6 +5,7 @@ import * as looks from './looks.mjs'
 import {sweep, mold, stud, keyhole, spark, almond} from './parts.mjs'
 export const ready = true
 const AMBER = {a: '#8a5424', b: '#3a1e0c', c: '#a0662e', wear: 0.1, rough: 0.4, gloss: 0.5} // enamel: warm sides of the windows, which throw the light back
+const BRONZE = {smooth: 35, ...looks.BRONZE}
 const {NIGHT, RED, CRIMSON, STEEL, TIMBER, BULB} = looks,
   BRASS = {smooth: 35, ...looks.BRASS},
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS}
@@ -19,7 +20,7 @@ function body(s) {
   const a = [L, 0, 0],
     b = [R, 0, 0]
   // kick plate: foot molding, a scuffed plate in five fields, a rolled cap
-  s.add('brass', mold([[-3.4, 0.09], [-3.155, 0.09], [-3.15, 0.1], [-3.152, 0.125], [-3.165, 0.14], [-3.172, 0.15], [-3.172, 0.355], [-3.4, 0.355]], a, b), OLD_BRASS)
+  s.add('brass', mold([[-3.4, 0.09], [-3.155, 0.09], [-3.15, 0.1], [-3.152, 0.125], [-3.165, 0.14], [-3.172, 0.15], [-3.172, 0.355], [-3.4, 0.355]], a, b), BRONZE)
   s.add('brass', mold([[-3.4, 0.35], [-3.168, 0.35], [-3.156, 0.362], [-3.15, 0.38], [-3.156, 0.398], [-3.17, 0.41], [-3.2, 0.416], [-3.45, 0.42]], a, b), BRASS)
   // a step along its foot and a bright bead below the cap
   s.add('brass', mold([[-3.2, 0.14], [-3.158, 0.14], [-3.152, 0.15], [-3.152, 0.172], [-3.164, 0.182], [-3.18, 0.186]], a, b), OLD_BRASS)
@@ -32,7 +33,7 @@ function body(s) {
   }
   // rails: a dark brass body with a bright lip above and below
   for (const [y, h] of [[0.925, 0.1], [1.53, 0.085]]) {
-    s.add('brass', mold([[-3.43, y], [-3.19, y], [-3.176, y + 0.012], [-3.176, y + h - 0.012], [-3.19, y + h], [-3.43, y + h]], a, b), OLD_BRASS)
+    s.add('brass', mold([[-3.43, y], [-3.19, y], [-3.176, y + 0.012], [-3.176, y + h - 0.012], [-3.19, y + h], [-3.43, y + h]], a, b), BRONZE)
     s.add('brass', mold([[-3.18, y + h / 2 - 0.004], [-3.172, y + h / 2 - 0.003], [-3.172, y + h / 2 + 0.003], [-3.18, y + h / 2 + 0.004]], a, b), OLD_BRASS)
     for (const q of [y + 0.012, y + h - 0.012]) s.add('brass', mold([[-3.18, q - 0.008], [-3.17, q - 0.007], [-3.165, q], [-3.17, q + 0.007], [-3.18, q + 0.008]], a, b), BRASS)
   }
@@ -60,16 +61,16 @@ function end(s, q) {
     frames = (z0, z1) => [z0, z1].map(z => ({at: [0, 0, z], u: [1, 0, 0], v: [0, 1, 0]})),
     lean = y => 0.165 - (0.055 * (y - 0.09)) / 1.6,
     arc = (e, y0) => Array.from({length: 6}, (_, i) => [x(lean(1.6) + e - 0.1 + 0.1 * Math.cos((i / 5) * (PI / 2))), y0 + 0.1 * Math.sin((i / 5) * (PI / 2))])
-  s.add('brass', sweep([[x(-0.004), 0.09], [x(lean(0.09)), 0.09], [x(lean(1.6)), 1.6], ...arc(0, 1.6).slice(1), [x(-0.004), 1.7]], frames(-3.146, -4.11)), OLD_BRASS)
+  s.add('brass', sweep([[x(-0.004), 0.09], [x(lean(0.09)), 0.09], [x(lean(1.6)), 1.6], ...arc(0, 1.6).slice(1), [x(-0.004), 1.7]], frames(-3.146, -4.11)), BRONZE)
   // shoulder: thicker, in front and behind
   for (const [z0, z1] of [[-3.128, -3.36], [-3.93, -4.125]]) {
-    s.add('brass', sweep([[x(-0.03), 1.44], [x(lean(1.44) + 0.012), 1.42], [x(lean(1.6) + 0.018), 1.61], ...arc(0.018, 1.618).slice(1), [x(-0.03), 1.718]], frames(z0, z1)), BRASS)
-    s.add('brass', sweep([[x(-0.036), 1.425], [x(lean(1.4) + 0.02), 1.4], [x(lean(1.4) + 0.026), 1.412], [x(lean(1.44) + 0.022), 1.44], [x(-0.036), 1.452]], frames(z0 + 0.006, z1 - 0.006)), OLD_BRASS)
+    s.add('brass', sweep([[x(-0.03), 1.44], [x(lean(1.44) + 0.012), 1.42], [x(lean(1.6) + 0.018), 1.61], ...arc(0.018, 1.618).slice(1), [x(-0.03), 1.718]], frames(z0, z1)), OLD_BRASS)
+    s.add('brass', sweep([[x(-0.036), 1.425], [x(lean(1.4) + 0.02), 1.4], [x(lean(1.4) + 0.026), 1.412], [x(lean(1.44) + 0.022), 1.44], [x(-0.036), 1.452]], frames(z0 + 0.006, z1 - 0.006)), BRASS)
   }
   // a raised field with a spark on the front of the shoulder
-  s.add('brass', slab([[-0.052, 0], [0.052, 0], [0.052, 0.15], [0.02, 0.19], [-0.052, 0.19]].map(([u, v]) => [q * u, v]), 0.012, 0.005, {holes: [[[-0.04, 0.012], [0.04, 0.012], [0.04, 0.145], [0.014, 0.177], [-0.04, 0.177]].map(([u, v]) => [q * u, v])]}), {at: [x(0.062), 1.475, -3.13], ...OLD_BRASS})
-  s.add('brass', spark(0.045, 0.012), {at: [x(0.058), 1.565, -3.128], ...OLD_BRASS})
-  s.add('brass', sweep([[x(-0.02), 0.088], [x(0.188), 0.088], [x(0.188), 0.13], [x(0.18), 0.36], [x(0.172), 0.385], [x(-0.02), 0.385]], frames(-3.132, -4.12)), OLD_BRASS)
+  s.add('brass', slab([[-0.052, 0], [0.052, 0], [0.052, 0.15], [0.02, 0.19], [-0.052, 0.19]].map(([u, v]) => [q * u, v]), 0.012, 0.005, {holes: [[[-0.04, 0.012], [0.04, 0.012], [0.04, 0.145], [0.014, 0.177], [-0.04, 0.177]].map(([u, v]) => [q * u, v])]}), {at: [x(0.062), 1.475, -3.13], ...BRASS})
+  s.add('brass', spark(0.045, 0.012), {at: [x(0.058), 1.565, -3.128], ...BRASS})
+  s.add('brass', sweep([[x(-0.02), 0.088], [x(0.188), 0.088], [x(0.188), 0.13], [x(0.18), 0.36], [x(0.172), 0.385], [x(-0.02), 0.385]], frames(-3.132, -4.12)), BRONZE)
   s.add('brass', sweep([[x(-0.024), 0.375], [x(0.186), 0.375], [x(0.192), 0.39], [x(0.18), 0.408], [x(-0.024), 0.41]], frames(-3.126, -4.122)), BRASS)
   // a groove and rivets on the front of the cheek
   const lie = {at: [x(0.068), 0.46, -3.15], turn: [0, 0, q * 0.034]}
@@ -102,9 +103,18 @@ function wheel(s) {
   s.add('brass', block(0.62, 0.05, 0.3, 0.014), {at: [X, 1.722, Z - 0.1], ...OLD_BRASS})
   s.add('brass', slab([[-0.24, 0], [0.24, 0], [0.2, 0.06], [0.12, 0.14], [0.1, 0.36], [0.13, 0.42], [0.09, 0.53], [-0.09, 0.53], [-0.13, 0.42], [-0.1, 0.36], [-0.12, 0.14], [-0.2, 0.06]], 0.11, 0.02), {at: [X, 1.74, Z - 0.2], ...OLD_BRASS})
   for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) s.add('brass', stud(0.022, 0.016), {at: [X + i * 0.27, 1.747, Z - 0.1 + j * 0.11], ...BRASS})
-  s.add('steel', turned([[0.06, 0], [0.06, 0.06], [0.07, 0.07], [0.07, 0.1], [0, 0.1]], 14), {at: [X, Y, Z - 0.17], turn: [-PI / 2, 0, 0], smooth: 35, ...STEEL})
+  s.add('brass', turned([[0.06, 0], [0.06, 0.06], [0.07, 0.07], [0.07, 0.1], [0, 0.1]], 14), {at: [X, Y, Z - 0.17], turn: [-PI / 2, 0, 0], smooth: 35, ...BRASS})
   s.add('enamel', turned([[0.29, 0], [0.3, 0.012], [0.28, 0.024], [0, 0.03]], 28), {at: [X, Y, Z - 0.075], turn: [PI / 2, 0, 0], smooth: 35, ...NIGHT})
   s.add('brass', turned([[0.29, 0], [0.3, 0.012], [0.12, 0.03], [0.1, 0.05], [0, 0.05]].map(([r, y]) => [r, y]), 28), {at: [X, Y, Z - 0.07], turn: [-PI / 2, 0, 0], ...OLD_BRASS})
+  // the lock seen from the shopping aisle: a red cover under eight ribs, bolts round the edge
+  s.add('enamel', turned([[0.262, 0], [0.262, 0.022], [0.12, 0.05], [0, 0.052]], 28), {at: [X, Y, Z - 0.072], turn: [-PI / 2, 0, 0], smooth: 35, ...RED})
+  s.add('brass', ring(0.27, 0.014, {n: 28, m: 6}), {at: [X, Y, Z - 0.088], ...BRASS})
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU + PI / 8,
+      p = (r, z) => [X + r * Math.cos(a), Y + r * Math.sin(a), Z - z]
+    s.add('brass', tube([p(0.1, 0.126), p(0.262, 0.094)], 0.013, {n: 6, straight: true}), BRASS)
+    s.add('brass', stud(0.016, 0.012), {at: p(0.285, 0.086), turn: [-PI / 2, 0, 0], ...BRASS})
+  }
   // the wheel itself
   const g = s.part('wheel', [X, Y, Z]),
     o = {into: 'wheel'},
@@ -113,7 +123,8 @@ function wheel(s) {
       const a = (i / n) * TAU
       return {at: [0, 0, 0], u: [Math.cos(a), Math.sin(a), 0], v: [0, 0, 1]}
     }), {closed: true})
-  s.add('brass', hoop([[0.268, -0.03], [0.285, -0.045], [0.35, -0.045], [0.375, -0.02], [0.378, 0.02], [0.36, 0.04], [0.345, 0.046], [0.335, 0.034], [0.29, 0.034], [0.282, 0.048], [0.27, 0.046], [0.262, 0.03]]), {...o, ...BRASS})
+  s.add('brass', hoop([[0.268, -0.03], [0.285, -0.045], [0.35, -0.045], [0.375, -0.02], [0.378, 0.02], [0.36, 0.04], [0.345, 0.046], [0.335, 0.034], [0.29, 0.034], [0.282, 0.048], [0.27, 0.046], [0.262, 0.03]]), {...o, ...OLD_BRASS})
+  for (const [r, d] of [[0.279, 0.047], [0.35, 0.044]]) s.add('brass', ring(r, 0.009, {n: 40, m: 5}), {...o, at: [0, 0, d], ...BRASS})
   s.add('enamel', hoop([[0.222, -0.02], [0.268, -0.02], [0.268, 0.026], [0.258, 0.034], [0.232, 0.034], [0.222, 0.024]], 32), {...o, smooth: 35, ...RED})
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * TAU + PI / 8,

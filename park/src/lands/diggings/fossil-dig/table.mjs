@@ -5,7 +5,7 @@ import {sculpt, brick, orb, limb, fuse, carve, hewn, lumpy} from '../../../style
 import {FIXTURE, BOARD, BRASS, DARK_WOOD, PLASTER, TOOTH, IRON, LACQUER, CASE, HIDE, LEATHER} from './looks.mjs'
 export const ready = true
 const X0 = -3.4, X1 = 0.6, MID = -1.4, Z = -3.5
-const COLORS = {red: '#d8452a', teal: '#1f8f88', violet: '#6a3aa8', ochre: '#d08a24', wine: '#a02458', crate: '#1d7f80', plum: '#5a2c5c'}
+const COLORS = {red: '#b02c18', teal: '#147670', violet: '#4e2a8c', ochre: '#b06c10', wine: '#861a48', crate: '#1d7f80', plum: '#5a2c5c'}
 const at2 = (n, f) => Array.from({length: n}, (_, i) => f((i / n) * TAU))
 export const lobes = (R, n = 24) => at2(n, a => { const q = R * (1 + 0.34 * Math.cos(3 * (a - PI / 2))); return [q * Math.cos(a), q * Math.sin(a)] })
 const circle = (n, R) => at2(n, a => [R * Math.cos(a), R * Math.sin(a)])
