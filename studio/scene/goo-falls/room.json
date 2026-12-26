@@ -1,6 +1,7 @@
 {
   "title": "Goo Falls",
   "view": "Sluice",
+  "behind": "#3a2a58",
   "module": "/src/lands/pipe-row/falls-room/index.mjs",
   "origin": [-32.4, 0, -19.6],
   "box": [-8, -0.4, -24, 4.8, 11, 2],

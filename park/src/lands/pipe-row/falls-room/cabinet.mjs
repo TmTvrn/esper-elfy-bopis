@@ -40,7 +40,7 @@ function word(s, text, wide, high, at) {
 
 // ---------------------------------------------------------------- the explorers
 // they sit between the light strips of their case, closer than any lamp of the room can reach, so their colors are laid on brighter
-const lit = tint => (typeof tint === 'function' ? (x, y, z) => new T.Color(tint(x, y, z)).multiplyScalar(1.55) : new T.Color(tint).multiplyScalar(1.55))
+const lit = tint => (typeof tint === 'function' ? (x, y, z) => new T.Color(tint(x, y, z)).multiplyScalar(2.7) : new T.Color(tint).multiplyScalar(2.7))
 const dome = (r, n = 16) => put(turned([[r, -r * 0.5], [r, 0], [r * 0.87, r * 0.5], [r * 0.5, r * 0.87], [0, r]], n), [0, 0, 0], [PI / 2, 0, 0])
 /** One goo explorer, standing at 0 and looking at you. who: which of the ten; into: a part that can move. */
 function explorer(s, who, m, into) {
