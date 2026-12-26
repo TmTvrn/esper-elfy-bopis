@@ -1,0 +1,164 @@
+// Shapes that the machines and signs of the Star Post share: gears, bolts, stars, letter fins, engraved strokes, and glass with a light inside.
+import {T, turned, slab, join, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {NOISE} from '../../../style/pbr/noise.mjs'
+import {room} from '../../../style/pbr/room-light.mjs'
+
+const geo = pos => new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
+/** Strokes cut into brass and filled with dark wax. */
+export const WAX = {a: '#5a3412', b: '#241206', c: '#5a3412', wear: 0, rough: 0.55, metal: 0}
+
+/** A bolt with a round head. It stands on y 0. */
+export const bolt = (r = 0.02, n = 6) => turned([[r * 1.25, 0], [r * 1.15, r * 0.35], [r * 0.8, r * 0.4], [r * 0.7, r * 0.85], [0, r]], n)
+/** The same, small and cheap. */
+export const stud = (r = 0.012, n = 6) => turned([[r, 0], [r * 0.75, r * 0.6], [0, r * 0.8]], n)
+
+/** A star with a ridge on every ray. It faces +z, its foot lies at z 0. rays: how long the points are in turn. */
+export function star(r, {n = 6, high = r * 0.3, waist = 0.42, rays = [1], both = false, turn = 0} = {}) {
+  const pos = [],
+    at = (k, q) => [q * Math.sin(k + turn), q * Math.cos(k + turn), 0]
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU,
+      tip = at(a, r * rays[i % rays.length]),
+      l = at(a - PI / n, r * waist),
+      t = at(a + PI / n, r * waist)
+    pos.push(0, 0, high, ...tip, ...l, 0, 0, high, ...t, ...tip)
+    if (both) pos.push(0, 0, -high, ...l, ...tip, 0, 0, -high, ...tip, ...t)
+  }
+  return geo(pos)
+}
+
+/** A gear that lies flat, its middle at 0. Broad teeth with a cut edge, a rim, and open windows between the arms. */
+export function gear(R, {teeth = 24, thick = 0.05, arms = 5, tooth = 0.13} = {}) {
+  const edge = [],
+    p = (r, a) => [r * Math.cos(a), r * Math.sin(a)],
+    w = TAU / teeth
+  for (let i = 0; i < teeth; i++) {
+    const a = i * w
+    edge.push(p(R * (1 - tooth), a - w * 0.27), p(R, a - w * 0.16), p(R, a + w * 0.16), p(R * (1 - tooth), a + w * 0.27))
+  }
+  const holes = arms
+    ? Array.from({length: arms}, (_, i) => {
+        const [a, b] = [((i + 0.12) / arms) * TAU, ((i + 0.88) / arms) * TAU],
+          k = [0, 1, 2, 3, 4]
+        return [...k.map(q => p(R * 0.68, a + ((b - a) * q) / 4)), ...k.map(q => p(R * 0.36, b - 0.1 - ((b - a - 0.2) * q) / 4))].reverse()
+      })
+    : []
+  return slab(edge, thick, Math.min(0.008, thick * 0.25), {holes}).translate(0, 0, -thick / 2).rotateX(PI / 2)
+}
+
+/** One letter fin: a thick folded blade of brass that grows along +x, sweeps up and ends in a point, like the flap of an envelope. The ridge lies on both sides. */
+export function fin(long, high, {thick = 0.05, lift = 0.32, n = 6} = {}) {
+  const rows = Array.from({length: n + 1}, (_, i) => {
+      const t = i / n,
+        up = lift * long * t ** 1.9,
+        body = high * (1 - 0.1 * t) * (1 - Math.max(0, (t - 0.5) / 0.5) ** 1.9),
+        top = up + high * 0.5 + 0.03 * long * Math.sin(PI * t),
+        low = top - Math.max(body, 0.004),
+        d = (thick / 2) * (1 - 0.72 * t),
+        x = t * long
+      // seen from the end: a broad upper bevel, the ridge, a hollow lower face
+      return [[x, top, -d * 0.34], [x, top, d * 0.34], [x, top - (top - low) * 0.22, d * 0.86], [x, top - (top - low) * 0.42, d], [x, low, d * 0.22], [x, low, -d * 0.22], [x, top - (top - low) * 0.42, -d], [x, top - (top - low) * 0.22, -d * 0.86]]
+    }),
+    pos = [],
+    m = 8
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < m; j++) {
+      const k = (j + 1) % m
+      pos.push(...rows[i][j], ...rows[i][k], ...rows[i + 1][k], ...rows[i][j], ...rows[i + 1][k], ...rows[i + 1][j])
+    }
+  for (const [r, back] of [[rows[0], true], [rows[n], false]]) for (let j = 1; j < m - 1; j++) pos.push(...r[0], ...r[back ? j + 1 : j], ...r[back ? j : j + 1])
+  return geo(pos)
+}
+
+/** Flat strokes in the plane, facing +z: [[x0, y0, x1, y1, wide], …]. */
+export function strokes(list) {
+  const pos = []
+  for (const [a, b, c, d, w = 0.008] of list) {
+    const l = Math.hypot(c - a, d - b) || 1,
+      [x, y] = [(-(d - b) / l) * w * 0.5, ((c - a) / l) * w * 0.5],
+      q = [[a - x, b - y, 0], [c - x, d - y, 0], [c + x, d + y, 0], [a + x, b + y, 0]]
+    pos.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3])
+  }
+  return geo(pos)
+}
+/** The post signs that are cut into every ring: how a letter travels, told in strokes. They are nobody's writing. Size 1, middle at 0. */
+const W = 0.13
+export const SIGNS = [
+  [[-0.3, -0.45, -0.3, 0.45, W], [-0.3, 0.1, 0.32, 0.45, W], [0.1, -0.45, 0.32, -0.1, W]],
+  [[-0.38, 0.35, 0, -0.1, W], [0, -0.1, 0.38, 0.35, W], [-0.38, -0.4, 0.38, -0.4, W]],
+  [[0, -0.45, 0, 0.45, W], [-0.32, 0.18, 0.32, 0.18, W], [-0.2, -0.16, 0.2, -0.16, W]],
+  [[-0.36, 0.42, 0.3, 0, W], [0.3, 0, -0.36, -0.42, W], [-0.36, -0.1, -0.36, 0.1, W]],
+  [[0, 0.48, 0.34, 0, W], [0.34, 0, 0, -0.48, W], [0, -0.48, -0.34, 0, W], [-0.34, 0, 0, 0.48, W]],
+  [[-0.3, 0.45, -0.3, -0.2, W], [-0.3, -0.2, 0.3, -0.45, W], [0.3, -0.05, 0.3, 0.45, W]],
+]
+export const sign = (k, x, y, size) => SIGNS[k % SIGNS.length].map(([a, b, c, d, w]) => [x + a * size, y + b * size, x + c * size, y + d * size, w * size])
+
+/** Panes round a ball, for glassAlight(). lats: [[height, radius, how many corners], …] from the top down, all of one count n; `shift` turns a ring by half a pane.
+ * Every pane has a tone of its own. */
+export function globe(lats, n, {seed = 1, per = () => 1} = {}) {
+  const pos = [],
+    tone = [],
+    foot = [],
+    wild = (i, k) => {
+      const v = Math.sin(i * 127.1 + k * 311.7 + seed * 74.7) * 43758.5453
+      return v - Math.floor(v)
+    },
+    P = lats.map(([y, r, zig = 0, turn = 0]) => Array.from({length: n}, (_, i) => {
+      const a = ((i + turn) / n) * TAU,
+        up = i % 2 ? zig : -zig
+      return [r * Math.cos(a), y + up, r * Math.sin(a)]
+    }))
+  for (let k = 0; k < P.length - 1; k++)
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n,
+        t = wild(Math.floor(i / per(k)), k),
+        q = [P[k][i], P[k][j], P[k + 1][j], P[k + 1][i]]
+      for (const c of [q[0], q[1], q[2], q[0], q[2], q[3]]) pos.push(...c), tone.push(t), foot.push(0)
+    }
+  const g = geo(pos)
+  g.setAttribute('tone', new T.Float32BufferAttribute(tone, 1)).setAttribute('foot', new T.Float32BufferAttribute(foot, 1))
+  g.userData.rings = P
+  return g
+}
+
+/** Colored glass with a light inside: marbled panes, each with its own tone, brightest where you look at the light, and the lit room in its polish.
+ * core: where the light hangs, in the frame of the mesh. a glass, b its deep, hot the light, k: [how strong, how wide the light, how much polish, how marbled: 0 for clear panes]. */
+export function glassAlight({a, b, hot, core = [0, 0, 0], k = [1, 0.2, 1]}) {
+  return new T.ShaderMaterial({
+    name: 'glass alight',
+    uniforms: {uTime: room.uTime, uA: {value: new T.Color(a)}, uB: {value: new T.Color(b)}, uHot: {value: new T.Color(hot)}, uCore: {value: new T.Vector3(...core)}, uK: {value: new T.Vector4(...k, ...(k.length < 4 ? [1] : []))}},
+    vertexShader: `attribute float tone,foot;varying float vT,vF;varying vec3 vW,vL,vN,vC;uniform vec3 uCore;
+      void main(){vT=tone;vF=foot;vL=position;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vC=(modelMatrix*vec4(uCore,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader: `uniform float uTime;uniform vec3 uA,uB,uHot;uniform vec4 uK;varying float vT,vF;varying vec3 vW,vL,vN,vC;${NOISE}
+      void main(){vec3 e=normalize(vW-cameraPosition),n=normalize(vN);
+        float d=length(cross(vC-vW,e)),core=exp(-d*d/(uK.y*uK.y))*(.94+.06*sin(uTime*1.7+3.*n3(vec3(uTime*.6))));
+        float marble=fbm(vL*8.+vT*20.+.8*vec3(n3(vL*5.))),vein=smoothstep(.42,.5,marble)*smoothstep(.6,.5,marble),face=abs(dot(e,n));
+        vec3 c=mix(uB,uA,clamp(.12+.66*vT+mix(.25,.8,uK.w)*(marble-.4)+.3*(face-.5),0.,1.));
+        c=mix(c,mix(uA,uHot,.5),vein*.35*uK.w);
+        c*=(.55+.55*face)*(1.-.35*vF);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.35*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
+        vec3 r=reflect(e,n);float pane=smoothstep(.5,.56,r.y)*smoothstep(.92,.86,r.y)*smoothstep(.62,.7,sin(atan(r.x,r.z)*3.+.6)),rim=pow(1.-face,3.);
+        c+=(vec3(1.,.9,.8)*pane*.5+vec3(.9,.7,1.)*rim*.28)*uK.z;
+        gl_FragColor=vec4(c*uK.x,1.);}`,
+  })
+}
+
+/** A screen of the post: rows of strokes that nobody can read, a bar, and now and then a line that runs through. uv 0 to 1, seen from its front. */
+export function screens(g) {
+  const m = new T.Mesh(g, new T.ShaderMaterial({
+    name: 'post screen',
+    uniforms: {uTime: room.uTime},
+    vertexShader: 'varying vec2 vU;varying vec3 vW,vN;void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+    fragmentShader: `uniform float uTime;varying vec2 vU;varying vec3 vW,vN;${NOISE}
+      float bar(vec2 u,vec2 a,vec2 b){vec2 w=fwidth(u)*.7+.004,k=smoothstep(a-w,a+w,u)*smoothstep(b+w,b-w,u);return k.x*k.y;}
+      void main(){vec2 u=vU;float page=floor(uTime/7.);vec3 c=mix(vec3(.012,.03,.085),vec3(.03,.085,.16),u.y);
+        for(int i=0;i<4;i++){float y=.84-.145*float(i),l=.28+.26*h31(vec3(float(i),page,2.));c+=(i==2?vec3(.12,.75,.72):vec3(.85,.72,.5))*bar(u,vec2(.09,y-.035),vec2(.09+l,y+.035));
+          if(i!=1)c+=vec3(.85,.72,.5)*bar(u,vec2(.76,y-.035),vec2(.9,y+.035));}
+        c+=vec3(.05,.62,.36)*bar(u,vec2(.07,.08),vec2(.93,.25))*(.85+.15*sin(uTime*1.6));
+        vec2 s=abs(u-vec2(.5,.165))*vec2(1.5,1.);c+=vec3(.8,1.,.85)*smoothstep(.055,.045,min(s.x+3.2*s.y,s.y+3.2*s.x));
+        c*=.92+.08*sin(u.y*160.);c+=vec3(.1,.25,.3)*smoothstep(.03,0.,abs(u.y-1.+fract(uTime*.13)*1.1));
+        vec3 r=reflect(normalize(vW-cameraPosition),normalize(vN));c+=vec3(.5,.4,.5)*.22*smoothstep(.3,.36,r.y)*smoothstep(.75,.69,r.y)*step(.1,sin(atan(r.x,r.z)*3.));
+        gl_FragColor=vec4(c*1.5,1.);}`,
+  }))
+  m.name = 'post screen'
+  return m
+}

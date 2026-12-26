@@ -122,8 +122,8 @@ function floor(s) {
 const FRONT = -6.79
 const CORNICE = [[-0.45, -0.1], [0, -0.1], [0.012, -0.085], [0.012, -0.055], [0.03, -0.045], [0.048, -0.02], [0.05, 0.01], [0.075, 0.02], [0.08, 0.05], [0.072, 0.066], [-0.45, 0.07]]
 function wall(s) {
-  s.add('velvet', folds(-2.74, 5.74, 2.26, 3.76, {seed: 5}), {at: [0, 0, -7.19], smooth: 60, along: 'y', ...PLUM})
-  s.add('velvet', folds(-4, -2.72, 0.1, 3.4, {seed: 9, rows: 8, wide: [0.1, 0.17], deep: 0.07}), {at: [0, 0, -7.47], smooth: 60, along: 'y', ...PLUM})
+  s.add('velvet', folds(-2.74, 5.74, 2.26, 3.76, {seed: 5}), {at: [0, 0, -7.19], smooth: 170, along: 'y', ...PLUM})
+  s.add('velvet', folds(-4, -2.72, 0.1, 3.4, {seed: 9, rows: 8, wide: [0.1, 0.17], deep: 0.07}), {at: [0, 0, -7.47], smooth: 170, along: 'y', ...PLUM})
   // the curtain hangs from a rail with rings
   s.add('brass', tube([[-2.74, 3.66, -7.09], [5.74, 3.66, -7.09]], 0.016, {n: 8, straight: true}), {...BRASS})
   s.add('brass', mold([[0, 0], [0.03, 0], [0.05, 0.02], [0.05, 0.1], [0.03, 0.14], [0, 0.14]], [-4, 0.088, -7.4], [-2.7, 0.088, -7.4]), OLD_BRASS)

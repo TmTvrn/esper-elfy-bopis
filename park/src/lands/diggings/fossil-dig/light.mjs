@@ -7,13 +7,13 @@ export const LIGHT = {
     {from: [-2.6, 5.25, -3.4], to: [-2.2, 0.6, -6.6], wide: [0.2, 0.9], color: '#ffb866', power: 0.4, near: 6},
     {from: [1.6, 5.3, -8.6], to: [0.4, 0.6, -6.2], wide: [0.2, 0.9], color: '#ffc27a', power: 0.32, near: 6},
   ],
-  fill: {above: '#b87e84', below: '#c87a5c', power: 4.4},
-  front: {from: [-0.35, 0.45, 1], color: '#ffd6b0', power: 2.7},
+  fill: {above: '#b87e84', below: '#c87a5c', power: 3.3},
+  front: {from: [-0.35, 0.45, 1], color: '#ffd6b0', power: 2.9},
   lamps: [
-    {at: [-8.95, 3.82, -4.85], color: '#ffb24e', power: 2, size: 0.1}, // bell lamps on the west beam, near to far
-    {at: [-8.95, 3.82, -6.6], color: '#ffb24e', power: 2, size: 0.1},
-    {at: [-8.95, 3.82, -8.4], color: '#ffb24e', power: 2, size: 0.1},
-    {at: [-8.95, 3.82, -2.6], color: '#ffb24e', power: 1.6, size: 0.1}, // the fourth, left of the picture
+    {at: [-8.95, 3.82, -4.85], color: '#ffb24e', power: 3.2, size: 0.1}, // bell lamps on the west beam, near to far
+    {at: [-8.95, 3.82, -6.6], color: '#ffb24e', power: 3.2, size: 0.1},
+    {at: [-8.95, 3.82, -8.4], color: '#ffb24e', power: 3.2, size: 0.1},
+    {at: [-8.95, 3.82, -2.6], color: '#ffb24e', power: 2.6, size: 0.1}, // the fourth, left of the picture
     {at: [0.5, 3.6, -3.6], color: '#ffb24e', power: 1.5, size: 0.08}, // caged bulb on the neck
     {at: [-7.12, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1}, // hoods on the gantry
     {at: [2.32, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1},

@@ -56,7 +56,7 @@ function jewel(s, x, z, r, y = FIELD - 0.05) {
     rim = i => [x + r * 0.9 * Math.cos((i / 12) * TAU), y - (i % 2 ? 0.004 : 0.016), z + r * 0.9 * Math.sin((i / 12) * TAU)]
   for (let i = 0; i < 12; i++) pos.push(x, y - 0.022, z, ...rim(i), ...rim(i + 1))
   s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), OPAL)
-  const n = r > 0.05 ? 12 : 8
+  const n = r > 0.05 ? 10 : 6
   s.add('brass', turned([[r * 1.2, 0], [r * 1.08, 0.022], [r * 0.86, 0.012]], n), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
 }
 /** Jewels along a band, as far apart as they are large. */
