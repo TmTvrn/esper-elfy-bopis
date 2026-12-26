@@ -17,7 +17,7 @@ const frame = (t, size = [1, 1, 1], lean = 0) => {
 // where the vertebrae hang along the spine, and how big they are against the joint's r
 const LIST = [[-0.42, 0.42], [0.02, 0.6], [0.5, 0.7], [1.05, 0.78], [1.7, 0.84], [2.5, 0.88], [3.42, 0.9], [4.38, 0.92], [5.4, 0.92], [6.5, 0.95], [7.7, 0.95], [8.88, 0.97], [9.98, 0.97], [11.04, 0.98], [12.05, 1.0]]
 /** One vertebra around 0: about 0.95 high, 1 long. */
-function vertebra(n) {
+export function vertebra(n, cell = n < 5 ? 0.082 : 0.065) {
   const r = random(n * 131 + 9),
     j = (a, b = 0) => b + (r() - 0.5) * 2 * a
   r()
@@ -45,7 +45,7 @@ function vertebra(n) {
   const prongs = [1, -1].map(e => bough([[0.14, -0.16, e * 0.13, 0.08], [0.34, -0.09, e * 0.21, 0.07], [0.52, -0.05 + j(0.02), e * 0.23, 0.058], [0.7, -0.09, e * 0.2, 0.026]]))
   const whole = carve(0.035, fuse(0.06, body, horns, ...prongs), orb([0.0, 0.075, 0], [0.25, 0.155, 4]), orb([-0.13, -0.24, 0.27], [0.07, 0.045, 0.07]), orb([0.2, -0.27, 0.22], [0.04, 0.05, 0.06]))
   const cuts = [[[j(0.2), -1, 0.1], 0.43], [[0.7, -0.75, j(0.3)], 0.36 + j(0.02)], [[-0.7, -0.75, j(0.3)], 0.36 + j(0.02)], [[j(0.3), -0.55, 0.85], 0.33 + j(0.015)], [[j(0.3), -0.55, -0.85], 0.33 + j(0.015)], [[0.75, -0.1, 0.7], 0.42], [[-0.75, -0.2, 0.7], 0.32 + j(0.02)], [[-0.3, 1, j(0.3)], tall + 0.09], [[0.3, 1, j(0.3)], short + 0.1], [[0, 0.2, 1], 0.24], [[0, 0.2, -1], 0.24]]
-  return sculpt(lumpy(0.007, 0.13, hewn(0.025, whole, cuts), n), {lo: [-0.55, -0.62, -0.34], hi: [0.76, 0.62, 0.34], cell: n < 5 ? 0.074 : 0.058, feel: 0.1})
+  return sculpt(lumpy(0.007, 0.13, hewn(0.025, whole, cuts), n), {lo: [-0.55, -0.62, -0.34], hi: [0.76, 0.62, 0.34], cell, feel: 0.1})
 }
 /** A rib that forks: it leaves the belly, bends back and down, and splits in two tines with knuckles. */
 function rib(n) {
@@ -60,7 +60,7 @@ function rib(n) {
       bough([[0.09, -0.46, -0.44, 0.066], [0.13, -0.62, -0.5, 0.052], [...tine, 0.046]]),
       orb([tine[0] - 0.02, tine[1] - 0.01, tine[2]], 0.062), orb([tine[0] + 0.035, tine[1], tine[2]], 0.055),
     ), n),
-    {lo: [-0.14, -1.02, -1.16], hi: [0.56, -0.08, 0.1], cell: 0.056, feel: 0.08})
+    {lo: [-0.14, -1.02, -1.16], hi: [0.56, -0.08, 0.1], cell: 0.064, feel: 0.08})
 }
 /** A strap laid round an oval of half axes a (up) and b (deep), w wide, with cut edges. It runs around x. */
 function strap(a, b, w, thick = 0.02, n = 26) {
@@ -180,7 +180,7 @@ export function build() {
     }
     for (let i = 0; i < M; i++) {
       const a0 = -0.06, a1 = PI + 0.08 - 0.12 * (i % 2)
-      s.add('bone', tube(Array.from({length: 11}, (_, j) => spot(i, a0 + ((a1 - a0) * j) / 10)), k => (0.056 + 0.034 * Math.sin(PI * k) + 0.012 * Math.sin(k * 23 + i * 2)) * (k > 0.97 ? 0.8 : 1), {n: 9, steps: 20}), {smooth: 50, ...TUSK})
+      s.add('bone', tube(Array.from({length: 11}, (_, j) => spot(i, a0 + ((a1 - a0) * j) / 10)), k => (0.056 + 0.034 * Math.sin(PI * k) + 0.012 * Math.sin(k * 23 + i * 2)) * (k > 0.97 ? 0.8 : 1), {n: 9, steps: 16}), {smooth: 50, ...TUSK})
       if (i % 2 === 0) s.add('bone', tube([spot(i, 2.2), spot(i, 2.42, 0.1), spot(i, 2.68, 0.16)].map((p, q) => [p[0], p[1], p[2] - 0.03 * q]), k => 0.055 - 0.035 * k, {n: 7, steps: 6}), {smooth: 50, ...TUSK})
     }
     for (const a of [0.85, 2.05]) {

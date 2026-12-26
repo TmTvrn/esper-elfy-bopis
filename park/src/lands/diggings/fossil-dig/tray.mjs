@@ -56,7 +56,7 @@ function childSkull() {
     rims = EYES.flatMap(([u, v, w, k]) => [hoop([u, v, w], 0.105 * k, 0.024 * k + 0.004)]),
     cuts = EYES.map(([u, v, w, k]) => orb([u, v, w + 0.03], [0.082 * k, 0.078 * k, 0.085]))
   const rim3 = (x, y, z) => { const q = Math.hypot((x - 2.27) / 0.27, (y - 0.63) / 0.2); return Math.hypot((q - 1) * 0.21, z - 0.105) - 0.022 } // the raised ring round the large socket
-  return sculpt(lumpy(0.004, 0.1, carve(0.02, fuse(0.03, mass, rim3, ...rims), ...cuts, orb([2.27, 0.63, 0.1], [0.235, 0.17, 0.3])), 2), {lo: [1.52, 0.18, -0.09], hi: [2.68, 1.02, 0.22], cell: 0.03, feel: 0.05})
+  return sculpt(lumpy(0.004, 0.1, carve(0.02, fuse(0.03, mass, rim3, ...rims), ...cuts, orb([2.27, 0.63, 0.1], [0.235, 0.17, 0.3])), 2), {lo: [1.52, 0.18, -0.09], hi: [2.68, 1.02, 0.22], cell: 0.033, feel: 0.05})
 }
 // the small rib cage: [u, v, how high it stands out] along each rib, from the spine down
 const RIBS = [
@@ -73,7 +73,7 @@ export function build() {
     matrix = TRAY,
     on = (u, v, w = 0) => new T.Vector3(u, v, w).applyMatrix4(TRAY).toArray(),
     put = (u, v, w, turn = [0, 0, 0]) => TRAY.clone().multiply(new T.Matrix4().makeTranslation(u, v, w)).multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(...turn, 'YXZ')))
-  s.add('stone', field(78, 34, (u, v) => [u, v, sand(u, v)], [0, 2.6], [0, 1.12]), {matrix, smooth: 38, ...SAND})
+  s.add('stone', field(68, 30, (u, v) => [u, v, sand(u, v)], [0, 2.6], [0, 1.12]), {matrix, smooth: 38, ...SAND})
 
   // the frame: four timbers, notched into each other, with brass corners
   const beam = (u, v, w, h, along) => s.add('wood', block(w, h, 0.17, 0.016), {matrix: put(u, v, 0.005), along, ...TIMBER})
@@ -203,9 +203,9 @@ export function build() {
   const HEAD = [-0.095, -0.012, 0.055],
     bean = fuse(0.06, orb(HEAD, [0.08, 0.07, 0.068]), orb([0.035, 0.012, 0.06], [0.108, 0.085, 0.075]), orb([0.135, -0.022, 0.035], [0.052, 0.042, 0.036])),
     soft_ = {matrix: lie, into, smooth: 70}
-  s.add('velvet', sculpt(bean, {lo: [-0.22, -0.13, -0.05], hi: [0.23, 0.14, 0.17], cell: 0.016}), {...soft_, ...SNOOZE.plum})
+  s.add('velvet', sculpt(bean, {lo: [-0.22, -0.13, -0.05], hi: [0.23, 0.14, 0.17], cell: 0.021}), {...soft_, ...SNOOZE.plum})
   // its stripes lie over the back only and run out to points
-  for (const [c, w, lean] of [[-0.022, 0.018, 0.25], [0.045, 0.026, -0.05], [0.115, 0.015, -0.4]]) s.add('velvet', sculpt((x, y, z) => Math.max(bean(x, y, z) - 0.0045, Math.abs(x - c - lean * y) - w * Math.min(1, Math.max(0, (y + 0.055) / 0.07))), {lo: [c - 0.075, -0.075, -0.04], hi: [c + 0.07, 0.125, 0.165], cell: 0.011}), {...soft_, ...SNOOZE.stripe})
+  for (const [c, w, lean] of [[-0.022, 0.018, 0.25], [0.045, 0.026, -0.05], [0.115, 0.015, -0.4]]) s.add('velvet', sculpt((x, y, z) => Math.max(bean(x, y, z) - 0.0045, Math.abs(x - c - lean * y) - w * Math.min(1, Math.max(0, (y + 0.055) / 0.07))), {lo: [c - 0.075, -0.075, -0.04], hi: [c + 0.07, 0.125, 0.165], cell: 0.014}), {...soft_, ...SNOOZE.stripe})
   const onHead = (x, y, up = 0.001) => [HEAD[0] + x, HEAD[1] + y, HEAD[2] + 0.068 * Math.sqrt(Math.max(0, 1 - (x / 0.08) ** 2 - (y / 0.07) ** 2)) + up],
     face = (x, y, z) => [HEAD[0] + x, HEAD[1] + y, HEAD[2] + z]
   for (const x of [-0.036, 0.016]) s.add('vinyl', tube([-1, -0.4, 0.4, 1].map(k => onHead(x + k * 0.013, 0.0 + 0.007 * k * k)), 0.0034, {n: 5, steps: 6}), {matrix: lie, into, ...LEATHER}) // two closed eyes
