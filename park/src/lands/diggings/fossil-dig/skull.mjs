@@ -40,7 +40,7 @@ function head() {
   ]
   const rings = EYES.map(([x, y, z, k]) => hoop([x, y, z + 0.0], 0.128 * k, 0.026 * k)) // the second, inner growth ring
   const whole = fuse(0.014, carve(0.03, fuse(0.05, brow, crests), ...holes), ...rings)
-  return sculpt(lumpy(0.006, 0.16, hewn(0.03, whole, [[[0, 0.3, 1], 0.335], [[0.5, 0.9, 0.35], 0.66], [[-0.55, 0.9, 0.3], 0.67], [[0.8, 0.1, 0.6], 0.68], [[-0.8, 0.15, 0.6], 0.69], [[0, 0.5, -1], 0.72], [[0.7, -0.2, -0.7], 0.72], [[-0.7, -0.2, -0.7], 0.71]]), 3), {lo: [-0.92, -0.32, -0.84], hi: [0.92, 0.86, 0.42], cell: 0.051, feel: 0.09})
+  return sculpt(lumpy(0.006, 0.16, hewn(0.03, whole, [[[0, 0.3, 1], 0.335], [[0.5, 0.9, 0.35], 0.66], [[-0.55, 0.9, 0.3], 0.67], [[0.8, 0.1, 0.6], 0.68], [[-0.8, 0.15, 0.6], 0.69], [[0, 0.5, -1], 0.72], [[0.7, -0.2, -0.7], 0.72], [[-0.7, -0.2, -0.7], 0.71]]), 3), {lo: [-0.92, -0.32, -0.84], hi: [0.92, 0.86, 0.42], cell: 0.056, feel: 0.09})
 }
 function jaw() {
   const xs = [-1, -0.75, -0.45, -0.15, 0.15, 0.45, 0.75, 1]
@@ -67,7 +67,7 @@ function sieve() {
   const flat = carve(0.03, fuse(0.03, plate(rim, -0.038, 0.038, 0.03), limb([...fin(330, 120), 0], [...fin(400, 138), 0], 0.05, 0.075), limb([...fin(70, 75), 0.01], [...fin(172, 318), 0.01], 0.034, 0.03), limb([...fin(90, 62), 0.01], [...fin(330, 92), 0.01], 0.03, 0.04)), ...holes)
   // it bends back like a hand that waves
   const bent = (x, y, z) => flat(x, y, z + 0.24 * (-x - 0.65) - 0.1)
-  return sculpt(lumpy(0.004, 0.12, bent, 5), {lo: [-1.62, -0.36, -0.22], hi: [-0.6, 0.42, 0.22], cell: 0.036, feel: 0.05})
+  return sculpt(lumpy(0.004, 0.12, bent, 5), {lo: [-1.62, -0.36, -0.22], hi: [-0.6, 0.42, 0.22], cell: 0.041, feel: 0.05})
 }
 const mirrored = g => {
   const P = g.attributes.position.array.slice(), U = g.attributes.uv.array.slice()

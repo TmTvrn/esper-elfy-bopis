@@ -1,7 +1,7 @@
 // The outcrop in the east: nine thick beds that rise toward the guest, broken into big blocks, with crystals in a crack and the Giant's seal bones.
 // Above it runs a blue beam with a knee block. Its south end is what everybody sees who comes out of Understone.
 import {Set3, block, turned, tube, slab, PI} from '../../../style/pbr/kit.mjs'
-import {BLUE, HAZARD, ROCK, BRASS, BONE, AMETHYST, ICE_GEM, PINK_GEM, IRON, TIMBER, ROPE, DARK_WOOD} from './looks.mjs'
+import {SLIDE, BLUE, HAZARD, ROCK, BRASS, BONE, AMETHYST, ICE_GEM, PINK_GEM, IRON, TIMBER, ROPE, DARK_WOOD, TUSK} from './looks.mjs'
 import {bed, split, boulder, seal, cluster, shard, touch, random} from './rocks.mjs'
 export const ready = true
 /** From the foot up: color, height of its upper border at z -6, x of its nose, bulge, length of the blocks. */
@@ -9,7 +9,7 @@ const BEDS = [
   ['red', 0.52, 4.02, 0.16, [0.6, 1.1]],
   ['plum', 0.8, 4.1, 0.1, [0.9, 1.5]],
   ['teal', 1.2, 4.0, 0.14, [0.8, 1.5]],
-  ['pale', 1.36, 4.06, 0.05, [0.8, 1.5]],
+  ['pale', 1.36, 4.06, 0.06, [0.4, 0.95]],
   ['orange', 2.0, 3.92, 0.22, [1.0, 1.7]],
   ['plum', 2.72, 3.74, 0.3, [1.3, 2.2]],
   ['violet', 3.02, 4.08, 0.14, [1.2, 2.0]],
@@ -25,7 +25,7 @@ export function build() {
     border = q => z => q + lie(z, q)
   let low = -0.02
   BEDS.forEach(([color, top, x, nose, long], j) => {
-    const g = bed({z0: -3.35 - 0.12 * ((j * 7) % 3), z1: -8.92 + 0.1 * ((j * 5) % 3), lo: border(low), hi: border(top), front: z => -x - 0.09 * Math.sin(z * 1.9 + j * 1.7), back: -5.55, side: -1, seed: 41 + j * 5, nose, rough: nose < 0.1 ? 0.02 : 0.075, jump: nose < 0.1 ? 0.02 : 0.07, long, step: 0.46})
+    const g = bed({z0: j === 3 ? -3.82 : -3.35 - 0.12 * ((j * 7) % 3), z1: -8.92 + 0.1 * ((j * 5) % 3), lo: border(low), hi: border(top), front: z => -x - 0.09 * Math.sin(z * 1.9 + j * 1.7), back: -5.55, side: -1, seed: 41 + j * 5, nose, rough: nose < 0.1 ? 0.035 : 0.075, jump: 0.07, long, step: 0.46})
     skins.push(g)
     s.add('stone', g, ROCK[color])
     low = top
@@ -48,6 +48,14 @@ export function build() {
     [5.0, 3.5, -3.64, 1.2, 0.74, 0.66, 'violet', 9, 0.08], [4.36, 3.42, -3.7, 0.56, 0.52, 0.56, 'plum', 19, -0.2]])
     s.add('stone', split(w, h, d, n), {at: [x, y, z], turn: [0.05 * (n % 3) - 0.05, turn, 0.06 * (n % 2 ? 1 : -1)], ...ROCK[k]})
 
+  // the way into Understone: the same beds run on over the bare side of its wall, thin as a skin, and end behind the foot of its arch
+  for (const [color, lo, hi, x, nose, end, long] of [
+    ['red', -0.02, 0.56, 4.44, 0.1, -2.62, [0.7, 1.0]], ['plum', 0.56, 0.98, 4.34, 0.1, -2.62, [0.9, 1.2]], ['teal', 0.98, 1.44, 4.25, 0.1, -2.62, [0.7, 1.1]],
+    ['pale', 1.44, 1.58, 4.2, 0.05, -2.62, [0.4, 0.8]], ['orange', 1.58, 2.2, 4.08, 0.14, -2.62, [0.8, 1.2]], ['plum', 2.2, 2.8, 4.3, 0.16, -2.62, [0.9, 1.3]], ['violet', 2.8, 3.36, 4.5, 0.14, -2.62, [0.8, 1.1]]]) {
+    const wave = q => z => q + (q < 0 ? 0 : 0.05 * Math.sin(z * 2.6 + q * 2) + 0.03 * (z + 3.4))
+    s.add('stone', bed({z0: end, z1: -3.72, lo: wave(lo), hi: wave(hi), front: z => -x - 0.05 * Math.sin(z * 2.3 + lo * 5), back: -5.0, side: -1, seed: 90 + Math.round(hi * 10), nose, rough: nose < 0.06 ? 0.03 : 0.075, jump: 0.05, long, step: 0.3}), ROCK[color])
+  }
+
   // ---------------------------------------------------------------- crystals: the great cluster in the crack, small ones along the seams
   const gems = [ICE_GEM, AMETHYST, PINK_GEM]
   const c = at(2.86, -5.15, 0.08)
@@ -64,25 +72,26 @@ export function build() {
     s.add('crystal', shard(0.05 + 0.1 * dice() ** 2, 0.018 + 0.016 * dice(), i), {at: p, turn: [0.9 * (dice() - 0.5), 0, 0.8 + 0.6 * dice()], ...gems[i % 3 ? 0 : 1]})
   }
 
-  // ---------------------------------------------------------------- bones: three seals, and a split pod with its zipper of pegs
+  // ---------------------------------------------------------------- bones: seals, and a rib branch that forks and forks again
   for (const [y, z, r, t] of [[3.3, -5.75, 0.19, 0.3], [2.3, -6.35, 0.17, 1.4], [1.62, -4.45, 0.15, 2.4], [3.14, -7.7, 0.13, 1.0]]) {
     const x = Math.min(...[[0, 0], [0.7, 0.4], [0.7, -0.4], [-0.7, 0.4], [-0.7, -0.4]].map(([a, b]) => face(y + a * r, z + b * r, 4.2)))
     const tilt = Math.atan2(face(y + r * 0.8, z, x) - face(y - r * 0.8, z, x), 1.6 * r)
     s.add('stone', seal(r), {at: [x + 0.035, y, z], turn: [0.6 * Math.min(0.5, Math.max(-0.5, -tilt)), -PI / 2, t], smooth: 34, ...BONE})
   }
-  {
-    const p = at(2.28, -4.95, 0.03),
-      long = 0.5,
-      out = Array.from({length: 18}, (_, i) => {
-        const a = (i / 18) * 2 * PI
-        return [0.5 * long * Math.cos(a), 0.17 * Math.sin(a) * Math.sqrt(Math.abs(Math.sin(a)) + 0.02)]
-      })
-    for (const k of [-1, 1]) s.add('stone', slab(out.map(([x, y]) => [x, y * 0.62]), 0.085, 0.03, {curve: 2}), {at: [p[0], p[1] + k * 0.062, p[2]], turn: [0.25 * k, -PI / 2, 0.22], smooth: 34, ...BONE})
-    for (let i = -4; i <= 4; i++) s.add('stone', turned([[0.017, -0.045], [0.022, 0], [0.017, 0.045]], 6), {at: [p[0] - 0.1, p[1] - i * 0.048 * 0.22 * -1, p[2] + i * 0.048], turn: [0, 0, 0], smooth: 34, ...BONE})
+  const bough = (r0, r1, ...pts) => {
+    // it lies on the stone: every spot of it is laid against the wall, and none jumps far from its neighbor
+    let x = 0
+    const line = pts.map(([y, z], i) => { const q = face(y, z, x || 4.0); x = i ? Math.min(x + 0.07, Math.max(x - 0.07, q)) : q; return [x - r0 * 0.5, y, z] })
+    s.add('bone', tube(line, k => r0 + (r1 - r0) * k + (k > 0.94 ? -r1 * 0.35 : 0) + 0.007 * Math.exp(-(((k - 0.03) / 0.05) ** 2)), {n: 7, steps: 3 * pts.length}), {smooth: 55, ...TUSK})
   }
+  bough(0.036, 0.022, [1.84, -5.3], [1.98, -5.05], [2.06, -4.78], [2.1, -4.5], [2.08, -4.22])
+  bough(0.027, 0.013, [1.99, -5.03], [2.14, -4.92], [2.25, -4.72])
+  bough(0.025, 0.012, [2.08, -4.7], [2.2, -4.56], [2.27, -4.36])
+  bough(0.022, 0.011, [2.06, -4.76], [1.95, -4.62], [1.88, -4.44])
+  bough(0.02, 0.01, [2.1, -4.46], [2.0, -4.32], [1.95, -4.14])
   // the crew at work: a chisel in the crack, and a string between brass pins that marks the next bed
   const w = at(2.02 + lie(-6.9, 2.0), -6.9, 0.05)
-  s.add('steel', block(0.26, 0.028, 0.04, 0.006), {at: [w[0] - 0.1, w[1], w[2]], turn: [0, 0.2, 0.12], ...IRON, a: '#8d879a'})
+  s.add('steel', block(0.26, 0.028, 0.04, 0.006), {at: [w[0] - 0.1, w[1], w[2]], turn: [0, 0.2, 0.12], ...SLIDE})
   s.add('wood', turned([[0.02, 0], [0.03, 0.03], [0.026, 0.12], [0.032, 0.16], [0, 0.17]], 9), {at: [w[0] - 0.22, w[1] - 0.014, w[2] + 0.024], turn: [0, 0.2, PI / 2 + 0.12], smooth: 60, ...TIMBER, along: 'y'})
   const pins = [-3.8, -4.7, -5.6, -6.5, -7.4].map(z => at(1.72 + lie(z, 1.7), z))
   for (const p of pins) {

@@ -2,7 +2,7 @@
 // The floor is eight by eight burnished slabs with thin brass seams, a diamond plate at every crossing. All of it is flush: carts drive here.
 import {Set3, T, block, tube, turned, ring, slab, hull, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {BLUE, HAZARD, TRUSS, BRASS, IRON, FLOOR, FLOOR_B, TIMBER, BONE, LEATHER, AMETHYST, ICE_GEM, DARK_WOOD, CASE, GOO, TOOTH} from './looks.mjs'
-import {random} from './rocks.mjs'
+import {plaque, random} from './rocks.mjs'
 import {bell, HOOD} from './lamps.mjs'
 export const ready = true
 /** The middle of the ore-cart track: [how far from x -1.4 to either side, z]. */
@@ -36,7 +36,7 @@ function band(path, d0, d1, y) {
 }
 /** One dent of a print in wet clay: a sunk dark drop with a raised lip. It lies at y 0.0125 to 0.0165. */
 function dent(s, x, z, w, d, turn, tip = 0) {
-  const n = 9,
+  const n = 8,
     out = Array.from({length: n}, (_, i) => {
       const a = (i / n) * TAU,
         u = Math.cos(a) * w * (1 - tip * 0.45 * Math.sin(a)) * (1 + 0.05 * Math.sin(a * 5 + x * 30)),
@@ -62,8 +62,8 @@ function dent(s, x, z, w, d, turn, tip = 0) {
 const TRACK = [-1, 1].flatMap(side => new T.CatmullRomCurve3(RAILS.map(([w, z]) => new T.Vector3(-1.4 + side * w, 0, z)), false, 'centripetal').getSpacedPoints(60))
 /** Six kinds of guests who walked here before you. Each is a list of dents [x, z, wide, deep, turn, tip] for a foot of size 1. */
 const FEET = {
-  // three drops that point away from each other around a dot: no paw has that
-  drops: [[0, 0, 0.13, 0.13, 0], [0, -0.5, 0.16, 0.3, 0, 1], [-0.43, 0.25, 0.16, 0.3, 2.09, 1], [0.43, 0.25, 0.16, 0.3, -2.09, 1]],
+  // a round pad with three drops that run around it, one after the other like a wheel: no paw and no claw has that
+  drops: [[0, 0, 0.22, 0.22, 0], ...[0, 1, 2].map(i => { const a = 0.5 + (i * TAU) / 3; return [0.56 * Math.sin(a), 0.56 * Math.cos(a), 0.15, 0.3, a + PI / 2 - 0.25, 0.9] })],
   crescents: [[-0.26, 0, 0.16, 0.5, 0.18, 0.6], [0.26, 0, 0.16, 0.5, -0.18, 0.6]],
   dots: [[-0.72, 0.16, 0.13, 0.15, 0], [-0.37, -0.06, 0.15, 0.17, 0], [0, -0.14, 0.17, 0.19, 0], [0.37, -0.06, 0.15, 0.17, 0], [0.72, 0.16, 0.13, 0.15, 0]],
   slit: [[-0.24, 0.1, 0.2, 0.46, 0.35, 1], [0.24, 0.1, 0.2, 0.46, -0.35, 1]],
@@ -139,7 +139,7 @@ export function build() {
   for (let i = 0; i < 8; i++)
     for (let j = 0; j < 8; j++) {
       const lift = 0.0025 * dice()
-      s.add('stone', block(W - 0.02, 0.03, D - 0.02, 0.007), {at: [X0 + (i + 0.5) * W, -0.0055 + lift, Z0 - (j + 0.5) * D], ...((i * 3 + j * 7) % 4 === 2 ? FLOOR_B : FLOOR)})
+      s.add('stone', plaque(W - 0.02, 0.03, D - 0.02, 0.007), {at: [X0 + (i + 0.5) * W, -0.0055 + lift, Z0 - (j + 0.5) * D], ...((i * 3 + j * 7) % 4 === 2 ? FLOOR_B : FLOOR)})
     }
   // seams, a piece for each slab: one bar right through the room is so thin and long that its mirror picture breaks
   const seam = (x0, z0, x1, z1) => {
@@ -173,7 +173,7 @@ export function build() {
     for (let i = 0; i < n; i++) {
       const p = mid.getPointAt((i + 0.5) / n),
         t = mid.getTangentAt((i + 0.5) / n)
-      s.add('wood', block(0.33 + 0.012 * dice(), 0.014, 0.19, 0.004), {at: [p.x, 0.0078 + 0.0015 * dice(), p.z], turn: [0, Math.atan2(t.x, t.z) + 0.02 * (dice() - 0.5), 0], a: '#6a4038', b: '#301a1c', c: '#8a6a60', wear: 0.4})
+      s.add('wood', plaque(0.33 + 0.012 * dice(), 0.014, 0.19, 0.004), {at: [p.x, 0.0078 + 0.0015 * dice(), p.z], turn: [0, Math.atan2(t.x, t.z) + 0.02 * (dice() - 0.5), 0], a: '#6a4038', b: '#301a1c', c: '#8a6a60', wear: 0.4})
     }
     // the turntable where the carts are swung about
     const c = [-1.4 + side * 3.17, 0, 2.2]
@@ -188,7 +188,7 @@ export function build() {
   // the freshest ones, on the way to the slide
   for (const [x, z, size, a] of [[1.62, -5.75, 0.4, 0.3], [1.9, -6.65, 0.36, -0.2], [1.62, -7.3, 0.36, 0.2], [1.95, -8.2, 0.36, -0.1], [-6.7, -5.9, 0.36, 2.6]])
     for (const [u, v, w, d, r, tip] of FEET.drops) dent(s, x + size * (u * Math.cos(a) + v * Math.sin(a)), z + size * (-u * Math.sin(a) + v * Math.cos(a)), w * size, d * size, a + r, -(tip || 0))
-  trail(s, 'dots', [[0.7, -8.4], [1.0, -7.2], [1.75, -6.4], [1.95, -5.7]], 0.56, 0.2, 0.13)
+  trail(s, 'dots', [[0.6, -8.4], [0.75, -7.3], [0.9, -6.4], [0.98, -5.6]], 0.56, 0.2, 0.13)
   trail(s, 'crescents', [[-6.9, -7.0], [-6.1, -5.2], [-5.7, -3.8], [-5.6, -2.4]], 0.8, 0.36, 0.13)
   trail(s, 'pairs', [[-4.4, -7.4], [-4.9, -5.6], [-5.6, -4.2], [-5.7, -2.6]], 0.5, 0.21, 0.1)
   trail(s, 'comb', [[-7.6, -4.4], [-7.4, -3.2], [-7.7, -2.2]], 0.56, 0.24, 0.16)

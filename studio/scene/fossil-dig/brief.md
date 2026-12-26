@@ -20,19 +20,19 @@ A field lab under a circus-red tent, where the crew digs a giant out of an alien
 | --- | --- |
 | neck and skull of a dinosaur | **the Threefold Giant**: three-lobed vertebrae with a round window full of teal crystal marrow, ribs that fork like branches, a skull with **three ringed eye sockets** and a brow comb |
 | large ammonite, left | **the Giant's ear bone**: three broad nested rings, not a spiral, slightly off center like growth rings, each cut by 9 notches, a crystal marrow ball in the middle |
-| small ammonites and scallops in the rocks | **seal bones**: palm-large three-lobed discs with a ring in the middle; and **split pods**, long lens shapes with a zipper of pegs |
+| small ammonites and scallops in the rocks | **seal bones**: palm-large three-lobed discs with a ring in the middle; and a small **rib branch** on the outcrop (the split pod read as a clam) |
 | fish bone or leaf at the left | **the rib branch**: one curved bone that forks again and again, crystal tips |
 | ammonite in the sand | a **seal bone** the size of a plate, half freed |
-| jaw skull in the tray with the green eye | skull of the Giant's child: long, three sockets in a row, one still holds a green gem, one houses the sleeper |
+| jaw skull in the tray with the green eye | skull of the Giant's child, seen from the front: three ringed sockets of one size in a row, a comb of forked crests, a jaw of three lobes with a window in each. One socket holds a green gem, one houses the sleeper. A long skull in profile always reads as a dinosaur |
 | striped cat asleep in it | **the Snoozle**: a plum and orange striped bean without ears, tail or paws, two tiny feelers, one breath bubble |
-| paw prints, three-toed prints | tracks of six kinds: ring with three drops, two crescents, row of five dots, triangle with a slit, wheel-like comb, small ovals in pairs |
+| paw prints, three-toed prints | tracks of six kinds: round pad with three drops running around it like a wheel, two crescents, row of five dots, triangle with a slit, wheel-like comb, small ovals in pairs |
 | bird track on the plaster cast | one palm-large print: a ring with three drops |
 | dog bone, claws, shells on the boxes | giant's sign, crystal, seal bone, forked rib, drop |
 | scallop knob on the shelf | brass giant's sign |
 | tube slide | **the Forgotten** (below): it was always a slide-like wave, and stays a named friend |
 
 ## For every piece
-Budget is triangles / meshes. The room may have 260,000 / 170 together. It stands at **280,000 / 170**, so it is about 20,000 triangles over. `trim()` in `index.mjs` drops the sides that nobody can see (against a wall, on the floor, above the tent): add a line to `hidden` there when a piece moves. Each piece before that: shell 43,200, counter 39,400, canopy 33,000, westwall 32,900, skeleton 32,000, table 28,300, usher 22,600, tray 22,500, tools 19,200, skull 16,000, forgotten 11,400, eastrock 9,300. Cheapest places to save: the small brass of table, counter and shell. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`: all 16 are in use, one of them is the caged bulb inside the Forgotten.
+Budget is triangles / meshes. The room may have 260,000 / 170 together. It stands at **270,000 / 171**, so it is about 10,000 triangles over. `chip` and `plaque` in `rocks.mjs` are cheap bars and floor slabs. `trim()` in `index.mjs` drops the sides that nobody can see (against a wall, on the floor, above the tent): add a line to `hidden` there when a piece moves. Each piece before that: shell 43,200, counter 39,400, canopy 33,000, westwall 32,900, skeleton 32,000, table 28,300, usher 22,600, tray 22,500, tools 19,200, skull 16,000, forgotten 11,400, eastrock 9,300. Cheapest places to save: the small brass of table, counter and shell. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`: all 16 are in use, one of them is the caged bulb inside the Forgotten.
 
 ### Lot 1: the building
 **shell** · floor, gantry, posts · 22,000 / 14
@@ -64,8 +64,8 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. It stand
 - z -3.3 to -9.0, foot x 3.85 to 5.5, y 0 to 4.1. Picture points of its skyline: [4.3, 4.3, -7.9], [4.3, 3.8, -5.0]; plum bed through [4.0, 2.8, -5.2], ledge at [4.0, 2.3, -5.3], teal bed at [3.6, 1.6, -5.5], foot stones red and plum at [3.9, 0.9, -6.6].
 - Big chunks, 0.8 to 2 m, slanting up toward the guest. Bottom to top: red, teal with a pale cap, orange, plum, violet, plum, orange. Above y 1.8 it may lean to x 3.5 so that it grows into the top of the Forgotten. **x 3.15 to 3.75, z -8.95 to -8.39 stays free** (waste bin), and x under 3.75 at the floor.
 - No curb: the rock stands on the floor, as in the picture. Top beam x 4.42, y 4.22, z -3.3 to -9.85, hazard stripes at its far end, a knee block at [4.42, 4.2, -9.8].
-- `ICE_GEM` and `AMETHYST` cluster in a crack at [4.2, 2.9, -5.2], 0.35 high. Seal bones at [4.1, 3.4, -5.5] (r 0.17); a split pod at [3.9, 2.3, -5.0].
-- Its south end at z -3.3 is seen by everybody who comes out of Understone: finish it.
+- `ICE_GEM` and `AMETHYST` cluster in a crack at [4.2, 2.9, -5.2], 0.35 high. Seal bones at [4.1, 3.4, -5.5] (r 0.17); a rib branch from [1.84, -5.3] to [2.08, -4.22] (y, z).
+- Its south end at z -3.3 is seen by everybody who comes out of Understone: finish it. Its beds run on over the bare side of Understone's wall as far as the foot of the arch at z -2.66.
 
 ### Lot 2: the Giant and the dig
 **skeleton** · spine, forked ribs, rib baskets · 48,000 / 14
@@ -84,13 +84,13 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. It stand
 **tray** · sand, half-freed bones, the Snoozle · 38,000 / 18
 - `onTray(u, v, w)`, tilt 0.6. Sand 2.6 by 1.12, frame 9 cm wide of `TIMBER` with brass corners. Front lip y 1.47 at z -3.06, back lip y 2.10 at z -3.99. Its lip may not come lower than y 1.44 or further forward than z -2.95: products stand below.
 - Sand as a real relief: heaps, chisel grooves, brushed pits round the bones, pebbles.
-- From left to right: forked rib cage, six pairs, u 0.35 to 1.05, v 0.3 to 0.95; seal bone u 1.25, v 0.5, r 0.2; child skull u 1.5 to 2.4, v 0.42 to 0.95, 0.2 high, green gem in the first socket, the Snoozle in the third (breathes, 1 percent, bubble grows and pops every 9 s).
+- From left to right: forked rib cage, six pairs, u 0.35 to 1.05, v 0.3 to 0.95; seal bone u 1.25, v 0.5, r 0.2; child skull u 1.52 to 2.62, v 0.2 to 1.03, 0.16 high, green gem in the first socket, the Snoozle in the third (breathes, 1 percent, bubble grows and pops every 9 s).
 - String grid on eight pegs, sagging a little; five pennants red and yellow: back rim u 0.1, 0.75, 1.72 (0.35 high) and two small ones in the sand. Big brush across the front lip from [-1.55, 1.56, -2.95] to [-0.75, 1.52, -2.95]: bristles, ferrule, red lacquer handle. Chisel at u 2.0, v 0.2. A wine-red cloth with golden stitches hangs over the lip at u 0.55, 0.3 wide, down to y 1.3 only.
 - Back and both cheeks closed with boards. People walk behind it.
 
 **counter** · back counter · 34,000 / 20
 - x -5.5 to 5.0, z -9.65 to -9.04, height 2.10. Boards with products: tops at y 0.10, 0.55, 1.00, 1.45, front edge z -9.04, depth 0.55, back panel z -9.62. **Exactly these**, products stand on them (`goods` in the workbench).
-- `FIXTURE` carcass, posts with brass shoes at x -5.5, -2.9, -0.7, 0.74, 2.24, 3.73, 5.0, plum plinth and cornice with a brass line, small arched braces. Two openings right of the middle (x 1.48 and 2.98, y 1.12, r 0.6) are framed by brass ring gates with bolts, in front of the boards at z -9.06, open in the middle, a rock and crystal nest behind them only in the gaps between the packs (x 1.38, 2.0 and 3.44 on the board at 0.55, 1.97 on the two above). The board at 1.45 starts at x -3.36: tall packs stand left of it.
+- `FIXTURE` carcass, posts with brass shoes at x -5.5, -2.9, -0.7, 0.74, 2.24, 3.73, 5.0, plum plinth and cornice with a brass line, small arched braces. Two openings right of the middle (x 1.48 and 2.98, y 1.12, r 0.6) are framed by brass ring gates with bolts, in front of the boards at z -9.06, open in the middle, an opened geode behind them on all three boards, with sample drawers beside it. They hide 38 plain cartons that `shelf-fill.mjs` keeps at z -9.29 where no front product stands. The board at 1.45 starts at x -3.36: tall packs stand left of it.
 - Behind it stands the **finds rack**: two dark boards at y 2.98 and 3.5, x -4.45 to 2.3, z -9.56, with specimen jars, sign boxes, the bone finder with three small screens, the three rose domes, two slates and two small lamps. It is what the picture shows over the tray, and hides the bare wall there.
 - On top, y 2.1 to 3.1, from the left: the dial board [-5.2, 3.3] (large round window with three drops, small gauge beside it, on a brass pipe), geode eggs, the toy digging rover at [-1.2, 2.5] (keep it: orange and blue, cyan eyes), rib arches of a small giant x 0.5 to 2, round lantern [2.62, 2.32, -9.25], crystals at [2.9, 2.5], and the large plaster cast, 0.5 wide, on two brass stands at [4.2, 2.35].
 - Nothing at x 3.15 to 3.75 in front (bin).

@@ -38,6 +38,17 @@ export function split(w, h, d, seed, cut = 0.34, swell = 0.1) {
       }
   return hull(p)
 }
+/** A small bar without beveled edges, for fittings of a few millimeters: a quarter of the triangles of block(). */
+export const chip = (w, h, d) => hull([-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [(x * w) / 2, (y * h) / 2, (z * d) / 2]))))
+/** A slab let into the floor: a flat top with sloping edges and nothing below. */
+export const plaque = (w, h, d, b) => {
+  const p = [[-1, 1], [1, 1], [1, -1], [-1, -1]],
+    top = p.map(([x, z]) => [x * (w / 2 - b), h / 2, z * (d / 2 - b)]),
+    low = p.map(([x, z]) => [(x * w) / 2, h / 2 - b, (z * d) / 2]),
+    out = [...top[0], ...top[1], ...top[2], ...top[0], ...top[2], ...top[3]]
+  for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; out.push(...low[i], ...low[j], ...top[j], ...low[i], ...top[j], ...top[i]) }
+  return skin(out)
+}
 /** A stone that lay in a river bed: a few flat cuts around an egg. Middle at 0. */
 export function boulder(w, h, d, seed, n = 17) {
   const r = random(seed * 613 + 5),
@@ -137,15 +148,15 @@ export function shard(h, r, seed = 1) {
 export function cluster(s, at, list, looks, matrix) {
   list.forEach(([x, z, h, r, lx, lz, k = 0], i) => s.add('crystal', shard(h, r, i * 7 + Math.round(h * 100)), {at: [at[0] + x, at[1], at[2] + z], turn: [lz, 0, -lx], matrix, ...looks[k]}))
 }
-/** A seal bone: a three-lobed disc with fine ribs around a ring with a pit. Flat on its back at z 0, it faces +z. r: its radius. */
-export function seal(r, n = 28) {
+/** A seal bone: a three-lobed disc with fine ribs around a ring with a pit. Flat on its back at z 0, it faces +z. r: its radius, lobe: how far the lobes stand out, comb: how deep the ribs are. */
+export function seal(r, n = 28, lobe = 0.17, comb = 1) {
   const H = [[0, 0.1], [0.13, 0.12], [0.2, 0.3], [0.3, 0.34], [0.38, 0.2], [0.46, 0.18], [0.66, 0.31], [0.86, 0.25], [1, 0.08], [1.0, 0]],
     p = [],
     at = (i, j) => {
       const a = (i / n) * 2 * PI,
         [k, h] = H[j],
-        out = k < 0.42 ? 1 : 1 + 0.17 * Math.cos(3 * a) * ((k - 0.42) / 0.58),
-        rib = k > 0.5 && k < 0.99 ? (i % 2 ? 0.05 : -0.02) : 0
+        out = k < 0.42 ? 1 : 1 + lobe * Math.cos(3 * a) * ((k - 0.42) / 0.58),
+        rib = k > 0.5 && k < 0.99 ? (i % 2 ? 0.05 : -0.02) * comb : 0
       return [r * k * out * 0.86 * Math.sin(a), r * k * out * 0.86 * Math.cos(a), r * (h + rib)]
     }
   for (let i = 0; i < n; i++)

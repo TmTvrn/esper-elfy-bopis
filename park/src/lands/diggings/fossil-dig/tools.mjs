@@ -1,7 +1,7 @@
 // What lies ready on the dig table: the large magnifier in its clamp, four specimen tubes in a rack, a pot of brushes.
 import {Set3, T, V, block, turned, tube, ring, slab, warp, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {BRASS, GOLD, TIMBER, IRON, BOARD, LACQUER, LEATHER, DARK_WOOD, GOO, CURL, SAND, OLD_BONE, MARROW} from './looks.mjs'
-import {random, shard} from './rocks.mjs'
+import {chip, random, shard} from './rocks.mjs'
 export const ready = true
 const loop = (a, n) => turned([...a, a[0]], n)
 
@@ -46,7 +46,7 @@ export function build() {
   {
     const Y = 1.636, z = -3.33, X = [-3.18, -2.965, -2.75, -2.535], H = [0.38, 0.365, 0.35, 0.33]
     s.add('wood', block(0.94, 0.034, 0.24, 0.01), {at: [-2.858, Y + 0.02, z], along: 'x', ...TIMBER})
-    brass(block(0.95, 0.012, 0.014, 0.004), {at: [-2.858, Y + 0.022, z + 0.12]})
+    brass(chip(0.95, 0.012, 0.014), {at: [-2.858, Y + 0.022, z + 0.12]})
     for (const x of [-3.31, -2.405]) {
       s.add('wood', block(0.03, 0.34, 0.07, 0.01), {at: [x, Y + 0.17, z - 0.05], along: 'y', ...TIMBER})
       brass(block(0.042, 0.03, 0.082, 0.008), {at: [x, Y + 0.33, z - 0.05]})
@@ -60,11 +60,11 @@ export function build() {
       s.add('goo', turned([[0, 0.045], [0.056, 0.045], [0.058, h * 0.4], [0.056, h * 0.8], [0.057, h - 0.01], [0, h - 0.012]], 22), {at: [x, y, z], smooth: 60, ...GOO[i]})
       // pale curls and flakes that never settle
       for (let k = 0; k < 3; k++) { const a0 = k * 2.1 + i, y0 = 0.07 + 0.09 * k, up = 0.1 + 0.05 * r(); s.add('crystal', tube(Array.from({length: 6}, (_, q) => { const a = a0 + q * 0.42, w = 0.0545 + 0.002 * Math.sin(q * 2); return [w * Math.sin(a), y0 + (up * q) / 5 + 0.012 * Math.sin(q * 2.2 + i), w * Math.cos(a)] }), h => 0.0015 + 0.0075 * Math.sin(h * PI), {n: 4, steps: 9}), {at: [x, y, z], smooth: 70, ...CURL}) }
-      for (let k = 0; k < 9; k++) { const a = r() * TAU; s.add('crystal', block(0.012 + 0.012 * r(), 0.014 + 0.014 * r(), 0.008, 0.003), {at: [x + 0.055 * Math.sin(a), y + 0.07 + r() * (h - 0.1), z + 0.055 * Math.cos(a)], turn: [r(), a, r() * 3], smooth: 0, ...CURL}) }
+      for (let k = 0; k < 9; k++) { const a = r() * TAU; s.add('crystal', chip(0.012 + 0.012 * r(), 0.014 + 0.014 * r(), 0.008), {at: [x + 0.055 * Math.sin(a), y + 0.07 + r() * (h - 0.1), z + 0.055 * Math.cos(a)], turn: [r(), a, r() * 3], smooth: 0, ...CURL}) }
       s.add('glass', turned([[0.063, 0.04], [0.064, h * 0.5], [0.063, h + 0.01]], 22), {at: [x, y, z], smooth: 60, a: '#f0fbff', b: '#90c0d0', k: [0.05], wear: 0.1})
       s.add('brass', turned([[0.062, 0], [0.074, 0.004], [0.076, 0.014], [0.07, 0.022], [0.07, 0.034], [0.074, 0.04], [0.072, 0.05], [0.05, 0.058], [0.042, 0.062], [0.042, 0.082], [0.054, 0.086], [0.056, 0.098], [0.054, 0.112], [0.046, 0.118], [0, 0.118]], 20), {at: [x, y + h, z], smooth: 35, ...GOLD})
       s.add('brass', ring(0.068, 0.005, {n: 20, m: 6}).rotateX(PI / 2), {at: [x, Y + 0.27, z], smooth: 60, ...BRASS}) // its clip
-      brass(block(0.014, 0.014, 0.03, 0.004), {at: [x, Y + 0.27, z - 0.075]})
+      brass(chip(0.014, 0.014, 0.03), {at: [x, Y + 0.27, z - 0.075]})
       // a tag on a cord, one dot more on every tube
       s.add('ivory', slab([[-0.018, -0.026], [0.018, -0.026], [0.018, 0.018], [0.01, 0.026], [-0.01, 0.026], [-0.018, 0.018]], 0.005, 0.0015), {at: [x + 0.02, y + h - 0.045, z + 0.066], turn: [0, 0.3, 0.1 * (i - 1.5)], a: '#ffecc0', b: '#a87840', c: '#fff0cc', k: [0.4, 0.35, 0.5], rough: 0.32})
       for (let k = 0; k <= i; k++) s.add('vinyl', block(0.006, 0.006, 0.003, 0.001), {at: [x + 0.022 + (k % 2 ? 0.007 : -0.007), y + h - 0.052 + 0.014 * Math.floor(k / 2), z + 0.0715], turn: [0, 0.3, 0], ...LEATHER})
@@ -86,7 +86,7 @@ export function build() {
     }
     // a small loupe on a stalk
     const m = new T.Matrix4().compose(V(x + 0.012, y + 0.07, z + 0.05), new T.Quaternion().setFromEuler(new T.Euler(0.06, 0.25, 0.03)), new T.Vector3(1, 1, 1))
-    brass(block(0.022, 0.18, 0.012, 0.004), {at: [0, 0.09, 0], matrix: m})
+    brass(chip(0.022, 0.18, 0.012), {at: [0, 0.09, 0], matrix: m})
     s.add('steel', loop([[0.024, -0.012], [0.038, -0.012], [0.041, -0.006], [0.041, 0.006], [0.038, 0.012], [0.024, 0.012]], 20).rotateX(PI / 2), {at: [0, 0.205, 0], matrix: m, smooth: 35, ...IRON})
     s.add('glass', turned([[0, -0.008], [0.025, 0], [0, 0.008]], 16).rotateX(PI / 2), {at: [0, 0.205, 0], matrix: m, smooth: 60, a: '#c4e8f4', b: '#3a7a94', k: [0.16], wear: 0.1})
     // the knob: turned wood, brass ball

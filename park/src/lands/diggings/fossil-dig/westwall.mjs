@@ -59,7 +59,7 @@ export function build() {
       b = y + (h * 3.68) / total,
       border = q => z => q + wave(z, q) * flat(q)
     const g = bed({z0: -0.95, z1: -9.55, lo: border(a), hi: border(b), front: z => x + 0.045 * Math.sin(z * 1.7 + j * 2.1) - 0.2 * (1 - T.MathUtils.smoothstep(Math.hypot(z - EAR[2], (y + b) / 2 + wave(z, (y + b) / 2) - EAR[1]), 1.45, 1.8)), // they stand back behind the ring around the ear bone
-      back: -9.98, seed: 20 + j * 3, nose, rough: h < 0.12 ? 0.012 : 0.042, jump: h < 0.12 ? 0.015 : 0.04, long: h < 0.2 ? [0.7, 1.6] : [1.2, 2.6], step: h < 0.2 ? 0.4 : 0.36})
+      back: -9.98, seed: 20 + j * 3, nose, rough: h < 0.12 ? 0.012 : 0.042, jump: h < 0.12 ? 0.015 : 0.04, long: h < 0.2 ? [0.7, 1.6] : [1.2, 2.6], step: h < 0.2 ? 0.46 : 0.42})
     skins.push(g)
     s.add('stone', g, ROCK[color])
     y = b

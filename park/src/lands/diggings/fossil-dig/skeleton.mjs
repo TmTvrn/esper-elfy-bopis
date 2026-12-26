@@ -17,7 +17,7 @@ const frame = (t, size = [1, 1, 1], lean = 0) => {
 // where the vertebrae hang along the spine, and how big they are against the joint's r
 const LIST = [[-0.42, 0.42], [0.02, 0.6], [0.5, 0.7], [1.05, 0.78], [1.7, 0.84], [2.5, 0.88], [3.42, 0.9], [4.38, 0.92], [5.4, 0.92], [6.5, 0.95], [7.7, 0.95], [8.88, 0.97], [9.98, 0.97], [11.04, 0.98], [12.05, 1.0]]
 /** One vertebra around 0: about 0.95 high, 1 long. */
-export function vertebra(n, cell = n < 5 ? 0.088 : 0.075) {
+export function vertebra(n, cell = n < 5 ? 0.092 : 0.08) {
   const r = random(n * 131 + 9),
     j = (a, b = 0) => b + (r() - 0.5) * 2 * a
   r()
@@ -180,7 +180,7 @@ export function build() {
     }
     for (const a of [0.85, 2.05]) {
       const line = Array.from({length: M}, (_, i) => spot(i, a, i % 2 ? 0.08 : -0.08))
-      s.add('rope', tube([[line[0][0], 5.3, line[0][2] + 0.25], [line[0][0], line[0][1] + 0.2, line[0][2] + 0.12], ...line, [line[M - 1][0] + 0.05, 5.35, line[M - 1][2] - 0.35]], 0.021, {n: 6, steps: 26}), ROPE)
+      s.add('rope', tube([[line[0][0], 5.3, line[0][2] + 0.25], [line[0][0], line[0][1] + 0.2, line[0][2] + 0.12], ...line, [line[M - 1][0] + 0.05, 5.35, line[M - 1][2] - 0.35]], 0.021, {n: 5, steps: 20}), ROPE)
       for (const i of [0, 2, 3]) {
         // a brass clamp around the rib where the rope passes
         const p = V3(spot(i, a)), dir = V3(spot(i, a + 0.05)).sub(V3(spot(i, a - 0.05))).normalize(),

@@ -79,8 +79,8 @@ const stitch = (s, a, b, r = 0.007, o) => {
 }
 const tie = (s, at, r = 0.034) => {
   // a knot: two turns of rope around the running part, and a loose end
-  s.add('rope', ring(r, r * 0.55, {n: 9, m: 6}), {at, turn: [PI / 2 + 0.3, 0.2, 0], ...ROPE})
-  s.add('rope', ring(r * 0.92, r * 0.5, {n: 9, m: 6}), {at: [at[0], at[1] - r * 0.7, at[2]], turn: [PI / 2 - 0.25, 0, 0.2], ...ROPE})
+  s.add('rope', ring(r, r * 0.55, {n: 8, m: 5}), {at, turn: [PI / 2 + 0.3, 0.2, 0], ...ROPE})
+  s.add('rope', ring(r * 0.92, r * 0.5, {n: 8, m: 5}), {at: [at[0], at[1] - r * 0.7, at[2]], turn: [PI / 2 - 0.25, 0, 0.2], ...ROPE})
   s.add('rope', tube([at, [at[0] + r * 1.3, at[1] - r * 2, at[2] + r], [at[0] + r * 1.1, at[1] - r * 4.4, at[2] + r * 0.4]], r * 0.36, {n: 5, steps: 5}), ROPE)
 }
 export function build() {
@@ -95,7 +95,7 @@ export function build() {
         wide = row.knots[b + 1] - row.knots[b],
         n = Math.round(5 + wide * 2.1),
         moving = r === 5 && b === 1 ? {into: 'billow'} : {}
-      s.add('cloth', sun ? torn(r, b) : sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 8 : 13), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
+      s.add('cloth', sun ? torn(r, b) : sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 6 : 11), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
       // the rolled hem and its seam
       const hem = Array.from({length: n + 1}, (_, i) => cloth(r, b, i / n, 1))
       s.add('cloth', tube(hem, 0.017, {n: 3, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
