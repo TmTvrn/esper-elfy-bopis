@@ -1,20 +1,20 @@
 // The colors and the shared places of the Fossil Dig. Use: s.add('brass', shape, {at: […], ...BRASS}). Only the lead changes this.
-export const BRASS = {a: '#ecbc58', b: '#4a2712', c: '#6a6a48', wear: 0.35} // brass: rims, corners, rivets, buckles
-export const GOLD = {a: '#e6ae50', b: '#3e1e0c', c: '#6a6a48', k: [0, 0.8, 0.7], rough: 0.2, wear: 0.4} // brass: large smooth pieces, polished, with brown clouds between
+export const BRASS = {a: '#d99a3e', b: '#3a1a0a', c: '#6a6a48', wear: 0.35} // brass: rims, corners, rivets, buckles
+export const GOLD = {a: '#dc9a3a', b: '#3e1e0c', c: '#6a6a48', k: [0, 0.8, 0.7], rough: 0.2, wear: 0.4} // brass: large smooth pieces, polished, with brown clouds between
 export const IRON = {a: '#5a5560', b: '#1d1820', c: '#6a3a20', wear: 0.4} // steel: cable clamps, chains, lamp hoods
 export const SLIDE = {a: '#a4a8b8', b: '#34343f', c: '#8a5a3c', rough: 0.12, wear: 0.45} // steel: where children slide
-export const SHEET = {a: '#d4d8e6', b: '#767888', c: '#8a5a3c', rough: 0.2, wear: 0.3, coat: 0.7, scale: 1.3} // steel: the rolled sheets of the slide, waxed
-export const BLUE = {a: '#28548e', b: '#30202a', c: '#1c3868', wear: 0.25, coat: 0.5, rough: 0.34} // enamel: all beams and curbs
+export const SHEET = {a: '#c2c4d2', b: '#4c4a58', c: '#8a5a3c', k: [0, 0.45, 0.8], rough: 0.2, wear: 0.2, coat: 0.5} // brass, the recipe for cast metal: the rolled sheets of the slide, polished by a thousand seats
+export const BLUE = {a: '#28548e', b: '#30202a', c: '#1c3868', wear: 0.09, coat: 0.5, rough: 0.34} // enamel: all beams and curbs
 export const HAZARD = {a: '#f6c200', b: '#2c1c1c', c: '#dca400', wear: 0.4, coat: 0.15, rough: 0.5, gloss: 0.4} // enamel: stripes, helmets
 export const TRUSS = {a: '#1f7f8c', b: '#1c2c38', c: '#125a66', wear: 0.4, coat: 0.4} // enamel: the thin teal truss
 export const BONE = {a: '#d0ac80', b: '#6a3c24', c: '#f0d8ac', rough: 0.55} // stone: every bone of the giant, pale
 export const MARROW_BONE = {a: '#b8703c', b: '#5a2c18', c: '#e0a468', rough: 0.55} // stone: the hanging ribs, red-brown
 // Sculpted bones (recipe 'bone', shapes from style/pbr/sculpt.mjs). k: cracks, veins, long grain, 1 for sculpted shapes
 export const OLD_BONE = {
-  plain: {a: '#e0b882', b: '#432414', c: '#46b8b0', k: [0.7, 0, 0, 1], wear: 0.3},
-  veined: {a: '#e0b882', b: '#432414', c: '#46b8b0', k: [1, 0.5, 0, 1], wear: 0.3}, // neck and skull, where mineral grew in the cracks
+  plain: {a: '#d6a66e', b: '#3a1c0c', c: '#46b8b0', k: [0.7, 0, 0, 1], wear: 0.3},
+  veined: {a: '#d6a66e', b: '#3a1c0c', c: '#46b8b0', k: [1, 0.5, 0, 1], wear: 0.3}, // neck and skull, where mineral grew in the cracks
 }
-export const RIB_BONE = {a: '#cc9860', b: '#4e2410', c: '#e8b478', k: [0.5, 0, 0.8, 1], wear: 0.3} // the forked ribs, red-brown
+export const RIB_BONE = {a: '#aa6c3c', b: '#3c1808', c: '#e0a468', k: [0.5, 0, 0.8, 1], wear: 0.3} // the forked ribs, red-brown
 export const TUSK = {a: '#f8dcac', b: '#5a3018', c: '#58d8cc', k: [0.12, 0, 1, 0], wear: 0, along: 'uv'} // the hanging baskets: long grain
 export const MARROW = {a: '#4fd6cf', b: '#174a72', c: '#b6fff2', k: [0.5, 1]} // crystal: the marrow of the giant, teal
 export const EYE_GEM = {a: '#a8e84a', b: '#2c6a16', c: '#f4ffb0', k: [0.7, 1, 1], wear: 0} // crystal: what still sits in the eye sockets
@@ -24,12 +24,12 @@ export const PINK_GEM = {a: '#f09ad6', b: '#a04ab0', c: '#ffe6fa', k: [1.6, 1, 1
 export const ICE_GEM = {a: '#9ae4ff', b: '#3f84d8', c: '#f0ffff', k: [1.7, 1, 1], wear: 0} // crystal
 // Six bands of rock from the foot up. Shared by both walls and by the Forgotten.
 export const ROCK = {
-  red: {a: '#a03a34', b: '#38121c', c: '#d8765a', k: [1], rough: 0.68, wear: 0.12},
-  teal: {a: '#2c8c88', b: '#0f343e', c: '#84cfc0', k: [1], rough: 0.6, wear: 0.12},
-  pale: {a: '#a08c94', b: '#4a3a48', c: '#d8c8c4', k: [1], rough: 0.7, wear: 0.12},
-  orange: {a: '#d0622a', b: '#5c2016', c: '#f8a850', k: [1], rough: 0.66, wear: 0.12},
-  plum: {a: '#734466', b: '#2a1630', c: '#b88ca8', k: [1], rough: 0.64, wear: 0.12},
-  violet: {a: '#5a448a', b: '#221642', c: '#9c88c4', k: [1], rough: 0.62, wear: 0.12},
+  red: {a: '#7e2a26', b: '#2c0c16', c: '#dc7c58', k: [1], rough: 0.62, wear: 0.16},
+  teal: {a: '#1c6c70', b: '#0a2830', c: '#7cd0c4', k: [1], rough: 0.54, wear: 0.16},
+  pale: {a: '#83717c', b: '#3a2c3a', c: '#d8c8c4', k: [1], rough: 0.64, wear: 0.16},
+  orange: {a: '#a84a1c', b: '#451410', c: '#ffb060', k: [1], rough: 0.6, wear: 0.16},
+  plum: {a: '#55304e', b: '#1e0e24', c: '#bc92b4', k: [1], rough: 0.58, wear: 0.16},
+  violet: {a: '#443274', b: '#180e34', c: '#a08cd0', k: [1], rough: 0.56, wear: 0.16},
 } // stone
 export const STRATA = {a: '#ffffff', b: '#8a6070', c: '#fff0dc', rough: 0.62, wear: 0.6} // stone: the inner beds of the Forgotten, the color comes from tint
 export const CANVAS = {a: '#ac1c30', b: '#4a0a1c', c: '#ff8a48', k: [70, 0, 0.9, 1]} // cloth: the tent. The third number is the sun that comes through

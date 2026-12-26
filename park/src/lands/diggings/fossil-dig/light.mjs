@@ -10,9 +10,9 @@ export const LIGHT = {
     {from: [1.6, 5.3, -8.6], to: [0.4, 0.6, -6.2], wide: [0.2, 0.9], color: '#ffd08a', power: 0.14, near: 6},
   ],
   glint: {color: '#ffe0a8', power: 1.1}, // a window for brass and steel to mirror
-  fill: {above: '#8c86a8', below: '#b88c78', power: 2.5},
+  fill: {above: '#8c86a8', below: '#b88c78', power: 2.1},
   halo: {power: 0.36, size: 3.4},
-  front: {from: [-0.6, 0.7, 0.62], color: '#ffe4c0', power: 5},
+  front: {from: [-0.6, 0.7, 0.62], color: '#ffe4c0', power: 4.8},
   lamps: [
     {at: [-8.95, 3.82, -4.85], color: '#ffb24e', power: 3.2, size: 0.1}, // bell lamps on the west beam, near to far
     {at: [-8.95, 3.82, -6.6], color: '#ffb24e', power: 3.2, size: 0.1},
