@@ -2,7 +2,7 @@
 
 Picture: [target.webp](target.webp). Land: `park/src/lands/pipe-row/falls-room/`. All places are `[x, y, z]` in meters in the room's own frame: x right, y up, −z ahead. The camera stands at (0, 1.6, 0) and is the park's own Sluice view, so an outline that lands on the picture is right in the park too. Pixels are those of the 1672 × 941 picture.
 
-All fourteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
+All fifteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
 
 ## Rules for this room
 
@@ -11,7 +11,7 @@ All fourteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder>
 - **No Earth animal, plant, building, brand or person.** No blood. Red is paint, gum or paper.
 - Not free to move: people, `fig_*`, stands with name plates, products, shelves, the crossing plates, doors. Nothing new on the grating between x −3.3 and 0.4, nor on the shop floor right of x 2.25.
 - Colors come from `looks.mjs`, lamps from `light.mjs`. A lamp mesh stands exactly at its place in `LIGHT.lamps`.
-- Two materials are new: `goo` (needs `smooth: 60`, lights from within, bubbles) and `silk` (black with an oil film, needs `smooth: 60`). Both live from round shapes: many rings, soft swells, thick drops at the ends. A flat face of `silk` looks like painted board.
+- Five materials were made for this room: `hide` and `nugget` (the monster), `crag` (the cave), `ooze` (needs `smooth: 60`, lights from within, bubbles) and `silk` (black with an oil film, needs `smooth: 60`). Both live from round shapes: many rings, soft swells, thick drops at the ends. A flat face of `silk` looks like painted board.
 
 ## What changes from the picture
 
@@ -21,7 +21,7 @@ All fourteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder>
 | Bear faces on the cabinet hatches | six different faces of the goo explorers that live in the bays above | same reason |
 | Skull-like mark on the bucket | splat mark | one mark, no skull |
 | Man with cap on the cups | **Geyser**, the figure the park has: stacked striped cups, blue curled crest, grey face, blue eyes. No cap, no human hand | named character |
-| Hooded statues | **Wrack** and **Plasmo** as they are | named characters, they stay |
+| Hooded statues | **Wrack** and **Plasmo** plane for plane as the park has them, in finished materials ([friends.mjs](../../../park/src/lands/pipe-row/falls-room/friends.mjs)) | named characters, they stay |
 | Boots at the lower left, on a crate | the same row on a low bench between Big Gloop's stand and Geyser's | Big Gloop stands in the picture's corner and stays |
 | Mop and bucket on the shop floor | on a small steel tray bolted across the trough | the floor there belongs to guests |
 | Snout with nostrils on the monster | a short ridge with two slits, no snout | reads as an ape otherwise |
@@ -33,11 +33,11 @@ The monster is **Gloxnor** and stays the park's character: violet planes, pointe
 
 Dark, wet and warm. Three light colors tell the places apart: acid green left, amber above and on the floor, violet with orange right. The rock stays nearly black so that the violet of the monster stands out. Highlights come from wet edges, not from bright paint. Sixteen lamps are in use, none is free. A small bulb that is not in the list only shines by itself (`lamp`), it lights nothing.
 
-The recipes `goo` and `silk` belong to this room alone. `goo` keeps a dark heart and gathers its light at the lower far side and in the ends of drops, so give it round bodies. `silk` is blue on the back of the wave, violet on its side and orange in the hollow. Lamp 12 stands inside the cabinet, lamp 13 under the claws. The hall leans toward gray as soon as `front` is pink or `fill` weak.
+The recipes `ooze` and `silk` belong to this room alone (`goo` is used by other rooms). `ooze` keeps a dark heart and gathers its light at the lower far side and in the ends of drops, so give it round bodies. `silk` is blue on the back of the wave, violet on its side and orange in the hollow. Lamp 12 stands inside the cabinet, lamp 13 under the claws. The hall leans toward gray as soon as `front` is pink or `fill` weak.
 
 ## Pieces
 
-Plan for the room: 260,000 triangles, 170 meshes. It has 369,000 and 196 meshes on the workbench, a little fewer in the park, where equal materials of all pieces become one mesh (`joined.mjs`). Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
+Plan for the room: 260,000 triangles, 170 meshes. It is still over: about 351,000 triangles after [unseen.mjs](../../../park/src/style/pbr/unseen.mjs) drops faces no guest can see and equal materials are joined. Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
 
 **Shapes that flow or are cut:** [sculpt.mjs](../../../park/src/lands/pipe-row/falls-room/sculpt.mjs) has `board` (spots read off an enlarged cut of the picture become places on a slanted plane), `gem` (a body cut from corners, all edges planed off) and `melt` (strands of goo that flow into one skin with webs). Use `melt` for any goo larger than a hand.
 
@@ -143,7 +143,15 @@ Plan for the room: 260,000 triangles, 170 meshes. It has 369,000 and 196 meshes 
 
 - Iron panels, pipes and a claret post on the east wall, z −6…−13, and a frame with dark violet boards round the shelf run at x 3.24…4.16, z −6.9…−9.9. Boards keep their height and depth: the skins are 2 mm.
 
-## For the move into the park
+### friends · done, 5,000 triangles, 13 meshes
+
+- Wrack (z −7.6) and Plasmo (z −11.8), read from `figures.bin.mjs`, sorted by color into tin, cloth, beads, hide and eyes. Feet at y 0.53, x −3.15, turned to the east. Goo and a puddle on each. Moves: they breathe and turn a little.
+
+## In the park
+
+The room is in `ROOMS` of `assembly/finished-rooms.mjs`. `CLEAR` in `index.mjs` hides the old pictures. A figure that a cart knocks over may show its old picture while it falls. The hourly act does not move the jaw: the monster bites by himself every 40 seconds.
+
+## Notes from before the move
 
 - Hide the picture of `fig_big_gloop_pipe`, `podium_pipe` and of the plinths at z −7.6 and −11.8 up to x −2.66, but keep name plates, touch areas and falls.
 - The park's ribbons for the smell of wet stone (`moves0`, `smell`) are hidden on the workbench. One soft ribbon beside the monster's ear (`wisp`) takes their place in the picture.
