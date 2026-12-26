@@ -56,6 +56,7 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 - **Windows** as in BAYS: dark GREEN frames 7 cm, three lights across, a bar at y 2.9, upper corners rounded with radius 0.35, top y 3.94. Behind them the **night**: one plane with its own shader. Sky from orange-rose at y 1.6 through violet to deep blue at y 4, long clouds, two moons, hills, bell roofs, lantern pods on stalks with warm dots, soft leaves in front. Depth in two or three layers that shift with the camera a little. Back face: dark violet glass with a lattice of gold stars. Lamps outside at (.985,.40) and (.93,.45).
 - Over the doors (x 10.36 to 14.29, y 2.72 to 4.6) a PLUM field with a brass sunburst, 1.6 wide, nothing below y 2.75.
 - Beam under the ceiling at z 9.72, y 4.5, TIMBER, with a brass line and small brackets over each pier.
+- The evening is `night.mjs`. **All lanterns** of the hall come from `lanterns.mjs`: `lantern(s, [x, y, z of the light], height)`. Brass near a flame shines white, so its brass is darker there and lamps have `size` 0.3 or more.
 - **Wall lanterns** on all piers, middle y 3.45, y 3.05 to 4.0, z 9.42: brass arm, hood, six panes, bulb (`BULB`). The one on pier 1.1 stands at (.756,.33) in the picture. Bulb at y 3.1 to 3.5, light.mjs has its lamp there.
 
 ## ceiling (18,000 triangles, 11 meshes)
