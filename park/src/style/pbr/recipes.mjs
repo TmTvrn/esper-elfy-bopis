@@ -299,12 +299,12 @@ export const RECIPES = {
       float thin=pow(max(0.,1.-abs(dot(normalize(cameraPosition-vP),n))),3.);col+=uA*thin*.35;rough=uRough+.34*(g-.4)+.2*(g2-.5);coat*=.55+.6*g;`,
   },
   // Old gold in big nuggets: hammered, pitted, with cracks, glittering grain and bright worn ridges. Flat faces only (no `smooth`).
-  // uA the gold, uB the brown in pits and cracks, uC the pale gold of ridges and of planes that look up at the light.
+  // uA the gold, uB the brown in pits and cracks, uC the pale gold of ridges and of planes that look up at the light. uK.x how pitted, 1 as found.
   nugget: {
     a: '#e8982c', b: '#3a1a06', c: '#ffe6a0', k: [1, 0, 0, 0], rough: 0.3, wear: 0.6, coat: 0, metal: 0.75,
     head: 'float pits(vec3 q){return max(smoothstep(.85,.90,n3(q*30.+7.)),.6*smoothstep(.87,.92,n3(q*64.+2.)));}float crk(vec3 q){return smoothstep(.93,.985,1.-abs(2.*fbm(q*4.2+3.)-1.))*smoothstep(.46,.6,n3(q*4.+1.));}',
     high: 'return (fbm(q*9.)-.5)*.012+(n3(q*46.)-.5)*.0032+(n3(q*120.)-.5)*.0012-.0055*pits(q)-.005*crk(q);',
-    paint: `vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));f*=sign(dot(f,n));float tone=h31(floor(f*2.6+5.)),g=fbm(q*6.),h=fbm(q*21.),pit=pits(q),cr=crk(q),line=smoothstep(.009+pixel*1.1,.001,e1+(n3(p*26.)-.5)*.006);
+    paint: `vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));f*=sign(dot(f,n));float tone=h31(floor(f*2.6+5.)),g=fbm(q*6.),h=fbm(q*21.),pit=pits(q)*uK.x,cr=crk(q)*uK.x,line=smoothstep(.009+pixel*1.1,.001,e1+(n3(p*26.)-.5)*.006);
       float lit=clamp(.55+.30*f.y+.40*dot(f,normalize(vec3(-.5,.25,.8)))+.9*(tone-.5)+.6*(g-.5)+.4*(h-.5),0.,1.);
       col=mix(mix(uB,uA,.22),uA,smoothstep(.05,.6,lit));col=mix(col,uC,smoothstep(.55,1.,lit)*.8);col=mix(col,uB*.6,max(pit*.8,cr*.55));col=mix(col,uC*1.25,line*.85);
       float spark=smoothstep(.80,.9,n3(p*150.))*uNear*smoothstep(.35,.7,lit);col+=uC*spark*.9;col*=mix(.45,1.,open);

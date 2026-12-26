@@ -38,7 +38,7 @@ function stores(s) {
 
 /** Skins for a shelf run of the park that stands on its own: claret end walls with a plate and the mark of the house, dark tin on the boards, a rail with price holders, a tin roof and a line of light.
  * The run looks at the walkway. z0 is its near end, z1 the far one, `back` the front face of its back wall, `boards` and `perches` the tops of what goods stand on: [y] and [y, z0, z1]. */
-function dressRun(s, d, {z0, z1, top, back, boards, perches, ends}) {
+function dressRun(s, d, {z0, z1, top, back, boards, perches, ends, bar = [3.44, top - 0.05]}) {
   const claret = (g, o) => s.add('enamel', g, {...CLARET, a: '#7c1c30', smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), tin = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), mid = (z0 + z1) / 2, L = z0 - z1
   for (const [z, out] of ends) {
     claret(block(0.64, top - 0.03, 0.078, 0.014), {at: [3.698, top / 2 + 0.015, z]})
@@ -51,7 +51,7 @@ function dressRun(s, d, {z0, z1, top, back, boards, perches, ends}) {
   }
   tin(block(0.66, 0.024, L + 0.1, 0.006), {at: [3.698, top + 0.014, mid]})
   claret(block(0.05, 0.06, L, 0.012), {at: [3.39, top - 0.012, mid]})
-  s.add('lamp', block(0.03, 0.014, L - 0.24, 0.004), {at: [3.44, top - 0.05, mid], ...SLOT, k: [1.7, 0, 0, 1], smooth: 40})
+  s.add('lamp', block(0.034, 0.03, L - 0.02, 0.006), {at: [...bar, mid], ...SLOT, k: [1.7, 0, 0, 1], smooth: 40})
   s.add('enamel', new T.PlaneGeometry(L, top - 0.15).rotateY(-PI / 2), {at: [back - 0.003, top / 2 + 0.07, mid], ...PLUM, a: '#24163a', smooth: 40})
   tin(block(0.03, 0.14, L, 0.006), {at: [3.44, 0.075, mid]})
   for (const y of boards) {
@@ -118,7 +118,7 @@ export function build() {
     }
     for (const y of [1.835]) s.add('lamp', block(0.03, 0.014, 2.7, 0.004), {at: [3.7 + e * 0.38, y, -8.4], ...SLOT, k: [1.7, 0, 0, 1], smooth: 40})
   }
-  dressRun(s, d, {z0: -0.968, z1: -2.63, top: 2.2, back: 3.922, boards: [0.18, 0.63, 1.08], perches: [[1.68, -0.968, -1.68]], ends: [[-0.93, 1]]}) // between the case of tins and the cabinet
+  dressRun(s, d, {z0: -0.968, z1: -2.63, top: 2.2, back: 3.922, boards: [0.18, 0.63, 1.08], perches: [[1.68, -0.968, -1.68]], ends: [[-0.93, 1]], bar: [3.408, 2.04]}) // between the case of tins and the cabinet
   dressRun(s, d, {z0: -10.955, z1: -12.845, top: 1.89, back: 3.958, boards: [0.18, 0.58, 0.98], perches: [[1.38, -11.46, -12.72], [1.08, -10.955, -11.46]], ends: [[-10.918, 1], [-12.886, -1]]})
   stores(s)
   return {group: s.finish()}
