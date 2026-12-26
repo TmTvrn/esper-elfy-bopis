@@ -82,7 +82,7 @@ function rug(w, l, roll) {
 }
 /** One tassel, growing along +z from the rug: a knot, a waist and a flat brush. */
 function tassel(long, lean, fat) {
-  const cut = [[0, 0.011, 0.016], [0.14, 0.019, 0.019], [0.3, 0.013, 0.014], [0.62, 0.021, 0.0165], [1, 0.017, 0.004]],
+  const cut = [[0, 0.011, 0.016], [0.13, 0.019, 0.019], [0.3, 0.013, 0.014], [0.65, 0.021, 0.0165], [1, 0.017, 0.004]],
     P = cut.map(([t, w, h]) => {
       const x = lean * t * t,
         z = long * t
@@ -175,8 +175,8 @@ export function build() {
     s.add('brass', folded([0.425, 0.32, 0.425, 0.32], 0.134, 0.0215, 0.0035, 0.12)[1], {matrix: m, ...BRIGHT})
     for (const e of [-1, 1]) s.add('rope', tube(Array.from({length: 9}, (_, k) => [e * 0.648 + 0.004 * Math.sin(k * 2.1 + i), 0.0165, -1.24 + 0.31 * k]), 0.0105, {n: 6, steps: 16}), {matrix: m, ...FRINGE, smooth: 60})
     for (const e of [-1, 1])
-      for (let k = 0; k < 26; k++)
-        s.add('cloth', tassel(0.082 + 0.028 * roll(), 0.05 * (roll() - 0.5), 0.95 + 0.25 * roll()), {at: [-0.628 + k * 0.0502, TOP - 0.001 + 0.0015 * (k % 2), e * 1.246], turn: [0, (e < 0 ? PI : 0) + 0.25 * (roll() - 0.5), 0], matrix: m, ...FRINGE, k: [400, 0.4]})
+      for (let k = 0; k < 22; k++)
+        s.add('cloth', tassel(0.082 + 0.028 * roll(), 0.05 * (roll() - 0.5), 1.12 + 0.28 * roll()), {at: [-0.628 + k * 0.0598, TOP - 0.001 + 0.0015 * (k % 2), e * 1.246], turn: [0, (e < 0 ? PI : 0) + 0.25 * (roll() - 0.5), 0], matrix: m, ...FRINGE, k: [400, 0.4]})
   })
 
   // ---- stars let into the stone

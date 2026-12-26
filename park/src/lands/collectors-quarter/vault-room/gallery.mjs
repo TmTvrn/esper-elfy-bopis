@@ -18,7 +18,7 @@ function pedestal(s, i) {
     r = i === 3 ? 0.8 : 0.52,
     top = stand(i).at[1],
     h = top - LOW,
-    n = i === 3 ? 44 : 34,
+    n = i === 3 ? 34 : 24,
     arc = PI * 1.24,
     half = {arc, start: -arc / 2},
     o = {at: [x, LOW, Z], size: [1, 1, FLAT]},
@@ -31,7 +31,7 @@ function pedestal(s, i) {
   // the cap: rolled, stepped, worn flat where they stand
   const c = h - y[3]
   s.add('brass', turned([[r * 0.88, y[3] - 0.012], [r * 0.93, y[3] - 0.008], [r * 0.95, y[3] + c * 0.12], [r * 0.93, y[3] + c * 0.26], [r * 0.9, y[3] + c * 0.32], [r * 0.905, y[3] + c * 0.4], [r * 0.89, y[3] + c * 0.62], [r * 0.85, y[3] + c * 0.8], [r * 0.82, y[3] + c * 0.84], [r * 0.82, y[3] + c * 0.95], [r * 0.805, h]], n, half), {...o, ...BRASS})
-  s.add('brass', turned([[r * 0.805, h], [r * 0.74, h], [r * 0.735, h - 0.006], [r * 0.7, h - 0.006], [r * 0.695, h], [0, h]], n), {...o, ...OLD_BRASS})
+  s.add('brass', turned([[r * 0.805, h], [r * 0.74, h], [r * 0.735, h - 0.006], [r * 0.7, h - 0.006], [r * 0.695, h], [0, h]], n + 6), {...o, ...OLD_BRASS})
   // beads round the drum, a blank plaque in the middle; one of them has lost a screw and hangs
   const at = (a, k, up) => [x + r * k * Math.sin(a), LOW + up, Z + r * k * FLAT * Math.cos(a)],
     turn = a => [0, Math.atan2(Math.sin(a) * FLAT, Math.cos(a)), 0]
@@ -50,17 +50,17 @@ function hoop(s, i) {
     z = -7.0,
     [rx, ry] = [0.43, 0.62],
     y = 3.06,
-    oval = (k, n = 40) => Array.from({length: n + 1}, (_, j) => [x + rx * k * Math.sin((j / n) * TAU), y + ry * (1 + (k - 1) * 0.7) * Math.cos((j / n) * TAU), z]),
+    oval = (k, n = 32) => Array.from({length: n + 1}, (_, j) => [x + rx * k * Math.sin((j / n) * TAU), y + ry * (1 + (k - 1) * 0.7) * Math.cos((j / n) * TAU), z]),
     P = oval(1)
   s.add('brass', sweep([[-0.026, -0.012], [-0.014, -0.028], [0.014, -0.028], [0.03, -0.01], [0.03, 0.012], [0.016, 0.03], [-0.008, 0.032], [-0.026, 0.016]], P.slice(0, -1).map((p, j) => {
-    const a = (j / 40) * TAU,
+    const a = (j / 32) * TAU,
       u = [Math.sin(a) * ry, Math.cos(a) * rx],
       l = Math.hypot(...u)
     return {at: p, u: [u[0] / l, u[1] / l, 0], v: [0, 0, 1]}
   }), {closed: true}), BRASS)
-  s.add('brass', tube(oval(0.9), 0.008, {n: 5, straight: true}), OLD_BRASS)
+  s.add('brass', tube(oval(0.9), 0.008, {n: 4, straight: true}), OLD_BRASS)
   const pane = new T.Shape(oval(0.96, 28).slice(0, -1).map(([a, b]) => new T.Vector2(a, b)))
-  s.add('glass', new T.ShapeGeometry(pane).translate(0, 0, z), {...CLEAR, k: [0.035]})
+  s.add('glass', new T.ShapeGeometry(pane).translate(0, 0, z), {...CLEAR, k: [0.035], gloss: 0.08}) // little gloss: seven lamps hang right before it
   for (const a of [-1.25, 1.25, -2.2, 2.2]) s.add('brass', turned([[0.034, 0], [0.034, 0.03], [0.024, 0.04], [0, 0.044]], 8), {at: [x + rx * 0.98 * Math.sin(a), y + ry * 0.98 * Math.cos(a), z + 0.01], turn: [PI / 2, 0, 0], ...OLD_BRASS})
   s.add('brass', spark(0.075, 0.03), {at: [x, y + ry + 0.012, z + 0.02], ...BRASS})
   s.add('brass', slab([[-0.12, 0], [0.12, 0], [0.12, 0.05], [0.05, 0.08], [0.04, 0.2], [-0.04, 0.2], [-0.05, 0.08], [-0.12, 0.05]], 0.07, 0.012), {at: [x, DECK, z - 0.035], ...OLD_BRASS})

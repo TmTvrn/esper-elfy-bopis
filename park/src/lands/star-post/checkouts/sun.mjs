@@ -142,8 +142,8 @@ export function build() {
   const away = new T.Vector3(TEAL[0], 0, TEAL[2]).normalize(),
     ringM = new T.Matrix4().makeRotationAxis(away, -0.34).setPosition(...TEAL),
     O = {matrix: ringM, ...SM}
-  for (const [a, b] of [[0.565, 0.605], [0.745, 0.785]]) s.add('brass', turned([[a + 0.008, -0.022], [b - 0.008, -0.022], [b, -0.014], [b, 0.014], [b - 0.008, 0.022], [a + 0.008, 0.022], [a, 0.014], [a, -0.014], [a + 0.008, -0.022]], 56), {...O, ...GOLD})
-  s.add('brass', turned([[0.6, -0.009], [0.75, -0.009], [0.75, 0.009], [0.6, 0.009], [0.6, -0.009]], 56), {...O, ...GOLD, a: '#d8a44e', b: '#40240c', rough: 0.2})
+  for (const [a, b] of [[0.565, 0.605], [0.745, 0.785]]) s.add('brass', turned([[a + 0.008, -0.022], [b - 0.008, -0.022], [b, -0.014], [b, 0.014], [b - 0.008, 0.022], [a + 0.008, 0.022], [a, 0.014], [a, -0.014], [a + 0.008, -0.022]], 44), {...O, ...GOLD})
+  s.add('brass', turned([[0.6, -0.009], [0.75, -0.009], [0.75, 0.009], [0.6, 0.009], [0.6, -0.009]], 44), {...O, ...GOLD, a: '#d8a44e', b: '#40240c', rough: 0.2})
   for (const e of [-1, 1])
     for (let k = 0; k < 40; k++) {
       const M = ringM.clone().multiply(new T.Matrix4().makeRotationY((k / 40) * TAU)).multiply(new T.Matrix4().makeTranslation(0, e * 0.0105, 0.675)).multiply(new T.Matrix4().makeRotationX(e > 0 ? -PI / 2 : PI / 2))
