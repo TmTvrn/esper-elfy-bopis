@@ -98,7 +98,7 @@ export function build() {
       s.add('cloth', sun ? torn(r, b) : sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 8 : 13), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
       // the rolled hem and its seam
       const hem = Array.from({length: n + 1}, (_, i) => cloth(r, b, i / n, 1))
-      s.add('cloth', tube(hem, 0.017, {n: 4, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
+      s.add('cloth', tube(hem, 0.017, {n: 3, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
       if (row.seam) {
         const count = Math.round(wide / 0.15)
         for (let i = 1; i < count - 1; i++) {
@@ -122,7 +122,7 @@ export function build() {
   s.add('cloth', block(15.4, 0.02, 13, 0.004), {at: [-2, 5.545, -3.5], ...CANVAS_DEEP, k: [150, 0, 0.25]})
 
   // the sun window: warm sky behind a lattice of old roof laths
-  const W = {x: -4.1, z: -2.7, w: 3.3, d: 2.1}
+  const W = {x: -4.35, z: -2.7, w: 2.6, d: 1.7}
   // in shallow steps that look down toward the guest, because light seen at a slant looks dull
   const sky = [], S = 15
   for (let i = 0; i < S; i++) {

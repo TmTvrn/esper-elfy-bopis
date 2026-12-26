@@ -1,7 +1,7 @@
 // What lies ready on the dig table: the large magnifier in its clamp, four specimen tubes in a rack, a pot of brushes.
 import {Set3, T, V, block, turned, tube, ring, slab, warp, PI, TAU} from '../../../style/pbr/kit.mjs'
-import {BRASS, GOLD, TIMBER, IRON, BOARD, LACQUER, LEATHER, DARK_WOOD, GOO, CURL} from './looks.mjs'
-import {random} from './rocks.mjs'
+import {BRASS, GOLD, TIMBER, IRON, BOARD, LACQUER, LEATHER, DARK_WOOD, GOO, CURL, SAND, OLD_BONE, MARROW} from './looks.mjs'
+import {random, shard} from './rocks.mjs'
 export const ready = true
 const loop = (a, n) => turned([...a, a[0]], n)
 
@@ -15,9 +15,18 @@ export function build() {
     // the bezel in three steps, with a milled middle
     s.add('brass', loop([[0.196, -0.022], [0.236, -0.026], [0.243, -0.018], [0.243, -0.012], [0.254, -0.008], [0.256, 0], [0.254, 0.008], [0.243, 0.012], [0.243, 0.018], [0.236, 0.028], [0.222, 0.032], [0.214, 0.026], [0.204, 0.024], [0.196, 0.016]], 36).rotateX(PI / 2), put({smooth: 32, ...GOLD}))
     for (let i = 0; i < 28; i++) { const a = (i / 28) * TAU; if (Math.abs(a - 1.5 * PI) < 0.2) continue; brass(block(0.008, 0.012, 0.02, 0.002), put({at: [0.2545 * Math.cos(a), 0.2545 * Math.sin(a), 0], turn: [0, 0, a]})) }
-    s.add('ooze', turned([[0, -0.034], [0.07, -0.031], [0.14, -0.021], [0.2, 0], [0.14, 0.021], [0.07, 0.031], [0, 0.034]], 36).rotateX(PI / 2), put({smooth: 70, a: '#9cc4d4', b: '#1c3240', c: '#fff2d8', k: [0.6, 0, 0, 0.3], rough: 0.06}))
+    // what it enlarges: grains as big as peas, the end of a rib, a splinter of marrow. The same on both sides, so that it is true from behind too
+    for (const e of [1, -1]) {
+      const turn = e > 0 ? [0, 0, 0] : [0, PI, 0], sand = [], N = 22, high = (a, k) => 0.004 + 0.012 * (1 - k * k) + 0.007 * Math.sin(a * 5 + k * 9) * Math.sin(k * 11) * (1 - k), p = (i, j) => { const a = (i / N) * TAU, k = j / 5; return [0.198 * k * Math.cos(a), 0.198 * k * Math.sin(a), high(a, k)] }
+      for (let i = 0; i < N; i++) for (let j = 0; j < 5; j++) { const [A, B, C, D] = [p(i, j), p(i, j + 1), p(i + 1, j + 1), p(i + 1, j)]; sand.push(...A, ...B, ...C); if (j) sand.push(...A, ...C, ...D) }
+      s.add('stone', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(sand, 3)), put({turn, smooth: 60, ...SAND}))
+      for (let i = 0; i < 12; i++) { const a = i * 2.4, k = 0.18 * Math.sqrt((i + 0.5) / 12), q = 0.007 + 0.011 * r(); s.add('stone', block(q * 2, q * 1.7, q * 1.5, q * 0.6), {matrix: m.clone().multiply(new T.Matrix4().makeRotationY(e > 0 ? 0 : PI)), at: [k * Math.cos(a), k * Math.sin(a), 0.013], turn: [r() * 3, r() * 3, r() * 3], ...SAND}) }
+      s.add('bone', tube([[-0.17, -0.06, 0.004], [-0.08, 0.02, 0.014], [0.03, 0.05, 0.016], [0.15, 0.02, 0.004]], h => 0.03 - 0.008 * Math.sin(h * PI) + 0.014 * Math.exp(-(((h - 0.12) / 0.09) ** 2)), {n: 9, steps: 14}), put({turn, smooth: 50, ...OLD_BONE.plain}))
+      s.add('crystal', shard(0.12, 0.022, 4), {matrix: m.clone().multiply(new T.Matrix4().makeRotationY(e > 0 ? 0 : PI)), at: [0.04, -0.12, 0.012], turn: [0.25, 0, -0.7], ...MARROW, wear: 0})
+      s.add('glass', turned([[0.2, 0.004], [0.16, 0.03], [0.1, 0.045], [0.04, 0.052], [0, 0.053]], 32).rotateX(PI / 2), put({turn, smooth: 70, a: '#f0fbff', b: '#90c0d0', k: [0.1, 1], wear: 0.1}))
+    }
     // the window of the hall stands in it twice, and it gathers the sun at its lower rim
-    for (const [R, a, arc, w] of [[0.145, 1.7, 1.25, 0.017], [0.112, 1.9, 0.7, 0.008], [0.162, 4.9, 1.0, 0.01]]) s.add('crystal', tube(Array.from({length: 9}, (_, i) => { const q = a + (arc * i) / 8; return [R * Math.cos(q), R * Math.sin(q), 0.036 - 0.034 * (R / 0.2) ** 2] }), h => 0.001 + w * Math.sin(h * PI), {n: 6, steps: 14}), put({smooth: 60, ...CURL}))
+    for (const [R, a, arc, w] of [[0.158, 1.6, 1.6, 0.0075], [0.166, 4.7, 1.2, 0.005]]) s.add('crystal', tube(Array.from({length: 9}, (_, i) => { const q = a + (arc * i) / 8; return [R * Math.cos(q), R * Math.sin(q), 0.055 - 0.045 * (R / 0.2) ** 2] }), h => 0.001 + w * Math.sin(h * PI), {n: 6, steps: 14}), put({smooth: 60, ...CURL}))
     // neck, collar, fluted wood, end
     brass(block(0.075, 0.05, 0.05, 0.012), put({at: [0, -0.262, 0]}))
     s.add('brass', turned([[0.0, 0], [0.034, 0], [0.036, 0.01], [0.03, 0.018], [0.022, 0.03], [0.022, 0.044], [0.032, 0.052], [0.034, 0.064], [0.026, 0.074], [0.024, 0.09], [0, 0.09]], 16), put({at: [0, -0.365, 0], smooth: 40, ...GOLD}))

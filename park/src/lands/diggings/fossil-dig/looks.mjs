@@ -6,7 +6,7 @@ export const SLIDE = {a: '#a4a8b8', b: '#34343f', c: '#8a5a3c', rough: 0.12, wea
 export const SHEET = {a: '#ccd0e0', b: '#4c4a5c', c: '#8a5a3c', k: [0, 0.2, 0.92], rough: 0.16, wear: 0.2, coat: 0.5} // brass, the recipe for cast metal: the rolled sheets of the slide, polished by a thousand seats
 export const BLUE = {a: '#2c5ea4', b: '#3a2028', c: '#1a3468', wear: 0.15, coat: 0.5, rough: 0.34} // enamel: all beams and curbs
 export const HAZARD = {a: '#e6a400', b: '#2c1c1c', c: '#c07c00', wear: 0.4, coat: 0.15, rough: 0.5, gloss: 0.4} // enamel: stripes, helmets
-export const TRUSS = {a: '#1f7f8c', b: '#1c2c38', c: '#125a66', wear: 0.4, coat: 0.4} // enamel: the thin teal truss
+export const TRUSS = {a: '#1f7f8c', b: '#1c2c38', c: '#125a66', wear: 0, coat: 0.4} // enamel: the thin teal truss
 export const BONE = {a: '#d0ac80', b: '#6a3c24', c: '#f0d8ac', rough: 0.55} // stone: every bone of the giant, pale
 export const MARROW_BONE = {a: '#b8703c', b: '#5a2c18', c: '#e0a468', rough: 0.55} // stone: the hanging ribs, red-brown
 // Sculpted bones (recipe 'bone', shapes from style/pbr/sculpt.mjs). k: cracks, veins, long grain, 1 for sculpted shapes
@@ -53,7 +53,7 @@ export const GOO = [['#ff4f9a', '#d8246c', '#ffd0e4'], ['#20bcec', '#0c78b4', '#
 export const CURL = {a: '#ffffff', b: '#e8d0ff', c: '#ffffff', k: [1.3, 1, 1], wear: 0} // crystal: what floats in them
 export const SNOOZE = {plum: {a: '#8a50c4', b: '#4a2478', c: '#d8b0ff', k: [0.6]}, stripe: {a: '#f0962a', b: '#a04a10', c: '#ffd890', k: [0.6]}} // velvet: the Snoozle
 export const LEATHER = {a: '#2c1f2c', b: '#120a12', c: '#6a4438', wear: 0.4, coat: 0.6, rough: 0.35} // vinyl: belts around the spine
-export const CASE = {a: '#ffffff', b: '#8a8078', c: '#c4c0c8', wear: 0.24, coat: 0.55, rough: 0.34} // enamel: crates and cases, the color comes from tint
+export const CASE = {a: '#ffffff', b: '#8a8078', c: '#c4c0c8', wear: 0.24, coat: 0.4, rough: 0.4, gloss: 0.4} // enamel: crates and cases, the color comes from tint
 export const HIDE = {a: '#7c4022', b: '#35160c', c: '#c07a48', wear: 0.5, coat: 0.4, rough: 0.45} // vinyl: brown leather of pouches and straps
 export const SAND = {a: '#a87c4c', b: '#5c3a20', c: '#c49a64', rough: 0.95, scale: 0.55} // stone
 export const FLOOR = {a: '#804c4c', b: '#381c26', c: '#ac7464', rough: 0.22, coat: 1, veil: 0.3, scale: 1.8, wet: true} // stone: burnished slabs

@@ -99,7 +99,7 @@ export const RECIPES = {
       if(uK.y>0.){vec3 s=chip(q);float grain=fbm(q*vec3(11.,26.,11.)+3.),sand=fbm(q*48.),far=1.-smoothstep(.004,.016,pixel),gap=1.-smoothstep(.0,.035+pixel,s.x),lip=smoothstep(.02,.07,s.x)*(1.-smoothstep(.07,.17,s.x));
         col=mix(uB,uA*1.12,clamp(.30+.55*s.y+.55*(big-.35),0.,1.))*(.60+.70*grain+.36*sand*far);
         float line=fract(q.y*6.+1.7*fbm(q*1.3)+.12*mid);col*=1.-.30*smoothstep(.10,.0,abs(line-.5))*smoothstep(.4,.6,n3(q*2.1+4.));
-        col=mix(col,uC,.24*lip*smoothstep(.38,.62,n3(q*9.+2.))*smoothstep(.25,.8,s.y));col=mix(col,uB*.5,gap*.7*smoothstep(.40,.62,n3(q*2.6+8.)));
+        col=mix(col,uC,.24*lip*smoothstep(.38,.62,n3(q*9.+2.))*smoothstep(.25,.8,s.y));col=mix(col,uB*.5,gap*.55*smoothstep(.40,.62,n3(q*2.6+8.)));
         col=mix(col,uC,rim*(.18+.4*smoothstep(.4,.7,n3(q*7.))));col=mix(col,uB*.8,smoothstep(.45,1.,nook*.6+(1.-open)*.7+.25*mid)*.7);
         float fleck=smoothstep(.76,.86,n3(q*62.))*far;col=mix(col,uC,fleck*.13);rough=uRough+.25*(sand-.5)-.2*fleck;}`,
   },
@@ -253,13 +253,13 @@ export const RECIPES = {
       col=uA*(.9+.2*mid)*mix(1.,.72,smoothstep(.17,.18,edge));col=mix(col,ink*(.8+.3*mid),max(star,max(dot_,line*.8))*mix(.25,1.,near));tip=uA*1.3;}
       else col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,tip,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);`,
   },
-  // Clear glass: portholes, bulbs, floats, bubbles. uA the tint, uK.x how much of it you see. Needs {transparent: true}, which mat() sets.
+  // Clear glass: portholes, bulbs, floats, bubbles. uA the tint, uK.x how much of it you see, uK.y at 1: no window and no bubbles stand in it. Needs {transparent: true}, which mat() sets.
   glass: {
     a: '#bfeef2', b: '#4f9fb0', c: '#ffffff', k: [0.08, 0, 0, 0], rough: 0.05, wear: 0.2, coat: 1, clear: true,
     high: 'return (n3(q*9.)-.5)*.0010;',
     paint: `float face=pow(max(0.,1.-abs(dot(normalize(cameraPosition-vP),n))),3.);col=mix(uA,uC,face*.5);float seeds=smoothstep(.78,.84,n3(q*60.))*uNear;
-      vec3 back=reflect(normalize(vP-cameraPosition),n);float pane=smoothstep(.55,.62,back.y)*smoothstep(-.35,-.28,back.x)*(1.-smoothstep(.1,.17,back.x));
-      glow=uC*pane*.55*open;diffuseColor.a=clamp(uK.x+face*.7+pane*.5+seeds*.2+.08*smoothstep(.55,.8,fbm(q*8.))*wear,0.,1.);rough=uRough+.25*smoothstep(.6,.85,fbm(q*8.))*wear;`,
+      vec3 back=reflect(normalize(vP-cameraPosition),n);float pane=smoothstep(.55,.62,back.y)*smoothstep(-.35,-.28,back.x)*(1.-smoothstep(.1,.17,back.x))*(1.-uK.y);
+      glow=uC*pane*.55*open;diffuseColor.a=clamp(uK.x+face*.7+pane*.5+seeds*.2*(1.-uK.y)+.08*smoothstep(.55,.8,fbm(q*8.))*wear,0.,1.);rough=uRough+.25*smoothstep(.6,.85,fbm(q*8.))*wear;`,
   },
   // Shallow water that moves. uA shallow, uB deep, uC foam. uK.x how clear it is.
   water: {
