@@ -2,6 +2,7 @@
 // Each pose is one model in the prop kit, called guest_<species>_<age>_<pose> or crew_<role>_<pose>.
 import * as T from 'three'
 import {builder, define, geometry} from '../core/prop-kit.mjs'
+import {seams} from './dress.mjs'
 import './person-shaders.mjs' // every person needs the shaders that read its flags
 import {V3, PAL, sculptor, shoe, mitten} from './traveller-sculpt.mjs'
 import {HEADS} from './traveller-heads.mjs'
@@ -34,6 +35,7 @@ function person(name, fn) {
     }
   g.setAttribute('aPerson', new T.BufferAttribute(k, 3))
   g.setAttribute('aLimb', new T.BufferAttribute(limb, 2))
+  seams(g)
   STRIDE[name] = tags.stride
 }
 

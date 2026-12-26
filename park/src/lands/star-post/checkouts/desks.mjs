@@ -42,8 +42,8 @@ const envelope = (() => {
 
 export function build() {
   const s = new Set3('desks'),
-    LACQUER = {...BLUE, a: '#2b2b40', b: '#101018', c: '#20222e', rough: 0.3, wear: 0.38}, // a tone deeper than the signs, or it would shine like toy blue
-    BRASS = {...GOLD, a: '#c08a3a', b: '#341a0a', rough: 0.32, wear: 0.5, k: [0, 0.22, 0.7], ...SM},
+    LACQUER = {...BLUE, a: '#2c3450', b: '#0c0e18', c: '#1e2438', rough: 0.3, wear: 0.4, k: [1]}, // a tone deeper than the signs, or it would shine like toy blue
+    BRASS = {...GOLD, a: '#d29a44', b: '#221006', rough: 0.22, wear: 0.55, k: [0, 0.55, 0.4], ...SM},
     DIM = {...DARK_GOLD, rough: 0.28, ...SM},
     LINE = {...GILT, ...SM},
     ROLL = turned([[0.082, -0.245], [0.082, 0.245]], 10).rotateX(PI / 2),
@@ -53,7 +53,7 @@ export function build() {
     ORNAMENT = drawing(),
     SCREW = stud(0.016, 6).rotateX(PI / 2),
     // shoes: a chunky cap that wraps a corner. Its outer corner is cut off broadly
-    shoe = (a, h, cut) => hull([[-a, a - cut], [-a, -a], [a, -a], [a, a - cut], [a - cut, a]].flatMap(([x, z]) => [-1, 1].flatMap(y => [[x, y * (h / 2 - 0.012), z], [x * 0.88, (y * h) / 2, z * 0.88]]))),
+    shoe = (a, h, cut) => hull([[-a, -a], [-a, a], [a, -a], ...[0, 0.25, 0.5, 0.75, 1].map(t => [a - cut + cut * Math.sin((t * PI) / 2), a - cut + cut * Math.cos((t * PI) / 2)])].flatMap(([x, z]) => [-1, 1].flatMap(y => [[x, y * (h / 2 - 0.012), z], [x * 0.88, (y * h) / 2, z * 0.88]]))),
     [TOP, TOP2, LOW, LOW2] = [shoe(0.084, 0.104, 0.05), shoe(0.066, 0.13, 0.04), shoe(0.086, 0.13, 0.052), shoe(0.07, 0.12, 0.04)]
   DESKS.forEach((x, i) => {
     const put = (mat, g, look, [a, b, c] = [0, 0, 0], turn) => s.add(mat, g, {at: [x + a, b, MID + c], turn, ...look})

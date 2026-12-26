@@ -1,21 +1,21 @@
 // The colors every piece of the Star Post shares, so that all brass is one brass. Use: s.add('brass', shape, {at: […], ...GOLD}). Only the lead changes this.
-export const GOLD = {a: '#dea04a', b: '#34190a', c: '#5e3e16', rough: 0.16, wear: 0.3} // brass, everything a guest sees first
-export const DARK_GOLD = {a: '#a07232', b: '#241408', c: '#46301a', rough: 0.19, wear: 0.4} // brass, backs, brackets, pipes and gears
+export const GOLD = {a: '#e6b25a', b: '#2a1408', c: '#5e3e16', rough: 0.16, wear: 0.3} // brass, everything a guest sees first
+export const DARK_GOLD = {a: '#a87c3a', b: '#1e1006', c: '#46301a', rough: 0.19, wear: 0.4} // brass, backs, brackets, pipes and gears
 export const GILT = {a: '#e2ae1c', b: '#80480c', c: '#f8d050', rough: 0.22, wear: 0.12} // enamel, gold leaf under lacquer: stars and letters that must shine in any light
 export const LACQUER = {a: '#2a3258', b: '#12142a', c: '#1c2244', wear: 0.35} // enamel, midnight blue: desks, uniforms' buttons, sign plates
 export const GREEN = {a: '#12564c', b: '#0a2420', c: '#0c3c3a', wear: 0.3} // enamel, post office green: drum, kiosk, exit
 export const INK = {a: '#171430', b: '#0a0816', c: '#100e24', wear: 0.25} // enamel, darkest: the plates behind letters
-export const PLUM = {a: '#6c5258', b: '#32262c', c: '#826870', rough: 0.62, wear: 0.3} // stone, plaster of the walls
-export const TIMBER = {a: '#74503c', b: '#34201c', c: '#84645a', wear: 0.3} // wood, red beams
+export const PLUM = {a: '#584a58', b: '#241e2a', c: '#6e5e6c', rough: 0.62, wear: 0.3} // stone, plaster of the walls
+export const TIMBER = {a: '#6e4236', b: '#2c1614', c: '#7c5850', wear: 0.3} // wood, red beams
 export const TOPWOOD = {a: '#9a6a46', b: '#4c2e20', c: '#b89674', wear: 0.45, along: 'z', k: [0.12]} // wood, counter tops
-export const SLAB = {a: '#f6a8cc', b: '#8c5684', c: '#ffdcee', rough: 0.24, coat: 0.7, wear: 0.5, k: [1, 1], calm: true} // resin, the violet floor
+export const SLAB = {a: '#dcb2c6', b: '#6a4a6c', c: '#ffe8e4', rough: 0.24, coat: 0.7, wear: 0.5, k: [1, 1], calm: true} // resin, the violet floor
 export const NIGHT = {a: '#3c3078', b: '#181234', c: '#544494', rough: 0.5, coat: 0.3} // enamel, sky of the ceiling
 export const MUSTARD = {a: '#c08a34', b: '#6a4418', c: '#e0b460', k: [150, 0.5]} // cloth, rugs
 export const FRINGE = {a: '#e8d2a4', b: '#9a7848', c: '#fff0d0'} // rope, cloth: fringe, twine, cords
 export const NAVY = {a: '#20244a', b: '#0c0e22', c: '#3c4478', k: [320, 0.2]} // cloth, uniforms
 export const CARTON = {a: '#b98350', b: '#6a4528', c: '#dcb084'} // paper, parcels
 export const GIFTS = [{a: '#7a4cc0', b: '#3a1f6a', c: '#b48cf0'}, {a: '#c83c50', b: '#6a1626', c: '#f08890'}, {a: '#2e7f96', b: '#143c50', c: '#7cc4d0'}, {a: '#e08aa0', b: '#8a4060', c: '#ffc8d4'}] // paper, wrapped gifts and rolls
-export const LEAVES = [{a: '#2f6a4a', b: '#12382c', c: '#6c9a68'}, {a: '#c0622c', b: '#7c3214', c: '#e89a60'}, {a: '#7a50b0', b: '#3c2468', c: '#a486cc'}] // leaf: green, orange, violet
+export const LEAVES = [{a: '#2f6a4a', b: '#12382c', c: '#6c9a68'}, {a: '#b8521c', b: '#6a240c', c: '#e08c48'}, {a: '#744aa8', b: '#341c5c', c: '#a486cc'}] // leaf: green, orange, violet
 export const EMERALD = {a: '#22c46a', b: '#0a5a34', c: '#b8ffd0', k: [0.8, 1, 1], smooth: 0, wear: 0} // crystal, the gem on every sign
 export const BULB = {a: '#ffb44a', c: '#fff0c0', k: [1.4]} // lamp
 export const SCREEN = {a: '#35d0c0', c: '#c8fff4', k: [1.2]} // lamp, screens

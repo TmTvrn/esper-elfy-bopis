@@ -23,9 +23,9 @@ export function night(panes) {
       float bell(float s){return .5*sqrt(max(0.,1.-s))+.5*pow(max(0.,1.-s),5.);} // half width of a bell roof, from its rim (0) to its tip (1)
       vec3 sky(float a,float e){
         vec3 c=mix(${rgb('#ff9a62')},${rgb('#e0609c')},smoothstep(-.03,.075,e));
-        c=mix(c,${rgb('#8a50cc')},smoothstep(.05,.135,e));c=mix(c,${rgb('#3a48b4')},smoothstep(.12,.23,e));c=mix(c,${rgb('#1a2068')},smoothstep(.22,.6,e));
+        c=mix(c,${rgb('#8a50cc')},smoothstep(.05,.135,e));c=mix(c,${rgb('#3a48b4')},smoothstep(.15,.28,e));c=mix(c,${rgb('#1a2068')},smoothstep(.22,.6,e));
         vec2 u=vec2(a*3.4+uTime*.003,e*15.);
-        float q=fbm(vec3(u,1.)),low=fbm(vec3(u-vec2(.06,.34),1.)),m=smoothstep(.46,.6,q)*smoothstep(-.02,.04,e)*(1.-smoothstep(.22,.42,e));
+        float q=fbm(vec3(u,1.)),low=fbm(vec3(u-vec2(.06,.34),1.)),m=smoothstep(.43,.57,q)*smoothstep(-.02,.04,e)*(1.-smoothstep(.26,.46,e));
         c=mix(c,mix(${rgb('#5a40a4')},mix(${rgb('#ff8c86')},${rgb('#ffb47c')},smoothstep(.12,.02,e)),smoothstep(-.03,.11,q-low)),m*.86); // clouds, lit from below
         vec2 g=vec2(a,e)*90.,i=floor(g);float star=step(.965,h31(vec3(i,3.)))*smoothstep(.22,.04,length(fract(g)-.5))*smoothstep(.12,.3,e)*(1.-m);
         c+=star*(.5+.5*sin(uTime*1.3+h31(vec3(i,8.))*40.))*${rgb('#ffe8c8')};
@@ -58,7 +58,7 @@ export function night(panes) {
           c=mix(c,mix(dark,rose,clamp(.55*smoothstep(.2,1.,q.x/wide*-1.)+.3*s+.12*rib,0.,1.)),max(in_,skirt));
           // under it a room of paper, lit from inside, between dark ribs
           float deep=(rim-q.y)/1.15,belly=sqrt(max(.02,1.-pow(abs(min(deep,.45)*2.-.9),2.4)*.75))*wide*.5;room_=smoothstep(aa,-aa,abs(q.x)-belly)*step(q.y,rim)*step(deep,3.);
-          vec2 w=vec2(q.x/belly*2.6,deep*3.4-.35),wi=floor(w);w=(fract(w)-.5)*vec2(1.1,1.);float eye=smoothstep(.26,.17,length(w)),ring_=smoothstep(.34,.29,length(w)),on=step(.4,h31(vec3(wi,id+3.)));
+          vec2 w=vec2(q.x/belly*2.1,deep*1.55-.2);w.x+=.5*mod(floor(w.y),2.);vec2 wi=floor(w);w=(fract(w)-.5)*vec2(1.25,.62-.2*h31(vec3(wi,id+8.)));w.y-=.05;float eye=smoothstep(.23,.17,length(w)),ring_=smoothstep(.3,.26,length(w)),on=step(.46,h31(vec3(wi,id+3.)));
           vec3 hull=mix(dark*.75,rose*.8,.5-.5*q.x/belly);hull=mix(hull,dark*.4,ring_);
           c=mix(c,mix(hull,mix(${rgb('#e8682c')},${rgb('#ffcc80')},smoothstep(.22,0.,length(w)))*.85,eye*on),room_);
           vec2 b=vec2(fract(q.x*2.6)-.5,(q.y-rim-.03)*2.6);float bulb=exp(-dot(b,b)*26.)*step(abs(q.x),wide);c+=${rgb('#ffb060')}*bulb*1.1;
@@ -84,7 +84,7 @@ export function night(panes) {
         }
         p=AT(1.6);h=1.02+.55*fbm(vec3(p.x*.8,7.,0.))+.09*abs(sin(p.x*6.5+4.*n3(vec3(p.x*2.,3.,1.))));leafy=n3(vec3(p*11.,3.))*.6+n3(vec3(p*27.,8.))*.4;
         c=mix(c,mix(${rgb('#161a3c')},${rgb('#31506a')},smoothstep(.45,.8,leafy)*smoothstep(h-.7,h,p.y)),smoothstep(px*1.4,-px*1.4,p.y-h+.1*(leafy-.5)));
-        c=mix(c,${rgb('#5c5890')},.5*smoothstep(2.1,.9,L.y));c=mix(c,vec3(dot(c,vec3(.3,.5,.2))),.16); // blue mist over the lawns
+        c=mix(c,${rgb('#5c5890')},.5*smoothstep(2.1,.9,L.y));c=mix(c,vec3(dot(c,vec3(.3,.5,.2))),.08); // blue mist over the lawns
         // the glass: a breath of the lit hall in it, and wiped streaks
         float sheen=smoothstep(.55,.8,n3(vec3(L.x*.9-L.y*.8,L.x*.2+L.y*.3,2.)));c=mix(c,c*1.12+vec3(.035,.026,.05),.35+.65*sheen);
         c+=vec3(.05,.045,.07)*smoothstep(.62,.85,n3(vec3(L.x*9.+L.y*6.,L.y*1.1-L.x,5.)))*smoothstep(.5,.75,n3(vec3(L.xy*1.4,7.)));
@@ -96,7 +96,7 @@ export function night(panes) {
         vec2 k=(fract(p*1.15*mat2(1.,1.,1.,-1.)+.5)-.5);k*=mat2(.7071,.7071,-.7071,.7071);k=abs(k);float s=min(k.x+3.4*k.y,k.y+3.4*k.x);
         return mix(c,${rgb('#ffcf78')},smoothstep(.15+aa,.15,s));
       }
-      void main(){vec3 c=gl_FrontFacing?park(vL,vEye):outside(vL.xy);gl_FragColor=vec4(c*.62,1.);}`,
+      void main(){vec3 c=gl_FrontFacing?park(vL,vEye):outside(vL.xy);gl_FragColor=vec4(c*.78,1.);}`,
   })
   const mesh = new T.Mesh(panes, m)
   mesh.name = 'night'

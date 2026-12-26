@@ -4,11 +4,13 @@ export const LIGHT = {
   dome: {at: [2.95, 3.5, 2.97], radius: 0.95, color: '#ffc47c', power: 21},
   fill: {above: '#8f86b4', below: '#b08a86', power: 4.6},
   // the room behind the guest: warm, so that whatever faces the camera is not black
-  front: {from: [-0.45, 0.35, -1], color: '#ffd0a4', power: 3.9},
+  front: {from: [-0.45, 0.35, -1], color: '#ffd0a4', power: 3.2},
   // what the hall mirrors where it is open: dusk, not a day sky
   behind: '#2a1f44',
   // long bright windows that only polished metal sees
-  glint: {color: '#ffd9a0', power: 2},
+  glint: {color: '#ffdca8', power: 2.7},
+  // the park's own soft light, a little less of it: the room is darker between its lamps
+  park: 0.75,
   lamps: [
     {at: [2.95, 3.6, 2.97], color: '#ffb858', power: 4.05, size: 0.85}, // the sun itself
     {at: [1.3, 3.55, 4.2], color: '#58e0d8', power: 0.47, size: 0.4}, // the teal planet, lit from inside
@@ -28,7 +30,7 @@ export const LIGHT = {
     {at: [3.4, 2.2, 8.4], color: '#8c7cff', power: 1.76, size: 0.8}, // evening through the windows, middle
   ],
 }
-/** How the lens looks at this room: no drawn edges, because the materials wear by themselves, warm air, shade that stays violet. */
-export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.04, 0.001], sat: 1.06, expose: 1.18}
+/** How the lens looks at this room: no drawn edges, because the materials wear by themselves, warm air, shade that keeps its reds. dress: guests in finer cloth, lit by the sun of the planet machine (its place in the world, how much). */
+export const LENS = {wear: [0, 0], air: [0.002, 0.0008, 0.04, 0.001], sat: 1, expose: 1.22, dusk: 0.25, shade: [0.98, 0.97, 1.02], dress: [-26.65, 3.6, -7.21, 1]}
 /** How light the park keeps this land (render/light.mjs, 80 is as painted). The workbench picture was tuned at this one. */
 export const KEY = {storeys: [1], key: 36}
