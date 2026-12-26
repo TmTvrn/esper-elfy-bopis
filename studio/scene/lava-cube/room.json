@@ -1,0 +1,9 @@
+{
+  "title": "Attic Plaza · Sector 13 Lava Cube",
+  "view": "artLavaCube",
+  "module": "/src/lands/orchard-trail/lavacube-room/index.mjs",
+  "origin": [18.6, 12.08, 34.2],
+  "box": [-6.0, -0.4, -6.8, 7.0, 5.5, 5.8],
+  "packs": false,
+  "camera": {"at": [4.4, 1.62, 0.8], "look": [0.0, 1.32, 0.0], "fov": 66}
+}

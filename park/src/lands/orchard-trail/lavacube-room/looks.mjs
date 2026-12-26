@@ -1,0 +1,24 @@
+// Shared procedural PBR material recipes for Attic Plaza · Sector 13 Lava Cube.
+export const BASALT_DARK = {a: '#262230', b: '#100d18', c: '#4c465e', rough: 0.66}
+export const BASALT_MID = {a: '#383244', b: '#1c1826', c: '#665e78', rough: 0.62}
+export const BASALT_ASH = {a: '#50485e', b: '#2a2434', c: '#847a96', rough: 0.68}
+export const OBSIDIAN = {a: '#1c1828', b: '#0a0812', c: '#484264', metal: 0.25, rough: 0.28}
+export const PLAZA_STONE = {a: '#524854', b: '#2c2530', c: '#867888', rough: 0.64}
+export const PLAZA_TILE = {a: '#685a62', b: '#382e38', c: '#9c8c94', rough: 0.58}
+export const MAGMA_RED = {a: '#ff4810', b: '#b81c00', c: '#ff9644', k: [1.55, 0, 0, 0]}
+export const MAGMA_AMBER = {a: '#ff9e18', b: '#c84c04', c: '#ffe878', k: [1.65, 0, 0, 0]}
+export const MAGMA_CORE = {a: '#fff08a', b: '#ffaa18', c: '#ffffff', k: [1.8, 0, 0, 0]}
+export const BRASS = {a: '#d6a044', b: '#704612', c: '#ffde8a', metal: 0.85, rough: 0.28}
+export const COPPER = {a: '#be6236', b: '#642a10', c: '#f29e6c', metal: 0.82, rough: 0.32}
+export const IRON = {a: '#3e4656', b: '#1e242e', c: '#748296', metal: 0.7, rough: 0.42}
+export const STEEL = {a: '#a8b8c8', b: '#526070', c: '#e4f0fa', metal: 0.84, rough: 0.26}
+export const TIMBER = {a: '#6a422c', b: '#361e12', c: '#9c6a4a', rough: 0.7}
+export const CREAM = {a: '#f4e6cc', b: '#a89272', c: '#fff8ea', rough: 0.56}
+export const CRYSTAL_VIOLET = {a: '#cc54f4', b: '#681a9c', c: '#f4b4ff', k: [1.45, 0, 0, 0]}
+export const CRYSTAL_CYAN = {a: '#48ece4', b: '#148494', c: '#ccfffc', k: [1.45, 0, 0, 0]}
+export const CRYSTAL_AMBER = {a: '#ff9624', b: '#a43e04', c: '#ffe484', k: [1.5, 0, 0, 0]}
+export const LANTERN_GLOW = {a: '#ffd884', b: '#c47c20', c: '#fff8dc', k: [1.55, 0, 0, 0]}
+export const SKIN_TEAL = {a: '#64d8c8', b: '#227c76', c: '#bcfff4', rough: 0.52}
+export const SKIN_LILAC = {a: '#b896f2', b: '#6242a0', c: '#e8d8ff', rough: 0.54}
+export const SUIT_PLUM = {a: '#48286e', b: '#22103c', c: '#8056ac', rough: 0.58}
+export const GLASS_GONDOLA = {a: '#a6e8ff', b: '#3c7ea4', c: '#ffffff', k: [0.3, 0, 0, 0]}
